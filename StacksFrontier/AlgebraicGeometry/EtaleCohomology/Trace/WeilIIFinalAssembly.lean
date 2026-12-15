@@ -52,7 +52,7 @@ derived category, which is therefore a local instance here.
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits CategoryTheory.Abelian MonoidalCategory Opposite
-open AlgebraicGeometry AlgebraicGeometry.Scheme AlgebraicGeometry.SmallEtale Stacks.Frobenius
+open AlgebraicGeometry AlgebraicGeometry.Scheme _root_.Stacks.AlgebraicGeometry.SmallEtale Stacks.Frobenius
 
 universe u
 
@@ -84,16 +84,16 @@ theorem isCharpolyPureOfWeight_of_subsingleton {K V : Type*} [Field K] [AddCommG
   rw [h1, Polynomial.map_one] at hz
   exact absurd hz (by simp)
 
-variable (B : BigEtaleSite.{u}) (ℓ : ℕ) [Fact ℓ.Prime]
+variable (B : AlgebraicGeometry.BigEtaleSite.{u}) (ℓ : ℕ) [Fact ℓ.Prime]
   [∀ (n : ℕ) (S T : B.Scheme) (g : T ⟶ S),
     ((AlgebraicGeometry.smallEtaleBaseChange B g).sheafPushforwardContinuous
       (ModuleCat.{u + 1} (ZMod (ℓ ^ (n + 1))))
-      (SmallEtale.topology B S.obj S.property)
-      (SmallEtale.topology B T.obj T.property)).IsRightAdjoint]
-  [∀ (n : ℕ) (T : B.Scheme) (V : SmallEtale B T.obj T.property),
-    HasWeakSheafify ((SmallEtale.topology B T.obj T.property).over V)
+      (topology B S.obj S.property)
+      (topology B T.obj T.property)).IsRightAdjoint]
+  [∀ (n : ℕ) (T : B.Scheme) (V : AlgebraicGeometry.SmallEtale B T.obj T.property),
+    HasWeakSheafify ((topology B T.obj T.property).over V)
       (ModuleCat.{u + 1} (ZMod (ℓ ^ (n + 1))))]
-  [∀ (n : ℕ) (T : B.Scheme), HasWeakSheafify (SmallEtale.topology B T.obj T.property)
+  [∀ (n : ℕ) (T : B.Scheme), HasWeakSheafify (topology B T.obj T.property)
     (ModuleCat.{u + 1} (ZMod (ℓ ^ (n + 1))))]
 
 /-- **Finite dimensionality of `Hⁱ_c(X_k̄, F ⊗ ℚ_ℓ)`**, from
@@ -105,8 +105,8 @@ variable (B : BigEtaleSite.{u}) (ℓ : ℕ) [Fact ℓ.Prime]
 theorem LAdicSheaf.finiteDimensional_rationalGeometricCompactlySupportedCohomology
     {k : Type u} [Field k] [Fintype k] (kbar : Type u) [Field kbar] [Algebra k kbar]
     [IsAlgClosure k kbar] (p q : ℕ) [Fact p.Prime] [CharP k p] (hcard : Fintype.card k = p ^ q)
-    (hℓ : ℓ ≠ p) (X : B.Scheme) [IsNoetherian X.obj] (f : X.obj ⟶ Spec (.of k))
-    [LocallyOfFiniteType f] [QuasiCompact f] [IsSeparated f] (j : CompactificationOf (Over.mk f))
+    (hℓ : ℓ ≠ p) (X : B.Scheme) [AlgebraicGeometry.IsNoetherian X.obj] (f : X.obj ⟶ Spec (.of k))
+    [LocallyOfFiniteType f] [QuasiCompact f] [IsSeparated f] (j : AlgebraicGeometry.CompactificationOf (Over.mk f))
     (F : LAdicSheaf.{u, u + 1} B X ℓ) (i : ℤ) :
     FiniteDimensional ℚ_[ℓ]
       (LAdicSheaf.rationalGeometricCompactlySupportedCohomology B X ℓ f j kbar F i) := by
@@ -118,9 +118,9 @@ theorem LAdicSheaf.finiteDimensional_rationalGeometricCompactlySupportedCohomolo
 theorem LAdicSheaf.charpoly_rationalGeometricCompactlySupportedFrobenius_eq_of_compactifications
     {k : Type u} [Field k] [Fintype k] (kbar : Type u) [Field kbar] [Algebra k kbar]
     [IsAlgClosure k kbar] (p q : ℕ) [Fact p.Prime] [CharP k p] (hcard : Fintype.card k = p ^ q)
-    (hℓ : ℓ ≠ p) (X : B.Scheme) [IsNoetherian X.obj] (f : X.obj ⟶ Spec (.of k))
+    (hℓ : ℓ ≠ p) (X : B.Scheme) [AlgebraicGeometry.IsNoetherian X.obj] (f : X.obj ⟶ Spec (.of k))
     [LocallyOfFiniteType f] [QuasiCompact f] [IsSeparated f]
-    (j₁ j₂ : CompactificationOf (Over.mk f)) (F : LAdicSheaf.{u, u + 1} B X ℓ) (i : ℤ)
+    (j₁ j₂ : AlgebraicGeometry.CompactificationOf (Over.mk f)) (F : LAdicSheaf.{u, u + 1} B X ℓ) (i : ℤ)
     [FiniteDimensional ℚ_[ℓ]
       (LAdicSheaf.rationalGeometricCompactlySupportedCohomology B X ℓ f j₁ kbar F i)]
     [FiniteDimensional ℚ_[ℓ]
@@ -138,19 +138,19 @@ theorem LAdicSheaf.charpoly_rationalGeometricCompactlySupportedFrobenius_eq_of_c
 of Deligne's conjecture along every `ι`, and every `i`, the eigenvalues of the geometric Frobenius
 on `Hⁱ(X_k̄, ℱ_ρ ⊗ ℚ_ℓ)` (`X` proper, compactified by itself) are `q`-Weil numbers of weight `i`
 along every `ι`. -/
-def LAdicSheaf.RepresentationPurityAt (X : B.Scheme) [IsNoetherian X.obj] [ConnectedSpace X.obj]
+def LAdicSheaf.RepresentationPurityAt (X : B.Scheme) [AlgebraicGeometry.IsNoetherian X.obj] [ConnectedSpace X.obj]
     {k : Type u} [Field k] [Fintype k] (f : X.obj ⟶ Spec (.of k)) [LocallyOfFiniteType f]
     [QuasiCompact f] [IsSeparated f] [IsProper f] (kbar : Type u) [Field kbar] [Algebra k kbar]
     (p q : ℕ) [Fact p.Prime] [CharP k p] (hcard : Fintype.card k = p ^ q) : Prop :=
-  ∀ (x : GeometricPoint X.obj) {r : ℕ} (ρ : EtaleFundamentalGroup X.obj x →* GL (Fin r) ℚ_[ℓ])
+  ∀ (x : AlgebraicGeometry.GeometricPoint X.obj) {r : ℕ} (ρ : AlgebraicGeometry.EtaleFundamentalGroup X.obj x →* GL (Fin r) ℚ_[ℓ])
     (hρ : Continuous ρ), (∀ ι : ℚ_[ℓ] →+* ℂ,
       HasDeligneConclusions (geometricFrobeniusFamily f x) p ι ρ) →
     ∀ (i : ℤ) [FiniteDimensional ℚ_[ℓ] (LAdicSheaf.rationalGeometricCompactlySupportedCohomology
-      B X ℓ f (CompactificationOf.ofProper f) kbar (LAdicSheaf.representationSheaf B X x ρ hρ) i)]
+      B X ℓ f (AlgebraicGeometry.CompactificationOf.ofProper f) kbar (LAdicSheaf.representationSheaf B X x ρ hρ) i)]
       (ι : ℚ_[ℓ] →+* ℂ),
       IsCharpolyPureOfWeight (p ^ q) ι i
         (LAdicSheaf.rationalGeometricCompactlySupportedFrobenius B X ℓ f
-          (CompactificationOf.ofProper f) kbar p q hcard
+          (AlgebraicGeometry.CompactificationOf.ofProper f) kbar p q hcard
           (LAdicSheaf.representationSheaf B X x ρ hρ) i).hom
 
 /-- **Purity for geometrically connected `X` of pure relative dimension with a rational point**:
@@ -160,7 +160,7 @@ point, `ℓ` different from the characteristic. -/
 def LAdicSheaf.GeometricRationalPurity : Prop :=
   ∀ (k : Type u) [Field k] [Fintype k] (kbar : Type u) [Field kbar] [Algebra k kbar]
     [IsAlgClosure k kbar] (p q : ℕ) [Fact p.Prime] [CharP k p] (hcard : Fintype.card k = p ^ q),
-    ℓ ≠ p → ∀ (X : B.Scheme) [IsNoetherian X.obj] [ConnectedSpace X.obj] (f : X.obj ⟶ Spec (.of k))
+    ℓ ≠ p → ∀ (X : B.Scheme) [AlgebraicGeometry.IsNoetherian X.obj] [ConnectedSpace X.obj] (f : X.obj ⟶ Spec (.of k))
       [LocallyOfFiniteType f] [QuasiCompact f] [IsSeparated f] [IsProper f] (d : ℕ)
       [SmoothOfRelativeDimension d f] [ConnectedSpace (fieldBaseChange (Over.mk f) kbar)],
       (∃ s : Spec (.of k) ⟶ X.obj, s ≫ f = 𝟙 _) →
@@ -171,7 +171,7 @@ def LAdicSheaf.GeometricRationalPurity : Prop :=
 def LAdicSheaf.GeometricPurity : Prop :=
   ∀ (k : Type u) [Field k] [Fintype k] (kbar : Type u) [Field kbar] [Algebra k kbar]
     [IsAlgClosure k kbar] (p q : ℕ) [Fact p.Prime] [CharP k p] (hcard : Fintype.card k = p ^ q),
-    ℓ ≠ p → ∀ (X : B.Scheme) [IsNoetherian X.obj] [ConnectedSpace X.obj] (f : X.obj ⟶ Spec (.of k))
+    ℓ ≠ p → ∀ (X : B.Scheme) [AlgebraicGeometry.IsNoetherian X.obj] [ConnectedSpace X.obj] (f : X.obj ⟶ Spec (.of k))
       [LocallyOfFiniteType f] [QuasiCompact f] [IsSeparated f] [IsProper f] (d : ℕ)
       [SmoothOfRelativeDimension d f] [ConnectedSpace (fieldBaseChange (Over.mk f) kbar)],
       LAdicSheaf.RepresentationPurityAt B ℓ X f kbar p q hcard
@@ -196,7 +196,7 @@ def LAdicSheaf.GeometricConnectednessPurityReductionInput : Prop :=
   LAdicSheaf.GeometricPurity B ℓ →
     ∀ (k : Type u) [Field k] [Fintype k] (kbar : Type u) [Field kbar] [Algebra k kbar]
       [IsAlgClosure k kbar] (p q : ℕ) [Fact p.Prime] [CharP k p] (hcard : Fintype.card k = p ^ q),
-      ℓ ≠ p → ∀ (X : B.Scheme) [IsNoetherian X.obj] [ConnectedSpace X.obj] (f : X.obj ⟶
+      ℓ ≠ p → ∀ (X : B.Scheme) [AlgebraicGeometry.IsNoetherian X.obj] [ConnectedSpace X.obj] (f : X.obj ⟶
           Spec (.of k))
         [LocallyOfFiniteType f] [QuasiCompact f] [IsSeparated f] [IsProper f] [Smooth f],
         LAdicSheaf.RepresentationPurityAt B ℓ X f kbar p q hcard
@@ -212,61 +212,61 @@ pairings are perfect on the geometric fibres, and `F'` is lisse, pointwise `ι`-
 def LAdicSheaf.RepresentationDualPairingInput : Prop :=
   ∀ (k : Type u) [Field k] [Fintype k] (kbar : Type u) [Field kbar] [Algebra k kbar]
     [IsAlgClosure k kbar] (p q : ℕ) [Fact p.Prime] [CharP k p] (_ : Fintype.card k = p ^ q),
-    ℓ ≠ p → ∀ (X : B.Scheme) [IsNoetherian X.obj] [ConnectedSpace X.obj] (f : X.obj ⟶ Spec (.of k))
+    ℓ ≠ p → ∀ (X : B.Scheme) [AlgebraicGeometry.IsNoetherian X.obj] [ConnectedSpace X.obj] (f : X.obj ⟶ Spec (.of k))
       [LocallyOfFiniteType f] [QuasiCompact f] [IsSeparated f] [IsProper f] (d : ℕ)
       [SmoothOfRelativeDimension d f] [ConnectedSpace (fieldBaseChange (Over.mk f) kbar)]
-      (x : GeometricPoint X.obj) {r : ℕ} (ρ : EtaleFundamentalGroup X.obj x →* GL (Fin r) ℚ_[ℓ])
+      (x : AlgebraicGeometry.GeometricPoint X.obj) {r : ℕ} (ρ : AlgebraicGeometry.EtaleFundamentalGroup X.obj x →* GL (Fin r) ℚ_[ℓ])
       (hρ : Continuous ρ), (∀ ι : ℚ_[ℓ] →+* ℂ,
         HasDeligneConclusions (geometricFrobeniusFamily f x) p ι ρ) →
       ∃ (F' : LAdicSheaf B X ℓ)
         (μ : ∀ n, (etaleModuleExtensionByZero.{u, 0} (ZMod (ℓ ^ (n + 1)))
-            (CompactificationOf.ofProper f).immersion).obj (LAdicSheaf.etaleLevel B X ℓ
+            (AlgebraicGeometry.CompactificationOf.ofProper f).immersion).obj (LAdicSheaf.etaleLevel B X ℓ
               (LAdicSheaf.representationSheaf B X x ρ hρ) n) ⊗
           (etaleModuleExtensionByZero.{u, 0} (ZMod (ℓ ^ (n + 1)))
-            (CompactificationOf.ofProper f).immersion).obj (LAdicSheaf.etaleLevel B X ℓ F' n) ⟶
+            (AlgebraicGeometry.CompactificationOf.ofProper f).immersion).obj (LAdicSheaf.etaleLevel B X ℓ F' n) ⟶
           Stacks.Cohomology.GlobalSections.constantModuleSheaf (ZMod (ℓ ^ (n + 1)))
             X.obj.smallEtaleTopology),
         (∀ n, StacksDraft.Perfect.IsPerfect (DerivedCategory.Plus.ι.obj
           (compactSupportFrobeniusCohomology.{u, 0} (ZMod (ℓ ^ (n + 1))) f
-            (CompactificationOf.ofProper f) kbar
+            (AlgebraicGeometry.CompactificationOf.ofProper f) kbar
             (LAdicSheaf.levelComplex B X ℓ (LAdicSheaf.representationSheaf B X x ρ hρ) n)))) ∧
-        (∀ n, PowExact ℓ (n + 1) (LAdicSheaf.etaleLevel B X ℓ F' n)) ∧
+        (∀ n, CategoryTheory.Abelian.PowExact ℓ (n + 1) (LAdicSheaf.etaleLevel B X ℓ F' n)) ∧
         (∀ n, StacksDraft.Perfect.IsPerfect (DerivedCategory.Plus.ι.obj
           (compactSupportFrobeniusCohomology.{u, 0} (ZMod (ℓ ^ (n + 1))) f
-            (CompactificationOf.ofProper f) kbar (LAdicSheaf.levelComplex B X ℓ F' n)))) ∧
+            (AlgebraicGeometry.CompactificationOf.ofProper f) kbar (LAdicSheaf.levelComplex B X ℓ F' n)))) ∧
         (∀ n, Stacks.ConstantSheaf.IsFiniteTypeLocallyConstant (ZMod (ℓ ^ (n + 1)))
           (fieldBaseChange (Over.mk f) kbar).smallEtaleTopology
           ((etaleModuleInverseImage.{u, 0} (ZMod (ℓ ^ (n + 1)))
             (fieldBaseChangeProj (Over.mk f) kbar)).obj
             ((etaleModuleExtensionByZero.{u, 0} (ZMod (ℓ ^ (n + 1)))
-              (CompactificationOf.ofProper f).immersion).obj
+              (AlgebraicGeometry.CompactificationOf.ofProper f).immersion).obj
                 (LAdicSheaf.etaleLevel B X ℓ F' n)))) ∧
         (∀ (n : ℕ) (Ω : Type u) [Field Ω] [IsSepClosed Ω]
           (s : Spec (.of Ω) ⟶ fieldBaseChange (Over.mk f) kbar),
           Module.Flat (ZMod (ℓ ^ (n + 1)))
-            ((((Scheme.pointSmallEtale s).ulift.{u + 1}).sheafFiber
+            ((((CategoryTheory.GrothendieckTopology.Point.ulift.{u + 1} (Scheme.pointSmallEtale s))).sheafFiber
               (A := ModuleCat.{u + 1} (ZMod (ℓ ^ (n + 1))))).obj
               ((etaleModuleInverseImage.{u, 0} (ZMod (ℓ ^ (n + 1)))
                 (fieldBaseChangeProj (Over.mk f) kbar)).obj
                 ((etaleModuleExtensionByZero.{u, 0} (ZMod (ℓ ^ (n + 1)))
-                  (CompactificationOf.ofProper f).immersion).obj
+                  (AlgebraicGeometry.CompactificationOf.ofProper f).immersion).obj
                     (LAdicSheaf.etaleLevel B X ℓ F' n))))) ∧
         (∀ (n : ℕ) (Ω : Type u) [Field Ω] [IsSepClosed Ω]
           (s : Spec (.of Ω) ⟶ fieldBaseChange (Over.mk f) kbar),
           Function.Bijective (TensorProduct.curry (Functor.LaxMonoidal.μ
-            (((Scheme.pointSmallEtale s).ulift.{u + 1}).sheafFiber
+            (((CategoryTheory.GrothendieckTopology.Point.ulift.{u + 1} (Scheme.pointSmallEtale s))).sheafFiber
               (A := ModuleCat.{u + 1} (ZMod (ℓ ^ (n + 1)))))
             ((etaleModuleInverseImage.{u, 0} (ZMod (ℓ ^ (n + 1)))
               (fieldBaseChangeProj (Over.mk f) kbar)).obj
               ((etaleModuleExtensionByZero.{u, 0} (ZMod (ℓ ^ (n + 1)))
-                (CompactificationOf.ofProper f).immersion).obj (LAdicSheaf.etaleLevel B X ℓ
+                (AlgebraicGeometry.CompactificationOf.ofProper f).immersion).obj (LAdicSheaf.etaleLevel B X ℓ
                   (LAdicSheaf.representationSheaf B X x ρ hρ) n)))
             ((etaleModuleInverseImage.{u, 0} (ZMod (ℓ ^ (n + 1)))
               (fieldBaseChangeProj (Over.mk f) kbar)).obj
               ((etaleModuleExtensionByZero.{u, 0} (ZMod (ℓ ^ (n + 1)))
-                (CompactificationOf.ofProper f).immersion).obj
+                (AlgebraicGeometry.CompactificationOf.ofProper f).immersion).obj
                   (LAdicSheaf.etaleLevel B X ℓ F' n))) ≫
-            (((Scheme.pointSmallEtale s).ulift.{u + 1}).sheafFiber
+            (((CategoryTheory.GrothendieckTopology.Point.ulift.{u + 1} (Scheme.pointSmallEtale s))).sheafFiber
               (A := ModuleCat.{u + 1} (ZMod (ℓ ^ (n + 1))))).map
               (inverseImageConstantPairing (fieldBaseChangeProj (Over.mk f) kbar) (ℓ ^ (n + 1))
                 (μ n))).hom)) ∧
@@ -305,48 +305,48 @@ theorem LAdicSheaf.geometricRationalPurity_of_inputs (h7 : LaumonFibrePurityInpu
       (IsPullback.of_hasPullback (Over.mk f).hom (specAlgebraMap k kbar)) ‹_›
   set F := LAdicSheaf.representationSheaf B X x ρ hρ
   have hzero : IsZero (LAdicSheaf.rationalGeometricCompactlySupportedCohomology B X ℓ f
-      (CompactificationOf.ofProper f) kbar F i) → IsCharpolyPureOfWeight (p ^ q) ι i
+      (AlgebraicGeometry.CompactificationOf.ofProper f) kbar F i) → IsCharpolyPureOfWeight (p ^ q) ι i
       (LAdicSheaf.rationalGeometricCompactlySupportedFrobenius B X ℓ f
-        (CompactificationOf.ofProper f) kbar p q hcard F i).hom := fun h => by
+        (AlgebraicGeometry.CompactificationOf.ofProper f) kbar p q hcard F i).hom := fun h => by
     have := ModuleCat.subsingleton_of_isZero h
     exact isCharpolyPureOfWeight_of_subsingleton _ _ _ _
   rcases lt_or_ge i 0 with hneg | hnn
   · exact hzero (LAdicSheaf.isZero_rationalGeometricCompactlySupportedCohomology_of_neg B X ℓ f
-      (CompactificationOf.ofProper f) kbar F i hneg)
+      (AlgebraicGeometry.CompactificationOf.ofProper f) kbar F i hneg)
   rcases lt_or_ge (2 * (d : ℤ)) i with hbig | hle
   · have : Nonempty X.obj := by
       obtain ⟨s, -⟩ := hpt
       exact ⟨s.base (Nonempty.some inferInstance)⟩
     have hdim : topologicalKrullDim X.obj ≤ d :=
-      (topologicalKrullDim_eq_of_smoothOfRelativeDimension_over_field d f).le
+      (AlgebraicGeometry.topologicalKrullDim_eq_of_smoothOfRelativeDimension_over_field d f).le
     exact hzero
       (LAdicSheaf.isZero_rationalGeometricCompactlySupportedCohomology_of_two_mul_lt B X ℓ f
-        (CompactificationOf.ofProper f) kbar F d hdim i hbig)
+        (AlgebraicGeometry.CompactificationOf.ofProper f) kbar F d hdim i hbig)
   obtain ⟨n, rfl⟩ := Int.eq_ofNat_of_zero_le hnn
   have hn : n ≤ 2 * d := by omega
   obtain ⟨F', μ, hP, hF', hP', hlisse, hflat, hμ, hl', hw'⟩ :=
     hcoef k kbar p q hcard hℓ X f d x ρ hρ hD
-  have hF : ∀ m, PowExact ℓ (m + 1) (LAdicSheaf.etaleLevel B X ℓ F m) := fun m => by
-    have := compactSpace_etaleFundamentalGroup X.obj x
+  have hF : ∀ m, CategoryTheory.Abelian.PowExact ℓ (m + 1) (LAdicSheaf.etaleLevel B X ℓ F m) := fun m => by
+    have := AlgebraicGeometry.compactSpace_etaleFundamentalGroup X.obj x
     exact powExact_etaleLevel_representationLAdicSheaf B X x (integralModel ρ hρ)
       (continuous_integralModel ρ hρ) m
   have : FiniteDimensional ℚ_[ℓ] (LAdicSheaf.rationalGeometricCompactlySupportedCohomology B X ℓ
-      f (CompactificationOf.ofProper f) kbar F' (2 * d - n)) :=
+      f (AlgebraicGeometry.CompactificationOf.ofProper f) kbar F' (2 * d - n)) :=
     LAdicSheaf.finiteDimensional_rationalGeometricCompactlySupportedCohomology B ℓ kbar p q hcard
-      hℓ X f (CompactificationOf.ofProper f) F' (2 * d - n)
+      hℓ X f (AlgebraicGeometry.CompactificationOf.ofProper f) F' (2 * d - n)
   have hq : 1 ≤ p ^ q := Nat.one_le_iff_ne_zero.2 (pow_ne_zero _ (Fact.out : p.Prime).ne_zero)
   have hwt' : IsCharpolyMixedOfWeightLE (p ^ q) ι (2 * d - n)
       (LAdicSheaf.rationalGeometricCompactlySupportedFrobenius B X ℓ f
-        (CompactificationOf.ofProper f) kbar p q hcard F' (2 * d - n)).hom := by
+        (AlgebraicGeometry.CompactificationOf.ofProper f) kbar p q hcard F' (2 * d - n)).hom := by
     refine isCharpolyMixedOfWeightLE_of_forall_isCharpolyNormMixedOfWeightLE
       (mk_padic_le_mk_complex ℓ) hq (fun ι' => ?_) ι
     have h := LAdicSheaf.satisfiesWeightBound_of_laumonInputs h7 hfam hPur kbar p q hcard hℓ ι' X
-      f (CompactificationOf.ofProper f) F' 0 hl' (hw' ι').1 (hw' ι').2 (2 * d - n)
+      f (AlgebraicGeometry.CompactificationOf.ofProper f) F' 0 hl' (hw' ι').1 (hw' ι').2 (2 * d - n)
     rwa [zero_add] at h
   exact LAdicSheaf.isCharpolyPureOfWeight_of_rationalPoint B X ℓ f kbar p q hcard d hℓu hpt
     (hPD kbar hℓu) (hTop kbar hℓu) F F' hF hP hF' hP' μ hlisse hflat hμ n hn ι
     (LAdicSheaf.isCharpolyMixedOfWeightLE_representationSheaf_of_laumonInputs h7 hfam hPur hℓ X f
-      (CompactificationOf.ofProper f) x ρ hρ hD n ι) hwt'
+      (AlgebraicGeometry.CompactificationOf.ofProper f) x ρ hρ hD n ι) hwt'
 
 /-! ### Tag 03VH -/
 
@@ -371,10 +371,10 @@ theorem LAdicSheaf.weightBound_of_inputs (h7 : LaumonFibrePurityInput.{u})
     (hconn : LAdicSheaf.GeometricConnectednessPurityReductionInput B ℓ)
     {k : Type u} [Field k] [Fintype k] (kbar : Type u) [Field kbar] [Algebra k kbar]
     [IsAlgClosure k kbar] (p q : ℕ) [Fact p.Prime] [CharP k p] (hcard : Fintype.card k = p ^ q)
-    (hℓ : ℓ ≠ p) (X : B.Scheme) [IsNoetherian X.obj] [ConnectedSpace X.obj] (f : X.obj ⟶
+    (hℓ : ℓ ≠ p) (X : B.Scheme) [AlgebraicGeometry.IsNoetherian X.obj] [ConnectedSpace X.obj] (f : X.obj ⟶
         Spec (.of k))
-    [LocallyOfFiniteType f] [QuasiCompact f] [IsSeparated f] (j : CompactificationOf (Over.mk f))
-    (x : GeometricPoint X.obj) {r : ℕ} (ρ : EtaleFundamentalGroup X.obj x →* GL (Fin r) ℚ_[ℓ])
+    [LocallyOfFiniteType f] [QuasiCompact f] [IsSeparated f] (j : AlgebraicGeometry.CompactificationOf (Over.mk f))
+    (x : AlgebraicGeometry.GeometricPoint X.obj) {r : ℕ} (ρ : AlgebraicGeometry.EtaleFundamentalGroup X.obj x →* GL (Fin r) ℚ_[ℓ])
     (hρ : Continuous ρ)
     (hD : ∀ ι : ℚ_[ℓ] →+* ℂ, HasDeligneConclusions (geometricFrobeniusFamily f x) p ι ρ) :
     (∀ (i : ℤ) (ι : ℚ_[ℓ] →+* ℂ),
@@ -395,7 +395,7 @@ theorem LAdicSheaf.weightBound_of_inputs (h7 : LaumonFibrePurityInput.{u})
       IsCharpolyPureOfWeight (p ^ q) ι i
         (LAdicSheaf.rationalGeometricCompactlySupportedFrobenius B X ℓ f j kbar p q hcard
           (LAdicSheaf.representationSheaf B X x ρ hρ) i).hom) := by
-  have hfd : ∀ (j' : CompactificationOf (Over.mk f)) (i : ℤ), FiniteDimensional ℚ_[ℓ]
+  have hfd : ∀ (j' : AlgebraicGeometry.CompactificationOf (Over.mk f)) (i : ℤ), FiniteDimensional ℚ_[ℓ]
       (LAdicSheaf.rationalGeometricCompactlySupportedCohomology B X ℓ f j' kbar
         (LAdicSheaf.representationSheaf B X x ρ hρ) i) := fun j' i =>
     LAdicSheaf.finiteDimensional_rationalGeometricCompactlySupportedCohomology B ℓ kbar p q
@@ -409,7 +409,7 @@ theorem LAdicSheaf.weightBound_of_inputs (h7 : LaumonFibrePurityInput.{u})
       hTop hcoef)) k kbar p q hcard hℓ X f x ρ hρ hD i ι
     intro z hz
     rw [LAdicSheaf.charpoly_rationalGeometricCompactlySupportedFrobenius_eq_of_compactifications B
-      ℓ kbar p q hcard hℓ X f j (CompactificationOf.ofProper f) _ i] at hz
+      ℓ kbar p q hcard hℓ X f j (AlgebraicGeometry.CompactificationOf.ofProper f) _ i] at hz
     exact hpure z hz
 
 end Stacks.EtaleCohomology

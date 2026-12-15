@@ -82,6 +82,7 @@ isomorphism.
 
 @[expose] public section
 
+namespace Stacks
 namespace Deformation
 
 /-! ### Lifting product-preserving set-valued functors to linear functors -/
@@ -923,3 +924,4 @@ theorem linearFunctor_iso_tensorLeft (K : Type u) [Field K]
 end
 
 end Deformation
+end Stacks

@@ -54,11 +54,13 @@ structure at the bundled type `sqZeroExtObj M U`.
 
 @[expose] public section
 
+namespace Stacks
 open CategoryTheory TopologicalSpace Opposite
 
 universe u
 
 namespace PresheafOfModules
+open scoped _root_.PresheafOfModules
 
 /-- For a commutative ring `A` and an `A`-module `N`, the right action of `A` on `N` obtained from
 the left action through the canonical isomorphism `Aᵐᵒᵖ ≅ A`. -/
@@ -78,7 +80,7 @@ attribute [local instance] isCentralScalar_of_commRing
 /-- The restriction map of a presheaf of modules along an identity is the identity. -/
 private theorem presheafMap_id_apply {C : Type u} [Category.{u} C] {R' : Cᵒᵖ ⥤ RingCat.{u}}
     (M : PresheafOfModules.{u} R') {U : Cᵒᵖ} (x : M.obj U) : M.map (𝟙 U) x = x := by
-  rw [← presheaf_map_apply_coe, M.presheaf.map_id]
+  rw [← _root_.PresheafOfModules.presheaf_map_apply_coe, M.presheaf.map_id]
   rfl
 
 variable {C : Type u} [Category.{u} C] {R : Cᵒᵖ ⥤ CommRingCat.{u}}
@@ -184,7 +186,7 @@ noncomputable def sqZeroExtPresheaf : Cᵒᵖ ⥤ CommRingCat.{u} where
     · rw [sqZeroExtFst_map]
       exact congrArg (fun f => (CommRingCat.Hom.hom f) (sqZeroExtFst x)) (R.map_comp i j)
     · rw [sqZeroExtSnd_map]
-      exact map_comp_apply M i j (sqZeroExtSnd x)
+      exact _root_.PresheafOfModules.map_comp_apply M i j (sqZeroExtSnd x)
 
 /-- A homomorphism of commutative rings into the sections of a square-zero extension, built from a
 ring homomorphism to the ring component and an additive map satisfying the Leibniz rule to the
@@ -335,3 +337,4 @@ theorem sqZeroExtOfDerivation_injective :
   rw [← sqZeroExtSnd_ofDerivation M D U a, h, sqZeroExtSnd_ofDerivation]
 
 end PresheafOfModules
+end Stacks

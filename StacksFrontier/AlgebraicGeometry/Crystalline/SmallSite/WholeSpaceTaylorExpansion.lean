@@ -34,6 +34,7 @@ sum `∑_K ξ^{[K]} · σ(θ_K m)`, over any finite set of multi-indices contain
 * [Stacks Project, Proposition 60.21.3, Tag 07LG](https://stacks.math.columbia.edu/tag/07LG)
 -/
 
+namespace Stacks
 attribute [local instance high]
   CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
   CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
@@ -43,15 +44,16 @@ attribute [local instance high]
 
 @[expose] public section
 
-open CategoryTheory Opposite AlgebraicGeometry Simplicial
+open _root_.CategoryTheory Opposite _root_.AlgebraicGeometry Simplicial
 
 universe u
 
 noncomputable section
 
 namespace Crystalline.GlobalCrystallineSituation.SmallSite
+open scoped _root_.Crystalline
 
-open Crystalline
+open Crystalline _root_.Crystalline
 
 variable {S : GlobalCrystallineSituation.{u}} [IsAffine S.X] [IsAffine S.S.scheme]
   (hp : IsNilpotent (S.p : Γ(S.X, ⊤))) [WholeSpacePresentation S hp]
@@ -155,13 +157,13 @@ theorem wholeSpace_taylorExpansion (n : ℕ) : ∃ k : ℕ,
         pPowSmul S.p ((wholeSpaceDPAlgebra hp).completedRing S.p 1)
           ((wholeSpaceCosimplicialModule hp Fc).carrier 1) n := by
   classical
-  refine ⟨_root_.Crystalline.uniformLevel (affineSituation S hp) + n, fun m T hT ↦ ?_⟩
+  refine ⟨uniformLevel (affineSituation S hp) + n, fun m T hT ↦ ?_⟩
   have hsurj : CohomologyRestriction.IsSurjectiveComparison
       (Fc.obj.val : PresheafOfModules.{u} (crisRing S)) :=
     isSurjectiveComparison_of_isSheafCrystal Fc.property.2
   refine pPowSmul_mono S.p ((wholeSpaceDPAlgebra hp).completedRing S.p 1)
     ((wholeSpaceCosimplicialModule hp Fc).carrier 1)
-    (Nat.le_add_left n (_root_.Crystalline.uniformLevel (affineSituation S hp))) ?_
+    (Nat.le_add_left n (uniformLevel (affineSituation S hp))) ?_
   refine (mem_pow_smul_top_iff_wholeSpaceSectionsVal_eq_zero hp Fc hsurj 1 n _).mpr ?_
   -- the coefficients of the levelwise expansion outside `T` vanish
   have hvan : ∀ K ∉ T, wholeSpaceSectionsVal hp Fc (crystalTheta hp Fc K m) n = 0 := by
@@ -200,3 +202,5 @@ theorem wholeSpace_taylorExpansion (n : ℕ) : ∃ k : ℕ,
 end Crystalline.GlobalCrystallineSituation.SmallSite
 
 end
+end
+end Stacks

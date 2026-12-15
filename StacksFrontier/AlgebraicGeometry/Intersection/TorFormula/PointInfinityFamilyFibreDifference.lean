@@ -58,7 +58,7 @@ This is `Stacks.Chow.principalDivisorCycle_eq_sub_pointImageCycles` at the pair 
 application of `Stacks.Chow.principalDivisorCycle_eq_sub_linePointFibreCycles`, with no Möbius
 ratio needed. -/
 theorem principalDivisorCycle_eq_sub_pointInfinityImageCycles (C : ChowSituation.{u})
-    {X : Scheme.{u}} (sX : X ⟶ C.S) [LocallyOfFiniteType sX] [IsIntegral X] (U : X.Opens)
+    {X : Scheme.{u}} (sX : X ⟶ C.S) [LocallyOfFiniteType sX] [AlgebraicGeometry.IsIntegral X] (U : X.Opens)
     [QuasiCompact U.ι] [Nonempty U.toScheme] (g : (Γ(X, U))ˣ) (t : Γ(C.S, ⊤)) {n : ℤ}
     (hn : schemeDeltaDimension C sX = (n : EInt)) (hU : Dense (U : Set X))
     (hu : IsUnit ((g : Γ(X, U)) - baseSectionOn sX U t))
@@ -71,7 +71,7 @@ theorem principalDivisorCycle_eq_sub_pointInfinityImageCycles (C : ChowSituation
             graphProjection sX U ↑g) (n - 1) -
         cycleAssociatedToClosedSubscheme C sX
           ((graphInfinityFiber sX U ↑g).subschemeι ≫ graphProjection sX U ↑g) (n - 1) := by
-  have hYint : IsIntegral (graphClosure sX U ↑g) := isIntegral_graphClosure sX U ↑g hU
+  have hYint : AlgebraicGeometry.IsIntegral (graphClosure sX U ↑g) := isIntegral_graphClosure sX U ↑g hU
   have hYft : LocallyOfFiniteType (graphBaseMorphism sX U ↑g) :=
     locallyOfFiniteType_graphBaseMorphism sX U ↑g
   have hLNY : IsLocallyNoetherian (graphClosure sX U ↑g) :=
@@ -97,15 +97,15 @@ theorem principalDivisorCycle_eq_sub_pointInfinityImageCycles (C : ChowSituation
     exact notMem_support_graphInfinityFiber_genericPoint sX U g
   have hDT := principalDivisorCycle_eq_sub_linePointFibreCycles C (graphBaseMorphism sX U ↑g)
     (graphLineProjection sX U ↑g) t hYdim hη1 hgenT hgenInf
-  have hane : dominantFunctionFieldMap (graphProjection sX U ↑g) a ≠ 0 := fun h0 =>
-    ha (RingHom.injective (dominantFunctionFieldMap (graphProjection sX U ↑g))
+  have hane : AlgebraicGeometry.dominantFunctionFieldMap (graphProjection sX U ↑g) a ≠ 0 := fun h0 =>
+    ha (RingHom.injective (AlgebraicGeometry.dominantFunctionFieldMap (graphProjection sX U ↑g))
       (h0.trans (map_zero _).symm))
-  have hφrel : dominantFunctionFieldMap (graphProjection sX U ↑g) a =
+  have hφrel : AlgebraicGeometry.dominantFunctionFieldMap (graphProjection sX U ↑g) a =
       linePointFunction (graphLineProjection sX U ↑g) t hη1 := by
     rw [linePointFunction_graphLineProjection sX U g t hηW hη1,
       germToFunctionField_graphProjection_app sX U g ((g : Γ(X, U)) - baseSectionOn sX U t), hrel]
   have hdiff : principalDivisorCycle C (graphBaseMorphism sX U ↑g) hYdim
-        (dominantFunctionFieldMap (graphProjection sX U ↑g) a) =
+        (AlgebraicGeometry.dominantFunctionFieldMap (graphProjection sX U ↑g) a) =
       cycleAssociatedToClosedSubscheme C (graphBaseMorphism sX U ↑g)
           ((lineSection C.S t).ker.comap (graphLineProjection sX U ↑g)).subschemeι (n - 1) -
         cycleAssociatedToClosedSubscheme C (graphBaseMorphism sX U ↑g)
@@ -135,7 +135,7 @@ proper pushforward along the closed immersion `V ⟶ X` carries it to `X`, and
 fibres of the member with the images of the two fibres of the graph closure. -/
 theorem principalDivisorPushforward_eq_sub_pointInfinityFibreCycles (C : ChowSituation.{u})
     {X : Scheme.{u}} (f : X ⟶ C.S) [LocallyOfFiniteType f] (k : ℤ) (V : X.IdealSheafData)
-    (hV : IsIntegral V.subscheme)
+    (hV : AlgebraicGeometry.IsIntegral V.subscheme)
     (hdim : schemeDeltaDimension C (V.subschemeι ≫ f) = ((k + 1 : ℤ) : EInt))
     (gg : (rationalFunctions V.subscheme)ˣ) (U : V.subscheme.Opens) [QuasiCompact U.ι]
     [Nonempty U.toScheme] (hU : Dense (U : Set V.subscheme)) (σ : (Γ(V.subscheme, U))ˣ)
@@ -152,7 +152,7 @@ theorem principalDivisorPushforward_eq_sub_pointInfinityFibreCycles (C : ChowSit
         (cycleAssociatedToClosedSubscheme C f
           (infinityFiber f (graphFamilyMember f V.subschemeι U
             (σ : Γ(V.subscheme, U)))).subschemeι k).val := by
-  have hVint : IsIntegral V.subscheme := hV
+  have hVint : AlgebraicGeometry.IsIntegral V.subscheme := hV
   have : IsLocallyNoetherian V.subscheme :=
     LocallyOfFiniteType.isLocallyNoetherian (V.subschemeι ≫ f)
   have hCIinf : IsClosedImmersion
@@ -237,7 +237,7 @@ needed, since `σ - baseSectionOn t = g₀` is already a unit and the non-degene
 all. -/
 theorem exists_pointInfinityGraphFamilyMember (C : ChowSituation.{u}) {X : Scheme.{u}}
     (f : X ⟶ C.S) [LocallyOfFiniteType f] (k : ℤ) (V : X.IdealSheafData)
-    (hV : IsIntegral V.subscheme)
+    (hV : AlgebraicGeometry.IsIntegral V.subscheme)
     (hdim : schemeDeltaDimension C (V.subschemeι ≫ f) = ((k + 1 : ℤ) : EInt))
     (gg : (rationalFunctions V.subscheme)ˣ) (U : V.subscheme.Opens) [QuasiCompact U.ι]
     [Nonempty U.toScheme] (hU : Dense (U : Set V.subscheme)) (g₀ : (Γ(V.subscheme, U))ˣ)
@@ -246,7 +246,7 @@ theorem exists_pointInfinityGraphFamilyMember (C : ChowSituation.{u}) {X : Schem
     (t : Γ(C.S, ⊤))
     (hw : IsUnit (baseSectionOn (V.subschemeι ≫ f) U t + (g₀ : Γ(V.subscheme, U)))) :
     ∃ W : (projectiveLineProduct f).IdealSheafData,
-      IsIntegral W.subscheme ∧
+      AlgebraicGeometry.IsIntegral W.subscheme ∧
       (∀ ξ : genericPoints W.subscheme,
         relativeDimension C.dimensionFunction (familyBase f W) ξ.val = k + 1) ∧
       ¬ Set.range W.subschemeι ⊆ Set.range (pointSection f t) ∧
@@ -256,14 +256,14 @@ theorem exists_pointInfinityGraphFamilyMember (C : ChowSituation.{u}) {X : Schem
       (∀ x : X, principalDivisorPushforward C f V hV gg x =
         (cycleAssociatedToClosedSubscheme C f (pointFiber f t W).subschemeι k).val x -
           (cycleAssociatedToClosedSubscheme C f (infinityFiber f W).subschemeι k).val x) := by
-  have hVint : IsIntegral V.subscheme := hV
+  have hVint : AlgebraicGeometry.IsIntegral V.subscheme := hV
   have : IsLocallyNoetherian V.subscheme :=
     LocallyOfFiniteType.isLocallyNoetherian (V.subschemeι ≫ f)
   set σ := hw.unit with hσdef
   have hσsub : (σ : Γ(V.subscheme, U)) - baseSectionOn (V.subschemeι ≫ f) U t =
       (g₀ : Γ(V.subscheme, U)) := by
     rw [hσdef, hw.unit_spec]; ring
-  have hYint : IsIntegral (graphClosure (V.subschemeι ≫ f) U (σ : Γ(V.subscheme, U))) :=
+  have hYint : AlgebraicGeometry.IsIntegral (graphClosure (V.subschemeι ≫ f) U (σ : Γ(V.subscheme, U))) :=
     isIntegral_graphClosure (V.subschemeι ≫ f) U (σ : Γ(V.subscheme, U)) hU
   have hηU : genericPoint V.subscheme ∈ U :=
     ((genericPoint_spec V.subscheme).mem_open_set_iff U.is_open').mpr

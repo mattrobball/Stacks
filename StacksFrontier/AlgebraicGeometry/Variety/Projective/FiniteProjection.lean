@@ -111,18 +111,18 @@ universe u
 variable (k V : Type u) [Field k] [AddCommGroup V] [Module k V]
 
 /-- **A linear projection of projective spaces is an affine morphism.** -/
-public instance isAffineHom_projection (W : Submodule k V) :
-    IsAffineHom (projection k V W) :=
+public instance _root_.Stacks.AlgebraicGeometry.ProjectiveSpaceOfModule.isAffineHom_projection (W : Submodule k V) :
+    IsAffineHom (Stacks.AlgebraicGeometry.ProjectiveSpaceOfModule.projection k V W) :=
   isAffineHom_mapHom _ _ _
 
 /-- **The projective space of a nonzero finite-dimensional vector space is reduced**, being
 isomorphic to projective `n`-space over the ground field, which is integral. -/
-public theorem isReduced_projectiveSpaceOfModule [FiniteDimensional k V] [Nontrivial V] :
-    IsReduced (projectiveSpaceOfModule k V) := by
+public theorem _root_.Stacks.AlgebraicGeometry.ProjectiveSpaceOfModule.isReduced_projectiveSpaceOfModule [FiniteDimensional k V] [Nontrivial V] :
+    IsReduced (Stacks.AlgebraicGeometry.projectiveSpaceOfModule k V) := by
   obtain ⟨n, hn⟩ : ∃ n, Module.finrank k V = n + 1 :=
     ⟨Module.finrank k V - 1, by have := Module.finrank_pos (R := k) (M := V); omega⟩
   exact isReduced_of_isOpenImmersion
-    (projectiveSpaceOfModuleIsoProjMvPolynomial (Module.finBasisOfFinrankEq k V hn)).hom
+    (Stacks.AlgebraicGeometry.projectiveSpaceOfModuleIsoProjMvPolynomial (Module.finBasisOfFinrankEq k V hn)).hom
 
 variable {k V}
 
@@ -136,22 +136,22 @@ It is affine because `j` is a closed immersion and `r_W` is affine, and it is pr
 composing it with the structure morphism of `𝐏(W)` gives the structure morphism of `X`, which
 is proper, while `𝐏(W)` is separated over the ground field. An affine proper morphism is
 finite. -/
-public theorem isFinite_projection_of_isClosedImmersion [FiniteDimensional k V]
-    [Nontrivial V] {X : Scheme.{u}} (i : X ⟶ projectiveSpaceOfModule k V)
+public theorem _root_.Stacks.AlgebraicGeometry.ProjectiveSpaceOfModule.isFinite_projection_of_isClosedImmersion [FiniteDimensional k V]
+    [Nontrivial V] {X : Scheme.{u}} (i : X ⟶ Stacks.AlgebraicGeometry.projectiveSpaceOfModule k V)
     [IsClosedImmersion i] (W : Submodule k V)
-    (j : X ⟶ (projectionDomain k V W).toScheme)
-    (hj : j ≫ (projectionDomain k V W).ι = i) :
-    IsFinite (j ≫ projection k V W) := by
-  have hji : IsClosedImmersion (j ≫ (projectionDomain k V W).ι) := by
+    (j : X ⟶ (Stacks.AlgebraicGeometry.ProjectiveSpaceOfModule.projectionDomain k V W).toScheme)
+    (hj : j ≫ (Stacks.AlgebraicGeometry.ProjectiveSpaceOfModule.projectionDomain k V W).ι = i) :
+    IsFinite (j ≫ Stacks.AlgebraicGeometry.ProjectiveSpaceOfModule.projection k V W) := by
+  have hji : IsClosedImmersion (j ≫ (Stacks.AlgebraicGeometry.ProjectiveSpaceOfModule.projectionDomain k V W).ι) := by
     rw [hj]; infer_instance
-  have hjclosed : IsClosedImmersion j := IsClosedImmersion.of_comp j (projectionDomain k V W).ι
-  have hproper : IsProper ((j ≫ projection k V W) ≫
-      projectiveSpaceOfModuleToSpec k ↥W) := by
-    rw [Category.assoc, projection_comp_toSpec, ← Category.assoc, hj]
+  have hjclosed : IsClosedImmersion j := IsClosedImmersion.of_comp j (Stacks.AlgebraicGeometry.ProjectiveSpaceOfModule.projectionDomain k V W).ι
+  have hproper : IsProper ((j ≫ Stacks.AlgebraicGeometry.ProjectiveSpaceOfModule.projection k V W) ≫
+      Stacks.AlgebraicGeometry.projectiveSpaceOfModuleToSpec k ↥W) := by
+    rw [Category.assoc, Stacks.AlgebraicGeometry.ProjectiveSpaceOfModule.projection_comp_toSpec, ← Category.assoc, hj]
     infer_instance
-  have hproper' : IsProper (j ≫ projection k V W) :=
-    IsProper.of_comp _ (projectiveSpaceOfModuleToSpec k ↥W)
-  have hint : IsIntegralHom (j ≫ projection k V W) :=
+  have hproper' : IsProper (j ≫ Stacks.AlgebraicGeometry.ProjectiveSpaceOfModule.projection k V W) :=
+    IsProper.of_comp _ (Stacks.AlgebraicGeometry.projectiveSpaceOfModuleToSpec k ↥W)
+  have hint : IsIntegralHom (j ≫ Stacks.AlgebraicGeometry.ProjectiveSpaceOfModule.projection k V W) :=
     IsIntegralHom.iff_universallyClosed_and_isAffineHom.mpr ⟨inferInstance, inferInstance⟩
   exact (IsFinite.iff_isIntegralHom_and_locallyOfFiniteType _).mpr ⟨hint, inferInstance⟩
 
@@ -164,17 +164,17 @@ morphism.
 The open is the complement of `X`, which is nonempty because a surjective closed immersion into
 the reduced scheme `𝐏(V)` would be an isomorphism. -/
 @[stacks 0B1P]
-public theorem exists_isOpen_isFinite_projection_restrict [IsAlgClosed k] [FiniteDimensional k V]
-    [Nontrivial V] {X : Scheme.{u}} (i : X ⟶ projectiveSpaceOfModule k V)
+public theorem _root_.Stacks.AlgebraicGeometry.ProjectiveSpaceOfModule.exists_isOpen_isFinite_projection_restrict [IsAlgClosed k] [FiniteDimensional k V]
+    [Nontrivial V] {X : Scheme.{u}} (i : X ⟶ Stacks.AlgebraicGeometry.projectiveSpaceOfModule k V)
     [IsClosedImmersion i] (hX : ¬ IsIso i) :
-    ∃ U : (projectiveSpaceOfModule k V).Opens,
-      (U : Set (projectiveSpaceOfModule k V)).Nonempty ∧
-      ∀ p ∈ U, IsClosed ({p} : Set (projectiveSpaceOfModule k V)) →
-        ∃ j : X ⟶ (projectionDomain k V (pointSubmodule k V p)).toScheme,
-          j ≫ (projectionDomain k V (pointSubmodule k V p)).ι = i ∧
-            IsFinite (j ≫ projection k V (pointSubmodule k V p)) := by
+    ∃ U : (Stacks.AlgebraicGeometry.projectiveSpaceOfModule k V).Opens,
+      (U : Set (Stacks.AlgebraicGeometry.projectiveSpaceOfModule k V)).Nonempty ∧
+      ∀ p ∈ U, IsClosed ({p} : Set (Stacks.AlgebraicGeometry.projectiveSpaceOfModule k V)) →
+        ∃ j : X ⟶ (Stacks.AlgebraicGeometry.ProjectiveSpaceOfModule.projectionDomain k V (Stacks.AlgebraicGeometry.ProjectiveSpaceOfModule.pointSubmodule k V p)).toScheme,
+          j ≫ (Stacks.AlgebraicGeometry.ProjectiveSpaceOfModule.projectionDomain k V (Stacks.AlgebraicGeometry.ProjectiveSpaceOfModule.pointSubmodule k V p)).ι = i ∧
+            IsFinite (j ≫ Stacks.AlgebraicGeometry.ProjectiveSpaceOfModule.projection k V (Stacks.AlgebraicGeometry.ProjectiveSpaceOfModule.pointSubmodule k V p)) := by
   have hclosed : IsClosed (Set.range i.base) := i.isClosedEmbedding.isClosed_range
-  have hred : IsReduced (projectiveSpaceOfModule k V) := isReduced_projectiveSpaceOfModule k V
+  have hred : IsReduced (Stacks.AlgebraicGeometry.projectiveSpaceOfModule k V) := Stacks.AlgebraicGeometry.ProjectiveSpaceOfModule.isReduced_projectiveSpaceOfModule k V
   have hne : (Set.range i.base)ᶜ.Nonempty := by
     rw [Set.nonempty_compl]
     intro hsurj
@@ -182,12 +182,12 @@ public theorem exists_isOpen_isFinite_projection_restrict [IsAlgClosed k] [Finit
     exact hX (isIso_of_isClosedImmersion_of_surjective i)
   refine ⟨⟨(Set.range i.base)ᶜ, hclosed.isOpen_compl⟩, hne, fun p hp hpclosed => ?_⟩
   have hsub : Set.range i.base ⊆
-      Set.range (projectionDomain k V (pointSubmodule k V p)).ι.base := by
-    rw [Scheme.Opens.range_ι, coe_mapDomain_pointSubmodule k V p hpclosed]
+      Set.range (Stacks.AlgebraicGeometry.ProjectiveSpaceOfModule.projectionDomain k V (Stacks.AlgebraicGeometry.ProjectiveSpaceOfModule.pointSubmodule k V p)).ι.base := by
+    rw [Scheme.Opens.range_ι, Stacks.AlgebraicGeometry.ProjectiveSpaceOfModule.coe_mapDomain_pointSubmodule k V p hpclosed]
     exact Set.subset_compl_singleton_iff.mpr hp
-  refine ⟨IsOpenImmersion.lift (projectionDomain k V (pointSubmodule k V p)).ι i hsub,
+  refine ⟨IsOpenImmersion.lift (Stacks.AlgebraicGeometry.ProjectiveSpaceOfModule.projectionDomain k V (Stacks.AlgebraicGeometry.ProjectiveSpaceOfModule.pointSubmodule k V p)).ι i hsub,
     IsOpenImmersion.lift_fac _ _ _, ?_⟩
-  exact isFinite_projection_of_isClosedImmersion i _ _ (IsOpenImmersion.lift_fac _ _ _)
+  exact Stacks.AlgebraicGeometry.ProjectiveSpaceOfModule.isFinite_projection_of_isClosedImmersion i _ _ (IsOpenImmersion.lift_fac _ _ _)
 
 end AlgebraicGeometry.ProjectiveSpaceOfModule
 

@@ -6,6 +6,7 @@ public import StacksFrontier.Homology.KFlat.Resolution
 public import StacksFrontier.Homology.Tor.DerivedTensor
 public import StacksCore.Tactic.StacksAttribute
 
+namespace Stacks
 @[expose] public noncomputable section
 
 /-!
@@ -38,11 +39,12 @@ directly. The statement makes one such choice and does not assert coherence acro
 * [The Stacks Project, Tag 068H][stacks-project]
 -/
 
-open CategoryTheory MonoidalCategory Category CochainComplex.DerivedTensor
+open _root_.CategoryTheory MonoidalCategory Category CochainComplex.DerivedTensor
 
 universe u
 
 namespace RingTheory.TorProducts
+open scoped _root_.RingTheory
 
 attribute [local instance] HasDerivedCategory.standard
 
@@ -62,7 +64,7 @@ public structure CohomologyTensorProduct
   /-- There are K-flat representatives for which `map` is induced by tensoring cocycles. -/
   maps_cocycles :
     ∃ (P Q : CochainComplex (ModuleCat R) ℤ)
-      (hP : P.KFlat) (hQ : Q.KFlat)
+      (hP : (Stacks.CochainComplex.KFlat P)) (hQ : (Stacks.CochainComplex.KFlat Q))
       (eP : DerivedCategory.Q.obj P ≅ K) (eQ : DerivedCategory.Q.obj Q ≅ L)
       (z : P.cycles i ⊗ Q.cycles j ⟶ (P ⊗ Q).cycles (i + j)),
       z ≫ (P ⊗ Q).iCycles (i + j) =
@@ -356,7 +358,7 @@ two cocycle classes to the class of their tensor. -/
 public lemma cohomologyTensorProduct_map_cocycles
     (K L : DObj R) (i j : ℤ) :
     ∃ (P Q : CochainComplex (ModuleCat R) ℤ)
-      (hP : P.KFlat) (hQ : Q.KFlat)
+      (hP : (Stacks.CochainComplex.KFlat P)) (hQ : (Stacks.CochainComplex.KFlat Q))
       (eP : DerivedCategory.Q.obj P ≅ K) (eQ : DerivedCategory.Q.obj Q ≅ L)
       (z : P.cycles i ⊗ Q.cycles j ⟶ (P ⊗ Q).cycles (i + j)),
       z ≫ (P ⊗ Q).iCycles (i + j) =
@@ -381,3 +383,4 @@ public lemma cohomologyTensorProduct_map_cocycles
 end RingTheory.TorProducts
 
 end
+end Stacks

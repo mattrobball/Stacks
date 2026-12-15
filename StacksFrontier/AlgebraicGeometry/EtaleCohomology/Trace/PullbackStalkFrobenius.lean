@@ -42,11 +42,11 @@ attribute [local instance] moduleCat_hasLimitsOfSize
 
 section PointHom
 
-variable {X X' : Scheme.{u}} (g : X' ⟶ X) {s t : GeometricPoint X'} (a : GeometricPoint.Hom s t)
+variable {X X' : Scheme.{u}} (g : X' ⟶ X) {s t : AlgebraicGeometry.GeometricPoint X'} (a : AlgebraicGeometry.GeometricPoint.Hom s t)
 
 /-- The morphism of image geometric points induced by a morphism of geometric points. -/
-def _root_.AlgebraicGeometry.GeometricPoint.Hom.map :
-    GeometricPoint.Hom (s.map g) (t.map g) where
+def _root_.Stacks.AlgebraicGeometry.GeometricPoint.Hom.map :
+    AlgebraicGeometry.GeometricPoint.Hom (s.map g) (t.map g) where
   hom := a.hom
   comm := by
     change a.hom ≫ t.hom ≫ g = s.hom ≫ g
@@ -57,8 +57,8 @@ precomposition by a morphism of geometric points. -/
 lemma pointSmallEtaleComapFiberIso_hom_app_smallEtalePointHom (W : X.Etale)
     (v : (Scheme.pointSmallEtale (t.hom ≫ g)).fiber.obj W) :
     (pointSmallEtaleComapFiberIso g s.hom).hom.app W
-        ((smallEtalePointHom X (a.map g)).hom.app W v) =
-      (smallEtalePointHom X' a).hom.app ((smallEtaleBaseChange g).obj W)
+        ((AlgebraicGeometry.smallEtalePointHom X (a.map g)).hom.app W v) =
+      (AlgebraicGeometry.smallEtalePointHom X' a).hom.app ((smallEtaleBaseChange g).obj W)
         ((pointSmallEtaleComapFiberIso g t.hom).hom.app W v) := by
   apply CategoryTheory.Over.OverMorphism.ext
   refine pullback.hom_ext ?_ ?_
@@ -66,8 +66,8 @@ lemma pointSmallEtaleComapFiberIso_hom_app_smallEtalePointHom (W : X.Etale)
     exact congrArg (a.hom ≫ ·)
       (pointSmallEtaleComapFiberIso_hom_app_left_fst g t.hom W v).symm
   · refine (CategoryTheory.Over.w ((pointSmallEtaleComapFiberIso g s.hom).hom.app W
-      ((smallEtalePointHom X (a.map g)).hom.app W v))).trans ?_
-    exact (CategoryTheory.Over.w ((smallEtalePointHom X' a).hom.app ((smallEtaleBaseChange g).obj W)
+      ((AlgebraicGeometry.smallEtalePointHom X (a.map g)).hom.app W v))).trans ?_
+    exact (CategoryTheory.Over.w ((AlgebraicGeometry.smallEtalePointHom X' a).hom.app ((smallEtaleBaseChange g).obj W)
         ((pointSmallEtaleComapFiberIso g t.hom).hom.app W v))).symm
 
 variable (Λ : Type r) [Ring Λ]
@@ -93,16 +93,16 @@ morphism `a : s ⟶ t` of geometric points of `X'`, the identification `(g⁻¹ 
 intertwines the actions of `a` on the stalks of `g⁻¹ F` and of `F`. -/
 theorem smallEtalePointHom_sheafFiber_comp_etaleModuleStalkPullbackIso_inv
     (F : EtaleModules.{u, r} Λ X) :
-    (smallEtalePointHom X (a.map g)).sheafFiber.app F ≫
+    (AlgebraicGeometry.smallEtalePointHom X (a.map g)).sheafFiber.app F ≫
         (etaleModuleStalkPullbackIso Λ g s.hom).inv.app F =
       (etaleModuleStalkPullbackIso Λ g t.hom).inv.app F ≫
-        (smallEtalePointHom X' a).sheafFiber.app ((etaleModuleInverseImage.{u, r} Λ g).obj F) := by
+        (AlgebraicGeometry.smallEtalePointHom X' a).sheafFiber.app ((etaleModuleInverseImage.{u, r} Λ g).obj F) := by
   refine Point.presheafFiber_hom_ext _ (fun W v => ?_)
-  have h₁ := toPresheafFiber_comp_sheafFiber_app Λ (smallEtalePointHom X (a.map g)) W v F
+  have h₁ := toPresheafFiber_comp_sheafFiber_app Λ (AlgebraicGeometry.smallEtalePointHom X (a.map g)) W v F
   have h₂ := toPresheafFiber_comp_etaleModuleStalkPullbackIso_inv Λ g s.hom F W
-    ((smallEtalePointHom X (a.map g)).hom.app W v)
+    ((AlgebraicGeometry.smallEtalePointHom X (a.map g)).hom.app W v)
   have h₃ := toPresheafFiber_comp_etaleModuleStalkPullbackIso_inv Λ g t.hom F W v
-  have h₄ := toPresheafFiber_comp_sheafFiber_app Λ (smallEtalePointHom X' a)
+  have h₄ := toPresheafFiber_comp_sheafFiber_app Λ (AlgebraicGeometry.smallEtalePointHom X' a)
     ((smallEtaleBaseChange g).obj W) ((pointSmallEtaleComapFiberIso g t.hom).hom.app W v)
     ((etaleModuleInverseImage.{u, r} Λ g).obj F)
   rw [pointSmallEtaleComapFiberIso_hom_app_smallEtalePointHom] at h₂
@@ -122,7 +122,7 @@ include hx in
 /-- The identification of the geometric point over `x` with the image under `g` of the geometric
 point over `x'`, when `x' ≫ g = x`. -/
 def rationalGeometricPointMapHom :
-    GeometricPoint.Hom (rationalGeometricPoint K x) ((rationalGeometricPoint K x').map g) where
+    AlgebraicGeometry.GeometricPoint.Hom (rationalGeometricPoint K x) ((rationalGeometricPoint K x').map g) where
   hom := 𝟙 _
   comm := by
     change 𝟙 _ ≫ (_ ≫ x') ≫ g = _ ≫ x
@@ -130,7 +130,7 @@ def rationalGeometricPointMapHom :
 
 /-- An isomorphism of points of a site induces an isomorphism of their fibre functors on
 sheaves. -/
-def _root_.CategoryTheory.GrothendieckTopology.Point.sheafFiberIsoOfIso {C : Type*} [Category* C]
+def _root_.Stacks.CategoryTheory.GrothendieckTopology.Point.sheafFiberIsoOfIso {C : Type*} [Category* C]
     {J : GrothendieckTopology C} {A : Type*} [Category* A] [HasColimitsOfSize.{u, u} A]
     {Φ₁ Φ₂ : Point.{u} J} (f : Φ₁ ≅ Φ₂) :
     Φ₂.sheafFiber (A := A) ≅ Φ₁.sheafFiber where
@@ -147,9 +147,9 @@ def rationalPointStalkPullbackIso :
     etaleModuleInverseImage.{u, r} Λ g ⋙ rationalPointStalkFunctor.{u, r} Λ K x' ≅
       rationalPointStalkFunctor.{u, r} Λ K x :=
   etaleModuleStalkPullbackIso Λ g (rationalGeometricPoint K x').hom ≪≫
-    Point.sheafFiberIsoOfIso (A := ModuleCat.{max (u + 1) r} Λ)
-      (@asIso _ _ _ _ (smallEtalePointHom X (rationalGeometricPointMapHom g K x' x hx))
-        (smallEtalePointHom_isIso _ _))
+    CategoryTheory.GrothendieckTopology.Point.sheafFiberIsoOfIso (A := ModuleCat.{max (u + 1) r} Λ)
+      (@asIso _ _ _ _ (AlgebraicGeometry.smallEtalePointHom X (rationalGeometricPointMapHom g K x' x hx))
+        (AlgebraicGeometry.smallEtalePointHom_isIso _ _))
 
 private lemma stalkIsoChase {C : Type*} [Category* C] {A B D : C} {m : B ⟶ B} {i : A ⟶ B}
     {i' : B ⟶ A} {P : A ⟶ A} {a₀ : B ⟶ D} {gx : D ⟶ D} (h₄ : m ≫ i' = i' ≫ P)
@@ -165,26 +165,26 @@ include hx in
 theorem galoisStalkAction_comp_rationalPointStalkPullbackIso_hom (σ : K ≃ₐ[k] K)
     (F : EtaleModules.{u, r} Λ X) :
     (Point.Hom.sheafFiber (A := ModuleCat.{max (u + 1) r} Λ)
-        (smallEtalePointHom X' (galoisPointHom K σ x'))).app
+        (AlgebraicGeometry.smallEtalePointHom X' (galoisPointHom K σ x'))).app
         ((etaleModuleInverseImage.{u, r} Λ g).obj F) ≫
       (rationalPointStalkPullbackIso Λ g K x' x hx).hom.app F =
     (rationalPointStalkPullbackIso Λ g K x' x hx).hom.app F ≫
       (Point.Hom.sheafFiber (A := ModuleCat.{max (u + 1) r} Λ)
-        (smallEtalePointHom X (galoisPointHom K σ x))).app F := by
+        (AlgebraicGeometry.smallEtalePointHom X (galoisPointHom K σ x))).app F := by
   let a := galoisPointHom K σ x'
   let a₀ := rationalGeometricPointMapHom g K x' x hx
-  let c : GeometricPoint.Hom (rationalGeometricPoint K x) ((rationalGeometricPoint K x').map g) :=
+  let c : AlgebraicGeometry.GeometricPoint.Hom (rationalGeometricPoint K x) ((rationalGeometricPoint K x').map g) :=
     ⟨Spec.map (CommRingCat.ofHom σ.toAlgHom.toRingHom), by
       change _ ≫ (_ ≫ x') ≫ g = _ ≫ x
       rw [Category.assoc, hx, ← Category.assoc, ← Spec.map_comp]
       congr 2
       ext y
       exact σ.commutes y⟩
-  have h₁ : smallEtalePointHom X c = smallEtalePointHom X (galoisPointHom K σ x) ≫
-      smallEtalePointHom X a₀ :=
+  have h₁ : AlgebraicGeometry.smallEtalePointHom X c = AlgebraicGeometry.smallEtalePointHom X (galoisPointHom K σ x) ≫
+      AlgebraicGeometry.smallEtalePointHom X a₀ :=
     smallEtalePointHom_comp _ _ _ (Category.comp_id _).symm
-  have h₂ : smallEtalePointHom X c = smallEtalePointHom X a₀ ≫
-      smallEtalePointHom X (a.map g) :=
+  have h₂ : AlgebraicGeometry.smallEtalePointHom X c = AlgebraicGeometry.smallEtalePointHom X a₀ ≫
+      AlgebraicGeometry.smallEtalePointHom X (a.map g) :=
     smallEtalePointHom_comp _ _ _ (Category.id_comp _).symm
   have h₃ := congrArg (fun f => (Point.Hom.sheafFiber (A := ModuleCat.{max (u + 1) r} Λ)
     (J := X.smallEtaleTopology) f).app F) (h₁.symm.trans h₂)

@@ -54,11 +54,12 @@ power formed at the wrong one is not the one the sectionwise exterior algebra ta
 * [Stacks Project, Tag 062L](https://stacks.math.columbia.edu/tag/062L)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory Opposite
+open _root_.CategoryTheory Opposite
 
-open scoped ExteriorAlgebra
+open scoped _root_.ExteriorAlgebra
 
 universe u v w
 
@@ -79,6 +80,7 @@ theorem Module.Basis.repr_map_of_map_basis {ι : Type*} [Finite ι] {R S M N : T
   rw [Finset.sum_congr rfl fun j _ => h j, b'.repr_sum_self]
 
 namespace PresheafOfModules
+open scoped _root_.PresheafOfModules
 
 variable {C : Type u} [Category.{v} C] (O : Cᵒᵖ ⥤ CommRingCat.{w})
 
@@ -174,3 +176,4 @@ theorem map_exteriorFinFreeBasis (r n : ℕ) {A B : Cᵒᵖ} (g : A ⟶ B)
 end PresheafOfModules
 
 end
+end Stacks

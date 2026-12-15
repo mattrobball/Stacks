@@ -27,8 +27,9 @@ inclusion `g⁻¹ℱ ⟶ g⁻¹𝒪_{𝒞'}`, sends the class of a local section
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
-open AlgebraicGeometry (RingedSite RingedToposHom)
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
+open _root_.Stacks.AlgebraicGeometry (RingedSite RingedToposHom)
 open Stacks.Sheaves.ToposPushforward (inverseImageCommRingFunctor)
 
 universe u v' u' w'
@@ -42,20 +43,20 @@ lemma sectionsFunctor_map_moduleSheafFunctor_comp_comp {C : Type u} [Category.{u
     {R R' : Sheaf J RingCat.{u}} (α β : R ⟶ R') {M Q' : SheafOfModules.{u} R}
     {N P : SheafOfModules.{u} R'} (z : M ⟶ (SheafOfModules.restrictScalars α).obj N)
     (h : N ⟶ P) (k : (SheafOfModules.restrictScalars β).obj P ⟶ Q') (V : Cᵒᵖ)
-    (x : (Sheaf.sectionsFunctor J V).obj ((Sheaf.moduleSheafFunctor R).obj M)) :
+    (x : (CategoryTheory.Sheaf.sectionsFunctor J V).obj ((CategoryTheory.Sheaf.moduleSheafFunctor R).obj M)) :
     @Eq ↥(Q'.val.obj V)
-      ((Sheaf.sectionsFunctor J V).map ((Sheaf.moduleSheafFunctor R).map z ≫
+      ((CategoryTheory.Sheaf.sectionsFunctor J V).map ((CategoryTheory.Sheaf.moduleSheafFunctor R).map z ≫
         eqToHom (Stacks.Sheaves.RingedToposModules.moduleSheaf_restrictScalars α N) ≫
-          (Sheaf.moduleSheafFunctor R').map h ≫
+          (CategoryTheory.Sheaf.moduleSheafFunctor R').map h ≫
             eqToHom (Stacks.Sheaves.RingedToposModules.moduleSheaf_restrictScalars β P).symm ≫
-              (Sheaf.moduleSheafFunctor R).map k) x)
+              (CategoryTheory.Sheaf.moduleSheafFunctor R).map k) x)
       (k.val.app V (h.val.app V (z.val.app V x))) :=
   rfl
 
 open Stacks.Sites.Conormal
 open Stacks.Sheaves.RingedToposModules (inverseImageModules moduleSheaf_restrictScalars
   conormalClassHom)
-open RingedToposExtensionProblem (ofTrivialBase)
+open _root_.Stacks.Deformation.ToposThickening.RingedToposExtensionProblem (ofTrivialBase)
 
 
 variable {Y X : RingedSite.{u, u, u}} {B : RingedSite.{u', v', w'}}
@@ -74,19 +75,19 @@ variable {Y X : RingedSite.{u, u, u}} {B : RingedSite.{u', v', w'}}
 /-- **The class map of the reduction, followed by the identification `ℐ/ℐ² ≅ ℱ` and the inclusion
 `ℱ ⟶ 𝒪_{𝒞'}`, is the inclusion `ℐ ⟶ 𝒪_{𝒞'}`**, on underlying sheaves of sets. -/
 theorem conormalClassHom_comp_kernelConormalToModule_comp_kernelInclSheafSets :
-    (Sheaf.moduleSheafFunctor (Stacks.SheafOfModules.Tensor.ringSheaf Q.extension)).map
+    (CategoryTheory.Sheaf.moduleSheafFunctor (Stacks.SheafOfModules.Tensor.ringSheaf Q.extension)).map
         (conormalClassHom.{u, u, u} Q.reduction) ≫
       eqToHom (moduleSheaf_restrictScalars (presentationRingHom.{u, u, u} X.J Q.reduction)
         (conormalModule.{u, u, u} X.J Q.reduction)) ≫
-      (Sheaf.moduleSheafFunctor (Stacks.SheafOfModules.Tensor.ringSheaf X.O)).map
+      (CategoryTheory.Sheaf.moduleSheafFunctor (Stacks.SheafOfModules.Tensor.ringSheaf X.O)).map
         Q.kernelConormalToModule ≫
       eqToHom (moduleSheaf_restrictScalars
         ((sheafCompose X.J (forget₂ CommRingCat.{u} RingCat.{u})).map Q.reduction) F).symm ≫
       kernelInclSheafSets Q =
-    (Sheaf.moduleSheafFunctor (Stacks.SheafOfModules.Tensor.ringSheaf Q.extension)).map
+    (CategoryTheory.Sheaf.moduleSheafFunctor (Stacks.SheafOfModules.Tensor.ringSheaf Q.extension)).map
       (SheafOfModules.kerIota (presentationModuleHom.{u, u, u} X.J
         (presentationRingHom.{u, u, u} X.J Q.reduction))) := by
-  refine Sheaf.hom_ext_sections fun V t ↦ ?_
+  refine CategoryTheory.Sheaf.hom_ext_sections fun V t ↦ ?_
   have hy := coe_mem_kernelIdeal.{u, u, u} X.J Q.reduction
     (presentationRingHom.{u, u, u} X.J Q.reduction) rfl V t
   have h₁ := conormalModuleHomEquivOf_app_conormalClass.{u, u, u} X.J Q.reduction
@@ -108,11 +109,11 @@ lemma sectionsFunctor_map_functor_map_comp_eqToHom_comp {C D : Type u} [Category
     [Category.{u} D] {J : GrothendieckTopology C} {K : GrothendieckTopology D}
     (Φ : Sheaf K (Type u) ⥤ Sheaf J (Type u)) {X₁ X₂ X₃ X₅ : Sheaf K (Type u)}
     (a : X₁ ⟶ X₂) (b : X₂ ⟶ X₃) (p : X₃ = X₃) (c : X₃ ⟶ X₅) (U : Cᵒᵖ)
-    (v : (Sheaf.sectionsFunctor J U).obj (Φ.obj X₁)) :
-    (Sheaf.sectionsFunctor J U).map (Φ.map (a ≫ b ≫ eqToHom p ≫ c)) v =
-      (Sheaf.sectionsFunctor J U).map (Φ.map c)
-        ((Sheaf.sectionsFunctor J U).map (Φ.map b)
-          ((Sheaf.sectionsFunctor J U).map (Φ.map a) v)) := by
+    (v : (CategoryTheory.Sheaf.sectionsFunctor J U).obj (Φ.obj X₁)) :
+    (CategoryTheory.Sheaf.sectionsFunctor J U).map (Φ.map (a ≫ b ≫ eqToHom p ≫ c)) v =
+      (CategoryTheory.Sheaf.sectionsFunctor J U).map (Φ.map c)
+        ((CategoryTheory.Sheaf.sectionsFunctor J U).map (Φ.map b)
+          ((CategoryTheory.Sheaf.sectionsFunctor J U).map (Φ.map a) v)) := by
   rw [eqToHom_refl, Category.id_comp, Φ.map_comp, Φ.map_comp, Functor.map_comp, Functor.map_comp]
   rfl
 
@@ -146,7 +147,7 @@ theorem invKernelIncl_inverseImageConormalSheafIso_inv (U : Y.Cᵒᵖ)
   let y : ↥((idealSheaf.{u, u, u} Y.J
       (Stacks.Sheaves.RingedToposModules.inverseImagePresentationRingHom.{u, u, u, u, u, u}
         g.toToposHom Q.reduction)).val.obj U) := ⟨x.val, hx⟩
-  have v1 := congrArg (fun m ↦ (Sheaf.sectionsFunctor Y.J U).map m y)
+  have v1 := congrArg (fun m ↦ (CategoryTheory.Sheaf.sectionsFunctor Y.J U).map m y)
     (Stacks.Sheaves.RingedToposModules.inverseImageIdealIso_inv_comp_inverseImage_conormalClassHom.{
       u, u, u, u, u, u}
       g.toToposHom Q.reduction)
@@ -164,32 +165,32 @@ theorem invKernelIncl_inverseImageConormalSheafIso_inv (U : Y.Cᵒᵖ)
     (Stacks.Sheaves.RingedToposModules.inverseImageRingMap_presentationRingHom.{u, u, u, u, u, u}
       g.toToposHom Q.reduction)
     (g.toToposHom.inverseImageRing.obj Q.extension) (𝟙 _) _ (𝟙 _) U y x rfl
-  have v4 := fun w ↦ congrArg (fun m ↦ (Sheaf.sectionsFunctor Y.J U).map m w)
+  have v4 := fun w ↦ congrArg (fun m ↦ (CategoryTheory.Sheaf.sectionsFunctor Y.J U).map m w)
     (Stacks.Sheaves.RingedToposModules.moduleSheafFunctor_map_inverseImageModules_map g.toToposHom
       (Stacks.SheafOfModules.Tensor.ringSheaf X.O) Q.kernelConormalToModule)
-  have H := congrArg (fun m ↦ (Sheaf.sectionsFunctor Y.J U).map (g.toToposHom.inverseImage.map m)
-      ((Sheaf.sectionsFunctor Y.J U).map ((Sheaf.moduleSheafFunctor
+  have H := congrArg (fun m ↦ (CategoryTheory.Sheaf.sectionsFunctor Y.J U).map (g.toToposHom.inverseImage.map m)
+      ((CategoryTheory.Sheaf.sectionsFunctor Y.J U).map ((CategoryTheory.Sheaf.moduleSheafFunctor
         (Stacks.SheafOfModules.Tensor.ringSheaf
           (g.toToposHom.inverseImageRing.obj Q.extension))).map
           (Stacks.Sheaves.RingedToposModules.inverseImageIdealIso.{u, u, u, u, u, u}
             g.toToposHom Q.reduction).inv) y))
     ((Category.assoc _ _ _).trans
       (conormalClassHom_comp_kernelConormalToModule_comp_kernelInclSheafSets Q))
-  have hι := congrArg (fun m ↦ (Sheaf.sectionsFunctor Y.J U).map m y)
+  have hι := congrArg (fun m ↦ (CategoryTheory.Sheaf.sectionsFunctor Y.J U).map m y)
     (Stacks.Sheaves.RingedToposModules.moduleSheafFunctor_map_inverseImageIdealIso_inv_comp.{u, u,
       u, u, u, u}
       g.toToposHom Q.extension Q.reduction)
   have L := sectionsFunctor_map_functor_map_comp_eqToHom_comp g.toToposHom.inverseImage
-    ((Sheaf.moduleSheafFunctor (Stacks.SheafOfModules.Tensor.ringSheaf Q.extension)).map
+    ((CategoryTheory.Sheaf.moduleSheafFunctor (Stacks.SheafOfModules.Tensor.ringSheaf Q.extension)).map
         (conormalClassHom.{u, u, u} Q.reduction) ≫
       eqToHom (moduleSheaf_restrictScalars (presentationRingHom.{u, u, u} X.J Q.reduction)
         (conormalModule.{u, u, u} X.J Q.reduction)))
-    ((Sheaf.moduleSheafFunctor (Stacks.SheafOfModules.Tensor.ringSheaf X.O)).map
+    ((CategoryTheory.Sheaf.moduleSheafFunctor (Stacks.SheafOfModules.Tensor.ringSheaf X.O)).map
         Q.kernelConormalToModule)
     (moduleSheaf_restrictScalars
         ((sheafCompose X.J (forget₂ CommRingCat.{u} RingCat.{u})).map Q.reduction) F).symm
     (kernelInclSheafSets Q) U
-    ((Sheaf.sectionsFunctor Y.J U).map ((Sheaf.moduleSheafFunctor
+    ((CategoryTheory.Sheaf.sectionsFunctor Y.J U).map ((CategoryTheory.Sheaf.moduleSheafFunctor
         (Stacks.SheafOfModules.Tensor.ringSheaf
           (g.toToposHom.inverseImageRing.obj Q.extension))).map
           (Stacks.Sheaves.RingedToposModules.inverseImageIdealIso.{u, u, u, u, u, u}
@@ -197,11 +198,12 @@ theorem invKernelIncl_inverseImageConormalSheafIso_inv (U : Y.Cᵒᵖ)
   have E := (congrArg ((Stacks.Sheaves.RingedToposModules.inverseImageConormalIso.{u, u, u, u, u, u}
     g.toToposHom Q.reduction).inv.val.app U) v3).symm.trans (v2.symm.trans v1.symm)
   refine (invKernelIncl_val_app Q g U _).trans ?_
-  refine (congrArg ((Sheaf.sectionsFunctor Y.J U).map
+  refine (congrArg ((CategoryTheory.Sheaf.sectionsFunctor Y.J U).map
     (g.toToposHom.inverseImage.map (kernelInclSheafSets Q))) ((v4 _).trans
-      (congrArg ((Sheaf.sectionsFunctor Y.J U).map (g.toToposHom.inverseImage.map
-        ((Sheaf.moduleSheafFunctor (Stacks.SheafOfModules.Tensor.ringSheaf X.O)).map
+      (congrArg ((CategoryTheory.Sheaf.sectionsFunctor Y.J U).map (g.toToposHom.inverseImage.map
+        ((CategoryTheory.Sheaf.moduleSheafFunctor (Stacks.SheafOfModules.Tensor.ringSheaf X.O)).map
           Q.kernelConormalToModule))) E))).trans ?_
   exact L.symm.trans (H.trans hι)
 
 end Deformation.ToposThickening.InverseImageExtension
+end Stacks

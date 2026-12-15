@@ -28,7 +28,8 @@ category of sets in the guise of `Type w` (which is `Sh(pt)`).
 
 @[expose] public section
 
-open CategoryTheory Limits
+namespace Stacks
+open _root_.CategoryTheory Limits
 
 /-- A *morphism of topoi* `f : E → F` is the data of a *pushforward* `f_* : E ⥤ F`, an *inverse
 image* `f⁻¹ : F ⥤ E`, an adjunction `f⁻¹ ⊣ f_*`, and the requirement that `f⁻¹` be left exact, i.e.
@@ -99,10 +100,11 @@ functor `u_s` on sheaves of sets is exact, the pair `(f⁻¹ = u_s, f_* = u^s)` 
 noncomputable def CategoryTheory.Functor.IsMorphismOfSites.morphismOfTopoi
     {C : Type w} [SmallCategory C] {D : Type w} [SmallCategory D]
     {J : GrothendieckTopology C} {K : GrothendieckTopology D} {u : C ⥤ D}
-    (h : u.IsMorphismOfSites J K) :
+    (h : (IsMorphismOfSites u J K)) :
     MorphismOfTopoi (Sheaf K (Type w)) (Sheaf J (Type w)) :=
   haveI := h.isContinuous
   { pushforward := u.sheafPushforwardContinuous (Type w) J K
     inverseImage := u.sheafPullback (Type w) J K
     adj := u.sheafAdjunctionContinuous (Type w) J K
     preservesFiniteLimits := h.preservesFiniteLimits }
+end Stacks

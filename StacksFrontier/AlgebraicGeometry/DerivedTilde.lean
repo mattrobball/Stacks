@@ -27,18 +27,20 @@ follows from `CategoryTheory.ObjectProperty.isTriangulated_lift`.
 -/
 
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe w₁ w₂ u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- Derived sheafification on an affine scheme is exact as a functor of triangulated
 categories. -/
 instance derivedTilde_isTriangulated (R : CommRingCat.{u})
-    [HasDerivedCategory.{w₁} (ModuleCat.{u} R)] [HasDerivedCategory.{w₂} (Spec R).Modules] :
+    [HasDerivedCategory.{w₁} (ModuleCat.{u} R)] [HasDerivedCategory.{w₂} (AlgebraicGeometry.Spec R).Modules] :
     (derivedTilde R).IsTriangulated := by
   rw [Functor.isTriangulated_iff_comp_right (derivedTildeCompι R)]
   infer_instance
@@ -46,3 +48,4 @@ instance derivedTilde_isTriangulated (R : CommRingCat.{u})
 end AlgebraicGeometry
 
 end
+end Stacks

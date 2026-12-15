@@ -78,12 +78,12 @@ a finite locally free module: `g^* R^q π_* 𝒪_{𝐏(E)}(d) ⟶ R^q π'_*(b^* 
 R^q π'_* 𝒪_{𝐏(E')}(d)`. -/
 public def bundleTwistBaseChange (q : ℕ) (d : ℤ) :
     (Scheme.Modules.pullback g).obj
-        (((Scheme.Modules.pushforward
-            (relativeProj (bundleAlgebra E hfree)).toBase).rightDerivedPlus (q : ℤ)).obj
+        (((CategoryTheory.Functor.rightDerivedPlus (Scheme.Modules.pushforward
+            (relativeProj (bundleAlgebra E hfree)).toBase) (q : ℤ))).obj
           (D.algebra.piece d)) ⟶
-      ((Scheme.Modules.pushforward (relativeProj (bundleAlgebra E'
-          (isFiniteLocallyFreeOfRank_of_iso_pullback g E hfree E' hE))).toBase).rightDerivedPlus
-        (q : ℤ)).obj (D'.algebra.piece d) :=
+      ((CategoryTheory.Functor.rightDerivedPlus (Scheme.Modules.pushforward (relativeProj (bundleAlgebra E'
+          (isFiniteLocallyFreeOfRank_of_iso_pullback g E hfree E' hE))).toBase)
+        (q : ℤ))).obj (D'.algebra.piece d) :=
   haveI := isQuasicoherent_of_isFiniteLocallyFreeOfRank E hfree
   haveI := isQuasicoherent_of_isFiniteLocallyFreeOfRank E'
     (isFiniteLocallyFreeOfRank_of_iso_pullback g E hfree E' hE)

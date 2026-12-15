@@ -30,6 +30,7 @@ use its homogeneous composition and differential without transporting through an
 
 @[expose] public section
 
+namespace Stacks
 namespace DGCategory
 
 universe u v w
@@ -71,3 +72,4 @@ public structure BinaryBiproductData {R : Type w} [CommRing R] (A : DGCategory.{
       A.id pt
 
 end DGCategory
+end Stacks

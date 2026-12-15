@@ -76,13 +76,14 @@ shift of a morphism enters.
   of a Hom complex with a morphism of the homotopy category.
 -/
 
+namespace Stacks
 @[expose] public section
 
 namespace DGCategory
 
 universe v u r
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 namespace RightModule
 
@@ -253,3 +254,4 @@ end RightModule
 end DGCategory
 
 end
+end Stacks

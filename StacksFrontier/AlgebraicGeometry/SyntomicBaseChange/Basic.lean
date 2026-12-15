@@ -42,13 +42,15 @@ reduces the statement to the ring-level base change
 
 @[expose] public section
 
+namespace Stacks
 open CategoryTheory CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
-variable {X' X S' S : Scheme.{u}}
+variable {X' X S' S : AlgebraicGeometry.Scheme.{u}}
 
 /-- **The closed-fibre complete-intersection condition is insensitive to base change.**  Let
 `f : X ⟶ S` be locally of finite type and let the square `g'`, `f'`, `f`, `g` be cartesian, so
@@ -60,10 +62,10 @@ This is the pointwise form of Stacks Lemma 02V3; the proof reads both sides in a
 adapted to the square and applies Stacks Lemma 00SI. -/
 theorem isCompleteIntersectionFibreAt_baseChange_iff
     (g' : X' ⟶ X) (f' : X' ⟶ S') (f : X ⟶ S) (g : S' ⟶ S) (hpb : IsPullback g' f' f g)
-    [LocallyOfFiniteType f] (x' : X') :
+    [AlgebraicGeometry.LocallyOfFiniteType f] (x' : X') :
     IsCompleteIntersectionFibreAt f' x' ↔ IsCompleteIntersectionFibreAt f (g' x') := by
   have hw (y : X') : f (g' y) = g (f' y) := by
-    rw [← Scheme.Hom.comp_apply, ← Scheme.Hom.comp_apply, hpb.w]
+    rw [← AlgebraicGeometry.Scheme.Hom.comp_apply, ← AlgebraicGeometry.Scheme.Hom.comp_apply, hpb.w]
   -- the three affine charts, and the fourth one they force
   obtain ⟨-, ⟨US, hUS, rfl⟩, hsUS, -⟩ := S.isBasis_affineOpens.exists_subset_of_mem_open
     (Set.mem_univ (f (g' x'))) isOpen_univ
@@ -75,11 +77,11 @@ theorem isCompleteIntersectionFibreAt_baseChange_iff
     hsUS' (US.is_open'.preimage g.continuous)
   have hUSX : UX ≤ f ⁻¹ᵁ US := hUSX₀
   have hUST : UT ≤ g ⁻¹ᵁ US := hUST₀
-  have : IsAffine _ := hUS
-  have : IsAffine _ := hUT
-  have : IsAffine _ := hUX
-  have hUY : IsAffineOpen (g' ⁻¹ᵁ UX ⊓ f' ⁻¹ᵁ UT) :=
-    .of_isIso (Scheme.Hom.isPullback_resLE hpb hUST hUSX rfl).isoPullback.hom
+  have : AlgebraicGeometry.IsAffine _ := hUS
+  have : AlgebraicGeometry.IsAffine _ := hUT
+  have : AlgebraicGeometry.IsAffine _ := hUX
+  have hUY : AlgebraicGeometry.IsAffineOpen (g' ⁻¹ᵁ UX ⊓ f' ⁻¹ᵁ UT) :=
+    .of_isIso (AlgebraicGeometry.Scheme.Hom.isPullback_resLE hpb hUST hUSX rfl).isoPullback.hom
   have hxUY : x' ∈ g' ⁻¹ᵁ UX ⊓ f' ⁻¹ᵁ UT := ⟨hxUX, hxUT⟩
   have hUYX : g' ⁻¹ᵁ UX ⊓ f' ⁻¹ᵁ UT ≤ g' ⁻¹ᵁ UX := inf_le_left
   have hUYT : g' ⁻¹ᵁ UX ⊓ f' ⁻¹ᵁ UT ≤ f' ⁻¹ᵁ UT := inf_le_right
@@ -92,7 +94,7 @@ theorem isCompleteIntersectionFibreAt_baseChange_iff
     ((f'.appLE UT _ hUYT).hom.comp (g.appLE US UT hUST).hom).toAlgebra
   have hcomm : f.appLE US UX hUSX ≫ g'.appLE UX _ hUYX
       = g.appLE US UT hUST ≫ f'.appLE UT _ hUYT := by
-    simp only [Scheme.Hom.appLE_comp_appLE, hpb.w]
+    simp only [AlgebraicGeometry.Scheme.Hom.appLE_comp_appLE, hpb.w]
   have : IsScalarTower Γ(S, US) Γ(S', UT) Γ(X', g' ⁻¹ᵁ UX ⊓ f' ⁻¹ᵁ UT) :=
     .of_algebraMap_eq fun _ ↦ rfl
   have : IsScalarTower Γ(S, US) Γ(X, UX) Γ(X', g' ⁻¹ᵁ UX ⊓ f' ⁻¹ᵁ UT) :=
@@ -100,8 +102,8 @@ theorem isCompleteIntersectionFibreAt_baseChange_iff
   -- the chart square is a pushout square
   have : Algebra.IsPushout Γ(S, US) Γ(S', UT) Γ(X, UX) Γ(X', g' ⁻¹ᵁ UX ⊓ f' ⁻¹ᵁ UT) := by
     rw [← CommRingCat.isPushout_iff_isPushout]
-    exact ((isIso_pushoutSection_iff hpb hUST hUSX rfl).mp
-      (isIso_pushoutSection_of_isAffineOpen hpb hUST hUSX rfl hUS hUT hUX)).flip
+    exact ((AlgebraicGeometry.isIso_pushoutSection_iff hpb hUST hUSX rfl).mp
+      (AlgebraicGeometry.isIso_pushoutSection_of_isAffineOpen hpb hUST hUSX rfl hUS hUT hUX)).flip
   have : Algebra.FiniteType Γ(S, US) Γ(X, UX) := f.finiteType_appLE hUS hUX hUSX
   -- the four primes, and the three `LiesOver` relations between them
   have hqp := liesOver_primeIdealOf_appLE f hUS hUX hUSX hxUX
@@ -128,10 +130,10 @@ where `f` is syntomic. -/
 @[stacks 02V3 "syntomic locus"]
 theorem syntomicLocus_eq_preimage
     (g' : X' ⟶ X) (f' : X' ⟶ S') (f : X ⟶ S) (g : S' ⟶ S) (hpb : IsPullback g' f' f g)
-    [Flat f] [LocallyOfFinitePresentation f] :
+    [AlgebraicGeometry.Flat f] [AlgebraicGeometry.LocallyOfFinitePresentation f] :
     {x' : X' | IsSyntomicAt f' x'} = g' ⁻¹' {x : X | IsSyntomicAt f x} := by
-  have : Flat f' := MorphismProperty.of_isPullback hpb ‹Flat f›
-  have : LocallyOfFinitePresentation f' := MorphismProperty.of_isPullback hpb ‹_›
+  have : AlgebraicGeometry.Flat f' := MorphismProperty.of_isPullback hpb ‹AlgebraicGeometry.Flat f›
+  have : AlgebraicGeometry.LocallyOfFinitePresentation f' := MorphismProperty.of_isPullback hpb ‹_›
   ext x'
   rw [Set.mem_preimage, Set.mem_ofPred_eq, Set.mem_ofPred_eq,
     isSyntomicAt_iff_isCompleteIntersectionFibreAt f' x',
@@ -139,3 +141,4 @@ theorem syntomicLocus_eq_preimage
   exact isCompleteIntersectionFibreAt_baseChange_iff g' f' f g hpb x'
 
 end AlgebraicGeometry
+end Stacks

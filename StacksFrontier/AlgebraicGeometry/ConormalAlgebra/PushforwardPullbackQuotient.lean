@@ -101,7 +101,7 @@ open Stacks.AlgebraicGeometry.IdealPowerComparison
 
 universe u
 
-attribute [local instance] AlgebraicGeometry.sectionsModuleΓSheaf
+attribute [local instance] Stacks.AlgebraicGeometry.sectionsModuleΓSheaf
 
 namespace Stacks.AlgebraicGeometry.IdealPowerColimit
 

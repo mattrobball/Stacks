@@ -77,15 +77,17 @@ that are used are already covered in the tree.
 * [Stacks Project, Tag 01XZ](https://stacks.math.columbia.edu/tag/01XZ)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     (X : AlgebraicSpaces B S hS)
     (M : SheafOfModules.{u} (structureRingSheaf B S hS X))
 
@@ -105,11 +107,11 @@ sections with those of `M` over the étale chart
 `AlgebraicGeometry.Space.openChartOfComparison … W`, whose scheme is affine by
 `AlgebraicGeometry.Space.isAffine_chartScheme_openChartOfComparison`. -/
 theorem finitePresentation_sections_chartSchemeModule
-    (hM : M.IsQuasicoherentOnSite) (hfp : SheafOfModules.IsFinitePresentationOnSite M)
-    (V : SmallEtale B S hS X.obj) {W : (chartScheme V).Opens} (hW : IsAffineOpen W) :
+    (hM : (SheafOfModules.IsQuasicoherentOnSite M)) (hfp : SheafOfModules.IsFinitePresentationOnSite M)
+    (V : SmallEtale B S hS X.obj) {W : (chartScheme V).Opens} (hW : AlgebraicGeometry.IsAffineOpen W) :
     Module.FinitePresentation ((chartScheme V).ringCatSheaf.obj.obj (op W))
       ((chartSchemeModule B S hS X M hM V).val.obj (op W)) := by
-  let U := _root_.AlgebraicGeometry.SmallEtale.opensObj (associatedBigEtaleSite B) (chartScheme V)
+  let U := AlgebraicGeometry.SmallEtale.opensObj (associatedBigEtaleSite B) (chartScheme V)
     (chartFppfObject B S hS X V).left.property W
   have h0 := module_finitePresentation_sections_of_isFinitePresentationOnSite
     (B := B) (S := S) (hS := hS) (F := X.obj) (hF := X.property) M
@@ -138,10 +140,10 @@ theorem finitePresentation_sections_chartSchemeModule
     U
     (Stacks.SheafOfModules.bijective_reindexBackSharp_app _ _ _) h2
   have h4 := Stacks.SheafOfModules.finitePresentation_sections_pushforward
-    (_root_.AlgebraicGeometry.SmallEtale.structureMap (associatedBigEtaleSite B) (chartScheme V)
+    (AlgebraicGeometry.SmallEtale.structureMap (associatedBigEtaleSite B) (chartScheme V)
       (chartFppfObject B S hS X V).left.property)
     (chartSchemeEtaleModule B S hS X M hM V) W
-    (_root_.AlgebraicGeometry.SmallEtale.bijective_structureMap_hom_app _ _ _ _) h3
+    (AlgebraicGeometry.SmallEtale.bijective_structureMap_hom_app _ _ _ _) h3
   exact Stacks.SheafOfModules.finitePresentation_sections_of_iso
     (chartSchemeModuleIsoRestrictModule B S hS X M hM V) W h4
 
@@ -152,7 +154,7 @@ presentation on every étale scheme chart.**  The affine opens of the chart's sc
 over each of them the sections of the chart restriction form a finitely presented module, so the
 implication (5) ⇒ (3) of Stacks 01XZ applies. -/
 theorem isFinitePresentation_chartSchemeModule
-    (hM : M.IsQuasicoherentOnSite) (hfp : SheafOfModules.IsFinitePresentationOnSite M)
+    (hM : (SheafOfModules.IsQuasicoherentOnSite M)) (hfp : SheafOfModules.IsFinitePresentationOnSite M)
     (V : SmallEtale B S hS X.obj) :
     SheafOfModules.IsFinitePresentation (chartSchemeModule B S hS X M hM V) :=
   have _hq : SheafOfModules.IsQuasicoherent (chartSchemeModule B S hS X M hM V) :=
@@ -167,3 +169,4 @@ theorem isFinitePresentation_chartSchemeModule
 end AlgebraicGeometry.Space
 
 end
+end Stacks

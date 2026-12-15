@@ -115,13 +115,13 @@ theorem exists_retract_sheafFiber_skyscraper_module
       N'.Acyclic ∧ i ≫ p = 𝟙 N := by
   have := _root_.Stacks.Cohomology.CechDeltaFunctor.moduleCatHasExactProducts.{r, max (u + 1) r} Λ
   refine ⟨(Φ.skyscraperSheafFunctor.mapHomologicalComplex (ComplexShape.up ℤ)).obj N,
-    { f n := Φ.skyscraperSection.app (N.X n)
-      comm' i j _ := (Φ.skyscraperSection.naturality (N.d i j)).symm },
+    { f n := (CategoryTheory.GrothendieckTopology.Point.skyscraperSection Φ).app (N.X n)
+      comm' i j _ := ((CategoryTheory.GrothendieckTopology.Point.skyscraperSection Φ).naturality (N.d i j)).symm },
     { f n := Φ.skyscraperSheafAdjunction.counit.app (N.X n)
       comm' i j _ := (Φ.skyscraperSheafAdjunction.counit.naturality (N.d i j)).symm },
-    hN.map Φ.skyscraperSheafFunctor, ?_⟩
+    (HomologicalComplex.Acyclic.map (hM := hN) Φ.skyscraperSheafFunctor), ?_⟩
   refine HomologicalComplex.hom_ext _ _ fun n => ?_
-  exact Φ.skyscraperSection_comp_counit (N.X n)
+  exact (CategoryTheory.GrothendieckTopology.Point.skyscraperSection_comp_counit Φ (N.X n))
 
 /-- **The stalk of a K-flat complex of étale sheaves of `Λ`-modules is K-flat**
 ([Stacks, Tag 06YB]), for the tensor product of `Λ`-modules. -/
@@ -155,7 +155,7 @@ complex whose stalks at the residue geometric points are K-flat for the tensor p
 theorem kFlat_etaleModule_of_forall_kFlat_sheafFiber
     (P : CochainComplex (EtaleModules.{u, r} Λ X) ℤ)
     (h : ∀ x : X, KFlat (curriedTensor (ModuleCat.{max (u + 1) r} Λ))
-      ((((Scheme.pointSmallEtale (residueGeometricPoint X x)).ulift.{max (u + 1) r}).sheafFiber
+      ((((CategoryTheory.GrothendieckTopology.Point.ulift.{max (u + 1) r} (Scheme.pointSmallEtale (residueGeometricPoint X x)))).sheafFiber
         |>.mapHomologicalComplex (ComplexShape.up ℤ)).obj P)) :
     KFlat (etaleModuleTensor.{u, r} Λ X) P :=
   kFlat_of_forall_kFlat_map_of_monoidal (A := EtaleModules.{u, r} Λ X)
@@ -169,7 +169,7 @@ stalks.** -/
 theorem kFlatLeft_etaleModule_of_forall_kFlatLeft_sheafFiber
     (P : CochainComplex (EtaleModules.{u, r} Λ X) ℤ)
     (h : ∀ x : X, KFlatLeft (curriedTensor (ModuleCat.{max (u + 1) r} Λ))
-      ((((Scheme.pointSmallEtale (residueGeometricPoint X x)).ulift.{max (u + 1) r}).sheafFiber
+      ((((CategoryTheory.GrothendieckTopology.Point.ulift.{max (u + 1) r} (Scheme.pointSmallEtale (residueGeometricPoint X x)))).sheafFiber
         |>.mapHomologicalComplex (ComplexShape.up ℤ)).obj P)) :
     KFlatLeft (etaleModuleTensor.{u, r} Λ X) P :=
   kFlatLeft_of_forall_kFlatLeft_map_of_monoidal (A := EtaleModules.{u, r} Λ X)
@@ -188,9 +188,9 @@ variable {X Y : Scheme.{u}} (f : X ⟶ Y)
 étale sheaves of `Λ`-modules is the stalk of that complex at `s ≫ f`. -/
 noncomputable def sheafFiberEtaleModuleInverseImageComplexIso {Ω : Type u} [Field Ω]
     [IsSepClosed Ω] (s : Spec (.of Ω) ⟶ X) (P : CochainComplex (EtaleModules.{u, r} Λ Y) ℤ) :
-    ((((Scheme.pointSmallEtale (s ≫ f)).ulift.{max (u + 1) r}).sheafFiber.mapHomologicalComplex
+    ((((CategoryTheory.GrothendieckTopology.Point.ulift.{max (u + 1) r} (Scheme.pointSmallEtale (s ≫ f)))).sheafFiber.mapHomologicalComplex
         (ComplexShape.up ℤ)).obj P) ≅
-      ((((Scheme.pointSmallEtale s).ulift.{max (u + 1) r}).sheafFiber.mapHomologicalComplex
+      ((((CategoryTheory.GrothendieckTopology.Point.ulift.{max (u + 1) r} (Scheme.pointSmallEtale s))).sheafFiber.mapHomologicalComplex
         (ComplexShape.up ℤ)).obj
           (((etaleModuleInverseImage.{u, r} Λ f).mapHomologicalComplex
             (ComplexShape.up ℤ)).obj P)) :=
@@ -207,7 +207,7 @@ theorem kFlat_etaleModuleInverseImage_mapHomologicalComplex
       (((etaleModuleInverseImage.{u, r} Λ f).mapHomologicalComplex (ComplexShape.up ℤ)).obj K) :=
   kFlat_etaleModule_of_forall_kFlat_sheafFiber Λ _ fun x ↦
     KFlat.of_iso _ (kFlat_sheafFiber_etaleModule Λ
-      ((Scheme.pointSmallEtale (residueGeometricPoint X x ≫ f)).ulift.{max (u + 1) r}) K hK)
+      ((CategoryTheory.GrothendieckTopology.Point.ulift.{max (u + 1) r} (Scheme.pointSmallEtale (residueGeometricPoint X x ≫ f)))) K hK)
       (sheafFiberEtaleModuleInverseImageComplexIso Λ f (residueGeometricPoint X x) K)
 
 /-- **The inverse image of a left K-flat complex of étale sheaves of `Λ`-modules is left
@@ -219,7 +219,7 @@ theorem kFlatLeft_etaleModuleInverseImage_mapHomologicalComplex
       (((etaleModuleInverseImage.{u, r} Λ f).mapHomologicalComplex (ComplexShape.up ℤ)).obj K) :=
   kFlatLeft_etaleModule_of_forall_kFlatLeft_sheafFiber Λ _ fun x ↦ by
     have h := kFlatLeft_sheafFiber_etaleModule Λ
-      ((Scheme.pointSmallEtale (residueGeometricPoint X x ≫ f)).ulift.{max (u + 1) r}) K hK
+      ((CategoryTheory.GrothendieckTopology.Point.ulift.{max (u + 1) r} (Scheme.pointSmallEtale (residueGeometricPoint X x ≫ f)))) K hK
     rw [kFlatLeft_iff_kFlat_flip] at h ⊢
     exact KFlat.of_iso _ h (sheafFiberEtaleModuleInverseImageComplexIso Λ f
       (residueGeometricPoint X x) K)

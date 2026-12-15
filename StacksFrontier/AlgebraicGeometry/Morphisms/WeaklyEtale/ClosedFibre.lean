@@ -31,13 +31,15 @@ a regular local ring.
 * [Stacks Project, Tag 0CKR](https://stacks.math.columbia.edu/tag/0CKR)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory IsLocalRing TensorProduct
+open _root_.CategoryTheory _root_.IsLocalRing _root_.TensorProduct
 
 universe u
 
 namespace Algebra.WeaklyEtale
+open scoped _root_.Algebra _root_.Algebra.WeaklyEtale
 
 /-- The closed fibre `B ⧸ m_A B` of a weakly étale local homomorphism of local rings `A → B`
 is a field. -/
@@ -80,10 +82,11 @@ private lemma isField_quotient_map_maximalIdeal (A B : Type u) [CommRing A] [Com
 end Algebra.WeaklyEtale
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- The closed fibre of the stalk map of a weakly étale morphism is a regular local ring. -/
 theorem isRegularLocalRing_closedFibre_of_weaklyEtale
-    {X Y : Scheme.{u}} (f : Y ⟶ X) [AlgebraicGeometry.WeaklyEtale f] (y : Y) :
+    {X Y : AlgebraicGeometry.Scheme.{u}} (f : Y ⟶ X) [AlgebraicGeometry.WeaklyEtale f] (y : Y) :
     IsRegularLocalRing ((Y.presheaf.stalk y) ⧸
       Ideal.map (f.stalkMap y).hom (IsLocalRing.maximalIdeal (X.presheaf.stalk (f y)))) := by
   have h : IsField ((Y.presheaf.stalk y) ⧸
@@ -101,3 +104,4 @@ theorem isRegularLocalRing_closedFibre_of_weaklyEtale
 end AlgebraicGeometry
 
 end
+end Stacks

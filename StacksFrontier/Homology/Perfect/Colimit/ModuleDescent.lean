@@ -63,9 +63,10 @@ hypothesis on one. That field is stated for the large-universe K-flatness predic
 module universe equal to the ring's is `CochainComplex.KFlat` itself.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits CochainComplex.DerivedExtensionScalars
+open _root_.CategoryTheory _root_.CategoryTheory.Limits CochainComplex.DerivedExtensionScalars
 
 open scoped TensorProduct
 
@@ -97,7 +98,7 @@ This is [stacks 06Y5]. It holds for every datum, by `computesKFlat` below, and i
 only to name the property that the proof of the Hom-colimit half of [stacks 0BC7] consumes. -/
 def ComputesKFlat (E : DerivedExtendScalars.{uR}) : Prop :=
   ∀ {A B : Type uR} [CommRing A] [CommRing B] (f : A →+* B)
-    (P : CochainComplex (ModuleCat.{uR} A) ℤ), P.KFlat → IsIso ((E f).comparison.app P)
+    (P : CochainComplex (ModuleCat.{uR} A) ℤ), (Stacks.CochainComplex.KFlat P) → IsIso ((E f).comparison.app P)
 
 /-- Every total derived extension-of-scalars datum is computed by K-flat complexes: this is one
 of the fields of `CochainComplex.DerivedExtensionScalars.TotalDerivedExtensionScalars`, stated
@@ -722,3 +723,4 @@ private theorem matrix_family_mul_stage_exists
 end StacksDraft.Perfect
 
 end
+end Stacks

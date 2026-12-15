@@ -389,8 +389,8 @@ attribute [local instance 10000] CategoryTheory.Abelian.toPreadditive
 
 section PointAliases
 
-variable (B : BigEtaleSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
-  (s : GeometricPoint S) (t : GeometricPoint (strictHenselization B S hS s))
+variable (B : Stacks.AlgebraicGeometry.BigEtaleSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+  (s : Stacks.AlgebraicGeometry.GeometricPoint S) (t : Stacks.AlgebraicGeometry.GeometricPoint (Stacks.AlgebraicGeometry.strictHenselization B S hS s))
 
 /-- The geometric point `t ≫ p` of `S` attached to a geometric point `t` of the strict
 henselization of `S` at `s`, presented as a `AlgebraicGeometry.GeometricPoint` rather than as a
@@ -400,8 +400,8 @@ The maps of Stacks 0GIX are indexed by a geometric point, so this is the spellin
 can be formed at the specialized point, whereas Stacks 0GJ4 and 0GJ8 index the stalk there by
 the composite morphism `t.hom ≫ p`. The two agree definitionally; the aliases below are the
 original maps restated in this spelling, each with a stated equality to its original. -/
-def specializedGeometricPoint : GeometricPoint S :=
-  t.map (strictHenselizationToBase B S hS s)
+def _root_.Stacks.AlgebraicGeometry.specializedGeometricPoint : Stacks.AlgebraicGeometry.GeometricPoint S :=
+  t.map (Stacks.AlgebraicGeometry.strictHenselizationToBase B S hS s)
 
 /-- The specialization map `sp` on stalks of abelian sheaves, with the stalk at the specialized
 point indexed by `AlgebraicGeometry.specializedGeometricPoint`.
@@ -409,14 +409,14 @@ point indexed by `AlgebraicGeometry.specializedGeometricPoint`.
 This aliases `AlgebraicGeometry.smallEtaleSpecializationStalkAb`, whose target is the stalk at
 the composite morphism `t.hom ≫ p`; the two types are definitionally equal, and
 `AlgebraicGeometry.smallEtaleSpecializationStalkAbAt_eq` records the identity. -/
-def smallEtaleSpecializationStalkAbAt :
+def _root_.Stacks.AlgebraicGeometry.smallEtaleSpecializationStalkAbAt :
     smallEtaleStalkAb s.hom ⟶
-      smallEtaleStalkAb (specializedGeometricPoint B S hS s t).hom :=
-  smallEtaleSpecializationStalkAb B S hS s t
+      smallEtaleStalkAb (Stacks.AlgebraicGeometry.specializedGeometricPoint B S hS s t).hom :=
+  Stacks.AlgebraicGeometry.smallEtaleSpecializationStalkAb B S hS s t
 
 /-- The alias of the specialization map on stalks is the original specialization map. -/
-theorem smallEtaleSpecializationStalkAbAt_eq :
-    smallEtaleSpecializationStalkAbAt B S hS s t = smallEtaleSpecializationStalkAb B S hS s t :=
+theorem _root_.Stacks.AlgebraicGeometry.smallEtaleSpecializationStalkAbAt_eq :
+    Stacks.AlgebraicGeometry.smallEtaleSpecializationStalkAbAt B S hS s t = Stacks.AlgebraicGeometry.smallEtaleSpecializationStalkAb B S hS s t :=
   rfl
 
 /-- The specialization map `sp` on derived stalks, with the stalk at the specialized point
@@ -425,15 +425,15 @@ indexed by `AlgebraicGeometry.specializedGeometricPoint`.
 This aliases `AlgebraicGeometry.smallEtaleDerivedSpecializationStalkAb`, whose target is the
 derived stalk at the composite morphism `t.hom ≫ p`; the two types are definitionally equal, and
 `AlgebraicGeometry.smallEtaleDerivedSpecializationStalkAbAt_eq` records the identity. -/
-def smallEtaleDerivedSpecializationStalkAbAt :
+def _root_.Stacks.AlgebraicGeometry.smallEtaleDerivedSpecializationStalkAbAt :
     smallEtaleDerivedStalkAb s.hom ⟶
-      smallEtaleDerivedStalkAb (specializedGeometricPoint B S hS s t).hom :=
-  smallEtaleDerivedSpecializationStalkAb B S hS s t
+      smallEtaleDerivedStalkAb (Stacks.AlgebraicGeometry.specializedGeometricPoint B S hS s t).hom :=
+  Stacks.AlgebraicGeometry.smallEtaleDerivedSpecializationStalkAb B S hS s t
 
 /-- The alias of the specialization map on derived stalks is the original specialization map. -/
-theorem smallEtaleDerivedSpecializationStalkAbAt_eq :
-    smallEtaleDerivedSpecializationStalkAbAt B S hS s t =
-      smallEtaleDerivedSpecializationStalkAb B S hS s t :=
+theorem _root_.Stacks.AlgebraicGeometry.smallEtaleDerivedSpecializationStalkAbAt_eq :
+    Stacks.AlgebraicGeometry.smallEtaleDerivedSpecializationStalkAbAt B S hS s t =
+      Stacks.AlgebraicGeometry.smallEtaleDerivedSpecializationStalkAb B S hS s t :=
   rfl
 
 /-- On every complex, the alias of the specialization map on derived stalks is the degreewise
@@ -442,22 +442,22 @@ functors with their actions on derived categories. This is
 `AlgebraicGeometry.smallEtaleDerivedSpecializationStalkAb_app` with every stalk index written in
 the spelling of `AlgebraicGeometry.specializedGeometricPoint`, which is where the conversion
 between the two spellings is paid. -/
-theorem smallEtaleDerivedSpecializationStalkAbAt_app
+theorem _root_.Stacks.AlgebraicGeometry.smallEtaleDerivedSpecializationStalkAbAt_app
     (J : HomotopyCategory (Sheaf (smallEtaleTopology S) Ab.{u + 1}) (.up ℤ)) :
-    (smallEtaleDerivedSpecializationStalkAbAt B S hS s t).app (DerivedCategory.Qh.obj J) =
+    (Stacks.AlgebraicGeometry.smallEtaleDerivedSpecializationStalkAbAt B S hS s t).app (DerivedCategory.Qh.obj J) =
       (smallEtaleStalkAb s.hom).mapDerivedCategoryFactorsh.hom.app J ≫
         DerivedCategory.Qh.map ((NatTrans.mapHomotopyCategory
-          (smallEtaleSpecializationStalkAbAt B S hS s t) (.up ℤ)).app J) ≫
+          (Stacks.AlgebraicGeometry.smallEtaleSpecializationStalkAbAt B S hS s t) (.up ℤ)).app J) ≫
           (smallEtaleStalkAb
-            (specializedGeometricPoint B S hS s t).hom).mapDerivedCategoryFactorsh.inv.app J :=
-  smallEtaleDerivedSpecializationStalkAb_app B S hS s t J
+            (Stacks.AlgebraicGeometry.specializedGeometricPoint B S hS s t).hom).mapDerivedCategoryFactorsh.inv.app J :=
+  Stacks.AlgebraicGeometry.smallEtaleDerivedSpecializationStalkAb_app B S hS s t J
 
 end PointAliases
 
 section MapAliases
 
-variable (B : BigEtaleSite.{u}) {X S : Scheme.{u}} (hS : B.Contains S) (f : X ⟶ S)
-  (s : GeometricPoint S) (t : GeometricPoint (strictHenselization B S hS s))
+variable (B : Stacks.AlgebraicGeometry.BigEtaleSite.{u}) {X S : Scheme.{u}} (hS : B.Contains S) (f : X ⟶ S)
+  (s : Stacks.AlgebraicGeometry.GeometricPoint S) (t : Stacks.AlgebraicGeometry.GeometricPoint (Stacks.AlgebraicGeometry.strictHenselization B S hS s))
 
 /-- The morphism `id_X × c` of base changes, with the second base change indexed by
 `AlgebraicGeometry.specializedGeometricPoint`.
@@ -465,15 +465,15 @@ variable (B : BigEtaleSite.{u}) {X S : Scheme.{u}} (hS : B.Contains S) (f : X �
 This aliases `AlgebraicGeometry.strictHenselizationBaseChangeSpecializationMap`, whose source is
 the base change at `t.map p`; the two types are definitionally equal, and
 `AlgebraicGeometry.strictHenselizationBaseChangeSpecializationMapAt_eq` records the identity. -/
-def strictHenselizationBaseChangeSpecializationMapAt :
-    strictHenselizationBaseChange B hS f (specializedGeometricPoint B S hS s t) ⟶
-      strictHenselizationBaseChange B hS f s :=
-  strictHenselizationBaseChangeSpecializationMap B hS f s t
+def _root_.Stacks.AlgebraicGeometry.strictHenselizationBaseChangeSpecializationMapAt :
+    Stacks.AlgebraicGeometry.strictHenselizationBaseChange B hS f (Stacks.AlgebraicGeometry.specializedGeometricPoint B S hS s t) ⟶
+      Stacks.AlgebraicGeometry.strictHenselizationBaseChange B hS f s :=
+  Stacks.AlgebraicGeometry.strictHenselizationBaseChangeSpecializationMap B hS f s t
 
 /-- The alias of the morphism `id_X × c` is the original morphism. -/
-theorem strictHenselizationBaseChangeSpecializationMapAt_eq :
-    strictHenselizationBaseChangeSpecializationMapAt B hS f s t =
-      strictHenselizationBaseChangeSpecializationMap B hS f s t :=
+theorem _root_.Stacks.AlgebraicGeometry.strictHenselizationBaseChangeSpecializationMapAt_eq :
+    Stacks.AlgebraicGeometry.strictHenselizationBaseChangeSpecializationMapAt B hS f s t =
+      Stacks.AlgebraicGeometry.strictHenselizationBaseChangeSpecializationMap B hS f s t :=
   rfl
 
 /-- The identification of the composite of the two inverse images with the inverse image along
@@ -484,17 +484,17 @@ This aliases `AlgebraicGeometry.strictHenselizationBaseChangeSpecializationPullb
 the two types are definitionally equal, and
 `AlgebraicGeometry.strictHenselizationBaseChangeSpecializationPullbackAbCompIsoAt_eq` records
 the identity. -/
-def strictHenselizationBaseChangeSpecializationPullbackAbCompIsoAt :
-    smallEtalePullbackAb (strictHenselizationBaseChangeToSource B hS f s) ⋙
-        smallEtalePullbackAb (strictHenselizationBaseChangeSpecializationMapAt B hS f s t) ≅
-      smallEtalePullbackAb (strictHenselizationBaseChangeToSource B hS f
-        (specializedGeometricPoint B S hS s t)) :=
-  strictHenselizationBaseChangeSpecializationPullbackAbCompIso B hS f s t
+def _root_.Stacks.AlgebraicGeometry.strictHenselizationBaseChangeSpecializationPullbackAbCompIsoAt :
+    smallEtalePullbackAb (Stacks.AlgebraicGeometry.strictHenselizationBaseChangeToSource B hS f s) ⋙
+        smallEtalePullbackAb (Stacks.AlgebraicGeometry.strictHenselizationBaseChangeSpecializationMapAt B hS f s t) ≅
+      smallEtalePullbackAb (Stacks.AlgebraicGeometry.strictHenselizationBaseChangeToSource B hS f
+        (Stacks.AlgebraicGeometry.specializedGeometricPoint B S hS s t)) :=
+  Stacks.AlgebraicGeometry.strictHenselizationBaseChangeSpecializationPullbackAbCompIso B hS f s t
 
 /-- The alias of the composition identification is the original identification. -/
-theorem strictHenselizationBaseChangeSpecializationPullbackAbCompIsoAt_eq :
-    strictHenselizationBaseChangeSpecializationPullbackAbCompIsoAt B hS f s t =
-      strictHenselizationBaseChangeSpecializationPullbackAbCompIso B hS f s t :=
+theorem _root_.Stacks.AlgebraicGeometry.strictHenselizationBaseChangeSpecializationPullbackAbCompIsoAt_eq :
+    Stacks.AlgebraicGeometry.strictHenselizationBaseChangeSpecializationPullbackAbCompIsoAt B hS f s t =
+      Stacks.AlgebraicGeometry.strictHenselizationBaseChangeSpecializationPullbackAbCompIso B hS f s t :=
   rfl
 
 /-- The bottom arrow of Stacks 0GJ8 — pullback along `id_X × c` on derived global sections — with
@@ -504,45 +504,45 @@ derivation instances supplied positionally.
 This aliases `AlgebraicGeometry.strictHenselizationSectionsSpecialization`, whose instance
 arguments are fixed at the `t.map p` spelling and so cannot be reached by instance synthesis
 here; `AlgebraicGeometry.strictHenselizationSectionsSpecializationAt_eq` records the identity. -/
-def strictHenselizationSectionsSpecializationAt
-    [IS : ((Sheaf.Γ (smallEtaleTopology (strictHenselizationBaseChange B hS f s))
+def _root_.Stacks.AlgebraicGeometry.strictHenselizationSectionsSpecializationAt
+    [IS : ((Sheaf.Γ (smallEtaleTopology (Stacks.AlgebraicGeometry.strictHenselizationBaseChange B hS f s))
           Ab.{u + 1}).mapHomotopyCategory (.up ℤ) ⋙
         DerivedCategory.Qh).HasRightDerivedFunctor
         (HomotopyCategory.quasiIso
-          (Sheaf (smallEtaleTopology (strictHenselizationBaseChange B hS f s))
+          (Sheaf (smallEtaleTopology (Stacks.AlgebraicGeometry.strictHenselizationBaseChange B hS f s))
             Ab.{u + 1}) (.up ℤ))]
-    [IAt : ((Sheaf.Γ (smallEtaleTopology (strictHenselizationBaseChange B hS f
-            (specializedGeometricPoint B S hS s t)))
+    [IAt : ((Sheaf.Γ (smallEtaleTopology (Stacks.AlgebraicGeometry.strictHenselizationBaseChange B hS f
+            (Stacks.AlgebraicGeometry.specializedGeometricPoint B S hS s t)))
           Ab.{u + 1}).mapHomotopyCategory (.up ℤ) ⋙
         DerivedCategory.Qh).HasRightDerivedFunctor
         (HomotopyCategory.quasiIso
-          (Sheaf (smallEtaleTopology (strictHenselizationBaseChange B hS f
-            (specializedGeometricPoint B S hS s t))) Ab.{u + 1}) (.up ℤ))] :
-    smallEtaleDerivedPullbackAb (strictHenselizationBaseChangeToSource B hS f s) ⋙
-        smallEtaleDerivedGlobalSections (strictHenselizationBaseChange B hS f s) ⟶
-      smallEtaleDerivedPullbackAb (strictHenselizationBaseChangeToSource B hS f
-          (specializedGeometricPoint B S hS s t)) ⋙
-        smallEtaleDerivedGlobalSections (strictHenselizationBaseChange B hS f
-          (specializedGeometricPoint B S hS s t)) :=
-  @strictHenselizationSectionsSpecialization B X S hS f s t IS IAt
+          (Sheaf (smallEtaleTopology (Stacks.AlgebraicGeometry.strictHenselizationBaseChange B hS f
+            (Stacks.AlgebraicGeometry.specializedGeometricPoint B S hS s t))) Ab.{u + 1}) (.up ℤ))] :
+    smallEtaleDerivedPullbackAb (Stacks.AlgebraicGeometry.strictHenselizationBaseChangeToSource B hS f s) ⋙
+        smallEtaleDerivedGlobalSections (Stacks.AlgebraicGeometry.strictHenselizationBaseChange B hS f s) ⟶
+      smallEtaleDerivedPullbackAb (Stacks.AlgebraicGeometry.strictHenselizationBaseChangeToSource B hS f
+          (Stacks.AlgebraicGeometry.specializedGeometricPoint B S hS s t)) ⋙
+        smallEtaleDerivedGlobalSections (Stacks.AlgebraicGeometry.strictHenselizationBaseChange B hS f
+          (Stacks.AlgebraicGeometry.specializedGeometricPoint B S hS s t)) :=
+  @Stacks.AlgebraicGeometry.strictHenselizationSectionsSpecialization B X S hS f s t IS IAt
 
 /-- The alias of the bottom arrow of Stacks 0GJ8 is the original bottom arrow. -/
-theorem strictHenselizationSectionsSpecializationAt_eq
-    [IS : ((Sheaf.Γ (smallEtaleTopology (strictHenselizationBaseChange B hS f s))
+theorem _root_.Stacks.AlgebraicGeometry.strictHenselizationSectionsSpecializationAt_eq
+    [IS : ((Sheaf.Γ (smallEtaleTopology (Stacks.AlgebraicGeometry.strictHenselizationBaseChange B hS f s))
           Ab.{u + 1}).mapHomotopyCategory (.up ℤ) ⋙
         DerivedCategory.Qh).HasRightDerivedFunctor
         (HomotopyCategory.quasiIso
-          (Sheaf (smallEtaleTopology (strictHenselizationBaseChange B hS f s))
+          (Sheaf (smallEtaleTopology (Stacks.AlgebraicGeometry.strictHenselizationBaseChange B hS f s))
             Ab.{u + 1}) (.up ℤ))]
-    [IAt : ((Sheaf.Γ (smallEtaleTopology (strictHenselizationBaseChange B hS f
-            (specializedGeometricPoint B S hS s t)))
+    [IAt : ((Sheaf.Γ (smallEtaleTopology (Stacks.AlgebraicGeometry.strictHenselizationBaseChange B hS f
+            (Stacks.AlgebraicGeometry.specializedGeometricPoint B S hS s t)))
           Ab.{u + 1}).mapHomotopyCategory (.up ℤ) ⋙
         DerivedCategory.Qh).HasRightDerivedFunctor
         (HomotopyCategory.quasiIso
-          (Sheaf (smallEtaleTopology (strictHenselizationBaseChange B hS f
-            (specializedGeometricPoint B S hS s t))) Ab.{u + 1}) (.up ℤ))] :
-    strictHenselizationSectionsSpecializationAt B hS f s t =
-      @strictHenselizationSectionsSpecialization B X S hS f s t IS IAt :=
+          (Sheaf (smallEtaleTopology (Stacks.AlgebraicGeometry.strictHenselizationBaseChange B hS f
+            (Stacks.AlgebraicGeometry.specializedGeometricPoint B S hS s t))) Ab.{u + 1}) (.up ℤ))] :
+    Stacks.AlgebraicGeometry.strictHenselizationSectionsSpecializationAt B hS f s t =
+      @Stacks.AlgebraicGeometry.strictHenselizationSectionsSpecialization B X S hS f s t IS IAt :=
   rfl
 
 end MapAliases
@@ -551,37 +551,37 @@ end MapAliases
 
 section Square
 
-variable (B : BigEtaleSite.{u}) {X S : Scheme.{u}} (hS : B.Contains S) (f : X ⟶ S)
-  (s : GeometricPoint S) (t : GeometricPoint (strictHenselization B S hS s))
+variable (B : Stacks.AlgebraicGeometry.BigEtaleSite.{u}) {X S : Scheme.{u}} (hS : B.Contains S) (f : X ⟶ S)
+  (s : Stacks.AlgebraicGeometry.GeometricPoint S) (t : Stacks.AlgebraicGeometry.GeometricPoint (Stacks.AlgebraicGeometry.strictHenselization B S hS s))
 
 set_option maxHeartbeats 1600000 in
 -- the closing `ext`/`simp` unfold composites of small-étale pullback and sections functors
 /-- The sheaf-level square of Stacks 0GJ8 in the vocabulary of the original maps, with the
 restriction of sections along `id_X × c` written out as restriction of global sections followed
 by the composition isomorphism for inverse images. -/
-private theorem sheafSquareLanded :
-    pushforwardStalkToStrictHenselizationSectionsAb B hS f s ≫
+private theorem _root_.Stacks.AlgebraicGeometry.sheafSquareLanded :
+    Stacks.AlgebraicGeometry.pushforwardStalkToStrictHenselizationSectionsAb B hS f s ≫
         (Functor.whiskerLeft
-            (smallEtalePullbackAb (strictHenselizationBaseChangeToSource B hS f s))
+            (smallEtalePullbackAb (Stacks.AlgebraicGeometry.strictHenselizationBaseChangeToSource B hS f s))
             (smallEtaleGlobalSectionsRestrictionAb
-              (strictHenselizationBaseChangeSpecializationMap B hS f s t)) ≫
+              (Stacks.AlgebraicGeometry.strictHenselizationBaseChangeSpecializationMap B hS f s t)) ≫
           (Functor.associator
-            (smallEtalePullbackAb (strictHenselizationBaseChangeToSource B hS f s))
-            (smallEtalePullbackAb (strictHenselizationBaseChangeSpecializationMap B hS f s t))
-            (Sheaf.Γ (smallEtaleTopology (strictHenselizationBaseChange B hS f
-              (t.map (strictHenselizationToBase B S hS s)))) Ab.{u + 1})).inv ≫
+            (smallEtalePullbackAb (Stacks.AlgebraicGeometry.strictHenselizationBaseChangeToSource B hS f s))
+            (smallEtalePullbackAb (Stacks.AlgebraicGeometry.strictHenselizationBaseChangeSpecializationMap B hS f s t))
+            (Sheaf.Γ (smallEtaleTopology (Stacks.AlgebraicGeometry.strictHenselizationBaseChange B hS f
+              (t.map (Stacks.AlgebraicGeometry.strictHenselizationToBase B S hS s)))) Ab.{u + 1})).inv ≫
           Functor.whiskerRight
-            (strictHenselizationBaseChangeSpecializationPullbackAbCompIso B hS f s t).hom
-            (Sheaf.Γ (smallEtaleTopology (strictHenselizationBaseChange B hS f
-              (t.map (strictHenselizationToBase B S hS s)))) Ab.{u + 1})) =
+            (Stacks.AlgebraicGeometry.strictHenselizationBaseChangeSpecializationPullbackAbCompIso B hS f s t).hom
+            (Sheaf.Γ (smallEtaleTopology (Stacks.AlgebraicGeometry.strictHenselizationBaseChange B hS f
+              (t.map (Stacks.AlgebraicGeometry.strictHenselizationToBase B S hS s)))) Ab.{u + 1})) =
       Functor.whiskerLeft (smallEtalePushforwardAb f)
-          (smallEtaleSpecializationStalkAb B S hS s t) ≫
-        pushforwardStalkToStrictHenselizationSectionsAb B hS f
-          (t.map (strictHenselizationToBase B S hS s)) := by
-  refine Eq.trans (congrArg (pushforwardStalkToStrictHenselizationSectionsAb B hS f s ≫ ·) ?_)
-    (pushforwardStalkToStrictHenselizationSectionsAb_comp_sectionsRestrictionAb B hS f s t)
+          (Stacks.AlgebraicGeometry.smallEtaleSpecializationStalkAb B S hS s t) ≫
+        Stacks.AlgebraicGeometry.pushforwardStalkToStrictHenselizationSectionsAb B hS f
+          (t.map (Stacks.AlgebraicGeometry.strictHenselizationToBase B S hS s)) := by
+  refine Eq.trans (congrArg (Stacks.AlgebraicGeometry.pushforwardStalkToStrictHenselizationSectionsAb B hS f s ≫ ·) ?_)
+    (Stacks.AlgebraicGeometry.pushforwardStalkToStrictHenselizationSectionsAb_comp_sectionsRestrictionAb B hS f s t)
   rw [smallEtaleSectionsRestrictionAb,
-    strictHenselizationBaseChangeSpecializationPullbackAbCompIso]
+    Stacks.AlgebraicGeometry.strictHenselizationBaseChangeSpecializationPullbackAbCompIso]
   ext F : 2
   simp
 
@@ -589,50 +589,50 @@ private theorem sheafSquareLanded :
 written out as restriction of global sections followed by the composition isomorphism for inverse
 images, and every occurrence of the specialized point in the spelling of
 `AlgebraicGeometry.specializedGeometricPoint`. -/
-private theorem sheafSquare :
-    pushforwardStalkToStrictHenselizationSectionsAb B hS f s ≫
+private theorem _root_.Stacks.AlgebraicGeometry.sheafSquare :
+    Stacks.AlgebraicGeometry.pushforwardStalkToStrictHenselizationSectionsAb B hS f s ≫
         (Functor.whiskerLeft
-            (smallEtalePullbackAb (strictHenselizationBaseChangeToSource B hS f s))
+            (smallEtalePullbackAb (Stacks.AlgebraicGeometry.strictHenselizationBaseChangeToSource B hS f s))
             (smallEtaleGlobalSectionsRestrictionAb
-              (strictHenselizationBaseChangeSpecializationMapAt B hS f s t)) ≫
+              (Stacks.AlgebraicGeometry.strictHenselizationBaseChangeSpecializationMapAt B hS f s t)) ≫
           (Functor.associator
-            (smallEtalePullbackAb (strictHenselizationBaseChangeToSource B hS f s))
-            (smallEtalePullbackAb (strictHenselizationBaseChangeSpecializationMapAt B hS f s t))
-            (Sheaf.Γ (smallEtaleTopology (strictHenselizationBaseChange B hS f
-              (specializedGeometricPoint B S hS s t))) Ab.{u + 1})).inv ≫
+            (smallEtalePullbackAb (Stacks.AlgebraicGeometry.strictHenselizationBaseChangeToSource B hS f s))
+            (smallEtalePullbackAb (Stacks.AlgebraicGeometry.strictHenselizationBaseChangeSpecializationMapAt B hS f s t))
+            (Sheaf.Γ (smallEtaleTopology (Stacks.AlgebraicGeometry.strictHenselizationBaseChange B hS f
+              (Stacks.AlgebraicGeometry.specializedGeometricPoint B S hS s t))) Ab.{u + 1})).inv ≫
           Functor.whiskerRight
-            (strictHenselizationBaseChangeSpecializationPullbackAbCompIsoAt B hS f s t).hom
-            (Sheaf.Γ (smallEtaleTopology (strictHenselizationBaseChange B hS f
-              (specializedGeometricPoint B S hS s t))) Ab.{u + 1})) =
+            (Stacks.AlgebraicGeometry.strictHenselizationBaseChangeSpecializationPullbackAbCompIsoAt B hS f s t).hom
+            (Sheaf.Γ (smallEtaleTopology (Stacks.AlgebraicGeometry.strictHenselizationBaseChange B hS f
+              (Stacks.AlgebraicGeometry.specializedGeometricPoint B S hS s t))) Ab.{u + 1})) =
       Functor.whiskerLeft (smallEtalePushforwardAb f)
-          (smallEtaleSpecializationStalkAbAt B S hS s t) ≫
-        pushforwardStalkToStrictHenselizationSectionsAb B hS f
-          (specializedGeometricPoint B S hS s t) :=
-  sheafSquareLanded B hS f s t
+          (Stacks.AlgebraicGeometry.smallEtaleSpecializationStalkAbAt B S hS s t) ≫
+        Stacks.AlgebraicGeometry.pushforwardStalkToStrictHenselizationSectionsAb B hS f
+          (Stacks.AlgebraicGeometry.specializedGeometricPoint B S hS s t) :=
+  Stacks.AlgebraicGeometry.sheafSquareLanded B hS f s t
 
 variable
   [((smallEtalePushforwardAb f).mapHomotopyCategory (.up ℤ) ⋙
       DerivedCategory.Qh).HasRightDerivedFunctor
       (HomotopyCategory.quasiIso (Sheaf (smallEtaleTopology X) Ab.{u + 1}) (.up ℤ))]
-  [((Sheaf.Γ (smallEtaleTopology (strictHenselizationBaseChange B hS f s))
+  [((Sheaf.Γ (smallEtaleTopology (Stacks.AlgebraicGeometry.strictHenselizationBaseChange B hS f s))
         Ab.{u + 1}).mapHomotopyCategory (.up ℤ) ⋙
       DerivedCategory.Qh).HasRightDerivedFunctor
       (HomotopyCategory.quasiIso
-        (Sheaf (smallEtaleTopology (strictHenselizationBaseChange B hS f s)) Ab.{u + 1}) (.up ℤ))]
-  [((Sheaf.Γ (smallEtaleTopology (strictHenselizationBaseChange B hS f
-          (specializedGeometricPoint B S hS s t)))
+        (Sheaf (smallEtaleTopology (Stacks.AlgebraicGeometry.strictHenselizationBaseChange B hS f s)) Ab.{u + 1}) (.up ℤ))]
+  [((Sheaf.Γ (smallEtaleTopology (Stacks.AlgebraicGeometry.strictHenselizationBaseChange B hS f
+          (Stacks.AlgebraicGeometry.specializedGeometricPoint B S hS s t)))
         Ab.{u + 1}).mapHomotopyCategory (.up ℤ) ⋙
       DerivedCategory.Qh).HasRightDerivedFunctor
       (HomotopyCategory.quasiIso
-        (Sheaf (smallEtaleTopology (strictHenselizationBaseChange B hS f
-          (specializedGeometricPoint B S hS s t))) Ab.{u + 1}) (.up ℤ))]
+        (Sheaf (smallEtaleTopology (Stacks.AlgebraicGeometry.strictHenselizationBaseChange B hS f
+          (Stacks.AlgebraicGeometry.specializedGeometricPoint B S hS s t))) Ab.{u + 1}) (.up ℤ))]
 
 omit [((smallEtalePushforwardAb f).mapHomotopyCategory (.up ℤ) ⋙
     DerivedCategory.Qh).HasRightDerivedFunctor
     (HomotopyCategory.quasiIso (Sheaf (smallEtaleTopology X) Ab.{u + 1}) (.up ℤ))] in
 /-- The comparison descended by the map of Stacks 0GIX from the stalk at `s`, written out. -/
-private theorem unitEqSource :
-    derivedPushforwardStalkToStrictHenselizationSectionsUnit B hS f s =
+private theorem _root_.Stacks.AlgebraicGeometry.unitEqSource :
+    Stacks.AlgebraicGeometry.derivedPushforwardStalkToStrictHenselizationSectionsUnit B hS f s =
       Functor.whiskerLeft ((smallEtalePushforwardAb f).mapHomotopyCategory (.up ℤ))
           (Functor.mapDerivedCategoryFactorsh (smallEtaleStalkAb s.hom)).hom ≫
         (Functor.associator ((smallEtalePushforwardAb f).mapHomotopyCategory (.up ℤ))
@@ -642,72 +642,72 @@ private theorem unitEqSource :
           DerivedCategory.Qh ≫
         Stacks.DerivedFunctor.exactDerivedDescUnit
           (smallEtalePushforwardAb f ⋙ smallEtaleStalkAb s.hom)
-          (smallEtalePullbackAb (strictHenselizationBaseChangeToSource B hS f s))
-          (Sheaf.Γ (smallEtaleTopology (strictHenselizationBaseChange B hS f s)) Ab.{u + 1})
-          (smallEtaleDerivedGlobalSections (strictHenselizationBaseChange B hS f s))
-          (smallEtaleDerivedGlobalSectionsUnit (strictHenselizationBaseChange B hS f s))
-          (pushforwardStalkToStrictHenselizationSectionsAb B hS f s) :=
+          (smallEtalePullbackAb (Stacks.AlgebraicGeometry.strictHenselizationBaseChangeToSource B hS f s))
+          (Sheaf.Γ (smallEtaleTopology (Stacks.AlgebraicGeometry.strictHenselizationBaseChange B hS f s)) Ab.{u + 1})
+          (smallEtaleDerivedGlobalSections (Stacks.AlgebraicGeometry.strictHenselizationBaseChange B hS f s))
+          (smallEtaleDerivedGlobalSectionsUnit (Stacks.AlgebraicGeometry.strictHenselizationBaseChange B hS f s))
+          (Stacks.AlgebraicGeometry.pushforwardStalkToStrictHenselizationSectionsAb B hS f s) :=
   rfl
 
 omit [((smallEtalePushforwardAb f).mapHomotopyCategory (.up ℤ) ⋙
     DerivedCategory.Qh).HasRightDerivedFunctor
     (HomotopyCategory.quasiIso (Sheaf (smallEtaleTopology X) Ab.{u + 1}) (.up ℤ))]
-  [((Sheaf.Γ (smallEtaleTopology (strictHenselizationBaseChange B hS f s))
+  [((Sheaf.Γ (smallEtaleTopology (Stacks.AlgebraicGeometry.strictHenselizationBaseChange B hS f s))
       Ab.{u + 1}).mapHomotopyCategory (.up ℤ) ⋙
     DerivedCategory.Qh).HasRightDerivedFunctor
     (HomotopyCategory.quasiIso
-      (Sheaf (smallEtaleTopology (strictHenselizationBaseChange B hS f s)) Ab.{u + 1})
+      (Sheaf (smallEtaleTopology (Stacks.AlgebraicGeometry.strictHenselizationBaseChange B hS f s)) Ab.{u + 1})
       (.up ℤ))] in
 /-- The comparison descended by the map of Stacks 0GIX from the stalk at `t ≫ p`, written out. -/
-private theorem unitEqTarget :
-    derivedPushforwardStalkToStrictHenselizationSectionsUnit B hS f
-        (specializedGeometricPoint B S hS s t) =
+private theorem _root_.Stacks.AlgebraicGeometry.unitEqTarget :
+    Stacks.AlgebraicGeometry.derivedPushforwardStalkToStrictHenselizationSectionsUnit B hS f
+        (Stacks.AlgebraicGeometry.specializedGeometricPoint B S hS s t) =
       Functor.whiskerLeft ((smallEtalePushforwardAb f).mapHomotopyCategory (.up ℤ))
           (Functor.mapDerivedCategoryFactorsh (smallEtaleStalkAb
-            (specializedGeometricPoint B S hS s t).hom)).hom ≫
+            (Stacks.AlgebraicGeometry.specializedGeometricPoint B S hS s t).hom)).hom ≫
         (Functor.associator ((smallEtalePushforwardAb f).mapHomotopyCategory (.up ℤ))
           (Functor.mapHomotopyCategory (smallEtaleStalkAb
-            (specializedGeometricPoint B S hS s t).hom) (.up ℤ))
+            (Stacks.AlgebraicGeometry.specializedGeometricPoint B S hS s t).hom) (.up ℤ))
           DerivedCategory.Qh).inv ≫
         Functor.whiskerRight (Functor.mapHomotopyCategoryCompIso
             (Iso.refl (smallEtalePushforwardAb f ⋙ smallEtaleStalkAb
-              (specializedGeometricPoint B S hS s t).hom)) (.up ℤ)).hom
+              (Stacks.AlgebraicGeometry.specializedGeometricPoint B S hS s t).hom)) (.up ℤ)).hom
           DerivedCategory.Qh ≫
         Stacks.DerivedFunctor.exactDerivedDescUnit
           (smallEtalePushforwardAb f ⋙ smallEtaleStalkAb
-            (specializedGeometricPoint B S hS s t).hom)
-          (smallEtalePullbackAb (strictHenselizationBaseChangeToSource B hS f
-            (specializedGeometricPoint B S hS s t)))
-          (Sheaf.Γ (smallEtaleTopology (strictHenselizationBaseChange B hS f
-            (specializedGeometricPoint B S hS s t))) Ab.{u + 1})
-          (smallEtaleDerivedGlobalSections (strictHenselizationBaseChange B hS f
-            (specializedGeometricPoint B S hS s t)))
-          (smallEtaleDerivedGlobalSectionsUnit (strictHenselizationBaseChange B hS f
-            (specializedGeometricPoint B S hS s t)))
-          (pushforwardStalkToStrictHenselizationSectionsAb B hS f
-            (specializedGeometricPoint B S hS s t)) :=
+            (Stacks.AlgebraicGeometry.specializedGeometricPoint B S hS s t).hom)
+          (smallEtalePullbackAb (Stacks.AlgebraicGeometry.strictHenselizationBaseChangeToSource B hS f
+            (Stacks.AlgebraicGeometry.specializedGeometricPoint B S hS s t)))
+          (Sheaf.Γ (smallEtaleTopology (Stacks.AlgebraicGeometry.strictHenselizationBaseChange B hS f
+            (Stacks.AlgebraicGeometry.specializedGeometricPoint B S hS s t))) Ab.{u + 1})
+          (smallEtaleDerivedGlobalSections (Stacks.AlgebraicGeometry.strictHenselizationBaseChange B hS f
+            (Stacks.AlgebraicGeometry.specializedGeometricPoint B S hS s t)))
+          (smallEtaleDerivedGlobalSectionsUnit (Stacks.AlgebraicGeometry.strictHenselizationBaseChange B hS f
+            (Stacks.AlgebraicGeometry.specializedGeometricPoint B S hS s t)))
+          (Stacks.AlgebraicGeometry.pushforwardStalkToStrictHenselizationSectionsAb B hS f
+            (Stacks.AlgebraicGeometry.specializedGeometricPoint B S hS s t)) :=
   rfl
 
 omit [((smallEtalePushforwardAb f).mapHomotopyCategory (.up ℤ) ⋙
     DerivedCategory.Qh).HasRightDerivedFunctor
     (HomotopyCategory.quasiIso (Sheaf (smallEtaleTopology X) Ab.{u + 1}) (.up ℤ))] in
 /-- Pullback along `id_X × c` on derived global sections over the base changes, written out. -/
-private theorem botEq :
-    strictHenselizationSectionsSpecializationAt B hS f s t =
+private theorem _root_.Stacks.AlgebraicGeometry.botEq :
+    Stacks.AlgebraicGeometry.strictHenselizationSectionsSpecializationAt B hS f s t =
       Functor.whiskerLeft
-          (smallEtaleDerivedPullbackAb (strictHenselizationBaseChangeToSource B hS f s))
+          (smallEtaleDerivedPullbackAb (Stacks.AlgebraicGeometry.strictHenselizationBaseChangeToSource B hS f s))
           (smallEtaleDerivedGlobalSectionsRestriction
-            (strictHenselizationBaseChangeSpecializationMapAt B hS f s t)) ≫
+            (Stacks.AlgebraicGeometry.strictHenselizationBaseChangeSpecializationMapAt B hS f s t)) ≫
         (Functor.associator
-          (smallEtaleDerivedPullbackAb (strictHenselizationBaseChangeToSource B hS f s))
+          (smallEtaleDerivedPullbackAb (Stacks.AlgebraicGeometry.strictHenselizationBaseChangeToSource B hS f s))
           (smallEtaleDerivedPullbackAb
-            (strictHenselizationBaseChangeSpecializationMapAt B hS f s t))
-          (smallEtaleDerivedGlobalSections (strictHenselizationBaseChange B hS f
-            (specializedGeometricPoint B S hS s t)))).inv ≫
+            (Stacks.AlgebraicGeometry.strictHenselizationBaseChangeSpecializationMapAt B hS f s t))
+          (smallEtaleDerivedGlobalSections (Stacks.AlgebraicGeometry.strictHenselizationBaseChange B hS f
+            (Stacks.AlgebraicGeometry.specializedGeometricPoint B S hS s t)))).inv ≫
         Functor.whiskerRight (smallEtaleDerivedPullbackAbCompIsoQhLift
-            (strictHenselizationBaseChangeSpecializationPullbackAbCompIsoAt B hS f s t)).hom
-          (smallEtaleDerivedGlobalSections (strictHenselizationBaseChange B hS f
-            (specializedGeometricPoint B S hS s t))) :=
+            (Stacks.AlgebraicGeometry.strictHenselizationBaseChangeSpecializationPullbackAbCompIsoAt B hS f s t)).hom
+          (smallEtaleDerivedGlobalSections (Stacks.AlgebraicGeometry.strictHenselizationBaseChange B hS f
+            (Stacks.AlgebraicGeometry.specializedGeometricPoint B S hS s t))) :=
   rfl
 
 omit [((smallEtalePushforwardAb f).mapHomotopyCategory (.up ℤ) ⋙
@@ -715,70 +715,70 @@ omit [((smallEtalePushforwardAb f).mapHomotopyCategory (.up ℤ) ⋙
     (HomotopyCategory.quasiIso (Sheaf (smallEtaleTopology X) Ab.{u + 1}) (.up ℤ))] in
 /-- The comparison descended at `s`, on a complex: the bookkeeping prefix contributes only the
 identification of the two actions of the stalk at `s`. -/
-private theorem unitAppSource
+private theorem _root_.Stacks.AlgebraicGeometry.unitAppSource
     (J : HomotopyCategory (Sheaf (smallEtaleTopology X) Ab.{u + 1}) (.up ℤ)) :
-    (derivedPushforwardStalkToStrictHenselizationSectionsUnit B hS f s).app J =
+    (Stacks.AlgebraicGeometry.derivedPushforwardStalkToStrictHenselizationSectionsUnit B hS f s).app J =
       (smallEtaleStalkAb s.hom).mapDerivedCategoryFactorsh.hom.app
         (((smallEtalePushforwardAb f).mapHomotopyCategory (.up ℤ)).obj J) ≫
         (Stacks.DerivedFunctor.exactDerivedDescUnit
           (smallEtalePushforwardAb f ⋙ smallEtaleStalkAb s.hom)
-          (smallEtalePullbackAb (strictHenselizationBaseChangeToSource B hS f s))
-          (Sheaf.Γ (smallEtaleTopology (strictHenselizationBaseChange B hS f s)) Ab.{u + 1})
-          (smallEtaleDerivedGlobalSections (strictHenselizationBaseChange B hS f s))
-          (smallEtaleDerivedGlobalSectionsUnit (strictHenselizationBaseChange B hS f s))
-          (pushforwardStalkToStrictHenselizationSectionsAb B hS f s)).app J := by
-  rw [unitEqSource B hS f s]
+          (smallEtalePullbackAb (Stacks.AlgebraicGeometry.strictHenselizationBaseChangeToSource B hS f s))
+          (Sheaf.Γ (smallEtaleTopology (Stacks.AlgebraicGeometry.strictHenselizationBaseChange B hS f s)) Ab.{u + 1})
+          (smallEtaleDerivedGlobalSections (Stacks.AlgebraicGeometry.strictHenselizationBaseChange B hS f s))
+          (smallEtaleDerivedGlobalSectionsUnit (Stacks.AlgebraicGeometry.strictHenselizationBaseChange B hS f s))
+          (Stacks.AlgebraicGeometry.pushforwardStalkToStrictHenselizationSectionsAb B hS f s)).app J := by
+  rw [Stacks.AlgebraicGeometry.unitEqSource B hS f s]
   exact Stacks.DerivedFunctor.derivedStalkDescUnit_app _ _ _ _ J
 
 omit [((smallEtalePushforwardAb f).mapHomotopyCategory (.up ℤ) ⋙
     DerivedCategory.Qh).HasRightDerivedFunctor
     (HomotopyCategory.quasiIso (Sheaf (smallEtaleTopology X) Ab.{u + 1}) (.up ℤ))]
-  [((Sheaf.Γ (smallEtaleTopology (strictHenselizationBaseChange B hS f s))
+  [((Sheaf.Γ (smallEtaleTopology (Stacks.AlgebraicGeometry.strictHenselizationBaseChange B hS f s))
       Ab.{u + 1}).mapHomotopyCategory (.up ℤ) ⋙
     DerivedCategory.Qh).HasRightDerivedFunctor
     (HomotopyCategory.quasiIso
-      (Sheaf (smallEtaleTopology (strictHenselizationBaseChange B hS f s)) Ab.{u + 1})
+      (Sheaf (smallEtaleTopology (Stacks.AlgebraicGeometry.strictHenselizationBaseChange B hS f s)) Ab.{u + 1})
       (.up ℤ))] in
 /-- The comparison descended at the specialized point, on a complex. -/
-private theorem unitAppTarget
+private theorem _root_.Stacks.AlgebraicGeometry.unitAppTarget
     (J : HomotopyCategory (Sheaf (smallEtaleTopology X) Ab.{u + 1}) (.up ℤ)) :
-    (derivedPushforwardStalkToStrictHenselizationSectionsUnit B hS f
-          (specializedGeometricPoint B S hS s t)).app J =
+    (Stacks.AlgebraicGeometry.derivedPushforwardStalkToStrictHenselizationSectionsUnit B hS f
+          (Stacks.AlgebraicGeometry.specializedGeometricPoint B S hS s t)).app J =
       (Functor.mapDerivedCategoryFactorsh (smallEtaleStalkAb
-          (specializedGeometricPoint B S hS s t).hom)).hom.app
+          (Stacks.AlgebraicGeometry.specializedGeometricPoint B S hS s t).hom)).hom.app
             (((smallEtalePushforwardAb f).mapHomotopyCategory (.up ℤ)).obj J) ≫
         (Stacks.DerivedFunctor.exactDerivedDescUnit
           (smallEtalePushforwardAb f ⋙
-            smallEtaleStalkAb (specializedGeometricPoint B S hS s t).hom)
-          (smallEtalePullbackAb (strictHenselizationBaseChangeToSource B hS f
-            (specializedGeometricPoint B S hS s t)))
-          (Sheaf.Γ (smallEtaleTopology (strictHenselizationBaseChange B hS f
-            (specializedGeometricPoint B S hS s t))) Ab.{u + 1})
-          (smallEtaleDerivedGlobalSections (strictHenselizationBaseChange B hS f
-            (specializedGeometricPoint B S hS s t)))
-          (smallEtaleDerivedGlobalSectionsUnit (strictHenselizationBaseChange B hS f
-            (specializedGeometricPoint B S hS s t)))
-          (pushforwardStalkToStrictHenselizationSectionsAb B hS f
-            (specializedGeometricPoint B S hS s t))).app J := by
-  rw [unitEqTarget B hS f s t]
+            smallEtaleStalkAb (Stacks.AlgebraicGeometry.specializedGeometricPoint B S hS s t).hom)
+          (smallEtalePullbackAb (Stacks.AlgebraicGeometry.strictHenselizationBaseChangeToSource B hS f
+            (Stacks.AlgebraicGeometry.specializedGeometricPoint B S hS s t)))
+          (Sheaf.Γ (smallEtaleTopology (Stacks.AlgebraicGeometry.strictHenselizationBaseChange B hS f
+            (Stacks.AlgebraicGeometry.specializedGeometricPoint B S hS s t))) Ab.{u + 1})
+          (smallEtaleDerivedGlobalSections (Stacks.AlgebraicGeometry.strictHenselizationBaseChange B hS f
+            (Stacks.AlgebraicGeometry.specializedGeometricPoint B S hS s t)))
+          (smallEtaleDerivedGlobalSectionsUnit (Stacks.AlgebraicGeometry.strictHenselizationBaseChange B hS f
+            (Stacks.AlgebraicGeometry.specializedGeometricPoint B S hS s t)))
+          (Stacks.AlgebraicGeometry.pushforwardStalkToStrictHenselizationSectionsAb B hS f
+            (Stacks.AlgebraicGeometry.specializedGeometricPoint B S hS s t))).app J := by
+  rw [Stacks.AlgebraicGeometry.unitEqTarget B hS f s t]
   exact Stacks.DerivedFunctor.derivedStalkDescUnit_app _ _ _ _ J
 
 omit [((smallEtalePushforwardAb f).mapHomotopyCategory (.up ℤ) ⋙
     DerivedCategory.Qh).HasRightDerivedFunctor
     (HomotopyCategory.quasiIso (Sheaf (smallEtaleTopology X) Ab.{u + 1}) (.up ℤ))] in
 /-- Pullback along `id_X × c` on an object of the unbounded derived category, in components. -/
-private theorem botAppEq (K : smallEtaleDerivedCategory X) :
-    (strictHenselizationSectionsSpecializationAt B hS f s t).app K =
+private theorem _root_.Stacks.AlgebraicGeometry.botAppEq (K : smallEtaleDerivedCategory X) :
+    (Stacks.AlgebraicGeometry.strictHenselizationSectionsSpecializationAt B hS f s t).app K =
       (smallEtaleDerivedGlobalSectionsRestriction
-          (strictHenselizationBaseChangeSpecializationMapAt B hS f s t)).app
+          (Stacks.AlgebraicGeometry.strictHenselizationBaseChangeSpecializationMapAt B hS f s t)).app
           ((smallEtaleDerivedPullbackAb
-            (strictHenselizationBaseChangeToSource B hS f s)).obj K) ≫
-        (smallEtaleDerivedGlobalSections (strictHenselizationBaseChange B hS f
-          (specializedGeometricPoint B S hS s t))).map
+            (Stacks.AlgebraicGeometry.strictHenselizationBaseChangeToSource B hS f s)).obj K) ≫
+        (smallEtaleDerivedGlobalSections (Stacks.AlgebraicGeometry.strictHenselizationBaseChange B hS f
+          (Stacks.AlgebraicGeometry.specializedGeometricPoint B S hS s t))).map
           ((smallEtaleDerivedPullbackAbCompIsoQhLift
-          (strictHenselizationBaseChangeSpecializationPullbackAbCompIsoAt B hS f s t)).hom.app
+          (Stacks.AlgebraicGeometry.strictHenselizationBaseChangeSpecializationPullbackAbCompIsoAt B hS f s t)).hom.app
             K) := by
-  rw [botEq B hS f s t]
+  rw [Stacks.AlgebraicGeometry.botEq B hS f s t]
   simp
 
 section Lift
@@ -792,7 +792,7 @@ This is `Stacks.EtaleCohomology.smallEtaleDerivedPullbackAbCompIsoQhLift_hom_app
 spelling of those structures differs, and the identification of the two spellings is made here,
 at an arbitrary triple of schemes, rather than at the sheaf categories of the base changes to the
 two strict henselizations, where the terms are far larger. -/
-theorem smallEtaleDerivedPullbackAbCompIsoQhLiftHomApp
+theorem _root_.Stacks.AlgebraicGeometry.smallEtaleDerivedPullbackAbCompIsoQhLiftHomApp
     (χ : smallEtalePullbackAb b ⋙ smallEtalePullbackAb a ≅ smallEtalePullbackAb c)
     (J : HomotopyCategory (Sheaf (smallEtaleTopology Z) Ab.{u + 1}) (.up ℤ)) :
     (smallEtaleDerivedPullbackAbCompIsoQhLift χ).hom.app (DerivedCategory.Qh.obj J) =
@@ -812,71 +812,71 @@ omit [((smallEtalePushforwardAb f).mapHomotopyCategory (.up ℤ) ⋙
 /-- The square of Stacks 0GJ9 on the two comparisons themselves, which is the generic descent
 square of `Stacks.DerivedFunctor.exactDerivedDescUnit_comp_restriction` at the data of Stacks
 0GJ8's sheaf-level square. -/
-private theorem unitCore
+private theorem _root_.Stacks.AlgebraicGeometry.unitCore
     (J : HomotopyCategory (Sheaf (smallEtaleTopology X) Ab.{u + 1}) (.up ℤ)) :
     (Stacks.DerivedFunctor.exactDerivedDescUnit
           (smallEtalePushforwardAb f ⋙ smallEtaleStalkAb s.hom)
-          (smallEtalePullbackAb (strictHenselizationBaseChangeToSource B hS f s))
-          (Sheaf.Γ (smallEtaleTopology (strictHenselizationBaseChange B hS f s)) Ab.{u + 1})
-          (smallEtaleDerivedGlobalSections (strictHenselizationBaseChange B hS f s))
-          (smallEtaleDerivedGlobalSectionsUnit (strictHenselizationBaseChange B hS f s))
-          (pushforwardStalkToStrictHenselizationSectionsAb B hS f s)).app J ≫
+          (smallEtalePullbackAb (Stacks.AlgebraicGeometry.strictHenselizationBaseChangeToSource B hS f s))
+          (Sheaf.Γ (smallEtaleTopology (Stacks.AlgebraicGeometry.strictHenselizationBaseChange B hS f s)) Ab.{u + 1})
+          (smallEtaleDerivedGlobalSections (Stacks.AlgebraicGeometry.strictHenselizationBaseChange B hS f s))
+          (smallEtaleDerivedGlobalSectionsUnit (Stacks.AlgebraicGeometry.strictHenselizationBaseChange B hS f s))
+          (Stacks.AlgebraicGeometry.pushforwardStalkToStrictHenselizationSectionsAb B hS f s)).app J ≫
         (smallEtaleDerivedGlobalSectionsRestriction
-          (strictHenselizationBaseChangeSpecializationMapAt B hS f s t)).app
+          (Stacks.AlgebraicGeometry.strictHenselizationBaseChangeSpecializationMapAt B hS f s t)).app
             ((smallEtaleDerivedPullbackAb
-              (strictHenselizationBaseChangeToSource B hS f s)).obj
+              (Stacks.AlgebraicGeometry.strictHenselizationBaseChangeToSource B hS f s)).obj
               (DerivedCategory.Qh.obj J)) ≫
-          (smallEtaleDerivedGlobalSections (strictHenselizationBaseChange B hS f
-          (specializedGeometricPoint B S hS s t))).map
+          (smallEtaleDerivedGlobalSections (Stacks.AlgebraicGeometry.strictHenselizationBaseChange B hS f
+          (Stacks.AlgebraicGeometry.specializedGeometricPoint B S hS s t))).map
             ((smallEtaleDerivedPullbackAbCompIsoQhLift
-          (strictHenselizationBaseChangeSpecializationPullbackAbCompIsoAt B hS f s t)).hom.app
+          (Stacks.AlgebraicGeometry.strictHenselizationBaseChangeSpecializationPullbackAbCompIsoAt B hS f s t)).hom.app
             (DerivedCategory.Qh.obj J)) =
       DerivedCategory.Qh.map ((NatTrans.mapHomotopyCategory
           (Functor.whiskerLeft (smallEtalePushforwardAb f)
-            (smallEtaleSpecializationStalkAbAt B S hS s t)) (.up ℤ)).app J) ≫
+            (Stacks.AlgebraicGeometry.smallEtaleSpecializationStalkAbAt B S hS s t)) (.up ℤ)).app J) ≫
         (Stacks.DerivedFunctor.exactDerivedDescUnit
           (smallEtalePushforwardAb f ⋙
-            smallEtaleStalkAb (specializedGeometricPoint B S hS s t).hom)
-          (smallEtalePullbackAb (strictHenselizationBaseChangeToSource B hS f
-            (specializedGeometricPoint B S hS s t)))
-          (Sheaf.Γ (smallEtaleTopology (strictHenselizationBaseChange B hS f
-            (specializedGeometricPoint B S hS s t))) Ab.{u + 1})
-          (smallEtaleDerivedGlobalSections (strictHenselizationBaseChange B hS f
-            (specializedGeometricPoint B S hS s t)))
-          (smallEtaleDerivedGlobalSectionsUnit (strictHenselizationBaseChange B hS f
-            (specializedGeometricPoint B S hS s t)))
-          (pushforwardStalkToStrictHenselizationSectionsAb B hS f
-            (specializedGeometricPoint B S hS s t))).app J :=
-  Stacks.DerivedFunctor.exactDerivedDescUnit_comp_restriction (sheafSquare B hS f s t)
+            smallEtaleStalkAb (Stacks.AlgebraicGeometry.specializedGeometricPoint B S hS s t).hom)
+          (smallEtalePullbackAb (Stacks.AlgebraicGeometry.strictHenselizationBaseChangeToSource B hS f
+            (Stacks.AlgebraicGeometry.specializedGeometricPoint B S hS s t)))
+          (Sheaf.Γ (smallEtaleTopology (Stacks.AlgebraicGeometry.strictHenselizationBaseChange B hS f
+            (Stacks.AlgebraicGeometry.specializedGeometricPoint B S hS s t))) Ab.{u + 1})
+          (smallEtaleDerivedGlobalSections (Stacks.AlgebraicGeometry.strictHenselizationBaseChange B hS f
+            (Stacks.AlgebraicGeometry.specializedGeometricPoint B S hS s t)))
+          (smallEtaleDerivedGlobalSectionsUnit (Stacks.AlgebraicGeometry.strictHenselizationBaseChange B hS f
+            (Stacks.AlgebraicGeometry.specializedGeometricPoint B S hS s t)))
+          (Stacks.AlgebraicGeometry.pushforwardStalkToStrictHenselizationSectionsAb B hS f
+            (Stacks.AlgebraicGeometry.specializedGeometricPoint B S hS s t))).app J :=
+  Stacks.DerivedFunctor.exactDerivedDescUnit_comp_restriction (Stacks.AlgebraicGeometry.sheafSquare B hS f s t)
     (smallEtaleDerivedGlobalSectionsRestriction_fac_app
-      (strictHenselizationBaseChangeSpecializationMapAt B hS f s t))
-    (smallEtaleDerivedPullbackAbCompIsoQhLiftHomApp
-      (strictHenselizationBaseChangeSpecializationPullbackAbCompIsoAt B hS f s t)) J
+      (Stacks.AlgebraicGeometry.strictHenselizationBaseChangeSpecializationMapAt B hS f s t))
+    (Stacks.AlgebraicGeometry.smallEtaleDerivedPullbackAbCompIsoQhLiftHomApp
+      (Stacks.AlgebraicGeometry.strictHenselizationBaseChangeSpecializationPullbackAbCompIsoAt B hS f s t)) J
 
 omit [((smallEtalePushforwardAb f).mapHomotopyCategory (.up ℤ) ⋙
     DerivedCategory.Qh).HasRightDerivedFunctor
     (HomotopyCategory.quasiIso (Sheaf (smallEtaleTopology X) Ab.{u + 1}) (.up ℤ))] in
 /-- The square of Stacks 0GJ9 on the comparisons from which the two maps of Stacks 0GIX from the
 stalk of the derived direct image are descended. -/
-private theorem unitSquare
+private theorem _root_.Stacks.AlgebraicGeometry.unitSquare
     (J : HomotopyCategory (Sheaf (smallEtaleTopology X) Ab.{u + 1}) (.up ℤ)) :
-    (derivedPushforwardStalkToStrictHenselizationSectionsUnit B hS f s).app J ≫
-        (strictHenselizationSectionsSpecializationAt B hS f s t).app
+    (Stacks.AlgebraicGeometry.derivedPushforwardStalkToStrictHenselizationSectionsUnit B hS f s).app J ≫
+        (Stacks.AlgebraicGeometry.strictHenselizationSectionsSpecializationAt B hS f s t).app
           (DerivedCategory.Qh.obj J) =
-      (smallEtaleDerivedSpecializationStalkAbAt B S hS s t).app
+      (Stacks.AlgebraicGeometry.smallEtaleDerivedSpecializationStalkAbAt B S hS s t).app
           (DerivedCategory.Qh.obj
             (((smallEtalePushforwardAb f).mapHomotopyCategory (.up ℤ)).obj J)) ≫
-        (derivedPushforwardStalkToStrictHenselizationSectionsUnit B hS f
-          (specializedGeometricPoint B S hS s t)).app J := by
-  rw [unitAppSource B hS f s J, unitAppTarget B hS f s t J,
-    botAppEq B hS f s t (DerivedCategory.Qh.obj J),
-    smallEtaleDerivedSpecializationStalkAbAt_app B S hS s t
+        (Stacks.AlgebraicGeometry.derivedPushforwardStalkToStrictHenselizationSectionsUnit B hS f
+          (Stacks.AlgebraicGeometry.specializedGeometricPoint B S hS s t)).app J := by
+  rw [Stacks.AlgebraicGeometry.unitAppSource B hS f s J, Stacks.AlgebraicGeometry.unitAppTarget B hS f s t J,
+    Stacks.AlgebraicGeometry.botAppEq B hS f s t (DerivedCategory.Qh.obj J),
+    Stacks.AlgebraicGeometry.smallEtaleDerivedSpecializationStalkAbAt_app B S hS s t
       (((smallEtalePushforwardAb f).mapHomotopyCategory (.up ℤ)).obj J)]
   refine Eq.trans (Category.assoc _ _ _) ?_
   refine Eq.trans (congrArg (fun y =>
       (smallEtaleStalkAb s.hom).mapDerivedCategoryFactorsh.hom.app
         (((smallEtalePushforwardAb f).mapHomotopyCategory (.up ℤ)).obj J) ≫ y)
-    (unitCore B hS f s t J)) ?_
+    (Stacks.AlgebraicGeometry.unitCore B hS f s t J)) ?_
   rw [Stacks.DerivedFunctor.mapHomotopyCategory_whiskerLeft_app]
   simp only [Category.assoc]
   erw [Iso.inv_hom_id_app_assoc]
@@ -894,13 +894,13 @@ which is the generality Stacks 0GJ9 asserts it in. -/
 @[stacks 0GJ9 "the left square, whose verticals are the specialization map `sp` and pullback \
 along `id_X × c`; the source states that in general no vertical map exists between the \
 cohomologies of `K` on the two fibres, so the right-hand column carries no square"]
-theorem derivedPushforwardStalkToStrictHenselizationSections_comp_sectionsSpecialization :
-    derivedPushforwardStalkToStrictHenselizationSections B hS f s ≫
-        strictHenselizationSectionsSpecializationAt B hS f s t =
+theorem _root_.Stacks.AlgebraicGeometry.derivedPushforwardStalkToStrictHenselizationSections_comp_sectionsSpecialization :
+    Stacks.AlgebraicGeometry.derivedPushforwardStalkToStrictHenselizationSections B hS f s ≫
+        Stacks.AlgebraicGeometry.strictHenselizationSectionsSpecializationAt B hS f s t =
       Functor.whiskerLeft (smallEtaleDerivedPushforwardAb f)
-          (smallEtaleDerivedSpecializationStalkAbAt B S hS s t) ≫
-        derivedPushforwardStalkToStrictHenselizationSections B hS f
-          (specializedGeometricPoint B S hS s t) := by
+          (Stacks.AlgebraicGeometry.smallEtaleDerivedSpecializationStalkAbAt B S hS s t) ≫
+        Stacks.AlgebraicGeometry.derivedPushforwardStalkToStrictHenselizationSections B hS f
+          (Stacks.AlgebraicGeometry.specializedGeometricPoint B S hS s t) := by
   refine Functor.rightDerived_ext
     (smallEtaleDerivedPushforwardAb f ⋙ smallEtaleDerivedStalkAb s.hom)
     (Functor.whiskerRight (smallEtaleDerivedPushforwardAbUnit f)
@@ -913,19 +913,19 @@ theorem derivedPushforwardStalkToStrictHenselizationSections_comp_sectionsSpecia
     Functor.associator_hom_app, Category.id_comp, Category.assoc]
   have hnat :
       (smallEtaleDerivedStalkAb s.hom).map ((smallEtaleDerivedPushforwardAbUnit f).app J) ≫
-          (smallEtaleDerivedSpecializationStalkAbAt B S hS s t).app
+          (Stacks.AlgebraicGeometry.smallEtaleDerivedSpecializationStalkAbAt B S hS s t).app
             ((smallEtaleDerivedPushforwardAb f).obj (DerivedCategory.Qh.obj J)) =
-        (smallEtaleDerivedSpecializationStalkAbAt B S hS s t).app
+        (Stacks.AlgebraicGeometry.smallEtaleDerivedSpecializationStalkAbAt B S hS s t).app
             (DerivedCategory.Qh.obj
               (((smallEtalePushforwardAb f).mapHomotopyCategory (.up ℤ)).obj J)) ≫
           (smallEtaleDerivedStalkAb
-              (specializedGeometricPoint B S hS s t).hom).map
+              (Stacks.AlgebraicGeometry.specializedGeometricPoint B S hS s t).hom).map
             ((smallEtaleDerivedPushforwardAbUnit f).app J) :=
-    (smallEtaleDerivedSpecializationStalkAbAt B S hS s t).naturality _
-  rw [← Category.assoc, derivedPushforwardStalkToStrictHenselizationSections_fac_app,
+    (Stacks.AlgebraicGeometry.smallEtaleDerivedSpecializationStalkAbAt B S hS s t).naturality _
+  rw [← Category.assoc, Stacks.AlgebraicGeometry.derivedPushforwardStalkToStrictHenselizationSections_fac_app,
     ← Category.assoc, hnat, Category.assoc,
-    derivedPushforwardStalkToStrictHenselizationSections_fac_app]
-  exact unitSquare B hS f s t J
+    Stacks.AlgebraicGeometry.derivedPushforwardStalkToStrictHenselizationSections_fac_app]
+  exact Stacks.AlgebraicGeometry.unitSquare B hS f s t J
 
 /-- For `K` in `D(X_etale)`, the square whose top arrow is the specialization map `sp` on the
 stalk of `Rf_*K` and whose verticals are the maps of Stacks 0GIX from those stalks to the global
@@ -937,14 +937,14 @@ morphism of schemes and an arbitrary object of `D(X_etale)`.  It is the square o
 `sp` on top. -/
 @[stacks 0GJ8 "the square, with `sp` on top and the maps of Stacks 0GIX as its verticals, \
 proved for an arbitrary morphism of schemes and an arbitrary object of `D(X_etale)`"]
-theorem specializationStalk_comp_derivedPushforwardStalkToStrictHenselizationSections :
+theorem _root_.Stacks.AlgebraicGeometry.specializationStalk_comp_derivedPushforwardStalkToStrictHenselizationSections :
     Functor.whiskerLeft (smallEtaleDerivedPushforwardAb f)
-          (smallEtaleDerivedSpecializationStalkAbAt B S hS s t) ≫
-        derivedPushforwardStalkToStrictHenselizationSections B hS f
-          (specializedGeometricPoint B S hS s t) =
-      derivedPushforwardStalkToStrictHenselizationSections B hS f s ≫
-        strictHenselizationSectionsSpecializationAt B hS f s t :=
-  (derivedPushforwardStalkToStrictHenselizationSections_comp_sectionsSpecialization B hS f s t).symm
+          (Stacks.AlgebraicGeometry.smallEtaleDerivedSpecializationStalkAbAt B S hS s t) ≫
+        Stacks.AlgebraicGeometry.derivedPushforwardStalkToStrictHenselizationSections B hS f
+          (Stacks.AlgebraicGeometry.specializedGeometricPoint B S hS s t) =
+      Stacks.AlgebraicGeometry.derivedPushforwardStalkToStrictHenselizationSections B hS f s ≫
+        Stacks.AlgebraicGeometry.strictHenselizationSectionsSpecializationAt B hS f s t :=
+  (Stacks.AlgebraicGeometry.derivedPushforwardStalkToStrictHenselizationSections_comp_sectionsSpecialization B hS f s t).symm
 
 end Square
 
@@ -957,15 +957,15 @@ are all found by instance search, from
 arbitrary big étale site, an arbitrary morphism of schemes and an arbitrary pair of geometric
 points; this example checks that, written out so that the reading of Stacks 0GJ8 and
 0GJ9 above does not rest on prose. -/
-example (B : BigEtaleSite.{u}) {X S : Scheme.{u}} (hS : B.Contains S) (f : X ⟶ S)
-    (s : GeometricPoint S) (t : GeometricPoint (strictHenselization B S hS s)) :
-    derivedPushforwardStalkToStrictHenselizationSections B hS f s ≫
-        strictHenselizationSectionsSpecializationAt B hS f s t =
+example (B : Stacks.AlgebraicGeometry.BigEtaleSite.{u}) {X S : Scheme.{u}} (hS : B.Contains S) (f : X ⟶ S)
+    (s : Stacks.AlgebraicGeometry.GeometricPoint S) (t : Stacks.AlgebraicGeometry.GeometricPoint (Stacks.AlgebraicGeometry.strictHenselization B S hS s)) :
+    Stacks.AlgebraicGeometry.derivedPushforwardStalkToStrictHenselizationSections B hS f s ≫
+        Stacks.AlgebraicGeometry.strictHenselizationSectionsSpecializationAt B hS f s t =
       Functor.whiskerLeft (smallEtaleDerivedPushforwardAb f)
-          (smallEtaleDerivedSpecializationStalkAbAt B S hS s t) ≫
-        derivedPushforwardStalkToStrictHenselizationSections B hS f
-          (specializedGeometricPoint B S hS s t) :=
-  derivedPushforwardStalkToStrictHenselizationSections_comp_sectionsSpecialization B hS f s t
+          (Stacks.AlgebraicGeometry.smallEtaleDerivedSpecializationStalkAbAt B S hS s t) ≫
+        Stacks.AlgebraicGeometry.derivedPushforwardStalkToStrictHenselizationSections B hS f
+          (Stacks.AlgebraicGeometry.specializedGeometricPoint B S hS s t) :=
+  Stacks.AlgebraicGeometry.derivedPushforwardStalkToStrictHenselizationSections_comp_sectionsSpecialization B hS f s t
 
 end AlgebraicGeometry
 

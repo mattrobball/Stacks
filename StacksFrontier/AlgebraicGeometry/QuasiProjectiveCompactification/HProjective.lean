@@ -109,7 +109,7 @@ theorem exists_isOpenImmersion_isHProjective_of_isHQuasiProjective {X S : Scheme
       IsOpenImmersion i ∧ Stacks.HProjective.IsHProjective p ∧ i ≫ p = f := by
   obtain ⟨n, i, hi, hic, hif⟩ := hf
   obtain ⟨X', j, c, hj, hc, hjc⟩ := exists_isOpenImmersion_isClosedImmersion i hi hic
-  refine ⟨X', j, c ≫ (projectiveSpaceOver n S ↘ S), hj,
+  refine ⟨X', j, c ≫ (AlgebraicGeometry.projectiveSpaceOver n S ↘ S), hj,
     isHProjective_comp_of_isClosedImmersion c _ hc (Stacks.HProjective.isHProjective_over n S), ?_⟩
   rw [← Category.assoc, hjc, hif]
 
@@ -188,7 +188,7 @@ theorem immersionIntoProjective_isHProjective_of_hQuasiProjectiveOfQuasiProjecti
     ImmersionIntoProjective @Stacks.HProjective.IsHProjective.{u} := by
   intro X S f _ _ hf
   obtain ⟨n, i, hi, -, hif⟩ := h X S f hf
-  exact ⟨projectiveSpaceOver n S, i, _, hi, Stacks.HProjective.isHProjective_over n S, hif⟩
+  exact ⟨AlgebraicGeometry.projectiveSpaceOver n S, i, _, hi, Stacks.HProjective.isHProjective_over n S, hif⟩
 
 end Stacks.QuasiProjectiveCompactification
 

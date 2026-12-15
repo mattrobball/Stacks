@@ -54,6 +54,7 @@ would need a `VAdd ℕ ℤ` instance in the statements.
 * [Stacks Project, Tag 0EKC](https://stacks.math.columbia.edu/tag/0EKC)
 -/
 
+namespace Stacks
 @[expose] public section
 
 universe u v w t t'
@@ -205,6 +206,7 @@ end TorsionFree
 end DirectSum
 
 namespace Submodule
+open scoped _root_.Submodule
 
 /-! ### Homogeneity facts -/
 
@@ -236,7 +238,7 @@ public theorem IsHomogeneous.sup {p q : Submodule A M} (hp : p.IsHomogeneous ℳ
   exact Submodule.add_mem_sup (hp d hy) (hq d hz)
 
 /-- A power of a homogeneous ideal is homogeneous. -/
-public theorem _root_.Ideal.IsHomogeneous.pow {J : Ideal A} (hJ : J.IsHomogeneous 𝒜) (n : ℕ) :
+public theorem _root_.Stacks.Ideal.IsHomogeneous.pow {J : Ideal A} (hJ : J.IsHomogeneous 𝒜) (n : ℕ) :
     (J ^ n).IsHomogeneous 𝒜 := by
   induction n with
   | zero => simpa using Ideal.IsHomogeneous.top 𝒜
@@ -253,7 +255,7 @@ public theorem isHomogeneous_smul_top
   · intro a ha x _
     rw [← DirectSum.sum_support_decompose 𝒜 a, ← DirectSum.sum_support_decompose ℳ x,
       Finset.sum_smul_sum, ← Finset.sum_product',
-      coe_decompose_sum_of_mem_graded ℳ _ _ (fun p => (p.1 : ℤ) + p.2) fun p _ =>
+      DirectSum.coe_decompose_sum_of_mem_graded ℳ _ _ (fun p => (p.1 : ℤ) + p.2) fun p _ =>
         hℳ _ _ _ _ (DirectSum.decompose 𝒜 a p.1).property (DirectSum.decompose ℳ x p.2).property]
     refine Submodule.sum_mem _ fun p _ => ?_
     split_ifs with hd
@@ -303,7 +305,7 @@ public theorem isInternal_gradedQuotientPiece {K : Submodule A M} (hK : K.IsHomo
       rw [← Submodule.ker_mkQ K, LinearMap.mem_ker, map_sum,
         Finset.sum_congr rfl fun d hd => hxy d hd, hsum]
     have hcomp : ((DirectSum.decompose ℳ (∑ d ∈ s, x d) d₀ : M)) = x d₀ := by
-      rw [coe_decompose_sum_of_mem_graded ℳ s x id hx]
+      rw [DirectSum.coe_decompose_sum_of_mem_graded ℳ s x id hx]
       simp [Finset.sum_ite_eq', hd₀]
     rw [← hxy d₀ hd₀, Submodule.mkQ_apply, Submodule.Quotient.mk_eq_zero]
     exact hcomp ▸ hK d₀ hmem
@@ -331,3 +333,4 @@ end Quot
 end Submodule
 
 end
+end Stacks

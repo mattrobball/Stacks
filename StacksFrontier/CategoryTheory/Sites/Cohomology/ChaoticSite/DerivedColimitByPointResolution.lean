@@ -135,7 +135,7 @@ for the exact functor `ℱ ↦ ℱ(U_•)^q`, which is evaluation at `U_{-q}` fo
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits Opposite AlgebraicTopology
-open Stacks.CategoryHomology StacksDraft.TotalComplexQuasiIso
+open Stacks.CategoryHomology _root_.Stacks.StacksDraft.TotalComplexQuasiIso
 
 namespace Stacks.ChaoticSite.ModuleValued
 

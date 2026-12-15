@@ -55,14 +55,14 @@ universe u
 namespace Stacks.Chow.StalkLocalSituation
 
 variable (X : Scheme.{u}) (L : SheafOfModules.{u} (O X))
-  (s : MeromorphicSection.{u, u} X.sheaf L)
+  (s : AlgebraicGeometry.MeromorphicSection.{u, u} X.sheaf L)
 
 /-- **The germ of the numerator of a local ratio of a regular meromorphic section is a
 nonzerodivisor in the local ring.** The numerator is a nonzerodivisor on the affine open
 carrying the ratio because the section is regular, and the local ring is a localization of the
 ring of functions on that open. -/
 theorem germ_numerator_mem_nonZeroDivisors
-    (hs : IsRegularMeromorphicSection X.sheaf L s) {V : Opens X} (hV : IsAffineOpen V)
+    (hs : AlgebraicGeometry.IsRegularMeromorphicSection X.sheaf L s) {V : Opens X} (hV : IsAffineOpen V)
     (e : (L.val.obj (op V) : Type u) ≃ₗ[oScalar X V] (oScalar X V))
     (b : oScalar X V) (hb : b ∈ nonZeroDivisors Γ(X, V)) (t : (L.val.obj (op V) : Type u))
     (hbt : (toK X L).val.app (op V) t = (sectionMap X L s).val.app (op V) b)

@@ -127,7 +127,7 @@ lemma isIso_unit_app_resH_obj
     IsIso (α.app (Stacks.DerivedIndexing.resH.obj X)) := by
   have hK : ((injectiveResolution X).cochainComplex).IsKInjective :=
     CochainComplex.isKInjective_of_injective _ 0
-  exact (Functor.hasPointwiseRightDerivedFunctor_and_isIso_app_of_exists_quasiIso_isKInjective
+  exact (CategoryTheory.Functor.hasPointwiseRightDerivedFunctor_and_isIso_app_of_exists_quasiIso_isKInjective
     (w.mapHomotopyCategory (ComplexShape.up ℤ) ⋙ DerivedCategory.Qh) hres).2
       DerivedCategory.Qh Rw α _ hK
 

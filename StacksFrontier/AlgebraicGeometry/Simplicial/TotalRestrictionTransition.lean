@@ -30,6 +30,7 @@ fix sections.
 * [Stacks Project, Tag 0D9W](https://stacks.math.columbia.edu/tag/0D9W)
 -/
 
+namespace Stacks
 attribute [local instance]
   CategoryTheory.SimplicialSemiRepresentable.transitionSiteFunctor_isCocontinuous
 attribute [local instance]
@@ -37,7 +38,7 @@ attribute [local instance]
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits AlgebraicGeometry Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.AlgebraicGeometry Opposite
 open CategoryTheory.SemiRepresentable Stacks.Sheaves.ToposPullback
 
 universe u
@@ -53,7 +54,7 @@ theorem heq_types_eqToHom_id_eqToHom_apply {α β γ : Type u} (h₁ : α = β) 
 
 open CategoryTheory.SimplicialSiteSituation
 
-variable (X : RingedSite.{u, u, u}) [X.J.toCoverage.HasPullbacks]
+variable (X : AlgebraicGeometry.RingedSite.{u, u, u}) [X.J.toCoverage.HasPullbacks]
   (K : SimplicialObject (FormalCoproduct.{u} X.C))
 
 /-- **Restriction of sheaves of `O_C`-modules along the localization functor `j_total`**, with
@@ -88,13 +89,13 @@ theorem totalRestriction_transition_fixesSections {m n : SimplexCategory} (φ : 
   have h₀ : (moduleSheafTransitionRestrictionIso X K φ).hom.app
         (((situation X.J K).componentModulesRestriction (structureSheaf X K) m).obj
           ((totalRestriction X K).obj N)) ≫
-      (componentRing X K n).moduleSheafFunctor.map
+      (Sheaf.moduleSheafFunctor (componentRing X K n)).map
         ((transitionPullbackModulesIso X K φ).inv.app
             (((situation X.J K).componentModulesRestriction (structureSheaf X K) m).obj
               ((totalRestriction X K).obj N)) ≫
           ((situation X.J K).componentModulesTransition (structureSheaf X K) φ).app
             ((totalRestriction X K).obj N)) =
-      (componentRing X K n).moduleSheafFunctor.map
+      (Sheaf.moduleSheafFunctor (componentRing X K n)).map
         ((transitionPullbackModulesIso X K φ).inv.app
             (((situation X.J K).componentModulesRestriction (structureSheaf X K) m).obj
               ((totalRestriction X K).obj N)) ≫
@@ -129,3 +130,4 @@ theorem totalRestriction_transition_fixesSections {m n : SimplexCategory} (φ : 
 end CategoryTheory.SimplicialSemiRepresentable
 
 end
+end Stacks

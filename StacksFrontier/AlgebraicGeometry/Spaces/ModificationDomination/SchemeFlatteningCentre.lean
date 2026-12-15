@@ -23,39 +23,42 @@ strict transform of `X` through `AlgebraicGeometry.flat_strictTransformToBlowUp_
   is flat.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits TopologicalSpace
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.TopologicalSpace
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- **A flattening centre cutting out exactly `S ∖ U`, over a Noetherian base.** Let `S` be
 quasi-compact, quasi-separated and locally Noetherian, let `f : X ⟶ S` be locally of finite type
 with `X` quasi-compact and let `U ⊆ S` be a quasi-compact open over which `f` is flat. There is a
 finitely presented centre `K` on `S` with support `S ∖ U` such that the strict transform of `X`
 along the blowup of `S` in `K` is flat over that blowup. -/
-theorem exists_supportSet_eq_compl_flat_strictTransformToBlowUp {X S : Scheme.{u}}
-    [CompactSpace S] [QuasiSeparatedSpace S] [IsLocallyNoetherian S] [CompactSpace X]
-    (f : X ⟶ S) [LocallyOfFiniteType f] (U : S.Opens) (hU : IsCompact (U : Set S))
-    [Flat (f ∣_ U)] :
+theorem exists_supportSet_eq_compl_flat_strictTransformToBlowUp {X S : AlgebraicGeometry.Scheme.{u}}
+    [CompactSpace S] [QuasiSeparatedSpace S] [AlgebraicGeometry.IsLocallyNoetherian S] [CompactSpace X]
+    (f : X ⟶ S) [AlgebraicGeometry.LocallyOfFiniteType f] (U : S.Opens) (hU : IsCompact (U : Set S))
+    [AlgebraicGeometry.Flat (f ∣_ U)] :
     ∃ K : S.IdealSheafData, FinitePresentation K.subschemeι ∧
-      K.supportSet = (U : Set S)ᶜ ∧ Flat (strictTransformToBlowUp f K) := by
-  have : X.unitModule.IsFiniteType :=
+      K.supportSet = (U : Set S)ᶜ ∧ AlgebraicGeometry.Flat (strictTransformToBlowUp f K) := by
+  have : (Scheme.unitModule X).IsFiniteType :=
     inferInstanceAs (SheafOfModules.unit X.ringCatSheaf).IsFiniteType
-  have hFfp : ((Scheme.Modules.pullback (f ⁻¹ᵁ U).ι).obj X.unitModule).IsFinitePresentation :=
+  have hFfp : ((AlgebraicGeometry.Scheme.Modules.pullback (f ⁻¹ᵁ U).ι).obj (Scheme.unitModule X)).IsFinitePresentation :=
     Stacks.AlgebraicGeometry.ModuleLimits.isFinitePresentation_pullback (f ⁻¹ᵁ U).ι
-      X.unitModule
+      (Scheme.unitModule X)
   have hFflat : IsFlatOver (f ∣_ U).toLRSHom.toShHom
-      ((Scheme.Modules.pullback (f ⁻¹ᵁ U).ι).obj X.unitModule) :=
+      ((AlgebraicGeometry.Scheme.Modules.pullback (f ⁻¹ᵁ U).ι).obj (Scheme.unitModule X)) :=
     (isFlatOver_iff_of_moduleIso _ (Scheme.Modules.pullbackUnitIso (f ⁻¹ᵁ U).ι)).mpr
       fun x ↦ (isFlatOverAt_unit_iff_isFlatAt (f ∣_ U) x).mpr
-        ((Flat.iff_flat_stalkMap (f ∣_ U)).mp inferInstance x)
+        ((AlgebraicGeometry.Flat.iff_flat_stalkMap (f ∣_ U)).mp inferInstance x)
   obtain ⟨K, hKfp, hKsupp, hflat⟩ :=
-    exists_flatteningCentre_supportSet_eq_compl f X.unitModule U hU hFfp hFflat
+    exists_flatteningCentre_supportSet_eq_compl f (Scheme.unitModule X) U hU hFfp hFflat
   exact ⟨K, hKfp, hKsupp, (flat_strictTransformToBlowUp_iff f K).mpr hflat⟩
 
 end AlgebraicGeometry
 
 end
+end Stacks

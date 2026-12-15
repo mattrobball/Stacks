@@ -55,6 +55,7 @@ stalk of `G` at `f x`.
 
 @[expose] public section
 
+namespace Stacks
 open CategoryTheory TopologicalSpace TopCat TopCat.Presheaf
 
 universe u
@@ -110,7 +111,7 @@ lemma pullbackConstruction_unit {Y Z : TopCat.{u}} (g : Z ⟶ Y)
     (((Functor.sheafPullbackConstruction.sheafAdjunctionContinuous
       (Opens.map g) (Type u) (Opens.grothendieckTopology Y)
       (Opens.grothendieckTopology Z)).unit.app F).hom.app (op V)) s =
-      (toSheafify (Opens.grothendieckTopology Z)
+      (CategoryTheory.toSheafify (Opens.grothendieckTopology Z)
         ((TopCat.Presheaf.pullback (Type u) g).obj F.presheaf)).app
         (op ((Opens.map g).obj V))
           (((TopCat.Presheaf.pullbackPushforwardAdjunction (Type u) g).unit.app
@@ -131,7 +132,7 @@ lemma stalkPullbackSheafIso_inv_germ {Y Z : TopCat.{u}} (g : Z ⟶ Y)
   let P := (TopCat.Presheaf.pullback (Type u) g).obj F.presheaf
   let Q := (presheafToSheaf (Opens.grothendieckTopology Z) (Type u)).obj P
   let H := (TopCat.Sheaf.pullback (Type u) g).obj F
-  let η := toSheafify (Opens.grothendieckTopology Z) P
+  let η := CategoryTheory.toSheafify (Opens.grothendieckTopology Z) P
   let e : H.presheaf ≅ Q.obj :=
     (TopCat.Sheaf.forget (Type u) Z).mapIso ((TopCat.Sheaf.pullbackIso (Type u) g).app F)
   have hzW : z ∈ W := hz
@@ -156,3 +157,4 @@ lemma stalkPullbackSheafIso_inv_germ {Y Z : TopCat.{u}} (g : Z ⟶ Y)
         ((TopCat.Presheaf.stalkPullbackIso (Type u) g F.presheaf z).hom
           (F.presheaf.germ V (g z) hz s))) = H.presheaf.germ W z hzW t'
   rw [h₁, h₂, h₃, hu']
+end Stacks

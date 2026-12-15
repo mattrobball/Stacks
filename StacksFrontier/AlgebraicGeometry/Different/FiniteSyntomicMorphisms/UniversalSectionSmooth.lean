@@ -59,9 +59,10 @@ its image again lies in `V_d`.
 * [Stacks Project, Tag 051F](https://stacks.math.columbia.edu/tag/051F)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
   AlgebraicGeometry.FiniteFreeAlgebra
 
 universe u
@@ -162,10 +163,11 @@ theorem Algebra.exists_basis_lift_of_nilpotent_ker
       exact eJ.apply_symm_apply (b i)
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- The pointed table of a composite `i ≫ a` is the pointed table of `a` extended along the map
 of `i` on global sections. -/
-private theorem pointedFamilyTable_comp (d : ℕ) [NeZero d] {T T' : Scheme.{u}} (i : T ⟶ T')
+private theorem pointedFamilyTable_comp (d : ℕ) [NeZero d] {T T' : AlgebraicGeometry.Scheme.{u}} (i : T ⟶ T')
     (a : T' ⟶ universalTotalScheme.{u} d (universalAlgebraStructure d)) :
     pointedFamilyTable.{u} d (i ≫ a) = (pointedFamilyTable.{u} d a).map i.appTop.hom := by
   refine PointedFiniteFreeAlgebra.ext ?_ (funext fun k => ?_)
@@ -178,8 +180,8 @@ private theorem pointedFamilyTable_comp (d : ℕ) [NeZero d] {T T' : Scheme.{u}}
 
 /-- The algebra of the table of a point of `V_d = pi_d^{-1}(U_d)` over an affine scheme is
 syntomic over its global sections (Tag 0FL0). -/
-private theorem algebraSyntomic_carrier_pointedFamilyTable (d : ℕ) [NeZero d] {T : Scheme.{u}}
-    [IsAffine T] (a : T ⟶ universalTotalScheme.{u} d (universalAlgebraStructure d))
+private theorem algebraSyntomic_carrier_pointedFamilyTable (d : ℕ) [NeZero d] {T : AlgebraicGeometry.Scheme.{u}}
+    [AlgebraicGeometry.IsAffine T] (a : T ⟶ universalTotalScheme.{u} d (universalAlgebraStructure d))
     (ha : Set.range a.base ⊆ Set.range (universalSyntomicPreimage.{u} d).ι.base) :
     Algebra.Syntomic Γ(T, ⊤) (Carrier (pointedFamilyTable.{u} d a).table) := by
   classical
@@ -187,7 +189,7 @@ private theorem algebraSyntomic_carrier_pointedFamilyTable (d : ℕ) [NeZero d] 
   let := (universalAlgebraStructure d).algebra
   set F := universalFamily.{u} d (universalAlgebraStructure d)
   set fT : T ⟶ scheme.{u} d := a ≫ F
-  have : IsAffine (universalTotalScheme.{u} d (universalAlgebraStructure d)) := by
+  have : AlgebraicGeometry.IsAffine (universalTotalScheme.{u} d (universalAlgebraStructure d)) := by
     dsimp [universalTotalScheme]
     infer_instance
   let : Algebra Γ(T, ⊤) Γ(pullback F fT, ⊤) := (pullback.snd F fT).appTop.hom.toAlgebra
@@ -216,7 +218,7 @@ surjective on global sections with nilpotent kernel and surjective on points, wi
 nonzero global sections on the source, every point of `V_d = pi_d^{-1}(U_d)` extends to the
 target. -/
 theorem exists_lift_universalSyntomicPreimage (d : ℕ) [NeZero d]
-    {T T' : Scheme.{u}} [IsAffine T] [IsAffine T'] (i : T ⟶ T')
+    {T T' : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsAffine T] [AlgebraicGeometry.IsAffine T'] (i : T ⟶ T')
     (hsurj : Function.Surjective i.appTop.hom)
     (hnil : IsNilpotent (RingHom.ker i.appTop.hom))
     (hbase : Function.Surjective i.base)
@@ -266,54 +268,54 @@ theorem exists_lift_universalSyntomicPreimage (d : ℕ) [NeZero d]
     rintro _ ⟨t', rfl⟩
     obtain ⟨t, rfl⟩ := hbase t'
     exact harange ⟨t, (congrArg (fun k : T ⟶ _ => k.base t) hcomp).symm⟩
-  exact ⟨IsOpenImmersion.lift _ a' hrange, (cancel_mono (universalSyntomicPreimage.{u} d).ι).1
-    (by rwa [Category.assoc, IsOpenImmersion.lift_fac])⟩
+  exact ⟨AlgebraicGeometry.IsOpenImmersion.lift _ a' hrange, (cancel_mono (universalSyntomicPreimage.{u} d).ι).1
+    (by rwa [Category.assoc, AlgebraicGeometry.IsOpenImmersion.lift_fac])⟩
 
 /-- The open `V_d` is locally of finite presentation over the terminal scheme: it is open in the
 total space of the universal family, which is of finite presentation over `X_d`, which is of
 finite presentation over the integers. -/
 theorem universalSyntomicPreimage_locallyOfFinitePresentation (d : ℕ) [NeZero d] :
-    LocallyOfFinitePresentation
-      (specULiftZIsTerminal.from (universalSyntomicPreimage.{u} d).toScheme) := by
-  have : LocallyOfFinitePresentation
+    AlgebraicGeometry.LocallyOfFinitePresentation
+      (AlgebraicGeometry.specULiftZIsTerminal.from (universalSyntomicPreimage.{u} d).toScheme) := by
+  have : AlgebraicGeometry.LocallyOfFinitePresentation
       (universalFamily.{u} d (universalAlgebraStructure d)) :=
     (universalFamily_isFinite_flat_locallyOfFinitePresentation.{u} d).2.2
-  have : LocallyOfFinitePresentation (specULiftZIsTerminal.from (scheme.{u} d)) :=
+  have : AlgebraicGeometry.LocallyOfFinitePresentation (AlgebraicGeometry.specULiftZIsTerminal.from (scheme.{u} d)) :=
     scheme_locallyOfFinitePresentation d
-  rw [show specULiftZIsTerminal.from (universalSyntomicPreimage.{u} d).toScheme =
+  rw [show AlgebraicGeometry.specULiftZIsTerminal.from (universalSyntomicPreimage.{u} d).toScheme =
       (universalSyntomicPreimage.{u} d).ι ≫
         universalFamily.{u} d (universalAlgebraStructure d) ≫
-          specULiftZIsTerminal.from (scheme.{u} d) from
-    specULiftZIsTerminal.hom_ext _ _]
+          AlgebraicGeometry.specULiftZIsTerminal.from (scheme.{u} d) from
+    AlgebraicGeometry.specULiftZIsTerminal.hom_ext _ _]
   infer_instance
 
 /-- On global sections, `Spec φ` is `φ` up to the identifications `Γ(Spec B, ⊤) ≅ B`. -/
 private theorem Spec.map_appTop_hom_apply {B' B : CommRingCat.{u}} (φ : B' ⟶ B)
-    (x : Γ(Spec B', ⊤)) :
-    (Spec.map φ).appTop.hom x = (Scheme.ΓSpecIso B).commRingCatIsoToRingEquiv.symm
-      (φ.hom ((Scheme.ΓSpecIso B').commRingCatIsoToRingEquiv x)) := by
-  rw [show (Spec.map φ).appTop = (Scheme.ΓSpecIso B').hom ≫ φ ≫ (Scheme.ΓSpecIso B).inv by
-    rw [Scheme.ΓSpecIso_inv_naturality, ← Category.assoc, Iso.hom_inv_id, Category.id_comp]]
+    (x : Γ(AlgebraicGeometry.Spec B', ⊤)) :
+    (AlgebraicGeometry.Spec.map φ).appTop.hom x = (AlgebraicGeometry.Scheme.ΓSpecIso B).commRingCatIsoToRingEquiv.symm
+      (φ.hom ((AlgebraicGeometry.Scheme.ΓSpecIso B').commRingCatIsoToRingEquiv x)) := by
+  rw [show (AlgebraicGeometry.Spec.map φ).appTop = (AlgebraicGeometry.Scheme.ΓSpecIso B').hom ≫ φ ≫ (AlgebraicGeometry.Scheme.ΓSpecIso B).inv by
+    rw [AlgebraicGeometry.Scheme.ΓSpecIso_inv_naturality, ← Category.assoc, Iso.hom_inv_id, Category.id_comp]]
   rfl
 
 /-- `Spec φ` is surjective on global sections when `φ` is surjective. -/
 private theorem Spec.map_appTop_surjective {B' B : CommRingCat.{u}} {φ : B' ⟶ B}
-    (hφ : Function.Surjective φ.hom) : Function.Surjective (Spec.map φ).appTop.hom := by
+    (hφ : Function.Surjective φ.hom) : Function.Surjective (AlgebraicGeometry.Spec.map φ).appTop.hom := by
   intro z
-  obtain ⟨y, hy⟩ := hφ ((Scheme.ΓSpecIso B).commRingCatIsoToRingEquiv z)
-  refine ⟨(Scheme.ΓSpecIso B').commRingCatIsoToRingEquiv.symm y, ?_⟩
+  obtain ⟨y, hy⟩ := hφ ((AlgebraicGeometry.Scheme.ΓSpecIso B).commRingCatIsoToRingEquiv z)
+  refine ⟨(AlgebraicGeometry.Scheme.ΓSpecIso B').commRingCatIsoToRingEquiv.symm y, ?_⟩
   rw [Spec.map_appTop_hom_apply, RingEquiv.apply_symm_apply, hy, RingEquiv.symm_apply_apply]
 
 /-- The kernel of `Spec φ` on global sections is nilpotent when the kernel of `φ` squares to
 zero. -/
 private theorem Spec.isNilpotent_ker_map_appTop {B' B : CommRingCat.{u}} {φ : B' ⟶ B}
-    (hφ : RingHom.ker φ.hom ^ 2 = ⊥) : IsNilpotent (RingHom.ker (Spec.map φ).appTop.hom) := by
-  have hker : RingHom.ker (Spec.map φ).appTop.hom =
-      Ideal.map (Scheme.ΓSpecIso B').commRingCatIsoToRingEquiv.symm (RingHom.ker φ.hom) := by
+    (hφ : RingHom.ker φ.hom ^ 2 = ⊥) : IsNilpotent (RingHom.ker (AlgebraicGeometry.Spec.map φ).appTop.hom) := by
+  have hker : RingHom.ker (AlgebraicGeometry.Spec.map φ).appTop.hom =
+      Ideal.map (AlgebraicGeometry.Scheme.ΓSpecIso B').commRingCatIsoToRingEquiv.symm (RingHom.ker φ.hom) := by
     rw [Ideal.map_symm]
     ext x
     rw [RingHom.mem_ker, Ideal.mem_comap, RingHom.mem_ker, Spec.map_appTop_hom_apply,
-      map_eq_zero_iff _ (Scheme.ΓSpecIso B).commRingCatIsoToRingEquiv.symm.injective]
+      map_eq_zero_iff _ (AlgebraicGeometry.Scheme.ΓSpecIso B).commRingCatIsoToRingEquiv.symm.injective]
   refine ⟨2, ?_⟩
   rw [hker, ← Ideal.map_pow, hφ, Ideal.map_bot]
   rfl
@@ -321,7 +323,7 @@ private theorem Spec.isNilpotent_ker_map_appTop {B' B : CommRingCat.{u}} {φ : B
 /-- `Spec φ` is surjective when its source is local artinian and its target is local. -/
 private theorem Spec.map_base_surjective_of_isArtinianRing {B' B : CommRingCat.{u}} (φ : B' ⟶ B)
     [IsLocalRing B'] [IsArtinianRing B'] [IsLocalRing B] :
-    Function.Surjective (Spec.map φ).base := by
+    Function.Surjective (AlgebraicGeometry.Spec.map φ).base := by
   have hsub : ∀ y z : PrimeSpectrum B', y = z := fun y z => PrimeSpectrum.ext
     ((IsLocalRing.eq_maximalIdeal (inferInstance : y.asIdeal.IsMaximal)).trans
       (IsLocalRing.eq_maximalIdeal (inferInstance : z.asIdeal.IsMaximal)).symm)
@@ -333,44 +335,45 @@ private theorem Spec.map_base_surjective_of_isArtinianRing {B' B : CommRingCat.{
 is smooth over the terminal scheme `Spec(ULift ZZ)`, which is `Spec(ZZ)` in the universe of the
 test schemes. -/
 public instance universalSyntomicPreimage_smooth_uLift (d : ℕ) [NeZero d] :
-    Smooth (specULiftZIsTerminal.from (universalSyntomicPreimage.{u} d).toScheme) := by
+    AlgebraicGeometry.Smooth (AlgebraicGeometry.specULiftZIsTerminal.from (universalSyntomicPreimage.{u} d).toScheme) := by
   have : IsNoetherianRing (ULift.{u} ℤ) :=
     isNoetherianRing_of_ringEquiv ℤ ULift.ringEquiv.symm
   have := universalSyntomicPreimage_locallyOfFinitePresentation.{u} d
-  rw [← Scheme.Hom.smoothLocus_eq_top_iff]
+  rw [← AlgebraicGeometry.Scheme.Hom.smoothLocus_eq_top_iff]
   refine eq_top_iff.2 fun x _ => ?_
-  rw [Scheme.Hom.mem_smoothLocus]
-  set f := specULiftZIsTerminal.from (universalSyntomicPreimage.{u} d).toScheme
+  rw [AlgebraicGeometry.Scheme.Hom.mem_smoothLocus]
+  set f := AlgebraicGeometry.specULiftZIsTerminal.from (universalSyntomicPreimage.{u} d).toScheme
   have hsmoothAt : InfinitesimalLifting.SmoothAt f x := by
     refine ((InfinitesimalLifting.infinitesimal_lifting_criterion_for_smoothness f x).out 3 1).mp
       fun B' B φ hφ _ αm β hcomm hclosed => ?_
     have hsq := (InfinitesimalLifting.IsSmallExtension.isSquareZeroSurjection φ hφ).2.2.2
     obtain ⟨hlocB', hlocB, hartB', hartB, hsurjφ, hlen⟩ := hφ
     -- the global-sections data of `Spec φ`
-    have : IsArtinianRing Γ(Spec B, ⊤) :=
-      (Scheme.ΓSpecIso B).commRingCatIsoToRingEquiv.symm.isArtinianRing
-    have : Nontrivial Γ(Spec B, ⊤) :=
-      (Scheme.ΓSpecIso B).commRingCatIsoToRingEquiv.symm.injective.nontrivial
+    have : IsArtinianRing Γ(AlgebraicGeometry.Spec B, ⊤) :=
+      (AlgebraicGeometry.Scheme.ΓSpecIso B).commRingCatIsoToRingEquiv.symm.isArtinianRing
+    have : Nontrivial Γ(AlgebraicGeometry.Spec B, ⊤) :=
+      (AlgebraicGeometry.Scheme.ΓSpecIso B).commRingCatIsoToRingEquiv.symm.injective.nontrivial
     obtain ⟨γ, hγ⟩ :=
-      exists_lift_universalSyntomicPreimage.{u} d (Spec.map φ) (Spec.map_appTop_surjective hsurjφ)
+      exists_lift_universalSyntomicPreimage.{u} d (AlgebraicGeometry.Spec.map φ) (Spec.map_appTop_surjective hsurjφ)
         (Spec.isNilpotent_ker_map_appTop hsq) (Spec.map_base_surjective_of_isArtinianRing φ) αm
-    exact ⟨γ, hγ, specULiftZIsTerminal.hom_ext _ _⟩
+    exact ⟨γ, hγ, AlgebraicGeometry.specULiftZIsTerminal.hom_ext _ _⟩
   exact hsmoothAt.formallySmooth_stalkMap f x
 
 /-- The smoothness assertion of Stacks Tag 0FL3 over the spectrum of the integers themselves:
 `V_d = pi_d^{-1}(U_d)` is smooth over `Spec(ZZ)`. -/
 public instance universalSyntomicPreimage_smooth (d : ℕ) [NeZero d] :
-    Smooth (specZIsTerminal.from (universalSyntomicPreimage d).toScheme) := by
-  let e : Spec (.of (ULift.{0} ℤ)) ⟶ Spec (.of ℤ) := specZIsTerminal.from _
-  have : IsIso e := isIso_of_isTerminal specULiftZIsTerminal specZIsTerminal e
-  have : Smooth e := inferInstance
-  have : Smooth (specULiftZIsTerminal.from (universalSyntomicPreimage d).toScheme) :=
+    AlgebraicGeometry.Smooth (AlgebraicGeometry.specZIsTerminal.from (universalSyntomicPreimage d).toScheme) := by
+  let e : AlgebraicGeometry.Spec (.of (ULift.{0} ℤ)) ⟶ AlgebraicGeometry.Spec (.of ℤ) := AlgebraicGeometry.specZIsTerminal.from _
+  have : IsIso e := isIso_of_isTerminal AlgebraicGeometry.specULiftZIsTerminal AlgebraicGeometry.specZIsTerminal e
+  have : AlgebraicGeometry.Smooth e := inferInstance
+  have : AlgebraicGeometry.Smooth (AlgebraicGeometry.specULiftZIsTerminal.from (universalSyntomicPreimage d).toScheme) :=
     universalSyntomicPreimage_smooth_uLift.{0} d
-  rw [show specZIsTerminal.from (universalSyntomicPreimage d).toScheme =
-      specULiftZIsTerminal.from (universalSyntomicPreimage d).toScheme ≫ e from
-    specZIsTerminal.hom_ext _ _]
+  rw [show AlgebraicGeometry.specZIsTerminal.from (universalSyntomicPreimage d).toScheme =
+      AlgebraicGeometry.specULiftZIsTerminal.from (universalSyntomicPreimage d).toScheme ≫ e from
+    AlgebraicGeometry.specZIsTerminal.hom_ext _ _]
   infer_instance
 
 end AlgebraicGeometry
 
 end
+end Stacks

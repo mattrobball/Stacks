@@ -38,15 +38,17 @@ and the stable model is unique up to unique isomorphism.
 * [Stacks Project, Tag 0E8B](https://stacks.math.columbia.edu/tag/0E8B)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
   {X Y : AlgebraicSpaces B S hS}
 
 /-- **A monomorphism `𝒪_Y ⟶ c_*𝒪_X` is injective on sections**: its kernel inclusion vanishes,
@@ -98,7 +100,7 @@ theorem hom_ext_of_injective_structureSharp {W Z : AlgebraicSpaces B S hS} (c : 
   have hi : IsClosedImmersion B S hS (pullback.fst h d) :=
     (MorphismProperty.relative_isStableUnderBaseChange
       (MorphismProperty.inverseImage
-        (@AlgebraicGeometry.IsClosedImmersion.{u} : MorphismProperty Scheme.{u})
+        (@AlgebraicGeometry.IsClosedImmersion.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
         (BigFppfOver.toScheme B S hS))).of_isPullback (IsPullback.of_hasPullback h d).flip hq
   have hE : IsAlgebraicSpace B S hS (pullback h d) :=
     isAlgebraicSpace_of_relativelyRepresentable B S hS _ hi.rep Y.property
@@ -141,3 +143,4 @@ theorem hom_ext_of_injective_structureSharp {W Z : AlgebraicSpaces B S hS} (c : 
 end AlgebraicGeometry.Space
 
 end
+end Stacks

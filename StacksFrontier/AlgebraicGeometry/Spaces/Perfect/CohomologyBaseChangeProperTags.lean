@@ -26,10 +26,10 @@ Stacks 0E6A is
 -/
 
 add_to_stacks 0CTM "(1)"
-  AlgebraicGeometry.Space.isPerfect_derivedModulePushforward_and_isIso_baseChange_of_isFlat
+  Stacks.AlgebraicGeometry.Space.isPerfect_derivedModulePushforward_and_isIso_baseChange_of_isFlat
 
 add_to_stacks 0CTM "(2), with 𝒢 flat over Y (the source's 'flat over S' is false)"
-  AlgebraicGeometry.Space.isPerfect_derivedModulePushforward_single_and_isIso_baseChange
+  Stacks.AlgebraicGeometry.Space.isPerfect_derivedModulePushforward_single_and_isIso_baseChange
 
 add_to_stacks 0E6A
-  AlgebraicGeometry.Space.exists_openSubspace_iff_isFiniteLocallyFreeOfIntRankInDegree_of_isProper
+  Stacks.AlgebraicGeometry.Space.exists_openSubspace_iff_isFiniteLocallyFreeOfIntRankInDegree_of_isProper

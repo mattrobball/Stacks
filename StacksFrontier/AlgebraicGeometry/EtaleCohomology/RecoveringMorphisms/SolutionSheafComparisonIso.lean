@@ -81,7 +81,7 @@ universe u
 
 namespace AlgebraicGeometry
 
-variable (B : BigEtaleSite.{u}) {X Y : B.Scheme}
+variable (B : Stacks.AlgebraicGeometry.BigEtaleSite.{u}) {X Y : B.Scheme}
 
 /-- **The stalk of `g^♯` at a geometric point is a local homomorphism of local rings.**
 
@@ -99,44 +99,44 @@ every left exact functor to sets
 reflection of units is locality of the stalk map
 (`AlgebraicGeometry.RingedSite.isLocalHom_sheafFiber_of_reflectsUnitsObj`). -/
 @[sga "4 IV 13.9" "(i) ⇒ (ii), special case"]
-theorem isLocalHom_sheafFiber_fSharpInverseImage
-    (g : RingedToposHom (RingedSite.toRingedTopos (smallEtaleRingedSite B X.obj X.property))
-      (RingedSite.toRingedTopos (smallEtaleRingedSite B Y.obj Y.property)))
-    (hg : g.IsLocallyRinged) (s : GeometricPoint X.obj) :
-    IsLocalHom ((geometricPointSitePoint B X.obj X.property s).sheafFiber
+theorem _root_.Stacks.AlgebraicGeometry.isLocalHom_sheafFiber_fSharpInverseImage
+    (g : Stacks.AlgebraicGeometry.RingedToposHom (Stacks.AlgebraicGeometry.RingedSite.toRingedTopos (Stacks.AlgebraicGeometry.smallEtaleRingedSite B X.obj X.property))
+      (Stacks.AlgebraicGeometry.RingedSite.toRingedTopos (Stacks.AlgebraicGeometry.smallEtaleRingedSite B Y.obj Y.property)))
+    (hg : g.IsLocallyRinged) (s : Stacks.AlgebraicGeometry.GeometricPoint X.obj) :
+    IsLocalHom ((Stacks.AlgebraicGeometry.geometricPointSitePoint B X.obj X.property s).sheafFiber
       (A := CommRingCat.{u}) |>.map g.fSharpInverseImage).hom :=
-  RingedSite.isLocalHom_sheafFiber_of_reflectsUnitsObj
-    (geometricPointSitePoint B X.obj X.property s) g.fSharpInverseImage
+  Stacks.AlgebraicGeometry.RingedSite.isLocalHom_sheafFiber_of_reflectsUnitsObj
+    (Stacks.AlgebraicGeometry.geometricPointSitePoint B X.obj X.property s) g.fSharpInverseImage
     (g.reflectsUnitsObj_of_isLocallyRinged hg _)
 
 end AlgebraicGeometry
 
 namespace Stacks.EtaleCohomology
 
-open AlgebraicGeometry Stacks.Sheaves
+open _root_.AlgebraicGeometry Stacks.Sheaves
 
 attribute [local instance] Stacks.sheafCommRingObj
 
-variable (B : BigEtaleSite.{u}) {X : Scheme.{u}} (hX : B.Contains X) {Y : Scheme.{u}}
+variable (B : AlgebraicGeometry.BigEtaleSite.{u}) {X : Scheme.{u}} (hX : B.Contains X) {Y : Scheme.{u}}
   (hY : B.Contains Y)
-  (f : MorphismOfTopoi (Sheaf (SmallEtale.topology B X hX) (Type u))
-    (Sheaf (SmallEtale.topology B Y hY) (Type u)))
-  (O : Sheaf (SmallEtale.topology B Y hY) CommRingCat.{u})
+  (f : MorphismOfTopoi (Sheaf (AlgebraicGeometry.SmallEtale.topology B X hX) (Type u))
+    (Sheaf (AlgebraicGeometry.SmallEtale.topology B Y hY) (Type u)))
+  (O : Sheaf (AlgebraicGeometry.SmallEtale.topology B Y hY) CommRingCat.{u})
   {Γ : Type*} [CommRing Γ] (κ : Type) [Finite κ] {ν : Type} [Finite ν]
-  {H : Sheaf (SmallEtale.topology B Y hY) (Type u)}
-  (ι : H ⟶ ∏ᶜ fun _ : κ => Stacks.underlyingRingSheaf (SmallEtale.topology B Y hY) O)
-  (c : Γ →+* (𝟙_ (Sheaf (SmallEtale.topology B Y hY) (Type u)) ⟶
-    Stacks.underlyingRingSheaf (SmallEtale.topology B Y hY) O))
-  (c₁ : Γ →+* (𝟙_ (Sheaf (SmallEtale.topology B X hX) (Type u)) ⟶
-    Stacks.underlyingRingSheaf (SmallEtale.topology B X hX)
-      (pullbackCommRingSheaf (K := SmallEtale.topology B Y hY)
-      (SmallEtale.topology B X hX) f.inverseImage O)))
+  {H : Sheaf (AlgebraicGeometry.SmallEtale.topology B Y hY) (Type u)}
+  (ι : H ⟶ ∏ᶜ fun _ : κ => Stacks.underlyingRingSheaf (AlgebraicGeometry.SmallEtale.topology B Y hY) O)
+  (c : Γ →+* (𝟙_ (Sheaf (AlgebraicGeometry.SmallEtale.topology B Y hY) (Type u)) ⟶
+    Stacks.underlyingRingSheaf (AlgebraicGeometry.SmallEtale.topology B Y hY) O))
+  (c₁ : Γ →+* (𝟙_ (Sheaf (AlgebraicGeometry.SmallEtale.topology B X hX) (Type u)) ⟶
+    Stacks.underlyingRingSheaf (AlgebraicGeometry.SmallEtale.topology B X hX)
+      (pullbackCommRingSheaf (K := AlgebraicGeometry.SmallEtale.topology B Y hY)
+      (AlgebraicGeometry.SmallEtale.topology B X hX) f.inverseImage O)))
   (hc₁ : ∀ r, c₁ r = Functor.LaxMonoidal.ε f.inverseImage ≫ f.inverseImage.map (c r))
-  {O' : Sheaf (SmallEtale.topology B X hX) CommRingCat.{u}}
-  (α : pullbackCommRingSheaf (K := SmallEtale.topology B Y hY)
-      (SmallEtale.topology B X hX) f.inverseImage O ⟶ O')
-  (c' : Γ →+* (𝟙_ (Sheaf (SmallEtale.topology B X hX) (Type u)) ⟶
-    Stacks.underlyingRingSheaf (SmallEtale.topology B X hX) O'))
+  {O' : Sheaf (AlgebraicGeometry.SmallEtale.topology B X hX) CommRingCat.{u}}
+  (α : pullbackCommRingSheaf (K := AlgebraicGeometry.SmallEtale.topology B Y hY)
+      (AlgebraicGeometry.SmallEtale.topology B X hX) f.inverseImage O ⟶ O')
+  (c' : Γ →+* (𝟙_ (Sheaf (AlgebraicGeometry.SmallEtale.topology B X hX) (Type u)) ⟶
+    Stacks.underlyingRingSheaf (AlgebraicGeometry.SmallEtale.topology B X hX) O'))
   (P : ν → MvPolynomial κ Γ)
 
 include hc₁ in
@@ -160,39 +160,39 @@ sets.  The hypothesis is what Stacks 04GX supplies in the source, through
 `AlgebraicGeometry.etaleStalkRingEquiv` and the locality of
 `AlgebraicGeometry.isLocalHom_sheafFiber_fSharpInverseImage`. -/
 theorem isIso_of_forall_bijOn_objSolutions
-    (hι : ι ≫ CommRingObj.evalSystemHom
-        (Stacks.underlyingRingSheaf (SmallEtale.topology B Y hY) O) c κ P =
-      ι ≫ CommRingObj.zeroSystemHom
-        (Stacks.underlyingRingSheaf (SmallEtale.topology B Y hY) O) κ ν)
+    (hι : ι ≫ CategoryTheory.CommRingObj.evalSystemHom
+        (Stacks.underlyingRingSheaf (AlgebraicGeometry.SmallEtale.topology B Y hY) O) c κ P =
+      ι ≫ CategoryTheory.CommRingObj.zeroSystemHom
+        (Stacks.underlyingRingSheaf (AlgebraicGeometry.SmallEtale.topology B Y hY) O) κ ν)
     (hs : IsLimit (Fork.ofι ι hι))
-    {T : Sheaf (SmallEtale.topology B X hX) (Type u)}
+    {T : Sheaf (AlgebraicGeometry.SmallEtale.topology B X hX) (Type u)}
     {ι' : T ⟶ ∏ᶜ fun _ : κ =>
-      Stacks.underlyingRingSheaf (SmallEtale.topology B X hX) O'}
-    (h' : ι' ≫ CommRingObj.evalSystemHom
-        (Stacks.underlyingRingSheaf (SmallEtale.topology B X hX) O') c' κ P =
-      ι' ≫ CommRingObj.zeroSystemHom
-        (Stacks.underlyingRingSheaf (SmallEtale.topology B X hX) O') κ ν)
+      Stacks.underlyingRingSheaf (AlgebraicGeometry.SmallEtale.topology B X hX) O'}
+    (h' : ι' ≫ CategoryTheory.CommRingObj.evalSystemHom
+        (Stacks.underlyingRingSheaf (AlgebraicGeometry.SmallEtale.topology B X hX) O') c' κ P =
+      ι' ≫ CategoryTheory.CommRingObj.zeroSystemHom
+        (Stacks.underlyingRingSheaf (AlgebraicGeometry.SmallEtale.topology B X hX) O') κ ν)
     (hl' : IsLimit (Fork.ofι ι' h'))
     (m : f.inverseImage.obj H ⟶ T)
     (hm : m ≫ ι' = inverseImageCoordinates f O α κ ι)
-    (hbij : ∀ s : GeometricPoint X,
+    (hbij : ∀ s : AlgebraicGeometry.GeometricPoint X,
       Set.BijOn
-        (fun a : κ → ((geometricPointSitePoint B X hX s).sheafFiber (A := Type u)).obj
-            (Stacks.underlyingRingSheaf (SmallEtale.topology B X hX)
-              (pullbackCommRingSheaf (K := SmallEtale.topology B Y hY)
-      (SmallEtale.topology B X hX) f.inverseImage O)) =>
-          fun i => ((geometricPointSitePoint B X hX s).sheafFiber (A := Type u)).map
+        (fun a : κ → ((AlgebraicGeometry.geometricPointSitePoint B X hX s).sheafFiber (A := Type u)).obj
+            (Stacks.underlyingRingSheaf (AlgebraicGeometry.SmallEtale.topology B X hX)
+              (pullbackCommRingSheaf (K := AlgebraicGeometry.SmallEtale.topology B Y hY)
+      (AlgebraicGeometry.SmallEtale.topology B X hX) f.inverseImage O)) =>
+          fun i => ((AlgebraicGeometry.geometricPointSitePoint B X hX s).sheafFiber (A := Type u)).map
             (PolynomialSystem.underlyingMap α) (a i))
         (PolynomialSystem.objSolutions
-          ((geometricPointSitePoint B X hX s).sheafFiber (A := Type u)) κ P
-          (pullbackCommRingSheaf (K := SmallEtale.topology B Y hY)
-      (SmallEtale.topology B X hX) f.inverseImage O) c₁)
+          ((AlgebraicGeometry.geometricPointSitePoint B X hX s).sheafFiber (A := Type u)) κ P
+          (pullbackCommRingSheaf (K := AlgebraicGeometry.SmallEtale.topology B Y hY)
+      (AlgebraicGeometry.SmallEtale.topology B X hX) f.inverseImage O) c₁)
         (PolynomialSystem.objSolutions
-          ((geometricPointSitePoint B X hX s).sheafFiber (A := Type u)) κ P O' c')) :
+          ((AlgebraicGeometry.geometricPointSitePoint B X hX s).sheafFiber (A := Type u)) κ P O' c')) :
     IsIso m :=
-  (isIso_iff_forall_bijective_sheafFiber B X hX m).2 fun s =>
+  (AlgebraicGeometry.isIso_iff_forall_bijective_sheafFiber B X hX m).2 fun s =>
     bijective_map_of_comp_forkι f O κ ι c c₁ hc₁ α c' P hι hs h' hl' m hm
-      ((geometricPointSitePoint B X hX s).sheafFiber (A := Type u)) (hbij s)
+      ((AlgebraicGeometry.geometricPointSitePoint B X hX s).sheafFiber (A := Type u)) (hbij s)
 
 end Stacks.EtaleCohomology
 

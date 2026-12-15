@@ -86,16 +86,16 @@ namespace SheafOfModules.GradedAlgebra
 
 /-- **Generation in degree one is transported along a multiplicative additive bijection of
 sections.** -/
-theorem isGeneratedInDegreeOne_of_bijective
+theorem _root_.Stacks.SheafOfModules.GradedAlgebra.isGeneratedInDegreeOne_of_bijective
     {C : Type u₁} [Category.{v₁} C] {J : GrothendieckTopology C} {R : Sheaf J RingCat.{t}}
     {C' : Type u₂} [Category.{v₂} C'] {J' : GrothendieckTopology C'} {R' : Sheaf J' RingCat.{t'}}
-    {A : GradedAlgebra.{t, a} R} {A' : GradedAlgebra.{t', a'} R'} {W : Cᵒᵖ} {W' : C'ᵒᵖ}
+    {A : Stacks.SheafOfModules.GradedAlgebra.{t, a} R} {A' : Stacks.SheafOfModules.GradedAlgebra.{t', a'} R'} {W : Cᵒᵖ} {W' : C'ᵒᵖ}
     (e : ∀ k : ℤ, (A'.piece k).val.obj W' → (A.piece k).val.obj W)
     (hadd : ∀ k a b, e k (a + b) = e k a + e k b)
     (he : ∀ k, Function.Bijective (e k))
     (hmul : ∀ (n : ℕ) (x : (A'.piece 1).val.obj W') (y : (A'.piece (n : ℤ)).val.obj W'),
       e (1 + (n : ℤ)) ((A'.mul 1 n).app W' x y) = (A.mul 1 n).app W (e 1 x) (e n y))
-    (hA : IsGeneratedInDegreeOne A W) : IsGeneratedInDegreeOne A' W' := by
+    (hA : Stacks.SheafOfModules.GradedAlgebra.IsGeneratedInDegreeOne A W) : Stacks.SheafOfModules.GradedAlgebra.IsGeneratedInDegreeOne A' W' := by
   intro n P hP
   let e' : (A'.piece (1 + (n : ℤ))).val.obj W' →+ (A.piece (1 + (n : ℤ))).val.obj W :=
     AddMonoidHom.mk' (e (1 + (n : ℤ))) (hadd _)
@@ -109,13 +109,13 @@ theorem isGeneratedInDegreeOne_of_bijective
   exact (he (1 + (n : ℤ))).1 hpz ▸ hp
 
 /-- **Generation in degree one is read on the image object under a pushforward.** -/
-theorem isGeneratedInDegreeOne_pushforward
+theorem _root_.Stacks.SheafOfModules.GradedAlgebra.isGeneratedInDegreeOne_pushforward
     {C : Type u₁} [Category.{v₁} C] {D : Type u₂} [Category.{v₂} D]
     {J : GrothendieckTopology C} {K : GrothendieckTopology D} {G : C ⥤ D}
     [G.IsContinuous J K] {S : Sheaf J RingCat.{t}} {R : Sheaf K RingCat.{t}}
     (φ : S ⟶ (G.sheafPushforwardContinuous RingCat.{t} J K).obj R)
-    (A : GradedAlgebra.{t, a} R) (U : Cᵒᵖ) (h : IsGeneratedInDegreeOne A (G.op.obj U)) :
-    IsGeneratedInDegreeOne (pushforward φ A) U :=
+    (A : Stacks.SheafOfModules.GradedAlgebra.{t, a} R) (U : Cᵒᵖ) (h : Stacks.SheafOfModules.GradedAlgebra.IsGeneratedInDegreeOne A (G.op.obj U)) :
+    Stacks.SheafOfModules.GradedAlgebra.IsGeneratedInDegreeOne (Stacks.SheafOfModules.GradedAlgebra.pushforward φ A) U :=
   h
 
 end SheafOfModules.GradedAlgebra
@@ -159,13 +159,13 @@ end Stacks.Sheaves.GradedAlgebraEssentiallySmall
 
 namespace AlgebraicGeometry.Space
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S} {X : AlgebraicSpaces B S hS}
+variable {B : Stacks.AlgebraicGeometry.BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S} {X : Stacks.AlgebraicGeometry.AlgebraicSpaces B S hS}
 
 section Restriction
 
-variable (A : SheafOfModules.GradedAlgebra.{u, u}
-      (Stacks.SheafOfModules.Tensor.ringSheaf (smallEtaleRingedTopos B S hS X).O))
-    {P : AlgebraicSpaces B S hS} (f : P ⟶ X) (hf : IsEtale B S hS f.hom)
+variable (A : Stacks.SheafOfModules.GradedAlgebra.{u, u}
+      (Stacks.SheafOfModules.Tensor.ringSheaf (Stacks.AlgebraicGeometry.Space.smallEtaleRingedTopos B S hS X).O))
+    {P : Stacks.AlgebraicGeometry.AlgebraicSpaces B S hS} (f : P ⟶ X) (hf : Stacks.AlgebraicGeometry.Space.IsEtale B S hS f.hom)
     (hrep : yoneda.relativelyRepresentable f.hom)
 
 /-- **Étale restriction undoes the chart reading of the unit.** For an étale representable
@@ -173,194 +173,194 @@ variable (A : SheafOfModules.GradedAlgebra.{u, u}
 chart `f W` goes, by the unit of Stacks 03LU, to a section of `f_*(f^*M)` over `f W`; its chart
 projection to `f W ×_X P`, restricted along the unit `W ⟶ f W ×_X P` of postcomposition against
 base change, and read in the étale restriction of `M` (Stacks 03LW), is `x` again. -/
-theorem modulePullbackIso_hom_unit_chartSetProj
+theorem _root_.Stacks.AlgebraicGeometry.Space.modulePullbackIso_hom_unit_chartSetProj
     (M : SheafOfModules.{u}
-      (Stacks.SheafOfModules.Tensor.ringSheaf (smallEtaleRingedTopos B S hS X).O))
-    (W : SmallEtale B S hS P.obj)
-    (x : M.val.obj (op ((smallEtalePostcomp B S hS f hf).obj W))) :
-    ((modulePullbackIsoEtaleModulePullback B S hS f hf).hom.app M).val.app (op W)
-      (((modulePullback B S hS f).obj M).val.map
-        ((smallEtalePostcompBaseChangeAdjunction B S hS f hf hrep).unit.app W).op
-        (chartSetProj B S hS f hrep (moduleSetSheaf B S hS P ((modulePullback B S hS f).obj M))
-          ((smallEtalePostcomp B S hS f hf).obj W)
-          (((modulePullbackAdjunction B S hS f).unit.app M).val.app
-            (op ((smallEtalePostcomp B S hS f hf).obj W)) x))) = x := by
+      (Stacks.SheafOfModules.Tensor.ringSheaf (Stacks.AlgebraicGeometry.Space.smallEtaleRingedTopos B S hS X).O))
+    (W : Stacks.AlgebraicGeometry.Space.SmallEtale B S hS P.obj)
+    (x : M.val.obj (op ((Stacks.AlgebraicGeometry.Space.smallEtalePostcomp B S hS f hf).obj W))) :
+    ((Stacks.AlgebraicGeometry.Space.modulePullbackIsoEtaleModulePullback B S hS f hf).hom.app M).val.app (op W)
+      (((Stacks.AlgebraicGeometry.Space.modulePullback B S hS f).obj M).val.map
+        ((Stacks.AlgebraicGeometry.Space.smallEtalePostcompBaseChangeAdjunction B S hS f hf hrep).unit.app W).op
+        (Stacks.AlgebraicGeometry.Space.chartSetProj B S hS f hrep (Stacks.AlgebraicGeometry.Space.moduleSetSheaf B S hS P ((Stacks.AlgebraicGeometry.Space.modulePullback B S hS f).obj M))
+          ((Stacks.AlgebraicGeometry.Space.smallEtalePostcomp B S hS f hf).obj W)
+          (((Stacks.AlgebraicGeometry.Space.modulePullbackAdjunction B S hS f).unit.app M).val.app
+            (op ((Stacks.AlgebraicGeometry.Space.smallEtalePostcomp B S hS f hf).obj W)) x))) = x := by
   refine (PresheafOfModules.naturality_apply
-    ((modulePullbackIsoEtaleModulePullback B S hS f hf).hom.app M).val
-    ((smallEtalePostcompBaseChangeAdjunction B S hS f hf hrep).unit.app W).op _).trans ?_
-  have h2 := (chartSetProj_etaleModulePullbackAdjunction_unit_eq B S hS f hf hrep
-      M ((smallEtalePostcomp B S hS f hf).obj W) x).symm.trans
-    (chartSetProj_etaleModulePullbackAdjunction_unit B S hS f hf hrep M
-      ((smallEtalePostcomp B S hS f hf).obj W) x)
-  refine (congrArg (((etaleModulePullback B S hS f hf).obj M).val.map
-    ((smallEtalePostcompBaseChangeAdjunction B S hS f hf hrep).unit.app W).op) h2).trans ?_
-  have h3 : ∀ y : M.val.obj (op ((smallEtalePostcomp B S hS f hf).obj
-      ((smallBaseChange B S hS f hrep).obj ((smallEtalePostcomp B S hS f hf).obj W)))),
-      ((etaleModulePullback B S hS f hf).obj M).val.map
-        ((smallEtalePostcompBaseChangeAdjunction B S hS f hf hrep).unit.app W).op y =
-      M.val.map ((smallEtalePostcomp B S hS f hf).map
-        ((smallEtalePostcompBaseChangeAdjunction B S hS f hf hrep).unit.app W)).op y :=
+    ((Stacks.AlgebraicGeometry.Space.modulePullbackIsoEtaleModulePullback B S hS f hf).hom.app M).val
+    ((Stacks.AlgebraicGeometry.Space.smallEtalePostcompBaseChangeAdjunction B S hS f hf hrep).unit.app W).op _).trans ?_
+  have h2 := (Stacks.AlgebraicGeometry.Space.chartSetProj_etaleModulePullbackAdjunction_unit_eq B S hS f hf hrep
+      M ((Stacks.AlgebraicGeometry.Space.smallEtalePostcomp B S hS f hf).obj W) x).symm.trans
+    (Stacks.AlgebraicGeometry.Space.chartSetProj_etaleModulePullbackAdjunction_unit B S hS f hf hrep M
+      ((Stacks.AlgebraicGeometry.Space.smallEtalePostcomp B S hS f hf).obj W) x)
+  refine (congrArg (((Stacks.AlgebraicGeometry.Space.etaleModulePullback B S hS f hf).obj M).val.map
+    ((Stacks.AlgebraicGeometry.Space.smallEtalePostcompBaseChangeAdjunction B S hS f hf hrep).unit.app W).op) h2).trans ?_
+  have h3 : ∀ y : M.val.obj (op ((Stacks.AlgebraicGeometry.Space.smallEtalePostcomp B S hS f hf).obj
+      ((Stacks.AlgebraicGeometry.Space.smallBaseChange B S hS f hrep).obj ((Stacks.AlgebraicGeometry.Space.smallEtalePostcomp B S hS f hf).obj W)))),
+      ((Stacks.AlgebraicGeometry.Space.etaleModulePullback B S hS f hf).obj M).val.map
+        ((Stacks.AlgebraicGeometry.Space.smallEtalePostcompBaseChangeAdjunction B S hS f hf hrep).unit.app W).op y =
+      M.val.map ((Stacks.AlgebraicGeometry.Space.smallEtalePostcomp B S hS f hf).map
+        ((Stacks.AlgebraicGeometry.Space.smallEtalePostcompBaseChangeAdjunction B S hS f hf hrep).unit.app W)).op y :=
     fun _ => rfl
   refine (h3 _).trans ?_
   refine (M.val.map_comp_apply
-    ((smallEtalePostcompBaseChangeAdjunction B S hS f hf hrep).counit.app
-      ((smallEtalePostcomp B S hS f hf).obj W)).op
-    ((smallEtalePostcomp B S hS f hf).map
-      ((smallEtalePostcompBaseChangeAdjunction B S hS f hf hrep).unit.app W)).op x).symm.trans ?_
+    ((Stacks.AlgebraicGeometry.Space.smallEtalePostcompBaseChangeAdjunction B S hS f hf hrep).counit.app
+      ((Stacks.AlgebraicGeometry.Space.smallEtalePostcomp B S hS f hf).obj W)).op
+    ((Stacks.AlgebraicGeometry.Space.smallEtalePostcomp B S hS f hf).map
+      ((Stacks.AlgebraicGeometry.Space.smallEtalePostcompBaseChangeAdjunction B S hS f hf hrep).unit.app W)).op x).symm.trans ?_
   refine (M.val.congr_map_apply (congrArg Quiver.Hom.op
-    ((smallEtalePostcompBaseChangeAdjunction B S hS f hf hrep).left_triangle_components W))
+    ((Stacks.AlgebraicGeometry.Space.smallEtalePostcompBaseChangeAdjunction B S hS f hf hrep).left_triangle_components W))
       x).trans ?_
   exact congrArg (fun g => g x) (M.val.map_id _)
 
-variable (W : SmallEtale B S hS P.obj)
+variable (W : Stacks.AlgebraicGeometry.Space.SmallEtale B S hS P.obj)
 
 /-- **A section over `W` read off a section of a direct image over the composite chart `f W`.**
 The chart projection of `AlgebraicGeometry.Space.chartSetProj` takes a section of `f_* Q` over
 `f W` to a section of `Q` over the base-changed chart `f W ×_X P`, which is restricted along the
 unit `W ⟶ f W ×_X P` of `AlgebraicGeometry.Space.smallEtalePostcompBaseChangeAdjunction`. -/
-def postcompChartSection (Q : Sheaf (SmallEtale.topology B S hS P.obj) (Type u))
-    (z : ((smallEtaleRingedToposHom B S hS f).toToposHom.pushforward.obj Q).obj.obj
-      (op ((smallEtalePostcomp B S hS f hf).obj W))) : Q.obj.obj (op W) :=
-  Q.obj.map ((smallEtalePostcompBaseChangeAdjunction B S hS f hf hrep).unit.app W).op
-    (chartSetProj B S hS f hrep Q ((smallEtalePostcomp B S hS f hf).obj W) z)
+def _root_.Stacks.AlgebraicGeometry.Space.postcompChartSection (Q : Sheaf (Stacks.AlgebraicGeometry.Space.SmallEtale.topology B S hS P.obj) (Type u))
+    (z : ((Stacks.AlgebraicGeometry.Space.smallEtaleRingedToposHom B S hS f).toToposHom.pushforward.obj Q).obj.obj
+      (op ((Stacks.AlgebraicGeometry.Space.smallEtalePostcomp B S hS f hf).obj W))) : Q.obj.obj (op W) :=
+  Q.obj.map ((Stacks.AlgebraicGeometry.Space.smallEtalePostcompBaseChangeAdjunction B S hS f hf hrep).unit.app W).op
+    (Stacks.AlgebraicGeometry.Space.chartSetProj B S hS f hrep Q ((Stacks.AlgebraicGeometry.Space.smallEtalePostcomp B S hS f hf).obj W) z)
 
 /-- The reading of sections of a direct image at `W` is natural in the sheaf of sets. -/
-theorem postcompChartSection_naturality {Q Q' : Sheaf (SmallEtale.topology B S hS P.obj) (Type u)}
+theorem _root_.Stacks.AlgebraicGeometry.Space.postcompChartSection_naturality {Q Q' : Sheaf (Stacks.AlgebraicGeometry.Space.SmallEtale.topology B S hS P.obj) (Type u)}
     (g : Q ⟶ Q')
-    (z : ((smallEtaleRingedToposHom B S hS f).toToposHom.pushforward.obj Q).obj.obj
-      (op ((smallEtalePostcomp B S hS f hf).obj W))) :
-    postcompChartSection f hf hrep W Q'
-        (((smallEtaleRingedToposHom B S hS f).toToposHom.pushforward.map g).hom.app _ z) =
-      g.hom.app (op W) (postcompChartSection f hf hrep W Q z) :=
-  (congrArg (Q'.obj.map ((smallEtalePostcompBaseChangeAdjunction B S hS f hf
-      hrep).unit.app W).op) (chartSetProj_naturality B S hS f hrep g
-        ((smallEtalePostcomp B S hS f hf).obj W) z)).trans
+    (z : ((Stacks.AlgebraicGeometry.Space.smallEtaleRingedToposHom B S hS f).toToposHom.pushforward.obj Q).obj.obj
+      (op ((Stacks.AlgebraicGeometry.Space.smallEtalePostcomp B S hS f hf).obj W))) :
+    Stacks.AlgebraicGeometry.Space.postcompChartSection f hf hrep W Q'
+        (((Stacks.AlgebraicGeometry.Space.smallEtaleRingedToposHom B S hS f).toToposHom.pushforward.map g).hom.app _ z) =
+      g.hom.app (op W) (Stacks.AlgebraicGeometry.Space.postcompChartSection f hf hrep W Q z) :=
+  (congrArg (Q'.obj.map ((Stacks.AlgebraicGeometry.Space.smallEtalePostcompBaseChangeAdjunction B S hS f hf
+      hrep).unit.app W).op) (Stacks.AlgebraicGeometry.Space.chartSetProj_naturality B S hS f hrep g
+        ((Stacks.AlgebraicGeometry.Space.smallEtalePostcomp B S hS f hf).obj W) z)).trans
     (NatTrans.naturality_apply g.hom _ _).symm
 
 /-- **The comparison of sections of `𝒜` over `f W` with sections of `f^*𝒜` over `W`**, in one
 degree: the unit of the graded adjunction of Stacks 0FQX followed by
 `AlgebraicGeometry.Space.postcompChartSection`. -/
-def gradedPullPostcompSection (k : ℤ)
-    (x : (A.piece k).val.obj (op ((smallEtalePostcomp B S hS f hf).obj W))) :
-    (((gradedPull (X := smallEtaleRingedTopos B S hS P)
-        (Y := smallEtaleRingedTopos B S hS X) (smallEtaleRingedToposHom B S hS f)).obj A).piece
+def _root_.Stacks.AlgebraicGeometry.Space.gradedPullPostcompSection (k : ℤ)
+    (x : (A.piece k).val.obj (op ((Stacks.AlgebraicGeometry.Space.smallEtalePostcomp B S hS f hf).obj W))) :
+    (((gradedPull (X := Stacks.AlgebraicGeometry.Space.smallEtaleRingedTopos B S hS P)
+        (Y := Stacks.AlgebraicGeometry.Space.smallEtaleRingedTopos B S hS X) (Stacks.AlgebraicGeometry.Space.smallEtaleRingedToposHom B S hS f)).obj A).piece
           k).val.obj (op W) :=
-  postcompChartSection f hf hrep W (Stacks.Sheaves.GradedAlgebraEssentiallySmall.underlyingPiece
-      (X := smallEtaleRingedTopos B S hS P) ((gradedPull (X := smallEtaleRingedTopos B S hS P)
-        (Y := smallEtaleRingedTopos B S hS X) (smallEtaleRingedToposHom B S hS f)).obj A) k)
-    ((((gradedAdj (X := smallEtaleRingedTopos B S hS P) (Y := smallEtaleRingedTopos B S hS X)
-      (smallEtaleRingedToposHom B S hS f)).unit.app A).app k).val.app _ x)
+  Stacks.AlgebraicGeometry.Space.postcompChartSection f hf hrep W (Stacks.Sheaves.GradedAlgebraEssentiallySmall.underlyingPiece
+      (X := Stacks.AlgebraicGeometry.Space.smallEtaleRingedTopos B S hS P) ((gradedPull (X := Stacks.AlgebraicGeometry.Space.smallEtaleRingedTopos B S hS P)
+        (Y := Stacks.AlgebraicGeometry.Space.smallEtaleRingedTopos B S hS X) (Stacks.AlgebraicGeometry.Space.smallEtaleRingedToposHom B S hS f)).obj A) k)
+    ((((gradedAdj (X := Stacks.AlgebraicGeometry.Space.smallEtaleRingedTopos B S hS P) (Y := Stacks.AlgebraicGeometry.Space.smallEtaleRingedTopos B S hS X)
+      (Stacks.AlgebraicGeometry.Space.smallEtaleRingedToposHom B S hS f)).unit.app A).app k).val.app _ x)
 
 /-- The comparison is multiplicative: the unit is a homomorphism of graded algebras and the reading
 of sections at `W` is natural in the sheaf of sets. -/
-theorem gradedPullPostcompSection_mul (i j : ℤ)
-    (x : (A.piece i).val.obj (op ((smallEtalePostcomp B S hS f hf).obj W)))
-    (y : (A.piece j).val.obj (op ((smallEtalePostcomp B S hS f hf).obj W))) :
-    gradedPullPostcompSection A f hf hrep W (i + j) ((A.mul i j).app _ x y) =
-      (((gradedPull (X := smallEtaleRingedTopos B S hS P)
-        (Y := smallEtaleRingedTopos B S hS X) (smallEtaleRingedToposHom B S hS f)).obj A).mul
-          i j).app (op W) (gradedPullPostcompSection A f hf hrep W i x)
-        (gradedPullPostcompSection A f hf hrep W j y) := by
+theorem _root_.Stacks.AlgebraicGeometry.Space.gradedPullPostcompSection_mul (i j : ℤ)
+    (x : (A.piece i).val.obj (op ((Stacks.AlgebraicGeometry.Space.smallEtalePostcomp B S hS f hf).obj W)))
+    (y : (A.piece j).val.obj (op ((Stacks.AlgebraicGeometry.Space.smallEtalePostcomp B S hS f hf).obj W))) :
+    Stacks.AlgebraicGeometry.Space.gradedPullPostcompSection A f hf hrep W (i + j) ((A.mul i j).app _ x y) =
+      (((gradedPull (X := Stacks.AlgebraicGeometry.Space.smallEtaleRingedTopos B S hS P)
+        (Y := Stacks.AlgebraicGeometry.Space.smallEtaleRingedTopos B S hS X) (Stacks.AlgebraicGeometry.Space.smallEtaleRingedToposHom B S hS f)).obj A).mul
+          i j).app (op W) (Stacks.AlgebraicGeometry.Space.gradedPullPostcompSection A f hf hrep W i x)
+        (Stacks.AlgebraicGeometry.Space.gradedPullPostcompSection A f hf hrep W j y) := by
   have h := Stacks.Sheaves.GradedAlgebraEssentiallySmall.natural_family_gradedAdj_unit_mul
-    (X := smallEtaleRingedTopos B S hS P) (Y := smallEtaleRingedTopos B S hS X)
-    (smallEtaleRingedToposHom B S hS f) (op ((smallEtalePostcomp B S hS f hf).obj W)) (op W)
-    (postcompChartSection f hf hrep W) (postcompChartSection_naturality f hf hrep W) A i j x y
-  unfold gradedPullPostcompSection
+    (X := Stacks.AlgebraicGeometry.Space.smallEtaleRingedTopos B S hS P) (Y := Stacks.AlgebraicGeometry.Space.smallEtaleRingedTopos B S hS X)
+    (Stacks.AlgebraicGeometry.Space.smallEtaleRingedToposHom B S hS f) (op ((Stacks.AlgebraicGeometry.Space.smallEtalePostcomp B S hS f hf).obj W)) (op W)
+    (Stacks.AlgebraicGeometry.Space.postcompChartSection f hf hrep W) (Stacks.AlgebraicGeometry.Space.postcompChartSection_naturality f hf hrep W) A i j x y
+  unfold Stacks.AlgebraicGeometry.Space.gradedPullPostcompSection
   convert h using 4
 
 /-- The identification of Stacks 03LW is a left inverse of the comparison. -/
-theorem modulePullbackIso_hom_gradedPullPostcompSection (k : ℤ)
-    (x : (A.piece k).val.obj (op ((smallEtalePostcomp B S hS f hf).obj W))) :
-    ((modulePullbackIsoEtaleModulePullback B S hS f hf).hom.app (A.piece k)).val.app (op W)
-      (gradedPullPostcompSection A f hf hrep W k x) = x := by
-  have e : gradedPullPostcompSection A f hf hrep W k x =
-      ((modulePullback B S hS f).obj (A.piece k)).val.map
-        ((smallEtalePostcompBaseChangeAdjunction B S hS f hf hrep).unit.app W).op
-        (chartSetProj B S hS f hrep
-          (moduleSetSheaf B S hS P ((modulePullback B S hS f).obj (A.piece k)))
-          ((smallEtalePostcomp B S hS f hf).obj W)
-          (((modulePullbackAdjunction B S hS f).unit.app (A.piece k)).val.app
-            (op ((smallEtalePostcomp B S hS f hf).obj W)) x)) := rfl
-  exact (congrArg (((modulePullbackIsoEtaleModulePullback B S hS f hf).hom.app
+theorem _root_.Stacks.AlgebraicGeometry.Space.modulePullbackIso_hom_gradedPullPostcompSection (k : ℤ)
+    (x : (A.piece k).val.obj (op ((Stacks.AlgebraicGeometry.Space.smallEtalePostcomp B S hS f hf).obj W))) :
+    ((Stacks.AlgebraicGeometry.Space.modulePullbackIsoEtaleModulePullback B S hS f hf).hom.app (A.piece k)).val.app (op W)
+      (Stacks.AlgebraicGeometry.Space.gradedPullPostcompSection A f hf hrep W k x) = x := by
+  have e : Stacks.AlgebraicGeometry.Space.gradedPullPostcompSection A f hf hrep W k x =
+      ((Stacks.AlgebraicGeometry.Space.modulePullback B S hS f).obj (A.piece k)).val.map
+        ((Stacks.AlgebraicGeometry.Space.smallEtalePostcompBaseChangeAdjunction B S hS f hf hrep).unit.app W).op
+        (Stacks.AlgebraicGeometry.Space.chartSetProj B S hS f hrep
+          (Stacks.AlgebraicGeometry.Space.moduleSetSheaf B S hS P ((Stacks.AlgebraicGeometry.Space.modulePullback B S hS f).obj (A.piece k)))
+          ((Stacks.AlgebraicGeometry.Space.smallEtalePostcomp B S hS f hf).obj W)
+          (((Stacks.AlgebraicGeometry.Space.modulePullbackAdjunction B S hS f).unit.app (A.piece k)).val.app
+            (op ((Stacks.AlgebraicGeometry.Space.smallEtalePostcomp B S hS f hf).obj W)) x)) := rfl
+  exact (congrArg (((Stacks.AlgebraicGeometry.Space.modulePullbackIsoEtaleModulePullback B S hS f hf).hom.app
     (A.piece k)).val.app (op W)) e).trans
-    (modulePullbackIso_hom_unit_chartSetProj f hf hrep (A.piece k) W x)
+    (Stacks.AlgebraicGeometry.Space.modulePullbackIso_hom_unit_chartSetProj f hf hrep (A.piece k) W x)
 
 /-- The comparison is a left inverse of the identification of Stacks 03LW, which is injective on
 sections, being an isomorphism. -/
-theorem gradedPullPostcompSection_modulePullbackIso_hom (k : ℤ)
-    (y : (((gradedPull (X := smallEtaleRingedTopos B S hS P)
-        (Y := smallEtaleRingedTopos B S hS X) (smallEtaleRingedToposHom B S hS f)).obj A).piece
+theorem _root_.Stacks.AlgebraicGeometry.Space.gradedPullPostcompSection_modulePullbackIso_hom (k : ℤ)
+    (y : (((gradedPull (X := Stacks.AlgebraicGeometry.Space.smallEtaleRingedTopos B S hS P)
+        (Y := Stacks.AlgebraicGeometry.Space.smallEtaleRingedTopos B S hS X) (Stacks.AlgebraicGeometry.Space.smallEtaleRingedToposHom B S hS f)).obj A).piece
           k).val.obj (op W)) :
-    gradedPullPostcompSection A f hf hrep W k
-      (((modulePullbackIsoEtaleModulePullback B S hS f hf).hom.app (A.piece k)).val.app (op W) y) =
+    Stacks.AlgebraicGeometry.Space.gradedPullPostcompSection A f hf hrep W k
+      (((Stacks.AlgebraicGeometry.Space.modulePullbackIsoEtaleModulePullback B S hS f hf).hom.app (A.piece k)).val.app (op W) y) =
       y := by
-  let e := (modulePullbackIsoEtaleModulePullback B S hS f hf).app (A.piece k)
+  let e := (Stacks.AlgebraicGeometry.Space.modulePullbackIsoEtaleModulePullback B S hS f hf).app (A.piece k)
   have hinj : Function.Injective (e.hom.val.app (op W)) := fun a b hab => by
     have ha := congrArg (fun g => g.val.app (op W) a) e.hom_inv_id
     have hb := congrArg (fun g => g.val.app (op W) b) e.hom_inv_id
     exact ha.symm.trans ((congrArg (e.inv.val.app (op W)) hab).trans hb)
-  exact hinj (modulePullbackIso_hom_gradedPullPostcompSection A f hf hrep W k _)
+  exact hinj (Stacks.AlgebraicGeometry.Space.modulePullbackIso_hom_gradedPullPostcompSection A f hf hrep W k _)
 
 include hrep in
 /-- **The identification of Stacks 03LW carries the multiplication of `f^*𝒜` over `W` to that of
 `𝒜` over `f W`.** -/
-theorem modulePullbackIso_hom_gradedPull_mul (i j : ℤ)
-    (x : (((gradedPull (X := smallEtaleRingedTopos B S hS P)
-        (Y := smallEtaleRingedTopos B S hS X) (smallEtaleRingedToposHom B S hS f)).obj A).piece
+theorem _root_.Stacks.AlgebraicGeometry.Space.modulePullbackIso_hom_gradedPull_mul (i j : ℤ)
+    (x : (((gradedPull (X := Stacks.AlgebraicGeometry.Space.smallEtaleRingedTopos B S hS P)
+        (Y := Stacks.AlgebraicGeometry.Space.smallEtaleRingedTopos B S hS X) (Stacks.AlgebraicGeometry.Space.smallEtaleRingedToposHom B S hS f)).obj A).piece
           i).val.obj (op W))
-    (y : (((gradedPull (X := smallEtaleRingedTopos B S hS P)
-        (Y := smallEtaleRingedTopos B S hS X) (smallEtaleRingedToposHom B S hS f)).obj A).piece
+    (y : (((gradedPull (X := Stacks.AlgebraicGeometry.Space.smallEtaleRingedTopos B S hS P)
+        (Y := Stacks.AlgebraicGeometry.Space.smallEtaleRingedTopos B S hS X) (Stacks.AlgebraicGeometry.Space.smallEtaleRingedToposHom B S hS f)).obj A).piece
           j).val.obj (op W)) :
-    ((modulePullbackIsoEtaleModulePullback B S hS f hf).hom.app (A.piece (i + j))).val.app (op W)
-        ((((gradedPull (X := smallEtaleRingedTopos B S hS P)
-          (Y := smallEtaleRingedTopos B S hS X) (smallEtaleRingedToposHom B S hS f)).obj A).mul
+    ((Stacks.AlgebraicGeometry.Space.modulePullbackIsoEtaleModulePullback B S hS f hf).hom.app (A.piece (i + j))).val.app (op W)
+        ((((gradedPull (X := Stacks.AlgebraicGeometry.Space.smallEtaleRingedTopos B S hS P)
+          (Y := Stacks.AlgebraicGeometry.Space.smallEtaleRingedTopos B S hS X) (Stacks.AlgebraicGeometry.Space.smallEtaleRingedToposHom B S hS f)).obj A).mul
             i j).app (op W) x y) =
-      (A.mul i j).app (op ((smallEtalePostcomp B S hS f hf).obj W))
-        (((modulePullbackIsoEtaleModulePullback B S hS f hf).hom.app (A.piece i)).val.app (op W) x)
-        (((modulePullbackIsoEtaleModulePullback B S hS f hf).hom.app (A.piece j)).val.app
+      (A.mul i j).app (op ((Stacks.AlgebraicGeometry.Space.smallEtalePostcomp B S hS f hf).obj W))
+        (((Stacks.AlgebraicGeometry.Space.modulePullbackIsoEtaleModulePullback B S hS f hf).hom.app (A.piece i)).val.app (op W) x)
+        (((Stacks.AlgebraicGeometry.Space.modulePullbackIsoEtaleModulePullback B S hS f hf).hom.app (A.piece j)).val.app
           (op W) y) := by
-  have hm := gradedPullPostcompSection_mul A f hf hrep W i j
-    (((modulePullbackIsoEtaleModulePullback B S hS f hf).hom.app (A.piece i)).val.app (op W) x)
-    (((modulePullbackIsoEtaleModulePullback B S hS f hf).hom.app (A.piece j)).val.app (op W) y)
-  refine (congrArg₂ (fun a b => ((modulePullbackIsoEtaleModulePullback B S hS f hf).hom.app
+  have hm := Stacks.AlgebraicGeometry.Space.gradedPullPostcompSection_mul A f hf hrep W i j
+    (((Stacks.AlgebraicGeometry.Space.modulePullbackIsoEtaleModulePullback B S hS f hf).hom.app (A.piece i)).val.app (op W) x)
+    (((Stacks.AlgebraicGeometry.Space.modulePullbackIsoEtaleModulePullback B S hS f hf).hom.app (A.piece j)).val.app (op W) y)
+  refine (congrArg₂ (fun a b => ((Stacks.AlgebraicGeometry.Space.modulePullbackIsoEtaleModulePullback B S hS f hf).hom.app
     (A.piece (i + j))).val.app (op W)
-    ((((gradedPull (X := smallEtaleRingedTopos B S hS P)
-      (Y := smallEtaleRingedTopos B S hS X) (smallEtaleRingedToposHom B S hS f)).obj A).mul
+    ((((gradedPull (X := Stacks.AlgebraicGeometry.Space.smallEtaleRingedTopos B S hS P)
+      (Y := Stacks.AlgebraicGeometry.Space.smallEtaleRingedTopos B S hS X) (Stacks.AlgebraicGeometry.Space.smallEtaleRingedToposHom B S hS f)).obj A).mul
         i j).app (op W) a b))
-    (gradedPullPostcompSection_modulePullbackIso_hom A f hf hrep W i x).symm
-    (gradedPullPostcompSection_modulePullbackIso_hom A f hf hrep W j y).symm).trans ?_
-  exact (congrArg (((modulePullbackIsoEtaleModulePullback B S hS f hf).hom.app
+    (Stacks.AlgebraicGeometry.Space.gradedPullPostcompSection_modulePullbackIso_hom A f hf hrep W i x).symm
+    (Stacks.AlgebraicGeometry.Space.gradedPullPostcompSection_modulePullbackIso_hom A f hf hrep W j y).symm).trans ?_
+  exact (congrArg (((Stacks.AlgebraicGeometry.Space.modulePullbackIsoEtaleModulePullback B S hS f hf).hom.app
     (A.piece (i + j))).val.app (op W)) hm.symm).trans
-    (modulePullbackIso_hom_gradedPullPostcompSection A f hf hrep W (i + j) _)
+    (Stacks.AlgebraicGeometry.Space.modulePullbackIso_hom_gradedPullPostcompSection A f hf hrep W (i + j) _)
 
 include hrep in
 /-- **Generation in degree one passes to the pullback along an étale representable morphism.** If
 `𝒜` is generated in degree one over the composite chart `f W`, its pullback `f^*𝒜` (Stacks 0FQX)
 is generated in degree one over `W`: the sections over `W` are a copy of those over `f W`,
 degreewise and multiplicatively. -/
-theorem isGeneratedInDegreeOne_gradedPull
-    (hA : SheafOfModules.GradedAlgebra.IsGeneratedInDegreeOne A
-      (op ((smallEtalePostcomp B S hS f hf).obj W))) :
-    SheafOfModules.GradedAlgebra.IsGeneratedInDegreeOne
-      ((gradedPull (X := smallEtaleRingedTopos B S hS P)
-        (Y := smallEtaleRingedTopos B S hS X) (smallEtaleRingedToposHom B S hS f)).obj A)
+theorem _root_.Stacks.AlgebraicGeometry.Space.isGeneratedInDegreeOne_gradedPull
+    (hA : Stacks.SheafOfModules.GradedAlgebra.IsGeneratedInDegreeOne A
+      (op ((Stacks.AlgebraicGeometry.Space.smallEtalePostcomp B S hS f hf).obj W))) :
+    Stacks.SheafOfModules.GradedAlgebra.IsGeneratedInDegreeOne
+      ((gradedPull (X := Stacks.AlgebraicGeometry.Space.smallEtaleRingedTopos B S hS P)
+        (Y := Stacks.AlgebraicGeometry.Space.smallEtaleRingedTopos B S hS X) (Stacks.AlgebraicGeometry.Space.smallEtaleRingedToposHom B S hS f)).obj A)
       (op W) :=
-  SheafOfModules.GradedAlgebra.isGeneratedInDegreeOne_of_bijective (A := A)
-    (W := op ((smallEtalePostcomp B S hS f hf).obj W))
-    (fun k y => ((modulePullbackIsoEtaleModulePullback B S hS f hf).hom.app (A.piece k)).val.app
+  Stacks.SheafOfModules.GradedAlgebra.isGeneratedInDegreeOne_of_bijective (A := A)
+    (W := op ((Stacks.AlgebraicGeometry.Space.smallEtalePostcomp B S hS f hf).obj W))
+    (fun k y => ((Stacks.AlgebraicGeometry.Space.modulePullbackIsoEtaleModulePullback B S hS f hf).hom.app (A.piece k)).val.app
       (op W) y)
-    (fun k a b => map_add (((modulePullbackIsoEtaleModulePullback B S hS f hf).hom.app
+    (fun k a b => map_add (((Stacks.AlgebraicGeometry.Space.modulePullbackIsoEtaleModulePullback B S hS f hf).hom.app
       (A.piece k)).val.app (op W)).hom a b)
     (fun k => ⟨Function.LeftInverse.injective
-        (gradedPullPostcompSection_modulePullbackIso_hom A f hf hrep W k),
-      fun x => ⟨_, modulePullbackIso_hom_gradedPullPostcompSection A f hf hrep W k x⟩⟩)
-    (fun n x y => modulePullbackIso_hom_gradedPull_mul A f hf hrep W 1 n x y) hA
+        (Stacks.AlgebraicGeometry.Space.gradedPullPostcompSection_modulePullbackIso_hom A f hf hrep W k),
+      fun x => ⟨_, Stacks.AlgebraicGeometry.Space.modulePullbackIso_hom_gradedPullPostcompSection A f hf hrep W k x⟩⟩)
+    (fun n x y => Stacks.AlgebraicGeometry.Space.modulePullbackIso_hom_gradedPull_mul A f hf hrep W 1 n x y) hA
 
 end Restriction
 
 namespace RelativeProjSituation
 
-variable (s : RelativeProjSituation.{u, m})
+variable (s : Stacks.AlgebraicGeometry.Space.RelativeProjSituation.{u, m})
 
 /-- **`𝒜` is generated as an `𝒜₀`-algebra by `𝒜₁`.** Over every affine object `V` of the
 small étale site of `X`, every section of `𝒜_{1+n}` over `V` is a sum of products of a section of
@@ -369,20 +369,20 @@ containing these products is everything
 (`SheafOfModules.GradedAlgebra.IsGeneratedInDegreeOne`). Equivalently, the ring `⨁ₙ 𝒜ₙ(V)` is
 generated by `𝒜₁(V)` as an `𝒜₀(V)`-algebra; for a quasi-coherent graded algebra this is
 surjectivity of `Sym_{𝒜₀}(𝒜₁) ⟶ 𝒜`, read on the affine étale charts. -/
-def IsGeneratedInDegreeOne : Prop :=
-  ∀ V : SmallEtale s.site s.base s.containsBase s.space.obj,
-    V ∈ SmallEtale.affineObjects s.site s.base s.containsBase s.space.obj →
-      SheafOfModules.GradedAlgebra.IsGeneratedInDegreeOne s.algebra (op V)
+def _root_.Stacks.AlgebraicGeometry.Space.RelativeProjSituation.IsGeneratedInDegreeOne : Prop :=
+  ∀ V : Stacks.AlgebraicGeometry.Space.SmallEtale s.site s.base s.containsBase s.space.obj,
+    V ∈ Stacks.AlgebraicGeometry.Space.SmallEtale.affineObjects s.site s.base s.containsBase s.space.obj →
+      Stacks.SheafOfModules.GradedAlgebra.IsGeneratedInDegreeOne s.algebra (op V)
 
 variable {s}
 
 /-- Generation in degree one passes to the re-presentation of `𝒜` with sections in the universe
 of the site, along the multiplicative identification `smallAlgebraEquiv`. -/
-theorem IsGeneratedInDegreeOne.smallAlgebra (h : s.IsGeneratedInDegreeOne)
-    (V : SmallEtale s.site s.base s.containsBase s.space.obj)
-    (hV : V ∈ SmallEtale.affineObjects s.site s.base s.containsBase s.space.obj) :
-    SheafOfModules.GradedAlgebra.IsGeneratedInDegreeOne s.smallAlgebra (op V) :=
-  SheafOfModules.GradedAlgebra.isGeneratedInDegreeOne_of_bijective
+theorem _root_.Stacks.AlgebraicGeometry.Space.RelativeProjSituation.IsGeneratedInDegreeOne.smallAlgebra (h : s.IsGeneratedInDegreeOne)
+    (V : Stacks.AlgebraicGeometry.Space.SmallEtale s.site s.base s.containsBase s.space.obj)
+    (hV : V ∈ Stacks.AlgebraicGeometry.Space.SmallEtale.affineObjects s.site s.base s.containsBase s.space.obj) :
+    Stacks.SheafOfModules.GradedAlgebra.IsGeneratedInDegreeOne s.smallAlgebra (op V) :=
+  Stacks.SheafOfModules.GradedAlgebra.isGeneratedInDegreeOne_of_bijective
     (fun k x => s.smallAlgebraEquiv.equiv k (op V) x)
     (fun k a b => map_add (s.smallAlgebraEquiv.equiv k (op V)) a b)
     (fun k => (s.smallAlgebraEquiv.equiv k (op V)).bijective)
@@ -393,22 +393,22 @@ an étale chart `u : U ⟶ X` and an affine open `O` of `U`, the sections of `u^
 those of the pullback of `𝒜` to the represented space `U` over the chart `O`, which are a copy,
 multiplicatively, of the sections of `𝒜` over the affine étale chart `O ⟶ U ⟶ X`
 (`AlgebraicGeometry.Space.isGeneratedInDegreeOne_gradedPull`). -/
-theorem IsGeneratedInDegreeOne.isGeneratedInDegreeOneOnCharts (h : s.IsGeneratedInDegreeOne) :
+theorem _root_.Stacks.AlgebraicGeometry.Space.RelativeProjSituation.IsGeneratedInDegreeOne.isGeneratedInDegreeOneOnCharts (h : s.IsGeneratedInDegreeOne) :
     s.IsGeneratedInDegreeOneOnCharts := by
   intro V U hU
-  have hf : IsEtale s.site s.base s.containsBase (pointHom V.obj.hom).hom :=
-    isEtale_of_presheaf_etale s.site s.base s.containsBase V.property
-  have hrep : yoneda.relativelyRepresentable (pointHom V.obj.hom).hom := V.property.rep
-  let W := (selfOpensFunctor s.site s.base s.containsBase V.obj.left).obj U
-  have hW : IsAffine (chartScheme W) :=
-    (congrArg (fun Q => IsAffine (chartScheme Q))
-      (selfOpensFunctor_obj s.site s.base s.containsBase V.obj.left U)).mpr hU
-  have hgen := isGeneratedInDegreeOne_gradedPull s.smallAlgebra (pointHom V.obj.hom) hf hrep W
+  have hf : Stacks.AlgebraicGeometry.Space.IsEtale s.site s.base s.containsBase (Stacks.AlgebraicGeometry.Space.pointHom V.obj.hom).hom :=
+    Stacks.AlgebraicGeometry.Space.isEtale_of_presheaf_etale s.site s.base s.containsBase V.property
+  have hrep : yoneda.relativelyRepresentable (Stacks.AlgebraicGeometry.Space.pointHom V.obj.hom).hom := V.property.rep
+  let W := (Stacks.AlgebraicGeometry.Space.selfOpensFunctor s.site s.base s.containsBase V.obj.left).obj U
+  have hW : IsAffine (Stacks.AlgebraicGeometry.Space.chartScheme W) :=
+    (congrArg (fun Q => IsAffine (Stacks.AlgebraicGeometry.Space.chartScheme Q))
+      (Stacks.AlgebraicGeometry.Space.selfOpensFunctor_obj s.site s.base s.containsBase V.obj.left U)).mpr hU
+  have hgen := Stacks.AlgebraicGeometry.Space.isGeneratedInDegreeOne_gradedPull s.smallAlgebra (Stacks.AlgebraicGeometry.Space.pointHom V.obj.hom) hf hrep W
     (h.smallAlgebra _ hW)
-  have hZ := have := isContinuous_selfOpensFunctor s.site s.base s.containsBase V.obj.left
-    SheafOfModules.GradedAlgebra.isGeneratedInDegreeOne_pushforward
-      (selfOpensStructureMap s.site s.base s.containsBase V.obj.left)
-      (etalePointAlgebra s.smallAlgebra V.obj.left V.obj.hom) (op U) hgen
+  have hZ := have := Stacks.AlgebraicGeometry.Space.isContinuous_selfOpensFunctor s.site s.base s.containsBase V.obj.left
+    Stacks.SheafOfModules.GradedAlgebra.isGeneratedInDegreeOne_pushforward
+      (Stacks.AlgebraicGeometry.Space.selfOpensStructureMap s.site s.base s.containsBase V.obj.left)
+      (Stacks.AlgebraicGeometry.Space.etalePointAlgebra s.smallAlgebra V.obj.left V.obj.hom) (op U) hgen
   exact Stacks.AlgebraicGeometry.RelativeProjBridge.SheafGradedAlgebra.adjoin_grading_one_eq_top
     _ _ (Stacks.SymGraded.isGeneratedInDegreeOneAt_toSheafGradedAlgebra _ _ _ _ U hZ)
 
@@ -439,13 +439,13 @@ degree-one part over its degree-zero part), the relative Proj P = relativeProjFu
 invertible on T, psi : f^*A -> ⨁_{n >= 0} L^{tensor n} a map of graded O_T-algebras \
 surjective in degree one), as a natural isomorphism of functors on the big fppf site; F_1 is \
 functorial by pullback of triples (relativeProjF1Functor)"]
-def relativeProjIsoF1OfGenerated (hgen : s.IsGeneratedInDegreeOne) :
+def _root_.Stacks.AlgebraicGeometry.Space.RelativeProjSituation.relativeProjIsoF1OfGenerated (hgen : s.IsGeneratedInDegreeOne) :
     s.relativeProjFunctor ⋙ uliftFunctor.{u + 1} ≅ s.relativeProjF1Functor TA :=
   s.relativeProjIsoF1 TA hgen.isGeneratedInDegreeOneOnCharts
 
 /-- The inverse of the isomorphism sends a triple to the point of `P` it classifies. -/
-theorem relativeProjIsoF1OfGenerated_inv_app (hgen : s.IsGeneratedInDegreeOne)
-    (T : (BigFppfOver s.site s.base s.containsBase)ᵒᵖ) (x : s.F1Triples TA T.unop) :
+theorem _root_.Stacks.AlgebraicGeometry.Space.RelativeProjSituation.relativeProjIsoF1OfGenerated_inv_app (hgen : s.IsGeneratedInDegreeOne)
+    (T : (Stacks.AlgebraicGeometry.BigFppfOver s.site s.base s.containsBase)ᵒᵖ) (x : s.F1Triples TA T.unop) :
     (s.relativeProjIsoF1OfGenerated TA hgen).inv.app T x =
       ULift.up (yonedaEquiv (s.f1ToPoint TA x)) :=
   rfl

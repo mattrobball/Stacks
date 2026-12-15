@@ -48,14 +48,16 @@ chart and the affine étale charts are a cover-dense family.
 * [Stacks Project, Tag 04JS](https://stacks.math.columbia.edu/tag/04JS)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite TopologicalSpace
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite _root_.TopologicalSpace
 open scoped nonZeroDivisors
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 /-! ### Local injectivity from a cover-dense family -/
 
@@ -85,7 +87,7 @@ theorem isLocallyInjective_of_injective_of_isCoverDense.{m, r, v₁, u₁, v₂,
 
 /-- **The sheaf of meromorphic functions as an `𝒪_X`-module**, with sections lifted to the
 universe in which the codimension-zero points live. -/
-noncomputable def meromorphicModule (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+noncomputable def meromorphicModule (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     (X : AlgebraicSpaces B S hS) : Modules.{u, u + 1} B S hS X.obj X.property :=
   SheafOfModules.uliftObj.{_, _, _, _, u + 1}
     (AlgebraSheaf.underlyingModule (meromorphicAlgebraSheaf B S hS X))
@@ -100,11 +102,11 @@ theorem bijective_val_app_of_bijective_pi.{m, r, v', u'}
     {ι : Type m} (M : ι → SheafOfModules.{m} R) [HasProduct M] {A : SheafOfModules.{m} R}
     (f : A ⟶ ∏ᶜ M) (U : Cᵒᵖ)
     [PreservesLimitsOfShape (Discrete ι)
-      (SheafOfModules.evaluation.{m} R U ⋙ forget (ModuleCat (R.obj.obj U)))]
+      (_root_.SheafOfModules.evaluation.{m} R U ⋙ forget (ModuleCat (R.obj.obj U)))]
     (h : Function.Bijective fun s : A.val.obj U =>
       fun i => (Pi.π M i).val.app U (f.val.app U s)) :
     Function.Bijective (f.val.app U) := by
-  let E := SheafOfModules.evaluation.{m} R U ⋙ forget (ModuleCat (R.obj.obj U))
+  let E := _root_.SheafOfModules.evaluation.{m} R U ⋙ forget (ModuleCat (R.obj.obj U))
   let q := piComparison E M ≫ (Types.productIso fun i => E.obj (M i)).hom
   have hqbij : Function.Bijective q := ConcreteCategory.bijective_of_isIso q
   have hcomp : (fun s => q (E.map f s)) =
@@ -118,7 +120,7 @@ theorem bijective_val_app_of_bijective_pi.{m, r, v', u'}
 
 namespace CodimensionZeroPresentation
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S} {X : AlgebraicSpaces B S hS}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S} {X : AlgebraicSpaces B S hS}
     (P : CodimensionZeroPresentation B S hS X.obj)
 
 /-! ### The modules and the comparison -/
@@ -167,7 +169,7 @@ read through the universe lift. -/
 theorem bijective_genericPointModuleComparisonPi_app
     (hwa : ∀ z ∈ weaklyAssociatedPointsOfSpace B S hS X, localRingDimension B S hS z = 0)
     (hfin : HasLocallyFiniteIrreducibleComponents B S hS X.obj) (U : SmallEtale B S hS X.obj)
-    (hU : IsAffine (smallEtaleScheme B S hS X.obj U)) :
+    (hU : AlgebraicGeometry.IsAffine (smallEtaleScheme B S hS X.obj U)) :
     Function.Bijective ((P.genericPointModuleComparisonPi).val.app (op U)) := by
   refine bijective_val_app_of_bijective_pi
     (fun η : CodimensionZeroPoints B S hS X.obj => P.genericPointModule η.property)
@@ -245,7 +247,7 @@ A point of the chart above a codimension-zero point is itself of codimension `0`
 chart has finitely many such points by hypothesis (b) of Stacks 0ENA. -/
 theorem finite_codimensionZeroPoints_mem_range
     (hfin : HasLocallyFiniteIrreducibleComponents B S hS X.obj) (V : SmallEtale B S hS X.obj)
-    (hV : IsAffine (smallEtaleScheme B S hS X.obj V)) :
+    (hV : AlgebraicGeometry.IsAffine (smallEtaleScheme B S hS X.obj V)) :
     {η : CodimensionZeroPoints B S hS X.obj | ∃ z, pointsMap B S hS
       (yoneda.obj ((SmallEtale.toOver B S hS X.obj).obj V)) V.obj.hom z = η.val}.Finite := by
   have hWspace : IsAlgebraicSpace B S hS
@@ -281,7 +283,7 @@ theorem isLocallyInjective_sigmaPiComparison_genericPointModule :
     letI : DecidableEq (CodimensionZeroPoints B S hS X.obj) := Classical.decEq _
     letI := P.hasCoproduct_genericPointModule
     PresheafOfModules.IsLocallyInjective (smallEtaleRingedSite B S hS X.obj X.property).J
-      (sigmaPiComparison fun η : CodimensionZeroPoints B S hS X.obj =>
+      (CategoryTheory.Limits.sigmaPiComparison fun η : CodimensionZeroPoints B S hS X.obj =>
         P.genericPointModule η.property).val := by
   let : DecidableEq (CodimensionZeroPoints B S hS X.obj) := Classical.decEq _
   let := moduleHasWeakSheafify.{u, u} B S hS X.obj
@@ -289,9 +291,9 @@ theorem isLocallyInjective_sigmaPiComparison_genericPointModule :
   let := P.hasCoproduct_genericPointModule
   exact Stacks.SheafOfModules.isLocallyInjective_of_comparison
     (fun η : CodimensionZeroPoints B S hS X.obj => P.genericPointModule η.property)
-    (sigmaPiComparison fun η : CodimensionZeroPoints B S hS X.obj =>
+    (CategoryTheory.Limits.sigmaPiComparison fun η : CodimensionZeroPoints B S hS X.obj =>
         P.genericPointModule η.property)
-    fun i j => ι_comp_sigmaPiComparison_comp_π _ i j
+    fun i j => CategoryTheory.Limits.ι_comp_sigmaPiComparison_comp_π _ i j
 
 /-- The comparison from the direct sum of the direct images to their product is surjective on
 the sections over an affine étale chart: only finitely many of the direct images have nonzero
@@ -301,7 +303,7 @@ theorem surjective_sigmaPiComparison_genericPointModule_app
     (hfin : HasLocallyFiniteIrreducibleComponents B S hS X.obj) (A : AffineEtale B S hS X.obj) :
     letI : DecidableEq (CodimensionZeroPoints B S hS X.obj) := Classical.decEq _
     letI := P.hasCoproduct_genericPointModule
-    Function.Surjective ((sigmaPiComparison fun η : CodimensionZeroPoints B S hS X.obj =>
+    Function.Surjective ((CategoryTheory.Limits.sigmaPiComparison fun η : CodimensionZeroPoints B S hS X.obj =>
       P.genericPointModule η.property).val.app
           (op ((AffineEtale.inclusion B S hS X.obj).obj A))) := by
   let : DecidableEq (CodimensionZeroPoints B S hS X.obj) := Classical.decEq _
@@ -309,9 +311,9 @@ theorem surjective_sigmaPiComparison_genericPointModule_app
   intro b
   refine Stacks.SheafOfModules.exists_preimage_of_finite_support
     (fun η : CodimensionZeroPoints B S hS X.obj => P.genericPointModule η.property)
-    (sigmaPiComparison fun η : CodimensionZeroPoints B S hS X.obj =>
+    (CategoryTheory.Limits.sigmaPiComparison fun η : CodimensionZeroPoints B S hS X.obj =>
         P.genericPointModule η.property)
-    (fun i j => ι_comp_sigmaPiComparison_comp_π _ i j)
+    (fun i j => CategoryTheory.Limits.ι_comp_sigmaPiComparison_comp_π _ i j)
     (op ((AffineEtale.inclusion B S hS X.obj).obj A)) b
     (finite_codimensionZeroPoints_mem_range (X := X) hfin
       ((AffineEtale.inclusion B S hS X.obj).obj A) A.property).toFinset fun η hη => ?_
@@ -334,13 +336,13 @@ theorem isIso_sigmaPiComparison_genericPointModule
     (hfin : HasLocallyFiniteIrreducibleComponents B S hS X.obj) :
     letI : DecidableEq (CodimensionZeroPoints B S hS X.obj) := Classical.decEq _
     letI := P.hasCoproduct_genericPointModule
-    IsIso (sigmaPiComparison fun η : CodimensionZeroPoints B S hS X.obj =>
+    IsIso (CategoryTheory.Limits.sigmaPiComparison fun η : CodimensionZeroPoints B S hS X.obj =>
       P.genericPointModule η.property) := by
   let : DecidableEq (CodimensionZeroPoints B S hS X.obj) := Classical.decEq _
   let := P.hasCoproduct_genericPointModule
   have := P.isLocallyInjective_sigmaPiComparison_genericPointModule
   have : PresheafOfModules.IsLocallySurjective (smallEtaleRingedSite B S hS X.obj X.property).J
-      (sigmaPiComparison fun η : CodimensionZeroPoints B S hS X.obj =>
+      (CategoryTheory.Limits.sigmaPiComparison fun η : CodimensionZeroPoints B S hS X.obj =>
         P.genericPointModule η.property).val :=
     Stacks.PresheafOfModules.isLocallySurjective_of_surjective_of_isCoverDense _
       (AffineEtale.inclusion B S hS X.obj)
@@ -383,7 +385,7 @@ theorem exists_codimensionZeroPresentation_isIso_genericPointComparison
       IsIso P.genericPointModuleComparisonPi ∧
         letI : DecidableEq (CodimensionZeroPoints B S hS X.obj) := Classical.decEq _
         letI := P.hasCoproduct_genericPointModule
-        IsIso (sigmaPiComparison fun η : CodimensionZeroPoints B S hS X.obj =>
+        IsIso (CategoryTheory.Limits.sigmaPiComparison fun η : CodimensionZeroPoints B S hS X.obj =>
           P.genericPointModule η.property) := by
   obtain ⟨P⟩ := exists_codimensionZeroPresentation B S hS X.property hfin hmono
   exact ⟨P, P.isIso_genericPointModuleComparisonPi hwa hfin,
@@ -394,3 +396,4 @@ end CodimensionZeroPresentation
 end AlgebraicGeometry.Space
 
 end
+end Stacks

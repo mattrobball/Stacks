@@ -117,7 +117,7 @@ last `n` coordinates: the equation of `(n-1)E` on the `i`-th standard chart, rea
 space through the chart's presentation. -/
 noncomputable abbrev coordinateChartPoleSection : Γ(coordinateAmbient R m n, ⊤) :=
   (Scheme.ΓSpecIso (CommRingCat.of (MvPolynomial (Fin m ⊕ Fin n) R))).inv.hom
-    (X (Sum.inr i) ^ (n - 1))
+    (MvPolynomial.X (Sum.inr i) ^ (n - 1))
 
 /-- **The upper edge of the chart's ring tower fixes the pole section.** The chart morphism
 `Stacks.Kaehler.blowupChartHom` sends `y_i` to itself
@@ -138,11 +138,11 @@ theorem appTop_specTowerTop_coordinateChartPoleSection :
   have hnat := ConcreteCategory.congr_hom (Scheme.ΓSpecIso_inv_naturality
       (CommRingCat.ofHom (algebraMap ↥(CommRingCat.of (MvPolynomial (Fin m ⊕ Fin n) R))
         ↥(CommRingCat.of (MvPolynomial (Fin m ⊕ Fin n) R)))))
-    (X (Sum.inr i) ^ (n - 1))
+    (MvPolynomial.X (Sum.inr i) ^ (n - 1))
   rw [CommRingCat.comp_apply, CommRingCat.comp_apply] at hnat
   rw [coordinateChartPoleSection, ← hnat]
   congr 1
-  change Stacks.Kaehler.blowupChartHom R (Fin m) (Fin n) i (X (Sum.inr i) ^ (n - 1)) = _
+  change Stacks.Kaehler.blowupChartHom R (Fin m) (Fin n) i (MvPolynomial.X (Sum.inr i) ^ (n - 1)) = _
   rw [map_pow, Stacks.Kaehler.blowupChartHom_X_inr_self]
 
 /-- **The chart presentation, as the commutative square it is used through.** There is an
@@ -201,14 +201,14 @@ theorem exists_comp_formsMap_coordinateAmbient (a : ℕ) :
         (CommRingCat.of (MvPolynomial (Fin m ⊕ Fin n) R)))
       (hq : q ≫ coordinateAmbientToBase R m n =
         coordinateAmbientToBase R m n ≫ 𝟙 (coordinateBase R)),
-      ∃ Θ : Scheme.Hom.relativeDifferentialForms (coordinateAmbientToBase R m n) (a : ℤ) ⟶
+      ∃ Θ : AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms (coordinateAmbientToBase R m n) (a : ℤ) ⟶
           (Scheme.Modules.pullback q).obj
-            (Scheme.Hom.relativeDifferentialForms (coordinateAmbientToBase R m n) (a : ℤ)),
-        ∀ s, (moduleSpecΓFunctor.map (Scheme.Hom.relativeDifferentialFormsMap q
+            (AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms (coordinateAmbientToBase R m n) (a : ℤ)),
+        ∀ s, (moduleSpecΓFunctor.map (AlgebraicGeometry.Scheme.Hom.relativeDifferentialFormsMap q
                 (coordinateAmbientToBase R m n) (coordinateAmbientToBase R m n)
                 (𝟙 (coordinateBase R)) hq (a : ℤ))).hom
               ((moduleSpecΓFunctor.map Θ).hom s) =
-            (X (Sum.inr i) ^ (n - 1) : MvPolynomial (Fin m ⊕ Fin n) R) • s := by
+            (MvPolynomial.X (Sum.inr i) ^ (n - 1) : MvPolynomial (Fin m ⊕ Fin n) R) • s := by
   let : Algebra ↥(CommRingCat.of (MvPolynomial (Fin m ⊕ Fin n) R))
       ↥(CommRingCat.of (MvPolynomial (Fin m ⊕ Fin n) R)) :=
     Stacks.Kaehler.blowupChartAlgebra R (Fin m) (Fin n) i
@@ -237,15 +237,15 @@ theorem exists_comp_pullback_blowupFormsPullbackMap (a : ℕ) :
           ((coordinateBlowupToAmbient R m n).appTop (coordinateChartPoleSection R m n i)) =
         coordinateChartPoleSection R m n i)
       (Θ : (Scheme.Modules.pullback (g ≫ coordinateBlowupChartι R m n i)).obj
-            (Scheme.Hom.relativeDifferentialForms (coordinateBlowupToBase R m n) (a : ℤ)) ⟶
+            (AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms (coordinateBlowupToBase R m n) (a : ℤ)) ⟶
           (Scheme.Modules.pullback (g ≫ coordinateBlowupChartι R m n i)).obj
             ((Scheme.Modules.pullback (coordinateBlowupToAmbient R m n)).obj
-              (Scheme.Hom.relativeDifferentialForms (coordinateAmbientToBase R m n) (a : ℤ)))),
+              (AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms (coordinateAmbientToBase R m n) (a : ℤ)))),
       Θ ≫ (Scheme.Modules.pullback (g ≫ coordinateBlowupChartι R m n i)).map
             (blowupFormsPullbackMap R m n a) =
         (globalSmulCenter (coordinateAmbient R m n) (coordinateChartPoleSection R m n i)).app
           ((Scheme.Modules.pullback (g ≫ coordinateBlowupChartι R m n i)).obj
-            (Scheme.Hom.relativeDifferentialForms (coordinateBlowupToBase R m n) (a : ℤ))) := by
+            (AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms (coordinateBlowupToBase R m n) (a : ℤ))) := by
   let : Algebra ↥(CommRingCat.of (MvPolynomial (Fin m ⊕ Fin n) R))
       ↥(CommRingCat.of (MvPolynomial (Fin m ⊕ Fin n) R)) :=
     Stacks.Kaehler.blowupChartAlgebra R (Fin m) (Fin n) i
@@ -264,30 +264,30 @@ theorem exists_comp_pullback_blowupFormsPullbackMap (a : ℕ) :
     rw [hjβ]
     exact specTowerComm (CommRingCat.of R) (CommRingCat.of (MvPolynomial (Fin m ⊕ Fin n) R))
       (CommRingCat.of (MvPolynomial (Fin m ⊕ Fin n) R))
-  set u := Scheme.Hom.relativeDifferentialFormsMap (g ≫ coordinateBlowupChartι R m n i)
+  set u := AlgebraicGeometry.Scheme.Hom.relativeDifferentialFormsMap (g ≫ coordinateBlowupChartι R m n i)
     (coordinateBlowupToBase R m n) (coordinateAmbientToBase R m n) (𝟙 (coordinateBase R))
     hjB (a : ℤ) with hudef
   have : IsIso u := by
     rw [hudef]
-    exact Scheme.Hom.isIso_relativeDifferentialFormsMap_of_etale _ _ _ _ hjB (a : ℤ)
+    exact AlgebraicGeometry.Scheme.Hom.isIso_relativeDifferentialFormsMap_of_etale _ _ _ _ hjB (a : ℤ)
   set K := (Scheme.Modules.pullbackComp (g ≫ coordinateBlowupChartι R m n i)
       (coordinateBlowupToAmbient R m n)).inv.app
-    (Scheme.Hom.relativeDifferentialForms (coordinateAmbientToBase R m n) (a : ℤ)) with hKdef
-  have hcl : Scheme.Hom.relativeDifferentialFormsMap
+    (AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms (coordinateAmbientToBase R m n) (a : ℤ)) with hKdef
+  have hcl : AlgebraicGeometry.Scheme.Hom.relativeDifferentialFormsMap
         ((g ≫ coordinateBlowupChartι R m n i) ≫ coordinateBlowupToAmbient R m n)
         (coordinateAmbientToBase R m n) (coordinateAmbientToBase R m n)
         (𝟙 (coordinateBase R)) hcq (a : ℤ) =
       K ≫ (Scheme.Modules.pullback (g ≫ coordinateBlowupChartι R m n i)).map
         (blowupFormsPullbackMap R m n a) ≫ u :=
-    Scheme.Hom.relativeDifferentialFormsMap_comp (coordinateBlowupToAmbient R m n)
+    AlgebraicGeometry.Scheme.Hom.relativeDifferentialFormsMap_comp (coordinateBlowupToAmbient R m n)
       (g ≫ coordinateBlowupChartι R m n i) (coordinateAmbientToBase R m n)
       (coordinateBlowupToBase R m n) (coordinateAmbientToBase R m n)
       (𝟙 (coordinateBase R)) (𝟙 (coordinateBase R)) (𝟙 (coordinateBase R)) (by simp) hjB hcq
       (a : ℤ)
-  have : (Scheme.Hom.relativeDifferentialForms (coordinateAmbientToBase R m n)
+  have : (AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms (coordinateAmbientToBase R m n)
       (a : ℤ)).IsQuasicoherent :=
-    Scheme.Modules.isQuasicoherent_exteriorPower
-      (Scheme.Hom.relativeDifferentials (coordinateAmbientToBase R m n)) a
+    AlgebraicGeometry.Scheme.Modules.isQuasicoherent_exteriorPower
+      (AlgebraicGeometry.Scheme.Hom.relativeDifferentials (coordinateAmbientToBase R m n)) a
   obtain ⟨Θ, hΘ⟩ := exists_comp_formsMap_coordinateAmbient R m n i a _ hjβ hcq
   have hpole : (g ≫ coordinateBlowupChartι R m n i).appTop
       ((coordinateBlowupToAmbient R m n).appTop (coordinateChartPoleSection R m n i)) =
@@ -298,7 +298,7 @@ theorem exists_comp_pullback_blowupFormsPullbackMap (a : ℕ) :
   refine ⟨g, hgiso, hpole, u ≫ Θ ≫ K,
     comp_center_app_of_comp (coordinateChartPoleSection R m n i) u Θ K _ ?_⟩
   rw [← hcl]
-  exact center_app_eq_of_moduleSpecΓ Θ _ (X (Sum.inr i) ^ (n - 1)) hΘ
+  exact center_app_eq_of_moduleSpecΓ Θ _ (MvPolynomial.X (Sum.inr i) ^ (n - 1)) hΘ
 
 end Stacks.DeRham
 

@@ -32,20 +32,22 @@ The closure under finite coproducts, which needs the zero case
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u v w m
 
 namespace SheafOfModules
+open scoped _root_.SheafOfModules
 
 variable {C : Type u} [Category.{v} C] {J : GrothendieckTopology C} {R : Sheaf J RingCat.{w}}
 
 /-- **A binary direct sum of sheaves of modules of finite presentation is of finite
 presentation**: it is an extension of the second summand by the first (Stacks 01BY (4)). -/
-theorem IsFinitePresentationOnSite.biprod [Balanced (SheafOfModules.{w} R)]
+theorem IsFinitePresentationOnSite.biprod [CategoryTheory.Balanced (SheafOfModules.{w} R)]
     [HasZeroObject (SheafOfModules.{w} R)] {M N : SheafOfModules.{w} R} [HasBinaryBiproduct M N]
-    (hM : M.IsFinitePresentationOnSite) (hN : N.IsFinitePresentationOnSite) :
-    (M ⊞ N).IsFinitePresentationOnSite :=
+    (hM : (IsFinitePresentationOnSite M)) (hN : (IsFinitePresentationOnSite N)) :
+    (IsFinitePresentationOnSite (M ⊞ N)) :=
   Stacks.SheafOfModules.isFinitePresentationOnSite_X₂_of_shortExact
     (ShortComplex.Splitting.ofHasBinaryBiproduct M N).shortExact hM hN
 
@@ -57,7 +59,7 @@ instance isFinitePresentationOnSite_isClosedUnderIsomorphisms :
 /-- Finite presentation of sheaves of modules is closed under binary coproducts: a binary
 coproduct of sheaves of modules is a binary biproduct. -/
 instance isFinitePresentationOnSite_isClosedUnderBinaryCoproducts
-    [Balanced (SheafOfModules.{w} R)] [HasZeroObject (SheafOfModules.{w} R)] :
+    [CategoryTheory.Balanced (SheafOfModules.{w} R)] [HasZeroObject (SheafOfModules.{w} R)] :
     (isFinitePresentationOnSite.{u, v, w, w} R).IsClosedUnderBinaryCoproducts :=
   ObjectProperty.IsClosedUnderColimitsOfShape.mk' (by
     rintro _ ⟨G, hG⟩
@@ -70,3 +72,4 @@ instance isFinitePresentationOnSite_isClosedUnderBinaryCoproducts
     exact IsFinitePresentationOnSite.biprod (hG ⟨WalkingPair.left⟩) (hG ⟨WalkingPair.right⟩))
 
 end SheafOfModules
+end Stacks

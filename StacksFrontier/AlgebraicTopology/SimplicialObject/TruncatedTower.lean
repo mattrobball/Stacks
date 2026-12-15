@@ -95,11 +95,13 @@ already available in this library.
 
 @[expose] public section
 
+namespace Stacks
 open CategoryTheory Opposite SimplexCategory
 
 universe v u
 
 namespace CategoryTheory.SimplicialObject
+open scoped _root_.CategoryTheory.SimplicialObject
 
 variable {C : Type u} [Category.{v} C]
 
@@ -132,7 +134,7 @@ structure TruncatedTower (C : Type u) [Category.{v} C] where
   level (n : ℕ) : SimplicialObject.Truncated C n
   /-- The `n`-truncation of the `(n + 1)`-st stage is the `n`-th stage. -/
   trunc_level_succ (n : ℕ) :
-    (Truncated.trunc C (n + 1) n).obj (level (n + 1)) = level n
+    (CategoryTheory.SimplicialObject.Truncated.trunc C (n + 1) n).obj (level (n + 1)) = level n
 
 namespace TruncatedTower
 
@@ -140,13 +142,13 @@ variable (X : TruncatedTower C)
 
 /-- Any stage of the tower restricts to any lower stage. -/
 theorem trunc_level {m n : ℕ} (h : m ≤ n) :
-    (Truncated.trunc C n m h).obj (X.level n) = X.level m := by
+    (CategoryTheory.SimplicialObject.Truncated.trunc C n m h).obj (X.level n) = X.level m := by
   induction n, h using Nat.le_induction with
   | base => rfl
   | succ n hn ih =>
-      rw [show (Truncated.trunc C (n + 1) m (hn.trans (Nat.le_succ n))).obj (X.level (n + 1))
-            = (Truncated.trunc C n m hn).obj
-                ((Truncated.trunc C (n + 1) n (Nat.le_succ n)).obj (X.level (n + 1))) from rfl,
+      rw [show (CategoryTheory.SimplicialObject.Truncated.trunc C (n + 1) m (hn.trans (Nat.le_succ n))).obj (X.level (n + 1))
+            = (CategoryTheory.SimplicialObject.Truncated.trunc C n m hn).obj
+                ((CategoryTheory.SimplicialObject.Truncated.trunc C (n + 1) n (Nat.le_succ n)).obj (X.level (n + 1))) from rfl,
         X.trunc_level_succ n, ih]
 
 /-- The object of the assembled simplicial object in degree `a`, read off the stage of the tower
@@ -231,10 +233,10 @@ theorem assemble_map {a b : SimplexCategoryᵒᵖ} (f : a ⟶ b) (n : ℕ)
 
 /-- The `n`-truncation of the assembled simplicial object is the `n`-th stage of the tower. -/
 theorem truncation_obj_assemble (n : ℕ) :
-    (truncation n).obj X.assemble = X.level n := by
-  refine Functor.ext (fun a => (X.level_obj_eq (a := op a.unop.obj) a.unop.property).symm)
+    (CategoryTheory.SimplicialObject.truncation n).obj X.assemble = X.level n := by
+  refine CategoryTheory.Functor.ext (fun a => (X.level_obj_eq (a := op a.unop.obj) a.unop.property).symm)
     (fun a b u => ?_)
-  rw [show ((truncation n).obj X.assemble).map u
+  rw [show ((CategoryTheory.SimplicialObject.truncation n).obj X.assemble).map u
       = X.assemble.map (Quiver.Hom.op u.unop.hom) from rfl,
     X.assemble_map _ n a.unop.property b.unop.property, mapAt]
   rfl
@@ -242,12 +244,12 @@ theorem truncation_obj_assemble (n : ℕ) :
 /-- The tower of all truncations of a simplicial object. -/
 @[simps]
 def of (Y : SimplicialObject C) : TruncatedTower C where
-  level n := (truncation n).obj Y
+  level n := (CategoryTheory.SimplicialObject.truncation n).obj Y
   trunc_level_succ _ := rfl
 
 /-- Assembling the tower of truncations of `Y` gives `Y` back. -/
 theorem assemble_of (Y : SimplicialObject C) : (of Y).assemble = Y :=
-  Functor.ext (fun _ => rfl) (fun a b f => by
+  CategoryTheory.Functor.ext (fun _ => rfl) (fun a b f => by
     rw [(of Y).assemble_map f (a.unop.len ⊔ b.unop.len) le_sup_left le_sup_right, mapAt]
     rfl)
 
@@ -270,7 +272,7 @@ with a rule extending any `n`-truncated stage to an `(n + 1)`-truncated one rest
 def ofStep (x₀ : SimplicialObject.Truncated C 0)
     (step : (n : ℕ) → (Y : SimplicialObject.Truncated C n) →
       { Z : SimplicialObject.Truncated C (n + 1) //
-        (Truncated.trunc C (n + 1) n).obj Z = Y }) :
+        (CategoryTheory.SimplicialObject.Truncated.trunc C (n + 1) n).obj Z = Y }) :
     TruncatedTower C where
   level := Nat.rec (motive := fun n => SimplicialObject.Truncated C n) x₀
     fun n Y => (step n Y).val
@@ -283,17 +285,17 @@ theorem exists_simplicialObject_of_step {P : (n : ℕ) → SimplicialObject.Trun
     (x₀ : SimplicialObject.Truncated C 0) (hx₀ : P 0 x₀)
     (step : ∀ (n : ℕ) (Y : SimplicialObject.Truncated C n), P n Y →
       ∃ Z : SimplicialObject.Truncated C (n + 1),
-        (Truncated.trunc C (n + 1) n).obj Z = Y ∧ P (n + 1) Z) :
-    ∃ K : SimplicialObject C, ∀ n, P n ((truncation n).obj K) := by
+        (CategoryTheory.SimplicialObject.Truncated.trunc C (n + 1) n).obj Z = Y ∧ P (n + 1) Z) :
+    ∃ K : SimplicialObject C, ∀ n, P n ((CategoryTheory.SimplicialObject.truncation n).obj K) := by
   obtain ⟨L, hL, hR⟩ := exists_family_of_step
-    (R := fun n Z Y => (Truncated.trunc C (n + 1) n).obj Z = Y) x₀ hx₀ step
+    (R := fun n Z Y => (CategoryTheory.SimplicialObject.Truncated.trunc C (n + 1) n).obj Z = Y) x₀ hx₀ step
   refine ⟨(TruncatedTower.mk L hR).assemble, fun n => ?_⟩
   rw [truncation_obj_assemble]
   exact hL n
 
 /-- A morphism of simplicial objects is determined by its truncations. -/
 theorem hom_ext {Y Z : SimplicialObject C} {f g : Y ⟶ Z}
-    (h : ∀ n, (truncation n).map f = (truncation n).map g) : f = g := by
+    (h : ∀ n, (CategoryTheory.SimplicialObject.truncation n).map f = (CategoryTheory.SimplicialObject.truncation n).map g) : f = g := by
   ext a
   exact congrArg (fun t => NatTrans.app t (op ⟨a.unop, le_rfl⟩)) (h a.unop.len)
 
@@ -305,7 +307,7 @@ structure TruncatedIsoTower (C : Type u) [Category.{v} C] where
   /-- The `n`-th stage of the tower. -/
   level (n : ℕ) : SimplicialObject.Truncated C n
   /-- The `n`-truncation of the `(n + 1)`-st stage is isomorphic to the `n`-th stage. -/
-  levelIso (n : ℕ) : (Truncated.trunc C (n + 1) n).obj (level (n + 1)) ≅ level n
+  levelIso (n : ℕ) : (CategoryTheory.SimplicialObject.Truncated.trunc C (n + 1) n).obj (level (n + 1)) ≅ level n
 
 /-- A tower whose stages agree on the nose is in particular one whose stages agree up to
 isomorphism. -/
@@ -321,10 +323,10 @@ variable (X : TruncatedIsoTower C)
 /-- The comparison isomorphism from any stage of the tower down to any lower stage, obtained by
 composing the one-step isomorphisms. -/
 def levelIsoLe {m : ℕ} : {n : ℕ} → (h : m ≤ n) →
-    ((Truncated.trunc C n m h).obj (X.level n) ≅ X.level m) :=
-  Nat.leRec (motive := fun n h => (Truncated.trunc C n m h).obj (X.level n) ≅ X.level m)
+    ((CategoryTheory.SimplicialObject.Truncated.trunc C n m h).obj (X.level n) ≅ X.level m) :=
+  Nat.leRec (motive := fun n h => (CategoryTheory.SimplicialObject.Truncated.trunc C n m h).obj (X.level n) ≅ X.level m)
     (Iso.refl _)
-    (fun {k} h ih => (Truncated.trunc C k m h).mapIso (X.levelIso k) ≪≫ ih)
+    (fun {k} h ih => (CategoryTheory.SimplicialObject.Truncated.trunc C k m h).mapIso (X.levelIso k) ≪≫ ih)
 
 /-- The comparison isomorphism from a stage to itself is the identity. -/
 theorem levelIsoLe_self (m : ℕ) : X.levelIsoLe (le_refl m) = Iso.refl _ :=
@@ -333,7 +335,7 @@ theorem levelIsoLe_self (m : ℕ) : X.levelIsoLe (le_refl m) = Iso.refl _ :=
 /-- The comparison isomorphism from stage `k + 1` down to stage `m` is the one-step isomorphism
 `levelIso k` followed by the comparison isomorphism from stage `k` down to stage `m`. -/
 theorem levelIsoLe_succ {m k : ℕ} (h : m ≤ k) (h' : m ≤ k + 1) :
-    X.levelIsoLe h' = (Truncated.trunc C k m h).mapIso (X.levelIso k) ≪≫ X.levelIsoLe h :=
+    X.levelIsoLe h' = (CategoryTheory.SimplicialObject.Truncated.trunc C k m h).mapIso (X.levelIso k) ≪≫ X.levelIsoLe h :=
   Nat.leRec_succ _ _ h
 
 /-- The component of `levelIsoLe` at the object `a`, with its type spelled in the unrestricted
@@ -347,7 +349,7 @@ def levelHomLe {m n : ℕ} (h : m ≤ n) (a : SimplexCategory) (ha : a.len ≤ m
 theorem levelHomLe_self {m : ℕ} (a : SimplexCategory) (ha : a.len ≤ m) :
     X.levelHomLe (le_refl m) a ha = 𝟙 _ :=
   congrArg
-    (fun e : (Truncated.trunc C m m (le_refl m)).obj (X.level m) ≅ X.level m =>
+    (fun e : (CategoryTheory.SimplicialObject.Truncated.trunc C m m (le_refl m)).obj (X.level m) ≅ X.level m =>
       e.hom.app (op ⟨a, ha⟩))
     (X.levelIsoLe_self m)
 
@@ -364,7 +366,7 @@ theorem levelHomLe_succ {m k : ℕ} (h : m ≤ k) (h' : m ≤ k + 1) (a : Simple
     X.levelHomLe h' a ha
       = X.levelIsoHom k a (ha.trans h) ≫ X.levelHomLe h a ha :=
   congrArg
-    (fun e : (Truncated.trunc C (k + 1) m h').obj (X.level (k + 1)) ≅ X.level m =>
+    (fun e : (CategoryTheory.SimplicialObject.Truncated.trunc C (k + 1) m h').obj (X.level (k + 1)) ≅ X.level m =>
       e.hom.app (op ⟨a, ha⟩))
     (X.levelIsoLe_succ h h')
 
@@ -468,7 +470,7 @@ theorem assemble_map {a b : SimplexCategoryᵒᵖ} (f : a ⟶ b) (n : ℕ)
 
 /-- The `n`-th stage of the tower is isomorphic to the `n`-truncation of the assembled simplicial
 object. -/
-def levelIsoTruncationObjAssemble (n : ℕ) : X.level n ≅ (truncation n).obj X.assemble :=
+def levelIsoTruncationObjAssemble (n : ℕ) : X.level n ≅ (CategoryTheory.SimplicialObject.truncation n).obj X.assemble :=
   NatIso.ofComponents (fun a => X.ptIso (a := op a.unop.obj) a.unop.property)
     (fun {a b} u => by
       change (X.level n).map u ≫ (X.ptIso (a := op b.unop.obj) b.unop.property).hom
@@ -481,7 +483,7 @@ def levelIsoTruncationObjAssemble (n : ℕ) : X.level n ≅ (truncation n).obj X
 
 /-- The `n`-truncation of the assembled simplicial object is isomorphic to the `n`-th stage of the
 tower. -/
-def truncationObjAssembleIso (n : ℕ) : (truncation n).obj X.assemble ≅ X.level n :=
+def truncationObjAssembleIso (n : ℕ) : (CategoryTheory.SimplicialObject.truncation n).obj X.assemble ≅ X.level n :=
   (X.levelIsoTruncationObjAssemble n).symm
 
 /-- Building a simplicial object by induction on the truncation level, when the one-step extension
@@ -492,13 +494,14 @@ theorem exists_simplicialObject_of_step {P : (n : ℕ) → SimplicialObject.Trun
     (x₀ : SimplicialObject.Truncated C 0) (hx₀ : P 0 x₀)
     (step : ∀ (n : ℕ) (Y : SimplicialObject.Truncated C n), P n Y →
       ∃ Z : SimplicialObject.Truncated C (n + 1),
-        Nonempty ((Truncated.trunc C (n + 1) n).obj Z ≅ Y) ∧ P (n + 1) Z) :
-    ∃ K : SimplicialObject C, ∀ n, P n ((truncation n).obj K) := by
+        Nonempty ((CategoryTheory.SimplicialObject.Truncated.trunc C (n + 1) n).obj Z ≅ Y) ∧ P (n + 1) Z) :
+    ∃ K : SimplicialObject C, ∀ n, P n ((CategoryTheory.SimplicialObject.truncation n).obj K) := by
   obtain ⟨L, hL, hR⟩ := exists_family_of_step
-    (R := fun n Z Y => Nonempty ((Truncated.trunc C (n + 1) n).obj Z ≅ Y)) x₀ hx₀ step
+    (R := fun n Z Y => Nonempty ((CategoryTheory.SimplicialObject.Truncated.trunc C (n + 1) n).obj Z ≅ Y)) x₀ hx₀ step
   let T : TruncatedIsoTower C := TruncatedIsoTower.mk L fun n => (hR n).some
   exact ⟨T.assemble, fun n => hP n _ _ (T.levelIsoTruncationObjAssemble n) (hL n)⟩
 
 end TruncatedIsoTower
 
 end CategoryTheory.SimplicialObject
+end Stacks

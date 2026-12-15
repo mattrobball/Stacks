@@ -52,16 +52,18 @@ topoi.
 * [Stacks Project, Tag 04E5](https://stacks.math.columbia.edu/tag/04E5), part (1).
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 open Stacks.Sheaves.ToposPullback Stacks.Sheaves.ToposPushforward
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
   {Z X : AlgebraicSpaces B S hS}
 
 /-- **The commutative-ring counit of a closed immersion is invertible.**  For a closed immersion
@@ -101,3 +103,4 @@ noncomputable def commRingCounitIso (i : Z ⟶ X) (hi : IsClosedImmersion B S hS
 end AlgebraicGeometry.Space
 
 end
+end Stacks

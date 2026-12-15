@@ -95,9 +95,10 @@ already at the free shape.
 * [Stacks Project, Tag 07Y4](https://stacks.math.columbia.edu/tag/07Y4)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open AlgebraicGeometry CategoryTheory
+open _root_.AlgebraicGeometry _root_.CategoryTheory
 
 namespace AlgebraicGeometry.Stack
 
@@ -107,7 +108,7 @@ universe u v v' v'' w z vX vI wI uX
 
 variable (B : AlgebraicGeometry.BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
 
-open CategoryTheory.Limits
+open _root_.CategoryTheory.Limits
 
 /-- **Axiom [3], the tangent-space half.** For every finite type field `k` over `S`, every
 object `x₀` of `𝒳` over `Spec(k)` and every presentation of the local ring of `S` at the image
@@ -118,7 +119,7 @@ The finite-dimensionality of infinitesimal automorphisms, the other half of the 
 [3], is not asked for: Stacks 07XY uses only the tangent spaces, so omitting it gives the
 stronger criterion the published proof establishes. -/
 public abbrev HasFiniteDimensionalTangentSpaces
-    (𝒳 : CatFiberedInGroupoids.{u, vX, u + 1, uX}
+    (𝒳 : CategoryTheory.CatFiberedInGroupoids.{u, vX, u + 1, uX}
       (AlgebraicGeometry.BigFppfOver B S hS)) : Prop :=
   ∀ (k : Type u) [Field k] (i₀ : Spec (.of k) ⟶ S)
     (x₀ : 𝒳.val.obj)
@@ -159,17 +160,17 @@ open CategoryTheory.PresheafOfCategories Opposite
 private theorem isFibredOneMorphism_of_comp_eq
     {C : Type w} [Category.{u} C]
     {X : Type v} {Y : Type z} [Category.{u} X] [Category.{u} Y]
-    {p : X ⥤ C} {q : Y ⥤ C} (hq : q.IsFiberedInGroupoids) {H : X ⥤ Y} (hH : H ⋙ q = p) :
-    Functor.IsFibredOneMorphism p q H := ⟨hH, by
+    {p : X ⥤ C} {q : Y ⥤ C} (hq : (CategoryTheory.Functor.IsFiberedInGroupoids q)) {H : X ⥤ Y} (hH : H ⋙ q = p) :
+    CategoryTheory.Functor.IsFibredOneMorphism p q H := ⟨hH, by
   intro _ _ f _ _ φ hφ
   have := hφ
-  have := Functor.isHomLift_map_of_comp_eq hH f φ
+  have := CategoryTheory.Functor.isHomLift_map_of_comp_eq hH f φ
   exact hq.isStronglyCartesian_homLift f (H.map φ)⟩
 
 section ReprMap
 variable {C : Type w} [Category.{u} C]
     {X : Type v} {Y : Type z} [Category.{u} X] [Category.{u} Y]
-    (p : X ⥤ C) (q : Y ⥤ C) (hp : p.IsFiberedInGroupoids) (hq : q.IsFiberedInGroupoids)
+    (p : X ⥤ C) (q : Y ⥤ C) (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p)) (hq : (CategoryTheory.Functor.IsFiberedInGroupoids q))
     (F G : Cᵒᵖ ⥤ Type u)
     (eF : StacksRepresentableCFG.EquivalenceOver p (discreteProjection F))
     (eG : StacksRepresentableCFG.EquivalenceOver q (discreteProjection G))
@@ -177,27 +178,27 @@ variable {C : Type w} [Category.{u} C]
 private def representedMap : F ⟶ G := by
   letI : p.IsFibered := hp.isFibered
   letI : q.IsFibered := hq.isFibered
-  exact natTransEquivOfPointwiseEquiv
-    (p.isoClassPresheaf ⋙ uliftFunctor.{z, v}) (q.isoClassPresheaf ⋙ uliftFunctor.{v, z}) F G
+  exact CategoryTheory.natTransEquivOfPointwiseEquiv
+    ((CategoryTheory.Functor.isoClassPresheaf p) ⋙ uliftFunctor.{z, v}) ((CategoryTheory.Functor.isoClassPresheaf q) ⋙ uliftFunctor.{v, z}) F G
     (fun U => Equiv.ulift.trans (isoClassEquiv F eF U.unop))
     (fun U => Equiv.ulift.trans (isoClassEquiv G eG U.unop))
     (fun f a => isoClassEquiv_naturality hp F eF f.unop a.down)
     (fun f a => isoClassEquiv_naturality hq G eG f.unop a.down)
-    (Functor.isoClassMapULift (isFibredOneMorphism_of_comp_eq hq hH))
+    (CategoryTheory.Functor.isoClassMapULift (isFibredOneMorphism_of_comp_eq hq hH))
 
 private theorem representedMap_app_isoClass
     (U : C) (x : p.Fiber U) :
     letI : p.IsFibered := hp.isFibered
     letI : q.IsFibered := hq.isFibered
     (representedMap p q hp hq F G eF eG H hH).app (op U)
-      (isoClassEquiv F eF U (Functor.isoClassMk p x)) =
-      isoClassEquiv G eG U (Functor.isoClassMk q
-        ((Functor.fiberFunctorOfCompEq hH U).obj x)) := by
+      (isoClassEquiv F eF U (CategoryTheory.Functor.isoClassMk p x)) =
+      isoClassEquiv G eG U (CategoryTheory.Functor.isoClassMk q
+        ((CategoryTheory.Functor.fiberFunctorOfCompEq hH U).obj x)) := by
   let : p.IsFibered := hp.isFibered
   let : q.IsFibered := hq.isFibered
   change (isoClassEquiv G eG U)
-    (Functor.isoClassFun (isFibredOneMorphism_of_comp_eq hq hH) U
-      ((isoClassEquiv F eF U).symm ((isoClassEquiv F eF U) (Functor.isoClassMk p x)))) = _
+    (CategoryTheory.Functor.isoClassFun (isFibredOneMorphism_of_comp_eq hq hH) U
+      ((isoClassEquiv F eF U).symm ((isoClassEquiv F eF U) (CategoryTheory.Functor.isoClassMk p x)))) = _
   rw [Equiv.symm_apply_apply]
   rfl
 end ReprMap
@@ -205,21 +206,21 @@ end ReprMap
 private theorem representedMap_app
     {C : Type w} [Category.{u} C]
     {X : Type v} {Y : Type z} [Category.{u} X] [Category.{u} Y]
-    (p : X ⥤ C) (q : Y ⥤ C) (hp : p.IsFiberedInGroupoids) (hq : q.IsFiberedInGroupoids)
+    (p : X ⥤ C) (q : Y ⥤ C) (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p)) (hq : (CategoryTheory.Functor.IsFiberedInGroupoids q))
     (F G : Cᵒᵖ ⥤ Type u)
     (eF : StacksRepresentableCFG.EquivalenceOver p (discreteProjection F))
     (eG : StacksRepresentableCFG.EquivalenceOver q (discreteProjection G))
     (H : X ⥤ Y) (hH : H ⋙ q = p) (U : C)
-    (c : Quotient (isIsomorphicSetoid (p.Fiber U))) :
+    (c : _root_.Quotient (isIsomorphicSetoid (p.Fiber U))) :
     letI : p.IsFibered := hp.isFibered
     letI : q.IsFibered := hq.isFibered
     (representedMap p q hp hq F G eF eG H hH).app (op U)
       (isoClassEquiv F eF U c) =
       isoClassEquiv G eG U
-        (Functor.isoClassFun (isFibredOneMorphism_of_comp_eq hq hH) U c) := by
+        (CategoryTheory.Functor.isoClassFun (isFibredOneMorphism_of_comp_eq hq hH) U c) := by
   let : p.IsFibered := hp.isFibered
   let : q.IsFibered := hq.isFibered
-  obtain ⟨x, rfl⟩ := Functor.isoClassMk_surjective c
+  obtain ⟨x, rfl⟩ := CategoryTheory.Functor.isoClassMk_surjective c
   exact representedMap_app_isoClass p q hp hq F G eF eG H hH U x
 
 private theorem isPullback_of_pointwise_fiber_equiv
@@ -227,24 +228,24 @@ private theorem isPullback_of_pointwise_fiber_equiv
     {X : Type v} {Y : Type v'} {Z : Type v''}
     [Category.{u} X] [Category.{u} Y] [Category.{u} Z]
     (p : X ⥤ C) (q : Y ⥤ C) (r : Z ⥤ C)
-    [p.IsFibered] [q.IsFibered] [r.IsFiberedInSetoids]
+    [p.IsFibered] [q.IsFibered] [(CategoryTheory.Functor.IsFiberedInSetoids r)]
     (A : X ⥤ Z) (B : Y ⥤ Z)
-    (hA : Functor.IsFibredOneMorphism p r A) (hB : Functor.IsFibredOneMorphism q r B)
+    (hA : CategoryTheory.Functor.IsFibredOneMorphism p r A) (hB : CategoryTheory.Functor.IsFibredOneMorphism q r B)
     {F G H K : Cᵒᵖ ⥤ Type u} (a : K ⟶ F) (b : K ⟶ G)
     (f : F ⟶ H) (g : G ⟶ H)
-    (eK : ∀ U, Quotient (isIsomorphicSetoid
-      ((TwoFibreProductOver.structureFunctor p q r A B).Fiber U)) ≃ K.obj (op U))
-    (eF : ∀ U, Quotient (isIsomorphicSetoid (p.Fiber U)) ≃ F.obj (op U))
-    (eG : ∀ U, Quotient (isIsomorphicSetoid (q.Fiber U)) ≃ G.obj (op U))
-    (eH : ∀ U, Quotient (isIsomorphicSetoid (r.Fiber U)) ≃ H.obj (op U))
+    (eK : ∀ U, _root_.Quotient (isIsomorphicSetoid
+      ((CategoryTheory.TwoFibreProductOver.structureFunctor p q r A B).Fiber U)) ≃ K.obj (op U))
+    (eF : ∀ U, _root_.Quotient (isIsomorphicSetoid (p.Fiber U)) ≃ F.obj (op U))
+    (eG : ∀ U, _root_.Quotient (isIsomorphicSetoid (q.Fiber U)) ≃ G.obj (op U))
+    (eH : ∀ U, _root_.Quotient (isIsomorphicSetoid (r.Fiber U)) ≃ H.obj (op U))
     (ha : ∀ U c, a.app (op U) (eK U c) =
-      eF U (Functor.twoFibreProductIsoClassEquivUniv hA hB U c).val.1)
+      eF U (CategoryTheory.Functor.twoFibreProductIsoClassEquivUniv hA hB U c).val.1)
     (hb : ∀ U c, b.app (op U) (eK U c) =
-      eG U (Functor.twoFibreProductIsoClassEquivUniv hA hB U c).val.2)
+      eG U (CategoryTheory.Functor.twoFibreProductIsoClassEquivUniv hA hB U c).val.2)
     (hf : ∀ U c, f.app (op U) (eF U c) =
-      eH U (Functor.isoClassFun hA U c))
+      eH U (CategoryTheory.Functor.isoClassFun hA U c))
     (hg : ∀ U c, g.app (op U) (eG U c) =
-      eH U (Functor.isoClassFun hB U c)) : IsPullback a b f g := by
+      eH U (CategoryTheory.Functor.isoClassFun hB U c)) : IsPullback a b f g := by
   apply IsPullback.iff_app.mpr
   intro U
   induction U using Opposite.rec with | _ U =>
@@ -255,12 +256,12 @@ private theorem isPullback_of_pointwise_fiber_equiv
     change f.app (op U) (a.app (op U) (eK U c)) =
       g.app (op U) (b.app (op U) (eK U c))
     rw [ha, hb, hf, hg]
-    exact congrArg (eH U) (Functor.twoFibreProductIsoClassEquivUniv hA hB U c).property
+    exact congrArg (eH U) (CategoryTheory.Functor.twoFibreProductIsoClassEquivUniv hA hB U c).property
   · intro t t' ht
     obtain ⟨c, rfl⟩ := (eK U).surjective t
     obtain ⟨c', rfl⟩ := (eK U).surjective t'
     apply congrArg (eK U)
-    apply (Functor.twoFibreProductIsoClassEquivUniv hA hB U).injective
+    apply (CategoryTheory.Functor.twoFibreProductIsoClassEquivUniv hA hB U).injective
     apply Subtype.ext
     apply Prod.ext
     · apply (eF U).injective
@@ -270,10 +271,10 @@ private theorem isPullback_of_pointwise_fiber_equiv
   · intro x y hxy
     obtain ⟨c, rfl⟩ := (eF U).surjective x
     obtain ⟨d, rfl⟩ := (eG U).surjective y
-    have hcd : Functor.isoClassFun hA U c = Functor.isoClassFun hB U d := by
+    have hcd : CategoryTheory.Functor.isoClassFun hA U c = CategoryTheory.Functor.isoClassFun hB U d := by
       apply (eH U).injective
       simpa only [← hf, ← hg] using hxy
-    obtain ⟨t, ht⟩ := (Functor.twoFibreProductIsoClassEquivUniv hA hB U).surjective ⟨(c, d), hcd⟩
+    obtain ⟨t, ht⟩ := (CategoryTheory.Functor.twoFibreProductIsoClassEquivUniv hA hB U).surjective ⟨(c, d), hcd⟩
     refine ⟨eK U t, ?_, ?_⟩
     · rw [ha, ht]
     · rw [hb, ht]
@@ -283,37 +284,37 @@ private theorem isPullback_representedMap
     {X : Type v} {Y : Type v'} {Z : Type v''}
     [Category.{u} X] [Category.{u} Y] [Category.{u} Z]
     (p : X ⥤ C) (q : Y ⥤ C) (r : Z ⥤ C)
-    (hp : p.IsFiberedInGroupoids) (hq : q.IsFiberedInGroupoids)
-    (hr : r.IsFiberedInGroupoids) [r.IsFiberedInSetoids]
+    (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p)) (hq : (CategoryTheory.Functor.IsFiberedInGroupoids q))
+    (hr : (CategoryTheory.Functor.IsFiberedInGroupoids r)) [(CategoryTheory.Functor.IsFiberedInSetoids r)]
     (A : X ⥤ Z) (B : Y ⥤ Z) (hA : A ⋙ r = p) (hB : B ⋙ r = q)
     (F G H K : Cᵒᵖ ⥤ Type u)
     (eF : StacksRepresentableCFG.EquivalenceOver p (discreteProjection F))
     (eG : StacksRepresentableCFG.EquivalenceOver q (discreteProjection G))
     (eH : StacksRepresentableCFG.EquivalenceOver r (discreteProjection H))
     (eK : StacksRepresentableCFG.EquivalenceOver
-      (TwoFibreProductOver.structureFunctor p q r A B) (discreteProjection K)) :
-    let hK := TwoFibreProductOver.isFiberedInGroupoids p q r A B hp hq hr hA hB
+      (CategoryTheory.TwoFibreProductOver.structureFunctor p q r A B) (discreteProjection K)) :
+    let hK := CategoryTheory.TwoFibreProductOver.isFiberedInGroupoids p q r A B hp hq hr hA hB
     IsPullback
-      (representedMap _ p hK hp K F eK eF (TwoFibreProductOver.fst p q r A B)
-        TwoFibreProductOver.fst_comp_eq)
-      (representedMap _ q hK hq K G eK eG (TwoFibreProductOver.snd p q r A B)
-        TwoFibreProductOver.snd_comp_eq)
+      (representedMap _ p hK hp K F eK eF (CategoryTheory.TwoFibreProductOver.fst p q r A B)
+        CategoryTheory.TwoFibreProductOver.fst_comp_eq)
+      (representedMap _ q hK hq K G eK eG (CategoryTheory.TwoFibreProductOver.snd p q r A B)
+        CategoryTheory.TwoFibreProductOver.snd_comp_eq)
       (representedMap p r hp hr F H eF eH A hA)
       (representedMap q r hq hr G H eG eH B hB) := by
   let : p.IsFibered := hp.isFibered
   let : q.IsFibered := hq.isFibered
-  let hK := TwoFibreProductOver.isFiberedInGroupoids p q r A B hp hq hr hA hB
-  let : (TwoFibreProductOver.structureFunctor p q r A B).IsFibered := hK.isFibered
+  let hK := CategoryTheory.TwoFibreProductOver.isFiberedInGroupoids p q r A B hp hq hr hA hB
+  let : (CategoryTheory.TwoFibreProductOver.structureFunctor p q r A B).IsFibered := hK.isFibered
   apply isPullback_of_pointwise_fiber_equiv p q r A B
     (isFibredOneMorphism_of_comp_eq hr hA)
     (isFibredOneMorphism_of_comp_eq hr hB)
     _ _ _ _ (isoClassEquiv K eK) (isoClassEquiv F eF)
     (isoClassEquiv G eG) (isoClassEquiv H eH)
   · intro U c
-    obtain ⟨x, rfl⟩ := Functor.isoClassMk_surjective c
+    obtain ⟨x, rfl⟩ := CategoryTheory.Functor.isoClassMk_surjective c
     exact representedMap_app_isoClass _ _ hK hp K F eK eF _ _ U x
   · intro U c
-    obtain ⟨x, rfl⟩ := Functor.isoClassMk_surjective c
+    obtain ⟨x, rfl⟩ := CategoryTheory.Functor.isoClassMk_surjective c
     exact representedMap_app_isoClass _ _ hK hq K G eK eG _ _ U x
   · exact representedMap_app p r hp hr F H eF eH A hA
   · exact representedMap_app q r hq hr G H eG eH B hB
@@ -323,8 +324,8 @@ private theorem representedMap_comp
     {X : Type v} {Y : Type v'} {Z : Type v''}
     [Category.{u} X] [Category.{u} Y] [Category.{u} Z]
     (p : X ⥤ C) (q : Y ⥤ C) (r : Z ⥤ C)
-    (hp : p.IsFiberedInGroupoids) (hq : q.IsFiberedInGroupoids)
-    (hr : r.IsFiberedInGroupoids)
+    (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p)) (hq : (CategoryTheory.Functor.IsFiberedInGroupoids q))
+    (hr : (CategoryTheory.Functor.IsFiberedInGroupoids r))
     (F G H : Cᵒᵖ ⥤ Type u)
     (eF : StacksRepresentableCFG.EquivalenceOver p (discreteProjection F))
     (eG : StacksRepresentableCFG.EquivalenceOver q (discreteProjection G))
@@ -337,26 +338,26 @@ private theorem representedMap_comp
   let : r.IsFibered := hr.isFibered
   ext U c
   obtain ⟨c, rfl⟩ := (isoClassEquiv F eF U.unop).surjective c
-  obtain ⟨x, rfl⟩ := Functor.isoClassMk_surjective c
+  obtain ⟨x, rfl⟩ := CategoryTheory.Functor.isoClassMk_surjective c
   change (representedMap q r hq hr G H eG eH B hB).app U
     ((representedMap p q hp hq F G eF eG A hA).app U
-      (isoClassEquiv F eF U.unop (Functor.isoClassMk p x))) =
+      (isoClassEquiv F eF U.unop (CategoryTheory.Functor.isoClassMk p x))) =
     (representedMap p r hp hr F H eF eH (A ⋙ B) _).app U
-      (isoClassEquiv F eF U.unop (Functor.isoClassMk p x))
+      (isoClassEquiv F eF U.unop (CategoryTheory.Functor.isoClassMk p x))
   rw [representedMap_app_isoClass, representedMap_app_isoClass, representedMap_app_isoClass]
   rfl
 
 private theorem representedMap_overMap
     {C : Type w} [Category.{u} C] {U V : C} (j : U ⟶ V) :
     representedMap (Over.forget U) (Over.forget V)
-      (Functor.IsFiberedInGroupoids.over_forget U) (Functor.IsFiberedInGroupoids.over_forget V)
+      (CategoryTheory.Functor.IsFiberedInGroupoids.over_forget U) (CategoryTheory.Functor.IsFiberedInGroupoids.over_forget V)
       (yoneda.obj U) (yoneda.obj V) (sliceElementsEquivalenceOver U)
       (sliceElementsEquivalenceOver V) (Over.map j) rfl = yoneda.map j := by
-  let : (Over.forget U).IsFibered := (Functor.IsFiberedInGroupoids.over_forget U).isFibered
+  let : (Over.forget U).IsFibered := (CategoryTheory.Functor.IsFiberedInGroupoids.over_forget U).isFibered
   ext T c
   obtain ⟨c, rfl⟩ :=
     (isoClassEquiv (yoneda.obj U) (sliceElementsEquivalenceOver U) T.unop).surjective c
-  obtain ⟨x, rfl⟩ := Functor.isoClassMk_surjective c
+  obtain ⟨x, rfl⟩ := CategoryTheory.Functor.isoClassMk_surjective c
   refine (representedMap_app_isoClass _ _ _ _ _ _ _ _ _ _ T.unop x).trans ?_
   induction T using Opposite.rec with | _ T =>
   obtain ⟨x, hx⟩ := x
@@ -367,14 +368,14 @@ private theorem representedMap_overMap
 private theorem relocalizeToYoneda_elementOf
     {C : Type w} [Category.{u} C] {X V : C} (a : V ⟶ X)
     (F : (Over V)ᵒᵖ ⥤ Type u)
-    (z : (presheafOfCategories (F ⋙ typeToCat)).obj)
+    (z : (CategoryTheory.presheafOfCategories (F ⋙ typeToCat)).obj)
     (t : Over V) (ht : z.base = t) (T : Over X)
     (hT : (Over.map a).obj t = T)
     (hz : ((relocalizeToElements a F).obj z).base = T) :
     discreteFiberEquiv (yoneda.obj (Over.mk a)) T
         ⟨(overMapToElements a).obj t, hT⟩ =
-      (OverShriek.relocalizeToYoneda a F).app (op T)
-        (discreteFiberEquiv ((OverShriek.relocalizePresheafFunctor a).obj F) T
+      (CategoryTheory.OverShriek.relocalizeToYoneda a F).app (op T)
+        (discreteFiberEquiv ((CategoryTheory.OverShriek.relocalizePresheafFunctor a).obj F) T
           ⟨(relocalizeToElements a F).obj z, hz⟩) := by
   subst t
   subst T
@@ -383,20 +384,20 @@ private theorem relocalizeToYoneda_elementOf
 private theorem representedMap_relocalized_fst
     {C : Type w} [Category.{u} C] {X V : C} (a : V ⟶ X)
     {D : Type v} [Category.{u} D]
-    (q : D ⥤ Over V) (_hq : q.IsFiberedInGroupoids)
-    (hcomp : (q ⋙ Over.map a).IsFiberedInGroupoids)
+    (q : D ⥤ Over V) (_hq : (CategoryTheory.Functor.IsFiberedInGroupoids q))
+    (hcomp : (CategoryTheory.Functor.IsFiberedInGroupoids (q ⋙ Over.map a)))
     (F : (Over V)ᵒᵖ ⥤ Type u)
     (e : StacksRepresentableCFG.EquivalenceOver q (discreteProjection F)) :
     representedMap (q ⋙ Over.map a) (Over.map a) hcomp
-      (Functor.IsFiberedInGroupoids.over_map a)
-      ((OverShriek.relocalizePresheafFunctor a).obj F) (yoneda.obj (Over.mk a))
+      (CategoryTheory.Functor.IsFiberedInGroupoids.over_map a)
+      ((CategoryTheory.OverShriek.relocalizePresheafFunctor a).obj F) (yoneda.obj (Over.mk a))
       ((e.compRight (Over.map a)).trans (relocalizeElementsEquivalenceOver a F))
-      (overMapElementsEquivalenceOver a) q rfl = OverShriek.relocalizeToYoneda a F := by
+      (overMapElementsEquivalenceOver a) q rfl = CategoryTheory.OverShriek.relocalizeToYoneda a F := by
   let : (q ⋙ Over.map a).IsFibered := hcomp.isFibered
   ext T c
   obtain ⟨c, rfl⟩ := (isoClassEquiv _
     ((e.compRight (Over.map a)).trans (relocalizeElementsEquivalenceOver a F)) T.unop).surjective c
-  obtain ⟨x, rfl⟩ := Functor.isoClassMk_surjective c
+  obtain ⟨x, rfl⟩ := CategoryTheory.Functor.isoClassMk_surjective c
   refine (representedMap_app_isoClass _ _ _ _ _ _ _ _ _ _ T.unop x).trans ?_
   apply relocalizeToYoneda_elementOf a F (e.hom.functor.obj x.val) (q.obj x.val)
     (Functor.congr_obj e.hom.w x.val) T.unop
@@ -406,19 +407,19 @@ private theorem representedMap_relocalized_fst_ofEq
     {C : Type w} [Category.{u} C] {X V : C} (a : V ⟶ X)
     {D : Type v} [Category.{u} D]
     (q : D ⥤ Over V) (p : D ⥤ Over X) (h : q ⋙ Over.map a = p)
-    (hq : q.IsFiberedInGroupoids) (hp : p.IsFiberedInGroupoids)
+    (hq : (CategoryTheory.Functor.IsFiberedInGroupoids q)) (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p))
     (F : (Over V)ᵒᵖ ⥤ Type u)
     (e : StacksRepresentableCFG.EquivalenceOver q (discreteProjection F)) :
-    representedMap p (Over.map a) hp (Functor.IsFiberedInGroupoids.over_map a)
-      ((OverShriek.relocalizePresheafFunctor a).obj F) (yoneda.obj (Over.mk a))
+    representedMap p (Over.map a) hp (CategoryTheory.Functor.IsFiberedInGroupoids.over_map a)
+      ((CategoryTheory.OverShriek.relocalizePresheafFunctor a).obj F) (yoneda.obj (Over.mk a))
       (((e.compRight (Over.map a)).trans (relocalizeElementsEquivalenceOver a F)).ofEq h)
-      (overMapElementsEquivalenceOver a) q h = OverShriek.relocalizeToYoneda a F := by
+      (overMapElementsEquivalenceOver a) q h = CategoryTheory.OverShriek.relocalizeToYoneda a F := by
   subst p
   exact representedMap_relocalized_fst a q hq hp F e
 
 private theorem overForget_isFiberedInSetoids
-    {C : Type w} [Category.{u} C] (W : C) : (Over.forget W).IsFiberedInSetoids := by
-  refine ⟨Functor.IsFiberedInGroupoids.over_forget W, ?_⟩
+    {C : Type w} [Category.{u} C] (W : C) : (CategoryTheory.Functor.IsFiberedInSetoids (Over.forget W)) := by
+  refine ⟨CategoryTheory.Functor.IsFiberedInGroupoids.over_forget W, ?_⟩
   intro T x y
   refine ⟨fun f g => ?_⟩
   apply Functor.Fiber.hom_ext
@@ -431,94 +432,94 @@ private theorem overForget_isFiberedInSetoids
 private def relocalizedSndMap
     {C : Type (u + 1)} [Category.{u} C] {S V : C} (a : V ⟶ S)
     {X : Type v} [Category.{vX} X]
-    (p : X ⥤ Over S) (hp : p.IsFiberedInGroupoids)
+    (p : X ⥤ Over S) (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p))
     (W : Over S) (g : Over W ⥤ X) (hg : g ⋙ p = Over.forget W)
     (y : Over V ⥤ X) (hy : y ⋙ p = Over.map a)
     (F : (Over V)ᵒᵖ ⥤ Type u)
     (eF : StacksRepresentableCFG.EquivalenceOver
-      (TwoFibreProductOver.fst (Over.map a) (Over.forget W) p y g) (discreteProjection F)) :
-    (OverShriek.relocalizePresheafFunctor a).obj F ⟶ yoneda.obj W :=
-  let hF := TwoFibreProductOver.isFiberedInGroupoids (Over.map a) (Over.forget W) p y g
-    (Functor.IsFiberedInGroupoids.over_map a) (Functor.IsFiberedInGroupoids.over_forget W) hp hy hg
+      (CategoryTheory.TwoFibreProductOver.fst (Over.map a) (Over.forget W) p y g) (discreteProjection F)) :
+    (CategoryTheory.OverShriek.relocalizePresheafFunctor a).obj F ⟶ yoneda.obj W :=
+  let hF := CategoryTheory.TwoFibreProductOver.isFiberedInGroupoids (Over.map a) (Over.forget W) p y g
+    (CategoryTheory.Functor.IsFiberedInGroupoids.over_map a) (CategoryTheory.Functor.IsFiberedInGroupoids.over_forget W) hp hy hg
   let eF' := ((eF.compRight (Over.map a)).trans
-    (relocalizeElementsEquivalenceOver a F)).ofEq TwoFibreProductOver.fst_comp_eq
-  representedMap _ (Over.forget W) hF (Functor.IsFiberedInGroupoids.over_forget W)
+    (relocalizeElementsEquivalenceOver a F)).ofEq CategoryTheory.TwoFibreProductOver.fst_comp_eq
+  representedMap _ (Over.forget W) hF (CategoryTheory.Functor.IsFiberedInGroupoids.over_forget W)
     _ _ eF' (sliceElementsEquivalenceOver W)
-    (TwoFibreProductOver.snd (Over.map a) (Over.forget W) p y g) TwoFibreProductOver.snd_comp_eq
+    (CategoryTheory.TwoFibreProductOver.snd (Over.map a) (Over.forget W) p y g) CategoryTheory.TwoFibreProductOver.snd_comp_eq
 
 private theorem exists_pullback_relocalized_composite
     {C : Type (u + 1)} [Category.{u} C] {S V : C} (a : V ⟶ S)
     {X : Type v} [Category.{vX} X]
-    (p : X ⥤ Over S) (hp : p.IsFiberedInGroupoids)
+    (p : X ⥤ Over S) (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p))
     {U W : Over S} (j : U ⟶ W)
     (g : Over W ⥤ X) (hg : g ⋙ p = Over.forget W)
     (y : Over V ⥤ X) (hy : y ⋙ p = Over.map a)
     (F G : (Over V)ᵒᵖ ⥤ Type u)
     (eF : StacksRepresentableCFG.EquivalenceOver
-      (TwoFibreProductOver.fst (Over.map a) (Over.forget W) p y g) (discreteProjection F))
+      (CategoryTheory.TwoFibreProductOver.fst (Over.map a) (Over.forget W) p y g) (discreteProjection F))
     (eG : StacksRepresentableCFG.EquivalenceOver
-      (TwoFibreProductOver.fst (Over.map a) (Over.forget U) p y (Over.map j ⋙ g))
+      (CategoryTheory.TwoFibreProductOver.fst (Over.map a) (Over.forget U) p y (Over.map j ⋙ g))
       (discreteProjection G)) :
-    ∃ (l : (OverShriek.relocalizePresheafFunctor a).obj G ⟶
-        (OverShriek.relocalizePresheafFunctor a).obj F)
-      (r : (OverShriek.relocalizePresheafFunctor a).obj G ⟶ yoneda.obj U),
+    ∃ (l : (CategoryTheory.OverShriek.relocalizePresheafFunctor a).obj G ⟶
+        (CategoryTheory.OverShriek.relocalizePresheafFunctor a).obj F)
+      (r : (CategoryTheory.OverShriek.relocalizePresheafFunctor a).obj G ⟶ yoneda.obj U),
       IsPullback l r (relocalizedSndMap a p hp W g hg y hy F eF) (yoneda.map j) ∧
-      l ≫ OverShriek.relocalizeToYoneda a F = OverShriek.relocalizeToYoneda a G := by
+      l ≫ CategoryTheory.OverShriek.relocalizeToYoneda a F = CategoryTheory.OverShriek.relocalizeToYoneda a G := by
   let pV := Over.map a
   let pU := Over.forget U
   let pW := Over.forget W
-  let pF := TwoFibreProductOver.structureFunctor pV pW p y g
-  let qF := TwoFibreProductOver.fst pV pW p y g
-  let sF := TwoFibreProductOver.snd pV pW p y g
-  let hpV := Functor.IsFiberedInGroupoids.over_map a
-  let hpU := Functor.IsFiberedInGroupoids.over_forget U
-  let hpW := Functor.IsFiberedInGroupoids.over_forget W
-  let hpF := TwoFibreProductOver.isFiberedInGroupoids pV pW p y g hpV hpW hp hy hg
-  have hqF : qF.IsFiberedInGroupoids := by
-    apply (Functor.isFiberedInGroupoids_comp_overMap_iff a qF).mp
-    change (qF ⋙ pV).IsFiberedInGroupoids
-    rw [TwoFibreProductOver.fst_comp_eq]
+  let pF := CategoryTheory.TwoFibreProductOver.structureFunctor pV pW p y g
+  let qF := CategoryTheory.TwoFibreProductOver.fst pV pW p y g
+  let sF := CategoryTheory.TwoFibreProductOver.snd pV pW p y g
+  let hpV := CategoryTheory.Functor.IsFiberedInGroupoids.over_map a
+  let hpU := CategoryTheory.Functor.IsFiberedInGroupoids.over_forget U
+  let hpW := CategoryTheory.Functor.IsFiberedInGroupoids.over_forget W
+  let hpF := CategoryTheory.TwoFibreProductOver.isFiberedInGroupoids pV pW p y g hpV hpW hp hy hg
+  have hqF : (CategoryTheory.Functor.IsFiberedInGroupoids qF) := by
+    apply (CategoryTheory.Functor.isFiberedInGroupoids_comp_overMap_iff a qF).mp
+    change (CategoryTheory.Functor.IsFiberedInGroupoids (qF ⋙ pV))
+    rw [CategoryTheory.TwoFibreProductOver.fst_comp_eq]
     exact hpF
-  let pK := TwoFibreProductOver.structureFunctor pF pU pW sF (Over.map j)
-  let kF := TwoFibreProductOver.fst pF pU pW sF (Over.map j)
-  let kU := TwoFibreProductOver.snd pF pU pW sF (Over.map j)
+  let pK := CategoryTheory.TwoFibreProductOver.structureFunctor pF pU pW sF (Over.map j)
+  let kF := CategoryTheory.TwoFibreProductOver.fst pF pU pW sF (Over.map j)
+  let kU := CategoryTheory.TwoFibreProductOver.snd pF pU pW sF (Over.map j)
   let qK := kF ⋙ qF
   have hKq : qK ⋙ pV = pK := by
     dsimp only [qK]
-    rw [Functor.assoc, TwoFibreProductOver.fst_comp_eq, TwoFibreProductOver.fst_comp_eq]
-  let hpK := TwoFibreProductOver.isFiberedInGroupoids pF pU pW sF (Over.map j)
-    hpF hpU hpW TwoFibreProductOver.snd_comp_eq rfl
-  have hqK : qK.IsFiberedInGroupoids := by
-    apply (Functor.isFiberedInGroupoids_comp_overMap_iff a qK).mp
-    change (qK ⋙ pV).IsFiberedInGroupoids
+    rw [Functor.assoc, CategoryTheory.TwoFibreProductOver.fst_comp_eq, CategoryTheory.TwoFibreProductOver.fst_comp_eq]
+  let hpK := CategoryTheory.TwoFibreProductOver.isFiberedInGroupoids pF pU pW sF (Over.map j)
+    hpF hpU hpW CategoryTheory.TwoFibreProductOver.snd_comp_eq rfl
+  have hqK : (CategoryTheory.Functor.IsFiberedInGroupoids qK) := by
+    apply (CategoryTheory.Functor.isFiberedInGroupoids_comp_overMap_iff a qK).mp
+    change (CategoryTheory.Functor.IsFiberedInGroupoids (qK ⋙ pV))
     rw [hKq]
     exact hpK
-  have hqG : (TwoFibreProductOver.fst pV pU p y (Over.map j ⋙ g)).IsFiberedInGroupoids := by
-    apply (Functor.isFiberedInGroupoids_comp_overMap_iff a _).mp
-    rw [TwoFibreProductOver.fst_comp_eq]
-    exact TwoFibreProductOver.isFiberedInGroupoids pV pU p y (Over.map j ⋙ g)
+  have hqG : (CategoryTheory.Functor.IsFiberedInGroupoids (CategoryTheory.TwoFibreProductOver.fst pV pU p y (Over.map j ⋙ g))) := by
+    apply (CategoryTheory.Functor.isFiberedInGroupoids_comp_overMap_iff a _).mp
+    rw [CategoryTheory.TwoFibreProductOver.fst_comp_eq]
+    exact CategoryTheory.TwoFibreProductOver.isFiberedInGroupoids pV pU p y (Over.map j ⋙ g)
       hpV hpU hp hy (by rw [Functor.assoc, hg]; rfl)
-  obtain ⟨e⟩ := TwoFibreProductOver.nonempty_equivalenceOver_splitSnd pV pU pW p
+  obtain ⟨e⟩ := CategoryTheory.TwoFibreProductOver.nonempty_equivalenceOver_splitSnd pV pU pW p
     y (Over.map j) g rfl hg hqG hqK
   let eKF := e.symm.trans eG
   let eF' := ((eF.compRight pV).trans (relocalizeElementsEquivalenceOver a F)).ofEq
-    TwoFibreProductOver.fst_comp_eq
+    CategoryTheory.TwoFibreProductOver.fst_comp_eq
   let eK := ((eKF.compRight pV).trans (relocalizeElementsEquivalenceOver a G)).ofEq hKq
-  let l := representedMap pK pF hpK hpF _ _ eK eF' kF TwoFibreProductOver.fst_comp_eq
+  let l := representedMap pK pF hpK hpF _ _ eK eF' kF CategoryTheory.TwoFibreProductOver.fst_comp_eq
   let r := representedMap pK pU hpK hpU _ _ eK (sliceElementsEquivalenceOver U)
-    kU TwoFibreProductOver.snd_comp_eq
+    kU CategoryTheory.TwoFibreProductOver.snd_comp_eq
   refine ⟨l, r, ?_, ?_⟩
-  · let : pW.IsFiberedInSetoids := overForget_isFiberedInSetoids W
+  · let : (CategoryTheory.Functor.IsFiberedInSetoids pW) := overForget_isFiberedInSetoids W
     have hpb := isPullback_representedMap pF pU pW hpF hpU hpW
-      sF (Over.map j) TwoFibreProductOver.snd_comp_eq rfl
+      sF (Over.map j) CategoryTheory.TwoFibreProductOver.snd_comp_eq rfl
       _ _ _ _ eF' (sliceElementsEquivalenceOver U) (sliceElementsEquivalenceOver W) eK
     simpa only [pU, pW, representedMap_overMap, l, r, relocalizedSndMap,
       pF, pV, sF, eF', hpF, hpV, hpW, pK, kF, kU] using hpb
   · have hbF := representedMap_relocalized_fst_ofEq a qF pF
-      TwoFibreProductOver.fst_comp_eq hqF hpF F eF
+      CategoryTheory.TwoFibreProductOver.fst_comp_eq hqF hpF F eF
     rw [← hbF]
     change l ≫ representedMap pF pV hpF hpV _ _ eF' (overMapElementsEquivalenceOver a)
-      qF TwoFibreProductOver.fst_comp_eq = _
+      qF CategoryTheory.TwoFibreProductOver.fst_comp_eq = _
     rw [representedMap_comp]
     exact representedMap_relocalized_fst_ofEq a qK pK hKq hqK hpK G eKF
 
@@ -640,7 +641,7 @@ open CategoryTheory.PresheafOfCategories Opposite
 private theorem isSmooth_relocalized_of_open_cover
     (B : AlgebraicGeometry.BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
     {X : Type v} [Category.{vX} X]
-    (p : X ⥤ AlgebraicGeometry.BigFppfOver B S hS) (hp : p.IsFiberedInGroupoids)
+    (p : X ⥤ AlgebraicGeometry.BigFppfOver B S hS) (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p))
     (W : AlgebraicGeometry.BigFppfOver B S hS)
     (g : Over W ⥤ X) (hg : g ⋙ p = Over.forget W)
     {I : Type u} (U : I → AlgebraicGeometry.BigFppfOver B S hS) (j : ∀ i, U i ⟶ W)
@@ -654,20 +655,20 @@ private theorem isSmooth_relocalized_of_open_cover
     (F : (AlgebraicGeometry.BigFppfOver B V.left.obj V.left.property)ᵒᵖ ⥤ Type u)
     (hF : AlgebraicGeometry.IsAlgebraicSpace B V.left.obj V.left.property F)
     (eF : StacksRepresentableCFG.EquivalenceOver
-      (TwoFibreProductOver.fst (Over.map V.hom) (Over.forget W) p y g) (discreteProjection F))
+      (CategoryTheory.TwoFibreProductOver.fst (Over.map V.hom) (Over.forget W) p y g) (discreteProjection F))
     (hcharts : ∀ i, ∃ (G : (AlgebraicGeometry.BigFppfOver B V.left.obj V.left.property)ᵒᵖ ⥤ Type u)
       (_hG : AlgebraicGeometry.IsAlgebraicSpace B V.left.obj V.left.property G),
       Nonempty (StacksRepresentableCFG.EquivalenceOver
-        (TwoFibreProductOver.fst (Over.map V.hom) (Over.forget (U i)) p y (Over.map (j i) ⋙ g))
+        (CategoryTheory.TwoFibreProductOver.fst (Over.map V.hom) (Over.forget (U i)) p y (Over.map (j i) ⋙ g))
         (discreteProjection G)) ∧
-        AlgebraicGeometry.Space.IsSmooth B S hS (OverShriek.relocalizeToYoneda V.hom G)) :
-    AlgebraicGeometry.Space.IsSmooth B S hS (OverShriek.relocalizeToYoneda V.hom F) := by
+        AlgebraicGeometry.Space.IsSmooth B S hS (CategoryTheory.OverShriek.relocalizeToYoneda V.hom G)) :
+    AlgebraicGeometry.Space.IsSmooth B S hS (CategoryTheory.OverShriek.relocalizeToYoneda V.hom F) := by
   classical
   choose G hG eG hsm using hcharts
   choose l r hpb hl using fun i => exists_pullback_relocalized_composite V.hom p hp
     (j i) g hg y hy F (G i) eF (eG i).some
-  let LF := (OverShriek.relocalizePresheafFunctor V.hom).obj F
-  let LG i := (OverShriek.relocalizePresheafFunctor V.hom).obj (G i)
+  let LF := (CategoryTheory.OverShriek.relocalizePresheafFunctor V.hom).obj F
+  let LG i := (CategoryTheory.OverShriek.relocalizePresheafFunctor V.hom).obj (G i)
   have hLF : AlgebraicGeometry.IsAlgebraicSpace B S hS LF :=
     AlgebraicGeometry.Space.isAlgebraicSpace_of_iso B S hS
       ((spacesOverSmallerBaseFunctorForgetIso
@@ -711,11 +712,11 @@ private theorem isSmooth_algebraicSpaceMap_iff_relocalized
       (AlgebraicGeometry.algebraicSpaceMap B S hS V
         ((spacesOverSmallerBaseFunctor
           B V.left.obj S V.left.property hS V.hom).obj ⟨F, hF⟩)).hom ↔
-    AlgebraicGeometry.Space.IsSmooth B S hS (OverShriek.relocalizeToYoneda V.hom F) := by
+    AlgebraicGeometry.Space.IsSmooth B S hS (CategoryTheory.OverShriek.relocalizeToYoneda V.hom F) := by
   let G := (spacesOverSmallerBaseFunctor B V.left.obj S V.left.property hS V.hom).obj ⟨F, hF⟩
-  let e : G.obj.left ≅ (OverShriek.relocalizePresheafFunctor V.hom).obj F :=
+  let e : G.obj.left ≅ (CategoryTheory.OverShriek.relocalizePresheafFunctor V.hom).obj F :=
     (spacesOverSmallerBaseFunctorForgetIso B V.left.obj S V.left.property hS V.hom).app ⟨F, hF⟩
-  have he : e.inv ≫ G.obj.hom = OverShriek.relocalizeToYoneda V.hom F := by
+  have he : e.inv ≫ G.obj.hom = CategoryTheory.OverShriek.relocalizeToYoneda V.hom F := by
     ext T s
     exact spacesOverSmallerBaseFunctor_hom_app_forgetIso_inv_app
       B V.left.obj S V.left.property hS V.hom ⟨F, hF⟩ T s
@@ -723,7 +724,7 @@ private theorem isSmooth_algebraicSpaceMap_iff_relocalized
   refine ⟨fun h => ?_, fun h => ?_⟩
   · rw [← he]
     exact Space.isSmooth_precomp_iso B S hS e.symm G.obj.hom h
-  · have he' : G.obj.hom = e.hom ≫ OverShriek.relocalizeToYoneda V.hom F := by
+  · have he' : G.obj.hom = e.hom ≫ CategoryTheory.OverShriek.relocalizeToYoneda V.hom F := by
       rw [← he]
       simp
     rw [he']
@@ -734,3 +735,4 @@ end RelativeSmooth
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

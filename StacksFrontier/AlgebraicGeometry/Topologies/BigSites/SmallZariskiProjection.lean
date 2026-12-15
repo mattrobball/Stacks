@@ -52,11 +52,13 @@ object that the source's formula on sections asserts.
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 
 add_to_stacks 020Z "full faithfulness of the small-site inclusion"
@@ -148,7 +150,7 @@ public noncomputable def smallZariskiProjection_comp_identity :
     infer_instance
   let : ∀ F : (SmallZariski B S.obj S.property)ᵒᵖ ⥤ Type (u + 1),
       j.op.HasPointwiseRightKanExtension F := fun _ => inferInstance
-  have hff := Functor.full_and_faithful_sheafPullback j (Type (u + 1))
+  have hff := CategoryTheory.Functor.full_and_faithful_sheafPullback j (Type (u + 1))
     (SmallZariski.topology B S.obj S.property)
     (BigZariskiOver.topology B S.obj S.property)
   let : (smallZariskiProjection B S).inverseImage.Full := by
@@ -163,15 +165,15 @@ public noncomputable def smallZariskiProjection_comp_identity :
     Adjunction.unit_isIso_of_L_fully_faithful (smallZariskiProjection B S).adj
   have hIso : (smallZariskiToBigZariskiMorphism B S S (𝟙 S)).inverseImage ≅
       (smallZariskiProjection B S).pushforward := by
-    change v.sheafPullbackCocontinuous (Type (u + 1))
+    change (CategoryTheory.Functor.sheafPullbackCocontinuous v (Type (u + 1))
         (SmallZariski.topology B S.obj S.property)
-        (BigZariskiOver.topology B S.obj S.property) ≅
+        (BigZariskiOver.topology B S.obj S.property)) ≅
       j.sheafPushforwardContinuous (Type (u + 1))
         (SmallZariski.topology B S.obj S.property)
         (BigZariskiOver.topology B S.obj S.property)
-    exact (v.sheafPullbackCocontinuousIsoSheafPushforwardContinuous
+    exact ((CategoryTheory.Functor.sheafPullbackCocontinuousIsoSheafPushforwardContinuous v
         (Type (u + 1)) (SmallZariski.topology B S.obj S.property)
-        (BigZariskiOver.topology B S.obj S.property)).trans
+        (BigZariskiOver.topology B S.obj S.property))).trans
       (Functor.sheafPushforwardContinuousIso (eqToIso e) (Type (u + 1))
         (SmallZariski.topology B S.obj S.property)
         (BigZariskiOver.topology B S.obj S.property))
@@ -195,15 +197,15 @@ public noncomputable def smallZariskiIdentityInverseImageIsoProjectionPushforwar
     rfl
   let := smallZariskiToBigZariskiFunctor_isContinuous B S S (𝟙 S)
   let := smallZariskiToBigZariskiFunctor_isCocontinuous B S S (𝟙 S)
-  change v.sheafPullbackCocontinuous (Type (u + 1))
+  change (CategoryTheory.Functor.sheafPullbackCocontinuous v (Type (u + 1))
       (SmallZariski.topology B S.obj S.property)
-      (BigZariskiOver.topology B S.obj S.property) ≅
+      (BigZariskiOver.topology B S.obj S.property)) ≅
     (SmallZariski.inclusion B S.obj S.property).sheafPushforwardContinuous
       (Type (u + 1)) (SmallZariski.topology B S.obj S.property)
       (BigZariskiOver.topology B S.obj S.property)
-  exact (v.sheafPullbackCocontinuousIsoSheafPushforwardContinuous
+  exact ((CategoryTheory.Functor.sheafPullbackCocontinuousIsoSheafPushforwardContinuous v
       (Type (u + 1)) (SmallZariski.topology B S.obj S.property)
-      (BigZariskiOver.topology B S.obj S.property)).trans
+      (BigZariskiOver.topology B S.obj S.property))).trans
     (Functor.sheafPushforwardContinuousIso (eqToIso e) (Type (u + 1))
       (SmallZariski.topology B S.obj S.property)
       (BigZariskiOver.topology B S.obj S.property))
@@ -224,3 +226,4 @@ public noncomputable def smallZariskiIdentityInverseImageSections
       (BigZariskiOver.topology B S.obj S.property) G (Opposite.op U)))
 
 end AlgebraicGeometry
+end Stacks

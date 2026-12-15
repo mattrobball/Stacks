@@ -116,13 +116,15 @@ needed, and why Stacks 0863 part (3) is not quoted.
 * [Stacks Project, Tag 03MB](https://stacks.math.columbia.edu/tag/03MB)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace CategoryTheory.Subfunctor
+open scoped _root_.CategoryTheory.Subfunctor
 
 /-- **An inverse image along which a morphism becomes an isomorphism stays one after base
 change.**  Let
@@ -162,10 +164,10 @@ theorem isIso_fromPreimage_preimage_of_isPullback {C : Type*} [Category C]
   set k : (Ω.preimage g).toFunctor ⟶ P := hsq.lift (Ω.preimage g).ι k' hk'b with hk
   have hkπ : k ≫ π = (Ω.preimage g).ι := hsq.lift_fst _ _ _
   have hkρ : k ≫ ρ = k' := hsq.lift_snd _ _ _
-  have hle : range k ≤ (Ω.preimage g).preimage π := by
-    rw [← image_le_iff, ← range_comp, hkπ, range_ι]
-  set σ : (Ω.preimage g).toFunctor ⟶ ((Ω.preimage g).preimage π).toFunctor := lift k hle with hσ
-  have hσι : σ ≫ ((Ω.preimage g).preimage π).ι = k := lift_ι _ _
+  have hle : CategoryTheory.Subfunctor.range k ≤ (Ω.preimage g).preimage π := by
+    rw [← CategoryTheory.Subfunctor.image_le_iff, ← CategoryTheory.Subfunctor.range_comp, hkπ, CategoryTheory.Subfunctor.range_ι]
+  set σ : (Ω.preimage g).toFunctor ⟶ ((Ω.preimage g).preimage π).toFunctor := CategoryTheory.Subfunctor.lift k hle with hσ
+  have hσι : σ ≫ ((Ω.preimage g).preimage π).ι = k := CategoryTheory.Subfunctor.lift_ι _ _
   -- `σ` is a section.
   have hsec : σ ≫ (Ω.preimage g).fromPreimage π = 𝟙 _ := by
     refine (cancel_mono (Ω.preimage g).ι).1 ?_
@@ -204,8 +206,8 @@ theorem isIso_fromPreimage_preimage_of_isPullback {C : Type*} [Category C]
 the range of `f : G ⟶ F` lies in a subfunctor `W ⊆ F`, then the range of the induced
 `G ⟶ W` is the inverse image along `W.ι` of the range of `f`. -/
 theorem range_lift_eq_preimage_range {C : Type*} [Category C] {F G : C ⥤ Type u}
-    (W : Subfunctor F) (f : G ⟶ F) (hf : range f ≤ W) :
-    range (lift f hf) = (range f).preimage W.ι := by
+    (W : Subfunctor F) (f : G ⟶ F) (hf : CategoryTheory.Subfunctor.range f ≤ W) :
+    CategoryTheory.Subfunctor.range (CategoryTheory.Subfunctor.lift f hf) = (CategoryTheory.Subfunctor.range f).preimage W.ι := by
   refine Subfunctor.ext (funext fun A => Set.ext fun x => ?_)
   constructor
   · rintro ⟨y, rfl⟩
@@ -230,10 +232,11 @@ theorem preimage_image_of_mono {C : Type*} [Category C] {F G : C ⥤ Type u} (R 
 end CategoryTheory.Subfunctor
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] pointTopology
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- Pullbacks of presheaves on the big fppf site over `S` (instance search times out without
 this shortcut). -/
@@ -317,8 +320,8 @@ theorem definingIdealAt_eq_bot_of_eq_top (P : AlgebraicSpaces B S hS)
 private theorem range_pullback_snd_eq_range_lift {Vs P : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
     (w : Vs ⟶ P) (O : Subfunctor P) (hrange : Subfunctor.range w ≤ O) :
     Subfunctor.range (pullback.snd w O.ι) = Subfunctor.range (Subfunctor.lift w hrange) :=
-  (Subfunctor.range_eq_preimage_of_isPullback (IsPullback.of_hasPullback w O.ι).flip).trans
-    (Subfunctor.range_lift_eq_preimage_range O w hrange).symm
+  (CategoryTheory.Subfunctor.range_eq_preimage_of_isPullback (IsPullback.of_hasPullback w O.ι).flip).trans
+    (CategoryTheory.Subfunctor.range_lift_eq_preimage_range O w hrange).symm
 
 /-- **A function killed on a scheme-theoretically dense open part is supported on the closed
 complement.**  Let `P` be an algebraic space over `S`, let `T` be a closed set of its points and
@@ -886,7 +889,7 @@ theorem strictTransformInAmbient_le_schemeTheoreticImageSubfunctor (p : X ⟶ T)
       (((openComplementOfClosedSubspace B S hS X Zc).val.preimage
           (closedSubspaceFirst B S hS p q Zs).hom).fromPreimage
         (strictTransformPullbackToSource B S hS (closedSubspaceFirst B S hS p q Zs) b).hom)
-      (Subfunctor.isIso_fromPreimage_preimage_of_isPullback
+      (CategoryTheory.Subfunctor.isIso_fromPreimage_preimage_of_isPullback
         (IsPullback.of_hasPullback (closedSubspaceFirst B S hS p q Zs).hom b.hom)
         (openComplementOfClosedSubspace B S hS X Zc).val
         (isIso_fromPreimage_openComplement hbl))
@@ -1062,3 +1065,4 @@ end Image
 end AlgebraicGeometry.Space
 
 end
+end Stacks

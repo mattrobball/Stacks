@@ -66,13 +66,15 @@ library, so only the representable case is proved here.
 * [Stacks Project, Tag 000R](https://stacks.math.columbia.edu/tag/000R)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 section RepresentableEssSurj
 
@@ -91,7 +93,7 @@ on the small étale sites: the underlying schemes are descended by
 `AlgebraicGeometry.exists_isPullback_etale_of_etale`, which is Tag 01ZM part (1) followed by
 Tag 07RP, and the descended scheme lies in the big étale site by Tag 000R (5). -/
 public theorem exists_stage_smallEtaleModel_of_qcqs (hc : IsLimit c)
-    (haff : ∀ {p q : Iᵒᵖ} (e : p ⟶ q), IsAffineHom (B.inclusion.map (Dg.map e)))
+    (haff : ∀ {p q : Iᵒᵖ} (e : p ⟶ q), AlgebraicGeometry.IsAffineHom (B.inclusion.map (Dg.map e)))
     (hqc : ∀ p : I, CompactSpace (Dg.obj (op p)).obj)
     (hqs : ∀ p : I, QuasiSeparatedSpace (Dg.obj (op p)).obj)
     (U : SmallEtale B c.pt hX)
@@ -101,17 +103,17 @@ public theorem exists_stage_smallEtaleModel_of_qcqs (hc : IsLimit c)
         Nonempty ((smallEtaleBaseChange B
             (ObjectProperty.homMk (c.π.app (op i)) : B.obj c.pt hX ⟶ Dg.obj (op i))).obj Ui ≅
           U) := by
-  have haff' : ∀ {p q : Iᵒᵖ} (e : p ⟶ q), IsAffineHom ((Dg ⋙ B.inclusion).map e) :=
+  have haff' : ∀ {p q : Iᵒᵖ} (e : p ⟶ q), AlgebraicGeometry.IsAffineHom ((Dg ⋙ B.inclusion).map e) :=
     fun e => haff e
   have hqc' : ∀ p : Iᵒᵖ, CompactSpace ((Dg ⋙ B.inclusion).obj p) := fun p => hqc p.unop
   have hqs' : ∀ p : Iᵒᵖ, QuasiSeparatedSpace ((Dg ⋙ B.inclusion).obj p) := fun p => hqs p.unop
-  have : Etale (B.inclusion.map U.obj.hom) := U.property
+  have : AlgebraicGeometry.Etale (B.inclusion.map U.obj.hom) := U.property
   have : CompactSpace (B.inclusion.obj U.obj.left) := hUc
   have : QuasiSeparatedSpace (B.inclusion.obj U.obj.left) := hUq
   -- Descend the underlying scheme, with its structure morphism, to a stage.
   obtain ⟨k, U', u', θ, hu', hcU, hqU, hpb⟩ :=
     exists_isPullback_etale_of_etale (Dg ⋙ B.inclusion) c hc (B.inclusion.map U.obj.hom)
-  have : QuasiCompact u' := quasiCompact_of_compactSpace u'
+  have : AlgebraicGeometry.QuasiCompact u' := AlgebraicGeometry.quasiCompact_of_compactSpace u'
   -- Tag 000R (5): the descended scheme lies in the big étale site.
   have hU' : B.Contains U' :=
     Scheme.size_lt_of_locallyOfFiniteType_of_quasiCompact u' (Dg.obj k).property
@@ -150,7 +152,7 @@ part (1). -/
 a quasi-compact and quasi-separated object of the small etale site, which is the case the \
 source's proof reduces that assertion to"]
 public theorem exists_stage_isConstructibleSetSheaf_iso_sheafifiedYoneda (hc : IsLimit c)
-    (haff : ∀ {p q : Iᵒᵖ} (e : p ⟶ q), IsAffineHom (B.inclusion.map (Dg.map e)))
+    (haff : ∀ {p q : Iᵒᵖ} (e : p ⟶ q), AlgebraicGeometry.IsAffineHom (B.inclusion.map (Dg.map e)))
     (hqc : ∀ p : I, CompactSpace (Dg.obj (op p)).obj)
     (hqs : ∀ p : I, QuasiSeparatedSpace (Dg.obj (op p)).obj)
     (U : SmallEtale B c.pt hX)
@@ -159,22 +161,23 @@ public theorem exists_stage_isConstructibleSetSheaf_iso_sheafifiedYoneda (hc : I
         (Dg.obj (op i)).property) (Type (u + 1))),
       IsConstructibleSetSheaf B (Dg.obj (op i)) Fi ∧
         Nonempty ((smallEtaleStageProjection B (Type (u + 1)) Dg c hX i).obj Fi ≅
-          (Sheaf.sheafifiedYoneda (SmallEtale.topology B c.pt hX)).obj U) := by
+          (CategoryTheory.Sheaf.sheafifiedYoneda (SmallEtale.topology B c.pt hX)).obj U) := by
   obtain ⟨i, Ui, _, _, ⟨e⟩⟩ :=
     exists_stage_smallEtaleModel_of_qcqs B Dg c hX hc haff hqc hqs U hUc hUq
   have : CompactSpace (Dg.obj (op i)).obj := hqc i
   have : QuasiSeparatedSpace (Dg.obj (op i)).obj := hqs i
-  have eRep := (Sheaf.sheafifiedYonedaCompSheafPullbackIso
+  have eRep := (CategoryTheory.Sheaf.sheafifiedYonedaCompSheafPullbackIso
     (smallEtaleBaseChange B
       (ObjectProperty.homMk (c.π.app (op i)) : B.obj c.pt hX ⟶ Dg.obj (op i)))
     (SmallEtale.topology B (Dg.obj (op i)).obj (Dg.obj (op i)).property)
     (SmallEtale.topology B c.pt hX)).app Ui
-  exact ⟨i, (Sheaf.sheafifiedYoneda (SmallEtale.topology B (Dg.obj (op i)).obj
+  exact ⟨i, (CategoryTheory.Sheaf.sheafifiedYoneda (SmallEtale.topology B (Dg.obj (op i)).obj
     (Dg.obj (op i)).property)).obj Ui, isConstructibleSetSheaf_sheafifiedYoneda_of_qcqs B _ Ui,
-    ⟨eRep ≪≫ (Sheaf.sheafifiedYoneda (SmallEtale.topology B c.pt hX)).mapIso e⟩⟩
+    ⟨eRep ≪≫ (CategoryTheory.Sheaf.sheafifiedYoneda (SmallEtale.topology B c.pt hX)).mapIso e⟩⟩
 
 end RepresentableEssSurj
 
 end AlgebraicGeometry
 
 end
+end Stacks

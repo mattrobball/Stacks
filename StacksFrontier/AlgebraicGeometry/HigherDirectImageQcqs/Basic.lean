@@ -71,7 +71,7 @@ variable {X S : Scheme.{u}} (f : X ⟶ S) [QuasiCompact f] [QuasiSeparated f]
 morphism of schemes, `R ⁰ f_* F` is quasi-coherent whenever `F` is: it is the direct image
 `f_* F`, which is quasi-coherent by [Stacks, Tag 01LC]. -/
 theorem isQuasicoherent_higherDirectImage_zero :
-    (((Scheme.Modules.pushforward f).rightDerivedPlus 0).obj F).IsQuasicoherent :=
+    (((CategoryTheory.Functor.rightDerivedPlus (Scheme.Modules.pushforward f) 0)).obj F).IsQuasicoherent :=
   (HigherDirectImage.isQuasicoherent_higherDirectImage_zero_iff f F).2 inferInstance
 
 /-- **The degree-zero case of [Stacks, Tag 01XJ] for Mathlib's `ℕ`-indexed right derived
@@ -87,8 +87,8 @@ for every `n > 0` then it is quasi-coherent in every integer degree: negative de
 and degree zero is [Stacks, Tag 01LC]. -/
 theorem isQuasicoherent_higherDirectImage_of_forall_pos
     (h : ∀ n : ℕ, 0 < n →
-      (((Scheme.Modules.pushforward f).rightDerivedPlus (n : ℤ)).obj F).IsQuasicoherent)
-    (p : ℤ) : (((Scheme.Modules.pushforward f).rightDerivedPlus p).obj F).IsQuasicoherent := by
+      (((CategoryTheory.Functor.rightDerivedPlus (Scheme.Modules.pushforward f) (n : ℤ))).obj F).IsQuasicoherent)
+    (p : ℤ) : (((CategoryTheory.Functor.rightDerivedPlus (Scheme.Modules.pushforward f) p)).obj F).IsQuasicoherent := by
   rcases lt_trichotomy p 0 with hp | rfl | hp
   · exact HigherDirectImage.isQuasicoherent_higherDirectImage_of_neg f F p hp
   · exact isQuasicoherent_higherDirectImage_zero f F

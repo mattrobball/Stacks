@@ -50,7 +50,8 @@ isomorphism.
 
 @[expose] public noncomputable section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits Opposite
+namespace Stacks
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u v w
 
@@ -61,7 +62,7 @@ variable (B : BigFppfSite.{u}) (E : BigEtaleSite.{u}) (h : E.cutoff = B.cutoff)
 
 section TwoOutOfThree
 
-variable {𝒳 : Type v} [Category.{w} 𝒳] (p : 𝒳 ⥤ BigFppfOver B S hS) (hp : p.IsFiberedInGroupoids)
+variable {𝒳 : Type v} [Category.{w} 𝒳] (p : 𝒳 ⥤ BigFppfOver B S hS) (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p))
   (F : PresheafOfModules.{u} (ringStructureSheafCore B S hS p hp (etaleTopology B)
     (etaleTopology_le_topology B)).obj)
   {x z z' : 𝒳} (ψ : z' ⟶ z) (φ : z ⟶ x)
@@ -146,7 +147,7 @@ ringed small étale sites of the chart of `φ i`
 for a family of charts covering the final object
 (`AlgebraicGeometry.SmallEtale.isIso_of_isIso_pullback_map_of_coversTop`). -/
 theorem isIso_of_isIso_sheafifiedPullbackComparison_map (p : 𝒳 ⥤ BigFppfOver B S hS)
-    (hp : p.IsFiberedInGroupoids) (x : 𝒳) {I : Type (u + 1)} (y : I → 𝒳) (φ : ∀ i, y i ⟶ x)
+    (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p)) (x : 𝒳) {I : Type (u + 1)} (y : I → 𝒳) (φ : ∀ i, y i ⟶ x)
     (hetale : ∀ i, Etale (B.inclusion.map (p.map (φ i)).left))
     (hcov : ∀ t : B.inclusion.obj (p.obj x).left,
       ∃ i, t ∈ Set.range (B.inclusion.map (p.map (φ i)).left))
@@ -285,3 +286,4 @@ theorem isIso_sheafifiedRestrictComparison_of_flatObject
 end FlatObjects
 
 end AlgebraicGeometry.Stack
+end Stacks

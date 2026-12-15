@@ -77,19 +77,22 @@ arrows of a sieve on an object of `𝒞`.
 * [Stacks 02ZI](https://stacks.math.columbia.edu/tag/02ZI)
 -/
 
+namespace Stacks
 @[expose] public section
 
 namespace CategoryTheory
+open scoped _root_.CategoryTheory
 
-open Limits Opposite
+open _root_.CategoryTheory.Limits Opposite
 
 universe v₁ v₂ u₁ u₂
 
 namespace Functor
+open scoped _root_.CategoryTheory.Functor
 
-attribute [local implicit_reducible] Fiber Fiber.fiberInclusion
+attribute [local implicit_reducible] CategoryTheory.Functor.Fiber CategoryTheory.Functor.Fiber.fiberInclusion
 
-variable {𝒞 : Type u₁} [Category.{v₁} 𝒞] {𝒳 : Type u₂} [Category.{v₂} 𝒳]
+variable {𝒞 : Type u₁} [CategoryTheory.Category.{v₁} 𝒞] {𝒳 : Type u₂} [CategoryTheory.Category.{v₂} 𝒳]
 variable {p : 𝒳 ⥤ 𝒞} [p.IsFibered]
 
 /-- **The base-change axiom of a sieve-indexed descent datum, read through
@@ -98,13 +101,13 @@ at a pair `(ε, ε')` is the gluing isomorphism at the pair `(γ ≫ ε, γ ≫ 
 being given names `mx`, `my` so that the identity can be compared with data presented at those
 names. This is the form in which the family-indexed conditions of Stacks 02ZI consume
 `CategoryTheory.Functor.SieveDescentDatum.iso_pullback`. -/
-lemma SieveDescentDatum.baseChangeFiberMor_iso {U : 𝒞} {R : Sieve U} (D : SieveDescentDatum p R)
+lemma SieveDescentDatum.baseChangeFiberMor_iso {U : 𝒞} {R : CategoryTheory.Sieve U} (D : SieveDescentDatum p R)
     {V W Z Z' : 𝒞} {a : V ⟶ U} (ha : R.arrows a) {b : W ⟶ U} (hb : R.arrows b)
     (ε : Z ⟶ V) (ε' : Z ⟶ W) (heq : ε ≫ a = ε' ≫ b) (γ : Z' ⟶ Z)
     {mx : Z' ⟶ V} {my : Z' ⟶ W} (hmx : mx = γ ≫ ε) (hmy : my = γ ≫ ε') :
     baseChangeFiberMor (D.iso ha hb ε ε' heq).hom γ mx hmx.symm my hmy.symm =
       (D.iso ha hb mx my (by
-        rw [hmx, hmy, Category.assoc, Category.assoc, heq])).hom := by
+        rw [hmx, hmy, CategoryTheory.Category.assoc, CategoryTheory.Category.assoc, heq])).hom := by
   subst hmx
   subst hmy
   rw [← baseChangeFiberMor_eq_iso_pullback]
@@ -116,7 +119,7 @@ namespace SieveDescentDatum
 
 section Tautological
 
-variable {U : 𝒞} (R : Sieve U)
+variable {U : 𝒞} (R : CategoryTheory.Sieve U)
 
 /-- The index type of the tautological covering family of a sieve: its arrows. It lies in
 `Type (max u₁ v₁)`, which is why condition (3) of Stacks 02ZI at that index universe applies to
@@ -137,43 +140,43 @@ variable [HasPullbacks 𝒞]
 /-- The overlap of two members of the tautological covering family, taken as the chosen fibre
 product of the base. -/
 noncomputable abbrev overlap (i j : ArrowIndex R) : 𝒞 :=
-  Limits.pullback (arrowHom R i) (arrowHom R j)
+  pullback (arrowHom R i) (arrowHom R j)
 
 /-- The triple overlap of three members of the tautological covering family, taken as the chosen
 fibre product `(Vᵢ ×_U Vⱼ) ×_{Vⱼ} (Vⱼ ×_U V_k)`, which is the standard model of
 `Vᵢ ×_U Vⱼ ×_U V_k`. -/
 noncomputable abbrev tripleOverlap (i j k : ArrowIndex R) : 𝒞 :=
-  Limits.pullback (Limits.pullback.snd (arrowHom R i) (arrowHom R j))
-    (Limits.pullback.fst (arrowHom R j) (arrowHom R k))
+  pullback (pullback.snd (arrowHom R i) (arrowHom R j))
+    (pullback.fst (arrowHom R j) (arrowHom R k))
 
 variable (i j k : ArrowIndex R)
 
 /-- The projection of the triple overlap to the source of the first member. -/
 noncomputable abbrev tripleProj₁ : tripleOverlap R i j k ⟶ arrowSrc R i :=
-  Limits.pullback.fst _ _ ≫ Limits.pullback.fst (arrowHom R i) (arrowHom R j)
+  pullback.fst _ _ ≫ pullback.fst (arrowHom R i) (arrowHom R j)
 
 /-- The projection of the triple overlap to the source of the second member. -/
 noncomputable abbrev tripleProj₂ : tripleOverlap R i j k ⟶ arrowSrc R j :=
-  Limits.pullback.fst _ _ ≫ Limits.pullback.snd (arrowHom R i) (arrowHom R j)
+  pullback.fst _ _ ≫ pullback.snd (arrowHom R i) (arrowHom R j)
 
 /-- The projection of the triple overlap to the source of the third member. -/
 noncomputable abbrev tripleProj₃ : tripleOverlap R i j k ⟶ arrowSrc R k :=
-  Limits.pullback.snd _ _ ≫ Limits.pullback.snd (arrowHom R j) (arrowHom R k)
+  pullback.snd _ _ ≫ pullback.snd (arrowHom R j) (arrowHom R k)
 
 /-- The first two projections of the triple overlap agree over the base. -/
 lemma tripleProj_cond₁₂ :
     tripleProj₁ R i j k ≫ arrowHom R i = tripleProj₂ R i j k ≫ arrowHom R j := by
-  simp only [tripleProj₁, tripleProj₂, Category.assoc]
-  rw [Limits.pullback.condition (f := arrowHom R i) (g := arrowHom R j)]
+  simp only [tripleProj₁, tripleProj₂, CategoryTheory.Category.assoc]
+  rw [pullback.condition (f := arrowHom R i) (g := arrowHom R j)]
 
 /-- The last two projections of the triple overlap agree over the base. The step with content is
 that the triple overlap is a *genuine* fibre product over the source of the middle member, so its
 two legs agree there. -/
 lemma tripleProj_cond₂₃ :
     tripleProj₂ R i j k ≫ arrowHom R j = tripleProj₃ R i j k ≫ arrowHom R k := by
-  simp only [tripleProj₂, tripleProj₃, Category.assoc]
-  rw [← Limits.pullback.condition (f := arrowHom R j) (g := arrowHom R k), ← Category.assoc,
-    Limits.pullback.condition, Category.assoc]
+  simp only [tripleProj₂, tripleProj₃, CategoryTheory.Category.assoc]
+  rw [← pullback.condition (f := arrowHom R j) (g := arrowHom R k), ← CategoryTheory.Category.assoc,
+    pullback.condition, CategoryTheory.Category.assoc]
 
 /-- The outer two projections of the triple overlap agree over the base, which is what makes the
 comparison into the `(i, k)` overlap exist. -/
@@ -185,7 +188,7 @@ end Tautological
 
 /-! ### The translation -/
 
-variable [HasPullbacks 𝒞] {U : 𝒞} {R : Sieve U} (D : SieveDescentDatum p R)
+variable [HasPullbacks 𝒞] {U : 𝒞} {R : CategoryTheory.Sieve U} (D : SieveDescentDatum p R)
 
 /-- **A sieve-indexed descent datum, read as a descent datum relative to the tautological covering
 family of the sieve.** The objects are the datum's own objects at the arrows of the sieve, the
@@ -196,85 +199,85 @@ projections. Nothing is constructed: the family-indexed notion asks for gluing d
 overlaps only, and the sieve-indexed one supplies it over an arbitrary object. -/
 noncomputable def toFamilyDatum :
     DescentDatum p (arrowSrc R) (arrowHom R) (overlap R)
-      (fun _ _ => Limits.pullback.fst _ _) (fun _ _ => Limits.pullback.snd _ _)
-      (fun _ _ => IsPullback.of_hasPullback _ _)
+      (fun _ _ => pullback.fst _ _) (fun _ _ => pullback.snd _ _)
+      (fun _ _ => CategoryTheory.IsPullback.of_hasPullback _ _)
       (tripleOverlap R)
-      (fun _ _ _ => Limits.pullback.fst _ _) (fun _ _ _ => Limits.pullback.snd _ _)
-      (fun _ _ _ => IsPullback.of_hasPullback _ _)
+      (fun _ _ _ => pullback.fst _ _) (fun _ _ _ => pullback.snd _ _)
+      (fun _ _ _ => CategoryTheory.IsPullback.of_hasPullback _ _)
       (tripleProj₁ R) (tripleProj₂ R) (tripleProj₃ R)
       (fun _ _ _ => rfl) (fun _ _ _ => rfl) (fun _ _ _ => rfl) where
   x i := (D.obj _ (arrowHom_mem R i)).val
   hx i := (D.obj _ (arrowHom_mem R i)).property
-  xrij i j := pullbackRestriction (D.obj _ (arrowHom_mem R i)) (Limits.pullback.fst _ _)
-  xrji i j := pullbackRestriction (D.obj _ (arrowHom_mem R j)) (Limits.pullback.snd _ _)
-  φ i j := Fiber.fiberInclusion.map
-    (D.iso (arrowHom_mem R i) (arrowHom_mem R j) (Limits.pullback.fst _ _)
-      (Limits.pullback.snd _ _) Limits.pullback.condition).hom
+  xrij i j := pullbackRestriction (D.obj _ (arrowHom_mem R i)) (pullback.fst _ _)
+  xrji i j := pullbackRestriction (D.obj _ (arrowHom_mem R j)) (pullback.snd _ _)
+  φ i j := CategoryTheory.Functor.Fiber.fiberInclusion.map
+    (D.iso (arrowHom_mem R i) (arrowHom_mem R j) (pullback.fst _ _)
+      (pullback.snd _ _) pullback.condition).hom
   φ_fibreHom i j := fibreHom_of_fiberHom _
-  φ_iso i j := (Fiber.fiberInclusion.mapIso _).isIso_hom
+  φ_iso i j := (CategoryTheory.Functor.Fiber.fiberInclusion.mapIso _).isIso_hom
   wi i j k := pullbackRestriction (D.obj _ (arrowHom_mem R i)) (tripleProj₁ R i j k)
   wj i j k := pullbackRestriction (D.obj _ (arrowHom_mem R j)) (tripleProj₂ R i j k)
   wk i j k := pullbackRestriction (D.obj _ (arrowHom_mem R k)) (tripleProj₃ R i j k)
-  αij i j k := Fiber.fiberInclusion.map
+  αij i j k := CategoryTheory.Functor.Fiber.fiberInclusion.map
     (D.iso (arrowHom_mem R i) (arrowHom_mem R j) (tripleProj₁ R i j k) (tripleProj₂ R i j k)
       (tripleProj_cond₁₂ R i j k)).hom
-  αjk i j k := Fiber.fiberInclusion.map
+  αjk i j k := CategoryTheory.Functor.Fiber.fiberInclusion.map
     (D.iso (arrowHom_mem R j) (arrowHom_mem R k) (tripleProj₂ R i j k) (tripleProj₃ R i j k)
       (tripleProj_cond₂₃ R i j k)).hom
-  αik i j k := Fiber.fiberInclusion.map
+  αik i j k := CategoryTheory.Functor.Fiber.fiberInclusion.map
     (D.iso (arrowHom_mem R i) (arrowHom_mem R k) (tripleProj₁ R i j k) (tripleProj₃ R i j k)
       (tripleProj_cond₁₃ R i j k)).hom
   αij_restr i j k := by
     have h := isRestrictionOf_pullbackRestriction
       (x := D.obj _ (arrowHom_mem R i)) (y := D.obj _ (arrowHom_mem R j))
-      (Limits.pullback.fst (arrowHom R i) (arrowHom R j))
-      (Limits.pullback.snd (arrowHom R i) (arrowHom R j))
-      (Limits.pullback.fst (Limits.pullback.snd (arrowHom R i) (arrowHom R j))
-        (Limits.pullback.fst (arrowHom R j) (arrowHom R k)))
+      (pullback.fst (arrowHom R i) (arrowHom R j))
+      (pullback.snd (arrowHom R i) (arrowHom R j))
+      (pullback.fst (pullback.snd (arrowHom R i) (arrowHom R j))
+        (pullback.fst (arrowHom R j) (arrowHom R k)))
       (rfl : tripleProj₁ R i j k = _) (rfl : tripleProj₂ R i j k = _)
-      (D.iso (arrowHom_mem R i) (arrowHom_mem R j) _ _ Limits.pullback.condition).hom
+      (D.iso (arrowHom_mem R i) (arrowHom_mem R j) _ _ pullback.condition).hom
     rwa [D.baseChangeFiberMor_iso (arrowHom_mem R i) (arrowHom_mem R j) _ _
-      Limits.pullback.condition _ rfl rfl] at h
+      pullback.condition _ rfl rfl] at h
   αjk_restr i j k := by
     have h := isRestrictionOf_pullbackRestriction
       (x := D.obj _ (arrowHom_mem R j)) (y := D.obj _ (arrowHom_mem R k))
-      (Limits.pullback.fst (arrowHom R j) (arrowHom R k))
-      (Limits.pullback.snd (arrowHom R j) (arrowHom R k))
-      (Limits.pullback.snd (Limits.pullback.snd (arrowHom R i) (arrowHom R j))
-        (Limits.pullback.fst (arrowHom R j) (arrowHom R k)))
-      (Limits.pullback.condition :
-        tripleProj₂ R i j k = _ ≫ Limits.pullback.fst (arrowHom R j) (arrowHom R k))
+      (pullback.fst (arrowHom R j) (arrowHom R k))
+      (pullback.snd (arrowHom R j) (arrowHom R k))
+      (pullback.snd (pullback.snd (arrowHom R i) (arrowHom R j))
+        (pullback.fst (arrowHom R j) (arrowHom R k)))
+      (pullback.condition :
+        tripleProj₂ R i j k = _ ≫ pullback.fst (arrowHom R j) (arrowHom R k))
       (rfl : tripleProj₃ R i j k = _)
-      (D.iso (arrowHom_mem R j) (arrowHom_mem R k) _ _ Limits.pullback.condition).hom
+      (D.iso (arrowHom_mem R j) (arrowHom_mem R k) _ _ pullback.condition).hom
     rwa [D.baseChangeFiberMor_iso (arrowHom_mem R j) (arrowHom_mem R k) _ _
-      Limits.pullback.condition _ Limits.pullback.condition rfl] at h
-  s₁₃ i j k := Limits.pullback.lift (tripleProj₁ R i j k) (tripleProj₃ R i j k)
+      pullback.condition _ pullback.condition rfl] at h
+  s₁₃ i j k := pullback.lift (tripleProj₁ R i j k) (tripleProj₃ R i j k)
     (tripleProj_cond₁₃ R i j k)
-  hs₁₃₁ i j k := Limits.pullback.lift_fst _ _ _
-  hs₁₃₂ i j k := Limits.pullback.lift_snd _ _ _
+  hs₁₃₁ i j k := pullback.lift_fst _ _ _
+  hs₁₃₂ i j k := pullback.lift_snd _ _ _
   αik_restr i j k := by
     have h := isRestrictionOf_pullbackRestriction
       (x := D.obj _ (arrowHom_mem R i)) (y := D.obj _ (arrowHom_mem R k))
-      (Limits.pullback.fst (arrowHom R i) (arrowHom R k))
-      (Limits.pullback.snd (arrowHom R i) (arrowHom R k))
-      (Limits.pullback.lift (tripleProj₁ R i j k) (tripleProj₃ R i j k)
+      (pullback.fst (arrowHom R i) (arrowHom R k))
+      (pullback.snd (arrowHom R i) (arrowHom R k))
+      (pullback.lift (tripleProj₁ R i j k) (tripleProj₃ R i j k)
         (tripleProj_cond₁₃ R i j k))
-      (Limits.pullback.lift_fst _ _ _).symm (Limits.pullback.lift_snd _ _ _).symm
-      (D.iso (arrowHom_mem R i) (arrowHom_mem R k) _ _ Limits.pullback.condition).hom
+      (pullback.lift_fst _ _ _).symm (pullback.lift_snd _ _ _).symm
+      (D.iso (arrowHom_mem R i) (arrowHom_mem R k) _ _ pullback.condition).hom
     rwa [D.baseChangeFiberMor_iso (arrowHom_mem R i) (arrowHom_mem R k) _ _
-      Limits.pullback.condition _ (Limits.pullback.lift_fst _ _ _).symm
-      (Limits.pullback.lift_snd _ _ _).symm] at h
+      pullback.condition _ (pullback.lift_fst _ _ _).symm
+      (pullback.lift_snd _ _ _).symm] at h
   cocycle i j k := by
-    have h2 : Fiber.fiberInclusion.map
+    have h2 : CategoryTheory.Functor.Fiber.fiberInclusion.map
           (D.iso (arrowHom_mem R i) (arrowHom_mem R k) (tripleProj₁ R i j k)
             (tripleProj₃ R i j k) (tripleProj_cond₁₃ R i j k)).hom =
-        Fiber.fiberInclusion.map
+        CategoryTheory.Functor.Fiber.fiberInclusion.map
           (D.iso (arrowHom_mem R i) (arrowHom_mem R j) (tripleProj₁ R i j k)
             (tripleProj₂ R i j k) (tripleProj_cond₁₂ R i j k)).hom ≫
-        Fiber.fiberInclusion.map
+        CategoryTheory.Functor.Fiber.fiberInclusion.map
           (D.iso (arrowHom_mem R j) (arrowHom_mem R k) (tripleProj₂ R i j k)
             (tripleProj₃ R i j k) (tripleProj_cond₂₃ R i j k)).hom := by
-      rw [← Fiber.fiberInclusion.map_comp,
+      rw [← CategoryTheory.Functor.Fiber.fiberInclusion.map_comp,
         D.cocycle (arrowHom_mem R i) (arrowHom_mem R j) (arrowHom_mem R k)
           (tripleProj₁ R i j k) (tripleProj₂ R i j k) (tripleProj₃ R i j k)
           (tripleProj_cond₁₂ R i j k) (tripleProj_cond₂₃ R i j k)
@@ -288,3 +291,4 @@ end Functor
 end CategoryTheory
 
 end
+end Stacks

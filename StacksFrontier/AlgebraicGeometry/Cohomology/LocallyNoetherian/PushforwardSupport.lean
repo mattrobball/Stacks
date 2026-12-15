@@ -169,7 +169,7 @@ private noncomputable def kernel_conj_iso_obj_kernel {C D : Type*} [Category C] 
 
 /-- **The kernel of a map from a finite free module into the restriction of a coherent module to
 an open subscheme is of finite type.** -/
-theorem isFiniteType_kernel_free_restrict {X : Scheme.{u}} (F : X.Modules) [F.IsCoherent]
+theorem isFiniteType_kernel_free_restrict {X : Scheme.{u}} (F : X.Modules) [(Root.SheafOfModules.IsCoherent F)]
     (A : X.Opens) {I : Type u} [Finite I]
     (ψ : (SheafOfModules.free I : (A : Scheme.{u}).Modules) ⟶ F.restrict A.ι) :
     (kernel ψ).IsFiniteType := by
@@ -179,7 +179,7 @@ theorem isFiniteType_kernel_free_restrict {X : Scheme.{u}} (F : X.Modules) [F.Is
     E.inverse.mapIso ((Scheme.Modules.overFunctorEquiv A).app F).symm ≪≫
       (E.unitIso.app (F.over A)).symm
   have hker : (kernel (eFree.hom ≫ E.inverse.map ψ ≫ eTarget.hom)).IsFiniteType :=
-    _root_.SheafOfModules.IsCoherent.kernel_isFiniteType (M := F) A I inferInstance _
+    Root.SheafOfModules.IsCoherent.kernel_isFiniteType (M := F) A I inferInstance _
   have hInv : (E.inverse.obj (kernel ψ)).IsFiniteType :=
     have := hker
     Stacks.SheafOfModules.isFiniteType_of_iso.{u}
@@ -194,7 +194,7 @@ theorem isFiniteType_kernel_free_restrict {X : Scheme.{u}} (F : X.Modules) [F.Is
 /-- **The kernel of a map from a finite free module into the restriction of a coherent module
 along the inclusion of a smaller open is of finite type.** -/
 theorem isFiniteType_kernel_free_restrict_homOfLE {X : Scheme.{u}} (U W : X.Opens) (hWU : W ≤ U)
-    (F : (U : Scheme.{u}).Modules) [F.IsCoherent] {I : Type u} [Finite I]
+    (F : (U : Scheme.{u}).Modules) [(Root.SheafOfModules.IsCoherent F)] {I : Type u} [Finite I]
     (ψ : (SheafOfModules.free I : (W : Scheme.{u}).Modules) ⟶ F.restrict (X.homOfLE hWU)) :
     (kernel ψ).IsFiniteType := by
   let A := U.ι ⁻¹ᵁ W
@@ -234,7 +234,7 @@ theorem isFiniteType_kernel_free_restrict_homOfLE {X : Scheme.{u}} (U W : X.Open
 it comes from.** For `W ≤ U` and a finite free module on the slice site at `W`, the kernel of any
 map into the restriction of the direct image to `W` is of finite type. -/
 theorem isFiniteType_kernel_free_over {X : Scheme.{u}} (U W : X.Opens) (hWU : W ≤ U)
-    (F : (U : Scheme.{u}).Modules) [F.IsCoherent] {I : Type u} [Finite I]
+    (F : (U : Scheme.{u}).Modules) [(Root.SheafOfModules.IsCoherent F)] {I : Type u} [Finite I]
     (φ : (SheafOfModules.free I : SheafOfModules (X.ringCatSheaf.over W)) ⟶
       ((Scheme.Modules.pushforward U.ι).obj F).over W) :
     (kernel φ).IsFiniteType := by
@@ -317,11 +317,11 @@ theorem isZero_pushforward_over_of_notMem {X : Scheme.{u}} (U : X.Opens) (T : Se
 
 /-- **The direct image is coherent on the open it comes from.** -/
 theorem isCoherentOn_pushforward {X : Scheme.{u}} (U : X.Opens)
-    (F : (U : Scheme.{u}).Modules) [F.IsCoherent] :
+    (F : (U : Scheme.{u}).Modules) [(Root.SheafOfModules.IsCoherent F)] :
     Stacks.SheafOfModules.IsCoherentOn ((Scheme.Modules.pushforward U.ι).obj F) U := by
   intro W hWU
   refine ⟨isFiniteType_pushforward_over_of_le U W hWU F
-      _root_.SheafOfModules.IsCoherent.isFiniteType, fun N σ hσ g => ?_⟩
+      Root.SheafOfModules.IsCoherent.isFiniteType, fun N σ hσ g => ?_⟩
   have := hσ
   exact Stacks.SheafOfModules.isFiniteType_kernel_of_epi_comp σ.π g
     (isFiniteType_kernel_free_over U W hWU F (σ.π ≫ g))
@@ -349,9 +349,9 @@ that open, has coherent direct image. -/
 @[stacks 0CYJ]
 theorem isCoherent_pushforward_of_supp_subset {X : Scheme.{u}} (U : X.Opens) (T : Set X)
     (hT : IsClosed T) (hTU : T ⊆ U)
-    (F : (U : Scheme.{u}).Modules) [F.IsCoherent]
+    (F : (U : Scheme.{u}).Modules) [(Root.SheafOfModules.IsCoherent F)]
     (hF : U.ι.base '' SheafOfModules.supp F ⊆ T) :
-    ((Scheme.Modules.pushforward U.ι).obj F).IsCoherent := by
+    (Root.SheafOfModules.IsCoherent ((Scheme.Modules.pushforward U.ι).obj F)) := by
   let V : X.Opens := ⟨Tᶜ, hT.isOpen_compl⟩
   let Xc : ULift.{u} Bool → X.Opens := fun b => if b.down then V else U
   have hcover : (Opens.grothendieckTopology (X : Type u)).CoversTop Xc := by

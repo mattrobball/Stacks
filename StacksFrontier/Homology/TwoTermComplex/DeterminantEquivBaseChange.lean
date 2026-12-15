@@ -23,6 +23,7 @@ complexes of finite projective `R`-modules. The canonical equivalence of determi
 
 @[expose] public noncomputable section
 
+namespace Stacks
 open scoped TensorProduct
 
 universe u
@@ -585,3 +586,4 @@ theorem lineBaseChange_determinantEquivOfSurjectiveQuasiIso (a : Hom d d')
 end Main
 
 end TwoTermComplex
+end Stacks

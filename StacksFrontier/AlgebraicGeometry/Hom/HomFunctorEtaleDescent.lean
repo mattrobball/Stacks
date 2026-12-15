@@ -47,15 +47,17 @@ The morphisms of sheaves out of `T` are morphisms of presheaves out of the unive
 * [Stacks Project, Tag 0262](https://stacks.math.columbia.edu/tag/0262)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-- **Two morphisms into a base change with equal images in a further base change factor
 through the base change of a kernel pair.**  If `p, q : R ⟶ U` is a kernel pair of
@@ -103,7 +105,7 @@ theorem conjHom_spaceBaseChangeComparison_eq_restrictForm {U T : Over s.base} (g
     {M N : Modules.{u, u} B S hS s.X.obj s.X.property}
     (α : (modulePullback B S hS (overProjection s.f T)).obj M ⟶
       (modulePullback B S hS (overProjection s.f T)).obj N) :
-    Functor.conjHom (s.spaceBaseChangeComparison g) α =
+    CategoryTheory.Functor.conjHom (s.spaceBaseChangeComparison g) α =
       QuasiCoherentDescent.restrictForm B S hS (overBaseChangeMap s.f g) (overProjection s.f T)
         (overProjection s.f U) (overBaseChangeMap_comp_projection s.f g) α :=
   conjHom_modulePullbackTriangle_eq_restrictForm B S hS _ α
@@ -119,11 +121,11 @@ theorem exists_conjHom_spaceBaseChangeComparison_eq
     (hpb : IsPullback p.left.hom q.left.hom g.left.hom g.left.hom)
     (w : (modulePullback B S hS (overProjection s.f U)).obj M ⟶
       (modulePullback B S hS (overProjection s.f U)).obj N)
-    (hw : Functor.conjHom (s.spaceBaseChangeComparison p) w =
-      Functor.conjHom (s.spaceBaseChangeComparison q) w) :
+    (hw : CategoryTheory.Functor.conjHom (s.spaceBaseChangeComparison p) w =
+      CategoryTheory.Functor.conjHom (s.spaceBaseChangeComparison q) w) :
     ∃ α : (modulePullback B S hS (overProjection s.f T)).obj M ⟶
         (modulePullback B S hS (overProjection s.f T)).obj N,
-      Functor.conjHom (s.spaceBaseChangeComparison g) α = w := by
+      CategoryTheory.Functor.conjHom (s.spaceBaseChangeComparison g) α = w := by
   have hcov := s.isEtaleCovering_overBaseChangeMap g hsurj hetale
   rw [s.conjHom_spaceBaseChangeComparison_eq_restrictForm p,
     s.conjHom_spaceBaseChangeComparison_eq_restrictForm q] at hw
@@ -234,3 +236,4 @@ end HomSituation
 end AlgebraicGeometry.Space
 
 end
+end Stacks

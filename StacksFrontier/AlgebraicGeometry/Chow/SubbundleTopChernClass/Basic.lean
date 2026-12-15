@@ -50,7 +50,7 @@ theorem subbundleEmbedding_isClosedImmersion_of_shortExact
     (inc : N' ⟶ N) (pr : N ⟶ E) (w : inc ≫ pr = 0)
     (hseq : (ShortComplex.mk inc pr w).ShortExact) :
     IsClosedImmersion (subbundleEmbedding N' N inc) :=
-  @Scheme.Modules.isClosedImmersion_vectorBundleMap_of_epi X _ _ _ _ (dualMap inc)
+  @AlgebraicGeometry.Scheme.Modules.isClosedImmersion_vectorBundleMap_of_epi X _ _ _ _ (dualMap inc)
     (epi_dualMap_of_subbundleShortExact N' N E inc pr w hseq)
 
 end Stacks.Chow

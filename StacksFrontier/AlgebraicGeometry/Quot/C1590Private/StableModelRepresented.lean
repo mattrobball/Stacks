@@ -52,21 +52,23 @@ The local instance `HasDerivedCategory.standard` in the second half is only ther
 * [Stacks Project, Tag 03G8](https://stacks.math.columbia.edu/tag/03G8)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 attribute [local instance 5000] CategoryTheory.IsGrothendieckAbelian.enoughInjectives
 
 namespace AlgebraicGeometry.C1590Private
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- The scheme-valued functor on the big site preserves pullbacks. -/
 private instance preservesLimitsOfShape_walkingCospan_toScheme' {B : BigFppfSite.{u}}
-    {S : Scheme.{u}} {hS : B.Contains S} :
+    {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S} :
     PreservesLimitsOfShape WalkingCospan (BigFppfOver.toScheme B S hS) :=
   Space.preservesLimitsOfShape_walkingCospan_toScheme B S hS
 
@@ -75,8 +77,8 @@ quasi-compact, quasi-separated morphism of schemes of the site with `𝒪_W ⟶ 
 isomorphism, then the structure map of Stacks 03G8 of `f`, read as a morphism of algebraic
 spaces, is an isomorphism. -/
 theorem isIso_structureSharp_schemeSpaceMap {Z W : BigFppfOver B S hS} (f : Z ⟶ W)
-    [QuasiCompact ((BigFppfOver.toScheme B S hS).map f)]
-    [QuasiSeparated ((BigFppfOver.toScheme B S hS).map f)]
+    [AlgebraicGeometry.QuasiCompact ((BigFppfOver.toScheme B S hS).map f)]
+    [AlgebraicGeometry.QuasiSeparated ((BigFppfOver.toScheme B S hS).map f)]
     (hO : IsIso (Scheme.Modules.unitToPushforwardUnit ((BigFppfOver.toScheme B S hS).map f))) :
     IsIso (Space.structureSharp B S hS (schemeSpaceMap f)) := by
   have hf : yoneda.relativelyRepresentable (schemeSpaceMap f).hom :=
@@ -92,19 +94,19 @@ theorem isIso_structureSharp_schemeSpaceMap {Z W : BigFppfOver B S hS} (f : Z �
   have hV : ∀ V, IsIso (((sheafToPresheaf _ _).map
       (Space.cartesianProjectionSharp B S hS (schemeSpaceMap f) hf)).app V) := by
     intro V
-    change IsIso ((forget₂ CommRingCat.{u} RingCat.{u}).map (Scheme.Γ.map
+    change IsIso ((forget₂ CommRingCat.{u} RingCat.{u}).map (AlgebraicGeometry.Scheme.Γ.map
       ((BigFppfOver.toScheme B S hS).map (hf.snd V.unop.obj.hom)).op))
-    suffices h : IsIso (Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map
+    suffices h : IsIso (AlgebraicGeometry.Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map
         (hf.snd V.unop.obj.hom)).op) from Functor.map_isIso _ _
-    rw [Scheme.Γ_map_op]
+    rw [AlgebraicGeometry.Scheme.Γ_map_op]
     obtain ⟨v, hv⟩ : ∃ v : V.unop.obj.left ⟶ W, yoneda.map v = V.unop.obj.hom :=
       ⟨Yoneda.fullyFaithful.preimage V.unop.obj.hom, Yoneda.fullyFaithful.map_preimage _⟩
     have hsq : IsPullback (hf.fst' V.unop.obj.hom) (hf.snd V.unop.obj.hom) f v := by
       rw [← hv]
       exact hf.isPullback_of_map v
-    have hve : Etale ((BigFppfOver.toScheme B S hS).map v) :=
+    have hve : AlgebraicGeometry.Etale ((BigFppfOver.toScheme B S hS).map v) :=
       (Space.presheaf_yoneda_map_etale_iff B S hS v).1 (hv ▸ V.unop.property)
-    have : Flat ((BigFppfOver.toScheme B S hS).map v) := inferInstance
+    have : AlgebraicGeometry.Flat ((BigFppfOver.toScheme B S hS).map v) := inferInstance
     exact Stacks.Curves.DualizingPullback.isIso_app_of_isIso_unitToPushforwardObjUnit _
       (Scheme.Hom.isIso_unitToPushforwardObjUnit_of_isPullback _
         (hsq.map (BigFppfOver.toScheme B S hS)) hO) ⊤
@@ -128,24 +130,24 @@ that the Zariski cohomology `H¹(T, 𝒪_T)` vanishes (Stacks 03DW). Over the af
 `Γ(W, R¹(T ⟶ W)_*𝒪_T)` (Stacks 01XK), which vanishes by flat base change along the
 isomorphism `T ≅ Z`. -/
 theorem isZero_firstDirectImage_schemeSpaceMap_of_isAffine {Z W : BigFppfOver B integerBase hZ}
-    (f : Z ⟶ W) [IsAffine ((BigFppfOver.toScheme B integerBase hZ).obj W)]
-    [QuasiCompact ((BigFppfOver.toScheme B integerBase hZ).map f)]
-    [QuasiSeparated ((BigFppfOver.toScheme B integerBase hZ).map f)]
-    (hR : IsZero (((Scheme.Modules.pushforward
+    (f : Z ⟶ W) [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B integerBase hZ).obj W)]
+    [AlgebraicGeometry.QuasiCompact ((BigFppfOver.toScheme B integerBase hZ).map f)]
+    [AlgebraicGeometry.QuasiSeparated ((BigFppfOver.toScheme B integerBase hZ).map f)]
+    (hR : IsZero (((AlgebraicGeometry.Scheme.Modules.pushforward
         ((BigFppfOver.toScheme B integerBase hZ).map f)).rightDerived 1).obj
       (SheafOfModules.unit ((BigFppfOver.toScheme B integerBase hZ).obj Z).ringCatSheaf))) :
     IsZero (firstDirectImage B hZ (schemeSpaceMap f)) := by
   have hρ : yoneda.relativelyRepresentable (schemeSpaceMap f).hom :=
     Space.relativelyRepresentable_yoneda_map B integerBase hZ f
   let A := Space.idEtaleChart B integerBase hZ W
-  have hA : IsAffine (Space.chartScheme A) := by
+  have hA : AlgebraicGeometry.IsAffine (Space.chartScheme A) := by
     rw [Space.chartScheme_idEtaleChart]
     infer_instance
   have hsurj : (MorphismProperty.inverseImage (@AlgebraicGeometry.Surjective.{u})
       (BigFppfOver.toScheme B integerBase hZ)).presheaf A.obj.hom :=
     presheaf_id_of_iso B integerBase hZ _ (fun _ _ g hg => by
       have : IsIso g := hg
-      change Surjective ((BigFppfOver.toScheme B integerBase hZ).map g)
+      change AlgebraicGeometry.Surjective ((BigFppfOver.toScheme B integerBase hZ).map g)
       infer_instance) W
   have hqc := Space.isQuasiCompact_yoneda_map_of_quasiCompact B integerBase hZ f inferInstance
   have hqs := (Space.isQuasiSeparated_yoneda_map_iff B integerBase hZ f).2 inferInstance
@@ -156,9 +158,9 @@ theorem isZero_firstDirectImage_schemeSpaceMap_of_isAffine {Z W : BigFppfOver B 
   have hsq' := hsq.map (BigFppfOver.toScheme B integerBase hZ)
   rw [CategoryTheory.Functor.map_id] at hsq'
   let g := (BigFppfOver.toScheme B integerBase hZ).map (hρ.snd (𝟙 (yoneda.obj W)))
-  have : QuasiCompact g := MorphismProperty.of_isPullback hsq' inferInstance
-  have : QuasiSeparated g := MorphismProperty.of_isPullback hsq' inferInstance
-  have hRg : IsZero (((Scheme.Modules.pushforward g).rightDerived 1).obj
+  have : AlgebraicGeometry.QuasiCompact g := MorphismProperty.of_isPullback hsq' inferInstance
+  have : AlgebraicGeometry.QuasiSeparated g := MorphismProperty.of_isPullback hsq' inferInstance
+  have hRg : IsZero (((AlgebraicGeometry.Scheme.Modules.pushforward g).rightDerived 1).obj
       (SheafOfModules.unit (Space.chartScheme T).ringCatSheaf)) :=
     open Stacks.AlgebraicGeometry in
     FlatBaseChangeDerived.isZero_rightDerived_pushforward_unit_of_isPullback hsq' 1 hR
@@ -171,7 +173,7 @@ theorem isZero_firstDirectImage_schemeSpaceMap_of_isAffine {Z W : BigFppfOver B 
         _ _ g _ _ _ (1 : ℕ) _ (AffineQcohPushforward.isQuasicoherent_unit _)
         ((Stacks.DerivedIndexing.isZero_rightDerived_obj_iff _ 1 _).1 hRg))
   let M := Space.structureSheafModule B integerBase hZ (schemeSpace Z)
-  have hM : M.IsQuasicoherentOnSite := SheafOfModules.isQuasicoherentOnSite_unit _
+  have hM : (SheafOfModules.IsQuasicoherentOnSite M) := Root.SheafOfModules.isQuasicoherentOnSite_unit _
   have e : Space.restrictToChart B integerBase hZ (schemeSpace Z).property M T ≅
       SheafOfModules.unit (Space.chartScheme T).ringCatSheaf :=
     Space.restrictToChartIsoRestrictToChartScheme B integerBase hZ (schemeSpace Z).property M T ≪≫
@@ -191,7 +193,7 @@ section Covering
 the represented algebraic space.** -/
 theorem isEtaleCovering_yoneda_map {W : BigFppfOver B S hS} {ι : Type*}
     {Wj : ι → BigFppfOver B S hS} (g : ∀ j, Wj j ⟶ W)
-    (hg : ∀ j, Etale ((BigFppfOver.toScheme B S hS).map (g j)))
+    (hg : ∀ j, AlgebraicGeometry.Etale ((BigFppfOver.toScheme B S hS).map (g j)))
     (hsurj : ∀ w : (BigFppfOver.toScheme B S hS).obj W,
       ∃ j, w ∈ Set.range ((BigFppfOver.toScheme B S hS).map (g j))) :
     Space.IsEtaleCovering B S hS (fun j => yoneda.obj (Wj j)) (fun j => yoneda.map (g j)) where
@@ -222,9 +224,9 @@ opens of `W` form an étale covering of the represented algebraic space; over ea
 passing to the restriction by flat base change; and the vanishing is étale local on the target
 (`AlgebraicGeometry.C1590Private.isZero_firstDirectImage_of_isPullback_etale`). -/
 theorem isZero_firstDirectImage_schemeSpaceMap {Z W : BigFppfOver B integerBase hZ}
-    (f : Z ⟶ W) [QuasiCompact ((BigFppfOver.toScheme B integerBase hZ).map f)]
-    [QuasiSeparated ((BigFppfOver.toScheme B integerBase hZ).map f)]
-    (hR : IsZero (((Scheme.Modules.pushforward
+    (f : Z ⟶ W) [AlgebraicGeometry.QuasiCompact ((BigFppfOver.toScheme B integerBase hZ).map f)]
+    [AlgebraicGeometry.QuasiSeparated ((BigFppfOver.toScheme B integerBase hZ).map f)]
+    (hR : IsZero (((AlgebraicGeometry.Scheme.Modules.pushforward
         ((BigFppfOver.toScheme B integerBase hZ).map f)).rightDerived 1).obj
       (SheafOfModules.unit ((BigFppfOver.toScheme B integerBase hZ).obj Z).ringCatSheaf))) :
     IsZero (firstDirectImage B hZ (schemeSpaceMap f)) := by
@@ -236,7 +238,7 @@ theorem isZero_firstDirectImage_schemeSpaceMap {Z W : BigFppfOver B integerBase 
     BigFppfOver.siteMapOver B integerBase hZ W (B.contains_of_mono j.val.ι W.left.property) j.val.ι
   have hcov := isEtaleCovering_yoneda_map B integerBase hZ gj
     (fun j => by
-      change Etale j.val.ι
+      change AlgebraicGeometry.Etale j.val.ι
       infer_instance)
     (fun w => by
       obtain ⟨_, ⟨j, hja, rfl⟩, hwj, -⟩ :=
@@ -244,7 +246,7 @@ theorem isZero_firstDirectImage_schemeSpaceMap {Z W : BigFppfOver B integerBase 
       exact ⟨⟨j, hja⟩, ⟨⟨w, hwj⟩, rfl⟩⟩)
   refine isZero_firstDirectImage_of_isPullback_etale (schemeSpaceMap f)
     (W := fun j => schemeSpace (Wj j)) (fun j => schemeSpaceMap (gj j))
-    (A' := fun j => schemeSpace (pullback f (gj j)))
+    (A' := fun j => schemeSpace (Limits.pullback f (gj j)))
     (fun j => schemeSpaceMap (pullback.fst f (gj j)))
     (fun j => schemeSpaceMap (pullback.snd f (gj j))) hcov (fun j => ?_) (fun j => ?_)
   · refine IsPullback.of_map (ObjectProperty.ι _) (ObjectProperty.hom_ext _ ?_)
@@ -253,13 +255,13 @@ theorem isZero_firstDirectImage_schemeSpaceMap {Z W : BigFppfOver B integerBase 
       yoneda.map (pullback.snd f (gj j)) ≫ yoneda.map (gj j)
     rw [← Functor.map_comp, ← Functor.map_comp, pullback.condition]
   · have hsq := (IsPullback.of_hasPullback f (gj j)).map T
-    have : IsAffine (T.obj (Wj j)) := j.property
-    have : Flat (T.map (gj j)) := by
-      change Flat j.val.ι
+    have : AlgebraicGeometry.IsAffine (T.obj (Wj j)) := j.property
+    have : AlgebraicGeometry.Flat (T.map (gj j)) := by
+      change AlgebraicGeometry.Flat j.val.ι
       infer_instance
-    have : QuasiCompact (T.map (pullback.snd f (gj j))) :=
+    have : AlgebraicGeometry.QuasiCompact (T.map (pullback.snd f (gj j))) :=
       MorphismProperty.of_isPullback hsq inferInstance
-    have : QuasiSeparated (T.map (pullback.snd f (gj j))) :=
+    have : AlgebraicGeometry.QuasiSeparated (T.map (pullback.snd f (gj j))) :=
       MorphismProperty.of_isPullback hsq inferInstance
     exact isZero_firstDirectImage_schemeSpaceMap_of_isAffine hZ (pullback.snd f (gj j))
       (open Stacks.AlgebraicGeometry in
@@ -270,3 +272,4 @@ end HigherGeneral
 end AlgebraicGeometry.C1590Private
 
 end
+end Stacks

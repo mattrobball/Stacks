@@ -134,42 +134,42 @@ section Complex
 
 attribute [local instance] HasDerivedCategory.standard
 
-variable (X : RingedSite.{u, u, u}) [HasWeakSheafify X.J CommRingCat.{u}]
+variable (X : Stacks.AlgebraicGeometry.RingedSite.{u, u, u}) [HasWeakSheafify X.J CommRingCat.{u}]
   [HasSheafify X.J AddCommGrpCat.{u}]
 
 /-- **The completion functor of a complex**: the endofunctor `E ↦ R𝑆heafHom_𝒪(K, E)` of `D(𝒪)`,
 derived internal Hom out of a fixed complex `K` of `𝒪`-modules. For `K` the extended
 alternating Čech complex of a finite family of global sections this is
 `AlgebraicGeometry.RingedSite.completionFunctor` of [Stacks, Tag 099B]. -/
-def completionFunctorOfComplex (K : CochainComplex (SheafOfModules.{u}
+def _root_.Stacks.AlgebraicGeometry.RingedSite.completionFunctorOfComplex (K : CochainComplex (SheafOfModules.{u}
     (Stacks.SheafOfModules.Tensor.ringSheaf X.O)) ℤ) :
     DerivedCategory (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf X.O)) ⥤
       DerivedCategory (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf X.O)) :=
-  (derivedSheafHomBifunctor X).obj (op (DerivedCategory.Q.obj K))
+  (Stacks.AlgebraicGeometry.RingedSite.derivedSheafHomBifunctor X).obj (op (DerivedCategory.Q.obj K))
 
 /-- **The completion map of a map of complexes `a : K ⟶ 𝒪`**, naturally in `E`: the
 identification `E = R𝑆heafHom_𝒪(𝒪, E)` followed by the map which `a` induces on derived
 internal Hom into `E`. -/
-def completionUnitOfComplex {K : CochainComplex (SheafOfModules.{u}
+def _root_.Stacks.AlgebraicGeometry.RingedSite.completionUnitOfComplex {K : CochainComplex (SheafOfModules.{u}
     (Stacks.SheafOfModules.Tensor.ringSheaf X.O)) ℤ}
-    (a : K ⟶ structureSheafComplex X) :
+    (a : K ⟶ Stacks.AlgebraicGeometry.RingedSite.structureSheafComplex X) :
     𝟭 (DerivedCategory (SheafOfModules.{u}
-        (Stacks.SheafOfModules.Tensor.ringSheaf X.O))) ⟶ completionFunctorOfComplex X K :=
-  (derivedStructureSheafHomNatIso X).inv ≫
-    (derivedSheafHomBifunctor X).map (DerivedCategory.Q.map a).op
+        (Stacks.SheafOfModules.Tensor.ringSheaf X.O))) ⟶ Stacks.AlgebraicGeometry.RingedSite.completionFunctorOfComplex X K :=
+  (Stacks.AlgebraicGeometry.RingedSite.derivedStructureSheafHomNatIso X).inv ≫
+    (Stacks.AlgebraicGeometry.RingedSite.derivedSheafHomBifunctor X).map (DerivedCategory.Q.map a).op
 
-variable {r : ℕ} (f : Fin r → Presheaf.globalSections (X.O.obj ⋙ forget CommRingCat.{u}))
+variable {r : ℕ} (f : Fin r → Stacks.CategoryTheory.Presheaf.globalSections (X.O.obj ⋙ forget CommRingCat.{u}))
 
 /-- The completion functor of the extended alternating Čech complex of `f_1, …, f_r` is the
 completion functor of [Stacks, Tag 099B] at those sections. -/
-theorem completionFunctorOfComplex_extendedAlternatingCech :
-    completionFunctorOfComplex X (extendedAlternatingCech X f) = completionFunctor X f :=
+theorem _root_.Stacks.AlgebraicGeometry.RingedSite.completionFunctorOfComplex_extendedAlternatingCech :
+    Stacks.AlgebraicGeometry.RingedSite.completionFunctorOfComplex X (Stacks.AlgebraicGeometry.RingedSite.extendedAlternatingCech X f) = Stacks.AlgebraicGeometry.RingedSite.completionFunctor X f :=
   rfl
 
 /-- The completion map of the augmentation `Č(f) ⟶ 𝒪` is the completion map of
 [Stacks, Tag 099B] at those sections. -/
-theorem completionUnitOfComplex_cechAugmentation :
-    completionUnitOfComplex X (cechAugmentation X f) = completionUnit X f :=
+theorem _root_.Stacks.AlgebraicGeometry.RingedSite.completionUnitOfComplex_cechAugmentation :
+    Stacks.AlgebraicGeometry.RingedSite.completionUnitOfComplex X (Stacks.AlgebraicGeometry.RingedSite.cechAugmentation X f) = Stacks.AlgebraicGeometry.RingedSite.completionUnit X f :=
   rfl
 
 end Complex
@@ -177,9 +177,9 @@ end Complex
 section Restrict
 
 attribute [local instance] HasDerivedCategory.standard
-attribute [local instance] overFunctor_preservesFiniteLimits overFunctor_preservesFiniteColimits
+attribute [local instance] Stacks.AlgebraicGeometry.RingedSite.overFunctor_preservesFiniteLimits Stacks.AlgebraicGeometry.RingedSite.overFunctor_preservesFiniteColimits
 
-variable (X : RingedSite.{u, u, u}) [HasWeakSheafify X.J CommRingCat.{u}]
+variable (X : Stacks.AlgebraicGeometry.RingedSite.{u, u, u}) [HasWeakSheafify X.J CommRingCat.{u}]
   [HasSheafify X.J AddCommGrpCat.{u}] (U : X.C)
   [HasWeakSheafify (X.over U).J CommRingCat.{u}]
   [HasSheafify (X.over U).J AddCommGrpCat.{u}]
@@ -193,18 +193,18 @@ in `D(𝒪_U)`. This is [Stacks, Tag 08JB] — `AlgebraicGeometry.RingedSite.der
 — followed by the identification of the restriction of the class of `K` with the class of the
 restricted complex, `AlgebraicGeometry.RingedSite.restrictionComparison`, read in the
 contravariant argument of the derived internal Hom. -/
-def completionFunctorOfComplexOverIso (K : CochainComplex (SheafOfModules.{u}
+def _root_.Stacks.AlgebraicGeometry.RingedSite.completionFunctorOfComplexOverIso (K : CochainComplex (SheafOfModules.{u}
     (Stacks.SheafOfModules.Tensor.ringSheaf X.O)) ℤ)
     (E : DerivedCategory (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf X.O))) :
     (SheafOfModules.overFunctor.{u}
         (Stacks.SheafOfModules.Tensor.ringSheaf X.O) U).mapDerivedCategory.obj
-        ((completionFunctorOfComplex X K).obj E) ≅
-      (completionFunctorOfComplex (X.over U) (restrictComplex X K U)).obj
+        ((Stacks.AlgebraicGeometry.RingedSite.completionFunctorOfComplex X K).obj E) ≅
+      (Stacks.AlgebraicGeometry.RingedSite.completionFunctorOfComplex (X.over U) (Stacks.AlgebraicGeometry.RingedSite.restrictComplex X K U)).obj
         ((SheafOfModules.overFunctor.{u}
             (Stacks.SheafOfModules.Tensor.ringSheaf X.O) U).mapDerivedCategory.obj E) :=
-  (derivedHomRestriction X U).iso (DerivedCategory.Q.obj K) E ≪≫
-    (((derivedSheafHomBifunctor (X.over U)).mapIso
-      (restrictionComparison X U K).op).app
+  (Stacks.AlgebraicGeometry.RingedSite.derivedHomRestriction X U).iso (DerivedCategory.Q.obj K) E ≪≫
+    (((Stacks.AlgebraicGeometry.RingedSite.derivedSheafHomBifunctor (X.over U)).mapIso
+      (Stacks.AlgebraicGeometry.RingedSite.restrictionComparison X U K).op).app
         ((SheafOfModules.overFunctor.{u}
             (Stacks.SheafOfModules.Tensor.ringSheaf X.O) U).mapDerivedCategory.obj E)).symm
 
@@ -213,11 +213,11 @@ end Restrict
 section Complete
 
 attribute [local instance] HasDerivedCategory.standard
-attribute [local instance] isMulCommutative_over overCatCenterLinear
-  overFunctor_preservesFiniteLimits overFunctor_preservesFiniteColimits
-  hasProductsOfShape_nat_derivedCategory_over
+attribute [local instance] Stacks.AlgebraicGeometry.RingedSite.isMulCommutative_over Stacks.AlgebraicGeometry.RingedSite.overCatCenterLinear
+  Stacks.AlgebraicGeometry.RingedSite.overFunctor_preservesFiniteLimits Stacks.AlgebraicGeometry.RingedSite.overFunctor_preservesFiniteColimits
+  Stacks.AlgebraicGeometry.RingedSite.hasProductsOfShape_nat_derivedCategory_over
 
-variable (X : RingedSite.{u, u, u}) [HasWeakSheafify X.J CommRingCat.{u}]
+variable (X : Stacks.AlgebraicGeometry.RingedSite.{u, u, u}) [HasWeakSheafify X.J CommRingCat.{u}]
   [HasSheafify X.J AddCommGrpCat.{u}] [X.J.WEqualsLocallyBijective AddCommGrpCat.{u}]
 
 omit [HasWeakSheafify X.J CommRingCat.{u}] [HasSheafify X.J AddCommGrpCat.{u}]
@@ -227,19 +227,19 @@ A section `y` of `𝒪` over `U` is a section over the terminal object `U ⟶ U`
 also a global section of the structure sheaf `𝒪_U` of the localized ringed site; the central
 endomorphism of `D(𝒪_U)` it gives is the same both ways, because both compatible families take
 the value `y|_{V}` at an object `V ⟶ U`. -/
-theorem overTerminalRingHom_eq_globalSectionToEnd_awayFamily (U : X.C)
+theorem _root_.Stacks.AlgebraicGeometry.RingedSite.overTerminalRingHom_eq_globalSectionToEnd_awayFamily (U : X.C)
     [HasWeakSheafify (X.over U).J CommRingCat.{u}]
     (y : ((Stacks.SheafOfModules.Tensor.ringSheaf X.O)).obj.obj (op U)) :
-    overTerminalRingHom X U y =
+    Stacks.AlgebraicGeometry.RingedSite.overTerminalRingHom X U y =
       Stacks.SheafOfModules.globalSectionToEnd
           (((Stacks.SheafOfModules.Tensor.ringSheaf X.O)).over U)
-        (awayFamily (X.over U) (globalSectionOfSection X U y)) :=
+        (Stacks.AlgebraicGeometry.RingedSite.awayFamily (X.over U) (Stacks.AlgebraicGeometry.RingedSite.globalSectionOfSection X U y)) :=
   congrArg (Stacks.SheafOfModules.globalSectionToEnd
       (((Stacks.SheafOfModules.Tensor.ringSheaf X.O)).over U))
     (Subtype.ext (funext fun V =>
       (Stacks.SheafOfModules.terminalSection_over_val
           ((Stacks.SheafOfModules.Tensor.ringSheaf X.O)) U y V).trans
-        (globalSectionVal_globalSectionOfSection X U y V).symm))
+        (Stacks.AlgebraicGeometry.RingedSite.globalSectionVal_globalSectionOfSection X U y V).symm))
 
 variable (I : SheafOfModules.Submodule (SheafOfModules.unit
     ((Stacks.SheafOfModules.Tensor.ringSheaf X.O))))
@@ -258,45 +258,45 @@ that Čech completion is derived complete along `(g_1, …, g_s) = ℐ|_U` with 
 [Stacks, Tag 099B]; and `y` is a global section of `𝒪_U` all of whose restrictions are sections
 of `ℐ|_U`, so `isDerivedCompleteAt_awayFamily_of_isDerivedComplete` of
 `CompleteGlobalSection.lean` applies to it. -/
-theorem isDerivedCompleteAtSection_completionFunctorOfComplex
+theorem _root_.Stacks.AlgebraicGeometry.RingedSite.isDerivedCompleteAtSection_completionFunctorOfComplex
     {K : CochainComplex (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf X.O)) ℤ}
-    {a : K ⟶ structureSheafComplex X}
-    (ha : IsGlobalExtendedCech X I K a) (U : X.C)
+    {a : K ⟶ Stacks.AlgebraicGeometry.RingedSite.structureSheafComplex X}
+    (ha : Stacks.AlgebraicGeometry.RingedSite.IsGlobalExtendedCech X I K a) (U : X.C)
     [HasWeakSheafify (X.over U).J CommRingCat.{u}]
     [HasSheafify (X.over U).J AddCommGrpCat.{u}]
     [(X.over U).J.WEqualsLocallyBijective AddCommGrpCat.{u}]
-    {s : ℕ} (g : Fin s → Presheaf.globalSections ((X.over U).O.obj ⋙ forget CommRingCat.{u}))
-    (hg : idealOfGlobalSections (X.over U) g = overIdeal I U)
+    {s : ℕ} (g : Fin s → Stacks.CategoryTheory.Presheaf.globalSections ((X.over U).O.obj ⋙ forget CommRingCat.{u}))
+    (hg : Stacks.AlgebraicGeometry.RingedSite.idealOfGlobalSections (X.over U) g = Stacks.AlgebraicGeometry.RingedSite.overIdeal I U)
     (E : DerivedCategory (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf X.O)))
     (y : ((Stacks.SheafOfModules.Tensor.ringSheaf X.O)).obj.obj (op U))
     (hy : y ∈ I.toSubmodule.obj (op U)) :
-    IsDerivedCompleteAtSection X ((completionFunctorOfComplex X K).obj E) U y := by
+    Stacks.AlgebraicGeometry.RingedSite.IsDerivedCompleteAtSection X ((Stacks.AlgebraicGeometry.RingedSite.completionFunctorOfComplex X K).obj E) U y := by
   obtain ⟨e, -⟩ := ha U s g hg
   have hiso : (SheafOfModules.overFunctor.{u}
       (Stacks.SheafOfModules.Tensor.ringSheaf X.O) U).mapDerivedCategory.obj
-        ((completionFunctorOfComplex X K).obj E) ≅
-      (completionFunctor (X.over U) g).obj
+        ((Stacks.AlgebraicGeometry.RingedSite.completionFunctorOfComplex X K).obj E) ≅
+      (Stacks.AlgebraicGeometry.RingedSite.completionFunctor (X.over U) g).obj
         ((SheafOfModules.overFunctor.{u}
             (Stacks.SheafOfModules.Tensor.ringSheaf X.O) U).mapDerivedCategory.obj E) :=
-    completionFunctorOfComplexOverIso X U K E ≪≫
-      ((derivedSheafHomBifunctor (X.over U)).mapIso e.op).app
+    Stacks.AlgebraicGeometry.RingedSite.completionFunctorOfComplexOverIso X U K E ≪≫
+      ((Stacks.AlgebraicGeometry.RingedSite.derivedSheafHomBifunctor (X.over U)).mapIso e.op).app
         ((SheafOfModules.overFunctor.{u}
             (Stacks.SheafOfModules.Tensor.ringSheaf X.O) U).mapDerivedCategory.obj E)
   have hmem : ∀ V : (X.over U).C,
-      globalSectionVal (globalSectionOfSection X U y) (op V) ∈
-        (idealOfGlobalSections (X.over U) g).toSubmodule.obj (op V) := by
+      Stacks.AlgebraicGeometry.RingedSite.globalSectionVal (Stacks.AlgebraicGeometry.RingedSite.globalSectionOfSection X U y) (op V) ∈
+        (Stacks.AlgebraicGeometry.RingedSite.idealOfGlobalSections (X.over U) g).toSubmodule.obj (op V) := by
     intro V
     rw [hg]
     exact I.toSubmodule.map_mem (V.hom).op hy
-  have hcomp := isDerivedCompleteAt_awayFamily_of_isDerivedComplete (X.over U)
-    ((completionFunctor (X.over U) g).obj
+  have hcomp := Stacks.AlgebraicGeometry.RingedSite.isDerivedCompleteAt_awayFamily_of_isDerivedComplete (X.over U)
+    ((Stacks.AlgebraicGeometry.RingedSite.completionFunctor (X.over U) g).obj
       ((SheafOfModules.overFunctor.{u}
           (Stacks.SheafOfModules.Tensor.ringSheaf X.O) U).mapDerivedCategory.obj E))
-    (globalSectionOfSection X U y) (idealOfGlobalSections (X.over U) g) hmem
-    (isDerivedComplete_completionFunctor (X.over U) g _)
-  change IsDerivedCompleteAt _ (overTerminalRingHom X U y)
-  rw [overTerminalRingHom_eq_globalSectionToEnd_awayFamily X U y]
-  exact (isDerivedCompleteAt_iff_of_iso hiso _).2 hcomp
+    (Stacks.AlgebraicGeometry.RingedSite.globalSectionOfSection X U y) (Stacks.AlgebraicGeometry.RingedSite.idealOfGlobalSections (X.over U) g) hmem
+    (Stacks.AlgebraicGeometry.RingedSite.isDerivedComplete_completionFunctor (X.over U) g _)
+  change Stacks.IsDerivedCompleteAt _ (Stacks.AlgebraicGeometry.RingedSite.overTerminalRingHom X U y)
+  rw [Stacks.AlgebraicGeometry.RingedSite.overTerminalRingHom_eq_globalSectionToEnd_awayFamily X U y]
+  exact (Stacks.AlgebraicGeometry.RingedSite.isDerivedCompleteAt_iff_of_iso hiso _).2 hcomp
 
 variable [∀ V : X.C, HasWeakSheafify (X.J.over V) CommRingCat.{u}]
 
@@ -314,17 +314,17 @@ site, so every object is covered by objects admitting a morphism to a member `V_
 object the generating family of `ℐ` over `V_i` restricts to a generating family, by
 `Stacks.SheafOfModules.generates_restrict`, and
 `isDerivedCompleteAtSection_completionFunctorOfComplex` applies there. -/
-theorem isDerivedComplete_completionFunctorOfComplex
+theorem _root_.Stacks.AlgebraicGeometry.RingedSite.isDerivedComplete_completionFunctorOfComplex
     {K : CochainComplex (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf X.O)) ℤ}
-    {a : K ⟶ structureSheafComplex X}
-    (ha : IsGlobalExtendedCech X I K a)
-    (hI : PresheafOfModules.IsFiniteType X.J I.toSheafOfModules.val)
+    {a : K ⟶ Stacks.AlgebraicGeometry.RingedSite.structureSheafComplex X}
+    (ha : Stacks.AlgebraicGeometry.RingedSite.IsGlobalExtendedCech X I K a)
+    (hI : Stacks.PresheafOfModules.IsFiniteType X.J I.toSheafOfModules.val)
     (E : DerivedCategory (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf X.O))) :
-    IsDerivedComplete.{u, u, u, u} X I ((completionFunctorOfComplex X K).obj E) := by
+    Stacks.AlgebraicGeometry.RingedSite.IsDerivedComplete.{u, u, u, u} X I ((Stacks.AlgebraicGeometry.RingedSite.completionFunctorOfComplex X K).obj E) := by
   obtain ⟨κ, V, hV, hgen⟩ := hI.exists_generators
-  rw [isDerivedComplete_iff_forall_isDerivedCompleteAtSection]
+  rw [Stacks.AlgebraicGeometry.RingedSite.isDerivedComplete_iff_forall_isDerivedCompleteAtSection]
   intro W y hy
-  refine IsDerivedCompleteAtSection.of_sieve X _ y (Sieve.ofObjects V W) (hV W) ?_
+  refine Stacks.AlgebraicGeometry.RingedSite.IsDerivedCompleteAtSection.of_sieve X _ y (Sieve.ofObjects V W) (hV W) ?_
   intro Z c hc
   obtain ⟨i, ⟨d⟩⟩ := hc
   obtain ⟨n, s, hs⟩ := hgen i
@@ -333,9 +333,9 @@ theorem isDerivedComplete_completionFunctorOfComplex
   have : (X.J.over Z).WEqualsLocallyBijective AddCommGrpCat.{u} :=
     Stacks.Cohomology.SiteModules.site_wEqualsLocallyBijective_addCommGrp.{u, u, u}
       (J := X.J.over Z)
-  exact isDerivedCompleteAtSection_completionFunctorOfComplex X I ha Z
-    (fun j => globalSectionOfSection X Z (I.toSheafOfModules.val.restrictₛₗ d.op (s j)).val)
-    (overIdeal_eq_idealOfGlobalSections_of_generates X Z I
+  exact Stacks.AlgebraicGeometry.RingedSite.isDerivedCompleteAtSection_completionFunctorOfComplex X I ha Z
+    (fun j => Stacks.AlgebraicGeometry.RingedSite.globalSectionOfSection X Z (I.toSheafOfModules.val.restrictₛₗ d.op (s j)).val)
+    (Stacks.AlgebraicGeometry.RingedSite.overIdeal_eq_idealOfGlobalSections_of_generates X Z I
       (fun j => I.toSheafOfModules.val.restrictₛₗ d.op (s j))
       (Stacks.SheafOfModules.generates_restrict (J := X.J) d s hs)).symm
     E _ (I.toSubmodule.map_mem c.op hy)
@@ -345,9 +345,9 @@ end Complete
 section Unit
 
 attribute [local instance] HasDerivedCategory.standard
-attribute [local instance] overFunctor_preservesFiniteLimits overFunctor_preservesFiniteColimits
+attribute [local instance] Stacks.AlgebraicGeometry.RingedSite.overFunctor_preservesFiniteLimits Stacks.AlgebraicGeometry.RingedSite.overFunctor_preservesFiniteColimits
 
-variable (X : RingedSite.{u, u, u}) [HasWeakSheafify X.J CommRingCat.{u}]
+variable (X : Stacks.AlgebraicGeometry.RingedSite.{u, u, u}) [HasWeakSheafify X.J CommRingCat.{u}]
   [HasSheafify X.J AddCommGrpCat.{u}] (U : X.C)
   [HasWeakSheafify (X.over U).J CommRingCat.{u}]
   [HasSheafify (X.over U).J AddCommGrpCat.{u}]
@@ -356,8 +356,8 @@ variable (X : RingedSite.{u, u, u}) [HasWeakSheafify X.J CommRingCat.{u}]
 degree zero**: the component of `HomologicalComplex.singleMapHomologicalComplex` for the
 restriction functor. This is the second factor of
 `AlgebraicGeometry.RingedSite.restrictStructureSheafMap`. -/
-def structureSheafComplexOverIso :
-    restrictComplex X (structureSheafComplex X) U ≅ structureSheafComplex (X.over U) :=
+def _root_.Stacks.AlgebraicGeometry.RingedSite.structureSheafComplexOverIso :
+    Stacks.AlgebraicGeometry.RingedSite.restrictComplex X (Stacks.AlgebraicGeometry.RingedSite.structureSheafComplex X) U ≅ Stacks.AlgebraicGeometry.RingedSite.structureSheafComplex (X.over U) :=
   (HomologicalComplex.singleMapHomologicalComplex
     (SheafOfModules.overFunctor.{u} (Stacks.SheafOfModules.Tensor.ringSheaf X.O) U)
         (ComplexShape.up ℤ) (0 : ℤ)).app
@@ -367,13 +367,13 @@ omit [HasWeakSheafify X.J CommRingCat.{u}] [HasSheafify X.J AddCommGrpCat.{u}]
   [HasWeakSheafify (X.over U).J CommRingCat.{u}] [HasSheafify (X.over U).J AddCommGrpCat.{u}] in
 /-- `AlgebraicGeometry.RingedSite.restrictStructureSheafMap` is the degreewise restriction of
 `a` followed by that identification. -/
-theorem restrictStructureSheafMap_eq
+theorem _root_.Stacks.AlgebraicGeometry.RingedSite.restrictStructureSheafMap_eq
     {K : CochainComplex (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf X.O)) ℤ}
-    (a : K ⟶ structureSheafComplex X) :
-    restrictStructureSheafMap X U a =
+    (a : K ⟶ Stacks.AlgebraicGeometry.RingedSite.structureSheafComplex X) :
+    Stacks.AlgebraicGeometry.RingedSite.restrictStructureSheafMap X U a =
       ((SheafOfModules.overFunctor.{u}
           (Stacks.SheafOfModules.Tensor.ringSheaf X.O) U).mapHomologicalComplex
-        (ComplexShape.up ℤ)).map a ≫ (structureSheafComplexOverIso X U).hom :=
+        (ComplexShape.up ℤ)).map a ≫ (Stacks.AlgebraicGeometry.RingedSite.structureSheafComplexOverIso X U).hom :=
   rfl
 
 variable (I : SheafOfModules.Submodule (SheafOfModules.unit
@@ -393,55 +393,55 @@ restriction of the class of a complex with the class of the restricted complex,
 equality is up to isomorphism rather than on the nose because the restriction of `𝒪` placed in
 degree zero is the structure sheaf of the slice only up to the comparison
 `structureSheafComplexOverIso`. -/
-theorem exists_eq_Q_map_cechAugmentation
+theorem _root_.Stacks.AlgebraicGeometry.RingedSite.exists_eq_Q_map_cechAugmentation
     {K : CochainComplex (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf X.O)) ℤ}
-    {a : K ⟶ structureSheafComplex X}
-    (ha : IsGlobalExtendedCech X I K a)
-    {s : ℕ} (g : Fin s → Presheaf.globalSections ((X.over U).O.obj ⋙ forget CommRingCat.{u}))
-    (hg : idealOfGlobalSections (X.over U) g = overIdeal I U) :
+    {a : K ⟶ Stacks.AlgebraicGeometry.RingedSite.structureSheafComplex X}
+    (ha : Stacks.AlgebraicGeometry.RingedSite.IsGlobalExtendedCech X I K a)
+    {s : ℕ} (g : Fin s → Stacks.CategoryTheory.Presheaf.globalSections ((X.over U).O.obj ⋙ forget CommRingCat.{u}))
+    (hg : Stacks.AlgebraicGeometry.RingedSite.idealOfGlobalSections (X.over U) g = Stacks.AlgebraicGeometry.RingedSite.overIdeal I U) :
     ∃ (uu : (SheafOfModules.overFunctor.{u}
         (Stacks.SheafOfModules.Tensor.ringSheaf X.O) U).mapDerivedCategory.obj
             (DerivedCategory.Q.obj K) ≅
-          DerivedCategory.Q.obj (extendedAlternatingCech (X.over U) g))
-      (w : DerivedCategory.Q.obj (structureSheafComplex (X.over U)) ≅
+          DerivedCategory.Q.obj (Stacks.AlgebraicGeometry.RingedSite.extendedAlternatingCech (X.over U) g))
+      (w : DerivedCategory.Q.obj (Stacks.AlgebraicGeometry.RingedSite.structureSheafComplex (X.over U)) ≅
           (SheafOfModules.overFunctor.{u}
               (Stacks.SheafOfModules.Tensor.ringSheaf X.O) U).mapDerivedCategory.obj
-            (DerivedCategory.Q.obj (structureSheafComplex X))),
+            (DerivedCategory.Q.obj (Stacks.AlgebraicGeometry.RingedSite.structureSheafComplex X))),
       (SheafOfModules.overFunctor.{u}
           (Stacks.SheafOfModules.Tensor.ringSheaf X.O) U).mapDerivedCategory.map
           (DerivedCategory.Q.map a) =
-        uu.hom ≫ DerivedCategory.Q.map (cechAugmentation (X.over U) g) ≫ w.hom := by
+        uu.hom ≫ DerivedCategory.Q.map (Stacks.AlgebraicGeometry.RingedSite.cechAugmentation (X.over U) g) ≫ w.hom := by
   obtain ⟨e, he⟩ := ha U s g hg
-  have h2 : e.inv ≫ DerivedCategory.Q.map (cechAugmentation (X.over U) g) =
-      DerivedCategory.Q.map (restrictStructureSheafMap X U a) :=
+  have h2 : e.inv ≫ DerivedCategory.Q.map (Stacks.AlgebraicGeometry.RingedSite.cechAugmentation (X.over U) g) =
+      DerivedCategory.Q.map (Stacks.AlgebraicGeometry.RingedSite.restrictStructureSheafMap X U a) :=
     (congrArg (fun m => e.inv ≫ m) he.symm).trans (Iso.inv_hom_id_assoc e _)
   have h1 : DerivedCategory.Q.map
         (((SheafOfModules.overFunctor.{u}
             (Stacks.SheafOfModules.Tensor.ringSheaf X.O) U).mapHomologicalComplex
           (ComplexShape.up ℤ)).map a) ≫
-        DerivedCategory.Q.map (structureSheafComplexOverIso X U).hom =
-      DerivedCategory.Q.map (restrictStructureSheafMap X U a) :=
+        DerivedCategory.Q.map (Stacks.AlgebraicGeometry.RingedSite.structureSheafComplexOverIso X U).hom =
+      DerivedCategory.Q.map (Stacks.AlgebraicGeometry.RingedSite.restrictStructureSheafMap X U a) :=
     (DerivedCategory.Q.map_comp _ _).symm
   have hkey0 : (SheafOfModules.overFunctor.{u}
       (Stacks.SheafOfModules.Tensor.ringSheaf X.O) U).mapDerivedCategory.map
         (DerivedCategory.Q.map a) ≫
-        ((DerivedCategory.Q.mapIso (structureSheafComplexOverIso X U)).symm ≪≫
-          (restrictionComparison X U (structureSheafComplex X)).symm).inv =
-      (restrictionComparison X U K).hom ≫ e.inv ≫
-        DerivedCategory.Q.map (cechAugmentation (X.over U) g) :=
+        ((DerivedCategory.Q.mapIso (Stacks.AlgebraicGeometry.RingedSite.structureSheafComplexOverIso X U)).symm ≪≫
+          (Stacks.AlgebraicGeometry.RingedSite.restrictionComparison X U (Stacks.AlgebraicGeometry.RingedSite.structureSheafComplex X)).symm).inv =
+      (Stacks.AlgebraicGeometry.RingedSite.restrictionComparison X U K).hom ≫ e.inv ≫
+        DerivedCategory.Q.map (Stacks.AlgebraicGeometry.RingedSite.cechAugmentation (X.over U) g) :=
     (Category.assoc _ _ _).symm.trans
-      ((congrArg (fun m => m ≫ DerivedCategory.Q.map (structureSheafComplexOverIso X U).hom)
+      ((congrArg (fun m => m ≫ DerivedCategory.Q.map (Stacks.AlgebraicGeometry.RingedSite.structureSheafComplexOverIso X U).hom)
         ((SheafOfModules.overFunctor.{u}
             (Stacks.SheafOfModules.Tensor.ringSheaf X.O) U).mapDerivedCategoryFactors_hom_naturality
           a)).trans
         ((Category.assoc _ _ _).trans
-          (congrArg (fun m => (restrictionComparison X U K).hom ≫ m) (h1.trans h2.symm))))
-  exact ⟨restrictionComparison X U K ≪≫ e.symm,
-    (DerivedCategory.Q.mapIso (structureSheafComplexOverIso X U)).symm ≪≫
-      (restrictionComparison X U (structureSheafComplex X)).symm,
+          (congrArg (fun m => (Stacks.AlgebraicGeometry.RingedSite.restrictionComparison X U K).hom ≫ m) (h1.trans h2.symm))))
+  exact ⟨Stacks.AlgebraicGeometry.RingedSite.restrictionComparison X U K ≪≫ e.symm,
+    (DerivedCategory.Q.mapIso (Stacks.AlgebraicGeometry.RingedSite.structureSheafComplexOverIso X U)).symm ≪≫
+      (Stacks.AlgebraicGeometry.RingedSite.restrictionComparison X U (Stacks.AlgebraicGeometry.RingedSite.structureSheafComplex X)).symm,
     ((Iso.comp_inv_eq _).1 hkey0).trans
       (((Category.assoc _ _ _).trans
-          (congrArg (fun m => (restrictionComparison X U K).hom ≫ m)
+          (congrArg (fun m => (Stacks.AlgebraicGeometry.RingedSite.restrictionComparison X U K).hom ≫ m)
             (Category.assoc _ _ _))).trans (Category.assoc _ _ _).symm)⟩
 
 omit [HasWeakSheafify X.J CommRingCat.{u}] in
@@ -451,43 +451,43 @@ augmentation of the slice induces, up to isomorphism.** This is
 internal Hom of the slice, where a composite becomes a composite and an isomorphism stays an
 isomorphism. Stated as an equality, not merely as an equivalence of invertibility, because the
 third clause of [Stacks, Tag 099F] needs it under a further functor. -/
-theorem exists_eq_derivedSheafHomBifunctor_map_cechAugmentation_app
+theorem _root_.Stacks.AlgebraicGeometry.RingedSite.exists_eq_derivedSheafHomBifunctor_map_cechAugmentation_app
     {K : CochainComplex (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf X.O)) ℤ}
-    {a : K ⟶ structureSheafComplex X}
-    (ha : IsGlobalExtendedCech X I K a)
-    {s : ℕ} (g : Fin s → Presheaf.globalSections ((X.over U).O.obj ⋙ forget CommRingCat.{u}))
-    (hg : idealOfGlobalSections (X.over U) g = overIdeal I U)
+    {a : K ⟶ Stacks.AlgebraicGeometry.RingedSite.structureSheafComplex X}
+    (ha : Stacks.AlgebraicGeometry.RingedSite.IsGlobalExtendedCech X I K a)
+    {s : ℕ} (g : Fin s → Stacks.CategoryTheory.Presheaf.globalSections ((X.over U).O.obj ⋙ forget CommRingCat.{u}))
+    (hg : Stacks.AlgebraicGeometry.RingedSite.idealOfGlobalSections (X.over U) g = Stacks.AlgebraicGeometry.RingedSite.overIdeal I U)
     (M : DerivedCategory (SheafOfModules.{u}
       (Stacks.SheafOfModules.Tensor.ringSheaf (X.over U).O))) :
-    ∃ (i : (((derivedSheafHomBifunctor (X.over U)).obj
+    ∃ (i : (((Stacks.AlgebraicGeometry.RingedSite.derivedSheafHomBifunctor (X.over U)).obj
             (op ((SheafOfModules.overFunctor.{u}
                 (Stacks.SheafOfModules.Tensor.ringSheaf X.O) U).mapDerivedCategory.obj
-              (DerivedCategory.Q.obj (structureSheafComplex X))))).obj M) ≅
-          (((derivedSheafHomBifunctor (X.over U)).obj
-            (op (DerivedCategory.Q.obj (structureSheafComplex (X.over U))))).obj M))
-      (j : (((derivedSheafHomBifunctor (X.over U)).obj
-            (op (DerivedCategory.Q.obj (extendedAlternatingCech (X.over U) g)))).obj M) ≅
-          (((derivedSheafHomBifunctor (X.over U)).obj
+              (DerivedCategory.Q.obj (Stacks.AlgebraicGeometry.RingedSite.structureSheafComplex X))))).obj M) ≅
+          (((Stacks.AlgebraicGeometry.RingedSite.derivedSheafHomBifunctor (X.over U)).obj
+            (op (DerivedCategory.Q.obj (Stacks.AlgebraicGeometry.RingedSite.structureSheafComplex (X.over U))))).obj M))
+      (j : (((Stacks.AlgebraicGeometry.RingedSite.derivedSheafHomBifunctor (X.over U)).obj
+            (op (DerivedCategory.Q.obj (Stacks.AlgebraicGeometry.RingedSite.extendedAlternatingCech (X.over U) g)))).obj M) ≅
+          (((Stacks.AlgebraicGeometry.RingedSite.derivedSheafHomBifunctor (X.over U)).obj
             (op ((SheafOfModules.overFunctor.{u}
                 (Stacks.SheafOfModules.Tensor.ringSheaf X.O) U).mapDerivedCategory.obj
               (DerivedCategory.Q.obj K)))).obj M)),
-      (((derivedSheafHomBifunctor (X.over U)).map
+      (((Stacks.AlgebraicGeometry.RingedSite.derivedSheafHomBifunctor (X.over U)).map
           ((SheafOfModules.overFunctor.{u}
               (Stacks.SheafOfModules.Tensor.ringSheaf X.O) U).mapDerivedCategory.map
             (DerivedCategory.Q.map a)).op).app M) =
-        i.hom ≫ (((derivedSheafHomBifunctor (X.over U)).map
-          (DerivedCategory.Q.map (cechAugmentation (X.over U) g)).op).app M) ≫ j.hom := by
-  obtain ⟨uu, w, hkey⟩ := exists_eq_Q_map_cechAugmentation X U I ha g hg
-  refine ⟨((derivedSheafHomBifunctor (X.over U)).mapIso w.op).app M,
-    ((derivedSheafHomBifunctor (X.over U)).mapIso uu.op).app M, ?_⟩
+        i.hom ≫ (((Stacks.AlgebraicGeometry.RingedSite.derivedSheafHomBifunctor (X.over U)).map
+          (DerivedCategory.Q.map (Stacks.AlgebraicGeometry.RingedSite.cechAugmentation (X.over U) g)).op).app M) ≫ j.hom := by
+  obtain ⟨uu, w, hkey⟩ := Stacks.AlgebraicGeometry.RingedSite.exists_eq_Q_map_cechAugmentation X U I ha g hg
+  refine ⟨((Stacks.AlgebraicGeometry.RingedSite.derivedSheafHomBifunctor (X.over U)).mapIso w.op).app M,
+    ((Stacks.AlgebraicGeometry.RingedSite.derivedSheafHomBifunctor (X.over U)).mapIso uu.op).app M, ?_⟩
   rw [hkey]
   refine Eq.trans (congrArg (fun α => NatTrans.app α M)
-    ((((derivedSheafHomBifunctor (X.over U)).map_comp
-        (w.hom.op ≫ (DerivedCategory.Q.map (cechAugmentation (X.over U) g)).op)
+    ((((Stacks.AlgebraicGeometry.RingedSite.derivedSheafHomBifunctor (X.over U)).map_comp
+        (w.hom.op ≫ (DerivedCategory.Q.map (Stacks.AlgebraicGeometry.RingedSite.cechAugmentation (X.over U) g)).op)
         uu.hom.op).trans
-      (congrArg (fun β => β ≫ (derivedSheafHomBifunctor (X.over U)).map uu.hom.op)
-        ((derivedSheafHomBifunctor (X.over U)).map_comp w.hom.op
-          (DerivedCategory.Q.map (cechAugmentation (X.over U) g)).op))))) ?_
+      (congrArg (fun β => β ≫ (Stacks.AlgebraicGeometry.RingedSite.derivedSheafHomBifunctor (X.over U)).map uu.hom.op)
+        ((Stacks.AlgebraicGeometry.RingedSite.derivedSheafHomBifunctor (X.over U)).map_comp w.hom.op
+          (DerivedCategory.Q.map (Stacks.AlgebraicGeometry.RingedSite.cechAugmentation (X.over U) g)).op))))) ?_
   exact Category.assoc _ _ _
 
 end Unit
@@ -495,11 +495,11 @@ end Unit
 section Reflector
 
 attribute [local instance] HasDerivedCategory.standard
-attribute [local instance] isMulCommutative_over overCatCenterLinear
-  overFunctor_preservesFiniteLimits overFunctor_preservesFiniteColimits
-  hasProductsOfShape_nat_derivedCategory_over
+attribute [local instance] Stacks.AlgebraicGeometry.RingedSite.isMulCommutative_over Stacks.AlgebraicGeometry.RingedSite.overCatCenterLinear
+  Stacks.AlgebraicGeometry.RingedSite.overFunctor_preservesFiniteLimits Stacks.AlgebraicGeometry.RingedSite.overFunctor_preservesFiniteColimits
+  Stacks.AlgebraicGeometry.RingedSite.hasProductsOfShape_nat_derivedCategory_over
 
-variable (X : RingedSite.{u, u, u}) [HasWeakSheafify X.J CommRingCat.{u}]
+variable (X : Stacks.AlgebraicGeometry.RingedSite.{u, u, u}) [HasWeakSheafify X.J CommRingCat.{u}]
   [HasSheafify X.J AddCommGrpCat.{u}] [X.J.WEqualsLocallyBijective AddCommGrpCat.{u}]
   [∀ V : X.C, HasWeakSheafify (X.J.over V) CommRingCat.{u}]
   [∀ V : X.C, HasSheafify (X.J.over V) AddCommGrpCat.{u}]
@@ -513,57 +513,57 @@ omit [HasWeakSheafify X.J CommRingCat.{u}]
 complete along `ℐ` then `E|_U` is derived complete along `ℐ|_U`. This is [Stacks, Tag 0A0F] with
 the instances of the restriction functor fixed rather than quantified, which is the form the
 clauses below consume. -/
-theorem isDerivedComplete_overIdeal_overFunctor_mapDerivedCategory_obj
+theorem _root_.Stacks.AlgebraicGeometry.RingedSite.isDerivedComplete_overIdeal_overFunctor_mapDerivedCategory_obj
     (E : DerivedCategory (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf X.O)))
-    (hE : IsDerivedComplete.{u, u, u, u} X I E) (U : X.C) :
-    IsDerivedComplete.{u, u, u, u} (X.over U) (overIdeal I U)
+    (hE : Stacks.AlgebraicGeometry.RingedSite.IsDerivedComplete.{u, u, u, u} X I E) (U : X.C) :
+    Stacks.AlgebraicGeometry.RingedSite.IsDerivedComplete.{u, u, u, u} (X.over U) (Stacks.AlgebraicGeometry.RingedSite.overIdeal I U)
       ((SheafOfModules.overFunctor.{u}
           (Stacks.SheafOfModules.Tensor.ringSheaf X.O) U).mapDerivedCategory.obj E) :=
-  (isDerivedComplete_iff_forall_isDerivedCompleteAtSection (X.over U) _ _).2 fun W y hy =>
-    isDerivedCompleteAt_overFunctor_of_isDerivedCompleteAtSection X E U W y
-      ((isDerivedComplete_iff_forall_isDerivedCompleteAtSection X E I).1 hE W.left y hy)
+  (Stacks.AlgebraicGeometry.RingedSite.isDerivedComplete_iff_forall_isDerivedCompleteAtSection (X.over U) _ _).2 fun W y hy =>
+    Stacks.AlgebraicGeometry.RingedSite.isDerivedCompleteAt_overFunctor_of_isDerivedCompleteAtSection X E U W y
+      ((Stacks.AlgebraicGeometry.RingedSite.isDerivedComplete_iff_forall_isDerivedCompleteAtSection X E I).1 hE W.left y hy)
 
 variable {K : CochainComplex (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf X.O)) ℤ}
-  {a : K ⟶ structureSheafComplex X}
+  {a : K ⟶ Stacks.AlgebraicGeometry.RingedSite.structureSheafComplex X}
 
 omit [HasWeakSheafify X.J CommRingCat.{u}]
   [∀ V : X.C, HasWeakSheafify (X.J.over V) CommRingCat.{u}] in
 /-- **The restriction to a slice of the map which `a` induces on derived internal Hom.** The
 first-variable naturality of [Stacks, Tag 08JB], with the comparison isomorphism moved to the
 right-hand side. -/
-theorem overFunctor_mapDerivedCategory_map_derivedSheafHomBifunctor_map_app (U : X.C)
+theorem _root_.Stacks.AlgebraicGeometry.RingedSite.overFunctor_mapDerivedCategory_map_derivedSheafHomBifunctor_map_app (U : X.C)
     (E : DerivedCategory (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf X.O))) :
     (SheafOfModules.overFunctor.{u}
         (Stacks.SheafOfModules.Tensor.ringSheaf X.O) U).mapDerivedCategory.map
-        (((derivedSheafHomBifunctor X).map (DerivedCategory.Q.map a).op).app E) =
-      ((derivedHomRestriction X U).iso
-          (DerivedCategory.Q.obj (structureSheafComplex X)) E).hom ≫
-        (((derivedSheafHomBifunctor (X.over U)).map
+        (((Stacks.AlgebraicGeometry.RingedSite.derivedSheafHomBifunctor X).map (DerivedCategory.Q.map a).op).app E) =
+      ((Stacks.AlgebraicGeometry.RingedSite.derivedHomRestriction X U).iso
+          (DerivedCategory.Q.obj (Stacks.AlgebraicGeometry.RingedSite.structureSheafComplex X)) E).hom ≫
+        (((Stacks.AlgebraicGeometry.RingedSite.derivedSheafHomBifunctor (X.over U)).map
           ((SheafOfModules.overFunctor.{u}
               (Stacks.SheafOfModules.Tensor.ringSheaf X.O) U).mapDerivedCategory.map
             (DerivedCategory.Q.map a)).op).app
               ((SheafOfModules.overFunctor.{u}
                   (Stacks.SheafOfModules.Tensor.ringSheaf X.O) U).mapDerivedCategory.obj E)) ≫
-          ((derivedHomRestriction X U).iso (DerivedCategory.Q.obj K) E).inv :=
-  ((Iso.eq_comp_inv _).2 ((derivedHomRestriction X U).natural_left
-      (K := DerivedCategory.Q.obj (structureSheafComplex X)) (K' := DerivedCategory.Q.obj K)
+          ((Stacks.AlgebraicGeometry.RingedSite.derivedHomRestriction X U).iso (DerivedCategory.Q.obj K) E).inv :=
+  ((Iso.eq_comp_inv _).2 ((Stacks.AlgebraicGeometry.RingedSite.derivedHomRestriction X U).natural_left
+      (K := DerivedCategory.Q.obj (Stacks.AlgebraicGeometry.RingedSite.structureSheafComplex X)) (K' := DerivedCategory.Q.obj K)
       (L := E) (DerivedCategory.Q.map a))).trans (Category.assoc _ _ _)
 
 omit [HasWeakSheafify X.J CommRingCat.{u}]
   [∀ V : X.C, HasWeakSheafify (X.J.over V) CommRingCat.{u}] in
 /-- The restriction of the completion map of `a` splits as the restriction of the identification
 `E = R𝑆heafHom_𝒪(𝒪, E)` followed by the restriction of the map `a` induces. -/
-theorem overFunctor_mapDerivedCategory_map_completionUnitOfComplex_app (U : X.C)
+theorem _root_.Stacks.AlgebraicGeometry.RingedSite.overFunctor_mapDerivedCategory_map_completionUnitOfComplex_app (U : X.C)
     (E : DerivedCategory (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf X.O))) :
     (SheafOfModules.overFunctor.{u}
         (Stacks.SheafOfModules.Tensor.ringSheaf X.O) U).mapDerivedCategory.map
-        ((completionUnitOfComplex X a).app E) =
+        ((Stacks.AlgebraicGeometry.RingedSite.completionUnitOfComplex X a).app E) =
       (SheafOfModules.overFunctor.{u}
           (Stacks.SheafOfModules.Tensor.ringSheaf X.O) U).mapDerivedCategory.map
-          ((derivedStructureSheafHomNatIso X).inv.app E) ≫
+          ((Stacks.AlgebraicGeometry.RingedSite.derivedStructureSheafHomNatIso X).inv.app E) ≫
         (SheafOfModules.overFunctor.{u}
             (Stacks.SheafOfModules.Tensor.ringSheaf X.O) U).mapDerivedCategory.map
-          (((derivedSheafHomBifunctor X).map (DerivedCategory.Q.map a).op).app E) :=
+          (((Stacks.AlgebraicGeometry.RingedSite.derivedSheafHomBifunctor X).map (DerivedCategory.Q.map a).op).app E) :=
   (SheafOfModules.overFunctor.{u}
       (Stacks.SheafOfModules.Tensor.ringSheaf X.O) U).mapDerivedCategory.map_comp _ _
 
@@ -574,14 +574,14 @@ omit [HasWeakSheafify X.J CommRingCat.{u}] [HasSheafify X.J AddCommGrpCat.{u}]
   [∀ V : X.C, (X.J.over V).WEqualsLocallyBijective AddCommGrpCat.{u}] in
 /-- The completion map of the Čech augmentation splits as the identification
 `M = R𝑆heafHom_{𝒪_U}(𝒪_U, M)` followed by the map the augmentation induces. -/
-theorem completionUnit_app_eq (U : X.C) [HasWeakSheafify (X.over U).J CommRingCat.{u}]
-    {s : ℕ} (g : Fin s → Presheaf.globalSections ((X.over U).O.obj ⋙ forget CommRingCat.{u}))
+theorem _root_.Stacks.AlgebraicGeometry.RingedSite.completionUnit_app_eq (U : X.C) [HasWeakSheafify (X.over U).J CommRingCat.{u}]
+    {s : ℕ} (g : Fin s → Stacks.CategoryTheory.Presheaf.globalSections ((X.over U).O.obj ⋙ forget CommRingCat.{u}))
     (M : DerivedCategory (SheafOfModules.{u}
       (Stacks.SheafOfModules.Tensor.ringSheaf (X.over U).O))) :
-    (completionUnit (X.over U) g).app M =
-      (derivedStructureSheafHomNatIso (X.over U)).inv.app M ≫
-        (((derivedSheafHomBifunctor (X.over U)).map
-          (DerivedCategory.Q.map (cechAugmentation (X.over U) g)).op).app M) :=
+    (Stacks.AlgebraicGeometry.RingedSite.completionUnit (X.over U) g).app M =
+      (Stacks.AlgebraicGeometry.RingedSite.derivedStructureSheafHomNatIso (X.over U)).inv.app M ≫
+        (((Stacks.AlgebraicGeometry.RingedSite.derivedSheafHomBifunctor (X.over U)).map
+          (DerivedCategory.Q.map (Stacks.AlgebraicGeometry.RingedSite.cechAugmentation (X.over U) g)).op).app M) :=
   rfl
 
 omit [HasWeakSheafify X.J CommRingCat.{u}]
@@ -596,10 +596,10 @@ naturality of [Stacks, Tag 08JB], which restricts the second factor; and
 The middle factor is left as the three-fold composite the last of those produces, rather than
 absorbed into the two isomorphisms, so that the only category-theoretic step here is a single
 associativity. -/
-theorem exists_eq_derivedSheafHom_map_cechAugmentation_app_of_isGlobalExtendedCech
-    (ha : IsGlobalExtendedCech X I K a) (U : X.C)
-    {s : ℕ} (g : Fin s → Presheaf.globalSections ((X.over U).O.obj ⋙ forget CommRingCat.{u}))
-    (hg : idealOfGlobalSections (X.over U) g = overIdeal I U)
+theorem _root_.Stacks.AlgebraicGeometry.RingedSite.exists_eq_derivedSheafHom_map_cechAugmentation_app_of_isGlobalExtendedCech
+    (ha : Stacks.AlgebraicGeometry.RingedSite.IsGlobalExtendedCech X I K a) (U : X.C)
+    {s : ℕ} (g : Fin s → Stacks.CategoryTheory.Presheaf.globalSections ((X.over U).O.obj ⋙ forget CommRingCat.{u}))
+    (hg : Stacks.AlgebraicGeometry.RingedSite.idealOfGlobalSections (X.over U) g = Stacks.AlgebraicGeometry.RingedSite.overIdeal I U)
     (E : DerivedCategory (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf X.O))) :
     ∃ (A B : DerivedCategory (SheafOfModules.{u}
           (Stacks.SheafOfModules.Tensor.ringSheaf (X.over U).O)))
@@ -607,66 +607,66 @@ theorem exists_eq_derivedSheafHom_map_cechAugmentation_app_of_isGlobalExtendedCe
           (Stacks.SheafOfModules.Tensor.ringSheaf X.O) U).mapDerivedCategory.obj E ≅ A)
       (β : B ≅ (SheafOfModules.overFunctor.{u}
           (Stacks.SheafOfModules.Tensor.ringSheaf X.O) U).mapDerivedCategory.obj
-            ((completionFunctorOfComplex X K).obj E))
-      (p : A ≅ (((derivedSheafHomBifunctor (X.over U)).obj
-            (op (DerivedCategory.Q.obj (structureSheafComplex (X.over U))))).obj
+            ((Stacks.AlgebraicGeometry.RingedSite.completionFunctorOfComplex X K).obj E))
+      (p : A ≅ (((Stacks.AlgebraicGeometry.RingedSite.derivedSheafHomBifunctor (X.over U)).obj
+            (op (DerivedCategory.Q.obj (Stacks.AlgebraicGeometry.RingedSite.structureSheafComplex (X.over U))))).obj
               ((SheafOfModules.overFunctor.{u}
                   (Stacks.SheafOfModules.Tensor.ringSheaf X.O) U).mapDerivedCategory.obj E)))
-      (q : (((derivedSheafHomBifunctor (X.over U)).obj
-            (op (DerivedCategory.Q.obj (extendedAlternatingCech (X.over U) g)))).obj
+      (q : (((Stacks.AlgebraicGeometry.RingedSite.derivedSheafHomBifunctor (X.over U)).obj
+            (op (DerivedCategory.Q.obj (Stacks.AlgebraicGeometry.RingedSite.extendedAlternatingCech (X.over U) g)))).obj
               ((SheafOfModules.overFunctor.{u}
                   (Stacks.SheafOfModules.Tensor.ringSheaf X.O) U).mapDerivedCategory.obj E)) ≅ B),
       (SheafOfModules.overFunctor.{u}
           (Stacks.SheafOfModules.Tensor.ringSheaf X.O) U).mapDerivedCategory.map
-          ((completionUnitOfComplex X a).app E) =
-        α.hom ≫ (p.hom ≫ (((derivedSheafHomBifunctor (X.over U)).map
-          (DerivedCategory.Q.map (cechAugmentation (X.over U) g)).op).app
+          ((Stacks.AlgebraicGeometry.RingedSite.completionUnitOfComplex X a).app E) =
+        α.hom ≫ (p.hom ≫ (((Stacks.AlgebraicGeometry.RingedSite.derivedSheafHomBifunctor (X.over U)).map
+          (DerivedCategory.Q.map (Stacks.AlgebraicGeometry.RingedSite.cechAugmentation (X.over U) g)).op).app
             ((SheafOfModules.overFunctor.{u}
                 (Stacks.SheafOfModules.Tensor.ringSheaf X.O) U).mapDerivedCategory.obj E)) ≫
               q.hom) ≫ β.hom := by
-  obtain ⟨p, q, hpq⟩ := exists_eq_derivedSheafHomBifunctor_map_cechAugmentation_app X U I ha g hg
+  obtain ⟨p, q, hpq⟩ := Stacks.AlgebraicGeometry.RingedSite.exists_eq_derivedSheafHomBifunctor_map_cechAugmentation_app X U I ha g hg
     ((SheafOfModules.overFunctor.{u}
         (Stacks.SheafOfModules.Tensor.ringSheaf X.O) U).mapDerivedCategory.obj E)
   refine ⟨_, _, (SheafOfModules.overFunctor.{u}
       (Stacks.SheafOfModules.Tensor.ringSheaf X.O) U).mapDerivedCategory.mapIso
-        ((derivedStructureSheafHomNatIso X).symm.app E) ≪≫
-      (derivedHomRestriction X U).iso (DerivedCategory.Q.obj (structureSheafComplex X)) E,
-    ((derivedHomRestriction X U).iso (DerivedCategory.Q.obj K) E).symm, p, q, ?_⟩
+        ((Stacks.AlgebraicGeometry.RingedSite.derivedStructureSheafHomNatIso X).symm.app E) ≪≫
+      (Stacks.AlgebraicGeometry.RingedSite.derivedHomRestriction X U).iso (DerivedCategory.Q.obj (Stacks.AlgebraicGeometry.RingedSite.structureSheafComplex X)) E,
+    ((Stacks.AlgebraicGeometry.RingedSite.derivedHomRestriction X U).iso (DerivedCategory.Q.obj K) E).symm, p, q, ?_⟩
   refine Eq.trans
     ((SheafOfModules.overFunctor.{u}
         (Stacks.SheafOfModules.Tensor.ringSheaf X.O) U).mapDerivedCategory.map_comp
-      ((derivedStructureSheafHomNatIso X).inv.app E)
-      (((derivedSheafHomBifunctor X).map (DerivedCategory.Q.map a).op).app E)) ?_
+      ((Stacks.AlgebraicGeometry.RingedSite.derivedStructureSheafHomNatIso X).inv.app E)
+      (((Stacks.AlgebraicGeometry.RingedSite.derivedSheafHomBifunctor X).map (DerivedCategory.Q.map a).op).app E)) ?_
   refine Eq.trans (congrArg (fun m =>
       (SheafOfModules.overFunctor.{u}
           (Stacks.SheafOfModules.Tensor.ringSheaf X.O) U).mapDerivedCategory.map
-        ((derivedStructureSheafHomNatIso X).inv.app E) ≫ m)
-    ((overFunctor_mapDerivedCategory_map_derivedSheafHomBifunctor_map_app X U E).trans
-      (congrArg (fun m => ((derivedHomRestriction X U).iso
-          (DerivedCategory.Q.obj (structureSheafComplex X)) E).hom ≫ m ≫
-            ((derivedHomRestriction X U).iso (DerivedCategory.Q.obj K) E).inv) hpq))) ?_
+        ((Stacks.AlgebraicGeometry.RingedSite.derivedStructureSheafHomNatIso X).inv.app E) ≫ m)
+    ((Stacks.AlgebraicGeometry.RingedSite.overFunctor_mapDerivedCategory_map_derivedSheafHomBifunctor_map_app X U E).trans
+      (congrArg (fun m => ((Stacks.AlgebraicGeometry.RingedSite.derivedHomRestriction X U).iso
+          (DerivedCategory.Q.obj (Stacks.AlgebraicGeometry.RingedSite.structureSheafComplex X)) E).hom ≫ m ≫
+            ((Stacks.AlgebraicGeometry.RingedSite.derivedHomRestriction X U).iso (DerivedCategory.Q.obj K) E).inv) hpq))) ?_
   exact (Category.assoc _ _ _).symm
 
 /-- A map in `D(𝒪)` is invertible if its restriction to every slice carrying a finite generating
 family of `ℐ` is, for every such family. -/
-private theorem isIso_of_forall_generators (X : RingedSite.{u, u, u})
+private theorem _root_.Stacks.AlgebraicGeometry.RingedSite.isIso_of_forall_generators (X : Stacks.AlgebraicGeometry.RingedSite.{u, u, u})
     [HasSheafify X.J AddCommGrpCat.{u}] [X.J.WEqualsLocallyBijective AddCommGrpCat.{u}]
     [∀ V : X.C, HasSheafify (X.J.over V) AddCommGrpCat.{u}]
     [∀ V : X.C, (X.J.over V).WEqualsLocallyBijective AddCommGrpCat.{u}]
     (I : SheafOfModules.Submodule (SheafOfModules.unit
       (Stacks.SheafOfModules.Tensor.ringSheaf X.O)))
     {K' L : DerivedCategory (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf X.O))}
-    (f : K' ⟶ L) (hI : PresheafOfModules.IsFiniteType X.J I.toSheafOfModules.val)
+    (f : K' ⟶ L) (hI : Stacks.PresheafOfModules.IsFiniteType X.J I.toSheafOfModules.val)
     (h : ∀ (U : X.C) {s : ℕ}
-      (g : Fin s → Presheaf.globalSections ((X.over U).O.obj ⋙ forget CommRingCat.{u})),
-      idealOfGlobalSections (X.over U) g = overIdeal I U →
+      (g : Fin s → Stacks.CategoryTheory.Presheaf.globalSections ((X.over U).O.obj ⋙ forget CommRingCat.{u})),
+      Stacks.AlgebraicGeometry.RingedSite.idealOfGlobalSections (X.over U) g = Stacks.AlgebraicGeometry.RingedSite.overIdeal I U →
       IsIso ((SheafOfModules.overFunctor.{u}
         (Stacks.SheafOfModules.Tensor.ringSheaf X.O) U).mapDerivedCategory.map f)) :
     IsIso f := by
   obtain ⟨κ, V, hV, hgen⟩ := hI.exists_generators
   refine Stacks.SheafOfModules.isIso_of_coversTop_mapDerivedCategory hV _ fun i => ?_
   obtain ⟨n, s, hs⟩ := hgen i
-  exact h (V i) _ (overIdeal_eq_idealOfGlobalSections_of_generates X (V i) I s hs).symm
+  exact h (V i) _ (Stacks.AlgebraicGeometry.RingedSite.overIdeal_eq_idealOfGlobalSections_of_generates X (V i) I s hs).symm
 
 omit [HasWeakSheafify X.J CommRingCat.{u}]
   [∀ V : X.C, HasWeakSheafify (X.J.over V) CommRingCat.{u}] in
@@ -682,24 +682,24 @@ the restricted map is, by
 Čech augmentation of the slice induces, up to isomorphism; and that one is invertible because
 the Čech completion map of [Stacks, Tag 099B] is invertible on the restriction of `E`, which is
 derived complete along the restricted ideal sheaf. -/
-theorem isIso_completionUnitOfComplex_app_of_isDerivedComplete
-    (ha : IsGlobalExtendedCech X I K a)
-    (hI : PresheafOfModules.IsFiniteType X.J I.toSheafOfModules.val)
+theorem _root_.Stacks.AlgebraicGeometry.RingedSite.isIso_completionUnitOfComplex_app_of_isDerivedComplete
+    (ha : Stacks.AlgebraicGeometry.RingedSite.IsGlobalExtendedCech X I K a)
+    (hI : Stacks.PresheafOfModules.IsFiniteType X.J I.toSheafOfModules.val)
     (E : DerivedCategory (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf X.O)))
-    (hE : IsDerivedComplete.{u, u, u, u} X I E) :
-    IsIso ((completionUnitOfComplex X a).app E) := by
-  refine isIso_of_forall_generators X I _ hI fun U s g hg => ?_
+    (hE : Stacks.AlgebraicGeometry.RingedSite.IsDerivedComplete.{u, u, u, u} X I E) :
+    IsIso ((Stacks.AlgebraicGeometry.RingedSite.completionUnitOfComplex X a).app E) := by
+  refine Stacks.AlgebraicGeometry.RingedSite.isIso_of_forall_generators X I _ hI fun U s g hg => ?_
   obtain ⟨A, B, α, β, p, q, hαβ⟩ :=
-    exists_eq_derivedSheafHom_map_cechAugmentation_app_of_isGlobalExtendedCech X I ha U g hg E
-  have hcu : IsIso ((completionUnit (X.over U) g).app
+    Stacks.AlgebraicGeometry.RingedSite.exists_eq_derivedSheafHom_map_cechAugmentation_app_of_isGlobalExtendedCech X I ha U g hg E
+  have hcu : IsIso ((Stacks.AlgebraicGeometry.RingedSite.completionUnit (X.over U) g).app
       ((SheafOfModules.overFunctor.{u}
           (Stacks.SheafOfModules.Tensor.ringSheaf X.O) U).mapDerivedCategory.obj E)) :=
-    isIso_completionUnit_app_of_isDerivedComplete_idealOfGlobalSections (X.over U) _ _
-      (hg ▸ isDerivedComplete_overIdeal_overFunctor_mapDerivedCategory_obj X I E hE U)
+    Stacks.AlgebraicGeometry.RingedSite.isIso_completionUnit_app_of_isDerivedComplete_idealOfGlobalSections (X.over U) _ _
+      (hg ▸ Stacks.AlgebraicGeometry.RingedSite.isDerivedComplete_overIdeal_overFunctor_mapDerivedCategory_obj X I E hE U)
   have hcech := @IsIso.of_isIso_comp_left _ _ _ _ _
-    ((derivedStructureSheafHomNatIso (X.over U)).inv.app _)
-    (((derivedSheafHomBifunctor (X.over U)).map
-      (DerivedCategory.Q.map (cechAugmentation (X.over U) g)).op).app _) _ hcu
+    ((Stacks.AlgebraicGeometry.RingedSite.derivedStructureSheafHomNatIso (X.over U)).inv.app _)
+    (((Stacks.AlgebraicGeometry.RingedSite.derivedSheafHomBifunctor (X.over U)).map
+      (DerivedCategory.Q.map (Stacks.AlgebraicGeometry.RingedSite.cechAugmentation (X.over U) g)).op).app _) _ hcu
   exact Eq.mpr (congrArg (fun m => IsIso m) hαβ)
     (IsIso.comp_isIso' (Iso.isIso_hom α)
       (IsIso.comp_isIso' (IsIso.comp_isIso' (Iso.isIso_hom p)
@@ -719,42 +719,42 @@ the Čech complex of the slice up to isomorphism, so that functor is the Čech c
 up to isomorphism; and the Čech completion functor carries the Čech completion map to an
 isomorphism with no hypothesis at all, by
 `AlgebraicGeometry.RingedSite.isIso_completionFunctor_map_completionUnit_app`. -/
-theorem isIso_completionFunctorOfComplex_map_completionUnitOfComplex_app
-    (ha : IsGlobalExtendedCech X I K a)
-    (hI : PresheafOfModules.IsFiniteType X.J I.toSheafOfModules.val)
+theorem _root_.Stacks.AlgebraicGeometry.RingedSite.isIso_completionFunctorOfComplex_map_completionUnitOfComplex_app
+    (ha : Stacks.AlgebraicGeometry.RingedSite.IsGlobalExtendedCech X I K a)
+    (hI : Stacks.PresheafOfModules.IsFiniteType X.J I.toSheafOfModules.val)
     (E : DerivedCategory (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf X.O))) :
-    IsIso ((completionFunctorOfComplex X K).map ((completionUnitOfComplex X a).app E)) := by
-  refine isIso_of_forall_generators X I _ hI fun U s g hg => ?_
-  obtain ⟨uu, w, -⟩ := exists_eq_Q_map_cechAugmentation X U I ha g hg
+    IsIso ((Stacks.AlgebraicGeometry.RingedSite.completionFunctorOfComplex X K).map ((Stacks.AlgebraicGeometry.RingedSite.completionUnitOfComplex X a).app E)) := by
+  refine Stacks.AlgebraicGeometry.RingedSite.isIso_of_forall_generators X I _ hI fun U s g hg => ?_
+  obtain ⟨uu, w, -⟩ := Stacks.AlgebraicGeometry.RingedSite.exists_eq_Q_map_cechAugmentation X U I ha g hg
   obtain ⟨A, B, α, β, p, q, hαβ⟩ :=
-    exists_eq_derivedSheafHom_map_cechAugmentation_app_of_isGlobalExtendedCech X I ha U g hg E
-  have hΦη := isIso_completionFunctor_map_completionUnit_app (X.over U) g
+    Stacks.AlgebraicGeometry.RingedSite.exists_eq_derivedSheafHom_map_cechAugmentation_app_of_isGlobalExtendedCech X I ha U g hg E
+  have hΦη := Stacks.AlgebraicGeometry.RingedSite.isIso_completionFunctor_map_completionUnit_app (X.over U) g
     ((SheafOfModules.overFunctor.{u}
         (Stacks.SheafOfModules.Tensor.ringSheaf X.O) U).mapDerivedCategory.obj E)
   have hcech := @IsIso.of_isIso_comp_left _ _ _ _ _
-    ((completionFunctor (X.over U) g).map
-      ((derivedStructureSheafHomNatIso (X.over U)).inv.app _))
-    ((completionFunctor (X.over U) g).map
-      (((derivedSheafHomBifunctor (X.over U)).map
-        (DerivedCategory.Q.map (cechAugmentation (X.over U) g)).op).app _)) _
-    (Eq.mpr (congrArg (fun m => IsIso m) ((completionFunctor (X.over U) g).map_comp _ _).symm) hΦη)
-  have h2 := Stacks.Algebraization.isIso_map_of_isIso_map_middle (completionFunctor (X.over U) g)
-    α β (Stacks.Algebraization.isIso_map_of_isIso_map_middle (completionFunctor (X.over U) g)
+    ((Stacks.AlgebraicGeometry.RingedSite.completionFunctor (X.over U) g).map
+      ((Stacks.AlgebraicGeometry.RingedSite.derivedStructureSheafHomNatIso (X.over U)).inv.app _))
+    ((Stacks.AlgebraicGeometry.RingedSite.completionFunctor (X.over U) g).map
+      (((Stacks.AlgebraicGeometry.RingedSite.derivedSheafHomBifunctor (X.over U)).map
+        (DerivedCategory.Q.map (Stacks.AlgebraicGeometry.RingedSite.cechAugmentation (X.over U) g)).op).app _)) _
+    (Eq.mpr (congrArg (fun m => IsIso m) ((Stacks.AlgebraicGeometry.RingedSite.completionFunctor (X.over U) g).map_comp _ _).symm) hΦη)
+  have h2 := Stacks.Algebraization.isIso_map_of_isIso_map_middle (Stacks.AlgebraicGeometry.RingedSite.completionFunctor (X.over U) g)
+    α β (Stacks.Algebraization.isIso_map_of_isIso_map_middle (Stacks.AlgebraicGeometry.RingedSite.completionFunctor (X.over U) g)
       p q hcech)
-  have hmid : IsIso (((derivedSheafHomBifunctor (X.over U)).obj
+  have hmid : IsIso (((Stacks.AlgebraicGeometry.RingedSite.derivedSheafHomBifunctor (X.over U)).obj
       (op ((SheafOfModules.overFunctor.{u}
           (Stacks.SheafOfModules.Tensor.ringSheaf X.O) U).mapDerivedCategory.obj
         (DerivedCategory.Q.obj K)))).map
       ((SheafOfModules.overFunctor.{u}
           (Stacks.SheafOfModules.Tensor.ringSheaf X.O) U).mapDerivedCategory.map
-        ((completionUnitOfComplex X a).app E))) :=
-    (NatIso.isIso_map_iff ((derivedSheafHomBifunctor (X.over U)).mapIso uu.op) _).1
-      (Eq.mpr (congrArg (fun m => IsIso ((completionFunctor (X.over U) g).map m)) hαβ) h2)
+        ((Stacks.AlgebraicGeometry.RingedSite.completionUnitOfComplex X a).app E))) :=
+    (NatIso.isIso_map_iff ((Stacks.AlgebraicGeometry.RingedSite.derivedSheafHomBifunctor (X.over U)).mapIso uu.op) _).1
+      (Eq.mpr (congrArg (fun m => IsIso ((Stacks.AlgebraicGeometry.RingedSite.completionFunctor (X.over U) g).map m)) hαβ) h2)
   exact Eq.mpr (congrArg (fun m => IsIso m)
-      (((Iso.eq_comp_inv _).2 ((derivedHomRestriction X U).natural_right
+      (((Iso.eq_comp_inv _).2 ((Stacks.AlgebraicGeometry.RingedSite.derivedHomRestriction X U).natural_right
         (K := DerivedCategory.Q.obj K) (L := E)
-        (L' := (completionFunctorOfComplex X K).obj E)
-        ((completionUnitOfComplex X a).app E))).trans (Category.assoc _ _ _)))
+        (L' := (Stacks.AlgebraicGeometry.RingedSite.completionFunctorOfComplex X K).obj E)
+        ((Stacks.AlgebraicGeometry.RingedSite.completionUnitOfComplex X a).app E))).trans (Category.assoc _ _ _)))
     (IsIso.comp_isIso' (Iso.isIso_hom _) (IsIso.comp_isIso' hmid (Iso.isIso_inv _)))
 
 omit [HasWeakSheafify X.J CommRingCat.{u}] [X.J.WEqualsLocallyBijective AddCommGrpCat.{u}]
@@ -778,14 +778,14 @@ No `@[stacks 099F]` attribute is attached here: this statement takes `a` as data
 `AlgebraicGeometry.RingedSite.isRightAdjoint_ι_isDerivedComplete` of `FiniteTypeReflector.lean`,
 which feeds this statement the map of
 [Stacks, Tag 099E]. -/
-theorem isRightAdjoint_ι_isDerivedComplete_of_isGlobalExtendedCech
-    (ha : IsGlobalExtendedCech X I K a)
-    (hI : PresheafOfModules.IsFiniteType X.J I.toSheafOfModules.val) :
-    (ObjectProperty.ι (IsDerivedComplete.{u, u, u, u} X I)).IsRightAdjoint :=
-  Stacks.Algebraization.isRightAdjoint_ι_of_completionFunctor (completionUnitOfComplex X a)
-    (fun E => isDerivedComplete_completionFunctorOfComplex X I ha hI E)
-    (fun Z hZ => isIso_completionUnitOfComplex_app_of_isDerivedComplete X I ha hI Z hZ)
-    (fun E => isIso_completionFunctorOfComplex_map_completionUnitOfComplex_app X I ha hI E)
+theorem _root_.Stacks.AlgebraicGeometry.RingedSite.isRightAdjoint_ι_isDerivedComplete_of_isGlobalExtendedCech
+    (ha : Stacks.AlgebraicGeometry.RingedSite.IsGlobalExtendedCech X I K a)
+    (hI : Stacks.PresheafOfModules.IsFiniteType X.J I.toSheafOfModules.val) :
+    (ObjectProperty.ι (Stacks.AlgebraicGeometry.RingedSite.IsDerivedComplete.{u, u, u, u} X I)).IsRightAdjoint :=
+  Stacks.Algebraization.isRightAdjoint_ι_of_completionFunctor (Stacks.AlgebraicGeometry.RingedSite.completionUnitOfComplex X a)
+    (fun E => Stacks.AlgebraicGeometry.RingedSite.isDerivedComplete_completionFunctorOfComplex X I ha hI E)
+    (fun Z hZ => Stacks.AlgebraicGeometry.RingedSite.isIso_completionUnitOfComplex_app_of_isDerivedComplete X I ha hI Z hZ)
+    (fun E => Stacks.AlgebraicGeometry.RingedSite.isIso_completionFunctorOfComplex_map_completionUnitOfComplex_app X I ha hI E)
 
 omit [HasWeakSheafify X.J CommRingCat.{u}] [X.J.WEqualsLocallyBijective AddCommGrpCat.{u}]
   [∀ V : X.C, HasWeakSheafify (X.J.over V) CommRingCat.{u}] in
@@ -794,12 +794,12 @@ statement with Mathlib's categorical finite-type condition, which is the tag's, 
 sectionwise one; the two are compared by
 `Stacks.SheafOfModules.presheaf_isFiniteType_of_isFiniteType`. The existence of `K` is
 quantified away, so the hypothesis is exactly the conclusion of [Stacks, Tag 099E] for `ℐ`. -/
-theorem isRightAdjoint_ι_isDerivedComplete_of_exists_isGlobalExtendedCech
+theorem _root_.Stacks.AlgebraicGeometry.RingedSite.isRightAdjoint_ι_isDerivedComplete_of_exists_isGlobalExtendedCech
     [I.toSheafOfModules.IsFiniteType]
     (ha : ∃ (K : CochainComplex (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf X.O)) ℤ)
-      (a : K ⟶ structureSheafComplex X), IsGlobalExtendedCech X I K a) :
-    (ObjectProperty.ι (IsDerivedComplete.{u, u, u, u} X I)).IsRightAdjoint :=
-  isRightAdjoint_ι_isDerivedComplete_of_isGlobalExtendedCech X I ha.choose_spec.choose_spec
+      (a : K ⟶ Stacks.AlgebraicGeometry.RingedSite.structureSheafComplex X), Stacks.AlgebraicGeometry.RingedSite.IsGlobalExtendedCech X I K a) :
+    (ObjectProperty.ι (Stacks.AlgebraicGeometry.RingedSite.IsDerivedComplete.{u, u, u, u} X I)).IsRightAdjoint :=
+  Stacks.AlgebraicGeometry.RingedSite.isRightAdjoint_ι_isDerivedComplete_of_isGlobalExtendedCech X I ha.choose_spec.choose_spec
     (Stacks.SheafOfModules.presheaf_isFiniteType_of_isFiniteType I.toSheafOfModules
       inferInstance)
 
@@ -813,44 +813,44 @@ directly. No `@[stacks]` attribute: the statement is
 `isRightAdjoint_ι_isDerivedComplete_idealOfGlobalSections` of `CompletionIdempotent.lean`,
 which carries [Stacks, Tag 099B], reached by a different route and recorded here as the check
 that the hypothesis of the reduction is inhabited at the case the library already has. -/
-theorem isRightAdjoint_ι_isDerivedComplete_idealOfGlobalSections_of_isGlobalExtendedCech
+theorem _root_.Stacks.AlgebraicGeometry.RingedSite.isRightAdjoint_ι_isDerivedComplete_idealOfGlobalSections_of_isGlobalExtendedCech
     [∀ U : X.C, HasWeakSheafify (X.J.over U) AddCommGrpCat.{u}]
-    {r : ℕ} (f : Fin r → Presheaf.globalSections (X.O.obj ⋙ forget CommRingCat.{u})) :
+    {r : ℕ} (f : Fin r → Stacks.CategoryTheory.Presheaf.globalSections (X.O.obj ⋙ forget CommRingCat.{u})) :
     (ObjectProperty.ι
-      (IsDerivedComplete.{u, u, u, u} X (idealOfGlobalSections X f))).IsRightAdjoint :=
-  have : (idealOfGlobalSections X f).toSheafOfModules.IsFiniteType :=
-    isFiniteType_idealOfGlobalSections X f
-  isRightAdjoint_ι_isDerivedComplete_of_exists_isGlobalExtendedCech X _
-    (exists_isGlobalExtendedCech_idealOfGlobalSections X f)
+      (Stacks.AlgebraicGeometry.RingedSite.IsDerivedComplete.{u, u, u, u} X (Stacks.AlgebraicGeometry.RingedSite.idealOfGlobalSections X f))).IsRightAdjoint :=
+  have : (Stacks.AlgebraicGeometry.RingedSite.idealOfGlobalSections X f).toSheafOfModules.IsFiniteType :=
+    Stacks.AlgebraicGeometry.RingedSite.isFiniteType_idealOfGlobalSections X f
+  Stacks.AlgebraicGeometry.RingedSite.isRightAdjoint_ι_isDerivedComplete_of_exists_isGlobalExtendedCech X _
+    (Stacks.AlgebraicGeometry.RingedSite.exists_isGlobalExtendedCech_idealOfGlobalSections X f)
 
 end Reflector
 
 section LocallyNilpotent
 
 attribute [local instance] HasDerivedCategory.standard
-attribute [local instance] isMulCommutative_over overCatCenterLinear
-  overFunctor_preservesFiniteLimits overFunctor_preservesFiniteColimits
-  hasProductsOfShape_nat_derivedCategory_over
+attribute [local instance] Stacks.AlgebraicGeometry.RingedSite.isMulCommutative_over Stacks.AlgebraicGeometry.RingedSite.overCatCenterLinear
+  Stacks.AlgebraicGeometry.RingedSite.overFunctor_preservesFiniteLimits Stacks.AlgebraicGeometry.RingedSite.overFunctor_preservesFiniteColimits
+  Stacks.AlgebraicGeometry.RingedSite.hasProductsOfShape_nat_derivedCategory_over
 
 /-- **A nilpotent section of `𝒪` over `U` satisfies the Milnor condition on every object**: if
 `f` is nilpotent then multiplication by it is a nilpotent endomorphism of the restriction of any
 `E` to the slice at `U`, so `T(E|_U, f) = 0`. -/
-theorem isDerivedCompleteAtSection_of_isNilpotent (X : RingedSite.{u, u, u})
+theorem _root_.Stacks.AlgebraicGeometry.RingedSite.isDerivedCompleteAtSection_of_isNilpotent (X : Stacks.AlgebraicGeometry.RingedSite.{u, u, u})
     (E : DerivedCategory (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf X.O)))
     (U : X.C)
     {f : ((Stacks.SheafOfModules.Tensor.ringSheaf X.O)).obj.obj (op U)} (hf : IsNilpotent f) :
-    IsDerivedCompleteAtSection X E U f := by
+    Stacks.AlgebraicGeometry.RingedSite.IsDerivedCompleteAtSection X E U f := by
   obtain ⟨n, hn⟩ := Stacks.SheafOfModules.isNilpotent_terminalSectionToEnd
     (((Stacks.SheafOfModules.Tensor.ringSheaf X.O)).over U) (Over.mk (𝟙 U)) Over.mkIdTerminal hf
-  refine isDerivedCompleteAt_of_isNilpotent ⟨n, ?_⟩
-  rw [smul_pow, one_pow, overTerminalRingHom_apply, hn, zero_smul]
+  refine Stacks.isDerivedCompleteAt_of_isNilpotent ⟨n, ?_⟩
+  rw [smul_pow, one_pow, Stacks.AlgebraicGeometry.RingedSite.overTerminalRingHom_apply, hn, zero_smul]
 
 /-- **Every object of `D(𝒪)` is derived complete along a sheaf of ideals whose local sections
 become nilpotent on a covering.** The Milnor condition at a section is local on the site, by the
 sheaf condition of [Stacks, Tag 0998]
 (`AlgebraicGeometry.RingedSite.IsDerivedCompleteAtSection.of_sieve`), and it holds at a
 nilpotent section by `isDerivedCompleteAtSection_of_isNilpotent`. -/
-theorem isDerivedComplete_of_isNilpotent_of_sieve (X : RingedSite.{u, u, u})
+theorem _root_.Stacks.AlgebraicGeometry.RingedSite.isDerivedComplete_of_isNilpotent_of_sieve (X : Stacks.AlgebraicGeometry.RingedSite.{u, u, u})
     (I : SheafOfModules.Submodule (SheafOfModules.unit
       ((Stacks.SheafOfModules.Tensor.ringSheaf X.O))))
     (E : DerivedCategory (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf X.O)))
@@ -858,13 +858,13 @@ theorem isDerivedComplete_of_isNilpotent_of_sieve (X : RingedSite.{u, u, u})
       f ∈ I.toSubmodule.obj (op U) →
       ∃ S : Sieve U, S ∈ X.J U ∧ ∀ {V : X.C} (b : V ⟶ U), S.arrows b →
         IsNilpotent (((Stacks.SheafOfModules.Tensor.ringSheaf X.O)).obj.map b.op f)) :
-    IsDerivedComplete.{u, u, u, u} X I E :=
-  (isDerivedComplete_iff_forall_isDerivedCompleteAtSection X E I).2 fun U f hf =>
+    Stacks.AlgebraicGeometry.RingedSite.IsDerivedComplete.{u, u, u, u} X I E :=
+  (Stacks.AlgebraicGeometry.RingedSite.isDerivedComplete_iff_forall_isDerivedCompleteAtSection X E I).2 fun U f hf =>
     let ⟨S, hS, hnil⟩ := hI U f hf
-    IsDerivedCompleteAtSection.of_sieve X E f S hS fun b hb =>
-      isDerivedCompleteAtSection_of_isNilpotent X E _ (hnil b hb)
+    Stacks.AlgebraicGeometry.RingedSite.IsDerivedCompleteAtSection.of_sieve X E f S hS fun b hb =>
+      Stacks.AlgebraicGeometry.RingedSite.isDerivedCompleteAtSection_of_isNilpotent X E _ (hnil b hb)
 
-variable (X : RingedSite.{u, u, u}) [HasWeakSheafify X.J CommRingCat.{u}]
+variable (X : Stacks.AlgebraicGeometry.RingedSite.{u, u, u}) [HasWeakSheafify X.J CommRingCat.{u}]
   [HasSheafify X.J AddCommGrpCat.{u}] [X.J.WEqualsLocallyBijective AddCommGrpCat.{u}]
   (I : SheafOfModules.Submodule (SheafOfModules.unit
       ((Stacks.SheafOfModules.Tensor.ringSheaf X.O))))
@@ -883,16 +883,16 @@ sheaf condition of [Stacks, Tag 0998]. This is a special case of
 `AlgebraicGeometry.RingedSite.isRightAdjoint_ι_isDerivedComplete` of `FiniteTypeReflector.lean`,
 which carries the tag, but it identifies the left adjoint
 as the identity. -/
-theorem isRightAdjoint_ι_isDerivedComplete_of_isNilpotent_of_sieve
+theorem _root_.Stacks.AlgebraicGeometry.RingedSite.isRightAdjoint_ι_isDerivedComplete_of_isNilpotent_of_sieve
     [I.toSheafOfModules.IsFiniteType]
     (hI : ∀ (U : X.C) (f : ((Stacks.SheafOfModules.Tensor.ringSheaf X.O)).obj.obj (op U)),
       f ∈ I.toSubmodule.obj (op U) →
       ∃ S : Sieve U, S ∈ X.J U ∧ ∀ {V : X.C} (b : V ⟶ U), S.arrows b →
         IsNilpotent (((Stacks.SheafOfModules.Tensor.ringSheaf X.O)).obj.map b.op f)) :
-    (ObjectProperty.ι (IsDerivedComplete.{u, u, u, u} X I)).IsRightAdjoint :=
-  isRightAdjoint_ι_isDerivedComplete_of_completionFunctor X I
+    (ObjectProperty.ι (Stacks.AlgebraicGeometry.RingedSite.IsDerivedComplete.{u, u, u, u} X I)).IsRightAdjoint :=
+  Stacks.AlgebraicGeometry.RingedSite.isRightAdjoint_ι_isDerivedComplete_of_completionFunctor X I
     (𝟙 (𝟭 (DerivedCategory (SheafOfModules.{u} ((Stacks.SheafOfModules.Tensor.ringSheaf X.O))))))
-    (fun L => isDerivedComplete_of_isNilpotent_of_sieve X I L hI)
+    (fun L => Stacks.AlgebraicGeometry.RingedSite.isDerivedComplete_of_isNilpotent_of_sieve X I L hI)
     (fun L _ => by simpa using (inferInstance : IsIso (𝟙 L)))
     (fun _ => rfl)
 

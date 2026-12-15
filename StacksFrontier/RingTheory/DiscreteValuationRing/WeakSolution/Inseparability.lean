@@ -81,11 +81,13 @@ automorphism `g` to the inverse image of `q` under `g⁻¹`.
 
 @[expose] public section
 
+namespace Stacks
 open scoped Pointwise TensorProduct
 
 universe uk uA uB uK uL uK₁ uL₁ uA₁ uB₁ v u
 
 namespace IsDiscreteValuationRing
+open scoped _root_.IsDiscreteValuationRing
 
 /-! ### Two readings of the ramification index -/
 
@@ -976,3 +978,4 @@ theorem weakSolution_isInseparable_and_inseparable_isSolution
   exact exists_solution_of_algHom A B K L K₁ f
 
 end IsDiscreteValuationRing
+end Stacks

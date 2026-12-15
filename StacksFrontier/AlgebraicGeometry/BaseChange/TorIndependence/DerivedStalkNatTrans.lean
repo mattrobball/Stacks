@@ -32,10 +32,11 @@ derived stalk comparison `AlgebraicGeometry.derivedPullbackStalkIso` of Stacks 0
 * [Stacks Project, Tag 0E23](https://stacks.math.columbia.edu/tag/0E23)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
-open AlgebraicGeometry RingedSpaceModuleAdjunction
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
+open _root_.AlgebraicGeometry RingedSpaceModuleAdjunction
 
 universe u w
 
@@ -150,3 +151,4 @@ theorem derivedPullbackStalkIso_hom_eq_of_kFlat_of_iso
 end AlgebraicGeometry
 
 end
+end Stacks

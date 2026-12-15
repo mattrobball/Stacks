@@ -45,18 +45,20 @@ Everything lives in the namespace `AlgebraicGeometry.Scheme.Hom`.
 * [Stacks Project, Tag 0FKQ](https://stacks.math.columbia.edu/tag/0FKQ)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits TopologicalSpace Opposite
-open scoped AlgebraicGeometry
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.TopologicalSpace Opposite
+open scoped _root_.AlgebraicGeometry
 
 universe w w' u
 
 noncomputable section
 
 namespace AlgebraicGeometry.Scheme.Hom
+open scoped _root_.AlgebraicGeometry.Scheme _root_.AlgebraicGeometry.Scheme.Hom
 
-variable {Y S : Scheme.{u}} (f : Y ⟶ S)
+variable {Y S : AlgebraicGeometry.Scheme.{u}} (f : Y ⟶ S)
 
 /-! ### The sheaf of rings the twisted complex is a complex over -/
 
@@ -78,11 +80,11 @@ abbrev TwistedModules : Type (u + 1) := _root_.SheafOfModules.{u} (basePullbackR
 of `Y`. -/
 local instance wEqualsLocallyBijective :
     (Opens.grothendieckTopology ↥Y.carrier).WEqualsLocallyBijective AddCommGrpCat.{u} :=
-  _root_.SheafOfModules.wEqualsLocallyBijective_opens ↥Y.carrier
+  Root.SheafOfModules.wEqualsLocallyBijective_opens ↥Y.carrier
 
 /-- Sheaves of `f^{-1}𝒪_S`-modules on `Y` have enough injectives. -/
 local instance enoughInjectives : EnoughInjectives (TwistedModules f) :=
-  _root_.SheafOfModules.enoughInjectives_opens ↥Y.carrier (basePullbackRingSheaf f)
+  SheafOfModules.enoughInjectives_opens ↥Y.carrier (basePullbackRingSheaf f)
 
 /-! ### `A`-linear global sections on `Y` -/
 
@@ -203,3 +205,4 @@ end AlgebraicGeometry.Scheme.Hom
 end
 
 end
+end Stacks

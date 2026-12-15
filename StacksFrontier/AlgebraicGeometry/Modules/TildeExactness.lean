@@ -31,43 +31,45 @@ criterion is applied.
 
 @[expose] public section
 
+namespace Stacks
 open CategoryTheory CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.tilde
+open scoped _root_.AlgebraicGeometry _root_.AlgebraicGeometry.tilde
 
 /-- The associated-sheaf functor, read in the category of sheaves of modules over the structure
 sheaf of `Spec R` rather than in the definitionally equal `(Spec R).Modules`. -/
 private noncomputable abbrev sheafOfModulesFunctor (R : CommRingCat.{u}) :
-    ModuleCat.{u} R ⥤ SheafOfModules.{u} (Spec R).ringCatSheaf := tilde.functor R
+    ModuleCat.{u} R ⥤ SheafOfModules.{u} (AlgebraicGeometry.Spec R).ringCatSheaf := AlgebraicGeometry.tilde.functor R
 
 private instance sheafOfModulesFunctorAdditive (R : CommRingCat.{u}) :
     (sheafOfModulesFunctor R).Additive where
   map_add := by
     intro X Y f g
-    change tilde.map (f + g) = tilde.map f + tilde.map g
-    exact tilde.map_add f g
+    change AlgebraicGeometry.tilde.map (f + g) = AlgebraicGeometry.tilde.map f + AlgebraicGeometry.tilde.map g
+    exact AlgebraicGeometry.tilde.map_add f g
 
 /-- The functor associating to an `R`-module the sheaf `M̃` on `Spec R` preserves finite limits.
 Together with its left-adjointness this is its exactness. -/
 instance preservesFiniteLimits (R : CommRingCat.{u}) :
-    PreservesFiniteLimits (tilde.functor R) := by
+    PreservesFiniteLimits (AlgebraicGeometry.tilde.functor R) := by
   have hExact : ∀ (S : ShortComplex (ModuleCat.{u} R)), S.Exact →
       (S.map (sheafOfModulesFunctor R)).Exact := by
     intro S hS
-    apply (SheafOfModules.exact_iff_stalkShortComplex_exact (Spec R).ringCatSheaf
+    apply (SheafOfModules.exact_iff_stalkShortComplex_exact (AlgebraicGeometry.Spec R).ringCatSheaf
       (S.map (sheafOfModulesFunctor R))).2
     intro x
-    let y : PrimeSpectrum.Top R := x
-    change (SheafOfModules.stalkShortComplex (Spec R).ringCatSheaf
+    let y : AlgebraicGeometry.PrimeSpectrum.Top R := x
+    change (SheafOfModules.stalkShortComplex (AlgebraicGeometry.Spec R).ringCatSheaf
       (S.map (sheafOfModulesFunctor R)) y).Exact
-    let U := SheafOfModules.stalkShortComplex (Spec R).ringCatSheaf
+    let U := SheafOfModules.stalkShortComplex (AlgebraicGeometry.Spec R).ringCatSheaf
       (S.map (sheafOfModulesFunctor R)) y
     have : y.asIdeal.IsPrime := y.isPrime
-    let f₁ := (tilde.toStalk S.X₁ y).hom
-    let f₂ := (tilde.toStalk S.X₂ y).hom
-    let f₃ := (tilde.toStalk S.X₃ y).hom
+    let f₁ := (AlgebraicGeometry.tilde.toStalk S.X₁ y).hom
+    let f₂ := (AlgebraicGeometry.tilde.toStalk S.X₂ y).hom
+    let f₃ := (AlgebraicGeometry.tilde.toStalk S.X₃ y).hom
     have hex : Function.Exact
         (IsLocalizedModule.map y.asIdeal.primeCompl f₁ f₂ S.f.hom)
         (IsLocalizedModule.map y.asIdeal.primeCompl f₂ f₃ S.g.hom) :=
@@ -77,13 +79,13 @@ instance preservesFiniteLimits (R : CommRingCat.{u}) :
         IsLocalizedModule.map y.asIdeal.primeCompl f₁ f₂ S.f.hom m := by
       funext m
       change ((TopCat.Presheaf.stalkFunctor AddCommGrpCat y).map
-        (Scheme.Modules.Hom.mapPresheaf (tilde.map S.f))) m = _
+        (AlgebraicGeometry.Scheme.Modules.Hom.mapPresheaf (AlgebraicGeometry.tilde.map S.f))) m = _
       exact tilde.toStalk_map S.f y m
     have hg : (U.g : U.X₂ → U.X₃) = fun m ↦
         IsLocalizedModule.map y.asIdeal.primeCompl f₂ f₃ S.g.hom m := by
       funext m
       change ((TopCat.Presheaf.stalkFunctor AddCommGrpCat y).map
-        (Scheme.Modules.Hom.mapPresheaf (tilde.map S.g))) m = _
+        (AlgebraicGeometry.Scheme.Modules.Hom.mapPresheaf (AlgebraicGeometry.tilde.map S.g))) m = _
       exact tilde.toStalk_map S.g y m
     apply (ShortComplex.ab_exact_iff_function_exact U).2
     intro m
@@ -97,3 +99,4 @@ instance preservesFiniteLimits (R : CommRingCat.{u}) :
   exact hlim.1
 
 end AlgebraicGeometry.tilde
+end Stacks

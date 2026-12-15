@@ -87,19 +87,21 @@ The ring-level statements take `[HasDerivedCategory.{w} ·]` for the four rings 
 -- global instances (see `StacksFrontier.Homology.DerivedCategory.LocallySmall`):
 -- `D(R)` for `R`-modules.
 -- `D(𝒪_X)` for a scheme.
+namespace Stacks
 attribute [local instance] ModuleCat.hasDerivedCategory
 attribute [local instance] AlgebraicGeometry.Scheme.Modules.hasDerivedCategory
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
-open CochainComplex.DerivedExtensionScalars (totalDerivedExtensionScalars)
-open scoped TensorProduct
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
+open _root_.Stacks.CochainComplex.DerivedExtensionScalars (totalDerivedExtensionScalars)
+open scoped _root_.TensorProduct
 open scoped ChangeOfRings
 
 universe u w
 
 namespace RingTheory.TorIndependence
+open scoped _root_.RingTheory
 
 /-! ### The comparison of a square of rings, and its degreewise reading -/
 
@@ -153,8 +155,8 @@ public theorem ringCohomologyComparison_tmul_one
         (IsScalarTower.toAlgHom R R' A') (fun _ _ => Commute.all _ _)).toRingHom
     (ringCohomologyComparison (R := R) (R' := R') K K' φ n).hom
         ((1 : A') ⊗ₜ[B, k] m) =
-      (((ModuleCat.restrictScalars (algebraMap R' A')).mapDerivedCategoryHomologyIso
-          n).app K').hom.hom
+      (((CategoryTheory.Functor.mapDerivedCategoryHomologyIso (ModuleCat.restrictScalars (algebraMap R' A'))
+          n)).app K').hom.hom
         (((DerivedCategory.homologyFunctor (ModuleCat.{u} R') n).map
           (ringDerivedBaseChangeComparison (R := R) (R' := R') K K' φ)).hom m) :=
   Classical.choose_spec
@@ -213,8 +215,8 @@ public theorem isIso_ringDerivedBaseChangeComparison_iff [Algebra.IsPushout R A 
     ringCohomologyComparison (R := R) (R' := R') K K' φ n
   let α := (DerivedCategory.homologyFunctor (ModuleCat.{u} R') n).map
     (ringDerivedBaseChangeComparison (R := R) (R' := R') K K' φ)
-  let e' := ((ModuleCat.restrictScalars (algebraMap R' A')).mapDerivedCategoryHomologyIso
-    n).app K'
+  let e' := ((CategoryTheory.Functor.mapDerivedCategoryHomologyIso (ModuleCat.restrictScalars (algebraMap R' A'))
+    n)).app K'
   have hval : (fun m : H =>
       ((ModuleCat.extendRestrictScalarsAdj e.toRingHom).homEquiv H H' b).hom m) =
       fun m : H => e'.hom.hom (α.hom m) :=
@@ -230,12 +232,13 @@ public theorem isIso_ringDerivedBaseChangeComparison_iff [Algebra.IsPushout R A 
 end RingTheory.TorIndependence
 
 namespace AlgebraicGeometry.BaseChangeChart
+open scoped _root_.AlgebraicGeometry
 
 /-! ### The chart comparison, degree by degree -/
 
 open RingTheory.TorIndependence
 
-variable {X X' S S' : Scheme.{u}} {f : X ⟶ S} {g : S' ⟶ S} {f' : X' ⟶ S'} {g' : X' ⟶ X}
+variable {X X' S S' : AlgebraicGeometry.Scheme.{u}} {f : X ⟶ S} {g : S' ⟶ S} {f' : X' ⟶ S'} {g' : X' ⟶ X}
 
 /-- The chart comparison in degree `n`: on a chart with coordinate rings `R`, `A`, `R'`, `A'`,
 the `A'`-linear map
@@ -300,7 +303,7 @@ public theorem cohomologyComparison_tmul_one (ch : BaseChangeChart f g f' g')
         (Algebra.TensorProduct.lift (IsScalarTower.toAlgHom ch.R ch.A ch.A')
           (IsScalarTower.toAlgHom ch.R ch.R' ch.A') (fun _ _ => Commute.all _ _)).toRingHom
       (ch.cohomologyComparison K K' φ n).hom ((1 : ch.A') ⊗ₜ[B, k] m) =
-        (((ModuleCat.restrictScalars ch.d.hom).mapDerivedCategoryHomologyIso n).app
+        (((CategoryTheory.Functor.mapDerivedCategoryHomologyIso (ModuleCat.restrictScalars ch.d.hom) n)).app
             ((affineDerivedSections ch.incU').obj K')).hom.hom
           (((DerivedCategory.homologyFunctor (ModuleCat.{u} ch.R') n).map
             (ch.comparison K K' φ)).hom m) := by
@@ -366,3 +369,4 @@ public theorem isIso_comparison_iff_forall_localized (ch : BaseChangeChart f g f
 end AlgebraicGeometry.BaseChangeChart
 
 end
+end Stacks

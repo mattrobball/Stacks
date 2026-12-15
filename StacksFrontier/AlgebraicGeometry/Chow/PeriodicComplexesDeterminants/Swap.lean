@@ -25,11 +25,13 @@ as in the definition of `AlgebraicGeometry.periodicDeterminant`.
 
 @[expose] public section
 
+namespace Stacks
 open scoped TensorProduct
 
 open Module.FiniteLength
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 universe u v
 
@@ -98,3 +100,4 @@ theorem periodicDeterminant_mul_swap
   exact Units.ext (by simpa [d, e] using hde)
 
 end AlgebraicGeometry
+end Stacks

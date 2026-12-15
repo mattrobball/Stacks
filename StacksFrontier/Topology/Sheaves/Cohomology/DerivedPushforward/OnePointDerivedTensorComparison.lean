@@ -77,14 +77,14 @@ and `CategoryTheory.Functor.IsLocalization.prod` for the pair.
 
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits MonoidalCategory Opposite
 open TopologicalSpace
-open RingedSpaceModuleAdjunction
+open _root_.Stacks.RingedSpaceModuleAdjunction
 open Stacks.AssociatedSheaf
 open Stacks.Cohomology.DerivedGlobalCupProduct
 open Stacks.Cohomology.DerivedPullbackTensor
 open Stacks.Cohomology.DerivedSectionsLeray
 open Stacks.Cohomology.GlobalKunneth
 open Stacks.DerivedTensor.RingedSite
-open CochainComplex.KFlatBifunctor
+open _root_.Stacks.CochainComplex.KFlatBifunctor
 open scoped CategoryTheory.Prod
 
 universe u

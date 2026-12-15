@@ -37,13 +37,15 @@ coefficients left arbitrary, hence phrased as an equality of morphisms rather th
 * [Stacks Project, Tag 03Q1](https://stacks.math.columbia.edu/tag/03Q1)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.GrothendieckTopology Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.GrothendieckTopology Opposite
 
 universe u uA vA uC vC uP
 
 namespace CategoryTheory.CategoryOfElements
+open scoped _root_.CategoryTheory.CategoryOfElements
 
 variable {C : Type uC} [Category.{vC} C] {P Q : C ⥤ Type uP}
   {A : Type uA} [Category.{vA} A]
@@ -73,6 +75,7 @@ public lemma ι_sheafColimIsoOfNatIsoOfCoefficients_hom (J : GrothendieckTopolog
 end CategoryTheory.CategoryOfElements
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 variable (B : BigEtaleSite.{u}) {S T : B.Scheme} (f : T ⟶ S) (x : GeometricPoint T.obj)
   (A : Type uA) [Category.{vA} A] [HasColimitsOfSize.{u, u} A] [HasProducts.{u} A]
@@ -123,7 +126,7 @@ public theorem smallEtalePullbackSheafFiberIso_germ
   let p := geometricPointSitePoint B S.obj S.property (x.map (B.inclusion.map f))
   let q := geometricPointSitePoint B T.obj T.property x
   have : PreservesLimitsOfShape (Discrete PEmpty.{1}) u :=
-    Functor.preservesLimitsOfShape_pempty_of_isTerminal u
+    CategoryTheory.Functor.preservesLimitsOfShape_pempty_of_isTerminal u
       (SmallEtale.finalIsTerminal B S.obj S.property)
       ((SmallEtale.finalIsTerminal B S.obj S.property).isTerminalObj u)
   have : HasFiniteLimits (SmallEtale B S.obj S.property) :=
@@ -131,7 +134,7 @@ public theorem smallEtalePullbackSheafFiberIso_germ
   have : PreservesFiniteLimits u := preservesFiniteLimits_of_preservesTerminal_and_pullbacks u
   have : RepresentablyFlat u := flat_of_preservesFiniteLimits u
   let eFiber : p.fiber ≅ u ⋙ q.fiber := geometricPointFiberBaseChangeIso B f x
-  let eElements := CategoryOfElements.equivalenceOfNatIso eFiber
+  let eElements := CategoryTheory.CategoryOfElements.equivalenceOfNatIso eFiber
   have : InitiallySmall.{u} (u ⋙ q.fiber).Elements :=
     ⟨_, inferInstance, fromInitialModel.{u} p.fiber.Elements ⋙ eElements.functor,
       @Functor.initial_comp_equivalence _ _ _ _ _ _ (fromInitialModel.{u} p.fiber.Elements)
@@ -141,7 +144,7 @@ public theorem smallEtalePullbackSheafFiberIso_germ
   have : HasColimitsOfShape (u ⋙ q.fiber).Elementsᵒᵖ A :=
     hasColimitsOfShape_of_finallySmall _ _
   let eComap := q.sheafFiberComapIso u (CoverPreserving.of_isContinuous u J K) A
-  let eStalk := CategoryOfElements.sheafColimIsoOfNatIsoOfCoefficients (A := A) J eFiber
+  let eStalk := CategoryTheory.CategoryOfElements.sheafColimIsoOfNatIsoOfCoefficients (A := A) J eFiber
   let G := (u.sheafPullback A J K).obj F
   let η := ((u.sheafAdjunctionContinuous A J K).unit.app F).hom.app (op V.obj)
   change (η ≫ G.obj.map a.op) ≫
@@ -158,8 +161,8 @@ public theorem smallEtalePullbackSheafFiberIso_germ
       eqToHom (smallEtaleBaseChange_toScheme_obj_eq B f V.obj) ≫
         B.inclusion.map (pullback.fst V.obj.obj.hom f) = V.val.val
     simpa using ha
-  have hstalk := CategoryOfElements.ι_sheafColimIsoOfNatIsoOfCoefficients_hom (A := A) J eFiber F V
-  have hcomap := Point.toSheafFiber_sheafFiberComapIso_hom q u
+  have hstalk := CategoryTheory.CategoryOfElements.ι_sheafColimIsoOfNatIsoOfCoefficients_hom (A := A) J eFiber F V
+  have hcomap := CategoryTheory.GrothendieckTopology.Point.toSheafFiber_sheafFiberComapIso_hom q u
     (CoverPreserving.of_isContinuous u J K) F V.obj
     (eFiber.hom.app V.obj V.val)
   have hw := q.toPresheafFiber_w a U.val G.obj
@@ -197,3 +200,4 @@ public theorem etaleStalkSmallEtalePullObjIso_germ
 end AlgebraicGeometry
 
 end
+end Stacks

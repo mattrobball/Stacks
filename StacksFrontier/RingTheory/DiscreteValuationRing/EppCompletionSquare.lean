@@ -63,9 +63,11 @@ the limit through `AdicCompletion.liftRingHom` gives `A^ → B^` directly.
 
 @[expose] public section
 
+namespace Stacks
 namespace IsDiscreteValuationRing
+open scoped _root_.IsDiscreteValuationRing
 
-open IsLocalRing
+open _root_.IsLocalRing
 
 section Truncations
 
@@ -196,7 +198,7 @@ because `A → A^` carries one to one (`irreducible_algebraMap_adicCompletion`) 
 sends that to `of (algebraMap A B π)`, which is nonzero since `A → B` and `B → B^` are both
 injective. -/
 theorem injective_adicCompletionMap : Function.Injective (adicCompletionMap A B) := by
-  obtain ⟨π, hπprime⟩ := exists_prime A
+  obtain ⟨π, hπprime⟩ := IsDiscreteValuationRing.exists_prime A
   have hπ : Irreducible π := hπprime.irreducible
   have hπA : Irreducible (algebraMap A (AdicCompletion (maximalIdeal A) A) π) :=
     irreducible_algebraMap_adicCompletion A hπ
@@ -268,17 +270,17 @@ theorem ramificationIdx_adicCompletionMap :
           Stacks.DiscreteValuationRing.Ramification.ramificationIdx A B := by
   let _ := algebraAdicCompletion A B
   let _ := faithfulSMul_adicCompletionMap A B
-  obtain ⟨π, hπprime⟩ := exists_prime A
+  obtain ⟨π, hπprime⟩ := IsDiscreteValuationRing.exists_prime A
   have hπ : Irreducible π := hπprime.irreducible
-  obtain ⟨πB, hπBprime⟩ := exists_prime B
+  obtain ⟨πB, hπBprime⟩ := IsDiscreteValuationRing.exists_prime B
   have hπB : Irreducible πB := hπBprime.irreducible
   -- factor the image of `π` in `B` as a unit times a power of `π_B`, the exponent being `e(B/A)`
   obtain ⟨k, u, hku⟩ :=
-    eq_unit_mul_pow_irreducible (algebraMap_ne_zero_of_irreducible A B hπ) hπB
+    IsDiscreteValuationRing.eq_unit_mul_pow_irreducible (algebraMap_ne_zero_of_irreducible A B hπ) hπB
   have hk : k = Stacks.DiscreteValuationRing.Ramification.ramificationIdx A B := by
     have h := Stacks.DiscreteValuationRing.Ramification.addVal_algebraMap_eq_ramificationIdx A B π
       hπ
-    rw [hku, addVal_def' u hπB k] at h
+    rw [hku, IsDiscreteValuationRing.addVal_def' u hπB k] at h
     exact_mod_cast h
   -- transport the factorisation to `B^` and read off the valuation
   have hval := Stacks.DiscreteValuationRing.Ramification.addVal_algebraMap_eq_ramificationIdx
@@ -290,9 +292,9 @@ theorem ramificationIdx_adicCompletionMap :
       (algebraMap A (AdicCompletion (maximalIdeal A) A) π)
       = algebraMap B (AdicCompletion (maximalIdeal B) B) (algebraMap A B π) :=
     adicCompletionMap_of A B π
-  have hvalk : addVal (AdicCompletion (maximalIdeal B) B)
+  have hvalk : IsDiscreteValuationRing.addVal (AdicCompletion (maximalIdeal B) B)
       (algebraMap B (AdicCompletion (maximalIdeal B) B) (algebraMap A B π)) = (k : ℕ∞) := by
-    refine addVal_def _
+    refine IsDiscreteValuationRing.addVal_def _
       (Units.map (algebraMap B (AdicCompletion (maximalIdeal B) B)).toMonoidHom u)
       (irreducible_algebraMap_adicCompletion B hπB) k ?_
     rw [hku, map_mul, map_pow, Units.coe_map]
@@ -529,3 +531,4 @@ theorem tame_adicCompletionMap
 end ResidueSquare
 
 end IsDiscreteValuationRing
+end Stacks

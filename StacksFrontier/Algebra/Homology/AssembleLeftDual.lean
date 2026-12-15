@@ -61,15 +61,17 @@ component `ηₙ` on each summand `K^n ⊗ L^{-n}` and the separation of the deg
 * [Stacks Project, Tag 0FPR](https://stacks.math.columbia.edu/tag/0FPR)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory Limits MonoidalCategory GradedObject
-open CategoryTheory.GradedObject.Monoidal
-open HomologicalComplex
+open _root_.CategoryTheory Limits MonoidalCategory GradedObject
+open _root_.CategoryTheory.GradedObject.Monoidal
+open _root_.HomologicalComplex
 
 universe v u
 
 namespace CochainComplex
+open scoped _root_.CochainComplex
 
 variable {C : Type u} [Category.{v} C] [MonoidalCategory C] [Preadditive C]
   [MonoidalPreadditive C] [HasZeroObject C]
@@ -85,9 +87,9 @@ omit [∀ (X₁ X₂ X₃ X₄ : GradedObject ℤ C), GradedObject.HasTensor₄O
 @[sga "4 XVII 1.1.10"]
 theorem ιTensorObj_d_koszul (K L : CochainComplex C ℤ) (a b j a' b' j' : ℤ)
     (h : a + b = j) (ha : a + 1 = a') (hb : b + 1 = b') (hj : j + 1 = j') :
-    ιTensorObj K L a b j h ≫ (K ⊗ L).d j j' =
-      (K.d a a' ▷ L.X b) ≫ ιTensorObj K L a' b j' (by omega) +
-        a.negOnePow • ((K.X a ◁ L.d b b') ≫ ιTensorObj K L a b' j' (by omega)) := by
+    HomologicalComplex.ιTensorObj K L a b j h ≫ (K ⊗ L).d j j' =
+      (K.d a a' ▷ L.X b) ≫ HomologicalComplex.ιTensorObj K L a' b j' (by omega) +
+        a.negOnePow • ((K.X a ◁ L.d b b') ≫ HomologicalComplex.ιTensorObj K L a b' j' (by omega)) := by
   subst ha hb hj
   have hd : (K ⊗ L).d j (j + 1) =
       mapBifunctor.D₁ K L (curriedTensor C) (ComplexShape.up ℤ) j (j + 1) +
@@ -124,13 +126,13 @@ abbrev IsEvaluationCocycle : Prop :=
 
 /-- The part of the differential applied to `ηₙ` that differentiates the first factor. -/
 noncomputable def coevD₁ (n : ℤ) : 𝟙_ C ⟶ (K ⊗ L).X 1 :=
-  (p n).coevaluation' ≫ (K.d n (n + 1) ▷ L.X (-n)) ≫ ιTensorObj K L (n + 1) (-n) 1 (by omega)
+  (p n).coevaluation' ≫ (K.d n (n + 1) ▷ L.X (-n)) ≫ HomologicalComplex.ιTensorObj K L (n + 1) (-n) 1 (by omega)
 
 /-- The part of the differential applied to `ηₙ` that differentiates the second factor, landing
 in the summand indexed by `(n, -m)` for `m + 1 = n`. -/
 noncomputable def coevD₂ (n m : ℤ) (h : m + 1 = n) : 𝟙_ C ⟶ (K ⊗ L).X 1 :=
   (n.negOnePow : ℤˣ) • ((p n).coevaluation' ≫ (K.X n ◁ L.d (-n) (-m)) ≫
-    ιTensorObj K L n (-m) 1 (by omega))
+    HomologicalComplex.ιTensorObj K L n (-m) 1 (by omega))
 
 omit [∀ (X₁ X₂ X₃ X₄ : GradedObject ℤ C), GradedObject.HasTensor₄ObjExt X₁ X₂ X₃ X₄] in
 /-- The second-factor term does not depend on which proof of `m + 1 = n` names its summand. -/
@@ -143,7 +145,7 @@ omit [∀ (X₁ X₂ X₃ X₄ : GradedObject ℤ C), GradedObject.HasTensor₄O
 /-- The differential applied to the `n`-th degreewise coevaluation splits into its two
 summands. -/
 theorem coev_ι_comp_d (n : ℤ) :
-    (p n).coevaluation' ≫ ιTensorObj K L n (-n) 0 (by omega) ≫ (K ⊗ L).d 0 1 =
+    (p n).coevaluation' ≫ HomologicalComplex.ιTensorObj K L n (-n) 0 (by omega) ≫ (K ⊗ L).d 0 1 =
       coevD₁ K L p n + coevD₂ K L p n (n - 1) (by omega) := by
   rw [ιTensorObj_d_koszul K L n (-n) 0 (n + 1) (-(n - 1)) 1 (by omega) rfl (by omega) (by omega),
     Preadditive.comp_add, Linear.comp_units_smul, coevD₁, coevD₂]
@@ -180,19 +182,19 @@ degreewise ones is killed by the differential of `K ⊗ L`. -/
 theorem totalCoev_comp_d
     (hK : ∀ m, m ∉ s → IsZero (K.X m)) (hL : ∀ m, m ∉ s → IsZero (L.X (-m)))
     (hη : IsCoevaluationCocycle K L p) (j : ℤ) :
-    totalCoev K.X L.X s p ≫ (K ⊗ L).d 0 j = 0 := by
+    CategoryTheory.GradedObject.Monoidal.totalCoev K.X L.X s p ≫ (K ⊗ L).d 0 j = 0 := by
   classical
   by_cases hj : (ComplexShape.up ℤ).Rel 0 j
   swap
-  · exact (congrArg (fun x => totalCoev K.X L.X s p ≫ x)
+  · exact (congrArg (fun x => CategoryTheory.GradedObject.Monoidal.totalCoev K.X L.X s p ≫ x)
       ((K ⊗ L).shape 0 j hj)).trans comp_zero
   have hj' : (0 : ℤ) + 1 = j := hj
   obtain rfl : j = 1 := by omega
-  have expand : totalCoev K.X L.X s p ≫ (K ⊗ L).d 0 1 =
-      ∑ n ∈ s, ((p n).coevaluation' ≫ ιTensorObj K L n (-n) 0 (by omega)) ≫ (K ⊗ L).d 0 1 :=
+  have expand : CategoryTheory.GradedObject.Monoidal.totalCoev K.X L.X s p ≫ (K ⊗ L).d 0 1 =
+      ∑ n ∈ s, ((p n).coevaluation' ≫ HomologicalComplex.ιTensorObj K L n (-n) 0 (by omega)) ≫ (K ⊗ L).d 0 1 :=
     Preadditive.sum_comp s _ _
   have step : ∀ n ∈ s,
-      ((p n).coevaluation' ≫ ιTensorObj K L n (-n) 0 (by omega)) ≫ (K ⊗ L).d 0 1 =
+      ((p n).coevaluation' ≫ HomologicalComplex.ιTensorObj K L n (-n) 0 (by omega)) ≫ (K ⊗ L).d 0 1 =
         coevD₁ K L p n + coevD₂ K L p n (n - 1) (by omega) :=
     fun n _ => (Category.assoc _ _ _).trans (coev_ι_comp_d K L p n)
   have h1 : ∑ n ∈ s, coevD₂ K L p n (n - 1) (by omega) =
@@ -218,18 +220,18 @@ theorem totalCoev_comp_d
 /-- A morphism `𝟙 ⟶ (K ⊗ L)^0` killed by the differential, as a morphism of complexes
 `𝟙 ⟶ K ⊗ L`. It is concentrated in degree zero, where it is the given morphism read through the
 identification of the unit of complexes with the unit of graded objects. -/
-noncomputable def coevaluationHomOf (coev : 𝟙_ C ⟶ tensorObj K.X L.X 0)
+noncomputable def coevaluationHomOf (coev : 𝟙_ C ⟶ Monoidal.tensorObj K.X L.X 0)
     (hd : ∀ j, coev ≫ (K ⊗ L).d 0 j = 0) :
     𝟙_ (CochainComplex C ℤ) ⟶ K ⊗ L where
-  f j := (tensorUnitIso C (ComplexShape.up ℤ)).inv j ≫ gradedCoevOf K.X L.X coev j
+  f j := (tensorUnitIso C (ComplexShape.up ℤ)).inv j ≫ CategoryTheory.GradedObject.Monoidal.gradedCoevOf K.X L.X coev j
   comm' i j hij := by
     obtain rfl : i + 1 = j := hij
     rw [show (𝟙_ (CochainComplex C ℤ)).d i (i + 1) = 0 from
       single_obj_d (ComplexShape.up ℤ) 0 (𝟙_ C) i (i + 1), zero_comp]
     by_cases hi : i = 0
     · subst hi
-      have h0 : gradedCoevOf K.X L.X coev 0 ≫ (K ⊗ L).d 0 (0 + 1) = 0 := by
-        rw [gradedCoevOf_zero]
+      have h0 : CategoryTheory.GradedObject.Monoidal.gradedCoevOf K.X L.X coev 0 ≫ (K ⊗ L).d 0 (0 + 1) = 0 := by
+        rw [CategoryTheory.GradedObject.Monoidal.gradedCoevOf_zero]
         exact (Category.assoc _ _ _).trans
           ((congrArg (fun x => tensorUnit₀.hom ≫ x) (hd (0 + 1))).trans comp_zero)
       exact (Category.assoc _ _ _).trans
@@ -244,7 +246,7 @@ noncomputable def coevaluationHom
     (hK : ∀ m, m ∉ s → IsZero (K.X m)) (hL : ∀ m, m ∉ s → IsZero (L.X (-m)))
     (hη : IsCoevaluationCocycle K L p) :
     𝟙_ (CochainComplex C ℤ) ⟶ K ⊗ L :=
-  coevaluationHomOf K L (totalCoev K.X L.X s p) (totalCoev_comp_d K L p s hK hL hη)
+  coevaluationHomOf K L (CategoryTheory.GradedObject.Monoidal.totalCoev K.X L.X s p) (totalCoev_comp_d K L p s hK hL hη)
 
 /-- In degree zero, `coevaluationHom` is the sum of the degreewise coevaluations. -/
 theorem coevaluationHom_f_zero
@@ -252,9 +254,9 @@ theorem coevaluationHom_f_zero
     (hη : IsCoevaluationCocycle K L p) :
     (coevaluationHom K L p s hK hL hη).f 0 =
       (tensorUnitIso C (ComplexShape.up ℤ)).inv 0 ≫ tensorUnit₀.hom ≫
-        ∑ n ∈ s, (p n).coevaluation' ≫ ιTensorObj K L n (-n) 0 (by omega) :=
+        ∑ n ∈ s, (p n).coevaluation' ≫ HomologicalComplex.ιTensorObj K L n (-n) 0 (by omega) :=
   congrArg (fun x => (tensorUnitIso C (ComplexShape.up ℤ)).inv 0 ≫ x)
-    (gradedCoev_zero K.X L.X s p)
+    (CategoryTheory.GradedObject.Monoidal.gradedCoev_zero K.X L.X s p)
 
 end
 
@@ -263,14 +265,14 @@ section
 variable (K L : CochainComplex C ℤ) (p : ∀ n : ℤ, ExactPairing (K.X n) (L.X (-n)))
 
 /-- The summed evaluation `∑ εₙ` out of the degree-zero part of `L ⊗ K`. -/
-noncomputable def evalZero : (L ⊗ K).X 0 ⟶ 𝟙_ C := totalEval K.X L.X p
+noncomputable def evalZero : (L ⊗ K).X 0 ⟶ 𝟙_ C := CategoryTheory.GradedObject.Monoidal.totalEval K.X L.X p
 
 omit [∀ (X₁ X₂ X₃ X₄ : GradedObject ℤ C), GradedObject.HasTensor₄ObjExt X₁ X₂ X₃ X₄] in
 /-- On the summand `L^{-m} ⊗ K^m` the summed evaluation is the degreewise evaluation `εₘ`. -/
 theorem ι_evalZero (m : ℤ) :
-    ιTensorObj L K (-m) m 0 (by omega) ≫ evalZero K L p = (p m).evaluation' := by
-  change GradedObject.Monoidal.ιTensorObj L.X K.X (-m) m 0 (by omega) ≫ totalEval K.X L.X p = _
-  rw [totalEval, ι_tensorObjDesc]
+    HomologicalComplex.ιTensorObj L K (-m) m 0 (by omega) ≫ evalZero K L p = (p m).evaluation' := by
+  change GradedObject.Monoidal.ιTensorObj L.X K.X (-m) m 0 (by omega) ≫ CategoryTheory.GradedObject.Monoidal.totalEval K.X L.X p = _
+  rw [CategoryTheory.GradedObject.Monoidal.totalEval, ι_tensorObjDesc]
   simp
 
 omit [∀ (X₁ X₂ X₃ X₄ : GradedObject ℤ C), GradedObject.HasTensor₄ObjExt X₁ X₂ X₃ X₄] in
@@ -294,7 +296,7 @@ theorem d_comp_evalZero (hε : IsEvaluationCocycle K L p) (i : ℤ) :
 
 /-- The degree-`j` component of the summed evaluation `L ⊗ K ⟶ 𝟙`. -/
 noncomputable def evalF (j : ℤ) : (L ⊗ K).X j ⟶ (𝟙_ (CochainComplex C ℤ)).X j :=
-  gradedEval K.X L.X p j ≫ (tensorUnitIso C (ComplexShape.up ℤ)).hom j
+  CategoryTheory.GradedObject.Monoidal.gradedEval K.X L.X p j ≫ (tensorUnitIso C (ComplexShape.up ℤ)).hom j
 
 /-- Outside degree zero the evaluation vanishes, the unit complex being concentrated there. -/
 theorem evalF_eq_zero {j : ℤ} (hj : j ≠ 0) : evalF K L p j = 0 :=
@@ -305,7 +307,7 @@ the two units. -/
 theorem evalF_zero : evalF K L p 0 =
     evalZero K L p ≫ tensorUnit₀.inv ≫ (tensorUnitIso C (ComplexShape.up ℤ)).hom 0 :=
   (congrArg (fun x => x ≫ (tensorUnitIso C (ComplexShape.up ℤ)).hom 0)
-    (gradedEval_zero K.X L.X p)).trans (Category.assoc _ _ _)
+    (CategoryTheory.GradedObject.Monoidal.gradedEval_zero K.X L.X p)).trans (Category.assoc _ _ _)
 
 /-- The summed evaluation kills the differential in every degree. -/
 theorem d_comp_evalF (hε : IsEvaluationCocycle K L p) (i j : ℤ) :
@@ -327,9 +329,9 @@ noncomputable def evaluationHom (hε : IsEvaluationCocycle K L p) :
 /-- In degree zero, `evaluationHom` restricts on the summand `L^{-m} ⊗ K^m` to the degreewise
 evaluation `εₘ`. -/
 theorem ι_evaluationHom_f_zero (hε : IsEvaluationCocycle K L p) (m : ℤ) :
-    ιTensorObj L K (-m) m 0 (by omega) ≫ (evaluationHom K L p hε).f 0 =
+    HomologicalComplex.ιTensorObj L K (-m) m 0 (by omega) ≫ (evaluationHom K L p hε).f 0 =
       (p m).evaluation' ≫ tensorUnit₀.inv ≫ (tensorUnitIso C (ComplexShape.up ℤ)).hom 0 := by
-  change ιTensorObj L K (-m) m 0 (by omega) ≫ evalF K L p 0 = _
+  change HomologicalComplex.ιTensorObj L K (-m) m 0 (by omega) ≫ evalF K L p 0 = _
   rw [evalF_zero, ← Category.assoc, ι_evalZero]
 
 end
@@ -347,17 +349,17 @@ noncomputable def exactPairingOfDegreewise (K L : CochainComplex C ℤ)
   letI := CochainComplex.forgetMonoidal (C := C)
   letI : ExactPairing ((HomologicalComplex.forget C (ComplexShape.up ℤ)).obj K)
       ((HomologicalComplex.forget C (ComplexShape.up ℤ)).obj L) :=
-    GradedObject.Monoidal.exactPairingOfDegreewise K.X L.X s p hK hL
+    CategoryTheory.GradedObject.Monoidal.exactPairingOfDegreewise K.X L.X s p hK hL
   ExactPairing.ofFaithful (HomologicalComplex.forget C (ComplexShape.up ℤ))
     (evaluationHom K L p hε) (coevaluationHom K L p s hK hL hη)
     (by
       ext j
       exact (Category.id_comp
-        (gradedEval K.X L.X p j ≫ (tensorUnitIso C (ComplexShape.up ℤ)).hom j)).symm)
+        (CategoryTheory.GradedObject.Monoidal.gradedEval K.X L.X p j ≫ (tensorUnitIso C (ComplexShape.up ℤ)).hom j)).symm)
     (by
       ext j
       exact congrArg (fun x => (tensorUnitIso C (ComplexShape.up ℤ)).inv j ≫ x)
-        (Category.comp_id (gradedCoev K.X L.X s p j)).symm)
+        (Category.comp_id (CategoryTheory.GradedObject.Monoidal.gradedCoev K.X L.X s p j)).symm)
 
 section Components
 
@@ -365,7 +367,7 @@ variable (K L : CochainComplex C ℤ) (p : ∀ n : ℤ, ExactPairing (K.X n) (L.
 
 /-- The differential of `K ⊗ L` from degree zero to degree one, as a morphism
 `tensorObj K.X L.X 0 ⟶ tensorObj K.X L.X 1` of the underlying graded objects. -/
-noncomputable def dZeroOne : tensorObj K.X L.X 0 ⟶ tensorObj K.X L.X 1 := (K ⊗ L).d 0 1
+noncomputable def dZeroOne : Monoidal.tensorObj K.X L.X 0 ⟶ Monoidal.tensorObj K.X L.X 1 := (K ⊗ L).d 0 1
 
 omit [∀ (X₁ X₂ X₃ X₄ : GradedObject ℤ C), GradedObject.HasTensor₄ObjExt X₁ X₂ X₃ X₄] in
 /-- The restriction of `dZeroOne` to the summand `K^c ⊗ L^{-c}`: the first factor is
@@ -384,11 +386,11 @@ sum of the projection onto `K^n ⊗ L^{-n}` differentiated in the first factor a
 Koszul sign `(-1)^{n+1}`, the projection onto `K^{n+1} ⊗ L^{-(n+1)}` differentiated in the
 second. -/
 theorem dZeroOne_comp_πTensorObj (n : ℤ) :
-    dZeroOne K L ≫ GradedObject.Monoidal.πTensorObj K.X L.X (n + 1) (-n) 1 (by omega) =
-      GradedObject.Monoidal.πTensorObj K.X L.X n (-n) 0 (by omega) ≫
+    dZeroOne K L ≫ CategoryTheory.GradedObject.Monoidal.πTensorObj K.X L.X (n + 1) (-n) 1 (by omega) =
+      CategoryTheory.GradedObject.Monoidal.πTensorObj K.X L.X n (-n) 0 (by omega) ≫
           (K.d n (n + 1) ▷ L.X (-n)) +
         ((n + 1).negOnePow : ℤˣ) •
-          (GradedObject.Monoidal.πTensorObj K.X L.X (n + 1) (-(n + 1)) 0 (by omega) ≫
+          (CategoryTheory.GradedObject.Monoidal.πTensorObj K.X L.X (n + 1) (-(n + 1)) 0 (by omega) ≫
             (K.X (n + 1) ◁ L.d (-(n + 1)) (-n))) := by
   refine GradedObject.Monoidal.tensorObj_ext _ _ (fun c d hcd => ?_)
   obtain rfl : d = -c := by omega
@@ -398,47 +400,47 @@ theorem dZeroOne_comp_πTensorObj (n : ℤ) :
     Preadditive.comp_add, Linear.comp_units_smul]
   rcases eq_or_ne c n with rfl | hc
   · subst hb'
-    rw [GradedObject.Monoidal.ιTensorObj_πTensorObj_self,
-      GradedObject.Monoidal.ιTensorObj_πTensorObj_ne K.X L.X (c + 1) (-c) c (-c + 1) 1
+    rw [CategoryTheory.GradedObject.Monoidal.ιTensorObj_πTensorObj_self,
+      CategoryTheory.GradedObject.Monoidal.ιTensorObj_πTensorObj_ne K.X L.X (c + 1) (-c) c (-c + 1) 1
         (by omega) (by omega) (by omega),
-      GradedObject.Monoidal.ιTensorObj_πTensorObj_self_assoc,
-      GradedObject.Monoidal.ιTensorObj_πTensorObj_ne_assoc K.X L.X (c + 1) (-(c + 1)) c (-c) 0
+      CategoryTheory.GradedObject.Monoidal.ιTensorObj_πTensorObj_self_assoc,
+      CategoryTheory.GradedObject.Monoidal.ιTensorObj_πTensorObj_ne_assoc K.X L.X (c + 1) (-(c + 1)) c (-c) 0
         (by omega) (by omega) (by omega)]
     simp
   · rcases eq_or_ne c (n + 1) with rfl | hc'
     · obtain rfl : b' = -n := by omega
-      rw [GradedObject.Monoidal.ιTensorObj_πTensorObj_ne K.X L.X (n + 1) (-n) (n + 1 + 1)
+      rw [CategoryTheory.GradedObject.Monoidal.ιTensorObj_πTensorObj_ne K.X L.X (n + 1) (-n) (n + 1 + 1)
           (-(n + 1)) 1 (by omega) (by omega) (by omega),
-        GradedObject.Monoidal.ιTensorObj_πTensorObj_self,
-        GradedObject.Monoidal.ιTensorObj_πTensorObj_ne_assoc K.X L.X n (-n) (n + 1) (-(n + 1)) 0
+        CategoryTheory.GradedObject.Monoidal.ιTensorObj_πTensorObj_self,
+        CategoryTheory.GradedObject.Monoidal.ιTensorObj_πTensorObj_ne_assoc K.X L.X n (-n) (n + 1) (-(n + 1)) 0
           (by omega) (by omega) (by omega),
-        GradedObject.Monoidal.ιTensorObj_πTensorObj_self_assoc]
+        CategoryTheory.GradedObject.Monoidal.ιTensorObj_πTensorObj_self_assoc]
       simp
     · subst hb'
-      rw [GradedObject.Monoidal.ιTensorObj_πTensorObj_ne K.X L.X (n + 1) (-n) (c + 1) (-c) 1
+      rw [CategoryTheory.GradedObject.Monoidal.ιTensorObj_πTensorObj_ne K.X L.X (n + 1) (-n) (c + 1) (-c) 1
           (by omega) (by omega) (by omega),
-        GradedObject.Monoidal.ιTensorObj_πTensorObj_ne K.X L.X (n + 1) (-n) c (-c + 1) 1
+        CategoryTheory.GradedObject.Monoidal.ιTensorObj_πTensorObj_ne K.X L.X (n + 1) (-n) c (-c + 1) 1
           (by omega) (by omega) (by omega),
-        GradedObject.Monoidal.ιTensorObj_πTensorObj_ne_assoc K.X L.X n (-n) c (-c) 0
+        CategoryTheory.GradedObject.Monoidal.ιTensorObj_πTensorObj_ne_assoc K.X L.X n (-n) c (-c) 0
           (by omega) (by omega) (by omega),
-        GradedObject.Monoidal.ιTensorObj_πTensorObj_ne_assoc K.X L.X (n + 1) (-(n + 1)) c (-c) 0
+        CategoryTheory.GradedObject.Monoidal.ιTensorObj_πTensorObj_ne_assoc K.X L.X (n + 1) (-(n + 1)) c (-c) 0
           (by omega) (by omega) (by omega)]
       simp
 
 /-- Morphisms `𝟙 ⟶ tensorObj K.X L.X 1` into the degree-one part of `K ⊗ L` are determined by
 their projections onto the summands `K^u ⊗ L^v`. -/
 def IsSeparatedDegOne : Prop :=
-  ∀ f g : 𝟙_ C ⟶ tensorObj K.X L.X 1,
+  ∀ f g : 𝟙_ C ⟶ Monoidal.tensorObj K.X L.X 1,
     (∀ (u v : ℤ) (h : u + v = 1),
-      f ≫ GradedObject.Monoidal.πTensorObj K.X L.X u v 1 h =
-        g ≫ GradedObject.Monoidal.πTensorObj K.X L.X u v 1 h) → f = g
+      f ≫ CategoryTheory.GradedObject.Monoidal.πTensorObj K.X L.X u v 1 h =
+        g ≫ CategoryTheory.GradedObject.Monoidal.πTensorObj K.X L.X u v 1 h) → f = g
 
 omit [∀ (X₁ X₂ X₃ X₄ : GradedObject ℤ C), GradedObject.HasTensor₄ObjExt X₁ X₂ X₃ X₄] in
 /-- A morphism `𝟙 ⟶ tensorObj K.X L.X 0` whose component on each summand `K^n ⊗ L^{-n}` is `ηₙ`
 is killed by the differential of `K ⊗ L`, given the chain-map condition `hη` and the separation
 of the degree-one part. -/
-theorem comp_d_eq_zero_of_isAssembledCoev (coev : 𝟙_ C ⟶ tensorObj K.X L.X 0)
-    (hc : GradedObject.Monoidal.IsAssembledCoev K.X L.X p coev)
+theorem comp_d_eq_zero_of_isAssembledCoev (coev : 𝟙_ C ⟶ Monoidal.tensorObj K.X L.X 0)
+    (hc : CategoryTheory.GradedObject.Monoidal.IsAssembledCoev K.X L.X p coev)
     (hsep : IsSeparatedDegOne K L) (hη : IsCoevaluationCocycle K L p) (j : ℤ) :
     coev ≫ (K ⊗ L).d 0 j = 0 := by
   by_cases hj : (ComplexShape.up ℤ).Rel 0 j
@@ -459,26 +461,26 @@ theorem comp_d_eq_zero_of_isAssembledCoev (coev : 𝟙_ C ⟶ tensorObj K.X L.X 
 hold, then `coev` and `ε = ∑ εₙ` exhibit `L` as a dual of `K` in the monoidal category of
 complexes. -/
 @[instance_reducible]
-noncomputable def exactPairingOfComponents (coev : 𝟙_ C ⟶ tensorObj K.X L.X 0)
-    (hc : GradedObject.Monoidal.IsAssembledCoev K.X L.X p coev)
+noncomputable def exactPairingOfComponents (coev : 𝟙_ C ⟶ Monoidal.tensorObj K.X L.X 0)
+    (hc : CategoryTheory.GradedObject.Monoidal.IsAssembledCoev K.X L.X p coev)
     (hsep : IsSeparatedDegOne K L) (hη : IsCoevaluationCocycle K L p)
     (hε : IsEvaluationCocycle K L p) :
     ExactPairing K L :=
   letI := CochainComplex.forgetMonoidal (C := C)
   letI : ExactPairing ((HomologicalComplex.forget C (ComplexShape.up ℤ)).obj K)
       ((HomologicalComplex.forget C (ComplexShape.up ℤ)).obj L) :=
-    GradedObject.Monoidal.exactPairingOfComponents K.X L.X p coev hc
+    CategoryTheory.GradedObject.Monoidal.exactPairingOfComponents K.X L.X p coev hc
   ExactPairing.ofFaithful (HomologicalComplex.forget C (ComplexShape.up ℤ))
     (evaluationHom K L p hε)
     (coevaluationHomOf K L coev (comp_d_eq_zero_of_isAssembledCoev K L p coev hc hsep hη))
     (by
       ext j
       exact (Category.id_comp
-        (gradedEval K.X L.X p j ≫ (tensorUnitIso C (ComplexShape.up ℤ)).hom j)).symm)
+        (CategoryTheory.GradedObject.Monoidal.gradedEval K.X L.X p j ≫ (tensorUnitIso C (ComplexShape.up ℤ)).hom j)).symm)
     (by
       ext j
       exact congrArg (fun x => (tensorUnitIso C (ComplexShape.up ℤ)).inv j ≫ x)
-        (Category.comp_id (gradedCoevOf K.X L.X coev j)).symm)
+        (Category.comp_id (CategoryTheory.GradedObject.Monoidal.gradedCoevOf K.X L.X coev j)).symm)
 
 end Components
 
@@ -554,11 +556,11 @@ degree-one part of `K ⊗ L` is separated, then `L` is a dual of `K` in the mono
 complexes. -/
 @[instance_reducible]
 noncomputable def exactPairingOfSignedTransposeOfComponents
-    (coev : 𝟙_ C ⟶ tensorObj K.X L.X 0)
-    (hc : GradedObject.Monoidal.IsAssembledCoev K.X L.X p coev)
+    (coev : 𝟙_ C ⟶ Monoidal.tensorObj K.X L.X 0)
+    (hc : CategoryTheory.GradedObject.Monoidal.IsAssembledCoev K.X L.X p coev)
     (hsep : IsSeparatedDegOne K L) (hd : IsSignedTranspose K L p) :
     ExactPairing K L :=
-  _root_.CochainComplex.exactPairingOfComponents K L p coev hc hsep
+  Stacks.CochainComplex.exactPairingOfComponents K L p coev hc hsep
     (isCoevaluationCocycle_of_signedTranspose K L p hd)
     (isEvaluationCocycle_of_signedTranspose K L p hd)
 
@@ -567,3 +569,4 @@ end SignedTranspose
 end CochainComplex
 
 end
+end Stacks

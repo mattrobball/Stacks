@@ -260,13 +260,15 @@ particular the effectivity clause of Stacks 04W6 is not asserted.
 * [Stacks Project, Tag 04M0](https://stacks.math.columbia.edu/tag/04M0)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u v
 
 namespace AlgebraicGeometry.Space.QuasiCoherentDescent
+open scoped _root_.AlgebraicGeometry
 
 /-! ### The semilinear calculus of a restriction map, on variables -/
 
@@ -302,7 +304,7 @@ theorem comp_restrictScalars_eq_restrictScalarsId' {R₀ : Type u} [Ring R₀] (
       (ModuleCat.restrictScalarsId' φ hφ).inv.app M :=
   eq_restrictScalarsId'_of_sect φ hφ _ h
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-! ### The bridge from the bundled reading to the written-out one -/
 
@@ -883,3 +885,4 @@ end CoverDense
 end AlgebraicGeometry.Space.QuasiCoherentDescent
 
 end
+end Stacks

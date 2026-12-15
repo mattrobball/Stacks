@@ -27,17 +27,19 @@ automorphisms of the geometric point on the stalk of the sheaf itself.
   compatibility.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u uA vA
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- An endomorphism of a geometric point is an endomorphism of its image under any morphism of
 schemes. -/
-def GeometricPoint.Hom.mapHom {X Y : Scheme.{u}} {x : GeometricPoint X} (a : GeometricPoint.Hom x x)
+def GeometricPoint.Hom.mapHom {X Y : AlgebraicGeometry.Scheme.{u}} {x : GeometricPoint X} (a : GeometricPoint.Hom x x)
     (g : X ⟶ Y) : GeometricPoint.Hom (x.map g) (x.map g) where
   hom := a.hom
   comm := by
@@ -97,3 +99,4 @@ theorem geometricPointStalkMap_comp_etaleStalkSmallEtalePullObjIso_hom
 end AlgebraicGeometry
 
 end
+end Stacks

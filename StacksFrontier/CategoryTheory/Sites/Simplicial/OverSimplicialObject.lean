@@ -85,9 +85,10 @@ categories, is not recorded here.
 * [Stacks Project, Tag 0D6Z](https://stacks.math.columbia.edu/tag/0D6Z)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory CategoryTheory.Limits Opposite
 
 universe u
 
@@ -159,8 +160,8 @@ into a simplicial object in the category whose objects are sites and whose morph
 morphisms of sites. -/
 @[stacks 09WL "part (1), each transition is a morphism of sites"]
 theorem isMorphismOfSites_pullbackMap {m n : SimplexCategory} (φ : m ⟶ n) :
-    (Over.pullback (U.map φ.op)).IsMorphismOfSites
-      (J.over (U.obj (op m))) (J.over (U.obj (op n))) :=
+    (Functor.IsMorphismOfSites (Over.pullback (U.map φ.op))
+      (J.over (U.obj (op m))) (J.over (U.obj (op n)))) :=
   StacksRelocalization.isMorphismOfSites_overPullback J (U.map φ.op)
 
 /-- **Stacks 09WL part (1).** The transition morphism of sites attached to an identity simplex
@@ -227,3 +228,4 @@ end SimplicialOver
 end CategoryTheory
 
 end
+end Stacks

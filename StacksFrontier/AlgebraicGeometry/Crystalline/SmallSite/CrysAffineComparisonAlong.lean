@@ -76,6 +76,7 @@ tag of its own.
 * [Stacks Project, Tag 07MF](https://stacks.math.columbia.edu/tag/07MF)
 -/
 
+namespace Stacks
 attribute [local instance high]
   CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
   CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
@@ -85,8 +86,8 @@ attribute [local instance high]
 
 @[expose] public section
 
-open CategoryTheory AlgebraicGeometry Opposite TopologicalSpace PresheafOfModules
-open scoped AlgebraicGeometry TensorProduct ChangeOfRings
+open _root_.CategoryTheory _root_.AlgebraicGeometry Opposite _root_.TopologicalSpace _root_.PresheafOfModules
+open scoped _root_.AlgebraicGeometry _root_.TensorProduct ChangeOfRings
 
 universe u
 
@@ -143,7 +144,7 @@ theorem crysSiteRestrict_comp {A B C : CrystallineThickening S} (g : A ⟶ B) (h
 /-- Restriction along the identity morphism is the identity. -/
 theorem crysSiteRestrict_id (A : CrystallineThickening S) (x : F.val.obj (op A)) :
     crysSiteRestrict F (𝟙 A) x = x :=
-  map_id_apply F.val (op A) x
+  PresheafOfModules.map_id_apply F.val (op A) x
 
 /-- **The sections of `ℱ` over an object and over its restriction to the whole of its ambient
 scheme agree.**  The structure morphism of the restriction to `⊤` is an isomorphism of
@@ -308,7 +309,7 @@ theorem crysAffineComparisonAlong_pullbackSection
     (h : (⊤ : B'.obj.thickening.target.scheme.Opens) ≤ g.hom.targetHom.hom ⁻¹ᵁ ⊤)
     (a : (crysAmbientSchemeModules F B).val.obj (op ⊤)) :
     (crysAffineComparisonAlong F g).val.app (op (g.hom.targetHom.hom ⁻¹ᵁ ⊤))
-        (Scheme.Modules.pullbackSection g.hom.targetHom.hom
+        (AlgebraicGeometry.Scheme.Modules.pullbackSection g.hom.targetHom.hom
           (crysAmbientSchemeModules F B) ⊤ ⊤ h a) =
       F.val.map (CrystallineThickening.restrictOpenMap g ⊤).op a := by
   have hθ : (ambientPullbackAdjunctionAlong g.hom).unit.app (crysAmbientSchemeModules F B) ≫
@@ -323,7 +324,7 @@ theorem crysAffineComparisonAlong_pullbackSection
     exact Equiv.apply_symm_apply _ _
   refine (congrArg (fun y ↦ (crysAffineComparisonAlong F g).val.app
       (op (g.hom.targetHom.hom ⁻¹ᵁ ⊤)) y) ?_).trans (congrArg (fun k ↦ k.val.app (op ⊤) a) hθ)
-  exact (Scheme.Modules.pullbackSection_top _ _ h a).trans
+  exact (AlgebraicGeometry.Scheme.Modules.pullbackSection_top _ _ h a).trans
     (ambientPullbackAdjunctionAlong_unit_app_val_app g.hom
       (crysAmbientSchemeModules F B) (op ⊤) a).symm
 
@@ -416,7 +417,7 @@ theorem isIso_crysAffineComparisonAlong (hF : IsSheafCrystal F) :
             (Thickening.ringRestrictionSheafStructureIso B.obj)).counit.app
             (moduleRestrictionSheaf F B)) ≫
         moduleComparisonSheaf F g :=
-    (Adjunction.leftAdjointUniq_hom_app_homEquiv_symm (crysPullbackAdjunctionAlong g.hom)
+    (CategoryTheory.Adjunction.leftAdjointUniq_hom_app_homEquiv_symm (crysPullbackAdjunctionAlong g.hom)
         (ambientPullbackAdjunctionAlong g.hom) _).trans
       (crysPullbackAdjunctionAlong_homEquiv_symm_moduleFMapSheaf F g)
   rw [← isIso_comp_left_iff ((Adjunction.leftAdjointUniq (crysPullbackAdjunctionAlong g.hom)
@@ -470,7 +471,7 @@ theorem bijective_crysAmbientComparisonAlongTop (hF : IsSheafCrystal F) :
 over the whole of `T'`. -/
 def crysAmbientPullbackSectionTopAlong (x : Γ(crysAmbientSchemeModules F B, ⊤)) :
     Γ((Scheme.Modules.pullback g.hom.targetHom.hom).obj (crysAmbientSchemeModules F B), ⊤) :=
-  Scheme.Modules.pullbackSection g.hom.targetHom.hom (crysAmbientSchemeModules F B) ⊤ ⊤
+  AlgebraicGeometry.Scheme.Modules.pullbackSection g.hom.targetHom.hom (crysAmbientSchemeModules F B) ⊤ ⊤
     (top_le_preimage_ambient g.hom) x
 
 /-- **The normalisation of the comparison map in the ambient spelling.** -/
@@ -478,7 +479,7 @@ theorem crysAmbientComparisonAlong_pullbackSection
     (h : (⊤ : B'.obj.thickening.target.scheme.Opens) ≤ g.hom.targetHom.hom ⁻¹ᵁ ⊤)
     (x : Γ(crysAmbientSchemeModules F B, ⊤)) :
     (crysAmbientComparisonAlong F g).app ⊤
-        (Scheme.Modules.pullbackSection g.hom.targetHom.hom
+        (AlgebraicGeometry.Scheme.Modules.pullbackSection g.hom.targetHom.hom
           (crysAmbientSchemeModules F B) ⊤ ⊤ h x) =
       crysAmbientModuleSection F B'
         (crysSiteRestrict F (crysRestrictOpenMapTop g) (crysSiteModuleSection F B x)) :=
@@ -534,3 +535,4 @@ end Crystalline.GlobalCrystallineSituation.SmallSite
 end
 
 end
+end Stacks

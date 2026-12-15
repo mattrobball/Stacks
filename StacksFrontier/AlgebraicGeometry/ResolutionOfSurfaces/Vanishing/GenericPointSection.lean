@@ -71,24 +71,26 @@ with the sheaf-theoretic assembly, not a further clause of the tag.
 * [Stacks Project, Tag 0B3S](https://stacks.math.columbia.edu/tag/0B3S)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory TopologicalSpace Opposite
+open _root_.CategoryTheory _root_.TopologicalSpace Opposite
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-! ### The open on which a global function vanishes -/
 
 /-- The union of the opens on which a global function restricts to zero. -/
-def vanishingOpen (X : Scheme.{u}) (s : Γ(X, ⊤)) : X.Opens :=
+def vanishingOpen (X : AlgebraicGeometry.Scheme.{u}) (s : Γ(X, ⊤)) : X.Opens :=
   ⨆ V : {V : X.Opens //
     (ConcreteCategory.hom (X.presheaf.map (homOfLE le_top : V ⟶ ⊤).op)) s = 0}, V.val
 
 /-- A global function restricts to zero on the union of the opens on which it restricts to
 zero: the restrictions agree locally, so the sheaf axiom identifies them. -/
-theorem res_vanishingOpen (X : Scheme.{u}) (s : Γ(X, ⊤)) :
+theorem res_vanishingOpen (X : AlgebraicGeometry.Scheme.{u}) (s : Γ(X, ⊤)) :
     (ConcreteCategory.hom
       (X.presheaf.map (homOfLE le_top : vanishingOpen X s ⟶ ⊤).op)) s = 0 := by
   refine TopCat.Presheaf.IsSheaf.section_ext
@@ -106,7 +108,7 @@ theorem res_vanishingOpen (X : Scheme.{u}) (s : Γ(X, ⊤)) :
 /-- A point at which the germ of a global function is zero lies in the open on which the
 function vanishes: the germ of a section of a presheaf is zero only if the section restricts to
 zero on some neighbourhood. -/
-theorem mem_vanishingOpen (X : Scheme.{u}) (s : Γ(X, ⊤)) {x : X}
+theorem mem_vanishingOpen (X : AlgebraicGeometry.Scheme.{u}) (s : Γ(X, ⊤)) {x : X}
     (hx : (ConcreteCategory.hom (X.presheaf.germ ⊤ x (by trivial))) s = 0) :
     x ∈ vanishingOpen X s := by
   have hx' : X.presheaf.germ ⊤ x (by trivial) s = X.presheaf.germ ⊤ x (by trivial) 0 := by
@@ -129,8 +131,8 @@ The weakly associated points of such a scheme are exactly those generic points
 (`AlgebraicGeometry.schemeWeaklyAssociatedPoints_eq_genericPoints_of_hasNoEmbeddedPoints`), so
 they all lie in the open on which the function vanishes, and restriction of sections to an open
 containing every weakly associated point is injective by [Stacks, Tag 0B3M]. -/
-theorem eq_zero_of_germ_genericPoints_eq_zero_of_hasNoEmbeddedPoints (X : Scheme.{u})
-    [IsLocallyNoetherian X] (hX : HasNoEmbeddedPoints X) (s : Γ(X, ⊤))
+theorem eq_zero_of_germ_genericPoints_eq_zero_of_hasNoEmbeddedPoints (X : AlgebraicGeometry.Scheme.{u})
+    [AlgebraicGeometry.IsLocallyNoetherian X] (hX : HasNoEmbeddedPoints X) (s : Γ(X, ⊤))
     (hs : ∀ x ∈ genericPoints X,
       (ConcreteCategory.hom (X.presheaf.germ ⊤ x (by trivial))) s = 0) :
     s = 0 := by
@@ -148,10 +150,10 @@ theorem eq_zero_of_germ_genericPoints_eq_zero_of_hasNoEmbeddedPoints (X : Scheme
 
 /-- [Stacks, Tag 0346] for the structure sheaf: a locally Noetherian scheme has no embedded
 points exactly when it satisfies Serre's condition `(S₁)`. -/
-theorem hasNoEmbeddedPoints_iff_hasPropertySk_one (X : Scheme.{u}) [IsLocallyNoetherian X] :
+theorem hasNoEmbeddedPoints_iff_hasPropertySk_one (X : AlgebraicGeometry.Scheme.{u}) [AlgebraicGeometry.IsLocallyNoetherian X] :
     HasNoEmbeddedPoints X ↔ HasPropertySk X 1 := by
   let F := SheafOfModules.unit X.ringCatSheaf
-  let : F.IsCoherent := by
+  let : (Root.SheafOfModules.IsCoherent F) := by
     dsimp [F]
     infer_instance
   rw [← structureSheaf_sheafHasPropertySk_one_iff X]
@@ -161,7 +163,7 @@ theorem hasNoEmbeddedPoints_iff_hasPropertySk_one (X : Scheme.{u}) [IsLocallyNoe
 /-- **The glue step of [Stacks, Tag 0AXA], in its `(S₁)` form.** On a locally Noetherian scheme
 satisfying Serre's condition `(S₁)`, a global function whose germ at the generic point of every
 irreducible component is zero is itself zero. -/
-theorem eq_zero_of_germ_genericPoints_eq_zero (X : Scheme.{u}) [IsLocallyNoetherian X]
+theorem eq_zero_of_germ_genericPoints_eq_zero (X : AlgebraicGeometry.Scheme.{u}) [AlgebraicGeometry.IsLocallyNoetherian X]
     (hX : HasPropertySk X 1) (s : Γ(X, ⊤))
     (hs : ∀ x ∈ genericPoints X,
       (ConcreteCategory.hom (X.presheaf.germ ⊤ x (by trivial))) s = 0) :
@@ -176,17 +178,18 @@ at the generic point of every irreducible component of `Z` is zero is itself zer
 `Z` satisfies Serre's condition `(S₁)` by [Stacks, Tag 0B3S], so it has no embedded points by
 [Stacks, Tag 0346], so its weakly associated points are its generic points, and restriction to
 the open on which the function vanishes is injective by [Stacks, Tag 0B3M]. -/
-theorem eq_zero_of_germ_genericPoints_eq_zero_of_isEffectiveCartierDivisor (X : Scheme.{u})
-    [IsLocallyNoetherian X] [IsNormal X] (I : X.IdealSheafData)
+theorem eq_zero_of_germ_genericPoints_eq_zero_of_isEffectiveCartierDivisor (X : AlgebraicGeometry.Scheme.{u})
+    [AlgebraicGeometry.IsLocallyNoetherian X] [IsNormal X] (I : X.IdealSheafData)
     (hI : Stacks.Divisors.IsEffectiveCartierDivisor I) (s : Γ(I.subscheme, ⊤))
     (hs : ∀ x ∈ genericPoints I.subscheme,
       (ConcreteCategory.hom (I.subscheme.presheaf.germ ⊤ x (by trivial))) s = 0) :
     s = 0 :=
-  have : IsLocallyNoetherian I.subscheme :=
-    LocallyOfFiniteType.isLocallyNoetherian I.subschemeι
+  have : AlgebraicGeometry.IsLocallyNoetherian I.subscheme :=
+    AlgebraicGeometry.LocallyOfFiniteType.isLocallyNoetherian I.subschemeι
   eq_zero_of_germ_genericPoints_eq_zero I.subscheme
     (isNormal_effectiveCartierDivisor_hasPropertySk_one X I hI) s hs
 
 end AlgebraicGeometry
 
 end
+end Stacks

@@ -143,6 +143,7 @@ declaration.
 * [Stacks Project, Proposition 60.21.3, Tag 07LG](https://stacks.math.columbia.edu/tag/07LG)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
 open CategoryTheory Opposite
@@ -150,6 +151,7 @@ open CategoryTheory Opposite
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- **The local model of an `α_p`-cover is free of rank `p`**, read on global sections: the ring
 map `C ⟶ Γ(Spec(C[z]/(z ^ p - c)), ⊤)` admits a basis of `p` elements, the powers of the adjoined
@@ -162,7 +164,7 @@ theorem hasFiniteBasis_alphaPCoverMap (p : ℕ) (hp : p ≠ 0) (C : Type u) [Com
 /-- **An `α_p`-cover is free of rank `p` on global sections.**  By definition it is identified
 with `Spec(C[z]/(z ^ p - c)) ⟶ Spec(C)` by isomorphisms of its source and of its target, and a
 basis of finite rank transports along such a square. -/
-theorem hasFiniteBasis_of_isAlphaPCover (p : ℕ) (hp : p ≠ 0) {X' X : Scheme.{u}} {f : X' ⟶ X}
+theorem hasFiniteBasis_of_isAlphaPCover (p : ℕ) (hp : p ≠ 0) {X' X : AlgebraicGeometry.Scheme.{u}} {f : X' ⟶ X}
     (hf : IsAlphaPCover p f) : HasFiniteBasis f.appTop.hom p := by
   obtain ⟨C, hC, -, c, e, e', he⟩ := hf
   let := hC
@@ -170,23 +172,23 @@ theorem hasFiniteBasis_of_isAlphaPCover (p : ℕ) (hp : p ≠ 0) {X' X : Scheme.
     (hasFiniteBasis_alphaPCoverMap p hp C c)
 
 /-- An isomorphism of schemes is free of rank `1` on global sections. -/
-private theorem hasFiniteBasis_appTop_one_of_isIso {X' X : Scheme.{u}} (f : X' ⟶ X) [IsIso f] :
+private theorem hasFiniteBasis_appTop_one_of_isIso {X' X : AlgebraicGeometry.Scheme.{u}} (f : X' ⟶ X) [IsIso f] :
     HasFiniteBasis f.appTop.hom 1 :=
-  have : IsIso f.appTop := inferInstanceAs (IsIso (Scheme.Γ.map f.op))
+  have : IsIso f.appTop := inferInstanceAs (IsIso (AlgebraicGeometry.Scheme.Γ.map f.op))
   hasFiniteBasis_of_bijective f.appTop.hom (ConcreteCategory.bijective_of_isIso f.appTop)
 
 /-- Ranks on global sections multiply along a composite of morphisms of schemes. -/
-private theorem hasFiniteBasis_appTop_comp {X'' X' X : Scheme.{u}} {g : X'' ⟶ X'} {h : X' ⟶ X}
+private theorem hasFiniteBasis_appTop_comp {X'' X' X : AlgebraicGeometry.Scheme.{u}} {g : X'' ⟶ X'} {h : X' ⟶ X}
     {m n : ℕ} (hh : HasFiniteBasis h.appTop.hom m) (hg : HasFiniteBasis g.appTop.hom n) :
     HasFiniteBasis (g ≫ h).appTop.hom (m * n) := by
-  rw [Scheme.Hom.comp_appTop]
+  rw [AlgebraicGeometry.Scheme.Hom.comp_appTop]
   exact hasFiniteBasis_comp _ _ m n hh hg
 
 /-- Free of rank `n` on global sections over an affine target gives constant degree `n`. -/
-private theorem hasConstantDegree_of_hasFiniteBasis_appTop {X' X : Scheme.{u}} [IsAffine X]
+private theorem hasConstantDegree_of_hasFiniteBasis_appTop {X' X : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsAffine X]
     {f : X' ⟶ X} {n : ℕ} (hn : HasFiniteBasis f.appTop.hom n) : HasConstantDegree f n := by
   intro x
-  refine ⟨⊤, isAffineOpen_top X, trivial, ?_⟩
+  refine ⟨⊤, AlgebraicGeometry.isAffineOpen_top X, trivial, ?_⟩
   have : Nonempty (↑(⊤ : X.Opens) : Type u) := ⟨⟨x, trivial⟩⟩
   have hn' : HasFiniteBasis (f.app ⊤).hom n := hn
   let _ := (f.app ⊤).hom.toAlgebra
@@ -198,7 +200,7 @@ private theorem hasConstantDegree_of_hasFiniteBasis_appTop {X' X : Scheme.{u}} [
 isomorphism, whose exponent is `n = 0`; each further stage multiplies the rank by `p` through
 `hasFiniteBasis_comp`. -/
 theorem exists_hasFiniteBasis_of_isAlphaPCoverComposite (p : ℕ) (hp : p ≠ 0)
-    {X' X : Scheme.{u}} {f : X' ⟶ X} (hf : IsAlphaPCoverComposite p f) :
+    {X' X : AlgebraicGeometry.Scheme.{u}} {f : X' ⟶ X} (hf : IsAlphaPCoverComposite p f) :
     ∃ n : ℕ, HasFiniteBasis f.appTop.hom (p ^ n) := by
   induction hf with
   | of_isIso e he =>
@@ -213,11 +215,11 @@ theorem exists_hasFiniteBasis_of_isAlphaPCoverComposite (p : ℕ) (hp : p ≠ 0)
 
 /-- **The target of an `α_p`-cover is affine**: it is isomorphic to the spectrum of `C`.  The
 companion of `AlgebraicGeometry.isAffine_source_of_isAlphaPCover`. -/
-theorem isAffine_target_of_isAlphaPCover {X' X : Scheme.{u}} {f : X' ⟶ X} (p : ℕ)
-    (hf : IsAlphaPCover p f) : IsAffine X := by
+theorem isAffine_target_of_isAlphaPCover {X' X : AlgebraicGeometry.Scheme.{u}} {f : X' ⟶ X} (p : ℕ)
+    (hf : IsAlphaPCover p f) : AlgebraicGeometry.IsAffine X := by
   obtain ⟨C, hC, -, c, e, -, -⟩ := hf
   let := hC
-  exact IsAffine.of_isIso e.hom
+  exact AlgebraicGeometry.IsAffine.of_isIso e.hom
 
 /-- **The target of a composition of `α_p`-covers with affine source is affine.**  The companion
 of `AlgebraicGeometry.isAffine_source_of_isAlphaPCoverComposite`, and the reason the
@@ -225,14 +227,14 @@ affineness hypothesis of `exists_hasConstantDegree_of_isAlphaPCoverComposite` co
 the situation of [Stacks, Tag 07Q9]: the target of an `α_p`-cover is the spectrum of `C`, so
 every intermediate scheme of a chain with at least one stage is affine, and the chain's base case
 is an isomorphism onto the target. -/
-theorem isAffine_target_of_isAlphaPCoverComposite (p : ℕ) {X' X : Scheme.{u}} {f : X' ⟶ X}
-    (hf : IsAlphaPCoverComposite p f) : IsAffine X' → IsAffine X := by
+theorem isAffine_target_of_isAlphaPCoverComposite (p : ℕ) {X' X : AlgebraicGeometry.Scheme.{u}} {f : X' ⟶ X}
+    (hf : IsAlphaPCoverComposite p f) : AlgebraicGeometry.IsAffine X' → AlgebraicGeometry.IsAffine X := by
   induction hf with
   | of_isIso e he =>
     intro h'
     let := he
     let := h'
-    exact IsAffine.of_isIso (inv e)
+    exact AlgebraicGeometry.IsAffine.of_isIso (inv e)
   | @comp X'' X' X g h hg hh ih =>
     intro _
     exact ih (isAffine_target_of_isAlphaPCover p hg)
@@ -243,7 +245,7 @@ target, which is the affine open `HasConstantDegree` asks for at every point, an
 free module on a basis indexed by `Fin (p ^ n)` is `p ^ n` because a point of the target makes
 the ring of sections nontrivial. -/
 theorem exists_hasConstantDegree_of_isAlphaPCoverComposite (p : ℕ) (hp : p ≠ 0)
-    {X' X : Scheme.{u}} [IsAffine X] {f : X' ⟶ X} (hf : IsAlphaPCoverComposite p f) :
+    {X' X : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsAffine X] {f : X' ⟶ X} (hf : IsAlphaPCoverComposite p f) :
     ∃ n : ℕ, HasConstantDegree f (p ^ n) := by
   obtain ⟨n, hn⟩ := exists_hasFiniteBasis_of_isAlphaPCoverComposite p hp hf
   exact ⟨n, hasConstantDegree_of_hasFiniteBasis_appTop hn⟩
@@ -260,7 +262,7 @@ This is the remark of [Stacks, Section 60.25] in the form [Stacks, Tag 07Q9] use
 degree, `AlgebraicGeometry.eq_of_hasConstantDegree_of_hasFiniteBasis` of
 `Crystalline/AlphaPCoverLocalChain07Q9.lean`; see the module documentation. -/
 theorem exists_hasFiniteBasis_app_of_isIteratedAlphaPCover (p : ℕ) (hp : p ≠ 0)
-    {X' X : Scheme.{u}} {f : X' ⟶ X} (hf : IsIteratedAlphaPCover p f) (x : X) :
+    {X' X : AlgebraicGeometry.Scheme.{u}} {f : X' ⟶ X} (hf : IsIteratedAlphaPCover p f) (x : X) :
     ∃ (U : X.Opens) (n : ℕ), x ∈ U ∧ HasFiniteBasis (f.app U).hom (p ^ n) := by
   obtain ⟨U, hx, hU⟩ := hf.2 x
   obtain ⟨n, hn⟩ := exists_hasFiniteBasis_of_isAlphaPCoverComposite p hp hU
@@ -278,19 +280,19 @@ as data, which is what lets `hasFiniteBasis_alphaPTowerComp` below state the deg
 `n` that [Stacks, Tag 07Q9]'s (TR 4) step uses as its exponent — the `n` of
 `Crystalline.GlobalCrystallineSituation.SmallSite.annihilation07Q9_chainComp`.  The arrows run
 down the tower, `X_{i + 1} ⟶ X_i`, as the source writes them. -/
-def alphaPTowerComp (Z : ℕ → Scheme.{u}) (g : ∀ i : ℕ, Z (i + 1) ⟶ Z i) : ∀ n : ℕ, Z n ⟶ Z 0
+def alphaPTowerComp (Z : ℕ → AlgebraicGeometry.Scheme.{u}) (g : ∀ i : ℕ, Z (i + 1) ⟶ Z i) : ∀ n : ℕ, Z n ⟶ Z 0
   | 0 => 𝟙 (Z 0)
   | n + 1 => g n ≫ alphaPTowerComp Z g n
 
 /-- The empty tower composes to the identity. -/
 @[simp]
-theorem alphaPTowerComp_zero (Z : ℕ → Scheme.{u}) (g : ∀ i : ℕ, Z (i + 1) ⟶ Z i) :
+theorem alphaPTowerComp_zero (Z : ℕ → AlgebraicGeometry.Scheme.{u}) (g : ∀ i : ℕ, Z (i + 1) ⟶ Z i) :
     alphaPTowerComp Z g 0 = 𝟙 (Z 0) :=
   rfl
 
 /-- One more stage of a tower is one more composition, on the left. -/
 @[simp]
-theorem alphaPTowerComp_succ (Z : ℕ → Scheme.{u}) (g : ∀ i : ℕ, Z (i + 1) ⟶ Z i) (n : ℕ) :
+theorem alphaPTowerComp_succ (Z : ℕ → AlgebraicGeometry.Scheme.{u}) (g : ∀ i : ℕ, Z (i + 1) ⟶ Z i) (n : ℕ) :
     alphaPTowerComp Z g (n + 1) = g n ≫ alphaPTowerComp Z g n :=
   rfl
 
@@ -298,7 +300,7 @@ theorem alphaPTowerComp_succ (Z : ℕ → Scheme.{u}) (g : ∀ i : ℕ, Z (i + 1
 sections**, one factor of `p` for each stage.  This is
 `exists_hasFiniteBasis_of_isAlphaPCoverComposite` with the exponent pinned to the length of the
 tower instead of being produced existentially. -/
-theorem hasFiniteBasis_alphaPTowerComp (p : ℕ) (hp : p ≠ 0) (Z : ℕ → Scheme.{u})
+theorem hasFiniteBasis_alphaPTowerComp (p : ℕ) (hp : p ≠ 0) (Z : ℕ → AlgebraicGeometry.Scheme.{u})
     (g : ∀ i : ℕ, Z (i + 1) ⟶ Z i) (hg : ∀ i : ℕ, IsAlphaPCover p (g i)) (n : ℕ) :
     HasFiniteBasis (alphaPTowerComp Z g n).appTop.hom (p ^ n) := by
   induction n with
@@ -311,7 +313,7 @@ theorem hasFiniteBasis_alphaPTowerComp (p : ℕ) (hp : p ≠ 0) (Z : ℕ → Sch
 
 /-- **The composite of `n` stages of a tower of `α_p`-covers is a composition of `α_p`-covers**,
 so every statement about `IsAlphaPCoverComposite` applies to it. -/
-theorem isAlphaPCoverComposite_alphaPTowerComp (p : ℕ) (Z : ℕ → Scheme.{u})
+theorem isAlphaPCoverComposite_alphaPTowerComp (p : ℕ) (Z : ℕ → AlgebraicGeometry.Scheme.{u})
     (g : ∀ i : ℕ, Z (i + 1) ⟶ Z i) (hg : ∀ i : ℕ, IsAlphaPCover p (g i)) (n : ℕ) :
     IsAlphaPCoverComposite p (alphaPTowerComp Z g n) := by
   induction n with
@@ -328,8 +330,8 @@ This is the degree `q` that [Stacks, Tag 07Q9] states its conclusion with, for a
 length is the `n` of the (TR 4) exponent `p ^ n`; matching it with a degree given independently
 is the local constancy discussed in the module documentation,
 `AlgebraicGeometry.eq_of_hasConstantDegree_of_hasFiniteBasis`. -/
-theorem hasConstantDegree_alphaPTowerComp (p : ℕ) (hp : p ≠ 0) (Z : ℕ → Scheme.{u})
-    [IsAffine (Z 0)] (g : ∀ i : ℕ, Z (i + 1) ⟶ Z i) (hg : ∀ i : ℕ, IsAlphaPCover p (g i))
+theorem hasConstantDegree_alphaPTowerComp (p : ℕ) (hp : p ≠ 0) (Z : ℕ → AlgebraicGeometry.Scheme.{u})
+    [AlgebraicGeometry.IsAffine (Z 0)] (g : ∀ i : ℕ, Z (i + 1) ⟶ Z i) (hg : ∀ i : ℕ, IsAlphaPCover p (g i))
     (n : ℕ) :
     HasConstantDegree (alphaPTowerComp Z g n) (p ^ n) := by
   exact hasConstantDegree_of_hasFiniteBasis_appTop (hasFiniteBasis_alphaPTowerComp p hp Z g hg n)
@@ -337,3 +339,4 @@ theorem hasConstantDegree_alphaPTowerComp (p : ℕ) (hp : p ≠ 0) (Z : ℕ → 
 end AlgebraicGeometry
 
 end
+end Stacks

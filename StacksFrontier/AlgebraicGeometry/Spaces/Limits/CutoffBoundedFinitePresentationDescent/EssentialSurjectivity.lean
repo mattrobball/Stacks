@@ -41,9 +41,10 @@ Nothing here is registered: Stacks 07SK is registered on the forms bounded by th
 * [Stacks Project, Tag 07SK](https://stacks.math.columbia.edu/tag/07SK)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
@@ -537,7 +538,7 @@ private theorem exists_model_of_stage_relation
     rw [hcmpOdef, htOOdef]
     simp only [Category.assoc, Iso.inv_hom_id_assoc, reassoc_of% hrcOt,
       Functor.map_comp, reassoc_of% hζsnd]
-  let cmpSite : pullback tO sO ⟶ RO := yoneda.preimage cmpO.left
+  let cmpSite : Limits.pullback tO sO ⟶ RO := yoneda.preimage cmpO.left
   have hcmpSite₁ : cmpSite ≫ sO = pullback.fst tO sO ≫ sO := by
     apply yoneda.map_injective
     rw [yoneda.map_comp, yoneda.map_comp, yoneda.map_preimage, hsOl]
@@ -893,7 +894,7 @@ public theorem exists_model_of_finitePresentation
       (by rw [← Q.map_comp]; exact congrArg Q.map (En.map at').w) (Over.mk (Q.map tm))
   let Wn := Cn.U.obj
   let wn := Cn.toStage
-  let Rn := pullback sm Cn.toChart
+  let Rn := Limits.pullback sm Cn.toChart
   let sn : Rn ⟶ Wn := pullback.snd sm Cn.toChart
   let br : Rn ⟶ Rm := pullback.fst sm Cn.toChart
   let rn := yoneda.map sn ≫ wn
@@ -966,3 +967,4 @@ end IsCutoffBoundedSystem
 end AlgebraicGeometry.Space
 
 end
+end Stacks

@@ -47,11 +47,13 @@ residue field extensions are trivial, so that the sum is `w` transported along `
 
 public section
 
+namespace Stacks
 open CategoryTheory CategoryTheory.Limits Topology
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- A field extension whose structure map is bijective has separable degree one. -/
 private lemma finSepDegree_eq_one_of_bijective {K L : Type u} [Field K] [Field L] [Algebra K L]
@@ -60,11 +62,11 @@ private lemma finSepDegree_eq_one_of_bijective {K L : Type u} [Field K] [Field L
     (by simpa [Algebra.ofId] using h)), Field.finSepDegree_self]
 
 /-- A closed immersion induces an isomorphism on residue fields. -/
-private lemma residueFieldMap_bijective {X V : Scheme.{u}} (π : X ⟶ V)
-    [IsClosedImmersion π] (x : X) : Function.Bijective (π.residueFieldMap x) := by
+private lemma residueFieldMap_bijective {X V : AlgebraicGeometry.Scheme.{u}} (π : X ⟶ V)
+    [AlgebraicGeometry.IsClosedImmersion π] (x : X) : Function.Bijective (π.residueFieldMap x) := by
   have hst : Function.Surjective (π.stalkMap x) := π.stalkMap_surjective x
   have hcomp : Function.Surjective (V.residue (π x) ≫ π.residueFieldMap x) := by
-    rw [Scheme.residue_residueFieldMap]
+    rw [AlgebraicGeometry.Scheme.residue_residueFieldMap]
     simp only [CommRingCat.hom_comp, RingHom.coe_comp]
     exact (X.residue_surjective x).comp hst
   simp only [CommRingCat.hom_comp, RingHom.coe_comp] at hcomp
@@ -72,8 +74,8 @@ private lemma residueFieldMap_bijective {X V : Scheme.{u}} (π : X ⟶ V)
 
 /-- Along a closed immersion the separable-degree weighted fibre sum of `w` is `w` itself,
 transported to the image. -/
-private lemma separableDegreeWeightedFiberSum_apply {X V : Scheme.{u}} (π : X ⟶ V)
-    [IsClosedImmersion π] (w : X → ℤ) (x : X) :
+private lemma separableDegreeWeightedFiberSum_apply {X V : AlgebraicGeometry.Scheme.{u}} (π : X ⟶ V)
+    [AlgebraicGeometry.IsClosedImmersion π] (w : X → ℤ) (x : X) :
     separableDegreeWeightedFiberSum π w (π x) = w x := by
   have hinj : Function.Injective π.base := π.isClosedEmbedding.injective
   unfold separableDegreeWeightedFiberSum
@@ -94,17 +96,17 @@ private lemma isLocallyConstructible_levelSet {T : Type*} [TopologicalSpace T] {
 
 /-- If `f : X ⟶ Y` factors as a closed immersion `π : X ⟶ V` followed by an étale morphism
 `g : V ⟶ Y`, then every weighting of `f` is locally constant. -/
-theorem IsWeighting.isLocallyConstant_of_isClosedImmersion_etale {X Y V : Scheme.{u}}
+theorem IsWeighting.isLocallyConstant_of_isClosedImmersion_etale {X Y V : AlgebraicGeometry.Scheme.{u}}
     {f : X ⟶ Y} {w : X → ℤ} (hw : IsWeighting f w) (π : X ⟶ V) (g : V ⟶ Y)
-    [IsClosedImmersion π] [Etale g] (hcomm : π ≫ g = f) : IsLocallyConstant w := by
+    [AlgebraicGeometry.IsClosedImmersion π] [AlgebraicGeometry.Etale g] (hcomm : π ≫ g = f) : IsLocallyConstant w := by
   have comm : (𝟙 X) ≫ f = π ≫ g := by rw [Category.id_comp, hcomm]
   set l := pullback.lift (𝟙 X) π comm
   have hfst : l ≫ pullback.fst f g = 𝟙 X := pullback.lift_fst _ _ _
   have : IsSplitMono l := IsSplitMono.mk' ⟨pullback.fst f g, hfst⟩
-  have hEl : Etale l :=
-    MorphismProperty.of_postcomp (W := @Etale) (W' := @Etale) l (pullback.fst f g)
+  have hEl : AlgebraicGeometry.Etale l :=
+    MorphismProperty.of_postcomp (W := @AlgebraicGeometry.Etale) (W' := @AlgebraicGeometry.Etale) l (pullback.fst f g)
       inferInstance (by rw [hfst]; infer_instance)
-  have hoi : IsOpenImmersion l := IsOpenImmersion.of_flat_of_mono l
+  have hoi : AlgebraicGeometry.IsOpenImmersion l := AlgebraicGeometry.IsOpenImmersion.of_flat_of_mono l
   have hlc := hw (𝟙 X) π g comm inferInstance hoi inferInstance
   have hw' : w = (separableDegreeWeightedFiberSum π w) ∘ π := by
     funext x
@@ -116,10 +118,10 @@ theorem IsWeighting.isLocallyConstant_of_isClosedImmersion_etale {X Y V : Scheme
 /-- If every point of `X` has an open neighbourhood `U` such that `U ⟶ Y` factors as a closed
 immersion followed by an étale morphism, then every weighting of `f : X ⟶ Y` is locally
 constant. -/
-theorem IsWeighting.isLocallyConstant_of_locally_isClosedImmersion_etale {X Y : Scheme.{u}}
+theorem IsWeighting.isLocallyConstant_of_locally_isClosedImmersion_etale {X Y : AlgebraicGeometry.Scheme.{u}}
     {f : X ⟶ Y} {w : X → ℤ} (hw : IsWeighting f w)
-    (h : ∀ x : X, ∃ (U : X.Opens) (_ : x ∈ U) (V : Scheme.{u}) (π : U.toScheme ⟶ V) (g : V ⟶ Y),
-      IsClosedImmersion π ∧ Etale g ∧ π ≫ g = U.ι ≫ f) :
+    (h : ∀ x : X, ∃ (U : X.Opens) (_ : x ∈ U) (V : AlgebraicGeometry.Scheme.{u}) (π : U.toScheme ⟶ V) (g : V ⟶ Y),
+      AlgebraicGeometry.IsClosedImmersion π ∧ AlgebraicGeometry.Etale g ∧ π ≫ g = U.ι ≫ f) :
     IsLocallyConstant w := by
   rw [IsLocallyConstant.iff_exists_open]
   intro x
@@ -133,21 +135,21 @@ theorem IsWeighting.isLocallyConstant_of_locally_isClosedImmersion_etale {X Y : 
   exact hW z hz
 
 /-- A weighting of an immersion is locally constant. -/
-theorem IsWeighting.isLocallyConstant_of_isImmersion {X Y : Scheme.{u}} {f : X ⟶ Y}
-    [IsImmersion f] {w : X → ℤ} (hw : IsWeighting f w) : IsLocallyConstant w :=
+theorem IsWeighting.isLocallyConstant_of_isImmersion {X Y : AlgebraicGeometry.Scheme.{u}} {f : X ⟶ Y}
+    [AlgebraicGeometry.IsImmersion f] {w : X → ℤ} (hw : IsWeighting f w) : IsLocallyConstant w :=
   hw.isLocallyConstant_of_isClosedImmersion_etale f.liftCoborder f.coborderRange.ι
     f.liftCoborder_ι
 
 /-- A weighting of an étale morphism is locally constant. -/
-theorem IsWeighting.isLocallyConstant_of_etale {X Y : Scheme.{u}} {f : X ⟶ Y}
-    [Etale f] {w : X → ℤ} (hw : IsWeighting f w) : IsLocallyConstant w :=
+theorem IsWeighting.isLocallyConstant_of_etale {X Y : AlgebraicGeometry.Scheme.{u}} {f : X ⟶ Y}
+    [AlgebraicGeometry.Etale f] {w : X → ℤ} (hw : IsWeighting f w) : IsLocallyConstant w :=
   hw.isLocallyConstant_of_isClosedImmersion_etale (𝟙 X) f (Category.id_comp f)
 
 /-- **Stacks Project, Tag 0F3G**, for a morphism that factors as a closed immersion followed by
 an étale morphism: every level set of a weighting is locally constructible in the source. -/
 theorem isLocallyConstructible_weighting_levelSet_of_isClosedImmersion_etale
-    {X Y V : Scheme.{u}} {f : X ⟶ Y} {w : X → ℤ} (hw : IsWeighting f w) (π : X ⟶ V) (g : V ⟶ Y)
-    [IsClosedImmersion π] [Etale g] (hcomm : π ≫ g = f) (n : ℤ) :
+    {X Y V : AlgebraicGeometry.Scheme.{u}} {f : X ⟶ Y} {w : X → ℤ} (hw : IsWeighting f w) (π : X ⟶ V) (g : V ⟶ Y)
+    [AlgebraicGeometry.IsClosedImmersion π] [AlgebraicGeometry.Etale g] (hcomm : π ≫ g = f) (n : ℤ) :
     IsLocallyConstructible {x : X | w x = n} :=
   isLocallyConstructible_levelSet
     (hw.isLocallyConstant_of_isClosedImmersion_etale π g hcomm) n
@@ -156,25 +158,26 @@ theorem isLocallyConstructible_weighting_levelSet_of_isClosedImmersion_etale
 immersion followed by an étale morphism: every level set of a weighting is locally constructible
 in the source. -/
 theorem isLocallyConstructible_weighting_levelSet_of_locally_isClosedImmersion_etale
-    {X Y : Scheme.{u}} {f : X ⟶ Y} {w : X → ℤ} (hw : IsWeighting f w)
-    (h : ∀ x : X, ∃ (U : X.Opens) (_ : x ∈ U) (V : Scheme.{u}) (π : U.toScheme ⟶ V) (g : V ⟶ Y),
-      IsClosedImmersion π ∧ Etale g ∧ π ≫ g = U.ι ≫ f) (n : ℤ) :
+    {X Y : AlgebraicGeometry.Scheme.{u}} {f : X ⟶ Y} {w : X → ℤ} (hw : IsWeighting f w)
+    (h : ∀ x : X, ∃ (U : X.Opens) (_ : x ∈ U) (V : AlgebraicGeometry.Scheme.{u}) (π : U.toScheme ⟶ V) (g : V ⟶ Y),
+      AlgebraicGeometry.IsClosedImmersion π ∧ AlgebraicGeometry.Etale g ∧ π ≫ g = U.ι ≫ f) (n : ℤ) :
     IsLocallyConstructible {x : X | w x = n} :=
   isLocallyConstructible_levelSet
     (hw.isLocallyConstant_of_locally_isClosedImmersion_etale h) n
 
 /-- **Stacks Project, Tag 0F3G**, for an immersion: every level set of a weighting is locally
 constructible in the source. -/
-theorem isLocallyConstructible_weighting_levelSet_of_isImmersion {X Y : Scheme.{u}}
-    {f : X ⟶ Y} [IsImmersion f] {w : X → ℤ} (hw : IsWeighting f w) (n : ℤ) :
+theorem isLocallyConstructible_weighting_levelSet_of_isImmersion {X Y : AlgebraicGeometry.Scheme.{u}}
+    {f : X ⟶ Y} [AlgebraicGeometry.IsImmersion f] {w : X → ℤ} (hw : IsWeighting f w) (n : ℤ) :
     IsLocallyConstructible {x : X | w x = n} :=
   isLocallyConstructible_levelSet hw.isLocallyConstant_of_isImmersion n
 
 /-- **Stacks Project, Tag 0F3G**, for an étale morphism: every level set of a weighting is
 locally constructible in the source. -/
-theorem isLocallyConstructible_weighting_levelSet_of_etale {X Y : Scheme.{u}}
-    {f : X ⟶ Y} [Etale f] {w : X → ℤ} (hw : IsWeighting f w) (n : ℤ) :
+theorem isLocallyConstructible_weighting_levelSet_of_etale {X Y : AlgebraicGeometry.Scheme.{u}}
+    {f : X ⟶ Y} [AlgebraicGeometry.Etale f] {w : X → ℤ} (hw : IsWeighting f w) (n : ℤ) :
     IsLocallyConstructible {x : X | w x = n} :=
   isLocallyConstructible_levelSet hw.isLocallyConstant_of_etale n
 
 end AlgebraicGeometry
+end Stacks

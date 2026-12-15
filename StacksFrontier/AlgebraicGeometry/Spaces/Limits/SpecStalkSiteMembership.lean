@@ -38,13 +38,15 @@ not.
 * [Stacks Project, Tag 0E91](https://stacks.math.columbia.edu/tag/0E91)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory Cardinal
+open _root_.CategoryTheory _root_.Cardinal
 
 universe u
 
 namespace AlgebraicGeometry.BigFppfSite
+open scoped _root_.AlgebraicGeometry
 
 /-- **The spectrum of a stalk of a scheme contained in a big fppf site is contained in that
 site.** This is `AlgebraicGeometry.BigFppfSite.contains_Spec_stalk` for a bare scheme with a size
@@ -55,17 +57,18 @@ It is Stacks 000R (9) applied to `AlgebraicGeometry.Scheme.mk_stalk_le_size`: a 
 by the sections over the affine opens through the point, so its cardinality is bounded by the
 size of the scheme. No cofinality hypothesis enters, in contrast with the route through a limit
 of affine neighbourhoods. -/
-theorem contains_Spec_stalk_of_contains (B : BigFppfSite.{u}) {X : Scheme.{u}}
-    (hX : B.Contains X) (x : X) : B.Contains (Spec (X.presheaf.stalk x)) :=
+theorem contains_Spec_stalk_of_contains (B : BigFppfSite.{u}) {X : AlgebraicGeometry.Scheme.{u}}
+    (hX : B.Contains X) (x : X) : B.Contains (AlgebraicGeometry.Spec (X.presheaf.stalk x)) :=
   Scheme.size_Spec_lt_of_mk_le B.aleph0_lt_cutoff B.cutoff_isStrongPrelimit _ hX
     ((Scheme.mk_stalk_le_size X x).trans (Cardinal.self_le_power _ Cardinal.one_le_aleph0))
 
 /-- **An open of the spectrum of a stalk of a scheme contained in a big fppf site is contained
 in that site.** This is the object the tag calls `V = Spec 𝒪_{S,s} ∩ U`. -/
-theorem contains_Spec_stalk_opens (B : BigFppfSite.{u}) {X : Scheme.{u}} (hX : B.Contains X)
-    (x : X) (V : (Spec (X.presheaf.stalk x)).Opens) : B.Contains (↑V : Scheme.{u}) :=
+theorem contains_Spec_stalk_opens (B : BigFppfSite.{u}) {X : AlgebraicGeometry.Scheme.{u}} (hX : B.Contains X)
+    (x : X) (V : (AlgebraicGeometry.Spec (X.presheaf.stalk x)).Opens) : B.Contains (↑V : AlgebraicGeometry.Scheme.{u}) :=
   B.contains_coe_opens (B.contains_Spec_stalk_of_contains hX x) V
 
 end AlgebraicGeometry.BigFppfSite
 
 end
+end Stacks

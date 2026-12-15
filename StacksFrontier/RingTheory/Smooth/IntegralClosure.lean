@@ -211,7 +211,7 @@ Faithfulness against the source:
 integral over `R`. Let `φ : S[x] →ₐ[R] B` be surjective with kernel `(f)`, so `B = S[x]/(f)`. If
 `y ∈ B` is integral over `R`, then `f' y` is the class of a polynomial `g : S[x]` of degree
 `< deg f` all of whose coefficients are integral over `R`. -/
-public alias exists_derivative_mul_eq_and_isIntegral_coeff_and_degree_lt :=
+public alias _root_.Stacks.exists_derivative_mul_eq_and_isIntegral_coeff_and_degree_lt :=
     Stacks.Smooth.DerivativeTrick.solution
 
 end

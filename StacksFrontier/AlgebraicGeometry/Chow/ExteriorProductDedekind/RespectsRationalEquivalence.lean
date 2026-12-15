@@ -181,7 +181,7 @@ theorem IsDedekindChowBase.isClosed_singleton_of_specializes (hS : IsDedekindCho
 component. -/
 theorem IsDedekindChowBase.mem_genericPoints_of_specializes (hS : IsDedekindChowBase C)
     {t s : C.S} (hts : t ⤳ s) (hne : t ≠ s) : t ∈ genericPoints C.S := by
-  rw [mem_genericPoints_iff_forall_specializes_eq]
+  rw [TopologicalSpace.mem_genericPoints_iff_forall_specializes_eq]
   intro y hyt
   by_contra hyne
   exact hne (hS.eq_of_specializes hyt hts hyne)
@@ -191,7 +191,7 @@ closed point with a proper generalization, namely the generic point of a compone
 theorem IsDedekindChowBase.exists_specializes_of_notMem_genericPoints (hS : IsDedekindChowBase C)
     {s : C.S} (hs : s ∉ genericPoints C.S) :
     IsClosed ({s} : Set C.S) ∧ ∃ t : C.S, t ⤳ s ∧ t ≠ s := by
-  rw [mem_genericPoints_iff_forall_specializes_eq] at hs
+  rw [TopologicalSpace.mem_genericPoints_iff_forall_specializes_eq] at hs
   push Not at hs
   obtain ⟨t, hts, hne⟩ := hs
   exact ⟨hS.isClosed_singleton_of_specializes hts hne, t, hts, hne⟩
@@ -218,7 +218,7 @@ end Base
 /-- **A nonzero prime of a Dedekind domain is principal away from a suitable element outside
 it.** For `π ∈ P \ P²` the principal ideal `(π)` factors as `P · J` with `J ⊄ P`, and inverting an
 element `τ ∈ J \ P` makes `J` the unit ideal, so that `(π) = P` after inverting `τ`. -/
-theorem _root_.Ideal.exists_span_singleton_eq_map_of_isDedekindDomain {A : Type u} [CommRing A]
+theorem _root_.Stacks.Ideal.exists_span_singleton_eq_map_of_isDedekindDomain {A : Type u} [CommRing A]
     [IsDedekindDomain A] (P : Ideal A) [P.IsPrime] (hP : P ≠ ⊥) :
     ∃ π τ : A, π ∈ P ∧ τ ∉ P ∧ ∀ (R : Type u) [CommRing R] [Algebra A R]
       [IsLocalization.Away τ R], Ideal.span {algebraMap A R π} = P.map (algebraMap A R) := by
@@ -351,7 +351,7 @@ the integral scheme `X'` is the drop of the delta-dimension, and that drop is th
 plus the transcendence degree of `κ(w)` over `κ(q w)`; the dimension of the fibre at `w` is the
 dimension of its local ring plus that transcendence degree (Stacks 02FX), which is therefore
 `r`. -/
-theorem relativeDimension_of_flat_of_coheight {X' B : Scheme.{u}} [IsIntegral X'] (q : X' ⟶ B)
+theorem relativeDimension_of_flat_of_coheight {X' B : Scheme.{u}} [AlgebraicGeometry.IsIntegral X'] (q : X' ⟶ B)
     [LocallyOfFiniteType q] [Flat q] (sB : B ⟶ C.S) [LocallyOfFiniteType sB] (r : ℕ)
     (h : ∀ w : X', Order.coheight (q.base w) + r =
       ((relativeDimension C.dimensionFunction (q ≫ sB) (genericPoint X') -
@@ -377,9 +377,9 @@ theorem relativeDimension_of_flat_of_coheight {X' B : Scheme.{u}} [IsIntegral X'
     have hcoh := coheight_eq_toNat_sub_relativeDimension C (q ≫ sB) hgen w
     have hle := relativeDimension_le_of_forall_genericPoint C (q ≫ sB) hgen w
     have hδw := relativeDimension_comp_eq_add_trdeg C.dimensionFunction sB q w
-    have hflat := ringKrullDim_stalk_eq_add_ringKrullDim_stalk_fiber_of_flat q w
+    have hflat := AlgebraicGeometry.ringKrullDim_stalk_eq_add_ringKrullDim_stalk_fiber_of_flat q w
     rw [ringKrullDim_stalk_eq_coheight, ringKrullDim_stalk_eq_coheight] at hflat
-    have hfx := topologicalKrullDimAt_fiber_eq_krullDimOfRing_stalk_add_trdeg q w
+    have hfx := AlgebraicGeometry.topologicalKrullDimAt_fiber_eq_krullDimOfRing_stalk_add_trdeg q w
     change topologicalKrullDimAt (q.fiber (q.base w)) (q.asFiber w) =
       ringKrullDim ((q.fiber (q.base w)).presheaf.stalk (q.asFiber w)) +
         (Cardinal.toENat (residueTrdeg q w) : WithBot ℕ∞) at hfx
@@ -426,14 +426,14 @@ theorem relativeDimension_of_flat_of_coheight {X' B : Scheme.{u}} [IsIntegral X'
   have hlocal : ∀ w : q.fiber t,
       topologicalKrullDimAt (q.fiber t) w = ((r : ℕ) : WithBot ℕ∞) := by
     intro w
-    rw [← Scheme.Hom.topologicalKrullDimAt_fiber_fiberι q t w]
+    rw [← AlgebraicGeometry.Scheme.Hom.topologicalKrullDimAt_fiber_fiberι q t w]
     exact hloc _
-  refine ⟨equidimensional_of_topologicalKrullDimAt_eq (B.residueField t) (q.fiber t)
+  refine ⟨AlgebraicGeometry.equidimensional_of_topologicalKrullDimAt_eq (B.residueField t) (q.fiber t)
     (q.fiberToSpecResidueField t) hlocal, ?_⟩
-  rw [topologicalKrullDim_eq_iSup_localKrullDim]
-  have hloc' : ∀ w : q.fiber t, localKrullDim (q.fiber t) w = ((r : ℕ) : WithBot ℕ∞) := by
+  rw [TopologicalSpace.topologicalKrullDim_eq_iSup_localKrullDim]
+  have hloc' : ∀ w : q.fiber t, TopologicalSpace.localKrullDim (q.fiber t) w = ((r : ℕ) : WithBot ℕ∞) := by
     intro w
-    rw [← topologicalKrullDimAt_eq_localKrullDim]
+    rw [← TopologicalSpace.topologicalKrullDimAt_eq_localKrullDim]
     exact hlocal w
   simp_rw [hloc']
   have : Nonempty (q.fiber t) := ht
@@ -457,7 +457,7 @@ over the generic point of an irreducible component of the base is flat over the 
 affine open whose ring of sections is a Dedekind domain the generic point lies over the generic
 point, which is `AlgebraicGeometry.flat_of_genericPoint_map_eq`. -/
 theorem IsDedekindChowBase.flat_of_mem_genericPoints (hS : IsDedekindChowBase C) {Z : Scheme.{u}}
-    [IsIntegral Z] (p : Z ⟶ C.S) (hp : p.base (genericPoint Z) ∈ genericPoints C.S) :
+    [AlgebraicGeometry.IsIntegral Z] (p : Z ⟶ C.S) (hp : p.base (genericPoint Z) ∈ genericPoints C.S) :
     Flat p := by
   let : IsZariskiLocalAtTarget (@Flat : MorphismProperty Scheme.{u}) :=
     HasRingHomProperty.instIsZariskiLocalAtTarget @Flat (Q := RingHom.Flat)
@@ -466,7 +466,7 @@ theorem IsDedekindChowBase.flat_of_mem_genericPoints (hS : IsDedekindChowBase C)
   refine ⟨U, htU, ?_⟩
   by_cases hne : Nonempty (p ⁻¹ᵁ U)
   · have _ : Nonempty U := ⟨⟨t, htU⟩⟩
-    have _ : IsIntegral (U : Scheme.{u}) := isIntegral_of_isOpenImmersion hU.isoSpec.hom
+    have _ : AlgebraicGeometry.IsIntegral (U : Scheme.{u}) := isIntegral_of_isOpenImmersion hU.isoSpec.hom
     have hU' : U.ι.base ((p ∣_ U).base (genericPoint (p ⁻¹ᵁ U))) = p.base (genericPoint Z) := by
       rw [← Scheme.Hom.comp_apply, morphismRestrict_ι, Scheme.Hom.comp_apply,
         genericPoint_eq_of_isOpenImmersion (p ⁻¹ᵁ U).ι]
@@ -475,13 +475,13 @@ theorem IsDedekindChowBase.flat_of_mem_genericPoints (hS : IsDedekindChowBase C)
         (genericPoint_spec (U : Scheme.{u})).specializes (Set.mem_univ _)
       have h2 := hspec.map U.ι.continuous
       rw [hU'] at h2
-      rw [mem_genericPoints_iff_forall_specializes_eq] at hp
+      rw [TopologicalSpace.mem_genericPoints_iff_forall_specializes_eq] at hp
       have h3 := hp _ h2
       rw [← hU'] at h3
       exact (U.ι.isOpenEmbedding.injective h3).symm
     let q : (p ⁻¹ᵁ U : Scheme.{u}) ⟶ Spec (.of Γ(C.S, U)) := (p ∣_ U) ≫ hU.isoSpec.hom
     have hq : Flat q := by
-      refine flat_of_genericPoint_map_eq (A := Γ(C.S, U)) q ?_
+      refine AlgebraicGeometry.flat_of_genericPoint_map_eq (A := Γ(C.S, U)) q ?_
       change hU.isoSpec.hom.base ((p ∣_ U).base (genericPoint (p ⁻¹ᵁ U))) = _
       rw [hgenU]
       exact genericPoint_eq_of_isOpenImmersion hU.isoSpec.hom
@@ -648,7 +648,7 @@ theorem exists_exteriorProductDedekindSummand_of_flat (α : CycleGroup C f n)
       a ∈ rationalEquivalences C
           (((integralComponentAt x).comap (pullback.fst f g)).subschemeι ≫
             (pullback.fst f g ≫ f)) (n + m - 1) ∧
-        ∀ z : (pullback f g : Scheme.{u}),
+        ∀ z : (Limits.pullback f g : Scheme.{u}),
           (properPushforward C
             (((integralComponentAt x).comap (pullback.fst f g)).subschemeι ≫
               (pullback.fst f g ≫ f)) (pullback.fst f g ≫ f)
@@ -702,20 +702,20 @@ theorem exists_exteriorProductDedekindSummand_of_dominates (α : CycleGroup C f 
       a ∈ rationalEquivalences C
           (((integralComponentAt x).comap (pullback.fst f g)).subschemeι ≫
             (pullback.fst f g ≫ f)) (n + m - 1) ∧
-        ∀ z : (pullback f g : Scheme.{u}),
+        ∀ z : (Limits.pullback f g : Scheme.{u}),
           (properPushforward C
             (((integralComponentAt x).comap (pullback.fst f g)).subschemeι ≫
               (pullback.fst f g ≫ f)) (pullback.fst f g ≫ f)
             ((integralComponentAt x).comap (pullback.fst f g)).subschemeι rfl (n + m - 1) a).val z =
             ∑ᶠ y : Y, exteriorProductDedekindTerm C f g n m α β z (x, y) := by
   classical
-  set K : (pullback f g : Scheme.{u}).IdealSheafData :=
+  set K : (Limits.pullback f g : Scheme.{u}).IdealSheafData :=
     (integralComponentAt x).comap (pullback.fst f g) with hK
   set v : K.subscheme ⟶ Y := K.subschemeι ≫ pullback.snd f g with hvdef
   have hpb := isPullback_comap_integralComponentAt_fst C f g x
   have _ : Flat v := MorphismProperty.of_isPullback hpb inferInstance
   have _ : LocallyOfFiniteType v := MorphismProperty.of_isPullback hpb inferInstance
-  have hv : AlgebraicGeometry.RelativeDimension v r := RelativeDimension.of_isPullback hpb hr
+  have hv : AlgebraicGeometry.RelativeDimension v r := AlgebraicGeometry.RelativeDimension.of_isPullback hpb hr
   have hbase : v ≫ g = K.subschemeι ≫ (pullback.fst f g ≫ f) := by
     rw [hvdef, Category.assoc, ← pullback.condition]
   -- the part of `α × β` at `x`, read on `closure {x} ×_S Y`
@@ -828,7 +828,7 @@ theorem IsDedekindChowBase.exists_exteriorProductDedekindSummand_of_notMem_gener
       a ∈ rationalEquivalences C
           (((integralComponentAt x).comap (pullback.fst f g)).subschemeι ≫
             (pullback.fst f g ≫ f)) (n + m - 1) ∧
-        ∀ z : (pullback f g : Scheme.{u}),
+        ∀ z : (Limits.pullback f g : Scheme.{u}),
           (properPushforward C
             (((integralComponentAt x).comap (pullback.fst f g)).subschemeι ≫
               (pullback.fst f g ≫ f)) (pullback.fst f g ≫ f)
@@ -840,10 +840,10 @@ theorem IsDedekindChowBase.exists_exteriorProductDedekindSummand_of_notMem_gener
   set s' : (U : Scheme.{u}) := ⟨f.base x, hsU⟩ with hs'
   have hs's : U.ι.base s' = f.base x := rfl
   set I : X.IdealSheafData := integralComponentAt x with hI
-  set K : (pullback f g : Scheme.{u}).IdealSheafData := I.comap (pullback.fst f g) with hK
+  set K : (Limits.pullback f g : Scheme.{u}).IdealSheafData := I.comap (pullback.fst f g) with hK
   set Dpt : (U : Scheme.{u}).IdealSheafData := integralComponentAt s' with hDpt
-  have _ : IsIntegral I.subscheme := isIntegral_integralComponentAt x
-  have _ : IsIntegral Dpt.subscheme := isIntegral_integralComponentAt s'
+  have _ : AlgebraicGeometry.IsIntegral I.subscheme := isIntegral_integralComponentAt x
+  have _ : AlgebraicGeometry.IsIntegral Dpt.subscheme := isIntegral_integralComponentAt s'
   -- the dimension of `x`
   have hδx : relativeDimension C.dimensionFunction f x = n :=
     (mem_cyclesOfDimension_iff_forall_point C f n α.val).1 α.property x hx
@@ -870,7 +870,7 @@ theorem IsDedekindChowBase.exists_exteriorProductDedekindSummand_of_notMem_gener
     refine U.ι.isOpenEmbedding.injective ?_
     rw [← Scheme.Hom.comp_apply, hc₀fac, hrange, hs's]
   have hker : Dpt.subschemeι.ker ≤ c₀.ker := by
-    rw [Scheme.IdealSheafData.ker_subschemeι, Scheme.Hom.ker_eq_vanishingIdeal_closure_range]
+    rw [Scheme.IdealSheafData.ker_subschemeι, AlgebraicGeometry.Scheme.Hom.ker_eq_vanishingIdeal_closure_range]
     refine Scheme.IdealSheafData.vanishingIdeal_antimono ?_
     rw [← SetLike.coe_subset_coe, Closeds.coe_closure, Closeds.coe_closure]
     refine closure_mono ?_
@@ -928,7 +928,7 @@ theorem IsDedekindChowBase.exists_exteriorProductDedekindSummand_of_notMem_gener
   have _ : Flat u := MorphismProperty.of_isPullback sq1' inferInstance
   have _ : LocallyOfFiniteType u := MorphismProperty.of_isPullback sq1' inferInstance
   have hurel : AlgebraicGeometry.RelativeDimension u n.toNat :=
-    RelativeDimension.of_isPullback sq1' hcrel
+    AlgebraicGeometry.RelativeDimension.of_isPullback sq1' hcrel
   have hbase : u ≫ (Dbig.subschemeι ≫ (T.ι ≫ g)) =
       K.subschemeι ≫ (pullback.fst f g ≫ f) := by
     rw [← Category.assoc Dbig.subschemeι, ← Category.assoc, hu2, hv, Category.assoc,
@@ -940,7 +940,7 @@ theorem IsDedekindChowBase.exists_exteriorProductDedekindSummand_of_notMem_gener
   have _ : AlgebraicGeometry.SheafOfModules.IsInvertible (T : Scheme.{u}).sheaf.obj
       (T : Scheme.{u}).ringCatSheaf.property LT :=
     Stacks.Divisors.pullback_isInvertible _ _
-  set σ : Γ(LT, ⊤) := pullbackGlobalSections (g ∣_ U)
+  set σ : Γ(LT, ⊤) := AlgebraicGeometry.pullbackGlobalSections (g ∣_ U)
     (SheafOfModules.unit (U : Scheme.{u}).ringCatSheaf) π with hσ
   have hE : Stacks.Divisors.zeroScheme (T : Scheme.{u}) LT σ = Dbig :=
     (Stacks.Divisors.zeroScheme_pullback (g ∣_ U)
@@ -1098,7 +1098,7 @@ points in the support of a cycle on `X` form a locally finite family. -/
 theorem locallyFinite_support_comap_integralComponentAt {k : ℤ} (α : CycleGroup C f k) :
     LocallyFinite fun x : cycleSupportIndex α ↦
       (((integralComponentAt x.val).comap (pullback.fst f g)).support :
-        Set (pullback f g : Scheme.{u})) := by
+        Set (Limits.pullback f g : Scheme.{u})) := by
   refine ((locallyFinite_support_integralComponentAt α).preimage_continuous
     (pullback.fst f g).continuous).subset fun x ↦ ?_
   rw [Scheme.IdealSheafData.support_comap]
@@ -1117,7 +1117,7 @@ theorem exteriorProductDedekindCycles_mem_rationalEquivalences_of_summands
       a ∈ rationalEquivalences C
           (((integralComponentAt x).comap (pullback.fst f g)).subschemeι ≫
             (pullback.fst f g ≫ f)) (n + m - 1) ∧
-        ∀ z : (pullback f g : Scheme.{u}),
+        ∀ z : (Limits.pullback f g : Scheme.{u}),
           (properPushforward C
             (((integralComponentAt x).comap (pullback.fst f g)).subschemeι ≫
               (pullback.fst f g ≫ f)) (pullback.fst f g ≫ f)
@@ -1195,7 +1195,7 @@ theorem IsDedekindChowBase.exteriorProductDedekindCycles_mem_rationalEquivalence
     (β : CycleGroup C g m) :
     exteriorProductDedekindCycles C f g n m α β ∈
       rationalEquivalences C (pullback.fst f g ≫ f) (n + m - 1) := by
-  set e : (pullback f g : Scheme.{u}) ≅ (pullback g f : Scheme.{u}) := pullbackSymmetry f g
+  set e : (Limits.pullback f g : Scheme.{u}) ≅ (Limits.pullback g f : Scheme.{u}) := pullbackSymmetry f g
     with he
   have hbase : e.inv ≫ (pullback.fst f g ≫ f) = pullback.fst g f ≫ g := by
     rw [← Category.assoc, he, pullbackSymmetry_inv_comp_fst, pullback.condition]

@@ -25,12 +25,14 @@ invertible in `D`, such that `D_φ ⊗_{R_φ} B ≅ ∏ᵢ D[x]/(x^{eᵢ} - φ)_
 
 @[expose] public noncomputable section
 
-open CategoryTheory IsLocalRing
-open scoped TensorProduct
+namespace Stacks
+open _root_.CategoryTheory _root_.IsLocalRing
+open scoped _root_.TensorProduct
 
 universe u
 
 namespace AlgebraicGeometry.Abhyankar
+open scoped _root_.AlgebraicGeometry
 
 /-- A ring isomorphism `∏ᵢ A[x]/(x^{eᵢ} - φ)_φ ≅ C` compatible with `A_φ` is `A`-linear. -/
 def algEquivOfRingEquivKummerAway {A : Type u} [CommRing A] {φ : A} {n : ℕ} {e : Fin n → ℕ}
@@ -58,7 +60,7 @@ private theorem isRegularLocalRing_iff_of_isHenselization
     {A : Type u} [CommRing A] [IsLocalRing A] [IsNoetherianRing A]
     {Ash : Type u} [CommRing Ash] [IsLocalRing Ash] [Algebra A Ash]
     (L : Type u) [Field L] [Algebra (ResidueField A) L] [IsSepClosure (ResidueField A) L]
-    [IsHenselization A L Ash] :
+    [IsLocalRing.IsHenselization A L Ash] :
     IsRegularLocalRing A ↔ IsRegularLocalRing Ash := by
   obtain ⟨Ah, _, _, _, _⟩ := IsLocalRing.exists_isHenselization_residueField A
   exact (isRegularLocalRing_iff_henselizations A Ah Ash L).2
@@ -67,12 +69,12 @@ private theorem isRegularLocalRing_quotient_iff_of_isHenselization
     {A : Type u} [CommRing A] [IsLocalRing A] [IsNoetherianRing A]
     {Ash : Type u} [CommRing Ash] [IsLocalRing Ash] [Algebra A Ash]
     (L : Type u) [Field L] [Algebra (ResidueField A) L] [IsSepClosure (ResidueField A) L]
-    [IsHenselization A L Ash] (I : Ideal A) (hI : I ≤ maximalIdeal A) :
+    [IsLocalRing.IsHenselization A L Ash] (I : Ideal A) (hI : I ≤ maximalIdeal A) :
     IsRegularLocalRing (A ⧸ I) ↔ IsRegularLocalRing (Ash ⧸ I.map (algebraMap A Ash)) := by
-  have : IsLocalHom (algebraMap A Ash) := IsHenselization.isLocalHom (L := L)
-  have : HenselianLocalRing Ash := IsHenselization.henselian (R := A) (L := L)
+  have : IsLocalHom (algebraMap A Ash) := IsLocalRing.IsHenselization.isLocalHom (L := L)
+  have : HenselianLocalRing Ash := IsLocalRing.IsHenselization.henselian (R := A) (L := L)
   obtain ⟨a, _, hsep, hres⟩ :=
-    IsHenselization.exists_residueFieldAlgebra (R := A) (L := L) (Rh := Ash)
+    IsLocalRing.IsHenselization.exists_residueFieldAlgebra (R := A) (L := L) (Rh := Ash)
   have halg : a = ResidueField.instAlgebra (R := A) (S := Ash) :=
     Algebra.algebra_ext _ _ fun z ↦ by
       obtain ⟨r, rfl⟩ := residue_surjective z
@@ -81,11 +83,11 @@ private theorem isRegularLocalRing_quotient_iff_of_isHenselization
   have : IsSepClosure (ResidueField A) (ResidueField Ash) := hsep inferInstance
   obtain ⟨_, _, _, hhens, hind, _, _⟩ :=
     IsLocalRing.strictHenselization_quotient (R := A) (Rsh := Ash)
-      (IsHenselization.ind_etale_of_universe_le.{u, u, u} L)
-      (IsHenselization.map_maximalIdeal (R := A) (L := L) (Rh := Ash)) I hI
-  have : IsHenselization (A ⧸ I) (ResidueField (Ash ⧸ I.map (algebraMap A Ash)))
+      (IsLocalRing.IsHenselization.ind_etale_of_universe_le.{u, u, u} L)
+      (IsLocalRing.IsHenselization.map_maximalIdeal (R := A) (L := L) (Rh := Ash)) I hI
+  have : IsLocalRing.IsHenselization (A ⧸ I) (ResidueField (Ash ⧸ I.map (algebraMap A Ash)))
       (Ash ⧸ I.map (algebraMap A Ash)) :=
-    IsHenselization.of_ind_etale hhens hind
+    IsLocalRing.IsHenselization.of_ind_etale hhens hind
       ⟨RingEquiv.refl _, fun z ↦ ResidueField.algebraMap_residue z⟩
   exact isRegularLocalRing_iff_of_isHenselization (A := A ⧸ I)
     (Ash := Ash ⧸ I.map (algebraMap A Ash)) (ResidueField (Ash ⧸ I.map (algebraMap A Ash)))
@@ -110,7 +112,7 @@ theorem exists_etale_kummerAway_algEquiv
       letI := (Localization.awayMap
         (algebraMap R (StacksDraft.strictHenselizationAtPrime R p)) φ).toAlgebra
       Stacks.FundamentalGroup.IsTamelyRamifiedInCodimensionOne
-        (Scheme.Opens.ι (X := Spec (.of (StacksDraft.strictHenselizationAtPrime R p)))
+        (AlgebraicGeometry.Scheme.Opens.ι (X := AlgebraicGeometry.Spec (.of (StacksDraft.strictHenselizationAtPrime R p)))
           (PrimeSpectrum.basicOpen (algebraMap R (StacksDraft.strictHenselizationAtPrime R p) φ)))
         (AffineFieldFactors.coverMap (R := .of (StacksDraft.strictHenselizationAtPrime R p))
           (algebraMap R _ φ) (Localization.Away (algebraMap R
@@ -172,3 +174,4 @@ theorem exists_etale_kummerAway_algEquiv
   exact ⟨D, _, _, hD, q, hq, hqp, n, e, fun i ↦ ⟨(he i).1, hunit i⟩, hiso⟩
 
 end AlgebraicGeometry.Abhyankar
+end Stacks

@@ -46,9 +46,10 @@ directly as a class in `Ext¹_{𝒪_Y}(g^*𝖭𝖫_{X/S}, 𝒢)`.
 * [Stacks Project, Tag 0E1Y](https://stacks.math.columbia.edu/tag/0E1Y), the base-change map.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits TopologicalSpace
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.CategoryTheory.Limits TopologicalSpace
 open Stacks.SheafOfModules (naiveCotangentComplex inverseImageBaseRing inverseImageMiddleRing
   inverseImageFirstRingMap ringedSpaceStructureMap pulledNaiveCotangentComplex
   pulledNaiveCotangentComparison spaceBaseChangeNaiveCotangentMap)
@@ -138,3 +139,4 @@ end Derived
 end AlgebraicGeometry.RingedSpaceThickening
 
 end
+end Stacks

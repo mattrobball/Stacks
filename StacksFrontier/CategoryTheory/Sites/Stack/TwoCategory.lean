@@ -49,23 +49,25 @@ condition is weaker than the source's, and the definitions below inherit that we
 
 @[expose] public section
 
+namespace Stacks
 namespace CategoryTheory
+open scoped _root_.CategoryTheory
 
 universe v₁ v₂ u₁ u₂
 
-variable {𝒞 : Type u₁} [Category.{v₁} 𝒞]
+variable {𝒞 : Type u₁} [CategoryTheory.Category.{v₁} 𝒞]
 
 /-- **Stacks 02ZG (1)**.
 An object of the 2-category of stacks over the site `(𝒞, J)`: a category over `𝒞` whose structure
 functor is a stack. -/
 @[stacks_fixed 02ZG "(1)"]
-structure BasedStack (𝒞 : Type u₁) [Category.{v₁} 𝒞] (J : GrothendieckTopology 𝒞) where
+structure BasedStack (𝒞 : Type u₁) [CategoryTheory.Category.{v₁} 𝒞] (J : CategoryTheory.GrothendieckTopology 𝒞) where
   /-- The underlying category over `𝒞`. -/
-  toBasedCategory : BasedCategory.{v₂, u₂} 𝒞
+  toBasedCategory : CategoryTheory.BasedCategory.{v₂, u₂} 𝒞
   /-- Its structure functor is a stack over `(𝒞, J)`. -/
-  isStack : toBasedCategory.p.IsStack J
+  isStack : (Functor.IsStack toBasedCategory.p J)
 
-variable {J : GrothendieckTopology 𝒞}
+variable {J : CategoryTheory.GrothendieckTopology 𝒞}
 
 namespace BasedStack
 
@@ -85,20 +87,20 @@ structure Hom (𝒳 𝒴 : BasedStack.{v₁, v₂, u₁, u₂} 𝒞 J) where
 attribute [ext] Hom
 
 /-- Identities and composition of 1-morphisms, computed on the underlying functors over `𝒞`. -/
-instance categoryStruct : CategoryStruct (BasedStack.{v₁, v₂, u₁, u₂} 𝒞 J) where
+instance categoryStruct : CategoryTheory.CategoryStruct (BasedStack.{v₁, v₂, u₁, u₂} 𝒞 J) where
   Hom := Hom
-  id _ := ⟨BasedFunctor.id _, Functor.IsFibredOneMorphism.id _⟩
-  comp f g := ⟨BasedFunctor.comp f.hom g.hom, f.isFibredOneMorphism.comp g.isFibredOneMorphism⟩
+  id _ := ⟨CategoryTheory.BasedFunctor.id _, Functor.IsFibredOneMorphism.id _⟩
+  comp f g := ⟨CategoryTheory.BasedFunctor.comp f.hom g.hom, f.isFibredOneMorphism.comp g.isFibredOneMorphism⟩
 
 /-- The underlying functor over `𝒞` of the identity 1-morphism of a stack is the identity. -/
 @[simp]
-lemma id_hom (𝒳 : BasedStack.{v₁, v₂, u₁, u₂} 𝒞 J) : (𝟙 𝒳 : 𝒳 ⟶ 𝒳).hom = BasedFunctor.id _ := rfl
+lemma id_hom (𝒳 : BasedStack.{v₁, v₂, u₁, u₂} 𝒞 J) : (𝟙 𝒳 : 𝒳 ⟶ 𝒳).hom = CategoryTheory.BasedFunctor.id _ := rfl
 
 /-- The underlying functor over `𝒞` of a composite of 1-morphisms of stacks is the composite of the
 underlying functors. -/
 @[simp]
 lemma comp_hom {𝒳 𝒴 𝒵 : BasedStack.{v₁, v₂, u₁, u₂} 𝒞 J} (f : 𝒳 ⟶ 𝒴) (g : 𝒴 ⟶ 𝒵) :
-    (f ≫ g).hom = BasedFunctor.comp f.hom g.hom := rfl
+    (f ≫ g).hom = CategoryTheory.BasedFunctor.comp f.hom g.hom := rfl
 
 /-- **Stacks 02ZG (3)**.
 The 2-morphisms between two 1-morphisms of stacks: the morphisms of functors `t` with
@@ -106,7 +108,7 @@ The 2-morphisms between two 1-morphisms of stacks: the morphisms of functors `t`
 functors over `𝒞`. Nothing is imposed on a 2-morphism beyond that, so this category of
 1-morphisms is the one of the ambient 2-category `BasedCategory 𝒞`. -/
 @[stacks 02ZG "(3)"]
-instance homCategory (𝒳 𝒴 : BasedStack.{v₁, v₂, u₁, u₂} 𝒞 J) : Category (𝒳 ⟶ 𝒴) where
+instance homCategory (𝒳 𝒴 : BasedStack.{v₁, v₂, u₁, u₂} 𝒞 J) : CategoryTheory.Category (𝒳 ⟶ 𝒴) where
   Hom f g := f.hom ⟶ g.hom
   id f := 𝟙 f.hom
   comp α β := α ≫ β
@@ -115,11 +117,11 @@ variable {𝒳 𝒴 𝒵 𝒲 : BasedStack.{v₁, v₂, u₁, u₂} 𝒞 J}
 
 /-- Left whiskering, computed in the ambient 2-category of categories over `𝒞`. -/
 def whiskerLeft (f : 𝒳 ⟶ 𝒴) {g h : 𝒴 ⟶ 𝒵} (η : g ⟶ h) : f ≫ g ⟶ f ≫ h :=
-  BasedCategory.whiskerLeft f.hom η
+  CategoryTheory.BasedCategory.whiskerLeft f.hom η
 
 /-- Right whiskering, computed in the ambient 2-category of categories over `𝒞`. -/
 def whiskerRight {f g : 𝒳 ⟶ 𝒴} (η : f ⟶ g) (h : 𝒴 ⟶ 𝒵) : f ≫ h ⟶ g ≫ h :=
-  BasedCategory.whiskerRight η h.hom
+  CategoryTheory.BasedCategory.whiskerRight η h.hom
 
 /-! ### The bicategory axioms
 
@@ -132,65 +134,65 @@ section Axioms
 
 /-- Whiskering an identity 2-morphism on the left is an identity. -/
 lemma whiskerLeft_id (f : 𝒳 ⟶ 𝒴) (g : 𝒴 ⟶ 𝒵) : whiskerLeft f (𝟙 g) = 𝟙 (f ≫ g) :=
-  Bicategory.whiskerLeft_id (B := BasedCategory.{v₂, u₂} 𝒞) f.hom g.hom
+  CategoryTheory.Bicategory.whiskerLeft_id (B := CategoryTheory.BasedCategory.{v₂, u₂} 𝒞) f.hom g.hom
 
 /-- Left whiskering is functorial in the 2-morphism: it takes a vertical composite to the vertical
 composite of the whiskerings. -/
 lemma whiskerLeft_comp (f : 𝒳 ⟶ 𝒴) {g h i : 𝒴 ⟶ 𝒵} (η : g ⟶ h) (θ : h ⟶ i) :
     whiskerLeft f (η ≫ θ) = whiskerLeft f η ≫ whiskerLeft f θ :=
-  Bicategory.whiskerLeft_comp (B := BasedCategory.{v₂, u₂} 𝒞) f.hom η θ
+  CategoryTheory.Bicategory.whiskerLeft_comp (B := CategoryTheory.BasedCategory.{v₂, u₂} 𝒞) f.hom η θ
 
 /-- Whiskering on the left by an identity 1-morphism is `η` itself, transported along the left
 unitors, which here are identity 2-morphisms. -/
 lemma id_whiskerLeft {f g : 𝒳 ⟶ 𝒴} (η : f ⟶ g) :
-    whiskerLeft (𝟙 𝒳) η = (Iso.refl (𝟙 𝒳 ≫ f)).hom ≫ η ≫ (Iso.refl (𝟙 𝒳 ≫ g)).inv :=
-  Bicategory.id_whiskerLeft (B := BasedCategory.{v₂, u₂} 𝒞) η
+    whiskerLeft (𝟙 𝒳) η = (CategoryTheory.Iso.refl (𝟙 𝒳 ≫ f)).hom ≫ η ≫ (CategoryTheory.Iso.refl (𝟙 𝒳 ≫ g)).inv :=
+  CategoryTheory.Bicategory.id_whiskerLeft (B := CategoryTheory.BasedCategory.{v₂, u₂} 𝒞) η
 
 /-- Whiskering on the left by a composite 1-morphism is whiskering by each factor in turn,
 transported along the associators, which here are identity 2-morphisms. -/
 lemma comp_whiskerLeft (f : 𝒳 ⟶ 𝒴) (g : 𝒴 ⟶ 𝒵) {h h' : 𝒵 ⟶ 𝒲} (η : h ⟶ h') :
     whiskerLeft (f ≫ g) η =
-      (Iso.refl ((f ≫ g) ≫ h)).hom ≫ whiskerLeft f (whiskerLeft g η) ≫
-        (Iso.refl ((f ≫ g) ≫ h')).inv :=
-  Bicategory.comp_whiskerLeft (B := BasedCategory.{v₂, u₂} 𝒞) f.hom g.hom η
+      (CategoryTheory.Iso.refl ((f ≫ g) ≫ h)).hom ≫ whiskerLeft f (whiskerLeft g η) ≫
+        (CategoryTheory.Iso.refl ((f ≫ g) ≫ h')).inv :=
+  CategoryTheory.Bicategory.comp_whiskerLeft (B := CategoryTheory.BasedCategory.{v₂, u₂} 𝒞) f.hom g.hom η
 
 /-- Whiskering an identity 2-morphism on the right is an identity. -/
 lemma id_whiskerRight (f : 𝒳 ⟶ 𝒴) (g : 𝒴 ⟶ 𝒵) : whiskerRight (𝟙 f) g = 𝟙 (f ≫ g) :=
-  Bicategory.id_whiskerRight (B := BasedCategory.{v₂, u₂} 𝒞) f.hom g.hom
+  CategoryTheory.Bicategory.id_whiskerRight (B := CategoryTheory.BasedCategory.{v₂, u₂} 𝒞) f.hom g.hom
 
 /-- Right whiskering is functorial in the 2-morphism: it takes a vertical composite to the vertical
 composite of the whiskerings. -/
 lemma comp_whiskerRight {f g h : 𝒳 ⟶ 𝒴} (η : f ⟶ g) (θ : g ⟶ h) (i : 𝒴 ⟶ 𝒵) :
     whiskerRight (η ≫ θ) i = whiskerRight η i ≫ whiskerRight θ i :=
-  Bicategory.comp_whiskerRight (B := BasedCategory.{v₂, u₂} 𝒞) η θ i.hom
+  CategoryTheory.Bicategory.comp_whiskerRight (B := CategoryTheory.BasedCategory.{v₂, u₂} 𝒞) η θ i.hom
 
 /-- Whiskering on the right by an identity 1-morphism is `η` itself, transported along the right
 unitors, which here are identity 2-morphisms. -/
 lemma whiskerRight_id {f g : 𝒳 ⟶ 𝒴} (η : f ⟶ g) :
-    whiskerRight η (𝟙 𝒴) = (Iso.refl (f ≫ 𝟙 𝒴)).hom ≫ η ≫ (Iso.refl (g ≫ 𝟙 𝒴)).inv :=
-  Bicategory.whiskerRight_id (B := BasedCategory.{v₂, u₂} 𝒞) η
+    whiskerRight η (𝟙 𝒴) = (CategoryTheory.Iso.refl (f ≫ 𝟙 𝒴)).hom ≫ η ≫ (CategoryTheory.Iso.refl (g ≫ 𝟙 𝒴)).inv :=
+  CategoryTheory.Bicategory.whiskerRight_id (B := CategoryTheory.BasedCategory.{v₂, u₂} 𝒞) η
 
 /-- Whiskering on the right by a composite 1-morphism is whiskering by each factor in turn,
 transported along the associators, which here are identity 2-morphisms. -/
 lemma whiskerRight_comp {f f' : 𝒳 ⟶ 𝒴} (η : f ⟶ f') (g : 𝒴 ⟶ 𝒵) (h : 𝒵 ⟶ 𝒲) :
     whiskerRight η (g ≫ h) =
-      (Iso.refl ((f ≫ g) ≫ h)).inv ≫ whiskerRight (whiskerRight η g) h ≫
-        (Iso.refl ((f' ≫ g) ≫ h)).hom :=
-  Bicategory.whiskerRight_comp (B := BasedCategory.{v₂, u₂} 𝒞) η g.hom h.hom
+      (CategoryTheory.Iso.refl ((f ≫ g) ≫ h)).inv ≫ whiskerRight (whiskerRight η g) h ≫
+        (CategoryTheory.Iso.refl ((f' ≫ g) ≫ h)).hom :=
+  CategoryTheory.Bicategory.whiskerRight_comp (B := CategoryTheory.BasedCategory.{v₂, u₂} 𝒞) η g.hom h.hom
 
 /-- Left and right whiskering of a single 2-morphism by 1-morphisms on either side commute, up to
 the associators, which here are identity 2-morphisms. -/
 lemma whisker_assoc (f : 𝒳 ⟶ 𝒴) {g g' : 𝒴 ⟶ 𝒵} (η : g ⟶ g') (h : 𝒵 ⟶ 𝒲) :
     whiskerRight (whiskerLeft f η) h =
-      (Iso.refl ((f ≫ g) ≫ h)).hom ≫ whiskerLeft f (whiskerRight η h) ≫
-        (Iso.refl ((f ≫ g') ≫ h)).inv :=
-  Bicategory.whisker_assoc (B := BasedCategory.{v₂, u₂} 𝒞) f.hom η h.hom
+      (CategoryTheory.Iso.refl ((f ≫ g) ≫ h)).hom ≫ whiskerLeft f (whiskerRight η h) ≫
+        (CategoryTheory.Iso.refl ((f ≫ g') ≫ h)).inv :=
+  CategoryTheory.Bicategory.whisker_assoc (B := CategoryTheory.BasedCategory.{v₂, u₂} 𝒞) f.hom η h.hom
 
 /-- The interchange law: whiskering two 2-morphisms into each other's sources and targets gives the
 same horizontal composite whichever order the two whiskerings are performed in. -/
 lemma whisker_exchange {f g : 𝒳 ⟶ 𝒴} {h i : 𝒴 ⟶ 𝒵} (η : f ⟶ g) (θ : h ⟶ i) :
     whiskerLeft f θ ≫ whiskerRight η i = whiskerRight η h ≫ whiskerLeft g θ :=
-  Bicategory.whisker_exchange (B := BasedCategory.{v₂, u₂} 𝒞) η θ
+  CategoryTheory.Bicategory.whisker_exchange (B := CategoryTheory.BasedCategory.{v₂, u₂} 𝒞) η θ
 
 end Axioms
 
@@ -200,12 +202,12 @@ categories over `𝒞` (Stacks 02XP) whose objects are the stacks over `𝒞`, w
 functors over `𝒞` preserving strongly cartesian morphisms, and whose 2-morphisms are the morphisms
 of functors whose components lie over identities. -/
 @[stacks 02ZG]
-instance bicategory : Bicategory (BasedStack.{v₁, v₂, u₁, u₂} 𝒞 J) where
+instance bicategory : CategoryTheory.Bicategory (BasedStack.{v₁, v₂, u₁, u₂} 𝒞 J) where
   whiskerLeft {_ _ _} f {_ _} η := whiskerLeft f η
   whiskerRight {_ _ _} {_ _} η h := whiskerRight η h
-  associator _ _ _ := Iso.refl _
-  leftUnitor _ := Iso.refl _
-  rightUnitor _ := Iso.refl _
+  associator _ _ _ := CategoryTheory.Iso.refl _
+  leftUnitor _ := CategoryTheory.Iso.refl _
+  rightUnitor _ := CategoryTheory.Iso.refl _
   whiskerLeft_id := whiskerLeft_id
   whiskerLeft_comp := whiskerLeft_comp
   id_whiskerLeft := id_whiskerLeft
@@ -217,13 +219,13 @@ instance bicategory : Bicategory (BasedStack.{v₁, v₂, u₁, u₂} 𝒞 J) wh
   whisker_assoc := whisker_assoc
   whisker_exchange := whisker_exchange
   pentagon f g h i := by
-    exact Bicategory.pentagon (B := BasedCategory.{v₂, u₂} 𝒞) f.hom g.hom h.hom i.hom
+    exact CategoryTheory.Bicategory.pentagon (B := CategoryTheory.BasedCategory.{v₂, u₂} 𝒞) f.hom g.hom h.hom i.hom
   triangle f g := by
-    exact Bicategory.triangle (B := BasedCategory.{v₂, u₂} 𝒞) f.hom g.hom
+    exact CategoryTheory.Bicategory.triangle (B := CategoryTheory.BasedCategory.{v₂, u₂} 𝒞) f.hom g.hom
 
 /-- Composition of 1-morphisms is strictly associative and strictly unital, as it is in the ambient
 2-category of categories over `𝒞`. -/
-instance : Bicategory.Strict (BasedStack.{v₁, v₂, u₁, u₂} 𝒞 J) where
+instance : CategoryTheory.Bicategory.Strict (BasedStack.{v₁, v₂, u₁, u₂} 𝒞 J) where
   id_comp _ := rfl
   comp_id _ := rfl
   assoc _ _ _ := rfl
@@ -246,7 +248,7 @@ def homEquivBasedFunctor (𝒳 𝒴 : BasedStack.{v₁, v₂, u₁, u₂} 𝒞 J
 /-- The 2-morphisms of the 2-category of stacks over `𝒞` are the morphisms of functors whose
 components lie over identities: a 2-morphism `f ⟶ g` is the same thing as a `BasedNatTrans`
 between the underlying functors, that is a morphism of functors `t` with `p'(t_x) = 𝟙 (p x)`. -/
-def twoHomEquivBasedNatTrans (f g : 𝒳 ⟶ 𝒴) : (f ⟶ g) ≃ BasedNatTrans f.hom g.hom where
+def twoHomEquivBasedNatTrans (f g : 𝒳 ⟶ 𝒴) : (f ⟶ g) ≃ CategoryTheory.BasedNatTrans f.hom g.hom where
   toFun η := η
   invFun t := t
   left_inv _ := rfl
@@ -255,3 +257,4 @@ def twoHomEquivBasedNatTrans (f g : 𝒳 ⟶ 𝒴) : (f ⟶ g) ≃ BasedNatTrans
 end BasedStack
 
 end CategoryTheory
+end Stacks

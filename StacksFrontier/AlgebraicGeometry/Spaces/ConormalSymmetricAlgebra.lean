@@ -74,18 +74,20 @@ constrains degree `(1,1)`, so nothing is lost.
 * [Stacks Project, Section 17.21](https://stacks.math.columbia.edu/tag/01CF)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory Opposite
+open _root_.CategoryTheory Opposite
 
 /-! ### Commutativity of the graded algebra of the powers of a sheaf of ideals -/
 
 namespace SheafOfModules
+open scoped _root_.SheafOfModules
 
 universe t v u
 
 variable {C : Type u} [Category.{v} C] {J : GrothendieckTopology C} {R : Sheaf J RingCat.{t}}
-  (I : (unit R).Submodule)
+  (I : (SheafOfModules.unit R).Submodule)
   (hcomm : ∀ (X : Cᵒᵖ) (a b : ToType (R.obj.obj X)), a * b = b * a)
 
 /-- **The multiplication of the graded algebra of the powers of a sheaf of ideals is commutative
@@ -109,10 +111,11 @@ end SheafOfModules
 /-! ### Commutativity of the degree-one multiplication of the conormal algebra -/
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {X Y Z : AlgebraicSpaces B S hS}
 
 /-- **The multiplication of the graded algebra of the powers of the kernel ideal sheaf is
@@ -225,3 +228,4 @@ end Immersion
 end AlgebraicGeometry.Space
 
 end
+end Stacks

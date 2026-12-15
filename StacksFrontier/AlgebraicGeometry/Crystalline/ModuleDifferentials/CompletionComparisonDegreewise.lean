@@ -48,9 +48,10 @@ which is how a canonical map of de Rham complexes produced by [Stacks, Tag 07KJ]
 * [Stacks Project, Remark 60.17.4, Tag 07KJ](https://stacks.math.columbia.edu/tag/07KJ)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open DividedPowers
+open _root_.DividedPowers
 
 open scoped TensorProduct
 
@@ -68,28 +69,28 @@ variable (N : Type w) [AddCommGroup N] [Module B N]
 /-- **The degree-`i` comparison on the forms**: the base change of the exterior power of
 `Ω_{B/A,δ}` to `B̂`, followed by the exterior power of `ν`. -/
 def completedFormsFactor (i : ℕ) :
-    AdicCompletion (pAdicIdeal (A := B) p) B ⊗[B]
+    AdicCompletion (Stacks.DividedPowers.pAdicIdeal (A := B) p) B ⊗[B]
         (⋀[B]^i (dividedPowerDifferentials (A := A) delta))
-      →ₗ[AdicCompletion (pAdicIdeal (A := B) p) B]
-        ⋀[AdicCompletion (pAdicIdeal (A := B) p) B]^i
+      →ₗ[AdicCompletion (Stacks.DividedPowers.pAdicIdeal (A := B) p) B]
+        ⋀[AdicCompletion (Stacks.DividedPowers.pAdicIdeal (A := B) p) B]^i
           (dividedPowerDifferentials (A := A)
             (DividedPowers.completedDividedPowers J delta p hp).val) :=
   (exteriorPower.map i (completionDifferentialsBaseChange (A := A) J delta p hp)).comp
     (exteriorPower.baseChangeEquiv B (dividedPowerDifferentials (A := A) delta)
-      (AdicCompletion (pAdicIdeal (A := B) p) B) i).toLinearMap
+      (AdicCompletion (Stacks.DividedPowers.pAdicIdeal (A := B) p) B) i).toLinearMap
 
 /-- The degree-`i` comparison carries `1 ⊗ (ω₁ ∧ ⋯ ∧ ω_i)` to `ν ω₁ ∧ ⋯ ∧ ν ω_i`. -/
 theorem completedFormsFactor_one_tmul_ιMulti (i : ℕ)
     (v : Fin i → dividedPowerDifferentials (A := A) delta) :
     completedFormsFactor (A := A) J delta p hp i
-        ((1 : AdicCompletion (pAdicIdeal (A := B) p) B) ⊗ₜ[B]
+        ((1 : AdicCompletion (Stacks.DividedPowers.pAdicIdeal (A := B) p) B) ⊗ₜ[B]
           exteriorPower.ιMulti B i v) =
-      exteriorPower.ιMulti (AdicCompletion (pAdicIdeal (A := B) p) B) i
+      exteriorPower.ιMulti (AdicCompletion (Stacks.DividedPowers.pAdicIdeal (A := B) p) B) i
         (completionDifferentialsMap (A := A) J delta p hp ∘ v) := by
   change (exteriorPower.map i (completionDifferentialsBaseChange (A := A) J delta p hp))
       (exteriorPower.baseChangeEquiv B (dividedPowerDifferentials (A := A) delta)
-        (AdicCompletion (pAdicIdeal (A := B) p) B) i
-        ((1 : AdicCompletion (pAdicIdeal (A := B) p) B) ⊗ₜ[B]
+        (AdicCompletion (Stacks.DividedPowers.pAdicIdeal (A := B) p) B) i
+        ((1 : AdicCompletion (Stacks.DividedPowers.pAdicIdeal (A := B) p) B) ⊗ₜ[B]
           exteriorPower.ιMulti B i v)) = _
   rw [exteriorPower.baseChangeEquiv_tmul_ιMulti, one_smul,
     exteriorPower.map_apply_ιMulti]
@@ -103,17 +104,17 @@ to `B̂`, the distribution of that base change over the tensor product, and the 
 comparison on the forms. -/
 def completedDeRhamComparison (i : ℕ) :
     (N ⊗[B] (⋀[B]^i (dividedPowerDifferentials (A := A) delta))) →+
-      ((AdicCompletion (pAdicIdeal (A := B) p) B ⊗[B] N)
-        ⊗[AdicCompletion (pAdicIdeal (A := B) p) B]
-          (⋀[AdicCompletion (pAdicIdeal (A := B) p) B]^i
+      ((AdicCompletion (Stacks.DividedPowers.pAdicIdeal (A := B) p) B ⊗[B] N)
+        ⊗[AdicCompletion (Stacks.DividedPowers.pAdicIdeal (A := B) p) B]
+          (⋀[AdicCompletion (Stacks.DividedPowers.pAdicIdeal (A := B) p) B]^i
             (dividedPowerDifferentials (A := A)
               (DividedPowers.completedDividedPowers J delta p hp).val))) :=
-  (LinearMap.lTensor (AdicCompletion (pAdicIdeal (A := B) p) B ⊗[B] N)
+  (LinearMap.lTensor (AdicCompletion (Stacks.DividedPowers.pAdicIdeal (A := B) p) B ⊗[B] N)
       (completedFormsFactor (A := A) J delta p hp i)).toAddMonoidHom.comp
     (((TensorProduct.AlgebraTensorModule.distribBaseChange B
-        (AdicCompletion (pAdicIdeal (A := B) p) B) N
+        (AdicCompletion (Stacks.DividedPowers.pAdicIdeal (A := B) p) B) N
         (⋀[B]^i (dividedPowerDifferentials (A := A) delta))).toLinearMap).toAddMonoidHom.comp
-      (tensorUnit (pAdicIdeal (A := B) p)
+      (tensorUnit (Stacks.DividedPowers.pAdicIdeal (A := B) p)
         (X := N ⊗[B] (⋀[B]^i (dividedPowerDifferentials (A := A) delta)))).toAddMonoidHom)
 
 /-- The degreewise comparison carries a tensor of a wedge to the expected tensor of a wedge. -/
@@ -121,16 +122,16 @@ theorem completedDeRhamComparison_tmul_ιMulti (i : ℕ) (n : N)
     (v : Fin i → dividedPowerDifferentials (A := A) delta) :
     completedDeRhamComparison (A := A) J delta p hp N i
         (n ⊗ₜ[B] exteriorPower.ιMulti B i v) =
-      ((1 : AdicCompletion (pAdicIdeal (A := B) p) B) ⊗ₜ[B] n)
-        ⊗ₜ[AdicCompletion (pAdicIdeal (A := B) p) B]
-          exteriorPower.ιMulti (AdicCompletion (pAdicIdeal (A := B) p) B) i
+      ((1 : AdicCompletion (Stacks.DividedPowers.pAdicIdeal (A := B) p) B) ⊗ₜ[B] n)
+        ⊗ₜ[AdicCompletion (Stacks.DividedPowers.pAdicIdeal (A := B) p) B]
+          exteriorPower.ιMulti (AdicCompletion (Stacks.DividedPowers.pAdicIdeal (A := B) p) B) i
             (completionDifferentialsMap (A := A) J delta p hp ∘ v) := by
-  change (LinearMap.lTensor (AdicCompletion (pAdicIdeal (A := B) p) B ⊗[B] N)
+  change (LinearMap.lTensor (AdicCompletion (Stacks.DividedPowers.pAdicIdeal (A := B) p) B ⊗[B] N)
       (completedFormsFactor (A := A) J delta p hp i))
     (TensorProduct.AlgebraTensorModule.distribBaseChange B
-      (AdicCompletion (pAdicIdeal (A := B) p) B) N
+      (AdicCompletion (Stacks.DividedPowers.pAdicIdeal (A := B) p) B) N
       (⋀[B]^i (dividedPowerDifferentials (A := A) delta))
-      ((1 : AdicCompletion (pAdicIdeal (A := B) p) B) ⊗ₜ[B]
+      ((1 : AdicCompletion (Stacks.DividedPowers.pAdicIdeal (A := B) p) B) ⊗ₜ[B]
         (n ⊗ₜ[B] exteriorPower.ιMulti B i v))) = _
   rw [TensorProduct.AlgebraTensorModule.distribBaseChange_tmul, LinearMap.lTensor_tmul,
     completedFormsFactor_one_tmul_ιMulti]
@@ -139,16 +140,16 @@ theorem completedDeRhamComparison_tmul_ιMulti (i : ℕ) (n : N)
 comparison.** -/
 theorem eq_completedDeRhamComparison (i : ℕ)
     (Phi : (N ⊗[B] (⋀[B]^i (dividedPowerDifferentials (A := A) delta))) →+
-      ((AdicCompletion (pAdicIdeal (A := B) p) B ⊗[B] N)
-        ⊗[AdicCompletion (pAdicIdeal (A := B) p) B]
-          (⋀[AdicCompletion (pAdicIdeal (A := B) p) B]^i
+      ((AdicCompletion (Stacks.DividedPowers.pAdicIdeal (A := B) p) B ⊗[B] N)
+        ⊗[AdicCompletion (Stacks.DividedPowers.pAdicIdeal (A := B) p) B]
+          (⋀[AdicCompletion (Stacks.DividedPowers.pAdicIdeal (A := B) p) B]^i
             (dividedPowerDifferentials (A := A)
               (DividedPowers.completedDividedPowers J delta p hp).val))))
     (hwedge : ∀ (n : N) (v : Fin i → dividedPowerDifferentials (A := A) delta),
       Phi (n ⊗ₜ[B] exteriorPower.ιMulti B i v) =
-        ((1 : AdicCompletion (pAdicIdeal (A := B) p) B) ⊗ₜ[B] n)
-          ⊗ₜ[AdicCompletion (pAdicIdeal (A := B) p) B]
-            exteriorPower.ιMulti (AdicCompletion (pAdicIdeal (A := B) p) B) i
+        ((1 : AdicCompletion (Stacks.DividedPowers.pAdicIdeal (A := B) p) B) ⊗ₜ[B] n)
+          ⊗ₜ[AdicCompletion (Stacks.DividedPowers.pAdicIdeal (A := B) p) B]
+            exteriorPower.ιMulti (AdicCompletion (Stacks.DividedPowers.pAdicIdeal (A := B) p) B) i
               (completionDifferentialsMap (A := A) J delta p hp ∘ v)) :
     Phi = completedDeRhamComparison (A := A) J delta p hp N i :=
   tensorExteriorPower_addMonoidHom_ext fun n v ↦
@@ -160,82 +161,82 @@ theorem eq_completedDeRhamComparison (i : ℕ)
 theorem bijective_reduceModIdeal_completedFormsFactor (i n : ℕ)
     (hn : Function.Bijective
       ((completionDifferentialsBaseChange (A := A) J delta p hp).reduceModIdeal
-        (pAdicIdeal (A := AdicCompletion (pAdicIdeal (A := B) p) B) p ^ n))) :
+        (Stacks.DividedPowers.pAdicIdeal (A := AdicCompletion (Stacks.DividedPowers.pAdicIdeal (A := B) p) B) p ^ n))) :
     Function.Bijective ((completedFormsFactor (A := A) J delta p hp i).reduceModIdeal
-      (pAdicIdeal (A := AdicCompletion (pAdicIdeal (A := B) p) B) p ^ n)) := by
+      (Stacks.DividedPowers.pAdicIdeal (A := AdicCompletion (Stacks.DividedPowers.pAdicIdeal (A := B) p) B) p ^ n)) := by
   refine PAdicCompletion.bijective_reduceModIdeal_of_levelMap p
-    (AdicCompletion (pAdicIdeal (A := B) p) B)
+    (AdicCompletion (Stacks.DividedPowers.pAdicIdeal (A := B) p) B)
     (completedFormsFactor (A := A) J delta p hp i) n
-    (AdicCompletion (pAdicIdeal (A := B) p) B) ?_
+    (AdicCompletion (Stacks.DividedPowers.pAdicIdeal (A := B) p) B) ?_
   change Function.Bijective (PAdicCompletion.levelMap p
-    (AdicCompletion (pAdicIdeal (A := B) p) B) (AdicCompletion (pAdicIdeal (A := B) p) B)
+    (AdicCompletion (Stacks.DividedPowers.pAdicIdeal (A := B) p) B) (AdicCompletion (Stacks.DividedPowers.pAdicIdeal (A := B) p) B)
     ((exteriorPower.map i
         (completionDifferentialsBaseChange (A := A) J delta p hp)).toAddMonoidHom.comp
       (exteriorPower.baseChangeEquiv B (dividedPowerDifferentials (A := A) delta)
-        (AdicCompletion (pAdicIdeal (A := B) p) B) i).toLinearMap.toAddMonoidHom) n)
+        (AdicCompletion (Stacks.DividedPowers.pAdicIdeal (A := B) p) B) i).toLinearMap.toAddMonoidHom) n)
   refine PAdicCompletion.bijective_levelMap_comp p
-    (AdicCompletion (pAdicIdeal (A := B) p) B) (AdicCompletion (pAdicIdeal (A := B) p) B)
-    (AdicCompletion (pAdicIdeal (A := B) p) B) _ _ n ?_ ?_
+    (AdicCompletion (Stacks.DividedPowers.pAdicIdeal (A := B) p) B) (AdicCompletion (Stacks.DividedPowers.pAdicIdeal (A := B) p) B)
+    (AdicCompletion (Stacks.DividedPowers.pAdicIdeal (A := B) p) B) _ _ n ?_ ?_
   · exact PAdicCompletion.bijective_levelMap_of_bijective p _ _ _
       (exteriorPower.baseChangeEquiv B (dividedPowerDifferentials (A := A) delta)
-        (AdicCompletion (pAdicIdeal (A := B) p) B) i).bijective n
+        (AdicCompletion (Stacks.DividedPowers.pAdicIdeal (A := B) p) B) i).bijective n
   · exact PAdicCompletion.bijective_levelMap_of_reduceModIdeal p
-      (AdicCompletion (pAdicIdeal (A := B) p) B)
+      (AdicCompletion (Stacks.DividedPowers.pAdicIdeal (A := B) p) B)
       (exteriorPower.map i (completionDifferentialsBaseChange (A := A) J delta p hp)) n
       (bijective_reduceModIdeal_exteriorPowerMap _
         (completionDifferentialsBaseChange (A := A) J delta p hp) i hn)
-      (AdicCompletion (pAdicIdeal (A := B) p) B)
+      (AdicCompletion (Stacks.DividedPowers.pAdicIdeal (A := B) p) B)
 
 /-- **The `p`-adic completion of the degreewise comparison is bijective**, given a cutoff beyond
 which the comparison on the forms is bijective. -/
 theorem bijective_mapAddHom_completedDeRhamComparison_of (i cutoff : ℕ)
     (hcut : ∀ n : ℕ, cutoff ≤ n →
       Function.Bijective ((completedFormsFactor (A := A) J delta p hp i).reduceModIdeal
-        (pAdicIdeal (A := AdicCompletion (pAdicIdeal (A := B) p) B) p ^ n))) :
+        (Stacks.DividedPowers.pAdicIdeal (A := AdicCompletion (Stacks.DividedPowers.pAdicIdeal (A := B) p) B) p ^ n))) :
     Function.Bijective (PAdicCompletion.mapAddHom p B
-      (AdicCompletion (pAdicIdeal (A := B) p) B)
+      (AdicCompletion (Stacks.DividedPowers.pAdicIdeal (A := B) p) B)
       (completedDeRhamComparison (A := A) J delta p hp N i)) := by
   refine PAdicCompletion.bijective_mapAddHom_of_levelMap p B
-    (AdicCompletion (pAdicIdeal (A := B) p) B) _ cutoff (fun n hn ↦ ?_)
+    (AdicCompletion (Stacks.DividedPowers.pAdicIdeal (A := B) p) B) _ cutoff (fun n hn ↦ ?_)
   change Function.Bijective (PAdicCompletion.levelMap p B
-    (AdicCompletion (pAdicIdeal (A := B) p) B)
-    ((LinearMap.lTensor (AdicCompletion (pAdicIdeal (A := B) p) B ⊗[B] N)
+    (AdicCompletion (Stacks.DividedPowers.pAdicIdeal (A := B) p) B)
+    ((LinearMap.lTensor (AdicCompletion (Stacks.DividedPowers.pAdicIdeal (A := B) p) B ⊗[B] N)
         (completedFormsFactor (A := A) J delta p hp i)).toAddMonoidHom.comp
       (((TensorProduct.AlgebraTensorModule.distribBaseChange B
-          (AdicCompletion (pAdicIdeal (A := B) p) B) N
+          (AdicCompletion (Stacks.DividedPowers.pAdicIdeal (A := B) p) B) N
           (⋀[B]^i (dividedPowerDifferentials (A := A) delta))).toLinearMap).toAddMonoidHom.comp
-        (tensorUnit (pAdicIdeal (A := B) p)
+        (tensorUnit (Stacks.DividedPowers.pAdicIdeal (A := B) p)
           (X := N ⊗[B] (⋀[B]^i (dividedPowerDifferentials (A := A) delta)))).toAddMonoidHom)) n)
   refine PAdicCompletion.bijective_levelMap_comp p B
-    (AdicCompletion (pAdicIdeal (A := B) p) B)
-    (AdicCompletion (pAdicIdeal (A := B) p) B) _ _ n ?_ ?_
+    (AdicCompletion (Stacks.DividedPowers.pAdicIdeal (A := B) p) B)
+    (AdicCompletion (Stacks.DividedPowers.pAdicIdeal (A := B) p) B) _ _ n ?_ ?_
   · refine PAdicCompletion.bijective_levelMap_comp p B
-      (AdicCompletion (pAdicIdeal (A := B) p) B)
-      (AdicCompletion (pAdicIdeal (A := B) p) B) _ _ n ?_ ?_
+      (AdicCompletion (Stacks.DividedPowers.pAdicIdeal (A := B) p) B)
+      (AdicCompletion (Stacks.DividedPowers.pAdicIdeal (A := B) p) B) _ _ n ?_ ?_
     · exact PAdicCompletion.bijective_levelMap_of_reduceModIdeal p B _ n
-        (bijective_reduceModIdeal_tensorUnit (pAdicIdeal (A := B) p)
+        (bijective_reduceModIdeal_tensorUnit (Stacks.DividedPowers.pAdicIdeal (A := B) p)
           (Submodule.fg_span_singleton _) n) _
     · exact PAdicCompletion.bijective_levelMap_of_bijective p _ _ _
         (TensorProduct.AlgebraTensorModule.distribBaseChange B
-          (AdicCompletion (pAdicIdeal (A := B) p) B) N
+          (AdicCompletion (Stacks.DividedPowers.pAdicIdeal (A := B) p) B) N
           (⋀[B]^i (dividedPowerDifferentials (A := A) delta))).bijective n
   · exact PAdicCompletion.bijective_levelMap_of_reduceModIdeal p
-      (AdicCompletion (pAdicIdeal (A := B) p) B) _ n
+      (AdicCompletion (Stacks.DividedPowers.pAdicIdeal (A := B) p) B) _ n
       (bijective_reduceModIdeal_lTensor _ (completedFormsFactor (A := A) J delta p hp i)
-        (hcut n hn) (AdicCompletion (pAdicIdeal (A := B) p) B ⊗[B] N)) _
+        (hcut n hn) (AdicCompletion (Stacks.DividedPowers.pAdicIdeal (A := B) p) B ⊗[B] N)) _
 
 /-- **The `p`-adic completion of the degreewise comparison is bijective.** -/
 theorem bijective_mapAddHom_completedDeRhamComparison [Fact p.Prime]
     [Algebra (DividedPowers.IntegersAtPrime p) A] (i : ℕ) :
     Function.Bijective (PAdicCompletion.mapAddHom p B
-      (AdicCompletion (pAdicIdeal (A := B) p) B)
+      (AdicCompletion (Stacks.DividedPowers.pAdicIdeal (A := B) p) B)
       (completedDeRhamComparison (A := A) J delta p hp N i)) :=
   bijective_mapAddHom_completedDeRhamComparison_of (A := A) J delta p hp N i
     (bijective_levelMap_completionDifferentialsBaseChange (A := A) J delta p hp).choose
     fun n hn ↦ bijective_reduceModIdeal_completedFormsFactor (A := A) J delta p hp i n
       (PAdicCompletion.bijective_reduceModIdeal_of_levelMap p
-        (AdicCompletion (pAdicIdeal (A := B) p) B) _ n
-        (AdicCompletion (pAdicIdeal (A := B) p) B)
+        (AdicCompletion (Stacks.DividedPowers.pAdicIdeal (A := B) p) B) _ n
+        (AdicCompletion (Stacks.DividedPowers.pAdicIdeal (A := B) p) B)
         ((bijective_levelMap_completionDifferentialsBaseChange
           (A := A) J delta p hp).choose_spec n hn))
 
@@ -244,19 +245,19 @@ wedges is bijective.** -/
 theorem bijective_mapAddHom_of_tmul_ιMulti [Fact p.Prime]
     [Algebra (DividedPowers.IntegersAtPrime p) A] (i : ℕ)
     (Phi : (N ⊗[B] (⋀[B]^i (dividedPowerDifferentials (A := A) delta))) →+
-      ((AdicCompletion (pAdicIdeal (A := B) p) B ⊗[B] N)
-        ⊗[AdicCompletion (pAdicIdeal (A := B) p) B]
-          (⋀[AdicCompletion (pAdicIdeal (A := B) p) B]^i
+      ((AdicCompletion (Stacks.DividedPowers.pAdicIdeal (A := B) p) B ⊗[B] N)
+        ⊗[AdicCompletion (Stacks.DividedPowers.pAdicIdeal (A := B) p) B]
+          (⋀[AdicCompletion (Stacks.DividedPowers.pAdicIdeal (A := B) p) B]^i
             (dividedPowerDifferentials (A := A)
               (DividedPowers.completedDividedPowers J delta p hp).val))))
     (hwedge : ∀ (n : N) (v : Fin i → dividedPowerDifferentials (A := A) delta),
       Phi (n ⊗ₜ[B] exteriorPower.ιMulti B i v) =
-        ((1 : AdicCompletion (pAdicIdeal (A := B) p) B) ⊗ₜ[B] n)
-          ⊗ₜ[AdicCompletion (pAdicIdeal (A := B) p) B]
-            exteriorPower.ιMulti (AdicCompletion (pAdicIdeal (A := B) p) B) i
+        ((1 : AdicCompletion (Stacks.DividedPowers.pAdicIdeal (A := B) p) B) ⊗ₜ[B] n)
+          ⊗ₜ[AdicCompletion (Stacks.DividedPowers.pAdicIdeal (A := B) p) B]
+            exteriorPower.ιMulti (AdicCompletion (Stacks.DividedPowers.pAdicIdeal (A := B) p) B) i
               (completionDifferentialsMap (A := A) J delta p hp ∘ v)) :
     Function.Bijective (PAdicCompletion.mapAddHom p B
-      (AdicCompletion (pAdicIdeal (A := B) p) B) Phi) := by
+      (AdicCompletion (Stacks.DividedPowers.pAdicIdeal (A := B) p) B) Phi) := by
   rw [eq_completedDeRhamComparison (A := A) J delta p hp N i Phi hwedge]
   exact bijective_mapAddHom_completedDeRhamComparison (A := A) J delta p hp N i
 
@@ -265,3 +266,4 @@ end Degreewise
 end Crystalline
 
 end
+end Stacks

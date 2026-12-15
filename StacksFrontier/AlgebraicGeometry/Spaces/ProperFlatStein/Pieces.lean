@@ -61,23 +61,25 @@ the structure morphism of the field spectrum preserves relative properties of mo
 is therefore reduced.
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space.ProperFlatStein
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- Pullbacks of presheaves on a big fppf site over a scheme (instance search times out
 without this shortcut). -/
-local instance hasPullbacks_presheaf_ProperFlatSteinPieces {B : BigFppfSite.{u}} {S' : Scheme.{u}}
+local instance hasPullbacks_presheaf_ProperFlatSteinPieces {B : BigFppfSite.{u}} {S' : AlgebraicGeometry.Scheme.{u}}
     {hS' : B.Contains S'} : HasPullbacks ((BigFppfOver B S' hS')ᵒᵖ ⥤ Type u) := inferInstance
 
 local instance (priority := high) hasPullback_presheaf_ProperFlatSteinPieces {B : BigFppfSite.{u}}
-    {S' : Scheme.{u}} {hS' : B.Contains S'} {X Y Z : (BigFppfOver B S' hS')ᵒᵖ ⥤ Type u}
+    {S' : AlgebraicGeometry.Scheme.{u}} {hS' : B.Contains S'} {X Y Z : (BigFppfOver B S' hS')ᵒᵖ ⥤ Type u}
     (f : X ⟶ Z) (g : Y ⟶ Z) : HasLimit (cospan f g) :=
   HasLimitsOfShape.has_limit _
 
@@ -91,7 +93,7 @@ variable {X X₁ : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} {T V : BigFppfOver B S
 /-- The base change `j : X₁ ⟶ X` of `h_ι : h_V ⟶ h_T` along `ψ : X ⟶ h_T` has, relatively, every
 base-change stable property of morphisms of schemes which the scheme morphism underlying `ι`
 has. -/
-theorem presheaf_inverseImage_of_isPullback_yoneda_map (P : MorphismProperty Scheme.{u})
+theorem presheaf_inverseImage_of_isPullback_yoneda_map (P : MorphismProperty AlgebraicGeometry.Scheme.{u})
     [P.IsStableUnderBaseChange] (sq : IsPullback j r ψ (yoneda.map ι))
     (hι : P ((BigFppfOver.toScheme B S hS).map ι)) :
     (P.inverseImage (BigFppfOver.toScheme B S hS)).presheaf j :=
@@ -164,19 +166,19 @@ relatively étale morphism when `j` is relatively étale: that map is the base c
 restriction of `j` along the structure morphism of the field spectrum. -/
 theorem exists_presheaf_etale_fibreOverFieldValuedPoint_comp (f : X ⟶ Y) (j : X₁ ⟶ X)
     (hj : (MorphismProperty.inverseImage
-      (@AlgebraicGeometry.Etale.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf j)
     (p : FieldValuedPoint B S hS Y) :
     ∃ φ : fibreOverFieldValuedPoint B S hS (j ≫ f) p ⟶ fibreOverFieldValuedPoint B S hS f p,
-      (MorphismProperty.inverseImage (@AlgebraicGeometry.Etale.{u} : MorphismProperty Scheme.{u})
-        (BigFppfOver.toScheme B (Spec (.of p.carrier)) p.contained)).presheaf φ := by
+      (MorphismProperty.inverseImage (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
+        (BigFppfOver.toScheme B (AlgebraicGeometry.Spec (.of p.carrier)) p.contained)).presheaf φ := by
   let g : B.obj p.contained ⟶ B.obj hS := ⟨p.toBase⟩
   let R : ((BigFppfOver B S hS)ᵒᵖ ⥤ Type u) ⥤
-      ((BigFppfOver B (Spec (.of p.carrier)) p.contained)ᵒᵖ ⥤ Type u) :=
-    OverShriek.relocalizeRestrict g
+      ((BigFppfOver B (AlgebraicGeometry.Spec (.of p.carrier)) p.contained)ᵒᵖ ⥤ Type u) :=
+    CategoryTheory.OverShriek.relocalizeRestrict g
   let σ := restrictedSection B S hS Y p.contained g p.value
   have hR : R.map (j ≫ f) = R.map j ≫ R.map f := R.map_comp j f
-  let φ : pullback (R.map (j ≫ f)) σ ⟶ pullback (R.map f) σ :=
+  let φ : Limits.pullback (R.map (j ≫ f)) σ ⟶ Limits.pullback (R.map f) σ :=
     pullback.map _ _ _ _ (R.map j) (𝟙 _) (𝟙 _) (by rw [hR, Category.comp_id]) (by simp)
   have hs : IsPullback (pullback.fst (R.map (j ≫ f)) σ) (φ ≫ pullback.snd (R.map f) σ)
       (R.map j ≫ R.map f) σ := by
@@ -188,7 +190,7 @@ theorem exists_presheaf_etale_fibreOverFieldValuedPoint_comp (f : X ⟶ Y) (j : 
       (pullback.fst (R.map f) σ) :=
     IsPullback.of_bot hs (by simp [φ]) (IsPullback.of_hasPullback _ _)
   exact ⟨φ, (MorphismProperty.relative_isStableUnderBaseChange _).of_isPullback hsq
-    (presheaf_inverseImage_relocalizeRestrict_map B (Spec (.of p.carrier)) S
+    (presheaf_inverseImage_relocalizeRestrict_map B (AlgebraicGeometry.Spec (.of p.carrier)) S
       p.contained hS g (@AlgebraicGeometry.Etale.{u}) inferInstance hj)⟩
 
 /-- **Geometrically reduced fibres pass along a relatively étale morphism of the source.** Let
@@ -202,7 +204,7 @@ theorem isGeometricallyReducedFibreAt_comp_of_etale (f : X ⟶ Y)
     (hX : IsAlgebraicSpace B S hS X) (hY : IsAlgebraicSpace B S hS Y) (j : X₁ ⟶ X)
     (hX₁ : IsAlgebraicSpace B S hS X₁)
     (hj : (MorphismProperty.inverseImage
-      (@AlgebraicGeometry.Etale.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf j)
     (h : ∀ y, IsGeometricallyReducedFibreAt B S hS f hX hY y) :
     ∀ y, IsGeometricallyReducedFibreAt B S hS (j ≫ f) hX₁ hY y := by
@@ -211,12 +213,12 @@ theorem isGeometricallyReducedFibreAt_comp_of_etale (f : X ⟶ Y)
   intro p hp
   have hred := (isGeometricallyReducedFibreAt_iff_forall_isReduced B S hS f hX hY y).1 (h y) p hp
   obtain ⟨φ, hφ⟩ := exists_presheaf_etale_fibreOverFieldValuedPoint_comp B S hS f j hj p
-  have := isMultiplicative_presheaf_etale B (Spec (.of p.carrier)) p.contained
-  refine (exists_atlas_iff_forall_etale B (Spec (.of p.carrier)) p.contained _
-    (fun T : Scheme.{u} => IsReduced T)
+  have := isMultiplicative_presheaf_etale B (AlgebraicGeometry.Spec (.of p.carrier)) p.contained
+  refine (exists_atlas_iff_forall_etale B (AlgebraicGeometry.Spec (.of p.carrier)) p.contained _
+    (fun T : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsReduced T)
     (isAlgebraicSpace_fibreOverFieldValuedPoint B S hS (j ≫ f) hX₁ hY p)).2 fun W g hg => ?_
-  exact (exists_atlas_iff_forall_etale B (Spec (.of p.carrier)) p.contained _
-    (fun T : Scheme.{u} => IsReduced T)
+  exact (exists_atlas_iff_forall_etale B (AlgebraicGeometry.Spec (.of p.carrier)) p.contained _
+    (fun T : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsReduced T)
     (isAlgebraicSpace_fibreOverFieldValuedPoint B S hS f hX hY p)).1 hred W (g ≫ φ)
     (MorphismProperty.comp_mem _ g φ hg hφ)
 
@@ -243,3 +245,4 @@ end Fibres
 end AlgebraicGeometry.Space.ProperFlatStein
 
 end
+end Stacks

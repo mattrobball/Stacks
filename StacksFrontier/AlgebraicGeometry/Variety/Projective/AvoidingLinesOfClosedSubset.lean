@@ -39,9 +39,10 @@ projective line through `p` misses `B`, and the closed points of some nonempty o
 * [Stacks Project, Tag 0CYQ](https://stacks.math.columbia.edu/tag/0CYQ)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open AlgebraicGeometry CategoryTheory HomogeneousLocalization TopologicalSpace
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.HomogeneousLocalization _root_.TopologicalSpace
 open Stacks.AlgebraicGeometry.ProjShared
 
 /-- **The closure of a point of an irreducible closed subset has at least the codimension of
@@ -49,7 +50,7 @@ that subset.** -/
 public theorem le_codimension_closureSingleton_of_mem {X : Type*} [TopologicalSpace X]
     {e : ℕ∞} (B : IrreducibleCloseds X) (hB : e ≤ codimension B) {x : X}
     (hx : x ∈ (B : Set X)) :
-    e ≤ codimension (IrreducibleCloseds.closureSingleton x) := by
+    e ≤ codimension (TopologicalSpace.IrreducibleCloseds.closureSingleton x) := by
   refine hB.trans ?_
   rw [codimension_eq_coheight, codimension_eq_coheight]
   exact Order.coheight_anti (SetLike.coe_subset_coe.mp
@@ -60,11 +61,11 @@ public theorem le_codimension_closureSingleton_of_mem {X : Type*} [TopologicalSp
 public theorem topologicalKrullDim_le_of_forall_le_codimension {X : Type*} [TopologicalSpace X]
     [QuasiSober X] {B : Set X} (hB : IsClosed B) {m e : ℕ}
     (hX : topologicalKrullDim X ≤ ((m + e : ℕ) : WithBot ℕ∞))
-    (hcodim : ∀ x ∈ B, (e : ℕ∞) ≤ codimension (IrreducibleCloseds.closureSingleton x)) :
+    (hcodim : ∀ x ∈ B, (e : ℕ∞) ≤ codimension (TopologicalSpace.IrreducibleCloseds.closureSingleton x)) :
     topologicalKrullDim B ≤ (m : WithBot ℕ∞) := by
   refine topologicalKrullDim_le_of_forall_closure hB fun x hx ↦ ?_
-  have hcc := topologicalKrullDim_add_codimension_le (IrreducibleCloseds.closureSingleton x)
-  rw [IrreducibleCloseds.coe_closureSingleton] at hcc
+  have hcc := AlgebraicGeometry.topologicalKrullDim_add_codimension_le (TopologicalSpace.IrreducibleCloseds.closureSingleton x)
+  rw [TopologicalSpace.IrreducibleCloseds.coe_closureSingleton] at hcc
   have h : topologicalKrullDim (closure ({x} : Set X)) + ((e : ℕ) : WithBot ℕ∞) ≤
       ((m + e : ℕ) : WithBot ℕ∞) :=
     le_trans (add_le_add le_rfl (by simpa using WithBot.coe_le_coe.mpr (hcodim x hx)))
@@ -83,7 +84,7 @@ variable (k V : Type u) [Field k] [AddCommGroup V] [Module k V]
 /-- **The projective space of a nonzero finite-dimensional vector space is a Noetherian
 scheme.** -/
 public instance isNoetherian_projectiveSpaceOfModule [FiniteDimensional k V] [Nontrivial V] :
-    IsNoetherian (projectiveSpaceOfModule k V) :=
+    AlgebraicGeometry.IsNoetherian (projectiveSpaceOfModule k V) :=
   haveI : IsLocallyNoetherian (projectiveSpaceOfModule k V) :=
     LocallyOfFiniteType.isLocallyNoetherian (projectiveSpaceOfModuleToSpec k V)
   haveI : CompactSpace (projectiveSpaceOfModule k V) :=
@@ -142,7 +143,7 @@ public theorem three_le_finrank_of_two_le_codimension [FiniteDimensional k V] [N
     have : Nonempty ↥(B : Set (projectiveSpaceOfModule k V)) :=
       B.isIrreducible'.nonempty.to_subtype
     have : Nonempty (IrreducibleCloseds ↥(B : Set (projectiveSpaceOfModule k V))) :=
-      ⟨IrreducibleCloseds.closureSingleton (Classical.arbitrary _)⟩
+      ⟨TopologicalSpace.IrreducibleCloseds.closureSingleton (Classical.arbitrary _)⟩
     exact Order.krullDim_nonneg
   have hle : topologicalKrullDim (B : Set (projectiveSpaceOfModule k V)) + 2 ≤
       (n : WithBot ℕ∞) :=
@@ -157,7 +158,7 @@ is not all of `𝐏(W_p)`.** -/
 private theorem image_projection_ne_univ_of_forall_codimension [IsAlgClosed k]
     [FiniteDimensional k V] [Nontrivial V]
     (hV : 3 ≤ Module.finrank k V) (B : Set (projectiveSpaceOfModule k V)) (hB : IsClosed B)
-    (hcodim : ∀ x ∈ B, (2 : ℕ∞) ≤ codimension (IrreducibleCloseds.closureSingleton x))
+    (hcodim : ∀ x ∈ B, (2 : ℕ∞) ≤ codimension (TopologicalSpace.IrreducibleCloseds.closureSingleton x))
     (p : projectiveSpaceOfModule k V)
     (hp : IsClosed ({p} : Set (projectiveSpaceOfModule k V)))
     (hpB : p ∉ B) :
@@ -260,7 +261,7 @@ private theorem lineSubmodule_spec_of_isClosed [IsAlgClosed k] [FiniteDimensiona
 private theorem exists_closedPoint_projection_notMem_image_of_forall_codimension [IsAlgClosed k]
     [FiniteDimensional k V] [Nontrivial V] (hV : 3 ≤ Module.finrank k V)
     (B : Set (projectiveSpaceOfModule k V)) (hB : IsClosed B)
-    (hcodim : ∀ x ∈ B, (2 : ℕ∞) ≤ codimension (IrreducibleCloseds.closureSingleton x))
+    (hcodim : ∀ x ∈ B, (2 : ℕ∞) ≤ codimension (TopologicalSpace.IrreducibleCloseds.closureSingleton x))
     (p : projectiveSpaceOfModule k V)
     (hp : IsClosed ({p} : Set (projectiveSpaceOfModule k V)))
     (hpB : p ∉ B) :
@@ -307,7 +308,7 @@ disjoint from `B`. -/
 public theorem exists_line_disjoint_of_forall_codimension_ge_two [IsAlgClosed k]
     [FiniteDimensional k V] [Nontrivial V] (hV : 3 ≤ Module.finrank k V)
     (B : Set (projectiveSpaceOfModule k V)) (hB : IsClosed B)
-    (hcodim : ∀ x ∈ B, (2 : ℕ∞) ≤ codimension (IrreducibleCloseds.closureSingleton x))
+    (hcodim : ∀ x ∈ B, (2 : ℕ∞) ≤ codimension (TopologicalSpace.IrreducibleCloseds.closureSingleton x))
     (p : projectiveSpaceOfModule k V)
     (hp : IsClosed ({p} : Set (projectiveSpaceOfModule k V)))
     (hpB : p ∉ B) :
@@ -327,7 +328,7 @@ through `p` disjoint from `B`. -/
 public theorem exists_isOpen_subset_union_lines_disjoint_of_forall_codimension_ge_two
     [IsAlgClosed k] [FiniteDimensional k V] [Nontrivial V] (hV : 3 ≤ Module.finrank k V)
     (B : Set (projectiveSpaceOfModule k V)) (hB : IsClosed B)
-    (hcodim : ∀ x ∈ B, (2 : ℕ∞) ≤ codimension (IrreducibleCloseds.closureSingleton x))
+    (hcodim : ∀ x ∈ B, (2 : ℕ∞) ≤ codimension (TopologicalSpace.IrreducibleCloseds.closureSingleton x))
     (p : projectiveSpaceOfModule k V)
     (hp : IsClosed ({p} : Set (projectiveSpaceOfModule k V)))
     (hpB : p ∉ B) :
@@ -353,3 +354,4 @@ public theorem exists_isOpen_subset_union_lines_disjoint_of_forall_codimension_g
 end AlgebraicGeometry.ProjectiveSpaceOfModule
 
 end
+end Stacks

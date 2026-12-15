@@ -29,19 +29,21 @@ identification of the two ratios, followed by algebraic Hartogs
 * [Stacks Project, Tag 0EPX](https://stacks.math.columbia.edu/tag/0EPX)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory Opposite
+open _root_.CategoryTheory Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] meromorphicSectionModuleRingedSiteModule
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 variable {X : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (hX : IsAlgebraicSpace B S hS X)
-variable (hnormal : HasEtaleLocalProperty B S hS X (fun Y : Scheme.{u} ↦ IsNormal Y))
+variable (hnormal : HasEtaleLocalProperty B S hS X (fun Y : AlgebraicGeometry.Scheme.{u} ↦ IsNormal Y))
 variable (hintegral : IsIntegralSpace B S hS X)
 
 include hX hnormal hintegral in
@@ -59,7 +61,7 @@ hypothesis. -/
 theorem picardClass_eq_zero_of_generatesOnChart_isAffine_isIntegral
     (L : Modules.{u, u} B S hS X hX) (hL : IsInvertibleModule (B := B) ⟨X, hX⟩ L)
     (t : MeromorphicSection.{u, u} B S hS X hX L)
-    (hgen : ∀ V : SmallEtale B S hS X, IsAffine (chartScheme V) → IsIntegral (chartScheme V) →
+    (hgen : ∀ V : SmallEtale B S hS X, AlgebraicGeometry.IsAffine (chartScheme V) → AlgebraicGeometry.IsIntegral (chartScheme V) →
       (∃ e : (W : SmallEtale B S hS X) → (W ⟶ V) → L.val.obj (op W),
         (∀ (W W' : SmallEtale B S hS X) (k : W ⟶ V) (g : W' ⟶ W),
             (L.val.map g.op).hom (e W k) = e W' (g ≫ k)) ∧
@@ -75,3 +77,4 @@ theorem picardClass_eq_zero_of_generatesOnChart_isAffine_isIntegral
 end AlgebraicGeometry.Space
 
 end
+end Stacks

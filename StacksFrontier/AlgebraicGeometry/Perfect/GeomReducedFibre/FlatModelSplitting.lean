@@ -28,10 +28,11 @@ This is the algebraic part of the proof of [Stacks, Tag 0G7Y].
 * `StacksDraft.Perfect.GeomReducedFibre.cohomologyBaseChangeSurjective_zero`
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
-open scoped ChangeOfRings TensorProduct
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
+open scoped ChangeOfRings _root_.TensorProduct
 
 universe u
 
@@ -369,3 +370,4 @@ theorem exists_away_splitting (D : CochainComplex (ModuleCat.{u} R) â„¤) (n : â„
 end StacksDraft.Perfect.GeomReducedFibre
 
 end
+end Stacks

@@ -80,15 +80,17 @@ on `𝒪_{X, x̄}` without first having to exhibit a neighbourhood.
 * [Stacks Project, Tag 04KG](https://stacks.math.columbia.edu/tag/04KG)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory IsLocalRing Opposite
+open _root_.CategoryTheory _root_.IsLocalRing Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
   (X : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u) (hX : IsAlgebraicSpace B S hS X)
 
 /-- Global regular functions on the algebraic space `X`: the global sections of the structure
@@ -115,7 +117,7 @@ theorem chartValue_map {U V : SmallEtale B S hS X} (g : U ⟶ V) (f : GlobalFunc
 pullback along the underlying morphism of schemes. -/
 theorem chartValue_map_appTop {U V : SmallEtale B S hS X} (g : U ⟶ V)
     (f : GlobalFunctions B S hS X hX) :
-    (Scheme.Hom.appTop ((BigFppfOver.toScheme B S hS).map
+    (AlgebraicGeometry.Scheme.Hom.appTop ((BigFppfOver.toScheme B S hS).map
         ((SmallEtale.toOver B S hS X).map g))).hom (chartValue B S hS X hX f V) =
       chartValue B S hS X hX f U :=
   f.property g.op
@@ -153,7 +155,7 @@ restriction to an arbitrary étale scheme chart is a regular section of the stru
 that chart: the affine opens of the chart are themselves affine étale charts of `X`, by
 `AlgebraicGeometry.Space.openChart`. -/
 theorem isRegularSection_chartFunctionSections (f : GlobalFunctions B S hS X hX)
-    (h : ∀ U : SmallEtale B S hS X, IsAffine (etaleChartScheme B S hS U) →
+    (h : ∀ U : SmallEtale B S hS X, AlgebraicGeometry.IsAffine (etaleChartScheme B S hS U) →
       IsSMulRegular (Γ(etaleChartScheme B S hS U, ⊤)) (chartValue B S hS X hX f U))
     (C : SmallEtale B S hS X) :
     IsRegularSection (etaleChartScheme B S hS C).presheaf
@@ -170,11 +172,11 @@ theorem isRegularSection_chartFunctionSections (f : GlobalFunctions B S hS X hX)
       ((SmallEtale.toOver B S hS X).map (openChartInclusion B S hS X C V)) = V.ι :=
     toScheme_map_toOver_map_openChartInclusion B S hS X C V
   have hfW : chartValue B S hS X hX f (openChart B S hS X C V) =
-      (Scheme.Hom.appTop V.ι).hom (chartValue B S hS X hX f C) := by
+      (AlgebraicGeometry.Scheme.Hom.appTop V.ι).hom (chartValue B S hS X hX f C) := by
     rw [← chartValue_map_appTop B S hS X hX (openChartInclusion B S hS X C V) f, hg]
     rfl
   have hmaps (a : Γ(etaleChartScheme B S hS C, ⊤)) :
-      e ((Scheme.Hom.appTop V.ι).hom a) =
+      e ((AlgebraicGeometry.Scheme.Hom.appTop V.ι).hom a) =
         (etaleChartScheme B S hS C).presheaf.map
           (homOfLE (show V ≤ ⊤ from le_top)).op a := by
     change ((etaleChartScheme B S hS C).presheaf.map (eqToHom V.ι_image_top.symm).op)
@@ -229,7 +231,7 @@ theorem isSMulRegular_etaleLocalRing_iff_germ (x : GeometricPoint B S hS X)
     V.chart.obj.left.left.property
   let A := (chartScheme V.chart).presheaf.stalk (chartPoint B S hS X V)
   let κ := separableClosure (ResidueField A) (chartGeometricPoint V).residueField
-  let T := henselizationTower A κ
+  let T := IsLocalRing.henselizationTower A κ
   let e := strictHenselizationEquivEtaleLocalRing hX V (bigEtaleSiteOfFppfSite B) hE T
   have : Module.FaithfullyFlat A T.strictHenselization :=
     IsLocalRing.IsHenselization.faithfullyFlat (L := κ)
@@ -276,7 +278,7 @@ theorem exists_chartLift_of_isSurjective (C : SmallEtale B S hS X)
       C.obj.hom.app (op x.val.siteObject) p = x.val.value := by
   obtain ⟨t, ht⟩ := hC x.image
   obtain ⟨y, -, hmap⟩ := exists_geometricPoint_lift_of_isEtale B S hS
-    (_root_.AlgebraicGeometry.isAlgebraicSpace_yoneda B S hS C.obj.left) hX C.obj.hom
+    (isAlgebraicSpace_yoneda B S hS C.obj.left) hX C.obj.hom
     (isEtale_of_presheaf_etale B S hS C.property) x t ht
   obtain ⟨xv, hxv⟩ := x
   cases hmap
@@ -306,7 +308,7 @@ theorem isRegularSection_iff_etaleLocalRing (f : GlobalFunctions B S hS X hX) :
     let N : SmallEtaleNeighborhood x := ⟨U, p.val, p.property⟩
     let _ : Field x.val.carrier := x.val.field
     let _ : Unique ((BigFppfOver.toScheme B S hS).obj x.val.siteObject) := by
-      change Unique (Spec (.of x.val.carrier))
+      change Unique (AlgebraicGeometry.Spec (.of x.val.carrier))
       infer_instance
     obtain rfl : z' = closedPoint (chartGeometricPoint N).residueField := Subsingleton.elim _ _
     subst z
@@ -320,7 +322,7 @@ is a regular section of the structure sheaf if and only if its restriction to ev
 theorem isRegularSection_iff_affineEtale (f : GlobalFunctions B S hS X hX) :
     IsRegularSection (structurePresheaf B S hS X)
         (structureRingPresheaf_isSheaf B S hS X hX) f ↔
-      ∀ U : SmallEtale B S hS X, IsAffine (etaleChartScheme B S hS U) →
+      ∀ U : SmallEtale B S hS X, AlgebraicGeometry.IsAffine (etaleChartScheme B S hS U) →
         IsSMulRegular (Γ(etaleChartScheme B S hS U, ⊤))
           (chartValue B S hS X hX f U) := by
   rw [isRegularSection_iff_forall_chart B S hS X hX f]
@@ -361,3 +363,4 @@ theorem isRegularSection_iff_exists_surjectiveChart (f : GlobalFunctions B S hS 
 end AlgebraicGeometry.Space
 
 end
+end Stacks

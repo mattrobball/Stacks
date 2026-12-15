@@ -22,20 +22,22 @@ of rank `n` form a small type.
 * [Stacks Project, Tag 089S](https://stacks.math.columbia.edu/tag/089S)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory Opposite
+open _root_.CategoryTheory Opposite
 
 attribute [local implicit_reducible] AlgebraicGeometry.Scheme.Modules
 
 universe u
 
 namespace AlgebraicGeometry.Grassmannian
+open scoped _root_.AlgebraicGeometry
 
 open Limits TopologicalSpace
 
 /-- A module that is finite locally free of some rank is of finite type. -/
-private theorem finiteType_of_finiteLocallyFreeOfRank {X : Scheme.{u}}
+private theorem finiteType_of_finiteLocallyFreeOfRank {X : AlgebraicGeometry.Scheme.{u}}
     (M : X.Modules) (r : ℕ)
     (h : SheafOfModules.IsFiniteLocallyFreeOfRank
       (R := X.ringCatSheaf) M r) :
@@ -49,7 +51,7 @@ private theorem finiteType_of_finiteLocallyFreeOfRank {X : Scheme.{u}}
 
 /-- The modules on a scheme that are finite locally free of a fixed rank form an
 essentially small class. -/
-private theorem essentiallySmall_isFiniteLocallyFreeOfRank (X : Scheme.{u}) (r : ℕ) :
+private theorem essentiallySmall_isFiniteLocallyFreeOfRank (X : AlgebraicGeometry.Scheme.{u}) (r : ℕ) :
     ObjectProperty.EssentiallySmall.{u}
       (fun M : X.Modules ↦
         SheafOfModules.IsFiniteLocallyFreeOfRank (R := X.ringCatSheaf) M r) := by
@@ -70,7 +72,7 @@ private theorem essentiallySmall_isFiniteLocallyFreeOfRank (X : Scheme.{u}) (r :
 
 /-- Every isomorphism class of quotient presentations is represented by one whose target
 lies in a prescribed subclass of the finite locally free modules of the right rank. -/
-private theorem surjective_mk_structuredArrow (X : Scheme.{u}) (k n : ℕ)
+private theorem surjective_mk_structuredArrow (X : AlgebraicGeometry.Scheme.{u}) (k n : ℕ)
     (R : ObjectProperty X.Modules)
     (hRP : R ≤ fun M ↦
       SheafOfModules.IsFiniteLocallyFreeOfRank (R := X.ringCatSheaf) M (n - k))
@@ -107,7 +109,7 @@ private theorem surjective_mk_structuredArrow (X : Scheme.{u}) (k n : ℕ)
 
 /-- The isomorphism classes of finite locally free rank-`n - k` quotients of the free
 module of rank `n` form a small type. -/
-public theorem small_points (X : Scheme.{u}) (k n : ℕ) :
+public theorem small_points (X : AlgebraicGeometry.Scheme.{u}) (k n : ℕ) :
     Small.{u} (Points X k n) := by
   have := essentiallySmall_isFiniteLocallyFreeOfRank X (n - k)
   obtain ⟨R, _, hRP, hPR⟩ := ObjectProperty.EssentiallySmall.exists_small_le
@@ -126,3 +128,4 @@ public theorem small_points (X : Scheme.{u}) (k n : ℕ) :
 end AlgebraicGeometry.Grassmannian
 
 end
+end Stacks

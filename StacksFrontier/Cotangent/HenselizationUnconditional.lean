@@ -34,16 +34,18 @@ statements here take exactly the source's hypotheses.
   triangle.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Pretriangulated
-open scoped TensorProduct
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.Pretriangulated
+open scoped _root_.TensorProduct
 
 universe u v w
 
 attribute [local instance] HasDerivedCategory.standard
 
 namespace CommAlgCat
+open scoped _root_.CommAlgCat
 
 attribute [local instance] diagonalAlgebra
 
@@ -58,8 +60,9 @@ theorem hasEtaleDiagonalTriangle (R : Type u) [CommRing R] : HasEtaleDiagonalTri
 end CommAlgCat
 
 namespace IsLocalRing.IsHenselization
+open scoped _root_.IsLocalRing
 
-open CommAlgCat
+open CommAlgCat _root_.CommAlgCat
 
 /-- **[Stacks, Tag 08R2] items (7) and (8).** Let `(R, 𝔪, κ)` be a local ring and let `R → Rh` be
 a henselization of `R` with residue field a prescribed extension `κ ⊆ L` of its residue field.
@@ -82,7 +85,7 @@ route is followed: items (5) and (6), the latter being \
 load-bearing through `IsLocalRing.IsHenselization.ind_etale`, which supplies the presentation \
 of `Rh` as a filtered colimit of étale `R`-algebras"]
 theorem isZero_cotangentComplexDerived_unconditional {R : Type u} [CommRing R] [IsLocalRing R]
-    (L : Type v) [Field L] [Algebra (ResidueField R) L] {Rh : Type u} [CommRing Rh]
+    (L : Type v) [Field L] [Algebra (_root_.IsLocalRing.ResidueField R) L] {Rh : Type u} [CommRing Rh]
     [IsLocalRing Rh] [Algebra R Rh] [IsHenselization R L Rh] :
     IsZero (cotangentComplexDerived.{u, u} R (CommAlgCat.of R Rh)) :=
   isZero_cotangentComplexDerived L (hasEtaleDiagonalTriangle R)
@@ -90,8 +93,9 @@ theorem isZero_cotangentComplexDerived_unconditional {R : Type u} [CommRing R] [
 end IsLocalRing.IsHenselization
 
 namespace CommAlgCat
+open scoped _root_.CommAlgCat
 
-open IsLocalRing
+open IsLocalRing _root_.IsLocalRing
 
 section Identification
 
@@ -191,3 +195,4 @@ end Identification
 end CommAlgCat
 
 end
+end Stacks

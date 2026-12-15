@@ -30,7 +30,7 @@ of `X` in it.
 
 open CategoryTheory CategoryTheory.Limits
 open AlgebraicGeometry AlgebraicGeometry.Scheme
-open CategoryTheory.FilteredDerived Stacks.Frobenius
+open _root_.Stacks.CategoryTheory.FilteredDerived Stacks.Frobenius
 
 universe u
 
@@ -39,7 +39,7 @@ namespace Stacks.EtaleCohomology
 attribute [local instance] HasDerivedCategory.standard
 
 variable (Λ : Type) [Ring Λ] {k : Type u} [Field k] [Fintype k] {X : Scheme.{u}}
-  {f : X ⟶ Spec (.of k)} (c c' : CompactificationOf (Over.mk f)) (g : c.space ⟶ c'.space)
+  {f : X ⟶ Spec (.of k)} (c c' : AlgebraicGeometry.CompactificationOf (Over.mk f)) (g : c.space ⟶ c'.space)
   [IsClosedImmersion g] (hbase : g ≫ c'.toBase = c.toBase)
   (sq : IsPullback (𝟙 X) c.immersion c'.immersion g)
   (kbar : Type u) [Field kbar] [Algebra k kbar] (p q : ℕ) [Fact p.Prime] [CharP k p]

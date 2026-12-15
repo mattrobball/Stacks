@@ -50,11 +50,13 @@ hypothesis, discharged in the étale case by the exact left adjoint `u_!` of `u^
 * [Stacks Project, Tag 04M0](https://stacks.math.columbia.edu/tag/04M0)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 namespace AlgebraicGeometry.RingedSite
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
@@ -82,7 +84,7 @@ variable {X Y : RingedSite.{u, u, u}} (Φ : Y.C ⥤ X.C) [Φ.IsContinuous Y.J X.
 /-- The slice functor of a continuous functor is continuous for the localized topologies. -/
 instance postSlice_isContinuous (W : Y.C) :
     (Over.post (X := W) Φ).IsContinuous (Y.J.over W) (X.J.over (Φ.obj W)) :=
-  Functor.isContinuous_overPost Y.J X.J Φ W
+  CategoryTheory.Functor.isContinuous_overPost Y.J X.J Φ W
 
 /-- The structure map `O_C ⟶ Φ_* O_D` localized at an object `W` of `C`: `φ` whiskered along the
 slice projection, which is possible because restricting along the slice functor
@@ -598,3 +600,4 @@ end Derived
 end AlgebraicGeometry.RingedSite
 
 end
+end Stacks

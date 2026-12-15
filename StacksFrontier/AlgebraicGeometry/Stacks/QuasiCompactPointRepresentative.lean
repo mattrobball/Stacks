@@ -88,15 +88,17 @@ Stacks 050W and Stacks 050X are available.
 * [Stacks Project, Tag 0GW1](https://stacks.math.columbia.edu/tag/0GW1)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 universe u v t w
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- The morphism of the big fppf category of `S` that an arrow between the objects of two
 field-valued points lies over, read on their recorded bases through the two identifications of
@@ -126,7 +128,7 @@ groupoids over the big fppf site of `S` exhibits the 1-morphism `Spec k ⟶ 𝒳
 composite of the morphism of the site that `g` lies over with the 1-morphism `Spec k' ⟶ 𝒳`
 of `q`. -/
 noncomputable def fieldValuedPointMorphismBaseMapIso
-    (𝒳 : CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS))
+    (𝒳 : CategoryTheory.CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS))
     {p q : FieldValuedPoint B S hS 𝒳.val} (g : p.obj ⟶ q.obj) :
     (fieldValuedPointMorphism B S hS 𝒳 p).hom ≅
       BasedFunctor.comp (overMapBased B S hS (fieldValuedPointBaseMap B S hS g))
@@ -255,3 +257,4 @@ theorem exists_isQuasiCompactFieldValuedPoint_iff_forall (𝒳 : AlgebraicStacks
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

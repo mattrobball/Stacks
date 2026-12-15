@@ -34,15 +34,17 @@ This is what the descent step of **Stacks 07X8** needs: a finite étale extensio
 * [Stacks Project, Tag 0AQH](https://stacks.math.columbia.edu/tag/0AQH)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite IsLocalRing
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite _root_.IsLocalRing
 
 universe u
 
 namespace AlgebraicGeometry.FormalSpace
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-- In a finite product of rings, an element of the extension of an ideal of a ring `R` mapping to
 the product, supported on a single factor, lies in the extension. -/
@@ -83,14 +85,14 @@ private lemma mem_map_iff_forall {R : Type u} [CommRing R] {ι : Type u} [Finite
 
 /-- Transporting the `i`-th projection of a ring equivalence `A ≃+* Π i, Ai i` along an
 identification of a scheme with `Spec A` gives the `i`-th projection of `Spec (Π i, Ai i)`. -/
-private lemma spec_map_comp_inv_comp_spec_mapIso_hom {Z : Scheme.{u}} {A : Type u} [CommRing A]
-    {ι : Type u} {Ai : ι → Type u} [∀ i, CommRing (Ai i)] (e : Z ≅ Spec (.of A))
+private lemma spec_map_comp_inv_comp_spec_mapIso_hom {Z : AlgebraicGeometry.Scheme.{u}} {A : Type u} [CommRing A]
+    {ι : Type u} {Ai : ι → Type u} [∀ i, CommRing (Ai i)] (e : Z ≅ AlgebraicGeometry.Spec (.of A))
     (ε : A ≃+* Π i, Ai i) (i : ι) :
-    (Spec.map (CommRingCat.ofHom ((Pi.evalRingHom Ai i).comp ε.toRingHom)) ≫ e.inv) ≫
-      (e ≪≫ Scheme.Spec.mapIso ε.symm.toCommRingCatIso.op).hom =
-    Spec.map (CommRingCat.ofHom (Pi.evalRingHom Ai i)) := by
-  change _ ≫ e.hom ≫ Spec.map (CommRingCat.ofHom ε.symm.toRingHom) = _
-  rw [Category.assoc, Iso.inv_hom_id_assoc, ← Spec.map_comp, ← CommRingCat.ofHom_comp]
+    (AlgebraicGeometry.Spec.map (CommRingCat.ofHom ((Pi.evalRingHom Ai i).comp ε.toRingHom)) ≫ e.inv) ≫
+      (e ≪≫ AlgebraicGeometry.Scheme.Spec.mapIso ε.symm.toCommRingCatIso.op).hom =
+    AlgebraicGeometry.Spec.map (CommRingCat.ofHom (Pi.evalRingHom Ai i)) := by
+  change _ ≫ e.hom ≫ AlgebraicGeometry.Spec.map (CommRingCat.ofHom ε.symm.toRingHom) = _
+  rw [Category.assoc, Iso.inv_hom_id_assoc, ← AlgebraicGeometry.Spec.map_comp, ← CommRingCat.ofHom_comp]
   congr 2
   ext a
   simp
@@ -106,13 +108,13 @@ public theorem existsUnique_section_of_compatible_truncations_of_finite
     {R : Type u} [CommRing R] [IsLocalRing R] (hR : IsNoetherianCompleteLocalRing R)
     {A : Type u} [CommRing A] [Algebra R A] [Module.Finite R A]
     {X : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (hX : IsAlgebraicSpace B S hS X)
-    (T : BigFppfOver B S hS) (eT : (BigFppfOver.toScheme B S hS).obj T ≅ Spec (.of A))
+    (T : BigFppfOver B S hS) (eT : (BigFppfOver.toScheme B S hS).obj T ≅ AlgebraicGeometry.Spec (.of A))
     (W : ℕ → BigFppfOver B S hS)
     (eW : ∀ n, (BigFppfOver.toScheme B S hS).obj (W n) ≅
-      Spec (.of (A ⧸ (maximalIdeal R ^ (n + 1)).map (algebraMap R A))))
+      AlgebraicGeometry.Spec (.of (A ⧸ (maximalIdeal R ^ (n + 1)).map (algebraMap R A))))
     (ι : ∀ n, W n ⟶ T)
     (hι : ∀ n, (BigFppfOver.toScheme B S hS).map (ι n) ≫ eT.hom =
-      (eW n).hom ≫ Spec.map (CommRingCat.ofHom
+      (eW n).hom ≫ AlgebraicGeometry.Spec.map (CommRingCat.ofHom
         (Ideal.Quotient.mk ((maximalIdeal R ^ (n + 1)).map (algebraMap R A)))))
     (τ : ∀ n, W n ⟶ W (n + 1)) (hτ : ∀ n, τ n ≫ ι (n + 1) = ι n)
     (x : ∀ n, X.obj (op (W n))) (hx : ∀ n, X.map (τ n).op (x (n + 1)) = x n) :
@@ -206,77 +208,77 @@ public theorem existsUnique_section_of_compatible_truncations_of_finite
         rw [RingEquiv.apply_symm_apply]
         exact (Ideal.Quotient.mk_surjective (b i)).choose_spec)
   -- the factors and their truncations as objects of the site
-  have hTA : B.Contains (Spec (.of A)) := by
-    change (Spec (.of A)).size < B.cutoff
+  have hTA : B.Contains (AlgebraicGeometry.Spec (.of A)) := by
+    change (AlgebraicGeometry.Scheme.size (AlgebraicGeometry.Spec (.of A))) < B.cutoff
     rw [← Scheme.size_congr eT]
     exact T.left.property
-  have hTi : ∀ i, B.Contains (Spec (.of (Ai i))) := fun i => by
-    have : IsClosedImmersion (Spec.map (CommRingCat.ofHom (pr i))) :=
-      IsClosedImmersion.spec_of_surjective _ (hpr i)
-    exact Scheme.size_lt_of_isClosedImmersion (Spec.map (CommRingCat.ofHom (pr i))) hTA
-  have hWi : ∀ i n, B.Contains (Spec (.of (Ai i ⧸ Ji i n))) := fun i n => by
-    have : IsClosedImmersion (Spec.map (CommRingCat.ofHom (Ideal.Quotient.mk (Ji i n)))) :=
-      IsClosedImmersion.spec_of_surjective _ Ideal.Quotient.mk_surjective
+  have hTi : ∀ i, B.Contains (AlgebraicGeometry.Spec (.of (Ai i))) := fun i => by
+    have : AlgebraicGeometry.IsClosedImmersion (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (pr i))) :=
+      AlgebraicGeometry.IsClosedImmersion.spec_of_surjective _ (hpr i)
+    exact Scheme.size_lt_of_isClosedImmersion (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (pr i))) hTA
+  have hWi : ∀ i n, B.Contains (AlgebraicGeometry.Spec (.of (Ai i ⧸ Ji i n))) := fun i n => by
+    have : AlgebraicGeometry.IsClosedImmersion (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (Ideal.Quotient.mk (Ji i n)))) :=
+      AlgebraicGeometry.IsClosedImmersion.spec_of_surjective _ Ideal.Quotient.mk_surjective
     exact Scheme.size_lt_of_isClosedImmersion
-      (Spec.map (CommRingCat.ofHom (Ideal.Quotient.mk (Ji i n)))) (hTi i)
-  let sT : Spec (.of A) ⟶ S := eT.inv ≫ B.inclusion.map T.hom
+      (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (Ideal.Quotient.mk (Ji i n)))) (hTi i)
+  let sT : AlgebraicGeometry.Spec (.of A) ⟶ S := eT.inv ≫ B.inclusion.map T.hom
   let Ti : ιt → BigFppfOver B S hS := fun i =>
-    siteObject B S hS (hTi i) (Spec.map (CommRingCat.ofHom (pr i)) ≫ sT)
+    siteObject B S hS (hTi i) (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (pr i)) ≫ sT)
   let Wi : ιt → ℕ → BigFppfOver B S hS := fun i n =>
-    siteObject B S hS (hWi i n) (Spec.map (CommRingCat.ofHom (Ideal.Quotient.mk (Ji i n))) ≫
-      Spec.map (CommRingCat.ofHom (pr i)) ≫ sT)
+    siteObject B S hS (hWi i n) (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (Ideal.Quotient.mk (Ji i n))) ≫
+      AlgebraicGeometry.Spec.map (CommRingCat.ofHom (pr i)) ≫ sT)
   have hWhom : ∀ n, B.inclusion.map (W n).hom =
-      (eW n).hom ≫ Spec.map (CommRingCat.ofHom (Ideal.Quotient.mk (J n))) ≫ sT := fun n => by
+      (eW n).hom ≫ AlgebraicGeometry.Spec.map (CommRingCat.ofHom (Ideal.Quotient.mk (J n))) ≫ sT := fun n => by
     rw [← Over.w (ι n), Functor.map_comp]
     change (BigFppfOver.toScheme B S hS).map (ι n) ≫ _ = _
     rw [← Category.comp_id ((BigFppfOver.toScheme B S hS).map (ι n)), ← eT.hom_inv_id,
       ← Category.assoc, hι n]
     simp [sT]
   let ji : ∀ i, Ti i ⟶ T := fun i => Space.siteHomOfSchemeHom B S hS
-    (Spec.map (CommRingCat.ofHom (pr i)) ≫ eT.inv) (by simp [Ti, sT])
+    (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (pr i)) ≫ eT.inv) (by simp [Ti, sT])
   let ιi : ∀ i n, Wi i n ⟶ Ti i := fun i n => Space.siteHomOfSchemeHom B S hS
-    (Spec.map (CommRingCat.ofHom (Ideal.Quotient.mk (Ji i n)))) rfl
+    (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (Ideal.Quotient.mk (Ji i n)))) rfl
   let τi : ∀ i n, Wi i n ⟶ Wi i (n + 1) := fun i n => Space.siteHomOfSchemeHom B S hS
-    (Spec.map (CommRingCat.ofHom (Ideal.Quotient.factor (hJmono i n)))) (by
-      change _ ≫ Spec.map _ ≫ _ = Spec.map _ ≫ _
-      rw [← Category.assoc, ← Spec.map_comp, ← CommRingCat.ofHom_comp,
+    (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (Ideal.Quotient.factor (hJmono i n)))) (by
+      change _ ≫ AlgebraicGeometry.Spec.map _ ≫ _ = AlgebraicGeometry.Spec.map _ ≫ _
+      rw [← Category.assoc, ← AlgebraicGeometry.Spec.map_comp, ← CommRingCat.ofHom_comp,
         Ideal.Quotient.factor_comp_mk])
   have hqi : ∀ n i, (qi n i).comp (Ideal.Quotient.mk (J n)) =
       (Ideal.Quotient.mk (Ji i n)).comp (pr i) := fun n i => Ideal.quotientMap_comp_mk _
   let wi : ∀ i n, Wi i n ⟶ W n := fun i n => Space.siteHomOfSchemeHom B S hS
-    (Spec.map (CommRingCat.ofHom (qi n i)) ≫ (eW n).inv) (by
-      rw [hWhom n, Category.assoc, Iso.inv_hom_id_assoc, ← Category.assoc, ← Spec.map_comp,
-        ← CommRingCat.ofHom_comp, hqi, CommRingCat.ofHom_comp, Spec.map_comp, Category.assoc]
+    (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (qi n i)) ≫ (eW n).inv) (by
+      rw [hWhom n, Category.assoc, Iso.inv_hom_id_assoc, ← Category.assoc, ← AlgebraicGeometry.Spec.map_comp,
+        ← CommRingCat.ofHom_comp, hqi, CommRingCat.ofHom_comp, AlgebraicGeometry.Spec.map_comp, Category.assoc]
       rfl)
   have hji : ∀ i, (BigFppfOver.toScheme B S hS).map (ji i) =
-      Spec.map (CommRingCat.ofHom (pr i)) ≫ eT.inv := fun i =>
+      AlgebraicGeometry.Spec.map (CommRingCat.ofHom (pr i)) ≫ eT.inv := fun i =>
     Space.siteHomOfSchemeHom_map B S hS _ _
   have hιi : ∀ i n, (BigFppfOver.toScheme B S hS).map (ιi i n) =
-      Spec.map (CommRingCat.ofHom (Ideal.Quotient.mk (Ji i n))) := fun i n =>
+      AlgebraicGeometry.Spec.map (CommRingCat.ofHom (Ideal.Quotient.mk (Ji i n))) := fun i n =>
     Space.siteHomOfSchemeHom_map B S hS _ _
   have hτi : ∀ i n, (BigFppfOver.toScheme B S hS).map (τi i n) =
-      Spec.map (CommRingCat.ofHom (Ideal.Quotient.factor (hJmono i n))) := fun i n =>
+      AlgebraicGeometry.Spec.map (CommRingCat.ofHom (Ideal.Quotient.factor (hJmono i n))) := fun i n =>
     Space.siteHomOfSchemeHom_map B S hS _ _
   have hwi : ∀ i n, (BigFppfOver.toScheme B S hS).map (wi i n) =
-      Spec.map (CommRingCat.ofHom (qi n i)) ≫ (eW n).inv := fun i n =>
+      AlgebraicGeometry.Spec.map (CommRingCat.ofHom (qi n i)) ≫ (eW n).inv := fun i n =>
     Space.siteHomOfSchemeHom_map B S hS _ _
   have hιeq : ∀ n, (BigFppfOver.toScheme B S hS).map (ι n) =
-      (eW n).hom ≫ Spec.map (CommRingCat.ofHom (Ideal.Quotient.mk (J n))) ≫ eT.inv := fun n => by
+      (eW n).hom ≫ AlgebraicGeometry.Spec.map (CommRingCat.ofHom (Ideal.Quotient.mk (J n))) ≫ eT.inv := fun n => by
     rw [← cancel_mono eT.hom, Category.assoc, Category.assoc, Iso.inv_hom_id, Category.comp_id]
     exact hι n
   -- the basic squares
   have K1 : ∀ i n, ιi i n ≫ ji i = wi i n ≫ ι n := fun i n => by
     apply (BigFppfOver.toScheme B S hS).map_injective
     rw [Functor.map_comp, Functor.map_comp, hιi, hji, hwi, hιeq, Category.assoc,
-      Iso.inv_hom_id_assoc, ← Category.assoc, ← Category.assoc, ← Spec.map_comp,
-      ← Spec.map_comp, ← CommRingCat.ofHom_comp, ← CommRingCat.ofHom_comp, hqi]
+      Iso.inv_hom_id_assoc, ← Category.assoc, ← Category.assoc, ← AlgebraicGeometry.Spec.map_comp,
+      ← AlgebraicGeometry.Spec.map_comp, ← CommRingCat.ofHom_comp, ← CommRingCat.ofHom_comp, hqi]
   have K2 : ∀ i n, τi i n ≫ ιi i (n + 1) = ιi i n := fun i n => by
     apply (BigFppfOver.toScheme B S hS).map_injective
-    rw [Functor.map_comp, hτi, hιi, hιi, ← Spec.map_comp, ← CommRingCat.ofHom_comp,
+    rw [Functor.map_comp, hτi, hιi, hιi, ← AlgebraicGeometry.Spec.map_comp, ← CommRingCat.ofHom_comp,
       Ideal.Quotient.factor_comp_mk]
   have hmonoι : ∀ n, Mono (ι n) := fun n => by
-    have : IsClosedImmersion (Spec.map (CommRingCat.ofHom (Ideal.Quotient.mk (J n)))) :=
-      IsClosedImmersion.spec_of_surjective _ Ideal.Quotient.mk_surjective
+    have : AlgebraicGeometry.IsClosedImmersion (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (Ideal.Quotient.mk (J n)))) :=
+      AlgebraicGeometry.IsClosedImmersion.spec_of_surjective _ Ideal.Quotient.mk_surjective
     have : Mono ((BigFppfOver.toScheme B S hS).map (ι n)) := by
       rw [hιeq]
       infer_instance
@@ -295,21 +297,21 @@ public theorem existsUnique_section_of_compatible_truncations_of_finite
           Functor.map_comp_apply, hx])
   choose yi hyi huniq using hloc
   -- the identification of `T` with the spectrum of the product
-  let eU : (BigFppfOver.toScheme B S hS).obj T ≅ Spec (.of (Π i, Ai i)) :=
-    eT ≪≫ Scheme.Spec.mapIso e.symm.toCommRingCatIso.op
+  let eU : (BigFppfOver.toScheme B S hS).obj T ≅ AlgebraicGeometry.Spec (.of (Π i, Ai i)) :=
+    eT ≪≫ AlgebraicGeometry.Scheme.Spec.mapIso e.symm.toCommRingCatIso.op
   have hj : ∀ i, (BigFppfOver.toScheme B S hS).map (ji i) ≫ eU.hom =
-      (Iso.refl _).hom ≫ Spec.map (CommRingCat.ofHom (Pi.evalRingHom Ai i)) := fun i => by
+      (Iso.refl _).hom ≫ AlgebraicGeometry.Spec.map (CommRingCat.ofHom (Pi.evalRingHom Ai i)) := fun i => by
     rw [hji, Iso.refl_hom, Category.id_comp]
     exact spec_map_comp_inv_comp_spec_mapIso_hom eT e i
   obtain ⟨y, hy, hyuniq⟩ := BigFppfOver.existsUnique_section_of_pi hX.isSheaf Ai T eU Ti
     (fun _ => Iso.refl _) ji hj yi
   -- the restrictions over the truncations
   have hrestr : ∀ n, X.map (ι n).op y = x n := fun n => by
-    let eUn : (BigFppfOver.toScheme B S hS).obj (W n) ≅ Spec (.of (Π i, Ai i ⧸ Ji i n)) :=
-      eW n ≪≫ Scheme.Spec.mapIso (qe n).symm.toCommRingCatIso.op
+    let eUn : (BigFppfOver.toScheme B S hS).obj (W n) ≅ AlgebraicGeometry.Spec (.of (Π i, Ai i ⧸ Ji i n)) :=
+      eW n ≪≫ AlgebraicGeometry.Scheme.Spec.mapIso (qe n).symm.toCommRingCatIso.op
     have hjn : ∀ i, (BigFppfOver.toScheme B S hS).map (wi i n) ≫ eUn.hom =
         (Iso.refl _).hom ≫
-          Spec.map (CommRingCat.ofHom (Pi.evalRingHom (fun i => Ai i ⧸ Ji i n) i)) :=
+          AlgebraicGeometry.Spec.map (CommRingCat.ofHom (Pi.evalRingHom (fun i => Ai i ⧸ Ji i n) i)) :=
       fun i => by
         rw [hwi, Iso.refl_hom, Category.id_comp]
         exact spec_map_comp_inv_comp_spec_mapIso_hom (eW n) (qe n) i
@@ -325,3 +327,4 @@ public theorem existsUnique_section_of_compatible_truncations_of_finite
 end AlgebraicGeometry.FormalSpace
 
 end
+end Stacks

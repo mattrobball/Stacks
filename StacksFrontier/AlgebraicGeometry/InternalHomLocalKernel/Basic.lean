@@ -120,7 +120,7 @@ variable (O : Sheaf J CommRingCat.{u})
   [HasWeakSheafify J AddCommGrpCat.{u}]
   [J.WEqualsLocallyBijective AddCommGrpCat.{u}]
 
-attribute [local instance] _root_.SheafOfModules.monoidalCategorySheafTensor
+attribute [local instance] SheafOfModules.monoidalCategorySheafTensor
 
 /-- **Internal Hom out of the unit sheaf of modules is the identity functor.**
 
@@ -136,7 +136,7 @@ noncomputable def unitSheafInternalHomIso
     (G : _root_.SheafOfModules.{u} (SheafOfModules.Tensor.ringSheaf O)) :
     sheafInternalHomObj J O (_root_.SheafOfModules.unit _) G ≅ G :=
   eqToIso (congrArg (fun F => sheafInternalHomObj J O F G)
-      (_root_.SheafOfModules.tensorUnit_sheafTensor O).symm) ≪≫
+      (SheafOfModules.tensorUnit_sheafTensor O).symm) ≪≫
     (unitSheafInternalHomNatIso O).app G
 
 end Unit
@@ -353,12 +353,12 @@ variable {Y : Type u} [TopologicalSpace Y]
 notation resolves to.  The two are distinct constants with identical fields, and instance
 search crosses neither direction. -/
 theorem isCoherent_of_isCoherent_stacks {M : _root_.SheafOfModules.{u} R}
-    (h : _root_.Stacks.SheafOfModules.IsCoherent M) : M.IsCoherent :=
+    (h : _root_.Stacks.SheafOfModules.IsCoherent M) : (Root.SheafOfModules.IsCoherent M) :=
   ⟨h.isFiniteType, h.kernel_isFiniteType⟩
 
 /-- The converse crossing of `isCoherent_of_isCoherent_stacks`. -/
 theorem isCoherent_stacks_of_isCoherent {M : _root_.SheafOfModules.{u} R}
-    (h : M.IsCoherent) : _root_.Stacks.SheafOfModules.IsCoherent M :=
+    (h : (Root.SheafOfModules.IsCoherent M)) : _root_.Stacks.SheafOfModules.IsCoherent M :=
   ⟨h.isFiniteType, h.kernel_isFiniteType⟩
 
 end CoherenceCrossing
@@ -395,14 +395,14 @@ presented module into a coherent module is coherent. -/
 theorem sheafHom_isCoherent
     (F G : _root_.SheafOfModules.{u}
       (structureSheafRing X))
-    [F.IsFinitePresentation] [G.IsCoherent] :
-    (_root_.Stacks.SheafOfModules.sheafHom X.presheaf
-      (structureSheafRing X).property F G).IsCoherent
+    [F.IsFinitePresentation] [(Root.SheafOfModules.IsCoherent G)] :
+    (Root.SheafOfModules.IsCoherent (_root_.Stacks.SheafOfModules.sheafHom X.presheaf
+      (structureSheafRing X).property F G))
         :=
   isCoherent_of_isCoherent_stacks
     (isCoherent_sheafHom X.presheaf (structureSheafRing
       X).property F G
-      ‹F.IsFinitePresentation› (isCoherent_stacks_of_isCoherent ‹G.IsCoherent›))
+      ‹F.IsFinitePresentation› (isCoherent_stacks_of_isCoherent ‹(Root.SheafOfModules.IsCoherent G)›))
 
 end RingedSpace
 
@@ -430,7 +430,7 @@ theorem isLocallyStructureKernel_dualSheaf (F : X.Modules)
 direct sums of copies of the structure sheaf.**
 
 A coherent module over any ringed space is of finite presentation, by Stacks 01BW (1). -/
-theorem isLocallyStructureKernel_dualSheaf_of_isCoherent (F : X.Modules) (hF : F.IsCoherent) :
+theorem isLocallyStructureKernel_dualSheaf_of_isCoherent (F : X.Modules) (hF : (Root.SheafOfModules.IsCoherent F)) :
     IsLocallyStructureKernel (dualSheaf F) :=
   let := hF
   isLocallyStructureKernel_dualSheaf F (isFinitePresentation_of_isCoherent F)
@@ -438,8 +438,8 @@ theorem isLocallyStructureKernel_dualSheaf_of_isCoherent (F : X.Modules) (hF : F
 /-- **The dual of a coherent module on a locally Noetherian scheme is coherent.**
 
 This is Tag 0EBH's single standing hypothesis, discharged at Tag 0EBH's own hypotheses. -/
-theorem isCoherent_dualSheaf [IsLocallyNoetherian X] (F : X.Modules) (hF : F.IsCoherent) :
-    (dualSheaf F).IsCoherent :=
+theorem isCoherent_dualSheaf [IsLocallyNoetherian X] (F : X.Modules) (hF : (Root.SheafOfModules.IsCoherent F)) :
+    (Root.SheafOfModules.IsCoherent (dualSheaf F)) :=
   isCoherent_dualSheaf_of_isLocallyStructureKernel F
     (isLocallyStructureKernel_dualSheaf_of_isCoherent F hF)
 
@@ -451,7 +451,7 @@ This is `reflexiveHullAdjunction_of_isLocallyStructureKernel` with its standing 
 discharged by `isLocallyStructureKernel_dualSheaf_of_isCoherent`. -/
 @[stacks 0EBH "adjunction"]
 noncomputable def reflexiveHullAdjunction (X : Scheme.{u})
-    [IsIntegral X] [IsLocallyNoetherian X] :
+    [AlgebraicGeometry.IsIntegral X] [IsLocallyNoetherian X] :
     { p : (Σ L : ReflexiveHull.CoherentModules X ⥤ ReflexiveHull.CoherentReflexiveModules X,
         L ⊣ ReflexiveHull.inclusion X) //
       ∀ F : ReflexiveHull.CoherentModules X,

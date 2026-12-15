@@ -31,6 +31,7 @@ as a canonical equivalence characterized by its values on `d (C b)` and on `d X`
 * [Stacks Project, Tag 07HS](https://stacks.math.columbia.edu/tag/07HS)
 -/
 
+namespace Stacks
 @[expose] public section
 
 namespace Crystalline
@@ -648,3 +649,4 @@ end Polynomial
 end Crystalline
 
 end
+end Stacks

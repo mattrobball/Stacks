@@ -83,7 +83,7 @@ universe u v w t
 
 /-- An element of `N ⊗[R] M` annihilated by a scalar `r : R`, with `N` flat over `R`, is a
 finite sum of tensors `n ⊗ₜ m` in which every right-hand factor is annihilated by `r`. -/
-theorem Module.Flat.exists_finset_tmul_of_smul_eq_zero {R : Type u} [CommRing R]
+theorem _root_.Stacks.Module.Flat.exists_finset_tmul_of_smul_eq_zero {R : Type u} [CommRing R]
     {N : Type w} [AddCommGroup N] [Module R N] [Module.Flat R N]
     {M : Type t} [AddCommGroup M] [Module R M] (r : R) (z : N ⊗[R] M) (hz : r • z = 0) :
     ∃ T : Finset (N × M), (∀ x ∈ T, r • x.2 = 0) ∧ z = ∑ x ∈ T, x.1 ⊗ₜ[R] x.2 := by
@@ -369,7 +369,7 @@ theorem isWeaklyAssociatedPrime_comap_tensorProduct_of_fg
 
 section ClosedFibre
 
-open IsLocalRing
+open _root_.IsLocalRing
 
 variable {R : Type u} {S : Type v} [CommRing R] [CommRing S] [IsLocalRing R] [IsLocalRing S]
   [Algebra R S] [IsLocalHom (algebraMap R S)]
@@ -380,7 +380,7 @@ variable {R : Type u} {S : Type v} [CommRing R] [CommRing S] [IsLocalRing R] [Is
 `N ⊗[R] M`. -/
 private theorem injective_smul_of_mem_nonZeroSMulDivisors
     [Module.FinitePresentation S N] [Module.Flat R N]
-    (hS : (algebraMap R S).EssentiallyOfFinitePresentation)
+    (hS : (RingHom.EssentiallyOfFinitePresentation (algebraMap R S)))
     {c : S} (hc : c ∈ nonZeroSMulDivisors S
       (N ⧸ (Ideal.map (algebraMap R S) (maximalIdeal R) • (⊤ : Submodule S N)))) :
     Function.Injective fun x : N ⊗[R] M => c • x := by
@@ -405,7 +405,7 @@ theorem isAssociatedPrimeStacks_maximalIdeal_quotient_of_isWeaklyAssociatedPrime
     [IsNoetherianRing (S ⧸ Ideal.map (algebraMap R S) (maximalIdeal R))]
     [Module.Finite (S ⧸ Ideal.map (algebraMap R S) (maximalIdeal R))
       (N ⧸ (Ideal.map (algebraMap R S) (maximalIdeal R) • (⊤ : Submodule S N)))]
-    (hS : (algebraMap R S).EssentiallyOfFinitePresentation)
+    (hS : (RingHom.EssentiallyOfFinitePresentation (algebraMap R S)))
     (hq : IsWeaklyAssociatedPrime S (N ⊗[R] M) (maximalIdeal S)) :
     IsAssociatedPrimeStacks S
       (N ⧸ (Ideal.map (algebraMap R S) (maximalIdeal R) • (⊤ : Submodule S N)))
@@ -438,7 +438,7 @@ theorem isWeaklyAssociatedPrime_maximalIdeal_and_isAssociatedPrimeStacks_closedF
     [IsNoetherianRing (S ⧸ Ideal.map (algebraMap R S) (maximalIdeal R))]
     [Module.Finite (S ⧸ Ideal.map (algebraMap R S) (maximalIdeal R))
       (N ⧸ (Ideal.map (algebraMap R S) (maximalIdeal R) • (⊤ : Submodule S N)))]
-    (hS : (algebraMap R S).EssentiallyOfFinitePresentation)
+    (hS : (RingHom.EssentiallyOfFinitePresentation (algebraMap R S)))
     (hfg : (maximalIdeal R).FG)
     (hq : IsWeaklyAssociatedPrime S (N ⊗[R] M) (maximalIdeal S)) :
     IsWeaklyAssociatedPrime R M (maximalIdeal R) ∧

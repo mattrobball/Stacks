@@ -30,9 +30,10 @@ generated `A`-module `N`.
 * [Stacks Project, Tag 000R](https://stacks.math.columbia.edu/tag/000R)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory AlgebraicGeometry Cardinal
+open _root_.CategoryTheory _root_.AlgebraicGeometry _root_.Cardinal
 open scoped TensorProduct
 
 universe u
@@ -44,7 +45,7 @@ variable {A : Type u} [CommRing A]
 /-- The pairs `(C, V)` admitted over a big site with cutoff `κ`: `Spec C` is below the cutoff and
 the module `V` has cardinality below it. -/
 public def sitePairs (κ : Cardinal.{u}) : ObjectProperty (AlgebraModulePair.{u} A) :=
-  fun X ↦ schemeSizeBelow κ (Spec (CommRingCat.of X.algebra)) ∧ #X.module < κ
+  fun X ↦ AlgebraicGeometry.schemeSizeBelow κ (Spec (CommRingCat.of X.algebra)) ∧ #X.module < κ
 
 /-- A finitely generated module over a ring of cardinality below an infinite `κ` has cardinality
 below `κ`. -/
@@ -63,19 +64,19 @@ public theorem mk_lt_of_finite {κ : Cardinal.{u}} (hκ : ℵ₀ < κ) (hA : #A 
 with `Spec A` below it and a finitely generated `A`-module `N`, the site algebras and
 `AdequateFunctor.sitePairs` satisfy `AdequateFunctor.PairsDomainClosed`. -/
 public theorem pairsDomainClosed_site {κ : Cardinal.{u}} (hκ : ℵ₀ < κ)
-    (hA : schemeSizeBelow κ (Spec (CommRingCat.of A)))
+    (hA : AlgebraicGeometry.schemeSizeBelow κ (Spec (CommRingCat.of A)))
     (N : Type u) [AddCommGroup N] [Module A N] [Module.Finite A N] :
-    PairsDomainClosed.{u, u} N (algebraInSite A (schemeSizeBelow κ)) (sitePairs κ) where
+    PairsDomainClosed.{u, u} N (algebraInSite A (AlgebraicGeometry.schemeSizeBelow κ)) (sitePairs κ) where
   linearPair_mem D hD :=
-    ⟨hD, mk_linearMap_lt_of_fg hκ ((schemeSizeBelow_spec_iff hκ D).1 hD)⟩
+    ⟨hD, Stacks.Cardinal.mk_linearMap_lt_of_fg hκ ((AlgebraicGeometry.schemeSizeBelow_spec_iff hκ D).1 hD)⟩
   symPairObj_mem X hX := by
     let := symPairAlgebra (A := A) X.algebra (X.module ⊗[A] N)
-    exact schemeSizeBelow_spec_symmetricAlgebra hκ X.algebra (X.module ⊗[A] N) hX.1
-      (mk_tensorProduct_le.trans_lt (max_lt hκ
-        (max_lt hX.2 (mk_lt_of_finite hκ ((schemeSizeBelow_spec_iff hκ A).1 hA) N))))
+    exact AlgebraicGeometry.schemeSizeBelow_spec_symmetricAlgebra hκ X.algebra (X.module ⊗[A] N) hX.1
+      (Stacks.Cardinal.mk_tensorProduct_le.trans_lt (max_lt hκ
+        (max_lt hX.2 (mk_lt_of_finite hκ ((AlgebraicGeometry.schemeSizeBelow_spec_iff hκ A).1 hA) N))))
   dualNumberPair_mem X hX := by
-    refine ⟨schemeSizeBelow_spec_trivSqZeroExt hκ X.algebra X.algebra hX.1
-      ((schemeSizeBelow_spec_iff hκ X.algebra).1 hX.1), ?_⟩
+    refine ⟨AlgebraicGeometry.schemeSizeBelow_spec_trivSqZeroExt hκ X.algebra X.algebra hX.1
+      ((AlgebraicGeometry.schemeSizeBelow_spec_iff hκ X.algebra).1 hX.1), ?_⟩
     change #(X.module × X.module) < κ
     rw [mk_prod, lift_id]
     exact mul_lt_of_lt hκ.le hX.2 hX.2
@@ -83,3 +84,4 @@ public theorem pairsDomainClosed_site {κ : Cardinal.{u}} (hκ : ℵ₀ < κ)
 end AdequateFunctor
 
 end
+end Stacks

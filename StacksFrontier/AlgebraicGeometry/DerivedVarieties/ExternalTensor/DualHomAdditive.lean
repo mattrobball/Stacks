@@ -115,9 +115,10 @@ is built from the sealed `Stacks.SheafOfModules.Tensor.sheafification`.
 * [Stacks Project, Tag 0G0A](https://stacks.math.columbia.edu/tag/0G0A)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits MonoidalCategory
+open _root_.CategoryTheory _root_.CategoryTheory.Limits MonoidalCategory
 open Stacks.FiniteLocallyFree
 
 universe v u
@@ -149,6 +150,7 @@ theorem tensorRightHomEquiv_smul {R : Type*} [Semiring R] [Linear R C] [Monoidal
 end CategoryTheory
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 open Stacks.AlgebraicGeometry.ReflexiveModules AlgebraicGeometry.VectorBundleKZero
 
@@ -159,14 +161,14 @@ attribute [local instance] onSpaceModulesMonoidal
 `Stacks.SheafOfModules.OnSpace.monoidalPreadditive` at the underlying ringed space; the type
 `AlgebraicGeometry.Scheme.Modules` is the same by `rfl`, but instance search does not unfold the
 `def`, so the structure has to be named here as well. -/
-theorem modulesMonoidalPreadditive (W : Scheme.{u}) : MonoidalPreadditive W.Modules :=
+theorem modulesMonoidalPreadditive (W : AlgebraicGeometry.Scheme.{u}) : MonoidalPreadditive W.Modules :=
   Stacks.SheafOfModules.OnSpace.monoidalPreadditive W.toRingedSpace
 
 attribute [local instance] modulesMonoidalPreadditive
 
 /-- The duality bijection written out: it is the hom-set bijection of the exact pairing between
 `P` and `P^∨` applied to the morphism read along the left unitor `𝒪_W ⊗ P ≅ P`. -/
-theorem dualTensorHomEquiv_apply (W : Scheme.{u}) (P F : W.Modules)
+theorem dualTensorHomEquiv_apply (W : AlgebraicGeometry.Scheme.{u}) (P F : W.Modules)
     (hP : IsFiniteLocallyFree.{u, u, u} (R := W.ringCatSheaf) P) (q : P ⟶ F) :
     dualTensorHomEquiv W P F hP q =
       @tensorRightHomEquiv W.Modules _ (onSpaceModulesMonoidal W) (𝟙_ W.Modules) P (dualSheaf P) F
@@ -177,7 +179,7 @@ theorem dualTensorHomEquiv_apply (W : Scheme.{u}) (P F : W.Modules)
 composition with the left unitor, the second is
 `CategoryTheory.tensorRightHomEquiv_add` for the pairing between `P` and `P^∨`, the tensor
 product of modules on a scheme being biadditive. -/
-theorem dualTensorHomEquiv_add (W : Scheme.{u}) (P F : W.Modules)
+theorem dualTensorHomEquiv_add (W : AlgebraicGeometry.Scheme.{u}) (P F : W.Modules)
     (hP : IsFiniteLocallyFree.{u, u, u} (R := W.ringCatSheaf) P) (q q' : P ⟶ F) :
     dualTensorHomEquiv W P F hP (q + q') =
       dualTensorHomEquiv W P F hP q + dualTensorHomEquiv W P F hP q' := by
@@ -185,14 +187,14 @@ theorem dualTensorHomEquiv_add (W : Scheme.{u}) (P F : W.Modules)
       = (Iso.homFromEquiv (λ_ P)).symm r + (Iso.homFromEquiv (λ_ P)).symm r' := fun r r' =>
     Preadditive.comp_add _ _ _ (λ_ P).hom r r'
   rw [dualTensorHomEquiv_apply, dualTensorHomEquiv_apply, dualTensorHomEquiv_apply, hadd]
-  exact @tensorRightHomEquiv_add W.Modules _ _ (onSpaceModulesMonoidal W)
+  exact @CategoryTheory.tensorRightHomEquiv_add W.Modules _ _ (onSpaceModulesMonoidal W)
     (modulesMonoidalPreadditive W) (𝟙_ W.Modules) P (dualSheaf P) F
     (dualSheafExactPairing W P hP) _ _
 
 /-- The external-tensor duality bijection written out: it is
 `AlgebraicGeometry.dualTensorHomEquiv` at `P = ℰ ⊠ 𝒢` followed by composition with the
 isomorphism `(ℰ ⊠ 𝒢)^∨ ≅ ℰ^∨ ⊠ 𝒢^∨` whiskered into the second factor. -/
-theorem externalTensorDualTensorHomEquiv_apply {X Y S : Scheme.{u}} (f : X ⟶ S) (g : Y ⟶ S)
+theorem externalTensorDualTensorHomEquiv_apply {X Y S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S) (g : Y ⟶ S)
     (E : X.Modules) (G : Y.Modules) (F : (Limits.pullback f g).Modules)
     (hE : IsFiniteLocallyFree.{u, u, u} (R := X.ringCatSheaf) E)
     (hG : IsFiniteLocallyFree.{u, u, u} (R := Y.ringCatSheaf) G)
@@ -209,7 +211,7 @@ section Linear
 
 open Stacks.RegularSequence (globalSmulCenter)
 
-variable (R : Type u) [CommRing R] (W : Over (Spec (.of R)))
+variable (R : Type u) [CommRing R] (W : Over (AlgebraicGeometry.Spec (.of R)))
 
 /-- **A base scalar on the first tensor factor is that scalar on the tensor product.** Whiskering
 `c • 𝟙` on the right is the tensor product of maps at `(c • 𝟙, 𝟙)`, and
@@ -254,7 +256,7 @@ theorem modulesMonoidalLinear :
 of a scheme `V` for which the tensor product is `R`-bilinear on morphisms. Both steps are: the
 first is composition with the left unitor, the second is
 `CategoryTheory.tensorRightHomEquiv_smul` for the pairing between `P` and `P^∨`. -/
-theorem dualTensorHomEquiv_smul_of_monoidalLinear (V : Scheme.{u}) [Linear R V.Modules]
+theorem dualTensorHomEquiv_smul_of_monoidalLinear (V : AlgebraicGeometry.Scheme.{u}) [Linear R V.Modules]
     [MonoidalLinear R V.Modules] (P F : V.Modules)
     (hP : IsFiniteLocallyFree.{u, u, u} (R := V.ringCatSheaf) P) (c : R) (q : P ⟶ F) :
     dualTensorHomEquiv V P F hP (c • q) = c • dualTensorHomEquiv V P F hP q := by
@@ -287,7 +289,7 @@ Together with `AlgebraicGeometry.externalTensorProductMap_smul_left` and `_smul_
 a statement about the subgroup of `R`-bilinearity relations in `Hom(ℰ ⊠ 𝒢, ℱ)` into one about
 the global sections of `ℱ ⊗ (ℰ^∨ ⊠ 𝒢^∨)`; additivity alone transports only the subgroup
 generated by sums. -/
-theorem externalTensorDualTensorHomEquiv_smul (X Y : Over (Spec (.of R)))
+theorem externalTensorDualTensorHomEquiv_smul (X Y : Over (AlgebraicGeometry.Spec (.of R)))
     (E : X.left.Modules) (G : Y.left.Modules)
     (F : (Limits.pullback X.hom Y.hom).Modules)
     (hE : IsFiniteLocallyFree.{u, u, u} (R := X.left.ringCatSheaf) E)
@@ -307,7 +309,7 @@ theorem externalTensorDualTensorHomEquiv_smul (X Y : Over (Spec (.of R)))
 
 end Linear
 
-variable {X Y S : Scheme.{u}} (f : X ⟶ S) (g : Y ⟶ S)
+variable {X Y S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S) (g : Y ⟶ S)
 
 /-- **`Hom(ℰ ⊠ 𝒢, ℱ) ≃ Γ(X ×_S Y, ℱ ⊗ (ℰ^∨ ⊠ 𝒢^∨))` is additive.** It is
 `AlgebraicGeometry.dualTensorHomEquiv_add` at `P = ℰ ⊠ 𝒢` followed by composition with the
@@ -331,3 +333,4 @@ theorem externalTensorDualTensorHomEquiv_add (E : X.Modules) (G : Y.Modules)
 end AlgebraicGeometry
 
 end
+end Stacks

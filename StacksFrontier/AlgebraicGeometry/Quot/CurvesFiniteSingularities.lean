@@ -51,11 +51,13 @@ with parts (1) and (2) of Stacks 0DZW is assembled in
 * [Stacks Project, Tag 047X](https://stacks.math.columbia.edu/tag/047X)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
@@ -72,7 +74,7 @@ abbrev IsFiniteNonSmoothLocus (X : CurveFamily B hZ) : Prop :=
       {x : Space.points B integerBase hZ X.total.obj |
         ¬ Space.IsSmoothAt B integerBase hZ X.toBase.hom x} ∧
     Space.HasEtaleLocalProperty B integerBase hZ Z.toFunctor
-      (fun Y : Scheme.{u} => IsReduced Y) ∧
+      (fun Y : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsReduced Y) ∧
     Space.IsFinite B integerBase hZ (Z.ι ≫ X.toBase.hom)
 
 /-- **Stacks 0DZW.** The substack `Curves⁺`: the strictly full subcategory of families of
@@ -84,3 +86,4 @@ abbrev CurvesPlus :=
 end AlgebraicGeometry
 
 end
+end Stacks

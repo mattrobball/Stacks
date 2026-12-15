@@ -43,17 +43,19 @@ inside the corresponding member of the original covering.
 
 @[expose] public section
 
+namespace Stacks
 open CategoryTheory
 open TopologicalSpace
 
 universe u v
 
 namespace AlgebraicGeometry.Scheme
+open scoped _root_.AlgebraicGeometry _root_.AlgebraicGeometry.Scheme
 
 /-- **Stacks Project, Tag 020Q.** Every Zariski covering of an affine scheme has a finite
 refinement by standard opens, each contained in a member of the original covering. -/
 @[stacks 020Q]
-public theorem OpenCover.exists_isStandardZariski_refinement {T : Scheme.{u}} [IsAffine T]
+public theorem OpenCover.exists_isStandardZariski_refinement {T : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsAffine T]
     (𝒰 : T.OpenCover.{v}) :
     ∃ (𝒱 : T.OpenCover.{v}) (_refinement : 𝒱 ⟶ 𝒰),
       AlgebraicGeometry.IsStandardZariskiCovering 𝒱 := by
@@ -62,8 +64,8 @@ public theorem OpenCover.exists_isStandardZariski_refinement {T : Scheme.{u}} [I
     intro x _
     have hxrange : x ∈ Set.range (𝒰.f (𝒰.idx x)) := 𝒰.covers x
     obtain ⟨V, hVB, hxV, hV⟩ :=
-      (isBasis_basicOpen T).exists_subset_of_mem_open hxrange
-        (IsOpenImmersion.isOpen_range (𝒰.f (𝒰.idx x)))
+      (AlgebraicGeometry.isBasis_basicOpen T).exists_subset_of_mem_open hxrange
+        (AlgebraicGeometry.IsOpenImmersion.isOpen_range (𝒰.f (𝒰.idx x)))
     obtain ⟨_, ⟨f, rfl⟩, rfl⟩ := hVB
     exact Set.mem_iUnion.mpr ⟨⟨𝒰.idx x, f, hV⟩, hxV⟩
   obtain ⟨t, ht⟩ := isCompact_univ.elim_finite_subcover
@@ -90,8 +92,9 @@ public theorem OpenCover.exists_isStandardZariski_refinement {T : Scheme.{u}} [I
         change (T.homOfLE (φ b.down).2.property ≫
           (𝒰.f (φ b.down).1).isoOpensRange.inv) ≫ 𝒰.f (φ b.down).1 =
             (T.basicOpen (φ b.down).2.val).ι
-        simp [Category.assoc, Scheme.Hom.isoOpensRange_inv_comp] }
+        simp [Category.assoc, AlgebraicGeometry.Scheme.Hom.isoOpensRange_inv_comp] }
   refine ⟨𝒱, refinement, Finite.of_injective ULift.down ULift.down_injective, ?_⟩
   exact fun j ↦ ⟨(φ j.down).2.val, Iso.refl _, (Category.id_comp _).symm⟩
 
 end AlgebraicGeometry.Scheme
+end Stacks

@@ -143,7 +143,7 @@ structure CohomologyComparison (C : Type u) [Category.{v} C] where
   weakSerre : ∀ X : C,
     ObjectProperty (Sheaf (coarseCoverage.toGrothendieck.over X) Ab.{max u v})
   /-- Each `A'_X` is a weak Serre class. -/
-  weakSerreClass : ∀ X : C, (weakSerre X).IsWeakSerreClass
+  weakSerreClass : ∀ X : C, (CategoryTheory.ObjectProperty.IsWeakSerreClass (weakSerre X))
   /-- The class `P` is stable under arbitrary base change, including existence of the base
   change. -/
   morphismProperty_baseChange : ∀ ⦃X Y Y' : C⦄ (f : X ⟶ Y), morphismProperty f →
@@ -214,7 +214,7 @@ instance CohomologyComparison.coarseCoverage_isStableUnderBaseChange
 /-- The designated property on every localized coarse site is a weak Serre class. -/
 instance CohomologyComparison.weakSerre_isWeakSerreClass
     (S : CohomologyComparison C) (X : C) :
-    (S.weakSerre X).IsWeakSerreClass := S.weakSerreClass X
+    (CategoryTheory.ObjectProperty.IsWeakSerreClass (S.weakSerre X)) := S.weakSerreClass X
 
 
 /-- The abelian change-of-topology inverse image is the sheaf pullback along the identity
@@ -300,13 +300,13 @@ lemma over_le_over {J K : GrothendieckTopology C} (h : K ≤ J) (X : C) :
 /-- The direct image of the comparison morphism from the finer topology `J` to the coarser
 topology `K`. It leaves the underlying presheaf unchanged. -/
 def comparisonPushforward {J K : GrothendieckTopology C} (h : K ≤ J) :
-    Functor (Sheaf J (Type (max u v))) (Sheaf K (Type (max u v))) :=
+    CategoryTheory.Functor (Sheaf J (Type (max u v))) (Sheaf K (Type (max u v))) :=
   ObjectProperty.ιOfLE fun _ hF ↦ hF.of_le h
 
 /-- The inverse image of the comparison morphism from the finer topology `J` to the coarser
 topology `K`; equivalently, `J`-sheafification of a `K`-sheaf. -/
 noncomputable def comparisonPullback {J K : GrothendieckTopology C} (h : K ≤ J) :
-    Functor (Sheaf K (Type (max u v))) (Sheaf J (Type (max u v))) := by
+    CategoryTheory.Functor (Sheaf K (Type (max u v))) (Sheaf J (Type (max u v))) := by
   let : (Functor.id C).IsContinuous K J :=
     { op_comp_isSheaf_of_types := fun F ↦
         (isSheaf_iff_isSheaf_of_type _ _).1 (F.property.of_le h) }

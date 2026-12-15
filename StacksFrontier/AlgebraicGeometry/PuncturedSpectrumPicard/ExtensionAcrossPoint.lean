@@ -128,7 +128,7 @@ between `Stacks.Picard.ofScheme`, which is built from invertible sheaves of modu
 `AlgebraicGeometry.GlueingNearPoint.FinitePresentationModules`, the category in which
 [Stacks, Tag 0F21] is stated. -/
 def finitePresentationOfInvertible (L : SchemeInvertibleModules X) :
-    GlueingNearPoint.FinitePresentationModules X :=
+    AlgebraicGeometry.GlueingNearPoint.FinitePresentationModules X :=
   ⟨invertibleToModules L, isFinitePresentation_invertibleToModules L⟩
 
 @[simp]
@@ -214,8 +214,8 @@ theorem preimage_singleton_closedPoint {R S : CommRingCat.{u}} [IsLocalRing R] [
 /-- **An isomorphism of local rings carries punctured spectra to punctured spectra.** -/
 theorem preimage_puncturedOpen_specMap {R S : CommRingCat.{u}} [IsLocalRing R] [IsLocalRing S]
     (f : R ⟶ S) [IsIso f] :
-    Spec.map f ⁻¹ᵁ GlueingNearPoint.puncturedOpen (isClosed_singleton_closedPoint R) =
-      GlueingNearPoint.puncturedOpen (isClosed_singleton_closedPoint S) := by
+    Spec.map f ⁻¹ᵁ AlgebraicGeometry.GlueingNearPoint.puncturedOpen (isClosed_singleton_closedPoint R) =
+      AlgebraicGeometry.GlueingNearPoint.puncturedOpen (isClosed_singleton_closedPoint S) := by
   refine TopologicalSpace.Opens.ext ?_
   change (Spec.map f) ⁻¹' ({closedPoint R} : Set (Spec R))ᶜ =
     ({closedPoint S} : Set (Spec S))ᶜ
@@ -226,8 +226,8 @@ theorem preimage_puncturedOpen_specMap {R S : CommRingCat.{u}} [IsLocalRing R] [
 points, and it sends the closed point to `s`. -/
 theorem preimage_puncturedOpen_fromSpecStalk {S : Scheme.{u}} {s : S}
     (hs : IsClosed ({s} : Set S)) :
-    S.fromSpecStalk s ⁻¹ᵁ GlueingNearPoint.puncturedOpen hs =
-      GlueingNearPoint.puncturedOpen
+    S.fromSpecStalk s ⁻¹ᵁ AlgebraicGeometry.GlueingNearPoint.puncturedOpen hs =
+      AlgebraicGeometry.GlueingNearPoint.puncturedOpen
         (isClosed_singleton_closedPoint (S.presheaf.stalk s)) := by
   refine TopologicalSpace.Opens.ext ?_
   change (S.fromSpecStalk s) ⁻¹' ({s} : Set S)ᶜ =
@@ -257,7 +257,7 @@ def stalkIsoLocalizationAtPrime (U : (Spec (CommRingCat.of A)).Opens) (p : Prime
 def puncturedLocalSchemeIso (U : (Spec (CommRingCat.of A)).Opens) (p : PrimeSpectrum A)
     (hp : p ∈ U) :
     (Stacks.Divisors.puncturedSpectrum (Localization.AtPrime p.asIdeal)).toScheme ≅
-      (GlueingNearPoint.puncturedOpen
+      (AlgebraicGeometry.GlueingNearPoint.puncturedOpen
         (S := Spec (U.toScheme.presheaf.stalk (pointOfMem U hp)))
         (s := closedPoint (U.toScheme.presheaf.stalk (pointOfMem U hp)))
         (isClosed_singleton_closedPoint
@@ -273,7 +273,7 @@ theorem subsingleton_picard_puncturedLocalScheme (U : (Spec (CommRingCat.of A)).
     (p : PrimeSpectrum A) (hp : p ∈ U)
     (h : Subsingleton (Stacks.Picard.ofScheme
       (Stacks.Divisors.puncturedSpectrum (Localization.AtPrime p.asIdeal)).toScheme)) :
-    Subsingleton (Stacks.Picard.ofScheme (GlueingNearPoint.puncturedOpen
+    Subsingleton (Stacks.Picard.ofScheme (AlgebraicGeometry.GlueingNearPoint.puncturedOpen
       (S := Spec (U.toScheme.presheaf.stalk (pointOfMem U hp)))
       (s := closedPoint (U.toScheme.presheaf.stalk (pointOfMem U hp)))
       (isClosed_singleton_closedPoint
@@ -312,7 +312,7 @@ theorem ι_image_puncturedOpen_eq {V U : (Spec (CommRingCat.of A)).Opens}
     (hVeq : (V : Set ↥(Spec (CommRingCat.of A))) =
       (U : Set ↥(Spec (CommRingCat.of A))) \ {p})
     (hs : IsClosed ({(pointOfMem U hp)} : Set U.toScheme)) :
-    U.ι ''ᵁ GlueingNearPoint.puncturedOpen hs = V := by
+    U.ι ''ᵁ AlgebraicGeometry.GlueingNearPoint.puncturedOpen hs = V := by
   refine TopologicalSpace.Opens.ext ?_
   change U.ι '' ({(pointOfMem U hp)} : Set U.toScheme)ᶜ =
     (V : Set ↥(Spec (CommRingCat.of A)))
@@ -330,8 +330,8 @@ def puncturedOpenIsoOfCoeEqSdiff {V U : (Spec (CommRingCat.of A)).Opens}
     (hVeq : (V : Set ↥(Spec (CommRingCat.of A))) =
       (U : Set ↥(Spec (CommRingCat.of A))) \ {p})
     (hs : IsClosed ({(pointOfMem U hp)} : Set U.toScheme)) :
-    (GlueingNearPoint.puncturedOpen hs).toScheme ≅ V.toScheme :=
-  U.ι.isoImage (GlueingNearPoint.puncturedOpen hs) ≪≫
+    (AlgebraicGeometry.GlueingNearPoint.puncturedOpen hs).toScheme ≅ V.toScheme :=
+  U.ι.isoImage (AlgebraicGeometry.GlueingNearPoint.puncturedOpen hs) ≪≫
     (Spec (CommRingCat.of A)).isoOfEq (ι_image_puncturedOpen_eq hp hVeq hs)
 
 /-- The isomorphism `U ∖ {𝔭} ≅ V` is an isomorphism over `U`. -/
@@ -340,7 +340,7 @@ theorem puncturedOpenIsoOfCoeEqSdiff_inv_ι {V U : (Spec (CommRingCat.of A)).Ope
     (hVeq : (V : Set ↥(Spec (CommRingCat.of A))) =
       (U : Set ↥(Spec (CommRingCat.of A))) \ {p})
     (hs : IsClosed ({(pointOfMem U hp)} : Set U.toScheme)) :
-    (puncturedOpenIsoOfCoeEqSdiff hp hVeq hs).inv ≫ (GlueingNearPoint.puncturedOpen hs).ι =
+    (puncturedOpenIsoOfCoeEqSdiff hp hVeq hs).inv ≫ (AlgebraicGeometry.GlueingNearPoint.puncturedOpen hs).ι =
       (Spec (CommRingCat.of A)).homOfLE hVU := by
   rw [puncturedOpenIsoOfCoeEqSdiff, Iso.trans_inv, Category.assoc,
     Scheme.Opens.isoImage_ι_inv_ι, Scheme.isoOfEq_inv, Scheme.homOfLE_homOfLE]
@@ -355,7 +355,7 @@ theorem surjective_schemePullbackClass_homOfLE_of_puncturedOpen
       (U : Set ↥(Spec (CommRingCat.of A))) \ {p})
     (hs : IsClosed ({(pointOfMem U hp)} : Set U.toScheme))
     (h : Function.Surjective (Stacks.Picard.schemePullbackClass
-      (GlueingNearPoint.puncturedOpen hs).ι)) :
+      (AlgebraicGeometry.GlueingNearPoint.puncturedOpen hs).ι)) :
     Function.Surjective (Stacks.Picard.schemePullbackClass
       ((Spec (CommRingCat.of A)).homOfLE hVU)) := by
   intro c
@@ -392,16 +392,16 @@ Those two morphisms form an fpqc covering of `S`
 quasi-coherent, and invertibility descends along an fpqc covering
 (`Stacks.Picard.isInvertible_of_pullback_fpqcCover`). -/
 theorem isInvertible_of_puncturedCover {S : Scheme.{u}} {s : S} (hs : IsClosed ({s} : Set S))
-    [QuasiCompact (GlueingNearPoint.puncturedOpen hs).ι] (M : S.Modules)
+    [QuasiCompact (AlgebraicGeometry.GlueingNearPoint.puncturedOpen hs).ι] (M : S.Modules)
     (hfp : M.IsFinitePresentation)
-    (h1 : SchemeIsInvertible (GlueingNearPoint.puncturedOpen hs).toScheme
-      ((Scheme.Modules.pullback (GlueingNearPoint.puncturedOpen hs).ι).obj M))
+    (h1 : SchemeIsInvertible (AlgebraicGeometry.GlueingNearPoint.puncturedOpen hs).toScheme
+      ((Scheme.Modules.pullback (AlgebraicGeometry.GlueingNearPoint.puncturedOpen hs).ι).obj M))
     (h2 : SchemeIsInvertible (Spec (S.presheaf.stalk s))
       ((Scheme.Modules.pullback (S.fromSpecStalk s)).obj M)) :
     SchemeIsInvertible S M :=
   Stacks.Picard.isInvertible_of_pullback_fpqcCover M
     (Stacks.Modules.isQuasicoherent_of_isFinitePresentation (h := hfp) M)
-    (GlueingNearPoint.puncturedCover hs)
+    (AlgebraicGeometry.GlueingNearPoint.puncturedCover hs)
     (fun index => by
       cases index
       · exact h1
@@ -419,59 +419,59 @@ glueing datum.  [Stacks, Tag 0F21] turns that datum into a module of finite pres
 restricting to the two of them, and `isInvertible_of_puncturedCover` makes it invertible. -/
 theorem surjective_schemePullbackClass_puncturedOpen {S : Scheme.{u}} {s : S}
     (hs : IsClosed ({s} : Set S))
-    (hqc : QuasiCompact (GlueingNearPoint.puncturedOpen hs).ι)
+    (hqc : QuasiCompact (AlgebraicGeometry.GlueingNearPoint.puncturedOpen hs).ι)
     (htriv : Subsingleton (Stacks.Picard.ofScheme
-      ((S.fromSpecStalk s) ⁻¹ᵁ GlueingNearPoint.puncturedOpen hs).toScheme)) :
+      ((S.fromSpecStalk s) ⁻¹ᵁ AlgebraicGeometry.GlueingNearPoint.puncturedOpen hs).toScheme)) :
     Function.Surjective (Stacks.Picard.schemePullbackClass
-      (GlueingNearPoint.puncturedOpen hs).ι) := by
+      (AlgebraicGeometry.GlueingNearPoint.puncturedOpen hs).ι) := by
   have := hqc
   intro c
   let L := finitePresentationOfInvertible (Stacks.Picard.picardRepresentative
-    (GlueingNearPoint.puncturedOpen hs).toScheme.toRingedSpace c)
+    (AlgebraicGeometry.GlueingNearPoint.puncturedOpen hs).toScheme.toRingedSpace c)
   let H := finitePresentationOfInvertible (Stacks.SheafOfModules.picardUnitObj
     (Spec (S.presheaf.stalk s)).toRingedSpace.presheaf
     (Stacks.RingedSpace.structureIsSheaf (Spec (S.presheaf.stalk s)).toRingedSpace))
-  have hL : SchemeIsInvertible (GlueingNearPoint.puncturedOpen hs).toScheme L.obj :=
+  have hL : SchemeIsInvertible (AlgebraicGeometry.GlueingNearPoint.puncturedOpen hs).toScheme L.obj :=
     (Stacks.Picard.picardRepresentative
-      (GlueingNearPoint.puncturedOpen hs).toScheme.toRingedSpace c).property
+      (AlgebraicGeometry.GlueingNearPoint.puncturedOpen hs).toScheme.toRingedSpace c).property
   have hH : SchemeIsInvertible (Spec (S.presheaf.stalk s)) H.obj :=
     (Stacks.SheafOfModules.picardUnitObj
       (Spec (S.presheaf.stalk s)).toRingedSpace.presheaf
       (Stacks.RingedSpace.structureIsSheaf (Spec (S.presheaf.stalk s)).toRingedSpace)).property
   have h1 : SchemeIsInvertible
-      ((S.fromSpecStalk s ⁻¹ᵁ GlueingNearPoint.puncturedOpen hs)).toScheme
-      ((Scheme.Modules.pullback (S.fromSpecStalk s ∣_ GlueingNearPoint.puncturedOpen hs)).obj
+      ((S.fromSpecStalk s ⁻¹ᵁ AlgebraicGeometry.GlueingNearPoint.puncturedOpen hs)).toScheme
+      ((Scheme.Modules.pullback (S.fromSpecStalk s ∣_ AlgebraicGeometry.GlueingNearPoint.puncturedOpen hs)).obj
         L.obj) :=
     Stacks.RingedSpace.modulePullback_isInvertible_of
-      (S.fromSpecStalk s ∣_ GlueingNearPoint.puncturedOpen hs).toLRSHom.toShHom _ hL
+      (S.fromSpecStalk s ∣_ AlgebraicGeometry.GlueingNearPoint.puncturedOpen hs).toLRSHom.toShHom _ hL
   have h2 : SchemeIsInvertible
-      ((S.fromSpecStalk s ⁻¹ᵁ GlueingNearPoint.puncturedOpen hs)).toScheme
+      ((S.fromSpecStalk s ⁻¹ᵁ AlgebraicGeometry.GlueingNearPoint.puncturedOpen hs)).toScheme
       ((Scheme.Modules.pullback
-          (S.fromSpecStalk s ⁻¹ᵁ GlueingNearPoint.puncturedOpen hs).ι).obj H.obj) :=
+          (S.fromSpecStalk s ⁻¹ᵁ AlgebraicGeometry.GlueingNearPoint.puncturedOpen hs).ι).obj H.obj) :=
     Stacks.RingedSpace.modulePullback_isInvertible_of
-      (S.fromSpecStalk s ⁻¹ᵁ GlueingNearPoint.puncturedOpen hs).ι.toLRSHom.toShHom _ hH
+      (S.fromSpecStalk s ⁻¹ᵁ AlgebraicGeometry.GlueingNearPoint.puncturedOpen hs).ι.toLRSHom.toShHom _ hH
   obtain ⟨α⟩ := (Stacks.SheafOfModules.picardClass_eq_iff _ _ _ _ h1 h2).1 (htriv.allEq _ _)
-  let D : GlueingNearPoint.moduleGlueingDataNearPoint S
-      (GlueingNearPoint.puncturedOpen hs) s :=
+  let D : AlgebraicGeometry.GlueingNearPoint.moduleGlueingDataNearPoint S
+      (AlgebraicGeometry.GlueingNearPoint.puncturedOpen hs) s :=
     ⟨{ left := L, right := H, hom := α.hom }, α.isIso_hom⟩
-  let E := GlueingNearPoint.moduleGlueingEquivalenceNearClosedPoint S s hs hqc
-  let M : GlueingNearPoint.FinitePresentationModules S := E.inverse.obj D
+  let E := AlgebraicGeometry.GlueingNearPoint.moduleGlueingEquivalenceNearClosedPoint S s hs hqc
+  let M : AlgebraicGeometry.GlueingNearPoint.FinitePresentationModules S := E.inverse.obj D
   let eD : E.functor.obj M ≅ D := E.counitIso.app D
-  let eL : (Scheme.Modules.pullback (GlueingNearPoint.puncturedOpen hs).ι).obj M.obj ≅ L.obj :=
+  let eL : (Scheme.Modules.pullback (AlgebraicGeometry.GlueingNearPoint.puncturedOpen hs).ι).obj M.obj ≅ L.obj :=
     (ObjectProperty.ι _).mapIso
-      ((GlueingNearPoint.moduleOpenComponent S (GlueingNearPoint.puncturedOpen hs) s).mapIso eD)
+      ((AlgebraicGeometry.GlueingNearPoint.moduleOpenComponent S (AlgebraicGeometry.GlueingNearPoint.puncturedOpen hs) s).mapIso eD)
   let eH : (Scheme.Modules.pullback (S.fromSpecStalk s)).obj M.obj ≅ H.obj :=
     (ObjectProperty.ι _).mapIso
-      ((GlueingNearPoint.moduleLocalComponent S (GlueingNearPoint.puncturedOpen hs) s).mapIso eD)
+      ((AlgebraicGeometry.GlueingNearPoint.moduleLocalComponent S (AlgebraicGeometry.GlueingNearPoint.puncturedOpen hs) s).mapIso eD)
   have hMinv : SchemeIsInvertible S M.obj :=
     isInvertible_of_puncturedCover hs M.obj M.property
       (by have := hL; exact Stacks.SheafOfModules.isInvertible_of_iso _ _ eL.symm)
       (by have := hH; exact Stacks.SheafOfModules.isInvertible_of_iso _ _ eH.symm)
   refine ⟨picardClassOfScheme S M.obj hMinv, ?_⟩
   rw [← Stacks.Picard.classOf_picardRepresentative
-    (GlueingNearPoint.puncturedOpen hs).toScheme.toRingedSpace c]
+    (AlgebraicGeometry.GlueingNearPoint.puncturedOpen hs).toScheme.toRingedSpace c]
   exact (Stacks.Picard.pullbackClass_classOf
-    (GlueingNearPoint.puncturedOpen hs).ι.toLRSHom.toShHom M.obj hMinv).trans
+    (AlgebraicGeometry.GlueingNearPoint.puncturedOpen hs).ι.toLRSHom.toShHom M.obj hMinv).trans
     ((Stacks.SheafOfModules.picardClass_eq_iff _ _ _ _ _ _).2 ⟨eL⟩)
 
 end Glueing

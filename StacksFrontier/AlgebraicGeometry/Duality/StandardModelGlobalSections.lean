@@ -84,23 +84,25 @@ locally small one in `Type u`, and neither vanishing statement applies to the ot
 -- global instances (see `StacksFrontier.Homology.DerivedCategory.LocallySmall`):
 -- `D(R)` for `R`-modules.
 -- `D(𝒪_X)` for a scheme.
+namespace Stacks
 attribute [local instance] ModuleCat.hasDerivedCategory
 attribute [local instance] AlgebraicGeometry.Scheme.Modules.hasDerivedCategory
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 open StacksDraft.DerivedModel
 
 universe w₁ w₂ u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-! ### Derived global sections at two models -/
 
 section Comparison
 
-variable {A : Type u} [CommRing A] {X : Scheme.{u}} (f : X ⟶ Spec (.of A))
+variable {A : Type u} [CommRing A] {X : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ AlgebraicGeometry.Spec (.of A))
   [h₁ : HasDerivedCategory.{w₁} X.Modules] [h₂ : HasDerivedCategory.{w₂} (ModuleCat.{u} A)]
 
 /-- **`A`-linear derived global sections read at two models.** For a scheme `X` over a
@@ -145,12 +147,12 @@ abbrev moduleCatDerivedModelEquiv (A : Type u) [CommRing A] :
 
 /-- The comparison equivalence from the standard derived category of `𝒪_X`-modules to the
 locally small one of [Stacks, Tag 079Q]. -/
-abbrev schemeModulesDerivedModelEquiv (X : Scheme.{u}) :
+abbrev schemeModulesDerivedModelEquiv (X : AlgebraicGeometry.Scheme.{u}) :
     DerivedCategory X.Modules ≌
       @DerivedCategory X.Modules _ _ (Scheme.Modules.hasDerivedCategory X) :=
   modelEquiv (HasDerivedCategory.standard _) (Scheme.Modules.hasDerivedCategory X)
 
-variable {A : Type u} [CommRing A] {X : Scheme.{u}} (f : X ⟶ Spec (.of A))
+variable {A : Type u} [CommRing A] {X : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ AlgebraicGeometry.Spec (.of A))
 
 /-- **`RΓ(X, 𝒪_X)` as an object of the standard `D(A)`.** The unbounded derived functor of
 `A`-linear global sections, at the standard models of `D(𝒪_X)` and `D(A)`, applied to the
@@ -166,7 +168,7 @@ def standardDerivedGlobalSectionsStructureSheaf :
 /-- **The structure sheaf in degree zero at the two models.** The comparison equivalence of
 `D(𝒪_X)` carries `𝒪_X[0]` in the standard model to `𝒪_X[0]` in the locally small one, because it
 identifies the two localizations of cochain complexes. -/
-def derivedUnitObjectModelIso (X : Scheme.{u}) :
+def derivedUnitObjectModelIso (X : AlgebraicGeometry.Scheme.{u}) :
     (schemeModulesDerivedModelEquiv X).functor.obj
         ((DerivedCategory.singleFunctor X.Modules 0).obj (SheafOfModules.unit X.ringCatSheaf)) ≅
       (@DerivedCategory.singleFunctor X.Modules _ _ (Scheme.Modules.hasDerivedCategory X) 0).obj
@@ -249,3 +251,4 @@ end VanishingSituation
 end AlgebraicGeometry
 
 end
+end Stacks

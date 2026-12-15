@@ -87,7 +87,7 @@ open Stacks.SheafOfModules.TensorStalkRingedSpace (ringStalk)
 open Stacks.SheafOfModules.Invertible (tensorPower tensorPowerOneIso tensorPowerMulIsoNegOne
   globalSectionsMulNegOne tensorPowerModule tensorPower_isInvertible tensorProductLeftUnitor)
 open Stacks.SheafOfModules.TensorSheafification (structureSheaf)
-open scoped TensorProduct
+open scoped _root_.TensorProduct
 
 /-! ### Trivializing an invertible module by a global section -/
 
@@ -109,7 +109,7 @@ theorem globalSections_eval_top {X : RingedSpace.{u, u}}
     (globalSections M a).eval (Opposite.op ⊤) = a := by
   change M.val.map (homOfLE (le_top (a := (⊤ : Opens X.carrier)))).op a = a
   rw [Subsingleton.elim (homOfLE (le_top (a := (⊤ : Opens X.carrier)))).op (𝟙 _)]
-  exact M.val.map_id_apply _ a
+  exact (PresheafOfModules.map_id_apply M.val _ a)
 
 /-- **A global section pairing to the unit section trivializes an invertible module.** By Tag
 01CY the section trivializes `L` over its nonvanishing locus, and a global partner pairing to
@@ -187,10 +187,10 @@ theorem exists_tmul_eq_one (R : Type u) [CommRing R] [Finite (MaximalSpectrum R)
 /-- The structure sheaf is the neutral element of the Picard group. -/
 theorem classOf_unit_eq_zero (X : RingedSpace.{u, u}) :
     Stacks.SheafOfModules.picardClass X.presheaf (structureIsSheaf X)
-      (SheafOfModules.unit (structureSheaf X.presheaf (structureIsSheaf X)))
+      (SheafOfModules.unit (SheafOfModules.TensorSheafification.structureSheaf X.presheaf (structureIsSheaf X)))
       (isInvertible_unit X.presheaf (structureIsSheaf X)) = 0 := by
   set c := Stacks.SheafOfModules.picardClass X.presheaf (structureIsSheaf X)
-    (SheafOfModules.unit (structureSheaf X.presheaf (structureIsSheaf X)))
+    (SheafOfModules.unit (SheafOfModules.TensorSheafification.structureSheaf X.presheaf (structureIsSheaf X)))
     (isInvertible_unit X.presheaf (structureIsSheaf X)) with hc
   have hcc : c + c = c := by
     rw [hc, Stacks.SheafOfModules.picardClass_tensorSheaf X.presheaf (structureIsSheaf X) _ _ _ _
@@ -203,10 +203,10 @@ theorem classOf_unit_eq_zero (X : RingedSpace.{u, u}) :
 
 /-- A Picard class is zero exactly when the invertible module representing it is trivial. -/
 theorem classOf_eq_zero_iff_nonempty_iso_unit {X : RingedSpace.{u, u}}
-    (L : SheafOfModules.{u} (structureSheaf X.presheaf (structureIsSheaf X)))
+    (L : SheafOfModules.{u} (SheafOfModules.TensorSheafification.structureSheaf X.presheaf (structureIsSheaf X)))
     (hL : Stacks.SheafOfModules.IsInvertible X.presheaf (structureIsSheaf X) L) :
     Stacks.SheafOfModules.picardClass X.presheaf (structureIsSheaf X) L hL = 0 ↔
-      Nonempty (L ≅ SheafOfModules.unit (structureSheaf X.presheaf (structureIsSheaf X))) := by
+      Nonempty (L ≅ SheafOfModules.unit (SheafOfModules.TensorSheafification.structureSheaf X.presheaf (structureIsSheaf X))) := by
   rw [← classOf_unit_eq_zero X]
   exact Stacks.SheafOfModules.picardClass_eq_iff _ _ _ _ _ _
 
@@ -232,16 +232,16 @@ theorem injective_schemePullbackClass_of_faithfullyFlat
   have hLs : Stacks.SheafOfModules.IsInvertible X.presheaf
       (structureIsSheaf X.toRingedSpace) L.obj := L.property
   have hpull : Stacks.SheafOfModules.picardClass
-      (pullback f (Spec.map (CommRingCat.ofHom φ))).presheaf
-      (structureIsSheaf (pullback f (Spec.map (CommRingCat.ofHom φ))).toRingedSpace)
+      (Limits.pullback f (Spec.map (CommRingCat.ofHom φ))).presheaf
+      (structureIsSheaf (Limits.pullback f (Spec.map (CommRingCat.ofHom φ))).toRingedSpace)
       ((Stacks.RingedSpace.pullbackFunctor g.toLRSHom.toShHom).obj L.obj)
       (Stacks.RingedSpace.modulePullback_isInvertible_of g.toLRSHom.toShHom L.obj hLs) = 0 := by
     rwa [← Stacks.Picard.pullbackClass_classOf g.toLRSHom.toShHom L.obj hLs,
       Stacks.Picard.classOf_picardRepresentative]
   let M : X.Modules := L.obj
   have htrivM : AlgebraicGeometry.SheafOfModules.IsTrivial
-      (pullback f (Spec.map (CommRingCat.ofHom φ))).presheaf
-      (pullback f (Spec.map (CommRingCat.ofHom φ))).ringCatSheaf.property
+      (Limits.pullback f (Spec.map (CommRingCat.ofHom φ))).presheaf
+      (Limits.pullback f (Spec.map (CommRingCat.ofHom φ))).ringCatSheaf.property
       ((Scheme.Modules.pullback g).obj M) :=
     (classOf_eq_zero_iff_nonempty_iso_unit _ _).1 hpull
   have hMa : AlgebraicGeometry.SheafOfModules.IsInvertible X.presheaf

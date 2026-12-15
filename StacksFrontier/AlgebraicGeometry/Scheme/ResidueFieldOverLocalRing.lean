@@ -61,6 +61,7 @@ over `R`. Algebraicity over `κ(f x)` is then `Algebra.IsIntegral.tower_top`.
 * [Stacks Project, Tag 0DT9](https://stacks.math.columbia.edu/tag/0DT9)
 -/
 
+namespace Stacks
 @[expose] public section
 
 open CategoryTheory
@@ -70,18 +71,19 @@ noncomputable section
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- **The residue field of `Spec R` at a point whose prime is the maximal ideal of a local ring
 `R` is separably closed as soon as the residue field of `R` is.** The two fields are identified
 through the residue field of the prime: the quotient of `R` by a maximal ideal already is its own
 residue field. -/
 theorem isSepClosed_residueField_spec_of_asIdeal_eq_maximalIdeal (R : CommRingCat.{u})
-    [IsLocalRing R] [IsSepClosed (IsLocalRing.ResidueField R)] (x : Spec R)
+    [IsLocalRing R] [IsSepClosed (IsLocalRing.ResidueField R)] (x : AlgebraicGeometry.Spec R)
     (hx : x.asIdeal = IsLocalRing.maximalIdeal R) :
-    IsSepClosed ((Spec R).residueField x) := by
+    IsSepClosed ((AlgebraicGeometry.Spec R).residueField x) := by
   have : x.asIdeal.IsMaximal := by rw [hx]; infer_instance
-  have e : (Spec R).residueField x ≃+* IsLocalRing.ResidueField R :=
-    (Scheme.Spec.residueFieldIso R x).commRingCatIsoToRingEquiv.trans
+  have e : (AlgebraicGeometry.Spec R).residueField x ≃+* IsLocalRing.ResidueField R :=
+    (AlgebraicGeometry.Scheme.Spec.residueFieldIso R x).commRingCatIsoToRingEquiv.trans
       ((RingEquiv.ofBijective _
         (Ideal.bijective_algebraMap_quotient_residueField x.asIdeal)).symm.trans
           (Ideal.quotEquivOfEq hx))
@@ -91,9 +93,9 @@ theorem isSepClosed_residueField_spec_of_asIdeal_eq_maximalIdeal (R : CommRingCa
 prime is maximal.** The adjoint ring map of `X.fromSpecResidueField x ≫ X.toSpecΓ` is the map from
 `Γ(X, ⊤)` to the residue field of that prime, which is surjective because the prime is maximal,
 followed by two isomorphisms. -/
-theorem surjective_preimage_fromSpecResidueField_comp_toSpecΓ {X : Scheme.{u}} [IsAffine X]
+theorem surjective_preimage_fromSpecResidueField_comp_toSpecΓ {X : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsAffine X]
     (x : X) (hx : (X.toSpecΓ.base x).asIdeal.IsMaximal) :
-    Function.Surjective (Spec.preimage (X.fromSpecResidueField x ≫ X.toSpecΓ)).hom := by
+    Function.Surjective (AlgebraicGeometry.Spec.preimage (X.fromSpecResidueField x ≫ X.toSpecΓ)).hom := by
   have surj_of_iso : ∀ {A B : CommRingCat.{u}} (e : A ⟶ B) [IsIso e], Function.Surjective e.hom :=
     fun _ _ => ((ConcreteCategory.isIso_iff_bijective _).mp inferInstance).surjective
   have := hx
@@ -105,12 +107,12 @@ theorem surjective_preimage_fromSpecResidueField_comp_toSpecΓ {X : Scheme.{u}} 
 scheme over `Spec R` whose prime is maximal.** The adjoint ring map is the structure map
 `R ⟶ Γ(X, ⊤)` followed by a surjection onto the residue field, so it is integral as soon as the
 structure map is. -/
-theorem isIntegral_preimage_fromSpecResidueField_comp_toSpecΓ_comp {X : Scheme.{u}} [IsAffine X]
+theorem isIntegral_preimage_fromSpecResidueField_comp_toSpecΓ_comp {X : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsAffine X]
     {R : CommRingCat.{u}} (φ : R ⟶ Γ(X, ⊤)) (x : X) (hφ : RingHom.IsIntegral φ.hom)
     (hx : (X.toSpecΓ.base x).asIdeal.IsMaximal) :
     RingHom.IsIntegral
-      (Spec.preimage (X.fromSpecResidueField x ≫ X.toSpecΓ ≫ Spec.map φ)).hom := by
-  rw [← Category.assoc, Spec.preimage_comp, Spec.preimage_map, CommRingCat.hom_comp]
+      (AlgebraicGeometry.Spec.preimage (X.fromSpecResidueField x ≫ X.toSpecΓ ≫ AlgebraicGeometry.Spec.map φ)).hom := by
+  rw [← Category.assoc, AlgebraicGeometry.Spec.preimage_comp, AlgebraicGeometry.Spec.preimage_map, CommRingCat.hom_comp]
   exact RingHom.IsIntegral.trans φ.hom _ hφ
     (RingHom.isIntegral_of_surjective _
       (surjective_preimage_fromSpecResidueField_comp_toSpecΓ x hx))
@@ -122,26 +124,26 @@ point is integral.
 `κ(x)` is integral, hence algebraic, over `κ(f x)`, because it is integral over `R` and `R` maps
 into `κ(x)` through `κ(f x)`; an algebraic extension of a separably closed field is purely
 inseparable. -/
-theorem isPurelyInseparable_residueField_of_isIntegral {X : Scheme.{u}} {R : CommRingCat.{u}}
-    (f : X ⟶ Spec R) (x : X) [IsSepClosed ((Spec R).residueField (f.base x))]
-    (hint : RingHom.IsIntegral (Spec.preimage (X.fromSpecResidueField x ≫ f)).hom)
-    [Algebra ((Spec R).residueField (f.base x)) (X.residueField x)]
-    (hcompat : algebraMap ((Spec R).residueField (f.base x)) (X.residueField x) =
+theorem isPurelyInseparable_residueField_of_isIntegral {X : AlgebraicGeometry.Scheme.{u}} {R : CommRingCat.{u}}
+    (f : X ⟶ AlgebraicGeometry.Spec R) (x : X) [IsSepClosed ((AlgebraicGeometry.Spec R).residueField (f.base x))]
+    (hint : RingHom.IsIntegral (AlgebraicGeometry.Spec.preimage (X.fromSpecResidueField x ≫ f)).hom)
+    [Algebra ((AlgebraicGeometry.Spec R).residueField (f.base x)) (X.residueField x)]
+    (hcompat : algebraMap ((AlgebraicGeometry.Spec R).residueField (f.base x)) (X.residueField x) =
       (f.residueFieldMap x).hom) :
-    IsPurelyInseparable ((Spec R).residueField (f.base x)) (X.residueField x) := by
+    IsPurelyInseparable ((AlgebraicGeometry.Spec R).residueField (f.base x)) (X.residueField x) := by
   let _ : Algebra R (X.residueField x) :=
-    (Spec.preimage (X.fromSpecResidueField x ≫ f)).hom.toAlgebra
+    (AlgebraicGeometry.Spec.preimage (X.fromSpecResidueField x ≫ f)).hom.toAlgebra
   have : Algebra.IsIntegral R (X.residueField x) := ⟨hint⟩
   have : (f.base x).asIdeal.IsPrime := (f.base x).isPrime
-  let _ : Algebra R ((Spec R).residueField (f.base x)) :=
+  let _ : Algebra R ((AlgebraicGeometry.Spec R).residueField (f.base x)) :=
     (CommRingCat.ofHom (algebraMap R (f.base x).asIdeal.ResidueField) ≫
-      (Scheme.Spec.residueFieldIso R (f.base x)).inv).hom.toAlgebra
-  have : IsScalarTower R ((Spec R).residueField (f.base x)) (X.residueField x) := by
+      (AlgebraicGeometry.Scheme.Spec.residueFieldIso R (f.base x)).inv).hom.toAlgebra
+  have : IsScalarTower R ((AlgebraicGeometry.Spec R).residueField (f.base x)) (X.residueField x) := by
     have h := Spec.preimage_fromSpecResidueField_comp f x
     refine IsScalarTower.of_algebraMap_eq fun z => ?_
     rw [RingHom.algebraMap_toAlgebra, RingHom.algebraMap_toAlgebra, hcompat, h]
     rfl
-  have : Algebra.IsIntegral ((Spec R).residueField (f.base x)) (X.residueField x) :=
+  have : Algebra.IsIntegral ((AlgebraicGeometry.Spec R).residueField (f.base x)) (X.residueField x) :=
     Algebra.IsIntegral.tower_top R
   infer_instance
 
@@ -150,3 +152,4 @@ end AlgebraicGeometry
 end
 
 end
+end Stacks

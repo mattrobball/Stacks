@@ -71,9 +71,10 @@ comes from Stacks 00NQ applied to the resulting regular system of parameters of 
   minimal generating sequence of the maximal ideal of a regular local ring
 -/
 
+namespace Stacks
 @[expose] public section
 
-open IsLocalRing
+open _root_.IsLocalRing
 
 universe u v
 
@@ -85,7 +86,7 @@ private theorem isRegularLocalRing_iff_and_ringKrullDim_eq_of_isHenselization
     {A : Type u} [CommRing A] [IsLocalRing A] [IsNoetherianRing A]
     {Ash : Type u} [CommRing Ash] [IsLocalRing Ash] [Algebra A Ash]
     (L : Type v) [Field L] [Algebra (ResidueField A) L] [IsSepClosure (ResidueField A) L]
-    [IsHenselization A L Ash] :
+    [IsLocalRing.IsHenselization A L Ash] :
     (IsRegularLocalRing A ↔ IsRegularLocalRing Ash) ∧ ringKrullDim A = ringKrullDim Ash := by
   obtain ⟨Ah, _, _, _, _⟩ := IsLocalRing.exists_isHenselization_residueField A
   obtain ⟨hd₁, hd₂⟩ := ringKrullDim_eq_henselization_eq_strictHenselization A Ah Ash L
@@ -100,14 +101,14 @@ private theorem isRegularLocalRing_iff_and_ringKrullDim_eq_quotient_of_isHenseli
     {A : Type u} [CommRing A] [IsLocalRing A] [IsNoetherianRing A]
     {Ash : Type u} [CommRing Ash] [IsLocalRing Ash] [Algebra A Ash]
     (L : Type v) [Field L] [Algebra (ResidueField A) L] [IsSepClosure (ResidueField A) L]
-    [IsHenselization A L Ash] (I : Ideal A) (hI : I ≤ maximalIdeal A) :
+    [IsLocalRing.IsHenselization A L Ash] (I : Ideal A) (hI : I ≤ maximalIdeal A) :
     (IsRegularLocalRing (A ⧸ I) ↔ IsRegularLocalRing (Ash ⧸ I.map (algebraMap A Ash))) ∧
       ringKrullDim (A ⧸ I) = ringKrullDim (Ash ⧸ I.map (algebraMap A Ash)) := by
-  have : IsLocalHom (algebraMap A Ash) := IsHenselization.isLocalHom (L := L)
-  have : HenselianLocalRing Ash := IsHenselization.henselian (R := A) (L := L)
+  have : IsLocalHom (algebraMap A Ash) := IsLocalRing.IsHenselization.isLocalHom (L := L)
+  have : HenselianLocalRing Ash := IsLocalRing.IsHenselization.henselian (R := A) (L := L)
   -- Replace the prescribed residue extension `L` by the actual residue field of `Ash`.
   obtain ⟨a, _, hsep, hres⟩ :=
-    IsHenselization.exists_residueFieldAlgebra (R := A) (L := L) (Rh := Ash)
+    IsLocalRing.IsHenselization.exists_residueFieldAlgebra (R := A) (L := L) (Rh := Ash)
   have halg : a = ResidueField.instAlgebra (R := A) (S := Ash) :=
     Algebra.algebra_ext _ _ fun z ↦ by
       obtain ⟨r, rfl⟩ := residue_surjective z
@@ -117,20 +118,21 @@ private theorem isRegularLocalRing_iff_and_ringKrullDim_eq_quotient_of_isHenseli
   -- Stacks 05WS: the quotient of `Ash` is a strict henselization of the quotient of `A`.
   obtain ⟨hlocQ, hlocAQ, _, hhens, hind, _, hsepQ⟩ :=
     IsLocalRing.strictHenselization_quotient (R := A) (Rsh := Ash)
-      (IsHenselization.ind_etale_of_universe_le.{u, v, u} L)
-      (IsHenselization.map_maximalIdeal (R := A) (L := L) (Rh := Ash)) I hI
+      (IsLocalRing.IsHenselization.ind_etale_of_universe_le.{u, v, u} L)
+      (IsLocalRing.IsHenselization.map_maximalIdeal (R := A) (L := L) (Rh := Ash)) I hI
   have := hlocQ
   have := hlocAQ
   have := hsepQ
-  have : IsHenselization (A ⧸ I) (ResidueField (Ash ⧸ I.map (algebraMap A Ash)))
+  have : IsLocalRing.IsHenselization (A ⧸ I) (ResidueField (Ash ⧸ I.map (algebraMap A Ash)))
       (Ash ⧸ I.map (algebraMap A Ash)) :=
-    IsHenselization.of_ind_etale hhens hind
+    IsLocalRing.IsHenselization.of_ind_etale hhens hind
       ⟨RingEquiv.refl _, fun z ↦ ResidueField.algebraMap_residue z⟩
   exact isRegularLocalRing_iff_and_ringKrullDim_eq_of_isHenselization
     (A := A ⧸ I) (Ash := Ash ⧸ I.map (algebraMap A Ash))
     (ResidueField (Ash ⧸ I.map (algebraMap A Ash)))
 
 namespace IsRegularLocalRing
+open scoped _root_.IsRegularLocalRing
 
 /-- **A local equation recognized against a regular system of parameters of the strict
 henselization.** Let `(A, 𝔪)` be a Noetherian local ring, let `Ash` be a strict henselization of
@@ -145,13 +147,13 @@ theorem isRegularLocalRing_and_exists_isSystemOfParameters_append_of_isHenseliza
     {A : Type u} [CommRing A] [IsLocalRing A] [IsNoetherianRing A]
     {Ash : Type u} [CommRing Ash] [IsRegularLocalRing Ash] [Algebra A Ash]
     (L : Type v) [Field L] [Algebra (ResidueField A) L] [IsSepClosure (ResidueField A) L]
-    [IsHenselization A L Ash]
+    [IsLocalRing.IsHenselization A L Ash]
     {fs : List A} (hfs : ∀ f ∈ fs, IsRegularLocalRing (A ⧸ Ideal.span {f}))
-    {hs : List Ash} {s : ℕ} (hsop : IsSystemOfParameters hs)
+    {hs : List Ash} {s : ℕ} (hsop : IsLocalRing.IsSystemOfParameters hs)
     (hsgen : Ideal.ofList hs = maximalIdeal Ash) (hsle : s ≤ hs.length)
     (hprod : (Ideal.span {fs.prod}).map (algebraMap A Ash) = Ideal.span {(hs.take s).prod}) :
     IsRegularLocalRing A ∧ fs.length = s ∧ ∃ ts : List A,
-      IsSystemOfParameters (fs ++ ts) ∧ Ideal.ofList (fs ++ ts) = maximalIdeal A := by
+      IsLocalRing.IsSystemOfParameters (fs ++ ts) ∧ Ideal.ofList (fs ++ ts) = maximalIdeal A := by
   -- Each `fⱼ` lies in `𝔪`, because `A / (fⱼ)` is nontrivial.
   have hfmem : ∀ f ∈ fs, f ∈ maximalIdeal A := by
     intro f hf
@@ -205,3 +207,4 @@ theorem isRegularLocalRing_and_exists_isSystemOfParameters_append_of_isHenseliza
 end IsRegularLocalRing
 
 end
+end Stacks

@@ -25,6 +25,7 @@ this morphism.
 * [Stacks Project, Tag 08JR](https://stacks.math.columbia.edu/tag/08JR)
 -/
 
+namespace Stacks
 attribute [local instance high]
   CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
   CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
@@ -36,16 +37,17 @@ attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsL
 
 @[expose] public noncomputable section
 
-open CategoryTheory Opposite
+open _root_.CategoryTheory Opposite
 
 universe t t' u
 
 namespace AlgebraicGeometry.Space.ProperFlatLift
+open scoped _root_.AlgebraicGeometry
 
 open Deformation.Artin
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
-  {A : Type u} [CommRing A] {toS : Spec (.of A) ⟶ S} {hA : B.Contains (Spec (.of A))}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
+  {A : Type u} [CommRing A] {toS : AlgebraicGeometry.Spec (.of A) ⟶ S} {hA : B.Contains (AlgebraicGeometry.Spec (.of A))}
   (x : CartesianProperFlatSpaces B S hS)
   (hx : (cartesianProperFlatProjection B S hS).obj x = algebraOver A B S hS toS hA)
   [HasDerivedCategory.{t} (Modules.{u, u} B S hS x.obj.obj.left.obj x.obj.obj.left.property)]
@@ -61,14 +63,15 @@ theorem exists_isCoherent_homology_isBoundedAbove_cotangentComplexDerived_chartS
       (∀ q : ℤ, IsCoherent B S hS x.obj.obj.left.obj x.obj.obj.left.property
         ((DerivedCategory.homologyFunctor _ q).obj E)) ∧
         DerivedCategoryB.IsBoundedAbove E := by
-  have : IsAffine ((BigFppfOver.toScheme B S hS).obj (algebraOver A B S hS toS hA)) :=
-    inferInstanceAs (IsAffine (Spec (CommRingCat.of A)))
+  have : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj (algebraOver A B S hS toS hA)) :=
+    inferInstanceAs (AlgebraicGeometry.IsAffine (AlgebraicGeometry.Spec (CommRingCat.of A)))
   have : IsNoetherianRing (baseRing B S hS (algebraOver A B S hS toS hA)) :=
     isNoetherianRing_of_ringEquiv A
-      (Scheme.ΓSpecIso (CommRingCat.of A)).symm.commRingCatIsoToRingEquiv
+      (AlgebraicGeometry.Scheme.ΓSpecIso (CommRingCat.of A)).symm.commRingCatIsoToRingEquiv
   exact exists_isCoherent_homology_isBoundedAbove_cotangentComplexDerived
     (chartStructureMap x hx) hf inferInstance
 
 end AlgebraicGeometry.Space.ProperFlatLift
 
 end
+end Stacks

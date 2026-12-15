@@ -36,9 +36,10 @@ of Stacks 09WI.
 * [Stacks Project, Tag 0D9K](https://stacks.math.columbia.edu/tag/0D9K)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 open scoped Simplicial
 
 universe u
@@ -130,3 +131,4 @@ end Summand
 end CategoryTheory.SimplicialSiteSituation
 
 end
+end Stacks

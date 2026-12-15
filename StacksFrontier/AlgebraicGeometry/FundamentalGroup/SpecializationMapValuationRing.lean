@@ -61,13 +61,15 @@ supplies it by `AlgebraicGeometry.properHenselianFiniteEtaleEquivalence` (Tag 0A
 * [Stacks Project, Tag 0BSQ](https://stacks.math.columbia.edu/tag/0BSQ)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits IsLocalRing
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.IsLocalRing
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- The fraction ring of a valuation subring of an algebraically closed field is algebraically
 closed: the field itself is a fraction field of the subring. -/
@@ -96,7 +98,7 @@ a fraction field of `R` through `R → κ(η̄)`, and `R → κ(ō)` is surjecti
 -- `h0A48` is consumed at the valuation ring `V` constructed in the proof, to produce `sp_R`, and
 -- at the henselian points of an extension of algebraically closed fields, through Tag 0A49.
 theorem exists_isSpecializationMap_isomorphic_over_valuationRing
-    {X S : Scheme.{u}} (f : X ⟶ S) [IsProper f] [GeometricallyConnected f]
+    {X S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S) [AlgebraicGeometry.IsProper f] [AlgebraicGeometry.GeometricallyConnected f]
     (s' s : GeometricPoint S)
     (x' : GeometricPoint (fiberOverGeometricPoint f s'))
     (x : GeometricPoint (fiberOverGeometricPoint f s))
@@ -107,15 +109,15 @@ theorem exists_isSpecializationMap_isomorphic_over_valuationRing
     ∃ (R : Type u) (_ : CommRing R) (_ : IsDomain R) (_ : ValuationRing R)
       (_ : StrictlyHenselianLocalRing R) (_ : IsAlgClosed (FractionRing R))
       (_ : IsAlgClosed (ResidueField R))
-      (r : Spec (.of R) ⟶ S) (η o : GeometricPoint (Spec (.of R)))
+      (r : AlgebraicGeometry.Spec (.of R) ⟶ S) (η o : GeometricPoint (AlgebraicGeometry.Spec (.of R)))
       (yη : GeometricPoint (fiberOverGeometricPoint (pullback.snd f r) η))
       (yo : GeometricPoint (fiberOverGeometricPoint (pullback.snd f r) o))
       (spR : EtaleFundamentalGroup (fiberOverGeometricPoint (pullback.snd f r) η) yη →ₜ*
         EtaleFundamentalGroup (fiberOverGeometricPoint (pullback.snd f r) o) yo),
-      η.hom default = genericPoint (Spec (.of R)) ∧
+      η.hom default = genericPoint (AlgebraicGeometry.Spec (.of R)) ∧
       o.hom default = closedPoint R ∧
-      @IsFractionRing R _ η.residueField _ (Spec.preimage η.hom).hom.toAlgebra ∧
-      Function.Surjective (Spec.preimage o.hom).hom ∧
+      @IsFractionRing R _ η.residueField _ (AlgebraicGeometry.Spec.preimage η.hom).hom.toAlgebra ∧
+      Function.Surjective (AlgebraicGeometry.Spec.preimage o.hom).hom ∧
       r (η.hom default) = s'.hom default ∧
       r (o.hom default) = s.hom default ∧
       IsSpecializationMap (pullback.snd f r) η o yη yo spR ∧
@@ -131,34 +133,34 @@ theorem exists_isSpecializationMap_isomorphic_over_valuationRing
   let := hAloc
   let := hAalg
   let z : S := s.hom (closedPoint s.residueField)
-  let gA : Spec (.of A) ⟶ S :=
-    Spec.map (CommRingCat.ofHom (algebraMap (S.presheaf.stalk z) A)) ≫ S.fromSpecStalk z
+  let gA : AlgebraicGeometry.Spec (.of A) ⟶ S :=
+    AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap (S.presheaf.stalk z) A)) ≫ S.fromSpecStalk z
   obtain ⟨V, hVmem, hVloc, hVsh, hVres⟩ :=
-    IsLocalRing.exists_factor_valuationRing_strictlyHenselian (Spec.preimage p').hom
-  let φ : A →+* V := (Spec.preimage p').hom.codRestrict V.toSubring hVmem
+    IsLocalRing.exists_factor_valuationRing_strictlyHenselian (AlgebraicGeometry.Spec.preimage p').hom
+  let φ : A →+* V := (AlgebraicGeometry.Spec.preimage p').hom.codRestrict V.toSubring hVmem
   let := hVloc
   let := hVsh
   let := hVres
   have hVfrac : IsAlgClosed (FractionRing V) := isAlgClosed_fractionRing_valuationSubring V
   refine ⟨V, inferInstance, inferInstance, inferInstance, hVsh, hVfrac, hVres, ?_⟩
-  let q : Spec (.of V) ⟶ Spec (.of A) := Spec.map (CommRingCat.ofHom φ)
-  let r : Spec (.of V) ⟶ S := q ≫ gA
-  let η : GeometricPoint (Spec (.of V)) :=
+  let q : AlgebraicGeometry.Spec (.of V) ⟶ AlgebraicGeometry.Spec (.of A) := AlgebraicGeometry.Spec.map (CommRingCat.ofHom φ)
+  let r : AlgebraicGeometry.Spec (.of V) ⟶ S := q ≫ gA
+  let η : GeometricPoint (AlgebraicGeometry.Spec (.of V)) :=
     { residueField := s'.residueField
-      hom := Spec.map (CommRingCat.ofHom (algebraMap V s'.residueField)) }
-  let o : GeometricPoint (Spec (.of V)) := closedGeometricPoint V
+      hom := AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap V s'.residueField)) }
+  let o : GeometricPoint (AlgebraicGeometry.Spec (.of V)) := closedGeometricPoint V
   have hηq : η.hom ≫ q = p' := by
     have h : CommRingCat.ofHom φ ≫ CommRingCat.ofHom (algebraMap V s'.residueField)
-        = Spec.preimage p' := CommRingCat.hom_ext (by ext a; rfl)
-    change Spec.map (CommRingCat.ofHom (algebraMap V s'.residueField))
-      ≫ Spec.map (CommRingCat.ofHom φ) = p'
-    rw [← Spec.map_comp, h, Spec.map_preimage]
-  have hηgeneric : η.hom default = genericPoint (Spec (.of V)) := by
-    have hdef : (default : Spec (.of s'.residueField))
-        = genericPoint (Spec (.of s'.residueField)) := Subsingleton.elim _ _
-    change Spec.map (CommRingCat.ofHom (algebraMap V s'.residueField))
-      (default : Spec (.of s'.residueField)) = _
-    rw [hdef, genericPoint_eq_bot_of_affine (CommRingCat.of V)]
+        = AlgebraicGeometry.Spec.preimage p' := CommRingCat.hom_ext (by ext a; rfl)
+    change AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap V s'.residueField))
+      ≫ AlgebraicGeometry.Spec.map (CommRingCat.ofHom φ) = p'
+    rw [← AlgebraicGeometry.Spec.map_comp, h, AlgebraicGeometry.Spec.map_preimage]
+  have hηgeneric : η.hom default = genericPoint (AlgebraicGeometry.Spec (.of V)) := by
+    have hdef : (default : AlgebraicGeometry.Spec (.of s'.residueField))
+        = genericPoint (AlgebraicGeometry.Spec (.of s'.residueField)) := Subsingleton.elim _ _
+    change AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap V s'.residueField))
+      (default : AlgebraicGeometry.Spec (.of s'.residueField)) = _
+    rw [hdef, AlgebraicGeometry.genericPoint_eq_bot_of_affine (CommRingCat.of V)]
     refine specMap_genericPoint_eq_of_ker (algebraMap V s'.residueField) (⊥ : Ideal V) fun a ↦ ?_
     rw [Ideal.mem_bot]
     exact ⟨fun ha ↦ Subtype.ext ha, fun ha ↦ by rw [ha, map_zero]⟩
@@ -166,23 +168,23 @@ theorem exists_isSpecializationMap_isomorphic_over_valuationRing
     (congrArg o.hom (Subsingleton.elim _ _)).trans (closedGeometricPoint_liesOver V)
   have hηA : q (η.hom default) = p' default := by
     have h := congrArg (fun w => w default) hηq
-    simpa only [Scheme.Hom.comp_base, TopCat.hom_comp, ContinuousMap.comp_apply] using h
+    simpa only [AlgebraicGeometry.Scheme.Hom.comp_base, TopCat.hom_comp, ContinuousMap.comp_apply] using h
   have hqc : q (closedPoint V) = closedPoint A := IsLocalRing.comap_closedPoint φ
-  have : ConnectedSpace (pullback f r : Scheme.{u}) :=
+  have : ConnectedSpace (Limits.pullback f r : AlgebraicGeometry.Scheme.{u}) :=
     connectedSpace_pullback_spec_of_isProper f V r
   let fV := pullback.snd f r
-  have : IsProper fV := inferInstanceAs (IsProper (pullback.snd f r))
-  have : GeometricallyConnected fV :=
-    inferInstanceAs (GeometricallyConnected (pullback.snd f r))
+  have : AlgebraicGeometry.IsProper fV := inferInstanceAs (AlgebraicGeometry.IsProper (pullback.snd f r))
+  have : AlgebraicGeometry.GeometricallyConnected fV :=
+    inferInstanceAs (AlgebraicGeometry.GeometricallyConnected (pullback.snd f r))
   have : ConnectedSpace (fiberOverGeometricPoint fV η) :=
     connectedSpace_fiberOverGeometricPoint fV η
   have : ConnectedSpace (fiberOverGeometricPoint fV o) :=
     connectedSpace_fiberOverGeometricPoint fV o
   let yη := Stacks.Etale.ofPoint (S := fiberOverGeometricPoint fV η) (Classical.arbitrary _)
   let yo := Stacks.Etale.ofPoint (S := fiberOverGeometricPoint fV o) (Classical.arbitrary _)
-  let BV : Scheme.{u} := pullback fV (𝟙 (Spec (.of V)))
-  have : ConnectedSpace BV := connectedSpace_pullback_spec_of_isProper fV V (𝟙 (Spec (.of V)))
-  let eV : BV ≅ pullback f r := asIso (pullback.fst fV (𝟙 _))
+  let BV : AlgebraicGeometry.Scheme.{u} := Limits.pullback fV (𝟙 (AlgebraicGeometry.Spec (.of V)))
+  have : ConnectedSpace BV := connectedSpace_pullback_spec_of_isProper fV V (𝟙 (AlgebraicGeometry.Spec (.of V)))
+  let eV : BV ≅ Limits.pullback f r := asIso (pullback.fst fV (𝟙 _))
   let iVη := fiberOverGeometricPointMap fV η (𝟙 _) η.hom (Category.comp_id _)
   let iVo := fiberOverGeometricPointMap fV o (𝟙 _) o.hom (Category.comp_id _)
   have hiVo : (finiteEtaleBaseChange iVo).IsEquivalence := by
@@ -208,43 +210,43 @@ theorem exists_isSpecializationMap_isomorphic_over_valuationRing
     exact (etaleFundamentalGroupMulEquivOfIsEquivalence iVo yo).apply_symm_apply _
   have hspR : IsSpecializationMap fV η o yη yo spR :=
     isSpecializationMap_of_identity_factorization V fV η yη yo spR hiVo tV hspRform
-  have hηfrac : @IsFractionRing V _ η.residueField _ (Spec.preimage η.hom).hom.toAlgebra := by
-    rw [show Spec.preimage η.hom = CommRingCat.ofHom (algebraMap V s'.residueField) from
-      Spec.preimage_map _, CommRingCat.hom_ofHom]
+  have hηfrac : @IsFractionRing V _ η.residueField _ (AlgebraicGeometry.Spec.preimage η.hom).hom.toAlgebra := by
+    rw [show AlgebraicGeometry.Spec.preimage η.hom = CommRingCat.ofHom (algebraMap V s'.residueField) from
+      AlgebraicGeometry.Spec.preimage_map _, CommRingCat.hom_ofHom]
     convert ValuationSubring.instIsFractionRingSubtypeMem V
     exact Algebra.algebra_ext _ _ fun _ => rfl
-  have hosurj : Function.Surjective (Spec.preimage o.hom).hom := by
-    rw [show Spec.preimage o.hom = CommRingCat.ofHom (residue V) from Spec.preimage_map _]
+  have hosurj : Function.Surjective (AlgebraicGeometry.Spec.preimage o.hom).hom := by
+    rw [show AlgebraicGeometry.Spec.preimage o.hom = CommRingCat.ofHom (residue V) from AlgebraicGeometry.Spec.preimage_map _]
     exact residue_surjective
   refine ⟨r, η, o, yη, yo, spR, hηgeneric, hoclosed, hηfrac, hosurj, ?_, ?_, hspR, ?_⟩
   · change gA (q (η.hom default)) = s'.hom default
     rw [hηA]
     have h := congrArg (fun w => w default) hp'
-    simpa [gA, Scheme.Hom.comp_base] using h
+    simpa [gA, AlgebraicGeometry.Scheme.Hom.comp_base] using h
   · change gA (q (o.hom default)) = s.hom default
     rw [hoclosed, hqc, ← hclosed]
     have h := congrArg (fun w => w (closedPoint s.residueField)) hp
     exact h.trans (congrArg s.hom (Subsingleton.elim _ _))
-  · let : ConnectedSpace (pullback f gA : Scheme.{u}) := hXA
+  · let : ConnectedSpace (Limits.pullback f gA : AlgebraicGeometry.Scheme.{u}) := hXA
     let fA := pullback.snd f gA
-    let j : (pullback f r : Scheme.{u}) ⟶ (pullback f gA : Scheme.{u}) :=
+    let j : (Limits.pullback f r : AlgebraicGeometry.Scheme.{u}) ⟶ (Limits.pullback f gA : AlgebraicGeometry.Scheme.{u}) :=
       pullback.lift (pullback.fst f r) (pullback.snd f r ≫ q) (by
         simpa [r, Category.assoc] using pullback.condition (f := f) (g := r))
     have hj : IsPullback j (pullback.snd f r) fA q := by
       refine IsPullback.of_right ?_ (pullback.lift_snd _ _ _) (IsPullback.of_hasPullback f gA)
       rw [show j ≫ pullback.fst f gA = pullback.fst f r from pullback.lift_fst _ _ _]
       exact IsPullback.of_hasPullback f r
-    let k : BV ⟶ (pullback f gA : Scheme.{u}) := eV.hom ≫ j
-    let sA' : GeometricPoint (Spec (.of A)) :=
+    let k : BV ⟶ (Limits.pullback f gA : AlgebraicGeometry.Scheme.{u}) := eV.hom ≫ j
+    let sA' : GeometricPoint (AlgebraicGeometry.Spec (.of A)) :=
       { residueField := s'.residueField, hom := p' }
-    let sA : GeometricPoint (Spec (.of A)) := { residueField := s.residueField, hom := p }
+    let sA : GeometricPoint (AlgebraicGeometry.Spec (.of A)) := { residueField := s.residueField, hom := p }
     let iA' := fiberOverGeometricPointMap f s' gA p' hp'
     let iA := fiberOverGeometricPointMap f s gA p hp
     have hiA' : IsPullback iA' (pullback.snd f s'.hom) fA sA'.hom :=
       isPullback_fiberOverGeometricPointMap f s' gA p' hp'
     have hiA : IsPullback iA (pullback.snd f s.hom) fA sA.hom :=
       isPullback_fiberOverGeometricPointMap f s gA p hp
-    have hiV (g : GeometricPoint (Spec (.of V))) :
+    have hiV (g : GeometricPoint (AlgebraicGeometry.Spec (.of V))) :
         IsPullback (fiberOverGeometricPointMap fV g (𝟙 _) g.hom (Category.comp_id _) ≫ k)
           (pullback.snd fV g.hom) fA (g.map q).hom := by
       have e : fiberOverGeometricPointMap fV g (𝟙 _) g.hom (Category.comp_id _) ≫ eV.hom
@@ -295,7 +297,7 @@ field of `η` is a fraction field of `R`, and `R` maps onto the field of `o`. Th
 `properHenselianFiniteEtaleEquivalence`. -/
 @[stacks 0C0M]
 theorem exists_isSpecializationMap_isomorphic_over_strictlyHenselianValuationRing
-    {X S : Scheme.{u}} (f : X ⟶ S) [IsProper f] [GeometricallyConnected f]
+    {X S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S) [AlgebraicGeometry.IsProper f] [AlgebraicGeometry.GeometricallyConnected f]
     (s' s : GeometricPoint S)
     (x' : GeometricPoint (fiberOverGeometricPoint f s'))
     (x : GeometricPoint (fiberOverGeometricPoint f s))
@@ -305,15 +307,15 @@ theorem exists_isSpecializationMap_isomorphic_over_strictlyHenselianValuationRin
     ∃ (R : Type u) (_ : CommRing R) (_ : IsDomain R) (_ : ValuationRing R)
       (_ : StrictlyHenselianLocalRing R) (_ : IsAlgClosed (FractionRing R))
       (_ : IsAlgClosed (ResidueField R))
-      (r : Spec (.of R) ⟶ S) (η o : GeometricPoint (Spec (.of R)))
+      (r : AlgebraicGeometry.Spec (.of R) ⟶ S) (η o : GeometricPoint (AlgebraicGeometry.Spec (.of R)))
       (yη : GeometricPoint (fiberOverGeometricPoint (pullback.snd f r) η))
       (yo : GeometricPoint (fiberOverGeometricPoint (pullback.snd f r) o))
       (spR : EtaleFundamentalGroup (fiberOverGeometricPoint (pullback.snd f r) η) yη →ₜ*
         EtaleFundamentalGroup (fiberOverGeometricPoint (pullback.snd f r) o) yo),
-      η.hom default = genericPoint (Spec (.of R)) ∧
+      η.hom default = genericPoint (AlgebraicGeometry.Spec (.of R)) ∧
       o.hom default = closedPoint R ∧
-      @IsFractionRing R _ η.residueField _ (Spec.preimage η.hom).hom.toAlgebra ∧
-      Function.Surjective (Spec.preimage o.hom).hom ∧
+      @IsFractionRing R _ η.residueField _ (AlgebraicGeometry.Spec.preimage η.hom).hom.toAlgebra ∧
+      Function.Surjective (AlgebraicGeometry.Spec.preimage o.hom).hom ∧
       r (η.hom default) = s'.hom default ∧
       r (o.hom default) = s.hom default ∧
       IsSpecializationMap (pullback.snd f r) η o yη yo spR ∧
@@ -328,3 +330,4 @@ theorem exists_isSpecializationMap_isomorphic_over_strictlyHenselianValuationRin
 end AlgebraicGeometry
 
 end
+end Stacks

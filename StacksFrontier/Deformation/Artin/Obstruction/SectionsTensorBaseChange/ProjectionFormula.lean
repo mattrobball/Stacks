@@ -20,10 +20,11 @@ and the compatibility of the first tensor factors along the base
 See `StacksFrontier.Deformation.Artin.Obstruction.SectionsTensorBaseChange` for the overview.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite AlgebraicGeometry
-open scoped CategoryTheory.Prod TensorProduct
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite _root_.AlgebraicGeometry
+open scoped CategoryTheory.Prod _root_.TensorProduct
 
 universe u
 
@@ -40,7 +41,7 @@ variable {W X X' : Scheme.{u}} (p : X ⟶ W) (β : X' ⟶ X) (F : W.Modules)
 /-- The projection-formula map of `Stacks.AlgebraicGeometry.ProjectionFormula`, written as the
 abstract `CategoryTheory.adjunctionTensorMap` of `p^* ⊣ p_*`. -/
 theorem adjunctionTensorMap_eq_projectionFormulaMap (G : X.Modules) :
-    adjunctionTensorMap (Scheme.Modules.pullbackPushforwardAdjunction p)
+    CategoryTheory.adjunctionTensorMap (Scheme.Modules.pullbackPushforwardAdjunction p)
         (Functor.uncurry.obj (Stacks.SheafOfModules.Tensor.sheafTensor
               ⟨W.toRingedSpace.presheaf, W.toRingedSpace.IsSheaf⟩))
         (Functor.uncurry.obj (Stacks.SheafOfModules.Tensor.sheafTensor
@@ -55,7 +56,7 @@ theorem adjunctionTensorMap_eq_projectionFormulaMap (G : X.Modules) :
 theorem adjunctionTensorMap_val_app_tensorSheafUnit (G : X.Modules)
     (V : (TopologicalSpace.Opens W.carrier)ᵒᵖ)
     (x : ((Scheme.Modules.pushforward p).obj G).val.obj V) (y : F.val.obj V) :
-    PresheafOfModules.Hom.app (adjunctionTensorMap
+    PresheafOfModules.Hom.app (CategoryTheory.adjunctionTensorMap
         (Scheme.Modules.pullbackPushforwardAdjunction p)
         (Functor.uncurry.obj (Stacks.SheafOfModules.Tensor.sheafTensor
               ⟨W.toRingedSpace.presheaf, W.toRingedSpace.IsSheaf⟩))
@@ -70,7 +71,7 @@ theorem adjunctionTensorMap_val_app_tensorSheafUnit (G : X.Modules)
         ((Stacks.SheafOfModules.Tensor.sheafificationAdjunction X.toRingedSpace.sheaf).unit.app
             (PresheafOfModules.tensorObj (O := X.toRingedSpace.sheaf.obj) G.val
               ((Scheme.Modules.pullback p).obj F).val))
-        ((opensMap p.toLRSHom.toShHom).op.obj V)
+        ((RingedSpaceModuleAdjunction.opensMap p.toLRSHom.toShHom).op.obj V)
         (x ⊗ₜ pullbackUnit p.toLRSHom.toShHom F V y) :=
   (congrArg (fun θ : (Functor.uncurry.obj
           (Stacks.SheafOfModules.Tensor.sheafTensor
@@ -110,7 +111,7 @@ theorem baseChangeSheafIsoGen_hom_val_app_unit (U : W.Opens) (y : F.val.obj (op 
       ((Scheme.Modules.pullbackComp β p).hom.app F ≫
         (Scheme.Modules.pullbackCongr (rfl : β ≫ p = β ≫ p)).hom.app F) = 𝟙 _
     rw [pullbackCongr_rfl_hom_app, Category.comp_id, Iso.inv_hom_id_app]
-  rw [← Scheme.Modules.pullbackComp_inv_unit β p F U y]
+  rw [← AlgebraicGeometry.Scheme.Modules.pullbackComp_inv_unit β p F U y]
   exact congrArg (fun φ => PresheafOfModules.Hom.app φ.val (op ((β ≫ p) ⁻¹ᵁ U))
     (((Scheme.Modules.pullbackPushforwardAdjunction (β ≫ p)).unit.app F).val.app (op U) y)) key
 
@@ -127,30 +128,30 @@ theorem reductionMapGen_val_app_smul (V : (TopologicalSpace.Opens W.carrier)ᵒ�
             ((Stacks.SheafOfModules.Tensor.sheafificationAdjunction X.toRingedSpace.sheaf).unit.app
                 (PresheafOfModules.tensorObj (O := X.toRingedSpace.sheaf.obj) (unitObj X).val
                   ((Scheme.Modules.pullback p).obj F).val))
-            ((opensMap p.toLRSHom.toShHom).op.obj V)
+            ((RingedSpaceModuleAdjunction.opensMap p.toLRSHom.toShHom).op.obj V)
             (x ⊗ₜ pullbackUnit p.toLRSHom.toShHom F V y))) =
       HSMul.hSMul (α := (structureRingSheaf X'.toRingedSpace).obj.obj
-            ((opensMap (β ≫ p).toLRSHom.toShHom).op.obj V))
-        (sharp β.toLRSHom.toShHom ((opensMap p.toLRSHom.toShHom).op.obj V) x)
+            ((RingedSpaceModuleAdjunction.opensMap (β ≫ p).toLRSHom.toShHom).op.obj V))
+        (sharp β.toLRSHom.toShHom ((RingedSpaceModuleAdjunction.opensMap p.toLRSHom.toShHom).op.obj V) x)
         (pullbackUnit (β ≫ p).toLRSHom.toShHom F V y) := by
   refine (congrArg (fun z => PresheafOfModules.Hom.app ((Scheme.Modules.pushforward p).map
       (reductionMapGen p (β ≫ p) F β rfl)).val V z)
     (tensorSheafUnitLeftIso_hom_tensorSheafUnit_tmul X.toRingedSpace
-      ((Scheme.Modules.pullback p).obj F) ((opensMap p.toLRSHom.toShHom).op.obj V) x
+      ((Scheme.Modules.pullback p).obj F) ((RingedSpaceModuleAdjunction.opensMap p.toLRSHom.toShHom).op.obj V) x
       (pullbackUnit p.toLRSHom.toShHom F V y))).trans ?_
   refine (congrArg (fun z => PresheafOfModules.Hom.app
       (baseChangeSheafIsoGen p (β ≫ p) F β rfl).hom.val
-      ((opensMap β.toLRSHom.toShHom).op.obj ((opensMap p.toLRSHom.toShHom).op.obj V)) z)
+      ((RingedSpaceModuleAdjunction.opensMap β.toLRSHom.toShHom).op.obj ((RingedSpaceModuleAdjunction.opensMap p.toLRSHom.toShHom).op.obj V)) z)
     (pullbackUnit_smul β.toLRSHom.toShHom ((Scheme.Modules.pullback p).obj F)
-      ((opensMap p.toLRSHom.toShHom).op.obj V) x (pullbackUnit p.toLRSHom.toShHom F V y))).trans ?_
+      ((RingedSpaceModuleAdjunction.opensMap p.toLRSHom.toShHom).op.obj V) x (pullbackUnit p.toLRSHom.toShHom F V y))).trans ?_
   refine ((PresheafOfModules.Hom.app (baseChangeSheafIsoGen p (β ≫ p) F β rfl).hom.val
-      ((opensMap β.toLRSHom.toShHom).op.obj ((opensMap p.toLRSHom.toShHom).op.obj V))).hom.map_smul
+      ((RingedSpaceModuleAdjunction.opensMap β.toLRSHom.toShHom).op.obj ((RingedSpaceModuleAdjunction.opensMap p.toLRSHom.toShHom).op.obj V))).hom.map_smul
       _ _).trans ?_
   exact congrArg (fun z : ((pullbackFunctor (β ≫ p).toLRSHom.toShHom).obj F).val.obj
-          ((opensMap (β ≫ p).toLRSHom.toShHom).op.obj V) =>
+          ((RingedSpaceModuleAdjunction.opensMap (β ≫ p).toLRSHom.toShHom).op.obj V) =>
         HSMul.hSMul (α := (structureRingSheaf X'.toRingedSpace).obj.obj
-            ((opensMap (β ≫ p).toLRSHom.toShHom).op.obj V))
-        (sharp β.toLRSHom.toShHom ((opensMap p.toLRSHom.toShHom).op.obj V) x) z)
+            ((RingedSpaceModuleAdjunction.opensMap (β ≫ p).toLRSHom.toShHom).op.obj V))
+        (sharp β.toLRSHom.toShHom ((RingedSpaceModuleAdjunction.opensMap p.toLRSHom.toShHom).op.obj V) x) z)
     (baseChangeSheafIsoGen_hom_val_app_unit p β F V.unop y)
 
 /-- The projection-formula map along `q`, after a map `f` into `q_* G` in the first factor, on pure
@@ -161,7 +162,7 @@ private theorem adjunctionTensorMap_map_prod_id_val_app {Y : Scheme.{u}} (q : Y 
     PresheafOfModules.Hom.app ((Functor.uncurry.obj
           (Stacks.SheafOfModules.Tensor.sheafTensor
             ⟨W.toRingedSpace.presheaf, W.toRingedSpace.IsSheaf⟩)).map (f ×ₘ 𝟙 F) ≫
-        adjunctionTensorMap (Scheme.Modules.pullbackPushforwardAdjunction q)
+        CategoryTheory.adjunctionTensorMap (Scheme.Modules.pullbackPushforwardAdjunction q)
           (Functor.uncurry.obj (Stacks.SheafOfModules.Tensor.sheafTensor
                 ⟨W.toRingedSpace.presheaf, W.toRingedSpace.IsSheaf⟩))
           (Functor.uncurry.obj (Stacks.SheafOfModules.Tensor.sheafTensor
@@ -175,10 +176,10 @@ private theorem adjunctionTensorMap_map_prod_id_val_app {Y : Scheme.{u}} (q : Y 
         ((Stacks.SheafOfModules.Tensor.sheafificationAdjunction Y.toRingedSpace.sheaf).unit.app
             (PresheafOfModules.tensorObj (O := Y.toRingedSpace.sheaf.obj) G.val
               ((Scheme.Modules.pullback q).obj F).val))
-        ((opensMap q.toLRSHom.toShHom).op.obj V)
+        ((RingedSpaceModuleAdjunction.opensMap q.toLRSHom.toShHom).op.obj V)
         (PresheafOfModules.Hom.app f.val V x ⊗ₜ pullbackUnit q.toLRSHom.toShHom F V y) :=
   (congrArg (fun z => PresheafOfModules.Hom.app
-      (adjunctionTensorMap (Scheme.Modules.pullbackPushforwardAdjunction q)
+      (CategoryTheory.adjunctionTensorMap (Scheme.Modules.pullbackPushforwardAdjunction q)
           (Functor.uncurry.obj (Stacks.SheafOfModules.Tensor.sheafTensor
                 ⟨W.toRingedSpace.presheaf, W.toRingedSpace.IsSheaf⟩))
           (Functor.uncurry.obj (Stacks.SheafOfModules.Tensor.sheafTensor
@@ -195,7 +196,7 @@ theorem adjunctionTensorMap_structureUnitHom_val_app (V : (TopologicalSpace.Open
     PresheafOfModules.Hom.app ((Scheme.Modules.pushforward (β ≫ p)).map
         (tensorSheafUnitLeftIso X'.toRingedSpace
           ((Scheme.Modules.pullback (β ≫ p)).obj F)).hom).val V
-      (PresheafOfModules.Hom.app (adjunctionTensorMap
+      (PresheafOfModules.Hom.app (CategoryTheory.adjunctionTensorMap
           (Scheme.Modules.pullbackPushforwardAdjunction (β ≫ p))
           (Functor.uncurry.obj (Stacks.SheafOfModules.Tensor.sheafTensor
                 ⟨W.toRingedSpace.presheaf, W.toRingedSpace.IsSheaf⟩))
@@ -212,8 +213,8 @@ theorem adjunctionTensorMap_structureUnitHom_val_app (V : (TopologicalSpace.Open
                   ((Scheme.Modules.pushforward p).obj (unitObj X)).val F.val)) V
             (x ⊗ₜ y)))) =
       HSMul.hSMul (α := (structureRingSheaf X'.toRingedSpace).obj.obj
-            ((opensMap (β ≫ p).toLRSHom.toShHom).op.obj V))
-        (sharp β.toLRSHom.toShHom ((opensMap p.toLRSHom.toShHom).op.obj V) x)
+            ((RingedSpaceModuleAdjunction.opensMap (β ≫ p).toLRSHom.toShHom).op.obj V))
+        (sharp β.toLRSHom.toShHom ((RingedSpaceModuleAdjunction.opensMap p.toLRSHom.toShHom).op.obj V) x)
         (pullbackUnit (β ≫ p).toLRSHom.toShHom F V y) := by
   refine (congrArg (fun z => PresheafOfModules.Hom.app ((Scheme.Modules.pushforward (β ≫ p)).map
         (tensorSheafUnitLeftIso X'.toRingedSpace
@@ -221,8 +222,8 @@ theorem adjunctionTensorMap_structureUnitHom_val_app (V : (TopologicalSpace.Open
     (adjunctionTensorMap_map_prod_id_val_app F (β ≫ p) (unitObj X')
       ((Scheme.Modules.pushforward p).map (structureUnitHom β)) V x y)).trans ?_
   exact tensorSheafUnitLeftIso_hom_tensorSheafUnit_tmul X'.toRingedSpace
-    ((Scheme.Modules.pullback (β ≫ p)).obj F) ((opensMap (β ≫ p).toLRSHom.toShHom).op.obj V)
-    (sharp β.toLRSHom.toShHom ((opensMap p.toLRSHom.toShHom).op.obj V) x)
+    ((Scheme.Modules.pullback (β ≫ p)).obj F) ((RingedSpaceModuleAdjunction.opensMap (β ≫ p).toLRSHom.toShHom).op.obj V)
+    (sharp β.toLRSHom.toShHom ((RingedSpaceModuleAdjunction.opensMap p.toLRSHom.toShHom).op.obj V) x)
     (pullbackUnit (β ≫ p).toLRSHom.toShHom F V y)
 
 /-- **The projection formula at the structure sheaf is compatible with restriction along `β`.**
@@ -234,7 +235,7 @@ theorem adjunctionTensorMap_unitObj_comp_reductionMapGen :
     (Functor.uncurry.obj (Stacks.SheafOfModules.Tensor.sheafTensor
           ⟨W.toRingedSpace.presheaf, W.toRingedSpace.IsSheaf⟩)).map
         ((Scheme.Modules.pushforward p).map (structureUnitHom β) ×ₘ 𝟙 F) ≫
-      adjunctionTensorMap (Scheme.Modules.pullbackPushforwardAdjunction (β ≫ p))
+      CategoryTheory.adjunctionTensorMap (Scheme.Modules.pullbackPushforwardAdjunction (β ≫ p))
         (Functor.uncurry.obj (Stacks.SheafOfModules.Tensor.sheafTensor
               ⟨W.toRingedSpace.presheaf, W.toRingedSpace.IsSheaf⟩))
         (Functor.uncurry.obj (Stacks.SheafOfModules.Tensor.sheafTensor
@@ -242,7 +243,7 @@ theorem adjunctionTensorMap_unitObj_comp_reductionMapGen :
         (comparisonNatTrans (β ≫ p).toLRSHom.toShHom) (unitObj X') F ≫
       (Scheme.Modules.pushforward (β ≫ p)).map
         (tensorSheafUnitLeftIso X'.toRingedSpace ((Scheme.Modules.pullback (β ≫ p)).obj F)).hom =
-    adjunctionTensorMap (Scheme.Modules.pullbackPushforwardAdjunction p)
+    CategoryTheory.adjunctionTensorMap (Scheme.Modules.pullbackPushforwardAdjunction p)
         (Functor.uncurry.obj (Stacks.SheafOfModules.Tensor.sheafTensor
               ⟨W.toRingedSpace.presheaf, W.toRingedSpace.IsSheaf⟩))
         (Functor.uncurry.obj (Stacks.SheafOfModules.Tensor.sheafTensor
@@ -270,46 +271,46 @@ theorem adjunctionTensorMap_comp_val_app (G : X'.Modules)
           (Stacks.SheafOfModules.Tensor.sheafTensor
             ⟨X'.toRingedSpace.presheaf, X'.toRingedSpace.IsSheaf⟩)).map
           (𝟙 G ×ₘ (baseChangeSheafIsoGen p (β ≫ p) F β rfl).hom)).val
-        ((opensMap β.toLRSHom.toShHom).op.obj ((opensMap p.toLRSHom.toShHom).op.obj V))
+        ((RingedSpaceModuleAdjunction.opensMap β.toLRSHom.toShHom).op.obj ((RingedSpaceModuleAdjunction.opensMap p.toLRSHom.toShHom).op.obj V))
       (PresheafOfModules.Hom.app
-          (adjunctionTensorMap (Scheme.Modules.pullbackPushforwardAdjunction β)
+          (CategoryTheory.adjunctionTensorMap (Scheme.Modules.pullbackPushforwardAdjunction β)
             (Functor.uncurry.obj (Stacks.SheafOfModules.Tensor.sheafTensor
                   ⟨X.toRingedSpace.presheaf, X.toRingedSpace.IsSheaf⟩))
             (Functor.uncurry.obj (Stacks.SheafOfModules.Tensor.sheafTensor
                   ⟨X'.toRingedSpace.presheaf, X'.toRingedSpace.IsSheaf⟩))
             (comparisonNatTrans β.toLRSHom.toShHom) G ((Scheme.Modules.pullback p).obj F)).val
-          ((opensMap p.toLRSHom.toShHom).op.obj V)
+          ((RingedSpaceModuleAdjunction.opensMap p.toLRSHom.toShHom).op.obj V)
         (PresheafOfModules.Hom.app
             ((Stacks.SheafOfModules.Tensor.sheafificationAdjunction X.toRingedSpace.sheaf).unit.app
               (PresheafOfModules.tensorObj (O := X.toRingedSpace.sheaf.obj)
                 ((Scheme.Modules.pushforward β).obj G).val ((Scheme.Modules.pullback p).obj F).val))
-          ((opensMap p.toLRSHom.toShHom).op.obj V)
+          ((RingedSpaceModuleAdjunction.opensMap p.toLRSHom.toShHom).op.obj V)
           (x ⊗ₜ pullbackUnit p.toLRSHom.toShHom F V y))) =
       PresheafOfModules.Hom.app
         ((Stacks.SheafOfModules.Tensor.sheafificationAdjunction X'.toRingedSpace.sheaf).unit.app
             (PresheafOfModules.tensorObj (O := X'.toRingedSpace.sheaf.obj) G.val
               ((Scheme.Modules.pullback (β ≫ p)).obj F).val))
-        ((opensMap (β ≫ p).toLRSHom.toShHom).op.obj V)
+        ((RingedSpaceModuleAdjunction.opensMap (β ≫ p).toLRSHom.toShHom).op.obj V)
         (x ⊗ₜ pullbackUnit (β ≫ p).toLRSHom.toShHom F V y) := by
   refine (congrArg (fun z => PresheafOfModules.Hom.app
         ((Functor.uncurry.obj (Stacks.SheafOfModules.Tensor.sheafTensor
               ⟨X'.toRingedSpace.presheaf, X'.toRingedSpace.IsSheaf⟩)).map
           (𝟙 G ×ₘ (baseChangeSheafIsoGen p (β ≫ p) F β rfl).hom)).val
-        ((opensMap β.toLRSHom.toShHom).op.obj ((opensMap p.toLRSHom.toShHom).op.obj V)) z)
+        ((RingedSpaceModuleAdjunction.opensMap β.toLRSHom.toShHom).op.obj ((RingedSpaceModuleAdjunction.opensMap p.toLRSHom.toShHom).op.obj V)) z)
     (adjunctionTensorMap_val_app_tensorSheafUnit β ((Scheme.Modules.pullback p).obj F) G
-      ((opensMap p.toLRSHom.toShHom).op.obj V) x (pullbackUnit p.toLRSHom.toShHom F V y))).trans ?_
+      ((RingedSpaceModuleAdjunction.opensMap p.toLRSHom.toShHom).op.obj V) x (pullbackUnit p.toLRSHom.toShHom F V y))).trans ?_
   refine (tensorSheaf_map_unit_tmul X'.toRingedSpace (𝟙 G)
       (baseChangeSheafIsoGen p (β ≫ p) F β rfl).hom
-      ((opensMap β.toLRSHom.toShHom).op.obj ((opensMap p.toLRSHom.toShHom).op.obj V))
+      ((RingedSpaceModuleAdjunction.opensMap β.toLRSHom.toShHom).op.obj ((RingedSpaceModuleAdjunction.opensMap p.toLRSHom.toShHom).op.obj V))
       x (pullbackUnit β.toLRSHom.toShHom ((Scheme.Modules.pullback p).obj F)
-        ((opensMap p.toLRSHom.toShHom).op.obj V) (pullbackUnit p.toLRSHom.toShHom F V y))).trans ?_
+        ((RingedSpaceModuleAdjunction.opensMap p.toLRSHom.toShHom).op.obj V) (pullbackUnit p.toLRSHom.toShHom F V y))).trans ?_
   exact congrArg (fun z : ((pullbackFunctor (β ≫ p).toLRSHom.toShHom).obj F).val.obj
-        ((opensMap (β ≫ p).toLRSHom.toShHom).op.obj V) =>
+        ((RingedSpaceModuleAdjunction.opensMap (β ≫ p).toLRSHom.toShHom).op.obj V) =>
       PresheafOfModules.Hom.app
           ((Stacks.SheafOfModules.Tensor.sheafificationAdjunction X'.toRingedSpace.sheaf).unit.app
           (PresheafOfModules.tensorObj (O := X'.toRingedSpace.sheaf.obj) G.val
             ((Scheme.Modules.pullback (β ≫ p)).obj F).val))
-        ((opensMap (β ≫ p).toLRSHom.toShHom).op.obj V) (x ⊗ₜ z))
+        ((RingedSpaceModuleAdjunction.opensMap (β ≫ p).toLRSHom.toShHom).op.obj V) (x ⊗ₜ z))
     (baseChangeSheafIsoGen_hom_val_app_unit p β F V.unop y)
 
 /-- The right-hand side of `adjunctionTensorMap_comp_eq` on a pure tensor, as a composite. -/
@@ -317,14 +318,14 @@ theorem adjunctionTensorMap_comp_val_app' (G : X'.Modules)
     (V : (TopologicalSpace.Opens W.carrier)ᵒᵖ)
     (x : ((Scheme.Modules.pushforward p).obj ((Scheme.Modules.pushforward β).obj G)).val.obj V)
     (y : F.val.obj V) :
-    PresheafOfModules.Hom.app (adjunctionTensorMap (Scheme.Modules.pullbackPushforwardAdjunction p)
+    PresheafOfModules.Hom.app (CategoryTheory.adjunctionTensorMap (Scheme.Modules.pullbackPushforwardAdjunction p)
           (Functor.uncurry.obj (Stacks.SheafOfModules.Tensor.sheafTensor
                 ⟨W.toRingedSpace.presheaf, W.toRingedSpace.IsSheaf⟩))
           (Functor.uncurry.obj (Stacks.SheafOfModules.Tensor.sheafTensor
                 ⟨X.toRingedSpace.presheaf, X.toRingedSpace.IsSheaf⟩))
           (comparisonNatTrans p.toLRSHom.toShHom) ((Scheme.Modules.pushforward β).obj G) F ≫
         (Scheme.Modules.pushforward p).map
-          (adjunctionTensorMap (Scheme.Modules.pullbackPushforwardAdjunction β)
+          (CategoryTheory.adjunctionTensorMap (Scheme.Modules.pullbackPushforwardAdjunction β)
               (Functor.uncurry.obj (Stacks.SheafOfModules.Tensor.sheafTensor
                     ⟨X.toRingedSpace.presheaf, X.toRingedSpace.IsSheaf⟩))
               (Functor.uncurry.obj (Stacks.SheafOfModules.Tensor.sheafTensor
@@ -348,21 +349,21 @@ theorem adjunctionTensorMap_comp_val_app' (G : X'.Modules)
         ((Stacks.SheafOfModules.Tensor.sheafificationAdjunction X'.toRingedSpace.sheaf).unit.app
             (PresheafOfModules.tensorObj (O := X'.toRingedSpace.sheaf.obj) G.val
               ((Scheme.Modules.pullback (β ≫ p)).obj F).val))
-        ((opensMap (β ≫ p).toLRSHom.toShHom).op.obj V)
+        ((RingedSpaceModuleAdjunction.opensMap (β ≫ p).toLRSHom.toShHom).op.obj V)
         (x ⊗ₜ pullbackUnit (β ≫ p).toLRSHom.toShHom F V y) :=
   (congrArg (fun z => PresheafOfModules.Hom.app
         ((Functor.uncurry.obj (Stacks.SheafOfModules.Tensor.sheafTensor
               ⟨X'.toRingedSpace.presheaf, X'.toRingedSpace.IsSheaf⟩)).map
           (𝟙 G ×ₘ (baseChangeSheafIsoGen p (β ≫ p) F β rfl).hom)).val
-        ((opensMap β.toLRSHom.toShHom).op.obj ((opensMap p.toLRSHom.toShHom).op.obj V))
+        ((RingedSpaceModuleAdjunction.opensMap β.toLRSHom.toShHom).op.obj ((RingedSpaceModuleAdjunction.opensMap p.toLRSHom.toShHom).op.obj V))
       (PresheafOfModules.Hom.app
-          (adjunctionTensorMap (Scheme.Modules.pullbackPushforwardAdjunction β)
+          (CategoryTheory.adjunctionTensorMap (Scheme.Modules.pullbackPushforwardAdjunction β)
             (Functor.uncurry.obj (Stacks.SheafOfModules.Tensor.sheafTensor
                   ⟨X.toRingedSpace.presheaf, X.toRingedSpace.IsSheaf⟩))
             (Functor.uncurry.obj (Stacks.SheafOfModules.Tensor.sheafTensor
                   ⟨X'.toRingedSpace.presheaf, X'.toRingedSpace.IsSheaf⟩))
             (comparisonNatTrans β.toLRSHom.toShHom) G ((Scheme.Modules.pullback p).obj F)).val
-          ((opensMap p.toLRSHom.toShHom).op.obj V) z))
+          ((RingedSpaceModuleAdjunction.opensMap p.toLRSHom.toShHom).op.obj V) z))
     (adjunctionTensorMap_val_app_tensorSheafUnit p F ((Scheme.Modules.pushforward β).obj G)
       V x y)).trans
   (adjunctionTensorMap_comp_val_app p β F G V x y)
@@ -376,7 +377,7 @@ theorem adjunctionTensorMap_pushforwardComp_val_app (G : X'.Modules)
           (Stacks.SheafOfModules.Tensor.sheafTensor
             ⟨W.toRingedSpace.presheaf, W.toRingedSpace.IsSheaf⟩)).map
           ((Scheme.Modules.pushforwardComp β p).hom.app G ×ₘ 𝟙 F) ≫
-        adjunctionTensorMap (Scheme.Modules.pullbackPushforwardAdjunction (β ≫ p))
+        CategoryTheory.adjunctionTensorMap (Scheme.Modules.pullbackPushforwardAdjunction (β ≫ p))
           (Functor.uncurry.obj (Stacks.SheafOfModules.Tensor.sheafTensor
                 ⟨W.toRingedSpace.presheaf, W.toRingedSpace.IsSheaf⟩))
           (Functor.uncurry.obj (Stacks.SheafOfModules.Tensor.sheafTensor
@@ -392,7 +393,7 @@ theorem adjunctionTensorMap_pushforwardComp_val_app (G : X'.Modules)
         ((Stacks.SheafOfModules.Tensor.sheafificationAdjunction X'.toRingedSpace.sheaf).unit.app
             (PresheafOfModules.tensorObj (O := X'.toRingedSpace.sheaf.obj) G.val
               ((Scheme.Modules.pullback (β ≫ p)).obj F).val))
-        ((opensMap (β ≫ p).toLRSHom.toShHom).op.obj V)
+        ((RingedSpaceModuleAdjunction.opensMap (β ≫ p).toLRSHom.toShHom).op.obj V)
         (x ⊗ₜ pullbackUnit (β ≫ p).toLRSHom.toShHom F V y) :=
   adjunctionTensorMap_map_prod_id_val_app F (β ≫ p) G
     ((Scheme.Modules.pushforwardComp β p).hom.app G) V x y
@@ -406,20 +407,20 @@ theorem adjunctionTensorMap_comp_eq (G : X'.Modules) :
     (Functor.uncurry.obj (Stacks.SheafOfModules.Tensor.sheafTensor
           ⟨W.toRingedSpace.presheaf, W.toRingedSpace.IsSheaf⟩)).map
           ((Scheme.Modules.pushforwardComp β p).hom.app G ×ₘ 𝟙 F) ≫
-        adjunctionTensorMap (Scheme.Modules.pullbackPushforwardAdjunction (β ≫ p))
+        CategoryTheory.adjunctionTensorMap (Scheme.Modules.pullbackPushforwardAdjunction (β ≫ p))
           (Functor.uncurry.obj (Stacks.SheafOfModules.Tensor.sheafTensor
                 ⟨W.toRingedSpace.presheaf, W.toRingedSpace.IsSheaf⟩))
           (Functor.uncurry.obj (Stacks.SheafOfModules.Tensor.sheafTensor
                 ⟨X'.toRingedSpace.presheaf, X'.toRingedSpace.IsSheaf⟩))
           (comparisonNatTrans (β ≫ p).toLRSHom.toShHom) G F =
-      adjunctionTensorMap (Scheme.Modules.pullbackPushforwardAdjunction p)
+      CategoryTheory.adjunctionTensorMap (Scheme.Modules.pullbackPushforwardAdjunction p)
           (Functor.uncurry.obj (Stacks.SheafOfModules.Tensor.sheafTensor
                 ⟨W.toRingedSpace.presheaf, W.toRingedSpace.IsSheaf⟩))
           (Functor.uncurry.obj (Stacks.SheafOfModules.Tensor.sheafTensor
                 ⟨X.toRingedSpace.presheaf, X.toRingedSpace.IsSheaf⟩))
           (comparisonNatTrans p.toLRSHom.toShHom) ((Scheme.Modules.pushforward β).obj G) F ≫
         (Scheme.Modules.pushforward p).map
-          (adjunctionTensorMap (Scheme.Modules.pullbackPushforwardAdjunction β)
+          (CategoryTheory.adjunctionTensorMap (Scheme.Modules.pullbackPushforwardAdjunction β)
               (Functor.uncurry.obj (Stacks.SheafOfModules.Tensor.sheafTensor
                     ⟨X.toRingedSpace.presheaf, X.toRingedSpace.IsSheaf⟩))
               (Functor.uncurry.obj (Stacks.SheafOfModules.Tensor.sheafTensor
@@ -620,7 +621,7 @@ theorem firstFactor_app_unit_app_top (w : π ≫ Spec.map φ = p ≫ g) (N : Mod
           ((Scheme.Modules.pushforward (Spec.map φ)).obj ((tilde.functor A).obj N))) ⊤
         (Scheme.Modules.Hom.app (tildePushforwardIso φ N).inv ⊤
           ((tilde.toOpen ((ModuleCat.restrictScalars φ.hom).obj N) ⊤).hom n)) :=
-    Scheme.Modules.unit_app_val_app_naturality g (tildePushforwardIso φ N).inv ⊤
+    AlgebraicGeometry.Scheme.Modules.unit_app_val_app_naturality g (tildePushforwardIso φ N).inv ⊤
       ((tilde.toOpen ((ModuleCat.restrictScalars φ.hom).obj N) ⊤).hom n)
   have e₃ : Scheme.Modules.Hom.app (tildePushforwardIso φ N).inv ⊤
         ((tilde.toOpen ((ModuleCat.restrictScalars φ.hom).obj N) ⊤).hom n) =
@@ -672,7 +673,7 @@ theorem tensorBaseChangeFirstIso_comp_naturality {A' : CommRingCat.{u}} (φ₀ :
   refine Eq.trans ?_ (homEquiv_val_app_top g _ _).symm
   refine (congrArg (fun z => Scheme.Modules.Hom.app
       (tensorBaseChangeFirstIso (φ₀ ≫ φ₁) h' M).hom ⊤ z)
-    (Scheme.Modules.unit_app_val_app_naturality g
+    (AlgebraicGeometry.Scheme.Modules.unit_app_val_app_naturality g
       ((tilde.functor Λ).map
         (ModuleCat.restrictScalarsComp'App φ₀.hom φ₁.hom (φ₀ ≫ φ₁).hom rfl M).inv) ⊤
       ((tilde.toOpen ((ModuleCat.restrictScalars φ₀.hom).obj
@@ -698,3 +699,4 @@ end FirstFactor
 end Deformation.Artin.SectionsSheaf
 
 end
+end Stacks

@@ -69,11 +69,13 @@ The algebraic space representing `𝒰 ×_{x, 𝒳, x} 𝒰` is a choice
 * [Stacks Project, Tag 06QG](https://stacks.math.columbia.edu/tag/06QG)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits MonoidalCategory CartesianMonoidalCategory
+open _root_.CategoryTheory _root_.CategoryTheory.Limits MonoidalCategory CartesianMonoidalCategory
 
 namespace AlgebraicGeometry.Stack.AlgebraicStacks
+open scoped _root_.AlgebraicGeometry
 
 universe u w
 
@@ -81,7 +83,7 @@ attribute [local instance] Space.isFlat_isLocalAtTarget_fppf
   Space.isFlat_isStableUnderBaseChange
   Space.isLocallyOfFinitePresentation_isStableUnderBaseChange
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 variable {𝒳 : Stack.AlgebraicStacks.{u, w} B S hS}
 variable {Z : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} {hZ : IsAlgebraicSpace B S hS Z}
 
@@ -103,7 +105,7 @@ noncomputable def sectionRelationPresentation
     StacksRepresentableCFG.EquivalenceOver
       (SelfIntersection.relation B S hS (Stack.algebraicSpaceStack.{u, w} B S hS Z hZ).val
         𝒳.val x.hom.hom).val.p
-      (presheafOfCategories ((sectionRelationSpace B S hS x).obj ⋙ typeToCat)).p :=
+      (CategoryTheory.presheafOfCategories ((sectionRelationSpace B S hS x).obj ⋙ typeToCat)).p :=
   Classical.choice
     (SelfIntersection.isRepresentableByAlgebraicSpace_relation_of_isAlgebraicStack.{u, w}
       B S hS (Stack.algebraicSpaceStack.{u, w} B S hS Z hZ).val 𝒳.val x.hom.hom 𝒳.property
@@ -237,7 +239,7 @@ theorem exists_equivalenceOver_gerbeSectionClassifyingFunctor_of_isGerbeOver
         (SelfIntersection.nonempty_isEquivalenceOver_canonicalMap_of_section_of_isGerbeOver
           (Stack.algebraicSpaceStackTautologicalPresentation.{u, w} B S hS Z hZ)
           (sectionRelationPresentation B S hS x) 𝒳.property π.hom
-          (Bicategory.InducedBicategory.isoHom (f := x ≫ π)
+          (CategoryTheory.Bicategory.InducedBicategory.isoHom (f := x ≫ π)
             (g := 𝟙 (Stack.algebraicSpaceStack.{u, w} B S hS Z hZ)) hx) hπ)))), rfl⟩, ?_, ?_,
     Stack.isSurjective_of_section_of_isGerbeOver B S hS π x hx hπ, hxflat, hxlfp⟩
   · exact property_comp_of_iso B S hS
@@ -261,3 +263,4 @@ theorem exists_equivalenceOver_gerbeSectionClassifyingFunctor_of_isGerbeOver
 end AlgebraicGeometry.Stack.AlgebraicStacks
 
 end
+end Stacks

@@ -20,6 +20,7 @@ a union of two closed sets is closed.
 
 @[expose] public section
 
+namespace Stacks
 variable {X : Type*} [TopologicalSpace X]
 
 /-- A subset `T` of a topological space is stable under specialization if and only if it is the
@@ -41,3 +42,4 @@ theorem stableUnderSpecialization_iff_exists_directedOn_sUnion_eq {T : Set X} :
       exact hT (specializes_iff_mem_closure.2 hy) hx
   · rintro ⟨S, -, hS, rfl⟩
     exact stableUnderSpecialization_iff_exists_sUnion_eq.2 ⟨S, hS, rfl⟩
+end Stacks

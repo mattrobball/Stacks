@@ -99,7 +99,7 @@ lemma isQuasicoherent_pullbackTensor
     ((((Stacks.SheafOfModules.Tensor.sheafTensor
       ⟨((T.toRingedSpace)).presheaf, ((T.toRingedSpace)).IsSheaf⟩).obj (G)).obj
         (((modulePullback h.toLRSHom.toShHom).obj H)))).IsQuasicoherent :=
-  @_root_.AlgebraicGeometry.tensorSheaf_isQuasicoherent T.toRingedSpace G _ hG
+  @tensorSheaf_isQuasicoherent T.toRingedSpace G _ hG
     (Stacks.Modules.isQuasicoherent_pullback h H hH)
 
 /-! ### Right exactness of the target of the projection-formula morphism -/

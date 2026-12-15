@@ -17,17 +17,19 @@ classes in `H⁰(X, M)` are exactly the morphisms `𝒪_X[0] ⟶ M`:
 * `AlgebraicGeometry.bijective_derivedGlobalSectionsOver_homToHomology`
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance 10000] HasDerivedCategory.standard
 
-variable {A : Type u} [CommRing A] {X : Scheme.{u}} (f : X ⟶ Spec (.of A))
+variable {A : Type u} [CommRing A] {X : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ AlgebraicGeometry.Spec (.of A))
 
 /-- A morphism out of the structure sheaf is determined by, and determines, the image of `1` in
 global sections. -/
@@ -57,13 +59,13 @@ theorem bijective_unitHom_app_top_one (M : X.Modules) :
   exact hev.comp M.unitHomEquiv.bijective
 
 /-- The morphism `A ⟶ N` of `A`-modules sending `1` to `m`. -/
-def _root_.ModuleCat.homOfElement {A : Type u} [CommRing A] (N : ModuleCat.{u} A) (m : N) :
+def _root_.Stacks.ModuleCat.homOfElement {A : Type u} [CommRing A] (N : ModuleCat.{u} A) (m : N) :
     ModuleCat.of A A ⟶ N :=
   ModuleCat.ofHom (LinearMap.toSpanSingleton A N m)
 
 /-- `ModuleCat.homOfElement N m` sends `a` to `a • m`. -/
 @[simp]
-theorem _root_.ModuleCat.homOfElement_apply {A : Type u} [CommRing A] (N : ModuleCat.{u} A)
+theorem _root_.Stacks.ModuleCat.homOfElement_apply {A : Type u} [CommRing A] (N : ModuleCat.{u} A)
     (m : N) (a : A) : (ModuleCat.homOfElement N m).hom a = a • m :=
   rfl
 
@@ -96,13 +98,13 @@ theorem bijective_globalSectionsOverOne_comp (M : X.Modules) :
 
 /-- **`H⁰(X, M) = Hom_{D(𝒪_X)}(𝒪_X[0], M)`.** -/
 theorem bijective_derivedGlobalSectionsOver_homToHomology (M : DerivedCategory X.Modules) :
-    Function.Bijective (CorepresentedRightDerived.homToHomology (globalSectionsOver f)
+    Function.Bijective (CategoryTheory.CorepresentedRightDerived.homToHomology (globalSectionsOver f)
       (SheafOfModules.unit X.ringCatSheaf) (globalSectionsOverOne f) (derivedGlobalSectionsOver f)
       (derivedGlobalSectionsOverUnit f) M) :=
-  CorepresentedRightDerived.bijective_homToHomology _ _ _ _ _
+  CategoryTheory.CorepresentedRightDerived.bijective_homToHomology _ _ _ _ _
     (bijective_globalSectionsOverOne_comp f)
     (fun I hI =>
-      (Functor.hasPointwiseRightDerivedFunctor_and_isIso_app_of_exists_quasiIso_isKInjective
+      (CategoryTheory.Functor.hasPointwiseRightDerivedFunctor_and_isIso_app_of_exists_quasiIso_isKInjective
         (homotopyGlobalSectionsOver f) (Scheme.Modules.exists_quasiIso_isKInjective X)).2
           DerivedCategory.Qh _ (derivedGlobalSectionsOverUnit f) I hI)
     (Scheme.Modules.exists_quasiIso_isKInjective X) M
@@ -110,3 +112,4 @@ theorem bijective_derivedGlobalSectionsOver_homToHomology (M : DerivedCategory X
 end AlgebraicGeometry
 
 end
+end Stacks

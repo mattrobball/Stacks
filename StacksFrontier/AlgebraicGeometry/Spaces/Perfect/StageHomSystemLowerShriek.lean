@@ -30,18 +30,20 @@ colimit statement of Stacks 09RI holds for `j_! A` and `K` in the restriction to
 * [Stacks Project, Tag 08GP](https://stacks.math.columbia.edu/tag/08GP)
 -/
 
+namespace Stacks
 attribute [local instance]
   AlgebraicGeometry.Space.hasLeftDerivedFunctor_pullbackOnHomotopy_spacesEtaleModelHom
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.Opposite
 open Stacks.Cohomology.DerivedPullbackPushforwardAdjunction
   Stacks.Cohomology.DerivedPullbackOnRingedTopoi
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 /-- If the isomorphisms `cA`, `cGA`, `cmA`, `dA` and `cB`, `cGB`, `cmB`, `dB` satisfy the cocycle
 relations `hA` and `hB`, then conjugating `F.map y` by `cGA`, `cGB` and then by `cmA`, `cmB` equals
@@ -69,8 +71,8 @@ attribute [local instance] RingedSite.hasSheafCompose_forget₂_ringCat
 
 namespace DescentSituation
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
-  {hZ : B.Contains (⊤_ Scheme.{u})} {I : Type u} [Preorder I] [IsDirected I (· ≤ ·)]
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
+  {hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u})} {I : Type u} [Preorder I] [IsDirected I (· ≤ ·)]
   (D : DescentSituation B S hS hZ I)
   {W₀ : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (hW₀ : IsAlgebraicSpace B S hS W₀)
   (hW₀qc : IsQuasiCompactSpace B S hS W₀) (hW₀qs : IsAbsolutelyQuasiSeparated B S hS hZ W₀)
@@ -138,8 +140,8 @@ theorem restrictLimitHom_comm (k : {i : I // D.base ≤ i}) :
 private theorem isEtale_baseChangeOverRestrict (hW₀ : IsAlgebraicSpace B S hS W₀)
     (hY₀ : IsAlgebraicSpace B S hS Y₀) (hy : IsEtale B S hS y)
     {X : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (p : X ⟶ D.system.obj (op D.base))
-    (hP : IsAlgebraicSpace B S hS (pullback p (y ≫ w)))
-    (hQ : IsAlgebraicSpace B S hS (pullback p w)) :
+    (hP : IsAlgebraicSpace B S hS (Limits.pullback p (y ≫ w)))
+    (hQ : IsAlgebraicSpace B S hS (Limits.pullback p w)) :
     IsEtale B S hS (baseChangeOverRestrict B S hS y w p) :=
   isEtale_of_isPullback B S hS
     (ObjectProperty.homMk (pullback.snd _ _) : (⟨_, hP⟩ : AlgebraicSpaces B S hS) ⟶ ⟨Y₀, hY₀⟩)
@@ -611,7 +613,7 @@ theorem stageHomSystem_isColimitAt_lowerShriek
       haveI := isIso_app_mateEquiv_symm_pieceSquare hj
         (D.isEtale_restrictStageHom hW₀ hW₀qc hW₀qs w hY₀ hY₀qc hY₀qs y hy k.val)
         (D.isPullback_pieceStageHom hW₀ hW₀qc hW₀qs w hY₀ hY₀qc hY₀qs y i j q hY k) A
-      Equiv.ofBijective _ (Adjunction.stageMateHom_bijective
+      Equiv.ofBijective _ (CategoryTheory.Adjunction.stageMateHom_bijective
         (spacesEtaleModelDerivedLowerShriekAdjunction B S hS j hj)
           (D.pieceSquare hW₀ hW₀qc hW₀qs w hY₀ hY₀qc hY₀qs y i j q hY k)
         (spacesEtaleModelDerivedLowerShriekAdjunction B S hS
@@ -620,14 +622,14 @@ theorem stageHomSystem_isColimitAt_lowerShriek
     (haveI := isIso_app_mateEquiv_symm_pieceSquare hj
         (D.isEtale_restrictLimitHom hW₀ hW₀qc hW₀qs w hY₀ hY₀qc hY₀qs y hy)
         (D.isPullback_pieceLimitHom hW₀ hW₀qc hW₀qs w hY₀ hY₀qc hY₀qs y i j q hY) A
-     Equiv.ofBijective _ (Adjunction.stageMateHom_bijective
+     Equiv.ofBijective _ (CategoryTheory.Adjunction.stageMateHom_bijective
        (spacesEtaleModelDerivedLowerShriekAdjunction B S hS j hj)
          (D.pieceLimitSquare hW₀ hW₀qc hW₀qs w hY₀ hY₀qc hY₀qs y i j q hY)
        (spacesEtaleModelDerivedLowerShriekAdjunction B S hS
            (D.restrictLimitHom hW₀ hW₀qc hW₀qs w hY₀ hY₀qc hY₀qs y)
          (D.isEtale_restrictLimitHom hW₀ hW₀qc hW₀qs w hY₀ hY₀qc hY₀qs y hy)) A K)) ?_ ?_ key
   · intro k m h x
-    exact Adjunction.stageMateHom_comp (spacesEtaleModelDerivedLowerShriekAdjunction B S hS j hj)
+    exact CategoryTheory.Adjunction.stageMateHom_comp (spacesEtaleModelDerivedLowerShriekAdjunction B S hS j hj)
       (D.pieceSquare hW₀ hW₀qc hW₀qs w hY₀ hY₀qc hY₀qs y i j q hY k)
       (spacesEtaleModelDerivedPullbackSquare B S hS
         (ObjectProperty.homMk ((D.restrictTo hW₀ hW₀qc hW₀qs w).system.map (homOfLE h).op) :
@@ -666,7 +668,7 @@ theorem stageHomSystem_isColimitAt_lowerShriek
         (D.restrictStageHom_comm hW₀ hW₀qc hW₀qs w hY₀ hY₀qc hY₀qs y (k := k.val) (m := m.val) h)
         (D.isPullback_pieceStageHom hW₀ hW₀qc hW₀qs w hY₀ hY₀qc hY₀qs y i j q hY m).w.symm Z) x
   · intro k x
-    exact Adjunction.stageMateHom_comp (spacesEtaleModelDerivedLowerShriekAdjunction B S hS j hj)
+    exact CategoryTheory.Adjunction.stageMateHom_comp (spacesEtaleModelDerivedLowerShriekAdjunction B S hS j hj)
       (D.pieceSquare hW₀ hW₀qc hW₀qs w hY₀ hY₀qc hY₀qs y i j q hY k)
       (spacesEtaleModelDerivedPullbackSquare B S hS
         (ObjectProperty.homMk ((D.restrictTo hW₀ hW₀qc hW₀qs w).limitCone.π.app (op k.val)) :
@@ -708,3 +710,5 @@ theorem stageHomSystem_isColimitAt_lowerShriek
 end DescentSituation
 
 end AlgebraicGeometry.Space
+end
+end Stacks

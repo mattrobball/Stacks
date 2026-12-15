@@ -268,14 +268,14 @@ end GroupRing
 
 section DescentSheaf
 
-variable {X : Scheme.{u}} {H : Type} [Group H] (C : EtaleGaloisCovering X H)
+variable {X : Scheme.{u}} {H : Type} [Group H] (C : AlgebraicGeometry.EtaleGaloisCovering X H)
 
 /-- **Descent sheaves of isomorphic modules with compatible actions are isomorphic.** -/
 def descentSheafCongr {A : Type} [Ring A] {N₁ N₂ : Type (u + 1)} [AddCommGroup N₁] [Module A N₁]
     [AddCommGroup N₂] [Module A N₂] (ρ₁ : H →* Module.End A N₁) (ρ₂ : H →* Module.End A N₂)
     (e : N₁ ≃ₗ[A] N₂) (he : ∀ h n, e (ρ₁ h n) = ρ₂ h (e n)) :
-    EtaleGaloisCovering.descentSheaf.{u, 0, _, 0} C A N₁ ρ₁ ≅
-      EtaleGaloisCovering.descentSheaf.{u, 0, _, 0} C A N₂ ρ₂ :=
+    AlgebraicGeometry.EtaleGaloisCovering.descentSheaf.{u, 0, _, 0} C A N₁ ρ₁ ≅
+      AlgebraicGeometry.EtaleGaloisCovering.descentSheaf.{u, 0, _, 0} C A N₂ ρ₂ :=
   (fullyFaithfulSheafToPresheaf _ _).preimageIso
     (NatIso.ofComponents (fun W => LinearEquiv.toModuleIso
       ({ toFun := fun f => ⟨f.val.map e, fun h z => by
@@ -334,8 +334,8 @@ def sourceHomEquivariantMapsEquiv (W : X.Etale) :
 /-- **`Ψ_D` of a descent sheaf is the descent sheaf of `Ψ_D` of the module.** -/
 def sourceHomDescentSheafIso :
     (sheafCompose X.smallEtaleTopology (sourceHomFunctor A Λ D)).obj
-        (EtaleGaloisCovering.descentSheaf.{u, 0, _, 0} C A N ρ') ≅
-      EtaleGaloisCovering.descentSheaf.{u, 0, _, 0} C Λ (SourceHom A Λ D N)
+        (AlgebraicGeometry.EtaleGaloisCovering.descentSheaf.{u, 0, _, 0} C A N ρ') ≅
+      AlgebraicGeometry.EtaleGaloisCovering.descentSheaf.{u, 0, _, 0} C Λ (SourceHom A Λ D N)
         (sourceHomAction Λ D ρ') :=
   (fullyFaithfulSheafToPresheaf _ _).preimageIso
     (NatIso.ofComponents (fun W => (sourceHomEquivariantMapsEquiv C Λ D ρ' W.unop).toModuleIso)
@@ -355,7 +355,7 @@ open Stacks.CharSeriesTraceDetection
 variable (ℓ M : ℕ) [Fact ℓ.Prime] (G : Type) [Group G] [Fintype G] (Λ : Type) [CommRing Λ]
   [Algebra (ZMod (ℓ ^ M)) Λ] (E : Type (u + 1)) [AddCommGroup E] [Module Λ E]
   [Module (ZMod (ℓ ^ M)) E] [IsScalarTower (ZMod (ℓ ^ M)) Λ E] (ρ : Representation Λ G E)
-  [Finite E] {X : Scheme.{u}} (C : EtaleGaloisCovering X G)
+  [Finite E] {X : Scheme.{u}} (C : AlgebraicGeometry.EtaleGaloisCovering X G)
 
 /-- The right action `x ↦ x g⁻¹` of `G` on `k₀[G]`, the action of the descent sheaf `𝒫`. -/
 def groupRingRightAction :
@@ -375,9 +375,9 @@ def groupRingRightAction :
 /-- **`F = D(E) ≅ Ψ(D(k₀[G]))`**: the descent sheaf of `E` is the twist of the descent sheaf
 `𝒫` of the group ring with its right action. -/
 def descentSheafTwistIso :
-    EtaleGaloisCovering.descentSheaf.{u, 0, _, 0} C Λ E ρ ≅
+    AlgebraicGeometry.EtaleGaloisCovering.descentSheaf.{u, 0, _, 0} C Λ E ρ ≅
       (sheafCompose X.smallEtaleTopology (twistFunctor (ZMod (ℓ ^ M)) G Λ E ρ)).obj
-        (EtaleGaloisCovering.descentSheaf.{u, 0, _, 0} C (MonoidAlgebra (ZMod (ℓ ^ M)) G)
+        (AlgebraicGeometry.EtaleGaloisCovering.descentSheaf.{u, 0, _, 0} C (MonoidAlgebra (ZMod (ℓ ^ M)) G)
           (ULift.{u + 1} (MonoidAlgebra (ZMod (ℓ ^ M)) G)) (groupRingRightAction ℓ M G)) :=
   descentSheafCongr C ρ (sourceHomAction Λ (TwistDual (ZMod (ℓ ^ M)) G Λ E ρ)
       (groupRingRightAction ℓ M G)) (twistFunctorGroupRingEquiv ℓ M G Λ E ρ).symm

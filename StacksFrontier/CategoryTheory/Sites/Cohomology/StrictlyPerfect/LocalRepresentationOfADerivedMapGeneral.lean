@@ -24,9 +24,10 @@ morphisms in `Type u`) needs.
 * [Stacks Project, Tag 08FR](https://stacks.math.columbia.edu/tag/08FR)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory CategoryTheory.Limits
 
 universe u v w d
 
@@ -88,3 +89,4 @@ theorem exists_coveringSieve_quasiIso_of_derivedIso_general
 end AlgebraicGeometry.RingedSite
 
 end
+end Stacks

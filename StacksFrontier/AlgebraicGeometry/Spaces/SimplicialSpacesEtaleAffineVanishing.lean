@@ -32,17 +32,19 @@ In the namespace `AlgebraicGeometry.Space.SimplicialSpacesEtaleSite`:
 * [Stacks Project, Tag 0D6X](https://stacks.math.columbia.edu/tag/0D6X)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space.SimplicialSpacesEtaleSite
+open scoped _root_.AlgebraicGeometry
 
 section Pullbacks
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
   (X : SimplicialObject (AlgebraicSpaces B S hS)) (n : SimplexCategory)
 
 /-- A fibre product of `(X_n)_{spaces,étale}` is a fibre product of `X_{spaces,étale}`: a cone
@@ -65,7 +67,7 @@ def isLimitDegreeInclusionMapPullbackCone {A C V : SpacesEtale B S hS (X.obj (op
     refine ⟨s.fst.base, hP.lift s.fst.hom s.snd.hom e, ?_⟩
     have h₁ : hP.lift s.fst.hom s.snd.hom e ≫ (pullback.fst f g).hom.left = s.fst.hom :=
       hP.lift_fst _ _ _
-    change hP.lift s.fst.hom s.snd.hom e ≫ (pullback f g).obj.hom = _
+    change hP.lift s.fst.hom s.snd.hom e ≫ (Limits.pullback f g).obj.hom = _
     rw [← Over.w (pullback.fst f g).hom, ← Category.assoc, h₁]
     exact s.fst.w
   · exact Hom.ext (Category.id_comp _) (hP.lift_fst _ _ _)
@@ -96,7 +98,7 @@ end Pullbacks
 
 section Vanishing
 
-variable {S : Scheme.{u}} {T : BigFppfSpaceSite S} (U : SimplicialObject T.Spaces)
+variable {S : AlgebraicGeometry.Scheme.{u}} {T : BigFppfSpaceSite S} (U : SimplicialObject T.Spaces)
 
 /-- Sheaves of modules on `U_{spaces,étale}` form an abelian category. -/
 noncomputable local instance abelian_ringSheafRingedSiteModules :
@@ -174,7 +176,7 @@ theorem isZero_rightDerived_evaluation_degreeRestrictModules_of_injective
     (Z : SheafOfModules.{u + 1}
       (Stacks.SheafOfModules.Tensor.ringSheaf.{u + 1, u + 1, u + 1} (ringedSite U).O)) [Injective Z]
     (V : SpacesEtale T.schemeSite S T.scheme_mem (U.obj (op n))) (p : ℕ) (hp : 0 < p) :
-    IsZero (((SheafOfModules.evaluation (Stacks.SheafOfModules.Tensor.ringSheaf
+    IsZero (((_root_.SheafOfModules.evaluation (Stacks.SheafOfModules.Tensor.ringSheaf
       ((ringedSite U).restrictRestrictionSquarePullbackMate
         (SpacesEtale.topology T.schemeSite S T.scheme_mem (U.obj (op n)))
         (degreeInclusion U n)).O) (op V)).rightDerived p).obj
@@ -198,21 +200,21 @@ Stacks 0DH2), and `𝓖_n` is quasi-coherent on `(U_n)_{spaces,étale}`. -/
 theorem isZero_rightDerived_evaluation_of_isAffineScheme_spacesEtaleAffineVanishing
     (G : SheafOfModules.{u + 1}
       (Stacks.SheafOfModules.Tensor.ringSheaf.{u + 1, u + 1, u + 1} (ringedSite U).O))
-    [G.IsQuasicoherentOnSite] (V : SpacesEtale T.schemeSite S T.scheme_mem (U.obj (op n)))
+    [(SheafOfModules.IsQuasicoherentOnSite G)] (V : SpacesEtale T.schemeSite S T.scheme_mem (U.obj (op n)))
     (hV : SpacesEtale.IsAffineScheme T.schemeSite S T.scheme_mem (U.obj (op n)) V) (p : ℕ)
     (hp : 0 < p) :
-    IsZero (((SheafOfModules.evaluation
+    IsZero (((_root_.SheafOfModules.evaluation
       (Stacks.SheafOfModules.Tensor.ringSheaf.{u + 1, u + 1, u + 1} (ringedSite U).O)
         (op ((degreeInclusion U n).obj V))).rightDerived p).obj G) := by
   have hcomp := Stacks.RightDerivedComp.objIsoOfAcyclicImage (degreeRestrictModules n)
-    (SheafOfModules.evaluation (Stacks.SheafOfModules.Tensor.ringSheaf
+    (_root_.SheafOfModules.evaluation (Stacks.SheafOfModules.Tensor.ringSheaf
       ((ringedSite U).restrictRestrictionSquarePullbackMate
         (SpacesEtale.topology T.schemeSite S T.scheme_mem (U.obj (op n)))
         (degreeInclusion U n)).O) (op V))
-    (fun m hm ↦ Functor.isZero_rightDerived_of_exact _ G m hm)
+    (fun m hm ↦ CategoryTheory.Functor.isZero_rightDerived_of_exact _ G m hm)
     (fun Z hZ m hm ↦
       @isZero_rightDerived_evaluation_degreeRestrictModules_of_injective _ _ U n Z hZ V m hm) p
-  have h₁ : IsZero (((SheafOfModules.evaluation (Stacks.SheafOfModules.Tensor.ringSheaf
+  have h₁ : IsZero (((_root_.SheafOfModules.evaluation (Stacks.SheafOfModules.Tensor.ringSheaf
       ((ringedSite U).restrictRestrictionSquarePullbackMate
         (SpacesEtale.topology T.schemeSite S T.scheme_mem (U.obj (op n)))
         (degreeInclusion U n)).O) (op V)).rightDerived p).obj ((degreeRestrictModules n).obj G)) :=
@@ -220,11 +222,11 @@ theorem isZero_rightDerived_evaluation_of_isAffineScheme_spacesEtaleAffineVanish
       _ T (U.obj (op n)) ((degreeRestrictModules n).obj G)
       (isQuasicoherentOnSite_degreeRestrictModules_obj n G) V hV p hp
   have h₂ := h₁.of_iso hcomp
-  exact Functor.isZero_rightDerived_of_iso_comp_forget₂_spacesEtaleAffineVanishing
-    (SheafOfModules.evaluation
+  exact CategoryTheory.Functor.isZero_rightDerived_of_iso_comp_forget₂_spacesEtaleAffineVanishing
+    (_root_.SheafOfModules.evaluation
       (Stacks.SheafOfModules.Tensor.ringSheaf.{u + 1, u + 1, u + 1} (ringedSite U).O)
         (op ((degreeInclusion U n).obj V)))
-    (degreeRestrictModules n ⋙ SheafOfModules.evaluation (Stacks.SheafOfModules.Tensor.ringSheaf
+    (degreeRestrictModules n ⋙ _root_.SheafOfModules.evaluation (Stacks.SheafOfModules.Tensor.ringSheaf
       ((ringedSite U).restrictRestrictionSquarePullbackMate
         (SpacesEtale.topology T.schemeSite S T.scheme_mem (U.obj (op n)))
         (degreeInclusion U n)).O) (op V))
@@ -253,7 +255,7 @@ the proof of Stacks 0DHF, with `B` the objects `V/U_n`, `V` affine, and `d = 0`)
 theorem isZero_moduleCohomology_of_isAffineScheme_spacesEtaleAffineVanishing
     (G : SheafOfModules.{u + 1}
       (Stacks.SheafOfModules.Tensor.ringSheaf.{u + 1, u + 1, u + 1} (ringedSite U).O))
-    (hG : G.IsQuasicoherentOnSite) (x : SimplicialSpacesEtaleSite T.schemeSite S T.scheme_mem U)
+    (hG : (SheafOfModules.IsQuasicoherentOnSite G)) (x : SimplicialSpacesEtaleSite T.schemeSite S T.scheme_mem U)
     (hx : IsAffineScheme U x) (p : ℕ) (hp : 0 < p) :
     IsZero (Stacks.Cohomology.moduleCohomology.{u + 1, u + 1, u + 1, u + 1}
       (Stacks.SheafOfModules.Tensor.ringSheaf.{u + 1, u + 1, u + 1} (ringedSite U).O) x p G) :=
@@ -265,3 +267,4 @@ end Vanishing
 end AlgebraicGeometry.Space.SimplicialSpacesEtaleSite
 
 end
+end Stacks

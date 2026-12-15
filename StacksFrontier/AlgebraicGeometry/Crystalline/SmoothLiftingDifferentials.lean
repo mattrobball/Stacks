@@ -60,6 +60,7 @@ statement itself.
 * [Stacks Project, Tag 07MW](https://stacks.math.columbia.edu/tag/07MW)
 -/
 
+namespace Stacks
 attribute [local instance high]
   CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
   CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
@@ -69,8 +70,8 @@ attribute [local instance high]
 
 @[expose] public noncomputable section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits Opposite TopologicalSpace
-open scoped AlgebraicGeometry
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite _root_.TopologicalSpace
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
@@ -105,11 +106,11 @@ private lemma isIso_cokernelπ_ι_of_obj_eq_bot {X : Scheme.{u}}
 any open of the source: such a section lies in the image of the structural map, and the
 derivation is natural. -/
 theorem universalRelativeDerivation_d_appLE_top (W : T.scheme.Opens) (a : Γ(Y, ⊤)) :
-    (Scheme.Hom.universalRelativeDerivation f).d
+    (AlgebraicGeometry.Scheme.Hom.universalRelativeDerivation f).d
         ((f.appLE ⊤ W (le_preimage_top f W)).hom a) = 0 := by
-  have h0 : (Scheme.Hom.universalRelativeDerivation f).d ((f.app ⊤).hom a) = 0 :=
-    SheafOfModules.d_comorphism_eq_zero f (Scheme.Hom.universalRelativeDerivation f) ⊤ a
-  have hmap := (Scheme.Hom.universalRelativeDerivation f).d_map
+  have h0 : (AlgebraicGeometry.Scheme.Hom.universalRelativeDerivation f).d ((f.app ⊤).hom a) = 0 :=
+    AlgebraicGeometry.SheafOfModules.d_comorphism_eq_zero f (AlgebraicGeometry.Scheme.Hom.universalRelativeDerivation f) ⊤ a
+  have hmap := (AlgebraicGeometry.Scheme.Hom.universalRelativeDerivation f).d_map
     (homOfLE (le_preimage_top f W)).op ((f.app ⊤).hom a)
   rw [h0, map_zero] at hmap
   exact hmap
@@ -145,10 +146,10 @@ theorem dpRelation_eq_zero_of_isDPMorphism {A B M : Type*} [CommRing A] [CommRin
 /-- A section of `Ω_{T/Y}` over `W` that restricts to zero on an open neighbourhood of every point
 of `W` is zero. -/
 private theorem eq_zero_of_locally_eq_zero (W : T.scheme.Opens)
-    (s : (Scheme.Hom.relativeDifferentials f).val.obj (op W))
+    (s : (AlgebraicGeometry.Scheme.Hom.relativeDifferentials f).val.obj (op W))
     (h : ∀ p ∈ W, ∃ (V : T.scheme.Opens) (hle : V ≤ W), p ∈ V ∧
-      (Scheme.Hom.relativeDifferentials f).val.map (homOfLE hle).op s = 0) : s = 0 := by
-  refine (Scheme.Hom.relativeDifferentials f).isSheaf.section_ext (U := op W) fun p hp ↦ ?_
+      (AlgebraicGeometry.Scheme.Hom.relativeDifferentials f).val.map (homOfLE hle).op s = 0) : s = 0 := by
+  refine (AlgebraicGeometry.Scheme.Hom.relativeDifferentials f).isSheaf.section_ext (U := op W) fun p hp ↦ ?_
   obtain ⟨V, hle, hpV, hs⟩ := h p hp
   exact ⟨V, hle, hpV, hs.trans (map_zero _).symm⟩
 
@@ -173,7 +174,7 @@ theorem dpRelationSection_eq_zero_of_isAffineOpen (U : T.scheme.affineOpens)
     (x : ↥(sectionIdeal T.scheme.sheaf T.ideal (op U.val))) (n : ℕ) :
     dpRelationSection T Y f U.val x n = 0 :=
   dpRelation_eq_zero_of_isDPMorphism (hdp U) (hgen U)
-    (fun a b ↦ (Scheme.Hom.universalRelativeDerivation f).d_mul a b)
+    (fun a b ↦ (AlgebraicGeometry.Scheme.Hom.universalRelativeDerivation f).d_mul a b)
     (universalRelativeDerivation_d_appLE_top T Y f U.val) x.property n
 
 /-- **The divided power relations vanish over every open.**  Each affine open of the source is
@@ -293,3 +294,4 @@ end GlobalCrystallineSituation
 end Crystalline
 
 end
+end Stacks

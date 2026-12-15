@@ -69,14 +69,14 @@ of the quotient functor.
 -- global instances (see `StacksFrontier.Homology.DerivedCategory.LocallySmall`):
 -- `D(R)` for sheaves of modules on a small site.
 -- `D(𝒪_X)` for a scheme.
-attribute [local instance] SheafOfModules.hasDerivedCategory
-attribute [local instance] AlgebraicGeometry.Scheme.Modules.hasDerivedCategory
+attribute [local instance] Stacks.SheafOfModules.hasDerivedCategory
+attribute [local instance] Stacks.AlgebraicGeometry.Scheme.Modules.hasDerivedCategory
 
 @[expose] public section
 
 open CategoryTheory Category Functor
 open AlgebraicGeometry
-open RingedSpaceModuleAdjunction
+open _root_.Stacks.RingedSpaceModuleAdjunction
 
 noncomputable section
 
@@ -86,7 +86,7 @@ namespace CategoryTheory
 
 /-- Two commutations of a functor with the shift whose isomorphisms have the same components are
 equal: the two other fields of `Functor.CommShift` are propositions. -/
-theorem Functor.CommShift.ext_of_commShiftIso_hom_app {C D : Type*} [Category* C] [Category* D]
+theorem _root_.Stacks.CategoryTheory.Functor.CommShift.ext_of_commShiftIso_hom_app {C D : Type*} [Category* C] [Category* D]
     {G : C ⥤ D} {A : Type*} [AddMonoid A] [HasShift C A] [HasShift D A]
     {h₁ h₂ : G.CommShift A}
     (e : ∀ (a : A) (X : C),
@@ -106,7 +106,7 @@ counit.** If `α : L ⋙ LF ⟶ F` makes `LF` a left derived functor of `F`, two
 with the shift for which `α` commutes with the shift agree: `LF ⋙ shiftFunctor D a` is a left
 derived functor of `F ⋙ shiftFunctor D a`, so a transformation into it is determined by its
 composite with the counit, and both commutation isomorphisms have the same such composite. -/
-theorem Functor.IsLeftDerivedFunctor.commShift_ext {C D H : Type*} [Category* C] [Category* D]
+theorem _root_.Stacks.CategoryTheory.Functor.IsLeftDerivedFunctor.commShift_ext {C D H : Type*} [Category* C] [Category* D]
     [Category* H] (LF : H ⥤ D) {F : C ⥤ D} {L : C ⥤ H} (α : L ⋙ LF ⟶ F)
     (W : MorphismProperty C) [L.IsLocalization W] [LF.IsLeftDerivedFunctor α W]
     (A : Type*) [AddGroup A] [HasShift C A] [HasShift D A] [HasShift H A]
@@ -123,7 +123,7 @@ theorem Functor.IsLeftDerivedFunctor.commShift_ext {C D H : Type*} [Category* C]
     have hc := NatTrans.shift_app_comm α a X
     rw [Functor.commShiftIso_comp_hom_app, assoc] at hc
     rw [← hc, ← LF.map_comp_assoc, Iso.inv_hom_id_app, LF.map_id, id_comp]
-  refine Functor.CommShift.ext_of_commShiftIso_hom_app fun a ↦ ?_
+  refine Stacks.CategoryTheory.Functor.CommShift.ext_of_commShiftIso_hom_app fun a ↦ ?_
   have : (let := h₁; LF.commShiftIso a).hom = (let := h₂; LF.commShiftIso a).hom :=
     leftDerived_ext (LF ⋙ shiftFunctor D a)
       ((Functor.associator _ _ _).inv ≫ whiskerRight α (shiftFunctor D a)) W _ _ _ (by
@@ -136,11 +136,11 @@ theorem Functor.IsLeftDerivedFunctor.commShift_ext {C D H : Type*} [Category* C]
 /-- **The commutation of a left adjoint with the shift is the one transported from the right
 adjoint**, as soon as the adjunction is compatible with it: the commutation isomorphisms of a left
 adjoint compatible with the unit are determined by those of the right adjoint. -/
-theorem Adjunction.leftAdjointCommShift_eq {C D : Type*} [Category* C] [Category* D]
+theorem _root_.Stacks.CategoryTheory.Adjunction.leftAdjointCommShift_eq {C D : Type*} [Category* C] [Category* D]
     {F : C ⥤ D} {G : D ⥤ C} (adj : F ⊣ G) (A : Type*) [AddGroup A] [HasShift C A]
     [HasShift D A] [F.CommShift A] [G.CommShift A] [adj.CommShift A] :
     adj.leftAdjointCommShift A = ‹F.CommShift A› := by
-  refine Functor.CommShift.ext_of_commShiftIso_hom_app fun a X ↦ ?_
+  refine Stacks.CategoryTheory.Functor.CommShift.ext_of_commShiftIso_hom_app fun a X ↦ ?_
   have h : Adjunction.CommShift.CompatibilityUnit adj (F.commShiftIso a) (G.commShiftIso a) :=
     fun Y ↦ by
       simpa [Functor.commShiftIso_comp_hom_app] using
@@ -157,7 +157,7 @@ functors `iC`, `iD` commuting with the shift, through isomorphisms `e₁ : L ⋙
 `e₂`, the restricted adjunction `Adjunction.restrictFullyFaithful` is compatible with the shift.
 The unit is tested after applying the faithful functor `iC`, where it is the conjugate of the
 unit of `adj` by `e₁` and `e₂`. -/
-theorem Adjunction.commShift_restrictFullyFaithful {C D C' D' : Type*} [Category* C]
+theorem _root_.Stacks.CategoryTheory.Adjunction.commShift_restrictFullyFaithful {C D C' D' : Type*} [Category* C]
     [Category* D] [Category* C'] [Category* D'] {iC : C ⥤ C'} {iD : D ⥤ D'} {L' : C' ⥤ D'}
     {R' : D' ⥤ C'} (adj : L' ⊣ R') (hiC : iC.FullyFaithful) (hiD : iD.FullyFaithful)
     [iC.Full] [iC.Faithful] [iD.Full] [iD.Faithful] {L : C ⥤ D} {R : D ⥤ C}
@@ -172,8 +172,8 @@ theorem Adjunction.commShift_restrictFullyFaithful {C D C' D' : Type*} [Category
   have := Functor.CommShift.ofComp_compatibility e₁ A
   have := Functor.CommShift.ofComp_compatibility e₂ A
   refine Adjunction.CommShift.mk' _ _ ?_
-  refine NatTrans.commShift_of_whiskerRight _ iC ?_
-  refine NatTrans.commShift_of_eq (θ := iC.leftUnitor.hom ≫ iC.rightUnitor.inv ≫
+  refine Stacks.CategoryTheory.NatTrans.commShift_of_whiskerRight _ iC ?_
+  refine Stacks.CategoryTheory.NatTrans.commShift_of_eq (θ := iC.leftUnitor.hom ≫ iC.rightUnitor.inv ≫
     whiskerLeft iC adj.unit ≫ (Functor.associator iC L' R').inv ≫ whiskerRight e₁.inv R' ≫
     (Functor.associator L iD R').hom ≫ whiskerLeft L e₂.inv ≫ (Functor.associator L R iC).inv) ?_
   ext X
@@ -189,22 +189,22 @@ variable {A : Type*} [Category* A] [Preadditive A] {B : Type*} [Category* B] [Pr
 /-- The adjunction induced degreewise on cochain complexes commutes with the shift: in each
 degree its unit is the unit of `adj`, and the commutations of both functors with the shift are
 degreewise identities. -/
-instance Adjunction.mapHomologicalComplexAdjunction_commShift :
-    (Adjunction.mapHomologicalComplexAdjunction adj (ComplexShape.up ℤ)).CommShift ℤ := by
+instance _root_.Stacks.CategoryTheory.Adjunction.mapHomologicalComplexAdjunction_commShift :
+    (Stacks.CategoryTheory.Adjunction.mapHomologicalComplexAdjunction adj (ComplexShape.up ℤ)).CommShift ℤ := by
   refine Adjunction.CommShift.mk' _ _ ⟨fun a ↦ ?_⟩
   ext K n
-  simp [Adjunction.mapHomologicalComplexAdjunction_unit_app_f, Functor.commShiftIso_comp_hom_app]
+  simp [Stacks.CategoryTheory.Adjunction.mapHomologicalComplexAdjunction_unit_app_f, Functor.commShiftIso_comp_hom_app]
 
 /-- **The adjunction induced on homotopy categories commutes with the shift.** Its unit is tested
 on the image of the quotient functor, where it is the class of the unit on complexes. -/
-instance Adjunction.mapHomotopyCategoryAdjunction_commShift :
-    (Adjunction.mapHomotopyCategoryAdjunction adj (ComplexShape.up ℤ)).CommShift ℤ := by
+instance _root_.Stacks.CategoryTheory.Adjunction.mapHomotopyCategoryAdjunction_commShift :
+    (Stacks.CategoryTheory.Adjunction.mapHomotopyCategoryAdjunction adj (ComplexShape.up ℤ)).CommShift ℤ := by
   refine Adjunction.CommShift.mk' _ _ ?_
-  refine NatTrans.commShift_of_whiskerLeft (HomotopyCategory.quotient B (ComplexShape.up ℤ)) _ ?_
-  refine NatTrans.commShift_of_eq
+  refine Stacks.CategoryTheory.NatTrans.commShift_of_whiskerLeft (HomotopyCategory.quotient B (ComplexShape.up ℤ)) _ ?_
+  refine Stacks.CategoryTheory.NatTrans.commShift_of_eq
     (θ := (HomotopyCategory.quotient B (ComplexShape.up ℤ)).rightUnitor.hom ≫
       (HomotopyCategory.quotient B (ComplexShape.up ℤ)).leftUnitor.inv ≫
-      whiskerRight (Adjunction.mapHomologicalComplexAdjunction adj (ComplexShape.up ℤ)).unit
+      whiskerRight (Stacks.CategoryTheory.Adjunction.mapHomologicalComplexAdjunction adj (ComplexShape.up ℤ)).unit
         (HomotopyCategory.quotient B (ComplexShape.up ℤ)) ≫
       (Functor.associator _ _ _).hom ≫
       whiskerLeft (G.mapHomologicalComplex (ComplexShape.up ℤ))
@@ -214,7 +214,7 @@ instance Adjunction.mapHomotopyCategoryAdjunction_commShift :
         (F.mapHomotopyCategory (ComplexShape.up ℤ)) ≫
       (Functor.associator _ _ _).hom) ?_
   ext K
-  simp only [comp_obj, id_obj, whiskerLeft_app, mapHomotopyCategoryAdjunction_unit_app_quotient,
+  simp only [comp_obj, id_obj, whiskerLeft_app, Stacks.CategoryTheory.Adjunction.mapHomotopyCategoryAdjunction_unit_app_quotient,
     mapHomotopyCategoryFactors, NatTrans.comp_app, rightUnitor_hom_app, leftUnitor_inv_app,
     whiskerRight_app, associator_hom_app, Quotient.lift.isLift_inv, associator_inv_app, comp_id,
     id_comp]
@@ -242,12 +242,12 @@ include hunit in
 transformation `α` commutes with the shift. Under the adjunction `α` is the transpose of
 `L₁(η^K) ≫ β`, by the unit factorisation `hunit`, and that transformation commutes with the
 shift. -/
-theorem Adjunction.natTrans_commShift_of_unit_fac :
+theorem _root_.Stacks.CategoryTheory.Adjunction.natTrans_commShift_of_unit_fac :
     letI := adj.leftAdjointCommShift A
     NatTrans.CommShift α A := by
   let := adj.leftAdjointCommShift A
   have := adj.commShift_of_rightAdjoint A
-  refine Adjunction.natTrans_commShift_of_homEquiv_symm A adj L₁ (F ⋙ L₂)
+  refine Stacks.CategoryTheory.Adjunction.natTrans_commShift_of_homEquiv_symm A adj L₁ (F ⋙ L₂)
     (L₁.leftUnitor.inv ≫ whiskerRight adjK.unit L₁ ≫ (Functor.associator F G L₁).hom ≫
       whiskerLeft F β ≫ (Functor.associator F L₂ RG).inv) α fun M ↦ ?_
   rw [Equiv.eq_symm_apply, adj.homEquiv_unit]
@@ -264,12 +264,12 @@ shift.
 The commutation of `LF` transported from `RG` along the adjunction makes `α` compatible
 (`Adjunction.natTrans_commShift_of_unit_fac`), so it is the given one by
 `Functor.IsLeftDerivedFunctor.commShift_ext`. -/
-theorem Adjunction.commShift_of_isLeftDerivedFunctor (W₁ : MorphismProperty C₁)
+theorem _root_.Stacks.CategoryTheory.Adjunction.commShift_of_isLeftDerivedFunctor (W₁ : MorphismProperty C₁)
     [L₁.IsLocalization W₁] [LF.IsLeftDerivedFunctor α W₁] [hLF : LF.CommShift A]
     (hα : NatTrans.CommShift α A) : adj.CommShift A := by
   have h : hLF = adj.leftAdjointCommShift A :=
-    Functor.IsLeftDerivedFunctor.commShift_ext LF α W₁ A hLF _ hα
-      (Adjunction.natTrans_commShift_of_unit_fac adjK adj α β hunit A)
+    Stacks.CategoryTheory.Functor.IsLeftDerivedFunctor.commShift_ext LF α W₁ A hLF _ hα
+      (Stacks.CategoryTheory.Adjunction.natTrans_commShift_of_unit_fac adjK adj α β hunit A)
   subst h
   exact adj.commShift_of_rightAdjoint A
 
@@ -319,7 +319,7 @@ theorem derivedAdjunction_commShift :
     (HomotopyCategory.quasiIso _ _) ℤ
   have := Functor.IsRightDerivedFunctor.natTrans_commShift _ (derivedPushforwardUnit f)
     (HomotopyCategory.quasiIso _ _) ℤ
-  exact Adjunction.commShift_of_isLeftDerivedFunctor (homotopyPullbackPushforwardAdjunction f)
+  exact CategoryTheory.Adjunction.commShift_of_isLeftDerivedFunctor (homotopyPullbackPushforwardAdjunction f)
     (derivedAdjunction f) (derivedPullbackComparison f) (derivedPushforwardUnit f)
     (derivedAdjunction_unit_fac f) ℤ
     (HomotopyCategory.quasiIso (SheafOfModules.{u} (structureSheafRing Y)) (ComplexShape.up ℤ))
@@ -347,7 +347,7 @@ theorem derivedAdjunction_leftAdjointCommShift_eq :
   have : (derivedAdjunction f).CommShift ℤ :=
     Stacks.Cohomology.DerivedAdjunctionOnRingedSpaces.derivedAdjunction_commShift
       f.toLRSHom.toShHom
-  exact Adjunction.leftAdjointCommShift_eq _ ℤ
+  exact CategoryTheory.Adjunction.leftAdjointCommShift_eq _ ℤ
 
 variable (hpull : ∀ (K : quasiCoherentDerivedCategory Y) (i : ℤ),
     ((DerivedCategory.homologyFunctor X.Modules i).obj
@@ -378,11 +378,11 @@ theorem commShift_quasiCoherentDerivedPullback_eq :
       f.toLRSHom.toShHom
   let := Functor.CommShift.ofComp (quasiCoherentDerivedPullbackCompιIso f hpull) ℤ
   have : (quasiCoherentDerivedAdjunction f hpull hpush).CommShift ℤ :=
-    Adjunction.commShift_restrictFullyFaithful (derivedAdjunction f)
+    CategoryTheory.Adjunction.commShift_restrictFullyFaithful (derivedAdjunction f)
       (ObjectProperty.fullyFaithfulι _) (ObjectProperty.fullyFaithfulι _)
       (quasiCoherentDerivedPullbackCompιIso f hpull)
       (DerivedPushforward.quasiCoherentDerivedPushforwardCompιIso f hpush) ℤ
-  exact Adjunction.leftAdjointCommShift_eq _ ℤ
+  exact CategoryTheory.Adjunction.leftAdjointCommShift_eq _ ℤ
 
 end Stacks.Duality
 

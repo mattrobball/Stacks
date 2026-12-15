@@ -15,9 +15,10 @@ any prescribed cardinal.
   prescribed cardinal are unbounded.
 -/
 
+namespace Stacks
 @[expose] public section
 
-open Cardinal Ordinal
+open _root_.Cardinal Ordinal
 
 universe u
 
@@ -50,3 +51,4 @@ theorem exists_isStrongPrelimit_gt_of_lt_cof (mu lam : Cardinal.{u}) :
 end Cardinal
 
 end
+end Stacks

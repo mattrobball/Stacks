@@ -83,17 +83,19 @@ nontriviality of the étale topology on `T'` that the descent step in the tag's 
 * [Stacks Project, Tag 04CY](https://stacks.math.columbia.edu/tag/04CY)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 namespace DoubledSection
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
   {T T' X : BigFppfOver B S hS} (i : T ⟶ T') (π : X ⟶ T')
 
 /-- The sections of the functor of points of `T'` over `V` that factor through `X` or
@@ -228,7 +230,7 @@ public theorem app_fst {V W : BigFppfOver B S hS} (g : yoneda.obj V ⟶ doubled 
 gives a base-change-stable property of the site. -/
 private theorem isStableUnderBaseChange_inverseImage
     (hpres : PreservesLimitsOfShape WalkingCospan (BigFppfOver.toScheme B S hS))
-    (P : MorphismProperty Scheme.{u}) [P.IsStableUnderBaseChange] :
+    (P : MorphismProperty AlgebraicGeometry.Scheme.{u}) [P.IsStableUnderBaseChange] :
     (MorphismProperty.inverseImage P (BigFppfOver.toScheme B S hS)).IsStableUnderBaseChange :=
   let := hpres
   ⟨fun hsq hb =>
@@ -290,16 +292,16 @@ public theorem relative_fromSource (P : MorphismProperty (BigFppfOver B S hS))
 omit [HasPullbacks (BigFppfOver B S hS)] in
 /-- Étaleness of underlying morphisms of schemes respects isomorphisms of the site. -/
 public theorem respectsIso_inverseImage_etale :
-    (MorphismProperty.inverseImage (@Etale.{u})
+    (MorphismProperty.inverseImage (@AlgebraicGeometry.Etale.{u})
       (BigFppfOver.toScheme B S hS)).RespectsIso :=
-  let : MorphismProperty.RespectsIso (@Etale.{u} : MorphismProperty Scheme.{u}) :=
+  let : MorphismProperty.RespectsIso (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}) :=
     MorphismProperty.IsStableUnderBaseChange.respectsIso
   MorphismProperty.RespectsIso.inverseImage _ _
 
 omit [HasPullbacks (BigFppfOver B S hS)] in
 /-- Surjectivity of underlying morphisms of schemes respects isomorphisms of the site. -/
 public theorem respectsIso_inverseImage_surjective :
-    (MorphismProperty.inverseImage (@Surjective.{u})
+    (MorphismProperty.inverseImage (@AlgebraicGeometry.Surjective.{u})
       (BigFppfOver.toScheme B S hS)).RespectsIso :=
   MorphismProperty.RespectsIso.inverseImage _ _
 
@@ -307,30 +309,30 @@ public theorem respectsIso_inverseImage_surjective :
 have an étale underlying morphism of schemes. -/
 public theorem etale_pullback_snd
     (hpres : PreservesLimitsOfShape WalkingCospan (BigFppfOver.toScheme B S hS))
-    (hπ : Etale ((BigFppfOver.toScheme B S hS).map π))
+    (hπ : AlgebraicGeometry.Etale ((BigFppfOver.toScheme B S hS).map π))
     (V : BigFppfOver B S hS) (f : V ⟶ T') :
-    Etale ((BigFppfOver.toScheme B S hS).map (pullback.snd π f)) :=
-  let := isStableUnderBaseChange_inverseImage hpres (@Etale.{u})
-  MorphismProperty.pullback_snd (P := MorphismProperty.inverseImage (@Etale.{u})
+    AlgebraicGeometry.Etale ((BigFppfOver.toScheme B S hS).map (pullback.snd π f)) :=
+  let := isStableUnderBaseChange_inverseImage hpres (@AlgebraicGeometry.Etale.{u})
+  MorphismProperty.pullback_snd (P := MorphismProperty.inverseImage (@AlgebraicGeometry.Etale.{u})
     (BigFppfOver.toScheme B S hS)) π f hπ
 
 /-- Base changes in the site of a morphism with a surjective underlying morphism of schemes
 again have a surjective underlying morphism of schemes. -/
 public theorem surjective_pullback_snd
     (hpres : PreservesLimitsOfShape WalkingCospan (BigFppfOver.toScheme B S hS))
-    (hπ : Surjective ((BigFppfOver.toScheme B S hS).map π))
+    (hπ : AlgebraicGeometry.Surjective ((BigFppfOver.toScheme B S hS).map π))
     (V : BigFppfOver B S hS) (f : V ⟶ T') :
-    Surjective ((BigFppfOver.toScheme B S hS).map (pullback.snd π f)) :=
-  let := isStableUnderBaseChange_inverseImage hpres (@Surjective.{u})
-  MorphismProperty.pullback_snd (P := MorphismProperty.inverseImage (@Surjective.{u})
+    AlgebraicGeometry.Surjective ((BigFppfOver.toScheme B S hS).map (pullback.snd π f)) :=
+  let := isStableUnderBaseChange_inverseImage hpres (@AlgebraicGeometry.Surjective.{u})
+  MorphismProperty.pullback_snd (P := MorphismProperty.inverseImage (@AlgebraicGeometry.Surjective.{u})
     (BigFppfOver.toScheme B S hS)) π f hπ
 
 /-- The counterexample as a representable, surjective, étale situation: the functor of points of
 `X`, the doubled functor of points of `T'`, and the functor of points of `T'`. -/
 public def situation
     (hpres : PreservesLimitsOfShape WalkingCospan (BigFppfOver.toScheme B S hS))
-    (hπet : Etale ((BigFppfOver.toScheme B S hS).map π))
-    (hπsurj : Surjective ((BigFppfOver.toScheme B S hS).map π)) :
+    (hπet : AlgebraicGeometry.Etale ((BigFppfOver.toScheme B S hS).map π))
+    (hπsurj : AlgebraicGeometry.Surjective ((BigFppfOver.toScheme B S hS).map π)) :
     RepresentableSurjectiveEtaleSituation.{u} where
   B := B
   S := S
@@ -354,12 +356,12 @@ public def situation
 functors of points induced by the étale morphism `π`. -/
 public theorem formallyEtale_fromSource_comp_toTarget
     (hpres : PreservesLimitsOfShape WalkingCospan (BigFppfOver.toScheme B S hS))
-    (hπet : Etale ((BigFppfOver.toScheme B S hS).map π)) :
+    (hπet : AlgebraicGeometry.Etale ((BigFppfOver.toScheme B S hS).map π)) :
     FormallyEtale (fromSource i π ≫ toTarget i π) := by
-  have := isStableUnderBaseChange_inverseImage hpres (@Etale.{u})
+  have := isStableUnderBaseChange_inverseImage hpres (@AlgebraicGeometry.Etale.{u})
   rw [fromSource_comp_toTarget]
   exact formallyEtale_of_etale B S hS _ (MorphismProperty.relative_map
-    (P := MorphismProperty.inverseImage (@Etale.{u}) (BigFppfOver.toScheme B S hS)) hπet)
+    (P := MorphismProperty.inverseImage (@AlgebraicGeometry.Etale.{u}) (BigFppfOver.toScheme B S hS)) hπet)
 
 omit [HasPullbacks (BigFppfOver B S hS)] in
 /-- A square-zero closed immersion that is not an isomorphism of schemes admits no
@@ -386,8 +388,8 @@ omit [HasPullbacks (BigFppfOver B S hS)] in
 the same section over `T` and have the same image in the functor of points of `T'`: the
 transformation `toTarget` is not formally unramified. -/
 public theorem not_formallyUnramified_toTarget
-    (hT : IsAffine ((BigFppfOver.toScheme B S hS).obj T))
-    (hT' : IsAffine ((BigFppfOver.toScheme B S hS).obj T'))
+    (hT : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj T))
+    (hT' : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj T'))
     (hi : IsSquareZeroClosedImmersion B S hS i)
     (hπ : ∀ ξ : T' ⟶ X, ξ ≫ π ≠ 𝟙 T')
     (hret : ∀ g : T' ⟶ T, g ≫ i ≠ 𝟙 T') :
@@ -427,11 +429,11 @@ the intermediate presheaf in `AlgebraicGeometry.Space.formallyEtale_of_comp_of_i
 be removed. -/
 public theorem exists_not_formallyUnramified_of_comp
     (hpres : PreservesLimitsOfShape WalkingCospan (BigFppfOver.toScheme B S hS))
-    (hT : IsAffine ((BigFppfOver.toScheme B S hS).obj T))
-    (hT' : IsAffine ((BigFppfOver.toScheme B S hS).obj T'))
+    (hT : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj T))
+    (hT' : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj T'))
     (hi : IsSquareZeroClosedImmersion B S hS i)
-    (hπet : Etale ((BigFppfOver.toScheme B S hS).map π))
-    (hπsurj : Surjective ((BigFppfOver.toScheme B S hS).map π))
+    (hπet : AlgebraicGeometry.Etale ((BigFppfOver.toScheme B S hS).map π))
+    (hπsurj : AlgebraicGeometry.Surjective ((BigFppfOver.toScheme B S hS).map π))
     (hπ : ∀ ξ : T' ⟶ X, ξ ≫ π ≠ 𝟙 T')
     (hret : ∀ g : T' ⟶ T, g ≫ i ≠ 𝟙 T') :
     ∃ s : RepresentableSurjectiveEtaleSituation.{u},
@@ -449,3 +451,4 @@ end DoubledSection
 end AlgebraicGeometry.Space
 
 end
+end Stacks

@@ -28,13 +28,15 @@ of condition (RS*) of Stacks 07Y8 are of this kind, so `Coh_{X/Y}` satisfies (RS
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space.CoherentSituation
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
   (D : CoherentSituation B S hS)
 
 /-- **Condition (RS*) of Stacks 07Y8 for `Coh_{X/Y}`**, from Stacks 08LQ. -/
@@ -46,3 +48,4 @@ theorem satisfiesRSStar_coherentCFG :
       exact D.fiberSquareComparison_isEquivalence i f a b hi hsq
 
 end AlgebraicGeometry.Space.CoherentSituation
+end Stacks

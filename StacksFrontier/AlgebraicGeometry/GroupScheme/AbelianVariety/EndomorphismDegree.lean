@@ -49,16 +49,16 @@ def endDegree (f : A ⟶ A) : ℕ := by
   exact if h : IsDominant f.left then
     haveI := h
     haveI := isProper_left_of_isAbelianVariety A f
-    degreeOver f.left
+    AlgebraicGeometry.degreeOver f.left
   else 0
 
 /-- **The degree of `f` against an invertible module.** For every invertible `𝒪_A`-module `N`,
 `deg f · (N^g · A) = (f^*N^g · A)`, `g = dim A` ([Stacks, Tag 0BET]). -/
 theorem endDegree_mul_selfIntersectionNumber (f : A ⟶ A) (N : A.left.Modules)
     [SheafOfModules.IsInvertible A.left.presheaf A.left.ringCatSheaf.property N] :
-    (endDegree A f : ℤ) * selfIntersectionNumber k A.hom (𝟙 A.left) (abelianVarietyDimension A)
+    (endDegree A f : ℤ) * AlgebraicGeometry.selfIntersectionNumber k A.hom (𝟙 A.left) (abelianVarietyDimension A)
         (topologicalKrullDim_eq_abelianVarietyDimension A).le N =
-      selfIntersectionNumber k A.hom (𝟙 A.left) (abelianVarietyDimension A)
+      AlgebraicGeometry.selfIntersectionNumber k A.hom (𝟙 A.left) (abelianVarietyDimension A)
         (topologicalKrullDim_eq_abelianVarietyDimension A).le
         ((Scheme.Modules.pullback f.left).obj N) := by
   classical
@@ -66,10 +66,10 @@ theorem endDegree_mul_selfIntersectionNumber (f : A ⟶ A) (N : A.left.Modules)
   have := isProper_left_of_isAbelianVariety A f
   by_cases h : IsDominant f.left
   · rw [endDegree, dite_eq_left h]
-    exact (selfIntersectionNumber_pullback_of_isDominant k A.hom A.hom f.left (Over.w f) _ hdim
+    exact (AlgebraicGeometry.selfIntersectionNumber_pullback_of_isDominant k A.hom A.hom f.left (Over.w f) _ hdim
       hdim N).symm
   · rw [endDegree, dite_eq_right h, Nat.cast_zero, zero_mul]
-    refine (selfIntersectionNumber_pullback_eq_zero_of_not_isDominant k A.hom A.hom f.left
+    refine (AlgebraicGeometry.selfIntersectionNumber_pullback_eq_zero_of_not_isDominant k A.hom A.hom f.left
       (Over.w f) _ h (Nat.pos_of_ne_zero fun h0 => h ?_) hdim.le hdim N).symm
     -- in dimension zero `A` is the spectrum of `k`, so `f` is an isomorphism
     have hiso := isIso_hom_of_topologicalKrullDim_eq_zero A (by rw [hdim, h0]; rfl)
@@ -81,11 +81,11 @@ theorem endDegree_mul_selfIntersectionNumber (f : A ⟶ A) (N : A.left.Modules)
 /-- Some invertible module on `A` has positive self-intersection number `(N^g · A)`. -/
 private theorem exists_invertible_selfIntersectionNumber_pos :
     ∃ (N : A.left.Modules) (_ : SheafOfModules.IsInvertible A.left.presheaf
-        A.left.ringCatIsSheaf N),
-      0 < selfIntersectionNumber k A.hom (𝟙 A.left) (abelianVarietyDimension A)
+        (AlgebraicGeometry.Scheme.ringCatIsSheaf A.left) N),
+      0 < AlgebraicGeometry.selfIntersectionNumber k A.hom (𝟙 A.left) (abelianVarietyDimension A)
         (topologicalKrullDim_eq_abelianVarietyDimension A).le N := by
   obtain ⟨N, hN, hNa, -⟩ := exists_isAmple_symmetric A
-  exact ⟨N, hN, selfIntersectionNumber_pos k A.hom (𝟙 A.left) _
+  exact ⟨N, hN, AlgebraicGeometry.selfIntersectionNumber_pos k A.hom (𝟙 A.left) _
     (topologicalKrullDim_eq_abelianVarietyDimension A) N
     (Stacks.PowerFamilyBridge.modulesIsAmple_of_isAmple A.left N hNa)⟩
 
@@ -101,7 +101,7 @@ theorem exists_mvPolynomial_endDegree_prod_zpow {σ : Type*} [LinearOrder σ] [F
   have := hN
   obtain ⟨P, hP, hPc⟩ := exists_mvPolynomial_picardIntersection_pullbackPicardClass_prod_zpow A N
     hN (B := A) (𝟙 A.left) _ hdim.le a
-  set I := selfIntersectionNumber k A.hom (𝟙 A.left) _ hdim.le N
+  set I := AlgebraicGeometry.selfIntersectionNumber k A.hom (𝟙 A.left) _ hdim.le N
   refine ⟨MvPolynomial.C ((I : ℚ)⁻¹) * P, ?_, fun c => ?_⟩
   · refine (MvPolynomial.totalDegree_mul _ _).trans ?_
     rw [MvPolynomial.totalDegree_C, zero_add]
@@ -111,12 +111,12 @@ theorem exists_mvPolynomial_endDegree_prod_zpow {σ : Type*} [LinearOrder σ] [F
     have : SheafOfModules.IsInvertible A.left.presheaf A.left.ringCatSheaf.property
         ((Scheme.Modules.pullback (∏ j, a j ^ c j).left).obj N) :=
       RingedSpaceModuleAdjunction.modulePullback_isInvertible_scheme _ N
-    have hform := picardIntersection_picardClass k A.hom (𝟙 A.left) _ hdim.le
+    have hform := AlgebraicGeometry.picardIntersection_picardClass k A.hom (𝟙 A.left) _ hdim.le
       (fun _ => (Scheme.Modules.pullback (∏ j, a j ^ c j).left).obj N)
-    rw [← selfIntersectionNumber_eq_intersectionNumber] at hform
+    rw [← AlgebraicGeometry.selfIntersectionNumber_eq_intersectionNumber] at hform
     have hI : (I : ℚ) ≠ 0 := by exact_mod_cast hpos.ne'
     rw [eq_inv_mul_iff_mul_eq₀ hI, mul_comm]
-    have : ((picardIntersection k A.hom (𝟙 A.left) _ hdim.le fun _ =>
+    have : ((AlgebraicGeometry.picardIntersection k A.hom (𝟙 A.left) _ hdim.le fun _ =>
         Stacks.SheafOfModules.pullbackPicardClass (∏ j, a j ^ c j).left N hN : ℤ) : ℚ) =
         ((endDegree A (∏ j, a j ^ c j) : ℤ) * I : ℤ) := by
       rw [key, ← hform]
@@ -134,15 +134,15 @@ theorem endDegree_comp (f g : A ⟶ A) : endDegree A (f ≫ g) = endDegree A f *
   have h1 := endDegree_mul_selfIntersectionNumber A (f ≫ g) N
   have h2 := endDegree_mul_selfIntersectionNumber A f ((Scheme.Modules.pullback g.left).obj N)
   have h3 := endDegree_mul_selfIntersectionNumber A g N
-  have hiso : selfIntersectionNumber k A.hom (𝟙 A.left) (abelianVarietyDimension A) hdim.le
+  have hiso : AlgebraicGeometry.selfIntersectionNumber k A.hom (𝟙 A.left) (abelianVarietyDimension A) hdim.le
         ((Scheme.Modules.pullback (f ≫ g).left).obj N) =
-      selfIntersectionNumber k A.hom (𝟙 A.left) (abelianVarietyDimension A) hdim.le
+      AlgebraicGeometry.selfIntersectionNumber k A.hom (𝟙 A.left) (abelianVarietyDimension A) hdim.le
         ((Scheme.Modules.pullback f.left).obj ((Scheme.Modules.pullback g.left).obj N)) :=
-    selfIntersectionNumber_eq_of_iso k A.hom (𝟙 A.left) _ hdim.le _ _
+    AlgebraicGeometry.selfIntersectionNumber_eq_of_iso k A.hom (𝟙 A.left) _ hdim.le _ _
       (eqToIso (by rw [Over.comp_left]) ≪≫ ((Scheme.Modules.pullbackComp f.left g.left).app N).symm)
-  have key : ((endDegree A (f ≫ g) : ℤ)) * selfIntersectionNumber k A.hom (𝟙 A.left)
+  have key : ((endDegree A (f ≫ g) : ℤ)) * AlgebraicGeometry.selfIntersectionNumber k A.hom (𝟙 A.left)
       (abelianVarietyDimension A) hdim.le N =
-      ((endDegree A f * endDegree A g : ℕ) : ℤ) * selfIntersectionNumber k A.hom (𝟙 A.left)
+      ((endDegree A f * endDegree A g : ℕ) : ℤ) * AlgebraicGeometry.selfIntersectionNumber k A.hom (𝟙 A.left)
       (abelianVarietyDimension A) hdim.le N := by
     rw [h1, hiso, ← h2, ← h3, Nat.cast_mul, mul_assoc]
   exact_mod_cast mul_right_cancel₀ hpos.ne' key
@@ -157,9 +157,9 @@ theorem endDegree_zpow_id (n : ℤ) (hn : n ≠ 0) :
   have : Surjective ((𝟙 A : A ⟶ A) ^ n).left :=
     have : CompactSpace A.left := QuasiCompact.compactSpace_of_compactSpace A.hom
     have := isLocallyNoetherian_left A
-    have : IsNoetherian A.left := {}
-    surjective_of_isFinite_of_topologicalKrullDim_le _
-      (topologicalKrullDim_ne_top_of_isProper k A.hom) le_rfl
+    have : AlgebraicGeometry.IsNoetherian A.left := {}
+    AlgebraicGeometry.surjective_of_isFinite_of_topologicalKrullDim_le _
+      (AlgebraicGeometry.topologicalKrullDim_ne_top_of_isProper k A.hom) le_rfl
   have hd : IsDominant ((𝟙 A : A ⟶ A) ^ n).left := inferInstance
   rw [endDegree, dite_eq_left hd]
   exact degreeOver_zpow_id_left A hcube n hn

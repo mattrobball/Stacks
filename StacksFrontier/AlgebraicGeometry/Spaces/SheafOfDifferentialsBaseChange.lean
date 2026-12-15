@@ -105,7 +105,7 @@ projections of `AlgebraicGeometry.Space.smallEtaleRingedSite`, which is the patt
   [Tag 01V1](https://stacks.math.columbia.edu/tag/01V1), the two statements for schemes.
 -/
 
-attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
+attribute [local instance] Stacks.AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
 
 @[expose] public section
 
@@ -129,30 +129,30 @@ end Stacks.SheafOfModules
 
 namespace AlgebraicGeometry.Space
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : Stacks.AlgebraicGeometry.BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
 
 /-- The `𝒪_F`-modules on the small étale site of an algebraic space have binary biproducts:
 the category is preadditive and has binary products. -/
-theorem smallEtaleModules_hasBinaryBiproducts
-    (F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u) (hF : IsAlgebraicSpace B S hS F) :
-    HasBinaryBiproducts (Modules.{u, u} B S hS F hF) :=
+theorem _root_.Stacks.AlgebraicGeometry.Space.smallEtaleModules_hasBinaryBiproducts
+    (F : (Stacks.AlgebraicGeometry.BigFppfOver B S hS)ᵒᵖ ⥤ Type u) (hF : Stacks.AlgebraicGeometry.IsAlgebraicSpace B S hS F) :
+    HasBinaryBiproducts (Stacks.AlgebraicGeometry.Space.Modules.{u, u} B S hS F hF) :=
   HasBinaryBiproducts.of_hasBinaryProducts
 
-attribute [local instance] AlgebraicGeometry.Space.smallEtaleModules_hasBinaryBiproducts
+attribute [local instance] Stacks.AlgebraicGeometry.Space.smallEtaleModules_hasBinaryBiproducts
 
-variable {X Y X' Y' : AlgebraicSpaces B S hS}
+variable {X Y X' Y' : Stacks.AlgebraicGeometry.AlgebraicSpaces B S hS}
 
 /-- A morphism of `𝒪_X`-modules on the small étale site of an algebraic space which is
 bijective on the sections over every étale chart is an isomorphism. -/
-theorem isIso_of_bijective_app {M N : Modules.{u, u} B S hS X.obj X.property} (c : M ⟶ N)
-    (hbij : ∀ U : (SmallEtale B S hS X.obj)ᵒᵖ, Function.Bijective (c.val.app U).hom) :
+theorem _root_.Stacks.AlgebraicGeometry.Space.isIso_of_bijective_app {M N : Stacks.AlgebraicGeometry.Space.Modules.{u, u} B S hS X.obj X.property} (c : M ⟶ N)
+    (hbij : ∀ U : (Stacks.AlgebraicGeometry.Space.SmallEtale B S hS X.obj)ᵒᵖ, Function.Bijective (c.val.app U).hom) :
     IsIso c := by
   rw [← isIso_iff_of_reflects_iso c
       (SheafOfModules.toSheaf
           ((Stacks.SheafOfModules.Tensor.ringSheaf
-              (smallEtaleRingedSite B S hS X.obj X.property).O))),
+              (Stacks.AlgebraicGeometry.Space.smallEtaleRingedSite B S hS X.obj X.property).O))),
     ← isIso_iff_of_reflects_iso _
-      (sheafToPresheaf (smallEtaleRingedSite B S hS X.obj X.property).J AddCommGrpCat.{u}),
+      (sheafToPresheaf (Stacks.AlgebraicGeometry.Space.smallEtaleRingedSite B S hS X.obj X.property).J AddCommGrpCat.{u}),
     NatTrans.isIso_iff_isIso_app]
   intro U
   rw [ConcreteCategory.isIso_iff_bijective]
@@ -169,50 +169,50 @@ canonical map of Stacks 01UV of that square.
 This is the identification `Ω_{X/Y}|_{U_étale} = Ω_{U/V}` of Stacks 04CU, applied to the two
 columns of the square and read on sections.  The cartesian square of algebraic spaces is a
 parameter because it is what makes the square of schemes over a chart cartesian. -/
-def IsEtaleLocalBaseChangeMap (g' : X' ⟶ X) (p' : X' ⟶ Y') (p : X ⟶ Y) (g : Y' ⟶ Y)
+def _root_.Stacks.AlgebraicGeometry.Space.IsEtaleLocalBaseChangeMap (g' : X' ⟶ X) (p' : X' ⟶ Y') (p : X ⟶ Y) (g : Y' ⟶ Y)
     (_h : IsPullback g' p' p g)
-    (c : (modulePullback B S hS g').obj (sheafOfDifferentials B S hS p) ⟶
-      sheafOfDifferentials B S hS p') : Prop :=
-  ∀ U : (SmallEtale B S hS X'.obj)ᵒᵖ,
+    (c : (Stacks.AlgebraicGeometry.Space.modulePullback B S hS g').obj (Stacks.AlgebraicGeometry.Space.sheafOfDifferentials B S hS p) ⟶
+      Stacks.AlgebraicGeometry.Space.sheafOfDifferentials B S hS p') : Prop :=
+  ∀ U : (Stacks.AlgebraicGeometry.Space.SmallEtale B S hS X'.obj)ᵒᵖ,
     ∃ (Z' Z W' W : Scheme.{u}) (k : Z' ⟶ Z) (r' : Z' ⟶ W') (r : Z ⟶ W) (l : W' ⟶ W)
       (hk : IsPullback k r' r l) (V : Z'.Opens)
-      (α : ((modulePullback B S hS g').obj (sheafOfDifferentials B S hS p)).val.obj U ≃+
-        ((Scheme.Modules.pullback k).obj (Scheme.Hom.relativeDifferentials r)).val.obj (op V))
-      (β : (sheafOfDifferentials B S hS p').val.obj U ≃+
-        (Scheme.Hom.relativeDifferentials r').val.obj (op V)),
+      (α : ((Stacks.AlgebraicGeometry.Space.modulePullback B S hS g').obj (Stacks.AlgebraicGeometry.Space.sheafOfDifferentials B S hS p)).val.obj U ≃+
+        ((Scheme.Modules.pullback k).obj (Stacks.AlgebraicGeometry.Scheme.Hom.relativeDifferentials r)).val.obj (op V))
+      (β : (Stacks.AlgebraicGeometry.Space.sheafOfDifferentials B S hS p').val.obj U ≃+
+        (Stacks.AlgebraicGeometry.Scheme.Hom.relativeDifferentials r').val.obj (op V)),
       ∀ x, β ((c.val.app U).hom x) =
-        ((Scheme.Hom.relativeDifferentialsMap k r r' l hk.w).val.app (op V)).hom (α x)
+        ((Stacks.AlgebraicGeometry.Scheme.Hom.relativeDifferentialsMap k r r' l hk.w).val.app (op V)).hom (α x)
 
 /-- **The étale localization of Stacks 04CU for the two comparison maps of a fibre product.**
 Over every étale chart `U` of `W` the sections of `p^*Ω_{X/T} ⊕ q^*Ω_{Y/T}` and of `Ω_{W/T}`
 are, as abelian groups, the sections over an open of a scheme of the corresponding modules of a
 cartesian square of schemes, and the map `c` becomes the map of Stacks 01V1 of that square. -/
-def IsEtaleLocalFibreProductMap {W T : AlgebraicSpaces B S hS} (p : W ⟶ X) (q : W ⟶ Y)
+def _root_.Stacks.AlgebraicGeometry.Space.IsEtaleLocalFibreProductMap {W T : Stacks.AlgebraicGeometry.AlgebraicSpaces B S hS} (p : W ⟶ X) (q : W ⟶ Y)
     (f : X ⟶ T) (g : Y ⟶ T) (_h : IsPullback p q f g)
-    (c : ((modulePullback B S hS p).obj (sheafOfDifferentials B S hS f) ⊞
-        (modulePullback B S hS q).obj (sheafOfDifferentials B S hS g)) ⟶
-      sheafOfDifferentials B S hS (p ≫ f)) : Prop :=
-  ∀ U : (SmallEtale B S hS W.obj)ᵒᵖ,
+    (c : ((Stacks.AlgebraicGeometry.Space.modulePullback B S hS p).obj (Stacks.AlgebraicGeometry.Space.sheafOfDifferentials B S hS f) ⊞
+        (Stacks.AlgebraicGeometry.Space.modulePullback B S hS q).obj (Stacks.AlgebraicGeometry.Space.sheafOfDifferentials B S hS g)) ⟶
+      Stacks.AlgebraicGeometry.Space.sheafOfDifferentials B S hS (p ≫ f)) : Prop :=
+  ∀ U : (Stacks.AlgebraicGeometry.Space.SmallEtale B S hS W.obj)ᵒᵖ,
     ∃ (Z Z₁ Z₂ Zb : Scheme.{u}) (k₁ : Z ⟶ Z₁) (k₂ : Z ⟶ Z₂) (r₁ : Z₁ ⟶ Zb) (r₂ : Z₂ ⟶ Zb)
       (hk : IsPullback k₁ k₂ r₁ r₂) (V : Z.Opens)
-      (α : (((modulePullback B S hS p).obj (sheafOfDifferentials B S hS f) ⊞
-          (modulePullback B S hS q).obj (sheafOfDifferentials B S hS g))).val.obj U ≃+
-        (((Scheme.Modules.pullback k₁).obj (Scheme.Hom.relativeDifferentials r₁) ⊞
+      (α : (((Stacks.AlgebraicGeometry.Space.modulePullback B S hS p).obj (Stacks.AlgebraicGeometry.Space.sheafOfDifferentials B S hS f) ⊞
+          (Stacks.AlgebraicGeometry.Space.modulePullback B S hS q).obj (Stacks.AlgebraicGeometry.Space.sheafOfDifferentials B S hS g))).val.obj U ≃+
+        (((Scheme.Modules.pullback k₁).obj (Stacks.AlgebraicGeometry.Scheme.Hom.relativeDifferentials r₁) ⊞
           (Scheme.Modules.pullback k₂).obj
-            (Scheme.Hom.relativeDifferentials r₂))).val.obj (op V))
-      (β : (sheafOfDifferentials B S hS (p ≫ f)).val.obj U ≃+
-        (Scheme.Hom.relativeDifferentials (k₁ ≫ r₁)).val.obj (op V)),
+            (Stacks.AlgebraicGeometry.Scheme.Hom.relativeDifferentials r₂))).val.obj (op V))
+      (β : (Stacks.AlgebraicGeometry.Space.sheafOfDifferentials B S hS (p ≫ f)).val.obj U ≃+
+        (Stacks.AlgebraicGeometry.Scheme.Hom.relativeDifferentials (k₁ ≫ r₁)).val.obj (op V)),
       ∀ x, β ((c.val.app U).hom x) =
         ((biprod.desc
-            (Scheme.Hom.relativeDifferentialsMap k₁ r₁ (k₁ ≫ r₁) (𝟙 Zb)
+            (Stacks.AlgebraicGeometry.Scheme.Hom.relativeDifferentialsMap k₁ r₁ (k₁ ≫ r₁) (𝟙 Zb)
               (Category.comp_id (k₁ ≫ r₁)).symm)
-            (Scheme.Hom.relativeDifferentialsMap k₂ r₂ (k₁ ≫ r₁) (𝟙 Zb)
+            (Stacks.AlgebraicGeometry.Scheme.Hom.relativeDifferentialsMap k₂ r₂ (k₁ ≫ r₁) (𝟙 Zb)
               (hk.w.symm.trans (Category.comp_id (k₁ ≫ r₁)).symm))).val.app (op V)).hom (α x)
 
 /-! ### The two statements -/
 
 /-- A map is bijective if, up to bijections of source and target, it is a bijective map. -/
-private theorem bijective_of_comp_equiv_eq {A B C D E₁ E₂ : Type*} [EquivLike E₁ A C]
+private theorem _root_.Stacks.AlgebraicGeometry.Space.bijective_of_comp_equiv_eq {A B C D E₁ E₂ : Type*} [EquivLike E₁ A C]
     [EquivLike E₂ B D] {F : A → B} {G : C → D} (α : E₁) (β : E₂) (hG : Function.Bijective G)
     (h : ∀ x, β (F x) = G (α x)) : Function.Bijective F := by
   have : Function.Bijective fun x => β (F x) := by
@@ -238,21 +238,21 @@ The unconditional form, with no étale-local input, is
 `AlgebraicGeometry.Space.isIso_sheafOfDifferentialsMap_of_isPullback` in
 `StacksFrontier/AlgebraicGeometry/Spaces/SheafOfDifferentialsSchemeSquareBijective.lean`, which is
 where Stacks 05ZC is registered. -/
-theorem isIso_of_isSheafOfDifferentialsMap_of_isPullback (g' : X' ⟶ X) (p' : X' ⟶ Y')
+theorem _root_.Stacks.AlgebraicGeometry.Space.isIso_of_isSheafOfDifferentialsMap_of_isPullback (g' : X' ⟶ X) (p' : X' ⟶ Y')
     (p : X ⟶ Y) (g : Y' ⟶ Y) (h : IsPullback g' p' p g)
-    (c c₀ : (modulePullback B S hS g').obj (sheafOfDifferentials B S hS p) ⟶
-      sheafOfDifferentials B S hS p')
-    (hc : IsSheafOfDifferentialsMap B S hS g' p p' c)
-    (hc₀ : IsSheafOfDifferentialsMap B S hS g' p p' c₀)
-    (hetale : IsEtaleLocalBaseChangeMap B S hS g' p' p g h c₀) :
+    (c c₀ : (Stacks.AlgebraicGeometry.Space.modulePullback B S hS g').obj (Stacks.AlgebraicGeometry.Space.sheafOfDifferentials B S hS p) ⟶
+      Stacks.AlgebraicGeometry.Space.sheafOfDifferentials B S hS p')
+    (hc : Stacks.AlgebraicGeometry.Space.IsSheafOfDifferentialsMap B S hS g' p p' c)
+    (hc₀ : Stacks.AlgebraicGeometry.Space.IsSheafOfDifferentialsMap B S hS g' p p' c₀)
+    (hetale : Stacks.AlgebraicGeometry.Space.IsEtaleLocalBaseChangeMap B S hS g' p' p g h c₀) :
     IsIso c := by
-  rw [eq_of_isSheafOfDifferentialsMap B S hS g' p p' hc hc₀]
-  refine isIso_of_bijective_app B S hS c₀ fun U => ?_
+  rw [Stacks.AlgebraicGeometry.Space.eq_of_isSheafOfDifferentialsMap B S hS g' p p' hc hc₀]
+  refine Stacks.AlgebraicGeometry.Space.isIso_of_bijective_app B S hS c₀ fun U => ?_
   obtain ⟨Z', Z, W', W, k, r', r, l, hk, V, α, β, hcomp⟩ := hetale U
-  have hiso : IsIso (Scheme.Hom.relativeDifferentialsMap k r r' l hk.w) :=
-    Scheme.Hom.isIso_relativeDifferentialsMap_of_isPullback k r' r l hk
+  have hiso : IsIso (Stacks.AlgebraicGeometry.Scheme.Hom.relativeDifferentialsMap k r r' l hk.w) :=
+    Stacks.AlgebraicGeometry.Scheme.Hom.isIso_relativeDifferentialsMap_of_isPullback k r' r l hk
   have hb := @Stacks.SheafOfModules.bijective_app_of_isIso _ _ _ _ _ _ _ hiso (op V)
-  exact bijective_of_comp_equiv_eq α β hb hcomp
+  exact Stacks.AlgebraicGeometry.Space.bijective_of_comp_equiv_eq α β hb hcomp
 
 /-- Let `f : X ⟶ T` and `g : Y ⟶ T` be morphisms of algebraic spaces over `S` with the same
 target and let `p : W ⟶ X`, `q : W ⟶ Y` be the projections of a fibre product of `f` and `g`.
@@ -266,30 +266,30 @@ edge `g`, both with left edge the structure morphism `p ≫ f` of `W` — so the
 about the two comparison maps and not about some decomposition of `Ω_{W/T}`.  As in
 `AlgebraicGeometry.Space.isIso_of_isSheafOfDifferentialsMap_of_isPullback`, the étale-local
 identification is the hypothesis `hetale` and Morphisms, Lemma 01V1 is applied. -/
-theorem isIso_biprodDesc_of_isSheafOfDifferentialsMap {W T : AlgebraicSpaces B S hS}
+theorem _root_.Stacks.AlgebraicGeometry.Space.isIso_biprodDesc_of_isSheafOfDifferentialsMap {W T : Stacks.AlgebraicGeometry.AlgebraicSpaces B S hS}
     (p : W ⟶ X) (q : W ⟶ Y) (f : X ⟶ T) (g : Y ⟶ T) (h : IsPullback p q f g)
-    (a a₀ : (modulePullback B S hS p).obj (sheafOfDifferentials B S hS f) ⟶
-      sheafOfDifferentials B S hS (p ≫ f))
-    (b b₀ : (modulePullback B S hS q).obj (sheafOfDifferentials B S hS g) ⟶
-      sheafOfDifferentials B S hS (p ≫ f))
-    (ha : IsSheafOfDifferentialsMap B S hS p f (p ≫ f) a)
-    (ha₀ : IsSheafOfDifferentialsMap B S hS p f (p ≫ f) a₀)
-    (hb : IsSheafOfDifferentialsMap B S hS q g (p ≫ f) b)
-    (hb₀ : IsSheafOfDifferentialsMap B S hS q g (p ≫ f) b₀)
-    (hetale : IsEtaleLocalFibreProductMap B S hS p q f g h (biprod.desc a₀ b₀)) :
+    (a a₀ : (Stacks.AlgebraicGeometry.Space.modulePullback B S hS p).obj (Stacks.AlgebraicGeometry.Space.sheafOfDifferentials B S hS f) ⟶
+      Stacks.AlgebraicGeometry.Space.sheafOfDifferentials B S hS (p ≫ f))
+    (b b₀ : (Stacks.AlgebraicGeometry.Space.modulePullback B S hS q).obj (Stacks.AlgebraicGeometry.Space.sheafOfDifferentials B S hS g) ⟶
+      Stacks.AlgebraicGeometry.Space.sheafOfDifferentials B S hS (p ≫ f))
+    (ha : Stacks.AlgebraicGeometry.Space.IsSheafOfDifferentialsMap B S hS p f (p ≫ f) a)
+    (ha₀ : Stacks.AlgebraicGeometry.Space.IsSheafOfDifferentialsMap B S hS p f (p ≫ f) a₀)
+    (hb : Stacks.AlgebraicGeometry.Space.IsSheafOfDifferentialsMap B S hS q g (p ≫ f) b)
+    (hb₀ : Stacks.AlgebraicGeometry.Space.IsSheafOfDifferentialsMap B S hS q g (p ≫ f) b₀)
+    (hetale : Stacks.AlgebraicGeometry.Space.IsEtaleLocalFibreProductMap B S hS p q f g h (biprod.desc a₀ b₀)) :
     IsIso (biprod.desc a b) := by
-  rw [eq_of_isSheafOfDifferentialsMap B S hS p f (p ≫ f) ha ha₀,
-    eq_of_isSheafOfDifferentialsMap B S hS q g (p ≫ f) hb hb₀]
-  refine isIso_of_bijective_app B S hS (biprod.desc a₀ b₀) fun U => ?_
+  rw [Stacks.AlgebraicGeometry.Space.eq_of_isSheafOfDifferentialsMap B S hS p f (p ≫ f) ha ha₀,
+    Stacks.AlgebraicGeometry.Space.eq_of_isSheafOfDifferentialsMap B S hS q g (p ≫ f) hb hb₀]
+  refine Stacks.AlgebraicGeometry.Space.isIso_of_bijective_app B S hS (biprod.desc a₀ b₀) fun U => ?_
   obtain ⟨Z, Z₁, Z₂, Zb, k₁, k₂, r₁, r₂, hk, V, α, β, hcomp⟩ := hetale U
   have hiso : IsIso (biprod.desc
-      (Scheme.Hom.relativeDifferentialsMap k₁ r₁ (k₁ ≫ r₁) (𝟙 Zb)
+      (Stacks.AlgebraicGeometry.Scheme.Hom.relativeDifferentialsMap k₁ r₁ (k₁ ≫ r₁) (𝟙 Zb)
         (Category.comp_id (k₁ ≫ r₁)).symm)
-      (Scheme.Hom.relativeDifferentialsMap k₂ r₂ (k₁ ≫ r₁) (𝟙 Zb)
+      (Stacks.AlgebraicGeometry.Scheme.Hom.relativeDifferentialsMap k₂ r₂ (k₁ ≫ r₁) (𝟙 Zb)
         (hk.w.symm.trans (Category.comp_id (k₁ ≫ r₁)).symm))) :=
-    Scheme.Hom.isIso_biprodDesc_relativeDifferentialsMap k₁ k₂ r₁ r₂ hk
+    Stacks.AlgebraicGeometry.Scheme.Hom.isIso_biprodDesc_relativeDifferentialsMap k₁ k₂ r₁ r₂ hk
   have hbij := @Stacks.SheafOfModules.bijective_app_of_isIso _ _ _ _ _ _ _ hiso (op V)
-  exact bijective_of_comp_equiv_eq α β hbij hcomp
+  exact Stacks.AlgebraicGeometry.Space.bijective_of_comp_equiv_eq α β hbij hcomp
 
 end AlgebraicGeometry.Space
 

@@ -19,6 +19,7 @@ fpqc coverings of the target.
   morphism of schemes is fpqc local on the base.
 -/
 
+namespace Stacks
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits
@@ -26,39 +27,41 @@ open CategoryTheory CategoryTheory.Limits
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- Ind-quasi-affine morphisms of schemes satisfy fpqc descent: if the base change of `g` along a
 surjective flat quasi-compact morphism is ind-quasi-affine, then so is `g`. -/
 instance isIndQuasiAffineHom_descendsAlong_surjective_inf_flat_inf_quasiCompact :
-    MorphismProperty.DescendsAlong (@IsIndQuasiAffineHom : MorphismProperty Scheme.{u})
-      (@Surjective ⊓ @Flat ⊓ @QuasiCompact) := by
-  have hbc : MorphismProperty.IsStableUnderBaseChange (C := Scheme.{u})
-      (@Surjective ⊓ @Flat) := .inf
-  have hcomp : MorphismProperty.IsStableUnderComposition (C := Scheme.{u})
-      (@Surjective ⊓ @Flat) :=
-    have := instIsMultiplicativeSchemeSurjective.{u}.toIsStableUnderComposition
+    MorphismProperty.DescendsAlong (@IsIndQuasiAffineHom : MorphismProperty AlgebraicGeometry.Scheme.{u})
+      (@AlgebraicGeometry.Surjective ⊓ @AlgebraicGeometry.Flat ⊓ @AlgebraicGeometry.QuasiCompact) := by
+  have hbc : MorphismProperty.IsStableUnderBaseChange (C := AlgebraicGeometry.Scheme.{u})
+      (@AlgebraicGeometry.Surjective ⊓ @AlgebraicGeometry.Flat) := .inf
+  have hcomp : MorphismProperty.IsStableUnderComposition (C := AlgebraicGeometry.Scheme.{u})
+      (@AlgebraicGeometry.Surjective ⊓ @AlgebraicGeometry.Flat) :=
+    have := AlgebraicGeometry.instIsMultiplicativeSchemeSurjective.{u}.toIsStableUnderComposition
     .inf
-  refine IsZariskiLocalAtTarget.descendsAlong_inf_quasiCompact @IsIndQuasiAffineHom
-    (@Surjective ⊓ @Flat) Stacks.Descent.isLocalIso_inf_surjective_le_surjective_inf_flat ?_
+  refine AlgebraicGeometry.IsZariskiLocalAtTarget.descendsAlong_inf_quasiCompact @IsIndQuasiAffineHom
+    (@AlgebraicGeometry.Surjective ⊓ @AlgebraicGeometry.Flat) Stacks.Descent.isLocalIso_inf_surjective_le_surjective_inf_flat ?_
   intro R S Y φ g hφ hfst
   obtain ⟨_, _⟩ := hφ
   rw [isIndQuasiAffineHom_iff_isIndQuasiAffine] at hfst ⊢
   refine ⟨fun W hW => ?_⟩
-  have hqa : Scheme.IsQuasiAffine ((pullback.snd (Spec.map φ) g) ⁻¹ᵁ W).toScheme :=
-    hfst.isQuasiAffine _ ((pullback.snd (Spec.map φ) g).isCompact_preimage hW)
+  have hqa : AlgebraicGeometry.Scheme.IsQuasiAffine ((pullback.snd (AlgebraicGeometry.Spec.map φ) g) ⁻¹ᵁ W).toScheme :=
+    hfst.isQuasiAffine _ ((pullback.snd (AlgebraicGeometry.Spec.map φ) g).isCompact_preimage hW)
   exact Stacks.Descent.isQuasiAffine_of_isPullback_of_flat
-    (((isPullback_morphismRestrict (pullback.snd (Spec.map φ) g) W).flip.paste_horiz
-      (IsPullback.of_hasPullback (Spec.map φ) g)).flip) hqa
+    (((AlgebraicGeometry.isPullback_morphismRestrict (pullback.snd (AlgebraicGeometry.Spec.map φ) g) W).flip.paste_horiz
+      (IsPullback.of_hasPullback (AlgebraicGeometry.Spec.map φ) g)).flip) hqa
 
 /-- Being an ind-quasi-affine morphism of schemes is fpqc local on the base. -/
 @[stacks 0AP8]
 instance isIndQuasiAffineHom_isLocalAtTarget_fpqc :
-    MorphismProperty.IsLocalAtTarget (@IsIndQuasiAffineHom : MorphismProperty Scheme.{u})
-      Scheme.fpqcPrecoverage :=
+    MorphismProperty.IsLocalAtTarget (@IsIndQuasiAffineHom : MorphismProperty AlgebraicGeometry.Scheme.{u})
+      AlgebraicGeometry.Scheme.fpqcPrecoverage :=
   have := Stacks.Descent.isStableUnderFlatBaseChange_of_isStableUnderBaseChange
-    (@IsIndQuasiAffineHom : MorphismProperty Scheme.{u})
+    (@IsIndQuasiAffineHom : MorphismProperty AlgebraicGeometry.Scheme.{u})
   Stacks.Descent.isLocalAtTarget_fpqcPrecoverage _
 
 end AlgebraicGeometry
 
 end
+end Stacks

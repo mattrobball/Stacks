@@ -19,23 +19,25 @@ isomorphisms; `F E` is a generator of the source of `G`. This is the formal cont
 
 @[expose] public section
 
+namespace Stacks
 namespace CategoryTheory.Pretriangulated
+open scoped _root_.CategoryTheory _root_.CategoryTheory.Pretriangulated
 
-open Category Limits
+open _root_.CategoryTheory.Category _root_.CategoryTheory.Limits
 
-variable {C D : Type*} [Category C] [Category D] [HasZeroObject C] [HasZeroObject D]
-  [HasShift C ℤ] [HasShift D ℤ] [Preadditive C] [Preadditive D]
-  [∀ n : ℤ, (shiftFunctor C n).Additive] [∀ n : ℤ, (shiftFunctor D n).Additive]
-  [Pretriangulated C] [Pretriangulated D]
+variable {C D : Type*} [CategoryTheory.Category C] [CategoryTheory.Category D] [HasZeroObject C] [HasZeroObject D]
+  [CategoryTheory.HasShift C ℤ] [CategoryTheory.HasShift D ℤ] [CategoryTheory.Preadditive C] [CategoryTheory.Preadditive D]
+  [∀ n : ℤ, (CategoryTheory.shiftFunctor C n).Additive] [∀ n : ℤ, (CategoryTheory.shiftFunctor D n).Additive]
+  [CategoryTheory.Pretriangulated C] [CategoryTheory.Pretriangulated D]
   {F : D ⥤ C} {G : C ⥤ D} (adj : F ⊣ G) [G.CommShift ℤ] [G.IsTriangulated]
 
 /-- Morphisms `(F E)⟦n⟧ ⟶ K` correspond to morphisms `E⟦n⟧ ⟶ G K`. -/
 def shiftHomEquivOfAdjunction (E : D) (K : C) (n : ℤ) :
     ((F.obj E)⟦n⟧ ⟶ K) ≃ (E⟦n⟧ ⟶ G.obj K) :=
-  ((shiftEquiv C n).toAdjunction.homEquiv _ _).trans
+  ((CategoryTheory.shiftEquiv C n).toAdjunction.homEquiv _ _).trans
     ((adj.homEquiv _ _).trans
-      ((Iso.homCongr (Iso.refl E) ((G.commShiftIso (-n)).app K)).trans
-        ((shiftEquiv D n).toAdjunction.homEquiv _ _).symm))
+      ((CategoryTheory.Iso.homCongr (CategoryTheory.Iso.refl E) ((G.commShiftIso (-n)).app K)).trans
+        ((CategoryTheory.shiftEquiv D n).toAdjunction.homEquiv _ _).symm))
 
 include adj in
 /-- **[Stacks, Tag 0E4R], formally.** For `F ⊣ G` with `G` exact and `E` a generator of the
@@ -48,18 +50,18 @@ theorem tfae_reflectsIsomorphisms_of_adjunction (E : D)
   tfae_have 1 → 2 := by
     intro h
     refine ⟨fun {A B} φ hφ => ?_⟩
-    obtain ⟨Z, g, k, mem⟩ := distinguished_cocone_triangle φ
+    obtain ⟨Z, g, k, mem⟩ := CategoryTheory.Pretriangulated.distinguished_cocone_triangle φ
     have hT := G.map_distinguished _ mem
     have h₃ : IsZero (G.obj Z) :=
-      (Triangle.isZero₃_iff_isIso₁ _ hT).2 (hφ : IsIso (G.map φ))
-    exact (Triangle.isZero₃_iff_isIso₁ _ mem).1 ((h Z).1 h₃)
+      (CategoryTheory.Pretriangulated.Triangle.isZero₃_iff_isIso₁ _ hT).2 (hφ : CategoryTheory.IsIso (G.map φ))
+    exact (CategoryTheory.Pretriangulated.Triangle.isZero₃_iff_isIso₁ _ mem).1 ((h Z).1 h₃)
   tfae_have 2 → 1 := by
     intro h K
     refine ⟨fun hK => ?_, fun hK => G.map_isZero hK⟩
-    have : IsIso (G.map (0 : K ⟶ K)) := by
+    have : CategoryTheory.IsIso (G.map (0 : K ⟶ K)) := by
       rw [G.map_zero]
       exact ⟨⟨0, hK.eq_of_src _ _, hK.eq_of_src _ _⟩⟩
-    have : IsIso (0 : K ⟶ K) := isIso_of_reflects_iso _ G
+    have : CategoryTheory.IsIso (0 : K ⟶ K) := CategoryTheory.isIso_of_reflects_iso _ G
     exact IsZero.of_mono_zero K K
   tfae_have 1 ↔ 3 := by
     have key : ∀ K : C, (∀ n : ℤ, Subsingleton ((F.obj E)⟦n⟧ ⟶ K)) ↔ IsZero (G.obj K) :=
@@ -70,3 +72,4 @@ theorem tfae_reflectsIsomorphisms_of_adjunction (E : D)
   tfae_finish
 
 end CategoryTheory.Pretriangulated
+end Stacks

@@ -27,10 +27,12 @@ quasi-coherent.
 
 @[expose] public section
 
+namespace Stacks
 open CategoryTheory CategoryTheory.Limits TopologicalSpace
 open SheafOfModules
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 universe u v
 
@@ -208,8 +210,9 @@ instance directSum_isQuasicoherent (M N : SheafOfModules.{u} 𝒪)
   exact SheafOfModules.IsQuasicoherent.of_coversTop (M ⊞ N) W hcov
 
 /-- The direct sum of two quasi-coherent modules on a scheme is quasi-coherent. -/
-instance directSum_isQuasicoherent_scheme {X : Scheme.{u}} (M N : X.Modules)
+instance directSum_isQuasicoherent_scheme {X : AlgebraicGeometry.Scheme.{u}} (M N : X.Modules)
     [M.IsQuasicoherent] [N.IsQuasicoherent] : (M ⊞ N).IsQuasicoherent :=
   directSum_isQuasicoherent X.ringCatSheaf M N
 
 end AlgebraicGeometry
+end Stacks

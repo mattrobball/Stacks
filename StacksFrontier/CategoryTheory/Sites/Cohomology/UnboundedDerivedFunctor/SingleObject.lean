@@ -113,7 +113,7 @@ def homologyTotalRightDerivedSingleIso (F : A ⥤ B) [F.Additive]
   have hI : I.cochainComplex.IsKInjective :=
     CochainComplex.isKInjective_of_injective I.cochainComplex 0
   have : IsIso (α.app K) :=
-    (Functor.hasPointwiseRightDerivedFunctor_and_isIso_app_of_exists_quasiIso_isKInjective
+    (CategoryTheory.Functor.hasPointwiseRightDerivedFunctor_and_isIso_app_of_exists_quasiIso_isKInjective
       (F.mapHomotopyCategory (ComplexShape.up ℤ) ⋙ DerivedCategory.Qh) hres).2
         DerivedCategory.Qh RF α I.cochainComplex hI
   let e : (DerivedCategory.singleFunctor A 0).obj M ≅ DerivedCategory.Qh.obj K :=

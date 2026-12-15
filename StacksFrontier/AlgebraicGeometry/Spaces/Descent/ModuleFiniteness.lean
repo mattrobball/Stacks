@@ -103,15 +103,17 @@ the site rather than members of the covering.
 * [Stacks Project, Tag 03M0](https://stacks.math.columbia.edu/tag/03M0)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits TopologicalSpace.Opens Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits TopologicalSpace.Opens Opposite
 
 universe u v
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- Pullbacks of presheaves on the big fppf site over `S` (instance search times out
 without this shortcut). -/
@@ -126,30 +128,30 @@ private instance (priority := high) hasPullback_presheaf
 contain the identities and are closed under composition. -/
 private theorem inverseImage_etale_isMultiplicative :
     MorphismProperty.IsMultiplicative
-      (MorphismProperty.inverseImage (@Etale.{u} : MorphismProperty Scheme.{u})
+      (MorphismProperty.inverseImage (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
         (BigFppfOver.toScheme B S hS)) where
   id_mem X := by
-    change Etale ((BigFppfOver.toScheme B S hS).map (𝟙 X))
+    change AlgebraicGeometry.Etale ((BigFppfOver.toScheme B S hS).map (𝟙 X))
     rw [(BigFppfOver.toScheme B S hS).map_id]
     infer_instance
   comp_mem f g hf hg := by
-    change Etale ((BigFppfOver.toScheme B S hS).map f) at hf
-    change Etale ((BigFppfOver.toScheme B S hS).map g) at hg
-    change Etale ((BigFppfOver.toScheme B S hS).map (f ≫ g))
+    change AlgebraicGeometry.Etale ((BigFppfOver.toScheme B S hS).map f) at hf
+    change AlgebraicGeometry.Etale ((BigFppfOver.toScheme B S hS).map g) at hg
+    change AlgebraicGeometry.Etale ((BigFppfOver.toScheme B S hS).map (f ≫ g))
     rw [Functor.map_comp]
-    exact Etale.etale_comp _ _
+    exact AlgebraicGeometry.Etale.etale_comp _ _
 
 /-- Flatness of a morphism of schemes of the site, read off from flatness of the induced
 morphism of representable presheaves. -/
 theorem flat_of_isFlat_yoneda (U V : BigFppfOver B S hS) (g : U ⟶ V)
     (hg : IsFlat B S hS (yoneda.map g)) :
-    Flat ((BigFppfOver.toScheme B S hS).map g) := by
+    AlgebraicGeometry.Flat ((BigFppfOver.toScheme B S hS).map g) := by
   let E : MorphismProperty (BigFppfOver B S hS) :=
-    MorphismProperty.inverseImage (@Etale.{u} : MorphismProperty Scheme.{u})
+    MorphismProperty.inverseImage (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)
   let : MorphismProperty.IsMultiplicative E := inverseImage_etale_isMultiplicative B S hS
   let : MorphismProperty.RespectsIso E :=
-    MorphismProperty.RespectsIso.inverseImage (@Etale.{u}) (BigFppfOver.toScheme B S hS)
+    MorphismProperty.RespectsIso.inverseImage (@AlgebraicGeometry.Etale.{u}) (BigFppfOver.toScheme B S hS)
   let : MorphismProperty.IsMultiplicative E.presheaf :=
     MorphismProperty.relative_isMultiplicative E
   have hid (W : BigFppfOver B S hS) : E.presheaf (yoneda.map (𝟙 W)) := by
@@ -160,19 +162,19 @@ theorem flat_of_isFlat_yoneda (U V : BigFppfOver B S hS) (g : U ⟶ V)
 affine scheme-valued point of the target, is refined by a finite fpqc covering by affines, is
 an fpqc covering of schemes. -/
 theorem fpqc_of_yoneda_refinements {V : BigFppfOver B S hS} (W : PreZeroHypercover.{v} V)
-    (hflat : ∀ i, Flat ((BigFppfOver.toScheme B S hS).map (W.f i)))
+    (hflat : ∀ i, AlgebraicGeometry.Flat ((BigFppfOver.toScheme B S hS).map (W.f i)))
     (hrefine : ∀ (T : BigAffineFppf B S hS) (h : (BigAffineFppf.inclusion B S hS).obj T ⟶ V),
       ∃ R : PreZeroHypercover.{u + 1} T, Finite R.I₀ ∧
         Presieve.map (BigAffineFppf.toScheme B S hS) R.presieve₀ ∈
-          Scheme.fpqcPrecoverage ((BigAffineFppf.toScheme B S hS).obj T) ∧
+          AlgebraicGeometry.Scheme.fpqcPrecoverage ((BigAffineFppf.toScheme B S hS).obj T) ∧
         ∀ j, ∃ i, ∃ a : (BigAffineFppf.inclusion B S hS).obj (R.X j) ⟶ W.X i,
           a ≫ W.f i = (BigAffineFppf.inclusion B S hS).map (R.f j) ≫ h) :
     (W.map (BigFppfOver.toScheme B S hS)).presieve₀ ∈
-      Scheme.fpqcPrecoverage ((BigFppfOver.toScheme B S hS).obj V) := by
+      AlgebraicGeometry.Scheme.fpqcPrecoverage ((BigFppfOver.toScheme B S hS).obj V) := by
   classical
   let F := BigFppfOver.toScheme B S hS
   let A := BigAffineFppf.inclusion B S hS
-  have hqc : QuasiCompactCover (W.map F) := by
+  have hqc : AlgebraicGeometry.QuasiCompactCover (W.map F) := by
     constructor
     intro O hO
     have hm : B.Contains O.toScheme :=
@@ -183,15 +185,15 @@ theorem fpqc_of_yoneda_refinements {V : BigFppfOver B S hS} (W : PreZeroHypercov
     have ht : F.map t = O.ι := B.inclusion.map_preimage (X := B.obj hm) (Y := V.left) O.ι
     obtain ⟨R, hfin, hcov, hfac⟩ := hrefine T t
     let R' := R.map (BigAffineFppf.toScheme B S hS)
-    have hcov' : R'.presieve₀ ∈ Scheme.fpqcPrecoverage O.toScheme := by
+    have hcov' : R'.presieve₀ ∈ AlgebraicGeometry.Scheme.fpqcPrecoverage O.toScheme := by
       change (R.map (BigAffineFppf.toScheme B S hS)).presieve₀ ∈
-        Scheme.fpqcPrecoverage ((BigAffineFppf.toScheme B S hS).obj T)
+        AlgebraicGeometry.Scheme.fpqcPrecoverage ((BigAffineFppf.toScheme B S hS).obj T)
       rw [PreZeroHypercover.presieve₀_map]
       exact hcov
-    have hsurj := (Scheme.presieve₀_mem_precoverage_iff R').mp hcov'.2 |>.1
+    have hsurj := (AlgebraicGeometry.Scheme.presieve₀_mem_precoverage_iff R').mp hcov'.2 |>.1
     choose i a ha using hfac
     have : Finite R.I₀ := hfin
-    have (j : R.I₀) : IsAffine (R'.X j) := (R.X j).property
+    have (j : R.I₀) : AlgebraicGeometry.IsAffine (R'.X j) := (R.X j).property
     let k : (j : R.I₀) → R'.X j → F.obj V := fun j => R'.f j ≫ O.ι
     have hc : IsCompactOpenCovered k (O : Set (F.obj V)) := by
       refine .of_finite (fun j : R.I₀ => j) (fun _ => ⊤) (fun _ => isCompact_univ) ?_
@@ -205,15 +207,15 @@ theorem fpqc_of_yoneda_refinements {V : BigFppfOver B S hS} (W : PreZeroHypercov
         obtain ⟨j, y, hy⟩ := hsurj ⟨x, hx⟩
         exact ⟨j, y, congrArg Subtype.val hy⟩
     apply IsCompactOpenCovered.of_comp (a := i) k
-      (fun j => F.map (a j)) (fun _ => Scheme.Hom.continuous _) ?_
-      (fun _ => Scheme.Hom.continuous _) O.isOpen hc
+      (fun j => F.map (a j)) (fun _ => AlgebraicGeometry.Scheme.Hom.continuous _) ?_
+      (fun _ => AlgebraicGeometry.Scheme.Hom.continuous _) O.isOpen hc
     intro j
     have he := congrArg F.map (ha j)
     rw [Functor.map_comp, Functor.map_comp, ht] at he
     funext x
     exact congrArg (fun k : R'.X j ⟶ F.obj V => k x) he.symm
-  exact ⟨Scheme.presieve₀_mem_qcPrecoverage_iff.mpr hqc,
-    (Scheme.presieve₀_mem_precoverage_iff (W.map F)).mpr
+  exact ⟨AlgebraicGeometry.Scheme.presieve₀_mem_qcPrecoverage_iff.mpr hqc,
+    (AlgebraicGeometry.Scheme.presieve₀_mem_precoverage_iff (W.map F)).mpr
       ⟨fun x => by
         obtain ⟨O, hO, hx, -⟩ :=
           TopologicalSpace.Opens.isBasis_iff_nbhd.mp
@@ -231,7 +233,7 @@ theorem schemeCover_of_fpqcYoneda {I : Type v} (V : BigFppfOver B S hS)
     (T : I → BigFppfOver B S hS) (g : ∀ i, T i ⟶ V)
     (hg : IsFpqcCovering B S hS fun i ↦ yoneda.map (g i)) :
     ((⟨I, T, g⟩ : PreZeroHypercover V).map (BigFppfOver.toScheme B S hS)).presieve₀ ∈
-      Scheme.fpqcPrecoverage ((BigFppfOver.toScheme B S hS).obj V) := by
+      AlgebraicGeometry.Scheme.fpqcPrecoverage ((BigFppfOver.toScheme B S hS).obj V) := by
   apply fpqc_of_yoneda_refinements B S hS (⟨I, T, g⟩ : PreZeroHypercover V)
   · exact fun i ↦ flat_of_isFlat_yoneda B S hS (T i) V (g i) (hg.1 i)
   · intro A k
@@ -255,7 +257,7 @@ theorem exists_chart_fpqc_refinement {I : Type v} {X : AlgebraicSpaces B S hS}
       (∀ i, IsEtaleChart B S hS (Xᵢ i).obj (CostructuredArrow.mk (c i))) ∧
       Presieve.ofArrows (fun i ↦ (BigFppfOver.toScheme B S hS).obj (T i))
           (fun i ↦ (BigFppfOver.toScheme B S hS).map (g i)) ∈
-        Scheme.fpqcPrecoverage (etaleChartScheme B S hS V) ∧
+        AlgebraicGeometry.Scheme.fpqcPrecoverage (etaleChartScheme B S hS V) ∧
       ∀ i, yoneda.map (g i) ≫ V.obj.hom = c i ≫ (f i).hom := by
   classical
   let Vs : AlgebraicSpaces B S hS :=
@@ -307,11 +309,11 @@ underlying schemes of the site over `a`, the inverse image of `G|_V` along `g` i
 restriction `(a^*G)|_W` of the inverse image. -/
 abbrev ChartRestrictionBaseChange :=
   ∀ {X Z : AlgebraicSpaces B S hS} (a : X ⟶ Z)
-    (G : Modules.{u, u} B S hS Z.obj Z.property), G.IsQuasicoherentOnSite →
+    (G : Modules.{u, u} B S hS Z.obj Z.property), (SheafOfModules.IsQuasicoherentOnSite G) →
     ∀ (V : SmallEtale B S hS Z.obj) (W : SmallEtale B S hS X.obj)
       (g : W.obj.left ⟶ V.obj.left),
       yoneda.map g ≫ V.obj.hom = W.obj.hom ≫ a.hom →
-      ((Scheme.Modules.pullback ((BigFppfOver.toScheme B S hS).map g)).obj
+      ((AlgebraicGeometry.Scheme.Modules.pullback ((BigFppfOver.toScheme B S hS).map g)).obj
           (restrictToChart B S hS Z.property G V) ≅
         restrictToChart B S hS X.property ((modulePullback B S hS a).obj G) W)
 
@@ -324,7 +326,7 @@ noncomputable def chartRestrictionBaseChange : ChartRestrictionBaseChange B S hS
   fun a G hG V W g hg ↦ restrictToChartBaseChangeIso B S hS a G hG V W g hg
 
 /-- Local projectivity of a module on a scheme transports along an isomorphism. -/
-private theorem isLocallyProjective_of_iso {Y : Scheme.{u}} {M N : Y.Modules} (e : M ≅ N)
+private theorem isLocallyProjective_of_iso {Y : AlgebraicGeometry.Scheme.{u}} {M N : Y.Modules} (e : M ≅ N)
     (h : Scheme.Modules.IsLocallyProjective M) : Scheme.Modules.IsLocallyProjective N := by
   intro O hO
   let iM : Module Γ(Y, O) (M.val.obj (op O)) := (M.val.obj (op O)).isModule
@@ -344,7 +346,7 @@ universe of the structure rings"]
 theorem isFiniteType_of_pullback_fpqc
     {I : Type v} {X : AlgebraicSpaces B S hS} (Xᵢ : I → AlgebraicSpaces B S hS)
     (f : ∀ i, Xᵢ i ⟶ X) (F : Modules.{u, u} B S hS X.obj X.property)
-    (hF : F.IsQuasicoherentOnSite)
+    (hF : (SheafOfModules.IsQuasicoherentOnSite F))
     (hf : IsFpqcCovering B S hS fun i ↦ (f i).hom)
     (hft : ∀ (i : I) (W : SmallEtale B S hS (Xᵢ i).obj),
       (restrictToChart B S hS (Xᵢ i).property
@@ -353,7 +355,7 @@ theorem isFiniteType_of_pullback_fpqc
       (restrictToChart B S hS X.property F V).IsFiniteType := by
   intro V
   obtain ⟨T, c, g, hc, hcov, hsq⟩ := exists_chart_fpqc_refinement B S hS Xᵢ f hf V
-  refine _root_.AlgebraicGeometry.isFiniteType_of_pullback_fpqc
+  refine AlgebraicGeometry.isFiniteType_of_pullback_fpqc
     (restrictToChart B S hS X.property F V)
     (isQuasicoherent_restrictToChart B S hS X F hF V)
     (fun i ↦ (BigFppfOver.toScheme B S hS).obj (T i))
@@ -371,7 +373,7 @@ universe of the structure rings"]
 theorem isFlat_of_pullback_fpqc
     {I : Type v} {X : AlgebraicSpaces B S hS} (Xᵢ : I → AlgebraicSpaces B S hS)
     (f : ∀ i, Xᵢ i ⟶ X) (F : Modules.{u, u} B S hS X.obj X.property)
-    (hF : F.IsQuasicoherentOnSite)
+    (hF : (SheafOfModules.IsQuasicoherentOnSite F))
     (hf : IsFpqcCovering B S hS fun i ↦ (f i).hom)
     (hflat : ∀ (i : I) (W : SmallEtale B S hS (Xᵢ i).obj),
       SheafOfModules.IsFlat.{u, u, u, u} (O := (etaleChartScheme B S hS W).toRingedSpace.sheaf)
@@ -382,7 +384,7 @@ theorem isFlat_of_pullback_fpqc
         (restrictToChart B S hS X.property F V) := by
   intro V
   obtain ⟨T, c, g, hc, hcov, hsq⟩ := exists_chart_fpqc_refinement B S hS Xᵢ f hf V
-  refine @_root_.AlgebraicGeometry.isFlat_of_pullback_fpqc _ _ _
+  refine @AlgebraicGeometry.isFlat_of_pullback_fpqc _ _ _
     (fun i ↦ (BigFppfOver.toScheme B S hS).map (g i)) hcov
     (restrictToChart B S hS X.property F V)
     (isQuasicoherent_restrictToChart B S hS X F hF V) fun i ↦ ?_
@@ -407,7 +409,7 @@ theorem isLocallyProjective_of_pullback_fpqc
     IsLocallyProjective B S hS X.property F := by
   intro V
   obtain ⟨T, c, g, hc, hcov, hsq⟩ := exists_chart_fpqc_refinement B S hS Xᵢ f hf V
-  refine _root_.AlgebraicGeometry.isLocallyProjective_of_pullback_fpqc
+  refine AlgebraicGeometry.isLocallyProjective_of_pullback_fpqc
     (restrictToChart B S hS X.property F.obj V)
     (isQuasicoherent_restrictToChart B S hS X F.obj F.property V)
     (fun i ↦ (BigFppfOver.toScheme B S hS).obj (T i))
@@ -420,3 +422,4 @@ theorem isLocallyProjective_of_pullback_fpqc
 end AlgebraicGeometry.Space
 
 end
+end Stacks

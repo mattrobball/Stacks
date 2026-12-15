@@ -32,21 +32,23 @@ the geometric fibres, where every map involved is explicit.
 * [Stacks Project, Tag 0F6S](https://stacks.math.columbia.edu/tag/0F6S)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite TopologicalSpace
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite _root_.TopologicalSpace
 
-open scoped DirectSum
+open scoped _root_.DirectSum
 
 universe u v
 
 namespace AlgebraicGeometry.SmallEtale
+open scoped _root_.AlgebraicGeometry
 
 section OpenInclusionGerm
 
 variable (B : BigEtaleSite.{u}) {Y₁ Y Z : B.Scheme} (j : Y₁ ⟶ Y) (g : Y ⟶ Z)
-  [IsOpenImmersion (B.inclusion.map j)] [IsSeparated (B.inclusion.map g)]
-  [LocallyOfFiniteType (B.inclusion.map g)]
+  [AlgebraicGeometry.IsOpenImmersion (B.inclusion.map j)] [AlgebraicGeometry.IsSeparated (B.inclusion.map g)]
+  [AlgebraicGeometry.LocallyOfFiniteType (B.inclusion.map g)]
   (H : Sheaf (SmallEtale.topology B Y.obj Y.property) AddCommGrpCat.{max (u + 1) v})
   (s : GeometricPoint Z.obj)
 
@@ -125,13 +127,13 @@ public theorem etaleGerm_openInclusionShriekMap_eq_zero (V : SmallEtale B Z.obj 
   let ℓ := fiberPointLift B g s V w y
   let fst := B.inclusion.map (pullback.fst (baseChange B g V).obj.hom j)
   have hpb := (IsPullback.of_hasPullback (baseChange B g V).obj.hom j).map B.inclusion
-  have : IsOpenImmersion fst := MorphismProperty.of_isPullback hpb.flip inferInstance
+  have : AlgebraicGeometry.IsOpenImmersion fst := MorphismProperty.of_isPullback hpb.flip inferInstance
   have hr : Set.range ℓ.base ⊆ Set.range fst.base := by
     rintro _ ⟨p, rfl⟩
     rw [Subsingleton.elim p default]
     exact ⟨z, hz⟩
-  let r := IsOpenImmersion.lift fst ℓ hr
-  have hrl : r ≫ fst = ℓ := IsOpenImmersion.lift_fac _ _ _
+  let r := AlgebraicGeometry.IsOpenImmersion.lift fst ℓ hr
+  have hrl : r ≫ fst = ℓ := AlgebraicGeometry.IsOpenImmersion.lift_fac _ _ _
   have h1 : (r ≫ B.inclusion.map (pullback.snd (baseChange B g V).obj.hom j)) ≫
       B.inclusion.map j = y.val := by
     rw [Category.assoc, ← hpb.w, ← Category.assoc, hrl]
@@ -147,9 +149,9 @@ section Covariance
 
 variable (B : BigEtaleSite.{u}) {X Y Z X₁ Y₁ : B.Scheme} (f : X ⟶ Y) (g : Y ⟶ Z)
   (jX : X₁ ⟶ X) (f₁ : X₁ ⟶ Y₁) (jY : Y₁ ⟶ Y)
-  [IsSeparated (B.inclusion.map g)] [LocallyOfFiniteType (B.inclusion.map g)]
-  [LocallyOfFiniteType (B.inclusion.map f)] [LocallyQuasiFinite (B.inclusion.map f)]
-  [LocallyQuasiFinite (B.inclusion.map (f ≫ g))] [IsOpenImmersion (B.inclusion.map jX)]
+  [AlgebraicGeometry.IsSeparated (B.inclusion.map g)] [AlgebraicGeometry.LocallyOfFiniteType (B.inclusion.map g)]
+  [AlgebraicGeometry.LocallyOfFiniteType (B.inclusion.map f)] [AlgebraicGeometry.LocallyQuasiFinite (B.inclusion.map f)]
+  [AlgebraicGeometry.LocallyQuasiFinite (B.inclusion.map (f ≫ g))] [AlgebraicGeometry.IsOpenImmersion (B.inclusion.map jX)]
   (F : Sheaf (SmallEtale.topology B X.obj X.property) AddCommGrpCat.{max (u + 1) v})
 
 /-- The covariance map of Stacks 0F6S followed by `c'`, on the components of the germs at the
@@ -193,10 +195,10 @@ section BaseChangeGerm
 
 variable (B : BigEtaleSite.{u}) {X Y Z X₁ Y₁ : B.Scheme} (f : X ⟶ Y) (g : Y ⟶ Z)
   (jX : X₁ ⟶ X) (f₁ : X₁ ⟶ Y₁) (jY : Y₁ ⟶ Y) (sq : IsPullback jX f₁ f jY)
-  [IsSeparated (B.inclusion.map g)] [LocallyOfFiniteType (B.inclusion.map g)]
-  [LocallyOfFiniteType (B.inclusion.map f)] [LocallyQuasiFinite (B.inclusion.map f)]
-  [LocallyOfFiniteType (B.inclusion.map f₁)] [LocallyQuasiFinite (B.inclusion.map f₁)]
-  [IsOpenImmersion (B.inclusion.map jY)]
+  [AlgebraicGeometry.IsSeparated (B.inclusion.map g)] [AlgebraicGeometry.LocallyOfFiniteType (B.inclusion.map g)]
+  [AlgebraicGeometry.LocallyOfFiniteType (B.inclusion.map f)] [AlgebraicGeometry.LocallyQuasiFinite (B.inclusion.map f)]
+  [AlgebraicGeometry.LocallyOfFiniteType (B.inclusion.map f₁)] [AlgebraicGeometry.LocallyQuasiFinite (B.inclusion.map f₁)]
+  [AlgebraicGeometry.IsOpenImmersion (B.inclusion.map jY)]
   (F : Sheaf (SmallEtale.topology B X.obj X.property) AddCommGrpCat.{u + 1})
 
 /-- The extension by zero of Stacks 0F53 of the image of a section of `(jY ≫ g)_!(f₁_! F|_{X₁})`
@@ -298,17 +300,17 @@ section PartA
 
 variable (B : BigEtaleSite.{u}) {X Y Z X₁ Y₁ : B.Scheme} (f : X ⟶ Y) (g : Y ⟶ Z)
   (jX : X₁ ⟶ X) (f₁ : X₁ ⟶ Y₁) (jY : Y₁ ⟶ Y) (sq : IsPullback jX f₁ f jY)
-  [IsSeparated (B.inclusion.map g)] [LocallyOfFiniteType (B.inclusion.map g)]
-  [LocallyOfFiniteType (B.inclusion.map f)] [LocallyQuasiFinite (B.inclusion.map f)]
-  [LocallyQuasiFinite (B.inclusion.map (f ≫ g))] [IsOpenImmersion (B.inclusion.map jY)]
+  [AlgebraicGeometry.IsSeparated (B.inclusion.map g)] [AlgebraicGeometry.LocallyOfFiniteType (B.inclusion.map g)]
+  [AlgebraicGeometry.LocallyOfFiniteType (B.inclusion.map f)] [AlgebraicGeometry.LocallyQuasiFinite (B.inclusion.map f)]
+  [AlgebraicGeometry.LocallyQuasiFinite (B.inclusion.map (f ≫ g))] [AlgebraicGeometry.IsOpenImmersion (B.inclusion.map jY)]
   (F : Sheaf (SmallEtale.topology B X.obj X.property) AddCommGrpCat.{u + 1})
 
 /-- Part (a) of Stacks 0F79, with the finiteness and separation conditions on the restricted
 morphisms supplied as instances. -/
-public theorem sepCompShriekMap_openCovariance_of_instances [IsOpenImmersion (B.inclusion.map jX)]
-    [LocallyOfFiniteType (B.inclusion.map f₁)] [LocallyQuasiFinite (B.inclusion.map f₁)]
-    [IsSeparated (B.inclusion.map (jY ≫ g))] [LocallyOfFiniteType (B.inclusion.map (jY ≫ g))]
-    [LocallyQuasiFinite (B.inclusion.map (f₁ ≫ jY ≫ g))] (hcomp : jX ≫ f ≫ g = f₁ ≫ jY ≫ g) :
+public theorem sepCompShriekMap_openCovariance_of_instances [AlgebraicGeometry.IsOpenImmersion (B.inclusion.map jX)]
+    [AlgebraicGeometry.LocallyOfFiniteType (B.inclusion.map f₁)] [AlgebraicGeometry.LocallyQuasiFinite (B.inclusion.map f₁)]
+    [AlgebraicGeometry.IsSeparated (B.inclusion.map (jY ≫ g))] [AlgebraicGeometry.LocallyOfFiniteType (B.inclusion.map (jY ≫ g))]
+    [AlgebraicGeometry.LocallyQuasiFinite (B.inclusion.map (f₁ ≫ jY ≫ g))] (hcomp : jX ≫ f ≫ g = f₁ ≫ jY ≫ g) :
     (openCovarianceShriekMap.{u, u + 1} B jX (f ≫ g)).app F ≫ sepCompShriekMap.{u, u + 1} B f g F =
       eqToHom (congrArg (fun G => G.obj ((openRestriction.{u, u + 1} B jX).obj F))
         (fShriekFunctor_congr.{u, u + 1} B hcomp)) ≫
@@ -398,14 +400,14 @@ equals the composite of `c'` for `f₁` and `jY ≫ g`,
 and the extension by zero `(jY ≫ g)_!((f_! F)|_{Y₁}) ⟶ g_!(f_! F)` of Stacks 0F53. -/
 @[stacks 0F79 "part (a), compatibility with covariance for open embeddings, Remarks 0F53, 0F6S"]
 public theorem sepCompShriekMap_openCovariance :
-    letI : IsOpenImmersion (B.inclusion.map jX) :=
+    letI : AlgebraicGeometry.IsOpenImmersion (B.inclusion.map jX) :=
       MorphismProperty.of_isPullback (sq.flip.map B.inclusion) inferInstance
     letI := locallyOfFiniteType_of_isPullback B jX f₁ f jY sq
     letI := locallyQuasiFinite_of_isPullback B jX f₁ f jY sq
-    letI : IsSeparated (B.inclusion.map (jY ≫ g)) := by
+    letI : AlgebraicGeometry.IsSeparated (B.inclusion.map (jY ≫ g)) := by
       rw [Functor.map_comp]
       infer_instance
-    letI : LocallyQuasiFinite (B.inclusion.map (f₁ ≫ jY ≫ g)) := by
+    letI : AlgebraicGeometry.LocallyQuasiFinite (B.inclusion.map (f₁ ≫ jY ≫ g)) := by
       rw [show f₁ ≫ jY ≫ g = jX ≫ f ≫ g by rw [← Category.assoc, ← sq.w, Category.assoc]]
       infer_instance
     (openCovarianceShriekMap.{u, u + 1} B jX (f ≫ g)).app F ≫ sepCompShriekMap.{u, u + 1} B f g F =
@@ -417,14 +419,14 @@ public theorem sepCompShriekMap_openCovariance :
         ((fShriekBaseChangeNatIso.{u} B jX f₁ f jY sq).inv.app F) ≫
       (openInclusionShriekMap.{u, u + 1} B jY g ((fShriekFunctor.{u, u + 1} B f).obj F)).val := by
   have hcomp : jX ≫ f ≫ g = f₁ ≫ jY ≫ g := by rw [← Category.assoc, sq.w, Category.assoc]
-  have : IsOpenImmersion (B.inclusion.map jX) :=
+  have : AlgebraicGeometry.IsOpenImmersion (B.inclusion.map jX) :=
     MorphismProperty.of_isPullback (sq.flip.map B.inclusion) inferInstance
   have := locallyOfFiniteType_of_isPullback B jX f₁ f jY sq
   have := locallyQuasiFinite_of_isPullback B jX f₁ f jY sq
-  have : IsSeparated (B.inclusion.map (jY ≫ g)) := by
+  have : AlgebraicGeometry.IsSeparated (B.inclusion.map (jY ≫ g)) := by
     rw [Functor.map_comp]
     infer_instance
-  have : LocallyQuasiFinite (B.inclusion.map (f₁ ≫ jY ≫ g)) := by
+  have : AlgebraicGeometry.LocallyQuasiFinite (B.inclusion.map (f₁ ≫ jY ≫ g)) := by
     rw [← hcomp]
     infer_instance
   exact sepCompShriekMap_openCovariance_of_instances B f g jX f₁ jY sq F hcomp
@@ -434,3 +436,4 @@ end PartA
 end AlgebraicGeometry.SmallEtale
 
 end
+end Stacks

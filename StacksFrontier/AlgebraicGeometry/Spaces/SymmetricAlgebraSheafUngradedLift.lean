@@ -98,15 +98,17 @@ to it is.
 * [Stacks Project, Tag 086Z](https://stacks.math.columbia.edu/tag/086Z)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space.SymAlgSheaf
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     (W : AlgebraicSpaces B S hS) (𝒜 : AlgebraSheaf.{u, u} B S hS W.obj W.property)
 
 /-! ### An algebra sheaf as a degenerately graded algebra -/
@@ -396,3 +398,4 @@ end Lift
 end AlgebraicGeometry.Space.SymAlgSheaf
 
 end
+end Stacks

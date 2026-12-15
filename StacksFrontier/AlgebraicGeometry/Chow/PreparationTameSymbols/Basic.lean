@@ -41,6 +41,7 @@ stated regularity conditions.
 
 @[expose] public section
 
+namespace Stacks
 universe u v
 
 namespace AlgebraicGeometry
@@ -228,3 +229,4 @@ public theorem exists_bound_factorization_exponent_of_finite_extension
   bound_factorization_exponent_via_dvr R ha hb ha_mem
 
 end AlgebraicGeometry
+end Stacks

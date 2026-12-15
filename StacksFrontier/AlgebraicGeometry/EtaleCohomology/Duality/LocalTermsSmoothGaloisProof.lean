@@ -46,7 +46,7 @@ invariants and cocycles of `I` transfer
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits AlgebraicGeometry AlgebraicGeometry.SmallEtale
+open CategoryTheory CategoryTheory.Limits AlgebraicGeometry _root_.Stacks.AlgebraicGeometry.SmallEtale
 open AlgebraicGeometry.Scheme IsLocalRing Stacks.Frobenius
 open scoped Matrix
 
@@ -57,7 +57,7 @@ namespace Stacks.EtaleCohomology
 -- Hom types must resolve `Quiver Scheme` through the category structure.
 attribute [-instance] CategoryTheory.catToReflQuiver
 
-attribute [local instance] GeometricPoint.residueFieldAlgebra
+attribute [local instance] AlgebraicGeometry.GeometricPoint.residueFieldAlgebra
 
 /-- **The Galois modules at the points at infinity of a smooth compactification are governed by
 inertia groups** (Weil II 1.8, the boundary part of Stacks 03VH). -/
@@ -70,10 +70,10 @@ theorem LAdicSheaf.smoothBoundaryGaloisInput : LAdicSheaf.SmoothBoundaryGaloisIn
   let Xb : Scheme.{u} := j.obj.right.left
   let fb : Xb ⟶ Spec (.of k) := j.obj.right.hom
   have : IsProper fb := j.property.2
-  have : IsCurve kbar (pullback.snd fb (specAlgebraMap k kbar)) := iYc
+  have : AlgebraicGeometry.IsCurve kbar (pullback.snd fb (specAlgebraMap k kbar)) := iYc
   have : Smooth (pullback.snd fb (specAlgebraMap k kbar)) := iYs
   obtain ⟨hXc, hXs⟩ := isCurve_and_smooth_of_fieldBaseChange kbar fb
-  have : IsIntegral Xb := hXc.toIsVariety.toIsIntegral
+  have : AlgebraicGeometry.IsIntegral Xb := hXc.toIsVariety.toIsIntegral
   have hdim : topologicalKrullDim Xb = 1 := hXc.topologicalKrullDim_eq_one
   let jV : V.obj ⟶ Xb := j.obj.hom.left
   have : IsOpenImmersion jV := j.property.1
@@ -92,12 +92,12 @@ theorem LAdicSheaf.smoothBoundaryGaloisInput : LAdicSheaf.SmoothBoundaryGaloisIn
   let A : Type u := Xb.presheaf.stalk y
   let iAK : Algebra A K := (curveLocalRingToFunctionField jV hy).hom.toAlgebra
   have : IsFractionRing A K := isFractionRing_curveLocalRingToFunctionField jV hy
-  have : IsDiscreteValuationRing A := IsCurve.isDiscreteValuationRing_stalk k fb hyg
+  have : IsDiscreteValuationRing A := AlgebraicGeometry.IsCurve.isDiscreteValuationRing_stalk k fb hyg
   have hfin : Finite (ResidueField A) := finite_residueField fb y
     (Stacks.AlgebraicGeometry.AmpleDimensionOne.isClosed_singleton_of_ne_genericPoint Xb hdim hyg)
   have hchar : ℓ ≠ ringChar (ResidueField A) := by
     have : CharP (ResidueField A) p :=
-      charP_of_injective_ringHom (fieldToResidue fb y).hom.injective p
+      charP_of_injective_ringHom (AlgebraicGeometry.fieldToResidue fb y).hom.injective p
     rwa [ringChar.eq (ResidueField A) p]
   have hsep : ∃ a : Γ(V.obj, ⊤), (V.obj.evaluation ⊤ (genericPoint V.obj) trivial).hom a ∉
       Set.range (algebraMap A K) := by
@@ -119,9 +119,9 @@ theorem LAdicSheaf.smoothBoundaryGaloisInput : LAdicSheaf.SmoothBoundaryGaloisIn
   let j' : Vk ⟶ Y := fieldBaseChangeMap j.obj.hom kbar
   let prV : Vk ⟶ V.obj := fieldBaseChangeProj (Over.mk f) kbar
   have : Small.{u} ({Y, Xb, Vk} : Set Scheme.{u}) := inferInstance
-  let B' : BigEtaleSite.{u} := BigEtaleSite.ofSet ({Y, Xb, Vk} : Set Scheme.{u})
-  have hY : B'.Contains Y := BigEtaleSite.contains_ofSet _ (by simp)
-  have hXb : B'.Contains Xb := BigEtaleSite.contains_ofSet _ (by simp)
+  let B' : AlgebraicGeometry.BigEtaleSite.{u} := AlgebraicGeometry.BigEtaleSite.ofSet ({Y, Xb, Vk} : Set Scheme.{u})
+  have hY : B'.Contains Y := AlgebraicGeometry.BigEtaleSite.contains_ofSet _ (by simp)
+  have hXb : B'.Contains Xb := AlgebraicGeometry.BigEtaleSite.contains_ofSet _ (by simp)
   have : IsOpenImmersion j' :=
     have : MorphismProperty.IsStableUnderComposition @IsOpenImmersion.{u} :=
       MorphismProperty.IsMultiplicative.toIsStableUnderComposition
@@ -139,30 +139,30 @@ theorem LAdicSheaf.smoothBoundaryGaloisInput : LAdicSheaf.SmoothBoundaryGaloisIn
   obtain ⟨hHdom, hHdvr, ϖ, hϖ, eK, heK⟩ :=
     exists_strictHenselizationBaseChange_iso_of_isCurve fY j' B' hY s hs'
   -- the strict henselization `H = 𝒪^{sh}_{X̄_k̄,s̄}` and its fraction field `K^{sh}`
-  let H := etaleLocalRing B' Y hY s
+  let H := AlgebraicGeometry.etaleLocalRing B' Y hY s
   let Ksh := Localization.Away ϖ
-  have hfr : IsFractionRing H Ksh := isFractionRing_localizationAway_of_irreducible H hϖ
+  have hfr : IsFractionRing H Ksh := AlgebraicGeometry.isFractionRing_localizationAway_of_irreducible H hϖ
   let : Field Ksh := IsFractionRing.toField H
   have : Small.{u} ({Spec (.of Ksh)} : Set Scheme.{u}) := inferInstance
-  let B'' : BigEtaleSite.{u} := BigEtaleSite.ofSet ({Spec (.of Ksh)} : Set Scheme.{u})
-  have hK : B''.Contains (Spec (.of Ksh)) := BigEtaleSite.contains_ofSet _ (by simp)
+  let B'' : AlgebraicGeometry.BigEtaleSite.{u} := AlgebraicGeometry.BigEtaleSite.ofSet ({Spec (.of Ksh)} : Set Scheme.{u})
+  have hK : B''.Contains (Spec (.of Ksh)) := AlgebraicGeometry.BigEtaleSite.contains_ofSet _ (by simp)
   -- `X̄_k̄ ⟶ X̄` is weakly étale, so `𝒪^{sh}_{X̄,s̄} ≅ H` (Stacks 094Z)
   let x0 : Y := s.hom.base (closedPoint s.residueField)
   have hW : WeaklyEtale pr := by
     have := weaklyEtale_specAlgebraMap k kbar
     exact inferInstanceAs (WeaklyEtale (pullback.fst fb (specAlgebraMap k kbar)))
-  let HX := etaleLocalRing B' Xb hXb (s.map pr)
-  let g : HX →+* H := etaleLocalRingHom B' hY hXb pr s
-  let iXH : Algebra (Xb.presheaf.stalk (pr x0)) HX := etaleLocalRingAlgebra B' Xb hXb (s.map pr)
+  let HX := AlgebraicGeometry.etaleLocalRing B' Xb hXb (s.map pr)
+  let g : HX →+* H := AlgebraicGeometry.etaleLocalRingHom B' hY hXb pr s
+  let iXH : Algebra (Xb.presheaf.stalk (pr x0)) HX := AlgebraicGeometry.etaleLocalRingAlgebra B' Xb hXb (s.map pr)
   have : IsLocalHom (algebraMap (Xb.presheaf.stalk (pr x0)) HX) :=
-    isLocalHom_algebraMap_etaleLocalRing B' Xb hXb (s.map pr)
+    AlgebraicGeometry.isLocalHom_algebraMap_etaleLocalRing B' Xb hXb (s.map pr)
   have hsc : IsSepClosure (ResidueField (Xb.presheaf.stalk (pr x0))) (ResidueField HX) :=
-    isSepClosure_residueField_etaleLocalRing B' Xb hXb (s.map pr)
+    AlgebraicGeometry.isSepClosure_residueField_etaleLocalRing B' Xb hXb (s.map pr)
   have hbij : Function.Bijective g := by
-    have : IsHenselization (Xb.presheaf.stalk (pr x0)) (ResidueField HX) HX :=
-      isHenselization_etaleLocalRing B' Xb hXb (s.map pr)
-    exact (weaklyEtale_iff_strictHenselizationMap_bijective pr).mp hW x0 HX H (ResidueField.map g)
-      g inferInstance (etaleLocalRingHom_comp_fromLocalRing B' hY hXb pr s)
+    have : IsLocalRing.IsHenselization (Xb.presheaf.stalk (pr x0)) (ResidueField HX) HX :=
+      AlgebraicGeometry.isHenselization_etaleLocalRing B' Xb hXb (s.map pr)
+    exact (AlgebraicGeometry.weaklyEtale_iff_strictHenselizationMap_bijective pr).mp hW x0 HX H (ResidueField.map g)
+      g inferInstance (AlgebraicGeometry.etaleLocalRingHom_comp_fromLocalRing B' hY hXb pr s)
       (RingHom.ext fun a => (ResidueField.map_residue g a).symm)
   let gE : HX ≃+* H := RingEquiv.ofBijective g hbij
   -- `H` as a strict henselization of `A`
@@ -173,17 +173,17 @@ theorem LAdicSheaf.smoothBoundaryGaloisInput : LAdicSheaf.SmoothBoundaryGaloisIn
   let eAc : A ≃+* Xb.presheaf.stalk (pr x0) :=
     (Xb.presheaf.stalkCongr (Inseparable.of_eq hy0)).commRingCatIsoToRingEquiv
   let iAH : Algebra A H :=
-    ((structureSheafStalkFromLocalRing B' Y hY s).comp
+    ((AlgebraicGeometry.structureSheafStalkFromLocalRing B' Y hY s).comp
       ((pr.stalkMap x0).hom.comp eAc.toRingHom)).toAlgebra
   have halgH : ∀ a : A, algebraMap A H a = g (algebraMap _ HX (eAc a)) := fun a =>
-    (RingHom.congr_fun (etaleLocalRingHom_comp_fromLocalRing B' hY hXb pr s) (eAc a)).symm
+    (RingHom.congr_fun (AlgebraicGeometry.etaleLocalRingHom_comp_fromLocalRing B' hY hXb pr s) (eAc a)).symm
   have : IsLocalHom (algebraMap A H) := ⟨fun a ha => by
     rw [halgH] at ha
     exact (isUnit_map_iff eAc a).mp (isUnit_of_map_unit _ _ (isUnit_of_map_unit g _ ha))⟩
   have hInd : StacksDraft.IndEtale A H :=
     StacksDraft.indEtale_of_equiv eAc.symm gE
       (fun a => by rw [halgH, RingEquiv.apply_symm_apply]; rfl)
-      (indEtale_etaleLocalRing B' Xb hXb (s.map pr))
+      (AlgebraicGeometry.indEtale_etaleLocalRing B' Xb hXb (s.map pr))
   have : IsSepClosure (ResidueField A) (ResidueField H) := by
     have he1 : (algebraMap (ResidueField A) (ResidueField H)).comp
         ((ResidueField.mapEquiv eAc).symm : ResidueField (Xb.presheaf.stalk (pr x0)) →+*
@@ -192,8 +192,8 @@ theorem LAdicSheaf.smoothBoundaryGaloisInput : LAdicSheaf.SmoothBoundaryGaloisIn
           ResidueField HX →+* ResidueField H).comp
           (algebraMap (ResidueField (Xb.presheaf.stalk (pr x0))) (ResidueField HX)) := by
       refine RingHom.ext fun z => ?_
-      obtain ⟨a, rfl⟩ := residue_surjective z
-      have h1 : (ResidueField.mapEquiv eAc).symm (residue _ a) = residue A (eAc.symm a) :=
+      obtain ⟨a, rfl⟩ := IsLocalRing.residue_surjective z
+      have h1 : (ResidueField.mapEquiv eAc).symm (IsLocalRing.residue _ a) = IsLocalRing.residue A (eAc.symm a) :=
         ResidueField.map_residue _ _
       simp only [RingHom.comp_apply, RingHom.coe_coe, h1, ResidueField.algebraMap_residue,
         halgH, RingEquiv.apply_symm_apply]
@@ -239,10 +239,10 @@ theorem LAdicSheaf.smoothBoundaryGaloisInput : LAdicSheaf.SmoothBoundaryGaloisIn
     have : IsScalarTower K Ksh Ω :=
       IsScalarTower.of_algebraMap_eq fun z => (RingHom.congr_fun hγ z).symm
     exact Algebra.IsAlgebraic.tower_top (K := K) (L := Ksh)
-  let t : GeometricPoint (Spec (.of Ksh)) := ⟨Ω, Spec.map (CommRingCat.ofHom ι')⟩
+  let t : AlgebraicGeometry.GeometricPoint (Spec (.of Ksh)) := ⟨Ω, Spec.map (CommRingCat.ofHom ι')⟩
   have ht : t.IsAlgebraic := isAlgebraic_specMap_geometricPoint ι' halg
   -- `t̄` lies over the geometric generic point of `V`
-  let hK0 : Spec (.of Ksh) ⟶ Vk := eK.inv ≫ strictHenselizationBaseChangeToSource B' hY j' s
+  let hK0 : Spec (.of Ksh) ⟶ Vk := eK.inv ≫ AlgebraicGeometry.strictHenselizationBaseChangeToSource B' hY j' s
   have hcongr : ∀ {a b : Xb} (h : a = b),
       Spec.map (Xb.presheaf.stalkCongr (Inseparable.of_eq h)).hom ≫ Xb.fromSpecStalk a =
         Xb.fromSpecStalk b := by
@@ -251,10 +251,10 @@ theorem LAdicSheaf.smoothBoundaryGaloisInput : LAdicSheaf.SmoothBoundaryGaloisIn
     rw [TopCat.Presheaf.stalkCongr_hom, TopCat.Presheaf.stalkSpecializes_refl, Spec.map_id,
       Category.id_comp]
   have h4 : t.hom ≫ Spec.map (CommRingCat.ofHom (algebraMap H Ksh)) ≫
-      strictHenselizationToBase B' Y hY s ≫ pr =
+      AlgebraicGeometry.strictHenselizationToBase B' Y hY s ≫ pr =
       Spec.map (curveLocalRingToFunctionField jV hy ≫ CommRingCat.ofHom (algebraMap K Ω)) ≫
         Xb.fromSpecStalk y := by
-    rw [strictHenselizationToBase, Category.assoc, ← Scheme.SpecMap_stalkMap_fromSpecStalk,
+    rw [AlgebraicGeometry.strictHenselizationToBase, Category.assoc, ← Scheme.SpecMap_stalkMap_fromSpecStalk,
       ← hcongr hy0]
     simp only [t, ← Spec.map_comp_assoc]
     congr 2
@@ -263,7 +263,7 @@ theorem LAdicSheaf.smoothBoundaryGaloisInput : LAdicSheaf.SmoothBoundaryGaloisIn
   have hxg : (t.hom ≫ hK0) ≫ prV = Spec.map (CommRingCat.ofHom (algebraMap K Ω)) ≫
       V.obj.fromSpecResidueField (genericPoint V.obj) := by
     rw [← cancel_mono jV]
-    have h1 : eK.inv ≫ pullback.snd j' (strictHenselizationToBase B' Y hY s) =
+    have h1 : eK.inv ≫ pullback.snd j' (AlgebraicGeometry.strictHenselizationToBase B' Y hY s) =
         Spec.map (CommRingCat.ofHom (algebraMap H Ksh)) := by
       rw [← heK, Iso.inv_hom_id_assoc]
     have h2 : prV ≫ jV = j' ≫ pr := (fieldBaseChangeMap_comp_fst j.obj.hom kbar).symm
@@ -276,18 +276,18 @@ theorem LAdicSheaf.smoothBoundaryGaloisInput : LAdicSheaf.SmoothBoundaryGaloisIn
     exact rfl
   -- the residue field at the point of `Spec K^{sh}` is `K^{sh}`
   let κt := (Spec (.of Ksh)).residueField (t.hom default)
-  let iκΩ : Algebra κt Ω := GeometricPoint.residueFieldAlgebra t
+  let iκΩ : Algebra κt Ω := AlgebraicGeometry.GeometricPoint.residueFieldAlgebra t
   let ψ0 := (Spec (.of Ksh)).fromSpecResidueField (t.hom default)
   let ζ : Ksh →+* κt := (Spec.preimage ψ0).hom
-  have hζ : (GeometricPoint.residueFieldHom t).comp ζ = ι' := by
-    have h := GeometricPoint.specMap_residueFieldHom_comp_fromSpecResidueField t
-    have h' : Spec.map (CommRingCat.ofHom ζ ≫ CommRingCat.ofHom (GeometricPoint.residueFieldHom t))
+  have hζ : (AlgebraicGeometry.GeometricPoint.residueFieldHom t).comp ζ = ι' := by
+    have h := AlgebraicGeometry.GeometricPoint.specMap_residueFieldHom_comp_fromSpecResidueField t
+    have h' : Spec.map (CommRingCat.ofHom ζ ≫ CommRingCat.ofHom (AlgebraicGeometry.GeometricPoint.residueFieldHom t))
         = Spec.map (CommRingCat.ofHom ι') := by
       rw [Spec.map_comp, CommRingCat.ofHom_hom, Spec.map_preimage]
       exact h
     exact congrArg CommRingCat.Hom.hom (Spec.map_injective h')
   have hζs : Function.Surjective ζ := by
-    have := isIso_fromSpecResidueField_of_field Ksh (t.hom default)
+    have := AlgebraicGeometry.isIso_fromSpecResidueField_of_field Ksh (t.hom default)
     have : IsIso (Spec.preimage ψ0) :=
       ⟨Spec.preimage (inv ψ0), Spec.map_injective (by simp [Spec.map_comp]),
         Spec.map_injective (by simp [Spec.map_comp])⟩
@@ -304,7 +304,7 @@ theorem LAdicSheaf.smoothBoundaryGaloisInput : LAdicSheaf.SmoothBoundaryGaloisIn
     · rintro ⟨e, he, rfl⟩
       obtain ⟨w, rfl⟩ : e ∈ Set.range ι := hιrange ▸ he
       exact ⟨ζ w, RingHom.congr_fun hζ w⟩
-  let ψ : GeometricPoint.absoluteGaloisGroup t ≃ₜ P.inertia Gal(L / K) :=
+  let ψ : AlgebraicGeometry.GeometricPoint.absoluteGaloisGroup t ≃ₜ P.inertia Gal(L / K) :=
     (sepClosureAutHomeomorphFixingSubgroup E hE).trans
       (Homeomorph.setCongr (congrArg (fun G : Subgroup Gal(L / K) => (G : Set Gal(L / K)))
         (IsIntegralClosure.fixingSubgroup_inertiaFixedField A K L P)))
@@ -312,21 +312,21 @@ theorem LAdicSheaf.smoothBoundaryGaloisInput : LAdicSheaf.SmoothBoundaryGaloisIn
   have hψ : ∀ g g', ψ (g * g') = ψ g * ψ g' := fun g g' =>
     Subtype.ext ((hψv _).trans ((sepClosureAutToGal E hE).map_mul g g'))
   -- the Galois module of the level and the action through `ρ₀`
-  let xbar := (algebraicClosureGeometricPoint K Ω).map
+  let xbar := (AlgebraicGeometry.algebraicClosureGeometricPoint K Ω).map
     (V.obj.fromSpecResidueField (genericPoint V.obj))
-  let pth : finiteEtaleFiberFunctor ((t.map hK0).map prV) ≅ finiteEtaleFiberFunctor xbar :=
-    eqToIso (congrArg (fun f => finiteEtaleFiberFunctor (⟨Ω, f⟩ : GeometricPoint V.obj)) hxg)
+  let pth : AlgebraicGeometry.finiteEtaleFiberFunctor ((t.map hK0).map prV) ≅ AlgebraicGeometry.finiteEtaleFiberFunctor xbar :=
+    eqToIso (congrArg (fun f => AlgebraicGeometry.finiteEtaleFiberFunctor (⟨Ω, f⟩ : AlgebraicGeometry.GeometricPoint V.obj)) hxg)
   obtain ⟨Θ, hΘ⟩ := exists_levelPullbackGaloisModule_addEquiv B V xbar ρ₀ hρ₀ prV hK0 B'' hK t n pth
-  have hΘ' : ∀ (σ : GeometricPoint.absoluteGaloisGroup t) v,
+  have hΘ' : ∀ (σ : AlgebraicGeometry.GeometricPoint.absoluteGaloisGroup t) v,
       Θ (((levelPullbackGaloisModule B V xbar ρ₀ hρ₀ prV hK0 B'' hK t n).obj.obj.ρ σ).asHom v) =
         (PadicInt.toZModPow (n + 1)).mapMatrix
-          ((ρ₀.comp (galoisToFundamentalGroup V.obj L Ω).toMonoidHom) (ψ σ : Gal(L / K)) :
+          ((ρ₀.comp (AlgebraicGeometry.galoisToFundamentalGroup V.obj L Ω).toMonoidHom) (ψ σ : Gal(L / K)) :
             Matrix (Fin r) (Fin r) ℤ_[ℓ]) *ᵥ Θ v := by
     intro σ v
     have : IsAlgClosure κt Ω := ht
     have : Normal κt Ω := IsAlgClosure.normal _ _
     let τ : Ω ≃ₐ[κt] Ω := AlgEquiv.liftNormal σ Ω
-    have hτσ : ∀ a : GeometricPoint.separableClosure t, (σ a : Ω) = τ (a : Ω) := fun a =>
+    have hτσ : ∀ a : AlgebraicGeometry.GeometricPoint.separableClosure t, (σ a : Ω) = τ (a : Ω) := fun a =>
       (AlgEquiv.liftNormal_commutes σ Ω a).symm
     let α : t.source ≅ t.source :=
       Scheme.Spec.mapIso (RingEquiv.toCommRingCatIso τ.toRingEquiv).op
@@ -353,11 +353,11 @@ theorem LAdicSheaf.smoothBoundaryGaloisInput : LAdicSheaf.SmoothBoundaryGaloisIn
         V.obj.fromSpecResidueField (genericPoint V.obj)) = _
       rw [hspec, ← hxg, ← Category.assoc, ← Category.assoc, hαt]
       exact hxg
-    have hσ : etaleFundamentalGroupMulEquiv pth
-        (GeometricPoint.sourceAutElement (S := V.obj) ((t.map hK0).map prV) α
+    have hσ : AlgebraicGeometry.etaleFundamentalGroupMulEquiv pth
+        (AlgebraicGeometry.GeometricPoint.sourceAutElement (S := V.obj) ((t.map hK0).map prV) α
           (comp_map_map_hom_eq prV hK0 t hαt)) =
-        galoisToFundamentalGroup V.obj L Ω (τK.restrictNormal L) := by
-      rw [galoisToFundamentalGroup_restrictNormal_eq_sourceAutElement V.obj L Ω τK hαx]
+        AlgebraicGeometry.galoisToFundamentalGroup V.obj L Ω (τK.restrictNormal L) := by
+      rw [AlgebraicGeometry.galoisToFundamentalGroup_restrictNormal_eq_sourceAutElement V.obj L Ω τK hαx]
       refine (etaleFundamentalGroupMulEquiv_eqToIso_sourceAutElement (S := V.obj) hxg α _).trans ?_
       exact GeometricPoint.sourceAutElement_congr (S := V.obj) xbar hspec.symm _
     have hψσ : (ψ σ : Gal(L / K)) = τK.restrictNormal L := by
@@ -367,11 +367,11 @@ theorem LAdicSheaf.smoothBoundaryGaloisInput : LAdicSheaf.SmoothBoundaryGaloisIn
       exact hτσ _
     exact (hΘ σ τ hτσ α hα hαt v).trans
       ((congrArg (fun γ => levelRepresentation ρ₀ (n + 1) γ (Θ v))
-        (hσ.trans (congrArg (galoisToFundamentalGroup V.obj L Ω) hψσ.symm))).trans
+        (hσ.trans (congrArg (AlgebraicGeometry.galoisToFundamentalGroup V.obj L Ω) hψσ.symm))).trans
         (levelRepresentation_apply ρ₀ (n + 1) _ _))
   exact ⟨B', hY, Ksh, inferInstance, eK, B'', hK, t, galoisInvariants_and_cocycles_killed_of_inertia
     (levelPullbackGaloisModule B V xbar ρ₀ hρ₀ prV hK0 B'' hK t n) (P.inertia Gal(L / K)) ψ hψ
-    (ρ₀.comp (galoisToFundamentalGroup V.obj L Ω).toMonoidHom) n e Θ hΘ' he⟩
+    (ρ₀.comp (AlgebraicGeometry.galoisToFundamentalGroup V.obj L Ω).toMonoidHom) n e Θ hΘ' he⟩
 
 /-- **The boundary stalks of the levels of `ℱ_ρ` are bounded for a smooth compactification**: the
 input `Stacks.EtaleCohomology.LAdicSheaf.LocalTermsSmoothBoundaryStalkInput` of

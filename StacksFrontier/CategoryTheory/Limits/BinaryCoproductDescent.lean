@@ -42,6 +42,7 @@ hypothesis of the case form is what a caller can supply and the conclusion of th
 chosen-pullback form is what is convenient to prove.
 -/
 
+namespace Stacks
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits
@@ -119,3 +120,4 @@ theorem exists_lift_of_coprod_cases [HasPullbacks C] {X Y T R A B : C} (f : T ‚ü
 end CategoryTheory.Limits
 
 end
+end Stacks

@@ -169,7 +169,7 @@ open Stacks.Flatness.FactorizationCriterion in
 finitely presented `R`-module `P` factors through a free finite `R`-module: there are `k : ℕ` and
 maps `h : P → (Fin k →₀ R)` and `g : (Fin k →₀ R) → M` with `f = g ∘ h`. -/
 @[stacks 058E]
-public theorem Module.Flat.iff_exists_factorization_of_finitePresentation {R : Type u} {M : Type v}
+public theorem _root_.Stacks.Module.Flat.iff_exists_factorization_of_finitePresentation {R : Type u} {M : Type v}
     [CommRing R] [AddCommGroup M] [Module R M] :
     Module.Flat R M ↔ ∀ ⦃P : Type u⦄ [AddCommGroup P] [Module R P]
       [Module.FinitePresentation R P] (f : P →ₗ[R] M),
@@ -247,7 +247,7 @@ open Stacks.Flatness.LiftingCriterion in
 `R`-module `P` and every surjection `φ : N → M` of `R`-modules the induced map
 `Hom_R(P, N) → Hom_R(P, M)`, postcomposition with `φ`, is surjective. -/
 @[stacks 058F]
-public theorem Module.Flat.iff_surjective_compRight_of_finitePresentation {R : Type u} [CommRing R]
+public theorem _root_.Stacks.Module.Flat.iff_surjective_compRight_of_finitePresentation {R : Type u} [CommRing R]
     [Small.{v} R] {M : Type v} [AddCommGroup M] [Module R M] :
     Module.Flat R M ↔
       ∀ (P : Type v) [AddCommGroup P] [Module R P] [Module.FinitePresentation R P]
@@ -259,7 +259,7 @@ public theorem Module.Flat.iff_surjective_compRight_of_finitePresentation {R : T
     obtain ⟨t, ht⟩ := Module.projective_lifting_property φ h₃ hφ
     exact ⟨t ∘ₗ h₂, by ext x; simp [← ht]⟩
   · intro H
-    rw [Module.Flat.iff_exists_factorization_of_finitePresentation]
+    rw [Stacks.Module.Flat.iff_exists_factorization_of_finitePresentation]
     intro P _ _ _ f
     obtain ⟨g, hg⟩ := exists_lift_linearCombination H f
     obtain ⟨k, h, j, hj⟩ := exists_factorization_finsupp_of_finite g

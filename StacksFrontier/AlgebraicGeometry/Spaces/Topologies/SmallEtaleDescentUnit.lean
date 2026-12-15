@@ -77,15 +77,17 @@ are interchangeable only at default transparency.
 * [Stacks Project, Tag 02X2](https://stacks.math.columbia.edu/tag/02X2)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- The restriction map of `AlgebraicGeometry.Space.descentMap` with its target indexed by a
 morphism `g : P ⟶ X` presented together with an identification `p ≫ f = g`. This is the form
@@ -149,3 +151,4 @@ theorem unit_equalizes {Y X : AlgebraicSpaces B S hS} (f : Y ⟶ X)
 end AlgebraicGeometry.Space
 
 end
+end Stacks

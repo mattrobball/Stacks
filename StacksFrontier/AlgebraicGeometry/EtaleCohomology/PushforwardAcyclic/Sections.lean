@@ -45,18 +45,20 @@ it Grothendieck abelian at that coefficient universe.
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] HasDerivedCategory.standard
 
 -- Grothendieck abelianness of the sheaf category is what supplies its enough injectives; it is
 -- stated rather than registered, so it is installed here and the global instance set is
 -- unchanged.
-attribute [local instance] _root_.AlgebraicGeometry.SmallEtale.isGrothendieckAbelian_sheaf_succ
+attribute [local instance] AlgebraicGeometry.SmallEtale.isGrothendieckAbelian_sheaf_succ
 
 -- Raising the priority of this instance is what lets the right derived functor of sections be
 -- found while elaborating the statement below; at the default priority the search times out.
@@ -77,8 +79,8 @@ public theorem pushforward_injective_rightAcyclic_sections
       (Sheaf (SmallEtale.topology B Y.obj Y.property) AddCommGrpCat.{u + 1})]
     (I : Sheaf (SmallEtale.topology B X.obj X.property) AddCommGrpCat.{u + 1})
     [Injective I] (V : SmallEtale B Y.obj Y.property) :
-    ((sheafSections (SmallEtale.topology B Y.obj Y.property)
-      AddCommGrpCat.{u + 1}).obj (Opposite.op V)).rightAcyclic
+    (CategoryTheory.Functor.rightAcyclic ((sheafSections (SmallEtale.topology B Y.obj Y.property)
+      AddCommGrpCat.{u + 1}).obj (Opposite.op V)))
       (((smallEtaleBaseChange B f).sheafPushforwardContinuous
         AddCommGrpCat.{u + 1}
         (SmallEtale.topology B Y.obj Y.property)
@@ -106,8 +108,8 @@ public theorem pushforward_injective_rightAcyclic_sections_of_smallEtale
     (B : BigEtaleSite.{u}) {X Y : B.Scheme} (f : X ⟶ Y)
     (I : Sheaf (SmallEtale.topology B X.obj X.property) AddCommGrpCat.{u + 1})
     [Injective I] (V : SmallEtale B Y.obj Y.property) :
-    ((sheafSections (SmallEtale.topology B Y.obj Y.property)
-      AddCommGrpCat.{u + 1}).obj (Opposite.op V)).rightAcyclic
+    (CategoryTheory.Functor.rightAcyclic ((sheafSections (SmallEtale.topology B Y.obj Y.property)
+      AddCommGrpCat.{u + 1}).obj (Opposite.op V)))
       (((smallEtaleBaseChange B f).sheafPushforwardContinuous
         AddCommGrpCat.{u + 1}
         (SmallEtale.topology B Y.obj Y.property)
@@ -115,3 +117,4 @@ public theorem pushforward_injective_rightAcyclic_sections_of_smallEtale
   pushforward_injective_rightAcyclic_sections B f I V
 
 end AlgebraicGeometry
+end Stacks

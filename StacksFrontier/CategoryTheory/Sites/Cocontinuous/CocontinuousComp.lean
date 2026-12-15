@@ -19,6 +19,7 @@ Tags covered: 03L5.
 
 @[expose] public section
 
+namespace Stacks
 open CategoryTheory
 
 universe u
@@ -68,3 +69,4 @@ noncomputable def sheafPushforwardCocontinuousCompIso (u : C ⥤ D) (v : D ⥤ E
   haveI : (u ⋙ v).IsCocontinuous J L := CategoryTheory.isCocontinuous_comp u v J K
   Functor.fullyFaithfulCancelRight (sheafToPresheaf L (Type u))
     (Functor.isoWhiskerLeft (sheafToPresheaf J (Type u)) (ranOpCompIso u v))
+end Stacks

@@ -43,7 +43,7 @@ variable (C : ChowSituation.{u}) {X : Scheme.{u}} (p : X ⟶ C.S) [LocallyOfFini
 
 /-- If a divisor `D` of `W` has kernel `W ⊔ K` in `X ×_S ℙ¹_S`, then `W ⊔ K` and `D` have the
 same delta-dimension. -/
-private theorem schemeDeltaDimension_sup_eq_of_ker_eq [IsReduced W.subscheme]
+private theorem schemeDeltaDimension_sup_eq_of_ker_eq [AlgebraicGeometry.IsReduced W.subscheme]
     {K : (projectiveLineProduct p).IdealSheafData} (D : W.subscheme.IdealSheafData)
     (hker : (D.subschemeι ≫ W.subschemeι).ker = W ⊔ K) :
     schemeDeltaDimension C ((W ⊔ K).subschemeι ≫
@@ -67,7 +67,7 @@ dimension `k + 1` not contained in the image of the zero section, the closed sub
 
 Read on `X ×_S ℙ¹_S` this intersection has the same underlying closed set as the zero divisor
 of `W`, an effective Cartier divisor on `W` by Tag 02S4, whose delta-dimension drops by one. -/
-theorem schemeDeltaDimension_sup_ker_zeroSection_le [IsIntegral W.subscheme] {k : ℤ}
+theorem schemeDeltaDimension_sup_ker_zeroSection_le [AlgebraicGeometry.IsIntegral W.subscheme] {k : ℤ}
     (hDim : ∀ ξ : genericPoints W.subscheme,
       relativeDimension C.dimensionFunction (familyBase p W) ξ.val = k + 1)
     (h₀ : ¬ Set.range W.subschemeι ⊆ Set.range (zeroSection p)) :
@@ -80,7 +80,7 @@ theorem schemeDeltaDimension_sup_ker_zeroSection_le [IsIntegral W.subscheme] {k 
 
 /-- **Proper intersection with the infinity section.** The infinity-section twin of
 `Stacks.Chow.schemeDeltaDimension_sup_ker_zeroSection_le`. -/
-theorem schemeDeltaDimension_sup_ker_infinitySection_le [IsIntegral W.subscheme] {k : ℤ}
+theorem schemeDeltaDimension_sup_ker_infinitySection_le [AlgebraicGeometry.IsIntegral W.subscheme] {k : ℤ}
     (hDim : ∀ ξ : genericPoints W.subscheme,
       relativeDimension C.dimensionFunction (familyBase p W) ξ.val = k + 1)
     (hInf : ¬ Set.range W.subschemeι ⊆ Set.range (infinitySection p)) :

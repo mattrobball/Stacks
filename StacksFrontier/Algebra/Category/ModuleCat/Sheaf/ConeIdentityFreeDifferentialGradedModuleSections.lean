@@ -75,13 +75,15 @@ and for the same reason: both sides of the bijection in sheaves of sets are morp
 * [Stacks Project, Tag 0FSH](https://stacks.math.columbia.edu/tag/0FSH)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Sheaf
+open _root_.CategoryTheory CategoryTheory.Limits _root_.CategoryTheory.Sheaf
 
 universe t m v u
 
 namespace SheafOfModules
+open scoped _root_.SheafOfModules
 
 open Stacks Stacks.SheafOfGradedSets DifferentialGradedModule
 
@@ -107,10 +109,10 @@ sections of the shift down by one.** A local section of `S` of degree `i` carrie
 `Q^{i-1}`; its differential is a section of `Q^i`, and it is closed because `d² = 0`. -/
 noncomputable def dShiftDownFamily (μ : GradedGeneratorFamily S (gradedShiftDown Q)) :
     GradedGeneratorFamily S (GradedModule.ofDifferentialGraded Q) where
-  app i U s hs := homSections (Q.complex.d (i - 1) i) U (μ.app i U s hs)
+  app i U s hs := Root.SheafOfModules.homSections (Q.complex.d (i - 1) i) U (μ.app i U s hs)
   naturality i {U V} r s hs hs' :=
     (homSections_naturality (Q.complex.d (i - 1) i) r (μ.app i U s hs)).trans
-      (congrArg (fun z => homSections (Q.complex.d (i - 1) i) V z) (μ.naturality i r s hs hs'))
+      (congrArg (fun z => Root.SheafOfModules.homSections (Q.complex.d (i - 1) i) V z) (μ.naturality i r s hs hs'))
 
 omit [HasWeakSheafify J AddCommGrpCat.{m}] [J.WEqualsLocallyBijective AddCommGrpCat.{m}] in
 /-- The section of `Q^i` attached to `s` by `dShiftDownFamily` is the differential of the section
@@ -118,7 +120,7 @@ of `Q^{i-1}` attached to `s` by `μ`. -/
 @[simp] theorem dShiftDownFamily_app (μ : GradedGeneratorFamily S (gradedShiftDown Q)) (i : ℤ)
     (U : Cᵒᵖ) (s : S.sheaf.obj.obj U) (hs : S.HasDegree U s i) :
     (dShiftDownFamily S D Q μ).app i U s hs =
-      homSections (Q.complex.d (i - 1) i) U (μ.app i U s hs) :=
+      Root.SheafOfModules.homSections (Q.complex.d (i - 1) i) U (μ.app i U s hs) :=
   rfl
 
 omit [HasWeakSheafify J AddCommGrpCat.{m}] [J.WEqualsLocallyBijective AddCommGrpCat.{m}] in
@@ -126,7 +128,7 @@ omit [HasWeakSheafify J AddCommGrpCat.{m}] [J.WEqualsLocallyBijective AddCommGrp
 homomorphism of *differential* graded modules. -/
 theorem dShiftDownFamily_closed (μ : GradedGeneratorFamily S (gradedShiftDown Q)) (i : ℤ)
     (U : Cᵒᵖ) (s : S.sheaf.obj.obj U) (hs : S.HasDegree U s i) :
-    homSections (Q.complex.d i (i + 1)) U ((dShiftDownFamily S D Q μ).app i U s hs) = 0 :=
+    Root.SheafOfModules.homSections (Q.complex.d i (i + 1)) U ((dShiftDownFamily S D Q μ).app i U s hs) = 0 :=
   (homSections_comp (Q.complex.d (i - 1) i) (Q.complex.d i (i + 1)) U
         (μ.app i U s hs)).symm.trans
     ((homSections_congr (Q.complex.d_comp_d (i - 1) i (i + 1)) U (μ.app i U s hs)).trans
@@ -170,7 +172,7 @@ private theorem coneIdentityInclusionHom_generator
     (s : S.sheaf.obj.obj U) (hs : S.HasDegree U s i) :
     ((Hom.toHomologicalComplex (coneIdentityInclusionHom S D Q μ)).f i).val.app U
         (freeGeneratorSection D.toGradedAlgebra S i U s hs) =
-      homSections (Q.complex.d (i - 1) i) U (μ.app i U s hs) :=
+      Root.SheafOfModules.homSections (Q.complex.d (i - 1) i) U (μ.app i U s hs) :=
   dgLiftHom_generator S D Q (dShiftDownFamily S D Q μ) (dShiftDownFamily_closed S D Q μ) i U s hs
 
 /-- **The family of homogeneous local sections of the shift down by one of `Q` read off a
@@ -189,11 +191,11 @@ to `s`. -/
 theorem coneIdentityFamily_app (h : cone (𝟙 (freeDGModule S D)) ⟶ Q) (i : ℤ) (U : Cᵒᵖ)
     (s : S.sheaf.obj.obj U) (hs : S.HasDegree U s i) :
     (coneIdentityFamily S D Q h).app i U s hs =
-      homSections ((conePackage (𝟙 (freeDGModule S D))).homotopyOfHom h (i - 1)) U
+      Root.SheafOfModules.homSections ((conePackage (𝟙 (freeDGModule S D))).homotopyOfHom h (i - 1)) U
         (castHom (freeDGModule S D).complex.X (degEqSubOneSucc i) U
           (freeGeneratorSection D.toGradedAlgebra S i U s hs)) :=
   (comp_val_app _ _ U _).trans
-    (congrArg (fun w => homSections
+    (congrArg (fun w => Root.SheafOfModules.homSections
         ((conePackage (𝟙 (freeDGModule S D))).homotopyOfHom h (i - 1)) U w)
       (homSections_eqToHom (freeDGModule S D).complex.X (degEqSubOneSucc i) U _))
 
@@ -209,11 +211,11 @@ theorem inclusion_comp_eq_dgLiftHom (h : cone (𝟙 (freeDGModule S D)) ⟶ Q) :
   refine dgHom_ext_generator S D Q fun i U s hs => ?_
   have hδ := congrArg (fun φ : (freeDGModule S D).complex.X ((i - 1) + 1) ⟶
         Q.complex.X ((i - 1) + 1) =>
-      homSections φ U (castHom (freeDGModule S D).complex.X (degEqSubOneSucc i) U
+      Root.SheafOfModules.homSections φ U (castHom (freeDGModule S D).complex.X (degEqSubOneSucc i) U
         (freeGeneratorSection D.toGradedAlgebra S i U s hs)))
     ((conePackage (𝟙 (freeDGModule S D))).homotopyOfHom_delta h (i - 1))
   simp only [homSections_add, homSections_comp, id_f, homSections_id] at hδ
-  have hzero : homSections ((freeDGModule S D).complex.d ((i - 1) + 1) (((i - 1) + 1) + 1)) U
+  have hzero : Root.SheafOfModules.homSections ((freeDGModule S D).complex.d ((i - 1) + 1) (((i - 1) + 1) + 1)) U
       (castHom (freeDGModule S D).complex.X (degEqSubOneSucc i) U
         (freeGeneratorSection D.toGradedAlgebra S i U s hs)) = 0 :=
     (dgD_castHom (freeDGModule S D) (degEqSubOneSucc i)
@@ -225,30 +227,30 @@ theorem inclusion_comp_eq_dgLiftHom (h : cone (𝟙 (freeDGModule S D)) ⟶ Q) :
         (Cofree.castHom_zero (GradedModule.ofDifferentialGraded (freeDGModule S D)).piece
           (show i + 1 = ((i - 1) + 1) + 1 by omega) U))
   rw [hzero, map_zero, add_zero] at hδ
-  have hright : homSections ((Hom.toHomologicalComplex
+  have hright : Root.SheafOfModules.homSections ((Hom.toHomologicalComplex
         ((conePackage (𝟙 (freeDGModule S D))).inclusion ≫ h)).f ((i - 1) + 1)) U
       (castHom (freeDGModule S D).complex.X (degEqSubOneSucc i) U
         (freeGeneratorSection D.toGradedAlgebra S i U s hs)) =
       castHom Q.complex.X (degEqSubOneSucc i) U
-        (homSections ((Hom.toHomologicalComplex
+        (Root.SheafOfModules.homSections ((Hom.toHomologicalComplex
             ((conePackage (𝟙 (freeDGModule S D))).inclusion ≫ h)).f i) U
           (freeGeneratorSection D.toGradedAlgebra S i U s hs)) :=
     GradedModule.app_castHom (GradedModule.ofDifferentialGradedMap
       ((conePackage (𝟙 (freeDGModule S D))).inclusion ≫ h)) (degEqSubOneSucc i) U
       (freeGeneratorSection D.toGradedAlgebra S i U s hs)
   have key := ((castHom_homSections_d Q.complex (i - 1) (degEqSubOneSucc i) U
-      (homSections ((conePackage (𝟙 (freeDGModule S D))).homotopyOfHom h (i - 1)) U
+      (Root.SheafOfModules.homSections ((conePackage (𝟙 (freeDGModule S D))).homotopyOfHom h (i - 1)) U
         (castHom (freeDGModule S D).complex.X (degEqSubOneSucc i) U
           (freeGeneratorSection D.toGradedAlgebra S i U s hs)))).trans hδ).trans hright
   have hgoalR : ((Hom.toHomologicalComplex
           (coneIdentityInclusionHom S D Q (coneIdentityFamily S D Q h))).f i).val.app U
         (freeGeneratorSection D.toGradedAlgebra S i U s hs) =
-      homSections (Q.complex.d (i - 1) i) U
-        (homSections ((conePackage (𝟙 (freeDGModule S D))).homotopyOfHom h (i - 1)) U
+      Root.SheafOfModules.homSections (Q.complex.d (i - 1) i) U
+        (Root.SheafOfModules.homSections ((conePackage (𝟙 (freeDGModule S D))).homotopyOfHom h (i - 1)) U
           (castHom (freeDGModule S D).complex.X (degEqSubOneSucc i) U
             (freeGeneratorSection D.toGradedAlgebra S i U s hs))) :=
     (coneIdentityInclusionHom_generator S D Q (coneIdentityFamily S D Q h) i U s hs).trans
-      (congrArg (fun z => homSections (Q.complex.d (i - 1) i) U z)
+      (congrArg (fun z => Root.SheafOfModules.homSections (Q.complex.d (i - 1) i) U z)
         (coneIdentityFamily_app S D Q h i U s hs))
   exact (hgoalR.trans (eq_of_heq
     ((heq_castHom Q.complex.X (degEqSubOneSucc i) U _).symm.trans
@@ -367,7 +369,7 @@ theorem coneIdentityHomEquiv_comp {Q' : DifferentialGradedModule.{t, m, m} D}
         (toSetSheaf R).map (k.toHomologicalComplex.f (i - 1)) := by
   refine hom_ext_sections fun U s => ?_
   refine Eq.trans (coneIdentityFamily_app S D Q' (h ≫ k) i U s.val s.property) ?_
-  refine Eq.trans (congrArg (fun φ => homSections φ U _)
+  refine Eq.trans (congrArg (fun φ => Root.SheafOfModules.homSections φ U _)
     ((conePackage (𝟙 (freeDGModule S D))).homotopyOfHom_comp h k (i - 1))) ?_
   exact congrArg (fun z => (k.toHomologicalComplex.f (i - 1)).val.app U z)
     (coneIdentityFamily_app S D Q h i U s.val s.property).symm
@@ -397,7 +399,7 @@ theorem freeDGModuleHomToClosed_comp_ι_inclusion (h : cone (𝟙 (freeDGModule 
   change ((Hom.toHomologicalComplex
         ((conePackage (𝟙 (freeDGModule S D))).inclusion ≫ h)).f i).val.app U
       (freeGeneratorSection D.toGradedAlgebra S i U z.val z.property) =
-    homSections (Q.complex.d (i - 1) i) U ((coneIdentityFamily S D Q h).app i U z.val z.property)
+    Root.SheafOfModules.homSections (Q.complex.d (i - 1) i) U ((coneIdentityFamily S D Q h).app i U z.val z.property)
   refine Eq.trans (congrArg (fun φ : freeDGModule S D ⟶ Q =>
       ((Hom.toHomologicalComplex φ).f i).val.app U
         (freeGeneratorSection D.toGradedAlgebra S i U z.val z.property))
@@ -409,3 +411,4 @@ end ConeIdentity
 end SheafOfModules
 
 end
+end Stacks

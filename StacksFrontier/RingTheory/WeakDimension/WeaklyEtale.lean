@@ -12,6 +12,7 @@ public import StacksFrontier.Homology.TorAmplitude.Termwise
 public import StacksFrontier.RingTheory.WeaklyEtale.Defs
 public import StacksFrontier.RingTheory.WeaklyEtale.Flat
 
+namespace Stacks
 @[expose] public section
 
 /-!
@@ -74,7 +75,7 @@ at a time.
 * [Olivier, *Anneaux absolument plats universels et épimorphismes à buts réduits*][Olivier-AF]
 -/
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.MonoidalCategory
+open _root_.CategoryTheory _root_.CategoryTheory.Limits CategoryTheory.MonoidalCategory
 
 universe u v
 
@@ -599,3 +600,4 @@ theorem hasWeakDimensionLE_of_weaklyEtale
   exact inferInstance
 
 end
+end Stacks

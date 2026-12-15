@@ -40,6 +40,7 @@ every point `t ∈ T` and every `n ∈ ℤ`,
 * [Stacks Project, Tag 08KB](https://stacks.math.columbia.edu/tag/08KB)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.isInvertible_invertibleTensorPower
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasWeakSheafify
@@ -47,7 +48,7 @@ attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsL
 
 @[expose] public noncomputable section
 
-open CategoryTheory Limits Opposite TensorProduct Stacks.Cohomology.SiteModules
+open _root_.CategoryTheory Limits _root_.Opposite _root_.TensorProduct Stacks.Cohomology.SiteModules
 open Stacks.SheafOfModules.Tensor (ringSheaf)
 
 universe u
@@ -79,8 +80,9 @@ theorem ModuleCat.finrank_restrictScalars_restrictScalars {k K R : Type*} [CommR
       right_inv := fun _ => rfl }
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-! ### Flat base change of dimensions along a field extension -/
 
@@ -93,8 +95,8 @@ has the same dimension over `B` as `Hⁱ(X, 𝓕)` over `A`. -/
 theorem finrank_affineCohomologyTarget_eq (D : BaseChangeDiagram B S hS)
     (hg : IsFlat B S hS D.g.hom) (hqc : IsQuasiCompact B S hS D.f.hom)
     (hqs : IsQuasiSeparated B S hS D.f.hom)
-    (V₀ : SmallEtale B S hS D.Y.obj) [IsIso V₀.obj.hom] [IsAffine (chartScheme V₀)]
-    (V₀' : SmallEtale B S hS D.Y'.obj) [IsIso V₀'.obj.hom] [IsAffine (chartScheme V₀')]
+    (V₀ : SmallEtale B S hS D.Y.obj) [IsIso V₀.obj.hom] [AlgebraicGeometry.IsAffine (chartScheme V₀)]
+    (V₀' : SmallEtale B S hS D.Y'.obj) [IsIso V₀'.obj.hom] [AlgebraicGeometry.IsAffine (chartScheme V₀')]
     (hA : IsField (baseChartRing B S hS D.Y V₀)) (hB : IsField (baseChartRing B S hS D.Y' V₀'))
     (i : ℕ) :
     Module.finrank (baseChartRing B S hS D.Y' V₀')
@@ -128,8 +130,8 @@ instance isIso_schemeSpaceSelfChart_hom (V : BigFppfOver B S hS) :
 /-- The scheme of the identity chart of the algebraic space of a scheme `V` is `V`, so it is
 affine when `V` is. -/
 instance isAffine_chartScheme_schemeSpaceSelfChart (V : BigFppfOver B S hS)
-    [h : IsAffine ((BigFppfOver.toScheme B S hS).obj V)] :
-    IsAffine (chartScheme (schemeSpaceSelfChart V)) :=
+    [h : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj V)] :
+    AlgebraicGeometry.IsAffine (chartScheme (schemeSpaceSelfChart V)) :=
   h
 
 /-- **The ring map `Γ(V, 𝒪_V) ⟶ Γ(F, 𝒪_F)` of a morphism to a scheme, through the identity
@@ -157,7 +159,7 @@ theorem globalSectionsRingHom_eq_comp_baseChartBaseRingHom (X : AlgebraicSpaces 
     refine (Yoneda.fullyFaithful.map_preimage (W.obj.hom ≫ φ.hom)).trans (Eq.trans ?_ e₁.symm)
     rw [e₂]
     exact (Category.comp_id (W.obj.hom ≫ φ.hom)).symm.trans (Category.assoc _ _ _)
-  change (Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map
+  change (AlgebraicGeometry.Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map
       (chartToScheme B S hS X.obj φ.hom U.unop)).op).hom a = _
   rw [hc U.unop]
   exact h.symm
@@ -227,14 +229,14 @@ theorem twistedEuler_eq (L : Modules.{u, u} B S hS D.X.obj D.X.property)
     (m : CoherentHom A A') (t : A.testScheme) (n : ℤ) :
     CoherentObject.twistedEuler L A t n = CoherentObject.twistedEuler L A' (m.baseScheme t) n := by
   let E := m.fibreBaseChangeDiagram t (invertibleTensorPower B S hS D.X.obj D.X.property L n)
-  let e (T : Scheme.{u}) (x : T) :=
-    (Scheme.ΓSpecIso (CommRingCat.of (T.residueField x))).commRingCatIsoToRingEquiv
-  have hfld : ∀ (T : Scheme.{u}) (x : T), IsField Γ(Spec (CommRingCat.of (T.residueField x)), ⊤) :=
+  let e (T : AlgebraicGeometry.Scheme.{u}) (x : T) :=
+    (AlgebraicGeometry.Scheme.ΓSpecIso (CommRingCat.of (T.residueField x))).commRingCatIsoToRingEquiv
+  have hfld : ∀ (T : AlgebraicGeometry.Scheme.{u}) (x : T), IsField Γ(AlgebraicGeometry.Spec (CommRingCat.of (T.residueField x)), ⊤) :=
     fun T x => MulEquiv.isField (Field.toIsField (T.residueField x)) (e T x).toMulEquiv
-  have : IsAffine ((BigFppfOver.toScheme B S hS).obj (A.pointScheme t)) :=
-    inferInstanceAs (IsAffine (Spec (CommRingCat.of (A.testScheme.residueField t))))
-  have : IsAffine ((BigFppfOver.toScheme B S hS).obj (A'.pointScheme (m.baseScheme t))) :=
-    inferInstanceAs (IsAffine (Spec (CommRingCat.of
+  have : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj (A.pointScheme t)) :=
+    inferInstanceAs (AlgebraicGeometry.IsAffine (AlgebraicGeometry.Spec (CommRingCat.of (A.testScheme.residueField t))))
+  have : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj (A'.pointScheme (m.baseScheme t))) :=
+    inferInstanceAs (AlgebraicGeometry.IsAffine (AlgebraicGeometry.Spec (CommRingCat.of
       (A'.testScheme.residueField (m.baseScheme t)))))
   unfold CoherentObject.twistedEuler
   rw [eulerCharacteristicAlong_congr B S hS _ _ _ _ (m.fibreTwistedModuleIso t _),
@@ -260,3 +262,4 @@ end CoherentHom
 end AlgebraicGeometry.Space
 
 end
+end Stacks

@@ -232,7 +232,7 @@ theorem isIso_zeroSchemeComparison_of_depthAddDim_gt
     (k : Type u) [Field k] (X : Scheme.{u}) (L : X.Modules)
     [Stacks.Ample.IsInvertibleModule X L] (s : Γ(L, ⊤)) (F : X.Modules) [F.IsQuasicoherent]
     (σ : ℕ)
-    (hdepth : ∀ x : X, x ∉ ((zeroScheme X L s).support : Set X) →
+    (hdepth : ∀ x : X, x ∉ ((AlgebraicGeometry.zeroScheme X L s).support : Set X) →
       enatToEInt (sheafDepthAt F x) + krullDimToEInt (dimClosureAt X x) > ((σ : ℤ) : EInt))
     (A : Type u) [CommRing A] [IsNoetherianRing A] [Algebra k A] [Algebra.FiniteType k A]
     (M : Type u) [AddCommGroup M] [Module A M] [Module.Finite A M]
@@ -241,7 +241,7 @@ theorem isIso_zeroSchemeComparison_of_depthAddDim_gt
     [IsAdicComplete (Ideal.span {f}) A]
     (proj : PrimeSpectrum A → X)
     (hproj : ∀ p : PrimeSpectrum A, p ∉ PrimeSpectrum.zeroLocus (I : Set A) →
-      proj p ∉ ((zeroScheme X L s).support : Set X))
+      proj p ∉ ((AlgebraicGeometry.zeroScheme X L s).support : Set X))
     (hsplit : ∀ p : PrimeSpectrum A, p ∉ PrimeSpectrum.zeroLocus (I : Set A) →
       ∀ q : PrimeSpectrum A, q ∈ PrimeSpectrum.zeroLocus (I : Set A) →
       p.asIdeal ≤ q.asIdeal →

@@ -62,7 +62,7 @@ local instance (S : Scheme.{u}) : (S.smallEtaleTopology.W (A := ModuleCat.{u + 1
   isMonoidal_W_etaleModules (Λ := Λ) S
 
 attribute [local instance] Sheaf.monoidalCategory etaleModuleInverseImageSheafPullbackMonoidal
-  Functor.sheafToPresheafLaxMonoidal
+  CategoryTheory.Functor.sheafToPresheafLaxMonoidal
   CategoryTheory.ObjectProperty.IsConservativeFamilyOfPoints.moduleCat_preservesColimits_tensorLeft
   CategoryTheory.ObjectProperty.IsConservativeFamilyOfPoints.moduleCat_preservesColimits_tensorRight
 
@@ -80,7 +80,7 @@ local instance {X Y : Scheme.{u}} (f : X ⟶ Y) :
 /-- The lax structure of the étale direct image reads on presheaves as precomposition with base
 change. -/
 lemma readsAsPrecomposition_etaleModuleDirectImage {X Y : Scheme.{u}} (f : X ⟶ Y) :
-    Functor.ReadsAsPrecomposition (A := ModuleCat.{u + 1} Λ) Y.smallEtaleTopology
+    CategoryTheory.Functor.ReadsAsPrecomposition (A := ModuleCat.{u + 1} Λ) Y.smallEtaleTopology
       X.smallEtaleTopology (smallEtaleBaseChange f) := by
   have : ∀ Z : X.Etaleᵒᵖ, IsFiltered (CostructuredArrow (smallEtaleBaseChange f).op Z) :=
     fun Z => IsFiltered.of_equivalence
@@ -96,14 +96,14 @@ lemma readsAsPrecomposition_etaleModuleDirectImage {X Y : Scheme.{u}} (f : X ⟶
       have : PreservesColimitsOfSize.{u, u + 1} (MonoidalCategory.tensorRight M) :=
         preservesColimitsOfSize_shrink.{u + 1, u + 1, u, u + 1} (MonoidalCategory.tensorRight M)
       inferInstanceAs (PreservesColimitsOfShape _ (MonoidalCategory.tensorRight M))
-  exact Functor.readsAsPrecomposition_sheafPushforwardContinuous (smallEtaleBaseChange f)
+  exact CategoryTheory.Functor.readsAsPrecomposition_sheafPushforwardContinuous (smallEtaleBaseChange f)
     (ModuleCat.{u + 1} Λ) Y.smallEtaleTopology X.smallEtaleTopology
 
 /-- **The composition isomorphism of étale direct images is monoidal.** -/
 instance isMonoidal_etaleModuleDirectImageComp {X Y Z : Scheme.{u}} (f : X ⟶ Y) (g : Y ⟶ Z)
     (fg : X ⟶ Z) (hfg : fg = f ≫ g) :
     NatTrans.IsMonoidal (etaleModuleDirectImageComp.{u, 0} Λ f g fg hfg).hom :=
-  Functor.isMonoidal_of_readsAsPrecomposition_comp _ _ _
+  CategoryTheory.Functor.isMonoidal_of_readsAsPrecomposition_comp _ _ _
     (readsAsPrecomposition_etaleModuleDirectImage Λ g)
     (readsAsPrecomposition_etaleModuleDirectImage Λ f)
     (readsAsPrecomposition_etaleModuleDirectImage Λ fg)
@@ -115,7 +115,7 @@ isomorphism `𝟭 ≅ b⁻¹` of the small étale site, is monoidal.** -/
 instance isMonoidal_etaleSheafPushforwardComparison {Y : Scheme.{u}} (b : Y ⟶ Y)
     (e : 𝟭 Y.Etale ≅ smallEtaleBaseChange b) :
     NatTrans.IsMonoidal (etaleSheafPushforwardComparison Y b e (ModuleCat.{u + 1} Λ)).hom :=
-  Functor.isMonoidal_of_readsAsPrecomposition_id _
+  CategoryTheory.Functor.isMonoidal_of_readsAsPrecomposition_id _
     (readsAsPrecomposition_etaleModuleDirectImage Λ b) e.inv _
     (fun M U => etaleSheafPushforwardComparison_hom_app_hom_app Y b e _ M (Opposite.unop U))
 
@@ -154,7 +154,7 @@ theorem etaleModuleBaseChangeTwist_twistAction_hσ [NatTrans.IsMonoidal ψ]
       (μ (etaleModuleInverseImage.{u, 0} Λ g) L₁ L₂ ≫
         (etaleModuleInverseImage.{u, 0} Λ g).map μ₀) := by
   let τ := etaleModuleBaseChangeTwist.{u, 0} Λ g a b w ψ
-  apply Adjunction.μ_comp_map_comp_homEquiv_symm
+  apply CategoryTheory.Adjunction.μ_comp_map_comp_homEquiv_symm
   have ht := NatTrans.IsMonoidal.tensor (τ := τ) L₁ L₂
   have hn := τ.naturality μ₀
   rw [comp_μ] at ht

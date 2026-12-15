@@ -81,9 +81,10 @@ identifications were built is visible from here, so it is an explicit argument, 
 * [Stacks Project, Tag 0794](https://stacks.math.columbia.edu/tag/0794)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Pretriangulated AlgebraicGeometry
+open _root_.CategoryTheory _root_.CategoryTheory.Pretriangulated _root_.AlgebraicGeometry
 
 universe d d₀ v' u u' w w'
 
@@ -246,3 +247,4 @@ def derivedReductionOfTriangle (hS : (idealSequenceOf f I₀ ι hι).ShortExact)
 end Deformation.ComplexLift
 
 end
+end Stacks

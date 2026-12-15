@@ -39,22 +39,24 @@ of Stacks 08W8. No declaration here carries a `@[stacks]` attribute.
   value at `k` is finite dimensional.
 -/
 
+namespace Stacks
 attribute [local instance 10000] AlgebraicGeometry.Space.modules_abelian
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe w u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] pointTopology
 
 namespace CoherentSituation
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S} (D : CoherentSituation B S hS)
-  (x : CoherentObject D) [IsAffine ((BigFppfOver.toScheme B S hS).obj x.T.left)]
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S} (D : CoherentSituation B S hS)
+  (x : CoherentObject D) [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj x.T.left)]
   {A : Type u} [CommRing A] (e : A ≃+* D.baseRing x)
 
 /-- **The coefficient functor `M ↦ 𝒢 ⊗ p^*M̃`** on `A`-modules, the coefficients of the groups
@@ -122,9 +124,9 @@ variable [HasExt.{w} (Modules.{u, u} B S hS (D.space x.T).obj (D.space x.T).prop
 dimensional `k`-vector spaces, the scalar `c` acting by composition with the map of
 coefficients induced by `c • 𝟙_V`. -/
 abbrev tangentExtFunctor : FGModuleCat.{u} k ⥤ ModuleCat.{w} k :=
-  Abelian.Ext.postcompFunctor (R := k) (D.objectModule x) (D.tangentCoefficientFunctor x ek) 1
+  CategoryTheory.Abelian.Ext.postcompFunctor (R := k) (D.objectModule x) (D.tangentCoefficientFunctor x ek) 1
 
-omit [IsAffine ((BigFppfOver.toScheme B S hS).obj x.T.left)]
+omit [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj x.T.left)]
   [HasExt.{w} (Modules.{u, u} B S hS (D.space x.T).obj (D.space x.T).property)] in
 /-- An `A`-module of rank one, read over the ring of global functions through `e`, is finite. -/
 theorem moduleFinite_baseModule_self :
@@ -144,7 +146,7 @@ attribute [local instance] hasProductsOfShape_nat_modules_ringUniverse
 
 /-- Composition with the map of `N[0]` induced by multiplication by `r` is multiplication by
 `r`. -/
-theorem _root_.CategoryTheory.ShiftedHom.comp_mk₀_singleFunctor_map_smul_id {R : Type u}
+theorem _root_.Stacks.CategoryTheory.ShiftedHom.comp_mk₀_singleFunctor_map_smul_id {R : Type u}
     [CommRing R] (L : DerivedCategory (ModuleCat.{u} R)) (N : ModuleCat.{u} R) (r : R) (n : ℤ)
     (y : ShiftedHom L ((DerivedCategory.singleFunctor (ModuleCat.{u} R) 0).obj N) n) :
     y.comp (ShiftedHom.mk₀ (0 : ℤ) rfl ((DerivedCategory.singleFunctor _ 0).map (r • 𝟙 N)))
@@ -154,7 +156,7 @@ theorem _root_.CategoryTheory.ShiftedHom.comp_mk₀_singleFunctor_map_smul_id {R
 
 /-- Restriction of scalars along a ring isomorphism carries multiplication by `a` to
 multiplication by its image. -/
-theorem _root_.ModuleCat.restrictScalarsEquivalenceOfRingEquiv_symm_map_smul_id {A A' : Type u}
+theorem _root_.Stacks.ModuleCat.restrictScalarsEquivalenceOfRingEquiv_symm_map_smul_id {A A' : Type u}
     [CommRing A] [CommRing A'] (e : A ≃+* A') (M : ModuleCat.{u} A) (a : A) :
     (ModuleCat.restrictScalarsEquivalenceOfRingEquiv e.symm).functor.map (a • 𝟙 M) =
       e a • 𝟙 _ := by
@@ -221,7 +223,7 @@ theorem tangentExtShiftedHomEquiv_smul (L : DerivedCategory (ModuleCat.{u} (D.ba
       Ξ (D.baseModule x ek (ModuleCat.of k k)) ((1 : ℕ) : ℤ)
         (r • (Ξ (D.baseModule x ek (ModuleCat.of k k)) ((1 : ℕ) : ℤ)).symm
           (D.extGroupEquiv x ek (ModuleCat.of k k) ((1 : ℕ) : ℤ) c)) := by
-    rw [← ShiftedHom.comp_mk₀_singleFunctor_map_smul_id, ← hg', hΞnat, AddEquiv.apply_symm_apply,
+    rw [← CategoryTheory.ShiftedHom.comp_mk₀_singleFunctor_map_smul_id, ← hg', hΞnat, AddEquiv.apply_symm_apply,
       extGroupMap_apply, AddEquiv.apply_symm_apply]
   change (Ξ (D.baseModule x ek (ModuleCat.of k k)) ((1 : ℕ) : ℤ)).symm
       (D.extGroupEquiv x ek (ModuleCat.of k k) ((1 : ℕ) : ℤ)
@@ -261,3 +263,4 @@ end CoherentSituation
 end AlgebraicGeometry.Space
 
 end
+end Stacks

@@ -121,7 +121,7 @@ equal, and hence keeps the junction out of the two `exteriorAlgebraPiece` terms.
 def modelExteriorPowerIsoFull
     (A : SheafOfModules.TensorExteriorSymmetricAlgebras
       (Opens.grothendieckTopology X.carrier) (Osharp := X.sheaf) (model R X α M)) :=
-  (Functor.mapIso _ (specTildeExteriorPowerPresheafIso R X α M n)).trans
+  (Functor.mapIso _ (AlgebraicGeometry.specTildeExteriorPowerPresheafIso R X α M n)).trans
     (SheafOfModules.presheafModelExteriorPowerIso (Opens.grothendieckTopology X.carrier)
       (associatedPresheaf X α M) A (Iso.refl _) (n : ℤ))
 
@@ -135,7 +135,7 @@ def exteriorPowerIso
     (A : SheafOfModules.TensorExteriorSymmetricAlgebras
       (Opens.grothendieckTopology X.carrier) (associatedSheaf X α M)) :
     associatedSheaf X α (ModuleCat.of ↥R ↥(⋀[↥R]^n ↥M)) ≅ A.exteriorPower n :=
-  (modelAssociatedSheaf R X α (exteriorPowerSource R M n)).trans
+  (modelAssociatedSheaf R X α (AlgebraicGeometry.exteriorPowerSource R M n)).trans
     (modelExteriorPowerIsoFull R X α M n A)
 
 /-- `Stacks.AssociatedSheaf.exteriorPowerIso` for the bundle of algebras the repository attaches

@@ -116,7 +116,7 @@ theorem appTop_resLE_geometricFrobeniusBaseChange (V : X.Opens) (ψ : Γ(V.toSch
         ((fieldBaseChangeProj (Over.mk f) kbar ∣_ V).appTop ψ) =
       ((fieldBaseChangeProj (Over.mk f) kbar ∣_ V).appTop ψ) ^ (p ^ q) := by
   have hX : IsInCharacteristic X p := isInCharacteristic_of_over (Over.mk f)
-  have hV : IsInCharacteristic V.toScheme p := isInCharacteristic_of_hom V.ι p hX
+  have hV : IsInCharacteristic V.toScheme p := AlgebraicGeometry.isInCharacteristic_of_hom V.ι p hX
   have h1 : (geometricFrobeniusBaseChange (Over.mk f) kbar p q hcard).resLE _ _ hle ≫
       (fieldBaseChangeProj (Over.mk f) kbar ∣_ V) =
         (fieldBaseChangeProj (Over.mk f) kbar ∣_ V) ≫
@@ -213,7 +213,7 @@ private theorem irreducibleSpace_preimage_fieldBaseChangeProj [QuasiCompact f]
   have : CompactSpace (fieldBaseChange (Over.mk f) kbar) := ⟨by
     simpa using QuasiCompact.isCompact_preimage (f := fY) Set.univ isOpen_univ isCompact_univ⟩
   have : IrreducibleSpace (fieldBaseChange (Over.mk f) kbar) :=
-    irreducibleSpace_of_smooth_of_connectedSpace_of_compactSpace fY
+    AlgebraicGeometry.irreducibleSpace_of_smooth_of_connectedSpace_of_compactSpace fY
   obtain ⟨y₀, hy₀, -⟩ := Scheme.Pullback.exists_preimage_pullback (V.ι.base v₀)
     (default : Spec (.of kbar)) (f := f) (g := specAlgebraMap k kbar) (Subsingleton.elim _ _)
   have hy₀U : y₀ ∈ fieldBaseChangeProj (Over.mk f) kbar ⁻¹ᵁ V := by
@@ -306,10 +306,10 @@ theorem constantExtRestriction_geometricFrobeniusBaseChange_top [Fintype k] [IsA
     [SmoothOfRelativeDimension d (pullback.snd (Over.mk f).hom (specAlgebraMap k kbar))]
     [ConnectedSpace (fieldBaseChange (Over.mk f) kbar)] (hℓ : IsUnit (ℓ : kbar))
     (hpt : ∃ s : Spec (.of k) ⟶ X, s ≫ f = 𝟙 _)
-    (hcount : ∀ m : ℕ, Nonempty (Ext (unitSheaf (X := fieldBaseChange (Over.mk f) kbar)
+    (hcount : ∀ m : ℕ, Nonempty (Abelian.Ext (unitSheaf (X := fieldBaseChange (Over.mk f) kbar)
       (ℓ ^ (m + 1))) (unitSheaf (ℓ ^ (m + 1))) (2 * d) ≃+ ZMod (ℓ ^ (m + 1))))
     (hgen : RationalPointKummerClassNondivisible f kbar ℓ d) :
-    ∀ (n : ℕ) (z : Ext (Stacks.Cohomology.GlobalSections.constantModuleSheaf
+    ∀ (n : ℕ) (z : Abelian.Ext (Stacks.Cohomology.GlobalSections.constantModuleSheaf
         (ZMod (ℓ ^ (n + 1))) (fieldBaseChange (Over.mk f) kbar).smallEtaleTopology)
         (Stacks.Cohomology.GlobalSections.constantModuleSheaf (ZMod (ℓ ^ (n + 1)))
           (fieldBaseChange (Over.mk f) kbar).smallEtaleTopology) (2 * d)),

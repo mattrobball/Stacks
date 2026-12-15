@@ -49,10 +49,12 @@ the higher Koszul homology vanishes, and its terms `⋀^i (R^r)` are finite free
 * [The Stacks Project, Lemma 15.83.7 (07EN)](https://stacks.math.columbia.edu/tag/07EN)
 -/
 
-open CategoryTheory CategoryTheory.Limits
-open scoped TensorProduct
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
+open scoped _root_.TensorProduct
 
 namespace RingHom
+open scoped _root_.RingHom
 
 universe u v
 
@@ -270,7 +272,7 @@ private theorem exists_perfect_quotient_presentation
 /-- **Stacks 07EN.** A local complete intersection homomorphism is perfect. -/
 @[stacks 07EN, sga "6 III 4.1.1" "second part, affine", sga "6 VIII 1.7" "affine case"]
 public theorem IsLocalCompleteIntersection.perfect {A : Type u} {B : Type v} [CommRing A]
-    [CommRing B] {f : A →+* B} (h : IsLocalCompleteIntersection f) : f.Perfect := by
+    [CommRing B] {f : A →+* B} (h : IsLocalCompleteIntersection f) : (Perfect f) := by
   let := f.toAlgebra
   obtain ⟨n, p, hp, hquot⟩ := exists_perfect_quotient_presentation f h
   refine Algebra.Perfect.equiv ?_ (Ideal.quotientKerAlgEquivOfSurjective hp)
@@ -285,3 +287,4 @@ public theorem IsLocalCompleteIntersection.perfect {A : Type u} {B : Type v} [Co
       map_smul' := fun r x => Algebra.smul_def r x } hquot
 
 end RingHom
+end Stacks

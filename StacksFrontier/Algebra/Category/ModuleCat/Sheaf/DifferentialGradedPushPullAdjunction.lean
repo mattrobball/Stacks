@@ -87,7 +87,7 @@ out, and the change to `Stacks.bilinHom` that would reconcile them.
 open CategoryTheory MonoidalCategory CategoryTheory.Sheaf Functor
 open Stacks.SheafOfModules.TensorSheafification Stacks.PullbackMonoidalSite
 open Stacks.DifferentialGradedInverseImage
-open SheafOfModules.DifferentialGradedModule CochainComplex.HomComplex
+open _root_.Stacks.SheafOfModules.DifferentialGradedModule CochainComplex.HomComplex
 
 universe u
 
@@ -105,8 +105,8 @@ variable {C : Type u} [SmallCategory C] {D : Type u} [SmallCategory D]
   (hO : Presheaf.IsSheaf J (structureRingPresheaf Osharp.obj))
   (hP : Presheaf.IsSheaf K (structureRingPresheaf Psharp.obj))
   [radj : (SheafOfModules.pushforward.{u} (sheafRingHom α hO hP)).IsRightAdjoint]
-  {A' : SheafOfModules.DifferentialGradedAlgebra.{u, u} (toRingCat J Osharp)}
-  {A : SheafOfModules.DifferentialGradedAlgebra.{u, u} (toRingCat K Psharp)}
+  {A' : SheafOfModules.DifferentialGradedAlgebra.{u, u} (CategoryTheory.Sheaf.toRingCat J Osharp)}
+  {A : SheafOfModules.DifferentialGradedAlgebra.{u, u} (CategoryTheory.Sheaf.toRingCat K Psharp)}
 
 include radj
 

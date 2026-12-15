@@ -120,7 +120,7 @@ theorem hasFiniteGlobalGenerators_of_functor
       SheafOfModules.uliftForPresentation.{u, v, w, w, max u v w} (SheafOfModules.unit R'))
     (ηM : F.obj (SheafOfModules.uliftForPresentation.{u, v, w, w, max u v w} M) ≅
       SheafOfModules.uliftForPresentation.{u, v, w, w, max u v w} (F₀.obj M))
-    (h : M.HasFiniteGlobalGenerators) : (F₀.obj M).HasFiniteGlobalGenerators := by
+    (h : (Stacks.SheafOfModules.HasFiniteGlobalGenerators M)) : (Stacks.SheafOfModules.HasFiniteGlobalGenerators (F₀.obj M)) := by
   let _ : PreservesColimitsOfSize.{0, 0} F := preservesColimitsOfSize_shrink F
   obtain ⟨n, P, ι, hP, π, hπ⟩ := h
   have _ : Epi π := hπ
@@ -134,7 +134,7 @@ theorem hasFiniteGlobalGenerators_of_functor
 
 /-- Generation by finitely many global sections is invariant under isomorphism. -/
 theorem hasFiniteGlobalGenerators_of_iso {M N : SheafOfModules.{w} R} (e : M ≅ N)
-    (h : M.HasFiniteGlobalGenerators) : N.HasFiniteGlobalGenerators := by
+    (h : (Stacks.SheafOfModules.HasFiniteGlobalGenerators M)) : (Stacks.SheafOfModules.HasFiniteGlobalGenerators N) := by
   obtain ⟨n, P, ι, hP, π, hπ⟩ := h
   have _ : Epi π := hπ
   exact ⟨n, P, ι, hP, π ≫ (SheafOfModules.uliftForPresentationMapIso.{u, v, w, w, max u v w}
@@ -142,9 +142,9 @@ theorem hasFiniteGlobalGenerators_of_iso {M N : SheafOfModules.{w} R} (e : M ≅
 
 /-- **Generation by finitely many global sections restricts along an arrow of the site.** -/
 theorem hasFiniteGlobalGenerators_overMap (M : SheafOfModules.{w} R) {X Y : C} (f : X ⟶ Y)
-    (h : (M.over Y).HasFiniteGlobalGenerators) : (M.over X).HasFiniteGlobalGenerators := by
+    (h : (Stacks.SheafOfModules.HasFiniteGlobalGenerators (M.over Y))) : (Stacks.SheafOfModules.HasFiniteGlobalGenerators (M.over X)) := by
   have _ (Z : C) : HasSheafify (J.over Z) AddCommGrpCat.{max u v w} :=
-    GrothendieckTopology.hasSheafify_addCommGrpCat.{max u v w, v, max u v} (J.over Z)
+    CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat.{max u v w, v, max u v} (J.over Z)
   have _ (Z : C) : (J.over Z).WEqualsLocallyBijective AddCommGrpCat.{max u v w} :=
     AlgebraicGeometry.SheafOfModules.wEqualsLocallyBijective_addCommGrpCat.{max u v w,
       max u v, v} (J.over Z)
@@ -185,7 +185,7 @@ This is the finite-type counterpart of
 needs none of the slice sheafification instances that routing through Mathlib's
 `SheafOfModules.IsFiniteType` and back would drag in. -/
 theorem isFiniteTypeOnSite_of_iso {M N : SheafOfModules.{w} R} (e : M ≅ N)
-    (h : M.IsFiniteTypeOnSite) : N.IsFiniteTypeOnSite where
+    (h : (Stacks.SheafOfModules.IsFiniteTypeOnSite M)) : (Stacks.SheafOfModules.IsFiniteTypeOnSite N) where
   locally_finitelyGenerated U := by
     obtain ⟨I, V, f, hcover, hgg⟩ := h.locally_finitelyGenerated U
     exact ⟨I, V, f, hcover, fun i =>
@@ -203,9 +203,9 @@ variable (e : C' ≌ C) [e.functor.IsContinuous J' J] [e.inverse.IsContinuous J 
 
 /-- **Reindexing carries generation by finitely many global sections along.** -/
 theorem hasFiniteGlobalGenerators_reindex (M : SheafOfModules.{w} R)
-    (h : M.HasFiniteGlobalGenerators) :
-    ((SheafOfModules.pushforward.{w} (𝟙 (reindexRing J' e R))).obj
-      M).HasFiniteGlobalGenerators := by
+    (h : (Stacks.SheafOfModules.HasFiniteGlobalGenerators M)) :
+    (Stacks.SheafOfModules.HasFiniteGlobalGenerators ((SheafOfModules.pushforward.{w} (𝟙 (reindexRing J' e R))).obj
+      M)) := by
   let φ : reindexRing J' e R ⟶
       (e.functor.sheafPushforwardContinuous RingCat.{w} J' J).obj R := 𝟙 _
   let F₀ := SheafOfModules.pushforward.{w} φ
@@ -241,8 +241,8 @@ identification being the unit of the equivalence at
 `Stacks.SheafOfModules.unit`, whose image under the reindexing functor is the structure sheaf of
 the reindexed site on the nose. -/
 theorem hasFiniteGlobalGenerators_of_reindex (M : SheafOfModules.{w} R)
-    (h : ((SheafOfModules.pushforward.{w} (𝟙 (reindexRing J' e R))).obj
-      M).HasFiniteGlobalGenerators) : M.HasFiniteGlobalGenerators := by
+    (h : (Stacks.SheafOfModules.HasFiniteGlobalGenerators ((SheafOfModules.pushforward.{w} (𝟙 (reindexRing J' e R))).obj
+      M))) : (Stacks.SheafOfModules.HasFiniteGlobalGenerators M) := by
   let ψ : R ⟶ (e.inverse.sheafPushforwardContinuous RingCat.{w} J J').obj (reindexRing J' e R) :=
     reindexBackSharp e R
   let F₀ := SheafOfModules.pushforward.{w} ψ
@@ -276,9 +276,9 @@ omit [e.inverse.IsContinuous J J'] in
 /-- Reindexing carries generation by finitely many global sections of the restriction to
 `e.functor.obj V` to the restriction of the reindexing to `V`. -/
 theorem hasFiniteGlobalGenerators_over_reindex (M : SheafOfModules.{w} R) (V : C')
-    (h : (M.over (e.functor.obj V)).HasFiniteGlobalGenerators) :
-    (((SheafOfModules.pushforward.{w} (𝟙 (reindexRing J' e R))).obj M).over
-      V).HasFiniteGlobalGenerators := by
+    (h : (Stacks.SheafOfModules.HasFiniteGlobalGenerators (M.over (e.functor.obj V)))) :
+    (Stacks.SheafOfModules.HasFiniteGlobalGenerators (((SheafOfModules.pushforward.{w} (𝟙 (reindexRing J' e R))).obj M).over
+      V)) := by
   rw [over_reindex_eq]
   exact hasFiniteGlobalGenerators_reindex (overSiteEquivalence e V)
     (R.over (e.functor.obj V)) (M.over (e.functor.obj V)) h
@@ -286,14 +286,14 @@ theorem hasFiniteGlobalGenerators_over_reindex (M : SheafOfModules.{w} R) (V : C
 omit [e.inverse.IsContinuous J J'] in
 /-- **Finite type on a site is carried along an equivalence of ringed sites.**  This is the
 clause (5) of Stacks 03DL half of Stacks 03DM, for an equivalence of ringed sites. -/
-theorem isFiniteTypeOnSite_reindex (M : SheafOfModules.{w} R) [hM : M.IsFiniteTypeOnSite] :
-    ((SheafOfModules.pushforward.{w} (𝟙 (reindexRing J' e R))).obj
-      M).IsFiniteTypeOnSite where
+theorem isFiniteTypeOnSite_reindex (M : SheafOfModules.{w} R) [hM : (Stacks.SheafOfModules.IsFiniteTypeOnSite M)] :
+    (Stacks.SheafOfModules.IsFiniteTypeOnSite ((SheafOfModules.pushforward.{w} (𝟙 (reindexRing J' e R))).obj
+      M)) where
   locally_finitelyGenerated V := by
     obtain ⟨I, W, g, hcov, hgen⟩ := hM.locally_finitelyGenerated (e.functor.obj V)
     exact ⟨I, fun i => e.inverse.obj (W i),
       fun i => e.inverse.map (g i) ≫ e.unitIso.inv.app V,
-      Sieve.ofArrows_inverse_mem e g hcov,
+      CategoryTheory.Sieve.ofArrows_inverse_mem e g hcov,
       fun i => hasFiniteGlobalGenerators_over_reindex e R M _
         (hasFiniteGlobalGenerators_overMap M (e.counitIso.app (W i)).hom (hgen i))⟩
 
@@ -313,9 +313,9 @@ This is the slice form of
 `Stacks.SheafOfModules.over_reindex_eq`, which is an equality of modules and so needs no
 comparison isomorphism. -/
 theorem hasFiniteGlobalGenerators_over_of_reindex (M : SheafOfModules.{w} R) (V : C')
-    (h : (((SheafOfModules.pushforward.{w} (𝟙 (reindexRing J' e R))).obj M).over
-      V).HasFiniteGlobalGenerators) :
-    (M.over (e.functor.obj V)).HasFiniteGlobalGenerators := by
+    (h : (Stacks.SheafOfModules.HasFiniteGlobalGenerators (((SheafOfModules.pushforward.{w} (𝟙 (reindexRing J' e R))).obj M).over
+      V))) :
+    (Stacks.SheafOfModules.HasFiniteGlobalGenerators (M.over (e.functor.obj V))) := by
   rw [over_reindex_eq] at h
   exact hasFiniteGlobalGenerators_of_reindex (overSiteEquivalence e V)
     (R.over (e.functor.obj V)) (M.over (e.functor.obj V)) h
@@ -331,15 +331,15 @@ A covering family of `e.inverse.obj U` in `J'` is carried to one of `U` in `J` b
 dense-subsite hypothesis is spent: the carrying direction transports a covering family by
 `e.inverse` and this one by `e.functor`. -/
 theorem isFiniteTypeOnSite_of_reindex (M : SheafOfModules.{w} R)
-    (hN : ((SheafOfModules.pushforward.{w} (𝟙 (reindexRing J' e R))).obj
-      M).IsFiniteTypeOnSite) : M.IsFiniteTypeOnSite where
+    (hN : (Stacks.SheafOfModules.IsFiniteTypeOnSite ((SheafOfModules.pushforward.{w} (𝟙 (reindexRing J' e R))).obj
+      M))) : (Stacks.SheafOfModules.IsFiniteTypeOnSite M) where
   locally_finitelyGenerated U := by
     let : e.symm.inverse.IsDenseSubsite J' J :=
       inferInstanceAs (e.functor.IsDenseSubsite J' J)
     obtain ⟨I, W, g, hcov, hgen⟩ := hN.locally_finitelyGenerated (e.inverse.obj U)
     exact ⟨I, fun i => e.functor.obj (W i),
       fun i => e.functor.map (g i) ≫ e.counitIso.hom.app U,
-      Sieve.ofArrows_inverse_mem e.symm g hcov,
+      CategoryTheory.Sieve.ofArrows_inverse_mem e.symm g hcov,
       fun i => hasFiniteGlobalGenerators_over_of_reindex e R M (W i) (hgen i)⟩
 
 omit [e.inverse.IsContinuous J J'] in
@@ -348,9 +348,9 @@ Stacks 03DL in Stacks 03DM.  This is the finite-type companion of
 `Stacks.SheafOfModules.isQuasicoherentOnSite_reindex_iff` and
 `Stacks.SheafOfModules.isFinitePresentation_reindex_iff`. -/
 theorem isFiniteTypeOnSite_reindex_iff (M : SheafOfModules.{w} R) :
-    M.IsFiniteTypeOnSite ↔
-      ((SheafOfModules.pushforward.{w} (𝟙 (reindexRing J' e R))).obj
-        M).IsFiniteTypeOnSite :=
+    (Stacks.SheafOfModules.IsFiniteTypeOnSite M) ↔
+      (Stacks.SheafOfModules.IsFiniteTypeOnSite ((SheafOfModules.pushforward.{w} (𝟙 (reindexRing J' e R))).obj
+        M)) :=
   ⟨fun h => isFiniteTypeOnSite_reindex (hM := h) e R M, isFiniteTypeOnSite_of_reindex e R M⟩
 
 end SliceReflect
@@ -363,40 +363,40 @@ namespace AlgebraicGeometry.Space
 
 open Stacks.SheafOfModules.FiniteTypeTransport
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S) (U : BigFppfOver B S hS)
+variable (B : Stacks.AlgebraicGeometry.BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S) (U : Stacks.AlgebraicGeometry.BigFppfOver B S hS)
 
 /-- The transported module is of finite type on the small étale site of `yoneda.obj U`. -/
-theorem isFiniteTypeOnSite_representedQuasicoherentSchemeEquivalence
-    (M : SheafOfModules.{u} ((BigFppfOver.toScheme B S hS).obj U).ringCatSheaf)
+theorem _root_.Stacks.AlgebraicGeometry.Space.isFiniteTypeOnSite_representedQuasicoherentSchemeEquivalence
+    (M : SheafOfModules.{u} ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj U).ringCatSheaf)
     (hM : SheafOfModules.IsQuasicoherent M) (hft : SheafOfModules.IsFiniteType M) :
-    SheafOfModules.IsFiniteTypeOnSite
-      ((representedQuasicoherentSchemeEquivalence B S hS U).functor.obj ⟨M, hM⟩).obj := by
-  have : SheafOfModules.IsFiniteTypeOnSite
-      ((AlgebraicGeometry.SmallEtale.associatedModule (associatedBigEtaleSite B)
-        ((BigFppfOver.toScheme B S hS).obj U) U.left.property).obj M) :=
-    AlgebraicGeometry.SmallEtale.isFiniteTypeOnSite_associatedModule (associatedBigEtaleSite B)
-      ((BigFppfOver.toScheme B S hS).obj U) U.left.property M
+    Stacks.SheafOfModules.IsFiniteTypeOnSite
+      ((Stacks.AlgebraicGeometry.Space.representedQuasicoherentSchemeEquivalence B S hS U).functor.obj ⟨M, hM⟩).obj := by
+  have : Stacks.SheafOfModules.IsFiniteTypeOnSite
+      ((Stacks.AlgebraicGeometry.SmallEtale.associatedModule (Stacks.AlgebraicGeometry.associatedBigEtaleSite B)
+        ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj U) U.left.property).obj M) :=
+    Stacks.AlgebraicGeometry.SmallEtale.isFiniteTypeOnSite_associatedModule (Stacks.AlgebraicGeometry.associatedBigEtaleSite B)
+      ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj U) U.left.property M
       (Stacks.SheafOfModules.isFiniteTypeOnSite_of_isFiniteType M hft)
   exact isFiniteTypeOnSite_reindex
-    (J' := SmallEtale.topology B S hS (yoneda.obj U))
-    (representedSmallEtaleEquivalence B S hS U)
-    (representedSchemeStructureSheaf B S hS U)
-    ((AlgebraicGeometry.SmallEtale.associatedModule (associatedBigEtaleSite B)
-      ((BigFppfOver.toScheme B S hS).obj U) U.left.property).obj M)
+    (J' := Stacks.AlgebraicGeometry.Space.SmallEtale.topology B S hS (yoneda.obj U))
+    (Stacks.AlgebraicGeometry.Space.representedSmallEtaleEquivalence B S hS U)
+    (Stacks.AlgebraicGeometry.Space.representedSchemeStructureSheaf B S hS U)
+    ((Stacks.AlgebraicGeometry.SmallEtale.associatedModule (Stacks.AlgebraicGeometry.associatedBigEtaleSite B)
+      ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj U) U.left.property).obj M)
 
 /-- **A finite-type quasi-coherent module on a scheme is of finite type on charts when read on
 the small étale site of the algebraic space the scheme represents.** -/
-theorem isFiniteTypeOnCharts_representedQuasicoherentSchemeEquivalence
-    (M : SheafOfModules.{u} ((BigFppfOver.toScheme B S hS).obj U).ringCatSheaf)
+theorem _root_.Stacks.AlgebraicGeometry.Space.isFiniteTypeOnCharts_representedQuasicoherentSchemeEquivalence
+    (M : SheafOfModules.{u} ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj U).ringCatSheaf)
     (hM : SheafOfModules.IsQuasicoherent M) (hft : SheafOfModules.IsFiniteType M) :
-    AlgebraicGeometry.Space.IsFiniteTypeOnCharts B S hS
-      (AlgebraicGeometry.isAlgebraicSpace_yoneda B S hS U)
-      ((AlgebraicGeometry.Space.representedQuasicoherentSchemeEquivalence B S hS U).functor.obj
+    Stacks.AlgebraicGeometry.Space.IsFiniteTypeOnCharts B S hS
+      (Stacks.AlgebraicGeometry.isAlgebraicSpace_yoneda B S hS U)
+      ((Stacks.AlgebraicGeometry.Space.representedQuasicoherentSchemeEquivalence B S hS U).functor.obj
         ⟨M, hM⟩).obj :=
-  isFiniteTypeOnCharts_of_isFiniteTypeOnSite B S hS
-    ⟨yoneda.obj U, AlgebraicGeometry.isAlgebraicSpace_yoneda B S hS U⟩ _
-    ((representedQuasicoherentSchemeEquivalence B S hS U).functor.obj ⟨M, hM⟩).property
-    (isFiniteTypeOnSite_representedQuasicoherentSchemeEquivalence B S hS U M hM hft)
+  Stacks.AlgebraicGeometry.Space.isFiniteTypeOnCharts_of_isFiniteTypeOnSite B S hS
+    ⟨yoneda.obj U, Stacks.AlgebraicGeometry.isAlgebraicSpace_yoneda B S hS U⟩ _
+    ((Stacks.AlgebraicGeometry.Space.representedQuasicoherentSchemeEquivalence B S hS U).functor.obj ⟨M, hM⟩).property
+    (Stacks.AlgebraicGeometry.Space.isFiniteTypeOnSite_representedQuasicoherentSchemeEquivalence B S hS U M hM hft)
 
 end AlgebraicGeometry.Space
 

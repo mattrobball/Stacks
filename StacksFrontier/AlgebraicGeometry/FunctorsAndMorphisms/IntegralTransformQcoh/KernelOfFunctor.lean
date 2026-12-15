@@ -66,10 +66,11 @@ an isomorphism, and so it is an isomorphism at the cone point
 * [Stacks Project, Tag 0FZD](https://stacks.math.columbia.edu/tag/0FZD)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
-open AlgebraicGeometry
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
+open _root_.AlgebraicGeometry
 
 universe u
 
@@ -174,9 +175,9 @@ theorem restrictChartIso_sourceChangeKernel_trans {W V V' : Over (Spec (.of R))}
     (j' : V' ⟶ V) {m : V' ⟶ W} (hm : j' ≫ j = m)
     [IsOpenImmersion (sourceChangeMap R W V Y j)] [IsOpenImmersion (sourceChangeMap R V V' Y j')]
     [IsOpenImmersion (sourceChangeMap R W V' Y m)]
-    {K : Scheme.QuasicoherentModules (pullback W.hom Y.hom)}
-    {L : Scheme.QuasicoherentModules (pullback V.hom Y.hom)}
-    {N : Scheme.QuasicoherentModules (pullback V'.hom Y.hom)}
+    {K : Scheme.QuasicoherentModules (Limits.pullback W.hom Y.hom)}
+    {L : Scheme.QuasicoherentModules (Limits.pullback V.hom Y.hom)}
+    {N : Scheme.QuasicoherentModules (Limits.pullback V'.hom Y.hom)}
     (ρ : sourceChangeKernel R W V Y j K ≅ L) (ρ' : sourceChangeKernel R V V' Y j' L ≅ N)
     (ρ'' : sourceChangeKernel R W V' Y m K ≅ N)
     (hk : sourceChangeMap R V V' Y j' ≫ sourceChangeMap R W V Y j = sourceChangeMap R W V' Y m)
@@ -209,7 +210,7 @@ theorem glueData_mod {U : X.left.Opens} (hU : IsAffineOpen U) :
 
 /-- The comparison of the glue data between the charts of `U` and `V`. -/
 theorem glueData_iso {U V : X.left.Opens} (hU : IsAffineOpen U) (hV : IsAffineOpen V)
-    {Z : (pullback X.hom Y.hom).Opens}
+    {Z : (Limits.pullback X.hom Y.hom).Opens}
     (hZU : Z ≤ (baseChangeOpenTargetMap R X Y U).opensRange)
     (hZV : Z ≤ (baseChangeOpenTargetMap R X Y V).opensRange) :
     S.glueData.iso ⟨U, hU⟩ ⟨V, hV⟩ hZU hZV = S.chartIsoOver hU hV hZU hZV := rfl
@@ -960,7 +961,7 @@ opens `U` of `X`, and `t` is `AlgebraicGeometry.kernelTransform`. -/
 theorem exists_kernel_natTrans_isIso_whiskerLeft_pushforward [CompactSpace X.left]
     [IsAffineHom (pullback.diagonal (terminal.from X.left))]
     (hF : rightExactLinearCoproductFunctor R X Y F) :
-    ∃ (K : Scheme.QuasicoherentModules (pullback X.hom Y.hom))
+    ∃ (K : Scheme.QuasicoherentModules (Limits.pullback X.hom Y.hom))
       (t : F ⟶ quasicoherentIntegralTransform R X Y K),
       ∀ (X' : Scheme.{u}) [IsAffine X'] (f : X' ⟶ X.left),
         letI : IsAffineHom f :=
@@ -980,3 +981,4 @@ end Main
 end AlgebraicGeometry
 
 end
+end Stacks

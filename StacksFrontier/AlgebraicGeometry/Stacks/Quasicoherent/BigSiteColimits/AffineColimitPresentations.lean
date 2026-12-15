@@ -40,9 +40,10 @@ the condition `AlgebraicGeometry.FibredSite.HasAffineColimitPresentations`.
 * [Stacks Project, Tag 03DW](https://stacks.math.columbia.edu/tag/03DW)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe w u v r m t
 
@@ -186,6 +187,7 @@ end Preadditive
 end CategoryTheory.Limits
 
 namespace SheafOfModules
+open scoped _root_.SheafOfModules
 
 /-- Presheaves of abelian groups in the universe `max u' v' t'` on a site admit sheafification,
 and `W` equals locally bijective morphisms there. -/
@@ -193,8 +195,8 @@ private theorem hasSheafify_and_wEqualsLocallyBijective.{t', v', u'} {C : Type u
     [Category.{v'} C] (J : GrothendieckTopology C) :
     HasSheafify J AddCommGrpCat.{max u' v' t'} ∧
       J.WEqualsLocallyBijective AddCommGrpCat.{max u' v' t'} :=
-  ⟨GrothendieckTopology.hasSheafify_addCommGrpCat.{max u' v' t', v', u'} J,
-    _root_.AlgebraicGeometry.SheafOfModules.wEqualsLocallyBijective_addCommGrpCat.{max u' v' t',
+  ⟨CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat.{max u' v' t', v', u'} J,
+    AlgebraicGeometry.SheafOfModules.wEqualsLocallyBijective_addCommGrpCat.{max u' v' t',
       u', v'} J⟩
 
 variable {C : Type u} [Category.{v} C] {J : GrothendieckTopology C} {R : Sheaf J RingCat.{r}}
@@ -205,8 +207,8 @@ theorem HasGlobalPresentation.of_isColimit_cofan
     [J.WEqualsLocallyBijective AddCommGrpCat.{max r m}]
     {Jdx : Type (max r m)} {Mj : Jdx → SheafOfModules.{max r m} R}
     {N : SheafOfModules.{max r m} R} {inj : ∀ j, Mj j ⟶ N}
-    (hN : IsColimit (Cofan.mk N inj)) (hMj : ∀ j, (Mj j).HasGlobalPresentation) :
-    N.HasGlobalPresentation := by
+    (hN : IsColimit (Cofan.mk N inj)) (hMj : ∀ j, (Stacks.SheafOfModules.HasGlobalPresentation (Mj j))) :
+    (Stacks.SheafOfModules.HasGlobalPresentation N) := by
   obtain ⟨_, _⟩ := hasSheafify_and_wEqualsLocallyBijective.{max r m} J
   have hpc : PreservesColimitsOfSize.{max r m, max r m}
       (uliftForPresentationFunctor.{u, v, r, max r m, max u v r} (R := R)) :=
@@ -222,13 +224,13 @@ theorem HasGlobalPresentation.of_isColimit_cofan
       (uliftForPresentationFunctor.{u, v, r, max r m, max u v r} (R := R)).map (inj j)) =
         bj j ≫ (uliftForPresentationFunctor.{u, v, r, max r m,
           max u v r} (R := R)).map (inj j) := fun j ↦ by simp
-  have hab := cofan_comp_eq_zero (coproductIsCoproduct Qj) ha hb habj
+  have hab := CategoryTheory.Limits.cofan_comp_eq_zero (coproductIsCoproduct Qj) ha hb habj
   exact ⟨Σ j, I j, Σ j, Kk j, ∐ Pj, ∐ Qj,
     fun q ↦ ιj q.1 q.2 ≫ Sigma.ι Pj q.1, fun q ↦ κj q.1 q.2 ≫ Sigma.ι Qj q.1,
-    ⟨isColimitCofanSigma (fun j ↦ (hPj j).some) (coproductIsCoproduct Pj)⟩,
-    ⟨isColimitCofanSigma (fun j ↦ (hQj j).some) (coproductIsCoproduct Qj)⟩,
+    ⟨CategoryTheory.Limits.isColimitCofanSigma (fun j ↦ (hPj j).some) (coproductIsCoproduct Pj)⟩,
+    ⟨CategoryTheory.Limits.isColimitCofanSigma (fun j ↦ (hQj j).some) (coproductIsCoproduct Qj)⟩,
     _, _, hab,
-    ⟨isColimitCokernelCoforkCofan (coproductIsCoproduct Pj) hΦN ha hb
+    ⟨CategoryTheory.Limits.isColimitCokernelCoforkCofan (coproductIsCoproduct Pj) hΦN ha hb
       (fun j ↦ (hbj j).some) hab⟩⟩
 
 /-- A colimit of globally presented sheaves of modules is globally presented, on a site with a
@@ -240,15 +242,15 @@ theorem HasGlobalPresentation.of_isColimit
     {Z : C} (hZ : IsTerminal Z)
     (hsurj : ∀ (N' : SheafOfModules.{max r m} R) (I' K' : Type (max u v r m))
       (P' Q' : SheafOfModules.{max u v r m} R)
-      (ι' : ∀ _ : I', uliftForPresentation.{u, v, r, r, max u v r m} (unit R) ⟶ P')
-      (κ' : ∀ _ : K', uliftForPresentation.{u, v, r, r, max u v r m} (unit R) ⟶ Q'),
+      (ι' : ∀ _ : I', uliftForPresentation.{u, v, r, r, max u v r m} (_root_.SheafOfModules.unit R) ⟶ P')
+      (κ' : ∀ _ : K', uliftForPresentation.{u, v, r, r, max u v r m} (_root_.SheafOfModules.unit R) ⟶ Q'),
       IsColimit (Cofan.mk P' ι') → IsColimit (Cofan.mk Q' κ') →
       ∀ (a' : Q' ⟶ P') (b' : P' ⟶ uliftForPresentation.{u, v, r, max r m, max u v r} N')
         (hab' : a' ≫ b' = 0), IsColimit (CokernelCofork.ofπ b' hab') →
           Function.Surjective (b'.val.app (op Z)))
     {K : Type (max r m)} [Category.{max r m} K] {D : K ⥤ SheafOfModules.{max r m} R}
-    {c : Cocone D} (hc : IsColimit c) (hD : ∀ k, (D.obj k).HasGlobalPresentation) :
-    c.pt.HasGlobalPresentation := by
+    {c : Cocone D} (hc : IsColimit c) (hD : ∀ k, (Stacks.SheafOfModules.HasGlobalPresentation (D.obj k))) :
+    (Stacks.SheafOfModules.HasGlobalPresentation c.pt) := by
   have : ∀ I : Type (max m r), HasColimitsOfShape (Discrete I) (SheafOfModules.{max r m} R) :=
     fun I ↦
       @SheafOfModules.instHasColimitsOfShapeOfPresheafOfModulesObjFunctorOppositeRingCatIsSheaf
@@ -259,8 +261,8 @@ theorem HasGlobalPresentation.of_isColimit
             Sigma.ι D.obj q.1 - D.map q.2.2 ≫ Sigma.ι D.obj q.2.1) =
         Sigma.ι D.obj q.1 - D.map q.2.2 ≫ Sigma.ι D.obj q.2.1 := fun q ↦ by simp
   have hπ : ∀ k, Sigma.ι D.obj k ≫ Sigma.desc c.ι.app = c.ι.app k := fun k ↦ by simp
-  have hfπ := cofanDifference_comp_eq_zero c (coproductIsCoproduct _) hf hπ
-  have hπcok := isColimitCokernelCoforkOfIsColimitCocone hc (coproductIsCoproduct D.obj) hf hπ hfπ
+  have hfπ := CategoryTheory.Limits.cofanDifference_comp_eq_zero c (coproductIsCoproduct _) hf hπ
+  have hπcok := CategoryTheory.Limits.isColimitCokernelCoforkOfIsColimitCocone hc (coproductIsCoproduct D.obj) hf hπ hfπ
   obtain ⟨I, K', P, Q, ι, κ, ⟨hP⟩, ⟨hQ⟩, a, b, hab, ⟨hb⟩⟩ :=
     HasGlobalPresentation.of_isColimit_cofan (coproductIsCoproduct D.obj) hD
   obtain ⟨I', F, ν, ⟨hF⟩, p, hpepi⟩ :=
@@ -282,9 +284,10 @@ theorem HasGlobalPresentation.of_isColimit
 end SheafOfModules
 
 namespace AlgebraicGeometry.FibredSite
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
-  {𝒳 : Type v} [Category.{w} 𝒳] (p : 𝒳 ⥤ BigFppfOver B S hS) (hp : p.IsFiberedInGroupoids)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
+  {𝒳 : Type v} [Category.{w} 𝒳] (p : 𝒳 ⥤ BigFppfOver B S hS) (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p))
 
 /-- Global presentations on the slice site at an affine object are closed under colimits of
 small shape. -/
@@ -304,3 +307,4 @@ theorem hasAffineColimitPresentations : HasAffineColimitPresentations B S hS p h
 end AlgebraicGeometry.FibredSite
 
 end
+end Stacks

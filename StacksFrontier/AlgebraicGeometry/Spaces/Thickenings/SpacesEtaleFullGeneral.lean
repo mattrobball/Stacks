@@ -51,20 +51,22 @@ isomorphism is itself an isomorphism.
 * [Stacks Project, Tag 05ZP](https://stacks.math.columbia.edu/tag/05ZP)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- Pullbacks of presheaves on the big fppf site over `S`, supplied directly: instance search
 for them now times out. -/
 local instance (priority := high) hasLimit_cospan_presheaf_spacesEtaleFullGeneral
-    {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+    {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
     {X Y Z : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (f : X ⟶ Z) (g : Y ⟶ Z) :
     HasLimit (cospan f g) :=
   @HasLimitsOfShape.has_limit _ _ _ _ functorCategoryHasLimitsOfShape _
@@ -107,7 +109,7 @@ theorem isOpenImmersion_graph_of_isUnramified (hM : IsAlgebraicSpace B S hS M)
     exact IsPullback.of_id_fst
   exact (MorphismProperty.relative_isStableUnderBaseChange
     (MorphismProperty.inverseImage
-      (@AlgebraicGeometry.IsOpenImmersion.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.IsOpenImmersion.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS))).of_isPullback
     (IsPullback.of_right houter hcomm hright).flip
     (isOpenImmersion_diagonal_of_isUnramified B S hS hM hZ u hu)
@@ -133,12 +135,12 @@ theorem mono_of_isPullback_of_isIso_of_isSurjective (hΓ : IsAlgebraicSpace B S 
     have hUalg : IsAlgebraicSpace B S hS (yoneda.obj U) := isAlgebraicSpace_yoneda B S hS U
     have hZsq : IsPullback (pullback.fst (α ≫ h) g) (pullback.snd (α ≫ h) g) (α ≫ h) g :=
       IsPullback.of_hasPullback (α ≫ h) g
-    have hZalg : IsAlgebraicSpace B S hS (pullback (α ≫ h) g) :=
+    have hZalg : IsAlgebraicSpace B S hS (Limits.pullback (α ≫ h) g) :=
       isAlgebraicSpace_of_isPullback hUalg hT' hT.isSheaf hT.diagonal_representable hZsq
     let Usp : AlgebraicSpaces B S hS := ⟨yoneda.obj U, hUalg⟩
     let Tsp : AlgebraicSpaces B S hS := ⟨T, hT⟩
     let T'sp : AlgebraicSpaces B S hS := ⟨T', hT'⟩
-    let Zsp : AlgebraicSpaces B S hS := ⟨pullback (α ≫ h) g, hZalg⟩
+    let Zsp : AlgebraicSpaces B S hS := ⟨Limits.pullback (α ≫ h) g, hZalg⟩
     let zf : Zsp ⟶ Usp := ObjectProperty.homMk (pullback.fst (α ≫ h) g)
     let zs : Zsp ⟶ T'sp := ObjectProperty.homMk (pullback.snd (α ≫ h) g)
     let ah : Usp ⟶ Tsp := ObjectProperty.homMk (α ≫ h)
@@ -218,7 +220,7 @@ private theorem exists_hom_baseChange_eq_of_isThickening
     isThickening_preimage B S hS G
       (ObjectProperty.homMk wmap : (⟨W, hW⟩ : AlgebraicSpaces B S hS) ⟶ ⟨Yp, hY⟩) hG
   have sqW : IsPullback (G.preimage wmap).ι (G.fromPreimage wmap) wmap G.ι :=
-    (Subfunctor.isPullback_preimage wmap G).flip
+    (CategoryTheory.Subfunctor.isPullback_preimage wmap G).flip
   obtain ⟨r₁, hr₁A, hr₁X⟩ : ∃ r₁ : (G.preimage wmap).toFunctor ⟶ A',
       r₁ ≫ πA = (G.preimage wmap).ι ≫ p₁ ∧ r₁ ≫ xA = G.fromPreimage wmap :=
     ⟨sqA.lift ((G.preimage wmap).ι ≫ p₁) (G.fromPreimage wmap)
@@ -291,13 +293,13 @@ private theorem exists_map_eq_spacesBaseChange_of_isThickening {G : Subfunctor Y
   have hWsq : IsPullback (pullback.fst V'.obj.hom.hom V.obj.hom.hom)
       (pullback.snd V'.obj.hom.hom V.obj.hom.hom) V'.obj.hom.hom V.obj.hom.hom :=
     IsPullback.of_hasPullback _ _
-  have hW : IsAlgebraicSpace B S hS (pullback V'.obj.hom.hom V.obj.hom.hom) :=
+  have hW : IsAlgebraicSpace B S hS (Limits.pullback V'.obj.hom.hom V.obj.hom.hom) :=
     isAlgebraicSpace_of_isPullback V'.obj.left.property V.obj.left.property Y.property.isSheaf
       Y.property.diagonal_representable hWsq
   have hp₁ : IsEtale B S hS (pullback.fst V'.obj.hom.hom V.obj.hom.hom) :=
     isEtale_of_isPullback B S hS
       (ObjectProperty.homMk (pullback.snd V'.obj.hom.hom V.obj.hom.hom) :
-        (⟨pullback V'.obj.hom.hom V.obj.hom.hom, hW⟩ : AlgebraicSpaces B S hS) ⟶ V.obj.left)
+        (⟨Limits.pullback V'.obj.hom.hom V.obj.hom.hom, hW⟩ : AlgebraicSpaces B S hS) ⟶ V.obj.left)
       (ObjectProperty.homMk (pullback.fst V'.obj.hom.hom V.obj.hom.hom)) V.obj.hom V'.obj.hom
       (IsPullback.of_map_of_faithful (ObjectProperty.ι _) hWsq.flip) V.property
   obtain ⟨a, haV, haπ⟩ := exists_hom_baseChange_eq_of_isThickening B S hS Y.property
@@ -356,3 +358,4 @@ end Full
 end AlgebraicGeometry.Space
 
 end
+end Stacks

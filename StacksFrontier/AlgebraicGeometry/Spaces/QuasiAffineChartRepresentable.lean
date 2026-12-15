@@ -57,15 +57,17 @@ derives; that step is
 * [Stacks Project, Tag 0247](https://stacks.math.columbia.edu/tag/0247)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-- **Stacks 03WM, (3) implies (1), with nothing left open.** This is
 `AlgebraicGeometry.Space.presheaf_isQuasiAffineHom_of_surjectiveEtaleChart` with its hypothesis
@@ -82,16 +84,16 @@ theorem presheaf_isQuasiAffineHom_of_surjectiveEtaleChart_of_isAlgebraicSpace
     (hX : IsAlgebraicSpace B S hS X) (hY : IsAlgebraicSpace B S hS Y) {f : X ⟶ Y}
     {V W : BigFppfOver B S hS} {g : yoneda.obj V ⟶ Y} (e : yoneda.obj W ≅ pullback g f)
     (hs : (MorphismProperty.presheaf (MorphismProperty.inverseImage
-      (@Surjective.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.Surjective.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS))) g)
     (he : (MorphismProperty.presheaf (MorphismProperty.inverseImage
-      (@Etale.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS))) g)
-    (hq : _root_.AlgebraicGeometry.IsQuasiAffineHom
+    (hq : AlgebraicGeometry.IsQuasiAffineHom
       ((BigFppfOver.toScheme B S hS).map
         (yoneda.preimage (e.hom ≫ pullback.fst g f)))) :
     (MorphismProperty.inverseImage
-      (@_root_.AlgebraicGeometry.IsQuasiAffineHom.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.IsQuasiAffineHom.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf f :=
   presheaf_isQuasiAffineHom_of_surjectiveEtaleChart inferInstance
     (isEffectiveDescentAlongSurjectiveEtale_isQuasiAffineHom B S hS) hX hY e hs he hq
@@ -110,29 +112,30 @@ form by `AlgebraicGeometry.BigFppfOver.presheaf_inverseImage_yoneda_map_iff`. Re
 theorem isRepresentable_isQuasiAffineHom_of_surjectiveEtaleChart
     {X : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (hX : IsAlgebraicSpace B S hS X)
     {a c W : BigFppfOver B S hS} {f : X ⟶ yoneda.obj a} {q : c ⟶ a}
-    (hqs : Surjective ((BigFppfOver.toScheme B S hS).map q))
-    (hqe : Etale ((BigFppfOver.toScheme B S hS).map q))
+    (hqs : AlgebraicGeometry.Surjective ((BigFppfOver.toScheme B S hS).map q))
+    (hqe : AlgebraicGeometry.Etale ((BigFppfOver.toScheme B S hS).map q))
     (e : yoneda.obj W ≅ pullback (yoneda.map q) f)
-    (hq : _root_.AlgebraicGeometry.IsQuasiAffineHom
+    (hq : AlgebraicGeometry.IsQuasiAffineHom
       ((BigFppfOver.toScheme B S hS).map
         (yoneda.preimage (e.hom ≫ pullback.fst (yoneda.map q) f)))) :
     X.IsRepresentable ∧ IsQuasiAffineHom B S hS f := by
   have hs : (MorphismProperty.presheaf (MorphismProperty.inverseImage
-      (@Surjective.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.Surjective.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS))) (yoneda.map q) :=
     (BigFppfOver.presheaf_inverseImage_yoneda_map_iff B S hS _ q).2 hqs
   have he : (MorphismProperty.presheaf (MorphismProperty.inverseImage
-      (@Etale.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS))) (yoneda.map q) :=
     (BigFppfOver.presheaf_inverseImage_yoneda_map_iff B S hS _ q).2 hqe
   have hf : (MorphismProperty.inverseImage
-      (@_root_.AlgebraicGeometry.IsQuasiAffineHom.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.IsQuasiAffineHom.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf f :=
     presheaf_isQuasiAffineHom_of_surjectiveEtaleChart_of_isAlgebraicSpace hX
       (isAlgebraicSpace_yoneda B S hS a) e hs he hq
-  exact ⟨Functor.isRepresentable_of_relativelyRepresentable_of_target_isRepresentable f hf.rep,
+  exact ⟨CategoryTheory.Functor.isRepresentable_of_relativelyRepresentable_of_target_isRepresentable f hf.rep,
     isQuasiAffineHom_of_presheaf hf⟩
 
 end AlgebraicGeometry.Space
 
 end
+end Stacks

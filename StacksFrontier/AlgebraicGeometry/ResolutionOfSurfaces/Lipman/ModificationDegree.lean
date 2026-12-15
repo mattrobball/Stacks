@@ -25,13 +25,15 @@ fields of a finite morphism `π : X ⟶ Y` lying over it through modifications `
 * [Stacks Project, Tag 0BGN](https://stacks.math.columbia.edu/tag/0BGN)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- **In a commutative square of field homomorphisms whose vertical maps are isomorphisms, the
 horizontal degrees agree.** Here `a : K₁ ⟶ K₂` and `d : K₃ ⟶ K₄` are bijective and
@@ -50,19 +52,19 @@ theorem finrank_eq_of_comp_eq_of_bijective {K₁ K₂ K₃ K₄ : Type u} [Field
 and target by birational models.** In a commutative square `π ≫ g = f ≫ q` of dominant
 morphisms of integral schemes with `f` and `g` birational, the extension of function fields of
 `π` has the degree of that of `q`. -/
-theorem finrank_functionField_eq_of_square {X Y S T : Scheme.{u}} [IsIntegral X] [IsIntegral Y]
-    [IsIntegral S] [IsIntegral T] (π : X ⟶ Y) (g : Y ⟶ T) (f : X ⟶ S) (q : S ⟶ T)
-    [IsDominant π] [IsDominant g] [IsDominant f] [IsDominant q] (hcomm : π ≫ g = f ≫ q)
+theorem finrank_functionField_eq_of_square {X Y S T : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsIntegral X] [AlgebraicGeometry.IsIntegral Y]
+    [AlgebraicGeometry.IsIntegral S] [AlgebraicGeometry.IsIntegral T] (π : X ⟶ Y) (g : Y ⟶ T) (f : X ⟶ S) (q : S ⟶ T)
+    [AlgebraicGeometry.IsDominant π] [AlgebraicGeometry.IsDominant g] [AlgebraicGeometry.IsDominant f] [AlgebraicGeometry.IsDominant q] (hcomm : π ≫ g = f ≫ q)
     (hf : IsBirational f) (hg : IsBirational g) :
     letI := (functionFieldMap π).toAlgebra; letI := (functionFieldMap q).toAlgebra
     Module.finrank Y.functionField X.functionField =
       Module.finrank T.functionField S.functionField := by
-  have key : ∀ (k : X ⟶ T) [IsDominant k], k = π ≫ g → k = f ≫ q →
+  have key : ∀ (k : X ⟶ T) [AlgebraicGeometry.IsDominant k], k = π ≫ g → k = f ≫ q →
       (functionFieldMap π).comp (functionFieldMap g) =
         (functionFieldMap f).comp (functionFieldMap q) := by
     rintro k _ h1 h2
     rw [← functionFieldMap_comp, ← functionFieldMap_comp]
-    have : ∀ (k₁ k₂ : X ⟶ T) [IsDominant k₁] [IsDominant k₂], k₁ = k₂ →
+    have : ∀ (k₁ k₂ : X ⟶ T) [AlgebraicGeometry.IsDominant k₁] [AlgebraicGeometry.IsDominant k₂], k₁ = k₂ →
         functionFieldMap k₁ = functionFieldMap k₂ := by rintro _ _ _ _ rfl; rfl
     exact this _ _ hcomm
   have hsq := key (π ≫ g) rfl hcomm
@@ -72,17 +74,17 @@ theorem finrank_functionField_eq_of_square {X Y S T : Scheme.{u}} [IsIntegral X]
     ⟨(functionFieldMap f).injective, hf.surjective_functionFieldMap⟩ hsq
 
 /-- The two spellings of the function field map agree. -/
-theorem functionFieldMap_eq_hom_functionFieldMap {X Y : Scheme.{u}} [IsIntegral X]
-    [IsIntegral Y] (h : X ⟶ Y) [IsDominant h] :
+theorem functionFieldMap_eq_hom_functionFieldMap {X Y : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsIntegral X]
+    [AlgebraicGeometry.IsIntegral Y] (h : X ⟶ Y) [AlgebraicGeometry.IsDominant h] :
     functionFieldMap h = (Scheme.Hom.functionFieldMap h).hom := by
   simp [Scheme.Hom.functionFieldMap, functionFieldMap, TopCat.Presheaf.stalkCongr_hom]
 
 /-- **The degree over the sections on an affine open is the degree of the function fields.**
 For a dominant morphism `π : X ⟶ Y` of integral schemes and a nonempty affine open `V` of `Y`
 whose preimage is affine and nonempty, `[Γ(X, π⁻¹V) : Γ(Y, V)]` is `[K(X) : K(Y)]`. -/
-theorem finrank_sections_eq_finrank_functionField {X Y : Scheme.{u}} [IsIntegral X]
-    [IsIntegral Y] (π : X ⟶ Y) [IsDominant π] (V : Y.Opens) (hV : IsAffineOpen V)
-    (hV' : IsAffineOpen (π ⁻¹ᵁ V)) [Nonempty V] [Nonempty (π ⁻¹ᵁ V)] :
+theorem finrank_sections_eq_finrank_functionField {X Y : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsIntegral X]
+    [AlgebraicGeometry.IsIntegral Y] (π : X ⟶ Y) [AlgebraicGeometry.IsDominant π] (V : Y.Opens) (hV : AlgebraicGeometry.IsAffineOpen V)
+    (hV' : AlgebraicGeometry.IsAffineOpen (π ⁻¹ᵁ V)) [Nonempty V] [Nonempty (π ⁻¹ᵁ V)] :
     letI := (π.app V).hom.toAlgebra; letI := (functionFieldMap π).toAlgebra
     Module.finrank Γ(Y, V) Γ(X, π ⁻¹ᵁ V) = Module.finrank Y.functionField X.functionField := by
   let := (π.app V).hom.toAlgebra
@@ -96,36 +98,37 @@ theorem finrank_sections_eq_finrank_functionField {X Y : Scheme.{u}} [IsIntegral
     change (X.germToFunctionField (π ⁻¹ᵁ V)) (π.app V d) =
       functionFieldMap π (Y.germToFunctionField V d)
     rw [functionFieldMap_eq_hom_functionFieldMap,
-      π.functionFieldMap_germToFunctionField (U := V) (V := π ⁻¹ᵁ V) le_rfl]
-    simp [Scheme.Hom.appLE]
-  have := functionField_isFractionRing_of_isAffineOpen (X := Y) V hV
-  have := functionField_isFractionRing_of_isAffineOpen (X := X) (π ⁻¹ᵁ V) hV'
+      (Scheme.Hom.functionFieldMap_germToFunctionField π (U := V) (V := π ⁻¹ᵁ V) le_rfl)]
+    simp [AlgebraicGeometry.Scheme.Hom.appLE]
+  have := AlgebraicGeometry.functionField_isFractionRing_of_isAffineOpen (X := Y) V hV
+  have := AlgebraicGeometry.functionField_isFractionRing_of_isAffineOpen (X := X) (π ⁻¹ᵁ V) hV'
   exact (IsFractionRing.finrank_eq Γ(Y, V) Y.functionField Γ(X, π ⁻¹ᵁ V) X.functionField).symm
 
 /-- **The degree of `Spec A ⟶ Spec B` on function fields is `[A : B]`**, for a finite injective
 map of domains `B → A`, read on the global sections and transported along `Γ(Spec R, ⊤) ≅ R`. -/
 theorem finrank_functionField_specMap (B A : Type u) [CommRing B] [IsDomain B] [CommRing A]
     [IsDomain A] [Algebra B A] [FaithfulSMul B A]
-    [IsDominant (Spec.map (CommRingCat.ofHom (algebraMap B A)))] :
-    letI := (functionFieldMap (Spec.map (CommRingCat.ofHom (algebraMap B A)))).toAlgebra
-    Module.finrank (Spec (.of B)).functionField (Spec (.of A)).functionField =
+    [AlgebraicGeometry.IsDominant (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap B A)))] :
+    letI := (functionFieldMap (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap B A)))).toAlgebra
+    Module.finrank (AlgebraicGeometry.Spec (.of B)).functionField (AlgebraicGeometry.Spec (.of A)).functionField =
       Module.finrank B A := by
-  let q : Spec (.of A) ⟶ Spec (.of B) := Spec.map (CommRingCat.ofHom (algebraMap B A))
+  let q : AlgebraicGeometry.Spec (.of A) ⟶ AlgebraicGeometry.Spec (.of B) := AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap B A))
   obtain ⟨b0⟩ : Nonempty (PrimeSpectrum B) := inferInstance
   obtain ⟨a0⟩ : Nonempty (PrimeSpectrum A) := inferInstance
-  have : Nonempty (⊤ : (Spec (.of B)).Opens) := ⟨⟨b0, trivial⟩⟩
+  have : Nonempty (⊤ : (AlgebraicGeometry.Spec (.of B)).Opens) := ⟨⟨b0, trivial⟩⟩
   have : Nonempty (q ⁻¹ᵁ ⊤) := ⟨⟨a0, trivial⟩⟩
-  rw [← finrank_sections_eq_finrank_functionField q ⊤ (isAffineOpen_top _)
-    (isAffineOpen_top (Spec (.of A)))]
-  let : Algebra Γ(Spec (.of B), ⊤) Γ(Spec (.of A), ⊤) := (q.app ⊤).hom.toAlgebra
+  rw [← finrank_sections_eq_finrank_functionField q ⊤ (AlgebraicGeometry.isAffineOpen_top _)
+    (AlgebraicGeometry.isAffineOpen_top (AlgebraicGeometry.Spec (.of A)))]
+  let : Algebra Γ(AlgebraicGeometry.Spec (.of B), ⊤) Γ(AlgebraicGeometry.Spec (.of A), ⊤) := (q.app ⊤).hom.toAlgebra
   refine (Algebra.finrank_eq_of_equiv_equiv
-    (Scheme.ΓSpecIso (.of B)).symm.commRingCatIsoToRingEquiv
-    (Scheme.ΓSpecIso (.of A)).symm.commRingCatIsoToRingEquiv ?_).symm
+    (AlgebraicGeometry.Scheme.ΓSpecIso (.of B)).symm.commRingCatIsoToRingEquiv
+    (AlgebraicGeometry.Scheme.ΓSpecIso (.of A)).symm.commRingCatIsoToRingEquiv ?_).symm
   have := congrArg CommRingCat.Hom.hom
-    (Scheme.ΓSpecIso_inv_naturality (CommRingCat.ofHom (algebraMap B A)))
+    (AlgebraicGeometry.Scheme.ΓSpecIso_inv_naturality (CommRingCat.ofHom (algebraMap B A)))
   ext b
   exact (congrFun (congrArg DFunLike.coe this) b).symm
 
 end AlgebraicGeometry
 
 end
+end Stacks

@@ -28,6 +28,7 @@ statement the tag asserts.
 
 @[expose] public section
 
+namespace Stacks
 open CategoryTheory CategoryTheory.Limits
 
 namespace CategoryTheory.Limits
@@ -49,3 +50,4 @@ theorem hasFiniteLimits_tfae (C : Type*) [Category C] :
   tfae_finish
 
 end CategoryTheory.Limits
+end Stacks

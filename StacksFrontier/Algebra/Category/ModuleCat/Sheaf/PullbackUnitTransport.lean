@@ -35,7 +35,7 @@ The two pullbacks agree.
 @[expose] public noncomputable section
 
 open CategoryTheory Opposite TopologicalSpace AlgebraicGeometry
-open RingedSpaceModuleAdjunction Stacks.RingedSpace Stacks.SheafOfModules
+open _root_.Stacks.RingedSpaceModuleAdjunction Stacks.RingedSpace Stacks.SheafOfModules
 
 universe u
 

@@ -47,7 +47,7 @@ theorem isStrictNormalCrossingsDivisor_comap_of_weaklyEtale {X Y : Scheme.{u}}
     (hD : IsStrictNormalCrossingsDivisor D) :
     IsStrictNormalCrossingsDivisor (D.comap f) :=
   isStrictNormalCrossingsDivisor_comap_of_flat f
-    (fun y ↦ isRegularLocalRing_closedFibre_of_weaklyEtale f y) D hD
+    (fun y ↦ AlgebraicGeometry.isRegularLocalRing_closedFibre_of_weaklyEtale f y) D hD
 
 /-- A morphism to `X` factoring through a scheme on which `D` restricts to a strict normal
 crossings divisor, by a weakly étale morphism, pulls `D` back to a strict normal crossings

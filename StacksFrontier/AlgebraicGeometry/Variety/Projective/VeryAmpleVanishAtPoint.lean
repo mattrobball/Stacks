@@ -81,9 +81,10 @@ crosses the last step.
 * [Stacks Project, Tag 01MN](https://stacks.math.columbia.edu/tag/01MN)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory AlgebraicGeometry TopologicalSpace Opposite
+open _root_.CategoryTheory _root_.AlgebraicGeometry _root_.TopologicalSpace Opposite
 open Stacks.Ample
 open Stacks.AlgebraicGeometry.RelativeProjBridge
 open Stacks.Tag01VMRelativeVeryAmple
@@ -207,3 +208,4 @@ theorem exists_globalSection_vanishing_at_rationalPoint
 end AlgebraicGeometry
 
 end
+end Stacks

@@ -74,16 +74,16 @@ theorem puncturedConeAlgebraSectionsRingEquiv_symm_of (m : ℤ) (d : ℕ) (hf : 
     (puncturedConeAlgebraSectionsRingEquiv 𝒜 d hf hd).symm
         (DirectSum.of (fun k : ℤ => ↥(puncturedGrading 𝒜 d hf k)) m y) =
       (eqToHom (puncturedConeAlgebra_sections_basicOpen 𝒜 d hf hd).symm).hom
-        ((AlgebraicGeometry.Proj.awayToSection (grading 𝒜) (sigmaMulPsi 𝒜 f)).hom
-          (y : HomogeneousLocalization.Away (grading 𝒜) (sigmaMulPsi 𝒜 f))) := by
+        ((AlgebraicGeometry.Proj.awayToSection (Truncation.grading 𝒜) (sigmaMulPsi 𝒜 f)).hom
+          (y : HomogeneousLocalization.Away (Truncation.grading 𝒜) (sigmaMulPsi 𝒜 f))) := by
   let := gradedRingPuncturedGrading 𝒜 d hf
   have h0 : (DirectSum.decomposeRingEquiv (puncturedGrading 𝒜 d hf)).symm
       (DirectSum.of (fun k : ℤ => ↥(puncturedGrading 𝒜 d hf k)) m y) =
-      (y : HomogeneousLocalization.Away (grading 𝒜) (sigmaMulPsi 𝒜 f)) :=
+      (y : HomogeneousLocalization.Away (Truncation.grading 𝒜) (sigmaMulPsi 𝒜 f)) :=
     DirectSum.decompose_symm_of _ y
   change (eqToIso (puncturedConeAlgebra_sections_basicOpen 𝒜 d hf
           hd)).commRingCatIsoToRingEquiv.symm
-      ((AlgebraicGeometry.Proj.basicOpenIsoAway (grading 𝒜) (sigmaMulPsi 𝒜 f)
+      ((AlgebraicGeometry.Proj.basicOpenIsoAway (Truncation.grading 𝒜) (sigmaMulPsi 𝒜 f)
           (sigmaMulPsi_mem_grading 𝒜 d hf) hd).commRingCatIsoToRingEquiv
         ((DirectSum.decomposeRingEquiv (puncturedGrading 𝒜 d hf)).symm
           (DirectSum.of (fun k : ℤ => ↥(puncturedGrading 𝒜 d hf k)) m y))) = _

@@ -50,15 +50,17 @@ spaces.
 * [Stacks Project, Tag 0DGW](https://stacks.math.columbia.edu/tag/0DGW)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u
 
 namespace AlgebraicGeometry.BigPHSpaceSite
+open scoped _root_.AlgebraicGeometry
 
-variable {S : Scheme.{u}} (P : BigPHSpaceSite S) (E : BigEtaleSpaceSite S)
+variable {S : AlgebraicGeometry.Scheme.{u}} (P : BigPHSpaceSite S) (E : BigEtaleSpaceSite S)
   (h : P.fppfSite = E.fppfSite)
 
 /-- The first diagram, on inverse images. For a morphism `f : Y ⟶ X` of algebraic spaces the
@@ -167,3 +169,4 @@ theorem bigPHSmallEtaleCharts_inverseImageCommIso_conjugate {X Y : P.Spaces} (f 
 end AlgebraicGeometry.BigPHSpaceSite
 
 end
+end Stacks

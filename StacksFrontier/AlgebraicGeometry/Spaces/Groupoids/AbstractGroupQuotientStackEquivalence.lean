@@ -47,16 +47,18 @@ trivial quadruple at the point `φ(s)` of `X` is sent to a triple with a global 
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 open scoped MonoidalCategory MonObj
 
 universe t v u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 open Space
 
-variable {𝒞 : BigFppfSite.{u}} {S : Scheme.{u}} {hS : 𝒞.Contains S}
+variable {𝒞 : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : 𝒞.Contains S}
   {G : Type (max (u + 1) v)} [Group G] [Small.{u} G]
   [HasWeakSheafify (BigFppfOver.topology 𝒞 S hS) GrpCat.{max (u + 1) v}]
 
@@ -73,12 +75,12 @@ theorem ptFun_injective {T : BigFppfOver 𝒞 S hS}
 
 /-- **A section of the constant sheaf of groups is, locally, a constant section.** -/
 theorem exists_unit_locally {T : BigFppfOver 𝒞 S hS}
-    (cγ : (constantSheafOfGroups (BigFppfOver.topology 𝒞 S hS) G).presheaf.obj (op T)) :
+    (cγ : (CategoryTheory.constantSheafOfGroups (BigFppfOver.topology 𝒞 S hS) G).presheaf.obj (op T)) :
     lcSieve (ptFun hG (cspFun hG T cγ)) ∈ BigFppfOver.topology 𝒞 S hS T ∧
       ∀ ⦃Z : BigFppfOver 𝒞 S hS⦄ (k : Z ⟶ T) (g : G),
         (∀ z, ptFun hG (cspFun hG T cγ) (schMap k z) = g) →
-        (constantSheafOfGroups (BigFppfOver.topology 𝒞 S hS) G).presheaf.map k.op cγ =
-          constantSheafOfGroupsUnit (BigFppfOver.topology 𝒞 S hS) G (op Z) g := by
+        (CategoryTheory.constantSheafOfGroups (BigFppfOver.topology 𝒞 S hS) G).presheaf.map k.op cγ =
+          CategoryTheory.constantSheafOfGroupsUnit (BigFppfOver.topology 𝒞 S hS) G (op Z) g := by
   refine ⟨lcSieve_mem (isLocallyConstant_ptFun hG _), fun Z k g hg => cspFun_injective hG Z ?_⟩
   refine ptFun_injective hG (fun z => ?_)
   rw [constSheafPts_map, ptFun_map, hg]
@@ -100,7 +102,7 @@ theorem totalToTarget_totalSmul_down
     (A : AbstractGroupQuotientStack.{t₁} 𝒞 S hS G (X₀ ⋙ uliftFunctor.{t₂})
       (uliftAction.{t₂} ρ₀))
     (V : BigFppfOver 𝒞 S hS)
-    (c : (constantSheafOfGroups (BigFppfOver.topology 𝒞 S hS) G).presheaf.obj (op V))
+    (c : (CategoryTheory.constantSheafOfGroups (BigFppfOver.topology 𝒞 S hS) G).presheaf.obj (op V))
     (p : A.Total (op V)) :
     (A.totalToTarget (op V) (A.totalSmul c p)).down =
       actGlue hG hX₀ ρ₀ (cspFun hG V c) (A.totalToTarget (op V) p).down := by
@@ -114,7 +116,7 @@ theorem totalToTarget_totalSmul_down
   change _ = X₀.map k.op _ at e2
   rw [← e1, ← e2]
   have e3 : A.totalMap k.op (A.totalSmul c p) = A.totalSmul
-      (constantSheafOfGroupsUnit (BigFppfOver.topology 𝒞 S hS) G (op Z) g)
+      (CategoryTheory.constantSheafOfGroupsUnit (BigFppfOver.topology 𝒞 S hS) G (op Z) g)
         (A.totalMap k.op p) := by
     rw [← hc]
     exact SheafOfGroups.Torsors.totalMap_totalSmul A.toTorsors k.op c p
@@ -130,7 +132,7 @@ omit [Small.{u} G] in
 /-- The action of the constant sheaf of groups on the total space is multiplicative. -/
 theorem totalSmul_mul' (A : AbstractGroupQuotientStack.{t₁} 𝒞 S hS G (X₀ ⋙ uliftFunctor.{t₂})
       (uliftAction.{t₂} ρ₀)) {V : (BigFppfOver 𝒞 S hS)ᵒᵖ}
-    (cγ δ : (constantSheafOfGroups (BigFppfOver.topology 𝒞 S hS) G).presheaf.obj V)
+    (cγ δ : (CategoryTheory.constantSheafOfGroups (BigFppfOver.topology 𝒞 S hS) G).presheaf.obj V)
     (p : A.Total V) : A.totalSmul (cγ * δ) p = A.totalSmul cγ (A.totalSmul δ p) :=
   congrArg (fun s => (⟨p.1, s⟩ : A.Total V)) (A.torsor.mul_act (op (Over.mk p.1)) cγ δ p.2)
 
@@ -140,7 +142,7 @@ the same morphism differ by a unique section of the constant sheaf of groups. -/
 theorem existsUnique_smul_total (A : AbstractGroupQuotientStack.{t₁} 𝒞 S hS G
       (X₀ ⋙ uliftFunctor.{t₂}) (uliftAction.{t₂} ρ₀)) {V : (BigFppfOver 𝒞 S hS)ᵒᵖ}
     (p q : A.Total V) (h : q.1 = p.1) :
-    ∃! cγ : (constantSheafOfGroups (BigFppfOver.topology 𝒞 S hS) G).presheaf.obj V,
+    ∃! cγ : (CategoryTheory.constantSheafOfGroups (BigFppfOver.topology 𝒞 S hS) G).presheaf.obj V,
       A.totalSmul cγ p = q := by
   obtain ⟨a, x⟩ := p
   obtain ⟨b, y⟩ := q
@@ -164,7 +166,7 @@ theorem secRes_fst (σ : A₁.Total (op A₁.base)) (hσ : σ.1 = 𝟙 _) {W : (
 /-- The section of the constant sheaf of groups carrying `σ` to `p`. -/
 def ratio (σ : A₁.Total (op A₁.base)) (hσ : σ.1 = 𝟙 _) {W : (BigFppfOver 𝒞 S hS)ᵒᵖ}
     (p : A₁.Total W) :
-    (constantSheafOfGroups (BigFppfOver.topology 𝒞 S hS) G).presheaf.obj W :=
+    (CategoryTheory.constantSheafOfGroups (BigFppfOver.topology 𝒞 S hS) G).presheaf.obj W :=
   (existsUnique_smul_total ρ₀ A₁ (secRes ρ₀ σ p) p (secRes_fst ρ₀ σ hσ p).symm).choose
 
 omit [Small.{u} G] in
@@ -176,7 +178,7 @@ theorem ratio_spec (σ : A₁.Total (op A₁.base)) (hσ : σ.1 = 𝟙 _) {W : (
 omit [Small.{u} G] in
 /-- `ratio σ hσ p` is the unique section carrying `secRes σ p` to `p`. -/
 theorem ratio_unique (σ : A₁.Total (op A₁.base)) (hσ : σ.1 = 𝟙 _) {W : (BigFppfOver 𝒞 S hS)ᵒᵖ}
-    (p : A₁.Total W) (c : (constantSheafOfGroups (BigFppfOver.topology 𝒞 S hS) G).presheaf.obj W)
+    (p : A₁.Total W) (c : (CategoryTheory.constantSheafOfGroups (BigFppfOver.topology 𝒞 S hS) G).presheaf.obj W)
     (hc : A₁.totalSmul c (secRes ρ₀ σ p) = p) : c = ratio ρ₀ σ hσ p :=
   (existsUnique_smul_total ρ₀ A₁ (secRes ρ₀ σ p) p (secRes_fst ρ₀ σ hσ p).symm).unique hc
     (ratio_spec ρ₀ σ hσ p)
@@ -186,7 +188,7 @@ omit [Small.{u} G] in
 theorem ratio_map (σ : A₁.Total (op A₁.base)) (hσ : σ.1 = 𝟙 _) {W W' : (BigFppfOver 𝒞 S hS)ᵒᵖ}
     (h : W ⟶ W') (p : A₁.Total W) :
     ratio ρ₀ σ hσ (A₁.totalMap h p) =
-      (constantSheafOfGroups (BigFppfOver.topology 𝒞 S hS) G).presheaf.map h
+      (CategoryTheory.constantSheafOfGroups (BigFppfOver.topology 𝒞 S hS) G).presheaf.map h
         (ratio ρ₀ σ hσ p) := by
   refine (ratio_unique ρ₀ σ hσ _ _ ?_).symm
   have e := SheafOfGroups.Torsors.totalMap_totalSmul A₁.toTorsors h (ratio ρ₀ σ hσ p)
@@ -201,7 +203,7 @@ theorem ratio_map (σ : A₁.Total (op A₁.base)) (hσ : σ.1 = 𝟙 _) {W W' :
 omit [Small.{u} G] in
 /-- The ratio of `c · p` is `c` times the ratio of `p`. -/
 theorem ratio_smul (σ : A₁.Total (op A₁.base)) (hσ : σ.1 = 𝟙 _) {W : (BigFppfOver 𝒞 S hS)ᵒᵖ}
-    (c : (constantSheafOfGroups (BigFppfOver.topology 𝒞 S hS) G).presheaf.obj W)
+    (c : (CategoryTheory.constantSheafOfGroups (BigFppfOver.topology 𝒞 S hS) G).presheaf.obj W)
     (p : A₁.Total W) :
     ratio ρ₀ σ hσ (A₁.totalSmul c p) = c * ratio ρ₀ σ hσ p := by
   refine (ratio_unique ρ₀ σ hσ _ _ ?_).symm
@@ -218,10 +220,10 @@ omit [Small.{u} G] in
 groups. -/
 theorem totalMap_totalSmul' (A : AbstractGroupQuotientStack.{t₁} 𝒞 S hS G
       (X₀ ⋙ uliftFunctor.{t₂}) (uliftAction.{t₂} ρ₀)) {V W : (BigFppfOver 𝒞 S hS)ᵒᵖ}
-    (h : V ⟶ W) (cγ : (constantSheafOfGroups (BigFppfOver.topology 𝒞 S hS) G).presheaf.obj V)
+    (h : V ⟶ W) (cγ : (CategoryTheory.constantSheafOfGroups (BigFppfOver.topology 𝒞 S hS) G).presheaf.obj V)
     (p : A.Total V) :
     A.totalMap h (A.totalSmul cγ p) =
-      A.totalSmul ((constantSheafOfGroups (BigFppfOver.topology 𝒞 S hS) G).presheaf.map h cγ)
+      A.totalSmul ((CategoryTheory.constantSheafOfGroups (BigFppfOver.topology 𝒞 S hS) G).presheaf.map h cγ)
         (A.totalMap h p) :=
   SheafOfGroups.Torsors.totalMap_totalSmul A.toTorsors h cγ p
 
@@ -370,7 +372,7 @@ include hX hG in
 /-- **An identification of `G_U` with the constant sheaf, compatible with `ρ`, makes the
 comparison `[[X/𝒢]] ⥤ [[X/G]]` an equivalence over `(Sch/S)_fppf`.** -/
 theorem nonempty_isEquivalenceOver_of_constantGroupData :
-    Nonempty (Functor.IsEquivalenceOver
+    Nonempty (CategoryTheory.Functor.IsEquivalenceOver
       (TorsorWithMap.projection (isAlgebraicSpace_baseS 𝒞 S hS) Gr (overBaseS X₀))
       (AbstractGroupQuotientStack.projection :
         AbstractGroupQuotientStack.{max t (u + 1)} 𝒞 S hS G (X₀ ⋙ uliftFunctor.{max t (u + 1)})
@@ -381,32 +383,32 @@ theorem nonempty_isEquivalenceOver_of_constantGroupData :
   have hX' : Presheaf.IsSheaf (BigFppfOver.topology 𝒞 S hS) (X₀ ⋙ uliftFunctor.{max t (u + 1)}) :=
     (isSheaf_iff_isSheaf_of_type _ _).2
       (Presieve.isSheaf_comp_uliftFunctor _ ((isSheaf_iff_isSheaf_of_type _ _).1 hX.isSheaf))
-  have hq : q.IsFiberedInGroupoids :=
+  have hq : (CategoryTheory.Functor.IsFiberedInGroupoids q) :=
     AbstractGroupQuotientStack.projection_isFiberedInGroupoids
-  have hp : (TorsorWithMap.projection (isAlgebraicSpace_baseS 𝒞 S hS) Gr
-      (overBaseS X₀)).IsFiberedInGroupoids :=
+  have hp : (CategoryTheory.Functor.IsFiberedInGroupoids (TorsorWithMap.projection (isAlgebraicSpace_baseS 𝒞 S hS) Gr
+      (overBaseS X₀))) :=
     TorsorWithMap.projection_isFiberedInGroupoids _ (torsorProjection_isFiberedInGroupoids _ _)
   have := hp.isFibered
-  have hp' : Functor.IsStackInGroupoids.{u + 1}
+  have hp' : CategoryTheory.Functor.IsStackInGroupoids.{u + 1}
       (TorsorWithMap.projection (isAlgebraicSpace_baseS 𝒞 S hS) Gr (overBaseS X₀))
       (BigFppfOver.topology 𝒞 S hS) :=
     TorsorWithMap.projection_isStackInGroupoids_of_isAlgebraicSpace
       (isAlgebraicSpace_baseS 𝒞 S hS) Gr (overBaseS X₀) hX
-  have h₁ := Functor.isStack_of_isStackInGroupoids hp'
-  have h₂ : q.IsStack (BigFppfOver.topology 𝒞 S hS) :=
+  have h₁ := CategoryTheory.Functor.isStack_of_isStackInGroupoids hp'
+  have h₂ : (CategoryTheory.Functor.IsStack q (BigFppfOver.topology 𝒞 S hS)) :=
     AbstractGroupQuotientStack.projection_isStack_of_isSheaf hX'
-  have hF : Functor.IsFibredOneMorphism _ _
+  have hF : CategoryTheory.Functor.IsFibredOneMorphism _ _
       (torsorWithMapToAbstractQuotient.{max t (u + 1)} D hρ) :=
     { comp_eq := torsorWithMapToAbstractQuotient_comp_projection _ _
       map_isStronglyCartesian := by
         intro R T f a b φ hφ
         have := hφ.toIsHomLift
-        exact Functor.isStronglyCartesian_of_isFiberedInGroupoids hq f _
-          (Functor.isHomLift_map_of_comp_eq
+        exact CategoryTheory.Functor.isStronglyCartesian_of_isFiberedInGroupoids hq f _
+          (CategoryTheory.Functor.isHomLift_map_of_comp_eq
             (torsorWithMapToAbstractQuotient_comp_projection D hρ) f φ) }
   have := torsorWithMapToAbstractQuotient_full D hρ (fun U b b' => baseS_ext b b')
   have := torsorWithMapToAbstractQuotient_faithful D hρ
-  rw [Functor.isEquivalenceOver_iff_locallyEssSurjOnFibers h₁ h₂ hF]
+  rw [CategoryTheory.Functor.isEquivalenceOver_iff_locallyEssSurjOnFibers h₁ h₂ hF]
   rintro U ⟨A, rfl⟩
   obtain ⟨R, hR, hne⟩ := A.isTorsor (Over.mk (𝟙 A.base))
   refine ⟨Sieve.overEquiv _ R, hR, ?_⟩
@@ -435,11 +437,11 @@ theorem nonempty_isEquivalenceOver_of_constantGroupData :
       exact hm.trans ((Category.comp_id f).symm.trans (Category.id_comp _).symm))
   have hpc := Functor.IsPreFibered.pullbackMap.IsCartesian (p := q) (rfl : q.obj A = A.base) f
   have hmc : q.IsCartesian f m := by
-    have := Functor.isStronglyCartesian_of_isFiberedInGroupoids hq f m hlift
+    have := CategoryTheory.Functor.isStronglyCartesian_of_isFiberedInGroupoids hq f m hlift
     infer_instance
   let e := @Functor.IsCartesian.domainUniqueUpToIso _ _ _ _ q _ _ _ _ f
     (Functor.IsPreFibered.pullbackMap (p := q) (rfl : q.obj A = A.base) f) hpc _ m hmc
-  exact ⟨⟨z, rfl⟩, ⟨Functor.Fiber.isoMk e
+  exact ⟨⟨z, rfl⟩, ⟨CategoryTheory.Functor.Fiber.isoMk e
     (@Functor.IsCartesian.domainUniqueUpToIso_inv_isHomLift _ _ _ _ q _ _ _ _ f
       (Functor.IsPreFibered.pullbackMap (p := q) (rfl : q.obj A = A.base) f) hpc _ m hmc)⟩⟩
 
@@ -456,7 +458,7 @@ abbrev constComparison :
 /-- The comparison functor `constComparison` is an equivalence over `(Sch/S)_fppf`. -/
 theorem nonempty_isEquivalenceOver_constComparison :
     letI := constGSModObj hG hX.isSheaf ρ₀
-    Nonempty (Functor.IsEquivalenceOver
+    Nonempty (CategoryTheory.Functor.IsEquivalenceOver
       (TorsorWithMap.projection (isAlgebraicSpace_baseS 𝒞 S hS) (constGS (hS := hS) hG)
         (overBaseS X₀))
       (AbstractGroupQuotientStack.projection :
@@ -483,7 +485,7 @@ theorem nonempty_isEquivalenceOver_abstractGroupQuotientStack :
         (overBaseS X₀) ⥤
       AbstractGroupQuotientStack.{max t (u + 1)} 𝒞 S hS G (X₀ ⋙ uliftFunctor.{max t (u + 1)})
         (uliftAction.{max t (u + 1)} ρ₀),
-      Nonempty (Functor.IsEquivalenceOver
+      Nonempty (CategoryTheory.Functor.IsEquivalenceOver
         (TorsorWithMap.projection (isAlgebraicSpace_baseS 𝒞 S hS)
           (constantGroupSpace 𝒞 S hS G (baseS 𝒞 S hS) (isAlgebraicSpace_baseS 𝒞 S hS) hG)
           (overBaseS X₀))
@@ -493,3 +495,4 @@ theorem nonempty_isEquivalenceOver_abstractGroupQuotientStack :
 end Equivalence
 
 end AlgebraicGeometry
+end Stacks

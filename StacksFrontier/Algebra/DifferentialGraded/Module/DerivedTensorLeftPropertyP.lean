@@ -82,9 +82,10 @@ as required by `DifferentialGraded.Bimodule.TensorDGFunctorData` and
   with right modules over the opposite is [Tag 0FQ0](https://stacks.math.columbia.edu/tag/0FQ0).
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u
 
@@ -211,3 +212,4 @@ def derivedTensorIsoOfLeftPropertyP (hclaim : LeftPropertyPPreservesQuasiIso A B
 end DifferentialGraded.Bimodule
 
 end
+end Stacks

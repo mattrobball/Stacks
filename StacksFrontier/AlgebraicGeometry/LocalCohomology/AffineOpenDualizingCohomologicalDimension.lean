@@ -64,7 +64,7 @@ be a quasi-coherent sheaf of ideals such that every point has an affine neighbou
 `cd(Γ(X, W), ℐ(W)) ≤ d`. Then every point `x` has an affine neighbourhood `U` such that
 `Γ(X, U)` has a dualizing complex and `cd(Γ(X, U), ℐ(U)) ≤ d`. -/
 theorem exists_affineOpen_isDualizingComplex_cohomologicalDimension_le {X : Scheme.{u}}
-    [IsLocallyNoetherian X] (hdual : HasDualizingComplexOnAffineCover X)
+    [IsLocallyNoetherian X] (hdual : AlgebraicGeometry.HasDualizingComplexOnAffineCover X)
     (I : X.IdealSheafData) (d : ℤ)
     (hcd : ∀ x : X, ∃ U : X.affineOpens, x ∈ U.val ∧
       letI : IsNoetherianRing Γ(X, U.val) := IsLocallyNoetherian.component_noetherian U

@@ -61,9 +61,10 @@ tensor tower only by the one-step maps; the agreement below is therefore stated 
   [Tag 0GZJ](https://stacks.math.columbia.edu/tag/0GZJ) where such a tower is used.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u
 
@@ -170,3 +171,4 @@ theorem BimoduleSystem.towerMap_ofSemilinear_towerMap {B : DifferentialGradedAlg
 end DifferentialGraded
 
 end
+end Stacks

@@ -68,7 +68,7 @@ morphism of ringed spaces, read as a relative derivation over the structural map
 @[stacks 01UQ "the universal S-derivation d_{X/S} that the sheaf of differentials \
 `Stacks.Smooth.cotangentSheaf` of a morphism of schemes is equipped with"]
 noncomputable def cotangentDerivation :
-    SheafOfModules.SheafDerivation (inverseImageStructureMap f) (cotangentSheaf f) :=
+    AlgebraicGeometry.SheafOfModules.SheafDerivation (AlgebraicGeometry.inverseImageStructureMap f) (cotangentSheaf f) :=
   Stacks.Sheaves.RingedSpaceDifferentials.universalDerivation (ringedSpaceHom f)
 
 /-- `Stacks.Smooth.cotangentDerivation` is the universal derivation of the underlying morphism
@@ -83,7 +83,7 @@ theorem cotangentDerivation_eq :
 with: every relative derivation of `𝒪_X` over `f⁻¹𝒪_S` factors through `d_{X/S}` by a unique
 morphism of sheaves of `𝒪_X`-modules. -/
 theorem cotangentDerivation_isUniversal (F : X.Modules)
-    (D : SheafOfModules.SheafDerivation (inverseImageStructureMap f) F) :
+    (D : AlgebraicGeometry.SheafOfModules.SheafDerivation (AlgebraicGeometry.inverseImageStructureMap f) F) :
     ∃! α : cotangentSheaf f ⟶ F, (cotangentDerivation f).postcomp α.val = D :=
   Stacks.Sheaves.Differentials.universalDerivation_isUniversal _ _ _ F D
 

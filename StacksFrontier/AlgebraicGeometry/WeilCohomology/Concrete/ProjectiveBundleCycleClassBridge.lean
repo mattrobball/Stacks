@@ -120,10 +120,10 @@ theorem properChowPushforward_dimPart_chowGroupRestrict {X Z : Scheme.{u}}
 neighbourhood on which `ℰ` is free of rank `r + 1`, and over it the projection of `𝐏(ℰ)` has a
 section. -/
 theorem surjective_chowBundleProj {S : Scheme.{u}} (E : S.Modules) (r : ℕ)
-    [hE : SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} E (r + 1)] :
-    letI := SheafOfModules.IsFiniteLocallyFreeOfRank.isFiniteLocallyFree E (r + 1)
+    [hE : AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} E (r + 1)] :
+    letI := AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.isFiniteLocallyFree E (r + 1)
     Function.Surjective (Stacks.Chow.bundleProj E) := by
-  let := SheafOfModules.IsFiniteLocallyFreeOfRank.isFiniteLocallyFree E (r + 1)
+  let := AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.isFiniteLocallyFree E (r + 1)
   have : E.IsQuasicoherent :=
     Stacks.AlgebraicGeometry.CoherenceCriteria.isQuasicoherent_of_isFiniteLocallyFree E
   intro x
@@ -139,94 +139,94 @@ theorem surjective_chowBundleProj {S : Scheme.{u}} (E : S.Modules) (r : ℕ)
 section Bundle
 
 variable (X : (SmoothProjectiveScheme k).FullSubcategory) (E : X.obj.left.Modules) (r : ℕ)
-  [SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} E (r + 1)]
+  [AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} E (r + 1)]
 
 /-- The projective bundle `P = 𝐏(ℰ)` of a module of rank `r + 1` on a nonempty `X`
 equidimensional of dimension `d` is nonempty and equidimensional of dimension `d + r`. -/
 theorem isNonemptyEquidimensional_bundle {d : ℕ} (hX : IsNonemptyEquidimensional X d) :
-    IsNonemptyEquidimensional (bundle X E r) (d + r) := by
-  let := SheafOfModules.IsFiniteLocallyFreeOfRank.isFiniteLocallyFree E (r + 1)
+    IsNonemptyEquidimensional (WeilCohomology.SmoothProjectiveScheme.bundle X E r) (d + r) := by
+  let := AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.isFiniteLocallyFree E (r + 1)
   have := flat_bundleProj E r
   have := locallyOfFiniteType_bundleProj E r
   refine ⟨?_, ?_⟩
   · obtain ⟨x⟩ := hX.nonempty
     obtain ⟨y, -⟩ := surjective_chowBundleProj E r x
     exact ⟨y⟩
-  · have h := RelativeDimension.comp_of_flat (Stacks.Chow.bundleProj E) X.obj.hom
+  · have h := AlgebraicGeometry.RelativeDimension.comp_of_flat (Stacks.Chow.bundleProj E) X.obj.hom
       (relativeDimension_bundleProj E r) hX.relativeDimension
     rwa [add_comm] at h
 
 /-- `P × P ⟶ P × X`, `1 × p`, is the base change of `p : P ⟶ X` along `pr₂ : P × X ⟶ X`. -/
 theorem isPullback_prodMap_id_bundleProj :
-    letI := SheafOfModules.IsFiniteLocallyFreeOfRank.isFiniteLocallyFree E (r + 1)
-    IsPullback (prodMap (𝟙 (bundle X E r)) (bundleProj X E r)).hom.left
-      (snd (bundle X E r) (bundle X E r)).hom.left (snd (bundle X E r) X).hom.left
+    letI := AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.isFiniteLocallyFree E (r + 1)
+    IsPullback (prodMap (𝟙 (WeilCohomology.SmoothProjectiveScheme.bundle X E r)) (WeilCohomology.SmoothProjectiveScheme.bundleProj X E r)).hom.left
+      (snd (WeilCohomology.SmoothProjectiveScheme.bundle X E r) (WeilCohomology.SmoothProjectiveScheme.bundle X E r)).hom.left (snd (WeilCohomology.SmoothProjectiveScheme.bundle X E r) X).hom.left
       (Stacks.Chow.bundleProj E) := by
-  let := SheafOfModules.IsFiniteLocallyFreeOfRank.isFiniteLocallyFree E (r + 1)
-  have hout : IsPullback ((prodMap (𝟙 (bundle X E r)) (bundleProj X E r)).hom.left ≫
-      (fst (bundle X E r) X).hom.left) (snd (bundle X E r) (bundle X E r)).hom.left
-      (bundle X E r).obj.hom (Stacks.Chow.bundleProj E ≫ X.obj.hom) := by
-    have h1 : (prodMap (𝟙 (bundle X E r)) (bundleProj X E r)).hom.left ≫
-        (fst (bundle X E r) X).hom.left = (fst (bundle X E r) (bundle X E r)).hom.left := by
-      have := congrArg (fun φ ↦ φ.hom.left) (prodMap_fst (𝟙 (bundle X E r)) (bundleProj X E r))
+  let := AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.isFiniteLocallyFree E (r + 1)
+  have hout : IsPullback ((prodMap (𝟙 (WeilCohomology.SmoothProjectiveScheme.bundle X E r)) (WeilCohomology.SmoothProjectiveScheme.bundleProj X E r)).hom.left ≫
+      (fst (WeilCohomology.SmoothProjectiveScheme.bundle X E r) X).hom.left) (snd (WeilCohomology.SmoothProjectiveScheme.bundle X E r) (WeilCohomology.SmoothProjectiveScheme.bundle X E r)).hom.left
+      (WeilCohomology.SmoothProjectiveScheme.bundle X E r).obj.hom (Stacks.Chow.bundleProj E ≫ X.obj.hom) := by
+    have h1 : (prodMap (𝟙 (WeilCohomology.SmoothProjectiveScheme.bundle X E r)) (WeilCohomology.SmoothProjectiveScheme.bundleProj X E r)).hom.left ≫
+        (fst (WeilCohomology.SmoothProjectiveScheme.bundle X E r) X).hom.left = (fst (WeilCohomology.SmoothProjectiveScheme.bundle X E r) (WeilCohomology.SmoothProjectiveScheme.bundle X E r)).hom.left := by
+      have := congrArg (fun φ ↦ φ.hom.left) (prodMap_fst (𝟙 (WeilCohomology.SmoothProjectiveScheme.bundle X E r)) (WeilCohomology.SmoothProjectiveScheme.bundleProj X E r))
       rwa [Category.comp_id] at this
     rw [h1]
-    exact IsPullback.of_hasPullback (bundle X E r).obj.hom (bundle X E r).obj.hom
+    exact IsPullback.of_hasPullback (WeilCohomology.SmoothProjectiveScheme.bundle X E r).obj.hom (WeilCohomology.SmoothProjectiveScheme.bundle X E r).obj.hom
   exact IsPullback.of_right hout
-    (congrArg (fun φ ↦ φ.hom.left) (prodMap_snd (𝟙 (bundle X E r)) (bundleProj X E r)))
-    (IsPullback.of_hasPullback (bundle X E r).obj.hom X.obj.hom)
+    (congrArg (fun φ ↦ φ.hom.left) (prodMap_snd (𝟙 (WeilCohomology.SmoothProjectiveScheme.bundle X E r)) (WeilCohomology.SmoothProjectiveScheme.bundleProj X E r)))
+    (IsPullback.of_hasPullback (WeilCohomology.SmoothProjectiveScheme.bundle X E r).obj.hom X.obj.hom)
 
 /-- **`(1 × p)_*[Δ_P] = [Γ_p]`**: the pushforward of the class of the diagonal of `P` along
 `1 × p : P × P ⟶ P × X` is the class of the graph of `p`, which is `(p × 1)^![Δ_X]`. -/
 theorem equidimensionalPushforward_diagonalClass_bundle {d : ℕ}
     (hX : IsNonemptyEquidimensional X d) :
-    equidimensionalPushforward (prodMap (𝟙 (bundle X E r)) (bundleProj X E r))
+    equidimensionalPushforward (prodMap (𝟙 (WeilCohomology.SmoothProjectiveScheme.bundle X E r)) (WeilCohomology.SmoothProjectiveScheme.bundleProj X E r))
         (2 * (d + r)) (d + r + d) (d + r : ℕ) d (by push_cast; ring)
-        (diagonalClass (bundle X E r) (d + r)) =
-      codimensionGysin (prod (bundle X E r) X).obj.hom (prod X X).obj.hom
-        (Over.w (prodMap (bundleProj X E r) (𝟙 X)).hom) d (diagonalClass X d) := by
-  let := SheafOfModules.IsFiniteLocallyFreeOfRank.isFiniteLocallyFree E (r + 1)
+        (diagonalClass (WeilCohomology.SmoothProjectiveScheme.bundle X E r) (d + r)) =
+      codimensionGysin (WeilCohomology.SmoothProjectiveScheme.prod (WeilCohomology.SmoothProjectiveScheme.bundle X E r) X).obj.hom (WeilCohomology.SmoothProjectiveScheme.prod X X).obj.hom
+        (Over.w (prodMap (WeilCohomology.SmoothProjectiveScheme.bundleProj X E r) (𝟙 X)).hom) d (diagonalClass X d) := by
+  let := AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.isFiniteLocallyFree E (r + 1)
   have hP := isNonemptyEquidimensional_bundle X E r hX
-  have hPP : IsNonemptyEquidimensional (prod (bundle X E r) (bundle X E r)) (2 * (d + r)) := by
+  have hPP : IsNonemptyEquidimensional (WeilCohomology.SmoothProjectiveScheme.prod (WeilCohomology.SmoothProjectiveScheme.bundle X E r) (WeilCohomology.SmoothProjectiveScheme.bundle X E r)) (2 * (d + r)) := by
     rw [two_mul]
     exact isNonemptyEquidimensional_prod hP hP
   have hPX := isNonemptyEquidimensional_prod hP hX
-  have hgraph := codimensionGysin_prodHom_id_diagonal (bundle X E r).obj.hom X.obj.hom
-    (bundleProj X E r).hom.left (Over.w (bundleProj X E r).hom) hP.relativeDimension
+  have hgraph := codimensionGysin_prodHom_id_diagonal (WeilCohomology.SmoothProjectiveScheme.bundle X E r).obj.hom X.obj.hom
+    (WeilCohomology.SmoothProjectiveScheme.bundleProj X E r).hom.left (Over.w (WeilCohomology.SmoothProjectiveScheme.bundleProj X E r).hom) hP.relativeDimension
     hX.relativeDimension
   refine Eq.trans ?_ hgraph.symm
-  have hΔ : (diag (bundle X E r)).hom.left ≫
-      (prodMap (𝟙 (bundle X E r)) (bundleProj X E r)).hom.left =
-        graphToProd (bundle X E r).obj.hom X.obj.hom (bundleProj X E r).hom.left
-          (Over.w (bundleProj X E r).hom) := by
+  have hΔ : (WeilCohomology.SmoothProjectiveScheme.diag (WeilCohomology.SmoothProjectiveScheme.bundle X E r)).hom.left ≫
+      (prodMap (𝟙 (WeilCohomology.SmoothProjectiveScheme.bundle X E r)) (WeilCohomology.SmoothProjectiveScheme.bundleProj X E r)).hom.left =
+        graphToProd (WeilCohomology.SmoothProjectiveScheme.bundle X E r).obj.hom X.obj.hom (WeilCohomology.SmoothProjectiveScheme.bundleProj X E r).hom.left
+          (Over.w (WeilCohomology.SmoothProjectiveScheme.bundleProj X E r).hom) := by
     apply pullback.hom_ext
     · refine (Category.assoc _ _ _).trans ?_
-      change (SmoothProjectiveScheme.diag (bundle X E r)).hom.left ≫
-          (prodMap (𝟙 (bundle X E r)) (bundleProj X E r) ≫
-            SmoothProjectiveScheme.fst (bundle X E r) X).hom.left = _
+      change (SmoothProjectiveScheme.diag (WeilCohomology.SmoothProjectiveScheme.bundle X E r)).hom.left ≫
+          (prodMap (𝟙 (WeilCohomology.SmoothProjectiveScheme.bundle X E r)) (WeilCohomology.SmoothProjectiveScheme.bundleProj X E r) ≫
+            SmoothProjectiveScheme.fst (WeilCohomology.SmoothProjectiveScheme.bundle X E r) X).hom.left = _
       rw [prodMap_fst, Category.comp_id, graphToProd, pullback.lift_fst]
       exact pullback.diagonal_fst _
     · refine (Category.assoc _ _ _).trans ?_
-      change (SmoothProjectiveScheme.diag (bundle X E r)).hom.left ≫
-          (prodMap (𝟙 (bundle X E r)) (bundleProj X E r) ≫
-            SmoothProjectiveScheme.snd (bundle X E r) X).hom.left = _
+      change (SmoothProjectiveScheme.diag (WeilCohomology.SmoothProjectiveScheme.bundle X E r)).hom.left ≫
+          (prodMap (𝟙 (WeilCohomology.SmoothProjectiveScheme.bundle X E r)) (WeilCohomology.SmoothProjectiveScheme.bundleProj X E r) ≫
+            SmoothProjectiveScheme.snd (WeilCohomology.SmoothProjectiveScheme.bundle X E r) X).hom.left = _
       rw [prodMap_snd, graphToProd, pullback.lift_snd]
       change pullback.diagonal _ ≫ pullback.snd _ _ ≫ _ = _
       rw [pullback.diagonal_snd_assoc]
-  have hgr : IsClosedImmersion (graphToProd (bundle X E r).obj.hom X.obj.hom
-      (bundleProj X E r).hom.left (Over.w (bundleProj X E r).hom) :
-        (bundle X E r).obj.left ⟶ (prod (bundle X E r) X).obj.left) := inferInstance
-  have hΔgr : IsClosedImmersion ((SmoothProjectiveScheme.diag (bundle X E r)).hom.left ≫
-      (prodMap (𝟙 (bundle X E r)) (bundleProj X E r)).hom.left) := by
+  have hgr : IsClosedImmersion (graphToProd (WeilCohomology.SmoothProjectiveScheme.bundle X E r).obj.hom X.obj.hom
+      (WeilCohomology.SmoothProjectiveScheme.bundleProj X E r).hom.left (Over.w (WeilCohomology.SmoothProjectiveScheme.bundleProj X E r).hom) :
+        (WeilCohomology.SmoothProjectiveScheme.bundle X E r).obj.left ⟶ (WeilCohomology.SmoothProjectiveScheme.prod (WeilCohomology.SmoothProjectiveScheme.bundle X E r) X).obj.left) := inferInstance
+  have hΔgr : IsClosedImmersion ((SmoothProjectiveScheme.diag (WeilCohomology.SmoothProjectiveScheme.bundle X E r)).hom.left ≫
+      (prodMap (𝟙 (WeilCohomology.SmoothProjectiveScheme.bundle X E r)) (WeilCohomology.SmoothProjectiveScheme.bundleProj X E r)).hom.left) := by
     rw [hΔ]
     exact hgr
-  have : IsProper (prodMap (𝟙 (bundle X E r)) (bundleProj X E r)).hom.left := by
-    have : IsProper ((prodMap (𝟙 (bundle X E r)) (bundleProj X E r)).hom.left ≫
-        (prod (bundle X E r) X).obj.hom) := by
-      rw [Over.w (prodMap (𝟙 (bundle X E r)) (bundleProj X E r)).hom]
+  have : IsProper (prodMap (𝟙 (WeilCohomology.SmoothProjectiveScheme.bundle X E r)) (WeilCohomology.SmoothProjectiveScheme.bundleProj X E r)).hom.left := by
+    have : IsProper ((prodMap (𝟙 (WeilCohomology.SmoothProjectiveScheme.bundle X E r)) (WeilCohomology.SmoothProjectiveScheme.bundleProj X E r)).hom.left ≫
+        (WeilCohomology.SmoothProjectiveScheme.prod (WeilCohomology.SmoothProjectiveScheme.bundle X E r) X).obj.hom) := by
+      rw [Over.w (prodMap (𝟙 (WeilCohomology.SmoothProjectiveScheme.bundle X E r)) (WeilCohomology.SmoothProjectiveScheme.bundleProj X E r)).hom]
       infer_instance
-    exact IsProper.of_comp _ (prod (bundle X E r) X).obj.hom
-  have := (isClopenDecomposition_dimPart (prod (bundle X E r) (bundle X E r)).obj.hom).isProper_ι
+    exact IsProper.of_comp _ (WeilCohomology.SmoothProjectiveScheme.prod (WeilCohomology.SmoothProjectiveScheme.bundle X E r) X).obj.hom
+  have := (isClopenDecomposition_dimPart (WeilCohomology.SmoothProjectiveScheme.prod (WeilCohomology.SmoothProjectiveScheme.bundle X E r) (WeilCohomology.SmoothProjectiveScheme.bundle X E r)).obj.hom).isProper_ι
     (2 * (d + r))
   funext e'
   by_cases he : e' = d + r + d
@@ -238,12 +238,12 @@ theorem equidimensionalPushforward_diagonalClass_bundle {d : ℕ}
     refine chowGroupRestrict_heq_of_eq _ _ _ rfl rfl rfl _ _ (by push_cast; ring) _ _ ?_
     rw [closedSubschemeClass_apply]
     rw [properChowPushforward_dimPart_chowGroupRestrict _ _ _
-      (Over.w (prodMap (𝟙 (bundle X E r)) (bundleProj X E r)).hom)
+      (Over.w (prodMap (𝟙 (WeilCohomology.SmoothProjectiveScheme.bundle X E r)) (WeilCohomology.SmoothProjectiveScheme.bundleProj X E r)).hom)
       (nonemptyDimParts_eq_singleton hPP)]
     have hpush := properPushforward_cycleAssociatedToClosedSubscheme_of_isClosedImmersion_comp
-      (fieldChowSituation k) _ _ (prodMap (𝟙 (bundle X E r)) (bundleProj X E r)).hom.left
-      (Over.w (prodMap (𝟙 (bundle X E r)) (bundleProj X E r)).hom)
-      (SmoothProjectiveScheme.diag (bundle X E r)).hom.left
+      (fieldChowSituation k) _ _ (prodMap (𝟙 (WeilCohomology.SmoothProjectiveScheme.bundle X E r)) (WeilCohomology.SmoothProjectiveScheme.bundleProj X E r)).hom.left
+      (Over.w (prodMap (𝟙 (WeilCohomology.SmoothProjectiveScheme.bundle X E r)) (WeilCohomology.SmoothProjectiveScheme.bundleProj X E r)).hom)
+      (SmoothProjectiveScheme.diag (WeilCohomology.SmoothProjectiveScheme.bundle X E r)).hom.left
       (((2 * (d + r) : ℕ) : ℤ) - ((d + r : ℕ) : ℤ))
     rw [@cycleAssociatedToClosedSubscheme_congr _ _ _ _ _ _ _ hΔgr hgr hΔ] at hpush
     refine HEq.trans (heq_of_eq ((properChowPushforward_mk _ _ _ _ _ _ _ _).trans
@@ -279,14 +279,14 @@ namespace FirstChernClassData.IsCohomologicalChernCharacter
 
 variable {F : Type w} [Field F] [CharZero F] {𝔇 : FirstChernClassData k F}
   {ch : ∀ X : (SmoothProjectiveScheme k).FullSubcategory,
-    VectorBundleKZero ((toScheme k).obj X) → ∀ n : ℕ, tateTwist F 𝔇.tate (𝔇.H X) n}
+    AlgebraicGeometry.VectorBundleKZero ((toScheme k).obj X) → ∀ n : ℕ, tateTwist F 𝔇.tate (𝔇.H X) n}
   (h : 𝔇.IsCohomologicalChernCharacter ch)
 
 /-- **`γ : CH^*(X) ⊗ 𝐐 ⟶ ∏_{i ≥ 0} A^i(X)`** as a homomorphism of `𝐐`-algebras into power series
 over `A(X) = ⨁_{i ≥ 0} H^{2i}(X)`: `ch^H` of the class `α'` with `ch(α') ∩ [X] = α`. -/
 def cycleClassSeries (X : (SmoothProjectiveScheme k).FullSubcategory) :
     smoothRationalChowRing (k := k) X.obj.hom →ₐ[ℚ] PowerSeries (𝔇.A X) :=
-  (h.rationalLift X).comp (rationalChernCharacterAlgEquiv (isRegular_of_smooth_over_field X.obj.hom)
+  (h.rationalLift X).comp (rationalChernCharacterAlgEquiv (AlgebraicGeometry.isRegular_of_smooth_over_field X.obj.hom)
     (exists_bounds_relativeDimension_fieldChowSituation k X.obj.hom)).symm.toAlgHom
 
 /-- The coefficients of `cycleClassSeries` are the components of the cycle class map, read in the
@@ -321,7 +321,7 @@ theorem cycleClassSeries_smoothGysinRingHom {X Y : (SmoothProjectiveScheme k).Fu
     (y : smoothRationalChowRing (k := k) Y.obj.hom) :
     h.cycleClassSeries X (smoothGysinRingHom X.obj.hom Y.obj.hom (Over.w f.hom) y) =
       PowerSeries.map (𝔇.pullA f).toRingHom (h.cycleClassSeries Y y) := by
-  obtain ⟨x, rfl⟩ := (rationalChernCharacterAlgEquiv (isRegular_of_smooth_over_field Y.obj.hom)
+  obtain ⟨x, rfl⟩ := (rationalChernCharacterAlgEquiv (AlgebraicGeometry.isRegular_of_smooth_over_field Y.obj.hom)
     (exists_bounds_relativeDimension_fieldChowSituation k Y.obj.hom)).surjective y
   rw [smoothGysinRingHom_rationalChernCharacterAlgEquiv, cycleClassSeries, cycleClassSeries]
   simp only [AlgHom.comp_apply, AlgEquiv.coe_toAlgHom, AlgEquiv.symm_apply_apply]
@@ -340,9 +340,9 @@ theorem cycleClassSeries_rationalFirstChernClass (hA1 : 𝔇.CoproductAxiom)
     rw [rationalFirstChernClass, LinearEquiv.symm_apply_apply,
       rationalChernCharacterComponentCap_apply]
     have H := rationalChowCap_mem_codimensionChowSubmodule_add (fieldChowSituation k)
-      Y.obj.hom _ (isCohenMacaulay_of_isRegular (isRegular_of_smooth_over_field Y.obj.hom)) 1
+      Y.obj.hom _ (AlgebraicGeometry.isCohenMacaulay_of_isRegular (AlgebraicGeometry.isRegular_of_smooth_over_field Y.obj.hom)) 1
       (rationalChernCharacterVectorBundle (fieldChowSituation k) Y.obj.hom
-        (1 ⊗ₜ VectorBundleKZero.classOf _ L) 1)
+        (1 ⊗ₜ AlgebraicGeometry.VectorBundleKZero.classOf _ L) 1)
       (directSumRight_one_tmul_totalFundamentalClass_mem_codimensionChowSubmodule_zero
         (fieldChowSituation k) Y.obj.hom)
     rwa [zero_add] at H

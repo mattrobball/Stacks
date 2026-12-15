@@ -40,38 +40,40 @@ kernel ideal sheaf `W.ι.ker`, with closed immersion `W.ι.imageι : T ⟶ Y` an
 * [Stacks Project, Tag 01RG](https://stacks.math.columbia.edu/tag/01RG)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory TopologicalSpace
+open _root_.CategoryTheory _root_.TopologicalSpace
 
 universe u
 
 namespace AlgebraicGeometry.Scheme.Opens
+open scoped _root_.AlgebraicGeometry _root_.AlgebraicGeometry.Scheme _root_.AlgebraicGeometry.Scheme.Opens
 
-variable {Y : Scheme.{u}} (W : Y.Opens)
+variable {Y : AlgebraicGeometry.Scheme.{u}} (W : Y.Opens)
 
 /-- The underlying set of the scheme-theoretic closure of a quasi-compact open subscheme `W` is
 the topological closure of `W`. -/
-theorem range_imageι_ι [QuasiCompact W.ι] :
+theorem range_imageι_ι [AlgebraicGeometry.QuasiCompact W.ι] :
     Set.range W.ι.imageι = closure (W : Set Y) := by
-  rw [Scheme.Hom.range_imageι, Scheme.Opens.range_ι]
+  rw [Scheme.Hom.range_imageι, AlgebraicGeometry.Scheme.Opens.range_ι]
 
 /-- The support of the kernel ideal sheaf of the inclusion of a quasi-compact open subscheme `W`
 is the closure of `W`. -/
-theorem coe_support_ker_ι [QuasiCompact W.ι] :
+theorem coe_support_ker_ι [AlgebraicGeometry.QuasiCompact W.ι] :
     (W.ι.ker.support : Set Y) = closure (W : Set Y) := by
-  rw [Scheme.Hom.support_ker, Scheme.Opens.range_ι]
+  rw [AlgebraicGeometry.Scheme.Hom.support_ker, AlgebraicGeometry.Scheme.Opens.range_ι]
 
 /-- A quasi-compact open subscheme has dense range in its scheme-theoretic closure. -/
-theorem denseRange_toImage_ι [QuasiCompact W.ι] : DenseRange W.ι.toImage :=
+theorem denseRange_toImage_ι [AlgebraicGeometry.QuasiCompact W.ι] : DenseRange W.ι.toImage :=
   W.ι.toImage.denseRange
 
 /-- The part of the scheme-theoretic closure of `W` lying over `W` is the range of
 `W.ι.toImage`. -/
-theorem preimage_imageι_ι_self [QuasiCompact W.ι] :
+theorem preimage_imageι_ι_self [AlgebraicGeometry.QuasiCompact W.ι] :
     W.ι.imageι ⁻¹ᵁ W = W.ι.toImage.opensRange := by
   have h : closure (Set.range W.ι) ∩ (W : Set Y) = Set.range W.ι := by
-    rw [Scheme.Opens.range_ι]
+    rw [AlgebraicGeometry.Scheme.Opens.range_ι]
     exact Set.inter_eq_right.mpr subset_closure
   exact TopologicalSpace.Opens.ext (by
     simpa using (AlgebraicGeometry.range_toImage_eq_preimage W.ι h).symm)
@@ -98,16 +100,17 @@ lemma isoPreimageImageι_hom_ι :
 immersion `i : T ⟶ Y` and an open immersion `j : W ⟶ T` with `j ≫ i = W.ι` such that the
 underlying set of `T` is the closure of `W`, `j` has dense range, the open of `T` lying over `W`
 is the range of `j`, and the restriction of `i` over `W` is an isomorphism. -/
-theorem exists_schemeTheoreticClosure [QuasiCompact W.ι] :
-    ∃ (T : Scheme.{u}) (i : T ⟶ Y) (j : W.toScheme ⟶ T),
-      IsClosedImmersion i ∧ IsOpenImmersion j ∧ j ≫ i = W.ι ∧
+theorem exists_schemeTheoreticClosure [AlgebraicGeometry.QuasiCompact W.ι] :
+    ∃ (T : AlgebraicGeometry.Scheme.{u}) (i : T ⟶ Y) (j : W.toScheme ⟶ T),
+      AlgebraicGeometry.IsClosedImmersion i ∧ AlgebraicGeometry.IsOpenImmersion j ∧ j ≫ i = W.ι ∧
         Set.range i = closure (W : Set Y) ∧ DenseRange j ∧
           ((i ⁻¹ᵁ W : T.Opens) : Set T) = Set.range j ∧ IsIso (i ∣_ W) := by
   refine ⟨W.ι.image, W.ι.imageι, W.ι.toImage, inferInstance, inferInstance, W.ι.toImage_imageι,
     range_imageι_ι W, denseRange_toImage_ι W, ?_,
     Stacks.SchemeTheoreticImage.isIso_imageι_restrict W⟩
-  rw [preimage_imageι_ι_self W, Scheme.Hom.coe_opensRange]
+  rw [preimage_imageι_ι_self W, AlgebraicGeometry.Scheme.Hom.coe_opensRange]
 
 end AlgebraicGeometry.Scheme.Opens
 
 end
+end Stacks

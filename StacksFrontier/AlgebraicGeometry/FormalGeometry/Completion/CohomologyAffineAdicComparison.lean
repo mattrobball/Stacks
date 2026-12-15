@@ -87,8 +87,8 @@ identification of [Stacks, Tag 0A0L] where a map would not.
 -/
 
 attribute [local instance high]
-  CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
-  CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
+  Stacks.CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
+  Stacks.CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
 
 attribute [local instance]
   Stacks.Algebraization.isRightAdjoint_ι_isDerivedComplete_idealSheafSiteSubmodule
@@ -118,7 +118,7 @@ Noetherian; and
 `H^q(RΓ(U, η_K))`, being an identification `RΓ(U, K)^∧ ≅ RΓ(U, K^∧)` that commutes with the two
 units. -/
 public theorem range_homologyMap_derivedSections_derivedCompletionUnit_sup_smul_eq_top
-    (hK : RingedSpace.IsPseudoCoherent (X := X.toRingedSpace) K) (q : ℤ) :
+    (hK : AlgebraicGeometry.RingedSpace.IsPseudoCoherent (X := X.toRingedSpace) K) (q : ℤ) :
     LinearMap.range ((DerivedCategory.homologyFunctor (ModuleCat.{u} Γ(X, U.val)) q).map
           ((derivedSections (structureSheafRing X.toRingedSpace) U.val).map
             ((AlgebraicGeometry.RingedSite.derivedCompletionUnit (opensRingedSite X.sheaf)
@@ -172,7 +172,7 @@ in `U`; and its bijectivity is
 and the abstract identification of [Stacks, Tag 0A0L], the latter used only for the properties it
 transports. -/
 public theorem existsUnique_bijective_adicComparison_homology_derivedSections
-    (hK : RingedSpace.IsPseudoCoherent (X := X.toRingedSpace) K) (q : ℤ) :
+    (hK : AlgebraicGeometry.RingedSpace.IsPseudoCoherent (X := X.toRingedSpace) K) (q : ℤ) :
     let Hq := fun (L : DerivedCategory X.Modules) ↦
       (DerivedCategory.homologyFunctor (ModuleCat.{u} Γ(X, U.val)) q).obj
         ((derivedSections (structureSheafRing X.toRingedSpace) U.val).obj L)

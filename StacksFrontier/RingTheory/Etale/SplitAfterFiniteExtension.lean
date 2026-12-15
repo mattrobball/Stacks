@@ -38,12 +38,14 @@ combination of the primitive idempotents with coefficients its components.
 * [Stacks Project, Tag 00U3](https://stacks.math.columbia.edu/tag/00U3)
 -/
 
+namespace Stacks
 @[expose] public section
 
 open scoped TensorProduct
 open Polynomial
 
 namespace Algebra.Etale
+open scoped _root_.Algebra _root_.Algebra.Etale
 
 universe u
 
@@ -62,7 +64,7 @@ theorem surjective_algebraMap_quotient_maximal [Algebra.Etale K E] {ι : Type*} 
   have hgen : ∀ i, Ideal.Quotient.mk m (1 ⊗ₜ[K] b i) ∈ (algebraMap F (F ⊗[K] E ⧸ m)).range := by
     intro i
     refine (hb i).mem_range_of_isRoot
-      (map_ne_zero (minpoly.ne_zero (Algebra.IsIntegral.isIntegral (b i)))) ?_
+      (Polynomial.map_ne_zero (minpoly.ne_zero (Algebra.IsIntegral.isIntegral (b i)))) ?_
     rw [Polynomial.map_map, ← IsScalarTower.algebraMap_eq, IsRoot, eval_map_algebraMap]
     have h1 : aeval (Ideal.Quotient.mk m (1 ⊗ₜ[K] b i)) (minpoly K (b i)) =
         Ideal.Quotient.mkₐ K m (Algebra.TensorProduct.includeRight (aeval (b i)
@@ -140,10 +142,11 @@ theorem exists_finiteDimensional_span_setOf_isIdempotentElem_eq_top [Algebra.Eta
   let g : K[X] := ∏ i, minpoly K (b i)
   refine ⟨g.SplittingField, inferInstance, inferInstance, inferInstance, fun i => ?_⟩
   exact (SplittingField.splits g).of_dvd
-    (map_ne_zero (Finset.prod_ne_zero_iff.mpr fun j _ =>
+    (Polynomial.map_ne_zero (Finset.prod_ne_zero_iff.mpr fun j _ =>
       minpoly.ne_zero (Algebra.IsIntegral.isIntegral (b j))))
     (Polynomial.map_dvd _ (Finset.dvd_prod_of_mem _ (Finset.mem_univ i)))
 
 end Algebra.Etale
 
 end
+end Stacks

@@ -88,7 +88,7 @@ variable {X' : Scheme.{u}} {sX' : X' ⟶ C.S} [LocallyOfFiniteType sX']
 
 /-- The comparison of `T ×_X X'` with `(X ×_X T) ×_X X'` over the identification `T ≅ X ×_X T`. -/
 private abbrev identityTestComparison (g : X' ⟶ X) {T : Scheme.{u}} (t : T ⟶ X) :
-    pullback g t ⟶ pullback g (pullback.fst (𝟙 X) t) :=
+    Limits.pullback g t ⟶ Limits.pullback g (pullback.fst (𝟙 X) t) :=
   pullback.map g t g (pullback.fst (𝟙 X) t) (𝟙 X') (identityBaseChangeIso t).inv (𝟙 X)
     (by simp) (by rw [Category.comp_id, fst_eq_identityBaseChangeIso_hom t, Iso.inv_hom_id_assoc])
 
@@ -310,7 +310,7 @@ theorem cap_idRule_heq_of_commutesWith (x : TotalChowClass C sX)
       x.CommutesWith C sX g₁ c (𝟙 X) sX (Category.id_comp sX))
     (n : ℕ) (g : X' ⟶ X) (hg : g ≫ sX = sX') {q : ℤ} (c : BivariantChowClass C sX' sX g hg q)
     {T : Scheme.{u}} (t : T ⟶ X) [LocallyOfFiniteType t] (k : ℤ) (α : chowGroup C (t ≫ sX) k)
-    {W : Scheme.{u}} (w : W ⟶ X) [LocallyOfFiniteType w] (hw : pullback g t = W)
+    {W : Scheme.{u}} (w : W ⟶ X) [LocallyOfFiniteType w] (hw : Limits.pullback g t = W)
     (hwt : pullback.snd g t ≫ t ≍ w)
     (β : chowGroup C (w ≫ sX) (k - q)) (hβ : β ≍ c.cap t k α) :
     c.cap t (k - n) ((x n).idRule C sX (gysinSystemOfInvertible C) t k α) ≍
@@ -349,7 +349,7 @@ theorem commutesWith_perfectChernClass_id (hE : HasDefinedChernClasses E) {X₁ 
 /-- The classes `P_p(E)` of a perfect object whose Chern classes are defined commute with every
 bivariant class along `𝟙 X`. -/
 theorem commutesWith_perfectPowerSumTotal_id
-    (perfect : RingedSpace.IsPerfect.{u, u + 1} (X := X.toRingedSpace) E)
+    (perfect : AlgebraicGeometry.RingedSpace.IsPerfect.{u, u + 1} (X := X.toRingedSpace) E)
     (hE : HasDefinedChernClasses E) {X₁ : Scheme.{u}} (g₁ : X₁ ⟶ X) [LocallyOfFiniteType g₁]
     {q : ℤ} (c : BivariantClass C (gysinSystemOfInvertible C) (g₁ ≫ sX) sX g₁ rfl q) :
     (perfectPowerSumTotal C sX hE).CommutesWith C sX g₁ c (𝟙 X) sX
@@ -410,7 +410,7 @@ degree `q + p`; the right side, a class for `𝟙 X' ≫ g` of degree `p + q`, i
 @[stacks 0FAC "(2): c ∘ c_p(E) = c_p(Lg^*E) ∘ c in A^*(X' → X) for every g : X' → X locally of \
 finite type and every bivariant class c in A^q(X' → X) of Stacks 0B76"]
 theorem comp_perfectChernClass
-    (_perfect : RingedSpace.IsPerfect.{u, u + 1} (X := X.toRingedSpace) E)
+    (_perfect : AlgebraicGeometry.RingedSpace.IsPerfect.{u, u + 1} (X := X.toRingedSpace) E)
     (hE : HasDefinedChernClasses E) (p : ℕ) (g : X' ⟶ X) (hg : g ≫ sX = sX') {q : ℤ}
     (c : BivariantChowClass C sX' sX g hg q) :
     c.comp (BivariantChowClass.equivBivariantClass.symm (perfectChernClass C sX hE p)) =
@@ -427,7 +427,7 @@ theorem comp_perfectChernClass
 center of the Chow cohomology ring `A^*(X)`. -/
 @[stacks 0FAC "(1): c_p(E) is in the center of the Chow cohomology ring A^*(X) of Stacks 0B7E"]
 theorem perfectChernClass_mem_center
-    (_perfect : RingedSpace.IsPerfect.{u, u + 1} (X := X.toRingedSpace) E)
+    (_perfect : AlgebraicGeometry.RingedSpace.IsPerfect.{u, u + 1} (X := X.toRingedSpace) E)
     (hE : HasDefinedChernClasses E) (p : ℕ) :
     letI : Ring (chowCohomology C (gysinSystemOfInvertible C) sX) :=
       chowCohomologyRingOfInvertible C sX
@@ -440,7 +440,7 @@ theorem perfectChernClass_mem_center
 type and let `c ∈ A^q(X' ⟶ X)`. Then `c ∘ P_p(E) = P_p(Lg^*E) ∘ c` in `A^{q+p}(X' ⟶ X)`, the
 composites being read as in `Stacks.Chow.comp_perfectChernClass`. -/
 theorem comp_perfectPowerSumComponent
-    (perfect : RingedSpace.IsPerfect.{u, u + 1} (X := X.toRingedSpace) E)
+    (perfect : AlgebraicGeometry.RingedSpace.IsPerfect.{u, u + 1} (X := X.toRingedSpace) E)
     (hE : HasDefinedChernClasses E) (p : ℕ) (g : X' ⟶ X) (hg : g ≫ sX = sX') {q : ℤ}
     (c : BivariantChowClass C sX' sX g hg q) :
     c.comp (BivariantChowClass.equivBivariantClass.symm
@@ -458,7 +458,7 @@ theorem comp_perfectPowerSumComponent
 /-- Let `E ∈ D(𝒪_X)` be perfect with defined Chern classes. Then `P_p(E) ∈ A^p(X)` lies in the
 center of the Chow cohomology ring `A^*(X)`. -/
 theorem perfectPowerSumComponent_mem_center
-    (perfect : RingedSpace.IsPerfect.{u, u + 1} (X := X.toRingedSpace) E)
+    (perfect : AlgebraicGeometry.RingedSpace.IsPerfect.{u, u + 1} (X := X.toRingedSpace) E)
     (hE : HasDefinedChernClasses E) (p : ℕ) :
     letI : Ring (chowCohomology C (gysinSystemOfInvertible C) sX) :=
       chowCohomologyRingOfInvertible C sX
@@ -516,7 +516,7 @@ type and let `c ∈ A^q(X' ⟶ X)`. Then `c ∘ ch_p(E) = ch_p(Lg^*E) ∘ c` in 
 composites with a rational class being the rational extensions of those of
 `Stacks.Chow.comp_perfectChernClass`. -/
 theorem comp_perfectChernCharacterComponent
-    (perfect : RingedSpace.IsPerfect.{u, u + 1} (X := X.toRingedSpace) E)
+    (perfect : AlgebraicGeometry.RingedSpace.IsPerfect.{u, u + 1} (X := X.toRingedSpace) E)
     (hE : HasDefinedChernClasses E) (p : ℕ) (g : X' ⟶ X) [LocallyOfFiniteType g]
     (hg : g ≫ sX = sX') {q : ℤ} (c : BivariantChowClass C sX' sX g hg q) :
     LinearMap.lTensor ℚ (c.compRightHom g hg (p : ℤ)).toIntLinearMap
@@ -531,7 +531,7 @@ theorem comp_perfectChernCharacterComponent
 /-- Let `E ∈ D(𝒪_X)` be perfect with defined Chern classes. Then `ch_p(E) ∈ A^p(X) ⊗ 𝐐` lies in
 the center of the algebra `A^*(X) ⊗ 𝐐`. -/
 theorem perfectChernCharacterComponent_mem_center
-    (perfect : RingedSpace.IsPerfect.{u, u + 1} (X := X.toRingedSpace) E)
+    (perfect : AlgebraicGeometry.RingedSpace.IsPerfect.{u, u + 1} (X := X.toRingedSpace) E)
     (hE : HasDefinedChernClasses E) (p : ℕ) :
     letI : Ring (chowCohomology C (gysinSystemOfInvertible C) sX) :=
       chowCohomologyRingOfInvertible C sX

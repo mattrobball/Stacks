@@ -80,9 +80,10 @@ appear only inside proofs, where they come from the general lemmas' own statemen
 * [Stacks Project, Tag 01MP](https://stacks.math.columbia.edu/tag/01MP)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open AlgebraicGeometry CategoryTheory Opposite TopologicalSpace
+open _root_.AlgebraicGeometry _root_.CategoryTheory Opposite _root_.TopologicalSpace
 open Stacks.SheafOfModules AlgebraicGeometry.ProjectiveSpaceOfModule
 open Stacks.AlgebraicGeometry.ProjTwistSections Stacks.AlgebraicGeometry.ProjEulerSequence
 open Stacks.AlgebraicGeometry.ProjStalkGlobalSections
@@ -285,3 +286,4 @@ public theorem chartResidue_chartRatio_smul
 end AlgebraicGeometry.ProjectiveSpaceOfModule
 
 end
+end Stacks

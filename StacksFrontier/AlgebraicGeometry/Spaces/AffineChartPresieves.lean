@@ -40,15 +40,17 @@ through an affine étale chart `V` of `R` which is the source of commutative squ
 * [Stacks Project, Tag 03G3](https://stacks.math.columbia.edu/tag/03G3)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.BigFppfOver
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- The arrows with affine source of a covering sieve of the big fppf site generate a covering
 sieve. -/
@@ -69,8 +71,9 @@ theorem generate_affine_mem {V : BigFppfOver B S hS} {Q : Sieve V} (hQ : Q ∈ t
 end AlgebraicGeometry.BigFppfOver
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- The presieve of affine objects over which a point of an algebraic space factors through an
 affine étale chart. -/
@@ -104,11 +107,11 @@ theorem generate_affineChartPresieve_mem (F : AlgebraicSpaces B S hS) {V : BigFp
     (a : F.obj.obj (op V)) :
     Sieve.generate (affineChartPresieve B S hS F a) ∈ BigFppfOver.topology B S hS V := by
   let 𝒰 := (Stack.fibredCategory B S hS F.obj).val
-  have h𝒰 : 𝒰.p.IsFiberedInGroupoids := (Stack.fibredCategory B S hS F.obj).property
+  have h𝒰 : (CategoryTheory.Functor.IsFiberedInGroupoids 𝒰.p) := (Stack.fibredCategory B S hS F.obj).property
   let y : 𝒰.obj := ⟨V, Discrete.mk a⟩
   have hcov := restrictionFunctor_coversTop B S hS F.obj 𝒰.p F.property h𝒰
     (StacksRepresentableCFG.EquivalenceOver.refl _) y
-  have hpush := (Functor.mem_inheritedTopology_iff_functorPushforward 𝒰.p
+  have hpush := (CategoryTheory.Functor.mem_inheritedTopology_iff_functorPushforward 𝒰.p
     (BigFppfOver.baseOverTopology B S hS .etale) h𝒰 _).1 hcov
   have hpush' := BigFppfOver.baseOverTopology_le_fppf B S hS .etale _ hpush
   refine generate_mem_of_bind_affine B S hS hpush' _ ?_
@@ -257,3 +260,4 @@ theorem generate_twoChartPresieve_mem {R U : AlgebraicSpaces B S hS} (s t : R �
 end AlgebraicGeometry.Space
 
 end
+end Stacks

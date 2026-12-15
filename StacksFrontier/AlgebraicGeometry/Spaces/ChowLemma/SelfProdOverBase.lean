@@ -69,15 +69,17 @@ is not proved; only the immersion form is, that being what Stacks 089J consumes 
 * [Stacks Project, Tag 089J](https://stacks.math.columbia.edu/tag/089J)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space.SpacesEtale
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     (X : AlgebraicSpaces B S hS)
 
 /-- **The morphism of the spaces-étale site of `X` forgetting the zeroth factor of a finite
@@ -173,13 +175,13 @@ theorem exists_isImmersion_selfProdOverBase {T : (BigFppfOver B S hS)ᵒᵖ ⥤ 
         (MorphismProperty.inverseImage (@_root_.AlgebraicGeometry.IsImmersion.{u})
           (BigFppfOver.toScheme B S hS))
       have hcomp : (MorphismProperty.inverseImage
-          (@_root_.AlgebraicGeometry.IsImmersion.{u} : MorphismProperty Scheme.{u})
+          (@_root_.AlgebraicGeometry.IsImmersion.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
           (BigFppfOver.toScheme B S hS)).IsStableUnderComposition :=
         have : MorphismProperty.IsStableUnderComposition
-            (@_root_.AlgebraicGeometry.IsImmersion.{u} : MorphismProperty Scheme.{u}) :=
+            (@_root_.AlgebraicGeometry.IsImmersion.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}) :=
           MorphismProperty.IsMultiplicative.toIsStableUnderComposition
         MorphismProperty.IsStableUnderComposition.inverseImage
-          (P := (@_root_.AlgebraicGeometry.IsImmersion.{u} : MorphismProperty Scheme.{u}))
+          (P := (@_root_.AlgebraicGeometry.IsImmersion.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}))
           (BigFppfOver.toScheme B S hS)
       have hem := MorphismProperty.pullbackMap
         (P := MorphismProperty.presheaf (MorphismProperty.inverseImage
@@ -226,3 +228,4 @@ theorem exists_isImmersion_selfProdOverBase {T : (BigFppfOver B S hS)ᵒᵖ ⥤ 
 end AlgebraicGeometry.Space.SpacesEtale
 
 end
+end Stacks

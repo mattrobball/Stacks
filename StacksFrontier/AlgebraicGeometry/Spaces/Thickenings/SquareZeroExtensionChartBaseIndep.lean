@@ -29,15 +29,17 @@ through the chart `V₁ ×_Y V₂` of `Y`.
 * [Stacks Project, Tag 05ZT](https://stacks.math.columbia.edu/tag/05ZT)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 section PairProduct
 
@@ -46,7 +48,7 @@ variable {F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (V₁ V₂ : SmallEtale B S
 /-- The étale structure morphism of an étale chart. -/
 theorem SmallEtale.etale_hom (V : SmallEtale B S hS F) :
     (MorphismProperty.presheaf (MorphismProperty.inverseImage
-      (@Etale.{u} : MorphismProperty Scheme.{u}) (BigFppfOver.toScheme B S hS))) V.obj.hom :=
+      (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}) (BigFppfOver.toScheme B S hS))) V.obj.hom :=
   V.property
 
 /-- **The étale chart `V₁ ×_F V₂`** of a presheaf, for two étale charts `V₁`, `V₂`. -/
@@ -165,3 +167,4 @@ end SquareZeroExtension
 end AlgebraicGeometry.Space
 
 end
+end Stacks

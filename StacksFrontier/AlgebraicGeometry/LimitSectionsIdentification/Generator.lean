@@ -113,7 +113,7 @@ theorem isIso_transposeExtend_unitMap : IsIso (transposeExtend β (unitMap F b e
 /-- **The canonical generator** of the global sections of the inverse image along `Spec β`: the
 image of `baseGen` under the presheaf map of the unique morphism to the terminal object. -/
 def gen : Γ((Scheme.Modules.pullback p).obj F, ⊤) :=
-  pullbackSectionsMap F (toBase b β p hp) (baseGen F b e)
+  AlgebraicGeometry.pullbackSectionsMap F (toBase b β p hp) (baseGen F b e)
 
 omit [F.IsQuasicoherent] [((Scheme.Modules.pullback b).obj F).IsQuasicoherent] in
 /-- `unitMap` sends `1` to the canonical generator `gen`. -/
@@ -164,7 +164,7 @@ contravariant functoriality of `pullbackSectionsMap` together with the terminali
 `Over.mk b`: a transition followed by the unique morphism to the terminal object is the unique
 morphism to the terminal object. -/
 theorem map_gen :
-    pullbackSectionsMap F (overHom p γ p' hq) (gen F b e β p hp) = gen F b e β' p' hp' := by
+    AlgebraicGeometry.pullbackSectionsMap F (overHom p γ p' hq) (gen F b e β p hp) = gen F b e β' p' hp' := by
   have hterm : overHom p γ p' hq ≫ toBase b β p hp = toBase b β' p' hp' :=
     (isTerminalOverMk b hb).hom_ext _ _
   have hcomp := pullbackSectionsMap_comp F (overHom p γ p' hq) (toBase b β p hp)
@@ -176,7 +176,7 @@ omit [((Scheme.Modules.pullback b).obj F).IsQuasicoherent] in
 /-- **Naturality of the comparison**: the presheaf map is semilinear and carries the generator to
 the generator, so under the comparison it is the ring homomorphism. -/
 theorem genHom_naturality (a : A') :
-    pullbackSectionsMap F (X := Over.mk p') (Y := Over.mk p) (overHom p γ p' hq)
+    AlgebraicGeometry.pullbackSectionsMap F (X := Over.mk p') (Y := Over.mk p) (overHom p γ p' hq)
         (genHom F b e β p hp a) = genHom F b e β' p' hp' (γ a) := by
   rw [genHom_apply, genHom_apply, pullbackSectionsMap_smul,
     map_gen F b hb e β p hp γ β' p' hp' hq]
@@ -188,7 +188,7 @@ omit [((Scheme.Modules.pullback b).obj F).IsQuasicoherent] in
 /-- **Naturality of the comparison**, as an equation of maps of abelian groups. -/
 theorem genHom_comp :
     genHom F b e β p hp ≫
-        pullbackSectionsMap F (X := Over.mk p') (Y := Over.mk p) (overHom p γ p' hq)
+        AlgebraicGeometry.pullbackSectionsMap F (X := Over.mk p') (Y := Over.mk p) (overHom p γ p' hq)
       = AddCommGrpCat.ofHom γ.hom.toAddMonoidHom ≫ genHom F b e β' p' hp' := by
   ext a
   exact genHom_naturality F b hb e β p hp γ β' p' hp' hq a

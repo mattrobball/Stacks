@@ -81,7 +81,7 @@ This is the module `𝒪_X / I` that step 2 of [Stacks, Tag 0GPJ] needs to be of
 presentation. It is stated as an object of `SheafOfModules.{u} X.ringCatSheaf` rather than of
 `AlgebraicGeometry.Scheme.Modules X`, which is where the inclusion morphism lives. -/
 abbrev structureQuotient (I : X.IdealSheafData) : SheafOfModules.{u} X.ringCatSheaf :=
-  cokernel I.unitSubmodule.ι
+  cokernel (Scheme.IdealSheafData.unitSubmodule I).ι
 
 /-- **`𝒪_X / I` is of finite presentation as soon as `I` is of finite type**, with no
 Noetherian hypothesis on `X`.
@@ -89,11 +89,11 @@ Noetherian hypothesis on `X`.
 The submodule of the structure sheaf cut out by `I` is of finite type by
 `Stacks.FiniteTypeIdealSheaf.isFiniteType_unitSubmodule`, the structure sheaf itself is of
 finite presentation, and [Stacks, Tag 0H96] concludes for the cokernel. -/
-theorem isFinitePresentation_structureQuotient (I : X.IdealSheafData) (hI : I.IsFiniteType) :
+theorem isFinitePresentation_structureQuotient (I : X.IdealSheafData) (hI : (Scheme.IdealSheafData.IsFiniteType I)) :
     (structureQuotient I).IsFinitePresentation :=
-  have : I.unitSubmodule.toSheafOfModules.IsFiniteType :=
+  have : (Scheme.IdealSheafData.unitSubmodule I).toSheafOfModules.IsFiniteType :=
     Stacks.FiniteTypeIdealSheaf.isFiniteType_unitSubmodule I hI
-  Stacks.SheafOfModules.isFinitePresentation_cokernel I.unitSubmodule.ι
+  Stacks.SheafOfModules.isFinitePresentation_cokernel (Scheme.IdealSheafData.unitSubmodule I).ι
 
 end Stacks.AlgebraicGeometry.IdealSheafQuotient
 

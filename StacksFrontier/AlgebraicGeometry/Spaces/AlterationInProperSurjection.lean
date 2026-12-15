@@ -56,9 +56,10 @@ Stacks 0AD5, the fibre over `η` consisting of that generic point alone.
 * [Stacks Project, Tag 0ADB](https://stacks.math.columbia.edu/tag/0ADB)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
@@ -83,10 +84,11 @@ private theorem eq_of_mem_closure_of_isClosed_singleton {α : Type*} [Topologica
   exact congrArg Subtype.val (Set.mem_singleton_iff.mp h)
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] pointTopology
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- Pullbacks of presheaves on `BigFppfOver B S hS`, given directly: instance search for them
 times out under Lean v4.35.0. -/
@@ -115,7 +117,7 @@ private theorem isIntegralSpace_and_isAlteration_of_isClosed_singleton_fibre
     (hZci : IsClosedImmersion B S hS Z.ι)
     (hZrange : Set.range (pointsMap B S hS Z.toFunctor Z.ι) =
       closure ({(w : points B S hS X)} : Set (points B S hS X)))
-    (hZred : HasEtaleLocalProperty B S hS Z.toFunctor (fun W : Scheme.{u} => IsReduced W)) :
+    (hZred : HasEtaleLocalProperty B S hS Z.toFunctor (fun W : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsReduced W)) :
     IsIntegralSpace B S hS Z.toFunctor ∧ IsAlteration B S hS (Z.ι ≫ f) := by
   have hZemb : Topology.IsEmbedding (pointsMap B S hS Z.toFunctor Z.ι) :=
     isEmbedding_pointsMap_of_isImmersion B S hS hX Z.ι
@@ -185,9 +187,9 @@ theorem exists_isClosedSubspace_isAlteration (hX : IsAlgebraicSpace B S hS X)
     isAlgebraicSpace_yoneda B S hS _
   have hKsub : Subsingleton (points B S hS (yoneda.obj p.siteObject)) :=
     subsingleton_points_yoneda_siteObject B S hS p
-  have hFalg : IsAlgebraicSpace B S hS (pullback f (fieldMorphism B S hS Y p)) :=
+  have hFalg : IsAlgebraicSpace B S hS (Limits.pullback f (fieldMorphism B S hS Y p)) :=
     isAlgebraicSpace_pullback B S hS f (fieldMorphism B S hS Y p) hX hKalg hY
-  have hFcompact : CompactSpace (points B S hS (pullback f (fieldMorphism B S hS Y p))) := by
+  have hFcompact : CompactSpace (points B S hS (Limits.pullback f (fieldMorphism B S hS Y p))) := by
     refine ⟨?_⟩
     have h := isQuasiCompactMap_pointsMap B S hS hFalg hKalg
       (pullback.snd f (fieldMorphism B S hS Y p))
@@ -214,3 +216,4 @@ theorem exists_isClosedSubspace_isAlteration (hX : IsAlgebraicSpace B S hS X)
 end AlgebraicGeometry.Space
 
 end
+end Stacks

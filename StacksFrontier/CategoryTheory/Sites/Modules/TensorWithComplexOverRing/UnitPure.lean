@@ -29,9 +29,10 @@ and it is compatible with the right action of `E`, by the balancing relation.
 * [Stacks Project, Tag 09LV](https://stacks.math.columbia.edu/tag/09LV)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory DifferentialGradedModule CochainComplex.HomComplex
+open _root_.CategoryTheory DifferentialGradedModule CochainComplex.HomComplex
 
 namespace AlgebraicGeometry.RingedSite
 
@@ -146,3 +147,4 @@ theorem tensorWithComplexDG_unit_map
 end AlgebraicGeometry.RingedSite
 
 end
+end Stacks

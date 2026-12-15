@@ -200,7 +200,7 @@ many prime ideals is a Jacobson ring. -/
   ega "IV 10.5.2" "sufficiency",
   ega "IV 10.5.5" "(ii) sufficiency, affine",
   ega "IV 10.4.3" "Artinian, PID clauses"]
-public theorem isJacobsonRing_of_forall_isMaximal_or_infinite_setOf_isPrime (R : Type*)
+public theorem _root_.Stacks.isJacobsonRing_of_forall_isMaximal_or_infinite_setOf_isPrime (R : Type*)
     [CommRing R] [IsNoetherianRing R] (h : ∀ p : Ideal R, p.IsPrime →
       p.IsMaximal ∨ {q : Ideal R | p ≤ q ∧ q.IsPrime}.Infinite) :
     IsJacobsonRing R :=

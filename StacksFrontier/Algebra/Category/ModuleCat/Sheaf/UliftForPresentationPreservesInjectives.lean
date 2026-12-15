@@ -34,13 +34,15 @@ subobject of a lift is the lift of an extension problem in the smaller universe.
   sheaves of modules preserves injective objects.**
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite ZeroObject
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite ZeroObject
 
 universe z u v r m t
 
 namespace SheafOfModules
+open scoped _root_.SheafOfModules
 
 variable {C : Type u} [Category.{v} C] {J : GrothendieckTopology C} (R : Sheaf J RingCat.{r})
 
@@ -91,7 +93,7 @@ theorem extensionByZeroUnit_mem_essImage_uliftForPresentationFunctor
   have := isLocallyInjective_id_structure.{u, v, r} (R := R)
   have := isLocallySurjective_id_structure.{u, v, r} (R := R)
   let e : (presheafULift.{max u v r t} R.obj).obj (extensionByZeroUnitPresheafBase R.obj U) ≅
-      (extensionByZeroUnitPresheafBase R.obj U).uliftSections.{max u v r t} :=
+      (PresheafOfModules.uliftSections.{max u v r t} (extensionByZeroUnitPresheafBase R.obj U)) :=
     PresheafOfModules.isoMk (fun _ ↦ Iso.refl _) (fun _ _ _ ↦ rfl)
   exact ⟨(PresheafOfModules.sheafification.{max v r} (𝟙 R.obj)).obj
       (extensionByZeroUnitPresheafBase R.obj U),
@@ -118,8 +120,8 @@ variable [HasSheafify J AddCommGrpCat.{max v r}]
 theorem isSeparator_uliftForPresentation_of_isSeparator {G : SheafOfModules.{max v r} R}
     (hG : IsSeparator G) :
     IsSeparator (uliftForPresentation.{u, v, r, max v r, max u v r t} G) := by
-  refine (uliftForPresentationFunctor.{u, v, r, max v r, max u v r t}
-    (R := R)).isSeparator_obj_of_isSeparating (fun {A S} i hi ↦ ?_)
+  refine (CategoryTheory.Functor.isSeparator_obj_of_isSeparating (uliftForPresentationFunctor.{u, v, r, max v r, max u v r t}
+    (R := R)) (fun {A S} i hi ↦ ?_))
     (isSeparating_ofObj_extensionByZeroUnit.{u, v, r, t} R) ?_ hG
   · let i₀ : S ⟶ uliftForPresentation.{u, v, r, max v r, max u v r t} A := i
     have : Mono i₀ := hi
@@ -147,3 +149,4 @@ end Separator
 end SheafOfModules
 
 end
+end Stacks

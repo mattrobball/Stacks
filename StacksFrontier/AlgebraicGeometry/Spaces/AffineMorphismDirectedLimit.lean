@@ -27,15 +27,17 @@ directed colimit of quasi-coherent `𝒪_Y`-algebras of finite presentation (Sta
 * [Stacks Project, Tag 081W](https://stacks.math.columbia.edu/tag/081W)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **Stacks 0870.** Let `S` be a scheme and let `f : X ⟶ Y` be an affine morphism of algebraic
 spaces over `S`.  If `Y` is quasi-compact and quasi-separated, then `X` is a directed limit
@@ -74,7 +76,7 @@ theorem exists_directed_limit_isFinitePresentation_of_isAffineHom
     exists_directed_isFinitePresentation_algebra_of_isQuasiCompactSpace Ya hYqc hYqs _ hA
   let _ := hI
   have : IsFiltered I := inferInstance
-  have : IsConnected I := IsFiltered.isConnected I
+  have : CategoryTheory.IsConnected I := IsFiltered.isConnected I
   have := isIso_toRelativeSpecPoints B S hS (f := fa) hf
   let P : I → AffineOver B S hS Ya := fun i =>
     finiteTypeRelativeSpec B S hS ⟨D.obj i, (hD i).1⟩ (hD i).2.isFiniteType
@@ -102,3 +104,4 @@ theorem exists_directed_limit_isFinitePresentation_of_isAffineHom
 end AlgebraicGeometry.Space
 
 end
+end Stacks

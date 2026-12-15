@@ -76,15 +76,17 @@ known to lie over `S`; and it does, because the projection `ℙⁿ_V ⟶ V` has 
 * [Stacks Project, Tag 0AEL](https://stacks.math.columbia.edu/tag/0AEL)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S) (n : ℕ)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S) (n : ℕ)
 
 /-! ### Projective space over the base as an object of the site -/
 
@@ -93,7 +95,7 @@ include hS in
 of finite type and quasi-compact, over the base. -/
 theorem contains_projectiveSpaceOver : B.Contains (projectiveSpaceOver n S) := by
   let : _root_.AlgebraicGeometry.IsProper (projectiveSpaceOver n S ↘ S) := inferInstance
-  change (projectiveSpaceOver n S).size < B.cutoff
+  change (AlgebraicGeometry.Scheme.size (projectiveSpaceOver n S)) < B.cutoff
   exact Scheme.size_lt_of_locallyOfFiniteType_of_quasiCompact (projectiveSpaceOver n S ↘ S) hS
 
 /-- **Projective space over the base, as an object of the big fppf site over the base.** -/
@@ -159,10 +161,10 @@ exhibits the source as a base change along an identity, hence as the representab
 Only the affineness of the representative is recorded; the finiteness of its projection to `V`
 is not used by the contraction statement. -/
 theorem exists_isIso_yoneda_of_isFinite {W : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
-    (V : BigFppfOver B S hS) (hV : IsAffine ((BigFppfOver.toScheme B S hS).obj V))
+    (V : BigFppfOver B S hS) (hV : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj V))
     (w : W ⟶ yoneda.obj V) (hw : IsFinite B S hS w) :
     ∃ (V' : BigFppfOver B S hS) (ι : yoneda.obj V' ⟶ W),
-      IsAffine ((BigFppfOver.toScheme B S hS).obj V') ∧ IsIso ι := by
+      AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj V') ∧ IsIso ι := by
   obtain ⟨V', _, ι, hV', _, hpb⟩ := hw V hV (𝟙 _)
   exact ⟨V', ι, hV', hpb.isIso_fst_of_isIso⟩
 
@@ -199,7 +201,7 @@ of a closed subspace, but closedness plays no role; and the finiteness of `W` ov
 only through the affineness of the scheme representing `W`. -/
 theorem exists_comp_eq_prod_snd_of_isFinite {L W Z : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
     (eL : L ≅ yoneda.obj (projectiveSpaceSiteObject B S hS n))
-    (V : BigFppfOver B S hS) (hV : IsAffine ((BigFppfOver.toScheme B S hS).obj V))
+    (V : BigFppfOver B S hS) (hV : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj V))
     [HasBinaryProduct L (yoneda.obj V)]
     (w : W ⟶ yoneda.obj V) (hw : IsFinite B S hS w) (i : W ⟶ Z)
     (μ : L ⨯ yoneda.obj V ⟶ W) (θ : L ⨯ yoneda.obj V ⟶ Z) (hθ : μ ≫ i = θ) :
@@ -208,8 +210,8 @@ theorem exists_comp_eq_prod_snd_of_isFinite {L W Z : (BigFppfOver B S hS)ᵒᵖ 
   obtain ⟨V', ι, hV', hι⟩ := exists_isIso_yoneda_of_isFinite B S hS V hV w hw
   obtain ⟨α, hα⟩ := exists_iso_prod_projectiveSpaceOver B S hS n V
   have := hι
-  have : IsAffine ((Over.post (X := B.obj hS) B.inclusion).obj V).left := hV
-  have : IsAffine ((Over.post (X := B.obj hS) B.inclusion).obj V').left := hV'
+  have : AlgebraicGeometry.IsAffine ((Over.post (X := B.obj hS) B.inclusion).obj V).left := hV
+  have : AlgebraicGeometry.IsAffine ((Over.post (X := B.obj hS) B.inclusion).obj V').left := hV'
   obtain ⟨E, hE⟩ := exists_iso_prod_yoneda_projectiveSpaceSiteObject B S hS n eL V
   -- The induced morphism of the site.
   set ρ : (projectiveSpaceSiteObject B S hS n ⨯ V) ⟶ V' :=
@@ -259,7 +261,7 @@ This is the hypothesis `hc` of
 which is an affine object of the site. -/
 theorem exists_comp_eq_prod_snd_of_isFinite_projectiveSpaceFunctor
     {W Z : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (V : BigFppfOver B S hS)
-    (hV : IsAffine ((BigFppfOver.toScheme B S hS).obj V))
+    (hV : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj V))
     [HasBinaryProduct (projectiveSpaceFunctor B S hS n) (yoneda.obj V)]
     (w : W ⟶ yoneda.obj V) (hw : IsFinite B S hS w) (i : W ⟶ Z)
     (μ : projectiveSpaceFunctor B S hS n ⨯ yoneda.obj V ⟶ W)
@@ -287,8 +289,9 @@ theorem exists_comp_eq_prod_snd_of_isFinite_fieldValuedPoint
     (θ : projectiveSpaceFunctor B S hS n ⨯ yoneda.obj p.siteObject ⟶ Z) (hθ : μ ≫ i = θ) :
     ∃ c : yoneda.obj p.siteObject ⟶ Z, θ = prod.snd ≫ c :=
   exists_comp_eq_prod_snd_of_isFinite_projectiveSpaceFunctor B S hS n p.siteObject
-    (inferInstanceAs (IsAffine (Spec (CommRingCat.of p.carrier)))) w hw i μ θ hθ
+    (inferInstanceAs (AlgebraicGeometry.IsAffine (AlgebraicGeometry.Spec (CommRingCat.of p.carrier)))) w hw i μ θ hθ
 
 end AlgebraicGeometry.Space
 
 end
+end Stacks

@@ -24,15 +24,16 @@ localization parameters, and the formal glueing statements read on localization 
 
 /-! ### Exactness of the glueing complex at its third term -/
 
+namespace Stacks
 section
 
 namespace FormalGlueing
 
-open TensorProduct Cech
+open TensorProduct Cech _root_.Stacks.Root.Cech
 
 universe u v w
 
-open _root_.IPowerTorsion (unitMap)
+open _root_.Stacks.IPowerTorsion (unitMap)
 
 /-- The identification of the base change of a glueing term with the glueing term of the base
 change carries the unit to the localized unit, in every degree. -/
@@ -675,3 +676,4 @@ public theorem glueing_exact_third_of_models
 end FormalGlueing
 
 end
+end Stacks

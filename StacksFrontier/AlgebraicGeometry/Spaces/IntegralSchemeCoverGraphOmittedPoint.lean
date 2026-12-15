@@ -63,15 +63,17 @@ is not carried out here.
 * [Stacks Project, Tag 07S8](https://stacks.math.columbia.edu/tag/07S8)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- Pullbacks of presheaves on `BigFppfOver B S hS`, given directly: instance search for them
 times out under Lean v4.35.0. -/
@@ -96,9 +98,9 @@ projection.
 This is `AlgebraicGeometry.Space.graph_comp_snd` read on points. -/
 theorem exists_mem_range_graph_pointsMap_snd_eq (f : X ⟶ Y) (g : Y ⟶ Z)
     {y : points B S hS Y} (hy : y ∈ Set.range (pointsMap B S hS X f)) :
-    ∃ w : points B S hS (pullback (f ≫ g) g),
+    ∃ w : points B S hS (Limits.pullback (f ≫ g) g),
       w ∈ Set.range (pointsMap B S hS X (graph B S hS f g)) ∧
-        pointsMap B S hS (pullback (f ≫ g) g) (pullback.snd (f ≫ g) g) w = y := by
+        pointsMap B S hS (Limits.pullback (f ≫ g) g) (pullback.snd (f ≫ g) g) w = y := by
   obtain ⟨x, rfl⟩ := hy
   refine ⟨pointsMap B S hS X (graph B S hS f g) x, ⟨x, rfl⟩, ?_⟩
   rw [← pointsMap_comp_apply, graph_comp_snd]
@@ -111,12 +113,12 @@ projection carries to it and which does **not** lie in the point set of `C`.
 The hypothesis `hC` is the last clause of
 `AlgebraicGeometry.Space.exists_graphComplement_decomposition`. -/
 theorem exists_notMem_range_pointsMap_ι_of_mem_range_pointsMap (f : X ⟶ Y) (g : Y ⟶ Z)
-    (C : Subfunctor (pullback (f ≫ g) g))
+    (C : Subfunctor (Limits.pullback (f ≫ g) g))
     (hC : Set.range (pointsMap B S hS C.toFunctor C.ι) =
       (Set.range (pointsMap B S hS X (graph B S hS f g)))ᶜ)
     {y : points B S hS Y} (hy : y ∈ Set.range (pointsMap B S hS X f)) :
-    ∃ w : points B S hS (pullback (f ≫ g) g),
-      pointsMap B S hS (pullback (f ≫ g) g) (pullback.snd (f ≫ g) g) w = y ∧
+    ∃ w : points B S hS (Limits.pullback (f ≫ g) g),
+      pointsMap B S hS (Limits.pullback (f ≫ g) g) (pullback.snd (f ≫ g) g) w = y ∧
         w ∉ Set.range (pointsMap B S hS C.toFunctor C.ι) := by
   obtain ⟨w, hwmem, hwy⟩ := exists_mem_range_graph_pointsMap_snd_eq B S hS f g hy
   refine ⟨w, hwy, ?_⟩
@@ -128,3 +130,4 @@ end Graph
 end AlgebraicGeometry.Space
 
 end
+end Stacks

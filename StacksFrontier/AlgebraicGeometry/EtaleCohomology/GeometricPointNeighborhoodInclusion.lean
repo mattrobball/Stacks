@@ -24,21 +24,23 @@ one coming from `B`.
   neighbourhood of `s` has an affine refinement inside the chosen size cutoff.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigEtaleSite.{u}) (S : Scheme.{u}) (hS : B.Contains S) (s : GeometricPoint S)
+variable (B : BigEtaleSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S) (s : GeometricPoint S)
 
 /-- Forget the size cutoff on an étale neighborhood: an étale neighborhood of `s` inside the chosen
 big étale site is an étale neighborhood of `s` in the sense of the point
 `AlgebraicGeometry.Scheme.pointSmallEtale` of the small étale site. -/
 public def geometricPointNeighborhoodInclusion : (geometricPointFiber B S hS s).Elements ⥤
-    (Scheme.pointSmallEtale s.hom).fiber.Elements where
+    (AlgebraicGeometry.Scheme.pointSmallEtale s.hom).fiber.Elements where
   obj U := .mk (obj := MorphismProperty.Over.mk _ (B.inclusion.map U.obj.obj.hom) U.obj.property)
     (Over.homMk U.val.val U.val.property)
   map {U V} f := Functor.Elements.homMk
@@ -56,11 +58,12 @@ public instance : (geometricPointNeighborhoodInclusion B S hS s).Full :=
 
 /-- Every étale neighborhood of `s` has an affine refinement inside the chosen size cutoff. -/
 public theorem exists_isAffine_geometricPointNeighborhoodInclusion
-    (U : (Scheme.pointSmallEtale s.hom).fiber.Elements) :
-    ∃ V, IsAffine ((SmallEtale.toScheme B S hS).obj V.obj) ∧
+    (U : (AlgebraicGeometry.Scheme.pointSmallEtale s.hom).fiber.Elements) :
+    ∃ V, AlgebraicGeometry.IsAffine ((SmallEtale.toScheme B S hS).obj V.obj) ∧
       Nonempty ((geometricPointNeighborhoodInclusion B S hS s).obj V ⟶ U) :=
   exists_neighborhood_refinement B S hS s U
 
 end AlgebraicGeometry
 
 end
+end Stacks

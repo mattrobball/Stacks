@@ -27,13 +27,15 @@ This file shows that restricting a class from `C` to `U` corresponds to restrict
   to a covering family (compare Stacks 0D66 for ringed spaces).
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite CochainComplex.HomComplex
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite _root_.CochainComplex.HomComplex
 
 universe u
 
 namespace AlgebraicGeometry.RingedSite
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] HasDerivedCategory.standard
 
@@ -213,3 +215,4 @@ end Gluing
 end AlgebraicGeometry.RingedSite
 
 end
+end Stacks

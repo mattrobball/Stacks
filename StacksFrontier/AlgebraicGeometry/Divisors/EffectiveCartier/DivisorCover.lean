@@ -32,42 +32,44 @@ whose points have codimension at least two.
 * [Stacks Project, Tag 0AGB](https://stacks.math.columbia.edu/tag/0AGB)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory Stacks.Divisors TopologicalSpace
+open _root_.CategoryTheory Stacks.Divisors _root_.TopologicalSpace
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
-private noncomputable def componentSupport {X Y : Scheme.{u}} (i : Y ⟶ X)
-    [IsClosedImmersion i]
+private noncomputable def componentSupport {X Y : AlgebraicGeometry.Scheme.{u}} (i : Y ⟶ X)
+    [AlgebraicGeometry.IsClosedImmersion i]
     (C : irreducibleComponents Y) : IrreducibleCloseds X :=
   ⟨i.base '' (C : Set Y), C.property.1.image i.base i.continuous.continuousOn,
     i.isClosedEmbedding.isClosedMap _ (isClosed_of_mem_irreducibleComponents _ C.property)⟩
 
-private noncomputable def componentIdeal {X Y : Scheme.{u}} (i : Y ⟶ X)
-    [IsClosedImmersion i]
+private noncomputable def componentIdeal {X Y : AlgebraicGeometry.Scheme.{u}} (i : Y ⟶ X)
+    [AlgebraicGeometry.IsClosedImmersion i]
     (C : irreducibleComponents Y) : X.IdealSheafData :=
-  Scheme.IdealSheafData.vanishingIdeal
+  AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal
     ⟨componentSupport i C, (componentSupport i C).isClosed⟩
 
-private lemma componentIdeal_support {X Y : Scheme.{u}} (i : Y ⟶ X)
-    [IsClosedImmersion i] (C : irreducibleComponents Y) :
+private lemma componentIdeal_support {X Y : AlgebraicGeometry.Scheme.{u}} (i : Y ⟶ X)
+    [AlgebraicGeometry.IsClosedImmersion i] (C : irreducibleComponents Y) :
     ((componentIdeal i C).support : Set X) = (componentSupport i C : Set X) := by
-  simp [componentIdeal, Scheme.IdealSheafData.coe_support_vanishingIdeal]
+  simp [componentIdeal, AlgebraicGeometry.Scheme.IdealSheafData.coe_support_vanishingIdeal]
 
 open Stacks.AlgebraicGeometry.IrreducibleDevissage in
-private lemma componentIdeal_isIntegral {X Y : Scheme.{u}} (i : Y ⟶ X)
-    [IsClosedImmersion i]
-    (C : irreducibleComponents Y) : IsIntegral (componentIdeal i C).subscheme := by
+private lemma componentIdeal_isIntegral {X Y : AlgebraicGeometry.Scheme.{u}} (i : Y ⟶ X)
+    [AlgebraicGeometry.IsClosedImmersion i]
+    (C : irreducibleComponents Y) : AlgebraicGeometry.IsIntegral (componentIdeal i C).subscheme := by
   unfold componentIdeal
   exact isIntegral_subscheme_vanishingIdeal_of_isIrreducible _
     (componentSupport i C).isIrreducible
 
-private lemma componentIdeal_genericPoint_closure {X Y : Scheme.{u}}
-    (i : Y ⟶ X) [IsClosedImmersion i] (C : irreducibleComponents Y)
-    [IsIntegral (componentIdeal i C).subscheme] :
+private lemma componentIdeal_genericPoint_closure {X Y : AlgebraicGeometry.Scheme.{u}}
+    (i : Y ⟶ X) [AlgebraicGeometry.IsClosedImmersion i] (C : irreducibleComponents Y)
+    [AlgebraicGeometry.IsIntegral (componentIdeal i C).subscheme] :
     closure ({(componentIdeal i C).subschemeι
                 (_root_.genericPoint (componentIdeal i C).subscheme)} : Set X) =
         (componentSupport i C : Set X) := by
@@ -85,21 +87,21 @@ along it, or of a regular scheme, is covered by integral effective Cartier divis
 up to a closed subset of codimension at least two. -/
 @[stacks 0AGB "supply_divisors"]
 theorem exists_integral_effectiveCartierDivisors_cover
-    (X : Scheme.{u}) [IsNoetherian X] (Z : X.IdealSheafData)
+    (X : AlgebraicGeometry.Scheme.{u}) [AlgebraicGeometry.IsNoetherian X] (Z : X.IdealSheafData)
     (hZ : IsNowhereDense (Z.support : Set X))
     (h : (∀ x : X, x ∈ Z.support →
         UniqueFactorizationMonoid (X.presheaf.stalk x)) ∨ IsRegular X) :
     ∃ (D : Set X.IdealSheafData) (Z' : Closeds X),
-      (∀ I ∈ D, IsIntegral I.subscheme ∧
+      (∀ I ∈ D, AlgebraicGeometry.IsIntegral I.subscheme ∧
         IsEffectiveCartierDivisor I) ∧
       (∀ x : X, x ∈ (Z' : Set X) →
-        (2 : ℕ∞) ≤ codimension (IrreducibleCloseds.closureSingleton x)) ∧
+        (2 : ℕ∞) ≤ codimension (TopologicalSpace.IrreducibleCloseds.closureSingleton x)) ∧
       (Z.support : Set X) ⊆ (Z' : Set X) ∪ ⋃ I ∈ D, (I.support : Set X) := by
   have hfactor : ∀ x : X, x ∈ Z.support →
       UniqueFactorizationMonoid (X.presheaf.stalk x) := by
     rcases h with hfactor | hregular
     · exact hfactor
-    · have hregularStalk : IsLocallyNoetherian X ∧
+    · have hregularStalk : AlgebraicGeometry.IsLocallyNoetherian X ∧
           ∀ x : X, IsRegularLocalRing (X.presheaf.stalk x) :=
         ((isRegular_tfae X).out 1 2 (by simp) (by simp)).mp hregular
       intro x hx
@@ -107,7 +109,7 @@ theorem exists_integral_effectiveCartierDivisors_cover
       exact IsRegularLocalRing.uniqueFactorizationMonoid _
   let Y := Z.subscheme
   let i : Y ⟶ X := Z.subschemeι
-  have hiEmbedding : Topology.IsEmbedding i.base := IsPreimmersion.isEmbedding i
+  have hiEmbedding : Topology.IsEmbedding i.base := AlgebraicGeometry.IsPreimmersion.isEmbedding i
   let _ : NoetherianSpace Y := hiEmbedding.isInducing.noetherianSpace
   let K := irreducibleComponents Y
   let _ : Finite K := NoetherianSpace.finite_irreducibleComponents.to_subtype
@@ -157,10 +159,10 @@ theorem exists_integral_effectiveCartierDivisors_cover
   refine ⟨D, Z', ?_, ?_, ?_⟩
   · intro I hI
     obtain ⟨C, hC, rfl⟩ := hI
-    let _ : IsIntegral (componentIdeal i C).subscheme := componentIdeal_isIntegral i C
+    let _ : AlgebraicGeometry.IsIntegral (componentIdeal i C).subscheme := componentIdeal_isIntegral i C
     refine ⟨inferInstance, ?_⟩
     apply isEffectiveCartierDivisor_of_codimension_one_of_uniqueFactorizationMonoid
-    · have hclosure : IrreducibleCloseds.closureSingleton
+    · have hclosure : TopologicalSpace.IrreducibleCloseds.closureSingleton
           ((componentIdeal i C).subschemeι
             (_root_.genericPoint (componentIdeal i C).subscheme)) =
             componentSupport i C :=
@@ -191,3 +193,4 @@ theorem exists_integral_effectiveCartierDivisors_cover
 end AlgebraicGeometry
 
 end
+end Stacks

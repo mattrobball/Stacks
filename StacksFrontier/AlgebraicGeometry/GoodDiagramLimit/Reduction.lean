@@ -56,14 +56,16 @@ scheme universe `u`.
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+namespace Stacks
+open _root_.CategoryTheory CategoryTheory.Limits Opposite
 
 universe v u
 
 namespace AlgebraicGeometry.LimitNoetherianSituation.GoodDiagram
+open scoped _root_.AlgebraicGeometry
 
 variable {I : Type v} [Preorder I] [Nonempty I] [IsDirected I (· ≤ ·)]
-  {D : LimitNoetherianSituation.{v, u} I} {X : Scheme.{u}} {f : X ⟶ D.limitScheme}
+  {D : LimitNoetherianSituation.{v, u} I} {X : AlgebraicGeometry.Scheme.{u}} {f : X ⟶ D.limitScheme}
   (G : GoodDiagram D f)
 
 /-- The model of a good diagram, viewed as a scheme over the stage it is defined over. -/
@@ -71,7 +73,7 @@ abbrev modelOver : Over (D.stage G.index) := Over.mk G.modelMap
 
 /-- The inverse system of base changes `S_{i'} ×_{S_i} W` of the model of a good diagram, with
 objects `GoodDiagram.stageTarget` and transition morphisms `GoodDiagram.stageTargetMap`. -/
-noncomputable abbrev stageSystem : Over (op G.index) ⥤ Scheme.{u} where
+noncomputable abbrev stageSystem : Over (op G.index) ⥤ AlgebraicGeometry.Scheme.{u} where
   obj j := G.stageTarget j
   map a := G.stageTargetMap a
   map_id j := G.stageTargetMap_id j
@@ -131,7 +133,7 @@ noncomputable def stageConeIsLimit : IsLimit G.stageCone :=
 
 /-- Two morphisms into `S ×_{S_i} W` agreeing after every projection to a base change of the model
 are equal. -/
-lemma hom_ext_stageProj {Z : Scheme.{u}} {p q : Z ⟶ pullback (D.proj G.index) G.modelMap}
+lemma hom_ext_stageProj {Z : AlgebraicGeometry.Scheme.{u}} {p q : Z ⟶ pullback (D.proj G.index) G.modelMap}
     (h : ∀ j : Over (op G.index), p ≫ G.stageProj j = q ≫ G.stageProj j) : p = q :=
   G.stageConeIsLimit.hom_ext h
 
@@ -145,7 +147,7 @@ lemma induced_comp_stageProj (j : Over (op G.index)) :
     (by rw [Category.assoc, G.stageProj_snd, G.induced_snd, G.stageMap_snd])
 
 /-- The morphism `X ⟶ S ×_{S_i} W` of a good diagram is a closed immersion. -/
-instance isClosedImmersion_induced : IsClosedImmersion G.induced := G.isClosedImmersion
+instance isClosedImmersion_induced : AlgebraicGeometry.IsClosedImmersion G.induced := G.isClosedImmersion
 
 /-- The closed embeddings of the scheme-theoretic images into the base changes of the model, as a
 natural transformation from the image system to the system of base changes. -/
@@ -156,8 +158,8 @@ noncomputable def imageSystemι : G.imageSystem ⟶ G.stageSystem where
 /-- The embedding of the scheme-theoretic image at a stage into `S_{i'} ×_{S_i} W` is a closed
 immersion. -/
 instance isClosedImmersion_imageSystemι_app (j : Over (op G.index)) :
-    IsClosedImmersion (G.imageSystemι.app j) :=
-  inferInstanceAs (IsClosedImmersion (G.stageMap j).imageι)
+    AlgebraicGeometry.IsClosedImmersion (G.imageSystemι.app j) :=
+  inferInstanceAs (AlgebraicGeometry.IsClosedImmersion (G.stageMap j).imageι)
 
 /-- The ideal of the scheme-theoretic image at a stage is the kernel of the stage map. -/
 lemma ker_imageSystemι_app (j : Over (op G.index)) :
@@ -213,7 +215,7 @@ lemma ambientLift_comp_stageProj (c : Cone G.imageSystem) (j : Over (op G.index)
 images at the stages: a morphism into `S ×_{S_i} W` whose composite with the projection to each
 `S_{i'} ×_{S_i} W` kills the ideal of the image `X_{i'}` already kills the ideal of `X`. -/
 def KerDetectedOnStages : Prop :=
-  ∀ {Z : Scheme.{u}} (w : Z ⟶ pullback (D.proj G.index) G.modelMap),
+  ∀ {Z : AlgebraicGeometry.Scheme.{u}} (w : Z ⟶ pullback (D.proj G.index) G.modelMap),
     (∀ j : Over (op G.index), (G.stageMap j).ker ≤ (w ≫ G.stageProj j).ker) →
       G.induced.ker ≤ w.ker
 
@@ -222,12 +224,12 @@ the ideal of the image at that stage. -/
 lemma ker_le_ker_ambientLift_comp_stageProj (c : Cone G.imageSystem) (j : Over (op G.index)) :
     (G.stageMap j).ker ≤ (G.ambientLift c ≫ G.stageProj j).ker := by
   rw [G.ambientLift_comp_stageProj c j]
-  exact (G.ker_imageSystemι_app j).symm.le.trans (Scheme.Hom.le_ker_comp (c.π.app j) _)
+  exact (G.ker_imageSystemι_app j).symm.le.trans (AlgebraicGeometry.Scheme.Hom.le_ker_comp (c.π.app j) _)
 
 /-- The morphism from the vertex of a cone on the image system to `X`, obtained by lifting the
 comparison morphism into `S ×_{S_i} W` through the closed immersion `X ⟶ S ×_{S_i} W`. -/
 noncomputable def kerLift (H : G.KerDetectedOnStages) (c : Cone G.imageSystem) : c.pt ⟶ X :=
-  @IsClosedImmersion.lift _ _ _ G.induced (G.ambientLift c) G.isClosedImmersion
+  @AlgebraicGeometry.IsClosedImmersion.lift _ _ _ G.induced (G.ambientLift c) G.isClosedImmersion
     (H (G.ambientLift c) (G.ker_le_ker_ambientLift_comp_stageProj c))
 
 /-- The morphism `GoodDiagram.kerLift H c` followed by the closed immersion `X ⟶ S ×_{S_i} W` is
@@ -235,7 +237,7 @@ the comparison morphism `GoodDiagram.ambientLift c`. -/
 @[simp]
 lemma kerLift_comp_induced (H : G.KerDetectedOnStages) (c : Cone G.imageSystem) :
     G.kerLift H c ≫ G.induced = G.ambientLift c :=
-  IsClosedImmersion.lift_fac _ _ _
+  AlgebraicGeometry.IsClosedImmersion.lift_fac _ _ _
 
 /-- The morphism `GoodDiagram.kerLift H c` followed by the leg of the canonical cone at a stage is
 the leg of `c` at that stage. -/
@@ -247,7 +249,7 @@ lemma kerLift_fac (H : G.KerDetectedOnStages) (c : Cone G.imageSystem) (j : Over
 
 /-- A morphism `m` into `X` followed by `X ⟶ S ×_{S_i} W` is `w` as soon as their composites with
 the projections to the stages agree, `m` being followed by the legs of the canonical cone. -/
-private lemma comp_induced_eq_of_comp_imageConeπ {Z : Scheme.{u}} (m : Z ⟶ X)
+private lemma comp_induced_eq_of_comp_imageConeπ {Z : AlgebraicGeometry.Scheme.{u}} (m : Z ⟶ X)
     (w : Z ⟶ pullback (D.proj G.index) G.modelMap)
     (h : ∀ j : Over (op G.index), (m ≫ G.imageConeπ j) ≫ G.imageSystemι.app j = w ≫ G.stageProj j) :
     m ≫ G.induced = w := by
@@ -274,20 +276,20 @@ noncomputable def isLimit_imageCone_of_kerDetected (H : G.KerDetectedOnStages) :
 
 /-- The cone on the image system obtained from a morphism into `S ×_{S_i} W` whose composite with
 every projection kills the ideal of the image at that stage. -/
-noncomputable def coneOfKer {Z : Scheme.{u}} (w : Z ⟶ pullback (D.proj G.index) G.modelMap)
+noncomputable def coneOfKer {Z : AlgebraicGeometry.Scheme.{u}} (w : Z ⟶ pullback (D.proj G.index) G.modelMap)
     (hw : ∀ j : Over (op G.index), (G.stageMap j).ker ≤ (w ≫ G.stageProj j).ker) :
     Cone G.imageSystem where
   pt := Z
-  π.app j := IsClosedImmersion.lift (G.imageSystemι.app j) (w ≫ G.stageProj j)
+  π.app j := AlgebraicGeometry.IsClosedImmersion.lift (G.imageSystemι.app j) (w ≫ G.stageProj j)
     ((G.ker_imageSystemι_app j).le.trans (hw j))
   π.naturality j k a := by
     simp only [Functor.const_obj_obj, Functor.const_obj_map, Category.id_comp]
     rw [← cancel_mono (G.imageSystemι.app k), Category.assoc, G.imageSystemι.naturality a,
-      ← Category.assoc, IsClosedImmersion.lift_fac, IsClosedImmersion.lift_fac, Category.assoc,
+      ← Category.assoc, AlgebraicGeometry.IsClosedImmersion.lift_fac, AlgebraicGeometry.IsClosedImmersion.lift_fac, Category.assoc,
       G.stageProj_comp_stageTargetMap a]
 
 /-- The leg of `GoodDiagram.coneOfKer w hw` at a stage, as a morphism from `Z`. -/
-noncomputable def coneOfKerπ {Z : Scheme.{u}} (w : Z ⟶ pullback (D.proj G.index) G.modelMap)
+noncomputable def coneOfKerπ {Z : AlgebraicGeometry.Scheme.{u}} (w : Z ⟶ pullback (D.proj G.index) G.modelMap)
     (hw : ∀ j : Over (op G.index), (G.stageMap j).ker ≤ (w ≫ G.stageProj j).ker)
     (j : Over (op G.index)) : Z ⟶ G.imageSystem.obj j :=
   (G.coneOfKer w hw).π.app j
@@ -295,12 +297,12 @@ noncomputable def coneOfKerπ {Z : Scheme.{u}} (w : Z ⟶ pullback (D.proj G.ind
 /-- The leg of `GoodDiagram.coneOfKer w hw` at a stage followed by the embedding of the image is
 `w` followed by the projection to that stage. -/
 @[simp]
-lemma coneOfKerπ_comp_imageSystemι {Z : Scheme.{u}}
+lemma coneOfKerπ_comp_imageSystemι {Z : AlgebraicGeometry.Scheme.{u}}
     (w : Z ⟶ pullback (D.proj G.index) G.modelMap)
     (hw : ∀ j : Over (op G.index), (G.stageMap j).ker ≤ (w ≫ G.stageProj j).ker)
     (j : Over (op G.index)) :
     G.coneOfKerπ w hw j ≫ G.imageSystemι.app j = w ≫ G.stageProj j :=
-  IsClosedImmersion.lift_fac _ _ _
+  AlgebraicGeometry.IsClosedImmersion.lift_fac _ _ _
 
 /-- If `X` is the limit of the inverse system of its scheme-theoretic images, then
 the ideal of `X` in `S ×_{S_i} W` is detected on the stages. -/
@@ -309,7 +311,7 @@ theorem kerDetectedOnStages_of_isLimit (hl : IsLimit G.imageCone) : G.KerDetecte
   rw [← G.comp_induced_eq_of_comp_imageConeπ (hl.lift (G.coneOfKer w hw)) w fun j ↦ by
     rw [← G.imageCone_π_app_eq, hl.fac]
     exact G.coneOfKerπ_comp_imageSystemι w hw j]
-  exact Scheme.Hom.le_ker_comp _ _
+  exact AlgebraicGeometry.Scheme.Hom.le_ker_comp _ _
 
 /-- `X` is the limit of the inverse system of its scheme-theoretic images exactly when the
 ideal of `X` inside `S ×_{S_i} W` is detected by the scheme-theoretic images at the stages. -/
@@ -319,3 +321,4 @@ theorem nonempty_isLimit_imageCone_iff :
     fun H ↦ ⟨G.isLimit_imageCone_of_kerDetected H⟩⟩
 
 end AlgebraicGeometry.LimitNoetherianSituation.GoodDiagram
+end Stacks

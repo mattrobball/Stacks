@@ -66,17 +66,19 @@ presentation by `AlgebraicGeometry.gUnramifiedAt_iff_unramifiedAt`.
 * [Stacks Project, Tag 02GF](https://stacks.math.columbia.edu/tag/02GF)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 open Stacks.SmoothAtJacobian
-open scoped TensorProduct
+open scoped _root_.TensorProduct
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
-variable {X S : Scheme.{u}}
+variable {X S : AlgebraicGeometry.Scheme.{u}}
 
 /-! ### Vanishing of the relative differentials at a point -/
 
@@ -100,7 +102,7 @@ private theorem subsingleton_relativeDifferentialStalk_iff_formallyUnramified
 /-- **The relative differentials at a point vanish exactly when their residue-field fibre
 does.** Nakayama's lemma, the stalk being a finite module over the local ring. -/
 private theorem subsingleton_relativeDifferentialStalk_iff_relativeCotangentSpace
-    (f : X ⟶ S) [LocallyOfFiniteType f] (x : X) :
+    (f : X ⟶ S) [AlgebraicGeometry.LocallyOfFiniteType f] (x : X) :
     Subsingleton (relativeDifferentialStalk f x) ↔
       Subsingleton (relativeCotangentSpace f x) := by
   classical
@@ -128,7 +130,7 @@ ideal of the base generates the maximal ideal of the source, and the residue fie
 finite separable. -/
 @[ega "0 21.7.4" "a ⇔ b", ega "IV 17.4.1.2" "partial"]
 private theorem formallyUnramified_stalkMap_iff_residueCriterion
-    (f : X ⟶ S) [LocallyOfFiniteType f] (x : X) :
+    (f : X ⟶ S) [AlgebraicGeometry.LocallyOfFiniteType f] (x : X) :
     (f.stalkMap x).hom.FormallyUnramified ↔
       Ideal.map (f.stalkMap x).hom
           (IsLocalRing.maximalIdeal (S.presheaf.stalk (f x))) =
@@ -142,7 +144,7 @@ private theorem formallyUnramified_stalkMap_iff_residueCriterion
   have : IsLocalHom (algebraMap A B) :=
     inferInstanceAs (IsLocalHom (f.stalkMap x).hom)
   have : Algebra.EssFiniteType A B :=
-    RingHom.essFiniteType_algebraMap.mpr (LocallyOfFiniteType.stalkMap f x)
+    RingHom.essFiniteType_algebraMap.mpr (AlgebraicGeometry.LocallyOfFiniteType.stalkMap f x)
   have h := Algebra.FormallyUnramified.iff_map_maximalIdeal_eq (R := A) (S := B)
   have key : (f.residueFieldMap x).hom.toAlgebra =
       (inferInstance : Algebra (IsLocalRing.ResidueField A) (IsLocalRing.ResidueField B)) := by
@@ -189,7 +191,7 @@ stalk of the sheaf of relative differentials is the module of Kähler differenti
 stalk map. -/
 @[ega "IV 17.4.1" "more general", sga "3 XI 1.3" "(i)(a)⇔(c)"]
 public theorem unramifiedAt_iff_subsingleton_relativeDifferentialStalk
-    (f : X ⟶ S) [LocallyOfFiniteType f] (x : X) :
+    (f : X ⟶ S) [AlgebraicGeometry.LocallyOfFiniteType f] (x : X) :
     UnramifiedAt f x ↔ Subsingleton (relativeDifferentialStalk f x) :=
   (unramifiedAt_iff_formallyUnramified_stalkMap f x).trans
     (subsingleton_relativeDifferentialStalk_iff_formallyUnramified f x).symm
@@ -201,7 +203,7 @@ This is the equivalence of parts (1) and (2) of [Stacks, Tag 02GF]. -/
   ega "IV 17.8.1" "case Y = S",
   sga "1 I 5.8" "Net clause, special case"]
 public theorem unramifiedAt_iff_unramifiedAt_fiberToSpecResidueField
-    (f : X ⟶ S) [LocallyOfFiniteType f] (x : X) :
+    (f : X ⟶ S) [AlgebraicGeometry.LocallyOfFiniteType f] (x : X) :
     UnramifiedAt f x ↔
       UnramifiedAt (f.fiberToSpecResidueField (f x)) (f.asFiber x) := by
   have hsq : IsPullback (f.fiberι (f x))
@@ -217,7 +219,7 @@ the `𝒪_{X_s,x}`-module `Ω_{X_s/s,x}` is zero; the `κ(x)`-vector space
 `Ω_{X_s/s,x} ⊗ κ(x) = Ω_{X/S,x} ⊗ κ(x)` is zero, in either of its two canonically identified
 spellings; and `𝔪_s 𝒪_{X,x} = 𝔪_x` with `κ(x)/κ(s)` finite separable. -/
 @[stacks 02GF]
-public theorem unramifiedAt_tfae (f : X ⟶ S) [LocallyOfFiniteType f] (x : X) :
+public theorem unramifiedAt_tfae (f : X ⟶ S) [AlgebraicGeometry.LocallyOfFiniteType f] (x : X) :
     List.TFAE [
       UnramifiedAt f x,
       UnramifiedAt (f.fiberToSpecResidueField (f x)) (f.asFiber x),
@@ -232,8 +234,8 @@ public theorem unramifiedAt_tfae (f : X ⟶ S) [LocallyOfFiniteType f] (x : X) :
         (letI := (f.residueFieldMap x).hom.toAlgebra
          Module.Finite (S.residueField (f x)) (X.residueField x) ∧
            Algebra.IsSeparable (S.residueField (f x)) (X.residueField x))] := by
-  have hfib : LocallyOfFiniteType (f.fiberToSpecResidueField (f x)) :=
-    inferInstanceAs (LocallyOfFiniteType (Limits.pullback.snd f (S.fromSpecResidueField (f x))))
+  have hfib : AlgebraicGeometry.LocallyOfFiniteType (f.fiberToSpecResidueField (f x)) :=
+    inferInstanceAs (AlgebraicGeometry.LocallyOfFiniteType (Limits.pullback.snd f (S.fromSpecResidueField (f x))))
   have h12 := unramifiedAt_iff_unramifiedAt_fiberToSpecResidueField f x
   have h13 := unramifiedAt_iff_subsingleton_relativeDifferentialStalk f x
   have h14 : UnramifiedAt f x ↔
@@ -262,7 +264,7 @@ public theorem unramifiedAt_tfae (f : X ⟶ S) [LocallyOfFiniteType f] (x : X) :
 unramified there.** This is the implication (3) ⟹ (1) of [Stacks, Tag 02GF], the direction used
 by the local criteria for étaleness. -/
 public theorem unramifiedAt_of_subsingleton_relativeDifferentialStalk
-    (f : X ⟶ S) [LocallyOfFiniteType f] {x : X}
+    (f : X ⟶ S) [AlgebraicGeometry.LocallyOfFiniteType f] {x : X}
     (h : Subsingleton (relativeDifferentialStalk f x)) :
     UnramifiedAt f x :=
   (unramifiedAt_iff_subsingleton_relativeDifferentialStalk f x).mpr h
@@ -270,3 +272,4 @@ public theorem unramifiedAt_of_subsingleton_relativeDifferentialStalk
 end AlgebraicGeometry
 
 end
+end Stacks

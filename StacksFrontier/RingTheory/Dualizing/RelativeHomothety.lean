@@ -55,10 +55,11 @@ in special cases and relative to a reference object.
 * [Stacks Project, Tag 0A63](https://stacks.math.columbia.edu/tag/0A63)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.MonoidalCategory
-open scoped TensorProduct
+open _root_.CategoryTheory _root_.CategoryTheory.MonoidalCategory
+open scoped _root_.TensorProduct
 
 namespace Dualizing
 
@@ -367,3 +368,4 @@ end
 end Dualizing
 
 end
+end Stacks

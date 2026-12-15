@@ -35,40 +35,42 @@ through each of them.
 
 @[expose] public section
 
+namespace Stacks
 noncomputable section
 
 universe u
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- **Effectivity of quasi-compact separated étale descent along a surjective integral morphism
 with affine base reduces to the finite, finitely presented case.** -/
-theorem qcSepEtaleEffective_of_forall_isFinite_finitePresentation {S X : Scheme.{u}} (f : X ⟶ S)
-    [IsAffine S] [Surjective f] [IsIntegralHom f]
-    (H : ∀ (X' : Scheme.{u}) (g : X' ⟶ S), IsFinite g → FinitePresentation g → Surjective g →
+theorem qcSepEtaleEffective_of_forall_isFinite_finitePresentation {S X : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S)
+    [AlgebraicGeometry.IsAffine S] [AlgebraicGeometry.Surjective f] [AlgebraicGeometry.IsIntegralHom f]
+    (H : ∀ (X' : AlgebraicGeometry.Scheme.{u}) (g : X' ⟶ S), AlgebraicGeometry.IsFinite g → FinitePresentation g → AlgebraicGeometry.Surjective g →
       QcSepEtaleEffective g) :
     QcSepEtaleEffective f := by
   obtain ⟨P⟩ := nonempty_integralLimitPresentation_of_isAffine f
   let := P.indexPreorder
   let := P.indexNonempty
   let := P.indexDirected
-  have hfin (i : P.indexTypeᵒᵖ) : IsFinite (P.structureMap.app i) := P.stageFinite i
+  have hfin (i : P.indexTypeᵒᵖ) : AlgebraicGeometry.IsFinite (P.structureMap.app i) := P.stageFinite i
   have haffS (i : P.indexTypeᵒᵖ) :
-      IsAffine (((Functor.const P.indexTypeᵒᵖ).obj S).obj i) := inferInstanceAs (IsAffine S)
-  have haffX (i : P.indexTypeᵒᵖ) : IsAffine (P.diagram.obj i) := by
+      AlgebraicGeometry.IsAffine (((Functor.const P.indexTypeᵒᵖ).obj S).obj i) := inferInstanceAs (AlgebraicGeometry.IsAffine S)
+  have haffX (i : P.indexTypeᵒᵖ) : AlgebraicGeometry.IsAffine (P.diagram.obj i) := by
     have := hfin i
     have := haffS i
-    exact isAffine_of_isAffineHom (P.structureMap.app i)
-  have hconn : IsConnected P.indexTypeᵒᵖ := IsCofiltered.isConnected P.indexTypeᵒᵖ
+    exact AlgebraicGeometry.isAffine_of_isAffineHom (P.structureMap.app i)
+  have hconn : CategoryTheory.IsConnected P.indexTypeᵒᵖ := IsCofiltered.isConnected P.indexTypeᵒᵖ
   have hf : ∀ i, (Cone.mk X P.limitCone).π.app i ≫ P.structureMap.app i =
       f ≫ (constCone P.indexTypeᵒᵖ S).π.app i := fun i ↦ by
     simpa using (P.compatible i).symm
-  have hsurj (i : P.indexTypeᵒᵖ) : Surjective (P.structureMap.app i) := by
-    have : Surjective (P.limitCone.app i ≫ P.structureMap.app i) := by
+  have hsurj (i : P.indexTypeᵒᵖ) : AlgebraicGeometry.Surjective (P.structureMap.app i) := by
+    have : AlgebraicGeometry.Surjective (P.limitCone.app i ≫ P.structureMap.app i) := by
       rw [← P.compatible i]; infer_instance
-    exact Surjective.of_comp (f := P.limitCone.app i) (g := P.structureMap.app i)
+    exact AlgebraicGeometry.Surjective.of_comp (f := P.limitCone.app i) (g := P.structureMap.app i)
   exact LimitDatum.qcSepEtaleEffective_of_forall_stage (cX := Cone.mk X P.limitCone)
     (cS := constCone P.indexTypeᵒᵖ S) P.structureMap f hf P.isLimit
     (isLimitConstCone P.indexTypeᵒᵖ S)
@@ -77,3 +79,4 @@ theorem qcSepEtaleEffective_of_forall_isFinite_finitePresentation {S X : Scheme.
 end AlgebraicGeometry
 
 end
+end Stacks

@@ -77,7 +77,7 @@ def homologyCurveDualityComplexIso (p : ℤ) :
 in negative degrees. -/
 theorem isZero_homology_curveDualityComplex_of_neg (p : ℤ) (hp : p < 0) :
     IsZero ((DerivedCategory.homologyFunctor _ p).obj (curveDualityComplex ℓ f)) :=
-  ((etaleModuleDirectImage.{u, 0} (ZMod ℓ) f).isZero_rightDerivedPlus_of_neg _ p hp).of_iso
+  ((CategoryTheory.Functor.isZero_rightDerivedPlus_of_neg (etaleModuleDirectImage.{u, 0} (ZMod ℓ) f) _ p hp)).of_iso
     (homologyCurveDualityComplexIso ℓ f p).symm
 
 /-- **`Hᵖ(Rf_*(f⁻¹Λ_S)) = Rᵖ f_* Λ = 0` for `p > 2`** when `f` is proper with fibres of
@@ -110,7 +110,7 @@ theorem isLE_curveDualityComplex [NeZero ℓ] [IsProper f]
 type**, for `f` proper and smooth with fibres of dimension at most one over a Noetherian base on
 which `ℓ` is invertible (case (a) of the proof of [Stacks, Tag 0GKV]). -/
 theorem isFiniteTypeLocallyConstant_homology_curveDualityComplex [Fact ℓ.Prime] [IsProper f]
-    [Smooth f] (hdim : ∀ s : S, topologicalKrullDim (f.fiber s) ≤ 1) [IsNoetherian S]
+    [Smooth f] (hdim : ∀ s : S, topologicalKrullDim (f.fiber s) ≤ 1) [AlgebraicGeometry.IsNoetherian S]
     (hℓ : IsUnit ((ℓ : ℕ) : Γ(S, ⊤))) (p : ℤ) :
     Stacks.ConstantSheaf.IsFiniteTypeLocallyConstantModuleSheaf.{u, u + 1, 0}
       S.smallEtaleTopology (ZMod ℓ)
@@ -129,7 +129,7 @@ for `f : X ⟶ S` proper and smooth with fibres of dimension at most one over a 
 which `ℓ` is invertible: it has cohomology in degrees `[0, 2]` only, all of it locally constant of
 finite type, over the field `ℤ/ℓ`. -/
 theorem isPerfect_curveDualityComplex [Fact ℓ.Prime] [IsProper f] [Smooth f]
-    (hdim : ∀ s : S, topologicalKrullDim (f.fiber s) ≤ 1) [IsNoetherian S]
+    (hdim : ∀ s : S, topologicalKrullDim (f.fiber s) ≤ 1) [AlgebraicGeometry.IsNoetherian S]
     (hℓ : IsUnit ((ℓ : ℕ) : Γ(S, ⊤))) :
     AlgebraicGeometry.RingedSite.IsPerfect
       (etaleRingedSite.{u, 0} (ZMod ℓ) S)
@@ -146,7 +146,7 @@ instance a geometric point) and every `M`, the comparison
 `g⁻¹ RHom(Rf_* Λ, M) ⟶ RHom(g⁻¹ Rf_* Λ, g⁻¹ M)` is an isomorphism, `Rf_* Λ` being perfect. -/
 theorem isIso_etaleDerivedInverseImageHomComparison_curveDualityComplex [Fact ℓ.Prime]
     [IsProper f] [Smooth f] (hdim : ∀ s : S, topologicalKrullDim (f.fiber s) ≤ 1)
-    [IsNoetherian S] (hℓ : IsUnit ((ℓ : ℕ) : Γ(S, ⊤))) {Y : Scheme.{u}} (g : Y ⟶ S)
+    [AlgebraicGeometry.IsNoetherian S] (hℓ : IsUnit ((ℓ : ℕ) : Γ(S, ⊤))) {Y : Scheme.{u}} (g : Y ⟶ S)
     (M : DerivedCategory (EtaleModules.{u, 0} (ZMod ℓ) S)) :
     IsIso (etaleDerivedInverseImageHomComparison.{u, 0} (ZMod ℓ) g (curveDualityComplex ℓ f) M) :=
   isIso_etaleDerivedInverseImageHomComparison_of_isPerfect (ZMod ℓ) g _ M
@@ -161,17 +161,17 @@ relative dimension one (the setting of `Stacks.EtaleCohomology.CurveDualityStalk
 theorem isIso_etaleDerivedInverseImageHomComparison_curveDualityComplex_of_smoothOfRelativeDimension
     [Fact ℓ.Prime] (k : Type u) [Field k] (hℓ : IsUnit (ℓ : k)) (q : S ⟶ Spec (.of k)) (e : ℕ)
     [SmoothOfRelativeDimension e q] [IsAffine S] [SmoothOfRelativeDimension 1 f]
-    (hf : IsProjectiveMorphism f) {Y : Scheme.{u}} (g : Y ⟶ S)
+    (hf : AlgebraicGeometry.IsProjectiveMorphism f) {Y : Scheme.{u}} (g : Y ⟶ S)
     (M : DerivedCategory (EtaleModules.{u, 0} (ZMod ℓ) S)) :
     IsIso
       (etaleDerivedInverseImageHomComparison.{u, 0} (ZMod ℓ) g (curveDualityComplex ℓ f) M) := by
   have : Smooth q := SmoothOfRelativeDimension.smooth e q
   have : IsLocallyNoetherian S := LocallyOfFiniteType.isLocallyNoetherian q
-  have : IsNoetherian S := ⟨⟩
-  have : IsProper f := isProper_of_isProjectiveMorphism f hf
+  have : AlgebraicGeometry.IsNoetherian S := ⟨⟩
+  have : IsProper f := AlgebraicGeometry.isProper_of_isProjectiveMorphism f hf
   have : Smooth f := SmoothOfRelativeDimension.smooth 1 f
   exact isIso_etaleDerivedInverseImageHomComparison_curveDualityComplex ℓ f
-    (fun s => topologicalKrullDim_fiber_le_of_smoothOfRelativeDimension 1 f s)
+    (fun s => AlgebraicGeometry.topologicalKrullDim_fiber_le_of_smoothOfRelativeDimension 1 f s)
     (isUnit_natCast_sections k q hℓ) g M
 
 end Stacks.EtaleCohomology

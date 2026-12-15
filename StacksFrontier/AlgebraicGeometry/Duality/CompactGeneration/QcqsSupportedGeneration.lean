@@ -70,8 +70,8 @@ perfect generator, which is the companion file's.
 -- global instances (see `StacksFrontier.Homology.DerivedCategory.LocallySmall`):
 -- `D(R)` for sheaves of modules on a small site.
 -- `D(𝒪_X)` for a scheme.
-attribute [local instance] SheafOfModules.hasDerivedCategory
-attribute [local instance] AlgebraicGeometry.Scheme.Modules.hasDerivedCategory
+attribute [local instance] Stacks.SheafOfModules.hasDerivedCategory
+attribute [local instance] Stacks.AlgebraicGeometry.Scheme.Modules.hasDerivedCategory
 
 @[expose] public noncomputable section
 
@@ -93,11 +93,11 @@ variable {Y U : Scheme.{u}} (j : U ⟶ Y) [IsOpenImmersion j]
 /-- The stalk at `x` of a cohomology sheaf of the restriction of `E` along an open immersion `j`
 is the stalk at `j x` of the cohomology sheaf of `E`. -/
 def stalkHomologyDerivedRestrictIso (E : DerivedCategory Y.Modules) (n : ℤ) (x : U) :
-    (SheafOfModules.stalkAddCommGroupFunctor U.ringCatSheaf x).obj
+    (AlgebraicGeometry.SheafOfModules.stalkAddCommGroupFunctor U.ringCatSheaf x).obj
         ((DerivedCategory.homologyFunctor U.Modules n).obj ((derivedRestrict j).obj E)) ≅
-      (SheafOfModules.stalkAddCommGroupFunctor Y.ringCatSheaf (j x)).obj
+      (AlgebraicGeometry.SheafOfModules.stalkAddCommGroupFunctor Y.ringCatSheaf (j x)).obj
         ((DerivedCategory.homologyFunctor Y.Modules n).obj E) :=
-  (SheafOfModules.stalkAddCommGroupFunctor U.ringCatSheaf x).mapIso
+  (AlgebraicGeometry.SheafOfModules.stalkAddCommGroupFunctor U.ringCatSheaf x).mapIso
       ((StacksDraft.DerivedCategoryHomology.mapDerivedCategoryHomologyIso
         (Scheme.Modules.restrictFunctor j) n).app E) ≪≫
     (Scheme.Modules.restrictStalkNatIso j x).app _
@@ -115,7 +115,7 @@ theorem isZero_stalk_of_derivedSupported_derivedRestrict {T : Set Y}
     {E : DerivedCategory Y.Modules}
     (h : derivedSupported U.ringCatSheaf (j ⁻¹' T) ((derivedRestrict j).obj E)) (n : ℤ) (x : U)
     (hx : j x ∉ T) :
-    IsZero ((SheafOfModules.stalkAddCommGroupFunctor Y.ringCatSheaf (j x)).obj
+    IsZero ((AlgebraicGeometry.SheafOfModules.stalkAddCommGroupFunctor Y.ringCatSheaf (j x)).obj
       ((DerivedCategory.homologyFunctor Y.Modules n).obj E)) :=
   (h n x hx).of_iso (stalkHomologyDerivedRestrictIso j E n x).symm
 
@@ -131,11 +131,11 @@ theorem isZero_derivedRestrict_of_derivedSupported' {S : Set Y} {E : DerivedCate
 zero along `j` vanish. -/
 theorem isZero_stalk_of_isZero_derivedRestrict {E : DerivedCategory Y.Modules}
     (h : IsZero ((derivedRestrict j).obj E)) (n : ℤ) (x : U) :
-    IsZero ((SheafOfModules.stalkAddCommGroupFunctor Y.ringCatSheaf (j x)).obj
+    IsZero ((AlgebraicGeometry.SheafOfModules.stalkAddCommGroupFunctor Y.ringCatSheaf (j x)).obj
       ((DerivedCategory.homologyFunctor Y.Modules n).obj E)) :=
   have _ := AlgebraicGeometry.SheafOfModules.stalkAddCommGroupFunctor_preservesZeroMorphisms
     U.ringCatSheaf x
-  (Functor.map_isZero (SheafOfModules.stalkAddCommGroupFunctor U.ringCatSheaf x)
+  (Functor.map_isZero (AlgebraicGeometry.SheafOfModules.stalkAddCommGroupFunctor U.ringCatSheaf x)
     ((DerivedCategory.isZero_iff_forall_isZero_homology _).1 h n)).of_iso
     (stalkHomologyDerivedRestrictIso j E n x).symm
 
@@ -178,7 +178,7 @@ theorem derivedSupported_of_isZero {Z : Scheme.{u}} (T : Set Z) {E : DerivedCate
     (h : IsZero E) : derivedSupported Z.ringCatSheaf T E := fun n z _ =>
   have _ := AlgebraicGeometry.SheafOfModules.stalkAddCommGroupFunctor_preservesZeroMorphisms
     Z.ringCatSheaf z
-  Functor.map_isZero (SheafOfModules.stalkAddCommGroupFunctor Z.ringCatSheaf z)
+  Functor.map_isZero (AlgebraicGeometry.SheafOfModules.stalkAddCommGroupFunctor Z.ringCatSheaf z)
     ((DerivedCategory.isZero_iff_forall_isZero_homology _).1 h n)
 
 section Closure
@@ -336,7 +336,7 @@ theorem isIso_unit_of_isZero_restrict_pair [CompactSpace Y] [AlgebraicGeometry.Q
   rw [isIso_restrictedDerivedRestrictAdjunction_unit_app_iff]
   have hNV : IsZero ((derivedRestrict jV).obj N.obj) := isZero_obj_of_isZero hN
   refine isIso_of_isIso_derivedRestrict_pair jU jV hcov _ ?_ ?_
-  · exact isIso_map_unit_of_isIso_counit (derivedRestrictPushforwardAdjunction jU) N.obj
+  · exact CategoryTheory.ObjectProperty.isIso_map_unit_of_isIso_counit (derivedRestrictPushforwardAdjunction jU) N.obj
       inferInstance
   · have : (Stacks.Duality.derivedPushforward iV).IsRightAdjoint := inferInstance
     refine isIso_of_source_target_iso_zero _ hNV.isoZero ?_
@@ -353,9 +353,9 @@ change, and compactness is local
 (`CategoryTheory.Pretriangulated.isCompactObject_of_isCompactObject_restrict`). -/
 theorem exists_isCompactObject_extend [CompactSpace Y] [AlgebraicGeometry.QuasiCompact jU]
     [AlgebraicGeometry.QuasiCompact jV]
-    (M : Stacks.Duality.quasiCoherentDerivedCategory U) (hM : IsCompactObject.{u} M)
+    (M : Stacks.Duality.quasiCoherentDerivedCategory U) (hM : CategoryTheory.IsCompactObject.{u} M)
     (hMW : IsZero ((restrictedDerivedRestrict iU).obj M)) :
-    ∃ M' : Stacks.Duality.quasiCoherentDerivedCategory Y, IsCompactObject.{u} M' ∧
+    ∃ M' : Stacks.Duality.quasiCoherentDerivedCategory Y, CategoryTheory.IsCompactObject.{u} M' ∧
       Nonempty ((restrictedDerivedRestrict jU).obj M' ≅ M) ∧
       IsZero ((restrictedDerivedRestrict jV).obj M') := by
   let adjU := restrictedDerivedRestrictAdjunction jU
@@ -370,17 +370,17 @@ theorem exists_isCompactObject_extend [CompactSpace Y] [AlgebraicGeometry.QuasiC
   let M' := (Stacks.Duality.quasiCoherentDerivedPushforward jU
     (Stacks.Duality.isQuasicoherent_homology_derivedPushforward_of_qcqs jU)).obj M
   have hV : IsZero ((restrictedDerivedRestrict jV).obj M') := by
-    refine isZero_fullSubcategory_of_isZero_obj ?_
+    refine CategoryTheory.ObjectProperty.isZero_fullSubcategory_of_isZero_obj ?_
     have := Functor.preservesZeroMorphisms_of_isRightAdjoint
       (Stacks.Duality.derivedPushforward iV)
     exact (Functor.map_isZero _ (isZero_obj_of_isZero hMW)).of_iso
       (baseChangeIso jU iU jV iV hsq M.obj)
-  refine ⟨M', isCompactObject_of_isCompactObject_restrict adjU adjV
+  refine ⟨M', CategoryTheory.Pretriangulated.isCompactObject_of_isCompactObject_restrict adjU adjV
     (isIso_unit_of_isZero_restrict_pair jU jV iU iV hsq hcov) M' ?_ ?_,
     ⟨asIso (adjU.counit.app M)⟩, hV⟩
-  · exact isCompactObject_of_iso (asIso (adjU.counit.app M)) hM
-  · exact isCompactObject_of_iso hV.isoZero
-      (isCompactObject_zero' (T := Stacks.Duality.quasiCoherentDerivedCategory V))
+  · exact CategoryTheory.isCompactObject_of_iso (asIso (adjU.counit.app M)) hM
+  · exact CategoryTheory.isCompactObject_of_iso hV.isoZero
+      (CategoryTheory.Pretriangulated.isCompactObject_zero' (T := Stacks.Duality.quasiCoherentDerivedCategory V))
 
 end Pair
 
@@ -410,11 +410,11 @@ theorem exists_isCompactObject_derivedSupported_restrict_iso_biprod_shift {r s :
     (hg : ((openComplement g : (Spec (CommRingCat.of A)).Opens) : Set (Spec (CommRingCat.of A))) =
       ((openComplement f : (Spec (CommRingCat.of A)).Opens) : Set (Spec (CommRingCat.of A))) ∪ Sᶜ)
     (M : Stacks.Duality.quasiCoherentDerivedCategory (openComplement f).toScheme)
-    (hM : IsCompactObject.{u} M)
+    (hM : CategoryTheory.IsCompactObject.{u} M)
     (hMS : derivedSupported (openComplement f).toScheme.ringCatSheaf
       ((openComplement f).ι ⁻¹' S) M.obj) :
     ∃ Q : Stacks.Duality.quasiCoherentDerivedCategory (Spec (CommRingCat.of A)),
-      IsCompactObject.{u} Q ∧ derivedSupported (Spec (CommRingCat.of A)).ringCatSheaf S Q.obj ∧
+      CategoryTheory.IsCompactObject.{u} Q ∧ derivedSupported (Spec (CommRingCat.of A)).ringCatSheaf S Q.obj ∧
         Nonempty ((restrictedDerivedRestrict (openComplement f).ι).obj Q ≅ M ⊞ M⟦(1 : ℤ)⟧) := by
   let X := Spec (CommRingCat.of A)
   let W : X.Opens := openComplement f
@@ -434,7 +434,7 @@ theorem exists_isCompactObject_derivedSupported_restrict_iso_biprod_shift {r s :
     · exact Or.inl ⟨⟨y.val, hy⟩, Subtype.ext (X.homOfLE_apply hWW ⟨y.val, hy⟩)⟩
     · exact Or.inr ⟨⟨y.val, hy⟩, Subtype.ext (X.homOfLE_apply hOW ⟨y.val, hy⟩)⟩
   have hMWO : IsZero ((restrictedDerivedRestrict (X.homOfLE (inf_le_left : W ⊓ O ≤ W))).obj M) :=
-    isZero_fullSubcategory_of_isZero_obj
+    CategoryTheory.ObjectProperty.isZero_fullSubcategory_of_isZero_obj
       (isZero_derivedRestrict_of_derivedSupported' _ hMS fun x hx => by
         have h2 : (x.val : X) ∈ (O : Set X) := x.property.2
         refine h2 ?_
@@ -508,12 +508,12 @@ theorem exists_supported_generator_of_step {T : Set Y} (hTcl : IsClosed T) {s : 
       ((openComplement f : (Spec (CommRingCat.of A)).Opens) : Set (Spec (CommRingCat.of A))) ∪
         (jV ⁻¹' T)ᶜ)
     (hTV : IsCompact (jV ⁻¹' T)ᶜ)
-    (P : Stacks.Duality.quasiCoherentDerivedCategory U) (hPc : IsCompactObject.{u} P)
+    (P : Stacks.Duality.quasiCoherentDerivedCategory U) (hPc : CategoryTheory.IsCompactObject.{u} P)
     (hPT : derivedSupported U.ringCatSheaf (jU ⁻¹' T) P.obj)
     (hPgen : ∀ E : Stacks.Duality.quasiCoherentDerivedCategory U,
       derivedSupported U.ringCatSheaf (jU ⁻¹' T) E.obj →
         (∀ (n : ℤ) (g' : P⟦n⟧ ⟶ E), g' = 0) → IsZero E) :
-    ∃ G : Stacks.Duality.quasiCoherentDerivedCategory Y, IsCompactObject.{u} G ∧
+    ∃ G : Stacks.Duality.quasiCoherentDerivedCategory Y, CategoryTheory.IsCompactObject.{u} G ∧
       derivedSupported Y.ringCatSheaf T G.obj ∧
       ∀ E : Stacks.Duality.quasiCoherentDerivedCategory Y, derivedSupported Y.ringCatSheaf T E.obj →
         (∀ (n : ℤ) (g' : G⟦n⟧ ⟶ E), g' = 0) → IsZero E := by
@@ -580,13 +580,13 @@ theorem exists_supported_generator_of_step {T : Set Y} (hTcl : IsClosed T) {s : 
   obtain ⟨Q, hQc, hQS, ⟨eQ⟩⟩ :=
     exists_isCompactObject_derivedSupported_restrict_iso_biprod_shift f g (jV ⁻¹' T)
       (hTcl.preimage jV.continuous) hTV hg _
-      (isCompactObject_map_of_adjunction adjU' hPc) hPWS
+      (CategoryTheory.isCompactObject_map_of_adjunction adjU' hPc) hPWS
   let φ : (restrictedDerivedRestrict iU).obj (P ⊞ P⟦(1 : ℤ)⟧) ≅
       (restrictedDerivedRestrict (openComplement f).ι).obj Q :=
     (restrictedDerivedRestrict iU).mapBiprod _ _ ≪≫
       biprod.mapIso (Iso.refl _) (((restrictedDerivedRestrict iU).commShiftIso (1 : ℤ)).app _) ≪≫
       eQ.symm
-  obtain ⟨R, ⟨eRU⟩, ⟨eRV⟩⟩ := exists_glue adjU adjV adjV' βVU βUV (P ⊞ P⟦(1 : ℤ)⟧) Q φ
+  obtain ⟨R, ⟨eRU⟩, ⟨eRV⟩⟩ := CategoryTheory.Pretriangulated.exists_glue adjU adjV adjV' βVU βUV (P ⊞ P⟦(1 : ℤ)⟧) Q φ
   -- the Koszul complex on the `g_j` and the glued object `K'`
   have hgc : ∀ x : Spec (CommRingCat.of A), x ∉ (jV ⁻¹' T) →
       x ∈ ((openComplement g : (Spec (CommRingCat.of A)).Opens) : Set (Spec (CommRingCat.of A))) :=
@@ -596,23 +596,23 @@ theorem exists_supported_generator_of_step {T : Set Y} (hTcl : IsClosed T) {s : 
         Set (Spec (CommRingCat.of A)))ᶜ) (koszulQC g).obj :=
     (derivedSupported _ _).prop_of_iso (koszulQC_obj_iso g).symm (derivedSupported_koszulObject g)
   have hKW : IsZero ((restrictedDerivedRestrict (openComplement f).ι).obj (koszulQC g)) :=
-    isZero_fullSubcategory_of_isZero_obj
+    CategoryTheory.ObjectProperty.isZero_fullSubcategory_of_isZero_obj
       (isZero_derivedRestrict_of_derivedSupported' _ hKS fun x hx =>
         hx (hg.superset (Or.inl x.property)))
-  obtain ⟨K', ⟨eK'U⟩, ⟨eK'V⟩⟩ := exists_glue adjU adjV adjV' βVU βUV 0 (koszulQC g)
+  obtain ⟨K', ⟨eK'U⟩, ⟨eK'V⟩⟩ := CategoryTheory.Pretriangulated.exists_glue adjU adjV adjV' βVU βUV 0 (koszulQC g)
     (((restrictedDerivedRestrict iU).map_isZero (isZero_zero _)).iso hKW)
   have hK'U0 : IsZero ((restrictedDerivedRestrict jU).obj K') :=
     (isZero_zero _).of_iso eK'U
   -- compactness and support of `R` and `K'`
-  have hK'c : IsCompactObject.{u} K' :=
-    isCompactObject_of_isCompactObject_restrict adjU adjV hker K'
-      (isCompactObject_of_iso eK'U
-        (isCompactObject_zero' (T := Stacks.Duality.quasiCoherentDerivedCategory U)))
-      (isCompactObject_of_iso eK'V (isCompactObject_koszulQC g))
-  have hRc : IsCompactObject.{u} R :=
-    isCompactObject_of_isCompactObject_restrict adjU adjV hker R
-      (isCompactObject_of_iso eRU (isCompactObject_biprod hPc (isCompactObject_shift hPc 1)))
-      (isCompactObject_of_iso eRV hQc)
+  have hK'c : CategoryTheory.IsCompactObject.{u} K' :=
+    CategoryTheory.Pretriangulated.isCompactObject_of_isCompactObject_restrict adjU adjV hker K'
+      (CategoryTheory.isCompactObject_of_iso eK'U
+        (CategoryTheory.Pretriangulated.isCompactObject_zero' (T := Stacks.Duality.quasiCoherentDerivedCategory U)))
+      (CategoryTheory.isCompactObject_of_iso eK'V (isCompactObject_koszulQC g))
+  have hRc : CategoryTheory.IsCompactObject.{u} R :=
+    CategoryTheory.Pretriangulated.isCompactObject_of_isCompactObject_restrict adjU adjV hker R
+      (CategoryTheory.isCompactObject_of_iso eRU (CategoryTheory.isCompactObject_biprod hPc (CategoryTheory.isCompactObject_shift hPc 1)))
+      (CategoryTheory.isCompactObject_of_iso eRV hQc)
   have hRT : derivedSupported Y.ringCatSheaf T R.obj :=
     derivedSupported_of_derivedSupported_restrict_pair jU jV hcov
       (derivedSupported_obj_of_iso eRU.symm (derivedSupported_biprod_shift P hPT))
@@ -621,7 +621,7 @@ theorem exists_supported_generator_of_step {T : Set Y} (hTcl : IsClosed T) {s : 
     derivedSupported_of_derivedSupported_restrict_pair jU jV hcov
       (derivedSupported_of_isZero _ (isZero_obj_of_isZero hK'U0))
       (derivedSupported_obj_of_iso eK'V.symm fun n x hx => hKS n x fun hx' => hx' (hgc x hx))
-  refine ⟨K' ⊞ R, isCompactObject_biprod hK'c hRc, derivedSupported_biprod hK'T hRT, ?_⟩
+  refine ⟨K' ⊞ R, CategoryTheory.isCompactObject_biprod hK'c hRc, derivedSupported_biprod hK'T hRT, ?_⟩
   intro E hET hE
   have hsum : ∀ {X : Stacks.Duality.quasiCoherentDerivedCategory Y} (i : X ⟶ K' ⊞ R)
       (p : K' ⊞ R ⟶ X), i ≫ p = 𝟙 X → ∀ (n : ℤ) (h : X⟦n⟧ ⟶ E), h = 0 :=
@@ -637,7 +637,7 @@ theorem exists_supported_generator_of_step {T : Set Y} (hTcl : IsClosed T) {s : 
     obtain ⟨N, π, δ, hTr⟩ := distinguished_cocone_triangle (adjV.unit.app E)
     have hNV : IsZero ((restrictedDerivedRestrict jV).obj N) :=
       Triangle.isZero₃_of_isIso₁ _ ((restrictedDerivedRestrict jV).map_distinguished _ hTr)
-        (isIso_map_unit_of_isIso_counit adjV E inferInstance)
+        (CategoryTheory.ObjectProperty.isIso_map_unit_of_isIso_counit adjV E inferInstance)
     have hK'n : IsZero ((restrictedDerivedRestrict jU).obj (K'⟦n⟧)) :=
       ((shiftFunctor _ n).map_isZero hK'U0).of_iso
         (((restrictedDerivedRestrict jU).commShiftIso n).app K')
@@ -659,28 +659,28 @@ theorem exists_supported_generator_of_step {T : Set Y} (hTcl : IsClosed T) {s : 
     obtain ⟨C, g₂, g₃, hTr⟩ := distinguished_cocone_triangle (adjU.unit.app E)
     have hCU : IsZero ((restrictedDerivedRestrict jU).obj C) :=
       Triangle.isZero₃_of_isIso₁ _ ((restrictedDerivedRestrict jU).map_distinguished _ hTr)
-        (isIso_map_unit_of_isIso_counit adjU E inferInstance)
+        (CategoryTheory.ObjectProperty.isIso_map_unit_of_isIso_counit adjU E inferInstance)
     have hE1 : ((ObjectProperty.singleton (koszulQC g)).shiftClosure ℤ).rightOrthogonal
         ((restrictedDerivedRestrict jV).obj E) := by
-      rw [rightOrthogonal_shiftClosure_ofObj_iff]
+      rw [CategoryTheory.Pretriangulated.rightOrthogonal_shiftClosure_ofObj_iff]
       exact fun _ => h1
     have hE2 : ((ObjectProperty.singleton (koszulQC g)).shiftClosure ℤ).rightOrthogonal
         ((restrictedDerivedRestrict jV).obj ((Stacks.Duality.quasiCoherentDerivedPushforward jU
           (Stacks.Duality.isQuasicoherent_homology_derivedPushforward_of_qcqs jU)).obj
             ((restrictedDerivedRestrict jU).obj E))) :=
       ObjectProperty.prop_of_iso _ (βVU _).symm
-        (rightOrthogonal_shiftClosure_singleton_rightAdjoint_obj adjV' hKW _)
+        (CategoryTheory.ObjectProperty.rightOrthogonal_shiftClosure_singleton_rightAdjoint_obj adjV' hKW _)
     have hC : ((ObjectProperty.singleton (koszulQC g)).shiftClosure ℤ).rightOrthogonal
         ((restrictedDerivedRestrict jV).obj C) :=
       ObjectProperty.ext_of_isTriangulatedClosed₃ _ _
         ((restrictedDerivedRestrict jV).map_distinguished _ hTr) hE1 hE2
-    rw [rightOrthogonal_shiftClosure_ofObj_iff] at hC
+    rw [CategoryTheory.Pretriangulated.rightOrthogonal_shiftClosure_ofObj_iff] at hC
     have hC' := (forall_hom_shift_eq_zero_iff _ _ _).1 (hC PUnit.unit)
     have hCT : derivedSupported Y.ringCatSheaf T C.obj :=
       derivedSupported_ext₃ _ (ιY.map_distinguished _ hTr) hET
         (derivedSupported_derivedPushforward jU hTcl _ (derivedSupported_derivedRestrict jU hET))
     have hCV : IsZero ((restrictedDerivedRestrict jV).obj C) := by
-      refine isZero_fullSubcategory_of_isZero_obj
+      refine CategoryTheory.ObjectProperty.isZero_fullSubcategory_of_isZero_obj
         (isZero_of_quasiCoherentSupported_of_forall_hom_koszulObject_eq_zero g _
           ⟨((restrictedDerivedRestrict jV).obj C).property, ?_⟩ fun n g' => ?_)
       · intro n x hx
@@ -694,7 +694,7 @@ theorem exists_supported_generator_of_step {T : Set Y} (hTcl : IsClosed T) {s : 
         · exact hCT n (jV x) hxT
       · have := hC' n ((shiftFunctor _ n).map (koszulQC_obj_iso g).hom ≫ g')
         rw [← cancel_epi ((shiftFunctor _ n).map (koszulQC_obj_iso g).hom), this, comp_zero]
-    have hC0 : IsZero C := isZero_fullSubcategory_of_isZero_obj
+    have hC0 : IsZero C := CategoryTheory.ObjectProperty.isZero_fullSubcategory_of_isZero_obj
       (isZero_of_isZero_derivedRestrict₂ jU jV (isZero_obj_of_isZero hCU)
         (isZero_obj_of_isZero hCV) hcov)
     exact (Triangle.isZero₃_iff_isIso₁ _ hTr).1 hC0
@@ -727,7 +727,7 @@ open Stacks.Koszul.Truncation
 `T`, for every closed `T ⊆ Y` with quasi-compact complement. -/
 def HasCompactSupportedGenerators (Y : Scheme.{u}) : Prop :=
   ∀ T : Set Y, IsClosed T → IsCompact Tᶜ →
-    ∃ G : Stacks.Duality.quasiCoherentDerivedCategory Y, IsCompactObject.{u} G ∧
+    ∃ G : Stacks.Duality.quasiCoherentDerivedCategory Y, CategoryTheory.IsCompactObject.{u} G ∧
       derivedSupported Y.ringCatSheaf T G.obj ∧
       ∀ E : Stacks.Duality.quasiCoherentDerivedCategory Y, derivedSupported Y.ringCatSheaf T E.obj →
         (∀ (n : ℤ) (g : G⟦n⟧ ⟶ E), g = 0) → IsZero E
@@ -744,12 +744,12 @@ theorem exists_supported_generator_of_step' {Y : Scheme.{u}} [QuasiSeparatedSpac
     (hg : ((openComplement g : (Spec (CommRingCat.of A)).Opens) : Set (Spec (CommRingCat.of A))) =
       (W : Set (Spec (CommRingCat.of A))) ∪ (jV ⁻¹' T)ᶜ)
     (hTV : IsCompact (jV ⁻¹' T)ᶜ)
-    (P : Stacks.Duality.quasiCoherentDerivedCategory U) (hPc : IsCompactObject.{u} P)
+    (P : Stacks.Duality.quasiCoherentDerivedCategory U) (hPc : CategoryTheory.IsCompactObject.{u} P)
     (hPT : derivedSupported U.ringCatSheaf (jU ⁻¹' T) P.obj)
     (hPgen : ∀ E : Stacks.Duality.quasiCoherentDerivedCategory U,
       derivedSupported U.ringCatSheaf (jU ⁻¹' T) E.obj →
         (∀ (n : ℤ) (g' : P⟦n⟧ ⟶ E), g' = 0) → IsZero E) :
-    ∃ G : Stacks.Duality.quasiCoherentDerivedCategory Y, IsCompactObject.{u} G ∧
+    ∃ G : Stacks.Duality.quasiCoherentDerivedCategory Y, CategoryTheory.IsCompactObject.{u} G ∧
       derivedSupported Y.ringCatSheaf T G.obj ∧
       ∀ E : Stacks.Duality.quasiCoherentDerivedCategory Y, derivedSupported Y.ringCatSheaf T E.obj →
         (∀ (n : ℤ) (g' : G⟦n⟧ ⟶ E), g' = 0) → IsZero E := by
@@ -814,9 +814,9 @@ theorem hasCompactSupportedGenerators_of_affineCover : ∀ (n : ℕ) (Y : Scheme
         rw [← hcov] at hy
         simp at hy⟩
       intro T _ _
-      refine ⟨0, isCompactObject_zero' (T := Stacks.Duality.quasiCoherentDerivedCategory Y),
+      refine ⟨0, CategoryTheory.Pretriangulated.isCompactObject_zero' (T := Stacks.Duality.quasiCoherentDerivedCategory Y),
         derivedSupported_of_isZero T (isZero_obj_of_isZero (isZero_zero _)),
-        fun E hE _ => isZero_fullSubcategory_of_isZero_obj
+        fun E hE _ => CategoryTheory.ObjectProperty.isZero_fullSubcategory_of_isZero_obj
           (isZero_of_derivedSupported_of_forall_not_mem (fun z => hY.elim z) hE)⟩
   | n + 1, Y, _, V, hV, hcov => by
       have hcomp : ∀ (m : ℕ) (W : Fin m → Y.Opens), (∀ i, IsAffineOpen (W i)) →

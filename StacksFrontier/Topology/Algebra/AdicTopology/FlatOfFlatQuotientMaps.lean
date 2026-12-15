@@ -34,9 +34,11 @@ adically complete algebra.
 * [Stacks Project, Tag 0GCG](https://stacks.math.columbia.edu/tag/0GCG)
 -/
 
+namespace Stacks
 @[expose] public section
 
 namespace RingHom
+open scoped _root_.RingHom
 
 variable {A C : Type*} [CommRing A] [TopologicalSpace A] [IsTopologicalRing A]
   [IsLinearTopology A A] [CommRing C] [TopologicalSpace C] [IsTopologicalRing C]
@@ -94,3 +96,4 @@ theorem flat_of_isTaut_of_flat_quotientMap_closure [IsNoetherianRing A] [IsNoeth
 end RingHom
 
 end
+end Stacks

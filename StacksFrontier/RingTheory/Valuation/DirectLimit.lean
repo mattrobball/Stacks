@@ -35,6 +35,7 @@ witness in the colimit.
 
 @[expose] public section
 
+namespace Stacks
 /-- Two elements of a directed colimit of rings come from a common stage. -/
 private theorem exists_common_stage_of
     {ι : Type*} [Preorder ι] [IsDirectedOrder ι] [Nonempty ι]
@@ -115,3 +116,4 @@ theorem valuationRing_directLimit
     · right
       rw [hxk, hyk, ← map_mul, hc]
   exact ⟨⟩
+end Stacks

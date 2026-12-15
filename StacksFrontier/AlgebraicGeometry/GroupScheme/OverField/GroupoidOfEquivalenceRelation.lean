@@ -50,26 +50,28 @@ groupoid laws, while retaining the bundled groupoid interface of Tag 0231.
 * [Stacks Project, Tag 0233](https://stacks.math.columbia.edu/tag/0233)
 -/
 
+namespace Stacks
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits Stacks.Groupoids
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
 /-- The pre-relation on the objects of a groupoid scheme defined by its target and source
 maps. -/
-noncomputable abbrev groupoidPreRelation {S : Scheme.{u}} (G : GroupoidScheme S) :
+noncomputable abbrev groupoidPreRelation {S : AlgebraicGeometry.Scheme.{u}} (G : GroupoidScheme S) :
     PreRelation G.arrows G.objects :=
   prod.lift G.target G.source
 
 /-- The pre-relation underlying a groupoid scheme is a pre-equivalence relation. -/
 @[stacks 0232]
-theorem groupoidPreRelation_isPreEquivalenceRelation {S : Scheme.{u}} (G : GroupoidScheme S) :
+theorem groupoidPreRelation_isPreEquivalenceRelation {S : AlgebraicGeometry.Scheme.{u}} (G : GroupoidScheme S) :
     IsPreEquivalenceRelation (groupoidPreRelation G) := by
   intro T
-  suffices h : Equivalence (fun x y : T ⟶ G.objects =>
+  suffices h : _root_.Equivalence (fun x y : T ⟶ G.objects =>
       ∃ r : T ⟶ G.arrows, r ≫ G.target = x ∧ r ≫ G.source = y) by
     convert h using 1
     funext x y
@@ -88,7 +90,7 @@ theorem groupoidPreRelation_isPreEquivalenceRelation {S : Scheme.{u}} (G : Group
       by simpa [GroupoidScheme.compose, Category.assoc, pullback.lift_snd_assoc,
         G.source_comp] using hqz⟩
 
-variable {S : Scheme.{u}} {R U : Over S}
+variable {S : AlgebraicGeometry.Scheme.{u}} {R U : Over S}
 
 /-- A groupoid scheme extends a pre-relation when its schemes of objects and arrows are the
 ones in the relation and its source and target maps are the two projections of the relation. -/
@@ -193,3 +195,4 @@ theorem groupoidSchemeOfIsEquivalenceRelation_extendsRelation (j : PreRelation R
 end AlgebraicGeometry
 
 end
+end Stacks

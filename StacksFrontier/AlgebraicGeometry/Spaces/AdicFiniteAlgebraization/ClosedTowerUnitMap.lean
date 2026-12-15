@@ -36,15 +36,17 @@ from the restriction of `𝒪_X` to the tower to the system `(z_{n, *} 𝒪_{Z_n
 * [Stacks Project, Tag 08BG](https://stacks.math.columbia.edu/tag/08BG)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- The identifications `h ^* 𝒪 ≅ 𝒪` are compatible with the comparison `f ^* g ^* ≅ h ^*` along a
 factorization `f ≫ g = h`. -/
@@ -63,7 +65,7 @@ theorem modulePullbackCompIsoOfEq_hom_app_comp_modulePullbackUnitIso_hom
 
 variable {X : AlgebraicSpaces B S hS} {Z : ℕ → AlgebraicSpaces B S hS} (ι : ∀ n, Z n ⟶ X)
   (t : ∀ n, Z n ⟶ Z (n + 1)) (hι : ∀ n, t n ≫ ι (n + 1) = ι n)
-  (hZ : ∀ n, HasEtaleLocalProperty B S hS (Z n).obj (fun V : Scheme.{u} => IsLocallyNoetherian V))
+  (hZ : ∀ n, HasEtaleLocalProperty B S hS (Z n).obj (fun V : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsLocallyNoetherian V))
   (W : ∀ n, AffineOver B S hS (Z n)) (s : ∀ n, (W n).obj.left ⟶ (W (n + 1)).obj.left)
   (hcart : ∀ n, IsPullback (s n) (W n).obj.hom (W (n + 1)).obj.hom (t n))
   (hcoh : ∀ n, IsCoherent B S hS (Z n).obj (Z n).property
@@ -171,7 +173,7 @@ def affineTowerUnitHomOfHom (M : CoherentModules.{u, u} B S hS X.obj X.property)
       AlgebraSheaf.unitToUnderlyingModule (pushforwardAlgebra B S hS (W n).obj))
     (fun n => affineTowerUnitHom_comm_of_iso B S hS ι t hι W s hcart M.obj φ n
       (((thickeningRestriction B S hS ι t hι hZ).obj M).transitionIso n)
-      (TowerSystem.restriction_obj_transitionIso _ _ _ _ M n)
+      (CategoryTheory.TowerSystem.restriction_obj_transitionIso _ _ _ _ M n)
       ((affineTowerSystem B S hS t W s hcart hcoh).transitionIso n) rfl)
 
 /-- **The structure maps of a cartesian affine tower as a morphism of systems**: from the
@@ -210,3 +212,4 @@ theorem modulePullbackUnitIso_inv_comp_affineTowerUnitHom_app
 end AlgebraicGeometry.Space
 
 end
+end Stacks

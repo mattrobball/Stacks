@@ -105,15 +105,17 @@ descended along the fpqc cover rather than read off, by Tag 040L.
 * [Stacks Project, Tag 01KT](https://stacks.math.columbia.edu/tag/01KT)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
-variable {T S : Scheme.{u}} (q : T ⟶ S) (σ : S ⟶ T)
+variable {T S : AlgebraicGeometry.Scheme.{u}} (q : T ⟶ S) (σ : S ⟶ T)
 
 /-- A section of a separated morphism of schemes is a closed immersion: the composite `σ ≫ q` is
 the identity, hence a closed immersion, and closed immersions cancel on the right against
@@ -124,9 +126,9 @@ separated morphisms. -/
   sga "3 II 4.11.4" "more general",
   sga "3 VIB 5.1" "more general",
   sga "3 VIB 5.6.3" "(i) ⇒ (ii)"]
-theorem isClosedImmersion_section [IsSeparated q] (hσ : σ ≫ q = 𝟙 S) : IsClosedImmersion σ :=
-  have : IsClosedImmersion (σ ≫ q) := by rw [hσ]; infer_instance
-  IsClosedImmersion.of_comp σ q
+theorem isClosedImmersion_section [AlgebraicGeometry.IsSeparated q] (hσ : σ ≫ q = 𝟙 S) : AlgebraicGeometry.IsClosedImmersion σ :=
+  have : AlgebraicGeometry.IsClosedImmersion (σ ≫ q) := by rw [hσ]; infer_instance
+  AlgebraicGeometry.IsClosedImmersion.of_comp σ q
 
 /-- The open subscheme of `T` complementary to the image of a section `σ` of a separated morphism
 `q : T ⟶ S`. Its underlying set is open because a section of a separated morphism is a closed
@@ -135,48 +137,48 @@ immersion.
 This is the `R` of the second proof of Stacks Project, Tag 04DZ, where `q` is in addition étale,
 so that the image of the section is open as well (`AlgebraicGeometry.isClopen_range_section`) and
 this open subscheme is also a closed subscheme. -/
-noncomputable def sectionComplement [IsSeparated q] (hσ : σ ≫ q = 𝟙 S) : T.Opens :=
+noncomputable def sectionComplement [AlgebraicGeometry.IsSeparated q] (hσ : σ ≫ q = 𝟙 S) : T.Opens :=
   ⟨(Set.range σ.base)ᶜ,
     isOpen_compl_iff.mpr (isClosedImmersion_section q σ hσ).isClosedEmbedding.isClosed_range⟩
 
 /-- The underlying set of `AlgebraicGeometry.sectionComplement` is the complement of the image of
 the section. -/
-theorem coe_sectionComplement [IsSeparated q] (hσ : σ ≫ q = 𝟙 S) :
+theorem coe_sectionComplement [AlgebraicGeometry.IsSeparated q] (hσ : σ ≫ q = 𝟙 S) :
     ((sectionComplement q σ hσ : T.Opens) : Set T) = (Set.range σ.base)ᶜ :=
   rfl
 
 /-- The complement of the image of a section of an étale separated morphism is a closed subset of
 the total space, that image being open by part (1) of Stacks Project, Tag 02GE. -/
-theorem isClosed_sectionComplement [Etale q] [IsSeparated q] (hσ : σ ≫ q = 𝟙 S) :
+theorem isClosed_sectionComplement [AlgebraicGeometry.Etale q] [AlgebraicGeometry.IsSeparated q] (hσ : σ ≫ q = 𝟙 S) :
     IsClosed ((sectionComplement q σ hσ : T.Opens) : Set T) :=
   (isClopen_range_section q σ hσ).2.isClosed_compl
 
 /-- **`T` is the disjoint union of the image of a section and its complement.** The two open
 subschemes are complementary by construction, and an étale separated morphism makes the image of
 the section open, so both inclusions are open immersions. -/
-theorem nonempty_isColimit_binaryCofanMk_sectionComplement [Etale q] [IsSeparated q]
+theorem nonempty_isColimit_binaryCofanMk_sectionComplement [AlgebraicGeometry.Etale q] [AlgebraicGeometry.IsSeparated q]
     (hσ : σ ≫ q = 𝟙 S) :
     Nonempty (IsColimit (BinaryCofan.mk σ (sectionComplement q σ hσ).ι)) := by
-  have : IsOpenImmersion σ := Unramified.section_isOpenImmersion q σ hσ
-  refine nonempty_isColimit_binaryCofanMk_of_isCompl σ (sectionComplement q σ hσ).ι ?_
-  rw [Scheme.Opens.opensRange_ι]
+  have : AlgebraicGeometry.IsOpenImmersion σ := Unramified.section_isOpenImmersion q σ hσ
+  refine AlgebraicGeometry.nonempty_isColimit_binaryCofanMk_of_isCompl σ (sectionComplement q σ hσ).ι ?_
+  rw [AlgebraicGeometry.Scheme.Opens.opensRange_ι]
   refine ⟨disjoint_iff.mpr ?_, codisjoint_iff.mpr ?_⟩ <;>
-    exact TopologicalSpace.Opens.ext (by simp [sectionComplement, Scheme.Hom.opensRange])
+    exact TopologicalSpace.Opens.ext (by simp [sectionComplement, AlgebraicGeometry.Scheme.Hom.opensRange])
 
 /-- **The complement of a section inside an affine scheme is affine.** The complement is a closed
 subset of the total space, by `AlgebraicGeometry.isClosed_sectionComplement`, so the inclusion of
 the corresponding open subscheme is a closed immersion, hence an affine morphism, and a scheme
 admitting an affine morphism to an affine scheme is affine. -/
-theorem isAffine_sectionComplement [Etale q] [IsSeparated q] [IsAffine T] (hσ : σ ≫ q = 𝟙 S) :
-    IsAffine (sectionComplement q σ hσ).toScheme :=
-  have : IsClosedImmersion (sectionComplement q σ hσ).ι :=
-    IsClosedImmersion.of_isPreimmersion _
+theorem isAffine_sectionComplement [AlgebraicGeometry.Etale q] [AlgebraicGeometry.IsSeparated q] [AlgebraicGeometry.IsAffine T] (hσ : σ ≫ q = 𝟙 S) :
+    AlgebraicGeometry.IsAffine (sectionComplement q σ hσ).toScheme :=
+  have : AlgebraicGeometry.IsClosedImmersion (sectionComplement q σ hσ).ι :=
+    AlgebraicGeometry.IsClosedImmersion.of_isPreimmersion _
       (by simpa using isClosed_sectionComplement q σ hσ)
-  isAffine_of_isAffineHom (sectionComplement q σ hσ).ι
+  AlgebraicGeometry.isAffine_of_isAffineHom (sectionComplement q σ hσ).ι
 
 /-- If `s` is a nonempty subset of a type with at most `n + 1` elements, then its complement has
 at most `n` elements. -/
-private theorem _root_.Cardinal.mk_compl_le_of_nonempty {X : Type*} {s : Set X} (hs : s.Nonempty)
+private theorem _root_.Stacks.Cardinal.mk_compl_le_of_nonempty {X : Type*} {s : Set X} (hs : s.Nonempty)
     {n : ℕ} (hX : Cardinal.mk X ≤ ((n + 1 : ℕ) : Cardinal)) : Cardinal.mk ↥sᶜ ≤ n := by
   have hkey : (1 : Cardinal) + Cardinal.mk ↥sᶜ ≤ ((n + 1 : ℕ) : Cardinal) :=
     (add_le_add (Cardinal.one_le_iff_ne_zero.mpr (Cardinal.mk_ne_zero_iff.mpr hs.to_subtype))
@@ -198,7 +200,7 @@ source splits, by `AlgebraicGeometry.isClopen_range_section`, into the part over
 section and the part over its complement. The first of these is nonempty, because the section
 induces a point of the base change over every point of the spectrum; so the second has at most `n`
 points, and Stacks Project, Tag 03WU converts that back into a bound on fibre degrees. -/
-theorem boundsFiberDegrees_sectionComplement [Etale q] [IsSeparated q] (hσ : σ ≫ q = 𝟙 S) (n : ℕ)
+theorem boundsFiberDegrees_sectionComplement [AlgebraicGeometry.Etale q] [AlgebraicGeometry.IsSeparated q] (hσ : σ ≫ q = 𝟙 S) (n : ℕ)
     (h : BoundsFiberDegrees q ((n + 1 : ℕ) : ℤ)) :
     BoundsFiberDegrees ((sectionComplement q σ hσ).ι ≫ q) ((n : ℕ) : ℤ) := by
   have hcard := ((etale_boundsFiberDegrees_tfae q (n + 1)).out 1 2).mp h
@@ -212,7 +214,7 @@ theorem boundsFiberDegrees_sectionComplement [Etale q] [IsSeparated q] (hσ : σ
   -- the goal counts the points of that base change lying off the section
   have hinj : Function.Injective (pullback.snd (sectionComplement q σ hσ).ι h₁).base :=
     (inferInstance :
-      IsOpenImmersion (pullback.snd (sectionComplement q σ hσ).ι h₁)).base_open.injective
+      AlgebraicGeometry.IsOpenImmersion (pullback.snd (sectionComplement q σ hσ).ι h₁)).base_open.injective
   have hgoal : Cardinal.mk ↥(pullback g ((sectionComplement q σ hσ).ι ≫ q))
       = Cardinal.mk ↥((h₁.base ⁻¹' R)ᶜ) := by
     have e1 : pullback g ((sectionComplement q σ hσ).ι ≫ q)
@@ -225,8 +227,8 @@ theorem boundsFiberDegrees_sectionComplement [Etale q] [IsSeparated q] (hσ : σ
       (Cardinal.mk_range_eq _ hinj).symm
     have e4 : Set.range (pullback.snd (sectionComplement q σ hσ).ι h₁).base
         = (h₁.base ⁻¹' R)ᶜ := by
-      rw [IsOpenImmersion.range_pullbackSnd]
-      simp only [sectionComplement, Scheme.Opens.opensRange_ι]
+      rw [AlgebraicGeometry.IsOpenImmersion.range_pullbackSnd]
+      simp only [sectionComplement, AlgebraicGeometry.Scheme.Opens.opensRange_ι]
       rw [← Set.preimage_compl]
       rfl
     rw [Cardinal.mk_congr e1.hom.homeomorph.toEquiv,
@@ -234,16 +236,17 @@ theorem boundsFiberDegrees_sectionComplement [Etale q] [IsSeparated q] (hσ : σ
   rw [hgoal]
   -- the part over the image of the section is nonempty, `σ` being a section
   have hne : (h₁.base ⁻¹' R).Nonempty := by
-    obtain ⟨x⟩ : Nonempty (Spec (.of k) : Scheme.{u}) := inferInstance
-    let a : (Spec (.of k) : Scheme.{u}) ⟶ pullback q g :=
+    obtain ⟨x⟩ : Nonempty (AlgebraicGeometry.Spec (.of k) : AlgebraicGeometry.Scheme.{u}) := inferInstance
+    let a : (AlgebraicGeometry.Spec (.of k) : AlgebraicGeometry.Scheme.{u}) ⟶ pullback q g :=
       pullback.lift (g ≫ σ) (𝟙 _) (by simp [hσ])
     have hx : h₁.base (a.base x) = σ.base (g.base x) := by
-      have e := congrArg (fun m : (Spec (.of k) : Scheme.{u}) ⟶ T => m.base x)
+      have e := congrArg (fun m : (AlgebraicGeometry.Spec (.of k) : AlgebraicGeometry.Scheme.{u}) ⟶ T => m.base x)
         (pullback.lift_fst _ _ _ : a ≫ h₁ = g ≫ σ)
-      simpa only [Scheme.Hom.comp_base, TopCat.comp_app] using e
+      simpa only [AlgebraicGeometry.Scheme.Hom.comp_base, TopCat.comp_app] using e
     exact ⟨a.base x, g.base x, hx.symm⟩
   exact_mod_cast Cardinal.mk_compl_le_of_nonempty hne hAle
 
 end AlgebraicGeometry
 
 end
+end Stacks

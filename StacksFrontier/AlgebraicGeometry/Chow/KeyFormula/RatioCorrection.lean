@@ -78,7 +78,7 @@ open Stacks.Divisors
 
 section Coordinate
 
-variable {X : Scheme.{u}} [IsIntegral X] {L : X.Modules}
+variable {X : Scheme.{u}} [AlgebraicGeometry.IsIntegral X] {L : X.Modules}
 
 /-- **Two coordinates of the same meromorphic section at a point differ by a unit.** If `a` and
 `a'` both express the meromorphic section `s` of `L` in bases of the stalk `L_z`, then `a = u a'`
@@ -119,7 +119,7 @@ end Coordinate
 
 namespace KeyFormulaSituation
 
-variable {X : Scheme.{u}} [IsIntegral X] {L N : X.Modules}
+variable {X : Scheme.{u}} [AlgebraicGeometry.IsIntegral X] {L N : X.Modules}
   [AlgebraicGeometry.SheafOfModules.IsInvertible X.sheaf.obj X.ringCatSheaf.property L]
   [AlgebraicGeometry.SheafOfModules.IsInvertible X.sheaf.obj X.ringCatSheaf.property N]
   (ℱ : KeyFormulaSituation L N)
@@ -276,7 +276,7 @@ private theorem exists_unit_eq_mul_of_isUnit {R S : Type*} [CommRing R] [CommRin
 
 namespace KeyFormulaSituation
 
-variable {X : Scheme.{u}} [IsIntegral X] {L N : X.Modules}
+variable {X : Scheme.{u}} [AlgebraicGeometry.IsIntegral X] {L N : X.Modules}
   [AlgebraicGeometry.SheafOfModules.IsInvertible X.sheaf.obj X.ringCatSheaf.property L]
   [AlgebraicGeometry.SheafOfModules.IsInvertible X.sheaf.obj X.ringCatSheaf.property N]
   (ℱ : KeyFormulaSituation L N)

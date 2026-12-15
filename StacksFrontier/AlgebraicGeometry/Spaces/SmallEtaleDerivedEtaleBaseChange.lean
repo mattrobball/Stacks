@@ -30,18 +30,20 @@ invertible for every `K`, with no hypothesis on `f`.
 * `AlgebraicGeometry.Space.isIso_smallEtaleDerivedBaseChangeMap_of_isEtale`
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory
+open _root_.CategoryTheory
 open Stacks.Cohomology.DerivedPushforward (derivedPushforward)
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance 10000] HasDerivedCategory.standard
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
   {X Y X' Y' : AlgebraicSpaces B S hS} (f : X ⟶ Y) (g : Y' ⟶ Y) (f' : X' ⟶ Y') (g' : X' ⟶ X)
 
 /-- **The base change map of modules across the étale adjunctions of Stacks 03LU is invertible**
@@ -75,3 +77,4 @@ theorem isIso_smallEtaleDerivedBaseChangeMap_of_isEtale (sq : IsPullback g' f' f
 end AlgebraicGeometry.Space
 
 end
+end Stacks

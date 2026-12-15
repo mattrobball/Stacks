@@ -48,9 +48,10 @@ branches, so the multiplicity is the source's notion, independent of the versal 
 * [Stacks Project, Tag 0DRC](https://stacks.math.columbia.edu/tag/0DRC)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open AlgebraicGeometry CategoryTheory
+open _root_.AlgebraicGeometry _root_.CategoryTheory
 
 namespace AlgebraicGeometry.Stack
 
@@ -207,3 +208,4 @@ theorem formalBranchMultiplicity_independent_of_realization
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

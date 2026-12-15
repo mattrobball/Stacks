@@ -50,6 +50,7 @@ needs homology, hence cokernels, hence sheafification.  The two `Mono`/`Epi` lem
 before them and so do not need them.
 -/
 
+namespace Stacks
 @[expose] public section
 
 universe v v' u u'
@@ -57,13 +58,14 @@ universe v v' u u'
 open CategoryTheory Limits Opposite
 
 namespace PresheafOfModules
+open scoped _root_.PresheafOfModules
 
 variable {C : Type u'} [Category.{v'} C] {R₀ : Cᵒᵖ ⥤ RingCat.{u}}
 
 /-- The evaluation functors `PresheafOfModules R₀ ⥤ ModuleCat (R₀.obj X)` are jointly
 faithful: a morphism of presheaves of modules is determined by its components. -/
 lemma jointlyFaithful_evaluation :
-    JointlyFaithful (fun (X : Cᵒᵖ) ↦ evaluation.{v} R₀ X) where
+    JointlyFaithful (fun (X : Cᵒᵖ) ↦ PresheafOfModules.evaluation.{v} R₀ X) where
   map_injective h := by
     ext X x
     exact ConcreteCategory.congr_hom (h X) x
@@ -89,6 +91,7 @@ lemma shortExact_of_sectionwise (S : ShortComplex (PresheafOfModules.{v} R₀))
 end PresheafOfModules
 
 namespace SheafOfModules
+open scoped _root_.SheafOfModules
 
 variable {C : Type u'} [Category.{v'} C] {J : GrothendieckTopology C} {R : Sheaf J RingCat.{u}}
 
@@ -97,14 +100,14 @@ monomorphism. -/
 lemma mono_of_sectionwise_injective {M N : SheafOfModules.{v} R} (φ : M ⟶ N)
     (hφ : ∀ T : Cᵒᵖ, Function.Injective (φ.val.app T)) :
     Mono φ :=
-  (forget R).mono_of_mono_map (PresheafOfModules.mono_of_injective (f := φ.val) hφ)
+  (_root_.SheafOfModules.forget R).mono_of_mono_map (PresheafOfModules.mono_of_injective (f := φ.val) hφ)
 
 /-- A morphism of sheaves of modules which is surjective on sections over every object is an
 epimorphism. -/
 lemma epi_of_sectionwise_surjective {M N : SheafOfModules.{v} R} (φ : M ⟶ N)
     (hφ : ∀ T : Cᵒᵖ, Function.Surjective (φ.val.app T)) :
     Epi φ :=
-  (forget R).epi_of_epi_map (PresheafOfModules.epi_of_surjective (f := φ.val) hφ)
+  (_root_.SheafOfModules.forget R).epi_of_epi_map (PresheafOfModules.epi_of_surjective (f := φ.val) hφ)
 
 variable [HasSheafify J AddCommGrpCat.{v}] [J.WEqualsLocallyBijective AddCommGrpCat.{v}]
   (S : ShortComplex (SheafOfModules.{v} R))
@@ -113,7 +116,7 @@ variable [HasSheafify J AddCommGrpCat.{v}] [J.WEqualsLocallyBijective AddCommGrp
 zero. -/
 lemma sections_apply_apply_eq_zero (T : Cᵒᵖ) (y : S.X₁.val.obj T) :
     S.g.val.app T (S.f.val.app T y) = 0 :=
-  (S.map (evaluation R T)).moduleCat_zero_apply y
+  (S.map (_root_.SheafOfModules.evaluation R T)).moduleCat_zero_apply y
 
 /-- **A short complex of sheaves of modules which is sectionwise left exact is exact.**
 Only injectivity of the first map on sections and exactness in the middle on sections are
@@ -122,13 +125,13 @@ lemma exact_of_sectionwise
     (hinj : ∀ T : Cᵒᵖ, Function.Injective (S.f.val.app T))
     (hex : ∀ T : Cᵒᵖ, Function.Exact (S.f.val.app T) (S.g.val.app T)) :
     S.Exact := by
-  have hmono : Mono (S.map (forget R)).f :=
+  have hmono : Mono (S.map (_root_.SheafOfModules.forget R)).f :=
     PresheafOfModules.mono_of_injective (f := S.f.val) hinj
-  have hP : (S.map (forget R)).Exact :=
+  have hP : (S.map (_root_.SheafOfModules.forget R)).Exact :=
     PresheafOfModules.exact_of_sectionwise _ hex
-  exact S.exact_of_f_is_kernel (isLimitOfReflects (forget R)
+  exact S.exact_of_f_is_kernel (isLimitOfReflects (_root_.SheafOfModules.forget R)
     ((KernelFork.isLimitMapConeEquiv (KernelFork.ofι S.f S.zero)
-      (forget R)).symm hP.fIsKernel))
+      (_root_.SheafOfModules.forget R)).symm hP.fIsKernel))
 
 /-- **A short complex of sheaves of modules which is sectionwise short exact is short
 exact.** -/
@@ -167,3 +170,4 @@ lemma shortExact_of_sectionwise'
 end SheafOfModules
 
 end
+end Stacks

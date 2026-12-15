@@ -133,9 +133,10 @@ of presentation is made, and the `k`-algebra structure on `Γ(X, U)` is the same
 * [Stacks Project, Tag 01UD](https://stacks.math.columbia.edu/tag/01UD)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open AlgebraicGeometry CategoryTheory TopologicalSpace
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.TopologicalSpace
 
 universe u
 
@@ -316,7 +317,7 @@ This is the affine-pair characterization of syntomicity, [Stacks, Tag 01UD]
 being a local complete intersection over it agree, and the two base fields are identified by the
 bijective map `k ⟶ Γ(Spec k, ⊤)`. -/
 theorem isLocalCompleteIntersection_sections_of_syntomic {k : Type u} [Field k] {X : Scheme.{u}}
-    (f : X ⟶ Spec (CommRingCat.of k)) (hf : IsLocalCompleteIntersectionOverField f)
+    (f : X ⟶ Spec (CommRingCat.of k)) (hf : AlgebraicGeometry.IsLocalCompleteIntersectionOverField f)
     {U : X.Opens} (hU : IsAffineOpen U) :
     letI := sectionsAlgebra f U
     IsLocalCompleteIntersection k Γ(X, U) := by
@@ -324,7 +325,7 @@ theorem isLocalCompleteIntersection_sections_of_syntomic {k : Type u} [Field k] 
   let A : Type u := Γ(X, U)
   let : Algebra K A := (f.appLE ⊤ U (by simp)).hom.toAlgebra
   let : Algebra k A := sectionsAlgebra f U
-  have hpairs := ((syntomic_tfae f).out 1 2).mp hf
+  have hpairs := ((AlgebraicGeometry.syntomic_tfae f).out 1 2).mp hf
   have hsyn : Algebra.Syntomic K A := hpairs U hU ⊤ (isAffineOpen_top _) (by simp)
   -- Compare `k` with the global sections of `Spec k`.
   have hKfield : IsField K :=
@@ -417,7 +418,7 @@ theorem isSmooth_baseProjection_schemeDeformationCategoryProjection {Λ k : Type
     (h0DYZ : GluingComparisonSmooth Λ k) (hsmooth : SmoothSectionsOfSmoothAffineOpen.{u} k)
     (X : Over (Spec (CommRingCat.of k))) [IsSeparated X.hom] [LocallyOfFiniteType X.hom]
     [QuasiCompact X.hom] (hdim : topologicalKrullDim (X.left : Type u) ≤ 1)
-    (hlci : IsLocalCompleteIntersectionOverField X.hom)
+    (hlci : AlgebraicGeometry.IsLocalCompleteIntersectionOverField X.hom)
     (hfinite : ((X.hom.smoothLocus : Set X.left)ᶜ).Finite) :
     IsSmooth (baseProjection (schemeDeformationCategoryProjection (Λ := Λ) (k := k) X)) := by
   classical
@@ -455,3 +456,4 @@ theorem isSmooth_baseProjection_schemeDeformationCategoryProjection {Λ k : Type
 end Deformation.Examples
 
 end
+end Stacks

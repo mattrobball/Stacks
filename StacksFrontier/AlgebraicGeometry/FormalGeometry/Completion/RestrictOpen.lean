@@ -72,8 +72,8 @@ locally Noetherian base.
 On a locally Noetherian scheme coherence is finite presentation (Stacks 01XZ), the source is
 locally Noetherian because `f` is an open immersion, and finite presentation is preserved. -/
 public lemma isCoherent_restrict_of_isOpenImmersion {X Y : Scheme.{u}} (f : Y ⟶ X)
-    [IsOpenImmersion f] [IsLocallyNoetherian X] (M : X.Modules) [M.IsCoherent] :
-    ((Scheme.Modules.restrictFunctor f).obj M).IsCoherent :=
+    [IsOpenImmersion f] [IsLocallyNoetherian X] (M : X.Modules) [(Root.SheafOfModules.IsCoherent M)] :
+    (Root.SheafOfModules.IsCoherent ((Scheme.Modules.restrictFunctor f).obj M)) :=
   have : IsLocallyNoetherian Y := isLocallyNoetherian_of_isOpenImmersion f
   have : M.IsFinitePresentation := isFinitePresentation_of_isCoherent M
   Stacks.AlgebraicGeometry.CoherenceCriteria.isCoherent_of_isFinitePresentation _

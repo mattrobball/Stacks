@@ -135,7 +135,8 @@ of a tag.
 
 @[expose] public section
 
-open CategoryTheory Opposite
+namespace Stacks
+open _root_.CategoryTheory Opposite
 
 open scoped TensorProduct DirectSum
 
@@ -144,6 +145,7 @@ universe v u a w
 /-! ### The graded pieces of the tensor algebra are the tensor powers -/
 
 namespace TensorAlgebra
+open scoped _root_.TensorAlgebra
 
 section Pow
 
@@ -152,7 +154,7 @@ variable {R : Type*} [CommSemiring R] {M : Type*} [AddCommMonoid M] [Module R M]
 /-- An element of the degree-`n` piece of the tensor algebra is sent by
 `TensorAlgebra.toDirectSum` into the degree-`n` summand. -/
 theorem toDirectSum_mem_of (n : ℕ) {x : TensorAlgebra R M} (hx : x ∈ gradedPiece R n M) :
-    ∃ y : ⨂[R]^n M, toDirectSum x = DirectSum.of (fun k => ⨂[R]^k M) n y := by
+    ∃ y : ⨂[R]^n M, _root_.TensorAlgebra.toDirectSum x = DirectSum.of (fun k => ⨂[R]^k M) n y := by
   induction hx using Submodule.pow_induction_on_left' with
   | algebraMap r =>
       exact ⟨_, by rw [AlgHom.commutes, DirectSum.algebraMap_apply]⟩
@@ -165,14 +167,14 @@ theorem toDirectSum_mem_of (n : ℕ) {x : TensorAlgebra R M} (hx : x ∈ gradedP
       obtain ⟨q, hq⟩ := ih
       refine ⟨TensorPower.cast R M (Nat.add_comm 1 i)
         (TensorPower.mulEquiv ((PiTensorProduct.tprod R fun _ : Fin 1 => m₀) ⊗ₜ[R] q)), ?_⟩
-      rw [map_mul, hq, toDirectSum_ι, DirectSum.of_mul_of]
+      rw [map_mul, hq, _root_.TensorAlgebra.toDirectSum_ι, DirectSum.of_mul_of]
       exact DirectSum.of_eq_of_gradedMonoid_eq
         (TensorPower.gradedMonoid_eq_of_cast (Nat.add_comm 1 i) rfl)
 
 /-- A product of `n` elements of the form `ι R m` lies in the degree-`n` piece of the tensor
 algebra. -/
 theorem prod_ofFn_ι_mem (n : ℕ) (x : Fin n → M) :
-    (List.ofFn fun i => ι R (x i)).prod ∈ gradedPiece R n M := by
+    (List.ofFn fun i => _root_.TensorAlgebra.ι R (x i)).prod ∈ gradedPiece R n M := by
   induction n with
   | zero => simp only [List.ofFn_zero, List.prod_nil]; exact one_mem_gradedPiece
   | succ n ih =>
@@ -185,30 +187,30 @@ theorem toTensorAlgebra_mem_gradedPiece (n : ℕ) (z : ⨂[R]^n M) :
     TensorPower.toTensorAlgebra z ∈ gradedPiece R n M := by
   induction z using PiTensorProduct.induction_on with
   | smul_tprod r f =>
-      rw [map_smul, TensorPower.toTensorAlgebra_tprod, tprod_apply]
+      rw [map_smul, TensorPower.toTensorAlgebra_tprod, _root_.TensorAlgebra.tprod_apply]
       exact Submodule.smul_mem _ r (prod_ofFn_ι_mem n f)
   | add x y hx hy => rw [map_add]; exact Submodule.add_mem _ hx hy
 
 /-- The degree-`n` component of `TensorAlgebra.toDirectSum`. -/
 noncomputable def toTensorPower (n : ℕ) : TensorAlgebra R M →ₗ[R] ⨂[R]^n M :=
-  (DirectSum.component R ℕ (fun k => ⨂[R]^k M) n).comp toDirectSum.toLinearMap
+  (DirectSum.component R ℕ (fun k => ⨂[R]^k M) n).comp _root_.TensorAlgebra.toDirectSum.toLinearMap
 
 /-- `TensorAlgebra.toTensorPower n x` is the degree-`n` component of `toDirectSum x`. -/
 theorem toTensorPower_apply (n : ℕ) (x : TensorAlgebra R M) :
     toTensorPower n x =
-      DirectSum.component R ℕ (fun k => ⨂[R]^k M) n (toDirectSum x) := rfl
+      DirectSum.component R ℕ (fun k => ⨂[R]^k M) n (_root_.TensorAlgebra.toDirectSum x) := rfl
 
 /-- If `toDirectSum x` is concentrated in degree `n` with component `y`, then
 `TensorAlgebra.toTensorPower n x = y`. -/
 theorem toTensorPower_of (n : ℕ) (y : ⨂[R]^n M) {x : TensorAlgebra R M}
-    (hx : toDirectSum x = DirectSum.of (fun k => ⨂[R]^k M) n y) : toTensorPower n x = y := by
+    (hx : _root_.TensorAlgebra.toDirectSum x = DirectSum.of (fun k => ⨂[R]^k M) n y) : toTensorPower n x = y := by
   rw [toTensorPower_apply, hx, ← DirectSum.lof_eq_of R]
   exact DirectSum.component.lof_self (M := fun k => ⨂[R]^k M) R n y
 
 /-- For `x` in the degree-`n` piece, `toDirectSum x` is the degree-`n` summand
 `toTensorPower n x`. -/
 theorem toDirectSum_eq_of (n : ℕ) {x : TensorAlgebra R M} (hx : x ∈ gradedPiece R n M) :
-    toDirectSum x = DirectSum.of (fun k => ⨂[R]^k M) n (toTensorPower n x) := by
+    _root_.TensorAlgebra.toDirectSum x = DirectSum.of (fun k => ⨂[R]^k M) n (toTensorPower n x) := by
   obtain ⟨y, hy⟩ := toDirectSum_mem_of n hx
   rw [toTensorPower_of n y hy, hy]
 
@@ -220,7 +222,7 @@ theorem toTensorPower_toTensorAlgebra (n : ℕ) (z : ⨂[R]^n M) :
   | smul_tprod r f =>
       rw [map_smul, TensorPower.toTensorAlgebra_tprod, map_smul]
       exact congrArg (fun z => r • z)
-        (toTensorPower_of n _ (toDirectSum_tensorPower_tprod f))
+        (toTensorPower_of n _ (_root_.TensorAlgebra.toDirectSum_tensorPower_tprod f))
   | add x y hx hy => rw [map_add, map_add, hx, hy]
 
 /-- On the degree-`n` piece of the tensor algebra, `TensorPower.toTensorAlgebra` is a left
@@ -228,7 +230,7 @@ inverse of `TensorAlgebra.toTensorPower n`. -/
 theorem toTensorAlgebra_toTensorPower (n : ℕ) {x : TensorAlgebra R M}
     (hx : x ∈ gradedPiece R n M) :
     TensorPower.toTensorAlgebra (toTensorPower n x) = x := by
-  rw [← ofDirectSum_of (toTensorPower n x), ← toDirectSum_eq_of n hx, ofDirectSum_toDirectSum]
+  rw [← ofDirectSum_of (toTensorPower n x), ← toDirectSum_eq_of n hx, _root_.TensorAlgebra.ofDirectSum_toDirectSum]
 
 /-- **The degree-`n` piece of the tensor algebra is the `n`-th tensor power.** The identification
 is `TensorAlgebra.toDirectSum` in one direction and `TensorPower.toTensorAlgebra` in the other. -/
@@ -285,7 +287,7 @@ theorem mulGradedPieceEquiv_tmul (i j : ℕ) (x : gradedPiece R i M) (y : graded
 structure map. -/
 noncomputable def gradedPieceZeroEquiv : R ≃ₗ[R] gradedPiece R 0 M :=
   (LinearEquiv.ofInjective (Algebra.linearMap R (TensorAlgebra R M))
-      (algebraMap_leftInverse M).injective).trans
+      (_root_.TensorAlgebra.algebraMap_leftInverse M).injective).trans
     (LinearEquiv.ofEq _ _ (by
       simp only [gradedPiece, pow_zero]
       exact (Submodule.one_eq_range (R := R) (A := TensorAlgebra R M)).symm))
@@ -297,13 +299,13 @@ theorem gradedPieceZeroEquiv_apply (r : R) :
 
 /-- **The degree-one piece of the tensor algebra is the module**, by injectivity of `ι`. -/
 noncomputable def gradedPieceOneEquiv : M ≃ₗ[R] gradedPiece R 1 M :=
-  (LinearEquiv.ofInjective (ι R : M →ₗ[R] TensorAlgebra R M) ι_leftInverse.injective).trans
+  (LinearEquiv.ofInjective (_root_.TensorAlgebra.ι R : M →ₗ[R] TensorAlgebra R M) _root_.TensorAlgebra.ι_leftInverse.injective).trans
     (LinearEquiv.ofEq _ _ (pow_one _).symm)
 
 /-- `TensorAlgebra.gradedPieceOneEquiv` sends `m` to `ι R m`. -/
 @[simp]
 theorem gradedPieceOneEquiv_apply (m : M) :
-    (gradedPieceOneEquiv (R := R) m : TensorAlgebra R M) = ι R m := rfl
+    (gradedPieceOneEquiv (R := R) m : TensorAlgebra R M) = _root_.TensorAlgebra.ι R m := rfl
 
 /-- `TensorAlgebra.mulGradedPieceEquiv` with the degree of the target given as a separate
 parameter together with the equation fixing it. -/
@@ -327,6 +329,7 @@ end TensorAlgebra
 /-! ### The tensor-power recursion, sectionwise -/
 
 namespace PresheafOfModules
+open scoped _root_.PresheafOfModules
 
 section TensorPowRecursion
 
@@ -438,6 +441,7 @@ end SymPow
 /-! ### The sectionwise symmetric algebra as a graded algebra of presheaves of modules -/
 
 namespace PresheafOfModules
+open scoped _root_.PresheafOfModules
 
 section SymPowAlgebra
 
@@ -575,54 +579,55 @@ end PresheafOfModules
 /-! ### The sheafified sectionwise symmetric algebra -/
 
 namespace SheafOfModules
+open scoped _root_.SheafOfModules
 
 section SymmetricSheafify
 
-open CategoryTheory.Sheaf
+open _root_.CategoryTheory.Sheaf
 
 variable {C : Type u} [Category.{v} C] (J : GrothendieckTopology C)
   [J.HasSheafCompose (forget₂ CommRingCat.{w} RingCat.{w})]
   {O : Cᵒᵖ ⥤ CommRingCat.{w}} {Osharp : Sheaf J CommRingCat.{w}} (a : O ⟶ Osharp.obj)
-  [Presheaf.IsLocallyInjective J (toRingCatMap J a)]
-  [Presheaf.IsLocallySurjective J (toRingCatMap J a)]
+  [Presheaf.IsLocallyInjective J (CategoryTheory.Sheaf.toRingCatMap J a)]
+  [Presheaf.IsLocallySurjective J (CategoryTheory.Sheaf.toRingCatMap J a)]
   [J.WEqualsLocallyBijective AddCommGrpCat.{w}] [HasWeakSheafify J AddCommGrpCat.{w}]
   (F : PresheafOfModules.{w} (O ⋙ forget₂ CommRingCat RingCat))
 
 /-- **The symmetric algebra of a sheaf of modules, as a sheaf of graded algebras.** -/
-noncomputable def sectionwiseSymmetricAlgebra : GradedAlgebra.{w, w} (toRingCat J Osharp) :=
-  (PresheafOfModules.symPowGradedAlgebra F).extend.sheafify (toRingCatMap J a)
+noncomputable def sectionwiseSymmetricAlgebra : GradedAlgebra.{w, w} (CategoryTheory.Sheaf.toRingCat J Osharp) :=
+  (PresheafOfModules.symPowGradedAlgebra F).extend.sheafify (CategoryTheory.Sheaf.toRingCatMap J a)
 
 /-- The degree-one generator of `SheafOfModules.sectionwiseSymmetricAlgebra`. -/
 noncomputable def sectionwiseSymmetricAlgebraGen :
     (PresheafOfModules.moduleSheafification J a).obj F ⟶
       (sectionwiseSymmetricAlgebra J a F).piece 1 :=
-  (PresheafOfModules.symPowGradedAlgebra F).extend.sheafifyGen (toRingCatMap J a)
+  (PresheafOfModules.symPowGradedAlgebra F).extend.sheafifyGen (CategoryTheory.Sheaf.toRingCatMap J a)
     (PresheafOfModules.symPowGen F)
 
 /-- **The degree-one sections of the symmetric algebra commute pairwise.** -/
 theorem pairwiseCommutes_sectionwiseSymmetricAlgebraGen :
     GradedAlgebra.PairwiseCommutes (sectionwiseSymmetricAlgebraGen J a F) :=
   (PresheafOfModules.symPowGradedAlgebra F).extend.pairwiseCommutes_sheafifyGen
-    (toRingCatMap J a) (PresheafOfModules.symPowGen F)
+    (CategoryTheory.Sheaf.toRingCatMap J a) (PresheafOfModules.symPowGen F)
     fun X _ _ => PresheafOfModules.symPowMul_self_comm F 1 X _ _
 
 /-- **The symmetric algebra is concentrated in nonnegative degrees.** -/
 theorem sectionwiseSymmetricAlgebra_piece_eq_zero_of_neg {n : ℤ} (hn : n < 0) (X : Cᵒᵖ)
     (x : ((sectionwiseSymmetricAlgebra J a F).piece n).val.obj X) : x = 0 :=
   (PresheafOfModules.symPowGradedAlgebra F).extend.sheafify_piece_eq_zero
-    (toRingCatMap J a) n (fun Y m => Stacks.GradedAlgebra.extendFamily_section_eq_zero hn Y m) X x
+    (CategoryTheory.Sheaf.toRingCatMap J a) n (fun Y m => Stacks.GradedAlgebra.extendFamily_section_eq_zero hn Y m) X x
 
 end SymmetricSheafify
 
 section TensorPowerHypotheses
 
-open CategoryTheory.Sheaf
+open _root_.CategoryTheory.Sheaf
 
 variable {C : Type u} [Category.{v} C] (J : GrothendieckTopology C)
   [J.HasSheafCompose (forget₂ CommRingCat.{w} RingCat.{w})]
   {O : Cᵒᵖ ⥤ CommRingCat.{w}} {Osharp : Sheaf J CommRingCat.{w}} (a : O ⟶ Osharp.obj)
-  [Presheaf.IsLocallyInjective J (toRingCatMap J a)]
-  [Presheaf.IsLocallySurjective J (toRingCatMap J a)]
+  [Presheaf.IsLocallyInjective J (CategoryTheory.Sheaf.toRingCatMap J a)]
+  [Presheaf.IsLocallySurjective J (CategoryTheory.Sheaf.toRingCatMap J a)]
   [J.WEqualsLocallyBijective AddCommGrpCat.{w}] [HasWeakSheafify J AddCommGrpCat.{w}]
   (F : PresheafOfModules.{w} (O ⋙ forget₂ CommRingCat RingCat))
 
@@ -645,3 +650,4 @@ noncomputable def tensorPowRecursionIso (n : ℕ) :
 end TensorPowerHypotheses
 
 end SheafOfModules
+end Stacks

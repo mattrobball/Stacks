@@ -35,9 +35,11 @@ with `RightFraction.map`.
 
 @[expose] public section
 
+namespace Stacks
 open CategoryTheory CategoryTheory.MorphismProperty
 
 namespace CategoryTheory.Localization
+open scoped _root_.CategoryTheory.Localization
 
 universe v u
 
@@ -178,3 +180,4 @@ theorem exists_common_rightFraction
   rw [hf i, rightFraction_map_eq W.Q (MorphismProperty.RightFraction.mk s hs (f i))]
 
 end CategoryTheory.Localization
+end Stacks

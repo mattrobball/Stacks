@@ -29,6 +29,7 @@ Let `X` be an algebraic space.  The identification
 * [Stacks Project, Tag 08J8](https://stacks.math.columbia.edu/tag/08J8)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify_over
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasWeakSheafify_over
@@ -37,16 +38,17 @@ attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsL
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
 attribute [local instance] HasDerivedCategory.standard
 attribute [local instance] hasMapBifunctor_sheafTensor_smallEtaleModel
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S) (X : AlgebraicSpaces B S hS)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S) (X : AlgebraicSpaces B S hS)
 
 /-- `RSheafHom(u, M)` on `X` is the derived internal Hom of the model at the image of `u`, brought
 back along the derived equivalence. -/
@@ -64,7 +66,7 @@ theorem smallEtaleDerivedSheafHom_map_app
 /-- An abstract form of the naturality of the dual transported along an equivalence: for an
 equivalence `e : C ≌ D`, a bifunctor `R` on `D` contravariant in its first variable and
 `s : e(O) ≅ O'`, the identification `e(e⁻¹ R(e E, e O)) ≅ R(e E, O')` is natural in `E`. -/
-theorem _root_.CategoryTheory.Equivalence.transportDual_naturality {C D : Type*} [Category C]
+theorem _root_.Stacks.CategoryTheory.Equivalence.transportDual_naturality {C D : Type*} [Category C]
     [Category D] (e : C ≌ D) (R : Dᵒᵖ ⥤ D ⥤ D) {O : C} {O' : D} (s : e.functor.obj O ≅ O')
     {E E' : C} (u : E ⟶ E') :
     e.functor.map (e.inverse.map ((R.map (e.functor.map u).op).app (e.functor.obj O))) ≫
@@ -103,7 +105,7 @@ theorem smallEtaleModelDerivedDualIso_naturality
           ((smallEtaleModelDerivedEquivalence B S hS X).functor.map u).op).app
             (RingedSite.derivedStructureSheaf
                 (smallEtaleModelRingedSite B S hS X.obj X.property)) :=
-  Equivalence.transportDual_naturality (smallEtaleModelDerivedEquivalence B S hS X)
+  CategoryTheory.Equivalence.transportDual_naturality (smallEtaleModelDerivedEquivalence B S hS X)
     (RingedSite.derivedSheafHomBifunctor (smallEtaleModelRingedSite B S hS X.obj X.property))
     (smallEtaleModelDerivedStructureSheafIso B S hS X) u
 
@@ -141,7 +143,7 @@ theorem smallEtaleDerivedSheafHomTensorDualNatIso_hom_app
 /-- An abstract form of the naturality in `K` of `RSheafHom(K, G) ≅ G ⊗ K^∨ ≅ K^∨ ⊗ G ≅ P ⊗ G`:
 given the naturality of the first isomorphism in `K` and a morphism `v : P' ⟶ P` compatible
 with `RSheafHom(g, O)` under `dE`, `dE'`, the composites are natural. -/
-theorem _root_.CategoryTheory.Functor.sheafHomTensorDual_naturality_aux {D : Type*} [Category D]
+theorem _root_.Stacks.CategoryTheory.Functor.sheafHomTensorDual_naturality_aux {D : Type*} [Category D]
     (T : D ⥤ D ⥤ D) (R : Dᵒᵖ ⥤ D ⥤ D) (O : D) (br : T ≅ T.flip) {K K' : D} (g : K ⟶ K')
     (iE : ∀ G, (T.obj G).obj ((R.obj (op K)).obj O) ≅ (R.obj (op K)).obj G)
     (iE' : ∀ G, (T.obj G).obj ((R.obj (op K')).obj O) ≅ (R.obj (op K')).obj G)
@@ -170,7 +172,7 @@ theorem _root_.CategoryTheory.Functor.sheafHomTensorDual_naturality_aux {D : Typ
 
 /-- An abstract form of the passage from the model to `X` in the naturality of
 `RSheafHom(E, -) ≅ E^∨ ⊗^L -`. -/
-theorem _root_.CategoryTheory.Equivalence.transportTensorObj_naturality_aux {C D : Type*}
+theorem _root_.Stacks.CategoryTheory.Equivalence.transportTensorObj_naturality_aux {C D : Type*}
     [Category C] [Category D] (e : C ≌ D) (T : C ⥤ C ⥤ C) (T' : D ⥤ D ⥤ D)
     (τ : Functor.uncurry.obj T ⋙ e.functor ≅ e.functor.prod e.functor ⋙ Functor.uncurry.obj T')
     {P P' : C} (w : P' ⟶ P) (M : C) {Z Z' : D} (r : Z' ⟶ Z)
@@ -230,7 +232,7 @@ theorem smallEtaleModelSheafHomTensorDual_naturality
             (smallEtaleModelRingedSite B S hS X.obj X.property)).map
           ((smallEtaleModelDerivedEquivalence B S hS X).functor.map
             (smallEtaleDerivedDualMap B S hS X u))).app G :=
-  Functor.sheafHomTensorDual_naturality_aux
+  CategoryTheory.Functor.sheafHomTensorDual_naturality_aux
     (Stacks.SheafOfModules.derivedTensorProductFunctor
         (smallEtaleModelRingedSite B S hS X.obj X.property))
     (RingedSite.derivedSheafHomBifunctor (smallEtaleModelRingedSite B S hS X.obj X.property))
@@ -269,7 +271,7 @@ theorem smallEtaleDerivedSheafHomTensorDualNatIso_naturality_left
   have h1 := smallEtaleDerivedSheafHomTensorDualNatIso_hom_app B S hS X E hE M
   have h2 := smallEtaleDerivedSheafHomTensorDualNatIso_hom_app B S hS X E' hE' M
   have h3 := smallEtaleDerivedSheafHom_map_app B S hS X u M
-  have key := Equivalence.transportTensorObj_naturality_aux
+  have key := CategoryTheory.Equivalence.transportTensorObj_naturality_aux
     (smallEtaleModelDerivedEquivalence B S hS X) (smallEtaleDerivedTensor B S hS X)
     (Stacks.SheafOfModules.derivedTensorProductFunctor
         (smallEtaleModelRingedSite B S hS X.obj X.property))
@@ -347,3 +349,4 @@ theorem smallEtaleExtAddEquivUnitTensorDual_naturality_left
 end AlgebraicGeometry.Space
 
 end
+end Stacks

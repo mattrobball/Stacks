@@ -20,6 +20,7 @@ checked on any open cover of `X`, in particular on a cover by affine opens.
   `X/Y` is local on an arbitrary open cover of `X`.
 -/
 
+namespace Stacks
 @[expose] public section
 
 open CategoryTheory Opposite TopologicalSpace
@@ -117,18 +118,20 @@ theorem isGlobalDiffOpOfOrder_iff_cover (φ : O ⟶ O')
 end DiffOp
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- A global operator between sheaves of modules on a scheme `X` which commutes with restriction
 of sections is a differential operator of order at most `k` on `X/Y` as soon as its restriction
 to each member of an arbitrary open cover of `X` is one. -/
-theorem isGlobalDiffOpOfOrder_of_cover {X Y : Scheme.{u}} (f : X ⟶ Y) (k : ℕ)
+theorem isGlobalDiffOpOfOrder_of_cover {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y) (k : ℕ)
     {F G : X.Modules} {ι : Type*} (U : ι → X.Opens) (hU : ⨆ i, U i = ⊤)
     (D : DiffOp.GlobalOp F G) (hnat : (D.restrict ⊤).IsNatural)
-    (hD : ∀ i, DiffOp.IsDiffOpOfOrder f.relativeStructureSheafMap k (D.restrict (U i))) :
-    DiffOp.IsGlobalDiffOpOfOrder f.relativeStructureSheafMap k D :=
+    (hD : ∀ i, DiffOp.IsDiffOpOfOrder (AlgebraicGeometry.Scheme.Hom.relativeStructureSheafMap f) k (D.restrict (U i))) :
+    DiffOp.IsGlobalDiffOpOfOrder (AlgebraicGeometry.Scheme.Hom.relativeStructureSheafMap f) k D :=
   DiffOp.isGlobalDiffOpOfOrder_of_cover _ (fun V r s ↦ mul_comm (G := Γ(X, V.unop)) r s) U
     (fun p ↦ Opens.mem_iSup.1 (hU ▸ Opens.mem_top p)) D hnat hD
 
 end AlgebraicGeometry
 
 end
+end Stacks

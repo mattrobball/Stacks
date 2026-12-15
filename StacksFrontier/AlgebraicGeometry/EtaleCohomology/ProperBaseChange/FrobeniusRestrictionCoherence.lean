@@ -122,8 +122,8 @@ section Site
 variable {X Y : Scheme.{u}} (pr : Y ⟶ X) (p : ℕ) [Fact p.Prime]
   (hX : IsInCharacteristic X p) (hY : IsInCharacteristic Y p) {n : ℕ} (hn : n ≠ 0)
   (ga gb : Y ⟶ Y) (hga : pr = ga ≫ pr) (m : Y ⟶ X) (hgb : m = gb ≫ pr)
-  (hm : m = pr ≫ absoluteFrobeniusPow X p hX n)
-  (hcomp : absoluteFrobeniusPow Y p hY n = ga ≫ gb)
+  (hm : m = pr ≫ AlgebraicGeometry.absoluteFrobeniusPow X p hX n)
+  (hcomp : AlgebraicGeometry.absoluteFrobeniusPow Y p hY n = ga ≫ gb)
 
 /-- **The site-level Frobenius coherence.**  For an étale `U` over `X`, the relative Frobenius
 of `U ×_X Y`, followed by the comparison of the base change along `F_Y^n = ga ∘ gb` with the two
@@ -137,33 +137,33 @@ claim is its naturality against the first projection of `U ×_X Y`. -/
 public lemma frobeniusRestrictionSiteCoherence (U : X.Etale) :
     (absoluteFrobeniusPowEtaleSiteIso Y p hY hn).hom.app
           ((smallEtaleBaseChange pr).obj U) ≫
-        (smallEtaleBaseChangeComp' ga gb (absoluteFrobeniusPow Y p hY n) hcomp).hom.app
+        (smallEtaleBaseChangeComp' ga gb (AlgebraicGeometry.absoluteFrobeniusPow Y p hY n) hcomp).hom.app
           ((smallEtaleBaseChange pr).obj U) ≫
         (smallEtaleBaseChange ga).map ((smallEtaleBaseChangeComp' gb pr m hgb).inv.app U) ≫
         (smallEtaleBaseChange ga).map
-          ((smallEtaleBaseChangeComp' pr (absoluteFrobeniusPow X p hX n) m hm).hom.app U) ≫
+          ((smallEtaleBaseChangeComp' pr (AlgebraicGeometry.absoluteFrobeniusPow X p hX n) m hm).hom.app U) ≫
         (smallEtaleBaseChangeComp' ga pr pr hga).inv.app
-          ((smallEtaleBaseChange (absoluteFrobeniusPow X p hX n)).obj U) =
+          ((smallEtaleBaseChange (AlgebraicGeometry.absoluteFrobeniusPow X p hX n)).obj U) =
       (smallEtaleBaseChange pr).map
         ((absoluteFrobeniusPowEtaleSiteIso X p hX hn).hom.app U) :=
-  smallEtaleBaseChangeDoubleHomExt pr (absoluteFrobeniusPow X p hX n)
+  smallEtaleBaseChangeDoubleHomExt pr (AlgebraicGeometry.absoluteFrobeniusPow X p hX n)
     (frobeniusChainRearrange
       (smallEtaleBaseChangeComp'_inv_fst ga pr pr hga
-        ((smallEtaleBaseChange (absoluteFrobeniusPow X p hX n)).obj U))
+        ((smallEtaleBaseChange (AlgebraicGeometry.absoluteFrobeniusPow X p hX n)).obj U))
       (smallEtaleBaseChange_map_left_fst ga
-        ((smallEtaleBaseChangeComp' pr (absoluteFrobeniusPow X p hX n) m hm).hom.app U))
-      (smallEtaleBaseChangeComp'_fst_fst pr (absoluteFrobeniusPow X p hX n) m hm U)
+        ((smallEtaleBaseChangeComp' pr (AlgebraicGeometry.absoluteFrobeniusPow X p hX n) m hm).hom.app U))
+      (smallEtaleBaseChangeComp'_fst_fst pr (AlgebraicGeometry.absoluteFrobeniusPow X p hX n) m hm U)
       (smallEtaleBaseChange_map_left_fst ga
         ((smallEtaleBaseChangeComp' gb pr m hgb).inv.app U))
       (smallEtaleBaseChangeComp'_inv_fst gb pr m hgb U)
-      (smallEtaleBaseChangeComp'_fst_fst ga gb (absoluteFrobeniusPow Y p hY n) hcomp
+      (smallEtaleBaseChangeComp'_fst_fst ga gb (AlgebraicGeometry.absoluteFrobeniusPow Y p hY n) hcomp
         ((smallEtaleBaseChange pr).obj U))
       (absoluteFrobeniusPowEtaleSiteIso_hom_app_left_fst Y p hY hn
         ((smallEtaleBaseChange pr).obj U))
       (smallEtaleBaseChange_map_left_fst pr
         ((absoluteFrobeniusPowEtaleSiteIso X p hX hn).hom.app U))
       (absoluteFrobeniusPowEtaleSiteIso_hom_app_left_fst X p hX hn U)
-      (absoluteFrobeniusPow_naturality (pullback.fst U.hom pr) p _ _ n))
+      (AlgebraicGeometry.absoluteFrobeniusPow_naturality (pullback.fst U.hom pr) p _ _ n))
 
 /-- If `ehh ≫ wh ≫ Q = prh` with `wi` and `ehi` left inverse to `wh` and `ehh`, then `Q` is
 `wi ≫ ehi ≫ prh`. -/
@@ -198,12 +198,12 @@ inverted. -/
 public lemma frobeniusRestrictionSiteCoherence_inv (U : X.Etale) :
     (smallEtaleBaseChange ga).map ((smallEtaleBaseChangeComp' gb pr m hgb).inv.app U) ≫
         (smallEtaleBaseChange ga).map
-          ((smallEtaleBaseChangeComp' pr (absoluteFrobeniusPow X p hX n) m hm).hom.app U) ≫
+          ((smallEtaleBaseChangeComp' pr (AlgebraicGeometry.absoluteFrobeniusPow X p hX n) m hm).hom.app U) ≫
         (smallEtaleBaseChange ga).map
           ((smallEtaleBaseChange pr).map
             ((absoluteFrobeniusPowEtaleSiteIso X p hX hn).inv.app U)) ≫
         (smallEtaleBaseChangeComp' ga pr pr hga).inv.app U =
-      (smallEtaleBaseChangeComp' ga gb (absoluteFrobeniusPow Y p hY n) hcomp).inv.app
+      (smallEtaleBaseChangeComp' ga gb (AlgebraicGeometry.absoluteFrobeniusPow Y p hY n) hcomp).inv.app
           ((smallEtaleBaseChange pr).obj U) ≫
         (absoluteFrobeniusPowEtaleSiteIso Y p hY hn).inv.app
           ((smallEtaleBaseChange pr).obj U) :=
@@ -213,7 +213,7 @@ public lemma frobeniusRestrictionSiteCoherence_inv (U : X.Etale) :
     (frobeniusRestrictionSiteCoherence pr p hX hY hn ga gb hga m hgb hm hcomp U)
     (((smallEtaleBaseChange pr).mapIso
       ((absoluteFrobeniusPowEtaleSiteIso X p hX hn).app U)).hom_inv_id)
-    ((smallEtaleBaseChangeComp' ga gb (absoluteFrobeniusPow Y p hY n) hcomp).inv_hom_id_app
+    ((smallEtaleBaseChangeComp' ga gb (AlgebraicGeometry.absoluteFrobeniusPow Y p hY n) hcomp).inv_hom_id_app
       ((smallEtaleBaseChange pr).obj U))
     ((absoluteFrobeniusPowEtaleSiteIso Y p hY hn).inv_hom_id_app
       ((smallEtaleBaseChange pr).obj U))
@@ -260,8 +260,8 @@ public lemma etaleAbelianDirectImageCompIso'_hom_app_hom_app {W Z T : Scheme.{u}
 variable {X Y : Scheme.{u}} (pr : Y ⟶ X) (p : ℕ) [Fact p.Prime]
   (hX : IsInCharacteristic X p) (hY : IsInCharacteristic Y p) {n : ℕ} (hn : n ≠ 0)
   (ga gb : Y ⟶ Y) (hga : pr = ga ≫ pr) (m : Y ⟶ X) (hgb : m = gb ≫ pr)
-  (hm : m = pr ≫ absoluteFrobeniusPow X p hX n)
-  (hcomp : absoluteFrobeniusPow Y p hY n = ga ≫ gb)
+  (hm : m = pr ≫ AlgebraicGeometry.absoluteFrobeniusPow X p hX n)
+  (hcomp : AlgebraicGeometry.absoluteFrobeniusPow Y p hY n = ga ≫ gb)
 
 /-- **The Frobenius coherence between direct images.**  This is the conjugate, under the
 inverse-image/direct-image adjunctions, of the coefficient coherence
@@ -273,19 +273,19 @@ public theorem etaleAbelianDirectImageFrobeniusCoherence :
         Functor.whiskerLeft (etaleAbelianDirectImage.{u, v} ga)
           ((Functor.rightUnitor (etaleAbelianDirectImage.{u, v} pr)).inv ≫
             Functor.whiskerLeft (etaleAbelianDirectImage.{u, v} pr)
-                (etaleSheafPushforwardComparison X (absoluteFrobeniusPow X p hX n)
+                (etaleSheafPushforwardComparison X (AlgebraicGeometry.absoluteFrobeniusPow X p hX n)
                     (absoluteFrobeniusPowEtaleSiteIso X p hX hn)
                     AddCommGrpCat.{max (u + 1) v}).hom ≫
               (etaleAbelianDirectImageCompIso'.{u, v} pr
-                  (absoluteFrobeniusPow X p hX n) m hm).hom ≫
+                  (AlgebraicGeometry.absoluteFrobeniusPow X p hX n) m hm).hom ≫
                 (etaleAbelianDirectImageCompIso'.{u, v} gb pr m hgb).inv) =
       (Functor.leftUnitor (etaleAbelianDirectImage.{u, v} pr)).inv ≫
         Functor.whiskerRight
-            ((etaleSheafPushforwardComparison Y (absoluteFrobeniusPow Y p hY n)
+            ((etaleSheafPushforwardComparison Y (AlgebraicGeometry.absoluteFrobeniusPow Y p hY n)
                   (absoluteFrobeniusPowEtaleSiteIso Y p hY hn)
                   AddCommGrpCat.{max (u + 1) v}).hom ≫
               (etaleAbelianDirectImageCompIso'.{u, v} ga gb
-                (absoluteFrobeniusPow Y p hY n) hcomp).inv)
+                (AlgebraicGeometry.absoluteFrobeniusPow Y p hY n) hcomp).inv)
             (etaleAbelianDirectImage.{u, v} pr) ≫
           (Functor.associator (etaleAbelianDirectImage.{u, v} ga)
             (etaleAbelianDirectImage.{u, v} gb) (etaleAbelianDirectImage.{u, v} pr)).hom := by
@@ -341,14 +341,14 @@ public theorem conjugateEquiv_etaleSheafInverseImageComparison_hom {X : Scheme.{
 variable {X Y : Scheme.{u}} (pr : Y ⟶ X) (p : ℕ) [Fact p.Prime]
   (hX : IsInCharacteristic X p) (hY : IsInCharacteristic Y p) {n : ℕ} (hn : n ≠ 0)
   (ga gb : Y ⟶ Y) (hga : pr = ga ≫ pr) (m : Y ⟶ X) (hgb : m = gb ≫ pr)
-  (hm : m = pr ≫ absoluteFrobeniusPow X p hX n)
-  (hcomp : absoluteFrobeniusPow Y p hY n = ga ≫ gb)
+  (hm : m = pr ≫ AlgebraicGeometry.absoluteFrobeniusPow X p hX n)
+  (hcomp : AlgebraicGeometry.absoluteFrobeniusPow Y p hY n = ga ≫ gb)
   [HasSheafify X.smallEtaleTopology AddCommGrpCat.{max (u + 1) v}]
   [HasSheafify Y.smallEtaleTopology AddCommGrpCat.{max (u + 1) v}]
   [∀ F : X.Etaleᵒᵖ ⥤ AddCommGrpCat.{max (u + 1) v},
-    (smallEtaleBaseChange (absoluteFrobeniusPow X p hX n)).op.HasLeftKanExtension F]
+    (smallEtaleBaseChange (AlgebraicGeometry.absoluteFrobeniusPow X p hX n)).op.HasLeftKanExtension F]
   [∀ F : Y.Etaleᵒᵖ ⥤ AddCommGrpCat.{max (u + 1) v},
-    (smallEtaleBaseChange (absoluteFrobeniusPow Y p hY n)).op.HasLeftKanExtension F]
+    (smallEtaleBaseChange (AlgebraicGeometry.absoluteFrobeniusPow Y p hY n)).op.HasLeftKanExtension F]
 
 /-- **The coefficient identification along the Frobenius factor.**  A sheaf pulled back along
 `pr` is identified with its inverse image along `gb`: the composite `gb ∘ pr` is `pr ∘ F_X^n`,
@@ -357,9 +357,9 @@ public def frobeniusRestrictionCoeffFrob :
     etaleAbelianInverseImage.{u, v} pr ⋙ etaleAbelianInverseImage.{u, v} gb ⟶
       etaleAbelianInverseImage.{u, v} pr :=
   (etaleAbelianInverseImageCompIso'.{u, v} gb pr m hgb).inv ≫
-    (etaleAbelianInverseImageCompIso'.{u, v} pr (absoluteFrobeniusPow X p hX n) m hm).hom ≫
+    (etaleAbelianInverseImageCompIso'.{u, v} pr (AlgebraicGeometry.absoluteFrobeniusPow X p hX n) m hm).hom ≫
       Functor.whiskerRight
-          (etaleSheafInverseImageComparison X (absoluteFrobeniusPow X p hX n)
+          (etaleSheafInverseImageComparison X (AlgebraicGeometry.absoluteFrobeniusPow X p hX n)
             (absoluteFrobeniusPowEtaleSiteIso X p hX hn)
             AddCommGrpCat.{max (u + 1) v}).hom (etaleAbelianInverseImage.{u, v} pr) ≫
         (Functor.leftUnitor (etaleAbelianInverseImage.{u, v} pr)).hom
@@ -371,8 +371,8 @@ pair of separate identifications: only the composite is. -/
 public def frobeniusRestrictionUnit :
     etaleAbelianInverseImage.{u, v} gb ⋙ etaleAbelianInverseImage.{u, v} ga ⟶
       𝟭 (Sheaf Y.smallEtaleTopology AddCommGrpCat.{max (u + 1) v}) :=
-  (etaleAbelianInverseImageCompIso'.{u, v} ga gb (absoluteFrobeniusPow Y p hY n) hcomp).inv ≫
-    (etaleSheafInverseImageComparison Y (absoluteFrobeniusPow Y p hY n)
+  (etaleAbelianInverseImageCompIso'.{u, v} ga gb (AlgebraicGeometry.absoluteFrobeniusPow Y p hY n) hcomp).inv ≫
+    (etaleSheafInverseImageComparison Y (AlgebraicGeometry.absoluteFrobeniusPow Y p hY n)
       (absoluteFrobeniusPowEtaleSiteIso Y p hY hn) AddCommGrpCat.{max (u + 1) v}).hom
 
 /-- **The constant-sheaf coherence of the two restrictions.**  The two constant-sheaf
@@ -390,20 +390,20 @@ public theorem frobeniusRestrictionConstantCoherence (A : AddCommGrpCat.{max (u 
           ((etaleAbelianInverseImageConstantIso.{u, v} gb).app A) ≪≫
         (etaleAbelianInverseImageConstantIso.{u, v} ga).app A).symm.hom =
       (((etaleAbelianInverseImageCompIso'.{u, v} ga gb
-              (absoluteFrobeniusPow Y p hY n) hcomp).app
+              (AlgebraicGeometry.absoluteFrobeniusPow Y p hY n) hcomp).app
             ((constantSheaf Y.smallEtaleTopology AddCommGrpCat.{max (u + 1) v}).obj A)).symm ≪≫
         (etaleAbelianInverseImageConstantIso.{u, v}
-          (absoluteFrobeniusPow Y p hY n)).app A).symm.hom :=
+          (AlgebraicGeometry.absoluteFrobeniusPow Y p hY n)).app A).symm.hom :=
     congrArg Iso.hom (congrArg Iso.symm (Iso.ext
       (etaleAbelianInverseImageConstantIso_comp.{u, v} gb ga
-        (absoluteFrobeniusPow Y p hY n) hcomp A)))
+        (AlgebraicGeometry.absoluteFrobeniusPow Y p hY n) hcomp A)))
   have hw : (frobeniusRestrictionUnit.{u, v} p hY hn ga gb hcomp).app
         ((constantSheaf Y.smallEtaleTopology AddCommGrpCat.{max (u + 1) v}).obj A) =
       (etaleAbelianInverseImageCompIso'.{u, v} ga gb
-            (absoluteFrobeniusPow Y p hY n) hcomp).inv.app
+            (AlgebraicGeometry.absoluteFrobeniusPow Y p hY n) hcomp).inv.app
           ((constantSheaf Y.smallEtaleTopology AddCommGrpCat.{max (u + 1) v}).obj A) ≫
         (etaleAbelianInverseImageConstantIso.{u, v}
-          (absoluteFrobeniusPow Y p hY n)).hom.app A := by
+          (AlgebraicGeometry.absoluteFrobeniusPow Y p hY n)).hom.app A := by
     rw [frobeniusRestrictionUnit, NatTrans.comp_app,
       etaleSheafInverseImageComparison_app_constantSheaf]
   simp only [Iso.symm_hom, Iso.trans_inv, Functor.mapIso_inv, Iso.symm_inv] at h
@@ -420,24 +420,24 @@ public theorem conjugateEquiv_frobeniusRestrictionCoeffFrob :
         (frobeniusRestrictionCoeffFrob.{u, v} pr p hX hn gb m hgb hm) =
       (Functor.rightUnitor (etaleAbelianDirectImage.{u, v} pr)).inv ≫
         Functor.whiskerLeft (etaleAbelianDirectImage.{u, v} pr)
-            (etaleSheafPushforwardComparison X (absoluteFrobeniusPow X p hX n)
+            (etaleSheafPushforwardComparison X (AlgebraicGeometry.absoluteFrobeniusPow X p hX n)
               (absoluteFrobeniusPowEtaleSiteIso X p hX hn)
               AddCommGrpCat.{max (u + 1) v}).hom ≫
           (etaleAbelianDirectImageCompIso'.{u, v} pr
-              (absoluteFrobeniusPow X p hX n) m hm).hom ≫
+              (AlgebraicGeometry.absoluteFrobeniusPow X p hX n) m hm).hom ≫
             (etaleAbelianDirectImageCompIso'.{u, v} gb pr m hgb).inv := by
   simp only [frobeniusRestrictionCoeffFrob]
   rw [← conjugateEquiv_comp _ (etaleAbelianInverseImageDirectImageAdj.{u, v} m) _,
     conjugateEquiv_etaleAbelianInverseImageCompIso'_inv,
     ← conjugateEquiv_comp _
-      ((etaleAbelianInverseImageDirectImageAdj.{u, v} (absoluteFrobeniusPow X p hX n)).comp
+      ((etaleAbelianInverseImageDirectImageAdj.{u, v} (AlgebraicGeometry.absoluteFrobeniusPow X p hX n)).comp
         (etaleAbelianInverseImageDirectImageAdj.{u, v} pr)) _,
     conjugateEquiv_etaleAbelianInverseImageCompIso'_hom,
     ← conjugateEquiv_comp _
       (Adjunction.id.comp (etaleAbelianInverseImageDirectImageAdj.{u, v} pr)) _,
     conjugateEquiv_leftUnitor_hom,
     conjugateEquiv_whiskerRight Adjunction.id
-      (etaleAbelianInverseImageDirectImageAdj.{u, v} (absoluteFrobeniusPow X p hX n))
+      (etaleAbelianInverseImageDirectImageAdj.{u, v} (AlgebraicGeometry.absoluteFrobeniusPow X p hX n))
       (etaleAbelianInverseImageDirectImageAdj.{u, v} pr) _,
     conjugateEquiv_etaleSheafInverseImageComparison_hom]
   simp only [Category.assoc]
@@ -449,14 +449,14 @@ public theorem conjugateEquiv_frobeniusRestrictionUnit :
         ((etaleAbelianInverseImageDirectImageAdj.{u, v} gb).comp
           (etaleAbelianInverseImageDirectImageAdj.{u, v} ga))
         (frobeniusRestrictionUnit.{u, v} p hY hn ga gb hcomp) =
-      (etaleSheafPushforwardComparison Y (absoluteFrobeniusPow Y p hY n)
+      (etaleSheafPushforwardComparison Y (AlgebraicGeometry.absoluteFrobeniusPow Y p hY n)
             (absoluteFrobeniusPowEtaleSiteIso Y p hY hn)
             AddCommGrpCat.{max (u + 1) v}).hom ≫
         (etaleAbelianDirectImageCompIso'.{u, v} ga gb
-          (absoluteFrobeniusPow Y p hY n) hcomp).inv := by
+          (AlgebraicGeometry.absoluteFrobeniusPow Y p hY n) hcomp).inv := by
   simp only [frobeniusRestrictionUnit]
   rw [← conjugateEquiv_comp _
-      (etaleAbelianInverseImageDirectImageAdj.{u, v} (absoluteFrobeniusPow Y p hY n)) _,
+      (etaleAbelianInverseImageDirectImageAdj.{u, v} (AlgebraicGeometry.absoluteFrobeniusPow Y p hY n)) _,
     conjugateEquiv_etaleAbelianInverseImageCompIso'_inv,
     conjugateEquiv_etaleSheafInverseImageComparison_hom]
 
@@ -560,44 +560,44 @@ section SwappedSite
 variable {X Y : Scheme.{u}} (pr : Y ⟶ X) (p : ℕ) [Fact p.Prime]
   (hX : IsInCharacteristic X p) (hY : IsInCharacteristic Y p) {n : ℕ} (hn : n ≠ 0)
   (ga gb : Y ⟶ Y) (hga : pr = ga ≫ pr) (m : Y ⟶ X) (hgb : m = gb ≫ pr)
-  (hm : m = pr ≫ absoluteFrobeniusPow X p hX n)
-  (hswap : absoluteFrobeniusPow Y p hY n = gb ≫ ga)
+  (hm : m = pr ≫ AlgebraicGeometry.absoluteFrobeniusPow X p hX n)
+  (hswap : AlgebraicGeometry.absoluteFrobeniusPow Y p hY n = gb ≫ ga)
 
 /-- **The site-level Frobenius coherence, with `ga` applied first.** -/
 public lemma frobeniusRestrictionSiteCoherence' (U : X.Etale) :
     (absoluteFrobeniusPowEtaleSiteIso Y p hY hn).hom.app
           ((smallEtaleBaseChange pr).obj U) ≫
-        (smallEtaleBaseChangeComp' gb ga (absoluteFrobeniusPow Y p hY n) hswap).hom.app
+        (smallEtaleBaseChangeComp' gb ga (AlgebraicGeometry.absoluteFrobeniusPow Y p hY n) hswap).hom.app
           ((smallEtaleBaseChange pr).obj U) ≫
         (smallEtaleBaseChange gb).map ((smallEtaleBaseChangeComp' ga pr pr hga).inv.app U) ≫
         (smallEtaleBaseChangeComp' gb pr m hgb).inv.app U ≫
-        (smallEtaleBaseChangeComp' pr (absoluteFrobeniusPow X p hX n) m hm).hom.app U =
+        (smallEtaleBaseChangeComp' pr (AlgebraicGeometry.absoluteFrobeniusPow X p hX n) m hm).hom.app U =
       (smallEtaleBaseChange pr).map
         ((absoluteFrobeniusPowEtaleSiteIso X p hX hn).hom.app U) :=
-  smallEtaleBaseChangeDoubleHomExt pr (absoluteFrobeniusPow X p hX n)
+  smallEtaleBaseChangeDoubleHomExt pr (AlgebraicGeometry.absoluteFrobeniusPow X p hX n)
     (frobeniusChainRearrange'
-      (smallEtaleBaseChangeComp'_fst_fst pr (absoluteFrobeniusPow X p hX n) m hm U)
+      (smallEtaleBaseChangeComp'_fst_fst pr (AlgebraicGeometry.absoluteFrobeniusPow X p hX n) m hm U)
       (smallEtaleBaseChangeComp'_inv_fst gb pr m hgb U)
       (smallEtaleBaseChange_map_left_fst gb
         ((smallEtaleBaseChangeComp' ga pr pr hga).inv.app U))
       (smallEtaleBaseChangeComp'_inv_fst ga pr pr hga U)
-      (smallEtaleBaseChangeComp'_fst_fst gb ga (absoluteFrobeniusPow Y p hY n) hswap
+      (smallEtaleBaseChangeComp'_fst_fst gb ga (AlgebraicGeometry.absoluteFrobeniusPow Y p hY n) hswap
         ((smallEtaleBaseChange pr).obj U))
       (absoluteFrobeniusPowEtaleSiteIso_hom_app_left_fst Y p hY hn
         ((smallEtaleBaseChange pr).obj U))
       (smallEtaleBaseChange_map_left_fst pr
         ((absoluteFrobeniusPowEtaleSiteIso X p hX hn).hom.app U))
       (absoluteFrobeniusPowEtaleSiteIso_hom_app_left_fst X p hX hn U)
-      (absoluteFrobeniusPow_naturality (pullback.fst U.hom pr) p _ _ n))
+      (AlgebraicGeometry.absoluteFrobeniusPow_naturality (pullback.fst U.hom pr) p _ _ n))
 
 /-- **The site-level Frobenius coherence in the other order, in inverse form.** -/
 public lemma frobeniusRestrictionSiteCoherence'_inv (U : X.Etale) :
     (smallEtaleBaseChange gb).map ((smallEtaleBaseChangeComp' ga pr pr hga).inv.app U) ≫
         (smallEtaleBaseChangeComp' gb pr m hgb).inv.app U ≫
-        (smallEtaleBaseChangeComp' pr (absoluteFrobeniusPow X p hX n) m hm).hom.app U ≫
+        (smallEtaleBaseChangeComp' pr (AlgebraicGeometry.absoluteFrobeniusPow X p hX n) m hm).hom.app U ≫
         (smallEtaleBaseChange pr).map
           ((absoluteFrobeniusPowEtaleSiteIso X p hX hn).inv.app U) =
-      (smallEtaleBaseChangeComp' gb ga (absoluteFrobeniusPow Y p hY n) hswap).inv.app
+      (smallEtaleBaseChangeComp' gb ga (AlgebraicGeometry.absoluteFrobeniusPow Y p hY n) hswap).inv.app
           ((smallEtaleBaseChange pr).obj U) ≫
         (absoluteFrobeniusPowEtaleSiteIso Y p hY hn).inv.app
           ((smallEtaleBaseChange pr).obj U) :=
@@ -605,7 +605,7 @@ public lemma frobeniusRestrictionSiteCoherence'_inv (U : X.Etale) :
     (frobeniusRestrictionSiteCoherence' pr p hX hY hn ga gb hga m hgb hm hswap U)
     (((smallEtaleBaseChange pr).mapIso
       ((absoluteFrobeniusPowEtaleSiteIso X p hX hn).app U)).hom_inv_id)
-    ((smallEtaleBaseChangeComp' gb ga (absoluteFrobeniusPow Y p hY n) hswap).inv_hom_id_app
+    ((smallEtaleBaseChangeComp' gb ga (AlgebraicGeometry.absoluteFrobeniusPow Y p hY n) hswap).inv_hom_id_app
       ((smallEtaleBaseChange pr).obj U))
     ((absoluteFrobeniusPowEtaleSiteIso Y p hY hn).inv_hom_id_app
       ((smallEtaleBaseChange pr).obj U))
@@ -614,21 +614,21 @@ public lemma frobeniusRestrictionSiteCoherence'_inv (U : X.Etale) :
 public theorem etaleAbelianDirectImageFrobeniusCoherence' :
     ((Functor.rightUnitor (etaleAbelianDirectImage.{u, v} pr)).inv ≫
           Functor.whiskerLeft (etaleAbelianDirectImage.{u, v} pr)
-              (etaleSheafPushforwardComparison X (absoluteFrobeniusPow X p hX n)
+              (etaleSheafPushforwardComparison X (AlgebraicGeometry.absoluteFrobeniusPow X p hX n)
                 (absoluteFrobeniusPowEtaleSiteIso X p hX hn)
                 AddCommGrpCat.{max (u + 1) v}).hom ≫
             (etaleAbelianDirectImageCompIso'.{u, v} pr
-                (absoluteFrobeniusPow X p hX n) m hm).hom ≫
+                (AlgebraicGeometry.absoluteFrobeniusPow X p hX n) m hm).hom ≫
               (etaleAbelianDirectImageCompIso'.{u, v} gb pr m hgb).inv) ≫
         Functor.whiskerLeft (etaleAbelianDirectImage.{u, v} gb)
           (etaleAbelianDirectImageCompIso'.{u, v} ga pr pr hga).inv =
       (Functor.leftUnitor (etaleAbelianDirectImage.{u, v} pr)).inv ≫
         Functor.whiskerRight
-            ((etaleSheafPushforwardComparison Y (absoluteFrobeniusPow Y p hY n)
+            ((etaleSheafPushforwardComparison Y (AlgebraicGeometry.absoluteFrobeniusPow Y p hY n)
                   (absoluteFrobeniusPowEtaleSiteIso Y p hY hn)
                   AddCommGrpCat.{max (u + 1) v}).hom ≫
               (etaleAbelianDirectImageCompIso'.{u, v} gb ga
-                (absoluteFrobeniusPow Y p hY n) hswap).inv)
+                (AlgebraicGeometry.absoluteFrobeniusPow Y p hY n) hswap).inv)
             (etaleAbelianDirectImage.{u, v} pr) ≫
           (Functor.associator (etaleAbelianDirectImage.{u, v} gb)
             (etaleAbelianDirectImage.{u, v} ga) (etaleAbelianDirectImage.{u, v} pr)).hom := by
@@ -648,9 +648,9 @@ public theorem etaleAbelianDirectImageFrobeniusCoherence' :
 variable [HasSheafify X.smallEtaleTopology AddCommGrpCat.{max (u + 1) v}]
   [HasSheafify Y.smallEtaleTopology AddCommGrpCat.{max (u + 1) v}]
 variable [∀ F : X.Etaleᵒᵖ ⥤ AddCommGrpCat.{max (u + 1) v},
-    (smallEtaleBaseChange (absoluteFrobeniusPow X p hX n)).op.HasLeftKanExtension F]
+    (smallEtaleBaseChange (AlgebraicGeometry.absoluteFrobeniusPow X p hX n)).op.HasLeftKanExtension F]
   [∀ F : Y.Etaleᵒᵖ ⥤ AddCommGrpCat.{max (u + 1) v},
-    (smallEtaleBaseChange (absoluteFrobeniusPow Y p hY n)).op.HasLeftKanExtension F]
+    (smallEtaleBaseChange (AlgebraicGeometry.absoluteFrobeniusPow Y p hY n)).op.HasLeftKanExtension F]
 
 /-- **The coefficient coherence in the other order, as an identity of transformations of
 functors.** -/

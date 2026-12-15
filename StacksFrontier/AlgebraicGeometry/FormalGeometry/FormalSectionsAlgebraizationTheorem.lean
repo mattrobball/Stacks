@@ -77,7 +77,7 @@ map `colim_V H⁰(V, F) ⟶ lim_n H⁰(U, F/IⁿF)`, the colimit over the opens 
 @[stacks 0EIF]
 public theorem isIso_comparisonMap_of_formalSectionsHypotheses {A : Type u} [CommRing A]
     [IsNoetherianRing A] (I a : Ideal A) (hIa : I ≤ a)
-    (F : (complementZeroLocus A a : Scheme).Modules) [F.IsCoherent]
+    (F : (complementZeroLocus A a : Scheme).Modules) [(Root.SheafOfModules.IsCoherent F)]
     (h : FormalSectionsHypotheses A I a F) :
     IsIso (comparisonMap A I a F) :=
   isIso_comparisonMap_of_formalSectionsHypotheses_of_completedComplement

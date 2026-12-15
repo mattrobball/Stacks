@@ -58,10 +58,10 @@ variable {A : Type u₁} [Category.{v₁} A] [Abelian A] [HasDerivedCategory A]
 
 /-- An exact functor keeps an object of `D^{≥a}` in `D^{≥a}`, on bounded below derived
 categories. -/
-theorem isGE_mapDerivedCategoryPlus_obj_of_exactFunctor (F : A ⥤ B) [F.Additive]
+theorem _root_.Stacks.CategoryTheory.Functor.isGE_mapDerivedCategoryPlus_obj_of_exactFunctor (F : A ⥤ B) [F.Additive]
     [PreservesFiniteLimits F] [PreservesFiniteColimits F]
     (K : DerivedCategory.Plus A) (a : ℤ) [K.IsGE a] :
-    (F.mapDerivedCategoryPlus.obj K).IsGE a := by
+    ((Stacks.CategoryTheory.Functor.mapDerivedCategoryPlus F).obj K).IsGE a := by
   rw [← DerivedCategory.Plus.isGE_ι_obj_iff]
   change (F.mapDerivedCategory.obj K.obj).IsGE a
   have hK : K.obj.IsGE a := (DerivedCategory.Plus.isGE_ι_obj_iff K a).2 inferInstance
@@ -83,14 +83,14 @@ variable {A : Type u₁} [Category.{v₁} A] [Abelian A] [HasDerivedCategory A]
   (α : 𝟭 (DerivedCategory.Plus A) ⟶ F) [NatTrans.CommShift α ℤ]
 
 /-- The objects of `D⁺(A)` at which `α` is invertible. -/
-private abbrev plusIsoLocus : ObjectProperty (DerivedCategory.Plus A) :=
+private abbrev _root_.Stacks.CategoryTheory.NatTrans.plusIsoLocus : ObjectProperty (DerivedCategory.Plus A) :=
   fun K ↦ IsIso (α.app K)
 
-private instance plusIsoLocus_isClosedUnderIsomorphisms :
-    (plusIsoLocus α).IsClosedUnderIsomorphisms :=
+private instance _root_.Stacks.CategoryTheory.NatTrans.plusIsoLocus_isClosedUnderIsomorphisms :
+    (Stacks.CategoryTheory.NatTrans.plusIsoLocus α).IsClosedUnderIsomorphisms :=
   Stacks.DerivedCategoryComparisons.isIso_app_isClosedUnderIsomorphisms α
 
-private instance plusIsoLocus_isTriangulated : (plusIsoLocus α).IsTriangulated :=
+private instance _root_.Stacks.CategoryTheory.NatTrans.plusIsoLocus_isTriangulated : (Stacks.CategoryTheory.NatTrans.plusIsoLocus α).IsTriangulated :=
   Stacks.DerivedCategoryComparisons.isIso_app_isTriangulated _ _ α
 
 /-- Let `α : 𝟭 ⟶ F` be a shift-compatible natural transformation from the
@@ -98,7 +98,7 @@ identity to a triangulated endofunctor of `D⁺(A)` which carries `D^{≥m}` int
 be an isomorphism-closed class of objects of `A` containing a zero object at which `α` is
 invertible on single objects in degree zero, and let `K` be an object of `D⁺(A)` all of whose
 cohomology lies in `P`. Then `α` is invertible at `K`. -/
-theorem isIso_app_of_isGE_plus
+theorem _root_.Stacks.CategoryTheory.NatTrans.isIso_app_of_isGE_plus
     (hF : ∀ (L : DerivedCategory.Plus A) (m : ℤ), L.IsGE m → (F.obj L).IsGE m)
     (P : ObjectProperty A) [P.ContainsZero] [P.IsClosedUnderIsomorphisms]
     (hsingle : ∀ M : A, P M → IsIso (α.app ((DerivedCategory.Plus.singleFunctor A 0).obj M)))
@@ -114,18 +114,18 @@ theorem isIso_app_of_isGE_plus
   · have hT := DerivedCategory.Plus.TStructure.t.triangleLEGT_distinguished q K
     have hn : a + ((q - a).toNat : ℤ) = q := by omega
     have hcut : IsIso (α.app ((DerivedCategory.Plus.TStructure.t.truncLE q).obj K)) := by
-      refine DerivedCategory.Plus.prop_of_isGE_of_isLE (plusIsoLocus α) a (q - a).toNat _
+      refine Stacks.DerivedCategory.Plus.prop_of_isGE_of_isLE (Stacks.CategoryTheory.NatTrans.plusIsoLocus α) a (q - a).toNat _
         inferInstance ?_ fun p _ _ ↦ ?_
       · rw [hn]
         infer_instance
       · exact hsingle _
-          (DerivedCategory.Plus.prop_homology_truncLE_obj P K q (fun j _ ↦ hK j) p)
+          (Stacks.DerivedCategory.Plus.prop_homology_truncLE_obj P K q (fun j _ ↦ hK j) p)
     have h₁ : IsIso ((DerivedCategory.Plus.homologyFunctor A q).map
         ((DerivedCategory.Plus.TStructure.t.truncLEι q).app K)) :=
-      DerivedCategory.Plus.isIso_homologyMap_truncLEι_app K q q le_rfl
+      Stacks.DerivedCategory.Plus.isIso_homologyMap_truncLEι_app K q q le_rfl
     have h₂ : IsIso ((DerivedCategory.Plus.homologyFunctor A q).map
         (F.map ((DerivedCategory.Plus.TStructure.t.truncLEι q).app K))) :=
-      DerivedCategory.Plus.isIso_homologyMap_mor₁_of_isGE₃
+      Stacks.DerivedCategory.Plus.isIso_homologyMap_mor₁_of_isGE₃
         (F.mapTriangle.obj ((DerivedCategory.Plus.TStructure.t.triangleLEGT q).obj K))
         (F.map_distinguished _ hT) q (q + 1)
         (hF ((DerivedCategory.Plus.TStructure.t.truncGT q).obj K) (q + 1) inferInstance)
@@ -170,27 +170,27 @@ attribute [local instance] commShiftMapDerivedCategoryPlusFactorsh
 /-- The action of `ε_X^{-1}` on bounded below derived categories is triangulated. -/
 theorem isTriangulated_abelianComparisonPullback_mapDerivedCategoryPlus
     (S : CohomologyComparison C) (X : C) :
-    (abelianComparisonPullback S.fineCoverage S.coarseCoverage
-      X).mapDerivedCategoryPlus.IsTriangulated := by
+    (CategoryTheory.Functor.mapDerivedCategoryPlus (abelianComparisonPullback S.fineCoverage S.coarseCoverage
+      X)).IsTriangulated := by
   have hhomotopy : (abelianComparisonPullback S.fineCoverage S.coarseCoverage
       X).mapHomotopyCategoryPlus.IsTriangulated := inferInstance
   have hcomp : ((abelianComparisonPullback S.fineCoverage S.coarseCoverage
       X).mapHomotopyCategoryPlus ⋙ DerivedCategory.Plus.Qh).IsTriangulated :=
     Functor.IsTriangulated.instComp _ _
-  exact Functor.isTriangulated_of_precomp_iso (abelianComparisonPullback S.fineCoverage
-    S.coarseCoverage X).mapDerivedCategoryPlusFactorsh
+  exact Functor.isTriangulated_of_precomp_iso (CategoryTheory.Functor.mapDerivedCategoryPlusFactorsh (abelianComparisonPullback S.fineCoverage
+    S.coarseCoverage X))
 
 /-- The functor `K' ↦ Rε_{X,*}(ε_X^{-1}K')` keeps an object of `D^{≥a}` in `D^{≥a}`. -/
 theorem isGE_derivedComparisonUnitTarget_obj (S : CohomologyComparison C) (X : C)
     (K : DerivedCategory.Plus (AbelianSheaves S.coarseCoverage.toGrothendieck X)) (a : ℤ)
     (hGE : K.IsGE a) :
-    (((abelianComparisonPullback S.fineCoverage S.coarseCoverage X).mapDerivedCategoryPlus ⋙
+    (((CategoryTheory.Functor.mapDerivedCategoryPlus (abelianComparisonPullback S.fineCoverage S.coarseCoverage X)) ⋙
       (abelianComparisonPushforward S.fineCoverage S.coarseCoverage
         S.coarse_le_fine X).rightDerivedFunctorPlus).obj K).IsGE a := by
   have := hGE
-  have hpull := Functor.isGE_mapDerivedCategoryPlus_obj_of_exactFunctor
+  have hpull := CategoryTheory.Functor.isGE_mapDerivedCategoryPlus_obj_of_exactFunctor
     (abelianComparisonPullback S.fineCoverage S.coarseCoverage X) K a
-  exact Functor.isGE_rightDerivedFunctorPlus_obj _ _ a
+  exact CategoryTheory.Functor.isGE_rightDerivedFunctorPlus_obj _ _ a
 
 /-- Assume the vanishing condition `(V_n)` for every `n`. The derived change-of-topology unit
 is invertible at a sheaf of `𝒜'_X` placed in degree zero. -/
@@ -218,9 +218,9 @@ theorem isIso_derivedComparisonUnit_app_of_vanishingCondition (S : CohomologyCom
     (K : DerivedCategory.Plus (AbelianSheaves S.coarseCoverage.toGrothendieck X))
     (hK : ∀ i : ℤ, S.weakSerre X ((DerivedCategory.Plus.homologyFunctor _ i).obj K)) :
     IsIso ((derivedComparisonUnit S X).app K) := by
-  have hwsc : (S.weakSerre X).IsWeakSerreClass := S.weakSerreClass X
+  have hwsc : (CategoryTheory.ObjectProperty.IsWeakSerreClass (S.weakSerre X)) := S.weakSerreClass X
   have hpullTri := isTriangulated_abelianComparisonPullback_mapDerivedCategoryPlus S X
-  exact NatTrans.isIso_app_of_isGE_plus (derivedComparisonUnit S X)
+  exact CategoryTheory.NatTrans.isIso_app_of_isGE_plus (derivedComparisonUnit S X)
     (isGE_derivedComparisonUnitTarget_obj S X) (S.weakSerre X)
     (fun M hM ↦ isIso_derivedComparisonUnit_app_single S hV X M hM) K hK
 

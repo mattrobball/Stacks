@@ -16,11 +16,12 @@ glueing complex of `P = S ⊗[R] N` lying in the kernel of its second map, hence
 * `Rig.SquareZeroLift.GlueDatum.ker_prS`: the kernel of `T → S` is `N T`.
 -/
 
+namespace Stacks
 @[expose] public section
 
 namespace Rig.SquareZeroLift.GlueDatum
 
-open TensorProduct Cech FormalGlueing
+open TensorProduct Cech _root_.Stacks.Root.Cech FormalGlueing
 
 universe u
 
@@ -127,3 +128,4 @@ theorem ker_prS [IsNoetherianRing S] (hNS : N.map (algebraMap R S) = ⊥)
 end Rig.SquareZeroLift.GlueDatum
 
 end
+end Stacks

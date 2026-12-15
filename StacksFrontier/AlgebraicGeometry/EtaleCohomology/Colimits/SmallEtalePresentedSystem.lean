@@ -173,7 +173,7 @@ theorem systemPullbackComp_inv_comp {i j k : Iᵒᵖ} (a : i ⟶ j) (b : j ⟶ k
       (inverseImageIsoPullbackAb (D.map (a ≫ b))).hom ≫
         (etaleAbelianInverseImageCompIso'.{u, u + 1} (D.map a) (D.map b) (D.map (a ≫ b))
           (D.map_comp a b)).hom := by
-  have hhex := Adjunction.leftAdjointUniq_hom_comp_whisker
+  have hhex := CategoryTheory.Adjunction.leftAdjointUniq_hom_comp_whisker
     (smallEtaleAdjunctionAb (D.map b))
     (etaleAbelianInverseImageDirectImageAdj.{u, u + 1} (D.map b))
     (smallEtaleAdjunctionAb (D.map a))
@@ -189,7 +189,7 @@ theorem systemPullbackComp_inv_comp {i j k : Iᵒᵖ} (a : i ⟶ j) (b : j ⟶ k
         (smallEtalePushforwardAbComp' (D.map a) (D.map b) (D.map (a ≫ b)) (D.map_comp a b)))
       (smallEtaleAdjunctionAb (D.map (a ≫ b))) =
       systemPullbackComp D AddCommGrpCat.{u + 1} a b := by
-    rw [Adjunction.leftAdjointUniq_ofNatIsoRight_comp,
+    rw [CategoryTheory.Adjunction.leftAdjointUniq_ofNatIsoRight_comp,
       ← smallEtalePullbackAbComp'_eq_leftAdjointCompIso]
     exact (systemPullbackComp_eq D a b).symm
   have h₂ : Adjunction.leftAdjointUniq
@@ -199,7 +199,7 @@ theorem systemPullbackComp_inv_comp {i j k : Iᵒᵖ} (a : i ⟶ j) (b : j ⟶ k
       (etaleAbelianInverseImageDirectImageAdj.{u, u + 1} (D.map (a ≫ b))) =
       (etaleAbelianInverseImageCompIso'.{u, u + 1} (D.map a) (D.map b) (D.map (a ≫ b))
         (D.map_comp a b)).symm := by
-    refine (Adjunction.leftAdjointUniq_ofNatIsoRight_comp
+    refine (CategoryTheory.Adjunction.leftAdjointUniq_ofNatIsoRight_comp
       (etaleAbelianInverseImageDirectImageAdj.{u, u + 1} (D.map b))
       (etaleAbelianInverseImageDirectImageAdj.{u, u + 1} (D.map a))
       (etaleAbelianInverseImageDirectImageAdj.{u, u + 1} (D.map (a ≫ b)))

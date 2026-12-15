@@ -24,7 +24,8 @@ representation of that functor of points.
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+namespace Stacks
+open _root_.CategoryTheory CategoryTheory.Limits
 
 attribute [local instance] CategoryTheory.uliftCategory
 
@@ -37,10 +38,10 @@ the same functor of points: there is a unique pro-morphism to `G` compatible wit
 isomorphisms, and it has a two-sided inverse. -/
 @[stacks 0G53 "diagonal_uniqueness"]
 public theorem diagonalRepresentation_uniqueUpToIso {C : Type u} [Category.{v} C]
-    (P : Functor ℕ (Functor C (Type v))) (M : ℕ → Functor ℕᵒᵖ C)
+    (P : CategoryTheory.Functor ℕ (CategoryTheory.Functor C (Type v))) (M : ℕ → CategoryTheory.Functor ℕᵒᵖ C)
     (e : ∀ i, P.obj i ≅ Pro.coyonedaColim (liftedInverseSequence (M i)))
     (r : DiagonalRepresentation P M e) {I : Type v} [Category.{v} I]
-    (G : Functor I C) (eG : colimit P ≅ Pro.coyonedaColim G) :
+    (G : CategoryTheory.Functor I C) (eG : colimit P ≅ Pro.coyonedaColim G) :
     ∃! φ : Pro.Hom (liftedInverseSequence r.system) G,
       (∃ ψ : Pro.Hom G (liftedInverseSequence r.system),
         (Pro.homEquiv G (liftedInverseSequence r.system)).symm ψ ≫
@@ -58,3 +59,4 @@ public theorem diagonalRepresentation_uniqueUpToIso {C : Type u} [Category.{v} C
     simpa [Category.assoc] using congrArg (eG.inv ≫ ·) h
 
 end CategoryTheory.Pro
+end Stacks

@@ -137,8 +137,8 @@ end TensorExchange
 
 section EvaluationUnfold
 
-variable {X Y : RingedSite.{u, u, u}}
-  (φ : RingedToposHom (RingedSite.ringedTopos X) (RingedSite.ringedTopos Y))
+variable {X Y : AlgebraicGeometry.RingedSite.{u, u, u}}
+  (φ : AlgebraicGeometry.RingedToposHom (AlgebraicGeometry.RingedSite.ringedTopos X) (AlgebraicGeometry.RingedSite.ringedTopos Y))
   (F G : SheafOfModules.{u} (Tensor.ringSheaf Y.O))
 
 /-- The pulled-back evaluation morphism of Stacks 0GMX written out: the comparison of
@@ -164,9 +164,9 @@ end EvaluationUnfold
 
 section CompComparison
 
-variable {X Y Z : RingedSite.{u, u, u}}
-  (φ : RingedToposHom (RingedSite.ringedTopos X) (RingedSite.ringedTopos Y))
-  (ψ : RingedToposHom (RingedSite.ringedTopos Y) (RingedSite.ringedTopos Z))
+variable {X Y Z : AlgebraicGeometry.RingedSite.{u, u, u}}
+  (φ : AlgebraicGeometry.RingedToposHom (AlgebraicGeometry.RingedSite.ringedTopos X) (AlgebraicGeometry.RingedSite.ringedTopos Y))
+  (ψ : AlgebraicGeometry.RingedToposHom (AlgebraicGeometry.RingedSite.ringedTopos Y) (AlgebraicGeometry.RingedSite.ringedTopos Z))
 
 /-- The comparison `(ψ ∘ φ)^*A ⟶ φ^*ψ^*A` of pullbacks of sheaves of modules along a composite
 of morphisms of ringed topoi, with the two pullbacks applied in turn. -/
@@ -228,8 +228,8 @@ theorem toposPullbackCompComparisonInv_naturality_tensor
         toposPullbackCompComparisonInv φ ψ C =
       (Stacks.Sheaves.RingedToposModules.pullbackModulesCompIso φ.toModulesHom
             ψ.toModulesHom (toposCompHom φ ψ).toModulesHom
-            (RingedToposHom.toModulesHomPushforwardIso φ ψ)
-            (RingedToposHom.fSharpSetComp_toModulesHomPushforwardIso φ ψ)).inv.app
+            (AlgebraicGeometry.RingedToposHom.toModulesHomPushforwardIso φ ψ)
+            (AlgebraicGeometry.RingedToposHom.fSharpSetComp_toModulesHomPushforwardIso φ ψ)).inv.app
           (((Functor.uncurry.obj (Stacks.SheafOfModules.Tensor.sheafTensor Z.O))).obj
             (A, B)) ≫
         ((toposCompHom φ ψ).toModulesHom.pullbackModules).map h :=
@@ -256,8 +256,8 @@ theorem toposPullbackCompComparisonInv_naturality_comp
       (toposPullback φ).map p ≫
         (Stacks.Sheaves.RingedToposModules.pullbackModulesCompIso φ.toModulesHom
               ψ.toModulesHom (toposCompHom φ ψ).toModulesHom
-              (RingedToposHom.toModulesHomPushforwardIso φ ψ)
-              (RingedToposHom.fSharpSetComp_toModulesHomPushforwardIso φ ψ)).inv.app A ≫
+              (AlgebraicGeometry.RingedToposHom.toModulesHomPushforwardIso φ ψ)
+              (AlgebraicGeometry.RingedToposHom.fSharpSetComp_toModulesHomPushforwardIso φ ψ)).inv.app A ≫
           ((toposCompHom φ ψ).toModulesHom.pullbackModules).map h :=
   toposPullbackCompIso_inv_app_naturality φ ψ p h
 
@@ -278,12 +278,12 @@ theorem tensorSheafBifunctor_map_toposPullbackCompComparison_comp_inv
         ((Functor.uncurry.obj (Stacks.SheafOfModules.Tensor.sheafTensor X.O))).map
           (((Stacks.Sheaves.RingedToposModules.pullbackModulesCompIso φ.toModulesHom
               ψ.toModulesHom (toposCompHom φ ψ).toModulesHom
-              (RingedToposHom.toModulesHomPushforwardIso φ ψ)
-              (RingedToposHom.fSharpSetComp_toModulesHomPushforwardIso φ ψ)).inv.app A,
+              (AlgebraicGeometry.RingedToposHom.toModulesHomPushforwardIso φ ψ)
+              (AlgebraicGeometry.RingedToposHom.fSharpSetComp_toModulesHomPushforwardIso φ ψ)).inv.app A,
             (Stacks.Sheaves.RingedToposModules.pullbackModulesCompIso φ.toModulesHom
               ψ.toModulesHom (toposCompHom φ ψ).toModulesHom
-              (RingedToposHom.toModulesHomPushforwardIso φ ψ)
-              (RingedToposHom.fSharpSetComp_toModulesHomPushforwardIso φ ψ)).inv.app B) :
+              (AlgebraicGeometry.RingedToposHom.toModulesHomPushforwardIso φ ψ)
+              (AlgebraicGeometry.RingedToposHom.fSharpSetComp_toModulesHomPushforwardIso φ ψ)).inv.app B) :
             (((φ.toModulesHom.pullbackModules).obj ((ψ.toModulesHom.pullbackModules).obj A),
               (φ.toModulesHom.pullbackModules).obj
                 ((ψ.toModulesHom.pullbackModules).obj B)) :
@@ -360,8 +360,8 @@ theorem toposPullbackCompComparisonInv_naturality_pullbackTensorIso
       (toposPullback φ).map ((pullbackTensorIso ψ.toModulesHom).inv.app (A, B)) ≫
         (Stacks.Sheaves.RingedToposModules.pullbackModulesCompIso φ.toModulesHom
               ψ.toModulesHom (toposCompHom φ ψ).toModulesHom
-              (RingedToposHom.toModulesHomPushforwardIso φ ψ)
-              (RingedToposHom.fSharpSetComp_toModulesHomPushforwardIso φ ψ)).inv.app
+              (AlgebraicGeometry.RingedToposHom.toModulesHomPushforwardIso φ ψ)
+              (AlgebraicGeometry.RingedToposHom.fSharpSetComp_toModulesHomPushforwardIso φ ψ)).inv.app
             (((sheafTensor Z.O).obj A).obj B) ≫
           ((toposCompHom φ ψ).toModulesHom.pullbackModules).map h :=
   toposPullbackCompComparisonInv_naturality_comp φ ψ
@@ -379,8 +379,8 @@ private theorem pullbackTensorIso_inv_app_toposCompHom_cancel
         (toposPullback φ).map ((pullbackTensorIso ψ.toModulesHom).inv.app (A, B)) ≫
         (Stacks.Sheaves.RingedToposModules.pullbackModulesCompIso φ.toModulesHom
           ψ.toModulesHom (toposCompHom φ ψ).toModulesHom
-          (RingedToposHom.toModulesHomPushforwardIso φ ψ)
-          (RingedToposHom.fSharpSetComp_toModulesHomPushforwardIso φ ψ)).inv.app
+          (AlgebraicGeometry.RingedToposHom.toModulesHomPushforwardIso φ ψ)
+          (AlgebraicGeometry.RingedToposHom.fSharpSetComp_toModulesHomPushforwardIso φ ψ)).inv.app
             (((sheafTensor Z.O).obj A).obj B) =
       (pullbackTensorIso (toposCompHom φ ψ).toModulesHom).inv.app (A, B) :=
   cancelWhisker

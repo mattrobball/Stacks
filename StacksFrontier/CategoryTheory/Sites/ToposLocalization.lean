@@ -65,9 +65,10 @@ The `@[stacks 04GZ]` registrations are in
 
 @[expose] public section
 
+namespace Stacks
 namespace MorphismOfTopoi
 
-open CategoryTheory Limits MonoidalCategory CartesianMonoidalCategory
+open _root_.CategoryTheory Limits MonoidalCategory CartesianMonoidalCategory
 universe v u
 variable {E : Type u} [Category.{v} E] [CartesianMonoidalCategory E]
 
@@ -101,3 +102,4 @@ def overLocalizationShriek (F : E) {p : Over F ⥤ E} (adj : toOver F ⊣ p) :
   forgetAdjToOver F
 
 end MorphismOfTopoi
+end Stacks

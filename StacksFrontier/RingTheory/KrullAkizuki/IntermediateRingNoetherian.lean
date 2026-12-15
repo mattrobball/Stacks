@@ -64,6 +64,7 @@ domain.  The setup links $R$, $K$ and $L$ via `IsScalarTower R K L`, so that the
 map $R \to L$ factors through $K$.
 -/
 
+namespace Stacks
 @[expose] public section
 
 /-! ## Auxiliary lemmas (Stacks 00PG decomposition)
@@ -766,3 +767,4 @@ theorem krull_akizuki
   exact Submodule.fg_of_fg_map_of_fg_inf_ker J'.mkQ hquot hk
 
 end
+end Stacks

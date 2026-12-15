@@ -68,9 +68,10 @@ stalks of the structure morphism.
 * [Stacks Project, Tag 024Y](https://stacks.math.columbia.edu/tag/024Y)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open AlgebraicGeometry CategoryTheory MvPolynomial Algebra
+open _root_.AlgebraicGeometry CategoryTheory MvPolynomial _root_.Algebra
 
 universe u
 
@@ -88,10 +89,10 @@ public noncomputable def jacobianDet (v : Fin n → MvPolynomial (Fin n) R) :
 /-- The Jacobian of the naive pre-submersive presentation of a square polynomial quotient is the
 class of the Jacobian determinant. -/
 private theorem jacobian_naive (v : Fin n → MvPolynomial (Fin n) R) :
-    (PreSubmersivePresentation.naive (v := v) id Function.injective_id).jacobian
+    (PreSubmersivePresentation.naive (v := v) _root_.id Function.injective_id).jacobian
       = Ideal.Quotient.mk (Ideal.span (Set.range v)) (jacobianDet v) := by
   classical
-  have hval : (PreSubmersivePresentation.naive (v := v) id Function.injective_id).val
+  have hval : (PreSubmersivePresentation.naive (v := v) _root_.id Function.injective_id).val
       = fun i => Ideal.Quotient.mk (Ideal.span (Set.range v)) (X i) :=
     funext fun i => by
       simp [PreSubmersivePresentation.naive_toPresentation, Presentation.naive_toGenerators]
@@ -99,7 +100,7 @@ private theorem jacobian_naive (v : Fin n → MvPolynomial (Fin n) R) :
       (fun i => Ideal.Quotient.mk (Ideal.span (Set.range v)) (X i)) :
         MvPolynomial (Fin n) R →ₐ[R] _) = Ideal.Quotient.mkₐ R _ := by
     apply MvPolynomial.algHom_ext; intro i; simp
-  have hM : (PreSubmersivePresentation.naive (v := v) id Function.injective_id).jacobiMatrix
+  have hM : (PreSubmersivePresentation.naive (v := v) _root_.id Function.injective_id).jacobiMatrix
       = (Matrix.of fun i j => (MvPolynomial.pderiv j) (v i)).transpose :=
     Matrix.ext fun i j => by
       rw [PreSubmersivePresentation.jacobiMatrix_naive]; rfl
@@ -121,7 +122,7 @@ public theorem etale_away_jacobianDet (v : Fin n → MvPolynomial (Fin n) R)
   let d : MvPolynomial (Fin n) R ⧸ Ideal.span (Set.range v) :=
     Ideal.Quotient.mk (Ideal.span (Set.range v)) (jacobianDet v)
   let P : PreSubmersivePresentation R (MvPolynomial (Fin n) R ⧸ Ideal.span (Set.range v))
-      (Fin n) (Fin n) := PreSubmersivePresentation.naive id Function.injective_id
+      (Fin n) (Fin n) := PreSubmersivePresentation.naive _root_.id Function.injective_id
   let Q : PreSubmersivePresentation (MvPolynomial (Fin n) R ⧸ Ideal.span (Set.range v)) T
       Unit Unit := PreSubmersivePresentation.localizationAway T d
   let _ : Algebra R T :=
@@ -161,7 +162,7 @@ variable {m : ℕ}
 /-- A matrix over a field whose rank is its number of columns has a selection of that many of its
 rows with nonzero determinant. -/
 private theorem exists_rows_det_ne_zero {K : Type*} [Field K] (M : Matrix (Fin m) (Fin n) K)
-    (h : M.rank = n) : ∃ rows : Fin n → Fin m, (M.submatrix rows id).det ≠ 0 := by
+    (h : M.rank = n) : ∃ rows : Fin n → Fin m, (M.submatrix rows _root_.id).det ≠ 0 := by
   classical
   have hdim : Module.finrank K (Submodule.span K (Set.range M.row)) = n :=
     M.finrank_span_range_row.trans h
@@ -169,7 +170,7 @@ private theorem exists_rows_det_ne_zero {K : Type*} [Field K] (M : Matrix (Fin m
   let e : Fin n ≃ Fin (Module.finrank K (Submodule.span K (Set.range M.row))) := finCongr hdim.symm
   refine ⟨fun i => Classical.choose (hw (e i)),
     Matrix.nonsingular_iff_det_ne_zero.1 (Matrix.Nonsingular.of_linearIndependent_row ?_)⟩
-  have hrow : (M.submatrix (fun i => Classical.choose (hw (e i))) id).row = fun i => w (e i) :=
+  have hrow : (M.submatrix (fun i => Classical.choose (hw (e i))) _root_.id).row = fun i => w (e i) :=
     funext fun i => Classical.choose_spec (hw (e i))
   rw [hrow]
   exact hli.comp e e.injective
@@ -378,3 +379,4 @@ end FullRankJacobianSituation
 end AlgebraicGeometry
 
 end
+end Stacks

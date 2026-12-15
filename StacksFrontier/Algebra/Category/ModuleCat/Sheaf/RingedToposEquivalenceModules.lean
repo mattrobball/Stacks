@@ -25,9 +25,11 @@ In the namespace `AlgebraicGeometry.RingedToposHom`:
 
 @[expose] public noncomputable section
 
-open CategoryTheory
+namespace Stacks
+open _root_.CategoryTheory
 
 namespace AlgebraicGeometry.RingedToposHom
+open scoped _root_.AlgebraicGeometry
 
 universe v u w v' u' w'
 
@@ -65,3 +67,4 @@ instance isEquivalence_pullbackModules_of_isEquivalence_ringedToposEquivalenceMo
   (pullbackAdjPushforwardModules f).isEquivalence_left_of_isEquivalence_right
 
 end AlgebraicGeometry.RingedToposHom
+end Stacks

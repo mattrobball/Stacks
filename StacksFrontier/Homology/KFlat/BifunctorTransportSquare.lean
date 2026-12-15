@@ -37,12 +37,14 @@ are compared with the transport along `P` by `derivedTransportIso_comp_app`, so 
 is checked on the derived categories directly.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 open scoped CategoryTheory.Prod
 
 namespace CochainComplex.KFlatBifunctor
+open scoped _root_.CochainComplex
 
 
 /-- The arrow algebra behind `tensorComparisonCompatible_derivedTransportProdIso`, in a bare
@@ -268,8 +270,8 @@ theorem tensorComparisonCompatible_derivedTransportProdIso
           (εB (L.obj a) (L.obj b)).hom)
     (M N : DerivedCategory C₁) :
     Stacks.AffineProjectionFormula.TensorComparisonCompatible
-      (Functor.mapDerivedCategoryCompIsoOfIso cT).symm
-      (Functor.mapDerivedCategoryCompIsoOfIso cL).symm
+      (CategoryTheory.Functor.mapDerivedCategoryCompIsoOfIso cT).symm
+      (CategoryTheory.Functor.mapDerivedCategoryCompIsoOfIso cL).symm
       (Functor.uncurry.obj (derivedBifunctor F₁)) (Functor.uncurry.obj (derivedBifunctor F₂))
       (Functor.uncurry.obj (derivedBifunctor F₃)) (Functor.uncurry.obj (derivedBifunctor F₄))
       (derivedTransportProdIso F₁ F₃ L εL hεL₁ hεL₂ hL₁ hL₂).hom
@@ -301,9 +303,9 @@ theorem tensorComparisonCompatible_derivedTransportProdIso
     Iso.symm_inv, derivedTransportProdIso_hom_app, Functor.uncurry_obj_map, Functor.comp_obj,
     Functor.prod_obj, Functor.uncurry_obj_obj]
   exact square_chain (derivedBifunctor F₄) _ _ _ _ _ _
-    (Functor.mapDerivedCategoryCompIsoOfIso cL |>.app M)
-    (Functor.mapDerivedCategoryCompIsoOfIso cL |>.app N) _
-    (Functor.mapDerivedCategoryCompIsoOfIso cL |>.app (((derivedBifunctor F₁).obj M).obj N)) _ h₁ h₂
+    (CategoryTheory.Functor.mapDerivedCategoryCompIsoOfIso cL |>.app M)
+    (CategoryTheory.Functor.mapDerivedCategoryCompIsoOfIso cL |>.app N) _
+    (CategoryTheory.Functor.mapDerivedCategoryCompIsoOfIso cL |>.app (((derivedBifunctor F₁).obj M).obj N)) _ h₁ h₂
 
 end Compatible
 
@@ -312,3 +314,4 @@ end Square
 end CochainComplex.KFlatBifunctor
 
 end
+end Stacks

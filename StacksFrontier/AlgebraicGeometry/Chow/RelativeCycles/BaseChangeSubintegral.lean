@@ -133,22 +133,22 @@ theorem baseChangeFamily_eq_baseChangeFamilyOfResidueIso
   refine Subtype.ext (Function.locallyFinsuppWithin.ext fun x => ?_)
   by_cases hdim : relativeDimension (fieldChowSituation (S'.residueField t)).dimensionFunction
       ((pullback.snd f g).fiberToSpecResidueField t) x = (r : ℤ)
-  · have hiso : IsIso (restrictedFiberMap f (pullback.snd f g) (pullback.fst f g) g
+  · have hiso : IsIso (AlgebraicGeometry.restrictedFiberMap f (pullback.snd f g) (pullback.fst f g) g
         pullback.condition t) :=
       @AlgebraicGeometry.isIso_baseChangeFiberMap _ _ _ f g t (hres t)
     have hweight : flatPullbackWeight (fieldChowSituation (S'.residueField t))
         ((pullback.snd f g).fiberToSpecResidueField t)
-        (restrictedFiberMap f (pullback.snd f g) (pullback.fst f g) g pullback.condition t)
+        (AlgebraicGeometry.restrictedFiberMap f (pullback.snd f g) (pullback.fst f g) g pullback.condition t)
         (r : ℤ) x = 1 :=
       flatPullbackWeight_of_isOpenImmersion (fieldChowSituation (S'.residueField t))
         ((pullback.snd f g).fiberToSpecResidueField t) _ (r : ℤ) x hdim
     have hleft : (baseChangeFamily f g r α t : AlgebraicCycle ((pullback.snd f g).fiber t) ℤ) x =
         (α (g t) : AlgebraicCycle (f.fiber (g t)) ℤ)
-            (restrictedFiberMap f (pullback.snd f g) (pullback.fst f g) g
+            (AlgebraicGeometry.restrictedFiberMap f (pullback.snd f g) (pullback.fst f g) g
               pullback.condition t x) *
           flatPullbackWeight (fieldChowSituation (S'.residueField t))
             ((pullback.snd f g).fiberToSpecResidueField t)
-            (restrictedFiberMap f (pullback.snd f g) (pullback.fst f g) g pullback.condition t)
+            (AlgebraicGeometry.restrictedFiberMap f (pullback.snd f g) (pullback.fst f g) g pullback.condition t)
             (r : ℤ) x :=
       baseChangeFamily_apply f g r α t x
     rw [hleft, hweight, mul_one, baseChangeFamilyOfResidueIso_apply f g hres r α t x]
@@ -178,46 +178,46 @@ over `t` induced by the projection to `X ×_S S'`, followed by the morphism of f
 the projection to `X`, to the morphism of fibres induced by the projection to `X` of the direct
 base change. -/
 theorem restrictedFiberMap_comp_restrictedFiberMap (t : T) :
-    restrictedFiberMap (pullback.snd f g) (pullback.snd (pullback.snd f g) h')
+    AlgebraicGeometry.restrictedFiberMap (pullback.snd f g) (pullback.snd (pullback.snd f g) h')
           (pullback.fst (pullback.snd f g) h') h' pullback.condition t ≫
-        restrictedFiberMap f (pullback.snd f g) (pullback.fst f g) g pullback.condition (h' t) =
+        AlgebraicGeometry.restrictedFiberMap f (pullback.snd f g) (pullback.fst f g) g pullback.condition (h' t) =
       fiberRestrict (pullback.snd f (h' ≫ g)) (pullback.snd (pullback.snd f g) h')
           (pullbackLeftPullbackSndIso f g h').hom
           (pullbackLeftPullbackSndIso_hom_snd f g h') t ≫
-        restrictedFiberMap f (pullback.snd f (h' ≫ g)) (pullback.fst f (h' ≫ g)) (h' ≫ g)
+        AlgebraicGeometry.restrictedFiberMap f (pullback.snd f (h' ≫ g)) (pullback.fst f (h' ≫ g)) (h' ≫ g)
           pullback.condition t := by
-  have hL₁ : (restrictedFiberMap (pullback.snd f g) (pullback.snd (pullback.snd f g) h')
+  have hL₁ : (AlgebraicGeometry.restrictedFiberMap (pullback.snd f g) (pullback.snd (pullback.snd f g) h')
           (pullback.fst (pullback.snd f g) h') h' pullback.condition t ≫
-        restrictedFiberMap f (pullback.snd f g) (pullback.fst f g) g pullback.condition (h' t)) ≫
+        AlgebraicGeometry.restrictedFiberMap f (pullback.snd f g) (pullback.fst f g) g pullback.condition (h' t)) ≫
       f.fiberι (g (h' t)) =
       ((pullback.snd (pullback.snd f g) h').fiberι t ≫
         pullback.fst (pullback.snd f g) h') ≫ pullback.fst f g := by
-    rw [Category.assoc, restrictedFiberMap_fiberι, ← Category.assoc, restrictedFiberMap_fiberι]
+    rw [Category.assoc, AlgebraicGeometry.restrictedFiberMap_fiberι, ← Category.assoc, AlgebraicGeometry.restrictedFiberMap_fiberι]
   have hR₁ : (fiberRestrict (pullback.snd f (h' ≫ g)) (pullback.snd (pullback.snd f g) h')
           (pullbackLeftPullbackSndIso f g h').hom
           (pullbackLeftPullbackSndIso_hom_snd f g h') t ≫
-        restrictedFiberMap f (pullback.snd f (h' ≫ g)) (pullback.fst f (h' ≫ g)) (h' ≫ g)
+        AlgebraicGeometry.restrictedFiberMap f (pullback.snd f (h' ≫ g)) (pullback.fst f (h' ≫ g)) (h' ≫ g)
           pullback.condition t) ≫ f.fiberι ((h' ≫ g) t) =
       ((pullback.snd (pullback.snd f g) h').fiberι t ≫
         pullback.fst (pullback.snd f g) h') ≫ pullback.fst f g := by
-    rw [Category.assoc, restrictedFiberMap_fiberι, ← Category.assoc, fiberRestrict_fiberι,
+    rw [Category.assoc, AlgebraicGeometry.restrictedFiberMap_fiberι, ← Category.assoc, fiberRestrict_fiberι,
       Category.assoc, pullbackLeftPullbackSndIso_hom_fst, ← Category.assoc]
-  have hL₂ : (restrictedFiberMap (pullback.snd f g) (pullback.snd (pullback.snd f g) h')
+  have hL₂ : (AlgebraicGeometry.restrictedFiberMap (pullback.snd f g) (pullback.snd (pullback.snd f g) h')
           (pullback.fst (pullback.snd f g) h') h' pullback.condition t ≫
-        restrictedFiberMap f (pullback.snd f g) (pullback.fst f g) g pullback.condition (h' t)) ≫
+        AlgebraicGeometry.restrictedFiberMap f (pullback.snd f g) (pullback.fst f g) g pullback.condition (h' t)) ≫
       f.fiberToSpecResidueField (g (h' t)) =
       ((pullback.snd (pullback.snd f g) h').fiberToSpecResidueField t ≫
         Spec.map (h'.residueFieldMap t)) ≫ Spec.map (g.residueFieldMap (h' t)) := by
-    rw [Category.assoc, restrictedFiberMap_comp_fiberToSpecResidueField, ← Category.assoc,
-      restrictedFiberMap_comp_fiberToSpecResidueField]
+    rw [Category.assoc, AlgebraicGeometry.restrictedFiberMap_comp_fiberToSpecResidueField, ← Category.assoc,
+      AlgebraicGeometry.restrictedFiberMap_comp_fiberToSpecResidueField]
   have hR₂ : (fiberRestrict (pullback.snd f (h' ≫ g)) (pullback.snd (pullback.snd f g) h')
           (pullbackLeftPullbackSndIso f g h').hom
           (pullbackLeftPullbackSndIso_hom_snd f g h') t ≫
-        restrictedFiberMap f (pullback.snd f (h' ≫ g)) (pullback.fst f (h' ≫ g)) (h' ≫ g)
+        AlgebraicGeometry.restrictedFiberMap f (pullback.snd f (h' ≫ g)) (pullback.fst f (h' ≫ g)) (h' ≫ g)
           pullback.condition t) ≫ f.fiberToSpecResidueField ((h' ≫ g) t) =
       ((pullback.snd (pullback.snd f g) h').fiberToSpecResidueField t ≫
         Spec.map (h'.residueFieldMap t)) ≫ Spec.map (g.residueFieldMap (h' t)) := by
-    rw [Category.assoc, restrictedFiberMap_comp_fiberToSpecResidueField, ← Category.assoc,
+    rw [Category.assoc, AlgebraicGeometry.restrictedFiberMap_comp_fiberToSpecResidueField, ← Category.assoc,
       fiberRestrict_fiberToSpecResidueField,
       (congrArg Spec.map (Scheme.residueFieldMap_comp h' g t)).trans (Spec.map_comp _ _)]
     exact (Category.assoc _ _ _).symm
@@ -243,23 +243,23 @@ theorem baseChangeFamily_baseChangeFamily
   have hu₁ := isIso_fiberRestrict_of_isIso (pullback.snd f (h' ≫ g))
     (pullback.snd (pullback.snd f g) h') (pullbackLeftPullbackSndIso f g h').hom
     (pullbackLeftPullbackSndIso_hom_snd f g h') t
-  have hu₀ : IsIso (restrictedFiberMap f (pullback.snd f g) (pullback.fst f g) g
+  have hu₀ : IsIso (AlgebraicGeometry.restrictedFiberMap f (pullback.snd f g) (pullback.fst f g) g
       pullback.condition (h' t)) :=
     @AlgebraicGeometry.isIso_baseChangeFiberMap _ _ _ f g (h' t) (hres (h' t))
   refine Subtype.ext (Function.locallyFinsuppWithin.ext fun y => ?_)
   have hweight := flatPullbackWeight_eq_of_isIso (fieldChowSituation (T.residueField t))
     ((pullback.snd (pullback.snd f g) h').fiberToSpecResidueField t)
     ((pullback.snd f (h' ≫ g)).fiberToSpecResidueField t)
-    (restrictedFiberMap f (pullback.snd f g) (pullback.fst f g) g pullback.condition (h' t))
+    (AlgebraicGeometry.restrictedFiberMap f (pullback.snd f g) (pullback.fst f g) g pullback.condition (h' t))
     (fiberRestrict (pullback.snd f (h' ≫ g)) (pullback.snd (pullback.snd f g) h')
       (pullbackLeftPullbackSndIso f g h').hom
       (pullbackLeftPullbackSndIso_hom_snd f g h') t)
     (fiberRestrict_fiberToSpecResidueField (pullback.snd f (h' ≫ g))
       (pullback.snd (pullback.snd f g) h') (pullbackLeftPullbackSndIso f g h').hom
       (pullbackLeftPullbackSndIso_hom_snd f g h') t)
-    (restrictedFiberMap (pullback.snd f g) (pullback.snd (pullback.snd f g) h')
+    (AlgebraicGeometry.restrictedFiberMap (pullback.snd f g) (pullback.snd (pullback.snd f g) h')
       (pullback.fst (pullback.snd f g) h') h' pullback.condition t)
-    (restrictedFiberMap f (pullback.snd f (h' ≫ g)) (pullback.fst f (h' ≫ g)) (h' ≫ g)
+    (AlgebraicGeometry.restrictedFiberMap f (pullback.snd f (h' ≫ g)) (pullback.fst f (h' ≫ g)) (h' ≫ g)
       pullback.condition t)
     (restrictedFiberMap_comp_restrictedFiberMap f g h' t) (r : ℤ) y
   have hpt := congrArg
@@ -269,11 +269,11 @@ theorem baseChangeFamily_baseChangeFamily
         AlgebraicCycle ((pullback.snd (pullback.snd f g) h').fiber t) ℤ) y =
       (baseChangeFamily f g r α (h' t) :
             AlgebraicCycle ((pullback.snd f g).fiber (h' t)) ℤ)
-          (restrictedFiberMap (pullback.snd f g) (pullback.snd (pullback.snd f g) h')
+          (AlgebraicGeometry.restrictedFiberMap (pullback.snd f g) (pullback.snd (pullback.snd f g) h')
             (pullback.fst (pullback.snd f g) h') h' pullback.condition t y) *
         flatPullbackWeight (fieldChowSituation (T.residueField t))
           ((pullback.snd (pullback.snd f g) h').fiberToSpecResidueField t)
-          (restrictedFiberMap (pullback.snd f g) (pullback.snd (pullback.snd f g) h')
+          (AlgebraicGeometry.restrictedFiberMap (pullback.snd f g) (pullback.snd (pullback.snd f g) h')
             (pullback.fst (pullback.snd f g) h') h' pullback.condition t) (r : ℤ) y :=
     baseChangeFamily_apply (pullback.snd f g) h' r (baseChangeFamily f g r α) t y
   have hRHS : (baseChangeFamily f (h' ≫ g) r α t :
@@ -282,14 +282,14 @@ theorem baseChangeFamily_baseChangeFamily
         (pullbackLeftPullbackSndIso f g h').hom
         (pullbackLeftPullbackSndIso_hom_snd f g h') t y) =
       (α ((h' ≫ g) t) : AlgebraicCycle (f.fiber ((h' ≫ g) t)) ℤ)
-          ((restrictedFiberMap f (pullback.snd f (h' ≫ g)) (pullback.fst f (h' ≫ g)) (h' ≫ g)
+          ((AlgebraicGeometry.restrictedFiberMap f (pullback.snd f (h' ≫ g)) (pullback.fst f (h' ≫ g)) (h' ≫ g)
             pullback.condition t)
             (fiberRestrict (pullback.snd f (h' ≫ g)) (pullback.snd (pullback.snd f g) h')
               (pullbackLeftPullbackSndIso f g h').hom
               (pullbackLeftPullbackSndIso_hom_snd f g h') t y)) *
         flatPullbackWeight (fieldChowSituation (T.residueField t))
           ((pullback.snd f (h' ≫ g)).fiberToSpecResidueField t)
-          (restrictedFiberMap f (pullback.snd f (h' ≫ g)) (pullback.fst f (h' ≫ g)) (h' ≫ g)
+          (AlgebraicGeometry.restrictedFiberMap f (pullback.snd f (h' ≫ g)) (pullback.fst f (h' ≫ g)) (h' ≫ g)
             pullback.condition t) (r : ℤ)
           (fiberRestrict (pullback.snd f (h' ≫ g)) (pullback.snd (pullback.snd f g) h')
             (pullbackLeftPullbackSndIso f g h').hom
@@ -302,7 +302,7 @@ theorem baseChangeFamily_baseChangeFamily
       (α ((h' ≫ g) t) : AlgebraicCycle (f.fiber ((h' ≫ g) t)) ℤ) z *
         flatPullbackWeight (fieldChowSituation (T.residueField t))
           ((pullback.snd f (h' ≫ g)).fiberToSpecResidueField t)
-          (restrictedFiberMap f (pullback.snd f (h' ≫ g)) (pullback.fst f (h' ≫ g)) (h' ≫ g)
+          (AlgebraicGeometry.restrictedFiberMap f (pullback.snd f (h' ≫ g)) (pullback.fst f (h' ≫ g)) (h' ≫ g)
             pullback.condition t) (r : ℤ)
           (fiberRestrict (pullback.snd f (h' ≫ g)) (pullback.snd (pullback.snd f g) h')
             (pullbackLeftPullbackSndIso f g h').hom
@@ -335,7 +335,7 @@ private theorem specializationCycle_baseChangeFamily_iff {R : Type u} [CommRing 
 
 section Main
 
-variable [IsLocallyNoetherian S] [IsLocallyNoetherian S'] [UniversalHomeomorphism g]
+variable [IsLocallyNoetherian S] [IsLocallyNoetherian S'] [AlgebraicGeometry.UniversalHomeomorphism g]
 
 /-- A family of `r`-cycles on the fibres of `X/S` is a relative `r`-cycle if and only if its base
 change along a universal homeomorphism `g : S' ⟶ S` inducing isomorphisms on all residue fields
@@ -351,8 +351,8 @@ theorem isRelativeCycle_baseChangeFamily_iff
       IsRelativeCycle (pullback.snd f g) r (baseChangeFamily f g r α) := by
   refine ⟨fun hα R _ _ _ h' ↦ ?_, fun hβ R _ _ _ h ↦ ?_⟩
   · exact (specializationCycle_baseChangeFamily_iff f g hres r α h').2 (hα R (h' ≫ g))
-  · obtain ⟨h', rfl⟩ := exists_comp_eq_of_isSeminormal g hres h
-      (isSeminormal_spec_of_isDiscreteValuationRing R)
+  · obtain ⟨h', rfl⟩ := AlgebraicGeometry.exists_comp_eq_of_isSeminormal g hres h
+      (AlgebraicGeometry.isSeminormal_spec_of_isDiscreteValuationRing R)
     exact (specializationCycle_baseChangeFamily_iff f g hres r α h').1 (hβ R h')
 
 /-- **Stacks Project, Lemma 0H5G.** Let `g : S' ⟶ S` be a universal homeomorphism of locally
@@ -364,24 +364,24 @@ def relativeCyclesAddEquivOfUniversalHomeomorphism
     (hres : ∀ t : S', IsIso (g.residueFieldMap t)) (r : ℕ) :
     ↥(relativeCycles f r) ≃+ ↥(relativeCycles (pullback.snd f g) r) where
   toFun α := ⟨baseChangeFamilyOfCyclesAddEquiv f g
-    (bijective_base_of_universalHomeomorphism g) hres r α.val, by
+    (AlgebraicGeometry.bijective_base_of_universalHomeomorphism g) hres r α.val, by
       rw [baseChangeFamilyOfCyclesAddEquiv_eq_baseChangeFamily f g
-        (bijective_base_of_universalHomeomorphism g) hres r α.val]
+        (AlgebraicGeometry.bijective_base_of_universalHomeomorphism g) hres r α.val]
       exact (isRelativeCycle_baseChangeFamily_iff f g hres r α.val).mp α.property⟩
   invFun β := ⟨(baseChangeFamilyOfCyclesAddEquiv f g
-    (bijective_base_of_universalHomeomorphism g) hres r).symm β.val, by
+    (AlgebraicGeometry.bijective_base_of_universalHomeomorphism g) hres r).symm β.val, by
       refine (isRelativeCycle_baseChangeFamily_iff f g hres r _).mpr ?_
       rw [← baseChangeFamilyOfCyclesAddEquiv_eq_baseChangeFamily f g
-          (bijective_base_of_universalHomeomorphism g) hres r,
+          (AlgebraicGeometry.bijective_base_of_universalHomeomorphism g) hres r,
         (baseChangeFamilyOfCyclesAddEquiv f g
-          (bijective_base_of_universalHomeomorphism g) hres r).apply_symm_apply]
+          (AlgebraicGeometry.bijective_base_of_universalHomeomorphism g) hres r).apply_symm_apply]
       exact β.property⟩
   left_inv α := Subtype.ext ((baseChangeFamilyOfCyclesAddEquiv f g
-    (bijective_base_of_universalHomeomorphism g) hres r).symm_apply_apply α.val)
+    (AlgebraicGeometry.bijective_base_of_universalHomeomorphism g) hres r).symm_apply_apply α.val)
   right_inv β := Subtype.ext ((baseChangeFamilyOfCyclesAddEquiv f g
-    (bijective_base_of_universalHomeomorphism g) hres r).apply_symm_apply β.val)
+    (AlgebraicGeometry.bijective_base_of_universalHomeomorphism g) hres r).apply_symm_apply β.val)
   map_add' α β := Subtype.ext (map_add (baseChangeFamilyOfCyclesAddEquiv f g
-    (bijective_base_of_universalHomeomorphism g) hres r) α.val β.val)
+    (AlgebraicGeometry.bijective_base_of_universalHomeomorphism g) hres r) α.val β.val)
 
 /-- **Stacks Project, Lemma 0H5G.** The additive equivalence of relative `r`-cycles attached to a
 universal homeomorphism inducing isomorphisms on all residue fields is base change: the family of
@@ -392,7 +392,7 @@ theorem relativeCyclesAddEquivOfUniversalHomeomorphism_coe
     (relativeCyclesAddEquivOfUniversalHomeomorphism f g hres r α).val =
       baseChangeFamily f g r α.val :=
   baseChangeFamilyOfCyclesAddEquiv_eq_baseChangeFamily f g
-    (bijective_base_of_universalHomeomorphism g) hres r α.val
+    (AlgebraicGeometry.bijective_base_of_universalHomeomorphism g) hres r α.val
 
 end Main
 

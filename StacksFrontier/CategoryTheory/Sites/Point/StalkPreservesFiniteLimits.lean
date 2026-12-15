@@ -57,6 +57,7 @@ do not, and go through `ColimFiniteLimits.colim_preservesFiniteLimits` instead.
   Stacks 00Y5 rather than Mathlib's points; see the implementation notes.
 -/
 
+namespace Stacks
 open CategoryTheory CategoryTheory.Limits
 
 universe w v u
@@ -367,3 +368,4 @@ theorem presheafStalk_preservesFiniteColimits :
     PreservesFiniteColimits (p.presheafFiber (A := Type w)) := by
   have := presheafStalk_preservesColimits.{w} p
   exact PreservesColimitsOfSize.preservesFiniteColimits (p.presheafFiber (A := Type w))
+end Stacks

@@ -142,7 +142,7 @@ def truncGELECompHomologyIso (p : ℤ) :
   haveI hπ : ∀ X : DerivedCategory A, IsIso ((DerivedCategory.homologyFunctor A p).map
       ((DerivedCategory.TStructure.t.truncGEπ p).app
         ((DerivedCategory.TStructure.t.truncLE p).obj X))) :=
-    fun X => DerivedCategory.isIso_homologyMap_truncGEπ_app p p le_rfl _
+    fun X => Root.DerivedCategory.isIso_homologyMap_truncGEπ_app p p le_rfl _
   haveI hι : ∀ X : DerivedCategory A, IsIso ((DerivedCategory.homologyFunctor A p).map
       ((DerivedCategory.TStructure.t.truncLEι p).app X)) :=
     fun X => isIso_homologyMap_truncLEι_app p p le_rfl X
@@ -217,7 +217,7 @@ def homologyTruncLTGEIso (a : ℤ) (X : DerivedCategory A) :
       (DerivedCategory.homologyFunctor A a).obj X :=
   have h₁ := isIso_homologyMap_truncLTι_app (a + 1) a (by omega)
     ((DerivedCategory.TStructure.t.truncGE a).obj X)
-  have h₂ := DerivedCategory.isIso_homologyMap_truncGEπ_app a a le_rfl X
+  have h₂ := Root.DerivedCategory.isIso_homologyMap_truncGEπ_app a a le_rfl X
   @asIso _ _ _ _ _ h₁ ≪≫ (@asIso _ _ _ _ _ h₂).symm
 
 /-- **The one-step interval truncation is a single cohomology object.** The interval truncation

@@ -64,9 +64,10 @@ The opposite direction — from the source to the target — is
 `AlgebraicGeometry.Space.finite_irreducibleComponents_of_denseRange` for a map of dense range.
 -/
 
+namespace Stacks
 @[expose] public section
 
-open TopologicalSpace
+open _root_.TopologicalSpace
 
 universe u
 
@@ -82,6 +83,7 @@ theorem Set.Finite.irreducibleComponents_of_dense {X : Type*} [TopologicalSpace 
     (Set.toFinite _)
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- **Finiteness of the set of irreducible components passes from the target of a quasi-finite
 morphism to its source when the inverse image of the generic points is dense.** Let `f : Y ⟶ X`
@@ -94,12 +96,13 @@ with a finite dense subset has finitely many irreducible components.
 
 Density is not automatic for a finite surjective morphism of finite presentation, and without it
 the conclusion fails; see the module documentation. -/
-theorem finite_irreducibleComponents_of_dense_preimage_genericPoints {X Y : Scheme.{u}}
-    (f : Y ⟶ X) [LocallyQuasiFinite f] [QuasiCompact f]
+theorem finite_irreducibleComponents_of_dense_preimage_genericPoints {X Y : AlgebraicGeometry.Scheme.{u}}
+    (f : Y ⟶ X) [AlgebraicGeometry.LocallyQuasiFinite f] [AlgebraicGeometry.QuasiCompact f]
     (hX : (irreducibleComponents X).Finite) (hdense : Dense (f ⁻¹' genericPoints X)) :
     (irreducibleComponents Y).Finite :=
-  (f.finite_preimage (genericPoints.finite hX)).irreducibleComponents_of_dense hdense
+  (Set.Finite.irreducibleComponents_of_dense (f.finite_preimage (genericPoints.finite hX)) hdense)
 
 end AlgebraicGeometry
 
 end
+end Stacks

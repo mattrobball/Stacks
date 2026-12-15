@@ -147,7 +147,7 @@ theorem jointlyLocallyInhabited_of_isLocallySurjective_sigmaDesc {G : I → Shea
     (hc : Sheaf.IsLocallySurjective (Sigma.desc c)) :
     JointlyLocallyInhabited J G := by
   intro U
-  obtain ⟨T, hT, hTsec⟩ := Sheaf.exists_sieve_of_isLocallySurjective_sigmaDesc c hc
+  obtain ⟨T, hT, hTsec⟩ := CategoryTheory.Sheaf.exists_sieve_of_isLocallySurjective_sigmaDesc c hc
     (nonempty_sections_of_isTerminal J hY (op U)).some
   refine J.superset_covering (fun {V} g hg => ?_) hT
   obtain ⟨i, t, -⟩ := hTsec g hg

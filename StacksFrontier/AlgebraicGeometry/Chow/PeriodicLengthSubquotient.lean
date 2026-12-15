@@ -41,6 +41,7 @@ outside its own module and cannot be used here, and widening its interface is no
 business. The proof follows the public analogue in the parallel `Stacks.Chow` development.
 -/
 
+namespace Stacks
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits
@@ -157,3 +158,4 @@ theorem hasFiniteLengthHomology_restrict_of_stable
 end AlgebraicGeometry
 
 end
+end Stacks

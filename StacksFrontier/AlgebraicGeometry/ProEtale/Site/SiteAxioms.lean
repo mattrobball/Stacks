@@ -32,11 +32,13 @@ asserting that their generated Grothendieck topologies exist.
 
 @[expose] public section
 
-open CategoryTheory
+namespace Stacks
+open _root_.CategoryTheory
 
 universe u
 
 namespace AlgebraicGeometry.ProEtale
+open scoped _root_.AlgebraicGeometry
 
 /-- Two morphisms into the underlying objects of a cospan in a slice category over `T`, agreeing
 after composition with the cospan, agree after composition with the structure morphisms. -/
@@ -52,7 +54,7 @@ namespace SmallProetale
 
 /-- The covering families on the small pro-étale category of `S` form a site. -/
 @[stacks 098L "small pro-étale site"]
-lemma isSite (B : BigProetaleSite.{u}) (S : Scheme.{u})
+lemma isSite (B : BigProetaleSite.{u}) (S : AlgebraicGeometry.Scheme.{u})
     (hS : B.Contains S) : IsSite (SmallProetale.IsCovering B S hS) := by
   refine ⟨?_, ?_, ?_⟩
   · intro U V f _
@@ -68,14 +70,14 @@ lemma isSite (B : BigProetaleSite.{u}) (S : Scheme.{u})
     let E : Covering B.Scheme := ⟨K.obj 𝒰.1, 𝒰.2.map K⟩
     obtain ⟨P, p₁, p₂, hpb, hcov⟩ := B.covering_isSite.2.2 E h𝒰 (K.obj V) (K.map g)
     dsimp [E, PreZeroHypercover.map] at P p₁ p₂ hpb hcov
-    have hWeak (i : 𝒰.2.I₀) : WeaklyEtale (B.inclusion.map (p₂ i)) :=
-      (Scheme.proetalePrecoverage_le_precoverage_weaklyEtale _
+    have hWeak (i : 𝒰.2.I₀) : AlgebraicGeometry.WeaklyEtale (B.inclusion.map (p₂ i)) :=
+      (AlgebraicGeometry.Scheme.proetalePrecoverage_le_precoverage_weaklyEtale _
         ((B.isProetaleCovering_iff ⟨K.obj V, ⟨𝒰.2.I₀, P, p₂⟩⟩).mp hcov.1))
         ((PreZeroHypercover.map B.inclusion
           (⟨K.obj V, ⟨𝒰.2.I₀, P, p₂⟩⟩ : Covering B.Scheme).2).presieve₀_f i)
     let Q (i : 𝒰.2.I₀) : SmallProetale B S hS :=
       ⟨Over.mk (p₂ i ≫ V.obj.hom), by
-        change WeaklyEtale (B.inclusion.map (p₂ i ≫ V.obj.hom))
+        change AlgebraicGeometry.WeaklyEtale (B.inclusion.map (p₂ i ≫ V.obj.hom))
         rw [Functor.map_comp]
         have := hWeak i
         infer_instance⟩
@@ -97,7 +99,7 @@ namespace BigAffineProetale
 
 /-- The standard covering families on affine pro-étale objects over `S` form a site. -/
 @[stacks 098L "affine pro-étale site"]
-lemma isSite (B : BigProetaleSite.{u}) (S : Scheme.{u})
+lemma isSite (B : BigProetaleSite.{u}) (S : AlgebraicGeometry.Scheme.{u})
     (hS : B.Contains S) : IsSite (BigAffineProetale.IsCovering B S hS) := by
   refine ⟨?_, ?_, ?_⟩
   · intro U V f _
@@ -123,14 +125,14 @@ lemma isSite (B : BigProetaleSite.{u}) (S : Scheme.{u})
     obtain ⟨P, p₁, p₂, hpb, hcov⟩ :=
       B.covering_isSite.2.2 ⟨K.obj 𝒰.1, 𝒰.2.map K⟩ h𝒰.1 (K.obj V) (K.map g)
     dsimp [PreZeroHypercover.map] at P p₁ p₂ hpb hcov
-    have hPaff (i : 𝒰.2.I₀) : IsAffine (B.inclusion.obj (P i)) := by
-      have : IsAffine (B.inclusion.obj (K.obj (𝒰.2.X i))) :=
+    have hPaff (i : 𝒰.2.I₀) : AlgebraicGeometry.IsAffine (B.inclusion.obj (P i)) := by
+      have : AlgebraicGeometry.IsAffine (B.inclusion.obj (K.obj (𝒰.2.X i))) :=
         BigAffineProetale.isAffine_toScheme_obj B S hS (𝒰.2.X i)
-      have : IsAffine (B.inclusion.obj (K.obj V)) :=
+      have : AlgebraicGeometry.IsAffine (B.inclusion.obj (K.obj V)) :=
         BigAffineProetale.isAffine_toScheme_obj B S hS V
-      have : IsAffine (B.inclusion.obj (K.obj 𝒰.1)) :=
+      have : AlgebraicGeometry.IsAffine (B.inclusion.obj (K.obj 𝒰.1)) :=
         BigAffineProetale.isAffine_toScheme_obj B S hS 𝒰.1
-      exact IsAffine.of_isPullback ((hpb i).map B.inclusion)
+      exact AlgebraicGeometry.IsAffine.of_isPullback ((hpb i).map B.inclusion)
     let Q (i : 𝒰.2.I₀) : BigAffineProetale B S hS :=
       ⟨Over.mk (p₂ i ≫ V.obj.hom), hPaff i⟩
     let q₁ (i : 𝒰.2.I₀) : Q i ⟶ 𝒰.2.X i :=
@@ -152,3 +154,4 @@ lemma isSite (B : BigProetaleSite.{u}) (S : Scheme.{u})
 end BigAffineProetale
 
 end AlgebraicGeometry.ProEtale
+end Stacks

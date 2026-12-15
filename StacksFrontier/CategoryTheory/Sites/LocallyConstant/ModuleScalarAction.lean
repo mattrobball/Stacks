@@ -46,6 +46,7 @@ axioms are the functor laws (`map_id`, `map_comp`) and additivity (`map_add`).
   source upgrades part (2) to sheaves of `Λ`-modules "in exactly the same way".
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits
@@ -297,3 +298,4 @@ end ModuleSheafScalars
 end CategoryTheory
 
 end
+end Stacks

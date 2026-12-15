@@ -33,15 +33,17 @@ vanishing proved here for the degrees other than `-1` and `0`.
   complex of a morphism of schemes.
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits TopologicalSpace
+open _root_.CategoryTheory CategoryTheory.Limits TopologicalSpace
 
 universe u
 
 namespace AlgebraicGeometry.Scheme
+open scoped _root_.AlgebraicGeometry _root_.AlgebraicGeometry.Scheme
 
-variable {X Y : Scheme.{u}} (f : X ⟶ Y)
+variable {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y)
 
 /-- **Stacks 0D0J, vanishing clause.** The cohomology sheaves of the naive cotangent complex
 `NL_{X/Y}` of a morphism of schemes vanish outside degrees `-1` and `0`: the complex has no
@@ -56,3 +58,4 @@ theorem isZero_homology_naiveCotangentComplex (i : ℤ) (hneg : i ≠ -1) (hzero
 end AlgebraicGeometry.Scheme
 
 end
+end Stacks

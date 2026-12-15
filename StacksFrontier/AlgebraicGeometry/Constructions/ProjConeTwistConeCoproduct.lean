@@ -77,34 +77,34 @@ direct sum over the natural numbers.** -/
 @[stacks 0EKG "the family of degreewise inclusions O_P(m) -> pi_* O_L as one morphism out of the \
 objectwise direct sum over the natural numbers, for the truncation cone"]
 def coneTwistNatDirectSumHom :
-    Stacks.directSum (fun n : ℕ => (twistingSheaf 𝒜 (n : ℤ)).val) ⟶
-      (Stacks.Morphisms.pushforwardStructureSheaf (pi 𝒜)).val :=
+    Stacks.directSum (fun n : ℕ => (ProjectiveSpectrum.Proj.twistingSheaf 𝒜 (n : ℤ)).val) ⟶
+      (Stacks.Morphisms.pushforwardStructureSheaf (ProjAndSpecTruncation.pi 𝒜)).val :=
   Stacks.directSumDesc _ fun n => (coneTwistHom 𝒜 n).val
 
 /-- On a standard open of the basis the comparison sends the `n`-th summand to the glued
 degreewise inclusion. -/
 theorem coneTwistNatDirectSumHom_app_incl (n : ℕ) (p : PositiveElem 𝒜)
-    (s : (twistingSheaf 𝒜 (n : ℤ)).val.obj (op (positiveBasicOpen 𝒜 p))) :
+    (s : (ProjectiveSpectrum.Proj.twistingSheaf 𝒜 (n : ℤ)).val.obj (op (positiveBasicOpen 𝒜 p))) :
     (coneTwistNatDirectSumHom 𝒜).app (op (positiveBasicOpen 𝒜 p)) (DirectSum.of _ n s) =
       (coneTwistHom 𝒜 n).val.app (op (positiveBasicOpen 𝒜 p)) s :=
-  congrArg (fun q : (twistingSheaf 𝒜 (n : ℤ)).val ⟶
-      (Stacks.Morphisms.pushforwardStructureSheaf (pi 𝒜)).val =>
+  congrArg (fun q : (ProjectiveSpectrum.Proj.twistingSheaf 𝒜 (n : ℤ)).val ⟶
+      (Stacks.Morphisms.pushforwardStructureSheaf (ProjAndSpecTruncation.pi 𝒜)).val =>
         q.app (op (positiveBasicOpen 𝒜 p)) s)
-    (Stacks.inclHom_directSumDesc (fun k : ℕ => (twistingSheaf 𝒜 (k : ℤ)).val)
+    (Stacks.inclHom_directSumDesc (fun k : ℕ => (ProjectiveSpectrum.Proj.twistingSheaf 𝒜 (k : ℤ)).val)
       (fun k => (coneTwistHom 𝒜 k).val) n)
 
 /-- On a standard open of the basis the comparison sends the `n`-th summand to the local
 degreewise inclusion. -/
 theorem coneTwistNatDirectSumHom_app_of (n : ℕ) (p : PositiveElem 𝒜)
-    (s : (twistingSheaf 𝒜 (n : ℤ)).val.obj (op (positiveBasicOpen 𝒜 p))) :
+    (s : (ProjectiveSpectrum.Proj.twistingSheaf 𝒜 (n : ℤ)).val.obj (op (positiveBasicOpen 𝒜 p))) :
     (coneTwistNatDirectSumHom 𝒜).app (op (positiveBasicOpen 𝒜 p)) (DirectSum.of _ n s) =
       (coneTwistApp 𝒜 n (Classical.choose p.property) (Classical.choose_spec p.property).2
         (Classical.choose_spec p.property).1).hom s := by
   refine (coneTwistNatDirectSumHom_app_incl 𝒜 n p s).trans ?_
   -- At `positiveBasicOpen 𝒜 p`, the open of the statement, rather than through `coneTwistHom_app`
   -- at `ProjectiveSpectrum.basicOpen`: the two sides are then compared as morphisms, not as values.
-  exact congrArg (fun φ : (twistingSheaf 𝒜 (n : ℤ)).val.obj (op (positiveBasicOpen 𝒜 p)) ⟶
-      (Stacks.Morphisms.pushforwardStructureSheaf (pi 𝒜)).val.obj
+  exact congrArg (fun φ : (ProjectiveSpectrum.Proj.twistingSheaf 𝒜 (n : ℤ)).val.obj (op (positiveBasicOpen 𝒜 p)) ⟶
+      (Stacks.Morphisms.pushforwardStructureSheaf (ProjAndSpecTruncation.pi 𝒜)).val.obj
         (op (positiveBasicOpen 𝒜 p)) => φ.hom s)
     ((app_positiveBasicOpen_of_eq_homOfStandardOpenHomData 𝒜 n (φ := coneTwistHom 𝒜 n) rfl p).trans
       rfl)
@@ -123,7 +123,7 @@ theorem bijective_coneTwistNatDirectSumHom_app (p : PositiveElem 𝒜) :
       (coneAlgebraSectionsEquivTwistSections 𝒜 (Classical.choose p.property) hmem
           hdpos).symm z := by
     refine DFunLike.congr_fun (DirectSum.addHom_ext
-      (f := Stacks.homToAddMonoidHom (fun k : ℕ => (twistingSheaf 𝒜 (k : ℤ)).val)
+      (f := Stacks.homToAddMonoidHom (fun k : ℕ => (ProjectiveSpectrum.Proj.twistingSheaf 𝒜 (k : ℤ)).val)
         (coneTwistNatDirectSumHom 𝒜) (op (positiveBasicOpen 𝒜 p)))
       (g := (coneAlgebraSectionsEquivTwistSections 𝒜 (Classical.choose p.property) hmem
         hdpos).symm.toAddMonoidHom) fun k s => ?_)
@@ -143,7 +143,7 @@ the objectwise direct sum over all integers.** -/
 morphism out of the objectwise direct sum over all integers, for the truncation cone"]
 def coneTwistDirectSumHom :
     Stacks.directSum (fun m : ℤ => (nonnegTwistingSheaf 𝒜 m).val) ⟶
-      (Stacks.Morphisms.pushforwardStructureSheaf (pi 𝒜)).val :=
+      (Stacks.Morphisms.pushforwardStructureSheaf (ProjAndSpecTruncation.pi 𝒜)).val :=
   Stacks.directSumDesc _ fun m => (coneIota 𝒜 m).val
 
 /-- On a standard open of the basis the integer-indexed comparison sends the `m`-th summand to
@@ -153,7 +153,7 @@ theorem coneTwistDirectSumHom_app_of (m : ℤ) (p : PositiveElem 𝒜)
     (coneTwistDirectSumHom 𝒜).app (op (positiveBasicOpen 𝒜 p)) (DirectSum.of _ m x) =
       (coneIota 𝒜 m).val.app (op (positiveBasicOpen 𝒜 p)) x :=
   congrArg (fun q : (nonnegTwistingSheaf 𝒜 m).val ⟶
-      (Stacks.Morphisms.pushforwardStructureSheaf (pi 𝒜)).val =>
+      (Stacks.Morphisms.pushforwardStructureSheaf (ProjAndSpecTruncation.pi 𝒜)).val =>
         q.app (op (positiveBasicOpen 𝒜 p)) x)
     (Stacks.inclHom_directSumDesc (fun k : ℤ => (nonnegTwistingSheaf 𝒜 k).val)
       (fun k => (coneIota 𝒜 k).val) m)
@@ -175,7 +175,7 @@ theorem coneTwistDirectSumHom_app_directSumNatToIntApp (p : PositiveElem 𝒜)
         (coneTwistDirectSumHom 𝒜) (op (positiveBasicOpen 𝒜 p))).comp
       (Stacks.directSumNatToIntApp (fun m : ℤ => (nonnegTwistingSheaf 𝒜 m).val)
         (op (positiveBasicOpen 𝒜 p))))
-    (g := Stacks.homToAddMonoidHom (fun k : ℕ => (twistingSheaf 𝒜 (k : ℤ)).val)
+    (g := Stacks.homToAddMonoidHom (fun k : ℕ => (ProjectiveSpectrum.Proj.twistingSheaf 𝒜 (k : ℤ)).val)
       (coneTwistNatDirectSumHom 𝒜) (op (positiveBasicOpen 𝒜 p)))
     fun n x => ?_) z
   refine Eq.trans (congrArg (fun w => (coneTwistDirectSumHom 𝒜).app
@@ -210,7 +210,7 @@ truncation cone"]
 def coneStructureSheafifyIso :
     (PresheafOfModules.sheafification (𝟙 _)).obj
         (Stacks.directSum fun m : ℤ => (nonnegTwistingSheaf 𝒜 m).val) ≅
-      Stacks.Morphisms.pushforwardStructureSheaf (pi 𝒜) :=
+      Stacks.Morphisms.pushforwardStructureSheaf (ProjAndSpecTruncation.pi 𝒜) :=
   Stacks.sheafifyIsoOfLocallyBijective (coneTwistDirectSumHom 𝒜)
     (Stacks.AlgebraicGeometry.MeromorphicConstantModule.isLocallyInjective_of_injective_basis
       (Y := ProjectiveSpectrum.top 𝒜) (B := positiveBasicOpen 𝒜) _
@@ -225,7 +225,7 @@ algebra of nonnegative twists. -/
 @[stacks 0EKG "the identification pi_* O_L = the coproduct of the homogeneous pieces of the \
 nonnegative twist algebra, as sheaves of O_P-modules, for the cone of the truncation algebra"]
 def coneStructureCoproductIso :
-    Stacks.Morphisms.pushforwardStructureSheaf (pi 𝒜) ≅
+    Stacks.Morphisms.pushforwardStructureSheaf (ProjAndSpecTruncation.pi 𝒜) ≅
       ∐ fun m : ℤ => nonnegTwistingSheaf 𝒜 m :=
   (coneStructureSheafifyIso 𝒜).symm ≪≫
     Stacks.sheafifyDirectSumIso fun m : ℤ => nonnegTwistingSheaf 𝒜 m

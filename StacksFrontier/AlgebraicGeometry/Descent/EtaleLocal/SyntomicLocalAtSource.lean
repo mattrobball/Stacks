@@ -90,30 +90,32 @@ Zariski locality instances cannot be inferred from `AlgebraicGeometry.Syntomic` 
 * [Stacks Project, Tag 09Q2](https://stacks.math.columbia.edu/tag/09Q2)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory TensorProduct
+open _root_.CategoryTheory _root_.TensorProduct
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- Precomposition with an étale morphism preserves syntomicity of morphisms of schemes: an
 étale morphism is syntomic and syntomic morphisms compose ([Stacks Project, Tag 01UH]). -/
 theorem Syntomic.respectsLeft_etale :
-    MorphismProperty.RespectsLeft (@Syntomic.{u} : MorphismProperty Scheme.{u})
-      (@Etale.{u} : MorphismProperty Scheme.{u}) where
+    MorphismProperty.RespectsLeft (@Syntomic.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
+      (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}) where
   precomp i hi f hf :=
-    have : Etale i := hi
+    have : AlgebraicGeometry.Etale i := hi
     MorphismProperty.comp_mem _ i f (syntomic_of_etale i) hf
 
 /-- Postcomposition with an étale morphism preserves syntomicity of morphisms of schemes: an
 étale morphism is syntomic and syntomic morphisms compose ([Stacks Project, Tag 01UH]). -/
 theorem Syntomic.respectsRight_etale :
-    MorphismProperty.RespectsRight (@Syntomic.{u} : MorphismProperty Scheme.{u})
-      (@Etale.{u} : MorphismProperty Scheme.{u}) where
+    MorphismProperty.RespectsRight (@Syntomic.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
+      (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}) where
   postcomp i hi f hf :=
-    have : Etale i := hi
+    have : AlgebraicGeometry.Etale i := hi
     MorphismProperty.comp_mem _ f i hf (syntomic_of_etale i)
 
 /-- **Stacks Project, Tag 02KM, syntomic case for affine schemes.** If `g` is a surjective
@@ -122,17 +124,17 @@ syntomic morphism of affine schemes and `g ≫ f` is syntomic, then `f` is synto
 A surjective syntomic morphism of affine schemes is flat and locally of finite presentation, so
 on global sections `g` is a faithfully flat ring map of finite presentation and the statement is
 `Stacks.RingTheory.SyntomicDescent.ringHom_syntomic_of_faithfullyFlat`. -/
-theorem syntomic_of_comp_surjective_syntomic_of_isAffine {X' X Y : Scheme.{u}}
-    [IsAffine X'] [IsAffine X] [IsAffine Y] (g : X' ⟶ X) (f : X ⟶ Y)
-    (hgsurj : Surjective g) (hg : Syntomic g) (hcomp : Syntomic (g ≫ f)) : Syntomic f := by
-  rw [HasRingHomProperty.iff_of_isAffine (P := @Syntomic)]
+theorem syntomic_of_comp_surjective_syntomic_of_isAffine {X' X Y : AlgebraicGeometry.Scheme.{u}}
+    [AlgebraicGeometry.IsAffine X'] [AlgebraicGeometry.IsAffine X] [AlgebraicGeometry.IsAffine Y] (g : X' ⟶ X) (f : X ⟶ Y)
+    (hgsurj : AlgebraicGeometry.Surjective g) (hg : Syntomic g) (hcomp : Syntomic (g ≫ f)) : Syntomic f := by
+  rw [AlgebraicGeometry.HasRingHomProperty.iff_of_isAffine (P := @Syntomic)]
   refine Stacks.RingTheory.SyntomicDescent.ringHom_syntomic_of_faithfullyFlat
     f.appTop.hom g.appTop.hom ?_
-    ((Flat.flat_and_surjective_iff_faithfullyFlat_of_isAffine g).mp ⟨flat hg, hgsurj⟩)
-    (HasRingHomProperty.appTop (P := @LocallyOfFinitePresentation) g
+    ((AlgebraicGeometry.Flat.flat_and_surjective_iff_faithfullyFlat_of_isAffine g).mp ⟨flat hg, hgsurj⟩)
+    (AlgebraicGeometry.HasRingHomProperty.appTop (P := @AlgebraicGeometry.LocallyOfFinitePresentation) g
       (locallyOfFinitePresentation hg))
-  simpa only [Scheme.Hom.comp_appTop, CommRingCat.hom_comp] using
-    HasRingHomProperty.appTop (P := @Syntomic) (g ≫ f) hcomp
+  simpa only [AlgebraicGeometry.Scheme.Hom.comp_appTop, CommRingCat.hom_comp] using
+    AlgebraicGeometry.HasRingHomProperty.appTop (P := @Syntomic) (g ≫ f) hcomp
 
 /-- Syntomicity of morphisms of schemes is local on the source for the étale topology.
 
@@ -140,17 +142,18 @@ This is the étale case of Tag 036H applied to syntomicity. Its only non-formal 
 syntomic case of Tag 02KM, the descent of syntomicity along a surjective étale morphism of
 affine schemes. -/
 instance Syntomic.isLocalAtSource_etalePrecoverage :
-    MorphismProperty.IsLocalAtSource (@Syntomic : MorphismProperty Scheme.{u})
-      Scheme.etalePrecoverage :=
+    MorphismProperty.IsLocalAtSource (@Syntomic : MorphismProperty AlgebraicGeometry.Scheme.{u})
+      AlgebraicGeometry.Scheme.etalePrecoverage :=
   letI := Syntomic.respectsLeft_etale.{u}
-  letI : IsZariskiLocalAtSource (@Syntomic.{u}) :=
-    HasRingHomProperty.instIsZariskiLocalAtSource (Q := RingHom.Syntomic)
-  letI : IsZariskiLocalAtTarget (@Syntomic.{u}) :=
-    HasRingHomProperty.instIsZariskiLocalAtTarget (P := @Syntomic.{u}) (Q := RingHom.Syntomic)
+  letI : AlgebraicGeometry.IsZariskiLocalAtSource (@Syntomic.{u}) :=
+    AlgebraicGeometry.HasRingHomProperty.instIsZariskiLocalAtSource (Q := RingHom.Syntomic)
+  letI : AlgebraicGeometry.IsZariskiLocalAtTarget (@Syntomic.{u}) :=
+    AlgebraicGeometry.HasRingHomProperty.instIsZariskiLocalAtTarget (P := @Syntomic.{u}) (Q := RingHom.Syntomic)
   isLocalAtSource_etale_of_affine_descent (@Syntomic.{u}) fun g f hg hg' hcomp =>
-    haveI : Etale g := hg'
+    haveI : AlgebraicGeometry.Etale g := hg'
     syntomic_of_comp_surjective_syntomic_of_isAffine g f hg (syntomic_of_etale g) hcomp
 
 end AlgebraicGeometry
 
 end
+end Stacks

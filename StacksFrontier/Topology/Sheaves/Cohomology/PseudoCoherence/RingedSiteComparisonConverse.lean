@@ -37,12 +37,14 @@ the restriction to the slice is the restriction to the open subspace, by
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits AlgebraicGeometry TopologicalSpace
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.AlgebraicGeometry TopologicalSpace
 open StrictlyPerfect
 
 universe u d
 
 namespace AlgebraicGeometry.RingedSpace.PseudoCoherence
+open scoped _root_.AlgebraicGeometry.RingedSpace
 
 section Transport
 
@@ -124,3 +126,4 @@ theorem isPseudoCoherentFrom_ringedSite_iff (E : DerivedCategory (OXMod.{u} X)) 
 end Main
 
 end AlgebraicGeometry.RingedSpace.PseudoCoherence
+end Stacks

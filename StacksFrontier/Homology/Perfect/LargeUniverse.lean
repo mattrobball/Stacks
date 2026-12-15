@@ -37,11 +37,12 @@ of scalars along `ULift.ringEquiv`, whose target ring lives in the universe of i
 * [The Stacks Project, Tag 07LT](https://stacks.math.columbia.edu/tag/07LT)
 -/
 
+namespace Stacks
 @[expose] public section
 
 universe u v w
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 namespace StacksDraft.Perfect
 
@@ -100,11 +101,11 @@ theorem preservesColimitsOfShape_discrete_Q_moduleCat {R : Type u} [CommRing R]
 derived category of `R`-modules is perfect if and only if it is compact. -/
 theorem isPerfect_iff_isCompactObject_max {R : Type u} [CommRing R]
     (K : DerivedCategory (ModuleCat.{max u v} R)) :
-    IsPerfect K ↔ IsCompactObject.{max u v} K := by
+    IsPerfect K ↔ CategoryTheory.IsCompactObject.{max u v} K := by
   let F := StacksDraft.TorAmplitude.scalarLift.{u, v} (R := R)
-  have he : IsCompactObject.{max u v} K ↔
-      IsCompactObject.{max u v} (F.mapDerivedCategory.obj K) :=
-    isCompactObject_iff_isCompactObject_obj F.mapDerivedCategory K
+  have he : CategoryTheory.IsCompactObject.{max u v} K ↔
+      CategoryTheory.IsCompactObject.{max u v} (F.mapDerivedCategory.obj K) :=
+    CategoryTheory.isCompactObject_iff_isCompactObject_obj F.mapDerivedCategory K
   have hp := isPerfect_iff_isCompactObject (F.mapDerivedCategory.obj K)
   refine ⟨fun h => he.mpr (hp.mp (isPerfect_restrictScalars_ringEquiv
     (ULift.ringEquiv : ULift.{v} R ≃+* R) K h)), fun h => ?_⟩
@@ -130,3 +131,4 @@ end
 end StacksDraft.Perfect
 
 end
+end Stacks

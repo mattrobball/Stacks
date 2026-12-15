@@ -77,15 +77,17 @@ proved for an arbitrary set of points of an arbitrary presheaf.
 * [Stacks Project, Tag 0GDF](https://stacks.math.columbia.edu/tag/0GDF)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
   {X X' Y : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
 
 /-! ### Functoriality of the sheafified universe lift -/
@@ -352,3 +354,4 @@ theorem completionSheafDiagonal_eq_completionSheafMap_diagonal (f : X' ⟶ X)
 end AlgebraicGeometry.Space
 
 end
+end Stacks

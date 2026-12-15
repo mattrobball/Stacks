@@ -19,14 +19,16 @@ closure of `F`, of total degree at most `d`. Then `f` has at least `q - c √q` 
 
 @[expose] public section
 
-open Polynomial
-open scoped Polynomial.Bivariate
+namespace Stacks
+open _root_.Polynomial
+open scoped _root_.Polynomial.Bivariate
 
 universe u
 
 namespace MvPolynomial
+open scoped _root_.MvPolynomial
 
-open Polynomial.Bivariate
+open _root_.Polynomial.Bivariate
 
 /-- **The Weil lower bound for absolutely irreducible plane curves.** There is `c`, depending
 only on `d`, such that over every finite field `F` with `q` elements every `f ∈ F[x, y]` of total
@@ -62,3 +64,4 @@ theorem exists_card_zeroSet_ge_of_absolutelyIrreducible (d : ℕ) :
     nlinarith [mul_le_mul_of_nonneg_right hcS hsq]
 
 end MvPolynomial
+end Stacks

@@ -43,19 +43,21 @@ directly:
 * [Stacks Project, Tag 04SZ](https://stacks.math.columbia.edu/tag/04SZ)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] Space.isFlat_isStableUnderBaseChange
   Space.isLocallyOfFinitePresentation_isStableUnderBaseChange
 
 universe u
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
-variable {𝒬 𝒳 𝒲 : CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS)}
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
+variable {𝒬 𝒳 𝒲 : CategoryTheory.CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS)}
 
 /-- **The base change of a flat presentation along a 1-morphism representable by algebraic
 spaces.** If `v : 𝒬 ⟶ 𝒳` is representable by algebraic spaces, surjective, flat and locally of
@@ -77,7 +79,7 @@ theorem exists_flatPresentation_baseChange (v : 𝒬 ⟶ 𝒳) (q : 𝒲 ⟶ �
       (fun ⦃X Y : AlgebraicSpaces B S hS⦄ (k : X ⟶ Y) =>
         Space.IsLocallyOfFinitePresentation B S hS k.hom) v hv)
     (hq : IsRepresentableByAlgebraicSpaces B S hS q.hom) :
-    ∃ (𝒩 : CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS)) (w : 𝒩 ⟶ 𝒲)
+    ∃ (𝒩 : CategoryTheory.CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS)) (w : 𝒩 ⟶ 𝒲)
       (hw : IsRepresentableByAlgebraicSpaces B S hS w.hom),
       IsRepresentableByAlgebraicSpace B S hS 𝒩 ∧
         HasRelativeProperty.{u, u, u + 1, u + 1} B S hS
@@ -97,10 +99,10 @@ theorem exists_flatPresentation_baseChange (v : 𝒬 ⟶ 𝒳) (q : 𝒲 ⟶ �
       (Space.Topology.fppf.precoverage.{u, u + 1} B S hS) :=
     (Space.isFlat_isLocalAtTarget_fpqc B S hS).of_le
       (Space.fppfPrecoverage_le_fpqcPrecoverage B S hS)
-  set T := CatFiberedInGroupoids.twoFibreProductSquare.{u, u, u + 1, u + 1} v q
-  have hT : Bicategory.IsTwoFibreProduct T :=
-    CatFiberedInGroupoids.isTwoFibreProduct_twoFibreProductSquare.{u, u, u + 1, u + 1} v q
-  have hTswap : Bicategory.IsTwoFibreProduct T.swap := Bicategory.isTwoFibreProduct_swap hT
+  set T := CategoryTheory.CatFiberedInGroupoids.twoFibreProductSquare.{u, u, u + 1, u + 1} v q
+  have hT : CategoryTheory.Bicategory.IsTwoFibreProduct T :=
+    CategoryTheory.CatFiberedInGroupoids.isTwoFibreProduct_twoFibreProductSquare.{u, u, u + 1, u + 1} v q
+  have hTswap : CategoryTheory.Bicategory.IsTwoFibreProduct T.swap := CategoryTheory.Bicategory.isTwoFibreProduct_swap hT
   have hTpt : IsRepresentableByAlgebraicSpace B S hS T.pt :=
     isRepresentableByAlgebraicSpace_of_isTwoFibreProduct.{u, u, u + 1} B S hS _ _ _ q v T hT
       hq h𝒬
@@ -120,7 +122,7 @@ space: the base-changed presentation of
 `AlgebraicGeometry.Stack.exists_flatPresentation_baseChange` is locally essentially surjective
 and its source has essentially small fibres. -/
 theorem essentiallySmall_fiber_of_baseChangedFlatPresentation (v : 𝒬 ⟶ 𝒳) (q : 𝒲 ⟶ 𝒳)
-    (h𝒲 : Functor.IsStack 𝒲.val.p (BigFppfOver.topology B S hS))
+    (h𝒲 : CategoryTheory.Functor.IsStack 𝒲.val.p (BigFppfOver.topology B S hS))
     (h𝒬 : IsRepresentableByAlgebraicSpace B S hS 𝒬)
     (hv : IsRepresentableByAlgebraicSpaces B S hS v.hom)
     (hvsurj : HasRelativeProperty.{u, u, u + 1, u + 1} B S hS
@@ -152,7 +154,7 @@ by algebraic spaces with `𝒲` a stack in setoids. Then `𝒲` is representable
 the base change of `v` along `q` is a flat presentation of `𝒲`, and it makes the fibres of `𝒲`
 essentially small, which is the remaining hypothesis of the engine of Stacks 04SZ. -/
 theorem isRepresentableByAlgebraicSpace_of_isStackInSetoids_of_baseChange (v : 𝒬 ⟶ 𝒳)
-    (q : 𝒲 ⟶ 𝒳) (h𝒲 : 𝒲.val.p.IsStackInSetoids (BigFppfOver.topology B S hS))
+    (q : 𝒲 ⟶ 𝒳) (h𝒲 : (CategoryTheory.Functor.IsStackInSetoids 𝒲.val.p (BigFppfOver.topology B S hS)))
     (h𝒬 : IsRepresentableByAlgebraicSpace B S hS 𝒬)
     (hv : IsRepresentableByAlgebraicSpaces B S hS v.hom)
     (hvsurj : HasRelativeProperty.{u, u, u + 1, u + 1} B S hS
@@ -178,3 +180,4 @@ theorem isRepresentableByAlgebraicSpace_of_isStackInSetoids_of_baseChange (v : �
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

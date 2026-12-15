@@ -53,16 +53,18 @@ a lift of each and the hypothesis that the two lifts agree as morphisms of schem
 * [Stacks Project, Tag 03Q1](https://stacks.math.columbia.edu/tag/03Q1)
 -/
 
+namespace Stacks
 attribute [local instance high]
   AlgebraicGeometry.hasSheafify_smallEtaleTopology
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u v uA vA
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- Two equal morphisms of sheaves have equal components. -/
 public theorem sheaf_hom_app_congr {C : Type*} [Category C] {JJ : GrothendieckTopology C}
@@ -91,7 +93,7 @@ public def smallEtaleSheafPullbackFactoredCompIso (B : BigEtaleSite.{u}) (X Y Z 
     (smallEtaleBaseChange B fg).sheafPullback A
       (SmallEtale.topology B Z.obj Z.property)
       (SmallEtale.topology B X.obj X.property) :=
-  Functor.sheafPullbackComp' (smallEtaleBaseChange_factoredCompIso B X Y Z f g fg hfg) A _ _ _
+  CategoryTheory.Functor.sheafPullbackComp' (smallEtaleBaseChange_factoredCompIso B X Y Z f g fg hfg) A _ _ _
 
 /-- At the tautological presentation of the composite, the factored comparison is the
 comparison of `AlgebraicGeometry.smallEtaleSheafPullbackCompIso`. -/
@@ -109,7 +111,7 @@ public theorem smallEtaleSheafPullbackFactoredCompIso_rfl (B : BigEtaleSite.{u})
     smallEtaleSheafPullbackFactoredCompIso B X Y Z f g (f ≫ g) rfl A =
       smallEtaleSheafPullbackCompIso B X Y Z f g A :=
   congrArg
-    (fun e => Functor.sheafPullbackComp' e A
+    (fun e => CategoryTheory.Functor.sheafPullbackComp' e A
       (SmallEtale.topology B Z.obj Z.property)
       (SmallEtale.topology B Y.obj Y.property)
       (SmallEtale.topology B X.obj X.property))
@@ -367,7 +369,7 @@ end AbelianGerm
 section StalkFunctor
 
 /-- The stalk functor on presheaves sends the germ of a section to the germ of its image. -/
-public theorem etaleStalkPresheafFunctor_map_etaleGerm (B : BigEtaleSite.{u}) (S : Scheme.{u})
+public theorem etaleStalkPresheafFunctor_map_etaleGerm (B : BigEtaleSite.{u}) (S : AlgebraicGeometry.Scheme.{u})
     (hS : B.Contains S) (t : GeometricPoint S)
     {P Q : (SmallEtale B S hS)ᵒᵖ ⥤ AddCommGrpCat.{max (u + 1) v}} (φ : P ⟶ Q)
     (W : SmallEtale B S hS) (p : (geometricPointFiber B S hS t).obj W) (σ : P.obj (op W)) :
@@ -481,3 +483,4 @@ end CompGerm
 end AlgebraicGeometry
 
 end
+end Stacks

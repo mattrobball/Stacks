@@ -69,13 +69,13 @@ object (Stacks 090H); a member containing the finitely many members used along t
 the restrictions of the section along a covering family, hence the section, membership being
 local. -/
 theorem exists_mem_of_isQuasiCompactObject {ι : Type*} [Nonempty ι] (N : ι → M.Submodule)
-    (hN : Directed (· ≤ ·) N) {Z : C} (hZ : J.IsQuasiCompactObject Z) (x : M.val.obj (op Z))
+    (hN : Directed (· ≤ ·) N) {Z : C} (hZ : (CategoryTheory.GrothendieckTopology.IsQuasiCompactObject J Z)) (x : M.val.obj (op Z))
     (S : Sieve Z) (hS : S ∈ J Z)
     (hx : ∀ ⦃Y : C⦄ (f : Y ⟶ Z), S f → ∃ i, M.val.map f.op x ∈ (N i).obj (op Y)) :
     ∃ i, x ∈ (N i).obj (op Z) := by
   classical
   obtain ⟨κ, hκ, V, f, hf, hcov⟩ :=
-    GrothendieckTopology.exists_finite_ofArrows_mem_of_isQuasiCompactObject hZ S.arrows
+    CategoryTheory.GrothendieckTopology.exists_finite_ofArrows_mem_of_isQuasiCompactObject hZ S.arrows
       (by rwa [Sieve.generate_sieve])
   choose i hi using fun k => hx (f k) (hf k)
   have := Fintype.ofFinite κ

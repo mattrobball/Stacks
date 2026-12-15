@@ -40,15 +40,17 @@ scalar actions on both sides are found by instance search.
 * [Stacks Project, Tag 05EL](https://stacks.math.columbia.edu/tag/05EL)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory Opposite
+open _root_.CategoryTheory Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
   (X : AlgebraicSpaces B S hS) (x : GeometricPoint B S hS X.obj)
 
 /-- **Finitely many eventual properties hold together.**  If each of finitely many properties of
@@ -60,7 +62,7 @@ theorem exists_affine_forall_of_eventually {ι : Type*} [Finite ι] (N₁ : Smal
       P i M e → P i M' (e' ≫ e))
     (hev : ∀ i (M : SmallEtaleNeighborhood x) (e : M ⟶ N₁),
       ∃ (M' : SmallEtaleNeighborhood x) (e' : M' ⟶ M), P i M' (e' ≫ e)) :
-    ∃ (M : SmallEtaleNeighborhood x) (e : M ⟶ N₁), IsAffine (chartScheme M.chart) ∧
+    ∃ (M : SmallEtaleNeighborhood x) (e : M ⟶ N₁), AlgebraicGeometry.IsAffine (chartScheme M.chart) ∧
       ∀ i, P i M e := by
   classical
   have := Fintype.ofFinite ι
@@ -84,7 +86,7 @@ private theorem exists_affine_map_eq_zero_of_germ_eq_zero {ι : Type*} [Finite �
     (F : Modules.{u, u} B S hS X.obj X.property) (N₁ : SmallEtaleNeighborhood x)
     (s : ι → F.val.obj (op N₁.chart))
     (h : ∀ i, geometricModuleStalkGerm B S hS X x F N₁ (s i) = 0) :
-    ∃ (M : SmallEtaleNeighborhood x) (e : M ⟶ N₁), IsAffine (chartScheme M.chart) ∧
+    ∃ (M : SmallEtaleNeighborhood x) (e : M ⟶ N₁), AlgebraicGeometry.IsAffine (chartScheme M.chart) ∧
       ∀ i, F.val.map e.hom.op (s i) = 0 := by
   refine exists_affine_forall_of_eventually B S hS X x N₁
     (fun i M e => F.val.map e.hom.op (s i) = 0)
@@ -121,7 +123,7 @@ lying over `N₀` a section of `F` killed by powers of all the restricted `gᵢ`
 element of `F_x̄` killed by powers of all the germs of the `gᵢ` vanishes. -/
 theorem cechSeparated_geometricModuleStalk (F : Modules.{u, u} B S hS X.obj X.property)
     (N₀ : SmallEtaleNeighborhood x) {r : ℕ} (g : Fin r → chartRing B S hS X.obj X.property N₀.chart)
-    (h : ∀ (M : SmallEtaleNeighborhood x) (d : M ⟶ N₀), IsAffine (chartScheme M.chart) →
+    (h : ∀ (M : SmallEtaleNeighborhood x) (d : M ⟶ N₀), AlgebraicGeometry.IsAffine (chartScheme M.chart) →
       ∀ s : F.val.obj (op M.chart),
         (∀ i, ∃ k : ℕ, (chartRestrict (hF := X.property) d.hom (g i)) ^ k • s = 0) → s = 0) :
     FormalGlueing.CechSeparated (fun i ↦ etaleLocalRingGerm B S hS X.obj x (op N₀) (g i))
@@ -198,7 +200,7 @@ lying over `N₀` the sections of `F` glue along the restricted `gᵢ`, then `F_
 germs of the `gᵢ`. -/
 theorem cechGlueingElementary_geometricModuleStalk (F : Modules.{u, u} B S hS X.obj X.property)
     (N₀ : SmallEtaleNeighborhood x) {r : ℕ} (g : Fin r → chartRing B S hS X.obj X.property N₀.chart)
-    (h : ∀ (M : SmallEtaleNeighborhood x) (d : M ⟶ N₀), IsAffine (chartScheme M.chart) →
+    (h : ∀ (M : SmallEtaleNeighborhood x) (d : M ⟶ N₀), AlgebraicGeometry.IsAffine (chartScheme M.chart) →
       FormalGlueing.CechGlueingElementary (fun i ↦ chartRestrict (hF := X.property) d.hom (g i))
         (F.val.obj (op M.chart))) :
     FormalGlueing.CechGlueingElementary (fun i ↦ etaleLocalRingGerm B S hS X.obj x (op N₀) (g i))
@@ -265,3 +267,4 @@ theorem cechGlueingElementary_geometricModuleStalk (F : Modules.{u, u} B S hS X.
 end AlgebraicGeometry.Space
 
 end
+end Stacks

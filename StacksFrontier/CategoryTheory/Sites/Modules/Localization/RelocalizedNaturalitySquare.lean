@@ -64,9 +64,10 @@ All names are in the namespace `AlgebraicGeometry.RingedToposHom`.
 * [Stacks Project, Tag 04H1](https://stacks.math.columbia.edu/tag/04H1)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 open Stacks.Sheaves.ToposPullback Stacks.Sheaves.ToposPushforward
 
 universe u
@@ -231,13 +232,13 @@ theorem inverseImageCompLocalizationIso_baseChange (H : Y.Topos) :
         ((Over.pullback (f.toToposHom.inverseImage.map b)).map
             ((X.localizationInverseImageIso (f.toToposHom.inverseImage.obj G)).hom.app
               (f.toToposHom.inverseImage.obj H)) ≫
-          (toOverCompPullbackIso (f.toToposHom.inverseImage.map b)).hom.app
+          (CategoryTheory.toOverCompPullbackIso (f.toToposHom.inverseImage.map b)).hom.app
             (f.toToposHom.inverseImage.obj H)) :=
     congrArg (fun i => NatTrans.app (Iso.hom i) (f.toToposHom.inverseImage.obj H))
       (RingedSite.localizationInverseImageIso_eq_relocalization X
         (f.toToposHom.inverseImage.map b))
   have hY : (Y.localizationInverseImageIso G').inv.app H =
-      ((toOverCompPullbackIso b).inv.app H ≫
+      ((CategoryTheory.toOverCompPullbackIso b).inv.app H ≫
           (Over.pullback b).map ((Y.localizationInverseImageIso G).inv.app H)) ≫
         (Y.relocalizationInverseImageSliceIso b).inv.app
           ((Y.sheafLocalizationMorphism G).toToposHom.inverseImage.obj H) :=
@@ -246,36 +247,36 @@ theorem inverseImageCompLocalizationIso_baseChange (H : Y.Topos) :
   have hYv : (Over.pullback b).map ((Y.localizationInverseImageIso G).inv.app H) ≫
         (Y.relocalizationInverseImageSliceIso b).inv.app
           ((Y.sheafLocalizationMorphism G).toToposHom.inverseImage.obj H) =
-      (toOverCompPullbackIso b).hom.app H ≫ (Y.localizationInverseImageIso G').inv.app H := by
+      (CategoryTheory.toOverCompPullbackIso b).hom.app H ≫ (Y.localizationInverseImageIso G').inv.app H := by
     refine Eq.symm ?_
     refine Eq.trans (whisker_eq _ hY) ?_
     refine Eq.trans (Category.assoc _ _ _).symm ?_
     refine Eq.trans (eq_whisker (Category.assoc _ _ _).symm _) ?_
-    refine Eq.trans (eq_whisker (eq_whisker ((toOverCompPullbackIso b).hom_inv_id_app H) _) _) ?_
+    refine Eq.trans (eq_whisker (eq_whisker ((CategoryTheory.toOverCompPullbackIso b).hom_inv_id_app H) _) _) ?_
     exact eq_whisker (Category.id_comp _) _
   have hnat : (Over.pullback (f.toToposHom.inverseImage.map b)).map
           ((f.toToposHom.over G).inverseImage.map
             ((Y.localizationInverseImageIso G).inv.app H)) ≫
-        (Over.postPullbackIso f.toToposHom.inverseImage b).inv.app
+        (CategoryTheory.Over.postPullbackIso f.toToposHom.inverseImage b).inv.app
           ((Y.localizationEquivalence G).functor.obj
             ((Y.sheafLocalizationMorphism G).toToposHom.inverseImage.obj H)) =
-      (Over.postPullbackIso f.toToposHom.inverseImage b).inv.app ((toOver G).obj H) ≫
+      (CategoryTheory.Over.postPullbackIso f.toToposHom.inverseImage b).inv.app ((toOver G).obj H) ≫
         (Over.post f.toToposHom.inverseImage).map
           ((Over.pullback b).map ((Y.localizationInverseImageIso G).inv.app H)) :=
-    (Over.postPullbackIso f.toToposHom.inverseImage b).inv.naturality
+    (CategoryTheory.Over.postPullbackIso f.toToposHom.inverseImage b).inv.naturality
       ((Y.localizationInverseImageIso G).inv.app H)
   have hbc := f.toToposHom.inverseImageCompToOverIso_baseChange b H
   have hD2 : (Over.pullback (f.toToposHom.inverseImage.map b)).map
             ((f.toToposHom.inverseImageCompToOverIso G).hom.app H ≫
               (f.toToposHom.over G).inverseImage.map
                 ((Y.localizationInverseImageIso G).inv.app H)) ≫
-          ((Over.postPullbackIso f.toToposHom.inverseImage b).inv.app
+          ((CategoryTheory.Over.postPullbackIso f.toToposHom.inverseImage b).inv.app
               ((Y.localizationEquivalence G).functor.obj
                 ((Y.sheafLocalizationMorphism G).toToposHom.inverseImage.obj H)) ≫
             (Over.post f.toToposHom.inverseImage).map
               ((Y.relocalizationInverseImageSliceIso b).inv.app
                 ((Y.sheafLocalizationMorphism G).toToposHom.inverseImage.obj H))) =
-        (toOverCompPullbackIso (f.toToposHom.inverseImage.map b)).hom.app
+        (CategoryTheory.toOverCompPullbackIso (f.toToposHom.inverseImage.map b)).hom.app
             (f.toToposHom.inverseImage.obj H) ≫
           ((f.toToposHom.inverseImageCompToOverIso G').hom.app H ≫
             (Over.post f.toToposHom.inverseImage).map
@@ -306,7 +307,7 @@ theorem inverseImageCompLocalizationIso_baseChange (H : Y.Topos) :
                 (f.toToposHom.inverseImageCompToOverIso G).hom.app H ≫
                   (f.toToposHom.over G).inverseImage.map
                     ((Y.localizationInverseImageIso G).inv.app H)) ≫
-            ((Over.postPullbackIso f.toToposHom.inverseImage b).inv.app
+            ((CategoryTheory.Over.postPullbackIso f.toToposHom.inverseImage b).inv.app
                 ((Y.localizationEquivalence G).functor.obj
                   ((Y.sheafLocalizationMorphism G).toToposHom.inverseImage.obj H)) ≫
               (Over.post f.toToposHom.inverseImage).map
@@ -330,7 +331,7 @@ theorem inverseImageCompLocalizationIso_baseChange (H : Y.Topos) :
             ((Y.localizationEquivalence G).functor.obj
               ((Y.sheafLocalizationMorphism G).toToposHom.inverseImage.obj H))) ≫
         ((X.localizationEquivalence (f.toToposHom.inverseImage.obj G')).inverse.map
-            ((Over.postPullbackIso f.toToposHom.inverseImage b).inv.app
+            ((CategoryTheory.Over.postPullbackIso f.toToposHom.inverseImage b).inv.app
               ((Y.localizationEquivalence G).functor.obj
                 ((Y.sheafLocalizationMorphism G).toToposHom.inverseImage.obj H))) ≫
           (X.localizationEquivalence (f.toToposHom.inverseImage.obj G')).inverse.map
@@ -359,7 +360,7 @@ theorem inverseImageCompLocalizationIso_baseChange (H : Y.Topos) :
                   (f.toToposHom.inverseImageCompToOverIso G).hom.app H ≫
                     (f.toToposHom.over G).inverseImage.map
                       ((Y.localizationInverseImageIso G).inv.app H)) ≫
-              ((Over.postPullbackIso f.toToposHom.inverseImage b).inv.app
+              ((CategoryTheory.Over.postPullbackIso f.toToposHom.inverseImage b).inv.app
                   ((Y.localizationEquivalence G).functor.obj
                     ((Y.sheafLocalizationMorphism G).toToposHom.inverseImage.obj H)) ≫
                 (Over.post f.toToposHom.inverseImage).map
@@ -428,7 +429,7 @@ theorem inverseImageCompLocalizationIso_baseChange (H : Y.Topos) :
       (fun z => (X.localizationEquivalence
         (f.toToposHom.inverseImage.obj G')).functor.map z)
       (f.inverseImageCompLocalizationIso_hom_app G' H)) _) ?_
-    exact Equivalence.functor_map_unitIso_hom_app_comp_counitIso
+    exact CategoryTheory.Equivalence.functor_map_unitIso_hom_app_comp_counitIso
       (X.localizationEquivalence (f.toToposHom.inverseImage.obj G')) _
   refine (X.localizationEquivalence (f.toToposHom.inverseImage.obj G')).functor.map_injective ?_
   refine (cancel_mono ((X.localizationEquivalence
@@ -547,3 +548,4 @@ noncomputable def relocalizedNaturalitySquare
 end AlgebraicGeometry.RingedToposHom
 
 end
+end Stacks

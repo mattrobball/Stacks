@@ -13,17 +13,19 @@ spaces over `B''`. Along the way, isomorphisms of groupoids in algebraic spaces 
 `AlgebraicGeometry.GroupoidInAlgebraicSpaces.Hom.mk'` and `…Iso.mk'`.
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
 namespace Space
 
-variable {C : BigFppfSite.{u}} {S : Scheme.{u}} {hS : C.Contains S}
+variable {C : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : C.Contains S}
   {B : AlgebraicSpaces C S hS}
 
 /-! ### Composing two base changes of a groupoid
@@ -62,7 +64,7 @@ as well, since `congrArg` never has to match a pattern.
 twice-base-changed groupoid to that of the once-base-changed one, given the projection identities
 of each. -/
 private theorem pullbackRightPullbackFstIso_hom_comp_map_of_proj
-    {C : BigFppfSite.{u}} {S : Scheme.{u}} {hS : C.Contains S}
+    {C : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : C.Contains S}
     {B B' B'' : AlgebraicSpaces C S hS} (G : GroupoidInAlgebraicSpaces C S hS B)
     (h : B' ⟶ B) (k : B'' ⟶ B')
     (p : G.arrows.obj ⟶ G.objects.obj)
@@ -120,7 +122,7 @@ private theorem pullbackRightPullbackFstIso_hom_comp_map_of_proj
 /-- The comparison of iterated fibre products carries the source of the twice-base-changed
 groupoid to the source of the once-base-changed one. -/
 theorem pullbackRightPullbackFstIso_hom_comp_baseChange_source
-    {C : BigFppfSite.{u}} {S : Scheme.{u}} {hS : C.Contains S}
+    {C : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : C.Contains S}
     {B B' B'' : AlgebraicSpaces C S hS} (G : GroupoidInAlgebraicSpaces C S hS B)
     (h : B' ⟶ B) (k : B'' ⟶ B') :
     (pullbackRightPullbackFstIso h.hom G.arrowsToBase.hom k.hom).hom ≫
@@ -138,7 +140,7 @@ theorem pullbackRightPullbackFstIso_hom_comp_baseChange_source
 /-- The comparison of iterated fibre products carries the target of the twice-base-changed
 groupoid to the target of the once-base-changed one. -/
 theorem pullbackRightPullbackFstIso_hom_comp_baseChange_target
-    {C : BigFppfSite.{u}} {S : Scheme.{u}} {hS : C.Contains S}
+    {C : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : C.Contains S}
     {B B' B'' : AlgebraicSpaces C S hS} (G : GroupoidInAlgebraicSpaces C S hS B)
     (h : B' ⟶ B) (k : B'' ⟶ B') :
     (pullbackRightPullbackFstIso h.hom G.arrowsToBase.hom k.hom).hom ≫
@@ -186,7 +188,7 @@ from the first arrow, and the old arrow, which on both sides is the composite in
 groupoid of the two old arrows underlying the pair. The latter needs the two composable-pair
 comparisons to agree, which is the inner `hToOld`. -/
 theorem pullbackRightPullbackFstIso_hom_baseChange_map_comp
-    {C : BigFppfSite.{u}} {S : Scheme.{u}} {hS : C.Contains S}
+    {C : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : C.Contains S}
     {B B' B'' : AlgebraicSpaces C S hS}
     (G : GroupoidInAlgebraicSpaces C S hS B)
     (h : B' ⟶ B) (k : B'' ⟶ B')
@@ -377,7 +379,7 @@ constructor below discharges the identity law through
 
 namespace GroupoidInAlgebraicSpaces
 
-variable {C : BigFppfSite.{u}} {S : Scheme.{u}} {hS : C.Contains S}
+variable {C : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : C.Contains S}
   {B : AlgebraicSpaces C S hS}
 
 /-- **A morphism of groupoids in algebraic spaces over `B`, from its two maps and their
@@ -574,7 +576,7 @@ the inverse of `CategoryTheory.Limits.pullbackRightPullbackFstIso` on each of th
 along the composite.** Its maps on objects and on arrows are the comparison
 `CategoryTheory.Limits.pullbackRightPullbackFstIso` of iterated fibre products, which is already
 the comparison of the object and of the arrow spaces on the nose. -/
-noncomputable def baseChangeCompHom {C : BigFppfSite.{u}} {S : Scheme.{u}}
+noncomputable def baseChangeCompHom {C : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}}
     {hS : C.Contains S} {B B' B'' : AlgebraicSpaces C S hS}
     (G : GroupoidInAlgebraicSpaces C S hS B) (h : B' ⟶ B) (k : B'' ⟶ B') :
     GroupoidInAlgebraicSpaces.Hom (baseChange (baseChange G h).groupoid k).groupoid
@@ -599,7 +601,7 @@ composite.** An isomorphism of groupoids in algebraic spaces over `B''` between
 Both object spaces are the same iterated fibre product and both arrow spaces are too, so there is
 nothing to construct there; what the isomorphism carries is the groupoid structure, and the
 content is `AlgebraicGeometry.Space.pullbackRightPullbackFstIso_hom_baseChange_map_comp`. -/
-noncomputable def baseChangeCompIso {C : BigFppfSite.{u}} {S : Scheme.{u}}
+noncomputable def baseChangeCompIso {C : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}}
     {hS : C.Contains S} {B B' B'' : AlgebraicSpaces C S hS}
     (G : GroupoidInAlgebraicSpaces C S hS B) (h : B' ⟶ B) (k : B'' ⟶ B') :
     GroupoidInAlgebraicSpaces.Iso
@@ -618,3 +620,4 @@ end Space
 end AlgebraicGeometry
 
 end
+end Stacks

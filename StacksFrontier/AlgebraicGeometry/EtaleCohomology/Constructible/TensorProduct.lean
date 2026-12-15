@@ -39,15 +39,17 @@ two constructibility predicates are identified by
 * [Stacks Project, Tag 03RW](https://stacks.math.columbia.edu/tag/03RW)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory MonoidalCategory
+open _root_.CategoryTheory MonoidalCategory
 
 universe w u
 
 attribute [local instance] Sheaf.monoidalCategory
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- **Stacks 095I.** Let `X` be a scheme and `Λ` a Noetherian ring. The tensor product of two
 constructible sheaves of `Λ`-modules on `X_étale` is a constructible sheaf of `Λ`-modules. -/
@@ -70,3 +72,4 @@ public theorem isConstructibleModuleEtaleSheaf_tensor (B : BigEtaleSite.{u}) (X 
 end AlgebraicGeometry
 
 end
+end Stacks

@@ -78,16 +78,18 @@ that lemma's `[HasDerivedCategory C]` binder is universe-unconstrained, so it re
 -- global instances (see `StacksFrontier.Homology.DerivedCategory.LocallySmall`):
 -- `D(R)` for `R`-modules.
 -- `D(𝒪_X)` for a scheme.
+namespace Stacks
 attribute [local instance] ModuleCat.hasDerivedCategory
 attribute [local instance] AlgebraicGeometry.Scheme.Modules.hasDerivedCategory
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite TopologicalSpace
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite _root_.TopologicalSpace
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- **`RΓ(X, ℱ)[2] ∈ D^{≤ -1}(A)`** for `ℱ` quasi-coherent on a normal modification of a
 two-dimensional Noetherian normal local domain.
@@ -97,7 +99,7 @@ fibres of the modification having dimension at most one; shifting by two moves t
 because `2 + (-1) = 1`. -/
 theorem DualizingDivisor.isLE_neg_one_shiftTwo_derivedSections {A : Type u} [CommRing A]
     [IsLocalRing A] [IsNoetherianRing A] [IsNormalDomain A] (hdim : ringKrullDim A = 2)
-    {X : Scheme.{u}} [IsNormal X] (f : X ⟶ Spec (.of A)) (hf : IsModification f)
+    {X : AlgebraicGeometry.Scheme.{u}} [IsNormal X] (f : X ⟶ AlgebraicGeometry.Spec (.of A)) (hf : IsModification f)
     (ℱ : X.Modules) [ℱ.IsQuasicoherent] :
     ((DualizingDivisor.derivedSections f ℱ)⟦(2 : ℤ)⟧).IsLE (-1) :=
   have := DualizingDivisor.isLE_derivedSections hdim f hf ℱ
@@ -128,10 +130,10 @@ assumed in place of quasi-coherence, which is the hypothesis the dualizing modul
 the first component of `Stacks.Duality.IsDualizingModule` is `ℱ.IsCoherent`, and a coherent module
 is quasi-coherent. -/
 theorem isLE_neg_one_shiftTwo_derivedSections_of_isCoherent [IsNormal V.X] (ℱ : V.X.Modules)
-    (hℱ : ℱ.IsCoherent) :
+    (hℱ : (Root.SheafOfModules.IsCoherent ℱ)) :
     (((derivedGlobalSectionsOver V.f).obj
       ((DerivedCategory.singleFunctor V.X.Modules 0).obj ℱ))⟦(2 : ℤ)⟧).IsLE (-1) := by
-  have : ℱ.IsCoherent := hℱ
+  have : (Root.SheafOfModules.IsCoherent ℱ) := hℱ
   have : ℱ.IsQuasicoherent := isQuasicoherent_of_isCoherent ℱ
   exact V.isLE_neg_one_shiftTwo_derivedSections ℱ
 
@@ -140,3 +142,4 @@ end VanishingSituation
 end AlgebraicGeometry
 
 end
+end Stacks

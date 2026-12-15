@@ -37,7 +37,8 @@ half is Stacks 0ESQ, a nonempty open of an integral scheme being scheme-theoreti
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits StrictlyPerfect
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits StrictlyPerfect
 open Stacks.Cohomology.PerfectComplexes Stacks.Cohomology.TorAmplitude
 open Stacks.Cohomology.DerivedAdjunctionOnRingedSpaces
 
@@ -46,12 +47,13 @@ universe u
 attribute [local instance 10000] HasDerivedCategory.standard
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 open ComplexAndDivisorSituation
 
 /-- **The first half of Stacks 0ESR.** On an integral scheme a perfect object has a nonempty open
 on which every cohomology sheaf is finite locally free of a constant rank. -/
-theorem exists_nonempty_open_forall_isFiniteLocallyFreeOfRank (X : Scheme.{u}) [IsIntegral X]
+theorem exists_nonempty_open_forall_isFiniteLocallyFreeOfRank (X : AlgebraicGeometry.Scheme.{u}) [AlgebraicGeometry.IsIntegral X]
     (E : DerivedCategory (OXMod.{u, u} X.toRingedSpace)) (perfect : IsPerfect.{u, u, u + 1} E) :
     ∃ (U : X.Opens) (r : ℤ → ℕ), (U : Set X).Nonempty ∧
       ∀ i : ℤ, SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u}
@@ -63,14 +65,14 @@ theorem exists_nonempty_open_forall_isFiniteLocallyFreeOfRank (X : Scheme.{u}) [
     C.complex.exists_isFiniteLocallyFreeOfRank_homology_of_isLocalization_away
   let V : X.affineOpens := X.affineBasicOpen δ
   have hVne : ((V : X.Opens) : Set X).Nonempty := Set.ne_empty_iff_nonempty.1 fun h =>
-    hδ ((basicOpen_eq_bot_iff δ).mp (TopologicalSpace.Opens.ext h))
+    hδ ((AlgebraicGeometry.basicOpen_eq_bot_iff δ).mp (TopologicalSpace.Opens.ext h))
   have hVC : (V : X.Opens) ≤ (C.U : X.Opens) := X.basicOpen_le δ
   let C' := C.restrict V hVC
   let : Algebra Γ(X, C.U) Γ(X, C'.U) := (X.presheaf.map (homOfLE hVC).op).hom.toAlgebra
   have : IsLocalization.Away δ Γ(X, C'.U) := C.U.property.isLocalization_basicOpen δ
   refine ⟨V, s, hVne, fun i => ?_⟩
   have h₁ : SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u}
-      (tilde (R := CommRingCat.of Γ(X, C'.U))
+      (AlgebraicGeometry.tilde (R := CommRingCat.of Γ(X, C'.U))
         (ModuleCat.of Γ(X, C'.U) (C'.complex.toCochainComplex.homology i))) (s i) :=
     (Stacks.Modules.tilde_isFiniteLocallyFreeOfRank_iff_module (R := Γ(X, C'.U))
       (M := C'.complex.toCochainComplex.homology i) (s i)).2 (hs Γ(X, C'.U) i)
@@ -82,7 +84,7 @@ theorem exists_nonempty_open_forall_isFiniteLocallyFreeOfRank (X : Scheme.{u}) [
       (((Scheme.Modules.isFiniteLocallyFreeOfRank_iff _ (s i)).2 h₁).restrict
           C'.U.property.isoSpec.hom)
   have h₃ : SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u}
-      ((Scheme.Modules.restrictFunctor (V : X.Opens).ι).obj
+      ((AlgebraicGeometry.Scheme.Modules.restrictFunctor (V : X.Opens).ι).obj
         ((DerivedCategory.homologyFunctor (OXMod.{u, u} X.toRingedSpace) i).obj E)) (s i) :=
     Scheme.Modules.isFiniteLocallyFreeOfRankSheaf_of_iso
       (AffineChart.chartHomologyIso C' i).symm h₂
@@ -95,16 +97,17 @@ rank `r_i` for every `i`, and a `U`-admissible blowup `b : X' ⟶ X` such that `
 perfect `𝒪_{X'}`-module of Tor dimension at most one for every `i`. -/
 @[stacks 0ESR]
 theorem exists_nonempty_open_admissibleBlowup_forall_isHomologyPerfectTorLEOne
-    (X : Scheme.{u}) [IsIntegral X] (E : DerivedCategory (OXMod.{u, u} X.toRingedSpace))
+    (X : AlgebraicGeometry.Scheme.{u}) [AlgebraicGeometry.IsIntegral X] (E : DerivedCategory (OXMod.{u, u} X.toRingedSpace))
     (perfect : IsPerfect.{u, u, u + 1} E) :
     ∃ (U : X.Opens) (r : ℤ → ℕ), (U : Set X).Nonempty ∧
       (∀ i : ℤ, SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u}
         ((DerivedCategory.homologyFunctor (OXMod.{u, u} U.toScheme.toRingedSpace) i).obj
           ((derivedPullback U.ι.toLRSHom.toShHom).obj E)) (r i)) ∧
-      ∃ (X' : Scheme.{u}) (b : X' ⟶ X),
+      ∃ (X' : AlgebraicGeometry.Scheme.{u}) (b : X' ⟶ X),
         Stacks.Blowup.IsAdmissibleBlowup U b ∧ ∀ i : ℤ, IsHomologyPerfectTorLEOne E b i := by
   obtain ⟨U, r, hne, hrank⟩ := exists_nonempty_open_forall_isFiniteLocallyFreeOfRank X E perfect
   exact ⟨U, r, hne, hrank, exists_admissibleBlowup_forall_isHomologyPerfectTorLEOne E U
     (isSchemeTheoreticallyDense_of_nonempty hne) perfect r hrank⟩
 
 end AlgebraicGeometry
+end Stacks

@@ -27,17 +27,19 @@ because each chosen covering consists of arrows out of members of the family.
 * [Stacks Project, Tag 08G5](https://stacks.math.columbia.edu/tag/08G5)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
 attribute [local instance] HasDerivedCategory.standard
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S} {X : AlgebraicSpaces B S hS}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S} {X : AlgebraicSpaces B S hS}
 
 /-- **Étale charts detect isomorphisms of `D(𝒪_X)` locally on every chart.** If every étale chart
 `U` of `X` has an étale covering `{V → U}` such that the derived pullback of `φ` to each chart
@@ -62,3 +64,4 @@ theorem isIso_of_forall_covering_isIso_smallEtaleDerivedModulePullback_chartToSp
 end AlgebraicGeometry.Space
 
 end
+end Stacks

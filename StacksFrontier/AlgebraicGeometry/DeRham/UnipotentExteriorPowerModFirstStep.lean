@@ -236,34 +236,34 @@ namespace SheafOfModules
 section Vanishing
 
 variable {X : TopCat.{u}} {Osharp : Sheaf (Opens.grothendieckTopology ↥X) CommRingCat.{u}}
-  {H Q : SheafOfModules.{u} (Sheaf.toRingCat (Opens.grothendieckTopology ↥X) Osharp)}
-  (A : TensorExteriorSymmetricAlgebras (Opens.grothendieckTopology ↥X) H)
+  {H Q : SheafOfModules.{u} (Stacks.CategoryTheory.Sheaf.toRingCat (Opens.grothendieckTopology ↥X) Osharp)}
+  (A : Stacks.SheafOfModules.TensorExteriorSymmetricAlgebras (Opens.grothendieckTopology ↥X) H)
 
 /-- **A morphism out of an exterior power which kills every wedge of local sections is zero.**
 Germs of wedges of local sections span every stalk of `⋀ⁿ H`
 (`SheafOfModules.span_germWedgeSet_eq_top`), so the hypothesis forces every stalk map to vanish;
 a section of a sheaf all of whose germs vanish is zero. -/
-theorem hom_eq_zero_of_homogeneousProd (n : ℕ) (g : A.exteriorPower n ⟶ Q)
+theorem _root_.Stacks.SheafOfModules.hom_eq_zero_of_homogeneousProd (n : ℕ) (g : A.exteriorPower n ⟶ Q)
     (hg : ∀ (U : Opens ↥X) (h : Fin n → H.val.obj (op U)),
       g.val.app (op U) (A.exterior.toPresheafGradedAlgebra.homogeneousProd (op U) n
         fun i => A.exteriorGenerator.val.app (op U) (h i)) = 0) :
     g = 0 := by
-  have hstalk : ∀ x : ↥X, PresheafOfModules.stalkMapL x g.val = 0 := by
+  have hstalk : ∀ x : ↥X, Stacks.PresheafOfModules.stalkMapL x g.val = 0 := by
     intro x
-    refine LinearMap.ext_on (span_germWedgeSet_eq_top A n x) ?_
+    refine LinearMap.ext_on (Stacks.SheafOfModules.span_germWedgeSet_eq_top A n x) ?_
     rintro z ⟨V, hxV, s, rfl⟩
-    rw [PresheafOfModules.stalkMapL_germ, hg V s, LinearMap.zero_apply]
+    rw [Stacks.PresheafOfModules.stalkMapL_germ, hg V s, LinearMap.zero_apply]
     exact map_zero _
   refine SheafOfModules.hom_ext (PresheafOfModules.hom_ext fun U => ?_)
   obtain ⟨U⟩ := U
   refine ModuleCat.hom_ext (LinearMap.ext fun t => ?_)
   refine TopCat.Presheaf.section_ext
-    ((_root_.SheafOfModules.toSheaf (Sheaf.toRingCat (Opens.grothendieckTopology ↥X) Osharp)).obj Q)
+    ((_root_.SheafOfModules.toSheaf (Stacks.CategoryTheory.Sheaf.toRingCat (Opens.grothendieckTopology ↥X) Osharp)).obj Q)
     U (g.val.app (op U) t) 0 ?_
   intro x hx
   change TopCat.Presheaf.germ Q.val.presheaf U x hx (g.val.app (op U) t) =
     TopCat.Presheaf.germ Q.val.presheaf U x hx 0
-  rw [← PresheafOfModules.stalkMapL_germ x g.val U hx t, hstalk x, LinearMap.zero_apply,
+  rw [← Stacks.PresheafOfModules.stalkMapL_germ x g.val U hx t, hstalk x, LinearMap.zero_apply,
     map_zero]
 
 end Vanishing
@@ -273,9 +273,9 @@ end Vanishing
 section Unipotent
 
 variable {X : TopCat.{u}} {Osharp : Sheaf (Opens.grothendieckTopology ↥X) CommRingCat.{u}}
-  {F H : SheafOfModules.{u} (Sheaf.toRingCat (Opens.grothendieckTopology ↥X) Osharp)}
-  (AF : TensorExteriorSymmetricAlgebras (Opens.grothendieckTopology ↥X) F)
-  (A : TensorExteriorSymmetricAlgebras (Opens.grothendieckTopology ↥X) H)
+  {F H : SheafOfModules.{u} (Stacks.CategoryTheory.Sheaf.toRingCat (Opens.grothendieckTopology ↥X) Osharp)}
+  (AF : Stacks.SheafOfModules.TensorExteriorSymmetricAlgebras (Opens.grothendieckTopology ↥X) F)
+  (A : Stacks.SheafOfModules.TensorExteriorSymmetricAlgebras (Opens.grothendieckTopology ↥X) H)
 
 /-- **The section-level membership criterion for the first step of the wedge filtration.** A
 product `(⋀¹iF)(c) · ξ` of a degree-one section coming from `F` with a degree-`k` section of
@@ -289,22 +289,22 @@ the same one that
 `StacksFrontier.AlgebraicGeometry.DeRham.ExteriorPowerFiltration` performs in arbitrary bidegrees;
 it is carried out inside this proof rather than restated, so that no declaration is duplicated.
 What is stated here is the membership, which is what the sections below consume. -/
-theorem mem_range_prodWedgeHom_val_app_mul (iF : F ⟶ H) (k : ℕ) (U : (Opens ↥X)ᵒᵖ)
+theorem _root_.Stacks.SheafOfModules.mem_range_prodWedgeHom_val_app_mul (iF : F ⟶ H) (k : ℕ) (U : (Opens ↥X)ᵒᵖ)
     (c : (AF.exteriorPower 1).val.obj U) (ξ : (A.exteriorPower k).val.obj U) :
     (A.exterior.toPresheafGradedAlgebra.mul (1 : ℤ) (k : ℤ)).app U
         ((AF.exterior_isExteriorAlgebra.pieceMap A.exterior_isExteriorAlgebra iF
           (1 : ℤ)).val.app U c) ξ ∈
-      LinearMap.range ((prodWedgeHom AF A A iF (𝟙 H) 1 k).val.app U).hom := by
-  refine ⟨(PresheafOfModules.tensorSheafUnit (AF.exteriorPower 1) (A.exteriorPower k)).app U
+      LinearMap.range ((Stacks.SheafOfModules.prodWedgeHom AF A A iF (𝟙 H) 1 k).val.app U).hom := by
+  refine ⟨(Stacks.PresheafOfModules.tensorSheafUnit (AF.exteriorPower 1) (A.exteriorPower k)).app U
     (c ⊗ₜ ξ), ?_⟩
   have hmap := Stacks.TensorSheafWorld.tensorSheafBifunctor_map_val_app_tensorSheafUnit
     Osharp (AF.exteriorPower 1) (A.exteriorPower k)
     (AF.exterior_isExteriorAlgebra.pieceMap A.exterior_isExteriorAlgebra iF (1 : ℤ))
     (A.exterior_isExteriorAlgebra.pieceMap A.exterior_isExteriorAlgebra (𝟙 H) (k : ℤ)) U c ξ
   refine Eq.trans (congrArg
-    (fun z => (GradedAlgebra.mulSheaf A.exterior (1 : ℤ) (k : ℤ)).val.app U z) hmap) ?_
-  refine Eq.trans (GradedAlgebra.mulSheaf_unit A.exterior (1 : ℤ) (k : ℤ) U _ _) ?_
-  rw [GradedAlgebra.IsExteriorAlgebra.pieceMap_id]
+    (fun z => (Stacks.SheafOfModules.GradedAlgebra.mulSheaf A.exterior (1 : ℤ) (k : ℤ)).val.app U z) hmap) ?_
+  refine Eq.trans (Stacks.SheafOfModules.GradedAlgebra.mulSheaf_unit A.exterior (1 : ℤ) (k : ℤ) U _ _) ?_
+  rw [Stacks.SheafOfModules.GradedAlgebra.IsExteriorAlgebra.pieceMap_id]
   rfl
 
 /-- **The right ideal of the ungraded realization of `⋀H` generated by the degree-one sections
@@ -312,7 +312,7 @@ coming from `F`**, for a morphism `iF : F ⟶ H`: the additive subgroup generate
 `(⋀¹iF)(c) · u`. Its degree-`1 + k` part is the first step of the wedge filtration
 (`SheafOfModules.proj_mem_range_of_mem_firstStepTotalIdeal`), and it is where the
 non-identity terms of the expansion of a unipotent exterior power live. -/
-def firstStepTotalIdeal (iF : F ⟶ H) (U : (Opens ↥X)ᵒᵖ) :
+def _root_.Stacks.SheafOfModules.firstStepTotalIdeal (iF : F ⟶ H) (U : (Opens ↥X)ᵒᵖ) :
     AddSubgroup (A.exterior.toPresheafGradedAlgebra.Total U) :=
   AddSubgroup.closure {y | ∃ (c : (AF.exteriorPower 1).val.obj U)
       (u : A.exterior.toPresheafGradedAlgebra.Total U),
@@ -322,25 +322,25 @@ def firstStepTotalIdeal (iF : F ⟶ H) (U : (Opens ↥X)ᵒᵖ) :
 
 /-- The ideal of `SheafOfModules.firstStepTotalIdeal` absorbs multiplication on the right: the
 generators do, by associativity, and right multiplication by a fixed section is additive. -/
-theorem mul_mem_firstStepTotalIdeal (iF : F ⟶ H) (U : (Opens ↥X)ᵒᵖ) :
-    ∀ y ∈ firstStepTotalIdeal AF A iF U,
-      ∀ u : A.exterior.toPresheafGradedAlgebra.Total U, y * u ∈ firstStepTotalIdeal AF A iF U := by
+theorem _root_.Stacks.SheafOfModules.mul_mem_firstStepTotalIdeal (iF : F ⟶ H) (U : (Opens ↥X)ᵒᵖ) :
+    ∀ y ∈ Stacks.SheafOfModules.firstStepTotalIdeal AF A iF U,
+      ∀ u : A.exterior.toPresheafGradedAlgebra.Total U, y * u ∈ Stacks.SheafOfModules.firstStepTotalIdeal AF A iF U := by
   intro y hy u
   refine (AddSubgroup.closure_le
-    (.comap (AddMonoidHom.mulRight u) (firstStepTotalIdeal AF A iF U))).2 ?_ hy
+    (.comap (AddMonoidHom.mulRight u) (Stacks.SheafOfModules.firstStepTotalIdeal AF A iF U))).2 ?_ hy
   rintro p ⟨c, u', rfl⟩
   refine AddSubgroup.mem_comap.2 ?_
-  change A.exterior.toPresheafGradedAlgebra.incl 1 _ * u' * u ∈ firstStepTotalIdeal AF A iF U
+  change A.exterior.toPresheafGradedAlgebra.incl 1 _ * u' * u ∈ Stacks.SheafOfModules.firstStepTotalIdeal AF A iF U
   rw [mul_assoc]
   exact AddSubgroup.subset_closure ⟨c, u' * u, rfl⟩
 
 /-- A degree-one generator of `⋀H` attached to a local section coming from `F` lies in the ideal
 of `SheafOfModules.firstStepTotalIdeal`: it is the image of the corresponding generator of `⋀¹F`
 under `⋀¹iF`, times the unit. -/
-theorem incl_generator_mem_firstStepTotalIdeal (iF : F ⟶ H) (U : (Opens ↥X)ᵒᵖ)
+theorem _root_.Stacks.SheafOfModules.incl_generator_mem_firstStepTotalIdeal (iF : F ⟶ H) (U : (Opens ↥X)ᵒᵖ)
     (c : F.val.obj U) :
     A.exterior.toPresheafGradedAlgebra.incl 1
-        (A.exteriorGenerator.val.app U (iF.val.app U c)) ∈ firstStepTotalIdeal AF A iF U := by
+        (A.exteriorGenerator.val.app U (iF.val.app U c)) ∈ Stacks.SheafOfModules.firstStepTotalIdeal AF A iF U := by
   refine AddSubgroup.subset_closure ⟨AF.exteriorGenerator.val.app U c, 1, ?_⟩
   rw [mul_one]
   exact congrArg (A.exterior.toPresheafGradedAlgebra.incl 1)
@@ -353,20 +353,20 @@ the image of the wedge-product component morphism `⋀¹F ⊗ ⋀^k H ⟶ ⋀^{1
 generator `(⋀¹iF)(c) · u` contributes, after decomposing `u` into homogeneous pieces, only
 through the degree-`k` piece, and there it is exactly the value of that morphism on a pure
 tensor (`SheafOfModules.mem_range_prodWedgeHom_val_app_mul`). -/
-theorem proj_mem_range_of_mem_firstStepTotalIdeal (iF : F ⟶ H) (k : ℕ) (U : (Opens ↥X)ᵒᵖ)
+theorem _root_.Stacks.SheafOfModules.proj_mem_range_of_mem_firstStepTotalIdeal (iF : F ⟶ H) (k : ℕ) (U : (Opens ↥X)ᵒᵖ)
     (z : A.exterior.toPresheafGradedAlgebra.Total U)
-    (hz : z ∈ firstStepTotalIdeal AF A iF U) :
+    (hz : z ∈ Stacks.SheafOfModules.firstStepTotalIdeal AF A iF U) :
     A.exterior.toPresheafGradedAlgebra.proj U ((1 + k : ℕ) : ℤ) z ∈
-      LinearMap.range ((prodWedgeHom AF A A iF (𝟙 H) 1 k).val.app U).hom := by
-  have hle : firstStepTotalIdeal AF A iF U ≤
+      LinearMap.range ((Stacks.SheafOfModules.prodWedgeHom AF A A iF (𝟙 H) 1 k).val.app U).hom := by
+  have hle : Stacks.SheafOfModules.firstStepTotalIdeal AF A iF U ≤
       AddSubgroup.comap (A.exterior.toPresheafGradedAlgebra.proj U ((1 + k : ℕ) : ℤ)).toAddMonoidHom
-        (LinearMap.range ((prodWedgeHom AF A A iF (𝟙 H) 1 k).val.app U).hom).toAddSubgroup := by
+        (LinearMap.range ((Stacks.SheafOfModules.prodWedgeHom AF A A iF (𝟙 H) 1 k).val.app U).hom).toAddSubgroup := by
     refine (AddSubgroup.closure_le _).2 ?_
     rintro p ⟨c, u, rfl⟩
     refine AddSubgroup.mem_comap.2 ?_
     change A.exterior.toPresheafGradedAlgebra.proj U ((1 + k : ℕ) : ℤ)
         (A.exterior.toPresheafGradedAlgebra.incl 1 _ * u) ∈
-      LinearMap.range ((prodWedgeHom AF A A iF (𝟙 H) 1 k).val.app U).hom
+      LinearMap.range ((Stacks.SheafOfModules.prodWedgeHom AF A A iF (𝟙 H) 1 k).val.app U).hom
     induction u using A.exterior.toPresheafGradedAlgebra.incl_induction with
     | zero =>
         rw [mul_zero, map_zero]
@@ -385,7 +385,7 @@ theorem proj_mem_range_of_mem_firstStepTotalIdeal (iF : F ⟶ H) (k : ℕ) (U : 
                   (1 : ℤ)).val.app U c) ym :=
             A.exterior.toPresheafGradedAlgebra.proj_incl U _ _
           rw [hpi]
-          exact mem_range_prodWedgeHom_val_app_mul AF A iF k U c ym
+          exact Stacks.SheafOfModules.mem_range_prodWedgeHom_val_app_mul AF A iF k U c ym
         · rw [A.exterior.toPresheafGradedAlgebra.proj_incl_of_ne U
             (show (1 : ℤ) + m ≠ ((1 + k : ℕ) : ℤ) by push_cast; omega)]
           exact Submodule.zero_mem _
@@ -407,9 +407,9 @@ generators moves that factor to the front
 (`Stacks.ExteriorUnipotent.listProd_add_sub_mem`). The resulting element of the right ideal
 `SheafOfModules.firstStepTotalIdeal` is homogeneous of degree `1 + k`, where that ideal is the
 image of the component morphism. -/
-theorem exists_prodWedgeHom_val_app_eq_pieceMap_sub (iF : F ⟶ H) (w : H ⟶ F) (k : ℕ)
+theorem _root_.Stacks.SheafOfModules.exists_prodWedgeHom_val_app_eq_pieceMap_sub (iF : F ⟶ H) (w : H ⟶ F) (k : ℕ)
     (U : (Opens ↥X)ᵒᵖ) (s : Fin (1 + k) → H.val.obj U) :
-    ∃ z, (prodWedgeHom AF A A iF (𝟙 H) 1 k).val.app U z =
+    ∃ z, (Stacks.SheafOfModules.prodWedgeHom AF A A iF (𝟙 H) 1 k).val.app U z =
       (A.exterior_isExteriorAlgebra.pieceMap A.exterior_isExteriorAlgebra (𝟙 H + w ≫ iF)
             ((1 + k : ℕ) : ℤ)).val.app U
           (A.exterior.toPresheafGradedAlgebra.homogeneousProd U (1 + k)
@@ -438,11 +438,11 @@ theorem exists_prodWedgeHom_val_app_eq_pieceMap_sub (iF : F ⟶ H) (w : H ⟶ F)
   have hanti := Stacks.GradedAlgebra.genLin_mul_anticomm A.exterior.toPresheafGradedAlgebra
     A.exteriorGenerator.val A.exterior_isExteriorAlgebra.1 U
   have hexp := Stacks.ExteriorUnipotent.listProd_add_sub_mem
-    (firstStepTotalIdeal AF A iF U) (mul_mem_firstStepTotalIdeal AF A iF U) (1 + k)
+    (Stacks.SheafOfModules.firstStepTotalIdeal AF A iF U) (Stacks.SheafOfModules.mul_mem_firstStepTotalIdeal AF A iF U) (1 + k)
     (fun i => A.exterior.toPresheafGradedAlgebra.incl 1 (A.exteriorGenerator.val.app U (s i)))
     (fun i => A.exterior.toPresheafGradedAlgebra.incl 1
       (A.exteriorGenerator.val.app U (iF.val.app U (w.val.app U (s i)))))
-    (fun i => incl_generator_mem_firstStepTotalIdeal AF A iF U _)
+    (fun i => Stacks.SheafOfModules.incl_generator_mem_firstStepTotalIdeal AF A iF U _)
     (fun _ _ => hanti _ _) (fun _ _ => hanti _ _)
   have hmem : A.exterior.toPresheafGradedAlgebra.incl ((1 + k : ℕ) : ℤ)
       ((A.exterior_isExteriorAlgebra.pieceMap A.exterior_isExteriorAlgebra (𝟙 H + w ≫ iF)
@@ -451,9 +451,9 @@ theorem exists_prodWedgeHom_val_app_eq_pieceMap_sub (iF : F ⟶ H) (w : H ⟶ F)
             fun i => A.exteriorGenerator.val.app U (s i)) -
         A.exterior.toPresheafGradedAlgebra.homogeneousProd U (1 + k)
           fun i => A.exteriorGenerator.val.app U (s i)) ∈
-      firstStepTotalIdeal AF A iF U := by
+      Stacks.SheafOfModules.firstStepTotalIdeal AF A iF U := by
     rw [hinclsub, hpm,
-      GradedAlgebra.UnitalHom.app_homogeneousProd_comp
+      Stacks.SheafOfModules.GradedAlgebra.UnitalHom.app_homogeneousProd_comp
         (A.exterior_isExteriorAlgebra.map A.exterior_isExteriorAlgebra (𝟙 H + w ≫ iF))
         (𝟙 H + w ≫ iF)
         (A.exterior_isExteriorAlgebra.map_app_one A.exterior_isExteriorAlgebra (𝟙 H + w ≫ iF))
@@ -461,7 +461,7 @@ theorem exists_prodWedgeHom_val_app_eq_pieceMap_sub (iF : F ⟶ H) (w : H ⟶ F)
       A.exterior.toPresheafGradedAlgebra.incl_homogeneousProd,
       A.exterior.toPresheafGradedAlgebra.incl_homogeneousProd]
     simpa only [hθ, Stacks.GradedAlgebra.incl_add] using hexp
-  have h2 := proj_mem_range_of_mem_firstStepTotalIdeal AF A iF k U _ hmem
+  have h2 := Stacks.SheafOfModules.proj_mem_range_of_mem_firstStepTotalIdeal AF A iF k U _ hmem
   rw [A.exterior.toPresheafGradedAlgebra.proj_incl] at h2
   exact h2
 
@@ -485,18 +485,18 @@ rests on: the transition automorphism between two splittings of the transitivity
 this shape (`CategoryTheory.ShortComplex.Splitting.transition_sub_id`), the two local Künneth
 comparisons differ by `⋀ⁿ` of it, and therefore induce the same map into the quotient by the
 first step of the filtration. -/
-theorem pieceMap_unipotent_sub_id_comp_cokernelπ (iF : F ⟶ H) (w : H ⟶ F) (k : ℕ) :
+theorem _root_.Stacks.SheafOfModules.pieceMap_unipotent_sub_id_comp_cokernelπ (iF : F ⟶ H) (w : H ⟶ F) (k : ℕ) :
     (A.exterior_isExteriorAlgebra.pieceMap A.exterior_isExteriorAlgebra (𝟙 H + w ≫ iF)
           ((1 + k : ℕ) : ℤ) - 𝟙 (A.exteriorPower (1 + k))) ≫
-        Limits.cokernel.π (prodWedgeHom AF A A iF (𝟙 H) 1 k) = 0 := by
-  refine hom_eq_zero_of_homogeneousProd A (1 + k) _ fun V s => ?_
-  obtain ⟨z, hz⟩ := exists_prodWedgeHom_val_app_eq_pieceMap_sub AF A iF w k (op V) s
+        Limits.cokernel.π (Stacks.SheafOfModules.prodWedgeHom AF A A iF (𝟙 H) 1 k) = 0 := by
+  refine Stacks.SheafOfModules.hom_eq_zero_of_homogeneousProd A (1 + k) _ fun V s => ?_
+  obtain ⟨z, hz⟩ := Stacks.SheafOfModules.exists_prodWedgeHom_val_app_eq_pieceMap_sub AF A iF w k (op V) s
   have h1 : ((A.exterior_isExteriorAlgebra.pieceMap A.exterior_isExteriorAlgebra (𝟙 H + w ≫ iF)
             ((1 + k : ℕ) : ℤ) - 𝟙 (A.exteriorPower (1 + k))) ≫
-          Limits.cokernel.π (prodWedgeHom AF A A iF (𝟙 H) 1 k)).val.app (op V)
+          Limits.cokernel.π (Stacks.SheafOfModules.prodWedgeHom AF A A iF (𝟙 H) 1 k)).val.app (op V)
         (A.exterior.toPresheafGradedAlgebra.homogeneousProd (op V) (1 + k)
           fun i => A.exteriorGenerator.val.app (op V) (s i)) =
-      (Limits.cokernel.π (prodWedgeHom AF A A iF (𝟙 H) 1 k)).val.app (op V)
+      (Limits.cokernel.π (Stacks.SheafOfModules.prodWedgeHom AF A A iF (𝟙 H) 1 k)).val.app (op V)
         ((A.exterior_isExteriorAlgebra.pieceMap A.exterior_isExteriorAlgebra (𝟙 H + w ≫ iF)
               ((1 + k : ℕ) : ℤ)).val.app (op V)
             (A.exterior.toPresheafGradedAlgebra.homogeneousProd (op V) (1 + k)
@@ -504,10 +504,10 @@ theorem pieceMap_unipotent_sub_id_comp_cokernelπ (iF : F ⟶ H) (w : H ⟶ F) (
           A.exterior.toPresheafGradedAlgebra.homogeneousProd (op V) (1 + k)
             fun i => A.exteriorGenerator.val.app (op V) (s i)) := rfl
   rw [h1, ← hz]
-  have h2 : (Limits.cokernel.π (prodWedgeHom AF A A iF (𝟙 H) 1 k)).val.app (op V)
-        ((prodWedgeHom AF A A iF (𝟙 H) 1 k).val.app (op V) z) =
-      (prodWedgeHom AF A A iF (𝟙 H) 1 k ≫
-        Limits.cokernel.π (prodWedgeHom AF A A iF (𝟙 H) 1 k)).val.app (op V) z := rfl
+  have h2 : (Limits.cokernel.π (Stacks.SheafOfModules.prodWedgeHom AF A A iF (𝟙 H) 1 k)).val.app (op V)
+        ((Stacks.SheafOfModules.prodWedgeHom AF A A iF (𝟙 H) 1 k).val.app (op V) z) =
+      (Stacks.SheafOfModules.prodWedgeHom AF A A iF (𝟙 H) 1 k ≫
+        Limits.cokernel.π (Stacks.SheafOfModules.prodWedgeHom AF A A iF (𝟙 H) 1 k)).val.app (op V) z := rfl
   rw [h2, Limits.cokernel.condition]
   rfl
 
@@ -516,18 +516,18 @@ step of the wedge filtration**: the subobject form of
 `SheafOfModules.pieceMap_unipotent_sub_id_comp_cokernelπ`. The first step is written out as the
 image subobject of the wedge-product component morphism `⋀¹F ⊗ ⋀^{n-1}H ⟶ ⋀ⁿH`, so that it does
 not depend on any particular packaging of the filtration. -/
-theorem factors_imageSubobject_pieceMap_unipotent_sub_id (iF : F ⟶ H) (w : H ⟶ F) (k : ℕ) :
-    (Limits.imageSubobject (prodWedgeHom AF A A iF (𝟙 H) 1 k)).Factors
+theorem _root_.Stacks.SheafOfModules.factors_imageSubobject_pieceMap_unipotent_sub_id (iF : F ⟶ H) (w : H ⟶ F) (k : ℕ) :
+    (Limits.imageSubobject (Stacks.SheafOfModules.prodWedgeHom AF A A iF (𝟙 H) 1 k)).Factors
       (A.exterior_isExteriorAlgebra.pieceMap A.exterior_isExteriorAlgebra (𝟙 H + w ≫ iF)
         ((1 + k : ℕ) : ℤ) - 𝟙 (A.exteriorPower (1 + k))) := by
-  have hexact : Limits.imageSubobject (prodWedgeHom AF A A iF (𝟙 H) 1 k) =
-      Limits.kernelSubobject (Limits.cokernel.π (prodWedgeHom AF A A iF (𝟙 H) 1 k)) :=
+  have hexact : Limits.imageSubobject (Stacks.SheafOfModules.prodWedgeHom AF A A iF (𝟙 H) 1 k) =
+      Limits.kernelSubobject (Limits.cokernel.π (Stacks.SheafOfModules.prodWedgeHom AF A A iF (𝟙 H) 1 k)) :=
     (ShortComplex.exact_iff_image_eq_kernel
-      (ShortComplex.mk (prodWedgeHom AF A A iF (𝟙 H) 1 k)
-        (Limits.cokernel.π (prodWedgeHom AF A A iF (𝟙 H) 1 k))
+      (ShortComplex.mk (Stacks.SheafOfModules.prodWedgeHom AF A A iF (𝟙 H) 1 k)
+        (Limits.cokernel.π (Stacks.SheafOfModules.prodWedgeHom AF A A iF (𝟙 H) 1 k))
         (Limits.cokernel.condition _))).1 (ShortComplex.exact_cokernel _)
   rw [hexact]
-  exact Limits.kernelSubobject_factors _ _ (pieceMap_unipotent_sub_id_comp_cokernelπ AF A iF w k)
+  exact Limits.kernelSubobject_factors _ _ (Stacks.SheafOfModules.pieceMap_unipotent_sub_id_comp_cokernelπ AF A iF w k)
 
 end Unipotent
 
@@ -537,11 +537,11 @@ section Transition
 
 variable {X : TopCat.{u}} {Osharp : Sheaf (Opens.grothendieckTopology ↥X) CommRingCat.{u}}
   {T : ShortComplex
-    (SheafOfModules.{u} (Sheaf.toRingCat (Opens.grothendieckTopology ↥X) Osharp))}
+    (SheafOfModules.{u} (Stacks.CategoryTheory.Sheaf.toRingCat (Opens.grothendieckTopology ↥X) Osharp))}
   (sp sp' : T.Splitting)
-  (AF : TensorExteriorSymmetricAlgebras (Opens.grothendieckTopology ↥X) T.X₁)
-  (AG : TensorExteriorSymmetricAlgebras (Opens.grothendieckTopology ↥X) T.X₃)
-  (A : TensorExteriorSymmetricAlgebras (Opens.grothendieckTopology ↥X) T.X₂)
+  (AF : Stacks.SheafOfModules.TensorExteriorSymmetricAlgebras (Opens.grothendieckTopology ↥X) T.X₁)
+  (AG : Stacks.SheafOfModules.TensorExteriorSymmetricAlgebras (Opens.grothendieckTopology ↥X) T.X₃)
+  (A : Stacks.SheafOfModules.TensorExteriorSymmetricAlgebras (Opens.grothendieckTopology ↥X) T.X₂)
 
 /-! The abelian structure, pinned as in the previous section. -/
 attribute [local instance] Stacks.SheafOfModules.abelianOfSmallSite
@@ -552,14 +552,14 @@ modules with two splittings `sp`, `sp'`, the automorphism `θ` of `ℋ` carrying
 (`CategoryTheory.ShortComplex.Splitting.transition`) differs from the identity by a morphism
 factoring through `ℱ ⟶ ℋ` (`CategoryTheory.ShortComplex.Splitting.transition_sub_id`), so
 `SheafOfModules.pieceMap_unipotent_sub_id_comp_cokernelπ` applies to it. -/
-theorem pieceMap_transition_sub_id_comp_cokernelπ (k : ℕ) :
-    (A.exterior_isExteriorAlgebra.pieceMap A.exterior_isExteriorAlgebra (sp.transition sp')
+theorem _root_.Stacks.SheafOfModules.pieceMap_transition_sub_id_comp_cokernelπ (k : ℕ) :
+    (A.exterior_isExteriorAlgebra.pieceMap A.exterior_isExteriorAlgebra ((Stacks.CategoryTheory.ShortComplex.Splitting.transition sp sp'))
           ((1 + k : ℕ) : ℤ) - 𝟙 (A.exteriorPower (1 + k))) ≫
-        Limits.cokernel.π (prodWedgeHom AF A A T.f (𝟙 T.X₂) 1 k) = 0 := by
-  have hθ : sp.transition sp' = 𝟙 T.X₂ + (-(T.g ≫ sp.s ≫ sp'.r)) ≫ T.f :=
-    sub_eq_iff_eq_add'.1 (sp.transition_sub_id sp')
+        Limits.cokernel.π (Stacks.SheafOfModules.prodWedgeHom AF A A T.f (𝟙 T.X₂) 1 k) = 0 := by
+  have hθ : (Stacks.CategoryTheory.ShortComplex.Splitting.transition sp sp') = 𝟙 T.X₂ + (-(T.g ≫ sp.s ≫ sp'.r)) ≫ T.f :=
+    sub_eq_iff_eq_add'.1 ((Stacks.CategoryTheory.ShortComplex.Splitting.transition_sub_id sp sp'))
   rw [hθ]
-  exact pieceMap_unipotent_sub_id_comp_cokernelπ AF A T.f _ k
+  exact Stacks.SheafOfModules.pieceMap_unipotent_sub_id_comp_cokernelπ AF A T.f _ k
 
 /-- **The two Künneth comparisons attached to two splittings agree modulo the first step of the
 wedge filtration.** The two comparisons
@@ -572,20 +572,20 @@ differ by postcomposition with `⋀ⁿθ` for the transition automorphism `θ`
 composites of the two comparisons with the quotient by that image coincide: **the Künneth
 decomposition of a graded piece does not depend on the chosen splitting.** This is the step of
 Section 0FMK that identifies the graded pieces of the filtration. -/
-theorem exteriorPowerProdHom_splitting_sub_comp_cokernelπ (k : ℕ) :
-    (exteriorPowerProdHom AF AG A T.f sp'.s (1 + k) -
-          exteriorPowerProdHom AF AG A T.f sp.s (1 + k)) ≫
-        Limits.cokernel.π (prodWedgeHom AF A A T.f (𝟙 T.X₂) 1 k) = 0 := by
-  have hsplit := exteriorPowerProdHom_eq_of_comp AF AG A A T.f sp.s (sp.transition sp') T.f sp'.s
-    (sp.f_comp_transition sp') (sp.s_comp_transition sp') (1 + k)
-  have hfac : exteriorPowerProdHom AF AG A T.f sp'.s (1 + k) -
-        exteriorPowerProdHom AF AG A T.f sp.s (1 + k) =
-      exteriorPowerProdHom AF AG A T.f sp.s (1 + k) ≫
-        (A.exterior_isExteriorAlgebra.pieceMap A.exterior_isExteriorAlgebra (sp.transition sp')
+theorem _root_.Stacks.SheafOfModules.exteriorPowerProdHom_splitting_sub_comp_cokernelπ (k : ℕ) :
+    (Stacks.SheafOfModules.exteriorPowerProdHom AF AG A T.f sp'.s (1 + k) -
+          Stacks.SheafOfModules.exteriorPowerProdHom AF AG A T.f sp.s (1 + k)) ≫
+        Limits.cokernel.π (Stacks.SheafOfModules.prodWedgeHom AF A A T.f (𝟙 T.X₂) 1 k) = 0 := by
+  have hsplit := Stacks.SheafOfModules.exteriorPowerProdHom_eq_of_comp AF AG A A T.f sp.s ((Stacks.CategoryTheory.ShortComplex.Splitting.transition sp sp')) T.f sp'.s
+    ((Stacks.CategoryTheory.ShortComplex.Splitting.f_comp_transition sp sp')) ((Stacks.CategoryTheory.ShortComplex.Splitting.s_comp_transition sp sp')) (1 + k)
+  have hfac : Stacks.SheafOfModules.exteriorPowerProdHom AF AG A T.f sp'.s (1 + k) -
+        Stacks.SheafOfModules.exteriorPowerProdHom AF AG A T.f sp.s (1 + k) =
+      Stacks.SheafOfModules.exteriorPowerProdHom AF AG A T.f sp.s (1 + k) ≫
+        (A.exterior_isExteriorAlgebra.pieceMap A.exterior_isExteriorAlgebra ((Stacks.CategoryTheory.ShortComplex.Splitting.transition sp sp'))
           ((1 + k : ℕ) : ℤ) - 𝟙 (A.exteriorPower (1 + k))) := by
     rw [Preadditive.comp_sub, Category.comp_id]
-    exact congrArg (fun z => z - exteriorPowerProdHom AF AG A T.f sp.s (1 + k)) hsplit
-  rw [hfac, Category.assoc, pieceMap_transition_sub_id_comp_cokernelπ sp sp' AF A k, comp_zero]
+    exact congrArg (fun z => z - Stacks.SheafOfModules.exteriorPowerProdHom AF AG A T.f sp.s (1 + k)) hsplit
+  rw [hfac, Category.assoc, Stacks.SheafOfModules.pieceMap_transition_sub_id_comp_cokernelπ sp sp' AF A k, comp_zero]
 
 end Transition
 

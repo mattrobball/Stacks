@@ -30,6 +30,7 @@ is right exact in the module variable, because `- ⊗[A] M` is.
 
 @[expose] public section
 
+namespace Stacks
 namespace AdequateFunctor
 
 open CategoryTheory
@@ -266,3 +267,4 @@ noncomputable def moduleExtensionRightExactTangentFunctor :
 end RightExact
 
 end AdequateFunctor
+end Stacks

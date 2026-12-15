@@ -43,7 +43,7 @@ relative to `S` on the restriction to `U₀ ∪ V₀` descends to a stage.
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits Opposite
-open AlgebraicGeometry StrictlyPerfect
+open AlgebraicGeometry _root_.Stacks.StrictlyPerfect
 open Stacks.Cohomology.DerivedAdjunctionOnRingedSpaces (derivedPullback)
 
 attribute [local instance 10000] HasDerivedCategory.standard
@@ -81,16 +81,16 @@ end Stacks.DerivedPullback
 
 namespace AlgebraicGeometry.RelativeDescentSituation
 
-variable {I : Type u} [Preorder I] [IsDirected I (· ≤ ·)] (D : RelativeDescentSituation.{u, u} I)
+variable {I : Type u} [Preorder I] [IsDirected I (· ≤ ·)] (D : Stacks.AlgebraicGeometry.RelativeDescentSituation.{u, u} I)
   (i : D.LaterIndex)
 
 section At
 
 variable (K L M : DerivedCategory (SheafOfModules.{u}
-  (structureSheafRing (D.schemeAt i).toRingedSpace)))
+  (Stacks.structureSheafRing (D.schemeAt i).toRingedSpace)))
 
 /-- The comparison maps out of the stages `k ≥ i` are compatible with the transition maps. -/
-theorem homComparisonAt_homTransitionAt {k l : (D.reindex i).LaterIndex} (h : k.val ≤ l.val)
+theorem _root_.Stacks.AlgebraicGeometry.RelativeDescentSituation.homComparisonAt_homTransitionAt {k l : (D.reindex i).LaterIndex} (h : k.val ≤ l.val)
     (φ : (derivedPullback (D.reindexTransition i k).toLRSHom.toShHom).obj K ⟶
       (derivedPullback (D.reindexTransition i k).toLRSHom.toShHom).obj L) :
     D.homComparisonAt i K L l (D.homTransitionAt i K L h φ) = D.homComparisonAt i K L k φ :=
@@ -101,7 +101,7 @@ theorem homComparisonAt_homTransitionAt {k l : (D.reindex i).LaterIndex} (h : k.
     (D.projection_comp_transition k.property) (D.projection_comp_transition l.property) K L φ
 
 /-- The transition maps of the stages `k ≥ i` compose. -/
-theorem homTransitionAt_homTransitionAt {k l m : (D.reindex i).LaterIndex} (h : k.val ≤ l.val)
+theorem _root_.Stacks.AlgebraicGeometry.RelativeDescentSituation.homTransitionAt_homTransitionAt {k l m : (D.reindex i).LaterIndex} (h : k.val ≤ l.val)
     (h' : l.val ≤ m.val)
     (φ : (derivedPullback (D.reindexTransition i k).toLRSHom.toShHom).obj K ⟶
       (derivedPullback (D.reindexTransition i k).toLRSHom.toShHom).obj L) :
@@ -117,7 +117,7 @@ theorem homTransitionAt_homTransitionAt {k l m : (D.reindex i).LaterIndex} (h : 
     (D.transition_comp_transition l.property h') K L φ
 
 /-- The transition maps of the stages `k ≥ i` are compatible with composition. -/
-theorem homTransitionAt_comp {k l : (D.reindex i).LaterIndex} (h : k.val ≤ l.val)
+theorem _root_.Stacks.AlgebraicGeometry.RelativeDescentSituation.homTransitionAt_comp {k l : (D.reindex i).LaterIndex} (h : k.val ≤ l.val)
     (φ : (derivedPullback (D.reindexTransition i k).toLRSHom.toShHom).obj K ⟶
       (derivedPullback (D.reindexTransition i k).toLRSHom.toShHom).obj L)
     (ψ : (derivedPullback (D.reindexTransition i k).toLRSHom.toShHom).obj L ⟶
@@ -127,7 +127,7 @@ theorem homTransitionAt_comp {k l : (D.reindex i).LaterIndex} (h : k.val ≤ l.v
   Stacks.DerivedPullback.schemeFactorHom_comp_comp _ _ _ _ K L M φ ψ
 
 /-- The comparison maps out of the stages `k ≥ i` are compatible with composition. -/
-theorem homComparisonAt_comp (k : (D.reindex i).LaterIndex)
+theorem _root_.Stacks.AlgebraicGeometry.RelativeDescentSituation.homComparisonAt_comp (k : (D.reindex i).LaterIndex)
     (φ : (derivedPullback (D.reindexTransition i k).toLRSHom.toShHom).obj K ⟶
       (derivedPullback (D.reindexTransition i k).toLRSHom.toShHom).obj L)
     (ψ : (derivedPullback (D.reindexTransition i k).toLRSHom.toShHom).obj L ⟶
@@ -137,29 +137,29 @@ theorem homComparisonAt_comp (k : (D.reindex i).LaterIndex)
   Stacks.DerivedPullback.schemeFactorHom_comp_comp _ _ _ _ K L M φ ψ
 
 /-- The transition maps of the stages `k ≥ i` send identities to identities. -/
-theorem homTransitionAt_id {k l : (D.reindex i).LaterIndex} (h : k.val ≤ l.val) :
+theorem _root_.Stacks.AlgebraicGeometry.RelativeDescentSituation.homTransitionAt_id {k l : (D.reindex i).LaterIndex} (h : k.val ≤ l.val) :
     D.homTransitionAt i K K h (𝟙 _) = 𝟙 _ :=
   Stacks.DerivedPullback.schemeFactorHom_id_obj _ _ _ _ K
 
 /-- The comparison maps out of the stages `k ≥ i` send identities to identities. -/
-theorem homComparisonAt_id (k : (D.reindex i).LaterIndex) :
+theorem _root_.Stacks.AlgebraicGeometry.RelativeDescentSituation.homComparisonAt_id (k : (D.reindex i).LaterIndex) :
     D.homComparisonAt i K K k (𝟙 _) = 𝟙 _ :=
   Stacks.DerivedPullback.schemeFactorHom_id_obj _ _ _ _ K
 
 end At
 
 /-- Two stages of the reindexed situation have a common later stage. -/
-theorem exists_reindex_ge_ge (k l : (D.reindex i).LaterIndex) :
+theorem _root_.Stacks.AlgebraicGeometry.RelativeDescentSituation.exists_reindex_ge_ge (k l : (D.reindex i).LaterIndex) :
     ∃ m : (D.reindex i).LaterIndex, k.val ≤ m.val ∧ l.val ≤ m.val := by
   obtain ⟨m, hkm, hlm⟩ := directed_of (· ≤ ·) k.val l.val
   exact ⟨⟨m, k.property.trans hkm⟩, hkm, hlm⟩
 
 variable {i} {K L : DerivedCategory (SheafOfModules.{u}
-  (structureSheafRing (D.schemeAt i).toRingedSpace))}
+  (Stacks.structureSheafRing (D.schemeAt i).toRingedSpace))}
 
 /-- Two morphisms at a stage which are mutually inverse over the limit become mutually inverse
 at a later stage. -/
-theorem exists_comp_eq_id_homTransitionAt (hKK : D.HomDescentAt i K K)
+theorem _root_.Stacks.AlgebraicGeometry.RelativeDescentSituation.exists_comp_eq_id_homTransitionAt (hKK : D.HomDescentAt i K K)
     {k : (D.reindex i).LaterIndex}
     (φ : (derivedPullback (D.reindexTransition i k).toLRSHom.toShHom).obj K ⟶
       (derivedPullback (D.reindexTransition i k).toLRSHom.toShHom).obj L)
@@ -184,7 +184,7 @@ theorem exists_comp_eq_id_homTransitionAt (hKK : D.HomDescentAt i K K)
 of derived morphism sets over the stages `k ≥ i` is bijective for the four pairs formed from `K`
 and `L`, then every isomorphism `Lfᵢ^*K ≅ Lfᵢ^*L` over the limit is the image of an isomorphism
 `Lf_{ki}^*K ≅ Lf_{ki}^*L` at some stage `k ≥ i`. -/
-theorem exists_iso_homComparisonAt (hKL : D.HomDescentAt i K L) (hLK : D.HomDescentAt i L K)
+theorem _root_.Stacks.AlgebraicGeometry.RelativeDescentSituation.exists_iso_homComparisonAt (hKL : D.HomDescentAt i K L) (hLK : D.HomDescentAt i L K)
     (hKK : D.HomDescentAt i K K) (hLL : D.HomDescentAt i L L)
     (θ : (derivedPullback (D.projection i).toLRSHom.toShHom).obj K ≅
       (derivedPullback (D.projection i).toLRSHom.toShHom).obj L) :
@@ -219,14 +219,14 @@ theorem exists_iso_homComparisonAt (hKL : D.HomDescentAt i K L) (hLK : D.HomDesc
 
 section Cover
 
-attribute [local implicit_reducible] restrict
+attribute [local implicit_reducible] Stacks.AlgebraicGeometry.RelativeDescentSituation.restrict
 
 variable (A B : D.X₀.left.Opens) (hA : IsCompact (A : Set D.X₀.left))
   (hB : IsCompact (B : Set D.X₀.left)) (hC : IsCompact ((A ⊓ B : D.X₀.left.Opens) : Set D.X₀.left))
 
 /-- At a stage, the stage of the situation restricted to `A ∩ B` is the intersection of the
 stages of the situations restricted to `A` and to `B`. -/
-theorem isPullback_restrictToLarger_inf (j : D.LaterIndex) :
+theorem _root_.Stacks.AlgebraicGeometry.RelativeDescentSituation.isPullback_restrictToLarger_inf (j : D.LaterIndex) :
     IsPullback (D.restrictToLarger A hA (A ⊓ B) hC inf_le_left j)
       (D.restrictToLarger B hB (A ⊓ B) hC inf_le_right j) (D.restrictToAmbient A hA j)
       (D.restrictToAmbient B hB j) := by
@@ -239,7 +239,7 @@ theorem isPullback_restrictToLarger_inf (j : D.LaterIndex) :
 
 /-- At the limit, the limit of the situation restricted to `A ∩ B` is the intersection of the
 limits of the situations restricted to `A` and to `B`. -/
-theorem isPullback_restrictToLargerLimit_inf :
+theorem _root_.Stacks.AlgebraicGeometry.RelativeDescentSituation.isPullback_restrictToLargerLimit_inf :
     IsPullback (D.restrictToLargerLimit A hA (A ⊓ B) hC inf_le_left)
       (D.restrictToLargerLimit B hB (A ⊓ B) hC inf_le_right) (D.restrictToAmbientLimit A hA)
       (D.restrictToAmbientLimit B hB) := by
@@ -252,7 +252,7 @@ theorem isPullback_restrictToLargerLimit_inf :
       Scheme.Hom.preimage_inf, Scheme.Opens.ι_preimage_self, inf_top_eq]
 
 /-- If `A` and `B` cover `X₀`, the stages of the two restricted situations cover a stage. -/
-theorem range_restrictToAmbient_union (hAB : A ⊔ B = ⊤) (j : D.LaterIndex) :
+theorem _root_.Stacks.AlgebraicGeometry.RelativeDescentSituation.range_restrictToAmbient_union (hAB : A ⊔ B = ⊤) (j : D.LaterIndex) :
     Set.range (D.restrictToAmbient A hA j).base ∪ Set.range (D.restrictToAmbient B hB j).base =
       Set.univ := by
   have hA' := congrArg (fun U : (D.schemeAt j).Opens => (U : Set (D.schemeAt j)))
@@ -265,7 +265,7 @@ theorem range_restrictToAmbient_union (hAB : A ⊔ B = ⊤) (j : D.LaterIndex) :
   simpa [Scheme.Hom.preimage_sup] using this
 
 /-- If `A` and `B` cover `X₀`, the limits of the two restricted situations cover the limit. -/
-theorem range_restrictToAmbientLimit_union (hAB : A ⊔ B = ⊤) :
+theorem _root_.Stacks.AlgebraicGeometry.RelativeDescentSituation.range_restrictToAmbientLimit_union (hAB : A ⊔ B = ⊤) :
     Set.range (D.restrictToAmbientLimit A hA).base ∪
         Set.range (D.restrictToAmbientLimit B hB).base = Set.univ := by
   have hA' := congrArg (fun U : D.limitScheme.Opens => (U : Set D.limitScheme))
@@ -284,7 +284,7 @@ end AlgebraicGeometry.RelativeDescentSituation
 
 /-- A pullback square of schemes along an open immersion is a pullback square of the underlying
 ringed spaces. -/
-theorem AlgebraicGeometry.Scheme.isPullback_toShHom {W U V X : Scheme.{u}} {iU : W ⟶ U}
+theorem _root_.Stacks.AlgebraicGeometry.Scheme.isPullback_toShHom {W U V X : Scheme.{u}} {iU : W ⟶ U}
     {iV : W ⟶ V} {jU : U ⟶ X} {jV : V ⟶ X} [IsOpenImmersion jU] (h : IsPullback iU iV jU jV) :
     IsPullback iU.toLRSHom.toShHom iV.toLRSHom.toShHom jU.toLRSHom.toShHom
       jV.toLRSHom.toShHom :=
@@ -292,24 +292,24 @@ theorem AlgebraicGeometry.Scheme.isPullback_toShHom {W U V X : Scheme.{u}} {iU :
 
 namespace AlgebraicGeometry.RelativeDescentSituation
 
-variable {I : Type u} [Preorder I] [IsDirected I (· ≤ ·)] (D : RelativeDescentSituation.{u, u} I)
+variable {I : Type u} [Preorder I] [IsDirected I (· ≤ ·)] (D : Stacks.AlgebraicGeometry.RelativeDescentSituation.{u, u} I)
 
-attribute [local implicit_reducible] restrict
+attribute [local implicit_reducible] Stacks.AlgebraicGeometry.RelativeDescentSituation.restrict
 
 /-- Relative perfectness of an object at a stage, relative to that stage of the base, at the
 canonical certificates. -/
-abbrev IsPerfectAt (i : D.LaterIndex)
+abbrev _root_.Stacks.AlgebraicGeometry.RelativeDescentSituation.IsPerfectAt (i : D.LaterIndex)
     (K : DerivedCategory (OXMod.{u, u} (D.schemeAt i).toRingedSpace)) : Prop :=
   let : Flat D.X₀.hom := D.flat
   let : LocallyOfFinitePresentation D.X₀.hom := D.finitePresentation.locallyOfFinitePresentation
-  (D.structureMapAt i).IsPerfectRelativeTo (D.canonicalStageCertificates i) K
+  (Stacks.AlgebraicGeometry.Scheme.Hom.IsPerfectRelativeTo (D.structureMapAt i)) (D.canonicalStageCertificates i) K
 
 /-- The structure map of the base of a relative descent situation is flat. -/
-private instance flat_X₀_hom (D : RelativeDescentSituation.{u, u} I) : Flat D.X₀.hom := D.flat
+private instance _root_.Stacks.AlgebraicGeometry.RelativeDescentSituation.flat_X₀_hom (D : Stacks.AlgebraicGeometry.RelativeDescentSituation.{u, u} I) : Flat D.X₀.hom := D.flat
 
 /-- The structure map of the base of a relative descent situation is locally of finite
 presentation. -/
-private instance locallyOfFinitePresentation_X₀_hom (D : RelativeDescentSituation.{u, u} I) :
+private instance _root_.Stacks.AlgebraicGeometry.RelativeDescentSituation.locallyOfFinitePresentation_X₀_hom (D : Stacks.AlgebraicGeometry.RelativeDescentSituation.{u, u} I) :
     LocallyOfFinitePresentation D.X₀.hom :=
   D.finitePresentation.locallyOfFinitePresentation
 
@@ -319,41 +319,41 @@ section Perfect
 
 /-- The restriction to `U₀` of an object of `D(𝒪_X)` perfect relative to `S` is perfect relative
 to `S`. -/
-theorem isPerfectRelativeTo_restrictToAmbientLimit (U₀ : D.X₀.left.Opens)
+theorem _root_.Stacks.AlgebraicGeometry.RelativeDescentSituation.isPerfectRelativeTo_restrictToAmbientLimit (U₀ : D.X₀.left.Opens)
     (hU₀ : IsCompact (U₀ : Set D.X₀.left))
     (E : DerivedCategory (OXMod.{u, u} D.limitScheme.toRingedSpace))
     (hE : letI : Flat D.X₀.hom := D.flat
       letI : LocallyOfFinitePresentation D.X₀.hom :=
         D.finitePresentation.locallyOfFinitePresentation
-      D.structureMapLimit.IsPerfectRelativeTo D.canonicalLimitCertificates E) :
+      (Stacks.AlgebraicGeometry.Scheme.Hom.IsPerfectRelativeTo D.structureMapLimit) D.canonicalLimitCertificates E) :
     letI : Flat (D.restrict U₀ hU₀).X₀.hom := (D.restrict U₀ hU₀).flat
     letI : LocallyOfFinitePresentation (D.restrict U₀ hU₀).X₀.hom :=
       (D.restrict U₀ hU₀).finitePresentation.locallyOfFinitePresentation
-    (D.restrict U₀ hU₀).structureMapLimit.IsPerfectRelativeTo
+    (Stacks.AlgebraicGeometry.Scheme.Hom.IsPerfectRelativeTo (D.restrict U₀ hU₀).structureMapLimit)
       (D.restrict U₀ hU₀).canonicalLimitCertificates
       ((derivedPullback (D.restrictToAmbientLimit U₀ hU₀).toLRSHom.toShHom).obj E) := by
-  exact (Scheme.Hom.isPerfectRelativeTo_canonical_congr
+  exact (Stacks.AlgebraicGeometry.Scheme.Hom.isPerfectRelativeTo_canonical_congr
     (D.restrictToAmbientLimit_comp_snd U₀ hU₀) _).1
-    (Scheme.Hom.isPerfectRelativeTo_comp_openImmersion D.structureMapLimit
+    (Stacks.AlgebraicGeometry.Scheme.Hom.isPerfectRelativeTo_comp_openImmersion D.structureMapLimit
       (D.restrictToAmbientLimit U₀ hU₀) E hE)
 
 /-- The restriction to a smaller quasi-compact open of an object perfect at a stage is perfect at
 that stage. -/
-theorem isPerfectAt_restrictToLarger (U₀ : D.X₀.left.Opens) (hU₀ : IsCompact (U₀ : Set D.X₀.left))
+theorem _root_.Stacks.AlgebraicGeometry.RelativeDescentSituation.isPerfectAt_restrictToLarger (U₀ : D.X₀.left.Opens) (hU₀ : IsCompact (U₀ : Set D.X₀.left))
     (V₀ : D.X₀.left.Opens) (hV₀ : IsCompact (V₀ : Set D.X₀.left)) (hVU : V₀ ≤ U₀)
     (i : D.LaterIndex)
     (F : DerivedCategory (OXMod.{u, u} ((D.restrict U₀ hU₀).schemeAt i).toRingedSpace))
     (hF : (D.restrict U₀ hU₀).IsPerfectAt i F) :
     (D.restrict V₀ hV₀).IsPerfectAt i
       ((derivedPullback (D.restrictToLarger U₀ hU₀ V₀ hV₀ hVU i).toLRSHom.toShHom).obj F) := by
-  exact (Scheme.Hom.isPerfectRelativeTo_canonical_congr
+  exact (Stacks.AlgebraicGeometry.Scheme.Hom.isPerfectRelativeTo_canonical_congr
     (D.restrictToLarger_comp_snd U₀ hU₀ V₀ hV₀ hVU i) _).1
-    (Scheme.Hom.isPerfectRelativeTo_comp_openImmersion ((D.restrict U₀ hU₀).structureMapAt i)
+    (Stacks.AlgebraicGeometry.Scheme.Hom.isPerfectRelativeTo_comp_openImmersion ((D.restrict U₀ hU₀).structureMapAt i)
       (D.restrictToLarger U₀ hU₀ V₀ hV₀ hVU i) F hF)
 
 /-- An object at a stage whose restrictions to the stages of the situations restricted to two
 quasi-compact opens covering `X₀` are perfect, is perfect. -/
-theorem isPerfectAt_of_cover (A B : D.X₀.left.Opens) (hA : IsCompact (A : Set D.X₀.left))
+theorem _root_.Stacks.AlgebraicGeometry.RelativeDescentSituation.isPerfectAt_of_cover (A B : D.X₀.left.Opens) (hA : IsCompact (A : Set D.X₀.left))
     (hB : IsCompact (B : Set D.X₀.left)) (hAB : A ⊔ B = ⊤) (k : D.LaterIndex)
     (G : DerivedCategory (OXMod.{u, u} (D.schemeAt k).toRingedSpace))
     (hGA : (D.restrict A hA).IsPerfectAt k
@@ -361,12 +361,12 @@ theorem isPerfectAt_of_cover (A B : D.X₀.left.Opens) (hA : IsCompact (A : Set 
     (hGB : (D.restrict B hB).IsPerfectAt k
       ((derivedPullback (D.restrictToAmbient B hB k).toLRSHom.toShHom).obj G)) :
     D.IsPerfectAt k G := by
-  exact Scheme.Hom.isPerfectRelativeTo_of_two_openImmersions (D.structureMapAt k)
+  exact Stacks.AlgebraicGeometry.Scheme.Hom.isPerfectRelativeTo_of_two_openImmersions (D.structureMapAt k)
     (D.restrictToAmbient A hA k) (D.restrictToAmbient B hB k)
     (D.range_restrictToAmbient_union A B hA hB hAB k) G
-    ((Scheme.Hom.isPerfectRelativeTo_canonical_congr
+    ((Stacks.AlgebraicGeometry.Scheme.Hom.isPerfectRelativeTo_canonical_congr
       (D.restrictToAmbient_comp_snd A hA k).symm _).1 hGA)
-    ((Scheme.Hom.isPerfectRelativeTo_canonical_congr
+    ((Stacks.AlgebraicGeometry.Scheme.Hom.isPerfectRelativeTo_canonical_congr
       (D.restrictToAmbient_comp_snd B hB k).symm _).1 hGB)
 
 end Perfect
@@ -374,13 +374,13 @@ end Perfect
 /-! ### The union step -/
 
 /-- A commutative square of morphisms of schemes is a commutative square of ringed spaces. -/
-theorem toShHom_comp_eq_comp {X Y Y' Z : Scheme.{u}} {f : X ⟶ Y} {g : Y ⟶ Z} {f' : X ⟶ Y'}
+theorem _root_.Stacks.AlgebraicGeometry.RelativeDescentSituation.toShHom_comp_eq_comp {X Y Y' Z : Scheme.{u}} {f : X ⟶ Y} {g : Y ⟶ Z} {f' : X ⟶ Y'}
     {g' : Y' ⟶ Z} (h : f ≫ g = f' ≫ g') :
     f.toLRSHom.toShHom ≫ g.toLRSHom.toShHom = f'.toLRSHom.toShHom ≫ g'.toLRSHom.toShHom :=
   congrArg (fun m => m.toLRSHom.toShHom) h
 
 /-- A factorisation of morphisms of schemes is a factorisation of ringed spaces. -/
-theorem toShHom_comp_eq {X Y Z : Scheme.{u}} {f : X ⟶ Y} {g : Y ⟶ Z} {k : X ⟶ Z}
+theorem _root_.Stacks.AlgebraicGeometry.RelativeDescentSituation.toShHom_comp_eq {X Y Z : Scheme.{u}} {f : X ⟶ Y} {g : Y ⟶ Z} {k : X ⟶ Z}
     (h : f ≫ g = k) : f.toLRSHom.toShHom ≫ g.toLRSHom.toShHom = k.toLRSHom.toShHom :=
   congrArg (fun m => m.toLRSHom.toShHom) h
 
@@ -390,8 +390,8 @@ open Stacks.Cohomology.GlueingComplexes Stacks.DerivedPullback
 
 /-- The comparison map out of a stage `k ≥ i`, written through the comparison isomorphism of the
 factorisation of the projection. -/
-theorem homComparisonAt_eq_iff (i : D.LaterIndex)
-    {K L : DerivedCategory (SheafOfModules.{u} (structureSheafRing (D.schemeAt i).toRingedSpace))}
+theorem _root_.Stacks.AlgebraicGeometry.RelativeDescentSituation.homComparisonAt_eq_iff (i : D.LaterIndex)
+    {K L : DerivedCategory (SheafOfModules.{u} (Stacks.structureSheafRing (D.schemeAt i).toRingedSpace))}
     (k : (D.reindex i).LaterIndex)
     (c : (derivedPullback (D.reindexTransition i k).toLRSHom.toShHom).obj K ⟶
       (derivedPullback (D.reindexTransition i k).toLRSHom.toShHom).obj L)
@@ -400,11 +400,11 @@ theorem homComparisonAt_eq_iff (i : D.LaterIndex)
     D.homComparisonAt i K L k c = ψ ↔
       (factorIso (D.projection (D.reindexLater i k)).toLRSHom.toShHom
           (D.reindexTransition i k).toLRSHom.toShHom (D.projection i).toLRSHom.toShHom
-          (toShHom_comp_eq (D.projection_comp_transition k.property))).inv.app K ≫
+          (Stacks.AlgebraicGeometry.RelativeDescentSituation.toShHom_comp_eq (D.projection_comp_transition k.property))).inv.app K ≫
         (derivedPullback (D.projection (D.reindexLater i k)).toLRSHom.toShHom).map c ≫
         (factorIso (D.projection (D.reindexLater i k)).toLRSHom.toShHom
           (D.reindexTransition i k).toLRSHom.toShHom (D.projection i).toLRSHom.toShHom
-          (toShHom_comp_eq (D.projection_comp_transition k.property))).hom.app L = ψ :=
+          (Stacks.AlgebraicGeometry.RelativeDescentSituation.toShHom_comp_eq (D.projection_comp_transition k.property))).hom.app L = ψ :=
   Iff.rfl
 
 variable (A B : D.X₀.left.Opens) (hA : IsCompact (A : Set D.X₀.left))
@@ -416,7 +416,7 @@ for objects perfect at a stage of the situation restricted to `A ∩ B`. Given o
 perfect at a stage `i` of the situations restricted to `A` and to `B`, whose pullbacks to the
 limits are identified with the restrictions of an object `E` of `D(𝒪_X)`, there is an object
 perfect at some stage of `D` whose pullback to the limit is isomorphic to `E`. -/
-theorem exists_isPerfectAt_iso_of_cover (hAB : A ⊔ B = ⊤)
+theorem _root_.Stacks.AlgebraicGeometry.RelativeDescentSituation.exists_isPerfectAt_iso_of_cover (hAB : A ⊔ B = ⊤)
     (hFF : ∀ (i : D.LaterIndex)
       (K L : DerivedCategory (OXMod.{u, u} ((D.restrict (A ⊓ B) hC).schemeAt i).toRingedSpace)),
       (D.restrict (A ⊓ B) hC).IsPerfectAt i K → (D.restrict (A ⊓ B) hC).IsPerfectAt i L →
@@ -438,9 +438,9 @@ theorem exists_isPerfectAt_iso_of_cover (hAB : A ⊔ B = ⊤)
   have t := (D.restrict (A ⊓ B) hC).exists_iso_homComparisonAt (hFF i _ _ hGA hGB)
     (hFF i _ _ hGB hGA) (hFF i _ _ hGA hGA) (hFF i _ _ hGB hGB)
     (overlapComparison _ _ _ _
-      (toShHom_comp_eq_comp (D.restrictToLarger_projection A hA (A ⊓ B) hC inf_le_left i)) _ _ _
-      (toShHom_comp_eq_comp (D.restrictToLarger_projection B hB (A ⊓ B) hC inf_le_right i)) _ _
-      (Scheme.isPullback_toShHom (D.isPullback_restrictToLargerLimit_inf A B hA hB hC)).w
+      (Stacks.AlgebraicGeometry.RelativeDescentSituation.toShHom_comp_eq_comp (D.restrictToLarger_projection A hA (A ⊓ B) hC inf_le_left i)) _ _ _
+      (Stacks.AlgebraicGeometry.RelativeDescentSituation.toShHom_comp_eq_comp (D.restrictToLarger_projection B hB (A ⊓ B) hC inf_le_right i)) _ _
+      (Stacks.AlgebraicGeometry.Scheme.isPullback_toShHom (D.isPullback_restrictToLargerLimit_inf A B hA hB hC)).w
       FA FB E a b)
   obtain ⟨k, c₀, hc₀⟩ := t
   have : SheafedSpace.IsOpenImmersion (D.restrictToAmbientLimit A hA).toLRSHom.toShHom :=
@@ -454,35 +454,35 @@ theorem exists_isPerfectAt_iso_of_cover (hAB : A ⊔ B = ⊤)
       ((D.restrict (A ⊓ B) hC).reindexLater i k)).toLRSHom.toShHom :=
     (inferInstance : IsOpenImmersion (D.restrictToAmbient B hB _))
   have t' := exists_glueing_derivedRestrict_iso_of_homCongr _ _ _
-    (toShHom_comp_eq ((D.restrict (A ⊓ B) hC).projection_comp_transition k.property)) _ _ _ _ _ _
-    (toShHom_comp_eq ((D.restrict A hA).projection_comp_transition k.property))
-    (toShHom_comp_eq_comp
+    (Stacks.AlgebraicGeometry.RelativeDescentSituation.toShHom_comp_eq ((D.restrict (A ⊓ B) hC).projection_comp_transition k.property)) _ _ _ _ _ _
+    (Stacks.AlgebraicGeometry.RelativeDescentSituation.toShHom_comp_eq ((D.restrict A hA).projection_comp_transition k.property))
+    (Stacks.AlgebraicGeometry.RelativeDescentSituation.toShHom_comp_eq_comp
         (D.restrictToLarger_transition A hA (A ⊓ B) hC inf_le_left k.property).symm)
-    (toShHom_comp_eq_comp (D.restrictToLarger_projection A hA (A ⊓ B) hC inf_le_left
+    (Stacks.AlgebraicGeometry.RelativeDescentSituation.toShHom_comp_eq_comp (D.restrictToLarger_projection A hA (A ⊓ B) hC inf_le_left
       ((D.restrict (A ⊓ B) hC).reindexLater i k)))
-    (toShHom_comp_eq_comp (D.restrictToLarger_projection A hA (A ⊓ B) hC inf_le_left i))
+    (Stacks.AlgebraicGeometry.RelativeDescentSituation.toShHom_comp_eq_comp (D.restrictToLarger_projection A hA (A ⊓ B) hC inf_le_left i))
     _ _ _ _ _ _
-    (toShHom_comp_eq ((D.restrict B hB).projection_comp_transition k.property))
-    (toShHom_comp_eq_comp
+    (Stacks.AlgebraicGeometry.RelativeDescentSituation.toShHom_comp_eq ((D.restrict B hB).projection_comp_transition k.property))
+    (Stacks.AlgebraicGeometry.RelativeDescentSituation.toShHom_comp_eq_comp
         (D.restrictToLarger_transition B hB (A ⊓ B) hC inf_le_right k.property).symm)
-    (toShHom_comp_eq_comp (D.restrictToLarger_projection B hB (A ⊓ B) hC inf_le_right
+    (Stacks.AlgebraicGeometry.RelativeDescentSituation.toShHom_comp_eq_comp (D.restrictToLarger_projection B hB (A ⊓ B) hC inf_le_right
       ((D.restrict (A ⊓ B) hC).reindexLater i k)))
-    (toShHom_comp_eq_comp (D.restrictToLarger_projection B hB (A ⊓ B) hC inf_le_right i))
+    (Stacks.AlgebraicGeometry.RelativeDescentSituation.toShHom_comp_eq_comp (D.restrictToLarger_projection B hB (A ⊓ B) hC inf_le_right i))
     _ _ FA FB E a b c₀
-    (Scheme.isPullback_toShHom (D.isPullback_restrictToLarger_inf A B hA hB hC
+    (Stacks.AlgebraicGeometry.Scheme.isPullback_toShHom (D.isPullback_restrictToLarger_inf A B hA hB hC
       ((D.restrict (A ⊓ B) hC).reindexLater i k)))
-    (Scheme.isPullback_toShHom (D.isPullback_restrictToLargerLimit_inf A B hA hB hC))
+    (Stacks.AlgebraicGeometry.Scheme.isPullback_toShHom (D.isPullback_restrictToLargerLimit_inf A B hA hB hC))
     (D.range_restrictToAmbientLimit_union A B hA hB hAB)
-    (toShHom_comp_eq_comp (D.restrictToAmbient_projection A hA
+    (Stacks.AlgebraicGeometry.RelativeDescentSituation.toShHom_comp_eq_comp (D.restrictToAmbient_projection A hA
       ((D.restrict (A ⊓ B) hC).reindexLater i k)).symm)
-    (toShHom_comp_eq_comp (D.restrictToAmbient_projection B hB
+    (Stacks.AlgebraicGeometry.RelativeDescentSituation.toShHom_comp_eq_comp (D.restrictToAmbient_projection B hB
       ((D.restrict (A ⊓ B) hC).reindexLater i k)).symm) hc₀
   obtain ⟨G, ⟨f⟩, ⟨g⟩, hG⟩ := t'
   refine ⟨(D.restrict (A ⊓ B) hC).reindexLater i k, G,
     D.isPerfectAt_of_cover A B hA hB hAB _ G ?_ ?_, hG⟩
-  · exact Scheme.Hom.isPerfectRelativeTo_canonical_of_iso _ f.symm
+  · exact Stacks.AlgebraicGeometry.Scheme.Hom.isPerfectRelativeTo_canonical_of_iso _ f.symm
       ((D.restrict A hA).isPerfectRelativeTo_transition k.property FA hFA)
-  · exact Scheme.Hom.isPerfectRelativeTo_canonical_of_iso _ g.symm
+  · exact Stacks.AlgebraicGeometry.Scheme.Hom.isPerfectRelativeTo_canonical_of_iso _ g.symm
       ((D.restrict B hB).isPerfectRelativeTo_transition k.property FB hFB)
 
 /-- **The union step of the essential-surjectivity half of Stacks 0DI8, for a cover by two
@@ -491,7 +491,7 @@ perfect relative to `S` is, after restriction to `A` and to `B`, the pullback of
 perfect at some stage, and the comparison out of the colimit of derived morphism sets is bijective
 for objects perfect at a stage of the situation restricted to `A ∩ B`, then every object of
 `D(𝒪_X)` perfect relative to `S` is the pullback of an object perfect at some stage. -/
-theorem perfectEssentiallySurjectiveCanonical_of_cover (hAB : A ⊔ B = ⊤)
+theorem _root_.Stacks.AlgebraicGeometry.RelativeDescentSituation.perfectEssentiallySurjectiveCanonical_of_cover (hAB : A ⊔ B = ⊤)
     (hFF : ∀ (i : D.LaterIndex)
       (K L : DerivedCategory (OXMod.{u, u} ((D.restrict (A ⊓ B) hC).schemeAt i).toRingedSpace)),
       (D.restrict (A ⊓ B) hC).IsPerfectAt i K → (D.restrict (A ⊓ B) hC).IsPerfectAt i L →
@@ -499,9 +499,9 @@ theorem perfectEssentiallySurjectiveCanonical_of_cover (hAB : A ⊔ B = ⊤)
     (hPA : D.RestrictPerfectEssentiallySurjective A hA)
     (hPB : D.RestrictPerfectEssentiallySurjective B hB) :
     D.PerfectEssentiallySurjectiveCanonical := by
-  unfold RestrictPerfectEssentiallySurjective PerfectEssentiallySurjectiveCanonical
-    PerfectEssentiallySurjective at hPA hPB
-  unfold PerfectEssentiallySurjectiveCanonical PerfectEssentiallySurjective
+  unfold Stacks.AlgebraicGeometry.RelativeDescentSituation.RestrictPerfectEssentiallySurjective Stacks.AlgebraicGeometry.RelativeDescentSituation.PerfectEssentiallySurjectiveCanonical
+    Stacks.AlgebraicGeometry.RelativeDescentSituation.PerfectEssentiallySurjective at hPA hPB
+  unfold Stacks.AlgebraicGeometry.RelativeDescentSituation.PerfectEssentiallySurjectiveCanonical Stacks.AlgebraicGeometry.RelativeDescentSituation.PerfectEssentiallySurjective
   intro E hE
   obtain ⟨iA, FA, hFA, ⟨aA⟩⟩ := hPA _ (D.isPerfectRelativeTo_restrictToAmbientLimit A hA E hE)
   obtain ⟨iB, FB, hFB, ⟨aB⟩⟩ := hPB _ (D.isPerfectRelativeTo_restrictToAmbientLimit B hB E hE)
@@ -509,9 +509,9 @@ theorem perfectEssentiallySurjectiveCanonical_of_cover (hAB : A ⊔ B = ⊤)
   exact D.exists_isPerfectAt_iso_of_cover A B hA hB hC hAB hFF E i _
     ((D.restrict A hA).isPerfectRelativeTo_transition hiA FA hFA) _
     ((D.restrict B hB).isPerfectRelativeTo_transition hiB FB hFB)
-    ((factorIso _ _ _ (toShHom_comp_eq ((D.restrict A hA).projection_comp_transition hiA))).app FA
+    ((factorIso _ _ _ (Stacks.AlgebraicGeometry.RelativeDescentSituation.toShHom_comp_eq ((D.restrict A hA).projection_comp_transition hiA))).app FA
       ≪≫ aA)
-    ((factorIso _ _ _ (toShHom_comp_eq ((D.restrict B hB).projection_comp_transition hiB))).app FB
+    ((factorIso _ _ _ (Stacks.AlgebraicGeometry.RelativeDescentSituation.toShHom_comp_eq ((D.restrict B hB).projection_comp_transition hiB))).app FB
       ≪≫ aB)
 
 end Union
@@ -520,21 +520,21 @@ end Union
 of the colimit of derived morphism sets is bijective for objects perfect at a stage of every
 relative descent situation, then essential surjectivity for the situations restricted to
 quasi-compact opens `U₀` and `V₀` of `X₀` gives it for the situation restricted to `U₀ ∪ V₀`. -/
-theorem restrictPerfectEssentiallySurjective_sup (U₀ V₀ : D.X₀.left.Opens)
+theorem _root_.Stacks.AlgebraicGeometry.RelativeDescentSituation.restrictPerfectEssentiallySurjective_sup (U₀ V₀ : D.X₀.left.Opens)
     (hU₀ : IsCompact (U₀ : Set D.X₀.left)) (hV₀ : IsCompact (V₀ : Set D.X₀.left))
     (hinf : IsCompact ((U₀ ⊓ V₀ : D.X₀.left.Opens) : Set D.X₀.left))
     (hsupc : IsCompact ((U₀ ⊔ V₀ : D.X₀.left.Opens) : Set D.X₀.left))
-    (hFF : ∀ (D' : RelativeDescentSituation.{u, u} I) (i : D'.LaterIndex)
+    (hFF : ∀ (D' : Stacks.AlgebraicGeometry.RelativeDescentSituation.{u, u} I) (i : D'.LaterIndex)
       (K L : DerivedCategory (OXMod.{u, u} (D'.schemeAt i).toRingedSpace)),
       D'.IsPerfectAt i K → D'.IsPerfectAt i L → D'.HomDescentAt i K L)
     (hU : D.RestrictPerfectEssentiallySurjective U₀ hU₀)
     (hV : D.RestrictPerfectEssentiallySurjective V₀ hV₀) :
     D.RestrictPerfectEssentiallySurjective (U₀ ⊔ V₀) hsupc := by
-  have hA := isCompact_preimage_ι hU₀ (le_sup_left : U₀ ≤ U₀ ⊔ V₀)
-  have hB := isCompact_preimage_ι hV₀ (le_sup_right : V₀ ≤ U₀ ⊔ V₀)
+  have hA := Stacks.AlgebraicGeometry.RelativeDescentSituation.isCompact_preimage_ι hU₀ (le_sup_left : U₀ ≤ U₀ ⊔ V₀)
+  have hB := Stacks.AlgebraicGeometry.RelativeDescentSituation.isCompact_preimage_ι hV₀ (le_sup_right : V₀ ≤ U₀ ⊔ V₀)
   have hC : IsCompact ((D.restrictSupOpenLeft U₀ V₀ ⊓ D.restrictSupOpenRight U₀ V₀ :
       (U₀ ⊔ V₀ : D.X₀.left.Opens).toScheme.Opens) : Set (U₀ ⊔ V₀ : D.X₀.left.Opens).toScheme) :=
-    isCompact_preimage_ι hinf ((inf_le_left.trans le_sup_left : U₀ ⊓ V₀ ≤ U₀ ⊔ V₀))
+    Stacks.AlgebraicGeometry.RelativeDescentSituation.isCompact_preimage_ι hinf ((inf_le_left.trans le_sup_left : U₀ ⊓ V₀ ≤ U₀ ⊔ V₀))
   exact (D.restrict (U₀ ⊔ V₀) hsupc).perfectEssentiallySurjectiveCanonical_of_cover
     (D.restrictSupOpenLeft U₀ V₀) (D.restrictSupOpenRight U₀ V₀) hA hB hC
     (D.restrictSupOpenLeft_sup_restrictSupOpenRight U₀ V₀)
@@ -548,8 +548,8 @@ relative descent situation, then every object of `D(𝒪_X)` perfect relative to
 of an object perfect at some stage. The induction of Stacks 08DR runs from the affine case over
 affine opens of the base, `restrictPerfectEssentiallySurjective_of_isAffineOpenOverAffine`,
 through the union step `restrictPerfectEssentiallySurjective_sup`. -/
-theorem perfectEssentiallySurjectiveCanonical_of_fullyFaithful
-    (hFF : ∀ (D' : RelativeDescentSituation.{u, u} I) (i : D'.LaterIndex)
+theorem _root_.Stacks.AlgebraicGeometry.RelativeDescentSituation.perfectEssentiallySurjectiveCanonical_of_fullyFaithful
+    (hFF : ∀ (D' : Stacks.AlgebraicGeometry.RelativeDescentSituation.{u, u} I) (i : D'.LaterIndex)
       (K L : DerivedCategory (OXMod.{u, u} (D'.schemeAt i).toRingedSpace)),
       D'.IsPerfectAt i K → D'.IsPerfectAt i L → D'.HomDescentAt i K L) :
     D.PerfectEssentiallySurjectiveCanonical :=

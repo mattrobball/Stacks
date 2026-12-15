@@ -93,17 +93,19 @@ does factor through a stage is read off from that factorisation, which is
 * [Stacks Project, Tag 0AIA](https://stacks.math.columbia.edu/tag/0AIA)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 namespace AlgebraicGeometry.FormalSpace
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
 section
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- The structure morphism of the site, read as a morphism of sheaves from an arbitrary fppf
 sheaf `F` over `S` to the functor of points of `S`: a `T`-point of `F` is sent to the structure
@@ -125,30 +127,30 @@ def toBasePoints (F : FppfSheaf B S hS) :
 /-- The section of the functor of points of the base cut out by a point of a sheaf is the
 structure morphism of the object the point lives over. -/
 theorem sectionEquiv_comp_toBasePoints {F : FppfSheaf B S hS} (T : BigFppfOver B S hS)
-    (g : (Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).obj T ⟶ F) :
-    (Sheaf.sectionEquiv (BigFppfOver.topology B S hS)
+    (g : (CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).obj T ⟶ F) :
+    (CategoryTheory.Sheaf.sectionEquiv (BigFppfOver.topology B S hS)
         (g ≫ toBasePoints B S hS F)).down =
       B.inclusion.map T.hom := by
-  rw [Sheaf.sectionEquiv_comp]
+  rw [CategoryTheory.Sheaf.sectionEquiv_comp]
   rfl
 
 /-- Postcomposing a morphism into the functor of points of a scheme with a morphism of schemes
 postcomposes the morphism of schemes attached to every point. -/
-theorem sectionEquiv_comp_largeSchemePoints_map {Z Z' : Scheme.{u}} (f : Z ⟶ Z')
+theorem sectionEquiv_comp_largeSchemePoints_map {Z Z' : AlgebraicGeometry.Scheme.{u}} (f : Z ⟶ Z')
     {F : FppfSheaf B S hS} (Φ : F ⟶ (Space.largeSchemePoints B S hS).obj Z)
     (T : BigFppfOver B S hS)
-    (g : (Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).obj T ⟶ F) :
-    (Sheaf.sectionEquiv (BigFppfOver.topology B S hS)
+    (g : (CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).obj T ⟶ F) :
+    (CategoryTheory.Sheaf.sectionEquiv (BigFppfOver.topology B S hS)
         (g ≫ Φ ≫ (Space.largeSchemePoints B S hS).map f)).down =
-      (Sheaf.sectionEquiv (BigFppfOver.topology B S hS) (g ≫ Φ)).down ≫ f := by
-  rw [← Category.assoc, Sheaf.sectionEquiv_comp]
+      (CategoryTheory.Sheaf.sectionEquiv (BigFppfOver.topology B S hS) (g ≫ Φ)).down ≫ f := by
+  rw [← Category.assoc, CategoryTheory.Sheaf.sectionEquiv_comp]
   rfl
 
 end
 
 section
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
   (A : Type u) [CommRing A] [TopologicalSpace A]
 
 /-- The morphism from a stage of a weak-ideal presentation to the spectrum of the presenting
@@ -156,8 +158,8 @@ ring: the identification of the stage with `Spec (A ⧸ K)`, followed by the mor
 induced by the quotient homomorphism `A → A ⧸ K`. -/
 noncomputable abbrev weakIdealStageToSpec {X : FppfSheaf B S hS}
     (P : WeakIdealColimitPresentation B S hS A X) (K : WeakIdeals A) :
-    (BigAffineFppf.toScheme B S hS).obj (P.diagram.obj K) ⟶ Spec (.of A) :=
-  (P.quotientIso K).hom ≫ Spec.map (CommRingCat.ofHom (Ideal.Quotient.mk K.val))
+    (BigAffineFppf.toScheme B S hS).obj (P.diagram.obj K) ⟶ AlgebraicGeometry.Spec (.of A) :=
+  (P.quotientIso K).hom ≫ AlgebraicGeometry.Spec.map (CommRingCat.ofHom (Ideal.Quotient.mk K.val))
 
 /-- The morphisms from the stages of a weak-ideal presentation to `Spec A` are compatible with
 the transition morphisms of the presentation: the transition morphisms are induced by the
@@ -169,8 +171,8 @@ theorem map_weakIdealStageToSpec {X : FppfSheaf B S hS}
       weakIdealStageToSpec B S hS A P J := by
   have hle : (K.val : Ideal A) ≤ J.val := leOfHom f
   rw [weakIdealStageToSpec, ← Category.assoc, P.quotientIso_natural f, Category.assoc,
-    ← Spec.map_comp]
-  refine congrArg (fun g => (P.quotientIso J).hom ≫ Spec.map g) ?_
+    ← AlgebraicGeometry.Spec.map_comp]
+  refine congrArg (fun g => (P.quotientIso J).hom ≫ AlgebraicGeometry.Spec.map g) ?_
   exact congrArg CommRingCat.ofHom (Ideal.Quotient.factor_comp_mk hle)
 
 /-- The cocone on the stages of a weak-ideal presentation with point the functor of points of
@@ -179,18 +181,18 @@ under Yoneda's lemma for sheaves, to the morphism of schemes `Spec (A ⧸ K) ⟶
 @[reducible] noncomputable def weakIdealSpecCocone {X : FppfSheaf B S hS}
     (P : WeakIdealColimitPresentation B S hS A X) :
     Cocone (P.diagram ⋙ BigAffineFppf.inclusion B S hS ⋙
-      Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)) where
-  pt := (Space.largeSchemePoints B S hS).obj (Spec (.of A))
+      CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)) where
+  pt := (Space.largeSchemePoints B S hS).obj (AlgebraicGeometry.Spec (.of A))
   ι :=
     { app := fun K =>
-        show _ ⟶ (Space.largeSchemePoints B S hS).obj (Spec (.of A)) from
-          (Sheaf.sectionEquiv (BigFppfOver.topology B S hS)).symm
+        show _ ⟶ (Space.largeSchemePoints B S hS).obj (AlgebraicGeometry.Spec (.of A)) from
+          (CategoryTheory.Sheaf.sectionEquiv (BigFppfOver.topology B S hS)).symm
             (Space.largeSchemePointsSection B S hS (weakIdealStageToSpec B S hS A P K))
       naturality := by
         intro J K f
         simp only [Functor.const_obj_map, Functor.comp_map]
-        rw [← Sheaf.sectionEquiv_symm_map]
-        refine congrArg (Sheaf.sectionEquiv (BigFppfOver.topology B S hS)).symm ?_
+        rw [← CategoryTheory.Sheaf.sectionEquiv_symm_map]
+        refine congrArg (CategoryTheory.Sheaf.sectionEquiv (BigFppfOver.topology B S hS)).symm ?_
         exact ULift.ext (map_weakIdealStageToSpec B S hS A P f) }
 
 /-- The morphism of sheaves `X ⟶ Spec A` attached to a weak-ideal presentation of `X`: the
@@ -201,41 +203,41 @@ size, which is an fppf sheaf on the site, so the universal property of the colim
 glues the morphisms from the stages into a morphism defined on all of `X`. -/
 noncomputable def weakIdealToSpecPoints {X : FppfSheaf B S hS}
     (P : WeakIdealColimitPresentation B S hS A X) :
-    X ⟶ (Space.largeSchemePoints B S hS).obj (Spec (.of A)) :=
+    X ⟶ (Space.largeSchemePoints B S hS).obj (AlgebraicGeometry.Spec (.of A)) :=
   P.colimitIso.hom ≫ colimit.desc _ (weakIdealSpecCocone B S hS A P)
 
 /-- The tautological point of `X` over the stage indexed by `K`: the colimit injection of that
 stage, read through the identification of the colimit with `X`. -/
 noncomputable abbrev weakIdealStagePoint {X : FppfSheaf B S hS}
     (P : WeakIdealColimitPresentation B S hS A X) (K : WeakIdeals A) :
-    (Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).obj
+    (CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).obj
         ((BigAffineFppf.inclusion B S hS).obj (P.diagram.obj K)) ⟶ X :=
   colimit.ι (P.diagram ⋙ BigAffineFppf.inclusion B S hS ⋙
-    Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)) K ≫ P.colimitIso.inv
+    CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)) K ≫ P.colimitIso.inv
 
 /-- The value of `AlgebraicGeometry.FormalSpace.weakIdealToSpecPoints` at the tautological point
 of a stage is the morphism of that stage to `Spec A`; this is how the global morphism is read
 off from a factorisation through a stage. -/
 theorem weakIdealToSpecPoints_comp_stage {X : FppfSheaf B S hS}
     (P : WeakIdealColimitPresentation B S hS A X) (K : WeakIdeals A) :
-    (Sheaf.sectionEquiv (BigFppfOver.topology B S hS)
+    (CategoryTheory.Sheaf.sectionEquiv (BigFppfOver.topology B S hS)
         (weakIdealStagePoint B S hS A P K ≫ weakIdealToSpecPoints B S hS A P)).down =
       weakIdealStageToSpec B S hS A P K := by
   have h : weakIdealStagePoint B S hS A P K ≫ weakIdealToSpecPoints B S hS A P =
-      (Sheaf.sectionEquiv (BigFppfOver.topology B S hS)).symm
+      (CategoryTheory.Sheaf.sectionEquiv (BigFppfOver.topology B S hS)).symm
         (Space.largeSchemePointsSection B S hS (weakIdealStageToSpec B S hS A P K)) := by
     rw [weakIdealStagePoint, weakIdealToSpecPoints, Category.assoc,
       P.colimitIso.inv_hom_id_assoc]
     exact colimit.ι_desc _ K
   rw [h]
   exact congrArg (fun y => ULift.down y)
-    ((Sheaf.sectionEquiv (BigFppfOver.topology B S hS)).apply_symm_apply _)
+    ((CategoryTheory.Sheaf.sectionEquiv (BigFppfOver.topology B S hS)).apply_symm_apply _)
 
 /-- The morphism `X ⟶ Spec A` of a weak-ideal presentation lies over `S` as soon as the
 morphism `Spec A ⟶ S` restricts on every stage to the structure morphism of that stage. Both
 sides are morphisms out of the colimit of the stages, so it is enough to compare them there. -/
 theorem weakIdealToSpecPoints_comp_map {X : FppfSheaf B S hS}
-    (P : WeakIdealColimitPresentation B S hS A X) (fA : Spec (.of A) ⟶ S)
+    (P : WeakIdealColimitPresentation B S hS A X) (fA : AlgebraicGeometry.Spec (.of A) ⟶ S)
     (hfA : ∀ K : WeakIdeals A, weakIdealStageToSpec B S hS A P K ≫ fA =
       B.inclusion.map ((BigAffineFppf.inclusion B S hS).obj (P.diagram.obj K)).hom) :
     weakIdealToSpecPoints B S hS A P ≫ (Space.largeSchemePoints B S hS).map fA =
@@ -244,7 +246,7 @@ theorem weakIdealToSpecPoints_comp_map {X : FppfSheaf B S hS}
   rw [← Category.assoc (colimit.ι _ K) P.colimitIso.inv
       (weakIdealToSpecPoints B S hS A P ≫ (Space.largeSchemePoints B S hS).map fA),
     ← Category.assoc (colimit.ι _ K) P.colimitIso.inv (toBasePoints B S hS X)]
-  refine (Sheaf.sectionEquiv (BigFppfOver.topology B S hS)).injective (ULift.ext ?_)
+  refine (CategoryTheory.Sheaf.sectionEquiv (BigFppfOver.topology B S hS)).injective (ULift.ext ?_)
   rw [sectionEquiv_comp_largeSchemePoints_map, sectionEquiv_comp_toBasePoints,
     weakIdealToSpecPoints_comp_stage]
   exact hfA K
@@ -253,7 +255,7 @@ end
 
 section
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
   (A : Type u) [CommRing A] [TopologicalSpace A] [IsTopologicalRing A] [IsLinearTopology A A]
 
 /-- The Yoneda-transposed form of `AlgebraicGeometry.FormalSpace.weakIdealToSpecPoints`: the
@@ -267,11 +269,11 @@ presentation sit inside `Spec A` as closed subschemes and admit no retraction, s
 0AIC asks for none, and this family is already the whole of its datum. -/
 noncomputable def mapToSchemeOfWeakIdealColimitPresentation {X : FppfSheaf B S hS}
     (P : WeakIdealColimitPresentation B S hS A X) :
-    MapToScheme B S hS (Spec (.of A)) X where
-  app T g := (Sheaf.sectionEquiv (BigFppfOver.topology B S hS)
+    MapToScheme B S hS (AlgebraicGeometry.Spec (.of A)) X where
+  app T g := (CategoryTheory.Sheaf.sectionEquiv (BigFppfOver.topology B S hS)
     (g ≫ weakIdealToSpecPoints B S hS A P)).down
   app_naturality T T' u g := by
-    have h := Sheaf.sectionEquiv_map_comp (BigFppfOver.topology B S hS) u
+    have h := CategoryTheory.Sheaf.sectionEquiv_map_comp (BigFppfOver.topology B S hS) u
       (g ≫ weakIdealToSpecPoints B S hS A P)
     rw [← Category.assoc] at h
     exact congrArg ULift.down h
@@ -295,10 +297,10 @@ theorem isClosedImmersion_app_mapToSchemeOfWeakIdealColimitPresentation
     (hA : TopologicalRing.IsWeaklyAdmissible A) {X : FppfSheaf B S hS}
     (hset : SatisfiesSetTheoreticCondition B S hS X)
     (P : WeakIdealColimitPresentation B S hS A X) (T : BigAffineFppf B S hS)
-    (g : (Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).obj
+    (g : (CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).obj
         ((BigAffineFppf.inclusion B S hS).obj T) ⟶ X)
     (hg : IsClosedImmersionInto B S hS g) :
-    IsClosedImmersion ((mapToSchemeOfWeakIdealColimitPresentation B S hS A P).app
+    AlgebraicGeometry.IsClosedImmersion ((mapToSchemeOfWeakIdealColimitPresentation B S hS A P).app
       ((BigAffineFppf.inclusion B S hS).obj T) g) := by
   obtain ⟨K, c, hfac, hclosed⟩ :=
     (isClosedImmersion_toSpec_of_weakIdealColimitPresentation B S hS A hA hset P).2 T g hg
@@ -312,7 +314,7 @@ theorem isClosedImmersion_app_mapToSchemeOfWeakIdealColimitPresentation
       ((BigAffineFppf.inclusion B S hS).map c) (weakIdealStagePoint B S hS A P K)
     rw [hfac] at h
     rw [h]
-    change _ ≫ (Sheaf.sectionEquiv (BigFppfOver.topology B S hS)
+    change _ ≫ (CategoryTheory.Sheaf.sectionEquiv (BigFppfOver.topology B S hS)
       (weakIdealStagePoint B S hS A P K ≫ weakIdealToSpecPoints B S hS A P)).down = _
     rw [weakIdealToSpecPoints_comp_stage]
     rfl
@@ -358,7 +360,7 @@ end
 
 section
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **Stacks 0AIC, condition (4) implies condition (2).** An affine formal algebraic space with
 *some* presentation by affine thickenings whose section-ring projections are surjective admits a
@@ -406,3 +408,4 @@ end
 end AlgebraicGeometry.FormalSpace
 
 end
+end Stacks

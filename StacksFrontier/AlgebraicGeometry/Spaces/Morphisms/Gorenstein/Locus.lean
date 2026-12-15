@@ -67,15 +67,17 @@ of Gorensteinness at a point under restriction along open immersions, an isomorp
 * [Stacks Project, Tag 02X1](https://stacks.math.columbia.edu/tag/02X1)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 attribute [local instance] pointTopology
 
@@ -93,14 +95,14 @@ local instance (priority := high) hasPullback_presheaf_GorensteinLocus
 /-- For a flat morphism of represented presheaves locally of finite presentation, the set of
 points of the source at which it is Gorenstein is open in the canonical topology of Tag 03BX. -/
 theorem isOpen_setOf_isGorensteinAt_yoneda (U V : BigFppfOver B S hS) (h : U ⟶ V)
-    [Flat ((BigFppfOver.toScheme B S hS).map h)]
-    [LocallyOfFinitePresentation ((BigFppfOver.toScheme B S hS).map h)] :
+    [AlgebraicGeometry.Flat ((BigFppfOver.toScheme B S hS).map h)]
+    [AlgebraicGeometry.LocallyOfFinitePresentation ((BigFppfOver.toScheme B S hS).map h)] :
     IsOpen {u : points B S hS (yoneda.obj U) | IsGorensteinAt B S hS (yoneda.map h) u} := by
   let g := (BigFppfOver.toScheme B S hS).map h
-  let hg : ∀ y : (BigFppfOver.toScheme B S hS).obj V, IsLocallyNoetherian (g.fiber y) :=
+  let hg : ∀ y : (BigFppfOver.toScheme B S hS).obj V, AlgebraicGeometry.IsLocallyNoetherian (g.fiber y) :=
     fun y => isLocallyNoetherian_fiber_of_locallyOfFinitePresentation g y
   refine (isOpen_yoneda_iff_isSchemeOpen B S hS U _).mpr
-    ⟨{z | g.IsGorensteinAt hg z}, Scheme.Hom.isOpen_setOf_isGorensteinAt g, fun p => ?_⟩
+    ⟨{z | (AlgebraicGeometry.Scheme.Hom.IsGorensteinAt g hg z)}, Scheme.Hom.isOpen_setOf_isGorensteinAt g, fun p => ?_⟩
   exact isGorensteinAt_yoneda_iff B S hS U V h hg p
 
 /-- **Stacks 0E19.** The Gorenstein locus of a flat morphism of algebraic spaces over `S` which
@@ -114,12 +116,12 @@ theorem isOpen_setOf_isGorensteinAt {X Y : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u
   obtain ⟨V, q, hq_surjective, hq_etale⟩ := hY.exists_atlas
   obtain ⟨U, p, h, hcomm, hp_surjective, hp_etale⟩ :=
     exists_surjective_etale_presentation_lift B S hS hX hY f V q hq_surjective hq_etale
-  have : Flat ((BigFppfOver.toScheme B S hS).map h) :=
+  have : AlgebraicGeometry.Flat ((BigFppfOver.toScheme B S hS).map h) :=
     hf_flat U V p q h hp_etale hq_etale hcomm.symm
-  have : LocallyOfFinitePresentation ((BigFppfOver.toScheme B S hS).map h) :=
+  have : AlgebraicGeometry.LocallyOfFinitePresentation ((BigFppfOver.toScheme B S hS).map h) :=
     hf_lfp U V p q h hp_etale hq_etale hcomm.symm
   have hfib : ∀ y : (BigFppfOver.toScheme B S hS).obj V,
-      IsLocallyNoetherian (((BigFppfOver.toScheme B S hS).map h).fiber y) :=
+      AlgebraicGeometry.IsLocallyNoetherian (((BigFppfOver.toScheme B S hS).map h).fiber y) :=
     fun y => isLocallyNoetherian_fiber_of_locallyOfFinitePresentation _ y
   have hsurjective : Function.Surjective (pointsMap B S hS (yoneda.obj U) p) :=
     (surjective_iff_surjective_pointsMap B S hS X hX U p).mp hp_surjective
@@ -148,16 +150,16 @@ to `X`. -/
 theorem isGorensteinAt_pullback_locus {X Y Y' : AlgebraicSpaces B S hS} (f : X ⟶ Y)
     (g : Y' ⟶ Y) (hf_flat : IsFlat B S hS f.hom)
     (hf_lfp : IsLocallyOfFinitePresentation B S hS f.hom) :
-    {x' : points B S hS (pullback f.hom g.hom) |
+    {x' : points B S hS (Limits.pullback f.hom g.hom) |
         IsGorensteinAt B S hS (pullback.snd f.hom g.hom) x'} =
-      pointsMap B S hS (pullback f.hom g.hom) (pullback.fst f.hom g.hom) ⁻¹'
+      pointsMap B S hS (Limits.pullback f.hom g.hom) (pullback.fst f.hom g.hom) ⁻¹'
         {x : points B S hS X.obj | IsGorensteinAt B S hS f.hom x} := by
   let T := BigFppfOver.toScheme B S hS
-  let E := MorphismProperty.inverseImage (@Etale.{u} : MorphismProperty Scheme.{u}) T
+  let E := MorphismProperty.inverseImage (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}) T
   have : E.IsStableUnderComposition :=
     inverseImage_isStableUnderComposition B S hS etale_isStableUnderComposition.{u}
   have : E.IsStableUnderBaseChange :=
-    inverseImage_isStableUnderBaseChange B S hS Etale.etale_isStableUnderBaseChange
+    inverseImage_isStableUnderBaseChange B S hS AlgebraicGeometry.Etale.etale_isStableUnderBaseChange
   have : E.presheaf.IsStableUnderComposition :=
     MorphismProperty.relative_isStableUnderComposition E
   have : E.presheaf.IsStableUnderBaseChange :=
@@ -185,18 +187,18 @@ theorem isGorensteinAt_pullback_locus {X Y Y' : AlgebraicSpaces B S hS} (f : X �
       (MorphismProperty.IsStableUnderBaseChange.of_isPullback
         (IsPullback.of_hasPullback v g.hom) hv_etale)
   -- The presenting morphism of schemes and its base change along the chart of `Y'`.
-  have : Flat (T.map p) := hf_flat U V pX v p hpX hv_etale hcommF
-  have : LocallyOfFinitePresentation (T.map p) := hf_lfp U V pX v p hpX hv_etale hcommF
-  have : Flat (T.map pV') :=
-    Flat.isStableUnderBaseChange.of_isPullback hsquare inferInstance
-  have : LocallyOfFinitePresentation (T.map pV') :=
+  have : AlgebraicGeometry.Flat (T.map p) := hf_flat U V pX v p hpX hv_etale hcommF
+  have : AlgebraicGeometry.LocallyOfFinitePresentation (T.map p) := hf_lfp U V pX v p hpX hv_etale hcommF
+  have : AlgebraicGeometry.Flat (T.map pV') :=
+    AlgebraicGeometry.Flat.isStableUnderBaseChange.of_isPullback hsquare inferInstance
+  have : AlgebraicGeometry.LocallyOfFinitePresentation (T.map pV') :=
     MorphismProperty.IsStableUnderBaseChange.of_isPullback hsquare inferInstance
   let hfP := fun y => isLocallyNoetherian_fiber_of_locallyOfFinitePresentation (T.map p) y
   let hfP' := fun y => isLocallyNoetherian_fiber_of_locallyOfFinitePresentation (T.map pV') y
-  have : Flat (pullback.snd (T.map p) (T.map q)) :=
-    Flat.isStableUnderBaseChange.of_isPullback
+  have : AlgebraicGeometry.Flat (pullback.snd (T.map p) (T.map q)) :=
+    AlgebraicGeometry.Flat.isStableUnderBaseChange.of_isPullback
       (IsPullback.of_hasPullback (T.map p) (T.map q)) inferInstance
-  have : LocallyOfFinitePresentation (pullback.snd (T.map p) (T.map q)) := inferInstance
+  have : AlgebraicGeometry.LocallyOfFinitePresentation (pullback.snd (T.map p) (T.map q)) := inferInstance
   let hfC := fun y =>
     isLocallyNoetherian_fiber_of_locallyOfFinitePresentation
       (pullback.snd (T.map p) (T.map q)) y
@@ -212,7 +214,7 @@ theorem isGorensteinAt_pullback_locus {X Y Y' : AlgebraicSpaces B S hS} (f : X �
       IsGorensteinAt B S hS (pullback.snd f.hom g.hom)
           (pointsMap B S hS (yoneda.obj U') c (t.class B S hS (yoneda.obj U'))) ↔
         IsGorensteinAt B S hS f.hom
-          (pointsMap B S hS (pullback f.hom g.hom) (pullback.fst f.hom g.hom)
+          (pointsMap B S hS (Limits.pullback f.hom g.hom) (pullback.fst f.hom g.hom)
             (pointsMap B S hS (yoneda.obj U') c (t.class B S hS (yoneda.obj U')))) := by
     let z := schemePoint B S hS U' t
     let tU := FieldValuedPoint.map B S hS (yoneda.obj U') (yoneda.map pU) t
@@ -225,7 +227,7 @@ theorem isGorensteinAt_pullback_locus {X Y Y' : AlgebraicSpaces B S hS} (f : X �
       hcommF.symm hfP tU (IsLocalRing.closedPoint tU.carrier)
     have hscheme := isGorensteinAt_yoneda_iff B S hS U V p hfP tU
     -- The scheme-level base change of Tag 0E0Q, read on the compatible chart square.
-    have hif : ∀ y, IsLocallyNoetherian
+    have hif : ∀ y, AlgebraicGeometry.IsLocallyNoetherian
         ((e.hom ≫ pullback.snd (T.map p) (T.map q)).fiber y) := by
       rw [hesnd]; exact hfP'
     have hiso : Scheme.Hom.IsGorensteinAt (pullback.snd (T.map p) (T.map q)) hfC (e.hom z) ↔
@@ -240,7 +242,7 @@ theorem isGorensteinAt_pullback_locus {X Y Y' : AlgebraicSpaces B S hS} (f : X �
           (pullback.fst (T.map p) (T.map q) (e.hom z)) := by
       simpa using congrArg (fun W : Set _ => e.hom z ∈ W) hbase
     have hprojPoint : pullback.fst (T.map p) (T.map q) (e.hom z) = T.map pU z := by
-      rw [← Scheme.Hom.comp_apply, hefst]
+      rw [← AlgebraicGeometry.Scheme.Hom.comp_apply, hefst]
     have hschemePoint : schemePoint B S hS U tU = T.map pU z :=
       schemePoint_map_yoneda B S hS pU t
     have hTransfer : Scheme.Hom.IsGorensteinAt (T.map pV') hfP' z ↔
@@ -249,7 +251,7 @@ theorem isGorensteinAt_pullback_locus {X Y Y' : AlgebraicSpaces B S hS} (f : X �
       exact hiso.symm.trans hbaseAt
     -- The two chart projections agree on points.
     have hPointTransfer :
-        pointsMap B S hS (pullback f.hom g.hom) (pullback.fst f.hom g.hom)
+        pointsMap B S hS (Limits.pullback f.hom g.hom) (pullback.fst f.hom g.hom)
             (pointsMap B S hS (yoneda.obj U') c (t.class B S hS (yoneda.obj U'))) =
           pointsMap B S hS (yoneda.obj U) pX (tU.class B S hS (yoneda.obj U)) := by
       have harrow : c ≫ pullback.fst f.hom g.hom = yoneda.map pU ≫ pX := by
@@ -259,7 +261,7 @@ theorem isGorensteinAt_pullback_locus {X Y Y' : AlgebraicSpaces B S hS} (f : X �
     rw [hPointTransfer]
     exact hchart'.symm.trans (hscheme'.trans (hTransfer.trans (hscheme.symm.trans hchart)))
   have hcPoints : Function.Surjective (pointsMap B S hS (yoneda.obj U') c) :=
-    (surjective_iff_surjective_pointsMap B S hS (pullback f.hom g.hom) hSpace U' c).mp
+    (surjective_iff_surjective_pointsMap B S hS (Limits.pullback f.hom g.hom) hSpace U' c).mp
       hc_surjective
   refine Set.ext fun x' => ?_
   -- Spell the point exactly as `hpointwise` does: as `t.class`, mapped into the pullback of the
@@ -267,7 +269,7 @@ theorem isGorensteinAt_pullback_locus {X Y Y' : AlgebraicSpaces B S hS} (f : X �
   -- `IsGorensteinAt` abbreviations down to the derived category to compare the two spellings.
   obtain ⟨t, rfl⟩ : ∃ t : FieldValuedPoint B S hS (yoneda.obj U'),
       (pointsMap B S hS (yoneda.obj U') c (t.class B S hS (yoneda.obj U')) :
-        points B S hS (pullback f.hom g.hom)) = x' := by
+        points B S hS (Limits.pullback f.hom g.hom)) = x' := by
     obtain ⟨w, rfl⟩ := hcPoints x'
     obtain ⟨t, rfl⟩ := Quot.exists_rep w
     exact ⟨t, rfl⟩
@@ -276,3 +278,4 @@ theorem isGorensteinAt_pullback_locus {X Y Y' : AlgebraicSpaces B S hS} (f : X �
 end AlgebraicGeometry.Space
 
 end
+end Stacks

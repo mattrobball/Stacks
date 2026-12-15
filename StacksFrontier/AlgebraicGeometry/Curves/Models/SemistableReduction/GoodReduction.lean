@@ -42,9 +42,9 @@ variable {R K : Type u} [CommRing R] [IsDomain R] [IsDiscreteValuationRing R]
 
 /-- **A smooth proper model is a minimal model.** -/
 public theorem isMinimalModel_of_isModel_of_smooth {C X : Scheme.{u}} (c : C ⟶ Spec (.of K))
-    [IsCurve K c] [Smooth c] (hc : Stacks.HProjective.IsHProjective c)
+    [AlgebraicGeometry.IsCurve K c] [Smooth c] (hc : Stacks.HProjective.IsHProjective c)
     [IsIso ((Scheme.ΓSpecIso (.of K)).inv ≫ c.appTop)] (p : X ⟶ Spec (.of R))
-    (e : C ≅ pullback p (Spec.map (CommRingCat.ofHom (algebraMap R K))))
+    (e : C ≅ Limits.pullback p (Spec.map (CommRingCat.ofHom (algebraMap R K))))
     (hmod : IsModel c p e) [IsProper p] [Smooth p] : IsMinimalModel c p e := by
   classical
   obtain ⟨hflat, hlft, hqc, hce⟩ := hmod
@@ -53,11 +53,11 @@ public theorem isMinimalModel_of_isModel_of_smooth {C X : Scheme.{u}} (c : C ⟶
     { R := R, K := K, k := IsLocalRing.ResidueField R, residueEquiv := AlgEquiv.refl,
       C := C, C_to_K := c, X := X, X_to_R := p, flat := hflat,
       locallyOfFiniteType := hlft, quasiCompact := hqc,
-      regular := isRegular_of_smooth_over_regular p,
+      regular := AlgebraicGeometry.isRegular_of_smooth_over_regular p,
       genericFiberIso := e, genericFiberIso_over_K := hce,
       π := π, uniformizer := hπ, curveProjective := hc }
   have : ConnectedSpace S.specialFiber := S.connectedSpace_specialFiber
-  have : IsIntegral S.specialFiber := Stacks.Chow.isIntegral_of_connectedSpace_of_smooth
+  have : AlgebraicGeometry.IsIntegral S.specialFiber := Stacks.Chow.isIntegral_of_connectedSpace_of_smooth
     (pullback.snd S.X_to_R (Spec.map (CommRingCat.ofHom (algebraMap S.R S.k))))
   have hcomp : irreducibleComponents S.specialFiber = {Set.univ} :=
     irreducibleComponents_eq_singleton
@@ -91,7 +91,7 @@ private theorem smooth_fiberToSpecResidueField_of_smooth_pullback_snd {W Y : Sch
     (h : W ⟶ Y) {F : Type u} [Field F] (f : Spec (.of F) ⟶ Y)
     [IsIso (Y.descResidueField (Scheme.stalkClosedPointTo f))] (hs : Smooth (pullback.snd h f)) :
     Smooth (h.fiberToSpecResidueField (f (IsLocalRing.closedPoint F))) := by
-  obtain ⟨E, -, hE⟩ := exists_iso_fiber_pullback_of_isIso_descResidueField h f
+  obtain ⟨E, -, hE⟩ := AlgebraicGeometry.exists_iso_fiber_pullback_of_isIso_descResidueField h f
   rw [← hE]
   infer_instance
 
@@ -102,17 +102,17 @@ public theorem RegularProperModelSituation.smooth_of_smooth_specialFiberToSpec
   have hfib : ∀ t : Spec (.of S.R), Smooth (S.X_to_R.fiberToSpecResidueField t) := by
     intro t
     rcases S.eq_specMap_algebraMap_fraction_or_residue t with rfl | rfl
-    · have := isIso_descResidueField_algebraMap_of_isFractionRing S.R S.K
+    · have := AlgebraicGeometry.isIso_descResidueField_algebraMap_of_isFractionRing S.R S.K
       refine smooth_fiberToSpecResidueField_of_smooth_pullback_snd _ _ ?_
       have hinv : S.genericFiberIso.inv ≫ S.C_to_K =
           pullback.snd S.X_to_R (Spec.map (CommRingCat.ofHom (algebraMap S.R S.K))) := by
         rw [← S.genericFiberIso_over_K, Iso.inv_hom_id_assoc]
       rw [← hinv]
       infer_instance
-    · have := isIso_descResidueField_of_surjective (algebraMap S.R S.k) S.surjective_algebraMap
+    · have := AlgebraicGeometry.isIso_descResidueField_of_surjective (algebraMap S.R S.k) S.surjective_algebraMap
       exact smooth_fiberToSpecResidueField_of_smooth_pullback_snd _ _ h
   exact (InfinitesimalLifting.smooth_iff_forall_smoothAt _).mpr fun x ↦
-    smoothAt_of_flat_of_smoothAt_fiber S.X_to_R inferInstance x
+    AlgebraicGeometry.smoothAt_of_flat_of_smoothAt_fiber S.X_to_R inferInstance x
       ((InfinitesimalLifting.smooth_iff_forall_smoothAt _).mp (hfib _) _)
 
 end Stacks.Models

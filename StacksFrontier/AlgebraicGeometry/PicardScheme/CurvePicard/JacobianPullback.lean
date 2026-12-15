@@ -47,12 +47,12 @@ namespace Stacks.PicardFunctor
 
 section Presheaf
 
-variable {k : Type u} [Field k] (B : BigFppfSite.{u}) {X : Scheme.{u}} (hX : B.Contains X)
+variable {k : Type u} [Field k] (B : AlgebraicGeometry.BigFppfSite.{u}) {X : Scheme.{u}} (hX : B.Contains X)
   (hk : B.Contains (Spec (.of k))) (f : B.obj hX ⟶ B.obj hk) (Ψ : X ⟶ X)
   (hΨ : Ψ ≫ B.inclusion.map f = B.inclusion.map f)
 
 /-- **The base change of `Ψ`**, `Θ_T = Ψ ×_k 𝟙_T : X ×_k T ⟶ X ×_k T`. -/
-def endoBaseChangeMap (T : BigFppfOver B (Spec (.of k)) hk) :
+def endoBaseChangeMap (T : AlgebraicGeometry.BigFppfOver B (Spec (.of k)) hk) :
     baseChange B hX hk f T ⟶ baseChange B hX hk f T :=
   pullback.map (B.inclusion.map f) (B.inclusion.map T.hom) (B.inclusion.map f)
     (B.inclusion.map T.hom) Ψ (𝟙 _) (𝟙 _) (by rw [Category.comp_id, hΨ])
@@ -60,7 +60,7 @@ def endoBaseChangeMap (T : BigFppfOver B (Spec (.of k)) hk) :
 
 /-- `Θ_T` followed by the first projection is the first projection followed by `Ψ`. -/
 @[reassoc (attr := simp)]
-theorem endoBaseChangeMap_fst (T : BigFppfOver B (Spec (.of k)) hk) :
+theorem endoBaseChangeMap_fst (T : AlgebraicGeometry.BigFppfOver B (Spec (.of k)) hk) :
     endoBaseChangeMap B hX hk f Ψ hΨ T ≫
         pullback.fst (B.inclusion.map f) (B.inclusion.map T.hom) =
       pullback.fst (B.inclusion.map f) (B.inclusion.map T.hom) ≫ Ψ :=
@@ -68,14 +68,14 @@ theorem endoBaseChangeMap_fst (T : BigFppfOver B (Spec (.of k)) hk) :
 
 /-- `Θ_T` commutes with the second projection `X_T ⟶ T`. -/
 @[reassoc (attr := simp)]
-theorem endoBaseChangeMap_snd (T : BigFppfOver B (Spec (.of k)) hk) :
+theorem endoBaseChangeMap_snd (T : AlgebraicGeometry.BigFppfOver B (Spec (.of k)) hk) :
     endoBaseChangeMap B hX hk f Ψ hΨ T ≫
         pullback.snd (B.inclusion.map f) (B.inclusion.map T.hom) =
       pullback.snd (B.inclusion.map f) (B.inclusion.map T.hom) := by
   simp [endoBaseChangeMap]
 
 /-- `Θ` is natural in the test scheme. -/
-theorem baseChangeMap_endoBaseChangeMap {T U : BigFppfOver B (Spec (.of k)) hk} (g : T ⟶ U) :
+theorem baseChangeMap_endoBaseChangeMap {T U : AlgebraicGeometry.BigFppfOver B (Spec (.of k)) hk} (g : T ⟶ U) :
     baseChangeMap B hX hk f g ≫ endoBaseChangeMap B hX hk f Ψ hΨ U =
       endoBaseChangeMap B hX hk f Ψ hΨ T ≫ baseChangeMap B hX hk f g := by
   apply pullback.hom_ext
@@ -85,7 +85,7 @@ theorem baseChangeMap_endoBaseChangeMap {T U : BigFppfOver B (Spec (.of k)) hk} 
       endoBaseChangeMap_snd_assoc]
 
 /-- `Θ^*` commutes with pullback along a morphism of test schemes. -/
-theorem schemePullbackClass_endoBaseChangeMap_picardMap {T U : BigFppfOver B (Spec (.of k)) hk}
+theorem schemePullbackClass_endoBaseChangeMap_picardMap {T U : AlgebraicGeometry.BigFppfOver B (Spec (.of k)) hk}
     (g : T ⟶ U) (x : picardAt B hX hk f U) :
     Stacks.Picard.schemePullbackClass (endoBaseChangeMap B hX hk f Ψ hΨ T)
         (picardMap B hX hk f g x) =
@@ -109,35 +109,35 @@ def endoPicardPresheafMap : picardPresheaf B hX hk f ⟶ picardPresheaf B hX hk 
 
 /-- **`Θ^*` on the Picard functor**: the sheafification of `endoPicardPresheafMap`. -/
 def endoPicardMap : picardFunctor B hX hk f ⟶ picardFunctor B hX hk f :=
-  sheafifyMap (BigFppfOver.topology B (Spec (.of k)) hk)
+  sheafifyMap (AlgebraicGeometry.BigFppfOver.topology B (Spec (.of k)) hk)
     (endoPicardPresheafMap B hX hk f Ψ hΨ)
 
 /-- `Θ^*` on the Picard functor extends `Θ^*` on Picard groups of base changes. -/
-theorem endoPicardMap_toPicardFunctor (T : BigFppfOver B (Spec (.of k)) hk)
+theorem endoPicardMap_toPicardFunctor (T : AlgebraicGeometry.BigFppfOver B (Spec (.of k)) hk)
     (x : picardAt B hX hk f T) :
     (endoPicardMap B hX hk f Ψ hΨ).app (op T)
         ((toPicardFunctor B hX hk f).app (op T) x) =
       (toPicardFunctor B hX hk f).app (op T)
         (Stacks.Picard.schemePullbackClass (endoBaseChangeMap B hX hk f Ψ hΨ T) x) :=
   (ConcreteCategory.congr_hom (NatTrans.congr_app (toSheafify_naturality
-    (BigFppfOver.topology B (Spec (.of k)) hk)
+    (AlgebraicGeometry.BigFppfOver.topology B (Spec (.of k)) hk)
     (endoPicardPresheafMap B hX hk f Ψ hΨ)) (op T)) x).symm
 
 end Presheaf
 
 section Curve
 
-variable {k : Type u} [Field k] (B : BigFppfSite.{u}) {X : Scheme.{u}} (hX : B.Contains X)
+variable {k : Type u} [Field k] (B : AlgebraicGeometry.BigFppfSite.{u}) {X : Scheme.{u}} (hX : B.Contains X)
   (hk : B.Contains (Spec (.of k))) (f : B.obj hX ⟶ B.obj hk) (Ψ : X ⟶ X)
   (hΨ : Ψ ≫ B.inclusion.map f = B.inclusion.map f)
   (σ : Spec (.of k) ⟶ X) (hσ : σ ≫ B.inclusion.map f = 𝟙 (Spec (.of k)))
-  [IsCurve k (B.inclusion.map f)] [IsProjectiveVariety k (B.inclusion.map f)]
+  [AlgebraicGeometry.IsCurve k (B.inclusion.map f)] [AlgebraicGeometry.IsProjectiveVariety k (B.inclusion.map f)]
   [Smooth (B.inclusion.map f)]
 
 include σ hσ in
 /-- `Θ^*` on the Picard functor of a smooth projective curve with a rational point is additive:
 every point is the class of an invertible module on the base change ([Stacks, Tag 0B9N]). -/
-theorem endoPicardMap_add (T : BigFppfOver B (Spec (.of k)) hk)
+theorem endoPicardMap_add (T : AlgebraicGeometry.BigFppfOver B (Spec (.of k)) hk)
     (a b : (picardFunctor B hX hk f).obj (op T)) :
     (endoPicardMap B hX hk f Ψ hΨ).app (op T) (a + b) =
       (endoPicardMap B hX hk f Ψ hΨ).app (op T) a +
@@ -154,7 +154,7 @@ theorem endoPicardMap_add (T : BigFppfOver B (Spec (.of k)) hk)
 include σ hσ in
 /-- `Θ^*` on the Picard functor of a smooth projective curve with a rational point maps `0` to
 `0`. -/
-theorem endoPicardMap_zero (T : BigFppfOver B (Spec (.of k)) hk) :
+theorem endoPicardMap_zero (T : AlgebraicGeometry.BigFppfOver B (Spec (.of k)) hk) :
     (endoPicardMap B hX hk f Ψ hΨ).app (op T) 0 = 0 := by
   have h := endoPicardMap_add B hX hk f Ψ hΨ σ hσ T 0 0
   rw [add_zero] at h
@@ -167,10 +167,10 @@ def endoPicardSchemeHom : picardSchemeOver B hX hk f ⟶ picardSchemeOver B hX h
   (picardHomEquiv B hX hk f).symm
     ((endoPicardMap B hX hk f Ψ hΨ).app _ (universalPoint B hX hk f))
 
-omit [IsCurve k (B.inclusion.map f)] [IsProjectiveVariety k (B.inclusion.map f)]
+omit [AlgebraicGeometry.IsCurve k (B.inclusion.map f)] [AlgebraicGeometry.IsProjectiveVariety k (B.inclusion.map f)]
   [Smooth (B.inclusion.map f)] in
 /-- The endomorphism of the Picard scheme classifies `Θ^*` of the classified point. -/
-theorem picardHomEquiv_comp_endoPicardSchemeHom {T : BigFppfOver B (Spec (.of k)) hk}
+theorem picardHomEquiv_comp_endoPicardSchemeHom {T : AlgebraicGeometry.BigFppfOver B (Spec (.of k)) hk}
     (x : T ⟶ picardSchemeOver B hX hk f) :
     picardHomEquiv B hX hk f (x ≫ endoPicardSchemeHom B hX hk f Ψ hΨ) =
       (endoPicardMap B hX hk f Ψ hΨ).app (op T) (picardHomEquiv B hX hk f x) := by
@@ -186,12 +186,12 @@ end Curve
 
 section Jacobian
 
-variable {k : Type u} [Field k] (B : BigFppfSite.{u}) {X : Scheme.{u}} (hX : B.Contains X)
+variable {k : Type u} [Field k] (B : AlgebraicGeometry.BigFppfSite.{u}) {X : Scheme.{u}} (hX : B.Contains X)
   (hk : B.Contains (Spec (.of k))) (f : B.obj hX ⟶ B.obj hk) (Ψ : X ⟶ X)
   (hΨ : Ψ ≫ B.inclusion.map f = B.inclusion.map f)
-  [IsCurve k (B.inclusion.map f)] [GeometricallyIrreducible (B.inclusion.map f)]
+  [AlgebraicGeometry.IsCurve k (B.inclusion.map f)] [AlgebraicGeometry.GeometricallyIrreducible (B.inclusion.map f)]
   [Smooth (B.inclusion.map f)] [IsProper (B.inclusion.map f)]
-  [IsProjectiveVariety k (B.inclusion.map f)]
+  [AlgebraicGeometry.IsProjectiveVariety k (B.inclusion.map f)]
   (σ : Spec (.of k) ⟶ X) (hσ : σ ≫ B.inclusion.map f = 𝟙 (Spec (.of k)))
   [(picardFunctor B hX hk f).IsRepresentable] [IsSepClosed k]
 
@@ -214,7 +214,7 @@ theorem exists_endoJacobianHom :
       (B.inclusion.map (ιJ ≫ ν).left) (B.inclusion.map (ιJ ≫ ν).left).continuous.continuousOn
     rwa [Set.image_univ] at h
   refine hconn.subset_isClopen (isClopen_picardDegreeLocus B hX hk f σ hσ 0) ?_
-  let T₀ : BigFppfOver B (Spec (.of k)) hk := fieldObj B hk k hk
+  let T₀ : AlgebraicGeometry.BigFppfOver B (Spec (.of k)) hk := fieldObj B hk k hk
   let φ₀ : T₀ ⟶ picardSchemeOver B hX hk f := (picardHomEquiv B hX hk f).symm 0
   have hφ₀ : ∀ t, curveFibreDegree B hX hk f σ hσ T₀ (picardHomEquiv B hX hk f φ₀) t = 0 := by
     rw [Equiv.apply_symm_apply]
@@ -224,7 +224,7 @@ theorem exists_endoJacobianHom :
     apply (picardHomEquiv B hX hk f).injective
     rw [← Category.assoc, picardHomEquiv_comp_endoPicardSchemeHom, hψ₀,
       Equiv.apply_symm_apply, endoPicardMap_zero B hX hk f Ψ hΨ σ hσ]
-  obtain ⟨t₀⟩ : Nonempty ((BigFppfOver.toScheme B (Spec (.of k)) hk).obj T₀) :=
+  obtain ⟨t₀⟩ : Nonempty ((AlgebraicGeometry.BigFppfOver.toScheme B (Spec (.of k)) hk).obj T₀) :=
     inferInstanceAs (Nonempty (Spec (.of k)))
   refine ⟨B.inclusion.map φ₀.left t₀, ⟨B.inclusion.map ψ₀.left t₀, ?_⟩, ?_⟩
   · rw [← Scheme.Hom.comp_apply, ← Functor.map_comp, ← Over.comp_left, hfix]
@@ -244,7 +244,7 @@ theorem endoJacobianHom_comp_ι :
 
 attribute [local instance] CartesianMonoidalCategory.ofHasFiniteProducts in
 /-- On `T`-points the endomorphism of `Pic^0_{X/k}` induced by `Ψ` is `Θ^*`. -/
-theorem degreeZeroHomAddEquiv_comp_endoJacobianHom {T : BigFppfOver B (Spec (.of k)) hk}
+theorem degreeZeroHomAddEquiv_comp_endoJacobianHom {T : AlgebraicGeometry.BigFppfOver B (Spec (.of k)) hk}
     (x : T ⟶ picardSchemeDegreeComponent B hX hk f σ hσ 0) :
     letI := jacobianGrpObj B hX hk f σ hσ
     (degreeZeroHomAddEquiv B hX hk f σ hσ T
@@ -268,7 +268,7 @@ theorem isMonHom_endoJacobianHom :
   let := jacobianGrpObj B hX hk f σ hσ
   set F := endoJacobianHom B hX hk f Ψ hΨ σ hσ
   set N := endoPicardMap B hX hk f Ψ hΨ
-  have key : ∀ {T : BigFppfOver B (Spec (.of k)) hk}
+  have key : ∀ {T : AlgebraicGeometry.BigFppfOver B (Spec (.of k)) hk}
       (x y : T ⟶ picardSchemeDegreeComponent B hX hk f σ hσ 0)
       (h : (N.app (op T) (degreeZeroHomAddEquiv B hX hk f σ hσ T (Additive.ofMul x)) :
           (picardFunctor B hX hk f).obj (op T)) =
@@ -281,7 +281,7 @@ theorem isMonHom_endoJacobianHom :
   constructor
   · refine key _ _ ?_
     have h1 : (η[picardSchemeDegreeComponent B hX hk f σ hσ 0] :
-        𝟙_ (BigFppfOver B (Spec (.of k)) hk) ⟶ _) = 1 := by
+        𝟙_ (AlgebraicGeometry.BigFppfOver B (Spec (.of k)) hk) ⟶ _) = 1 := by
       rw [CategoryTheory.Hom.one_def, toUnit_unique (toUnit _) (𝟙 _), Category.id_comp]
     rw [h1, ofMul_one, map_zero, ZeroMemClass.coe_zero, endoPicardMap_zero B hX hk f Ψ hΨ σ hσ]
   · have hμ : (μ[picardSchemeDegreeComponent B hX hk f σ hσ 0]) =
@@ -308,7 +308,7 @@ attribute [local instance] CartesianMonoidalCategory.ofHasFiniteProducts
 /-- The endomorphism `Ψ^*` of the Jacobian is a homomorphism. -/
 instance isMonHom_jacobianPullback :
     IsMonHom (jacobianPullback B hX hk f Ψ hΨ σ hσ) := by
-  have := preservesFiniteProducts_overPost_bigFppfInclusion B (Spec (.of k)) hk
+  have := AlgebraicGeometry.preservesFiniteProducts_overPost_bigFppfInclusion B (Spec (.of k)) hk
   let := jacobianGrpObj B hX hk f σ hσ
   have := isMonHom_endoJacobianHom B hX hk f Ψ hΨ σ hσ
   exact Functor.map.instIsMonHom (F := Over.post (X := B.obj hk) B.inclusion)
@@ -317,7 +317,7 @@ instance isMonHom_jacobianPullback :
 attribute [local instance] CartesianMonoidalCategory.ofHasFiniteProducts
   Functor.Monoidal.ofChosenFiniteProducts in
 /-- On morphisms from a test scheme, `Ψ^*` on the Jacobian is `Θ^*`. -/
-theorem jacobianHomAddEquiv_comp_jacobianPullback (T : BigFppfOver B (Spec (.of k)) hk)
+theorem jacobianHomAddEquiv_comp_jacobianPullback (T : AlgebraicGeometry.BigFppfOver B (Spec (.of k)) hk)
     (z : (Over.post (X := B.obj hk) B.inclusion).obj T ⟶
       (Over.post (X := B.obj hk) B.inclusion).obj (picardSchemeDegreeComponent B hX hk f σ hσ 0)) :
     (jacobianHomAddEquiv B hX hk f σ hσ T
@@ -326,7 +326,7 @@ theorem jacobianHomAddEquiv_comp_jacobianPullback (T : BigFppfOver B (Spec (.of 
           (picardFunctor B hX hk f).obj (op T)) =
       (endoPicardMap B hX hk f Ψ hΨ).app (op T)
         (jacobianHomAddEquiv B hX hk f σ hσ T (Additive.ofMul z)) := by
-  let hF := fullyFaithful_overPost_bigFppfInclusion B (Spec (.of k)) hk
+  let hF := AlgebraicGeometry.fullyFaithful_overPost_bigFppfInclusion B (Spec (.of k)) hk
   have hpre : hF.preimage (z ≫ (Over.post (X := B.obj hk) B.inclusion).map
         (endoJacobianHom B hX hk f Ψ hΨ σ hσ)) =
       hF.preimage z ≫ endoJacobianHom B hX hk f Ψ hΨ σ hσ :=
@@ -339,7 +339,7 @@ theorem jacobianHomAddEquiv_comp_jacobianPullback (T : BigFppfOver B (Spec (.of 
       (degreeZeroHomAddEquiv B hX hk f σ hσ T (Additive.ofMul (hF.preimage z)))
   rw [hpre, degreeZeroHomAddEquiv_comp_endoJacobianHom]
 
-omit [GeometricallyIrreducible (B.inclusion.map f)] [IsProper (B.inclusion.map f)]
+omit [AlgebraicGeometry.GeometricallyIrreducible (B.inclusion.map f)] [IsProper (B.inclusion.map f)]
   [(picardFunctor B hX hk f).IsRepresentable] [IsSepClosed k] in
 /-- At `Spec k` the invertible module representing `Θ^*` of a point is `Θ^*` of the invertible
 module representing it. -/
@@ -377,15 +377,15 @@ theorem jacobianPointsAddEquiv_comp_jacobianPullback (hdim : topologicalKrullDim
   set mX := Stacks.GluePicard.picardModelAddEquiv X.toRingedSpace
   set mK := Stacks.GluePicard.picardModelAddEquiv (baseChange B hX hk f T₀).toRingedSpace
   set fst₀ := pullback.fst (B.inclusion.map f) (B.inclusion.map T₀.hom)
-  have hE2 : ∀ c, (E2 c : schemePicard _) = mK (Stacks.Picard.schemePullbackClass fst₀
+  have hE2 : ∀ c, (E2 c : AlgebraicGeometry.schemePicard _) = mK (Stacks.Picard.schemePullbackClass fst₀
       (mX.symm c.val)) := fun c => rfl
   have hE1 : ∀ y : 𝟙_ (Over (Spec (.of k))) ⟶ (jacobianGrp B hX hk f σ hσ).X,
-      (E1 (Additive.ofMul y) : schemePicard _) =
+      (E1 (Additive.ofMul y) : AlgebraicGeometry.schemePicard _) =
         mK (eT.symm (jacobianHomAddEquiv B hX hk f σ hσ T₀
           (Additive.ofMul (Stacks.Groupoids.fieldStructureHom k ≫ y)))) := fun y => rfl
   have hEE : ∀ y, E2 (E y) = E1 y := fun y => E2.apply_symm_apply (E1 y)
   have hfield : (E1 (Additive.ofMul (x ≫ jacobianPullback B hX hk f Ψ hΨ σ hσ)) :
-        schemePicard _) =
+        AlgebraicGeometry.schemePicard _) =
       mK (Stacks.Picard.schemePullbackClass
         (endoBaseChangeMap B hX hk f Ψ hΨ T₀)
         (eT.symm (jacobianHomAddEquiv B hX hk f σ hσ T₀

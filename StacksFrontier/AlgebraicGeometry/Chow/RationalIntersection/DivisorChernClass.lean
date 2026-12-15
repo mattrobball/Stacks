@@ -77,7 +77,7 @@ attribute [local instance] isFiniteLocallyFreeOfRank_divisorSheaf isFiniteLocall
 /-- The pullback to the part `X_d` of the canonical section `1_D` of `𝒪_X(D)`. -/
 abbrev dimPartCanonicalSection (d : ℕ) :
     Γ((Scheme.Modules.pullback (dimPart sX d).ι).obj (Stacks.Divisors.divisorSheaf D), ⊤) :=
-  pullbackGlobalSections (dimPart sX d).ι (Stacks.Divisors.divisorSheaf D)
+  AlgebraicGeometry.pullbackGlobalSections (dimPart sX d).ι (Stacks.Divisors.divisorSheaf D)
     (Stacks.Divisors.divisorSheafGlobalSection D)
 
 omit [LocallyOfFiniteType sX] in
@@ -241,7 +241,7 @@ omit [Smooth sX] in
 /-- `ch_1(𝒪_X(D)) = c_1(𝒪_X(D))`, `𝒪_X(D)` being invertible: `P_1 = c_1` in rank one. -/
 theorem chernCharacterVectorBundle_classOf_divisorSheaf_one :
     chernCharacterVectorBundle (fieldChowSituation k) sX
-        (VectorBundleKZero.classOf X (Stacks.Divisors.divisorSheaf D)) 1 =
+        (AlgebraicGeometry.VectorBundleKZero.classOf X (Stacks.Divisors.divisorSheaf D)) 1 =
       (1 : ℚ) ⊗ₜ[ℤ] totalChernOfFiniteLocallyFree (fieldChowSituation k) sX
         (Stacks.Divisors.divisorSheaf D) 1 := by
   rw [chernCharacterVectorBundle_apply, powerSumKHom_classOf,
@@ -258,7 +258,7 @@ theorem codimensionToRationalChow_closedSubschemeClass_eq_chernCharacterCap [Com
     haveI := isNoetherian_of_compactSpace sX
     codimensionToRationalChow k sX 1 (closedSubschemeClass sX D.subschemeι 1) =
       rationalChernCharacterComponentCap (fieldChowSituation k) sX 1
-        (1 ⊗ₜ VectorBundleKZero.classOf X (Stacks.Divisors.divisorSheaf D))
+        (1 ⊗ₜ AlgebraicGeometry.VectorBundleKZero.classOf X (Stacks.Divisors.divisorSheaf D))
         (rationalFundamentalClass (fieldChowSituation k) sX) := by
   have := isNoetherian_of_compactSpace sX
   rw [rationalChernCharacterComponentCap_tmul, one_smul,

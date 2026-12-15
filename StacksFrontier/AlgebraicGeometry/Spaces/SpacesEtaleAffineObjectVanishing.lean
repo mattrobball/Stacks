@@ -108,15 +108,17 @@ in the proofs of [Stacks, Tag 072B] and [Stacks, Tag 072C].
 * [Stacks Project, Tag 0DC4](https://stacks.math.columbia.edu/tag/0DC4)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     (X : AlgebraicSpaces B S hS) (U : SpacesEtale B S hS X)
 
 attribute [local instance] enoughInjectives_sheaf_smallEtale
@@ -231,7 +233,7 @@ input that [Stacks, Tag 072C] takes from [Stacks, Tag 01XB] through [Stacks, Tag
 theorem subsingleton_sheafH_slice_of_isQuasicoherentOnSite
     (hU : IsAffineSpace B S hS U.obj.left.obj)
     (K : Modules.{u, u} B S hS U.obj.left.obj U.obj.left.property)
-    (hK : K.IsQuasicoherentOnSite) (q : ℕ) (hq : 0 < q) :
+    (hK : (SheafOfModules.IsQuasicoherentOnSite K)) (q : ℕ) (hq : 0 < q) :
     Subsingleton (Sheaf.H.{u + 1}
       ((spacesEtaleSliceSheaf B S hS X U).obj
         (smallEtaleAbelianSheaf B S hS U.obj.left K)) q) :=
@@ -251,7 +253,7 @@ the affine objects of the spaces-étale site are shown to be cover-dense in
 theorem subsingleton_sheafH_slice_of_isQuasicoherentOnSite_of_isAffineScheme
     (hU : SpacesEtale.IsAffineScheme B S hS X U)
     (K : Modules.{u, u} B S hS U.obj.left.obj U.obj.left.property)
-    (hK : K.IsQuasicoherentOnSite) (q : ℕ) (hq : 0 < q) :
+    (hK : (SheafOfModules.IsQuasicoherentOnSite K)) (q : ℕ) (hq : 0 < q) :
     Subsingleton (Sheaf.H.{u + 1}
       ((spacesEtaleSliceSheaf B S hS X U).obj
         (smallEtaleAbelianSheaf B S hS U.obj.left K)) q) :=
@@ -264,7 +266,7 @@ how that reading is spelled. -/
 theorem subsingleton_sheafH_slice_of_iso_of_isQuasicoherentOnSite
     (hU : IsAffineSpace B S hS U.obj.left.obj)
     (K : Modules.{u, u} B S hS U.obj.left.obj U.obj.left.property)
-    (hK : K.IsQuasicoherentOnSite)
+    (hK : (SheafOfModules.IsQuasicoherentOnSite K))
     (F : Sheaf ((SpacesEtale.topology B S hS X).over U) AddCommGrpCat.{u})
     (e : F ≅ (spacesEtaleSliceSheaf B S hS X U).obj
       (smallEtaleAbelianSheaf B S hS U.obj.left K))
@@ -276,3 +278,4 @@ theorem subsingleton_sheafH_slice_of_iso_of_isQuasicoherentOnSite
 end AlgebraicGeometry.Space
 
 end
+end Stacks

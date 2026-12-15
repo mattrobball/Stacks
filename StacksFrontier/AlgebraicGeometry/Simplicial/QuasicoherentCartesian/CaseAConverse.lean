@@ -16,7 +16,8 @@ public import StacksFrontier.AlgebraicGeometry.Simplicial.QuasicoherentCartesian
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
@@ -43,9 +44,9 @@ invertible and the degree-`n` component of `F` has a global presentation over `Q
 a global presentation over `Q` viewed in the total site. -/
 theorem hasGlobalPresentation_over_of_isIso_transitionA (F : SheafOfModules.{u} O)
     (hcart : ∀ (m : SimplexCategory) (ψ : n ⟶ m), IsIso (transitionA C O ψ F))
-    (hQ : ((((situation C).componentModuleRestriction O n).obj F).over Q).HasGlobalPresentation) :
-    (F.over ((SimplicialSiteSituation.componentFunctor (situation C) n).obj
-      Q)).HasGlobalPresentation := by
+    (hQ : (SheafOfModules.HasGlobalPresentation ((((situation C).componentModuleRestriction O n).obj F).over Q))) :
+    (SheafOfModules.HasGlobalPresentation (F.over ((SimplicialSiteSituation.componentFunctor (situation C) n).obj
+      Q))) := by
   refine SimplicialSiteSituation.CartesianSlice.hasGlobalPresentation_of_sliceTransition
     (situation C) O _ hQ fun Z => ?_
   obtain ⟨m, ψ, W, hW⟩ := exists_eq_sliceInclusionAt_obj C Q Z
@@ -57,3 +58,4 @@ theorem hasGlobalPresentation_over_of_isIso_transitionA (F : SheafOfModules.{u} 
   exact @IsIso.comp_isIso _ _ _ _ _ _ _ (NatIso.isIso_app_of_isIso _ _) (Functor.map_isIso _ _)
 
 end CategoryTheory.SimplicialSite.CartesianSlice
+end Stacks

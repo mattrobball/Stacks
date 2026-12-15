@@ -29,17 +29,19 @@ proof of Stacks 0H0L passes, and the identifications between them:
 * `AlgebraicGeometry.FormalSpace.stageNatTransport`: the ring transport `𝒞 ≌ ℕ`.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe t u
 
 namespace AlgebraicGeometry.FormalSpace
+open scoped _root_.AlgebraicGeometry
 
 attribute [-instance] CategoryTheory.catToReflQuiver
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S} {A : Type u} [CommRing A]
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S} {A : Type u} [CommRing A]
   [TopologicalSpace A] [IsTopologicalRing A] {I : Ideal A} (D : QuotientSystem B S hS A)
 
 /-- The commutative-ring-valued structure presheaf of `𝒳_{affine}`. -/
@@ -190,3 +192,4 @@ def stageNatTransport (hstrict : ∀ n : ℕ, I ^ (n + 1) ≠ I ^ (n + 2)) :
 end AlgebraicGeometry.FormalSpace
 
 end
+end Stacks

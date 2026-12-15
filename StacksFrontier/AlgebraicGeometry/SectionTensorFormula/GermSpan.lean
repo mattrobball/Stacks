@@ -179,7 +179,7 @@ theorem surjective_pstalkHom_toTensorSection (F G : X.Modules) (x : X) :
     (sheafifyIsoTensorObj X.presheaf (schemeSheafCondition X) F G).hom.val x).2 z
   obtain ⟨v, hv⟩ := (pstalkHom_toSheafify_bijective (preTensor F G) x).2 y
   exact ⟨v, (pstalkHom_comp
-    (toSheafify X.presheaf (schemeSheafCondition X) (preTensor F G))
+    (SheafOfModules.TensorSheafification.toSheafify X.presheaf (schemeSheafCondition X) (preTensor F G))
     (sheafifyIsoTensorObj X.presheaf (schemeSheafCondition X) F G).hom.val x v).trans
     ((congrArg (pstalkHom
       (sheafifyIsoTensorObj X.presheaf (schemeSheafCondition X) F G).hom.val x) hv).trans hy)⟩
@@ -218,12 +218,12 @@ theorem span_transport {F H : X.Modules} (μ : F ⟶ H) {x : X} (hsurj : SurjSta
     Submodule.span (R := (TopCat.Presheaf.stalk X.ringCatSheaf.obj x : RingCat))
       (Set.range fun i => (H.presheaf.germ V x hxV).hom (μ.app V (t i))) = ⊤ := by
   set R := (TopCat.Presheaf.stalk X.ringCatSheaf.obj x : RingCat) with hR
-  set L := ((SheafOfModules.stalkFunctor X.ringCatSheaf x).map μ).hom with hL
+  set L := ((AlgebraicGeometry.SheafOfModules.stalkFunctor X.ringCatSheaf x).map μ).hom with hL
   have himg : ∀ i, L ((F.presheaf.germ V x hxV).hom (t i))
       = (H.presheaf.germ V x hxV).hom (μ.app V (t i)) :=
     fun i => Stacks.ModuleStalk.mapFun_germ μ x V hxV (t i)
   have hspan' : Submodule.span R
-      (M := ((SheafOfModules.stalkFunctor X.ringCatSheaf x).obj F : Type u))
+      (M := ((AlgebraicGeometry.SheafOfModules.stalkFunctor X.ringCatSheaf x).obj F : Type u))
       (Set.range fun i => (F.presheaf.germ V x hxV).hom (t i)) = ⊤ := hspan
   have hrange : (Set.range fun i => (H.presheaf.germ V x hxV).hom (μ.app V (t i)))
       = L '' (Set.range fun i => (F.presheaf.germ V x hxV).hom (t i)) := by
@@ -233,7 +233,7 @@ theorem span_transport {F H : X.Modules} (μ : F ⟶ H) {x : X} (hsurj : SurjSta
     · rintro - ⟨-, ⟨i, rfl⟩, rfl⟩
       exact ⟨i, (himg i).symm⟩
   have key : Submodule.span R
-      (M := ((SheafOfModules.stalkFunctor X.ringCatSheaf x).obj H : Type u))
+      (M := ((AlgebraicGeometry.SheafOfModules.stalkFunctor X.ringCatSheaf x).obj H : Type u))
       (L '' (Set.range fun i => (F.presheaf.germ V x hxV).hom (t i))) = ⊤ := by
     rw [Submodule.span_image, hspan', Submodule.map_top, LinearMap.range_eq_top]
     exact hsurj

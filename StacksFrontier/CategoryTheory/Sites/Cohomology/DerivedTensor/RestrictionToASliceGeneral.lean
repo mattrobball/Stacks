@@ -52,28 +52,28 @@ attribute [local instance] Stacks.hasSheafCompose_forget₂_commRingCat
 variable (X : AlgebraicGeometry.RingedSite.{u + 1, u, u})
   [HasSheafify X.J AddCommGrpCat.{u}]
   [X.J.WEqualsLocallyBijective AddCommGrpCat.{u}]
-  [HasDerivedCategory.{d} (RingedSite.Modules.{u + 1, u, u} X)]
+  [HasDerivedCategory.{d} (AlgebraicGeometry.RingedSite.Modules.{u + 1, u, u} X)]
   [(sheafTensor.{u + 1, u, u, u, u} X.O).Additive]
   [∀ M, ((sheafTensor.{u + 1, u, u, u, u} X.O).obj M).Additive]
-  [∀ (K L : CochainComplex (RingedSite.Modules.{u + 1, u, u} X) ℤ),
+  [∀ (K L : CochainComplex (AlgebraicGeometry.RingedSite.Modules.{u + 1, u, u} X) ℤ),
     HomologicalComplex.HasMapBifunctor K L
       (sheafTensor.{u + 1, u, u, u, u} X.O) (ComplexShape.up ℤ)]
   [∀ U : X.C, HasSheafify (X.J.over U) AddCommGrpCat.{u}]
   [∀ U : X.C, (X.J.over U).WEqualsLocallyBijective AddCommGrpCat.{u}]
 
-attribute [local instance] RingedSite.sliceHasSheafify RingedSite.sliceWEqualsLocallyBijective
-  RingedSite.sliceRestrictionPreservesFiniteLimits
-  RingedSite.sliceRestrictionPreservesFiniteColimits
+attribute [local instance] AlgebraicGeometry.RingedSite.sliceHasSheafify AlgebraicGeometry.RingedSite.sliceWEqualsLocallyBijective
+  AlgebraicGeometry.RingedSite.sliceRestrictionPreservesFiniteLimits
+  AlgebraicGeometry.RingedSite.sliceRestrictionPreservesFiniteColimits
 
 variable [hSliceDerived : ∀ U : X.C,
-  HasDerivedCategory.{d} (RingedSite.Modules.{u + 1, u, u} (X.over U))]
+  HasDerivedCategory.{d} (AlgebraicGeometry.RingedSite.Modules.{u + 1, u, u} (X.over U))]
 
-attribute [local instance] RingedSite.sliceHasDerivedCategory sliceDerived
+attribute [local instance] AlgebraicGeometry.RingedSite.sliceHasDerivedCategory sliceDerived
 
 variable
   [∀ U : X.C, (sheafTensor.{u + 1, u, u, u, u} (X.over U).O).Additive]
   [∀ (U : X.C) M, ((sheafTensor.{u + 1, u, u, u, u} (X.over U).O).obj M).Additive]
-  [∀ (U : X.C) (K L : CochainComplex (RingedSite.Modules.{u + 1, u, u} (X.over U)) ℤ),
+  [∀ (U : X.C) (K L : CochainComplex (AlgebraicGeometry.RingedSite.Modules.{u + 1, u, u} (X.over U)) ℤ),
     HomologicalComplex.HasMapBifunctor K L
       (sheafTensor.{u + 1, u, u, u, u} (X.over U).O) (ComplexShape.up ℤ)]
 
@@ -97,7 +97,7 @@ K-flat; on those both derived tensor products are the total tensor complexes, an
 theorem nonempty_derivedTensor_restriction_iso_general
     (T : DerivedTensorProduct.{u + 1, u, u, d} X)
     (V : X.C) (TV : DerivedTensorProduct.{u + 1, u, u, d} (X.over V))
-    (K L : RingedSite.DerivedModules.{u + 1, u, u, d} X) :
+    (K L : AlgebraicGeometry.RingedSite.DerivedModules.{u + 1, u, u, d} X) :
     Nonempty ((_root_.SheafOfModules.overFunctor.{u} (Tensor.ringSheaf.{u + 1, u, u} X.O)
         V).mapDerivedCategory.obj ((T.tensor.obj K).obj L) ≅
       (TV.tensor.obj ((_root_.SheafOfModules.overFunctor.{u}
@@ -112,7 +112,7 @@ theorem nonempty_derivedTensor_restriction_iso_general
         ((T.tensor.obj (DerivedCategory.Q.obj A)).mapIso eB).symm ≪≫
         T.comparison A B hA hB) ≪≫
     F.mapDerivedCategoryFactors.app (((tensorComplex X.O).obj A).obj B) ≪≫
-    DerivedCategory.Q.mapIso (RingedSite.tensorComplexOverIso.{u + 1, u, u} X V A B) ≪≫
+    DerivedCategory.Q.mapIso (AlgebraicGeometry.RingedSite.tensorComplexOverIso.{u + 1, u, u} X V A B) ≪≫
     (TV.comparison (X.restrictComplex A V) (X.restrictComplex B V) (hAW V) (hBW V)).symm ≪≫
     (TV.tensor.mapIso ((F.mapDerivedCategoryFactors.app A).symm ≪≫
       F.mapDerivedCategory.mapIso eA)).app _ ≪≫

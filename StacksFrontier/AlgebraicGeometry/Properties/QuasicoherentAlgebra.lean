@@ -52,6 +52,7 @@ lemma proved against either spelling applies to the other.
 * [Stacks Project, Tag 05JS](https://stacks.math.columbia.edu/tag/05JS)
 -/
 
+namespace Stacks
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits
@@ -59,35 +60,36 @@ open CategoryTheory CategoryTheory.Limits
 universe u
 
 namespace AlgebraicGeometry.Scheme
+open scoped _root_.AlgebraicGeometry _root_.AlgebraicGeometry.Scheme
 
 /-- The category of sheaves of commutative `O_X`-algebras. -/
-public abbrev QuasicoherentAlgebra (X : Scheme.{u}) := Under X.sheaf
+public abbrev QuasicoherentAlgebra (X : AlgebraicGeometry.Scheme.{u}) := Under X.sheaf
 
 namespace QuasicoherentAlgebra
 
 /-- The underlying sheaf of rings of an `O_X`-algebra sheaf. -/
-public noncomputable def ringSheaf {X : Scheme.{u}} (A : X.QuasicoherentAlgebra) :=
+public noncomputable def ringSheaf {X : AlgebraicGeometry.Scheme.{u}} (A : (AlgebraicGeometry.Scheme.QuasicoherentAlgebra X)) :=
   (sheafCompose (Opens.grothendieckTopology X) (forget₂ CommRingCat RingCat)).obj A.right
 
 /-- The structure morphism of an algebra sheaf, after forgetting commutativity. -/
-public noncomputable def structureMap {X : Scheme.{u}} (A : X.QuasicoherentAlgebra) :
+public noncomputable def structureMap {X : AlgebraicGeometry.Scheme.{u}} (A : (AlgebraicGeometry.Scheme.QuasicoherentAlgebra X)) :
     X.ringCatSheaf ⟶ ringSheaf A :=
   (sheafCompose (Opens.grothendieckTopology X) (forget₂ CommRingCat RingCat)).map A.hom
 
 /-- The underlying `O_X`-module of an algebra sheaf. -/
-public noncomputable def underlyingModule {X : Scheme.{u}} (A : X.QuasicoherentAlgebra) :
+public noncomputable def underlyingModule {X : AlgebraicGeometry.Scheme.{u}} (A : (AlgebraicGeometry.Scheme.QuasicoherentAlgebra X)) :
     X.Modules :=
   (SheafOfModules.restrictScalars.{u} (structureMap A)).obj
     (SheafOfModules.unit (ringSheaf A))
 
 /-- An algebra sheaf is quasi-coherent when its underlying module is quasi-coherent. -/
-public abbrev IsQuasicoherent {X : Scheme.{u}} (A : X.QuasicoherentAlgebra) : Prop :=
+public abbrev IsQuasicoherent {X : AlgebraicGeometry.Scheme.{u}} (A : (AlgebraicGeometry.Scheme.QuasicoherentAlgebra X)) : Prop :=
   (underlyingModule A).IsQuasicoherent
 
 /-- An algebra sheaf is of finite presentation when its structural ring map is finitely
 presented on every affine open. -/
-public def IsOfFinitePresentation {X : Scheme.{u}} (A : X.QuasicoherentAlgebra) : Prop :=
-  ∀ U : X.Opens, IsAffineOpen U →
+public def IsOfFinitePresentation {X : AlgebraicGeometry.Scheme.{u}} (A : (AlgebraicGeometry.Scheme.QuasicoherentAlgebra X)) : Prop :=
+  ∀ U : X.Opens, AlgebraicGeometry.IsAffineOpen U →
     RingHom.FinitePresentation (A.hom.hom.app (.op U)).hom
 
 end QuasicoherentAlgebra
@@ -95,3 +97,4 @@ end QuasicoherentAlgebra
 end AlgebraicGeometry.Scheme
 
 end
+end Stacks

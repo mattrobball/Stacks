@@ -184,9 +184,10 @@ by nondegeneracy, `...SmallSite.becomesIsoAfterInvertingPrime_frobeniusCohomolog
 * [Stacks Project, Tag 0CC9](https://stacks.math.columbia.edu/tag/0CC9)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits Opposite
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 open Stacks.Frobenius
 
 universe u
@@ -209,7 +210,7 @@ abbrev overClosedFiber : Over (DividedPowerScheme.closedFiber T.global.S) :=
 /-- **`X^{(1)} = X ×_{S₀, F_{S₀}} S₀`**, the scheme over `S₀` with which the proof of
 [Stacks, Tag 07N5] opens: the Frobenius twist of `X` over the closed fibre. -/
 abbrev frobeniusTwistOver : Over (DividedPowerScheme.closedFiber T.global.S) :=
-  (frobeniusTwist (DividedPowerScheme.closedFiber T.global.S) T.global.p
+  (AlgebraicGeometry.frobeniusTwist (DividedPowerScheme.closedFiber T.global.S) T.global.p
     T.isInCharacteristic_closedFiber).obj T.overClosedFiber
 
 /-- **The projection `X^{(1)} ⟶ X`**, the first projection of the fibre product defining the
@@ -264,7 +265,7 @@ theorem frobeniusTwistSituation_toClosedFiber :
 
 /-- **The relative Frobenius `F_{X/S₀} : X ⟶ X^{(1)}`** of the proof of [Stacks, Tag 07N5]. -/
 def relativeFrobeniusToTwist : T.global.X ⟶ T.frobeniusTwistOver.left :=
-  (relativeFrobenius (DividedPowerScheme.closedFiber T.global.S) T.global.p
+  (AlgebraicGeometry.relativeFrobenius (DividedPowerScheme.closedFiber T.global.S) T.global.p
     T.isInCharacteristic_closedFiber T.overClosedFiber).left
 
 /-- **The first assertion of the proof of [Stacks, Tag 07N5]**: the composition of the relative
@@ -280,14 +281,14 @@ inverting `p`, and this statement does not mention cohomology.  See the "What is
 proved" section of the module docstring. -/
 theorem relativeFrobeniusToTwist_comp_twistProjection :
     T.relativeFrobeniusToTwist ≫ T.twistProjection = T.frobenius :=
-  relativeFrobenius_fst (DividedPowerScheme.closedFiber T.global.S) T.global.p
+  AlgebraicGeometry.relativeFrobenius_fst (DividedPowerScheme.closedFiber T.global.S) T.global.p
     T.isInCharacteristic_closedFiber T.overClosedFiber
 
 /-- The relative Frobenius is a morphism over `S₀`: followed by the structure morphism of
 `X^{(1)}` it is the structure morphism of `X`. -/
 theorem relativeFrobeniusToTwist_comp_toClosedFiber :
     T.relativeFrobeniusToTwist ≫ T.frobeniusTwistOver.hom = T.global.toClosedFiber :=
-  relativeFrobenius_snd (DividedPowerScheme.closedFiber T.global.S) T.global.p
+  AlgebraicGeometry.relativeFrobenius_snd (DividedPowerScheme.closedFiber T.global.S) T.global.p
     T.isInCharacteristic_closedFiber T.overClosedFiber
 
 /-! ### The two change-of-base functors -/
@@ -536,3 +537,4 @@ end Crystalline.FCrystalSituation
 end
 
 end
+end Stacks

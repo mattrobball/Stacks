@@ -53,15 +53,17 @@ rather than through a pullback of sets, so that no limit comparison is needed.
 * [Stacks Project, Tag 04K0](https://stacks.math.columbia.edu/tag/04K0)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {Z X : AlgebraicSpaces B S hS}
 
 /-- Base change of étale scheme charts along a representable morphism `i : Z ⟶ X` takes a lift of
@@ -155,7 +157,7 @@ def stalkInverseImageIso (i : Z ⟶ X) (hi : yoneda.relativelyRepresentable i.ho
   let e : q.skyscraperSheafFunctor (A := Type (u + 1)) ⋙
       (smallToposMorphism B S hS i).pushforward ≅ p.skyscraperSheafFunctor :=
     Functor.isoWhiskerLeft q.skyscraperSheafFunctor (smallBaseChange_topos B S hS i hi) ≪≫
-      GrothendieckTopology.Point.skyscraperSheafFunctorCompSheafPushforwardContinuousIso p q
+      CategoryTheory.GrothendieckTopology.Point.skyscraperSheafFunctorCompSheafPushforwardContinuousIso p q
         (smallBaseChange B S hS i hi) (smallBaseChangeFiberIso B S hS i hi z) (Type (u + 1))
   let e' : p.sheafFiber (A := Type (u + 1)) ≅
       (smallToposMorphism B S hS i).inverseImage ⋙ q.sheafFiber :=
@@ -171,3 +173,4 @@ def stalkInverseImageIso (i : Z ⟶ X) (hi : yoneda.relativelyRepresentable i.ho
 end AlgebraicGeometry.Space
 
 end
+end Stacks

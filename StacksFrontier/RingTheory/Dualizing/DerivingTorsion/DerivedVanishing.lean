@@ -29,7 +29,8 @@ exactly as in the proof in the source.
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 attribute [local instance] HasDerivedCategory.standard
 
@@ -68,9 +69,9 @@ theorem derivedPowerTorsion_isZero_of_isIso_smul
     IsZero ((derivedPowerTorsion.{u, v} A I hI).obj K) := by
   let : (torsionProperty.{u, v} A I).IsSerreClass := isSerreClass_isIPowerTorsion I hI
   let : PreservesFiniteLimits (torsionProperty.{u, v} A I).ι :=
-    ObjectProperty.preservesFiniteLimits_ι_of_isWeakSerreClass (torsionProperty.{u, v} A I)
+    CategoryTheory.ObjectProperty.preservesFiniteLimits_ι_of_isWeakSerreClass (torsionProperty.{u, v} A I)
   let : PreservesFiniteColimits (torsionProperty.{u, v} A I).ι :=
-    ObjectProperty.preservesFiniteColimits_ι_of_isWeakSerreClass (torsionProperty.{u, v} A I)
+    CategoryTheory.ObjectProperty.preservesFiniteColimits_ι_of_isWeakSerreClass (torsionProperty.{u, v} A I)
   let R := derivedPowerTorsion.{u, v} A I hI
   let X := R.obj K
   have hmap : R.map (f • 𝟙 K) = f • 𝟙 X :=
@@ -99,3 +100,4 @@ theorem derivedPowerTorsion_isZero_of_isIso_smul
     (ModuleCat.isZero_iff_subsingleton.mpr hsub)
 
 end Dualizing
+end Stacks

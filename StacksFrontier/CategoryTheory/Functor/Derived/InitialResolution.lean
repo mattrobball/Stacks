@@ -44,15 +44,17 @@ such a morphism, *every* functor out of `𝒞` is left derivable with respect to
 * [Stacks Project, Tag 05SV](https://stacks.math.columbia.edu/tag/05SV)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Pretriangulated
+open _root_.CategoryTheory CategoryTheory.Limits CategoryTheory.Pretriangulated
 
 namespace CategoryTheory
 
 universe v₁ v₂ u₁ u₂
 
 namespace Functor
+open scoped _root_.CategoryTheory.Functor
 
 variable {D : Type u₁} [Category.{v₁} D] {D' : Type u₂} [Category.{v₂} D']
 
@@ -62,21 +64,22 @@ applied to the unique morphism `X₀ ⟶ X'` over `X` is a value of the left der
 `X`. -/
 theorem isLeftDerivedValueAt_coneOfDiagramInitial (F : D ⥤ D') (W : MorphismProperty D) (X : D)
     {s₀ : W.Over ⊤ X} (h : IsInitial s₀) :
-    F.IsLeftDerivedValueAt W X
-      (coneOfDiagramInitial h (MorphismProperty.Over.forget W ⊤ X ⋙ Over.forget X ⋙ F)) := by
+    (IsLeftDerivedValueAt F W X
+      (coneOfDiagramInitial h (MorphismProperty.Over.forget W ⊤ X ⋙ Over.forget X ⋙ F))) := by
   refine ⟨s₀, 𝟙 _, ?_, fun s => ⟨s₀, h.to s, 𝟙 s₀, ?_⟩⟩ <;> simp
 
 /-- If every index category `W/X` has an initial object, then `F` is left derivable with
 respect to `W` in the sense of [Stacks, Tag 05SV]. -/
 theorem isLeftDerivable_of_forall_isInitial (F : D ⥤ D') (W : MorphismProperty D)
     (h : ∀ X : D, ∃ s₀ : W.Over ⊤ X, Nonempty (IsInitial s₀)) :
-    F.IsLeftDerivable W := fun X => by
+    (IsLeftDerivable F W) := fun X => by
   obtain ⟨s₀, ⟨hs₀⟩⟩ := h X
-  exact ⟨_, F.isLeftDerivedValueAt_coneOfDiagramInitial W X hs₀⟩
+  exact ⟨_, (Functor.isLeftDerivedValueAt_coneOfDiagramInitial F W X hs₀)⟩
 
 end Functor
 
 namespace ObjectProperty
+open scoped _root_.CategoryTheory.ObjectProperty
 
 variable {C : Type u₁} [Category.{v₁} C] [HasZeroObject C] [HasShift C ℤ] [Preadditive C]
   [∀ n : ℤ, (shiftFunctor C n).Additive] [Pretriangulated C]
@@ -105,8 +108,8 @@ noncomputable def isInitialOverTrW {X P : C} (s₀ : P ⟶ X) (hs₀ : 𝒩.trW 
     exact ⟨a, ha.symm⟩
   exact IsInitial.ofUniqueHom
     (fun s => MorphismProperty.Over.homMk (key s).choose (key s).choose_spec) fun s m =>
-      MorphismProperty.Over.Hom.ext (𝒩.leftOrthogonal_cancel_trW hP s.prop
-        ((MorphismProperty.Over.w m).trans (key s).choose_spec.symm))
+      MorphismProperty.Over.Hom.ext ((ObjectProperty.leftOrthogonal_cancel_trW 𝒩 hP s.prop
+        ((MorphismProperty.Over.w m).trans (key s).choose_spec.symm)))
 
 variable {H : Type u₂} [Category.{v₂} H]
 
@@ -115,13 +118,14 @@ an object of the left orthogonal of `𝒩`, then every `F : 𝒞 ⥤ ℋ` is lef
 to `𝒩.trW` in the sense of [Stacks, Tag 05SV]. -/
 theorem isLeftDerivable_trW_of_leftOrthogonal_resolutions (F : C ⥤ H)
     (hres : ∀ X : C, ∃ (P : C) (s : P ⟶ X), 𝒩.trW s ∧ 𝒩.leftOrthogonal P) :
-    F.IsLeftDerivable 𝒩.trW :=
-  F.isLeftDerivable_of_forall_isInitial 𝒩.trW fun X => by
+    (Functor.IsLeftDerivable F 𝒩.trW) :=
+  (Functor.isLeftDerivable_of_forall_isInitial F 𝒩.trW) fun X => by
     obtain ⟨P, s, hs, hP⟩ := hres X
-    exact ⟨_, ⟨𝒩.isInitialOverTrW s hs hP⟩⟩
+    exact ⟨_, ⟨(ObjectProperty.isInitialOverTrW 𝒩 s hs hP)⟩⟩
 
 end ObjectProperty
 
 end CategoryTheory
 
 end
+end Stacks

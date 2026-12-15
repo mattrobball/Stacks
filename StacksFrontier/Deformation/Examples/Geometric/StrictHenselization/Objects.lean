@@ -47,10 +47,11 @@ is one with respect to any other (`Stacks.StrictHenselization.IsStrictHenselizat
 * [Stacks Project, Tag 0DYU](https://stacks.math.columbia.edu/tag/0DYU)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
-open IsLocalRing
+open _root_.CategoryTheory
+open _root_.IsLocalRing
 
 universe u v w
 
@@ -791,3 +792,4 @@ private noncomputable def fiberStrictOver
 end Deformation.Examples
 
 end
+end Stacks

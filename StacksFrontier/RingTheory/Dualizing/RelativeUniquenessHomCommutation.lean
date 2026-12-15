@@ -134,10 +134,11 @@ enriched adjunction it buys is `Dualizing.enrichedDiagonalHomIso`, and Step 1 is
 * [Stacks Project, Tag 0A63](https://stacks.math.columbia.edu/tag/0A63)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
-open scoped TensorProduct
+open _root_.CategoryTheory
+open scoped _root_.TensorProduct
 
 attribute [local instance 10000] HasDerivedCategory.standard
 
@@ -567,3 +568,4 @@ end
 end Dualizing
 
 end
+end Stacks

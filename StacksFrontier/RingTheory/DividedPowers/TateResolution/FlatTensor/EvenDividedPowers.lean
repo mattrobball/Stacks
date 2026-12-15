@@ -23,7 +23,9 @@ divided powers on pure tensors and shows that they respect the grading.
 
 @[expose] public section
 
+namespace Stacks
 namespace DividedPowers.TateResolution
+open scoped _root_.DividedPowers
 
 open TensorProduct
 
@@ -734,3 +736,4 @@ private theorem dividedPowersOnBaseChangedEven_dpow_mem_grade
         dividedPowersOnBaseChangedEven_dpow_mem_positive_grade 𝒜 γ d n hn x hx
 
 end DividedPowers.TateResolution
+end Stacks

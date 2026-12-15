@@ -35,7 +35,7 @@ universe u
 namespace Stacks.Zeta
 
 variable {Ω : Type u} [Field Ω] [IsAlgClosed Ω] {C : Scheme.{u}} (g : C ⟶ Spec (.of Ω))
-  [IsProper g] [Smooth g] [IsCurve Ω g] [IsLocallyNoetherian C]
+  [IsProper g] [Smooth g] [AlgebraicGeometry.IsCurve Ω g] [IsLocallyNoetherian C]
 
 /-! ### Functions without poles -/
 
@@ -122,7 +122,7 @@ theorem finrank_rrSpace_add_divOf (D : ClosedPoint C →₀ ℤ) {f : C.function
 
 /-- `h⁰(c) = dim H⁰(C, ℒ)` for the chosen invertible module `ℒ` of class `c`. -/
 def h0 (c : Stacks.Picard.ofScheme C) : ℕ :=
-  Module.finrank Ω (cohomologyOverField Ω g
+  Module.finrank Ω (AlgebraicGeometry.cohomologyOverField Ω g
     (Stacks.Picard.picardRepresentative C.toRingedSpace c).obj 0)
 
 omit [IsAlgClosed Ω] in
@@ -137,7 +137,7 @@ theorem finrank_rrSpace (D : ClosedPoint C →₀ ℤ) :
     (Stacks.Picard.picardRepresentative C.toRingedSpace c).property
   have : AlgebraicGeometry.SheafOfModules.IsInvertible C.sheaf.obj C.ringCatSheaf.property L :=
     hL.toAlgebraicGeometry
-  obtain ⟨s, hs⟩ := exists_isRegularMeromorphicSection_of_isIntegral C L
+  obtain ⟨s, hs⟩ := AlgebraicGeometry.exists_isRegularMeromorphicSection_of_isIntegral C L
   have hcls : divisorClass g (sectionDivisor g L s hs) = c :=
     (divisorClass_sectionDivisor g L s hs hL).trans
       (Stacks.Picard.classOf_picardRepresentative C.toRingedSpace c)
@@ -157,28 +157,28 @@ theorem topologicalKrullDim_le_one' : topologicalKrullDim C ≤ 1 :=
 omit [Smooth g] [IsLocallyNoetherian C] in
 /-- `h⁰(c) - h¹(c) = deg c + 1 - γ`, Riemann–Roch. -/
 theorem h0_sub_h1 (c : Stacks.Picard.ofScheme C) :
-    (h0 g c : ℤ) - (Module.finrank Ω (cohomologyOverField Ω g
+    (h0 g c : ℤ) - (Module.finrank Ω (AlgebraicGeometry.cohomologyOverField Ω g
         (Stacks.Picard.picardRepresentative C.toRingedSpace c).obj 1) : ℤ) =
-      Stacks.Picard.picardDegree g (topologicalKrullDim_le_one g) c + 1 - (genus g : ℤ) := by
-  have hRR := finrank_cohomologyOverField_zero_sub_one_eq Ω g (topologicalKrullDim_le_one g)
+      Stacks.Picard.picardDegree g (topologicalKrullDim_le_one g) c + 1 - (AlgebraicGeometry.genus g : ℤ) := by
+  have hRR := AlgebraicGeometry.finrank_cohomologyOverField_zero_sub_one_eq Ω g (topologicalKrullDim_le_one g)
     (Stacks.Picard.picardRepresentative C.toRingedSpace c).obj
     (Stacks.Picard.picardRepresentative C.toRingedSpace c).property
   have hO : Module.finrank Ω
-      (cohomologyOverField Ω g (SheafOfModules.unit C.ringCatSheaf) 0) = 1 := by
-    rw [finrank_cohomologyOverField_zero_unit_eq_finrank_globalSections]
-    exact finrank_globalSections_eq_one Ω g
+      (AlgebraicGeometry.cohomologyOverField Ω g (SheafOfModules.unit C.ringCatSheaf) 0) = 1 := by
+    rw [AlgebraicGeometry.finrank_cohomologyOverField_zero_unit_eq_finrank_globalSections]
+    exact AlgebraicGeometry.finrank_globalSections_eq_one Ω g
   rw [hO] at hRR
   exact hRR
 
 omit [Smooth g] [IsLocallyNoetherian C] in
 /-- **Riemann–Roch in large degree**: `h⁰(c) = deg c + 1 - γ` when `deg c ≥ 2γ - 1`. -/
 theorem h0_eq_of_le (c : Stacks.Picard.ofScheme C)
-    (hc : 2 * (genus g : ℤ) - 1 ≤ Stacks.Picard.picardDegree g (topologicalKrullDim_le_one g) c) :
+    (hc : 2 * (AlgebraicGeometry.genus g : ℤ) - 1 ≤ Stacks.Picard.picardDegree g (topologicalKrullDim_le_one g) c) :
     (h0 g c : ℤ) =
-      Stacks.Picard.picardDegree g (topologicalKrullDim_le_one g) c + 1 - (genus g : ℤ) := by
-  have h1 : Module.finrank Ω (cohomologyOverField Ω g
+      Stacks.Picard.picardDegree g (topologicalKrullDim_le_one g) c + 1 - (AlgebraicGeometry.genus g : ℤ) := by
+  have h1 : Module.finrank Ω (AlgebraicGeometry.cohomologyOverField Ω g
       (Stacks.Picard.picardRepresentative C.toRingedSpace c).obj 1) = 0 := by
-    have := isZero_cohomologyOverField_one_of_two_mul_genus_sub_one_le_invertibleCurveDegree Ω g
+    have := AlgebraicGeometry.isZero_cohomologyOverField_one_of_two_mul_genus_sub_one_le_invertibleCurveDegree Ω g
       (Stacks.Picard.picardRepresentative C.toRingedSpace c).obj
       (Stacks.Picard.picardRepresentative C.toRingedSpace c).property hc
     have := ModuleCat.subsingleton_of_isZero this
@@ -190,10 +190,10 @@ theorem h0_eq_of_le (c : Stacks.Picard.ofScheme C)
 omit [Smooth g] [IsLocallyNoetherian C] in
 /-- `h⁰(c) ≥ 1` when `deg c ≥ γ`. -/
 theorem one_le_h0 (c : Stacks.Picard.ofScheme C)
-    (hc : (genus g : ℤ) ≤ Stacks.Picard.picardDegree g (topologicalKrullDim_le_one g) c) :
+    (hc : (AlgebraicGeometry.genus g : ℤ) ≤ Stacks.Picard.picardDegree g (topologicalKrullDim_le_one g) c) :
     1 ≤ h0 g c := by
   have := h0_sub_h1 g c
-  have h1 : (0 : ℤ) ≤ Module.finrank Ω (cohomologyOverField Ω g
+  have h1 : (0 : ℤ) ≤ Module.finrank Ω (AlgebraicGeometry.cohomologyOverField Ω g
       (Stacks.Picard.picardRepresentative C.toRingedSpace c).obj 1) := Int.natCast_nonneg _
   omega
 

@@ -99,7 +99,7 @@ inductive HasInvertibleFiltration (X : Scheme.{u}) : X.Modules → ℕ → Prop
   | step {E F L : X.Modules} {r : ℕ} (f : F ⟶ E) (g : E ⟶ L) (w : f ≫ g = 0)
       (hS : (ShortComplex.mk f g w).ShortExact)
       (hL : AlgebraicGeometry.SheafOfModules.IsInvertible X.presheaf X.ringCatSheaf.property L)
-      (hE : SheafOfModules.IsFiniteLocallyFree.{u, u, u} (R := X.ringCatSheaf) E)
+      (hE : AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFree.{u, u, u} (R := X.ringCatSheaf) E)
       (hF : HasInvertibleFiltration X F r) : HasInvertibleFiltration X E (r + 1)
 
 /-- Having a filtration with invertible successive quotients depends only on the isomorphism
@@ -114,7 +114,7 @@ theorem HasInvertibleFiltration.of_iso {X : Scheme.{u}} {E F : X.Modules} {r : �
       (ShortComplex.shortExact_of_iso
         (ShortComplex.isoMk (S₁ := ShortComplex.mk f g w) (Iso.refl _) e (Iso.refl _)
           (by simp) (by simp)) hS)
-      hL (SheafOfModules.IsFiniteLocallyFree.of_iso (h := hE) e) hF
+      hL (AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFree.of_iso (h := hE) e) hF
 
 /-! ### Finite local freeness of rank zero and of rank one -/
 

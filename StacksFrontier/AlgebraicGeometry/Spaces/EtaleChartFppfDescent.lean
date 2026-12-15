@@ -70,21 +70,23 @@ Yoneda presheaf.
 * [Stacks Project, Tag 01T8](https://stacks.math.columbia.edu/tag/01T8)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- The identity of an object of the big fppf site of `S` is an étale chart of its Yoneda
 presheaf. -/
 theorem presheaf_yoneda_map_id_etale (V : BigFppfOver B S hS) :
     (MorphismProperty.inverseImage
-      (@AlgebraicGeometry.Etale.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf (yoneda.map (𝟙 V)) := by
   refine (presheaf_yoneda_map_etale_iff B S hS (𝟙 V)).2 ?_
   rw [CategoryTheory.Functor.map_id]
@@ -93,7 +95,7 @@ theorem presheaf_yoneda_map_id_etale (V : BigFppfOver B S hS) :
 /-- For a morphism `k` of the big fppf site of `S` and a property `P` of morphisms of schemes
 which is étale local on the source and target, the every-étale-chart condition of Stacks 03MJ
 for `yoneda.map k` is equivalent to `P` for the underlying morphism of schemes. -/
-theorem holdsOnEveryEtaleChart_yoneda_map_iff {P : MorphismProperty Scheme.{u}}
+theorem holdsOnEveryEtaleChart_yoneda_map_iff {P : MorphismProperty AlgebraicGeometry.Scheme.{u}}
     (hP : IsEtaleLocalOnSourceAndTarget P) {V U : BigFppfOver B S hS} (k : V ⟶ U) :
     HoldsOnEveryEtaleChart B S hS P (yoneda.map k) ↔
       P ((BigFppfOver.toScheme B S hS).map k) := by
@@ -137,7 +139,7 @@ theorem toScheme_map_terminal_from (U : BigFppfOver B S hS) :
 
 /-- **The every-étale-chart condition for a morphism into a terminal presheaf is independent of
 the terminal presheaf chosen.** -/
-theorem holdsOnEveryEtaleChart_of_isTerminal {P : MorphismProperty Scheme.{u}}
+theorem holdsOnEveryEtaleChart_of_isTerminal {P : MorphismProperty AlgebraicGeometry.Scheme.{u}}
     {F G G' : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
     (hG : IsTerminal G) (hG' : IsTerminal G') (f : F ⟶ G) (f' : F ⟶ G')
     (hf : HoldsOnEveryEtaleChart B S hS P f) :
@@ -157,9 +159,9 @@ fibre product square over the terminal presheaf. If `P` holds on every étale ch
 projection `F' ⟶ yoneda T₀`, then it holds on every étale chart of the structural morphism of
 `F`. -/
 theorem holdsOnEveryEtaleChart_terminal_of_fppfCover
-    (P : MorphismProperty Scheme.{u})
-    [MorphismProperty.IsLocalAtTarget P Scheme.fpqcPrecoverage]
-    (hPcancel : ∀ {X Y Z : Scheme.{u}} (u : X ⟶ Y) (v : Y ⟶ Z), P (u ≫ v) → P u)
+    (P : MorphismProperty AlgebraicGeometry.Scheme.{u})
+    [MorphismProperty.IsLocalAtTarget P AlgebraicGeometry.Scheme.fpqcPrecoverage]
+    (hPcancel : ∀ {X Y Z : AlgebraicGeometry.Scheme.{u}} (u : X ⟶ Y) (v : Y ⟶ Z), P (u ≫ v) → P u)
     {F F' : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
     (T₀ : BigFppfOver B S hS)
     (hflat : AlgebraicGeometry.Flat
@@ -199,7 +201,7 @@ theorem holdsOnEveryEtaleChart_terminal_of_fppfCover
   have hchart := (MorphismProperty.relative_isStableUnderBaseChange
       (F := yoneda (C := BigFppfOver B S hS))
       (MorphismProperty.inverseImage
-        (@AlgebraicGeometry.Etale.{u} : MorphismProperty Scheme.{u})
+        (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
         (BigFppfOver.toScheme B S hS))).of_isPullback hbase.flip ha
   have hPsnd := hF' _ T₀ _ (yoneda.map (𝟙 T₀))
     (pullback.snd (terminal.from U₁) (terminal.from T₀)) hchart
@@ -207,9 +209,9 @@ theorem holdsOnEveryEtaleChart_terminal_of_fppfCover
     (by rw [hsq.flip.lift_fst]; simp)
   have hSpb := hWsite.map (BigFppfOver.toScheme B S hS)
   have hcov : Presieve.singleton ((BigFppfOver.toScheme B S hS).map (terminal.from T₀))
-      ∈ Scheme.fpqcPrecoverage.coverings
+      ∈ AlgebraicGeometry.Scheme.fpqcPrecoverage.coverings
         ((BigFppfOver.toScheme B S hS).obj (⊤_ (BigFppfOver B S hS))) :=
-    Scheme.fppfPrecoverage_le_fpqcPrecoverage _ (Scheme.Hom.singleton_mem_fppfPrecoverage _)
+    AlgebraicGeometry.Scheme.fppfPrecoverage_le_fpqcPrecoverage _ (AlgebraicGeometry.Scheme.Hom.singleton_mem_fppfPrecoverage _)
   refine MorphismProperty.IsLocalAtTarget.of_forall_pullbackSnd hcov ?_
   intro V g _ hg
   cases hg
@@ -236,9 +238,10 @@ theorem isLocallyOfFiniteType_terminal_of_fppfCover
     (hF' : IsLocallyOfFiniteType B S hS pr) :
     IsLocallyOfFiniteType B S hS (terminal.from F) :=
   holdsOnEveryEtaleChart_terminal_of_fppfCover B S hS
-    (@AlgebraicGeometry.LocallyOfFiniteType.{u} : MorphismProperty Scheme.{u})
+    (@AlgebraicGeometry.LocallyOfFiniteType.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
     (fun _ _ hc => LocallyOfFiniteType.of_comp hc) T₀ hflat hsurj hlfp hsq hF'
 
 end AlgebraicGeometry.Space
 
 end
+end Stacks

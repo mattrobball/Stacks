@@ -34,6 +34,7 @@ identity.
 * `stabilizer_mem_nhds_one`: in an algebraic extension, stabilizers of elements are open.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
 open IntermediateField Topology
@@ -46,7 +47,7 @@ theorem stabilizer_mem_nhds_one {k E : Type*} [Field k] [Field E] [Algebra k E]
   have : FiniteDimensional k k⟮y⟯ :=
     adjoin.finiteDimensional (Algebra.IsIntegral.isIntegral y)
   exact Filter.mem_of_superset ((fixingSubgroup_isOpen k⟮y⟯).mem_nhds (one_mem _))
-    fun σ hσ ↦ (mem_fixingSubgroup_iff _ σ).mp hσ y (mem_adjoin_simple_self k y)
+    fun σ hσ ↦ (IntermediateField.mem_fixingSubgroup_iff _ σ).mp hσ y (mem_adjoin_simple_self k y)
 
 /-- **Continuity criterion for homomorphisms into a Galois group.** A homomorphism from a
 topological group into the Galois group of a field extension, with the Krull topology, is
@@ -76,7 +77,7 @@ theorem continuous_of_stabilizer_mem_nhds_one {k E : Type*} [Field k] [Field E] 
       | smul c y _ hy =>
         push_cast
         rw [map_smul, hy]
-    exact (mem_fixingSubgroup_iff M (f g)).mpr fun x hx ↦ key ⟨x, hx⟩ (hb ▸ Submodule.mem_top)
+    exact (IntermediateField.mem_fixingSubgroup_iff M (f g)).mpr fun x hx ↦ key ⟨x, hx⟩ (hb ▸ Submodule.mem_top)
   exact Filter.mem_of_superset (Filter.iInter_mem.2 fun _ ↦ hf _) hsub
 
 /-- A homomorphism between Galois groups is continuous as soon as, for every `x`, some element `y`
@@ -90,6 +91,7 @@ private theorem continuous_of_forall_exists_fixing {k₁ E₁ k₂ E₂ : Type*}
     Filter.mem_of_superset (stabilizer_mem_nhds_one y) hy
 
 namespace IsSepClosure
+open scoped _root_.IsSepClosure
 
 variable {k k' : Type*} (E E' : Type*) [Field k] [Field k'] [Field E] [Field E'] [Algebra k E]
   [Algebra k' E'] [IsSepClosure k E] [IsSepClosure k' E'] (e : k ≃+* k')
@@ -174,6 +176,7 @@ def galContinuousMulEquiv : Gal(E/k) ≃ₜ* Gal(E'/k') :=
 end IsSepClosure
 
 namespace InfiniteGalois
+open scoped _root_.InfiniteGalois
 
 variable {k E : Type*} [Field k] [Field E] [Algebra k E] [IsGalois k E]
   (H : ClosedSubgroup Gal(E/k))
@@ -181,7 +184,7 @@ variable {k E : Type*} [Field k] [Field E] [Algebra k E] [IsGalois k E]
 /-- The Galois group of `E` over the fixed field of a closed subgroup `H`, identified with `H`. -/
 def fixedFieldGalMulEquiv : Gal(E/fixedField H.toSubgroup) ≃* H.toSubgroup :=
   (fixingSubgroupEquiv (fixedField H.toSubgroup)).symm.trans
-    (MulEquiv.subgroupCongr (fixingSubgroup_fixedField H))
+    (MulEquiv.subgroupCongr (InfiniteGalois.fixingSubgroup_fixedField H))
 
 /-- The image of `σ` under `fixedFieldGalMulEquiv H` acts on `E` as `σ` does. -/
 lemma fixedFieldGalMulEquiv_apply (σ : Gal(E/fixedField H.toSubgroup)) (x : E) :
@@ -209,3 +212,4 @@ def fixedFieldGalContinuousMulEquiv : Gal(E/fixedField H.toSubgroup) ≃ₜ* H.t
 end InfiniteGalois
 
 end
+end Stacks

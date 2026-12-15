@@ -46,6 +46,7 @@ base and the algebra to live in independent universes.
 * [The Stacks Project, Tag 092X](https://stacks.math.columbia.edu/tag/092X)
 -/
 
+namespace Stacks
 universe u v
 
 open IsLocalRing
@@ -287,3 +288,4 @@ theorem RingHom.exists_henselianLocalRing_of_isIntegral_of_isDomain
   refine ⟨Algebra.IsAlgebraic.isSepClosed (F := ResidueField A), ?_⟩
   change (algebraMap (ResidueField A) (ResidueField B)).IsPurelyInseparable
   exact RingHom.isPurelyInseparable_algebraMap_iff.mpr inferInstance
+end Stacks

@@ -51,20 +51,22 @@ instance explicitly.
 * [Stacks Project, Tag 01I8](https://stacks.math.columbia.edu/tag/01I8)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory Opposite
+open _root_.CategoryTheory Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Scheme
+open scoped _root_.AlgebraicGeometry _root_.AlgebraicGeometry.Scheme
 
 open Stacks.AffineExteriorPower
 open Stacks.AlgebraicGeometry.AffineOpenDifferentialForms
   (isExteriorAlgebra_relativeDifferentialFormsAlgebra relativeDifferentialFormsGenerator)
 
-variable {X S : Scheme.{u}} (g : X ⟶ S) {U : X.Opens} (hU : IsAffineOpen U) {W : S.Opens}
-  (hW : IsAffineOpen W) (h : U ≤ g ⁻¹ᵁ W)
+variable {X S : AlgebraicGeometry.Scheme.{u}} (g : X ⟶ S) {U : X.Opens} (hU : AlgebraicGeometry.IsAffineOpen U) {W : S.Opens}
+  (hW : AlgebraicGeometry.IsAffineOpen W) (h : U ≤ g ⁻¹ᵁ W)
 
 /-- **The relative differentials of a morphism of schemes on affine opens** (Stacks 01UT):
 `Γ(Ω_{X/S}, U) ≃ Ω[Γ(X, U)⁄Γ(S, W)]` for affine `U`, `W` with `U ≤ g⁻¹W`. -/
@@ -111,7 +113,7 @@ def relativeFormsSectionsEquiv (p : ℕ) :
   letI := (g.appLE W U h).hom.toAlgebra
   (affineOpenExteriorPowerΓIso (Hom.relativeDifferentials g) hU
       (isExteriorAlgebra_relativeDifferentialFormsAlgebra g) p).toLinearEquiv ≪≫ₗ
-    exteriorPowerCongr (relativeDifferentialsSectionsEquiv g hU hW h) p
+    AffineExteriorPower.exteriorPowerCongr (relativeDifferentialsSectionsEquiv g hU hW h) p
 
 /-- `relativeFormsSectionsEquiv` unfolded. -/
 theorem relativeFormsSectionsEquiv_apply_hom (p : ℕ) (ω : Γ(Hom.relativeDifferentialForms g p, U)) :
@@ -137,7 +139,7 @@ theorem span_range_universalRelativeDerivation_d_relative :
   refine Eq.trans (congrArg _ (congrArg Set.range (funext fun b => ?_))) hs
   exact (relativeDifferentialsSectionsEquiv_symm_D g hU hW h b).symm
 
-variable {g} {U' : X.Opens} (hU' : IsAffineOpen U') {W' : S.Opens} (hW' : IsAffineOpen W')
+variable {g} {U' : X.Opens} (hU' : AlgebraicGeometry.IsAffineOpen U') {W' : S.Opens} (hW' : AlgebraicGeometry.IsAffineOpen W')
   (h' : U' ≤ g ⁻¹ᵁ W')
 
 /-- **The identification of relative forms is natural under restriction**: for affine
@@ -165,7 +167,7 @@ theorem relativeFormsSectionsEquiv_restrict (hUU : U' ≤ U) (p : ℕ)
       Γ(Hom.relativeDifferentialForms g p, U') :=
     { toFun := (Hom.relativeDifferentialForms g p).presheaf.map (homOfLE hUU).op
       map_add' := map_add _
-      map_smul' := Scheme.Modules.map_smul _ (homOfLE hUU) }
+      map_smul' := AlgebraicGeometry.Scheme.Modules.map_smul _ (homOfLE hUU) }
   have hg : ∀ b : Γ(X, U), relativeDifferentialsSectionsEquiv g hU' hW' h'
       ((Hom.universalRelativeDerivation g).d ((X.presheaf.map (homOfLE hUU).op).hom b)) =
       u (relativeDifferentialsSectionsEquiv g hU hW h ((Hom.universalRelativeDerivation g).d b))
@@ -214,7 +216,7 @@ theorem algebraMap_restrict_comm (hUU : U' ≤ U) (hWW : W' ≤ W) (r : Γ(S, W)
       algebraMap Γ(S, W') Γ(X, U') ((S.presheaf.map (homOfLE hWW).op).hom r) := by
   change (g.appLE W U h ≫ X.presheaf.map (homOfLE hUU).op).hom r =
     (S.presheaf.map (homOfLE hWW).op ≫ g.appLE W' U' h').hom r
-  rw [Scheme.Hom.appLE_map, Scheme.Hom.map_appLE]
+  rw [AlgebraicGeometry.Scheme.Hom.appLE_map, AlgebraicGeometry.Scheme.Hom.map_appLE]
 
 /-- **The identification of relative forms is natural under restriction**, with the map on
 differentials `Stacks.KaehlerDifferentialSquare.map`, whose underlying function is
@@ -239,69 +241,71 @@ end AlgebraicGeometry.Scheme
 /-! ### The absolute-to-relative comparison -/
 
 namespace AlgebraicGeometry.Scheme.Hom
+open scoped _root_.AlgebraicGeometry _root_.AlgebraicGeometry.Scheme _root_.AlgebraicGeometry.Scheme.Hom
 
 open Stacks.AlgebraicGeometry.AffineOpenDifferentialForms
   (isExteriorAlgebra_relativeDifferentialFormsAlgebra)
 
-variable {X S : Scheme.{u}} (g : X ⟶ S)
+variable {X S : AlgebraicGeometry.Scheme.{u}} (g : X ⟶ S)
 
 /-- The square of `g` over the morphisms to `Spec ℤ` commutes. -/
-theorem id_comp_toSpecZ_eq : 𝟙 X ≫ X.toSpecZ = g ≫ S.toSpecZ :=
-  specULiftZIsTerminal.hom_ext _ _
+theorem id_comp_toSpecZ_eq : 𝟙 X ≫ (toSpecZ X) = g ≫ (toSpecZ S) :=
+  AlgebraicGeometry.specULiftZIsTerminal.hom_ext _ _
 
 /-- **The canonical map `Ω_{X/ℤ} ⟶ Ω_{X/S}`** from the absolute to the relative differentials of
 `g : X ⟶ S`: the canonical map of Tag 01UV of the square of `g` over `Spec ℤ`, read through
 `(𝟙 X)^* ≅ 𝟭`. -/
 noncomputable def absoluteToRelativeDifferentials :
-    relativeDifferentials X.toSpecZ ⟶ relativeDifferentials g :=
-  (Scheme.Modules.pullbackId X).inv.app (relativeDifferentials X.toSpecZ) ≫
-    relativeDifferentialsMap (𝟙 X) X.toSpecZ g S.toSpecZ (id_comp_toSpecZ_eq g)
+    relativeDifferentials (toSpecZ X) ⟶ relativeDifferentials g :=
+  (AlgebraicGeometry.Scheme.Modules.pullbackId X).inv.app (relativeDifferentials (toSpecZ X)) ≫
+    relativeDifferentialsMap (𝟙 X) (toSpecZ X) g (toSpecZ S) (id_comp_toSpecZ_eq g)
 
 /-- `absoluteToRelativeDifferentials` carries the universal absolute differential `d b` to the
 universal relative differential `d b`. -/
 theorem absoluteToRelativeDifferentials_app_d (V : X.Opens) (b : Γ(X, V)) :
-    (absoluteToRelativeDifferentials g).app V ((universalRelativeDerivation X.toSpecZ).d b) =
+    (absoluteToRelativeDifferentials g).app V ((universalRelativeDerivation (toSpecZ X)).d b) =
       (universalRelativeDerivation g).d b := by
-  have hd := (isRelativeDifferentialsMap_iff_eq (𝟙 X) X.toSpecZ g S.toSpecZ
+  have hd := (isRelativeDifferentialsMap_iff_eq (𝟙 X) (toSpecZ X) g (toSpecZ S)
     (id_comp_toSpecZ_eq g) _).mpr rfl V b
   refine (pullbackId_adjoint_apply _ _ _ V _).symm.trans (hd.trans ?_)
-  rw [Scheme.Hom.id_app]
+  rw [AlgebraicGeometry.Scheme.Hom.id_app]
   rfl
 
 /-- **The canonical map `Ω^n_{X/ℤ} ⟶ Ω^n_{X/S}`** from absolute to relative differential forms:
 the map on degree-`n` exterior powers induced by `absoluteToRelativeDifferentials`. -/
 noncomputable abbrev absoluteToRelativeFormsMap (n : ℤ) :
     absoluteDifferentialForms X n ⟶ relativeDifferentialForms g n :=
-  (isExteriorAlgebra_relativeDifferentialFormsAlgebra X.toSpecZ).pieceMap
+  (isExteriorAlgebra_relativeDifferentialFormsAlgebra (toSpecZ X)).pieceMap
     (isExteriorAlgebra_relativeDifferentialFormsAlgebra g) (absoluteToRelativeDifferentials g) n
 
 end AlgebraicGeometry.Scheme.Hom
 
 namespace AlgebraicGeometry.Scheme
+open scoped _root_.AlgebraicGeometry _root_.AlgebraicGeometry.Scheme
 
 open Stacks.AffineExteriorPower
 open Stacks.AlgebraicGeometry.AffineOpenDifferentialForms
   (isExteriorAlgebra_relativeDifferentialFormsAlgebra)
 
-variable {X S : Scheme.{u}} (g : X ⟶ S) {U : X.Opens} (hU : IsAffineOpen U) {W : S.Opens}
-  (hW : IsAffineOpen W) (h : U ≤ g ⁻¹ᵁ W)
+variable {X S : AlgebraicGeometry.Scheme.{u}} (g : X ⟶ S) {U : X.Opens} (hU : AlgebraicGeometry.IsAffineOpen U) {W : S.Opens}
+  (hW : AlgebraicGeometry.IsAffineOpen W) (h : U ≤ g ⁻¹ᵁ W)
 
 /-- On sections over an affine chart, `Ω_{X/ℤ} ⟶ Ω_{X/S}` is the canonical surjection
 `Ω[Γ(X, U)⁄ℤ] → Ω[Γ(X, U)⁄Γ(S, W)]`. -/
 theorem relativeDifferentialsSectionsEquiv_absoluteToRelativeDifferentials :
     letI := (g.appLE W U h).hom.toAlgebra
     (relativeDifferentialsSectionsEquiv g hU hW h).toLinearMap ∘ₗ
-        Scheme.Modules.sectionsLinearMap (g.absoluteToRelativeDifferentials) U =
+        Scheme.Modules.sectionsLinearMap ((Hom.absoluteToRelativeDifferentials g)) U =
       KaehlerDifferential.map ℤ Γ(S, W) Γ(X, U) Γ(X, U) ∘ₗ
         (absoluteDifferentialsSectionsEquiv X hU).toLinearMap := by
   let := (g.appLE W U h).hom.toAlgebra
   refine LinearMap.ext_on (span_range_universalRelativeDerivation_d X hU) ?_
   rintro _ ⟨b, rfl⟩
   change relativeDifferentialsSectionsEquiv g hU hW h
-      ((g.absoluteToRelativeDifferentials).app U
-        ((Hom.universalRelativeDerivation X.toSpecZ).d b)) =
+      (((Hom.absoluteToRelativeDifferentials g)).app U
+        ((Hom.universalRelativeDerivation (toSpecZ X)).d b)) =
     KaehlerDifferential.map ℤ Γ(S, W) Γ(X, U) Γ(X, U)
-      (absoluteDifferentialsSectionsEquiv X hU ((Hom.universalRelativeDerivation X.toSpecZ).d b))
+      (absoluteDifferentialsSectionsEquiv X hU ((Hom.universalRelativeDerivation (toSpecZ X)).d b))
   rw [Hom.absoluteToRelativeDifferentials_app_d, relativeDifferentialsSectionsEquiv_d,
     absoluteDifferentialsSectionsEquiv_d, KaehlerDifferential.map_D]
   rfl
@@ -313,14 +317,14 @@ theorem relativeDifferentialsSectionsEquiv_absoluteToRelativeDifferentials :
 theorem relativeFormsSectionsEquiv_absoluteToRelativeFormsMap (p : ℕ)
     (ω : Γ(absoluteDifferentialForms X p, U)) :
     letI := (g.appLE W U h).hom.toAlgebra
-    relativeFormsSectionsEquiv g hU hW h p ((g.absoluteToRelativeFormsMap p).app U ω) =
+    relativeFormsSectionsEquiv g hU hW h p (((Hom.absoluteToRelativeFormsMap g p)).app U ω) =
       KaehlerDifferential.absoluteToRelative Γ(S, W) Γ(X, U) p
         (absoluteFormsSectionsEquiv X hU p ω) := by
   let := (g.appLE W U h).hom.toAlgebra
   have hnat := congr($(affineOpenExteriorPowerΓIso_conj_pieceMap hU
-    (isExteriorAlgebra_relativeDifferentialFormsAlgebra X.toSpecZ)
+    (isExteriorAlgebra_relativeDifferentialFormsAlgebra (toSpecZ X))
     (isExteriorAlgebra_relativeDifferentialFormsAlgebra g)
-    (φ := g.absoluteToRelativeDifferentials) p) ω)
+    (φ := (Hom.absoluteToRelativeDifferentials g)) p) ω)
   simp only [ModuleCat.hom_comp, ModuleCat.hom_ofHom, LinearMap.coe_comp,
     Function.comp_apply] at hnat
   have key := relativeDifferentialsSectionsEquiv_absoluteToRelativeDifferentials g hU hW h
@@ -331,8 +335,8 @@ theorem relativeFormsSectionsEquiv_absoluteToRelativeFormsMap (p : ℕ)
         (Scheme.Modules.sectionsLinearMap_apply _ U ω).symm).trans hnat)).trans ?_
   refine (LinearMap.congr_fun (exteriorPower.map_comp (n := p) _ _) _).symm.trans ?_
   refine (congrArg (fun L => exteriorPower.map p L
-    ((affineOpenExteriorPowerΓIso (Hom.relativeDifferentials X.toSpecZ) hU
-      (isExteriorAlgebra_relativeDifferentialFormsAlgebra X.toSpecZ) p).hom.hom ω)) key).trans ?_
+    ((affineOpenExteriorPowerΓIso (Hom.relativeDifferentials (toSpecZ X)) hU
+      (isExteriorAlgebra_relativeDifferentialFormsAlgebra (toSpecZ X)) p).hom.hom ω)) key).trans ?_
   refine (LinearMap.congr_fun (exteriorPower.map_comp (n := p) _ _) _).trans ?_
   exact congrArg (KaehlerDifferential.absoluteToRelative Γ(S, W) Γ(X, U) p)
     (absoluteFormsSectionsEquiv_apply_hom X hU p ω).symm
@@ -342,13 +346,14 @@ end AlgebraicGeometry.Scheme
 /-! ### The relative de Rham differential -/
 
 namespace AlgebraicGeometry.Scheme
+open scoped _root_.AlgebraicGeometry _root_.AlgebraicGeometry.Scheme
 
 open Stacks.AffineExteriorPower
 open Stacks.AlgebraicGeometry.AffineOpenDifferentialForms
   (isExteriorAlgebra_relativeDifferentialFormsAlgebra relativeDifferentialFormsGenerator)
 
-variable {X S : Scheme.{u}} (g : X ⟶ S) {U : X.Opens} (hU : IsAffineOpen U) {W : S.Opens}
-  (hW : IsAffineOpen W) (h : U ≤ g ⁻¹ᵁ W)
+variable {X S : AlgebraicGeometry.Scheme.{u}} (g : X ⟶ S) {U : X.Opens} (hU : AlgebraicGeometry.IsAffineOpen U) {W : S.Opens}
+  (hW : AlgebraicGeometry.IsAffineOpen W) (h : U ≤ g ⁻¹ᵁ W)
 
 /-- The identification of relative forms on an affine chart carries the ordered product of the
 degree-one forms `d c₁, …, d c_p` of `Ω^•_{X/S}` to the wedge `D c₁ ∧ ⋯ ∧ D c_p`. -/
@@ -393,7 +398,7 @@ theorem relativeFormsSectionsEquiv_exactWedge (p : ℕ) (c : Fin p → Γ(X, U))
 ordered products: `d (b₀ · d b₁ ∧ ⋯ ∧ d b_p) = d b₀ ∧ d b₁ ∧ ⋯ ∧ d b_p`. -/
 theorem deRhamComplex_d_smul_homogeneousProd (p : ℕ)
     (b : Fin (p + 1) → ↥(X.sheaf.obj.obj (op U))) :
-    (g.deRhamComplex.d p (p + 1)).val.app (op U)
+    ((Hom.deRhamComplex g).d p (p + 1)).val.app (op U)
         (b 0 • (Hom.deRhamAlgebras g).exterior.toPresheafGradedAlgebra.homogeneousProd (op U) p
           fun i => SheafOfModules.exactOne (Hom.deRhamAlgebras g) (op U) (b i.succ)) =
       (Hom.deRhamAlgebras g).exterior.toPresheafGradedAlgebra.homogeneousProd (op U) (p + 1)
@@ -405,10 +410,10 @@ theorem deRhamComplex_d_smul_homogeneousProd (p : ℕ)
 
 /-- The differential of `g.deRhamComplex` on sections over `U` is additive. -/
 theorem deRhamComplex_d_app_add (p : ℕ) (s t : Γ(Hom.relativeDifferentialForms g p, U)) :
-    (g.deRhamComplex.d p (p + 1)).val.app (op U) (s + t) =
-      (g.deRhamComplex.d p (p + 1)).val.app (op U) s +
-        (g.deRhamComplex.d p (p + 1)).val.app (op U) t :=
-  map_add ((g.deRhamComplex.d p (p + 1)).val.app (op U)).hom s t
+    ((Hom.deRhamComplex g).d p (p + 1)).val.app (op U) (s + t) =
+      ((Hom.deRhamComplex g).d p (p + 1)).val.app (op U) s +
+        ((Hom.deRhamComplex g).d p (p + 1)).val.app (op U) t :=
+  map_add (((Hom.deRhamComplex g).d p (p + 1)).val.app (op U)).hom s t
 
 /-- The elements `b₀ · D b₁ ∧ ⋯ ∧ D b_p` generate `⋀ᵖ Ω[Γ(X, U)⁄Γ(S, W)]` as an additive
 group. -/
@@ -429,7 +434,7 @@ theorem relativeFormsSectionsEquiv_deRhamComplex_d_smul_ιMulti (p : ℕ)
     (b : Fin (p + 1) → Γ(X, U)) :
     letI := (g.appLE W U h).hom.toAlgebra
     relativeFormsSectionsEquiv g hU hW h (p + 1)
-        ((g.deRhamComplex.d p (p + 1)).val.app (op U)
+        (((Hom.deRhamComplex g).d p (p + 1)).val.app (op U)
           ((relativeFormsSectionsEquiv g hU hW h p).symm
             (b 0 • exteriorPower.ιMulti Γ(X, U) p fun i =>
               KaehlerDifferential.D Γ(S, W) Γ(X, U) (b i.succ)))) =
@@ -446,7 +451,7 @@ theorem relativeFormsSectionsEquiv_deRhamComplex_d_smul_ιMulti (p : ℕ)
   have hs := (LinearEquiv.symm_apply_eq _).mpr h3.symm
   refine Eq.trans ?_ h12
   refine congrArg (relativeFormsSectionsEquiv g hU hW h (p + 1)) ?_
-  refine congrArg ((g.deRhamComplex.d p (p + 1)).val.app (op U)).hom ?_
+  refine congrArg (((Hom.deRhamComplex g).d p (p + 1)).val.app (op U)).hom ?_
   refine hs.trans ?_
   congr 1
 
@@ -458,7 +463,7 @@ theorem relativeFormsSectionsEquiv_deRhamComplex_d (p : ℕ)
     (ω : Γ(Hom.relativeDifferentialForms g p, U)) :
     letI := (g.appLE W U h).hom.toAlgebra
     relativeFormsSectionsEquiv g hU hW h (p + 1)
-        ((g.deRhamComplex.d p (p + 1)).val.app (op U) ω) =
+        (((Hom.deRhamComplex g).d p (p + 1)).val.app (op U) ω) =
       KaehlerDifferential.deRhamDifferential (A := Γ(S, W)) p
         (relativeFormsSectionsEquiv g hU hW h p ω) := by
   obtain ⟨ξ, rfl⟩ := (relativeFormsSectionsEquiv g hU hW h p).symm.surjective ω
@@ -466,19 +471,19 @@ theorem relativeFormsSectionsEquiv_deRhamComplex_d (p : ℕ)
   let F : (let := (g.appLE W U h).hom.toAlgebra; ⋀[Γ(X, U)]^p Ω[Γ(X, U)⁄Γ(S, W)]) →+
       (let := (g.appLE W U h).hom.toAlgebra; ⋀[Γ(X, U)]^(p + 1) Ω[Γ(X, U)⁄Γ(S, W)]) :=
     { toFun := fun z => relativeFormsSectionsEquiv g hU hW h (p + 1)
-        ((g.deRhamComplex.d p (p + 1)).val.app (op U)
+        (((Hom.deRhamComplex g).d p (p + 1)).val.app (op U)
           ((relativeFormsSectionsEquiv g hU hW h p).symm z))
       map_zero' := by
         refine Eq.trans ?_ (map_zero (relativeFormsSectionsEquiv g hU hW h (p + 1)))
         refine congrArg (relativeFormsSectionsEquiv g hU hW h (p + 1)) ?_
-        refine Eq.trans ?_ (map_zero ((g.deRhamComplex.d p (p + 1)).val.app (op U)).hom)
-        refine congrArg ((g.deRhamComplex.d p (p + 1)).val.app (op U)).hom ?_
+        refine Eq.trans ?_ (map_zero (((Hom.deRhamComplex g).d p (p + 1)).val.app (op U)).hom)
+        refine congrArg (((Hom.deRhamComplex g).d p (p + 1)).val.app (op U)).hom ?_
         exact (relativeFormsSectionsEquiv g hU hW h p).symm.map_zero
       map_add' := fun x y => by
         refine Eq.trans ?_ (map_add (relativeFormsSectionsEquiv g hU hW h (p + 1)) _ _)
         refine congrArg (relativeFormsSectionsEquiv g hU hW h (p + 1)) ?_
         refine Eq.trans ?_ (deRhamComplex_d_app_add g p _ _)
-        refine congrArg ((g.deRhamComplex.d p (p + 1)).val.app (op U)).hom ?_
+        refine congrArg (((Hom.deRhamComplex g).d p (p + 1)).val.app (op U)).hom ?_
         exact (relativeFormsSectionsEquiv g hU hW h p).symm.map_add x y }
   let G := (@KaehlerDifferential.deRhamDifferential Γ(S, W) Γ(X, U) _ _
       (g.appLE W U h).hom.toAlgebra p).toAddMonoidHom
@@ -497,3 +502,4 @@ theorem relativeFormsSectionsEquiv_deRhamComplex_d (p : ℕ)
 end AlgebraicGeometry.Scheme
 
 end
+end Stacks

@@ -26,11 +26,13 @@ is `AlgebraicGeometry.ProjectiveQuot.twistTwistIso` over the base `Spec k`, wher
 (`AlgebraicGeometry.ProjectiveQuot.twist_spec`).
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
@@ -40,16 +42,17 @@ equals the Hilbert polynomial of `ℱ` at `d + m`, because `(ℱ(m))(d) ≅ ℱ(
 (`AlgebraicGeometry.ProjectiveQuot.twistTwistIso`). The coherence of `ℱ(m)` is an instance argument
 so that any proof of it may be used; one is `AlgebraicGeometry.isCoherent_projectiveTwist`. -/
 theorem hilbertPolynomial_projectiveTwist (k : Type u) [Field k] (n : ℕ)
-    (F : (projectiveSpaceOverRing n (.of k)).Modules) [F.IsCoherent] (m d : ℤ)
-    [(projectiveTwist n F m).IsCoherent] :
+    (F : (projectiveSpaceOverRing n (.of k)).Modules) [(Root.SheafOfModules.IsCoherent F)] (m d : ℤ)
+    [(Root.SheafOfModules.IsCoherent (projectiveTwist n F m))] :
     hilbertPolynomial k n (projectiveTwist n F m) d = hilbertPolynomial k n F (d + m) := by
   have e : projectiveTwist n (projectiveTwist n F m) d ≅ projectiveTwist n F (m + d) :=
-    ProjectiveQuot.twistTwistIso (Spec (.of k)) m d F
+    ProjectiveQuot.twistTwistIso (AlgebraicGeometry.Spec (.of k)) m d F
   unfold hilbertPolynomial
   refine finsum_congr fun i => ?_
   rw [add_comm d m, finrank_cohomologyOverField_eq_of_iso k
-    (projectiveSpaceOverRing n (.of k) ↘ Spec (.of k)) e i]
+    (projectiveSpaceOverRing n (.of k) ↘ AlgebraicGeometry.Spec (.of k)) e i]
 
 end AlgebraicGeometry
 
 end
+end Stacks

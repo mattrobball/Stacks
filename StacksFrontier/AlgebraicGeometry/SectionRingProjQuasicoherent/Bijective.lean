@@ -190,7 +190,7 @@ theorem localDivision_injective (hL : Stacks.Ample.IsAmple X L) [F.IsQuasicohere
   rw [injective_iff_map_eq_zero]
   intro z hz
   obtain ⟨n, x, hx, hzrep⟩ :=
-    Stacks.SheafOfModules.degreeZeroLocalization_exists_fraction_of_degree (grading L)
+    Stacks.SheafOfModules.degreeZeroLocalization_exists_fraction_of_degree (AmpleFiniteAvoidance.grading L)
       (Stacks.TwistedSections.moduleGrading F L) (Stacks.ExternalGrading.of_mem_summand d a) z
   obtain ⟨t, rfl⟩ := Stacks.TwistedSections.mem_moduleGrading_natCast_iff.mp hx
   have h0 : unitSec (Stacks.TwistedSections.twistCongr (Nat.mul_comm n d) t) (nvOpen L a) = 0 := by
@@ -211,7 +211,7 @@ theorem localDivision_injective (hL : Stacks.Ample.IsAmple X L) [F.IsQuasicohere
     rw [h0, map_zero, map_zero]
   obtain ⟨k, hk⟩ := exists_twistMul_powSec_eq_zero_of_cover L F (powSec L a r) c hcaff hcover n
     w1 hw1
-  refine (Stacks.SheafOfModules.eq_zero_iff_exists_pow_smul_eq_zero (grading L)
+  refine (Stacks.SheafOfModules.eq_zero_iff_exists_pow_smul_eq_zero (AmpleFiniteAvoidance.grading L)
     (Stacks.TwistedSections.moduleGrading F L) z n _ hzrep).mpr ⟨s + r * k, ?_⟩
   rw [← Stacks.SectionRingChartMap.of_powSec_eq_pow, of_smul_of_eq_twistMul]
   have hmor : t ≫ twistMul (powSec L a (s + r * k)) (n * d) = 0 := by
@@ -270,7 +270,7 @@ theorem localDivision_surjective (hL : Stacks.Ample.IsAmple X L) [F.IsQuasicoher
       eqToHom (congrArg (twistPow F L) hdeg) with hT
   refine ⟨⟨LocalizedModule.mk (DirectSum.of (twistSections F L) (n * d) T)
       ⟨DirectSum.of (powSections L) d a ^ n, ⟨n, rfl⟩⟩,
-    Stacks.SheafOfModules.mk_mem_degreeZeroLocalization_of_degree (grading L)
+    Stacks.SheafOfModules.mk_mem_degreeZeroLocalization_of_degree (AmpleFiniteAvoidance.grading L)
       (Stacks.TwistedSections.moduleGrading F L) (Stacks.ExternalGrading.of_mem_summand d a) n
       (DirectSum.of (twistSections F L) (n * d) T) ⟨T, rfl⟩⟩, ?_⟩
   rw [localDivision_fraction L F a le_rfl _ n T rfl, LinearEquiv.symm_apply_eq, divEquiv_apply]

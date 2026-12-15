@@ -82,6 +82,7 @@ which kernels of quasi-coherent modules are quasi-coherent by clause (3).
 * [Stacks Project, Tag 04M0](https://stacks.math.columbia.edu/tag/04M0)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.hasCokernel_modules
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasWeakSheafify
@@ -89,17 +90,18 @@ attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsL
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u w w'
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 /-! ### Kernels and finite products on the slice at a chart -/
 
 section Slice
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     (X : AlgebraicSpaces B S hS) (W : SmallEtale B S hS X.obj)
 
 /-- A module on the slice of the small étale site of `X` at an étale chart `W` is quasi-coherent
@@ -108,8 +110,8 @@ exactly when its reading on the small étale site of the chart is
 `Stacks.SheafOfModules.isQuasicoherentOnSite_reindex_iff` at the comparison equivalence. -/
 theorem isQuasicoherentOnSite_chartModuleSliceReindex_obj_iff
     (K : SheafOfModules.{u} ((structureRingSheaf B S hS X).over W)) :
-    ((chartModuleSliceReindex B S hS X W).obj K).IsQuasicoherentOnSite ↔
-      K.IsQuasicoherentOnSite :=
+    (Stacks.SheafOfModules.IsQuasicoherentOnSite ((chartModuleSliceReindex B S hS X W).obj K)) ↔
+      (Stacks.SheafOfModules.IsQuasicoherentOnSite K) :=
   @Stacks.SheafOfModules.isQuasicoherentOnSite_reindex_iff _ _ _ _
     ((SmallEtale.topology B S hS X.obj).over W)
     (SmallEtale.topology B S hS (chartSpace B S hS X W).obj)
@@ -125,8 +127,8 @@ preserves kernels and quasi-coherence, and on the chart the kernel clause holds.
 theorem isQuasicoherentOnSite_of_isLimit_kernelFork_over_chart
     {K₁ K₂ : SheafOfModules.{u} ((structureRingSheaf B S hS X).over W)} {f : K₁ ⟶ K₂}
     (k : KernelFork f) (hk : IsLimit k)
-    (h₁ : K₁.IsQuasicoherentOnSite) (h₂ : K₂.IsQuasicoherentOnSite) :
-    k.pt.IsQuasicoherentOnSite := by
+    (h₁ : (Stacks.SheafOfModules.IsQuasicoherentOnSite K₁)) (h₂ : (Stacks.SheafOfModules.IsQuasicoherentOnSite K₂)) :
+    (Stacks.SheafOfModules.IsQuasicoherentOnSite k.pt) := by
   let E := chartModuleSliceReindex B S hS X W
   have := isClosedUnderKernels_quasicoherentSheaves_schemeUniverse B S hS
     (chartSpace B S hS X W).obj (chartSpace B S hS X W).property
@@ -137,7 +139,7 @@ theorem isQuasicoherentOnSite_of_isLimit_kernelFork_over_chart
 
 end Slice
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     (F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u) (hF : IsAlgebraicSpace B S hS F)
 
 /-! ### Clause (1): direct sums -/
@@ -152,8 +154,8 @@ Proposition 03DX(2) supplied by
 @[stacks 03M1 "(1) any direct sum of quasi-coherent 𝒪_X-modules is quasi-coherent"]
 theorem isQuasicoherentOnSite_of_isColimit_cofan {ι : Type w}
     {G : ι → Modules.{u, u} B S hS F hF} (c : Cofan G) (hc : IsColimit c)
-    (hG : ∀ i, (G i).IsQuasicoherentOnSite) :
-    c.pt.IsQuasicoherentOnSite :=
+    (hG : ∀ i, (Stacks.SheafOfModules.IsQuasicoherentOnSite (G i))) :
+    (Stacks.SheafOfModules.IsQuasicoherentOnSite c.pt) :=
   isQuasicoherentOnSite_of_isColimit_cofan_of_h03DX B S hS F hF
     (isQuasicoherentOnSite_iff_isCartesianOnAffineCharts B S hS F hF) c hc hG
 
@@ -182,8 +184,8 @@ theorem isClosedUnderColimitsOfShape_quasicoherentSheaves_of_essentiallySmall (K
 @[stacks 03M1 "(3) the kernel and the cokernel of a morphism of quasi-coherent 𝒪_X-modules are \
 quasi-coherent"]
 theorem isQuasicoherentOnSite_kernel_and_cokernel {M N : Modules.{u, u} B S hS F hF}
-    (f : M ⟶ N) (hM : M.IsQuasicoherentOnSite) (hN : N.IsQuasicoherentOnSite) :
-    (kernel f).IsQuasicoherentOnSite ∧ (cokernel f).IsQuasicoherentOnSite := by
+    (f : M ⟶ N) (hM : (Stacks.SheafOfModules.IsQuasicoherentOnSite M)) (hN : (Stacks.SheafOfModules.IsQuasicoherentOnSite N)) :
+    (Stacks.SheafOfModules.IsQuasicoherentOnSite (kernel f)) ∧ (Stacks.SheafOfModules.IsQuasicoherentOnSite (cokernel f)) := by
   have := isClosedUnderKernels_quasicoherentSheaves_schemeUniverse B S hS F hF
   exact ⟨(SheafOfModules.isQuasicoherentOnSite _).prop_kernel f hM hN,
     isQuasicoherentOnSite_cokernel_unconditional B S hS F hF f⟩
@@ -194,11 +196,11 @@ theorem isQuasicoherentOnSite_kernel_and_cokernel {M N : Modules.{u, u} B S hS F
 is surjective on the sections over every affine étale chart: its kernel is the left term, hence
 cartesian on affine charts, and Descent, Proposition 03DW applies. -/
 theorem surjective_g_val_app_of_shortExact {T : ShortComplex (Modules.{u, u} B S hS F hF)}
-    (hT : T.ShortExact) (h₁ : T.X₁.IsQuasicoherentOnSite) (U : SmallEtale B S hS F)
-    (hU : IsAffine ((SmallEtale.toOver B S hS F ⋙ BigFppfOver.toScheme B S hS).obj U)) :
+    (hT : T.ShortExact) (h₁ : (Stacks.SheafOfModules.IsQuasicoherentOnSite T.X₁)) (U : SmallEtale B S hS F)
+    (hU : AlgebraicGeometry.IsAffine ((SmallEtale.toOver B S hS F ⋙ BigFppfOver.toScheme B S hS).obj U)) :
     Function.Surjective (T.g.val.app (op U)) := by
   have := hT.mono_f
-  have hk : (kernel T.g).IsQuasicoherentOnSite :=
+  have hk : (Stacks.SheafOfModules.IsQuasicoherentOnSite (kernel T.g)) :=
     SheafOfModules.IsQuasicoherentOnSite.of_iso
       (IsLimit.conePointUniqueUpToIso hT.exact.fIsKernel (limit.isLimit _)) h₁
   exact surjective_val_app_of_epi_of_kernel_isCartesian_unconditional B S hS ⟨F, hF⟩ T.g
@@ -211,11 +213,11 @@ third. -/
 quasi-coherent so is the third"]
 theorem isQuasicoherentOnSite_shortExact_twoOutOfThree
     {T : ShortComplex (Modules.{u, u} B S hS F hF)} (hT : T.ShortExact) :
-    (T.X₂.IsQuasicoherentOnSite → T.X₃.IsQuasicoherentOnSite → T.X₁.IsQuasicoherentOnSite) ∧
-      (T.X₁.IsQuasicoherentOnSite → T.X₃.IsQuasicoherentOnSite →
-        T.X₂.IsQuasicoherentOnSite) ∧
-      (T.X₁.IsQuasicoherentOnSite → T.X₂.IsQuasicoherentOnSite →
-        T.X₃.IsQuasicoherentOnSite) := by
+    ((Stacks.SheafOfModules.IsQuasicoherentOnSite T.X₂) → (Stacks.SheafOfModules.IsQuasicoherentOnSite T.X₃) → (Stacks.SheafOfModules.IsQuasicoherentOnSite T.X₁)) ∧
+      ((Stacks.SheafOfModules.IsQuasicoherentOnSite T.X₁) → (Stacks.SheafOfModules.IsQuasicoherentOnSite T.X₃) →
+        (Stacks.SheafOfModules.IsQuasicoherentOnSite T.X₂)) ∧
+      ((Stacks.SheafOfModules.IsQuasicoherentOnSite T.X₁) → (Stacks.SheafOfModules.IsQuasicoherentOnSite T.X₂) →
+        (Stacks.SheafOfModules.IsQuasicoherentOnSite T.X₃)) := by
   have h03DX := fun G => (isQuasicoherentOnSite_iff_isCartesianOnAffineCharts B S hS F hF G).1
   refine ⟨fun h₂ h₃ => isQuasicoherent_left_of_shortExact T hT h03DX,
     fun h₁ h₃ => isQuasicoherent_middle_of_shortExact T hT h03DX
@@ -233,8 +235,8 @@ product on the small étale ringed site; the two sheafification conditions it us
 universe of the schemes. -/
 @[stacks 03M1 "(5) the tensor product of two quasi-coherent 𝒪_X-modules is quasi-coherent"]
 theorem isQuasicoherentOnSite_tensorModule_schemeUniverse (M N : Modules.{u, u} B S hS F hF)
-    (hM : M.IsQuasicoherentOnSite) (hN : N.IsQuasicoherentOnSite) :
-    (tensorModule.{u, u, u} B S hS F hF M N).IsQuasicoherentOnSite :=
+    (hM : (Stacks.SheafOfModules.IsQuasicoherentOnSite M)) (hN : (Stacks.SheafOfModules.IsQuasicoherentOnSite N)) :
+    (Stacks.SheafOfModules.IsQuasicoherentOnSite (tensorModule.{u, u, u} B S hS F hF M N)) :=
   isQuasicoherentOnSite_tensorModule B S hS F hF M N hM hN
 
 /-! ### Clause (6): internal Hom -/
@@ -243,11 +245,11 @@ theorem isQuasicoherentOnSite_tensorModule_schemeUniverse (M N : Modules.{u, u} 
 internal Hom `𝓗om_{𝒪_X}(M, N)` to the slice at `W` is quasi-coherent as soon as `N` is: it is a
 kernel of a map between finite products of copies of `N|_W`. -/
 theorem isQuasicoherentOnSite_over_internalHomSheafSmall (M N : Modules.{u, u} B S hS F hF)
-    (hN : N.IsQuasicoherentOnSite) (W : (smallEtaleRingedSite B S hS F hF).C)
+    (hN : (Stacks.SheafOfModules.IsQuasicoherentOnSite N)) (W : (smallEtaleRingedSite B S hS F hF).C)
     (hW : SheafOfModules.HasFiniteGlobalPresentation (M.over W)) :
     letI := smallEtaleRingedSite_essentiallySmall B S hS F hF
-    ((RingedSite.internalHomSheafSmall (smallEtaleRingedSite B S hS F hF) M N).over
-      W).IsQuasicoherentOnSite := by
+    (Stacks.SheafOfModules.IsQuasicoherentOnSite ((RingedSite.internalHomSheafSmall (smallEtaleRingedSite B S hS F hF) M N).over
+      W)) := by
   classical
   let := smallEtaleRingedSite_essentiallySmall B S hS F hF
   let X := smallEtaleRingedSite B S hS F hF
@@ -279,8 +281,8 @@ theorem isQuasicoherentOnSite_over_internalHomSheafSmall (M N : Modules.{u, u} B
   let eK : L.obj (kernel f) ≅ kernel f' :=
     PreservesKernel.iso L f ≪≫ kernel.mapIso _ _ (eP n) (eP k) (by simp [f])
   let eHW : H.over W ≅ kernel f := hL.preimageIso (eH ≪≫ eK.symm)
-  have hNW : (N.over W).IsQuasicoherentOnSite := Stacks.SheafOfModules.isQuasicoherent_over N hN W
-  have hprod : ∀ m : ℕ, (∏ᶜ fun _ : Fin m => N.over W).IsQuasicoherentOnSite := fun m =>
+  have hNW : (Stacks.SheafOfModules.IsQuasicoherentOnSite (N.over W)) := Stacks.SheafOfModules.isQuasicoherent_over N hN W
+  have hprod : ∀ m : ℕ, (Stacks.SheafOfModules.IsQuasicoherentOnSite (∏ᶜ fun _ : Fin m => N.over W)) := fun m =>
     (SheafOfModules.isQuasicoherentOnSite _).prop_limit _ (fun _ => hNW)
   exact SheafOfModules.IsQuasicoherentOnSite.of_iso eHW.symm
     (isQuasicoherentOnSite_of_isLimit_kernelFork_over_chart B S hS ⟨F, hF⟩ W _
@@ -300,11 +302,11 @@ over each of them
 @[stacks 03M1 "(6) the internal Hom 𝓗om(𝓕, 𝓖) of two quasi-coherent 𝒪_X-modules with 𝓕 of \
 finite presentation is quasi-coherent", sga "3 III 0.6" "more general"]
 theorem isQuasicoherentOnSite_internalHomSheafSmall (M N : Modules.{u, u} B S hS F hF)
-    (_hM : M.IsQuasicoherentOnSite) (hN : N.IsQuasicoherentOnSite)
-    (hfp : M.IsFinitePresentationOnSite) :
+    (_hM : (Stacks.SheafOfModules.IsQuasicoherentOnSite M)) (hN : (Stacks.SheafOfModules.IsQuasicoherentOnSite N))
+    (hfp : (Stacks.SheafOfModules.IsFinitePresentationOnSite M)) :
     letI := smallEtaleRingedSite_essentiallySmall B S hS F hF
-    (RingedSite.internalHomSheafSmall (smallEtaleRingedSite B S hS F hF) M
-      N).IsQuasicoherentOnSite := by
+    (Stacks.SheafOfModules.IsQuasicoherentOnSite (RingedSite.internalHomSheafSmall (smallEtaleRingedSite B S hS F hF) M
+      N)) := by
   let := smallEtaleRingedSite_essentiallySmall B S hS F hF
   refine (Stacks.SheafOfModules.isQuasicoherentOnSite_iff_exists_cover_isQuasicoherentOnSite
     _).2 ⟨{W : (smallEtaleRingedSite B S hS F hF).C //
@@ -320,3 +322,4 @@ theorem isQuasicoherentOnSite_internalHomSheafSmall (M N : Modules.{u, u} B S hS
 end AlgebraicGeometry.Space
 
 end
+end Stacks

@@ -45,15 +45,17 @@ Only *local* finiteness of type is used, so the statement is not an instance abo
 * [Stacks Project, Tag 01V2](https://stacks.math.columbia.edu/tag/01V2)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory TopologicalSpace
+open _root_.CategoryTheory TopologicalSpace
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
-variable {X S : Scheme.{u}}
+variable {X S : AlgebraicGeometry.Scheme.{u}}
 
 /-- The sheaf of relative differentials of a morphism of schemes is quasi-coherent, with no
 hypothesis on the morphism. This is
@@ -68,8 +70,8 @@ preimage of an affine open `V` of `S`, those sections are the Kähler differenti
 `Γ(S, V) ⟶ Γ(X, U)` by [Stacks, Tag 01UT], and that ring map is of finite type, hence
 essentially of finite type. -/
 private theorem moduleFinite_sections_relativeDifferentials (f : X ⟶ S)
-    [LocallyOfFiniteType f] {U : X.Opens} (hU : IsAffineOpen U) {V : S.Opens}
-    (hV : IsAffineOpen V) (hUV : U ≤ f ⁻¹ᵁ V) :
+    [AlgebraicGeometry.LocallyOfFiniteType f] {U : X.Opens} (hU : AlgebraicGeometry.IsAffineOpen U) {V : S.Opens}
+    (hV : AlgebraicGeometry.IsAffineOpen V) (hUV : U ≤ f ⁻¹ᵁ V) :
     Module.Finite Γ(X, U) Γ(Scheme.Hom.relativeDifferentials f, U) := by
   let _ : Algebra Γ(S, V) Γ(X, U) := (f.appLE V U hUV).hom.toAlgebra
   have hft : (algebraMap Γ(S, V) Γ(X, U)).FiniteType := f.finiteType_appLE hV hU hUV
@@ -83,7 +85,7 @@ private theorem moduleFinite_sections_relativeDifferentials (f : X ⟶ S)
 /-- **Stacks Project, Tag 01V2.** The sheaf of relative differentials of a morphism of schemes
 which is locally of finite type is an `𝒪_X`-module of finite type. -/
 @[stacks 01V2, ega "IV 17.4.1.2"]
-instance Scheme.Hom.isFiniteType_relativeDifferentials (f : X ⟶ S) [LocallyOfFiniteType f] :
+instance Scheme.Hom.isFiniteType_relativeDifferentials (f : X ⟶ S) [AlgebraicGeometry.LocallyOfFiniteType f] :
     (Scheme.Hom.relativeDifferentials f).IsFiniteType := by
   choose A W hxA hAW using Scheme.exists_affineOpen_le_preimage_affineOpen f
   exact Stacks.AlgebraicGeometry.FiniteTypeBridge.isFiniteType_of_finite_sections_affineOpens
@@ -94,3 +96,4 @@ instance Scheme.Hom.isFiniteType_relativeDifferentials (f : X ⟶ S) [LocallyOfF
 end AlgebraicGeometry
 
 end
+end Stacks

@@ -73,7 +73,7 @@ variable {P P' Y Y' T : Scheme.{u}} {a : P' ⟶ P} {π' : P' ⟶ Y'} {π : P ⟶
 /-- For a cartesian square `P' = P ×_Y Y'` and a test scheme `g : T ⟶ Y'`, the comparison
 morphism `P' ×_{Y'} T ⟶ P ×_Y T`. -/
 def pullbackLiftOfIsPullback (h : IsPullback a π' π q) (g : T ⟶ Y') :
-    pullback π' g ⟶ pullback π (g ≫ q) :=
+    Limits.pullback π' g ⟶ Limits.pullback π (g ≫ q) :=
   pullback.lift (pullback.fst π' g ≫ a) (pullback.snd π' g)
     (by rw [Category.assoc, h.w, ← Category.assoc, pullback.condition, Category.assoc])
 
@@ -123,7 +123,7 @@ theorem isPullback_infinitySection_familyBaseChange :
 
 /-- The base change `b' : W ×_{𝐏¹_X} 𝐏¹_{X'} ⟶ 𝐏¹_{X'}` of `b` along `𝐏¹_{X'} ⟶ 𝐏¹_X`. -/
 abbrev baseChangedModification :
-    pullback b (familyBaseChange f q) ⟶ projectiveLineProduct (q ≫ f) :=
+    Limits.pullback b (familyBaseChange f q) ⟶ projectiveLineProduct (q ≫ f) :=
   pullback.snd b (familyBaseChange f q)
 
 /-- The base change `b'` of a proper morphism `b` is proper. -/
@@ -180,7 +180,7 @@ if it is compatible with the projections to `W` and to the corner of `h`. -/
 private theorem isPullback_pullback_baseChangedModification {Z Z₀ : Scheme.{u}}
     (c : Z ⟶ projectiveLineProduct (q ≫ f)) (c₀ : Z₀ ⟶ projectiveLineProduct f) (e : Z ⟶ Z₀)
     (h : IsPullback c e (familyBaseChange f q) c₀)
-    (L : pullback (baseChangedModification f b q) c ⟶ pullback b c₀)
+    (L : Limits.pullback (baseChangedModification f b q) c ⟶ Limits.pullback b c₀)
     (h₁ : L ≫ pullback.fst b c₀ =
       pullback.fst (baseChangedModification f b q) c ≫ pullback.fst b (familyBaseChange f q))
     (h₂ : L ≫ pullback.snd b c₀ = pullback.snd (baseChangedModification f b q) c ≫ e) :
@@ -203,7 +203,7 @@ theorem isPullback_baseChangedInfinityMap :
 /-- The identification `W_∞ ×_X X' ≅ W'_∞` of the base change of the fibre at infinity with the
 fibre at infinity of the base change. -/
 def baseChangedInfinityIso :
-    pullback (modificationProjectionAtInfinity f b) q ≅
+    Limits.pullback (modificationProjectionAtInfinity f b) q ≅
       modificationFibreAtInfinity (q ≫ f) (baseChangedModification f b q) :=
   (isPullback_baseChangedInfinityMap f b q).isoPullback.symm
 
@@ -308,21 +308,21 @@ variable {X X' W S T : Scheme.{u}} (f : X ⟶ S) (b : W ⟶ projectiveLineProduc
 
 /-- The comparison `W' ×_{X'} T ⟶ W ×_X T`, an isomorphism. -/
 abbrev baseChangeTestMap :
-    pullback (modificationProjection (q ≫ f) (baseChangedModification f b q)) g ⟶
-      pullback (modificationProjection f b) (g ≫ q) :=
+    Limits.pullback (modificationProjection (q ≫ f) (baseChangedModification f b q)) g ⟶
+      Limits.pullback (modificationProjection f b) (g ≫ q) :=
   pullbackLiftOfIsPullback (isPullback_baseChangedModification f b q) g
 
 /-- The comparison `U' ×_{X'} T ⟶ U ×_X T` of the opens over the affine charts. -/
 abbrev baseChangeTestChartMap :
-    pullback (chartInclusion (q ≫ f) (baseChangedModification f b q) ≫
+    Limits.pullback (chartInclusion (q ≫ f) (baseChangedModification f b q) ≫
         modificationProjection (q ≫ f) (baseChangedModification f b q)) g ⟶
-      pullback (chartInclusion f b ≫ modificationProjection f b) (g ≫ q) :=
+      Limits.pullback (chartInclusion f b ≫ modificationProjection f b) (g ≫ q) :=
   pullbackLiftOfIsPullback (isPullback_baseChangedChartMap f b q) g
 
 /-- The comparison `W'_∞ ×_{X'} T ⟶ W_∞ ×_X T` of the fibres at infinity. -/
 abbrev baseChangeTestInfinityMap :
-    pullback (modificationProjectionAtInfinity (q ≫ f) (baseChangedModification f b q)) g ⟶
-      pullback (modificationProjectionAtInfinity f b) (g ≫ q) :=
+    Limits.pullback (modificationProjectionAtInfinity (q ≫ f) (baseChangedModification f b q)) g ⟶
+      Limits.pullback (modificationProjectionAtInfinity f b) (g ≫ q) :=
   pullbackLiftOfIsPullback (isPullback_baseChangedInfinityMap f b q) g
 
 /-- The open `U' ×_{X'} T ⊆ W' ×_{X'} T` is the inverse image of `U ×_X T ⊆ W ×_X T`. -/

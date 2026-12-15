@@ -88,7 +88,7 @@ open AlgebraicGeometry CategoryTheory Opposite Stacks.LocalCohomology
 
 open scoped Pointwise
 
-attribute [local instance] instVAddNatIntGradedLocalizedModule
+attribute [local instance] Stacks.instVAddNatIntGradedLocalizedModule
 
 universe u v w
 
@@ -206,7 +206,7 @@ public theorem complementRes_naturality (S : AlgebraizationSituation.{u})
 
 /-! ### A ladder between two adic towers is a levelwise isomorphism -/
 
-open Stacks.ProObject CategoryTheory.Limits in
+open Stacks.ProObject _root_.CategoryTheory.Limits in
 /-- **Two adic towers with the same limit agree level by level.** An adic tower is the system of
 quotients of its own inverse limit by the powers of `I`
 (`Stacks.Coherent.moduleLimit_projection_ker`), so an isomorphism of the limits descends to an
@@ -388,7 +388,7 @@ end Sections
 public theorem isQuasicoherent_extensionObj (S : AlgebraizationSituation.{u})
     (G : Stacks.Coherent.CoherentAdicSystems (idealOnX S)) (n : ℕᵒᵖ) :
     (G.obj.obj n).IsQuasicoherent :=
-  let : (G.obj.obj n).IsCoherent := G.property.1 n.unop
+  let : (Root.SheafOfModules.IsCoherent (G.obj.obj n)) := G.property.1 n.unop
   isQuasicoherent_of_isCoherent (G.obj.obj n)
 
 /-- **A coherent adic system on the affine `X` is the sheafification of its global sections.**
@@ -420,7 +420,7 @@ public def tildeCoherentModule (S : AlgebraizationSituation.{u}) (N : ModuleCat.
     AlgebraicGeometry.CoherentAbelian.isCoherent_of_stacksIsCoherent
       (Stacks.AlgebraicGeometry.CoherentTFAE.isCoherent_tilde (R := CommRingCat.of S.A) N)⟩
 
-open Stacks.ProObject CategoryTheory.Limits in
+open Stacks.ProObject _root_.CategoryTheory.Limits in
 /-- **Clause (b) of Stacks Project, Tag 0EL4, from an identification of the adic quotients.**
 Let `N` be a finite `A`-module and `(Wⱼ)` an inverse system of `A`-modules whose sheafifications
 restrict on `U` to `(ℱₙ)`. If the adic quotients `N/I^{j+1}N` are isomorphic to the `Wⱼ`
@@ -556,7 +556,7 @@ private theorem exists_gradedSectionsData (S : AlgebraizationSituation.{u})
     isIPowerTorsion_quotient_range_sectionsRes S M,
     ⟨extensionSectionsRestrictedTildeIso S G ≪≫ eGF⟩⟩
 
-open Stacks.ProObject Stacks.ProObject.LadderData CategoryTheory.Limits in
+open Stacks.ProObject Stacks.ProObject.LadderData _root_.CategoryTheory.Limits in
 /-- **The graded algebraization, with explicit witnesses.** In the algebraization situation of a
 graded Noetherian ring `A` whose irrelevant ideal is `𝔞` and whose ideal `I` is homogeneous, let
 `(ℱₙ)` be a coherent `I`-adic system on `U = Spec(A) ∖ V(𝔞)` presented by an inverse system
@@ -643,13 +643,13 @@ public theorem exists_finite_graded_ladder_of_canonicallyExtends
     fun k => stableQuotDecomposition 𝒜 m₀ m₁ S.I 𝓗 hgr hHtr hIhom k
   -- the graded limit theorem of Stacks 0EKC
   obtain ⟨N, hNg, hNm, 𝒩, hNdec, fq, hNfin, hNgr, hfgr, hfsurj, hfker, hfcomp⟩ :=
-    hIhom.exists_finite_graded_forall_ker_eq_pow_smul_top hIle
+    (Stacks.Ideal.IsHomogeneous.exists_finite_graded_forall_ker_eq_pow_smul_top hIhom hIle
       (stableQuotPiece (H := Hm) m₀ m₁ S.I 𝓗)
       (fun k i d a x ha hx => smul_mem_stableQuotPiece 𝒜 m₀ m₁ S.I 𝓗 hgr k i d a x ha hx)
       (fun k => stableQuotTr (H := Hm) m₀ m₁ S.I k)
       (fun k d z hz => stableQuotTr_mem_stableQuotPiece m₀ m₁ S.I 𝓗 hHtr k d z hz)
       (fun k => surjective_stableQuotTr m₀ m₁ S.I L hm₁' k)
-      (fun k => ker_stableQuotTr m₀ m₁ S.I L hm₁' hm₀' k)
+      (fun k => ker_stableQuotTr m₀ m₁ S.I L hm₁' hm₀' k))
   choose equot hequot using fun n =>
     exists_quotient_smul_top_equiv (S.I ^ n) (fq n) (hfsurj n) (hfker n)
   have hequottr : ∀ (k l : ℕ) (h : k ≤ l) (x : N),
@@ -715,7 +715,7 @@ public theorem exists_finite_graded_ladder_of_canonicallyExtends
 
 section ProIso
 
-open Stacks.ProObject CategoryTheory.Limits
+open Stacks.ProObject _root_.CategoryTheory.Limits
 open Stacks.AlgebraicGeometry.ProjSheafFunctoriality
 
 /-- **Stacks Project, Tag 0EL4.** In the algebraization situation (Situation 0EHC) let `A` be

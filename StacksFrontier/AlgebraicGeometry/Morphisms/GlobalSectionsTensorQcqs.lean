@@ -30,41 +30,43 @@ instance Mathlib's on the global sections of an affine scheme over `Spec R`).
 
 @[expose] public noncomputable section
 
+namespace Stacks
 open CategoryTheory CategoryTheory.Limits TensorProduct
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
-variable {k : Type u} [Field k] {X Y : Scheme.{u}}
-  (p : X ⟶ Spec (CommRingCat.of k)) (q : Y ⟶ Spec (CommRingCat.of k))
+variable {k : Type u} [Field k] {X Y : AlgebraicGeometry.Scheme.{u}}
+  (p : X ⟶ AlgebraicGeometry.Spec (CommRingCat.of k)) (q : Y ⟶ AlgebraicGeometry.Spec (CommRingCat.of k))
   [CompactSpace X] [QuasiSeparatedSpace X] [CompactSpace Y] [QuasiSeparatedSpace Y]
 
 /-- **The global sections of `X ×_{Spec k} Y` are the pushout of those of `X` and `Y` over those
 of `Spec k`**, for `X` and `Y` quasi-compact and quasi-separated over a field `k`. -/
 theorem isPushout_appTop_pullback_of_field :
     IsPushout p.appTop q.appTop (pullback.fst p q).appTop (pullback.snd p q).appTop := by
-  have hfield : IsField Γ(Spec (CommRingCat.of k), ⊤) :=
-    ((Scheme.ΓSpecIso (CommRingCat.of k)).commRingCatIsoToRingEquiv.toMulEquiv.isField
+  have hfield : IsField Γ(AlgebraicGeometry.Spec (CommRingCat.of k), ⊤) :=
+    ((AlgebraicGeometry.Scheme.ΓSpecIso (CommRingCat.of k)).commRingCatIsoToRingEquiv.toMulEquiv.isField
       (Field.toIsField k))
-  have H := isIso_pushoutSection_of_isCompact_of_flat_right_of_ringHomFlat
+  have H := AlgebraicGeometry.isIso_pushoutSection_of_isCompact_of_flat_right_of_ringHomFlat
     (IsPullback.of_hasPullback p q) (US := ⊤) (UT := ⊤) (UX := ⊤) (UY := ⊤)
-    (by simp) (by simp) (by simp) (isAffineOpen_top _) isCompact_univ
+    (by simp) (by simp) (by simp) (AlgebraicGeometry.isAffineOpen_top _) isCompact_univ
     (isQuasiSeparated_univ) isCompact_univ isQuasiSeparated_univ
     (RingHom.Flat.of_isField hfield _)
-  have H' := (isIso_pushoutSection_iff _ _ _ _).mp H
-  convert H' using 1 <;> exact Scheme.Hom.app_eq_appLE _
+  have H' := (AlgebraicGeometry.isIso_pushoutSection_iff _ _ _ _).mp H
+  convert H' using 1 <;> exact AlgebraicGeometry.Scheme.Hom.app_eq_appLE _
 
 /-- The structure ring map `k ⟶ Γ(X, ⊤)` of a scheme over `Spec k`. -/
 abbrev structureRingMap : CommRingCat.of k ⟶ Γ(X, ⊤) :=
-  (Scheme.ΓSpecIso (CommRingCat.of k)).inv ≫ p.appTop
+  (AlgebraicGeometry.Scheme.ΓSpecIso (CommRingCat.of k)).inv ≫ p.appTop
 
 /-- The pushout square of global sections of `X ×_{Spec k} Y`, with `k` itself in the corner
 in place of `Γ(Spec k, ⊤)`. -/
 theorem isPushout_structureRingMap_pullback :
     IsPushout (structureRingMap p) (structureRingMap q) (pullback.fst p q).appTop
       (pullback.snd p q).appTop :=
-  (isPushout_appTop_pullback_of_field p q).of_iso (Scheme.ΓSpecIso (CommRingCat.of k)) (Iso.refl _)
+  (isPushout_appTop_pullback_of_field p q).of_iso (AlgebraicGeometry.Scheme.ΓSpecIso (CommRingCat.of k)) (Iso.refl _)
     (Iso.refl _) (Iso.refl _) (by simp) (by simp) (by simp) (by simp)
 
 variable [Algebra k Γ(X, ⊤)] [Algebra k Γ(Y, ⊤)]
@@ -118,3 +120,4 @@ theorem bijective_globalSectionsTensorDesc :
   ConcreteCategory.bijective_of_isIso _
 
 end AlgebraicGeometry
+end Stacks

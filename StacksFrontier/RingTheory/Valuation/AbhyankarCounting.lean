@@ -48,7 +48,7 @@ grows like `k^d`.
 
 namespace Stacks.Abhyankar
 
-open IsLocalRing
+open _root_.IsLocalRing
 
 section Monomial
 

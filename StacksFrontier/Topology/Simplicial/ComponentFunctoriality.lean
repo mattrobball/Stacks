@@ -151,7 +151,7 @@ noncomputable def pushforwardComponentIso
     (TopCat.Sheaf.forget (Type u) (X.obj n)) pushforwardComponentForgetIso
 
 attribute [-instance] CategoryTheory.CostructuredArrow.instSmallOfLocallySmall in
-open CategoryTheory.Functor in
+open _root_.CategoryTheory.Functor in
 /-- **Stacks 09VP, part (2).** The component in degree `n` of inverse image along a
 morphism of simplicial spaces is the inverse image along its degree-`n` component. -/
 @[stacks 09VP "part (2)"]
@@ -264,7 +264,7 @@ noncomputable def pullbackComponentIso
     exact isConnected_of_isTerminal _
       ((Limits.isTerminalEquivUnique (Functor.empty.{0} (StructuredArrow Z F)) T).symm hT)
   have hbc :=
-    nonempty_sheafPushforwardContinuousCompCocontinuousIso_and_leftAdjointCompPullbackIso_of_final
+    CategoryTheory.Functor.nonempty_sheafPushforwardContinuousCompCocontinuousIso_and_leftAdjointCompPullbackIso_of_final
       (Type u) JXn JYn JX JY iX iY g v hsq hfinal
   have hpush :
       g.sheafPushforwardContinuous (Type u) JXn JYn ⋙
@@ -273,21 +273,21 @@ noncomputable def pullbackComponentIso
           v.sheafPushforwardContinuous (Type u) JX JY := Classical.choice hbc.1
   let adjIX : iX.sheafPushforwardContinuous (Type u) JXn JX ⊣
       iX.sheafPushforwardCocontinuous (Type u) JXn JX :=
-    (iX.sheafAdjunctionPullbackCocontinuous (Type u) JXn JX).ofNatIsoLeft
-      (iX.sheafPullbackCocontinuousIsoSheafPushforwardContinuous (Type u) JXn JX)
+    ((CategoryTheory.Functor.sheafAdjunctionPullbackCocontinuous iX (Type u) JXn JX)).ofNatIsoLeft
+      ((CategoryTheory.Functor.sheafPullbackCocontinuousIsoSheafPushforwardContinuous iX (Type u) JXn JX))
   let adjIY : iY.sheafPushforwardContinuous (Type u) JYn JY ⊣
       iY.sheafPushforwardCocontinuous (Type u) JYn JY :=
-    (iY.sheafAdjunctionPullbackCocontinuous (Type u) JYn JY).ofNatIsoLeft
-      (iY.sheafPullbackCocontinuousIsoSheafPushforwardContinuous (Type u) JYn JY)
+    ((CategoryTheory.Functor.sheafAdjunctionPullbackCocontinuous iY (Type u) JYn JY)).ofNatIsoLeft
+      ((CategoryTheory.Functor.sheafPullbackCocontinuousIsoSheafPushforwardContinuous iY (Type u) JYn JY))
   have hsysX : iX.sheafPushforwardContinuous (Type u) JXn JX ≅
       EX.toEquivalence.functor ⋙ cX :=
-    (iX.sheafPullbackCocontinuousIsoSheafPushforwardContinuous
-        (Type u) JXn JX).symm ≪≫
+    ((CategoryTheory.Functor.sheafPullbackCocontinuousIsoSheafPushforwardContinuous iX
+        (Type u) JXn JX)).symm ≪≫
       inverseImageIsoComponent X k
   have hsysY : iY.sheafPushforwardContinuous (Type u) JYn JY ≅
       EY.toEquivalence.functor ⋙ cY :=
-    (iY.sheafPullbackCocontinuousIsoSheafPushforwardContinuous
-        (Type u) JYn JY).symm ≪≫
+    ((CategoryTheory.Functor.sheafPullbackCocontinuousIsoSheafPushforwardContinuous iY
+        (Type u) JYn JY)).symm ≪≫
       inverseImageIsoComponent Y k
   change v.sheafPullback (Type u) JX JY ⋙ EY.toEquivalence.functor ⋙ cY ≅
     EX.toEquivalence.functor ⋙ cX ⋙ TopCat.Sheaf.pullback (Type u) (f.app n')
@@ -305,16 +305,16 @@ noncomputable def componentPullbackNaturalityIso
       (SimplicialOpen.grothendieckTopology X)
       (SimplicialOpen.grothendieckTopology Y) :=
         SimplicialOpen.pullback_isMorphismOfSites f
-    (levelFunctor X (op (SimplexCategory.mk n))).sheafPullbackCocontinuous
+    (CategoryTheory.Functor.sheafPullbackCocontinuous (levelFunctor X (op (SimplexCategory.mk n))))
         (Type u) (Opens.grothendieckTopology (X.obj (op (SimplexCategory.mk n))))
         (SimplicialOpen.grothendieckTopology X) ⋙
       TopCat.Sheaf.pullback (Type u) (f.app (op (SimplexCategory.mk n))) ≅
     (SimplicialOpen.pullback f).sheafPullback
         (Type u) (SimplicialOpen.grothendieckTopology X)
         (SimplicialOpen.grothendieckTopology Y) ⋙
-      (levelFunctor Y (op (SimplexCategory.mk n))).sheafPullbackCocontinuous
+      (CategoryTheory.Functor.sheafPullbackCocontinuous (levelFunctor Y (op (SimplexCategory.mk n)))
         (Type u) (Opens.grothendieckTopology (Y.obj (op (SimplexCategory.mk n))))
-        (SimplicialOpen.grothendieckTopology Y) := by
+        (SimplicialOpen.grothendieckTopology Y)) := by
   letI : IsMorphismOfSites.{u} (SimplicialOpen.pullback f)
       (SimplicialOpen.grothendieckTopology X)
       (SimplicialOpen.grothendieckTopology Y) :=

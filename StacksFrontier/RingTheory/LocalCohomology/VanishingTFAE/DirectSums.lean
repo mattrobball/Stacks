@@ -254,7 +254,7 @@ end Localization
 
 section Cech
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 attribute [local instance] HasDerivedCategory.standard
 
@@ -263,7 +263,7 @@ variable {R : Type u} [CommRing R] {r : ℕ} (f : Fin r → R)
 /-- The map on degree-`p` Čech terms induced by a linear map of modules: localize at each
 `∏_{i ∈ s} fᵢ` and take the direct sum over the index sets `s` of cardinality `p`. -/
 def cechTermLinearMap {N P : Type*} [AddCommGroup N] [Module R N] [AddCommGroup P] [Module R P]
-    (g : N →ₗ[R] P) (p : ℕ) : Cech.cechTerm f N p →ₗ[R] Cech.cechTerm f P p :=
+    (g : N →ₗ[R] P) (p : ℕ) : Root.Cech.cechTerm f N p →ₗ[R] Root.Cech.cechTerm f P p :=
   DirectSum.lmap fun s => localizedModuleMap (Cech.cechSub f s.val) g
 
 /-- The transition maps of the Čech complex are natural in the module. -/
@@ -291,7 +291,7 @@ theorem localizedModuleMap_cechι {N P : Type*} [AddCommGroup N] [Module R N] [A
 
 /-- The differential of the Čech complex is natural in the module. -/
 theorem cechTermLinearMap_cechD {N P : Type*} [AddCommGroup N] [Module R N] [AddCommGroup P]
-    [Module R P] (g : N →ₗ[R] P) (p : ℕ) (x : Cech.cechTerm f N p) :
+    [Module R P] (g : N →ₗ[R] P) (p : ℕ) (x : Root.Cech.cechTerm f N p) :
     cechTermLinearMap f g (p + 1) (Cech.cechD f N p x) =
       Cech.cechD f P p (cechTermLinearMap f g p x) := by
   have key : (cechTermLinearMap f g (p + 1)).comp (Cech.cechD f N p) =
@@ -312,7 +312,7 @@ variable {J : Type (max u v)} [DecidableEq J] (M : J → Type (max u v))
 modules is the direct sum of the Čech complexes: localization commutes with direct sums, and the
 two direct sums — over the index sets `s` and over the family — may be interchanged. -/
 def cechTermDirectSumEquiv (p : ℕ) :
-    Cech.cechTerm f (DirectSum J M) p ≃ₗ[R] DirectSum J fun j => Cech.cechTerm f (M j) p :=
+    Root.Cech.cechTerm f (DirectSum J M) p ≃ₗ[R] DirectSum J fun j => Root.Cech.cechTerm f (M j) p :=
   (DirectSum.congrLinearEquiv fun s : {s : Finset (Fin r) // s.card = p} =>
       localizedModuleDirectSumEquiv (Cech.cechSub f s.val) M).trans
     (directSumCommEquiv (R := R) fun (s : {s : Finset (Fin r) // s.card = p}) (j : J) =>
@@ -320,13 +320,13 @@ def cechTermDirectSumEquiv (p : ℕ) :
 
 /-- The inverse of `cechTermDirectSumEquiv` is, on the `j`-th summand, the map of Čech terms
 induced by the inclusion of `M j` into the direct sum. -/
-theorem cechTermDirectSumEquiv_symm_lof (p : ℕ) (j : J) (y : Cech.cechTerm f (M j) p) :
+theorem cechTermDirectSumEquiv_symm_lof (p : ℕ) (j : J) (y : Root.Cech.cechTerm f (M j) p) :
     (cechTermDirectSumEquiv f M p).symm
-        (DirectSum.lof R J (fun k => Cech.cechTerm f (M k) p) j y) =
+        (DirectSum.lof R J (fun k => Root.Cech.cechTerm f (M k) p) j y) =
       cechTermLinearMap f (DirectSum.lof R J M j) p y := by
   have key : (cechTermDirectSumEquiv f M p).toLinearMap.comp
         (cechTermLinearMap f (DirectSum.lof R J M j) p) =
-      DirectSum.lof R J (fun k => Cech.cechTerm f (M k) p) j := by
+      DirectSum.lof R J (fun k => Root.Cech.cechTerm f (M k) p) j := by
     refine DirectSum.linearMap_ext R fun s => LinearMap.ext fun x => ?_
     change cechTermDirectSumEquiv f M p (cechTermLinearMap f (DirectSum.lof R J M j) p
         (DirectSum.lof R _ (fun t => Cech.cechMod f (M j) t.val) s x)) = _
@@ -340,7 +340,7 @@ theorem cechTermDirectSumEquiv_symm_lof (p : ℕ) (j : J) (y : Cech.cechTerm f (
 /-- The identification of the Čech terms of a direct sum with the direct sum of the Čech terms
 is compatible with the Čech differentials. -/
 theorem cechD_cechTermDirectSumEquiv_symm (p : ℕ)
-    (u : DirectSum J fun j => Cech.cechTerm f (M j) p) :
+    (u : DirectSum J fun j => Root.Cech.cechTerm f (M j) p) :
     Cech.cechD f (DirectSum J M) p ((cechTermDirectSumEquiv f M p).symm u) =
       (cechTermDirectSumEquiv f M (p + 1)).symm
         (DirectSum.lmap (fun j => Cech.cechD f (M j) p) u) := by
@@ -350,17 +350,17 @@ theorem cechD_cechTermDirectSumEquiv_symm (p : ℕ)
         (DirectSum.lmap fun j => Cech.cechD f (M j) p) := by
     refine DirectSum.linearMap_ext R fun j => LinearMap.ext fun y => ?_
     change Cech.cechD f (DirectSum J M) p ((cechTermDirectSumEquiv f M p).symm
-          (DirectSum.lof R J (fun k => Cech.cechTerm f (M k) p) j y)) =
+          (DirectSum.lof R J (fun k => Root.Cech.cechTerm f (M k) p) j y)) =
         (cechTermDirectSumEquiv f M (p + 1)).symm
           (DirectSum.lmap (fun k => Cech.cechD f (M k) p)
-            (DirectSum.lof R J (fun k => Cech.cechTerm f (M k) p) j y))
+            (DirectSum.lof R J (fun k => Root.Cech.cechTerm f (M k) p) j y))
     rw [cechTermDirectSumEquiv_symm_lof, DirectSum.lmap_lof,
       cechTermDirectSumEquiv_symm_lof, cechTermLinearMap_cechD]
   exact LinearMap.congr_fun key u
 
 /-- The degreewise direct sum of the Čech complexes of a family of modules. -/
 def directSumCechComplex : CochainComplex (ModuleCat.{max u v} R) ℕ :=
-  CochainComplex.of (fun p => ModuleCat.of R (DirectSum J fun j => Cech.cechTerm f (M j) p))
+  CochainComplex.of (fun p => ModuleCat.of R (DirectSum J fun j => Root.Cech.cechTerm f (M j) p))
     (fun p => ModuleCat.ofHom (DirectSum.lmap fun j => Cech.cechD f (M j) p))
     (fun p => by
       apply ModuleCat.hom_ext
@@ -371,14 +371,14 @@ def directSumCechComplex : CochainComplex (ModuleCat.{max u v} R) ℕ :=
 /-- **The Čech complex of a direct sum is the direct sum of the Čech complexes.** This is the
 complex-level form of the fact that localization commutes with direct sums. -/
 def cechComplexDirectSumIso :
-    Cech.cechComplex f (DirectSum J M) ≅ directSumCechComplex f M :=
+    Root.Cech.cechComplex f (DirectSum J M) ≅ directSumCechComplex f M :=
   (HomologicalComplex.Hom.isoOfComponents
     (fun p => (cechTermDirectSumEquiv f M p).symm.toModuleIso)
     (fun p q hpq => by
       obtain rfl : p + 1 = q := hpq
       apply ModuleCat.hom_ext
       refine LinearMap.ext fun u => ?_
-      simp only [Cech.cechComplex, directSumCechComplex, CochainComplex.of_d,
+      simp only [Root.Cech.cechComplex, directSumCechComplex, CochainComplex.of_d,
         ModuleCat.hom_comp, ModuleCat.hom_ofHom]
       exact cechD_cechTermDirectSumEquiv_symm f M p u)).symm
 
@@ -386,12 +386,12 @@ omit [DecidableEq J] in
 /-- The differential of the degreewise direct sum acts componentwise. -/
 theorem directSumCechComplex_d_eq (p q : ℕ) :
     ((directSumCechComplex f M).d p q).hom =
-      DirectSum.lmap fun j => ((Cech.cechComplex f (M j)).d p q).hom := by
+      DirectSum.lmap fun j => ((Root.Cech.cechComplex f (M j)).d p q).hom := by
   by_cases hpq : (ComplexShape.up ℕ).Rel p q
   · obtain rfl : p + 1 = q := hpq
-    simp only [directSumCechComplex, Cech.cechComplex, CochainComplex.of_d, ModuleCat.hom_ofHom]
+    simp only [directSumCechComplex, Root.Cech.cechComplex, CochainComplex.of_d, ModuleCat.hom_ofHom]
     rfl
-  · have h0 : ∀ k : J, ((Cech.cechComplex f (M k)).d p q).hom = 0 := fun k => by
+  · have h0 : ∀ k : J, ((Root.Cech.cechComplex f (M k)).d p q).hom = 0 := fun k => by
       rw [HomologicalComplex.shape _ _ _ hpq, ModuleCat.hom_zero]
     rw [HomologicalComplex.shape _ _ _ hpq, ModuleCat.hom_zero]
     refine LinearMap.ext fun u => DFinsupp.ext fun j => ?_
@@ -403,36 +403,36 @@ omit [DecidableEq J] in
 nonzero components, each of which is a coboundary; taking the chosen primitives on the support and
 zero elsewhere produces a primitive in the direct sum. -/
 theorem exactAt_directSumCechComplex (n : ℕ)
-    (h : ∀ j, (Cech.cechComplex f (M j)).ExactAt n) :
+    (h : ∀ j, (Root.Cech.cechComplex f (M j)).ExactAt n) :
     (directSumCechComplex f M).ExactAt n := by
   classical
-  have main : ∀ u : DirectSum J fun k => Cech.cechTerm f (M k) n,
+  have main : ∀ u : DirectSum J fun k => Root.Cech.cechTerm f (M k) n,
       ((directSumCechComplex f M).d n ((ComplexShape.up ℕ).next n)).hom u = 0 →
         ∃ v : DirectSum J fun k =>
-            Cech.cechTerm f (M k) ((ComplexShape.up ℕ).prev n),
+            Root.Cech.cechTerm f (M k) ((ComplexShape.up ℕ).prev n),
           ((directSumCechComplex f M).d ((ComplexShape.up ℕ).prev n) n).hom v = u := by
     intro u hu
     have hug : ∀ j,
-        ((Cech.cechComplex f (M j)).d n ((ComplexShape.up ℕ).next n)).hom (u j) = 0 := by
+        ((Root.Cech.cechComplex f (M j)).d n ((ComplexShape.up ℕ).next n)).hom (u j) = 0 := by
       intro j
       have hu' : (DirectSum.lmap fun k =>
-            ((Cech.cechComplex f (M k)).d n ((ComplexShape.up ℕ).next n)).hom) u = 0 :=
+            ((Root.Cech.cechComplex f (M k)).d n ((ComplexShape.up ℕ).next n)).hom) u = 0 :=
         (LinearMap.congr_fun
           (directSumCechComplex_d_eq f M n ((ComplexShape.up ℕ).next n)) u).symm.trans hu
       exact congrArg (fun z => z j) hu'
-    have hex : ∀ j, ∃ v : Cech.cechTerm f (M j) ((ComplexShape.up ℕ).prev n),
-        ((Cech.cechComplex f (M j)).d ((ComplexShape.up ℕ).prev n) n).hom v = u j := by
+    have hex : ∀ j, ∃ v : Root.Cech.cechTerm f (M j) ((ComplexShape.up ℕ).prev n),
+        ((Root.Cech.cechComplex f (M j)).d ((ComplexShape.up ℕ).prev n) n).hom v = u j := by
       intro j
       obtain ⟨v, hv⟩ := (ShortComplex.moduleCat_exact_iff _).1 (h j) (u j) (hug j)
       exact ⟨v, hv⟩
     choose w hw using hex
-    set W : DirectSum J fun k => Cech.cechTerm f (M k) ((ComplexShape.up ℕ).prev n) :=
+    set W : DirectSum J fun k => Root.Cech.cechTerm f (M k) ((ComplexShape.up ℕ).prev n) :=
       DFinsupp.mk (DFinsupp.support u) fun j => w j.val with hW
     refine ⟨W, ?_⟩
     have step : (DirectSum.lmap fun k =>
-        ((Cech.cechComplex f (M k)).d ((ComplexShape.up ℕ).prev n) n).hom) W = u := by
+        ((Root.Cech.cechComplex f (M k)).d ((ComplexShape.up ℕ).prev n) n).hom) W = u := by
       refine DFinsupp.ext fun j => ?_
-      change ((Cech.cechComplex f (M j)).d ((ComplexShape.up ℕ).prev n) n).hom (W j) = u j
+      change ((Root.Cech.cechComplex f (M j)).d ((ComplexShape.up ℕ).prev n) n).hom (W j) = u j
       by_cases hj : j ∈ DFinsupp.support u
       · rw [hW, DFinsupp.mk_apply, dite_eq_left hj]
         exact hw j
@@ -447,8 +447,8 @@ omit [DecidableEq J] in
 /-- The Čech complex of a direct sum of modules is exact in a degree as soon as the Čech complex
 of each summand is. -/
 theorem exactAt_cechComplex_directSum (n : ℕ)
-    (h : ∀ j, (Cech.cechComplex f (M j)).ExactAt n) :
-    (Cech.cechComplex f (DirectSum J M)).ExactAt n := by
+    (h : ∀ j, (Root.Cech.cechComplex f (M j)).ExactAt n) :
+    (Root.Cech.cechComplex f (DirectSum J M)).ExactAt n := by
   classical
   exact (exactAt_directSumCechComplex f M n h).of_iso (cechComplexDirectSumIso f M).symm
 
@@ -482,16 +482,16 @@ theorem isZero_homology_localCohomology_directSum
       (isZero_extendedCechComplex_X f (ModuleCat.of R (DirectSum J M)) i
         (Or.inl hneg))).isZero_homology
   · obtain ⟨n, rfl⟩ : ∃ n : ℕ, i = (n : ℤ) := ⟨i.toNat, by omega⟩
-    have hsum : ∀ j, (Cech.cechComplex f (M j)).ExactAt n := by
+    have hsum : ∀ j, (Root.Cech.cechComplex f (M j)).ExactAt n := by
       intro j
       obtain ⟨ej⟩ := nonempty_homology_localCohomology_iso_cechHomology f
         (ModuleCat.of R (M j)) I hI hIf (n : ℤ)
       rw [HomologicalComplex.exactAt_iff_isZero_homology]
       exact IsZero.of_iso (IsZero.of_iso (h j) ej.symm)
-        (HomologicalComplex.extendHomologyIso (Cech.cechComplex f (M j))
+        (HomologicalComplex.extendHomologyIso (Root.Cech.cechComplex f (M j))
           ComplexShape.embeddingUpNat (j := n) (j' := (n : ℤ)) (by simp)).symm
     refine IsZero.of_iso ?_ (HomologicalComplex.extendHomologyIso
-      (Cech.cechComplex f (DirectSum J M)) ComplexShape.embeddingUpNat
+      (Root.Cech.cechComplex f (DirectSum J M)) ComplexShape.embeddingUpNat
       (j := n) (j' := (n : ℤ)) (by simp))
     rw [← HomologicalComplex.exactAt_iff_isZero_homology]
     exact exactAt_cechComplex_directSum f M n hsum

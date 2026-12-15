@@ -51,14 +51,14 @@ instance search on this site; it is opened from the scoped namespace
 -/
 
 attribute [local instance high]
-  AlgebraicGeometry.Scheme.hasSheafify_smallEtaleTopology
-  AlgebraicGeometry.Scheme.wEqualsLocallyBijective_smallEtaleTopology
+  Stacks.AlgebraicGeometry.Scheme.hasSheafify_smallEtaleTopology
+  Stacks.AlgebraicGeometry.Scheme.wEqualsLocallyBijective_smallEtaleTopology
 
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits Opposite
 open AlgebraicGeometry AlgebraicGeometry.Scheme
-open scoped AlgebraicGeometry.Scheme.SmallEtaleColimits
+open scoped Stacks.AlgebraicGeometry.Scheme.SmallEtaleColimits
 
 universe v u
 
@@ -91,7 +91,7 @@ theorem preservesColimitsOfShape_discrete_rightDerived_Γ_smallEtale (p : ℕ)
       ((Sheaf.Γ X.smallEtaleTopology AddCommGrpCat.{max (u + 1) v}).rightDerived p) :=
   have : HasCoproducts.{max (u + 1) v}
       (Sheaf X.smallEtaleTopology AddCommGrpCat.{max (u + 1) v}) :=
-    ⟨fun _ => hasColimitsOfShape_sheaf_smallEtaleTopology.{u, v} X _⟩
+    ⟨fun _ => AlgebraicGeometry.Scheme.hasColimitsOfShape_sheaf_smallEtaleTopology.{u, v} X _⟩
   have : PreservesColimitsOfShape (Finset (Discrete α))
       ((Sheaf.Γ X.smallEtaleTopology AddCommGrpCat.{max (u + 1) v}).rightDerived p) :=
     preservesColimitsOfShape_rightDerived_Γ_smallEtale.{v} X p _
@@ -101,7 +101,7 @@ theorem preservesColimitsOfShape_discrete_rightDerived_Γ_smallEtale (p : ℕ)
 does.** -/
 theorem isZero_rightDerived_Γ_sigma_smallEtale (p : ℕ) {α : Type (max (u + 1) v)}
     (F : α → Sheaf X.smallEtaleTopology AddCommGrpCat.{max (u + 1) v})
-    (hF : haveI := Scheme.hasSheafify_smallEtaleTopology.{u, max (u + 1) v} X
+    (hF : haveI := AlgebraicGeometry.Scheme.hasSheafify_smallEtaleTopology.{u, max (u + 1) v} X
       ∀ a, IsZero
       (((Sheaf.Γ X.smallEtaleTopology AddCommGrpCat.{max (u + 1) v}).rightDerived p).obj (F a))) :
     IsZero (((Sheaf.Γ X.smallEtaleTopology
@@ -119,11 +119,11 @@ theorem isZero_rightDerived_Γ_sigma_smallEtale (p : ℕ) {α : Type (max (u + 1
 /-- **The degree-`p` étale cohomology of a direct sum vanishes as soon as that of every summand
 does**, stated for Mathlib's `CategoryTheory.Sheaf.H`. -/
 theorem subsingleton_sheafH_sigma_smallEtale
-    [haveI := Scheme.hasSheafify_smallEtaleTopology.{u, max (u + 1) v} X;
+    [haveI := AlgebraicGeometry.Scheme.hasSheafify_smallEtaleTopology.{u, max (u + 1) v} X;
       HasExt.{max (u + 1) v} (Sheaf X.smallEtaleTopology AddCommGrpCat.{max (u + 1) v})]
     (p : ℕ) {α : Type (max (u + 1) v)}
     (F : α → Sheaf X.smallEtaleTopology AddCommGrpCat.{max (u + 1) v})
-    (hF : haveI := Scheme.hasSheafify_smallEtaleTopology.{u, max (u + 1) v} X
+    (hF : haveI := AlgebraicGeometry.Scheme.hasSheafify_smallEtaleTopology.{u, max (u + 1) v} X
       ∀ a, Subsingleton (Sheaf.H.{max (u + 1) v, max (u + 1) v} (F a) p)) :
     Subsingleton (Sheaf.H.{max (u + 1) v, max (u + 1) v} (∐ F) p) :=
   (Cohomology.GlobalSections.subsingleton_sheafH_iff_isZero_rightDerivedΓ.{v}
@@ -136,7 +136,7 @@ theorem subsingleton_sheafH_sigma_smallEtale
 type of the scheme universe, such as the closed points of `X`. -/
 theorem isZero_rightDerived_Γ_sigma_smallEtale_small (p : ℕ) {α : Type u}
     (F : α → Sheaf X.smallEtaleTopology AddCommGrpCat.{max (u + 1) v})
-    (hF : haveI := Scheme.hasSheafify_smallEtaleTopology.{u, max (u + 1) v} X
+    (hF : haveI := AlgebraicGeometry.Scheme.hasSheafify_smallEtaleTopology.{u, max (u + 1) v} X
       ∀ a, IsZero
       (((Sheaf.Γ X.smallEtaleTopology AddCommGrpCat.{max (u + 1) v}).rightDerived p).obj (F a))) :
     IsZero (((Sheaf.Γ X.smallEtaleTopology
@@ -150,10 +150,10 @@ theorem isZero_rightDerived_Γ_sigma_smallEtale_small (p : ℕ) {α : Type u}
 /-- `Stacks.EtaleCohomology.subsingleton_sheafH_sigma_smallEtale` for a family indexed by a type
 of the scheme universe, such as the closed points of `X`. -/
 theorem subsingleton_sheafH_sigma_smallEtale_small
-    [haveI := Scheme.hasSheafify_smallEtaleTopology.{u, max (u + 1) v} X;
+    [haveI := AlgebraicGeometry.Scheme.hasSheafify_smallEtaleTopology.{u, max (u + 1) v} X;
       HasExt.{max (u + 1) v} (Sheaf X.smallEtaleTopology AddCommGrpCat.{max (u + 1) v})]
     (p : ℕ) {α : Type u} (F : α → Sheaf X.smallEtaleTopology AddCommGrpCat.{max (u + 1) v})
-    (hF : haveI := Scheme.hasSheafify_smallEtaleTopology.{u, max (u + 1) v} X
+    (hF : haveI := AlgebraicGeometry.Scheme.hasSheafify_smallEtaleTopology.{u, max (u + 1) v} X
       ∀ a, Subsingleton (Sheaf.H.{max (u + 1) v, max (u + 1) v} (F a) p)) :
     Subsingleton (Sheaf.H.{max (u + 1) v, max (u + 1) v} (∐ F) p) :=
   (Cohomology.GlobalSections.subsingleton_sheafH_iff_isZero_rightDerivedΓ.{v}

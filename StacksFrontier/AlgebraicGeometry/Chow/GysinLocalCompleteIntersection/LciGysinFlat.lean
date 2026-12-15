@@ -76,15 +76,15 @@ theorem ringKrullDim_stalk_eq_sub_toNat_residueTrdeg {P Y : Scheme.{u}} (g : P �
   have hq : LocallyOfFiniteType (g.fiberToSpecResidueField (g.base ζ)) :=
     (inferInstance : LocallyOfFiniteType (pullback.snd g (Y.fromSpecResidueField (g.base ζ))))
   have hfibre := ht (g.base ζ) ⟨g.asFiber ζ⟩
-  have hAt := @topologicalKrullDimAt_eq_of_equidimensional _ _ (g.fiber (g.base ζ))
+  have hAt := @AlgebraicGeometry.topologicalKrullDimAt_eq_of_equidimensional _ _ (g.fiber (g.base ζ))
     (g.fiberToSpecResidueField (g.base ζ)) hq t hfibre.1 hfibre.2 (g.asFiber ζ)
   have hfx : topologicalKrullDimAt (g.fiber (g.base ζ)) (g.asFiber ζ) =
       ringKrullDim ((g.fiber (g.base ζ)).presheaf.stalk (g.asFiber ζ)) +
         (Cardinal.toENat (residueTrdeg g ζ) : WithBot ℕ∞) :=
-    topologicalKrullDimAt_fiber_eq_krullDimOfRing_stalk_add_trdeg g ζ
+    AlgebraicGeometry.topologicalKrullDimAt_fiber_eq_krullDimOfRing_stalk_add_trdeg g ζ
   rw [hAt] at hfx
-  have hflat := ringKrullDim_stalk_eq_add_ringKrullDim_stalk_fiber_of_flat g ζ
-  rw [(ringKrullDim_stalk_eq_zero_iff_mem_genericPoints Y _).mpr hζ, zero_add] at hflat
+  have hflat := AlgebraicGeometry.ringKrullDim_stalk_eq_add_ringKrullDim_stalk_fiber_of_flat g ζ
+  rw [(AlgebraicGeometry.ringKrullDim_stalk_eq_zero_iff_mem_genericPoints Y _).mpr hζ, zero_add] at hflat
   rw [hflat]
   have hfin : Cardinal.toENat (residueTrdeg g ζ) = (Cardinal.toNat (residueTrdeg g ζ) : ℕ∞) := by
     rw [← Cardinal.toENat_nat, Cardinal.cast_toNat_of_lt_aleph0 (residueTrdeg_lt_aleph0 g ζ)]
@@ -121,35 +121,35 @@ theorem fiberRank_conormalModule_add_of_flat (i : X ⟶ P) [IsImmersion i] (g : 
     (hig : i ≫ g = f) (hreg : Stacks.AlgebraicGeometry.RegularIdealSheaf.IsRegularImmersion i)
     {ξ : X} (hξ : ξ ∈ genericPoints X) {s t : ℕ}
     (hs : AlgebraicGeometry.RelativeDimension
-      (f.resConnectedComponent (_root_.ConnectedComponents.mk ξ)) s)
+      ((AlgebraicGeometry.Scheme.Hom.resConnectedComponent f (_root_.ConnectedComponents.mk ξ))) s)
     (ht : AlgebraicGeometry.RelativeDimension
-      (g.resConnectedComponent (i.continuous.connectedComponentsMap
-        (_root_.ConnectedComponents.mk ξ))) t) :
-    Scheme.Modules.fiberRank (conormalModule i) ξ + s = t := by
+      ((AlgebraicGeometry.Scheme.Hom.resConnectedComponent g (i.continuous.connectedComponentsMap
+        (_root_.ConnectedComponents.mk ξ)))) t) :
+    AlgebraicGeometry.Scheme.Modules.fiberRank (conormalModule i) ξ + s = t := by
   set a := _root_.ConnectedComponents.mk ξ
   set c := i.continuous.connectedComponentsMap a
-  set ga := g.resConnectedComponent c
-  set fa := f.resConnectedComponent a
-  set ξa : (X.connectedComponentOpens a : Scheme.{u}) := ⟨ξ, mem_connectedComponentOpens_mk ξ⟩
-  have hmem : i ξ ∈ P.connectedComponentOpens c :=
-    i.connectedComponentOpens_le_preimage a (mem_connectedComponentOpens_mk ξ)
-  set pt : (P.connectedComponentOpens c : Scheme.{u}) := ⟨i ξ, hmem⟩
+  set ga := (AlgebraicGeometry.Scheme.Hom.resConnectedComponent g c)
+  set fa := (AlgebraicGeometry.Scheme.Hom.resConnectedComponent f a)
+  set ξa : ((AlgebraicGeometry.Scheme.connectedComponentOpens X a) : Scheme.{u}) := ⟨ξ, mem_connectedComponentOpens_mk ξ⟩
+  have hmem : i ξ ∈ (AlgebraicGeometry.Scheme.connectedComponentOpens P c) :=
+    (AlgebraicGeometry.Scheme.Hom.connectedComponentOpens_le_preimage i a (mem_connectedComponentOpens_mk ξ))
+  set pt : ((AlgebraicGeometry.Scheme.connectedComponentOpens P c) : Scheme.{u}) := ⟨i ξ, hmem⟩
   have hy : f ξ ∈ genericPoints Y :=
     AlgebraicGeometry.mem_genericPoints_of_generalizingMap (Flat.generalizingMap f) hξ
-  have hξa : ξa ∈ genericPoints (X.connectedComponentOpens a : Scheme.{u}) :=
-    mem_genericPoints_source_of_isOpenImmersion (X.connectedComponentOpens a).ι hξ
-  have hfa : (Y.connectedComponentOpens (f.continuous.connectedComponentsMap a)).ι (fa ξa) =
+  have hξa : ξa ∈ genericPoints ((AlgebraicGeometry.Scheme.connectedComponentOpens X a) : Scheme.{u}) :=
+    AlgebraicGeometry.mem_genericPoints_source_of_isOpenImmersion ((AlgebraicGeometry.Scheme.connectedComponentOpens X a)).ι hξ
+  have hfa : ((AlgebraicGeometry.Scheme.connectedComponentOpens Y (f.continuous.connectedComponentsMap a))).ι (fa ξa) =
       f ξ := by
-    rw [← Scheme.Hom.comp_apply, Scheme.Hom.resConnectedComponent_comp_ι]
+    rw [← Scheme.Hom.comp_apply, AlgebraicGeometry.Scheme.Hom.resConnectedComponent_comp_ι]
     rfl
-  have hga : (Y.connectedComponentOpens (g.continuous.connectedComponentsMap c)).ι (ga pt) =
+  have hga : ((AlgebraicGeometry.Scheme.connectedComponentOpens Y (g.continuous.connectedComponentsMap c))).ι (ga pt) =
       f ξ := by
-    rw [← Scheme.Hom.comp_apply, Scheme.Hom.resConnectedComponent_comp_ι, Scheme.Hom.comp_apply]
+    rw [← Scheme.Hom.comp_apply, AlgebraicGeometry.Scheme.Hom.resConnectedComponent_comp_ι, Scheme.Hom.comp_apply]
     exact (Scheme.Hom.comp_apply i g ξ).symm.trans (by rw [hig])
   have hfaξ : fa ξa ∈ genericPoints _ :=
-    mem_genericPoints_source_of_isOpenImmersion _ (by rw [hfa]; exact hy)
+    AlgebraicGeometry.mem_genericPoints_source_of_isOpenImmersion _ (by rw [hfa]; exact hy)
   have hgapt : ga pt ∈ genericPoints _ :=
-    mem_genericPoints_source_of_isOpenImmersion _ (by rw [hga]; exact hy)
+    AlgebraicGeometry.mem_genericPoints_source_of_isOpenImmersion _ (by rw [hga]; exact hy)
   have hDf := ringKrullDim_stalk_eq_sub_toNat_residueTrdeg fa hs ξa hfaξ
   rw [AlgebraicGeometry.ringKrullDim_stalk_eq_zero_of_mem_genericPoints _ ξa hξa] at hDf
   have hlef := toNat_residueTrdeg_le_of_relativeDimension fa s hs ξa
@@ -157,10 +157,10 @@ theorem fiberRank_conormalModule_add_of_flat (i : X ⟶ P) [IsImmersion i] (g : 
     have h0 : s - Cardinal.toNat (residueTrdeg fa ξa) = 0 := by exact_mod_cast hDf.symm
     omega
   have htr : residueTrdeg ga pt = residueTrdeg fa ξa := by
-    rw [← residueTrdeg_eq_of_comp_eq_comp (P.connectedComponentOpens c).ι g ga _
-        (Scheme.Hom.resConnectedComponent_comp_ι g c).symm pt,
-      ← residueTrdeg_eq_of_comp_eq_comp (X.connectedComponentOpens a).ι f fa _
-        (Scheme.Hom.resConnectedComponent_comp_ι f a).symm ξa]
+    rw [← residueTrdeg_eq_of_comp_eq_comp ((AlgebraicGeometry.Scheme.connectedComponentOpens P c)).ι g ga _
+        (AlgebraicGeometry.Scheme.Hom.resConnectedComponent_comp_ι g c).symm pt,
+      ← residueTrdeg_eq_of_comp_eq_comp ((AlgebraicGeometry.Scheme.connectedComponentOpens X a)).ι f fa _
+        (AlgebraicGeometry.Scheme.Hom.resConnectedComponent_comp_ι f a).symm ξa]
     have h := residueTrdeg_comp i g ξ
     rw [hig, residueTrdeg_eq_zero_of_isPreimmersion i, add_zero] at h
     exact h.symm
@@ -171,11 +171,11 @@ theorem fiberRank_conormalModule_add_of_flat (i : X ⟶ P) [IsImmersion i] (g : 
     i hreg ξ
   rw [AlgebraicGeometry.ringKrullDim_stalk_eq_zero_of_mem_genericPoints X ξ hξ, zero_add] at hdimP
   have hPc : ringKrullDim (P.presheaf.stalk (i ξ)) =
-      ringKrullDim ((P.connectedComponentOpens c : Scheme.{u}).presheaf.stalk pt) :=
+      ringKrullDim (((AlgebraicGeometry.Scheme.connectedComponentOpens P c) : Scheme.{u}).presheaf.stalk pt) :=
     ringKrullDim_eq_of_ringEquiv
-      (asIso ((P.connectedComponentOpens c).ι.stalkMap pt)).commRingCatIsoToRingEquiv
+      (asIso (((AlgebraicGeometry.Scheme.connectedComponentOpens P c)).ι.stalkMap pt)).commRingCatIsoToRingEquiv
   rw [hPc, hDg] at hdimP
-  have h : t - s = Scheme.Modules.fiberRank (conormalModule i) ξ := by exact_mod_cast hdimP
+  have h : t - s = AlgebraicGeometry.Scheme.Modules.fiberRank (conormalModule i) ξ := by exact_mod_cast hdimP
   omega
 
 end Codimension
@@ -232,7 +232,7 @@ theorem BivariantClass.eq_of_capFundamentalFormula_of_flat {r : ℕ}
       ⟨W, W.property.1, isClosed_of_mem_irreducibleComponents (W : Set T) W.property⟩ _ hgen, hk]
   have hstr : pullback.snd f t ≫ (t ≫ sY) = pullback.fst f t ≫ sX :=
     pullbackSnd_comp_structureMorphism hf t
-  have hpure : ∀ W : irreducibleComponents (pullback f t : Scheme.{u}),
+  have hpure : ∀ W : irreducibleComponents (Limits.pullback f t : Scheme.{u}),
       relativeDimension C.dimensionFunction (pullback.fst f t ≫ sX) W.property.1.genericPoint =
         k + r := by
     intro W
@@ -242,7 +242,7 @@ theorem BivariantClass.eq_of_capFundamentalFormula_of_flat {r : ℕ}
         isClosed_univ⟩ (genericPoint T) (genericPoint_spec T), hk,
       deltaDimension_eq_of_isGenericPoint C _ _ W.property.1.genericPoint
         (W.property.1.isGenericPoint_genericPoint
-          (isClosed_of_mem_irreducibleComponents (W : Set (pullback f t : Scheme.{u})) W.property)),
+          (isClosed_of_mem_irreducibleComponents (W : Set (Limits.pullback f t : Scheme.{u})) W.property)),
       hstr] at h
     exact h
   have hdim : schemeDeltaDimension C (pullback.fst f t ≫ sX) ≤ ((k - -(r : ℤ) : ℤ) : EInt) := by
@@ -250,16 +250,16 @@ theorem BivariantClass.eq_of_capFundamentalFormula_of_flat {r : ℕ}
       (pullback.fst f t ≫ sX) (𝟙 _) (k := k - -(r : ℤ)) fun w ↦ by
         simpa using (relativeDimension_le_of_forall_genericPoint C _ hpure w).trans
           (le_of_eq (by ring))
-  have hCM : ∀ ξ : (pullback f t : Scheme.{u}),
+  have hCM : ∀ ξ : (Limits.pullback f t : Scheme.{u}),
       relativeDimension C.dimensionFunction (pullback.fst f t ≫ sX) ξ = k - -(r : ℤ) →
       IsCohenMacaulayLocalRing (T.presheaf.stalk (pullback.snd f t ξ)) := by
     intro ξ hξ
     have h0 := ringKrullDim_stalk_eq_toNat_sub_relativeDimension C _ hpure ξ
     rw [hξ, show k + (r : ℤ) - (k - -(r : ℤ)) = 0 by ring] at h0
-    have hgen : ξ ∈ genericPoints (pullback f t : Scheme.{u}) :=
-      (ringKrullDim_stalk_eq_zero_iff_mem_genericPoints _ ξ).mp (by simpa using h0)
+    have hgen : ξ ∈ genericPoints (Limits.pullback f t : Scheme.{u}) :=
+      (AlgebraicGeometry.ringKrullDim_stalk_eq_zero_iff_mem_genericPoints _ ξ).mp (by simpa using h0)
     exact isCohenMacaulayLocalRing_of_ringKrullDim_eq_zero _
-      ((ringKrullDim_stalk_eq_zero_iff_mem_genericPoints T _).mpr
+      ((AlgebraicGeometry.ringKrullDim_stalk_eq_zero_iff_mem_genericPoints T _).mpr
         (AlgebraicGeometry.mem_genericPoints_of_generalizingMap
           (Flat.generalizingMap (pullback.snd f t)) hgen))
   rw [hc k t hT hdim hCM, hc' k t hT hdim hCM]
@@ -272,7 +272,7 @@ component `X_a` is concentrated there in degree `-s_a`, where it satisfies
 `Stacks.Chow.BivariantClass.CapFundamentalFormula` in every degree. -/
 theorem hasCapFundamentalFormula_completedFlatPullback
     (hrel : ∀ a : _root_.ConnectedComponents X,
-      ∃ r : ℕ, AlgebraicGeometry.RelativeDimension (f.resConnectedComponent a) r) :
+      ∃ r : ℕ, AlgebraicGeometry.RelativeDimension ((AlgebraicGeometry.Scheme.Hom.resConnectedComponent f a)) r) :
     completedBivariantGroup.HasCapFundamentalFormula C (completedFlatPullback C sX sY f hf hrel)
       fun a ↦ -(flatComponentRelativeDimension f hrel a : ℤ) := fun a ↦
   ⟨by rw [completedFlatPullback_apply, DirectSum.of_eq_same], fun n ↦ by
@@ -285,7 +285,7 @@ relative dimension `s_a` on each connected component `X_a` of `X`. Two completed
 `Stacks.Chow.BivariantClass.CapFundamentalFormula` in every degree, are equal. -/
 theorem completedBivariantGroup.eq_of_hasCapFundamentalFormula
     (hrel : ∀ a : _root_.ConnectedComponents X,
-      ∃ r : ℕ, AlgebraicGeometry.RelativeDimension (f.resConnectedComponent a) r)
+      ∃ r : ℕ, AlgebraicGeometry.RelativeDimension ((AlgebraicGeometry.Scheme.Hom.resConnectedComponent f a)) r)
     {c c' : completedBivariantGroup C (gysinSystemOfInvertible C) sX sY f hf}
     {d d' : _root_.ConnectedComponents X → ℤ}
     (hc : completedBivariantGroup.HasCapFundamentalFormula C c d)
@@ -296,12 +296,12 @@ theorem completedBivariantGroup.eq_of_hasCapFundamentalFormula
   rw [(hc a).1, (hc' a).1]
   have key : ∀ (q q' : ℤ) (hq : q = -(flatComponentRelativeDimension f hrel a : ℤ))
       (hq' : q' = -(flatComponentRelativeDimension f hrel a : ℤ))
-      (x : BivariantClass C (gysinSystemOfInvertible C) ((X.connectedComponentOpens a).ι ≫ sX)
-        ((Y.connectedComponentOpens (f.continuous.connectedComponentsMap a)).ι ≫ sY)
-        (f.resConnectedComponent a) (f.resConnectedComponent_comp_ι_comp hf a) q)
-      (x' : BivariantClass C (gysinSystemOfInvertible C) ((X.connectedComponentOpens a).ι ≫ sX)
-        ((Y.connectedComponentOpens (f.continuous.connectedComponentsMap a)).ι ≫ sY)
-        (f.resConnectedComponent a) (f.resConnectedComponent_comp_ι_comp hf a) q'),
+      (x : BivariantClass C (gysinSystemOfInvertible C) (((AlgebraicGeometry.Scheme.connectedComponentOpens X a)).ι ≫ sX)
+        (((AlgebraicGeometry.Scheme.connectedComponentOpens Y (f.continuous.connectedComponentsMap a))).ι ≫ sY)
+        ((AlgebraicGeometry.Scheme.Hom.resConnectedComponent f a)) ((_root_.Stacks.AlgebraicGeometry.Scheme.Hom.resConnectedComponent_comp_ι_comp f) hf a) q)
+      (x' : BivariantClass C (gysinSystemOfInvertible C) (((AlgebraicGeometry.Scheme.connectedComponentOpens X a)).ι ≫ sX)
+        (((AlgebraicGeometry.Scheme.connectedComponentOpens Y (f.continuous.connectedComponentsMap a))).ι ≫ sY)
+        ((AlgebraicGeometry.Scheme.Hom.resConnectedComponent f a)) ((_root_.Stacks.AlgebraicGeometry.Scheme.Hom.resConnectedComponent_comp_ι_comp f) hf a) q'),
       (∀ n, x.CapFundamentalFormula C _ _ _ _ _ n) →
       (∀ n, x'.CapFundamentalFormula C _ _ _ _ _ n) →
       DirectSum.of _ q x = DirectSum.of _ q' x' := by
@@ -327,7 +327,7 @@ the relative dimension of `g` on the connected component of `P` containing `i(X_
 satisfies `Stacks.Chow.BivariantClass.CapFundamentalFormula` in every degree. -/
 theorem SmoothFactorization.hasCapFundamentalFormula_gysinMap [IsLocallyNoetherian X]
     [IsLocallyNoetherian Y] (F : SmoothFactorization f)
-    (hlci : IsLocalCompleteIntersectionMorphism f) :
+    (hlci : AlgebraicGeometry.IsLocalCompleteIntersectionMorphism f) :
     letI : IsLocallyNoetherian F.ambient := LocallyOfFiniteType.isLocallyNoetherian (F.proj ≫ sY)
     completedBivariantGroup.HasCapFundamentalFormula C (F.gysinMap C sX sY hf hlci)
       fun a ↦ (componentRank ((VirtualNormalBundle.ofIsRegularImmersion F.imm
@@ -344,7 +344,7 @@ theorem SmoothFactorization.hasCapFundamentalFormula_gysinMap [IsLocallyNoetheri
 morphism `f` and a factorization `f = g ∘ i` with `i` an immersion and `g` smooth, the class
 `i^! ∘ g^*` of Stacks 0FF3 is the flat pullback `f^*` of Stacks 0B78. -/
 theorem SmoothFactorization.gysinMap_eq_completedFlatPullbackOfFlatLCI [Flat f]
-    (F : SmoothFactorization f) (hlci : IsLocalCompleteIntersectionMorphism f) :
+    (F : SmoothFactorization f) (hlci : AlgebraicGeometry.IsLocalCompleteIntersectionMorphism f) :
     letI : IsLocallyNoetherian X := LocallyOfFiniteType.isLocallyNoetherian sX
     letI : IsLocallyNoetherian Y := LocallyOfFiniteType.isLocallyNoetherian sY
     F.gysinMap C sX sY hf hlci = completedFlatPullbackOfFlatLCI C sX sY f hf hlci := by
@@ -364,9 +364,9 @@ theorem SmoothFactorization.gysinMap_eq_completedFlatPullbackOfFlatLCI [Flat f]
     (relativeDimension_smoothComponentRelativeDimension F.proj _)
   have hrank : (componentRank ((VirtualNormalBundle.ofIsRegularImmersion F.imm hreg).toOpenFactor
       F.imm.liftCoborder_ι).bundle (_root_.ConnectedComponents.mk ξ) : ℤ) =
-        Scheme.Modules.fiberRank (conormalModule F.imm) ξ := by
+        AlgebraicGeometry.Scheme.Modules.fiberRank (conormalModule F.imm) ξ := by
     rw [← fiberRank_eq_componentRank _ _ ξ (mem_connectedComponentOpens_mk ξ)]
-    exact congrArg _ (Scheme.Modules.fiberRank_dualSheaf (conormalModule F.imm)
+    exact congrArg _ (AlgebraicGeometry.Scheme.Modules.fiberRank_dualSheaf (conormalModule F.imm)
       (isFiniteLocallyFree_conormalModule F.imm hreg) ξ)
   dsimp only
   rw [hrank]
@@ -379,7 +379,7 @@ completed bivariant group because the relative dimension of `f` is only locally 
 @[stacks 0FF4 "f^! = f^* in the completed bivariant group A^*(X → Y)^∧, the relative dimension \
 of the flat morphism f being only locally constant"]
 theorem lciGysinMap_eq_completedFlatPullbackOfFlatLCI [Flat f]
-    (hlci : IsLocalCompleteIntersectionMorphism f) (h : GysinMapExists f) :
+    (hlci : AlgebraicGeometry.IsLocalCompleteIntersectionMorphism f) (h : GysinMapExists f) :
     letI : IsLocallyNoetherian X := LocallyOfFiniteType.isLocallyNoetherian sX
     letI : IsLocallyNoetherian Y := LocallyOfFiniteType.isLocallyNoetherian sY
     lciGysinMap C sX sY hf hlci h = completedFlatPullbackOfFlatLCI C sX sY f hf hlci :=

@@ -126,7 +126,7 @@ theorem divisorAxiom (hA4' : 𝔇'.DivisorAxiom) : 𝔇.DivisorAxiom := by
     (Φ.c₁_comm _ _ _).trans (congrArg _ (picardClassOf_eq_of_iso _ _ _ _ _
       (Stacks.Divisors.invertibleSheafPullbackIso (baseChangeProj X) D)))
   rw [hc]
-  refine hA4' _ _ ((baseChange k k').map i) _ hD' (baseChangeSubschemeIso i D e he)
+  refine hA4' _ _ ((WeilCohomology.SmoothProjectiveScheme.baseChange k k').map i) _ hD' (baseChangeSubschemeIso i D e he)
     (baseChangeSubschemeIso_hom_ι i D e he) (Φ.ρ X a) ?_
   rw [ρ_apply, ← Φ.iso_natural, ha, TensorProduct.tmul_zero, map_zero]
 

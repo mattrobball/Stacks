@@ -60,11 +60,11 @@ def inverseImageRestrictScalarsComplexIso :
 /-- **The restriction `C|_{Y_k̄}` commutes with `res_ρ`** in the bounded below derived
 category. -/
 def fieldBaseChangeRestrictionRestrictScalarsIso :
-    (etaleModuleRestrictScalars ρ (fieldBaseChange Y kbar)).mapDerivedCategoryPlus.obj
+    (CategoryTheory.Functor.mapDerivedCategoryPlus (etaleModuleRestrictScalars ρ (fieldBaseChange Y kbar))).obj
         (fieldBaseChangeRestriction.{u, 0} Λ' Y kbar N) ≅
       fieldBaseChangeRestriction.{u, 0} Λ Y kbar
           ((etaleModuleRestrictScalars ρ Y.left).mapCochainComplexPlus.obj N) :=
-  (Functor.mapDerivedCategoryPlusQIso (etaleModuleRestrictScalars ρ (fieldBaseChange Y kbar))).app
+  (CategoryTheory.Functor.mapDerivedCategoryPlusQIso (etaleModuleRestrictScalars ρ (fieldBaseChange Y kbar))).app
       ((etaleModuleInverseImage.{u, 0} Λ'
       (fieldBaseChangeProj Y kbar)).mapCochainComplexPlus.obj N) ≪≫ DerivedCategory.Plus.Q.mapIso
       (inverseImageRestrictScalarsComplexIso ρ Y kbar N)
@@ -73,7 +73,7 @@ def fieldBaseChangeRestrictionRestrictScalarsIso :
 `res_ρ ∘ Q ⟶ Q ∘ res_ρ` followed by `Q` applied to `inverseImageRestrictScalarsComplexIso`. -/
 theorem fieldBaseChangeRestrictionRestrictScalarsIso_hom :
     (fieldBaseChangeRestrictionRestrictScalarsIso ρ Y kbar N).hom =
-      (Functor.mapDerivedCategoryPlusQIso (etaleModuleRestrictScalars ρ
+      (CategoryTheory.Functor.mapDerivedCategoryPlusQIso (etaleModuleRestrictScalars ρ
           (fieldBaseChange Y kbar))).hom.app ((etaleModuleInverseImage.{u, 0} Λ'
           (fieldBaseChangeProj Y kbar)).mapCochainComplexPlus.obj N) ≫ DerivedCategory.Plus.Q.map
           ((inverseImageRestrictScalarsComplexIso ρ Y kbar N).hom) :=
@@ -194,7 +194,7 @@ theorem restrictScalars_frobeniusTwist_Q :
 
 /-- The derived unit of `π̄_*` at the restricted complex, after the comparison. -/
 theorem restrictScalars_frobenius_derivedUnit :
-    (Functor.mapCochainComplexPlusDerivedUnit (etaleModuleDirectImage.{u, 0} Λ
+    (CategoryTheory.Functor.mapCochainComplexPlusDerivedUnit (etaleModuleDirectImage.{u, 0} Λ
         (geometricFrobeniusBaseChange Y kbar p q hcard))).app ((etaleModuleRestrictScalars ρ
         (fieldBaseChange Y kbar)).mapCochainComplexPlus.obj ((etaleModuleInverseImage.{u, 0} Λ'
         (fieldBaseChangeProj Y kbar)).mapCochainComplexPlus.obj N)) ≫
@@ -203,17 +203,17 @@ theorem restrictScalars_frobenius_derivedUnit :
       DerivedCategory.Plus.Q.map ((etaleModuleDirectImage.{u, 0} Λ
           (geometricFrobeniusBaseChange Y kbar p q hcard)).mapCochainComplexPlus.map
           ((inverseImageRestrictScalarsComplexIso ρ Y kbar N).hom)) ≫
-        (Functor.mapCochainComplexPlusDerivedUnit (etaleModuleDirectImage.{u, 0} Λ
+        (CategoryTheory.Functor.mapCochainComplexPlusDerivedUnit (etaleModuleDirectImage.{u, 0} Λ
             (geometricFrobeniusBaseChange Y kbar p q hcard))).app ((etaleModuleInverseImage.{u, 0} Λ
             (fieldBaseChangeProj Y kbar)).mapCochainComplexPlus.obj
             ((etaleModuleRestrictScalars ρ Y.left).mapCochainComplexPlus.obj N)) :=
-  ((Functor.mapCochainComplexPlusDerivedUnit (etaleModuleDirectImage.{u, 0} Λ
+  ((CategoryTheory.Functor.mapCochainComplexPlusDerivedUnit (etaleModuleDirectImage.{u, 0} Λ
       (geometricFrobeniusBaseChange Y kbar p q hcard))).naturality
       ((inverseImageRestrictScalarsComplexIso ρ Y kbar N).hom)).symm
 
 /-- **The canonical map `C|_{Y_k̄} ⟶ Rπ̄_*(C|_{Y_k̄})` commutes with `res_ρ`.** -/
 theorem restrictScalars_frobeniusRestrictionDerivedMap :
-    (etaleModuleRestrictScalars ρ (fieldBaseChange Y kbar)).mapDerivedCategoryPlus.map
+    (CategoryTheory.Functor.mapDerivedCategoryPlus (etaleModuleRestrictScalars ρ (fieldBaseChange Y kbar))).map
         (frobeniusRestrictionDerivedMap.{u, 0} Λ' Y kbar p q hcard N) ≫
       (etaleModuleDerivedDirectImageRestrictScalars ρ
           (geometricFrobeniusBaseChange Y kbar p q hcard)).hom.app
@@ -224,7 +224,7 @@ theorem restrictScalars_frobeniusRestrictionDerivedMap :
       frobeniusRestrictionDerivedMap.{u, 0} Λ Y kbar p q hcard
           ((etaleModuleRestrictScalars ρ Y.left).mapCochainComplexPlus.obj N) := by
   let R := etaleModuleDerivedDirectImage.{u, 0} Λ (geometricFrobeniusBaseChange Y kbar p q hcard)
-  let a := (etaleModuleRestrictScalars ρ (fieldBaseChange Y kbar)).mapDerivedCategoryPlus.map
+  let a := (CategoryTheory.Functor.mapDerivedCategoryPlus (etaleModuleRestrictScalars ρ (fieldBaseChange Y kbar))).map
       (DerivedCategory.Plus.Q.map (ObjectProperty.homMk (X := ((etaleModuleInverseImage.{u, 0} Λ'
       (fieldBaseChangeProj Y kbar)).mapCochainComplexPlus.obj N)) (Y :=
       (etaleModuleDirectImage.{u, 0} Λ'
@@ -232,26 +232,26 @@ theorem restrictScalars_frobeniusRestrictionDerivedMap :
       ((etaleModuleInverseImage.{u, 0} Λ'
       (fieldBaseChangeProj Y kbar)).mapCochainComplexPlus.obj N)) ((NatTrans.mapHomologicalComplex
       (frobeniusBaseChangeTwist.{u, 0} Λ' Y kbar p q hcard) (ComplexShape.up ℤ)).app N.obj)))
-  let b := (etaleModuleRestrictScalars ρ (fieldBaseChange Y kbar)).mapDerivedCategoryPlus.map
-      ((Functor.mapCochainComplexPlusDerivedUnit (etaleModuleDirectImage.{u, 0} Λ'
+  let b := (CategoryTheory.Functor.mapDerivedCategoryPlus (etaleModuleRestrictScalars ρ (fieldBaseChange Y kbar))).map
+      ((CategoryTheory.Functor.mapCochainComplexPlusDerivedUnit (etaleModuleDirectImage.{u, 0} Λ'
       (geometricFrobeniusBaseChange Y kbar p q hcard))).app ((etaleModuleInverseImage.{u, 0} Λ'
       (fieldBaseChangeProj Y kbar)).mapCochainComplexPlus.obj N))
   let t := (etaleModuleDerivedDirectImageRestrictScalars ρ
       (geometricFrobeniusBaseChange Y kbar p q hcard)).hom.app (DerivedCategory.Plus.Q.obj
       ((etaleModuleInverseImage.{u, 0} Λ'
       (fieldBaseChangeProj Y kbar)).mapCochainComplexPlus.obj N))
-  let h₀ := (Functor.mapDerivedCategoryPlusQIso (etaleModuleRestrictScalars ρ
+  let h₀ := (CategoryTheory.Functor.mapDerivedCategoryPlusQIso (etaleModuleRestrictScalars ρ
       (fieldBaseChange Y kbar))).hom.app ((etaleModuleInverseImage.{u, 0} Λ'
       (fieldBaseChangeProj Y kbar)).mapCochainComplexPlus.obj N)
-  let i₀ := (Functor.mapDerivedCategoryPlusQIso (etaleModuleRestrictScalars ρ
+  let i₀ := (CategoryTheory.Functor.mapDerivedCategoryPlusQIso (etaleModuleRestrictScalars ρ
       (fieldBaseChange Y kbar))).inv.app ((etaleModuleInverseImage.{u, 0} Λ'
       (fieldBaseChangeProj Y kbar)).mapCochainComplexPlus.obj N)
-  let hπ := (Functor.mapDerivedCategoryPlusQIso (etaleModuleRestrictScalars ρ
+  let hπ := (CategoryTheory.Functor.mapDerivedCategoryPlusQIso (etaleModuleRestrictScalars ρ
       (fieldBaseChange Y kbar))).hom.app ((etaleModuleDirectImage.{u, 0} Λ'
       (geometricFrobeniusBaseChange Y kbar p q hcard)).mapCochainComplexPlus.obj
       ((etaleModuleInverseImage.{u, 0} Λ'
       (fieldBaseChangeProj Y kbar)).mapCochainComplexPlus.obj N))
-  let iπ := (Functor.mapDerivedCategoryPlusQIso (etaleModuleRestrictScalars ρ
+  let iπ := (CategoryTheory.Functor.mapDerivedCategoryPlusQIso (etaleModuleRestrictScalars ρ
       (fieldBaseChange Y kbar))).inv.app ((etaleModuleDirectImage.{u, 0} Λ'
       (geometricFrobeniusBaseChange Y kbar p q hcard)).mapCochainComplexPlus.obj
       ((etaleModuleInverseImage.{u, 0} Λ'
@@ -265,7 +265,7 @@ theorem restrictScalars_frobeniusRestrictionDerivedMap :
       ((etaleModuleInverseImage.{u, 0} Λ'
       (fieldBaseChangeProj Y kbar)).mapCochainComplexPlus.obj N)) ((NatTrans.mapHomologicalComplex
       (frobeniusBaseChangeTwist.{u, 0} Λ' Y kbar p q hcard) (ComplexShape.up ℤ)).app N.obj)))
-  let d := (Functor.mapCochainComplexPlusDerivedUnit (etaleModuleDirectImage.{u, 0} Λ
+  let d := (CategoryTheory.Functor.mapCochainComplexPlusDerivedUnit (etaleModuleDirectImage.{u, 0} Λ
       (geometricFrobeniusBaseChange Y kbar p q hcard))).app ((etaleModuleRestrictScalars ρ
       (fieldBaseChange Y kbar)).mapCochainComplexPlus.obj ((etaleModuleInverseImage.{u, 0} Λ'
       (fieldBaseChangeProj Y kbar)).mapCochainComplexPlus.obj N))
@@ -283,11 +283,11 @@ theorem restrictScalars_frobeniusRestrictionDerivedMap :
       ((NatTrans.mapHomologicalComplex (frobeniusBaseChangeTwist.{u, 0} Λ Y kbar p q hcard)
       (ComplexShape.up ℤ)).app
       ((etaleModuleRestrictScalars ρ Y.left).mapCochainComplexPlus.obj N).obj))
-  let d₂ := (Functor.mapCochainComplexPlusDerivedUnit (etaleModuleDirectImage.{u, 0} Λ
+  let d₂ := (CategoryTheory.Functor.mapCochainComplexPlusDerivedUnit (etaleModuleDirectImage.{u, 0} Λ
       (geometricFrobeniusBaseChange Y kbar p q hcard))).app ((etaleModuleInverseImage.{u, 0} Λ
       (fieldBaseChangeProj Y kbar)).mapCochainComplexPlus.obj
       ((etaleModuleRestrictScalars ρ Y.left).mapCochainComplexPlus.obj N))
-  have hA : a ≫ hπ = h₀ ≫ x := (Functor.mapDerivedCategoryPlusQIso (etaleModuleRestrictScalars ρ
+  have hA : a ≫ hπ = h₀ ≫ x := (CategoryTheory.Functor.mapDerivedCategoryPlusQIso (etaleModuleRestrictScalars ρ
       (fieldBaseChange Y kbar))).hom.naturality (ObjectProperty.homMk (X :=
       ((etaleModuleInverseImage.{u, 0} Λ'
       (fieldBaseChangeProj Y kbar)).mapCochainComplexPlus.obj N)) (Y :=
@@ -304,9 +304,9 @@ theorem restrictScalars_frobeniusRestrictionDerivedMap :
   have hhi : hπ ≫ iπ = 𝟙 _ := Iso.hom_inv_id_app _ _
   have hih : R.map i₀ ≫ R.map h₀ = 𝟙 _ :=
     (R.map_comp _ _).symm.trans ((congrArg R.map (Iso.inv_hom_id_app _ _)).trans (R.map_id _))
-  have hL : (etaleModuleRestrictScalars ρ (fieldBaseChange Y kbar)).mapDerivedCategoryPlus.map
+  have hL : (CategoryTheory.Functor.mapDerivedCategoryPlus (etaleModuleRestrictScalars ρ (fieldBaseChange Y kbar))).map
       (frobeniusRestrictionDerivedMap.{u, 0} Λ' Y kbar p q hcard N) = a ≫ b :=
-    (etaleModuleRestrictScalars ρ (fieldBaseChange Y kbar)).mapDerivedCategoryPlus.map_comp _ _
+    (CategoryTheory.Functor.mapDerivedCategoryPlus (etaleModuleRestrictScalars ρ (fieldBaseChange Y kbar))).map_comp _ _
   have hR : R.map (fieldBaseChangeRestrictionRestrictScalarsIso ρ Y kbar N).hom =
       R.map h₀ ≫ R.map cβ := R.map_comp _ _
   have key := comp_eq_of_roundTrip a b t (R.map h₀) (R.map cβ) hπ iπ h₀ x d (R.map i₀) yβ d₂ cβ w
@@ -316,7 +316,7 @@ theorem restrictScalars_frobeniusRestrictionDerivedMap :
 
 /-- **`RΓ(Y_k̄, C|_{Y_k̄})` commutes with `res_ρ`.** -/
 def fieldBaseChangeCohomologyRestrictScalarsIso :
-    (ModuleCat.restrictScalars.{u + 1} ρ).mapDerivedCategoryPlus.obj
+    (CategoryTheory.Functor.mapDerivedCategoryPlus (ModuleCat.restrictScalars.{u + 1} ρ)).obj
         ((etaleModuleDerivedGlobalSections.{u, 0} Λ' (Spec (.of kbar))).obj
             ((etaleModuleDerivedDirectImage.{u, 0} Λ' (pullback.snd Y.hom
             (specAlgebraMap k kbar))).obj (fieldBaseChangeRestriction.{u, 0} Λ' Y kbar N))) ≅
@@ -336,7 +336,7 @@ def fieldBaseChangeCohomologyRestrictScalarsIso :
 /-- The endomorphism of `Rf_*(C|_{Y_k̄})` induced by the geometric Frobenius commutes with
 `res_ρ`, where `f : Y_k̄ ⟶ Spec k̄`. -/
 theorem restrictScalars_frobeniusDirectImageEndo :
-    (etaleModuleRestrictScalars ρ (Spec (.of kbar))).mapDerivedCategoryPlus.map
+    (CategoryTheory.Functor.mapDerivedCategoryPlus (etaleModuleRestrictScalars ρ (Spec (.of kbar)))).map
         ((etaleModuleDerivedDirectImage.{u, 0} Λ' (pullback.snd Y.hom (specAlgebraMap k kbar))).map
         (frobeniusRestrictionDerivedMap.{u, 0} Λ' Y kbar p q hcard N) ≫
         (etaleModuleDerivedDirectImageEndomorphismComp.{u, 0} Λ'
@@ -361,7 +361,7 @@ theorem restrictScalars_frobeniusDirectImageEndo :
           (geometricFrobeniusBaseChange_comp_toBase Y kbar p q hcard)).inv.app
           (fieldBaseChangeRestriction.{u, 0} Λ Y kbar
           ((etaleModuleRestrictScalars ρ Y.left).mapCochainComplexPlus.obj N)) := by
-  have h₁ : (etaleModuleRestrictScalars ρ (Spec (.of kbar))).mapDerivedCategoryPlus.map
+  have h₁ : (CategoryTheory.Functor.mapDerivedCategoryPlus (etaleModuleRestrictScalars ρ (Spec (.of kbar)))).map
       ((etaleModuleDerivedDirectImage.{u, 0} Λ' (pullback.snd Y.hom (specAlgebraMap k kbar))).map
       (frobeniusRestrictionDerivedMap.{u, 0} Λ' Y kbar p q hcard N)) ≫
       (etaleModuleDerivedDirectImageRestrictScalars ρ (pullback.snd Y.hom
@@ -371,12 +371,12 @@ theorem restrictScalars_frobeniusDirectImageEndo :
       (etaleModuleDerivedDirectImageRestrictScalars ρ (pullback.snd Y.hom
           (specAlgebraMap k kbar))).hom.app (fieldBaseChangeRestriction.{u, 0} Λ' Y kbar N) ≫
           (etaleModuleDerivedDirectImage.{u, 0} Λ (pullback.snd Y.hom (specAlgebraMap k kbar))).map
-          ((etaleModuleRestrictScalars ρ (fieldBaseChange Y kbar)).mapDerivedCategoryPlus.map
+          ((CategoryTheory.Functor.mapDerivedCategoryPlus (etaleModuleRestrictScalars ρ (fieldBaseChange Y kbar))).map
           (frobeniusRestrictionDerivedMap.{u, 0} Λ' Y kbar p q hcard N)) :=
     (etaleModuleDerivedDirectImageRestrictScalars ρ (pullback.snd Y.hom
         (specAlgebraMap k kbar))).hom.naturality
         (frobeniusRestrictionDerivedMap.{u, 0} Λ' Y kbar p q hcard N)
-  have h₂ : (etaleModuleRestrictScalars ρ (Spec (.of kbar))).mapDerivedCategoryPlus.map
+  have h₂ : (CategoryTheory.Functor.mapDerivedCategoryPlus (etaleModuleRestrictScalars ρ (Spec (.of kbar)))).map
       ((etaleModuleDerivedDirectImageEndomorphismComp.{u, 0} Λ'
       (geometricFrobeniusBaseChange Y kbar p q hcard) (pullback.snd Y.hom (specAlgebraMap k kbar))
       (geometricFrobeniusBaseChange_comp_toBase Y kbar p q hcard)).inv.app
@@ -395,7 +395,7 @@ theorem restrictScalars_frobeniusDirectImageEndo :
             (geometricFrobeniusBaseChange Y kbar p q hcard) (pullback.snd Y.hom
             (specAlgebraMap k kbar))
             (geometricFrobeniusBaseChange_comp_toBase Y kbar p q hcard)).inv.app
-            ((etaleModuleRestrictScalars ρ (fieldBaseChange Y kbar)).mapDerivedCategoryPlus.obj
+            ((CategoryTheory.Functor.mapDerivedCategoryPlus (etaleModuleRestrictScalars ρ (fieldBaseChange Y kbar))).obj
             (fieldBaseChangeRestriction.{u, 0} Λ' Y kbar N)) :=
     restrictScalars_derivedDirectImageComp_inv ρ (geometricFrobeniusBaseChange Y kbar p q hcard)
         (pullback.snd Y.hom (specAlgebraMap k kbar)) (pullback.snd Y.hom (specAlgebraMap k kbar))
@@ -404,7 +404,7 @@ theorem restrictScalars_frobeniusDirectImageEndo :
   have h₃ : (etaleModuleDerivedDirectImageEndomorphismComp.{u, 0} Λ
       (geometricFrobeniusBaseChange Y kbar p q hcard) (pullback.snd Y.hom (specAlgebraMap k kbar))
       (geometricFrobeniusBaseChange_comp_toBase Y kbar p q hcard)).inv.app
-      ((etaleModuleRestrictScalars ρ (fieldBaseChange Y kbar)).mapDerivedCategoryPlus.obj
+      ((CategoryTheory.Functor.mapDerivedCategoryPlus (etaleModuleRestrictScalars ρ (fieldBaseChange Y kbar))).obj
       (fieldBaseChangeRestriction.{u, 0} Λ' Y kbar N)) ≫ (etaleModuleDerivedDirectImage.{u, 0} Λ
       (pullback.snd Y.hom (specAlgebraMap k kbar))).map
       (fieldBaseChangeRestrictionRestrictScalarsIso ρ Y kbar N).hom =
@@ -423,8 +423,8 @@ theorem restrictScalars_frobeniusDirectImageEndo :
         (geometricFrobeniusBaseChange_comp_toBase Y kbar p q hcard)).inv.naturality
         (fieldBaseChangeRestrictionRestrictScalarsIso ρ Y kbar N).hom).symm
   have h₄ : (etaleModuleDerivedDirectImage.{u, 0} Λ (pullback.snd Y.hom
-      (specAlgebraMap k kbar))).map ((etaleModuleRestrictScalars ρ
-      (fieldBaseChange Y kbar)).mapDerivedCategoryPlus.map
+      (specAlgebraMap k kbar))).map ((CategoryTheory.Functor.mapDerivedCategoryPlus (etaleModuleRestrictScalars ρ
+      (fieldBaseChange Y kbar))).map
       (frobeniusRestrictionDerivedMap.{u, 0} Λ' Y kbar p q hcard N)) ≫
       (etaleModuleDerivedDirectImage.{u, 0} Λ (pullback.snd Y.hom (specAlgebraMap k kbar))).map
           ((etaleModuleDerivedDirectImageRestrictScalars ρ
@@ -445,7 +445,7 @@ theorem restrictScalars_frobeniusDirectImageEndo :
 
 /-- **The canonical endomorphism of `RΓ(Y_k̄, C|_{Y_k̄})` commutes with `res_ρ`.** -/
 theorem restrictScalars_frobeniusRestrictionCohomologyEndo :
-    (ModuleCat.restrictScalars.{u + 1} ρ).mapDerivedCategoryPlus.map
+    (CategoryTheory.Functor.mapDerivedCategoryPlus (ModuleCat.restrictScalars.{u + 1} ρ)).map
         (frobeniusRestrictionCohomologyEndo.{u, 0} Λ' Y kbar p q hcard N) ≫
         (fieldBaseChangeCohomologyRestrictScalarsIso ρ Y kbar N).hom =
       (fieldBaseChangeCohomologyRestrictScalarsIso ρ Y kbar N).hom ≫
@@ -500,7 +500,7 @@ end Frobenius
 section CompactSupport
 
 variable {k : Type u} [Field k] [Fintype k] {X : Scheme.{u}} (f : X ⟶ Spec (.of k))
-  (j : CompactificationOf (Over.mk f)) (kbar : Type u) [Field kbar] [Algebra k kbar]
+  (j : AlgebraicGeometry.CompactificationOf (Over.mk f)) (kbar : Type u) [Field kbar] [Algebra k kbar]
   (p q : ℕ) [Fact p.Prime] [CharP k p] (hcard : Fintype.card k = p ^ q)
   (K : CochainComplex.Plus (EtaleModules.{u, 0} Λ' X))
 
@@ -516,7 +516,7 @@ def extensionByZeroRestrictScalarsComplexIso :
 /-- **`RΓ_c(X_k̄, K)` commutes with restriction of scalars**: the complex
 `RΓ_c(X_k̄, K)` of `Λ'`-modules, viewed as a complex of `Λ`-modules, is `RΓ_c(X_k̄, res_ρ K)`. -/
 def compactSupportFrobeniusCohomologyRestrictScalarsIso :
-    (ModuleCat.restrictScalars.{u + 1} ρ).mapDerivedCategoryPlus.obj
+    (CategoryTheory.Functor.mapDerivedCategoryPlus (ModuleCat.restrictScalars.{u + 1} ρ)).obj
         (compactSupportFrobeniusCohomology.{u, 0} Λ' f j kbar K) ≅
       compactSupportFrobeniusCohomology.{u, 0} Λ f j kbar
           ((etaleModuleRestrictScalars ρ X).mapCochainComplexPlus.obj K) :=
@@ -531,7 +531,7 @@ def compactSupportFrobeniusCohomologyRestrictScalarsIso :
 /-- **The comparison `RΓ_c(X_k̄, K)|_Λ ≅ RΓ_c(X_k̄, res_ρ K)` commutes with the canonical
 geometric Frobenius `π_X^*`.** -/
 theorem restrictScalars_canonicalCompactSupportFrobenius :
-    (ModuleCat.restrictScalars.{u + 1} ρ).mapDerivedCategoryPlus.map
+    (CategoryTheory.Functor.mapDerivedCategoryPlus (ModuleCat.restrictScalars.{u + 1} ρ)).map
         (canonicalCompactSupportFrobenius.{u, 0} Λ' f j kbar p q hcard K) ≫
         (compactSupportFrobeniusCohomologyRestrictScalarsIso ρ f j kbar K).hom =
       (compactSupportFrobeniusCohomologyRestrictScalarsIso ρ f j kbar K).hom ≫
@@ -550,7 +550,7 @@ section CompactSupportGroup
 
 variable {Λ Λ' : Type} [CommRing Λ] [CommRing Λ'] (ρ : Λ →+* Λ')
   {k : Type u} [Field k] [Fintype k] {X : Scheme.{u}} (f : X ⟶ Spec (.of k))
-  (j : CompactificationOf (Over.mk f)) (kbar : Type u) [Field kbar] [Algebra k kbar]
+  (j : AlgebraicGeometry.CompactificationOf (Over.mk f)) (kbar : Type u) [Field kbar] [Algebra k kbar]
   (p q : ℕ) [Fact p.Prime] [CharP k p] (hcard : Fintype.card k = p ^ q)
   (K : CochainComplex.Plus (EtaleModules.{u, 0} Λ' X))
 

@@ -32,7 +32,8 @@ situation.
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite AlgebraicGeometry
+namespace Stacks
+open CategoryTheory CategoryTheory.Limits Opposite _root_.AlgebraicGeometry
 
 universe v u
 
@@ -113,3 +114,4 @@ def projection (D : RelativeDescentSituation.{v, u} I) (i : D.LaterIndex) :
 end RelativeDescentSituation
 
 end AlgebraicGeometry
+end Stacks

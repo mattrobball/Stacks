@@ -105,8 +105,8 @@ underlying torsion sheaves, so the bound of Tag 095U is the cohomological dimens
 -/
 
 attribute [local instance high]
-  AlgebraicGeometry.Scheme.hasSheafify_smallEtaleTopology
-  AlgebraicGeometry.Scheme.wEqualsLocallyBijective_smallEtaleTopology
+  Stacks.AlgebraicGeometry.Scheme.hasSheafify_smallEtaleTopology
+  Stacks.AlgebraicGeometry.Scheme.wEqualsLocallyBijective_smallEtaleTopology
 
 @[expose] public noncomputable section
 
@@ -244,7 +244,7 @@ theorem isIso_etaleAbelianDerivedDirectImageUnit_app_of_isZero_rightDerived (hn 
   have hT : ∀ M, IsZero ((T.rightDerived (d + 1)).obj M) := fun M ↦
     (hd _ (torsionSheafProperty_toSheaf_zmod hn M) (d + 1) (by omega)).of_iso
       (zmodUnderlyingDirectImageRightDerivedIso.{u, v} f n M (d + 1))
-  have hac : ∀ k : ℤ, T.rightAcyclic (L.X k) := fun k ↦
+  have hac : ∀ k : ℤ, (CategoryTheory.Functor.rightAcyclic T (L.X k)) := fun k ↦
     (Stacks.DerivedFunctor.rightAcyclic_iff_isZero_homology_obj_singleFunctor T
       (zmodUnderlyingDerivedDirectImage.{u, v} f n)
       (zmodUnderlyingDerivedDirectImageUnit.{u, v} f n)
@@ -600,7 +600,7 @@ theorem isIso_etaleAbelianDerivedBaseChange_zmod_of_cohomologyCommutesWithBaseCh
   have : IsProper f' := MorphismProperty.of_isPullback (P := @IsProper) sq ‹IsProper f›
   refine isIso_etaleAbelianDerivedBaseChange_zmod_of_affineOpens.{u, v} h095T sq hn
     (fun V ↦ ?_) E
-  obtain ⟨N, hN⟩ := exists_topologicalKrullDim_fiber_le (f' ∣_ V.val)
+  obtain ⟨N, hN⟩ := AlgebraicGeometry.exists_topologicalKrullDim_fiber_le (f' ∣_ V.val)
   exact ⟨2 * N, fun F hF q hq ↦ h095U (f' ∣_ V.val) N hN F hF q hq⟩
 
 end Main

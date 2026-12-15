@@ -94,17 +94,19 @@ products of the overlaps, and what is available here is the statement about the 
 * [Stacks Project, Tag 0ETW](https://stacks.math.columbia.edu/tag/0ETW)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe t v u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 namespace BigHOver
 
-variable {B : BigHSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigHSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-! ### The two-element family of the centre and the modification -/
 
@@ -158,7 +160,7 @@ section
 variable {𝒳 : Type t} [Category.{v} 𝒳] {p : 𝒳 ⥤ BigHOver B S hS} [p.IsFibered]
 variable {U : BigHOver B S hS} {x y : p.Fiber U}
 variable {I : Type (u + 1)} {V : I → BigHOver B S hS} {f : ∀ i, V i ⟶ U}
-variable {ψ : ∀ i, Functor.pullbackFiber p x (f i) ⟶ Functor.pullbackFiber p y (f i)}
+variable {ψ : ∀ i, CategoryTheory.Functor.pullbackFiber p x (f i) ⟶ CategoryTheory.Functor.pullbackFiber p y (f i)}
 
 /-- **A morphism agreeing with `ψ` exists over the base of an almost blowup square of the slice at
 `U`** once ones exist over its centre and its modification and the comparison functor of the square
@@ -176,11 +178,11 @@ public theorem exists_morAgree_of_almostBlowUpSquare
     (hZ : Nonempty (Over.mk ((BigHOver.toScheme B S hS).map z.left) ≅ Over.mk Id.subschemeι))
     (hsq : IsPullback e.left q.left z.left b.left)
     (heq : (twoFibreProductComparison B S hS p b.left z.left q.left e.left hsq).IsEquivalence)
-    (hZψ : ∃ m : Functor.pullbackFiber p x Z.hom ⟶ Functor.pullbackFiber p y Z.hom,
+    (hZψ : ∃ m : CategoryTheory.Functor.pullbackFiber p x Z.hom ⟶ CategoryTheory.Functor.pullbackFiber p y Z.hom,
       MorAgree ψ Z.hom m)
-    (hXψ : ∃ m : Functor.pullbackFiber p x X'.hom ⟶ Functor.pullbackFiber p y X'.hom,
+    (hXψ : ∃ m : CategoryTheory.Functor.pullbackFiber p x X'.hom ⟶ CategoryTheory.Functor.pullbackFiber p y X'.hom,
       MorAgree ψ X'.hom m) :
-    ∃ m : Functor.pullbackFiber p x Xb.hom ⟶ Functor.pullbackFiber p y Xb.hom,
+    ∃ m : CategoryTheory.Functor.pullbackFiber p x Xb.hom ⟶ CategoryTheory.Functor.pullbackFiber p y Xb.hom,
       MorAgree ψ Xb.hom m := by
   obtain ⟨mZ, hmZ⟩ := hZψ
   obtain ⟨mX, hmX⟩ := hXψ
@@ -193,10 +195,10 @@ public theorem exists_morAgree_of_almostBlowUpSquare
     (sieve_ofArrows_pair_mem_topology b.left z.left Id hb hZ) ?_⟩
   rintro ⟨_ | _⟩
   · change MorAgree ψ Z.hom
-      (Functor.baseChangeFiberMor M z.left Z.hom (Over.w z) Z.hom (Over.w z))
+      (CategoryTheory.Functor.baseChangeFiberMor M z.left Z.hom (Over.w z) Z.hom (Over.w z))
     rwa [hMz]
   · change MorAgree ψ X'.hom
-      (Functor.baseChangeFiberMor M b.left X'.hom (Over.w b) X'.hom (Over.w b))
+      (CategoryTheory.Functor.baseChangeFiberMor M b.left X'.hom (Over.w b) X'.hom (Over.w b))
     rwa [hMb]
 
 /-- **A morphism agreeing with a compatible family of local morphisms exists over `U` itself.**
@@ -215,10 +217,10 @@ public theorem exists_morAgree_id
     (h4 : IsTwoGeneratorAlmostBlowUpStack B S hS p)
     (hf : Sieve.ofArrows V f ∈ BigHOver.topology B S hS U)
     (hψ : ∀ i, MorAgree ψ (f i) (ψ i)) :
-    ∃ m : Functor.pullbackFiber p x (𝟙 U) ⟶ Functor.pullbackFiber p y (𝟙 U),
+    ∃ m : CategoryTheory.Functor.pullbackFiber p x (𝟙 U) ⟶ CategoryTheory.Functor.pullbackFiber p y (𝟙 U),
       MorAgree ψ (𝟙 U) m := by
   refine of_localOnGenerators B S hS U
-    (fun Y ↦ ∃ m : Functor.pullbackFiber p x Y.hom ⟶ Functor.pullbackFiber p y Y.hom,
+    (fun Y ↦ ∃ m : CategoryTheory.Functor.pullbackFiber p x Y.hom ⟶ CategoryTheory.Functor.pullbackFiber p y Y.hom,
       MorAgree ψ Y.hom m)
     (fun k hY ↦ ⟨_, hY.choose_spec.baseChange k.left _ (Over.w k)⟩)
     (fun Y E hE hloc ↦ morAgree_zariski h1 h2 h3 h4 hf E hE hloc) ?_ ?_ ?_ f hf
@@ -226,8 +228,8 @@ public theorem exists_morAgree_id
   · intro Y Y' g hAff hflat hproper hsurj hfp hY'
     -- the hypotheses are stated for `sliceToScheme`, which is `toScheme` precomposed with
     -- `Over.forget U`; instance search does not see through that, so they are restated
-    have hsurj' : Surjective ((BigHOver.toScheme B S hS).map g.left) := hsurj
-    have hproper' : IsProper ((BigHOver.toScheme B S hS).map g.left) := hproper
+    have hsurj' : AlgebraicGeometry.Surjective ((BigHOver.toScheme B S hS).map g.left) := hsurj
+    have hproper' : AlgebraicGeometry.IsProper ((BigHOver.toScheme B S hS).map g.left) := hproper
     have hE : IsHCovering
         ((PreZeroHypercover.singleton.{u + 1} g.left).map (BigHOver.toScheme B S hS)).X
         ((PreZeroHypercover.singleton.{u + 1} g.left).map (BigHOver.toScheme B S hS)).f :=
@@ -237,7 +239,7 @@ public theorem exists_morAgree_id
     exact morAgree_of_fullyFaithful_toDescentData h1 h2 h3 h4 hf
       (PreZeroHypercover.singleton.{u + 1} g)
       ⟨Functor.FullyFaithful.ofFullyFaithful
-        ((Functor.IsFibered.pullbackPseudofunctor p).toDescentData
+        ((CategoryTheory.Functor.IsFibered.pullbackPseudofunctor p).toDescentData
           (fun _ : PUnit.{u + 2} ↦ g.left))⟩
       (sieve₀_mem_topology_of_isHCovering B S hS
         (PreZeroHypercover.singleton.{u + 1} g.left) hE) fun _ ↦ hY'
@@ -269,20 +271,20 @@ public theorem existsUnique_fiberHom_of_covering
     (hf : Sieve.ofArrows V f ∈ BigHOver.topology B S hS U)
     (hψ : ∀ (i j : I) {Z : BigHOver B S hS} (ε : Z ⟶ V i) (ε' : Z ⟶ V j) (q : Z ⟶ U)
       (h₁ : ε ≫ f i = q) (h₂ : ε' ≫ f j = q),
-      Functor.baseChangeFiberMor (ψ i) ε q h₁ q h₁ =
-        Functor.baseChangeFiberMor (ψ j) ε' q h₂ q h₂) :
-    ∃! m : x ⟶ y, ∀ i, Functor.pullbackFiberHom m (f i) = ψ i := by
+      CategoryTheory.Functor.baseChangeFiberMor (ψ i) ε q h₁ q h₁ =
+        CategoryTheory.Functor.baseChangeFiberMor (ψ j) ε' q h₂ q h₂) :
+    ∃! m : x ⟶ y, ∀ i, CategoryTheory.Functor.pullbackFiberHom m (f i) = ψ i := by
   obtain ⟨m₀, hm₀⟩ := exists_morAgree_id h1 h2 h3 h4 hf
     (fun i₀ i Z ε δ q h₁ h₂ ↦ hψ i₀ i δ ε q h₂ h₁)
-  have hm : ∀ i, Functor.pullbackFiberHom
-      ((Functor.pullbackFiberIdIso x).inv ≫ m₀ ≫ (Functor.pullbackFiberIdIso y).hom) (f i) =
+  have hm : ∀ i, CategoryTheory.Functor.pullbackFiberHom
+      ((CategoryTheory.Functor.pullbackFiberIdIso x).inv ≫ m₀ ≫ (CategoryTheory.Functor.pullbackFiberIdIso y).hom) (f i) =
         ψ i := by
     intro i
     have hk := hm₀ i (V i) (𝟙 (V i)) (f i) (f i) (Category.id_comp (f i))
       (Category.comp_id (f i))
-    rw [Functor.baseChangeFiberMor_id] at hk
-    rwa [Functor.pullbackFiberHom_comp, Functor.pullbackFiberHom_comp,
-      Functor.pullbackFiberHom_pullbackFiberIdIso_inv_eq,
+    rw [CategoryTheory.Functor.baseChangeFiberMor_id] at hk
+    rwa [CategoryTheory.Functor.pullbackFiberHom_comp, CategoryTheory.Functor.pullbackFiberHom_comp,
+      CategoryTheory.Functor.pullbackFiberHom_pullbackFiberIdIso_inv_eq,
       pullbackFiberHom_pullbackFiberIdIso_hom_eq]
   exact ⟨_, hm, fun m' hm' ↦ eq_of_pullbackFiberHom_eq_of_covering h1 h2 h3 h4 m' _ f hf
     fun i ↦ (hm' i).trans (hm i).symm⟩
@@ -307,18 +309,18 @@ public theorem nonempty_fullyFaithful_toDescentData_of_generatorSquares
     (h4 : IsTwoGeneratorAlmostBlowUpStack B S hS p)
     {T : BigHOver B S hS} {K : Type (u + 1)} {W : K → BigHOver B S hS}
     (g : ∀ k, W k ⟶ T) (hg : Sieve.ofArrows W g ∈ BigHOver.topology B S hS T) :
-    Nonempty ((Functor.IsFibered.pullbackPseudofunctor p).toDescentData g).FullyFaithful := by
+    Nonempty ((CategoryTheory.Functor.IsFibered.pullbackPseudofunctor p).toDescentData g).FullyFaithful := by
   rw [Functor.FullyFaithful.nonempty_iff_map_bijective]
   refine fun a c ↦ ⟨fun m m' hmm ↦ ?_, fun ξ ↦ ?_⟩
   · refine (existsUnique_fiberHom_of_covering h1 h2 h3 h4 hg
-      (ψ := fun k ↦ Functor.pullbackFiberHom m (g k))
-      (fun i j Z ε ε' q h₁ h₂ ↦ Functor.baseChangeFiberMor_hom_eq
-        (((Functor.IsFibered.pullbackPseudofunctor p).toDescentData g).map m) ε ε' h₁ h₂)).unique
+      (ψ := fun k ↦ CategoryTheory.Functor.pullbackFiberHom m (g k))
+      (fun i j Z ε ε' q h₁ h₂ ↦ CategoryTheory.Functor.baseChangeFiberMor_hom_eq
+        (((CategoryTheory.Functor.IsFibered.pullbackPseudofunctor p).toDescentData g).map m) ε ε' h₁ h₂)).unique
       (fun _ ↦ rfl) fun k ↦ ?_
     exact (congrArg (fun ξ ↦ Pseudofunctor.DescentData.Hom.hom ξ k) hmm).symm.trans rfl
   · obtain ⟨m, hm, -⟩ := existsUnique_fiberHom_of_covering h1 h2 h3 h4 hg
       (ψ := fun k ↦ ξ.hom k)
-      (fun i j Z ε ε' q h₁ h₂ ↦ Functor.baseChangeFiberMor_hom_eq ξ ε ε' h₁ h₂)
+      (fun i j Z ε ε' q h₁ h₂ ↦ CategoryTheory.Functor.baseChangeFiberMor_hom_eq ξ ε ε' h₁ h₂)
     exact ⟨m, Pseudofunctor.DescentData.hom_ext fun k ↦ hm k⟩
 
 /-- **Condition (2) of Stacks 026F from conditions (1), (2) and (3) of Stacks 0EX9.** The
@@ -334,14 +336,14 @@ public theorem isMorSheaf_of_generatorSquares
     (h3 : IsOneGeneratorAlmostBlowUpStack B S hS p)
     (h4 : IsTwoGeneratorAlmostBlowUpStack B S hS p)
     (U : BigHOver B S hS) (x y : p.Fiber U) :
-    Functor.IsMorSheaf p (BigHOver.topology B S hS) U x y := by
-  have hpre : (Functor.IsFibered.pullbackPseudofunctor p).IsPrestack
+    CategoryTheory.Functor.IsMorSheaf p (BigHOver.topology B S hS) U x y := by
+  have hpre : (CategoryTheory.Functor.IsFibered.pullbackPseudofunctor p).IsPrestack
       (BigHOver.topology B S hS) := by
     refine Pseudofunctor.IsPrestack.of_isPrestackFor fun T R hR ↦ ?_
     rw [← Presieve.ofArrows_category R.arrows, Pseudofunctor.isPrestackFor_ofArrows_iff]
     exact nonempty_fullyFaithful_toDescentData_of_generatorSquares h1 h2 h3 h4 _
       (by rwa [Sieve.ofArrows_category])
-  exact (Functor.isPrestack_pullbackPseudofunctor_iff p (BigHOver.topology B S hS)).1 hpre U x y
+  exact (CategoryTheory.Functor.isPrestack_pullbackPseudofunctor_iff p (BigHOver.topology B S hS)).1 hpre U x y
 
 end
 
@@ -350,3 +352,4 @@ end BigHOver
 end AlgebraicGeometry
 
 end
+end Stacks

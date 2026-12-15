@@ -125,7 +125,7 @@ universe u
 
 namespace Stacks.AlgebraicGeometry.ReflexivePowers
 
-open _root_.AlgebraicGeometry
+open _root_.AlgebraicGeometry _root_.Stacks.AlgebraicGeometry
 
 attribute [local instance] Stacks.SheafOfModules.OnSpace.monoidal
 

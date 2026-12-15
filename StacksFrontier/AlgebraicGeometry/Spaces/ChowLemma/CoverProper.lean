@@ -75,9 +75,10 @@ proved.
 * [Stacks Project, Tag 089J](https://stacks.math.columbia.edu/tag/089J)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits AlgebraicGeometry
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.AlgebraicGeometry
 
 universe u
 
@@ -235,3 +236,4 @@ theorem isProper_chowCoverHom
 end AlgebraicGeometry.Space
 
 end
+end Stacks

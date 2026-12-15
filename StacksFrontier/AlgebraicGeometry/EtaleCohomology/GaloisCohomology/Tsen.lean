@@ -42,6 +42,7 @@ group.
 
 @[expose] public noncomputable section
 
+namespace Stacks
 universe u
 
 /-- `(x + 1) ^ (r + 1)` is at most `x ^ (r + 1) + (r + 1) * (x + 1) ^ r`. -/
@@ -107,6 +108,7 @@ theorem exists_nonzero_common_zero_of_isHomogeneous_of_card_lt
   simpa [MvPolynomial.eval_rename] using hα (τ i)
 
 namespace MvPolynomial
+open scoped _root_.MvPolynomial
 
 variable {σ τ k : Type*} [CommSemiring k]
 
@@ -120,30 +122,30 @@ private theorem isHomogeneous_ite {d : ℕ} {a : MvPolynomial τ k} (h : a.IsHom
     (p : Prop) [Decidable p] : (if p then a else 0).IsHomogeneous d := by
   split
   · exact h
-  · exact isHomogeneous_zero τ k d
+  · exact _root_.MvPolynomial.isHomogeneous_zero τ k d
 
 /-- The constant polynomial `1` is coefficientwise homogeneous of degree `0`. -/
 theorem isCoeffHomogeneous_one :
     IsCoeffHomogeneous (1 : MvPolynomial σ (MvPolynomial τ k)) 0 := by
   intro ν
   classical
-  rw [coeff_one]
-  exact isHomogeneous_ite (isHomogeneous_one τ k) _
+  rw [_root_.MvPolynomial.coeff_one]
+  exact isHomogeneous_ite (_root_.MvPolynomial.isHomogeneous_one τ k) _
 
 /-- A monomial with a homogeneous coefficient is coefficientwise homogeneous. -/
 theorem isCoeffHomogeneous_monomial {d : ℕ} {a : MvPolynomial τ k} (ν₀ : σ →₀ ℕ)
-    (h : a.IsHomogeneous d) : IsCoeffHomogeneous (monomial ν₀ a) d := by
+    (h : a.IsHomogeneous d) : IsCoeffHomogeneous (_root_.MvPolynomial.monomial ν₀ a) d := by
   intro ν
   classical
-  rw [coeff_monomial]
+  rw [_root_.MvPolynomial.coeff_monomial]
   exact isHomogeneous_ite h _
 
 /-- Viewing a polynomial over `k` as a polynomial whose coefficients are constants gives a
 coefficientwise homogeneous polynomial of degree `0`. -/
 theorem isCoeffHomogeneous_map_C (c : MvPolynomial σ k) :
-    IsCoeffHomogeneous (map (C (σ := τ) (R := k)) c) 0 := fun ν ↦ by
-  rw [coeff_map]
-  exact isHomogeneous_C _ _
+    IsCoeffHomogeneous (_root_.MvPolynomial.map (_root_.MvPolynomial.C (σ := τ) (R := k)) c) 0 := fun ν ↦ by
+  rw [_root_.MvPolynomial.coeff_map]
+  exact _root_.MvPolynomial.isHomogeneous_C _ _
 
 namespace IsCoeffHomogeneous
 
@@ -153,16 +155,16 @@ theorem mul {d d' : ℕ} {p q : MvPolynomial σ (MvPolynomial τ k)}
     IsCoeffHomogeneous (p * q) (d + d') := by
   intro ν
   classical
-  rw [coeff_mul]
-  exact IsHomogeneous.sum _ _ _ fun x _ ↦ (hp x.1).mul (hq x.2)
+  rw [_root_.MvPolynomial.coeff_mul]
+  exact _root_.MvPolynomial.IsHomogeneous.sum _ _ _ fun x _ ↦ (hp x.1).mul (hq x.2)
 
 /-- A finite sum of coefficientwise homogeneous polynomials of degree `d` is coefficientwise
 homogeneous of degree `d`. -/
 theorem sum {ι : Type*} {d : ℕ} (s : Finset ι) (p : ι → MvPolynomial σ (MvPolynomial τ k))
     (h : ∀ i ∈ s, IsCoeffHomogeneous (p i) d) : IsCoeffHomogeneous (∑ i ∈ s, p i) d :=
   fun ν ↦ by
-    rw [coeff_sum]
-    exact IsHomogeneous.sum _ _ _ fun i hi ↦ h i hi ν
+    rw [_root_.MvPolynomial.coeff_sum]
+    exact _root_.MvPolynomial.IsHomogeneous.sum _ _ _ fun i hi ↦ h i hi ν
 
 /-- Coefficientwise homogeneity multiplies degrees under taking powers. -/
 theorem pow {d : ℕ} {p : MvPolynomial σ (MvPolynomial τ k)} (hp : IsCoeffHomogeneous p d)
@@ -191,9 +193,9 @@ theorem prod {ι : Type*} (s : Finset ι) (p : ι → MvPolynomial σ (MvPolynom
 theorem eval₂ {ι : Type*} {d : ℕ} {p : MvPolynomial ι (MvPolynomial σ k)}
     (hp : p.IsHomogeneous d) (g : ι → MvPolynomial σ (MvPolynomial τ k))
     (hg : ∀ i, IsCoeffHomogeneous (g i) 1) :
-    IsCoeffHomogeneous (MvPolynomial.eval₂ (map (C (σ := τ) (R := k))) g p) d := by
+    IsCoeffHomogeneous (MvPolynomial.eval₂ (_root_.MvPolynomial.map (_root_.MvPolynomial.C (σ := τ) (R := k))) g p) d := by
   classical
-  rw [eval₂_eq]
+  rw [_root_.MvPolynomial.eval₂_eq]
   refine sum _ _ fun ν hν ↦ ?_
   have hdeg : d = ∑ i ∈ ν.support, 1 * ν i := by
     simpa using hp.degree_eq_sum_deg_support hν
@@ -229,7 +231,7 @@ def genericBoundedPolynomial (k : Type*) [CommSemiring k] {r e n : ℕ} (i : Fin
 /-- The generic bounded polynomial is linear in its unknown coefficients. -/
 theorem isCoeffHomogeneous_genericBoundedPolynomial (k : Type*) [CommSemiring k]
     {r e n : ℕ} (i : Fin n) :
-    (genericBoundedPolynomial k (r := r) (e := e) i).IsCoeffHomogeneous 1 :=
+    (Stacks.MvPolynomial.IsCoeffHomogeneous (genericBoundedPolynomial k (r := r) (e := e) i) 1) :=
   MvPolynomial.IsCoeffHomogeneous.sum _ _ fun _b _ ↦
     MvPolynomial.isCoeffHomogeneous_monomial _ (MvPolynomial.isHomogeneous_X _ _)
 
@@ -336,7 +338,7 @@ theorem exists_nonzero_zero_of_isHomogeneous_mvPolynomial
       ∃ β : Fin n → MvPolynomial (Fin r) (MvPolynomial (Fin n × (Fin r → Fin e)) k),
       β = fun i ↦ genericBoundedPolynomial k i := ⟨_, rfl⟩
   obtain ⟨g, hg⟩ : ∃ g, g = MvPolynomial.eval₂ (MvPolynomial.map cc) β f := ⟨_, rfl⟩
-  have hgHC : g.IsCoeffHomogeneous d := by
+  have hgHC : (Stacks.MvPolynomial.IsCoeffHomogeneous g d) := by
     rw [hg, hcc, hβ]
     exact MvPolynomial.IsCoeffHomogeneous.eval₂ hf _ fun i ↦
       isCoeffHomogeneous_genericBoundedPolynomial k i
@@ -487,3 +489,4 @@ theorem brauerGroup_eq_one_of_module_finite_tower_ratFunc (k : Type u) [Field k]
     [IsScalarTower (RatFunc k) K K'] (x : BrauerGroup K') : x = 1 :=
   have : Module.Finite (RatFunc k) K' := Module.Finite.trans K K'
   brauerGroup_eq_one_of_module_finite_ratFunc k K' x
+end Stacks

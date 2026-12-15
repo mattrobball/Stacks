@@ -75,7 +75,7 @@ internal commutative groups does not elaborate inside the per-declaration budget
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits CategoryTheory.Functor
-open CategoryTheory.Sites CategoryTheory.Sites.AbelianSheaf Opposite
+open _root_.Stacks.CategoryTheory.Sites _root_.Stacks.CategoryTheory.Sites.AbelianSheaf Opposite
 open Stacks.Topos.Skyscraper
 
 universe w

@@ -136,7 +136,7 @@ open Stacks.Thickenings
 
 /-- Compatible schemes over the two pieces of a pushout. -/
 abbrev gluingData {X X' Y : Scheme.{u}} (i : X ⟶ X') (f : X ⟶ Y) :=
-  IsoComma (Over.pullback f) (Over.pullback i)
+  AlgebraicGeometry.IsoComma (Over.pullback f) (Over.pullback i)
 
 /-- **The pushout `Y' = Y ⨿_X X'` exists**, for a thickening `i : X ⟶ X'` and an affine morphism
 `f : X ⟶ Y`.  This is the first assertion of [Stacks Project, Tag 07RT],
@@ -185,7 +185,7 @@ noncomputable def baseChangeFunctor {X X' Y : Scheme.{u}}
 `Y`-component, using the comparison isomorphism. -/
 noncomputable def gluingSourceMap {X X' Y : Scheme.{u}}
     (i : X ⟶ X') (f : X ⟶ Y) (T : gluingData i f) :
-    pullback T.obj.right.hom i ⟶ T.obj.left.left := by
+    Limits.pullback T.obj.right.hom i ⟶ T.obj.left.left := by
   letI : IsIso T.obj.hom := T.property
   exact (inv T.obj.hom).left ≫ pullback.fst T.obj.left.hom f
 
@@ -645,7 +645,7 @@ theorem baseChangeComparison_fst {X X' Y : Scheme.{u}}
 after projecting to `Z` and to `A`. -/
 theorem iterated_pullback_hom_ext {C : Type*} [Category C] [HasPullbacks C]
     {A B D E : C} (f : A ⟶ B) (g : B ⟶ D) (Z : Over D)
-    {a b : E ⟶ pullback (pullback.snd Z.hom g) f}
+    {a b : E ⟶ Limits.pullback (pullback.snd Z.hom g) f}
     (h₁ : a ≫ pullback.fst _ _ ≫ pullback.fst _ _ =
       b ≫ pullback.fst _ _ ≫ pullback.fst _ _)
     (h₂ : a ≫ pullback.snd _ _ = b ≫ pullback.snd _ _) : a = b := by
@@ -754,11 +754,11 @@ theorem compatiblePairHom_agree {X X' Y : Scheme.{u}}
         pullback.fst Z.hom (pushout.inl i f) := by
   dsimp [baseChangeFunctor] at h
   have : IsIso T.obj.hom := T.property
-  let w : pullback T.obj.right.hom i ⟶ pullback T.obj.left.hom f := (inv T.obj.hom).left
+  let w : Limits.pullback T.obj.right.hom i ⟶ Limits.pullback T.obj.left.hom f := (inv T.obj.hom).left
   have hgs : gluingSourceMap i f T = w ≫ pullback.fst T.obj.left.hom f := rfl
   have hid : w ≫ T.obj.hom.left = 𝟙 _ :=
     congrArg Over.Hom.left (IsIso.inv_hom_id T.obj.hom)
-  have hid_assoc (W : Scheme.{u}) (k : pullback T.obj.right.hom i ⟶ W) :
+  have hid_assoc (W : Scheme.{u}) (k : Limits.pullback T.obj.right.hom i ⟶ W) :
       w ≫ T.obj.hom.left ≫ k = k := by
     rw [← Category.assoc, hid, Category.id_comp]
   have hw := congrArg (fun k => k.left ≫
@@ -813,8 +813,8 @@ noncomputable def gluingFromPair {X X' Y : Scheme.{u}}
     (h : T ⟶ (baseChangeFunctor i f hi).obj Z) :
     (gluingFunctor i f hi).obj T ⟶ Z := by
   letI := gluingHasPushout i f hi T
-  let hr : T.obj.right.left ⟶ pullback Z.hom (pushout.inl i f) := h.hom.right.left
-  let hl : T.obj.left.left ⟶ pullback Z.hom (pushout.inr i f) := h.hom.left.left
+  let hr : T.obj.right.left ⟶ Limits.pullback Z.hom (pushout.inl i f) := h.hom.right.left
+  let hl : T.obj.left.left ⟶ Limits.pullback Z.hom (pushout.inr i f) := h.hom.left.left
   have hcompat : pullback.fst T.obj.right.hom i ≫ hr ≫ pullback.fst Z.hom (pushout.inl i f) =
       gluingSourceMap i f T ≫ hl ≫ pullback.fst Z.hom (pushout.inr i f) :=
     (compatiblePairHom_agree i f hi h).symm
@@ -1473,9 +1473,9 @@ theorem gluingAdjunction_unit_app_isIso {X X' Y : Scheme.{u}}
   obtain ⟨hd, hc⟩ := gluing_components_isPullback i f hi T
   let η := (gluingAdjunction i f hi).unit.app T
   let ηl : T.obj.left.left ⟶
-      pullback ((gluingFunctor i f hi).obj T).hom (pushout.inr i f) := η.hom.left.left
+      Limits.pullback ((gluingFunctor i f hi).obj T).hom (pushout.inr i f) := η.hom.left.left
   let ηr : T.obj.right.left ⟶
-      pullback ((gluingFunctor i f hi).obj T).hom (pushout.inl i f) := η.hom.right.left
+      Limits.pullback ((gluingFunctor i f hi).obj T).hom (pushout.inl i f) := η.hom.right.left
   have hlfst : ηl ≫ pullback.fst ((gluingFunctor i f hi).obj T).hom (pushout.inr i f) =
       pushout.inr (pullback.fst T.obj.right.hom i) (gluingSourceMap i f T) :=
     (gluingToPair_left_comp_fst i f hi (𝟙 ((gluingFunctor i f hi).obj T))).trans

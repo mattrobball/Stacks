@@ -37,26 +37,26 @@ universe u
 
 namespace AlgebraicGeometry.Space
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : Stacks.AlgebraicGeometry.BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
 
-local notation "𝒯" => BigFppfOver.toScheme B S hS
+local notation "𝒯" => Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS
 
 /-- **The residue-field point through an elementary étale neighbourhood.** If `φ : U ⟶ S₀` maps
 `u` to `s` and induces an isomorphism of residue fields at `u`, the residue-field point
 `Spec κ(s) ⟶ S₀` lifts through `φ` to a morphism `Spec κ(s) ⟶ U` of the site whose image is
 `u`. -/
-theorem exists_lift_residueFieldMap_of_isIso_residueFieldMap {U S₀ : BigFppfOver B S hS}
+theorem _root_.Stacks.AlgebraicGeometry.Space.exists_lift_residueFieldMap_of_isIso_residueFieldMap {U S₀ : Stacks.AlgebraicGeometry.BigFppfOver B S hS}
     (φ : U ⟶ S₀) (u : (𝒯).obj U) (s : (𝒯).obj S₀) (hu : (𝒯).map φ u = s)
     (hres : IsIso (((𝒯).map φ).residueFieldMap u)) :
-    ∃ σ : residueFieldObject B S hS S₀ s (B.residueField_spec_contains S₀.left.property s) ⟶ U,
-      σ ≫ φ = residueFieldMap B S hS S₀ s (B.residueField_spec_contains S₀.left.property s) ∧
+    ∃ σ : Stacks.AlgebraicGeometry.Space.residueFieldObject B S hS S₀ s (B.residueField_spec_contains S₀.left.property s) ⟶ U,
+      σ ≫ φ = Stacks.AlgebraicGeometry.Space.residueFieldMap B S hS S₀ s (B.residueField_spec_contains S₀.left.property s) ∧
       ∀ y, (𝒯).map σ y = u := by
   subst hu
   have : IsIso (φ.left.hom.residueFieldMap u) := hres
-  have := isIso_residueFieldObjectMap B S hS U S₀ φ u
-  refine ⟨inv (residueFieldObjectMap B S hS U S₀ φ u) ≫
-    residueFieldMap B S hS U u (B.residueField_spec_contains U.left.property u), ?_, ?_⟩
-  · rw [Category.assoc, ← residueFieldObjectMap_comp, IsIso.inv_hom_id_assoc]
+  have := Stacks.AlgebraicGeometry.Space.isIso_residueFieldObjectMap B S hS U S₀ φ u
+  refine ⟨inv (Stacks.AlgebraicGeometry.Space.residueFieldObjectMap B S hS U S₀ φ u) ≫
+    Stacks.AlgebraicGeometry.Space.residueFieldMap B S hS U u (B.residueField_spec_contains U.left.property u), ?_, ?_⟩
+  · rw [Category.assoc, ← Stacks.AlgebraicGeometry.Space.residueFieldObjectMap_comp, IsIso.inv_hom_id_assoc]
     rfl
   · intro y
     rw [Functor.map_comp, Scheme.Hom.comp_apply]
@@ -67,11 +67,11 @@ theorem exists_lift_residueFieldMap_of_isIso_residueFieldMap {U S₀ : BigFppfOv
 be étale with a lift `σ i : F ⟶ U i` of `r₀`. Then there are an étale `φT : T ⟶ S₀` with a lift
 `σT : F ⟶ T` of `r₀` and, for each `i ∈ I`, an étale `ψ : T ⟶ U i` over `S₀` with
 `σT ≫ ψ = σ i`. -/
-theorem exists_etale_common_lift {ι : Type*} {S₀ F : BigFppfOver B S hS}
-    (r₀ : F ⟶ S₀) (U : ι → BigFppfOver B S hS) (φ : ∀ i, U i ⟶ S₀)
+theorem _root_.Stacks.AlgebraicGeometry.Space.exists_etale_common_lift {ι : Type*} {S₀ F : Stacks.AlgebraicGeometry.BigFppfOver B S hS}
+    (r₀ : F ⟶ S₀) (U : ι → Stacks.AlgebraicGeometry.BigFppfOver B S hS) (φ : ∀ i, U i ⟶ S₀)
     (hφ : ∀ i, Etale ((𝒯).map (φ i))) (σ : ∀ i, F ⟶ U i) (hσ : ∀ i, σ i ≫ φ i = r₀)
     (I : Finset ι) :
-    ∃ (T : BigFppfOver B S hS) (φT : T ⟶ S₀) (σT : F ⟶ T),
+    ∃ (T : Stacks.AlgebraicGeometry.BigFppfOver B S hS) (φT : T ⟶ S₀) (σT : F ⟶ T),
       Etale ((𝒯).map φT) ∧ σT ≫ φT = r₀ ∧
       ∀ i ∈ I, ∃ ψ : T ⟶ U i, Etale ((𝒯).map ψ) ∧ ψ ≫ φ i = φT ∧ σT ≫ ψ = σ i := by
   classical

@@ -41,15 +41,17 @@ argument of Stacks 0DDW is repeated on the h site; finite presentation is not us
 * [Stacks Project, Tag 0EW8](https://stacks.math.columbia.edu/tag/0EW8)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigHSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigHSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
   (F : Sheaf (SmallEtale.topology (hAssociatedBigEtaleSite B) S hS) (Type (u + 1)))
 
 /-- **The proper half of the h sheaf condition for `π_S⁻¹F`.** For a sheaf of sets `F` on the
@@ -62,8 +64,8 @@ public theorem smallEtaleInverseImage_isProperFinitePresentationSheaf :
       ((bigEtaleToSmallEtaleMorphism (hAssociatedBigEtaleSite B) S hS).inverseImage.obj
         F).obj := by
   intro X Y f hp hs _
-  have : IsProper ((hAssociatedBigEtaleSite B).inclusion.map f.left) := hp
-  have : Surjective ((hAssociatedBigEtaleSite B).inclusion.map f.left) := hs
+  have : AlgebraicGeometry.IsProper ((hAssociatedBigEtaleSite B).inclusion.map f.left) := hp
+  have : AlgebraicGeometry.Surjective ((hAssociatedBigEtaleSite B).inclusion.map f.left) := hs
   have hdesc : (smallEtaleSheafInverseImageDescentFunctor (hAssociatedBigEtaleSite B)
       f.left).IsEquivalence :=
     smallEtaleSheafInverseImageDescentFunctor_isEquivalence_of_surjective_proper_of_properBaseChange
@@ -98,3 +100,4 @@ public theorem smallEtaleInverseImage_isSheaf_h_and_isIso_unit :
 end AlgebraicGeometry
 
 end
+end Stacks

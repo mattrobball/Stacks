@@ -20,11 +20,13 @@ stays a uniformizer of `A'`. This is the first step of the proof of Stacks 09ET.
 
 @[expose] public section
 
-open IsLocalRing
+namespace Stacks
+open _root_.IsLocalRing
 
 universe u
 
 namespace IsDiscreteValuationRing
+open scoped _root_.IsDiscreteValuationRing
 
 /-- A discrete valuation ring `A` has an extension `A → A'` of discrete valuation rings which is a
 directed union of finite étale local `A`-subalgebras, in which a uniformizer of `A` stays a
@@ -48,17 +50,18 @@ theorem exists_finiteEtale_directed_isSepClosure (A : Type u) [CommRing A] [IsDo
     obtain ⟨_, _, _⟩ := h𝒮 S hS
     exact ⟨inferInstance, ⟨fun a ha => isUnit_of_map_unit (algebraMap A A') a (ha.map S.val)⟩,
       inferInstance, inferInstance, inferInstance⟩
-  obtain ⟨ϖ, hϖ⟩ := exists_irreducible A
+  obtain ⟨ϖ, hϖ⟩ := _root_.IsDiscreteValuationRing.exists_irreducible A
   obtain ⟨hdom, hdvr, hirr⟩ := of_forall_mem_subalgebra 𝒮 hcov hsub hϖ
   refine ⟨A', inferInstance, hdom, hdvr, inferInstance, inferInstance, 𝒮, hdir, hcov, h𝒮,
     fun a b hab => ?_,
     fun _ h => (of_forall_mem_subalgebra 𝒮 hcov hsub h).2.2, ?_⟩
   · rw [← sub_eq_zero, ← map_sub] at hab
     by_contra hne
-    obtain ⟨n, u, hu⟩ := eq_unit_mul_pow_irreducible (sub_ne_zero.mpr hne) hϖ
+    obtain ⟨n, u, hu⟩ := _root_.IsDiscreteValuationRing.eq_unit_mul_pow_irreducible (sub_ne_zero.mpr hne) hϖ
     rw [hu, map_mul, map_pow] at hab
     exact pow_ne_zero n hirr.ne_zero
       (((u.isUnit.map (algebraMap A A')).mul_right_eq_zero).mp hab)
   · exact ⟨IsSepClosed.of_ringEquiv e.toRingEquiv, AlgEquiv.Algebra.isSeparable e.symm⟩
 
 end IsDiscreteValuationRing
+end Stacks

@@ -70,13 +70,15 @@ of `openFiber` and none of the site structure.
 * [Stacks Project, Tag 04HU](https://stacks.math.columbia.edu/tag/04HU)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u v w t w₁ w₂
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-! ### Natural maps out of a cofiltered system of finite fibres -/
 
@@ -178,11 +180,11 @@ of the source, through which every test morphism equalizing them factors set-the
 The clopen is the preimage of the diagonal, which is an open immersion because the morphism is
 unramified and has closed image because it is separated. -/
 @[ega "IV 17.4.6"]
-private theorem exists_isClosed_opens_equalizer {T X S : Scheme.{u}}
-    (f g : T ⟶ X) (h : X ⟶ S) [FormallyUnramified h] [LocallyOfFiniteType h]
-    [IsSeparated h] (hfg : f ≫ h = g ≫ h) :
+private theorem exists_isClosed_opens_equalizer {T X S : AlgebraicGeometry.Scheme.{u}}
+    (f g : T ⟶ X) (h : X ⟶ S) [AlgebraicGeometry.FormallyUnramified h] [AlgebraicGeometry.LocallyOfFiniteType h]
+    [AlgebraicGeometry.IsSeparated h] (hfg : f ≫ h = g ≫ h) :
     ∃ U : T.Opens, IsClosed (U : Set T) ∧ U.ι ≫ f = U.ι ≫ g ∧
-      ∀ {W : Scheme.{u}} (a : W ⟶ T), a ≫ f = a ≫ g → ∀ w, a w ∈ U := by
+      ∀ {W : AlgebraicGeometry.Scheme.{u}} (a : W ⟶ T), a ≫ f = a ≫ g → ∀ w, a w ∈ U := by
   let δ := pullback.diagonal h
   let k := pullback.lift f g hfg
   let U : T.Opens := k ⁻¹ᵁ δ.opensRange
@@ -191,8 +193,8 @@ private theorem exists_isClosed_opens_equalizer {T X S : Scheme.{u}}
   · have hr : Set.range (U.ι ≫ k) ⊆ Set.range δ := by
       rintro _ ⟨w, rfl⟩
       exact w.property
-    let l := IsOpenImmersion.lift δ (U.ι ≫ k) hr
-    have hl : l ≫ δ = U.ι ≫ k := IsOpenImmersion.lift_fac _ _ _
+    let l := AlgebraicGeometry.IsOpenImmersion.lift δ (U.ι ≫ k) hr
+    have hl : l ≫ δ = U.ι ≫ k := AlgebraicGeometry.IsOpenImmersion.lift_fac _ _ _
     have h₁ := congrArg (fun a => a ≫ pullback.fst h h) hl
     have h₂ := congrArg (fun a => a ≫ pullback.snd h h) hl
     simp only [δ, k, Category.assoc, pullback.diagonal_fst, pullback.diagonal_snd,
@@ -210,30 +212,30 @@ private theorem exists_isClosed_opens_equalizer {T X S : Scheme.{u}}
 
 Its ring of global functions is an étale algebra over the field, hence a finite module, and a
 section is an algebra map out of it. -/
-private theorem finite_sections_etale_affine {X : Scheme.{u}} [IsAffine X]
-    {Ω : Type u} [Field Ω] (f : X ⟶ Spec (.of Ω)) [Etale f] :
-    Finite {g : Spec (.of Ω) ⟶ X // g ≫ f = 𝟙 _} := by
+private theorem finite_sections_etale_affine {X : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsAffine X]
+    {Ω : Type u} [Field Ω] (f : X ⟶ AlgebraicGeometry.Spec (.of Ω)) [AlgebraicGeometry.Etale f] :
+    Finite {g : AlgebraicGeometry.Spec (.of Ω) ⟶ X // g ≫ f = 𝟙 _} := by
   let e := X.isoSpec
-  suffices h : Finite {g : Spec (.of Ω) ⟶ Spec Γ(X, ⊤) // g ≫ (e.inv ≫ f) = 𝟙 _} from
+  suffices h : Finite {g : AlgebraicGeometry.Spec (.of Ω) ⟶ AlgebraicGeometry.Spec Γ(X, ⊤) // g ≫ (e.inv ≫ f) = 𝟙 _} from
     Finite.of_injective (fun g => (⟨g.val ≫ e.hom, by simp [g.property]⟩ :
-      {g : Spec (.of Ω) ⟶ Spec Γ(X, ⊤) // g ≫ (e.inv ≫ f) = 𝟙 _}))
+      {g : AlgebraicGeometry.Spec (.of Ω) ⟶ AlgebraicGeometry.Spec Γ(X, ⊤) // g ≫ (e.inv ≫ f) = 𝟙 _}))
       fun a b h ↦ Subtype.ext ((cancel_mono e.hom).mp (congrArg Subtype.val h))
-  let φ := Spec.homEquiv (e.inv ≫ f)
-  have hf : Etale (Spec.map φ) := by
-    change Etale (Spec.map (Spec.homEquiv (e.inv ≫ f)))
-    simpa using (inferInstance : Etale (e.inv ≫ f))
+  let φ := AlgebraicGeometry.Spec.homEquiv (e.inv ≫ f)
+  have hf : AlgebraicGeometry.Etale (AlgebraicGeometry.Spec.map φ) := by
+    change AlgebraicGeometry.Etale (AlgebraicGeometry.Spec.map (AlgebraicGeometry.Spec.homEquiv (e.inv ≫ f)))
+    simpa using (inferInstance : AlgebraicGeometry.Etale (e.inv ≫ f))
   let := φ.hom.toAlgebra
-  have : Algebra.Etale Ω Γ(X, ⊤) := (HasRingHomProperty.Spec_iff (P := @Etale)).mp hf
+  have : Algebra.Etale Ω Γ(X, ⊤) := (AlgebraicGeometry.HasRingHomProperty.Spec_iff (P := @AlgebraicGeometry.Etale)).mp hf
   have : Module.Finite Ω Γ(X, ⊤) := Algebra.FormallyUnramified.finite_of_free _ _
-  let t (g : {g : Spec (.of Ω) ⟶ Spec Γ(X, ⊤) // g ≫ (e.inv ≫ f) = 𝟙 _}) :
+  let t (g : {g : AlgebraicGeometry.Spec (.of Ω) ⟶ AlgebraicGeometry.Spec Γ(X, ⊤) // g ≫ (e.inv ≫ f) = 𝟙 _}) :
       Γ(X, ⊤) →ₐ[Ω] Ω :=
-    { __ := (Spec.homEquiv g.val).hom
+    { __ := (AlgebraicGeometry.Spec.homEquiv g.val).hom
       commutes' := by
         intro r
-        have hg := congrArg (fun k => Spec.homEquiv k) g.property
-        change ((Spec.homEquiv g.val).hom) (φ.hom r) = r
+        have hg := congrArg (fun k => AlgebraicGeometry.Spec.homEquiv k) g.property
+        change ((AlgebraicGeometry.Spec.homEquiv g.val).hom) (φ.hom r) = r
         simpa [φ] using congrArg (fun k => k.hom r) hg }
-  exact Finite.of_injective t fun a b h ↦ Subtype.ext <| Spec.homEquiv.injective <| by
+  exact Finite.of_injective t fun a b h ↦ Subtype.ext <| AlgebraicGeometry.Spec.homEquiv.injective <| by
     ext r
     exact congrArg (fun k => k r) h
 
@@ -241,15 +243,15 @@ private theorem finite_sections_etale_affine {X : Scheme.{u}} [IsAffine X]
 
 Base-changing the étale morphism along the geometric point gives an affine scheme étale over the
 algebraically closed field, whose sections are the lifts. -/
-private theorem finite_geometric_lifts {X S : Scheme.{u}} [IsAffine X]
-    {Ω : Type u} [Field Ω] (f : X ⟶ S) [Etale f] (s : Spec (.of Ω) ⟶ S) :
-    Finite {g : Spec (.of Ω) ⟶ X // g ≫ f = s} := by
-  let : IsAffineHom s := isAffineHom_of_isArtinianRing s
+private theorem finite_geometric_lifts {X S : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsAffine X]
+    {Ω : Type u} [Field Ω] (f : X ⟶ S) [AlgebraicGeometry.Etale f] (s : AlgebraicGeometry.Spec (.of Ω) ⟶ S) :
+    Finite {g : AlgebraicGeometry.Spec (.of Ω) ⟶ X // g ≫ f = s} := by
+  let : AlgebraicGeometry.IsAffineHom s := isAffineHom_of_isArtinianRing s
   let Y := pullback f s
-  have : Finite {g : Spec (.of Ω) ⟶ Y // g ≫ pullback.snd f s = 𝟙 _} :=
+  have : Finite {g : AlgebraicGeometry.Spec (.of Ω) ⟶ Y // g ≫ pullback.snd f s = 𝟙 _} :=
     finite_sections_etale_affine (pullback.snd f s)
   refine Finite.of_injective (fun g => (⟨pullback.lift g.val (𝟙 _) (by simpa using g.property),
-    pullback.lift_snd _ _ _⟩ : {g : Spec (.of Ω) ⟶ Y // g ≫ pullback.snd f s = 𝟙 _}))
+    pullback.lift_snd _ _ _⟩ : {g : AlgebraicGeometry.Spec (.of Ω) ⟶ Y // g ≫ pullback.snd f s = 𝟙 _}))
     fun a b h ↦ Subtype.ext ?_
   exact (pullback.lift_fst _ _ _).symm.trans
     ((congrArg (fun g => g.val ≫ pullback.fst f s) h).trans (pullback.lift_fst _ _ _))
@@ -258,7 +260,7 @@ private theorem finite_geometric_lifts {X S : Scheme.{u}} [IsAffine X]
 
 section Point
 
-variable (B : BigEtaleSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigEtaleSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- An element of the fibre of a point at `X` comes from the fibre at one member of any family of
 morphisms to `X` which is jointly surjective on points.
@@ -270,8 +272,8 @@ private theorem fiber_exists_of_jointlySurjective
     (Y : ι → SmallEtale B S hS) (f : ∀ i, Y i ⟶ X)
     (hc : ∀ x : X.obj.left.obj, ∃ i, x ∈ Set.range (B.inclusion.map (f i).hom.left))
     (a : p.fiber.obj X) : ∃ i b, p.fiber.map (f i) b = a :=
-  p.fiber_jointly_surjective_of_ofArrows f
-    (SmallEtale.generate_ofArrows_mem_topology_of_jointlySurjective B S hS Y f hc) a
+  (CategoryTheory.GrothendieckTopology.Point.fiber_jointly_surjective_of_ofArrows p f
+    (SmallEtale.generate_ofArrows_mem_topology_of_jointlySurjective B S hS Y f hc) a)
 
 /-- An element of the fibre of a point at `X` lifts either to a clopen of `X` or to its
 complement, the two forming a covering of `X`. -/
@@ -314,8 +316,8 @@ private theorem geometricPointFiber_lift_of_mem (X : SmallEtale B S hS)
   have hr : Set.range a.val ⊆ Set.range U.ι := by
     rintro _ ⟨z, rfl⟩
     exact ⟨⟨a.val z, by rwa [Subsingleton.elim z default]⟩, rfl⟩
-  let b := IsOpenImmersion.lift U.ι a.val hr
-  have hb : b ≫ U.ι = a.val := IsOpenImmersion.lift_fac _ _ _
+  let b := AlgebraicGeometry.IsOpenImmersion.lift U.ι a.val hr
+  have hb : b ≫ U.ι = a.val := AlgebraicGeometry.IsOpenImmersion.lift_fac _ _ _
   have hι : (SmallEtale.toScheme B S hS).map (SmallEtale.openObjectι B S hS X U) = U.ι :=
     SmallEtale.openObjectι_map B S hS X U
   refine ⟨⟨b, ?_⟩, ?_⟩
@@ -362,9 +364,9 @@ private theorem injective_of_natTo_geometricPointFiber
     (α : ∀ X, F.obj X → (geometricPointFiber B S hS s).obj X)
     (hnat : ∀ {X Y} (f : X ⟶ Y) (a : F.obj X),
       (geometricPointFiber B S hS s).map f (α X a) = α Y (F.map f a))
-    (X : SmallEtale B S hS) (hX : IsAffine ((SmallEtale.toScheme B S hS).obj X)) :
+    (X : SmallEtale B S hS) (hX : AlgebraicGeometry.IsAffine ((SmallEtale.toScheme B S hS).obj X)) :
     Function.Injective (α X) := by
-  have : IsAffine (B.inclusion.obj X.obj.left) := hX
+  have : AlgebraicGeometry.IsAffine (B.inclusion.obj X.obj.left) := hX
   intro a b hab
   let A : F.Elements := F.elementsMk X a
   let D : F.Elements := F.elementsMk X b
@@ -407,7 +409,7 @@ private theorem injective_of_natTo_geometricPointFiber
     have hcompose : ((α T.obj T.val).val) default =
         (opensCompl U hc).ι (((α _ c).val) default) := by
       conv_lhs => rw [← hval]
-      rw [SmallEtale.openObjectι_map, Scheme.Hom.comp_apply]
+      rw [SmallEtale.openObjectι_map, AlgebraicGeometry.Scheme.Hom.comp_apply]
     rw [hcompose] at hmemU
     exact absurd hmemU (((α _ c).val) default).property
 
@@ -424,7 +426,7 @@ private theorem range_subset_range_imageOpen_ι (X : SmallEtale B S hS) :
 image open. -/
 private def imageOpenLift (X : SmallEtale B S hS) :
     B.inclusion.obj X.obj.left ⟶ (smallEtaleImageOpen B S hS X).toScheme :=
-  IsOpenImmersion.lift (smallEtaleImageOpen B S hS X).ι (B.inclusion.map X.obj.hom)
+  AlgebraicGeometry.IsOpenImmersion.lift (smallEtaleImageOpen B S hS X).ι (B.inclusion.map X.obj.hom)
     (range_subset_range_imageOpen_ι B S hS X)
 
 /-- Composing the lift onto the image open with the inclusion of that open recovers the
@@ -432,7 +434,7 @@ structure morphism. -/
 private theorem imageOpenLift_ι_fac (X : SmallEtale B S hS) :
     imageOpenLift B S hS X ≫ (smallEtaleImageOpen B S hS X).ι =
       B.inclusion.map X.obj.hom :=
-  IsOpenImmersion.lift_fac _ _ _
+  AlgebraicGeometry.IsOpenImmersion.lift_fac _ _ _
 
 /-- An object of the small étale site factors through its image open in `S`. -/
 private def etaleImageFactor (X : SmallEtale B S hS) :
@@ -489,9 +491,9 @@ private theorem fiber_nonempty_of_mem_imageOpen
 
 /-- A geometric point has finitely many lifts to an affine object of the small étale site. -/
 private theorem finite_geometricPointFiber_obj (X : SmallEtale B S hS)
-    (hX : IsAffine ((SmallEtale.toScheme B S hS).obj X)) :
+    (hX : AlgebraicGeometry.IsAffine ((SmallEtale.toScheme B S hS).obj X)) :
     Finite ((geometricPointFiber B S hS s).obj X) := by
-  have : IsAffine (B.inclusion.obj X.obj.left) := hX
+  have : AlgebraicGeometry.IsAffine (B.inclusion.obj X.obj.left) := hX
   exact finite_geometric_lifts (B.inclusion.map X.obj.hom) s.hom
 
 /-- A natural map from the fibre of a point to the lifts of a geometric point above its support.
@@ -507,14 +509,14 @@ private theorem exists_natTo_geometricPointFiber
       ∀ {X Y} (f : X ⟶ Y) (a : p.fiber.obj X),
         (geometricPointFiber B S hS s).map f (c X a) = c Y (p.fiber.map f a) :=
   exists_natTrans_of_finite_cofinal p.fiber (geometricPointFiber B S hS s)
-    (fun a => IsAffine ((SmallEtale.toScheme B S hS).obj a.obj))
+    (fun a => AlgebraicGeometry.IsAffine ((SmallEtale.toScheme B S hS).obj a.obj))
     (fun a => by
       obtain ⟨b, hb, hba⟩ := exists_isAffine_refinement_fiber B S hS p a
       exact ⟨⟨b, hb⟩, hba⟩)
     (fun b => finite_geometricPointFiber_obj B S hS s b.obj.obj b.property)
     (fun b => by
       obtain ⟨y, hy⟩ := mem_imageOpen_of_fiber_nonempty B S hS p x hx b.obj.obj ⟨b.obj.val⟩
-      obtain ⟨g, hg, -⟩ := Scheme.exists_fac_of_etale_of_isSepClosed
+      obtain ⟨g, hg, -⟩ := AlgebraicGeometry.Scheme.exists_fac_of_etale_of_isSepClosed
         (B.inclusion.map b.obj.obj.obj.hom) s.hom y (hy.trans hs.symm)
       exact ⟨⟨g, hg⟩⟩)
 
@@ -530,7 +532,7 @@ private theorem fiber_nonempty_of_geometricPointFiber_elements
   refine ⟨a.val.val default, ?_⟩
   have h := congrArg (fun f => f default) a.val.property
   change (a.val.val ≫ B.inclusion.map a.obj.obj.hom) default = s.hom default at h
-  rw [Scheme.Hom.comp_apply] at h
+  rw [AlgebraicGeometry.Scheme.Hom.comp_apply] at h
   exact h.trans hsx
 
 /-- The fibre functor of a point of the small étale site is pointwise equivalent, naturally, to
@@ -547,11 +549,11 @@ private theorem exists_fiber_equiv_geometricPointFiber
   obtain ⟨α, hαnat⟩ := exists_natTo_geometricPointFiber B S hS p x hx s hs
   let G := geometricPointFiber B S hS s
   have hinj (X : SmallEtale B S hS)
-      (hX : IsAffine ((SmallEtale.toScheme B S hS).obj X)) : Function.Injective (α X) :=
+      (hX : AlgebraicGeometry.IsAffine ((SmallEtale.toScheme B S hS).obj X)) : Function.Injective (α X) :=
     injective_of_natTo_geometricPointFiber B S hS s p.fiber
       (fiber_lift_or_lift_compl B S hS p) α hαnat X hX
   obtain ⟨c, hc⟩ := exists_natTrans_of_finite_cofinal G p.fiber
-    (fun a => IsAffine ((SmallEtale.toScheme B S hS).obj a.obj))
+    (fun a => AlgebraicGeometry.IsAffine ((SmallEtale.toScheme B S hS).obj a.obj))
     (fun a => by
       obtain ⟨b, hb, hba⟩ := exists_isAffine_refinement_geometricPointFiber B S hS s a
       exact ⟨⟨b, hb⟩, hba⟩)
@@ -560,7 +562,7 @@ private theorem exists_fiber_equiv_geometricPointFiber
       exact Finite.of_injective (α b.obj.obj) (hinj b.obj.obj b.property))
     (fun b => fiber_nonempty_of_geometricPointFiber_elements B S hS p x hx s hs b.obj)
   have hbij (X : SmallEtale B S hS)
-      (hX : IsAffine ((SmallEtale.toScheme B S hS).obj X)) : Function.Bijective (α X) := by
+      (hX : AlgebraicGeometry.IsAffine ((SmallEtale.toScheme B S hS).obj X)) : Function.Bijective (α X) := by
     have := finite_geometricPointFiber_obj B S hS s X hX
     have hi := injective_of_natTo_geometricPointFiber B S hS s G
       (geometricPointFiber_lift_or_lift_compl B S hS s) (fun X z => α X (c X z))
@@ -569,7 +571,7 @@ private theorem exists_fiber_equiv_geometricPointFiber
     obtain ⟨z, hz⟩ := Finite.surjective_of_injective hi y
     exact ⟨c X z, hz⟩
   have hb := bijective_of_bijective_on_cofinal p.fiber G
-    (fun X => IsAffine ((SmallEtale.toScheme B S hS).obj X))
+    (fun X => AlgebraicGeometry.IsAffine ((SmallEtale.toScheme B S hS).obj X))
     (exists_isAffine_refinement_fiber B S hS p)
     (exists_isAffine_refinement_geometricPointFiber B S hS s) α hαnat hbij
   exact ⟨s, fun X => Equiv.ofBijective (α X) (hb X), hαnat⟩
@@ -711,9 +713,9 @@ public theorem exists_geometricPoint_inverseImage_iso
   obtain ⟨Φ, hΦ⟩ := p.exists_sitePoint_fiber_eq
   obtain ⟨s, e, he⟩ := exists_fiber_equiv_geometricPointFiber.{u, u + 1} B S hS Φ
   let i := eqToIso hΦ
-  have : IsIso (Φ.sheafFiberComparison p.inverseImage i.hom) :=
+  have : IsIso ((CategoryTheory.GrothendieckTopology.Point.sheafFiberComparison Φ p.inverseImage i.hom)) :=
     p.isIso_sheafFiberComparison Φ i
-  exact ⟨s, ⟨(asIso (Φ.sheafFiberComparison p.inverseImage i.hom)).symm ≪≫
+  exact ⟨s, ⟨(asIso ((CategoryTheory.GrothendieckTopology.Point.sheafFiberComparison Φ p.inverseImage i.hom))).symm ≪≫
     sheafFiberIsoOfFiberIso.{u + 1, u, u + 1, u + 1, u} e he⟩⟩
 
 end Point
@@ -721,3 +723,4 @@ end Point
 end AlgebraicGeometry
 
 end
+end Stacks

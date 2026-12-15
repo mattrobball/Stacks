@@ -312,7 +312,7 @@ variable {J : GrothendieckTopology C}
 objects and the morphisms of the site: the site is then essentially small. -/
 theorem siteHasSheafify (J : GrothendieckTopology C) [UnivLE.{u₁, t}] [UnivLE.{v₁, t}] :
     HasSheafify J AddCommGrpCat.{t} :=
-  GrothendieckTopology.hasSheafify_addCommGrpCat_of_essentiallySmall J
+  CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_of_essentiallySmall J
 
 /-- In any universe containing the objects and the morphisms of the site, sheafification of
 abelian presheaves inverts exactly the locally bijective morphisms. -/

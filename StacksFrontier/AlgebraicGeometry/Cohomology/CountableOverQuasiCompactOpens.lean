@@ -62,11 +62,11 @@ is given a high priority so that it is found at the scheme spelling of the categ
 
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits Opposite TopologicalSpace
 open CategoryTheory.Pretriangulated
-open AlgebraicGeometry.RingedSpace (ringedSite)
+open _root_.Stacks.AlgebraicGeometry.RingedSpace (ringedSite)
 open Stacks.Cohomology.SpaceMayerVietoris (ModuleSheaves relativeUnboundedMayerVietoris)
 open Stacks.Cohomology.MayerVietoris (sections)
 open Stacks.MayerVietoris
-open AddCommGrpCat (HasCountableCohomology)
+open _root_.Stacks.AddCommGrpCat (HasCountableCohomology)
 
 universe u
 

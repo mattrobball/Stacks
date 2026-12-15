@@ -55,7 +55,7 @@ variable {X : Scheme.{u}}
 def idealPowerQuotientStalkLinearEquiv (J : X.IdealSheafData) (n : ℕ) (M : X.Modules)
     [M.IsQuasicoherent] (x : X) :
     ((modulesStalkFunctor X x).obj M ⧸
-        (IdealSheafData.stalk J x ^ n •
+        (AlgebraicGeometry.IdealSheafData.stalk J x ^ n •
           (⊤ : Submodule (X.presheaf.stalk x) ((modulesStalkFunctor X x).obj M))))
       ≃ₗ[X.presheaf.stalk x] (modulesStalkFunctor X x).obj (idealPowerQuotient J n M) :=
   (Submodule.quotEquivOfEq _ _
@@ -125,38 +125,38 @@ theorem free_quotient_stalk_of_pushforward_iso (J : X.IdealSheafData) (G : X.Mod
     (N : (J ^ t).subscheme.Modules)
     (hN : AlgebraicGeometry.Scheme.Modules.IsFiniteLocallyFree N)
     (e : idealPowerQuotient J t G ≅ (Scheme.Modules.pushforward (J ^ t).subschemeι).obj N) :
-    Module.Free (X.presheaf.stalk y ⧸ IdealSheafData.stalk J y ^ t)
+    Module.Free (X.presheaf.stalk y ⧸ AlgebraicGeometry.IdealSheafData.stalk J y ^ t)
       ((modulesStalkFunctor X y).obj G ⧸
-        (IdealSheafData.stalk J y ^ t •
+        (AlgebraicGeometry.IdealSheafData.stalk J y ^ t •
           (⊤ : Submodule (X.presheaf.stalk y) ((modulesStalkFunctor X y).obj G)))) := by
   classical
   have hind : Topology.IsInducing (ConcreteCategory.hom ((J ^ t).subschemeι).base) :=
     (IsClosedImmersion.isClosedEmbedding ((J ^ t).subschemeι)).isInducing
-  let z : (J ^ t).subscheme := idealPowSubschemePoint J ht y hy
+  let z : (J ^ t).subscheme := AlgebraicGeometry.idealPowSubschemePoint J ht y hy
   let _ : Module (X.presheaf.stalk y) (N.presheaf.stalk z) :=
     Module.compHom _ (((J ^ t).subschemeι).stalkMap z).hom
   have : Module.Free ((J ^ t).subscheme.presheaf.stalk z) (N.presheaf.stalk z) :=
     free_stalk_of_isFiniteLocallyFree N hN z
-  let eRing : (X.presheaf.stalk y ⧸ IdealSheafData.stalk J y ^ t) ≃+*
+  let eRing : (X.presheaf.stalk y ⧸ AlgebraicGeometry.IdealSheafData.stalk J y ^ t) ≃+*
       ((J ^ t).subscheme.presheaf.stalk z) :=
-    (Ideal.quotEquivOfEq (IdealSheafData.stalk_pow J t y).symm).trans
-      (IdealSheafData.subschemeStalkQuotEquiv (J ^ t) z)
+    (Ideal.quotEquivOfEq (AlgebraicGeometry.IdealSheafData.stalk_pow J t y).symm).trans
+      (AlgebraicGeometry.IdealSheafData.subschemeStalkQuotEquiv (J ^ t) z)
   have f₃ : ((Scheme.Modules.pushforward ((J ^ t).subschemeι)).obj N).presheaf.stalk y
       ≃ₗ[X.presheaf.stalk y] N.presheaf.stalk z :=
     stalkPushforwardModuleLinearEquiv ((J ^ t).subschemeι) N z hind
   have fL : ((modulesStalkFunctor X y).obj G ⧸
-        (IdealSheafData.stalk J y ^ t •
+        (AlgebraicGeometry.IdealSheafData.stalk J y ^ t •
           (⊤ : Submodule (X.presheaf.stalk y) ((modulesStalkFunctor X y).obj G))))
       ≃ₗ[X.presheaf.stalk y] N.presheaf.stalk z :=
     ((idealPowerQuotientStalkLinearEquiv J t G y).trans
       ((modulesStalkFunctor X y).mapIso e).toLinearEquiv).trans f₃
   refine free_of_ringEquiv_of_addEquiv eRing fL.toAddEquiv fun c m => ?_
   obtain ⟨r, rfl⟩ := Ideal.Quotient.mk_surjective c
-  have hsmul : (Ideal.Quotient.mk (IdealSheafData.stalk J y ^ t) r) • m = r • m :=
+  have hsmul : (Ideal.Quotient.mk (AlgebraicGeometry.IdealSheafData.stalk J y ^ t) r) • m = r • m :=
     algebraMap_smul _ r m
-  have heR : eRing (Ideal.Quotient.mk (IdealSheafData.stalk J y ^ t) r) =
+  have heR : eRing (Ideal.Quotient.mk (AlgebraicGeometry.IdealSheafData.stalk J y ^ t) r) =
       ((J ^ t).subschemeι).stalkMap z r :=
-    IdealSheafData.subschemeStalkQuotEquiv_mk (J ^ t) z r
+    AlgebraicGeometry.IdealSheafData.subschemeStalkQuotEquiv_mk (J ^ t) z r
   change fL _ = _
   rw [hsmul, heR, fL.map_smul]
   rfl
@@ -176,8 +176,8 @@ theorem free_stalk_of_forall_pushforward_iso (J : X.IdealSheafData) [IsLocallyNo
   have : Module.FinitePresentation (ToType (X.presheaf.stalk y))
       (ToType (TopCat.Presheaf.stalk G.val.presheaf y)) :=
     Stacks.StalkFiniteType.finitePresentation_stalk G y
-  have hI : IdealSheafData.stalk J y ≠ ⊤ := fun hc =>
-    (IdealSheafData.stalk_eq_top_iff_notMem_support J y).mp hc hy
+  have hI : AlgebraicGeometry.IdealSheafData.stalk J y ≠ ⊤ := fun hc =>
+    (AlgebraicGeometry.IdealSheafData.stalk_eq_top_iff_notMem_support J y).mp hc hy
   refine Stacks.FreeOfAdicQuotients.free_of_forall_free_quotient_pow_smul_top hI fun n => ?_
   obtain ⟨N, hN, ⟨e⟩⟩ := h n
   exact free_quotient_stalk_of_pushforward_iso J G (Nat.succ_ne_zero n) hy N hN e

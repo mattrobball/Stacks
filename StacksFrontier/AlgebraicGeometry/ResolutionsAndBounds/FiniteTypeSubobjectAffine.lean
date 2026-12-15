@@ -71,7 +71,8 @@ subschemes supplied by `AlgebraicGeometry.IsOpenImmersion.isoOfRangeEq`.
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits TopologicalSpace Opposite
+namespace Stacks
+open _root_.CategoryTheory CategoryTheory.Limits TopologicalSpace Opposite
 open Stacks.AlgebraicGeometry.QuasicoherentBaseChange
 open Stacks.AlgebraicGeometry.CardinalGeneration
 open Stacks.AlgebraicGeometry.CoherentTFAE
@@ -79,6 +80,7 @@ open Stacks.AlgebraicGeometry.CoherentTFAE
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-! ### The algebra -/
 
@@ -126,28 +128,28 @@ theorem exists_fg_forall_exists_pow_smul_mem {R : Type u} [CommRing R] {N : Type
 /-- If `M̃` is of finite type after restriction to an open `U` containing the standard open
 `D(a)`, then the localization `M_a` is a finite `R_a`-module. -/
 theorem module_finite_localizedModule_of_isFiniteType {R : CommRingCat.{u}}
-    (M : ModuleCat.{u} R) (a : R) (U : (Spec R).Opens)
-    (hU : PrimeSpectrum.basicOpen a ≤ U) (h : ((tilde M).restrict U.ι).IsFiniteType) :
+    (M : ModuleCat.{u} R) (a : R) (U : (AlgebraicGeometry.Spec R).Opens)
+    (hU : PrimeSpectrum.basicOpen a ≤ U) (h : ((AlgebraicGeometry.tilde M).restrict U.ι).IsFiniteType) :
     Module.Finite (Localization.Away a) (LocalizedModule (Submonoid.powers a) M) := by
   have hle : specBasicOpen (R : Type u) a ≤ U := hU
-  have hOI : IsOpenImmersion ((Spec R).homOfLE hle) :=
-    AlgebraicGeometry.instIsOpenImmersionHomOfLE (Spec R) hle
-  have h1 : (((tilde M).restrict U.ι).restrict ((Spec R).homOfLE hle)).IsFiniteType :=
-    isFiniteType_restrict ((Spec R).homOfLE hle) ((tilde M).restrict U.ι)
-  have hcomp : (specBasicOpen (R : Type u) a).ι = (Spec R).homOfLE hle ≫ U.ι :=
-    (Scheme.homOfLE_ι (Spec R) hle).symm
-  have e1 : (tilde M).restrict (specBasicOpen (R : Type u) a).ι ≅
-      ((tilde M).restrict U.ι).restrict ((Spec R).homOfLE hle) :=
-    (Scheme.Modules.restrictFunctorCongr hcomp).app (tilde M) ≪≫
-      (Scheme.Modules.restrictFunctorComp ((Spec R).homOfLE hle) U.ι).app (tilde M)
-  have h2 : ((tilde M).restrict (specBasicOpen (R : Type u) a).ι).IsFiniteType :=
+  have hOI : AlgebraicGeometry.IsOpenImmersion ((AlgebraicGeometry.Spec R).homOfLE hle) :=
+    AlgebraicGeometry.instIsOpenImmersionHomOfLE (AlgebraicGeometry.Spec R) hle
+  have h1 : (((AlgebraicGeometry.tilde M).restrict U.ι).restrict ((AlgebraicGeometry.Spec R).homOfLE hle)).IsFiniteType :=
+    isFiniteType_restrict ((AlgebraicGeometry.Spec R).homOfLE hle) ((AlgebraicGeometry.tilde M).restrict U.ι)
+  have hcomp : (specBasicOpen (R : Type u) a).ι = (AlgebraicGeometry.Spec R).homOfLE hle ≫ U.ι :=
+    (AlgebraicGeometry.Scheme.homOfLE_ι (AlgebraicGeometry.Spec R) hle).symm
+  have e1 : (AlgebraicGeometry.tilde M).restrict (specBasicOpen (R : Type u) a).ι ≅
+      ((AlgebraicGeometry.tilde M).restrict U.ι).restrict ((AlgebraicGeometry.Spec R).homOfLE hle) :=
+    (AlgebraicGeometry.Scheme.Modules.restrictFunctorCongr hcomp).app (AlgebraicGeometry.tilde M) ≪≫
+      (AlgebraicGeometry.Scheme.Modules.restrictFunctorComp ((AlgebraicGeometry.Spec R).homOfLE hle) U.ι).app (AlgebraicGeometry.tilde M)
+  have h2 : ((AlgebraicGeometry.tilde M).restrict (specBasicOpen (R : Type u) a).ι).IsFiniteType :=
     Stacks.SheafOfModules.isFiniteType_of_iso.{u} e1.symm
   have h3 : ((bridge_specAwayEquiv (R : Type u) a).functor.obj
-      ((tilde M).restrict (specBasicOpen (R : Type u) a).ι)).IsFiniteType :=
+      ((AlgebraicGeometry.tilde M).restrict (specBasicOpen (R : Type u) a).ι)).IsFiniteType :=
     @isFiniteType_restrict _ ((specBasicOpen (R : Type u) a).toScheme)
       (AlgebraicGeometry.basicOpenIsoSpecAway (R := R) a).inv
-      (@IsOpenImmersion.of_isIso _ _ _ (Iso.isIso_inv _))
-      ((tilde M).restrict (specBasicOpen (R : Type u) a).ι) h2
+      (@AlgebraicGeometry.IsOpenImmersion.of_isIso _ _ _ (Iso.isIso_inv _))
+      ((AlgebraicGeometry.tilde M).restrict (specBasicOpen (R : Type u) a).ι) h2
   refine (tilde_isFiniteType_iff (R := CommRingCat.of (Localization.Away a))
     (ModuleCat.of (Localization.Away a)
       (LocalizedModule (Submonoid.powers a) (M : Type u)))).mp ?_
@@ -156,9 +158,9 @@ theorem module_finite_localizedModule_of_isFiniteType {R : CommRingCat.{u}}
 /-! ### Surjectivity on sections over a standard open -/
 
 /-- A point of an open of `Spec R` has a standard open neighbourhood inside it. -/
-private theorem exists_basicOpen_le {R : CommRingCat.{u}} (y : Spec R) (G : (Spec R).Opens)
+private theorem exists_basicOpen_le {R : CommRingCat.{u}} (y : AlgebraicGeometry.Spec R) (G : (AlgebraicGeometry.Spec R).Opens)
     (hy : y ∈ G) :
-    ∃ (b : R) (V : (Spec R).Opens), V = PrimeSpectrum.basicOpen b ∧ y ∈ V ∧ V ≤ G := by
+    ∃ (b : R) (V : (AlgebraicGeometry.Spec R).Opens), V = PrimeSpectrum.basicOpen b ∧ y ∈ V ∧ V ≤ G := by
   obtain ⟨-, ⟨-, ⟨b, rfl⟩, rfl⟩, hyb, hbG⟩ :=
     PrimeSpectrum.isBasis_basic_opens.exists_subset_of_mem_open hy G.is_open'
   exact ⟨b, PrimeSpectrum.basicOpen b, rfl, hyb, hbG⟩
@@ -167,14 +169,14 @@ private theorem exists_basicOpen_le {R : CommRingCat.{u}} (y : Spec R) (G : (Spe
 be a standard open `D(b)` contained in another standard open `D(c)`. If every element of
 `Γ(H, ⊤)` has a power of `c` times it in the image of `φ` on global sections, then `φ` is
 surjective on the sections over `V`. -/
-theorem surjective_app_of_eq_basicOpen {R : CommRingCat.{u}} {K H : (Spec R).Modules}
-    [H.IsQuasicoherent] (φ : K ⟶ H) (b c : R) {V : (Spec R).Opens}
+theorem surjective_app_of_eq_basicOpen {R : CommRingCat.{u}} {K H : (AlgebraicGeometry.Spec R).Modules}
+    [H.IsQuasicoherent] (φ : K ⟶ H) (b c : R) {V : (AlgebraicGeometry.Spec R).Opens}
     (hV : V = PrimeSpectrum.basicOpen b) (hVc : V ≤ PrimeSpectrum.basicOpen c)
     (hgen : ∀ y : Γ(H, ⊤), ∃ k : ℕ, c ^ k • y ∈ Set.range (φ.app ⊤)) :
     Function.Surjective (φ.app V) := by
   classical
   have hsmul : ∀ (r : R) (x : Γ(K, V)), φ.app V (r • x) = r • φ.app V x := fun r x ↦ by
-    rw [Scheme.Modules.smul_Spec_def, Scheme.Modules.smul_Spec_def, Scheme.Modules.Hom.app_smul]
+    rw [AlgebraicGeometry.Scheme.Modules.smul_Spec_def, AlgebraicGeometry.Scheme.Modules.smul_Spec_def, AlgebraicGeometry.Scheme.Modules.Hom.app_smul]
   have hloc : IsLocalizedModule.Away b (specRestrictₗ H (le_top (a := V))) :=
     specIsLocalizedModule H b hV
   intro z
@@ -187,16 +189,16 @@ theorem surjective_app_of_eq_basicOpen {R : CommRingCat.{u}} {K H : (Spec R).Mod
   set r : R := c ^ k * (s : R) with hr
   have hrfac : r = c ^ k * b ^ m := by rw [hr, hm']
   have hVb : V ≤ PrimeSpectrum.basicOpen b := hV.le
-  have hunit : ∀ M : (Spec R).Modules,
+  have hunit : ∀ M : (AlgebraicGeometry.Spec R).Modules,
       IsUnit (algebraMap R (Module.End R Γ(M, V)) r) := fun M ↦ by
     rw [hrfac, map_mul, map_pow, map_pow]
-    exact ((Scheme.Modules.isUnit_algebraMap_end_of_le_basicOpen (M := M) c hVc).pow k).mul
-      ((Scheme.Modules.isUnit_algebraMap_end_of_le_basicOpen (M := M) b hVb).pow m)
+    exact ((AlgebraicGeometry.Scheme.Modules.isUnit_algebraMap_end_of_le_basicOpen (M := M) c hVc).pow k).mul
+      ((AlgebraicGeometry.Scheme.Modules.isUnit_algebraMap_end_of_le_basicOpen (M := M) b hVb).pow m)
   have h1 : r • z = φ.app V (K.presheaf.map (homOfLE (le_top (a := V))).op w) := by
     calc r • z = c ^ k • ((s : R) • z) := by rw [hr, mul_smul]
       _ = c ^ k • H.presheaf.map (homOfLE (le_top (a := V))).op y := by rw [hs']
       _ = H.presheaf.map (homOfLE (le_top (a := V))).op (c ^ k • y) :=
-            (Scheme.Modules.map_smul_Spec _ _ _).symm
+            (AlgebraicGeometry.Scheme.Modules.map_smul_Spec _ _ _).symm
       _ = H.presheaf.map (homOfLE (le_top (a := V))).op (φ.app ⊤ w) := by rw [hw]
       _ = φ.app V (K.presheaf.map (homOfLE (le_top (a := V))).op w) :=
             (app_map φ (homOfLE (le_top (a := V))) w).symm
@@ -210,12 +212,12 @@ theorem surjective_app_of_eq_basicOpen {R : CommRingCat.{u}} {K H : (Spec R).Mod
 
 /-- Restriction along an open immersion preserves monomorphisms: it is injective on sections
 over every open, and the forgetful functor to presheaves of abelian groups is faithful. -/
-theorem mono_restrictFunctor_map {X Y : Scheme.{u}} (f : X ⟶ Y) [IsOpenImmersion f]
+theorem mono_restrictFunctor_map {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y) [AlgebraicGeometry.IsOpenImmersion f]
     {M N : Y.Modules} (φ : M ⟶ N) [Mono φ] :
-    Mono ((Scheme.Modules.restrictFunctor f).map φ) := by
-  apply Functor.mono_of_mono_map (F := Scheme.Modules.toPresheaf X)
-  have hall : ∀ W, Mono (((Scheme.Modules.toPresheaf X).map
-      ((Scheme.Modules.restrictFunctor f).map φ)).app W) := fun W ↦ by
+    Mono ((AlgebraicGeometry.Scheme.Modules.restrictFunctor f).map φ) := by
+  apply Functor.mono_of_mono_map (F := AlgebraicGeometry.Scheme.Modules.toPresheaf X)
+  have hall : ∀ W, Mono (((AlgebraicGeometry.Scheme.Modules.toPresheaf X).map
+      ((AlgebraicGeometry.Scheme.Modules.restrictFunctor f).map φ)).app W) := fun W ↦ by
     rw [AddCommGrpCat.mono_iff_injective]
     exact injective_app_of_mono φ _
   exact NatTrans.mono_of_mono_app _
@@ -225,32 +227,32 @@ be an open covered by the standard opens `D(a i)`, and suppose every element of 
 power of each `a i` times it in the image of `φ` on global sections. Then `φ` restricts to an
 isomorphism over `U`. -/
 theorem isIso_restrictFunctor_map_of_pow_smul_mem_range {R : CommRingCat.{u}}
-    {K H : (Spec R).Modules} [H.IsQuasicoherent] (φ : K ⟶ H) [Mono φ] (U : (Spec R).Opens)
+    {K H : (AlgebraicGeometry.Spec R).Modules} [H.IsQuasicoherent] (φ : K ⟶ H) [Mono φ] (U : (AlgebraicGeometry.Spec R).Opens)
     {ι : Type*} (a : ι → R) (hcover : U ≤ ⨆ i, PrimeSpectrum.basicOpen (a i))
     (hgen : ∀ (i : ι) (y : Γ(H, ⊤)), ∃ k : ℕ, a i ^ k • y ∈ Set.range (φ.app ⊤)) :
-    IsIso ((Scheme.Modules.restrictFunctor U.ι).map φ) := by
-  have hmono : Mono ((Scheme.Modules.restrictFunctor U.ι).map φ) :=
+    IsIso ((AlgebraicGeometry.Scheme.Modules.restrictFunctor U.ι).map φ) := by
+  have hmono : Mono ((AlgebraicGeometry.Scheme.Modules.restrictFunctor U.ι).map φ) :=
     mono_restrictFunctor_map U.ι φ
   refine isIso_of_mono_of_locallySurjective _ ?_
   intro W s x hx
   have hximg : U.ι x ∈ U.ι ''ᵁ W := by
-    have h : x ∈ U.ι ⁻¹ᵁ (U.ι ''ᵁ W) := by rw [Scheme.Hom.preimage_image_eq]; exact hx
+    have h : x ∈ U.ι ⁻¹ᵁ (U.ι ''ᵁ W) := by rw [AlgebraicGeometry.Scheme.Hom.preimage_image_eq]; exact hx
     exact h
   have hxU : U.ι x ∈ U := by
     have h : U.ι x ∈ U.ι.opensRange := ⟨x, rfl⟩
-    rwa [Scheme.Opens.opensRange_ι] at h
+    rwa [AlgebraicGeometry.Scheme.Opens.opensRange_ι] at h
   obtain ⟨i, hi⟩ := TopologicalSpace.Opens.mem_iSup.mp (hcover hxU)
   obtain ⟨b, V, hVb, hxV, hVsub⟩ := exists_basicOpen_le (U.ι x)
     ((U.ι ''ᵁ W) ⊓ PrimeSpectrum.basicOpen (a i)) ⟨hximg, hi⟩
   have hWU : U.ι ''ᵁ W ≤ U :=
-    (U.ι.image_le_opensRange W).trans (Scheme.Opens.opensRange_ι U).le
+    (U.ι.image_le_opensRange W).trans (AlgebraicGeometry.Scheme.Opens.opensRange_ι U).le
   have hVU : V ≤ U := le_trans (le_trans hVsub inf_le_left) hWU
   have himg : U.ι ''ᵁ (U.ι ⁻¹ᵁ V) = V := by
-    rw [Scheme.Hom.image_preimage_eq_opensRange_inf, Scheme.Opens.opensRange_ι,
+    rw [AlgebraicGeometry.Scheme.Hom.image_preimage_eq_opensRange_inf, AlgebraicGeometry.Scheme.Opens.opensRange_ι,
       inf_eq_right.mpr hVU]
   refine ⟨U.ι ⁻¹ᵁ V, fun y hy ↦ ?_, hxV, ?_⟩
   · have h : y ∈ U.ι ⁻¹ᵁ (U.ι ''ᵁ W) := (le_trans hVsub inf_le_left) hy
-    rwa [Scheme.Hom.preimage_image_eq] at h
+    rwa [AlgebraicGeometry.Scheme.Hom.preimage_image_eq] at h
   · have hsurj : Function.Surjective
         (φ.app (U.ι ''ᵁ (U.ι ⁻¹ᵁ V))) := by
       refine surjective_app_of_eq_basicOpen φ b (a i) (himg.trans hVb) ?_ (hgen i)
@@ -266,22 +268,22 @@ The ring is a `CommRingCat` and the index of the cover an arbitrary finite type;
 `AlgebraicGeometry.exists_finite_basicOpen_cover_of_isCompact` is the variant for a bare
 `CommRing` which moreover indexes the cover by `Fin n` and gives the covering as an equality of
 opens rather than as an inequality. -/
-theorem exists_finite_basicOpen_cover_of_isCompact' {R : CommRingCat.{u}} (U : (Spec R).Opens)
+theorem exists_finite_basicOpen_cover_of_isCompact' {R : CommRingCat.{u}} (U : (AlgebraicGeometry.Spec R).Opens)
     (hU : IsCompact U.carrier) :
     ∃ (ι : Type u) (_ : Finite ι) (a : ι → R),
       (∀ i, PrimeSpectrum.basicOpen (a i) ≤ U) ∧ U ≤ ⨆ i, PrimeSpectrum.basicOpen (a i) := by
   classical
-  have hsub : U.carrier ⊆ ⋃ VV : {V : (Spec R).Opens //
-      (∃ b : R, V = PrimeSpectrum.basicOpen b) ∧ V ≤ U}, (VV.val : Set (Spec R)) := by
+  have hsub : U.carrier ⊆ ⋃ VV : {V : (AlgebraicGeometry.Spec R).Opens //
+      (∃ b : R, V = PrimeSpectrum.basicOpen b) ∧ V ≤ U}, (VV.val : Set (AlgebraicGeometry.Spec R)) := by
     intro y hy
     obtain ⟨b, V, hVb, hyV, hVU⟩ := exists_basicOpen_le y U hy
     exact Set.mem_iUnion.mpr ⟨⟨V, ⟨b, hVb⟩, hVU⟩, hyV⟩
   obtain ⟨t, ht⟩ := hU.elim_finite_subcover
-    (fun VV : {V : (Spec R).Opens // (∃ b : R, V = PrimeSpectrum.basicOpen b) ∧ V ≤ U} ↦
-      (VV.val : Set (Spec R))) (fun VV ↦ VV.val.is_open') hsub
-  choose b hb using fun VV : {V : (Spec R).Opens //
+    (fun VV : {V : (AlgebraicGeometry.Spec R).Opens // (∃ b : R, V = PrimeSpectrum.basicOpen b) ∧ V ≤ U} ↦
+      (VV.val : Set (AlgebraicGeometry.Spec R))) (fun VV ↦ VV.val.is_open') hsub
+  choose b hb using fun VV : {V : (AlgebraicGeometry.Spec R).Opens //
     (∃ b : R, V = PrimeSpectrum.basicOpen b) ∧ V ≤ U} ↦ VV.property.1
-  refine ⟨{VV : {V : (Spec R).Opens // (∃ b : R, V = PrimeSpectrum.basicOpen b) ∧ V ≤ U} //
+  refine ⟨{VV : {V : (AlgebraicGeometry.Spec R).Opens // (∃ b : R, V = PrimeSpectrum.basicOpen b) ∧ V ≤ U} //
     VV ∈ t}, inferInstance, fun i ↦ b i.val, fun i ↦ ?_, fun y hy ↦ ?_⟩
   · rw [← hb i.val]
     exact i.val.property.2
@@ -295,22 +297,22 @@ theorem exists_finite_basicOpen_cover_of_isCompact' {R : CommRingCat.{u}} (U : (
 /-- `tilde.map` is compatible with the canonical map from a module to the sections of its
 associated sheaf. -/
 private theorem tildeMap_app_toOpen {R : CommRingCat.{u}} {M N : ModuleCat.{u} R} (f : M ⟶ N)
-    (V : (Spec R).Opens) (x : M) :
-    (tilde.map f).app V (tilde.toOpen M V x) = tilde.toOpen N V (f x) :=
-  congr($(tilde.toOpen_map_app f V) x)
+    (V : (AlgebraicGeometry.Spec R).Opens) (x : M) :
+    (AlgebraicGeometry.tilde.map f).app V (AlgebraicGeometry.tilde.toOpen M V x) = AlgebraicGeometry.tilde.toOpen N V (f x) :=
+  congr($(AlgebraicGeometry.tilde.toOpen_map_app f V) x)
 
 /-- The counit of the tilde-Gamma adjunction undoes the canonical map on global sections. -/
-private theorem fromTildeΓ_app_top_toOpen {R : CommRingCat.{u}} (M : (Spec R).Modules)
-    (x : Γ(M, ⊤)) : M.fromTildeΓ.app ⊤ (tilde.toOpen _ ⊤ x) = x := by
-  have h : tilde.toOpen ((modulesSpecToSheaf.obj M).presheaf.obj (op ⊤)) ⊤ ≫
-      (modulesSpecToSheaf.map M.fromTildeΓ).hom.app (op ⊤) = 𝟙 _ := by
-    rw [Scheme.Modules.toOpen_fromTildeΓ_app]
-    exact (modulesSpecToSheaf.obj M).obj.map_id _
+private theorem fromTildeΓ_app_top_toOpen {R : CommRingCat.{u}} (M : (AlgebraicGeometry.Spec R).Modules)
+    (x : Γ(M, ⊤)) : M.fromTildeΓ.app ⊤ (AlgebraicGeometry.tilde.toOpen _ ⊤ x) = x := by
+  have h : AlgebraicGeometry.tilde.toOpen ((AlgebraicGeometry.modulesSpecToSheaf.obj M).presheaf.obj (op ⊤)) ⊤ ≫
+      (AlgebraicGeometry.modulesSpecToSheaf.map M.fromTildeΓ).hom.app (op ⊤) = 𝟙 _ := by
+    rw [AlgebraicGeometry.Scheme.Modules.toOpen_fromTildeΓ_app]
+    exact (AlgebraicGeometry.modulesSpecToSheaf.obj M).obj.map_id _
   exact congr($h x)
 
 /-- The subobject given by a monomorphism from a quasi-coherent module of finite type is
 quasi-coherent and of finite type. -/
-private theorem subobject_mk_isQuasicoherent_and_isFiniteType {X : Scheme.{u}} {A H : X.Modules}
+private theorem subobject_mk_isQuasicoherent_and_isFiniteType {X : AlgebraicGeometry.Scheme.{u}} {A H : X.Modules}
     (f : A ⟶ H) [Mono f] [A.IsQuasicoherent] (hA : A.IsFiniteType) :
     ((Subobject.mk f : Subobject H) : X.Modules).IsQuasicoherent ∧
       ((Subobject.mk f : Subobject H) : X.Modules).IsFiniteType :=
@@ -324,27 +326,27 @@ private theorem subobject_mk_isQuasicoherent_and_isFiniteType {X : Scheme.{u}} {
 and let `U` be a quasi-compact open on which `H` is of finite type. Then `H` has a
 quasi-coherent subobject of finite type whose inclusion restricts to an isomorphism over `U`. -/
 theorem exists_finiteTypeQuasicoherentSubobject_isIso_restrict_of_spec
-    {R : CommRingCat.{u}} (H : (Spec R).Modules) [H.IsQuasicoherent]
-    (U : (Spec R).Opens) (hU : IsCompact U.carrier) [(H.restrict U.ι).IsFiniteType] :
-    ∃ K : CategoryTheory.Subobject H, (K : (Spec R).Modules).IsQuasicoherent ∧
-      (K : (Spec R).Modules).IsFiniteType ∧
-      CategoryTheory.IsIso ((Scheme.Modules.restrictFunctor U.ι).map K.arrow) := by
+    {R : CommRingCat.{u}} (H : (AlgebraicGeometry.Spec R).Modules) [H.IsQuasicoherent]
+    (U : (AlgebraicGeometry.Spec R).Opens) (hU : IsCompact U.carrier) [(H.restrict U.ι).IsFiniteType] :
+    ∃ K : CategoryTheory.Subobject H, (K : (AlgebraicGeometry.Spec R).Modules).IsQuasicoherent ∧
+      (K : (AlgebraicGeometry.Spec R).Modules).IsFiniteType ∧
+      CategoryTheory.IsIso ((AlgebraicGeometry.Scheme.Modules.restrictFunctor U.ι).map K.arrow) := by
   classical
   obtain ⟨ι, hιfin, a, hale, hacover⟩ := exists_finite_basicOpen_cover_of_isCompact' U hU
   have hιfin' : Finite ι := hιfin
   have htildeft :
-      ((tilde ((modulesSpecToSheaf.obj H).presheaf.obj (op ⊤))).restrict U.ι).IsFiniteType :=
+      ((AlgebraicGeometry.tilde ((AlgebraicGeometry.modulesSpecToSheaf.obj H).presheaf.obj (op ⊤))).restrict U.ι).IsFiniteType :=
     Stacks.SheafOfModules.isFiniteType_of_iso.{u}
-      ((Scheme.Modules.restrictFunctor U.ι).mapIso (asIso H.fromTildeΓ)).symm
+      ((AlgebraicGeometry.Scheme.Modules.restrictFunctor U.ι).mapIso (asIso H.fromTildeΓ)).symm
   have hfin : ∀ i : ι, Module.Finite (Localization.Away (a i))
       (LocalizedModule (Submonoid.powers (a i))
-        ((modulesSpecToSheaf.obj H).presheaf.obj (op ⊤))) := fun i ↦
+        ((AlgebraicGeometry.modulesSpecToSheaf.obj H).presheaf.obj (op ⊤))) := fun i ↦
     module_finite_localizedModule_of_isFiniteType
-      ((modulesSpecToSheaf.obj H).presheaf.obj (op ⊤)) (a i) U (hale i) htildeft
+      ((AlgebraicGeometry.modulesSpecToSheaf.obj H).presheaf.obj (op ⊤)) (a i) U (hale i) htildeft
   choose P hPfg hPmem using fun i : ι ↦ exists_fg_forall_exists_pow_smul_mem (a i) (hfin i)
-  set Q : Submodule R ((modulesSpecToSheaf.obj H).presheaf.obj (op ⊤)) := ⨆ i, P i with hQdef
+  set Q : Submodule R ((AlgebraicGeometry.modulesSpecToSheaf.obj H).presheaf.obj (op ⊤)) := ⨆ i, P i with hQdef
   have hQfg : Q.FG := Submodule.fg_iSup P hPfg
-  have hQmem : ∀ (i : ι) (y : (modulesSpecToSheaf.obj H).presheaf.obj (op ⊤)),
+  have hQmem : ∀ (i : ι) (y : (AlgebraicGeometry.modulesSpecToSheaf.obj H).presheaf.obj (op ⊤)),
       ∃ k : ℕ, a i ^ k • y ∈ Q := fun i y ↦ by
     obtain ⟨k, hk⟩ := hPmem i y
     exact ⟨k, le_iSup P i hk⟩
@@ -352,32 +354,32 @@ theorem exists_finiteTypeQuasicoherentSubobject_isIso_restrict_of_spec
   have hinclmono : Mono (ModuleCat.ofHom Q.subtype) := by
     rw [ModuleCat.mono_iff_injective]
     exact Subtype.val_injective
-  have hmono1 : Mono (tilde.map (ModuleCat.ofHom Q.subtype)) := by
-    have hm : Mono ((tilde.functor R).map (ModuleCat.ofHom Q.subtype)) := inferInstance
+  have hmono1 : Mono (AlgebraicGeometry.tilde.map (ModuleCat.ofHom Q.subtype)) := by
+    have hm : Mono ((AlgebraicGeometry.tilde.functor R).map (ModuleCat.ofHom Q.subtype)) := inferInstance
     exact hm
   have hmonoε : Mono H.fromTildeΓ := by
     have hiso : IsIso H.fromTildeΓ := inferInstance
     infer_instance
-  have hmonoφ : Mono (tilde.map (ModuleCat.ofHom Q.subtype) ≫ H.fromTildeΓ) :=
-    mono_comp (tilde.map (ModuleCat.ofHom Q.subtype)) H.fromTildeΓ
-  have hft : (tilde (ModuleCat.of R Q)).IsFiniteType :=
+  have hmonoφ : Mono (AlgebraicGeometry.tilde.map (ModuleCat.ofHom Q.subtype) ≫ H.fromTildeΓ) :=
+    mono_comp (AlgebraicGeometry.tilde.map (ModuleCat.ofHom Q.subtype)) H.fromTildeΓ
+  have hft : (AlgebraicGeometry.tilde (ModuleCat.of R Q)).IsFiniteType :=
     (tilde_isFiniteType_iff (ModuleCat.of R Q)).mpr hQfinite
   have hsub := subobject_mk_isQuasicoherent_and_isFiniteType
-    (tilde.map (ModuleCat.ofHom Q.subtype) ≫ H.fromTildeΓ) hft
-  refine ⟨Subobject.mk (tilde.map (ModuleCat.ofHom Q.subtype) ≫ H.fromTildeΓ),
+    (AlgebraicGeometry.tilde.map (ModuleCat.ofHom Q.subtype) ≫ H.fromTildeΓ) hft
+  refine ⟨Subobject.mk (AlgebraicGeometry.tilde.map (ModuleCat.ofHom Q.subtype) ≫ H.fromTildeΓ),
     hsub.1, hsub.2, ?_⟩
   refine isIso_restrictFunctor_map_of_pow_smul_mem_range _ U a hacover ?_
   intro i y
   obtain ⟨k, hk⟩ := hQmem i y
   refine ⟨k, (Subobject.underlyingIso
-    (tilde.map (ModuleCat.ofHom Q.subtype) ≫ H.fromTildeΓ)).inv.app ⊤
-      (tilde.toOpen (ModuleCat.of R Q) ⊤ ⟨a i ^ k • y, hk⟩), ?_⟩
+    (AlgebraicGeometry.tilde.map (ModuleCat.ofHom Q.subtype) ≫ H.fromTildeΓ)).inv.app ⊤
+      (AlgebraicGeometry.tilde.toOpen (ModuleCat.of R Q) ⊤ ⟨a i ^ k • y, hk⟩), ?_⟩
   have harrow := congrArg
-    (fun g : tilde (ModuleCat.of R Q) ⟶ H ↦ g.app ⊤)
-    (Subobject.underlyingIso_arrow (tilde.map (ModuleCat.ofHom Q.subtype) ≫ H.fromTildeΓ))
-  refine (congr($harrow (tilde.toOpen (ModuleCat.of R Q) ⊤ ⟨a i ^ k • y, hk⟩))).trans ?_
-  change H.fromTildeΓ.app ⊤ ((tilde.map (ModuleCat.ofHom Q.subtype)).app ⊤
-    (tilde.toOpen (ModuleCat.of R Q) ⊤ ⟨a i ^ k • y, hk⟩)) = a i ^ k • y
+    (fun g : AlgebraicGeometry.tilde (ModuleCat.of R Q) ⟶ H ↦ g.app ⊤)
+    (Subobject.underlyingIso_arrow (AlgebraicGeometry.tilde.map (ModuleCat.ofHom Q.subtype) ≫ H.fromTildeΓ))
+  refine (congr($harrow (AlgebraicGeometry.tilde.toOpen (ModuleCat.of R Q) ⊤ ⟨a i ^ k • y, hk⟩))).trans ?_
+  change H.fromTildeΓ.app ⊤ ((AlgebraicGeometry.tilde.map (ModuleCat.ofHom Q.subtype)).app ⊤
+    (AlgebraicGeometry.tilde.toOpen (ModuleCat.of R Q) ⊤ ⟨a i ^ k • y, hk⟩)) = a i ^ k • y
   rw [tildeMap_app_toOpen]
   exact fromTildeΓ_app_top_toOpen H _
 
@@ -385,49 +387,49 @@ theorem exists_finiteTypeQuasicoherentSubobject_isIso_restrict_of_spec
 
 /-- The restrictions of `U` and of its image `e.hom ''ᵁ U` to open subschemes are isomorphic
 compatibly with `e`. -/
-private theorem exists_iso_opens_ι_comp {Z W : Scheme.{u}} (e : Z ≅ W)
-    [IsOpenImmersion e.hom] (U : Z.Opens) :
-    ∃ κ : (U : Scheme.{u}) ≅ (e.hom ''ᵁ U : Scheme.{u}),
+private theorem exists_iso_opens_ι_comp {Z W : AlgebraicGeometry.Scheme.{u}} (e : Z ≅ W)
+    [AlgebraicGeometry.IsOpenImmersion e.hom] (U : Z.Opens) :
+    ∃ κ : (U : AlgebraicGeometry.Scheme.{u}) ≅ (e.hom ''ᵁ U : AlgebraicGeometry.Scheme.{u}),
       κ.hom ≫ (e.hom ''ᵁ U).ι = U.ι ≫ e.hom := by
   have hrange : Set.range (U.ι ≫ e.hom).base = Set.range (e.hom ''ᵁ U).ι.base := by
-    simp [Set.range_comp, Scheme.Opens.range_ι]
-  exact ⟨_, IsOpenImmersion.isoOfRangeEq_hom_fac _ _ hrange⟩
+    simp [Set.range_comp, AlgebraicGeometry.Scheme.Opens.range_ι]
+  exact ⟨_, AlgebraicGeometry.IsOpenImmersion.isoOfRangeEq_hom_fac _ _ hrange⟩
 
 /-- Finite type of a restriction is carried along an isomorphism of schemes. -/
-private theorem isFiniteType_restrict_image_of_iso {Z W : Scheme.{u}} (e : Z ≅ W)
-    [IsOpenImmersion e.hom] [IsOpenImmersion e.inv] (H : Z.Modules) (U : Z.Opens)
+private theorem isFiniteType_restrict_image_of_iso {Z W : AlgebraicGeometry.Scheme.{u}} (e : Z ≅ W)
+    [AlgebraicGeometry.IsOpenImmersion e.hom] [AlgebraicGeometry.IsOpenImmersion e.inv] (H : Z.Modules) (U : Z.Opens)
     (h : (H.restrict U.ι).IsFiniteType) :
-    (((Scheme.Modules.restrictFunctor e.inv).obj H).restrict (e.hom ''ᵁ U).ι).IsFiniteType := by
+    (((AlgebraicGeometry.Scheme.Modules.restrictFunctor e.inv).obj H).restrict (e.hom ''ᵁ U).ι).IsFiniteType := by
   obtain ⟨κ, hκfac⟩ := exists_iso_opens_ι_comp e U
-  have hOIκi : IsOpenImmersion κ.inv := IsOpenImmersion.of_isIso _
+  have hOIκi : AlgebraicGeometry.IsOpenImmersion κ.inv := AlgebraicGeometry.IsOpenImmersion.of_isIso _
   have h' : κ.hom ≫ (e.hom ''ᵁ U).ι ≫ e.inv = U.ι := by
     rw [← Category.assoc, hκfac, Category.assoc, e.hom_inv_id, Category.comp_id]
   have hfac2 : (e.hom ''ᵁ U).ι ≫ e.inv = κ.inv ≫ U.ι := by
     rw [← h', Iso.inv_hom_id_assoc]
   have hres : ((H.restrict U.ι).restrict κ.inv).IsFiniteType :=
     isFiniteType_restrict κ.inv (H.restrict U.ι)
-  have iso : ((Scheme.Modules.restrictFunctor e.inv).obj H).restrict (e.hom ''ᵁ U).ι ≅
+  have iso : ((AlgebraicGeometry.Scheme.Modules.restrictFunctor e.inv).obj H).restrict (e.hom ''ᵁ U).ι ≅
       (H.restrict U.ι).restrict κ.inv :=
-    ((Scheme.Modules.restrictFunctorComp (e.hom ''ᵁ U).ι e.inv).app H).symm ≪≫
-      (Scheme.Modules.restrictFunctorCongr hfac2).app H ≪≫
-      (Scheme.Modules.restrictFunctorComp κ.inv U.ι).app H
+    ((AlgebraicGeometry.Scheme.Modules.restrictFunctorComp (e.hom ''ᵁ U).ι e.inv).app H).symm ≪≫
+      (AlgebraicGeometry.Scheme.Modules.restrictFunctorCongr hfac2).app H ≪≫
+      (AlgebraicGeometry.Scheme.Modules.restrictFunctorComp κ.inv U.ι).app H
   exact Stacks.SheafOfModules.isFiniteType_of_iso.{u} iso.symm
 
 /-- Transport of a finite-type quasi-coherent subobject along an isomorphism of schemes. -/
-private theorem transport_along_iso {Z W : Scheme.{u}} (e : Z ≅ W)
-    [IsOpenImmersion e.hom] [IsOpenImmersion e.inv] (H : Z.Modules) (U : Z.Opens)
-    (K' : Subobject ((Scheme.Modules.restrictFunctor e.inv).obj H))
+private theorem transport_along_iso {Z W : AlgebraicGeometry.Scheme.{u}} (e : Z ≅ W)
+    [AlgebraicGeometry.IsOpenImmersion e.hom] [AlgebraicGeometry.IsOpenImmersion e.inv] (H : Z.Modules) (U : Z.Opens)
+    (K' : Subobject ((AlgebraicGeometry.Scheme.Modules.restrictFunctor e.inv).obj H))
     (hqc : (K' : W.Modules).IsQuasicoherent) (hft : (K' : W.Modules).IsFiniteType)
-    (hiso : IsIso ((Scheme.Modules.restrictFunctor (e.hom ''ᵁ U).ι).map K'.arrow)) :
+    (hiso : IsIso ((AlgebraicGeometry.Scheme.Modules.restrictFunctor (e.hom ''ᵁ U).ι).map K'.arrow)) :
     ∃ K : Subobject H, (K : Z.Modules).IsQuasicoherent ∧ (K : Z.Modules).IsFiniteType ∧
-      IsIso ((Scheme.Modules.restrictFunctor U.ι).map K.arrow) := by
-  have η : Scheme.Modules.restrictFunctor e.inv ⋙ Scheme.Modules.restrictFunctor e.hom ≅
+      IsIso ((AlgebraicGeometry.Scheme.Modules.restrictFunctor U.ι).map K.arrow) := by
+  have η : AlgebraicGeometry.Scheme.Modules.restrictFunctor e.inv ⋙ AlgebraicGeometry.Scheme.Modules.restrictFunctor e.hom ≅
       𝟭 Z.Modules :=
-    (Scheme.Modules.restrictFunctorComp e.hom e.inv).symm ≪≫
-      Scheme.Modules.restrictFunctorCongr e.hom_inv_id ≪≫ Scheme.Modules.restrictFunctorId
-  set ψ : (Scheme.Modules.restrictFunctor e.hom).obj (K' : W.Modules) ⟶ H :=
-    (Scheme.Modules.restrictFunctor e.hom).map K'.arrow ≫ (η.app H).hom with hψ
-  have hm1 : Mono ((Scheme.Modules.restrictFunctor e.hom).map K'.arrow) :=
+    (AlgebraicGeometry.Scheme.Modules.restrictFunctorComp e.hom e.inv).symm ≪≫
+      AlgebraicGeometry.Scheme.Modules.restrictFunctorCongr e.hom_inv_id ≪≫ AlgebraicGeometry.Scheme.Modules.restrictFunctorId
+  set ψ : (AlgebraicGeometry.Scheme.Modules.restrictFunctor e.hom).obj (K' : W.Modules) ⟶ H :=
+    (AlgebraicGeometry.Scheme.Modules.restrictFunctor e.hom).map K'.arrow ≫ (η.app H).hom with hψ
+  have hm1 : Mono ((AlgebraicGeometry.Scheme.Modules.restrictFunctor e.hom).map K'.arrow) :=
     mono_restrictFunctor_map e.hom K'.arrow
   have hm2 : Mono (η.app H).hom := by
     have hi : IsIso (η.app H).hom := inferInstance
@@ -436,26 +438,26 @@ private theorem transport_along_iso {Z W : Scheme.{u}} (e : Z ≅ W)
     rw [hψ]
     exact mono_comp _ _
   obtain ⟨κ, hκfac⟩ := exists_iso_opens_ι_comp e U
-  have α : Scheme.Modules.restrictFunctor e.hom ⋙ Scheme.Modules.restrictFunctor U.ι ≅
-      Scheme.Modules.restrictFunctor (e.hom ''ᵁ U).ι ⋙ Scheme.Modules.restrictFunctor κ.hom :=
-    (Scheme.Modules.restrictFunctorComp U.ι e.hom).symm ≪≫
-      Scheme.Modules.restrictFunctorCongr hκfac.symm ≪≫
-      Scheme.Modules.restrictFunctorComp κ.hom (e.hom ''ᵁ U).ι
-  have hmapiso : IsIso ((Scheme.Modules.restrictFunctor (e.hom ''ᵁ U).ι ⋙
-      Scheme.Modules.restrictFunctor κ.hom).map K'.arrow) := by
+  have α : AlgebraicGeometry.Scheme.Modules.restrictFunctor e.hom ⋙ AlgebraicGeometry.Scheme.Modules.restrictFunctor U.ι ≅
+      AlgebraicGeometry.Scheme.Modules.restrictFunctor (e.hom ''ᵁ U).ι ⋙ AlgebraicGeometry.Scheme.Modules.restrictFunctor κ.hom :=
+    (AlgebraicGeometry.Scheme.Modules.restrictFunctorComp U.ι e.hom).symm ≪≫
+      AlgebraicGeometry.Scheme.Modules.restrictFunctorCongr hκfac.symm ≪≫
+      AlgebraicGeometry.Scheme.Modules.restrictFunctorComp κ.hom (e.hom ''ᵁ U).ι
+  have hmapiso : IsIso ((AlgebraicGeometry.Scheme.Modules.restrictFunctor (e.hom ''ᵁ U).ι ⋙
+      AlgebraicGeometry.Scheme.Modules.restrictFunctor κ.hom).map K'.arrow) := by
     have hi := hiso
-    exact Functor.map_isIso (Scheme.Modules.restrictFunctor κ.hom) _
-  have h1 : IsIso ((Scheme.Modules.restrictFunctor e.hom ⋙
-      Scheme.Modules.restrictFunctor U.ι).map K'.arrow) :=
+    exact Functor.map_isIso (AlgebraicGeometry.Scheme.Modules.restrictFunctor κ.hom) _
+  have h1 : IsIso ((AlgebraicGeometry.Scheme.Modules.restrictFunctor e.hom ⋙
+      AlgebraicGeometry.Scheme.Modules.restrictFunctor U.ι).map K'.arrow) :=
     (NatIso.isIso_map_iff α K'.arrow).mpr hmapiso
-  have h2 : IsIso ((Scheme.Modules.restrictFunctor U.ι).map ψ) := by
+  have h2 : IsIso ((AlgebraicGeometry.Scheme.Modules.restrictFunctor U.ι).map ψ) := by
     rw [hψ, Functor.map_comp]
-    have h1' : IsIso ((Scheme.Modules.restrictFunctor U.ι).map
-      ((Scheme.Modules.restrictFunctor e.hom).map K'.arrow)) := h1
-    have h3 : IsIso ((Scheme.Modules.restrictFunctor U.ι).map (η.app H).hom) :=
+    have h1' : IsIso ((AlgebraicGeometry.Scheme.Modules.restrictFunctor U.ι).map
+      ((AlgebraicGeometry.Scheme.Modules.restrictFunctor e.hom).map K'.arrow)) := h1
+    have h3 : IsIso ((AlgebraicGeometry.Scheme.Modules.restrictFunctor U.ι).map (η.app H).hom) :=
       Functor.map_isIso _ _
     infer_instance
-  have hft' : ((Scheme.Modules.restrictFunctor e.hom).obj (K' : W.Modules)).IsFiniteType :=
+  have hft' : ((AlgebraicGeometry.Scheme.Modules.restrictFunctor e.hom).obj (K' : W.Modules)).IsFiniteType :=
     isFiniteType_restrict e.hom (K' : W.Modules)
   have hsub := subobject_mk_isQuasicoherent_and_isFiniteType ψ hft'
   refine ⟨Subobject.mk ψ, hsub.1, hsub.2, ?_⟩
@@ -464,7 +466,7 @@ private theorem transport_along_iso {Z W : Scheme.{u}} (e : Z ≅ W)
       (congrArg (fun g ↦ (Subobject.underlyingIso ψ).hom ≫ g)
         (Subobject.underlyingIso_arrow ψ))
   rw [heq, Functor.map_comp]
-  have h4 : IsIso ((Scheme.Modules.restrictFunctor U.ι).map
+  have h4 : IsIso ((AlgebraicGeometry.Scheme.Modules.restrictFunctor U.ι).map
     (Subobject.underlyingIso ψ).hom) := Functor.map_isIso _ _
   have h5 := h2
   infer_instance
@@ -473,23 +475,24 @@ private theorem transport_along_iso {Z W : Scheme.{u}} (e : Z ≅ W)
 scheme `Z` and let `U` be a quasi-compact open on which `H` is of finite type. Then `H` has a
 quasi-coherent subobject of finite type whose inclusion restricts to an isomorphism over `U`. -/
 theorem exists_finiteTypeQuasicoherentSubobject_isIso_restrict_of_isAffine
-    {Z : Scheme.{u}} [IsAffine Z] (H : Z.Modules) [H.IsQuasicoherent]
+    {Z : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsAffine Z] (H : Z.Modules) [H.IsQuasicoherent]
     (U : Z.Opens) (hU : IsCompact U.carrier) [(H.restrict U.ι).IsFiniteType] :
     ∃ K : CategoryTheory.Subobject H, (K : Z.Modules).IsQuasicoherent ∧
       (K : Z.Modules).IsFiniteType ∧
-      CategoryTheory.IsIso ((Scheme.Modules.restrictFunctor U.ι).map K.arrow) := by
-  have hOIh : IsOpenImmersion Z.isoSpec.hom := IsOpenImmersion.of_isIso _
-  have hOIi : IsOpenImmersion Z.isoSpec.inv := IsOpenImmersion.of_isIso _
+      CategoryTheory.IsIso ((AlgebraicGeometry.Scheme.Modules.restrictFunctor U.ι).map K.arrow) := by
+  have hOIh : AlgebraicGeometry.IsOpenImmersion Z.isoSpec.hom := AlgebraicGeometry.IsOpenImmersion.of_isIso _
+  have hOIi : AlgebraicGeometry.IsOpenImmersion Z.isoSpec.inv := AlgebraicGeometry.IsOpenImmersion.of_isIso _
   have hcont : Continuous Z.isoSpec.hom.base := Z.isoSpec.hom.base.hom.continuous
   have hU'c : IsCompact (Z.isoSpec.hom ''ᵁ U).carrier := hU.image hcont
-  have hqc' : ((Scheme.Modules.restrictFunctor Z.isoSpec.inv).obj H).IsQuasicoherent :=
+  have hqc' : ((AlgebraicGeometry.Scheme.Modules.restrictFunctor Z.isoSpec.inv).obj H).IsQuasicoherent :=
     inferInstance
-  have hft' : (((Scheme.Modules.restrictFunctor Z.isoSpec.inv).obj H).restrict
+  have hft' : (((AlgebraicGeometry.Scheme.Modules.restrictFunctor Z.isoSpec.inv).obj H).restrict
       (Z.isoSpec.hom ''ᵁ U).ι).IsFiniteType :=
     isFiniteType_restrict_image_of_iso Z.isoSpec H U inferInstance
   obtain ⟨K', hqc, hft, hiso⟩ :=
     exists_finiteTypeQuasicoherentSubobject_isIso_restrict_of_spec
-      ((Scheme.Modules.restrictFunctor Z.isoSpec.inv).obj H) (Z.isoSpec.hom ''ᵁ U) hU'c
+      ((AlgebraicGeometry.Scheme.Modules.restrictFunctor Z.isoSpec.inv).obj H) (Z.isoSpec.hom ''ᵁ U) hU'c
   exact transport_along_iso Z.isoSpec H U K' hqc hft hiso
 
 end AlgebraicGeometry
+end Stacks

@@ -14,6 +14,7 @@ This is part of the split of `StacksFrontier.RingTheory.Tor.Balancing`.
 
 @[expose] public section
 
+namespace Stacks
 open LinearMap Submodule
 
 universe u
@@ -740,3 +741,4 @@ canonically isomorphic: there is a natural isomorphism between the bifunctor
 theorem tor_symm_canonically_iso (i : ℕ) :
     Nonempty (Tor (ModuleCat.{u} R) i ≅ (Tor (ModuleCat.{u} R) i).flip) :=
   ⟨(Tor_iso_Tor' R i).trans (torFlip_iso_Tor' R i).symm⟩
+end Stacks

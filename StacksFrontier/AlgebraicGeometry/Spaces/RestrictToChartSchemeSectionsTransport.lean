@@ -39,11 +39,12 @@ latter.
   so are the sections of the module over the chart.
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.moduleChartSections
 
 @[expose] public noncomputable section
 
-open CategoryTheory Opposite
+open _root_.CategoryTheory Opposite
 
 universe u
 
@@ -62,42 +63,43 @@ theorem Module.Projective.of_compHom_addEquiv {A R : Type u} [CommRing A] [CommR
     (fun a x => he (f a) x) h
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- The sections of an isomorphism of `𝒪_X`-modules over a Zariski open, as an additive
 equivalence. -/
-noncomputable def Scheme.Modules.sectionsAddEquiv {X : Scheme.{u}} {M N : X.Modules} (e : M ≅ N)
+noncomputable def Scheme.Modules.sectionsAddEquiv {X : AlgebraicGeometry.Scheme.{u}} {M N : X.Modules} (e : M ≅ N)
     (U : X.Opens) : (Γ(M, U) : Type u) ≃+ (Γ(N, U) : Type u) :=
-  (((Scheme.Modules.toPresheaf X).mapIso e).app (Opposite.op U)).addCommGroupIsoToAddEquiv
+  (((AlgebraicGeometry.Scheme.Modules.toPresheaf X).mapIso e).app (Opposite.op U)).addCommGroupIsoToAddEquiv
 
 /-- The sections of an isomorphism of `𝒪_X`-modules are linear over the functions on the
 open. -/
-theorem Scheme.Modules.sectionsAddEquiv_smul {X : Scheme.{u}} {M N : X.Modules} (e : M ≅ N)
+theorem Scheme.Modules.sectionsAddEquiv_smul {X : AlgebraicGeometry.Scheme.{u}} {M N : X.Modules} (e : M ≅ N)
     (U : X.Opens) (c : Γ(X, U)) (y : (Γ(M, U) : Type u)) :
     Scheme.Modules.sectionsAddEquiv e U (c • y) = c • Scheme.Modules.sectionsAddEquiv e U y :=
-  Scheme.Modules.Hom.app_smul e.hom c y
+  AlgebraicGeometry.Scheme.Modules.Hom.app_smul e.hom c y
 
 namespace Space
 
 /-- The sections map of a composite of isomorphisms of modules on a scheme. -/
-theorem scheme_modules_iso_trans_hom_app {Z : Scheme.{u}} {P Q R : Z.Modules} (e : P ≅ Q)
+theorem scheme_modules_iso_trans_hom_app {Z : AlgebraicGeometry.Scheme.{u}} {P Q R : Z.Modules} (e : P ≅ Q)
     (e' : Q ≅ R) (U : Z.Opens) (x : Γ(P, U)) :
-    Scheme.Modules.Hom.app (e ≪≫ e').hom U x =
-      Scheme.Modules.Hom.app e'.hom U (Scheme.Modules.Hom.app e.hom U x) :=
+    AlgebraicGeometry.Scheme.Modules.Hom.app (e ≪≫ e').hom U x =
+      AlgebraicGeometry.Scheme.Modules.Hom.app e'.hom U (AlgebraicGeometry.Scheme.Modules.Hom.app e.hom U x) :=
   rfl
 
 /-- An isomorphism of modules on a scheme undoes its inverse on sections. -/
-theorem scheme_modules_iso_hom_app_inv_app {Z : Scheme.{u}} {P Q : Z.Modules} (e : P ≅ Q)
+theorem scheme_modules_iso_hom_app_inv_app {Z : AlgebraicGeometry.Scheme.{u}} {P Q : Z.Modules} (e : P ≅ Q)
     (U : Z.Opens) (y : Γ(Q, U)) :
-    Scheme.Modules.Hom.app e.hom U (Scheme.Modules.Hom.app e.inv U y) = y := by
-  rw [← ConcreteCategory.comp_apply, ← Scheme.Modules.Hom.comp_app, e.inv_hom_id]
+    AlgebraicGeometry.Scheme.Modules.Hom.app e.hom U (AlgebraicGeometry.Scheme.Modules.Hom.app e.inv U y) = y := by
+  rw [← ConcreteCategory.comp_apply, ← AlgebraicGeometry.Scheme.Modules.Hom.comp_app, e.inv_hom_id]
   rfl
 
 /-- The inverse of an isomorphism of modules on a scheme undoes it on sections. -/
-theorem scheme_modules_iso_inv_hom_app {Z : Scheme.{u}} {M M' : Z.Modules} (e : M ≅ M')
+theorem scheme_modules_iso_inv_hom_app {Z : AlgebraicGeometry.Scheme.{u}} {M M' : Z.Modules} (e : M ≅ M')
     (U : Z.Opens) (z : Γ(M, U)) : e.inv.app U (e.hom.app U z) = z :=
   congrArg (fun m : M ⟶ M => m.app U z) e.hom_inv_id
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S) (X : AlgebraicSpaces B S hS)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S) (X : AlgebraicSpaces B S hS)
 
 /-! ### The global sections of the sheafified chart restriction -/
 
@@ -160,3 +162,4 @@ end Space
 end AlgebraicGeometry
 
 end
+end Stacks

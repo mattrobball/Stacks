@@ -159,7 +159,7 @@ theorem exists_limitCone_and_not_initiallySmall :
     fun _ _ _ => inferInstanceAs (IsAffineHom (𝟙 base.{u})),
     fun _ _ _ => inferInstanceAs (IsFinite (𝟙 base.{u})),
     fun _ => inferInstance,
-    Filter.Eventually.of_forall fun _ => inferInstance, not_initiallySmall_op_ordinal.{u}⟩
+    Filter.Eventually.of_forall fun _ => inferInstance, CategoryTheory.not_initiallySmall_op_ordinal.{u}⟩
 
 /-- The inclusion of a subset of a preorder, as a functor of the associated categories. -/
 def subsetInclusion {I : Type w} [Preorder I] (J : Set I) : (↥J) ⥤ I :=
@@ -252,7 +252,7 @@ index is provably not initially small.
 
 Whether it is derivable from the tag's own hypotheses is open; it is the precise residue of Tag
 09ZN at a free index universe. -/
-theorem eventually_isFinite_of_isLimit_of_isIntegral_of_smallLimitingSubsystem
+theorem _root_.Stacks.AlgebraicGeometry.eventually_isFinite_of_isLimit_of_isIntegral_of_smallLimitingSubsystem
     {I : Type w} [Preorder I] [Nonempty I] [IsDirected I (· ≤ ·)]
     {S : Scheme.{u}} [CompactSpace S] [QuasiSeparatedSpace S]
     (F : Iᵒᵖ ⥤ Scheme.{u}) (p : F ⟶ (Functor.const Iᵒᵖ).obj S)
@@ -276,7 +276,7 @@ theorem eventually_isFinite_of_isLimit_of_isIntegral_of_smallLimitingSubsystem
   have hlft : ∀ a : ↥J,
       LocallyOfFiniteType ((Functor.whiskerLeft (subsetInclusion J).op p).app (Opposite.op a)) :=
     fun a => inferInstanceAs (LocallyOfFiniteType (p.app (Opposite.op (a : I))))
-  have key := eventually_isFinite_of_isLimit_of_isIntegral_of_small
+  have key := Stacks.AlgebraicGeometry.eventually_isFinite_of_isLimit_of_isIntegral_of_small
     ((subsetInclusion J).op ⋙ F) (Functor.whiskerLeft (subsetInclusion J).op p)
     (c.whisker (subsetInclusion J).op) hJ f (fun a => hf (a : I))
     (fun h => haffine h) (fun h => hfinite h)

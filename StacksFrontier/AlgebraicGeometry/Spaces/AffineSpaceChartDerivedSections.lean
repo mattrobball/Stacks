@@ -29,20 +29,22 @@ So the action of `Γ(X, 𝒪_X) = Γ(T', 𝒪)` on `RΓ(X, K)` is visible in `D(
   `RΓ_A(X, K) ≅ RΓ(U, K)|_A`.
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsLocallyBijective
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] HasDerivedCategory.standard
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S} {X : AlgebraicSpaces B S hS}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S} {X : AlgebraicSpaces B S hS}
   {T' : BigFppfOver B S hS} (e : X.obj ≅ yoneda.obj T')
 
 /-- **The chart morphism of the chart given by an isomorphism `X ≅ h_{T'}` is an isomorphism**
@@ -54,21 +56,21 @@ def etaleChartOfIsoSpaceIso :
   hom_inv_id := by ext1; exact e.inv_hom_id
   inv_hom_id := by ext1; exact e.hom_inv_id
 
-variable {T : BigFppfOver B S hS} [IsAffine ((BigFppfOver.toScheme B S hS).obj T)]
-  [IsAffine ((BigFppfOver.toScheme B S hS).obj T')]
+variable {T : BigFppfOver B S hS} [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj T)]
+  [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj T')]
   (h : X ⟶ ⟨yoneda.obj T, isAlgebraicSpace_yoneda B S hS T⟩)
 
 /-- The scheme of the chart given by an isomorphism `X ≅ h_{T'}` with `T'` affine is affine. -/
 instance isAffine_toScheme_etaleChartOfIso :
-    IsAffine ((BigFppfOver.toScheme B S hS).obj
+    AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj
       ((SmallEtale.toOver B S hS X.obj).obj (etaleChartOfIso B S hS e))) :=
-  inferInstanceAs (IsAffine ((BigFppfOver.toScheme B S hS).obj T'))
+  inferInstanceAs (AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj T'))
 
 /-- The morphism `T' ⟶ T` of the site whose Yoneda image is `e⁻¹ ≫ h`. -/
 abbrev etaleChartOfIsoBaseHom : T' ⟶ T := yoneda.preimage (e.inv ≫ h.hom)
 
-omit [IsAffine ((BigFppfOver.toScheme B S hS).obj T)]
-  [IsAffine ((BigFppfOver.toScheme B S hS).obj T')] in
+omit [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj T)]
+  [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj T')] in
 /-- The chart morphism followed by `h` is the represented morphism of
 `AlgebraicGeometry.Space.etaleChartOfIsoBaseHom`. -/
 theorem representedChartToSpace_etaleChartOfIso_comp :
@@ -96,3 +98,4 @@ def derivedPushforwardSectionsIsoEtaleChartOfIso (K : spaceDerivedCategory B S h
 end AlgebraicGeometry.Space
 
 end
+end Stacks

@@ -44,16 +44,18 @@ structure morphism is used, through `AlgebraicGeometry.IsProperOver`.
 * [Stacks Project, Tag 0F72](https://stacks.math.columbia.edu/tag/0F72)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory Opposite TopologicalSpace
+open _root_.CategoryTheory Opposite TopologicalSpace
 
 universe u v
 
 namespace AlgebraicGeometry.SmallEtale
+open scoped _root_.AlgebraicGeometry
 
-variable (k : Type u) [Field k] (X : Scheme.{u}) (f : X ⟶ Spec (.of k))
-  [LocallyOfFiniteType f] (B : BigEtaleSite.{u}) (hX : B.Contains X)
+variable (k : Type u) [Field k] (X : AlgebraicGeometry.Scheme.{u}) (f : X ⟶ AlgebraicGeometry.Spec (.of k))
+  [AlgebraicGeometry.LocallyOfFiniteType f] (B : BigEtaleSite.{u}) (hX : B.Contains X)
   (F : Sheaf (SmallEtale.topology B X hX) AddCommGrpCat.{v})
 
 /-- **Stacks 0F72.** The subgroup of global sections of an abelian sheaf on the small étale
@@ -89,3 +91,4 @@ public theorem mem_compactlySupportedSections
 end AlgebraicGeometry.SmallEtale
 
 end
+end Stacks

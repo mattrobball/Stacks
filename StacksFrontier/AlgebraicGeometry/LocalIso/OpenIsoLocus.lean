@@ -88,7 +88,7 @@ This is [Stacks, Tag 01Y3] part (4) made into an open set: that tag gives, at ea
 locus, an open neighbourhood over which the morphism is invertible, and invertibility over an
 open forces the locus to contain the whole of it. -/
 theorem isOpen_stalkIsoLocus {F G : X.Modules} [F.IsFiniteType]
-    [_root_.SheafOfModules.IsCoherent G] (α : F ⟶ G) : IsOpen (stalkIsoLocus α) := by
+    [Root.SheafOfModules.IsCoherent G] (α : F ⟶ G) : IsOpen (stalkIsoLocus α) := by
   rw [isOpen_iff_forall_mem_open]
   intro x hx
   obtain ⟨U, hxU, hiso⟩ := AlgebraicGeometry.exists_isIso_over_of_stalk_isIso α x hx
@@ -112,7 +112,7 @@ For a morphism from a module of finite type to a coherent module, this is the lo
 form of [Stacks, Tag 01Y3] part (4): the open neighbourhood can be taken to be the whole
 stalkwise isomorphism locus, which is open. -/
 theorem exists_isIso_restrictFunctor_map_of_subset_stalkIsoLocus {F G : X.Modules}
-    [F.IsFiniteType] [_root_.SheafOfModules.IsCoherent G] (α : F ⟶ G) (Z : Set X)
+    [F.IsFiniteType] [Root.SheafOfModules.IsCoherent G] (α : F ⟶ G) (Z : Set X)
     (hZ : Z ⊆ stalkIsoLocus α) :
     ∃ U : X.Opens, Z ⊆ (U : Set X) ∧ IsIso ((Scheme.Modules.restrictFunctor U.ι).map α) :=
   ⟨⟨stalkIsoLocus α, isOpen_stalkIsoLocus α⟩, hZ,

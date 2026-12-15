@@ -128,17 +128,19 @@ flattening factor by factor, at the map on arrows and the map on composable pair
 * [Stacks Project, Tag 03LU](https://stacks.math.columbia.edu/tag/03LU)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 open Stacks.AlgebraicGeometry.EquivariantQuasicoherentPullback
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
   {A : AlgebraicSpaces B S hS} {G G' : GroupoidInAlgebraicSpaces B S hS A}
 
 namespace GroupoidInAlgebraicSpaces
@@ -231,7 +233,7 @@ def groupoidReindexTransport (φ : Hom G G')
     (α : (modulePullback B S hS G'.target).obj F ⟶ (modulePullback B S hS G'.source).obj F) :
     (modulePullback B S hS (G.target ≫ φ.objectsMap)).obj F ⟶
       (modulePullback B S hS (G.source ≫ φ.objectsMap)).obj F :=
-  comp₃ (pullbackTransport F φ.arrowsMap_comp_target.symm)
+  CategoryTheory.comp₃ (pullbackTransport F φ.arrowsMap_comp_target.symm)
     (modulePullbackReindex φ.arrowsMap α)
     (pullbackTransport F φ.arrowsMap_comp_source)
 
@@ -241,7 +243,7 @@ theorem groupoidReindexTransport_eq (φ : Hom G G')
     (F : Modules.{u, u} B S hS G'.objects.obj G'.objects.property)
     (α : (modulePullback B S hS G'.target).obj F ⟶ (modulePullback B S hS G'.source).obj F) :
     groupoidReindexTransport B S hS φ F α =
-      comp₃ (pullbackTransport F φ.arrowsMap_comp_target.symm)
+      CategoryTheory.comp₃ (pullbackTransport F φ.arrowsMap_comp_target.symm)
         (modulePullbackReindex φ.arrowsMap α)
         (pullbackTransport F φ.arrowsMap_comp_source) :=
   rfl
@@ -254,7 +256,7 @@ theorem groupoidReindexTransport_eq_comp (φ : Hom G G')
       pullbackTransport F φ.arrowsMap_comp_target.symm ≫
         modulePullbackReindex φ.arrowsMap α ≫
         pullbackTransport F φ.arrowsMap_comp_source :=
-  (groupoidReindexTransport_eq B S hS φ F α).trans (comp₃_eq _ _ _)
+  (groupoidReindexTransport_eq B S hS φ F α).trans (CategoryTheory.comp₃_eq _ _ _)
 
 /-- The transition morphism of the inverse image of a quasi-coherent module on a groupoid in
 algebraic spaces along a morphism `f` of groupoids in algebraic spaces: the transition morphism
@@ -410,9 +412,9 @@ theorem modulePullbackReindex_cocycle_comp {Y V V₀ W : AlgebraicSpaces B S hS}
           ((((modulePullbackReindex_comp' (modulePullbackCompIsoAssoc B S hS) p R₀ R hR α
                     E₁ E₂).symm.trans
                 (congrArg (fun y => modulePullbackReindex p y)
-                  (hcoc.trans (comp_assoc₅ _ _ _ _ _)))).trans
+                  (hcoc.trans (CategoryTheory.comp_assoc₅ _ _ _ _ _)))).trans
               (modulePullbackReindex_comp₅ B S hS p _ _ _ _ _)).trans
-            (comp₅_congr (modulePullbackReindex_pullbackTransport p ht₀ F et)
+            (CategoryTheory.comp₅_congr (modulePullbackReindex_pullbackTransport p ht₀ F et)
               (modulePullbackReindex_comp' (modulePullbackCompIsoAssoc B S hS) p P₀ P hP α
                 K₁ K₂)
               (modulePullbackReindex_pullbackTransport p hm₀ F em)
@@ -438,7 +440,7 @@ theorem modulePullbackReindex_pullbackTransport_sandwich
         (pullbackTransport M hab ≫ R ≫ pullbackTransport M hcd) =
       pullbackTransport M e₁ ≫ modulePullbackReindex f R ≫ pullbackTransport M e₂ :=
   (modulePullbackReindex_comp₃ B S hS f _ R _).trans
-    (comp₃_congr (modulePullbackReindex_pullbackTransport f hab M e₁) rfl
+    (CategoryTheory.comp₃_congr (modulePullbackReindex_pullbackTransport f hab M e₁) rfl
       (modulePullbackReindex_pullbackTransport f hcd M e₂))
 
 /-- Contracting two successive reindexings flanked by two canonical identifications: the
@@ -455,10 +457,10 @@ theorem transport_comp_reindex_comp_transport {U V W Y : AlgebraicSpaces B S hS}
       pullbackTransport M E₁ ≫ modulePullbackReindex n α ≫ pullbackTransport M E₂ :=
   have e₃ : w ≫ m ≫ a = n ≫ a := congrArg (· ≫ a) hn
   have e₄ : n ≫ b = w ≫ m ≫ b := congrArg (· ≫ b) hn.symm
-  (comp₃_congr rfl
+  (CategoryTheory.comp₃_congr rfl
       (modulePullbackReindex_comp' (modulePullbackCompIsoAssoc B S hS) w m n hn α e₃ e₄)
       rfl).trans
-    (comp_transport_merge _ _ _ _ _ _ _ (pullbackTransport_comp M e₁ e₃ E₁)
+    (CategoryTheory.comp_transport_merge _ _ _ _ _ _ _ (pullbackTransport_comp M e₁ e₃ E₁)
       (pullbackTransport_comp M e₄ e₂ E₂))
 
 /-- Reindexing `AlgebraicGeometry.Space.groupoidReindexTransport` along a morphism `w` into the
@@ -550,7 +552,7 @@ theorem groupoidModulePullbackTransition_unit (φ : Hom G G')
     modulePullbackFlatten_pullbackTransport φ.objectsMap _ F E]
   exact (modulePullbackFlatten_reindex_groupoidTransition B S hS φ F α (identityArrow G)
         (φ.objectsMap ≫ identityArrow G') φ.identityArrow_comp_arrowsMap E₁ E₂).trans
-    ((comp₃_congr rfl key rfl).trans (pullbackTransport_comp₃ B S hS F E₁ eN E₂ E))
+    ((CategoryTheory.comp₃_congr rfl key rfl).trans (pullbackTransport_comp₃ B S hS F E₁ eN E₂ E))
 
 /-- **The cocycle law for the transition morphism of the inverse image.**  If the transition
 morphism `α` of a module on the target groupoid satisfies the cocycle law on the space of
@@ -613,14 +615,14 @@ theorem groupoidModulePullbackTransition_naturality (φ : Hom G G')
         (modulePullback B S hS G.source).map ((modulePullback B S hS φ.objectsMap).map ψ) =
       (modulePullback B S hS G.target).map ((modulePullback B S hS φ.objectsMap).map ψ) ≫
         groupoidModulePullbackTransition B S hS φ N β :=
-  (comp₂_congr (groupoidModulePullbackTransition_eq B S hS φ F α) rfl).trans
+  (CategoryTheory.comp₂_congr (groupoidModulePullbackTransition_eq B S hS φ F α) rfl).trans
     ((modulePullbackUnflatten_naturality φ.objectsMap ψ
           (groupoidReindexTransport B S hS φ F α) (groupoidReindexTransport B S hS φ N β)
-          (((comp₂_congr (groupoidReindexTransport_eq_comp B S hS φ F α) rfl).trans
+          (((CategoryTheory.comp₂_congr (groupoidReindexTransport_eq_comp B S hS φ F α) rfl).trans
                 (transportReindexTransport_naturality φ.arrowsMap
                   φ.arrowsMap_comp_target.symm φ.arrowsMap_comp_source α β ψ hψ)).trans
-            (comp₂_congr rfl (groupoidReindexTransport_eq_comp B S hS φ N β).symm))).trans
-      (comp₂_congr rfl (groupoidModulePullbackTransition_eq B S hS φ N β).symm))
+            (CategoryTheory.comp₂_congr rfl (groupoidReindexTransport_eq_comp B S hS φ N β).symm))).trans
+      (CategoryTheory.comp₂_congr rfl (groupoidModulePullbackTransition_eq B S hS φ N β).symm))
 
 /-- **The inverse image of a quasi-coherent module on a groupoid in algebraic spaces** along a
 morphism `f` of groupoids in algebraic spaces: the inverse image of the underlying quasi-coherent
@@ -644,3 +646,4 @@ end Space
 end AlgebraicGeometry
 
 end
+end Stacks

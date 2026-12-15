@@ -52,13 +52,15 @@ existential.
 * [Stacks Project, Tag 0897](https://stacks.math.columbia.edu/tag/0897)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory Opposite
+open _root_.CategoryTheory Opposite
 
 universe t a m v u
 
 namespace SheafOfModules.GradedModule
+open scoped _root_.SheafOfModules
 
 variable {C : Type u} [Category.{v} C] {J : GrothendieckTopology C} {R : Sheaf J RingCat.{t}}
   {A B : GradedAlgebra.{t, a} R}
@@ -88,9 +90,9 @@ theorem Generates.restrictScalars {φ : GradedAlgebra.UnitalHom A B}
   intro k V f₀ x
   refine J.transitive (hs k V f₀ x) _ ?_
   rintro W g ⟨c, hc⟩
-  obtain ⟨T, hT, hTall⟩ := J.exists_mem_forall_fin
+  obtain ⟨T, hT, hTall⟩ := (CategoryTheory.GrothendieckTopology.exists_mem_forall_fin J
     (fun i => Presheaf.imageSieve
-      ((PresheafOfModules.toPresheaf R.obj).map (φ.app (k - d i)).val) (c i))
+      ((PresheafOfModules.toPresheaf R.obj).map (φ.app (k - d i)).val) (c i)))
     fun i => (hφ (k - d i)).imageSieve_mem (c i)
   refine J.superset_covering ?_ hT
   intro W' h hh
@@ -128,3 +130,4 @@ theorem isFiniteType_restrictScalars {φ : GradedAlgebra.UnitalHom A B}
 end SheafOfModules.GradedModule
 
 end
+end Stacks

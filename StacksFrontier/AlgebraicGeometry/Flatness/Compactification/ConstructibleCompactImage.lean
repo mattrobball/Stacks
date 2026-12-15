@@ -40,6 +40,7 @@ pass that can also update its one call site.
 * [Stacks Project, Tag 09YH](https://stacks.math.columbia.edu/tag/09YH)
 -/
 
+namespace Stacks
 @[expose] public section
 
 open CategoryTheory
@@ -47,18 +48,20 @@ open CategoryTheory
 universe u
 
 namespace Topology
+open scoped _root_.Topology
 
 /-- **A constructible subset of a compact space is compact.** A constructible set is
 retrocompact ([Stacks, Tag 09YH]), that is its intersection with every quasi-compact open is
 quasi-compact; taking the whole space for that open gives the claim. -/
 @[ega "0 9.1.4" "partial", ega "IV 1.8.1" "partial"]
 theorem IsConstructible.isCompact {X : Type*} [TopologicalSpace X] [CompactSpace X] {E : Set X}
-    (hE : IsConstructible E) : IsCompact E := by
+    (hE : Topology.IsConstructible E) : IsCompact E := by
   simpa using IsRetrocompact_of_IsConstructible hE isCompact_univ isOpen_univ
 
 end Topology
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- **The image of the complement of a constructible subset of a quasi-compact open is
 quasi-compact.** Let `U` be a quasi-compact open subscheme of a scheme `X` and let `T` be a
@@ -68,12 +71,13 @@ quasi-compact.
 Only quasi-compactness of `U` is used; the ambient scheme need be neither quasi-compact nor
 quasi-separated. -/
 @[ega "IV 1.8.1" "partial"]
-theorem isCompact_image_compl_of_isConstructible {X : Scheme.{u}} (U : X.Opens)
+theorem isCompact_image_compl_of_isConstructible {X : AlgebraicGeometry.Scheme.{u}} (U : X.Opens)
     (hU : IsCompact (U : Set X)) {T : Set U.toScheme} (hT : Topology.IsConstructible T) :
     IsCompact (U.ι.base '' Tᶜ) :=
   have : CompactSpace U.toScheme := isCompact_iff_compactSpace.mp hU
-  (hT.compl.isCompact).image U.ι.isOpenEmbedding.continuous
+  ((Topology.IsConstructible.isCompact hT.compl)).image U.ι.isOpenEmbedding.continuous
 
 end AlgebraicGeometry
 
 end
+end Stacks

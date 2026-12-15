@@ -30,6 +30,6 @@ proper morphism is separated.
 add_to_stacks 0D04 "the full statement. f : X ⟶ B is flat (hflat), of finite presentation \
 (a field of the standing datum D of Situation 08KB) and proper (hproper); then Picardstack_{X/B} \
 is an algebraic stack. Nothing is assumed beyond the source's hypotheses."
-  AlgebraicGeometry.Space.isAlgebraicStack_picardCFG
+  Stacks.AlgebraicGeometry.Space.isAlgebraicStack_picardCFG
 
 end

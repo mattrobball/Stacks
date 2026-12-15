@@ -78,6 +78,7 @@ a hypothesis over maximal ideals only is the stronger theorem. A stalkwise hypot
 * [Stacks Project, Tag 062E](https://stacks.math.columbia.edu/tag/062E)
 -/
 
+namespace Stacks
 @[expose] public section
 
 open CategoryTheory
@@ -265,3 +266,4 @@ theorem isH1Regular_of_forall_localization_prime (f : Fin r → R)
 end Koszul
 
 end
+end Stacks

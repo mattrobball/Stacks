@@ -72,15 +72,17 @@ fibre product.
 * [Stacks Project, Tag 06F6](https://stacks.math.columbia.edu/tag/06F6)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 universe u v
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- Pullbacks of presheaves on the big fppf site, given directly: instance search for them
 times out under Lean v4.35.0. -/
@@ -105,7 +107,7 @@ Each member is the base change of `gi i` along `f` in the cartesian square of St
 theorem isEtaleCovering_pullback_snd {I : Type v} {X X' : AlgebraicSpaces B S hS}
     (Zi : I → AlgebraicSpaces B S hS) (gi : ∀ i, Zi i ⟶ X) (f : X' ⟶ X)
     (hcover : IsEtaleCovering B S hS (fun i => (Zi i).obj) (fun i => (gi i).hom)) :
-    IsEtaleCovering B S hS (fun i => pullback (gi i).hom f.hom)
+    IsEtaleCovering B S hS (fun i => Limits.pullback (gi i).hom f.hom)
       (fun i => pullback.snd (gi i).hom f.hom) := by
   have hsq (i : I) : IsPullback
       (ObjectProperty.homMk (pullback.fst (gi i).hom f.hom) :
@@ -132,8 +134,8 @@ source for the étale topology of algebraic spaces.
 Deliberately untagged: Stacks 06ER asserts this for all five topologies of Stacks 03YH at once,
 and only the étale case is proved here; the fpqc case is
 `AlgebraicGeometry.Space.isLocalAtSource_fpqc_of_schemes`. -/
-theorem isLocalAtSource_etale_of_schemes (P : MorphismProperty Scheme.{u})
-    (hP : IsEtaleLocalOnSourceAndTarget P) [P.IsLocalAtSource Scheme.etalePrecoverage] :
+theorem isLocalAtSource_etale_of_schemes (P : MorphismProperty AlgebraicGeometry.Scheme.{u})
+    (hP : IsEtaleLocalOnSourceAndTarget P) [P.IsLocalAtSource AlgebraicGeometry.Scheme.etalePrecoverage] :
     MorphismProperty.IsLocalAtSource
       (fun ⦃F G : AlgebraicSpaces B S hS⦄ (f : F ⟶ G) =>
         HoldsOnEveryEtaleChart B S hS P f.hom)
@@ -155,9 +157,10 @@ instance unramified_isLocalAtSource_etale :
       (fun ⦃F G : AlgebraicSpaces B S hS⦄ (f : F ⟶ G) => IsUnramified B S hS f.hom)
       (Topology.precoverage.{u, v} .etale B S hS) :=
   isLocalAtSource_etale_of_schemes B S hS
-    (@_root_.AlgebraicGeometry.Unramified.{u} : MorphismProperty Scheme.{u})
+    (@Unramified.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
     unramified_isEtaleLocalOnSourceAndTarget
 
 end AlgebraicGeometry.Space
 
 end
+end Stacks

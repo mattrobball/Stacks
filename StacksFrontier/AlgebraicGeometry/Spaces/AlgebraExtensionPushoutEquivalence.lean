@@ -60,6 +60,7 @@ carried back to `D(𝒪_X)` by `Φ`.
 * [Stacks Project, Tag 0D0Y](https://stacks.math.columbia.edu/tag/0D0Y)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.qcohDerivedProp_isTriangulated
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsLocallyBijective
@@ -71,7 +72,7 @@ attribute [local instance] SheafOfModules.hasDerivedCategory
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Deformation Deformation.AlgebraExtension
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Deformation Deformation.AlgebraExtension
 
 universe u
 
@@ -98,10 +99,11 @@ theorem CategoryTheory.Functor.FullyFaithful.bijective_comp_of_arrowIso {𝒞 �
   exact (Function.Bijective.of_comp_iff' hq _).1 (key ▸ h.comp hp)
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] HasDerivedCategory.standard
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S) {X Y : AlgebraicSpaces B S hS}
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S) {X Y : AlgebraicSpaces B S hS}
   (f : X ⟶ Y)
 
 /-- The base ring `f⁻¹𝒪_Y` of the extensions of the situation of [Stacks Project, Tag 0D3P]. -/
@@ -196,7 +198,7 @@ small étale site of `X` and carried to `D(𝒪_X)` by the Comparison Lemma; its
 `D_QCoh(𝒪_X)` is the quasi-coherence clause of [Stacks Project, Tag 0D0Y], which the source cites
 and which is the one input taken here. -/
 theorem isEquivalence_of_isPushoutFunctor_of_isIso_coherator_map
-    (hZ : B.Contains (⊤_ Scheme.{u}))
+    (hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u}))
     (hXc : IsQuasiCompactSpace B S hS X.obj) (hXs : IsAbsolutelyQuasiSeparated B S hS hZ X.obj)
     {M N : SheafOfModules.{u} ((sheafCompose (SmallEtale.topology B S hS X.obj)
       (forget₂ CommRingCat.{u} RingCat.{u})).obj (structureSheaf B S hS X.obj X.property))}
@@ -222,19 +224,19 @@ theorem isEquivalence_of_isPushoutFunctor_of_isIso_coherator_map
       (DerivedCategory.singleFunctor (RestrictedModelModules B S hS X) 0).obj
         ((moduleRes K e.inverse (structureSheaf B S hS X.obj X.property)).obj M) =>
       ξ ≫ (DerivedCategory.singleFunctor (RestrictedModelModules B S hS X) 0).map φ') :=
-    hΦ.bijective_comp_of_arrowIso _
+    (CategoryTheory.Functor.FullyFaithful.bijective_comp_of_arrowIso hΦ _
       ((DerivedCategory.singleFunctor (Modules.{u, u} B S hS X.obj X.property) 0).map φ)
       (Arrow.isoOfNatIso (modelDerivedFunctorSingleIso B S hS) (Arrow.mk φ))
-      ((qcohDerivedProp B S hS X).bijective_comp_of_isIso_rightAdjoint_map hNL _)
+      ((CategoryTheory.ObjectProperty.bijective_comp_of_isIso_rightAdjoint_map (qcohDerivedProp B S hS X) hNL _)))
   have h1 : Function.Bijective
       (fun ξ : DerivedCategory.Q.obj (modelNaiveCotangentComplex B S hS f) ⟶
       ((DerivedCategory.singleFunctor (RestrictedModelModules B S hS X) 0).obj
         ((moduleRes K e.inverse (structureSheaf B S hS X.obj X.property)).obj M))⟦(1 : ℤ)⟧ =>
       ξ ≫ ((DerivedCategory.singleFunctor (RestrictedModelModules B S hS X) 0).map φ')⟦(1 : ℤ)⟧') :=
-    hΦ.bijective_comp_of_arrowIso _
+    (CategoryTheory.Functor.FullyFaithful.bijective_comp_of_arrowIso hΦ _
       (((DerivedCategory.singleFunctor (Modules.{u, u} B S hS X.obj X.property) 0).map φ)⟦(1 : ℤ)⟧')
       (Arrow.isoOfNatIso (modelDerivedFunctorSingleShiftIso B S hS 1) (Arrow.mk φ))
-      ((qcohDerivedProp B S hS X).bijective_comp_shift_map_of_isIso_rightAdjoint_map hNL _ 1)
+      ((CategoryTheory.ObjectProperty.bijective_comp_shift_map_of_isIso_rightAdjoint_map (qcohDerivedProp B S hS X) hNL _ 1)))
   have hP := isPushoutFunctor_pushoutFunctor a' φ'
   have : (pushoutFunctor a' φ').IsEquivalence :=
     hP.isEquivalence (by with_reducible exact h0) (by with_reducible exact h1)
@@ -246,3 +248,4 @@ theorem isEquivalence_of_isPushoutFunctor_of_isIso_coherator_map
 end AlgebraicGeometry.Space
 
 end
+end Stacks

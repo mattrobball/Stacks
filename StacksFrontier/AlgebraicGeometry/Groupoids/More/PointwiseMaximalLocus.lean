@@ -56,82 +56,84 @@ cone.
 
 @[expose] public section
 
+namespace Stacks
 open CategoryTheory CategoryTheory.Limits Stacks.Groupoids
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- A property local on the source holds for the restriction of a morphism to a smaller open as
 soon as it holds for the restriction to a larger one. -/
-public theorem comp_ι_of_le {P : MorphismProperty Scheme.{u}} [IsZariskiLocalAtSource P]
-    {X S : Scheme.{u}} {f : X ⟶ S} {U V : X.Opens} (h : V ≤ U) (hU : P (U.ι ≫ f)) :
+public theorem comp_ι_of_le {P : MorphismProperty AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsZariskiLocalAtSource P]
+    {X S : AlgebraicGeometry.Scheme.{u}} {f : X ⟶ S} {U V : X.Opens} (h : V ≤ U) (hU : P (U.ι ≫ f)) :
     P (V.ι ≫ f) := by
-  have h' := IsZariskiLocalAtSource.comp hU (X.homOfLE h)
+  have h' := AlgebraicGeometry.IsZariskiLocalAtSource.comp hU (X.homOfLE h)
   rwa [← Category.assoc, X.homOfLE_ι] at h'
 
 /-- **A source-local property on an open is a pointwise condition.**  For a property of
 morphisms local on the source for the Zariski topology, the restriction of `f` to an open `W`
 has the property exactly when every point of `W` has an open neighbourhood to which the
 restriction of `f` has it. -/
-public theorem comp_ι_iff_forall_exists_mem (P : MorphismProperty Scheme.{u})
-    [IsZariskiLocalAtSource P] {X S : Scheme.{u}} (f : X ⟶ S) (W : X.Opens) :
+public theorem comp_ι_iff_forall_exists_mem (P : MorphismProperty AlgebraicGeometry.Scheme.{u})
+    [AlgebraicGeometry.IsZariskiLocalAtSource P] {X S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S) (W : X.Opens) :
     P (W.ι ≫ f) ↔ ∀ x ∈ W, ∃ U : X.Opens, x ∈ U ∧ P (U.ι ≫ f) := by
   classical
   refine ⟨fun h x hx => ⟨W, hx, h⟩, fun h => ?_⟩
   choose A hAmem hPA using fun y : W.toScheme => h y.val y.property
-  refine IsZariskiLocalAtSource.of_iSup_eq_top (P := P)
+  refine AlgebraicGeometry.IsZariskiLocalAtSource.of_iSup_eq_top (P := P)
     (U := fun y : W.toScheme => W.ι ⁻¹ᵁ A y) ?_ fun y => ?_
   · refine top_le_iff.mp fun z _ => TopologicalSpace.Opens.mem_iSup.mpr ⟨z, ?_⟩
     exact hAmem z
   · have hrange : Set.range ((W.ι ⁻¹ᵁ A y).ι ≫ W.ι) ⊆ Set.range (A y).ι := by
       rintro - ⟨z, rfl⟩
       exact ⟨⟨W.ι ((W.ι ⁻¹ᵁ A y).ι z), z.property⟩, rfl⟩
-    rw [← Category.assoc, ← IsOpenImmersion.lift_fac (A y).ι _ hrange, Category.assoc]
-    exact IsZariskiLocalAtSource.comp (hPA y) _
+    rw [← Category.assoc, ← AlgebraicGeometry.IsOpenImmersion.lift_fac (A y).ι _ hrange, Category.assoc]
+    exact AlgebraicGeometry.IsZariskiLocalAtSource.comp (hPA y) _
 
 /-- If the map of sections of `f` over a pair of affine opens `U ≤ f ⁻¹ᵁ V` has the property `Q`
 of ring maps defining `P`, then `P` holds for the restriction of `f` to `U`. -/
-public theorem comp_ι_of_appLE (P : MorphismProperty Scheme.{u})
+public theorem comp_ι_of_appLE (P : MorphismProperty AlgebraicGeometry.Scheme.{u})
     {Q : ∀ {R T : Type u} [CommRing R] [CommRing T], (R →+* T) → Prop}
-    [HasRingHomProperty P Q] [P.RespectsRight @IsOpenImmersion]
-    {X S : Scheme.{u}} (f : X ⟶ S) {U : X.Opens} (hU : IsAffineOpen U)
-    {V : S.Opens} (hV : IsAffineOpen V) (e : U ≤ f ⁻¹ᵁ V)
+    [AlgebraicGeometry.HasRingHomProperty P Q] [P.RespectsRight @AlgebraicGeometry.IsOpenImmersion]
+    {X S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S) {U : X.Opens} (hU : AlgebraicGeometry.IsAffineOpen U)
+    {V : S.Opens} (hV : AlgebraicGeometry.IsAffineOpen V) (e : U ≤ f ⁻¹ᵁ V)
     (h : Q (f.appLE V U e).hom) : P (U.ι ≫ f) := by
-  have : IsAffine U.toScheme := hU
-  have : IsAffine V.toScheme := hV
+  have : AlgebraicGeometry.IsAffine U.toScheme := hU
+  have : AlgebraicGeometry.IsAffine V.toScheme := hV
   have h1 : P (f.resLE V U e) := by
-    rw [HasRingHomProperty.iff_of_isAffine (P := P)]
-    exact ((HasRingHomProperty.isLocal_ringHomProperty P).respectsIso.arrow_mk_iso_iff
-      (arrowResLEAppIso f V U e)).mpr h
-  simpa only [Scheme.Hom.resLE_comp_ι] using
-    MorphismProperty.RespectsRight.postcomp (Q := @IsOpenImmersion) V.ι inferInstance _ h1
+    rw [AlgebraicGeometry.HasRingHomProperty.iff_of_isAffine (P := P)]
+    exact ((AlgebraicGeometry.HasRingHomProperty.isLocal_ringHomProperty P).respectsIso.arrow_mk_iso_iff
+      (AlgebraicGeometry.arrowResLEAppIso f V U e)).mpr h
+  simpa only [AlgebraicGeometry.Scheme.Hom.resLE_comp_ι] using
+    MorphismProperty.RespectsRight.postcomp (Q := @AlgebraicGeometry.IsOpenImmersion) V.ι inferInstance _ h1
 
 /-- If `P` holds for the restriction of `f` to an open `C`, then around every point of `C` there
 is a pair of affine opens on which the map of sections of `f` has the property `Q` of ring maps
 defining `P`. -/
-public theorem exists_appLE_of_comp_ι (P : MorphismProperty Scheme.{u})
+public theorem exists_appLE_of_comp_ι (P : MorphismProperty AlgebraicGeometry.Scheme.{u})
     {Q : ∀ {R T : Type u} [CommRing R] [CommRing T], (R →+* T) → Prop}
-    [HasRingHomProperty P Q] [IsZariskiLocalAtSource P]
-    {X S : Scheme.{u}} (f : X ⟶ S) {C : X.Opens} (h : P (C.ι ≫ f)) {x : X} (hx : x ∈ C) :
+    [AlgebraicGeometry.HasRingHomProperty P Q] [AlgebraicGeometry.IsZariskiLocalAtSource P]
+    {X S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S) {C : X.Opens} (h : P (C.ι ≫ f)) {x : X} (hx : x ∈ C) :
     ∃ U : X.affineOpens, x ∈ U.val ∧ ∃ V : S.affineOpens, ∃ e : U.val ≤ f ⁻¹ᵁ V.val,
       Q (f.appLE V.val U.val e).hom := by
-  have aff : ∀ {Y : Scheme.{u}} {y : Y} {O : Y.Opens}, y ∈ O →
+  have aff : ∀ {Y : AlgebraicGeometry.Scheme.{u}} {y : Y} {O : Y.Opens}, y ∈ O →
       ∃ A : Y.affineOpens, y ∈ A.val ∧ A.val ≤ O := fun hy =>
-    let ⟨A, hA, hyA, hAO⟩ := exists_isAffineOpen_mem_and_subset hy
+    let ⟨A, hA, hyA, hAO⟩ := AlgebraicGeometry.exists_isAffineOpen_mem_and_subset hy
     ⟨⟨A, hA⟩, hyA, hAO⟩
   obtain ⟨V, hfxV, -⟩ := aff (O := ⊤) (y := f x) trivial
   obtain ⟨U, hxU, hUsub⟩ := aff (O := C ⊓ f ⁻¹ᵁ V.val) ⟨hx, hfxV⟩
   have e : U.val ≤ f ⁻¹ᵁ V.val := fun z hz => (hUsub hz).2
   have hPU : P (U.val.ι ≫ f) := comp_ι_of_le (fun z hz => (hUsub hz).1) h
-  have : IsAffine U.val.toScheme := U.property
+  have : AlgebraicGeometry.IsAffine U.val.toScheme := U.property
   have htop : (⊤ : U.val.toScheme.Opens) ≤ (U.val.ι ≫ f) ⁻¹ᵁ V.val := fun z _ => e z.property
-  have hQ := HasRingHomProperty.appLE P (U.val.ι ≫ f) hPU V
-    ⟨⊤, isAffineOpen_top U.val.toScheme⟩ htop
+  have hQ := AlgebraicGeometry.HasRingHomProperty.appLE P (U.val.ι ≫ f) hPU V
+    ⟨⊤, AlgebraicGeometry.isAffineOpen_top U.val.toScheme⟩ htop
   refine ⟨U, hxU, V, e, ?_⟩
-  rw [← Scheme.Hom.appLE_comp_appLE U.val.ι f V.val U.val ⊤ e U.val.ι_preimage_self.ge,
+  rw [← AlgebraicGeometry.Scheme.Hom.appLE_comp_appLE U.val.ι f V.val U.val ⊤ e U.val.ι_preimage_self.ge,
     CommRingCat.hom_comp] at hQ
-  exact ((HasRingHomProperty.isLocal_ringHomProperty P).respectsIso.cancel_right_isIso
+  exact ((AlgebraicGeometry.HasRingHomProperty.isLocal_ringHomProperty P).respectsIso.cancel_right_isIso
     (f.appLE V.val U.val e) (U.val.ι.appLE U.val ⊤ U.val.ι_preimage_self.ge)).mp hQ
 
 /-- **The transfer principle of Stacks Tag 04LH, fed by a pointwise condition.**  Let `P`, `Q`
@@ -144,22 +146,22 @@ scheme whose source and target maps have `R`, and a `Q`-morphism `g : U' ⟶ U` 
 scheme, the maximal `P`-locus of `h : U' ×_{g, U, t} R ⟶ U` is the inverse image of an open of
 `U'`. -/
 public theorem exists_open_with_preimage_maximal_locus_of_pointwise
-    (P Q R : MorphismProperty Scheme.{u}) (hRQ : R ≤ Q)
-    [Q.IsStableUnderComposition] [Q.IsStableUnderBaseChange] [IsZariskiLocalAtSource P]
-    (At : ∀ X Y : Scheme.{u}, (X ⟶ Y) → X → Prop)
-    (hopen : ∀ (X Y : Scheme.{u}) (f : X ⟶ Y), Q f → IsOpen {x : X | At X Y f x})
-    (hpt : ∀ (X Y : Scheme.{u}) (f : X ⟶ Y), Q f → ∀ x : X,
+    (P Q R : MorphismProperty AlgebraicGeometry.Scheme.{u}) (hRQ : R ≤ Q)
+    [Q.IsStableUnderComposition] [Q.IsStableUnderBaseChange] [AlgebraicGeometry.IsZariskiLocalAtSource P]
+    (At : ∀ X Y : AlgebraicGeometry.Scheme.{u}, (X ⟶ Y) → X → Prop)
+    (hopen : ∀ (X Y : AlgebraicGeometry.Scheme.{u}) (f : X ⟶ Y), Q f → IsOpen {x : X | At X Y f x})
+    (hpt : ∀ (X Y : AlgebraicGeometry.Scheme.{u}) (f : X ⟶ Y), Q f → ∀ x : X,
       ((∃ U : X.Opens, x ∈ U ∧ P (U.ι ≫ f)) ↔ At X Y f x))
-    (hbc : ∀ {X Y X' Y' : Scheme.{u}} {f : X ⟶ Y} {f' : X' ⟶ Y'} {p : X' ⟶ X} {q : Y' ⟶ Y},
+    (hbc : ∀ {X Y X' Y' : AlgebraicGeometry.Scheme.{u}} {f : X ⟶ Y} {f' : X' ⟶ Y'} {p : X' ⟶ X} {q : Y' ⟶ Y},
       Q f → R q → IsPullback p f' f q → ∀ x' : X', (At X' Y' f' x' ↔ At X Y f (p x')))
-    {S : Scheme.{u}} (G : GroupoidScheme S) {U' : Scheme.{u}}
+    {S : AlgebraicGeometry.Scheme.{u}} (G : GroupoidScheme S) {U' : AlgebraicGeometry.Scheme.{u}}
     (g : U' ⟶ G.objects.left) (hs : R G.source.left) (ht : R G.target.left) (hg : Q g) :
     ∃ W : U'.Opens,
       IsGreatest
         {V : (pullback g G.target.left).Opens |
           P (V.ι ≫ pullback.snd g G.target.left ≫ G.source.left)}
         ((pullback.fst g G.target.left) ⁻¹ᵁ W) := by
-  have key : ∀ (X Y : Scheme.{u}) (f : X ⟶ Y) (hf : Q f),
+  have key : ∀ (X Y : AlgebraicGeometry.Scheme.{u}) (f : X ⟶ Y) (hf : Q f),
       IsGreatest {W : X.Opens | P (W.ι ≫ f)}
         (⟨{x : X | At X Y f x}, hopen X Y f hf⟩ : X.Opens) := by
     intro X Y f hf
@@ -180,3 +182,4 @@ public theorem exists_open_with_preimage_maximal_locus_of_pointwise
     exact key X' Y' f' hf'
 
 end AlgebraicGeometry
+end Stacks

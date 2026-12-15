@@ -89,26 +89,28 @@ takes `p` prime.
 * [Stacks Project, Tag 06RE](https://stacks.math.columbia.edu/tag/06RE)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.PPowerWeighted
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance 100] ULift.algebra'
 
 variable (𝒞 : BigFppfSite.{u}) (k : Type u) [CommRing k] (p : ℕ)
 
 /-- The base `Spec ℤ` of the site. -/
-local macro "𝒵" : term => `(Spec (CommRingCat.of (ULift ℤ)))
+local macro "𝒵" : term => `(_root_.AlgebraicGeometry.Spec (CommRingCat.of (ULift ℤ)))
 
 /-- `U = Spec k[x_0, x_1, …]` as an object of the big fppf site over `Spec ℤ`. -/
-noncomputable abbrev totalSiteObject (hU : 𝒞.Contains (Spec (.of (MvPolynomial ℕ k)))) :
+noncomputable abbrev totalSiteObject (hU : 𝒞.Contains (AlgebraicGeometry.Spec (.of (MvPolynomial ℕ k)))) :
     BigFppfOver 𝒞 𝒵 (Space.contains_specULiftZ 𝒞) :=
   siteObject 𝒞 𝒵 (Space.contains_specULiftZ 𝒞) hU
-    (Spec (.of (MvPolynomial ℕ k)) ↘ 𝒵)
+    (AlgebraicGeometry.Spec (.of (MvPolynomial ℕ k)) ↘ 𝒵)
 
 /-- The base algebraic space. -/
 noncomputable abbrev baseAlgebraicSpace : AlgebraicSpaces 𝒞 𝒵 (Space.contains_specULiftZ 𝒞) :=
@@ -129,7 +131,7 @@ noncomputable abbrev gmPoints : (BigFppfOver 𝒞 𝒵 (Space.contains_specULift
 
 /-- The presheaf of points of `U` on the site, as the restriction of the functor of points of
 `U` in the slice of all schemes over `Spec ℤ`. -/
-noncomputable abbrev totalPoints (hU : 𝒞.Contains (Spec (.of (MvPolynomial ℕ k)))) :
+noncomputable abbrev totalPoints (hU : 𝒞.Contains (AlgebraicGeometry.Spec (.of (MvPolynomial ℕ k)))) :
     (BigFppfOver 𝒞 𝒵 (Space.contains_specULiftZ 𝒞))ᵒᵖ ⥤ Type u :=
   (Space.toSchemeOver 𝒞 𝒵 (Space.contains_specULiftZ 𝒞)).op ⋙
     yoneda.obj ((Space.toSchemeOver 𝒞 𝒵 (Space.contains_specULiftZ 𝒞)).obj
@@ -140,21 +142,21 @@ noncomputable abbrev groupOver : Over (baseAlgebraicSpace 𝒞).obj :=
   Over.mk (prod.fst : (baseAlgebraicSpace 𝒞).obj ⨯ gmPoints 𝒞 ⟶ (baseAlgebraicSpace 𝒞).obj)
 
 /-- `U` over the base, as an object of the slice of presheaves. -/
-noncomputable abbrev spaceOver (hU : 𝒞.Contains (Spec (.of (MvPolynomial ℕ k)))) :
+noncomputable abbrev spaceOver (hU : 𝒞.Contains (AlgebraicGeometry.Spec (.of (MvPolynomial ℕ k)))) :
     Over (baseAlgebraicSpace 𝒞).obj :=
   Over.mk (prod.fst : (baseAlgebraicSpace 𝒞).obj ⨯ totalPoints 𝒞 k hU ⟶
     (baseAlgebraicSpace 𝒞).obj)
 
 /-- The weighted action of `𝐆_m` on `U`, read in the slice of presheaves over the base. -/
 @[instance_reducible]
-noncomputable def spaceOverModObj (hU : 𝒞.Contains (Spec (.of (MvPolynomial ℕ k)))) :
+noncomputable def spaceOverModObj (hU : 𝒞.Contains (AlgebraicGeometry.Spec (.of (MvPolynomial ℕ k)))) :
     ModObj (groupOver 𝒞) (spaceOver 𝒞 k hU) :=
   letI := Space.pointsOnSiteModObj 𝒞 𝒵 (Space.contains_specULiftZ 𝒞)
     (Space.multiplicativeGroupULiftSiteObject 𝒞)
     (Space.multiplicativeGroupULiftSiteObjectGrpObj 𝒞)
     ((Space.toSchemeOver 𝒞 𝒵 (Space.contains_specULiftZ 𝒞)).obj (totalSiteObject 𝒞 k hU))
     (action k p).action
-  overProdFstModObj _ _ _
+  CategoryTheory.overProdFstModObj _ _ _
 
 /-- The group `𝐆_m` over the base is an algebraic space. -/
 theorem isAlgebraicSpace_groupOver :
@@ -166,14 +168,14 @@ theorem isAlgebraicSpace_groupOver :
       (Space.multiplicativeGroupULiftSiteObjectGrpObj 𝒞))
 
 /-- `U` over the base is an algebraic space. -/
-theorem isAlgebraicSpace_spaceOver (hU : 𝒞.Contains (Spec (.of (MvPolynomial ℕ k)))) :
+theorem isAlgebraicSpace_spaceOver (hU : 𝒞.Contains (AlgebraicGeometry.Spec (.of (MvPolynomial ℕ k)))) :
     IsAlgebraicSpace 𝒞 𝒵 (Space.contains_specULiftZ 𝒞) (spaceOver 𝒞 k hU).left :=
   Space.isAlgebraicSpace_prod_toSchemeOverYoneda 𝒞 𝒵 (Space.contains_specULiftZ 𝒞)
     (baseAlgebraicSpace 𝒞).obj (baseAlgebraicSpace 𝒞).property (totalSiteObject 𝒞 k hU)
 
 /-- The action groupoid of Stacks 0444 for the weighted action, with its identifications. -/
 noncomputable abbrev actionGroupoidConstruction
-    (hU : 𝒞.Contains (Spec (.of (MvPolynomial ℕ k)))) :
+    (hU : 𝒞.Contains (AlgebraicGeometry.Spec (.of (MvPolynomial ℕ k)))) :
     @Space.ActionGroupoidConstruction _ _ _ (baseAlgebraicSpace 𝒞) (groupOver 𝒞)
       (spaceOver 𝒞 k hU) _ (spaceOverModObj 𝒞 k p hU)
       (isAlgebraicSpace_groupOver 𝒞) (isAlgebraicSpace_spaceOver 𝒞 k hU) :=
@@ -184,14 +186,14 @@ noncomputable abbrev actionGroupoidConstruction
 /-- The action groupoid `𝐆_m ×_{Spec ℤ} U ⇉ U` of the weighted action, as a groupoid in
 algebraic spaces over the terminal object of the site; its quotient stack is
 `AlgebraicGeometry.PPowerWeighted.quotientStack`. -/
-noncomputable def actionGroupoid (hU : 𝒞.Contains (Spec (.of (MvPolynomial ℕ k)))) :
+noncomputable def actionGroupoid (hU : 𝒞.Contains (AlgebraicGeometry.Spec (.of (MvPolynomial ℕ k)))) :
     GroupoidInAlgebraicSpaces 𝒞 𝒵 (Space.contains_specULiftZ 𝒞) (baseAlgebraicSpace 𝒞) :=
   letI := spaceOverModObj 𝒞 k p hU
   (actionGroupoidConstruction 𝒞 k p hU).groupoid
 
 /-- The quotient stack of 06RE is the quotient stack of
 `AlgebraicGeometry.PPowerWeighted.actionGroupoid`, by definition. -/
-theorem quotientStack_eq (hU : 𝒞.Contains (Spec (.of (MvPolynomial ℕ k)))) :
+theorem quotientStack_eq (hU : 𝒞.Contains (AlgebraicGeometry.Spec (.of (MvPolynomial ℕ k)))) :
     quotientStack 𝒞 k p hU = Stack.quotientStack (actionGroupoid 𝒞 k p hU) :=
   rfl
 
@@ -202,14 +204,14 @@ noncomputable def toBaseSpace :
   schemeSpaceMap (terminal.from _)
 
 /-- The action groupoid read over `AlgebraicGeometry.Stack.baseSpace`. -/
-noncomputable def actionGroupoidOverBase (hU : 𝒞.Contains (Spec (.of (MvPolynomial ℕ k)))) :
+noncomputable def actionGroupoidOverBase (hU : 𝒞.Contains (AlgebraicGeometry.Spec (.of (MvPolynomial ℕ k)))) :
     GroupoidInAlgebraicSpaces 𝒞 𝒵 (Space.contains_specULiftZ 𝒞)
       (Stack.baseSpace 𝒞 𝒵 (Space.contains_specULiftZ 𝒞)) :=
   GroupoidInAlgebraicSpaces.changeBase (toBaseSpace 𝒞) (actionGroupoid 𝒞 k p hU)
 
 /-- Changing the base leaves the underlying groupoid in presheaves unchanged. -/
 theorem toGroupoidInFunctors_actionGroupoidOverBase
-    (hU : 𝒞.Contains (Spec (.of (MvPolynomial ℕ k)))) :
+    (hU : 𝒞.Contains (AlgebraicGeometry.Spec (.of (MvPolynomial ℕ k)))) :
     (actionGroupoidOverBase 𝒞 k p hU).toGroupoidInFunctors =
       (actionGroupoid 𝒞 k p hU).toGroupoidInFunctors :=
   rfl
@@ -217,12 +219,12 @@ theorem toGroupoidInFunctors_actionGroupoidOverBase
 /-- The groupoid over `AlgebraicGeometry.Stack.baseSpace` presents the quotient stack of 06RE, by
 definition. -/
 theorem quotientStack_actionGroupoidOverBase
-    (hU : 𝒞.Contains (Spec (.of (MvPolynomial ℕ k)))) :
+    (hU : 𝒞.Contains (AlgebraicGeometry.Spec (.of (MvPolynomial ℕ k)))) :
     Stack.quotientStack (actionGroupoidOverBase 𝒞 k p hU) = quotientStack 𝒞 k p hU :=
   rfl
 
 /-- The action groupoid is smooth: its source and target are smooth, `𝐆_m` being smooth. -/
-theorem isSmooth_actionGroupoid (hU : 𝒞.Contains (Spec (.of (MvPolynomial ℕ k)))) :
+theorem isSmooth_actionGroupoid (hU : 𝒞.Contains (AlgebraicGeometry.Spec (.of (MvPolynomial ℕ k)))) :
     GroupoidInAlgebraicSpaces.IsSmooth 𝒞 𝒵 (Space.contains_specULiftZ 𝒞)
       (actionGroupoid 𝒞 k p hU) :=
   @Space.isSmooth_groupoidOfAction _ _ _ (baseAlgebraicSpace 𝒞) (groupOver 𝒞)
@@ -231,7 +233,7 @@ theorem isSmooth_actionGroupoid (hU : 𝒞.Contains (Spec (.of (MvPolynomial ℕ
     (Space.isSmooth_prod_fst_multiplicativeGroupULift 𝒞 _ (baseAlgebraicSpace 𝒞).property)
 
 /-- The action groupoid read over `AlgebraicGeometry.Stack.baseSpace` is smooth. -/
-theorem isSmooth_actionGroupoidOverBase (hU : 𝒞.Contains (Spec (.of (MvPolynomial ℕ k)))) :
+theorem isSmooth_actionGroupoidOverBase (hU : 𝒞.Contains (AlgebraicGeometry.Spec (.of (MvPolynomial ℕ k)))) :
     GroupoidInAlgebraicSpaces.IsSmooth 𝒞 𝒵 (Space.contains_specULiftZ 𝒞)
       (actionGroupoidOverBase 𝒞 k p hU) :=
   isSmooth_actionGroupoid 𝒞 k p hU
@@ -240,48 +242,48 @@ theorem isSmooth_actionGroupoidOverBase (hU : 𝒞.Contains (Spec (.of (MvPolyno
 
 section SpecDictionary
 
-variable {X : Scheme.{u}} {R : CommRingCat.{u}}
+variable {X : AlgebraicGeometry.Scheme.{u}} {R : CommRingCat.{u}}
 
 /-- The ring map `R → Γ(X, ⊤)` of a morphism `X ⟶ Spec R`: the pullback of functions. -/
-noncomputable def specRingHom (f : X ⟶ Spec R) : R ⟶ Γ(X, ⊤) :=
-  (Scheme.ΓSpecIso R).inv ≫ f.appTop
+noncomputable def specRingHom (f : X ⟶ AlgebraicGeometry.Spec R) : R ⟶ Γ(X, ⊤) :=
+  (AlgebraicGeometry.Scheme.ΓSpecIso R).inv ≫ f.appTop
 
 /-- `AlgebraicGeometry.PPowerWeighted.specRingHom` turns precomposition into restriction of
 functions. -/
-theorem specRingHom_comp {Y : Scheme.{u}} (g : Y ⟶ X) (f : X ⟶ Spec R) :
+theorem specRingHom_comp {Y : AlgebraicGeometry.Scheme.{u}} (g : Y ⟶ X) (f : X ⟶ AlgebraicGeometry.Spec R) :
     specRingHom (g ≫ f) = specRingHom f ≫ g.appTop := by
   simp [specRingHom]
 
 /-- `AlgebraicGeometry.PPowerWeighted.specRingHom` turns postcomposition with `Spec.map φ` into
 precomposition with `φ`. -/
-theorem specRingHom_comp_specMap {S : CommRingCat.{u}} (f : X ⟶ Spec R) (φ : S ⟶ R) :
-    specRingHom (f ≫ Spec.map φ) = φ ≫ specRingHom f := by
+theorem specRingHom_comp_specMap {S : CommRingCat.{u}} (f : X ⟶ AlgebraicGeometry.Spec R) (φ : S ⟶ R) :
+    specRingHom (f ≫ AlgebraicGeometry.Spec.map φ) = φ ≫ specRingHom f := by
   rw [specRingHom_comp, specRingHom, specRingHom, ← Category.assoc,
-    ← Scheme.ΓSpecIso_inv_naturality, Category.assoc]
+    ← AlgebraicGeometry.Scheme.ΓSpecIso_inv_naturality, Category.assoc]
 
 /-- The ring map of `f ≫ g ≫ Spec.map φ` is `φ` followed by the ring map of `f ≫ g`. -/
-theorem specRingHom_comp_comp_specMap {Y : Scheme.{u}} {S : CommRingCat.{u}} (f : X ⟶ Y)
-    (g : Y ⟶ Spec R) (φ : S ⟶ R) :
-    specRingHom (f ≫ g ≫ Spec.map φ) = φ ≫ specRingHom (f ≫ g) := by
+theorem specRingHom_comp_comp_specMap {Y : AlgebraicGeometry.Scheme.{u}} {S : CommRingCat.{u}} (f : X ⟶ Y)
+    (g : Y ⟶ AlgebraicGeometry.Spec R) (φ : S ⟶ R) :
+    specRingHom (f ≫ g ≫ AlgebraicGeometry.Spec.map φ) = φ ≫ specRingHom (f ≫ g) := by
   rw [← Category.assoc, specRingHom_comp_specMap]
 
 /-- The morphism `X ⟶ Spec Γ(X) ⟶ Spec R` defined by a ring map `φ` pulls functions back by `φ`. -/
 theorem specRingHom_toSpecΓ_comp (φ : R ⟶ Γ(X, ⊤)) :
-    specRingHom (X.toSpecΓ ≫ Spec.map φ) = φ := by
-  rw [specRingHom_comp_specMap, specRingHom, Scheme.toSpecΓ_appTop, Iso.inv_hom_id,
+    specRingHom (X.toSpecΓ ≫ AlgebraicGeometry.Spec.map φ) = φ := by
+  rw [specRingHom_comp_specMap, specRingHom, AlgebraicGeometry.Scheme.toSpecΓ_appTop, Iso.inv_hom_id,
     Category.comp_id]
 
 /-- A morphism into an affine scheme is determined by its ring map. -/
 theorem specRingHom_injective : Function.Injective (specRingHom (X := X) (R := R)) := by
   intro f g h
-  apply ext_of_isAffine
-  have := congrArg ((Scheme.ΓSpecIso R).hom ≫ ·) h
+  apply AlgebraicGeometry.ext_of_isAffine
+  have := congrArg ((AlgebraicGeometry.Scheme.ΓSpecIso R).hom ≫ ·) h
   simpa [specRingHom] using this
 
 /-- Morphisms into `Spec R` are ring maps out of `R` into the global sections. -/
-noncomputable def specHomEquiv : (X ⟶ Spec R) ≃ (R ⟶ Γ(X, ⊤)) where
+noncomputable def specHomEquiv : (X ⟶ AlgebraicGeometry.Spec R) ≃ (R ⟶ Γ(X, ⊤)) where
   toFun := specRingHom
-  invFun φ := X.toSpecΓ ≫ Spec.map φ
+  invFun φ := X.toSpecΓ ≫ AlgebraicGeometry.Spec.map φ
   left_inv _ := specRingHom_injective (specRingHom_toSpecΓ_comp _)
   right_inv := specRingHom_toSpecΓ_comp
 
@@ -291,7 +293,7 @@ end SpecDictionary
 
 section SiteDictionary
 
-variable {𝒞} {R : CommRingCat.{u}} (hR : 𝒞.Contains (Spec R)) (b : Spec R ⟶ 𝒵)
+variable {𝒞} {R : CommRingCat.{u}} (hR : 𝒞.Contains (AlgebraicGeometry.Spec R)) (b : AlgebraicGeometry.Spec R ⟶ 𝒵)
 
 /-- Morphisms of the site over `Spec ℤ` into an object whose underlying scheme is `Spec R` are
 ring maps out of `R` into the global sections: the structure morphisms to `Spec ℤ` agree
@@ -302,7 +304,7 @@ noncomputable def siteHomEquiv (W : BigFppfOver 𝒞 𝒵 (Space.contains_specUL
   toFun h := specRingHom ((BigFppfOver.toScheme 𝒞 𝒵 (Space.contains_specULiftZ 𝒞)).map h)
   invFun φ := Over.homMk (ObjectProperty.homMk (specHomEquiv.symm φ)) (by
     ext
-    exact specULiftZIsTerminal.hom_ext _ _)
+    exact AlgebraicGeometry.specULiftZIsTerminal.hom_ext _ _)
   left_inv h := by
     apply Over.OverMorphism.ext
     apply ObjectProperty.hom_ext
@@ -327,7 +329,7 @@ end SiteDictionary
 
 section Coordinates
 
-variable {𝒞 k} {hU : 𝒞.Contains (Spec (.of (MvPolynomial ℕ k)))}
+variable {𝒞 k} {hU : 𝒞.Contains (AlgebraicGeometry.Spec (.of (MvPolynomial ℕ k)))}
 
 /-- The ring map `Γ(W) → Γ(V)` of a morphism `V ⟶ W` of the site: restriction of functions. -/
 noncomputable abbrev restrict {V W : BigFppfOver 𝒞 𝒵 (Space.contains_specULiftZ 𝒞)}
@@ -488,38 +490,38 @@ end Coordinates
 
 section ActionOnPoints
 
-open scoped TensorProduct
+open scoped _root_.TensorProduct
 
 /-- The ring map of a morphism into `Spec (S ⊗[R] T)` given by two morphisms into `Spec S` and
 `Spec T`, on a pure tensor. -/
 theorem specRingHom_lift_pullbackSpecIso_hom_tmul {R S T : Type u} [CommRing R] [CommRing S]
-    [CommRing T] [Algebra R S] [Algebra R T] {W : Scheme.{u}} (f : W ⟶ Spec (.of S))
-    (g : W ⟶ Spec (.of T))
-    (w : f ≫ Spec.map (CommRingCat.ofHom (algebraMap R S)) =
-      g ≫ Spec.map (CommRingCat.ofHom (algebraMap R T))) (a : S) (b : T) :
-    (specRingHom (pullback.lift f g w ≫ (pullbackSpecIso R S T).hom)).hom (a ⊗ₜ[R] b) =
+    [CommRing T] [Algebra R S] [Algebra R T] {W : AlgebraicGeometry.Scheme.{u}} (f : W ⟶ AlgebraicGeometry.Spec (.of S))
+    (g : W ⟶ AlgebraicGeometry.Spec (.of T))
+    (w : f ≫ AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap R S)) =
+      g ≫ AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap R T))) (a : S) (b : T) :
+    (specRingHom (pullback.lift f g w ≫ (AlgebraicGeometry.pullbackSpecIso R S T).hom)).hom (a ⊗ₜ[R] b) =
       (specRingHom f).hom a * (specRingHom g).hom b := by
-  have hl : (specRingHom (pullback.lift f g w ≫ (pullbackSpecIso R S T).hom)).hom (a ⊗ₜ[R] 1) =
+  have hl : (specRingHom (pullback.lift f g w ≫ (AlgebraicGeometry.pullbackSpecIso R S T).hom)).hom (a ⊗ₜ[R] 1) =
       (specRingHom f).hom a := by
-    have e := specRingHom_comp_specMap (pullback.lift f g w ≫ (pullbackSpecIso R S T).hom)
+    have e := specRingHom_comp_specMap (pullback.lift f g w ≫ (AlgebraicGeometry.pullbackSpecIso R S T).hom)
       (CommRingCat.ofHom Algebra.TensorProduct.includeLeftRingHom)
-    rw [Category.assoc, pullbackSpecIso_hom_fst, pullback.lift_fst] at e
+    rw [Category.assoc, AlgebraicGeometry.pullbackSpecIso_hom_fst, pullback.lift_fst] at e
     exact (congrArg (fun φ => φ.hom a) e).symm
-  have hr : (specRingHom (pullback.lift f g w ≫ (pullbackSpecIso R S T).hom)).hom (1 ⊗ₜ[R] b) =
+  have hr : (specRingHom (pullback.lift f g w ≫ (AlgebraicGeometry.pullbackSpecIso R S T).hom)).hom (1 ⊗ₜ[R] b) =
       (specRingHom g).hom b := by
-    have e := specRingHom_comp_specMap (pullback.lift f g w ≫ (pullbackSpecIso R S T).hom)
+    have e := specRingHom_comp_specMap (pullback.lift f g w ≫ (AlgebraicGeometry.pullbackSpecIso R S T).hom)
       (CommRingCat.ofHom (R := T) (S := S ⊗[R] T)
         (Algebra.TensorProduct.includeRight : T →ₐ[R] S ⊗[R] T))
-    rw [Category.assoc, pullbackSpecIso_hom_snd, pullback.lift_snd] at e
+    rw [Category.assoc, AlgebraicGeometry.pullbackSpecIso_hom_snd, pullback.lift_snd] at e
     exact (congrArg (fun φ => φ.hom b) e).symm
   rw [← hl, ← hr, ← map_mul, Algebra.TensorProduct.tmul_mul_tmul, mul_one, one_mul]
 
 /-- The weighted action read on the points of a scheme: acting by a point `m` of `𝐆_m` on a
 point `q` of `U` multiplies the `j`-th coordinate by `t ^ p ^ j`, where `t` is the pullback of
 the coordinate of `𝐆_m` along `m`, and keeps the `k`-algebra structure. -/
-theorem specRingHom_lift_smul {W : Scheme.{u}} (m : W ⟶ multiplicativeGroupULift.{u})
-    (q : W ⟶ Spec (.of (MvPolynomial ℕ k)))
-    (w : m ≫ (multiplicativeGroupULift ↘ 𝒵) = q ≫ (Spec (.of (MvPolynomial ℕ k)) ↘ 𝒵)) :
+theorem specRingHom_lift_smul {W : AlgebraicGeometry.Scheme.{u}} (m : W ⟶ multiplicativeGroupULift.{u})
+    (q : W ⟶ AlgebraicGeometry.Spec (.of (MvPolynomial ℕ k)))
+    (w : m ≫ (multiplicativeGroupULift ↘ 𝒵) = q ≫ (AlgebraicGeometry.Spec (.of (MvPolynomial ℕ k)) ↘ 𝒵)) :
     specRingHom (pullback.lift m q w ≫ (action k p).action.smul.left) =
       CommRingCat.ofHom (MvPolynomial.eval₂Hom ((specRingHom q).hom.comp MvPolynomial.C)
         (smulPoint p ((LaurentPolynomial.isUnit_T (R := ULift.{u} ℤ) 1).map
@@ -599,7 +601,7 @@ variable {𝒞}
 /-- Morphisms over `Spec ℤ` are morphisms of schemes, `Spec ℤ` being terminal. -/
 noncomputable def overSpecULiftZHomEquiv (X Y : Over 𝒵) : (X ⟶ Y) ≃ (X.left ⟶ Y.left) where
   toFun f := f.left
-  invFun f := Over.homMk f (specULiftZIsTerminal.hom_ext _ _)
+  invFun f := Over.homMk f (AlgebraicGeometry.specULiftZIsTerminal.hom_ext _ _)
   left_inv _ := rfl
   right_inv _ := rfl
 
@@ -609,7 +611,7 @@ noncomputable def gmUnitsEquiv (W : BigFppfOver 𝒞 𝒵 (Space.contains_specUL
     (gmPoints 𝒞).obj (Opposite.op W) ≃
       (Γ((BigFppfOver.toScheme 𝒞 𝒵 (Space.contains_specULiftZ 𝒞)).obj W, ⊤))ˣ :=
   ((Equiv.refl _ : (gmPoints 𝒞).obj (Opposite.op W) ≃
-      ((Space.toSchemeOver 𝒞 𝒵 _).obj W ⟶ (multiplicativeGroupULift : Scheme.{u}).asOver 𝒵)).trans
+      ((Space.toSchemeOver 𝒞 𝒵 _).obj W ⟶ (multiplicativeGroupULift : AlgebraicGeometry.Scheme.{u}).asOver 𝒵)).trans
     (overSpecULiftZHomEquiv _ _)).trans
     (specHomEquiv.trans (laurentHomEquiv _))
 
@@ -650,7 +652,7 @@ end GmPoints
 
 section ActionGroupoidPoints
 
-variable (hU : 𝒞.Contains (Spec (.of (MvPolynomial ℕ k))))
+variable (hU : 𝒞.Contains (AlgebraicGeometry.Spec (.of (MvPolynomial ℕ k))))
 
 /-- The objects of the action groupoid are the points of `U` over the base. -/
 theorem actionGroupoid_objects_obj :
@@ -811,7 +813,7 @@ theorem gmHom_smul_toSchemeOver_map (W : BigFppfOver 𝒞 𝒵 (Space.contains_s
   apply Over.OverMorphism.ext
   apply specRingHom_injective
   refine (specRingHom_lift_smul k p (gmHom m).left
-    ((BigFppfOver.toScheme 𝒞 𝒵 _).map h) (specULiftZIsTerminal.hom_ext _ _)).trans ?_
+    ((BigFppfOver.toScheme 𝒞 𝒵 _).map h) (AlgebraicGeometry.specULiftZIsTerminal.hom_ext _ _)).trans ?_
   change _ = CommRingCat.ofHom (pointRingHom (actMap p (gmUnitsEquiv W m) h))
   rw [actMap, pointRingHom_pointOfCoords]
   rfl
@@ -837,7 +839,7 @@ theorem yoneda_smul_eq (W : BigFppfOver 𝒞 𝒵 (Space.contains_specULiftZ �
   apply yonedaEquiv.injective
   rw [Hom.smul_def, yonedaEquiv_comp, yonedaEquiv_comp, yonedaEquiv_yoneda_map]
   let := totalModObj 𝒞 k p hU
-  refine (opCompYoneda_smul_app (Space.toSchemeOver 𝒞 𝒵 _) _ _ (Opposite.op W) _ _).trans ?_
+  refine (CategoryTheory.opCompYoneda_smul_app (Space.toSchemeOver 𝒞 𝒵 _) _ _ (Opposite.op W) _ _).trans ?_
   exact gmHom_smul_toSchemeOver_map 𝒞 k p hU W (yonedaEquiv m) h
 
 /-- The target of an arrow `(γ, h)` is `γ • h`. -/
@@ -869,7 +871,7 @@ theorem objectsIso_inv_target (W : BigFppfOver 𝒞 𝒵 (Space.contains_specULi
     (Space.multiplicativeGroupULiftSiteObjectGrpObj 𝒞)
     ((Space.toSchemeOver 𝒞 𝒵 (Space.contains_specULiftZ 𝒞)).obj (totalSiteObject 𝒞 k hU))
     (action k p).action
-  have key := overProdFst_smul_left_comp_snd (B := (baseAlgebraicSpace 𝒞).obj)
+  have key := CategoryTheory.overProdFst_smul_left_comp_snd (B := (baseAlgebraicSpace 𝒞).obj)
     (P := gmPoints 𝒞) (Y := totalPoints 𝒞 k hU) ptG ptX
   simp only [ptG, ptX, Over.homMk_left, prod.lift_snd] at key
   rw [yoneda_smul_eq] at key
@@ -946,7 +948,7 @@ variable {𝒞 k}
 /-- **The strata of `U` as subfunctors of its functor of points.** For `i : ℕ` the `W`-points
 of `X_i` are those whose coordinates before the `i`-th vanish and whose `i`-th coordinate is a
 unit of `Γ(W)`; the `W`-points of `X_∞` are those all of whose coordinates vanish. -/
-def stratumSubfunctor (hU : 𝒞.Contains (Spec (.of (MvPolynomial ℕ k)))) (a : WithTop ℕ) :
+def stratumSubfunctor (hU : 𝒞.Contains (AlgebraicGeometry.Spec (.of (MvPolynomial ℕ k)))) (a : WithTop ℕ) :
     Subfunctor (yoneda.obj (totalSiteObject 𝒞 k hU)) where
   obj W := {h | IsPointInStratumAt a (coord h)}
   map {W V} g h hh := by
@@ -955,7 +957,7 @@ def stratumSubfunctor (hU : 𝒞.Contains (Spec (.of (MvPolynomial ℕ k)))) (a 
       funext (coord_comp g.unop h)]
     exact hh.map (restrict g.unop)
 
-variable {hU : 𝒞.Contains (Spec (.of (MvPolynomial ℕ k)))}
+variable {hU : 𝒞.Contains (AlgebraicGeometry.Spec (.of (MvPolynomial ℕ k)))}
 
 /-- Membership in a stratum is the stratum condition on the coordinates. -/
 theorem mem_stratumSubfunctor_iff {W : BigFppfOver 𝒞 𝒵 (Space.contains_specULiftZ 𝒞)}
@@ -1043,15 +1045,15 @@ section Subschemes
 
 /-- `Spec` of a surjective ring map is a monomorphism of schemes. -/
 theorem mono_specMap_of_surjective {R S : CommRingCat.{u}} (φ : R ⟶ S)
-    (hφ : Function.Surjective φ) : Mono (Spec.map φ) := by
+    (hφ : Function.Surjective φ) : Mono (AlgebraicGeometry.Spec.map φ) := by
   have : Epi φ := ConcreteCategory.epi_of_surjective φ hφ
-  exact inferInstanceAs (Mono (Scheme.Spec.map φ.op))
+  exact inferInstanceAs (Mono (AlgebraicGeometry.Scheme.Spec.map φ.op))
 
 /-- A morphism into `Spec A` factors through the closed subscheme `Spec (A ⧸ I)` exactly when
 the pullback of functions kills `I`. -/
-theorem exists_comp_specMap_quotient_iff {X : Scheme.{u}} {A : Type u} [CommRing A]
-    (I : Ideal A) (g : X ⟶ Spec (.of A)) :
-    (∃ f : X ⟶ Spec (.of (A ⧸ I)), f ≫ Spec.map (CommRingCat.ofHom (Ideal.Quotient.mk I)) = g) ↔
+theorem exists_comp_specMap_quotient_iff {X : AlgebraicGeometry.Scheme.{u}} {A : Type u} [CommRing A]
+    (I : Ideal A) (g : X ⟶ AlgebraicGeometry.Spec (.of A)) :
+    (∃ f : X ⟶ AlgebraicGeometry.Spec (.of (A ⧸ I)), f ≫ AlgebraicGeometry.Spec.map (CommRingCat.ofHom (Ideal.Quotient.mk I)) = g) ↔
       I ≤ RingHom.ker (specRingHom g).hom := by
   constructor
   · rintro ⟨f, rfl⟩ a ha
@@ -1077,32 +1079,32 @@ theorem coordinateIdeal_le_ker_iff {R : Type*} [CommRing R] (s : Set ℕ)
 
 /-- The closed subscheme `Spec (A ⧸ I)` of `Spec A`. -/
 private noncomputable abbrev specQuotientSubobject {A : Type u} [CommRing A] (I : Ideal A) :
-    Subobject (Spec (.of A)) :=
+    Subobject (AlgebraicGeometry.Spec (.of A)) :=
   haveI := mono_specMap_of_surjective (CommRingCat.ofHom (Ideal.Quotient.mk I))
     Ideal.Quotient.mk_surjective
-  Subobject.mk (Spec.map (CommRingCat.ofHom (Ideal.Quotient.mk I)))
+  Subobject.mk (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (Ideal.Quotient.mk I)))
 
 /-- The closed subscheme `Spec (A ⧸ I)` of `Spec A` is a closed immersion. -/
 private theorem isClosedImmersion_specQuotientSubobject_arrow {A : Type u} [CommRing A]
-    (I : Ideal A) : IsClosedImmersion (specQuotientSubobject I).arrow := by
+    (I : Ideal A) : AlgebraicGeometry.IsClosedImmersion (specQuotientSubobject I).arrow := by
   have := mono_specMap_of_surjective (CommRingCat.ofHom (Ideal.Quotient.mk I))
     Ideal.Quotient.mk_surjective
-  have := IsClosedImmersion.spec_of_surjective (CommRingCat.ofHom (Ideal.Quotient.mk I))
+  have := AlgebraicGeometry.IsClosedImmersion.spec_of_surjective (CommRingCat.ofHom (Ideal.Quotient.mk I))
     Ideal.Quotient.mk_surjective
   rw [specQuotientSubobject, ← Subobject.underlyingIso_hom_comp_eq_mk]
   infer_instance
 
 /-- The closed subscheme `Spec (A ⧸ I)` of `Spec A` is reduced when `A ⧸ I` is a domain. -/
 private theorem isReduced_specQuotientSubobject {A : Type u} [CommRing A] (I : Ideal A)
-    [IsDomain (A ⧸ I)] : IsReduced (specQuotientSubobject I : Scheme.{u}) :=
+    [IsDomain (A ⧸ I)] : AlgebraicGeometry.IsReduced (specQuotientSubobject I : AlgebraicGeometry.Scheme.{u}) :=
   haveI := mono_specMap_of_surjective (CommRingCat.ofHom (Ideal.Quotient.mk I))
     Ideal.Quotient.mk_surjective
-  @isReduced_of_isOpenImmersion _ _ (Subobject.underlyingIso (Spec.map (CommRingCat.ofHom
-      (Ideal.Quotient.mk I)))).hom (@IsOpenImmersion.of_isIso _ _ _ (Iso.isIso_hom _)) _
+  @AlgebraicGeometry.isReduced_of_isOpenImmersion _ _ (Subobject.underlyingIso (AlgebraicGeometry.Spec.map (CommRingCat.ofHom
+      (Ideal.Quotient.mk I)))).hom (@AlgebraicGeometry.IsOpenImmersion.of_isIso _ _ _ (Iso.isIso_hom _)) _
 
 /-- A morphism into `Spec A` factors through `Spec (A ⧸ I)` exactly when `I` is killed. -/
-private theorem factors_specQuotientSubobject_iff {X : Scheme.{u}} {A : Type u} [CommRing A]
-    (I : Ideal A) (g : X ⟶ Spec (.of A)) :
+private theorem factors_specQuotientSubobject_iff {X : AlgebraicGeometry.Scheme.{u}} {A : Type u} [CommRing A]
+    (I : Ideal A) (g : X ⟶ AlgebraicGeometry.Spec (.of A)) :
     (specQuotientSubobject I).Factors g ↔ I ≤ RingHom.ker (specRingHom g).hom := by
   have := mono_specMap_of_surjective (CommRingCat.ofHom (Ideal.Quotient.mk I))
     Ideal.Quotient.mk_surjective
@@ -1113,25 +1115,25 @@ variable {𝒞 k}
 
 /-- **The closed subscheme `X_∞` of `U`**, cut out by all the coordinates: it is
 `Spec k = Spec (k[x_0, x_1, …] ⧸ (x_0, x_1, …))`. -/
-noncomputable def stratumTopSubobject (hU : 𝒞.Contains (Spec (.of (MvPolynomial ℕ k)))) :
+noncomputable def stratumTopSubobject (hU : 𝒞.Contains (AlgebraicGeometry.Spec (.of (MvPolynomial ℕ k)))) :
     Subobject ((BigFppfOver.toScheme 𝒞 𝒵 (Space.contains_specULiftZ 𝒞)).obj
       (totalSiteObject 𝒞 k hU)) :=
   haveI := mono_specMap_of_surjective
     (CommRingCat.ofHom (Ideal.Quotient.mk (coordinateIdeal k Set.univ)))
     Ideal.Quotient.mk_surjective
-  Subobject.mk (Spec.map (CommRingCat.ofHom (Ideal.Quotient.mk (coordinateIdeal k Set.univ))) :
-    Spec (.of (MvPolynomial ℕ k ⧸ coordinateIdeal k Set.univ)) ⟶ Spec (.of (MvPolynomial ℕ k)))
+  Subobject.mk (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (Ideal.Quotient.mk (coordinateIdeal k Set.univ))) :
+    AlgebraicGeometry.Spec (.of (MvPolynomial ℕ k ⧸ coordinateIdeal k Set.univ)) ⟶ AlgebraicGeometry.Spec (.of (MvPolynomial ℕ k)))
 
-variable {hU : 𝒞.Contains (Spec (.of (MvPolynomial ℕ k)))}
+variable {hU : 𝒞.Contains (AlgebraicGeometry.Spec (.of (MvPolynomial ℕ k)))}
 
 /-- `X_∞` is a closed subscheme of `U`. -/
 theorem isClosedImmersion_stratumTopSubobject_arrow :
-    IsClosedImmersion (stratumTopSubobject hU).arrow := by
+    AlgebraicGeometry.IsClosedImmersion (stratumTopSubobject hU).arrow := by
   exact isClosedImmersion_specQuotientSubobject_arrow (coordinateIdeal k Set.univ)
 
 /-- `X_∞` is reduced, being the spectrum of the field `k`, or more generally of a domain. -/
 theorem isReduced_stratumTopSubobject [IsDomain k] :
-    IsReduced (stratumTopSubobject hU : Scheme.{u}) := by
+    AlgebraicGeometry.IsReduced (stratumTopSubobject hU : AlgebraicGeometry.Scheme.{u}) := by
   have := isDomain_quotient_coordinateIdeal_univ k
   exact isReduced_specQuotientSubobject (coordinateIdeal k Set.univ)
 
@@ -1156,30 +1158,30 @@ noncomputable abbrev basicOpenIdeal (i : ℕ) : Ideal (basicOpenRing k i) :=
   Ideal.map (algebraMap (MvPolynomial ℕ k) (basicOpenRing k i)) (coordinateIdeal k {j | j < i})
 
 /-- The basic open `D(x_i)` belongs to the site. -/
-theorem contains_basicOpen (hU : 𝒞.Contains (Spec (.of (MvPolynomial ℕ k)))) (i : ℕ) :
-    𝒞.Contains (Spec (.of (basicOpenRing k i))) :=
-  have := Scheme.isOpenImmersion_SpecMap_localizationAway
+theorem contains_basicOpen (hU : 𝒞.Contains (AlgebraicGeometry.Spec (.of (MvPolynomial ℕ k)))) (i : ℕ) :
+    𝒞.Contains (AlgebraicGeometry.Spec (.of (basicOpenRing k i))) :=
+  have := AlgebraicGeometry.Scheme.isOpenImmersion_SpecMap_localizationAway
     (R := CommRingCat.of (MvPolynomial ℕ k)) (MvPolynomial.X i)
   Scheme.size_lt_of_isOpenImmersion
-    (Spec.map (CommRingCat.ofHom (algebraMap (MvPolynomial ℕ k) (basicOpenRing k i)))) hU
+    (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap (MvPolynomial ℕ k) (basicOpenRing k i)))) hU
 
 /-- The basic open `D(x_i)` of `U`, as an object of the site. -/
-noncomputable abbrev basicOpenSiteObject (hU : 𝒞.Contains (Spec (.of (MvPolynomial ℕ k))))
+noncomputable abbrev basicOpenSiteObject (hU : 𝒞.Contains (AlgebraicGeometry.Spec (.of (MvPolynomial ℕ k))))
     (i : ℕ) : BigFppfOver 𝒞 𝒵 (Space.contains_specULiftZ 𝒞) :=
   siteObject 𝒞 𝒵 (Space.contains_specULiftZ 𝒞) (contains_basicOpen hU i)
-    (specULiftZIsTerminal.from _)
+    (AlgebraicGeometry.specULiftZIsTerminal.from _)
 
 /-- The open immersion `D(x_i) ⟶ U`. -/
-noncomputable def basicOpenι (hU : 𝒞.Contains (Spec (.of (MvPolynomial ℕ k)))) (i : ℕ) :
+noncomputable def basicOpenι (hU : 𝒞.Contains (AlgebraicGeometry.Spec (.of (MvPolynomial ℕ k)))) (i : ℕ) :
     basicOpenSiteObject hU i ⟶ totalSiteObject 𝒞 k hU :=
   Over.homMk (ObjectProperty.homMk
-    (Spec.map (CommRingCat.ofHom (algebraMap (MvPolynomial ℕ k) (basicOpenRing k i)))))
-    (by ext; exact specULiftZIsTerminal.hom_ext _ _)
+    (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap (MvPolynomial ℕ k) (basicOpenRing k i)))))
+    (by ext; exact AlgebraicGeometry.specULiftZIsTerminal.hom_ext _ _)
 
 /-- `D(x_i) ⟶ U` is an open immersion. -/
 theorem isOpenImmersion_basicOpenι (i : ℕ) :
-    IsOpenImmersion ((BigFppfOver.toScheme 𝒞 𝒵 _).map (basicOpenι hU i)) :=
-  Scheme.isOpenImmersion_SpecMap_localizationAway
+    AlgebraicGeometry.IsOpenImmersion ((BigFppfOver.toScheme 𝒞 𝒵 _).map (basicOpenι hU i)) :=
+  AlgebraicGeometry.Scheme.isOpenImmersion_SpecMap_localizationAway
     (R := CommRingCat.of (MvPolynomial ℕ k)) (MvPolynomial.X i)
 
 /-- The ring map of a point of `U` which factors through `D(x_i)`. -/
@@ -1193,16 +1195,16 @@ theorem pointRingHom_comp_basicOpenι {W : BigFppfOver 𝒞 𝒵 (Space.contains
 
 /-- **The closed subscheme `X_i` of `D(x_i)`**, cut out by `x_0, …, x_{i-1}`: it is
 `Spec (k[x_0, x_1, …][1/x_i] ⧸ (x_0, …, x_{i-1}))`. -/
-noncomputable def stratumSubobject (hU : 𝒞.Contains (Spec (.of (MvPolynomial ℕ k)))) (i : ℕ) :
+noncomputable def stratumSubobject (hU : 𝒞.Contains (AlgebraicGeometry.Spec (.of (MvPolynomial ℕ k)))) (i : ℕ) :
     Subobject ((BigFppfOver.toScheme 𝒞 𝒵 (Space.contains_specULiftZ 𝒞)).obj
       (basicOpenSiteObject hU i)) :=
   haveI := mono_specMap_of_surjective
     (CommRingCat.ofHom (Ideal.Quotient.mk (basicOpenIdeal k i))) Ideal.Quotient.mk_surjective
-  Subobject.mk (Spec.map (CommRingCat.ofHom (Ideal.Quotient.mk (basicOpenIdeal k i))))
+  Subobject.mk (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (Ideal.Quotient.mk (basicOpenIdeal k i))))
 
 /-- `X_i` is a closed subscheme of `D(x_i)`. -/
 theorem isClosedImmersion_stratumSubobject_arrow (i : ℕ) :
-    IsClosedImmersion (stratumSubobject hU i).arrow := by
+    AlgebraicGeometry.IsClosedImmersion (stratumSubobject hU i).arrow := by
   exact isClosedImmersion_specQuotientSubobject_arrow (basicOpenIdeal k i)
 
 /-- Over a domain, the ideal of `X_i` in `D(x_i)` is prime. -/
@@ -1217,7 +1219,7 @@ theorem isPrime_basicOpenIdeal [IsDomain k] (i : ℕ) : (basicOpenIdeal k i).IsP
 
 /-- `X_i` is reduced: its coordinate ring is a domain. -/
 theorem isReduced_stratumSubobject [IsDomain k] (i : ℕ) :
-    IsReduced (stratumSubobject hU i : Scheme.{u}) := by
+    AlgebraicGeometry.IsReduced (stratumSubobject hU i : AlgebraicGeometry.Scheme.{u}) := by
   have := (Ideal.Quotient.isDomain_iff_prime _).mpr (isPrime_basicOpenIdeal (k := k) i)
   exact isReduced_specQuotientSubobject (basicOpenIdeal k i)
 
@@ -1263,7 +1265,7 @@ theorem mem_stratumSubfunctor_coe_iff_exists
 
 /-- The `i`-th stratum as an immersed subscheme of `U`: the closed subscheme `X_i` of `D(x_i)`
 followed by the open immersion `D(x_i) ⟶ U`. -/
-noncomputable def stratumImmersedSubobject (hU : 𝒞.Contains (Spec (.of (MvPolynomial ℕ k))))
+noncomputable def stratumImmersedSubobject (hU : 𝒞.Contains (AlgebraicGeometry.Spec (.of (MvPolynomial ℕ k))))
     (i : ℕ) : Subobject ((BigFppfOver.toScheme 𝒞 𝒵 (Space.contains_specULiftZ 𝒞)).obj
       (totalSiteObject 𝒞 k hU)) :=
   haveI := isOpenImmersion_basicOpenι (hU := hU) i
@@ -1272,7 +1274,7 @@ noncomputable def stratumImmersedSubobject (hU : 𝒞.Contains (Spec (.of (MvPol
 
 /-- `X_i ⟶ U` is an immersion. -/
 theorem isImmersion_stratumImmersedSubobject_arrow (i : ℕ) :
-    IsImmersion (stratumImmersedSubobject hU i).arrow := by
+    AlgebraicGeometry.IsImmersion (stratumImmersedSubobject hU i).arrow := by
   have := isClosedImmersion_stratumSubobject_arrow (hU := hU) i
   have := isOpenImmersion_basicOpenι (hU := hU) i
   rw [stratumImmersedSubobject, ← Subobject.underlyingIso_hom_comp_eq_mk]
@@ -1289,7 +1291,7 @@ theorem subschemePoints_stratumImmersedSubobject (i : ℕ) :
   constructor
   · rintro ⟨f, hf⟩
     refine ⟨Over.homMk (ObjectProperty.homMk (f ≫ (stratumSubobject hU i).arrow))
-      (by ext; exact specULiftZIsTerminal.hom_ext _ _), ?_, ?_⟩
+      (by ext; exact AlgebraicGeometry.specULiftZIsTerminal.hom_ext _ _), ?_, ?_⟩
     · apply Over.OverMorphism.ext
       apply ObjectProperty.hom_ext
       exact (Category.assoc _ _ _).trans hf
@@ -1357,27 +1359,27 @@ section Coarse
 variable {𝒞 k}
 
 /-- `Spec k` belongs to the site as soon as `U` does: it is a closed subscheme of `U`. -/
-theorem contains_specField (hU : 𝒞.Contains (Spec (.of (MvPolynomial ℕ k)))) :
-    𝒞.Contains (Spec (.of k)) :=
-  have := IsClosedImmersion.spec_of_surjective
+theorem contains_specField (hU : 𝒞.Contains (AlgebraicGeometry.Spec (.of (MvPolynomial ℕ k)))) :
+    𝒞.Contains (AlgebraicGeometry.Spec (.of k)) :=
+  have := AlgebraicGeometry.IsClosedImmersion.spec_of_surjective
     (CommRingCat.ofHom (MvPolynomial.constantCoeff : MvPolynomial ℕ k →+* k))
     (fun a => ⟨MvPolynomial.C a, MvPolynomial.constantCoeff_C _ a⟩)
-  Scheme.size_lt_of_isClosedImmersion (Spec.map (CommRingCat.ofHom MvPolynomial.constantCoeff)) hU
+  Scheme.size_lt_of_isClosedImmersion (AlgebraicGeometry.Spec.map (CommRingCat.ofHom MvPolynomial.constantCoeff)) hU
 
 /-- `Spec k` as an object of the site: the coarse space of the last stratum `X_∞`. -/
-noncomputable abbrev specFieldSiteObject (hU : 𝒞.Contains (Spec (.of (MvPolynomial ℕ k)))) :
+noncomputable abbrev specFieldSiteObject (hU : 𝒞.Contains (AlgebraicGeometry.Spec (.of (MvPolynomial ℕ k)))) :
     BigFppfOver 𝒞 𝒵 (Space.contains_specULiftZ 𝒞) :=
   siteObject 𝒞 𝒵 (Space.contains_specULiftZ 𝒞) (contains_specField hU)
-    (specULiftZIsTerminal.from _)
+    (AlgebraicGeometry.specULiftZIsTerminal.from _)
 
 /-- The coarse space of the stratum `X_a`: for `a = i` it is `U` again, with coordinates
 `y_m = x_{i+1+m} / x_i ^ p ^ (m + 1)`, and for `a = ⊤` it is `Spec k`. -/
-noncomputable def coarseSiteObject (hU : 𝒞.Contains (Spec (.of (MvPolynomial ℕ k)))) :
+noncomputable def coarseSiteObject (hU : 𝒞.Contains (AlgebraicGeometry.Spec (.of (MvPolynomial ℕ k)))) :
     WithTop ℕ → BigFppfOver 𝒞 𝒵 (Space.contains_specULiftZ 𝒞)
   | ⊤ => specFieldSiteObject hU
   | (_ : ℕ) => totalSiteObject 𝒞 k hU
 
-variable {hU : 𝒞.Contains (Spec (.of (MvPolynomial ℕ k)))}
+variable {hU : 𝒞.Contains (AlgebraicGeometry.Spec (.of (MvPolynomial ℕ k)))}
 variable {W : BigFppfOver 𝒞 𝒵 (Space.contains_specULiftZ 𝒞)}
 
 /-- The `i`-th coordinate of a point of `X_i`, as a unit. -/
@@ -1606,7 +1608,7 @@ theorem smulPoint_eq_of_coarseCoords_eq {R S : Type*} [CommRing R] [CommRing S] 
       rw [e2, Units.val_mul, ← mul_assoc, hm, mul_assoc, e1, mul_one]
     rw [hR, map_mul, hN, pow_mul, hγ, ← map_pow, ← Units.val_pow_eq_pow_val, mul_comm]
 
-variable {𝒞 k} {hU : 𝒞.Contains (Spec (.of (MvPolynomial ℕ k)))}
+variable {𝒞 k} {hU : 𝒞.Contains (AlgebraicGeometry.Spec (.of (MvPolynomial ℕ k)))}
 variable {W : BigFppfOver 𝒞 𝒵 (Space.contains_specULiftZ 𝒞)}
 
 /-- Restriction of functions is functorial. -/
@@ -1661,31 +1663,31 @@ theorem faithfullyFlat_rootRing :
 
 /-- The structure map `Spec Γ(W)[s] ⧸ (s ^ n - c) ⟶ Spec Γ(W)`. -/
 noncomputable abbrev rootSpecMap :
-    Spec (.of (rootRing W n c)) ⟶
-      Spec Γ((BigFppfOver.toScheme 𝒞 𝒵 (Space.contains_specULiftZ 𝒞)).obj W, ⊤) :=
-  Spec.map (CommRingCat.ofHom (algebraMap _ (rootRing W n c)))
+    AlgebraicGeometry.Spec (.of (rootRing W n c)) ⟶
+      AlgebraicGeometry.Spec Γ((BigFppfOver.toScheme 𝒞 𝒵 (Space.contains_specULiftZ 𝒞)).obj W, ⊤) :=
+  AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap _ (rootRing W n c)))
 
 include hn in
 /-- `Spec Γ(W)[s] ⧸ (s ^ n - c) ⟶ Spec Γ(W)` is flat and surjective. -/
-theorem flat_rootSpecMap : Flat (rootSpecMap n c) ∧ Surjective (rootSpecMap n c) := by
+theorem flat_rootSpecMap : AlgebraicGeometry.Flat (rootSpecMap n c) ∧ AlgebraicGeometry.Surjective (rootSpecMap n c) := by
   have := faithfullyFlat_rootRing n hn c
-  exact (flat_and_surjective_SpecMap_iff _).2 (RingHom.faithfullyFlat_algebraMap_iff.2 this)
+  exact (AlgebraicGeometry.flat_and_surjective_SpecMap_iff _).2 (RingHom.faithfullyFlat_algebraMap_iff.2 this)
 
 /-- `Spec Γ(W)[s] ⧸ (s ^ n - c) ⟶ Spec Γ(W)` is locally of finite presentation. -/
-theorem lfp_rootSpecMap : LocallyOfFinitePresentation (rootSpecMap n c) := by
-  rw [LocallyOfFinitePresentation.SpecMap_iff]
+theorem lfp_rootSpecMap : AlgebraicGeometry.LocallyOfFinitePresentation (rootSpecMap n c) := by
+  rw [AlgebraicGeometry.LocallyOfFinitePresentation.SpecMap_iff]
   exact RingHom.finitePresentation_algebraMap.2 inferInstance
 
 include hn in
 /-- `Spec Γ(W)[s] ⧸ (s ^ n - c) ⟶ Spec Γ(W)` is finite. -/
-theorem isFinite_rootSpecMap : IsFinite (rootSpecMap n c) := by
+theorem isFinite_rootSpecMap : AlgebraicGeometry.IsFinite (rootSpecMap n c) := by
   have := module_finite_rootRing n hn c
-  rw [IsFinite.SpecMap_iff]
+  rw [AlgebraicGeometry.IsFinite.SpecMap_iff]
   exact RingHom.finite_algebraMap.2 this
 
 /-- The finite locally free cover of `W` on which `c` acquires an `n`-th root. -/
-noncomputable abbrev rootCoverScheme : Scheme.{u} :=
-  pullback ((BigFppfOver.toScheme 𝒞 𝒵 (Space.contains_specULiftZ 𝒞)).obj W).toSpecΓ
+noncomputable abbrev rootCoverScheme : AlgebraicGeometry.Scheme.{u} :=
+  Limits.pullback ((BigFppfOver.toScheme 𝒞 𝒵 (Space.contains_specULiftZ 𝒞)).obj W).toSpecΓ
     (rootSpecMap n c)
 
 /-- The root cover belongs to the site, being finite over `W`. -/
@@ -1696,13 +1698,13 @@ theorem contains_rootCoverScheme : 𝒞.Contains (rootCoverScheme n c) :=
 /-- The cover of `W` on which `c` has an `n`-th root, as an object of the site. -/
 noncomputable abbrev rootCover : BigFppfOver 𝒞 𝒵 (Space.contains_specULiftZ 𝒞) :=
   siteObject 𝒞 𝒵 (Space.contains_specULiftZ 𝒞) (contains_rootCoverScheme n c)
-    (specULiftZIsTerminal.from _)
+    (AlgebraicGeometry.specULiftZIsTerminal.from _)
 
 /-- The covering map. -/
 noncomputable def rootCoverMap : rootCover n c ⟶ W :=
   Over.homMk (ObjectProperty.homMk (pullback.fst _ _)) (by
     ext
-    exact specULiftZIsTerminal.hom_ext _ _)
+    exact AlgebraicGeometry.specULiftZIsTerminal.hom_ext _ _)
 
 include hn in
 /-- The root cover is an fppf covering. -/
@@ -1712,11 +1714,11 @@ theorem mem_topology_rootCoverMap :
   obtain ⟨hf, hs⟩ := flat_rootSpecMap n hn c
   have := lfp_rootSpecMap n c
   refine Space.sieve_generate_singleton_mem_topology_over_of_flat 𝒞 𝒵 _ _ ?_ ?_ ?_
-  · exact (inferInstance : Surjective (pullback.fst
+  · exact (inferInstance : AlgebraicGeometry.Surjective (pullback.fst
       ((BigFppfOver.toScheme 𝒞 𝒵 _).obj W).toSpecΓ (rootSpecMap n c)))
-  · exact (inferInstance : Flat (pullback.fst
+  · exact (inferInstance : AlgebraicGeometry.Flat (pullback.fst
       ((BigFppfOver.toScheme 𝒞 𝒵 _).obj W).toSpecΓ (rootSpecMap n c)))
-  · exact (inferInstance : LocallyOfFinitePresentation (pullback.fst
+  · exact (inferInstance : AlgebraicGeometry.LocallyOfFinitePresentation (pullback.fst
       ((BigFppfOver.toScheme 𝒞 𝒵 _).obj W).toSpecΓ (rootSpecMap n c)))
 
 /-- The `n`-th root of `c` on the cover. -/
@@ -1750,7 +1752,7 @@ theorem rootCoverRoot_pow :
       𝟙 _ := by
     have := specRingHom_toSpecΓ_comp
       (X := (BigFppfOver.toScheme 𝒞 𝒵 (Space.contains_specULiftZ 𝒞)).obj W) (𝟙 _)
-    rwa [Spec.map_id, Category.comp_id] at this
+    rwa [AlgebraicGeometry.Spec.map_id, Category.comp_id] at this
   have h3 := h2.symm.trans ((congrArg specRingHom pullback.condition).trans h1)
   have h4 := congrArg (fun φ => (CommRingCat.Hom.hom φ) c.val) h3
   simp only [CommRingCat.hom_comp, RingHom.comp_apply] at h4
@@ -1833,3 +1835,4 @@ end Transitivity
 end AlgebraicGeometry.PPowerWeighted
 
 end
+end Stacks

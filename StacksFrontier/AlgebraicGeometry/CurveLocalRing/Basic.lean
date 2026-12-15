@@ -82,6 +82,7 @@ so it is introduced with a `let`; the statement itself needs no Noetherian hypot
 * [Stacks Project, Tag 00PD](https://stacks.math.columbia.edu/tag/00PD)
 -/
 
+namespace Stacks
 @[expose] public section
 
 open CategoryTheory Order
@@ -113,8 +114,9 @@ public theorem isDiscreteValuationRing_tfae_of_ringKrullDim_eq_one (A : Type u) 
   tfae_finish
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
-variable (k : Type u) [Field k] {X : Scheme.{u}} (f : X ⟶ Spec (.of k))
+variable (k : Type u) [Field k] {X : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ AlgebraicGeometry.Spec (.of k))
 
 /-- **The local ring of a curve at a closed point is one-dimensional.** A curve is irreducible, so
 its dimension is its dimension at `x`, which at a closed point is the Krull dimension of the local
@@ -132,7 +134,7 @@ public theorem ringKrullDim_stalk_eq_one_of_isCurve [IsCurve k f] {x : X}
 public theorem coheight_eq_one_of_isCurve [IsCurve k f] {x : X}
     (hx : IsClosed ({x} : Set X)) : coheight x = 1 := by
   have h := ringKrullDim_stalk_eq_one_of_isCurve k f hx
-  rw [ringKrullDim_stalk_eq_coheight] at h
+  rw [AlgebraicGeometry.ringKrullDim_stalk_eq_coheight] at h
   exact_mod_cast h
 
 /-- **Items (1), (2) and (3) of [Stacks, Tag 0B8Y].** At a closed point `x` of a curve over a
@@ -146,10 +148,11 @@ public theorem isDiscreteValuationRing_stalk_tfae_of_isCurve [IsCurve k f] {x : 
     (hx : IsClosed ({x} : Set X)) :
     List.TFAE [IsRegularLocalRing (X.presheaf.stalk x), IsNormalRing (X.presheaf.stalk x),
       IsDiscreteValuationRing (X.presheaf.stalk x)] := by
-  let : IsLocallyNoetherian X := LocallyOfFiniteType.isLocallyNoetherian f
+  let : AlgebraicGeometry.IsLocallyNoetherian X := AlgebraicGeometry.LocallyOfFiniteType.isLocallyNoetherian f
   exact isDiscreteValuationRing_tfae_of_ringKrullDim_eq_one _
     (ringKrullDim_stalk_eq_one_of_isCurve k f hx)
 
 end AlgebraicGeometry
 
 end
+end Stacks

@@ -44,7 +44,7 @@ module.** -/
 theorem firstChernComponentClass_eq_of_iso {L N : X.Modules}
     [AlgebraicGeometry.SheafOfModules.IsInvertible X.sheaf.obj X.ringCatSheaf.property L]
     [AlgebraicGeometry.SheafOfModules.IsInvertible X.sheaf.obj X.ringCatSheaf.property N]
-    (φ : L ≅ N) (W : X.IdealSheafData) [IsIntegral W.subscheme]
+    (φ : L ≅ N) (W : X.IdealSheafData) [AlgebraicGeometry.IsIntegral W.subscheme]
     (hDim : schemeDeltaDimension C (W.subschemeι ≫ p) = ((k + 1 : ℤ) : EInt)) :
     firstChernComponentClass C p k L W inferInstance hDim =
       firstChernComponentClass C p k N W inferInstance hDim := by
@@ -65,10 +65,10 @@ theorem firstChernComponentClass_eq_of_iso {L N : X.Modules}
     rw [hψ]
     exact inferInstanceAs (IsIso ((Scheme.Modules.pullback W.subschemeι).map φ.hom))
   obtain ⟨s, hs⟩ := exists_ne_zero_genericStalk (hLt (genericPoint W.subscheme))
-  have hs' : stalkLinearMap ((Scheme.Modules.pullback W.subschemeι).obj L)
+  have hs' : Root.AlgebraicGeometry.stalkLinearMap ((Scheme.Modules.pullback W.subschemeι).obj L)
       ((Scheme.Modules.pullback W.subschemeι).obj N) ψ (genericPoint W.subscheme) s ≠ 0 := by
     intro h0
-    exact hs ((bijective_stalkLinearMap ((Scheme.Modules.pullback W.subschemeι).obj L)
+    exact hs ((AlgebraicGeometry.bijective_stalkLinearMap ((Scheme.Modules.pullback W.subschemeι).obj L)
       ((Scheme.Modules.pullback W.subschemeι).obj N) ψ (genericPoint W.subscheme)).injective
         (h0.trans (map_zero _).symm))
   rw [firstChernComponentClass_eq_mk_of_ne_zero C p k L W hDim hs,
@@ -84,7 +84,7 @@ and then `q₁`, and of its pullback along `q₁ ≫ q₂`, coincide. -/
 theorem firstChernComponentClass_pullbackComp {A B T : Scheme.{u}} (q₁ : A ⟶ B) (q₂ : B ⟶ T)
     (pA : A ⟶ C.S) [LocallyOfFiniteType pA] (L : T.Modules)
     [AlgebraicGeometry.SheafOfModules.IsInvertible T.sheaf.obj T.ringCatSheaf.property L]
-    (W : A.IdealSheafData) [IsIntegral W.subscheme]
+    (W : A.IdealSheafData) [AlgebraicGeometry.IsIntegral W.subscheme]
     (hDim : schemeDeltaDimension C (W.subschemeι ≫ pA) = ((k + 1 : ℤ) : EInt)) :
     haveI : AlgebraicGeometry.SheafOfModules.IsInvertible B.sheaf.obj B.ringCatSheaf.property
         ((Scheme.Modules.pullback q₂).obj L) := isInvertible_presheaf_modulePullback L q₂

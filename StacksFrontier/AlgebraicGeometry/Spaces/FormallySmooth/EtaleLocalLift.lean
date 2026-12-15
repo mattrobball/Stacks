@@ -57,13 +57,15 @@ and composing it with the covering lift already has the required factorization.
 * [Stacks Project, Tag 04E3](https://stacks.math.columbia.edu/tag/04E3)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe v u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- **An affine étale cover of a thickening refining an étale cover of its closed subscheme.**
 Let `i : T ⟶ T'` be a surjective closed immersion and let `p : W ⟶ T` be surjective and étale.
@@ -74,19 +76,19 @@ This is the affine refinement of `exists_etale_zariskiCover_baseChange_of_isClos
 joint surjectivity is stated for `T'`, which is what consumers need and is where the two
 surjectivity hypotheses are used. -/
 public theorem exists_affine_etale_cover_of_isThickening
-    {T T' W : Scheme.{u}} (i : T ⟶ T') [IsClosedImmersion i]
-    (hi : Function.Surjective i.base) (p : W ⟶ T) [Etale p]
+    {T T' W : AlgebraicGeometry.Scheme.{u}} (i : T ⟶ T') [AlgebraicGeometry.IsClosedImmersion i]
+    (hi : Function.Surjective i.base) (p : W ⟶ T) [AlgebraicGeometry.Etale p]
     (hp : Function.Surjective p.base) :
-    ∃ (ι : Type u) (V : ι → Scheme.{u}) (q : ∀ k, V k ⟶ T')
+    ∃ (ι : Type u) (V : ι → AlgebraicGeometry.Scheme.{u}) (q : ∀ k, V k ⟶ T')
       (l : ∀ k, pullback (q k) i ⟶ W),
-      (∀ k, IsAffine (V k)) ∧ (∀ k, Etale (q k)) ∧
+      (∀ k, AlgebraicGeometry.IsAffine (V k)) ∧ (∀ k, AlgebraicGeometry.Etale (q k)) ∧
         (∀ k, l k ≫ p = pullback.snd (q k) i) ∧
-          ∀ t' : T', ∃ (k : ι) (x : (V k : Scheme.{u})), (q k).base x = t' := by
+          ∀ t' : T', ∃ (k : ι) (x : (V k : AlgebraicGeometry.Scheme.{u})), (q k).base x = t' := by
   classical
   obtain ⟨J, V₀, q₀, g₀, hq₀, hg₀, hcov⟩ :=
     exists_etale_zariskiCover_baseChange_of_isClosedImmersion i p
   obtain ⟨hsurj₀, -⟩ :=
-    (Scheme.ofArrows_mem_precoverage_iff (P := @IsOpenImmersion)).mp hcov
+    (AlgebraicGeometry.Scheme.ofArrows_mem_precoverage_iff (P := @AlgebraicGeometry.IsOpenImmersion)).mp hcov
   refine ⟨(k : J) × (V₀ k).affineCover.I₀,
     fun c ↦ (V₀ c.1).affineCover.X c.2,
     fun c ↦ (V₀ c.1).affineCover.f c.2 ≫ q₀ c.1, fun c ↦ ?_, fun c ↦ inferInstance,
@@ -96,10 +98,10 @@ public theorem exists_affine_etale_cover_of_isThickening
       (pullback.snd _ i) ?_ ≫ g₀ c.1
     rw [Category.assoc]
     exact pullback.condition
-  · have hqc : Etale (q₀ c.1) := hq₀ c.1
+  · have hqc : AlgebraicGeometry.Etale (q₀ c.1) := hq₀ c.1
     infer_instance
   · intro c
-    have hqc : Etale (q₀ c.1) := hq₀ c.1
+    have hqc : AlgebraicGeometry.Etale (q₀ c.1) := hq₀ c.1
     rw [Category.assoc, hg₀ c.1]
     exact pullback.lift_snd _ _ _
   · -- joint surjectivity onto the ambient scheme
@@ -107,7 +109,7 @@ public theorem exists_affine_etale_cover_of_isThickening
     obtain ⟨t, rfl⟩ := hi t'
     obtain ⟨w, rfl⟩ := hp t
     obtain ⟨k, y, hy⟩ := hsurj₀ w
-    have hqk : Etale (q₀ k) := hq₀ k
+    have hqk : AlgebraicGeometry.Etale (q₀ k) := hq₀ k
     obtain ⟨c, z, hz⟩ := (V₀ k).affineCover.exists_eq (pullback.fst (q₀ k) i y)
     refine ⟨⟨k, c⟩, z, ?_⟩
     have hcond : (pullback.fst (q₀ k) i ≫ q₀ k) y = (pullback.snd (q₀ k) i ≫ i) y :=
@@ -115,13 +117,13 @@ public theorem exists_affine_etale_cover_of_isThickening
         (pullback.condition (f := q₀ k) (g := i))
     have hsnd : (g₀ k ≫ p) y = (pullback.snd (q₀ k) i) y :=
       congrArg (fun m : pullback (q₀ k) i ⟶ T ↦ m y) (hg₀ k)
-    simp only [Scheme.Hom.comp_apply] at hcond hsnd
+    simp only [AlgebraicGeometry.Scheme.Hom.comp_apply] at hcond hsnd
     change ((V₀ k).affineCover.f c ≫ q₀ k) z = i (p w)
-    rw [Scheme.Hom.comp_apply, hz, hcond, ← hsnd, hy]
+    rw [AlgebraicGeometry.Scheme.Hom.comp_apply, hz, hcond, ← hsnd, hy]
 
 namespace Space
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- The tautological section of the source presheaf over an object representing the base
 change of a transformation along a section of its target lies over that section. -/
@@ -140,19 +142,19 @@ factors through `p`. -/
 public theorem exists_affine_etale_cover_lift
     {T T' W : BigFppfOver B S hS} {i : T ⟶ T'}
     (hi : IsSquareZeroClosedImmersion B S hS i) {p : W ⟶ T}
-    (hpe : Etale ((BigFppfOver.toScheme B S hS).map p))
+    (hpe : AlgebraicGeometry.Etale ((BigFppfOver.toScheme B S hS).map p))
     (hps : Function.Surjective ((BigFppfOver.toScheme B S hS).map p).base) :
     ∃ (ι : Type u) (U : ι → BigFppfOver B S hS) (j : ∀ k, U k ⟶ T'),
-      (∀ k, IsAffine ((BigFppfOver.toScheme B S hS).obj (U k))) ∧
-      (∀ k, Etale ((BigFppfOver.toScheme B S hS).map (j k))) ∧
+      (∀ k, AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj (U k))) ∧
+      (∀ k, AlgebraicGeometry.Etale ((BigFppfOver.toScheme B S hS).map (j k))) ∧
       (∀ t' : (BigFppfOver.toScheme B S hS).obj T',
         ∃ (k : ι) (x : (BigFppfOver.toScheme B S hS).obj (U k)),
           ((BigFppfOver.toScheme B S hS).map (j k)).base x = t') ∧
       ∀ (k : ι) (V : BigFppfOver B S hS) (f : V ⟶ T) (g : V ⟶ U k),
         f ≫ i = g ≫ j k → ∃ m : V ⟶ W, m ≫ p = f := by
   classical
-  have hiClosed : IsClosedImmersion ((BigFppfOver.toScheme B S hS).map i) := hi.1
-  have hpe' : Etale ((BigFppfOver.toScheme B S hS).map p) := hpe
+  have hiClosed : AlgebraicGeometry.IsClosedImmersion ((BigFppfOver.toScheme B S hS).map i) := hi.1
+  have hpe' : AlgebraicGeometry.Etale ((BigFppfOver.toScheme B S hS).map p) := hpe
   obtain ⟨ι, V, q, l, hVaff, hqet, hlp, hqsurj⟩ :=
     exists_affine_etale_cover_of_isThickening ((BigFppfOver.toScheme B S hS).map i)
       (Stacks.Thickenings.IsFirstOrderThickening.isThickening
@@ -161,8 +163,8 @@ public theorem exists_affine_etale_cover_lift
   -- each member of the cover is an object of the site, étale over `T'`
   have hsize : ∀ k, B.Contains (V k) := by
     intro k
-    have hV : IsAffine (V k) := hVaff k
-    have hq : Etale (q k) := hqet k
+    have hV : AlgebraicGeometry.IsAffine (V k) := hVaff k
+    have hq : AlgebraicGeometry.Etale (q k) := hqet k
     exact (Scheme.size_le_of_locallyOfFiniteType (q k)).trans_lt T'.left.property
   let Usch : ι → B.Schemes := fun k ↦ ⟨V k, hsize k⟩
   let qs : ∀ k, Usch k ⟶ T'.left := fun k ↦
@@ -174,7 +176,7 @@ public theorem exists_affine_etale_cover_lift
     obtain ⟨k, x, hx⟩ := hqsurj t'
     exact ⟨k, x, (hqs k) ▸ hx⟩
   · intro k V₀ f g hsq
-    have hq : Etale (q k) := hqet k
+    have hq : AlgebraicGeometry.Etale (q k) := hqet k
     have hjmap : (BigFppfOver.toScheme B S hS).map
         (Over.homMk (qs k) rfl : (Over.mk (qs k ≫ T'.hom) : BigFppfOver B S hS) ⟶ T') =
         q k := hqs k
@@ -210,15 +212,15 @@ given section of `G` over `T` after restriction to every common refinement. -/
 public theorem exists_etale_affine_local_lift
     (D : RepresentableSurjectiveEtaleSituation.{u})
     (T T' : BigFppfOver D.B D.S D.hS) (i : T ⟶ T')
-    (_hT' : IsAffine ((BigFppfOver.toScheme D.B D.S D.hS).obj T'))
+    (_hT' : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme D.B D.S D.hS).obj T'))
     (hi : IsSquareZeroClosedImmersion D.B D.S D.hS i)
     (x : D.G.obj (op T)) (y : D.H.obj (op T'))
     (hxy : D.b.app (op T) x = D.H.map i.op y)
     (hsmooth : FormallySmooth (D.a ≫ D.b))
     (t : (BigFppfOver.toScheme D.B D.S D.hS).obj T) :
     ∃ (U' : BigFppfOver D.B D.S D.hS) (j : U' ⟶ T') (z : D.G.obj (op U')),
-      IsAffine ((BigFppfOver.toScheme D.B D.S D.hS).obj U') ∧
-      Etale ((BigFppfOver.toScheme D.B D.S D.hS).map j) ∧
+      AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme D.B D.S D.hS).obj U') ∧
+      AlgebraicGeometry.Etale ((BigFppfOver.toScheme D.B D.S D.hS).map j) ∧
       (∃ u : (BigFppfOver.toScheme D.B D.S D.hS).obj U',
         ((BigFppfOver.toScheme D.B D.S D.hS).map j).base u =
           ((BigFppfOver.toScheme D.B D.S D.hS).map i).base t) ∧
@@ -234,7 +236,7 @@ public theorem exists_etale_affine_local_lift
   let p : W ⟶ T := D.representable_a.snd g
   let q : yoneda.obj W ⟶ D.F := D.representable_a.fst g
   have hpb : IsPullback q (yoneda.map p) D.a g := D.representable_a.isPullback g
-  have hpe : Etale ((BigFppfOver.toScheme D.B D.S D.hS).map p) :=
+  have hpe : AlgebraicGeometry.Etale ((BigFppfOver.toScheme D.B D.S D.hS).map p) :=
     D.etale_a.property g q p hpb
   have hps : Function.Surjective
       ((BigFppfOver.toScheme D.B D.S D.hS).map p).base :=
@@ -254,11 +256,11 @@ public theorem exists_etale_affine_local_lift
   have hvThick : IsSquareZeroClosedImmersion D.B D.S D.hS v :=
     MorphismProperty.IsStableUnderBaseChange.of_isPullback
       (P := @Stacks.Thickenings.IsFirstOrderThickening.{u}) hsqS hi
-  have hvClosed : IsClosedImmersion ((BigFppfOver.toScheme D.B D.S D.hS).map v) := hvThick.1
-  have hUk : IsAffine ((BigFppfOver.toScheme D.B D.S D.hS).obj (U k)) := hUaff k
-  have hVaff : IsAffine ((BigFppfOver.toScheme D.B D.S D.hS).obj
+  have hvClosed : AlgebraicGeometry.IsClosedImmersion ((BigFppfOver.toScheme D.B D.S D.hS).map v) := hvThick.1
+  have hUk : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme D.B D.S D.hS).obj (U k)) := hUaff k
+  have hVaff : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme D.B D.S D.hS).obj
       (Limits.pullback i (j k))) :=
-    isAffine_of_isAffineHom ((BigFppfOver.toScheme D.B D.S D.hS).map v)
+    AlgebraicGeometry.isAffine_of_isAffineHom ((BigFppfOver.toScheme D.B D.S D.hS).map v)
   -- the lift of the square into the representing object, and the section of `F` it carries
   obtain ⟨m, hm⟩ := hlift k (Limits.pullback i (j k)) f v hsq
   have hξa : D.a.app (op (Limits.pullback i (j k)))
@@ -308,3 +310,4 @@ end Space
 end AlgebraicGeometry
 
 end
+end Stacks

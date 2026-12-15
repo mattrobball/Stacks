@@ -35,15 +35,17 @@ identifications:
 * [Stacks Project, Tag 0CQ7](https://stacks.math.columbia.edu/tag/0CQ7)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Functor.Fiber
+open _root_.CategoryTheory _root_.CategoryTheory.Functor.Fiber
 
 universe u w
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 variable (Z : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u) (hZ : IsAlgebraicSpace B S hS Z)
 
 attribute [local implicit_reducible] pointFiber
@@ -62,7 +64,7 @@ def twoFibreProductLiftOfEq {𝒜 : AlgebraicStacks.{u, w} B S hS}
     (a : 𝒜 ⟶ algebraicSpaceStack.{u, w} B S hS V hV) (x : 𝒜 ⟶ 𝒳) (h : a ≫ u = x ≫ f) :
     𝒜 ⟶ (twoFibreProductSquareAlgebraicStacks B S hS u f).pt :=
   Bicategory.InducedBicategory.mkHom
-    (CatFiberedInGroupoids.liftTwoFibreProductSquare.{u, u, u + 1, u + 1} u.hom f.hom
+    (CategoryTheory.CatFiberedInGroupoids.liftTwoFibreProductSquare.{u, u, u + 1, u + 1} u.hom f.hom
       { pt := 𝒜.val
         fst := a.hom
         snd := x.hom
@@ -120,7 +122,7 @@ private theorem injective_isomSpaceOverSpaceMap_snd_twoFibreProductLiftOfEq_app
         _ _ W.unop z ψ)
       (isIso_fiberHom B S hS 𝒳 _) (isIso_fiberHom B S hS 𝒳 _)).mp hst)
   refine (isomSection_mk_eq_iff B S hS Z hZ _ _ z hφ hψ).mpr
-    (Subtype.ext (TwoFibreProductOver.Hom.ext' ?_ hb))
+    (Subtype.ext (CategoryTheory.TwoFibreProductOver.Hom.ext' ?_ hb))
   exact (twoFibreProductLiftOfEq_fiber_hom_a B S hS Z hZ hV hY u f a x₁ x₂ h₁ h₂ z φ).trans
     (twoFibreProductLiftOfEq_fiber_hom_a B S hS Z hZ hV hY u f a x₁ x₂ h₁ h₂ z ψ).symm
 
@@ -135,7 +137,7 @@ private theorem surjective_isomSpaceOverSpaceMap_snd_twoFibreProductLiftOfEq_app
   have hψ' : 𝒳.val.val.p.IsHomLift (𝟙 W.unop) ψ.val := ψ.property
   have hfψ : (fibredCategory B S hS Y).val.p.IsHomLift (𝟙 W.unop)
       (f.hom.hom.toFunctor.map ψ.val) :=
-    Functor.isHomLift_map_of_comp_eq f.hom.hom.w (𝟙 W.unop) ψ.val
+    CategoryTheory.Functor.isHomLift_map_of_comp_eq f.hom.hom.w (𝟙 W.unop) ψ.val
   let P₁ := (twoFibreProductLiftOfEq B S hS hV hY u f a x₁ h₁).hom.hom.toFunctor.obj
     (spacePoint.{u, w} B S hS Z hZ W.unop z)
   let P₂ := (twoFibreProductLiftOfEq B S hS hV hY u f a x₂ h₂).hom.hom.toFunctor.obj
@@ -155,10 +157,10 @@ private theorem surjective_isomSpaceOverSpaceMap_snd_twoFibreProductLiftOfEq_app
             (𝟙 P₁.x) := IsHomLift.id (Functor.congr_obj a.hom.hom.w _)
         have h₀' : (fibredCategory B S hS Y).val.p.IsHomLift (𝟙 W.unop)
             (u.hom.hom.toFunctor.map (𝟙 P₁.x)) :=
-          Functor.isHomLift_map_of_comp_eq u.hom.hom.w (𝟙 W.unop) _
+          CategoryTheory.Functor.isHomLift_map_of_comp_eq u.hom.hom.w (𝟙 W.unop) _
         exact fibredCategory_hom_eq_of_isHomLift B S hS (𝟙 W.unop) _ _
-          (Functor.isHomLift_comp_of_isHomLift_id _ _ _ _ h₀' he₂)
-          (Functor.isHomLift_comp_of_isHomLift_id _ _ _ _ he₁ hfψ) }
+          (CategoryTheory.Functor.isHomLift_comp_of_isHomLift_id _ _ _ _ h₀' he₂)
+          (CategoryTheory.Functor.isHomLift_comp_of_isHomLift_id _ _ _ _ he₁ hfψ) }
   have hΦ : (twoFibreProductSquareAlgebraicStacks B S hS u f).pt.val.val.p.IsHomLift
       (𝟙 W.unop) Φ :=
     IsHomLift.of_fac' _ _ _ rfl rfl (by simp only [Category.id_comp]; rfl)
@@ -223,8 +225,9 @@ end TwoFibreProduct
 end AlgebraicGeometry.Stack
 
 namespace AlgebraicGeometry.Stack.AlgebraicStacks
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **Stacks 0CPR (4), for the isomorphism sheaf over the gerbe locus.** Let `f : 𝒳 ⟶ Y` be a
 1-morphism from an algebraic stack to an algebraic space over `S` and `V ⊆ Y` an open subspace
@@ -295,3 +298,4 @@ theorem isSurjective_isFlat_isLocallyOfFinitePresentation_isomSpaceOverSpaceProj
 end AlgebraicGeometry.Stack.AlgebraicStacks
 
 end
+end Stacks

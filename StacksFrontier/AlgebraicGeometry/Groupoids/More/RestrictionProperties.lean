@@ -49,7 +49,8 @@ its domain a scheme structure over the base; the three named instances use this 
 
 @[expose] public section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits Stacks.Groupoids
+namespace Stacks
+open _root_.AlgebraicGeometry CategoryTheory CategoryTheory.Limits Stacks.Groupoids
 
 universe u
 
@@ -240,3 +241,4 @@ public theorem restrictionTarget_flat {S : Scheme.{u}} (G : GroupoidScheme S)
   exact restrict_target_property (P := @Flat) G g inferInstance inferInstance
 
 end AlgebraicGeometry
+end Stacks

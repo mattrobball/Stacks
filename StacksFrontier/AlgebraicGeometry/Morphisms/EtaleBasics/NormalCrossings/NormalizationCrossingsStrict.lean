@@ -144,7 +144,7 @@ private theorem lci_regular_spanFinrank_iSup_branchIdeal
         e.hom ≫ ((ε j ≫ divisorNormalizationToAmbient E).ker).subschemeι =
           ε j ≫ divisorNormalizationToAmbient E)
     (n : ℕ) (t : Fin (n + 1) → Fin m) (ht : Function.Injective t) :
-    IsLocalCompleteIntersectionMorphism
+    AlgebraicGeometry.IsLocalCompleteIntersectionMorphism
         (⨆ k, (ε (t k) ≫ divisorNormalizationToAmbient E).ker).subschemeι ∧
       ∀ z : (⨆ k, (ε (t k) ≫ divisorNormalizationToAmbient E).ker).subscheme,
         IsRegularLocalRing
@@ -153,7 +153,7 @@ private theorem lci_regular_spanFinrank_iSup_branchIdeal
             ((⨆ k, (ε (t k) ≫ divisorNormalizationToAmbient E).ker).subschemeι.stalkMap
               z).hom).spanFinrank = n + 1 := by
   obtain ⟨hν, hZ⟩ := hE.2
-  have : Unramified (divisorNormalization E) := hν
+  have : AlgebraicGeometry.Unramified (divisorNormalization E) := hν
   have : ∀ j, IsOpenImmersion (ε j) := hopen
   have : ∀ j, IsClosedImmersion (ε j ≫ divisorNormalization E ≫ E.subschemeι) := hclosed
   have : IsIso (Scheme.Opens.ι (⊤ : X.Opens)) :=
@@ -161,39 +161,39 @@ private theorem lci_regular_spanFinrank_iSup_branchIdeal
   obtain ⟨hregZ, hlciZ, hrankZ⟩ := hZ (n + 1) (Nat.succ_le_succ (Nat.zero_le n))
   have := formallyUnramified_normalizationDistinctToAmbient E (n + 1)
   obtain ⟨V, -, hV⟩ :=
-    exists_tupleOpens_cover_fibrePowerDistinctOpens (divisorNormalization E) E.subschemeι ε
+    AlgebraicGeometry.exists_tupleOpens_cover_fibrePowerDistinctOpens (divisorNormalization E) E.subschemeι ε
       hcover hdisj (fun j => (ε j ≫ divisorNormalizationToAmbient E).ker) hiso n
       (normalizationDistinctOpens E (n + 1)) rfl
   obtain ⟨e, he⟩ := hV ⟨t, ht⟩
   replace he : e.hom ≫ (⨆ k, (ε (t k) ≫ divisorNormalizationToAmbient E).ker).subschemeι =
       (V ⟨t, ht⟩).ι ≫ normalizationDistinctToAmbient E (n + 1) := he
   -- the local complete intersection clause
-  have hWlci : IsLocalCompleteIntersectionMorphism
+  have hWlci : AlgebraicGeometry.IsLocalCompleteIntersectionMorphism
       ((V ⟨t, ht⟩).ι ≫ normalizationDistinctToAmbient E (n + 1)) :=
-    isLocalCompleteIntersectionMorphism_comp _ _
-      (isLocalCompleteIntersectionMorphism_of_isOpenImmersion (V ⟨t, ht⟩).ι) hlciZ
-  have hKlci : IsLocalCompleteIntersectionMorphism
+    AlgebraicGeometry.isLocalCompleteIntersectionMorphism_comp _ _
+      (AlgebraicGeometry.isLocalCompleteIntersectionMorphism_of_isOpenImmersion (V ⟨t, ht⟩).ι) hlciZ
+  have hKlci : AlgebraicGeometry.IsLocalCompleteIntersectionMorphism
       (⨆ k, (ε (t k) ≫ divisorNormalizationToAmbient E).ker).subschemeι := by
     have hfac : (⨆ k, (ε (t k) ≫ divisorNormalizationToAmbient E).ker).subschemeι =
         e.inv ≫ (V ⟨t, ht⟩).ι ≫ normalizationDistinctToAmbient E (n + 1) := by
       rw [← he, Iso.inv_hom_id_assoc]
     rw [hfac]
-    exact isLocalCompleteIntersectionMorphism_comp _ _
-      (isLocalCompleteIntersectionMorphism_of_isOpenImmersion e.inv) hWlci
+    exact AlgebraicGeometry.isLocalCompleteIntersectionMorphism_comp _ _
+      (AlgebraicGeometry.isLocalCompleteIntersectionMorphism_of_isOpenImmersion e.inv) hWlci
   refine ⟨hKlci, ?_⟩
   -- the conormal rank clause, transported to the closed immersion of the intersection
   have hUV : V ⟨t, ht⟩ ≤ (normalizationDistinctToAmbient E (n + 1)) ⁻¹ᵁ (⊤ : X.Opens) := by simp
   have : FormallyUnramified
       ((normalizationDistinctToAmbient E (n + 1)).resLE ⊤ (V ⟨t, ht⟩) hUV) :=
     Stacks.Thickenings.formallyUnramified_resLE _ hUV
-  have hres : SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u}
+  have hres : AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u}
       (universalConormalSheaf
         ((normalizationDistinctToAmbient E (n + 1)).resLE ⊤ (V ⟨t, ht⟩) hUV)) (n + 1) :=
-    SheafOfModules.IsFiniteLocallyFreeOfRank.of_iso.{u, u, u}
-      (universalConormalSheafRestrictIso (normalizationDistinctToAmbient E (n + 1)) hUV)
-      ((Scheme.Modules.isFiniteLocallyFreeOfRank_iff _ (n + 1)).mp
-        (Scheme.Modules.IsFiniteLocallyFreeOfRank.restrict (V ⟨t, ht⟩).ι
-          ((Scheme.Modules.isFiniteLocallyFreeOfRank_iff _ (n + 1)).mpr hrankZ)))
+    AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.of_iso.{u, u, u}
+      (AlgebraicGeometry.universalConormalSheafRestrictIso (normalizationDistinctToAmbient E (n + 1)) hUV)
+      ((AlgebraicGeometry.Scheme.Modules.isFiniteLocallyFreeOfRank_iff _ (n + 1)).mp
+        (AlgebraicGeometry.Scheme.Modules.IsFiniteLocallyFreeOfRank.restrict (V ⟨t, ht⟩).ι
+          ((AlgebraicGeometry.Scheme.Modules.isFiniteLocallyFreeOfRank_iff _ (n + 1)).mpr hrankZ)))
   have hsq : IsPullback ((normalizationDistinctToAmbient E (n + 1)).resLE ⊤ (V ⟨t, ht⟩) hUV)
       e.hom (Scheme.Opens.ι (⊤ : X.Opens))
       (⨆ k, (ε (t k) ≫ divisorNormalizationToAmbient E).ker).subschemeι :=
@@ -201,25 +201,25 @@ private theorem lci_regular_spanFinrank_iSup_branchIdeal
   have hinv : ∀ z, e.hom.base (e.inv.base z) = z := fun z => by
     rw [← Scheme.Hom.comp_apply, Iso.inv_hom_id]
     rfl
-  have hfl : SheafOfModules.IsFiniteLocallyFree.{u, u, u}
+  have hfl : AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFree.{u, u, u}
       (universalConormalSheaf
         (⨆ k, (ε (t k) ≫ divisorNormalizationToAmbient E).ker).subschemeι) :=
-    isFiniteLocallyFree_universalConormalSheaf_of_isLocalCompleteIntersection _ hKlci
-  have hKrank : SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u}
+    AlgebraicGeometry.isFiniteLocallyFree_universalConormalSheaf_of_isLocalCompleteIntersection _ hKlci
+  have hKrank : AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u}
       (universalConormalSheaf
         (⨆ k, (ε (t k) ≫ divisorNormalizationToAmbient E).ker).subschemeι) (n + 1) := by
-    refine isFiniteLocallyFreeOfRank_universalConormalSheaf_of_forall_isPullback _ (n + 1) hfl
+    refine AlgebraicGeometry.isFiniteLocallyFreeOfRank_universalConormalSheaf_of_forall_isPullback _ (n + 1) hfl
       fun z => ?_
     exact ⟨(V ⟨t, ht⟩).toScheme, (⊤ : X.Opens).toScheme, _, e.hom,
       Scheme.Opens.ι (⊤ : X.Opens), hsq, e.inv.base z, inferInstance, hinv z, hres⟩
   intro z
-  refine ⟨?_, spanFinrank_ker_stalkMap_eq_of_isFiniteLocallyFreeOfRank_universalConormalSheaf
+  refine ⟨?_, AlgebraicGeometry.spanFinrank_ker_stalkMap_eq_of_isFiniteLocallyFreeOfRank_universalConormalSheaf
     _ (n + 1) hKrank z⟩
   -- the regularity clause, transported pointwise
   obtain ⟨w, rfl⟩ : ∃ w, e.hom.base w = z := ⟨e.inv.base z, hinv z⟩
-  refine (isRegularLocalRing_stalk_iff_of_isOpenImmersion e.hom w).mp ?_
-  refine (isRegularLocalRing_stalk_iff_of_isOpenImmersion (V ⟨t, ht⟩).ι w).mpr ?_
-  exact ((isRegular_iff_regular_stalks (normalizationDistinct E (n + 1))).mp hregZ).2 _
+  refine (AlgebraicGeometry.isRegularLocalRing_stalk_iff_of_isOpenImmersion e.hom w).mp ?_
+  refine (AlgebraicGeometry.isRegularLocalRing_stalk_iff_of_isOpenImmersion (V ⟨t, ht⟩).ι w).mpr ?_
+  exact ((AlgebraicGeometry.isRegular_iff_regular_stalks (normalizationDistinct E (n + 1))).mp hregZ).2 _
 
 /-- **An intersection of branches is cut out by a regular sequence of the expected length.** For
 an injective tuple `t` of `n + 1` branch indices and a point `x` in the support of the supremum of
@@ -239,14 +239,14 @@ private theorem exists_isRegular_ofList_eq_stalk_iSup_branchIdeal
     (hx : x ∈ (⨆ k, (ε (t k) ≫ divisorNormalizationToAmbient E).ker).support) :
     ∃ rs : List (X.presheaf.stalk x), RingTheory.Sequence.IsRegular (X.presheaf.stalk x) rs ∧
       Ideal.ofList rs =
-        IdealSheafData.stalk (⨆ k, (ε (t k) ≫ divisorNormalizationToAmbient E).ker) x ∧
+        AlgebraicGeometry.IdealSheafData.stalk (⨆ k, (ε (t k) ≫ divisorNormalizationToAmbient E).ker) x ∧
       rs.length = n + 1 := by
   obtain ⟨hKlci, hKpt⟩ :=
     lci_regular_spanFinrank_iSup_branchIdeal hE ε hopen hclosed hcover hdisj hiso n t ht
   obtain ⟨z, rfl⟩ := exists_subschemeι_eq_of_mem_support _ hx
   have hkos : IsKoszulRegularImmersion
       (⨆ k, (ε (t k) ≫ divisorNormalizationToAmbient E).ker).subschemeι :=
-    isKoszulRegularImmersion_of_koszul_comp_smooth _ (𝟙 X) (by simpa using hKlci)
+    AlgebraicGeometry.isKoszulRegularImmersion_of_koszul_comp_smooth _ (𝟙 X) (by simpa using hKlci)
   have hregimm : IsRegularImmersion
       (⨆ k, (ε (t k) ≫ divisorNormalizationToAmbient E).ker).subschemeι :=
     (isRegularImmersion_iff_isKoszulRegularImmersion _).mpr hkos
@@ -271,7 +271,7 @@ private theorem exists_span_singleton_eq_stalk_branchIdeal
           ε j ≫ divisorNormalizationToAmbient E)
     (j : Fin m) (x : X) (hx : x ∈ (ε j ≫ divisorNormalizationToAmbient E).ker.support) :
     ∃ g : X.presheaf.stalk x,
-      IdealSheafData.stalk ((ε j ≫ divisorNormalizationToAmbient E).ker) x = Ideal.span {g} := by
+      AlgebraicGeometry.IdealSheafData.stalk ((ε j ≫ divisorNormalizationToAmbient E).ker) x = Ideal.span {g} := by
   have hsub : Subsingleton (Fin (0 + 1)) := by
     simpa using (inferInstance : Subsingleton (Fin 1))
   have hsingle : (⨆ _k : Fin (0 + 1), (ε j ≫ divisorNormalizationToAmbient E).ker) =
@@ -309,22 +309,22 @@ private theorem isRegularLocalRing_and_stalk_eq_prod_take
     IsRegularLocalRing (U.presheaf.stalk x) ∧
       ∃ (rs : List (U.presheaf.stalk x)) (r : ℕ), IsLocalRing.IsSystemOfParameters rs ∧
         Ideal.ofList rs = IsLocalRing.maximalIdeal (U.presheaf.stalk x) ∧ 1 ≤ r ∧
-          r ≤ rs.length ∧ IdealSheafData.stalk E x = Ideal.span {(rs.take r).prod} := by
+          r ≤ rs.length ∧ AlgebraicGeometry.IdealSheafData.stalk E x = Ideal.span {(rs.take r).prod} := by
   classical
-  have : IsReduced E.subscheme := hE.1
+  have : AlgebraicGeometry.IsReduced E.subscheme := hE.1
   obtain ⟨hν, -⟩ := hE.2
-  have : Unramified (divisorNormalization E) := hν
+  have : AlgebraicGeometry.Unramified (divisorNormalization E) := hν
   have : IsLocallyNoetherian E.subscheme :=
     LocallyOfFiniteType.isLocallyNoetherian E.subschemeι
   have hsurj : Surjective (divisorNormalization E) :=
-    Scheme.surjective_normalization E.subscheme
-      (finite_irreducibleComponents_of_isCompact E.subscheme)
+    AlgebraicGeometry.Scheme.surjective_normalization E.subscheme
+      (AlgebraicGeometry.finite_irreducibleComponents_of_isCompact E.subscheme)
   have : ∀ j, IsOpenImmersion (ε j) := hopen
   have : ∀ j, IsClosedImmersion (ε j ≫ divisorNormalizationToAmbient E) := hclosed
   -- a local equation for each branch through `x`
   have hbranch : ∀ j : Fin m, x ∈ (ε j ≫ divisorNormalizationToAmbient E).ker.support →
       ∃ g : U.presheaf.stalk x,
-        IdealSheafData.stalk ((ε j ≫ divisorNormalizationToAmbient E).ker) x =
+        AlgebraicGeometry.IdealSheafData.stalk ((ε j ≫ divisorNormalizationToAmbient E).ker) x =
           Ideal.span {g} :=
     fun j hj =>
       exists_span_singleton_eq_stalk_branchIdeal hE ε hopen hclosed hcover hdisj hiso j x hj
@@ -355,18 +355,18 @@ private theorem isRegularLocalRing_and_stalk_eq_prod_take
     intro j hj
     obtain ⟨k, hk⟩ := (S.orderIsoOfFin hn).surjective ⟨j, hj⟩
     exact ⟨k, congrArg Subtype.val hk⟩
-  have hgt : ∀ k, IdealSheafData.stalk ((ε (t k) ≫ divisorNormalizationToAmbient E).ker) x =
+  have hgt : ∀ k, AlgebraicGeometry.IdealSheafData.stalk ((ε (t k) ≫ divisorNormalizationToAmbient E).ker) x =
       Ideal.span {g (t k)} := fun k => hg (t k) ((hmemS (t k)).1 (htS k))
   -- the stalk of the intersection of those branches is generated by their equations
   have hstalkK :
-      IdealSheafData.stalk (⨆ k, (ε (t k) ≫ divisorNormalizationToAmbient E).ker) x =
+      AlgebraicGeometry.IdealSheafData.stalk (⨆ k, (ε (t k) ≫ divisorNormalizationToAmbient E).ker) x =
         Ideal.ofList (List.ofFn fun k => g (t k)) := by
     rw [idealStalk_iSup_eq_iSup, ofList_ofFn_eq_iSup_span_singleton]
     exact iSup_congr hgt
   have hgmax : ∀ k, g (t k) ∈ IsLocalRing.maximalIdeal (U.presheaf.stalk x) := by
     intro k
-    have hne : IdealSheafData.stalk ((ε (t k) ≫ divisorNormalizationToAmbient E).ker) x ≠ ⊤ := by
-      rw [Ne, IdealSheafData.stalk_eq_top_iff_not_mem_support, not_not]
+    have hne : AlgebraicGeometry.IdealSheafData.stalk ((ε (t k) ≫ divisorNormalizationToAmbient E).ker) x ≠ ⊤ := by
+      rw [Ne, AlgebraicGeometry.IdealSheafData.stalk_eq_top_iff_not_mem_support, not_not]
       exact (hmemS (t k)).1 (htS k)
     refine IsLocalRing.le_maximalIdeal hne ?_
     rw [hgt k]
@@ -382,7 +382,7 @@ private theorem isRegularLocalRing_and_stalk_eq_prod_take
   -- `x` lies in the support of that intersection
   have hxK : x ∈ (⨆ k, (ε (t k) ≫ divisorNormalizationToAmbient E).ker).support := by
     by_contra hcon
-    rw [← IdealSheafData.stalk_eq_top_iff_not_mem_support, hstalkK] at hcon
+    rw [← AlgebraicGeometry.IdealSheafData.stalk_eq_top_iff_not_mem_support, hstalkK] at hcon
     exact (IsLocalRing.maximalIdeal.isMaximal (U.presheaf.stalk x)).ne_top
       (top_le_iff.mp (le_trans (le_of_eq hcon.symm) hfsle))
   -- the branch equations form a regular sequence
@@ -404,7 +404,7 @@ private theorem isRegularLocalRing_and_stalk_eq_prod_take
         ((⨆ k, (ε (t k) ≫ divisorNormalizationToAmbient E).ker).subschemeι.stalkMap_surjective z)
     have h2 : IsRegularLocalRing (U.presheaf.stalk
         ((⨆ k, (ε (t k) ≫ divisorNormalizationToAmbient E).ker).subschemeι z) ⧸
-          IdealSheafData.stalk (⨆ k, (ε (t k) ≫ divisorNormalizationToAmbient E).ker)
+          AlgebraicGeometry.IdealSheafData.stalk (⨆ k, (ε (t k) ≫ divisorNormalizationToAmbient E).ker)
             ((⨆ k, (ε (t k) ≫ divisorNormalizationToAmbient E).ker).subschemeι z)) := by
       have := (hKpt z).1
       rw [← kernel_stalkMap_subscheme_eq_idealStalk _ z]
@@ -424,14 +424,14 @@ private theorem isRegularLocalRing_and_stalk_eq_prod_take
       intro j
       have hle := Scheme.Hom.le_ker_comp (ε j) (divisorNormalizationToAmbient E)
       rwa [show (divisorNormalizationToAmbient E).ker = E from
-        Scheme.IdealSheafData.eq_ker_comp_subschemeι_of_surjective E
+        AlgebraicGeometry.Scheme.IdealSheafData.eq_ker_comp_subschemeι_of_surjective E
           (divisorNormalization E)] at hle
     refine le_antisymm ?_ ?_
     · refine le_span_singleton_prod_of_forall_le hfsreg fun a ha => ?_
       obtain ⟨k, rfl⟩ := List.mem_ofFn.mp ha
-      exact le_trans (IdealSheafData.stalk_mono (hEle (t k)) x)
+      exact le_trans (AlgebraicGeometry.IdealSheafData.stalk_mono (hEle (t k)) x)
         (le_of_eq (hgt k))
-    · rw [Scheme.IdealSheafData.stalk_eq_iInf_of_finite_cover E (divisorNormalization E) ε
+    · rw [AlgebraicGeometry.Scheme.IdealSheafData.stalk_eq_iInf_of_finite_cover E (divisorNormalization E) ε
         hcover x]
       refine le_iInf fun j => ?_
       by_cases hj : j ∈ S
@@ -440,9 +440,9 @@ private theorem isRegularLocalRing_and_stalk_eq_prod_take
           ((ε (t k) ≫ divisorNormalizationToAmbient E).ker) from rfl,
           hgt k]
         exact span_singleton_prod_le (List.mem_ofFn.mpr ⟨k, rfl⟩)
-      · rw [show IdealSheafData.stalk
+      · rw [show AlgebraicGeometry.IdealSheafData.stalk
           ((ε j ≫ divisorNormalization E ≫ E.subschemeι).ker) x = ⊤ from
-            (IdealSheafData.stalk_eq_top_iff_not_mem_support _ x).mpr fun hc =>
+            (AlgebraicGeometry.IdealSheafData.stalk_eq_top_iff_not_mem_support _ x).mpr fun hc =>
               hj ((hmemS j).2 hc)]
         exact le_top
 

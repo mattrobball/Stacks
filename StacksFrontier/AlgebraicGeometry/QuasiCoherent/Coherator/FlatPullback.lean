@@ -46,20 +46,22 @@ quasi-coherent modules are a weak Serre subcategory) and reflects isomorphisms.
 * [Stacks Project, Tag 08D8](https://stacks.math.columbia.edu/tag/08D8)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
 /-- Pullback of `𝒪_Y`-modules along a morphism of schemes, restricted to quasi-coherent
 modules. -/
-public noncomputable def quasicoherentPullback {X Y : Scheme.{u}} (f : X ⟶ Y) :
+public noncomputable def quasicoherentPullback {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y) :
     Scheme.QuasicoherentModules Y ⥤ Scheme.QuasicoherentModules X :=
   ObjectProperty.lift (SheafOfModules.isQuasicoherent X.ringCatSheaf)
-    ((SheafOfModules.isQuasicoherent Y.ringCatSheaf).ι ⋙ Scheme.Modules.pullback f)
+    ((SheafOfModules.isQuasicoherent Y.ringCatSheaf).ι ⋙ AlgebraicGeometry.Scheme.Modules.pullback f)
     (fun M => have := M.property
       Stacks.AlgebraicGeometry.AffineBaseChange.isQuasicoherent_pullback f M.obj)
 
@@ -67,10 +69,10 @@ public noncomputable def quasicoherentPullback {X Y : Scheme.{u}} (f : X ⟶ Y) 
 between pullback and pushforward of all `𝒪`-modules restricts along the fully faithful
 inclusions of the quasi-coherent modules, both restrictions being defined by the respective
 preservation of quasi-coherence. -/
-public noncomputable def quasicoherentPullbackPushforwardAdjunction {X Y : Scheme.{u}}
-    (f : X ⟶ Y) [QuasiCompact f] [QuasiSeparated f] :
+public noncomputable def quasicoherentPullbackPushforwardAdjunction {X Y : AlgebraicGeometry.Scheme.{u}}
+    (f : X ⟶ Y) [AlgebraicGeometry.QuasiCompact f] [AlgebraicGeometry.QuasiSeparated f] :
     quasicoherentPullback f ⊣ quasicoherentPushforward f :=
-  (Scheme.Modules.pullbackPushforwardAdjunction f).restrictFullyFaithful
+  (AlgebraicGeometry.Scheme.Modules.pullbackPushforwardAdjunction f).restrictFullyFaithful
     (SheafOfModules.isQuasicoherent Y.ringCatSheaf).fullyFaithfulι
     (SheafOfModules.isQuasicoherent X.ringCatSheaf).fullyFaithfulι
     ((SheafOfModules.isQuasicoherent X.ringCatSheaf).liftCompιIso _ _).symm
@@ -78,22 +80,22 @@ public noncomputable def quasicoherentPullbackPushforwardAdjunction {X Y : Schem
 
 /-- Pullback restricted to quasi-coherent modules is additive, being a left adjoint between
 additive categories. -/
-public instance quasicoherentPullback_additive {X Y : Scheme.{u}} (f : X ⟶ Y)
-    [QuasiCompact f] [QuasiSeparated f] : (quasicoherentPullback f).Additive :=
+public instance quasicoherentPullback_additive {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y)
+    [AlgebraicGeometry.QuasiCompact f] [AlgebraicGeometry.QuasiSeparated f] : (quasicoherentPullback f).Additive :=
   (quasicoherentPullbackPushforwardAdjunction f).left_adjoint_additive
 
 /-- Pullback of all `𝒪_Y`-modules is right exact, being a left adjoint. -/
-public theorem preservesFiniteColimits_modulesPullback {X Y : Scheme.{u}} (f : X ⟶ Y) :
-    PreservesFiniteColimits (Scheme.Modules.pullback f) := by
-  have : PreservesColimitsOfSize.{0, 0} (Scheme.Modules.pullback f) :=
-    (Scheme.Modules.pullbackPushforwardAdjunction f).leftAdjoint_preservesColimits
+public theorem preservesFiniteColimits_modulesPullback {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y) :
+    PreservesFiniteColimits (AlgebraicGeometry.Scheme.Modules.pullback f) := by
+  have : PreservesColimitsOfSize.{0, 0} (AlgebraicGeometry.Scheme.Modules.pullback f) :=
+    (AlgebraicGeometry.Scheme.Modules.pullbackPushforwardAdjunction f).leftAdjoint_preservesColimits
   infer_instance
 
 /-- **Pullback along a flat morphism is left exact on quasi-coherent modules.**  The inclusion of
 the quasi-coherent modules is exact and reflects isomorphisms, so left exactness is inherited
 from pullback of all modules, which is left exact because `f` is flat. -/
-public theorem quasicoherentPullback_preservesFiniteLimits {X Y : Scheme.{u}} (f : X ⟶ Y)
-    [Flat f] : PreservesFiniteLimits (quasicoherentPullback f) :=
+public theorem quasicoherentPullback_preservesFiniteLimits {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y)
+    [AlgebraicGeometry.Flat f] : PreservesFiniteLimits (quasicoherentPullback f) :=
   @preservesFiniteLimits_of_reflects_of_preserves _ _ _ _ _ _
     (quasicoherentPullback f) (SheafOfModules.isQuasicoherent X.ringCatSheaf).ι
     (@preservesFiniteLimits_of_natIso _ _ _ _ _ _
@@ -105,7 +107,7 @@ public theorem quasicoherentPullback_preservesFiniteLimits {X Y : Scheme.{u}} (f
 /-- **Pullback is right exact on quasi-coherent modules.**  The inclusion of the quasi-coherent
 modules is exact and reflects isomorphisms, so right exactness is inherited from pullback of all
 modules, which is right exact unconditionally. -/
-public theorem quasicoherentPullback_preservesFiniteColimits {X Y : Scheme.{u}} (f : X ⟶ Y) :
+public theorem quasicoherentPullback_preservesFiniteColimits {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y) :
     PreservesFiniteColimits (quasicoherentPullback f) :=
   @preservesFiniteColimits_of_reflects_of_preserves _ _ _ _ _ _
     (quasicoherentPullback f) (SheafOfModules.isQuasicoherent X.ringCatSheaf).ι
@@ -118,3 +120,4 @@ public theorem quasicoherentPullback_preservesFiniteColimits {X Y : Scheme.{u}} 
 end AlgebraicGeometry
 
 end
+end Stacks

@@ -44,10 +44,11 @@ along `θ`. The resulting square commutes on the nose.
 * [Stacks Project, Tag 08M7](https://stacks.math.columbia.edu/tag/08M7)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
-open AlgebraicGeometry (RingedSite RingedToposHom)
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
+open _root_.Stacks.AlgebraicGeometry (RingedSite RingedToposHom)
 open Stacks.Sheaves.ToposPushforward (pushforwardCommRingFunctor inverseImageCommRingFunctor
   commRingImageAdjunction pushforwardCommRingCompIso)
 open Stacks.Sheaves.ToposPullback (pullbackCommRingSheafFunctorId)
@@ -207,3 +208,4 @@ end RelativeBase
 end Deformation.ToposThickening
 
 end
+end Stacks

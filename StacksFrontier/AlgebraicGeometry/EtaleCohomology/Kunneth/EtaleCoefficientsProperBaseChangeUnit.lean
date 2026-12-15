@@ -66,7 +66,7 @@ theorem EtaleCoefficients.isIso_baseChangeMap_app_unit_of_isProper (m : ℕ) [Ne
   obtain ⟨F₁, ⟨e₁⟩⟩ := (etaleModuleForgetAb_zmod_essImage_iff m T F₀).2
     ((EtaleCoefficients.mem_essImage_etaleToSheaf_iff m T F₀).1 ⟨_, ⟨Iso.refl _⟩⟩)
   let K₁ := (DerivedCategory.Plus.singleFunctor (EtaleModules.{u, 0} (ZMod m) T) 0).obj F₁
-  have j : (etaleModuleForgetAb.{u, 0} (ZMod m) T).mapDerivedCategoryPlus.obj K₁ ≅
+  have j : (CategoryTheory.Functor.mapDerivedCategoryPlus (etaleModuleForgetAb.{u, 0} (ZMod m) T)).obj K₁ ≅
       (DerivedCategory.Plus.singleFunctor _ 0).obj F₀ :=
     EtaleCoefficients.mapDerivedCategoryPlusSingleFunctorObjIso _ F₁ ≪≫
       (DerivedCategory.Plus.singleFunctor _ 0).mapIso e₁

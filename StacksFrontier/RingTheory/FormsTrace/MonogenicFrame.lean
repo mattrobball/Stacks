@@ -34,7 +34,7 @@ syntomic; and on a power basis the classifying map sends `g_mono` to `det 1 = 1`
 
 @[expose] public noncomputable section
 
-open AlgebraicGeometry AlgebraicGeometry.FiniteFreeAlgebra Polynomial
+open AlgebraicGeometry _root_.Stacks.AlgebraicGeometry.FiniteFreeAlgebra Polynomial
 
 universe u
 
@@ -86,12 +86,12 @@ variable {d : ℕ} [NeZero d]
 
 /-- **The monogenicity determinant** of a table `m` at `i`: the determinant of the coordinates
 of the powers `e_i ^ k`, `k < d`, of the `i`-th basis vector of its algebra. -/
-def monoDet {R : Type*} [CommRing R] (m : FiniteFreeAlgebra R d) (i : Fin d) : R :=
+def monoDet {R : Type*} [CommRing R] (m : AlgebraicGeometry.FiniteFreeAlgebra R d) (i : Fin d) : R :=
   (Matrix.of fun k l : Fin d => (Carrier.basisVector m i ^ (k : ℕ)) l).det
 
 /-- Coordinates of powers of a basis vector commute with extension of scalars. -/
 theorem map_basisVector_pow_apply {R : Type*} {S : Type*} [CommRing R] [CommRing S]
-    (φ : R →+* S) (m : FiniteFreeAlgebra R d) (i : Fin d) (k : ℕ) (l : Fin d) :
+    (φ : R →+* S) (m : AlgebraicGeometry.FiniteFreeAlgebra R d) (i : Fin d) (k : ℕ) (l : Fin d) :
     φ ((Carrier.basisVector m i ^ k) l) = (Carrier.basisVector (m.map φ) i ^ k) l := by
   induction k generalizing l with
   | zero =>
@@ -103,12 +103,12 @@ theorem map_basisVector_pow_apply {R : Type*} {S : Type*} [CommRing R] [CommRing
       rw [map_sum]
       refine Finset.sum_congr rfl fun b _ => ?_
       rw [map_mul, map_mul, ih, Carrier.basisVector_apply, Carrier.basisVector_apply]
-      simp only [FiniteFreeAlgebra.map_coeff]
+      simp only [map_coeff]
       split <;> simp
 
 /-- The monogenicity determinant commutes with extension of scalars. -/
 theorem map_monoDet {R : Type*} {S : Type*} [CommRing R] [CommRing S] (φ : R →+* S)
-    (m : FiniteFreeAlgebra R d) (i : Fin d) : φ (monoDet m i) = monoDet (m.map φ) i := by
+    (m : AlgebraicGeometry.FiniteFreeAlgebra R d) (i : Fin d) : φ (monoDet m i) = monoDet (m.map φ) i := by
   unfold monoDet
   rw [RingHom.map_det]
   congr 1
@@ -135,7 +135,7 @@ theorem monoDet_ofBasis {R A : Type u} [CommRing R] [CommRing A] [Algebra R A]
 
 /-- **A table with unit monogenicity determinant is syntomic**: the powers of `e_i` form a basis,
 so the algebra is `R[x]/(χ)` for a monic `χ`. -/
-theorem syntomic_of_isUnit_monoDet {R : Type u} [CommRing R] (m : FiniteFreeAlgebra R d)
+theorem syntomic_of_isUnit_monoDet {R : Type u} [CommRing R] (m : AlgebraicGeometry.FiniteFreeAlgebra R d)
     (i : Fin d) (h : IsUnit (monoDet m i)) : Algebra.Syntomic R (Carrier m) := by
   let e := Carrier.basis m
   let v : Fin d → Carrier m := fun k => Carrier.basisVector m i ^ (k : ℕ)
@@ -161,7 +161,7 @@ def monogenicGood : universalRing d :=
   monoDet (tableOfHom (RingHom.id (universalRing d))) 1
 
 /-- The classifying map of a table sends `g_mono` to the monogenicity determinant of the table. -/
-theorem classify_monogenicGood {R : Type*} [CommRing R] (m : FiniteFreeAlgebra R d) :
+theorem classify_monogenicGood {R : Type*} [CommRing R] (m : AlgebraicGeometry.FiniteFreeAlgebra R d) :
     m.classify (monogenicGood d) = monoDet m 1 := by
   rw [monogenicGood, map_monoDet, map_tableOfHom, RingHom.comp_id, tableOfHom_classify]
 

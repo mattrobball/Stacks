@@ -96,12 +96,13 @@ the colimits is therefore that universe as well.
 * [Stacks Project, Tag 03M1](https://stacks.math.columbia.edu/tag/03M1)
 -/
 
+namespace Stacks
 attribute [local instance]
   AlgebraicGeometry.Space.smallEtaleRingedSite_hasWeakSheafify_addCommGrpCat
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsLocallyBijective
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u₁ v₁ u
 
@@ -129,8 +130,9 @@ theorem comp₂_eq {C : Type u₁} [Category.{v₁} C] {X Y Z : C} (f : X ⟶ Y)
 end CategoryTheory
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
   {A : AlgebraicSpaces B S hS}
 
 /-- Transport of the inverse image of modules along an equality of the two morphisms it is taken
@@ -155,7 +157,7 @@ theorem pullbackTransport_eq_modulePullbackEqToHom_app {T X : AlgebraicSpaces B 
 
 /-- **Two commuting squares in a row paste into one.**  This is Mathlib's
 `CategoryTheory.CommSq.vert_comp` with the two composites of the conclusion written out. -/
-theorem _root_.CategoryTheory.comp_naturality₂ {C : Type*} [Category C]
+theorem _root_.Stacks.CategoryTheory.comp_naturality₂ {C : Type*} [Category C]
     {X₁ X₂ X₃ Y₁ Y₂ Y₃ : C} {a : X₁ ⟶ X₂} {b : X₂ ⟶ X₃} {a' : Y₁ ⟶ Y₂} {b' : Y₂ ⟶ Y₃}
     {n₁ : X₁ ⟶ Y₁} {n₂ : X₂ ⟶ Y₂} {n₃ : X₃ ⟶ Y₃}
     (h₁ : n₁ ≫ a' = a ≫ n₂) (h₂ : n₂ ≫ b' = b ≫ n₃) :
@@ -165,7 +167,7 @@ theorem _root_.CategoryTheory.comp_naturality₂ {C : Type*} [Category C]
 /-- **Three commuting squares in a row paste into one**, with both composites of the conclusion
 bracketed to the right, which is the form of a goal normalized by
 `CategoryTheory.Category.assoc`. -/
-theorem _root_.CategoryTheory.comp_naturality₃ {C : Type*} [Category C]
+theorem _root_.Stacks.CategoryTheory.comp_naturality₃ {C : Type*} [Category C]
     {X₁ X₂ X₃ X₄ Y₁ Y₂ Y₃ Y₄ : C} {a : X₁ ⟶ X₂} {b : X₂ ⟶ X₃} {c : X₃ ⟶ X₄}
     {a' : Y₁ ⟶ Y₂} {b' : Y₂ ⟶ Y₃} {c' : Y₃ ⟶ Y₄}
     {n₁ : X₁ ⟶ Y₁} {n₂ : X₂ ⟶ Y₂} {n₃ : X₃ ⟶ Y₃} {n₄ : X₄ ⟶ Y₄}
@@ -176,7 +178,7 @@ theorem _root_.CategoryTheory.comp_naturality₃ {C : Type*} [Category C]
 /-- The transport along the target equation of the composition diagram, followed by the
 reindexing along the first projection of the space of composable pairs, is natural in the
 module: the first two of the five squares of the cocycle condition, pasted. -/
-theorem pasteTransportFirstArrow (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+theorem pasteTransportFirstArrow (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {A : AlgebraicSpaces B S hS} (G : GroupoidInAlgebraicSpaces B S hS A)
     {M N : Modules.{u, u} B S hS G.objects.obj G.objects.property}
     {α : (modulePullback B S hS G.target).obj M ⟶ (modulePullback B S hS G.source).obj M}
@@ -193,7 +195,7 @@ theorem pasteTransportFirstArrow (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.
             (GroupoidInAlgebraicSpaces.firstArrow G)) ≫
         (modulePullback B S hS
           (GroupoidInAlgebraicSpaces.firstArrow G ≫ G.source)).map φ :=
-  comp_naturality₂
+  CategoryTheory.comp_naturality₂
     (pullbackTransport_naturality φ (GroupoidInAlgebraicSpaces.comp_comp_target G))
     (groupoidPullbackTransition_naturality B S hS G φ hφ
       (GroupoidInAlgebraicSpaces.firstArrow G))
@@ -201,7 +203,7 @@ theorem pasteTransportFirstArrow (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.
 /-- The transport along the commuting square of the space of composable pairs, followed by the
 reindexing along its second projection, is natural in the module: the third and fourth of the
 five squares of the cocycle condition, pasted. -/
-theorem pasteTransportSecondArrow (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+theorem pasteTransportSecondArrow (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {A : AlgebraicSpaces B S hS} (G : GroupoidInAlgebraicSpaces B S hS A)
     {M N : Modules.{u, u} B S hS G.objects.obj G.objects.property}
     {α : (modulePullback B S hS G.target).obj M ⟶ (modulePullback B S hS G.source).obj M}
@@ -219,7 +221,7 @@ theorem pasteTransportSecondArrow (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B
             (GroupoidInAlgebraicSpaces.secondArrow G)) ≫
         (modulePullback B S hS
           (GroupoidInAlgebraicSpaces.secondArrow G ≫ G.source)).map φ :=
-  comp_naturality₂
+  CategoryTheory.comp_naturality₂
     (pullbackTransport_naturality φ (GroupoidInAlgebraicSpaces.firstArrow_comp_source G))
     (groupoidPullbackTransition_naturality B S hS G φ hφ
       (GroupoidInAlgebraicSpaces.secondArrow G))
@@ -238,9 +240,9 @@ cocone on one side and through the cocone's own vertex on the other — because 
 then made argument by argument instead of by reducing the composition of the two factors. -/
 theorem pullbackTransport_naturality₂ {T X : AlgebraicSpaces B S hS}
     {M N : Modules.{u, u} B S hS X.obj X.property} (φ : M ⟶ N) {f g : T ⟶ X} (h : f = g) :
-    comp₂ (pullbackTransport M h) ((modulePullback B S hS g).map φ) =
-      comp₂ ((modulePullback B S hS f).map φ) (pullbackTransport N h) := by
-  rw [comp₂_eq, comp₂_eq]
+    CategoryTheory.comp₂ (pullbackTransport M h) ((modulePullback B S hS g).map φ) =
+      CategoryTheory.comp₂ ((modulePullback B S hS f).map φ) (pullbackTransport N h) := by
+  rw [CategoryTheory.comp₂_eq, CategoryTheory.comp₂_eq]
   exact (pullbackTransport_naturality φ h).symm
 
 namespace QuasicoherentModule
@@ -313,8 +315,8 @@ theorem colimitTransition_unit :
   rw [groupoidPullbackTransition_naturality B S hS G (M := (D.obj j).F.obj) (N := c.pt)
       (c.ι.app j) (colimitTransition_ι D c hc j).symm (identityArrow G),
     (D.obj j).unit,
-    ← comp₂_eq (C := Modules.{u, u} B S hS G.objects.obj G.objects.property),
-    ← comp₂_eq (C := Modules.{u, u} B S hS G.objects.obj G.objects.property)]
+    ← CategoryTheory.comp₂_eq (C := Modules.{u, u} B S hS G.objects.obj G.objects.property),
+    ← CategoryTheory.comp₂_eq (C := Modules.{u, u} B S hS G.objects.obj G.objects.property)]
   exact pullbackTransport_naturality₂ (M := (D.obj j).F.obj) (N := c.pt) (c.ι.app j)
     ((identityArrow_comp_target G).trans (identityArrow_comp_source G).symm)
 
@@ -322,7 +324,7 @@ theorem colimitTransition_unit :
 algebraic spaces, with its transition morphism, as a quasi-coherent module on the groupoid.  The
 cocycle and unit conditions hold because `(c ≫ t)^*` and `(e ≫ t)^*` preserve the colimit and
 both sides of each condition are natural in the module. -/
-def colimitModule (hqc : c.pt.IsQuasicoherentOnSite) : QuasicoherentModule B S hS G where
+def colimitModule (hqc : (SheafOfModules.IsQuasicoherentOnSite c.pt)) : QuasicoherentModule B S hS G where
   F := ⟨c.pt, hqc⟩
   alpha := colimitTransition D c hc
   cocycle := colimitTransition_cocycle D c hc
@@ -330,7 +332,7 @@ def colimitModule (hqc : c.pt.IsQuasicoherentOnSite) : QuasicoherentModule B S h
 
 /-- The cocone on a diagram of quasi-coherent modules on a groupoid in algebraic spaces whose
 vertex is the colimit of the underlying modules, with the legs of that colimit. -/
-def liftedColimitCocone (hqc : c.pt.IsQuasicoherentOnSite) : Cocone D where
+def liftedColimitCocone (hqc : (SheafOfModules.IsQuasicoherentOnSite c.pt)) : Cocone D where
   pt := colimitModule D c hc hqc
   ι :=
     { app := fun j =>
@@ -345,27 +347,27 @@ def liftedColimitCocone (hqc : c.pt.IsQuasicoherentOnSite) : Cocone D where
 /-- The underlying module of the colimit quasi-coherent module is the colimit of the underlying
 modules. -/
 @[simp]
-theorem colimitModule_F_obj (hqc : c.pt.IsQuasicoherentOnSite) :
+theorem colimitModule_F_obj (hqc : (SheafOfModules.IsQuasicoherentOnSite c.pt)) :
     (colimitModule D c hc hqc).F.obj = c.pt :=
   rfl
 
 /-- The transition morphism of the colimit quasi-coherent module is
 `AlgebraicGeometry.Space.QuasicoherentModule.colimitTransition`. -/
 @[simp]
-theorem colimitModule_alpha (hqc : c.pt.IsQuasicoherentOnSite) :
+theorem colimitModule_alpha (hqc : (SheafOfModules.IsQuasicoherentOnSite c.pt)) :
     (colimitModule D c hc hqc).alpha = colimitTransition D c hc :=
   rfl
 
 /-- The vertex of the lifted cocone is the colimit quasi-coherent module. -/
 @[simp]
-theorem liftedColimitCocone_pt (hqc : c.pt.IsQuasicoherentOnSite) :
+theorem liftedColimitCocone_pt (hqc : (SheafOfModules.IsQuasicoherentOnSite c.pt)) :
     (liftedColimitCocone D c hc hqc).pt = colimitModule D c hc hqc :=
   rfl
 
 /-- The cocone of `AlgebraicGeometry.Space.QuasicoherentModule.liftedColimitCocone` is a
 colimit: a morphism out of it is a morphism out of the colimit of the underlying modules, and
 such a morphism is compatible with the transitions as soon as it is on every leg. -/
-def liftedColimitCoconeIsColimit (hqc : c.pt.IsQuasicoherentOnSite) :
+def liftedColimitCoconeIsColimit (hqc : (SheafOfModules.IsQuasicoherentOnSite c.pt)) :
     IsColimit (liftedColimitCocone D c hc hqc) where
   desc s :=
     { hom := hc.desc ((QuasicoherentModule.forget G).mapCocone s)
@@ -394,7 +396,7 @@ as the colimit of its underlying modules is quasi-coherent. -/
 theorem hasColimit_of_forget {G : GroupoidInAlgebraicSpaces B S hS A} {J : Type u}
     [Category.{u} J] (D : J ⥤ QuasicoherentModule B S hS G)
     [HasColimit (D ⋙ QuasicoherentModule.forget G)]
-    (hqc : (colimit (D ⋙ QuasicoherentModule.forget G)).IsQuasicoherentOnSite) :
+    (hqc : (SheafOfModules.IsQuasicoherentOnSite (colimit (D ⋙ QuasicoherentModule.forget G)))) :
     HasColimit D :=
   ⟨⟨liftedColimitCocone D _ (colimit.isColimit _) hqc,
     liftedColimitCoconeIsColimit D _ (colimit.isColimit _) hqc⟩⟩
@@ -409,7 +411,7 @@ modules on the small étale ringed site of an algebraic space are cocomplete, an
 quasi-coherent by the arbitrary-colimit clause of Stacks 03M1,
 `AlgebraicGeometry.Space.isClosedUnderColimitsOfShape_quasicoherentSheaves_schemeUniverse`. -/
 @[stacks 077X]
-theorem quasicoherentModule_hasColimits_of_closure (B : BigFppfSite.{u}) (S : Scheme.{u})
+theorem quasicoherentModule_hasColimits_of_closure (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u})
     (hS : B.Contains S) {A : AlgebraicSpaces B S hS}
     (G : GroupoidInAlgebraicSpaces B S hS A) :
     HasColimitsOfSize.{u, u} (QuasicoherentModule B S hS G) :=
@@ -422,3 +424,4 @@ theorem quasicoherentModule_hasColimits_of_closure (B : BigFppfSite.{u}) (S : Sc
 end AlgebraicGeometry.Space
 
 end
+end Stacks

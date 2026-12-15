@@ -115,20 +115,22 @@ them.
 * [Stacks Project, Tag 04JS](https://stacks.math.columbia.edu/tag/04JS)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsLocallyBijective
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Pretriangulated Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.Pretriangulated Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] HasDerivedCategory.standard
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     (F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u) (hF : IsAlgebraicSpace B S hS F)
 
 /-! ### Instances for the `𝒪_X`-modules at the universe of the structure rings
@@ -174,8 +176,8 @@ site is the evaluation of a sheaf of modules followed by forgetting the module s
 underlying function of its value at a morphism is the morphism's own component. -/
 theorem epi_sectionsFunctor_map_of_isQuasicoherentOnSite
     (U : SmallEtale B S hS F) (hU : IsAffineChart B S hS F U)
-    (M N : Modules.{u, u} B S hS F hF) (hM : M.IsQuasicoherentOnSite)
-    (hN : N.IsQuasicoherentOnSite) (f : M ⟶ N) (hf : Epi f) :
+    (M N : Modules.{u, u} B S hS F hF) (hM : (SheafOfModules.IsQuasicoherentOnSite M))
+    (hN : (SheafOfModules.IsQuasicoherentOnSite N)) (f : M ⟶ N) (hf : Epi f) :
     Epi ((Stacks.Cohomology.SiteInverseLimits.sectionsFunctor
       (smallEtaleRingedSite B S hS F hF) U).map f) :=
   (AddCommGrpCat.epi_iff_surjective _).2
@@ -201,12 +203,12 @@ surjection of quasi-coherent modules is surjective on its sections there).  The 
 is the universe of the structure rings"]
 theorem isLimit_cohomology_of_isDerivedLimit_of_epi
     (K : ℕᵒᵖ ⥤ DerivedCategory (Modules.{u, u} B S hS F hF))
-    (hqc : ∀ (n : ℕ) (q : ℤ), ((DerivedCategory.homologyFunctor
-      (Modules.{u, u} B S hS F hF) q).obj (K.obj ⟨n⟩)).IsQuasicoherentOnSite)
+    (hqc : ∀ (n : ℕ) (q : ℤ), (SheafOfModules.IsQuasicoherentOnSite ((DerivedCategory.homologyFunctor
+      (Modules.{u, u} B S hS F hF) q).obj (K.obj ⟨n⟩))))
     (hsurj : ∀ (n : ℕ) (q : ℤ), Epi ((DerivedCategory.homologyFunctor
       (Modules.{u, u} B S hS F hF) q).map (K.map (homOfLE (Nat.le_succ n)).op)))
     (L : DerivedCategory (Modules.{u, u} B S hS F hF))
-    (hL : IsDerivedLimit K L) (q : ℤ) :
+    (hL : CategoryTheory.Pretriangulated.IsDerivedLimit K L) (q : ℤ) :
     ∃ p : L ⟶ ∏ᶜ fun n : ℕ ↦ K.obj ⟨n⟩,
       (∃ δ : (∏ᶜ fun n : ℕ ↦ K.obj ⟨n⟩) ⟶ L⟦(1 : ℤ)⟧,
         Triangle.mk p (Pi.lift fun n : ℕ ↦
@@ -247,15 +249,15 @@ is surjective on its sections there).  The module universe is the universe of th
 rings"]
 theorem isDerivedLimit_single_limit_homology_unconditional
     (K : ℕᵒᵖ ⥤ DerivedCategory (Modules.{u, u} B S hS F hF))
-    (hqc : ∀ (n : ℕ) (q : ℤ), ((DerivedCategory.homologyFunctor
-      (Modules.{u, u} B S hS F hF) q).obj (K.obj ⟨n⟩)).IsQuasicoherentOnSite)
+    (hqc : ∀ (n : ℕ) (q : ℤ), (SheafOfModules.IsQuasicoherentOnSite ((DerivedCategory.homologyFunctor
+      (Modules.{u, u} B S hS F hF) q).obj (K.obj ⟨n⟩))))
     (hsurj : ∀ (n : ℕ) (q : ℤ), Epi ((DerivedCategory.homologyFunctor
       (Modules.{u, u} B S hS F hF) q).map (K.map (homOfLE (Nat.le_succ n)).op)))
     (q : ℤ) :
     ∃ h : HasProduct (fun n : ℕ =>
         ((K ⋙ DerivedCategory.homologyFunctor (Modules.{u, u} B S hS F hF) q) ⋙
           DerivedCategory.singleFunctor (Modules.{u, u} B S hS F hF) 0).obj ⟨n⟩),
-      @IsDerivedLimit (DerivedCategory (Modules.{u, u} B S hS F hF)) _ _ _ _ _ _
+      @CategoryTheory.Pretriangulated.IsDerivedLimit (DerivedCategory (Modules.{u, u} B S hS F hF)) _ _ _ _ _ _
         ((K ⋙ DerivedCategory.homologyFunctor (Modules.{u, u} B S hS F hF) q) ⋙
           DerivedCategory.singleFunctor (Modules.{u, u} B S hS F hF) 0) h
         ((DerivedCategory.singleFunctor (Modules.{u, u} B S hS F hF) 0).obj
@@ -283,8 +285,8 @@ surjection of quasi-coherent modules is surjective on its sections there).  The 
 is the universe of the structure rings"]
 theorem isZero_cohomology_limit_homology_of_isAffineChart_unconditional
     (K : ℕᵒᵖ ⥤ DerivedCategory (Modules.{u, u} B S hS F hF))
-    (hqc : ∀ (n : ℕ) (q : ℤ), ((DerivedCategory.homologyFunctor
-      (Modules.{u, u} B S hS F hF) q).obj (K.obj ⟨n⟩)).IsQuasicoherentOnSite)
+    (hqc : ∀ (n : ℕ) (q : ℤ), (SheafOfModules.IsQuasicoherentOnSite ((DerivedCategory.homologyFunctor
+      (Modules.{u, u} B S hS F hF) q).obj (K.obj ⟨n⟩))))
     (hsurj : ∀ (n : ℕ) (q : ℤ), Epi ((DerivedCategory.homologyFunctor
       (Modules.{u, u} B S hS F hF) q).map (K.map (homOfLE (Nat.le_succ n)).op)))
     (q : ℤ) (U : SmallEtale B S hS F) (hU : IsAffineChart B S hS F U)
@@ -316,8 +318,8 @@ the small étale site (04JS) and a quasi-coherent module has no higher cohomolog
 D(𝒪_X).  The module universe is the universe of the structure rings"]
 theorem isIso_of_isDerivedLimit_truncGETower_ringUniverse
     (E : DerivedCategory (Modules.{u, u} B S hS F hF))
-    (hE : ∀ q : ℤ, ((DerivedCategory.homologyFunctor
-      (Modules.{u, u} B S hS F hF) q).obj E).IsQuasicoherentOnSite)
+    (hE : ∀ q : ℤ, (SheafOfModules.IsQuasicoherentOnSite ((DerivedCategory.homologyFunctor
+      (Modules.{u, u} B S hS F hF) q).obj E)))
     (L : DerivedCategory (Modules.{u, u} B S hS F hF))
     (c : E ⟶ L)
     (p : L ⟶ ∏ᶜ fun n : ℕ ↦ (Stacks.DerivedLimit.truncGETower
@@ -341,3 +343,4 @@ theorem isIso_of_isDerivedLimit_truncGETower_ringUniverse
 end AlgebraicGeometry.Space
 
 end
+end Stacks

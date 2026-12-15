@@ -64,9 +64,10 @@ chosen pushout square, so they are introduced with `let` and `have` below.
   under extension of the base field.
 -/
 
+namespace Stacks
 @[expose] public section
 
-open Algebra TensorProduct
+open _root_.Algebra _root_.TensorProduct _root_.Algebra.TensorProduct
 
 namespace Algebra
 
@@ -236,3 +237,4 @@ theorem isSmoothAt_iff_isSmoothAt_of_isPushout_of_flat (R A R' A' : Type*) [Comm
 end Algebra
 
 end
+end Stacks

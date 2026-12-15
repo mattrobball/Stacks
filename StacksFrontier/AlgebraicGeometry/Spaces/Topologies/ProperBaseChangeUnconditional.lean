@@ -45,20 +45,22 @@ The derived form of Stacks 0DGD, part (3), is
 * [Stacks Project, Tag 0DGD](https://stacks.math.columbia.edu/tag/0DGD)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- **Stacks 0A3U**, in the form taken by the statements conditional on it: for every cartesian
 square of schemes whose right-hand side is proper, the base change map `g⁻¹ f_* ⟶ f'_* (g')⁻¹`
 of sheaves of sets on the small étale sites is an isomorphism. -/
 theorem isIso_smallEtaleSetBaseChange_of_isProper_forall
-    {X X' Y Y' : Scheme.{u}} (f : X ⟶ Y) (g : Y' ⟶ Y) (g' : X' ⟶ X) (f' : X' ⟶ Y')
-    (sq : IsPullback g' f' f g) (hf : IsProper f) :
+    {X X' Y Y' : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y) (g : Y' ⟶ Y) (g' : X' ⟶ X) (f' : X' ⟶ Y')
+    (sq : IsPullback g' f' f g) (hf : AlgebraicGeometry.IsProper f) :
     IsIso (Stacks.EtaleCohomology.smallEtaleSetBaseChange.{u, 0} g' f' f g sq.w) :=
   Stacks.EtaleCohomology.isIso_smallEtaleSetBaseChange_of_isProper f g g' f' sq
 
@@ -68,14 +70,14 @@ on the small étale site of `Y` to its canonical descent datum along `f` is an e
 @[sga "4 VIII 9.4"]
 theorem smallEtaleSheafInverseImageDescentFunctor_isEquivalence_of_surjective_proper
     (B : BigEtaleSite.{u}) {X Y : B.Scheme} (f : X ⟶ Y)
-    [Surjective (B.inclusion.map f)] [IsProper (B.inclusion.map f)] :
+    [AlgebraicGeometry.Surjective (B.inclusion.map f)] [AlgebraicGeometry.IsProper (B.inclusion.map f)] :
     (smallEtaleSheafInverseImageDescentFunctor B f).IsEquivalence :=
   smallEtaleSheafInverseImageDescentFunctor_isEquivalence_of_surjective_proper_of_properBaseChange
     B f isIso_smallEtaleSetBaseChange_of_isProper_forall
 
 namespace Space
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **The spaces-étale inverse images form a prestack along proper surjections of representable
 algebraic spaces**: for every proper surjection of schemes of the big fppf site of `S`, the
@@ -105,7 +107,7 @@ end Space
 
 namespace BigEtaleSpaceSite
 
-variable {S : Scheme.{u}} (T : BigEtaleSpaceSite S)
+variable {S : AlgebraicGeometry.Scheme.{u}} (T : BigEtaleSpaceSite S)
 
 /-- **Stacks 0DGD, part (1), as invertibility of the base change map.** For a proper morphism
 `f : Y ⟶ X` of algebraic spaces of the big étale site, the canonical map
@@ -142,3 +144,4 @@ end BigEtaleSpaceSite
 end AlgebraicGeometry
 
 end
+end Stacks

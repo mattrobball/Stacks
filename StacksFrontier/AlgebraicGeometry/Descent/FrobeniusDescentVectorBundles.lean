@@ -29,13 +29,15 @@ reduced to the case of `Y` of finite type over a field by absolute Noetherian ap
 * [Stacks Project, Tag 0EXH](https://stacks.math.columbia.edu/tag/0EXH)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory Stacks.Frobenius
+open _root_.CategoryTheory Stacks.Frobenius
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- **Descent of vector bundles in positive characteristic** (Stacks Tag 0EXH). Let `p` be a
 prime, `Y` a quasi-compact quasi-separated scheme over `𝐅_p` and `f : X ⟶ Y` a proper surjective
@@ -46,17 +48,17 @@ morphism of finite presentation with geometrically connected fibres. Then the pu
 pullback `F^{n,*}ℰ` is the pullback of a finite locally free `𝒪_Y`-module. -/
 @[stacks 0EXH]
 theorem frobeniusColimitVectModelPullback_full_faithful_and_descends (p : ℕ) [Fact p.Prime]
-    {X Y : Scheme.{u}} (hY : IsInCharacteristic Y p) (f : X ⟶ Y) [CompactSpace Y]
-    [QuasiSeparatedSpace Y] [IsProper f] [Surjective f] [LocallyOfFinitePresentation f]
-    [GeometricallyConnected f] :
+    {X Y : AlgebraicGeometry.Scheme.{u}} (hY : IsInCharacteristic Y p) (f : X ⟶ Y) [CompactSpace Y]
+    [QuasiSeparatedSpace Y] [AlgebraicGeometry.IsProper f] [AlgebraicGeometry.Surjective f] [AlgebraicGeometry.LocallyOfFinitePresentation f]
+    [AlgebraicGeometry.GeometricallyConnected f] :
     ((frobeniusColimitVectModelPullback f p (isInCharacteristic_of_hom f p hY) hY).Full ∧
       (frobeniusColimitVectModelPullback f p (isInCharacteristic_of_hom f p hY) hY).Faithful) ∧
-    ∀ E : X.Vect,
+    ∀ E : (AlgebraicGeometry.Scheme.Vect X),
       (∀ y : Y, ∃ n r : ℕ, Nonempty
-        ((Scheme.Modules.pullback ((f.fiber y).reductionι ≫ f.fiberι y)).obj
+        ((AlgebraicGeometry.Scheme.Modules.pullback ((AlgebraicGeometry.Scheme.reductionι (f.fiber y)) ≫ f.fiberι y)).obj
             ((frobeniusPullbackIter X p (isInCharacteristic_of_hom f p hY) n).obj E).obj ≅
           SheafOfModules.free (ULift.{u} (Fin r)))) →
-      ∃ (n : ℕ) (G : Y.Vect), Nonempty
+      ∃ (n : ℕ) (G : (AlgebraicGeometry.Scheme.Vect Y)), Nonempty
         ((frobeniusPullbackIter X p (isInCharacteristic_of_hom f p hY) n).obj E ≅
           (Scheme.Vect.pullback f).obj G) :=
   ⟨frobeniusColimitVectModelPullback_full_faithful f p _ hY, fun E hE ↦
@@ -68,3 +70,4 @@ theorem frobeniusColimitVectModelPullback_full_faithful_and_descends (p : ℕ) [
 end AlgebraicGeometry
 
 end
+end Stacks

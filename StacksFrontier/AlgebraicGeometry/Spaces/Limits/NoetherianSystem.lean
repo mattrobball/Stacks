@@ -40,20 +40,22 @@ scheme in the site is a parameter.
 * [Stacks Project, Tag 0CNM](https://stacks.math.columbia.edu/tag/0CNM)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe v u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 /-- **Stacks 0CP6.** A directed inverse system of Noetherian algebraic spaces
 over a scheme `S` with affine transition morphisms, equipped with a chosen limiting cone whose
 point is again an algebraic space. -/
 @[stacks 0CP6]
-structure NoetherianLimitSystem (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
-    (hZ : B.Contains (⊤_ Scheme.{u})) (I : Type v) [Preorder I] [Nonempty I]
+structure NoetherianLimitSystem (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
+    (hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u})) (I : Type v) [Preorder I] [Nonempty I]
     [IsDirected I (· ≤ ·)] where
   /-- The inverse system `(B_i)` of presheaves on the big fppf site over `S`. -/
   system : Iᵒᵖ ⥤ ((BigFppfOver B S hS)ᵒᵖ ⥤ Type u)
@@ -74,3 +76,4 @@ structure NoetherianLimitSystem (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.C
 end AlgebraicGeometry.Space
 
 end
+end Stacks

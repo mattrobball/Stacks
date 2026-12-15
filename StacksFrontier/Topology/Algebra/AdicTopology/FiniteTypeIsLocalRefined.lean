@@ -30,12 +30,13 @@ presentations of the source and the target, and satisfies the locality axioms.
   finite type is a local property.
 -/
 
+namespace Stacks
 @[expose] public section
 
 namespace TopologicalRing
 
 open Filter
-open scoped TensorProduct
+open scoped _root_.TensorProduct
 
 /-! ### Topological finite type across a commuting square -/
 
@@ -176,3 +177,4 @@ end Local
 end TopologicalRing
 
 end
+end Stacks

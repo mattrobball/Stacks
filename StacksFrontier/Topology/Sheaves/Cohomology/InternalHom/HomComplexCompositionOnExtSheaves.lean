@@ -71,16 +71,16 @@ of Stacks 0A91 to the composition morphism of derived internal Homs of Stacks 0A
 hypothesis on the three complexes. -/
 theorem strictlyPerfectHomComparison_derivedSheafHomComposition
     (K L M : CochainComplex (StructureSheafModules Rc) ℤ) :
-    RingedSite.derivedTensorMap (ringedSite Rc) (canonicalDerivedTensorProduct (ringedSite Rc))
-          (RingedSite.strictlyPerfectHomComparison (ringedSite Rc) (derivedInternalHom Rc) L M)
-          (RingedSite.strictlyPerfectHomComparison (ringedSite Rc)
+    AlgebraicGeometry.RingedSite.derivedTensorMap (ringedSite Rc) (canonicalDerivedTensorProduct (ringedSite Rc))
+          (AlgebraicGeometry.RingedSite.strictlyPerfectHomComparison (ringedSite Rc) (derivedInternalHom Rc) L M)
+          (AlgebraicGeometry.RingedSite.strictlyPerfectHomComparison (ringedSite Rc)
             (derivedInternalHom Rc) K L) ≫
         derivedSheafHomComposition Rc (DerivedCategory.Q.obj K) (DerivedCategory.Q.obj L)
           (DerivedCategory.Q.obj M) =
-      RingedSite.homComplexDerivedComposition (ringedSite Rc)
+      AlgebraicGeometry.RingedSite.homComplexDerivedComposition (ringedSite Rc)
           (canonicalDerivedTensorProduct (ringedSite Rc)) K L M ≫
-        RingedSite.strictlyPerfectHomComparison (ringedSite Rc) (derivedInternalHom Rc) K M :=
-  RingedSite.strictlyPerfectHomComparison_composition (ringedSite Rc)
+        AlgebraicGeometry.RingedSite.strictlyPerfectHomComparison (ringedSite Rc) (derivedInternalHom Rc) K M :=
+  AlgebraicGeometry.RingedSite.strictlyPerfectHomComparison_composition (ringedSite Rc)
     (canonicalDerivedTensorProduct (ringedSite Rc)) (derivedInternalHom Rc) K L M
 
 /-- **The composition of Ext sheaves is the naive composition read through the comparison.** The
@@ -90,24 +90,24 @@ composition morphism of internal Hom complexes of Stacks 0A91. -/
 theorem strictlyPerfectHomComparison_derivedSheafExtComposition
     (K L M : CochainComplex (StructureSheafModules Rc) ℤ) (n : ℤ) :
     (DerivedCategory.homologyFunctor (StructureSheafModules Rc) n).map
-          (RingedSite.derivedTensorMap (ringedSite Rc)
+          (AlgebraicGeometry.RingedSite.derivedTensorMap (ringedSite Rc)
             (canonicalDerivedTensorProduct (ringedSite Rc))
-            (RingedSite.strictlyPerfectHomComparison (ringedSite Rc)
+            (AlgebraicGeometry.RingedSite.strictlyPerfectHomComparison (ringedSite Rc)
               (derivedInternalHom Rc) L M)
-            (RingedSite.strictlyPerfectHomComparison (ringedSite Rc)
+            (AlgebraicGeometry.RingedSite.strictlyPerfectHomComparison (ringedSite Rc)
               (derivedInternalHom Rc) K L)) ≫
         derivedSheafExtComposition Rc (DerivedCategory.Q.obj K) (DerivedCategory.Q.obj L)
           (DerivedCategory.Q.obj M) n =
       (DerivedCategory.homologyFunctor (StructureSheafModules Rc) n).map
-          (RingedSite.homComplexDerivedComposition (ringedSite Rc)
+          (AlgebraicGeometry.RingedSite.homComplexDerivedComposition (ringedSite Rc)
             (canonicalDerivedTensorProduct (ringedSite Rc)) K L M) ≫
         (DerivedCategory.homologyFunctor (StructureSheafModules Rc) n).map
-          (RingedSite.strictlyPerfectHomComparison (ringedSite Rc)
+          (AlgebraicGeometry.RingedSite.strictlyPerfectHomComparison (ringedSite Rc)
             (derivedInternalHom Rc) K M) := by
   have hmap := (DerivedCategory.homologyFunctor (StructureSheafModules Rc) n).map_comp
-    (RingedSite.derivedTensorMap (ringedSite Rc) (canonicalDerivedTensorProduct (ringedSite Rc))
-      (RingedSite.strictlyPerfectHomComparison (ringedSite Rc) (derivedInternalHom Rc) L M)
-      (RingedSite.strictlyPerfectHomComparison (ringedSite Rc) (derivedInternalHom Rc) K L))
+    (AlgebraicGeometry.RingedSite.derivedTensorMap (ringedSite Rc) (canonicalDerivedTensorProduct (ringedSite Rc))
+      (AlgebraicGeometry.RingedSite.strictlyPerfectHomComparison (ringedSite Rc) (derivedInternalHom Rc) L M)
+      (AlgebraicGeometry.RingedSite.strictlyPerfectHomComparison (ringedSite Rc) (derivedInternalHom Rc) K L))
     (derivedSheafHomComposition Rc (DerivedCategory.Q.obj K) (DerivedCategory.Q.obj L)
       (DerivedCategory.Q.obj M))
   exact hmap.symm.trans ((congrArg

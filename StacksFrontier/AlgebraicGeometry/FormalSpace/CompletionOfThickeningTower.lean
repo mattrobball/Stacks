@@ -69,15 +69,17 @@ two factorizations through stages `n ≤ m` differ by the transition `Y n ⟶ Y 
 * [Stacks Project, Tag 0AIX](https://stacks.math.columbia.edu/tag/0AIX)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.FormalSpace
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-! ### Supported sections of a represented presheaf -/
 
@@ -117,7 +119,7 @@ isomorphism: the inclusion is injective, and it is locally surjective because th
 form a dense subsite (Stacks 021V). -/
 theorem isIso_plusPlusSheaf_map_homOfLe_of_isAffine
     {F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type (u + 1)} {P Q : Subfunctor F} (hle : P ≤ Q)
-    (H : ∀ U : BigFppfOver B S hS, IsAffine ((BigFppfOver.toScheme B S hS).obj U) →
+    (H : ∀ U : BigFppfOver B S hS, AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj U) →
       ∀ s ∈ Q.obj (op U), s ∈ P.obj (op U)) :
     IsIso ((plusPlusSheaf (BigFppfOver.topology B S hS) (Type (u + 1))).map
       (Subfunctor.homOfLe hle)) := by
@@ -132,7 +134,7 @@ theorem isIso_plusPlusSheaf_map_homOfLe_of_isAffine
     refine (BigFppfOver.topology B S hS).superset_covering ?_
       (Functor.is_cover_of_isCoverDense (BigAffineFppf.inclusion B S hS) _ U)
     rintro V k ⟨⟨W₀, lift, map₀, hfac⟩⟩
-    have hW : IsAffine ((BigFppfOver.toScheme B S hS).obj
+    have hW : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj
         ((BigAffineFppf.inclusion B S hS).obj W₀)) :=
       BigAffineFppf.isAffine_toScheme_obj B S hS W₀
     set t₀ := Q.toFunctor.map map₀.op s
@@ -214,7 +216,7 @@ structure IsCofinalTower (ι : ∀ n, Y n ⟶ X) (T : Set ((BigFppfOver.toScheme
   mem (n : ℕ) (y : (BigFppfOver.toScheme B S hS).obj (Y n)) :
     (BigFppfOver.toScheme B S hS).map (ι n) y ∈ T
   /-- A morphism from an affine object into `X` with image in `T` factors through some stage. -/
-  exists_lift (V : BigFppfOver B S hS) (hV : IsAffine ((BigFppfOver.toScheme B S hS).obj V))
+  exists_lift (V : BigFppfOver B S hS) (hV : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj V))
     (g : V ⟶ X) (hg : ∀ x, (BigFppfOver.toScheme B S hS).map g x ∈ T) :
     ∃ n, ∃ h : V ⟶ Y n, h ≫ ι n = g
 
@@ -247,7 +249,7 @@ theorem towerSubfunctor_le {ι : ∀ n, Y n ⟶ X} {T : Set ((BigFppfOver.toSche
   change Space.HasImageIn B S hS (yoneda.obj X) _ U.unop f.down
   rw [hasImageIn_supportedPoints_iff_forall_mem, ← hh]
   intro x
-  rw [Functor.map_comp, Scheme.Hom.comp_apply]
+  rw [Functor.map_comp, AlgebraicGeometry.Scheme.Hom.comp_apply]
   exact hmem n _
 
 /-- The fppf sheafification of the tower subfunctor. -/
@@ -278,7 +280,7 @@ scheme of `X` be locally Noetherian and `J` an ideal sheaf on it. A tower of mon
 `ι n : Y n ⟶ X` landing in the support of `J`, such that every closed subscheme `V(J ^ k)`
 factors through some stage, is a cofinal tower for `(X, |J|)`. -/
 theorem isCofinalTower_of_idealSheafData
-    [IsLocallyNoetherian ((BigFppfOver.toScheme B S hS).obj X)]
+    [AlgebraicGeometry.IsLocallyNoetherian ((BigFppfOver.toScheme B S hS).obj X)]
     (J : ((BigFppfOver.toScheme B S hS).obj X).IdealSheafData) {ι : ∀ n, Y n ⟶ X}
     (hmono : ∀ n, Mono ((BigFppfOver.toScheme B S hS).map (ι n)))
     (hcomm : ∀ n, t n ≫ ι (n + 1) = ι n)
@@ -315,11 +317,11 @@ theorem isCofinalTower_of_isPullback {Z : BigFppfOver B S hS} (p : X ⟶ Z)
   comm := hcomm
   mem n y := by
     change ((BigFppfOver.toScheme B S hS).map p) ((BigFppfOver.toScheme B S hS).map (ι n) y) ∈ T₀
-    rw [← Scheme.Hom.comp_apply, (hpb n).w, Scheme.Hom.comp_apply]
+    rw [← AlgebraicGeometry.Scheme.Hom.comp_apply, (hpb n).w, AlgebraicGeometry.Scheme.Hom.comp_apply]
     exact h₀.mem n _
   exists_lift V hV g hg := by
     obtain ⟨n, h, hh⟩ := h₀.exists_lift V hV (g ≫ p) (fun x => by
-      rw [Functor.map_comp, Scheme.Hom.comp_apply]
+      rw [Functor.map_comp, AlgebraicGeometry.Scheme.Hom.comp_apply]
       exact hg x)
     refine ⟨n, exists_hom_comp_eq_of_toScheme (ι n) g ((hpb n).lift
       ((BigFppfOver.toScheme B S hS).map g) ((BigFppfOver.toScheme B S hS).map h) ?_) ?_⟩
@@ -331,9 +333,9 @@ site with underlying scheme identified with `Spec A`, `A` Noetherian, and `I ⊆
 whose stages are, compatibly with that identification, the closed immersions
 `Spec (A ⧸ I ^ (n + 1)) ⟶ Spec A` is a cofinal tower for `(Z, V(I))`. -/
 theorem isCofinalTower_of_specMap_quotient_pow {A : CommRingCat.{u}} [IsNoetherianRing A]
-    (eX : (BigFppfOver.toScheme B S hS).obj X ≅ Spec A) (I : Ideal A) {ι : ∀ n, Y n ⟶ X}
-    (hY : ∀ n, ∃ e : (BigFppfOver.toScheme B S hS).obj (Y n) ≅ Spec (.of (A ⧸ I ^ (n + 1))),
-      e.hom ≫ Spec.map (CommRingCat.ofHom (Ideal.Quotient.mk _)) ≫ eX.inv =
+    (eX : (BigFppfOver.toScheme B S hS).obj X ≅ AlgebraicGeometry.Spec A) (I : Ideal A) {ι : ∀ n, Y n ⟶ X}
+    (hY : ∀ n, ∃ e : (BigFppfOver.toScheme B S hS).obj (Y n) ≅ AlgebraicGeometry.Spec (.of (A ⧸ I ^ (n + 1))),
+      e.hom ≫ AlgebraicGeometry.Spec.map (CommRingCat.ofHom (Ideal.Quotient.mk _)) ≫ eX.inv =
         (BigFppfOver.toScheme B S hS).map (ι n))
     (hcomm : ∀ n, t n ≫ ι (n + 1) = ι n) :
     IsCofinalTower t ι (eX.hom ⁻¹' PrimeSpectrum.zeroLocus (I : Set A)) where
@@ -345,8 +347,8 @@ theorem isCofinalTower_of_specMap_quotient_pow {A : CommRingCat.{u}} [IsNoetheri
   mem n y := by
     obtain ⟨e, he⟩ := hY n
     change eX.hom ((BigFppfOver.toScheme B S hS).map (ι n) y) ∈ PrimeSpectrum.zeroLocus (I : Set A)
-    rw [← he, ← Scheme.Hom.comp_apply, Category.assoc, Category.assoc, Iso.inv_hom_id,
-      Category.comp_id, Scheme.Hom.comp_apply]
+    rw [← he, ← AlgebraicGeometry.Scheme.Hom.comp_apply, Category.assoc, Category.assoc, Iso.inv_hom_id,
+      Category.comp_id, AlgebraicGeometry.Scheme.Hom.comp_apply]
     intro a ha
     change Ideal.Quotient.mk (I ^ (n + 1)) a ∈ (e.hom y).asIdeal
     apply (e.hom y).isPrime.mem_of_pow_mem (n + 1)
@@ -545,3 +547,4 @@ end Comparison
 end AlgebraicGeometry.FormalSpace
 
 end
+end Stacks

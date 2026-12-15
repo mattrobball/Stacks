@@ -42,6 +42,7 @@ Let `f : X ⟶ Y` be a quasi-compact and quasi-separated morphism of algebraic s
 * [Stacks Project, Tag 08GW](https://stacks.math.columbia.edu/tag/08GW)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.isTriangulated_quasicoherentDerivedCategory
 attribute [local instance] AlgebraicGeometry.Space.modulePushforward_additive
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
@@ -49,12 +50,13 @@ attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsL
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite Pretriangulated
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite Pretriangulated
 open CategoryTheory.PushforwardMayerVietoris
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] HasDerivedCategory.standard
 
@@ -64,15 +66,15 @@ attribute [local instance] etaleModulePullback_additive
 attribute [local instance] hasProductsOfShape_nat_modules_ringUniverse
   enoughInjectives_modules_ringUniverse isGrothendieckAbelian_modules_ringUniverse
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- The direct image of modules along `g` carries every K-injective complex of `𝒪_W`-modules with
 quasi-coherent cohomology sheaves to a complex with quasi-coherent cohomology sheaves. -/
 def PreservesQuasicoherentCohomology {W Y : AlgebraicSpaces B S hS} (g : W ⟶ Y) : Prop :=
   ∀ I : CochainComplex (Modules.{u, u} B S hS W.obj W.property) ℤ, I.IsKInjective →
-    (∀ q : ℤ, (I.homology q).IsQuasicoherentOnSite) → ∀ q : ℤ,
-      ((((modulePushforward B S hS g).mapHomologicalComplex (ComplexShape.up ℤ)).obj I).homology
-        q).IsQuasicoherentOnSite
+    (∀ q : ℤ, (SheafOfModules.IsQuasicoherentOnSite (I.homology q))) → ∀ q : ℤ,
+      (SheafOfModules.IsQuasicoherentOnSite ((((modulePushforward B S hS g).mapHomologicalComplex (ComplexShape.up ℤ)).obj I).homology
+        q))
 
 /-! ### Étale pullbacks and pushforwards of K-injective complexes -/
 
@@ -81,9 +83,9 @@ complex. -/
 theorem isQuasicoherentOnSite_homology_etaleModulePullback {W Z : AlgebraicSpaces B S hS}
     (j : W ⟶ Z) (hj : IsEtale B S hS j.hom)
     (I : CochainComplex (Modules.{u, u} B S hS Z.obj Z.property) ℤ)
-    (hqc : ∀ q : ℤ, (I.homology q).IsQuasicoherentOnSite) (q : ℤ) :
-    ((((etaleModulePullback.{u, u} B S hS j hj).mapHomologicalComplex
-      (ComplexShape.up ℤ)).obj I).homology q).IsQuasicoherentOnSite :=
+    (hqc : ∀ q : ℤ, (SheafOfModules.IsQuasicoherentOnSite (I.homology q))) (q : ℤ) :
+    (SheafOfModules.IsQuasicoherentOnSite ((((etaleModulePullback.{u, u} B S hS j hj).mapHomologicalComplex
+      (ComplexShape.up ℤ)).obj I).homology q)) :=
   SheafOfModules.IsQuasicoherentOnSite.of_iso ((I.sc q).mapHomologyIso
       (etaleModulePullback.{u, u} B S hS j hj)).symm
     (isQuasicoherentOnSite_etaleModulePullback B S hS j hj _ (hqc q))
@@ -121,7 +123,7 @@ category lies in `D_QCoh`. -/
 theorem qcohDerived_Q_obj_iff {Y : AlgebraicSpaces B S hS}
     (K : CochainComplex (Modules.{u, u} B S hS Y.obj Y.property) ℤ) :
     QcohDerived B S hS Y (DerivedCategory.Q.obj K) ↔
-      ∀ q : ℤ, (K.homology q).IsQuasicoherentOnSite :=
+      ∀ q : ℤ, (SheafOfModules.IsQuasicoherentOnSite (K.homology q)) :=
   ⟨fun h q => SheafOfModules.IsQuasicoherentOnSite.of_iso
       ((DerivedCategory.homologyFunctorFactors _ q).app K) (h q),
     fun h q => SheafOfModules.IsQuasicoherentOnSite.of_iso
@@ -250,7 +252,7 @@ theorem preservesQuasicoherentCohomology_of_isAffineHom {W Y : AlgebraicSpaces B
 attribute [-instance] CategoryTheory.Limits.Types.instHasPushoutsType in
 /-- If `X₀` is quasi-compact and quasi-separated and `Y₀` is affine, the direct image along any
 `f₀ : X₀ ⟶ Y₀` preserves quasi-coherence of the cohomology of K-injective complexes. -/
-theorem preservesQuasicoherentCohomology_of_isAffineSpace (hZ : B.Contains (⊤_ Scheme.{u}))
+theorem preservesQuasicoherentCohomology_of_isAffineSpace (hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u}))
     {X₀ Y₀ : AlgebraicSpaces B S hS} (f₀ : X₀ ⟶ Y₀) (hY₀ : IsAffineSpace B S hS Y₀.obj)
     (hqc : IsQuasiCompactSpace B S hS X₀.obj) (hqs : IsAbsolutelyQuasiSeparated B S hS hZ X₀.obj) :
     PreservesQuasicoherentCohomology B S hS f₀ := by
@@ -389,3 +391,4 @@ end Derived
 end AlgebraicGeometry.Space
 
 end
+end Stacks

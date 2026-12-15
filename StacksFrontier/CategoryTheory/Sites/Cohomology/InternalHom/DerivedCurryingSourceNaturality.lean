@@ -31,9 +31,10 @@ followed by the evaluation `RSheafHom(B, Z) ⊗^L_O B ⟶ Z`; this file records 
 * [Stacks Project, Tag 08JA](https://stacks.math.columbia.edu/tag/08JA)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits AlgebraicGeometry Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.AlgebraicGeometry Opposite
 open Stacks.Cohomology.ModuleSections
 
 namespace AlgebraicGeometry.RingedSite
@@ -91,3 +92,4 @@ theorem tensor_evaluation_derivedCurryHomEquiv_symm
 end AlgebraicGeometry.RingedSite
 
 end
+end Stacks

@@ -24,12 +24,13 @@ isomorphism. So the class on `X_T` of the trivial lift is zero.
 * [Stacks Project, Tag 08KB](https://stacks.math.columbia.edu/tag/08KB)
 -/
 
+namespace Stacks
 attribute [local instance]
   AlgebraicGeometry.Space.additive_smallEtaleRingedToposHom_pushforwardModules
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe e u
 
@@ -40,10 +41,11 @@ attribute [local instance 10000]
   AlgebraicGeometry.Space.smallEtaleRingedTopos_hasSheafCompose_forget₂_commRingCat
 
 namespace AlgebraicGeometry.Space.CoherentSituation
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] pointTopology
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S} {D : CoherentSituation B S hS}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S} {D : CoherentSituation B S hS}
 
 /-- **`ξ` as a lift of itself has an invertible reduction**: the unit of the inverse image along
 `X_{𝟙}`, which is isomorphic to the identity (`CoherentSituation.idComparison`), followed by the
@@ -166,3 +168,4 @@ theorem thickeningLiftExtClass_trivial :
 end AlgebraicGeometry.Space.CoherentSituation
 
 end
+end Stacks

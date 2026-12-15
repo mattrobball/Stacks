@@ -37,9 +37,10 @@ carried as hypotheses.
 * [Stacks Project, Tag 0FZE](https://stacks.math.columbia.edu/tag/0FZE)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory TopologicalSpace
+open _root_.CategoryTheory _root_.TopologicalSpace
 open Stacks.AlgebraicGeometry.BirationalCurveFinite
 open Stacks.AlgebraicGeometry.ComponentDegrees
 open Stacks.AlgebraicGeometry.CurveEulerBridge
@@ -48,6 +49,7 @@ open Stacks.SheafOfModules.TensorStalkRingedSpace
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- **[Stacks, Tag 0AYU], the "more generally" statement, with no hypothesis beyond the tag's
 own.** Let `k` be a field and let `g : X' ⟶ X` be a morphism over `k` between schemes proper
@@ -64,15 +66,15 @@ the projection formula at `g` are proved there rather than carried. -/
 @[stacks 0AYU "the 'more generally' statement, with no hypothesis beyond the tag's own",
   sga "6 X 4.4" "special case"]
 theorem curveDegree_pullback_eq_of_bijOn_genericPointsOne_of_isProper (k : Type u) [Field k]
-    {X' X : Scheme.{u}} (p' : X' ⟶ Spec (.of k)) (p : X ⟶ Spec (.of k))
-    [IsProper p'] [IsProper p]
+    {X' X : AlgebraicGeometry.Scheme.{u}} (p' : X' ⟶ AlgebraicGeometry.Spec (.of k)) (p : X ⟶ AlgebraicGeometry.Spec (.of k))
+    [AlgebraicGeometry.IsProper p'] [AlgebraicGeometry.IsProper p]
     (hdimX' : topologicalKrullDim (X' : Type u) ≤ 1)
     (hdimX : topologicalKrullDim (X : Type u) ≤ 1)
     (g : X' ⟶ X) (hgOver : g ≫ p = p')
     (hbij : Set.BijOn g (genericPointsOne X') (genericPointsOne X))
     (E : X.Modules) (n : ℕ) [SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} E n]
     (hstalk : ∀ z ∈ genericPointsOne X', IsIso (g.stalkMap z)) :
-    @curveDegree k _ X' p' _ hdimX' ((Scheme.Modules.pullback g).obj E) n
+    @curveDegree k _ X' p' _ hdimX' ((AlgebraicGeometry.Scheme.Modules.pullback g).obj E) n
         (isFiniteLocallyFreeOfRank_pullback g E n) =
       curveDegree k p hdimX E n :=
   curveDegree_pullback_eq_of_bijOn_genericPointsOne k p' p hdimX' hdimX g hgOver hbij E n hstalk
@@ -80,3 +82,4 @@ theorem curveDegree_pullback_eq_of_bijOn_genericPointsOne_of_isProper (k : Type 
 end AlgebraicGeometry
 
 end
+end Stacks

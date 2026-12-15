@@ -55,6 +55,7 @@ cardinal.
 
 public section
 
+namespace Stacks
 open CategoryTheory AlgebraicGeometry TopologicalSpace
 
 universe u v
@@ -639,3 +640,4 @@ theorem essentiallySmall_isCardinalGenerated (X : RingedSpace.{v, u})
       (fun M : SheafOfModules.{v} R ↦ SheafOfModules.IsCardinalGenerated M κ) ≤ ⊤ from le_top)
 
 end AlgebraicGeometry.CardinalGenerated
+end Stacks

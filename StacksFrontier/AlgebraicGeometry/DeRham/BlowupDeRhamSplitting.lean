@@ -27,7 +27,7 @@ contained in `Z` is a point at which `Z` has codimension `0`).
 
 @[expose] public noncomputable section
 
-open CategoryTheory AlgebraicGeometry RingedSpaceModuleAdjunction Stacks.DeRhamDirectImage
+open CategoryTheory AlgebraicGeometry _root_.Stacks.RingedSpaceModuleAdjunction Stacks.DeRhamDirectImage
 
 universe u w
 

@@ -89,15 +89,17 @@ Stacks 0579 proved here is restated on schemes, in the shape of the source, in
 * [Stacks Project, Tag 053Z](https://stacks.math.columbia.edu/tag/053Z)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory Limits
+open _root_.CategoryTheory Limits
 
-open scoped TensorProduct
+open scoped _root_.TensorProduct
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- **Geometric reducedness of an affine scheme over a field, read on its ring of functions.** If
 `B ⊗[K] L` is reduced for every field extension `L` of `K`, then `Spec B → Spec K` is
@@ -110,15 +112,16 @@ is the affine case of Stacks 020I, part (2). -/
 theorem geometricallyReduced_specMap_of_forall_isReduced_tensorProduct
     {K B : Type u} [Field K] [CommRing B] [Algebra K B]
     (h : ∀ (L : Type u) [Field L] [Algebra K L], _root_.IsReduced (B ⊗[K] L)) :
-    GeometricallyReduced (Spec.map (CommRingCat.ofHom (algebraMap K B))) := by
-  refine ⟨geometrically_iff_of_commRing_of_isClosedUnderIsomorphisms.mpr fun L _ _ => ?_⟩
+    AlgebraicGeometry.GeometricallyReduced (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap K B))) := by
+  refine ⟨AlgebraicGeometry.geometrically_iff_of_commRing_of_isClosedUnderIsomorphisms.mpr fun L _ _ => ?_⟩
   have : _root_.IsReduced (B ⊗[K] L) := h L
   have : _root_.IsReduced (CommRingCat.of (B ⊗[K] L)) := this
-  exact ObjectProperty.prop_of_iso (P := (IsReduced ·)) (pullbackSpecIso K B L).symm inferInstance
+  exact ObjectProperty.prop_of_iso (P := (AlgebraicGeometry.IsReduced ·)) (AlgebraicGeometry.pullbackSpecIso K B L).symm inferInstance
 
 end AlgebraicGeometry
 
 namespace Algebra
+open scoped _root_.Algebra
 
 /-- **The affine case of Stacks 056V.** Let `B` be a reduced finite type algebra over a field `K`
 which stays reduced after every field-valued base change. Then the primes of `B` at which `B` is
@@ -153,7 +156,7 @@ theorem dense_smoothLocus_of_forall_isReduced_tensorProduct {K B : Type u} [Fiel
 
 attribute [local instance] Algebra.TensorProduct.rightAlgebra
 
-open PrimeSpectrum Topology
+open _root_.PrimeSpectrum _root_.Topology
 
 /-- **The good half of the generic-fibre dichotomy for geometric reducedness: the affine case of
 Stacks 0578 at the generic point.** Let `D` be a Noetherian domain and `T` a finite type
@@ -200,22 +203,22 @@ theorem exists_ne_zero_basicOpen_subset_geometricallyReducedFibreLocus
   have hBred : IsReduced (FractionRing D ⊗[D] T) :=
     isReduced_of_ringEquiv (Algebra.TensorProduct.comm D (FractionRing D) T).toRingEquiv hTK
   -- the smooth locus of the generic fibre is dense, and is the preimage of that of `T`
-  have hdense : Dense (smoothLocus (FractionRing D) (FractionRing D ⊗[D] T)) :=
+  have hdense : Dense (_root_.Algebra.smoothLocus (FractionRing D) (FractionRing D ⊗[D] T)) :=
     dense_smoothLocus_of_forall_isReduced_tensorProduct hfib
-  have h00TG : comap (algebraMap T (FractionRing D ⊗[D] T)) ⁻¹' smoothLocus D T =
-      smoothLocus (FractionRing D) (FractionRing D ⊗[D] T) :=
+  have h00TG : comap (algebraMap T (FractionRing D ⊗[D] T)) ⁻¹' _root_.Algebra.smoothLocus D T =
+      _root_.Algebra.smoothLocus (FractionRing D) (FractionRing D ⊗[D] T) :=
     smoothLocus_comap_of_isPushout D T (FractionRing D) (FractionRing D ⊗[D] T)
   -- cover the smooth locus of `T` by the standard opens it contains
-  set S : Set T := {b | (basicOpen b : Set (PrimeSpectrum T)) ⊆ smoothLocus D T} with hSdef
-  have hcover : smoothLocus D T ⊆ ⋃ b : S, (basicOpen (b : T) : Set (PrimeSpectrum T)) := by
+  set S : Set T := {b | (basicOpen b : Set (PrimeSpectrum T)) ⊆ _root_.Algebra.smoothLocus D T} with hSdef
+  have hcover : _root_.Algebra.smoothLocus D T ⊆ ⋃ b : S, (basicOpen (b : T) : Set (PrimeSpectrum T)) := by
     intro x hx
     obtain ⟨_, ⟨_, ⟨b, rfl⟩, rfl⟩, hxb, hb⟩ :=
-      isBasis_basic_opens.exists_subset_of_mem_open hx isOpen_smoothLocus
+      isBasis_basic_opens.exists_subset_of_mem_open hx _root_.Algebra.isOpen_smoothLocus
     exact Set.mem_iUnion.mpr ⟨⟨b, hb⟩, hxb⟩
   -- the smooth locus of the generic fibre is quasi-compact, so finitely many of them suffice
   have hNB : IsNoetherianRing (FractionRing D ⊗[D] T) :=
     Algebra.FiniteType.isNoetherianRing (FractionRing D) (FractionRing D ⊗[D] T)
-  have hcompact : IsCompact (smoothLocus (FractionRing D) (FractionRing D ⊗[D] T)) :=
+  have hcompact : IsCompact (_root_.Algebra.smoothLocus (FractionRing D) (FractionRing D ⊗[D] T)) :=
     TopologicalSpace.NoetherianSpace.isCompact _
   obtain ⟨s, hs⟩ := hcompact.elim_finite_subcover
     (fun b : S => (basicOpen (algebraMap T (FractionRing D ⊗[D] T) (b : T)) :
@@ -227,9 +230,9 @@ theorem exists_ne_zero_basicOpen_subset_geometricallyReducedFibreLocus
       refine Set.mem_iUnion.mpr ⟨b, ?_⟩
       simpa [PrimeSpectrum.mem_basicOpen, Ideal.mem_comap] using hb)
   let g : Fin s.card → T := fun j => ((s.equivFin.symm j : S) : T)
-  have hgmem : ∀ j, (basicOpen (g j) : Set (PrimeSpectrum T)) ⊆ smoothLocus D T :=
+  have hgmem : ∀ j, (basicOpen (g j) : Set (PrimeSpectrum T)) ⊆ _root_.Algebra.smoothLocus D T :=
     fun j => (s.equivFin.symm j : S).property
-  have hgcover : smoothLocus (FractionRing D) (FractionRing D ⊗[D] T) ⊆
+  have hgcover : _root_.Algebra.smoothLocus (FractionRing D) (FractionRing D ⊗[D] T) ⊆
       ⋃ j, (basicOpen ((1 : FractionRing D) ⊗ₜ[D] g j) :
         Set (PrimeSpectrum (FractionRing D ⊗[D] T))) := by
     intro x hx
@@ -252,7 +255,7 @@ theorem exists_ne_zero_basicOpen_subset_geometricallyReducedFibreLocus
       IsReduced (L ⊗[D] Localization.Away (g j)) := by
     intro L _ _ j
     have : Algebra.Smooth D (Localization.Away (g j)) :=
-      basicOpen_subset_smoothLocus_iff_smooth.mp (hgmem j)
+      _root_.Algebra.basicOpen_subset_smoothLocus_iff_smooth.mp (hgmem j)
     have : Algebra.Smooth L (L ⊗[D] Localization.Away (g j)) :=
       Algebra.Smooth.baseChange D (Localization.Away (g j)) L
     exact Algebra.isReduced_of_smooth L (L ⊗[D] Localization.Away (g j))
@@ -262,3 +265,4 @@ theorem exists_ne_zero_basicOpen_subset_geometricallyReducedFibreLocus
 end Algebra
 
 end
+end Stacks

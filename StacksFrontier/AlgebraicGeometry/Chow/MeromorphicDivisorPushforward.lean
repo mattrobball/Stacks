@@ -97,21 +97,21 @@ attribute sits on `Stacks.Chow.properPushforward_meromorphicDivisorCycleOfInvert
 here. -/
 theorem properPushforward_meromorphicDivisorCycle (C : ChowSituation.{u}) {X Y : Scheme.{u}}
     (sX : X ⟶ C.S) [LocallyOfFiniteType sX] (sY : Y ⟶ C.S) [LocallyOfFiniteType sY]
-    [IsIntegral X] [IsIntegral Y] [IsLocallyNoetherian X] [IsLocallyNoetherian Y] {n : ℤ}
+    [AlgebraicGeometry.IsIntegral X] [AlgebraicGeometry.IsIntegral Y] [IsLocallyNoetherian X] [IsLocallyNoetherian Y] {n : ℤ}
     (hnX : schemeDeltaDimension C sX = (n : EInt))
     (hnY : schemeDeltaDimension C sY = (n : EInt))
     (p : X ⟶ Y) [IsProper p] [IsDominant p] (hp : p ≫ sY = sX)
     {L : Y.Modules} (hL : ∀ y : Y, IsTrivializedNear L y)
     (s : L.presheaf.stalk (genericPoint Y)) (hs : s ≠ 0) :
-    letI : Algebra Y.functionField X.functionField := (dominantFunctionFieldMap p).toAlgebra
+    letI : Algebra Y.functionField X.functionField := (AlgebraicGeometry.dominantFunctionFieldMap p).toAlgebra
     properPushforward C sX sY p hp (n - 1)
         (meromorphicDivisorCycle C sX hnX
           (fun x => (hL (p.base x)).pullback) (genericStalkPullback p L s)).val =
       (Module.finrank Y.functionField X.functionField : ℤ) •
         (meromorphicDivisorCycle C sY hnY hL s).val := by
   classical
-  let _ : Algebra Y.functionField X.functionField := (dominantFunctionFieldMap p).toAlgebra
-  have halg : algebraMap Y.functionField X.functionField = dominantFunctionFieldMap p :=
+  let _ : Algebra Y.functionField X.functionField := (AlgebraicGeometry.dominantFunctionFieldMap p).toAlgebra
+  have halg : algebraMap Y.functionField X.functionField = AlgebraicGeometry.dominantFunctionFieldMap p :=
     RingHom.algebraMap_toAlgebra _
   set hL' : ∀ x : X, IsTrivializedNear ((Scheme.Modules.pullback p).obj L) x :=
     fun x => (hL (p.base x)).pullback
@@ -134,15 +134,15 @@ theorem properPushforward_meromorphicDivisorCycle (C : ChowSituation.{u}) {X Y :
     intro x hxy
     subst hxy
     rw [principalDivisorCycle_apply]
-    by_cases hx : ∃ Z : PrimeDivisor X, Z.genericPoint = x
+    by_cases hx : ∃ Z : AlgebraicGeometry.PrimeDivisor X, Z.genericPoint = x
     · obtain ⟨Z, rfl⟩ := hx
       rw [meromorphicDivisorCycle_genericPoint]
       refine orderOfVanishing_eq (hL' Z.genericPoint) ?_
       rw [halg]
       exact ha.pullback
-    · have hne : ∀ Z : PrimeDivisor X, Z.genericPoint ≠ x := fun Z hZ => hx ⟨Z, hZ⟩
+    · have hne : ∀ Z : AlgebraicGeometry.PrimeDivisor X, Z.genericPoint ≠ x := fun Z hZ => hx ⟨Z, hZ⟩
       have hcoh : coheight x ≠ 1 := fun h =>
-        hne (PrimeDivisor.ofCoheightOne x h) (PrimeDivisor.genericPoint_ofCoheightOne x h)
+        hne (AlgebraicGeometry.PrimeDivisor.ofCoheightOne x h) (AlgebraicGeometry.PrimeDivisor.genericPoint_ofCoheightOne x h)
       rw [meromorphicDivisorCycle_eq_zero C sX hnX hL' _ x hne,
         X.ord_eq_zero_of_coheight_neq_one hcoh]
   -- so the two pushforwards agree at `y`
@@ -166,12 +166,12 @@ theorem properPushforward_meromorphicDivisorCycle (C : ChowSituation.{u}) {X Y :
         AlgebraicCycle Y ℤ) y =
       ((meromorphicDivisorCycle C sY hnY hL s).val : AlgebraicCycle Y ℤ) y := by
     rw [principalDivisorCycle_apply]
-    by_cases hy : ∃ Z : PrimeDivisor Y, Z.genericPoint = y
+    by_cases hy : ∃ Z : AlgebraicGeometry.PrimeDivisor Y, Z.genericPoint = y
     · obtain ⟨Z, rfl⟩ := hy
       rw [meromorphicDivisorCycle_genericPoint, orderOfVanishing_eq (hL Z.genericPoint) ha]
-    · have hne : ∀ Z : PrimeDivisor Y, Z.genericPoint ≠ y := fun Z hZ => hy ⟨Z, hZ⟩
+    · have hne : ∀ Z : AlgebraicGeometry.PrimeDivisor Y, Z.genericPoint ≠ y := fun Z hZ => hy ⟨Z, hZ⟩
       have hcoh : coheight y ≠ 1 := fun h =>
-        hne (PrimeDivisor.ofCoheightOne y h) (PrimeDivisor.genericPoint_ofCoheightOne y h)
+        hne (AlgebraicGeometry.PrimeDivisor.ofCoheightOne y h) (AlgebraicGeometry.PrimeDivisor.genericPoint_ofCoheightOne y h)
       rw [meromorphicDivisorCycle_eq_zero C sY hnY hL s y hne,
         Y.ord_eq_zero_of_coheight_neq_one hcoh]
   simp [hcoeff]
@@ -190,14 +190,14 @@ clause explicitly; see the module documentation. -/
 @[stacks 02ST "first displayed equation"]
 theorem properPushforward_meromorphicDivisorCycleOfInvertible (C : ChowSituation.{u})
     {X Y : Scheme.{u}} (sX : X ⟶ C.S) [LocallyOfFiniteType sX] (sY : Y ⟶ C.S)
-    [LocallyOfFiniteType sY] [IsIntegral X] [IsIntegral Y] [IsLocallyNoetherian X]
+    [LocallyOfFiniteType sY] [AlgebraicGeometry.IsIntegral X] [AlgebraicGeometry.IsIntegral Y] [IsLocallyNoetherian X]
     [IsLocallyNoetherian Y] {n : ℤ}
     (hnX : schemeDeltaDimension C sX = (n : EInt))
     (hnY : schemeDeltaDimension C sY = (n : EInt))
     (p : X ⟶ Y) [IsProper p] [IsDominant p] (hp : p ≫ sY = sX) (L : Y.Modules)
     [AlgebraicGeometry.SheafOfModules.IsInvertible Y.presheaf Y.ringCatSheaf.property L]
     (s : L.presheaf.stalk (genericPoint Y)) (hs : s ≠ 0) :
-    letI : Algebra Y.functionField X.functionField := (dominantFunctionFieldMap p).toAlgebra
+    letI : Algebra Y.functionField X.functionField := (AlgebraicGeometry.dominantFunctionFieldMap p).toAlgebra
     properPushforward C sX sY p hp (n - 1)
         (meromorphicDivisorCycle C sX hnX
           (fun x => (isTrivializedNear_of_isInvertible L (p.base x)).pullback)

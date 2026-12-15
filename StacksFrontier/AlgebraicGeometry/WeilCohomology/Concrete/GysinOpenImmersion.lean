@@ -106,7 +106,7 @@ variable {k : Type u} [Field k] {X U : Scheme.{u}} (sX : X ⟶ (fieldChowSituati
 
 /-- A relative dimension of a morphism with a point in its source is unique. -/
 theorem relativeDimension_unique {V S : Scheme.{u}} {g : V ⟶ S} [LocallyOfFiniteType g]
-    (v : V) {d e : ℕ} (hd : RelativeDimension g d) (he : RelativeDimension g e) : d = e := by
+    (v : V) {d e : ℕ} (hd : AlgebraicGeometry.RelativeDimension g d) (he : AlgebraicGeometry.RelativeDimension g e) : d = e := by
   exact_mod_cast (hd _ ⟨g.asFiber v⟩).2.symm.trans (he _ ⟨g.asFiber v⟩).2
 
 include hj in
@@ -118,8 +118,8 @@ theorem mem_dimPart_of_isOpenImmersion (d : ℕ) {u : U} (hu : u ∈ dimPart sU 
     j u ∈ dimPart sX d := by
   obtain ⟨e, he⟩ := (isClopenDecomposition_dimPart sX).exists_mem (j u)
   let V : U.Opens := dimPart sU d ⊓ j ⁻¹ᵁ dimPart sX e
-  have hV1 : RelativeDimension (V.ι ≫ sU) d := by
-    have h := RelativeDimension.comp_isOpenImmersion (U.homOfLE (inf_le_left : V ≤ dimPart sU d))
+  have hV1 : AlgebraicGeometry.RelativeDimension (V.ι ≫ sU) d := by
+    have h := AlgebraicGeometry.RelativeDimension.comp_isOpenImmersion (U.homOfLE (inf_le_left : V ≤ dimPart sU d))
       (partBase sU d) (relativeDimension_partBase sU d)
     exact relativeDimension_of_eq (Scheme.homOfLE_ι_assoc _ _ _) h
   let g : V.toScheme ⟶ (dimPart sX e).toScheme :=
@@ -133,8 +133,8 @@ theorem mem_dimPart_of_isOpenImmersion (d : ℕ) {u : U} (hu : u ∈ dimPart sU 
       rw [hg]
       infer_instance
     exact IsOpenImmersion.of_comp _ (dimPart sX e).ι
-  have hV2 : RelativeDimension (V.ι ≫ sU) e := by
-    have h := RelativeDimension.comp_isOpenImmersion g (partBase sX e)
+  have hV2 : AlgebraicGeometry.RelativeDimension (V.ι ≫ sU) e := by
+    have h := AlgebraicGeometry.RelativeDimension.comp_isOpenImmersion g (partBase sX e)
       (relativeDimension_partBase sX e)
     exact relativeDimension_of_eq (by rw [reassoc_of% hg, hj]) h
   rwa [relativeDimension_unique (⟨u, hu, he⟩ : V.toScheme) hV1 hV2]

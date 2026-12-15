@@ -42,9 +42,11 @@ standard-syntomic condition.
 
 @[expose] public section
 
+namespace Stacks
 universe u v
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- A family `fᵢ : Tᵢ ⟶ T` is a **syntomic covering** if every `fᵢ` is
 syntomic and their images cover `T`. -/
@@ -55,17 +57,18 @@ syntomic and their images cover `T`. -/
 /-- A family `fᵢ : Uᵢ ⟶ T` is a **standard syntomic covering** if its
 indexing type is finite, its source and target schemes are affine, every `fᵢ`
 is standard syntomic, and their images cover `T`. -/
-@[stacks 0229] public structure IsStandardSyntomicCovering {T : Scheme.{u}} {I : Type v}
-    (U : I → Scheme.{u}) (f : ∀ i, U i ⟶ T) : Prop where
+@[stacks 0229] public structure IsStandardSyntomicCovering {T : AlgebraicGeometry.Scheme.{u}} {I : Type v}
+    (U : I → AlgebraicGeometry.Scheme.{u}) (f : ∀ i, U i ⟶ T) : Prop where
   /-- The family has finitely many members. -/
   finite_index : Finite I
   /-- The target of the covering is affine. -/
-  affine_target : IsAffine T
+  affine_target : AlgebraicGeometry.IsAffine T
   /-- Every member of the covering is affine. -/
-  affine_source : ∀ i, IsAffine (U i)
+  affine_source : ∀ i, AlgebraicGeometry.IsAffine (U i)
   /-- Every morphism in the family is standard syntomic. -/
   standard_syntomic : ∀ i, @IsStandardSyntomic (U i) T (affine_source i) affine_target (f i)
   /-- The images of the morphisms cover the target. -/
   jointly_surjective : (⋃ i, Set.range (f i)) = Set.univ
 
 end AlgebraicGeometry
+end Stacks

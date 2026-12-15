@@ -29,6 +29,7 @@ absorbed by the factor `ℐᵃ⁺¹`.
 * `AlgebraicGeometry.Space.exists_isFiniteLocallyFreeOnSite_epi_bcPushforward_idealPowModule`.
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.modulePushforward_additive
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasWeakSheafify
@@ -36,15 +37,16 @@ attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsL
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.Opposite
 
-open scoped TensorProduct
+open scoped _root_.TensorProduct
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {X Y : AlgebraicSpaces B S hS} (π : Y ⟶ X)
     (hrep : yoneda.relativelyRepresentable π.hom)
 
@@ -71,8 +73,8 @@ attribute [local instance] AlgebraicGeometry.Space.additive_bcPushforwardFunctor
 quasi-coherent modules**, in the small-chart base-change spelling of the direct image. -/
 def isColimit_cokernelCofork_bcPushforward (hπ : IsAffineHom B S hS π.hom)
     {K Q D : Modules.{u, u} B S hS Y.obj Y.property} (ι : K ⟶ Q) (ρ : Q ⟶ D) (w : ι ≫ ρ = 0)
-    (hι : IsLimit (KernelFork.ofι ι w)) [Epi ρ] (hQ : Q.IsQuasicoherentOnSite)
-    (hD : D.IsQuasicoherentOnSite) :
+    (hι : IsLimit (KernelFork.ofι ι w)) [Epi ρ] (hQ : (SheafOfModules.IsQuasicoherentOnSite Q))
+    (hD : (SheafOfModules.IsQuasicoherentOnSite D)) :
     IsColimit (CokernelCofork.ofπ ((bcPushforwardFunctor B S hS π hrep).map ρ)
       (by rw [← Functor.map_comp, w, Functor.map_zero]) :
         CokernelCofork ((bcPushforwardFunctor B S hS π hrep).map ι)) := by
@@ -125,10 +127,10 @@ theorem tensorSheafRight_map_comp_idealPowSmulPairing_eq_zero (a : ℕ)
 is a quotient of a finite locally free module, and `𝒬` surjects onto `ℐⁿ⁺¹` with kernel killed
 by `ℐᵃ⁺¹`. -/
 theorem exists_isFiniteLocallyFreeOnSite_epi_bcPushforward_idealPowModule
-    (hπ : IsAffineHom B S hS π.hom) (hI : I.toSheafOfModules.IsQuasicoherentOnSite)
+    (hπ : IsAffineHom B S hS π.hom) (hI : (SheafOfModules.IsQuasicoherentOnSite I.toSheafOfModules))
     (E : Modules.{u, u} B S hS X.obj X.property) (hE : SheafOfModules.IsFiniteLocallyFreeOnSite E)
     (e : E ⟶ bcPushforward B S hS π hrep I.toSheafOfModules) (he : Epi e) (n a : ℕ)
-    {Q : Modules.{u, u} B S hS Y.obj Y.property} (hQ : Q.IsQuasicoherentOnSite)
+    {Q : Modules.{u, u} B S hS Y.obj Y.property} (hQ : (SheafOfModules.IsQuasicoherentOnSite Q))
     (ρ : Q ⟶ (SheafOfModules.idealSheafPow I (n + 1)).toSheafOfModules) [Epi ρ]
     (hkill : ∀ (W : (smallEtaleRingedSite B S hS Y.obj Y.property).Cᵒᵖ)
       (r : (Stacks.SheafOfModules.Tensor.ringSheaf
@@ -137,7 +139,7 @@ theorem exists_isFiniteLocallyFreeOnSite_epi_bcPushforward_idealPowModule
         ∀ k : Q.val.obj W, (ρ.val.app W).hom k = 0 → r • k = 0) :
     ∃ (P : Modules.{u, u} B S hS X.obj X.property) (_ : SheafOfModules.IsFiniteLocallyFreeOnSite P)
       (p : P ⟶ bcPushforward B S hS π hrep (idealPowModule I (a + 1) Q)), Epi p := by
-  have hD : (SheafOfModules.idealSheafPow I (n + 1)).toSheafOfModules.IsQuasicoherentOnSite := by
+  have hD : (SheafOfModules.IsQuasicoherentOnSite (SheafOfModules.idealSheafPow I (n + 1)).toSheafOfModules) := by
     have h1 : SheafOfModules.idealSheafPow I (n + 1) =
         idealPowSubmodule I (n + 1) (SheafOfModules.unit (Stacks.SheafOfModules.Tensor.ringSheaf
           (smallEtaleRingedSite B S hS Y.obj Y.property).O)) :=
@@ -145,7 +147,7 @@ theorem exists_isFiniteLocallyFreeOnSite_epi_bcPushforward_idealPowModule
         (Stacks.Sites.idealSmul_top_eq.{u, u + 1, u} _).symm
     rw [h1]
     exact isQuasicoherentOnSite_idealPowSubmodule B S hS Y.obj Y.property I _
-      (SheafOfModules.isQuasicoherentOnSite_unit _) hI (n + 1)
+      (Root.SheafOfModules.isQuasicoherentOnSite_unit _) hI (n + 1)
   let hcolim := isColimit_cokernelCofork_bcPushforward B S hS π hrep hπ (kernel.ι ρ) ρ
     (kernel.condition ρ) (kernelIsKernel ρ) hQ hD
   let T := Stacks.SheafOfModules.TensorLocalProperties.tensorSheafRight
@@ -192,3 +194,4 @@ theorem exists_isFiniteLocallyFreeOnSite_epi_bcPushforward_idealPowModule
 end AlgebraicGeometry.Space
 
 end
+end Stacks

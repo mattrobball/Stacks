@@ -3,7 +3,9 @@ module
 public import StacksFrontier.AlgebraicGeometry.Spaces.Thickenings.SpacesEtaleEssSurj
 import all StacksFrontier.AlgebraicGeometry.Spaces.Thickenings.SpacesEtaleEssSurj
 
+namespace Stacks
 namespace AlgebraicGeometry.Space.C1573
+open scoped _root_.AlgebraicGeometry
 end AlgebraicGeometry.Space.C1573
 
 /-!
@@ -39,15 +41,16 @@ morphisms into spaces étale over `Y` across base changes of `f`.
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite Stacks.Groupoids
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite Stacks.Groupoids
 open Stacks.Thickenings
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-open _root_.AlgebraicGeometry.Space.C1573
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+open _root_.Stacks.AlgebraicGeometry.Space.C1573
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-! ### The chart-level closed immersion of a monomorphism whose range is a thickening -/
 
@@ -90,7 +93,7 @@ theorem C1573.exists_chart_isClosedImmersion_of_mono_of_isThickening
       (ObjectProperty.homMk ζ : (⟨_, isAlgebraicSpace_yoneda B S hS Z⟩ : AlgebraicSpaces B S hS) ⟶
         Y) :=
     IsPullback.of_map_of_faithful (ObjectProperty.ι _) hpb
-  have hjsurj : Surjective ((BigFppfOver.toScheme B S hS).map (hGc.2.rep.snd ζ)) :=
+  have hjsurj : AlgebraicGeometry.Surjective ((BigFppfOver.toScheme B S hS).map (hGc.2.rep.snd ζ)) :=
     (BigFppfOver.presheaf_inverseImage_yoneda_map_iff B S hS _ _).1
       ((surjective_yonedaMap_iff_surjective_pointsMap B S hS _).2
         (isSurjective_of_isPullback B S hS hpbSp hsurj))
@@ -142,7 +145,7 @@ theorem C1573.exists_liftedEtalePresentation_charts_of_chart (f : X ⟶ Y)
         (c : yoneda.obj U ⟶ C.obj.left.obj) (a : U ⟶ V) (b : R ⟶ W) (s t : R ⟶ U),
       IsEtale B S hS v ∧ IsEtale B S hS w ∧ IsEtale B S hS c ∧
         (MorphismProperty.presheaf (MorphismProperty.inverseImage
-          (@Surjective.{u} : MorphismProperty Scheme.{u})
+          (@AlgebraicGeometry.Surjective.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
           (BigFppfOver.toScheme B S hS))) c ∧
         IsPullback (yoneda.map a) (c ≫ C.obj.hom.hom) v f.hom ∧
         IsPullback (yoneda.map t) (yoneda.map s) c c ∧
@@ -421,9 +424,9 @@ theorem C1573.nonempty_liftedEtalePresentation_of_lifting (f : X ⟶ Y) [Mono f.
     rw [Category.assoc, hB.w, ← Category.assoc, hζx]
     exact hQ.w.symm
   obtain ⟨τ₀, ⟨hτ₀Q, hτ₀w⟩, -⟩ := hlift
-    (isAlgebraicSpace_yoneda B S hS (pullback k₁ k₂)) hWas hQ w hw (ζ ≫ yoneda.map b) hdt
+    (isAlgebraicSpace_yoneda B S hS (Limits.pullback k₁ k₂)) hWas hQ w hw (ζ ≫ yoneda.map b) hdt
   obtain ⟨τ, rfl⟩ := yoneda.map_surjective τ₀
-  have htrans : ∀ (k : W ⟶ V) (p : R ⟶ U) (π : pullback k₁ k₂ ⟶ W) (ζ' : Q ⟶ yoneda.obj R),
+  have htrans : ∀ (k : W ⟶ V) (p : R ⟶ U) (π : Limits.pullback k₁ k₂ ⟶ W) (ζ' : Q ⟶ yoneda.obj R),
       yoneda.map b ≫ yoneda.map k = yoneda.map p ≫ yoneda.map a →
       ζ ≫ yoneda.map p = ζ' ≫ yoneda.map p →
       ζ' ≫ yoneda.map b = πQ ≫ yoneda.map π →
@@ -432,7 +435,7 @@ theorem C1573.nonempty_liftedEtalePresentation_of_lifting (f : X ⟶ Y) [Mono f.
     intro k p π ζ' hkp hζp hζ'b hkv hπw
     apply yoneda.map_injective
     refine hext
-      (isAlgebraicSpace_yoneda B S hS (pullback k₁ k₂)) hVas hQ v hv
+      (isAlgebraicSpace_yoneda B S hS (Limits.pullback k₁ k₂)) hVas hQ v hv
       (yoneda.map (τ ≫ k)) (yoneda.map (π ≫ k)) ?_ ?_ ?_
     · rw [Functor.map_comp, Category.assoc, hkv]
       exact hτ₀w
@@ -514,3 +517,4 @@ theorem C1573.essSurj_spacesBaseChange_of_liftedEtalePresentation (f : X ⟶ Y)
 end AlgebraicGeometry.Space
 
 end
+end Stacks

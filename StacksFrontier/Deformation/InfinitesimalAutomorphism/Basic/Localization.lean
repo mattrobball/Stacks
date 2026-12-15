@@ -12,12 +12,13 @@ automorphisms of `F` at `x₀`: `Inf(F_{x₀}) = Inf_{x₀}(F)` (Tag 06JS).
 
 @[expose] public section
 
+namespace Stacks
 namespace Deformation
 
 /-! ### Infinitesimal automorphisms of a localization -/
 
 section
-open CategoryTheory
+open _root_.CategoryTheory
 universe u v w u₁ v₁
 
 /-- The functor from the fibre of `objectsOverFunctor p x` over `A` to the fibre of `p` over
@@ -325,3 +326,4 @@ public theorem infinitesimalAutomorphismGroup_objectsOverFunctor
 end
 
 end Deformation
+end Stacks

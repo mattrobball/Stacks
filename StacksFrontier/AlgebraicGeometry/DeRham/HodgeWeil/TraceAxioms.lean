@@ -61,7 +61,7 @@ character of the Hodge data and every nonempty equidimensional `X`, there is `λ
 `(1 ⊗ λ)γ([Δ]) = 1`. -/
 theorem hodge_traceAxiom_of_isAlgClosed [IsAlgClosed k] [CharZero k]
     {ch : ∀ X : (SmoothProjectiveScheme k).FullSubcategory,
-      VectorBundleKZero ((toScheme k).obj X) → ∀ n : ℕ,
+      AlgebraicGeometry.VectorBundleKZero ((toScheme k).obj X) → ∀ n : ℕ,
         tateTwist k (hodgeFirstChernClassData k).tate ((hodgeFirstChernClassData k).H X) n}
     (h : (hodgeFirstChernClassData k).IsCohomologicalChernCharacter ch) :
     (hodgeFirstChernClassData k).TraceAxiomFor (hodge_kunnethAxiom k) h.codimensionCycleClass :=
@@ -84,7 +84,7 @@ class map (Lemma 0FIF), every nonempty equidimensional smooth projective `X` of 
 `H^q(X, Ω^p)` providing its comparison data. -/
 theorem hodge_traceAxiom [CharZero k]
     {ch : ∀ X : (SmoothProjectiveScheme k).FullSubcategory,
-      VectorBundleKZero ((toScheme k).obj X) → ∀ n : ℕ,
+      AlgebraicGeometry.VectorBundleKZero ((toScheme k).obj X) → ∀ n : ℕ,
         tateTwist k (hodgeFirstChernClassData k).tate ((hodgeFirstChernClassData k).H X) n}
     (h : (hodgeFirstChernClassData k).IsCohomologicalChernCharacter ch) :
     (hodgeFirstChernClassData k).TraceAxiomFor (hodge_kunnethAxiom k) h.codimensionCycleClass := by

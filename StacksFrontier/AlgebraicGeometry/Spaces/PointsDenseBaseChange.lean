@@ -41,9 +41,10 @@ homeomorphism is dense.
 * [Stacks Project, Tag 03BX](https://stacks.math.columbia.edu/tag/03BX)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
@@ -108,3 +109,4 @@ theorem denseRange_toScheme_map_of_isPullback
 end AlgebraicGeometry.Space
 
 end
+end Stacks

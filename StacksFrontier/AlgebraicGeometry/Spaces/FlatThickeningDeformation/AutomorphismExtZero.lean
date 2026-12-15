@@ -46,22 +46,24 @@ constraints instance search cannot solve.
 * [Stacks Project, Tag 0D0V](https://stacks.math.columbia.edu/tag/0D0V)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.hasSheafify_smallEtaleRingedTopos
 attribute [local instance] AlgebraicGeometry.Space.wEqualsLocallyBijective_smallEtaleRingedTopos
 
 @[expose] public noncomputable section
 
-open CategoryTheory
+open _root_.CategoryTheory
 open Stacks.Sheaves.ToposPushforward (inverseImageCommRingFunctor)
 open Deformation.ToposThickening Deformation.ToposThickening.RingedToposExtensionProblem
 
 universe t u
 
 namespace AlgebraicGeometry.Space.FlatThickeningDeformation
+open scoped _root_.AlgebraicGeometry
 
-attribute [local instance 1] Sheaf.hasWeakSheafifyCommRingCat
+attribute [local instance 1] CategoryTheory.Sheaf.hasWeakSheafifyCommRingCat
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
   {Y' : AlgebraicSpaces B S hS} {Z : ClosedSubspaces B S hS Y'.obj}
   (hZ : IsFirstOrderThickening B S hS Y' Z.val) {X : AlgebraicSpaces B S hS}
   (f : X ⟶ (⟨Z.val.toFunctor, Z.property.1⟩ : AlgebraicSpaces B S hS))
@@ -97,7 +99,7 @@ over the fixed diagram is `id + δ` for a relative derivation `δ` of `𝒪_X` o
 values in `f^*𝒞_{Y/Y'}`, and these are `Hom(Ω_{X/Y}, f^*𝒞_{Y/Y'}) = Ext⁰(NL_{X/Y}, f^*𝒞_{Y/Y'})`.
 -/
 def solutionAutMulEquivExtZero (P : (problem f hZ).CompatibleFirstOrderThickening) :
-    P.AutomorphismGroup ≃* Multiplicative (DerivedCategory.Ext
+    P.AutomorphismGroup ≃* Multiplicative (CategoryTheory.DerivedCategory.Ext
       (DerivedCategory.Q.obj (naiveCotangentComplex B S hS f))
       ((DerivedCategory.singleFunctor _ 0).obj (liftedPulledBackConormal hZ f)) 0) :=
   CompatibleFirstOrderThickening.autMulEquivNaiveCotangentExtZero P
@@ -106,3 +108,4 @@ def solutionAutMulEquivExtZero (P : (problem f hZ).CompatibleFirstOrderThickenin
 end AlgebraicGeometry.Space.FlatThickeningDeformation
 
 end
+end Stacks

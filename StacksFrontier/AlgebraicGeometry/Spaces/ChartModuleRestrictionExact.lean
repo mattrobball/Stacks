@@ -155,8 +155,8 @@ end Stacks.SheafOfModules
 
 namespace AlgebraicGeometry.Space
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
-    (F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u) (hF : IsAlgebraicSpace B S hS F)
+variable (B : Stacks.AlgebraicGeometry.BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+    (F : (Stacks.AlgebraicGeometry.BigFppfOver B S hS)ᵒᵖ ⥤ Type u) (hF : Stacks.AlgebraicGeometry.IsAlgebraicSpace B S hS F)
 
 /-- **One surjective étale chart detects isomorphisms of `𝒪_F`-modules.**  A morphism of
 `𝒪_F`-modules whose restriction to the slice of the small étale site at a chart with surjective
@@ -165,13 +165,13 @@ structure morphism is an isomorphism is an isomorphism.
 Such a chart covers the final object of the small étale site
 (`AlgebraicGeometry.Space.SmallEtale.coversTop_of_isSurjective`), and restriction to the slices
 at a covering family is jointly conservative. -/
-theorem isIso_of_isIso_over_of_isSurjective (U : SmallEtale B S hS F)
-    (hU : IsSurjective B S hS U.obj.hom) {M N : Modules.{u, m} B S hS F hF} (f : M ⟶ N)
+theorem _root_.Stacks.AlgebraicGeometry.Space.isIso_of_isIso_over_of_isSurjective (U : Stacks.AlgebraicGeometry.Space.SmallEtale B S hS F)
+    (hU : Stacks.AlgebraicGeometry.Space.IsSurjective B S hS U.obj.hom) {M N : Stacks.AlgebraicGeometry.Space.Modules.{u, m} B S hS F hF} (f : M ⟶ N)
     (hf : IsIso ((SheafOfModules.overFunctor
-      (Stacks.SheafOfModules.Tensor.ringSheaf (smallEtaleRingedSite B S hS F hF).O) U).map f)) :
+      (Stacks.SheafOfModules.Tensor.ringSheaf (Stacks.AlgebraicGeometry.Space.smallEtaleRingedSite B S hS F hF).O) U).map f)) :
     IsIso f :=
   Stacks.SheafOfModules.isIso_of_isIso_overFunctor_map
-    (SmallEtale.coversTop_of_isSurjective B S hS F hF U hU) f fun _ => hf
+    (Stacks.AlgebraicGeometry.Space.SmallEtale.coversTop_of_isSurjective B S hS F hF U hU) f fun _ => hf
 
 /-! ### Left exactness of the restriction to an étale chart's scheme -/
 
@@ -181,87 +181,87 @@ The functor is a composite of four left exact ones: the universe lift of the sec
 forgetful functor to presheaves of modules, the pushforward along the inclusion of the Zariski
 opens of the chart as étale charts of `F`, and Zariski sheafification.  Right exactness does
 not hold and is not claimed; see the implementation notes of this file. -/
-theorem preservesFiniteLimits_restrictToChartSchemeFunctor (U : SmallEtale B S hS F) :
-    PreservesFiniteLimits (restrictToChartSchemeFunctor.{u, m} B S hS F hF U) := by
-  let _ : HasSheafify (Opens.grothendieckTopology (chartScheme U))
+theorem _root_.Stacks.AlgebraicGeometry.Space.preservesFiniteLimits_restrictToChartSchemeFunctor (U : Stacks.AlgebraicGeometry.Space.SmallEtale B S hS F) :
+    PreservesFiniteLimits (Stacks.AlgebraicGeometry.Space.restrictToChartSchemeFunctor.{u, m} B S hS F hF U) := by
+  let _ : HasSheafify (Opens.grothendieckTopology (Stacks.AlgebraicGeometry.Space.chartScheme U))
       AddCommGrpCat.{max u m} :=
     hasSheafifyEssentiallySmallSite _ _
-  let _ : (Opens.grothendieckTopology (chartScheme U)).WEqualsLocallyBijective
+  let _ : (Opens.grothendieckTopology (Stacks.AlgebraicGeometry.Space.chartScheme U)).WEqualsLocallyBijective
       AddCommGrpCat.{max u m} :=
     GrothendieckTopology.WEqualsLocallyBijective.ofEssentiallySmall _
   have := SheafOfModules.Finite.forgetPreservesFiniteLimits.{max u m}
-    (Stacks.SheafOfModules.Tensor.ringSheaf (smallEtaleRingedSite B S hS F hF).O)
+    (Stacks.SheafOfModules.Tensor.ringSheaf (Stacks.AlgebraicGeometry.Space.smallEtaleRingedSite B S hS F hF).O)
   have := Stacks.PresheafOfModules.preservesFiniteLimits_pushforward.{max u m}
-    (R := (Stacks.SheafOfModules.Tensor.ringSheaf (smallEtaleRingedSite B S hS F hF).O).obj)
-    (chartSchemeRestrictionRingHom B S hS F U)
+    (R := (Stacks.SheafOfModules.Tensor.ringSheaf (Stacks.AlgebraicGeometry.Space.smallEtaleRingedSite B S hS F hF).O).obj)
+    (Stacks.AlgebraicGeometry.Space.chartSchemeRestrictionRingHom B S hS F U)
   have h₃ : PreservesFiniteLimits
       (PresheafOfModules.pushforward.{max u m}
           (R := (Stacks.SheafOfModules.Tensor.ringSheaf
-            (smallEtaleRingedSite B S hS F hF).O).obj)
-          (chartSchemeRestrictionRingHom B S hS F U) ⋙
-        PresheafOfModules.sheafification.{max u m} (𝟙 (chartScheme U).ringCatSheaf.obj)) :=
+            (Stacks.AlgebraicGeometry.Space.smallEtaleRingedSite B S hS F hF).O).obj)
+          (Stacks.AlgebraicGeometry.Space.chartSchemeRestrictionRingHom B S hS F U) ⋙
+        PresheafOfModules.sheafification.{max u m} (𝟙 (Stacks.AlgebraicGeometry.Space.chartScheme U).ringCatSheaf.obj)) :=
     Limits.comp_preservesFiniteLimits _ _
   have h₂ : PreservesFiniteLimits
       (SheafOfModules.forget.{max u m}
-          (Stacks.SheafOfModules.Tensor.ringSheaf (smallEtaleRingedSite B S hS F hF).O) ⋙
+          (Stacks.SheafOfModules.Tensor.ringSheaf (Stacks.AlgebraicGeometry.Space.smallEtaleRingedSite B S hS F hF).O) ⋙
         PresheafOfModules.pushforward.{max u m}
           (R := (Stacks.SheafOfModules.Tensor.ringSheaf
-            (smallEtaleRingedSite B S hS F hF).O).obj)
-          (chartSchemeRestrictionRingHom B S hS F U) ⋙
-        PresheafOfModules.sheafification.{max u m} (𝟙 (chartScheme U).ringCatSheaf.obj)) :=
+            (Stacks.AlgebraicGeometry.Space.smallEtaleRingedSite B S hS F hF).O).obj)
+          (Stacks.AlgebraicGeometry.Space.chartSchemeRestrictionRingHom B S hS F U) ⋙
+        PresheafOfModules.sheafification.{max u m} (𝟙 (Stacks.AlgebraicGeometry.Space.chartScheme U).ringCatSheaf.obj)) :=
     Limits.comp_preservesFiniteLimits _ _
   have h₁ : PreservesFiniteLimits
-      (SheafOfModules.uliftForPresentationFunctor.{u + 1, u, u, m, u}
-          (R := Stacks.SheafOfModules.Tensor.ringSheaf (smallEtaleRingedSite B S hS F hF).O) ⋙
+      (Stacks.SheafOfModules.uliftForPresentationFunctor.{u + 1, u, u, m, u}
+          (R := Stacks.SheafOfModules.Tensor.ringSheaf (Stacks.AlgebraicGeometry.Space.smallEtaleRingedSite B S hS F hF).O) ⋙
         SheafOfModules.forget.{max u m}
-          (Stacks.SheafOfModules.Tensor.ringSheaf (smallEtaleRingedSite B S hS F hF).O) ⋙
+          (Stacks.SheafOfModules.Tensor.ringSheaf (Stacks.AlgebraicGeometry.Space.smallEtaleRingedSite B S hS F hF).O) ⋙
         PresheafOfModules.pushforward.{max u m}
           (R := (Stacks.SheafOfModules.Tensor.ringSheaf
-            (smallEtaleRingedSite B S hS F hF).O).obj)
-          (chartSchemeRestrictionRingHom B S hS F U) ⋙
-        PresheafOfModules.sheafification.{max u m} (𝟙 (chartScheme U).ringCatSheaf.obj)) :=
+            (Stacks.AlgebraicGeometry.Space.smallEtaleRingedSite B S hS F hF).O).obj)
+          (Stacks.AlgebraicGeometry.Space.chartSchemeRestrictionRingHom B S hS F U) ⋙
+        PresheafOfModules.sheafification.{max u m} (𝟙 (Stacks.AlgebraicGeometry.Space.chartScheme U).ringCatSheaf.obj)) :=
     Limits.comp_preservesFiniteLimits _ _
   exact h₁
 
 /-- Restriction of an `𝒪_F`-module to the scheme underlying an étale chart sends the zero
 morphism to the zero morphism, each of its four steps doing so. -/
-theorem preservesZeroMorphisms_restrictToChartSchemeFunctor (U : SmallEtale B S hS F) :
-    (restrictToChartSchemeFunctor.{u, m} B S hS F hF U).PreservesZeroMorphisms := by
-  let _ : HasSheafify (Opens.grothendieckTopology (chartScheme U))
+theorem _root_.Stacks.AlgebraicGeometry.Space.preservesZeroMorphisms_restrictToChartSchemeFunctor (U : Stacks.AlgebraicGeometry.Space.SmallEtale B S hS F) :
+    (Stacks.AlgebraicGeometry.Space.restrictToChartSchemeFunctor.{u, m} B S hS F hF U).PreservesZeroMorphisms := by
+  let _ : HasSheafify (Opens.grothendieckTopology (Stacks.AlgebraicGeometry.Space.chartScheme U))
       AddCommGrpCat.{max u m} :=
     hasSheafifyEssentiallySmallSite _ _
-  let _ : (Opens.grothendieckTopology (chartScheme U)).WEqualsLocallyBijective
+  let _ : (Opens.grothendieckTopology (Stacks.AlgebraicGeometry.Space.chartScheme U)).WEqualsLocallyBijective
       AddCommGrpCat.{max u m} :=
     GrothendieckTopology.WEqualsLocallyBijective.ofEssentiallySmall _
   have : (SheafOfModules.forget.{max u m}
-      (Stacks.SheafOfModules.Tensor.ringSheaf (smallEtaleRingedSite B S hS F hF).O)).Additive :=
+      (Stacks.SheafOfModules.Tensor.ringSheaf (Stacks.AlgebraicGeometry.Space.smallEtaleRingedSite B S hS F hF).O)).Additive :=
     SheafOfModules.instAdditivePresheafOfModulesObjFunctorOppositeRingCatIsSheafForget _
   have := Stacks.PresheafOfModules.preservesZeroMorphisms_pushforward.{max u m}
-    (R := (Stacks.SheafOfModules.Tensor.ringSheaf (smallEtaleRingedSite B S hS F hF).O).obj)
-    (chartSchemeRestrictionRingHom B S hS F U)
-  have h : (SheafOfModules.uliftForPresentationFunctor.{u + 1, u, u, m, u}
-          (R := Stacks.SheafOfModules.Tensor.ringSheaf (smallEtaleRingedSite B S hS F hF).O) ⋙
+    (R := (Stacks.SheafOfModules.Tensor.ringSheaf (Stacks.AlgebraicGeometry.Space.smallEtaleRingedSite B S hS F hF).O).obj)
+    (Stacks.AlgebraicGeometry.Space.chartSchemeRestrictionRingHom B S hS F U)
+  have h : (Stacks.SheafOfModules.uliftForPresentationFunctor.{u + 1, u, u, m, u}
+          (R := Stacks.SheafOfModules.Tensor.ringSheaf (Stacks.AlgebraicGeometry.Space.smallEtaleRingedSite B S hS F hF).O) ⋙
         SheafOfModules.forget.{max u m}
-          (Stacks.SheafOfModules.Tensor.ringSheaf (smallEtaleRingedSite B S hS F hF).O) ⋙
+          (Stacks.SheafOfModules.Tensor.ringSheaf (Stacks.AlgebraicGeometry.Space.smallEtaleRingedSite B S hS F hF).O) ⋙
         PresheafOfModules.pushforward.{max u m}
           (R := (Stacks.SheafOfModules.Tensor.ringSheaf
-            (smallEtaleRingedSite B S hS F hF).O).obj)
-          (chartSchemeRestrictionRingHom B S hS F U) ⋙
+            (Stacks.AlgebraicGeometry.Space.smallEtaleRingedSite B S hS F hF).O).obj)
+          (Stacks.AlgebraicGeometry.Space.chartSchemeRestrictionRingHom B S hS F U) ⋙
         PresheafOfModules.sheafification.{max u m}
-          (𝟙 (chartScheme U).ringCatSheaf.obj)).PreservesZeroMorphisms :=
+          (𝟙 (Stacks.AlgebraicGeometry.Space.chartScheme U).ringCatSheaf.obj)).PreservesZeroMorphisms :=
     inferInstance
   exact h
 
 /-- Restriction to an étale chart's scheme carries the kernel of a morphism of `𝒪_F`-modules to
 the kernel of its restriction, by
 `AlgebraicGeometry.Space.preservesFiniteLimits_restrictToChartSchemeFunctor`. -/
-def restrictToChartSchemeKernelIso (U : SmallEtale B S hS F)
-    {M N : Modules.{u, m} B S hS F hF} (f : M ⟶ N) :
-    restrictToChartScheme B S hS F hF (kernel f) U ≅
-      kernel ((restrictToChartSchemeFunctor B S hS F hF U).map f) :=
-  have := preservesFiniteLimits_restrictToChartSchemeFunctor B S hS F hF U
-  have := preservesZeroMorphisms_restrictToChartSchemeFunctor B S hS F hF U
-  PreservesKernel.iso (restrictToChartSchemeFunctor B S hS F hF U) f
+def _root_.Stacks.AlgebraicGeometry.Space.restrictToChartSchemeKernelIso (U : Stacks.AlgebraicGeometry.Space.SmallEtale B S hS F)
+    {M N : Stacks.AlgebraicGeometry.Space.Modules.{u, m} B S hS F hF} (f : M ⟶ N) :
+    Stacks.AlgebraicGeometry.Space.restrictToChartScheme B S hS F hF (kernel f) U ≅
+      kernel ((Stacks.AlgebraicGeometry.Space.restrictToChartSchemeFunctor B S hS F hF U).map f) :=
+  have := Stacks.AlgebraicGeometry.Space.preservesFiniteLimits_restrictToChartSchemeFunctor B S hS F hF U
+  have := Stacks.AlgebraicGeometry.Space.preservesZeroMorphisms_restrictToChartSchemeFunctor B S hS F hF U
+  PreservesKernel.iso (Stacks.AlgebraicGeometry.Space.restrictToChartSchemeFunctor B S hS F hF U) f
 
 end AlgebraicGeometry.Space
 

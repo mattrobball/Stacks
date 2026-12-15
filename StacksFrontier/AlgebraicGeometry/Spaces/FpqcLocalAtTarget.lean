@@ -46,9 +46,10 @@ coproducts and pullbacks may be computed in sheaves.
 * [Stacks Project, Tag 041J](https://stacks.math.columbia.edu/tag/041J)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 namespace AlgebraicGeometry
 
@@ -281,7 +282,7 @@ private noncomputable def affineCoproductData
   let F : Shrink.{u, u + 1} U.I₀ → Scheme.{u} :=
     fun i => (BigAffineFppf.toScheme B S hS).obj (U.X (e.symm i))
   let W : Scheme.{u} := ∐ F
-  have hW : W.size < B.cutoff := by
+  have hW : (AlgebraicGeometry.Scheme.size W) < B.cutoff := by
     apply Scheme.size_sigmaObj_lt B.aleph0_lt_cutoff B.aleph0_lt_cutoff_cof
       (Cardinal.mk_le_aleph0) F
     intro i
@@ -477,7 +478,7 @@ private theorem affineCoproduct_inclusions_cover
   have hWpre : W.presieve₀ ∈ B.precoverage Tsite := ⟨W, rfl, hW⟩
   have hWgen : Sieve.generate W.presieve₀ ∈ B.topology Tsite :=
     Precoverage.generate_mem_toGrothendieck hWpre
-  have htautSite : PreZeroHypercover.TautologicallyEquivalent Esite W := by
+  have htautSite : CategoryTheory.PreZeroHypercover.TautologicallyEquivalent Esite W := by
     constructor
     · obtain ⟨α, hα⟩ := htaut.1
       refine ⟨α, ?_⟩
@@ -496,7 +497,7 @@ private theorem affineCoproduct_inclusions_cover
       change iso.hom ≫ E'.f (β j) = (W.map B.inclusion).f j
       exact hiso
   have hgenE : Sieve.generate Esite.presieve₀ ∈ B.topology Tsite := by
-    simpa only [PreZeroHypercover.generate_presieve₀_eq_of_tautologicallyEquivalent
+    simpa only [CategoryTheory.PreZeroHypercover.generate_presieve₀_eq_of_tautologicallyEquivalent
       Esite W htautSite] using hWgen
   have hcoverSite : Esite.sieve₀ ∈ B.topology Tsite := by
     simpa [PreZeroHypercover.sieve₀, PreZeroHypercover.presieve₀] using hgenE
@@ -1018,3 +1019,4 @@ end Space
 end AlgebraicGeometry
 
 end
+end Stacks

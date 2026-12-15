@@ -103,13 +103,15 @@ adjoint, preserves the coequalizer which Stacks 0262 part (3) provides over `S`.
 * [Stacks Project, Tag 03I4](https://stacks.math.columbia.edu/tag/03I4)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe v u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 namespace Space
 
@@ -172,7 +174,7 @@ theorem extend_representable
 sheaf represented by the fibre product `S ×_{S'} X' / S`. -/
 @[stacks 03I4 "restriction_representable"]
 theorem restrict_representable
-    (B : BigFppfSite.{u}) (S S' : Scheme.{u})
+    (B : BigFppfSite.{u}) (S S' : AlgebraicGeometry.Scheme.{u})
     (hS : B.Contains S) (hS' : B.Contains S')
     (g : B.obj hS ⟶ B.obj hS')
     (X' : BigFppfOver B S' hS')
@@ -209,7 +211,7 @@ state the clause for the big fppf site, with `T / S'` written as the composite s
 morphism. -/
 @[stacks 03I4 "restriction_evaluation"]
 theorem restrict_eval
-    (B : BigFppfSite.{u}) (S S' : Scheme.{u})
+    (B : BigFppfSite.{u}) (S S' : AlgebraicGeometry.Scheme.{u})
     (hS : B.Contains S) (hS' : B.Contains S')
     (g : B.obj hS ⟶ B.obj hS')
     (F' : Sheaf (BigFppfOver.topology B S' hS') (Type u))
@@ -351,6 +353,7 @@ theorem isIso_relocalizeOfRestricted_unit (J : GrothendieckTopology C)
 end CategoryTheory.OverShriek
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 open CategoryTheory.OverShriek
 
@@ -372,7 +375,7 @@ theorem isSheaf_relocalize (B : BigFppfSite.{u}) (S S' : B.Schemes) (g : S ⟶ S
 /-- A property of the atlas that is stable under isomorphisms passes from `q : h_U ⟶ F` to its
 extension `h_{j U} ≅ Λ h_U ⟶ Λ F`. -/
 private theorem presheaf_relocalize_atlas (B : BigFppfSite.{u}) (S S' : B.Schemes) (g : S ⟶ S')
-    (Q : MorphismProperty Scheme.{u}) [Q.RespectsIso]
+    (Q : MorphismProperty AlgebraicGeometry.Scheme.{u}) [Q.RespectsIso]
     {F : (BigFppfOver B (B.inclusion.obj S) S.property)ᵒᵖ ⥤ Type u}
     {U : BigFppfOver B (B.inclusion.obj S) S.property} {q : yoneda.obj U ⟶ F}
     (hq : (MorphismProperty.inverseImage Q
@@ -412,21 +415,21 @@ theorem isAlgebraicSpace_relocalize (B : BigFppfSite.{u}) (S S' : B.Schemes) (g 
     obtain ⟨ψ, h, σ, hσ⟩ := exists_eq_relocalizeYonedaFactorIso_comp g e
     have hrepσ : yoneda.relativelyRepresentable σ :=
       Functor.relativelyRepresentable.of_diag hF.diagonal_representable σ
-    have hpre : (MorphismProperty.inverseImage (⊤ : MorphismProperty Scheme.{u})
+    have hpre : (MorphismProperty.inverseImage (⊤ : MorphismProperty AlgebraicGeometry.Scheme.{u})
         (BigFppfOver.toScheme B (B.inclusion.obj S) S.property)).presheaf σ :=
       ⟨hrepσ, fun _ _ _ _ _ _ => trivial⟩
     have hext := presheaf_map_relocalize g
-      (P₁ := MorphismProperty.inverseImage (⊤ : MorphismProperty Scheme.{u})
+      (P₁ := MorphismProperty.inverseImage (⊤ : MorphismProperty AlgebraicGeometry.Scheme.{u})
         (BigFppfOver.toScheme B (B.inclusion.obj S) S.property))
-      (P₂ := MorphismProperty.inverseImage (⊤ : MorphismProperty Scheme.{u})
+      (P₂ := MorphismProperty.inverseImage (⊤ : MorphismProperty AlgebraicGeometry.Scheme.{u})
         (BigFppfOver.toScheme B (B.inclusion.obj S') S'.property))
       (fun _ _ => trivial) hpre
     rw [hσ]
     exact MorphismProperty.RespectsIso.precomp yoneda.relativelyRepresentable _ _ hext.1
   · have _ : MorphismProperty.RespectsIso
-        (@Surjective.{u} : MorphismProperty Scheme.{u}) :=
+        (@AlgebraicGeometry.Surjective.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}) :=
       MorphismProperty.IsStableUnderBaseChange.respectsIso
-    have _ : MorphismProperty.RespectsIso (@Etale.{u} : MorphismProperty Scheme.{u}) :=
+    have _ : MorphismProperty.RespectsIso (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}) :=
       MorphismProperty.IsStableUnderBaseChange.respectsIso
     obtain ⟨U, q, hqSurj, hqEtale⟩ := hF.exists_atlas
     refine ⟨(Over.map g).obj U,
@@ -472,7 +475,7 @@ private def extendUnit (X : Sheaf (B.topology.over S) (Type u)) :
 private noncomputable def extendCompare (X : Sheaf (B.topology.over S) (Type u)) :
     (relocalizePresheafFunctor g).obj X.obj ≅ (L.obj X).obj :=
   @asIso _ _ _ _ (relocalizeOfRestricted g (extendUnit B S S' g adj X))
-    (_root_.AlgebraicGeometry.isIso_relocalizeOfRestricted B S S' g adj X)
+    (isIso_relocalizeOfRestricted B S S' g adj X)
 
 private theorem extendCompare_hom (X : Sheaf (B.topology.over S) (Type u)) :
     (extendCompare B S S' g adj X).hom =
@@ -548,17 +551,17 @@ theorem exists_extended_presentation
       f = α.inv ≫ (L.map (⟨P.toSpace⟩ :
         (⟨yoneda.obj P.U, hU⟩ : Sheaf J (Type u)) ⟶ FF)).hom ∧
       (MorphismProperty.presheaf (MorphismProperty.inverseImage
-        (@Surjective.{u} : MorphismProperty Scheme.{u})
+        (@AlgebraicGeometry.Surjective.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
         (BigFppfOver.toScheme B (B.inclusion.obj S') S'.property))) f ∧
       (MorphismProperty.presheaf (MorphismProperty.inverseImage
-        (@Etale.{u} : MorphismProperty Scheme.{u})
+        (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
         (BigFppfOver.toScheme B (B.inclusion.obj S') S'.property))) f ∧
       Nonempty (IsColimit (Cofork.ofπ ff w)) := by
   classical
   dsimp only
-  have _ : MorphismProperty.RespectsIso (@Surjective.{u} : MorphismProperty Scheme.{u}) :=
+  have _ : MorphismProperty.RespectsIso (@AlgebraicGeometry.Surjective.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}) :=
     MorphismProperty.IsStableUnderBaseChange.respectsIso
-  have _ : MorphismProperty.RespectsIso (@Etale.{u} : MorphismProperty Scheme.{u}) :=
+  have _ : MorphismProperty.RespectsIso (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}) :=
     MorphismProperty.IsStableUnderBaseChange.respectsIso
   have hU : Presheaf.IsSheaf (B.topology.over S) (yoneda.obj P.U) :=
     BigFppfOver.isSheaf_yoneda_obj B (B.inclusion.obj S) S.property P.U
@@ -594,7 +597,7 @@ theorem exists_extended_presentation
       (A ≫ (extendCompare B S S' g adj FF).hom) :=
     hpbA.of_iso (Iso.refl _) (Iso.refl _) (Iso.refl _) (extendCompare B S S' g adj FF)
       (by simp) (by simp) (by simp) (by simp)
-  have hArel : ∀ Q : MorphismProperty Scheme.{u}, Q.RespectsIso →
+  have hArel : ∀ Q : MorphismProperty AlgebraicGeometry.Scheme.{u}, Q.RespectsIso →
       (MorphismProperty.presheaf (MorphismProperty.inverseImage Q
         (BigFppfOver.toScheme B (B.inclusion.obj S) S.property))) P.toSpace →
       (MorphismProperty.presheaf (MorphismProperty.inverseImage Q
@@ -610,10 +613,10 @@ theorem exists_extended_presentation
       isEquivalenceRelation_of_isPullback B (B.inclusion.obj S') S'.property
         (A ≫ (extendCompare B S S' g adj FF).hom) ((Over.map g).map P.target)
         ((Over.map g).map P.source) hpb
-    have hEs : Etale ((Over.post B.inclusion).map P.source).left := by
+    have hEs : AlgebraicGeometry.Etale ((Over.post B.inclusion).map P.source).left := by
       simpa only [Stacks.Groupoids.PreRelation.source, prod.lift_snd] using
         P.isEtaleEquivalenceRelation.etale_source
-    have hEt : Etale ((Over.post B.inclusion).map P.target).left := by
+    have hEt : AlgebraicGeometry.Etale ((Over.post B.inclusion).map P.target).left := by
       simpa only [Stacks.Groupoids.PreRelation.target, prod.lift_fst] using
         P.isEtaleEquivalenceRelation.etale_target
     refine { isEquivalenceRelation := ?_, etale_source := ?_, etale_target := ?_ }
@@ -684,3 +687,4 @@ add_to_stacks 03I4 "restriction_evaluation"
   CategoryTheory.Functor.sheafPushforwardContinuous_obj_obj_obj
 
 end
+end Stacks

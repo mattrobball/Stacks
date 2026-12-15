@@ -47,26 +47,28 @@ isomorphism classes of the singular local rings therefore decreases for the mult
 * `AlgebraicGeometry.exists_singularPointBlowupChain_isRegular_of_blowUpRel`: the assembly.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory IsLocalRing TopologicalSpace
+open _root_.CategoryTheory _root_.IsLocalRing _root_.TopologicalSpace
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- The property the source asks of every stage of the resolution of a rational double point:
 the stage is normal and has finitely many singular points, the local ring at each of which is
 the ring of a Situation [Stacks, Tag 0BGC] ("singular points of the same type"). -/
-def HasRationalDoublePointSingularities (Y : Scheme.{u}) : Prop :=
+def HasRationalDoublePointSingularities (Y : AlgebraicGeometry.Scheme.{u}) : Prop :=
   IsNormal Y ∧ (singularLocus Y).Finite ∧
     ∀ y ∈ singularLocus Y, ∃ S : RationalDoublePointSituation.{u},
       Nonempty (S.A ≃+* Y.presheaf.stalk y)
 
 /-- `AlgebraicGeometry.HasRationalDoublePointSingularities` together with Noetherianity and
 closedness of the singular points. -/
-def IsRationalDoublePointStageNoetherian (Y : Scheme.{u}) : Prop :=
-  IsNoetherian Y ∧ HasRationalDoublePointSingularities Y ∧
+def IsRationalDoublePointStageNoetherian (Y : AlgebraicGeometry.Scheme.{u}) : Prop :=
+  AlgebraicGeometry.IsNoetherian Y ∧ HasRationalDoublePointSingularities Y ∧
     ∀ y ∈ singularLocus Y, IsClosed ({y} : Set Y)
 
 namespace RationalDoublePointSituation
@@ -94,7 +96,7 @@ def isoSetoid : Setoid RationalDoublePointSituation.{u} where
   iseqv := ⟨fun _ => ⟨RingEquiv.refl _⟩, fun ⟨e⟩ => ⟨e.symm⟩, fun ⟨e⟩ ⟨f⟩ => ⟨e.trans f⟩⟩
 
 /-- The relation `≺` on isomorphism classes. -/
-def BlowUpRelClass : Quotient isoSetoid.{u} → Quotient isoSetoid.{u} → Prop :=
+def BlowUpRelClass : _root_.Quotient isoSetoid.{u} → _root_.Quotient isoSetoid.{u} → Prop :=
   Quotient.lift₂ BlowUpRel (by
     rintro T S T' S' ⟨eT⟩ ⟨eS⟩
     exact propext
@@ -131,7 +133,7 @@ namespace RationalDoublePointSituation
 
 /-- The relation `≺` on isomorphism classes, extended to `Option` by an isolated bottom element
 `none`, which stands for the class of a point without rational double point local ring. -/
-def BlowUpRelOption : Option (Quotient isoSetoid.{u}) → Option (Quotient isoSetoid.{u}) → Prop
+def BlowUpRelOption : Option (_root_.Quotient isoSetoid.{u}) → Option (_root_.Quotient isoSetoid.{u}) → Prop
   | some a, some b => BlowUpRelClass a b
   | _, _ => False
 
@@ -156,7 +158,7 @@ open RationalDoublePointSituation
 open scoped Classical in
 /-- The isomorphism class of the local ring at a point, when it is the ring of a Situation
 0BGC. -/
-def stalkClass (Y : Scheme.{u}) (y : Y) : Option (Quotient isoSetoid.{u}) :=
+def stalkClass (Y : AlgebraicGeometry.Scheme.{u}) (y : Y) : Option (_root_.Quotient isoSetoid.{u}) :=
   if h : ∃ S : RationalDoublePointSituation.{u}, Nonempty (S.A ≃+* Y.presheaf.stalk y) then
     some (Quotient.mk _ h.choose)
   else none
@@ -164,7 +166,7 @@ def stalkClass (Y : Scheme.{u}) (y : Y) : Option (Quotient isoSetoid.{u}) :=
 open scoped Classical in
 /-- If the local ring at `y` is isomorphic to the ring of `S`, then the class of the local ring at
 `y` is the class of `S`. -/
-theorem stalkClass_eq_some {Y : Scheme.{u}} {y : Y} (S : RationalDoublePointSituation.{u})
+theorem stalkClass_eq_some {Y : AlgebraicGeometry.Scheme.{u}} {y : Y} (S : RationalDoublePointSituation.{u})
     (e : S.A ≃+* Y.presheaf.stalk y) : stalkClass Y y = some (Quotient.mk _ S) := by
   have h : ∃ S : RationalDoublePointSituation.{u}, Nonempty (S.A ≃+* Y.presheaf.stalk y) :=
     ⟨S, ⟨e⟩⟩
@@ -175,7 +177,7 @@ theorem stalkClass_eq_some {Y : Scheme.{u}} {y : Y} (S : RationalDoublePointSitu
 
 open scoped Classical in
 /-- Points with isomorphic local rings have the same class. -/
-theorem stalkClass_congr {Y Z : Scheme.{u}} {y : Y} {z : Z}
+theorem stalkClass_congr {Y Z : AlgebraicGeometry.Scheme.{u}} {y : Y} {z : Z}
     (e : Y.presheaf.stalk y ≃+* Z.presheaf.stalk z) : stalkClass Y y = stalkClass Z z := by
   by_cases h : ∃ S : RationalDoublePointSituation.{u}, Nonempty (S.A ≃+* Y.presheaf.stalk y)
   · obtain ⟨S, ⟨f⟩⟩ := h
@@ -186,7 +188,7 @@ theorem stalkClass_congr {Y Z : Scheme.{u}} {y : Y} {z : Z}
 
 open scoped Classical in
 /-- The multiset of isomorphism classes of the local rings at the singular points of a stage. -/
-def stageMultiset (Y : Scheme.{u}) : Multiset (Option (Quotient isoSetoid.{u})) :=
+def stageMultiset (Y : AlgebraicGeometry.Scheme.{u}) : Multiset (Option (_root_.Quotient isoSetoid.{u})) :=
   if h : (singularLocus Y).Finite then h.toFinset.val.map (stalkClass Y) else 0
 
 /-- A ring isomorphism carries regularity. -/
@@ -196,50 +198,50 @@ theorem isRegularLocalRing_iff_of_ringEquiv {R R' : Type*} [CommRing R] [CommRin
   ⟨fun _ => IsRegularLocalRing.of_ringEquiv e, fun _ => IsRegularLocalRing.of_ringEquiv e.symm⟩
 
 /-- A morphism of schemes that is an isomorphism on stalks at `x` identifies the local rings. -/
-private theorem nonempty_ringEquiv_stalk_of_isIso_stalkMap {X Y : Scheme.{u}} (f : X ⟶ Y) (x : X)
+private theorem nonempty_ringEquiv_stalk_of_isIso_stalkMap {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y) (x : X)
     [IsIso (f.stalkMap x)] : Nonempty (Y.presheaf.stalk (f x) ≃+* X.presheaf.stalk x) :=
   ⟨(asIso (f.stalkMap x)).commRingCatIsoToRingEquiv⟩
 
 /-- A morphism of schemes that is an isomorphism on stalks at `x` preserves singularity at `x`. -/
-private theorem mem_singularLocus_iff_of_isIso_stalkMap {X Y : Scheme.{u}} (f : X ⟶ Y) (x : X)
+private theorem mem_singularLocus_iff_of_isIso_stalkMap {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y) (x : X)
     [IsIso (f.stalkMap x)] : f x ∈ singularLocus Y ↔ x ∈ singularLocus X :=
   not_congr (isRegularLocalRing_iff_of_ringEquiv
     (nonempty_ringEquiv_stalk_of_isIso_stalkMap f x).some)
 
 section BlowUpOffCentre
 
-variable {W : Scheme.{u}} (w : W) (hwc : IsClosed ({w} : Set W))
+variable {W : AlgebraicGeometry.Scheme.{u}} (w : W) (hwc : IsClosed ({w} : Set W))
 
 /-- Off the blown-up closed point, the local rings of the blowup are those of the base. -/
 theorem nonempty_ringEquiv_stalk_blowUpToBase_of_ne
-    (z : blowUp (Scheme.IdealSheafData.vanishingIdeal (⟨{w}, hwc⟩ : Closeds W)))
-    (hz : blowUpToBase (Scheme.IdealSheafData.vanishingIdeal (⟨{w}, hwc⟩ : Closeds W)) z ≠ w) :
+    (z : blowUp (AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal (⟨{w}, hwc⟩ : Closeds W)))
+    (hz : blowUpToBase (AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal (⟨{w}, hwc⟩ : Closeds W)) z ≠ w) :
     Nonempty ((blowUp
-      (Scheme.IdealSheafData.vanishingIdeal (⟨{w}, hwc⟩ : Closeds W))).presheaf.stalk z ≃+*
+      (AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal (⟨{w}, hwc⟩ : Closeds W))).presheaf.stalk z ≃+*
         W.presheaf.stalk
-        (blowUpToBase (Scheme.IdealSheafData.vanishingIdeal (⟨{w}, hwc⟩ : Closeds W)) z)) := by
+        (blowUpToBase (AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal (⟨{w}, hwc⟩ : Closeds W)) z)) := by
   have := isIso_stalkMap_blowUpToBase_of_ne w hwc z hz
   exact ⟨(nonempty_ringEquiv_stalk_of_isIso_stalkMap _ z).some.symm⟩
 
 /-- Off the blown-up closed point, a point of the blowup is singular iff its image is. -/
 theorem mem_singularLocus_blowUp_iff_of_ne
-    (z : blowUp (Scheme.IdealSheafData.vanishingIdeal (⟨{w}, hwc⟩ : Closeds W)))
-    (hz : blowUpToBase (Scheme.IdealSheafData.vanishingIdeal (⟨{w}, hwc⟩ : Closeds W)) z ≠ w) :
-    z ∈ singularLocus (blowUp (Scheme.IdealSheafData.vanishingIdeal (⟨{w}, hwc⟩ : Closeds W))) ↔
-      blowUpToBase (Scheme.IdealSheafData.vanishingIdeal (⟨{w}, hwc⟩ : Closeds W)) z ∈
+    (z : blowUp (AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal (⟨{w}, hwc⟩ : Closeds W)))
+    (hz : blowUpToBase (AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal (⟨{w}, hwc⟩ : Closeds W)) z ≠ w) :
+    z ∈ singularLocus (blowUp (AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal (⟨{w}, hwc⟩ : Closeds W))) ↔
+      blowUpToBase (AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal (⟨{w}, hwc⟩ : Closeds W)) z ∈
         singularLocus W :=
   have := isIso_stalkMap_blowUpToBase_of_ne w hwc z hz
   (mem_singularLocus_iff_of_isIso_stalkMap _ z).symm
 
 /-- Off the blown-up closed point, a point of the blowup is closed if its image is. -/
 theorem isClosed_singleton_blowUp_of_ne
-    {z : blowUp (Scheme.IdealSheafData.vanishingIdeal (⟨{w}, hwc⟩ : Closeds W))}
-    (hz : blowUpToBase (Scheme.IdealSheafData.vanishingIdeal (⟨{w}, hwc⟩ : Closeds W)) z ≠ w)
-    (h : IsClosed ({blowUpToBase (Scheme.IdealSheafData.vanishingIdeal (⟨{w}, hwc⟩ : Closeds W)) z}
+    {z : blowUp (AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal (⟨{w}, hwc⟩ : Closeds W))}
+    (hz : blowUpToBase (AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal (⟨{w}, hwc⟩ : Closeds W)) z ≠ w)
+    (h : IsClosed ({blowUpToBase (AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal (⟨{w}, hwc⟩ : Closeds W)) z}
       : Set W)) :
     IsClosed ({z} : Set
-      (blowUp (Scheme.IdealSheafData.vanishingIdeal (⟨{w}, hwc⟩ : Closeds W)))) := by
-  set b := blowUpToBase (Scheme.IdealSheafData.vanishingIdeal (⟨{w}, hwc⟩ : Closeds W))
+      (blowUp (AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal (⟨{w}, hwc⟩ : Closeds W)))) := by
+  set b := blowUpToBase (AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal (⟨{w}, hwc⟩ : Closeds W))
   have hset : ({z} : Set _) = b.base ⁻¹' {b z} := by
     ext z'
     simp only [Set.mem_singleton_iff, Set.mem_preimage]
@@ -252,11 +254,11 @@ open scoped Classical in
 the singular local rings of `W` other than `w`. -/
 theorem map_stalkClass_filter_ne_blowUp (hfin : (singularLocus W).Finite)
     (hfin' : (singularLocus
-      (blowUp (Scheme.IdealSheafData.vanishingIdeal (⟨{w}, hwc⟩ : Closeds W)))).Finite) :
+      (blowUp (AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal (⟨{w}, hwc⟩ : Closeds W)))).Finite) :
     (hfin'.toFinset.val.filter (fun z => ¬ blowUpToBase
-        (Scheme.IdealSheafData.vanishingIdeal (⟨{w}, hwc⟩ : Closeds W)) z = w)).map
+        (AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal (⟨{w}, hwc⟩ : Closeds W)) z = w)).map
       (stalkClass _) = (hfin.toFinset.erase w).val.map (stalkClass W) := by
-  set I := Scheme.IdealSheafData.vanishingIdeal (⟨{w}, hwc⟩ : Closeds W)
+  set I := AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal (⟨{w}, hwc⟩ : Closeds W)
   set b := blowUpToBase I
   set F := hfin.toFinset with hF
   set F' := hfin'.toFinset with hF'
@@ -285,17 +287,17 @@ class at that point, the multiset of classes of singular local rings decreases. 
 theorem cutExpand_stageMultiset_blowUp (hw : w ∈ singularLocus W)
     (hfin : (singularLocus W).Finite)
     (hfin' : (singularLocus
-      (blowUp (Scheme.IdealSheafData.vanishingIdeal (⟨{w}, hwc⟩ : Closeds W)))).Finite)
+      (blowUp (AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal (⟨{w}, hwc⟩ : Closeds W)))).Finite)
     (hlt : ∀ z ∈ singularLocus
-        (blowUp (Scheme.IdealSheafData.vanishingIdeal (⟨{w}, hwc⟩ : Closeds W))),
-      blowUpToBase (Scheme.IdealSheafData.vanishingIdeal (⟨{w}, hwc⟩ : Closeds W)) z = w →
+        (blowUp (AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal (⟨{w}, hwc⟩ : Closeds W))),
+      blowUpToBase (AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal (⟨{w}, hwc⟩ : Closeds W)) z = w →
         BlowUpRelOption (stalkClass _ z) (stalkClass W w)) :
     Relation.CutExpand BlowUpRelOption
-      (stageMultiset (blowUp (Scheme.IdealSheafData.vanishingIdeal (⟨{w}, hwc⟩ : Closeds W))))
+      (stageMultiset (blowUp (AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal (⟨{w}, hwc⟩ : Closeds W))))
       (stageMultiset W) := by
   classical
   have hoff := map_stalkClass_filter_ne_blowUp w hwc hfin hfin'
-  set I := Scheme.IdealSheafData.vanishingIdeal (⟨{w}, hwc⟩ : Closeds W)
+  set I := AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal (⟨{w}, hwc⟩ : Closeds W)
   set b := blowUpToBase I
   rw [stageMultiset, dite_eq_left hfin', stageMultiset, dite_eq_left hfin]
   set F := hfin.toFinset
@@ -321,15 +323,15 @@ end BlowUpOffCentre
 
 /-- Blowing up a singular point of a stage gives a stage again. -/
 theorem isRationalDoublePointStageNoetherian_blowUp
-    (hL : RationalDoublePointBlowUpProperties.{u}) {W : Scheme.{u}}
+    (hL : RationalDoublePointBlowUpProperties.{u}) {W : AlgebraicGeometry.Scheme.{u}}
     (hW : IsRationalDoublePointStageNoetherian W) (w : W) (hw : w ∈ singularLocus W)
     (hwc : IsClosed ({w} : Set W)) :
     IsRationalDoublePointStageNoetherian
-      (blowUp (Scheme.IdealSheafData.vanishingIdeal (⟨{w}, hwc⟩ : Closeds W))) := by
+      (blowUp (AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal (⟨{w}, hwc⟩ : Closeds W))) := by
   obtain ⟨hnoeth, ⟨hnorm, hfin, hrdp⟩, hclosed⟩ := hW
   have := hnoeth
   obtain ⟨T, ⟨eT⟩⟩ := hrdp w hw
-  set I := Scheme.IdealSheafData.vanishingIdeal (⟨{w}, hwc⟩ : Closeds W)
+  set I := AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal (⟨{w}, hwc⟩ : Closeds W)
   set b := blowUpToBase I
   obtain ⟨ψ, -, hψiso, -, hψsurj, hψclosed, -⟩ :=
     exists_hom_blowUp_maximalIdealSheaf_localization T.A w hwc eT
@@ -373,11 +375,11 @@ theorem isRationalDoublePointStageNoetherian_blowUp
 /-- Blowing up a singular point of a stage decreases the multiset of classes of singular local
 rings: the class at the blown-up point is replaced by the `≺`-smaller classes over it. -/
 theorem cutExpand_stageMultiset_blowUp_of_stage
-    (hL : RationalDoublePointBlowUpProperties.{u}) {W : Scheme.{u}}
+    (hL : RationalDoublePointBlowUpProperties.{u}) {W : AlgebraicGeometry.Scheme.{u}}
     (hW : IsRationalDoublePointStageNoetherian W) (w : W) (hw : w ∈ singularLocus W)
     (hwc : IsClosed ({w} : Set W)) :
     Relation.CutExpand BlowUpRelOption
-      (stageMultiset (blowUp (Scheme.IdealSheafData.vanishingIdeal (⟨{w}, hwc⟩ : Closeds W))))
+      (stageMultiset (blowUp (AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal (⟨{w}, hwc⟩ : Closeds W))))
       (stageMultiset W) := by
   have hfin' := (isRationalDoublePointStageNoetherian_blowUp hL hW w hw hwc).2.1.2.1
   obtain ⟨hnoeth, ⟨-, hfin, hrdp⟩, -⟩ := hW
@@ -401,13 +403,13 @@ theorem cutExpand_stageMultiset_blowUp_of_stage
 and the multiset of classes of singular local rings decreases: the class at the blown-up point is
 replaced by the classes at the singular points over it, which are `≺`-smaller. -/
 theorem IsRationalDoublePointStageNoetherian.blowUp_step
-    (hL : RationalDoublePointBlowUpProperties.{u}) {W : Scheme.{u}}
+    (hL : RationalDoublePointBlowUpProperties.{u}) {W : AlgebraicGeometry.Scheme.{u}}
     (hW : IsRationalDoublePointStageNoetherian W) (w : W) (hw : w ∈ singularLocus W)
     (hwc : IsClosed ({w} : Set W)) :
     IsRationalDoublePointStageNoetherian
-        (blowUp (Scheme.IdealSheafData.vanishingIdeal (⟨{w}, hwc⟩ : Closeds W))) ∧
+        (blowUp (AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal (⟨{w}, hwc⟩ : Closeds W))) ∧
       Relation.CutExpand BlowUpRelOption
-        (stageMultiset (blowUp (Scheme.IdealSheafData.vanishingIdeal (⟨{w}, hwc⟩ : Closeds W))))
+        (stageMultiset (blowUp (AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal (⟨{w}, hwc⟩ : Closeds W))))
         (stageMultiset W) :=
   ⟨isRationalDoublePointStageNoetherian_blowUp hL hW w hw hwc,
     cutExpand_stageMultiset_blowUp_of_stage hL hW w hw hwc⟩
@@ -417,8 +419,8 @@ its maximal ideal and the well-foundedness of `≺`, every stage is resolved by 
 blowups in singular closed points through stages. -/
 theorem exists_singularPointBlowupChain_isRegular_of_blowUpRel
     (hL : RationalDoublePointBlowUpProperties.{u}) (hwf : WellFounded BlowUpRel.{u})
-    (X : Scheme.{u}) (hX : IsRationalDoublePointStageNoetherian X) :
-    ∃ (Y : Scheme.{u}) (f : Y ⟶ X),
+    (X : AlgebraicGeometry.Scheme.{u}) (hX : IsRationalDoublePointStageNoetherian X) :
+    ∃ (Y : AlgebraicGeometry.Scheme.{u}) (f : Y ⟶ X),
       SingularPointBlowupChain IsRationalDoublePointStageNoetherian X Y f ∧ IsRegular Y := by
   classical
   refine exists_singularPointBlowupChain_isRegular_of_wellFounded
@@ -442,9 +444,9 @@ theorem exists_singularPointBlowupChain_isRegular_of_blowUpRel
 /-- A closed point of a scheme proper over the spectrum of a local ring lies over the closed
 point. -/
 theorem apply_eq_closedPoint_of_isClosed_of_isProper {A : Type u} [CommRing A] [IsLocalRing A]
-    {Y : Scheme.{u}} (f : Y ⟶ Spec (.of A)) [IsProper f] (y : Y)
-    (hy : IsClosed ({y} : Set Y)) : f y = closedPoint A := by
-  have hc : IsClosed ({f y} : Set (Spec (.of A))) := by
+    {Y : AlgebraicGeometry.Scheme.{u}} (f : Y ⟶ AlgebraicGeometry.Spec (.of A)) [AlgebraicGeometry.IsProper f] (y : Y)
+    (hy : IsClosed ({y} : Set Y)) : f y = _root_.IsLocalRing.closedPoint A := by
+  have hc : IsClosed ({f y} : Set (AlgebraicGeometry.Spec (.of A))) := by
     rw [← Set.image_singleton]
     exact f.isClosedMap _ hy
   exact PrimeSpectrum.ext <|
@@ -456,32 +458,32 @@ point.** Every stage is normal, so blowing up and blowing up then normalizing ag
 normalization isomorphism; every stage is proper over the base, so its closed points lie over the
 closed point. -/
 theorem SingularPointBlowupChain.factorsAsNormalizedPointBlowups {A : Type u} [CommRing A]
-    [IsLocalRing A] {Y : Scheme.{u}} {f : Y ⟶ Spec (.of A)}
-    (h : SingularPointBlowupChain IsRationalDoublePointStageNoetherian (Spec (.of A)) Y f) :
-    IsProper f ∧ Stacks.ResolutionOfSurfaces.FactorsAsNormalizedPointBlowups (Spec (.of A))
-      {closedPoint A} Y f := by
+    [IsLocalRing A] {Y : AlgebraicGeometry.Scheme.{u}} {f : Y ⟶ AlgebraicGeometry.Spec (.of A)}
+    (h : SingularPointBlowupChain IsRationalDoublePointStageNoetherian (AlgebraicGeometry.Spec (.of A)) Y f) :
+    AlgebraicGeometry.IsProper f ∧ Stacks.ResolutionOfSurfaces.FactorsAsNormalizedPointBlowups (AlgebraicGeometry.Spec (.of A))
+      {_root_.IsLocalRing.closedPoint A} Y f := by
   induction h with
   | refl hX =>
     exact ⟨inferInstance, Stacks.ResolutionOfSurfaces.FactorsAsNormalizedPointBlowups.refl _⟩
   | @step W g hh w hw hsing hP ih =>
     obtain ⟨hgp, hfac⟩ := ih
     have := hgp
-    have : IsNoetherian W := hh.last.1
+    have : AlgebraicGeometry.IsNoetherian W := hh.last.1
     have hZ : ∀ U : W.Opens, IsCompact (U : Set W) → (irreducibleComponents U).Finite := by
       intro U hU
-      have : IsNoetherian U :=
+      have : AlgebraicGeometry.IsNoetherian U :=
         { toIsLocallyNoetherian := inferInstance
           toCompactSpace := isCompact_iff_compactSpace.mp hU }
-      exact finite_irreducibleComponents_of_isNoetherian
-    have : IsNormal (blowUp (Scheme.IdealSheafData.vanishingIdeal (⟨{w}, hw⟩ : Closeds W))) :=
+      exact AlgebraicGeometry.finite_irreducibleComponents_of_isNoetherian
+    have : IsNormal (blowUp (AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal (⟨{w}, hw⟩ : Closeds W))) :=
       hP.2.1.1
     have := Scheme.isIso_normalization_of_isNormal
-      (blowUp (Scheme.IdealSheafData.vanishingIdeal (⟨{w}, hw⟩ : Closeds W)))
+      (blowUp (AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal (⟨{w}, hw⟩ : Closeds W)))
       (Stacks.Blowup.finite_irreducibleComponents_blowUp _ hZ)
     refine ⟨inferInstance, ?_⟩
     refine ((hfac.step hZ w hw (apply_eq_closedPoint_of_isClosed_of_isProper g w hw)).of_iso
       (asIso (Scheme.normalization
-      (blowUp (Scheme.IdealSheafData.vanishingIdeal (⟨{w}, hw⟩ : Closeds W)))
+      (blowUp (AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal (⟨{w}, hw⟩ : Closeds W)))
       (Stacks.Blowup.finite_irreducibleComponents_blowUp _ hZ))).symm).congr ?_
     simp [Stacks.Blowup.normalizedBlowUp]
 
@@ -490,11 +492,11 @@ with normal completion, which is Gorenstein, is a stage. -/
 theorem isRationalDoublePointStageNoetherian_spec (A : Type u) [CommRing A] [IsLocalRing A]
     [IsNormalDomain A] (hN : IsNagataRing A) (hdim : ringKrullDim A = 2)
     (hrat : DefinesRationalSingularity A)
-    (hcompl : IsNormalRing (AdicCompletion (maximalIdeal A) A))
+    (hcompl : IsNormalRing (AdicCompletion (_root_.IsLocalRing.maximalIdeal A) A))
     (hgor : letI := hN.isNoetherianRing; Dualizing.IsGorensteinLocalRing A) :
-    IsRationalDoublePointStageNoetherian (Spec (.of A)) := by
+    IsRationalDoublePointStageNoetherian (AlgebraicGeometry.Spec (.of A)) := by
   have : IsNoetherianRing A := hN.isNoetherianRing
-  have hcd : IsNormalDomain (AdicCompletion (maximalIdeal A) A) := by
+  have hcd : IsNormalDomain (AdicCompletion (_root_.IsLocalRing.maximalIdeal A) A) := by
     obtain ⟨hD, hIC⟩ := hcompl.of_isLocalRing
     exact ⟨hD, hIC⟩
   obtain ⟨hnorm, hfin, -, hsit⟩ :=
@@ -514,10 +516,10 @@ theorem exists_chains_isRegular_of_blowUpProperties
     (hL : RationalDoublePointBlowUpProperties.{u}) (hwf : WellFounded BlowUpRel.{u})
     (A : Type u) [CommRing A] [IsLocalRing A] [IsNormalDomain A] (hN : IsNagataRing A)
     (hdim : ringKrullDim A = 2) (hrat : DefinesRationalSingularity A)
-    (hcompl : IsNormalRing (AdicCompletion (maximalIdeal A) A))
+    (hcompl : IsNormalRing (AdicCompletion (_root_.IsLocalRing.maximalIdeal A) A))
     (hgor : letI := hN.isNoetherianRing; Dualizing.IsGorensteinLocalRing A) :
-    ∃ (Y : Scheme.{u}) (f : Y ⟶ Spec (.of A)),
-      SingularPointBlowupChain IsRationalDoublePointStageNoetherian (Spec (.of A)) Y f ∧
+    ∃ (Y : AlgebraicGeometry.Scheme.{u}) (f : Y ⟶ AlgebraicGeometry.Spec (.of A)),
+      SingularPointBlowupChain IsRationalDoublePointStageNoetherian (AlgebraicGeometry.Spec (.of A)) Y f ∧
         IsRegular Y :=
   exists_singularPointBlowupChain_isRegular_of_blowUpRel hL hwf _
     (isRationalDoublePointStageNoetherian_spec A hN hdim hrat hcompl hgor)
@@ -525,3 +527,4 @@ theorem exists_chains_isRegular_of_blowUpProperties
 end AlgebraicGeometry
 
 end
+end Stacks

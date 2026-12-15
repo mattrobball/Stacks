@@ -108,11 +108,12 @@ surjectivity on the right is the étale-local vanishing of an obstruction in
 * [Stacks Project, Tag 071H](https://stacks.math.columbia.edu/tag/071H)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.modulePushforward_additive
 
 @[expose] public noncomputable section
 
-open CategoryTheory Category Limits Pretriangulated
+open _root_.CategoryTheory Category Limits Pretriangulated
 
 universe w w' v v' u u'
 
@@ -322,17 +323,17 @@ lemma eval_map_mvLift (K : CochainComplex A ℤ) (n : ℤ) :
           ((NatTrans.mapHomologicalComplex (mapUnit ηU G) (ComplexShape.up ℤ)).app K)
           ((NatTrans.mapHomologicalComplex (mapUnit ηV G) (ComplexShape.up ℤ)).app K)) =
       biprod.lift (G.map (ηU.app (K.X n))) (G.map (ηV.app (K.X n))) ≫
-        ((HomologicalComplex.eval C (ComplexShape.up ℤ) n).biprodIsoOfAdditive
+        ((Functor.biprodIsoOfAdditive (HomologicalComplex.eval C (ComplexShape.up ℤ) n)
           (((ΦU ⋙ G).mapHomologicalComplex (ComplexShape.up ℤ)).obj K)
-          (((ΦV ⋙ G).mapHomologicalComplex (ComplexShape.up ℤ)).obj K)).inv := by
+          (((ΦV ⋙ G).mapHomologicalComplex (ComplexShape.up ℤ)).obj K))).inv := by
   rw [Iso.eq_comp_inv, Functor.biprodIsoOfAdditive_hom_map_lift]
   rfl
 
 /-- Degreewise reading of the second Mayer–Vietoris map of cochain complexes. -/
 lemma eval_map_mvDesc (K : CochainComplex A ℤ) (n : ℤ) :
-    ((HomologicalComplex.eval C (ComplexShape.up ℤ) n).biprodIsoOfAdditive
+    ((Functor.biprodIsoOfAdditive (HomologicalComplex.eval C (ComplexShape.up ℤ) n)
           (((ΦU ⋙ G).mapHomologicalComplex (ComplexShape.up ℤ)).obj K)
-          (((ΦV ⋙ G).mapHomologicalComplex (ComplexShape.up ℤ)).obj K)).inv ≫
+          (((ΦV ⋙ G).mapHomologicalComplex (ComplexShape.up ℤ)).obj K))).inv ≫
         (HomologicalComplex.eval C (ComplexShape.up ℤ) n).map
           (biprod.desc ((NatTrans.mapHomologicalComplex (Functor.whiskerRight dU G)
               (ComplexShape.up ℤ)).app K)
@@ -373,9 +374,9 @@ private lemma shortExact_mvShortComplex_of_degreewise (K : CochainComplex A ℤ)
   refine HomologicalComplex.shortExact_of_degreewise_shortExact _ (fun n => ?_)
   refine ShortComplex.shortExact_of_iso ?_ (h n)
   refine ShortComplex.isoMk (Iso.refl _)
-    (((HomologicalComplex.eval C (ComplexShape.up ℤ) n).biprodIsoOfAdditive
+    (((Functor.biprodIsoOfAdditive (HomologicalComplex.eval C (ComplexShape.up ℤ) n)
       (((ΦU ⋙ G).mapHomologicalComplex (ComplexShape.up ℤ)).obj K)
-      (((ΦV ⋙ G).mapHomologicalComplex (ComplexShape.up ℤ)).obj K)).symm)
+      (((ΦV ⋙ G).mapHomologicalComplex (ComplexShape.up ℤ)).obj K))).symm)
     (Iso.refl _) ?_ ?_
   · dsimp only [mvShortComplex, ShortComplex.map_X₁, ShortComplex.map_f, Iso.refl_hom,
       Iso.symm_hom]
@@ -613,7 +614,7 @@ theorem exists_natTrans_mem_distTriang_mapMayerVietoris_of_injective
     (fun E => shortExact_mvShortComplex_of_injective ηU ηV dU dV hzero G hMV (Res E)
       (hResInj E))
     (fun E => kinjIso G RX αX (Res E) (hX _ (hResK E)) ≪≫ RX.mapIso (e E))
-    (fun E => DerivedCategory.Q.biprodIsoOfAdditive _ _ ≪≫
+    (fun E => (Functor.biprodIsoOfAdditive DerivedCategory.Q _ _) ≪≫
       biprod.mapIso (kinjIso (ΦU ⋙ G) RU αU (Res E) (hU _ (hResK E)) ≪≫ RU.mapIso (e E))
         (kinjIso (ΦV ⋙ G) RV αV (Res E) (hV _ (hResK E)) ≪≫ RV.mapIso (e E)))
     (fun E => kinjIso (ΦP ⋙ G) RP αP (Res E) (hP _ (hResK E)) ≪≫ RP.mapIso (e E))
@@ -632,7 +633,7 @@ theorem exists_natTrans_mem_distTriang_mapMayerVietoris_of_injective
     have cV := kinjIso_trans_hom_rightDerivedNatTrans RV RP αV αP hRV hRP
       (Functor.whiskerRight dV G) (hV _ (hResK E)) (hP _ (hResK E)) (e E)
     dsimp only [mvShortComplex, Iso.trans_hom]
-    rw [Category.assoc, biprod.mapIso_hom, biprod.map_desc, ← Iso.inv_comp_eq,
+    rw [Category.assoc, biprod.mapIso_hom, Limits.biprod.map_desc, ← Iso.inv_comp_eq,
       Functor.biprodIsoOfAdditive_inv_map_desc_assoc, DerivedCategory.Q.map_neg]
     refine biprod.hom_ext' _ _ ?_ ?_
     · simpa using cU
@@ -686,13 +687,14 @@ end Functorial
 end CategoryTheory.PushforwardMayerVietoris
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 open CategoryTheory.PushforwardMayerVietoris
 
 attribute [local instance] etaleModulePullback_additive
   preservesFiniteLimits_etaleModulePullback preservesFiniteColimits_etaleModulePullback
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 section Sections
 
@@ -1298,3 +1300,4 @@ end Unconditional
 end AlgebraicGeometry.Space
 
 end
+end Stacks

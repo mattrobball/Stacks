@@ -55,6 +55,7 @@ the henselian pair is that `I` is contained in the Jacobson radical of `A`, so t
 * [Stacks Project, Tag 0GS2](https://stacks.math.columbia.edu/tag/0GS2)
 -/
 
+namespace Stacks
 @[expose] public section
 
 open CategoryTheory Limits
@@ -89,47 +90,48 @@ theorem PrimeSpectrum.exists_specializes_mem_zeroLocus_of_le_jacobson {A : Type*
   exact hI.trans (by rw [Ideal.jacobson]; exact sInf_le ⟨bot_le, hm⟩)
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- The property that a morphism of schemes is both finite and étale. -/
-abbrev finiteEtale : MorphismProperty Scheme.{u} := @IsFinite ⊓ @Etale
+abbrev finiteEtale : MorphismProperty AlgebraicGeometry.Scheme.{u} := @AlgebraicGeometry.IsFinite ⊓ @AlgebraicGeometry.Etale
 
 /-- Finite étale morphisms contain the identities and are stable under composition. -/
-instance : MorphismProperty.IsMultiplicative (finiteEtale : MorphismProperty Scheme.{u}) :=
+instance : MorphismProperty.IsMultiplicative (finiteEtale : MorphismProperty AlgebraicGeometry.Scheme.{u}) :=
   MorphismProperty.IsMultiplicative.inf
 
 /-- Finite étale morphisms are stable under base change. -/
 instance :
-    MorphismProperty.IsStableUnderBaseChange (finiteEtale : MorphismProperty Scheme.{u}) :=
+    MorphismProperty.IsStableUnderBaseChange (finiteEtale : MorphismProperty AlgebraicGeometry.Scheme.{u}) :=
   MorphismProperty.IsStableUnderBaseChange.inf
 
 /-- Finite étale morphisms cancel on the right: if `g` and `f ≫ g` are finite étale, so is `f`.
 For the finiteness half this uses that a finite morphism is separated, and for the étale half
 that an étale morphism is unramified. -/
 instance : MorphismProperty.HasOfPostcompProperty
-    (finiteEtale : MorphismProperty Scheme.{u}) finiteEtale where
+    (finiteEtale : MorphismProperty AlgebraicGeometry.Scheme.{u}) finiteEtale where
   of_postcomp f g hg hfg :=
-    ⟨MorphismProperty.of_postcomp @IsFinite (W' := @IsSeparated) f g
+    ⟨MorphismProperty.of_postcomp @AlgebraicGeometry.IsFinite (W' := @AlgebraicGeometry.IsSeparated) f g
         (by have := hg.1; infer_instance) hfg.1,
-      MorphismProperty.of_postcomp @Etale (W' := @Etale) f g hg.2 hfg.2⟩
+      MorphismProperty.of_postcomp @AlgebraicGeometry.Etale (W' := @AlgebraicGeometry.Etale) f g hg.2 hfg.2⟩
 
 /-- The category of schemes finite étale over `X`, usually written `FÉt_X`. -/
-abbrev FiniteEtaleOver (X : Scheme.{u}) :=
-  MorphismProperty.Over (finiteEtale : MorphismProperty Scheme.{u}) ⊤ X
+abbrev FiniteEtaleOver (X : AlgebraicGeometry.Scheme.{u}) :=
+  MorphismProperty.Over (finiteEtale : MorphismProperty AlgebraicGeometry.Scheme.{u}) ⊤ X
 
 /-- The canonical base-change functor between categories of finite étale schemes. -/
-noncomputable def finiteEtaleBaseChange {X Y : Scheme.{u}} (f : X ⟶ Y) :
+noncomputable def finiteEtaleBaseChange {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y) :
     FiniteEtaleOver Y ⥤ FiniteEtaleOver X :=
-  MorphismProperty.Over.pullback (finiteEtale : MorphismProperty Scheme.{u}) ⊤ f
+  MorphismProperty.Over.pullback (finiteEtale : MorphismProperty AlgebraicGeometry.Scheme.{u}) ⊤ f
 
 /-- Base change replaces a finite étale cover `A ⟶ Y` by the chosen pullback `A ×_Y X`. -/
-theorem finiteEtaleBaseChange_obj_left {X Y : Scheme.{u}} (f : X ⟶ Y) (A : FiniteEtaleOver Y) :
+theorem finiteEtaleBaseChange_obj_left {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y) (A : FiniteEtaleOver Y) :
     ((finiteEtaleBaseChange f).obj A).left = pullback A.hom f :=
   rfl
 
 /-- The first projection of the pullback is natural in the finite étale cover: base change of a
 morphism `φ` of finite étale covers of `Y`, followed by the projection to the cover of `Y`, is the
 projection followed by `φ`. -/
-theorem finiteEtaleBaseChange_map_left_fst {X Y : Scheme.{u}} (f : X ⟶ Y)
+theorem finiteEtaleBaseChange_map_left_fst {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y)
     {A B : FiniteEtaleOver Y} (φ : A ⟶ B) :
     ((finiteEtaleBaseChange f).map φ).left ≫ pullback.fst B.hom f
       = pullback.fst A.hom f ≫ φ.left :=
@@ -144,12 +146,12 @@ diagonal of `V ⟶ X`. That preimage is open, because the diagonal of an étale 
 immersion, and it contains the whole of `X₀ ×_X U`; since `U ⟶ X` is finite, hence closed, every
 point of `U` specializes into that closed fibre, and an open set containing a specialization of a
 point contains the point itself. -/
-theorem faithful_finiteEtaleBaseChange_of_forall_exists_specializes {X X₀ : Scheme.{u}}
+theorem faithful_finiteEtaleBaseChange_of_forall_exists_specializes {X X₀ : AlgebraicGeometry.Scheme.{u}}
     (g : X₀ ⟶ X) (hsp : ∀ x : X, ∃ x' ∈ Set.range g.base, x ⤳ x') :
     (finiteEtaleBaseChange g).Faithful := by
   refine ⟨fun {U V} φ ψ h => ?_⟩
-  have hUfin : IsFinite U.hom := U.prop.1
-  have hVet : Etale V.hom := V.prop.2
+  have hUfin : AlgebraicGeometry.IsFinite U.hom := U.prop.1
+  have hVet : AlgebraicGeometry.Etale V.hom := V.prop.2
   have hkey : pullback.fst U.hom g ≫ φ.left = pullback.fst U.hom g ≫ ψ.left := by
     rw [← finiteEtaleBaseChange_map_left_fst g φ, ← finiteEtaleBaseChange_map_left_fst g ψ, h]
   have hw : φ.left ≫ V.hom = ψ.left ≫ V.hom := by
@@ -161,7 +163,7 @@ theorem faithful_finiteEtaleBaseChange_of_forall_exists_specializes {X X₀ : Sc
     · simp [hkey]
   have hopen : IsOpen ((pullback.lift φ.left ψ.left hw).base ⁻¹'
       Set.range (pullback.diagonal V.hom).base) :=
-    (IsOpenImmersion.isOpen_range (pullback.diagonal V.hom)).preimage
+    (AlgebraicGeometry.IsOpenImmersion.isOpen_range (pullback.diagonal V.hom)).preimage
       (pullback.lift φ.left ψ.left hw).base.hom.continuous
   have hsub : Set.range (pullback.fst U.hom g).base ⊆
       (pullback.lift φ.left ψ.left hw).base ⁻¹' Set.range (pullback.diagonal V.hom).base := by
@@ -171,13 +173,13 @@ theorem faithful_finiteEtaleBaseChange_of_forall_exists_specializes {X X₀ : Sc
   have hall : Set.range (pullback.lift φ.left ψ.left hw).base
       ⊆ Set.range (pullback.diagonal V.hom).base := by
     rintro _ ⟨u, rfl⟩
-    obtain ⟨u', hu', hspec⟩ := U.hom.isClosedMap.exists_specializes_mem_preimage hsp u
+    obtain ⟨u', hu', hspec⟩ := (Stacks.IsClosedMap.exists_specializes_mem_preimage U.hom.isClosedMap hsp u)
     refine hspec.mem_open hopen (hsub ?_)
-    rw [Scheme.Pullback.range_fst]
+    rw [AlgebraicGeometry.Scheme.Pullback.range_fst]
     exact hu'
   obtain ⟨l, hl⟩ : ∃ l : U.left ⟶ V.left,
       l ≫ pullback.diagonal V.hom = pullback.lift φ.left ψ.left hw :=
-    ⟨_, IsOpenImmersion.lift_fac _ _ hall⟩
+    ⟨_, AlgebraicGeometry.IsOpenImmersion.lift_fac _ _ hall⟩
   apply MorphismProperty.Over.Hom.ext
   have h1 : φ.left = l := by
     simpa [pullback.lift_fst] using (congrArg (· ≫ pullback.fst V.hom V.hom) hl).symm
@@ -188,21 +190,21 @@ theorem faithful_finiteEtaleBaseChange_of_forall_exists_specializes {X X₀ : Sc
 /-- If `I` is contained in the Jacobson radical of `A` and `X` is proper over `Spec A`, then every
 point of `X` specializes into the closed fibre `X ×_{Spec A} Spec (A ⧸ I)`. -/
 theorem exists_specializes_mem_range_pullback_fst_of_isProper (A : Type u) [CommRing A]
-    {I : Ideal A} (hI : I ≤ (⊥ : Ideal A).jacobson) {X : Scheme.{u}} (f : X ⟶ Spec (.of A))
-    [IsProper f] (x : X) :
+    {I : Ideal A} (hI : I ≤ (⊥ : Ideal A).jacobson) {X : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ AlgebraicGeometry.Spec (.of A))
+    [AlgebraicGeometry.IsProper f] (x : X) :
     ∃ x' ∈ Set.range
-      (pullback.fst f (Spec.map (CommRingCat.ofHom (Ideal.Quotient.mk I)))).base, x ⤳ x' := by
-  have hr : Set.range (Spec.map (CommRingCat.ofHom (Ideal.Quotient.mk I))).base
+      (pullback.fst f (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (Ideal.Quotient.mk I)))).base, x ⤳ x' := by
+  have hr : Set.range (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (Ideal.Quotient.mk I))).base
       = PrimeSpectrum.zeroLocus (I : Set A) := by
     change Set.range (PrimeSpectrum.comap (Ideal.Quotient.mk I)) = _
     rw [range_comap_of_surjective _ _ Ideal.Quotient.mk_surjective, Ideal.mk_ker]
-  have hZ : ∀ y : Spec (CommRingCat.of A),
-      ∃ z ∈ Set.range (Spec.map (CommRingCat.ofHom (Ideal.Quotient.mk I))).base, y ⤳ z := by
+  have hZ : ∀ y : AlgebraicGeometry.Spec (CommRingCat.of A),
+      ∃ z ∈ Set.range (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (Ideal.Quotient.mk I))).base, y ⤳ z := by
     intro y
     rw [hr]
     exact PrimeSpectrum.exists_specializes_mem_zeroLocus_of_le_jacobson hI y
-  have hx := f.isClosedMap.exists_specializes_mem_preimage hZ x
-  rwa [← Scheme.Pullback.range_fst] at hx
+  have hx := (Stacks.IsClosedMap.exists_specializes_mem_preimage f.isClosedMap hZ x)
+  rwa [← AlgebraicGeometry.Scheme.Pullback.range_fst] at hx
 
 /-- **The faithfulness half of Stacks Project, Tag 0GS2.** If `(A, I)` is a henselian pair and `X`
 is proper over `Spec A`, then pullback from `X` to `X ×_{Spec A} Spec (A ⧸ I)` is faithful on
@@ -212,12 +214,13 @@ Fullness and essential surjectivity are the deep halves of Tag 0GS2: the Stacks 
 fullness from essential surjectivity, and essential surjectivity rests on Grothendieck's
 algebraization theorem together with Artin approximation over a Noetherian G-ring. -/
 theorem faithful_finiteEtaleBaseChange_of_isProper_of_henselianPair (A : Type u) [CommRing A]
-    (I : Ideal A) (hI : HenselianPair A I) {X : Scheme.{u}} (f : X ⟶ Spec (.of A)) [IsProper f] :
+    (I : Ideal A) (hI : HenselianPair A I) {X : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ AlgebraicGeometry.Spec (.of A)) [AlgebraicGeometry.IsProper f] :
     (finiteEtaleBaseChange
-      (pullback.fst f (Spec.map (CommRingCat.ofHom (Ideal.Quotient.mk I))))).Faithful :=
+      (pullback.fst f (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (Ideal.Quotient.mk I))))).Faithful :=
   faithful_finiteEtaleBaseChange_of_forall_exists_specializes _
     (exists_specializes_mem_range_pullback_fst_of_isProper A hI.le_jacobson f)
 
 end AlgebraicGeometry
 
 end
+end Stacks

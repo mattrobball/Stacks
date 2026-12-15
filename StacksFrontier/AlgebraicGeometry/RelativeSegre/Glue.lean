@@ -76,7 +76,7 @@ variable (H G : X.Modules) [H.IsQuasicoherent] [G.IsQuasicoherent]
 /-- A point of a piece lying over a smaller affine open lies in the restricted piece. -/
 theorem mem_range_pieceMap_res {U W : X.Opens} (hU : IsAffineOpen U) (hW : IsAffineOpen W)
     (hWU : W ≤ U) (a : (alg H).grading U 1) (b : (alg G).grading U 1)
-    (z : (pullback (bun H).toBase (bun G).toBase : Scheme.{u}))
+    (z : (Limits.pullback (bun H).toBase (bun G).toBase : Scheme.{u}))
     (hz : z ∈ Set.range (pieceMap H G hU a b))
     (hzW : (bun H).toBase (pullback.fst (bun H).toBase (bun G).toBase z) ∈ W) :
     z ∈ Set.range (pieceMap H G hW (resDeg1 H hWU a) (resDeg1 G hWU b)) := by
@@ -89,7 +89,7 @@ theorem mem_range_pieceMap_res {U W : X.Opens} (hU : IsAffineOpen U) (hW : IsAff
 /-- A point of a piece lies over the affine open of the piece. -/
 private theorem toBase_fst_mem_of_mem_range_pieceMap {U : X.Opens} (hU : IsAffineOpen U)
     (a : (alg H).grading U 1) (b : (alg G).grading U 1)
-    (z : (pullback (bun H).toBase (bun G).toBase : Scheme.{u}))
+    (z : (Limits.pullback (bun H).toBase (bun G).toBase : Scheme.{u}))
     (hz : z ∈ Set.range (pieceMap H G hU a b)) :
     (bun H).toBase (pullback.fst (bun H).toBase (bun G).toBase z) ∈ U := by
   obtain ⟨y, rfl⟩ := hz
@@ -154,7 +154,7 @@ theorem pieceSegre_compat (i k : PieceIndex H G) {T : Scheme.{u}}
 
 /-- **The relative Segre morphism** `𝐏(H) ×_X 𝐏(G) ⟶ 𝐏(H ⊗ G)`, glued from the Segre morphisms of
 the affine pieces `D₊(a) ×_U D₊(b)`. -/
-def segre : pullback (bun H).toBase (bun G).toBase ⟶ (bun (tens H G)).scheme :=
+def segre : Limits.pullback (bun H).toBase (bun G).toBase ⟶ (bun (tens H G)).scheme :=
   (pieceCover H G).glueMorphisms (fun i => pieceSegre H G i.hU i.a i.b) fun i k =>
     pieceSegre_compat H G i k _ _ pullback.condition
 

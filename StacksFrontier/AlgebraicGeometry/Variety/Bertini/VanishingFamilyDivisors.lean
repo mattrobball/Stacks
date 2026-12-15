@@ -92,7 +92,7 @@ def restrictedSystemMap :
   toFun s := restrictSection I (s : Stacks.Bertini.globalSections k f (tensorPowModule X L n))
   map_add' _ _ :=
     map_add (ConcreteCategory.hom
-      (pullbackGlobalSections (openComplement I).ι (tensorPowModule X L n))) _ _
+      (AlgebraicGeometry.pullbackGlobalSections (openComplement I).ι (tensorPowModule X L n))) _ _
   map_smul' _ _ :=
     AlgebraicGeometry.SectionsEqualizer.pullbackGlobalSections_smul
       (openComplement I).ι (tensorPowModule X L n) _ _

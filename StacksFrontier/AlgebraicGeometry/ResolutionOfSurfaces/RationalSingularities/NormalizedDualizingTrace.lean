@@ -68,17 +68,19 @@ is the content of [Stacks, Remark 0B4R] and [Stacks, Example 0AWI] and is not pa
 -- This file uses the locally small derived-category models below, which are not
 -- global instances (see `StacksFrontier.Homology.DerivedCategory.LocallySmall`):
 -- `D(𝒪_X)` for a scheme.
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Scheme.Modules.hasDerivedCategory
 
 @[expose] public noncomputable section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u
 
 namespace AlgebraicGeometry.RationalSingularitySituation
+open scoped _root_.AlgebraicGeometry
 
-variable (S : RationalSingularitySituation.{u}) [IsLocallyNoetherian S.X]
+variable (S : RationalSingularitySituation.{u}) [AlgebraicGeometry.IsLocallyNoetherian S.X]
   {ωA : ModuleCat.{u} S.A} {ωX : S.X.Modules}
 
 /-- The trace `H⁰(X, ω_X) ⟶ ω_A` of the dualizing module normalized relative to `ω_A`, the
@@ -107,7 +109,7 @@ theorem bijective_normalizedTrace (_hωA : Stacks.Duality.IsDualizingRingModule 
       (DerivedCategory.singleFunctor S.X.Modules 0).obj ωX) :
     Function.Bijective (S.normalizedTrace e).hom := by
   have hpair := S.bijective_normalizationPairing ωA ωX e.inv
-    (SheafOfModules.unit S.X.ringCatSheaf) (_root_.isQuasicoherent_of_isCoherent _)
+    (SheafOfModules.unit S.X.ringCatSheaf) (isQuasicoherent_of_isCoherent _)
     (by
       let := HasDerivedCategory.standard S.X.Modules
       let := HasDerivedCategory.standard (ModuleCat.{u} Γ(S.X, ⊤))
@@ -141,7 +143,7 @@ dualizing module normalized relative to omega_A"]
 def normalizedPullbackMap (hωA : Stacks.Duality.IsDualizingRingModule S.A ωA)
     (e : (S.relativeDualizingComplex ωA).obj ≅
       (DerivedCategory.singleFunctor S.X.Modules 0).obj ωX) :
-    (Scheme.Modules.pullback S.f).obj (tilde ωA) ⟶ ωX :=
+    (AlgebraicGeometry.Scheme.Modules.pullback S.f).obj (AlgebraicGeometry.tilde ωA) ⟶ ωX :=
   (S.globalSectionsAdjunction.homEquiv ωA ωX).symm
     ((S.normalizedTraceIso hωA e).inv ≫ (S.globalSectionsModuleIso ωX).inv)
 
@@ -151,7 +153,7 @@ theorem normalizedPullbackMap_eq (hωA : Stacks.Duality.IsDualizingRingModule S.
     (e : (S.relativeDualizingComplex ωA).obj ≅
       (DerivedCategory.singleFunctor S.X.Modules 0).obj ωX) :
     S.normalizedPullbackMap hωA e =
-      (tilde.functor (CommRingCat.of S.A) ⋙ Scheme.Modules.pullback S.f).map
+      (AlgebraicGeometry.tilde.functor (CommRingCat.of S.A) ⋙ AlgebraicGeometry.Scheme.Modules.pullback S.f).map
           ((S.normalizedTraceIso hωA e).inv ≫ (S.globalSectionsModuleIso ωX).inv) ≫
         S.globalSectionsAdjunction.counit.app ωX :=
   S.globalSectionsAdjunction.homEquiv_counit ωA ωX _
@@ -163,7 +165,7 @@ theorem epi_normalizedPullbackMap_of_epi_counit
     (e : (S.relativeDualizingComplex ωA).obj ≅ (DerivedCategory.singleFunctor S.X.Modules 0).obj ωX)
     (h : Epi (S.globalSectionsAdjunction.counit.app ωX)) :
     Epi (S.normalizedPullbackMap hωA e) := by
-  have h₁ : Epi ((tilde.functor (CommRingCat.of S.A) ⋙ Scheme.Modules.pullback S.f).map
+  have h₁ : Epi ((AlgebraicGeometry.tilde.functor (CommRingCat.of S.A) ⋙ AlgebraicGeometry.Scheme.Modules.pullback S.f).map
       ((S.normalizedTraceIso hωA e).inv ≫ (S.globalSectionsModuleIso ωX).inv)) := inferInstance
   rw [S.normalizedPullbackMap_eq hωA e]
   exact @epi_comp _ _ _ _ _ _ h₁ _ h
@@ -178,3 +180,4 @@ theorem DualizingNormalization.bijective_normalizedTrace
 end AlgebraicGeometry.RationalSingularitySituation
 
 end
+end Stacks

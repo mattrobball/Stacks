@@ -23,27 +23,29 @@ and the germ of `e` generates the stalk (`𝓛` is quasi-coherent), so the germ 
 * [Stacks Project, Tag 02OQ](https://stacks.math.columbia.edu/tag/02OQ)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory TopologicalSpace Opposite
+open _root_.CategoryTheory _root_.TopologicalSpace Opposite
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- **The nonvanishing locus of a global section of an invertible module is the complement of the
 support of its zero scheme.** -/
-theorem mem_nonvanishingLocus_iff_notMem_supportSet_zeroScheme {X : Scheme.{u}} (L : X.Modules)
+theorem mem_nonvanishingLocus_iff_notMem_supportSet_zeroScheme {X : AlgebraicGeometry.Scheme.{u}} (L : X.Modules)
     [SheafOfModules.IsInvertible X.sheaf.obj X.ringCatSheaf.property L]
     [Stacks.Ample.IsInvertibleModule X L] (s : Γ(L, ⊤)) (x : X) :
     x ∈ Stacks.Ample.nonvanishingLocus L s ↔ x ∉ (zeroScheme X L s).supportSet := by
   refine ⟨fun hx => notMem_supportSet_zeroScheme_of_mem_nonvanishingOpen L s hx, fun hx => ?_⟩
   obtain ⟨U, hxU⟩ := Stacks.Divisors.exists_affineOpens_mem x
   obtain ⟨g, hxg, -, ⟨e⟩⟩ := exists_basicOpen_linearEquiv L U x hxU
-  rw [Scheme.IdealSheafData.mem_supportSet_iff_of_mem
+  rw [AlgebraicGeometry.Scheme.IdealSheafData.mem_supportSet_iff_of_mem
       (U := ⟨X.basicOpen g, U.property.basicOpen g⟩) hxg,
     zeroScheme_ideal_of_trivialization X L s ⟨X.basicOpen g, U.property.basicOpen g⟩ e _ rfl,
-    Scheme.zeroLocus_span, Scheme.zeroLocus_singleton, Set.mem_compl_iff, not_not] at hx
+    AlgebraicGeometry.Scheme.zeroLocus_span, AlgebraicGeometry.Scheme.zeroLocus_singleton, Set.mem_compl_iff, not_not] at hx
   set a : Γ(X, X.basicOpen g) := e (L.presheaf.map (homOfLE le_top).op s) with ha
   have hunit := (X.mem_basicOpen a x hxg).mp hx
   have hsmul (r : Γ(X, X.basicOpen g)) : r • e.symm 1 = e.symm r := by
@@ -69,3 +71,4 @@ theorem mem_nonvanishingLocus_iff_notMem_supportSet_zeroScheme {X : Scheme.{u}} 
 end AlgebraicGeometry
 
 end
+end Stacks

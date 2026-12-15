@@ -161,12 +161,13 @@ nothing about `C → B`, which is where they are actually needed.
 * [Stacks Project, Tag 0BZV](https://stacks.math.columbia.edu/tag/0BZV)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory
+open _root_.CategoryTheory
 open CochainComplex.DerivedExtensionScalars
 open StacksDraft.DerivedHom
-open scoped TensorProduct
+open scoped _root_.TensorProduct
 
 attribute [local instance 10000] HasDerivedCategory.standard
 
@@ -471,3 +472,4 @@ end Diagonal
 end Dualizing
 
 end
+end Stacks

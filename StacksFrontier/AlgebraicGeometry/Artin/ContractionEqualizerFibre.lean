@@ -50,19 +50,21 @@ element of `F(A)`, and then it is unique:
 * [Stacks Project, Tag 0GHD](https://stacks.math.columbia.edu/tag/0GHD)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 namespace Space
 
 attribute [local instance] pointTopology
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- An isomorphism of presheaves `e : P ≅ Q` identifies the subfunctor of `P` cut out by the
 inverse image of a set `W'` of points of `Q` with the subfunctor of `Q` cut out by `W'`. -/
@@ -127,7 +129,7 @@ end Space
 
 namespace FormalSpace
 
-variable (B : BigFppfSite.{u}) (V S : Scheme.{u}) (hV : B.Contains V) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (V S : AlgebraicGeometry.Scheme.{u}) (hV : B.Contains V) (hS : B.Contains S)
   (g : B.obj hV ⟶ B.obj hS)
 
 /-- Morphisms into the sheaf over `V` attached to a sheaf `X` over the representable sheaf of
@@ -161,9 +163,9 @@ open ContractionSituation FormalSpace
 
 attribute [local instance] Space.pointTopology
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 variable {c : ContractionSituation B S hS} {V : BigFppfOver B S hS}
-    (d : ContractionEqualizer c V) (hVN : IsLocallyNoetherian V.left.obj)
+    (d : ContractionEqualizer c V) (hVN : AlgebraicGeometry.IsLocallyNoetherian V.left.obj)
 
 /-- The structure morphism `φ : A ⟶ V` of an object `A` of the big fppf site of `V`, as a morphism
 of the big fppf site of `S`. -/
@@ -1020,10 +1022,10 @@ morphism `A ×_V V'₁ ⟶ E'` of `exists_toE'_of_mapTriple_eq`, its third compo
 factorization of `A_{/φ⁻¹ Z} ⟶ V_{/Z}` through `E_W` given by assertion (5), and the
 compatibility is witnessed by `A ×_V V'₁ ⟶ A` (`nonempty_compatibilityWitness_situation`). -/
 theorem nonempty_triple_situation_of_mapTriple_eq (A : BigFppfOver B V.left.obj V.left.property)
-    (hA : IsLocallyNoetherian ((BigFppfOver.toScheme B V.left.obj V.left.property).obj A))
+    (hA : AlgebraicGeometry.IsLocallyNoetherian ((BigFppfOver.toScheme B V.left.obj V.left.property).obj A))
     (h : mapTriple c (toV A) d.t₁ = mapTriple c (toV A) d.t₂) :
     Nonempty (Triple (d.situation hVN) A) := by
-  have hAS : IsLocallyNoetherian ((BigFppfOver.toScheme B S hS).obj ((Over.map V.hom).obj A)) :=
+  have hAS : AlgebraicGeometry.IsLocallyNoetherian ((BigFppfOver.toScheme B S hS).obj ((Over.map V.hom).obj A)) :=
     hA
   obtain ⟨hoff, ⟨l, hl⟩⟩ := (d.mapTriple_eq_iff_factorsOffCenter_and_factorsEW (toV A)).1 h
   have hU := d.preZ₁_subset_preZ (toV A) (d.union_subset_preZ_of_factorsOffCenter (toV A) hoff)
@@ -1098,3 +1100,4 @@ end Artin.ContractionEqualizer
 end AlgebraicGeometry
 
 end
+end Stacks

@@ -29,24 +29,26 @@ remaining clauses of Stacks 0GHM:
 * [Stacks Project, Tag 0GHM](https://stacks.math.columbia.edu/tag/0GHM)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite TopologicalRing
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite TopologicalRing
 
 universe u
 
 namespace AlgebraicGeometry.FormalSpace
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] sheaf_hasColimits
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 variable {W Wred : FppfSheaf B S hS} {i : Wred ⟶ W}
 
 /-- Over affine objects, `W(h)(t) ∈ W_k` iff `h` kills `K(t)^(k+1)`. -/
 theorem mem_reductionNeighbourhood_map_iff {T : BigFppfOver B S hS}
-    [IsAffine ((BigFppfOver.toScheme B S hS).obj T)] {t : W.obj.obj (op T)}
+    [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj T)] {t : W.obj.obj (op T)}
     {K : Ideal Γ((BigFppfOver.toScheme B S hS).obj T, ⊤)} (hK : IsReductionIdeal i t K) (k : ℕ)
-    {T' : BigFppfOver B S hS} [IsAffine ((BigFppfOver.toScheme B S hS).obj T')] (h : T' ⟶ T) :
+    {T' : BigFppfOver B S hS} [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj T')] (h : T' ⟶ T) :
     W.obj.map h.op t ∈ (reductionNeighbourhood i k).obj (op T') ↔
       K ^ (k + 1) ≤ RingHom.ker ((BigFppfOver.toScheme B S hS).map h).appTop.hom := by
   rw [mem_reductionNeighbourhood_iff k (hK.map h), ← Ideal.map_pow, Ideal.map_eq_bot_iff_le_ker]
@@ -65,10 +67,10 @@ theorem exists_homOfLe_eq_iff {n m : ℕ} (hnm : n ≤ m) {T : BigFppfOver B S h
 /-- A section of `W_m` over an affine `T'` comes from `W_n` iff `K ^ (n + 1)` is killed, where `K`
 is a reduction ideal of the section `t` of `W_m` over the affine `T`. -/
 private theorem exists_homOfLe_eq_iff_pow_le_ker {n m : ℕ} (hnm : n ≤ m) {T : BigFppfOver B S hS}
-    [IsAffine ((BigFppfOver.toScheme B S hS).obj T)]
+    [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj T)]
     (t : (reductionNeighbourhood i m).toFunctor.obj (op T))
     {K : Ideal Γ((BigFppfOver.toScheme B S hS).obj T, ⊤)} (hK : IsReductionIdeal i t.val K)
-    {T' : BigFppfOver B S hS} [IsAffine ((BigFppfOver.toScheme B S hS).obj T')] (h : T' ⟶ T) :
+    {T' : BigFppfOver B S hS} [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj T')] (h : T' ⟶ T) :
     (∃ r, (Subfunctor.homOfLe (reductionNeighbourhood_mono i hnm)).app (op T') r =
         (reductionNeighbourhood i m).toFunctor.map h.op t) ↔
       K ^ (n + 1) ≤ RingHom.ker ((BigFppfOver.toScheme B S hS).map h).appTop.hom := by
@@ -80,15 +82,15 @@ affine object `T`, a section `t ∈ W_m(T)` and the ideal `K` cutting out `T ×_
 affine objects), the base change `T ×_{W_m} W_n` is cut out by `K^(n+1)`. -/
 theorem reductionNeighbourhood_isInfinitesimalNeighbourhood (hred : IsReduction B S hS W Wred i)
     {n m : ℕ} (hnm : n ≤ m) {T : BigFppfOver B S hS}
-    [IsAffine ((BigFppfOver.toScheme B S hS).obj T)]
+    [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj T)]
     (t : (reductionNeighbourhood i m).toFunctor.obj (op T))
     (K : Ideal Γ((BigFppfOver.toScheme B S hS).obj T, ⊤))
     (hK : ∀ (T' : BigFppfOver B S hS) (h : T' ⟶ T),
-      IsAffine ((BigFppfOver.toScheme B S hS).obj T') →
+      AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj T') →
       ((∃ r, (Subfunctor.homOfLe (reductionNeighbourhood_mono i (Nat.zero_le m))).app (op T') r =
           (reductionNeighbourhood i m).toFunctor.map h.op t) ↔
         K ≤ RingHom.ker ((BigFppfOver.toScheme B S hS).map h).appTop.hom))
-    (T' : BigFppfOver B S hS) (h : T' ⟶ T) (hT' : IsAffine ((BigFppfOver.toScheme B S hS).obj T')) :
+    (T' : BigFppfOver B S hS) (h : T' ⟶ T) (hT' : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj T')) :
     (∃ r, (Subfunctor.homOfLe (reductionNeighbourhood_mono i hnm)).app (op T') r =
         (reductionNeighbourhood i m).toFunctor.map h.op t) ↔
       K ^ (n + 1) ≤ RingHom.ker ((BigFppfOver.toScheme B S hS).map h).appTop.hom := by
@@ -152,7 +154,7 @@ theorem hasSchemePropertyULift_isNthOrderThickening_homOfLe (hW : IsLocallyNoeth
   refine Scheme.ker_pow_eq_bot_of_forall_affineOpens _ fun V => ?_
   obtain ⟨ιV, hιV⟩ := Space.exists_openSiteObject'_hom a V.val
   let a₀ := Space.openSiteObject' a V.val
-  have ha₀ : IsAffine (q.obj a₀) := V.property
+  have ha₀ : AlgebraicGeometry.IsAffine (q.obj a₀) := V.property
   let g₀ := uliftYoneda.{u + 1}.map ιV ≫ g
   obtain ⟨b₀, snd₀, fst₀, h₀⟩ := hrep g₀
   have := hci g₀ fst₀ snd₀ h₀
@@ -202,3 +204,4 @@ theorem hasSchemePropertyULift_isNthOrderThickening_homOfLe (hW : IsLocallyNoeth
 end AlgebraicGeometry.FormalSpace
 
 end
+end Stacks

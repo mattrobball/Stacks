@@ -180,20 +180,20 @@ the index type being finite and hence of cardinality at most `ℵ₀`. -/
 public theorem contains_sigmaConst (B : AlgebraicGeometry.BigEtaleSite.{u}) {V : Scheme.{u}}
     (hV : B.Contains V) (ι : Type u) [Finite ι] : B.Contains (∐ fun _ : ι ↦ V) :=
   lt_of_le_of_lt
-    (schemeSize_coproduct_le (fun _ : ι ↦ V) V.size (Scheme.aleph0_le_size V)
-      (Cardinal.mk_le_aleph0.trans (Scheme.aleph0_le_size V)) fun _ ↦ le_rfl)
+    (AlgebraicGeometry.schemeSize_coproduct_le (fun _ : ι ↦ V) (AlgebraicGeometry.Scheme.size V) (AlgebraicGeometry.Scheme.aleph0_le_size V)
+      (Cardinal.mk_le_aleph0.trans (AlgebraicGeometry.Scheme.aleph0_le_size V)) fun _ ↦ le_rfl)
     hV
 
 /-- **The split cover.** The disjoint union of `ι` copies of `V`, with its fold map, as an object
 of the small étale site of `V`. -/
-public def splitObj : SmallEtale B V hV :=
+public def splitObj : AlgebraicGeometry.SmallEtale B V hV :=
   mkObj B hV (∐ fun _ : ι ↦ V) (Sigma.desc fun _ : ι ↦ 𝟙 V) (contains_sigmaConst B hV ι)
     (etale_sigmaDescId ι)
 
 /-- The underlying scheme of the split cover is the disjoint union. -/
 @[simp]
 public theorem toScheme_obj_splitObj :
-    (SmallEtale.toScheme B V hV).obj (splitObj B hV ι) = ∐ fun _ : ι ↦ V :=
+    (AlgebraicGeometry.SmallEtale.toScheme B V hV).obj (splitObj B hV ι) = ∐ fun _ : ι ↦ V :=
   rfl
 
 /-- The structure morphism of the split cover is the fold map. -/
@@ -205,11 +205,11 @@ public theorem hom_splitObj :
 /-- The structure morphism of the split cover is finite: this is Stacks 0CYI, each component
 being an identity. -/
 public theorem isFinite_hom_splitObj : IsFinite (B.inclusion.map (splitObj B hV ι).obj.hom) :=
-  isFinite_sigmaDesc
+  AlgebraicGeometry.isFinite_sigmaDesc
 
 /-- A sheet of the split cover, as a morphism of the small étale site out of a given object: the
 structure morphism of that object followed by the chosen component of the coproduct. -/
-public def splitSheetHom (Z : SmallEtale B V hV) (i : ι) : Z ⟶ splitObj B hV ι :=
+public def splitSheetHom (Z : AlgebraicGeometry.SmallEtale B V hV) (i : ι) : Z ⟶ splitObj B hV ι :=
   mkHom B hV (B.inclusion.map Z.obj.hom ≫ Sigma.ι (fun _ : ι ↦ V) i)
     (Eq.trans (Category.assoc _ _ _)
       (Eq.trans (congrArg (fun k ↦ B.inclusion.map Z.obj.hom ≫ k)
@@ -217,8 +217,8 @@ public def splitSheetHom (Z : SmallEtale B V hV) (i : ι) : Z ⟶ splitObj B hV 
 
 /-- The underlying morphism of schemes of a sheet morphism. -/
 @[simp]
-public theorem toScheme_map_splitSheetHom (Z : SmallEtale B V hV) (i : ι) :
-    (SmallEtale.toScheme B V hV).map (splitSheetHom B hV ι Z i) =
+public theorem toScheme_map_splitSheetHom (Z : AlgebraicGeometry.SmallEtale B V hV) (i : ι) :
+    (AlgebraicGeometry.SmallEtale.toScheme B V hV).map (splitSheetHom B hV ι Z i) =
       B.inclusion.map Z.obj.hom ≫ Sigma.ι (fun _ : ι ↦ V) i :=
   rfl
 
@@ -228,18 +228,18 @@ public theorem toScheme_map_splitSheetHom (Z : SmallEtale B V hV) (i : ι) :
 on the index type of sheets to the presheaf represented by the split cover: an object of the site
 is sent to its structure morphism followed by the chosen sheet. -/
 public def constToSplitYoneda :
-    (Functor.const (SmallEtale B V hV)ᵒᵖ).obj
+    (Functor.const (AlgebraicGeometry.SmallEtale B V hV)ᵒᵖ).obj
         (ULift.{u + 1} ι) ⟶
       uliftYoneda.{u + 1}.obj (splitObj B hV ι) where
   app Z := TypeCat.ofHom fun i ↦ ULift.up (splitSheetHom B hV ι Z.unop i.down)
   naturality Z Z' f := by
     ext i
     refine ULift.ext (hom_ext B hV ?_)
-    have e1 : (SmallEtale.toScheme B V hV).map (splitSheetHom B hV ι Z'.unop i.down)
+    have e1 : (AlgebraicGeometry.SmallEtale.toScheme B V hV).map (splitSheetHom B hV ι Z'.unop i.down)
         = B.inclusion.map Z'.unop.obj.hom ≫ Sigma.ι (fun _ : ι ↦ V) i.down := rfl
-    have e2 : (SmallEtale.toScheme B V hV).map
+    have e2 : (AlgebraicGeometry.SmallEtale.toScheme B V hV).map
           (f.unop ≫ splitSheetHom B hV ι Z.unop i.down)
-        = (SmallEtale.toScheme B V hV).map f.unop ≫
+        = (AlgebraicGeometry.SmallEtale.toScheme B V hV).map f.unop ≫
           B.inclusion.map Z.unop.obj.hom ≫ Sigma.ι (fun _ : ι ↦ V) i.down := by
       rw [Functor.map_comp]
       rfl
@@ -249,7 +249,7 @@ public def constToSplitYoneda :
 /-- The comparison map sends the index of a sheet to the structure morphism followed by that
 sheet. -/
 @[simp]
-public theorem constToSplitYoneda_app (Z : (SmallEtale B V hV)ᵒᵖ)
+public theorem constToSplitYoneda_app (Z : (AlgebraicGeometry.SmallEtale B V hV)ᵒᵖ)
     (i : ULift.{u + 1} ι) :
     ConcreteCategory.hom ((constToSplitYoneda B hV ι).app Z) i =
       ULift.up (splitSheetHom B hV ι Z.unop i.down) :=
@@ -259,17 +259,17 @@ public theorem constToSplitYoneda_app (Z : (SmallEtale B V hV)ᵒᵖ)
 scheme, and an object of the small étale site with empty underlying scheme is covered by the
 empty family. -/
 public instance isLocallyInjective_constToSplitYoneda :
-    Presheaf.IsLocallyInjective (SmallEtale.topology B V hV) (constToSplitYoneda B hV ι) where
+    Presheaf.IsLocallyInjective (AlgebraicGeometry.SmallEtale.topology B V hV) (constToSplitYoneda B hV ι) where
   equalizerSieve_mem {Z} x y hxy := by
     by_cases hij : x.down = y.down
     · rw [show x = y from ULift.ext hij, Presheaf.equalizerSieve_self_eq_top]
-      exact (SmallEtale.topology B V hV).top_mem _
+      exact (AlgebraicGeometry.SmallEtale.topology B V hV).top_mem _
     · have h1 : splitSheetHom B hV ι Z.unop x.down = splitSheetHom B hV ι Z.unop y.down :=
         congrArg ULift.down hxy
       have h2 : B.inclusion.map Z.unop.obj.hom ≫ Sigma.ι (fun _ : ι ↦ V) x.down =
           B.inclusion.map Z.unop.obj.hom ≫ Sigma.ι (fun _ : ι ↦ V) y.down :=
-        congrArg (SmallEtale.toScheme B V hV).map h1
-      exact (SmallEtale.topology B V hV).superset_covering bot_le
+        congrArg (AlgebraicGeometry.SmallEtale.toScheme B V hV).map h1
+      exact (AlgebraicGeometry.SmallEtale.topology B V hV).superset_covering bot_le
         (bot_mem_topology B hV
           ((isSplitOverSigmaDescId (V := V) ι).isEmpty_of_sheet_eq
             (B.inclusion.map Z.unop.obj.hom) hij (by
@@ -280,24 +280,24 @@ public instance isLocallyInjective_constToSplitYoneda :
 each member of an open covering of its source, and those members are objects of the small étale
 site. -/
 public instance isLocallySurjective_constToSplitYoneda :
-    Presheaf.IsLocallySurjective (SmallEtale.topology B V hV) (constToSplitYoneda B hV ι) where
+    Presheaf.IsLocallySurjective (AlgebraicGeometry.SmallEtale.topology B V hV) (constToSplitYoneda B hV ι) where
   imageSieve_mem {Z} s := by
     obtain ⟨κ, Y, q, hq, idx, hcov, hfac⟩ := (isSplitOverSigmaDescId (V := V) ι).exists_openCover
-      (B.inclusion.map Z.obj.hom) ((SmallEtale.toScheme B V hV).map s.down)
+      (B.inclusion.map Z.obj.hom) ((AlgebraicGeometry.SmallEtale.toScheme B V hV).map s.down)
       (Eq.trans (toScheme_map_comp_hom B hV s.down) (Category.comp_id _).symm)
-    refine (SmallEtale.topology B V hV).superset_covering ?_
+    refine (AlgebraicGeometry.SmallEtale.topology B V hV).superset_covering ?_
       (ofArrows_mem_topology B hV (fun k ↦ openObj B hV Z (q k) (hq k))
         (fun k ↦ openHom B hV Z (q k) (hq k)) fun x ↦ (hcov x).imp fun k hk ↦ hk)
     rw [Sieve.ofArrows, Sieve.generate_le_iff]
     rintro T f ⟨k⟩
     refine ⟨ULift.up (idx k), ULift.ext (hom_ext B hV ?_)⟩
-    have e1 : (SmallEtale.toScheme B V hV).map
+    have e1 : (AlgebraicGeometry.SmallEtale.toScheme B V hV).map
           (splitSheetHom B hV ι (openObj B hV Z (q k) (hq k)) (idx k))
         = (q k ≫ B.inclusion.map Z.obj.hom) ≫ Sigma.ι (fun _ : ι ↦ V) (idx k) := rfl
-    have e2 : (SmallEtale.toScheme B V hV).map (openHom B hV Z (q k) (hq k) ≫ s.down)
-        = q k ≫ (SmallEtale.toScheme B V hV).map s.down :=
-      Eq.trans ((SmallEtale.toScheme B V hV).map_comp _ _)
-        (congrArg (fun k' ↦ k' ≫ (SmallEtale.toScheme B V hV).map s.down)
+    have e2 : (AlgebraicGeometry.SmallEtale.toScheme B V hV).map (openHom B hV Z (q k) (hq k) ≫ s.down)
+        = q k ≫ (AlgebraicGeometry.SmallEtale.toScheme B V hV).map s.down :=
+      Eq.trans ((AlgebraicGeometry.SmallEtale.toScheme B V hV).map_comp _ _)
+        (congrArg (fun k' ↦ k' ≫ (AlgebraicGeometry.SmallEtale.toScheme B V hV).map s.down)
           (toScheme_map_openHom B hV Z (q k) (hq k)))
     refine e1.trans (Eq.trans ?_ e2.symm)
     rw [Category.assoc, ← isSplitOverSigmaDescId_sheet ι (idx k)]
@@ -313,10 +313,10 @@ The constant sheaf is the sheafification of the constant presheaf, and the compa
 `constToSplitYoneda` from that presheaf to the presheaf represented by the split cover is locally
 bijective, so the two sheafifications agree. -/
 public def constantSheafIsoSheafifiedYonedaSplitObj :
-    (constantSheaf (SmallEtale.topology B V hV) (Type (u + 1))).obj
+    (constantSheaf (AlgebraicGeometry.SmallEtale.topology B V hV) (Type (u + 1))).obj
         (ULift.{u + 1} ι) ≅
-      (Sheaf.sheafifiedYoneda (SmallEtale.topology B V hV)).obj (splitObj B hV ι) :=
-  Stacks.ConstantSheaf.constantSheafObjIsoSheafification (SmallEtale.topology B V hV)
+      (CategoryTheory.Sheaf.sheafifiedYoneda (AlgebraicGeometry.SmallEtale.topology B V hV)).obj (splitObj B hV ι) :=
+  Stacks.ConstantSheaf.constantSheafObjIsoSheafification (AlgebraicGeometry.SmallEtale.topology B V hV)
     (constToSplitYoneda B hV ι) (isLocallyInjective_constToSplitYoneda B hV ι)
     (isLocallySurjective_constToSplitYoneda B hV ι)
 
@@ -328,24 +328,24 @@ disjoint union of copies of `V`.
 This is the conclusion of Tag 03RV in exactly the form the tag states it; what the general case
 adds is the descent of this construction along a trivializing covering. -/
 public theorem exists_finiteEtaleRepresentable_constantSheaf (E : Type (u + 1)) [Finite E] :
-    ∃ U : SmallEtale B V hV, IsFinite (B.inclusion.map U.obj.hom) ∧
-      Nonempty ((constantSheaf (SmallEtale.topology B V hV) (Type (u + 1))).obj E ≅
-        (Sheaf.sheafifiedYoneda (SmallEtale.topology B V hV)).obj U) := by
+    ∃ U : AlgebraicGeometry.SmallEtale B V hV, IsFinite (B.inclusion.map U.obj.hom) ∧
+      Nonempty ((constantSheaf (AlgebraicGeometry.SmallEtale.topology B V hV) (Type (u + 1))).obj E ≅
+        (CategoryTheory.Sheaf.sheafifiedYoneda (AlgebraicGeometry.SmallEtale.topology B V hV)).obj U) := by
   obtain ⟨n, ⟨e⟩⟩ := Finite.exists_equiv_fin E
   refine ⟨splitObj B hV (ULift.{u} (Fin n)), isFinite_hom_splitObj B hV _,
     ⟨?_ ≪≫ constantSheafIsoSheafifiedYonedaSplitObj B hV (ULift.{u} (Fin n))⟩⟩
-  exact (constantSheaf (SmallEtale.topology B V hV) (Type (u + 1))).mapIso
+  exact (constantSheaf (AlgebraicGeometry.SmallEtale.topology B V hV) (Type (u + 1))).mapIso
     (Equiv.toIso (e.trans (Equiv.ulift.symm.trans Equiv.ulift.symm)))
 
 /-- **Stacks 03RV for a sheaf isomorphic to a finite constant sheaf.** A sheaf of sets on the
 small étale site of `V` which is isomorphic to the constant sheaf on a finite set is represented
 by an object of the site whose structure morphism is finite. -/
 public theorem exists_finiteEtaleRepresentable_of_isConstant
-    (F : Sheaf (SmallEtale.topology B V hV) (Type (u + 1)))
+    (F : Sheaf (AlgebraicGeometry.SmallEtale.topology B V hV) (Type (u + 1)))
     (hF : ∃ E : Type (u + 1), Finite E ∧
-      Nonempty ((constantSheaf (SmallEtale.topology B V hV) (Type (u + 1))).obj E ≅ F)) :
-    ∃ U : SmallEtale B V hV, IsFinite (B.inclusion.map U.obj.hom) ∧
-      Nonempty (F ≅ (Sheaf.sheafifiedYoneda (SmallEtale.topology B V hV)).obj U) := by
+      Nonempty ((constantSheaf (AlgebraicGeometry.SmallEtale.topology B V hV) (Type (u + 1))).obj E ≅ F)) :
+    ∃ U : AlgebraicGeometry.SmallEtale B V hV, IsFinite (B.inclusion.map U.obj.hom) ∧
+      Nonempty (F ≅ (CategoryTheory.Sheaf.sheafifiedYoneda (AlgebraicGeometry.SmallEtale.topology B V hV)).obj U) := by
   obtain ⟨E, hE, ⟨c⟩⟩ := hF
   have := hE
   obtain ⟨U, hU, ⟨d⟩⟩ := exists_finiteEtaleRepresentable_constantSheaf B hV E

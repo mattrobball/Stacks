@@ -36,6 +36,7 @@ with pullback along morphisms of schemes.
 * [Stacks Project, Tag 05YM](https://stacks.math.columbia.edu/tag/05YM)
 -/
 
+namespace Stacks
 @[expose] public section
 
 open CategoryTheory
@@ -43,6 +44,7 @@ open CategoryTheory
 universe u
 
 namespace AlgebraicGeometry.FiniteFreeAlgebra
+open scoped _root_.AlgebraicGeometry
 
 noncomputable section
 
@@ -74,15 +76,15 @@ variable {d}
 
 /-- The ring map `R_univ → Γ(T, 𝒪_T)` induced by a point `x : T ⟶ X` of the scheme of structure
 constants. -/
-def classifyingRingHom {T : Scheme.{u}} (x : T ⟶ scheme.{u} d) :
+def classifyingRingHom {T : AlgebraicGeometry.Scheme.{u}} (x : T ⟶ scheme.{u} d) :
     universalRing d →+* Γ(T, ⊤) :=
   x.appTop.hom.comp
-    ((Scheme.ΓSpecIso (CommRingCat.of (ULift.{u} (universalRing d)))).inv.hom.comp
+    ((AlgebraicGeometry.Scheme.ΓSpecIso (CommRingCat.of (ULift.{u} (universalRing d)))).inv.hom.comp
       ULift.ringEquiv.symm.toRingHom)
 
 /-- The identification `representation` sends a point `x` to the extension of `m_univ` along the
 ring map that `x` induces on global sections. -/
-theorem map_classifyingRingHom_universalRingStructure {T : Scheme.{u}}
+theorem map_classifyingRingHom_universalRingStructure {T : AlgebraicGeometry.Scheme.{u}}
     (x : T ⟶ scheme.{u} d) :
     map (classifyingRingHom x) (universalRingStructure d) = (representation.{u} d).equiv T x :=
   rfl
@@ -96,9 +98,9 @@ schemes. -/
 extension of the universal algebra along the ring map `R_univ → Γ(T, 𝒪_T)` induced by `x`; \
 this is a bijection, natural in `T`"]
 theorem existsUnique_map_universalRingStructure :
-    (∀ (T : Scheme.{u}) (m : FiniteFreeAlgebra Γ(T, ⊤) d),
+    (∀ (T : AlgebraicGeometry.Scheme.{u}) (m : FiniteFreeAlgebra Γ(T, ⊤) d),
       ∃! x : T ⟶ scheme.{u} d, map (classifyingRingHom x) (universalRingStructure d) = m) ∧
-    ∀ {T U : Scheme.{u}} (f : T ⟶ U) (x : U ⟶ scheme.{u} d),
+    ∀ {T U : AlgebraicGeometry.Scheme.{u}} (f : T ⟶ U) (x : U ⟶ scheme.{u} d),
       map f.appTop.hom (map (classifyingRingHom x) (universalRingStructure d)) =
         map (classifyingRingHom (f ≫ x)) (universalRingStructure d) := by
   refine ⟨fun T m => ?_, fun f x => ?_⟩
@@ -117,3 +119,4 @@ end
 end AlgebraicGeometry.FiniteFreeAlgebra
 
 end
+end Stacks

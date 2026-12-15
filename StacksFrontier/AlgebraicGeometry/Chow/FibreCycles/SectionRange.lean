@@ -63,18 +63,18 @@ universe u
 namespace Stacks.Chow
 
 variable {X S : Scheme.{u}} (f : X ⟶ S)
-  (e : (⊤_ Scheme.{u}) ⟶ projectiveLine (ULift.{u} ℤ))
+  (e : (⊤_ Scheme.{u}) ⟶ AlgebraicGeometry.projectiveLine (ULift.{u} ℤ))
 
 /-- The structure morphism of `ℙ¹_S` is the first projection of the defining pullback. -/
 theorem relativeProjectiveLine_over_hom (S : Scheme.{u}) :
     (relativeProjectiveLine S ↘ S) =
-      pullback.fst (terminal.from S) (terminal.from (projectiveLine (ULift.{u} ℤ))) := rfl
+      pullback.fst (terminal.from S) (terminal.from (AlgebraicGeometry.projectiveLine (ULift.{u} ℤ))) := rfl
 
 /-- The projection of the family `X ×_S ℙ¹_S` to the projective line over the integers. -/
 public def projectiveLineProjection :
-    projectiveLineProduct f ⟶ projectiveLine (ULift.{u} ℤ) :=
+    projectiveLineProduct f ⟶ AlgebraicGeometry.projectiveLine (ULift.{u} ℤ) :=
   pullback.snd f (relativeProjectiveLine S ↘ S) ≫
-    pullback.snd (terminal.from S) (terminal.from (projectiveLine (ULift.{u} ℤ)))
+    pullback.snd (terminal.from S) (terminal.from (AlgebraicGeometry.projectiveLine (ULift.{u} ℤ)))
 
 /-- A constant section composed with the projection to `ℙ¹_ℤ` is the chosen integral point. -/
 theorem constantSection_comp_projection :
@@ -86,7 +86,7 @@ theorem constantSection_comp_projection :
 theorem isPullback_projectiveLineProjection :
     IsPullback (pullback.fst f (relativeProjectiveLine S ↘ S))
       (projectiveLineProjection f) (f ≫ terminal.from S)
-      (terminal.from (projectiveLine (ULift.{u} ℤ))) := by
+      (terminal.from (AlgebraicGeometry.projectiveLine (ULift.{u} ℤ))) := by
   rw [projectiveLineProjection]
   refine (IsPullback.of_hasPullback f (relativeProjectiveLine S ↘ S)).paste_vert ?_
   rw [relativeProjectiveLine_over_hom]
@@ -98,7 +98,7 @@ theorem isPullback_constantSection :
     IsPullback (constantSection f e) (terminal.from X) (projectiveLineProjection f) e := by
   refine IsPullback.of_right ?_ (constantSection_comp_projection f e)
     (isPullback_projectiveLineProjection f)
-  rw [constantSection_comp_fst, show e ≫ terminal.from (projectiveLine (ULift.{u} ℤ))
+  rw [constantSection_comp_fst, show e ≫ terminal.from (AlgebraicGeometry.projectiveLine (ULift.{u} ℤ))
     = 𝟙 (⊤_ Scheme.{u}) from terminal.hom_ext _ _]
   exact IsPullback.of_horiz_isIso ⟨terminal.hom_ext _ _⟩
 

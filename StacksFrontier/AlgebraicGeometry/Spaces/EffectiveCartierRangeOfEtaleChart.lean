@@ -49,16 +49,16 @@ namespace AlgebraicGeometry.Space
 
 universe u
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : Stacks.AlgebraicGeometry.BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
 
-local notation "𝒯" => BigFppfOver.toScheme B S hS
+local notation "𝒯" => Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS
 
 /-- Two points of a represented presheaf attached to equal points of the representing scheme
 are equal. -/
-theorem presheafPoint_congr (U : BigFppfOver B S hS) {a b : U.left.obj} (h : a = b)
+theorem _root_.Stacks.AlgebraicGeometry.Space.presheafPoint_congr (U : Stacks.AlgebraicGeometry.BigFppfOver B S hS) {a b : U.left.obj} (h : a = b)
     (ha : B.Contains (Spec (.of (U.left.obj.residueField a))))
     (hb : B.Contains (Spec (.of (U.left.obj.residueField b)))) :
-    presheafPoint B S hS U a ha = presheafPoint B S hS U b hb := by
+    Stacks.AlgebraicGeometry.Space.presheafPoint B S hS U a ha = Stacks.AlgebraicGeometry.Space.presheafPoint B S hS U b hb := by
   subst h
   rfl
 
@@ -67,23 +67,23 @@ when it is one on the chart.** Let `e : W ⟶ X` be étale, `j : P ⟶ W` a morp
 `π = j ≫ e` a closed immersion, and suppose that each point `v` of `P` has, inside every open of
 `W` containing `j(v)`, an affine open neighbourhood `U` on which `P ×_W U` is cut out by a
 nonzerodivisor. Then the range of `π` is an effective Cartier divisor on `X`. -/
-theorem isEffectiveCartierDivisor_range_of_etaleChart
-    {X : AlgebraicSpaces B S hS} {W P : BigFppfOver B S hS} (e : yoneda.obj W ⟶ X.obj)
+theorem _root_.Stacks.AlgebraicGeometry.Space.isEffectiveCartierDivisor_range_of_etaleChart
+    {X : Stacks.AlgebraicGeometry.AlgebraicSpaces B S hS} {W P : Stacks.AlgebraicGeometry.BigFppfOver B S hS} (e : yoneda.obj W ⟶ X.obj)
     (he : (MorphismProperty.inverseImage @Etale (𝒯)).presheaf e) (j : P ⟶ W)
-    (hπ : IsClosedImmersion B S hS (yoneda.map j ≫ e))
+    (hπ : Stacks.AlgebraicGeometry.Space.IsClosedImmersion B S hS (yoneda.map j ≫ e))
     (hloc : ∀ (v : (𝒯).obj P) (O : ((𝒯).obj W).Opens), (𝒯).map j v ∈ O →
-      ∃ (U R : BigFppfOver B S hS) (ι : U ⟶ W) (r : R ⟶ P) (k : R ⟶ U) (w : (𝒯).obj U),
+      ∃ (U R : Stacks.AlgebraicGeometry.BigFppfOver B S hS) (ι : U ⟶ W) (r : R ⟶ P) (k : R ⟶ U) (w : (𝒯).obj U),
         _root_.AlgebraicGeometry.IsOpenImmersion ((𝒯).map ι) ∧ IsAffine ((𝒯).obj U) ∧
         Set.range ((𝒯).map ι) ⊆ O ∧ (𝒯).map ι w = (𝒯).map j v ∧ IsPullback r k j ι ∧
         ∃ (f : Γ((𝒯).obj U, ⊤))
           (iso : (𝒯).obj R ≅ (Scheme.IdealSheafData.ofIdealTop (Ideal.span {f})).subscheme),
           IsRegular f ∧ (𝒯).map k =
             iso.hom ≫ (Scheme.IdealSheafData.ofIdealTop (Ideal.span {f})).subschemeι) :
-    IsEffectiveCartierDivisor B S hS X
-      ⟨Subfunctor.range (yoneda.map j ≫ e), isClosedSubspace_range_of_isClosedImmersion B S hS _
-        (isAlgebraicSpace_yoneda B S hS P) hπ⟩ := by
+    Stacks.AlgebraicGeometry.Space.IsEffectiveCartierDivisor B S hS X
+      ⟨Subfunctor.range (yoneda.map j ≫ e), Stacks.AlgebraicGeometry.Space.isClosedSubspace_range_of_isClosedImmersion B S hS _
+        (Stacks.AlgebraicGeometry.isAlgebraicSpace_yoneda B S hS P) hπ⟩ := by
   set π := yoneda.map j ≫ e with hπdef
-  have hrep := relativelyRepresentable_of_isAlgebraicSpace (B := B) (S := S) (hS := hS) X.property π
+  have hrep := Stacks.AlgebraicGeometry.Space.relativelyRepresentable_of_isAlgebraicSpace (B := B) (S := S) (hS := hS) X.property π
   -- the fibre product `Y = W ×_X P`, with its two projections and the graph of `j`
   set Y := hrep.pullback e
   set pP : Y ⟶ P := hrep.fst' e
@@ -92,13 +92,13 @@ theorem isEffectiveCartierDivisor_range_of_etaleChart
   have hpW : _root_.AlgebraicGeometry.IsClosedImmersion ((𝒯).map pW) :=
     hπ.property e (yoneda.map pP) pW sqY
   have hpP : Etale ((𝒯).map pP) := he.property π (yoneda.map pW) pP sqY.flip
-  have hlift : ∀ {T : BigFppfOver B S hS} (a : T ⟶ P) (b : T ⟶ W),
+  have hlift : ∀ {T : Stacks.AlgebraicGeometry.BigFppfOver B S hS} (a : T ⟶ P) (b : T ⟶ W),
       yoneda.map a ≫ π = yoneda.map b ≫ e → ∃ κ : T ⟶ Y, κ ≫ pP = a ∧ κ ≫ pW = b := fun a b h =>
     ⟨Yoneda.fullyFaithful.preimage (sqY.lift (yoneda.map a) (yoneda.map b) h),
       Yoneda.fullyFaithful.map_injective (by simp), Yoneda.fullyFaithful.map_injective (by simp)⟩
   obtain ⟨γ, hγP, hγW⟩ := hlift (𝟙 P) j (by simp [π])
   have hγ : _root_.AlgebraicGeometry.IsOpenImmersion ((𝒯).map γ) :=
-    Unramified.section_isOpenImmersion ((𝒯).map pP) ((𝒯).map γ)
+    Stacks.AlgebraicGeometry.Unramified.section_isOpenImmersion ((𝒯).map pP) ((𝒯).map γ)
       (by rw [← Functor.map_comp, hγP, CategoryTheory.Functor.map_id])
   -- the open of `W` avoiding the off-graph part
   let K : Set ((𝒯).obj W) := (𝒯).map pW '' (Set.range ((𝒯).map γ))ᶜ
@@ -110,55 +110,55 @@ theorem isEffectiveCartierDivisor_range_of_etaleChart
     apply hy
     refine ⟨v, ((𝒯).map pW).isEmbedding.injective ?_⟩
     rw [← Scheme.Hom.comp_apply, ← Functor.map_comp, hγW, hyv]
-  apply isEffectiveCartierDivisor_of_hasAffinePrincipalEtaleNeighborhoods
+  apply Stacks.AlgebraicGeometry.Space.isEffectiveCartierDivisor_of_hasAffinePrincipalEtaleNeighborhoods
   intro x
   -- the point `x` comes from a point `v` of `P`
   have hmono : Mono π := by
     have : (MorphismProperty.inverseImage
         (@_root_.AlgebraicGeometry.IsClosedImmersion.{u} : MorphismProperty Scheme.{u})
-        (𝒯)) ≤ MorphismProperty.monomorphisms (BigFppfOver B S hS) := by
+        (𝒯)) ≤ MorphismProperty.monomorphisms (Stacks.AlgebraicGeometry.BigFppfOver B S hS) := by
       intro A A' g hg
       have : _root_.AlgebraicGeometry.IsClosedImmersion ((𝒯).map g) := hg
       exact ⟨fun g₁ g₂ hgg => (𝒯).map_injective ((cancel_mono ((𝒯).map g)).1 (by
         rw [← Functor.map_comp, ← Functor.map_comp, hgg]))⟩
     exact MorphismProperty.presheaf_monomorphisms_le_monomorphisms _
       (MorphismProperty.relative_monotone this _ hπ)
-  obtain ⟨x', rfl⟩ : ∃ x', pointsMap B S hS _ (asIso (Subfunctor.toRange π)).hom x' = x := by
-    refine ⟨pointsMap B S hS _ (asIso (Subfunctor.toRange π)).inv x, ?_⟩
-    have h := congrFun (pointsMap_comp B S hS _ (asIso (Subfunctor.toRange π)).inv
+  obtain ⟨x', rfl⟩ : ∃ x', Stacks.AlgebraicGeometry.Space.pointsMap B S hS _ (asIso (Subfunctor.toRange π)).hom x' = x := by
+    refine ⟨Stacks.AlgebraicGeometry.Space.pointsMap B S hS _ (asIso (Subfunctor.toRange π)).inv x, ?_⟩
+    have h := congrFun (Stacks.AlgebraicGeometry.Space.pointsMap_comp B S hS _ (asIso (Subfunctor.toRange π)).inv
       (asIso (Subfunctor.toRange π)).hom) x
-    rw [Iso.inv_hom_id, pointsMap_id] at h
+    rw [Iso.inv_hom_id, Stacks.AlgebraicGeometry.Space.pointsMap_id] at h
     exact h.symm
-  set v := pointsToScheme B S hS P x'
+  set v := Stacks.AlgebraicGeometry.Space.pointsToScheme B S hS P x'
   have hv : B.Contains (Spec (.of (P.left.obj.residueField v))) :=
     B.residueField_spec_contains P.left.property v
-  have hx' : x' = presheafPoint B S hS P v hv := by
-    apply injective_pointsToScheme B S hS P
-    rw [pointsToScheme_presheafPoint]
+  have hx' : x' = Stacks.AlgebraicGeometry.Space.presheafPoint B S hS P v hv := by
+    apply Stacks.AlgebraicGeometry.Space.injective_pointsToScheme B S hS P
+    rw [Stacks.AlgebraicGeometry.Space.pointsToScheme_presheafPoint]
   obtain ⟨U, R, ι, r, k, w, hι, hUaff, hιO, hιw, hpb, f, iso, hreg, hk⟩ := hloc v O₀ (hjO v)
   have hw : B.Contains (Spec (.of (U.left.obj.residueField w))) :=
     B.residueField_spec_contains U.left.property w
   have hιet : (MorphismProperty.inverseImage @Etale (𝒯)).presheaf (yoneda.map ι) :=
-    (BigFppfOver.presheaf_inverseImage_yoneda_map_iff B S hS @Etale ι).2 inferInstance
-  refine ⟨U, yoneda.map ι ≫ e, presheafPoint B S hS U w hw, hUaff, ?_, ?_, f, R, k, iso, hreg,
+    (Stacks.AlgebraicGeometry.BigFppfOver.presheaf_inverseImage_yoneda_map_iff B S hS @Etale ι).2 inferInstance
+  refine ⟨U, yoneda.map ι ≫ e, Stacks.AlgebraicGeometry.Space.presheafPoint B S hS U w hw, hUaff, ?_, ?_, f, R, k, iso, hreg,
     hk, ?_⟩
-  · exact isEtale_comp B S hS ((isEtale_iff_presheaf_of_yoneda B S hS _).2 hιet)
-      ((isEtale_iff_presheaf_of_yoneda B S hS _).2 he)
-  · have e1 := congrFun (pointsMap_comp B S hS _ (yoneda.map ι) e) (presheafPoint B S hS U w hw)
-    have e2 := congrFun (pointsMap_comp B S hS _ (asIso (Subfunctor.toRange π)).hom
+  · exact Stacks.AlgebraicGeometry.Space.isEtale_comp B S hS ((Stacks.AlgebraicGeometry.Space.isEtale_iff_presheaf_of_yoneda B S hS _).2 hιet)
+      ((Stacks.AlgebraicGeometry.Space.isEtale_iff_presheaf_of_yoneda B S hS _).2 he)
+  · have e1 := congrFun (Stacks.AlgebraicGeometry.Space.pointsMap_comp B S hS _ (yoneda.map ι) e) (Stacks.AlgebraicGeometry.Space.presheafPoint B S hS U w hw)
+    have e2 := congrFun (Stacks.AlgebraicGeometry.Space.pointsMap_comp B S hS _ (asIso (Subfunctor.toRange π)).hom
       (Subfunctor.range π).ι) x'
-    have e3 := congrFun (pointsMap_comp B S hS _ (yoneda.map j) e) (presheafPoint B S hS P v hv)
+    have e3 := congrFun (Stacks.AlgebraicGeometry.Space.pointsMap_comp B S hS _ (yoneda.map j) e) (Stacks.AlgebraicGeometry.Space.presheafPoint B S hS P v hv)
     simp only [Function.comp_apply, asIso_hom, Subfunctor.toRange_ι] at e1 e2 e3
     rw [e1]
-    change _ = pointsMap B S hS (Subfunctor.range π).toFunctor (Subfunctor.range π).ι
-      (pointsMap B S hS (yoneda.obj P) (Subfunctor.toRange π) x')
+    change _ = Stacks.AlgebraicGeometry.Space.pointsMap B S hS (Subfunctor.range π).toFunctor (Subfunctor.range π).ι
+      (Stacks.AlgebraicGeometry.Space.pointsMap B S hS (yoneda.obj P) (Subfunctor.toRange π) x')
     rw [← e2]
     conv_rhs => rw [hx', show π = yoneda.map j ≫ e from rfl, e3]
-    rw [pointsMap_presheafPoint B S hS U W ι w hw
+    rw [Stacks.AlgebraicGeometry.Space.pointsMap_presheafPoint B S hS U W ι w hw
         (B.residueField_spec_contains W.left.property _),
-      pointsMap_presheafPoint B S hS P W j v hv
+      Stacks.AlgebraicGeometry.Space.pointsMap_presheafPoint B S hS P W j v hv
         (B.residueField_spec_contains W.left.property _)]
-    exact congrArg _ (presheafPoint_congr W hιw _ _)
+    exact congrArg _ (Stacks.AlgebraicGeometry.Space.presheafPoint_congr W hιw _ _)
   · -- `D ×_X U` is `P ×_W U`
     ext T t
     simp only [Subfunctor.preimage_obj, Set.mem_preimage, Subfunctor.range_obj, Set.mem_range]

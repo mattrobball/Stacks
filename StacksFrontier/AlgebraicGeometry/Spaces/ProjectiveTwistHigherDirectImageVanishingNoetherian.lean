@@ -72,6 +72,7 @@ job, so no bound has to be taken uniformly over charts.
 * [Stacks Project, Tag 03DW](https://stacks.math.columbia.edu/tag/03DW)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.modulePushforward_additive
 attribute [local instance] AlgebraicGeometry.Space.modules_enoughInjectives
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
@@ -79,11 +80,12 @@ attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsL
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits MonoidalCategory Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.MonoidalCategory _root_.Opposite
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 open Stacks.Ample Stacks.AmpleLocallyClosed
 
@@ -93,9 +95,9 @@ scheme is ample.**  Let `Q = W ×_S P^n_S` (any cartesian square over the struct
 to `P^n_S ⟶ S`, so its inverse image to `Q` is ample relative to `Q ⟶ W`, which over the affine
 `W` is ampleness; ampleness pulls back along the affine morphism `ι`. -/
 theorem isAmple_pullbackModule_twistingSheaf_of_isClosedImmersion
-    {n : ℕ} {S W Q T : Scheme.{u}} [IsAffine W]
+    {n : ℕ} {S W Q T : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsAffine W]
     {c : W ⟶ S} {q₁ : Q ⟶ projectiveSpaceOver n S} {q₂ : Q ⟶ W}
-    (hsq : IsPullback q₁ q₂ (projectiveSpaceOver n S ↘ S) c) (ι : T ⟶ Q) [IsClosedImmersion ι] :
+    (hsq : IsPullback q₁ q₂ (projectiveSpaceOver n S ↘ S) c) (ι : T ⟶ Q) [AlgebraicGeometry.IsClosedImmersion ι] :
     IsAmple T (pullbackModule (ι ≫ q₁)
       (Stacks.AmpleProjectiveImmersion.projectiveSpaceTwistingSheaf n S)) := by
   let O := Stacks.AmpleProjectiveImmersion.projectiveSpaceTwistingSheaf n S
@@ -110,10 +112,11 @@ theorem isAmple_pullbackModule_twistingSheaf_of_isClosedImmersion
 end AlgebraicGeometry
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] modulesMonoidalCategory
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 open Stacks.AmpleLocallyClosed (pullbackModule)
 
@@ -131,12 +134,12 @@ monoidal (Stacks 03EL, `AlgebraicGeometry.Space.modulePullbackTensorIso`), and s
 identity-chart restriction on quasi-coherent modules
 (`AlgebraicGeometry.Space.restrictToChartSchemeIdEtaleChartTensorIso`). -/
 noncomputable def restrictToChartTensorObjIso (M N : Modules.{u, u} B S hS X.obj X.property)
-    (hM : M.IsQuasicoherentOnSite) (hN : N.IsQuasicoherentOnSite) :
+    (hM : (SheafOfModules.IsQuasicoherentOnSite M)) (hN : (SheafOfModules.IsQuasicoherentOnSite N)) :
     restrictToChart B S hS X.property (M ⊗ N) U ≅
       Stacks.RelativeVeryAmple.tensorModules (chartScheme U)
         (restrictToChart B S hS X.property M U) (restrictToChart B S hS X.property N U) :=
   let φ := chartToSpace B S hS X U
-  have hMN : (M ⊗ N).IsQuasicoherentOnSite :=
+  have hMN : (SheafOfModules.IsQuasicoherentOnSite (M ⊗ N)) :=
     haveI := hM; haveI := hN; isQuasicoherentOnSite_tensorObj B S hS X.obj X.property M N
   restrictToChartIsoChartSpaceIdEtaleChart B S hS X U (M ⊗ N) hMN ≪≫
     (restrictToChartSchemeFunctor B S hS (chartSpace B S hS X U).obj
@@ -146,7 +149,7 @@ noncomputable def restrictToChartTensorObjIso (M N : Modules.{u, u} B S hS X.obj
     restrictToChartSchemeIdEtaleChartTensorIso B S hS ((SmallEtale.toOver B S hS X.obj).obj U) _ _
       (isQuasicoherentOnSite_modulePullback_of_isQuasicoherentOnSite B S hS φ M hM)
       (isQuasicoherentOnSite_modulePullback_of_isQuasicoherentOnSite B S hS φ N hN) ≪≫
-    eqToIso (_root_.AlgebraicGeometry.SmallEtale.tensorSheafBifunctorZariski_obj
+    eqToIso (SmallEtale.tensorSheafBifunctorZariski_obj
       (chartScheme U) _ _) ≪≫
     Stacks.RelativeVeryAmple.tensorModulesMapIso (chartScheme U)
       (restrictToChartIsoChartSpaceIdEtaleChart B S hS X U M hM).symm
@@ -154,8 +157,8 @@ noncomputable def restrictToChartTensorObjIso (M N : Modules.{u, u} B S hS X.obj
 
 /-- The positive tensor powers of a quasi-coherent module are quasi-coherent. -/
 theorem isQuasicoherentOnSite_tensorPow_of_pos {Z : AlgebraicSpaces B S hS}
-    (L : Modules.{u, u} B S hS Z.obj Z.property) (hL : L.IsQuasicoherentOnSite) :
-    ∀ d : ℕ, 0 < d → (tensorPow B S hS L d).IsQuasicoherentOnSite
+    (L : Modules.{u, u} B S hS Z.obj Z.property) (hL : (SheafOfModules.IsQuasicoherentOnSite L)) :
+    ∀ d : ℕ, 0 < d → (SheafOfModules.IsQuasicoherentOnSite (tensorPow B S hS L d))
   | 1, _ => hL
   | (d + 2), _ =>
     have := isQuasicoherentOnSite_tensorPow_of_pos L hL (d + 1) d.succ_pos
@@ -166,7 +169,7 @@ theorem isQuasicoherentOnSite_tensorPow_of_pos {Z : AlgebraicSpaces B S hS}
 `L` is the corresponding power of an invertible module `L'` identified with the restriction of
 `L`. -/
 theorem nonempty_restrictToChart_tensorPow_iso_tensorPowModule
-    (L : Modules.{u, u} B S hS X.obj X.property) (hL : L.IsQuasicoherentOnSite)
+    (L : Modules.{u, u} B S hS X.obj X.property) (hL : (SheafOfModules.IsQuasicoherentOnSite L))
     (L' : (chartScheme U).Modules) [Stacks.Ample.IsInvertibleModule (chartScheme U) L']
     (e : restrictToChart B S hS X.property L U ≅ L') :
     ∀ d : ℕ, 0 < d → Nonempty (restrictToChart B S hS X.property (tensorPow B S hS L d) U ≅
@@ -190,9 +193,9 @@ This is Stacks 03DW in the direction needed
 (`AlgebraicGeometry.Space.isZero_rightDerived_evaluation_of_isZero_hgroup`), read through the
 identifications of the several readings of the restriction. -/
 theorem isZero_rightDerived_evaluation_chartSpace_of_isZero_hgroup_restrictToChart
-    (M : Modules.{u, u} B S hS X.obj X.property) (hM : M.IsQuasicoherentOnSite) (q : ℕ) (hq : 0 < q)
+    (M : Modules.{u, u} B S hS X.obj X.property) (hM : (SheafOfModules.IsQuasicoherentOnSite M)) (q : ℕ) (hq : 0 < q)
     (h : IsZero (Hgroup (chartScheme U).ringCatSheaf ⊤ q (restrictToChart B S hS X.property M U))) :
-    IsZero (((SheafOfModules.evaluation
+    IsZero (((_root_.SheafOfModules.evaluation
         (Stacks.SheafOfModules.Tensor.ringSheaf (smallEtaleRingedSite B S hS
           (chartSpace B S hS X U).obj (chartSpace B S hS X U).property).O)
         (op (idEtaleChart B S hS (chartFppfObject B S hS X U)))).rightDerived q).obj
@@ -202,7 +205,7 @@ theorem isZero_rightDerived_evaluation_chartSpace_of_isZero_hgroup_restrictToCha
     (idEtaleChart B S hS (chartFppfObject B S hS X U))
   let M' := (etaleModulePullback B S hS (chartToSpace B S hS X U)
     (isEtale_chartToSpace B S hS X U)).obj M
-  have hM' : M'.IsQuasicoherentOnSite := isQuasicoherentOnSite_etaleModulePullback B S hS
+  have hM' : (SheafOfModules.IsQuasicoherentOnSite M') := isQuasicoherentOnSite_etaleModulePullback B S hS
     (chartToSpace B S hS X U) (isEtale_chartToSpace B S hS X U) M hM
   have e : (SheafOfModules.pushforward.{u} (chartComparisonRingMap B S hS (chartSpace B S hS X U)
       (idEtaleChart B S hS (chartFppfObject B S hS X U)))).obj M' ≅
@@ -223,7 +226,7 @@ theorem nonempty_restrictToChart_modulePullback_iso_pullbackModule {V : BigFppfO
     (φ : X ⟶ schemeSpace V) (g : (SmallEtale.toOver B S hS X.obj).obj U ⟶ V)
     (hg : chartToSpace B S hS X U ≫ φ = representedSpaceMap B S hS g)
     (N : Modules.{u, u} B S hS (yoneda.obj V) (isAlgebraicSpace_yoneda B S hS V))
-    (hN : N.IsQuasicoherentOnSite) :
+    (hN : (SheafOfModules.IsQuasicoherentOnSite N)) :
     Nonempty (restrictToChart B S hS X.property ((modulePullback B S hS φ).obj N) U ≅
       pullbackModule ((BigFppfOver.toScheme B S hS).map g)
         (restrictToChartScheme B S hS (yoneda.obj V) (isAlgebraicSpace_yoneda B S hS V) N
@@ -242,8 +245,8 @@ theorem nonempty_restrictToChart_modulePullback_iso_pullbackModule {V : BigFppfO
 chart is coherent. -/
 private theorem isCoherent_restrictToChart_of_isLocallyNoetherian
     (F : Modules.{u, u} B S hS X.obj X.property) (hF : IsCoherent B S hS X.obj X.property F)
-    (hX : HasEtaleLocalProperty B S hS X.obj (fun V : Scheme.{u} ↦ IsLocallyNoetherian V)) :
-    (restrictToChart B S hS X.property F U).IsCoherent :=
+    (hX : HasEtaleLocalProperty B S hS X.obj (fun V : AlgebraicGeometry.Scheme.{u} ↦ AlgebraicGeometry.IsLocallyNoetherian V)) :
+    (Root.SheafOfModules.IsCoherent (restrictToChart B S hS X.property F U)) :=
   Stacks.AlgebraicGeometry.RelativeSerreVanishing.isCoherent_of_iso
     (restrictToChartIsoChartSchemeModule B S hS X F hF.toIsQuasicoherentOnSite U).symm
     (isCoherent_chartSchemeModule_of_isLocallyNoetherian B S hS X F hF U
@@ -291,7 +294,7 @@ noncomputable def chartBaseMap : A.obj.left ⟶ baseSiteObj B S hS :=
 /-- Projective `n`-space `A ×_S P^n_S` over an étale chart `A` of `Y`, as an object of the big
 fppf site; it is the chart of `P^n_Y` over `A`. -/
 noncomputable abbrev chartProjSpace : BigFppfOver B S hS :=
-  pullback (D.chartBaseMap A) (projectiveSpaceSiteObjToBase B S hS n hP)
+  Limits.pullback (D.chartBaseMap A) (projectiveSpaceSiteObjToBase B S hS n hP)
 
 /-- The homogeneous coordinates `A ×_Y X ⟶ X ⟶ P^n_Y ⟶ P^n_S` of the base change of `X` to an
 étale chart `A` of `Y`. -/
@@ -393,7 +396,7 @@ theorem nonempty_restrictToChart_twist_iso_pullbackModule :
     Stacks.AmpleGlobalGeneration.isQuasicoherent_of_isInvertibleModule O
   let P := projectiveSpaceSiteObj B S hS n hP
   let N := (representedAssociatedModule B S hS P (isAlgebraicSpace_yoneda B S hS P)).obj O
-  have hN : N.IsQuasicoherentOnSite :=
+  have hN : (SheafOfModules.IsQuasicoherentOnSite N) :=
     isQuasicoherentOnSite_representedAssociatedModule B S hS P _ O hO
   let T := (smallBaseChange B S hS D.hom D.relativelyRepresentable_hom).obj A
   let c : (SmallEtale.toOver B S hS X.obj).obj T ⟶ P := D.chartCoordinates A
@@ -429,7 +432,7 @@ private theorem isProper_chartEmbedding_comp_fst :
   infer_instance
 
 /-- The twist `L = i^* 𝒪_{P^n_Y}(1)` is quasi-coherent. -/
-private theorem isQuasicoherentOnSite_twist : D.twist.IsQuasicoherentOnSite :=
+private theorem isQuasicoherentOnSite_twist : (SheafOfModules.IsQuasicoherentOnSite D.twist) :=
   isQuasicoherentOnSite_modulePullback_of_isQuasicoherentOnSite B S hS D.imm _
     (isQuasicoherentOnSite_modulePullback_of_isQuasicoherentOnSite B S hS D.coord _
       (isQuasicoherentOnSite_representedAssociatedModule B S hS
@@ -454,7 +457,7 @@ the restriction of `F ⊗ L^{⊗ d}` is a coherent module twisted by an ample in
 scheme proper over that affine scheme, and Serre's vanishing theorem (Stacks 02O1) applies. -/
 @[stacks 08AQ "the complete statement, for Y Noetherian and F coherent"]
 theorem exists_twistBound_isZero_rightDerived_modulePushforward
-    (hZ : B.Contains (⊤_ Scheme.{u})) (n : ℕ)
+    (hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u})) (n : ℕ)
     (hP : B.Contains (projectiveSpaceOver n S)) {X Y : AlgebraicSpaces B S hS}
     (D : ProjectiveSpaceImmersion B S hS n hP X Y)
     (hY : IsNoetherian B S hS hZ Y.obj) (F : Modules.{u, u} B S hS X.obj X.property)
@@ -469,18 +472,18 @@ theorem exists_twistBound_isZero_rightDerived_modulePushforward
   obtain ⟨A, ⟨hAaff, hANoeth⟩, hAsurj, -⟩ :=
     exists_surjective_isNoetherianAffineChart B S hS hZ Y hY
   let T := (smallBaseChange B S hS D.hom hρ).obj A
-  have hXln : HasEtaleLocalProperty B S hS X.obj (fun V : Scheme.{u} ↦ IsLocallyNoetherian V) :=
+  have hXln : HasEtaleLocalProperty B S hS X.obj (fun V : AlgebraicGeometry.Scheme.{u} ↦ AlgebraicGeometry.IsLocallyNoetherian V) :=
     isLocallyNoetherian_of_isLocallyOfFiniteType B S hS X.property Y.property D.hom.hom
       hf.2.1.1 hY.2.2
   let G : (chartScheme T).Modules := restrictToChart B S hS X.property F T
-  have hGcoh : G.IsCoherent := isCoherent_restrictToChart_of_isLocallyNoetherian T F hF hXln
+  have hGcoh : (Root.SheafOfModules.IsCoherent G) := isCoherent_restrictToChart_of_isLocallyNoetherian T F hF hXln
   let O := Stacks.AmpleProjectiveImmersion.projectiveSpaceTwistingSheaf n S
   let ι := (BigFppfOver.toScheme B S hS).map (D.chartEmbedding A)
   let LT := pullbackModule (ι ≫ (BigFppfOver.toScheme B S hS).map (pullback.snd _ _)) O
   have hOinv : Stacks.Ample.IsInvertibleModule (projectiveSpaceOver n S) O := inferInstance
   have hLTinv : Stacks.Ample.IsInvertibleModule (chartScheme T) LT :=
     @Stacks.InvertiblePullback.isInvertibleModule_pullback _ _ _ _ hOinv
-  have : IsAffine ((BigFppfOver.toScheme B S hS).obj A.obj.left) := hAaff
+  have : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj A.obj.left) := hAaff
   have : IsNoetherianRing Γ((BigFppfOver.toScheme B S hS).obj A.obj.left, ⊤) := hANoeth
   have : _root_.AlgebraicGeometry.IsClosedImmersion ι := D.isClosedImmersion_chartEmbedding A
   have hLT : Stacks.Ample.IsAmple (chartScheme T) LT :=
@@ -500,7 +503,7 @@ theorem exists_twistBound_isZero_rightDerived_modulePushforward
   refine ⟨max d₀ 1, fun d hd p hp => ?_⟩
   have hd1 : 0 < d := lt_of_lt_of_le Nat.one_pos (le_of_max_le_right hd)
   have hPqc := isQuasicoherentOnSite_tensorPow_of_pos D.twist hLqc d hd1
-  have hMqc : (F ⊗ tensorPow B S hS D.twist d).IsQuasicoherentOnSite :=
+  have hMqc : (SheafOfModules.IsQuasicoherentOnSite (F ⊗ tensorPow B S hS D.twist d)) :=
     isQuasicoherentOnSite_tensorObj B S hS X.obj X.property F _
   obtain ⟨eP⟩ := nonempty_restrictToChart_tensorPow_iso_tensorPowModule T D.twist hLqc LT eL d hd1
   have eM : restrictToChart B S hS X.property (F ⊗ tensorPow B S hS D.twist d) T ≅
@@ -517,3 +520,4 @@ theorem exists_twistBound_isZero_rightDerived_modulePushforward
 end AlgebraicGeometry.Space
 
 end
+end Stacks

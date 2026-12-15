@@ -31,6 +31,7 @@ Let `X` be an algebraic space, `E` a perfect object of `D(𝒪_X)` and `𝒢` a 
 * [Stacks Project, Tag 0DKK](https://stacks.math.columbia.edu/tag/0DKK)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify_over
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasWeakSheafify
@@ -44,11 +45,12 @@ attribute [local instance]
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance 10000] HasDerivedCategory.standard
 
@@ -56,7 +58,7 @@ attribute [local instance] smallEtaleRingedSite_essentiallySmall
   Stacks.hasSheafCompose_forget₂_commRingCat
   RingedSite.sliceHasSheafify RingedSite.sliceWEqualsLocallyBijective pointTopology
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S) (X : AlgebraicSpaces B S hS)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S) (X : AlgebraicSpaces B S hS)
 
 /-- The derived category of the modules on a slice of the small étale site. -/
 local instance (priority := 20000) sliceHasDerivedCategoryHomC
@@ -74,7 +76,7 @@ local instance sliceSliceHasSheafifyC (U : (smallEtaleRingedSite B S hS X.obj X.
         W) AddCommGrpCat.{u} :=
   have := Stacks.essentiallySmall_over.{u} (C :=
       ((smallEtaleRingedSite B S hS X.obj X.property).over U).C) W
-  have := GrothendieckTopology.hasSheafify_addCommGrpCat_of_essentiallySmall.{u}
+  have := CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_of_essentiallySmall.{u}
     (((smallEtaleRingedSite B S hS X.obj X.property).over U).J.over W)
   inferInstance
 
@@ -92,14 +94,14 @@ local instance sliceSliceWEqC (U : (smallEtaleRingedSite B S hS X.obj X.property
 small étale site. -/
 local instance sliceHasSheafifyMaxC (U : (smallEtaleRingedSite B S hS X.obj X.property).C) :
     HasSheafify ((smallEtaleRingedSite B S hS X.obj X.property).over U).J AddCommGrpCat.{u + 1} :=
-  GrothendieckTopology.hasSheafify_addCommGrpCat.{u + 1} _
+  CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat.{u + 1} _
 
 /-- On a slice of the small étale site, the weak equivalences of presheaves of abelian groups in
 the universe `u + 1` are the locally bijective morphisms. -/
 local instance sliceWEqMaxC (U : (smallEtaleRingedSite B S hS X.obj X.property).C) :
     ((smallEtaleRingedSite B S hS X.obj X.property).over U).J.WEqualsLocallyBijective
       AddCommGrpCat.{u + 1} :=
-  GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat.{u + 1} _
+  CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat.{u + 1} _
 
 /-- Vanishing, as a property of objects, is closed under isomorphisms. -/
 local instance isClosedUnderIsomorphisms_isZero {A : Type*} [Category A] :
@@ -311,3 +313,4 @@ theorem hasFiniteTorDimension_derivedScalarRestriction_derivedSheafHom {Y : Alge
 end AlgebraicGeometry.Space
 
 end
+end Stacks

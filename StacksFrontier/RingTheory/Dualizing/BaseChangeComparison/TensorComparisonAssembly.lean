@@ -67,9 +67,10 @@ so nothing in this file covers a tag.
 * [Stacks Project, Tag 06Y1](https://stacks.math.columbia.edu/tag/06Y1)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Functor StacksDraft.DerivedHom
+open _root_.CategoryTheory _root_.CategoryTheory.Functor StacksDraft.DerivedHom
 open CochainComplex.DerivedExtensionScalars
 
 namespace Dualizing
@@ -180,8 +181,8 @@ theorem squareIso_counit_conjugate_app_q_obj_eq
                 (((ModuleCat.extendScalars.{uA, max uA uRp, max v uR uA uRp}
                       (algebraMap A (TensorProduct R A R'))).mapHomologicalComplex
                     (ComplexShape.up ℤ)).map
-                  (((ModuleCat.extendRestrictScalarsAdj.{max v uR uRp, uR, uA}
-                      (algebraMap R A)).mapHomologicalComplex (ComplexShape.up ℤ)).counit.app
+                  (((CategoryTheory.Adjunction.mapHomologicalComplex (ModuleCat.extendRestrictScalarsAdj.{max v uR uRp, uR, uA}
+                      (algebraMap R A)) (ComplexShape.up ℤ))).counit.app
                     (((ModuleCat.extendScalars.{uR, uA, max v uR uA uRp}
                       (algebraMap R A)).mapHomologicalComplex (ComplexShape.up ℤ)).obj K))) ≫
               (compTailLeft.{uR, uA, uRp, v} (R := R) (A := A) (R' := R')).hom.app K) ≫
@@ -267,8 +268,8 @@ theorem homEquiv_squareIso_counit_conjugate_app_q_obj
                   (((ModuleCat.extendScalars.{uA, max uA uRp, max v uR uA uRp}
                         (algebraMap A (TensorProduct R A R'))).mapHomologicalComplex
                       (ComplexShape.up ℤ)).map
-                    (((ModuleCat.extendRestrictScalarsAdj.{max v uR uRp, uR, uA}
-                        (algebraMap R A)).mapHomologicalComplex (ComplexShape.up ℤ)).counit.app
+                    (((CategoryTheory.Adjunction.mapHomologicalComplex (ModuleCat.extendRestrictScalarsAdj.{max v uR uRp, uR, uA}
+                        (algebraMap R A)) (ComplexShape.up ℤ))).counit.app
                       (((ModuleCat.extendScalars.{uR, uA, max v uR uA uRp}
                         (algebraMap R A)).mapHomologicalComplex (ComplexShape.up ℤ)).obj K))) ≫
                 (compTailLeft.{uR, uA, uRp, v} (R := R) (A := A) (R' := R')).hom.app K ≫
@@ -379,9 +380,9 @@ theorem tensorComparisonCompatibility_lhs_app_q_obj
                         (((ModuleCat.extendScalars.{uA, max uA uRp, max v uR uA uRp}
                               (algebraMap A (TensorProduct R A R'))).mapHomologicalComplex
                             (ComplexShape.up ℤ)).map
-                          (((ModuleCat.extendRestrictScalarsAdj.{max v uR uRp, uR, uA}
-                              (algebraMap R A)).mapHomologicalComplex
-                            (ComplexShape.up ℤ)).counit.app
+                          (((CategoryTheory.Adjunction.mapHomologicalComplex (ModuleCat.extendRestrictScalarsAdj.{max v uR uRp, uR, uA}
+                              (algebraMap R A))
+                            (ComplexShape.up ℤ))).counit.app
                             (((ModuleCat.extendScalars.{uR, uA, max v uR uA uRp}
                               (algebraMap R A)).mapHomologicalComplex
                               (ComplexShape.up ℤ)).obj K))) ≫
@@ -507,3 +508,4 @@ theorem derivedExtendRestrictScalarsTensorIso_hom_app_baseChangeR_q_obj
 end Dualizing
 
 end
+end Stacks

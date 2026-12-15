@@ -49,13 +49,15 @@ global functions does
 * [Stacks Project, Tag 0E76](https://stacks.math.columbia.edu/tag/0E76)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 variable (B : BigFppfSite.{u}) (hZ : B.Contains integerBase)
 
@@ -77,7 +79,7 @@ with `f_*𝒪_X = 𝒪_S`, this holding after any base change (condition (1)(b) 
 category fibred in groupoids over the big fppf site of `Spec(ℤ)`. -/
 @[stacks 0E82 "the moduli stack of smooth proper curves, 𝓜 = Curves^{smooth, h0}"]
 def moduliSmoothCurves :
-    CatFiberedInGroupoids.{u, u + 1, u + 1, u + 1} (BigFppfOver B integerBase hZ) :=
+    CategoryTheory.CatFiberedInGroupoids.{u, u + 1, u + 1, u + 1} (BigFppfOver B integerBase hZ) :=
   curvesSubstack B hZ (IsSmoothH0Family B hZ) (CurveFamily.isSmoothH0Family_of_hom B hZ)
 
 /-- The inclusion `𝓜 ⟶ Curves`. -/
@@ -89,7 +91,7 @@ curves of the families of curves which are stable (Stacks 0E75), as a category f
 over the big fppf site of `Spec(ℤ)`. -/
 @[stacks 0E77 "the moduli stack of stable curves, 𝓜̄ = Curves^{stable}"]
 def moduliStableCurves :
-    CatFiberedInGroupoids.{u, u + 1, u + 1, u + 1} (BigFppfOver B integerBase hZ) :=
+    CategoryTheory.CatFiberedInGroupoids.{u, u + 1, u + 1, u + 1} (BigFppfOver B integerBase hZ) :=
   curvesSubstack B hZ (IsStableCurveFamily B hZ) CurveFamily.isStableCurveFamily_of_hom
 
 /-- The inclusion `𝓜̄ ⟶ Curves`. -/
@@ -99,3 +101,4 @@ def moduliStableCurvesInclusion : moduliStableCurves B hZ ⟶ curvesFiberedCateg
 end AlgebraicGeometry
 
 end
+end Stacks

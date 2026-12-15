@@ -52,8 +52,8 @@ unit from `N' ⊗ N ≅ 𝒪_V` to `N`.
 -/
 
 attribute [local instance]
-  AlgebraicGeometry.Space.smallEtaleRingedSite_hasWeakSheafify_addCommGrpCat
-attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsLocallyBijective
+  Stacks.AlgebraicGeometry.Space.smallEtaleRingedSite_hasWeakSheafify_addCommGrpCat
+attribute [local instance] Stacks.AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsLocallyBijective
 
 @[expose] public noncomputable section
 
@@ -67,7 +67,7 @@ namespace Stacks.SheafOfModules
 
 universe w w' v u v' u'
 
-variable {X : RingedSite.{u, v, w}} {Y : RingedSite.{u', v', w'}}
+variable {X : AlgebraicGeometry.RingedSite.{u, v, w}} {Y : AlgebraicGeometry.RingedSite.{u', v', w'}}
   [X.J.HasSheafCompose (forget₂ CommRingCat.{w} RingCat.{w})]
   [Y.J.HasSheafCompose (forget₂ CommRingCat.{w'} RingCat.{w'})]
   [X.J.HasSheafCompose (forget RingCat.{w})] [Y.J.HasSheafCompose (forget RingCat.{w'})]
@@ -99,147 +99,147 @@ namespace AlgebraicGeometry.Space
 
 universe u
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : Stacks.AlgebraicGeometry.BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
 
 attribute [local instance] Stacks.SheafOfModules.monoidalCategory
 
 /-- The structure map `𝒪_V ⟶ g_*𝒪_W` of a morphism `g : W ⟶ V` of algebraic spaces, read as a
 map of `𝒪_V`-modules, is an isomorphism when the structure map of sheaves of rings is one. -/
-theorem isIso_pushforwardStructureProjection {V W : AlgebraicSpaces B S hS} (g : W ⟶ V)
-    (hg : IsIso (structureSharp B S hS g)) :
-    IsIso (pushforwardStructureProjection B S hS g) := by
-  refine @isIso_of_reflects_iso _ _ _ _ _ _ (pushforwardStructureProjection B S hS g)
-    (SheafOfModules.forget (structureRingSheaf B S hS V) ⋙ PresheafOfModules.toPresheaf _) ?_ _
+theorem _root_.Stacks.AlgebraicGeometry.Space.isIso_pushforwardStructureProjection {V W : Stacks.AlgebraicGeometry.AlgebraicSpaces B S hS} (g : W ⟶ V)
+    (hg : IsIso (Stacks.AlgebraicGeometry.Space.structureSharp B S hS g)) :
+    IsIso (Stacks.AlgebraicGeometry.Space.pushforwardStructureProjection B S hS g) := by
+  refine @isIso_of_reflects_iso _ _ _ _ _ _ (Stacks.AlgebraicGeometry.Space.pushforwardStructureProjection B S hS g)
+    (SheafOfModules.forget (Stacks.AlgebraicGeometry.Space.structureRingSheaf B S hS V) ⋙ PresheafOfModules.toPresheaf _) ?_ _
   refine (NatTrans.isIso_iff_isIso_app _).mpr fun U ↦ ?_
   exact Functor.map_isIso (forget₂ RingCat AddCommGrpCat)
-    (((sheafToPresheaf _ _).map (structureSharp B S hS g)).app U)
+    (((sheafToPresheaf _ _).map (Stacks.AlgebraicGeometry.Space.structureSharp B S hS g)).app U)
 
 /-- **The unit `𝒪_V ⟶ g_*g^*𝒪_V` is an isomorphism** when the structure map `𝒪_V ⟶ g_*𝒪_W` is:
 the unit composed with `g_*` of the identification `g^*𝒪_V ≅ 𝒪_W` is the structure map. -/
-theorem isIso_modulePullbackAdjunction_unit_app_unit {V W : AlgebraicSpaces B S hS} (g : W ⟶ V)
-    (hg : IsIso (structureSharp B S hS g)) :
-    IsIso ((modulePullbackAdjunction B S hS g).unit.app
+theorem _root_.Stacks.AlgebraicGeometry.Space.isIso_modulePullbackAdjunction_unit_app_unit {V W : Stacks.AlgebraicGeometry.AlgebraicSpaces B S hS} (g : W ⟶ V)
+    (hg : IsIso (Stacks.AlgebraicGeometry.Space.structureSharp B S hS g)) :
+    IsIso ((Stacks.AlgebraicGeometry.Space.modulePullbackAdjunction B S hS g).unit.app
       (SheafOfModules.unit
         (Stacks.SheafOfModules.Tensor.ringSheaf
-            (smallEtaleRingedSite B S hS V.obj V.property).O))) := by
-  have h := homEquiv_modulePullbackUnitIso_hom B S hS g
+            (Stacks.AlgebraicGeometry.Space.smallEtaleRingedSite B S hS V.obj V.property).O))) := by
+  have h := Stacks.AlgebraicGeometry.Space.homEquiv_modulePullbackUnitIso_hom B S hS g
   rw [Adjunction.homEquiv_unit] at h
-  have := isIso_pushforwardStructureProjection g hg
-  have : IsIso ((modulePullbackAdjunction B S hS g).unit.app
+  have := Stacks.AlgebraicGeometry.Space.isIso_pushforwardStructureProjection g hg
+  have : IsIso ((Stacks.AlgebraicGeometry.Space.modulePullbackAdjunction B S hS g).unit.app
       (SheafOfModules.unit
-        (Stacks.SheafOfModules.Tensor.ringSheaf (smallEtaleRingedSite B S hS V.obj V.property).O)) ≫
-      (modulePushforward B S hS g).map (modulePullbackUnitIso B S hS g).hom) := by
+        (Stacks.SheafOfModules.Tensor.ringSheaf (Stacks.AlgebraicGeometry.Space.smallEtaleRingedSite B S hS V.obj V.property).O)) ≫
+      (Stacks.AlgebraicGeometry.Space.modulePushforward B S hS g).map (Stacks.AlgebraicGeometry.Space.modulePullbackUnitIso B S hS g).hom) := by
     rw [h]
-    exact isIso_pushforwardStructureProjection g hg
+    exact Stacks.AlgebraicGeometry.Space.isIso_pushforwardStructureProjection g hg
   exact IsIso.of_isIso_comp_right _
-    ((modulePushforward B S hS g).map (modulePullbackUnitIso B S hS g).hom)
+    ((Stacks.AlgebraicGeometry.Space.modulePushforward B S hS g).map (Stacks.AlgebraicGeometry.Space.modulePullbackUnitIso B S hS g).hom)
 
 /-- An invertible module `N` has an invertible tensor inverse `N'` with `N' ⊗ N ≅ 𝒪_V`. -/
-private theorem exists_invertible_tensor_iso_unit {V : AlgebraicSpaces B S hS}
-    {N : Modules.{u, u} B S hS V.obj V.property} (hN : IsInvertibleModule V N) :
-    ∃ N' : Modules.{u, u} B S hS V.obj V.property, IsInvertibleModule V N' ∧
+private theorem _root_.Stacks.AlgebraicGeometry.Space.exists_invertible_tensor_iso_unit {V : Stacks.AlgebraicGeometry.AlgebraicSpaces B S hS}
+    {N : Stacks.AlgebraicGeometry.Space.Modules.{u, u} B S hS V.obj V.property} (hN : Stacks.AlgebraicGeometry.Space.IsInvertibleModule V N) :
+    ∃ N' : Stacks.AlgebraicGeometry.Space.Modules.{u, u} B S hS V.obj V.property, Stacks.AlgebraicGeometry.Space.IsInvertibleModule V N' ∧
       Nonempty (((Stacks.SheafOfModules.Tensor.sheafTensor.{u + 1, u, u, u, u}
-        (structureSheaf B S hS V.obj V.property)).obj N').obj N ≅ SheafOfModules.unit
+        (Stacks.AlgebraicGeometry.Space.structureSheaf B S hS V.obj V.property)).obj N').obj N ≅ SheafOfModules.unit
           (Stacks.SheafOfModules.Tensor.ringSheaf
-              (smallEtaleRingedSite B S hS V.obj V.property).O)) := by
-  have hV₁ : HasWeakSheafify (SmallEtale.topology B S hS V.obj) AddCommGrpCat.{u} :=
+              (Stacks.AlgebraicGeometry.Space.smallEtaleRingedSite B S hS V.obj V.property).O)) := by
+  have hV₁ : HasWeakSheafify (Stacks.AlgebraicGeometry.Space.SmallEtale.topology B S hS V.obj) AddCommGrpCat.{u} :=
     inferInstance
-  have hV₂ : (SmallEtale.topology B S hS V.obj).WEqualsLocallyBijective AddCommGrpCat.{u} :=
+  have hV₂ : (Stacks.AlgebraicGeometry.Space.SmallEtale.topology B S hS V.obj).WEqualsLocallyBijective AddCommGrpCat.{u} :=
     inferInstance
   have := hN
   let hinv := Stacks.SheafOfModules.hasInverse_of_isInvertible
-    (structureSheaf B S hS V.obj V.property).obj (structureRingPresheaf_isSheaf B S hS V.obj
+    (Stacks.AlgebraicGeometry.Space.structureSheaf B S hS V.obj V.property).obj (Stacks.AlgebraicGeometry.Space.structureRingPresheaf_isSheaf B S hS V.obj
         V.property) N
   exact ⟨hinv.inv,
     Stacks.SheafOfModules.isInvertible_of_hasInverse _ _ ⟨N, hinv.isoRight, hinv.isoLeft⟩,
-    ⟨(Stacks.SheafOfModules.tensorObjIso (structureSheaf B S hS V.obj V.property).obj
-      (structureRingPresheaf_isSheaf B S hS V.obj V.property) hinv.inv N).symm ≪≫ hinv.isoRight⟩⟩
+    ⟨(Stacks.SheafOfModules.tensorObjIso (Stacks.AlgebraicGeometry.Space.structureSheaf B S hS V.obj V.property).obj
+      (Stacks.AlgebraicGeometry.Space.structureRingPresheaf_isSheaf B S hS V.obj V.property) hinv.inv N).symm ≪≫ hinv.isoRight⟩⟩
 
 /-- Tensoring by an invertible `M` and by its pullback `q^*M` are both equivalences. -/
-private theorem isEquivalence_tensor_obj_of_isInvertibleModule {V W : AlgebraicSpaces B S hS}
-    (q : W ⟶ V) {M : Modules.{u, u} B S hS V.obj V.property} (hM : IsInvertibleModule V M) :
+private theorem _root_.Stacks.AlgebraicGeometry.Space.isEquivalence_tensor_obj_of_isInvertibleModule {V W : Stacks.AlgebraicGeometry.AlgebraicSpaces B S hS}
+    (q : W ⟶ V) {M : Stacks.AlgebraicGeometry.Space.Modules.{u, u} B S hS V.obj V.property} (hM : Stacks.AlgebraicGeometry.Space.IsInvertibleModule V M) :
     ((Stacks.SheafOfModules.Tensor.sheafTensor.{u + 1, u, u, u, u}
-        (structureSheaf B S hS V.obj V.property)).obj M).IsEquivalence ∧
+        (Stacks.AlgebraicGeometry.Space.structureSheaf B S hS V.obj V.property)).obj M).IsEquivalence ∧
       ((Stacks.SheafOfModules.Tensor.sheafTensor.{u + 1, u, u, u, u}
-        (structureSheaf B S hS W.obj W.property)).obj
-            ((modulePullback B S hS q).obj M)).IsEquivalence :=
+        (Stacks.AlgebraicGeometry.Space.structureSheaf B S hS W.obj W.property)).obj
+            ((Stacks.AlgebraicGeometry.Space.modulePullback B S hS q).obj M)).IsEquivalence :=
   ⟨(Stacks.SheafOfModules.isInvertible_iff_tensorLeftFunctor_isEquivalence _ _ M).mp hM,
     (Stacks.SheafOfModules.isInvertible_iff_tensorLeftFunctor_isEquivalence _ _ _).mp
-      (modulePullbackInvertible q M hM)⟩
+      (Stacks.AlgebraicGeometry.Space.modulePullbackInvertible q M hM)⟩
 
 /-- **The unit `N ⟶ g_*g^*N` is an isomorphism at every invertible module** when the structure
 map `𝒪_V ⟶ g_*𝒪_W` of `g : W ⟶ V` is an isomorphism.  This is the first paragraph of the proof
 of Stacks 0D27, and it proves the assertion `AlgebraicGeometry.Space.ModulePushforwardUnitIso`
 with no hypothesis. -/
-theorem modulePushforwardUnitIso : ModulePushforwardUnitIso B S hS := by
+theorem _root_.Stacks.AlgebraicGeometry.Space.modulePushforwardUnitIso : Stacks.AlgebraicGeometry.Space.ModulePushforwardUnitIso B S hS := by
   intro V W g hg N hN
-  obtain ⟨N', hN', ⟨e⟩⟩ := exists_invertible_tensor_iso_unit hN
-  let K : Modules.{u, u} B S hS V.obj V.property ⥤ Modules.{u, u} B S hS V.obj V.property :=
+  obtain ⟨N', hN', ⟨e⟩⟩ := Stacks.AlgebraicGeometry.Space.exists_invertible_tensor_iso_unit hN
+  let K : Stacks.AlgebraicGeometry.Space.Modules.{u, u} B S hS V.obj V.property ⥤ Stacks.AlgebraicGeometry.Space.Modules.{u, u} B S hS V.obj V.property :=
     (Stacks.SheafOfModules.Tensor.sheafTensor.{u + 1, u, u, u, u}
-      (structureSheaf B S hS V.obj V.property)).obj N'
-  let K' : Modules.{u, u} B S hS W.obj W.property ⥤ Modules.{u, u} B S hS W.obj W.property :=
+      (Stacks.AlgebraicGeometry.Space.structureSheaf B S hS V.obj V.property)).obj N'
+  let K' : Stacks.AlgebraicGeometry.Space.Modules.{u, u} B S hS W.obj W.property ⥤ Stacks.AlgebraicGeometry.Space.Modules.{u, u} B S hS W.obj W.property :=
     (Stacks.SheafOfModules.Tensor.sheafTensor.{u + 1, u, u, u, u}
-      (structureSheaf B S hS W.obj W.property)).obj ((modulePullback B S hS g).obj N')
-  have : K.IsEquivalence := (isEquivalence_tensor_obj_of_isInvertibleModule g hN').1
-  have : K'.IsEquivalence := (isEquivalence_tensor_obj_of_isInvertibleModule g hN').2
-  exact Adjunction.isIso_unit_app_of_intertwining_of_iso (modulePullbackAdjunction B S hS g)
+      (Stacks.AlgebraicGeometry.Space.structureSheaf B S hS W.obj W.property)).obj ((Stacks.AlgebraicGeometry.Space.modulePullback B S hS g).obj N')
+  have : K.IsEquivalence := (Stacks.AlgebraicGeometry.Space.isEquivalence_tensor_obj_of_isInvertibleModule g hN').1
+  have : K'.IsEquivalence := (Stacks.AlgebraicGeometry.Space.isEquivalence_tensor_obj_of_isInvertibleModule g hN').2
+  exact Stacks.CategoryTheory.Adjunction.isIso_unit_app_of_intertwining_of_iso (Stacks.AlgebraicGeometry.Space.modulePullbackAdjunction B S hS g)
     K K' (fun Y ↦ (Stacks.SheafOfModules.pullbackTensorIso
-      (smallEtaleRingedToposModulesHom B S hS g)).app (N', Y))
+      (Stacks.AlgebraicGeometry.Space.smallEtaleRingedToposModulesHom B S hS g)).app (N', Y))
     (fun f ↦ Stacks.SheafOfModules.pullbackTensorIso_hom_app_naturality_right
-      (smallEtaleRingedToposModulesHom B S hS g) N' f) e
-    (isIso_modulePullbackAdjunction_unit_app_unit g hg)
+      (Stacks.AlgebraicGeometry.Space.smallEtaleRingedToposModulesHom B S hS g) N' f) e
+    (Stacks.AlgebraicGeometry.Space.isIso_modulePullbackAdjunction_unit_app_unit g hg)
 
 /-- **The inverse image along `g` is bijective on morphisms into an invertible module** when the
 structure map `𝒪_V ⟶ g_*𝒪_W` is an isomorphism: for every `𝒪_V`-module `P` and invertible `N`,
 `Hom(P, N) ⟶ Hom(g^*P, g^*N)` is a bijection. -/
-theorem bijective_modulePullback_map_of_isInvertibleModule {V W : AlgebraicSpaces B S hS}
-    (g : W ⟶ V) (hg : IsIso (structureSharp B S hS g)) (P : Modules.{u, u} B S hS V.obj V.property)
-    {N : Modules.{u, u} B S hS V.obj V.property} (hN : IsInvertibleModule V N) :
-    Function.Bijective (fun φ : P ⟶ N ↦ (modulePullback B S hS g).map φ) :=
-  (Adjunction.isIso_unit_app_iff_bijective_map (modulePullbackAdjunction B S hS g) N).mp
-    (modulePushforwardUnitIso g hg N hN) P
+theorem _root_.Stacks.AlgebraicGeometry.Space.bijective_modulePullback_map_of_isInvertibleModule {V W : Stacks.AlgebraicGeometry.AlgebraicSpaces B S hS}
+    (g : W ⟶ V) (hg : IsIso (Stacks.AlgebraicGeometry.Space.structureSharp B S hS g)) (P : Stacks.AlgebraicGeometry.Space.Modules.{u, u} B S hS V.obj V.property)
+    {N : Stacks.AlgebraicGeometry.Space.Modules.{u, u} B S hS V.obj V.property} (hN : Stacks.AlgebraicGeometry.Space.IsInvertibleModule V N) :
+    Function.Bijective (fun φ : P ⟶ N ↦ (Stacks.AlgebraicGeometry.Space.modulePullback B S hS g).map φ) :=
+  (Stacks.CategoryTheory.Adjunction.isIso_unit_app_iff_bijective_map (Stacks.AlgebraicGeometry.Space.modulePullbackAdjunction B S hS g) N).mp
+    (Stacks.AlgebraicGeometry.Space.modulePushforwardUnitIso g hg N hN) P
 
 /-- **The inverse image is bijective on `A ⟶ B` when it is on `M ⊗ A ⟶ M ⊗ B`**, for any
 morphism `q : W ⟶ V` of algebraic spaces and any invertible `𝒪_V`-module `M`.  Tensoring by `M`
 and by `q^*M` are equivalences, and `q^*` intertwines them by Stacks 03EL. -/
-theorem bijective_modulePullback_map_of_bijective_tensor {V W : AlgebraicSpaces B S hS}
-    (q : W ⟶ V) {M : Modules.{u, u} B S hS V.obj V.property} (hM : IsInvertibleModule V M)
-    (A A' : Modules.{u, u} B S hS V.obj V.property)
+theorem _root_.Stacks.AlgebraicGeometry.Space.bijective_modulePullback_map_of_bijective_tensor {V W : Stacks.AlgebraicGeometry.AlgebraicSpaces B S hS}
+    (q : W ⟶ V) {M : Stacks.AlgebraicGeometry.Space.Modules.{u, u} B S hS V.obj V.property} (hM : Stacks.AlgebraicGeometry.Space.IsInvertibleModule V M)
+    (A A' : Stacks.AlgebraicGeometry.Space.Modules.{u, u} B S hS V.obj V.property)
     (h : Function.Bijective (fun φ : ((Stacks.SheafOfModules.Tensor.sheafTensor.{u + 1, u, u, u, u}
-        (structureSheaf B S hS V.obj V.property)).obj M).obj A ⟶
+        (Stacks.AlgebraicGeometry.Space.structureSheaf B S hS V.obj V.property)).obj M).obj A ⟶
           ((Stacks.SheafOfModules.Tensor.sheafTensor.{u + 1, u, u, u, u}
-            (structureSheaf B S hS V.obj V.property)).obj M).obj A' ↦
-        (modulePullback B S hS q).map φ)) :
-    Function.Bijective (fun φ : A ⟶ A' ↦ (modulePullback B S hS q).map φ) := by
-  let K : Modules.{u, u} B S hS V.obj V.property ⥤ Modules.{u, u} B S hS V.obj V.property :=
+            (Stacks.AlgebraicGeometry.Space.structureSheaf B S hS V.obj V.property)).obj M).obj A' ↦
+        (Stacks.AlgebraicGeometry.Space.modulePullback B S hS q).map φ)) :
+    Function.Bijective (fun φ : A ⟶ A' ↦ (Stacks.AlgebraicGeometry.Space.modulePullback B S hS q).map φ) := by
+  let K : Stacks.AlgebraicGeometry.Space.Modules.{u, u} B S hS V.obj V.property ⥤ Stacks.AlgebraicGeometry.Space.Modules.{u, u} B S hS V.obj V.property :=
     (Stacks.SheafOfModules.Tensor.sheafTensor.{u + 1, u, u, u, u}
-      (structureSheaf B S hS V.obj V.property)).obj M
-  let K' : Modules.{u, u} B S hS W.obj W.property ⥤ Modules.{u, u} B S hS W.obj W.property :=
+      (Stacks.AlgebraicGeometry.Space.structureSheaf B S hS V.obj V.property)).obj M
+  let K' : Stacks.AlgebraicGeometry.Space.Modules.{u, u} B S hS W.obj W.property ⥤ Stacks.AlgebraicGeometry.Space.Modules.{u, u} B S hS W.obj W.property :=
     (Stacks.SheafOfModules.Tensor.sheafTensor.{u + 1, u, u, u, u}
-      (structureSheaf B S hS W.obj W.property)).obj ((modulePullback B S hS q).obj M)
-  have : K.IsEquivalence := (isEquivalence_tensor_obj_of_isInvertibleModule q hM).1
-  have : K'.IsEquivalence := (isEquivalence_tensor_obj_of_isInvertibleModule q hM).2
-  exact Functor.bijective_map_of_intertwining (modulePullback B S hS q) K K'
+      (Stacks.AlgebraicGeometry.Space.structureSheaf B S hS W.obj W.property)).obj ((Stacks.AlgebraicGeometry.Space.modulePullback B S hS q).obj M)
+  have : K.IsEquivalence := (Stacks.AlgebraicGeometry.Space.isEquivalence_tensor_obj_of_isInvertibleModule q hM).1
+  have : K'.IsEquivalence := (Stacks.AlgebraicGeometry.Space.isEquivalence_tensor_obj_of_isInvertibleModule q hM).2
+  exact Stacks.CategoryTheory.Functor.bijective_map_of_intertwining (Stacks.AlgebraicGeometry.Space.modulePullback B S hS q) K K'
     (fun Y ↦ (Stacks.SheafOfModules.pullbackTensorIso
-      (smallEtaleRingedToposModulesHom B S hS q)).app (M, Y))
+      (Stacks.AlgebraicGeometry.Space.smallEtaleRingedToposModulesHom B S hS q)).app (M, Y))
     (fun f ↦ Stacks.SheafOfModules.pullbackTensorIso_hom_app_naturality_right
-      (smallEtaleRingedToposModulesHom B S hS q) M f) A A' h
+      (Stacks.AlgebraicGeometry.Space.smallEtaleRingedToposModulesHom B S hS q) M f) A A' h
 
 /-- **Bijectivity of the inverse image on endomorphisms of `𝒪_V` gives it on endomorphisms of
 every invertible module.**  For any morphism `q : W ⟶ V` of algebraic spaces and invertible
 `𝒪_V`-module `L`, if `q^*` is bijective on `End(𝒪_V)` then it is bijective on `End(L)`. -/
-theorem bijective_modulePullback_map_end_of_isInvertibleModule {V W : AlgebraicSpaces B S hS}
-    (q : W ⟶ V) {L : Modules.{u, u} B S hS V.obj V.property} (hL : IsInvertibleModule V L)
+theorem _root_.Stacks.AlgebraicGeometry.Space.bijective_modulePullback_map_end_of_isInvertibleModule {V W : Stacks.AlgebraicGeometry.AlgebraicSpaces B S hS}
+    (q : W ⟶ V) {L : Stacks.AlgebraicGeometry.Space.Modules.{u, u} B S hS V.obj V.property} (hL : Stacks.AlgebraicGeometry.Space.IsInvertibleModule V L)
     (h : Function.Bijective (fun φ : SheafOfModules.unit
-        (Stacks.SheafOfModules.Tensor.ringSheaf (smallEtaleRingedSite B S hS V.obj V.property).O) ⟶
+        (Stacks.SheafOfModules.Tensor.ringSheaf (Stacks.AlgebraicGeometry.Space.smallEtaleRingedSite B S hS V.obj V.property).O) ⟶
           SheafOfModules.unit
             (Stacks.SheafOfModules.Tensor.ringSheaf
-                (smallEtaleRingedSite B S hS V.obj V.property).O) ↦
-        (modulePullback B S hS q).map φ)) :
-    Function.Bijective (fun φ : L ⟶ L ↦ (modulePullback B S hS q).map φ) := by
-  obtain ⟨L', hL', ⟨e⟩⟩ := exists_invertible_tensor_iso_unit hL
-  exact bijective_modulePullback_map_of_bijective_tensor q hL' L L
-    (((modulePullback B S hS q).bijective_map_iff_of_iso e e).mpr h)
+                (Stacks.AlgebraicGeometry.Space.smallEtaleRingedSite B S hS V.obj V.property).O) ↦
+        (Stacks.AlgebraicGeometry.Space.modulePullback B S hS q).map φ)) :
+    Function.Bijective (fun φ : L ⟶ L ↦ (Stacks.AlgebraicGeometry.Space.modulePullback B S hS q).map φ) := by
+  obtain ⟨L', hL', ⟨e⟩⟩ := Stacks.AlgebraicGeometry.Space.exists_invertible_tensor_iso_unit hL
+  exact Stacks.AlgebraicGeometry.Space.bijective_modulePullback_map_of_bijective_tensor q hL' L L
+    (((Stacks.CategoryTheory.Functor.bijective_map_iff_of_iso (Stacks.AlgebraicGeometry.Space.modulePullback B S hS q) e e)).mpr h)
 
 end AlgebraicGeometry.Space
 

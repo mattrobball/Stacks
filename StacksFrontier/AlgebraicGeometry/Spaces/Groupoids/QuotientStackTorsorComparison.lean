@@ -120,9 +120,10 @@ by its value on the unit, is stated here for the first time in the tree.
 * [Stacks Project, Tag 0370](https://stacks.math.columbia.edu/tag/0370)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits Opposite
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 open scoped MonoidalCategory CategoryTheory.MonObj
 
 universe u
@@ -186,8 +187,8 @@ variable {U U' : BigFppfOver 𝒞 S hS}
 /-- The pairing `(𝟙, 1)` of the identity of `G_U` with the unit section, read as a morphism of
 bare fibre products. -/
 private def rawUnitDiag (b : yoneda.obj U ⟶ B) :
-    pullback G.obj.X.hom b ⟶
-      pullback (pullback.snd G.obj.X.hom b) (pullback.snd G.obj.X.hom b) :=
+    Limits.pullback G.obj.X.hom b ⟶
+      Limits.pullback (pullback.snd G.obj.X.hom b) (pullback.snd G.obj.X.hom b) :=
   (CartesianMonoidalCategory.lift (𝟙 (pullbackGroup hB G U b).obj.X)
     (1 : (pullbackGroup hB G U b).obj.X ⟶ (pullbackGroup hB G U b).obj.X)).left
 
@@ -201,7 +202,7 @@ private theorem rawUnitDiag_comp_snd (b : yoneda.obj U ⟶ B) :
 
 private theorem rawUnitDiag_comp_mul (b : yoneda.obj U ⟶ B) :
     rawUnitDiag hB G b ≫ (μ[(pullbackGroup hB G U b).obj.X]).left =
-      𝟙 (pullback G.obj.X.hom b) :=
+      𝟙 (Limits.pullback G.obj.X.hom b) :=
   congrArg Over.Hom.left (mul_one (𝟙 (pullbackGroup hB G U b).obj.X))
 
 /-- The unit section of `G_U`, followed by the morphism `h ↦ h · g⁻¹`, is the inverse of the
@@ -256,17 +257,17 @@ carrying the equations that characterise it: the multiplication `M`, the pairing
 unit, the unit section `E`, the base change `K` of the acting group, and the two base changes
 `Dg`, `Dg'` of the actions.  All the rewriting happens here, where the spellings do not mix. -/
 private theorem rawTrivialTorsorHom_ext (b : yoneda.obj U ⟶ B) (b' : yoneda.obj U' ⟶ B)
-    (t t' K : pullback G.obj.X.hom b ⟶ pullback G.obj.X.hom b')
-    (Dg Dg' : pullback (pullback.snd G.obj.X.hom b) (pullback.snd G.obj.X.hom b) ⟶
-      pullback (pullback.snd G.obj.X.hom b') (pullback.snd G.obj.X.hom b'))
-    (M : pullback (pullback.snd G.obj.X.hom b) (pullback.snd G.obj.X.hom b) ⟶
-      pullback G.obj.X.hom b)
-    (M' : pullback (pullback.snd G.obj.X.hom b') (pullback.snd G.obj.X.hom b') ⟶
-      pullback G.obj.X.hom b')
-    (Δ : pullback G.obj.X.hom b ⟶
-      pullback (pullback.snd G.obj.X.hom b) (pullback.snd G.obj.X.hom b))
-    (E : yoneda.obj U ⟶ pullback G.obj.X.hom b)
-    (hΔM : Δ ≫ M = 𝟙 (pullback G.obj.X.hom b))
+    (t t' K : Limits.pullback G.obj.X.hom b ⟶ Limits.pullback G.obj.X.hom b')
+    (Dg Dg' : Limits.pullback (pullback.snd G.obj.X.hom b) (pullback.snd G.obj.X.hom b) ⟶
+      Limits.pullback (pullback.snd G.obj.X.hom b') (pullback.snd G.obj.X.hom b'))
+    (M : Limits.pullback (pullback.snd G.obj.X.hom b) (pullback.snd G.obj.X.hom b) ⟶
+      Limits.pullback G.obj.X.hom b)
+    (M' : Limits.pullback (pullback.snd G.obj.X.hom b') (pullback.snd G.obj.X.hom b') ⟶
+      Limits.pullback G.obj.X.hom b')
+    (Δ : Limits.pullback G.obj.X.hom b ⟶
+      Limits.pullback (pullback.snd G.obj.X.hom b) (pullback.snd G.obj.X.hom b))
+    (E : yoneda.obj U ⟶ Limits.pullback G.obj.X.hom b)
+    (hΔM : Δ ≫ M = 𝟙 (Limits.pullback G.obj.X.hom b))
     (hΔsnd : Δ ≫ pullback.snd (pullback.snd G.obj.X.hom b) (pullback.snd G.obj.X.hom b) =
       pullback.snd G.obj.X.hom b ≫ E)
     (hDfst : Dg ≫ pullback.fst (pullback.snd G.obj.X.hom b') (pullback.snd G.obj.X.hom b') =
@@ -457,7 +458,7 @@ the trivial torsor attached to `x'` lying over `f` and carrying the equivariant 
 exhibits `x` as `a · (f ∘ x')` for the `G`-point `a` underlying `z`, so that `a⁻¹` carries `x` to
 the restriction of `x'`. -/
 private theorem rawUnitAction (x : yoneda.obj U ⟶ X.left) (x' : yoneda.obj U' ⟶ X.left)
-    (f : U ⟶ U') (z : yoneda.obj U ⟶ pullback G.obj.X.hom (x' ≫ X.hom))
+    (f : U ⟶ U') (z : yoneda.obj U ⟶ Limits.pullback G.obj.X.hom (x' ≫ X.hom))
     (hzs : z ≫ pullback.snd G.obj.X.hom (x' ≫ X.hom) = yoneda.map f)
     (ha : (z ≫ pullback.fst G.obj.X.hom (x' ≫ X.hom)) ≫ G.obj.X.hom = x ≫ X.hom)
     (hzm : z ≫ trivialTorsorMap hB G X U' x' = x)
@@ -515,8 +516,8 @@ unit section of a morphism `t` of trivial torsors over `f` compatible with the e
 the `G`-point `g` carrying `x` to the restriction of `x'`, together with the two composites of
 `E ≫ t` with the projections. -/
 private theorem rawFullData (x : yoneda.obj U ⟶ X.left) (x' : yoneda.obj U' ⟶ X.left)
-    (f : U ⟶ U') (E : yoneda.obj U ⟶ pullback G.obj.X.hom (x ≫ X.hom))
-    (t : pullback G.obj.X.hom (x ≫ X.hom) ⟶ pullback G.obj.X.hom (x' ≫ X.hom))
+    (f : U ⟶ U') (E : yoneda.obj U ⟶ Limits.pullback G.obj.X.hom (x ≫ X.hom))
+    (t : Limits.pullback G.obj.X.hom (x ≫ X.hom) ⟶ Limits.pullback G.obj.X.hom (x' ≫ X.hom))
     (hE : E ≫ pullback.snd G.obj.X.hom (x ≫ X.hom) = 𝟙 (yoneda.obj U))
     (ht : t ≫ pullback.snd G.obj.X.hom (x' ≫ X.hom) =
       pullback.snd G.obj.X.hom (x ≫ X.hom) ≫ yoneda.map f)
@@ -618,21 +619,21 @@ hom universe, while the pointwise action groupoid has morphisms one universe bel
 enters the comparison of stackifications. -/
 theorem actionPointwiseComparison_morPresheafMap_isIso
     (L : 𝒮 ⥤ (actionPointwiseCategory hB G X hX).obj) [L.Full] [L.Faithful]
-    (hF : p.IsFibredOneMorphism (TorsorWithMap.projection hB G X)
-      (L ⋙ actionPointwiseComparison hB G X hX))
+    (hF : (CategoryTheory.Functor.IsFibredOneMorphism p (TorsorWithMap.projection hB G X)
+      (L ⋙ actionPointwiseComparison hB G X hX)))
     (U : BigFppfOver 𝒞 S hS) (x y : p.Fiber U) :
     IsIso (hF.morPresheafMap x y) :=
   have := actionPointwiseComparison_full hB G X hX
   have := actionPointwiseComparison_faithful hB G X hX
-  Comma.isIso_morPresheafMap_of_fullyFaithful hF x y
+  CategoryTheory.Comma.isIso_morPresheafMap_of_fullyFaithful hF x y
 
 /-- **Clause (1) of Stacks 02ZN for `F_p`**, in the shape the comparison of two stackifications
 consumes: the map of morphism presheaves is locally injective and locally surjective, being an
 isomorphism. -/
 theorem actionPointwiseComparison_locallyBijective
     (L : 𝒮 ⥤ (actionPointwiseCategory hB G X hX).obj) [L.Full] [L.Faithful]
-    (hF : p.IsFibredOneMorphism (TorsorWithMap.projection hB G X)
-      (L ⋙ actionPointwiseComparison hB G X hX))
+    (hF : (CategoryTheory.Functor.IsFibredOneMorphism p (TorsorWithMap.projection hB G X)
+      (L ⋙ actionPointwiseComparison hB G X hX)))
     (U : BigFppfOver 𝒞 S hS) (x y : p.Fiber U) :
     Presheaf.IsLocallyInjective ((BigFppfOver.topology 𝒞 S hS).over U)
         (hF.morPresheafMap x y) ∧
@@ -709,7 +710,7 @@ private theorem exists_trivialTorsorWithMapHom_of_trivialisation
     (congrArg (· ≫ x ≫ X.hom) (yoneda.map_id U)).trans (Category.id_comp (x ≫ X.hom))
   have hgid : groupBaseChange (T := trivialTorsorObj hB G U (x ≫ X.hom))
       (T' := ⟨U, x ≫ X.hom, P, hP, act, hTor⟩) (𝟙 U) hcb =
-      𝟙 (pullback G.obj.X.hom (x ≫ X.hom)) := by
+      𝟙 (Limits.pullback G.obj.X.hom (x ≫ X.hom)) := by
     refine pullback.hom_ext ?_ ?_
     · exact (groupBaseChange_fst (T := trivialTorsorObj hB G U (x ≫ X.hom))
         (T' := ⟨U, x ≫ X.hom, P, hP, act, hTor⟩) (𝟙 U) hcb).trans
@@ -854,7 +855,7 @@ theorem actionPointwiseComparison_exists_covering_essImage
     ∃ R ∈ BigFppfOver.topology 𝒞 S hS U,
       ∀ ⦃V : BigFppfOver 𝒞 S hS⦄ ⦃f : V ⟶ U⦄, R.arrows f →
         (actionPointwiseComparison hB G X hX).essImage
-          (Functor.pullbackFiber (TorsorWithMap.projection hB G X) y f).val := by
+          (CategoryTheory.Functor.pullbackFiber (TorsorWithMap.projection hB G X) y f).val := by
   have hA : y.val.U = U := y.property
   refine ⟨Presheaf.imageSieve y.val.total.hom (eqToHom hA.symm : U ⟶ y.val.U),
     (torsorObj_isLocallySurjective hB G y.val.toTorsorObj).imageSieve_mem _, ?_⟩
@@ -862,8 +863,8 @@ theorem actionPointwiseComparison_exists_covering_essImage
   have hsx : yonedaEquiv.symm s ≫ y.val.total.hom =
       yoneda.map (f ≫ eqToHom hA.symm) :=
     yonedaEquiv.injective <| by rwa [yonedaEquiv_comp, Equiv.apply_symm_apply]
-  have hC : (Functor.pullbackFiber (TorsorWithMap.projection hB G X) y f).val.U = V :=
-    (Functor.pullbackFiber (TorsorWithMap.projection hB G X) y f).property
+  have hC : (CategoryTheory.Functor.pullbackFiber (TorsorWithMap.projection hB G X) y f).val.U = V :=
+    (CategoryTheory.Functor.pullbackFiber (TorsorWithMap.projection hB G X) y f).property
   have ht : (Functor.IsPreFibered.pullbackMap y.property f).toHom.f =
       eqToHom hC ≫ f ≫ eqToHom hA.symm :=
     IsHomLift.fac' (TorsorWithMap.projection hB G X) f
@@ -872,17 +873,17 @@ theorem actionPointwiseComparison_exists_covering_essImage
       𝟙 _ ≫ yoneda.map (Functor.IsPreFibered.pullbackMap y.property f).toHom.f := by
     rw [Category.assoc, hsx, Category.id_comp, ht, ← CategoryTheory.Functor.map_comp]
   have hsec : Nonempty (𝟙_ (Over (yoneda.obj
-      (Functor.pullbackFiber (TorsorWithMap.projection hB G X) y f).val.U)) ⟶
-      (Functor.pullbackFiber (TorsorWithMap.projection hB G X) y f).val.total) :=
+      (CategoryTheory.Functor.pullbackFiber (TorsorWithMap.projection hB G X) y f).val.U)) ⟶
+      (CategoryTheory.Functor.pullbackFiber (TorsorWithMap.projection hB G X) y f).val.total) :=
     ⟨Over.homMk ((Functor.IsPreFibered.pullbackMap y.property f).toHom.isPullback.lift
       (yoneda.map (eqToHom hC) ≫ yonedaEquiv.symm s) (𝟙 _) hsx')
       ((Functor.IsPreFibered.pullbackMap y.property f).toHom.isPullback.lift_snd _ _ hsx')⟩
   exact torsorWithMap_mem_essImage_of_isTrivial hB G X hX
-    (Functor.pullbackFiber (TorsorWithMap.projection hB G X) y f).val
+    (CategoryTheory.Functor.pullbackFiber (TorsorWithMap.projection hB G X) y f).val
     ((AlgebraicGeometry.isTrivial_iff_exists_globalSection
-      (Functor.pullbackFiber (TorsorWithMap.projection hB G X) y f).val.toTorsorObj.group
-      (Functor.pullbackFiber (TorsorWithMap.projection hB G X) y f).val.total
-      (Functor.pullbackFiber (TorsorWithMap.projection hB G X) y f).val.isFppfTorsor.1).2 hsec)
+      (CategoryTheory.Functor.pullbackFiber (TorsorWithMap.projection hB G X) y f).val.toTorsorObj.group
+      (CategoryTheory.Functor.pullbackFiber (TorsorWithMap.projection hB G X) y f).val.total
+      (CategoryTheory.Functor.pullbackFiber (TorsorWithMap.projection hB G X) y f).val.isFppfTorsor.1).2 hsec)
 
 section LocallyEssImage
 
@@ -895,7 +896,7 @@ which is all that is needed to transport the essential image. -/
 theorem actionPointwiseComparison_locallyEssImage {𝒮 : Type u₃} [Category.{u + 1} 𝒮]
     {p : 𝒮 ⥤ BigFppfOver 𝒞 S hS} [p.IsFibered]
     [(TorsorWithMap.projection hB G X).IsFibered]
-    (hp : p.IsFiberedInGroupoids)
+    (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p))
     (L : 𝒮 ⥤ (actionPointwiseCategory hB G X hX).obj)
     (hLobj : ∀ A : (actionPointwiseCategory hB G X hX).obj, ∃ a : 𝒮, L.obj a = A)
     (hcomp : (L ⋙ actionPointwiseComparison hB G X hX) ⋙
@@ -903,11 +904,11 @@ theorem actionPointwiseComparison_locallyEssImage {𝒮 : Type u₃} [Category.{
     (U : BigFppfOver 𝒞 S hS) (y : (TorsorWithMap.projection hB G X).Fiber U) :
     ∃ R ∈ BigFppfOver.topology 𝒞 S hS U,
       ∀ ⦃V : BigFppfOver 𝒞 S hS⦄ ⦃f : V ⟶ U⦄, R.arrows f →
-        (Functor.fiberFunctorOfCompEq hcomp V).essImage
-          (Functor.pullbackFiber (TorsorWithMap.projection hB G X) y f) := by
+        (CategoryTheory.Functor.fiberFunctorOfCompEq hcomp V).essImage
+          (CategoryTheory.Functor.pullbackFiber (TorsorWithMap.projection hB G X) y f) := by
   obtain ⟨R, hR, h⟩ := actionPointwiseComparison_exists_covering_essImage hB G X hX U y
   refine ⟨R, hR, fun {V} {f} hf => ?_⟩
-  refine Functor.Stackification.essImage_fiberFunctor_of_essImage hp hcomp _ ?_
+  refine CategoryTheory.Functor.Stackification.essImage_fiberFunctor_of_essImage hp hcomp _ ?_
   obtain ⟨a, ⟨i⟩⟩ := h hf
   obtain ⟨a', ha'⟩ := hLobj a
   exact ⟨a', ⟨eqToIso (congrArg (actionPointwiseComparison hB G X hX).obj ha') ≪≫ i⟩⟩
@@ -917,3 +918,4 @@ end LocallyEssImage
 end AlgebraicGeometry.Space
 
 end
+end Stacks

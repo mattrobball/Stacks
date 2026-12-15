@@ -21,29 +21,31 @@ of the blowup: for any scheme `X` over `Spec(R)`, the map of local rings of the 
   change along a strict local homomorphism, at a point over the closed point, is strict.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits IsLocalRing TopologicalSpace
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.IsLocalRing _root_.TopologicalSpace
 
-open scoped TensorProduct
+open scoped _root_.TensorProduct
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- The structure map from a local ring `R` to the local ring of a scheme over `Spec(R)` at a
 point lying over the closed point is a local homomorphism. -/
-theorem isLocalHom_germ_appTop {R : CommRingCat.{u}} [IsLocalRing R] {X : Scheme.{u}}
-    (f : X ⟶ Spec R) (x : X) (hx : f x = closedPoint R) :
-    IsLocalHom ((Scheme.ΓSpecIso R).inv ≫ f.appTop ≫ X.presheaf.germ ⊤ x trivial).hom := by
-  have h1 : (Scheme.ΓSpecIso R).inv ≫ f.appTop ≫ X.presheaf.germ ⊤ x trivial =
-      ((Scheme.ΓSpecIso R).inv ≫ (Spec R).presheaf.germ ⊤ (f x) trivial) ≫ f.stalkMap x := by
+theorem isLocalHom_germ_appTop {R : CommRingCat.{u}} [IsLocalRing R] {X : AlgebraicGeometry.Scheme.{u}}
+    (f : X ⟶ AlgebraicGeometry.Spec R) (x : X) (hx : f x = closedPoint R) :
+    IsLocalHom ((AlgebraicGeometry.Scheme.ΓSpecIso R).inv ≫ f.appTop ≫ X.presheaf.germ ⊤ x trivial).hom := by
+  have h1 : (AlgebraicGeometry.Scheme.ΓSpecIso R).inv ≫ f.appTop ≫ X.presheaf.germ ⊤ x trivial =
+      ((AlgebraicGeometry.Scheme.ΓSpecIso R).inv ≫ (AlgebraicGeometry.Spec R).presheaf.germ ⊤ (f x) trivial) ≫ f.stalkMap x := by
     rw [Category.assoc]
-    exact (congrArg ((Scheme.ΓSpecIso R).inv ≫ ·) (Scheme.Hom.germ_stalkMap f ⊤ x trivial)).symm
-  have key : ∀ p : Spec R, p = closedPoint R →
-      IsLocalHom ((Scheme.ΓSpecIso R).inv ≫ (Spec R).presheaf.germ ⊤ p trivial).hom := by
+    exact (congrArg ((AlgebraicGeometry.Scheme.ΓSpecIso R).inv ≫ ·) (AlgebraicGeometry.Scheme.Hom.germ_stalkMap f ⊤ x trivial)).symm
+  have key : ∀ p : AlgebraicGeometry.Spec R, p = closedPoint R →
+      IsLocalHom ((AlgebraicGeometry.Scheme.ΓSpecIso R).inv ≫ (AlgebraicGeometry.Spec R).presheaf.germ ⊤ p trivial).hom := by
     rintro p rfl
-    rw [← ΓSpecIso_hom_stalkClosedPointIso_inv, Iso.inv_hom_id_assoc]
+    rw [← AlgebraicGeometry.ΓSpecIso_hom_stalkClosedPointIso_inv, Iso.inv_hom_id_assoc]
     exact isLocalHom_of_isIso _
   have := key (f x) hx
   rw [h1, CommRingCat.hom_comp]
@@ -59,36 +61,37 @@ The local ring at `w` is a localization of `𝒪_{X, pr w} ⊗[R] B`
 `IsStrictLocalHom.map_maximalIdeal_and_surjective_of_isLocalization` computes it. -/
 theorem isStrictLocalHom_stalkMap_pullback_fst (R B : Type u) [CommRing R] [CommRing B]
     [IsLocalRing R] [IsLocalRing B] [Algebra R B] (hφ : IsStrictLocalHom (algebraMap R B))
-    (X : Scheme.{u}) (f : X ⟶ Spec (.of R))
-    (w : (pullback f (Spec.map (CommRingCat.ofHom (algebraMap R B))) : Scheme.{u}))
-    (hw : pullback.snd f (Spec.map (CommRingCat.ofHom (algebraMap R B))) w = closedPoint B) :
+    (X : AlgebraicGeometry.Scheme.{u}) (f : X ⟶ AlgebraicGeometry.Spec (.of R))
+    (w : (Limits.pullback f (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap R B))) : AlgebraicGeometry.Scheme.{u}))
+    (hw : pullback.snd f (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap R B))) w = closedPoint B) :
     IsStrictLocalHom
-      ((pullback.fst f (Spec.map (CommRingCat.ofHom (algebraMap R B)))).stalkMap w).hom := by
+      ((pullback.fst f (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap R B)))).stalkMap w).hom := by
   have := hφ.isLocalHom
-  have : Flat (Spec.map (CommRingCat.ofHom (algebraMap R B))) :=
-    Flat.SpecMap_iff.mpr hφ.flat
+  have : AlgebraicGeometry.Flat (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap R B))) :=
+    AlgebraicGeometry.Flat.SpecMap_iff.mpr hφ.flat
   obtain ⟨ψ, hψl, -, hloc⟩ := exists_isLocalization_atPrime_stalk_tensorProduct R B X f w
-  have hfw : f (pullback.fst f (Spec.map (CommRingCat.ofHom (algebraMap R B))) w) =
+  have hfw : f (pullback.fst f (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap R B))) w) =
       closedPoint R := by
     have h := congrArg (fun t => t.base w)
-      (pullback.condition (f := f) (g := Spec.map (CommRingCat.ofHom (algebraMap R B))))
-    simp only [Scheme.Hom.comp_apply] at h
+      (pullback.condition (f := f) (g := AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap R B))))
+    simp only [AlgebraicGeometry.Scheme.Hom.comp_apply] at h
     rw [h, hw]
-    exact Spec_closedPoint
+    exact AlgebraicGeometry.Spec_closedPoint
   let : Algebra R (X.presheaf.stalk
-      (pullback.fst f (Spec.map (CommRingCat.ofHom (algebraMap R B))) w)) :=
-    ((Scheme.ΓSpecIso (.of R)).inv ≫ f.appTop ≫
-      X.presheaf.germ ⊤ (pullback.fst f (Spec.map (CommRingCat.ofHom (algebraMap R B))) w)
+      (pullback.fst f (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap R B))) w)) :=
+    ((AlgebraicGeometry.Scheme.ΓSpecIso (.of R)).inv ≫ f.appTop ≫
+      X.presheaf.germ ⊤ (pullback.fst f (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap R B))) w)
         trivial).hom.toAlgebra
   have : IsLocalHom (algebraMap R (X.presheaf.stalk
-      (pullback.fst f (Spec.map (CommRingCat.ofHom (algebraMap R B))) w))) :=
+      (pullback.fst f (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap R B))) w))) :=
     isLocalHom_germ_appTop f _ hfw
   have hloc' : IsLocalHom (ψ.comp Algebra.TensorProduct.includeLeftRingHom) := by
     rw [hψl]; infer_instance
   obtain ⟨hmax, hres⟩ := hφ.map_maximalIdeal_and_surjective_of_isLocalization ψ hloc' hloc
   rw [hψl] at hmax hres
-  exact ⟨Flat.stalkMap _ w, inferInstance, hmax, hres⟩
+  exact ⟨AlgebraicGeometry.Flat.stalkMap _ w, inferInstance, hmax, hres⟩
 
 end AlgebraicGeometry
 
 end
+end Stacks

@@ -34,26 +34,29 @@ which unfolds to the same functor.
 * [Stacks Project, Tag 0EBF](https://stacks.math.columbia.edu/tag/0EBF)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory Limits TopologicalSpace
+open _root_.CategoryTheory Limits TopologicalSpace
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- **Stacks Project, Tag 0EBF.** The pullback of a coherent module along a morphism of schemes
 with locally Noetherian source is coherent. -/
 @[stacks 0EBF "coherence of the pullback"]
 public theorem isCoherent_pullback
-    {X Y : Scheme.{u}} [IsLocallyNoetherian X]
-    (f : X ⟶ Y) (G : Y.Modules) [G.IsCoherent] :
-    ((Scheme.Modules.pullback f).obj G).IsCoherent := by
+    {X Y : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsLocallyNoetherian X]
+    (f : X ⟶ Y) (G : Y.Modules) [(Root.SheafOfModules.IsCoherent G)] :
+    (Root.SheafOfModules.IsCoherent ((AlgebraicGeometry.Scheme.Modules.pullback f).obj G)) := by
   have hGfp : G.IsFinitePresentation := isFinitePresentation_of_isCoherent G
-  have hfp : ((Scheme.Modules.pullback f).obj G).IsFinitePresentation :=
+  have hfp : ((AlgebraicGeometry.Scheme.Modules.pullback f).obj G).IsFinitePresentation :=
     @Stacks.SheafOfModules.modulePullback_isFinitePresentation _ _ f.toLRSHom.toShHom G hGfp
   exact Stacks.AlgebraicGeometry.CoherenceCriteria.isCoherent_of_isFinitePresentation _ hfp
 
 end AlgebraicGeometry
 
 end
+end Stacks

@@ -32,27 +32,27 @@ variable {X : Scheme.{u}} (M : X.Modules)
 /-- Multiplication by a section whose zero scheme is an effective Cartier divisor is injective on
 the sections over every open. -/
 theorem smul_res_injective {s : Γ(M, ⊤)}
-    (hs : Stacks.Divisors.IsEffectiveCartierDivisor (zeroScheme X M s)) (V : X.Opens)
+    (hs : Stacks.Divisors.IsEffectiveCartierDivisor (AlgebraicGeometry.zeroScheme X M s)) (V : X.Opens)
     {r r' : Γ(X, V)}
     (h : r • M.presheaf.map (homOfLE (le_top : V ≤ ⊤)).op s =
       r' • M.presheaf.map (homOfLE (le_top : V ≤ ⊤)).op s) : r = r' := by
-  have hreg := (isEffectiveCartierDivisor_zeroScheme_iff_isRegularSection X M
+  have hreg := (AlgebraicGeometry.isEffectiveCartierDivisor_zeroScheme_iff_isRegularSection X M
     (Stacks.Divisors.sectionsOfTop M s)).mp (by rwa [Stacks.Divisors.sectionsOfTop_eval_top])
-  apply Scheme.Modules.injective_unitHomEquiv_symm_app_of_isRegularSection M _ hreg V
-  rwa [Scheme.Modules.unitHomEquiv_symm_app_apply, Scheme.Modules.unitHomEquiv_symm_app_apply,
+  apply AlgebraicGeometry.Scheme.Modules.injective_unitHomEquiv_symm_app_of_isRegularSection M _ hreg V
+  rwa [AlgebraicGeometry.Scheme.Modules.unitHomEquiv_symm_app_apply, AlgebraicGeometry.Scheme.Modules.unitHomEquiv_symm_app_apply,
     Stacks.Divisors.sectionsOfTop_eval_top]
 
 /-- **Locally, two sections with the same effective Cartier zero scheme differ by a unit.** -/
-theorem exists_local_unit {s s' : Γ(M, ⊤)} (hZ : zeroScheme X M s = zeroScheme X M s')
-    (hs : Stacks.Divisors.IsEffectiveCartierDivisor (zeroScheme X M s)) (x : X) :
+theorem exists_local_unit {s s' : Γ(M, ⊤)} (hZ : AlgebraicGeometry.zeroScheme X M s = AlgebraicGeometry.zeroScheme X M s')
+    (hs : Stacks.Divisors.IsEffectiveCartierDivisor (AlgebraicGeometry.zeroScheme X M s)) (x : X) :
     ∃ (V : X.Opens) (r : Γ(X, V)), x ∈ V ∧ IsUnit r ∧
       M.presheaf.map (homOfLE (le_top : V ≤ ⊤)).op s' =
         r • M.presheaf.map (homOfLE (le_top : V ≤ ⊤)).op s := by
   obtain ⟨U, hxU⟩ := Stacks.Divisors.exists_affineOpens_mem x
-  obtain ⟨g, hxg, -, ⟨e⟩⟩ := exists_basicOpen_linearEquiv M U x hxU
+  obtain ⟨g, hxg, -, ⟨e⟩⟩ := AlgebraicGeometry.exists_basicOpen_linearEquiv M U x hxU
   set V : X.affineOpens := ⟨X.basicOpen g, U.property.basicOpen g⟩
-  have h1 := zeroScheme_ideal_of_trivialization X M s V e _ rfl
-  have h2 := zeroScheme_ideal_of_trivialization X M s' V e _ rfl
+  have h1 := AlgebraicGeometry.zeroScheme_ideal_of_trivialization X M s V e _ rfl
+  have h2 := AlgebraicGeometry.zeroScheme_ideal_of_trivialization X M s' V e _ rfl
   rw [hZ, h2] at h1
   set a := e (M.presheaf.map (homOfLE le_top).op s)
   set a' := e (M.presheaf.map (homOfLE le_top).op s')
@@ -74,8 +74,8 @@ theorem exists_local_unit {s s' : Γ(M, ⊤)} (hZ : zeroScheme X M s = zeroSchem
 /-- **Two sections of an invertible module with the same effective Cartier zero scheme differ by a
 global unit.** -/
 theorem exists_isUnit_smul_eq_of_zeroScheme_eq {s s' : Γ(M, ⊤)}
-    (hZ : zeroScheme X M s = zeroScheme X M s')
-    (hs : Stacks.Divisors.IsEffectiveCartierDivisor (zeroScheme X M s)) :
+    (hZ : AlgebraicGeometry.zeroScheme X M s = AlgebraicGeometry.zeroScheme X M s')
+    (hs : Stacks.Divisors.IsEffectiveCartierDivisor (AlgebraicGeometry.zeroScheme X M s)) :
     ∃ u : Γ(X, ⊤), IsUnit u ∧ s' = u • s := by
   choose V r hxV hr hV using exists_local_unit M hZ hs
   have hcov : (⊤ : X.Opens) ≤ iSup V := fun x _ => Opens.mem_iSup.mpr ⟨x, hxV x⟩
@@ -96,7 +96,7 @@ theorem exists_isUnit_smul_eq_of_zeroScheme_eq {s s' : Γ(M, ⊤)}
   set u' : Γ(X, ⊤) := u
   have hu' : ∀ x, X.presheaf.map (homOfLE (le_top : V x ≤ ⊤)).op u' = r x := hu
   refine ⟨u', ?_, ?_⟩
-  · refine Scheme.isUnit_of_basicOpen_eq_top u' (eq_top_iff.mpr fun x _ => ?_)
+  · refine AlgebraicGeometry.Scheme.isUnit_of_basicOpen_eq_top u' (eq_top_iff.mpr fun x _ => ?_)
     have h1 : X.basicOpen (X.presheaf.map (homOfLE (le_top : V x ≤ ⊤)).op u') =
         V x := by
       rw [hu' x]

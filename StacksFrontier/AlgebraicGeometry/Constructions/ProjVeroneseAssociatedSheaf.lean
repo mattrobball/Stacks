@@ -78,7 +78,7 @@ isomorphism in that form.
 
 namespace Stacks.Veronese
 
-open AlgebraicGeometry CategoryTheory DirectSum TopologicalSpace Opposite
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.DirectSum TopologicalSpace Opposite
 
 attribute [local instance] ProjectiveSpectrum.isPrime
 
@@ -250,22 +250,22 @@ noncomputable def veroneseSectionsAddEquiv
     (d : ℕ) [GradedRing (veroneseGrading 𝒮 d)]
     [DirectSum.Decomposition (veroneseModuleGrading 𝒮 𝒨 d)] (hd : 0 < d)
     (f : S) {e : ℕ} (he : 0 < e) (hf : f ∈ 𝒮 e) :
-    (ProjectiveSpectrum.Proj.associatedModuleSheaf
+    (AlgebraicGeometry.ProjectiveSpectrum.Proj.associatedModuleSheaf
       (veroneseGrading 𝒮 d)
       (veroneseModuleGrading 𝒮 𝒨 d)).val.obj
         (.op (ProjectiveSpectrum.basicOpen (veroneseGrading 𝒮 d)
           (veronesePower 𝒮 d f hf))) ≃+
-      (ProjectiveSpectrum.Proj.associatedModuleSheaf 𝒮 𝒨).val.obj
+      (AlgebraicGeometry.ProjectiveSpectrum.Proj.associatedModuleSheaf 𝒮 𝒨).val.obj
         (.op (ProjectiveSpectrum.basicOpen 𝒮 f) : (Opens (ProjectiveSpectrum.top 𝒮))ᵒᵖ) := by
   let vf := veronesePower 𝒮 d f hf
-  let E₁ := ProjectiveSpectrum.Proj.associatedModuleSheafStandardOpenEquiv
+  let E₁ := AlgebraicGeometry.ProjectiveSpectrum.Proj.associatedModuleSheafStandardOpenEquiv
     (veroneseGrading 𝒮 d)
     (veroneseModuleGrading 𝒮 𝒨 d)
     (show vf ∈ veroneseGrading 𝒮 d e by
       change f ^ d ∈ 𝒮 (e * d)
       simpa [mul_comm] using SetLike.pow_mem_graded d hf) he
   let E₂ := veroneseModuleAwayEquiv 𝒮 d 𝒨 f hf hd
-  let E₃ := ProjectiveSpectrum.Proj.associatedModuleSheafStandardOpenEquiv 𝒮 𝒨 hf he
+  let E₃ := AlgebraicGeometry.ProjectiveSpectrum.Proj.associatedModuleSheafStandardOpenEquiv 𝒮 𝒨 hf he
   exact (E₁.toAddEquiv.trans E₂).trans E₃.symm.toAddEquiv
 
 /-- `veroneseSectionsAddEquiv` is semilinear along `veroneseAwayEquiv` over the degree-zero
@@ -278,24 +278,24 @@ theorem veroneseSectionsAddEquiv_smul
         (HomogeneousLocalization.Away
           (veroneseGrading 𝒮 d)
           (veronesePower 𝒮 d f hf))
-        ((ProjectiveSpectrum.Proj.associatedModuleSheaf
+        ((AlgebraicGeometry.ProjectiveSpectrum.Proj.associatedModuleSheaf
           (veroneseGrading 𝒮 d)
           (veroneseModuleGrading 𝒮 𝒨 d)).val.obj
             (.op (ProjectiveSpectrum.basicOpen (veroneseGrading 𝒮 d)
               (veronesePower 𝒮 d f hf)))) :=
-      (ProjectiveSpectrum.Proj.associatedModuleSheafStandardOpenModule
+      (AlgebraicGeometry.ProjectiveSpectrum.Proj.associatedModuleSheafStandardOpenModule
         (veroneseGrading 𝒮 d)
         (veroneseModuleGrading 𝒮 𝒨 d)
         (veronesePower 𝒮 d f hf)).toDistribMulAction.toSMul
     letI : SMul (HomogeneousLocalization.Away 𝒮 f)
-        ((ProjectiveSpectrum.Proj.associatedModuleSheaf 𝒮 𝒨).val.obj
+        ((AlgebraicGeometry.ProjectiveSpectrum.Proj.associatedModuleSheaf 𝒮 𝒨).val.obj
           (.op (ProjectiveSpectrum.basicOpen 𝒮 f))) :=
-      (ProjectiveSpectrum.Proj.associatedModuleSheafStandardOpenModule 𝒮
+      (AlgebraicGeometry.ProjectiveSpectrum.Proj.associatedModuleSheafStandardOpenModule 𝒮
         𝒨 f).toDistribMulAction.toSMul
     ∀ (r : HomogeneousLocalization.Away
       (veroneseGrading 𝒮 d)
       (veronesePower 𝒮 d f hf))
-      (z : (ProjectiveSpectrum.Proj.associatedModuleSheaf
+      (z : (AlgebraicGeometry.ProjectiveSpectrum.Proj.associatedModuleSheaf
         (veroneseGrading 𝒮 d)
         (veroneseModuleGrading 𝒮 𝒨 d)).val.obj
           (.op (ProjectiveSpectrum.basicOpen (veroneseGrading 𝒮 d)
@@ -307,27 +307,27 @@ theorem veroneseSectionsAddEquiv_smul
       (HomogeneousLocalization.Away
         (veroneseGrading 𝒮 d)
         (veronesePower 𝒮 d f hf))
-      ((ProjectiveSpectrum.Proj.associatedModuleSheaf
+      ((AlgebraicGeometry.ProjectiveSpectrum.Proj.associatedModuleSheaf
         (veroneseGrading 𝒮 d)
         (veroneseModuleGrading 𝒮 𝒨 d)).val.obj
           (.op (ProjectiveSpectrum.basicOpen (veroneseGrading 𝒮 d)
             (veronesePower 𝒮 d f hf)))) :=
-    (ProjectiveSpectrum.Proj.associatedModuleSheafStandardOpenModule
+    (AlgebraicGeometry.ProjectiveSpectrum.Proj.associatedModuleSheafStandardOpenModule
       (veroneseGrading 𝒮 d)
       (veroneseModuleGrading 𝒮 𝒨 d)
       (veronesePower 𝒮 d f hf)).toDistribMulAction.toSMul
   let : SMul (HomogeneousLocalization.Away 𝒮 f)
-      ((ProjectiveSpectrum.Proj.associatedModuleSheaf 𝒮 𝒨).val.obj
+      ((AlgebraicGeometry.ProjectiveSpectrum.Proj.associatedModuleSheaf 𝒮 𝒨).val.obj
         (.op (ProjectiveSpectrum.basicOpen 𝒮 f))) :=
-    (ProjectiveSpectrum.Proj.associatedModuleSheafStandardOpenModule 𝒮
+    (AlgebraicGeometry.ProjectiveSpectrum.Proj.associatedModuleSheafStandardOpenModule 𝒮
       𝒨 f).toDistribMulAction.toSMul
   let vf := veronesePower 𝒮 d f hf
-  let E₁ := ProjectiveSpectrum.Proj.associatedModuleSheafStandardOpenEquiv
+  let E₁ := AlgebraicGeometry.ProjectiveSpectrum.Proj.associatedModuleSheafStandardOpenEquiv
     (veroneseGrading 𝒮 d)
     (veroneseModuleGrading 𝒮 𝒨 d)
     (veronesePower_mem 𝒮 d f hf) he
   let E₂ := veroneseModuleAwayEquiv 𝒮 d 𝒨 f hf hd
-  let E₃ := ProjectiveSpectrum.Proj.associatedModuleSheafStandardOpenEquiv 𝒮 𝒨 hf he
+  let E₃ := AlgebraicGeometry.ProjectiveSpectrum.Proj.associatedModuleSheafStandardOpenEquiv 𝒮 𝒨 hf he
   intro r z
   exact (congrArg (fun x ↦ E₃.symm (E₂ x)) (E₁.map_smul r z)).trans
     ((congrArg E₃.symm (veroneseModuleAwayEquiv_smul 𝒮 d 𝒨 f hf hd r (E₁ z))).trans
@@ -341,8 +341,8 @@ theorem veroneseSections_smul (d : ℕ)
     letI := veroneseGradingGradedRing 𝒮 d hd
     let U := Proj.basicOpen (veroneseGrading 𝒮 d) (veronesePower 𝒮 d f hf)
     let V := Proj.basicOpen 𝒮 f
-    let F := ProjectiveSpectrum.Proj.associatedModuleSheaf 𝒮 𝒨
-    let G := ProjectiveSpectrum.Proj.associatedModuleSheaf (veroneseGrading 𝒮 d)
+    let F := AlgebraicGeometry.ProjectiveSpectrum.Proj.associatedModuleSheaf 𝒮 𝒨
+    let G := AlgebraicGeometry.ProjectiveSpectrum.Proj.associatedModuleSheaf (veroneseGrading 𝒮 d)
       (veroneseModuleGrading 𝒮 𝒨 d)
     ∀ (r : (AlgebraicGeometry.Proj (veroneseGrading 𝒮 d)).ringCatSheaf.obj.obj (op U))
       (s : G.val.obj (op U)),
@@ -398,14 +398,14 @@ theorem veroneseSectionsAddEquiv_restrict
       change g ^ d ∈ 𝒮 (k * d)
       simpa [mul_comm] using SetLike.pow_mem_graded d hg
     let hfgV := basicOpen_veronesePower_le 𝒮 d f g hf hg hfg he hk
-    ∀ z : (ProjectiveSpectrum.Proj.associatedModuleSheaf (veroneseGrading 𝒮 d)
+    ∀ z : (AlgebraicGeometry.ProjectiveSpectrum.Proj.associatedModuleSheaf (veroneseGrading 𝒮 d)
         (veroneseModuleGrading 𝒮 𝒨 d)).val.obj
           (op (ProjectiveSpectrum.basicOpen (veroneseGrading 𝒮 d) vf)),
       veroneseSectionsAddEquiv 𝒮 𝒨 d hd g hk hg
-          (((ProjectiveSpectrum.Proj.associatedModuleSheaf (veroneseGrading 𝒮 d)
+          (((AlgebraicGeometry.ProjectiveSpectrum.Proj.associatedModuleSheaf (veroneseGrading 𝒮 d)
             (veroneseModuleGrading 𝒮 𝒨 d)).val.map
               (homOfLE hfgV).op) z) =
-        ((ProjectiveSpectrum.Proj.associatedModuleSheaf 𝒮 𝒨).val.map
+        ((AlgebraicGeometry.ProjectiveSpectrum.Proj.associatedModuleSheaf 𝒮 𝒨).val.map
           (homOfLE hfg).op)
           (veroneseSectionsAddEquiv 𝒮 𝒨 d hd f he hf z) := by
   intro vf vg _hvf _hvg hfgV z
@@ -414,27 +414,27 @@ theorem veroneseSectionsAddEquiv_restrict
     ⟨e, he, _hvf⟩ ⟨k, hk, _hvg⟩ hfgV
   let mres := ProjectiveSpectrum.moduleRestrictionMaps 𝒮 𝒨 f g
     ⟨e, he, hf⟩ ⟨k, hk, hg⟩ hfg
-  let E₁f := ProjectiveSpectrum.Proj.associatedModuleSheafStandardOpenEquiv (veroneseGrading 𝒮 d)
+  let E₁f := AlgebraicGeometry.ProjectiveSpectrum.Proj.associatedModuleSheafStandardOpenEquiv (veroneseGrading 𝒮 d)
     (veroneseModuleGrading 𝒮 𝒨 d) _hvf he
-  let E₁g := ProjectiveSpectrum.Proj.associatedModuleSheafStandardOpenEquiv (veroneseGrading 𝒮 d)
+  let E₁g := AlgebraicGeometry.ProjectiveSpectrum.Proj.associatedModuleSheafStandardOpenEquiv (veroneseGrading 𝒮 d)
     (veroneseModuleGrading 𝒮 𝒨 d) _hvg hk
-  let E₃f := ProjectiveSpectrum.Proj.associatedModuleSheafStandardOpenEquiv 𝒮 𝒨 hf he
-  let E₃g := ProjectiveSpectrum.Proj.associatedModuleSheafStandardOpenEquiv 𝒮 𝒨 hg hk
-  have hn : (ProjectiveSpectrum.Proj.associatedModuleSheaf (veroneseGrading 𝒮 d)
+  let E₃f := AlgebraicGeometry.ProjectiveSpectrum.Proj.associatedModuleSheafStandardOpenEquiv 𝒮 𝒨 hf he
+  let E₃g := AlgebraicGeometry.ProjectiveSpectrum.Proj.associatedModuleSheafStandardOpenEquiv 𝒮 𝒨 hg hk
+  have hn : (AlgebraicGeometry.ProjectiveSpectrum.Proj.associatedModuleSheaf (veroneseGrading 𝒮 d)
       (veroneseModuleGrading 𝒮 𝒨 d)).val.map
       (homOfLE hfgV).op (E₁f.symm (E₁f z)) =
       E₁g.symm (nres.degreeZeroMap (E₁f z)) :=
-    ProjectiveSpectrum.Proj.degreeZeroToSection_restriction (veroneseGrading 𝒮 d)
+    AlgebraicGeometry.ProjectiveSpectrum.Proj.degreeZeroToSection_restriction (veroneseGrading 𝒮 d)
       (veroneseModuleGrading 𝒮 𝒨 d) vf vg
       ⟨e, he, _hvf⟩ ⟨k, hk, _hvg⟩ hfgV (E₁f z)
-  have hn' : E₁g ((ProjectiveSpectrum.Proj.associatedModuleSheaf (veroneseGrading 𝒮 d)
+  have hn' : E₁g ((AlgebraicGeometry.ProjectiveSpectrum.Proj.associatedModuleSheaf (veroneseGrading 𝒮 d)
       (veroneseModuleGrading 𝒮 𝒨 d)).val.map
       (homOfLE hfgV).op z) = nres.degreeZeroMap (E₁f z) := by
     simpa only [E₁f.symm_apply_apply, E₁g.apply_symm_apply] using congrArg E₁g hn
   let a := veroneseModuleAwayEquiv 𝒮 d 𝒨 f hf hd (E₁f z)
-  have hm : (ProjectiveSpectrum.Proj.associatedModuleSheaf 𝒮 𝒨).val.map
+  have hm : (AlgebraicGeometry.ProjectiveSpectrum.Proj.associatedModuleSheaf 𝒮 𝒨).val.map
       (homOfLE hfg).op (E₃f.symm a) = E₃g.symm (mres.degreeZeroMap a) :=
-    ProjectiveSpectrum.Proj.degreeZeroToSection_restriction 𝒮 𝒨 f g
+    AlgebraicGeometry.ProjectiveSpectrum.Proj.degreeZeroToSection_restriction 𝒮 𝒨 f g
       ⟨e, he, hf⟩ ⟨k, hk, hg⟩ hfg a
   have h₂ := veroneseModuleAwayEquiv_naturality 𝒮 d 𝒨 hd f g he hk hf hg hfg (E₁f z)
   exact (congrArg (fun b ↦ E₃g.symm
@@ -445,7 +445,7 @@ theorem veroneseSectionsAddEquiv_restrict
 `Proj 𝒜` rather than over the structure sheaf of its projective spectrum. -/
 noncomputable def associatedSchemeModules :
     SheafOfModules.{max u v} (AlgebraicGeometry.Proj 𝒮).ringCatSheaf :=
-  ProjectiveSpectrum.Proj.associatedModuleSheaf 𝒮 𝒨
+  AlgebraicGeometry.ProjectiveSpectrum.Proj.associatedModuleSheaf 𝒮 𝒨
 
 /-- `veroneseSectionsAddEquiv`, with its source and target written as sections over the standard
 opens of the two schemes rather than over opens of the underlying projective spectra. -/
@@ -704,8 +704,8 @@ theorem exists_veroneseIso (d : ℕ)
     [DirectSum.Decomposition (veroneseModuleGrading 𝒮 𝒨 d)] (hd : 0 < d) :
     letI := veroneseGradingGradedRing 𝒮 d hd
     let i := veroneseProjIso 𝒮 d hd
-    let F := ProjectiveSpectrum.Proj.associatedModuleSheaf 𝒮 𝒨
-    let G := ProjectiveSpectrum.Proj.associatedModuleSheaf (veroneseGrading 𝒮 d)
+    let F := AlgebraicGeometry.ProjectiveSpectrum.Proj.associatedModuleSheaf 𝒮 𝒨
+    let G := AlgebraicGeometry.ProjectiveSpectrum.Proj.associatedModuleSheaf (veroneseGrading 𝒮 d)
       (veroneseModuleGrading 𝒮 𝒨 d)
     ∃ E : F ≅ (SheafOfModules.pullback.{max u v} i.hom.toRingCatSheafHom).obj G,
       ∀ (f : S) (e : ℕ) (he : 0 < e) (hf : f ∈ 𝒮 e)
@@ -738,17 +738,17 @@ whose carrier lies in any universe `v`. -/
 public noncomputable def veroneseAssociatedSheafIso (d : ℕ) (hd : 0 < d) :
     letI := veroneseGradingGradedRing 𝒮 d hd
     letI := veroneseModuleGradingDecomposition 𝒮 𝒨 d hd
-    ProjectiveSpectrum.Proj.associatedModuleSheaf 𝒮 𝒨 ≅
+    AlgebraicGeometry.ProjectiveSpectrum.Proj.associatedModuleSheaf 𝒮 𝒨 ≅
       (SheafOfModules.pullback.{max u v} (veroneseProjIso 𝒮 d hd).hom.toRingCatSheafHom).obj
-        (ProjectiveSpectrum.Proj.associatedModuleSheaf
+        (AlgebraicGeometry.ProjectiveSpectrum.Proj.associatedModuleSheaf
           (veroneseGrading 𝒮 d)
           (veroneseModuleGrading 𝒮 𝒨 d)) :=
   by
     letI := veroneseGradingGradedRing 𝒮 d hd
     letI := veroneseModuleGradingDecomposition 𝒮 𝒨 d hd
     let i := veroneseProjIso 𝒮 d hd
-    let F := ProjectiveSpectrum.Proj.associatedModuleSheaf 𝒮 𝒨
-    let G := ProjectiveSpectrum.Proj.associatedModuleSheaf (veroneseGrading 𝒮 d)
+    let F := AlgebraicGeometry.ProjectiveSpectrum.Proj.associatedModuleSheaf 𝒮 𝒨
+    let G := AlgebraicGeometry.ProjectiveSpectrum.Proj.associatedModuleSheaf (veroneseGrading 𝒮 d)
       (veroneseModuleGrading 𝒮 𝒨 d)
     exact Classical.choose (exists_veroneseIso 𝒮 𝒨 d hd)
 
@@ -770,17 +770,17 @@ public theorem veroneseAssociatedSheafIso_standardOpen
     let V := Proj.basicOpen 𝒮 f
     let h : i.hom ⁻¹ᵁ U = V :=
       veroneseProjIso_basicOpen 𝒮 d hd f he hf
-    let N := ProjectiveSpectrum.Proj.associatedModuleSheaf
+    let N := AlgebraicGeometry.ProjectiveSpectrum.Proj.associatedModuleSheaf
       (veroneseGrading 𝒮 d)
       (veroneseModuleGrading 𝒮 𝒨 d)
-    let s := (ProjectiveSpectrum.Proj.associatedModuleSheafStandardOpenEquiv
+    let s := (AlgebraicGeometry.ProjectiveSpectrum.Proj.associatedModuleSheafStandardOpenEquiv
       (veroneseGrading 𝒮 d)
       (veroneseModuleGrading 𝒮 𝒨 d)
       (show vf ∈ veroneseGrading 𝒮 d e from by
         change f ^ d ∈ 𝒮 (e * d)
         rw [mul_comm e d]
         simpa only [nsmul_eq_mul, Nat.cast_id] using SetLike.pow_mem_graded d hf) he).symm z
-    (ProjectiveSpectrum.Proj.associatedModuleSheafStandardOpenEquiv 𝒮 𝒨 hf he)
+    (AlgebraicGeometry.ProjectiveSpectrum.Proj.associatedModuleSheafStandardOpenEquiv 𝒮 𝒨 hf he)
       ((veroneseAssociatedSheafIso 𝒮 𝒨 d hd).inv.val.app (.op V)
         (h ▸ ((SheafOfModules.pullbackPushforwardAdjunction.{max u v}
           i.hom.toRingCatSheafHom).unit.app N).val.app (.op U) s)) =
@@ -791,12 +791,12 @@ public theorem veroneseAssociatedSheafIso_standardOpen
       veroneseModuleGradingDecomposition 𝒮 𝒨 d hd
     intro z i vf U V h N s
     have H := Classical.choose_spec (exists_veroneseIso 𝒮 𝒨 d hd) f e he hf s
-    let E := ProjectiveSpectrum.Proj.associatedModuleSheafStandardOpenEquiv 𝒮 𝒨 hf he
+    let E := AlgebraicGeometry.ProjectiveSpectrum.Proj.associatedModuleSheafStandardOpenEquiv 𝒮 𝒨 hf he
     calc
       _ = E (veroneseSectionsMap 𝒮 𝒨 d hd f he hf s) :=
         congrArg E H
       _ = _ := by
-        let E₁ := ProjectiveSpectrum.Proj.associatedModuleSheafStandardOpenEquiv
+        let E₁ := AlgebraicGeometry.ProjectiveSpectrum.Proj.associatedModuleSheafStandardOpenEquiv
           (veroneseGrading 𝒮 d)
           (veroneseModuleGrading 𝒮 𝒨 d)
           (veronesePower_mem 𝒮 d f hf) he
@@ -808,7 +808,7 @@ end Stacks.Veronese
 
 namespace Stacks.Veronese
 
-open AlgebraicGeometry CategoryTheory DirectSum TopologicalSpace Opposite
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.DirectSum TopologicalSpace Opposite
 
 
 universe u w
@@ -827,9 +827,9 @@ written in Mathlib's `AlgebraicGeometry.Scheme.Modules` spelling of sheaves of m
 public noncomputable def associatedModuleSheafVeroneseIso (d : ℕ) (hd : 0 < d) :
     letI := veroneseGradingGradedRing 𝒮 d hd
     letI := veroneseModuleGradingDecomposition 𝒮 𝒨 d hd
-    ProjectiveSpectrum.Proj.associatedModuleSheaf 𝒮 𝒨 ≅
+    AlgebraicGeometry.ProjectiveSpectrum.Proj.associatedModuleSheaf 𝒮 𝒨 ≅
       (Scheme.Modules.pullback (veroneseProjIso 𝒮 d hd).hom).obj
-        (ProjectiveSpectrum.Proj.associatedModuleSheaf
+        (AlgebraicGeometry.ProjectiveSpectrum.Proj.associatedModuleSheaf
           (veroneseGrading 𝒮 d)
           (veroneseModuleGrading 𝒮 𝒨 d)) :=
   veroneseAssociatedSheafIso 𝒮 𝒨 d hd
@@ -851,17 +851,17 @@ public theorem associatedModuleSheafVeroneseIso_standardOpen
     let V := Proj.basicOpen 𝒮 f
     let h : i.hom ⁻¹ᵁ U = V :=
       veroneseProjIso_basicOpen 𝒮 d hd f he hf
-    let N := ProjectiveSpectrum.Proj.associatedModuleSheaf
+    let N := AlgebraicGeometry.ProjectiveSpectrum.Proj.associatedModuleSheaf
       (veroneseGrading 𝒮 d)
       (veroneseModuleGrading 𝒮 𝒨 d)
-    let s := (ProjectiveSpectrum.Proj.associatedModuleSheafStandardOpenEquiv
+    let s := (AlgebraicGeometry.ProjectiveSpectrum.Proj.associatedModuleSheafStandardOpenEquiv
       (veroneseGrading 𝒮 d)
       (veroneseModuleGrading 𝒮 𝒨 d)
       (show vf ∈ veroneseGrading 𝒮 d e from by
         change f ^ d ∈ 𝒮 (e * d)
         rw [mul_comm e d]
         simpa only [nsmul_eq_mul, Nat.cast_id] using SetLike.pow_mem_graded d hf) he).symm z
-    (ProjectiveSpectrum.Proj.associatedModuleSheafStandardOpenEquiv 𝒮 𝒨 hf he)
+    (AlgebraicGeometry.ProjectiveSpectrum.Proj.associatedModuleSheafStandardOpenEquiv 𝒮 𝒨 hf he)
       ((associatedModuleSheafVeroneseIso 𝒮 𝒨 d hd).inv.val.app (.op V)
         (h ▸ ((Scheme.Modules.pullbackPushforwardAdjunction i.hom).unit.app N).val.app
           (.op U) s)) =

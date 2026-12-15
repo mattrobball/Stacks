@@ -149,7 +149,7 @@ private theorem isoWhiskerLeft_symm_hom_commShift {C D E : Type*} [Category* C] 
 
 attribute [local instance] HasDerivedCategory.standard
 
-open AlgebraicGeometry.RingedSpace.KFlatDerivedPullback (Modules)
+open _root_.Stacks.AlgebraicGeometry.RingedSpace.KFlatDerivedPullback (Modules)
 
 attribute [local instance] derivedTensorCommShift₂Int
   curriedComplexesDerivedTensor_commShift₂Int curriedComplexesTotal_commShift₂Int
@@ -204,7 +204,7 @@ which is transported along `Stacks.SheafOfModules.DerivedMonoidal.canonicalTenso
 `CategoryTheory.Functor.CommShift₂.ofIsoInt_commShift₂`. -/
 theorem derivedTensorIsoOn_commShift₂ :
     NatTrans.CommShift₂Int (derivedTensorIsoOn Z).hom :=
-  Functor.CommShift₂.ofIsoInt_commShift₂
+  CategoryTheory.Functor.CommShift₂.ofIsoInt_commShift₂
     (Stacks.SheafOfModules.DerivedMonoidal.canonicalTensorIso Z.sheaf)
 
 /-- The inverse of `derivedTensorIsoOn` at a fixed object of the first variable is
@@ -337,7 +337,7 @@ transport along `curryComplexesDerivedTensorIso`, so that isomorphism is shift-c
 construction. -/
 theorem sourceSecondIso_commShift : NatTrans.CommShift (sourceSecondIso Z P).hom ℤ :=
   isoWhiskerLeft_symm_hom_commShift _ _
-    ((Functor.CommShift₂.ofIsoInt_commShift₂ (curryComplexesDerivedTensorIso Z)).commShift_app _)
+    ((CategoryTheory.Functor.CommShift₂.ofIsoInt_commShift₂ (curryComplexesDerivedTensorIso Z)).commShift_app _)
 
 /-- The reassociation of the target of the first condition. -/
 def targetSecondIso :=
@@ -347,7 +347,7 @@ def targetSecondIso :=
 /-- `targetSecondIso` is shift-compatible, for the same reason as `sourceSecondIso`. -/
 theorem targetSecondIso_commShift : NatTrans.CommShift (targetSecondIso Z P).hom ℤ :=
   isoWhiskerLeft_symm_hom_commShift _ _
-    ((Functor.CommShift₂.ofIsoInt_commShift₂ (curryComplexesTotalIso Z)).commShift_app _)
+    ((CategoryTheory.Functor.CommShift₂.ofIsoInt_commShift₂ (curryComplexesTotalIso Z)).commShift_app _)
 
 
 /-- **The first condition, at the reassociated source and target**: the conjugate of
@@ -440,7 +440,7 @@ theorem commShift_app_of_kFlat :
   have := sourceSecondIso_commShift Z P
   have := targetSecondIso_commShift Z P
   have := thetaSecond_commShift Z P
-  exact NatTrans.commShift_of_eq_conj (sourceSecondIso Z P) (targetSecondIso Z P)
+  exact CategoryTheory.NatTrans.commShift_of_eq_conj (sourceSecondIso Z P) (targetSecondIso Z P)
     (thetaSecond Z P) (thetaSecond_eq Z P)
 
 /-! ### The second condition: the first variable, at a fixed K-flat second factor -/
@@ -457,7 +457,7 @@ def curryDerivedTensorFlip (K : CochainComplex (Modules Z) ℤ) :
 transport which defines `curryComplexesDerivedTensor_commShift₂Int`. -/
 theorem curryDerivedTensorFlip_commShift (K : CochainComplex (Modules Z) ℤ) :
     NatTrans.CommShift (curryDerivedTensorFlip Z K).hom ℤ :=
-  (Functor.CommShift₂.ofIsoInt_commShift₂
+  (CategoryTheory.Functor.CommShift₂.ofIsoInt_commShift₂
     (curryComplexesDerivedTensorIso Z)).commShift_flipApp K
 
 /-- The target reassociation of the second condition, flipped, pinned. -/
@@ -471,7 +471,7 @@ def curryTotalFlip (K : CochainComplex (Modules Z) ℤ) :
 /-- `curryTotalFlip` is shift-compatible, for the same reason. -/
 theorem curryTotalFlip_commShift (K : CochainComplex (Modules Z) ℤ) :
     NatTrans.CommShift (curryTotalFlip Z K).hom ℤ :=
-  (Functor.CommShift₂.ofIsoInt_commShift₂ (curryComplexesTotalIso Z)).commShift_flipApp K
+  (CategoryTheory.Functor.CommShift₂.ofIsoInt_commShift₂ (curryComplexesTotalIso Z)).commShift_flipApp K
 
 /-- The reassociation of the source of the second condition. -/
 def sourceFirstIso :=

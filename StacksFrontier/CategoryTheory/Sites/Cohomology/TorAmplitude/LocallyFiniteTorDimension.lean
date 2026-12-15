@@ -76,49 +76,49 @@ namespace AlgebraicGeometry.RingedSite
 -- sheaf-condition composition that the module category of a ringed site is formed through.
 attribute [local instance] Stacks.hasSheafCompose_forget₂_commRingCat
 
-variable (X : RingedSite.{u, v, w})
+variable (X : Stacks.AlgebraicGeometry.RingedSite.{u, v, w})
   [HasSheafify X.J AddCommGrpCat.{w}]
   [X.J.WEqualsLocallyBijective AddCommGrpCat.{w}]
   [∀ U : X.C, HasSheafify (X.J.over U) AddCommGrpCat.{w}]
   [∀ U : X.C, (X.J.over U).WEqualsLocallyBijective AddCommGrpCat.{w}]
 
 /-- Sheafification on a slice, at the spelling of the localized ringed site. -/
-local instance sliceHasSheafify (U : X.C) : HasSheafify (X.over U).J AddCommGrpCat.{w} :=
+local instance _root_.Stacks.AlgebraicGeometry.RingedSite.sliceHasSheafify (U : X.C) : HasSheafify (X.over U).J AddCommGrpCat.{w} :=
   (inferInstance : ∀ U : X.C, HasSheafify (X.J.over U) AddCommGrpCat.{w}) U
 
 /-- Local bijectivity of the weak equivalences on a slice, at the localized spelling. -/
-local instance sliceWEqualsLocallyBijective (U : X.C) :
+local instance _root_.Stacks.AlgebraicGeometry.RingedSite.sliceWEqualsLocallyBijective (U : X.C) :
     (X.over U).J.WEqualsLocallyBijective AddCommGrpCat.{w} :=
   (inferInstance : ∀ U : X.C, (X.J.over U).WEqualsLocallyBijective AddCommGrpCat.{w}) U
 
 /-- Restriction to a slice preserves finite limits, by Stacks 04IX. -/
-local instance sliceRestrictionPreservesFiniteLimits (U : X.C) :
+local instance _root_.Stacks.AlgebraicGeometry.RingedSite.sliceRestrictionPreservesFiniteLimits (U : X.C) :
     PreservesFiniteLimits
       (SheafOfModules.overFunctor.{w} (Stacks.SheafOfModules.Tensor.ringSheaf.{u, v, w} X.O) U) :=
   Stacks.SheafOfModules.LocalCokernel.overFunctor_preservesFiniteLimits U
 
 /-- Restriction to a slice preserves finite colimits, by Stacks 04IX. -/
-local instance sliceRestrictionPreservesFiniteColimits (U : X.C) :
+local instance _root_.Stacks.AlgebraicGeometry.RingedSite.sliceRestrictionPreservesFiniteColimits (U : X.C) :
     PreservesFiniteColimits
       (SheafOfModules.overFunctor.{w} (Stacks.SheafOfModules.Tensor.ringSheaf.{u, v, w} X.O) U) :=
   Stacks.SheafOfModules.LocalCokernel.overFunctor_preservesFiniteColimits U
 
-variable [HasDerivedCategory.{d} (RingedSite.Modules.{u, v, w} X)]
+variable [HasDerivedCategory.{d} (Stacks.AlgebraicGeometry.RingedSite.Modules.{u, v, w} X)]
   [hSliceDerived : ∀ U : X.C,
-    HasDerivedCategory.{d} (RingedSite.Modules.{max u v, v, w} (X.over U))]
+    HasDerivedCategory.{d} (Stacks.AlgebraicGeometry.RingedSite.Modules.{max u v, v, w} (X.over U))]
 
 /-- The derived category of the modules on a slice, at the spelling in which the restriction
 functor produces them: the modules over the slice of the structure sheaf. -/
-local instance sliceHasDerivedCategory (U : X.C) :
+local instance _root_.Stacks.AlgebraicGeometry.RingedSite.sliceHasDerivedCategory (U : X.C) :
     HasDerivedCategory.{d}
       (SheafOfModules.{w} ((Stacks.SheafOfModules.Tensor.ringSheaf.{u, v, w} X.O).over U)) :=
   hSliceDerived U
 
 /-- Restriction of sheaves of modules to the slice of the site over `U`, as a functor on
 unbounded derived categories. Restriction is exact, by Stacks 04IX, so it descends. -/
-def derivedRestriction (U : X.C) :
-    RingedSite.DerivedModules.{u, v, w, d} X ⥤
-      RingedSite.DerivedModules.{max u v, v, w, d} (X.over U) :=
+def _root_.Stacks.AlgebraicGeometry.RingedSite.derivedRestriction (U : X.C) :
+    Stacks.AlgebraicGeometry.RingedSite.DerivedModules.{u, v, w, d} X ⥤
+      Stacks.AlgebraicGeometry.RingedSite.DerivedModules.{max u v, v, w, d} (X.over U) :=
   (SheafOfModules.overFunctor.{w}
     (Stacks.SheafOfModules.Tensor.ringSheaf.{u, v, w} X.O) U).mapDerivedCategory
 
@@ -126,25 +126,25 @@ end AlgebraicGeometry.RingedSite
 
 namespace Stacks.SheafOfModules.DerivedTensorProduct
 
-open AlgebraicGeometry
+open _root_.AlgebraicGeometry
 
 attribute [local instance] Stacks.hasSheafCompose_forget₂_commRingCat
 
-variable {X : RingedSite.{u, v, w}}
+variable {X : AlgebraicGeometry.RingedSite.{u, v, w}}
   [HasSheafify X.J AddCommGrpCat.{w}]
   [X.J.WEqualsLocallyBijective AddCommGrpCat.{w}]
   [∀ U : X.C, HasSheafify (X.J.over U) AddCommGrpCat.{w}]
   [∀ U : X.C, (X.J.over U).WEqualsLocallyBijective AddCommGrpCat.{w}]
 
-attribute [local instance] RingedSite.sliceHasSheafify RingedSite.sliceWEqualsLocallyBijective
+attribute [local instance] AlgebraicGeometry.RingedSite.sliceHasSheafify AlgebraicGeometry.RingedSite.sliceWEqualsLocallyBijective
 
-variable [HasDerivedCategory.{d} (RingedSite.Modules.{u, v, w} X)]
+variable [HasDerivedCategory.{d} (AlgebraicGeometry.RingedSite.Modules.{u, v, w} X)]
   [hSliceDerived : ∀ U : X.C,
-    HasDerivedCategory.{d} (RingedSite.Modules.{max u v, v, w} (X.over U))]
+    HasDerivedCategory.{d} (AlgebraicGeometry.RingedSite.Modules.{max u v, v, w} (X.over U))]
 
 /-- The derived category of the modules on a slice, at the localized spelling. -/
 local instance sliceDerived (U : X.C) :
-    HasDerivedCategory.{d} (RingedSite.Modules.{max u v, v, w} (X.over U)) :=
+    HasDerivedCategory.{d} (AlgebraicGeometry.RingedSite.Modules.{max u v, v, w} (X.over U)) :=
   hSliceDerived U
 
 variable
@@ -152,7 +152,7 @@ variable
     (Stacks.SheafOfModules.Tensor.sheafTensor.{max u v, v, w, w, w} (X.over U).O).Additive]
   [∀ (U : X.C) M,
     ((Stacks.SheafOfModules.Tensor.sheafTensor.{max u v, v, w, w, w} (X.over U).O).obj M).Additive]
-  [∀ (U : X.C) (K L : CochainComplex (RingedSite.Modules.{max u v, v, w} (X.over U)) ℤ),
+  [∀ (U : X.C) (K L : CochainComplex (AlgebraicGeometry.RingedSite.Modules.{max u v, v, w} (X.over U)) ℤ),
     HomologicalComplex.HasMapBifunctor K L
       (Stacks.SheafOfModules.Tensor.sheafTensor (X.over U).O) (ComplexShape.up ℤ)]
 
@@ -164,7 +164,7 @@ local instance sliceTensorAdditive (U : X.C) :
 
 /-- The tensor bifunctor of a slice is additive in its second variable. -/
 local instance sliceTensorObjAdditive (U : X.C)
-    (M : RingedSite.Modules.{max u v, v, w} (X.over U)) :
+    (M : AlgebraicGeometry.RingedSite.Modules.{max u v, v, w} (X.over U)) :
     ((Stacks.SheafOfModules.Tensor.sheafTensor.{max u v, v, w, w, w}
       (X.over U).O).obj M).Additive :=
   (inferInstance : ∀ (U : X.C) M,
@@ -173,11 +173,11 @@ local instance sliceTensorObjAdditive (U : X.C)
 
 /-- Total complexes of the tensor bifunctor of a slice exist. -/
 local instance sliceHasMapBifunctor (U : X.C)
-    (K L : CochainComplex (RingedSite.Modules.{max u v, v, w} (X.over U)) ℤ) :
+    (K L : CochainComplex (AlgebraicGeometry.RingedSite.Modules.{max u v, v, w} (X.over U)) ℤ) :
     HomologicalComplex.HasMapBifunctor K L
       (Stacks.SheafOfModules.Tensor.sheafTensor (X.over U).O) (ComplexShape.up ℤ) :=
   (inferInstance : ∀ (U : X.C) (K L : CochainComplex
-      (RingedSite.Modules.{max u v, v, w} (X.over U)) ℤ),
+      (AlgebraicGeometry.RingedSite.Modules.{max u v, v, w} (X.over U)) ℤ),
     HomologicalComplex.HasMapBifunctor K L
       (Stacks.SheafOfModules.Tensor.sheafTensor (X.over U).O) (ComplexShape.up ℤ)) U K L
 
@@ -188,29 +188,29 @@ is measured against the given derived tensor product `T V` on that slice. -/
 @[stacks 08FZ "locally finite tor dimension"]
 def LocallyHasFiniteTorDimension
     (T : ∀ U : X.C, DerivedTensorProduct.{max u v, v, w, d} (X.over U))
-    (E : RingedSite.DerivedModules.{u, v, w, d} X) : Prop :=
+    (E : AlgebraicGeometry.RingedSite.DerivedModules.{u, v, w, d} X) : Prop :=
   ∀ U : X.C, ∃ S : Presieve U, Sieve.generate S ∈ X.J U ∧
     ∀ ⦃V : X.C⦄ (f : V ⟶ U), S f →
-      HasFiniteTorDimension (T V) ((RingedSite.derivedRestriction.{u, v, w, d} X V).obj E)
+      HasFiniteTorDimension (T V) ((AlgebraicGeometry.RingedSite.derivedRestriction.{u, v, w, d} X V).obj E)
 
 /-- The covering-family criterion for locally finite Tor dimension, which is the definition. -/
 theorem locallyHasFiniteTorDimension_iff
     (T : ∀ U : X.C, DerivedTensorProduct.{max u v, v, w, d} (X.over U))
-    (E : RingedSite.DerivedModules.{u, v, w, d} X) :
+    (E : AlgebraicGeometry.RingedSite.DerivedModules.{u, v, w, d} X) :
     LocallyHasFiniteTorDimension T E ↔
       ∀ U : X.C, ∃ S : Presieve U, Sieve.generate S ∈ X.J U ∧
         ∀ ⦃V : X.C⦄ (f : V ⟶ U), S f →
           HasFiniteTorDimension (T V)
-            ((RingedSite.derivedRestriction.{u, v, w, d} X V).obj E) :=
+            ((AlgebraicGeometry.RingedSite.derivedRestriction.{u, v, w, d} X V).obj E) :=
   Iff.rfl
 
 /-- If every restriction of `E` to a slice has finite Tor dimension, then `E` locally has finite
 Tor dimension, witnessed by the maximal covering of each object. -/
 theorem locallyHasFiniteTorDimension_of_forall
     (T : ∀ U : X.C, DerivedTensorProduct.{max u v, v, w, d} (X.over U))
-    (E : RingedSite.DerivedModules.{u, v, w, d} X)
+    (E : AlgebraicGeometry.RingedSite.DerivedModules.{u, v, w, d} X)
     (hres : ∀ V : X.C, HasFiniteTorDimension (T V)
-      ((RingedSite.derivedRestriction.{u, v, w, d} X V).obj E)) :
+      ((AlgebraicGeometry.RingedSite.derivedRestriction.{u, v, w, d} X V).obj E)) :
     LocallyHasFiniteTorDimension T E :=
   fun U => ⟨⊤, by simp, fun {V} _ _ => hres V⟩
 

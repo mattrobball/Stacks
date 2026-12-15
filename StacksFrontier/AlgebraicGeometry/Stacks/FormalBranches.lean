@@ -78,9 +78,10 @@ and so a localization of `A` at a minimal prime is Artinian.
 * [Stacks Project, Tag 0DRC](https://stacks.math.columbia.edu/tag/0DRC)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open AlgebraicGeometry CategoryTheory
+open _root_.AlgebraicGeometry _root_.CategoryTheory
 
 namespace AlgebraicGeometry.Stack
 
@@ -198,3 +199,4 @@ theorem formalBranchMultiplicity_ne_top {p : Ideal A}
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

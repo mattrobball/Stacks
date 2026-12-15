@@ -114,7 +114,7 @@ occurrences of `homEquiv` to be syntactically the same term.
 * [Stacks Project, Tag 01I7](https://stacks.math.columbia.edu/tag/01I7)
 -/
 
-attribute [local instance] AlgebraicGeometry.Scheme.Hom.additive_sectionsOver
+attribute [local instance] Stacks.AlgebraicGeometry.Scheme.Hom.additive_sectionsOver
 
 @[expose] public noncomputable section
 
@@ -220,7 +220,7 @@ end SpecRestriction
 
 section Main
 
-open AlgebraicGeometry.Scheme.Hom
+open _root_.AlgebraicGeometry.Scheme.Hom
 
 variable {X Y : Scheme.{u}} (f : X ⟶ Y) {U U' : X.Opens} {V V' : Y.Opens}
   (hU : IsAffineOpen U) (hU' : IsAffineOpen U')
@@ -234,57 +234,57 @@ restriction map of the sheaf `L_{X/Y}`. This is the adjunct form of
 `Stacks.AffineCotangentSheaf.affineCotangentComparison_restriction`. -/
 theorem gammaCotangentComparison_restriction (e : U ≤ f ⁻¹ᵁ V) (e' : U' ≤ f ⁻¹ᵁ V')
     (hUle : U' ≤ U) (hVle : V' ≤ V) (j : ℤ)
-    (x : (CommAlgCat.cotangentComplex.{u, u} Γ(Y, V) (affineAlgebra f e)).X j) :
+    (x : (CommAlgCat.cotangentComplex.{u, u} Γ(Y, V) (AlgebraicGeometry.Scheme.Hom.affineAlgebra f e)).X j) :
     (moduleSpecΓFunctor (R := Γ(X, U))).map
-        ((restrictionUnit hU hU' hUle).app (f.cotangentComplex.X j))
-        ((gammaCotangentComparison f hU e).f j x) =
+        ((restrictionUnit hU hU' hUle).app ((AlgebraicGeometry.Scheme.Hom.cotangentComplex f).X j))
+        ((AlgebraicGeometry.Scheme.Hom.gammaCotangentComparison f hU e).f j x) =
       (gammaPushforwardIso (X.presheaf.map (homOfLE hUle).op)).hom.app
-          ((Scheme.Modules.restrictFunctor hU'.fromSpec).obj (f.cotangentComplex.X j))
-        ((ModuleCat.restrictScalars (affineRestrictionSquare f e e' hUle hVle).map).map
-            ((gammaCotangentComparison f hU' e').f j)
+          ((Scheme.Modules.restrictFunctor hU'.fromSpec).obj ((AlgebraicGeometry.Scheme.Hom.cotangentComplex f).X j))
+        ((ModuleCat.restrictScalars (AlgebraicGeometry.Scheme.Hom.affineRestrictionSquare f e e' hUle hVle).map).map
+            ((AlgebraicGeometry.Scheme.Hom.gammaCotangentComparison f hU' e').f j)
           ((CommAlgCat.squareCotangentComplexMap.{u, u, u}
-            (affineRestrictionSquare f e e' hUle hVle)).f j x)) := by
+            (AlgebraicGeometry.Scheme.Hom.affineRestrictionSquare f e e' hUle hVle)).f j x)) := by
   have himg : hU'.fromSpec ''ᵁ (specRestriction hUle ⁻¹ᵁ (⊤ : (Spec Γ(X, U)).Opens)) = U' := by
     change hU'.fromSpec ''ᵁ (⊤ : (Spec Γ(X, U')).Opens) = U'
-    exact hU'.fromSpec_image_top
+    exact (AlgebraicGeometry.IsAffineOpen.fromSpec_image_top hU')
   have h₁ : hU'.fromSpec ''ᵁ (specRestriction hUle ⁻¹ᵁ (⊤ : (Spec Γ(X, U)).Opens)) ≤
       hU.fromSpec ''ᵁ (⊤ : (Spec Γ(X, U)).Opens) := by
-    rwa [himg, hU.fromSpec_image_top]
+    rwa [himg, (AlgebraicGeometry.IsAffineOpen.fromSpec_image_top hU)]
   have hunit := ConcreteCategory.congr_hom
-    (restrictionUnit_app_app hU hU' hUle (f.cotangentComplex.X j) ⊤ h₁)
-    ((gammaCotangentComparison f hU e).f j x)
+    (restrictionUnit_app_app hU hU' hUle ((AlgebraicGeometry.Scheme.Hom.cotangentComplex f).X j) ⊤ h₁)
+    ((AlgebraicGeometry.Scheme.Hom.gammaCotangentComparison f hU e).f j x)
   refine hunit.trans ?_
-  have key := cotangentSectionsComparison_restriction f e e' hUle hVle j x
+  have key := AlgebraicGeometry.Scheme.Hom.cotangentSectionsComparison_restriction f e e' hUle hVle j x
   have e1 := ConcreteCategory.congr_hom
-    ((Scheme.Modules.presheaf (f.cotangentComplex.X j)).map_comp
-      (eqToHom (hU.fromSpec_image_top)).op (homOfLE h₁).op)
-    ((cotangentSectionsComparison f e).f j x)
+    ((Scheme.Modules.presheaf ((AlgebraicGeometry.Scheme.Hom.cotangentComplex f).X j)).map_comp
+      (eqToHom ((AlgebraicGeometry.IsAffineOpen.fromSpec_image_top hU))).op (homOfLE h₁).op)
+    ((AlgebraicGeometry.Scheme.Hom.cotangentSectionsComparison f e).f j x)
   have e2 := ConcreteCategory.congr_hom
-    ((Scheme.Modules.presheaf (f.cotangentComplex.X j)).map_comp
-      (homOfLE hUle).op (eqToHom (hU'.fromSpec_image_top)).op)
-    ((cotangentSectionsComparison f e).f j x)
-  have e3 : ((eqToHom (hU.fromSpec_image_top)).op ≫ (homOfLE h₁).op) =
-      ((homOfLE hUle).op ≫ (eqToHom (hU'.fromSpec_image_top)).op) := Subsingleton.elim _ _
+    ((Scheme.Modules.presheaf ((AlgebraicGeometry.Scheme.Hom.cotangentComplex f).X j)).map_comp
+      (homOfLE hUle).op (eqToHom ((AlgebraicGeometry.IsAffineOpen.fromSpec_image_top hU'))).op)
+    ((AlgebraicGeometry.Scheme.Hom.cotangentSectionsComparison f e).f j x)
+  have e3 : ((eqToHom ((AlgebraicGeometry.IsAffineOpen.fromSpec_image_top hU))).op ≫ (homOfLE h₁).op) =
+      ((homOfLE hUle).op ≫ (eqToHom ((AlgebraicGeometry.IsAffineOpen.fromSpec_image_top hU'))).op) := Subsingleton.elim _ _
   refine (e1.symm.trans ((congrArg
-    (fun k => (Scheme.Modules.presheaf (f.cotangentComplex.X j)).map k
-      ((cotangentSectionsComparison f e).f j x)) e3).trans e2)).trans ?_
+    (fun k => (Scheme.Modules.presheaf ((AlgebraicGeometry.Scheme.Hom.cotangentComplex f).X j)).map k
+      ((AlgebraicGeometry.Scheme.Hom.cotangentSectionsComparison f e).f j x)) e3).trans e2)).trans ?_
   exact congrArg
-    (fun z => (Scheme.Modules.presheaf (f.cotangentComplex.X j)).map
-      (eqToHom (hU'.fromSpec_image_top)).op z) key
+    (fun z => (Scheme.Modules.presheaf ((AlgebraicGeometry.Scheme.Hom.cotangentComplex f).X j)).map
+      (eqToHom ((AlgebraicGeometry.IsAffineOpen.fromSpec_image_top hU'))).op z) key
 
 /-- **Compatibility of the canonical map `L_{B/A} ⟶ Γ(L_{X/Y}|_U)` with restriction**, as an
 equality of maps of `𝒪_X(U)`-modules in a single cohomological degree. -/
 theorem gammaCotangentComparison_restriction_degree (e : U ≤ f ⁻¹ᵁ V) (e' : U' ≤ f ⁻¹ᵁ V')
     (hUle : U' ≤ U) (hVle : V' ≤ V) (j : ℤ) :
-    (gammaCotangentComparison f hU e).f j ≫
+    (AlgebraicGeometry.Scheme.Hom.gammaCotangentComparison f hU e).f j ≫
         (moduleSpecΓFunctor (R := Γ(X, U))).map
-          ((restrictionUnit hU hU' hUle).app (f.cotangentComplex.X j)) =
+          ((restrictionUnit hU hU' hUle).app ((AlgebraicGeometry.Scheme.Hom.cotangentComplex f).X j)) =
       (CommAlgCat.squareCotangentComplexMap.{u, u, u}
-          (affineRestrictionSquare f e e' hUle hVle)).f j ≫
-        (ModuleCat.restrictScalars (affineRestrictionSquare f e e' hUle hVle).map).map
-            ((gammaCotangentComparison f hU' e').f j) ≫
+          (AlgebraicGeometry.Scheme.Hom.affineRestrictionSquare f e e' hUle hVle)).f j ≫
+        (ModuleCat.restrictScalars (AlgebraicGeometry.Scheme.Hom.affineRestrictionSquare f e e' hUle hVle).map).map
+            ((AlgebraicGeometry.Scheme.Hom.gammaCotangentComparison f hU' e').f j) ≫
           (gammaPushforwardIso (X.presheaf.map (homOfLE hUle).op)).hom.app
-            ((Scheme.Modules.restrictFunctor hU'.fromSpec).obj (f.cotangentComplex.X j)) :=
+            ((Scheme.Modules.restrictFunctor hU'.fromSpec).obj ((AlgebraicGeometry.Scheme.Hom.cotangentComplex f).X j)) :=
   ConcreteCategory.hom_ext _ _
     (gammaCotangentComparison_restriction f hU hU' e e' hUle hVle j)
 
@@ -293,7 +293,7 @@ Tag 08T3. -/
 abbrev tildeAffineCotangentComplex (e : U ≤ f ⁻¹ᵁ V) :
     CochainComplex (Spec Γ(X, U)).Modules ℤ :=
   ((tilde.functor Γ(X, U)).mapHomologicalComplex (ComplexShape.up ℤ)).obj
-    (CommAlgCat.cotangentComplex.{u, u} Γ(Y, V) (affineAlgebra f e))
+    (CommAlgCat.cotangentComplex.{u, u} Γ(Y, V) (AlgebraicGeometry.Scheme.Hom.affineAlgebra f e))
 
 /-- The map `L_{B/A} ⟶ Γ(ρ_*(~(L_{B'/A'})))` of complexes of `B`-modules: the functoriality of
 the cotangent complex of a ring map in the square
@@ -302,17 +302,17 @@ of the tilde–`Γ` adjunction on `Spec B'` and by
 `Stacks.AffineCotangentSheaf.gammaPushforwardIso`. -/
 def gammaRestrictionComparison (e : U ≤ f ⁻¹ᵁ V) (e' : U' ≤ f ⁻¹ᵁ V')
     (hUle : U' ≤ U) (hVle : V' ≤ V) :
-    CommAlgCat.cotangentComplex.{u, u} Γ(Y, V) (affineAlgebra f e) ⟶
+    CommAlgCat.cotangentComplex.{u, u} Γ(Y, V) (AlgebraicGeometry.Scheme.Hom.affineAlgebra f e) ⟶
       ((Scheme.Modules.pushforward (specRestriction hUle) ⋙
             moduleSpecΓFunctor (R := Γ(X, U))).mapHomologicalComplex (ComplexShape.up ℤ)).obj
         (tildeAffineCotangentComplex f e') :=
-  CommAlgCat.squareCotangentComplexMap.{u, u, u} (affineRestrictionSquare f e e' hUle hVle) ≫
+  CommAlgCat.squareCotangentComplexMap.{u, u, u} (AlgebraicGeometry.Scheme.Hom.affineRestrictionSquare f e e' hUle hVle) ≫
     ((ModuleCat.restrictScalars
-        (affineRestrictionSquare f e e' hUle hVle).map).mapHomologicalComplex
+        (AlgebraicGeometry.Scheme.Hom.affineRestrictionSquare f e e' hUle hVle).map).mapHomologicalComplex
           (ComplexShape.up ℤ)).map
         ((NatTrans.mapHomologicalComplex (tilde.adjunction (R := Γ(X, U'))).unit
           (ComplexShape.up ℤ)).app
-            (CommAlgCat.cotangentComplex.{u, u} Γ(Y, V') (affineAlgebra f e'))) ≫
+            (CommAlgCat.cotangentComplex.{u, u} Γ(Y, V') (AlgebraicGeometry.Scheme.Hom.affineAlgebra f e'))) ≫
       (NatTrans.mapHomologicalComplex
         (gammaPushforwardIso (X.presheaf.map (homOfLE hUle).op)).hom
         (ComplexShape.up ℤ)).app (tildeAffineCotangentComplex f e')
@@ -339,18 +339,18 @@ def tildeCotangentRestriction (e : U ≤ f ⁻¹ᵁ V) (e' : U' ≤ f ⁻¹ᵁ V
 the sheaf `L_{X/Y}`, read through the identifications of `U` with `Spec 𝒪_X(U)` and of `U'` with
 `Spec 𝒪_X(U')`; see `Stacks.AffineCotangentSheaf.restrictionUnit_app_app`. -/
 def restrictedCotangentRestriction (hUle : U' ≤ U) :
-    restrictedCotangentComplex f hU ⟶
+    AlgebraicGeometry.Scheme.Hom.restrictedCotangentComplex f hU ⟶
       ((Scheme.Modules.pushforward (specRestriction hUle)).mapHomologicalComplex
-        (ComplexShape.up ℤ)).obj (restrictedCotangentComplex f hU') :=
+        (ComplexShape.up ℤ)).obj (AlgebraicGeometry.Scheme.Hom.restrictedCotangentComplex f hU') :=
   (NatTrans.mapHomologicalComplex (restrictionUnit hU hU' hUle)
-    (ComplexShape.up ℤ)).app f.cotangentComplex
+    (ComplexShape.up ℤ)).app (AlgebraicGeometry.Scheme.Hom.cotangentComplex f)
 
 /-- In each cohomological degree, the canonical map of Tag 08T3 is the adjunct of
 `AlgebraicGeometry.Scheme.Hom.gammaCotangentComparison` under the tilde–`Γ` adjunction. -/
 theorem affineCotangentComparison_f (e : U ≤ f ⁻¹ᵁ V) (j : ℤ) :
-    (affineCotangentComparison f hU e).f j =
+    (AlgebraicGeometry.Scheme.Hom.affineCotangentComparison f hU e).f j =
       ((tilde.adjunction (R := Γ(X, U))).homEquiv _ _).symm
-        ((gammaCotangentComparison f hU e).f j) := by
+        ((AlgebraicGeometry.Scheme.Hom.gammaCotangentComparison f hU e).f j) := by
   rw [Adjunction.homEquiv_counit]
   rfl
 
@@ -358,11 +358,11 @@ theorem affineCotangentComparison_f (e : U ≤ f ⁻¹ᵁ V) (j : ℤ) :
 Tag 08T3 is `AlgebraicGeometry.Scheme.Hom.gammaCotangentComparison`. -/
 theorem gammaCotangentComparison_eq (e : U ≤ f ⁻¹ᵁ V) (j : ℤ) :
     (tilde.adjunction (R := Γ(X, U))).unit.app
-          ((CommAlgCat.cotangentComplex.{u, u} Γ(Y, V) (affineAlgebra f e)).X j) ≫
-        (moduleSpecΓFunctor (R := Γ(X, U))).map ((affineCotangentComparison f hU e).f j) =
-      (gammaCotangentComparison f hU e).f j := by
+          ((CommAlgCat.cotangentComplex.{u, u} Γ(Y, V) (AlgebraicGeometry.Scheme.Hom.affineAlgebra f e)).X j) ≫
+        (moduleSpecΓFunctor (R := Γ(X, U))).map ((AlgebraicGeometry.Scheme.Hom.affineCotangentComparison f hU e).f j) =
+      (AlgebraicGeometry.Scheme.Hom.gammaCotangentComparison f hU e).f j := by
   have h1 : (tilde.adjunction (R := Γ(X, U))).homEquiv _ _
-      ((affineCotangentComparison f hU e).f j) = (gammaCotangentComparison f hU e).f j := by
+      ((AlgebraicGeometry.Scheme.Hom.affineCotangentComparison f hU e).f j) = (AlgebraicGeometry.Scheme.Hom.gammaCotangentComparison f hU e).f j := by
     rw [affineCotangentComparison_f, Equiv.apply_symm_apply]
   exact (Adjunction.homEquiv_unit _ _ _ _).symm.trans h1
 
@@ -372,7 +372,7 @@ theorem tildeCotangentRestriction_f (e : U ≤ f ⁻¹ᵁ V) (e' : U' ≤ f ⁻�
     (hUle : U' ≤ U) (hVle : V' ≤ V) (j : ℤ) :
     (tildeCotangentRestriction f e e' hUle hVle).f j =
       ((tilde.adjunction (R := Γ(X, U))).homEquiv
-          ((CommAlgCat.cotangentComplex.{u, u} Γ(Y, V) (affineAlgebra f e)).X j)
+          ((CommAlgCat.cotangentComplex.{u, u} Γ(Y, V) (AlgebraicGeometry.Scheme.Hom.affineAlgebra f e)).X j)
           ((((Scheme.Modules.pushforward (specRestriction hUle)).mapHomologicalComplex
             (ComplexShape.up ℤ)).obj (tildeAffineCotangentComplex f e')).X j)).symm
         ((gammaRestrictionComparison f e e' hUle hVle).f j) := by
@@ -397,10 +397,10 @@ IsAffineOpen V and IsAffineOpen V' are NOT carried, so this is more general than
 the base variables. ASSERTIONS 1 AND 2 ARE NOT CLAIMED HERE"]
 theorem affineCotangentComparison_restriction (e : U ≤ f ⁻¹ᵁ V) (e' : U' ≤ f ⁻¹ᵁ V')
     (hUle : U' ≤ U) (hVle : V' ≤ V) :
-    affineCotangentComparison f hU e ≫ restrictedCotangentRestriction f hU hU' hUle =
+    AlgebraicGeometry.Scheme.Hom.affineCotangentComparison f hU e ≫ restrictedCotangentRestriction f hU hU' hUle =
       tildeCotangentRestriction f e e' hUle hVle ≫
         ((Scheme.Modules.pushforward (specRestriction hUle)).mapHomologicalComplex
-          (ComplexShape.up ℤ)).map (affineCotangentComparison f hU' e') := by
+          (ComplexShape.up ℤ)).map (AlgebraicGeometry.Scheme.Hom.affineCotangentComparison f hU' e') := by
   refine HomologicalComplex.hom_ext _ _ fun j => ?_
   rw [HomologicalComplex.comp_f, HomologicalComplex.comp_f,
     affineCotangentComparison_f, tildeCotangentRestriction_f]
@@ -411,17 +411,17 @@ theorem affineCotangentComparison_restriction (e : U ≤ f ⁻¹ᵁ V) (e' : U' 
   refine (gammaCotangentComparison_restriction f hU hU' e e' hUle hVle j x).trans ?_
   exact (ConcreteCategory.congr_hom (gammaCotangentComparison_eq f hU' e' j)
     ((CommAlgCat.squareCotangentComplexMap.{u, u, u}
-      (affineRestrictionSquare f e e' hUle hVle)).f j x)).symm
+      (AlgebraicGeometry.Scheme.Hom.affineRestrictionSquare f e e' hUle hVle)).f j x)).symm
 
 /-- **Stacks 08T3, assertion 3, as sheaves**, in a single cohomological degree: the square
 commutes as an equality of maps of sheaves of `𝒪_{Spec 𝒪_X(U)}`-modules. -/
 theorem affineCotangentComparison_restriction_degree (e : U ≤ f ⁻¹ᵁ V) (e' : U' ≤ f ⁻¹ᵁ V')
     (hUle : U' ≤ U) (hVle : V' ≤ V) (j : ℤ) :
-    (affineCotangentComparison f hU e).f j ≫
+    (AlgebraicGeometry.Scheme.Hom.affineCotangentComparison f hU e).f j ≫
         (restrictedCotangentRestriction f hU hU' hUle).f j =
       (tildeCotangentRestriction f e e' hUle hVle).f j ≫
         (Scheme.Modules.pushforward (specRestriction hUle)).map
-          ((affineCotangentComparison f hU' e').f j) :=
+          ((AlgebraicGeometry.Scheme.Hom.affineCotangentComparison f hU' e').f j) :=
   congrArg (fun k => HomologicalComplex.Hom.f k j)
     (affineCotangentComparison_restriction f hU hU' e e' hUle hVle)
 

@@ -48,12 +48,13 @@ the two spellings of `λ` (in `CoherentSituation.relativeSquareIdealMap_thickeni
 * [Stacks Project, Tag 0CYE](https://stacks.math.columbia.edu/tag/0CYE)
 -/
 
+namespace Stacks
 attribute [local instance 10000] AlgebraicGeometry.Space.modules_abelian
 attribute [local instance] AlgebraicGeometry.Space.modules_enoughInjectives
 
 @[expose] public noncomputable section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits Deformation.Artin
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.CategoryTheory.Limits Deformation.Artin
 open Stacks.Sheaves.ToposPushforward (pushforwardCommRingFunctor)
 
 attribute [local instance 2000] CategoryTheory.instHasWeakSheafifyOfHasSheafify
@@ -226,3 +227,4 @@ theorem surjective_squareZeroModuleThickeningHom_ringHom {M N : SiteModule A B} 
 end AlgebraicGeometry.Space.CoherentSituation
 
 end
+end Stacks

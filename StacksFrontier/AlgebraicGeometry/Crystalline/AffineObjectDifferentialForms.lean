@@ -71,9 +71,10 @@ instead of a search, and that check is immediate.
 * [Stacks Project, Tag 07J4](https://stacks.math.columbia.edu/tag/07J4)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory AlgebraicGeometry Opposite
+open _root_.CategoryTheory _root_.AlgebraicGeometry Opposite
 
 universe u
 
@@ -165,3 +166,4 @@ end GlobalCrystallineSituation
 end Crystalline
 
 end
+end Stacks

@@ -62,21 +62,23 @@ families (Stacks 0E74 with Stacks 0D3D).
 * [Stacks Project, Tag 0DSQ](https://stacks.math.columbia.edu/tag/0DSQ)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.Opposite
 
 universe u w
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 variable (B : BigFppfSite.{u}) (hZ : B.Contains integerBase)
 
 /-- `Spec(ℤ)` is terminal among the schemes of the site, with the terminal maps of
 `AlgebraicGeometry.schemeOverIntegers`. -/
 def siteIntegerBaseIsTerminal : IsTerminal (B.obj hZ) :=
-  IsTerminal.ofUniqueHom (fun Y => ObjectProperty.homMk (specULiftZIsTerminal.from Y.obj))
-    (fun _ _ => ObjectProperty.hom_ext _ (specULiftZIsTerminal.hom_ext _ _))
+  IsTerminal.ofUniqueHom (fun Y => ObjectProperty.homMk (AlgebraicGeometry.specULiftZIsTerminal.from Y.obj))
+    (fun _ _ => ObjectProperty.hom_ext _ (AlgebraicGeometry.specULiftZIsTerminal.hom_ext _ _))
 
 /-- Forgetting the polarization (Stacks 0D3Y) is a functor over the big fppf site of `Spec(ℤ)`,
 the site being read through `AlgebraicGeometry.polarizedSliceProjection`. -/
@@ -153,7 +155,7 @@ private theorem obj_pol_eq_base (F : CurveFamily B hZ) (hF : IsStableCurveFamily
 theorem isCanonical_pullbackFiber {U : BigFppfOver B integerBase hZ} (a : (𝒫).Fiber U)
     {F : CurveFamily B hZ} (hF : IsStableCurveFamily B hZ F) (ha : a.val = σ.pol F hF)
     {V : BigFppfOver B integerBase hZ} (g : V ⟶ U) :
-    σ.IsCanonical (Functor.pullbackFiber (𝒫) a g).val := by
+    σ.IsCanonical (CategoryTheory.Functor.pullbackFiber (𝒫) a g).val := by
   have hFU : F.base = U := (σ.obj_pol_eq_base F hF).symm.trans (ha ▸ a.property)
   subst hFU
   obtain ⟨F', φ, hb, hφ⟩ := CurveFamily.exists_hom_baseMap_eq F g
@@ -171,7 +173,7 @@ theorem isCanonical_pullbackFiber {U : BigFppfOver B integerBase hZ} (a : (𝒫)
     infer_instance
   rw [Category.id_comp, Category.comp_id, hφ, eqToHom_refl, Category.id_comp] at hr
   have hp : (𝒫).IsHomLift g ψ :=
-    Functor.isHomLift_of_isHomLift_map_of_comp_eq
+    CategoryTheory.Functor.isHomLift_of_isHomLift_map_of_comp_eq
       (forgetPolarization_comp_cartesianProperFlatProjection B hZ) _ ψ hr
   have hp' : (𝒫).IsHomLift g (ψ ≫ eqToHom ha.symm) := by
     rw [IsHomLift.eqToHom_comp_lift_iff]
@@ -187,11 +189,11 @@ attribute [local instance] locallySmall_curveFamily
 
 /-- Forgetting the polarization is a fibred 1-morphism. -/
 theorem isFibredOneMorphism_forgetPolarization :
-    (𝒫).IsFibredOneMorphism (𝒮) (forgetPolarization B) :=
+    (CategoryTheory.Functor.IsFibredOneMorphism (𝒫) (𝒮) (forgetPolarization B)) :=
   { comp_eq := forgetPolarization_comp_cartesianProperFlatProjection B hZ
     map_isStronglyCartesian := fun f _ _ φ _ => by
       have : (𝒮).IsHomLift f ((forgetPolarization B).map φ) :=
-        Functor.isHomLift_map_of_comp_eq (p := 𝒫)
+        CategoryTheory.Functor.isHomLift_map_of_comp_eq (p := 𝒫)
           (forgetPolarization_comp_cartesianProperFlatProjection B hZ) f φ
       exact (cartesianProperFlatProjection_isFiberedInGroupoids B integerBase hZ
         ).isStronglyCartesian_homLift f ((forgetPolarization B).map φ) }
@@ -208,12 +210,12 @@ instance : (curvesSmall B hZ).val.p.IsFibered :=
 
 /-- The inclusion of the small model of the stack of curves is a fibred 1-morphism. -/
 theorem isFibredOneMorphism_curvesSmallToCartesianProperFlat :
-    (curvesSmall B hZ).val.p.IsFibredOneMorphism (𝒮)
-      (curvesSmallToCartesianProperFlat (B := B) (hZ := hZ)) :=
+    (CategoryTheory.Functor.IsFibredOneMorphism (curvesSmall B hZ).val.p (𝒮)
+      (curvesSmallToCartesianProperFlat (B := B) (hZ := hZ))) :=
   { comp_eq := rfl
     map_isStronglyCartesian := fun f _ _ φ _ => by
       have : (𝒮).IsHomLift f ((curvesSmallToCartesianProperFlat (B := B) (hZ := hZ)).map φ) :=
-        Functor.isHomLift_map_of_comp_eq (p := (curvesSmall B hZ).val.p) (q := 𝒮)
+        CategoryTheory.Functor.isHomLift_map_of_comp_eq (p := (curvesSmall B hZ).val.p) (q := 𝒮)
           (G := curvesSmallToCartesianProperFlat (B := B) (hZ := hZ)) rfl f φ
       exact (cartesianProperFlatProjection_isFiberedInGroupoids B integerBase hZ
         ).isStronglyCartesian_homLift f
@@ -227,7 +229,7 @@ def fiberIso {U : BigFppfOver B integerBase hZ} (F : CurveFamily B hZ)
     (h₂ : (𝒮).obj ((curvesToCartesianProperFlat B hZ).obj F) = U) :
     (Functor.Fiber.mk h₁ : (𝒮).Fiber U) ≅ Functor.Fiber.mk h₂ := by
   subst hU
-  exact Functor.Fiber.isoMk (σ.iso F hF) (σ.isHomLift_iso F hF)
+  exact CategoryTheory.Functor.Fiber.isoMk (σ.iso F hF) (σ.isHomLift_iso F hF)
 
 include σ in
 /-- **The isomorphism spaces of stable objects of the small model of the stack of curves are
@@ -241,7 +243,7 @@ theorem isQuasiCompact_relocalizeToYoneda_isomSpace
     {U : BigFppfOver B integerBase hZ} (y₁ y₂ : (curvesSmall B hZ).val.p.Fiber U)
     (h₁ : IsStableCurveFamily B hZ (ShrinkHoms.fromShrinkHoms y₁.val : CurveFamily B hZ))
     (h₂ : IsStableCurveFamily B hZ (ShrinkHoms.fromShrinkHoms y₂.val : CurveFamily B hZ)) :
-    Space.IsQuasiCompact B integerBase hZ (OverShriek.relocalizeToYoneda U.hom
+    Space.IsQuasiCompact B integerBase hZ (CategoryTheory.OverShriek.relocalizeToYoneda U.hom
       (Stack.isomSpace B integerBase hZ (curvesSmall B hZ) U y₁ y₂)) := by
   let F₁ : CurveFamily B hZ := ShrinkHoms.fromShrinkHoms y₁.val
   let F₂ : CurveFamily B hZ := ShrinkHoms.fromShrinkHoms y₂.val
@@ -263,7 +265,7 @@ theorem isQuasiCompact_relocalizeToYoneda_isomSpace
   have : (curvesSmallToCartesianProperFlat (B := B) (hZ := hZ)).Faithful := hff.faithful
   let M₃ := @asIso _ _ _ _ (Stack.liftedMorPresheafMap.{_, _, _, _, _, u + 1} hC y₁ y₂)
     (Stack.isIso_liftedMorPresheafMap.{_, _, _, _, _, u + 1} hC y₁ y₂)
-  let e := Functor.morPresheafFiberIso (𝒮) (σ.fiberIso F₁ h₁ hU₁ hp₁ y₁.property)
+  let e := CategoryTheory.Functor.morPresheafFiberIso (𝒮) (σ.fiberIso F₁ h₁ hU₁ hp₁ y₁.property)
     (σ.fiberIso F₂ h₂ hU₂ hp₂ y₂.property)
   let α := M₁ ≫ e.hom ≫ M₃.inv
   have hα : ∀ g, Function.Surjective (α.app g) := by
@@ -276,12 +278,12 @@ theorem isQuasiCompact_relocalizeToYoneda_isomSpace
       ((e ≪≫ M₃.symm).app g).toEquiv.surjective
     rw [NatTrans.comp_app]
     exact h2.comp h1
-  let α₀ : (𝒫).morPresheaf a₁ a₂ ⟶ (curvesSmall B hZ).val.p.morPresheaf y₁ y₂ :=
+  let α₀ : (CategoryTheory.Functor.morPresheaf (𝒫) a₁ a₂) ⟶ (CategoryTheory.Functor.morPresheaf (curvesSmall B hZ).val.p y₁ y₂) :=
     { app := fun g => ↾fun x => ((α.app g) (ULift.up x)).down
       naturality := fun g g' f => by
         ext x
         have := congrArg ULift.down (NatTrans.naturality_apply α f
-          (show ((𝒫).morPresheaf a₁ a₂ ⋙ uliftFunctor.{u + 1}).obj g from ULift.up x))
+          (show ((CategoryTheory.Functor.morPresheaf (𝒫) a₁ a₂) ⋙ uliftFunctor.{u + 1}).obj g from ULift.up x))
         exact this }
   have hα₀ : ∀ g, Function.Surjective (α₀.app g) := fun g x => by
     obtain ⟨z, hz⟩ := hα g (ULift.up x)
@@ -368,3 +370,4 @@ theorem isSeparated_moduliStableCurvesOfGenus_of_stableCurvesPolarization (g : �
 end AlgebraicGeometry
 
 end
+end Stacks

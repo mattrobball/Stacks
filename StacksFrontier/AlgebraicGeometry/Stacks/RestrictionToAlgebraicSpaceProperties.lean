@@ -30,19 +30,21 @@ proves item (11) of Stacks 0GQS and collects all its items in one statement.
 * [Stacks Project, Tag 0GQS](https://stacks.math.columbia.edu/tag/0GQS)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsLocallyBijective
 attribute [local instance] AlgebraicGeometry.Stack.AlgebraicStacks.additive_qcohSpaceRestriction
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits MonoidalCategory
+open _root_.CategoryTheory _root_.CategoryTheory.Limits MonoidalCategory
 
 namespace AlgebraicGeometry.Stack.AlgebraicStacks
+open scoped _root_.AlgebraicGeometry
 
 universe u w
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
   (𝒳 : AlgebraicStacks.{u, w} B S hS)
   (U : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u) (hU : IsAlgebraicSpace B S hS U)
   (f : algebraicSpaceStack.{u, w} B S hS U hU ⟶ 𝒳)
@@ -60,7 +62,7 @@ theorem acyclic_iff_acyclic_qcohSpaceRestriction (hf : AlgebraicStacks.IsFlat B 
   have := preservesFiniteLimits_qcohSpaceRestriction_of_isFlat B S hS 𝒳 U hU f hf
   have := preservesFiniteColimits_qcohSpaceRestriction B S hS 𝒳 U hU f
   let := Space.abelian_quasicoherentSheaves_algebraicSpace B S hS ⟨U, hU⟩
-  refine (Functor.acyclic_mapHomologicalComplex_iff (qcohSpaceRestriction B S hS 𝒳 U hU f)
+  refine (CategoryTheory.Functor.acyclic_mapHomologicalComplex_iff (qcohSpaceRestriction B S hS 𝒳 U hU f)
     (fun G hG => ?_) _ K).symm
   exact isZero_of_isParasitic B S hS 𝒳 G
     (isParasitic_of_isZero_lqcohFbcSpaceRestriction_obj B S hS 𝒳 U hU f hf hsurj
@@ -107,7 +109,7 @@ theorem spaceRestriction_properties :
     exactFunctor _ _ (lqcohFbcSpaceRestriction B S hS 𝒳 U hU f) ∧
     -- (4)
     PreservesFiniteColimits (qcohSpaceRestriction B S hS 𝒳 U hU f) ∧
-    (∃ (B' : BigFppfSite.{u}) (S' : Scheme.{u}) (hS' : B'.Contains S')
+    (∃ (B' : BigFppfSite.{u}) (S' : AlgebraicGeometry.Scheme.{u}) (hS' : B'.Contains S')
       (𝒳' : AlgebraicStacks.{u, w} B' S' hS') (U' : (BigFppfOver B' S' hS')ᵒᵖ ⥤ Type u)
       (hU' : IsAlgebraicSpace B' S' hS' U') (f' : algebraicSpaceStack.{u, w} B' S' hS' U' hU' ⟶ 𝒳'),
       ¬ PreservesFiniteLimits (qcohSpaceRestriction B' S' hS' 𝒳' U' hU' f')) ∧
@@ -161,7 +163,7 @@ theorem spaceRestriction_properties :
     -- (12)
     (AlgebraicStacks.IsFlat B S hS f →
       ∀ (F G : _root_.SheafOfModules.{u} (FlatFppf.ambientRingStructureSheaf B S hS 𝒳)),
-        F.IsQuasicoherentOnSite →
+        (SheafOfModules.IsQuasicoherentOnSite F) →
         Nonempty (spaceChartRestriction B S hS 𝒳 U hU f
             (FlatFppf.coheratorInternalHom B S hS 𝒳 F G) ≅
           Space.smallEtaleInternalHomSmall B S hS U hU (spaceChartRestriction B S hS 𝒳 U hU f F)
@@ -192,3 +194,4 @@ end Statement
 end AlgebraicGeometry.Stack.AlgebraicStacks
 
 end
+end Stacks

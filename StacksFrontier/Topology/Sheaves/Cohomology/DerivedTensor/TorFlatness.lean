@@ -179,14 +179,14 @@ vanishing in every degree outside an interval and so cannot isolate one degree: 
 of an interval of integers is never a single point. Both are the same two steps —
 `isZero_iff_forall_isZero_stalkFunctor_obj` (Tag 01AG) and the commutation of an exact functor
 with the homology of the derived category. -/
-theorem isZero_homologyFunctor_obj_iff_forall_stalk
+theorem _root_.Stacks.AlgebraicGeometry.SheafOfModules.isZero_homologyFunctor_obj_iff_forall_stalk
     (E : DerivedCategory (_root_.SheafOfModules.{u} O)) (i : ℤ) :
     IsZero ((DerivedCategory.homologyFunctor (_root_.SheafOfModules.{u} O) i).obj E) ↔
       ∀ x : X, IsZero ((DerivedCategory.homologyFunctor _ i).obj
-        ((stalkFunctor O x).mapDerivedCategory.obj E)) := by
-  rw [isZero_iff_forall_isZero_stalkFunctor_obj]
+        ((Stacks.AlgebraicGeometry.SheafOfModules.stalkFunctor O x).mapDerivedCategory.obj E)) := by
+  rw [Stacks.AlgebraicGeometry.SheafOfModules.isZero_iff_forall_isZero_stalkFunctor_obj]
   exact forall_congr' fun x =>
-    (Iso.isZero_iff (((stalkFunctor O x).mapDerivedCategoryHomologyIso i).app E)).symm
+    (Iso.isZero_iff (((Stacks.CategoryTheory.Functor.mapDerivedCategoryHomologyIso (Stacks.AlgebraicGeometry.SheafOfModules.stalkFunctor O x) i)).app E)).symm
 
 end SingleDegree
 
@@ -198,7 +198,7 @@ stalk of `R ⋙ forget₂`, one by the `CommRingCat`-valued stalk of `R` — on 
 abelian group. They correspond under `SemilinearStalk.commStalkRingEquiv`
 (`AlgebraicGeometry.SheafOfModules.commStalk_smul_eq`), so flatness over one is flatness over
 the other. -/
-theorem flat_stalk_ringCat_iff_commRingCat {X : TopCat.{u}}
+theorem _root_.Stacks.AlgebraicGeometry.SheafOfModules.flat_stalk_ringCat_iff_commRingCat {X : TopCat.{u}}
     (R : TopCat.Presheaf CommRingCat.{u} X)
     (M : _root_.PresheafOfModules.{u} (R ⋙ forget₂ CommRingCat.{u} RingCat.{u})) (x : X) :
     Module.Flat (TopCat.Presheaf.stalk (C := RingCat.{u})
@@ -206,10 +206,10 @@ theorem flat_stalk_ringCat_iff_commRingCat {X : TopCat.{u}}
         (TopCat.Presheaf.stalk (C := AddCommGrpCat.{u}) M.presheaf x) ↔
       Module.Flat (TopCat.Presheaf.stalk (C := CommRingCat.{u}) R x)
         (TopCat.Presheaf.stalk (C := AddCommGrpCat.{u}) M.presheaf x) := by
-  refine ⟨fun _ => ?_, fun _ => isFlat_of_ringEquiv (SemilinearStalk.commStalkRingEquiv R x)
-    (fun a m => (commStalk_smul_eq R x M a m).symm)⟩
-  refine isFlat_of_ringEquiv (SemilinearStalk.commStalkRingEquiv R x).symm (fun a m => ?_)
-  rw [← commStalk_smul_eq R x M ((SemilinearStalk.commStalkRingEquiv R x).symm a) m,
+  refine ⟨fun _ => ?_, fun _ => Stacks.AlgebraicGeometry.SheafOfModules.isFlat_of_ringEquiv (Stacks.SemilinearStalk.commStalkRingEquiv R x)
+    (fun a m => (Stacks.AlgebraicGeometry.SheafOfModules.commStalk_smul_eq R x M a m).symm)⟩
+  refine Stacks.AlgebraicGeometry.SheafOfModules.isFlat_of_ringEquiv (Stacks.SemilinearStalk.commStalkRingEquiv R x).symm (fun a m => ?_)
+  rw [← Stacks.AlgebraicGeometry.SheafOfModules.commStalk_smul_eq R x M ((Stacks.SemilinearStalk.commStalkRingEquiv R x).symm a) m,
     RingEquiv.apply_symm_apply]
 
 end AlgebraicGeometry.SheafOfModules
@@ -332,7 +332,7 @@ end Stacks.SheafOfModules.DerivedTensorStalk
 
 namespace Stacks.Cohomology
 
-open _root_.StrictlyPerfect AlgebraicGeometry
+open _root_.Stacks.StrictlyPerfect _root_.AlgebraicGeometry
 open Stacks.SheafOfModules.DerivedTensorStalk
 
 variable (X : AlgebraicGeometry.RingedSpace.{u, u}) [HasDerivedCategory.{d} (OXMod.{u, u} X)]

@@ -117,16 +117,18 @@ additive subgroup; the collapse of the span is then `Submodule.span_le` against 
 
 @[expose] public section
 
-open CategoryTheory Opposite
+namespace Stacks
+open _root_.CategoryTheory Opposite
 
 universe v v₁ v₂ u₁ u₂ u
 
 namespace PresheafOfModules
+open scoped _root_.PresheafOfModules
 
 variable {C : Type u₁} [Category.{v₁} C] {D : Type u₂} [Category.{v₂} D]
   {F : C ⥤ D} {R : Dᵒᵖ ⥤ RingCat.{u}} {S : Cᵒᵖ ⥤ RingCat.{u}} (φ : S ⟶ F.op ⋙ R)
   {P : PresheafOfModules.{v} S} {Q : PresheafOfModules.{v} R}
-  (ψ : P ⟶ (pushforward.{v} φ).obj Q)
+  (ψ : P ⟶ (_root_.PresheafOfModules.pushforward.{v} φ).obj Q)
 
 /-! ### The generators over an object in the image of `F` -/
 
@@ -138,7 +140,7 @@ generating set of `PresheafOfModules.generatedSubmodule` uses. -/
 theorem appₛₗ_restrictₛₗ {X Y : Cᵒᵖ} (t : X ⟶ Y) (s : P.obj X) :
     appₛₗ φ ψ Y (P.restrictₛₗ t s) = Q.restrictₛₗ (F.op.map t) (appₛₗ φ ψ X s) := by
   rw [appₛₗ_apply, appₛₗ_apply]
-  exact naturality_apply ψ t s
+  exact _root_.PresheafOfModules.naturality_apply ψ t s
 
 /-- **Over an object in the image of a full functor of sites, every generator of the image of the
 transpose is already a value of `ψ`.**  A generator over `F(X₀)` is the restriction along some
@@ -159,7 +161,7 @@ theorem pushforwardGenerators_subset_range_appₛₗ [F.Full] (X₀ : Cᵒᵖ) :
 
 /-! ### The image of the transpose over an object in the image of `F` -/
 
-variable [(pushforward.{v} φ).IsRightAdjoint]
+variable [(_root_.PresheafOfModules.pushforward.{v} φ).IsRightAdjoint]
 
 /-- **The image of the transpose `ψ^♯` over `F(X₀)` is exactly the image of `ψ` over `X₀`**, for a
 full functor of sites `F` and a `φ.app X₀` surjective on sections.
@@ -173,7 +175,7 @@ the proof of [Stacks, Tag 07JN] performs when it calls the surjectivity of `c_f`
 `f`-map equivalent. -/
 theorem range_homEquivSymm_app_eq_range_appₛₗ [F.Full] {X₀ : Cᵒᵖ}
     (hφ : Function.Surjective (φ.app X₀).hom) :
-    Set.range ((((pullbackPushforwardAdjunction.{v} φ).homEquiv P Q).symm ψ).app
+    Set.range ((((_root_.PresheafOfModules.pullbackPushforwardAdjunction.{v} φ).homEquiv P Q).symm ψ).app
         (op (F.obj X₀.unop))).hom = Set.range (appₛₗ φ ψ X₀) := by
   have : RingHomSurjective (φ.app X₀).hom := ⟨hφ⟩
   refine Set.Subset.antisymm ?_ ?_
@@ -190,9 +192,9 @@ theorem range_homEquivSymm_app_eq_range_appₛₗ [F.Full] {X₀ : Cᵒᵖ}
 form of `range_homEquivSymm_app_eq_range_appₛₗ`. -/
 theorem exists_appₛₗ_eq_homEquivSymm_app [F.Full] {X₀ : Cᵒᵖ}
     (hφ : Function.Surjective (φ.app X₀).hom)
-    (t : ((pullback.{v} φ).obj P).obj (op (F.obj X₀.unop))) :
+    (t : ((_root_.PresheafOfModules.pullback.{v} φ).obj P).obj (op (F.obj X₀.unop))) :
     ∃ s : P.obj X₀, appₛₗ φ ψ X₀ s =
-      ((((pullbackPushforwardAdjunction.{v} φ).homEquiv P Q).symm ψ).app
+      ((((_root_.PresheafOfModules.pullbackPushforwardAdjunction.{v} φ).homEquiv P Q).symm ψ).app
         (op (F.obj X₀.unop))).hom t := by
   exact (range_homEquivSymm_app_eq_range_appₛₗ φ ψ hφ).subset (Set.mem_range_self t)
 
@@ -208,7 +210,7 @@ commutative rings. -/
 theorem surjective_appₛₗ_of_surjective_homEquivSymm_app [F.Full] {X₀ : Cᵒᵖ}
     (hφ : Function.Surjective (φ.app X₀).hom)
     (hc : Function.Surjective
-      ((((pullbackPushforwardAdjunction.{v} φ).homEquiv P Q).symm ψ).app
+      ((((_root_.PresheafOfModules.pullbackPushforwardAdjunction.{v} φ).homEquiv P Q).symm ψ).app
         (op (F.obj X₀.unop))).hom) :
     Function.Surjective (appₛₗ φ ψ X₀) := by
   intro y
@@ -221,7 +223,7 @@ all: every value of `ψ` over `X₀` is a value of `ψ^♯` over `F(X₀)`, by
 theorem surjective_homEquivSymm_app_of_surjective_appₛₗ {X₀ : Cᵒᵖ}
     (hψ : Function.Surjective (appₛₗ φ ψ X₀)) :
     Function.Surjective
-      ((((pullbackPushforwardAdjunction.{v} φ).homEquiv P Q).symm ψ).app
+      ((((_root_.PresheafOfModules.pullbackPushforwardAdjunction.{v} φ).homEquiv P Q).symm ψ).app
         (op (F.obj X₀.unop))).hom := by
   intro y
   obtain ⟨s, rfl⟩ := hψ y
@@ -242,9 +244,9 @@ sieve on `F(U)` is a `J`-covering sieve on `U`, and the sieve so obtained from t
 theorem isLocallySurjective_of_isLocallySurjective_homEquivSymm [F.Full]
     (J : GrothendieckTopology C) (K : GrothendieckTopology D) [F.IsCocontinuous J K]
     (hφ : ∀ X : Cᵒᵖ, Function.Surjective (φ.app X).hom)
-    (hc : Presheaf.IsLocallySurjective K ((toPresheaf R).map
-      ((((pullbackPushforwardAdjunction.{v} φ).homEquiv P Q).symm ψ)))) :
-    Presheaf.IsLocallySurjective J ((toPresheaf S).map ψ) where
+    (hc : Presheaf.IsLocallySurjective K ((_root_.PresheafOfModules.toPresheaf R).map
+      ((((_root_.PresheafOfModules.pullbackPushforwardAdjunction.{v} φ).homEquiv P Q).symm ψ)))) :
+    Presheaf.IsLocallySurjective J ((_root_.PresheafOfModules.toPresheaf S).map ψ) where
   imageSieve_mem {U} s := by
     refine J.superset_covering ?_ (F.cover_lift J K
       (hc.imageSieve_mem (U := F.obj U) s))
@@ -253,3 +255,4 @@ theorem isLocallySurjective_of_isLocallySurjective_homEquivSymm [F.Full]
     exact ⟨n, hn.trans ht⟩
 
 end PresheafOfModules
+end Stacks

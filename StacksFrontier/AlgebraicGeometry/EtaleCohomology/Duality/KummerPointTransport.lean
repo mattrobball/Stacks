@@ -37,7 +37,7 @@ section ExtMap
 theorem extMap_sandwich {C D : Type*} [Category C] [Abelian C] [Category D] [Abelian D] [HasExt C]
     [HasExt D] {L : C ⥤ D} {R : D ⥤ C} (adj : L ⊣ R) [L.Additive] [PreservesFiniteLimits L]
     [PreservesFiniteColimits L] {A A' : C} {B : D} {X : C} (u : A' ⟶ A) (v : X ⟶ R.obj B) {m : ℕ}
-    (y : Ext A X m) :
+    (y : CategoryTheory.Abelian.Ext A X m) :
     Stacks.ExtAdjunction.extMap adj A' B m (sandwich u v m y) =
       (Ext.mk₀ (L.map u)).comp
         (Stacks.ExtAdjunction.extMap adj A B m (y.comp (Ext.mk₀ v) (add_zero m))) (zero_add m) := by
@@ -48,7 +48,7 @@ theorem extMap_sandwich {C D : Type*} [Category C] [Abelian C] [Category D] [Abe
 theorem extMap_smul_zmod {N : ℕ} [NeZero N] {C D : Type*} [Category C] [Abelian C] [Category D]
     [Abelian D] [HasExt C] [HasExt D] [Linear (ZMod N) C] [Linear (ZMod N) D] {L : C ⥤ D}
     {R : D ⥤ C} (adj : L ⊣ R) [L.Additive] [PreservesFiniteLimits L] [PreservesFiniteColimits L]
-    {A : C} {B : D} {m : ℕ} (c : ZMod N) (y : Ext A (R.obj B) m) :
+    {A : C} {B : D} {m : ℕ} (c : ZMod N) (y : CategoryTheory.Abelian.Ext A (R.obj B) m) :
     Stacks.ExtAdjunction.extMap adj A B m (c • y) =
       c • Stacks.ExtAdjunction.extMap adj A B m y := by
   rw [← ZMod.natCast_zmod_val c, Nat.cast_smul_eq_nsmul, Nat.cast_smul_eq_nsmul, map_nsmul]
@@ -75,7 +75,7 @@ private theorem transport_unit_extMap_adj {C D : Type*} [Category C] [Abelian C]
     [Abelian D] [HasExt C] [HasExt D] [EnoughInjectives C] {L : C ⥤ D} {R : D ⥤ C} (adj : L ⊣ R)
     [L.Additive] [PreservesFiniteLimits L] [PreservesFiniteColimits L] [R.Additive]
     [PreservesFiniteLimits R] [PreservesFiniteColimits R] {A : C} {B : D} {m : ℕ}
-    (y : Ext A (R.obj B) m) :
+    (y : CategoryTheory.Abelian.Ext A (R.obj B) m) :
     transport R (adj.unit.app A) (𝟙 _) m (Stacks.ExtAdjunction.extMap adj A B m y) = y := by
   rw [transport_apply, sandwich_apply, Ext.comp_mk₀_id]
   exact unit_comp_mapExactFunctor_extMap adj A B m y
@@ -85,7 +85,7 @@ include adj adj' θ in
 `c : F O ⟶ O'`, the transport of the image of `x` under `L ⊣ R` is the image under `L' ⊣ R'` of
 the transport of `x` along `G`, through the comparison `θ` of the restrictions. -/
 theorem transport_extMap {P : CU} {P' : CU'} {O : CY} {O' : CY'} [IsIso (adj.unit.app P)]
-    (e : L'.obj P' ⟶ F.obj (L.obj P)) (c : F.obj O ⟶ O') {m : ℕ} (x : Ext P (R.obj O) m) :
+    (e : L'.obj P' ⟶ F.obj (L.obj P)) (c : F.obj O ⟶ O') {m : ℕ} (x : CategoryTheory.Abelian.Ext P (R.obj O) m) :
     transport F e c m (Stacks.ExtAdjunction.extMap adj P O m x) =
       Stacks.ExtAdjunction.extMap adj' P' O' m
         (transport G ((adj'.unit.app P' ≫ R'.map e ≫ θ.inv.app (L.obj P)) ≫
@@ -99,7 +99,7 @@ theorem transport_extMap {P : CU} {P' : CU'} {O : CY} {O' : CY'} [IsIso (adj.uni
     rw [h]
   have hstep : ∀ (P₀ : P' ⟶ (R ⋙ G).obj (L.obj P)) (Q₀ : (R ⋙ G).obj O ⟶ R'.obj O')
       (a₂ : P' ⟶ G.obj P) (b₂ : G.obj (R.obj O) ⟶ R'.obj O')
-      (_ : a₂ ≫ G.map (adj.unit.app P) = P₀) (_ : b₂ = Q₀) (y : Ext (L.obj P) O m),
+      (_ : a₂ ≫ G.map (adj.unit.app P) = P₀) (_ : b₂ = Q₀) (y : CategoryTheory.Abelian.Ext (L.obj P) O m),
       transport (R ⋙ G) P₀ Q₀ m y =
         transport G a₂ b₂ m (transport R (adj.unit.app P) (𝟙 _) m y) := by
     intro P₀ Q₀ a₂ b₂ h₁ h₂ y
@@ -145,7 +145,7 @@ theorem transport_pointClass {N : ℕ} [NeZero N] [Linear (ZMod N) CU'] [Linear 
     (e : L'.obj P' ≅ F.obj (L.obj P)) (cY : ΛY' ≅ F.obj ΛY) (cU : ΛU' ≅ G.obj ΛU)
     (rn : R.obj ΛY ≅ ΛU) (rn' : R'.obj ΛY' ≅ ΛU') (eP : P' ≅ G.obj P)
     (u : ΛU ⟶ P) (u' : ΛU' ⟶ P') (hu : u' ≫ eP.hom = cU.hom ≫ G.map u)
-    {m : ℕ} (γ : Ext P ΛU m) (γ' : Ext P' ΛU' m) (s : ℕ)
+    {m : ℕ} (γ : CategoryTheory.Abelian.Ext P ΛU m) (γ' : CategoryTheory.Abelian.Ext P' ΛU' m) (s : ℕ)
     (hγ : transport G eP.hom cU.inv m γ = s • γ')
     (hscal : ∀ w : ΛU' ⟶ ΛU', ∃ c : ZMod N, w = c • 𝟙 _)
     (z : ΛY ⟶ L.obj P) (hz : R.map z = rn.hom ≫ u ≫ adj.unit.app P) :

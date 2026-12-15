@@ -75,7 +75,7 @@ noncomputable def paramEquiv :
 
 /-- `paramEquiv` sends the class of `x_i` to the constant `x_i`. -/
 theorem paramEquiv_lciMk_X (i : Fin n) :
-    paramEquiv h f σ (lciMk _ _ (X i)) = MvPolynomial.C (lciMk h f (X i)) := by
+    paramEquiv h f σ (lciMk _ _ (_root_.MvPolynomial.X i)) = MvPolynomial.C (lciMk h f (_root_.MvPolynomial.X i)) := by
   let : Algebra (localizedCompleteIntersection S n h f)
       (localizedCompleteIntersection (MvPolynomial σ S) n (paramH h σ) (paramF f σ)) :=
     (localizedCompleteIntersectionMap S (MvPolynomial σ S) n h f).toRingHom.toAlgebra
@@ -85,10 +85,10 @@ theorem paramEquiv_lciMk_X (i : Fin n) :
     IsScalarTower.of_algebraMap_eq fun r ↦
       ((localizedCompleteIntersectionMap S (MvPolynomial σ S) n h f).commutes r).symm
   have := isPushout_localizedCompleteIntersection S (MvPolynomial σ S) n h f
-  have hX : lciMk (paramH h σ) (paramF f σ) (X i) =
-      algebraMap (localizedCompleteIntersection S n h f) _ (lciMk h f (X i)) := by
+  have hX : lciMk (paramH h σ) (paramF f σ) (_root_.MvPolynomial.X i) =
+      algebraMap (localizedCompleteIntersection S n h f) _ (lciMk h f (_root_.MvPolynomial.X i)) := by
     change _ = localizedCompleteIntersectionMap S (MvPolynomial σ S) n h f
-      (algebraMap (MvPolynomial (Fin n) S) _ (X i))
+      (algebraMap (MvPolynomial (Fin n) S) _ (_root_.MvPolynomial.X i))
     rw [localizedCompleteIntersectionMap_algebraMap, MvPolynomial.map_X]
     rfl
   rw [paramEquiv, AlgEquiv.trans_apply, hX, Algebra.IsPushout.equiv_symm_algebraMap_right,
@@ -99,9 +99,9 @@ theorem paramEquiv_lciMk_X (i : Fin n) :
 classes of the variables. -/
 theorem paramEquiv_lciMk (p : MvPolynomial (Fin n) (MvPolynomial σ S)) :
     paramEquiv h f σ (lciMk _ _ p) =
-      aeval (fun i ↦ MvPolynomial.C (lciMk h f (X i))) p := by
+      aeval (fun i ↦ MvPolynomial.C (lciMk h f (_root_.MvPolynomial.X i))) p := by
   have : (paramEquiv h f σ).toAlgHom.comp (lciMk _ _) =
-      aeval (fun i ↦ MvPolynomial.C (lciMk h f (X i))) :=
+      aeval (fun i ↦ MvPolynomial.C (lciMk h f (_root_.MvPolynomial.X i))) :=
     MvPolynomial.algHom_ext fun i ↦ by
       rw [AlgHom.comp_apply, AlgEquiv.coe_toAlgHom, paramEquiv_lciMk_X, aeval_X]
   exact AlgHom.congr_fun this p

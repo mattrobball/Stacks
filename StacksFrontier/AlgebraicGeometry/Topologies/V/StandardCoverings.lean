@@ -48,7 +48,8 @@ the extension ring to the base.
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits AlgebraicGeometry
+namespace Stacks
+open _root_.CategoryTheory CategoryTheory.Limits AlgebraicGeometry
 
 universe u v w
 
@@ -180,3 +181,4 @@ public theorem isStandardVCovering_tfae {T : Scheme.{u}} [IsAffine T]
   tfae_finish
 
 end AlgebraicGeometry
+end Stacks

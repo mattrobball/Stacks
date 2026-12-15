@@ -46,19 +46,21 @@ hypothesis holds unconditionally at the small étale site.
 * [Stacks Project, Tag 03S3](https://stacks.math.columbia.edu/tag/03S3)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-! ### Inverse image along an étale morphism preserves injectives -/
 
 section Injectives
 
-variable (B : BigEtaleSite.{u}) (X : Scheme.{u}) (hX : B.Contains X) (V : SmallEtale B X hX)
+variable (B : BigEtaleSite.{u}) (X : AlgebraicGeometry.Scheme.{u}) (hX : B.Contains X) (V : SmallEtale B X hX)
 
 /-- **Restriction to the localized site at an object `V` of the small étale site preserves
 injective abelian sheaves.** This is
@@ -95,14 +97,14 @@ public theorem preservesInjectiveObjects_smallEtaleSheafPullback :
 end Injectives
 
 variable (B : BigEtaleSite.{u}) {Z X : B.Scheme} (i : Z ⟶ X)
-  [IsClosedImmersion (B.inclusion.map i)]
+  [AlgebraicGeometry.IsClosedImmersion (B.inclusion.map i)]
 
 /-- The open complement of a closed immersion, as an object of the small étale site of the
 ambient scheme: its structure morphism is the inclusion, which is étale because it is an open
 immersion. -/
 public def complementEtaleObj : SmallEtale B X.obj X.property :=
   ⟨Over.mk (closedComplementInclusion B i), by
-    change Etale (closedComplementOpen B i).ι
+    change AlgebraicGeometry.Etale (closedComplementOpen B i).ι
     infer_instance⟩
 
 /-- The functor `F ↦ j_*(F|_U)` of restriction to the open complement followed by direct
@@ -145,3 +147,4 @@ public instance complementRestrictPush_additive :
 end AlgebraicGeometry
 
 end
+end Stacks

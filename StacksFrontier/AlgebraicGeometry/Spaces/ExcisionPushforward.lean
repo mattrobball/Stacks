@@ -66,13 +66,15 @@ below needs.
 * [Stacks Project, Tag 0BGY](https://stacks.math.columbia.edu/tag/0BGY)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe v u u₁ v₁ w₁
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 /-! ### The subfunctor on which two morphisms of presheaves agree -/
 
@@ -113,7 +115,7 @@ end Equalizer
 
 section Operations
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-- Two pairs are equal as soon as their first components are and their second components are
 equal up to the resulting identification of types. -/
@@ -165,7 +167,7 @@ theorem RelativeMorphism.restrict_morphism_comp {Z X Q T T' : (BigFppfOver B S h
     (RelativeMorphism.restrict t p).morphism ≫ k =
       pullback.snd (RelativeMorphism.restrict t p).base z := by
   simp only [RelativeMorphism.restrict_morphism, RelativeMorphism.restrict_base,
-    Category.assoc, hp, pullback.map_snd, Category.comp_id]
+    Category.assoc, hp, CategoryTheory.Limits.pullback.map_snd, Category.comp_id]
 
 /-- Replace the second component of a pair by the tautological projection. -/
 noncomputable def RelativeMorphism.taut {Z X Q T : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
@@ -202,7 +204,7 @@ end Operations
 
 /-! ### The presheaf of pairs -/
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 variable {V W Y : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (f : V ⟶ W) (h : Y ⟶ V)
   (hV : IsAlgebraicSpace B S hS V) (hW : IsAlgebraicSpace B S hS W)
@@ -430,3 +432,4 @@ theorem excisionDesc_comp_excisionProj :
 end AlgebraicGeometry.Space
 
 end
+end Stacks

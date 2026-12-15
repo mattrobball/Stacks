@@ -60,14 +60,14 @@ theorem image_supportOfFamily_restrictedFamily
   have hcoeff (t : V) (y : fU.fiber t) :
       (β t : AlgebraicCycle (fU.fiber t) ℤ) y =
         (α (i t) : AlgebraicCycle (f.fiber (i t)) ℤ)
-          (restrictedFiberMap f fU j i h t y) :=
+          (AlgebraicGeometry.restrictedFiberMap f fU j i h t y) :=
     (restrictedFamily f fU j i h r α).property t y
   have htsupport (t : V) :
       tsupport (β t : AlgebraicCycle (fU.fiber t) ℤ) =
-        (restrictedFiberMap f fU j i h t) ⁻¹'
+        (AlgebraicGeometry.restrictedFiberMap f fU j i h t) ⁻¹'
           tsupport (α (i t) : AlgebraicCycle (f.fiber (i t)) ℤ) := by
-    let m := restrictedFiberMap f fU j i h t
-    have : IsOpenImmersion m := restrictedFiberMap_isOpenImmersion f fU j i h t
+    let m := AlgebraicGeometry.restrictedFiberMap f fU j i h t
+    have : IsOpenImmersion m := AlgebraicGeometry.restrictedFiberMap_isOpenImmersion f fU j i h t
     have hm : (β t : AlgebraicCycle (fU.fiber t) ℤ) =
         (α (i t) : AlgebraicCycle (f.fiber (i t)) ℤ) ∘ m :=
       funext (hcoeff t)
@@ -78,11 +78,11 @@ theorem image_supportOfFamily_restrictedFamily
   simp only [Set.mem_image, mem_supportOfFamily, Set.mem_range, Set.mem_inter_iff]
   constructor
   · rintro ⟨u, ⟨t, y, hy, hyu⟩, hux⟩
-    refine ⟨⟨u, hux⟩, ⟨i t, restrictedFiberMap f fU j i h t y, ?_, ?_⟩⟩
+    refine ⟨⟨u, hux⟩, ⟨i t, AlgebraicGeometry.restrictedFiberMap f fU j i h t y, ?_, ?_⟩⟩
     · rwa [htsupport t] at hy
-    · have hmap := congrArg (fun q : fU.fiber t ⟶ X => q y) (restrictedFiberMap_fiberι
+    · have hmap := congrArg (fun q : fU.fiber t ⟶ X => q y) (AlgebraicGeometry.restrictedFiberMap_fiberι
         f fU j i h t)
-      change f.fiberι (i t) (restrictedFiberMap f fU j i h t y) = j (fU.fiberι t y) at hmap
+      change f.fiberι (i t) (AlgebraicGeometry.restrictedFiberMap f fU j i h t y) = j (fU.fiberι t y) at hmap
       exact hmap.trans ((congrArg j hyu).trans hux)
   · rintro ⟨⟨u, hux⟩, ⟨s, z, hz, hzx⟩⟩
     let t : V := fU u
@@ -99,15 +99,15 @@ theorem image_supportOfFamily_restrictedFamily
     subst s
     refine ⟨u, ⟨t, fU.asFiber u, ?_, ?_⟩, hux⟩
     · rw [htsupport t]
-      change restrictedFiberMap f fU j i h t (fU.asFiber u) ∈
+      change AlgebraicGeometry.restrictedFiberMap f fU j i h t (fU.asFiber u) ∈
         tsupport (α (i t) : AlgebraicCycle (f.fiber (i t)) ℤ)
-      have hz' : restrictedFiberMap f fU j i h t (fU.asFiber u) = z := by
+      have hz' : AlgebraicGeometry.restrictedFiberMap f fU j i h t (fU.asFiber u) = z := by
         apply (f.fiberι (i t)).isEmbedding.injective
         calc
-          f.fiberι (i t) (restrictedFiberMap f fU j i h t (fU.asFiber u)) =
+          f.fiberι (i t) (AlgebraicGeometry.restrictedFiberMap f fU j i h t (fU.asFiber u)) =
               j (fU.fiberι t (fU.asFiber u)) :=
             congrArg (fun q : fU.fiber t ⟶ X => q (fU.asFiber u))
-              (restrictedFiberMap_fiberι f fU j i h t)
+              (AlgebraicGeometry.restrictedFiberMap_fiberι f fU j i h t)
           _ = j u := by rw [Scheme.Hom.fiberι_asFiber]
           _ = f.fiberι (i t) z := hux.trans hzx.symm
       rwa [hz']

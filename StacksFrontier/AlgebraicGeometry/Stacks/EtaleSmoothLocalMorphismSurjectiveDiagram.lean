@@ -52,15 +52,17 @@ is that nothing else is missing: `P` and its étale-smooth locality play no role
 * [Stacks Project, Tag 0CIF](https://stacks.math.columbia.edu/tag/0CIF)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 universe u w
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **The diagram data of condition (2) of Stacks 0CIF, without the clause about `P`.** There is
 a 2-commutative square of algebraic spaces over `f` whose right-hand vertical 1-morphism is
@@ -80,9 +82,9 @@ abbrev HasSurjectiveEtaleSmoothDiagram
     (η : (associatedMap B S hS h).val ≫ b.hom ≅ a.hom ≫ f.hom),
       IsSurjective B S hS a ∧
       IsRelativelySmooth B S hS b.hom ∧
-      (∀ (Q : Bicategory.TwoCommSq b.hom f.hom)
-        (_hQ : Bicategory.IsTwoFibreProduct Q)
-        (k : Bicategory.TwoCommSq.PreHom
+      (∀ (Q : CategoryTheory.Bicategory.TwoCommSq b.hom f.hom)
+        (_hQ : CategoryTheory.Bicategory.IsTwoFibreProduct Q)
+        (k : CategoryTheory.Bicategory.TwoCommSq.PreHom
           (diagramCone B S hS f.hom a.hom b.hom h η) Q),
           IsRelativelyEtale B S hS k.hom)
 
@@ -125,3 +127,4 @@ theorem hasPropertyOnEveryEtaleSmoothDiagram_iff_some_of_hasSurjectiveEtaleSmoot
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

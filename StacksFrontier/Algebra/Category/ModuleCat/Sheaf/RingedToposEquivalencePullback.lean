@@ -62,7 +62,7 @@ needed anyway.
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits AlgebraicGeometry
+open CategoryTheory CategoryTheory.Limits _root_.Stacks.AlgebraicGeometry
 open Stacks.Sheaves.ToposPushforward Stacks.Sheaves.ToposPullback
 open Stacks.Sheaves.RingedToposModules
 
@@ -108,29 +108,29 @@ namespace Stacks.Sheaves.RingedToposModules
 
 universe w v u
 
-open CategoryTheory.Sheaf
+open _root_.CategoryTheory.Sheaf
 
 variable {C : Type u} [Category.{v} C] {J : GrothendieckTopology C}
   [J.HasSheafCompose (forget RingCat.{w})] [J.HasSheafCompose (forget AddCommGrpCat.{w})]
   {R : Sheaf J RingCat.{w}} {M N : SheafOfModules.{w} R}
-  (s : Sheaf.moduleSheaf R M ≅ Sheaf.moduleSheaf R N)
+  (s : CategoryTheory.Sheaf.moduleSheaf R M ≅ CategoryTheory.Sheaf.moduleSheaf R N)
 
 omit [J.HasSheafCompose (forget RingCat.{w})] in
 /-- If an isomorphism of the underlying sheaves of sets of two sheaves of modules is additive,
 so is its inverse. -/
 lemma moduleAddHom_inv_comm
-    (hadd : Sheaf.moduleAddHom R M ≫ s.hom = prod.map s.hom s.hom ≫ Sheaf.moduleAddHom R N) :
-    Sheaf.moduleAddHom R N ≫ s.inv = prod.map s.inv s.inv ≫ Sheaf.moduleAddHom R M := by
+    (hadd : CategoryTheory.Sheaf.moduleAddHom R M ≫ s.hom = prod.map s.hom s.hom ≫ CategoryTheory.Sheaf.moduleAddHom R N) :
+    CategoryTheory.Sheaf.moduleAddHom R N ≫ s.inv = prod.map s.inv s.inv ≫ CategoryTheory.Sheaf.moduleAddHom R M := by
   exact (CommSq.vert_inv (g := prod.mapIso s s) (h := s) ⟨hadd⟩).w
 
 /-- If an isomorphism of the underlying sheaves of sets of two sheaves of modules is compatible
 with the scalar multiplications, so is its inverse. -/
 lemma moduleSMulHom_inv_comm
-    (hsmul : Sheaf.moduleSMulHom R M ≫ s.hom =
-      prod.map (𝟙 (Sheaf.ringSheaf R)) s.hom ≫ Sheaf.moduleSMulHom R N) :
-    Sheaf.moduleSMulHom R N ≫ s.inv =
-      prod.map (𝟙 (Sheaf.ringSheaf R)) s.inv ≫ Sheaf.moduleSMulHom R M := by
-  exact (CommSq.vert_inv (g := prod.mapIso (Iso.refl (Sheaf.ringSheaf R)) s) (h := s)
+    (hsmul : CategoryTheory.Sheaf.moduleSMulHom R M ≫ s.hom =
+      prod.map (𝟙 (CategoryTheory.Sheaf.ringSheaf R)) s.hom ≫ CategoryTheory.Sheaf.moduleSMulHom R N) :
+    CategoryTheory.Sheaf.moduleSMulHom R N ≫ s.inv =
+      prod.map (𝟙 (CategoryTheory.Sheaf.ringSheaf R)) s.inv ≫ CategoryTheory.Sheaf.moduleSMulHom R M := by
+  exact (CommSq.vert_inv (g := prod.mapIso (Iso.refl (CategoryTheory.Sheaf.ringSheaf R)) s) (h := s)
     ⟨hsmul⟩).w
 
 /-- **An isomorphism of sheaves of modules from an isomorphism of the underlying sheaves of
@@ -138,25 +138,25 @@ sets.**  The two conditions are that it commutes with the addition maps and with
 scalar-multiplication maps; `Stacks.Sheaves.RingedToposModules.moduleAddHom_comp_iff` and
 `.moduleSMulHom_comp_iff` read them on sections. -/
 def isoOfSheafIso
-    (hadd : Sheaf.moduleAddHom R M ≫ s.hom = prod.map s.hom s.hom ≫ Sheaf.moduleAddHom R N)
-    (hsmul : Sheaf.moduleSMulHom R M ≫ s.hom =
-      prod.map (𝟙 (Sheaf.ringSheaf R)) s.hom ≫ Sheaf.moduleSMulHom R N) :
+    (hadd : CategoryTheory.Sheaf.moduleAddHom R M ≫ s.hom = prod.map s.hom s.hom ≫ CategoryTheory.Sheaf.moduleAddHom R N)
+    (hsmul : CategoryTheory.Sheaf.moduleSMulHom R M ≫ s.hom =
+      prod.map (𝟙 (CategoryTheory.Sheaf.ringSheaf R)) s.hom ≫ CategoryTheory.Sheaf.moduleSMulHom R N) :
     M ≅ N where
   hom := homEquivSubtype.symm ⟨s.hom, hadd, hsmul⟩
   inv := homEquivSubtype.symm
     ⟨s.inv, moduleAddHom_inv_comm s hadd, moduleSMulHom_inv_comm s hsmul⟩
   hom_inv_id := hom_ext_moduleSheafFunctor
-    (((Sheaf.moduleSheafFunctor R).map_comp _ _).trans
-      (s.hom_inv_id.trans ((Sheaf.moduleSheafFunctor R).map_id M).symm))
+    (((CategoryTheory.Sheaf.moduleSheafFunctor R).map_comp _ _).trans
+      (s.hom_inv_id.trans ((CategoryTheory.Sheaf.moduleSheafFunctor R).map_id M).symm))
   inv_hom_id := hom_ext_moduleSheafFunctor
-    (((Sheaf.moduleSheafFunctor R).map_comp _ _).trans
-      (s.inv_hom_id.trans ((Sheaf.moduleSheafFunctor R).map_id N).symm))
+    (((CategoryTheory.Sheaf.moduleSheafFunctor R).map_comp _ _).trans
+      (s.inv_hom_id.trans ((CategoryTheory.Sheaf.moduleSheafFunctor R).map_id N).symm))
 
 /-- The underlying morphism of sheaves of sets of
 `Stacks.Sheaves.RingedToposModules.isoOfSheafIso` is the morphism it was built from. -/
 @[simp]
 lemma moduleSheafFunctor_map_isoOfSheafIso_hom (hadd) (hsmul) :
-    (Sheaf.moduleSheafFunctor R).map (isoOfSheafIso s hadd hsmul).hom = s.hom := rfl
+    (CategoryTheory.Sheaf.moduleSheafFunctor R).map (isoOfSheafIso s hadd hsmul).hom = s.hom := rfl
 
 end Stacks.Sheaves.RingedToposModules
 
@@ -178,29 +178,29 @@ sets through a given isomorphism of the direct image with the identity functor.
 A `def` with an ascribed type: the two spellings of the codomain are definitionally equal, but
 not syntactically, and a rewrite in a goal mentioning both fails its motive check.  Ascribing
 the type makes the elaborator discharge the identification once, at default transparency. -/
-def pushforwardModulesSheafIso (k : RingedToposHom Y Y)
+def _root_.Stacks.AlgebraicGeometry.RingedToposHom.pushforwardModulesSheafIso (k : Stacks.AlgebraicGeometry.RingedToposHom Y Y)
     (e : 𝟭 Y.Topos ≅ k.toToposHom.pushforward)
     (M : SheafOfModules.{w} ((Stacks.SheafOfModules.Tensor.ringSheaf (J := Y.J)) Y.O)) :
-    Sheaf.moduleSheaf ((Stacks.SheafOfModules.Tensor.ringSheaf (J := Y.J)) Y.O) M ≅
-      Sheaf.moduleSheaf ((Stacks.SheafOfModules.Tensor.ringSheaf (J := Y.J)) Y.O)
-        ((pushforwardModules k).obj M) :=
-  e.app (Sheaf.moduleSheaf ((Stacks.SheafOfModules.Tensor.ringSheaf (J := Y.J)) Y.O) M)
+    Stacks.CategoryTheory.Sheaf.moduleSheaf ((Stacks.SheafOfModules.Tensor.ringSheaf (J := Y.J)) Y.O) M ≅
+      Stacks.CategoryTheory.Sheaf.moduleSheaf ((Stacks.SheafOfModules.Tensor.ringSheaf (J := Y.J)) Y.O)
+        ((Stacks.AlgebraicGeometry.RingedToposHom.pushforwardModules k).obj M) :=
+  e.app (Stacks.CategoryTheory.Sheaf.moduleSheaf ((Stacks.SheafOfModules.Tensor.ringSheaf (J := Y.J)) Y.O) M)
 
 section
 
-variable (k : RingedToposHom Y Y) (e : 𝟭 Y.Topos ≅ k.toToposHom.pushforward)
+variable (k : Stacks.AlgebraicGeometry.RingedToposHom Y Y) (e : 𝟭 Y.Topos ≅ k.toToposHom.pushforward)
   (M : SheafOfModules.{w} ((Stacks.SheafOfModules.Tensor.ringSheaf (J := Y.J)) Y.O))
 
 /-- The identification of the underlying sheaves of sets is additive: it is the transport
 along the isomorphism to the identity functor of the addition of `M`, which is
 `Stacks.Sheaves.ToposPullback.moduleAdd_map_aux'`. -/
-lemma moduleAddHom_comp_pushforwardModulesSheafIso_hom :
-    Sheaf.moduleAddHom ((Stacks.SheafOfModules.Tensor.ringSheaf (J := Y.J)) Y.O) M ≫
-        (pushforwardModulesSheafIso k e M).hom =
-      prod.map (pushforwardModulesSheafIso k e M).hom
-          (pushforwardModulesSheafIso k e M).hom ≫
-        Sheaf.moduleAddHom ((Stacks.SheafOfModules.Tensor.ringSheaf (J := Y.J)) Y.O)
-          ((pushforwardModules k).obj M) :=
+lemma _root_.Stacks.AlgebraicGeometry.RingedToposHom.moduleAddHom_comp_pushforwardModulesSheafIso_hom :
+    Stacks.CategoryTheory.Sheaf.moduleAddHom ((Stacks.SheafOfModules.Tensor.ringSheaf (J := Y.J)) Y.O) M ≫
+        (Stacks.AlgebraicGeometry.RingedToposHom.pushforwardModulesSheafIso k e M).hom =
+      prod.map (Stacks.AlgebraicGeometry.RingedToposHom.pushforwardModulesSheafIso k e M).hom
+          (Stacks.AlgebraicGeometry.RingedToposHom.pushforwardModulesSheafIso k e M).hom ≫
+        Stacks.CategoryTheory.Sheaf.moduleAddHom ((Stacks.SheafOfModules.Tensor.ringSheaf (J := Y.J)) Y.O)
+          ((Stacks.AlgebraicGeometry.RingedToposHom.pushforwardModules k).obj M) :=
   Stacks.CategoryTheory.binaryOp_comp_hom_app e _ _
     (moduleAdd_map_aux' Y.J k.toToposHom.pushforward
       ((Stacks.SheafOfModules.Tensor.ringSheaf (J := Y.J)) Y.O) M)
@@ -209,20 +209,20 @@ lemma moduleAddHom_comp_pushforwardModulesSheafIso_hom :
 multiplications.  The transport along the isomorphism to the identity functor carries the
 scalar along the same isomorphism, and the hypothesis `he` says that this is the structure map
 of the self-morphism, along which the direct image restricts its scalars. -/
-lemma moduleSMulHom_comp_pushforwardModulesSheafIso_hom
+lemma _root_.Stacks.AlgebraicGeometry.RingedToposHom.moduleSMulHom_comp_pushforwardModulesSheafIso_hom
     (he : Y.forgetRing.map k.fSharp = e.hom.app (Y.forgetRing.obj Y.O)) :
-    Sheaf.moduleSMulHom ((Stacks.SheafOfModules.Tensor.ringSheaf (J := Y.J)) Y.O) M ≫
-        (pushforwardModulesSheafIso k e M).hom =
-      prod.map (𝟙 (Sheaf.ringSheaf ((Stacks.SheafOfModules.Tensor.ringSheaf (J := Y.J)) Y.O)))
-          (pushforwardModulesSheafIso k e M).hom ≫
-        Sheaf.moduleSMulHom ((Stacks.SheafOfModules.Tensor.ringSheaf (J := Y.J)) Y.O)
-          ((pushforwardModules k).obj M) := by
-  have h₁ : Sheaf.moduleSMulHom ((Stacks.SheafOfModules.Tensor.ringSheaf (J := Y.J)) Y.O) M ≫
-        (pushforwardModulesSheafIso k e M).hom =
+    Stacks.CategoryTheory.Sheaf.moduleSMulHom ((Stacks.SheafOfModules.Tensor.ringSheaf (J := Y.J)) Y.O) M ≫
+        (Stacks.AlgebraicGeometry.RingedToposHom.pushforwardModulesSheafIso k e M).hom =
+      prod.map (𝟙 (Stacks.CategoryTheory.Sheaf.ringSheaf ((Stacks.SheafOfModules.Tensor.ringSheaf (J := Y.J)) Y.O)))
+          (Stacks.AlgebraicGeometry.RingedToposHom.pushforwardModulesSheafIso k e M).hom ≫
+        Stacks.CategoryTheory.Sheaf.moduleSMulHom ((Stacks.SheafOfModules.Tensor.ringSheaf (J := Y.J)) Y.O)
+          ((Stacks.AlgebraicGeometry.RingedToposHom.pushforwardModules k).obj M) := by
+  have h₁ : Stacks.CategoryTheory.Sheaf.moduleSMulHom ((Stacks.SheafOfModules.Tensor.ringSheaf (J := Y.J)) Y.O) M ≫
+        (Stacks.AlgebraicGeometry.RingedToposHom.pushforwardModulesSheafIso k e M).hom =
       prod.map
-          (e.hom.app (Sheaf.ringSheaf ((Stacks.SheafOfModules.Tensor.ringSheaf (J := Y.J)) Y.O)))
-          (pushforwardModulesSheafIso k e M).hom ≫
-        Sheaf.moduleSMulHom
+          (e.hom.app (Stacks.CategoryTheory.Sheaf.ringSheaf ((Stacks.SheafOfModules.Tensor.ringSheaf (J := Y.J)) Y.O)))
+          (Stacks.AlgebraicGeometry.RingedToposHom.pushforwardModulesSheafIso k e M).hom ≫
+        Stacks.CategoryTheory.Sheaf.moduleSMulHom
           (pullbackRingSheaf Y.J k.toToposHom.pushforward
             ((Stacks.SheafOfModules.Tensor.ringSheaf (J := Y.J)) Y.O))
           (pullbackModuleObj Y.J k.toToposHom.pushforward
@@ -230,75 +230,75 @@ lemma moduleSMulHom_comp_pushforwardModulesSheafIso_hom
     Stacks.CategoryTheory.binaryOp_comp_hom_app e _ _
       (moduleSMul_map_aux' Y.J k.toToposHom.pushforward
         ((Stacks.SheafOfModules.Tensor.ringSheaf (J := Y.J)) Y.O) M)
-  have h₂ : Sheaf.moduleSMulHom ((Stacks.SheafOfModules.Tensor.ringSheaf (J := Y.J)) Y.O)
-        ((pushforwardModules k).obj M) =
+  have h₂ : Stacks.CategoryTheory.Sheaf.moduleSMulHom ((Stacks.SheafOfModules.Tensor.ringSheaf (J := Y.J)) Y.O)
+        ((Stacks.AlgebraicGeometry.RingedToposHom.pushforwardModules k).obj M) =
       prod.map ((sheafCompose Y.J (forget RingCat.{w})).map k.fSharpRing)
-            (𝟙 (Sheaf.moduleSheaf ((Stacks.SheafOfModules.Tensor.ringSheaf (J := Y.J)) Y.O)
-              ((pushforwardModules k).obj M))) ≫
-          Sheaf.moduleSMulHom
+            (𝟙 (Stacks.CategoryTheory.Sheaf.moduleSheaf ((Stacks.SheafOfModules.Tensor.ringSheaf (J := Y.J)) Y.O)
+              ((Stacks.AlgebraicGeometry.RingedToposHom.pushforwardModules k).obj M))) ≫
+          Stacks.CategoryTheory.Sheaf.moduleSMulHom
             (pullbackRingSheaf Y.J k.toToposHom.pushforward
               ((Stacks.SheafOfModules.Tensor.ringSheaf (J := Y.J)) Y.O))
             (pullbackModuleObj Y.J k.toToposHom.pushforward
               ((Stacks.SheafOfModules.Tensor.ringSheaf (J := Y.J)) Y.O) M) :=
     Stacks.Sheaves.RingedToposModules.moduleSMulHom_restrictScalars _ _
   have h₃ : (sheafCompose Y.J (forget RingCat.{w})).map k.fSharpRing =
-      e.hom.app (Sheaf.ringSheaf ((Stacks.SheafOfModules.Tensor.ringSheaf (J := Y.J)) Y.O)) := he
+      e.hom.app (Stacks.CategoryTheory.Sheaf.ringSheaf ((Stacks.SheafOfModules.Tensor.ringSheaf (J := Y.J)) Y.O)) := he
   refine h₁.trans ?_
-  refine Eq.symm ((congrArg (fun m ↦ prod.map (𝟙 (Sheaf.ringSheaf
+  refine Eq.symm ((congrArg (fun m ↦ prod.map (𝟙 (Stacks.CategoryTheory.Sheaf.ringSheaf
     ((Stacks.SheafOfModules.Tensor.ringSheaf (J := Y.J)) Y.O)))
-      (pushforwardModulesSheafIso k e M).hom ≫ m) h₂).trans ?_)
+      (Stacks.AlgebraicGeometry.RingedToposHom.pushforwardModulesSheafIso k e M).hom ≫ m) h₂).trans ?_)
   refine (Category.assoc _ _ _).symm.trans ?_
-  refine (congrArg (fun m ↦ m ≫ Sheaf.moduleSMulHom
+  refine (congrArg (fun m ↦ m ≫ Stacks.CategoryTheory.Sheaf.moduleSMulHom
     (pullbackRingSheaf Y.J k.toToposHom.pushforward
       ((Stacks.SheafOfModules.Tensor.ringSheaf (J := Y.J)) Y.O))
     (pullbackModuleObj Y.J k.toToposHom.pushforward
       ((Stacks.SheafOfModules.Tensor.ringSheaf (J := Y.J)) Y.O) M))
     (Stacks.CategoryTheory.prodMap_id_comp_prodMap_id _ _)).trans ?_
-  exact congrArg (fun m ↦ prod.map m (pushforwardModulesSheafIso k e M).hom ≫
-    Sheaf.moduleSMulHom
+  exact congrArg (fun m ↦ prod.map m (Stacks.AlgebraicGeometry.RingedToposHom.pushforwardModulesSheafIso k e M).hom ≫
+    Stacks.CategoryTheory.Sheaf.moduleSMulHom
       (pullbackRingSheaf Y.J k.toToposHom.pushforward
         ((Stacks.SheafOfModules.Tensor.ringSheaf (J := Y.J)) Y.O))
       (pullbackModuleObj Y.J k.toToposHom.pushforward
         ((Stacks.SheafOfModules.Tensor.ringSheaf (J := Y.J)) Y.O) M)) h₃
 
 /-- **The direct image of a sheaf of modules along a round trip is the module itself.** -/
-def pushforwardModulesIsoIdApp
+def _root_.Stacks.AlgebraicGeometry.RingedToposHom.pushforwardModulesIsoIdApp
     (he : Y.forgetRing.map k.fSharp = e.hom.app (Y.forgetRing.obj Y.O)) :
-    M ≅ (pushforwardModules k).obj M :=
-  Stacks.Sheaves.RingedToposModules.isoOfSheafIso (pushforwardModulesSheafIso k e M)
-    (moduleAddHom_comp_pushforwardModulesSheafIso_hom k e M)
-    (moduleSMulHom_comp_pushforwardModulesSheafIso_hom k e M he)
+    M ≅ (Stacks.AlgebraicGeometry.RingedToposHom.pushforwardModules k).obj M :=
+  Stacks.Sheaves.RingedToposModules.isoOfSheafIso (Stacks.AlgebraicGeometry.RingedToposHom.pushforwardModulesSheafIso k e M)
+    (Stacks.AlgebraicGeometry.RingedToposHom.moduleAddHom_comp_pushforwardModulesSheafIso_hom k e M)
+    (Stacks.AlgebraicGeometry.RingedToposHom.moduleSMulHom_comp_pushforwardModulesSheafIso_hom k e M he)
 
 end
 
 /-- **The direct image of sheaves of modules along a round trip is the identity functor.**  Its
 components are `AlgebraicGeometry.RingedToposHom.pushforwardModulesIsoIdApp`, and naturality is
 the naturality of the given isomorphism of the underlying sheaves of sets. -/
-def pushforwardModulesIsoId (k : RingedToposHom Y Y)
+def _root_.Stacks.AlgebraicGeometry.RingedToposHom.pushforwardModulesIsoId (k : Stacks.AlgebraicGeometry.RingedToposHom Y Y)
     (e : 𝟭 Y.Topos ≅ k.toToposHom.pushforward)
     (he : Y.forgetRing.map k.fSharp = e.hom.app (Y.forgetRing.obj Y.O)) :
     𝟭 (SheafOfModules.{w} ((Stacks.SheafOfModules.Tensor.ringSheaf (J := Y.J)) Y.O)) ≅
-      pushforwardModules k :=
-  NatIso.ofComponents (fun M ↦ pushforwardModulesIsoIdApp k e M he) fun {M N} α ↦
+      Stacks.AlgebraicGeometry.RingedToposHom.pushforwardModules k :=
+  NatIso.ofComponents (fun M ↦ Stacks.AlgebraicGeometry.RingedToposHom.pushforwardModulesIsoIdApp k e M he) fun {M N} α ↦
     Stacks.Sheaves.RingedToposModules.hom_ext_moduleSheafFunctor (by
       rw [CategoryTheory.Functor.map_comp, CategoryTheory.Functor.map_comp,
-        moduleSheafFunctor_map_pushforwardModules_map]
+        Stacks.AlgebraicGeometry.RingedToposHom.moduleSheafFunctor_map_pushforwardModules_map]
       exact e.hom.naturality
-        ((Sheaf.moduleSheafFunctor
+        ((Stacks.CategoryTheory.Sheaf.moduleSheafFunctor
           ((Stacks.SheafOfModules.Tensor.ringSheaf (J := Y.J)) Y.O)).map α))
 
 /-- **The pullback of sheaves of modules along a round trip is the identity functor.**  The
 pullback is left adjoint to the direct image by Stacks 03D7, the direct image is the identity
 functor by `AlgebraicGeometry.RingedToposHom.pushforwardModulesIsoId`, and a left adjoint of
 the identity functor is the identity functor. -/
-def pullbackModulesIsoId [HasWeakSheafify Y.J AddCommGrpCat.{w}]
-    [Y.J.WEqualsLocallyBijective AddCommGrpCat.{w}] (k : RingedToposHom Y Y)
+def _root_.Stacks.AlgebraicGeometry.RingedToposHom.pullbackModulesIsoId [HasWeakSheafify Y.J AddCommGrpCat.{w}]
+    [Y.J.WEqualsLocallyBijective AddCommGrpCat.{w}] (k : Stacks.AlgebraicGeometry.RingedToposHom Y Y)
     (e : 𝟭 Y.Topos ≅ k.toToposHom.pushforward)
     (he : Y.forgetRing.map k.fSharp = e.hom.app (Y.forgetRing.obj Y.O)) :
     k.toModulesHom.pullbackModules ≅
       𝟭 (SheafOfModules.{w} (Stacks.SheafOfModules.Tensor.ringSheaf Y.O)) :=
   Adjunction.leftAdjointUniq
-    ((pullbackAdjPushforwardModules k).ofNatIsoRight (pushforwardModulesIsoId k e he).symm)
+    ((Stacks.AlgebraicGeometry.RingedToposHom.pullbackAdjPushforwardModules k).ofNatIsoRight (Stacks.AlgebraicGeometry.RingedToposHom.pushforwardModulesIsoId k e he).symm)
     Adjunction.id
 
 end SelfMorphism
@@ -319,7 +319,7 @@ ringed topoi is the identity functor, through the unit of `f⁻¹ ⊣ f_*`.
 
 Written at the spelling `f⁻¹ ⋙ f_*` rather than as the direct image of the composite: instance
 search for `IsIso` on the unit does not see through the latter. -/
-def inverseImageCompPushforwardIsoId (f : RingedToposHom X Y)
+def _root_.Stacks.AlgebraicGeometry.RingedToposHom.inverseImageCompPushforwardIsoId (f : Stacks.AlgebraicGeometry.RingedToposHom X Y)
     [f.toToposHom.pushforward.IsEquivalence] :
     𝟭 Y.Topos ≅ f.toToposHom.inverseImage ⋙ f.toToposHom.pushforward :=
   asIso f.toToposHom.adj.unit
@@ -329,12 +329,12 @@ its inverse returns the module.**  The round trip `Y ⟶ X ⟶ Y` has the unit o
 its direct image of sheaves of sets and, by
 `AlgebraicGeometry.RingedToposHom.forgetRing_map_comp_inverse_fSharp`, for its structure map
 as well. -/
-def pullbackModulesCompInverseIso (f : RingedToposHom X Y)
+def _root_.Stacks.AlgebraicGeometry.RingedToposHom.pullbackModulesCompInverseIso (f : Stacks.AlgebraicGeometry.RingedToposHom X Y)
     [f.toToposHom.pushforward.IsEquivalence] [IsIso f.fSharp] :
-    (f.comp (inverse f)).toModulesHom.pullbackModules ≅
+    (f.comp (Stacks.AlgebraicGeometry.RingedToposHom.inverse f)).toModulesHom.pullbackModules ≅
       𝟭 (SheafOfModules.{w'} (Stacks.SheafOfModules.Tensor.ringSheaf Y.O)) :=
-  pullbackModulesIsoId (f.comp (inverse f)) (inverseImageCompPushforwardIsoId f)
-    (forgetRing_map_comp_inverse_fSharp f)
+  Stacks.AlgebraicGeometry.RingedToposHom.pullbackModulesIsoId (f.comp (Stacks.AlgebraicGeometry.RingedToposHom.inverse f)) (Stacks.AlgebraicGeometry.RingedToposHom.inverseImageCompPushforwardIsoId f)
+    (Stacks.AlgebraicGeometry.RingedToposHom.forgetRing_map_comp_inverse_fSharp f)
 
 end Inverse
 

@@ -166,18 +166,18 @@ namespace AlgebraicGeometry.Space.AlgebraSheaf
 /-- The elements of `A` integral over a ring homomorphism `f : R →+* A`, as a subring of `A`.
 This is `integralClosure` for the algebra structure that `f` defines, forgotten to a subring,
 which is the form in which it is a candidate for the sections of a sheaf of rings. -/
-def integralSubringOfHom {R A : Type*} [CommRing R] [CommRing A] (f : R →+* A) : Subring A :=
+def _root_.Stacks.AlgebraicGeometry.Space.AlgebraSheaf.integralSubringOfHom {R A : Type*} [CommRing R] [CommRing A] (f : R →+* A) : Subring A :=
   letI := f.toAlgebra
   (integralClosure R A).toSubring
 
 /-- Membership in `integralSubringOfHom f` is integrality over `f`. -/
-theorem mem_integralSubringOfHom {R A : Type*} [CommRing R] [CommRing A] (f : R →+* A)
-    {x : A} : x ∈ integralSubringOfHom f ↔ f.IsIntegralElem x :=
+theorem _root_.Stacks.AlgebraicGeometry.Space.AlgebraSheaf.mem_integralSubringOfHom {R A : Type*} [CommRing R] [CommRing A] (f : R →+* A)
+    {x : A} : x ∈ Stacks.AlgebraicGeometry.Space.AlgebraSheaf.integralSubringOfHom f ↔ f.IsIntegralElem x :=
   let := f.toAlgebra
   Iff.rfl
 
 /-- A value of a ring homomorphism is integral over it: it is a root of `X - C r`. -/
-theorem isIntegralElem_apply {R A : Type*} [CommRing R] [CommRing A] (f : R →+* A) (r : R) :
+theorem _root_.Stacks.AlgebraicGeometry.Space.AlgebraSheaf.isIntegralElem_apply {R A : Type*} [CommRing R] [CommRing A] (f : R →+* A) (r : R) :
     f.IsIntegralElem (f r) :=
   ⟨Polynomial.X - Polynomial.C r, Polynomial.monic_X_sub_C r, by simp⟩
 
@@ -185,7 +185,7 @@ theorem isIntegralElem_apply {R A : Type*} [CommRing R] [CommRing A] (f : R →+
 coefficient map `f` to the coefficient map `g` through `ρ`, then it carries elements integral
 for `f` to elements integral for `g`.  The witnessing monic polynomial is the image of the
 given one under `ρ`. -/
-theorem isIntegralElem_map {R A R' A' : Type*} [CommRing R] [CommRing A] [CommRing R']
+theorem _root_.Stacks.AlgebraicGeometry.Space.AlgebraSheaf.isIntegralElem_map {R A R' A' : Type*} [CommRing R] [CommRing A] [CommRing R']
     [CommRing A'] {f : R →+* A} {g : R' →+* A'} (ρ : R →+* R') (σ : A →+* A')
     (hcomm : σ.comp f = g.comp ρ) {x : A} (hx : f.IsIntegralElem x) :
     g.IsIntegralElem (σ x) := by
@@ -195,50 +195,50 @@ theorem isIntegralElem_map {R A R' A' : Type*} [CommRing R] [CommRing A] [CommRi
 
 /-! ### The subpresheaf of integral sections -/
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
-    {F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} {hF : IsAlgebraicSpace B S hS F}
+variable {B : Stacks.AlgebraicGeometry.BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+    {F : (Stacks.AlgebraicGeometry.BigFppfOver B S hS)ᵒᵖ ⥤ Type u} {hF : Stacks.AlgebraicGeometry.IsAlgebraicSpace B S hS F}
 
 /-- The sections of an algebra sheaf, as a presheaf of types on the small étale site. -/
-abbrev sectionsPresheaf (A : AlgebraSheaf.{u, m} B S hS F hF) :
-    (SmallEtale B S hS F)ᵒᵖ ⥤ Type m :=
+abbrev _root_.Stacks.AlgebraicGeometry.Space.AlgebraSheaf.sectionsPresheaf (A : Stacks.AlgebraicGeometry.Space.AlgebraSheaf.{u, m} B S hS F hF) :
+    (Stacks.AlgebraicGeometry.Space.SmallEtale B S hS F)ᵒᵖ ⥤ Type m :=
   A.right.obj ⋙ CategoryTheory.forget CommRingCat.{m}
 
 /-- The sections of an algebra sheaf form a sheaf of types.  The forgetful functor from
 commutative rings composes with sheaves, so this is the sheaf condition of the underlying
 sheaf of rings read in types. -/
-theorem isSheaf_sectionsPresheaf (A : AlgebraSheaf.{u, m} B S hS F hF) :
-    Presieve.IsSheaf (SmallEtale.topology B S hS F) A.sectionsPresheaf :=
+theorem _root_.Stacks.AlgebraicGeometry.Space.AlgebraSheaf.isSheaf_sectionsPresheaf (A : Stacks.AlgebraicGeometry.Space.AlgebraSheaf.{u, m} B S hS F hF) :
+    Presieve.IsSheaf (Stacks.AlgebraicGeometry.Space.SmallEtale.topology B S hS F) A.sectionsPresheaf :=
   (isSheaf_iff_isSheaf_of_type _ _).1
-    ((sheafCompose (SmallEtale.topology B S hS F)
+    ((sheafCompose (Stacks.AlgebraicGeometry.Space.SmallEtale.topology B S hS F)
       (CategoryTheory.forget CommRingCat.{m})).obj A.right).property
 
 /-- The sections of an algebra sheaf over a chart that are integral over the structure sheaf,
 as a subring of the sections. -/
-def integralSections (A : AlgebraSheaf.{u, m} B S hS F hF) (U : (SmallEtale B S hS F)ᵒᵖ) :
+def _root_.Stacks.AlgebraicGeometry.Space.AlgebraSheaf.integralSections (A : Stacks.AlgebraicGeometry.Space.AlgebraSheaf.{u, m} B S hS F hF) (U : (Stacks.AlgebraicGeometry.Space.SmallEtale B S hS F)ᵒᵖ) :
     Subring (A.right.obj.obj U) :=
-  integralSubringOfHom (A.algebraMap U)
+  Stacks.AlgebraicGeometry.Space.AlgebraSheaf.integralSubringOfHom (A.algebraMap U)
 
 /-- Membership in the integral sections over a chart is integrality over the structure-algebra
 map of that chart. -/
-theorem mem_integralSections {A : AlgebraSheaf.{u, m} B S hS F hF}
-    {U : (SmallEtale B S hS F)ᵒᵖ} {a : A.right.obj.obj U} :
+theorem _root_.Stacks.AlgebraicGeometry.Space.AlgebraSheaf.mem_integralSections {A : Stacks.AlgebraicGeometry.Space.AlgebraSheaf.{u, m} B S hS F hF}
+    {U : (Stacks.AlgebraicGeometry.Space.SmallEtale B S hS F)ᵒᵖ} {a : A.right.obj.obj U} :
     a ∈ A.integralSections U ↔ (A.algebraMap U).IsIntegralElem a :=
-  mem_integralSubringOfHom _
+  Stacks.AlgebraicGeometry.Space.AlgebraSheaf.mem_integralSubringOfHom _
 
 /-- The restriction of an integral section along a morphism of charts is integral: the monic
 equation restricts, because the structure-algebra maps commute with restriction. -/
-theorem map_mem_integralSections (A : AlgebraSheaf.{u, m} B S hS F hF)
-    {U V : (SmallEtale B S hS F)ᵒᵖ} (i : U ⟶ V) {a : A.right.obj.obj U}
+theorem _root_.Stacks.AlgebraicGeometry.Space.AlgebraSheaf.map_mem_integralSections (A : Stacks.AlgebraicGeometry.Space.AlgebraSheaf.{u, m} B S hS F hF)
+    {U V : (Stacks.AlgebraicGeometry.Space.SmallEtale B S hS F)ᵒᵖ} (i : U ⟶ V) {a : A.right.obj.obj U}
     (ha : a ∈ A.integralSections U) :
     (A.right.obj.map i).hom a ∈ A.integralSections V := by
-  refine mem_integralSections.2 (isIntegralElem_map
-    (((structureSheaf B S hS F hF).obj.map i).hom) ((A.right.obj.map i).hom) ?_
-    (mem_integralSections.1 ha))
+  refine Stacks.AlgebraicGeometry.Space.AlgebraSheaf.mem_integralSections.2 (Stacks.AlgebraicGeometry.Space.AlgebraSheaf.isIntegralElem_map
+    (((Stacks.AlgebraicGeometry.Space.structureSheaf B S hS F hF).obj.map i).hom) ((A.right.obj.map i).hom) ?_
+    (Stacks.AlgebraicGeometry.Space.AlgebraSheaf.mem_integralSections.1 ha))
   exact RingHom.ext fun r => A.algebraMap_natural i r
 
 /-- The integral sections of an algebra sheaf, as a subpresheaf of its sections.  It is a
 subpresheaf of rings but not a subsheaf; see the implementation notes. -/
-def integralSubfunctor (A : AlgebraSheaf.{u, m} B S hS F hF) :
+def _root_.Stacks.AlgebraicGeometry.Space.AlgebraSheaf.integralSubfunctor (A : Stacks.AlgebraicGeometry.Space.AlgebraSheaf.{u, m} B S hS F hF) :
     Subfunctor A.sectionsPresheaf where
   obj U := {a : A.sectionsPresheaf.obj U | a ∈ A.integralSections U}
   map i a ha := by
@@ -246,14 +246,14 @@ def integralSubfunctor (A : AlgebraSheaf.{u, m} B S hS F hF) :
     exact A.map_mem_integralSections i ha
 
 /-- The sections of `integralSubfunctor` over a chart are the integral sections. -/
-theorem mem_integralSubfunctor_obj {A : AlgebraSheaf.{u, m} B S hS F hF}
-    {U : (SmallEtale B S hS F)ᵒᵖ} {a : A.right.obj.obj U} :
+theorem _root_.Stacks.AlgebraicGeometry.Space.AlgebraSheaf.mem_integralSubfunctor_obj {A : Stacks.AlgebraicGeometry.Space.AlgebraSheaf.{u, m} B S hS F hF}
+    {U : (Stacks.AlgebraicGeometry.Space.SmallEtale B S hS F)ᵒᵖ} {a : A.right.obj.obj U} :
     a ∈ A.integralSubfunctor.obj U ↔ a ∈ A.integralSections U := Iff.rfl
 
 /-- The sieve attached to a section by the subpresheaf of integral sections consists of the
 morphisms of charts along which the section restricts to an integral section. -/
-theorem sieveOfSection_integralSubfunctor_apply (A : AlgebraSheaf.{u, m} B S hS F hF)
-    {U : (SmallEtale B S hS F)ᵒᵖ} (a : A.right.obj.obj U) {V : SmallEtale B S hS F}
+theorem _root_.Stacks.AlgebraicGeometry.Space.AlgebraSheaf.sieveOfSection_integralSubfunctor_apply (A : Stacks.AlgebraicGeometry.Space.AlgebraSheaf.{u, m} B S hS F hF)
+    {U : (Stacks.AlgebraicGeometry.Space.SmallEtale B S hS F)ᵒᵖ} (a : A.right.obj.obj U) {V : Stacks.AlgebraicGeometry.Space.SmallEtale B S hS F}
     (i : V ⟶ unop U) :
     (A.integralSubfunctor.sieveOfSection a).arrows i ↔
       (A.right.obj.map i.op).hom a ∈ A.integralSections (op V) :=
@@ -264,68 +264,68 @@ theorem sieveOfSection_integralSubfunctor_apply (A : AlgebraSheaf.{u, m} B S hS 
 /-- The locally integral sections of an algebra sheaf over a chart: the sections that are
 integral over the structure sheaf on the members of some étale covering of the chart.  They
 form a subring, because two coverings of a chart have a common refinement. -/
-def locallyIntegralSections (A : AlgebraSheaf.{u, m} B S hS F hF)
-    (U : (SmallEtale B S hS F)ᵒᵖ) : Subring (A.right.obj.obj U) where
-  carrier := (A.integralSubfunctor.sheafify (SmallEtale.topology B S hS F)).obj U
-  one_mem' := A.integralSubfunctor.le_sheafify _ U (mem_integralSubfunctor_obj.2 (one_mem _))
-  zero_mem' := A.integralSubfunctor.le_sheafify _ U (mem_integralSubfunctor_obj.2 (zero_mem _))
+def _root_.Stacks.AlgebraicGeometry.Space.AlgebraSheaf.locallyIntegralSections (A : Stacks.AlgebraicGeometry.Space.AlgebraSheaf.{u, m} B S hS F hF)
+    (U : (Stacks.AlgebraicGeometry.Space.SmallEtale B S hS F)ᵒᵖ) : Subring (A.right.obj.obj U) where
+  carrier := (A.integralSubfunctor.sheafify (Stacks.AlgebraicGeometry.Space.SmallEtale.topology B S hS F)).obj U
+  one_mem' := A.integralSubfunctor.le_sheafify _ U (Stacks.AlgebraicGeometry.Space.AlgebraSheaf.mem_integralSubfunctor_obj.2 (one_mem _))
+  zero_mem' := A.integralSubfunctor.le_sheafify _ U (Stacks.AlgebraicGeometry.Space.AlgebraSheaf.mem_integralSubfunctor_obj.2 (zero_mem _))
   add_mem' {a b} ha hb := by
-    refine (SmallEtale.topology B S hS F).superset_covering ?_
-      ((SmallEtale.topology B S hS F).intersection_covering ha hb)
+    refine (Stacks.AlgebraicGeometry.Space.SmallEtale.topology B S hS F).superset_covering ?_
+      ((Stacks.AlgebraicGeometry.Space.SmallEtale.topology B S hS F).intersection_covering ha hb)
     intro V i hi
-    rw [sieveOfSection_integralSubfunctor_apply, map_add]
-    exact add_mem ((sieveOfSection_integralSubfunctor_apply A a i).1 hi.1)
-      ((sieveOfSection_integralSubfunctor_apply A b i).1 hi.2)
+    rw [Stacks.AlgebraicGeometry.Space.AlgebraSheaf.sieveOfSection_integralSubfunctor_apply, map_add]
+    exact add_mem ((Stacks.AlgebraicGeometry.Space.AlgebraSheaf.sieveOfSection_integralSubfunctor_apply A a i).1 hi.1)
+      ((Stacks.AlgebraicGeometry.Space.AlgebraSheaf.sieveOfSection_integralSubfunctor_apply A b i).1 hi.2)
   mul_mem' {a b} ha hb := by
-    refine (SmallEtale.topology B S hS F).superset_covering ?_
-      ((SmallEtale.topology B S hS F).intersection_covering ha hb)
+    refine (Stacks.AlgebraicGeometry.Space.SmallEtale.topology B S hS F).superset_covering ?_
+      ((Stacks.AlgebraicGeometry.Space.SmallEtale.topology B S hS F).intersection_covering ha hb)
     intro V i hi
-    rw [sieveOfSection_integralSubfunctor_apply, map_mul]
-    exact mul_mem ((sieveOfSection_integralSubfunctor_apply A a i).1 hi.1)
-      ((sieveOfSection_integralSubfunctor_apply A b i).1 hi.2)
+    rw [Stacks.AlgebraicGeometry.Space.AlgebraSheaf.sieveOfSection_integralSubfunctor_apply, map_mul]
+    exact mul_mem ((Stacks.AlgebraicGeometry.Space.AlgebraSheaf.sieveOfSection_integralSubfunctor_apply A a i).1 hi.1)
+      ((Stacks.AlgebraicGeometry.Space.AlgebraSheaf.sieveOfSection_integralSubfunctor_apply A b i).1 hi.2)
   neg_mem' {a} ha := by
-    refine (SmallEtale.topology B S hS F).superset_covering ?_ ha
+    refine (Stacks.AlgebraicGeometry.Space.SmallEtale.topology B S hS F).superset_covering ?_ ha
     intro V i hi
-    rw [sieveOfSection_integralSubfunctor_apply, map_neg]
-    exact neg_mem ((sieveOfSection_integralSubfunctor_apply A a i).1 hi)
+    rw [Stacks.AlgebraicGeometry.Space.AlgebraSheaf.sieveOfSection_integralSubfunctor_apply, map_neg]
+    exact neg_mem ((Stacks.AlgebraicGeometry.Space.AlgebraSheaf.sieveOfSection_integralSubfunctor_apply A a i).1 hi)
 
 /-- The locally integral sections over a chart are the sections of the sheafification of the
 subpresheaf of integral sections. -/
-theorem mem_locallyIntegralSections_iff_mem_sheafify
-    {A : AlgebraSheaf.{u, m} B S hS F hF}
-    {U : (SmallEtale B S hS F)ᵒᵖ} {a : A.right.obj.obj U} :
+theorem _root_.Stacks.AlgebraicGeometry.Space.AlgebraSheaf.mem_locallyIntegralSections_iff_mem_sheafify
+    {A : Stacks.AlgebraicGeometry.Space.AlgebraSheaf.{u, m} B S hS F hF}
+    {U : (Stacks.AlgebraicGeometry.Space.SmallEtale B S hS F)ᵒᵖ} {a : A.right.obj.obj U} :
     a ∈ A.locallyIntegralSections U ↔
-      a ∈ (A.integralSubfunctor.sheafify (SmallEtale.topology B S hS F)).obj U :=
+      a ∈ (A.integralSubfunctor.sheafify (Stacks.AlgebraicGeometry.Space.SmallEtale.topology B S hS F)).obj U :=
   Iff.rfl
 
 /-- A section is locally integral exactly when the morphisms of charts along which it restricts
 to an integral section form a covering sieve. -/
-theorem mem_locallyIntegralSections {A : AlgebraSheaf.{u, m} B S hS F hF}
-    {U : (SmallEtale B S hS F)ᵒᵖ} {a : A.right.obj.obj U} :
+theorem _root_.Stacks.AlgebraicGeometry.Space.AlgebraSheaf.mem_locallyIntegralSections {A : Stacks.AlgebraicGeometry.Space.AlgebraSheaf.{u, m} B S hS F hF}
+    {U : (Stacks.AlgebraicGeometry.Space.SmallEtale B S hS F)ᵒᵖ} {a : A.right.obj.obj U} :
     a ∈ A.locallyIntegralSections U ↔
-      A.integralSubfunctor.sieveOfSection a ∈ SmallEtale.topology B S hS F (unop U) :=
+      A.integralSubfunctor.sieveOfSection a ∈ Stacks.AlgebraicGeometry.Space.SmallEtale.topology B S hS F (unop U) :=
   Iff.rfl
 
 /-- An integral section is locally integral, the trivial sieve being a covering sieve. -/
-theorem integralSections_le_locallyIntegralSections
-    (A : AlgebraSheaf.{u, m} B S hS F hF) (U : (SmallEtale B S hS F)ᵒᵖ) :
+theorem _root_.Stacks.AlgebraicGeometry.Space.AlgebraSheaf.integralSections_le_locallyIntegralSections
+    (A : Stacks.AlgebraicGeometry.Space.AlgebraSheaf.{u, m} B S hS F hF) (U : (Stacks.AlgebraicGeometry.Space.SmallEtale B S hS F)ᵒᵖ) :
     A.integralSections U ≤ A.locallyIntegralSections U :=
-  fun _ ha => mem_locallyIntegralSections_iff_mem_sheafify.2
-    (A.integralSubfunctor.le_sheafify _ U (mem_integralSubfunctor_obj.2 ha))
+  fun _ ha => Stacks.AlgebraicGeometry.Space.AlgebraSheaf.mem_locallyIntegralSections_iff_mem_sheafify.2
+    (A.integralSubfunctor.le_sheafify _ U (Stacks.AlgebraicGeometry.Space.AlgebraSheaf.mem_integralSubfunctor_obj.2 ha))
 
 /-! ### The integral closure as an algebra sheaf -/
 
 /-- The presheaf of locally integral sections of an algebra sheaf, with the restriction maps
 of `A`. -/
-def integralClosurePresheaf (A : AlgebraSheaf.{u, m} B S hS F hF) :
-    (SmallEtale B S hS F)ᵒᵖ ⥤ CommRingCat.{m} where
+def _root_.Stacks.AlgebraicGeometry.Space.AlgebraSheaf.integralClosurePresheaf (A : Stacks.AlgebraicGeometry.Space.AlgebraSheaf.{u, m} B S hS F hF) :
+    (Stacks.AlgebraicGeometry.Space.SmallEtale B S hS F)ᵒᵖ ⥤ CommRingCat.{m} where
   obj U := CommRingCat.of (A.locallyIntegralSections U)
   map {U V} i := CommRingCat.ofHom
     (((A.right.obj.map i).hom.comp (A.locallyIntegralSections U).subtype).codRestrict
       (A.locallyIntegralSections V) fun a =>
-        mem_locallyIntegralSections_iff_mem_sheafify.2
-          ((A.integralSubfunctor.sheafify (SmallEtale.topology B S hS F)).map i
-            (mem_locallyIntegralSections_iff_mem_sheafify.1 a.property)))
+        Stacks.AlgebraicGeometry.Space.AlgebraSheaf.mem_locallyIntegralSections_iff_mem_sheafify.2
+          ((A.integralSubfunctor.sheafify (Stacks.AlgebraicGeometry.Space.SmallEtale.topology B S hS F)).map i
+            (Stacks.AlgebraicGeometry.Space.AlgebraSheaf.mem_locallyIntegralSections_iff_mem_sheafify.1 a.property)))
   map_id U := by
     ext a
     change (A.right.obj.map (𝟙 U)).hom a.val = a.val
@@ -338,8 +338,8 @@ def integralClosurePresheaf (A : AlgebraSheaf.{u, m} B S hS F hF) :
 
 /-- The presheaf of locally integral sections is a sheaf of commutative rings: in types it is
 the sheafification of the subpresheaf of integral sections inside the sheaf of all sections. -/
-theorem isSheaf_integralClosurePresheaf (A : AlgebraSheaf.{u, m} B S hS F hF) :
-    Presheaf.IsSheaf (SmallEtale.topology B S hS F) (integralClosurePresheaf A) := by
+theorem _root_.Stacks.AlgebraicGeometry.Space.AlgebraSheaf.isSheaf_integralClosurePresheaf (A : Stacks.AlgebraicGeometry.Space.AlgebraSheaf.{u, m} B S hS F hF) :
+    Presheaf.IsSheaf (Stacks.AlgebraicGeometry.Space.SmallEtale.topology B S hS F) (Stacks.AlgebraicGeometry.Space.AlgebraSheaf.integralClosurePresheaf A) := by
   refine Stacks.Sites.isSheaf_commRingCat_of_isSheaf_forget' _ _ ?_
   refine Presieve.isSheaf_iso _ (NatIso.ofComponents (fun U => Iso.refl _) ?_)
     (A.integralSubfunctor.sheafify_isSheaf A.isSheaf_sectionsPresheaf)
@@ -353,20 +353,20 @@ chart are the locally integral sections of `A`, and the structure-algebra map is
 This is the subalgebra of Stacks 0820 as data, which is what Stacks 0821 names; the two
 assertions the source makes about it are discussed in the implementation notes. -/
 @[stacks 0821 "the integral closure of the structure sheaf in an algebra"]
-def integralClosureSheaf (A : AlgebraSheaf.{u, m} B S hS F hF) :
-    AlgebraSheaf.{u, m} B S hS F hF where
-  right := ⟨integralClosurePresheaf A, isSheaf_integralClosurePresheaf A⟩
+def _root_.Stacks.AlgebraicGeometry.Space.AlgebraSheaf.integralClosureSheaf (A : Stacks.AlgebraicGeometry.Space.AlgebraSheaf.{u, m} B S hS F hF) :
+    Stacks.AlgebraicGeometry.Space.AlgebraSheaf.{u, m} B S hS F hF where
+  right := ⟨Stacks.AlgebraicGeometry.Space.AlgebraSheaf.integralClosurePresheaf A, Stacks.AlgebraicGeometry.Space.AlgebraSheaf.isSheaf_integralClosurePresheaf A⟩
   algebraMap U := (A.algebraMap U).codRestrict (A.locallyIntegralSections U)
     fun r => A.integralSections_le_locallyIntegralSections U
-      (mem_integralSections.2 (isIntegralElem_apply _ r))
+      (Stacks.AlgebraicGeometry.Space.AlgebraSheaf.mem_integralSections.2 (Stacks.AlgebraicGeometry.Space.AlgebraSheaf.isIntegralElem_apply _ r))
   algebraMap_natural i r := Subtype.ext (A.algebraMap_natural i r)
 
 /-- The inclusion of the integral closure into the algebra, as a morphism of algebra sheaves.
 On each chart it is the inclusion of the subring of locally integral sections.  It is what makes
 the integral closure a *subalgebra* of `A`, as Stacks 0821 names it. -/
 @[stacks 0821 "the inclusion exhibiting the integral closure as a subalgebra"]
-def integralClosureInclusion (A : AlgebraSheaf.{u, m} B S hS F hF) :
-    integralClosureSheaf A ⟶ A where
+def _root_.Stacks.AlgebraicGeometry.Space.AlgebraSheaf.integralClosureInclusion (A : Stacks.AlgebraicGeometry.Space.AlgebraSheaf.{u, m} B S hS F hF) :
+    Stacks.AlgebraicGeometry.Space.AlgebraSheaf.integralClosureSheaf A ⟶ A where
   right :=
     { hom :=
         { app := fun U => CommRingCat.ofHom (A.locallyIntegralSections U).subtype
@@ -375,33 +375,33 @@ def integralClosureInclusion (A : AlgebraSheaf.{u, m} B S hS F hF) :
 
 /-- The inclusion of the integral closure sends a section to its underlying section of `A`. -/
 @[simp]
-theorem integralClosureInclusion_right_app_apply (A : AlgebraSheaf.{u, m} B S hS F hF)
-    (U : (SmallEtale B S hS F)ᵒᵖ) (a : (integralClosureSheaf A).right.obj.obj U) :
-    (integralClosureInclusion A).right.hom.app U a = a.val :=
+theorem _root_.Stacks.AlgebraicGeometry.Space.AlgebraSheaf.integralClosureInclusion_right_app_apply (A : Stacks.AlgebraicGeometry.Space.AlgebraSheaf.{u, m} B S hS F hF)
+    (U : (Stacks.AlgebraicGeometry.Space.SmallEtale B S hS F)ᵒᵖ) (a : (Stacks.AlgebraicGeometry.Space.AlgebraSheaf.integralClosureSheaf A).right.obj.obj U) :
+    (Stacks.AlgebraicGeometry.Space.AlgebraSheaf.integralClosureInclusion A).right.hom.app U a = a.val :=
   rfl
 
 /-- The inclusion of the integral closure is injective on the sections over every chart. -/
-theorem integralClosureInclusion_app_injective (A : AlgebraSheaf.{u, m} B S hS F hF)
-    (U : (SmallEtale B S hS F)ᵒᵖ) :
-    Function.Injective (((integralClosureInclusion A).right.hom.app U).hom) :=
+theorem _root_.Stacks.AlgebraicGeometry.Space.AlgebraSheaf.integralClosureInclusion_app_injective (A : Stacks.AlgebraicGeometry.Space.AlgebraSheaf.{u, m} B S hS F hF)
+    (U : (Stacks.AlgebraicGeometry.Space.SmallEtale B S hS F)ᵒᵖ) :
+    Function.Injective (((Stacks.AlgebraicGeometry.Space.AlgebraSheaf.integralClosureInclusion A).right.hom.app U).hom) :=
   Subtype.val_injective
 
 /-- The inclusion of the integral closure is a monomorphism of the underlying sheaves of
 commutative rings: it is injective on sections, and the embedding of sheaves into presheaves
 reflects monomorphisms. -/
-instance mono_integralClosureInclusion_right (A : AlgebraSheaf.{u, m} B S hS F hF) :
-    Mono (integralClosureInclusion A).right := by
-  have : ∀ U : (SmallEtale B S hS F)ᵒᵖ,
-      Mono ((integralClosureInclusion A).right.hom.app U) := fun U =>
-    ConcreteCategory.mono_of_injective _ (integralClosureInclusion_app_injective A U)
-  exact (sheafToPresheaf (SmallEtale.topology B S hS F) CommRingCat.{m}).mono_of_mono_map
-    (NatTrans.mono_of_mono_app (integralClosureInclusion A).right.hom)
+instance _root_.Stacks.AlgebraicGeometry.Space.AlgebraSheaf.mono_integralClosureInclusion_right (A : Stacks.AlgebraicGeometry.Space.AlgebraSheaf.{u, m} B S hS F hF) :
+    Mono (Stacks.AlgebraicGeometry.Space.AlgebraSheaf.integralClosureInclusion A).right := by
+  have : ∀ U : (Stacks.AlgebraicGeometry.Space.SmallEtale B S hS F)ᵒᵖ,
+      Mono ((Stacks.AlgebraicGeometry.Space.AlgebraSheaf.integralClosureInclusion A).right.hom.app U) := fun U =>
+    ConcreteCategory.mono_of_injective _ (Stacks.AlgebraicGeometry.Space.AlgebraSheaf.integralClosureInclusion_app_injective A U)
+  exact (sheafToPresheaf (Stacks.AlgebraicGeometry.Space.SmallEtale.topology B S hS F) CommRingCat.{m}).mono_of_mono_map
+    (NatTrans.mono_of_mono_app (Stacks.AlgebraicGeometry.Space.AlgebraSheaf.integralClosureInclusion A).right.hom)
 
 /-- The sections of the integral closure over a chart are exactly the locally integral
 sections of the algebra. -/
-theorem range_integralClosureInclusion_app (A : AlgebraSheaf.{u, m} B S hS F hF)
-    (U : (SmallEtale B S hS F)ᵒᵖ) :
-    Set.range (((integralClosureInclusion A).right.hom.app U).hom) =
+theorem _root_.Stacks.AlgebraicGeometry.Space.AlgebraSheaf.range_integralClosureInclusion_app (A : Stacks.AlgebraicGeometry.Space.AlgebraSheaf.{u, m} B S hS F hF)
+    (U : (Stacks.AlgebraicGeometry.Space.SmallEtale B S hS F)ᵒᵖ) :
+    Set.range (((Stacks.AlgebraicGeometry.Space.AlgebraSheaf.integralClosureInclusion A).right.hom.app U).hom) =
       (A.locallyIntegralSections U : Set _) :=
   Set.ext fun _ => ⟨fun ⟨b, hb⟩ => hb ▸ b.property, fun h => ⟨⟨_, h⟩, rfl⟩⟩
 
@@ -411,16 +411,16 @@ section of the algebra integral over the structure sheaf is a section of the int
 The integral closure is the sheafification of the integral sections, so this holds over every
 chart and needs no hypothesis.  It is the converse inclusion that is restricted to affine
 charts and is not available here. -/
-theorem integralClosure_le_range_integralClosureInclusion_app
-    (A : AlgebraSheaf.{u, m} B S hS F hF) (U : (SmallEtale B S hS F)ᵒᵖ) :
-    letI : Algebra ((structureSheaf B S hS F hF).obj.obj U) (A.right.obj.obj U) :=
+theorem _root_.Stacks.AlgebraicGeometry.Space.AlgebraSheaf.integralClosure_le_range_integralClosureInclusion_app
+    (A : Stacks.AlgebraicGeometry.Space.AlgebraSheaf.{u, m} B S hS F hF) (U : (Stacks.AlgebraicGeometry.Space.SmallEtale B S hS F)ᵒᵖ) :
+    letI : Algebra ((Stacks.AlgebraicGeometry.Space.structureSheaf B S hS F hF).obj.obj U) (A.right.obj.obj U) :=
       (A.algebraMap U).toAlgebra
-    (integralClosure ((structureSheaf B S hS F hF).obj.obj U) (A.right.obj.obj U) : Set _) ⊆
-      Set.range (((integralClosureInclusion A).right.hom.app U).hom) := by
+    (integralClosure ((Stacks.AlgebraicGeometry.Space.structureSheaf B S hS F hF).obj.obj U) (A.right.obj.obj U) : Set _) ⊆
+      Set.range (((Stacks.AlgebraicGeometry.Space.AlgebraSheaf.integralClosureInclusion A).right.hom.app U).hom) := by
   intro a ha
-  rw [range_integralClosureInclusion_app A U]
+  rw [Stacks.AlgebraicGeometry.Space.AlgebraSheaf.range_integralClosureInclusion_app A U]
   exact A.integralSections_le_locallyIntegralSections U
-    (mem_integralSections.2 ((mem_integralSubringOfHom _).1 ha))
+    (Stacks.AlgebraicGeometry.Space.AlgebraSheaf.mem_integralSections.2 ((Stacks.AlgebraicGeometry.Space.AlgebraSheaf.mem_integralSubringOfHom _).1 ha))
 
 /-! ### The assertion that remains -/
 
@@ -429,9 +429,9 @@ integral over the structure sheaf.
 
 This is the input to Stacks 0820 that this library cannot supply; the implementation notes
 record what discharging it needs. -/
-def IsIntegralLocalOnAffineCharts (A : AlgebraSheaf.{u, m} B S hS F hF) : Prop :=
-  ∀ U : SmallEtale B S hS F,
-    IsAffine ((SmallEtale.toOver B S hS F ⋙ BigFppfOver.toScheme B S hS).obj U) →
+def _root_.Stacks.AlgebraicGeometry.Space.AlgebraSheaf.IsIntegralLocalOnAffineCharts (A : Stacks.AlgebraicGeometry.Space.AlgebraSheaf.{u, m} B S hS F hF) : Prop :=
+  ∀ U : Stacks.AlgebraicGeometry.Space.SmallEtale B S hS F,
+    IsAffine ((Stacks.AlgebraicGeometry.Space.SmallEtale.toOver B S hS F ⋙ Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj U) →
       ∀ a : A.right.obj.obj (op U),
         a ∈ A.locallyIntegralSections (op U) → a ∈ A.integralSections (op U)
 
@@ -439,19 +439,19 @@ def IsIntegralLocalOnAffineCharts (A : AlgebraSheaf.{u, m} B S hS F hF) : Prop :
 `IsIntegralLocalOnAffineCharts`.  The sections of the integral closure over an affine étale
 chart are the integral closure of the ring of functions on the chart in the sections of the
 algebra over it. -/
-theorem range_integralClosureInclusion_app_eq_integralClosure
-    (A : AlgebraSheaf.{u, m} B S hS F hF) (h : A.IsIntegralLocalOnAffineCharts)
-    (U : SmallEtale B S hS F)
-    (hU : IsAffine ((SmallEtale.toOver B S hS F ⋙ BigFppfOver.toScheme B S hS).obj U)) :
-    letI : Algebra ((structureSheaf B S hS F hF).obj.obj (op U))
+theorem _root_.Stacks.AlgebraicGeometry.Space.AlgebraSheaf.range_integralClosureInclusion_app_eq_integralClosure
+    (A : Stacks.AlgebraicGeometry.Space.AlgebraSheaf.{u, m} B S hS F hF) (h : A.IsIntegralLocalOnAffineCharts)
+    (U : Stacks.AlgebraicGeometry.Space.SmallEtale B S hS F)
+    (hU : IsAffine ((Stacks.AlgebraicGeometry.Space.SmallEtale.toOver B S hS F ⋙ Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj U)) :
+    letI : Algebra ((Stacks.AlgebraicGeometry.Space.structureSheaf B S hS F hF).obj.obj (op U))
         (A.right.obj.obj (op U)) := (A.algebraMap (op U)).toAlgebra
-    Set.range (((integralClosureInclusion A).right.hom.app (op U)).hom) =
-      (integralClosure ((structureSheaf B S hS F hF).obj.obj (op U))
+    Set.range (((Stacks.AlgebraicGeometry.Space.AlgebraSheaf.integralClosureInclusion A).right.hom.app (op U)).hom) =
+      (integralClosure ((Stacks.AlgebraicGeometry.Space.structureSheaf B S hS F hF).obj.obj (op U))
         (A.right.obj.obj (op U)) : Set _) := by
-  refine le_antisymm ?_ (integralClosure_le_range_integralClosureInclusion_app A (op U))
-  rw [range_integralClosureInclusion_app A (op U)]
+  refine le_antisymm ?_ (Stacks.AlgebraicGeometry.Space.AlgebraSheaf.integralClosure_le_range_integralClosureInclusion_app A (op U))
+  rw [Stacks.AlgebraicGeometry.Space.AlgebraSheaf.range_integralClosureInclusion_app A (op U)]
   intro a ha
-  exact (mem_integralSubringOfHom _).2 (mem_integralSections.1 (h U hU a ha))
+  exact (Stacks.AlgebraicGeometry.Space.AlgebraSheaf.mem_integralSubringOfHom _).2 (Stacks.AlgebraicGeometry.Space.AlgebraSheaf.mem_integralSections.1 (h U hU a ha))
 
 end AlgebraicGeometry.Space.AlgebraSheaf
 

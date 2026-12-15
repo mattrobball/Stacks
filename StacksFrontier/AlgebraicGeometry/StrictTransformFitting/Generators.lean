@@ -65,11 +65,12 @@ Tag 07ZP lives in Chapter 28, and the full characterization is not needed here.
 * [Stacks Project, Tag 0CZP](https://stacks.math.columbia.edu/tag/0CZP)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits Opposite TopologicalSpace
-open AlgebraicGeometry.Scheme.Modules
-open scoped TensorProduct
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite _root_.TopologicalSpace
+open _root_.AlgebraicGeometry.Scheme.Modules
+open scoped _root_.TensorProduct
 
 universe u v
 
@@ -110,9 +111,9 @@ private lemma mem_supportedSectionsSubmodule_of_pow_smul_eq_zero
     {X : Scheme.{u}} (G : X.Modules) {Z : Set X} (U : X.Opens) (g : Γ(X, U))
     (hZ : Z ∩ (U : Set X) = X.zeroLocus (U := U) {g} ∩ (U : Set X))
     (m : Γ(G, U)) {n : ℕ} (hm : (g ^ n) • m = 0) :
-    m ∈ (supportedSectionsSubmodule Z G).toSubmodule.obj (op U) := by
+    m ∈ (AlgebraicGeometry.Scheme.Modules.supportedSectionsSubmodule Z G).toSubmodule.obj (op U) := by
   have hres := res_basicOpen_eq_zero_of_pow_smul_eq_zero G U g m hm
-  rw [mem_supportedSectionsSubmodule_iff]
+  rw [AlgebraicGeometry.Scheme.Modules.mem_supportedSectionsSubmodule_iff]
   intro x hx hxZ
   have hxV : x ∈ X.basicOpen g := by
     by_contra hmem
@@ -133,8 +134,8 @@ by its `f`-primary component has unit `k`th Fitting ideal. -/
 private lemma fittingIdeal_quotient_primaryComponent_eq_top
     {R M : Type*} [CommRing R] [AddCommGroup M] [Module R M]
     [Module.Finite R M] (k : ℕ) (f : R)
-    (hfit : _root_.fittingIdeal (R := R) (M := M) (k : ℤ) = Ideal.span {f}) :
-    _root_.fittingIdeal (R := R)
+    (hfit : Stacks.fittingIdeal (R := R) (M := M) (k : ℤ) = Ideal.span {f}) :
+    Stacks.fittingIdeal (R := R)
       (M := M ⧸ Ideal.primaryComponent M (Ideal.span {f})) (k : ℤ) = ⊤ := by
   by_contra htop
   obtain ⟨p, hpmax, hle⟩ := Ideal.exists_le_maximal _ htop
@@ -187,7 +188,7 @@ private def sectionsLinearMap {X : Scheme.{u}} {M N : X.Modules} (q : M ⟶ N)
     (U : X.affineOpens) : Γ(M, U.val) →ₗ[Γ(X, U.val)] Γ(N, U.val) where
   toFun := fun m => (q.val.app (op U.val)).hom m
   map_add' := fun a c => map_add _ a c
-  map_smul' := fun c a => map_smul _ c a
+  map_smul' := fun c a => _root_.map_smul _ c a
 
 /-- If a submodule `T` of the sections of `M` over an affine open dies in `N`, and the `k`-th
 Fitting ideal of the quotient by `T` is the unit ideal, then so is the `k`-th Fitting ideal of
@@ -198,8 +199,8 @@ private lemma fittingIdeal_sections_eq_top_of_le_ker {X : Scheme.{u}} {M N : X.M
     [Module.Finite Γ(X, U.val) Γ(N, U.val)]
     (T : Submodule Γ(X, U.val) Γ(M, U.val))
     (hT : T ≤ LinearMap.ker (sectionsLinearMap q U)) (k : ℕ)
-    (hTtop : _root_.fittingIdeal (R := Γ(X, U.val)) (M := Γ(M, U.val) ⧸ T) (k : ℤ) = ⊤) :
-    _root_.fittingIdeal (R := Γ(X, U.val)) (M := Γ(N, U.val)) (k : ℤ) = ⊤ := by
+    (hTtop : Stacks.fittingIdeal (R := Γ(X, U.val)) (M := Γ(M, U.val) ⧸ T) (k : ℤ) = ⊤) :
+    Stacks.fittingIdeal (R := Γ(X, U.val)) (M := Γ(N, U.val)) (k : ℤ) = ⊤ := by
   let q' := T.liftQ (sectionsLinearMap q U) hT
   have hq'surj : Function.Surjective q' := by
     intro m
@@ -249,7 +250,7 @@ private lemma isGeneratedByNear_strictTransform_sheaf
     exact IsRetrocompact_iff_isSpectralMap_subtypeVal.mpr
       (quasiCompact_iff_isSpectralMap.mp hqcW)
   have hsupqc : SheafOfModules.IsQuasicoherent.{u, u, u}
-      (supportedSectionsObj (Stacks.StrictTransform.exceptionalPreimage (𝟙 S) b E)
+      (AlgebraicGeometry.Scheme.Modules.supportedSectionsObj (Stacks.StrictTransform.exceptionalPreimage (𝟙 S) b E)
         ((Scheme.Modules.pullback (pullback.fst (𝟙 S) b)).obj F)) :=
     supportedSectionsSubmodule_isQuasicoherent _ hZ hZc _
   have hepi : Epi (Stacks.StrictTransform.π (𝟙 S) b E F) :=
@@ -282,7 +283,7 @@ private lemma isGeneratedByNear_strictTransform_sheaf
     ((Scheme.Modules.pullback (pullback.fst (𝟙 S) b)).obj F) U.val U.property
   have hQfin := moduleFinite_sections_on_affine
     (Stacks.StrictTransform.sheaf (𝟙 S) b E F) U.val U.property
-  have hfit : _root_.fittingIdeal
+  have hfit : Stacks.fittingIdeal
       (M := Γ((Scheme.Modules.pullback (pullback.fst (𝟙 S) b)).obj F, U.val)) (k : ℤ) =
       Ideal.span {g} := by
     rw [← fittingIdeal_ideal ((Scheme.Modules.pullback (pullback.fst (𝟙 S) b)).obj F)
@@ -306,19 +307,19 @@ private lemma isGeneratedByNear_strictTransform_sheaf
     rw [Submodule.mem_torsionBySet_iff] at hn
     have hpow : (g ^ n) • m = 0 :=
       hn ⟨g ^ n, Ideal.pow_mem_pow (Ideal.mem_span_singleton_self g) n⟩
-    have hm' : m ∈ (supportedSectionsSubmodule
+    have hm' : m ∈ (AlgebraicGeometry.Scheme.Modules.supportedSectionsSubmodule
         (Stacks.StrictTransform.exceptionalPreimage (𝟙 S) b E)
         ((Scheme.Modules.pullback (pullback.fst (𝟙 S) b)).obj F)).toSubmodule.obj (op U.val) :=
       mem_supportedSectionsSubmodule_of_pow_smul_eq_zero _ U.val g hZI m hpow
     exact congrArg (fun t :
-      (supportedSectionsObj (Stacks.StrictTransform.exceptionalPreimage (𝟙 S) b E)
+      (AlgebraicGeometry.Scheme.Modules.supportedSectionsObj (Stacks.StrictTransform.exceptionalPreimage (𝟙 S) b E)
         ((Scheme.Modules.pullback (pullback.fst (𝟙 S) b)).obj F)) ⟶
         Stacks.StrictTransform.sheaf (𝟙 S) b E F =>
         (t.val.app (op U.val)).hom ⟨m, hm'⟩)
-      (cokernel.condition (supportedSectionsι
+      (cokernel.condition (AlgebraicGeometry.Scheme.Modules.supportedSectionsι
         (Stacks.StrictTransform.exceptionalPreimage (𝟙 S) b E)
         ((Scheme.Modules.pullback (pullback.fst (𝟙 S) b)).obj F)))
-  have hfitQ : _root_.fittingIdeal
+  have hfitQ : Stacks.fittingIdeal
       (R := Γ(Stacks.StrictTransform.baseChange (𝟙 S) b, U.val))
       (M := Γ(Stacks.StrictTransform.sheaf (𝟙 S) b E F, U.val)) (k : ℤ) = ⊤ :=
     fittingIdeal_sections_eq_top_of_le_ker (Stacks.StrictTransform.π (𝟙 S) b E F) U T hTker k
@@ -346,3 +347,4 @@ theorem strictTransformSheaf_isGeneratedByNear
 end AlgebraicGeometry
 
 end
+end Stacks

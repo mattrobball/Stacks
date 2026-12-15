@@ -84,46 +84,48 @@ surjectivity, flatness, universal openness and affineness are those of an isomor
 * [Stacks Project, Tag 043W](https://stacks.math.columbia.edu/tag/043W)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 open GroupoidInAlgebraicSpaces
 
 /-- The spectrum of a field, with a structure morphism to the base, regarded as an algebraic
 space over the base. -/
-noncomputable def fieldSpace {S : Scheme.{u}} (C : BigFppfSite.{u}) (hS : C.Contains S)
-    {k : Type u} [Field k] (hk : C.Contains (Spec (.of k)))
-    (structureMap : Spec (.of k) ⟶ S) :
+noncomputable def fieldSpace {S : AlgebraicGeometry.Scheme.{u}} (C : BigFppfSite.{u}) (hS : C.Contains S)
+    {k : Type u} [Field k] (hk : C.Contains (AlgebraicGeometry.Spec (.of k)))
+    (structureMap : AlgebraicGeometry.Spec (.of k) ⟶ S) :
     AlgebraicSpaces C S hS :=
   schemeSpace (Over.mk (⟨structureMap⟩ : C.obj hk ⟶ C.obj hS))
 
 /-- The morphism between the algebraic spaces of two field spectra induced by a field
 extension. -/
-noncomputable def fieldSpaceMap {S : Scheme.{u}} (C : BigFppfSite.{u})
+noncomputable def fieldSpaceMap {S : AlgebraicGeometry.Scheme.{u}} (C : BigFppfSite.{u})
     (hS : C.Contains S) {k k' : Type u} [Field k] [Field k']
-    (hk : C.Contains (Spec (.of k))) (hk' : C.Contains (Spec (.of k')))
-    (structureMap : Spec (.of k) ⟶ S) (i : k →+* k') :
-    fieldSpace C hS hk' (Scheme.Spec.map (CommRingCat.ofHom i).op ≫ structureMap) ⟶
+    (hk : C.Contains (AlgebraicGeometry.Spec (.of k))) (hk' : C.Contains (AlgebraicGeometry.Spec (.of k')))
+    (structureMap : AlgebraicGeometry.Spec (.of k) ⟶ S) (i : k →+* k') :
+    fieldSpace C hS hk' (AlgebraicGeometry.Scheme.Spec.map (CommRingCat.ofHom i).op ≫ structureMap) ⟶
       fieldSpace C hS hk structureMap :=
   schemeSpaceMap
-    (Over.homMk (⟨Scheme.Spec.map (CommRingCat.ofHom i).op⟩ :
+    (Over.homMk (⟨AlgebraicGeometry.Scheme.Spec.map (CommRingCat.ofHom i).op⟩ :
       C.obj hk' ⟶ C.obj hk) rfl)
 
 /-- The morphism induced by a field extension, read as a morphism to the object space of a
 groupoid in algebraic spaces whose object space is the spectrum of the smaller field. This is
 the morphism along which the groupoid is restricted. -/
-noncomputable def restrictionObjectMap {S : Scheme.{u}} (C : BigFppfSite.{u})
+noncomputable def restrictionObjectMap {S : AlgebraicGeometry.Scheme.{u}} (C : BigFppfSite.{u})
     (hS : C.Contains S) {k k' : Type u} [Field k] [Field k']
-    (hk : C.Contains (Spec (.of k))) (hk' : C.Contains (Spec (.of k')))
-    (structureMap : Spec (.of k) ⟶ S) (i : k →+* k')
+    (hk : C.Contains (AlgebraicGeometry.Spec (.of k))) (hk' : C.Contains (AlgebraicGeometry.Spec (.of k')))
+    (structureMap : AlgebraicGeometry.Spec (.of k) ⟶ S) (i : k →+* k')
     {B : AlgebraicSpaces C S hS} (G : GroupoidInAlgebraicSpaces C S hS B)
     (hU : G.objects = fieldSpace C hS hk structureMap) :
-    fieldSpace C hS hk' (Scheme.Spec.map (CommRingCat.ofHom i).op ≫ structureMap) ⟶
+    fieldSpace C hS hk' (AlgebraicGeometry.Scheme.Spec.map (CommRingCat.ofHom i).op ≫ structureMap) ⟶
       G.objects :=
   fieldSpaceMap C hS hk hk' structureMap i ≫ eqToHom hU.symm
 
@@ -131,11 +133,11 @@ noncomputable def restrictionObjectMap {S : Scheme.{u}} (C : BigFppfSite.{u})
 a field extension: the morphism of object spaces, the source and target of the groupoid, the
 projections of the two intermediate fibre products, the two projections onto them, and the
 source, the target and the canonical map to the arrows of the groupoid of the restriction. -/
-inductive RestrictionDiagramMap {S : Scheme.{u}}
+inductive RestrictionDiagramMap {S : AlgebraicGeometry.Scheme.{u}}
     (C : BigFppfSite.{u}) (hS : C.Contains S)
     {k k' : Type u} [Field k] [Field k']
-    (hk : C.Contains (Spec (.of k))) (hk' : C.Contains (Spec (.of k')))
-    (structureMap : Spec (.of k) ⟶ S) (i : k →+* k')
+    (hk : C.Contains (AlgebraicGeometry.Spec (.of k))) (hk' : C.Contains (AlgebraicGeometry.Spec (.of k')))
+    (structureMap : AlgebraicGeometry.Spec (.of k) ⟶ S) (i : k →+* k')
     {B : AlgebraicSpaces C S hS} (G : GroupoidInAlgebraicSpaces C S hS B)
     (hU : G.objects = fieldSpace C hS hk structureMap) :
     {X Y : AlgebraicSpaces C S hS} → (X ⟶ Y) → Prop where
@@ -189,10 +191,10 @@ inductive RestrictionDiagramMap {S : Scheme.{u}}
       (restrictionArrowsToArrows G
         (restrictionObjectMap C hS hk hk' structureMap i G hU))
 
-variable {S : Scheme.{u}} (C : BigFppfSite.{u}) (hS : C.Contains S)
+variable {S : AlgebraicGeometry.Scheme.{u}} (C : BigFppfSite.{u}) (hS : C.Contains S)
   {k k' : Type u} [Field k] [Field k']
-  (hk : C.Contains (Spec (.of k))) (hk' : C.Contains (Spec (.of k')))
-  (structureMap : Spec (.of k) ⟶ S) (i : k →+* k')
+  (hk : C.Contains (AlgebraicGeometry.Spec (.of k))) (hk' : C.Contains (AlgebraicGeometry.Spec (.of k')))
+  (structureMap : AlgebraicGeometry.Spec (.of k) ⟶ S) (i : k →+* k')
   {B : AlgebraicSpaces C S hS}
   (G : GroupoidInAlgebraicSpaces C S hS B)
   (hU : G.objects = fieldSpace C hS hk structureMap)
@@ -354,21 +356,21 @@ private theorem isSurjective_fieldSpaceMap :
   let T := BigFppfOver.toScheme C S hS
   let V : BigFppfOver C S hS := Over.mk (⟨structureMap⟩ : C.obj hk ⟶ C.obj hS)
   let V' : BigFppfOver C S hS :=
-    Over.mk (⟨Scheme.Spec.map (CommRingCat.ofHom i).op ≫ structureMap⟩ :
+    Over.mk (⟨AlgebraicGeometry.Scheme.Spec.map (CommRingCat.ofHom i).op ≫ structureMap⟩ :
       C.obj hk' ⟶ C.obj hS)
   let a : V' ⟶ V :=
-    Over.homMk (⟨Scheme.Spec.map (CommRingCat.ofHom i).op⟩ : C.obj hk' ⟶ C.obj hk) rfl
-  let P := MorphismProperty.inverseImage (@Surjective.{u} : MorphismProperty Scheme.{u}) T
+    Over.homMk (⟨AlgebraicGeometry.Scheme.Spec.map (CommRingCat.ofHom i).op⟩ : C.obj hk' ⟶ C.obj hk) rfl
+  let P := MorphismProperty.inverseImage (@AlgebraicGeometry.Surjective.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}) T
   have : P.IsStableUnderBaseChange := BigFppfOver.isStableUnderBaseChange_inverseImage C S hS _
   have hrel : P.presheaf (yoneda.map a) :=
     (MorphismProperty.relative_map_iff (F := yoneda) (P := P)).2 (by
-      change Surjective (T.map a)
-      change Surjective (Scheme.Spec.map (CommRingCat.ofHom i).op)
+      change AlgebraicGeometry.Surjective (T.map a)
+      change AlgebraicGeometry.Surjective (AlgebraicGeometry.Scheme.Spec.map (CommRingCat.ofHom i).op)
       let φ : CommRingCat.of k ⟶ CommRingCat.of k' := CommRingCat.ofHom i
       have hFaithfullyFlat : (CommRingCat.Hom.hom φ).FaithfullyFlat := by
         let : Algebra k k' := (CommRingCat.Hom.hom φ).toAlgebra
         exact Module.FaithfullyFlat.instOfNontrivialOfFree k k'
-      have hFlatSurj : Flat (Spec.map φ) ∧ Surjective (Spec.map φ) :=
+      have hFlatSurj : AlgebraicGeometry.Flat (AlgebraicGeometry.Spec.map φ) ∧ AlgebraicGeometry.Surjective (AlgebraicGeometry.Spec.map φ) :=
         (AlgebraicGeometry.flat_and_surjective_SpecMap_iff φ).2 hFaithfullyFlat
       simpa [φ] using hFlatSurj.2)
   change IsSurjective C S hS (yoneda.map a)
@@ -400,28 +402,28 @@ private theorem isFlat_to_fieldSpace
   let T := BigFppfOver.toScheme C S hS
   let V : BigFppfOver C S hS := Over.mk (⟨structureMap⟩ : C.obj hk ⟶ C.obj hS)
   let q : yoneda.obj V ⟶ yoneda.obj V := 𝟙 _
-  let Qsurj := MorphismProperty.inverseImage (@Surjective.{u} : MorphismProperty Scheme.{u}) T
-  let Qetale := MorphismProperty.inverseImage (@Etale.{u} : MorphismProperty Scheme.{u}) T
+  let Qsurj := MorphismProperty.inverseImage (@AlgebraicGeometry.Surjective.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}) T
+  let Qetale := MorphismProperty.inverseImage (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}) T
   have : Qsurj.IsStableUnderBaseChange := BigFppfOver.isStableUnderBaseChange_inverseImage C S hS _
   have : Qetale.IsStableUnderBaseChange := BigFppfOver.isStableUnderBaseChange_inverseImage C S hS _
   have hq_surj : Qsurj.presheaf q := by
     simpa [Qsurj, q, T] using
       (MorphismProperty.relative_map_iff (F := yoneda) (P := Qsurj)).2
-        (show Surjective (T.map (𝟙 V)) by infer_instance)
+        (show AlgebraicGeometry.Surjective (T.map (𝟙 V)) by infer_instance)
   have hq_etale : Qetale.presheaf q := by
     simpa [Qetale, q, T] using
       (MorphismProperty.relative_map_iff (F := yoneda) (P := Qetale)).2
-        (show Etale (T.map (𝟙 V)) by infer_instance)
+        (show AlgebraicGeometry.Etale (T.map (𝟙 V)) by infer_instance)
   obtain ⟨U, p, α, hcomm, hp_surj, hp_etale⟩ :=
     exists_surjective_etale_presentation_lift C S hS X.property
       (isAlgebraicSpace_yoneda C S hS V) f.hom V q hq_surj hq_etale
   apply (holdsOnEveryEtaleChart_iff_surjectiveChart C S hS
-    (@Flat : MorphismProperty Scheme.{u}) Flat.isEtaleLocalOnSourceAndTarget
+    (@AlgebraicGeometry.Flat : MorphismProperty AlgebraicGeometry.Scheme.{u}) Flat.isEtaleLocalOnSourceAndTarget
     X.property (isAlgebraicSpace_yoneda C S hS V) f.hom).2
   refine ⟨U, V, p, q, α, hp_etale, hq_etale, hp_surj, hcomm.symm, ?_⟩
-  change Flat (T.map α)
-  have : Subsingleton (T.obj V) := inferInstanceAs (Subsingleton (Spec (.of k)))
-  have : IsIntegral (T.obj V) := inferInstanceAs (IsIntegral (Spec (.of k)))
+  change AlgebraicGeometry.Flat (T.map α)
+  have : Subsingleton (T.obj V) := inferInstanceAs (Subsingleton (AlgebraicGeometry.Spec (.of k)))
+  have : AlgebraicGeometry.IsIntegral (T.obj V) := inferInstanceAs (AlgebraicGeometry.IsIntegral (AlgebraicGeometry.Spec (.of k)))
   infer_instance
 
 /-- Every morphism of algebraic spaces whose target is the algebraic space of the spectrum of
@@ -455,8 +457,8 @@ private theorem isAffineHom_yonedaMap {U V : BigFppfOver C S hS} (a : U ⟶ V)
   have hsqT : IsPullback (T.map p₀) (T.map q₀) (T.map a) (T.map b) := IsPullback.map T hsq
   have hqAffine : _root_.AlgebraicGeometry.IsAffineHom (T.map q₀) :=
     MorphismProperty.IsStableUnderBaseChange.of_isPullback hsqT ha
-  have hWaffine : IsAffine (T.obj W₀) := by
-    let : IsAffine (T.obj (I.obj Z)) := BigAffineFppf.isAffine_toScheme_obj C S hS Z
+  have hWaffine : AlgebraicGeometry.IsAffine (T.obj W₀) := by
+    let : AlgebraicGeometry.IsAffine (T.obj (I.obj Z)) := BigAffineFppf.isAffine_toScheme_obj C S hS Z
     exact AlgebraicGeometry.isAffine_of_isAffineHom (T.map q₀)
   let W : BigAffineFppf C S hS := ⟨W₀, hWaffine⟩
   let p : I.obj W ⟶ U := show W₀ ⟶ U from p₀
@@ -468,13 +470,13 @@ private theorem isAffineHom_yonedaMap {U V : BigFppfOver C S hS} (a : U ⟶ V)
 
 private theorem isAffineHom_fieldSpaceMap :
     IsAffineHom C S hS (fieldSpaceMap C hS hk hk' structureMap i).hom := by
-  let a : (Over.mk (⟨Scheme.Spec.map (CommRingCat.ofHom i).op ≫ structureMap⟩ :
+  let a : (Over.mk (⟨AlgebraicGeometry.Scheme.Spec.map (CommRingCat.ofHom i).op ≫ structureMap⟩ :
       C.obj hk' ⟶ C.obj hS) : BigFppfOver C S hS) ⟶
       Over.mk (⟨structureMap⟩ : C.obj hk ⟶ C.obj hS) :=
-    Over.homMk (⟨Scheme.Spec.map (CommRingCat.ofHom i).op⟩ : C.obj hk' ⟶ C.obj hk) rfl
+    Over.homMk (⟨AlgebraicGeometry.Scheme.Spec.map (CommRingCat.ofHom i).op⟩ : C.obj hk' ⟶ C.obj hk) rfl
   change IsAffineHom C S hS (yoneda.map a)
   exact isAffineHom_yonedaMap C hS a (inferInstanceAs
-    (_root_.AlgebraicGeometry.IsAffineHom (Scheme.Spec.map (CommRingCat.ofHom i).op)))
+    (_root_.AlgebraicGeometry.IsAffineHom (AlgebraicGeometry.Scheme.Spec.map (CommRingCat.ofHom i).op)))
 
 private theorem isAffineHom_restrictionObjectMap :
     IsAffineHom C S hS (restrictionObjectMap C hS hk hk' structureMap i G hU).hom := by
@@ -594,3 +596,4 @@ theorem isAffineHom_restrictionArrowsToArrows :
 end AlgebraicGeometry.Space
 
 end
+end Stacks

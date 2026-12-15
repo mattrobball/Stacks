@@ -39,7 +39,7 @@ namespace Stacks.EtaleCohomology
 attribute [local instance] HasDerivedCategory.standard
 
 variable (Λ : Type) [CommRing Λ] {k : Type u} [Field k] [Fintype k] {X : Scheme.{u}}
-  (f : X ⟶ Spec (.of k)) (j : CompactificationOf (Over.mk f))
+  (f : X ⟶ Spec (.of k)) (j : AlgebraicGeometry.CompactificationOf (Over.mk f))
   (kbar : Type u) [Field kbar] [Algebra k kbar] (p q : ℕ) [Fact p.Prime] [CharP k p]
   (hcard : Fintype.card k = p ^ q)
 
@@ -64,7 +64,7 @@ abbrev frobeniusDirectImageComp :
 theorem canonicalCompactSupportFrobenius_eq_derivedTwistEndo
     (K : CochainComplex.Plus (EtaleModules.{u, 0} Λ X)) :
     canonicalCompactSupportFrobenius.{u, 0} Λ f j kbar p q hcard K =
-      Functor.derivedTwistEndo
+      CategoryTheory.Functor.derivedTwistEndo
         (etaleModuleDirectImage.{u, 0} Λ
           (geometricFrobeniusBaseChange (Over.mk j.toBase) kbar p q hcard))
         (etaleModuleDirectImage.{u, 0} Λ
@@ -131,7 +131,7 @@ private lemma homMk_twist_comp_map_singleIso {A' A B : Type*} [Category* A'] [Ca
             mapCochainComplexPlusSinglePlusIso I (E.obj K)).hom =
       (I.mapCochainComplexPlus.mapIso (mapCochainComplexPlusSinglePlusIso E K) ≪≫
           mapCochainComplexPlusSinglePlusIso I (E.obj K)).hom ≫
-        Functor.singleTwist P (t.app (E.obj K)) := by
+        CategoryTheory.Functor.singleTwist P (t.app (E.obj K)) := by
   have h1 := (NatTrans.mapHomologicalComplex t (ComplexShape.up ℤ)).naturality
     ((HomologicalComplex.singleMapHomologicalComplex E (ComplexShape.up ℤ) 0).hom.app K)
   have h2 := mapHomologicalComplex_twist_single I P t (E.obj K)
@@ -170,7 +170,7 @@ theorem singleTwist_compactSupportSingleRestrictionIso (K : EtaleModules.{u, 0} 
             (Over.mk j.toBase) kbar p q hcard)).mapCochainComplexPlus.map
           (compactSupportSingleRestrictionIso Λ f j kbar K).hom =
       (compactSupportSingleRestrictionIso Λ f j kbar K).hom ≫
-        Functor.singleTwist (etaleModuleDirectImage.{u, 0} Λ
+        CategoryTheory.Functor.singleTwist (etaleModuleDirectImage.{u, 0} Λ
           (geometricFrobeniusBaseChange (Over.mk j.toBase) kbar p q hcard))
           ((frobeniusBaseChangeTwist.{u, 0} Λ (Over.mk j.toBase) kbar p q hcard).app
             ((etaleModuleExtensionByZero.{u, 0} Λ j.immersion).obj K)) :=
@@ -197,9 +197,9 @@ theorem compactSupportFrobeniusSingleIso_conj_canonicalCompactSupportFrobeniusGr
         canonicalCompactSupportFrobeniusGroup.{u, 0} Λ f j kbar p q hcard
           ((Stacks.DerivedIndexing.singlePlusFunctor _ 0).obj K) i ≫
         (compactSupportFrobeniusSingleIso Λ f j kbar K i).hom =
-      ((etaleModuleGlobalSections.{u, 0} Λ
-        (fieldBaseChange (Over.mk j.toBase) kbar)).rightDerivedPlus
-          i).map ((frobeniusBaseChangeTwist.{u, 0} Λ (Over.mk j.toBase) kbar p q hcard).app
+      ((CategoryTheory.Functor.rightDerivedPlus (etaleModuleGlobalSections.{u, 0} Λ
+        (fieldBaseChange (Over.mk j.toBase) kbar))
+          i)).map ((frobeniusBaseChangeTwist.{u, 0} Λ (Over.mk j.toBase) kbar p q hcard).app
             ((etaleModuleExtensionByZero.{u, 0} Λ j.immersion).obj K)) ≫
         (Stacks.DerivedIndexing.rightDerivedPlusEdge
           (etaleModuleDirectImage.{u, 0} Λ
@@ -208,7 +208,7 @@ theorem compactSupportFrobeniusSingleIso_conj_canonicalCompactSupportFrobeniusGr
           ((etaleModuleInverseImage.{u, 0} Λ (fieldBaseChangeProj (Over.mk j.toBase) kbar)).obj
             ((etaleModuleExtensionByZero.{u, 0} Λ j.immersion).obj K)) ≫
         (Stacks.DerivedIndexing.rightDerivedPlusNatTrans
-          (Functor.twistEdgeIso
+          (CategoryTheory.Functor.twistEdgeIso
             (etaleModuleDirectImage.{u, 0} Λ
               (geometricFrobeniusBaseChange (Over.mk j.toBase) kbar p q hcard))
             (etaleModuleDirectImage.{u, 0} Λ
@@ -220,7 +220,7 @@ theorem compactSupportFrobeniusSingleIso_conj_canonicalCompactSupportFrobeniusGr
               (pullback.snd (Over.mk j.toBase).hom (specAlgebraMap k kbar)) Λ)).hom i).app
           ((etaleModuleInverseImage.{u, 0} Λ (fieldBaseChangeProj (Over.mk j.toBase) kbar)).obj
             ((etaleModuleExtensionByZero.{u, 0} Λ j.immersion).obj K)) := by
-  have hL1 := Functor.homologyMap_derivedTwistEndo_single
+  have hL1 := CategoryTheory.Functor.homologyMap_derivedTwistEndo_single
     (etaleModuleDirectImage.{u, 0} Λ
       (geometricFrobeniusBaseChange (Over.mk j.toBase) kbar p q hcard))
     (etaleModuleDirectImage.{u, 0} Λ (pullback.snd (Over.mk j.toBase).hom (specAlgebraMap k kbar)))
@@ -233,7 +233,7 @@ theorem compactSupportFrobeniusSingleIso_conj_canonicalCompactSupportFrobeniusGr
       ((etaleModuleExtensionByZero.{u, 0} Λ j.immersion).obj K))
     ((frobeniusBaseChangeTwist.{u, 0} Λ (Over.mk j.toBase) kbar p q hcard).app
       ((etaleModuleExtensionByZero.{u, 0} Λ j.immersion).obj K)) i
-  have hnat := Functor.derivedTwistEndo_naturality
+  have hnat := CategoryTheory.Functor.derivedTwistEndo_naturality
     (etaleModuleDirectImage.{u, 0} Λ
       (geometricFrobeniusBaseChange (Over.mk j.toBase) kbar p q hcard))
     (etaleModuleDirectImage.{u, 0} Λ (pullback.snd (Over.mk j.toBase).hom (specAlgebraMap k kbar)))

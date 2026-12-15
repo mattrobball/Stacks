@@ -16,6 +16,7 @@ quasi-isomorphisms as soon as those of `W` are (`quasiIso_cosimplicialRowCoproje
 Nothing here constructs such identifications.
 -/
 
+namespace Stacks
 attribute [local instance high]
   CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
   CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
@@ -25,7 +26,7 @@ attribute [local instance high]
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
@@ -59,3 +60,4 @@ theorem quasiIso_cosimplicialRowCoprojection_of_rowIso
 end Crystalline
 
 end
+end Stacks

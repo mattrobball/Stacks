@@ -4,6 +4,7 @@ public import StacksFrontier.Algebra.Homology.Embedding.TruncLEDegreewise
 public import StacksFrontier.Algebra.Homology.StupidTruncationLE
 public import StacksFrontier.Homology.KFlat.BifunctorBoundedBelow
 
+namespace Stacks
 @[expose] public noncomputable section
 
 /-!
@@ -71,8 +72,8 @@ K-flat, as the module documentation of
 * [Stacks Project, Tag 06YU](https://stacks.math.columbia.edu/tag/06YU)
 -/
 
-open CategoryTheory CategoryTheory.Limits
-open ComplexShape HomologicalComplex
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
+open ComplexShape _root_.HomologicalComplex
 
 namespace StacksDraft.StupidTruncation
 
@@ -140,6 +141,7 @@ end BrutalSequenceExact
 end StacksDraft.StupidTruncation
 
 namespace CochainComplex
+open scoped _root_.CochainComplex
 
 section TruncGEMono
 
@@ -227,7 +229,7 @@ def truncGESingleSplitting (n : ℤ) :
       · have h₁ : IsIso ((ιStupidTrunc K (embeddingUpIntGE (m + 1))).f n) := by
           rw [ιStupidTruncGE_f K (m + 1) n (by omega)]
           infer_instance
-        have h₂ := K.isIso_πTruncGE_f_of_lt m n h
+        have h₂ := (Stacks.CochainComplex.isIso_πTruncGE_f_of_lt K m n h)
         infer_instance
     · exact isZero_single_obj_X (ComplexShape.up ℤ) m ((K.truncGE m).X m) n hn
 
@@ -236,6 +238,7 @@ end TruncGESequence
 end StacksDraft.StupidTruncation
 
 namespace CochainComplex.KFlatBifunctor
+open scoped _root_.CochainComplex
 
 section Truncation
 
@@ -343,3 +346,4 @@ end Truncation
 end CochainComplex.KFlatBifunctor
 
 end
+end Stacks

@@ -149,12 +149,12 @@ namespace Deformation.Examples
 open AlgebraicGeometry Stacks.Sites.Conormal
 
 variable {Λ k : Type u} [CommRing Λ] [Field k] [Algebra Λ k]
-variable {X Y : Scheme.{u}} (f : X ⟶ Y) {pY : Y ⟶ baseSpec (residueFieldBase Λ k)}
+variable {X Y : Scheme.{u}} (f : X ⟶ Y) {pY : Y ⟶ Stacks.Deformation.Examples.baseSpec (Stacks.Deformation.Examples.residueFieldBase Λ k)}
   {M N : FGModuleCat.{u} k}
-  {x : (schemeDeformationCategoryProjection (Λ := Λ) (k := k) (Over.mk pY)).Fiber
-    ((squareZeroExtensionArtinian.{u, u, u} Λ k).obj M)}
-  {y : (schemeDeformationCategoryProjection (Λ := Λ) (k := k) (Over.mk pY)).Fiber
-    ((squareZeroExtensionArtinian.{u, u, u} Λ k).obj N)}
+  {x : (Stacks.Deformation.Examples.schemeDeformationCategoryProjection (Λ := Λ) (k := k) (Over.mk pY)).Fiber
+    ((Stacks.Deformation.squareZeroExtensionArtinian.{u, u, u} Λ k).obj M)}
+  {y : (Stacks.Deformation.Examples.schemeDeformationCategoryProjection (Λ := Λ) (k := k) (Over.mk pY)).Fiber
+    ((Stacks.Deformation.squareZeroExtensionArtinian.{u, u, u} Λ k).obj N)}
   {a : x.val ⟶ y.val}
 
 /-- **The canonical ideal maps commute with the map induced by a morphism of deformations.**
@@ -164,32 +164,32 @@ For a morphism `a : Y'_x ⟶ Y'_y` of deformations of `Y` over the map `k[M] ⟶
 followed by `𝒪_X ⊗_k g`. Both are restriction data for the reduction of `f⁻¹𝒪_{Y'_x}`, which
 agree on the generators `ũ(m)` of its ideal: `ρ(ũ_x(m)) = ũ_y(g m)` goes to `1 ⊗ g m`, the image
 of `1 ⊗ m`. -/
-theorem schemeMorphismSourceIdeal_transition {g : M ⟶ N}
-    (ha : (schemeDeformationCategoryProjection (Λ := Λ) (k := k) (Over.mk pY)).IsHomLift
-      ((squareZeroExtensionArtinian.{u, u, u} Λ k).map g) a)
+theorem _root_.Stacks.Deformation.Examples.schemeMorphismSourceIdeal_transition {g : M ⟶ N}
+    (ha : (Stacks.Deformation.Examples.schemeDeformationCategoryProjection (Λ := Λ) (k := k) (Over.mk pY)).IsHomLift
+      ((Stacks.Deformation.squareZeroExtensionArtinian.{u, u, u} Λ k).map g) a)
     (V : (Opens X.carrier)ᵒᵖ)
-    (z : ↥(kernelIdeal (Scheme.liftSourceReduction x.val.specialMap f).hom V)) :
-    (schemeMorphismSourceIdeal f pY y).app V ⟨(sourceIdealTransition f a).hom.app V z,
-        kernelIdeal_le_comap (Scheme.liftSourceReduction x.val.specialMap f).hom
-          (Scheme.liftSourceReduction y.val.specialMap f).hom (sourceIdealTransition f a).hom
-          (hom_of_comp_eq (sourceIdealTransition_comp_reduction f a)) V z.property⟩ =
-      (((schemeMorphismCoefficientSheafFunctor f pY).map g).val.app V).hom
-        ((schemeMorphismSourceIdeal f pY x).app V z) :=
+    (z : ↥(kernelIdeal (Stacks.AlgebraicGeometry.Scheme.liftSourceReduction x.val.specialMap f).hom V)) :
+    (Stacks.Deformation.Examples.schemeMorphismSourceIdeal f pY y).app V ⟨(Stacks.Deformation.Examples.sourceIdealTransition f a).hom.app V z,
+        kernelIdeal_le_comap (Stacks.AlgebraicGeometry.Scheme.liftSourceReduction x.val.specialMap f).hom
+          (Stacks.AlgebraicGeometry.Scheme.liftSourceReduction y.val.specialMap f).hom (Stacks.Deformation.Examples.sourceIdealTransition f a).hom
+          (hom_of_comp_eq (Stacks.Deformation.Examples.sourceIdealTransition_comp_reduction f a)) V z.property⟩ =
+      (((Stacks.Deformation.Examples.schemeMorphismCoefficientSheafFunctor f pY).map g).val.app V).hom
+        ((Stacks.Deformation.Examples.schemeMorphismSourceIdeal f pY x).app V z) :=
   IdealRestriction.app_eq_of_generators
-    ((schemeMorphismSourceIdeal f pY y).comapOfFac (sourceIdealTransition f a)
-      (sourceIdealTransition_comp_reduction f a))
-    ((schemeMorphismSourceIdeal f pY x).mapCoeff
-      ((RingedSpaceModuleAdjunction.modulePushforward
-        (RingedSpace.inverseImageSourceInclusion f.toLRSHom.toShHom)).map
-          ((schemeMorphismCoefficientSheafFunctor f pY).map g)))
-    (sourceIdealGenerator f pY x) (sourceIdealGenerator_mem f pY x)
-    (fun V z hz => sourceIdealGenerator_span f pY x V z hz)
-    (fun m => ((congrArg ((schemeMorphismSourceIdeal f pY y).app (op ⊤))
-      (Subtype.ext (sourceIdealTransition_generator f ha m))).trans
-        (schemeMorphismSourceIdeal_app_generator f pY y (g.hom m))).trans
-      ((coefficientSheafSection_map (f ≫ pY) g m).symm.trans
-        (congrArg (((schemeMorphismCoefficientSheafFunctor f pY).map g).val.app (op ⊤)).hom
-          (schemeMorphismSourceIdeal_app_generator f pY x m).symm)))
+    ((Stacks.Deformation.Examples.schemeMorphismSourceIdeal f pY y).comapOfFac (Stacks.Deformation.Examples.sourceIdealTransition f a)
+      (Stacks.Deformation.Examples.sourceIdealTransition_comp_reduction f a))
+    ((Stacks.Deformation.Examples.schemeMorphismSourceIdeal f pY x).mapCoeff
+      ((Stacks.RingedSpaceModuleAdjunction.modulePushforward
+        (Stacks.AlgebraicGeometry.RingedSpace.inverseImageSourceInclusion f.toLRSHom.toShHom)).map
+          ((Stacks.Deformation.Examples.schemeMorphismCoefficientSheafFunctor f pY).map g)))
+    (Stacks.Deformation.Examples.sourceIdealGenerator f pY x) (Stacks.Deformation.Examples.sourceIdealGenerator_mem f pY x)
+    (fun V z hz => Stacks.Deformation.Examples.sourceIdealGenerator_span f pY x V z hz)
+    (fun m => ((congrArg ((Stacks.Deformation.Examples.schemeMorphismSourceIdeal f pY y).app (op ⊤))
+      (Subtype.ext (Stacks.Deformation.Examples.sourceIdealTransition_generator f ha m))).trans
+        (Stacks.Deformation.Examples.schemeMorphismSourceIdeal_app_generator f pY y (g.hom m))).trans
+      ((Stacks.Deformation.Examples.coefficientSheafSection_map (f ≫ pY) g m).symm.trans
+        (congrArg (((Stacks.Deformation.Examples.schemeMorphismCoefficientSheafFunctor f pY).map g).val.app (op ⊤)).hom
+          (Stacks.Deformation.Examples.schemeMorphismSourceIdeal_app_generator f pY x m).symm)))
     V z
 
 end Deformation.Examples

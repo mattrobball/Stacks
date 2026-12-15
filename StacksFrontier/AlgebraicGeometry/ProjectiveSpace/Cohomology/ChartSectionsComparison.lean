@@ -150,7 +150,7 @@ def awayGradingAddEquivTwistSections (R : Type u) [CommRing R] (n : ℕ) (d : �
 
 /-- The module of sections of `𝒪(d)` over the standard open `D₊(∏_{i ∈ s} Tᵢ)` of `ℙⁿ_R`. -/
 abbrev chartSheafSections (R : Type u) [CommRing R] (n : ℕ) (d : ℤ) (s : Finset (Fin (n + 1))) :=
-  (twistingSheaf (MvPolynomial.homogeneousSubmodule (Fin (n + 1)) R) d).val.obj
+  (AlgebraicGeometry.ProjectiveSpectrum.Proj.twistingSheaf (MvPolynomial.homogeneousSubmodule (Fin (n + 1)) R) d).val.obj
     (op (ProjectiveSpectrum.basicOpen (MvPolynomial.homogeneousSubmodule (Fin (n + 1)) R)
       (chartDenom R n s)))
 
@@ -193,7 +193,7 @@ def chartRestrictionMaps (R : Type u) [CommRing R] (n : ℕ) (d : ℤ) (s t : Fi
     (hs : s.Nonempty) (hst : s ⊆ t) :=
   ProjectiveSpectrum.moduleRestrictionMaps
     (MvPolynomial.homogeneousSubmodule (Fin (n + 1)) R)
-    (twistGrading (MvPolynomial.homogeneousSubmodule (Fin (n + 1)) R) d)
+    (AlgebraicGeometry.ProjectiveSpectrum.Proj.twistGrading (MvPolynomial.homogeneousSubmodule (Fin (n + 1)) R) d)
     (chartDenom R n s) (chartDenom R n t)
     ⟨s.card, Finset.card_pos.2 hs, chartDenom_mem_homogeneousSubmodule n s⟩
     ⟨t.card, Finset.card_pos.2 (hs.mono hst), chartDenom_mem_homogeneousSubmodule n t⟩
@@ -358,7 +358,7 @@ theorem coe_chartSectionsAddEquiv_map_homOfLE (R : Type u) [CommRing R] (n : ℕ
     (s t : Finset (Fin (n + 1))) (hs : s.Nonempty) (hst : s ⊆ t)
     (x : chartSheafSections R n d s) :
     ((chartSectionsAddEquiv R n d t (hs.mono hst)
-        (((twistingSheaf (MvPolynomial.homogeneousSubmodule (Fin (n + 1)) R) d).val.map
+        (((AlgebraicGeometry.ProjectiveSpectrum.Proj.twistingSheaf (MvPolynomial.homogeneousSubmodule (Fin (n + 1)) R) d).val.map
           (homOfLE (basicOpen_chartDenom_le R n s t hst)).op).hom x) :
         LocalizedModule.Away (chartDenom R n t) (MvPolynomial (Fin (n + 1)) R)))
       = chartLocalizedMap R n d s t hs hst
@@ -466,12 +466,12 @@ theorem chartSectionsAddEquivTwistChart_map_homOfLE (R : Type u) [CommRing R] (n
     (s t : Finset (Fin (n + 1))) (hs : s.Nonempty) (hst : s ⊆ t)
     (x : chartSheafSections R n d s) :
     chartSectionsAddEquivTwistChart R n d t (hs.mono hst)
-        (((twistingSheaf (MvPolynomial.homogeneousSubmodule (Fin (n + 1)) R) d).val.map
+        (((AlgebraicGeometry.ProjectiveSpectrum.Proj.twistingSheaf (MvPolynomial.homogeneousSubmodule (Fin (n + 1)) R) d).val.map
           (homOfLE (basicOpen_chartDenom_le R n s t hst)).op).hom x)
       = Submodule.inclusion (twistChart_mono (R := R) (d := d) (Finset.coe_subset.2 hst))
           (chartSectionsAddEquivTwistChart R n d s hs x) := by
   have hA : chartSectionsAddEquiv R n d t (hs.mono hst)
-        (((twistingSheaf (MvPolynomial.homogeneousSubmodule (Fin (n + 1)) R) d).val.map
+        (((AlgebraicGeometry.ProjectiveSpectrum.Proj.twistingSheaf (MvPolynomial.homogeneousSubmodule (Fin (n + 1)) R) d).val.map
           (homOfLE (basicOpen_chartDenom_le R n s t hst)).op).hom x)
       = twistChartEquivTwistSections R n d t
           (Submodule.inclusion (twistChart_mono (R := R) (d := d) (Finset.coe_subset.2 hst))

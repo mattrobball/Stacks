@@ -50,13 +50,15 @@ creates nor destroys injectivity or surjectivity.
 * [Stacks Project, Tag 07UF](https://stacks.math.columbia.edu/tag/07UF)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u m
 
 namespace RingHom.FaithfullyFlat
+open scoped _root_.RingHom _root_.RingHom.FaithfullyFlat
 
 end RingHom.FaithfullyFlat
 
@@ -79,6 +81,7 @@ theorem epi_iff_epi_of_comm_sq {C : Type*} [Category C] {A₁ A₂ A₃ A₄ : C
 end CategoryTheory
 
 namespace ModuleCat
+open scoped _root_.ModuleCat
 
 variable {R T : Type u} [CommRing R] [CommRing T]
 
@@ -114,8 +117,9 @@ theorem epi_extendScalars_map_iff_of_faithfullyFlat {f : R →+* T} (hf : f.Fait
 end ModuleCat
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-! ### Independence of the choice of geometric point -/
 
@@ -260,7 +264,7 @@ theorem mono_moduleStalk_map_modulePullback_iff_of_isFlat (φ : X' ⟶ X)
       Mono ((Stacks.sheafModuleFiberOfCommRing
           (etaleSitePoint B S hS X.obj (geometricPointMap φ.hom x) X.property)
           (smallEtaleRingedTopos B S hS X).O).map v) :=
-  (mono_iff_mono_of_comm_sq ((modulePullbackGeometricStalkIso B S hS φ x).app M)
+  (CategoryTheory.mono_iff_mono_of_comm_sq ((modulePullbackGeometricStalkIso B S hS φ x).app M)
       ((modulePullbackGeometricStalkIso B S hS φ x).app N)
       ((modulePullbackGeometricStalkIso B S hS φ x).hom.naturality v)).trans
     (ModuleCat.mono_extendScalars_map_iff_of_faithfullyFlat
@@ -281,7 +285,7 @@ theorem epi_moduleStalk_map_modulePullback_iff_of_isFlat (φ : X' ⟶ X)
       Epi ((Stacks.sheafModuleFiberOfCommRing
           (etaleSitePoint B S hS X.obj (geometricPointMap φ.hom x) X.property)
           (smallEtaleRingedTopos B S hS X).O).map v) :=
-  (epi_iff_epi_of_comm_sq ((modulePullbackGeometricStalkIso B S hS φ x).app M)
+  (CategoryTheory.epi_iff_epi_of_comm_sq ((modulePullbackGeometricStalkIso B S hS φ x).app M)
       ((modulePullbackGeometricStalkIso B S hS φ x).app N)
       ((modulePullbackGeometricStalkIso B S hS φ x).hom.naturality v)).trans
     (ModuleCat.epi_extendScalars_map_iff_of_faithfullyFlat
@@ -322,3 +326,4 @@ end FlatPullback
 end AlgebraicGeometry.Space
 
 end
+end Stacks

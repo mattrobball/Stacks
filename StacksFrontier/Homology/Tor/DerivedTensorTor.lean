@@ -72,7 +72,7 @@ namespace Stacks.DerivedTensor
 it with `Z` termwise. -/
 def tensorResolutionHomologyIso
     {R : Type u} [CommRing R]
-    (K : CochainComplex (ModuleCat.{u} R) ℤ) (hK : K.KFlat)
+    (K : CochainComplex (ModuleCat.{u} R) ℤ) (hK : (Stacks.CochainComplex.KFlat K))
     (Z : ModuleCat.{u} R) {P : CochainComplex (ModuleCat.{u} R) ℤ}
     (ε : P ⟶ (HomologicalComplex.single (ModuleCat.{u} R) (ComplexShape.up ℤ) 0).obj Z)
     [QuasiIso ε] (n : ℤ) :
@@ -90,7 +90,7 @@ termwise tensor product with `X`. -/
 def torIsoOfKFlatResolution {R : Type u} [CommRing R]
     {M : ModuleCat.{u} R} {P : CochainComplex (ModuleCat.{u} R) ℤ}
     (ε : P ⟶ (HomologicalComplex.single (ModuleCat.{u} R) (ComplexShape.up ℤ) 0).obj M)
-    [QuasiIso ε] [P.IsStrictlyLE 0] (hP : P.KFlat)
+    [QuasiIso ε] [P.IsStrictlyLE 0] (hP : (Stacks.CochainComplex.KFlat P))
     (X : ModuleCat.{u} R) (n : ℤ) :
     (((tensorLeft X).mapHomologicalComplex (ComplexShape.up ℤ)).obj P).homology (-n) ≅
       CochainComplex.Tor.TorInDegree.{u, u} R n M X := by
@@ -116,7 +116,7 @@ def torIsoOfKFlatResolution {R : Type u} [CommRing R]
       HomologicalComplex.homologyMapIso
         (CochainComplex.DerivedTensor.tensorFlipIso P Q.cochainComplex) (-n) ≪≫
       tensorResolutionHomologyIso Q.cochainComplex
-        (_root_.CochainComplex.KFlat.kFlat_projectiveResolution Q) M ε (-n) ≪≫
+        (Stacks.CochainComplex.KFlat.kFlat_projectiveResolution Q) M ε (-n) ≪≫
       e₀ ≪≫ eT ≪≫ eP.symm
     simpa only [CochainComplex.Tor.TorInDegree, dite_eq_left hn] using e
   · have hX : IsZero ((((tensorLeft X).mapHomologicalComplex
@@ -146,7 +146,7 @@ def homologyIsoTor
   let N₀ := (DerivedCategory.singleFunctor (ModuleCat.{u} A) 0).obj N
   let : QuasiIso Q.π' := inferInstance
   let : P.IsStrictlyLE 0 := inferInstance
-  have hP : P.KFlat := _root_.CochainComplex.KFlat.kFlat_projectiveResolution Q
+  have hP : (Stacks.CochainComplex.KFlat P) := Stacks.CochainComplex.KFlat.kFlat_projectiveResolution Q
   have hbounded : ∃ n : ℤ, ∀ j : ℤ, n < j → IsZero (P.X j) :=
     ⟨0, fun j hj => CochainComplex.isZero_of_isStrictlyLE P 0 j hj⟩
   have hflat : ∀ j : ℤ, Module.Flat A (P.X j) := by

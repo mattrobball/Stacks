@@ -114,7 +114,7 @@ open Opposite
 
 universe u
 
-attribute [local instance] AlgebraicGeometry.Scheme.Modules.submoduleCompleteLattice
+attribute [local instance] Stacks.AlgebraicGeometry.Scheme.Modules.submoduleCompleteLattice
 
 namespace Stacks.Algebraization
 
@@ -126,7 +126,7 @@ open scoped IsMulCommutative
 
 
 variable (Y : Scheme.{u}) [IsLocallyNoetherian Y] [CompactSpace Y] {r : ℕ}
-  (f : Fin r → Presheaf.globalSections
+  (f : Fin r → CategoryTheory.Presheaf.globalSections
     ((Stacks.SheafOfModules.opensRingedSite Y.sheaf).O.obj ⋙ forget CommRingCat.{u}))
 
 /-- **The dual Koszul tower of `D(𝒪_Y)` is the `r`-fold shift of the dual Koszul tower with
@@ -138,19 +138,19 @@ on the left the coefficient has been removed by
 and on the right it has been absorbed into the Koszul complex with coefficients by
 `AlgebraicGeometry.RingedSite.koszulTensorDualSystemCoefficientIso`. -/
 def koszulDualDerivedSystemIsoShifted :
-    RingedSite.derivedSheafHomSystem (Stacks.SheafOfModules.opensRingedSite Y.sheaf)
-        (RingedSite.koszulPowerSystem (Stacks.SheafOfModules.opensRingedSite Y.sheaf) f ⋙
+    AlgebraicGeometry.RingedSite.derivedSheafHomSystem (Stacks.SheafOfModules.opensRingedSite Y.sheaf)
+        (AlgebraicGeometry.RingedSite.koszulPowerSystem (Stacks.SheafOfModules.opensRingedSite Y.sheaf) f ⋙
           DerivedCategory.Q)
-        (RingedSite.derivedStructureSheaf
+        (AlgebraicGeometry.RingedSite.derivedStructureSheaf
           (Stacks.SheafOfModules.opensRingedSite Y.sheaf)) ≅
       koszulShiftedDualDerivedTower Y f
         (SheafOfModules.unit
           (Stacks.SheafOfModules.Tensor.ringSheaf
             (Stacks.SheafOfModules.opensRingedSite Y.sheaf).O)) :=
-  (RingedSite.koszulTensorDualSystemIso (Stacks.SheafOfModules.opensRingedSite Y.sheaf) f
-      (RingedSite.derivedStructureSheaf
+  (AlgebraicGeometry.RingedSite.koszulTensorDualSystemIso (Stacks.SheafOfModules.opensRingedSite Y.sheaf) f
+      (AlgebraicGeometry.RingedSite.derivedStructureSheaf
         (Stacks.SheafOfModules.opensRingedSite Y.sheaf))).symm ≪≫
-    RingedSite.koszulTensorDualSystemCoefficientIso
+    AlgebraicGeometry.RingedSite.koszulTensorDualSystemCoefficientIso
       (Stacks.SheafOfModules.opensRingedSite Y.sheaf) f
       (SheafOfModules.unit
         (Stacks.SheafOfModules.Tensor.ringSheaf
@@ -165,17 +165,17 @@ because `Y` is locally Noetherian — preceded by
 tower. -/
 def proIso_koszulDualDerivedSystem_adicQuotientSystem :
     InverseSequence.ProIso
-      (RingedSite.derivedSheafHomSystem (Stacks.SheafOfModules.opensRingedSite Y.sheaf)
-        (RingedSite.koszulPowerSystem (Stacks.SheafOfModules.opensRingedSite Y.sheaf) f ⋙
+      (AlgebraicGeometry.RingedSite.derivedSheafHomSystem (Stacks.SheafOfModules.opensRingedSite Y.sheaf)
+        (AlgebraicGeometry.RingedSite.koszulPowerSystem (Stacks.SheafOfModules.opensRingedSite Y.sheaf) f ⋙
           DerivedCategory.Q)
-        (RingedSite.derivedStructureSheaf
+        (AlgebraicGeometry.RingedSite.derivedStructureSheaf
           (Stacks.SheafOfModules.opensRingedSite Y.sheaf)))
       (adicQuotientSystem (koszulIdealSheafData Y f)
           (SheafOfModules.unit
             (Stacks.SheafOfModules.Tensor.ringSheaf
               (Stacks.SheafOfModules.opensRingedSite Y.sheaf).O)) ⋙
         DerivedCategory.singleFunctor Y.Modules 0) :=
-  haveI : (SheafOfModules.unit Y.ringCatSheaf).IsCoherent :=
+  haveI : (Root.SheafOfModules.IsCoherent (SheafOfModules.unit Y.ringCatSheaf)) :=
     Stacks.AlgebraicGeometry.CoherenceCriteria.structureSheaf_isCoherent Y
   CategoryTheory.Pro.proIsoTrans
     (InverseSequence.ProIso.ofNatIso (koszulDualDerivedSystemIsoShifted Y f))
@@ -215,7 +215,7 @@ of the ideal those global sections span, so its generation by them is a definiti
 hypothesis, and every ideal sheaf so generated equals it. The object `K` carries no hypothesis"]
 theorem isDerivedLimit_derivedTensor_adicQuotientSystem_completion
     (K : DerivedCategory Y.Modules) :
-    IsDerivedLimit
+    CategoryTheory.Pretriangulated.IsDerivedLimit
       ((adicQuotientSystem (koszulIdealSheafData Y f)
             (SheafOfModules.unit
               (Stacks.SheafOfModules.Tensor.ringSheaf
@@ -223,20 +223,20 @@ theorem isDerivedLimit_derivedTensor_adicQuotientSystem_completion
           DerivedCategory.singleFunctor Y.Modules 0) ⋙
         (Stacks.SheafOfModules.canonicalDerivedTensorProduct
           (Stacks.SheafOfModules.opensRingedSite Y.sheaf)).tensor.obj K)
-      ((RingedSite.completionFunctor
+      ((AlgebraicGeometry.RingedSite.completionFunctor
         (Stacks.SheafOfModules.opensRingedSite Y.sheaf) f).obj K) := by
   have hco : HasCoproduct
-      ((RingedSite.koszulPowerSystem (Stacks.SheafOfModules.opensRingedSite Y.sheaf) f ⋙
+      ((AlgebraicGeometry.RingedSite.koszulPowerSystem (Stacks.SheafOfModules.opensRingedSite Y.sheaf) f ⋙
         DerivedCategory.Q).obj) :=
     inferInstanceAs (HasCoproduct (show ℕ → DerivedCategory Y.Modules from
-      (RingedSite.koszulPowerSystem (Stacks.SheafOfModules.opensRingedSite Y.sheaf) f ⋙
+      (AlgebraicGeometry.RingedSite.koszulPowerSystem (Stacks.SheafOfModules.opensRingedSite Y.sheaf) f ⋙
         DerivedCategory.Q).obj))
-  exact IsDerivedLimit.of_proIso
+  exact CategoryTheory.Pretriangulated.IsDerivedLimit.of_proIso
     (InverseSequence.ProIso.whiskerRight
       (proIso_koszulDualDerivedSystem_adicQuotientSystem Y f)
       ((Stacks.SheafOfModules.canonicalDerivedTensorProduct
         (Stacks.SheafOfModules.opensRingedSite Y.sheaf)).tensor.obj K))
-    (RingedSite.isDerivedLimit_tensorDerivedDualSystem_koszulPowerSystem_completion
+    (AlgebraicGeometry.RingedSite.isDerivedLimit_tensorDerivedDualSystem_koszulPowerSystem_completion
       (Stacks.SheafOfModules.opensRingedSite Y.sheaf) f K)
 
 end Main

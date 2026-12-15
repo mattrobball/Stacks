@@ -70,28 +70,30 @@ residual space:
 * [Stacks Project, Tag 06QZ](https://stacks.math.columbia.edu/tag/06QZ)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 /-! ### Auxiliary constructions -/
 
 /-- The morphism from the spectrum of the residue field at a closed point of a scheme is
 unramified and locally of finite type, because it is a closed immersion. -/
 private theorem unramified_and_locallyOfFiniteType_fromSpecResidueField
-    {Y : Scheme.{u}} {y : Y} (hy : IsClosed ({y} : Set Y)) :
+    {Y : AlgebraicGeometry.Scheme.{u}} {y : Y} (hy : IsClosed ({y} : Set Y)) :
     AlgebraicGeometry.Unramified (Y.fromSpecResidueField y) ∧
       AlgebraicGeometry.LocallyOfFiniteType (Y.fromSpecResidueField y) := by
   have : AlgebraicGeometry.IsClosedImmersion (Y.fromSpecResidueField y) :=
-    isClosed_singleton_iff_isClosedImmersion.mp hy
+    AlgebraicGeometry.isClosed_singleton_iff_isClosedImmersion.mp hy
   exact ⟨(AlgebraicGeometry.unramified_iff_locallyOfFiniteType_and_formallyUnramified _).2
     ⟨inferInstance, inferInstance⟩, inferInstance⟩
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- The tautological field-valued point of the presheaf represented by the site object of a
 field-valued point: the identity section over that object. -/
@@ -155,15 +157,15 @@ it the morphism presented by a field-valued point, and **Stacks 06QV** then give
 every field-valued point. -/
 private theorem isFlat_fieldValuedPoint_of_isReduced_of_singleton
     {Z : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (hZ : IsAlgebraicSpace B S hS Z)
-    (hred : HasEtaleLocalProperty B S hS Z (fun T : Scheme.{u} ↦ IsReduced T))
+    (hred : HasEtaleLocalProperty B S hS Z (fun T : AlgebraicGeometry.Scheme.{u} ↦ AlgebraicGeometry.IsReduced T))
     (hne : Nonempty (points B S hS Z)) (hsub : Subsingleton (points B S hS Z))
     (p : FieldValuedPoint B S hS Z) :
     IsFlat B S hS (yonedaEquiv.symm p.value) := by
   classical
   obtain ⟨T, k, hk, ⟨e⟩, c, hcsurj, hcflat⟩ :=
     (isReduced_and_singleton_points_iff_hasFlatFieldCover B S hS Z hZ).1 ⟨hred, hne, hsub⟩
-  have hkB : B.Contains (Spec (.of k)) := by
-    change (Spec (.of k)).size < B.cutoff
+  have hkB : B.Contains (AlgebraicGeometry.Spec (.of k)) := by
+    change (AlgebraicGeometry.Scheme.size (AlgebraicGeometry.Spec (.of k))) < B.cutoff
     rw [← Scheme.size_congr e]
     exact T.left.property
   let a : B.obj hkB ⟶ T.left := B.inclusion.preimage e.inv
@@ -286,3 +288,4 @@ theorem exists_mono_isLocallyOfFiniteType_etale_fieldPoint_of_isFiniteTypePoint
 end AlgebraicGeometry.Space
 
 end
+end Stacks

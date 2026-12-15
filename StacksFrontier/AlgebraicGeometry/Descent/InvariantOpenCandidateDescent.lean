@@ -67,16 +67,18 @@ isomorphism.
 * [Stacks Project, Tag 02W8](https://stacks.math.columbia.edu/tag/02W8)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
-  (P : MorphismProperty Scheme.{u})
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
+  (P : MorphismProperty AlgebraicGeometry.Scheme.{u})
 
 /-- **Every descent datum is an invariant open of a descended hull.** For a property `P` of
 morphisms of schemes, this says: given a morphism `f : X ⟶ Y` of sheaves on the big fppf site of
@@ -95,11 +97,11 @@ def HasDescendedHull : Prop :=
     Presheaf.IsSheaf (BigFppfOver.topology B S hS) X →
     Presheaf.IsSheaf (BigFppfOver.topology B S hS) Y →
     ∀ ⦃a c : BigFppfOver B S hS⦄ (h : yoneda.obj a ⟶ Y) (q : c ⟶ a),
-      IsAffine ((BigFppfOver.toScheme B S hS).obj a) →
-      IsAffine ((BigFppfOver.toScheme B S hS).obj c) →
-      Surjective ((BigFppfOver.toScheme B S hS).map q) →
-      Etale ((BigFppfOver.toScheme B S hS).map q) →
-      QuasiCompact ((BigFppfOver.toScheme B S hS).map q) →
+      AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj a) →
+      AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj c) →
+      AlgebraicGeometry.Surjective ((BigFppfOver.toScheme B S hS).map q) →
+      AlgebraicGeometry.Etale ((BigFppfOver.toScheme B S hS).map q) →
+      AlgebraicGeometry.QuasiCompact ((BigFppfOver.toScheme B S hS).map q) →
       ∀ ⦃A : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u⦄ (m : A ⟶ X) (r : A ⟶ yoneda.obj c),
         IsPullback m r f (yoneda.map q ≫ h) →
         (P.inverseImage (BigFppfOver.toScheme B S hS)).presheaf r →
@@ -125,9 +127,9 @@ base change along `q` of an open `b` of `o`. -/
 private theorem exists_isPullback_of_invariant_opensRange {a c o v z : BigFppfOver B S hS}
     {q : c ⟶ a} {n : o ⟶ a} {w : v ⟶ c} {t : v ⟶ o} {ι : z ⟶ v}
     {V : ((BigFppfOver.toScheme B S hS).obj v).Opens}
-    [Surjective ((BigFppfOver.toScheme B S hS).map q)]
-    [Etale ((BigFppfOver.toScheme B S hS).map q)]
-    [QuasiCompact ((BigFppfOver.toScheme B S hS).map q)]
+    [AlgebraicGeometry.Surjective ((BigFppfOver.toScheme B S hS).map q)]
+    [AlgebraicGeometry.Etale ((BigFppfOver.toScheme B S hS).map q)]
+    [AlgebraicGeometry.QuasiCompact ((BigFppfOver.toScheme B S hS).map q)]
     [_root_.AlgebraicGeometry.IsOpenImmersion ((BigFppfOver.toScheme B S hS).map ι)]
     (hιrange : Set.range ((BigFppfOver.toScheme B S hS).map ι).base = (V : Set _))
     (sqv : IsPullback ((BigFppfOver.toScheme B S hS).map w)
@@ -142,7 +144,7 @@ private theorem exists_isPullback_of_invariant_opensRange {a c o v z : BigFppfOv
         ((BigFppfOver.toScheme B S hS).map (ι ≫ w))
         ((BigFppfOver.toScheme B S hS).map (i₀ ≫ n)) ((BigFppfOver.toScheme B S hS).map q) := by
   have hιV : ((BigFppfOver.toScheme B S hS).map ι).opensRange = V :=
-    TopologicalSpace.Opens.ext (by rw [Scheme.Hom.coe_opensRange, hιrange])
+    TopologicalSpace.Opens.ext (by rw [AlgebraicGeometry.Scheme.Hom.coe_opensRange, hιrange])
   rw [← hιV] at hinv
   -- descend the invariant open to an open `W` of the hull
   obtain ⟨W, ⟨hWpre, -⟩, ρ, sqW⟩ :=
@@ -154,9 +156,9 @@ private theorem exists_isPullback_of_invariant_opensRange {a c o v z : BigFppfOv
   have hrange : Set.range ((BigFppfOver.toScheme B S hS).map i₀).base = Set.range W.ι.base := by
     rw [hi₀range, W.range_ι]
   let eb : (BigFppfOver.toScheme B S hS).obj b ≅ W.toScheme :=
-    IsOpenImmersion.isoOfRangeEq ((BigFppfOver.toScheme B S hS).map i₀) W.ι hrange
+    AlgebraicGeometry.IsOpenImmersion.isoOfRangeEq ((BigFppfOver.toScheme B S hS).map i₀) W.ι hrange
   have hebfac : eb.hom ≫ W.ι = (BigFppfOver.toScheme B S hS).map i₀ :=
-    IsOpenImmersion.isoOfRangeEq_hom_fac _ _ hrange
+    AlgebraicGeometry.IsOpenImmersion.isoOfRangeEq_hom_fac _ _ hrange
   -- the datum lands in the open, so its structure morphism factors through the object `b`
   have hsub : Set.range ((BigFppfOver.toScheme B S hS).map (ι ≫ t)) ⊆ (W : Set _) := by
     rintro x ⟨y, rfl⟩
@@ -214,8 +216,8 @@ is spent, and the resulting open subscheme of the hull is the candidate for the 
 which `AlgebraicGeometry.Space.presheaf_pullback_snd_of_isPullback_of_le_monomorphisms`
 consumes. -/
 theorem isEffectiveDescentAlongSurjectiveEtale_of_hasDescendedHull [P.IsStableUnderBaseChange]
-    [P.DescendsAlong (@Surjective ⊓ @Flat ⊓ @LocallyOfFinitePresentation)]
-    (hPmono : P ≤ MorphismProperty.monomorphisms Scheme.{u})
+    [P.DescendsAlong (@AlgebraicGeometry.Surjective ⊓ @AlgebraicGeometry.Flat ⊓ @AlgebraicGeometry.LocallyOfFinitePresentation)]
+    (hPmono : P ≤ MorphismProperty.monomorphisms AlgebraicGeometry.Scheme.{u})
     (H : HasDescendedHull B S hS P) :
     IsEffectiveDescentAlongSurjectiveEtale B S hS P := by
   have _hPri : MorphismProperty.RespectsIso P :=
@@ -225,8 +227,8 @@ theorem isEffectiveDescentAlongSurjectiveEtale_of_hasDescendedHull [P.IsStableUn
   obtain ⟨o, v, z, n, w, t, ι, V, hιopen, hιrange, sqv, hinv, e, he⟩ :=
     H f hX hY h q ha hc hqs hqe hqqc m r sq hr
   obtain ⟨b, k, i₀, csq⟩ := exists_isPullback_of_invariant_opensRange hιrange sqv hinv
-  have hQq : (@Surjective.{u} ⊓ @Flat ⊓ @LocallyOfFinitePresentation :
-      MorphismProperty Scheme.{u}) ((BigFppfOver.toScheme B S hS).map q) :=
+  have hQq : (@AlgebraicGeometry.Surjective.{u} ⊓ @AlgebraicGeometry.Flat ⊓ @AlgebraicGeometry.LocallyOfFinitePresentation :
+      MorphismProperty AlgebraicGeometry.Scheme.{u}) ((BigFppfOver.toScheme B S hS).map q) :=
     ⟨⟨hqs, inferInstance⟩, inferInstance⟩
   exact presheaf_pullback_snd_of_isPullback_of_le_monomorphisms hPmono hX hY sq hr hqs hqe
     (MorphismProperty.DescendsAlong.of_isPullback csq.flip hQq
@@ -235,3 +237,4 @@ theorem isEffectiveDescentAlongSurjectiveEtale_of_hasDescendedHull [P.IsStableUn
 end AlgebraicGeometry.Space
 
 end
+end Stacks

@@ -87,25 +87,27 @@ the two statements agree.
 * [Stacks Project, Tag 07RN](https://stacks.math.columbia.edu/tag/07RN)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite Stacks.Flatness
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite Stacks.Flatness
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- **The finite-presentation closed enlargements of a closed subscheme are a directed set.**
 This is the `IsDirected` half of `Stacks.Flatness.finitePresentationSubscheme_isFiltered`, which
 proves it as a step inside its own proof and so does not make it available to instance search. -/
-instance isDirected_finitePresentationSubscheme {Y : Scheme.{u}} (K : Y.IdealSheafData) :
+instance isDirected_finitePresentationSubscheme {Y : AlgebraicGeometry.Scheme.{u}} (K : Y.IdealSheafData) :
     IsDirected (FinitePresentationSubscheme K) (· ≤ ·) :=
   ⟨fun J H ↦
       ⟨⟨J.val ⊔ H.val, finitePresentation_subschemeι_sup J.property.1 H.property.1,
       sup_le J.property.2 H.property.2⟩,
     Subtype.coe_le_coe.mp le_sup_left, Subtype.coe_le_coe.mp le_sup_right⟩⟩
 
-variable {X Y S : Scheme.{u}}
+variable {X Y S : AlgebraicGeometry.Scheme.{u}}
 
 /-- **The system of [Stacks, Tag 09ZP] as a descent situation.** For a closed immersion
 `j : X ⟶ Y` with `Y` quasi-compact and quasi-separated, the inverse system of the
@@ -114,16 +116,16 @@ finite-presentation closed subschemes of `Y` containing `X`, with its limit cone
 The transition morphisms are closed immersions, hence affine; every stage is a closed subscheme
 of `Y` and so inherits quasi-compactness and quasi-separatedness from it; and the limit is
 [Stacks, Tag 09ZP]. The base point is the zero ideal sheaf, i.e. `Y` itself. -/
-def properStageSituation (j : X ⟶ Y) [IsClosedImmersion j] [CompactSpace Y]
+def properStageSituation (j : X ⟶ Y) [AlgebraicGeometry.IsClosedImmersion j] [CompactSpace Y]
     [QuasiSeparatedSpace Y] : DescentSituation.{u, u} (FinitePresentationSubscheme j.ker) where
   system := properStageDiagram j
   transition_affine {_ _} g :=
     have := isClosedImmersion_subschemeDiagram_map j.ker g
-    inferInstanceAs (IsAffineHom ((subschemeDiagram j.ker).map g).left)
+    inferInstanceAs (AlgebraicGeometry.IsAffineHom ((subschemeDiagram j.ker).map g).left)
   quasiCompact i :=
-    QuasiCompact.compactSpace_of_compactSpace ((subschemeDiagram j.ker).obj (op i)).hom
+    AlgebraicGeometry.QuasiCompact.compactSpace_of_compactSpace ((subschemeDiagram j.ker).obj (op i)).hom
   quasiSeparated i :=
-    quasiSeparatedSpace_of_quasiSeparated ((subschemeDiagram j.ker).obj (op i)).hom
+    AlgebraicGeometry.quasiSeparatedSpace_of_quasiSeparated ((subschemeDiagram j.ker).obj (op i)).hom
   limitCone := Cone.mk X (properStageCone j)
   isLimit := isLimit_properStageCone j
   base := ⟨⊥, finitePresentation_subschemeι_bot, bot_le⟩
@@ -131,7 +133,7 @@ def properStageSituation (j : X ⟶ Y) [IsClosedImmersion j] [CompactSpace Y]
 /-- Each leg of the cone of `AlgebraicGeometry.properStageSituation`, followed by the structure
 morphism of its stage over `S`, is the composite `j ≫ p`. This is
 `AlgebraicGeometry.properStageCone_comp_properStageStructure` read at one object. -/
-theorem properStageCone_app_comp_properStageStructure_app (j : X ⟶ Y) [IsClosedImmersion j]
+theorem properStageCone_app_comp_properStageStructure_app (j : X ⟶ Y) [AlgebraicGeometry.IsClosedImmersion j]
     (p : Y ⟶ S) (i : (FinitePresentationSubscheme j.ker)ᵒᵖ) :
     (properStageCone j).app i ≫ (properStageStructure j p).app i = j ≫ p := by
   simpa using NatTrans.congr_app (properStageCone_comp_properStageStructure j p) i
@@ -145,10 +147,10 @@ than to the weaker `…_isClosedImmersion_of_exists_immersion`, which forgets th
 conclusions; [Stacks, Tag 09ZP] needs them. -/
 theorem exists_qcqs_finitePresentation_isClosedImmersion_of_isOneAffineOpenStep
     (hstep : Scheme.FiniteTypeApproximation.IsOneAffineOpenStep.{u})
-    (f : X ⟶ S) [LocallyOfFiniteType f]
+    (f : X ⟶ S) [AlgebraicGeometry.LocallyOfFiniteType f]
     [CompactSpace X] [QuasiSeparatedSpace X] [QuasiSeparatedSpace S] :
-    ∃ (X' : Scheme.{u}) (p : X' ⟶ S) (ι : X ⟶ X'),
-      FinitePresentation p ∧ IsClosedImmersion ι ∧ ι ≫ p = f ∧
+    ∃ (X' : AlgebraicGeometry.Scheme.{u}) (p : X' ⟶ S) (ι : X ⟶ X'),
+      FinitePresentation p ∧ AlgebraicGeometry.IsClosedImmersion ι ∧ ι ≫ p = f ∧
         CompactSpace X' ∧ QuasiSeparatedSpace X' :=
   exists_qcqs_finitePresentation_isClosedImmersion_of_exists_immersion f
     (exists_finitePresentation_isImmersion_of_isOneAffineOpenStep hstep f)
@@ -164,15 +166,15 @@ contain `X`, and the limit is [Stacks, Tag 09ZP]. No attribute is attached; see 
 implementation notes. -/
 theorem exists_finitePresentation_isLimit_of_isOneAffineOpenStep
     (hstep : Scheme.FiniteTypeApproximation.IsOneAffineOpenStep.{u})
-    (f : X ⟶ S) [LocallyOfFiniteType f]
+    (f : X ⟶ S) [AlgebraicGeometry.LocallyOfFiniteType f]
     [CompactSpace X] [QuasiSeparatedSpace X] [QuasiSeparatedSpace S] :
-    ∃ (I : Type u) (_ : SmallCategory I) (_ : IsCofiltered I) (D : I ⥤ Scheme.{u})
+    ∃ (I : Type u) (_ : SmallCategory I) (_ : IsCofiltered I) (D : I ⥤ AlgebraicGeometry.Scheme.{u})
       (t : D ⟶ (Functor.const I).obj S) (π : (Functor.const I).obj X ⟶ D)
       (_ : IsLimit (Cone.mk X π)),
       (∀ i : I, FinitePresentation (t.app i)) ∧ (∀ i : I, CompactSpace (D.obj i)) ∧
         (∀ i : I, QuasiSeparatedSpace (D.obj i)) ∧
-        (∀ (i i' : I) (g : i ⟶ i'), IsClosedImmersion (D.map g)) ∧
-        (∀ i : I, IsClosedImmersion (π.app i)) ∧ π ≫ t = (Functor.const I).map f := by
+        (∀ (i i' : I) (g : i ⟶ i'), AlgebraicGeometry.IsClosedImmersion (D.map g)) ∧
+        (∀ i : I, AlgebraicGeometry.IsClosedImmersion (π.app i)) ∧ π ≫ t = (Functor.const I).map f := by
   obtain ⟨Y, p, ι, hp, hι, hfac, hYc, hYq⟩ :=
     exists_qcqs_finitePresentation_isClosedImmersion_of_isOneAffineOpenStep hstep f
   have := hι
@@ -182,8 +184,8 @@ theorem exists_finitePresentation_isLimit_of_isOneAffineOpenStep
     isCofiltered_finitePresentationSubscheme_op ι.ker, properStageDiagram ι,
     properStageStructure ι p, properStageCone ι, isLimit_properStageCone ι,
     fun i => finitePresentation_properStageStructure_app ι p hp i,
-    fun i => QuasiCompact.compactSpace_of_compactSpace ((subschemeDiagram ι.ker).obj i).hom,
-    fun i => quasiSeparatedSpace_of_quasiSeparated ((subschemeDiagram ι.ker).obj i).hom,
+    fun i => AlgebraicGeometry.QuasiCompact.compactSpace_of_compactSpace ((subschemeDiagram ι.ker).obj i).hom,
+    fun i => AlgebraicGeometry.quasiSeparatedSpace_of_quasiSeparated ((subschemeDiagram ι.ker).obj i).hom,
     fun _ _ g => isClosedImmersion_subschemeDiagram_map ι.ker g,
     fun i => isClosedImmersion_properStageCone_app ι i, ?_⟩
   rw [properStageCone_comp_properStageStructure ι p, hfac]
@@ -203,16 +205,16 @@ finite presentation; every stage, being a closed subscheme of `Y`, inherits quas
 quasi-separatedness from `Y`; and both the transition morphisms and the projections from `X` are
 closed immersions because their composites with the closed immersions into `Y` are. -/
 @[stacks 09ZQ]
-theorem exists_isLimit_finitePresentation_isClosedImmersion (f : X ⟶ S) [LocallyOfFiniteType f]
+theorem exists_isLimit_finitePresentation_isClosedImmersion (f : X ⟶ S) [AlgebraicGeometry.LocallyOfFiniteType f]
     [CompactSpace X] [QuasiSeparatedSpace X] [QuasiSeparatedSpace S] :
     ∃ (I : Type u) (_ : Preorder I) (_ : Nonempty I) (_ : IsDirected I (· ≤ ·))
-      (D : Iᵒᵖ ⥤ Scheme.{u}) (t : D ⟶ (Functor.const Iᵒᵖ).obj S)
+      (D : Iᵒᵖ ⥤ AlgebraicGeometry.Scheme.{u}) (t : D ⟶ (Functor.const Iᵒᵖ).obj S)
       (p : (Functor.const Iᵒᵖ).obj X ⟶ D) (_ : IsLimit (Cone.mk X p)),
       p ≫ t = (Functor.const Iᵒᵖ).map f ∧
         (∀ i, FinitePresentation (t.app i) ∧ CompactSpace (D.obj i) ∧
           QuasiSeparatedSpace (D.obj i)) ∧
-        (∀ (i i' : Iᵒᵖ) (g : i ⟶ i'), IsClosedImmersion (D.map g)) ∧
-        ∀ i, IsClosedImmersion (p.app i) := by
+        (∀ (i i' : Iᵒᵖ) (g : i ⟶ i'), AlgebraicGeometry.IsClosedImmersion (D.map g)) ∧
+        ∀ i, AlgebraicGeometry.IsClosedImmersion (p.app i) := by
   obtain ⟨Y, q, j, hq, hj, hjq, hYc, hYq⟩ :=
     exists_qcqs_finitePresentation_isClosedImmersion_of_exists_immersion f
       (exists_finitePresentation_isImmersion f)
@@ -223,10 +225,10 @@ theorem exists_isLimit_finitePresentation_isClosedImmersion (f : X ⟶ S) [Local
     exists_isLimit_closedImmersion_finitePresentation j
   have hproj (i : Iᵒᵖ) : p.app i ≫ tY.app i = j := by
     simpa using congrArg (fun α ↦ α.app i) hbase
-  have hcancel : ∀ {A B : Scheme.{u}} (a : A ⟶ B) (b : B ⟶ Y) (c : A ⟶ Y), a ≫ b = c →
-      IsClosedImmersion b → IsClosedImmersion c → IsClosedImmersion a := by
+  have hcancel : ∀ {A B : AlgebraicGeometry.Scheme.{u}} (a : A ⟶ B) (b : B ⟶ Y) (c : A ⟶ Y), a ≫ b = c →
+      AlgebraicGeometry.IsClosedImmersion b → AlgebraicGeometry.IsClosedImmersion c → AlgebraicGeometry.IsClosedImmersion a := by
     rintro A B a b _ rfl _ _
-    exact IsClosedImmersion.of_comp a b
+    exact AlgebraicGeometry.IsClosedImmersion.of_comp a b
   refine ⟨I, hpre, hne, hdir, D, tY ≫ (Functor.const Iᵒᵖ).map q, p, hlim, ?_, ?_, ?_, ?_⟩
   · ext i
     change p.app i ≫ tY.app i ≫ q = f
@@ -236,8 +238,8 @@ theorem exists_isLimit_finitePresentation_isClosedImmersion (f : X ⟶ S) [Local
     refine ⟨?_, ?_, ?_⟩
     · change FinitePresentation (tY.app i ≫ q)
       exact hfp.comp hq
-    · exact @QuasiCompact.compactSpace_of_compactSpace _ _ (tY.app i) hfp.quasiCompact hYc
-    · exact @quasiSeparatedSpace_of_quasiSeparated _ _ (tY.app i) hYq hfp.quasiSeparated
+    · exact @AlgebraicGeometry.QuasiCompact.compactSpace_of_compactSpace _ _ (tY.app i) hfp.quasiCompact hYc
+    · exact @AlgebraicGeometry.quasiSeparatedSpace_of_quasiSeparated _ _ (tY.app i) hYq hfp.quasiSeparated
   · intro i i' g
     exact hcancel _ _ _ (by simp [tY.naturality g]) (hstage i').1 (hstage i).1
   · intro i
@@ -254,18 +256,18 @@ first such stage is the scheme asked for. No attribute is attached; see the impl
 notes. -/
 theorem exists_isSeparated_finitePresentation_isClosedImmersion_of_isOneAffineOpenStep
     (hstep : Scheme.FiniteTypeApproximation.IsOneAffineOpenStep.{u})
-    (f : X ⟶ S) [IsSeparated f] [LocallyOfFiniteType f] [QuasiCompact f]
+    (f : X ⟶ S) [AlgebraicGeometry.IsSeparated f] [AlgebraicGeometry.LocallyOfFiniteType f] [AlgebraicGeometry.QuasiCompact f]
     [CompactSpace S] [QuasiSeparatedSpace S] :
-    ∃ (X' : Scheme.{u}) (p : X' ⟶ S) (ι : X ⟶ X'),
-      FinitePresentation p ∧ IsSeparated p ∧ IsClosedImmersion ι ∧ ι ≫ p = f := by
-  have : CompactSpace X := QuasiCompact.compactSpace_of_compactSpace f
-  have : QuasiSeparatedSpace X := quasiSeparatedSpace_of_quasiSeparated f
+    ∃ (X' : AlgebraicGeometry.Scheme.{u}) (p : X' ⟶ S) (ι : X ⟶ X'),
+      FinitePresentation p ∧ AlgebraicGeometry.IsSeparated p ∧ AlgebraicGeometry.IsClosedImmersion ι ∧ ι ≫ p = f := by
+  have : CompactSpace X := AlgebraicGeometry.QuasiCompact.compactSpace_of_compactSpace f
+  have : QuasiSeparatedSpace X := AlgebraicGeometry.quasiSeparatedSpace_of_quasiSeparated f
   obtain ⟨Y, p, ι, hp, hι, hfac, hYc, hYq⟩ :=
     exists_qcqs_finitePresentation_isClosedImmersion_of_isOneAffineOpenStep hstep f
   have := hι
   have := hYc
   have := hYq
-  have hsep : IsSeparated ((properStageCone ι).app (op (properStageSituation ι).base) ≫
+  have hsep : AlgebraicGeometry.IsSeparated ((properStageCone ι).app (op (properStageSituation ι).base) ≫
       (properStageStructure ι p).app (op (properStageSituation ι).base)) := by
     rw [properStageCone_app_comp_properStageStructure_app ι p, hfac]
     infer_instance
@@ -280,3 +282,4 @@ theorem exists_isSeparated_finitePresentation_isClosedImmersion_of_isOneAffineOp
 end AlgebraicGeometry
 
 end
+end Stacks

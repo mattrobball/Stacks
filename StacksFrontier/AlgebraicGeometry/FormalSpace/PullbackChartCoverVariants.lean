@@ -25,12 +25,12 @@ namespace AlgebraicGeometry.FormalSpace
 
 universe u
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : Stacks.AlgebraicGeometry.BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
 
 
 section ChartCover
 
-attribute [local instance] sheaf_hasColimits
+attribute [local instance] Stacks.AlgebraicGeometry.FormalSpace.sheaf_hasColimits
 
 end ChartCover
 

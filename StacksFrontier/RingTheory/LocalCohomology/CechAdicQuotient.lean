@@ -90,12 +90,12 @@ localized summands. -/
 theorem cechTermMap_eq_lmap {M N : ModuleCat.{u} A} (q : M ⟶ N) (p : ℕ) :
     cechTermMap g q p =
       DirectSum.lmap (ι := {s : Finset (Fin r) // s.card = p})
-        (M := fun s => _root_.Cech.cechMod g M s.val) (N := fun s => _root_.Cech.cechMod g N s.val)
+        (M := fun s => Cech.cechMod g M s.val) (N := fun s => Cech.cechMod g N s.val)
         (fun s => cechModMap g q s.val) := by
   classical
   refine DirectSum.linearMap_ext A fun s => LinearMap.ext fun x => ?_
-  change cechTermMap g q p (DirectSum.lof A _ (fun s => _root_.Cech.cechMod g M s.val) s x) =
-    DirectSum.lmap _ (DirectSum.lof A _ (fun s => _root_.Cech.cechMod g M s.val) s x)
+  change cechTermMap g q p (DirectSum.lof A _ (fun s => Cech.cechMod g M s.val) s x) =
+    DirectSum.lmap _ (DirectSum.lof A _ (fun s => Cech.cechMod g M s.val) s x)
   rw [cechTermMap_lof, DirectSum.lmap_lof]
 
 /-- The map induced on a term of the Čech complex by a surjection is surjective. -/
@@ -137,9 +137,9 @@ theorem surjective_and_ker_extendedCechComplexMap_f {M N : ModuleCat.{u} A} (q :
       HomologicalComplex.extendMap_f (cechComplexMap.{0} g q) ComplexShape.embeddingUpNat hp
     rw [e]
     exact surjective_and_ker_of_conj
-      (HomologicalComplex.extendXIso (_root_.Cech.cechComplex g M) ComplexShape.embeddingUpNat
+      (HomologicalComplex.extendXIso (Root.Cech.cechComplex g M) ComplexShape.embeddingUpNat
         hp).toLinearEquiv
-      (HomologicalComplex.extendXIso (_root_.Cech.cechComplex g N) ComplexShape.embeddingUpNat
+      (HomologicalComplex.extendXIso (Root.Cech.cechComplex g N) ComplexShape.embeddingUpNat
         hp).toLinearEquiv
       (cechTermMap g q p) J (surjective_cechTermMap g q hs p) (ker_cechTermMap g q J hk p)
   · have hz : ∀ i : ℕ, ComplexShape.embeddingUpNat.f i ≠ n := fun i hi => by

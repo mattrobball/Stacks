@@ -37,6 +37,7 @@ Nothing here constructs the differential `δ`, the connection on `N` or proves t
 to zero: these are data and hypotheses.
 -/
 
+namespace Stacks
 attribute [local instance high]
   CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
   CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
@@ -46,8 +47,8 @@ attribute [local instance high]
 
 @[expose] public noncomputable section
 
-open CategoryTheory DividedPowers
-open scoped TensorProduct
+open _root_.CategoryTheory _root_.DividedPowers
+open scoped _root_.TensorProduct
 
 universe u
 
@@ -60,16 +61,16 @@ variable {p : ℕ} {D : Type*} [CommRing D]
 /-- **If `p^k = 0` in `D`, then `(p)^k` kills every `D`-module.** -/
 theorem pAdicIdeal_pow_smul_top_eq_bot {k : ℕ} (hk : (p : D) ^ k = 0) (X : Type*)
     [AddCommGroup X] [Module D X] :
-    (pAdicIdeal (A := D) p) ^ k • (⊤ : Submodule D X) = ⊥ := by
-  rw [pAdicIdeal, Ideal.span_singleton_pow, hk, Ideal.span_singleton_eq_bot.mpr rfl,
+    (DividedPowers.pAdicIdeal (A := D) p) ^ k • (⊤ : Submodule D X) = ⊥ := by
+  rw [DividedPowers.pAdicIdeal, Ideal.span_singleton_pow, hk, Ideal.span_singleton_eq_bot.mpr rfl,
     Submodule.bot_smul]
 
 /-- **When `p` is nilpotent in `D`, every `D`-module is `p`-adically complete.** -/
 theorem isAdicComplete_of_pow_eq_zero (hpk : ∃ k : ℕ, (p : D) ^ k = 0) (X : Type*)
-    [AddCommGroup X] [Module D X] : IsAdicComplete (pAdicIdeal (A := D) p) X := by
+    [AddCommGroup X] [Module D X] : IsAdicComplete (DividedPowers.pAdicIdeal (A := D) p) X := by
   obtain ⟨k, hk⟩ := hpk
   have hbot := pAdicIdeal_pow_smul_top_eq_bot hk X
-  have hle : ∀ n, k ≤ n → (pAdicIdeal (A := D) p) ^ n • (⊤ : Submodule D X) = ⊥ := fun n hn ↦
+  have hle : ∀ n, k ≤ n → (DividedPowers.pAdicIdeal (A := D) p) ^ n • (⊤ : Submodule D X) = ⊥ := fun n hn ↦
     eq_bot_iff.mpr (hbot ▸ Submodule.smul_mono_left (Ideal.pow_le_pow_right hn))
   refine { haus' := fun x hx ↦ ?_, prec' := fun f hf ↦ ⟨f k, fun n ↦ ?_⟩ }
   · have := hx k
@@ -83,14 +84,14 @@ theorem isAdicComplete_of_pow_eq_zero (hpk : ∃ k : ℕ, (p : D) ^ k = 0) (X : 
 /-- **When `p` is nilpotent in `D`, every `D`-module is its own `p`-adic completion**: the map
 `AdicCompletion.of` is a linear equivalence. -/
 def ofLinearEquivOfPowEqZero (hpk : ∃ k : ℕ, (p : D) ^ k = 0) (X : Type*) [AddCommGroup X]
-    [Module D X] : X ≃ₗ[D] AdicCompletion (pAdicIdeal (A := D) p) X :=
+    [Module D X] : X ≃ₗ[D] AdicCompletion (DividedPowers.pAdicIdeal (A := D) p) X :=
   haveI := isAdicComplete_of_pow_eq_zero hpk X
-  AdicCompletion.ofLinearEquiv (pAdicIdeal (A := D) p) X
+  AdicCompletion.ofLinearEquiv (DividedPowers.pAdicIdeal (A := D) p) X
 
 /-- The equivalence `ofLinearEquivOfPowEqZero` is `AdicCompletion.of`. -/
 @[simp] theorem ofLinearEquivOfPowEqZero_apply (hpk : ∃ k : ℕ, (p : D) ^ k = 0) (X : Type*)
     [AddCommGroup X] [Module D X] (x : X) :
-    ofLinearEquivOfPowEqZero hpk X x = AdicCompletion.of (pAdicIdeal (A := D) p) X x :=
+    ofLinearEquivOfPowEqZero hpk X x = AdicCompletion.of (DividedPowers.pAdicIdeal (A := D) p) X x :=
   rfl
 
 /-- **Two additive maps out of a completed tensor product agree as soon as they agree on pure
@@ -350,3 +351,5 @@ theorem isIso_reduceComplexHom (Θ1 : R.Om 1 →ₛₗ[θ] Ω') (Θ : ∀ a, R.O
 end FormsData.ConnModule
 
 end Crystalline
+end
+end Stacks

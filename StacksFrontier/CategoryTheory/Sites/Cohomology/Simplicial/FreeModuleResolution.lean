@@ -74,7 +74,7 @@ theorem exists_epi_isFreeSumModule (M : Modules J A) :
   let ι := Σ X : SimplexCategory × C, (G.obj M).obj (op X)
   let X : ι → SimplexCategory × C := fun i ↦ i.1
   let s : (∐ fun i ↦ yoneda.obj (X i)) ⟶ G.obj M :=
-    Sigma.desc fun i ↦ yonedaEquiv.symm i.2
+    Limits.Sigma.desc fun i ↦ yonedaEquiv.symm i.2
   have hs : Epi s := by
     have (Y : (SimplexCategory × C)ᵒᵖ) : Epi (s.app Y) := by
       refine (epi_iff_surjective _).2 fun x ↦ ?_

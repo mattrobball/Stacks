@@ -45,29 +45,29 @@ the ideals they generate are equal.
 
 @[expose] public noncomputable section
 
-open CategoryTheory AlgebraicGeometry AlgebraicGeometry.SmallEtale
+open CategoryTheory AlgebraicGeometry _root_.Stacks.AlgebraicGeometry.SmallEtale
 
 universe u
 
 namespace Stacks.EtaleCohomology
 
-variable (B : BigEtaleSite.{u}) (X : B.Scheme) (ℓ : ℕ)
+variable (B : AlgebraicGeometry.BigEtaleSite.{u}) (X : B.Scheme) (ℓ : ℕ)
 
 variable [∀ (n : ℕ) (S T : B.Scheme) (f : T ⟶ S),
-  ((smallEtaleBaseChange B f).sheafPushforwardContinuous
+  ((AlgebraicGeometry.smallEtaleBaseChange B f).sheafPushforwardContinuous
     (ModuleCat.{u + 1} (ZMod (ℓ ^ (n + 1))))
-    (SmallEtale.topology B S.obj S.property)
-    (SmallEtale.topology B T.obj T.property)).IsRightAdjoint]
-variable [∀ (n : ℕ) (T : B.Scheme) (V : SmallEtale B T.obj T.property),
-  HasWeakSheafify ((SmallEtale.topology B T.obj T.property).over V)
+    (topology B S.obj S.property)
+    (topology B T.obj T.property)).IsRightAdjoint]
+variable [∀ (n : ℕ) (T : B.Scheme) (V : AlgebraicGeometry.SmallEtale B T.obj T.property),
+  HasWeakSheafify ((topology B T.obj T.property).over V)
     (ModuleCat.{u + 1} (ZMod (ℓ ^ (n + 1))))]
 variable [∀ n : ℕ, HasWeakSheafify
-  (SmallEtale.topology B X.obj X.property)
+  (topology B X.obj X.property)
   (ModuleCat.{u + 1} (ZMod (ℓ ^ (n + 1))))]
-variable [IsNoetherian X.obj] [Fact ℓ.Prime]
+variable [AlgebraicGeometry.IsNoetherian X.obj] [Fact ℓ.Prime]
 
 private noncomputable def stalkSystem
-    (F : LAdicSheaf B X ℓ) (x : GeometricPoint X.obj) :
+    (F : LAdicSheaf B X ℓ) (x : AlgebraicGeometry.GeometricPoint X.obj) :
     Stacks.AdicCompletion.InverseLimit.InverseSystem
       (Ideal.span ({(ℓ : PadicInt ℓ)} : Set (PadicInt ℓ))) := by
   classical
@@ -124,7 +124,7 @@ private noncomputable def stalkSystem
       rfl
 
 private noncomputable def stalkSystemLimitEquiv
-    (F : LAdicSheaf B X ℓ) (x : GeometricPoint X.obj) :
+    (F : LAdicSheaf B X ℓ) (x : AlgebraicGeometry.GeometricPoint X.obj) :
     LAdicSheaf.stalk B X ℓ F x ≃ₗ[PadicInt ℓ]
       (stalkSystem B X ℓ F x).limit := by
   classical
@@ -161,7 +161,7 @@ private noncomputable def stalkSystemLimitEquiv
 /-- The stalk of an ℓ-adic sheaf is finite over the ℓ-adic integers. -/
 @[stacks 03UQ "finite_limit_stalk"]
 public instance LAdicSheaf.finite_stalk
-    (F : LAdicSheaf B X ℓ) (x : GeometricPoint X.obj) :
+    (F : LAdicSheaf B X ℓ) (x : AlgebraicGeometry.GeometricPoint X.obj) :
     Module.Finite (PadicInt ℓ)
       (LAdicSheaf.stalk B X ℓ F x) := by
   classical
@@ -187,7 +187,7 @@ public instance LAdicSheaf.finite_stalk
 /-- A stalk of an ℓ-adic sheaf is a sum of free and prime-power cyclic modules. -/
 @[stacks 03UQ "stalk_structure"]
 public theorem LAdicSheaf.stalk_equiv_free_prod_torsion
-    (F : LAdicSheaf B X ℓ) (x : GeometricPoint X.obj) :
+    (F : LAdicSheaf B X ℓ) (x : AlgebraicGeometry.GeometricPoint X.obj) :
     ∃ (r t : ℕ) (e : Fin t → ℕ),
       (∀ i, 1 ≤ e i) ∧
       Nonempty (LAdicSheaf.stalk B X ℓ F x ≃ₗ[PadicInt ℓ]

@@ -140,8 +140,8 @@ variable {R S : Type u} [CommRing R] [CommRing S] [Algebra R S] (𝒮 : ℕ → 
 
 /-- The two spellings of the homogeneous ideal of equations of a closed subscheme of `Proj 𝒮`
 agree: they are the same span of the same set of homogeneous elements. -/
-theorem idealOfClosedSubscheme_eq {Z : Scheme.{u}} (i : Z ⟶ Proj 𝒮) [IsClosedImmersion i] :
-    idealOfClosedSubscheme 𝒮 i =
+theorem idealOfClosedSubscheme_eq {Z : Scheme.{u}} (i : Z ⟶ AlgebraicGeometry.Proj 𝒮) [IsClosedImmersion i] :
+    AlgebraicGeometry.ProjectiveSpectrum.Proj.idealOfClosedSubscheme 𝒮 i =
       Stacks.AlgebraicGeometry.IdealOfClosedSubscheme.idealOfClosedSubscheme 𝒮 i :=
   rfl
 
@@ -159,7 +159,7 @@ theorem exists_equalDegree_finite_cover [CompactSpace (AlgebraicGeometry.Proj �
     ∃ (D : ℕ) (t : Finset S), 0 < D ∧ (∀ g ∈ t, g ∈ 𝒮 D) ∧
       ⨆ j : {x : S // x ∈ t}, Proj.basicOpen 𝒮 (j : S) = ⊤ := by
   obtain ⟨D, hD, t, ht, hcov⟩ :=
-    _root_.AlgebraicGeometry.Proj.exists_common_degree_finite_basicOpen_cover 𝒮 ⊤
+    AlgebraicGeometry.Proj.exists_common_degree_finite_basicOpen_cover 𝒮 ⊤
       (by rw [TopologicalSpace.Opens.coe_top]; exact isCompact_univ)
   refine ⟨D, t, hD, ht, ?_⟩
   have hrw : ⨆ j : {x : S // x ∈ t}, Proj.basicOpen 𝒮 (j : S)
@@ -175,7 +175,7 @@ discharge the quasi-compactness hypothesis of the general statements. -/
 theorem compactSpace_of_adjoin_degreeOne_eq_top [IsNoetherianRing S]
     (hgen : Algebra.adjoin (𝒮 0) ((𝒮 1 : Set S)) = ⊤) :
     CompactSpace (AlgebraicGeometry.Proj 𝒮) :=
-  (_root_.AlgebraicGeometry.Proj.compactSpace_iff 𝒮).mpr <| by
+  (AlgebraicGeometry.Proj.compactSpace_iff 𝒮).mpr <| by
     obtain ⟨t, ht1, hspan⟩ :=
       AlgebraicGeometry.ProjectiveSpectrum.Proj.exists_finset_degreeOne_span_irrelevant 𝒮 hgen
     refine ⟨t, fun g hg => ⟨1, Nat.one_pos, ht1 g hg⟩, ?_⟩
@@ -192,21 +192,21 @@ The forward implication is the saturation step and the backward one the vanishin
 section of `f ^ k · a` on `Z`. -/
 theorem app_awayMk_eq_zero_iff {d : ℕ} (hd : 0 < d) {ι : Type*} [Finite ι] (fam : ι → S)
     (hfam : ∀ j, fam j ∈ 𝒮 d) (hcov : ⨆ j, Proj.basicOpen 𝒮 (fam j) = ⊤)
-    {Z : Scheme.{u}} (i : Z ⟶ Proj 𝒮) [IsClosedImmersion i] {f : S} (hf : f ∈ 𝒮 d)
+    {Z : Scheme.{u}} (i : Z ⟶ AlgebraicGeometry.Proj 𝒮) [IsClosedImmersion i] {f : S} (hf : f ∈ 𝒮 d)
     (n : ℕ) (a : S) (ha : a ∈ 𝒮 (n • d)) :
     (i.app (Proj.basicOpen 𝒮 f)).hom
         ((Proj.awayToSection 𝒮 f).hom (HomogeneousLocalization.Away.mk 𝒮 hf n a ha)) = 0 ↔
-      ∃ k : ℕ, f ^ k * a ∈ idealOfClosedSubscheme 𝒮 i := by
-  refine ⟨fun h => exists_pow_mul_mem_idealOfClosedSubscheme 𝒮 hd fam hfam hcov hf i n
+      ∃ k : ℕ, f ^ k * a ∈ AlgebraicGeometry.ProjectiveSpectrum.Proj.idealOfClosedSubscheme 𝒮 i := by
+  refine ⟨fun h => AlgebraicGeometry.ProjectiveSpectrum.Proj.exists_pow_mul_mem_idealOfClosedSubscheme 𝒮 hd fam hfam hcov hf i n
     ⟨a, ha⟩ (RingHom.mem_ker.mpr h), ?_⟩
   rintro ⟨k, hk⟩
   have hmem : f ^ k * a ∈ 𝒮 ((k + n) • d) := by
     have hp := SetLike.mul_mem_graded (SetLike.pow_mem_graded (A := 𝒮) k hf) ha
     rwa [← add_smul] at hp
-  have := algebraicGeometry_isInvertible_twistingSheaf_of_cover 𝒮 fam d hfam hcov (k + n)
-  have h1 := chartFraction_mem_ker_app_of_mem_idealOfClosedSubscheme 𝒮 hf hd i
+  have := AlgebraicGeometry.ProjectiveSpectrum.Proj.algebraicGeometry_isInvertible_twistingSheaf_of_cover 𝒮 fam d hfam hcov (k + n)
+  have h1 := AlgebraicGeometry.ProjectiveSpectrum.Proj.chartFraction_mem_ker_app_of_mem_idealOfClosedSubscheme 𝒮 hf hd i
     (k + n) ⟨f ^ k * a, hmem⟩ hk
-  rw [chartFraction_pow_mul_left 𝒮 hf k n ⟨a, ha⟩ ⟨f ^ k * a, hmem⟩ rfl] at h1
+  rw [AlgebraicGeometry.ProjectiveSpectrum.Proj.chartFraction_pow_mul_left 𝒮 hf k n ⟨a, ha⟩ ⟨f ^ k * a, hmem⟩ rfl] at h1
   exact RingHom.mem_ker.mp h1
 
 /-- **A closed subscheme of `Proj 𝒮` is the `Proj` of the quotient by its ideal of equations.**
@@ -217,7 +217,7 @@ common positive degree `D`; the chart comparison holds on each of them, and the 
 it needs are invertible by the cover alone. -/
 @[ega "II 2.9.2" "more general"]
 theorem saturationIdentification [CompactSpace (AlgebraicGeometry.Proj 𝒮)]
-    {Z : Scheme.{u}} (i : Z ⟶ Proj 𝒮) [IsClosedImmersion i] :
+    {Z : Scheme.{u}} (i : Z ⟶ AlgebraicGeometry.Proj 𝒮) [IsClosedImmersion i] :
     SaturationIdentification 𝒮 i := by
   obtain ⟨D, t, hD, ht, hcov⟩ := exists_equalDegree_finite_cover 𝒮
   have hfam : ∀ j : {x : S // x ∈ t}, (j : S) ∈ 𝒮 D := fun j => ht _ j.property
@@ -228,7 +228,7 @@ theorem saturationIdentification [CompactSpace (AlgebraicGeometry.Proj 𝒮)]
 
 /-- `Z` and `Proj (𝒮 / I(Z))` cut out the same ideal sheaf of `Proj 𝒮`. -/
 theorem ker_eq_ker_ambientHom [CompactSpace (AlgebraicGeometry.Proj 𝒮)]
-    {Z : Scheme.{u}} (i : Z ⟶ Proj 𝒮) [IsClosedImmersion i] :
+    {Z : Scheme.{u}} (i : Z ⟶ AlgebraicGeometry.Proj 𝒮) [IsClosedImmersion i] :
     i.ker = (ambientHom 𝒮 i).ker :=
   Stacks.ProjQuotientSaturationKer.ker_eq_of_saturationIdentification 𝒮 i
     (saturationIdentification 𝒮 i)
@@ -241,7 +241,7 @@ subschemes have the same ideal sheaf. -/
   `X = Proj 𝒮` quasi-compact, every closed subscheme `Z ⊆ X` has the form `V₊(I(Z))`",
   ega "II 2.9.2" "more general"]
 def projQuotientIso [CompactSpace (AlgebraicGeometry.Proj 𝒮)]
-    {Z : Scheme.{u}} (i : Z ⟶ Proj 𝒮) [IsClosedImmersion i] :
+    {Z : Scheme.{u}} (i : Z ⟶ AlgebraicGeometry.Proj 𝒮) [IsClosedImmersion i] :
     Z ≅ projQuotient 𝒮 i :=
   haveI : IsClosedImmersion (ambientHom 𝒮 i) := isClosedImmersion_ambientHom 𝒮 i
   haveI : IsIso (IsClosedImmersion.lift (ambientHom 𝒮 i) i
@@ -255,7 +255,7 @@ is an equality of closed subschemes of `Proj 𝒮` and not merely an abstract is
   affine base", stacks 0BXK "the first assertion: the identification `Z = V₊(I(Z))` is one of \
   closed subschemes of `X = Proj 𝒮`, not merely an abstract isomorphism"]
 theorem projQuotientIso_hom_comp_ambientHom [CompactSpace (AlgebraicGeometry.Proj 𝒮)]
-    {Z : Scheme.{u}} (i : Z ⟶ Proj 𝒮) [IsClosedImmersion i] :
+    {Z : Scheme.{u}} (i : Z ⟶ AlgebraicGeometry.Proj 𝒮) [IsClosedImmersion i] :
     (projQuotientIso 𝒮 i).hom ≫ ambientHom 𝒮 i = i :=
   have : IsClosedImmersion (ambientHom 𝒮 i) := isClosedImmersion_ambientHom 𝒮 i
   IsClosedImmersion.lift_fac (ambientHom 𝒮 i) i (ker_eq_ker_ambientHom 𝒮 i).symm.le
@@ -264,7 +264,7 @@ theorem projQuotientIso_hom_comp_ambientHom [CompactSpace (AlgebraicGeometry.Pro
 discharged: the quotient by the ideal of equations is degreewise surjective with the expected
 kernel, its `Proj` is a closed subscheme of `Proj 𝒮`, and it is `Z`. -/
 def projQuotientPresentation [CompactSpace (AlgebraicGeometry.Proj 𝒮)]
-    {Z : Scheme.{u}} (i : Z ⟶ Proj 𝒮) [IsClosedImmersion i] :
+    {Z : Scheme.{u}} (i : Z ⟶ AlgebraicGeometry.Proj 𝒮) [IsClosedImmersion i] :
     ProjQuotientPresentation 𝒮 i where
   quotient_epi := surjective_quotientMk 𝒮 i
   quotient_kernel := quotientMk_coe_eq_zero_iff 𝒮 i
@@ -283,7 +283,7 @@ ideal.** Over a Noetherian ring, the hypothesis that the grading be generated in
 automatic for a polynomial ring. -/
 @[ega "II 2.9.2" "(ii), special case"]
 def projectiveSpace_projQuotientIso [IsNoetherianRing R'] {Z : Scheme.{u}}
-    (i : Z ⟶ Proj (MvPolynomial.homogeneousSubmodule (Fin e) R')) [IsClosedImmersion i] :
+    (i : Z ⟶ AlgebraicGeometry.Proj (MvPolynomial.homogeneousSubmodule (Fin e) R')) [IsClosedImmersion i] :
     Z ≅ projQuotient (MvPolynomial.homogeneousSubmodule (Fin e) R') i :=
   haveI : CompactSpace (AlgebraicGeometry.Proj
       (MvPolynomial.homogeneousSubmodule (Fin e) R')) :=

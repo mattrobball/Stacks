@@ -53,8 +53,8 @@ attribute [local instance] Sheaf.monoidalCategory isMonoidal_W_etaleModules
 variable (k : Type u) [Field k] [Fintype k] {A : Type u} [CommRing A] [Algebra k A] (g : A)
   {A' : Type u} [CommRing A'] [Algebra k A'] (φ : A →ₐ[k] A')
   [ConnectedSpace (Spec (.of A))] [ConnectedSpace (Spec (.of A'))]
-  (Λ : Type) [CommRing Λ] [Finite Λ] (ψ : AddChar k Λ) (B : BigEtaleSite.{u})
-  (hX : schemeSizeBelow B.cutoff (Spec (.of A))) (hX' : schemeSizeBelow B.cutoff (Spec (.of A')))
+  (Λ : Type) [CommRing Λ] [Finite Λ] (ψ : AddChar k Λ) (B : AlgebraicGeometry.BigEtaleSite.{u})
+  (hX : AlgebraicGeometry.schemeSizeBelow B.cutoff (Spec (.of A))) (hX' : AlgebraicGeometry.schemeSizeBelow B.cutoff (Spec (.of A')))
   {Y : Scheme.{u}} (e : Y ⟶ Spec (.of A'))
 
 include hX' in
@@ -63,8 +63,8 @@ base point of `L_ψ(g)` being the image of a geometric point of `Spec A'`. -/
 theorem nonempty_etaleModuleInverseImage_artinSchreierLevelSheaf_iso_tensorUnit
     (c : A') (hc : φ g = c ^ Fintype.card k - c) {h : Y ⟶ Spec (.of A)}
     (hh : h = e ≫ Spec.map (CommRingCat.ofHom φ.toRingHom))
-    {x : GeometricPoint (Spec (.of A))} (p₀ : (finiteEtaleFiberFunctor x).obj (cover k A g))
-    (y : GeometricPoint (Spec (.of A')))
+    {x : AlgebraicGeometry.GeometricPoint (Spec (.of A))} (p₀ : (AlgebraicGeometry.finiteEtaleFiberFunctor x).obj (cover k A g))
+    (y : AlgebraicGeometry.GeometricPoint (Spec (.of A')))
     (hy : y.map (Spec.map (CommRingCat.ofHom φ.toRingHom)) = x) :
     Nonempty ((etaleModuleInverseImage.{u, 0} Λ h).obj
         (artinSchreierLevelSheaf k A g Λ ψ B hX x p₀) ≅

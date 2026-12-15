@@ -56,6 +56,7 @@ to the derived category.  The quotient algebra is written explicitly as the quot
 * [Stacks Project, Tag 0GAV](https://stacks.math.columbia.edu/tag/0GAV)
 -/
 
+namespace Stacks
 @[expose] public section
 
 attribute [local instance] HasDerivedCategory.standard
@@ -64,7 +65,7 @@ namespace Rig
 
 section
 
-open CategoryTheory CategoryTheory.Limits MvPolynomial
+open _root_.CategoryTheory _root_.CategoryTheory.Limits MvPolynomial
 
 universe u
 
@@ -299,7 +300,7 @@ end
 
 section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u v
 
@@ -451,7 +452,7 @@ private theorem ext_one_annihilated_of_factor
     (hfac : ∃ h : C.X 0 ⟶ C.X (-1),
       C.d (-1) 0 ≫ h = a • 𝟙 (C.X (-1))) :
     ∀ (N : ModuleCat.{v} R)
-      (ξ : DerivedCategory.Ext (DerivedCategory.Q.obj C)
+      (ξ : CategoryTheory.DerivedCategory.Ext (DerivedCategory.Q.obj C)
         ((DerivedCategory.singleFunctor (ModuleCat.{v} R) 0).obj N) 1),
       a • ξ = 0 := by
   let targetIso (N : ModuleCat.{v} R) :
@@ -526,7 +527,7 @@ public theorem jacobianDet_smul_ext_one_naiveCotangentComplex_eq_zero
     (h : m ≤ n)
     (N : ModuleCat.{max u v}
       (MvPolynomial (Fin n) A ⧸ Ideal.span (Set.range f)))
-    (x : DerivedCategory.Ext
+    (x : CategoryTheory.DerivedCategory.Ext
       (derivedNaiveCotangentComplex A
         (MvPolynomial (Fin n) A ⧸ Ideal.span (Set.range f)))
       ((DerivedCategory.singleFunctor
@@ -562,3 +563,4 @@ end
 end Rig
 
 end
+end Stacks

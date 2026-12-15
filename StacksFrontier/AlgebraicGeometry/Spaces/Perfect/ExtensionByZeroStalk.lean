@@ -72,17 +72,19 @@ summand indexed by a lift `ū` is the stalk of `𝒢` at the point of the locali
 * [Stacks Project, Tag 0DF9](https://stacks.math.columbia.edu/tag/0DF9)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 namespace ExtensionByZeroStalk
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S) (X : AlgebraicSpaces B S hS)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S) (X : AlgebraicSpaces B S hS)
 
 /-- Sheaves of `𝒪_X`-modules on the spaces-étale ringed site of `X`, with sections in the
 universe in which that site lives. -/
@@ -101,7 +103,7 @@ local instance (priority := high) locallySmall_spacesEtaleRingedSite_extensionBy
 fibre functor raised to the universe of the module sections. -/
 abbrev sitePoint (x : GeometricPoint B S hS X.obj) :
     GrothendieckTopology.Point.{u + 1} (spacesEtaleRingedSite B S hS X).J :=
-  (spacesEtaleSitePoint x).ulift.{u + 1}
+  (CategoryTheory.GrothendieckTopology.Point.ulift.{u + 1} (spacesEtaleSitePoint x))
 
 /-- The stalk of an `𝒪_X`-module at a geometric point of `X`: the filtered colimit of its
 sections over the étale neighbourhoods of the point. -/
@@ -151,8 +153,8 @@ def sumReindex {V : (spacesEtaleRingedSite B S hS X).C} {x : GeometricPoint B S 
       ((Stacks.SheafOfModules.Tensor.ringSheaf (spacesEtaleRingedSite B S hS X).O).over V)) :
     (∐ fun v : ULift.{u + 1} (Lifts V x) => liftedStalk v.down G) ≅
       ∐ fun v : Lifts V x => liftedStalk v G where
-  hom := Sigma.desc fun v => Sigma.ι (fun v : Lifts V x => liftedStalk v G) v.down
-  inv := Sigma.desc fun v =>
+  hom := Limits.Sigma.desc fun v => Sigma.ι (fun v : Lifts V x => liftedStalk v G) v.down
+  inv := Limits.Sigma.desc fun v =>
     Sigma.ι (fun v : ULift.{u + 1} (Lifts V x) => liftedStalk v.down G) (ULift.up v)
   hom_inv_id := Sigma.hom_ext _ _ fun ⟨v⟩ => by simp
   inv_hom_id := Sigma.hom_ext _ _ fun v => by simp
@@ -250,3 +252,4 @@ end ExtensionByZeroStalk
 end AlgebraicGeometry.Space
 
 end
+end Stacks

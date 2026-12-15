@@ -104,7 +104,7 @@ summand by `Hᵖ(X, −)` of multiplication by the global section of `𝓑ₖ` i
 degree-`n + k` summand. -/
 theorem moduleFinite_gradedCohomologySum_pullback [IsNoetherianRing A] [Algebra.FiniteType A B]
     [_root_.AlgebraicGeometry.IsProper f]
-    (F : _root_.SheafOfModules.GradedModule.{u, u, u} (pullbackGradedAlg 𝒜 f))
+    (F : SheafOfModules.GradedModule.{u, u, u} (pullbackGradedAlg 𝒜 f))
     (hqc : ∀ n : ℤ, (pieceModule F n).IsQuasicoherent)
     (hft : F.IsFiniteType) (p : ℕ) :
     letI := (pullbackHomogeneousSections 𝒜 f).gradedCohomologyModule F p
@@ -151,7 +151,7 @@ no hypothesis (`Stacks.AlgebraicGeometry.AmpleTwistAcyclicity.vanishingOverAffin
 @[ega "III 2.4.2" "special case"]
 theorem exists_isZero_pieceTwistCohomology_pullback [IsNoetherianRing A]
     [Algebra.FiniteType A B] [_root_.AlgebraicGeometry.IsProper f]
-    (F : _root_.SheafOfModules.GradedModule.{u, u, u} (pullbackGradedAlg 𝒜 f))
+    (F : SheafOfModules.GradedModule.{u, u, u} (pullbackGradedAlg 𝒜 f))
     (hqc : ∀ n : ℤ, (pieceModule F n).IsQuasicoherent) (hft : F.IsFiniteType)
     (L : X.Modules) [IsInvertibleModule X L] (hL : IsAmple X L) :
     ∃ d₀ : ℕ, ∀ d : ℕ, d₀ ≤ d → ∀ p : ℕ, 0 < p → ∀ n : ℤ,
@@ -161,7 +161,7 @@ theorem exists_isZero_pieceTwistCohomology_pullback [IsNoetherianRing A]
     _root_.AlgebraicGeometry.isNoetherian_Spec.mpr hBN
   have hf' : _root_.AlgebraicGeometry.IsProper (pullbackStructureHom 𝒜 f) :=
     isProper_pullbackStructureHom 𝒜 f ‹_root_.AlgebraicGeometry.IsProper f›
-  have hF'c : ((pullbackGradedQcoh 𝒜 f).baseChangeModule F hqc).IsCoherent :=
+  have hF'c : (Root.SheafOfModules.IsCoherent ((pullbackGradedQcoh 𝒜 f).baseChangeModule F hqc)) :=
     (pullbackGradedQcoh 𝒜 f).isCoherent_baseChangeModule F hqc
       (isLocallyNoetherian_relSpec 𝒜 f) hft
   -- `π^* L` is ample on `X'`, hence ample relative to `f'`
@@ -180,7 +180,7 @@ theorem exists_isZero_pieceTwistCohomology_pullback [IsNoetherianRing A]
   refine (pullbackGradedQcoh 𝒜 f).isZero_pieceTwist_of_isZero_baseChangeTwist F hqc L
     (pullbackStructureHom 𝒜 f) p d ?_
   -- the twist upstairs, and its quasi-coherence
-  have hGqc : (tensorModules (pullbackGradedQcoh 𝒜 f).relSpec.left
+  have hGqc : (RelativeVeryAmple.tensorModules (pullbackGradedQcoh 𝒜 f).relSpec.left
       ((pullbackGradedQcoh 𝒜 f).baseChangeModule F hqc)
       (tensorPowModule (pullbackGradedQcoh 𝒜 f).relSpec.left
         (Stacks.AmpleLocallyClosed.pullbackModule
@@ -228,7 +228,7 @@ degree n, which is H^p(X, F ⊗ L^d) = 0 since cohomology on X commutes with dir
   sga "2 XII 5.8" "(i), special case"]
 theorem moduleFinite_gradedCohomologySum_and_exists_isZero_pieceTwistCohomology
     [IsNoetherianRing A] [Algebra.FiniteType A B] [_root_.AlgebraicGeometry.IsProper f]
-    (F : _root_.SheafOfModules.GradedModule.{u, u, u} (pullbackGradedAlg 𝒜 f))
+    (F : SheafOfModules.GradedModule.{u, u, u} (pullbackGradedAlg 𝒜 f))
     (hqc : ∀ n : ℤ, (pieceModule F n).IsQuasicoherent) (hft : F.IsFiniteType) :
     (letI := (pullbackHomogeneousSections 𝒜 f).gradedCohomologyModule F
      ∀ p : ℕ, Module.Finite B (gradedCohomologySum F p)) ∧

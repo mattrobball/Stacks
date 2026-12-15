@@ -34,9 +34,10 @@ original sequence by the counit, the five lemma shows that `L R G ⟶ G` is an i
 * [Stacks Project, Tag 0754](https://stacks.math.columbia.edu/tag/0754)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory Limits ZeroObject
+open _root_.CategoryTheory Limits ZeroObject
 
 universe v₁ v₂ u₁ u₂
 
@@ -70,6 +71,7 @@ theorem Functor.shortExact_map_of_isZero_rightDerived_one {D : Type u₁} [Categ
           epi_g := hg }
 
 namespace Adjunction
+open scoped _root_.CategoryTheory.Adjunction
 
 variable {C : Type u₁} [Category.{v₁} C] [Abelian C] {D : Type u₂} [Category.{v₂} D] [Abelian D]
   {L : C ⥤ D} {R : D ⥤ C} (adj : L ⊣ R)
@@ -108,7 +110,7 @@ first term lies in that image to a short exact sequence. -/
 theorem isWeakSerreClass_essImage [IsIso adj.unit] [L.Additive] [R.Additive]
     [PreservesFiniteLimits L]
     (hR : ∀ S : ShortComplex D, S.ShortExact → L.essImage S.X₁ → (S.map R).ShortExact) :
-    L.essImage.IsWeakSerreClass := by
+    (ObjectProperty.IsWeakSerreClass L.essImage) := by
   have hff := adj.fullyFaithfulLOfIsIsoUnit
   have : L.Full := hff.full
   have : L.Faithful := hff.faithful
@@ -142,7 +144,7 @@ theorem isWeakSerreClass_essImage [IsIso adj.unit] [L.Additive] [R.Additive]
       exact L.essImage.prop_of_iso (IsColimit.coconePointUniqueUpToIso (cokernelIsCokernel f) hk)
         (hcok f hf.1 hf.2)⟩
   have : L.essImage.IsClosedUnderExtensions :=
-    ⟨fun hS h₁ h₃ ↦ adj.mem_essImage_of_shortExact hR hS h₁ h₃⟩
+    ⟨fun hS h₁ h₃ ↦ (mem_essImage_of_shortExact adj hR hS h₁ h₃)⟩
   exact { }
 
 include adj in
@@ -155,11 +157,12 @@ theorem shortExact_map_of_isZero_rightDerived_one [EnoughInjectives D] [R.Additi
     have := adj.rightAdjoint_preservesLimits
     infer_instance
   obtain ⟨A, ⟨e⟩⟩ := h₁
-  exact R.shortExact_map_of_isZero_rightDerived_one hS
-    ((hR A).of_iso ((R.rightDerived 1).mapIso e).symm)
+  exact (Functor.shortExact_map_of_isZero_rightDerived_one R hS
+    ((hR A).of_iso ((R.rightDerived 1).mapIso e).symm))
 
 end Adjunction
 
 end CategoryTheory
 
 end
+end Stacks

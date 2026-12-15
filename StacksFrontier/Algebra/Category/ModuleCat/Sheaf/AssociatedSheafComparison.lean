@@ -87,7 +87,7 @@ local instance pointMemDecidable :
 
 /-- An open of the one-point space containing the point is the whole space. -/
 theorem eq_top_of_mem {U : Opens (TopCat.of PUnit.{u + 1})} (h : PUnit.unit ∈ U) : U = ⊤ := by
-  ext x; exact iff_of_true (by cases x; exact h) trivial
+  ext x; exact iff_of_true (by cases x; exact h) _root_.trivial
 
 /-- An open of the one-point space not containing the point is empty. -/
 theorem eq_bot_of_notMem {U : Opens (TopCat.of PUnit.{u + 1})} (h : PUnit.unit ∉ U) : U = ⊥ := by
@@ -114,7 +114,7 @@ def skyscraperObjIso (G : CommRingCat.{u}) {U : Opens (TopCat.of PUnit.{u + 1})}
 one-point ringed space. -/
 def coefficientPointSectionsIso (R : CommRingCat.{u}) :
     R ≅ (coefficientPoint R).presheaf.obj (op ⊤) :=
-  (skyscraperObjIso R (U := ⊤) trivial).symm
+  (skyscraperObjIso R (U := ⊤) _root_.trivial).symm
 
 /-- A morphism out of the skyscraper presheaf on the one-point space, into a presheaf whose
 sections on the empty open form a terminal object, is determined by a morphism on the whole
@@ -146,7 +146,7 @@ theorem skyscraperDesc_app_top {R : CommRingCat.{u}}
     (hG : ∀ U : Opens (TopCat.of PUnit.{u + 1}), PUnit.unit ∉ U → IsTerminal (G.obj (op U)))
     (g : R ⟶ G.obj (op ⊤)) :
     (skyscraperDesc G hG g).app (op ⊤) =
-      (skyscraperObjIso R (U := ⊤) trivial).hom ≫ g := by
+      (skyscraperObjIso R (U := ⊤) _root_.trivial).hom ≫ g := by
   simp [skyscraperDesc]
 
 /-- The constant map from a topological space to the one-point space. -/
@@ -233,7 +233,7 @@ instance evaluationTop_full : (evaluationTop.{u, v} (Rc := Rc)).Full where
         (Opposite.unop_injective (eq_top_of_mem hU) : U = op ⊤) ▸ h
       else 0
     have happ : app (op ⊤) = h :=
-      dite_eq_left (show PUnit.unit ∈ (op (⊤ : Opens (TopCat.of PUnit.{u + 1}))).unop from trivial)
+      dite_eq_left (show PUnit.unit ∈ (op (⊤ : Opens (TopCat.of PUnit.{u + 1}))).unop from _root_.trivial)
     refine ⟨⟨app, fun {U V} i ↦ ?_⟩, happ⟩
     by_cases hV : PUnit.unit ∈ V.unop
     · have hU : PUnit.unit ∈ U.unop := i.unop.le hV
@@ -437,7 +437,7 @@ theorem structureSheafHom_app_top :
   have key : (RingedSpaceModuleAdjunction.structureSheafHom
         (toCoefficientPoint' X α)).hom.app (op ⊤) =
       (forget₂ CommRingCat.{u} RingCat.{u}).map
-        ((skyscraperObjIso (CommRingCat.of R) (U := ⊤) trivial).hom ≫ CommRingCat.ofHom α) :=
+        ((skyscraperObjIso (CommRingCat.of R) (U := ⊤) _root_.trivial).hom ≫ CommRingCat.ofHom α) :=
     congrArg (fun g ↦ (forget₂ CommRingCat.{u} RingCat.{u}).map g) hc
   rw [key, coefficientPointSectionsIso, Iso.symm_hom]
   exact ((forget₂ CommRingCat.{u} RingCat.{u}).map_comp _ _).symm.trans

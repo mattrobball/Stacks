@@ -188,11 +188,13 @@ implementation notes of
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Sheaf
+namespace Stacks
+open _root_.CategoryTheory CategoryTheory.Limits _root_.CategoryTheory.Sheaf
 
 universe t m v u m₁ v₁ u₁
 
 namespace SheafOfModules
+open scoped _root_.SheafOfModules
 
 namespace DifferentialGradedModule
 
@@ -200,7 +202,7 @@ variable {C : Type u} [Category.{v} C] {J : GrothendieckTopology C}
   [J.HasSheafCompose (forget₂ CommRingCat.{t} RingCat.{t})]
   [J.WEqualsLocallyBijective AddCommGrpCat.{m}] [HasSheafify J AddCommGrpCat.{m}]
   {Osharp : Sheaf J CommRingCat.{t}}
-  {A : DifferentialGradedAlgebra.{t, m} (toRingCat J Osharp)}
+  {A : DifferentialGradedAlgebra.{t, m} (CategoryTheory.Sheaf.toRingCat J Osharp)}
 
 /-- An auxiliary variant of goodness: a right differential graded `A`-module is flat as a graded
 module, K-flat, and stays so after every base change along a morphism of ringed sites and a
@@ -218,8 +220,8 @@ def IsGood (P : DifferentialGradedModule.{t, m, m} A) : Prop :=
         [J₁.HasSheafCompose (forget₂ CommRingCat.{t} RingCat.{t})]
         [J₁.WEqualsLocallyBijective AddCommGrpCat.{m₁}] [HasSheafify J₁ AddCommGrpCat.{m₁}]
         {Osharp₁ : Sheaf J₁ CommRingCat.{t}} (u : C ⥤ C₁)
-        (σ : (toRingCat J Osharp).obj ⟶ u.op ⋙ (toRingCat J₁ Osharp₁).obj)
-        (A₁ : DifferentialGradedAlgebra.{t, m₁} (toRingCat J₁ Osharp₁))
+        (σ : (CategoryTheory.Sheaf.toRingCat J Osharp).obj ⟶ u.op ⋙ (CategoryTheory.Sheaf.toRingCat J₁ Osharp₁).obj)
+        (A₁ : DifferentialGradedAlgebra.{t, m₁} (CategoryTheory.Sheaf.toRingCat J₁ Osharp₁))
         (φ : DifferentialGradedAlgebra.SemilinearHom u σ A A₁)
         (PD : PullbackData.{t, m₁, m₁, v₁, u₁, m, m, v, u} φ),
         RelativeTensor.IsGradedFlat (GradedModule.ofDifferentialGraded (PD.obj P)) ∧
@@ -244,8 +246,8 @@ theorem baseChange (hP : IsGood.{t, m, v, u, m₁, v₁, u₁} P) {C₁ : Type u
     {J₁ : GrothendieckTopology C₁} [J₁.HasSheafCompose (forget₂ CommRingCat.{t} RingCat.{t})]
     [J₁.WEqualsLocallyBijective AddCommGrpCat.{m₁}] [HasSheafify J₁ AddCommGrpCat.{m₁}]
     {Osharp₁ : Sheaf J₁ CommRingCat.{t}} (u : C ⥤ C₁)
-    (σ : (toRingCat J Osharp).obj ⟶ u.op ⋙ (toRingCat J₁ Osharp₁).obj)
-    (A₁ : DifferentialGradedAlgebra.{t, m₁} (toRingCat J₁ Osharp₁))
+    (σ : (CategoryTheory.Sheaf.toRingCat J Osharp).obj ⟶ u.op ⋙ (CategoryTheory.Sheaf.toRingCat J₁ Osharp₁).obj)
+    (A₁ : DifferentialGradedAlgebra.{t, m₁} (CategoryTheory.Sheaf.toRingCat J₁ Osharp₁))
     (φ : DifferentialGradedAlgebra.SemilinearHom u σ A A₁)
     (PD : PullbackData.{t, m₁, m₁, v₁, u₁, m, m, v, u} φ) :
     RelativeTensor.IsGradedFlat (GradedModule.ofDifferentialGraded (PD.obj P)) ∧
@@ -270,8 +272,8 @@ def IsGoodCocontinuousBaseChange (P : DifferentialGradedModule.{t, m, m} A) : Pr
         [J₁.HasSheafCompose (forget₂ CommRingCat.{t} RingCat.{t})]
         [J₁.WEqualsLocallyBijective AddCommGrpCat.{m₁}] [HasSheafify J₁ AddCommGrpCat.{m₁}]
         {Osharp₁ : Sheaf J₁ CommRingCat.{t}} (u : C ⥤ C₁)
-        (σ : (toRingCat J Osharp).obj ⟶ u.op ⋙ (toRingCat J₁ Osharp₁).obj)
-        (A₁ : DifferentialGradedAlgebra.{t, m₁} (toRingCat J₁ Osharp₁))
+        (σ : (CategoryTheory.Sheaf.toRingCat J Osharp).obj ⟶ u.op ⋙ (CategoryTheory.Sheaf.toRingCat J₁ Osharp₁).obj)
+        (A₁ : DifferentialGradedAlgebra.{t, m₁} (CategoryTheory.Sheaf.toRingCat J₁ Osharp₁))
         (φ : DifferentialGradedAlgebra.SemilinearHom u σ A A₁)
         (PD : PullbackData.{t, m₁, m₁, v₁, u₁, m, m, v, u} φ),
         PreservesColimitsOfSize.{m, m} PD.functor →
@@ -299,8 +301,8 @@ theorem baseChange (hP : IsGoodCocontinuousBaseChange.{t, m, v, u, m₁, v₁, u
     [J₁.HasSheafCompose (forget₂ CommRingCat.{t} RingCat.{t})]
     [J₁.WEqualsLocallyBijective AddCommGrpCat.{m₁}] [HasSheafify J₁ AddCommGrpCat.{m₁}]
     {Osharp₁ : Sheaf J₁ CommRingCat.{t}} (u : C ⥤ C₁)
-    (σ : (toRingCat J Osharp).obj ⟶ u.op ⋙ (toRingCat J₁ Osharp₁).obj)
-    (A₁ : DifferentialGradedAlgebra.{t, m₁} (toRingCat J₁ Osharp₁))
+    (σ : (CategoryTheory.Sheaf.toRingCat J Osharp).obj ⟶ u.op ⋙ (CategoryTheory.Sheaf.toRingCat J₁ Osharp₁).obj)
+    (A₁ : DifferentialGradedAlgebra.{t, m₁} (CategoryTheory.Sheaf.toRingCat J₁ Osharp₁))
     (φ : DifferentialGradedAlgebra.SemilinearHom u σ A A₁)
     (PD : PullbackData.{t, m₁, m₁, v₁, u₁, m, m, v, u} φ)
     (hPD : PreservesColimitsOfSize.{m, m} PD.functor) :
@@ -323,3 +325,4 @@ theorem IsGood.isGoodCocontinuousBaseChange {P : DifferentialGradedModule.{t, m,
 end DifferentialGradedModule
 
 end SheafOfModules
+end Stacks

@@ -56,13 +56,15 @@ in; `transition e i j` is the preimage under the embedding of `e i ≪≫ (e j).
 * [Stacks Project, Tag 00WR](https://stacks.math.columbia.edu/tag/00WR)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory Opposite
+open _root_.CategoryTheory Opposite
 
 universe w v u
 
 namespace CategoryTheory.Sheaf
+open scoped _root_.CategoryTheory.Sheaf
 
 variable {C : Type u} [Category.{v} C] (J : GrothendieckTopology C)
   [HasWeakSheafify J (Type max u v)] [J.Subcanonical]
@@ -169,7 +171,7 @@ theorem map_transition_inv (i j : ι) :
 @[simp]
 theorem transition_self (i : ι) : transition e i i = Iso.refl (U i) :=
   ((representingIso_unique (e := e i ≪≫ (e i).symm) (f := Iso.refl (U i)) (by
-    rw [Iso.refl_hom, Functor.map_id, Iso.trans_hom, Iso.symm_hom, Iso.hom_inv_id])).symm)
+    rw [Iso.refl_hom, CategoryTheory.Functor.map_id, Iso.trans_hom, Iso.symm_hom, Iso.hom_inv_id])).symm)
 
 /-- **The cocycle condition.** The transitions of a family of objects representing one sheaf
 compose: the transition from `i` to `j` followed by that from `j` to `k` is the transition from
@@ -190,3 +192,4 @@ end Transition
 end CategoryTheory.Sheaf
 
 end
+end Stacks

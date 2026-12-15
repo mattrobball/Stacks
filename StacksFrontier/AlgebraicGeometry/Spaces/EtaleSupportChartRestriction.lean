@@ -26,17 +26,19 @@ restricts to every étale scheme chart.
 * [Stacks Project, Tag 085N](https://stacks.math.columbia.edu/tag/085N)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 section Descent
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S) (X : AlgebraicSpaces B S hS)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S) (X : AlgebraicSpaces B S hS)
 
 /-- **The descent of a support statement along an étale scheme chart is reversible**, and the
 converse direction needs no surjectivity: if the support of an `𝒪_X`-module `M` is disjoint from
@@ -67,3 +69,4 @@ end Descent
 end AlgebraicGeometry.Space
 
 end
+end Stacks

@@ -46,7 +46,7 @@ theorem etaleModule_section_eq_zero_of_mem {X : Scheme.{u}} (G : EtaleModules.{u
     ModuleCat.hasLimitsOfSize.{u + 1, u + 1, u + 1, 0}
   have hG := (CategoryTheory.isSheaf_iff_isSheaf_of_type _ _).1
     ((CategoryTheory.Presheaf.isSheaf_iff_isSheaf_forget X.smallEtaleTopology G.obj
-      (forget (ModuleCat.{u + 1} Λ))).1 G.property)
+      (CategoryTheory.forget (ModuleCat.{u + 1} Λ))).1 G.property)
   refine ((hG S hS).isSeparatedFor).ext (t₁ := t) (t₂ := 0) fun W g hg => ?_
   change (G.obj.map g.op).hom t = (G.obj.map g.op).hom 0
   rw [h g hg, map_zero]
@@ -97,11 +97,11 @@ theorem eq_zero_of_map_eq_zero_of_isLocallyConstantWith (Q : ModuleCat.{u + 1} �
     obtain ⟨E, -, ⟨e⟩⟩ := htriv i
     -- the trivialization of `G` over `Vᵢ`, as locally constant maps
     obtain ⟨eV⟩ : Nonempty ((etaleModuleRestriction.{u, 0} Λ (Vi i).hom).obj G ≅
-        smallEtaleLocallyConstantMapsModuleSheaf.{u, 0} Λ (Vi i).left E) :=
+        AlgebraicGeometry.smallEtaleLocallyConstantMapsModuleSheaf.{u, 0} Λ (Vi i).left E) :=
       ⟨((etaleModuleInverseImageRestrictionIso.{u, 0} Λ (Vi i).hom).app G).symm ≪≫
         etaleModuleInverseImageIsoConstantOfOverPullback (Vi i) Λ G E e ≪≫
-        smallEtaleConstantSheafIsoLocallyConstantMapsModule.{u, 0} Λ (Vi i).left E⟩
-    let C := Scheme.Etale.smallEtaleCompose (Vi i).hom
+        AlgebraicGeometry.smallEtaleConstantSheafIsoLocallyConstantMapsModule.{u, 0} Λ (Vi i).left E⟩
+    let C := AlgebraicGeometry.Scheme.Etale.smallEtaleCompose (Vi i).hom
     have hfi : (fi i).left ≫ V.hom = (Vi i).hom := MorphismProperty.Over.w (fi i)
     let toV : ∀ U' : (Vi i).left.Etale, C.obj U' ⟶ V := fun U' =>
       MorphismProperty.Over.homMk (U'.hom ≫ (fi i).left) (by
@@ -122,7 +122,7 @@ theorem eq_zero_of_map_eq_zero_of_isLocallyConstantWith (Q : ModuleCat.{u + 1} �
       fun {U₁ U₂} h x p => by
         have hn : (eV.hom.hom.app (op U₁)).hom
             ((((etaleModuleRestriction.{u, 0} Λ (Vi i).hom).obj G).obj.map h.op).hom x) =
-            (((smallEtaleLocallyConstantMapsModuleSheaf.{u, 0} Λ (Vi i).left E).obj.map
+            (((AlgebraicGeometry.smallEtaleLocallyConstantMapsModuleSheaf.{u, 0} Λ (Vi i).left E).obj.map
               h.op).hom ((eV.hom.hom.app (op U₂)).hom x)) :=
           ConcreteCategory.congr_hom (eV.hom.hom.naturality h.op) x
         exact congrArg (fun φ : LocallyConstant U₁.left E => φ p) hn

@@ -34,7 +34,8 @@ modules (Stacks 0947).
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Pretriangulated
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.Pretriangulated
 open NoetherianAdicCompletion
 
 /-- A product-comparing functor carries the Milnor difference of a tower to that of the image
@@ -50,6 +51,7 @@ private theorem map_milnorDifference_comp_piComparison {D D' : Type*} [Category 
     ← G.map_comp, Preadditive.comp_sub, G.map_sub, piComparison_comp_π_assoc]
 
 namespace HomologicalComplex
+open scoped _root_.HomologicalComplex
 
 variable {V : Type*} [Category V] [Abelian V] [HasProductsOfShape ℕ V] {ι : Type*}
   {c : ComplexShape ι}
@@ -74,6 +76,7 @@ theorem epi_milnorDifference_of_epi_eval (F : ℕᵒᵖ ⥤ HomologicalComplex V
 end HomologicalComplex
 
 namespace DerivedCategory
+open scoped _root_.DerivedCategory
 
 variable {A : Type*} [Category A] [Abelian A] [HasDerivedCategory A]
   [HasProductsOfShape ℕ A] [HasExactLimitsOfShape (Discrete ℕ) A]
@@ -92,8 +95,8 @@ theorem isDerivedLimitWithProjections_Q_limit_of_epi_milnorDifference (F : ℕ�
   let := Stacks.DerivedProducts.hasProductsOfShape_derivedCategory (A := A) (I := ℕ)
   have : PreservesLimitsOfShape (Discrete ℕ) (DerivedCategory.Q (C := A)) :=
     Stacks.DerivedProducts.preservesLimitsOfShape_Q
-  have hk := inverseSystemLimitKernelForkIsLimit F
-  let S := ShortComplex.mk _ _ (inverseSystemLimitKernelFork F).condition
+  have hk := CategoryTheory.Limits.inverseSystemLimitKernelForkIsLimit F
+  let S := ShortComplex.mk _ _ (CategoryTheory.Limits.inverseSystemLimitKernelFork F).condition
   have hS : S.ShortExact :=
     { exact := ShortComplex.exact_of_f_is_kernel S hk
       mono_f := mono_of_isLimit_fork hk
@@ -115,7 +118,7 @@ theorem isDerivedLimitWithProjections_Q_limit_of_epi_milnorDifference (F : ℕ�
       DerivedCategory.triangleOfSES, Triangle.mk_obj₁, e, PreservesProduct.iso_hom,
       Iso.refl_hom]
     rw [← Functor.map_comp]
-    simp [S, inverseSystemLimitKernelFork]
+    simp [S, CategoryTheory.Limits.inverseSystemLimitKernelFork]
   · exact map_milnorDifference_comp_piComparison DerivedCategory.Q (fun n : ℕ ↦ F.obj ⟨n⟩)
       (fun n : ℕ ↦ F.map (homOfLE (Nat.le_succ n)).op)
   · change _ ≫ (shiftFunctor _ (1 : ℤ)).map (𝟙 _) = e.hom ≫ e.inv ≫ _
@@ -123,3 +126,4 @@ theorem isDerivedLimitWithProjections_Q_limit_of_epi_milnorDifference (F : ℕ�
     exact (Category.comp_id _).trans (e.hom_inv_id_assoc _).symm
 
 end DerivedCategory
+end Stacks

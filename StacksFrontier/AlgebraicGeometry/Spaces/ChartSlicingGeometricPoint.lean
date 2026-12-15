@@ -53,15 +53,17 @@ stated over the base `Spec k` itself and is not the form this construction can u
 * [Stacks Project, Tag 06N3](https://stacks.math.columbia.edu/tag/06N3)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory IsLocalRing
+open _root_.CategoryTheory _root_.IsLocalRing
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
   (X : AlgebraicSpaces B S hS) (U : SmallEtale B S hS X.obj)
 
 /-- **Every point of an étale chart of an algebraic space is the chart point of a small étale
@@ -88,7 +90,7 @@ ring `𝒪_{V, v}` and has residue field finite separable over the residue field
 image, and a geometric point of `X` — presented as a geometric point `y` of the presheaf
 represented by `U` — a small étale neighbourhood of which has chart `U` and chart point `v`. -/
 theorem exists_chartGeometricPoint_isClosed_isRegularLocalRing_finiteSeparable
-    {k : Type u} [Field k] (π : chartScheme U ⟶ Spec (.of k)) [Smooth π]
+    {k : Type u} [Field k] (π : chartScheme U ⟶ AlgebraicGeometry.Spec (.of k)) [AlgebraicGeometry.Smooth π]
     [Nonempty (chartScheme U)] :
     ∃ (v : chartScheme U)
       (y : GeometricPoint B S hS (yoneda.obj ((SmallEtale.toOver B S hS X.obj).obj U))),
@@ -96,9 +98,9 @@ theorem exists_chartGeometricPoint_isClosed_isRegularLocalRing_finiteSeparable
         IsClosed ({v} : Set (chartScheme U)) ∧
           IsRegularLocalRing ((chartScheme U).presheaf.stalk v) ∧
             (letI := (π.residueFieldMap v).hom.toAlgebra;
-              Module.Finite ((Spec (.of k)).residueField (π v))
+              Module.Finite ((AlgebraicGeometry.Spec (.of k)).residueField (π v))
                   ((chartScheme U).residueField v) ∧
-                Algebra.IsSeparable ((Spec (.of k)).residueField (π v))
+                Algebra.IsSeparable ((AlgebraicGeometry.Spec (.of k)).residueField (π v))
                   ((chartScheme U).residueField v)) := by
   obtain ⟨v, hvclosed, hvreg, hvsep⟩ :=
     Stacks.AlgebraicGeometry.exists_isClosed_isRegularLocalRing_finiteSeparable_of_smooth π
@@ -108,3 +110,4 @@ theorem exists_chartGeometricPoint_isClosed_isRegularLocalRing_finiteSeparable
 end AlgebraicGeometry.Space
 
 end
+end Stacks

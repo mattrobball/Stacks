@@ -43,18 +43,20 @@ filtration `σ^{≥p}Kᵐ` of the Koszul tower consumes.
 * [Stacks Project, Tag 0A0E](https://stacks.math.columbia.edu/tag/0A0E)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits HomologicalComplex ComplexShape
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.HomologicalComplex _root_.ComplexShape _root_.Stacks.CategoryTheory.ComplexShape
 
 namespace AlgebraicGeometry.RingedSite
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
 section Transitions
 
 variable (X : RingedSite.{u, u, u}) {r : ℕ}
-  (f : Fin r → Presheaf.globalSections (X.O.obj ⋙ forget CommRingCat.{u}))
+  (f : Fin r → CategoryTheory.Presheaf.globalSections (X.O.obj ⋙ CategoryTheory.forget CommRingCat.{u}))
 
 /-- The exponent vector of the transition of the Koszul tower across `d` steps at the subset
 `S`: the exponent `d` at the indices of `S`. -/
@@ -133,7 +135,7 @@ end Transitions
 section Augmentation
 
 variable (X : RingedSite.{u, u, u}) [HasWeakSheafify X.J CommRingCat.{u}] {r : ℕ}
-  (f : Fin r → Presheaf.globalSections (X.O.obj ⋙ forget CommRingCat.{u}))
+  (f : Fin r → CategoryTheory.Presheaf.globalSections (X.O.obj ⋙ CategoryTheory.forget CommRingCat.{u}))
 
 open CategoryTheory.AlternatingCech
 
@@ -203,7 +205,7 @@ theorem nonempty_splitting_koszulAugmentationShortComplex
     [HasSheafify X.J AddCommGrpCat.{u}] [X.J.WEqualsLocallyBijective AddCommGrpCat.{u}]
     (n : ℕ) (d : ℤ) :
     Nonempty (((koszulAugmentationShortComplex X f n).map
-      (eval (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf X.O))
+      (HomologicalComplex.eval (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf X.O))
         (.up ℤ) d)).Splitting) := by
   by_cases hd : d = 0
   · subst d
@@ -227,3 +229,4 @@ end Augmentation
 end AlgebraicGeometry.RingedSite
 
 end
+end Stacks

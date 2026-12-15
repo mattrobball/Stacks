@@ -48,44 +48,46 @@ all.
   the fibres are smooth, under base change.
 -/
 
+namespace Stacks
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
 section Affine
 
-variable {S X T P : Scheme.{u}} {f : X ⟶ S} {g : T ⟶ S} {a : P ⟶ X} {b : P ⟶ T}
+variable {S X T P : AlgebraicGeometry.Scheme.{u}} {f : X ⟶ S} {g : T ⟶ S} {a : P ⟶ X} {b : P ⟶ T}
 
 /-- **A cartesian square of schemes is a pushout square on the sections over affine opens.**
 Given a cartesian square with vertices `P`, `X`, `T`, `S`, an affine open `U` of the base `S` and
 affine opens `V` of `X` and `W` of `T` lying over it, the open `Q = a ⁻¹ᵁ V ⊓ b ⁻¹ᵁ W` of `P` is
 affine and the four rings of sections form a pushout square. -/
 private lemma isAffineOpen_and_isPushout_appLE_of_isPullback (hp : IsPullback a b f g)
-    {U : S.Opens} (hU : IsAffineOpen U) {V : X.Opens} (hV : IsAffineOpen V)
-    {W : T.Opens} (hW : IsAffineOpen W) (hVU : V ≤ f ⁻¹ᵁ U) (hWU : W ≤ g ⁻¹ᵁ U) :
-    IsAffineOpen (a ⁻¹ᵁ V ⊓ b ⁻¹ᵁ W) ∧
+    {U : S.Opens} (hU : AlgebraicGeometry.IsAffineOpen U) {V : X.Opens} (hV : AlgebraicGeometry.IsAffineOpen V)
+    {W : T.Opens} (hW : AlgebraicGeometry.IsAffineOpen W) (hVU : V ≤ f ⁻¹ᵁ U) (hWU : W ≤ g ⁻¹ᵁ U) :
+    AlgebraicGeometry.IsAffineOpen (a ⁻¹ᵁ V ⊓ b ⁻¹ᵁ W) ∧
       IsPushout (f.appLE U V hVU) (g.appLE U W hWU)
         (a.appLE V (a ⁻¹ᵁ V ⊓ b ⁻¹ᵁ W) inf_le_left)
         (b.appLE W (a ⁻¹ᵁ V ⊓ b ⁻¹ᵁ W) inf_le_right) := by
-  have _ : IsAffine U.toScheme := hU
-  have _ : IsAffine V.toScheme := hV
-  have _ : IsAffine W.toScheme := hW
-  have hpb := Scheme.Hom.isPullback_resLE hp hWU hVU rfl
-  have _ : IsAffine (a ⁻¹ᵁ V ⊓ b ⁻¹ᵁ W).toScheme := IsAffine.of_isPullback hpb
-  exact ⟨‹IsAffine (a ⁻¹ᵁ V ⊓ b ⁻¹ᵁ W).toScheme›, (isPushout_appTop_of_isPullback hpb).of_iso
+  have _ : AlgebraicGeometry.IsAffine U.toScheme := hU
+  have _ : AlgebraicGeometry.IsAffine V.toScheme := hV
+  have _ : AlgebraicGeometry.IsAffine W.toScheme := hW
+  have hpb := AlgebraicGeometry.Scheme.Hom.isPullback_resLE hp hWU hVU rfl
+  have _ : AlgebraicGeometry.IsAffine (a ⁻¹ᵁ V ⊓ b ⁻¹ᵁ W).toScheme := AlgebraicGeometry.IsAffine.of_isPullback hpb
+  exact ⟨‹AlgebraicGeometry.IsAffine (a ⁻¹ᵁ V ⊓ b ⁻¹ᵁ W).toScheme›, (AlgebraicGeometry.isPushout_appTop_of_isPullback hpb).of_iso
     U.topIso V.topIso W.topIso (a ⁻¹ᵁ V ⊓ b ⁻¹ᵁ W).topIso
-    (arrowResLEAppIso f U V hVU).hom.w.symm
-    (arrowResLEAppIso g U W hWU).hom.w.symm
-    (arrowResLEAppIso a V _ inf_le_left).hom.w.symm
-    (arrowResLEAppIso b W _ inf_le_right).hom.w.symm⟩
+    (AlgebraicGeometry.arrowResLEAppIso f U V hVU).hom.w.symm
+    (AlgebraicGeometry.arrowResLEAppIso g U W hWU).hom.w.symm
+    (AlgebraicGeometry.arrowResLEAppIso a V _ inf_le_left).hom.w.symm
+    (AlgebraicGeometry.arrowResLEAppIso b W _ inf_le_right).hom.w.symm⟩
 
 end Affine
 
-variable {X S S' X' : Scheme.{u}}
+variable {X S S' X' : AlgebraicGeometry.Scheme.{u}}
 
 /-- **The smooth locus of a base change is the inverse image of the smooth locus.** Let
 ```
@@ -111,13 +113,13 @@ it follows from that of `f` by stability under base change, and it is what makes
   sga "3 VIB 3.10" "special case",
   sga "3 X 8.9" "partial"]
 theorem Scheme.Hom.smoothLocus_eq_preimage_of_isPullback {f : X ⟶ S} {g : S' ⟶ S} {f' : X' ⟶ S'}
-    {g' : X' ⟶ X} [LocallyOfFinitePresentation f] [LocallyOfFinitePresentation f']
-    (sq : IsPullback g' f' f g) (hflat : Flat f ∨ Flat g) :
+    {g' : X' ⟶ X} [AlgebraicGeometry.LocallyOfFinitePresentation f] [AlgebraicGeometry.LocallyOfFinitePresentation f']
+    (sq : IsPullback g' f' f g) (hflat : AlgebraicGeometry.Flat f ∨ AlgebraicGeometry.Flat g) :
     f'.smoothLocus = g' ⁻¹ᵁ f.smoothLocus := by
   ext x'
   change x' ∈ f'.smoothLocus ↔ g' x' ∈ f.smoothLocus
   have hbase : g (f' x') = f (g' x') := by
-    simpa only [Scheme.Hom.comp_apply] using (congrArg (fun k : X' ⟶ S ↦ k x') sq.w).symm
+    simpa only [AlgebraicGeometry.Scheme.Hom.comp_apply] using (congrArg (fun k : X' ⟶ S ↦ k x') sq.w).symm
   -- affine charts: `V ∋ f (g' x')` in `S`, `U ∋ g' x'` in `X` over `V`, `V' ∋ f' x'` in `S'`
   -- over `V`, and the affine open `U' = g' ⁻¹ᵁ U ⊓ f' ⁻¹ᵁ V'` of `X'` containing `x'`
   obtain ⟨_, ⟨V, hV, rfl⟩, hfxV, -⟩ :=
@@ -151,13 +153,13 @@ theorem Scheme.Hom.smoothLocus_eq_preimage_of_isPullback {f : X ⟶ S} {g : S' �
   -- the primes of the chart, and their correspondence
   have hlies : (hU'.primeIdealOf ⟨x', hxU'⟩).asIdeal.LiesOver
       (hU.primeIdealOf ⟨g' x', hxU⟩).asIdeal :=
-    ⟨congr($(IsAffineOpen.comap_primeIdealOf_appLE U hU _ hU' e₁ hxU').asIdeal).symm⟩
+    ⟨congr($(AlgebraicGeometry.IsAffineOpen.comap_primeIdealOf_appLE U hU _ hU' e₁ hxU').asIdeal).symm⟩
   -- the flatness hypothesis, read on the chart
   have hflat' : Module.Flat Γ(S, V) Γ(X, U) ∨ Module.Flat Γ(S, V) Γ(S', V') := by
     rcases hflat with h | h
     · exact .inl (RingHom.flat_algebraMap_iff.mp (h.flat_appLE hV hU hUV))
     · exact .inr (RingHom.flat_algebraMap_iff.mp (h.flat_appLE hV hV' hV'V))
-  rw [Scheme.Hom.mem_smoothLocus, Scheme.Hom.mem_smoothLocus,
+  rw [AlgebraicGeometry.Scheme.Hom.mem_smoothLocus, AlgebraicGeometry.Scheme.Hom.mem_smoothLocus,
     AlgebraicGeometry.formallySmooth_stalkMap_iff V hV U hU hUV hxU,
     AlgebraicGeometry.formallySmooth_stalkMap_iff V' hV' _ hU' e₂ hxU']
   exact (Algebra.isSmoothAt_iff_isSmoothAt_of_isPushout_of_flat Γ(S, V) Γ(X, U) Γ(S', V')
@@ -167,3 +169,4 @@ theorem Scheme.Hom.smoothLocus_eq_preimage_of_isPullback {f : X ⟶ S} {g : S' �
 end AlgebraicGeometry
 
 end
+end Stacks

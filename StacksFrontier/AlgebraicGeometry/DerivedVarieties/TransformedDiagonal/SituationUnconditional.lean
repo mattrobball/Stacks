@@ -38,16 +38,18 @@ external tensor product is taken there, and the result is brought back along
 -- global instances (see `StacksFrontier.Homology.DerivedCategory.LocallySmall`):
 -- `D(R)` for sheaves of modules on a small site.
 -- `D(𝒪_X)` for a scheme.
+namespace Stacks
 attribute [local instance] SheafOfModules.hasDerivedCategory
 attribute [local instance] AlgebraicGeometry.Scheme.Modules.hasDerivedCategory
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Stacks.Cohomology.PerfectComplexes
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Stacks.Cohomology.PerfectComplexes
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] CategoryTheory.Linear.fullSubcategory
 attribute [local instance] isTriangulated_isPerfect_locallySmall
@@ -61,14 +63,14 @@ open StacksDraft.DerivedModel
 /-- **Perfectness passes from the standard model to the locally small one**, the converse of
 `StacksDraft.DerivedModel.isPerfect_inverse_obj`: the comparison matches the two localization
 functors on the nose. -/
-theorem isPerfect_comparisonFunctor_obj {V : Scheme.{u}}
+theorem isPerfect_comparisonFunctor_obj {V : AlgebraicGeometry.Scheme.{u}}
     (K : @DerivedCategory V.Modules _ _ (HasDerivedCategory.standard _))
     (hK : @IsPerfect V.toRingedSpace (HasDerivedCategory.standard _) K) :
     IsPerfect (X := V.toRingedSpace) ((schemeModulesComparison V).functor.obj K) := by
   obtain ⟨E, hE, ⟨e⟩⟩ := hK
   exact ⟨E, hE, ⟨(schemeModulesComparison V).functor.mapIso e⟩⟩
 
-variable {X Y S : Scheme.{u}} (f : X ⟶ S) (g : Y ⟶ S)
+variable {X Y S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S) (g : Y ⟶ S)
 
 section Standard
 
@@ -82,8 +84,8 @@ tensor product. -/
 theorem isPerfect_derivedExternalTensorStd (K : DerivedCategory X.Modules)
     (L : DerivedCategory Y.Modules) (hK : IsPerfect (X := X.toRingedSpace) K)
     (hL : IsPerfect (X := Y.toRingedSpace) L) :
-    IsPerfect (X := (pullback f g).toRingedSpace) (derivedExternalTensorStd f g K L) :=
-  RingedSpace.isPerfect_canonicalDerivedTensorProduct (pullback f g).toRingedSpace _ _
+    IsPerfect (X := (Limits.pullback f g).toRingedSpace) (derivedExternalTensorStd f g K L) :=
+  RingedSpace.isPerfect_canonicalDerivedTensorProduct (Limits.pullback f g).toRingedSpace _ _
     (RingedSpace.KFlatDerivedPullback.isPerfect_derivedPullback
       (pullback.fst f g).toLRSHom.toShHom K hK)
     (RingedSpace.KFlatDerivedPullback.isPerfect_derivedPullback
@@ -97,14 +99,14 @@ the locally small model along `AlgebraicGeometry.derivedExternalTensorModelIso`.
 theorem isPerfect_derivedExternalTensor (A : DerivedCategory X.Modules)
     (B : DerivedCategory Y.Modules) (hA : IsPerfect (X := X.toRingedSpace) A)
     (hB : IsPerfect (X := Y.toRingedSpace) B) :
-    IsPerfect (X := (pullback f g).toRingedSpace) (derivedExternalTensor f g A B) :=
+    IsPerfect (X := (Limits.pullback f g).toRingedSpace) (derivedExternalTensor f g A B) :=
   Stacks.Cohomology.PerfectComplexTriangles.isPerfect_of_iso
     (derivedExternalTensorModelIso f g ((schemeModulesComparison X).inverse.obj A)
         ((schemeModulesComparison Y).inverse.obj B) ≪≫
-      ((Stacks.Duality.derivedTensor (pullback f g)).mapIso
+      ((Stacks.Duality.derivedTensor (Limits.pullback f g)).mapIso
           ((Stacks.Duality.derivedPullback (pullback.fst f g)).mapIso
             ((schemeModulesComparison X).counitIso.app A))).app _ ≪≫
-      ((Stacks.Duality.derivedTensor (pullback f g)).obj _).mapIso
+      ((Stacks.Duality.derivedTensor (Limits.pullback f g)).obj _).mapIso
         ((Stacks.Duality.derivedPullback (pullback.snd f g)).mapIso
           ((schemeModulesComparison Y).counitIso.app B)))
     (isPerfect_comparisonFunctor_obj _
@@ -120,8 +122,8 @@ complex `… ⟶ ℰ₁ ⊠ F(𝒢₁) ⟶ ℰ₀ ⊠ F(𝒢₀)` in `D_perf(�
 `R` transported by the identification of Hom groups sending `a ⊠ b` to `a ⊠ F(b)`. -/
 @[stacks 0G0A]
 theorem exists_transformedDiagonalComplex (k : Type u) [Field k]
-    (X Y : Over (Spec (.of k))) [Smooth X.hom] [Smooth Y.hom]
-    [IsProper X.hom] [IsProper Y.hom] :
+    (X Y : Over (AlgebraicGeometry.Spec (.of k))) [AlgebraicGeometry.Smooth X.hom] [AlgebraicGeometry.Smooth Y.hom]
+    [AlgebraicGeometry.IsProper X.hom] [AlgebraicGeometry.IsProper Y.hom] :
     letI : Linear k X.left.Modules := modulesLinear k X
     letI : Linear k Y.left.Modules := modulesLinear k Y
     ∀ (F : perfectDerived X.left ⥤ perfectDerived Y.left) [F.CommShift ℤ] [F.IsTriangulated],
@@ -129,7 +131,7 @@ theorem exists_transformedDiagonalComplex (k : Type u) [Field k]
       ∀ (R : DiagonalResolution X.hom),
         ∃ T : ImageHomTransport R Y.hom F,
           (∀ i, T.complex.X i = R.imageTerm Y.hom F i) ∧
-          (∀ i, IsPerfect (X := (pullback X.hom Y.hom).toRingedSpace) (T.complex.X i)) ∧
+          (∀ i, IsPerfect (X := (Limits.pullback X.hom Y.hom).toRingedSpace) (T.complex.X i)) ∧
           (∀ i, T.complex.d (i + 1) i = T.hom (i + 1) i (R.boxDifferential i)) ∧
           ∀ (i j : ℕ) (a : R.left i ⟶ R.left j) (b : R.right i ⟶ R.right j),
             T.hom i j (externalTensorProductMap X.hom X.hom a b) =
@@ -149,3 +151,4 @@ theorem exists_transformedDiagonalComplex (k : Type u) [Field k]
 end AlgebraicGeometry
 
 end
+end Stacks

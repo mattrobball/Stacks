@@ -110,7 +110,7 @@ variable {R : Type*} [CommRing R] {M N : Type*} [AddCommGroup M] [Module R M]
 open LinearMap TensorProduct
 
 /-- The canonical surjection onto `N` from the free `R`-module on the underlying set of `N`. -/
-noncomputable abbrev linearCombId : (N →₀ R) →ₗ[R] N := Finsupp.linearCombination R id
+noncomputable abbrev linearCombId : (N →₀ R) →ₗ[R] N := Finsupp.linearCombination R _root_.id
 
 /-- The canonical surjection `linearCombId` sends the basis vector at `x` to `x`. -/
 lemma linearCombId_single (x : N) : (linearCombId (R := R) (N := N)) (Finsupp.single x 1) = x := by
@@ -167,26 +167,26 @@ theorem exists_relationPresentation_of_sum_tmul_eq_zero {n : ℕ} (h : Fin n →
     rw [hen_def, map_sum]
     simp only [lTensor_tmul, hG, linearCombId_single]
     exact hz
-  have hex : Function.Exact (lTensor M (ker G).subtype) (lTensor M G) :=
+  have hex : Function.Exact (lTensor M (LinearMap.ker G).subtype) (lTensor M G) :=
     lTensor_exact M (exact_subtype_ker_map _) linearCombId_surjective
   obtain ⟨kn, hkn⟩ := (hex en).mp hen
   obtain ⟨ma, hma⟩ := TensorProduct.exists_finset kn
-  have hen2 : en = ∑ q ∈ ma, q.1 ⊗ₜ[R] ((q.2 : ker G) : N →₀ R) := by
+  have hen2 : en = ∑ q ∈ ma, q.1 ⊗ₜ[R] ((q.2 : LinearMap.ker G) : N →₀ R) := by
     rw [← hkn, hma, map_sum]
     simp only [lTensor_tmul, Submodule.subtype_apply]
   set T : Finset N :=
-    Finset.univ.image s ∪ ma.biUnion (fun q => ((q.2 : ker G) : N →₀ R).support) with hT
+    Finset.univ.image s ∪ ma.biUnion (fun q => ((q.2 : LinearMap.ker G) : N →₀ R).support) with hT
   have hsT : ∀ i, s i ∈ T := fun i =>
     Finset.mem_union_left _ (Finset.mem_image_of_mem s (Finset.mem_univ i))
-  have hkT : ∀ q ∈ ma, ((q.2 : ker G) : N →₀ R).support ⊆ T := by
+  have hkT : ∀ q ∈ ma, ((q.2 : LinearMap.ker G) : N →₀ R).support ⊆ T := by
     intro q hq x hx
     exact Finset.mem_union_right _ (Finset.mem_biUnion.2 ⟨q, hq, hx⟩)
   set t : Fin T.card → N := fun j => ((T.equivFin.symm j : {x // x ∈ T}) : N) with ht
-  set qq : Fin ma.card → M × ker G :=
-    fun p => ((ma.equivFin.symm p : {q // q ∈ ma}) : M × ker G) with hqq
+  set qq : Fin ma.card → M × LinearMap.ker G :=
+    fun p => ((ma.equivFin.symm p : {q // q ∈ ma}) : M × LinearMap.ker G) with hqq
   set c : Fin n → Fin T.card → R := fun i j => (Finsupp.single (s i) (1 : R)) (t j) with hc
   set u : Fin ma.card → M := fun p => (qq p).1 with hu
-  set A : Fin T.card → Fin ma.card → R := fun j p => (((qq p).2 : ker G) : N →₀ R) (t j) with hA
+  set A : Fin T.card → Fin ma.card → R := fun j p => (((qq p).2 : LinearMap.ker G) : N →₀ R) (t j) with hA
   have hfin : ∀ f : N →₀ R, f.support ⊆ T → ∑ j, f (t j) • t j = linearCombId (R := R) f :=
     fun f hf => (sum_equivFin_symm T (fun x => f x • x)).trans (sum_finset_apply_smul T f hf)
   refine ⟨T.card, ma.card, t, c, u, A, ?_, ?_, ?_⟩
@@ -202,8 +202,8 @@ theorem exists_relationPresentation_of_sum_tmul_eq_zero {n : ℕ} (h : Fin n →
     simp only [hen_def, map_sum, Finsupp.coe_finsetSum, Finset.sum_apply,
       finsuppScalarRight_apply_tmul_apply] at key
     have h2 : ∑ p, A j p • u p
-        = ∑ q ∈ ma, (((q.2 : ker G) : N →₀ R)) (t j) • q.1 :=
-      sum_equivFin_symm ma (fun q => (((q.2 : ker G) : N →₀ R)) (t j) • q.1)
+        = ∑ q ∈ ma, (((q.2 : LinearMap.ker G) : N →₀ R)) (t j) • q.1 :=
+      sum_equivFin_symm ma (fun q => (((q.2 : LinearMap.ker G) : N →₀ R)) (t j) • q.1)
     rw [h2]
     exact key
 

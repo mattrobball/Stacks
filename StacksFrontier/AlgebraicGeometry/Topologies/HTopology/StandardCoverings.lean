@@ -50,7 +50,8 @@ refining covering is base changed along the inclusion of an affine open, where
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits AlgebraicGeometry
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.AlgebraicGeometry
 
 universe u v w
 
@@ -72,11 +73,11 @@ public theorem isPHCovering_iff_exists_standardPHCovering_refinement {T : Scheme
     have hiso : IsIso (⊤ : T.Opens).ι := by rw [← Scheme.topIso_hom]; infer_instance
     exact ⟨𝒱.pushforward (⊤ : T.Opens).ι,
       StandardPHCovering.comp h𝒱 inferInstance inferInstance,
-      ⟨(ψ.pushforward (⊤ : T.Opens).ι).comp
-        (PreZeroHypercover.pullback₂PushforwardHom (⊤ : T.Opens).ι _)⟩⟩
+      ⟨((CategoryTheory.PreZeroHypercover.Hom.pushforward ψ (⊤ : T.Opens).ι)).comp
+        (CategoryTheory.PreZeroHypercover.pullback₂PushforwardHom (⊤ : T.Opens).ι _)⟩⟩
   · obtain ⟨𝒰, h𝒰, ⟨φ⟩⟩ := h
     have : IsAffine U.toScheme := hU
-    exact ⟨𝒰.pullback₂ U.ι, StandardPHCovering.pullback h𝒰 U.ι, ⟨φ.pullback₂ U.ι⟩⟩
+    exact ⟨𝒰.pullback₂ U.ι, StandardPHCovering.pullback h𝒰 U.ι, ⟨(CategoryTheory.PreZeroHypercover.Hom.pullback₂ (φ := φ) U.ι)⟩⟩
 
 /-- A standard h covering of an affine scheme is exactly a finite family of morphisms of
 finite presentation from affine schemes which is an h covering. -/
@@ -108,7 +109,7 @@ public theorem IsStandardHCovering.reindex {T : Scheme.{u}} [IsAffine T]
   obtain ⟨hfin, haff, hfp, 𝒲, h𝒲, ⟨φ⟩⟩ := hE
   have : Finite E.I₀ := hfin
   exact ⟨Finite.of_equiv E.I₀ e.symm, fun i ↦ haff (e i), fun i ↦ hfp (e i), 𝒲, h𝒲,
-    ⟨φ.comp (PreZeroHypercover.Hom.toReindex E e)⟩⟩
+    ⟨φ.comp (CategoryTheory.PreZeroHypercover.Hom.toReindex E e)⟩⟩
 
 /-- A finite h covering of an affine scheme by affine schemes along morphisms of finite
 presentation is a standard h covering. -/
@@ -119,3 +120,4 @@ public theorem isStandardHCovering_of_isHCovering {T : Scheme.{u}} [IsAffine T] 
   (isStandardHCovering_iff_isHCovering f).2 ⟨hfin, haff, hfp, hh⟩
 
 end AlgebraicGeometry
+end Stacks

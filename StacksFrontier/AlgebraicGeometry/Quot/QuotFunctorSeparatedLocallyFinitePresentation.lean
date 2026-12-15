@@ -63,15 +63,17 @@ apply to the systems that arise.
 * [Stacks Project, Tag 0CM6](https://stacks.math.columbia.edu/tag/0CM6)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space.QuotSituation
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S} (D : QuotSituation B S hS)
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S} (D : QuotSituation B S hS)
 
 /-- **Stacks 0DM3, the lfp clause, staged.** If `F` is of finite presentation, then
 `Quot_{F/X/B} ⟶ B` is locally of finite presentation: the morphism of schemes underlying every
@@ -84,19 +86,19 @@ section over a later stage `T_j` lying over the restriction of `y`. This is the 
 `QuotSituation.exists_stage_quotientPullback_eq`; this declaration takes it as a hypothesis and
 is unregistered. -/
 theorem isLocallyOfFinitePresentationULift_quotSitePresheafToBase_of_exists_stage_lift
-    (hlift : D.F.IsFinitePresentationOnSite →
+    (hlift : (SheafOfModules.IsFinitePresentationOnSite D.F) →
       ∀ (I : Type u) [Category.{u} I] [IsCofiltered I]
         (E : I ⥤ BigFppfOver B S hS) (c : Cone E),
         IsLimit ((BigFppfOver.toScheme B S hS).mapCone c) →
-        (∀ i, IsAffine ((BigFppfOver.toScheme B S hS).obj (E.obj i))) →
-        IsAffine ((BigFppfOver.toScheme B S hS).obj c.pt) →
+        (∀ i, AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj (E.obj i))) →
+        AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj c.pt) →
         ∀ (x : D.quotSitePresheaf.obj (op c.pt)) (i : I) (y : D.Y.obj.obj (op (E.obj i))),
           (D.quotSitePresheafToBase.app (op c.pt) x).down = D.Y.obj.map (c.π.app i).op y →
           ∃ (j : I) (g : j ⟶ i) (z : D.quotSitePresheaf.obj (op (E.obj j))),
             (D.quotSitePresheafToBase.app (op (E.obj j)) z).down =
                 D.Y.obj.map (E.map g).op y ∧
               D.quotSitePresheaf.map (c.π.app j).op z = x)
-    (hF : D.F.IsFinitePresentationOnSite) :
+    (hF : (SheafOfModules.IsFinitePresentationOnSite D.F)) :
     IsLocallyOfFinitePresentationULift.{u + 1} B S hS D.quotSitePresheafToBase :=
   holdsOnEveryEtaleChartULift_locallyOfFinitePresentation_of_exists_stage_lift B S hS
     D.quotSitePresheafToBase (hlift hF)
@@ -111,12 +113,12 @@ holds with no hypothesis. The lfp clause is
 whose hypothesis `hlift` is the content of `QuotSituation.exists_stage_quotientPullback_eq`;
 this declaration takes that hypothesis and is unregistered. -/
 theorem isSeparatedULift_and_isLocallyOfFinitePresentationULift_quotSitePresheafToBase
-    (hlift : D.F.IsFinitePresentationOnSite →
+    (hlift : (SheafOfModules.IsFinitePresentationOnSite D.F) →
       ∀ (I : Type u) [Category.{u} I] [IsCofiltered I]
         (E : I ⥤ BigFppfOver B S hS) (c : Cone E),
         IsLimit ((BigFppfOver.toScheme B S hS).mapCone c) →
-        (∀ i, IsAffine ((BigFppfOver.toScheme B S hS).obj (E.obj i))) →
-        IsAffine ((BigFppfOver.toScheme B S hS).obj c.pt) →
+        (∀ i, AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj (E.obj i))) →
+        AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj c.pt) →
         ∀ (x : D.quotSitePresheaf.obj (op c.pt)) (i : I) (y : D.Y.obj.obj (op (E.obj i))),
           (D.quotSitePresheafToBase.app (op c.pt) x).down = D.Y.obj.map (c.π.app i).op y →
           ∃ (j : I) (g : j ⟶ i) (z : D.quotSitePresheaf.obj (op (E.obj j))),
@@ -124,7 +126,7 @@ theorem isSeparatedULift_and_isLocallyOfFinitePresentationULift_quotSitePresheaf
                 D.Y.obj.map (E.map g).op y ∧
               D.quotSitePresheaf.map (c.π.app j).op z = x) :
     IsSeparatedULift.{u + 1} B S hS D.quotSitePresheafToBase ∧
-      (D.F.IsFinitePresentationOnSite →
+      ((SheafOfModules.IsFinitePresentationOnSite D.F) →
         IsLocallyOfFinitePresentationULift.{u + 1} B S hS D.quotSitePresheafToBase) :=
   ⟨D.isSeparatedULift_quotSitePresheafToBase,
     D.isLocallyOfFinitePresentationULift_quotSitePresheafToBase_of_exists_stage_lift hlift⟩
@@ -132,3 +134,4 @@ theorem isSeparatedULift_and_isLocallyOfFinitePresentationULift_quotSitePresheaf
 end AlgebraicGeometry.Space.QuotSituation
 
 end
+end Stacks

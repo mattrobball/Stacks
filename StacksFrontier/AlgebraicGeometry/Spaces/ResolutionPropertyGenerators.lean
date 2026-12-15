@@ -49,7 +49,7 @@ generation as joint epimorphicity of the restrictions `s'_i|_U`: a map out of `�
 * [Stacks Project, Tag 07UM](https://stacks.math.columbia.edu/tag/07UM)
 -/
 
-attribute [local instance] AlgebraicGeometry.Space.isCoherent_isClosedUnderIsomorphisms
+attribute [local instance] Stacks.AlgebraicGeometry.Space.isCoherent_isClosedUnderIsomorphisms
 
 @[expose] public noncomputable section
 
@@ -104,58 +104,58 @@ end Stacks.SheafOfModules
 
 namespace AlgebraicGeometry.Space
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : Stacks.AlgebraicGeometry.BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
 
 /-- **A coherent module on an algebraic space with a terminal affine étale chart is jointly hit
 by finitely many maps out of the structure sheaf**: its sections over the chart are finite
 (`AlgebraicGeometry.Space.moduleFinite_sections_of_isCoherent`), hence generate it
 (`AlgebraicGeometry.Space.generates_of_module_finite_sections`), and the chart is terminal. -/
-theorem exists_unit_homs_of_isTerminal_of_isCoherent (U : AlgebraicSpaces B S hS)
-    {T : SmallEtale B S hS U.obj} (hT : IsTerminal T) (hTa : IsAffine (chartScheme T))
-    (M : Modules.{u, u} B S hS U.obj U.property) (hM : IsCoherent B S hS U.obj U.property M) :
+theorem _root_.Stacks.AlgebraicGeometry.Space.exists_unit_homs_of_isTerminal_of_isCoherent (U : Stacks.AlgebraicGeometry.AlgebraicSpaces B S hS)
+    {T : Stacks.AlgebraicGeometry.Space.SmallEtale B S hS U.obj} (hT : IsTerminal T) (hTa : IsAffine (Stacks.AlgebraicGeometry.Space.chartScheme T))
+    (M : Stacks.AlgebraicGeometry.Space.Modules.{u, u} B S hS U.obj U.property) (hM : Stacks.AlgebraicGeometry.Space.IsCoherent B S hS U.obj U.property M) :
     ∃ (n : ℕ) (θ : Fin n → (SheafOfModules.unit
         (Stacks.SheafOfModules.Tensor.ringSheaf
-            (smallEtaleRingedSite B S hS U.obj U.property).O) ⟶ M)),
-      ∀ ⦃Z : Modules.{u, u} B S hS U.obj U.property⦄ (d : M ⟶ Z), (∀ i, θ i ≫ d = 0) → d = 0 := by
-  obtain ⟨n, s, hs⟩ := generates_of_module_finite_sections M
-    (isCartesianOnAffineCharts_of_isQuasicoherentOnSite B S hS U.obj U.property M
+            (Stacks.AlgebraicGeometry.Space.smallEtaleRingedSite B S hS U.obj U.property).O) ⟶ M)),
+      ∀ ⦃Z : Stacks.AlgebraicGeometry.Space.Modules.{u, u} B S hS U.obj U.property⦄ (d : M ⟶ Z), (∀ i, θ i ≫ d = 0) → d = 0 := by
+  obtain ⟨n, s, hs⟩ := Stacks.AlgebraicGeometry.Space.generates_of_module_finite_sections M
+    (Stacks.AlgebraicGeometry.Space.isCartesianOnAffineCharts_of_isQuasicoherentOnSite B S hS U.obj U.property M
       hM.toIsQuasicoherentOnSite) hTa
-    (moduleFinite_sections_of_isCoherent B S hS U.obj U.property M hM hTa)
+    (Stacks.AlgebraicGeometry.Space.moduleFinite_sections_of_isCoherent B S hS U.obj U.property M hM hTa)
   obtain ⟨θ, hθ⟩ := Stacks.SheafOfModules.exists_unit_homs_of_generates hT s hs
   exact ⟨n, θ, hθ⟩
 
 variable (hZ : B.Contains (⊤_ Scheme.{u}))
 
-attribute [local instance] pointTopology
+attribute [local instance] Stacks.AlgebraicGeometry.Space.pointTopology
 
-variable (X : AlgebraicSpaces B S hS) (hqc : IsQuasiCompactSpace B S hS X.obj)
-    (hqs : IsAbsolutelyQuasiSeparated B S hS hZ X.obj)
-    (D : ResolutionPropertyDescentSituation B S hS hZ X hqc hqs)
+variable (X : Stacks.AlgebraicGeometry.AlgebraicSpaces B S hS) (hqc : Stacks.AlgebraicGeometry.Space.IsQuasiCompactSpace B S hS X.obj)
+    (hqs : Stacks.AlgebraicGeometry.Space.IsAbsolutelyQuasiSeparated B S hS hZ X.obj)
+    (D : Stacks.AlgebraicGeometry.Space.ResolutionPropertyDescentSituation B S hS hZ X hqc hqs)
 
 /-- **In the situation of Stacks 0GUY the chart `V` is the open complement `Y ∖ V(ℐ)`**: `j`
 factors through the complement, its image being the unit locus of `ℐ`, and the factorization is
 an open immersion (a monomorphism cancels) surjective on points, hence an isomorphism. -/
-theorem exists_iso_idealComplement_comp_eq :
-    ∃ e : yoneda.obj D.V ≅ (idealComplement B S hS D.Y D.I).obj,
-      e.hom ≫ (idealComplementι B S hS D.Y D.I).hom = D.j := by
-  have hU : idealUnitLocus B S hS D.Y D.I = Set.range (pointsMap B S hS (yoneda.obj D.V) D.j) :=
+theorem _root_.Stacks.AlgebraicGeometry.Space.exists_iso_idealComplement_comp_eq :
+    ∃ e : yoneda.obj D.V ≅ (Stacks.AlgebraicGeometry.Space.idealComplement B S hS D.Y D.I).obj,
+      e.hom ≫ (Stacks.AlgebraicGeometry.Space.idealComplementι B S hS D.Y D.I).hom = D.j := by
+  have hU : Stacks.AlgebraicGeometry.Space.idealUnitLocus B S hS D.Y D.I = Set.range (Stacks.AlgebraicGeometry.Space.pointsMap B S hS (yoneda.obj D.V) D.j) :=
     compl_injective D.idealZeroLocus_I
-  have hR := (range_pointsMap_idealComplementι B S hS D.Y D.I).trans hU
-  obtain ⟨k, hk⟩ := (factorsThrough_openSubspace_iff_points B S hS D.Y.property
-    (AlgebraicGeometry.isAlgebraicSpace_yoneda B S hS _)
-    (idealComplementSubfunctor B S hS D.Y D.I)
-    (isOpenSubspace_idealComplementSubfunctor B S hS D.Y D.I) D.j).2 (fun y hy => hR.ge hy)
-  have hk' : k ≫ (idealComplementSubfunctor B S hS D.Y D.I).ι = D.j := hk
-  have hopen : IsOpenImmersion B S hS k :=
-    isOpenImmersion_of_comp_mono B S hS k (idealComplementSubfunctor B S hS D.Y D.I).ι
+  have hR := (Stacks.AlgebraicGeometry.Space.range_pointsMap_idealComplementι B S hS D.Y D.I).trans hU
+  obtain ⟨k, hk⟩ := (Stacks.AlgebraicGeometry.Space.factorsThrough_openSubspace_iff_points B S hS D.Y.property
+    (Stacks.AlgebraicGeometry.isAlgebraicSpace_yoneda B S hS _)
+    (Stacks.AlgebraicGeometry.Space.idealComplementSubfunctor B S hS D.Y D.I)
+    (Stacks.AlgebraicGeometry.Space.isOpenSubspace_idealComplementSubfunctor B S hS D.Y D.I) D.j).2 (fun y hy => hR.ge hy)
+  have hk' : k ≫ (Stacks.AlgebraicGeometry.Space.idealComplementSubfunctor B S hS D.Y D.I).ι = D.j := hk
+  have hopen : Stacks.AlgebraicGeometry.Space.IsOpenImmersion B S hS k :=
+    Stacks.AlgebraicGeometry.Space.isOpenImmersion_of_comp_mono B S hS k (Stacks.AlgebraicGeometry.Space.idealComplementSubfunctor B S hS D.Y D.I).ι
       (hk' ▸ D.isOpenImmersion_j)
-  have hsurj : Function.Surjective (pointsMap B S hS (yoneda.obj D.V) k) := by
+  have hsurj : Function.Surjective (Stacks.AlgebraicGeometry.Space.pointsMap B S hS (yoneda.obj D.V) k) := by
     intro x
     obtain ⟨v, hv⟩ := hR.le ⟨x, rfl⟩
-    refine ⟨v, pointsMap_injective_of_mono B S hS (idealComplementSubfunctor B S hS D.Y D.I).ι ?_⟩
-    rw [← pointsMap_comp_apply, hk']
+    refine ⟨v, Stacks.AlgebraicGeometry.Space.pointsMap_injective_of_mono B S hS (Stacks.AlgebraicGeometry.Space.idealComplementSubfunctor B S hS D.Y D.I).ι ?_⟩
+    rw [← Stacks.AlgebraicGeometry.Space.pointsMap_comp_apply, hk']
     exact hv
-  have hiso : IsIso k := isIso_of_isOpenImmersion_of_surjective_pointsMap B S hS k hopen hsurj
+  have hiso : IsIso k := Stacks.AlgebraicGeometry.Space.isIso_of_isOpenImmersion_of_surjective_pointsMap B S hS k hopen hsurj
   exact ⟨@asIso _ _ _ _ k hiso, hk'⟩
 
 /-- **The generators of Stacks 0GUZ, extended by Stacks 07UM.**  For a coherent `𝒪_Y`-module `𝒢`
@@ -172,61 +172,61 @@ restriction of some `s'_i` by the surjectivity clause of Stacks 07UM,
 The exponents can be taken `≥ N` for any prescribed `N`: precomposing `s'_i` with the inclusion
 `ℐ^{n_i + N} ⊆ ℐ^{n_i}` does not change its restriction to `U`
 (`AlgebraicGeometry.Space.homRestrict_idealPowModuleHomOfLE`). -/
-theorem exists_idealPowModule_homs_eq_zero_of_restrict_of_le (hX : IsNoetherian B S hS hZ X.obj)
-    (G : Modules.{u, u} B S hS D.Y.obj D.Y.property) (hG : IsCoherent B S hS D.Y.obj D.Y.property
+theorem _root_.Stacks.AlgebraicGeometry.Space.exists_idealPowModule_homs_eq_zero_of_restrict_of_le (hX : Stacks.AlgebraicGeometry.Space.IsNoetherian B S hS hZ X.obj)
+    (G : Stacks.AlgebraicGeometry.Space.Modules.{u, u} B S hS D.Y.obj D.Y.property) (hG : Stacks.AlgebraicGeometry.Space.IsCoherent B S hS D.Y.obj D.Y.property
         G) (N : ℕ) :
-    ∃ (r : ℕ) (n : Fin r → ℕ) (Ψ : ∀ i, idealPowModule D.I (n i)
-        (SheafOfModules.unit (structureRingSheaf B S hS D.Y)) ⟶ G), (∀ i, N ≤ n i) ∧
-      ∀ ⦃Z : Modules.{u, u} B S hS (idealComplement B S hS D.Y D.I).obj
-          (idealComplement B S hS D.Y D.I).property⦄
-        (d : (restrictToIdealComplement B S hS D.Y D.I).obj G ⟶ Z),
-        (∀ i, (restrictToIdealComplement B S hS D.Y D.I).map (Ψ i) ≫ d = 0) → d = 0 := by
-  obtain ⟨e, -⟩ := exists_iso_idealComplement_comp_eq B S hS hZ X hqc hqs D
-  have hNo := isNoetherian_Y_of_resolutionSituation B S hS hZ X hqc hqs D hX
-  have hι := isEtale_idealComplementι B S hS D.Y D.I
-  have hUN : HasEtaleLocalProperty B S hS (idealComplement B S hS D.Y D.I).obj
+    ∃ (r : ℕ) (n : Fin r → ℕ) (Ψ : ∀ i, Stacks.AlgebraicGeometry.Space.idealPowModule D.I (n i)
+        (SheafOfModules.unit (Stacks.AlgebraicGeometry.Space.structureRingSheaf B S hS D.Y)) ⟶ G), (∀ i, N ≤ n i) ∧
+      ∀ ⦃Z : Stacks.AlgebraicGeometry.Space.Modules.{u, u} B S hS (Stacks.AlgebraicGeometry.Space.idealComplement B S hS D.Y D.I).obj
+          (Stacks.AlgebraicGeometry.Space.idealComplement B S hS D.Y D.I).property⦄
+        (d : (Stacks.AlgebraicGeometry.Space.restrictToIdealComplement B S hS D.Y D.I).obj G ⟶ Z),
+        (∀ i, (Stacks.AlgebraicGeometry.Space.restrictToIdealComplement B S hS D.Y D.I).map (Ψ i) ≫ d = 0) → d = 0 := by
+  obtain ⟨e, -⟩ := Stacks.AlgebraicGeometry.Space.exists_iso_idealComplement_comp_eq B S hS hZ X hqc hqs D
+  have hNo := Stacks.AlgebraicGeometry.Space.isNoetherian_Y_of_resolutionSituation B S hS hZ X hqc hqs D hX
+  have hι := Stacks.AlgebraicGeometry.Space.isEtale_idealComplementι B S hS D.Y D.I
+  have hUN : Stacks.AlgebraicGeometry.Space.HasEtaleLocalProperty B S hS (Stacks.AlgebraicGeometry.Space.idealComplement B S hS D.Y D.I).obj
       (fun T : Scheme.{u} => IsLocallyNoetherian T) :=
-    isLocallyNoetherian_of_isLocallyOfFiniteType B S hS (idealComplement B S hS D.Y D.I).property
-      D.Y.property (idealComplementι B S hS D.Y D.I).hom
-      (isLocallyOfFiniteType_of_isEtale B S hS D.Y.property hι) hNo.2.2
-  have hGU : IsCoherent B S hS (idealComplement B S hS D.Y D.I).obj
-      (idealComplement B S hS D.Y
-          D.I).property ((restrictToIdealComplement B S hS D.Y D.I).obj G) :=
-    (isCoherent.{u, u} B S hS _ _).prop_of_iso
-      ((modulePullbackIsoEtaleModulePullback B S hS (idealComplementι B S hS D.Y D.I) hι).app G)
-      (isCoherent_modulePullback_of_hasEtaleLocalProperty B S hS
-        (idealComplementι B S hS D.Y D.I) hUN G hG)
-  obtain ⟨r, θ, hθ⟩ := exists_unit_homs_of_isTerminal_of_isCoherent B S hS
-    (idealComplement B S hS D.Y D.I) (isTerminal_isoChart B S hS e) D.isAffine_V _ hGU
-  let uI : (restrictToIdealComplement B S hS D.Y D.I).obj
-      (SheafOfModules.unit (structureRingSheaf B S hS D.Y)) ≅
+    Stacks.AlgebraicGeometry.Space.isLocallyNoetherian_of_isLocallyOfFiniteType B S hS (Stacks.AlgebraicGeometry.Space.idealComplement B S hS D.Y D.I).property
+      D.Y.property (Stacks.AlgebraicGeometry.Space.idealComplementι B S hS D.Y D.I).hom
+      (Stacks.AlgebraicGeometry.Space.isLocallyOfFiniteType_of_isEtale B S hS D.Y.property hι) hNo.2.2
+  have hGU : Stacks.AlgebraicGeometry.Space.IsCoherent B S hS (Stacks.AlgebraicGeometry.Space.idealComplement B S hS D.Y D.I).obj
+      (Stacks.AlgebraicGeometry.Space.idealComplement B S hS D.Y
+          D.I).property ((Stacks.AlgebraicGeometry.Space.restrictToIdealComplement B S hS D.Y D.I).obj G) :=
+    (Stacks.AlgebraicGeometry.Space.isCoherent.{u, u} B S hS _ _).prop_of_iso
+      ((Stacks.AlgebraicGeometry.Space.modulePullbackIsoEtaleModulePullback B S hS (Stacks.AlgebraicGeometry.Space.idealComplementι B S hS D.Y D.I) hι).app G)
+      (Stacks.AlgebraicGeometry.Space.isCoherent_modulePullback_of_hasEtaleLocalProperty B S hS
+        (Stacks.AlgebraicGeometry.Space.idealComplementι B S hS D.Y D.I) hUN G hG)
+  obtain ⟨r, θ, hθ⟩ := Stacks.AlgebraicGeometry.Space.exists_unit_homs_of_isTerminal_of_isCoherent B S hS
+    (Stacks.AlgebraicGeometry.Space.idealComplement B S hS D.Y D.I) (Stacks.AlgebraicGeometry.Space.isTerminal_isoChart B S hS e) D.isAffine_V _ hGU
+  let uI : (Stacks.AlgebraicGeometry.Space.restrictToIdealComplement B S hS D.Y D.I).obj
+      (SheafOfModules.unit (Stacks.AlgebraicGeometry.Space.structureRingSheaf B S hS D.Y)) ≅
       SheafOfModules.unit (Stacks.SheafOfModules.Tensor.ringSheaf
-        (smallEtaleRingedSite B S hS (idealComplement B S hS D.Y D.I).obj
-          (idealComplement B S hS D.Y D.I).property).O) :=
-    ((modulePullbackIsoEtaleModulePullback B S hS (idealComplementι B S hS D.Y D.I) hι).app
-      _).symm ≪≫ modulePullbackUnitIso B S hS (idealComplementι B S hS D.Y D.I)
+        (Stacks.AlgebraicGeometry.Space.smallEtaleRingedSite B S hS (Stacks.AlgebraicGeometry.Space.idealComplement B S hS D.Y D.I).obj
+          (Stacks.AlgebraicGeometry.Space.idealComplement B S hS D.Y D.I).property).O) :=
+    ((Stacks.AlgebraicGeometry.Space.modulePullbackIsoEtaleModulePullback B S hS (Stacks.AlgebraicGeometry.Space.idealComplementι B S hS D.Y D.I) hι).app
+      _).symm ≪≫ Stacks.AlgebraicGeometry.Space.modulePullbackUnitIso B S hS (Stacks.AlgebraicGeometry.Space.idealComplementι B S hS D.Y D.I)
   have hI := D.isFiniteTypeQuasicoherent_I
-  have : Fact (HasEtaleLocalProperty B S hS D.Y.obj
+  have : Fact (Stacks.AlgebraicGeometry.Space.HasEtaleLocalProperty B S hS D.Y.obj
       (fun T : Scheme.{u} => IsLocallyNoetherian T)) := ⟨hNo.2.2⟩
-  choose n Ψ hΨ using fun i => exists_homRestrict_eq B S hS D.Y D.I
-    (isCartesianOnAffineCharts_of_isQuasicoherentOnSite B S hS D.Y.obj D.Y.property _ hI.1)
-    (SheafOfModules.unit (structureRingSheaf B S hS D.Y)) G (uI.hom ≫ θ i) hZ hNo hI.1
-    hG.toIsQuasicoherentOnSite (isCoherent_structureSheaf B S hS D.Y.obj D.Y.property)
+  choose n Ψ hΨ using fun i => Stacks.AlgebraicGeometry.Space.exists_homRestrict_eq B S hS D.Y D.I
+    (Stacks.AlgebraicGeometry.Space.isCartesianOnAffineCharts_of_isQuasicoherentOnSite B S hS D.Y.obj D.Y.property _ hI.1)
+    (SheafOfModules.unit (Stacks.AlgebraicGeometry.Space.structureRingSheaf B S hS D.Y)) G (uI.hom ≫ θ i) hZ hNo hI.1
+    hG.toIsQuasicoherentOnSite (Stacks.AlgebraicGeometry.Space.isCoherent_structureSheaf B S hS D.Y.obj D.Y.property)
   -- precomposing with `ℐ^(n_i + N) ⊆ ℐ^(n_i)` raises the exponents and keeps the restrictions
-  let Ψ' : ∀ i, idealPowModule D.I (n i + N)
-      (SheafOfModules.unit (structureRingSheaf B S hS D.Y)) ⟶ G := fun i =>
-    idealPowModuleHomOfLE D.I _ (Nat.le_add_right (n i) N) ≫ Ψ i
+  let Ψ' : ∀ i, Stacks.AlgebraicGeometry.Space.idealPowModule D.I (n i + N)
+      (SheafOfModules.unit (Stacks.AlgebraicGeometry.Space.structureRingSheaf B S hS D.Y)) ⟶ G := fun i =>
+    Stacks.AlgebraicGeometry.Space.idealPowModuleHomOfLE D.I _ (Nat.le_add_right (n i) N) ≫ Ψ i
   refine ⟨r, fun i => n i + N, Ψ', fun i => Nat.le_add_left N (n i),
     fun Z d hd => hθ d fun i => ?_⟩
   calc θ i ≫ d = uI.inv ≫ (uI.hom ≫ θ i) ≫ d := by simp
-    _ = uI.inv ≫ homRestrict B S hS D.Y D.I (Ψ i) ≫ d := by rw [hΨ i]
-    _ = uI.inv ≫ homRestrict B S hS D.Y D.I (Ψ' i) ≫ d := by
-      rw [show homRestrict B S hS D.Y D.I (Ψ' i) = homRestrict B S hS D.Y D.I (Ψ i) from
-        homRestrict_idealPowModuleHomOfLE B S hS D.Y D.I (Nat.le_add_right (n i) N) (Ψ i)]
+    _ = uI.inv ≫ Stacks.AlgebraicGeometry.Space.homRestrict B S hS D.Y D.I (Ψ i) ≫ d := by rw [hΨ i]
+    _ = uI.inv ≫ Stacks.AlgebraicGeometry.Space.homRestrict B S hS D.Y D.I (Ψ' i) ≫ d := by
+      rw [show Stacks.AlgebraicGeometry.Space.homRestrict B S hS D.Y D.I (Ψ' i) = Stacks.AlgebraicGeometry.Space.homRestrict B S hS D.Y D.I (Ψ i) from
+        Stacks.AlgebraicGeometry.Space.homRestrict_idealPowModuleHomOfLE B S hS D.Y D.I (Nat.le_add_right (n i) N) (Ψ i)]
     _ = 0 := by
-      have h : homRestrict B S hS D.Y D.I (Ψ' i) ≫ d =
-          (idealPowRestrictIso B S hS D.Y D.I (n i + N) _).inv ≫
-            ((restrictToIdealComplement B S hS D.Y D.I).map (Ψ' i) ≫ d) :=
+      have h : Stacks.AlgebraicGeometry.Space.homRestrict B S hS D.Y D.I (Ψ' i) ≫ d =
+          (Stacks.AlgebraicGeometry.Space.idealPowRestrictIso B S hS D.Y D.I (n i + N) _).inv ≫
+            ((Stacks.AlgebraicGeometry.Space.restrictToIdealComplement B S hS D.Y D.I).map (Ψ' i) ≫ d) :=
         Category.assoc _ _ _
       rw [h, hd i, comp_zero, comp_zero]
 
@@ -236,17 +236,17 @@ in the situation of Stacks 0GUY with `X` Noetherian, there are finitely many map
 of `𝒢|_U` killing every `s'_i|_U` vanishes.  This is
 `AlgebraicGeometry.Space.exists_idealPowModule_homs_eq_zero_of_restrict_of_le` with no lower bound
 on the exponents. -/
-theorem exists_idealPowModule_homs_eq_zero_of_restrict (hX : IsNoetherian B S hS hZ X.obj)
-    (G : Modules.{u, u} B S hS D.Y.obj D.Y.property) (hG : IsCoherent B S hS D.Y.obj
+theorem _root_.Stacks.AlgebraicGeometry.Space.exists_idealPowModule_homs_eq_zero_of_restrict (hX : Stacks.AlgebraicGeometry.Space.IsNoetherian B S hS hZ X.obj)
+    (G : Stacks.AlgebraicGeometry.Space.Modules.{u, u} B S hS D.Y.obj D.Y.property) (hG : Stacks.AlgebraicGeometry.Space.IsCoherent B S hS D.Y.obj
         D.Y.property G) :
-    ∃ (r : ℕ) (n : Fin r → ℕ) (Ψ : ∀ i, idealPowModule D.I (n i)
-        (SheafOfModules.unit (structureRingSheaf B S hS D.Y)) ⟶ G),
-      ∀ ⦃Z : Modules.{u, u} B S hS (idealComplement B S hS D.Y D.I).obj
-          (idealComplement B S hS D.Y D.I).property⦄
-        (d : (restrictToIdealComplement B S hS D.Y D.I).obj G ⟶ Z),
-        (∀ i, (restrictToIdealComplement B S hS D.Y D.I).map (Ψ i) ≫ d = 0) → d = 0 := by
+    ∃ (r : ℕ) (n : Fin r → ℕ) (Ψ : ∀ i, Stacks.AlgebraicGeometry.Space.idealPowModule D.I (n i)
+        (SheafOfModules.unit (Stacks.AlgebraicGeometry.Space.structureRingSheaf B S hS D.Y)) ⟶ G),
+      ∀ ⦃Z : Stacks.AlgebraicGeometry.Space.Modules.{u, u} B S hS (Stacks.AlgebraicGeometry.Space.idealComplement B S hS D.Y D.I).obj
+          (Stacks.AlgebraicGeometry.Space.idealComplement B S hS D.Y D.I).property⦄
+        (d : (Stacks.AlgebraicGeometry.Space.restrictToIdealComplement B S hS D.Y D.I).obj G ⟶ Z),
+        (∀ i, (Stacks.AlgebraicGeometry.Space.restrictToIdealComplement B S hS D.Y D.I).map (Ψ i) ≫ d = 0) → d = 0 := by
   obtain ⟨r, n, Ψ, -, hΨ⟩ :=
-    exists_idealPowModule_homs_eq_zero_of_restrict_of_le B S hS hZ X hqc hqs D hX G hG 0
+    Stacks.AlgebraicGeometry.Space.exists_idealPowModule_homs_eq_zero_of_restrict_of_le B S hS hZ X hqc hqs D hX G hG 0
   exact ⟨r, n, Ψ, hΨ⟩
 
 end AlgebraicGeometry.Space

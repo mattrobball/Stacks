@@ -97,12 +97,14 @@ consumers, so there is nothing for it to discharge here.
 * [Stacks Project, Tag 0AR0](https://stacks.math.columbia.edu/tag/0AR0)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
-open scoped TensorProduct
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
+open scoped _root_.TensorProduct
 
 namespace AlgebraicGeometry.FormalSpace
+open scoped _root_.AlgebraicGeometry
 
 /-! ### Descent along a one-element covering -/
 
@@ -159,7 +161,7 @@ end Descent
 
 universe u
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-! ### Two facts about an extension of complete discrete valuation rings -/
 
@@ -229,11 +231,11 @@ private theorem app_injective_of_mono {X Y : FppfSheaf B S hS} (f : X ⟶ Y) [Mo
     (T : BigFppfOver B S hS) : Function.Injective (f.hom.app (op T)) := by
   intro a b hab
   let J := BigFppfOver.topology B S hS
-  have hmor : (Sheaf.sectionEquiv J).symm a ≫ f = (Sheaf.sectionEquiv J).symm b ≫ f := by
-    apply (Sheaf.sectionEquiv J).injective
-    rwa [Sheaf.sectionEquiv_comp, Equiv.apply_symm_apply, Sheaf.sectionEquiv_comp,
+  have hmor : (CategoryTheory.Sheaf.sectionEquiv J).symm a ≫ f = (CategoryTheory.Sheaf.sectionEquiv J).symm b ≫ f := by
+    apply (CategoryTheory.Sheaf.sectionEquiv J).injective
+    rwa [CategoryTheory.Sheaf.sectionEquiv_comp, Equiv.apply_symm_apply, CategoryTheory.Sheaf.sectionEquiv_comp,
       Equiv.apply_symm_apply]
-  exact (Sheaf.sectionEquiv J).symm.injective ((cancel_mono f).1 hmor)
+  exact (CategoryTheory.Sheaf.sectionEquiv J).symm.injective ((cancel_mono f).1 hmor)
 
 /-! ### The factorisation criterion -/
 
@@ -271,7 +273,7 @@ theorem isRigSurjective_of_factorsAdicCompleteDvrPoints {X Y : FppfSheaf B S hS}
           refine RingHom.ext fun z ↦ ?_
           obtain ⟨z, rfl⟩ := Ideal.Quotient.mk_surjective z
           simp [Ideal.quotientMap_mk]
-        change Spec.map (CommRingCat.ofHom (Ideal.quotientMap K.val (RingHom.id R) h)) ≫
+        change AlgebraicGeometry.Spec.map (CommRingCat.ofHom (Ideal.quotientMap K.val (RingHom.id R) h)) ≫
           D.overS J = D.overS K
         rw [hq]
         exact D.compatible J K hJK }
@@ -314,7 +316,7 @@ theorem factorsAdicCompleteDvrPoints_of_isRigSurjective {X Y : FppfSheaf B S hS}
     (BigAffineFppf.inclusion B S hS).map (e.stageMap J (K J) (hIdeal J))
   let T := BigFppfOver.toScheme B S hS
   have hcover : ∀ J : JIndex,
-      Presieve.singleton (T.map (g J)) ∈ Scheme.fpqcPrecoverage (T.obj (U J)) := by
+      Presieve.singleton (T.map (g J)) ∈ AlgebraicGeometry.Scheme.fpqcPrecoverage (T.obj (U J)) := by
     intro J
     have hqmap : Ideal.quotientMap (K J).val e.toRingHom (hIdeal J) =
         Ideal.quotientMap (K J).val (algebraMap R R') Ideal.le_comap_map := by
@@ -325,34 +327,34 @@ theorem factorsAdicCompleteDvrPoints_of_isRigSurjective {X Y : FppfSheaf B S hS}
     have hff : RingHom.FaithfullyFlat
         (Ideal.quotientMap (K J).val e.toRingHom (hIdeal J)) := by
       rw [hqmap]; exact faithfullyFlat_quotientMap J.val
-    obtain ⟨_, _⟩ := (flat_and_surjective_SpecMap_iff q).2 hff
-    change Presieve.singleton (Spec.map q) ∈ Scheme.fpqcPrecoverage (Spec (.of (R ⧸ J.val)))
-    exact (Spec.map q).singleton_mem_fpqcPrecoverage
+    obtain ⟨_, _⟩ := (AlgebraicGeometry.flat_and_surjective_SpecMap_iff q).2 hff
+    change Presieve.singleton (AlgebraicGeometry.Spec.map q) ∈ AlgebraicGeometry.Scheme.fpqcPrecoverage (AlgebraicGeometry.Spec (.of (R ⧸ J.val)))
+    exact (AlgebraicGeometry.Spec.map q).singleton_mem_fpqcPrecoverage
   let Jsite := BigFppfOver.topology B S hS
-  let yStage : ∀ J : JIndex, (Sheaf.sheafifiedYoneda Jsite).obj (U J) ⟶ Y := fun J ↦
+  let yStage : ∀ J : JIndex, (CategoryTheory.Sheaf.sheafifiedYoneda Jsite).obj (U J) ⟶ Y := fun J ↦
     formalSpectrumInclusion D (OrderDual.toDual J) ≫ p
-  let xStage : ∀ J : JIndex, (Sheaf.sheafifiedYoneda Jsite).obj (V J) ⟶ X := fun J ↦
+  let xStage : ∀ J : JIndex, (CategoryTheory.Sheaf.sheafifiedYoneda Jsite).obj (V J) ⟶ X := fun J ↦
     formalSpectrumInclusion D' (OrderDual.toDual (K J)) ≫ xext
-  have hxy : ∀ J : JIndex, f.hom.app (op (V J)) (Sheaf.sectionEquiv Jsite (xStage J)) =
-      Y.obj.map (g J).op (Sheaf.sectionEquiv Jsite (yStage J)) := fun J ↦ by
-    have h : xStage J ≫ f = (Sheaf.sheafifiedYoneda Jsite).map (g J) ≫ yStage J := by
+  have hxy : ∀ J : JIndex, f.hom.app (op (V J)) (CategoryTheory.Sheaf.sectionEquiv Jsite (xStage J)) =
+      Y.obj.map (g J).op (CategoryTheory.Sheaf.sectionEquiv Jsite (yStage J)) := fun J ↦ by
+    have h : xStage J ≫ f = (CategoryTheory.Sheaf.sheafifiedYoneda Jsite).map (g J) ≫ yStage J := by
       dsimp only [xStage, yStage]
       exact (Category.assoc _ _ _).trans
         ((congrArg (fun q ↦ formalSpectrumInclusion D' (OrderDual.toDual (K J)) ≫ q) hfac).trans
           ((Category.assoc _ _ _).symm.trans
             ((congrArg (fun q ↦ q ≫ p)
               (formalSpectrumMap_spec hRweak e J (K J) (hIdeal J))).trans (Category.assoc _ _ _))))
-    have h := congrArg (Sheaf.sectionEquiv Jsite) h
-    rwa [Sheaf.sectionEquiv_comp, Sheaf.sectionEquiv_map_comp] at h
+    have h := congrArg (CategoryTheory.Sheaf.sectionEquiv Jsite) h
+    rwa [CategoryTheory.Sheaf.sectionEquiv_comp, CategoryTheory.Sheaf.sectionEquiv_map_comp] at h
   choose z hz using fun J : JIndex ↦
-    (exists_descended_section (Scheme.fpqcPrecoverage.comap T) X.obj Y.obj f.hom
+    (exists_descended_section (AlgebraicGeometry.Scheme.fpqcPrecoverage.comap T) X.obj Y.obj f.hom
       (app_injective_of_mono B S hS f) (isSheaf_fpqc hX.1) (isSheaf_fpqc hY.1) (g J)
       (by simpa [Precoverage.mem_comap_iff] using hcover J) _ _ (hxy J)).imp fun _ ↦ And.right
-  let xMap : ∀ J : JIndex, (Sheaf.sheafifiedYoneda Jsite).obj (U J) ⟶ X := fun J ↦
-    (Sheaf.sectionEquiv Jsite).symm (z J)
+  let xMap : ∀ J : JIndex, (CategoryTheory.Sheaf.sheafifiedYoneda Jsite).obj (U J) ⟶ X := fun J ↦
+    (CategoryTheory.Sheaf.sectionEquiv Jsite).symm (z J)
   have hmapFactor : ∀ J : JIndex, xMap J ≫ f = yStage J := fun J ↦
-    (Sheaf.sectionEquiv Jsite).injective <| by
-      rw [Sheaf.sectionEquiv_comp, Equiv.apply_symm_apply]
+    (CategoryTheory.Sheaf.sectionEquiv Jsite).injective <| by
+      rw [CategoryTheory.Sheaf.sectionEquiv_comp, Equiv.apply_symm_apply]
       exact hz J
   let c : Cocone (formalSpectrumDiagram D) :=
     { pt := X
@@ -363,7 +365,7 @@ theorem factorsAdicCompleteDvrPoints_of_isRigSurjective {X Y : FppfSheaf B S hS}
             let J : JIndex := OrderDual.ofDual j
             let L : JIndex := OrderDual.ofDual k
             have hLJ : L.val ≤ J.val := leOfHom h
-            change (BigAffineFppf.inclusion B S hS ⋙ Sheaf.sheafifiedYoneda Jsite).map
+            change (BigAffineFppf.inclusion B S hS ⋙ CategoryTheory.Sheaf.sheafifiedYoneda Jsite).map
               (D.transition hLJ) ≫ xMap L = xMap J
             apply (cancel_mono f).1
             rw [Category.assoc, hmapFactor L, hmapFactor J]
@@ -390,3 +392,4 @@ theorem isRigSurjective_iff_factorsAdicCompleteDvrPoints {X Y : FppfSheaf B S hS
 end AlgebraicGeometry.FormalSpace
 
 end
+end Stacks

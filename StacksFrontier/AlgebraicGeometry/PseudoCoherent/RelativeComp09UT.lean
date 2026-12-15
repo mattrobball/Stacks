@@ -79,10 +79,11 @@ same declaration.
 * [The Stacks Project, Lemma 36.60.9 (09VA)](https://stacks.math.columbia.edu/tag/09VA)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits TopologicalSpace
-open scoped AlgebraicGeometry
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.TopologicalSpace
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
@@ -91,6 +92,7 @@ namespace AlgebraicGeometry
 attribute [local instance] HasDerivedCategory.standard
 
 namespace Scheme.Hom
+open scoped _root_.AlgebraicGeometry.Scheme _root_.AlgebraicGeometry.Scheme.Hom
 
 /-! ### Gluing the pair condition from pair conditions at standard opens -/
 
@@ -105,50 +107,50 @@ inline in the proof of Stacks 09UJ: the standard open of `U` cut out by `U.topIs
 `X_r` in `X` (`AlgebraicGeometry.Scheme.Opens.ι_image_basicOpen_topIso_inv`), and restricting `E`
 to it in one step or in two agrees by
 `AlgebraicGeometry.Scheme.Modules.isPseudoCoherentFromAfterPushforward_isoOfLE`. -/
-public theorem isPseudoCoherentFromOnAffinePair_of_forall_mem_basicOpen {X S : Scheme.{u}}
-    (f : X ⟶ S) [LocallyOfFiniteType f] {E : DerivedCategory X.Modules} {m : ℤ}
+public theorem isPseudoCoherentFromOnAffinePair_of_forall_mem_basicOpen {X S : AlgebraicGeometry.Scheme.{u}}
+    (f : X ⟶ S) [AlgebraicGeometry.LocallyOfFiniteType f] {E : DerivedCategory X.Modules} {m : ℤ}
     (U : X.affineOpens) (V : S.affineOpens) (hUV : U.val ≤ f ⁻¹ᵁ V.val)
-    (h : ∀ x : (U.val : Scheme.{u}), ∃ r : Γ(X, U.val), x.val ∈ X.basicOpen r ∧
+    (h : ∀ x : (U.val : AlgebraicGeometry.Scheme.{u}), ∃ r : Γ(X, U.val), x.val ∈ X.basicOpen r ∧
       ∃ hrV : X.basicOpen r ≤ f ⁻¹ᵁ V.val,
-        f.IsPseudoCoherentFromOnAffinePair E m ⟨X.basicOpen r, U.property.basicOpen r⟩ V hrV) :
-    f.IsPseudoCoherentFromOnAffinePair E m U V hUV := by
-  have hUaff : IsAffine (U.val : Scheme.{u}) := U.property
-  have hVaff : IsAffine (V.val : Scheme.{u}) := V.property
+        (Hom.IsPseudoCoherentFromOnAffinePair f E m ⟨X.basicOpen r, U.property.basicOpen r⟩ V hrV)) :
+    (Hom.IsPseudoCoherentFromOnAffinePair f E m U V hUV) := by
+  have hUaff : AlgebraicGeometry.IsAffine (U.val : AlgebraicGeometry.Scheme.{u}) := U.property
+  have hVaff : AlgebraicGeometry.IsAffine (V.val : AlgebraicGeometry.Scheme.{u}) := V.property
   have := locallyOfFiniteType_resLE f V.val U.val hUV
   refine isPseudoCoherentFromOnAffinePair_of_forall_mem f U V hUV fun x => ?_
   obtain ⟨r, hrx, hrV, hpair⟩ := h x
   obtain ⟨n, i0, hi0, hi0o, hi0pc⟩ := hpair
   have := hi0
-  have hrUle : X.basicOpen r ≤ (U.val : X.Opens) := Scheme.basicOpen_le X r
+  have hrUle : X.basicOpen r ≤ (U.val : X.Opens) := AlgebraicGeometry.Scheme.basicOpen_le X r
   have hbasic : U.val.ι ⁻¹ᵁ X.basicOpen r =
-      (U.val : Scheme.{u}).basicOpen (U.val.topIso.inv r) := by
-    rw [← Scheme.Opens.ι_image_basicOpen_topIso_inv U.val r,
-      U.val.ι.preimage_image_eq ((U.val : Scheme.{u}).basicOpen (U.val.topIso.inv r))]
-  have hi0o' : i0 ≫ (AffineSpace.over (ULift.{u} (Fin n)) (V.val : Scheme.{u})).hom ≫ V.val.ι =
+      (U.val : AlgebraicGeometry.Scheme.{u}).basicOpen (U.val.topIso.inv r) := by
+    rw [← AlgebraicGeometry.Scheme.Opens.ι_image_basicOpen_topIso_inv U.val r,
+      U.val.ι.preimage_image_eq ((U.val : AlgebraicGeometry.Scheme.{u}).basicOpen (U.val.topIso.inv r))]
+  have hi0o' : i0 ≫ (AlgebraicGeometry.AffineSpace.over (ULift.{u} (Fin n)) (V.val : AlgebraicGeometry.Scheme.{u})).hom ≫ V.val.ι =
       (X.basicOpen r).ι ≫ f := by
-    rw [← Category.assoc, hi0o, Scheme.Hom.resLE_comp_ι]
+    rw [← Category.assoc, hi0o, AlgebraicGeometry.Scheme.Hom.resLE_comp_ι]
   refine ⟨U.val.topIso.inv r, ?_, ?_⟩
   · rw [← hbasic]
     exact hrx
   · rw [← hbasic]
-    refine ⟨n, (Scheme.Opens.isoOfLE hrUle).hom ≫ i0, inferInstance, ?_,
+    refine ⟨n, (AlgebraicGeometry.Scheme.Opens.isoOfLE hrUle).hom ≫ i0, inferInstance, ?_,
       Scheme.Modules.isPseudoCoherentFromAfterPushforward_isoOfLE hrUle i0 E m hi0pc⟩
     rw [← cancel_mono V.val.ι, Category.assoc, Category.assoc, Category.assoc, hi0o',
-      Scheme.Hom.resLE_comp_ι, ← Category.assoc, Scheme.Opens.isoOfLE_hom_ι hrUle,
+      AlgebraicGeometry.Scheme.Hom.resLE_comp_ι, ← Category.assoc, AlgebraicGeometry.Scheme.Opens.isoOfLE_hom_ι hrUle,
       Category.assoc]
 
 /-! ### The pair condition along a pseudo-coherent morphism of the base -/
 
 /-- Opens `U ≤ f ⁻¹ᵁ V` and `V ≤ g ⁻¹ᵁ W` give `U ≤ (f ≫ g) ⁻¹ᵁ W`. -/
-private theorem le_comp_preimage_of_le {X Y S : Scheme.{u}} (f : X ⟶ Y) (g : Y ⟶ S)
+private theorem le_comp_preimage_of_le {X Y S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y) (g : Y ⟶ S)
     {U : X.Opens} {V : Y.Opens} {W : S.Opens} (hUV : U ≤ f ⁻¹ᵁ V) (hVW : V ≤ g ⁻¹ᵁ W) :
     U ≤ (f ≫ g) ⁻¹ᵁ W := by
-  rw [Scheme.Hom.comp_preimage]
+  rw [AlgebraicGeometry.Scheme.Hom.comp_preimage]
   exact hUV.trans (f.preimage_mono hVW)
 
 section Comp
 
-variable {X Y S : Scheme.{u}} (f : X ⟶ Y) (g : Y ⟶ S) [LocallyOfFiniteType f]
+variable {X Y S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y) (g : Y ⟶ S) [AlgebraicGeometry.LocallyOfFiniteType f]
   [PseudoCoherent g]
 
 /-- **The pair condition of Stacks 09UI passes along a pseudo-coherent morphism of the base.**
@@ -163,14 +165,14 @@ This is
 public theorem IsPseudoCoherentFromOnAffinePair.comp_base {E : DerivedCategory X.Modules} {m : ℤ}
     {U : X.affineOpens} {V : Y.affineOpens} {W : S.affineOpens} (hUV : U.val ≤ f ⁻¹ᵁ V.val)
     (hVW : V.val ≤ g ⁻¹ᵁ W.val) (hUW : U.val ≤ (f ≫ g) ⁻¹ᵁ W.val)
-    (h : f.IsPseudoCoherentFromOnAffinePair E m U V hUV) :
-    (f ≫ g).IsPseudoCoherentFromOnAffinePair E m U W hUW := by
-  have hVaff : IsAffine (V.val : Scheme.{u}) := V.property
-  have hWaff : IsAffine (W.val : Scheme.{u}) := W.property
+    (h : (Hom.IsPseudoCoherentFromOnAffinePair f E m U V hUV)) :
+    (Hom.IsPseudoCoherentFromOnAffinePair (f ≫ g) E m U W hUW) := by
+  have hVaff : AlgebraicGeometry.IsAffine (V.val : AlgebraicGeometry.Scheme.{u}) := V.property
+  have hWaff : AlgebraicGeometry.IsAffine (W.val : AlgebraicGeometry.Scheme.{u}) := W.property
   have := locallyOfFiniteType_resLE g W.val V.val hVW
   have hres := Scheme.Modules.isPseudoCoherentFromAfterSomeImmersion_comp
     (f.resLE V.val U.val hUV) (g.resLE W.val V.val hVW) _ m h
-  rw [Scheme.Hom.resLE_comp_resLE] at hres
+  rw [AlgebraicGeometry.Scheme.Hom.resLE_comp_resLE] at hres
   exact hres
 
 /-- **The pair condition of Stacks 09UI descends along a pseudo-coherent morphism of the base.**
@@ -183,16 +185,16 @@ This is
 public theorem IsPseudoCoherentFromOnAffinePair.of_comp_base {E : DerivedCategory X.Modules}
     {m : ℤ} {U : X.affineOpens} {V : Y.affineOpens} {W : S.affineOpens} (hUV : U.val ≤ f ⁻¹ᵁ V.val)
     (hVW : V.val ≤ g ⁻¹ᵁ W.val) (hUW : U.val ≤ (f ≫ g) ⁻¹ᵁ W.val)
-    (h : (f ≫ g).IsPseudoCoherentFromOnAffinePair E m U W hUW) :
-    f.IsPseudoCoherentFromOnAffinePair E m U V hUV := by
-  have hUaff : IsAffine (U.val : Scheme.{u}) := U.property
-  have hVaff : IsAffine (V.val : Scheme.{u}) := V.property
-  have hWaff : IsAffine (W.val : Scheme.{u}) := W.property
+    (h : (Hom.IsPseudoCoherentFromOnAffinePair (f ≫ g) E m U W hUW)) :
+    (Hom.IsPseudoCoherentFromOnAffinePair f E m U V hUV) := by
+  have hUaff : AlgebraicGeometry.IsAffine (U.val : AlgebraicGeometry.Scheme.{u}) := U.property
+  have hVaff : AlgebraicGeometry.IsAffine (V.val : AlgebraicGeometry.Scheme.{u}) := V.property
+  have hWaff : AlgebraicGeometry.IsAffine (W.val : AlgebraicGeometry.Scheme.{u}) := W.property
   have := locallyOfFiniteType_resLE f V.val U.val hUV
   have := locallyOfFiniteType_resLE g W.val V.val hVW
   refine Scheme.Modules.isPseudoCoherentFromAfterSomeImmersion_of_comp
     (f.resLE V.val U.val hUV) (g.resLE W.val V.val hVW) _ m ?_
-  rw [Scheme.Hom.resLE_comp_resLE]
+  rw [AlgebraicGeometry.Scheme.Hom.resLE_comp_resLE]
   exact h
 
 /-! ### Stacks 09UT -/
@@ -208,12 +210,12 @@ affine open `V ⊆ g ⁻¹ᵁ W` of `Y` containing `f x`, shrink `U` to an affin
 and push it to `(X_r, W)` for `f ≫ g` by
 `AlgebraicGeometry.Scheme.Hom.IsPseudoCoherentFromOnAffinePair.comp_base`. -/
 public theorem isPseudoCoherentFrom_comp (E : DerivedCategory X.Modules) (m : ℤ)
-    (h : f.IsPseudoCoherentFrom E m) : (f ≫ g).IsPseudoCoherentFrom E m := by
+    (h : (Hom.IsPseudoCoherentFrom f E m)) : (Hom.IsPseudoCoherentFrom (f ≫ g) E m) := by
   refine (affinePairComparison (f ≫ g) E m).mpr fun U W hUW => ?_
   refine isPseudoCoherentFromOnAffinePair_of_forall_mem_basicOpen (f ≫ g) U W hUW fun x => ?_
   have hfx : f.base x.val ∈ g ⁻¹ᵁ W.val := by
     have hx := hUW x.property
-    rwa [Scheme.Hom.comp_preimage] at hx
+    rwa [AlgebraicGeometry.Scheme.Hom.comp_preimage] at hx
   have hmem : f.base x.val ∈
       (⨆ V : {V : Y.affineOpens // V.val ≤ g ⁻¹ᵁ W.val}, (V.val.val : Y.Opens)) := by
     rw [iSup_affineOpens_subtype_eq]
@@ -237,17 +239,17 @@ hypothesis, descend it to `(X_r, Y_b)` for `f` by
 `AlgebraicGeometry.Scheme.Hom.IsPseudoCoherentFromOnAffinePair.of_comp_base` and enlarge the base
 back to `V` by `AlgebraicGeometry.Scheme.Hom.IsPseudoCoherentFromOnAffinePair.of_base_le`. -/
 public theorem isPseudoCoherentFrom_of_comp (E : DerivedCategory X.Modules) (m : ℤ)
-    (h : (f ≫ g).IsPseudoCoherentFrom E m) : f.IsPseudoCoherentFrom E m := by
+    (h : (Hom.IsPseudoCoherentFrom (f ≫ g) E m)) : (Hom.IsPseudoCoherentFrom f E m) := by
   refine (affinePairComparison f E m).mpr fun U V hUV => ?_
   refine isPseudoCoherentFromOnAffinePair_of_forall_mem_basicOpen f U V hUV fun x => ?_
   have hxV : f.base x.val ∈ V.val := hUV x.property
   obtain ⟨W, hxW⟩ : ∃ W : S.affineOpens, g.base (f.base x.val) ∈ (W.val : S.Opens) := by
     have hmem : g.base (f.base x.val) ∈ (⨆ W : S.affineOpens, (W.val : S.Opens)) := by
-      rw [iSup_affineOpens_eq_top]
+      rw [AlgebraicGeometry.iSup_affineOpens_eq_top]
       trivial
     exact Opens.mem_iSup.mp hmem
   obtain ⟨b, hbW, hbx⟩ := V.property.exists_basicOpen_le (V := g ⁻¹ᵁ W.val) ⟨f.base x.val, hxW⟩ hxV
-  have hbV : Y.basicOpen b ≤ (V.val : Y.Opens) := Scheme.basicOpen_le Y b
+  have hbV : Y.basicOpen b ≤ (V.val : Y.Opens) := AlgebraicGeometry.Scheme.basicOpen_le Y b
   obtain ⟨r, hrb, hrx⟩ := U.property.exists_basicOpen_le (V :=
       f ⁻¹ᵁ Y.basicOpen b) ⟨x.val, hbx⟩ x.property
   have hrV : X.basicOpen r ≤ f ⁻¹ᵁ (V.val : Y.Opens) := hrb.trans (f.preimage_mono hbV)
@@ -269,7 +271,7 @@ The two implications are
   sga "6 III 1.12",
   sga "6 I 2.14" "(ii)", sga "6 III 1.11" "b), g pseudo-coherent"]
 public theorem isPseudoCoherentFrom_iff_comp (E : DerivedCategory X.Modules) (m : ℤ) :
-    f.IsPseudoCoherentFrom E m ↔ (f ≫ g).IsPseudoCoherentFrom E m :=
+    (Hom.IsPseudoCoherentFrom f E m) ↔ (Hom.IsPseudoCoherentFrom (f ≫ g) E m) :=
   ⟨isPseudoCoherentFrom_comp f g E m, isPseudoCoherentFrom_of_comp f g E m⟩
 
 end Comp
@@ -285,15 +287,15 @@ The hypothesis is condition (3) of Stacks 067Y rather than
 `AlgebraicGeometry.Scheme.Hom.isPseudoCoherentFrom_iff_comp`. -/
 @[stacks 09UT "the equivalence, with the hypothesis in the shape of condition (3) of 067Y",
   sga "6 III 1.12", sga "6 I 2.14" "(ii)", sga "6 III 1.11" "b), g pseudo-coherent"]
-public theorem isPseudoCoherentFrom_iff_comp_of_isModulePseudoCoherent {X Y S : Scheme.{u}}
-    (f : X ⟶ Y) (g : Y ⟶ S) [LocallyOfFiniteType f]
-    (hg : ∃ hft : LocallyOfFiniteType g,
+public theorem isPseudoCoherentFrom_iff_comp_of_isModulePseudoCoherent {X Y S : AlgebraicGeometry.Scheme.{u}}
+    (f : X ⟶ Y) (g : Y ⟶ S) [AlgebraicGeometry.LocallyOfFiniteType f]
+    (hg : ∃ hft : AlgebraicGeometry.LocallyOfFiniteType g,
       letI := hft
       Scheme.Hom.IsModulePseudoCoherent g (SheafOfModules.unit Y.ringCatSheaf))
     (E : DerivedCategory X.Modules) (m : ℤ) :
-    letI : LocallyOfFiniteType g := hg.choose
-    letI : LocallyOfFiniteType (f ≫ g) := locallyOfFiniteType_comp f g
-    f.IsPseudoCoherentFrom E m ↔ (f ≫ g).IsPseudoCoherentFrom E m :=
+    letI : AlgebraicGeometry.LocallyOfFiniteType g := hg.choose
+    letI : AlgebraicGeometry.LocallyOfFiniteType (f ≫ g) := AlgebraicGeometry.locallyOfFiniteType_comp f g
+    (Hom.IsPseudoCoherentFrom f E m) ↔ (Hom.IsPseudoCoherentFrom (f ≫ g) E m) :=
   let : PseudoCoherent g := (pseudoCoherent_iff_isModulePseudoCoherent g).mpr hg
   isPseudoCoherentFrom_iff_comp f g E m
 
@@ -302,3 +304,4 @@ end Scheme.Hom
 end AlgebraicGeometry
 
 end
+end Stacks

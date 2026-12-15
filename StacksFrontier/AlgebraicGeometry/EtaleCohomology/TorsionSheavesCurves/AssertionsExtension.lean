@@ -50,7 +50,7 @@ omit [HasExt.{u + 1} (Sheaf X.smallEtaleTopology AddCommGrpCat.{u + 1})] in
 /-- Constructibility of the middle term of a short exact sequence passes to the outer terms, on a
 Noetherian scheme. -/
 @[sga "4 IX 2.6" "(i bis), special case"]
-theorem isConstructibleEtaleSheaf_outer [IsNoetherian X]
+theorem isConstructibleEtaleSheaf_outer [AlgebraicGeometry.IsNoetherian X]
     {S : ShortComplex (Sheaf X.smallEtaleTopology AddCommGrpCat.{u + 1})} (hS : S.ShortExact)
     (h : IsConstructibleSmallEtaleSheaf S.X₂) :
     IsConstructibleSmallEtaleSheaf S.X₁ ∧ IsConstructibleSmallEtaleSheaf S.X₃ := by
@@ -60,7 +60,7 @@ theorem isConstructibleEtaleSheaf_outer [IsNoetherian X]
 
 /-- **Stacks Tag 0A5C.** On a Noetherian scheme over a field, the eight assertions of Tag 03SC
 pass from the outer terms of a short exact sequence to its middle term. -/
-theorem of_shortExact [IsNoetherian X]
+theorem of_shortExact [AlgebraicGeometry.IsNoetherian X]
     {S : ShortComplex (Sheaf X.smallEtaleTopology AddCommGrpCat.{u + 1})} (hS : S.ShortExact)
     (h₁ : TorsionCurveAssertions f S.X₁) (h₃ : TorsionCurveAssertions f S.X₃) :
     TorsionCurveAssertions f S.X₂ where
@@ -145,7 +145,7 @@ theorem of_isZero {G : Sheaf X.smallEtaleTopology AddCommGrpCat.{u + 1}} (hG : I
 
 /-- **The eight assertions depend only on the isomorphism class of the sheaf**, on a Noetherian
 scheme. -/
-theorem of_iso [IsNoetherian X] {F G : Sheaf X.smallEtaleTopology AddCommGrpCat.{u + 1}}
+theorem of_iso [AlgebraicGeometry.IsNoetherian X] {F G : Sheaf X.smallEtaleTopology AddCommGrpCat.{u + 1}}
     (e : F ≅ G) (h : TorsionCurveAssertions f F) : TorsionCurveAssertions f G := by
   have hS : (ShortComplex.mk e.hom (0 : G ⟶ 0) (by simp)).ShortExact :=
     ShortComplex.Splitting.shortExact
@@ -158,7 +158,7 @@ theorem of_iso [IsNoetherian X] {F G : Sheaf X.smallEtaleTopology AddCommGrpCat.
 
 /-- If the eight assertions hold for sheaves of `P` killed by `a` and by `b`, they hold for the
 sheaves of `P` killed by `a * b`. -/
-private theorem of_nsmul_id_eq_zero_mul [IsNoetherian X]
+private theorem of_nsmul_id_eq_zero_mul [AlgebraicGeometry.IsNoetherian X]
     (P : Sheaf X.smallEtaleTopology AddCommGrpCat.{u + 1} → Prop)
     (hP : ∀ S : ShortComplex (Sheaf X.smallEtaleTopology AddCommGrpCat.{u + 1}),
       S.ShortExact → P S.X₂ → P S.X₁ ∧ P S.X₃) (a b : ℕ)
@@ -174,7 +174,7 @@ private theorem of_nsmul_id_eq_zero_mul [IsNoetherian X]
 /-- On a Noetherian scheme over a field, let `P` be a class of abelian sheaves passing from the
 middle term of a short exact sequence to its outer terms. If the eight assertions of Tag 03SC hold
 for every sheaf of `P` killed by `a`, they hold for every sheaf of `P` killed by `a ^ n`. -/
-theorem of_nsmul_id_eq_zero_of_pow [IsNoetherian X]
+theorem of_nsmul_id_eq_zero_of_pow [AlgebraicGeometry.IsNoetherian X]
     (P : Sheaf X.smallEtaleTopology AddCommGrpCat.{u + 1} → Prop)
     (hP : ∀ S : ShortComplex (Sheaf X.smallEtaleTopology AddCommGrpCat.{u + 1}),
       S.ShortExact → P S.X₂ → P S.X₁ ∧ P S.X₃) (a : ℕ)
@@ -194,7 +194,7 @@ theorem of_nsmul_id_eq_zero_of_pow [IsNoetherian X]
 class of abelian sheaves passing from the middle term of a short exact sequence to its outer
 terms. If the eight assertions hold for every sheaf of `P` killed by a prime, they hold for every
 sheaf of `P` killed by a positive integer. -/
-theorem of_nsmul_id_eq_zero [IsNoetherian X]
+theorem of_nsmul_id_eq_zero [AlgebraicGeometry.IsNoetherian X]
     (P : Sheaf X.smallEtaleTopology AddCommGrpCat.{u + 1} → Prop)
     (hP : ∀ S : ShortComplex (Sheaf X.smallEtaleTopology AddCommGrpCat.{u + 1}),
       S.ShortExact → P S.X₂ → P S.X₁ ∧ P S.X₃)

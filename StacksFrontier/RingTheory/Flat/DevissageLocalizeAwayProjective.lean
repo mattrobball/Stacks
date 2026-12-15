@@ -203,7 +203,7 @@ end Stacks.Flatness
 /-- **Stacks Project, Tag 056T for a smooth algebra.** A smooth algebra whose fibres are
 geometrically irreducible has geometrically integral fibres: smoothness supplies geometric
 reducedness. -/
-public theorem AlgebraicGeometry.geometricallyIntegral_of_smooth_of_geometricallyIrreducible
+public theorem _root_.Stacks.AlgebraicGeometry.geometricallyIntegral_of_smooth_of_geometricallyIrreducible
     (R B : Type u) [CommRing R] [CommRing B] [Algebra R B] [Algebra.Smooth R B]
     [GeometricallyIrreducible (Spec.map (ofHom (algebraMap R B)))] :
     GeometricallyIntegral (Spec.map (ofHom (algebraMap R B))) :=
@@ -211,12 +211,12 @@ public theorem AlgebraicGeometry.geometricallyIntegral_of_smooth_of_geometricall
     (HasRingHomProperty.Spec_iff (P := @AlgebraicGeometry.Smooth)).2
       (RingHom.smooth_algebraMap.2 inferInstance)
   have : GeometricallyReduced (Spec.map (ofHom (algebraMap R B))) :=
-    geometricallyReduced_of_smooth _
+    Stacks.AlgebraicGeometry.geometricallyReduced_of_smooth _
   GeometricallyIntegral.of_geometricallyReduced_of_geometricallyIrreducible _
 
 /-- Precomposing a map out of `Fin n →₀ B` with the inverse of `Finsupp.linearEquivFunOnFinite`
 preserves bijectivity of its base change to an algebra `k`, in the `rTensor` form. -/
-private theorem rTensor_comp_funOnFinite_symm_bijective
+private theorem _root_.Stacks.rTensor_comp_funOnFinite_symm_bijective
     {B M : Type*} [CommRing B] [AddCommGroup M] [Module B M] (k : Type*) [CommRing k] [Algebra B k]
     {n : ℕ} (alpha : (Fin n →₀ B) →ₗ[B] M) (h : Function.Bijective (alpha.baseChange k)) :
     Function.Bijective
@@ -236,7 +236,7 @@ This is `Module.flat_localizedModule_coker_of_flat_localizedModule` with the sou
 spelled as in a complete dévissage and with its fibre hypothesis stated by
 `LinearMap.baseChange`; the fibre prime is a parameter so that the primality instance a dévissage
 carries may be used. -/
-public theorem Module.flat_localizedModule_coker_finsupp_of_flat_localizedModule
+public theorem _root_.Stacks.Module.flat_localizedModule_coker_finsupp_of_flat_localizedModule
     (R B : Type u) [CommRing R] [CommRing B] [Algebra R B]
     [Algebra.FinitePresentation R B] [Module.Flat R B]
     [GeometricallyIntegral (Spec.map (ofHom (algebraMap R B)))]
@@ -251,10 +251,10 @@ public theorem Module.flat_localizedModule_coker_finsupp_of_flat_localizedModule
   classical
   subst hp
   set e : (Fin n →₀ B) ≃ₗ[B] (Fin n → B) := Finsupp.linearEquivFunOnFinite B B (Fin n) with he
-  have hbase := (rTensor_comp_funOnFinite_symm_bijective _ alpha halpha).1
+  have hbase := (Stacks.rTensor_comp_funOnFinite_symm_bijective _ alpha halpha).1
   have hrange : LinearMap.range (alpha ∘ₗ e.symm.toLinearMap) = LinearMap.range alpha :=
     LinearMap.range_comp_of_range_eq_top _ (LinearMap.range_eq_top.mpr e.symm.surjective)
-  have h := Module.flat_localizedModule_coker_of_flat_localizedModule R B q M n
+  have h := Stacks.Module.flat_localizedModule_coker_of_flat_localizedModule R B q M n
     (alpha ∘ₗ e.symm.toLinearMap) hbase hflat
   rwa [hrange] at h
 
@@ -275,8 +275,8 @@ maximal ideal, and the half of Stacks 05I3 that drives the induction is
 `Module.flat_localizedModule_coker_finsupp_of_flat_localizedModule`, which needs no local base;
 projectivity of the lower algebras, a hypothesis of the local statement, is then not needed
 either. -/
-public theorem flat_localizedModule_stage_of_under [Module R N] [IsScalarTower R S N]
-    (D : CompleteDevissage R S N r)
+public theorem _root_.Stacks.Module.CompleteDevissage.flat_localizedModule_stage_of_under [Module R N] [IsScalarTower R S N]
+    (D : Stacks.Module.CompleteDevissage R S N r)
     (q : Ideal S) [q.IsPrime]
     (p : ∀ i, Ideal (D.B i)) (hp : ∀ i, (p i).IsPrime)
     (hp_under : ∀ i, (p i).comap (algebraMap R (D.B i)) = r)
@@ -292,14 +292,14 @@ public theorem flat_localizedModule_stage_of_under [Module R N] [IsScalarTower R
     letI : Module (D.B i) (D.M i) := Module.compHom (D.M i) (D.toLeft i).toRingHom
     letI : Module R (D.M i) := Module.compHom (D.M i) (algebraMap R (D.A i))
     letI : IsScalarTower R (D.B i) (D.M i) :=
-      Module.isScalarTower_compHom R (D.B i) (D.A i) (D.M i) (D.toLeft i)
+      Stacks.Module.isScalarTower_compHom R (D.B i) (D.A i) (D.M i) (D.toLeft i)
     Module.Flat R (LocalizedModule (p i).primeCompl (D.M i)) := by
   let : ∀ j, Module (D.B j) (D.M j) := fun j =>
     Module.compHom (D.M j) (D.toLeft j).toRingHom
   let : ∀ j, Module R (D.M j) := fun j =>
     Module.compHom (D.M j) (algebraMap R (D.A j))
   let : ∀ j, IsScalarTower R (D.B j) (D.M j) := fun j =>
-    Module.isScalarTower_compHom R (D.B j) (D.A j) (D.M j) (D.toLeft j)
+    Stacks.Module.isScalarTower_compHom R (D.B j) (D.A j) (D.M j) (D.toLeft j)
   let : ∀ j, IsScalarTower R (D.A j) (D.M j) := fun j =>
     IsScalarTower.of_algebraMap_smul fun _ _ => rfl
   let : ∀ j, Algebra (D.B j) (D.A j) := fun j => (D.toLeft j).toRingHom.toAlgebra
@@ -314,19 +314,19 @@ public theorem flat_localizedModule_stage_of_under [Module R N] [IsScalarTower R
   let : ∀ j, (p j).IsPrime := hp
   let : ∀ j, (P j).IsPrime := hP
   let : ∀ j, GeometricallyIntegral (Spec.map (ofHom (algebraMap R (D.B j)))) := fun j =>
-    AlgebraicGeometry.geometricallyIntegral_of_smooth_of_geometricallyIrreducible R (D.B j)
+    Stacks.AlgebraicGeometry.geometricallyIntegral_of_smooth_of_geometricallyIrreducible R (D.B j)
   -- Stacks 00EA at each stage: the unique prime of `A j` over `p j` computes the same
   -- localization of `M j`.
   have hUL : ∀ j, Module.Flat R (LocalizedModule (p j).primeCompl (D.M j)) ↔
       Module.Flat R (LocalizedModule (P j).primeCompl (D.M j)) := fun j =>
-    Module.flat_localizedModule_atPrime_under_iff_of_unique_prime_over
+    Stacks.Module.flat_localizedModule_atPrime_under_iff_of_unique_prime_over
       (R := R) (A := D.B j) (B := D.A j) (D.M j) (p j) (P j) (hP_under j)
       (fun P' hP' hcomp => hP_uniq j P' hP' hcomp)
   induction i using Fin.induction with
   | zero =>
     let : Module S (D.M 0) := Module.compHom (D.M 0) D.toA₀.toRingHom
     let : IsScalarTower R S (D.M 0) :=
-      Module.isScalarTower_compHom R S (D.A 0) (D.M 0) D.toA₀
+      Stacks.Module.isScalarTower_compHom R S (D.A 0) (D.M 0) D.toA₀
     let : Algebra S (D.A 0) := D.toA₀.toRingHom.toAlgebra
     let : IsScalarTower R S (D.A 0) :=
       IsScalarTower.of_algebraMap_eq fun x => (D.toA₀.commutes x).symm
@@ -336,9 +336,9 @@ public theorem flat_localizedModule_stage_of_under [Module R N] [IsScalarTower R
       (RingHom.Finite.of_surjective D.toA₀.toRingHom D.initial_surjective)
     let : Algebra.IsIntegral S (D.A 0) := Algebra.IsIntegral.of_finite _ _
     have h1 : Module.Flat R (LocalizedModule q.primeCompl (D.M 0)) :=
-      (Module.flat_localizedModule_congr q.primeCompl D.initialEquiv).mp hflat
+      (Stacks.Module.flat_localizedModule_congr q.primeCompl D.initialEquiv).mp hflat
     refine (hUL 0).mpr
-      (Module.flat_localizedModule_atPrime_under_iff_of_unique_prime_over
+      (Stacks.Module.flat_localizedModule_atPrime_under_iff_of_unique_prime_over
         (R := R) (A := S) (B := D.A 0) (D.M 0) q (P 0) h_initial
         (fun P' hP' hcomp =>
           Ideal.comap_injective_of_surjective _ D.initial_surjective
@@ -346,7 +346,7 @@ public theorem flat_localizedModule_stage_of_under [Module R N] [IsScalarTower R
   | succ j ih =>
     have hcoker : Module.Flat R (LocalizedModule (p j.castSucc).primeCompl
         (D.M j.castSucc ⧸ LinearMap.range (D.alpha j.castSucc))) :=
-      Module.flat_localizedModule_coker_finsupp_of_flat_localizedModule
+      Stacks.Module.flat_localizedModule_coker_finsupp_of_flat_localizedModule
         R (D.B j.castSucc) (p j.castSucc) (D.M j.castSucc)
         (Ideal.map (algebraMap R (D.B j.castSucc)) r)
         (by rw [Ideal.under_def, hp_under j.castSucc])
@@ -354,7 +354,7 @@ public theorem flat_localizedModule_stage_of_under [Module R N] [IsScalarTower R
     let : Module (D.B j.castSucc) (D.M j.succ) :=
       Module.compHom (D.M j.succ) (D.toRight j).toRingHom
     let : IsScalarTower R (D.B j.castSucc) (D.M j.succ) :=
-      Module.isScalarTower_compHom R (D.B j.castSucc) (D.A j.succ) (D.M j.succ) (D.toRight j)
+      Stacks.Module.isScalarTower_compHom R (D.B j.castSucc) (D.A j.succ) (D.M j.succ) (D.toRight j)
     let : Algebra (D.B j.castSucc) (D.A j.succ) := (D.toRight j).toRingHom.toAlgebra
     let : IsScalarTower R (D.B j.castSucc) (D.A j.succ) :=
       IsScalarTower.of_algebraMap_eq fun x => ((D.toRight j).commutes x).symm
@@ -364,9 +364,9 @@ public theorem flat_localizedModule_stage_of_under [Module R N] [IsScalarTower R
       (RingHom.Finite.of_surjective (D.toRight j).toRingHom (D.transition_surjective j))
     let : Algebra.IsIntegral (D.B j.castSucc) (D.A j.succ) := Algebra.IsIntegral.of_finite _ _
     have h1 : Module.Flat R (LocalizedModule (p j.castSucc).primeCompl (D.M j.succ)) :=
-      (Module.flat_localizedModule_congr (p j.castSucc).primeCompl (D.cokerEquiv j)).mp hcoker
+      (Stacks.Module.flat_localizedModule_congr (p j.castSucc).primeCompl (D.cokerEquiv j)).mp hcoker
     refine (hUL j.succ).mpr
-      (Module.flat_localizedModule_atPrime_under_iff_of_unique_prime_over
+      (Stacks.Module.flat_localizedModule_atPrime_under_iff_of_unique_prime_over
         (R := R) (A := D.B j.castSucc) (B := D.A j.succ) (D.M j.succ) (p j.castSucc) (P j.succ)
         (h_transition j)
         (fun P' hP' hcomp =>
@@ -379,40 +379,40 @@ end Flatness
 
 variable {R : Type u} {S : Type v} {N : Type w} [CommRing R] [CommRing S] [Algebra R S]
   [Algebra.FiniteType R S] [AddCommGroup N] [Module S N] [Module.Finite S N] {r : Ideal R}
-  [r.IsPrime] (D : CompleteDevissage R S N r) (a : R)
+  [r.IsPrime] (D : Stacks.Module.CompleteDevissage R S N r) (a : R)
 
 /-- The localization of the upper algebra at stage `i` of a dévissage, away from `a`. -/
-public abbrev locAwayA (i : Fin (D.stepCount + 1)) : Type u :=
+public abbrev _root_.Stacks.Module.CompleteDevissage.locAwayA (i : Fin (D.stepCount + 1)) : Type u :=
   Localization (Algebra.algebraMapSubmonoid (D.A i) (Submonoid.powers a))
 
 /-- The localization of the lower algebra at stage `i` of a dévissage, away from `a`. -/
-public abbrev locAwayB (i : Fin (D.stepCount + 1)) : Type u :=
+public abbrev _root_.Stacks.Module.CompleteDevissage.locAwayB (i : Fin (D.stepCount + 1)) : Type u :=
   Localization (Algebra.algebraMapSubmonoid (D.B i) (Submonoid.powers a))
 
 /-- The localization of the module at stage `i` of a dévissage, away from `a`. -/
-public abbrev locAwayM (i : Fin (D.stepCount + 1)) : Type max u w :=
+public abbrev _root_.Stacks.Module.CompleteDevissage.locAwayM (i : Fin (D.stepCount + 1)) : Type max u w :=
   LocalizedModule (Algebra.algebraMapSubmonoid (D.A i) (Submonoid.powers a)) (D.M i)
 
 /-- The localization away from `a` of the map from the lower to the upper algebra at stage `i`. -/
-public noncomputable def locAwayToLeft (i : Fin (D.stepCount + 1)) :
+public noncomputable def _root_.Stacks.Module.CompleteDevissage.locAwayToLeft (i : Fin (D.stepCount + 1)) :
     D.locAwayB a i →ₐ[Localization.Away a] D.locAwayA a i :=
   IsLocalization.mapₐ (Submonoid.powers a) (Localization.Away a) (D.locAwayB a i)
     (D.locAwayA a i) (D.toLeft i)
 
 /-- The localization away from `a` of the map from a lower algebra to the next upper algebra. -/
-public noncomputable def locAwayToRight (i : Fin D.stepCount) :
+public noncomputable def _root_.Stacks.Module.CompleteDevissage.locAwayToRight (i : Fin D.stepCount) :
     D.locAwayB a i.castSucc →ₐ[Localization.Away a] D.locAwayA a i.succ :=
   IsLocalization.mapₐ (Submonoid.powers a) (Localization.Away a) (D.locAwayB a i.castSucc)
     (D.locAwayA a i.succ) (D.toRight i)
 
 @[simp]
-public theorem locAwayToLeft_algebraMap (i : Fin (D.stepCount + 1)) (b : D.B i) :
+public theorem _root_.Stacks.Module.CompleteDevissage.locAwayToLeft_algebraMap (i : Fin (D.stepCount + 1)) (b : D.B i) :
     D.locAwayToLeft a i (algebraMap (D.B i) (D.locAwayB a i) b)
       = algebraMap (D.A i) (D.locAwayA a i) (D.toLeft i b) :=
   IsLocalization.map_eq (Algebra.algebraMapSubmonoid_le_comap (Submonoid.powers a) (D.toLeft i)) b
 
 @[simp]
-public theorem locAwayToRight_algebraMap (i : Fin D.stepCount) (b : D.B i.castSucc) :
+public theorem _root_.Stacks.Module.CompleteDevissage.locAwayToRight_algebraMap (i : Fin D.stepCount) (b : D.B i.castSucc) :
     D.locAwayToRight a i (algebraMap (D.B i.castSucc) (D.locAwayB a i.castSucc) b)
       = algebraMap (D.A i.succ) (D.locAwayA a i.succ) (D.toRight i b) :=
   IsLocalization.map_eq
@@ -420,27 +420,27 @@ public theorem locAwayToRight_algebraMap (i : Fin D.stepCount) (b : D.B i.castSu
 
 /-- The away-localized lower algebra at a stage acts on the away-localized module through the
 away-localized `toLeft`. -/
-public noncomputable instance moduleLocAwayBLocAwayM (i : Fin (D.stepCount + 1)) :
+public noncomputable instance _root_.Stacks.Module.CompleteDevissage.moduleLocAwayBLocAwayM (i : Fin (D.stepCount + 1)) :
     Module (D.locAwayB a i) (D.locAwayM a i) :=
   Module.compHom (D.locAwayM a i) (D.locAwayToLeft a i).toRingHom
 
 /-- The away-localized upper algebra at a stage is an algebra over the away-localized lower
 one. -/
-public noncomputable instance algebraLocAwayBLocAwayA (i : Fin (D.stepCount + 1)) :
+public noncomputable instance _root_.Stacks.Module.CompleteDevissage.algebraLocAwayBLocAwayA (i : Fin (D.stepCount + 1)) :
     Algebra (D.locAwayB a i) (D.locAwayA a i) := (D.locAwayToLeft a i).toRingHom.toAlgebra
 
-public instance isScalarTowerLocAwayBLocAwayALocAwayM (i : Fin (D.stepCount + 1)) :
+public instance _root_.Stacks.Module.CompleteDevissage.isScalarTowerLocAwayBLocAwayALocAwayM (i : Fin (D.stepCount + 1)) :
     IsScalarTower (D.locAwayB a i) (D.locAwayA a i) (D.locAwayM a i) :=
   ⟨fun b x m => by
     change (D.locAwayToLeft a i b * x) • m = D.locAwayToLeft a i b • (x • m); rw [mul_smul]⟩
 
-public instance isScalarTowerBLocAwayBLocAwayA (i : Fin (D.stepCount + 1)) :
+public instance _root_.Stacks.Module.CompleteDevissage.isScalarTowerBLocAwayBLocAwayA (i : Fin (D.stepCount + 1)) :
     IsScalarTower (D.B i) (D.locAwayB a i) (D.locAwayA a i) :=
   IsScalarTower.of_algebraMap_eq fun b => by
     rw [IsScalarTower.algebraMap_apply (D.B i) (D.A i) (D.locAwayA a i)]
     exact (D.locAwayToLeft_algebraMap a i b).symm
 
-public instance isScalarTowerBLocAwayBLocAwayM (i : Fin (D.stepCount + 1)) :
+public instance _root_.Stacks.Module.CompleteDevissage.isScalarTowerBLocAwayBLocAwayM (i : Fin (D.stepCount + 1)) :
     IsScalarTower (D.B i) (D.locAwayB a i) (D.locAwayM a i) :=
   IsScalarTower.of_algebraMap_smul fun b x => by
     rw [← IsScalarTower.algebraMap_smul (D.locAwayA a i)
@@ -452,15 +452,15 @@ public instance isScalarTowerBLocAwayBLocAwayM (i : Fin (D.stepCount + 1)) :
 
 /-- The away-localization map of the module at stage `i`, as a map of modules over the lower
 algebra. -/
-public noncomputable def locAwayMk (i : Fin (D.stepCount + 1)) : D.M i →ₗ[D.B i] D.locAwayM a i :=
+public noncomputable def _root_.Stacks.Module.CompleteDevissage.locAwayMk (i : Fin (D.stepCount + 1)) : D.M i →ₗ[D.B i] D.locAwayM a i :=
   (LocalizedModule.mkLinearMap
     (Algebra.algebraMapSubmonoid (D.A i) (Submonoid.powers a)) (D.M i)).restrictScalars (D.B i)
 
 @[simp]
-public theorem locAwayMk_apply (i : Fin (D.stepCount + 1)) (m : D.M i) :
+public theorem _root_.Stacks.Module.CompleteDevissage.locAwayMk_apply (i : Fin (D.stepCount + 1)) (m : D.M i) :
     D.locAwayMk a i m = LocalizedModule.mk m 1 := rfl
 
-public instance isLocalizedModule_locAwayMk (i : Fin (D.stepCount + 1)) :
+public instance _root_.Stacks.Module.CompleteDevissage.isLocalizedModule_locAwayMk (i : Fin (D.stepCount + 1)) :
     IsLocalizedModule (Algebra.algebraMapSubmonoid (D.B i) (Submonoid.powers a))
       (D.locAwayMk a i) := by
   have : IsLocalizedModule (Algebra.algebraMapSubmonoid (D.A i)
@@ -471,7 +471,7 @@ public instance isLocalizedModule_locAwayMk (i : Fin (D.stepCount + 1)) :
   exact IsLocalizedModule.restrictScalars _ _
 
 /-- The localization away from `a` of the map of a dévissage stage. -/
-public noncomputable def locAwayAlpha (i : Fin (D.stepCount + 1)) :
+public noncomputable def _root_.Stacks.Module.CompleteDevissage.locAwayAlpha (i : Fin (D.stepCount + 1)) :
     (Fin (D.multiplicity i) →₀ D.locAwayB a i) →ₗ[D.locAwayB a i] D.locAwayM a i :=
   IsLocalizedModule.mapExtendScalars
     (Algebra.algebraMapSubmonoid (D.B i) (Submonoid.powers a))
@@ -479,39 +479,39 @@ public noncomputable def locAwayAlpha (i : Fin (D.stepCount + 1)) :
     (D.locAwayB a i) (D.alpha i)
 
 /-- The away-localized map of a stage is the away-localization of the map of that stage. -/
-public theorem locAwayAlpha_mapRange (i : Fin (D.stepCount + 1))
+public theorem _root_.Stacks.Module.CompleteDevissage.locAwayAlpha_mapRange (i : Fin (D.stepCount + 1))
     (x : Fin (D.multiplicity i) →₀ D.B i) :
     D.locAwayAlpha a i
         (Finsupp.mapRange.linearMap (Algebra.linearMap (D.B i) (D.locAwayB a i)) x)
       = D.locAwayMk a i (D.alpha i x) := by
-  rw [locAwayAlpha, IsLocalizedModule.mapExtendScalars_apply_apply, IsLocalizedModule.map_apply]
+  rw [Stacks.Module.CompleteDevissage.locAwayAlpha, IsLocalizedModule.mapExtendScalars_apply_apply, IsLocalizedModule.map_apply]
 
 /-! ### The away-localized transition data -/
 
 /-- The away-localized lower algebra at a stage acts on the next stage's away-localized module
 through the away-localized `toRight`. -/
-public noncomputable instance moduleLocAwayBLocAwayMsucc (i : Fin D.stepCount) :
+public noncomputable instance _root_.Stacks.Module.CompleteDevissage.moduleLocAwayBLocAwayMsucc (i : Fin D.stepCount) :
     Module (D.locAwayB a i.castSucc) (D.locAwayM a i.succ) :=
   Module.compHom (D.locAwayM a i.succ) (D.locAwayToRight a i).toRingHom
 
 /-- The next stage's away-localized upper algebra is an algebra over the away-localized lower
 one. -/
-public noncomputable instance algebraLocAwayBLocAwayAsucc (i : Fin D.stepCount) :
+public noncomputable instance _root_.Stacks.Module.CompleteDevissage.algebraLocAwayBLocAwayAsucc (i : Fin D.stepCount) :
     Algebra (D.locAwayB a i.castSucc) (D.locAwayA a i.succ) :=
   (D.locAwayToRight a i).toRingHom.toAlgebra
 
-public instance isScalarTowerLocAwayBLocAwayALocAwayMsucc (i : Fin D.stepCount) :
+public instance _root_.Stacks.Module.CompleteDevissage.isScalarTowerLocAwayBLocAwayALocAwayMsucc (i : Fin D.stepCount) :
     IsScalarTower (D.locAwayB a i.castSucc) (D.locAwayA a i.succ) (D.locAwayM a i.succ) :=
   ⟨fun b x m => by
     change (D.locAwayToRight a i b * x) • m = D.locAwayToRight a i b • (x • m); rw [mul_smul]⟩
 
-public instance isScalarTowerBLocAwayBLocAwayAsucc (i : Fin D.stepCount) :
+public instance _root_.Stacks.Module.CompleteDevissage.isScalarTowerBLocAwayBLocAwayAsucc (i : Fin D.stepCount) :
     IsScalarTower (D.B i.castSucc) (D.locAwayB a i.castSucc) (D.locAwayA a i.succ) :=
   IsScalarTower.of_algebraMap_eq fun b => by
     rw [IsScalarTower.algebraMap_apply (D.B i.castSucc) (D.A i.succ) (D.locAwayA a i.succ)]
     exact (D.locAwayToRight_algebraMap a i b).symm
 
-public instance isScalarTowerBLocAwayBLocAwayMsucc (i : Fin D.stepCount) :
+public instance _root_.Stacks.Module.CompleteDevissage.isScalarTowerBLocAwayBLocAwayMsucc (i : Fin D.stepCount) :
     IsScalarTower (D.B i.castSucc) (D.locAwayB a i.castSucc) (D.locAwayM a i.succ) :=
   IsScalarTower.of_algebraMap_smul fun b x => by
     rw [← IsScalarTower.algebraMap_smul (D.locAwayA a i.succ)
@@ -525,13 +525,13 @@ public instance isScalarTowerBLocAwayBLocAwayMsucc (i : Fin D.stepCount) :
 
 /-- The away-localization map of the next stage's module, as a map of modules over the lower
 algebra of the current stage. -/
-public noncomputable def locAwayMkSucc (i : Fin D.stepCount) :
+public noncomputable def _root_.Stacks.Module.CompleteDevissage.locAwayMkSucc (i : Fin D.stepCount) :
     D.M i.succ →ₗ[D.B i.castSucc] D.locAwayM a i.succ :=
   (LocalizedModule.mkLinearMap
     (Algebra.algebraMapSubmonoid (D.A i.succ) (Submonoid.powers a))
     (D.M i.succ)).restrictScalars (D.B i.castSucc)
 
-public instance isLocalizedModule_locAwayMkSucc (i : Fin D.stepCount) :
+public instance _root_.Stacks.Module.CompleteDevissage.isLocalizedModule_locAwayMkSucc (i : Fin D.stepCount) :
     IsLocalizedModule (Algebra.algebraMapSubmonoid (D.B i.castSucc) (Submonoid.powers a))
       (D.locAwayMkSucc a i) := by
   have : IsLocalizedModule (Algebra.algebraMapSubmonoid (D.A i.succ)
@@ -542,7 +542,7 @@ public instance isLocalizedModule_locAwayMkSucc (i : Fin D.stepCount) :
   exact IsLocalizedModule.restrictScalars _ _
 
 /-- The image of the map of a stage lands in the kernel of the away-localized quotient map. -/
-public theorem range_alpha_le_ker_locAway (i : Fin (D.stepCount + 1)) :
+public theorem _root_.Stacks.Module.CompleteDevissage.range_alpha_le_ker_locAway (i : Fin (D.stepCount + 1)) :
     LinearMap.range (D.alpha i) ≤ LinearMap.ker
       (((LinearMap.range (D.locAwayAlpha a i)).mkQ).restrictScalars (D.B i) ∘ₗ
         D.locAwayMk a i) := by
@@ -553,12 +553,12 @@ public theorem range_alpha_le_ker_locAway (i : Fin (D.stepCount + 1)) :
     D.locAwayAlpha_mapRange a i x⟩
 
 /-- The map on cokernels induced by the away-localization map of a stage. -/
-public noncomputable def locAwayCokerMap (i : Fin (D.stepCount + 1)) :
+public noncomputable def _root_.Stacks.Module.CompleteDevissage.locAwayCokerMap (i : Fin (D.stepCount + 1)) :
     (D.M i ⧸ LinearMap.range (D.alpha i)) →ₗ[D.B i]
       (D.locAwayM a i ⧸ LinearMap.range (D.locAwayAlpha a i)) :=
   Submodule.liftQ _ _ (D.range_alpha_le_ker_locAway a i)
 
-public instance isLocalizedModule_locAwayCokerMap (i : Fin (D.stepCount + 1)) :
+public instance _root_.Stacks.Module.CompleteDevissage.isLocalizedModule_locAwayCokerMap (i : Fin (D.stepCount + 1)) :
     IsLocalizedModule (Algebra.algebraMapSubmonoid (D.B i) (Submonoid.powers a))
       (D.locAwayCokerMap a i) :=
   Stacks.Flatness.isLocalizedModule_of_quotient_range
@@ -568,7 +568,7 @@ public instance isLocalizedModule_locAwayCokerMap (i : Fin (D.stepCount + 1)) :
     fun _ => rfl
 
 /-- The cokernel identification of a stage, away-localized. -/
-public noncomputable def locAwayCokerEquiv (i : Fin D.stepCount) :
+public noncomputable def _root_.Stacks.Module.CompleteDevissage.locAwayCokerEquiv (i : Fin D.stepCount) :
     (D.locAwayM a i.castSucc ⧸ LinearMap.range (D.locAwayAlpha a i.castSucc))
       ≃ₗ[D.locAwayB a i.castSucc] D.locAwayM a i.succ :=
   IsLocalizedModule.mapEquiv
@@ -578,7 +578,7 @@ public noncomputable def locAwayCokerEquiv (i : Fin D.stepCount) :
 
 /-- **The powers of an element outside the base prime miss the fibre prime of a stage.** This is
 `Module.CompleteDevissage.disjoint_map` shrunk along `Submonoid.powers a ≤ r.primeCompl`. -/
-public theorem disjoint_map_powers (ha : a ∈ r.primeCompl) (i : Fin (D.stepCount + 1)) :
+public theorem _root_.Stacks.Module.CompleteDevissage.disjoint_map_powers (ha : a ∈ r.primeCompl) (i : Fin (D.stepCount + 1)) :
     Disjoint
       ((Algebra.algebraMapSubmonoid (D.B i) (Submonoid.powers a) : Submonoid (D.B i)) :
         Set (D.B i))
@@ -590,14 +590,14 @@ public theorem disjoint_map_powers (ha : a ∈ r.primeCompl) (i : Fin (D.stepCou
     (D.disjoint_map i)
 
 /-- **The fibre prime of a stage stays prime in the away-localized stage.** -/
-public theorem isPrime_map_locAwayB (ha : a ∈ r.primeCompl) (i : Fin (D.stepCount + 1)) :
+public theorem _root_.Stacks.Module.CompleteDevissage.isPrime_map_locAwayB (ha : a ∈ r.primeCompl) (i : Fin (D.stepCount + 1)) :
     (Ideal.map (algebraMap (Localization.Away a) (D.locAwayB a i))
       (Ideal.map (algebraMap R (Localization.Away a)) r)).IsPrime :=
   Stacks.Flatness.isPrime_map_algebraMap_of_disjoint (Submonoid.powers a) r
     (Localization.Away a) (D.locAwayB a i) (D.disjoint_map_powers a ha i)
 
 /-- **The base prime stays prime after inverting an element outside it.** -/
-public theorem isPrime_map_algebraMap_powers {R : Type u} [CommRing R] {r : Ideal R}
+public theorem _root_.Stacks.Module.CompleteDevissage.isPrime_map_algebraMap_powers {R : Type u} [CommRing R] {r : Ideal R}
     [r.IsPrime] {a : R} (ha : a ∈ r.primeCompl) :
     (Ideal.map (algebraMap R (Localization.Away a)) r).IsPrime :=
   IsLocalization.isPrime_of_isPrime_disjoint (Submonoid.powers a) (Localization.Away a) r ‹_›
@@ -609,11 +609,11 @@ public theorem isPrime_map_algebraMap_powers {R : Type u} [CommRing R] {r : Idea
 
 /-- The away-localization map of the first stage's module, as a map of modules over the original
 algebra. -/
-public noncomputable def locAwayMk₀ : D.M 0 →ₗ[S] D.locAwayM a 0 :=
+public noncomputable def _root_.Stacks.Module.CompleteDevissage.locAwayMk₀ : D.M 0 →ₗ[S] D.locAwayM a 0 :=
   (LocalizedModule.mkLinearMap (Algebra.algebraMapSubmonoid (D.A 0) (Submonoid.powers a))
     (D.M 0)).restrictScalars S
 
-public instance isLocalizedModule_locAwayMk₀ :
+public instance _root_.Stacks.Module.CompleteDevissage.isLocalizedModule_locAwayMk₀ :
     IsLocalizedModule (Algebra.algebraMapSubmonoid S (Submonoid.powers a)) (D.locAwayMk₀ a) := by
   have : IsLocalizedModule (Algebra.algebraMapSubmonoid (D.A 0)
       (Algebra.algebraMapSubmonoid S (Submonoid.powers a)))
@@ -629,35 +629,35 @@ variable (S' : Type v) [CommRing S'] [Algebra R S'] [Algebra S S'] [IsScalarTowe
   [Algebra (Localization.Away a) S'] [IsScalarTower R (Localization.Away a) S']
 
 /-- The away-localization of the map from the original algebra to the first upper algebra. -/
-public noncomputable def locAwayToA₀ : S' →ₐ[Localization.Away a] D.locAwayA a 0 :=
+public noncomputable def _root_.Stacks.Module.CompleteDevissage.locAwayToA₀ : S' →ₐ[Localization.Away a] D.locAwayA a 0 :=
   IsLocalization.mapₐ (Submonoid.powers a) (Localization.Away a) S' (D.locAwayA a 0) D.toA₀
 
 @[simp]
-public theorem locAwayToA₀_algebraMap (s : S) :
+public theorem _root_.Stacks.Module.CompleteDevissage.locAwayToA₀_algebraMap (s : S) :
     D.locAwayToA₀ a S' (algebraMap S S' s) = algebraMap (D.A 0) (D.locAwayA a 0) (D.toA₀ s) :=
   IsLocalization.map_eq (Algebra.algebraMapSubmonoid_le_comap (Submonoid.powers a) D.toA₀) s
 
 /-- The away-localized original algebra acts on the first away-localized module through the
 away-localized initial map. -/
-public noncomputable instance moduleS'LocAwayM₀ : Module S' (D.locAwayM a 0) :=
+public noncomputable instance _root_.Stacks.Module.CompleteDevissage.moduleS'LocAwayM₀ : Module S' (D.locAwayM a 0) :=
   Module.compHom (D.locAwayM a 0) (D.locAwayToA₀ a S').toRingHom
 
 /-- The first away-localized upper algebra is an algebra over the away-localized original
 algebra. -/
-public noncomputable instance algebraS'LocAwayA₀ : Algebra S' (D.locAwayA a 0) :=
+public noncomputable instance _root_.Stacks.Module.CompleteDevissage.algebraS'LocAwayA₀ : Algebra S' (D.locAwayA a 0) :=
   (D.locAwayToA₀ a S').toRingHom.toAlgebra
 
-public instance isScalarTowerS'LocAwayA₀LocAwayM₀ :
+public instance _root_.Stacks.Module.CompleteDevissage.isScalarTowerS'LocAwayA₀LocAwayM₀ :
     IsScalarTower S' (D.locAwayA a 0) (D.locAwayM a 0) :=
   ⟨fun b x m => by
     change (D.locAwayToA₀ a S' b * x) • m = D.locAwayToA₀ a S' b • (x • m); rw [mul_smul]⟩
 
-public instance isScalarTowerSS'LocAwayA₀ : IsScalarTower S S' (D.locAwayA a 0) :=
+public instance _root_.Stacks.Module.CompleteDevissage.isScalarTowerSS'LocAwayA₀ : IsScalarTower S S' (D.locAwayA a 0) :=
   IsScalarTower.of_algebraMap_eq fun s => by
     rw [IsScalarTower.algebraMap_apply S (D.A 0) (D.locAwayA a 0)]
     exact (D.locAwayToA₀_algebraMap a S' s).symm
 
-public instance isScalarTowerSS'LocAwayM₀ : IsScalarTower S S' (D.locAwayM a 0) :=
+public instance _root_.Stacks.Module.CompleteDevissage.isScalarTowerSS'LocAwayM₀ : IsScalarTower S S' (D.locAwayM a 0) :=
   IsScalarTower.of_algebraMap_smul fun s x => by
     rw [← IsScalarTower.algebraMap_smul (D.locAwayA a 0) (algebraMap S S' s) x,
       ← IsScalarTower.algebraMap_apply S S' (D.locAwayA a 0),
@@ -683,9 +683,9 @@ and `IsLocalizedModule` hypotheses; the stage algebras and stage modules are bui
 `Localization` and `LocalizedModule` of the originals, because the dependent fields `alpha`,
 `cokerEquiv` and `fiber_bijective` are typed against the module structure restricted along the
 localized `toLeft`. -/
-public noncomputable def localizeAway (ha : a ∈ r.primeCompl)
+public noncomputable def _root_.Stacks.Module.CompleteDevissage.localizeAway (ha : a ∈ r.primeCompl)
     [(Ideal.map (algebraMap R (Localization.Away a)) r).IsPrime] :
-    CompleteDevissage (Localization.Away a) S' N'
+    Stacks.Module.CompleteDevissage (Localization.Away a) S' N'
       (Ideal.map (algebraMap R (Localization.Away a)) r) where
   stepCount := D.stepCount
   A := D.locAwayA a
@@ -742,7 +742,7 @@ public noncomputable def localizeAway (ha : a ∈ r.primeCompl)
     (D.locAwayAlpha_mapRange a (Fin.last D.stepCount)) D.final_surjective
 
 @[simp]
-public theorem stepCount_localizeAway (ha : a ∈ r.primeCompl)
+public theorem _root_.Stacks.Module.CompleteDevissage.stepCount_localizeAway (ha : a ∈ r.primeCompl)
     [(Ideal.map (algebraMap R (Localization.Away a)) r).IsPrime] :
     (D.localizeAway a S' N' gN ha).stepCount = D.stepCount := rfl
 
@@ -754,11 +754,11 @@ This is `Module.CompleteDevissage.localizeAway` with the canonical models for th
 algebra and the localized module. The base ring, the algebra and the module are taken in one
 universe, which is what `Stacks.Flatness.finiteType_of_isLocalization` needs in order to supply
 `Algebra.FiniteType R_a S_a`. -/
-public noncomputable def localizeAwayCanonical {R S N : Type u} [CommRing R] [CommRing S]
+public noncomputable def _root_.Stacks.Module.CompleteDevissage.localizeAwayCanonical {R S N : Type u} [CommRing R] [CommRing S]
     [Algebra R S] [Algebra.FiniteType R S] [AddCommGroup N] [Module S N] [Module.Finite S N]
-    {r : Ideal R} [r.IsPrime] (D : CompleteDevissage R S N r) (a : R) (ha : a ∈ r.primeCompl)
+    {r : Ideal R} [r.IsPrime] (D : Stacks.Module.CompleteDevissage R S N r) (a : R) (ha : a ∈ r.primeCompl)
     [(Ideal.map (algebraMap R (Localization.Away a)) r).IsPrime] :
-    CompleteDevissage (Localization.Away a)
+    Stacks.Module.CompleteDevissage (Localization.Away a)
       (Localization (Algebra.algebraMapSubmonoid S (Submonoid.powers a)))
       (LocalizedModule (Algebra.algebraMapSubmonoid S (Submonoid.powers a)) N)
       (Ideal.map (algebraMap R (Localization.Away a)) r) :=
@@ -801,14 +801,14 @@ flatness is the downward recursion of Stacks 05I4
 `r` with `N` flat over `R` they are the generic points `rBᵢ` of the fibres over `r` and the
 flatness comes from the local case through the base change to `R_r`
 (`Module.CompleteDevissage.exists_away_injective_alpha`). -/
-public theorem exists_away_injective_alpha_of_flat_localizedModule
-    (D : CompleteDevissage R S N r)
+public theorem _root_.Stacks.Module.CompleteDevissage.exists_away_injective_alpha_of_flat_localizedModule
+    (D : Stacks.Module.CompleteDevissage R S N r)
     (p : ∀ i, Ideal (D.B i)) (hp : ∀ i, (p i).IsPrime) (hp_under : ∀ i, (p i).under R = r)
     (hfl : ∀ i, letI : Module (D.B i) (D.M i) :=
         Module.compHom (D.M i) (D.toLeft i).toRingHom
       letI : Module R (D.M i) := Module.compHom (D.M i) (algebraMap R (D.A i))
       letI : IsScalarTower R (D.B i) (D.M i) :=
-        Module.isScalarTower_compHom R (D.B i) (D.A i) (D.M i) (D.toLeft i)
+        Stacks.Module.isScalarTower_compHom R (D.B i) (D.A i) (D.M i) (D.toLeft i)
       Module.Flat R (LocalizedModule (p i).primeCompl (D.M i))) :
     ∃ a ∈ r.primeCompl, ∀ i, Function.Injective (D.locAwayAlpha a i) := by
   classical
@@ -823,25 +823,25 @@ public theorem exists_away_injective_alpha_of_flat_localizedModule
   let _ : ∀ i, Module R (D.M i) := fun i =>
     Module.compHom (D.M i) (algebraMap R (D.A i))
   let _ : ∀ i, IsScalarTower R (D.B i) (D.M i) := fun i =>
-    Module.isScalarTower_compHom R (D.B i) (D.A i) (D.M i) (D.toLeft i)
+    Stacks.Module.isScalarTower_compHom R (D.B i) (D.A i) (D.M i) (D.toLeft i)
   let _ : ∀ i, Module.FinitePresentation (D.B i) (D.M i) := hfp
   let _ : ∀ i, (p i).IsPrime := hp
   let _ : ∀ i, GeometricallyIntegral (Spec.map (ofHom (algebraMap R (D.B i)))) := fun i =>
-    AlgebraicGeometry.geometricallyIntegral_of_smooth_of_geometricallyIrreducible R (D.B i)
+    Stacks.AlgebraicGeometry.geometricallyIntegral_of_smooth_of_geometricallyIrreducible R (D.B i)
   have hstage : ∀ i, ∃ f ∈ r.primeCompl, ∀ x,
       D.alpha i x = 0 → ∃ t ∈ Submonoid.powers f, (algebraMap R (D.B i) t) • x = 0 := by
     intro i
     set e : (Fin (D.multiplicity i) →₀ D.B i) ≃ₗ[D.B i] (Fin (D.multiplicity i) → D.B i) :=
       Finsupp.linearEquivFunOnFinite (D.B i) (D.B i) (Fin (D.multiplicity i)) with he
-    have hbij := rTensor_comp_funOnFinite_symm_bijective _ (D.alpha i) (D.fiber_bijective i)
+    have hbij := Stacks.rTensor_comp_funOnFinite_symm_bijective _ (D.alpha i) (D.fiber_bijective i)
     obtain ⟨g, hg, huniv⟩ :=
-      Module.exists_universallyInjective_localizedModule_away_of_flat_localizedModule
+      Stacks.Module.exists_universallyInjective_localizedModule_away_of_flat_localizedModule
         R (D.B i) r (p i) (hp_under i)
         (D.M i) (D.multiplicity i) (D.alpha i ∘ₗ e.symm.toLinearMap) hbij (hfl i)
     refine ⟨g, hg, fun x hx => ?_⟩
     have hinj : Function.Injective (LocalizedModule.map (Submonoid.powers g)
         ((D.alpha i ∘ₗ e.symm.toLinearMap).restrictScalars R)) :=
-      Module.injective_of_rTensor_injective
+      Stacks.Module.injective_of_rTensor_injective
         ((LocalizedModule.map (Submonoid.powers g)
           ((D.alpha i ∘ₗ e.symm.toLinearMap).restrictScalars R)).restrictScalars R) huniv
     obtain ⟨t, htm, ht⟩ := Stacks.Flatness.exists_smul_eq_zero_of_injective_localizedModule_map
@@ -885,7 +885,7 @@ after inverting `a`.
 This is `Module.CompleteDevissage.exists_away_injective_alpha_of_flat_localizedModule` at the
 stage primes the dévissage records, whose stagewise flatness over `R` is the downward recursion
 of Stacks 05I4, `Module.CompleteDevissage.flat_localizedModule_stage_of_under`. -/
-public theorem exists_away_injective_alpha (E : NonemptyCompleteDevissageAt R S N q) :
+public theorem _root_.Stacks.Module.NonemptyCompleteDevissageAt.exists_away_injective_alpha (E : Stacks.Module.NonemptyCompleteDevissageAt R S N q) :
     ∃ a ∈ (q.under R).primeCompl, ∀ i,
       Function.Injective (E.toCompleteDevissage.locAwayAlpha a i) :=
   E.toCompleteDevissage.exists_away_injective_alpha_of_flat_localizedModule E.lowerPrime
@@ -908,13 +908,13 @@ taken to be `1`. Here the dévissage is transported along `R → R_a` by
 `Module.NonemptyCompleteDevissageAt.exists_away_injective_alpha`, which makes every stage map of
 the transported dévissage injective, and
 `Module.CompleteDevissage.projective_of_injective_alpha` then gives projectivity over `R_a`. -/
-public theorem exists_away_projective (E : NonemptyCompleteDevissageAt R S N q) :
+public theorem _root_.Stacks.Module.NonemptyCompleteDevissageAt.exists_away_projective (E : Stacks.Module.NonemptyCompleteDevissageAt R S N q) :
     ∃ a ∈ (q.under R).primeCompl,
       Module.Projective (Localization.Away a) (LocalizedModule (Submonoid.powers a) N) := by
   obtain ⟨a, ha, hinj⟩ := E.exists_away_injective_alpha
   refine ⟨a, ha, ?_⟩
   have :=
-    Module.CompleteDevissage.isPrime_map_algebraMap_powers (r := q.under R) (a := a) ha
+    Stacks.Module.CompleteDevissage.isPrime_map_algebraMap_powers (r := q.under R) (a := a) ha
   let : Module (Localization.Away a)
       (LocalizedModule (Algebra.algebraMapSubmonoid S (Submonoid.powers a)) N) :=
     Module.compHom _ (algebraMap (Localization.Away a)

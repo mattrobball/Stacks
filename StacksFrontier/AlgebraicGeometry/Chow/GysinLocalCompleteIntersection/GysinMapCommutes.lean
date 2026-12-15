@@ -62,7 +62,7 @@ a factorization `f = g ∘ i` of a local complete intersection morphism, with `i
 `g` smooth, the class `i^! ∘ g^* ∈ A^*(X ⟶ Y)^∧` of Stacks 0FF3: `i^!` and `g^*` both do, and so
 does their composite. -/
 theorem SmoothFactorization.completedCommutesAfterBaseChange_gysinMap (F : SmoothFactorization f)
-    (hlci : IsLocalCompleteIntersectionMorphism f) :
+    (hlci : AlgebraicGeometry.IsLocalCompleteIntersectionMorphism f) :
     haveI : IsLocallyNoetherian X := LocallyOfFiniteType.isLocallyNoetherian sX
     haveI : IsLocallyNoetherian Y := LocallyOfFiniteType.isLocallyNoetherian sY
     completedCommutesAfterBaseChange C sX sY f hf (F.gysinMap C sX sY hf hlci) := by
@@ -79,7 +79,7 @@ theorem SmoothFactorization.completedCommutesAfterBaseChange_gysinMap (F : Smoot
 /-- **The Gysin map commutes with every class after every base change.** The Gysin map
 `f^! ∈ A^*(X ⟶ Y)^∧` of a local complete intersection morphism for which it exists (Stacks 0FF3)
 commutes with every class after every base change. -/
-theorem completedCommutesAfterBaseChange_lciGysinMap (hlci : IsLocalCompleteIntersectionMorphism f)
+theorem completedCommutesAfterBaseChange_lciGysinMap (hlci : AlgebraicGeometry.IsLocalCompleteIntersectionMorphism f)
     (h : GysinMapExists f) :
     haveI : IsLocallyNoetherian X := LocallyOfFiniteType.isLocallyNoetherian sX
     haveI : IsLocallyNoetherian Y := LocallyOfFiniteType.isLocallyNoetherian sY
@@ -96,12 +96,12 @@ commutes with `c`. -/
 @[stacks 0FF6 "for every Y' → Y, the restriction res(f^!) ∈ A^*(X' → Y')^∧ of the Gysin map of a \
 local complete intersection morphism commutes with every c ∈ A^q(Y'' → Y'), every Y'' → Y' and q"]
 theorem completedCommutesWithEveryClass_completedBivariantRestriction_lciGysinMap
-    (hlci : IsLocalCompleteIntersectionMorphism f) (h : GysinMapExists f) {Y' : Scheme.{u}}
+    (hlci : AlgebraicGeometry.IsLocalCompleteIntersectionMorphism f) (h : GysinMapExists f) {Y' : Scheme.{u}}
     (g : Y' ⟶ Y) [LocallyOfFiniteType g] :
     haveI : IsLocallyNoetherian X := LocallyOfFiniteType.isLocallyNoetherian sX
     haveI : IsLocallyNoetherian Y := LocallyOfFiniteType.isLocallyNoetherian sY
     haveI : IsLocallyNoetherian Y' := LocallyOfFiniteType.isLocallyNoetherian (g ≫ sY)
-    haveI : IsLocallyNoetherian (pullback f g) :=
+    haveI : IsLocallyNoetherian (Limits.pullback f g) :=
       LocallyOfFiniteType.isLocallyNoetherian (pullback.fst f g ≫ sX)
     completedCommutesWithEveryClass C (pullback.fst f g ≫ sX) (g ≫ sY) (pullback.snd f g)
       (pullbackSnd_comp_structureMorphism_eq C sX sY f hf g)
@@ -110,7 +110,7 @@ theorem completedCommutesWithEveryClass_completedBivariantRestriction_lciGysinMa
   have : IsLocallyNoetherian X := LocallyOfFiniteType.isLocallyNoetherian sX
   have : IsLocallyNoetherian Y := LocallyOfFiniteType.isLocallyNoetherian sY
   have : IsLocallyNoetherian Y' := LocallyOfFiniteType.isLocallyNoetherian (g ≫ sY)
-  have : IsLocallyNoetherian (pullback f g) :=
+  have : IsLocallyNoetherian (Limits.pullback f g) :=
     LocallyOfFiniteType.isLocallyNoetherian (pullback.fst f g ≫ sX)
   exact (completedCommutesAfterBaseChange_lciGysinMap C sX sY hf hlci
     h).completedCommutesWithEveryClass_restriction g

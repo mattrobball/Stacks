@@ -52,15 +52,17 @@ global sections is an isomorphism.
 * [Stacks Project, Tag 06WC](https://stacks.math.columbia.edu/tag/06WC)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits Opposite
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u v w
 
 namespace ModuleCat
+open scoped _root_.ModuleCat
 
-open scoped TensorProduct ChangeOfRings
+open scoped _root_.TensorProduct ChangeOfRings
 
 variable {A B C D : Type u} [CommRing A] [CommRing B] [CommRing C] [CommRing D]
 
@@ -123,7 +125,7 @@ namespace AlgebraicGeometry.Stack
 
 variable (B : BigFppfSite.{u}) (E : BigEtaleSite.{u}) (h : E.cutoff = B.cutoff)
   (S : Scheme.{u}) (hS : B.Contains S)
-  {𝒳 : Type v} [Category.{w} 𝒳] (p : 𝒳 ⥤ BigFppfOver B S hS) (hp : p.IsFiberedInGroupoids)
+  {𝒳 : Type v} [Category.{w} 𝒳] (p : 𝒳 ⥤ BigFppfOver B S hS) (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p))
 
 /-- The ring of sections of the structure sheaf of a small étale site over an object is
 commutative, being the ring of sections of the commutative structure presheaf. -/
@@ -180,7 +182,7 @@ theorem isIso_extendScalars_app_of_bijective_comp_pushforward {T T' : Scheme.{u}
   let ΓD : SheafOfModules.{u} (SmallEtale.structureSheaf E T' hT') ⥤
       ModuleCat.{u} (((smallEtaleBaseChange E a).op ⋙
         (SmallEtale.structureSheaf E T' hT').obj).obj (op t)) :=
-    SheafOfModules.evaluation _ ((smallEtaleBaseChange E a).op.obj (op t))
+    _root_.SheafOfModules.evaluation _ ((smallEtaleBaseChange E a).op.obj (op t))
   have : (smallEtaleBaseChange E a).IsContinuous (SmallEtale.topology E T hT)
       (SmallEtale.topology E T' hT') := smallEtaleBaseChange_isContinuous E a
   -- maps out of `N` are determined by sections over `t`
@@ -419,3 +421,4 @@ theorem isCartesianAlongFlatAffine_of_lqcohSheafFbcFppfModules {𝒴 : Algebraic
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

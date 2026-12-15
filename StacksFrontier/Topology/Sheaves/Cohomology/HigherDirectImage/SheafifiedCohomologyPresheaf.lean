@@ -90,9 +90,9 @@ resolution may rewrite with `derivedPlusToStandardObj_eq` and
 @[expose] public section
 
 open AlgebraicGeometry CategoryTheory Opposite TopologicalSpace
-open RingedSpaceModuleAdjunction
+open _root_.Stacks.RingedSpaceModuleAdjunction
 
-add_to_stacks 01E2 Hrestrict
+add_to_stacks 01E2 Stacks.Hrestrict
 
 namespace Stacks.Cohomology.HigherDirectImagePresheaf
 
@@ -304,7 +304,7 @@ theorem rightDerivedFunctorPlusNatIsoOfIso_hom_eq_id
     {A B : Type*} [Category* A] [Category* B] [Abelian A] [Abelian B]
     [HasDerivedCategory A] [HasDerivedCategory B] [EnoughInjectives A]
     {F G : A ⥤ B} [F.Additive] [G.Additive] (e : F ≅ G) (i : ℤ) :
-    F.rightDerivedPlus i ≅ G.rightDerivedPlus i := by
+    (CategoryTheory.Functor.rightDerivedPlus F i) ≅ (CategoryTheory.Functor.rightDerivedPlus G i) := by
   let S := DerivedCategory.Plus.singleFunctor A 0
   exact Functor.isoWhiskerLeft S
     (Functor.isoWhiskerRight (rightDerivedFunctorPlusNatIsoOfIso e)
@@ -560,7 +560,7 @@ noncomputable def resolutionDerivedIso
     (DerivedCategory.Plus.singleFunctor A 0).obj M ≅
       DerivedCategory.Plus.Qh.obj
         ((HomotopyCategory.Plus.quotient A).obj (resolutionCochainPlus I)) :=
-  (Functor.singleFunctorPlusIsoCompQh (A := A) 0).app M ≪≫
+  (CategoryTheory.Functor.singleFunctorPlusIsoCompQh (A := A) 0).app M ≪≫
     Functor.mapIso DerivedCategory.Plus.Qh
       ((singlePlusToCochainQuotientIso (A := A)).app M) ≪≫
     @asIso _ _ _ _ (DerivedCategory.Plus.Qh.map
@@ -575,7 +575,7 @@ noncomputable def derivedPlusResolutionHomologyIso
     {A B : Type*} [Category* A] [Category* B] [Abelian A] [Abelian B]
     [HasDerivedCategory A] [HasDerivedCategory B] [EnoughInjectives A]
     (F : A ⥤ B) [F.Additive] {M : A} (I : InjectiveResolution M) (n : ℕ) :
-    (F.rightDerivedPlus (n : ℤ)).obj M ≅
+    ((CategoryTheory.Functor.rightDerivedPlus F (n : ℤ))).obj M ≅
       (DerivedCategory.Plus.homologyFunctor B (n : ℤ)).obj
         ((F.mapHomotopyCategoryPlus ⋙ DerivedCategory.Plus.Qh).obj
           ((HomotopyCategory.Plus.quotient A).obj (resolutionCochainPlus I))) :=
@@ -591,7 +591,7 @@ noncomputable def derivedPlusToStandardObjOfResolution
     {A B : Type*} [Category* A] [Category* B] [Abelian A] [Abelian B]
     [HasDerivedCategory A] [HasDerivedCategory B] [EnoughInjectives A]
     (F : A ⥤ B) [F.Additive] {M : A} (I : InjectiveResolution M) (n : ℕ) :
-    (F.rightDerivedPlus (n : ℤ)).obj M ≅ (F.rightDerived n).obj M :=
+    ((CategoryTheory.Functor.rightDerivedPlus F (n : ℤ))).obj M ≅ (F.rightDerived n).obj M :=
   derivedPlusResolutionHomologyIso F I n ≪≫
     extendedHomologyIso F I.cocomplex n ≪≫ (I.isoRightDerivedObj F n).symm
 
@@ -603,7 +603,7 @@ noncomputable def derivedPlusToStandardObj
     {A B : Type*} [Category* A] [Category* B] [Abelian A] [Abelian B]
     [HasDerivedCategory A] [HasDerivedCategory B] [EnoughInjectives A]
     (F : A ⥤ B) [F.Additive] (M : A) (n : ℕ) :
-    (F.rightDerivedPlus (n : ℤ)).obj M ≅ (F.rightDerived n).obj M :=
+    ((CategoryTheory.Functor.rightDerivedPlus F (n : ℤ))).obj M ≅ (F.rightDerived n).obj M :=
   derivedPlusToStandardObjOfResolution F (injectiveResolution M) n
 
 /-- `HomologicalComplex.extendSingleIso` is natural in the object. -/
@@ -661,7 +661,7 @@ private theorem derivedPlusToStandardObjOfResolution_naturality_aux
     [HasDerivedCategory A] [HasDerivedCategory B] [EnoughInjectives A]
     (F : A ⥤ B) [F.Additive] (n : ℕ) {M N : A} (f : M ⟶ N)
     (I : InjectiveResolution M) (J : InjectiveResolution N) :
-    (F.rightDerivedPlus (n : ℤ)).map f ≫ (derivedPlusToStandardObjOfResolution F J n).hom =
+    ((CategoryTheory.Functor.rightDerivedPlus F (n : ℤ))).map f ≫ (derivedPlusToStandardObjOfResolution F J n).hom =
       (derivedPlusToStandardObjOfResolution F I n).hom ≫ (F.rightDerived n).map f := by
   let φ := InjectiveResolution.desc f J I
   have comm := InjectiveResolution.desc_commutes f J I
@@ -687,7 +687,7 @@ private theorem derivedPlusToStandardObjOfResolution_naturality_aux
     simp only [Functor.map_comp] at hε hq
     simp only [resolutionDerivedIso, Iso.trans_hom, Functor.mapIso_hom, Iso.app_hom, asIso_hom,
       Category.assoc]
-    rw [reassoc_of% (Functor.singleFunctorPlusIsoCompQh (A := A) 0).hom.naturality f,
+    rw [reassoc_of% (CategoryTheory.Functor.singleFunctorPlusIsoCompQh (A := A) 0).hom.naturality f,
       reassoc_of% hε]
     congr 2
     exact hq.symm
@@ -742,7 +742,7 @@ private theorem derivedPlusToStandardObj_naturality
     {A B : Type*} [Category* A] [Category* B] [Abelian A] [Abelian B]
     [HasDerivedCategory A] [HasDerivedCategory B] [EnoughInjectives A]
     (F : A ⥤ B) [F.Additive] (n : ℕ) {M N : A} (f : M ⟶ N) :
-    (F.rightDerivedPlus (n : ℤ)).map f ≫ (derivedPlusToStandardObj F N n).hom =
+    ((CategoryTheory.Functor.rightDerivedPlus F (n : ℤ))).map f ≫ (derivedPlusToStandardObj F N n).hom =
       (derivedPlusToStandardObj F M n).hom ≫ (F.rightDerived n).map f :=
   derivedPlusToStandardObjOfResolution_naturality_aux F n f _ _
 
@@ -750,7 +750,7 @@ private theorem derivedPlusToStandardObj_naturality
 noncomputable def derivedPlusToStandard
     {A B : Type*} [Category* A] [Category* B] [Abelian A] [Abelian B]
     [HasDerivedCategory A] [HasDerivedCategory B] [EnoughInjectives A]
-    (F : A ⥤ B) [F.Additive] (n : ℕ) : F.rightDerivedPlus (n : ℤ) ≅ F.rightDerived n :=
+    (F : A ⥤ B) [F.Additive] (n : ℕ) : (CategoryTheory.Functor.rightDerivedPlus F (n : ℤ)) ≅ F.rightDerived n :=
   NatIso.ofComponents (fun M => derivedPlusToStandardObj F M n)
     (by intro M N f; exact derivedPlusToStandardObj_naturality F n f)
 
@@ -831,7 +831,7 @@ theorem derivedPlusToStandardObjOfResolution_naturality
     [HasDerivedCategory A] [HasDerivedCategory B] [EnoughInjectives A]
     (F : A ⥤ B) [F.Additive] (n : ℕ) {M N : A} (f : M ⟶ N)
     (I : InjectiveResolution M) (J : InjectiveResolution N) :
-    (F.rightDerivedPlus (n : ℤ)).map f ≫ (derivedPlusToStandardObjOfResolution F J n).hom =
+    ((CategoryTheory.Functor.rightDerivedPlus F (n : ℤ))).map f ≫ (derivedPlusToStandardObjOfResolution F J n).hom =
       (derivedPlusToStandardObjOfResolution F I n).hom ≫ (F.rightDerived n).map f := by
   exact derivedPlusToStandardObjOfResolution_naturality_aux F n f I J
 
@@ -846,7 +846,7 @@ theorem derivedPlusToStandardObjOfResolution_comp_isoRightDerivedObj_naturality
     (I : InjectiveResolution M) (J : InjectiveResolution N)
     (φ : I.cocomplex ⟶ J.cocomplex)
     (comm : I.ι ≫ φ = (CochainComplex.single₀ A).map f ≫ J.ι) :
-    (F.rightDerivedPlus (n : ℤ)).map f ≫ (derivedPlusToStandardObjOfResolution F J n).hom ≫
+    ((CategoryTheory.Functor.rightDerivedPlus F (n : ℤ))).map f ≫ (derivedPlusToStandardObjOfResolution F J n).hom ≫
         (J.isoRightDerivedObj F n).hom =
       (derivedPlusToStandardObjOfResolution F I n).hom ≫ (I.isoRightDerivedObj F n).hom ≫
         (F.mapHomologicalComplex (ComplexShape.up ℕ) ⋙
@@ -1109,7 +1109,7 @@ private theorem postcomposeHomologyIso_inv_naturality
     [EnoughInjectives A] (F : A ⥤ B) [F.Additive]
     (G : B ⥤ E) [G.Additive] [Limits.PreservesFiniteLimits G]
     [Limits.PreservesFiniteColimits G] (i : ℤ) :
-    F.rightDerivedPlus i ⋙ G ≅ (F ⋙ G).rightDerivedPlus i := by
+    (CategoryTheory.Functor.rightDerivedPlus F i) ⋙ G ≅ (CategoryTheory.Functor.rightDerivedPlus (F ⋙ G) i) := by
   letI : G.PreservesHomology := Functor.preservesHomologyOfExact G
   exact Functor.isoWhiskerLeft (DerivedCategory.Plus.singleFunctor A 0)
     (postcomposeHomologyIso F G i).symm
@@ -1165,7 +1165,7 @@ presheaf `V ↦ Hⁿ(f⁻¹(V), -)`. -/
 @[stacks 01E4 "associated sheaf"]
 public noncomputable def higherDirectImage_iso_sheafify_preimageCohomology
     (f : X ⟶ Y) (n : ℕ) :
-    (modulePushforward f).rightDerivedPlus n ≅
+    (CategoryTheory.Functor.rightDerivedPlus (modulePushforward f) n) ≅
       (cohFunctor.{u, u, u, u, u, u} (opensMap f) (structureSheafRing X) (structureSheafRing Y)
           (structureSheafHom f)).rightDerived n ⋙
         PresheafOfModules.sheafification (𝟙 (structureSheafRing Y).obj) := by

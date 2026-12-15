@@ -68,7 +68,7 @@ distinguished section, the coefficientwise difference of the cycles of the zero 
 fibres is a `k`-cycle rationally equivalent to zero. -/
 def FamilyFibreDifferencesRationallyEquivalentToZero : Prop :=
   ∀ {J : Type u} (W : J → (projectiveLineProduct f).IdealSheafData),
-    (∀ j, IsIntegral (W j).subscheme) →
+    (∀ j, AlgebraicGeometry.IsIntegral (W j).subscheme) →
     (∀ j, ∀ ξ : genericPoints (W j).subscheme,
       relativeDimension C.dimensionFunction (familyBase f (W j)) ξ.val = k + 1) →
     (∀ j, ¬ Set.range (W j).subschemeι ⊆ Set.range (zeroSection f)) →
@@ -83,7 +83,7 @@ family of integral closed subschemes of relative dimension `k + 1`, each contain
 distinguished section. -/
 def FibreCycleComponentDecomposition (Z : (projectiveLineProduct f).IdealSheafData) : Prop :=
   ∃ (J : Type u) (W : J → (projectiveLineProduct f).IdealSheafData),
-    (∀ j, IsIntegral (W j).subscheme) ∧
+    (∀ j, AlgebraicGeometry.IsIntegral (W j).subscheme) ∧
     (∀ j, ∀ ξ : genericPoints (W j).subscheme,
       relativeDimension C.dimensionFunction (familyBase f (W j)) ξ.val = k + 1) ∧
     (∀ j, ¬ Set.range (W j).subschemeι ⊆ Set.range (zeroSection f)) ∧
@@ -116,7 +116,7 @@ def FibreCycleComponentDecompositionRule : Prop :=
 /-- An integral closed subscheme of `X ×_S 𝐏¹_S` of relative dimension `k + 1` which is
 contained in neither distinguished section decomposes over the one-member family. -/
 theorem fibreCycleComponentDecomposition_of_isIntegral
-    (Z : (projectiveLineProduct f).IdealSheafData) (hZ : IsIntegral Z.subscheme)
+    (Z : (projectiveLineProduct f).IdealSheafData) (hZ : AlgebraicGeometry.IsIntegral Z.subscheme)
     (hDim : ∀ ξ : genericPoints Z.subscheme,
       relativeDimension C.dimensionFunction (familyBase f Z) ξ.val = k + 1)
     (h₀ : ¬ Set.range Z.subschemeι ⊆ Set.range (zeroSection f))
@@ -143,7 +143,7 @@ coefficientwise identity holds at every point of `X` of relative dimension `k`. 
 theorem fibreCycleComponentDecomposition_of_apply_of_relativeDimension_eq
     (Z : (projectiveLineProduct f).IdealSheafData)
     {J : Type u} (W : J → (projectiveLineProduct f).IdealSheafData)
-    (hInt : ∀ j, IsIntegral (W j).subscheme)
+    (hInt : ∀ j, AlgebraicGeometry.IsIntegral (W j).subscheme)
     (hDim : ∀ j, ∀ ξ : genericPoints (W j).subscheme,
       relativeDimension C.dimensionFunction (familyBase f (W j)) ξ.val = k + 1)
     (h₀ : ∀ j, ¬ Set.range (W j).subschemeι ⊆ Set.range (zeroSection f))
@@ -186,7 +186,7 @@ theorem cycleAssociatedToFibres_rationallyEquivalent_of_decomposition
 relative dimension `k + 1` contained in neither distinguished section, the cycles of its two fibres
 are rationally equivalent. -/
 theorem cycleAssociatedToFibres_rationallyEquivalent_of_isIntegral
-    (Z : (projectiveLineProduct f).IdealSheafData) (hZ : IsIntegral Z.subscheme)
+    (Z : (projectiveLineProduct f).IdealSheafData) (hZ : AlgebraicGeometry.IsIntegral Z.subscheme)
     (hDim : ∀ ξ : genericPoints Z.subscheme,
       relativeDimension C.dimensionFunction (familyBase f Z) ξ.val = k + 1)
     (h₀ : ¬ Set.range Z.subschemeι ⊆ Set.range (zeroSection f))

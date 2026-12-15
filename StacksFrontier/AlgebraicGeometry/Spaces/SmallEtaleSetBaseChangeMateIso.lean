@@ -19,15 +19,17 @@ comparison equivalences of Stacks 03G1.
 * `AlgebraicGeometry.Space.isIso_smallEtaleSetBaseChangeMate`
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
   {X Y X' Y' : AlgebraicSpaces B S hS} (i : X' ⟶ X) (f' : X' ⟶ Y') (f : X ⟶ Y) (g : Y' ⟶ Y)
 
 /-- The comparison of the two composite spaces-étale direct images of a commuting square, at the
@@ -51,9 +53,9 @@ theorem spacesBaseChange_pushforward_compTypeU_square_eq (w : i ≫ f = f' ≫ g
         (spacesBaseChangeCompSquare B S hS i f' f g w) (Type u)
         (SpacesEtale.topology B S hS Y) (SpacesEtale.topology B S hS X') := by
   rw [spacesBaseChangeCompSquare,
-    Functor.sheafPushforwardContinuousNatTrans_comp,
-    Functor.sheafPushforwardContinuousNatTrans_comp,
-    Functor.sheafPushforwardContinuousNatTrans_eqToHom, Category.assoc]
+    CategoryTheory.Functor.sheafPushforwardContinuousNatTrans_comp,
+    CategoryTheory.Functor.sheafPushforwardContinuousNatTrans_comp,
+    CategoryTheory.Functor.sheafPushforwardContinuousNatTrans_eqToHom, Category.assoc]
   rfl
 
 /-- The comparison of the two composite small étale direct images of a commuting square, at the
@@ -129,3 +131,4 @@ theorem isIso_smallEtaleSetBaseChangeMate (sq : IsPullback i f' f g)
 end AlgebraicGeometry.Space
 
 end
+end Stacks

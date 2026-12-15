@@ -56,13 +56,15 @@ of the target, which is what cuts the free cover down to the summand.
 * [Stacks Project, Tag 0H98](https://stacks.math.columbia.edu/tag/0H98)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory CategoryTheory.Limits
 
 universe u v d
 
 namespace AlgebraicGeometry.RingedSite
+open scoped _root_.AlgebraicGeometry
 
 /-- The index set of the local strictly perfect approximations produced by Stacks 08FT: the
 objects of the site carrying one of them. -/
@@ -280,3 +282,4 @@ theorem isFinitePresentation_homology (X : RingedSite.{u, u, 0})
 end AlgebraicGeometry.RingedSite
 
 end
+end Stacks

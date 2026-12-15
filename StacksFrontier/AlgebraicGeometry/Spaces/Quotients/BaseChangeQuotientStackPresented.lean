@@ -45,15 +45,17 @@ below.
 * [Stacks Project, Tag 0DTG](https://stacks.math.columbia.edu/tag/0DTG)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory Opposite
+open _root_.CategoryTheory Opposite
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 universe u w
 
-variable {C : BigFppfSite.{u}} {S : Scheme.{u}} {hS : C.Contains S}
+variable {C : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : C.Contains S}
   {B : AlgebraicSpaces C S hS}
 
 /-- **The structure arrow of Stacks 044R on a presented object.** The object of `[U/R]` presented
@@ -131,10 +133,11 @@ theorem liftedAssociatedMap_obj_mk {X Y : AlgebraicSpaces C S hS} (a : X ⟶ Y)
 end AlgebraicGeometry.Stack
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
-variable {C : BigFppfSite.{u}} {S : Scheme.{u}} {hS : C.Contains S}
+variable {C : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : C.Contains S}
 
 /-- **A `T`-point of `U` and a `T`-point of `X'` with the same image in `X` are the two
 projections of a `T`-point of `U' = X' ×_X U`.** This is Stacks 02X2 on sections
@@ -153,3 +156,4 @@ theorem exists_baseChangeObjectSection {X X' : AlgebraicSpaces C S hS}
 end AlgebraicGeometry.Space
 
 end
+end Stacks

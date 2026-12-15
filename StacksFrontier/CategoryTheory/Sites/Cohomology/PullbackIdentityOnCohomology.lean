@@ -47,7 +47,7 @@ sheaves whose right adjoint is identified with the identity functor by `i : R �
 def cohomologyPullbackMap (adj : L ⊣ R) (i : R ≅ 𝟭 _)
     (F : Sheaf J AddCommGrpCat.{w}) (n : ℕ) :
     Sheaf.H.{w'} F n →+ Sheaf.H.{w'} (L.obj F) n :=
-  Sheaf.H.map ((Adjunction.unitToLeftAdjoint adj i).app F) n
+  Sheaf.H.map ((CategoryTheory.Adjunction.unitToLeftAdjoint adj i).app F) n
 
 /-- **The map induced on cohomology by a pullback whose pushforward is the identity functor is
 the identity**: the map `H^n(F) → H^n(L F)` induced by the unit of `adj : L ⊣ R`, followed by
@@ -59,7 +59,7 @@ theorem cohomologyPullbackMap_comp_leftAdjointIdIso (adj : L ⊣ R) (i : R ≅ �
         (cohomologyPullbackMap.{w'} adj i F n) = AddMonoidHom.id (Sheaf.H.{w'} F n) := by
   ext x
   rw [AddMonoidHom.comp_apply, cohomologyPullbackMap, ← Sheaf.H.map_comp_apply,
-    Adjunction.unitToLeftAdjoint_comp_leftAdjointIdIso_hom_app]
+    CategoryTheory.Adjunction.unitToLeftAdjoint_comp_leftAdjointIdIso_hom_app]
   simp
 
 end Stacks.Cohomology

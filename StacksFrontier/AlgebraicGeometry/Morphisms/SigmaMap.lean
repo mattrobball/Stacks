@@ -24,21 +24,23 @@ properness; stated once for an arbitrary property it applies verbatim to every o
 local at the target.
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory CategoryTheory.Limits
 
 universe v u
 
 namespace AlgebraicGeometry.IsZariskiLocalAtTarget
+open scoped _root_.AlgebraicGeometry _root_.AlgebraicGeometry.IsZariskiLocalAtTarget
 
 /-- A property of morphisms of schemes which is Zariski local at the target is stable under
 finite disjoint unions: the induced morphism of coproducts has the property as soon as every
 member of the family does. -/
-theorem sigmaMap {P : MorphismProperty Scheme.{u}} [IsZariskiLocalAtTarget P] {ι : Type v}
-    [Finite ι] {X Y : ι → Scheme.{u}} (g : ∀ j, X j ⟶ Y j) (hg : ∀ j, P (g j)) :
+theorem sigmaMap {P : MorphismProperty AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsZariskiLocalAtTarget P] {ι : Type v}
+    [Finite ι] {X Y : ι → AlgebraicGeometry.Scheme.{u}} (g : ∀ j, X j ⟶ Y j) (hg : ∀ j, P (g j)) :
     P (Limits.Sigma.map g) := by
-  refine IsZariskiLocalAtTarget.of_openCover (P := P) (sigmaOpenCover Y) fun j => ?_
+  refine AlgebraicGeometry.IsZariskiLocalAtTarget.of_openCover (P := P) (AlgebraicGeometry.sigmaOpenCover Y) fun j => ?_
   have h : P (pullback.snd (Limits.Sigma.map g) (Sigma.ι Y j)) := by
     rw [← MorphismProperty.cancel_left_of_respectsIso P
         (isPullback_sigmaMap g j).isoPullback.hom,
@@ -49,3 +51,4 @@ theorem sigmaMap {P : MorphismProperty Scheme.{u}} [IsZariskiLocalAtTarget P] {�
 end AlgebraicGeometry.IsZariskiLocalAtTarget
 
 end
+end Stacks

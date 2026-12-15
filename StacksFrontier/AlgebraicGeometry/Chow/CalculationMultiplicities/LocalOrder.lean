@@ -41,6 +41,7 @@ a support has finitely many nonclosed points.
 
 @[expose] public section
 
+namespace Stacks
 open scoped BigOperators
 
 namespace AlgebraicGeometry
@@ -237,3 +238,4 @@ public lemma localOrderFinsum_congr
     rw [localized_length_eq_of_linearEquiv q e]
 
 end AlgebraicGeometry
+end Stacks

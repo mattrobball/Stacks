@@ -102,7 +102,7 @@ open CategoryTheory CategoryTheory.Limits CategoryTheory.Functor TopologicalSpac
 open CategoryTheory.Pretriangulated
 open AlgebraicGeometry
 open ZeroObject
-open ExtensionByZeroModules
+open _root_.Stacks.ExtensionByZeroModules
 open Stacks.Cohomology.RestrictionCover
 
 universe u
@@ -133,7 +133,7 @@ private lemma isKInjective_jStar
     CochainComplex.IsKInjective
       (((jStar V O).mapHomologicalComplex (ComplexShape.up ℤ)).obj I) := by
   exact CochainComplex.isKInjective_mapHomologicalComplex_of_exact
-    (jStar V O) (jShriek V O) (jShriekAdjunction V O) I
+    (jStar V O) (jShriek V O) (ExtensionByZeroModules.jShriekAdjunction V O) I
 
 /-- An acyclic K-injective complex is already zero in the homotopy category. -/
 lemma isZero_homotopyCategory_of_acyclic_isKInjective
@@ -188,7 +188,7 @@ lemma isZero_stalk_jShriek_of_supported
       (hM y hx).of_iso
         (((TopCat.Presheaf.stalkFunctor AddCommGrpCat.{u} y).mapIso
           ((toAb (resRing U O)).mapIso
-            (asIso ((jShriekAdjunction U O).unit.app M)))).symm)
+            (asIso ((ExtensionByZeroModules.jShriekAdjunction U O).unit.app M)))).symm)
     exact hz.of_iso
       (TopCat.Presheaf.stalkRestrictIso U
         (((jShriek U O).obj M).val.presheaf) y).symm
@@ -252,7 +252,7 @@ private noncomputable def jStar_jShriek_complexIso
       (((jShriek U O).mapHomologicalComplex (ComplexShape.up ℤ)).obj I) := by
   letI := isIso_jShriekAdjunction_unit U O
   exact ((Functor.mapHomologicalComplexIdIso _ (ComplexShape.up ℤ)).symm.app I) ≪≫
-    (NatIso.mapHomologicalComplex (asIso (jShriekAdjunction U O).unit)
+    (NatIso.mapHomologicalComplex (asIso (ExtensionByZeroModules.jShriekAdjunction U O).unit)
       (ComplexShape.up ℤ)).app I ≪≫
     (Functor.mapHomologicalComplexCompIso
       (Iso.refl (jShriek U O ⋙ jStar U O)) (ComplexShape.up ℤ)).symm.app I
@@ -523,7 +523,7 @@ private lemma isIso_alpha_j_at_isKInjective
     (I : CochainComplex (SheafOfModules.{u} (resRing U O)) ℤ)
     (hI : I.IsKInjective) :
     IsIso (αj.app ((HomotopyCategory.quotient _ (ComplexShape.up ℤ)).obj I)) :=
-  (Functor.hasPointwiseRightDerivedFunctor_and_isIso_app_of_exists_quasiIso_isKInjective
+  (CategoryTheory.Functor.hasPointwiseRightDerivedFunctor_and_isIso_app_of_exists_quasiIso_isKInjective
     ((jPush U O).mapHomotopyCategory (ComplexShape.up ℤ) ⋙ DerivedCategory.Qh)
     (exists_quasiIso_isKInjective_sheafOfModules (resRing U O))).2
       DerivedCategory.Qh Rj αj I hI
@@ -1004,7 +1004,7 @@ theorem openPushforwardToDerived_hasPointwiseRightDerivedFunctor
     (U : Opens X) [HasDerivedCategory (SheafOfModules.{u} O)] :
     (openPushforwardToDerived O U).HasPointwiseRightDerivedFunctor
       (HomotopyCategory.quasiIso _ (ComplexShape.up ℤ)) :=
-  (Functor.hasPointwiseRightDerivedFunctor_and_isIso_app_of_exists_quasiIso_isKInjective.{u, _,
+  (CategoryTheory.Functor.hasPointwiseRightDerivedFunctor_and_isIso_app_of_exists_quasiIso_isKInjective.{u, _,
     0, u + 1, u + 1, 0} (openPushforwardToDerived O U)
     (exists_quasiIso_isKInjective_sheafOfModules (resRing U O))).1
 

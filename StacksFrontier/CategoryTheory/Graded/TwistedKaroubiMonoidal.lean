@@ -65,7 +65,8 @@ The forgetful functor is thereby symmetric monoidal with identity comparison mor
 
 @[expose] public section
 
-open CategoryTheory MonoidalCategory Category Idempotents
+namespace Stacks
+open _root_.CategoryTheory MonoidalCategory Category Idempotents
 
 namespace CategoryTheory.GradedCategory
 
@@ -491,7 +492,7 @@ theorem unitTwist_zero : ({ ofObj (R := R) (𝟙_ C) with twist := 0 } : Twisted
 /-- The twisted unit `(𝟙_ C, 𝟙, n)` is invertible, with inverse `(𝟙_ C, 𝟙, n')` for
 `n + n' = 0`. -/
 def unitTwistHasInverse (n n' : ℤ) (h : n + n' = 0) :
-    HasInverse ({ ofObj (R := R) (𝟙_ C) with twist := n } : TwistedKaroubi R C) where
+    CategoryTheory.MonoidalCategory.HasInverse ({ ofObj (R := R) (𝟙_ C) with twist := n } : TwistedKaroubi R C) where
   inv := { ofObj (R := R) (𝟙_ C) with twist := n' }
   isoLeft := unitTwistTensorIso n n' ≪≫ twistCongrIso (ofObj (R := R) (𝟙_ C)) h
   isoRight := unitTwistTensorIso n' n ≪≫
@@ -499,7 +500,7 @@ def unitTwistHasInverse (n n' : ℤ) (h : n + n' = 0) :
 
 /-- The twisted unit `(𝟙_ C, 𝟙, n)` is invertible. -/
 theorem isInvertible_unitTwist (n : ℤ) :
-    IsInvertible ({ ofObj (R := R) (𝟙_ C) with twist := n } : TwistedKaroubi R C) :=
+    CategoryTheory.MonoidalCategory.IsInvertible ({ ofObj (R := R) (𝟙_ C) with twist := n } : TwistedKaroubi R C) :=
   ⟨unitTwistHasInverse n (-n) (add_neg_cancel n)⟩
 
 /-- `(𝟙_ C, 𝟙, n')` is a right dual of `(𝟙_ C, 𝟙, n)` for `n + n' = 0`, with the coevaluation
@@ -582,3 +583,4 @@ end Symmetric
 end TwistedKaroubi
 
 end CategoryTheory.GradedCategory
+end Stacks

@@ -56,29 +56,31 @@ diagram, through the canonical 2-fibre product and the strict comparison
 * [Stacks Project, Tag 0CIP](https://stacks.math.columbia.edu/tag/0CIP)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 universe u w
 
 namespace Space
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 end Space
 
 namespace Stack
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- A 1-morphism of categories fibred in groupoids over the big fppf site of `S` which is
 representable by algebraic spaces and is an open immersion in the sense of **Stacks 04XB** is
 étale in the sense of Stacks 04XB. -/
 theorem isRelativelyEtale_of_isOpenImmersion
-    {𝒜 ℬ : CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS)} (g : 𝒜 ⟶ ℬ)
+    {𝒜 ℬ : CategoryTheory.CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS)} (g : 𝒜 ⟶ ℬ)
     (hgrep : IsRepresentableByAlgebraicSpaces B S hS g.hom)
     (hg : IsOpenImmersion B S hS g) :
     IsRelativelyEtale B S hS g :=
@@ -96,13 +98,13 @@ theorem hasPropertyOnEveryEtaleSmoothDiagram_isEtale_of_isRelativelyEtale
         MorphismProperty (AlgebraicSpaces B S hS)) f := by
   obtain ⟨hfrep, -⟩ := id hf
   intro U V hU hV a b h η _hb hcompar
-  set Q : Bicategory.TwoCommSq b.hom f.hom :=
-    CatFiberedInGroupoids.twoFibreProductSquare.{u, u, u + 1, u + 1} b.hom f.hom
-  have hQ : Bicategory.IsTwoFibreProduct Q :=
-    CatFiberedInGroupoids.isTwoFibreProduct_twoFibreProductSquare.{u, u, u + 1, u + 1}
+  set Q : CategoryTheory.Bicategory.TwoCommSq b.hom f.hom :=
+    CategoryTheory.CatFiberedInGroupoids.twoFibreProductSquare.{u, u, u + 1, u + 1} b.hom f.hom
+  have hQ : CategoryTheory.Bicategory.IsTwoFibreProduct Q :=
+    CategoryTheory.CatFiberedInGroupoids.isTwoFibreProduct_twoFibreProductSquare.{u, u, u + 1, u + 1}
       b.hom f.hom
-  set k : Bicategory.TwoCommSq.PreHom (diagramCone B S hS f.hom a.hom b.hom h η) Q :=
-    CatFiberedInGroupoids.canonicalPreHom.{u, u, u + 1, u + 1} b.hom f.hom
+  set k : CategoryTheory.Bicategory.TwoCommSq.PreHom (diagramCone B S hS f.hom a.hom b.hom h η) Q :=
+    CategoryTheory.CatFiberedInGroupoids.canonicalPreHom.{u, u, u + 1, u + 1} b.hom f.hom
       (diagramCone B S hS f.hom a.hom b.hom h η)
   have hket : IsRelativelyEtale B S hS k.hom := hcompar Q hQ k
   obtain ⟨hkrep, -⟩ := id hket
@@ -165,3 +167,4 @@ end Stack
 end AlgebraicGeometry
 
 end
+end Stacks

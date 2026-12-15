@@ -34,7 +34,9 @@ localization of `A` away from an element, see `primeSpectrum_isProfinite_of_isLo
 
 @[expose] public section
 
+namespace Stacks
 namespace AlgebraicGeometry.ProEtale
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
@@ -51,7 +53,7 @@ injective on points, so the two primes of `B_g` agree, and contracting back to `
 theorem primeSpectrum_isProfinite_of_forall_exists_isOpenImmersion
     (A B : Type u) [CommRing A] [CommRing B] [Algebra A B]
     (hloc : ∀ q : Ideal B, q.IsPrime → ∃ g : B, g ∉ q ∧
-      IsOpenImmersion (Spec.map (CommRingCat.ofHom (algebraMap A (Localization.Away g)))))
+      AlgebraicGeometry.IsOpenImmersion (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap A (Localization.Away g)))))
     (hA : CompactSpace (PrimeSpectrum A) ∧ T2Space (PrimeSpectrum A) ∧
       TotallyDisconnectedSpace (PrimeSpectrum A)) :
     CompactSpace (PrimeSpectrum B) ∧ T2Space (PrimeSpectrum B) ∧
@@ -78,7 +80,7 @@ theorem primeSpectrum_isProfinite_of_forall_exists_isOpenImmersion
     intro I
     rw [Ideal.comap_comap, ← IsScalarTower.algebraMap_eq]
   have hinj : Function.Injective (PrimeSpectrum.comap (algebraMap A L)) :=
-    (Spec.map (CommRingCat.ofHom (algebraMap A L))).isOpenEmbedding.injective
+    (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap A L))).isOpenEmbedding.injective
   have hpt : (⟨_, hP⟩ : PrimeSpectrum L) = ⟨_, hP'⟩ := by
     refine hinj (PrimeSpectrum.ext ?_)
     change Ideal.comap _ _ = Ideal.comap _ _
@@ -91,3 +93,4 @@ theorem primeSpectrum_isProfinite_of_forall_exists_isOpenImmersion
   rw [← hPq, ← hPq', hPP]
 
 end AlgebraicGeometry.ProEtale
+end Stacks

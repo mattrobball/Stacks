@@ -29,11 +29,12 @@ bounded by `Ext⁰(𝒢₀, 𝒢₀) = Hom(𝒢₀, 𝒢₀)`.
   for the lifted model `Deformation.IsFiniteDimensionalDeformationCategory` speaks about.
 -/
 
+namespace Stacks
 @[expose] public section
 
 namespace Deformation
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u v w u₁ v₁ u₂ v₂
 
@@ -95,3 +96,4 @@ theorem finiteDimensional_infinitesimalAutomorphismLinearLift_of_extension
 end Deformation
 
 end
+end Stacks

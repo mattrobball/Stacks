@@ -53,15 +53,17 @@ and succeeds.
 * [Stacks Project, Tag 0DTG](https://stacks.math.columbia.edu/tag/0DTG)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory Opposite
+open _root_.CategoryTheory Opposite
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
-variable {C : BigFppfSite.{u}} {S : Scheme.{u}} {hS : C.Contains S}
+variable {C : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : C.Contains S}
 
 /-- **A `V`-point of `R` and a `V`-point of `X'` with the same image in `X` are the two
 projections of a `V`-point of `R' = X' ×_X R`.** This is Stacks 02X2 on sections
@@ -167,3 +169,4 @@ theorem exists_baseChangeEvaluationArrow {X X' : AlgebraicSpaces C S hS}
 end AlgebraicGeometry.Space
 
 end
+end Stacks

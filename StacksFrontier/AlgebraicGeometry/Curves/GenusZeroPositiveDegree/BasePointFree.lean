@@ -59,7 +59,7 @@ variable {X : Scheme.{u}}
 
 /-- **Two sections of an `𝒪_X`-module agreeing on the overlap of two opens covering `X` glue
 to a global section.** -/
-theorem exists_glue_of_sup_eq_top (M : X.Modules) {U₁ U₂ : X.Opens} (h : U₁ ⊔ U₂ = ⊤)
+theorem _root_.Stacks.AlgebraicGeometry.exists_glue_of_sup_eq_top (M : X.Modules) {U₁ U₂ : X.Opens} (h : U₁ ⊔ U₂ = ⊤)
     (a : Γ(M, U₁)) (b : Γ(M, U₂))
     (hab : M.presheaf.map (homOfLE (inf_le_left : U₁ ⊓ U₂ ≤ U₁)).op a =
       M.presheaf.map (homOfLE (inf_le_right : U₁ ⊓ U₂ ≤ U₂)).op b) :
@@ -101,17 +101,17 @@ variable {k : Type u} [Field k] {X : Scheme.{u}} (f : X ⟶ Spec (.of k))
 /-- **A global section of an invertible module of positive degree vanishes somewhere.** A
 nowhere vanishing section `s` makes multiplication `𝒪_X ⟶ ℒ` by `s` an isomorphism, and an
 invertible module isomorphic to `𝒪_X` has degree zero. -/
-theorem nvOpen_ne_top_of_invertibleCurveDegree_pos [IsProper f]
+theorem _root_.Stacks.AlgebraicGeometry.nvOpen_ne_top_of_invertibleCurveDegree_pos [IsProper f]
     (hdim : topologicalKrullDim X ≤ 1) (L : X.Modules)
-    [SheafOfModules.IsInvertible X.presheaf X.ringCatSheaf.property L]
-    (hpos : 0 < invertibleCurveDegree k f hdim L) (s : Γ(L, ⊤)) :
+    [Stacks.AlgebraicGeometry.SheafOfModules.IsInvertible X.presheaf X.ringCatSheaf.property L]
+    (hpos : 0 < Stacks.AlgebraicGeometry.invertibleCurveDegree k f hdim L) (s : Γ(L, ⊤)) :
     nvOpen L s ≠ ⊤ := by
   intro htop
   have hlocus : nonvanishingLocus (X := X.toRingedSpace) L (sectionsOfTop L s) = Set.univ := by
-    rw [nonvanishingLocus_sectionsOfTop_eq]
+    rw [Stacks.AlgebraicGeometry.nonvanishingLocus_sectionsOfTop_eq]
     exact congrArg (fun U : X.Opens => (U : Set X)) htop
-  have hiso := isIso_unitHomEquiv_symm_of_nonvanishingLocus_eq_univ L (sectionsOfTop L s) hlocus
-  have h0 := invertibleCurveDegree_eq_zero_of_iso_unit k f hdim L
+  have hiso := Stacks.AlgebraicGeometry.isIso_unitHomEquiv_symm_of_nonvanishingLocus_eq_univ L (sectionsOfTop L s) hlocus
+  have h0 := Stacks.AlgebraicGeometry.invertibleCurveDegree_eq_zero_of_iso_unit k f hdim L
     (asIso (L.unitHomEquiv.symm (sectionsOfTop L s))).symm
   omega
 
@@ -121,27 +121,27 @@ theorem nvOpen_ne_top_of_invertibleCurveDegree_pos [IsProper f]
 a nonzero section `s` of an invertible module on an integral scheme with `H¹(X, 𝒪_X) = 0`. The
 sequence `0 ⟶ 𝒪_X ⟶ ℒ ⟶ i_* i^* ℒ ⟶ 0` of [Stacks, Tag 0C6K] is short exact because `s` is
 regular, and the next term of its long exact cohomology sequence is `H¹(X, 𝒪_X) = 0`. -/
-theorem surjective_unit_app_top_zeroScheme [IsIntegral X]
-    (hH1 : IsZero (cohomologyOverField k f (SheafOfModules.unit X.ringCatSheaf) 1))
-    (L : X.Modules) [SheafOfModules.IsInvertible X.sheaf.obj X.ringCatSheaf.property L]
+theorem _root_.Stacks.AlgebraicGeometry.surjective_unit_app_top_zeroScheme [IsIntegral X]
+    (hH1 : IsZero (Stacks.AlgebraicGeometry.cohomologyOverField k f (SheafOfModules.unit X.ringCatSheaf) 1))
+    (L : X.Modules) [Stacks.AlgebraicGeometry.SheafOfModules.IsInvertible X.sheaf.obj X.ringCatSheaf.property L]
     (sL : L.sections) (hsL : sL.eval (op ⊤) ≠ 0) :
     Function.Surjective (Scheme.Modules.Hom.app ((Scheme.Modules.pullbackPushforwardAdjunction
-      (zeroScheme X L (sL.eval (op ⊤))).subschemeι).unit.app L) ⊤) := by
-  have hreg := isRegularSection_of_eval_top_ne_zero L sL hsL
-  obtain ⟨hfg, hSE⟩ := shortExact_zeroScheme_of_isRegularSection X L sL hreg
-  obtain ⟨d, -, -, hex, -⟩ := exists_cohomologyOverField_longExactSequence k f hSE
+      (Stacks.AlgebraicGeometry.zeroScheme X L (sL.eval (op ⊤))).subschemeι).unit.app L) ⊤) := by
+  have hreg := Stacks.AlgebraicGeometry.isRegularSection_of_eval_top_ne_zero L sL hsL
+  obtain ⟨hfg, hSE⟩ := Stacks.AlgebraicGeometry.shortExact_zeroScheme_of_isRegularSection X L sL hreg
+  obtain ⟨d, -, -, hex, -⟩ := Stacks.AlgebraicGeometry.exists_cohomologyOverField_longExactSequence k f hSE
   intro q
   let g := (Scheme.Modules.pullbackPushforwardAdjunction
-    (zeroScheme X L (sL.eval (op ⊤))).subschemeι).unit.app L
-  let eQ := cohomologyOverFieldZeroLinearIso k f
-    ((Scheme.Modules.pushforward (zeroScheme X L (sL.eval (op ⊤))).subschemeι).obj
-      ((Scheme.Modules.pullback (zeroScheme X L (sL.eval (op ⊤))).subschemeι).obj L))
+    (Stacks.AlgebraicGeometry.zeroScheme X L (sL.eval (op ⊤))).subschemeι).unit.app L
+  let eQ := Stacks.AlgebraicGeometry.cohomologyOverFieldZeroLinearIso k f
+    ((Scheme.Modules.pushforward (Stacks.AlgebraicGeometry.zeroScheme X L (sL.eval (op ⊤))).subschemeι).obj
+      ((Scheme.Modules.pullback (Stacks.AlgebraicGeometry.zeroScheme X L (sL.eval (op ⊤))).subschemeι).obj L))
   have hsub : Subsingleton
-      (cohomologyOverField k f (SheafOfModules.unit X.ringCatSheaf) (0 + 1)) :=
+      (Stacks.AlgebraicGeometry.cohomologyOverField k f (SheafOfModules.unit X.ringCatSheaf) (0 + 1)) :=
     ModuleCat.subsingleton_of_isZero hH1
   obtain ⟨x, hx⟩ := (hex 0 (eQ.inv q)).mp (Subsingleton.elim _ _)
-  refine ⟨(cohomologyOverFieldZeroLinearIso k f L).hom x, ?_⟩
-  have key := cohomologyOverFieldZeroLinearIso_cohomologyOverFieldMap k f g x
+  refine ⟨(Stacks.AlgebraicGeometry.cohomologyOverFieldZeroLinearIso k f L).hom x, ?_⟩
+  have key := Stacks.AlgebraicGeometry.cohomologyOverFieldZeroLinearIso_cohomologyOverFieldMap k f g x
   refine key.symm.trans ?_
   change eQ.hom _ = q
   rw [hx]
@@ -151,7 +151,7 @@ theorem surjective_unit_app_top_zeroScheme [IsIntegral X]
 
 /-- **Every global section of an invertible module is the evaluation of a section `sL`**, whose
 nonvanishing locus is that of the global section. -/
-private theorem exists_sections_eval_eq (L : X.Modules) [Stacks.Ample.IsInvertibleModule X L]
+private theorem _root_.Stacks.AlgebraicGeometry.exists_sections_eval_eq (L : X.Modules) [Stacks.Ample.IsInvertibleModule X L]
     (s : Γ(L, ⊤)) :
     ∃ sL : (Stacks.NonvanishingSpelling.toSheafOfModules X L).sections,
       sL.eval (op ⊤) = s ∧ (nvOpen L s : Set X) = nonvanishingLocus (X := X.toRingedSpace) L sL :=
@@ -167,23 +167,23 @@ With `i : D ⟶ X` the zero scheme of `s`, the restriction `i^* ℒ` is trivial
 (`AlgebraicGeometry.nonempty_pullback_zeroScheme_iso_unit`), and `t` is a lift, along the
 surjection `Γ(X, ℒ) ⟶ Γ(D, i^* ℒ)`, of a nowhere vanishing section of `i^* ℒ`. So `t` vanishes
 at no point of `D`, and `D` is exactly where `s` vanishes. -/
-theorem exists_sup_nvOpen_eq_top [IsProper f] [IsIntegral X]
+theorem _root_.Stacks.AlgebraicGeometry.exists_sup_nvOpen_eq_top [IsProper f] [IsIntegral X]
     (hdim : topologicalKrullDim X ≤ 1)
-    (hH1 : IsZero (cohomologyOverField k f (SheafOfModules.unit X.ringCatSheaf) 1))
+    (hH1 : IsZero (Stacks.AlgebraicGeometry.cohomologyOverField k f (SheafOfModules.unit X.ringCatSheaf) 1))
     (L : X.Modules) [Stacks.Ample.IsInvertibleModule X L] (s : Γ(L, ⊤)) (hs : s ≠ 0) :
     ∃ t : Γ(L, ⊤), nvOpen L s ⊔ nvOpen L t = ⊤ := by
-  have : SheafOfModules.IsInvertible X.sheaf.obj X.ringCatSheaf.property L :=
+  have : Stacks.AlgebraicGeometry.SheafOfModules.IsInvertible X.sheaf.obj X.ringCatSheaf.property L :=
     ‹Stacks.Ample.IsInvertibleModule X L›
-  obtain ⟨sL, hsLs, hnv⟩ := exists_sections_eval_eq L s
+  obtain ⟨sL, hsLs, hnv⟩ := Stacks.AlgebraicGeometry.exists_sections_eval_eq L s
   have hsL : sL.eval (op ⊤) ≠ 0 := hsLs ▸ hs
-  set i := (zeroScheme X L (sL.eval (op ⊤))).subschemeι with hi
-  let D := (zeroScheme X L (sL.eval (op ⊤))).subscheme
-  obtain ⟨e⟩ := nonempty_pullback_zeroScheme_iso_unit k f hdim L sL hsL
+  set i := (Stacks.AlgebraicGeometry.zeroScheme X L (sL.eval (op ⊤))).subschemeι with hi
+  let D := (Stacks.AlgebraicGeometry.zeroScheme X L (sL.eval (op ⊤))).subscheme
+  obtain ⟨e⟩ := Stacks.AlgebraicGeometry.nonempty_pullback_zeroScheme_iso_unit k f hdim L sL hsL
   let one₀ : Γ(SheafOfModules.unit D.ringCatSheaf, ⊤) := (1 : Γ(D, ⊤))
   let q₀ : Γ((Scheme.Modules.pullback i).obj L, ⊤) := e.inv.app ⊤ one₀
-  obtain ⟨t, ht⟩ := surjective_unit_app_top_zeroScheme f hH1 L sL hsL q₀
+  obtain ⟨t, ht⟩ := Stacks.AlgebraicGeometry.surjective_unit_app_top_zeroScheme f hH1 L sL hsL q₀
   refine ⟨t, ?_⟩
-  have hpull : pullbackGlobalSections i L t = q₀ := by
+  have hpull : Stacks.AlgebraicGeometry.pullbackGlobalSections i L t = q₀ := by
     change ((Scheme.Modules.pullback i).obj L).presheaf.map
       (eqToHom (show i ⁻¹ᵁ (⊤ : X.Opens) = ⊤ from rfl)).op
       (Scheme.Modules.Hom.app ((Scheme.Modules.pullbackPushforwardAdjunction i).unit.app L) ⊤
@@ -215,13 +215,13 @@ theorem exists_sup_nvOpen_eq_top [IsProper f] [IsIntegral X]
         show q₀ = e.symm.hom.app ⊤ one₀ from rfl, hc, hunit]
       exact Set.mem_univ z
     exact hz
-  have hs' : (nvOpen L s : Set X) = (zeroScheme X L (sL.eval (op ⊤))).supportSetᶜ := by
-    rw [hnv, nonvanishingLocus_eq_compl_supportSet_zeroScheme L sL hsL]
+  have hs' : (nvOpen L s : Set X) = (Stacks.AlgebraicGeometry.zeroScheme X L (sL.eval (op ⊤))).supportSetᶜ := by
+    rw [hnv, Stacks.AlgebraicGeometry.nonvanishingLocus_eq_compl_supportSet_zeroScheme L sL hsL]
   refine eq_top_iff.mpr fun x _ => ?_
   by_cases hx : x ∈ nvOpen L s
   · exact Opens.mem_sup.mpr (Or.inl hx)
   · refine Opens.mem_sup.mpr (Or.inr ?_)
-    have hxD : x ∈ (zeroScheme X L (sL.eval (op ⊤))).supportSet := by
+    have hxD : x ∈ (Stacks.AlgebraicGeometry.zeroScheme X L (sL.eval (op ⊤))).supportSet := by
       by_contra hc
       exact hx (show x ∈ (nvOpen L s : Set X) by rw [hs']; exact hc)
     have hxr : x ∈ Set.range i := by
@@ -239,25 +239,25 @@ The section of `i_* i^* ℒ` equal to the image of `β` over `V` and to zero ove
 defined, because over `V ∩ X_s` the section `β` is a multiple of `s`; it lifts to a global
 section `σ` of `ℒ`, and `σ|_V - β` is killed by `ℒ ⟶ i_* i^* ℒ`, hence is a multiple of `s` by
 left exactness of sections over `V`. -/
-theorem exists_eq_add_smul_of_sup_nvOpen_eq_top [IsIntegral X]
-    (hH1 : IsZero (cohomologyOverField k f (SheafOfModules.unit X.ringCatSheaf) 1))
+theorem _root_.Stacks.AlgebraicGeometry.exists_eq_add_smul_of_sup_nvOpen_eq_top [IsIntegral X]
+    (hH1 : IsZero (Stacks.AlgebraicGeometry.cohomologyOverField k f (SheafOfModules.unit X.ringCatSheaf) 1))
     (L : X.Modules) [Stacks.Ample.IsInvertibleModule X L] (s : Γ(L, ⊤)) (hs : s ≠ 0)
     (V : X.Opens) (hV : V ⊔ nvOpen L s = ⊤) (β : Γ(L, V)) :
     ∃ (σ : Γ(L, ⊤)) (c : Γ(X, V)), resT V σ = β + c • resT V s := by
-  have : SheafOfModules.IsInvertible X.sheaf.obj X.ringCatSheaf.property L :=
+  have : Stacks.AlgebraicGeometry.SheafOfModules.IsInvertible X.sheaf.obj X.ringCatSheaf.property L :=
     ‹Stacks.Ample.IsInvertibleModule X L›
-  obtain ⟨sL, hsLs, hnv⟩ := exists_sections_eval_eq L s
+  obtain ⟨sL, hsLs, hnv⟩ := Stacks.AlgebraicGeometry.exists_sections_eval_eq L s
   have hsL : sL.eval (op ⊤) ≠ 0 := hsLs ▸ hs
-  have hreg := isRegularSection_of_eval_top_ne_zero L sL hsL
-  obtain ⟨hfg, hSE⟩ := shortExact_zeroScheme_of_isRegularSection X L sL hreg
-  set i := (zeroScheme X L (sL.eval (op ⊤))).subschemeι with hi
+  have hreg := Stacks.AlgebraicGeometry.isRegularSection_of_eval_top_ne_zero L sL hsL
+  obtain ⟨hfg, hSE⟩ := Stacks.AlgebraicGeometry.shortExact_zeroScheme_of_isRegularSection X L sL hreg
+  set i := (Stacks.AlgebraicGeometry.zeroScheme X L (sL.eval (op ⊤))).subschemeι with hi
   set g := (Scheme.Modules.pullbackPushforwardAdjunction i).unit.app L with hg
   set Q := (Scheme.Modules.pushforward i).obj ((Scheme.Modules.pullback i).obj L) with hQ
   -- multiplication by `s` on sections over `W`
   have hφ : ∀ (W : X.Opens) (c : Γ(X, W)),
       Scheme.Modules.Hom.app (L.unitHomEquiv.symm sL) W c = c • resT W s := by
     intro W c
-    have h := Scheme.Modules.unitHomEquiv_symm_app_apply L sL W c
+    have h := Stacks.AlgebraicGeometry.Scheme.Modules.unitHomEquiv_symm_app_apply L sL W c
     rw [hsLs] at h
     exact h
   -- `g` kills multiples of `s`
@@ -274,7 +274,7 @@ theorem exists_eq_add_smul_of_sup_nvOpen_eq_top [IsIntegral X]
     fun h m => (CategoryTheory.congr_fun ((Scheme.Modules.Hom.mapPresheaf g).naturality
       (homOfLE h).op) m).symm
   have hW : V ⊓ nvOpen L s ≤ nvOpen L s := inf_le_right
-  obtain ⟨q, hqV, -⟩ := exists_glue_of_sup_eq_top Q hV (g.app V β) 0 (by
+  obtain ⟨q, hqV, -⟩ := Stacks.AlgebraicGeometry.exists_glue_of_sup_eq_top Q hV (g.app V β) 0 (by
     rw [hnat, map_zero]
     rw [show L.presheaf.map (homOfLE (inf_le_left : V ⊓ nvOpen L s ≤ V)).op β =
         Stacks.ProjectiveFromSections.div s hW
@@ -282,7 +282,7 @@ theorem exists_eq_add_smul_of_sup_nvOpen_eq_top [IsIntegral X]
           resT (V ⊓ nvOpen L s) s from
       (Stacks.ProjectiveFromSections.div_smul s hW _).symm]
     exact hgs _ _)
-  obtain ⟨σ₀, hσ⟩ := surjective_unit_app_top_zeroScheme f hH1 L sL hsL q
+  obtain ⟨σ₀, hσ⟩ := Stacks.AlgebraicGeometry.surjective_unit_app_top_zeroScheme f hH1 L sL hsL q
   let σ : Γ(L, ⊤) := σ₀
   have hker : g.app V (resT V σ - β) = 0 := by
     rw [map_sub, resT, ← hnat, hσ, hqV, sub_self]

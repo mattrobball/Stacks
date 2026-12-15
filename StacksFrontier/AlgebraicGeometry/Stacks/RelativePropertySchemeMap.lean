@@ -67,15 +67,17 @@ do to it.
 * [Stacks Project, Tag 04XB](https://stacks.math.columbia.edu/tag/04XB)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 universe u v w t
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **The morphism of representing presheaves of Stacks 04SW for a morphism of the site.** The
 1-morphism `AlgebraicGeometry.Stack.schemeFibredCategoryMap` induced by `g : U ⟶ V` induces, under
@@ -87,8 +89,8 @@ morphism — to that morphism composed with `g`. -/
 theorem representingMap_schemeFibredCategoryMap {U V : BigFppfOver B S hS} (g : U ⟶ V) :
     representingMap B S hS (schemeFibredCategory B S hS U) (schemeFibredCategory B S hS V)
         (yoneda.obj U) (yoneda.obj V)
-        (PresheafOfCategories.sliceElementsEquivalenceOver U)
-        (PresheafOfCategories.sliceElementsEquivalenceOver V)
+        (CategoryTheory.PresheafOfCategories.sliceElementsEquivalenceOver U)
+        (CategoryTheory.PresheafOfCategories.sliceElementsEquivalenceOver V)
         (schemeFibredCategoryMap B S hS g) = yoneda.map g := by
   refine morphismSpaceEquiv_eq_of_sectionOfObj B S hS _ _ _ _ _ _ _ _ (fun z W hz => ?_)
   cases hz
@@ -130,8 +132,8 @@ theorem hasRelativeProperty_schemeFibredCategoryMap
     (isRepresentableByAlgebraicSpaces_schemeFibredCategoryMap B S hS g)
     (yoneda.obj U) (yoneda.obj V)
     (isAlgebraicSpace_yoneda B S hS U) (isAlgebraicSpace_yoneda B S hS V)
-    (PresheafOfCategories.sliceElementsEquivalenceOver U)
-    (PresheafOfCategories.sliceElementsEquivalenceOver V)).2 ?_
+    (CategoryTheory.PresheafOfCategories.sliceElementsEquivalenceOver U)
+    (CategoryTheory.PresheafOfCategories.sliceElementsEquivalenceOver V)).2 ?_
   rw [representingMap_schemeFibredCategoryMap]
   exact hg
 
@@ -148,7 +150,7 @@ used beyond the two that naming the relative property requires, and the smooth c
 theorem hasRelativeProperty_congr_twoIso
     (P : MorphismProperty (AlgebraicSpaces B S hS)) [P.IsStableUnderBaseChange]
     [P.IsLocalAtTarget (Space.Topology.fppf.precoverage.{u, t} B S hS)]
-    {𝒳 𝒴 : CatFiberedInGroupoids.{u, v, u + 1, w} (BigFppfOver B S hS)} {f g : 𝒳 ⟶ 𝒴}
+    {𝒳 𝒴 : CategoryTheory.CatFiberedInGroupoids.{u, v, u + 1, w} (BigFppfOver B S hS)} {f g : 𝒳 ⟶ 𝒴}
     (e : f ≅ g)
     (hf : IsRepresentableByAlgebraicSpaces B S hS f.hom)
     (hg : IsRepresentableByAlgebraicSpaces B S hS g.hom)
@@ -164,3 +166,4 @@ theorem hasRelativeProperty_congr_twoIso
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

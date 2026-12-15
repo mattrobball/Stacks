@@ -40,14 +40,15 @@ assumption (5)(a), through the identification of `T_x(M)` with the lift classes 
 
 @[expose] public noncomputable section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits
+namespace Stacks
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u v w
 
 namespace Deformation.Artin
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
-  {X : Type v} [Category.{w} X] {p : X ⥤ BigFppfOver B S hS} {hp : p.IsFiberedInGroupoids}
+variable {B : AlgebraicGeometry.BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+  {X : Type v} [Category.{w} X] {p : X ⥤ AlgebraicGeometry.BigFppfOver B S hS} {hp : (CategoryTheory.Functor.IsFiberedInGroupoids p)}
 
 variable (B S hS p hp) in
 /-- **Assumption (5)(a) of Stacks 0CYF.** For every object `x` over the spectrum of an
@@ -111,18 +112,18 @@ public abbrev affineObject (x : X) (hx : p.obj x = algebraOver A B S hS toS hA)
 
 /-- `x` lifts across the deformation situation `(D → A)` exactly when it has a lift class over
 `D`. -/
-public theorem hasLift_situation_iff (hp : p.IsFiberedInGroupoids) (x : X)
+public theorem hasLift_situation_iff (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p)) (x : X)
     (hx : p.obj x = algebraOver A B S hS toS hA) (hU : MapsIntoAffineOpen S toS)
     (D : AugmentedSiteRing A B S hS toS hA) (hsurj : Function.Surjective D.aug)
     (hsq : RingHom.ker D.aug ^ 2 = ⊥) :
     AffineObject.HasLift hp (affineObject x hx hU) (situation D hsurj hsq) ↔
       Nonempty (classes p x hx D) := by
   let : p.IsFibered := hp.isFibered
-  let c := Functor.chosenPullbacks p
+  let c := CategoryTheory.Functor.chosenPullbacks p
   let x₀ : p.Fiber (algebraOver A B S hS toS hA) := ⟨x, hx⟩
   constructor
   · rintro ⟨x', ⟨e⟩⟩
-    let t : Functor.IsoFiber (c.pullbackFunctor D.arrow) x₀ :=
+    let t : CategoryTheory.Functor.IsoFiber (c.pullbackFunctor D.arrow) x₀ :=
       ⟨CostructuredArrow.mk e.hom, show IsIso e.hom from inferInstance⟩
     exact ⟨Quotient.mk _ (isoFiberToUnderObj p c D.arrow x₀ t)⟩
   · rintro ⟨z⟩
@@ -359,3 +360,4 @@ public theorem isSquareZeroTowerEffectiveOnClasses_of_obstructionTheory
     hRS hT O hO hU b hb
 
 end Deformation.Artin
+end Stacks

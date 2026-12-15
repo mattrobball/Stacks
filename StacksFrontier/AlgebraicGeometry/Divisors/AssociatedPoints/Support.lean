@@ -42,11 +42,13 @@ not performed at `instances` transparency.
 
 @[expose] public section
 
+namespace Stacks
 open CategoryTheory TopologicalSpace Opposite
 
 universe u
 
 namespace SheafOfModules
+open scoped _root_.SheafOfModules
 
 /-- The support of a categorical sheaf of modules agrees with the support of the module sheaf
 it determines: both are read off the same underlying `Ab`-valued presheaf. -/
@@ -159,3 +161,4 @@ lemma isClosed_supp {X : TopCat.{u}} {R : TopCat.Sheaf RingCat.{u} X}
   simpa only [Set.mem_compl_iff, supp, Set.mem_ofPred_eq, not_exists, not_not] using hy
 
 end SheafOfModules
+end Stacks

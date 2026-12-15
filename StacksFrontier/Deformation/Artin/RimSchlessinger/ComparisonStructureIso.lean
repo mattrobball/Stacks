@@ -47,9 +47,10 @@ consumer that does not set them cannot see through.
 * [Stacks Project, Tag 07Y8](https://stacks.math.columbia.edu/tag/07Y8)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Functor CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Functor CategoryTheory.Limits
 
 universe u v w
 
@@ -63,7 +64,7 @@ attribute [local implicit_reducible] CategoryTheory.Functor.Fiber
   CategoryTheory.Limits.CategoricalPullback.π₂
 
 variable {C : Type u} [Category.{v} C] {X : Type w} [Category X]
-variable (p : X ⥤ C) (c : p.ChoiceOfPullbacks)
+variable (p : X ⥤ C) (c : (CategoryTheory.Functor.ChoiceOfPullbacks p))
 
 /-- Transporting a chosen pullback along an equality of the morphism it is taken along is
 compatible with the chosen cartesian lifts: the transport followed by the lift of the second
@@ -94,8 +95,8 @@ public theorem fiberSquareComparison_obj_iso_hom_fac {U V W Z : C} (f : U ⟶ V)
         c.map g (c.obj j z) ≫ c.map j z =
       c.map f (c.obj i z) ≫ c.map i z := by
   rw [fiberSquareComparison_obj_iso_hom, Functor.map_comp, Functor.map_comp, Category.assoc,
-    Category.assoc, ChoiceOfPullbacks.objCompIso_hom_fac, eqToIso_pullbackFunctor_app_fac p c h,
-    ← ChoiceOfPullbacks.objCompIso_hom_fac c f i z, ← Category.assoc, ← Functor.map_comp]
+    Category.assoc, CategoryTheory.Functor.ChoiceOfPullbacks.objCompIso_hom_fac, eqToIso_pullbackFunctor_app_fac p c h,
+    ← CategoryTheory.Functor.ChoiceOfPullbacks.objCompIso_hom_fac c f i z, ← Category.assoc, ← Functor.map_comp]
   simp
 
 /-- **The structure isomorphism of the value of the comparison at an object, for the canonical
@@ -103,23 +104,24 @@ choice of pullbacks.** Both contractions of the iterated chosen pullbacks are ta
 named morphism `f ≫ i`, so no transport along the commutativity of the square appears. -/
 public theorem fiberSquareComparison_chosenPullbacks_obj_iso_hom [p.IsFibered] {U V W Z : C}
     (f : U ⟶ V) (g : U ⟶ W) (i : V ⟶ Z) (j : W ⟶ Z) (h : f ≫ i = g ≫ j) (z : p.Fiber Z) :
-    ((fiberSquareComparison p (chosenPullbacks p) f g i j h).obj z).iso.hom =
-      (pullbackFiberCompIso' z i f (f ≫ i) rfl).hom ≫
-        (pullbackFiberCompIso' z j g (f ≫ i) h.symm).inv := by
-  refine fiber_hom_ext_of_cartesian (g ≫ j)
-    (IsPreFibered.pullbackMap (pullbackFiber p z j).property g ≫
+    ((fiberSquareComparison p (CategoryTheory.Functor.chosenPullbacks p) f g i j h).obj z).iso.hom =
+      (CategoryTheory.Functor.pullbackFiberCompIso' z i f (f ≫ i) rfl).hom ≫
+        (CategoryTheory.Functor.pullbackFiberCompIso' z j g (f ≫ i) h.symm).inv := by
+  refine CategoryTheory.Functor.fiber_hom_ext_of_cartesian (g ≫ j)
+    (IsPreFibered.pullbackMap (CategoryTheory.Functor.pullbackFiber p z j).property g ≫
         IsPreFibered.pullbackMap z.property j)
-    (isCartesian_pullbackMap_comp_pullbackMap z j g (g ≫ j) rfl) _ _ ?_
-  have hcontract : Fiber.fiberInclusion.map ((pullbackFiberCompIso' z i f (f ≫ i) rfl).hom ≫
-        (pullbackFiberCompIso' z j g (f ≫ i) h.symm).inv) ≫
-        IsPreFibered.pullbackMap (pullbackFiber p z
+    (CategoryTheory.Functor.isCartesian_pullbackMap_comp_pullbackMap z j g (g ≫ j) rfl) _ _ ?_
+  have hcontract : Fiber.fiberInclusion.map ((CategoryTheory.Functor.pullbackFiberCompIso' z i f (f ≫ i) rfl).hom ≫
+        (CategoryTheory.Functor.pullbackFiberCompIso' z j g (f ≫ i) h.symm).inv) ≫
+        IsPreFibered.pullbackMap (CategoryTheory.Functor.pullbackFiber p z
             j).property g ≫ IsPreFibered.pullbackMap z.property j =
-      IsPreFibered.pullbackMap (pullbackFiber p z
+      IsPreFibered.pullbackMap (CategoryTheory.Functor.pullbackFiber p z
           i).property f ≫ IsPreFibered.pullbackMap z.property i := by
     simp
-  exact (fiberSquareComparison_obj_iso_hom_fac p (chosenPullbacks p) f g i j h z).trans
+  exact (fiberSquareComparison_obj_iso_hom_fac p (CategoryTheory.Functor.chosenPullbacks p) f g i j h z).trans
     hcontract.symm
 
 end Deformation.Artin
 
 end
+end Stacks

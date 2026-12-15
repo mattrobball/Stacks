@@ -90,8 +90,8 @@ theorem exists_isColimit_cofan_of_iso {M N : _root_.SheafOfModules.{w} R} (e : M
 /-- **Finite freeness is invariant under isomorphism of sheaves of modules.**  This is the
 condition of Stacks 03DE (2). -/
 theorem isFiniteFree_of_iso {M N : _root_.SheafOfModules.{m} R} (e : M ≅ N)
-    (h : _root_.SheafOfModules.IsFiniteFree R M) :
-    _root_.SheafOfModules.IsFiniteFree R N := by
+    (h : IsFiniteFree R M) :
+    IsFiniteFree R N := by
   obtain ⟨n, P, ι, hc, φ, hφ⟩ := h
   refine ⟨n, P, ι, hc, fun U ↦ (φ U).trans (isoSectionsLinearEquiv e U), fun {U V} f x ↦ ?_⟩
   change isoSectionsLinearEquiv e V (φ V (P.val.map f x)) =
@@ -102,7 +102,7 @@ theorem isFiniteFree_of_iso {M N : _root_.SheafOfModules.{m} R} (e : M ≅ N)
 /-- **Local freeness is invariant under isomorphism of sheaves of modules.**  This is the
 condition of Stacks 03DL (1). -/
 theorem isLocallyFreeOnSite_of_iso {M N : _root_.SheafOfModules.{w} R} (e : M ≅ N)
-    (hM : M.IsLocallyFreeOnSite) : N.IsLocallyFreeOnSite := fun U ↦ by
+    (hM : (IsLocallyFreeOnSite M)) : (IsLocallyFreeOnSite N) := fun U ↦ by
   obtain ⟨I, V, f, hf, hV⟩ := hM U
   exact ⟨I, V, f, hf, fun i ↦ exists_isColimit_cofan_of_iso
     ((_root_.SheafOfModules.overFunctor R (V i)).mapIso e) (hV i)⟩
@@ -110,7 +110,7 @@ theorem isLocallyFreeOnSite_of_iso {M N : _root_.SheafOfModules.{w} R} (e : M �
 /-- **Finite local freeness is invariant under isomorphism of sheaves of modules.**  This is the
 condition of Stacks 03DL (2). -/
 theorem isFiniteLocallyFreeOnSite_of_iso {M N : _root_.SheafOfModules.{m} R} (e : M ≅ N)
-    (hM : M.IsFiniteLocallyFreeOnSite) : N.IsFiniteLocallyFreeOnSite := fun U ↦ by
+    (hM : (IsFiniteLocallyFreeOnSite M)) : (IsFiniteLocallyFreeOnSite N) := fun U ↦ by
   obtain ⟨I, V, f, hf, hV⟩ := hM U
   exact ⟨I, V, f, hf, fun i ↦ isFiniteFree_of_iso
     ((_root_.SheafOfModules.overFunctor R (V i)).mapIso e) (hV i)⟩
@@ -123,7 +123,7 @@ variable [∀ U : C, HasWeakSheafify (J.over U) AddCommGrpCat.{w}]
 /-- **Local generation by sections is invariant under isomorphism of sheaves of modules.**  This
 is the condition of Stacks 03DL (3). -/
 theorem isLocallyGeneratedBySectionsOnSite_of_iso {M N : _root_.SheafOfModules.{w} R} (e : M ≅ N)
-    (hM : M.IsLocallyGeneratedBySectionsOnSite) : N.IsLocallyGeneratedBySectionsOnSite :=
+    (hM : (IsLocallyGeneratedBySectionsOnSite M)) : (IsLocallyGeneratedBySectionsOnSite N) :=
   fun U ↦ by
     obtain ⟨I, V, hcov, hV⟩ := hM U
     exact ⟨I, V, hcov, fun i ↦ (hV i).map (_root_.SheafOfModules.GeneratingSections.equivOfIso

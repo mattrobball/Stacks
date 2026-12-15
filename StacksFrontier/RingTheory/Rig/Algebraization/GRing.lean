@@ -37,14 +37,15 @@ The henselization is the canonical algebra `henselization C (I.map (algebraMap A
 * [Stacks Project, Tag 0GAS](https://stacks.math.columbia.edu/tag/0GAS)
 -/
 
+namespace Stacks
 @[expose] public section
 
 namespace Rig
 
 section
 
-open CategoryTheory CategoryTheory.Limits
-open scoped TensorProduct
+open _root_.CategoryTheory CategoryTheory.Limits
+open scoped _root_.TensorProduct
 
 universe u v w
 
@@ -692,3 +693,4 @@ end
 end Rig
 
 end
+end Stacks

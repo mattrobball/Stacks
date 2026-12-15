@@ -64,18 +64,20 @@ is `E_{n + 1}` in the numbering by positive integers.
 * [Stacks Project, Tag 087W](https://stacks.math.columbia.edu/tag/087W)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsLocallyBijective
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     (F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u) (hF : IsAlgebraicSpace B S hS F)
     (𝓘 : (SheafOfModules.unit
       ((Stacks.SheafOfModules.Tensor.ringSheaf (smallEtaleRingedSite B S hS F hF).O))).Submodule)
@@ -182,7 +184,7 @@ exactly when it is a section of that submodule. -/
 theorem cokernel_π_app_eq_zero_iff {M : Modules.{u, u} B S hS F hF} (P : M.Submodule)
     (X : (SmallEtale B S hS F)ᵒᵖ) (s : M.val.obj X) :
     (cokernel.π P.ι).val.app X s = 0 ↔ s ∈ P.obj X := by
-  let T := SheafOfModules.evaluation
+  let T := _root_.SheafOfModules.evaluation
     ((Stacks.SheafOfModules.Tensor.ringSheaf (smallEtaleRingedSite B S hS F hF).O)) X
   let _ : T.PreservesZeroMorphisms := ⟨by intros; rfl⟩
   let _ : PreservesFiniteLimits T :=
@@ -493,3 +495,4 @@ theorem epi_iff_epi_app_zero {E E' : CoherentAdicSystems B S hS F hF 𝓘} (f : 
 end AlgebraicGeometry.Space
 
 end
+end Stacks

@@ -37,13 +37,15 @@ Stacks 07VR, the input through which Stacks 0874 factors `φ`.  That input is
 
 @[expose] public section
 
-open CategoryTheory
+namespace Stacks
+open _root_.CategoryTheory
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-- **Stacks 087B.**  Let `X` be a quasi-compact and quasi-separated algebraic space over `S`,
 let `φ : W ⟶ X` be a quasi-compact separated étale morphism, let `U ⊆ X` be a quasi-compact
@@ -85,3 +87,4 @@ theorem exists_isFiniteTypeQuasicoherentIdeal_disjoint_pullbackIdealSubsheaf_eq_
     hXqc hXqs φ hφqc hφsep hφet U hU hUqc I hI hIU
 
 end AlgebraicGeometry.Space
+end Stacks

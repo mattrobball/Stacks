@@ -58,7 +58,7 @@ that difference off the standard t-structure.
 -- This file uses the locally small derived-category models below, which are not
 -- global instances (see `StacksFrontier.Homology.DerivedCategory.LocallySmall`):
 -- `D(𝒪_X)` for a scheme.
-attribute [local instance] AlgebraicGeometry.Scheme.Modules.hasDerivedCategory
+attribute [local instance] Stacks.AlgebraicGeometry.Scheme.Modules.hasDerivedCategory
 
 @[expose] public noncomputable section
 
@@ -200,8 +200,8 @@ theorem not_nonempty_iso_twistedInverseImage_baseChange_obj :
 
 /-- The blowup morphism is perfect: it is of finite type over the regular scheme `𝐀²_k`
 ([Stacks, Tag 068B]). -/
-theorem perfect_f : Perfect (f k) :=
-  perfect_of_isRegular (f k) (Stacks.isRegular_spec_of_isRegularRing (A k))
+theorem perfect_f : AlgebraicGeometry.Perfect (f k) :=
+  AlgebraicGeometry.perfect_of_isRegular (f k) (Stacks.isRegular_spec_of_isRegularRing (A k))
 
 /-- The origin is a closed point of `𝐀²_k`. -/
 instance : IsClosedImmersion (g k) :=
@@ -210,16 +210,16 @@ instance : IsClosedImmersion (g k) :=
 
 /-- The origin `Spec k ⟶ 𝐀²_k` is perfect: it is of finite type over the regular scheme `𝐀²_k`
 ([Stacks, Tag 068B]). -/
-theorem perfect_g : Perfect (g k) :=
-  perfect_of_isRegular (g k) (Stacks.isRegular_spec_of_isRegularRing (A k))
+theorem perfect_g : AlgebraicGeometry.Perfect (g k) :=
+  AlgebraicGeometry.perfect_of_isRegular (g k) (Stacks.isRegular_spec_of_isRegularRing (A k))
 
 /-- **The blowup and the origin are not Tor independent.** Otherwise the base change map of
 [Stacks, Tag 0AA6] would be an isomorphism by [Stacks, Tag 0BZG], `f` being perfect and proper
 and all schemes Noetherian, contradicting
 `Stacks.Duality.BlowupBaseChange.not_nonempty_iso_twistedInverseImage_baseChange_obj`. -/
-theorem not_torIndependent : ¬ TorIndependent (f k) (g k) := by
+theorem not_torIndependent : ¬ AlgebraicGeometry.TorIndependent (f k) (g k) := by
   intro hTor
-  have : IsNoetherian (blowup k) := isNoetherian_of_isProper (f k)
+  have : AlgebraicGeometry.IsNoetherian (blowup k) := isNoetherian_of_isProper (f k)
   have := perfect_f k
   have := isIso_torIndependentTwistedInverseImageBaseChange_app_of_perfect (isPullback k) hTor
     (structureSheaf k)
@@ -236,8 +236,8 @@ is perfect, the square is cartesian, `f` and `g` are not Tor independent, and no
 `L(g')^* a(𝒪_Y) ⟶ a'(Lg^* 𝒪_Y)` — in particular no base change map — is an isomorphism. -/
 @[stacks 0AAC]
 theorem baseChange_example :
-    IsProper (f k) ∧ Perfect (f k) ∧ Perfect (g k) ∧
-      IsPullback (g' k) (projToSpecCoeff k 1) (f k) (g k) ∧ ¬ TorIndependent (f k) (g k) ∧
+    IsProper (f k) ∧ AlgebraicGeometry.Perfect (f k) ∧ AlgebraicGeometry.Perfect (g k) ∧
+      IsPullback (g' k) (projToSpecCoeff k 1) (f k) (g k) ∧ ¬ AlgebraicGeometry.TorIndependent (f k) (g k) ∧
       ∀ φ : (twistedInverseImage (f k)
           (isQuasicoherent_homology_derivedPushforward_of_qcqs (f k)) ⋙
             quasiCoherentDerivedPullback' (g' k)).obj (structureSheaf k) ⟶

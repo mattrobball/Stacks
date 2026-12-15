@@ -24,9 +24,10 @@ identifications of the morphisms of topoi `a_n` and `a` of Stacks 0D70 with thos
 * [Stacks Project, Tag 0D8B](https://stacks.math.columbia.edu/tag/0D8B)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
@@ -37,7 +38,7 @@ namespace SimplicialSemiRepresentable
 open SemiRepresentable
 
 variable {C : Type u} [SmallCategory C] (J : GrothendieckTopology C)
-  (K : SimplicialObject (FormalCoproduct.{u} C)) [J.IsStacksSite]
+  (K : SimplicialObject (FormalCoproduct.{u} C)) [(CategoryTheory.GrothendieckTopology.IsStacksSite J)]
 
 /-- **Stacks 0D8B.** For an arbitrary site, the functor underlying the augmentation
 `CategoryTheory.SimplicialSemiRepresentable.stableAugmentation` is the degree-zero localization
@@ -72,3 +73,4 @@ end SimplicialSemiRepresentable
 end CategoryTheory
 
 end
+end Stacks

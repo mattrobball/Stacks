@@ -432,7 +432,7 @@ private theorem hasUnitPresentation_of_isFiniteLocallyFree (hX : X.IsQuasiAffine
     (hF : AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFree.{u, u, u}
       (R := X.ringCatSheaf) F.obj) :
     HasUnitPresentation (coherentObj F) := by
-  have : _root_.SheafOfModules.IsCoherent F.obj := F.property
+  have : Root.SheafOfModules.IsCoherent F.obj := F.property
   have hqcft :=
     Stacks.AlgebraicGeometry.CoherentKernel.isQuasicoherent_isFiniteType_of_isFiniteLocallyFree
       (h := hF) F.obj
@@ -465,7 +465,7 @@ public theorem isIso_globalSectionsToLimit_of_isFiniteLocallyFree (hX : X.IsQuas
     (dualCoherentModule F hF) (unitCoherentModule X)).1 hbij
   have hrefl : Stacks.AlgebraicGeometry.ReflexiveModules.IsReflexive F.obj :=
     Stacks.FundamentalGroup.ExtendedEtale.isReflexive_of_isFiniteLocallyFree F.obj
-      ((Scheme.Modules.isFiniteLocallyFree_iff F.obj).2 hF)
+      ((AlgebraicGeometry.Scheme.Modules.isFiniteLocallyFree_iff F.obj).2 hF)
   have e : F.obj ≅
       (internalHomCoherent X (dualCoherentModule F hF) (unitCoherentModule X)).obj :=
     @asIso _ _ _ _ (Stacks.AlgebraicGeometry.ReflexiveModules.toDoubleDual F.obj) hrefl

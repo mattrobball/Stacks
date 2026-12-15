@@ -38,6 +38,7 @@ results.
 * [Stacks Project, Tag 0H3J](https://stacks.math.columbia.edu/tag/0H3J)
 -/
 
+namespace Stacks
 @[expose] public section
 
 open CategoryTheory
@@ -45,6 +46,7 @@ open CategoryTheory
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- Two ring maps to a field out of the target of a universal homeomorphism of spectra agree
 as soon as they agree on the source. -/
@@ -52,22 +54,22 @@ public lemma ringHom_eq_of_universalHomeomorphism
     {A C K : Type u} [CommRing A] [CommRing C] [Field K]
     (f : A →+* C)
     (h : UniversalHomeomorphism
-      (Scheme.Spec.map (CommRingCat.ofHom f).op))
+      (AlgebraicGeometry.Scheme.Spec.map (CommRingCat.ofHom f).op))
     (φ ψ : C →+* K) (hA : ∀ a, φ (f a) = ψ (f a)) : φ = ψ := by
-  let q := Scheme.Spec.map (CommRingCat.ofHom f).op
-  have hUI : UniversallyInjective q :=
+  let q := AlgebraicGeometry.Scheme.Spec.map (CommRingCat.ofHom f).op
+  have hUI : AlgebraicGeometry.UniversallyInjective q :=
     (universalHomeomorphism_iff_integral_universallyInjective_surjective q).mp h |>.2.1
-  have huniq := ((tfae_universallyInjective q).out 1 2).mp hUI
-  let φS : Spec (CommRingCat.of K) ⟶ Spec (CommRingCat.of C) :=
-    (Spec.homEquiv).symm (CommRingCat.ofHom φ)
-  let ψS : Spec (CommRingCat.of K) ⟶ Spec (CommRingCat.of C) :=
-    (Spec.homEquiv).symm (CommRingCat.ofHom ψ)
-  have hcompRing : Spec.homEquiv (φS ≫ q) = Spec.homEquiv (ψS ≫ q) := by
+  have huniq := ((AlgebraicGeometry.tfae_universallyInjective q).out 1 2).mp hUI
+  let φS : AlgebraicGeometry.Spec (CommRingCat.of K) ⟶ AlgebraicGeometry.Spec (CommRingCat.of C) :=
+    (AlgebraicGeometry.Spec.homEquiv).symm (CommRingCat.ofHom φ)
+  let ψS : AlgebraicGeometry.Spec (CommRingCat.of K) ⟶ AlgebraicGeometry.Spec (CommRingCat.of C) :=
+    (AlgebraicGeometry.Spec.homEquiv).symm (CommRingCat.ofHom ψ)
+  have hcompRing : AlgebraicGeometry.Spec.homEquiv (φS ≫ q) = AlgebraicGeometry.Spec.homEquiv (ψS ≫ q) := by
     ext a
-    simpa [Spec.homEquiv, φS, ψS, q] using hA a
-  have hS : φS = ψS := huniq K (Spec.homEquiv.injective hcompRing)
+    simpa [AlgebraicGeometry.Spec.homEquiv, φS, ψS, q] using hA a
+  have hS : φS = ψS := huniq K (AlgebraicGeometry.Spec.homEquiv.injective hcompRing)
   have hring : CommRingCat.ofHom φ = CommRingCat.ofHom ψ := by
-    simpa [φS, ψS] using congrArg Spec.homEquiv hS
+    simpa [φS, ψS] using congrArg AlgebraicGeometry.Spec.homEquiv hS
   exact congrArg CommRingCat.Hom.hom hring
 
 /-- A ring map through which any two maps to a field factor uniquely has universally
@@ -76,35 +78,35 @@ public lemma universallyInjective_specMap_of_ringHom_unique
     {A C : Type u} [CommRing A] [CommRing C] (f : A →+* C)
     (hunique : ∀ (K : Type u) [Field K] (φ ψ : C →+* K),
       φ.comp f = ψ.comp f → φ = ψ) :
-    UniversallyInjective (Scheme.Spec.map (CommRingCat.ofHom f).op) := by
-  let q := Scheme.Spec.map (CommRingCat.ofHom f).op
-  apply ((tfae_universallyInjective q).out 1 2).mpr
+    AlgebraicGeometry.UniversallyInjective (AlgebraicGeometry.Scheme.Spec.map (CommRingCat.ofHom f).op) := by
+  let q := AlgebraicGeometry.Scheme.Spec.map (CommRingCat.ofHom f).op
+  apply ((AlgebraicGeometry.tfae_universallyInjective q).out 1 2).mpr
   intro K _ φ ψ hcomp
-  have hcompRing := congrArg CommRingCat.Hom.hom (congrArg Spec.homEquiv hcomp)
-  have hring : (Spec.preimage φ).hom.comp f = (Spec.preimage ψ).hom.comp f := by
-    simpa [q, Spec.homEquiv, Spec.preimage_comp, CommRingCat.hom_comp] using hcompRing
-  exact Spec.homEquiv.injective (CommRingCat.hom_ext_iff.mpr (hunique K _ _ hring))
+  have hcompRing := congrArg CommRingCat.Hom.hom (congrArg AlgebraicGeometry.Spec.homEquiv hcomp)
+  have hring : (AlgebraicGeometry.Spec.preimage φ).hom.comp f = (AlgebraicGeometry.Spec.preimage ψ).hom.comp f := by
+    simpa [q, AlgebraicGeometry.Spec.homEquiv, AlgebraicGeometry.Spec.preimage_comp, CommRingCat.hom_comp] using hcompRing
+  exact AlgebraicGeometry.Spec.homEquiv.injective (CommRingCat.hom_ext_iff.mpr (hunique K _ _ hring))
 
 /-- An algebra whose spectrum map is a universal homeomorphism is integral. -/
 private lemma algebraIsIntegral_of_universalHomeomorphism
     {A C : Type u} [CommRing A] [CommRing C] [Algebra A C]
     (h : UniversalHomeomorphism
-      (Scheme.Spec.map (CommRingCat.ofHom (algebraMap A C)).op)) :
+      (AlgebraicGeometry.Scheme.Spec.map (CommRingCat.ofHom (algebraMap A C)).op)) :
     Algebra.IsIntegral A C :=
-  algebraMap_isIntegral_iff.mp (IsIntegralHom.SpecMap_iff.mp
+  algebraMap_isIntegral_iff.mp (AlgebraicGeometry.IsIntegralHom.SpecMap_iff.mp
     ((universalHomeomorphism_iff_integral_universallyInjective_surjective _).mp h).1)
 
 /-- An integral algebra map whose kernel consists of nilpotents has surjective spectrum
 map. -/
 public lemma specMap_surjective_of_integral_of_ker_le_nilradical
     {A C : Type u} [CommRing A] [CommRing C] [Algebra A C]
-    (hi : IsIntegralHom
-      (Scheme.Spec.map (CommRingCat.ofHom (algebraMap A C)).op))
+    (hi : AlgebraicGeometry.IsIntegralHom
+      (AlgebraicGeometry.Scheme.Spec.map (CommRingCat.ofHom (algebraMap A C)).op))
     (hker : RingHom.ker (algebraMap A C) ≤ nilradical A) :
     Function.Surjective
-      (Scheme.Spec.map (CommRingCat.ofHom (algebraMap A C)).op) := by
+      (AlgebraicGeometry.Scheme.Spec.map (CommRingCat.ofHom (algebraMap A C)).op) := by
   have : Algebra.IsIntegral A C := algebraMap_isIntegral_iff.mp <|
-    IsIntegralHom.SpecMap_iff.mp hi
+    AlgebraicGeometry.IsIntegralHom.SpecMap_iff.mp hi
   change Function.Surjective (PrimeSpectrum.comap (algebraMap A C))
   intro p
   have : p.asIdeal.IsPrime := p.isPrime
@@ -120,21 +122,21 @@ universal homeomorphism. -/
 @[ega "IV 18.12.11" "special case"]
 public lemma universalHomeomorphism_of_integral_universallyInjective_surjective
     {A C : Type u} [CommRing A] [CommRing C] [Algebra A C]
-    (hi : IsIntegralHom
-      (Scheme.Spec.map (CommRingCat.ofHom (algebraMap A C)).op))
-    (hUI : UniversallyInjective
-      (Scheme.Spec.map (CommRingCat.ofHom (algebraMap A C)).op))
+    (hi : AlgebraicGeometry.IsIntegralHom
+      (AlgebraicGeometry.Scheme.Spec.map (CommRingCat.ofHom (algebraMap A C)).op))
+    (hUI : AlgebraicGeometry.UniversallyInjective
+      (AlgebraicGeometry.Scheme.Spec.map (CommRingCat.ofHom (algebraMap A C)).op))
     (hsurj : Function.Surjective
-      (Scheme.Spec.map (CommRingCat.ofHom (algebraMap A C)).op)) :
+      (AlgebraicGeometry.Scheme.Spec.map (CommRingCat.ofHom (algebraMap A C)).op)) :
     UniversalHomeomorphism
-      (Scheme.Spec.map (CommRingCat.ofHom (algebraMap A C)).op) :=
+      (AlgebraicGeometry.Scheme.Spec.map (CommRingCat.ofHom (algebraMap A C)).op) :=
   (universalHomeomorphism_iff_integral_universallyInjective_surjective _).mpr
-    ⟨hi, hUI, (surjective_iff _).2 hsurj⟩
+    ⟨hi, hUI, (AlgebraicGeometry.surjective_iff _).2 hsurj⟩
 
 /-- A dominant spectrum map comes from an algebra map whose kernel consists of nilpotents. -/
 private lemma dominant_algebraMap_kernel_le_nilradical
     {A B : Type u} [CommRing A] [CommRing B] [Algebra A B]
-    (hB : IsDominant (Scheme.Spec.map (CommRingCat.ofHom (algebraMap A B)).op)) :
+    (hB : AlgebraicGeometry.IsDominant (AlgebraicGeometry.Scheme.Spec.map (CommRingCat.ofHom (algebraMap A B)).op)) :
     RingHom.ker (algebraMap A B) ≤ nilradical A :=
   (PrimeSpectrum.denseRange_comap_iff_ker_le_nilRadical
     (algebraMap A B)).mp (by exact hB.denseRange)
@@ -159,9 +161,9 @@ private lemma universalHomeomorphism_of_isIntegral_of_unique
       φ.comp (algebraMap A C) = ψ.comp (algebraMap A C) → φ = ψ)
     (hkerB : RingHom.ker (algebraMap A B) ≤ nilradical A) :
     UniversalHomeomorphism
-      (Scheme.Spec.map (CommRingCat.ofHom (algebraMap A C)).op) := by
-  have hIntSpec : IsIntegralHom (Scheme.Spec.map (CommRingCat.ofHom (algebraMap A C)).op) :=
-    IsIntegralHom.SpecMap_iff.mpr (algebraMap_isIntegral_iff.mpr ‹_›)
+      (AlgebraicGeometry.Scheme.Spec.map (CommRingCat.ofHom (algebraMap A C)).op) := by
+  have hIntSpec : AlgebraicGeometry.IsIntegralHom (AlgebraicGeometry.Scheme.Spec.map (CommRingCat.ofHom (algebraMap A C)).op) :=
+    AlgebraicGeometry.IsIntegralHom.SpecMap_iff.mpr (algebraMap_isIntegral_iff.mpr ‹_›)
   exact universalHomeomorphism_of_integral_universallyInjective_surjective hIntSpec
     (universallyInjective_specMap_of_ringHom_unique _ hUnique)
     (specMap_surjective_of_integral_of_ker_le_nilradical hIntSpec
@@ -173,10 +175,10 @@ private lemma universalHomeomorphism_sSup
     (A B : Type u) [CommRing A] [CommRing B] [Algebra A B]
     (S : Set (Subalgebra A B))
     (hS : ∀ C ∈ S, UniversalHomeomorphism
-      (Scheme.Spec.map (CommRingCat.ofHom (algebraMap A C)).op))
+      (AlgebraicGeometry.Scheme.Spec.map (CommRingCat.ofHom (algebraMap A C)).op))
     (hkerB : RingHom.ker (algebraMap A B) ≤ nilradical A) :
     UniversalHomeomorphism
-      (Scheme.Spec.map
+      (AlgebraicGeometry.Scheme.Spec.map
         (CommRingCat.ofHom (algebraMap A (sSup S : Subalgebra A B))).op) := by
   let I := {C : Subalgebra A B // C ∈ S}
   let U : Subalgebra A B := ⨆ i : I, i.val
@@ -224,10 +226,10 @@ private lemma range_universalHomeomorphism
     {A B C : Type u} [CommRing A] [CommRing B] [CommRing C]
     [Algebra A B] [Algebra A C] (g : C →ₐ[A] B)
     (hC : UniversalHomeomorphism
-      (Scheme.Spec.map (CommRingCat.ofHom (algebraMap A C)).op))
+      (AlgebraicGeometry.Scheme.Spec.map (CommRingCat.ofHom (algebraMap A C)).op))
     (hkerB : RingHom.ker (algebraMap A B) ≤ nilradical A) :
     UniversalHomeomorphism
-      (Scheme.Spec.map (CommRingCat.ofHom (algebraMap A g.range)).op) := by
+      (AlgebraicGeometry.Scheme.Spec.map (CommRingCat.ofHom (algebraMap A g.range)).op) := by
   have hIntegralC := algebraIsIntegral_of_universalHomeomorphism hC
   have : Algebra.IsIntegral A g.range := ⟨fun x => by
     obtain ⟨c, rfl⟩ := g.rangeRestrict_surjective x
@@ -252,16 +254,16 @@ def relativeWeakNormalization (A B : Type u) [CommRing A] [CommRing B] [Algebra 
     Subalgebra A B :=
   sSup { C : Subalgebra A B |
     UniversalHomeomorphism
-      (Scheme.Spec.map (CommRingCat.ofHom (algebraMap A C)).op) }
+      (AlgebraicGeometry.Scheme.Spec.map (CommRingCat.ofHom (algebraMap A C)).op) }
 
 /-- If `Spec(B) → Spec(A)` is dominant, the relative weak normalization has spectrum
 universally homeomorphic to `Spec(A)`. -/
 @[stacks 0H3J "part (1)"]
 theorem relativeWeakNormalization_isUniversalHomeomorphism
     (A B : Type u) [CommRing A] [CommRing B] [Algebra A B]
-    (_h : IsDominant (Scheme.Spec.map (CommRingCat.ofHom (algebraMap A B)).op)) :
+    (_h : AlgebraicGeometry.IsDominant (AlgebraicGeometry.Scheme.Spec.map (CommRingCat.ofHom (algebraMap A B)).op)) :
     UniversalHomeomorphism
-      (Scheme.Spec.map
+      (AlgebraicGeometry.Scheme.Spec.map
         (CommRingCat.ofHom (algebraMap A (relativeWeakNormalization A B))).op) :=
   universalHomeomorphism_sSup A B _ (by simp) (dominant_algebraMap_kernel_le_nilradical _h)
 
@@ -271,12 +273,13 @@ contained in the relative weak normalization. -/
 theorem range_le_relativeWeakNormalization
     (A B C : Type u) [CommRing A] [CommRing B] [CommRing C] [Algebra A B] [Algebra A C]
     (g : C →ₐ[A] B)
-    (_hB : IsDominant (Scheme.Spec.map (CommRingCat.ofHom (algebraMap A B)).op))
+    (_hB : AlgebraicGeometry.IsDominant (AlgebraicGeometry.Scheme.Spec.map (CommRingCat.ofHom (algebraMap A B)).op))
     (hC : UniversalHomeomorphism
-      (Scheme.Spec.map (CommRingCat.ofHom (algebraMap A C)).op)) :
+      (AlgebraicGeometry.Scheme.Spec.map (CommRingCat.ofHom (algebraMap A C)).op)) :
     g.range ≤ relativeWeakNormalization A B :=
   le_sSup (range_universalHomeomorphism g hC (dominant_algebraMap_kernel_le_nilradical _hB))
 
 end AlgebraicGeometry
 
 end
+end Stacks

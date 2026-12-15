@@ -67,18 +67,18 @@ namespace Stacks.Chow.VirtualNormalBundle
 variable {Z X : Scheme.{u}} {i : Z ⟶ X} [IsImmersion i] (𝒩 : VirtualNormalBundle i)
 
 /-- The projection `p : N = 𝐕(𝒩^∨) ⟶ Z` of the vector bundle of the virtual normal bundle. -/
-abbrev proj : Scheme.Modules.vectorBundle Z (dualSheaf 𝒩.bundle) ⟶ Z :=
-  Scheme.Modules.vectorBundleToBase Z (dualSheaf 𝒩.bundle)
+abbrev proj : AlgebraicGeometry.Scheme.Modules.vectorBundle Z (dualSheaf 𝒩.bundle) ⟶ Z :=
+  AlgebraicGeometry.Scheme.Modules.vectorBundleToBase Z (dualSheaf 𝒩.bundle)
 
 section Rank
 
-variable (r : ℕ) [SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} 𝒩.bundle r]
+variable (r : ℕ) [AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} 𝒩.bundle r]
 include r
 
 /-- If the virtual normal bundle `𝒩` is finite locally free of rank `r`, then so is its dual
 `𝒩^∨`. -/
 theorem isFiniteLocallyFreeOfRank_dual :
-    SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} (dualSheaf 𝒩.bundle) r :=
+    AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} (dualSheaf 𝒩.bundle) r :=
   isFiniteLocallyFreeOfRank_dualSheaf 𝒩.bundle r ‹_›
 
 /-- The projection `p : N ⟶ Z` is locally of finite type. -/
@@ -109,7 +109,7 @@ theorem specialFibreEmbedding_projection_comp :
 
 variable (C : ChowSituation.{u}) (sX : X ⟶ C.S) [LocallyOfFiniteType sX] (sZ : Z ⟶ C.S)
   [LocallyOfFiniteType sZ] (hZ : i ≫ sX = sZ)
-  (r : ℕ) [SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} 𝒩.bundle r]
+  (r : ℕ) [AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} 𝒩.bundle r]
 
 /-- **The flat pullback class `p^* ∈ A^{-r}(N ⟶ Z)`** of the projection of the vector bundle of a
 virtual normal bundle of constant rank `r`, Stacks 0B78. -/

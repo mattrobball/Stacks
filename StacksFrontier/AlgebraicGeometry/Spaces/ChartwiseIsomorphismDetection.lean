@@ -79,12 +79,12 @@ end Stacks.SheafOfModules
 
 namespace AlgebraicGeometry.Space
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : Stacks.AlgebraicGeometry.BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
 
 /-- **Sections over the étale charts detect isomorphisms of `𝒪_Y`-modules.** -/
-theorem isIso_of_forall_isIso_val_app (Y : AlgebraicSpaces B S hS)
-    {M N : Modules.{u, m} B S hS Y.obj Y.property} (φ : M ⟶ N)
-    (hφ : ∀ V : SmallEtale B S hS Y.obj, IsIso (φ.val.app (op V))) : IsIso φ :=
+theorem _root_.Stacks.AlgebraicGeometry.Space.isIso_of_forall_isIso_val_app (Y : Stacks.AlgebraicGeometry.AlgebraicSpaces B S hS)
+    {M N : Stacks.AlgebraicGeometry.Space.Modules.{u, m} B S hS Y.obj Y.property} (φ : M ⟶ N)
+    (hφ : ∀ V : Stacks.AlgebraicGeometry.Space.SmallEtale B S hS Y.obj, IsIso (φ.val.app (op V))) : IsIso φ :=
   Stacks.SheafOfModules.isIso_of_forall_isIso_val_app φ fun U => hφ U.unop
 
 /-- **Étale charts detect isomorphisms of `𝒪_Y`-modules.**  A morphism of `𝒪_Y`-modules whose
@@ -96,26 +96,26 @@ This is the statement that licenses checking the invertibility of a comparison m
 `AlgebraicGeometry.Space.isZero_iff_forall_isZero_etaleModulePullback_chartToSpace` for
 isomorphisms, and is proved the same way:  the sections of the restriction to `V` over the
 identity chart are the sections over `V`. -/
-theorem isIso_of_forall_isIso_etaleModulePullback_chartToSpace (Y : AlgebraicSpaces B S hS)
-    {M N : Modules.{u, u} B S hS Y.obj Y.property} (φ : M ⟶ N)
-    (hφ : ∀ V : SmallEtale B S hS Y.obj,
-      IsIso ((etaleModulePullback B S hS (chartToSpace B S hS Y V)
-        (isEtale_chartToSpace B S hS Y V)).map φ)) :
+theorem _root_.Stacks.AlgebraicGeometry.Space.isIso_of_forall_isIso_etaleModulePullback_chartToSpace (Y : Stacks.AlgebraicGeometry.AlgebraicSpaces B S hS)
+    {M N : Stacks.AlgebraicGeometry.Space.Modules.{u, u} B S hS Y.obj Y.property} (φ : M ⟶ N)
+    (hφ : ∀ V : Stacks.AlgebraicGeometry.Space.SmallEtale B S hS Y.obj,
+      IsIso ((Stacks.AlgebraicGeometry.Space.etaleModulePullback B S hS (Stacks.AlgebraicGeometry.Space.chartToSpace B S hS Y V)
+        (Stacks.AlgebraicGeometry.Space.isEtale_chartToSpace B S hS Y V)).map φ)) :
     IsIso φ := by
-  refine isIso_of_forall_isIso_val_app B S hS Y φ fun V => ?_
-  rw [← etaleModulePullback_chartToSpace_map_val_app_idEtaleChart B S hS φ V]
+  refine Stacks.AlgebraicGeometry.Space.isIso_of_forall_isIso_val_app B S hS Y φ fun V => ?_
+  rw [← Stacks.AlgebraicGeometry.Space.etaleModulePullback_chartToSpace_map_val_app_idEtaleChart B S hS φ V]
   have := hφ V
   exact Stacks.SheafOfModules.isIso_val_app_of_isIso_freeModuleUniverse _ _
 
 /-- **Étale charts detect isomorphisms**, in the `↔` form:  a morphism of `𝒪_Y`-modules is
 invertible exactly when all of its étale chart restrictions are.  The forward implication is
 functoriality of restriction. -/
-theorem isIso_iff_forall_isIso_etaleModulePullback_chartToSpace (Y : AlgebraicSpaces B S hS)
-    {M N : Modules.{u, u} B S hS Y.obj Y.property} (φ : M ⟶ N) :
-    IsIso φ ↔ ∀ V : SmallEtale B S hS Y.obj,
-      IsIso ((etaleModulePullback B S hS (chartToSpace B S hS Y V)
-        (isEtale_chartToSpace B S hS Y V)).map φ) :=
-  ⟨fun _ _ => inferInstance, isIso_of_forall_isIso_etaleModulePullback_chartToSpace B S hS Y φ⟩
+theorem _root_.Stacks.AlgebraicGeometry.Space.isIso_iff_forall_isIso_etaleModulePullback_chartToSpace (Y : Stacks.AlgebraicGeometry.AlgebraicSpaces B S hS)
+    {M N : Stacks.AlgebraicGeometry.Space.Modules.{u, u} B S hS Y.obj Y.property} (φ : M ⟶ N) :
+    IsIso φ ↔ ∀ V : Stacks.AlgebraicGeometry.Space.SmallEtale B S hS Y.obj,
+      IsIso ((Stacks.AlgebraicGeometry.Space.etaleModulePullback B S hS (Stacks.AlgebraicGeometry.Space.chartToSpace B S hS Y V)
+        (Stacks.AlgebraicGeometry.Space.isEtale_chartToSpace B S hS Y V)).map φ) :=
+  ⟨fun _ _ => inferInstance, Stacks.AlgebraicGeometry.Space.isIso_of_forall_isIso_etaleModulePullback_chartToSpace B S hS Y φ⟩
 
 end AlgebraicGeometry.Space
 

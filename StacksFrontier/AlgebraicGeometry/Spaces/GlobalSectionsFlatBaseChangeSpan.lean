@@ -56,18 +56,20 @@ a comparison the elaborator makes slowly inside the large terms involved.
 * [Stacks Project, Tag 03DX](https://stacks.math.columbia.edu/tag/03DX)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 open Stacks.Cohomology.SiteModules
 open Stacks.SheafOfModules.Tensor (ringSheaf)
-open scoped TensorProduct ChangeOfRings
+open scoped _root_.TensorProduct ChangeOfRings
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-- A chain of rewrites between composites of functions, stated abstractly so that it can be
 instantiated at large terms without the elaborator comparing them. -/
@@ -141,7 +143,7 @@ section Square
 
 variable {X' X Y' Y : AlgebraicSpaces B S hS} {g' : X' ⟶ X} {f' : X' ⟶ Y'} {f : X ⟶ Y}
   {g : Y' ⟶ Y} (hsq : IsPullback g' f' f g) (F : Modules.{u, u} B S hS X.obj X.property)
-  [hF : F.IsQuasicoherentOnSite]
+  [hF : (SheafOfModules.IsQuasicoherentOnSite F)]
 
 omit hF in
 /-- **The degree-zero base change map on global sections, at a pulled-back section.** For a
@@ -203,8 +205,8 @@ theorem globalSectionsPushforwardIsoSite_baseChange_pullbackMap
       (ringSheaf (smallEtaleRingedSite B S hS Y.obj Y.property).O)).map m).hom)) hu) e3
           (by convert e4 using 4) e5 e6
 
-variable (V₀ : SmallEtale B S hS Y.obj) [IsIso V₀.obj.hom] [IsAffine (chartScheme V₀)]
-  (V₀' : SmallEtale B S hS Y'.obj) [IsIso V₀'.obj.hom] [IsAffine (chartScheme V₀')]
+variable (V₀ : SmallEtale B S hS Y.obj) [IsIso V₀.obj.hom] [AlgebraicGeometry.IsAffine (chartScheme V₀)]
+  (V₀' : SmallEtale B S hS Y'.obj) [IsIso V₀'.obj.hom] [AlgebraicGeometry.IsAffine (chartScheme V₀')]
 
 include hsq V₀ V₀' in
 /-- **After a flat base change over affine bases, global sections are spanned by pullbacks.**
@@ -225,7 +227,7 @@ theorem mem_span_range_pullbackSection (hg : IsFlat B S hS g.hom)
   have hV₀' : IsTerminal V₀' := isTerminal_of_isIso_chart B S hS Y' V₀'
   have h₁ := bijective_globalSectionsPullbackBaseChange B S hS g
     ((modulePushforward B S hS f).obj F) (baseChartHomDiagram B S hS g V₀ V₀')
-      hV₀' hV₀ hN ‹IsAffine (chartScheme V₀')› ‹IsAffine (chartScheme V₀)›
+      hV₀' hV₀ hN ‹AlgebraicGeometry.IsAffine (chartScheme V₀')› ‹AlgebraicGeometry.IsAffine (chartScheme V₀)›
   have h₂ : IsIso ((Stacks.Cohomology.BaseChange.mate (modulePullbackAdjunction B S hS g)
       (modulePullbackAdjunction B S hS g') (modulePushforward B S hS f)
       (modulePushforward B S hS f')
@@ -308,7 +310,7 @@ theorem mem_span_baseScalars_range_pullbackSection (hg : IsFlat B S hS g.hom)
   have hV₀' : IsTerminal V₀' := isTerminal_of_isIso_chart B S hS Y' V₀'
   have h₁ := bijective_globalSectionsPullbackBaseChange B S hS g
     ((modulePushforward B S hS f).obj F) (baseChartHomDiagram B S hS g V₀ V₀')
-      hV₀' hV₀ hN ‹IsAffine (chartScheme V₀')› ‹IsAffine (chartScheme V₀)›
+      hV₀' hV₀ hN ‹AlgebraicGeometry.IsAffine (chartScheme V₀')› ‹AlgebraicGeometry.IsAffine (chartScheme V₀)›
   have h₂ : IsIso ((Stacks.Cohomology.BaseChange.mate (modulePullbackAdjunction B S hS g)
       (modulePullbackAdjunction B S hS g') (modulePushforward B S hS f)
       (modulePushforward B S hS f')
@@ -369,3 +371,4 @@ end Square
 end AlgebraicGeometry.Space
 
 end
+end Stacks

@@ -38,6 +38,7 @@ degree zero, in particular for `𝒪_X`, which is how Stacks 0CTM applies Stacks
   the zero terms of a module placed in degree zero satisfy the conditions.
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasBinaryProducts
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify_over
@@ -49,15 +50,16 @@ attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsL
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u v
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] pointTopology
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S) {X Y : AlgebraicSpaces B S hS}
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S) {X Y : AlgebraicSpaces B S hS}
 
 /-- For a proper morphism `f : X ⟶ Y`, an abelian sheaf on `X` with closed support has support
 proper over `Y`. -/
@@ -93,7 +95,7 @@ theorem isFlatOver_of_isZero (f : X ⟶
     rintro ⟨N, s, hs⟩
     have : Subsingleton (M.val.obj (Opposite.op N.chart)) :=
       ModuleCat.isZero_iff_subsingleton.1
-        ((SheafOfModules.evaluation _ (Opposite.op N.chart)).map_isZero hM)
+        ((_root_.SheafOfModules.evaluation _ (Opposite.op N.chart)).map_isZero hM)
     exact hs (by rw [Subsingleton.elim s 0, map_zero])
   unfold IsFlatOverAtGeometricPoint
   infer_instance
@@ -115,10 +117,12 @@ theorem hasProperSupport_of_isFinitePresentation (f : X ⟶ Y) (hf : IsProper B 
     HasProperSupport B S hS X.property Y.property f.hom hft ((SheafOfModules.toSheaf _).obj M) :=
   have : SheafOfModules.IsFinitePresentation
       (R := (Stacks.SheafOfModules.Tensor.ringSheaf (smallEtaleRingedTopos B S hS X).O)) M := hM
-  have : M.IsFinitePresentationOnSite :=
+  have : (SheafOfModules.IsFinitePresentationOnSite M) :=
     Stacks.Sheaves.FinitePresentation.isFinitePresentationOnSite_of_isFinitePresentation
       (X := smallEtaleRingedTopos B S hS X) M
   hasProperSupport_of_isProper_of_isClosed_support B S hS f hf hft _
     (isClosed_supportOfSheaf_of_isFiniteTypeOnSite B S hS X.obj X.property M)
 
 end AlgebraicGeometry.Space
+end
+end Stacks

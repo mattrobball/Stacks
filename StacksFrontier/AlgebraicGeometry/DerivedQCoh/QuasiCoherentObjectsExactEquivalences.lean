@@ -111,10 +111,10 @@ scalars, which determines it up to unique isomorphism.
 -/
 
 attribute [local instance]
-  AlgebraicGeometry.RingedSite.preservesFiniteColimits_pullbackTopos_coarseningHom
-attribute [local instance] AlgebraicGeometry.Scheme.additive_affineOpensModuleRestriction
+  Stacks.AlgebraicGeometry.RingedSite.preservesFiniteColimits_pullbackTopos_coarseningHom
+attribute [local instance] Stacks.AlgebraicGeometry.Scheme.additive_affineOpensModuleRestriction
 attribute [local instance]
-  AlgebraicGeometry.Scheme.isWeakSerreClass_isQuasicoherentOnSite_affineZariski
+  Stacks.AlgebraicGeometry.Scheme.isWeakSerreClass_isQuasicoherentOnSite_affineZariski
 
 @[expose] public noncomputable section
 
@@ -141,7 +141,7 @@ on its functor is the one read off from `F` through the fully faithful inclusion
 def linearTriangulatedEquivalenceOfCompιIso (P : ObjectProperty C) (Q : ObjectProperty D)
     [P.IsTriangulated] [Q.IsTriangulated] (e : P.FullSubcategory ≌ Q.FullSubcategory)
     (F : C ⥤ D) [hF : F.CommShift ℤ] [hF' : F.IsTriangulated] (α : e.functor ⋙ Q.ι ≅ P.ι ⋙ F) :
-    LinearTriangulatedEquivalence ℤ P.FullSubcategory Q.FullSubcategory :=
+    CategoryTheory.LinearTriangulatedEquivalence ℤ P.FullSubcategory Q.FullSubcategory :=
   letI : e.functor.CommShift ℤ := Functor.CommShift.ofComp α ℤ
   haveI : NatTrans.CommShift α.hom ℤ := Functor.CommShift.ofComp_compatibility α ℤ
   haveI : e.functor.IsTriangulated := (Functor.isTriangulated_iff_comp_right α).2 inferInstance
@@ -162,8 +162,8 @@ theorem linearTriangulatedEquivalenceOfCompιIso_equivalence (P : ObjectProperty
 /-- **Equal triangulated subcategories are exactly equivalent**, by the identity on objects. -/
 def linearTriangulatedEquivalenceOfEq {P Q : ObjectProperty C} [P.IsTriangulated]
     [Q.IsTriangulated] (h : P = Q) :
-    LinearTriangulatedEquivalence ℤ P.FullSubcategory Q.FullSubcategory :=
-  linearTriangulatedEquivalenceOfCompιIso P Q (ObjectProperty.equivOfEq h) (𝟭 C)
+    CategoryTheory.LinearTriangulatedEquivalence ℤ P.FullSubcategory Q.FullSubcategory :=
+  linearTriangulatedEquivalenceOfCompιIso P Q (CategoryTheory.ObjectProperty.equivOfEq h) (𝟭 C)
     (ObjectProperty.ιOfLECompιIso (le_of_eq h) ≪≫ (Functor.rightUnitor _).symm)
 
 end Exact
@@ -179,7 +179,7 @@ derived category: this is Stacks 06UP, `DerivedCategoryB.derivedCategoryB_isTria
 the five-term form of the weak Serre condition supplied by
 `WeakSerre.isWeakSerre_of_isWeakSerreClass`. -/
 instance derivedCategoryB_isTriangulated_of_isWeakSerreClass [HasDerivedCategory.{w} A]
-    (P : ObjectProperty A) [P.IsWeakSerreClass] :
+    (P : ObjectProperty A) [(CategoryTheory.ObjectProperty.IsWeakSerreClass P)] :
     (DerivedCategoryB.derivedCategoryB P).IsTriangulated :=
   DerivedCategoryB.derivedCategoryB_isTriangulated P (WeakSerre.isWeakSerre_of_isWeakSerreClass P)
 
@@ -190,19 +190,19 @@ equivalence of the corresponding subcategories of the derived categories.** If `
 an equivalence and `P'` is a weak Serre class with `P M ↔ P' (E M)`, then `E.mapDerivedCategory`
 restricts to an equivalence `D_P(A) ≌ D_{P'}(A')`. -/
 def derivedCategoryBEquivalence (E : A ≌ A') [E.functor.Additive] (P : ObjectProperty A)
-    (P' : ObjectProperty A') [P'.IsWeakSerreClass] (h : ∀ M, P M ↔ P' (E.functor.obj M)) :
+    (P' : ObjectProperty A') [(CategoryTheory.ObjectProperty.IsWeakSerreClass P')] (h : ∀ M, P M ↔ P' (E.functor.obj M)) :
     (DerivedCategoryB.derivedCategoryB P).FullSubcategory ≌
       (DerivedCategoryB.derivedCategoryB P').FullSubcategory :=
   haveI := DerivedCategoryB.derivedCategoryB_isClosedUnderIsomorphisms P'
     (WeakSerre.isWeakSerre_of_isWeakSerreClass P')
   (Equivalence.mapDerivedCategory E).congrFullSubcategory (funext fun K ↦ propext <|
     forall_congr' fun n ↦
-      (P'.prop_iff_of_iso ((E.functor.mapDerivedCategoryHomologyIso n).app K)).trans (h _).symm)
+      (P'.prop_iff_of_iso (((CategoryTheory.Functor.mapDerivedCategoryHomologyIso E.functor n)).app K)).trans (h _).symm)
 
 /-- The functor of `derivedCategoryBEquivalence`, followed by the inclusion of `D_{P'}(A')`, is
 the inclusion of `D_P(A)` followed by `E.mapDerivedCategory`. -/
 def derivedCategoryBEquivalenceFunctorCompιIso (E : A ≌ A') [E.functor.Additive]
-    (P : ObjectProperty A) (P' : ObjectProperty A') [P'.IsWeakSerreClass]
+    (P : ObjectProperty A) (P' : ObjectProperty A') [(CategoryTheory.ObjectProperty.IsWeakSerreClass P')]
     (h : ∀ M, P M ↔ P' (E.functor.obj M)) :
     (derivedCategoryBEquivalence E P P' h).functor ⋙ (DerivedCategoryB.derivedCategoryB P').ι ≅
       (DerivedCategoryB.derivedCategoryB P).ι ⋙ E.functor.mapDerivedCategory :=
@@ -211,9 +211,9 @@ def derivedCategoryBEquivalenceFunctorCompιIso (E : A ≌ A') [E.functor.Additi
 /-- **`derivedCategoryBEquivalence` is an exact equivalence**: it lies over the exact functor
 `E.mapDerivedCategory`. -/
 def derivedCategoryBLinearTriangulatedEquivalence (E : A ≌ A') [E.functor.Additive]
-    (P : ObjectProperty A) [P.IsWeakSerreClass] (P' : ObjectProperty A') [P'.IsWeakSerreClass]
+    (P : ObjectProperty A) [(CategoryTheory.ObjectProperty.IsWeakSerreClass P)] (P' : ObjectProperty A') [(CategoryTheory.ObjectProperty.IsWeakSerreClass P')]
     (h : ∀ M, P M ↔ P' (E.functor.obj M)) :
-    LinearTriangulatedEquivalence ℤ (DerivedCategoryB.derivedCategoryB P).FullSubcategory
+    CategoryTheory.LinearTriangulatedEquivalence ℤ (DerivedCategoryB.derivedCategoryB P).FullSubcategory
       (DerivedCategoryB.derivedCategoryB P').FullSubcategory :=
   linearTriangulatedEquivalenceOfCompιIso _ _ (derivedCategoryBEquivalence E P P' h)
     E.functor.mapDerivedCategory (derivedCategoryBEquivalenceFunctorCompιIso E P P' h)
@@ -221,8 +221,8 @@ def derivedCategoryBLinearTriangulatedEquivalence (E : A ≌ A') [E.functor.Addi
 /-- The underlying equivalence of `derivedCategoryBLinearTriangulatedEquivalence`. -/
 @[simp]
 theorem derivedCategoryBLinearTriangulatedEquivalence_equivalence (E : A ≌ A')
-    [E.functor.Additive] (P : ObjectProperty A) [P.IsWeakSerreClass] (P' : ObjectProperty A')
-    [P'.IsWeakSerreClass] (h : ∀ M, P M ↔ P' (E.functor.obj M)) :
+    [E.functor.Additive] (P : ObjectProperty A) [(CategoryTheory.ObjectProperty.IsWeakSerreClass P)] (P' : ObjectProperty A')
+    [(CategoryTheory.ObjectProperty.IsWeakSerreClass P')] (h : ∀ M, P M ↔ P' (E.functor.obj M)) :
     (derivedCategoryBLinearTriangulatedEquivalence E P P' h).equivalence =
       derivedCategoryBEquivalence E P P' h :=
   rfl
@@ -240,7 +240,7 @@ abbrev sheafOfModulesStandardModel {C : Type u} [SmallCategory C] {J : Grothendi
   HasDerivedCategory.standard _
 
 /-- **The standard model of the derived category of `𝒪_X`-modules** on a scheme `X`. -/
-abbrev _root_.AlgebraicGeometry.Scheme.modulesStandardModel (X : AlgebraicGeometry.Scheme.{u}) :
+abbrev _root_.Stacks.AlgebraicGeometry.Scheme.modulesStandardModel (X : AlgebraicGeometry.Scheme.{u}) :
     HasDerivedCategory.{u + 1} X.Modules :=
   HasDerivedCategory.standard _
 
@@ -255,71 +255,71 @@ open Stacks.DerivedQCoh
 section Chaotic
 
 attribute [local instance] Stacks.DerivedQCoh.sheafOfModulesStandardModel
-  Scheme.modulesStandardModel
-attribute [local instance] AlgebraicGeometry.RingedSite.hasSheafCompose_forget₂_ringCat
+  Stacks.AlgebraicGeometry.Scheme.modulesStandardModel
+attribute [local instance] Stacks.AlgebraicGeometry.RingedSite.hasSheafCompose_forget₂_ringCat
 
 variable (X : Scheme.{u})
 
 /-- The coarsening `ε : (X_{affine, Zar}, 𝒪) ⟶ (X_affine, 𝒪)` of the Zariski topology on the
 affine opens of `X` to the chaotic one, as a morphism of ringed topoi. -/
-abbrev Scheme.affineCoarseningHom :=
-  (X.affineZariskiRingedSite.coarseningHom
-    (bot_le : (⊥ : GrothendieckTopology X.affineZariskiRingedSite.C) ≤
-      X.affineZariskiRingedSite.J)).toRingedToposSiteHom
+abbrev _root_.Stacks.AlgebraicGeometry.Scheme.affineCoarseningHom :=
+  ((Stacks.AlgebraicGeometry.Scheme.affineZariskiRingedSite X).coarseningHom
+    (bot_le : (⊥ : GrothendieckTopology (Stacks.AlgebraicGeometry.Scheme.affineZariskiRingedSite X).C) ≤
+      (Stacks.AlgebraicGeometry.Scheme.affineZariskiRingedSite X).J)).toRingedToposSiteHom
 
 /-- The pullback along the coarsening `ε : (X_{affine, Zar}, 𝒪) ⟶ (X_affine, 𝒪)`, on the
 homotopy category of complexes, has a left derived functor with respect to quasi-isomorphisms. -/
-theorem Scheme.hasLeftDerivedFunctor_affineCoarseningHom :
+theorem _root_.Stacks.AlgebraicGeometry.Scheme.hasLeftDerivedFunctor_affineCoarseningHom :
     (Stacks.Cohomology.DerivedPullbackPushforwardAdjunction.pullbackOnHomotopy
-      X.affineCoarseningHom).HasLeftDerivedFunctor
+      (Stacks.AlgebraicGeometry.Scheme.affineCoarseningHom X)).HasLeftDerivedFunctor
       (HomotopyCategory.quasiIso (SheafOfModules.{u}
         (Stacks.SheafOfModules.Tensor.ringSheaf
-          (X.affineZariskiRingedSite.ofLe bot_le).ringedTopos.O))
+          ((Stacks.AlgebraicGeometry.Scheme.affineZariskiRingedSite X).ofLe bot_le).ringedTopos.O))
         (ComplexShape.up ℤ)) :=
-  X.affineZariskiRingedSite.hasLeftDerivedFunctor_pullbackOnHomotopy_coarseningHom bot_le
+  (Stacks.AlgebraicGeometry.Scheme.affineZariskiRingedSite X).hasLeftDerivedFunctor_pullbackOnHomotopy_coarseningHom bot_le
 
-attribute [local instance] AlgebraicGeometry.Scheme.hasLeftDerivedFunctor_affineCoarseningHom
+attribute [local instance] Stacks.AlgebraicGeometry.Scheme.hasLeftDerivedFunctor_affineCoarseningHom
 
 /-- `Lε^* : D(X_affine, 𝒪) ⥤ D(X_{affine, Zar}, 𝒪)`, the derived pullback along the coarsening. -/
-abbrev Scheme.affineCoarseningDerivedPullback :
+abbrev _root_.Stacks.AlgebraicGeometry.Scheme.affineCoarseningDerivedPullback :
     DerivedCategory (SheafOfModules.{u}
-      ((Stacks.SheafOfModules.Tensor.ringSheaf X.affineZariskiRingedSite.O).ofLE
-        (bot_le : (⊥ : GrothendieckTopology X.affineZariskiRingedSite.C) ≤
-          X.affineZariskiRingedSite.J))) ⥤
+      ((Stacks.CategoryTheory.Sheaf.ofLE (F := (Stacks.SheafOfModules.Tensor.ringSheaf (Stacks.AlgebraicGeometry.Scheme.affineZariskiRingedSite X).O))
+        (bot_le : (⊥ : GrothendieckTopology (Stacks.AlgebraicGeometry.Scheme.affineZariskiRingedSite X).C) ≤
+          (Stacks.AlgebraicGeometry.Scheme.affineZariskiRingedSite X).J)))) ⥤
       DerivedCategory (SheafOfModules.{u}
-        (Stacks.SheafOfModules.Tensor.ringSheaf X.affineZariskiRingedSite.O)) :=
+        (Stacks.SheafOfModules.Tensor.ringSheaf (Stacks.AlgebraicGeometry.Scheme.affineZariskiRingedSite X).O)) :=
   Stacks.Cohomology.DerivedPullbackPushforwardAdjunction.derivedPullback.{u}
-    (X := X.affineZariskiRingedSite.ringedTopos) X.affineCoarseningHom
+    (X := (Stacks.AlgebraicGeometry.Scheme.affineZariskiRingedSite X).ringedTopos) (Stacks.AlgebraicGeometry.Scheme.affineCoarseningHom X)
 
 /-- `Lε^*` commutes with the shifts, by Stacks 06YY. -/
 @[instance_reducible]
-def Scheme.commShift_affineCoarseningDerivedPullback :
-    X.affineCoarseningDerivedPullback.CommShift ℤ :=
-  Stacks.Sheaves.RingedToposDerivedPullback.derivedPullback_commShift X.affineCoarseningHom
+def _root_.Stacks.AlgebraicGeometry.Scheme.commShift_affineCoarseningDerivedPullback :
+    (Stacks.AlgebraicGeometry.Scheme.affineCoarseningDerivedPullback X).CommShift ℤ :=
+  Stacks.Sheaves.RingedToposDerivedPullback.derivedPullback_commShift (Stacks.AlgebraicGeometry.Scheme.affineCoarseningHom X)
 
-attribute [local instance] AlgebraicGeometry.Scheme.commShift_affineCoarseningDerivedPullback
+attribute [local instance] Stacks.AlgebraicGeometry.Scheme.commShift_affineCoarseningDerivedPullback
 
 /-- `Lε^*` is an exact functor of triangulated categories, by Stacks 06YY: `ε^*` is exact, so it
 inverts every quasi-isomorphism. -/
-theorem Scheme.isTriangulated_affineCoarseningDerivedPullback :
-    X.affineCoarseningDerivedPullback.IsTriangulated :=
-  Stacks.Sheaves.RingedToposDerivedPullback.derivedPullback_isTriangulated X.affineCoarseningHom
+theorem _root_.Stacks.AlgebraicGeometry.Scheme.isTriangulated_affineCoarseningDerivedPullback :
+    (Stacks.AlgebraicGeometry.Scheme.affineCoarseningDerivedPullback X).IsTriangulated :=
+  Stacks.Sheaves.RingedToposDerivedPullback.derivedPullback_isTriangulated (Stacks.AlgebraicGeometry.Scheme.affineCoarseningHom X)
     (Stacks.Sheaves.RingedToposDerivedPullback.pullbackInvertsQuasiIso_isKFlat_of_exact
-      X.affineCoarseningHom)
+      (Stacks.AlgebraicGeometry.Scheme.affineCoarseningHom X))
 
-attribute [local instance] AlgebraicGeometry.Scheme.isTriangulated_affineCoarseningDerivedPullback
+attribute [local instance] Stacks.AlgebraicGeometry.Scheme.isTriangulated_affineCoarseningDerivedPullback
 
 /-- The quasi-coherent modules on the chaotic affine site of `X` form a weak Serre subcategory:
 the topology is chaotic and the restriction homomorphisms are flat, so Stacks 0GZP applies. -/
-theorem Scheme.isWeakSerreClass_isQuasicoherentOnSite_affineChaotic :
-    (SheafOfModules.isQuasicoherentOnSite.{u, u, u, u}
-      (Stacks.SheafOfModules.Tensor.ringSheaf X.affineChaoticRingedSite.O)).IsWeakSerreClass :=
-  have : Fact (X.affineChaoticRingedSite.J = ⊥) := ⟨rfl⟩
-  have : Fact (∀ {U V : X.affineChaoticRingedSite.Cᵒᵖ} (a : V ⟶ U),
-      RingHom.Flat (X.affineChaoticRingedSite.O.obj.map a).hom) :=
-    ⟨fun a ↦ flat_affineChaoticRingedSite_O_map X a⟩
+theorem _root_.Stacks.AlgebraicGeometry.Scheme.isWeakSerreClass_isQuasicoherentOnSite_affineChaotic :
+    (Stacks.CategoryTheory.ObjectProperty.IsWeakSerreClass (Stacks.SheafOfModules.isQuasicoherentOnSite.{u, u, u, u}
+      (Stacks.SheafOfModules.Tensor.ringSheaf (Stacks.AlgebraicGeometry.Scheme.affineChaoticRingedSite X).O))) :=
+  have : Fact ((Stacks.AlgebraicGeometry.Scheme.affineChaoticRingedSite X).J = ⊥) := ⟨rfl⟩
+  have : Fact (∀ {U V : (Stacks.AlgebraicGeometry.Scheme.affineChaoticRingedSite X).Cᵒᵖ} (a : V ⟶ U),
+      RingHom.Flat ((Stacks.AlgebraicGeometry.Scheme.affineChaoticRingedSite X).O.obj.map a).hom) :=
+    ⟨fun a ↦ Stacks.AlgebraicGeometry.flat_affineChaoticRingedSite_O_map X a⟩
   Stacks.Sheaves.ChaoticFlatQuasicoherent.isQuasicoherentOnSite_isWeakSerreClass.{u, u, u, u}
-    X.affineChaoticRingedSite
+    (Stacks.AlgebraicGeometry.Scheme.affineChaoticRingedSite X)
 
 /-- **The change of topology `(3) ≃ (4)` at the standard model, as an exact equivalence.** The
 equivalence of Stacks 07A8 for the coarsening `ε` of the Zariski topology on the affine opens of
@@ -327,29 +327,29 @@ equivalence of Stacks 07A8 for the coarsening `ε` of the Zariski topology on th
 with item (4) as the quasi-coherent modules for the chaotic topology
 (`AlgebraicGeometry.Scheme.imageOfLE_eq_isQuasicoherentOnSite_affineChaotic`). It lies over the
 exact functor `Lε^*`, so it is an exact equivalence. -/
-def Scheme.affineChaoticToZariskiStandard :
-    haveI := X.isWeakSerreClass_isQuasicoherentOnSite_affineChaotic
-    LinearTriangulatedEquivalence ℤ
-      (DerivedCategoryB.derivedCategoryB (SheafOfModules.isQuasicoherentOnSite.{u, u, u, u}
-        (Stacks.SheafOfModules.Tensor.ringSheaf X.affineChaoticRingedSite.O))).FullSubcategory
-      X.affineOpensQuasicoherentDerivedCategory :=
-  haveI := X.isWeakSerreClass_isQuasicoherentOnSite_affineChaotic
+def _root_.Stacks.AlgebraicGeometry.Scheme.affineChaoticToZariskiStandard :
+    haveI := (Stacks.AlgebraicGeometry.Scheme.isWeakSerreClass_isQuasicoherentOnSite_affineChaotic X)
+    Stacks.CategoryTheory.LinearTriangulatedEquivalence ℤ
+      (Stacks.DerivedCategoryB.derivedCategoryB (Stacks.SheafOfModules.isQuasicoherentOnSite.{u, u, u, u}
+        (Stacks.SheafOfModules.Tensor.ringSheaf (Stacks.AlgebraicGeometry.Scheme.affineChaoticRingedSite X).O))).FullSubcategory
+      (Stacks.AlgebraicGeometry.Scheme.affineOpensQuasicoherentDerivedCategory X) :=
+  haveI := (Stacks.AlgebraicGeometry.Scheme.isWeakSerreClass_isQuasicoherentOnSite_affineChaotic X)
   let I : ObjectProperty (SheafOfModules.{u}
-      (Stacks.SheafOfModules.Tensor.ringSheaf X.affineChaoticRingedSite.O)) :=
+      (Stacks.SheafOfModules.Tensor.ringSheaf (Stacks.AlgebraicGeometry.Scheme.affineChaoticRingedSite X).O)) :=
     Stacks.Cohomology.CompareTopologies.imageOfLE
-      (bot_le : (⊥ : GrothendieckTopology X.affineZariskiRingedSite.C) ≤
-        X.affineZariskiRingedSite.J)
-      (Stacks.SheafOfModules.Tensor.ringSheaf X.affineZariskiRingedSite.O)
-      (SheafOfModules.isQuasicoherentOnSite.{u, u, u, u}
-        (Stacks.SheafOfModules.Tensor.ringSheaf X.affineZariskiRingedSite.O))
-  have hI : I = SheafOfModules.isQuasicoherentOnSite.{u, u, u, u}
-      (Stacks.SheafOfModules.Tensor.ringSheaf X.affineChaoticRingedSite.O) :=
-    X.imageOfLE_eq_isQuasicoherentOnSite_affineChaotic
-  haveI : I.IsWeakSerreClass := hI ▸ X.isWeakSerreClass_isQuasicoherentOnSite_affineChaotic
-  (linearTriangulatedEquivalenceOfEq (congrArg DerivedCategoryB.derivedCategoryB hI.symm)).trans
-    (linearTriangulatedEquivalenceOfCompιIso _ _ X.affineOpensChaoticDerivedEquivalence
-      X.affineCoarseningDerivedPullback (hF := X.commShift_affineCoarseningDerivedPullback)
-      (hF' := X.isTriangulated_affineCoarseningDerivedPullback) (Iso.refl _))
+      (bot_le : (⊥ : GrothendieckTopology (Stacks.AlgebraicGeometry.Scheme.affineZariskiRingedSite X).C) ≤
+        (Stacks.AlgebraicGeometry.Scheme.affineZariskiRingedSite X).J)
+      (Stacks.SheafOfModules.Tensor.ringSheaf (Stacks.AlgebraicGeometry.Scheme.affineZariskiRingedSite X).O)
+      (Stacks.SheafOfModules.isQuasicoherentOnSite.{u, u, u, u}
+        (Stacks.SheafOfModules.Tensor.ringSheaf (Stacks.AlgebraicGeometry.Scheme.affineZariskiRingedSite X).O))
+  have hI : I = Stacks.SheafOfModules.isQuasicoherentOnSite.{u, u, u, u}
+      (Stacks.SheafOfModules.Tensor.ringSheaf (Stacks.AlgebraicGeometry.Scheme.affineChaoticRingedSite X).O) :=
+    (Stacks.AlgebraicGeometry.Scheme.imageOfLE_eq_isQuasicoherentOnSite_affineChaotic X)
+  haveI : (Stacks.CategoryTheory.ObjectProperty.IsWeakSerreClass I) := hI ▸ (Stacks.AlgebraicGeometry.Scheme.isWeakSerreClass_isQuasicoherentOnSite_affineChaotic X)
+  (linearTriangulatedEquivalenceOfEq (congrArg Stacks.DerivedCategoryB.derivedCategoryB hI.symm)).trans
+    (linearTriangulatedEquivalenceOfCompιIso _ _ (Stacks.AlgebraicGeometry.Scheme.affineOpensChaoticDerivedEquivalence X)
+      (Stacks.AlgebraicGeometry.Scheme.affineCoarseningDerivedPullback X) (hF := (Stacks.AlgebraicGeometry.Scheme.commShift_affineCoarseningDerivedPullback X))
+      (hF' := (Stacks.AlgebraicGeometry.Scheme.isTriangulated_affineCoarseningDerivedPullback X)) (Iso.refl _))
 
 open Stacks.ModulesOnACategory.QuasiCoherentCohomology in
 /-- **Quasi-coherent cohomology on the chaotic affine site, on sheaves and on presheaves**, at the
@@ -358,40 +358,40 @@ chaotic topology has quasi-coherent cohomology sheaves if and only if the corres
 of presheaves of modules lies in `qcohCohomologyProperty`. This is
 `AlgebraicGeometry.Scheme.qcohCohomologyProperty_affineChaotic_iff` with the sheaf side read at
 the standard model. -/
-theorem Scheme.qcohCohomologyProperty_affineChaotic_iff_standard
+theorem _root_.Stacks.AlgebraicGeometry.Scheme.qcohCohomologyProperty_affineChaotic_iff_standard
     (K : DerivedCategory (SheafOfModules.{u}
-      (Stacks.SheafOfModules.Tensor.ringSheaf X.affineChaoticRingedSite.O))) :
-    qcohCohomologyProperty.{u} X.affineChaoticRingedSite
-        (X.affineChaoticSheafPresheafEquivalence.functor.mapDerivedCategory.obj K) ↔
-      DerivedCategoryB.derivedCategoryB
-        (SheafOfModules.isQuasicoherentOnSite.{u, u, u, u}
-          (Stacks.SheafOfModules.Tensor.ringSheaf X.affineChaoticRingedSite.O)) K := by
+      (Stacks.SheafOfModules.Tensor.ringSheaf (Stacks.AlgebraicGeometry.Scheme.affineChaoticRingedSite X).O))) :
+    qcohCohomologyProperty.{u} (Stacks.AlgebraicGeometry.Scheme.affineChaoticRingedSite X)
+        ((Stacks.AlgebraicGeometry.Scheme.affineChaoticSheafPresheafEquivalence X).functor.mapDerivedCategory.obj K) ↔
+      Stacks.DerivedCategoryB.derivedCategoryB
+        (Stacks.SheafOfModules.isQuasicoherentOnSite.{u, u, u, u}
+          (Stacks.SheafOfModules.Tensor.ringSheaf (Stacks.AlgebraicGeometry.Scheme.affineChaoticRingedSite X).O)) K := by
   have hcomp := fun n : ℤ ↦
-    (CategoryTheory.Functor.mapDerivedCategoryHomologyIso
-      X.affineChaoticSheafPresheafEquivalence.functor n).app K
-  have hcl : (SheafOfModules.isQuasicoherentOnSite.{u, u, u, u}
+    (Stacks.CategoryTheory.Functor.mapDerivedCategoryHomologyIso
+      (Stacks.AlgebraicGeometry.Scheme.affineChaoticSheafPresheafEquivalence X).functor n).app K
+  have hcl : (Stacks.SheafOfModules.isQuasicoherentOnSite.{u, u, u, u}
     (Stacks.SheafOfModules.Tensor.ringSheaf
-      X.affineChaoticRingedSite.O)).IsClosedUnderIsomorphisms :=
+      (Stacks.AlgebraicGeometry.Scheme.affineChaoticRingedSite X).O)).IsClosedUnderIsomorphisms :=
     inferInstance
   refine forall_congr' fun n ↦ ⟨fun ⟨_, hQC⟩ ↦ hcl.of_iso
-      (X.affineChaoticSheafPresheafEquivalence.inverse.mapIso (hcomp n) ≪≫
-        X.affineChaoticSheafPresheafEquivalence.unitIso.symm.app _) hQC,
+      ((Stacks.AlgebraicGeometry.Scheme.affineChaoticSheafPresheafEquivalence X).inverse.mapIso (hcomp n) ≪≫
+        (Stacks.AlgebraicGeometry.Scheme.affineChaoticSheafPresheafEquivalence X).unitIso.symm.app _) hQC,
     fun h ↦ ⟨Presheaf.isSheaf_bot _, hcl.of_iso
-      ((X.affineChaoticSheafPresheafEquivalence.unitIso.app _).trans
-        (X.affineChaoticSheafPresheafEquivalence.inverse.mapIso (hcomp n)).symm) h⟩⟩
+      (((Stacks.AlgebraicGeometry.Scheme.affineChaoticSheafPresheafEquivalence X).unitIso.app _).trans
+        ((Stacks.AlgebraicGeometry.Scheme.affineChaoticSheafPresheafEquivalence X).inverse.mapIso (hcomp n)).symm) h⟩⟩
 
 open Stacks.ModulesOnACategory.QuasiCoherentCohomology in
 /-- `D_QCoh(X_affine, 𝒪)` in the spelling of `qcohCohomologyProperty` is closed under
 isomorphisms in `D(X_affine, 𝒪)`. -/
-theorem Scheme.isClosedUnderIsomorphisms_qcohCohomologyProperty_affineChaotic :
-    (qcohCohomologyProperty.{u} X.affineChaoticRingedSite).IsClosedUnderIsomorphisms :=
+theorem _root_.Stacks.AlgebraicGeometry.Scheme.isClosedUnderIsomorphisms_qcohCohomologyProperty_affineChaotic :
+    (qcohCohomologyProperty.{u} (Stacks.AlgebraicGeometry.Scheme.affineChaoticRingedSite X)).IsClosedUnderIsomorphisms :=
   ⟨fun {_ _} e hK n ↦ by
     obtain ⟨_, hQC⟩ := hK n
     exact ⟨Presheaf.isSheaf_bot _,
-      (inferInstance : (SheafOfModules.isQuasicoherentOnSite.{u, u, u, u}
+      (inferInstance : (Stacks.SheafOfModules.isQuasicoherentOnSite.{u, u, u, u}
         (Stacks.SheafOfModules.Tensor.ringSheaf
-          X.affineChaoticRingedSite.O)).IsClosedUnderIsomorphisms).of_iso
-        (X.affineChaoticSheafPresheafEquivalence.inverse.mapIso
+          (Stacks.AlgebraicGeometry.Scheme.affineChaoticRingedSite X).O)).IsClosedUnderIsomorphisms).of_iso
+        ((Stacks.AlgebraicGeometry.Scheme.affineChaoticSheafPresheafEquivalence X).inverse.mapIso
           ((DerivedCategory.homologyFunctor _ n).mapIso e)) hQC⟩⟩
 
 open Stacks.ModulesOnACategory.QuasiCoherentCohomology in
@@ -400,34 +400,34 @@ sheaf of modules is a presheaf of modules, and the induced equivalence of derive
 (sheaves at the standard model, presheaves at the model of
 `Stacks.ModulesOnACategory.QuasiCoherentEquivalence.DMod`) restricts to an exact equivalence
 of the subcategories with quasi-coherent cohomology. -/
-def Scheme.affineChaoticSheafToPresheaf :
-    haveI := X.isWeakSerreClass_isQuasicoherentOnSite_affineChaotic
-    haveI := affineChaotic_qcohCohomologyProperty_isTriangulated.{u} X
-    LinearTriangulatedEquivalence ℤ
-      (DerivedCategoryB.derivedCategoryB (SheafOfModules.isQuasicoherentOnSite.{u, u, u, u}
-        (Stacks.SheafOfModules.Tensor.ringSheaf X.affineChaoticRingedSite.O))).FullSubcategory
-      (qcohCohomologyProperty.{u} X.affineChaoticRingedSite).FullSubcategory :=
-  haveI := X.isWeakSerreClass_isQuasicoherentOnSite_affineChaotic
-  haveI := affineChaotic_qcohCohomologyProperty_isTriangulated.{u} X
-  haveI := X.isClosedUnderIsomorphisms_qcohCohomologyProperty_affineChaotic
+def _root_.Stacks.AlgebraicGeometry.Scheme.affineChaoticSheafToPresheaf :
+    haveI := (Stacks.AlgebraicGeometry.Scheme.isWeakSerreClass_isQuasicoherentOnSite_affineChaotic X)
+    haveI := Stacks.AlgebraicGeometry.affineChaotic_qcohCohomologyProperty_isTriangulated.{u} X
+    Stacks.CategoryTheory.LinearTriangulatedEquivalence ℤ
+      (Stacks.DerivedCategoryB.derivedCategoryB (Stacks.SheafOfModules.isQuasicoherentOnSite.{u, u, u, u}
+        (Stacks.SheafOfModules.Tensor.ringSheaf (Stacks.AlgebraicGeometry.Scheme.affineChaoticRingedSite X).O))).FullSubcategory
+      (qcohCohomologyProperty.{u} (Stacks.AlgebraicGeometry.Scheme.affineChaoticRingedSite X)).FullSubcategory :=
+  haveI := (Stacks.AlgebraicGeometry.Scheme.isWeakSerreClass_isQuasicoherentOnSite_affineChaotic X)
+  haveI := Stacks.AlgebraicGeometry.affineChaotic_qcohCohomologyProperty_isTriangulated.{u} X
+  haveI := (Stacks.AlgebraicGeometry.Scheme.isClosedUnderIsomorphisms_qcohCohomologyProperty_affineChaotic X)
   linearTriangulatedEquivalenceOfCompιIso _ _
-    ((Equivalence.mapDerivedCategory X.affineChaoticSheafPresheafEquivalence).congrFullSubcategory
-      (funext fun K ↦ propext (X.qcohCohomologyProperty_affineChaotic_iff_standard K)))
-    X.affineChaoticSheafPresheafEquivalence.functor.mapDerivedCategory
+    ((Equivalence.mapDerivedCategory (Stacks.AlgebraicGeometry.Scheme.affineChaoticSheafPresheafEquivalence X)).congrFullSubcategory
+      (funext fun K ↦ propext ((Stacks.AlgebraicGeometry.Scheme.qcohCohomologyProperty_affineChaotic_iff_standard X K))))
+    (Stacks.AlgebraicGeometry.Scheme.affineChaoticSheafPresheafEquivalence X).functor.mapDerivedCategory
     (ObjectProperty.liftCompιIso _ _ _)
 
 open Stacks.ModulesOnACategory.QuasiCoherentCohomology in
 /-- **The comparison `(4) ≃ (3)` at the standard model of the derived categories of sheaves.**
 The composite of `AlgebraicGeometry.Scheme.affineChaoticSheafToPresheaf`, read backwards, and
 `AlgebraicGeometry.Scheme.affineChaoticToZariskiStandard`. -/
-def Scheme.affineChaoticPresheafToZariskiStandard :
-    haveI := affineChaotic_qcohCohomologyProperty_isTriangulated.{u} X
-    LinearTriangulatedEquivalence ℤ
-      (qcohCohomologyProperty.{u} X.affineChaoticRingedSite).FullSubcategory
-      X.affineOpensQuasicoherentDerivedCategory :=
-  haveI := X.isWeakSerreClass_isQuasicoherentOnSite_affineChaotic
-  haveI := affineChaotic_qcohCohomologyProperty_isTriangulated.{u} X
-  X.affineChaoticSheafToPresheaf.symm.trans X.affineChaoticToZariskiStandard
+def _root_.Stacks.AlgebraicGeometry.Scheme.affineChaoticPresheafToZariskiStandard :
+    haveI := Stacks.AlgebraicGeometry.affineChaotic_qcohCohomologyProperty_isTriangulated.{u} X
+    Stacks.CategoryTheory.LinearTriangulatedEquivalence ℤ
+      (qcohCohomologyProperty.{u} (Stacks.AlgebraicGeometry.Scheme.affineChaoticRingedSite X)).FullSubcategory
+      (Stacks.AlgebraicGeometry.Scheme.affineOpensQuasicoherentDerivedCategory X) :=
+  haveI := (Stacks.AlgebraicGeometry.Scheme.isWeakSerreClass_isQuasicoherentOnSite_affineChaotic X)
+  haveI := Stacks.AlgebraicGeometry.affineChaotic_qcohCohomologyProperty_isTriangulated.{u} X
+  (Stacks.AlgebraicGeometry.Scheme.affineChaoticSheafToPresheaf X).symm.trans (Stacks.AlgebraicGeometry.Scheme.affineChaoticToZariskiStandard X)
 
 /-! ### The five categories and the exact equivalences -/
 
@@ -437,44 +437,44 @@ open Stacks.ModulesOnACategory.QuasiCoherentEquivalence
 /-- The abelian structure on the modules over the structure sheaf of the small Zariski site of
 `S`, Mathlib's `SheafOfModules.instAbelian` at the universes of that site: objects in
 `Type (u + 1)`, morphisms and sections in `Type u`. -/
-abbrev SmallZariski.abelianModules (B : BigZariskiSite.{u}) (S : Scheme.{u})
-    (hS : B.Contains S) : Abelian (SheafOfModules.{u} (SmallZariski.structureSheaf B S hS)) :=
-  haveI : HasSheafify (SmallZariski.topology B S hS) AddCommGrpCat.{u} :=
+abbrev _root_.Stacks.AlgebraicGeometry.SmallZariski.abelianModules (B : Stacks.AlgebraicGeometry.BigZariskiSite.{u}) (S : Scheme.{u})
+    (hS : B.Contains S) : Abelian (SheafOfModules.{u} (Stacks.AlgebraicGeometry.SmallZariski.structureSheaf B S hS)) :=
+  haveI : HasSheafify (Stacks.AlgebraicGeometry.SmallZariski.topology B S hS) AddCommGrpCat.{u} :=
     hasSheafifyEssentiallySmallSite.{u} _ _
   SheafOfModules.instAbelian _
 
 /-- The quasi-coherent `𝒪_S`-modules form a weak Serre subcategory, Stacks 01LA:
 `Stacks.AlgebraicGeometry.QuasicoherentWeakSerre.isQuasicoherent_isWeakSerreClass`, read with the
 abelian structure found here on `SheafOfModules S.ringCatSheaf`. -/
-theorem Scheme.isWeakSerreClass_isQuasicoherent_ringCatSheaf (S : Scheme.{u}) :
-    (SheafOfModules.isQuasicoherent S.ringCatSheaf).IsWeakSerreClass :=
+theorem _root_.Stacks.AlgebraicGeometry.Scheme.isWeakSerreClass_isQuasicoherent_ringCatSheaf (S : Scheme.{u}) :
+    (Stacks.CategoryTheory.ObjectProperty.IsWeakSerreClass (SheafOfModules.isQuasicoherent S.ringCatSheaf)) :=
   Stacks.AlgebraicGeometry.QuasicoherentWeakSerre.isQuasicoherent_isWeakSerreClass S
 
 /-- Restriction from the small Zariski site to the opens of `S`, the identification of modules of
 Descent, Remark 03FG, as an equivalence of categories. -/
-def SmallZariski.restrictModuleEquivalence (B : BigZariskiSite.{u}) (S : Scheme.{u})
+def _root_.Stacks.AlgebraicGeometry.SmallZariski.restrictModuleEquivalence (B : Stacks.AlgebraicGeometry.BigZariskiSite.{u}) (S : Scheme.{u})
     (hS : B.Contains S) :
-    SheafOfModules.{u} (SmallZariski.structureSheaf B S hS) ≌ SheafOfModules.{u} S.ringCatSheaf :=
-  (SmallZariski.restrictModule B S hS).asEquivalence
+    SheafOfModules.{u} (Stacks.AlgebraicGeometry.SmallZariski.structureSheaf B S hS) ≌ SheafOfModules.{u} S.ringCatSheaf :=
+  (Stacks.AlgebraicGeometry.SmallZariski.restrictModule B S hS).asEquivalence
 
 /-- Restriction from the small Zariski site to the opens of `S` is additive: it is the
 restriction of sheaves of modules along a continuous functor, computed objectwise on sections,
 so it preserves addition of morphisms on the nose. -/
-theorem SmallZariski.additive_restrictModuleEquivalence (B : BigZariskiSite.{u})
+theorem _root_.Stacks.AlgebraicGeometry.SmallZariski.additive_restrictModuleEquivalence (B : Stacks.AlgebraicGeometry.BigZariskiSite.{u})
     (S : Scheme.{u}) (hS : B.Contains S) :
-    letI := SmallZariski.abelianModules B S hS
-    (SmallZariski.restrictModuleEquivalence B S hS).functor.Additive :=
-  let := SmallZariski.abelianModules B S hS
+    letI := Stacks.AlgebraicGeometry.SmallZariski.abelianModules B S hS
+    (Stacks.AlgebraicGeometry.SmallZariski.restrictModuleEquivalence B S hS).functor.Additive :=
+  let := Stacks.AlgebraicGeometry.SmallZariski.abelianModules B S hS
   ⟨rfl⟩
 
 /-- **The derived category `D(S_Zar, 𝒪)` of modules on the small Zariski site**, at the standard
 model: the small Zariski site has its objects in `Type (u + 1)`, so the locally small model of
 `StacksFrontier.Homology.DerivedCategory.LocallySmall` does not apply to it. -/
-abbrev SmallZariski.derivedCategoryModel (B : BigZariskiSite.{u}) (S : Scheme.{u})
+abbrev _root_.Stacks.AlgebraicGeometry.SmallZariski.derivedCategoryModel (B : Stacks.AlgebraicGeometry.BigZariskiSite.{u}) (S : Scheme.{u})
     (hS : B.Contains S) :
-    letI := SmallZariski.abelianModules B S hS
-    HasDerivedCategory.{u + 1} (SheafOfModules.{u} (SmallZariski.structureSheaf B S hS)) :=
-  letI := SmallZariski.abelianModules B S hS
+    letI := Stacks.AlgebraicGeometry.SmallZariski.abelianModules B S hS
+    HasDerivedCategory.{u + 1} (SheafOfModules.{u} (Stacks.AlgebraicGeometry.SmallZariski.structureSheaf B S hS)) :=
+  letI := Stacks.AlgebraicGeometry.SmallZariski.abelianModules B S hS
   HasDerivedCategory.standard _
 
 /-- **The quasi-coherent modules on `(S_Zar, 𝒪)` form a weak Serre subcategory**: they are the
@@ -482,99 +482,99 @@ modules whose restriction to `S` is quasi-coherent
 (`AlgebraicGeometry.SmallZariski.isQuasicoherentOnSite_iff_isQuasicoherent_restrictModule`),
 restriction is an equivalence, and the quasi-coherent `𝒪_S`-modules form a weak Serre
 subcategory by Stacks 01LA. -/
-theorem SmallZariski.isWeakSerreClass_isQuasicoherentOnSite (B : BigZariskiSite.{u})
+theorem _root_.Stacks.AlgebraicGeometry.SmallZariski.isWeakSerreClass_isQuasicoherentOnSite (B : Stacks.AlgebraicGeometry.BigZariskiSite.{u})
     (S : Scheme.{u}) (hS : B.Contains S) :
-    letI := SmallZariski.abelianModules B S hS
-    (SheafOfModules.isQuasicoherentOnSite.{u + 1, u, u, u}
-      (SmallZariski.structureSheaf B S hS)).IsWeakSerreClass :=
-  let := SmallZariski.abelianModules B S hS
-  have := SmallZariski.additive_restrictModuleEquivalence B S hS
-  have := Scheme.isWeakSerreClass_isQuasicoherent_ringCatSheaf S
-  ObjectProperty.isWeakSerreClass_of_iff (SheafOfModules.isQuasicoherent S.ringCatSheaf)
-    (SmallZariski.restrictModuleEquivalence B S hS).functor
-    (SmallZariski.isQuasicoherentOnSite_iff_isQuasicoherent_restrictModule B S hS)
+    letI := Stacks.AlgebraicGeometry.SmallZariski.abelianModules B S hS
+    (Stacks.CategoryTheory.ObjectProperty.IsWeakSerreClass (Stacks.SheafOfModules.isQuasicoherentOnSite.{u + 1, u, u, u}
+      (Stacks.AlgebraicGeometry.SmallZariski.structureSheaf B S hS))) :=
+  let := Stacks.AlgebraicGeometry.SmallZariski.abelianModules B S hS
+  have := Stacks.AlgebraicGeometry.SmallZariski.additive_restrictModuleEquivalence B S hS
+  have := Stacks.AlgebraicGeometry.Scheme.isWeakSerreClass_isQuasicoherent_ringCatSheaf S
+  Stacks.CategoryTheory.ObjectProperty.isWeakSerreClass_of_iff (SheafOfModules.isQuasicoherent S.ringCatSheaf)
+    (Stacks.AlgebraicGeometry.SmallZariski.restrictModuleEquivalence B S hS).functor
+    (Stacks.AlgebraicGeometry.SmallZariski.isQuasicoherentOnSite_iff_isQuasicoherent_restrictModule B S hS)
 
 /-- Restriction of `𝒪_X`-modules to the affine opens of `X`, as the functor of an equivalence,
 is additive. -/
-theorem Scheme.additive_affineOpensModuleRestrictionEquivalence_functor (X : Scheme.{u}) :
-    X.affineOpensModuleRestrictionEquivalence.functor.Additive :=
-  inferInstanceAs X.affineOpensModuleRestriction.Additive
+theorem _root_.Stacks.AlgebraicGeometry.Scheme.additive_affineOpensModuleRestrictionEquivalence_functor (X : Scheme.{u}) :
+    (Stacks.AlgebraicGeometry.Scheme.affineOpensModuleRestrictionEquivalence X).functor.Additive :=
+  inferInstanceAs (Stacks.AlgebraicGeometry.Scheme.affineOpensModuleRestriction X).Additive
 
 attribute [local instance]
-  AlgebraicGeometry.Scheme.additive_affineOpensModuleRestrictionEquivalence_functor
+  Stacks.AlgebraicGeometry.Scheme.additive_affineOpensModuleRestrictionEquivalence_functor
 
-variable (B : BigZariskiSite.{u}) (X : Scheme.{u}) (hX : B.Contains X)
+variable (B : Stacks.AlgebraicGeometry.BigZariskiSite.{u}) (X : Scheme.{u}) (hX : B.Contains X)
 
 /-- **The comparison `(2) ≃ (1)`**: restriction from the small Zariski site to the opens of `X`,
 the identification of modules of Descent, Remark 03FG, induces an exact equivalence
 `D_QCoh(X_Zar, 𝒪) ≌ D_QCoh(𝒪_X)`, the quasi-coherent modules corresponding to each other by
 `AlgebraicGeometry.SmallZariski.isQuasicoherentOnSite_iff_isQuasicoherent_restrictModule`. -/
-def Scheme.smallZariskiQuasicoherentDerivedEquivalence :
-    haveI := Scheme.isWeakSerreClass_isQuasicoherent_ringCatSheaf X
-    letI := SmallZariski.abelianModules B X hX
-    letI := SmallZariski.derivedCategoryModel B X hX
-    haveI := SmallZariski.isWeakSerreClass_isQuasicoherentOnSite B X hX
-    LinearTriangulatedEquivalence ℤ
-      (DerivedCategoryB.derivedCategoryB (SheafOfModules.isQuasicoherentOnSite.{u + 1, u, u, u}
-        (SmallZariski.structureSheaf B X hX))).FullSubcategory
-      (DerivedCategoryB.derivedCategoryB
+def _root_.Stacks.AlgebraicGeometry.Scheme.smallZariskiQuasicoherentDerivedEquivalence :
+    haveI := Stacks.AlgebraicGeometry.Scheme.isWeakSerreClass_isQuasicoherent_ringCatSheaf X
+    letI := Stacks.AlgebraicGeometry.SmallZariski.abelianModules B X hX
+    letI := Stacks.AlgebraicGeometry.SmallZariski.derivedCategoryModel B X hX
+    haveI := Stacks.AlgebraicGeometry.SmallZariski.isWeakSerreClass_isQuasicoherentOnSite B X hX
+    Stacks.CategoryTheory.LinearTriangulatedEquivalence ℤ
+      (Stacks.DerivedCategoryB.derivedCategoryB (Stacks.SheafOfModules.isQuasicoherentOnSite.{u + 1, u, u, u}
+        (Stacks.AlgebraicGeometry.SmallZariski.structureSheaf B X hX))).FullSubcategory
+      (Stacks.DerivedCategoryB.derivedCategoryB
         (SheafOfModules.isQuasicoherent X.ringCatSheaf)).FullSubcategory :=
-  haveI := Scheme.isWeakSerreClass_isQuasicoherent_ringCatSheaf X
-  letI := SmallZariski.abelianModules B X hX
-  letI := SmallZariski.derivedCategoryModel B X hX
-  haveI := SmallZariski.additive_restrictModuleEquivalence B X hX
-  haveI := SmallZariski.isWeakSerreClass_isQuasicoherentOnSite B X hX
-  derivedCategoryBLinearTriangulatedEquivalence (SmallZariski.restrictModuleEquivalence B X hX)
+  haveI := Stacks.AlgebraicGeometry.Scheme.isWeakSerreClass_isQuasicoherent_ringCatSheaf X
+  letI := Stacks.AlgebraicGeometry.SmallZariski.abelianModules B X hX
+  letI := Stacks.AlgebraicGeometry.SmallZariski.derivedCategoryModel B X hX
+  haveI := Stacks.AlgebraicGeometry.SmallZariski.additive_restrictModuleEquivalence B X hX
+  haveI := Stacks.AlgebraicGeometry.SmallZariski.isWeakSerreClass_isQuasicoherentOnSite B X hX
+  derivedCategoryBLinearTriangulatedEquivalence (Stacks.AlgebraicGeometry.SmallZariski.restrictModuleEquivalence B X hX)
     _ (SheafOfModules.isQuasicoherent X.ringCatSheaf)
-    (SmallZariski.isQuasicoherentOnSite_iff_isQuasicoherent_restrictModule B X hX)
+    (Stacks.AlgebraicGeometry.SmallZariski.isQuasicoherentOnSite_iff_isQuasicoherent_restrictModule B X hX)
 
 /-- **The comparison `(1) ≃ (3)`**: restriction to the affine opens induces an exact
 equivalence `D_QCoh(𝒪_X) ≌ D_QCoh(X_{affine, Zar}, 𝒪)`. -/
-def Scheme.affineZariskiQuasicoherentDerivedEquivalence :
-    haveI := Scheme.isWeakSerreClass_isQuasicoherent_ringCatSheaf X
-    LinearTriangulatedEquivalence ℤ
-      (DerivedCategoryB.derivedCategoryB
+def _root_.Stacks.AlgebraicGeometry.Scheme.affineZariskiQuasicoherentDerivedEquivalence :
+    haveI := Stacks.AlgebraicGeometry.Scheme.isWeakSerreClass_isQuasicoherent_ringCatSheaf X
+    Stacks.CategoryTheory.LinearTriangulatedEquivalence ℤ
+      (Stacks.DerivedCategoryB.derivedCategoryB
         (SheafOfModules.isQuasicoherent X.ringCatSheaf)).FullSubcategory
-      X.affineOpensQuasicoherentDerivedCategory :=
-  haveI := Scheme.isWeakSerreClass_isQuasicoherent_ringCatSheaf X
-  derivedCategoryBLinearTriangulatedEquivalence X.affineOpensModuleRestrictionEquivalence
+      (Stacks.AlgebraicGeometry.Scheme.affineOpensQuasicoherentDerivedCategory X) :=
+  haveI := Stacks.AlgebraicGeometry.Scheme.isWeakSerreClass_isQuasicoherent_ringCatSheaf X
+  derivedCategoryBLinearTriangulatedEquivalence (Stacks.AlgebraicGeometry.Scheme.affineOpensModuleRestrictionEquivalence X)
     (SheafOfModules.isQuasicoherent X.ringCatSheaf) _ fun M ↦
-      (congrFun X.isQuasicoherent_eq_isQuasicoherentOnSite_ringCatSheaf M).to_iff.trans
-        (X.isQuasicoherentOnSite_affineOpensModuleRestriction_iff M).symm
+      (congrFun (Stacks.AlgebraicGeometry.Scheme.isQuasicoherent_eq_isQuasicoherentOnSite_ringCatSheaf X) M).to_iff.trans
+        ((Stacks.AlgebraicGeometry.Scheme.isQuasicoherentOnSite_affineOpensModuleRestriction_iff X M)).symm
 
-attribute [local instance] affineChaotic_qcohCohomologyProperty_isTriangulated
+attribute [local instance] Stacks.AlgebraicGeometry.affineChaotic_qcohCohomologyProperty_isTriangulated
 
 /-- **The comparison `(4) ≃ (3)`**: the change of topology `ε : X_{affine, Zar} ⟶ X_affine` of
 Stacks 07A8, followed by the identification of sheaves and presheaves of modules on the chaotic
 site. -/
-def Scheme.affineChaoticQuasicoherentDerivedEquivalence :
-    LinearTriangulatedEquivalence ℤ
-      (qcohCohomologyProperty.{u} X.affineChaoticRingedSite).FullSubcategory
-      X.affineOpensQuasicoherentDerivedCategory :=
-  X.affineChaoticPresheafToZariskiStandard
+def _root_.Stacks.AlgebraicGeometry.Scheme.affineChaoticQuasicoherentDerivedEquivalence :
+    Stacks.CategoryTheory.LinearTriangulatedEquivalence ℤ
+      (qcohCohomologyProperty.{u} (Stacks.AlgebraicGeometry.Scheme.affineChaoticRingedSite X)).FullSubcategory
+      (Stacks.AlgebraicGeometry.Scheme.affineOpensQuasicoherentDerivedCategory X) :=
+  (Stacks.AlgebraicGeometry.Scheme.affineChaoticPresheafToZariskiStandard X)
 
 /-- **The comparison `(4) ≃ (5)`**: on the chaotic affine site, whose restriction homomorphisms
 are flat, `D_QCoh(X_affine, 𝒪)` and `QC(X_affine, 𝒪)` are the same subcategory of
 `D(X_affine, 𝒪)` (Stacks 0GZR), so the identity is an exact equivalence. -/
-def Scheme.affineChaoticQuasicoherentEquivQC :
-    LinearTriangulatedEquivalence ℤ
-      (qcohCohomologyProperty.{u} X.affineChaoticRingedSite).FullSubcategory
-      (QC.{u} (affineChaoticBaseChangeData.{u} X)) :=
+def _root_.Stacks.AlgebraicGeometry.Scheme.affineChaoticQuasicoherentEquivQC :
+    Stacks.CategoryTheory.LinearTriangulatedEquivalence ℤ
+      (qcohCohomologyProperty.{u} (Stacks.AlgebraicGeometry.Scheme.affineChaoticRingedSite X)).FullSubcategory
+      (QC.{u} (Stacks.AlgebraicGeometry.affineChaoticBaseChangeData.{u} X)) :=
   linearTriangulatedEquivalenceOfEq
-    (affineChaotic_isQC_eq_hasQuasicoherentCohomology.{u} X
-      (affineChaoticBaseChangeData.{u} X)).symm
+    (Stacks.AlgebraicGeometry.affineChaotic_isQC_eq_hasQuasicoherentCohomology.{u} X
+      (Stacks.AlgebraicGeometry.affineChaoticBaseChangeData.{u} X)).symm
 
 /-- The comparison `(4) ≃ (3)` lies over `Lε^*`: its functor, followed by the inclusion of
 `D_QCoh(X_{affine, Zar}, 𝒪)`, is the inclusion of `D_QCoh(X_affine, 𝒪)` followed by the passage
 from presheaves to sheaves of modules on the chaotic site and the derived pullback `Lε^*` along
 the coarsening `ε`. -/
-def Scheme.affineChaoticQuasicoherentDerivedEquivalenceFunctorCompιIso :
-    X.affineChaoticQuasicoherentDerivedEquivalence.equivalence.functor ⋙
-        (DerivedCategoryB.derivedCategoryB (SheafOfModules.isQuasicoherentOnSite.{u, u, u, u}
-          (Stacks.SheafOfModules.Tensor.ringSheaf X.affineZariskiRingedSite.O))).ι ≅
-      (qcohCohomologyProperty.{u} X.affineChaoticRingedSite).ι ⋙
-        X.affineChaoticSheafPresheafEquivalence.inverse.mapDerivedCategory ⋙
-          X.affineCoarseningDerivedPullback :=
+def _root_.Stacks.AlgebraicGeometry.Scheme.affineChaoticQuasicoherentDerivedEquivalenceFunctorCompιIso :
+    (Stacks.AlgebraicGeometry.Scheme.affineChaoticQuasicoherentDerivedEquivalence X).equivalence.functor ⋙
+        (Stacks.DerivedCategoryB.derivedCategoryB (Stacks.SheafOfModules.isQuasicoherentOnSite.{u, u, u, u}
+          (Stacks.SheafOfModules.Tensor.ringSheaf (Stacks.AlgebraicGeometry.Scheme.affineZariskiRingedSite X).O))).ι ≅
+      (qcohCohomologyProperty.{u} (Stacks.AlgebraicGeometry.Scheme.affineChaoticRingedSite X)).ι ⋙
+        (Stacks.AlgebraicGeometry.Scheme.affineChaoticSheafPresheafEquivalence X).inverse.mapDerivedCategory ⋙
+          (Stacks.AlgebraicGeometry.Scheme.affineCoarseningDerivedPullback X) :=
   Iso.refl _
 
 /-- **Stacks 0GZZ.** Let `X` be a scheme, and let `Sch_Zar` be a big Zariski site containing it.
@@ -610,69 +610,69 @@ The derived categories of sheaves of modules are taken at the standard model
 those of presheaves of modules at the model of
 `Stacks.ModulesOnACategory.QuasiCoherentEquivalence.DMod`. -/
 @[stacks 0GZZ]
-theorem Scheme.nonempty_quasicoherentDerived_linearTriangulatedEquivalences :
-    letI := SmallZariski.abelianModules B X hX
-    letI := SmallZariski.derivedCategoryModel B X hX
-    haveI := Scheme.isWeakSerreClass_isQuasicoherent_ringCatSheaf X
-    haveI := SmallZariski.isWeakSerreClass_isQuasicoherentOnSite B X hX
-    haveI := SmallZariski.additive_restrictModuleEquivalence B X hX
+theorem _root_.Stacks.AlgebraicGeometry.Scheme.nonempty_quasicoherentDerived_linearTriangulatedEquivalences :
+    letI := Stacks.AlgebraicGeometry.SmallZariski.abelianModules B X hX
+    letI := Stacks.AlgebraicGeometry.SmallZariski.derivedCategoryModel B X hX
+    haveI := Stacks.AlgebraicGeometry.Scheme.isWeakSerreClass_isQuasicoherent_ringCatSheaf X
+    haveI := Stacks.AlgebraicGeometry.SmallZariski.isWeakSerreClass_isQuasicoherentOnSite B X hX
+    haveI := Stacks.AlgebraicGeometry.SmallZariski.additive_restrictModuleEquivalence B X hX
     -- the five subcategories are triangulated
-    (DerivedCategoryB.derivedCategoryB
+    (Stacks.DerivedCategoryB.derivedCategoryB
         (SheafOfModules.isQuasicoherent X.ringCatSheaf)).IsTriangulated ∧
-    (DerivedCategoryB.derivedCategoryB (SheafOfModules.isQuasicoherentOnSite.{u + 1, u, u, u}
-        (SmallZariski.structureSheaf B X hX))).IsTriangulated ∧
-    (DerivedCategoryB.derivedCategoryB (SheafOfModules.isQuasicoherentOnSite.{u, u, u, u}
-        (Stacks.SheafOfModules.Tensor.ringSheaf X.affineZariskiRingedSite.O))).IsTriangulated ∧
-    (qcohCohomologyProperty.{u} X.affineChaoticRingedSite).IsTriangulated ∧
-    (isQCProperty.{u} (affineChaoticBaseChangeData.{u} X)).IsTriangulated ∧
+    (Stacks.DerivedCategoryB.derivedCategoryB (Stacks.SheafOfModules.isQuasicoherentOnSite.{u + 1, u, u, u}
+        (Stacks.AlgebraicGeometry.SmallZariski.structureSheaf B X hX))).IsTriangulated ∧
+    (Stacks.DerivedCategoryB.derivedCategoryB (Stacks.SheafOfModules.isQuasicoherentOnSite.{u, u, u, u}
+        (Stacks.SheafOfModules.Tensor.ringSheaf (Stacks.AlgebraicGeometry.Scheme.affineZariskiRingedSite X).O))).IsTriangulated ∧
+    (qcohCohomologyProperty.{u} (Stacks.AlgebraicGeometry.Scheme.affineChaoticRingedSite X)).IsTriangulated ∧
+    (isQCProperty.{u} (Stacks.AlgebraicGeometry.affineChaoticBaseChangeData.{u} X)).IsTriangulated ∧
     -- `(2) ≃ (1)`, over derived restriction along Descent, Remark 03FG
-    (∃ e : LinearTriangulatedEquivalence ℤ
-        (DerivedCategoryB.derivedCategoryB (SheafOfModules.isQuasicoherentOnSite.{u + 1, u, u, u}
-          (SmallZariski.structureSheaf B X hX))).FullSubcategory
-        (DerivedCategoryB.derivedCategoryB
+    (∃ e : Stacks.CategoryTheory.LinearTriangulatedEquivalence ℤ
+        (Stacks.DerivedCategoryB.derivedCategoryB (Stacks.SheafOfModules.isQuasicoherentOnSite.{u + 1, u, u, u}
+          (Stacks.AlgebraicGeometry.SmallZariski.structureSheaf B X hX))).FullSubcategory
+        (Stacks.DerivedCategoryB.derivedCategoryB
           (SheafOfModules.isQuasicoherent X.ringCatSheaf)).FullSubcategory,
       Nonempty (e.equivalence.functor ⋙
-          (DerivedCategoryB.derivedCategoryB (SheafOfModules.isQuasicoherent X.ringCatSheaf)).ι ≅
-        (DerivedCategoryB.derivedCategoryB (SheafOfModules.isQuasicoherentOnSite.{u + 1, u, u, u}
-          (SmallZariski.structureSheaf B X hX))).ι ⋙
-          (SmallZariski.restrictModuleEquivalence B X hX).functor.mapDerivedCategory)) ∧
+          (Stacks.DerivedCategoryB.derivedCategoryB (SheafOfModules.isQuasicoherent X.ringCatSheaf)).ι ≅
+        (Stacks.DerivedCategoryB.derivedCategoryB (Stacks.SheafOfModules.isQuasicoherentOnSite.{u + 1, u, u, u}
+          (Stacks.AlgebraicGeometry.SmallZariski.structureSheaf B X hX))).ι ⋙
+          (Stacks.AlgebraicGeometry.SmallZariski.restrictModuleEquivalence B X hX).functor.mapDerivedCategory)) ∧
     -- `(1) ≃ (3)`, over derived restriction to the affine opens
-    (∃ e : LinearTriangulatedEquivalence ℤ
-        (DerivedCategoryB.derivedCategoryB
+    (∃ e : Stacks.CategoryTheory.LinearTriangulatedEquivalence ℤ
+        (Stacks.DerivedCategoryB.derivedCategoryB
           (SheafOfModules.isQuasicoherent X.ringCatSheaf)).FullSubcategory
-        X.affineOpensQuasicoherentDerivedCategory,
+        (Stacks.AlgebraicGeometry.Scheme.affineOpensQuasicoherentDerivedCategory X),
       Nonempty (e.equivalence.functor ⋙
-          (DerivedCategoryB.derivedCategoryB (SheafOfModules.isQuasicoherentOnSite.{u, u, u, u}
-            (Stacks.SheafOfModules.Tensor.ringSheaf X.affineZariskiRingedSite.O))).ι ≅
-        (DerivedCategoryB.derivedCategoryB (SheafOfModules.isQuasicoherent X.ringCatSheaf)).ι ⋙
-          X.affineOpensModuleRestrictionEquivalence.functor.mapDerivedCategory)) ∧
+          (Stacks.DerivedCategoryB.derivedCategoryB (Stacks.SheafOfModules.isQuasicoherentOnSite.{u, u, u, u}
+            (Stacks.SheafOfModules.Tensor.ringSheaf (Stacks.AlgebraicGeometry.Scheme.affineZariskiRingedSite X).O))).ι ≅
+        (Stacks.DerivedCategoryB.derivedCategoryB (SheafOfModules.isQuasicoherent X.ringCatSheaf)).ι ⋙
+          (Stacks.AlgebraicGeometry.Scheme.affineOpensModuleRestrictionEquivalence X).functor.mapDerivedCategory)) ∧
     -- `(4) ≃ (3)`, over sheafification for the chaotic topology followed by `Lε^*`
-    (∃ e : LinearTriangulatedEquivalence ℤ
-        (qcohCohomologyProperty.{u} X.affineChaoticRingedSite).FullSubcategory
-        X.affineOpensQuasicoherentDerivedCategory,
+    (∃ e : Stacks.CategoryTheory.LinearTriangulatedEquivalence ℤ
+        (qcohCohomologyProperty.{u} (Stacks.AlgebraicGeometry.Scheme.affineChaoticRingedSite X)).FullSubcategory
+        (Stacks.AlgebraicGeometry.Scheme.affineOpensQuasicoherentDerivedCategory X),
       Nonempty (e.equivalence.functor ⋙
-          (DerivedCategoryB.derivedCategoryB (SheafOfModules.isQuasicoherentOnSite.{u, u, u, u}
-            (Stacks.SheafOfModules.Tensor.ringSheaf X.affineZariskiRingedSite.O))).ι ≅
-        (qcohCohomologyProperty.{u} X.affineChaoticRingedSite).ι ⋙
-          X.affineChaoticSheafPresheafEquivalence.inverse.mapDerivedCategory ⋙
-            X.affineCoarseningDerivedPullback)) ∧
+          (Stacks.DerivedCategoryB.derivedCategoryB (Stacks.SheafOfModules.isQuasicoherentOnSite.{u, u, u, u}
+            (Stacks.SheafOfModules.Tensor.ringSheaf (Stacks.AlgebraicGeometry.Scheme.affineZariskiRingedSite X).O))).ι ≅
+        (qcohCohomologyProperty.{u} (Stacks.AlgebraicGeometry.Scheme.affineChaoticRingedSite X)).ι ⋙
+          (Stacks.AlgebraicGeometry.Scheme.affineChaoticSheafPresheafEquivalence X).inverse.mapDerivedCategory ⋙
+            (Stacks.AlgebraicGeometry.Scheme.affineCoarseningDerivedPullback X))) ∧
     -- `(4) ≃ (5)`, over the identity of `D(X_affine, 𝒪)`
-    (∃ e : LinearTriangulatedEquivalence ℤ
-        (qcohCohomologyProperty.{u} X.affineChaoticRingedSite).FullSubcategory
-        (QC.{u} (affineChaoticBaseChangeData.{u} X)),
-      Nonempty (e.equivalence.functor ⋙ QCι.{u} (affineChaoticBaseChangeData.{u} X) ≅
-        (qcohCohomologyProperty.{u} X.affineChaoticRingedSite).ι)) := by
-  let := SmallZariski.abelianModules B X hX
-  let := SmallZariski.derivedCategoryModel B X hX
-  have := Scheme.isWeakSerreClass_isQuasicoherent_ringCatSheaf X
-  have := SmallZariski.isWeakSerreClass_isQuasicoherentOnSite B X hX
-  have := SmallZariski.additive_restrictModuleEquivalence B X hX
+    (∃ e : Stacks.CategoryTheory.LinearTriangulatedEquivalence ℤ
+        (qcohCohomologyProperty.{u} (Stacks.AlgebraicGeometry.Scheme.affineChaoticRingedSite X)).FullSubcategory
+        (QC.{u} (Stacks.AlgebraicGeometry.affineChaoticBaseChangeData.{u} X)),
+      Nonempty (e.equivalence.functor ⋙ QCι.{u} (Stacks.AlgebraicGeometry.affineChaoticBaseChangeData.{u} X) ≅
+        (qcohCohomologyProperty.{u} (Stacks.AlgebraicGeometry.Scheme.affineChaoticRingedSite X)).ι)) := by
+  let := Stacks.AlgebraicGeometry.SmallZariski.abelianModules B X hX
+  let := Stacks.AlgebraicGeometry.SmallZariski.derivedCategoryModel B X hX
+  have := Stacks.AlgebraicGeometry.Scheme.isWeakSerreClass_isQuasicoherent_ringCatSheaf X
+  have := Stacks.AlgebraicGeometry.SmallZariski.isWeakSerreClass_isQuasicoherentOnSite B X hX
+  have := Stacks.AlgebraicGeometry.SmallZariski.additive_restrictModuleEquivalence B X hX
   exact ⟨inferInstance, inferInstance, inferInstance, inferInstance, inferInstance,
-    ⟨X.smallZariskiQuasicoherentDerivedEquivalence B hX, ⟨Iso.refl _⟩⟩,
-    ⟨X.affineZariskiQuasicoherentDerivedEquivalence, ⟨Iso.refl _⟩⟩,
-    ⟨X.affineChaoticQuasicoherentDerivedEquivalence,
-      ⟨X.affineChaoticQuasicoherentDerivedEquivalenceFunctorCompιIso⟩⟩,
-    ⟨X.affineChaoticQuasicoherentEquivQC, ⟨Iso.refl _⟩⟩⟩
+    ⟨(Stacks.AlgebraicGeometry.Scheme.smallZariskiQuasicoherentDerivedEquivalence (X := X) B hX), ⟨Iso.refl _⟩⟩,
+    ⟨(Stacks.AlgebraicGeometry.Scheme.affineZariskiQuasicoherentDerivedEquivalence X), ⟨Iso.refl _⟩⟩,
+    ⟨(Stacks.AlgebraicGeometry.Scheme.affineChaoticQuasicoherentDerivedEquivalence X),
+      ⟨(Stacks.AlgebraicGeometry.Scheme.affineChaoticQuasicoherentDerivedEquivalenceFunctorCompιIso X)⟩⟩,
+    ⟨(Stacks.AlgebraicGeometry.Scheme.affineChaoticQuasicoherentEquivQC X), ⟨Iso.refl _⟩⟩⟩
 
 end Chaotic
 

@@ -56,14 +56,16 @@ What this file changes is where in the composite it sits.
 * [Stacks Project, Tag 0GMT](https://stacks.math.columbia.edu/tag/0GMT)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.MonoidalCategory
+open _root_.CategoryTheory _root_.CategoryTheory.MonoidalCategory
 open CochainComplex.ExtendScalars
 
 universe uR uA v
 
 namespace CochainComplex.DerivedTensor
+open scoped _root_.CochainComplex
 
 attribute [local instance] Dualizing.extendScalarsAdditiveOfRingHom
 
@@ -172,8 +174,8 @@ public theorem unit_comp_restrict_transportedMonoidalInv
         (mapCochainComplex.{max uR uA v} (liftRingHom.{uR, uA, v} f)).obj
           (((scalarLiftFunctor.{uR, max uA v} R).mapHomologicalComplex
             (ComplexShape.up ℤ)).obj L) ⟶ Z) :
-    ((ModuleCat.extendRestrictScalarsAdj.{max uR uA v}
-            (liftRingHom.{uR, uA, v} f)).mapHomologicalComplex (ComplexShape.up ℤ)).unit.app
+    ((CategoryTheory.Adjunction.mapHomologicalComplex (ModuleCat.extendRestrictScalarsAdj.{max uR uA v}
+            (liftRingHom.{uR, uA, v} f)) (ComplexShape.up ℤ))).unit.app
           ((((scalarLiftFunctor.{uR, max uA v} R).mapHomologicalComplex
               (ComplexShape.up ℤ)).obj K) ⊗
             (((scalarLiftFunctor.{uR, max uA v} R).mapHomologicalComplex
@@ -195,3 +197,4 @@ public theorem unit_comp_restrict_transportedMonoidalInv
 end CochainComplex.DerivedTensor
 
 end
+end Stacks

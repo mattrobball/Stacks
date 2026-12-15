@@ -73,9 +73,10 @@ which is the universe in which the pullback of Stacks 06WC exists.
 * [Stacks Project, Tag 075D](https://stacks.math.columbia.edu/tag/075D)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open AlgebraicGeometry CategoryTheory Opposite
+open _root_.AlgebraicGeometry _root_.CategoryTheory Opposite
 
 universe u v w
 
@@ -118,7 +119,7 @@ namespace AlgebraicGeometry.Stack
 
 variable (B : BigFppfSite.{u}) (E : BigEtaleSite.{u}) (h : E.cutoff = B.cutoff)
   (S : Scheme.{u}) (hS : B.Contains S)
-  {𝒳 : Type v} [Category.{w} 𝒳] (p : 𝒳 ⥤ BigFppfOver B S hS) (hp : p.IsFiberedInGroupoids)
+  {𝒳 : Type v} [Category.{w} 𝒳] (p : 𝒳 ⥤ BigFppfOver B S hS) (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p))
 
 /-- A presheaf of modules on `𝒳` is *cartesian along the arrows of the affine subcategory* when
 for every arrow `y ⟶ y'` of `𝒳` between objects lying over affine schemes the base-change map
@@ -182,7 +183,7 @@ theorem isQuasicoherentFppf_of_isCartesianOnAffineObjects
           (BigFppfOver.associatedTopology B S hS p .etale) (AffineCategory.inclusion B S hS p)
           (FibredSite.ringStructureSheafCore B S hS p hp .etale)).obj M).val f) :=
     fun f => isIso_restrictionBaseChange_of_isCartesianOnAffineObjects B S hS p hp F hc f.unop
-  have hq : M.IsQuasicoherentOnSite := by
+  have hq : (SheafOfModules.IsQuasicoherentOnSite M) := by
     refine AffineCategory.isQuasicoherentOnSite_of_moduleRestriction B S hS p
       (associatedAffineTopology B S hS p (BigAffineFppf.siteKindTopology B S hS .etale))
       (BigFppfOver.associatedTopology B S hS p .etale) hp _ _ ?_
@@ -415,3 +416,4 @@ theorem isQuasicoherentFppf_iff_isLocallyQuasicoherent_and_isIso_sheafifiedRestr
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

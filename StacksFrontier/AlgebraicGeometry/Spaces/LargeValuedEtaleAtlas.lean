@@ -63,24 +63,26 @@ a surjective étale base change, and restriction along that base change is injec
 * [Stacks Project, Tag 0BGR](https://stacks.math.columbia.edu/tag/0BGR)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe w u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- The property of being surjective on underlying schemes, read on the big fppf site. -/
 abbrev surjectiveOnSite : MorphismProperty (BigFppfOver B S hS) :=
-  MorphismProperty.inverseImage (@Surjective.{u} : MorphismProperty Scheme.{u})
+  MorphismProperty.inverseImage (@AlgebraicGeometry.Surjective.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
     (BigFppfOver.toScheme B S hS)
 
 /-- The property of being étale on underlying schemes, read on the big fppf site. -/
 abbrev etaleOnSite : MorphismProperty (BigFppfOver B S hS) :=
-  MorphismProperty.inverseImage (@Etale.{u} : MorphismProperty Scheme.{u})
+  MorphismProperty.inverseImage (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
     (BigFppfOver.toScheme B S hS)
 
 /-- **Stacks 0BGR** for presheaves with values in a universe `max w u` independent of the
@@ -170,7 +172,7 @@ theorem isRepresentableByAlgebraicSpacesULift_of_comp_of_surjective_etale
     IsRepresentableByAlgebraicSpacesULift.{w} B S hS b := by
   intro U ξ
   have hsheaf : Presheaf.IsSheaf (BigFppfOver.topology B S hS) (pullback ξ b) :=
-    Presheaf.isSheaf_pullback _ ξ b
+    CategoryTheory.Presheaf.isSheaf_pullback _ ξ b
       (isAlgebraicSpaceULift_uliftYoneda.{w} B S hS U).isSheaf hG hH
   have hX : IsAlgebraicSpaceULift.{w} B S hS (pullback (pullback.snd ξ b) a) :=
     isAlgebraicSpaceULift_of_iso B S hS (pullbackLeftPullbackSndIso ξ b a).symm (hcomp U ξ)
@@ -181,7 +183,7 @@ theorem isRepresentableByAlgebraicSpacesULift_of_comp_of_surjective_etale
 base-change stable property `P` satisfies the relative form of `P` along the universe-lifted
 Yoneda embedding: the universe lift is a fully faithful functor preserving fibre products, so
 the relative property is the one along the Yoneda embedding itself. -/
-theorem relative_uliftYoneda_map (P : MorphismProperty Scheme.{u})
+theorem relative_uliftYoneda_map (P : MorphismProperty AlgebraicGeometry.Scheme.{u})
     [P.IsStableUnderBaseChange] {T' T : BigFppfOver B S hS} (q : T' ⟶ T)
     (hq : P ((BigFppfOver.toScheme B S hS).map q)) :
     (MorphismProperty.inverseImage P (BigFppfOver.toScheme B S hS)).relative
@@ -211,14 +213,14 @@ theorem isRepresentableByAlgebraicSpacesULift_of_forall_surjective_etale_cover
     (hY : Presheaf.IsSheaf (BigFppfOver.topology B S hS) Y)
     (h : ∀ (T : BigFppfOver B S hS) (ξ : (uliftYoneda.{w}).obj T ⟶ Y),
       ∃ (T' : BigFppfOver B S hS) (q : T' ⟶ T),
-        Surjective ((BigFppfOver.toScheme B S hS).map q) ∧
-        Etale ((BigFppfOver.toScheme B S hS).map q) ∧
+        AlgebraicGeometry.Surjective ((BigFppfOver.toScheme B S hS).map q) ∧
+        AlgebraicGeometry.Etale ((BigFppfOver.toScheme B S hS).map q) ∧
         IsAlgebraicSpaceULift.{w} B S hS (pullback ((uliftYoneda.{w}).map q ≫ ξ) f)) :
     IsRepresentableByAlgebraicSpacesULift.{w} B S hS f := by
   intro T ξ
   obtain ⟨T', q, hqs, hqe, halg⟩ := h T ξ
   have hsheaf : Presheaf.IsSheaf (BigFppfOver.topology B S hS) (pullback ξ f) :=
-    Presheaf.isSheaf_pullback _ ξ f
+    CategoryTheory.Presheaf.isSheaf_pullback _ ξ f
       (isAlgebraicSpaceULift_uliftYoneda.{w} B S hS T).isSheaf hX hY
   have halg' : IsAlgebraicSpaceULift.{w} B S hS
       (pullback ((uliftYoneda.{w}).map q) (pullback.fst ξ f)) :=
@@ -231,3 +233,4 @@ theorem isRepresentableByAlgebraicSpacesULift_of_forall_surjective_etale_cover
 end AlgebraicGeometry.Space
 
 end
+end Stacks

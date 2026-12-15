@@ -32,12 +32,14 @@ the hypothesis on the restriction be applied there.
 
 @[expose] public section
 
+namespace Stacks
 open CategoryTheory CategoryTheory.Limits
 open scoped ZeroObject
 
 universe u v w
 
 namespace ModuleCat
+open scoped _root_.ModuleCat
 
 variable {A : Type u} [CommRing A] {B : Type w} [Ring B]
 
@@ -246,3 +248,4 @@ theorem preservesFiniteLimits_of_finiteModuleRestriction : PreservesFiniteLimits
   exact Functor.preservesFiniteLimits_of_preservesKernels E
 
 end ModuleCat
+end Stacks

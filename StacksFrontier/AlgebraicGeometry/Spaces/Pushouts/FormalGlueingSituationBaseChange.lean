@@ -96,24 +96,26 @@ the constructor below, so a statement phrased at it is out of reach of `rw` and 
 * [Stacks Project, Tag 05VW](https://stacks.math.columbia.edu/tag/05VW)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space.FormalGlueingSituation
+open scoped _root_.AlgebraicGeometry
 
 /-- Pullbacks of presheaves on `BigFppfOver B S hS`, given directly: instance search for them
 times out under Lean v4.35.0. -/
 local instance (priority := high) hasPullback_presheaf_FormalGlueingSituationBaseChange
-    {B : BigFppfSite.{u}} {S : Scheme.{u}}
+    {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}}
     {hS : B.Contains S} {X Y Z : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (f : X ⟶ Z) (g : Y ⟶ Z) :
     HasLimit (cospan f g) :=
   (Limits.functorCategoryHasLimitsOfShape :
     HasPullbacks ((BigFppfOver B S hS)ᵒᵖ ⥤ Type u)).has_limit _
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
     (D : FormalGlueingSituation B S hS) {X' : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
     (hX' : IsAlgebraicSpace B S hS X') (g : X' ⟶ D.X)
 
@@ -125,7 +127,7 @@ Each of the six conditions of Stacks 0AEV is a base-change stability that is alr
 module docstring says which discharges which.  Flatness of `g` is not used. -/
 def baseChangeAlong : FormalGlueingSituation B S hS where
   X := X'
-  Y := pullback D.f g
+  Y := Limits.pullback D.f g
   algebraicSpace_X := hX'
   algebraicSpace_Y :=
     isAlgebraicSpace_pullback B S hS D.f g D.algebraicSpace_Y hX' D.algebraicSpace_X
@@ -140,9 +142,9 @@ def baseChangeAlong : FormalGlueingSituation B S hS where
     IsFinitePresentation.of_isPullback B S hS
       (isClosedSubspace_preimage B S hS g D.Z D.algebraicSpace_X hX' D.closed_Z).1
       D.closed_Z.1 hX' D.algebraicSpace_X
-      (Subfunctor.isPullback_preimage g D.Z) D.finitePresentation_Z
+      (CategoryTheory.Subfunctor.isPullback_preimage g D.Z) D.finitePresentation_Z
   iso_over_Z :=
-    Subfunctor.isIso_fromPreimage_preimage_of_isPullback
+    CategoryTheory.Subfunctor.isIso_fromPreimage_preimage_of_isPullback
       (IsPullback.of_hasPullback D.f g).flip D.Z D.iso_over_Z
   flat_at_preimage_Z := by
     intro x
@@ -151,12 +153,12 @@ def baseChangeAlong : FormalGlueingSituation B S hS where
         D.algebraicSpace_X)
       D.algebraicSpace_Y hX' D.algebraicSpace_X
       (IsPullback.of_hasPullback D.f g) _ ?_
-    have hZ := Subfunctor.preimage_preimage_of_isPullback D.Z
+    have hZ := CategoryTheory.Subfunctor.preimage_preimage_of_isPullback D.Z
       (IsPullback.of_hasPullback D.f g)
-    have hι : Subfunctor.mapOfEqPreimage (D.Z.preimage D.f) (pullback.fst D.f g) hZ ≫
+    have hι : CategoryTheory.Subfunctor.mapOfEqPreimage (D.Z.preimage D.f) (pullback.fst D.f g) hZ ≫
         (D.Z.preimage D.f).ι = _ ≫ pullback.fst D.f g := Subfunctor.lift_ι _ _
     have hflat := D.flat_at_preimage_Z (pointsMap B S hS _
-      (Subfunctor.mapOfEqPreimage (D.Z.preimage D.f) (pullback.fst D.f g) hZ) x)
+      (CategoryTheory.Subfunctor.mapOfEqPreimage (D.Z.preimage D.f) (pullback.fst D.f g) hZ) x)
     rwa [← pointsMap_comp_apply, hι, pointsMap_comp_apply] at hflat
 
 /-- The open complement of the closed part of the base change is the inverse image of the open
@@ -172,7 +174,7 @@ theorem baseChangeAlong_V_eq : (D.baseChangeAlong hX' g).V = D.V.preimage (pullb
   change ((D.baseChangeAlong hX' g).U).preimage (pullback.snd D.f g) =
     (D.U.preimage D.f).preimage (pullback.fst D.f g)
   rw [baseChangeAlong_U_eq]
-  exact Subfunctor.preimage_preimage_of_isPullback D.U (IsPullback.of_hasPullback D.f g)
+  exact CategoryTheory.Subfunctor.preimage_preimage_of_isPullback D.U (IsPullback.of_hasPullback D.f g)
 
 /-- **The base-change data of Stacks 0AEZ for a flat morphism of ambient spaces.** For a flat
 `g : X' ⟶ X` the situation `AlgebraicGeometry.Space.FormalGlueingSituation.baseChangeAlong` carries
@@ -194,21 +196,21 @@ def flatBaseChangeAlong (hg : IsFlat B S hS g) : FlatBaseChange D (D.baseChangeA
       (IsPullback.of_hasPullback D.f g)
   Z_eq := rfl
   gU := ObjectProperty.homMk
-    (Subfunctor.mapOfEqPreimage D.U g (baseChangeAlong_U_eq D hX' g))
+    (CategoryTheory.Subfunctor.mapOfEqPreimage D.U g (baseChangeAlong_U_eq D hX' g))
   isPullback_U :=
     IsPullback.of_map_of_faithful
       (ObjectProperty.ι (fun F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u => IsAlgebraicSpace B S hS F))
-      (Subfunctor.isPullback_mapOfEqPreimage D.U g (baseChangeAlong_U_eq D hX' g))
+      (CategoryTheory.Subfunctor.isPullback_mapOfEqPreimage D.U g (baseChangeAlong_U_eq D hX' g))
   gV := ObjectProperty.homMk
-    (Subfunctor.mapOfEqPreimage D.V (pullback.fst D.f g) (baseChangeAlong_V_eq D hX' g))
+    (CategoryTheory.Subfunctor.mapOfEqPreimage D.V (pullback.fst D.f g) (baseChangeAlong_V_eq D hX' g))
   isPullback_V :=
     IsPullback.of_map_of_faithful
       (ObjectProperty.ι (fun F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u => IsAlgebraicSpace B S hS F))
-      (Subfunctor.isPullback_mapOfEqPreimage D.V (pullback.fst D.f g)
+      (CategoryTheory.Subfunctor.isPullback_mapOfEqPreimage D.V (pullback.fst D.f g)
         (baseChangeAlong_V_eq D hX' g))
   overlapRestriction_comm :=
     ObjectProperty.hom_ext _
-      (Subfunctor.mapOfEqPreimage_comm D.U (IsPullback.of_hasPullback D.f g)
+      (CategoryTheory.Subfunctor.mapOfEqPreimage_comm D.U (IsPullback.of_hasPullback D.f g)
         (baseChangeAlong_U_eq D hX' g) (baseChangeAlong_V_eq D hX' g))
 
 /-! ### The same for a morphism of algebraic spaces -/
@@ -235,3 +237,4 @@ def flatBaseChange {X'' : AlgebraicSpaces B S hS} (k : X'' ⟶ D.spaceX)
 end AlgebraicGeometry.Space.FormalGlueingSituation
 
 end
+end Stacks

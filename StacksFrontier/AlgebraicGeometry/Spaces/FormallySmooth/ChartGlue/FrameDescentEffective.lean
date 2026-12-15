@@ -59,8 +59,8 @@ structure Descended (t : E₁ (A' := A') R A B ≃ₗ[B ⊗[A] B] E₂ (A' := A'
   e : (B ⊗[A] M) ≃ₗ[B] FrameModule (A' := A') R B
   /-- Compatibility with the transition. -/
   compat : ∀ (a b : B) (m : M),
-    t ((show restrictModule A B (frameModuleCat (A' := A') R B) from e (a ⊗ₜ[A] m)) ⊗ₜ[A] b) =
-      a ⊗ₜ[A] (show restrictModule A B (frameModuleCat (A' := A') R B) from e (b ⊗ₜ[A] m))
+    t ((show ModuleCat.restrictModule A B (frameModuleCat (A' := A') R B) from e (a ⊗ₜ[A] m)) ⊗ₜ[A] b) =
+      a ⊗ₜ[A] (show ModuleCat.restrictModule A B (frameModuleCat (A' := A') R B) from e (b ⊗ₜ[A] m))
 
 variable (hC₂ : P (CommAlgCat.of A' (B ⊗[A] B)))
   (hpt : Φ.pt (C₂ A B hC₂) (w₁ R A B hC₂) = Φ.pt (C₂ A B hC₂) (w₂ R A B hC₂))
@@ -74,7 +74,7 @@ include hC₃ hF₃ in
 theorem exists_descended [Module.FaithfullyFlat A B] :
     Nonempty (Descended R A B (transition R Φ hC₂ hpt hE₁ hE₂)) := by
   obtain ⟨M, e, he⟩ :=
-    DescentData.isEffective_of_faithfullyFlat A B (descentData R Φ hC₂ hpt hE₁ hE₂ hC₃ hF₃)
+    ModuleCat.DescentData.isEffective_of_faithfullyFlat A B (descentData R Φ hC₂ hpt hE₁ hE₂ hC₃ hF₃)
   exact ⟨⟨M, e, he⟩⟩
 
 namespace Descended
@@ -156,7 +156,7 @@ lemma extendLeft_eq_extendRight_comp (φ : Dm'.M →ₗ[A] N) :
   | tmul a m =>
     rw [extendLeft_ι₁, frameMap_e_tmul, LinearMap.comp_apply, LinearEquiv.coe_toLinearMap]
     change _ = extendRight R _ (transition R Φ hC₂ hpt hE₁ hE₂
-      ((show restrictModule A B (frameModuleCat (A' := A') R B) from Dm'.e (a ⊗ₜ[A] m)) ⊗ₜ[A]
+      ((show ModuleCat.restrictModule A B (frameModuleCat (A' := A') R B) from Dm'.e (a ⊗ₜ[A] m)) ⊗ₜ[A]
         (1 : B)))
     rw [Dm'.compat]
     change _ = extendRight R _ (a ⊗ₜ[A] toRM R A (Dm'.e ((1 : B) ⊗ₜ[A] m)))

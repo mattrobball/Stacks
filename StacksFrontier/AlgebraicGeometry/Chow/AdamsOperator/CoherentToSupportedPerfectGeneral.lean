@@ -35,15 +35,17 @@ in `Type (u + 1)`).
 * [Stacks Project, Tag 087T](https://stacks.math.columbia.edu/tag/087T)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Pretriangulated StrictlyPerfect
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.Pretriangulated StrictlyPerfect
 
 universe w v u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
-variable {X Z : Scheme.{u}} (i : Z ⟶ X) [IsClosedImmersion i] (hX : IsRegular X)
+variable {X Z : AlgebraicGeometry.Scheme.{u}} (i : Z ⟶ X) [AlgebraicGeometry.IsClosedImmersion i] (hX : IsRegular X)
 
 /-- **A coherent module on a closed subscheme of a regular scheme, pushed forward and placed in
 degree zero, is a perfect complex supported on that subscheme.** The direct image `i_*ℱ` of a
@@ -56,11 +58,11 @@ def singlePushforwardSupportedPerfectGeneral
     (F : Stacks.SheafOfModules.CoherentModules Z.ringCatSheaf) :
     supportedPerfectDerivedCategory i :=
   ⟨(DerivedCategory.singleFunctor (OXMod.{u, u} X.toRingedSpace) 0).obj
-      ((Scheme.Modules.pushforward i).obj F.obj),
-    have : IsLocallyNoetherian X := isLocallyNoetherian_of_isRegular hX
-    have : SheafOfModules.IsCoherent (F.obj : Z.Modules) :=
+      ((AlgebraicGeometry.Scheme.Modules.pushforward i).obj F.obj),
+    have : AlgebraicGeometry.IsLocallyNoetherian X := isLocallyNoetherian_of_isRegular hX
+    have : Root.SheafOfModules.IsCoherent (F.obj : Z.Modules) :=
       CoherentAbelian.isCoherent_of_stacksIsCoherent F.property
-    have : SheafOfModules.IsCoherent ((Scheme.Modules.pushforward i).obj F.obj) :=
+    have : Root.SheafOfModules.IsCoherent ((AlgebraicGeometry.Scheme.Modules.pushforward i).obj F.obj) :=
       isCoherent_pushforward_of_isClosedImmersion i (F.obj : Z.Modules)
     isPerfect_single_of_isCoherent_of_isRegular hX _, by
     intro n
@@ -68,16 +70,16 @@ def singlePushforwardSupportedPerfectGeneral
     · subst hn
       refine (SheafOfModules.supp_eq_of_iso ((DerivedCategory.singleFunctorCompHomologyFunctorIso
         (OXMod.{u, u} X.toRingedSpace) 0).app
-          ((Scheme.Modules.pushforward i).obj F.obj))).subset.trans ?_
+          ((AlgebraicGeometry.Scheme.Modules.pushforward i).obj F.obj))).subset.trans ?_
       intro x hx
       by_contra hxr
       exact notMem_supp_pushforward_of_notMemRange i (F.obj : Z.Modules) x hxr hx
     · have hz := DerivedCategory.isZero_homology_singleFunctor_obj
-        (C := OXMod.{u, u} X.toRingedSpace) ((Scheme.Modules.pushforward i).obj F.obj) hn
+        (C := OXMod.{u, u} X.toRingedSpace) ((AlgebraicGeometry.Scheme.Modules.pushforward i).obj F.obj) hn
       have h0 : SheafOfModules.supp
           ((DerivedCategory.homologyFunctor (OXMod.{u, u} X.toRingedSpace) n).obj
             ((DerivedCategory.singleFunctor (OXMod.{u, u} X.toRingedSpace) 0).obj
-              ((Scheme.Modules.pushforward i).obj F.obj))) = ∅ :=
+              ((AlgebraicGeometry.Scheme.Modules.pushforward i).obj F.obj))) = ∅ :=
         SheafOfModules.supp_eq_empty_of_isZero hz
       exact h0.subset.trans (Set.empty_subset _)⟩
 
@@ -89,7 +91,7 @@ theorem singlePushforwardSupportedPerfectGeneral_obj
     (F : Stacks.SheafOfModules.CoherentModules Z.ringCatSheaf) :
     (singlePushforwardSupportedPerfectGeneral i hX F).obj =
       (DerivedCategory.singleFunctor (OXMod.{u, u} X.toRingedSpace) 0).obj
-        ((Scheme.Modules.pushforward i).obj F.obj) :=
+        ((AlgebraicGeometry.Scheme.Modules.pushforward i).obj F.obj) :=
   rfl
 
 /-- **The class of `(i_*ℱ)[0]` is additive along short exact sequences of coherent modules.** The
@@ -102,15 +104,15 @@ theorem cls_singlePushforwardSupportedPerfectGeneral_add
     [HasDerivedCategory.{w} (OXMod.{u, u} X.toRingedSpace)]
     (S : ShortComplex (Stacks.SheafOfModules.CoherentModules Z.ringCatSheaf))
     (hS : S.ShortExact) :
-    Pretriangulated.K0.cls (singlePushforwardSupportedPerfectGeneral i hX S.X₂) =
-      Pretriangulated.K0.cls (singlePushforwardSupportedPerfectGeneral i hX S.X₁) +
-        Pretriangulated.K0.cls (singlePushforwardSupportedPerfectGeneral i hX S.X₃) := by
+    CategoryTheory.Pretriangulated.K0.cls (singlePushforwardSupportedPerfectGeneral i hX S.X₂) =
+      CategoryTheory.Pretriangulated.K0.cls (singlePushforwardSupportedPerfectGeneral i hX S.X₁) +
+        CategoryTheory.Pretriangulated.K0.cls (singlePushforwardSupportedPerfectGeneral i hX S.X₃) := by
   have : PreservesFiniteLimits (SheafOfModules.pushforward.{u} i.toRingCatSheafHom) :=
-    inferInstanceAs (PreservesFiniteLimits (Scheme.Modules.pushforward i))
+    inferInstanceAs (PreservesFiniteLimits (AlgebraicGeometry.Scheme.Modules.pushforward i))
   have : PreservesFiniteColimits (SheafOfModules.pushforward.{u} i.toRingCatSheafHom) :=
     Scheme.Modules.preservesFiniteColimits_pushforward_of_isClosedImmersion i
   have : (SheafOfModules.pushforward.{u} i.toRingCatSheafHom).PreservesZeroMorphisms :=
-    inferInstanceAs ((Scheme.Modules.pushforward i).PreservesZeroMorphisms)
+    inferInstanceAs ((AlgebraicGeometry.Scheme.Modules.pushforward i).PreservesZeroMorphisms)
   have : (ObjectProperty.ι
       (Stacks.SheafOfModules.coherentModules Z.ringCatSheaf)).PreservesZeroMorphisms :=
     Functor.preservesZeroMorphisms_of_full _
@@ -119,7 +121,7 @@ theorem cls_singlePushforwardSupportedPerfectGeneral_add
   have hS₂ : ((S.map (ObjectProperty.ι
       (Stacks.SheafOfModules.coherentModules Z.ringCatSheaf))).map
         (SheafOfModules.pushforward.{u} i.toRingCatSheafHom)).ShortExact := hS₁.map_of_exact _
-  exact Pretriangulated.K0.cls_add_of_shortExact (C := OXMod.{u, u} X.toRingedSpace) hS₂
+  exact CategoryTheory.Pretriangulated.K0.cls_add_of_shortExact (C := OXMod.{u, u} X.toRingedSpace) hS₂
     (singlePushforwardSupportedPerfectGeneral i hX S.X₁)
     (singlePushforwardSupportedPerfectGeneral i hX S.X₂)
     (singlePushforwardSupportedPerfectGeneral i hX S.X₃) rfl rfl rfl
@@ -137,8 +139,8 @@ degree-zero complexes. -/
 def coherentToSupportedPerfectHomGeneral
     [HasDerivedCategory.{w} (OXMod.{u, u} X.toRingedSpace)] :
     KZero (Stacks.SheafOfModules.CoherentModules Z.ringCatSheaf) →+
-      Pretriangulated.K0 (supportedPerfectDerivedCategory i) :=
-  KZero.lift (fun F => Pretriangulated.K0.cls (singlePushforwardSupportedPerfectGeneral i hX F))
+      CategoryTheory.Pretriangulated.K0 (supportedPerfectDerivedCategory i) :=
+  KZero.lift (fun F => CategoryTheory.Pretriangulated.K0.cls (singlePushforwardSupportedPerfectGeneral i hX F))
     (cls_singlePushforwardSupportedPerfectGeneral_add i hX)
 
 /-- **Stacks Project, Tag 0FEQ.** The canonical homomorphism
@@ -149,9 +151,10 @@ theorem coherentToSupportedPerfectHomGeneral_mk
     [HasDerivedCategory.{w} (OXMod.{u, u} X.toRingedSpace)]
     (F : Stacks.SheafOfModules.CoherentModules Z.ringCatSheaf) :
     coherentToSupportedPerfectHomGeneral i hX (KZero.mk _ F) =
-      Pretriangulated.K0.cls (singlePushforwardSupportedPerfectGeneral i hX F) :=
+      CategoryTheory.Pretriangulated.K0.cls (singlePushforwardSupportedPerfectGeneral i hX F) :=
   KZero.lift_mk _ _ _
 
 end AlgebraicGeometry
 
 end
+end Stacks

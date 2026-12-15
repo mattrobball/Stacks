@@ -50,13 +50,13 @@ universe u
 namespace AlgebraicGeometry.Scheme.IdealSheafData
 
 /-- The global ideal of `ofIdealTop J` on an affine scheme is `J`. -/
-private theorem ideal_ofIdealTop_top {X : Scheme.{u}} [IsAffine X] (J : Ideal Γ(X, ⊤)) :
+private theorem _root_.Stacks.AlgebraicGeometry.Scheme.IdealSheafData.ideal_ofIdealTop_top {X : Scheme.{u}} [IsAffine X] (J : Ideal Γ(X, ⊤)) :
     (ofIdealTop J).ideal ⟨⊤, isAffineOpen_top X⟩ = J :=
   (equivOfIsAffine (X := X)).apply_symm_apply J
 
 /-- **The pullback of an ideal sheaf along a morphism of affine schemes** is the ideal sheaf of the
 extension of its global ideal. -/
-theorem comap_eq_ofIdealTop_of_isAffine {X Y : Scheme.{u}} [IsAffine X] [IsAffine Y]
+theorem _root_.Stacks.AlgebraicGeometry.Scheme.IdealSheafData.comap_eq_ofIdealTop_of_isAffine {X Y : Scheme.{u}} [IsAffine X] [IsAffine Y]
     (I : Y.IdealSheafData) (f : X ⟶ Y) :
     I.comap f = ofIdealTop ((I.ideal ⟨⊤, isAffineOpen_top Y⟩).map f.appTop.hom) := by
   have htop (K : X.IdealSheafData) : (K.map f).ideal ⟨⊤, isAffineOpen_top Y⟩ =
@@ -65,10 +65,10 @@ theorem comap_eq_ofIdealTop_of_isAffine {X Y : Scheme.{u}} [IsAffine X] [IsAffin
   apply le_antisymm
   · rw [← le_map_iff_comap_le]
     apply le_of_isAffine
-    rw [htop, ideal_ofIdealTop_top]
+    rw [htop, Stacks.AlgebraicGeometry.Scheme.IdealSheafData.ideal_ofIdealTop_top]
     exact Ideal.le_comap_map
   · apply le_of_isAffine
-    rw [ideal_ofIdealTop_top, Ideal.map_le_iff_le_comap, ← htop]
+    rw [Stacks.AlgebraicGeometry.Scheme.IdealSheafData.ideal_ofIdealTop_top, Ideal.map_le_iff_le_comap, ← htop]
     exact (le_map_comap I f) ⟨⊤, isAffineOpen_top Y⟩
 
 end AlgebraicGeometry.Scheme.IdealSheafData
@@ -157,7 +157,7 @@ space to `Spec A`. -/
 theorem probeIdeal_surjective : Function.Surjective (probeIdeal n s) := by
   intro J
   refine ⟨Scheme.IdealSheafData.ofIdealTop (J.map (polyHom n s)), ?_⟩
-  rw [probeIdeal, Scheme.IdealSheafData.ideal_ofIdealTop_top]
+  rw [probeIdeal, AlgebraicGeometry.Scheme.IdealSheafData.ideal_ofIdealTop_top]
   exact Ideal.comap_map_of_bijective _ (polyHom_bijective n s)
 
 /-- **Finite local freeness of a closed subscheme of the affine space over `Spec A`** is finite
@@ -220,8 +220,8 @@ theorem probeIdeal_comap (I : (pullback (𝔸(n; S) ↘ S) s).IdealSheafData) :
       (probeIdeal n s I).map (MvPolynomial.map φ.hom) := by
   have hI : I.ideal ⟨⊤, isAffineOpen_top _⟩ = (probeIdeal n s I).map (polyHom n s) :=
     (Ideal.map_comap_of_surjective _ (polyHom_bijective n s).2 _).symm
-  rw [probeIdeal, Scheme.IdealSheafData.comap_eq_ofIdealTop_of_isAffine]
-  rw [Scheme.IdealSheafData.ideal_ofIdealTop_top, hI]
+  rw [probeIdeal, AlgebraicGeometry.Scheme.IdealSheafData.comap_eq_ofIdealTop_of_isAffine]
+  rw [AlgebraicGeometry.Scheme.IdealSheafData.ideal_ofIdealTop_top, hI]
   change Ideal.comap (polyHom n (Spec.map φ ≫ s)) (Ideal.map (probeMap n s φ).appTop.hom
     (Ideal.map (polyHom n s) (probeIdeal n s I))) = _
   rw [Ideal.map_map, probeMap_appTop_polyHom, ← Ideal.map_map]

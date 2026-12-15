@@ -60,10 +60,10 @@ private theorem eq_of_comp_shift_id_eq_id_comp {D : Type*} [Category* D] [HasShi
 /-- The two spellings of the composite `K⁺(ℬ) ⥤ D(ℬ)` give the same `mapδ`. -/
 theorem mapδ_plusQh_ι (C : Type*) [Category* C] [Abelian C] [HasDerivedCategory C]
     {Y Z : HomotopyCategory.Plus C} (f : Y ⟶ Z⟦(1 : ℤ)⟧) :
-    Functor.mapδ (DerivedCategory.Plus.Qh ⋙ DerivedCategory.Plus.ι) f =
-      Functor.mapδ (HomotopyCategory.Plus.ι C ⋙ DerivedCategory.Qh) f :=
+    CategoryTheory.Functor.mapδ (DerivedCategory.Plus.Qh ⋙ DerivedCategory.Plus.ι) f =
+      CategoryTheory.Functor.mapδ (HomotopyCategory.Plus.ι C ⋙ DerivedCategory.Qh) f :=
   eq_of_comp_shift_id_eq_id_comp
-    (Functor.mapδ_commShift (plusQhCompιIso C).hom f)
+    (CategoryTheory.Functor.mapδ_commShift (plusQhCompιIso C).hom f)
 
 /-- **Applying `F` degreewise commutes with the inclusion of the bounded below homotopy
 category.**  As for `plusQhCompιIso`, this is written as the
@@ -82,18 +82,18 @@ instance natTransCommShiftMapHomotopyCategoryPlusCompιIso :
 omit [HasDerivedCategory A] [HasDerivedCategory B] [EnoughInjectives A] in
 /-- The two spellings of the composite `K⁺(𝒜) ⥤ K(ℬ)` give the same `mapδ`. -/
 theorem mapδ_mapHomotopyCategoryPlus_ι {Y Z : HomotopyCategory.Plus A} (f : Y ⟶ Z⟦(1 : ℤ)⟧) :
-    Functor.mapδ (F.mapHomotopyCategoryPlus ⋙ HomotopyCategory.Plus.ι B) f =
-      Functor.mapδ (HomotopyCategory.Plus.ι A ⋙ F.mapHomotopyCategory (up ℤ)) f :=
+    CategoryTheory.Functor.mapδ (F.mapHomotopyCategoryPlus ⋙ HomotopyCategory.Plus.ι B) f =
+      CategoryTheory.Functor.mapδ (HomotopyCategory.Plus.ι A ⋙ F.mapHomotopyCategory (up ℤ)) f :=
   eq_of_comp_shift_id_eq_id_comp
-    (Functor.mapδ_commShift (mapHomotopyCategoryPlusCompιIso F).hom f)
+    (CategoryTheory.Functor.mapδ_commShift (mapHomotopyCategoryPlusCompιIso F).hom f)
 
 omit [HasDerivedCategory A] [HasDerivedCategory B] [EnoughInjectives A] in
 /-- The two spellings of the composite `CochainComplex 𝒜 ℤ ⥤ K(ℬ)` give the same `mapδ`. -/
 theorem mapδ_quotient_mapHomotopyCategory {Y Z : CochainComplex A ℤ} (f : Y ⟶ Z⟦(1 : ℤ)⟧) :
-    Functor.mapδ (HomotopyCategory.quotient A (up ℤ) ⋙ F.mapHomotopyCategory (up ℤ)) f =
-      Functor.mapδ (F.mapHomologicalComplex (up ℤ) ⋙ HomotopyCategory.quotient B (up ℤ)) f :=
+    CategoryTheory.Functor.mapδ (HomotopyCategory.quotient A (up ℤ) ⋙ F.mapHomotopyCategory (up ℤ)) f =
+      CategoryTheory.Functor.mapδ (F.mapHomologicalComplex (up ℤ) ⋙ HomotopyCategory.quotient B (up ℤ)) f :=
   eq_of_comp_shift_id_eq_id_comp
-    (Functor.mapδ_commShift (F.mapHomotopyCategoryFactors (up ℤ)).hom f)
+    (CategoryTheory.Functor.mapδ_commShift (F.mapHomotopyCategoryFactors (up ℤ)).hom f)
 
 end Stacks.Cohomology.HigherDirectImagePresheaf
 
@@ -151,9 +151,9 @@ noncomputable def conePlusδ :
 omit [HasDerivedCategory A] [EnoughInjectives A] in
 /-- The defining property of `conePlusδ`. -/
 theorem mapδ_ι_conePlusδ :
-    Functor.mapδ (HomotopyCategory.Plus.ι A) (conePlusδ R) =
+    CategoryTheory.Functor.mapδ (HomotopyCategory.Plus.ι A) (conePlusδ R) =
       (CochainComplex.mappingCone.triangleh (extendShortComplex R).f).mor₃ := by
-  dsimp only [Functor.mapδ, conePlusδ]
+  dsimp only [CategoryTheory.Functor.mapδ, conePlusδ]
   have hc : ((HomotopyCategory.Plus.ι A).commShiftIso (1 : ℤ)).inv.app
         ((HomotopyCategory.Plus.quotient A).obj (extendCochainPlus R.X₁)) ≫
       ((HomotopyCategory.Plus.ι A).commShiftIso (1 : ℤ)).hom.app
@@ -176,13 +176,13 @@ omit [HasDerivedCategory A] [HasDerivedCategory B] [EnoughInjectives A] in
 third morphism, read through the quotient. -/
 theorem triangleh_mor₃_eq {K L : CochainComplex A ℤ} (φ : K ⟶ L) :
     (CochainComplex.mappingCone.triangleh φ).mor₃ =
-      Functor.mapδ (HomotopyCategory.quotient A (up ℤ))
+      CategoryTheory.Functor.mapδ (HomotopyCategory.quotient A (up ℤ))
         (CochainComplex.mappingCone.triangle φ).mor₃ := rfl
 
 omit [HasDerivedCategory A] [HasDerivedCategory B] [EnoughInjectives A] in
 /-- `CochainComplex.mappingCone.map_δ`, phrased with `CategoryTheory.Functor.mapδ`. -/
 theorem mapδ_mapHomologicalComplex_triangle_mor₃ {K L : CochainComplex A ℤ} (φ : K ⟶ L) :
-    Functor.mapδ (F.mapHomologicalComplex (up ℤ))
+    CategoryTheory.Functor.mapδ (F.mapHomologicalComplex (up ℤ))
         (CochainComplex.mappingCone.triangle φ).mor₃ =
       (CochainComplex.mappingCone.mapHomologicalComplexIso φ F).hom ≫
         (CochainComplex.mappingCone.triangle
@@ -195,24 +195,24 @@ omit [HasDerivedCategory A] [HasDerivedCategory B] [EnoughInjectives A] in
 /-- The degreewise-`F` image of the cone connecting morphism, read in the unbounded homotopy
 category of `ℬ`. -/
 theorem mapδ_ι_mapHomotopyCategory_conePlusδ :
-    Functor.mapδ (HomotopyCategory.Plus.ι A ⋙ F.mapHomotopyCategory (up ℤ)) (conePlusδ R) =
-      Functor.mapδ (HomotopyCategory.quotient B (up ℤ))
+    CategoryTheory.Functor.mapδ (HomotopyCategory.Plus.ι A ⋙ F.mapHomotopyCategory (up ℤ)) (conePlusδ R) =
+      CategoryTheory.Functor.mapδ (HomotopyCategory.quotient B (up ℤ))
         ((CochainComplex.mappingCone.mapHomologicalComplexIso
             (extendShortComplex R).f F).hom ≫
           (CochainComplex.mappingCone.triangle
             ((F.mapHomologicalComplex (up ℤ)).map (extendShortComplex R).f)).mor₃) := by
-  refine Eq.trans (Functor.mapδ_comp (HomotopyCategory.Plus.ι A)
+  refine Eq.trans (CategoryTheory.Functor.mapδ_comp (HomotopyCategory.Plus.ι A)
     (F.mapHomotopyCategory (up ℤ)) (conePlusδ R)) ?_
-  refine Eq.trans (congrArg (fun g => Functor.mapδ (F.mapHomotopyCategory (up ℤ)) g)
+  refine Eq.trans (congrArg (fun g => CategoryTheory.Functor.mapδ (F.mapHomotopyCategory (up ℤ)) g)
     (mapδ_ι_conePlusδ R)) ?_
-  refine Eq.trans (congrArg (fun g => Functor.mapδ (F.mapHomotopyCategory (up ℤ)) g)
+  refine Eq.trans (congrArg (fun g => CategoryTheory.Functor.mapδ (F.mapHomotopyCategory (up ℤ)) g)
     (triangleh_mor₃_eq (extendShortComplex R).f)) ?_
-  refine Eq.trans (Functor.mapδ_comp (HomotopyCategory.quotient A (up ℤ))
+  refine Eq.trans (CategoryTheory.Functor.mapδ_comp (HomotopyCategory.quotient A (up ℤ))
     (F.mapHomotopyCategory (up ℤ)) _).symm ?_
   refine Eq.trans (mapδ_quotient_mapHomotopyCategory F _) ?_
-  refine Eq.trans (Functor.mapδ_comp (F.mapHomologicalComplex (up ℤ))
+  refine Eq.trans (CategoryTheory.Functor.mapδ_comp (F.mapHomologicalComplex (up ℤ))
     (HomotopyCategory.quotient B (up ℤ)) _) ?_
-  exact congrArg (fun g => Functor.mapδ (HomotopyCategory.quotient B (up ℤ)) g)
+  exact congrArg (fun g => CategoryTheory.Functor.mapδ (HomotopyCategory.quotient B (up ℤ)) g)
     (mapδ_mapHomologicalComplex_triangle_mor₃ F (extendShortComplex R).f)
 
 omit [HasDerivedCategory A] [EnoughInjectives A] in
@@ -221,26 +221,26 @@ triangle of the extended sequence of resolutions, pushed into `D(ℬ)` through t
 image under `F` and the inclusion of `D⁺(ℬ)`, is the mapping-cone connecting morphism of the
 `F`-image sequence. -/
 theorem mapδ_conePlusδ_eq :
-    Functor.mapδ ((F.mapHomotopyCategoryPlus ⋙ DerivedCategory.Plus.Qh) ⋙
+    CategoryTheory.Functor.mapδ ((F.mapHomotopyCategoryPlus ⋙ DerivedCategory.Plus.Qh) ⋙
         DerivedCategory.Plus.ι) (conePlusδ R) =
-      Functor.mapδ (HomotopyCategory.quotient B (up ℤ) ⋙ DerivedCategory.Qh)
+      CategoryTheory.Functor.mapδ (HomotopyCategory.quotient B (up ℤ) ⋙ DerivedCategory.Qh)
         ((CochainComplex.mappingCone.mapHomologicalComplexIso (extendShortComplex R).f F).hom ≫
           (CochainComplex.mappingCone.triangle
             ((F.mapHomologicalComplex (up ℤ)).map (extendShortComplex R).f)).mor₃) := by
-  refine Eq.trans (Functor.mapδ_assoc F.mapHomotopyCategoryPlus DerivedCategory.Plus.Qh
+  refine Eq.trans (CategoryTheory.Functor.mapδ_assoc F.mapHomotopyCategoryPlus DerivedCategory.Plus.Qh
     DerivedCategory.Plus.ι (conePlusδ R)) ?_
-  refine Eq.trans (Functor.mapδ_comp F.mapHomotopyCategoryPlus
+  refine Eq.trans (CategoryTheory.Functor.mapδ_comp F.mapHomotopyCategoryPlus
     (DerivedCategory.Plus.Qh ⋙ DerivedCategory.Plus.ι) (conePlusδ R)) ?_
   refine Eq.trans (mapδ_plusQh_ι B _) ?_
-  refine Eq.trans (Functor.mapδ_comp (HomotopyCategory.Plus.ι B) DerivedCategory.Qh _) ?_
-  refine Eq.trans (congrArg (fun g => Functor.mapδ DerivedCategory.Qh g)
-    (Functor.mapδ_comp F.mapHomotopyCategoryPlus (HomotopyCategory.Plus.ι B)
+  refine Eq.trans (CategoryTheory.Functor.mapδ_comp (HomotopyCategory.Plus.ι B) DerivedCategory.Qh _) ?_
+  refine Eq.trans (congrArg (fun g => CategoryTheory.Functor.mapδ DerivedCategory.Qh g)
+    (CategoryTheory.Functor.mapδ_comp F.mapHomotopyCategoryPlus (HomotopyCategory.Plus.ι B)
       (conePlusδ R)).symm) ?_
-  refine Eq.trans (congrArg (fun g => Functor.mapδ DerivedCategory.Qh g)
+  refine Eq.trans (congrArg (fun g => CategoryTheory.Functor.mapδ DerivedCategory.Qh g)
     (mapδ_mapHomotopyCategoryPlus_ι F (conePlusδ R))) ?_
-  refine Eq.trans (congrArg (fun g => Functor.mapδ DerivedCategory.Qh g)
+  refine Eq.trans (congrArg (fun g => CategoryTheory.Functor.mapδ DerivedCategory.Qh g)
     (mapδ_ι_mapHomotopyCategory_conePlusδ F R)) ?_
-  exact (Functor.mapδ_comp (HomotopyCategory.quotient B (up ℤ)) DerivedCategory.Qh _).symm
+  exact (CategoryTheory.Functor.mapδ_comp (HomotopyCategory.quotient B (up ℤ)) DerivedCategory.Qh _).symm
 
 end Stacks.Cohomology.HigherDirectImagePresheaf
 
@@ -256,7 +256,7 @@ category, is `DerivedCategory.triangleOfSESδ` after the quasi-isomorphism
 `CochainComplex.mappingCone.descShortComplex`. -/
 theorem mapδ_Q_cone_eq
     (hFR : ((extendShortComplex R).map (F.mapHomologicalComplex (up ℤ))).ShortExact) :
-    Functor.mapδ DerivedCategory.Q
+    CategoryTheory.Functor.mapδ DerivedCategory.Q
         ((CochainComplex.mappingCone.mapHomologicalComplexIso
             (extendShortComplex R).f F).hom ≫
           (CochainComplex.mappingCone.triangle
@@ -264,8 +264,8 @@ theorem mapδ_Q_cone_eq
       DerivedCategory.Q.map ((F.mapHomologicalComplex (up ℤ)).map
           (CochainComplex.mappingCone.descShortComplex (extendShortComplex R))) ≫
         DerivedCategory.triangleOfSESδ hFR := by
-  refine Eq.trans (Functor.comp_mapδ DerivedCategory.Q _ _) ?_
-  have hb : Functor.mapδ DerivedCategory.Q
+  refine Eq.trans (CategoryTheory.Functor.comp_mapδ DerivedCategory.Q _ _) ?_
+  have hb : CategoryTheory.Functor.mapδ DerivedCategory.Q
       (CochainComplex.mappingCone.triangle
         ((F.mapHomologicalComplex (up ℤ)).map (extendShortComplex R).f)).mor₃ =
       DerivedCategory.Q.map
@@ -300,11 +300,11 @@ theorem descKPlus_comp_triangleOfSESδ
         (DerivedCategory.quotientCompQhIso B).hom.app
           ((F.mapHomologicalComplex (up ℤ)).obj (extendShortComplex R).X₃) ≫
         DerivedCategory.triangleOfSESδ hFR =
-      Functor.mapδ ((F.mapHomotopyCategoryPlus ⋙ DerivedCategory.Plus.Qh) ⋙
+      CategoryTheory.Functor.mapδ ((F.mapHomotopyCategoryPlus ⋙ DerivedCategory.Plus.Qh) ⋙
           DerivedCategory.Plus.ι) (conePlusδ R) ≫
         ((DerivedCategory.quotientCompQhIso B).hom.app
           ((F.mapHomologicalComplex (up ℤ)).obj (extendShortComplex R).X₁))⟦(1 : ℤ)⟧' := by
-  have hcs := Functor.mapδ_commShift (DerivedCategory.quotientCompQhIso B).hom
+  have hcs := CategoryTheory.Functor.mapδ_commShift (DerivedCategory.quotientCompQhIso B).hom
     ((CochainComplex.mappingCone.mapHomologicalComplexIso (extendShortComplex R).f F).hom ≫
       (CochainComplex.mappingCone.triangle
         ((F.mapHomologicalComplex (up ℤ)).map (extendShortComplex R).f)).mor₃)
@@ -350,14 +350,14 @@ noncomputable def resolutionPlusδ (hR : (extendShortComplex R).ShortExact) :
         ((HomotopyCategory.Plus.quotient A).obj (extendCochainPlus R.X₁)))⟦(1 : ℤ)⟧ :=
   have := isIso_plusQh_map_descKPlus R hR
   inv (DerivedCategory.Plus.Qh.map (descKPlus R)) ≫
-    Functor.mapδ DerivedCategory.Plus.Qh (conePlusδ R)
+    CategoryTheory.Functor.mapδ DerivedCategory.Plus.Qh (conePlusδ R)
 
 omit [EnoughInjectives A] [HasDerivedCategory B] [F.rightDerivedFunctorPlus.CommShift ℤ]
   [NatTrans.CommShift F.rightDerivedFunctorPlusUnith ℤ] in
 /-- The defining property of `resolutionPlusδ`. -/
 theorem plusQh_map_descKPlus_comp_resolutionPlusδ (hR : (extendShortComplex R).ShortExact) :
     DerivedCategory.Plus.Qh.map (descKPlus R) ≫ resolutionPlusδ R hR =
-      Functor.mapδ DerivedCategory.Plus.Qh (conePlusδ R) := by
+      CategoryTheory.Functor.mapδ DerivedCategory.Plus.Qh (conePlusδ R) := by
   have := isIso_plusQh_map_descKPlus R hR
   dsimp only [resolutionPlusδ]
   exact IsIso.hom_inv_id_assoc _ _
@@ -368,28 +368,28 @@ theorem descKPlus_comp_unit_comp_mapδ (hR : (extendShortComplex R).ShortExact) 
           (F.mapHomotopyCategoryPlus.map (descKPlus R))) ≫
         DerivedCategory.Plus.ι.map (F.rightDerivedFunctorPlusUnith.app
           ((HomotopyCategory.Plus.quotient A).obj (extendCochainPlus R.X₃))) ≫
-        Functor.mapδ (F.rightDerivedFunctorPlus ⋙ DerivedCategory.Plus.ι)
+        CategoryTheory.Functor.mapδ (F.rightDerivedFunctorPlus ⋙ DerivedCategory.Plus.ι)
           (resolutionPlusδ R hR) =
-      Functor.mapδ ((F.mapHomotopyCategoryPlus ⋙ DerivedCategory.Plus.Qh) ⋙
+      CategoryTheory.Functor.mapδ ((F.mapHomotopyCategoryPlus ⋙ DerivedCategory.Plus.Qh) ⋙
           DerivedCategory.Plus.ι) (conePlusδ R) ≫
         (DerivedCategory.Plus.ι.map (F.rightDerivedFunctorPlusUnith.app
           ((HomotopyCategory.Plus.quotient A).obj (extendCochainPlus R.X₁))))⟦(1 : ℤ)⟧' := by
-  have hΦ₂ : Functor.mapδ ((DerivedCategory.Plus.Qh ⋙ F.rightDerivedFunctorPlus) ⋙
+  have hΦ₂ : CategoryTheory.Functor.mapδ ((DerivedCategory.Plus.Qh ⋙ F.rightDerivedFunctorPlus) ⋙
         DerivedCategory.Plus.ι) (conePlusδ R) =
       (F.rightDerivedFunctorPlus ⋙ DerivedCategory.Plus.ι).map
           (DerivedCategory.Plus.Qh.map (descKPlus R)) ≫
-        Functor.mapδ (F.rightDerivedFunctorPlus ⋙ DerivedCategory.Plus.ι)
+        CategoryTheory.Functor.mapδ (F.rightDerivedFunctorPlus ⋙ DerivedCategory.Plus.ι)
           (resolutionPlusδ R hR) := by
-    refine Eq.trans (Functor.mapδ_assoc DerivedCategory.Plus.Qh F.rightDerivedFunctorPlus
+    refine Eq.trans (CategoryTheory.Functor.mapδ_assoc DerivedCategory.Plus.Qh F.rightDerivedFunctorPlus
       DerivedCategory.Plus.ι (conePlusδ R)) ?_
-    refine Eq.trans (Functor.mapδ_comp DerivedCategory.Plus.Qh
+    refine Eq.trans (CategoryTheory.Functor.mapδ_comp DerivedCategory.Plus.Qh
       (F.rightDerivedFunctorPlus ⋙ DerivedCategory.Plus.ι) (conePlusδ R)) ?_
     refine Eq.trans (congrArg
-      (fun g => Functor.mapδ (F.rightDerivedFunctorPlus ⋙ DerivedCategory.Plus.ι) g)
+      (fun g => CategoryTheory.Functor.mapδ (F.rightDerivedFunctorPlus ⋙ DerivedCategory.Plus.ι) g)
       (plusQh_map_descKPlus_comp_resolutionPlusδ R hR).symm) ?_
-    exact Functor.comp_mapδ _ _ _
+    exact CategoryTheory.Functor.comp_mapδ _ _ _
   have hnat := F.rightDerivedFunctorPlusUnith.naturality (descKPlus R)
-  have hcs := Functor.mapδ_commShift
+  have hcs := CategoryTheory.Functor.mapδ_commShift
     (Functor.whiskerRight F.rightDerivedFunctorPlusUnith DerivedCategory.Plus.ι) (conePlusδ R)
   refine Eq.trans (Category.assoc _ _ _).symm ?_
   refine Eq.trans (eq_whisker
@@ -461,7 +461,7 @@ variable [HasDerivedCategory A]
 /-- The three factors of `resolutionDerivedIso`. -/
 theorem resolutionDerivedIso_hom_eq' {M : A} (I : InjectiveResolution M) :
     (resolutionDerivedIso I).hom =
-      (Functor.singleFunctorPlusIsoCompQh (A := A) 0).hom.app M ≫
+      (CategoryTheory.Functor.singleFunctorPlusIsoCompQh (A := A) 0).hom.app M ≫
         DerivedCategory.Plus.Qh.map ((singlePlusToCochainQuotientIso (A := A)).hom.app M) ≫
         DerivedCategory.Plus.Qh.map
           ((HomotopyCategory.Plus.quotient A).map (resolutionSinglePlusHom I)) := by
@@ -478,7 +478,7 @@ theorem Q_map_resolutionSingleHom {M : A} (I : InjectiveResolution M) :
           (I.cocomplex.extend ComplexShape.embeddingUpNat) =
       DerivedCategory.Q.map (resolutionSingleHom I) := by
   have h1 : DerivedCategory.Plus.ι.map
-      ((Functor.singleFunctorPlusIsoCompQh (A := A) 0).hom.app M) =
+      ((CategoryTheory.Functor.singleFunctorPlusIsoCompQh (A := A) 0).hom.app M) =
       (DerivedCategory.singleFunctorIsoCompQh A 0).hom.app M :=
     map_fullyFaithfulCancelRight_hom_app DerivedCategory.Plus.ι _ M
   have h2 : DerivedCategory.Plus.ι.map (DerivedCategory.Plus.Qh.map
@@ -523,26 +523,26 @@ variable {A : Type*} [Category* A] [Abelian A] [HasDerivedCategory A]
 
 /-- The cone connecting morphism of the extended sequence, pushed into `D(𝒜)`. -/
 theorem mapδ_ι_mapδ_plusQh_conePlusδ :
-    Functor.mapδ DerivedCategory.Plus.ι
-        (Functor.mapδ DerivedCategory.Plus.Qh (conePlusδ R)) =
-      Functor.mapδ (HomotopyCategory.quotient A (up ℤ) ⋙ DerivedCategory.Qh)
+    CategoryTheory.Functor.mapδ DerivedCategory.Plus.ι
+        (CategoryTheory.Functor.mapδ DerivedCategory.Plus.Qh (conePlusδ R)) =
+      CategoryTheory.Functor.mapδ (HomotopyCategory.quotient A (up ℤ) ⋙ DerivedCategory.Qh)
         (CochainComplex.mappingCone.triangle (extendShortComplex R).f).mor₃ := by
-  refine Eq.trans (Functor.mapδ_comp DerivedCategory.Plus.Qh DerivedCategory.Plus.ι
+  refine Eq.trans (CategoryTheory.Functor.mapδ_comp DerivedCategory.Plus.Qh DerivedCategory.Plus.ι
     (conePlusδ R)).symm ?_
   refine Eq.trans (mapδ_plusQh_ι A (conePlusδ R)) ?_
-  refine Eq.trans (Functor.mapδ_comp (HomotopyCategory.Plus.ι A) DerivedCategory.Qh
+  refine Eq.trans (CategoryTheory.Functor.mapδ_comp (HomotopyCategory.Plus.ι A) DerivedCategory.Qh
     (conePlusδ R)) ?_
-  refine Eq.trans (congrArg (fun u => Functor.mapδ DerivedCategory.Qh u)
+  refine Eq.trans (congrArg (fun u => CategoryTheory.Functor.mapδ DerivedCategory.Qh u)
     (mapδ_ι_conePlusδ R)) ?_
-  refine Eq.trans (congrArg (fun u => Functor.mapδ DerivedCategory.Qh u)
+  refine Eq.trans (congrArg (fun u => CategoryTheory.Functor.mapδ DerivedCategory.Qh u)
     (triangleh_mor₃_eq (extendShortComplex R).f)) ?_
-  exact (Functor.mapδ_comp (HomotopyCategory.quotient A (up ℤ)) DerivedCategory.Qh _).symm
+  exact (CategoryTheory.Functor.mapδ_comp (HomotopyCategory.quotient A (up ℤ)) DerivedCategory.Qh _).symm
 
 /-- **`resolutionPlusδ` is `DerivedCategory.triangleOfSESδ`**, read through
 `DerivedCategory.quotientCompQhIso`.  This is the content of the connecting morphism of the
 extended sequence of resolutions in `D⁺(𝒜)`. -/
 theorem mapδ_ι_resolutionPlusδ (hR : (extendShortComplex R).ShortExact) :
-    Functor.mapδ DerivedCategory.Plus.ι (resolutionPlusδ R hR) ≫
+    CategoryTheory.Functor.mapδ DerivedCategory.Plus.ι (resolutionPlusδ R hR) ≫
         ((DerivedCategory.quotientCompQhIso A).hom.app
           (R.X₁.extend ComplexShape.embeddingUpNat))⟦(1 : ℤ)⟧' =
       (DerivedCategory.quotientCompQhIso A).hom.app
@@ -554,9 +554,9 @@ theorem mapδ_ι_resolutionPlusδ (hR : (extendShortComplex R).ShortExact) :
         (CochainComplex.mappingCone.descShortComplex (extendShortComplex R))) := rfl
   have hnat := DerivedCategory.quotientCompQhIso_hom_naturality
     (CochainComplex.mappingCone.descShortComplex (extendShortComplex R))
-  have hcs := Functor.mapδ_commShift (DerivedCategory.quotientCompQhIso A).hom
+  have hcs := CategoryTheory.Functor.mapδ_commShift (DerivedCategory.quotientCompQhIso A).hom
     (CochainComplex.mappingCone.triangle (extendShortComplex R).f).mor₃
-  have hδ : Functor.mapδ DerivedCategory.Q
+  have hδ : CategoryTheory.Functor.mapδ DerivedCategory.Q
         (CochainComplex.mappingCone.triangle (extendShortComplex R).f).mor₃ =
       DerivedCategory.Q.map
           (CochainComplex.mappingCone.descShortComplex (extendShortComplex R)) ≫
@@ -565,11 +565,11 @@ theorem mapδ_ι_resolutionPlusδ (hR : (extendShortComplex R).ShortExact) :
   refine (cancel_epi (DerivedCategory.Plus.ι.map
     (DerivedCategory.Plus.Qh.map (descKPlus R)))).1 ?_
   have hleft : DerivedCategory.Plus.ι.map (DerivedCategory.Plus.Qh.map (descKPlus R)) ≫
-      Functor.mapδ DerivedCategory.Plus.ι (resolutionPlusδ R hR) =
-      Functor.mapδ (HomotopyCategory.quotient A (up ℤ) ⋙ DerivedCategory.Qh)
+      CategoryTheory.Functor.mapδ DerivedCategory.Plus.ι (resolutionPlusδ R hR) =
+      CategoryTheory.Functor.mapδ (HomotopyCategory.quotient A (up ℤ) ⋙ DerivedCategory.Qh)
         (CochainComplex.mappingCone.triangle (extendShortComplex R).f).mor₃ :=
-    (Functor.comp_mapδ DerivedCategory.Plus.ι _ _).symm.trans
-      ((congrArg (fun u => Functor.mapδ DerivedCategory.Plus.ι u)
+    (CategoryTheory.Functor.comp_mapδ DerivedCategory.Plus.ι _ _).symm.trans
+      ((congrArg (fun u => CategoryTheory.Functor.mapδ DerivedCategory.Plus.ι u)
           (plusQh_map_descKPlus_comp_resolutionPlusδ R hR)).trans
         (mapδ_ι_mapδ_plusQh_conePlusδ R))
   refine Eq.trans (Category.assoc _ _ _).symm ?_

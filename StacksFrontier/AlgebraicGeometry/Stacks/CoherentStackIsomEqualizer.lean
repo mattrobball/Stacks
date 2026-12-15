@@ -49,20 +49,22 @@ which form an algebraic space over `U`.  So Stacks 08W6 needs only the conclusio
 * [Stacks Project, Tag 02ZB](https://stacks.math.columbia.edu/tag/02ZB)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.isIso_secPush
 attribute [local instance] AlgebraicGeometry.Space.isIso_secRestrict
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 /-! ### Sections of `Mor(x, y)` as morphisms over the base -/
 
 namespace CategoryTheory.Functor
+open scoped _root_.CategoryTheory.Functor
 
 universe v₁ v₂ u₁ u₂
 
-attribute [local implicit_reducible] Fiber Fiber.fiberInclusion
+attribute [local implicit_reducible] Functor.Fiber Functor.Fiber.fiberInclusion
 
 variable {𝒮 : Type u₁} [Category.{v₁} 𝒮] {𝒳 : Type u₂} [Category.{v₂} 𝒳]
   (p : 𝒳 ⥤ 𝒮) {U : 𝒮}
@@ -93,7 +95,7 @@ attribute [instance] CartesianFamily.isHomLift CartesianFamily.isStronglyCartesi
 
 /-- The transition `Q a₁ ⟶ Q a₂` over `h.left`, for `h : a₁ ⟶ a₂` in `𝒮/U`. -/
 def trans {a₁ a₂ : Over U} (h : a₁ ⟶ a₂) : Q.obj a₁ ⟶ Q.obj a₂ :=
-  IsStronglyCartesian.map p a₂.hom (Q.lift a₂) (Over.w h).symm (Q.lift a₁)
+  Functor.IsStronglyCartesian.map p a₂.hom (Q.lift a₂) (Over.w h).symm (Q.lift a₁)
 
 /-- The transition `Q.trans h` lies over `h.left`. -/
 instance {a₁ a₂ : Over U} (h : a₁ ⟶ a₂) : p.IsHomLift h.left (Q.trans h) := by
@@ -103,7 +105,7 @@ instance {a₁ a₂ : Over U} (h : a₁ ⟶ a₂) : p.IsHomLift h.left (Q.trans 
 /-- The transition `Q.trans h` composed with the lift at `a₂` is the lift at `a₁`. -/
 @[reassoc (attr := simp)]
 lemma trans_lift {a₁ a₂ : Over U} (h : a₁ ⟶ a₂) : Q.trans h ≫ Q.lift a₂ = Q.lift a₁ :=
-  IsStronglyCartesian.fac p a₂.hom _ _ _
+  Functor.IsStronglyCartesian.fac p a₂.hom _ _ _
 
 /-- The transition along an identity is the identity. -/
 lemma trans_id (a : Over U) : Q.trans (𝟙 a) = 𝟙 _ := by
@@ -111,7 +113,7 @@ lemma trans_id (a : Over U) : Q.trans (𝟙 a) = 𝟙 _ := by
     IsHomLift.id (IsHomLift.domain_eq p a.hom (Q.lift a))
   have : p.IsHomLift (CommaMorphism.left (𝟙 a)) (𝟙 (Q.obj a)) := h
   unfold trans
-  exact (IsStronglyCartesian.map_uniq p a.hom (Q.lift a) _ _ _ (Category.id_comp _)).symm
+  exact (Functor.IsStronglyCartesian.map_uniq p a.hom (Q.lift a) _ _ _ (Category.id_comp _)).symm
 
 /-- The transition along a composite is the composite of the transitions. -/
 lemma trans_comp {a₁ a₂ a₃ : Over U} (h₁ : a₁ ⟶ a₂) (h₂ : a₂ ⟶ a₃) :
@@ -119,7 +121,7 @@ lemma trans_comp {a₁ a₂ a₃ : Over U} (h₁ : a₁ ⟶ a₂) (h₂ : a₂ �
   have : p.IsHomLift (h₁ ≫ h₂).left (Q.trans h₁ ≫ Q.trans h₂) := by
     rw [Over.comp_left]
     infer_instance
-  exact (IsStronglyCartesian.map_uniq p a₃.hom (Q.lift a₃) _ _ _ (by simp)).symm
+  exact (Functor.IsStronglyCartesian.map_uniq p a₃.hom (Q.lift a₃) _ _ _ (by simp)).symm
 
 /-- The presheaf on `𝒮/U` of the morphisms over the base from the lifts of `Q` into `y`. -/
 @[implicit_reducible]
@@ -138,7 +140,7 @@ def homOver (y : 𝒳) : (Over U)ᵒᵖ ⥤ Type v₂ where
 
 /-- The comparison `Q a ⟶ Q' a` over the identity of two families of cartesian lifts. -/
 def compare (Q' : CartesianFamily p (U := U) x) (a : Over U) : Q.obj a ⟶ Q'.obj a :=
-  IsStronglyCartesian.map p a.hom (Q'.lift a) (Category.id_comp a.hom).symm (Q.lift a)
+  Functor.IsStronglyCartesian.map p a.hom (Q'.lift a) (Category.id_comp a.hom).symm (Q.lift a)
 
 /-- The comparison `Q.compare Q' a` lies over the identity of `a.left`. -/
 instance (Q' : CartesianFamily p (U := U) x) (a : Over U) :
@@ -150,7 +152,7 @@ instance (Q' : CartesianFamily p (U := U) x) (a : Over U) :
 @[reassoc (attr := simp)]
 lemma compare_lift (Q' : CartesianFamily p (U := U) x) (a : Over U) :
     Q.compare Q' a ≫ Q'.lift a = Q.lift a :=
-  IsStronglyCartesian.fac p a.hom _ _ _
+  Functor.IsStronglyCartesian.fac p a.hom _ _ _
 
 /-- The comparisons of `Q` with `Q'` and of `Q'` with `Q` are mutually inverse. -/
 lemma compare_compare (Q' : CartesianFamily p (U := U) x) (a : Over U) :
@@ -159,7 +161,7 @@ lemma compare_compare (Q' : CartesianFamily p (U := U) x) (a : Over U) :
     isHomLift_comp_of_eq p (Category.id_comp _)
   have h2 : p.IsHomLift (𝟙 a.left) (𝟙 (Q.obj a)) :=
     IsHomLift.id (IsHomLift.domain_eq p a.hom (Q.lift a))
-  exact IsStronglyCartesian.ext p a.hom (Q.lift a) (𝟙 a.left) (by simp)
+  exact Functor.IsStronglyCartesian.ext p a.hom (Q.lift a) (𝟙 a.left) (by simp)
 
 /-- The comparisons commute with the transitions. -/
 lemma compare_trans (Q' : CartesianFamily p (U := U) x) {a₁ a₂ : Over U} (h : a₁ ⟶ a₂) :
@@ -168,7 +170,7 @@ lemma compare_trans (Q' : CartesianFamily p (U := U) x) {a₁ a₂ : Over U} (h 
     isHomLift_comp_of_eq p (Category.id_comp _)
   have h2 : p.IsHomLift h.left (Q.trans h ≫ Q.compare Q' a₂) :=
     isHomLift_comp_of_eq p (Category.comp_id _)
-  exact IsStronglyCartesian.ext p a₂.hom (Q'.lift a₂) h.left (by simp)
+  exact Functor.IsStronglyCartesian.ext p a₂.hom (Q'.lift a₂) h.left (by simp)
 
 /-- **The presheaf of morphisms over the base does not depend on the family of cartesian
 lifts.** -/
@@ -206,7 +208,7 @@ variable [p.IsFibered]
 /-- The chosen pullbacks of an object of the fibre, as a family of cartesian lifts. -/
 abbrev chosenCartesianFamily (x : p.Fiber U) : CartesianFamily p (U := U) x.val where
   obj a := (pullbackFiber p x a.hom).val
-  lift a := IsPreFibered.pullbackMap x.property a.hom
+  lift a := Functor.IsPreFibered.pullbackMap x.property a.hom
   isHomLift _ := inferInstance
   isStronglyCartesian _ := inferInstance
 
@@ -219,19 +221,19 @@ abbrev homOverPresheaf (x y : p.Fiber U) : (Over U)ᵒᵖ ⥤ Type v₂ :=
 `f^* x ⟶ f^* y` of the fibre corresponds to its composite with the chosen cartesian lift of `f`
 at `y`. -/
 def morPresheafToHomOver (x y : p.Fiber U) : morPresheaf p x y ⟶ homOverPresheaf p x y where
-  app g := ↾fun m => ⟨Fiber.fiberInclusion.map m ≫
-      IsPreFibered.pullbackMap y.property g.unop.hom, by
+  app g := ↾fun m => ⟨Functor.Fiber.fiberInclusion.map m ≫
+      Functor.IsPreFibered.pullbackMap y.property g.unop.hom, by
     have h0 : p.IsHomLift (𝟙 g.unop.left ≫ g.unop.hom)
-        (Fiber.fiberInclusion.map m ≫ IsPreFibered.pullbackMap y.property g.unop.hom) :=
+        (Functor.Fiber.fiberInclusion.map m ≫ Functor.IsPreFibered.pullbackMap y.property g.unop.hom) :=
           inferInstance
     rwa [Category.id_comp] at h0⟩
   naturality {g₂ g₁} h := by
     ext m
     refine Subtype.ext ?_
-    change Fiber.fiberInclusion.map (morRestrict p x y h.unop m) ≫
-        IsPreFibered.pullbackMap y.property g₁.unop.hom =
-      pullbackFiberMap p x h.unop ≫ Fiber.fiberInclusion.map m ≫
-        IsPreFibered.pullbackMap y.property g₂.unop.hom
+    change Functor.Fiber.fiberInclusion.map (morRestrict p x y h.unop m) ≫
+        Functor.IsPreFibered.pullbackMap y.property g₁.unop.hom =
+      pullbackFiberMap p x h.unop ≫ Functor.Fiber.fiberInclusion.map m ≫
+        Functor.IsPreFibered.pullbackMap y.property g₂.unop.hom
     exact morRestrict_fac p x y h.unop m
 
 /-- The morphism `morPresheafToHomOver p x y` is an isomorphism. -/
@@ -241,18 +243,18 @@ instance isIso_morPresheafToHomOver (x y : p.Fiber U) :
   rw [isIso_iff_bijective]
   refine ⟨fun m n hmn => ?_, fun n => ?_⟩
   · have h := congrArg Subtype.val hmn
-    change Fiber.fiberInclusion.map m ≫ IsPreFibered.pullbackMap y.property g.unop.hom =
-      Fiber.fiberInclusion.map n ≫ IsPreFibered.pullbackMap y.property g.unop.hom at h
-    exact Fiber.hom_ext (IsCartesian.map_uniq p g.unop.hom
-        (IsPreFibered.pullbackMap y.property g.unop.hom)
+    change Functor.Fiber.fiberInclusion.map m ≫ Functor.IsPreFibered.pullbackMap y.property g.unop.hom =
+      Functor.Fiber.fiberInclusion.map n ≫ Functor.IsPreFibered.pullbackMap y.property g.unop.hom at h
+    exact Functor.Fiber.hom_ext (Functor.IsCartesian.map_uniq p g.unop.hom
+        (Functor.IsPreFibered.pullbackMap y.property g.unop.hom)
       _ _ h |>.trans
-          (IsCartesian.map_uniq p g.unop.hom (IsPreFibered.pullbackMap y.property g.unop.hom)
+          (Functor.IsCartesian.map_uniq p g.unop.hom (Functor.IsPreFibered.pullbackMap y.property g.unop.hom)
       _ _ rfl).symm)
   · obtain ⟨n, hn⟩ := n
-    refine ⟨⟨IsCartesian.map p g.unop.hom (IsPreFibered.pullbackMap y.property g.unop.hom) n,
-      IsCartesian.map_isHomLift p g.unop.hom (IsPreFibered.pullbackMap y.property g.unop.hom) n⟩,
+    refine ⟨⟨Functor.IsCartesian.map p g.unop.hom (Functor.IsPreFibered.pullbackMap y.property g.unop.hom) n,
+      Functor.IsCartesian.map_isHomLift p g.unop.hom (Functor.IsPreFibered.pullbackMap y.property g.unop.hom) n⟩,
       Subtype.ext ?_⟩
-    exact IsCartesian.fac p g.unop.hom (IsPreFibered.pullbackMap y.property g.unop.hom) n
+    exact Functor.IsCartesian.fac p g.unop.hom (Functor.IsPreFibered.pullbackMap y.property g.unop.hom) n
 
 /-- `Mor(x, y)` is isomorphic to the presheaf of morphisms over the base into `y`. -/
 def morPresheafIsoHomOver (x y : p.Fiber U) : morPresheaf p x y ≅ homOverPresheaf p x y :=
@@ -285,10 +287,11 @@ theorem CategoryTheory.inv_comp_cancel {C : Type*} [Category* C] {X Y Z : C} (f 
 /-! ### The concrete cartesian lifts of `Coh_{X/Y}` -/
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 namespace CoherentSituation
 
@@ -326,9 +329,9 @@ composite written out. -/
 theorem sigma_comp_aux {x y z₁ z₂ : CoherentObject D} (ρ : CoherentHom z₁ z₂)
     (κ₂ : CoherentHom z₂ x) (m₂ : CoherentHom z₂ y)
     (hτ : D.relativeMap ρ.base ≫ D.relativeMap κ₂.base = D.relativeMap (ρ.base ≫ κ₂.base))
-    [IsIso (Functor.fibreComp (D.compComparison ρ.base m₂.base) ρ.fibre m₂.fibre)] :
-    Functor.fibreComp (D.compComparison ρ.base κ₂.base) ρ.fibre κ₂.fibre ≫
-        inv (Functor.fibreComp (D.compComparison ρ.base m₂.base) ρ.fibre m₂.fibre) =
+    [IsIso (CategoryTheory.Functor.fibreComp (D.compComparison ρ.base m₂.base) ρ.fibre m₂.fibre)] :
+    CategoryTheory.Functor.fibreComp (D.compComparison ρ.base κ₂.base) ρ.fibre κ₂.fibre ≫
+        inv (CategoryTheory.Functor.fibreComp (D.compComparison ρ.base m₂.base) ρ.fibre m₂.fibre) =
       secRestrict (D.relativeMap ρ.base) hτ (relativeMap_comp D ρ.base m₂.base).symm
         (κ₂.fibre ≫ inv m₂.fibre) := by
   have e₁ : D.compComparison ρ.base κ₂.base = modulePullbackTriangle B S hS hτ := by
@@ -338,7 +341,7 @@ theorem sigma_comp_aux {x y z₁ z₂ : CoherentObject D} (ρ : CoherentHom z₁
       modulePullbackTriangle B S hS (relativeMap_comp D ρ.base m₂.base).symm := by
     unfold compComparison
     congr 1
-  simp only [e₁, e₂, Functor.fibreComp, secRestrict, CategoryTheory.Functor.secMap,
+  simp only [e₁, e₂, CategoryTheory.Functor.fibreComp, secRestrict, CategoryTheory.Functor.secMap,
     IsIso.inv_comp, Category.assoc, IsIso.hom_inv_id_assoc, Functor.map_comp, Functor.map_inv]
   rw [IsIso.inv_eq_of_hom_inv_id (Iso.hom_inv_id_app
     (modulePullbackTriangle B S hS (relativeMap_comp D ρ.base m₂.base).symm) y.F)]
@@ -353,13 +356,13 @@ theorem sigma_comp {x y z₁ z₂ : CoherentObject D} (ρ : CoherentHom z₁ z�
     (ρ.comp κ₂).fibre ≫ inv (ρ.comp m₂).fibre =
       secRestrict (D.relativeMap ρ.base) hτ (relativeMap_comp D ρ.base m₂.base).symm
         (κ₂.fibre ≫ inv m₂.fibre) := by
-  have : IsIso (Functor.fibreComp (D.compComparison ρ.base m₂.base) ρ.fibre m₂.fibre) :=
+  have : IsIso (CategoryTheory.Functor.fibreComp (D.compComparison ρ.base m₂.base) ρ.fibre m₂.fibre) :=
     (ρ.comp m₂).isIso_fibre
   exact sigma_comp_aux ρ κ₂ m₂ hτ
 
 /-- Two morphisms of `Coh_{X/Y}` are equal once their base maps are and their module comparisons
 agree through the identification of the inverse images along the two equal base maps. -/
-theorem _root_.AlgebraicGeometry.Space.CoherentHom.eq_of_fibre_eq {A₁ A₂ : CoherentObject D}
+theorem _root_.Stacks.AlgebraicGeometry.Space.CoherentHom.eq_of_fibre_eq {A₁ A₂ : CoherentObject D}
     (m n : CoherentHom A₁ A₂) (hb : m.base = n.base)
     (hf : m.fibre = (D.relativeMapComparison hb).hom.app A₂.F ≫ n.fibre) : m = n := by
   obtain ⟨mb, mf, mi⟩ := m
@@ -452,7 +455,7 @@ variable (T) in
 /-- **The standing datum of Stacks 08JT over a test scheme.**  Its source is the base change
 `X_T`, its base is `T`, and its modules are two quasi-coherent modules on `X_T`. -/
 abbrev commonHomSituation (F G : Modules.{u, u} B S hS (D.space T).obj (D.space T).property)
-    (hF : F.IsQuasicoherentOnSite) (hG : G.IsQuasicoherentOnSite) : HomSituation B S hS where
+    (hF : (SheafOfModules.IsQuasicoherentOnSite F)) (hG : (SheafOfModules.IsQuasicoherentOnSite G)) : HomSituation B S hS where
   X := D.space T
   base := (schemeSpaceFunctor B S hS).obj T.left
   f := D.projection T
@@ -778,7 +781,7 @@ variable (x y : (coherentSiteProjection D.categoryData).Fiber U) {T : SchemesOve
 
 /-- The presheaf on `𝒮/U` of the points of `H` over `T` lying over the given morphism to `U`. -/
 abbrev pointPresheaf : (Over U)ᵒᵖ ⥤ Type u :=
-  OverShriek.fiber (𝟙 (yoneda.obj U)) (p.hom ≫ yoneda.map ι)
+  CategoryTheory.OverShriek.fiber (𝟙 (yoneda.obj U)) (p.hom ≫ yoneda.map ι)
 
 /-- The point of `H` over the test scheme of `κ'`, from a section of the point presheaf. -/
 def pointOf {a : Over U} (s : (pointPresheaf ι p).obj (Opposite.op a)) :
@@ -788,16 +791,16 @@ def pointOf {a : Over U} (s : (pointPresheaf ι p).obj (Opposite.op a)) :
 
 /-- **The morphism of `Coh_{X/Y}` that a point of `H` defines.** -/
 def psiPoint (a : Over U) (s : (pointPresheaf ι p).obj (Opposite.op a)) :
-    CoherentHom ((coherentSiteProjection D.categoryData).pullbackFiber x a.hom).val y.val :=
+    CoherentHom ((CategoryTheory.Functor.pullbackFiber (coherentSiteProjection D.categoryData) x a.hom)).val y.val :=
   psi (show x.val.T.left = U from x.property) ι tA htA
-    ((coherentSiteProjection D.categoryData).pullbackFiber x a.hom).property
+    ((CategoryTheory.Functor.pullbackFiber (coherentSiteProjection D.categoryData) x a.hom)).property
     (Functor.IsPreFibered.pullbackMap x.property a.hom)
     (IsHomLift.fac' (coherentSiteProjection D.categoryData) a.hom
       (Functor.IsPreFibered.pullbackMap x.property a.hom))
     tA' (p.hom.app (Opposite.op a.left) s.val) s.property
     (θ.hom.app _ (ULift.up (pointOf x y ι tA tA' p s)))
     (zToCommon (show x.val.T.left = U from x.property) ι tA htA
-      ((coherentSiteProjection D.categoryData).pullbackFiber x a.hom).property
+      ((CategoryTheory.Functor.pullbackFiber (coherentSiteProjection D.categoryData) x a.hom)).property
       (Functor.IsPreFibered.pullbackMap x.property a.hom)
       (IsHomLift.fac' (coherentSiteProjection D.categoryData) a.hom
         (Functor.IsPreFibered.pullbackMap x.property a.hom)) _ s.property ≫ tA')
@@ -810,11 +813,11 @@ include htA' in
 theorem isHomLift_psiPoint (a : Over U) (s : (pointPresheaf ι p).obj (Opposite.op a)) :
     (coherentSiteProjection D.categoryData).IsHomLift a.hom
       (D.categoryData.homEquiv.symm (psiPoint x y ι tA htA tA' p θ a s) :
-        ((coherentSiteProjection D.categoryData).pullbackFiber x a.hom).val ⟶ y.val) := by
+        ((CategoryTheory.Functor.pullbackFiber (coherentSiteProjection D.categoryData) x a.hom)).val ⟶ y.val) := by
   have h : (coherentSiteProjection D.categoryData).map
       (D.categoryData.homEquiv.symm (psiPoint x y ι tA htA tA' p θ a s) :
-        ((coherentSiteProjection D.categoryData).pullbackFiber x a.hom).val ⟶ y.val) =
-      eqToHom ((coherentSiteProjection D.categoryData).pullbackFiber x a.hom).property ≫ a.hom ≫
+        ((CategoryTheory.Functor.pullbackFiber (coherentSiteProjection D.categoryData) x a.hom)).val ⟶ y.val) =
+      eqToHom ((CategoryTheory.Functor.pullbackFiber (coherentSiteProjection D.categoryData) x a.hom)).property ≫ a.hom ≫
         eqToHom (show y.val.T.left = U from y.property).symm := by
     have hs : p.hom.app (Opposite.op a.left) s.val ≫ ι = a.hom := s.property
     change (eqToHom _ ≫ p.hom.app (Opposite.op a.left) s.val) ≫ tA'.left = _
@@ -824,9 +827,9 @@ theorem isHomLift_psiPoint (a : Over U) (s : (pointPresheaf ι p).obj (Opposite.
   have h' := (show (coherentSiteProjection D.categoryData).IsHomLift
     ((coherentSiteProjection D.categoryData).map
       (D.categoryData.homEquiv.symm (psiPoint x y ι tA htA tA' p θ a s) :
-        ((coherentSiteProjection D.categoryData).pullbackFiber x a.hom).val ⟶ y.val))
+        ((CategoryTheory.Functor.pullbackFiber (coherentSiteProjection D.categoryData) x a.hom)).val ⟶ y.val))
       (D.categoryData.homEquiv.symm (psiPoint x y ι tA htA tA' p θ a s) :
-        ((coherentSiteProjection D.categoryData).pullbackFiber x a.hom).val ⟶ y.val)
+        ((CategoryTheory.Functor.pullbackFiber (coherentSiteProjection D.categoryData) x a.hom)).val ⟶ y.val)
     from inferInstance)
   rw [h] at h'
   exact (IsHomLift.lift_comp_eqToHom_iff _ _ _ _).1
@@ -849,21 +852,21 @@ omit htA' in
 theorem psiPoint_comp {a₁ a₂ : Over U} (h : a₁ ⟶ a₂)
     (s : (pointPresheaf ι p).obj (Opposite.op a₂)) :
     (D.categoryData.homEquiv
-        ((coherentSiteProjection D.categoryData).pullbackFiberMap x h)).comp
+        ((CategoryTheory.Functor.pullbackFiberMap (coherentSiteProjection D.categoryData) x h))).comp
         (psiPoint x y ι tA htA tA' p θ a₂ s) =
       psiPoint x y ι tA htA tA' p θ a₁ ((pointPresheaf ι p).map h.op s) := by
   have hρ := IsHomLift.fac' (coherentSiteProjection D.categoryData) h.left
-    ((coherentSiteProjection D.categoryData).pullbackFiberMap x h)
-  have hfac := (coherentSiteProjection D.categoryData).pullbackFiberMap_fac x h
+    ((CategoryTheory.Functor.pullbackFiberMap (coherentSiteProjection D.categoryData) x h))
+  have hfac := (CategoryTheory.Functor.pullbackFiberMap_fac (coherentSiteProjection D.categoryData) x h)
   have hs : p.hom.app (Opposite.op a₂.left) s.val ≫ ι = a₂.hom := s.property
   have hρb : (D.categoryData.homEquiv
-      ((coherentSiteProjection D.categoryData).pullbackFiberMap x h)).base.left =
-      eqToHom ((coherentSiteProjection D.categoryData).pullbackFiber x a₁.hom).property ≫ h.left ≫
-        eqToHom ((coherentSiteProjection D.categoryData).pullbackFiber x a₂.hom).property.symm := hρ
+      ((CategoryTheory.Functor.pullbackFiberMap (coherentSiteProjection D.categoryData) x h))).base.left =
+      eqToHom ((CategoryTheory.Functor.pullbackFiber (coherentSiteProjection D.categoryData) x a₁.hom)).property ≫ h.left ≫
+        eqToHom ((CategoryTheory.Functor.pullbackFiber (coherentSiteProjection D.categoryData) x a₂.hom)).property.symm := hρ
   unfold psiPoint
   refine (comp_psi (a₁ := a₁.hom) (show x.val.T.left = U from x.property) ι tA htA tA' _ _ _ _
     (D.categoryData.homEquiv
-      ((coherentSiteProjection D.categoryData).pullbackFiberMap x h)) h.left hρb
+      ((CategoryTheory.Functor.pullbackFiberMap (coherentSiteProjection D.categoryData) x h))) h.left hρb
     ?_ _ _ _ _ _ ?_ ?_).trans ?_
   · exact (congrArg (fun m => (D.categoryData.homEquiv m).base.left)
       hfac).trans (IsHomLift.fac' (coherentSiteProjection D.categoryData) a₁.hom
@@ -872,7 +875,7 @@ theorem psiPoint_comp {a₁ a₂ : Over U} (h : a₁ ⟶ a₂)
   · refine zSpaceIso_hom_comp _ ι tA htA _ _ _ _ _ tA' _ ?_
     rw [CostructuredArrow.comp_left, hρb]
     change _ ≫ (eqToHom _ ≫ p.hom.app (Opposite.op a₂.left) s.val) ≫ tA'.left = _
-    exact eqToHom_comp_eqToHom_aux _ _ _ _ _ _
+    exact CategoryTheory.eqToHom_comp_eqToHom_aux _ _ _ _ _ _
   · have e₂ : h.left ≫ p.hom.app (Opposite.op a₂.left) s.val =
         p.hom.app (Opposite.op a₁.left) ((pointPresheaf ι p).map h.op s).val :=
       (NatTrans.naturality_apply p.hom h.left.op s.val).symm
@@ -887,7 +890,7 @@ theorem psiPoint_comp {a₁ a₂ : Over U} (h : a₁ ⟶ a₂)
         (eqToHom _ ≫
             p.hom.app (Opposite.op a₁.left) ((pointPresheaf ι p).map h.op s).val) ≫ tA'.left
       rw [← e₂]
-      exact (eqToHom_comp_eqToHom_aux _ _ _ _ _ _).trans (Category.assoc _ _ _).symm
+      exact (CategoryTheory.eqToHom_comp_eqToHom_aux _ _ _ _ _ _).trans (Category.assoc _ _ _).symm
 
 omit htA' in
 /-- **The morphisms of `Coh_{X/Y}` defined by the points of `H` determine the points.** -/
@@ -903,14 +906,14 @@ theorem psiPoint_injective [Mono ι] (a : Over U) :
     e.trans (yonedaEquiv_yoneda_map _).symm
   have h₂ : psiPoint x y ι tA htA tA' p θ a s₂ =
       psi (show x.val.T.left = U from x.property) ι tA htA
-        ((coherentSiteProjection D.categoryData).pullbackFiber x a.hom).property
+        ((CategoryTheory.Functor.pullbackFiber (coherentSiteProjection D.categoryData) x a.hom)).property
         (Functor.IsPreFibered.pullbackMap x.property a.hom)
         (IsHomLift.fac' (coherentSiteProjection D.categoryData) a.hom
           (Functor.IsPreFibered.pullbackMap x.property a.hom))
         tA' (p.hom.app (Opposite.op a.left) s₁.val) hs₁
         (θ.hom.app _ (ULift.up ⟨s₂.val, pf⟩))
         (zToCommon (show x.val.T.left = U from x.property) ι tA htA
-          ((coherentSiteProjection D.categoryData).pullbackFiber x a.hom).property
+          ((CategoryTheory.Functor.pullbackFiber (coherentSiteProjection D.categoryData) x a.hom)).property
           (Functor.IsPreFibered.pullbackMap x.property a.hom)
           (IsHomLift.fac' (coherentSiteProjection D.categoryData) a.hom
             (Functor.IsPreFibered.pullbackMap x.property a.hom)) _ hs₁ ≫ tA')
@@ -925,7 +928,7 @@ theorem psiPoint_injective [Mono ι] (a : Over U) :
   rw [h₂] at h
   unfold psiPoint psi at h
   injection h with _ hf
-  have hf' := inv_comp_cancel _ _ _ (isIso_psiSec _ _ _ _ _ _ _ _ _ _ _ _ _)
+  have hf' := CategoryTheory.inv_comp_cancel _ _ _ (isIso_psiSec _ _ _ _ _ _ _ _ _ _ _ _ _)
     (isIso_psiSec _ _ _ _ _ _ _ _ _ _ _ _ _) (CoherentHom.isIso_fibre _) hf
   have hu := psiSec_injective _ ι tA htA _ _ _ tA' _ hs₁ _ _ hf'
   have := (θ.app (Opposite.op
@@ -939,22 +942,22 @@ theorem psiPoint_surjective
     (hfac : ∀ (g : Over U), (schemeSpaceFunctor B S hS).map g.hom ≫ coherentFiberPoint D x =
       (schemeSpaceFunctor B S hS).map g.hom ≫ coherentFiberPoint D y →
         ∃ κ' : g.left ⟶ T.left, κ' ≫ ι = g.hom)
-    (a : Over U) (m : ((coherentSiteProjection D.categoryData).pullbackFiber x a.hom).val ⟶ y.val)
+    (a : Over U) (m : ((CategoryTheory.Functor.pullbackFiber (coherentSiteProjection D.categoryData) x a.hom)).val ⟶ y.val)
     (hm : (coherentSiteProjection D.categoryData).IsHomLift a.hom m) :
     ∃ s, psiPoint x y ι tA htA tA' p θ a s = D.categoryData.homEquiv m := by
   have hx := coherentFiberPoint_naturality D
-    ((coherentSiteProjection D.categoryData).pullbackFiber x a.hom) x a.hom
+    ((CategoryTheory.Functor.pullbackFiber (coherentSiteProjection D.categoryData) x a.hom)) x a.hom
     (Functor.IsPreFibered.pullbackMap x.property a.hom) inferInstance
   have hy := coherentFiberPoint_naturality D
-    ((coherentSiteProjection D.categoryData).pullbackFiber x a.hom) y a.hom m hm
+    ((CategoryTheory.Functor.pullbackFiber (coherentSiteProjection D.categoryData) x a.hom)) y a.hom m hm
   obtain ⟨κ', hκ'⟩ := hfac a (hx.trans hy.symm)
   set mc : CoherentHom _ _ := D.categoryData.homEquiv m with hmc
   have hmb : mc.base.left =
-      eqToHom ((coherentSiteProjection D.categoryData).pullbackFiber x a.hom).property ≫
+      eqToHom ((CategoryTheory.Functor.pullbackFiber (coherentSiteProjection D.categoryData) x a.hom)).property ≫
       a.hom ≫ eqToHom (show y.val.T.left = U from y.property).symm :=
     IsHomLift.fac' (coherentSiteProjection D.categoryData) a.hom m
   have hb := zSpaceIso_hom_comp (show x.val.T.left = U from x.property) ι tA htA
-    ((coherentSiteProjection D.categoryData).pullbackFiber x a.hom).property
+    ((CategoryTheory.Functor.pullbackFiber (coherentSiteProjection D.categoryData) x a.hom)).property
     (Functor.IsPreFibered.pullbackMap x.property a.hom)
     (IsHomLift.fac' (coherentSiteProjection D.categoryData) a.hom
       (Functor.IsPreFibered.pullbackMap x.property a.hom)) κ' hκ' tA' mc.base (by
@@ -979,7 +982,7 @@ theorem psiPoint_surjective
     rw [CostructuredArrow.comp_left, hmb]
     change (eqToHom _ ≫ p.hom.app (Opposite.op a.left) w.val) ≫ tA'.left = _
     rw [hw, htA']
-    exact eqToHom_comp_comp_aux _ _ _ _ _ hκ'
+    exact CategoryTheory.eqToHom_comp_comp_aux _ _ _ _ _ hκ'
   · exact psi_eq_of_psiSec_eq _ ι tA htA _ _ _ tA' κ' hκ' mc.base mc.fibre mc.isIso_fibre hb u hu
 
 include htA' in
@@ -989,7 +992,7 @@ def pointPresheafIso [Mono ι]
       (schemeSpaceFunctor B S hS).map g.hom ≫ coherentFiberPoint D y →
         ∃ κ' : g.left ⟶ T.left, κ' ≫ ι = g.hom) :
     pointPresheaf ι p ⋙ uliftFunctor.{u + 1, u} ≅
-      Functor.homOverPresheaf (coherentSiteProjection D.categoryData) x y ⋙
+      CategoryTheory.Functor.homOverPresheaf (coherentSiteProjection D.categoryData) x y ⋙
         uliftFunctor.{u, u + 1} :=
   NatIso.ofComponents (fun a => Equiv.toIso (Equiv.ofBijective
       (fun s => ULift.up ⟨D.categoryData.homEquiv.symm
@@ -1013,7 +1016,7 @@ def pointPresheafIso [Mono ι]
       apply Subtype.ext
       change D.categoryData.homEquiv.symm (psiPoint x y ι tA htA tA' p θ a₁.unop
           ((pointPresheaf ι p).map h s.down)) =
-        (coherentSiteProjection D.categoryData).pullbackFiberMap x h.unop ≫
+        (CategoryTheory.Functor.pullbackFiberMap (coherentSiteProjection D.categoryData) x h.unop) ≫
           D.categoryData.homEquiv.symm (psiPoint x y ι tA htA tA' p θ a₂.unop s.down)
       have hc := psiPoint_comp x y ι tA htA tA' p θ h.unop s.down
       rw [Quiver.Hom.op_unop] at hc
@@ -1027,9 +1030,9 @@ theorem isAlgebraicSpace_pointPresheaf :
     IsAlgebraicSpace B U.left.obj U.left.property
       ((Over.iteratedSliceBackward U).op ⋙ pointPresheaf ι p) := by
   let q : H.obj ⟶ yoneda.obj U := p.hom ≫ yoneda.map ι
-  let R := OverShriek.relocalizeRestrict U.hom
+  let R := CategoryTheory.OverShriek.relocalizeRestrict U.hom
   let T' : BigFppfOver B U.left.obj U.left.property := Over.mk (𝟙 _)
-  let F := (Over.iteratedSliceBackward U).op ⋙ OverShriek.fiber (𝟙 _) q
+  let F := (Over.iteratedSliceBackward U).op ⋙ CategoryTheory.OverShriek.fiber (𝟙 _) q
   let a' : yoneda.obj T' ⟶ R.obj (yoneda.obj U) := {
     app := fun W => ↾fun _ => Over.homMk W.unop.hom
     naturality := by
@@ -1119,7 +1122,7 @@ theorem coherentCFG_isAlgebraicSpaceIsomPresheaf
           tA rfl tA' p θ
         rfl hfac ≪≫
         Functor.isoWhiskerRight
-          ((Functor.morPresheafIsoHomOver (coherentSiteProjection D.categoryData) x y).symm ≪≫
+          ((CategoryTheory.Functor.morPresheafIsoHomOver (coherentSiteProjection D.categoryData) x y).symm ≪≫
             (@Stack.isomPresheafIsoMorPresheaf _ _ _ _ (coherentSiteProjection D.categoryData)
               (cohIsFibered D) D.isFiberedInGroupoids_siteProjection _ x y).symm)
           uliftFunctor.{u, u + 1})⟩⟩
@@ -1154,3 +1157,5 @@ theorem coherentCFG_hasRepresentableDiagonal
 end CoherentSituation
 
 end AlgebraicGeometry.Space
+end
+end Stacks

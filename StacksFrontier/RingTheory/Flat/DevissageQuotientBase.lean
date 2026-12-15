@@ -307,30 +307,30 @@ combines the two. It is what the pure-transcendence condition of Stacks 05HZ nee
 and the residue field `κ(qᵢ)` of the stage prime are replaced by isomorphic models — for
 `R → R/J` with `J ⊆ r` they are replaced by themselves, up to the canonical isomorphisms
 `R/r ≅ (R/J)/(r/J)` and `Bᵢ/qᵢ ≅ (Bᵢ/JBᵢ)/(qᵢ/JBᵢ)`. -/
-public theorem PurelyTranscendental.of_ringEquiv {K K' L L' : Type*} [Field K] [Field K']
+public theorem _root_.Stacks.PurelyTranscendental.of_ringEquiv {K K' L L' : Type*} [Field K] [Field K']
     [Field L] [Field L'] [Algebra K L] [Algebra K' L'] (psi : K ≃+* K') (phi : L ≃+* L')
     (h : ∀ x : K, phi (algebraMap K L x) = algebraMap K' L' (psi x))
-    [PurelyTranscendental K L] : PurelyTranscendental K' L' :=
+    [Stacks.PurelyTranscendental K L] : Stacks.PurelyTranscendental K' L' :=
   let : Algebra K L' := ((algebraMap K' L').comp psi.toRingHom).toAlgebra
   have hKL' : ∀ x : K, algebraMap K L' x = algebraMap K' L' (psi x) := fun _ => rfl
-  have _ : PurelyTranscendental K L' :=
-    (AlgEquiv.ofCommutes phi fun x => (h x).trans (hKL' x).symm).purelyTranscendental
-  PurelyTranscendental.of_ringEquiv_base psi fun x => (hKL' x).symm
+  have _ : Stacks.PurelyTranscendental K L' :=
+    (Stacks.AlgEquiv.purelyTranscendental (AlgEquiv.ofCommutes phi fun x => (h x).trans (hKL' x).symm))
+  Stacks.PurelyTranscendental.of_ringEquiv_base psi fun x => (hKL' x).symm
 
 /-! ### The dimension of a subspace at a point -/
 
 /-- **The dimension of a subspace at a point is at most the dimension of the ambient space at that
 point.** Every open neighbourhood `U` of the point in `X` cuts out the open neighbourhood
 `val ⁻¹' U` of it in `s`, whose dimension is that of `U ∩ s` and so at most that of `U`. -/
-public theorem topologicalKrullDimAt_subtype_le {X : Type*} [TopologicalSpace X] (s : Set X)
-    (x : s) : topologicalKrullDimAt ↥s x ≤ topologicalKrullDimAt X ↑x := by
-  simp only [topologicalKrullDimAt]
+public theorem _root_.Stacks.topologicalKrullDimAt_subtype_le {X : Type*} [TopologicalSpace X] (s : Set X)
+    (x : s) : Stacks.topologicalKrullDimAt ↥s x ≤ Stacks.topologicalKrullDimAt X ↑x := by
+  simp only [Stacks.topologicalKrullDimAt]
   refine le_iInf fun U => iInf_le_of_le
     ⟨Subtype.val ⁻¹' U.val, U.property.1, U.property.2.preimage continuous_subtypeVal⟩ ?_
   change topologicalKrullDim ↥((Subtype.val : s → X) ⁻¹' U.val) ≤ topologicalKrullDim ↥U.val
   rw [← Subtype.preimage_coe_inter_self s U.val,
-    topologicalKrullDim_preimage_val s (U.val ∩ s) Set.inter_subset_right]
-  exact topologicalKrullDim_le_of_subset Set.inter_subset_left
+    Stacks.topologicalKrullDim_preimage_val s (U.val ∩ s) Set.inter_subset_right]
+  exact Stacks.topologicalKrullDim_le_of_subset Set.inter_subset_left
 
 /-! ### Relative dimension at a prime versus relative dimension -/
 
@@ -338,37 +338,37 @@ namespace Algebra
 
 /-- **The relative dimension at a prime is at most the relative dimension**, the latter being the
 supremum of the former over all primes. -/
-public theorem relativeDimensionAt_le_relativeDimension (R : Type*) {S : Type*} [CommRing R]
+public theorem _root_.Stacks.Algebra.relativeDimensionAt_le_relativeDimension (R : Type*) {S : Type*} [CommRing R]
     [CommRing S] [Algebra R S] (𝔮 : Ideal S) [𝔮.IsPrime] :
-    Algebra.relativeDimensionAt R 𝔮 ≤ Algebra.relativeDimension R S :=
-  le_iSup (fun 𝔭 : PrimeSpectrum S => Algebra.relativeDimensionAt R 𝔭.asIdeal) ⟨𝔮, ‹_›⟩
+    Stacks.Algebra.relativeDimensionAt R 𝔮 ≤ Stacks.Algebra.relativeDimension R S :=
+  le_iSup (fun 𝔭 : PrimeSpectrum S => Stacks.Algebra.relativeDimensionAt R 𝔭.asIdeal) ⟨𝔮, ‹_›⟩
 
 /-- **A base change can only decrease the relative dimension.** Every prime of `S'` has the same
 relative dimension as the prime of `S` below it (Stacks 00QI), so the supremum over the primes of
 `S'` is a supremum over a subfamily of the one over the primes of `S`. -/
-public theorem relativeDimension_le_of_isPushout (R S R' S' : Type*) [CommRing R] [CommRing S]
+public theorem _root_.Stacks.Algebra.relativeDimension_le_of_isPushout (R S R' S' : Type*) [CommRing R] [CommRing S]
     [CommRing R'] [CommRing S'] [Algebra R S] [Algebra R R'] [Algebra R' S'] [Algebra S S']
     [Algebra R S'] [IsScalarTower R R' S'] [IsScalarTower R S S'] [Algebra.IsPushout R S R' S']
     [Algebra.FiniteType R S] :
-    Algebra.relativeDimension R' S' ≤ Algebra.relativeDimension R S := by
+    Stacks.Algebra.relativeDimension R' S' ≤ Stacks.Algebra.relativeDimension R S := by
   refine iSup_le fun 𝔮' => ?_
-  rw [← Algebra.IsPushout.relativeDimensionAt_comap_eq R S R' S' 𝔮']
-  exact relativeDimensionAt_le_relativeDimension R _
+  rw [← Stacks.Algebra.IsPushout.relativeDimensionAt_comap_eq R S R' S' 𝔮']
+  exact Stacks.Algebra.relativeDimensionAt_le_relativeDimension R _
 
 /-- **A base change leaves the relative dimension unchanged as soon as the supremum defining it is
 attained at a prime that survives the base change.** -/
-public theorem relativeDimension_eq_of_isPushout (R S R' S' : Type*) [CommRing R] [CommRing S]
+public theorem _root_.Stacks.Algebra.relativeDimension_eq_of_isPushout (R S R' S' : Type*) [CommRing R] [CommRing S]
     [CommRing R'] [CommRing S'] [Algebra R S] [Algebra R R'] [Algebra R' S'] [Algebra S S']
     [Algebra R S'] [IsScalarTower R R' S'] [IsScalarTower R S S'] [Algebra.IsPushout R S R' S']
     [Algebra.FiniteType R S] (𝔮' : Ideal S') [𝔮'.IsPrime] {𝔮 : Ideal S} [𝔮.IsPrime]
     (h𝔮 : 𝔮'.comap (algebraMap S S') = 𝔮)
-    (h : Algebra.relativeDimensionAt R 𝔮 = Algebra.relativeDimension R S) :
-    Algebra.relativeDimension R' S' = Algebra.relativeDimension R S := by
+    (h : Stacks.Algebra.relativeDimensionAt R 𝔮 = Stacks.Algebra.relativeDimension R S) :
+    Stacks.Algebra.relativeDimension R' S' = Stacks.Algebra.relativeDimension R S := by
   subst h𝔮
-  refine le_antisymm (relativeDimension_le_of_isPushout R S R' S') ?_
+  refine le_antisymm (Stacks.Algebra.relativeDimension_le_of_isPushout R S R' S') ?_
   rw [← h]
-  exact (Algebra.IsPushout.relativeDimensionAt_comap_eq R S R' S' ⟨𝔮', ‹_›⟩).trans_le
-    (relativeDimensionAt_le_relativeDimension R' 𝔮')
+  exact (Stacks.Algebra.IsPushout.relativeDimensionAt_comap_eq R S R' S' ⟨𝔮', ‹_›⟩).trans_le
+    (Stacks.Algebra.relativeDimensionAt_le_relativeDimension R' 𝔮')
 
 /-! ### Relative dimension in the fibre ring -/
 
@@ -376,11 +376,11 @@ public theorem relativeDimension_eq_of_isPushout (R S R' S' : Type*) [CommRing R
 is the dimension of the subspace `comap (algebraMap R B) ⁻¹' {p}` of `Spec B` at `lp`;
 `PrimeSpectrum.preimageHomeomorphFiber` identifies that subspace with `Spec (κ(p) ⊗_R B)` and
 carries `lp` to the point `PrimeSpectrum.primesOverOrderIsoFiber R B p lp` of the fibre ring. -/
-public theorem relativeDimensionAt_eq_topologicalKrullDimAt_fiber (R : Type*) {B : Type*}
+public theorem _root_.Stacks.Algebra.relativeDimensionAt_eq_topologicalKrullDimAt_fiber (R : Type*) {B : Type*}
     [CommRing R] [CommRing B] [Algebra R B] (p : Ideal R) [p.IsPrime] (lp : Ideal B) [lp.IsPrime]
     (hlp : lp ∈ p.primesOver B) :
-    Algebra.relativeDimensionAt R lp
-      = topologicalKrullDimAt (PrimeSpectrum (p.Fiber B))
+    Stacks.Algebra.relativeDimensionAt R lp
+      = Stacks.topologicalKrullDimAt (PrimeSpectrum (p.Fiber B))
           (PrimeSpectrum.primesOverOrderIsoFiber R B p ⟨lp, hlp⟩) := by
   have hcomap : PrimeSpectrum.comap (algebraMap R B) (⟨lp, ‹_›⟩ : PrimeSpectrum B)
       = (⟨p, ‹_›⟩ : PrimeSpectrum R) := PrimeSpectrum.ext hlp.2.over.symm
@@ -388,25 +388,25 @@ public theorem relativeDimensionAt_eq_topologicalKrullDimAt_fiber (R : Type*) {B
         {PrimeSpectrum.comap (algebraMap R B) (⟨lp, ‹_›⟩ : PrimeSpectrum B)}
       = PrimeSpectrum.comap (algebraMap R B) ⁻¹' {(⟨p, ‹_›⟩ : PrimeSpectrum R)} := by
     rw [hcomap]
-  rw [Algebra.relativeDimensionAt,
-    topologicalKrullDimAt_congr_set hset _ rfl (Set.mem_preimage.mpr hcomap),
-    topologicalKrullDimAt_eq_of_homeomorph (PrimeSpectrum.preimageHomeomorphFiber R B ⟨p, ‹_›⟩)]
+  rw [Stacks.Algebra.relativeDimensionAt,
+    Stacks.topologicalKrullDimAt_congr_set hset _ rfl (Set.mem_preimage.mpr hcomap),
+    Stacks.topologicalKrullDimAt_eq_of_homeomorph (PrimeSpectrum.preimageHomeomorphFiber R B ⟨p, ‹_›⟩)]
   rfl
 
 attribute [local instance] Algebra.TensorProduct.rightAlgebra in
 /-- **The local dimension of the support of a fibre module is at most the relative dimension at
 the point.** The support is a subspace of `Spec (κ(p) ⊗_R B)`, whose dimension at the point of the
 fibre cut out by `lp` is `Algebra.relativeDimensionAt R lp`. -/
-public theorem topologicalKrullDimAt_support_fiber_le_relativeDimensionAt (R : Type*) {B : Type*}
+public theorem _root_.Stacks.Algebra.topologicalKrullDimAt_support_fiber_le_relativeDimensionAt (R : Type*) {B : Type*}
     [CommRing R] [CommRing B] [Algebra R B] (p : Ideal R) [p.IsPrime] (lp : Ideal B) [lp.IsPrime]
     (hlp : lp ∈ p.primesOver B) (M : Type*) [AddCommGroup M] [Module B M]
     (hmem : PrimeSpectrum.primesOverOrderIsoFiber R B p ⟨lp, hlp⟩ ∈
       Module.support (p.Fiber B) (TensorProduct B (p.Fiber B) M)) :
-    topologicalKrullDimAt ↥(Module.support (p.Fiber B) (TensorProduct B (p.Fiber B) M))
+    Stacks.topologicalKrullDimAt ↥(Module.support (p.Fiber B) (TensorProduct B (p.Fiber B) M))
         ⟨PrimeSpectrum.primesOverOrderIsoFiber R B p ⟨lp, hlp⟩, hmem⟩
-      ≤ Algebra.relativeDimensionAt R lp := by
-  rw [relativeDimensionAt_eq_topologicalKrullDimAt_fiber R p lp hlp]
-  exact topologicalKrullDimAt_subtype_le _ _
+      ≤ Stacks.Algebra.relativeDimensionAt R lp := by
+  rw [Stacks.Algebra.relativeDimensionAt_eq_topologicalKrullDimAt_fiber R p lp hlp]
+  exact Stacks.topologicalKrullDimAt_subtype_le _ _
 
 end Algebra
 
@@ -429,13 +429,13 @@ supremum `dim(Bᵢ/R)`. Hence the two are equal.
 
 This is what makes the dimension condition survive a base change of the base ring: the supremum is
 pinned to a prime, and the relative dimension at a prime is a base change invariant. -/
-public theorem relativeDimensionAt_lowerPrime_eq (D : NonemptyCompleteDevissageAt R S N q)
+public theorem _root_.Stacks.Module.NonemptyCompleteDevissageAt.relativeDimensionAt_lowerPrime_eq (D : Stacks.Module.NonemptyCompleteDevissageAt R S N q)
     (i : Fin (D.toCompleteDevissage.stepCount + 1)) :
-    Algebra.relativeDimensionAt R (D.lowerPrime i)
-      = Algebra.relativeDimension R (D.toCompleteDevissage.B i) := by
-  refine le_antisymm (Algebra.relativeDimensionAt_le_relativeDimension R _) ?_
+    Stacks.Algebra.relativeDimensionAt R (D.lowerPrime i)
+      = Stacks.Algebra.relativeDimension R (D.toCompleteDevissage.B i) := by
+  refine le_antisymm (Stacks.Algebra.relativeDimensionAt_le_relativeDimension R _) ?_
   rw [D.relativeDimension_eq_support i]
-  exact Algebra.topologicalKrullDimAt_support_fiber_le_relativeDimensionAt R (q.under R)
+  exact Stacks.Algebra.topologicalKrullDimAt_support_fiber_le_relativeDimensionAt R (q.under R)
     (D.lowerPrime i) ⟨D.lowerPrime_isPrime i, D.lowerPrime_liesOver i⟩
     (D.toCompleteDevissage.M i) (D.lowerPrime_mem_fiberSupport i)
 
@@ -451,16 +451,16 @@ prime is invariant under base change (Stacks 00QI).
 Since the fibre module of the base-changed stage is the old one for a surjection `R → R/J` with
 `J ⊆ r`, this is the transport of `relativeDimension_eq_support` for that case; the hypothesis on
 `lp'` is then automatic, `qᵢ` itself being a prime of `Bᵢ/JBᵢ`. -/
-public theorem relativeDimension_eq_of_isPushout (D : NonemptyCompleteDevissageAt R S N q)
+public theorem _root_.Stacks.Module.NonemptyCompleteDevissageAt.relativeDimension_eq_of_isPushout (D : Stacks.Module.NonemptyCompleteDevissageAt R S N q)
     (i : Fin (D.toCompleteDevissage.stepCount + 1)) (R' : Type*) (B' : Type*) [CommRing R']
     [CommRing B'] [Algebra R R'] [Algebra R' B'] [Algebra (D.toCompleteDevissage.B i) B']
     [Algebra R B'] [IsScalarTower R R' B']
     [IsScalarTower R (D.toCompleteDevissage.B i) B']
     [Algebra.IsPushout R (D.toCompleteDevissage.B i) R' B'] (lp' : Ideal B') [lp'.IsPrime]
     (hlp' : lp'.comap (algebraMap (D.toCompleteDevissage.B i) B') = D.lowerPrime i) :
-    Algebra.relativeDimension R' B'
-      = Algebra.relativeDimension R (D.toCompleteDevissage.B i) :=
-  Algebra.relativeDimension_eq_of_isPushout R (D.toCompleteDevissage.B i) R' B' lp' hlp'
+    Stacks.Algebra.relativeDimension R' B'
+      = Stacks.Algebra.relativeDimension R (D.toCompleteDevissage.B i) :=
+  Stacks.Algebra.relativeDimension_eq_of_isPushout R (D.toCompleteDevissage.B i) R' B' lp' hlp'
     (D.relativeDimensionAt_lowerPrime_eq i)
 
 end Module.NonemptyCompleteDevissageAt

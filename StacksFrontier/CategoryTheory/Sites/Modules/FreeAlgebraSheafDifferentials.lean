@@ -89,7 +89,7 @@ universe v u w t
 namespace Stacks.SheafOfModules
 
 open Stacks.Sites.FreeAlgebra
-open AlgebraicGeometry.SheafOfModules (derivationsFunctor)
+open _root_.Stacks.AlgebraicGeometry.SheafOfModules (derivationsFunctor)
 
 /-! ### Flatness of the sheafification of an objectwise flat presheaf of modules -/
 
@@ -387,7 +387,7 @@ namespace CategoryTheory.Sheaf
 open Stacks.Sites.FreeAlgebra
 open Stacks.SheafOfModules (freeModuleSheaf differentialsIsoFreeModuleSheaf
   isFlat_differentials_of_polynomialVariable polynomialToFreeAlgebraSheaf)
-open AlgebraicGeometry.SheafOfModules (derivationsFunctor)
+open _root_.Stacks.AlgebraicGeometry.SheafOfModules (derivationsFunctor)
 
 variable {C : Type u} [Category.{v} C] (J : GrothendieckTopology C)
   [J.HasSheafCompose (forget₂ CommRingCat.{max u v w} RingCat.{max u v w})]
@@ -398,50 +398,50 @@ variable {C : Type u} [Category.{v} C] (J : GrothendieckTopology C)
 
 /-- The underlying morphism of presheaves of rings of the comparison morphism
 `CategoryTheory.Sheaf.freeAlgebraSheafComparisonInv` is an isomorphism. -/
-instance isIso_freeAlgebraSheafComparisonInv_right_hom :
-    IsIso (freeAlgebraSheafComparisonInv J A E).right.hom := by
-  have : IsIso (freeAlgebraSheafComparisonInv J A E) := (freeAlgebraSheafIso J A E).isIso_inv
+instance _root_.Stacks.CategoryTheory.Sheaf.isIso_freeAlgebraSheafComparisonInv_right_hom :
+    IsIso (Stacks.CategoryTheory.Sheaf.freeAlgebraSheafComparisonInv J A E).right.hom := by
+  have : IsIso (Stacks.CategoryTheory.Sheaf.freeAlgebraSheafComparisonInv J A E) := (Stacks.CategoryTheory.Sheaf.freeAlgebraSheafIso J A E).isIso_inv
   exact inferInstanceAs (IsIso ((sheafToPresheaf J CommRingCat.{max u v w}).map
-    ((Under.forget A).map (freeAlgebraSheafComparisonInv J A E))))
+    ((Under.forget A).map (Stacks.CategoryTheory.Sheaf.freeAlgebraSheafComparisonInv J A E))))
 
 /-- The presheaf of polynomial rings `A(-)[E(-)]`, mapped into the coproduct spelling
 `A ⨿ ℤ[E]` of the free algebra sheaf: the unit of the sheafification followed by the comparison
 isomorphism of `CategoryTheory.Sheaf.freeAlgebraSheafIso`. -/
-noncomputable abbrev polynomialToCoproductFreeAlgebraSheaf :
-    polynomialPresheaf J A E.obj ⟶ ((freeAlgebraSheaf J A).obj E).right.obj :=
-  polynomialToFreeAlgebraSheaf J A E.obj ≫ (freeAlgebraSheafComparisonInv J A E).right.hom
+noncomputable abbrev _root_.Stacks.CategoryTheory.Sheaf.polynomialToCoproductFreeAlgebraSheaf :
+    polynomialPresheaf J A E.obj ⟶ ((Stacks.CategoryTheory.Sheaf.freeAlgebraSheaf J A).obj E).right.obj :=
+  polynomialToFreeAlgebraSheaf J A E.obj ≫ (Stacks.CategoryTheory.Sheaf.freeAlgebraSheafComparisonInv J A E).right.hom
 
 omit [J.HasSheafCompose (forget₂ CommRingCat RingCat)] [HasSheafify J AddCommGrpCat]
   [HasWeakSheafify J AddCommGrpCat] [J.WEqualsLocallyBijective AddCommGrpCat] in
 /-- The comparison into the coproduct spelling of the free algebra sheaf is compatible with the
 structural morphisms from `A`. -/
-theorem polynomialCoefficientMap_comp_polynomialToCoproductFreeAlgebraSheaf :
-    polynomialCoefficientMap J A E.obj ≫ polynomialToCoproductFreeAlgebraSheaf J A E =
-      ((freeAlgebraSheaf J A).obj E).hom.hom := by
+theorem _root_.Stacks.CategoryTheory.Sheaf.polynomialCoefficientMap_comp_polynomialToCoproductFreeAlgebraSheaf :
+    polynomialCoefficientMap J A E.obj ≫ Stacks.CategoryTheory.Sheaf.polynomialToCoproductFreeAlgebraSheaf J A E =
+      ((Stacks.CategoryTheory.Sheaf.freeAlgebraSheaf J A).obj E).hom.hom := by
   rw [← Category.assoc]
-  exact congrArg (fun k : A ⟶ ((freeAlgebraSheaf J A).obj E).right => k.hom)
-    (Under.w (freeAlgebraSheafComparisonInv J A E))
+  exact congrArg (fun k : A ⟶ ((Stacks.CategoryTheory.Sheaf.freeAlgebraSheaf J A).obj E).right => k.hom)
+    (Under.w (Stacks.CategoryTheory.Sheaf.freeAlgebraSheafComparisonInv J A E))
 
 /-- **The sheaf of relative differentials of the free `A`-algebra sheaf on a sheaf of sets `E`
 is the free sheaf of modules on `E`.** This is the coproduct spelling `A ⨿ ℤ[E]` of the free
 algebra sheaf, the one the standard resolution of [Stacks, Tag 08SR] is built from. -/
-noncomputable def freeAlgebraSheafDifferentialsIso :
-    (derivationsFunctor.{max u v w} A ((freeAlgebraSheaf J A).obj E).right
-        ((freeAlgebraSheaf J A).obj E).hom).coreprX ≅
-      freeModuleSheaf J ((freeAlgebraSheaf J A).obj E).right E.obj :=
-  differentialsIsoFreeModuleSheaf J A E.obj (polynomialToCoproductFreeAlgebraSheaf J A E)
-    (polynomialCoefficientMap_comp_polynomialToCoproductFreeAlgebraSheaf J A E)
+noncomputable def _root_.Stacks.CategoryTheory.Sheaf.freeAlgebraSheafDifferentialsIso :
+    (derivationsFunctor.{max u v w} A ((Stacks.CategoryTheory.Sheaf.freeAlgebraSheaf J A).obj E).right
+        ((Stacks.CategoryTheory.Sheaf.freeAlgebraSheaf J A).obj E).hom).coreprX ≅
+      freeModuleSheaf J ((Stacks.CategoryTheory.Sheaf.freeAlgebraSheaf J A).obj E).right E.obj :=
+  differentialsIsoFreeModuleSheaf J A E.obj (Stacks.CategoryTheory.Sheaf.polynomialToCoproductFreeAlgebraSheaf J A E)
+    (Stacks.CategoryTheory.Sheaf.polynomialCoefficientMap_comp_polynomialToCoproductFreeAlgebraSheaf J A E)
 
 /-- **The sheaf of relative differentials of the free `A`-algebra sheaf on a sheaf of sets `E`
 is flat**, being free on `E`. -/
-theorem isFlat_freeAlgebraSheafDifferentials :
-    AlgebraicGeometry.SheafOfModules.IsFlat.{v, u, max u v w, max u v w}
-      (O := ((freeAlgebraSheaf J A).obj E).right)
-      (derivationsFunctor.{max u v w} A ((freeAlgebraSheaf J A).obj E).right
-        ((freeAlgebraSheaf J A).obj E).hom).coreprX :=
+theorem _root_.Stacks.CategoryTheory.Sheaf.isFlat_freeAlgebraSheafDifferentials :
+    Stacks.AlgebraicGeometry.SheafOfModules.IsFlat.{v, u, max u v w, max u v w}
+      (O := ((Stacks.CategoryTheory.Sheaf.freeAlgebraSheaf J A).obj E).right)
+      (derivationsFunctor.{max u v w} A ((Stacks.CategoryTheory.Sheaf.freeAlgebraSheaf J A).obj E).right
+        ((Stacks.CategoryTheory.Sheaf.freeAlgebraSheaf J A).obj E).hom).coreprX :=
   isFlat_differentials_of_polynomialVariable J E.obj A
-    (polynomialToCoproductFreeAlgebraSheaf J A E)
-    (polynomialCoefficientMap_comp_polynomialToCoproductFreeAlgebraSheaf J A E)
+    (Stacks.CategoryTheory.Sheaf.polynomialToCoproductFreeAlgebraSheaf J A E)
+    (Stacks.CategoryTheory.Sheaf.polynomialCoefficientMap_comp_polynomialToCoproductFreeAlgebraSheaf J A E)
 
 end CategoryTheory.Sheaf
 

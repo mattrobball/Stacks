@@ -51,16 +51,18 @@ that it yields.
 * [Stacks Project, Tag 0EXD](https://stacks.math.columbia.edu/tag/0EXD)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
-open Stacks.Frobenius TopologicalSpace
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
+open Stacks.Frobenius _root_.TopologicalSpace
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
-variable (X : Scheme.{u}) (p : ℕ) [Fact p.Prime] (hX : IsInCharacteristic X p)
+variable (X : AlgebraicGeometry.Scheme.{u}) (p : ℕ) [Fact p.Prime] (hX : IsInCharacteristic X p)
 
 /-- **A morphism of free `colim_F 𝒪_X`-modules is a matrix of global sections of
 `colim_F 𝒪_X`.** -/
@@ -88,3 +90,4 @@ noncomputable def frobeniusColimitFreeHomColimitEquiv [CompactSpace X]
 end AlgebraicGeometry
 
 end
+end Stacks

@@ -38,8 +38,8 @@ object killed by `n` to an object killed by `n`, so if `F` is killed by `n` then
 -/
 
 attribute [local instance high]
-  AlgebraicGeometry.Scheme.hasSheafify_smallEtaleTopology
-  AlgebraicGeometry.Scheme.wEqualsLocallyBijective_smallEtaleTopology
+  Stacks.AlgebraicGeometry.Scheme.hasSheafify_smallEtaleTopology
+  Stacks.AlgebraicGeometry.Scheme.wEqualsLocallyBijective_smallEtaleTopology
 
 @[expose] public noncomputable section
 
@@ -79,10 +79,10 @@ theorem isBijectiveOnExt_of_openClosed
     (G : Sheaf Y.smallEtaleTopology AddCommGrpCat.{max (u + 1) v} ⥤ D) [G.Additive]
     [PreservesFiniteLimits G] [PreservesFiniteColimits G]
     (A F : Sheaf Y.smallEtaleTopology AddCommGrpCat.{max (u + 1) v})
-    (hopen : haveI := Scheme.hasSheafify_smallEtaleTopology.{u, max (u + 1) v} Y
+    (hopen : haveI := AlgebraicGeometry.Scheme.hasSheafify_smallEtaleTopology.{u, max (u + 1) v} Y
       ∀ q, IsBijectiveOnExt G A
         ((extensionByZero.{u, v} j).obj ((etaleRestriction.{u, v} j).obj F)) q)
-    (hclosed : haveI := Scheme.hasSheafify_smallEtaleTopology.{u, max (u + 1) v} Y
+    (hclosed : haveI := AlgebraicGeometry.Scheme.hasSheafify_smallEtaleTopology.{u, max (u + 1) v} Y
       ∀ q, IsBijectiveOnExt G A
         ((etaleAbelianDirectImage.{u, v} i).obj ((etaleAbelianInverseImage.{u, v} i).obj F)) q)
     (q : ℕ) :
@@ -92,9 +92,9 @@ theorem isBijectiveOnExt_of_openClosed
   exact isBijectiveOnExt_of_shortExact G A hS hopen hclosed q
 
 variable {X : Scheme.{u}} (f : X ⟶ Y)
-  [haveI := Scheme.hasSheafify_smallEtaleTopology.{u, max (u + 1) v} X;
+  [haveI := AlgebraicGeometry.Scheme.hasSheafify_smallEtaleTopology.{u, max (u + 1) v} X;
     HasExt.{w} (Sheaf X.smallEtaleTopology AddCommGrpCat.{max (u + 1) v})]
-  [haveI := Scheme.hasSheafify_smallEtaleTopology.{u, max (u + 1) v} Y;
+  [haveI := AlgebraicGeometry.Scheme.hasSheafify_smallEtaleTopology.{u, max (u + 1) v} Y;
     HasExt.{w} (Sheaf Y.smallEtaleTopology AddCommGrpCat.{max (u + 1) v})]
 
 /-- **The open-closed dévissage step for the restriction map on étale cohomology.** Let
@@ -105,10 +105,10 @@ cohomology, in every degree, for the extension by zero `j_! (F|_U)` and for the 
 theorem etaleCohomologyRestrictionMap_bijective_of_openClosed
     (hij : Set.range j.base = (Set.range i.base)ᶜ)
     (F : Sheaf Y.smallEtaleTopology AddCommGrpCat.{max (u + 1) v})
-    (hopen : haveI := Scheme.hasSheafify_smallEtaleTopology.{u, max (u + 1) v} X
+    (hopen : haveI := AlgebraicGeometry.Scheme.hasSheafify_smallEtaleTopology.{u, max (u + 1) v} X
       ∀ q, Function.Bijective (etaleCohomologyRestrictionMap.{u, v, w} f
         ((extensionByZero.{u, v} j).obj ((etaleRestriction.{u, v} j).obj F)) q))
-    (hclosed : haveI := Scheme.hasSheafify_smallEtaleTopology.{u, max (u + 1) v} X
+    (hclosed : haveI := AlgebraicGeometry.Scheme.hasSheafify_smallEtaleTopology.{u, max (u + 1) v} X
       ∀ q, Function.Bijective (etaleCohomologyRestrictionMap.{u, v, w} f
         ((etaleAbelianDirectImage.{u, v} i).obj ((etaleAbelianInverseImage.{u, v} i).obj F)) q))
     (q : ℕ) :
@@ -124,11 +124,11 @@ theorem etaleCohomologyRestrictionMap_bijective_of_openClosed_of_nsmul_id
     (hij : Set.range j.base = (Set.range i.base)ᶜ)
     (F : Sheaf Y.smallEtaleTopology AddCommGrpCat.{max (u + 1) v}) {n : ℕ}
     (hF : n • 𝟙 F = 0)
-    (hopen : haveI := Scheme.hasSheafify_smallEtaleTopology.{u, max (u + 1) v} X
+    (hopen : haveI := AlgebraicGeometry.Scheme.hasSheafify_smallEtaleTopology.{u, max (u + 1) v} X
       ∀ (G : Sheaf U.smallEtaleTopology AddCommGrpCat.{max (u + 1) v}),
         n • 𝟙 G = 0 → ∀ q, Function.Bijective (etaleCohomologyRestrictionMap.{u, v, w} f
           ((extensionByZero.{u, v} j).obj G) q))
-    (hclosed : haveI := Scheme.hasSheafify_smallEtaleTopology.{u, max (u + 1) v} X
+    (hclosed : haveI := AlgebraicGeometry.Scheme.hasSheafify_smallEtaleTopology.{u, max (u + 1) v} X
       ∀ (H : Sheaf Z.smallEtaleTopology AddCommGrpCat.{max (u + 1) v}),
         n • 𝟙 H = 0 → ∀ q, Function.Bijective (etaleCohomologyRestrictionMap.{u, v, w} f
           ((etaleAbelianDirectImage.{u, v} i).obj H) q))

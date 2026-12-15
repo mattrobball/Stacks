@@ -26,23 +26,25 @@ Stacks 09TU.  This file defines it and proves that it is compatible with the mor
   product, the map attached to the source is the pullback of the map attached to the target.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 attribute [local implicit_reducible] AlgebraicGeometry.Space.QuotSituation.toCoherentSituation
 
 namespace AlgebraicGeometry.Space.QuotSituation
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S} (D : QuotSituation B S hS)
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S} (D : QuotSituation B S hS)
   {V : BigFppfOver B S hS}
   (y : (Stack.schemeFibredCategory B S hS V).val ⥤ᵇ D.toCoherentSituation.coherentCFG.val)
 
 /-- **The 2-fibre product `(Sch/V) ×_{Coh_{X/B}} Quot_{F/X/B}`** of a scheme-valued point `y` of
 `Coh_{X/B}` with the morphism `Quot_{F/X/B} ⟶ Coh_{X/B}`. -/
-abbrev fibreProduct : CatFiberedInGroupoids.{u, u + 1, u + 1, u + 1} (BigFppfOver B S hS) :=
+abbrev fibreProduct : CategoryTheory.CatFiberedInGroupoids.{u, u + 1, u + 1, u + 1} (BigFppfOver B S hS) :=
   Stack.twoFibreProduct B S hS D.toCoherentSituation.coherentCFG
     (Stack.schemeFibredCategory B S hS V) D.quotCatFiberedInGroupoids y D.quotToCoherentCFG.hom
 
@@ -102,3 +104,4 @@ theorem fibreClassMap_map {P' P : (D.fibreProduct y).val.obj} (m : P' ⟶ P) :
 end AlgebraicGeometry.Space.QuotSituation
 
 end
+end Stacks

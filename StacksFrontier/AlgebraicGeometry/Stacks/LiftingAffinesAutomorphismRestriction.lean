@@ -38,13 +38,15 @@ action is free; the witness is the formula itself, produced by unification with 
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
-variable (C : BigFppfSite.{u}) (S : Scheme.{u}) (hS : C.Contains S)
+variable (C : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : C.Contains S)
 
 attribute [local irreducible] modulePullback
 
@@ -73,10 +75,11 @@ theorem heq_of_derivationMove_eq {X W T : AlgebraicSpaces C S hS} (Z : ClosedSub
 end AlgebraicGeometry.Space
 
 namespace AlgebraicGeometry.Stack.EtaleSmoothLift
+open scoped _root_.AlgebraicGeometry
 
 universe u w
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
   {𝒳 𝒳' : AlgebraicStacks.{u, w} B S hS} {ι : 𝒳 ⟶ 𝒳'} {hι : IsThickening ι}
   {W : AlgebraicSpaces B S hS}
   {x : (algebraicSpaceStackFunctor B S hS).obj W ⟶ 𝒳}
@@ -209,3 +212,4 @@ theorem heq_postcompParam_autParam (τ : Hom η η) (σ : Hom ξ ξ) (hτ : τ.b
 end Compatibility
 
 end AlgebraicGeometry.Stack.EtaleSmoothLift
+end Stacks

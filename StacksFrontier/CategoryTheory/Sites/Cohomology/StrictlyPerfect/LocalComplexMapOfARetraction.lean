@@ -69,13 +69,15 @@ lift already over the composite; the lift of a restriction is pushed to the comp
 * [Stacks Project, Tag 0FPD](https://stacks.math.columbia.edu/tag/0FPD)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u w d
 
 namespace AlgebraicGeometry.RingedSite
+open scoped _root_.AlgebraicGeometry
 
 section Transport
 
@@ -234,3 +236,4 @@ theorem exists_coveringSieve_complexMap_homotopy_of_section
 end AlgebraicGeometry.RingedSite
 
 end
+end Stacks

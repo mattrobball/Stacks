@@ -34,11 +34,13 @@ of the proof of [Stacks Project, Tag 0D1K].
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace RingHom
+open scoped _root_.RingHom
 
 variable {A B A' B' : Type u} [CommRing A] [CommRing B] [CommRing A'] [CommRing B']
   (ψ : A →+* B) (ψ' : A' →+* B') (α : A' ≃+* A) (β : B' ≃+* B)
@@ -177,15 +179,16 @@ def squareZeroKerOfEqIso (A : ArtinianLocalAlgCat.{u, u, u} Λ k) (V : FGModuleC
 end Deformation.Artin
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 section Range
 
 variable {T T' : BigFppfOver B S hS} (j : T ⟶ T')
   (hj : AlgebraicGeometry.IsClosedImmersion ((BigFppfOver.toScheme B S hS).map j))
-  (hψ : Function.Surjective (Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map j).op).hom)
-  (hsq : RingHom.ker (Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map j).op).hom ^ 2 = ⊥)
+  (hψ : Function.Surjective (AlgebraicGeometry.Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map j).op).hom)
+  (hsq : RingHom.ker (AlgebraicGeometry.Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map j).op).hom ^ 2 = ⊥)
 
 /-- **`R ⊗_{R'} I ≅ I` when `I² = 0`.** For a closed immersion `j : T ⟶ T'` whose ring map
 `ψ : R' = Γ(T', 𝒪) ⟶ R = Γ(T, 𝒪)` is surjective with square-zero kernel `I`, the `R`-module
@@ -193,14 +196,14 @@ variable {T T' : BigFppfOver B S hS} (j : T ⟶ T')
 def rangeConormalBaseModuleIso :
     rangeConormalBaseModule B S hS j hj ≅ RingHom.squareZeroKer _ hψ hsq :=
   haveI : Fact (Function.Surjective
-      (Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map j).op).hom) := ⟨hψ⟩
+      (AlgebraicGeometry.Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map j).op).hom) := ⟨hψ⟩
   (ModuleCat.extendScalars.{u, u, u}
-      (Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map j).op).hom).mapIso
+      (AlgebraicGeometry.Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map j).op).hom).mapIso
       (eqToIso (congrArg (fun I : Ideal (baseRing B S hS T') => ModuleCat.of _ I)
         (closedSubspaceBaseIdeal_rangeSubspace B S hS j hj)) ≪≫
       (RingHom.restrictScalarsSquareZeroKerIso _ hψ hsq).symm) ≪≫
     asIso ((ModuleCat.extendRestrictScalarsAdj.{u, u, u}
-      (Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map j).op).hom).counit.app
+      (AlgebraicGeometry.Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map j).op).hom).counit.app
         (RingHom.squareZeroKer _ hψ hsq))
 
 end Range
@@ -209,23 +212,23 @@ section Deformation
 
 open Deformation Deformation.Artin
 
-variable {Λ k : Type u} [CommRing Λ] [Field k] [Algebra Λ k] {iΛ : Spec (.of Λ) ⟶ S}
+variable {Λ k : Type u} [CommRing Λ] [Field k] [Algebra Λ k] {iΛ : AlgebraicGeometry.Spec (.of Λ) ⟶ S}
   {y₀ : CartesianProperFlatSpaces B S hS}
 
 variable (hy₀ : (cartesianProperFlatProjection B S hS ⋙ Over.post B.inclusion).obj y₀ =
-    Over.mk (Spec.map (CommRingCat.ofHom (algebraMap Λ k)) ≫ iΛ))
+    Over.mk (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap Λ k)) ≫ iΛ))
 
 /-- The base of `x₀` is `Spec k`. -/
 abbrev baseSpecIso :
     (BigFppfOver.toScheme B S hS).obj ((cartesianProperFlatProjection B S hS).obj y₀) ≅
-      Spec (.of k) :=
+      AlgebraicGeometry.Spec (.of k) :=
   eqToIso (congrArg Over.left hy₀)
 
 /-- **`k ≅ Γ(Spec k)`** for the base of `x₀`. -/
 def baseResidueFieldIso :
-    CommRingCat.of k ≅ Scheme.Γ.obj (op ((BigFppfOver.toScheme B S hS).obj
+    CommRingCat.of k ≅ AlgebraicGeometry.Scheme.Γ.obj (op ((BigFppfOver.toScheme B S hS).obj
       ((cartesianProperFlatProjection B S hS).obj y₀))) :=
-  (Scheme.ΓSpecIso (.of k)).symm ≪≫ Scheme.Γ.mapIso (baseSpecIso B S hS hy₀).op
+  (AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).symm ≪≫ AlgebraicGeometry.Scheme.Γ.mapIso (baseSpecIso B S hS hy₀).op
 
 /-- **`k ≃ Γ(Spec k)`** for the base of `x₀`, as a ring isomorphism. -/
 abbrev baseResidueFieldEquiv :
@@ -238,14 +241,14 @@ variable {hy₀}
 /-- The base of a deformation over `A` is `Spec A`. -/
 abbrev deformationSpecIso :
     (BigFppfOver.toScheme B S hS).obj ((cartesianProperFlatProjection B S hS).obj x.point) ≅
-      Spec (.of x.algebra) :=
+      AlgebraicGeometry.Spec (.of x.algebra) :=
   eqToIso (congrArg Over.left x.base)
 
 /-- **`A ≅ Γ(Spec A)`** for the base of a deformation over `A`. -/
 def deformationAlgebraIso :
-    CommRingCat.of x.algebra ≅ Scheme.Γ.obj (op ((BigFppfOver.toScheme B S hS).obj
+    CommRingCat.of x.algebra ≅ AlgebraicGeometry.Scheme.Γ.obj (op ((BigFppfOver.toScheme B S hS).obj
       ((cartesianProperFlatProjection B S hS).obj x.point))) :=
-  (Scheme.ΓSpecIso (.of x.algebra)).symm ≪≫ Scheme.Γ.mapIso (deformationSpecIso B S hS x).op
+  (AlgebraicGeometry.Scheme.ΓSpecIso (.of x.algebra)).symm ≪≫ AlgebraicGeometry.Scheme.Γ.mapIso (deformationSpecIso B S hS x).op
 
 /-- **`A ≃ Γ(Spec A)`** for the base of a deformation over `A`, as a ring isomorphism. -/
 abbrev deformationAlgebraEquiv :
@@ -256,7 +259,7 @@ abbrev deformationAlgebraEquiv :
 theorem deformationBaseImmersion_comp_specIso :
     (BigFppfOver.toScheme B S hS).map (deformationBaseImmersion B S hS x) ≫
         (deformationSpecIso B S hS x).hom =
-      (baseSpecIso B S hS hy₀).hom ≫ Spec.map (CommRingCat.ofHom (residueMap x.algebra)) := by
+      (baseSpecIso B S hS hy₀).hom ≫ AlgebraicGeometry.Spec.map (CommRingCat.ofHom (residueMap x.algebra)) := by
   have h := x.arrow_base
   rw [← eqToIso.inv, Iso.inv_comp_eq] at h
   exact h
@@ -264,27 +267,27 @@ theorem deformationBaseImmersion_comp_specIso :
 /-- **Pullback of functions along `Spec k ⟶ Spec A` is the residue map**, read through
 `A ≅ Γ(Spec A)` and `k ≅ Γ(Spec k)`. -/
 theorem deformationBaseImmersion_Γ_comp :
-    (Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map
+    (AlgebraicGeometry.Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map
       (deformationBaseImmersion B S hS x)).op).hom.comp
         (deformationAlgebraEquiv B S hS x).toRingHom =
       (baseResidueFieldEquiv B S hS hy₀).toRingHom.comp (residueMap x.algebra) := by
   have h : (deformationAlgebraIso B S hS x).hom ≫
-      Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map (deformationBaseImmersion B S hS x)).op =
+      AlgebraicGeometry.Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map (deformationBaseImmersion B S hS x)).op =
       CommRingCat.ofHom (residueMap x.algebra) ≫ (baseResidueFieldIso B S hS hy₀).hom := by
-    have e1 : Scheme.Γ.map (deformationSpecIso B S hS x).hom.op ≫
-        Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map (deformationBaseImmersion B S hS x)).op =
-        Scheme.Γ.map (Spec.map (CommRingCat.ofHom (residueMap x.algebra))).op ≫
-          Scheme.Γ.map (baseSpecIso B S hS hy₀).hom.op := by
+    have e1 : AlgebraicGeometry.Scheme.Γ.map (deformationSpecIso B S hS x).hom.op ≫
+        AlgebraicGeometry.Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map (deformationBaseImmersion B S hS x)).op =
+        AlgebraicGeometry.Scheme.Γ.map (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (residueMap x.algebra))).op ≫
+          AlgebraicGeometry.Scheme.Γ.map (baseSpecIso B S hS hy₀).hom.op := by
       rw [← Functor.map_comp, ← Functor.map_comp, ← op_comp, ← op_comp,
         deformationBaseImmersion_comp_specIso]
-    change (Scheme.ΓSpecIso _).inv ≫ (Scheme.Γ.map (deformationSpecIso B S hS x).hom.op ≫
-        Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map (deformationBaseImmersion B S hS x)).op) =
-      CommRingCat.ofHom (residueMap x.algebra) ≫ (Scheme.ΓSpecIso _).inv ≫
-        Scheme.Γ.map (baseSpecIso B S hS hy₀).hom.op
-    refine (congrArg (fun g => (Scheme.ΓSpecIso (CommRingCat.of x.algebra)).inv ≫ g) e1).trans ?_
+    change (AlgebraicGeometry.Scheme.ΓSpecIso _).inv ≫ (AlgebraicGeometry.Scheme.Γ.map (deformationSpecIso B S hS x).hom.op ≫
+        AlgebraicGeometry.Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map (deformationBaseImmersion B S hS x)).op) =
+      CommRingCat.ofHom (residueMap x.algebra) ≫ (AlgebraicGeometry.Scheme.ΓSpecIso _).inv ≫
+        AlgebraicGeometry.Scheme.Γ.map (baseSpecIso B S hS hy₀).hom.op
+    refine (congrArg (fun g => (AlgebraicGeometry.Scheme.ΓSpecIso (CommRingCat.of x.algebra)).inv ≫ g) e1).trans ?_
     exact ((Category.assoc _ _ _).symm.trans
-      (congrArg (· ≫ Scheme.Γ.map (baseSpecIso B S hS hy₀).hom.op)
-        (Scheme.ΓSpecIso_inv_naturality (CommRingCat.ofHom (residueMap x.algebra))).symm)).trans
+      (congrArg (· ≫ AlgebraicGeometry.Scheme.Γ.map (baseSpecIso B S hS hy₀).hom.op)
+        (AlgebraicGeometry.Scheme.ΓSpecIso_inv_naturality (CommRingCat.ofHom (residueMap x.algebra))).symm)).trans
       (Category.assoc _ _ _)
   exact congrArg CommRingCat.Hom.hom h
 
@@ -292,7 +295,7 @@ variable (hsq : RingHom.ker (residueMap x.algebra) ^ 2 = ⊥)
 
 /-- The ring map `Γ(Spec A) ⟶ Γ(Spec k)` of the base immersion of a deformation is surjective. -/
 theorem deformationBaseImmersion_Γ_surjective :
-    Function.Surjective (Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map
+    Function.Surjective (AlgebraicGeometry.Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map
       (deformationBaseImmersion B S hS x)).op).hom :=
   RingHom.surjective_of_ringEquiv _ _ _ _ (deformationBaseImmersion_Γ_comp B S hS x)
     (residueMap_surjective' x.algebra)
@@ -300,7 +303,7 @@ theorem deformationBaseImmersion_Γ_surjective :
 include hsq in
 /-- The kernel of `Γ(Spec A) ⟶ Γ(Spec k)` squares to zero when `𝔪_A² = 0`. -/
 theorem deformationBaseImmersion_Γ_ker_sq :
-    RingHom.ker (Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map
+    RingHom.ker (AlgebraicGeometry.Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map
       (deformationBaseImmersion B S hS x)).op).hom ^ 2 = ⊥ :=
   RingHom.ker_sq_eq_bot_of_ringEquiv _ _ _ _ (deformationBaseImmersion_Γ_comp B S hS x) hsq
 
@@ -366,3 +369,4 @@ def deformationBaseExtensionSquareZeroIdealIso (V : FGModuleCat.{u} k)
 end Deformation
 
 end AlgebraicGeometry.Space
+end Stacks

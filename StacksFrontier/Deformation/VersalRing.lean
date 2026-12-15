@@ -90,12 +90,13 @@ the finite-coefficient description of a power of the maximal ideal is used.
 
 @[expose] public section
 
+namespace Stacks
 namespace Deformation
 
 /-! ### Formally homotopic maps on minimal primes -/
 
 section
-open CategoryTheory
+open _root_.CategoryTheory
 universe u v w
 
 
@@ -349,7 +350,7 @@ end
 /-! ### Postcomposition preserves formal homotopy -/
 
 section
-open CategoryTheory CompleteLocalAlgCat
+open _root_.CategoryTheory CompleteLocalAlgCat
 universe u v w
 
 /-- Postcomposing two formally homotopic maps with the same morphism preserves their
@@ -371,8 +372,8 @@ end
 /-! ### Formal homotopy is an equivalence relation -/
 
 section
-open CategoryTheory Filter
-open scoped Topology
+open _root_.CategoryTheory Filter
+open scoped _root_.Topology
 universe u v w
 
 namespace CompleteLocalAlgCat
@@ -1060,7 +1061,7 @@ theorem formallyHomotopic_trans {f g h : R ⟶ S}
 morphisms of `\widehat{\mathcal C}_Λ`. -/
 @[stacks 0DQB]
 theorem formallyHomotopic_equivalence :
-    Equivalence (α := R ⟶ S) FormallyHomotopic :=
+    _root_.Equivalence (α := R ⟶ S) FormallyHomotopic :=
   ⟨formallyHomotopic_refl, formallyHomotopic_symm, formallyHomotopic_trans⟩
 
 end CompleteLocalAlgCat
@@ -1068,3 +1069,4 @@ end CompleteLocalAlgCat
 end
 
 end Deformation
+end Stacks

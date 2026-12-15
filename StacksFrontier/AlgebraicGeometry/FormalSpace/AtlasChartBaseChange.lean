@@ -50,15 +50,17 @@ resulting étale neighbourhoods are glued later.
 * [Stacks Project, Tag 0APX](https://stacks.math.columbia.edu/tag/0APX)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.FormalSpace
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- For a morphism `p` of the big fppf site of `S`, separatedness of the represented morphism
 of fppf sheaves gives separatedness of the underlying morphism of schemes. The sheafified Yoneda
@@ -73,7 +75,7 @@ theorem isSeparated_toScheme_map_of_isSeparatedMorphism {V T : BigFppfOver B S h
   let Y := fppfYoneda B S hS
   let T := BigFppfOver.toScheme B S hS
   let : PreservesLimitsOfShape WalkingCospan Y :=
-    preservesLimitsOfShape_of_natIso (Sheaf.sheafifiedYonedaIsoUliftYoneda' J).symm
+    preservesLimitsOfShape_of_natIso (CategoryTheory.Sheaf.sheafifiedYonedaIsoUliftYoneda' J).symm
   let : PreservesLimitsOfShape WalkingCospan T := comp_preservesLimitsOfShape _ _
   have hsq : IsPullback (𝟙 (Y.obj V)) (Y.map (pullback.diagonal p))
       (pullback.diagonal (Y.map p)) (pullbackComparison Y p p) := by
@@ -101,7 +103,7 @@ theorem exists_isPullback_etale_isSeparated_of_chart {X U : FppfSheaf B S hS} (u
     {T' : BigFppfOver B S hS} (c : (fppfYoneda B S hS).obj T' ⟶ X) :
     ∃ (V : BigFppfOver B S hS) (p : V ⟶ T') (q : (fppfYoneda B S hS).obj V ⟶ U),
       IsPullback q ((fppfYoneda B S hS).map p) u c ∧
-      Etale ((BigFppfOver.toScheme B S hS).map p) ∧
+      AlgebraicGeometry.Etale ((BigFppfOver.toScheme B S hS).map p) ∧
       AlgebraicGeometry.IsSeparated ((BigFppfOver.toScheme B S hS).map p) := by
   let J := BigFppfOver.topology B S hS
   let : J.Subcanonical := bigFppfOver_subcanonical B S hS
@@ -126,10 +128,10 @@ theorem exists_isPullback_etale_isSeparated_of_chart {X U : FppfSheaf B S hS} (u
     have hhold := holdsOnEveryEtaleChartULift_of_isEtaleULift_over_site B S hS
       (@AlgebraicGeometry.Etale.{u}) (fun _ hk ↦ hk) (pullback.fst ξ u.hom) (het T' ξ)
     have hP : ∀ ⦃A C : BigFppfOver B S hS⦄ (k : A ⟶ C), IsIso k →
-        (MorphismProperty.inverseImage (@AlgebraicGeometry.Etale.{u} : MorphismProperty Scheme.{u})
+        (MorphismProperty.inverseImage (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
           (BigFppfOver.toScheme B S hS)) k := by
       intro A C k hk
-      change Etale ((BigFppfOver.toScheme B S hS).map k)
+      change AlgebraicGeometry.Etale ((BigFppfOver.toScheme B S hS).map k)
       infer_instance
     exact hhold V T' hsq.flip.isoPullback.hom (𝟙 _) p
       (relative_of_isIso B S hS _ hP _) (relative_of_isIso B S hS _ hP _)
@@ -155,31 +157,32 @@ theorem exists_isPullback_etale_isSeparated_mem_range {X : FppfSheaf B S hS}
     ∃ (U : FppfSheaf B S hS) (u : U ⟶ X) (V : BigFppfOver B S hS) (p : V ⟶ T')
       (q : (fppfYoneda B S hS).obj V ⟶ U),
       IsAffineFormalAlgebraicSpace B S hS U ∧ IsPullback q ((fppfYoneda B S hS).map p) u c ∧
-      Etale ((BigFppfOver.toScheme B S hS).map p) ∧
+      AlgebraicGeometry.Etale ((BigFppfOver.toScheme B S hS).map p) ∧
       AlgebraicGeometry.IsSeparated ((BigFppfOver.toScheme B S hS).map p) ∧
       t ∈ Set.range ((BigFppfOver.toScheme B S hS).map p) := by
   let J := BigFppfOver.topology B S hS
   let : J.Subcanonical := bigFppfOver_subcanonical B S hS
-  let : (fppfYoneda B S hS).Full := (Sheaf.fullyFaithfulSheafifiedYoneda J).full
-  let : (fppfYoneda B S hS).Faithful := (Sheaf.fullyFaithfulSheafifiedYoneda J).faithful
+  let : (fppfYoneda B S hS).Full := (CategoryTheory.Sheaf.fullyFaithfulSheafifiedYoneda J).full
+  let : (fppfYoneda B S hS).Faithful := (CategoryTheory.Sheaf.fullyFaithfulSheafifiedYoneda J).faithful
   let : HasColimitsOfSize.{u + 1, u + 1} (FppfSheaf B S hS) := Sheaf.instHasColimitsOfSize
   obtain ⟨-, I, Xi, g, haff, het, hsurj⟩ := hX
-  have hR := family_imageSieve_mem J Xi X g hsurj T' (Sheaf.sectionEquiv J c)
+  have hR := family_imageSieve_mem J Xi X g hsurj T' (CategoryTheory.Sheaf.sectionEquiv J c)
   obtain ⟨Z, h, hRh, z, hz⟩ := BigFppfOver.exists_mem_range_of_mem_topology B S hS hR t
   obtain ⟨_, ⟨i, rfl⟩, s, hs⟩ := (Sieve.sSup_apply h).1 hRh
   obtain ⟨hrep, hetale⟩ := het i
   obtain ⟨V, p, q, sq, hpe, hps⟩ :=
     exists_isPullback_etale_isSeparated_of_chart B S hS (g i) (haff i) hrep hetale c
-  have hlift : (Sheaf.sectionEquiv J).symm s ≫ g i = (fppfYoneda B S hS).map h ≫ c := by
-    apply (Sheaf.sectionEquiv J).injective
-    rwa [Sheaf.sectionEquiv_comp, Equiv.apply_symm_apply, Sheaf.sectionEquiv_map_comp]
+  have hlift : (CategoryTheory.Sheaf.sectionEquiv J).symm s ≫ g i = (fppfYoneda B S hS).map h ≫ c := by
+    apply (CategoryTheory.Sheaf.sectionEquiv J).injective
+    rwa [CategoryTheory.Sheaf.sectionEquiv_comp, Equiv.apply_symm_apply, CategoryTheory.Sheaf.sectionEquiv_map_comp]
   let ℓ : Z ⟶ V := (fppfYoneda B S hS).preimage (sq.lift _ _ hlift)
   have hℓ : ℓ ≫ p = h := by
     apply (fppfYoneda B S hS).map_injective
     rw [Functor.map_comp, Functor.map_preimage, IsPullback.lift_snd]
   refine ⟨Xi i, g i, V, p, q, haff i, sq, hpe, hps, (BigFppfOver.toScheme B S hS).map ℓ z, ?_⟩
-  rwa [← Scheme.Hom.comp_apply, ← Functor.map_comp, hℓ]
+  rwa [← AlgebraicGeometry.Scheme.Hom.comp_apply, ← Functor.map_comp, hℓ]
 
 end AlgebraicGeometry.FormalSpace
 
 end
+end Stacks

@@ -42,13 +42,15 @@ covered by the empty sieve.
 * [Stacks Project, Tag 098I](https://stacks.math.columbia.edu/tag/098I)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite ProetaleWContractible Cardinal
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite ProetaleWContractible _root_.Cardinal
 
 universe v u
 
 namespace CategoryTheory.GrothendieckTopology
+open scoped _root_.CategoryTheory.GrothendieckTopology
 
 variable {C : Type u} [Category.{v} C] [Small.{v} C] (J : GrothendieckTopology C)
   [HasSheafify J (Type v)]
@@ -59,8 +61,8 @@ theorem isWeaklyContractible_of_disjointCover {I : Type*} {X : C} (V : I → C)
     (f : ∀ i, V i ⟶ X) (hcover : Sieve.ofArrows V f ∈ J X) (hmono : ∀ i, Mono (f i))
     (hdisjoint : ∀ i j, i ≠ j → ∀ (Z : C) (a : Z ⟶ V i) (b : Z ⟶ V j),
       a ≫ f i = b ≫ f j → (⊥ : Sieve Z) ∈ J Z)
-    (hV : ∀ i, J.IsWeaklyContractible (V i)) :
-    J.IsWeaklyContractible X := by
+    (hV : ∀ i, (IsWeaklyContractible J (V i))) :
+    (IsWeaklyContractible J X) := by
   classical
   intro F G φ hφ s
   have hlift (i : I) : ∃ t : F.obj.obj (op (V i)),
@@ -92,6 +94,7 @@ theorem isWeaklyContractible_of_disjointCover {I : Type*} {X : C} (V : I → C)
 end CategoryTheory.GrothendieckTopology
 
 namespace AlgebraicGeometry.ProEtale
+open scoped _root_.AlgebraicGeometry
 
 /-! ### Monotonicity of the pro-étale bound -/
 
@@ -127,13 +130,13 @@ variable (B : BigProetaleSite.{u})
 an affine object `T` is covered by a single affine object which is weakly étale and surjective
 over `T`, has w-contractible ring of global sections, and has size at most
 `Cardinal.proetaleBound` of the size of `T`. -/
-private theorem exists_affine_indEtale_wContractible_cover_size_le (T : B.Scheme) [IsAffine T.obj] :
+private theorem exists_affine_indEtale_wContractible_cover_size_le (T : B.Scheme) [AlgebraicGeometry.IsAffine T.obj] :
     ∃ (V : B.Scheme) (g : V ⟶ T),
-      B.covering ⟨T, PreZeroHypercover.singleton g⟩ ∧ IsAffine V.obj ∧
+      B.covering ⟨T, PreZeroHypercover.singleton g⟩ ∧ AlgebraicGeometry.IsAffine V.obj ∧
         IsWContractible.{u, u} Γ(V.obj, ⊤) ∧
-        WeaklyEtale (B.inclusion.map g) ∧
-        Surjective (B.inclusion.map g) ∧
-        V.obj.size ≤ Cardinal.proetaleBound T.obj.size := by
+        AlgebraicGeometry.WeaklyEtale (B.inclusion.map g) ∧
+        AlgebraicGeometry.Surjective (B.inclusion.map g) ∧
+        (AlgebraicGeometry.Scheme.size V.obj) ≤ Cardinal.proetaleBound (AlgebraicGeometry.Scheme.size T.obj) := by
   obtain ⟨V, g, hcov, haff, hwc, -, hwe, hsurj, hsize⟩ :=
     exists_affine_indEtale_wContractible_cover_surjective_size_le B T
   exact ⟨V, g, hcov, haff, hwc, hwe, hsurj, hsize⟩
@@ -144,19 +147,19 @@ weakly contractible object of the site whose image is exactly that open**, of si
 private theorem exists_wContractible_cover_of_affineOpen (U : B.Scheme)
     (W : U.obj.affineOpens) :
     ∃ (V : B.Scheme) (f : V ⟶ U),
-      IsAffine V.obj ∧ V.obj.size ≤ Cardinal.proetaleBound U.obj.size ∧
-        B.topology.IsWeaklyContractible V ∧ WeaklyEtale (B.inclusion.map f) ∧
+      AlgebraicGeometry.IsAffine V.obj ∧ (AlgebraicGeometry.Scheme.size V.obj) ≤ Cardinal.proetaleBound (AlgebraicGeometry.Scheme.size U.obj) ∧
+        (CategoryTheory.GrothendieckTopology.IsWeaklyContractible B.topology V) ∧ AlgebraicGeometry.WeaklyEtale (B.inclusion.map f) ∧
         Set.range (B.inclusion.map f).base = (W.val : Set U.obj) := by
   let W₀ : B.Scheme :=
-    ⟨(W.val : Scheme.{u}), (Scheme.size_coe_opens_le U.obj W.val).trans_lt U.property⟩
-  have _ : IsAffine W₀.obj := W.property
+    ⟨(W.val : AlgebraicGeometry.Scheme.{u}), (Scheme.size_coe_opens_le U.obj W.val).trans_lt U.property⟩
+  have _ : AlgebraicGeometry.IsAffine W₀.obj := W.property
   let q : W₀ ⟶ U := B.inclusion.preimage W.val.ι
   have hq : B.inclusion.map q = W.val.ι := B.inclusion.map_preimage _
   obtain ⟨V, g, -, haff, hwc, hwe, hsurj, hsize⟩ :=
     exists_affine_indEtale_wContractible_cover_size_le B W₀
-  have _ : IsAffine V.obj := haff
-  have _ : WeaklyEtale (B.inclusion.map g) := hwe
-  have _ : Surjective (B.inclusion.map g) := hsurj
+  have _ : AlgebraicGeometry.IsAffine V.obj := haff
+  have _ : AlgebraicGeometry.WeaklyEtale (B.inclusion.map g) := hwe
+  have _ : AlgebraicGeometry.Surjective (B.inclusion.map g) := hsurj
   have hmap : B.inclusion.map (g ≫ q) = B.inclusion.map g ≫ W.val.ι := by
     rw [B.inclusion.map_comp, hq]
   refine ⟨V, g ≫ q, haff,
@@ -167,8 +170,8 @@ private theorem exists_wContractible_cover_of_affineOpen (U : B.Scheme)
   · rw [hmap]
     have hcomp : ⇑(B.inclusion.map g ≫ W.val.ι).base =
         ⇑W.val.ι.base ∘ ⇑(B.inclusion.map g).base := by
-      ext y; exact Scheme.Hom.comp_apply (B.inclusion.map g) W.val.ι y
-    rw [hcomp, Set.range_comp, hsurj.surj.range_eq, Set.image_univ, Scheme.Opens.range_ι]
+      ext y; exact AlgebraicGeometry.Scheme.Hom.comp_apply (B.inclusion.map g) W.val.ι y
+    rw [hcomp, Set.range_comp, hsurj.surj.range_eq, Set.image_univ, AlgebraicGeometry.Scheme.Opens.range_ι]
 
 /-! ### One-element covers -/
 
@@ -176,22 +179,22 @@ private theorem exists_wContractible_cover_of_affineOpen (U : B.Scheme)
 one-element covering by a weakly contractible object.** -/
 private theorem exists_singleton_cover_of_family (U : B.Scheme) {I : Type u}
     (V : I → B.Scheme) (f : ∀ i, V i ⟶ U)
-    (hI : #I ≤ Cardinal.proetaleBound U.obj.size)
-    (hsize : ∀ i, (V i).obj.size ≤ Cardinal.proetaleBound U.obj.size)
-    (hwe : ∀ i, WeaklyEtale (B.inclusion.map (f i)))
+    (hI : #I ≤ Cardinal.proetaleBound (AlgebraicGeometry.Scheme.size U.obj))
+    (hsize : ∀ i, (AlgebraicGeometry.Scheme.size (V i).obj) ≤ Cardinal.proetaleBound (AlgebraicGeometry.Scheme.size U.obj))
+    (hwe : ∀ i, AlgebraicGeometry.WeaklyEtale (B.inclusion.map (f i)))
     (hsurj : ∀ x : U.obj, ∃ i, x ∈ Set.range (B.inclusion.map (f i)).base)
-    (hqc : QuasiCompactCover
+    (hqc : AlgebraicGeometry.QuasiCompactCover
       (⟨I, fun i ↦ (V i).obj, fun i ↦ B.inclusion.map (f i)⟩ : PreZeroHypercover.{u} U.obj))
-    (hwc : ∀ i, B.topology.IsWeaklyContractible (V i)) :
+    (hwc : ∀ i, (CategoryTheory.GrothendieckTopology.IsWeaklyContractible B.topology (V i))) :
     ∃ (W : B.Scheme) (p : W ⟶ U) (_ : W.obj ≅ ∐ fun i ↦ (V i).obj),
       B.covering ⟨U, PreZeroHypercover.singleton p⟩ ∧
-        B.topology.IsWeaklyContractible W ∧ WeaklyEtale (B.inclusion.map p) := by
+        (CategoryTheory.GrothendieckTopology.IsWeaklyContractible B.topology W) ∧ AlgebraicGeometry.WeaklyEtale (B.inclusion.map p) := by
   classical
-  let Y : I → Scheme.{u} := fun i ↦ (V i).obj
-  let f₀ : (∐ Y) ⟶ U.obj := Sigma.desc fun i ↦ B.inclusion.map (f i)
-  have hℵ : ℵ₀ ≤ Cardinal.proetaleBound U.obj.size :=
-    U.obj.aleph0_le_size.trans (self_le_proetaleBound _)
-  have hYsize : (∐ Y).size ≤ Cardinal.proetaleBound U.obj.size :=
+  let Y : I → AlgebraicGeometry.Scheme.{u} := fun i ↦ (V i).obj
+  let f₀ : (∐ Y) ⟶ U.obj := Limits.Sigma.desc fun i ↦ B.inclusion.map (f i)
+  have hℵ : ℵ₀ ≤ Cardinal.proetaleBound (AlgebraicGeometry.Scheme.size U.obj) :=
+    (AlgebraicGeometry.Scheme.aleph0_le_size U.obj).trans (self_le_proetaleBound _)
+  have hYsize : (AlgebraicGeometry.Scheme.size (∐ Y)) ≤ Cardinal.proetaleBound (AlgebraicGeometry.Scheme.size U.obj) :=
     schemeSize_coproduct_le Y _ hℵ hI hsize
   let W : B.Scheme := ⟨∐ Y, B.closed_under_proetaleBound U.property hYsize⟩
   let ι : ∀ i, V i ⟶ W := fun i ↦ B.inclusion.preimage (Sigma.ι Y i)
@@ -199,7 +202,7 @@ private theorem exists_singleton_cover_of_family (U : B.Scheme) {I : Type u}
   let p : W ⟶ U := B.inclusion.preimage f₀
   have hp : B.inclusion.map p = f₀ := B.inclusion.map_preimage _
   have hdesc (i : I) : Sigma.ι Y i ≫ f₀ = B.inclusion.map (f i) := Sigma.ι_comp_desc _ i
-  have _ : MorphismProperty.ContainsIdentities (@WeaklyEtale : MorphismProperty Scheme.{u}) :=
+  have _ : MorphismProperty.ContainsIdentities (@AlgebraicGeometry.WeaklyEtale : MorphismProperty AlgebraicGeometry.Scheme.{u}) :=
     MorphismProperty.IsMultiplicative.toContainsIdentities
   have hcover : Sieve.ofArrows V ι ∈ B.topology W := by
     apply Precoverage.generate_mem_toGrothendieck
@@ -207,10 +210,10 @@ private theorem exists_singleton_cover_of_family (U : B.Scheme) {I : Type u}
     change Presieve.ofArrows Y (fun i ↦ B.inclusion.map (ι i)) ∈ _
     simp only [hι]
     refine zariskiPrecoverage_le_proetalePrecoverage _ ?_
-    rw [Scheme.zariskiPrecoverage, Scheme.ofArrows_mem_precoverage_iff]
+    rw [AlgebraicGeometry.Scheme.zariskiPrecoverage, AlgebraicGeometry.Scheme.ofArrows_mem_precoverage_iff]
     refine ⟨fun x ↦ ?_, fun i ↦ inferInstance⟩
-    obtain ⟨⟨i, y⟩, hy⟩ := (sigmaMk Y).surjective x
-    exact ⟨i, y, by simpa only [sigmaMk_mk] using hy⟩
+    obtain ⟨⟨i, y⟩, hy⟩ := (AlgebraicGeometry.sigmaMk Y).surjective x
+    exact ⟨i, y, by simpa only [AlgebraicGeometry.sigmaMk_mk] using hy⟩
   have hdisj : ∀ i j, i ≠ j → ∀ (Z : B.Scheme) (a : Z ⟶ V i) (b : Z ⟶ V j),
       a ≫ ι i = b ≫ ι j → (⊥ : Sieve Z) ∈ B.topology Z := by
     intro i j hij Z a b hab
@@ -218,40 +221,40 @@ private theorem exists_singleton_cover_of_family (U : B.Scheme) {I : Type u}
       refine ⟨fun z ↦ ?_⟩
       have hmapEq := congrArg B.inclusion.map hab
       rw [Functor.map_comp, hι i, Functor.map_comp, hι j] at hmapEq
-      have hz := congrArg (fun q : Scheme.Hom _ _ ↦ q.base z) hmapEq
+      have hz := congrArg (fun q : AlgebraicGeometry.Scheme.Hom _ _ ↦ q.base z) hmapEq
       have hz' : (Sigma.ι Y i).base ((B.inclusion.map a).base z) =
           (Sigma.ι Y j).base ((B.inclusion.map b).base z) := by
-        simpa only [Scheme.Hom.comp_base, TopCat.comp_app] using hz
+        simpa only [AlgebraicGeometry.Scheme.Hom.comp_base, TopCat.comp_app] using hz
       have hpair : (⟨i, (B.inclusion.map a).base z⟩ : Σ k : I, Y k) =
           ⟨j, (B.inclusion.map b).base z⟩ :=
-        (sigmaMk Y).injective (by simpa only [sigmaMk_mk] using hz')
+        (AlgebraicGeometry.sigmaMk Y).injective (by simpa only [AlgebraicGeometry.sigmaMk_mk] using hz')
       exact hij (congrArg Sigma.fst hpair)
     have _ : IsEmpty (B.inclusion.obj Z) := hempty
     rw [← Sieve.generate_bot]
     apply Precoverage.generate_mem_toGrothendieck
     rw [B.precoverage_eq_comap, Precoverage.mem_comap_iff, Presieve.map_bot]
-    exact Scheme.bot_mem_propQCPrecoverage (P := @WeaklyEtale) _
-  have hWwc : B.topology.IsWeaklyContractible W :=
-    B.topology.isWeaklyContractible_of_disjointCover V ι hcover
+    exact AlgebraicGeometry.Scheme.bot_mem_propQCPrecoverage (P := @AlgebraicGeometry.WeaklyEtale) _
+  have hWwc : (CategoryTheory.GrothendieckTopology.IsWeaklyContractible B.topology W) :=
+    (CategoryTheory.GrothendieckTopology.isWeaklyContractible_of_disjointCover B.topology V ι hcover
       (fun i ↦ by
         have : Mono (B.inclusion.map (ι i)) := by rw [hι]; infer_instance
         exact B.inclusion.mono_of_mono_map this)
-      hdisj hwc
+      hdisj hwc)
   have hf₀surj : Function.Surjective f₀.base := by
     intro x
     obtain ⟨i, y, hy⟩ := hsurj x
     refine ⟨(Sigma.ι Y i).base y, ?_⟩
-    simpa only [Scheme.Hom.comp_base, TopCat.comp_app] using
-      (congrArg (fun q : Scheme.Hom _ _ ↦ q.base y) (hdesc i)).trans hy
-  have hf₀we : WeaklyEtale f₀ :=
-    IsZariskiLocalAtSource.sigmaDesc (P := @WeaklyEtale) fun i ↦ hwe i
+    simpa only [AlgebraicGeometry.Scheme.Hom.comp_base, TopCat.comp_app] using
+      (congrArg (fun q : AlgebraicGeometry.Scheme.Hom _ _ ↦ q.base y) (hdesc i)).trans hy
+  have hf₀we : AlgebraicGeometry.WeaklyEtale f₀ :=
+    AlgebraicGeometry.IsZariskiLocalAtSource.sigmaDesc (P := @AlgebraicGeometry.WeaklyEtale) fun i ↦ hwe i
   have hpro : (PreZeroHypercover.singleton.{u + 1} f₀).presieve₀ ∈
-      Scheme.proetalePrecoverage U.obj := by
-    refine ⟨Scheme.presieve₀_mem_qcPrecoverage_iff.mpr (QuasiCompactCover.of_hom
+      AlgebraicGeometry.Scheme.proetalePrecoverage U.obj := by
+    refine ⟨AlgebraicGeometry.Scheme.presieve₀_mem_qcPrecoverage_iff.mpr (AlgebraicGeometry.QuasiCompactCover.of_hom
       (𝒱 := ⟨I, Y, fun i ↦ B.inclusion.map (f i)⟩)
       ⟨fun _ ↦ PUnit.unit, fun i ↦ Sigma.ι Y i, hdesc⟩), ?_⟩
     simpa only [PreZeroHypercover.presieve₀_singleton] using
-      (Scheme.singleton_mem_precoverage_iff (P := @WeaklyEtale) f₀).2 ⟨hf₀surj, hf₀we⟩
+      (AlgebraicGeometry.Scheme.singleton_mem_precoverage_iff (P := @AlgebraicGeometry.WeaklyEtale) f₀).2 ⟨hf₀surj, hf₀we⟩
   refine ⟨W, p, Iso.refl _, ⟨?_, (B.covering_isSite.1 (𝟙 U)).2⟩, hWwc, by rw [hp]; exact hf₀we⟩
   rw [B.isProetaleCovering_iff]
   change (PreZeroHypercover.singleton.{u + 1} (B.inclusion.map p)).presieve₀ ∈ _
@@ -259,10 +262,10 @@ private theorem exists_singleton_cover_of_family (U : B.Scheme) {I : Type u}
 
 /-- **A family whose members surject onto the affine opens of the target is a quasi-compact
 cover.** -/
-private theorem quasiCompactCover_of_range_eq {X : Scheme.{u}} (E : PreZeroHypercover.{u} X)
+private theorem quasiCompactCover_of_range_eq {X : AlgebraicGeometry.Scheme.{u}} (E : PreZeroHypercover.{u} X)
     (a : X.affineOpens → E.I₀) (hcpt : ∀ i, CompactSpace (E.X i))
     (hrange : ∀ W : X.affineOpens, Set.range (E.f (a W)).base = (W.val : Set X)) :
-    QuasiCompactCover E := by
+    AlgebraicGeometry.QuasiCompactCover E := by
   refine ⟨fun {H} hH ↦ ?_⟩
   refine ⟨{a (⟨H, hH⟩ : X.affineOpens)}, Set.finite_singleton _, fun _ _ ↦ ⊤, fun i _ ↦ ?_, ?_⟩
   · have _ := hcpt i
@@ -274,15 +277,15 @@ private theorem quasiCompactCover_of_range_eq {X : Scheme.{u}} (E : PreZeroHyper
 size, and these objects form a quasi-compact cover.** -/
 private theorem exists_family_of_affineOpens (U : B.Scheme) :
     ∃ (V : U.obj.affineOpens → B.Scheme) (f : ∀ W, V W ⟶ U),
-      (∀ W, IsAffine (V W).obj) ∧ (∀ W, (V W).obj.size ≤ Cardinal.proetaleBound U.obj.size) ∧
-        (∀ W, B.topology.IsWeaklyContractible (V W)) ∧ (∀ W, WeaklyEtale (B.inclusion.map (f W))) ∧
+      (∀ W, AlgebraicGeometry.IsAffine (V W).obj) ∧ (∀ W, (AlgebraicGeometry.Scheme.size (V W).obj) ≤ Cardinal.proetaleBound (AlgebraicGeometry.Scheme.size U.obj)) ∧
+        (∀ W, (CategoryTheory.GrothendieckTopology.IsWeaklyContractible B.topology (V W))) ∧ (∀ W, AlgebraicGeometry.WeaklyEtale (B.inclusion.map (f W))) ∧
         (∀ W, Set.range (B.inclusion.map (f W)).base = (W.val : Set U.obj)) ∧
-        QuasiCompactCover (⟨U.obj.affineOpens, fun W ↦ (V W).obj,
+        AlgebraicGeometry.QuasiCompactCover (⟨U.obj.affineOpens, fun W ↦ (V W).obj,
           fun W ↦ B.inclusion.map (f W)⟩ : PreZeroHypercover.{u} U.obj) := by
   choose V f haff hsize hwc hwe hrange using
     fun W : U.obj.affineOpens ↦ exists_wContractible_cover_of_affineOpen B U W
   exact ⟨V, f, haff, hsize, hwc, hwe, hrange, quasiCompactCover_of_range_eq _ id
-    (fun W ↦ have _ : IsAffine (V W).obj := haff W; inferInstance) hrange⟩
+    (fun W ↦ have _ : AlgebraicGeometry.IsAffine (V W).obj := haff W; inferInstance) hrange⟩
 
 /-- Every object `U` of a chosen big pro-étale site admits a one-element chosen covering
 `{V → U}` whose source is a weakly contractible object of the site, presented as a disjoint union
@@ -291,13 +294,13 @@ theorem exists_weaklyContractible_coproduct_singleton_covering (U : B.Scheme) :
     ∃ (I : Type u) (Y : I → B.Scheme) (V : B.Scheme) (p : V ⟶ U)
       (_ : V.obj ≅ ∐ fun i ↦ (Y i).obj),
       B.covering ⟨U, PreZeroHypercover.singleton p⟩ ∧
-        B.topology.IsWeaklyContractible V ∧ WeaklyEtale (B.inclusion.map p) ∧
-        ∀ i, IsAffine (Y i).obj ∧ B.topology.IsWeaklyContractible (Y i) := by
+        (CategoryTheory.GrothendieckTopology.IsWeaklyContractible B.topology V) ∧ AlgebraicGeometry.WeaklyEtale (B.inclusion.map p) ∧
+        ∀ i, AlgebraicGeometry.IsAffine (Y i).obj ∧ (CategoryTheory.GrothendieckTopology.IsWeaklyContractible B.topology (Y i)) := by
   classical
   obtain ⟨V, f, haff, hsize, hwc, hwe, hrange, hEqc⟩ := exists_family_of_affineOpens B U
   obtain ⟨W, p, e, hcov, hWwc, hpwe⟩ :=
     exists_singleton_cover_of_family B U V f
-      ((U.obj.mk_affineOpens_le_size).trans (self_le_proetaleBound _)) hsize hwe
+      (((AlgebraicGeometry.Scheme.mk_affineOpens_le_size U.obj)).trans (self_le_proetaleBound _)) hsize hwe
       (fun x ↦ by
         obtain ⟨-, ⟨O, hO, rfl⟩, hxO, -⟩ := U.obj.isBasis_affineOpens.exists_subset_of_mem_open
           (Set.mem_univ x) isOpen_univ
@@ -311,7 +314,7 @@ theorem exists_weaklyContractible_coproduct_singleton_covering (U : B.Scheme) :
 theorem exists_weaklyContractible_singleton_covering (U : B.Scheme) :
     ∃ (V : B.Scheme) (p : V ⟶ U),
       B.covering ⟨U, PreZeroHypercover.singleton p⟩ ∧
-        B.topology.IsWeaklyContractible V := by
+        (CategoryTheory.GrothendieckTopology.IsWeaklyContractible B.topology V) := by
   obtain ⟨-, -, V, p, -, hcov, hwc, -, -⟩ :=
     exists_weaklyContractible_coproduct_singleton_covering B U
   exact ⟨V, p, hcov, hwc⟩
@@ -322,8 +325,8 @@ theorem exists_affine_weaklyContractible_weaklyEtale_singleton_covering (U : B.S
     [CompactSpace U.obj] :
     ∃ (V : B.Scheme) (p : V ⟶ U),
       B.covering ⟨U, PreZeroHypercover.singleton p⟩ ∧
-        IsAffine V.obj ∧ B.topology.IsWeaklyContractible V ∧
-        WeaklyEtale (B.inclusion.map p) := by
+        AlgebraicGeometry.IsAffine V.obj ∧ (CategoryTheory.GrothendieckTopology.IsWeaklyContractible B.topology V) ∧
+        AlgebraicGeometry.WeaklyEtale (B.inclusion.map p) := by
   classical
   obtain ⟨V, f, haff, hsize, hwc, hwe, hrange, hEqc⟩ := exists_family_of_affineOpens B U
   let E : PreZeroHypercover.{u} U.obj :=
@@ -335,7 +338,7 @@ theorem exists_affine_weaklyContractible_weaklyEtale_singleton_covering (U : B.S
   let A : Type u := {O : U.obj.Opens // O ∈ Us}
   have _ : Finite A := hUsfin.to_subtype
   choose n b O hO hOeq using fun W : A ↦
-    QuasiCompactCover.exists_isAffineOpen_of_isCompact E (hUs W.property).isCompact
+    AlgebraicGeometry.QuasiCompactCover.exists_isAffineOpen_of_isCompact E (hUs W.property).isCompact
   let I : Type u := Σ W : A, Fin (n W)
   have _ : Finite I := inferInstanceAs (Finite (Σ W : A, Fin (n W)))
   let a : I → U.obj.affineOpens := fun i ↦ b i.1 i.2
@@ -346,15 +349,15 @@ theorem exists_affine_weaklyContractible_weaklyEtale_singleton_covering (U : B.S
           simp [A]
       _ = ((sSup Us : U.obj.Opens) : Set U.obj) := TopologicalSpace.Opens.coe_sSup
       _ = Set.univ := by rw [← hUseq]; rfl
-  have hflat : ∀ i : I, Flat (E₀.f i) := fun i ↦
-    have _ : WeaklyEtale (B.inclusion.map (f (a i))) := hwe (a i)
+  have hflat : ∀ i : I, AlgebraicGeometry.Flat (E₀.f i) := fun i ↦
+    have _ : AlgebraicGeometry.WeaklyEtale (B.inclusion.map (f (a i))) := hwe (a i)
     inferInstance
-  have hfpqc : E₀.presieve₀ ∈ Scheme.fpqcPrecoverage U.obj := by
+  have hfpqc : E₀.presieve₀ ∈ AlgebraicGeometry.Scheme.fpqcPrecoverage U.obj := by
     refine (mem_fpqcPrecoverage_iff_exists_affine_open_cover (f := E₀.f)).2
       ⟨hflat, A, fun W ↦ W.val, fun W ↦ hUs W.property, hcover, fun W ↦ ?_⟩
     exact ⟨n W, fun j ↦ (⟨W, j⟩ : I), O W, fun j ↦ (hO W j).isCompact, hOeq W⟩
-  have hE₀qc : QuasiCompactCover E₀ :=
-    Scheme.presieve₀_mem_qcPrecoverage_iff.mp hfpqc.1
+  have hE₀qc : AlgebraicGeometry.QuasiCompactCover E₀ :=
+    AlgebraicGeometry.Scheme.presieve₀_mem_qcPrecoverage_iff.mp hfpqc.1
   have hsurj : ∀ x : U.obj, ∃ i : I, x ∈ Set.range (B.inclusion.map (f (a i))).base := by
     intro x
     obtain ⟨W, hW⟩ := Set.mem_iUnion.mp (hcover ▸ Set.mem_univ x)
@@ -363,12 +366,12 @@ theorem exists_affine_weaklyContractible_weaklyEtale_singleton_covering (U : B.S
   obtain ⟨W, p, e, hcov, hWwc, hpwe⟩ :=
     exists_singleton_cover_of_family B U (fun i : I ↦ V (a i)) (fun i ↦ f (a i))
       (Cardinal.mk_lt_aleph0.le.trans
-        (U.obj.aleph0_le_size.trans (self_le_proetaleBound _)))
+        ((AlgebraicGeometry.Scheme.aleph0_le_size U.obj).trans (self_le_proetaleBound _)))
       (fun i ↦ hsize (a i)) (fun i ↦ hwe (a i)) hsurj
       hE₀qc (fun i ↦ hwc (a i))
-  have _ : ∀ i : I, IsAffine (V (a i)).obj := fun i ↦ haff (a i)
-  have _ : IsAffine (∐ fun i : I ↦ (V (a i)).obj) := inferInstance
-  exact ⟨W, p, hcov, IsAffine.of_isIso e.hom, hWwc, hpwe⟩
+  have _ : ∀ i : I, AlgebraicGeometry.IsAffine (V (a i)).obj := fun i ↦ haff (a i)
+  have _ : AlgebraicGeometry.IsAffine (∐ fun i : I ↦ (V (a i)).obj) := inferInstance
+  exact ⟨W, p, hcov, AlgebraicGeometry.IsAffine.of_isIso e.hom, hWwc, hpwe⟩
 
 /-- If the underlying scheme of an object `U` of a chosen big pro-étale site is quasi-compact,
 the one-element covering of
@@ -379,7 +382,7 @@ theorem exists_affine_weaklyContractible_singleton_covering (U : B.Scheme)
     [CompactSpace U.obj] :
     ∃ (V : B.Scheme) (p : V ⟶ U),
       B.covering ⟨U, PreZeroHypercover.singleton p⟩ ∧
-        IsAffine V.obj ∧ B.topology.IsWeaklyContractible V := by
+        AlgebraicGeometry.IsAffine V.obj ∧ (CategoryTheory.GrothendieckTopology.IsWeaklyContractible B.topology V) := by
   obtain ⟨V, p, hcov, haff, hwc, -⟩ :=
     exists_affine_weaklyContractible_weaklyEtale_singleton_covering B U
   exact ⟨V, p, hcov, haff, hwc⟩
@@ -387,3 +390,4 @@ theorem exists_affine_weaklyContractible_singleton_covering (U : B.Scheme)
 end AlgebraicGeometry.ProEtale
 
 end
+end Stacks

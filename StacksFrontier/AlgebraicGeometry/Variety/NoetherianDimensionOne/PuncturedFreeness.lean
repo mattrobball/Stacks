@@ -47,6 +47,7 @@ therefore needed at the point of use.
 * [Stacks Project, Tag 09NA](https://stacks.math.columbia.edu/tag/09NA)
 -/
 
+namespace Stacks
 @[expose] public section
 
 open CategoryTheory
@@ -54,8 +55,9 @@ open CategoryTheory
 universe u
 
 namespace AlgebraicGeometry.IsAffineOpen
+open scoped _root_.AlgebraicGeometry _root_.AlgebraicGeometry.IsAffineOpen
 
-variable {X : Scheme.{u}} {V : X.Opens} (hV : IsAffineOpen V)
+variable {X : AlgebraicGeometry.Scheme.{u}} {V : X.Opens} (hV : AlgebraicGeometry.IsAffineOpen V)
 
 /-- A section of an affine open lies outside the prime ideal of a point exactly when the point
 lies in the nonvanishing locus of the section: the prime of the point is its image under the
@@ -94,13 +96,14 @@ theorem exists_mem_basicOpen_free_of_krullDimLE_one (x : V)
     hV.isLocalization_stalk x
   have hfp : f ∈ (hV.primeIdealOf x).asIdeal := by
     by_contra h
-    exact hf ((hV.notMem_primeIdealOf_iff_mem_basicOpen x f).mp h)
+    exact hf (((IsAffineOpen.notMem_primeIdealOf_iff_mem_basicOpen hV x f)).mp h)
   obtain ⟨g, hg, hfree⟩ :=
     Stacks.PuncturedSpectrum.exists_notMem_free_of_isLocalizedModule
       Γ(X, V) (hV.primeIdealOf x).asIdeal hfp (X.presheaf.stalk (x : X))
       Γ(X, X.basicOpen f) M
-  exact ⟨g, (hV.notMem_primeIdealOf_iff_mem_basicOpen x g).mp hg, hfree⟩
+  exact ⟨g, ((IsAffineOpen.notMem_primeIdealOf_iff_mem_basicOpen hV x g)).mp hg, hfree⟩
 
 end AlgebraicGeometry.IsAffineOpen
 
 end
+end Stacks

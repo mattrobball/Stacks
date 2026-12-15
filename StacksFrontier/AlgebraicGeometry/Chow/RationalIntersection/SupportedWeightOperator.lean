@@ -101,12 +101,12 @@ abbrev coherentSupportedIn (T : Set X) :
 carried by `Z`. -/
 theorem coherentSupportedIn_eq_supportedCoherentProperty (Z : Closeds X) :
     coherentSupportedIn (Z : Set X) =
-      supportedCoherentProperty (Scheme.IdealSheafData.vanishingIdeal Z).subschemeι := by
+      AlgebraicGeometry.supportedCoherentProperty (Scheme.IdealSheafData.vanishingIdeal Z).subschemeι := by
   have h : Set.range (Scheme.IdealSheafData.vanishingIdeal Z).subschemeι.base = (Z : Set X) := by
     rw [Scheme.IdealSheafData.range_subschemeι,
       Scheme.IdealSheafData.coe_support_vanishingIdeal]
   funext F
-  simp only [coherentSupportedIn, supportedCoherentProperty, h]
+  simp only [coherentSupportedIn, AlgebraicGeometry.supportedCoherentProperty, h]
   rfl
 
 /-- **Stacks 0FEP** for supports in a closed subset: the coherent modules supported in a closed
@@ -161,8 +161,8 @@ def supportedCoherentKZeroMap {Z' Z : Closeds X} (h : Z' ≤ Z) :
     supportedCoherentKZero Z' →+ supportedCoherentKZero Z :=
   KZero.lift (fun A => KZero.mk _ ⟨A.obj, A.property.trans h⟩) fun _ hS =>
     supportedCoherentKZero_mk_add _ _ _ _ _ _
-      ((Stacks.SheafOfModules.coherentModules X.ringCatSheaf).shortExact_map_ι
-        ((coherentSupportedIn (Z' : Set X)).shortExact_map_ι hS))
+      ((CategoryTheory.ObjectProperty.shortExact_map_ι (Stacks.SheafOfModules.coherentModules X.ringCatSheaf)
+        ((CategoryTheory.ObjectProperty.shortExact_map_ι (coherentSupportedIn (Z' : Set X)) hS))))
 
 /-- The map induced by `Z' ⊆ Z` sends the class of an object of `Coh_{Z'}(X)` to its class in
 `K₀(Coh_Z(X))`. -/
@@ -187,9 +187,9 @@ theorem supportedCoherentKZeroMap_comp {Z'' Z' Z : Closeds X} (h₁ : Z'' ≤ Z'
 
 /-- The homomorphism `K₀(Coh_Z(X)) ⟶ K'₀(X)` induced by the inclusion `Coh_Z(X) ⊆ Coh(X)`. -/
 def supportedCoherentKZeroToCoherentKZero (Z : Closeds X) :
-    supportedCoherentKZero Z →+ CoherentKZero X :=
+    supportedCoherentKZero Z →+ AlgebraicGeometry.CoherentKZero X :=
   KZero.lift (fun A => KZero.mk _ A.obj) fun _ hS =>
-    KZero.mk_of_shortExact _ ((coherentSupportedIn (Z : Set X)).shortExact_map_ι hS)
+    KZero.mk_of_shortExact _ ((CategoryTheory.ObjectProperty.shortExact_map_ι (coherentSupportedIn (Z : Set X)) hS))
 
 /-- The comparison with `K'₀(X)` sends the class of an object of `Coh_Z(X)` to the class of the
 underlying coherent module. -/
@@ -209,14 +209,14 @@ theorem supportedCoherentKZeroToCoherentKZero_comp_map {Z' Z : Closeds X} (h : Z
 
 /-- The homomorphism `K'₀(X) ⟶ K₀(Coh_X(X))` reading a coherent module as supported in `X`. -/
 def coherentKZeroToSupportedCoherentKZeroTop :
-    CoherentKZero X →+ supportedCoherentKZero (⊤ : Closeds X) :=
+    AlgebraicGeometry.CoherentKZero X →+ supportedCoherentKZero (⊤ : Closeds X) :=
   KZero.lift (fun F => KZero.mk _ ⟨F, fun _ _ => trivial⟩) fun _ hS =>
     supportedCoherentKZero_mk_add _ _ _ _ _ _
-      ((Stacks.SheafOfModules.coherentModules X.ringCatSheaf).shortExact_map_ι hS)
+      ((CategoryTheory.ObjectProperty.shortExact_map_ι (Stacks.SheafOfModules.coherentModules X.ringCatSheaf) hS))
 
 /-- For `Z = X` the comparison `K₀(Coh_X(X)) ⟶ K'₀(X)` is an isomorphism: every coherent module is
 supported in `X`. -/
-def supportedCoherentKZeroTopEquiv : supportedCoherentKZero (⊤ : Closeds X) ≃+ CoherentKZero X where
+def supportedCoherentKZeroTopEquiv : supportedCoherentKZero (⊤ : Closeds X) ≃+ AlgebraicGeometry.CoherentKZero X where
   toFun := supportedCoherentKZeroToCoherentKZero ⊤
   invFun := coherentKZeroToSupportedCoherentKZeroTop (X := X)
   left_inv a := by
@@ -305,7 +305,7 @@ theorem subsingleton_supportedCoherentKZeroRat_bot :
 
 /-- The comparison `𝐐 ⊗ K₀(Coh_Z(X)) ⟶ 𝐐 ⊗ K'₀(X)` induced by the inclusion `Coh_Z(X) ⊆ Coh(X)`. -/
 def supportedCoherentKZeroRatToCoherent (Z : Closeds X) :
-    (supportedCoherentKZeroRat X).obj Z →ₗ[ℚ] ℚ ⊗[ℤ] CoherentKZero X :=
+    (supportedCoherentKZeroRat X).obj Z →ₗ[ℚ] ℚ ⊗[ℤ] AlgebraicGeometry.CoherentKZero X :=
   (supportedCoherentKZeroToCoherentKZero Z).toIntLinearMap.baseChange ℚ
 
 /-- The comparison with `𝐐 ⊗ K'₀(X)` on a pure tensor. -/
@@ -337,13 +337,13 @@ theorem bijective_supportedCoherentKZeroRatToCoherent_top :
 
 /-- The comparison `K'₀(X) ⟶ 𝐐 ⊗ K₀(Coh_X(X))`, `b ↦ 1 ⊗ b`. -/
 def coherentKZeroToSupportedCoherentKZeroRatTop :
-    CoherentKZero X →+ (supportedCoherentKZeroRat X).obj ⊤ :=
+    AlgebraicGeometry.CoherentKZero X →+ (supportedCoherentKZeroRat X).obj ⊤ :=
   (TensorProduct.mk ℤ ℚ (supportedCoherentKZero (⊤ : Closeds X)) 1).toAddMonoidHom.comp
     (supportedCoherentKZeroTopEquiv (X := X)).symm.toAddMonoidHom
 
 /-- Following `b ↦ 1 ⊗ b` by the comparison with `𝐐 ⊗ K'₀(X)` is `b ↦ 1 ⊗ b`. -/
 theorem supportedCoherentKZeroRatToCoherent_coherentKZeroToSupportedCoherentKZeroRatTop
-    (b : CoherentKZero X) :
+    (b : AlgebraicGeometry.CoherentKZero X) :
     supportedCoherentKZeroRatToCoherent ⊤ (coherentKZeroToSupportedCoherentKZeroRatTop b) =
       (1 : ℚ) ⊗ₜ[ℤ] b := by
   change (1 : ℚ) ⊗ₜ[ℤ] supportedCoherentKZeroTopEquiv (supportedCoherentKZeroTopEquiv.symm b) = _
@@ -362,7 +362,7 @@ has support of delta-dimension at most `k`. -/
 theorem coherentSupportedIn_le_coherentModulesDimLE {T : Set X} {k : ℤ}
     (hT : ∀ z ∈ T, relativeDimension C.dimensionFunction f z ≤ k) :
     coherentSupportedIn T ≤ coherentModulesDimLE C f k := fun F hF =>
-  have : _root_.SheafOfModules.IsCoherent F.obj :=
+  have : Root.SheafOfModules.IsCoherent F.obj :=
     AlgebraicGeometry.CoherentAbelian.isCoherent_of_stacksIsCoherent F.property
   schemeDeltaDimension_reducedSupport_le C f F.obj fun x hx => hT x (hF hx)
 
@@ -374,7 +374,7 @@ private theorem closure_singleton_subset_of_mem {Z : Closeds X} {ξ : X} (hξ : 
 /-- For a nonzero quasi-coherent ideal sheaf `I ⊆ 𝒪_W`, the point `i(η)` is in the support of
 `i_*I`. -/
 private theorem mem_supp_pushforward_of_not_isZero {W : Scheme.{u}} (i : W ⟶ X)
-    [IsClosedImmersion i] [IsIntegral W] (I : (SheafOfModules.unit W.ringCatSheaf).Submodule)
+    [IsClosedImmersion i] [AlgebraicGeometry.IsIntegral W] (I : (SheafOfModules.unit W.ringCatSheaf).Submodule)
     (hI : I.toSheafOfModules.IsQuasicoherent) (hIz : ¬IsZero I.toSheafOfModules) :
     i (genericPoint W) ∈
       SheafOfModules.supp ((Scheme.Modules.pushforward i).obj I.toSheafOfModules) :=
@@ -393,8 +393,8 @@ def supportedCoherentKZeroCycle (Z : Closeds X) (k : ℤ)
       ⟨A.obj, coherentSupportedIn_le_coherentModulesDimLE C f (T := (Z : Set X)) hZ _
         A.property⟩) fun _ hS =>
     dimensionLayerCycle_add_of_shortExact C f k _ _ _ _ _ _
-      ((Stacks.SheafOfModules.coherentModules X.ringCatSheaf).shortExact_map_ι
-        ((coherentSupportedIn (Z : Set X)).shortExact_map_ι hS))
+      ((CategoryTheory.ObjectProperty.shortExact_map_ι (Stacks.SheafOfModules.coherentModules X.ringCatSheaf)
+        ((CategoryTheory.ObjectProperty.shortExact_map_ι (coherentSupportedIn (Z : Set X)) hS))))
 
 /-- The `k`-cycle of the class of an object of `Coh_Z(X)` is its cycle `[F]_k`. -/
 @[simp]
@@ -540,7 +540,7 @@ omit [LocallyOfFiniteType f] in
 dimension is at most `c` lies in `Stacks.Chow.supportedCoherentKZeroLowerPart`. -/
 theorem mk_mem_supportedCoherentKZeroLowerPart {Z : Closeds X} (Z' : Closeds X) {c : ℤ}
     (hZ' : Z' ≤ Z) (hd : ∀ z ∈ Z', relativeDimension C.dimensionFunction f z ≤ c)
-    (M : X.Modules) (hc : _root_.SheafOfModules.IsCoherent M)
+    (M : X.Modules) (hc : Root.SheafOfModules.IsCoherent M)
     (hs : SheafOfModules.supp M ⊆ (Z : Set X)) (hs' : SheafOfModules.supp M ⊆ (Z' : Set X)) :
     KZero.mk _ (⟨⟨M, AlgebraicGeometry.CoherentAbelian.stacksIsCoherent_of_isCoherent hc⟩, hs⟩ :
       (coherentSupportedIn (Z : Set X)).FullSubcategory) ∈
@@ -565,7 +565,7 @@ omit [IsLocallyNoetherian X] in
 /-- For a closed immersion `i : W ⟶ X` of an integral scheme with generic point `η`, the support
 of `i_*𝒪_W` is the closure of `i(η)`. -/
 private theorem supp_pushforward_unitModule {W : Scheme.{u}} (i : W ⟶ X) [IsClosedImmersion i]
-    [IsIntegral W] :
+    [AlgebraicGeometry.IsIntegral W] :
     SheafOfModules.supp ((Scheme.Modules.pushforward i).obj (Stacks.Ample.unitModule W)) =
       closure {i (genericPoint W)} := by
   rw [supp_pushforwardStructureSheaf, range_eq_closure_singleton i]
@@ -574,7 +574,7 @@ omit [IsLocallyNoetherian X] in
 /-- For a closed immersion `i : W ⟶ X` of an integral scheme with generic point `η` and an ideal
 sheaf `I ⊆ 𝒪_W`, the cokernel of `i_*I ⟶ i_*𝒪_W` is supported in the closure of `i(η)`. -/
 theorem supp_cokernel_pushforward_ι_subset {W : Scheme.{u}} (i : W ⟶ X) [IsClosedImmersion i]
-    [IsIntegral W] (I : (SheafOfModules.unit W.ringCatSheaf).Submodule) :
+    [AlgebraicGeometry.IsIntegral W] (I : (SheafOfModules.unit W.ringCatSheaf).Submodule) :
     SheafOfModules.supp (cokernel ((Scheme.Modules.pushforward i).map I.ι)) ⊆
       closure {i (genericPoint W)} := by
   have := mono_pushforward_map_ι i I
@@ -585,15 +585,15 @@ theorem supp_cokernel_pushforward_ι_subset {W : Scheme.{u}} (i : W ⟶ X) [IsCl
 
 /-- The cokernel of `i_*I ⟶ i_*𝒪_W` is coherent as soon as `i_*I` is. -/
 private theorem isCoherent_cokernel_pushforward_ι {W : Scheme.{u}} (i : W ⟶ X)
-    [IsClosedImmersion i] [IsIntegral W] (I : (SheafOfModules.unit W.ringCatSheaf).Submodule)
-    (hc : _root_.SheafOfModules.IsCoherent
+    [IsClosedImmersion i] [AlgebraicGeometry.IsIntegral W] (I : (SheafOfModules.unit W.ringCatSheaf).Submodule)
+    (hc : Root.SheafOfModules.IsCoherent
       ((Scheme.Modules.pushforward i).obj I.toSheafOfModules)) :
-    _root_.SheafOfModules.IsCoherent (cokernel ((Scheme.Modules.pushforward i).map I.ι)) :=
+    Root.SheafOfModules.IsCoherent (cokernel ((Scheme.Modules.pushforward i).map I.ι)) :=
   Stacks.AlgebraicGeometry.ProperMapping.isCoherent_cokernel_modules hc inferInstance _
 
 /-- The class in `K₀(Coh_Z(X))` of a coherent module supported in `Z`. -/
 private abbrev supportedCoherentMk {Z : Closeds X} (M : X.Modules)
-    (hc : _root_.SheafOfModules.IsCoherent M) (hs : SheafOfModules.supp M ⊆ (Z : Set X)) :
+    (hc : Root.SheafOfModules.IsCoherent M) (hs : SheafOfModules.supp M ⊆ (Z : Set X)) :
     supportedCoherentKZero Z :=
   KZero.mk _ (⟨⟨M, AlgebraicGeometry.CoherentAbelian.stacksIsCoherent_of_isCoherent hc⟩, hs⟩ :
     (coherentSupportedIn (Z : Set X)).FullSubcategory)
@@ -602,9 +602,9 @@ private abbrev supportedCoherentMk {Z : Closeds X} (M : X.Modules)
 supported in `Z` and `ξ = i(η) ∈ Z`, in `K₀(Coh_Z(X))` the class of `𝒪_{\overline{ξ}}` is the sum
 of the classes of `i_*I` and of the cokernel of `i_*I ⟶ i_*𝒪_W`. -/
 private theorem point_eq_mk_pushforward_add_mk_cokernel {Z : Closeds X} {W : Scheme.{u}}
-    (i : W ⟶ X) [IsClosedImmersion i] [IsIntegral W]
+    (i : W ⟶ X) [IsClosedImmersion i] [AlgebraicGeometry.IsIntegral W]
     (I : (SheafOfModules.unit W.ringCatSheaf).Submodule)
-    (hc : _root_.SheafOfModules.IsCoherent
+    (hc : Root.SheafOfModules.IsCoherent
       ((Scheme.Modules.pushforward i).obj I.toSheafOfModules))
     (hs : SheafOfModules.supp ((Scheme.Modules.pushforward i).obj I.toSheafOfModules) ⊆
       (Z : Set X)) (hξZ : i (genericPoint W) ∈ Z) :
@@ -630,9 +630,9 @@ supported in `Z` and `ξ = i(η) ∈ Z` of relative dimension `k`, the multiplic
 and of the cokernel of `i_*I ⟶ i_*𝒪_W` add up to `1`. -/
 theorem one_eq_sheafMultiplicity_pushforward_add_cokernel (Z : Closeds X) (k : ℤ)
     (hZ : ∀ z ∈ Z, relativeDimension C.dimensionFunction f z ≤ k) {W : Scheme.{u}}
-    (i : W ⟶ X) [IsClosedImmersion i] [IsIntegral W]
+    (i : W ⟶ X) [IsClosedImmersion i] [AlgebraicGeometry.IsIntegral W]
     (I : (SheafOfModules.unit W.ringCatSheaf).Submodule)
-    (hc : _root_.SheafOfModules.IsCoherent
+    (hc : Root.SheafOfModules.IsCoherent
       ((Scheme.Modules.pushforward i).obj I.toSheafOfModules))
     (hs : SheafOfModules.supp ((Scheme.Modules.pushforward i).obj I.toSheafOfModules) ⊆
       (Z : Set X)) (hξZ : i (genericPoint W) ∈ Z)
@@ -661,10 +661,10 @@ theorem one_eq_sheafMultiplicity_pushforward_add_cokernel (Z : Closeds X) (k : �
 `k - 1` on the support of the cokernel of `i_*I ⟶ i_*𝒪_W`. -/
 theorem relativeDimension_le_of_mem_supp_cokernel_pushforward_ι (Z : Closeds X) (k : ℤ)
     (hZ : ∀ z ∈ Z, relativeDimension C.dimensionFunction f z ≤ k) {W : Scheme.{u}}
-    (i : W ⟶ X) [IsClosedImmersion i] [IsIntegral W]
+    (i : W ⟶ X) [IsClosedImmersion i] [AlgebraicGeometry.IsIntegral W]
     (I : (SheafOfModules.unit W.ringCatSheaf).Submodule)
     (hI : I.toSheafOfModules.IsQuasicoherent) (hIz : ¬IsZero I.toSheafOfModules)
-    (hc : _root_.SheafOfModules.IsCoherent
+    (hc : Root.SheafOfModules.IsCoherent
       ((Scheme.Modules.pushforward i).obj I.toSheafOfModules))
     (hs : SheafOfModules.supp ((Scheme.Modules.pushforward i).obj I.toSheafOfModules) ⊆
       (Z : Set X))
@@ -699,10 +699,10 @@ theorem relativeDimension_le_of_mem_supp_cokernel_pushforward_ι (Z : Closeds X)
 for the cokernel `Q` of `i_*I ⟶ i_*𝒪_W`, supported where `δ ≤ k - 1`. -/
 theorem mk_pushforward_mem_span_supportedCoherentKZeroPoint_sup_lowerPart_of_eq (Z : Closeds X)
     (k : ℤ) (hZ : ∀ z ∈ Z, relativeDimension C.dimensionFunction f z ≤ k) {W : Scheme.{u}}
-    (i : W ⟶ X) [IsClosedImmersion i] [IsIntegral W]
+    (i : W ⟶ X) [IsClosedImmersion i] [AlgebraicGeometry.IsIntegral W]
     (I : (SheafOfModules.unit W.ringCatSheaf).Submodule)
     (hI : I.toSheafOfModules.IsQuasicoherent) (hIz : ¬IsZero I.toSheafOfModules)
-    (hc : _root_.SheafOfModules.IsCoherent
+    (hc : Root.SheafOfModules.IsCoherent
       ((Scheme.Modules.pushforward i).obj I.toSheafOfModules))
     (hs : SheafOfModules.supp ((Scheme.Modules.pushforward i).obj I.toSheafOfModules) ⊆
       (Z : Set X))
@@ -732,10 +732,10 @@ theorem mk_pushforward_mem_span_supportedCoherentKZeroPoint_sup_lowerPart_of_eq 
 quasi-coherent ideal sheaf. -/
 theorem mk_pushforward_mem_span_supportedCoherentKZeroPoint_sup_lowerPart (Z : Closeds X)
     (k : ℤ) (hZ : ∀ z ∈ Z, relativeDimension C.dimensionFunction f z ≤ k) {W : Scheme.{u}}
-    (i : W ⟶ X) [IsClosedImmersion i] [IsIntegral W]
+    (i : W ⟶ X) [IsClosedImmersion i] [AlgebraicGeometry.IsIntegral W]
     (I : (SheafOfModules.unit W.ringCatSheaf).Submodule)
     (hI : I.toSheafOfModules.IsQuasicoherent)
-    (hc : _root_.SheafOfModules.IsCoherent
+    (hc : Root.SheafOfModules.IsCoherent
       ((Scheme.Modules.pushforward i).obj I.toSheafOfModules))
     (hs : SheafOfModules.supp ((Scheme.Modules.pushforward i).obj I.toSheafOfModules) ⊆
       (Z : Set X)) :
@@ -775,7 +775,7 @@ scheme with generic point `η` and `I ⊆ 𝒪_W` a quasi-coherent ideal sheaf, 
 `δ(ξ) = k`, the cokernel `Q` of `i_*I ⟶ i_*𝒪_W` has length `1 - length(i_*I)_ξ ≤ 0` at `ξ`, so its
 support is a closed subset of `\overline{ξ} ∖ {ξ}`, on which `δ ≤ k - 1`, and
 `[i_*I] = [𝒪_{\overline{ξ}}] - [Q]`. -/
-theorem mem_span_supportedCoherentKZeroPoint_sup_lowerPart [IsNoetherian X] (Z : Closeds X)
+theorem mem_span_supportedCoherentKZeroPoint_sup_lowerPart [AlgebraicGeometry.IsNoetherian X] (Z : Closeds X)
     (k : ℤ) (hZ : ∀ z ∈ Z, relativeDimension C.dimensionFunction f z ≤ k)
     (a : supportedCoherentKZero Z) :
     a ∈ (Submodule.span ℤ (Set.range fun ξ : {ξ : X // ξ ∈ Z ∧
@@ -786,11 +786,11 @@ theorem mem_span_supportedCoherentKZeroPoint_sup_lowerPart [IsNoetherian X] (Z :
         relativeDimension C.dimensionFunction f ξ = k} =>
           supportedCoherentKZeroPoint Z ξ.property.1)).toAddSubgroup ⊔
       supportedCoherentKZeroLowerPart C f Z (k - 1) with hN
-  have key : ∀ M : X.Modules, _root_.SheafOfModules.IsCoherent M →
-      ∀ (hc : _root_.SheafOfModules.IsCoherent M) (hs : SheafOfModules.supp M ⊆ (Z : Set X)),
+  have key : ∀ M : X.Modules, Root.SheafOfModules.IsCoherent M →
+      ∀ (hc : Root.SheafOfModules.IsCoherent M) (hs : SheafOfModules.supp M ⊆ (Z : Set X)),
         supportedCoherentMk M hc hs ∈ N := by
     refine Stacks.AlgebraicGeometry.CoherentDevissage.property_of_forall_hasIdealFiltration
-      (fun M => ∀ (hc : _root_.SheafOfModules.IsCoherent M)
+      (fun M => ∀ (hc : Root.SheafOfModules.IsCoherent M)
         (hs : SheafOfModules.supp M ⊆ (Z : Set X)), supportedCoherentMk M hc hs ∈ N)
       (fun F hF => let := hF; Stacks.AlgebraicGeometry.CoherentDevissage.hasIdealFiltration X F)
       ?_ ?_ ?_
@@ -811,7 +811,7 @@ theorem mem_span_supportedCoherentKZeroPoint_sup_lowerPart [IsNoetherian X] (Z :
       exact mk_pushforward_mem_span_supportedCoherentKZeroPoint_sup_lowerPart C f Z k hZ i I hI
         hc hs
   have hc' : ∀ A : (coherentSupportedIn (Z : Set X)).FullSubcategory,
-      _root_.SheafOfModules.IsCoherent A.obj.obj := fun A =>
+      Root.SheafOfModules.IsCoherent A.obj.obj := fun A =>
     AlgebraicGeometry.CoherentAbelian.isCoherent_of_stacksIsCoherent A.obj.property
   obtain ⟨⟨b, hb⟩, rfl⟩ := KZero.surjective_of_mk_mem_range N.subtype
     (fun A => ⟨⟨_, key A.obj.obj (hc' A) (hc' A) A.property⟩, rfl⟩) a
@@ -824,7 +824,7 @@ point of `Z` has relative dimension at most `k` and `a ∈ K₀(Coh_Z(X))` has `
 `a` is a sum of classes from closed subsets of `Z` on which the relative dimension is at most
 `k - 1`. By dévissage `a = ∑ n_ξ [𝒪_{\overline{ξ}}] + b` with `b` such a sum, and the coefficient
 of the `k`-cycle of `a` at `ξ` is `n_ξ`. -/
-theorem mem_supportedCoherentKZeroLowerPart_of_cycle_eq_zero [IsNoetherian X] (Z : Closeds X)
+theorem mem_supportedCoherentKZeroLowerPart_of_cycle_eq_zero [AlgebraicGeometry.IsNoetherian X] (Z : Closeds X)
     (k : ℤ) (hZ : ∀ z ∈ Z, relativeDimension C.dimensionFunction f z ≤ k)
     (a : supportedCoherentKZero Z) (ha : supportedCoherentKZeroCycle C f Z k hZ a = 0) :
     a ∈ supportedCoherentKZeroLowerPart C f Z (k - 1) := by
@@ -860,7 +860,7 @@ theorem mem_supportedCoherentKZeroLowerPart_of_cycle_eq_zero [IsNoetherian X] (Z
 and `y ∈ 𝐐 ⊗ K₀(Coh_Z(X))` has `k`-cycle zero in `Z_k(X) ⊗ 𝐐`, then `y` comes from
 `𝐐 ⊗ K₀(Coh_{Z'}(X))` for a single closed subset `Z' ⊆ Z` on which the relative dimension is at
 most `k - 1`. -/
-theorem exists_mem_range_of_supportedCoherentKZeroRatCycle_eq_zero [IsNoetherian X]
+theorem exists_mem_range_of_supportedCoherentKZeroRatCycle_eq_zero [AlgebraicGeometry.IsNoetherian X]
     (Z : Closeds X) (k : ℤ) (hZ : ∀ z ∈ Z, relativeDimension C.dimensionFunction f z ≤ k)
     (y : (supportedCoherentKZeroRat X).obj Z)
     (hy : supportedCoherentKZeroRatCycle C f Z k hZ y = 0) :
@@ -898,7 +898,7 @@ theorem exists_mem_range_of_supportedCoherentKZeroRatCycle_eq_zero [IsNoetherian
 `F_k K'₀(X)` in `𝐐 ⊗ K₀(Coh_X(X))` lies in the span of the images of `𝐐 ⊗ K₀(Coh_Z(X))` over the
 closed subsets `Z` on which the relative dimension is at most `k`: the class of a coherent module
 of support dimension at most `k` comes from its support. -/
-theorem coherentKZeroToSupportedCoherentKZeroRatTop_mem_iSup (k : ℤ) {b : CoherentKZero X}
+theorem coherentKZeroToSupportedCoherentKZeroRatTop_mem_iSup (k : ℤ) {b : AlgebraicGeometry.CoherentKZero X}
     (hb : b ∈ coherentKZeroFiltration C f k) :
     coherentKZeroToSupportedCoherentKZeroRatTop b ∈
       ⨆ (Z : Closeds X) (_ : ∀ z ∈ Z, relativeDimension C.dimensionFunction f z ≤ k),
@@ -909,7 +909,7 @@ theorem coherentKZeroToSupportedCoherentKZeroRatTop_mem_iSup (k : ℤ) {b : Cohe
           (homOfLE (le_top : Z ≤ ⊤))).hom).toAddSubgroup.comap
       coherentKZeroToSupportedCoherentKZeroRatTop)).2 ?_ hb
   rintro _ ⟨F, rfl⟩
-  have hc : _root_.SheafOfModules.IsCoherent F.obj.obj :=
+  have hc : Root.SheafOfModules.IsCoherent F.obj.obj :=
     AlgebraicGeometry.CoherentAbelian.isCoherent_of_stacksIsCoherent F.obj.property
   let ZF : Closeds X := ⟨SheafOfModules.supp F.obj.obj,
     Stacks.AlgebraicGeometry.DevissageNoetherian.isClosed_supp_of_isCoherent _ hc⟩
@@ -977,7 +977,7 @@ theorem exists_zsmul_eq_zero_of_supportedWeightOperator {ℓ : ℚ} (hℓ : 1 < 
       (hZ : ∀ z ∈ Z, relativeDimension C.dimensionFunction f z ≤ k)
       (x : (supportedCoherentKZeroRat X).obj Z),
       supportedCoherentKZeroRatCycle C f Z k hZ ((Ψ.app Z).hom x - ℓ ^ (-k) • x) = 0)
-    (b : CoherentKZero X)
+    (b : AlgebraicGeometry.CoherentKZero X)
     (hb : ∀ k : ℤ, ∃ m : ℤ, m ≠ 0 ∧ m • b ∈ coherentKZeroFiltration C f k) :
     ∃ m : ℤ, m ≠ 0 ∧ m • b = 0 := by
   have hx : ∀ c : ℤ, coherentKZeroToSupportedCoherentKZeroRatTop b ∈
@@ -1015,7 +1015,7 @@ end Separation
 section Composite
 
 variable (C : ChowSituation.{u}) {Y : Scheme.{u}} (a : Y ⟶ C.S) [LocallyOfFiniteType a]
-  (i : X ⟶ Y) [IsClosedImmersion i] (hY : IsRegular Y) [CompactSpace Y]
+  (i : X ⟶ Y) [IsClosedImmersion i] (hY : AlgebraicGeometry.IsRegular Y) [CompactSpace Y]
 
 /-- **Injectivity in Stacks 0FEW, given a weight operator on `𝐐 ⊗ K₀(Coh_Z(X))`.** Let
 `i : X ⟶ Y` be a closed immersion with `Y` regular and quasi-compact, and let `ℓ > 1`. Suppose

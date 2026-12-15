@@ -49,32 +49,32 @@ namespace AlgebraicGeometry
 attribute [local instance 10000] HasDerivedCategory.standard
 
 /-- Cohomological support only depends on the isomorphism class. -/
-theorem CohomologySupportedOn.of_iso {X : TopCat.{u}}
+theorem _root_.Stacks.AlgebraicGeometry.CohomologySupportedOn.of_iso {X : TopCat.{u}}
     {O : Sheaf (Opens.grothendieckTopology X) RingCat.{u}} {T : Set X}
-    {E E' : DerivedCategory (SheafOfModules.{u} O)} (h : CohomologySupportedOn O T E)
-    (e : E ≅ E') : CohomologySupportedOn O T E' := by
-  rw [cohomologySupportedOn_iff_forall_isZero_derivedStalk] at h ⊢
+    {E E' : DerivedCategory (SheafOfModules.{u} O)} (h : Stacks.AlgebraicGeometry.CohomologySupportedOn O T E)
+    (e : E ≅ E') : Stacks.AlgebraicGeometry.CohomologySupportedOn O T E' := by
+  rw [Stacks.AlgebraicGeometry.cohomologySupportedOn_iff_forall_isZero_derivedStalk] at h ⊢
   exact fun y hy => (h y hy).of_iso
-    ((SheafOfModules.stalkFunctor O y).mapDerivedCategory.mapIso e.symm)
+    ((Stacks.AlgebraicGeometry.SheafOfModules.stalkFunctor O y).mapDerivedCategory.mapIso e.symm)
 
 /-- Cohomological support is preserved by the shift. -/
-theorem CohomologySupportedOn.shift {X : TopCat.{u}}
+theorem _root_.Stacks.AlgebraicGeometry.CohomologySupportedOn.shift {X : TopCat.{u}}
     {O : Sheaf (Opens.grothendieckTopology X) RingCat.{u}} {T : Set X}
-    {E : DerivedCategory (SheafOfModules.{u} O)} (h : CohomologySupportedOn O T E) (n : ℤ) :
-    CohomologySupportedOn O T (E⟦n⟧) := fun i x hx => by
-  rw [← SheafOfModules.isZero_stalkFunctor_obj_iff O x]
-  refine IsZero.of_iso ?_ ((SheafOfModules.stalkFunctor O x).mapIso
+    {E : DerivedCategory (SheafOfModules.{u} O)} (h : Stacks.AlgebraicGeometry.CohomologySupportedOn O T E) (n : ℤ) :
+    Stacks.AlgebraicGeometry.CohomologySupportedOn O T (E⟦n⟧) := fun i x hx => by
+  rw [← Stacks.AlgebraicGeometry.SheafOfModules.isZero_stalkFunctor_obj_iff O x]
+  refine IsZero.of_iso ?_ ((Stacks.AlgebraicGeometry.SheafOfModules.stalkFunctor O x).mapIso
     (((DerivedCategory.homologyFunctor (SheafOfModules.{u} O) 0).shiftIso n i (n + i) rfl).app E))
-  exact (SheafOfModules.isZero_stalkFunctor_obj_iff O x _).2 (h (n + i) x hx)
+  exact (Stacks.AlgebraicGeometry.SheafOfModules.isZero_stalkFunctor_obj_iff O x _).2 (h (n + i) x hx)
 
 /-- Cohomological support is a two-out-of-three property, for the third vertex. -/
-theorem cohomologySupportedOn_obj₃_of_distinguished {X : TopCat.{u}}
+theorem _root_.Stacks.AlgebraicGeometry.cohomologySupportedOn_obj₃_of_distinguished {X : TopCat.{u}}
     (O : Sheaf (Opens.grothendieckTopology X) RingCat.{u}) (T : Set X)
     (S : Triangle (DerivedCategory (_root_.SheafOfModules.{u} O)))
     (hS : S ∈ distTriang (DerivedCategory (_root_.SheafOfModules.{u} O)))
-    (h₁ : CohomologySupportedOn O T S.obj₁) (h₂ : CohomologySupportedOn O T S.obj₂) :
-    CohomologySupportedOn O T S.obj₃ :=
-  cohomologySupportedOn_obj₂_of_distinguished O T S.rotate (rot_of_distTriang S hS) h₂
+    (h₁ : Stacks.AlgebraicGeometry.CohomologySupportedOn O T S.obj₁) (h₂ : Stacks.AlgebraicGeometry.CohomologySupportedOn O T S.obj₂) :
+    Stacks.AlgebraicGeometry.CohomologySupportedOn O T S.obj₃ :=
+  Stacks.AlgebraicGeometry.cohomologySupportedOn_obj₂_of_distinguished O T S.rotate (rot_of_distTriang S hS) h₂
     (h₁.shift 1)
 
 end AlgebraicGeometry
@@ -93,8 +93,8 @@ attribute [local instance] Stacks.Topology.SheafTensorAdditiveOnOpens.sheafTenso
 supported on `T`. -/
 theorem cohomologySupportedOn_derivedTensor_left (T : Set X)
     (A K : DerivedCategory (StructureSheafModules Rc))
-    (hA : CohomologySupportedOn (Tensor.ringSheaf.{u, u, u} Rc) T A) :
-    CohomologySupportedOn (Tensor.ringSheaf.{u, u, u} Rc) T (((derivedTensor Rc).obj A).obj K) := by
+    (hA : AlgebraicGeometry.CohomologySupportedOn (Tensor.ringSheaf.{u, u, u} Rc) T A) :
+    AlgebraicGeometry.CohomologySupportedOn (Tensor.ringSheaf.{u, u, u} Rc) T (((derivedTensor Rc).obj A).obj K) := by
   let T₁ := Stacks.SheafOfModules.DerivedTensorProduct.toRingedSiteDatum (ringedSite Rc)
     (canonicalDerivedTensorProduct (ringedSite Rc))
   let T₂ := Stacks.DerivedTensor.RingedSite.canonicalDerivedTensorProduct Rc
@@ -116,14 +116,14 @@ section Linear
 variable {Λ : Type*} [CommRing Λ] {C : Type*} [Category C] [Preadditive C] [Linear Λ C]
 
 /-- A scalar killing two objects kills their biproduct. -/
-theorem smul_id_biprod_eq_zero [HasBinaryBiproducts C] (a : Λ) {A B : C} (hA : a • 𝟙 A = 0)
+theorem _root_.Stacks.CategoryTheory.Pretriangulated.smul_id_biprod_eq_zero [HasBinaryBiproducts C] (a : Λ) {A B : C} (hA : a • 𝟙 A = 0)
     (hB : a • 𝟙 B = 0) : a • 𝟙 (A ⊞ B) = 0 := by
   apply biprod.hom_ext
   · simpa using congrArg (biprod.fst ≫ ·) hA
   · simpa using congrArg (biprod.snd ≫ ·) hB
 
 /-- A scalar killing an object kills every isomorphic object. -/
-theorem smul_id_eq_zero_of_iso (a : Λ) {A B : C} (e : A ≅ B) (hA : a • 𝟙 A = 0) :
+theorem _root_.Stacks.CategoryTheory.Pretriangulated.smul_id_eq_zero_of_iso (a : Λ) {A B : C} (e : A ≅ B) (hA : a • 𝟙 A = 0) :
     a • 𝟙 B = 0 := by
   rw [← Stacks.Koszul.PowerLift.smul_id_conj e a, hA, zero_comp, comp_zero]
 
@@ -142,7 +142,7 @@ variable {Λ Λ' : Type*} [CommRing Λ] [CommRing Λ']
 cones, with `R E₀ ≅ G₀ ⊞ F` and every `s'ᵢ` killing `R E₀`. Then there is an object `C` with
 `Q C`, killed by a power of every `sᵢ`, and with `R C ≅ G ⊞ F` for some `G`: the top of the tower
 `C₀ = E₀, C_{k+1} = Cone(s_k • 𝟙 C_k)`. -/
-theorem exists_coneTower_restrict_iso_biprod (R : C ⥤ D) [R.CommShift ℤ] [R.IsTriangulated]
+theorem _root_.Stacks.CategoryTheory.Pretriangulated.exists_coneTower_restrict_iso_biprod (R : C ⥤ D) [R.CommShift ℤ] [R.IsTriangulated]
     {r : ℕ} (s : Fin r → Λ) (s' : Fin r → Λ')
     (hR : ∀ (i : Fin r) {K L : C} (f : K ⟶ L), R.map (s i • f) = s' i • R.map f)
     (Q : C → Prop) (hQ : ∀ T ∈ distTriang C, Q T.obj₁ → Q T.obj₂ → Q T.obj₃)
@@ -165,9 +165,9 @@ theorem exists_coneTower_restrict_iso_biprod (R : C ⥤ D) [R.CommShift ℤ] [R.
     have h0 : (R.mapTriangle.obj (Triangle.mk (s j • 𝟙 E) g h)).mor₁ = 0 := by
       change R.map (s j • 𝟙 E) = 0
       rw [hR, Functor.map_id, hRE]
-    obtain ⟨e⟩ := nonempty_iso_biprod_shift_of_mor₁_eq_zero _ hT' h0
+    obtain ⟨e⟩ := Stacks.CategoryTheory.Pretriangulated.nonempty_iso_biprod_shift_of_mor₁_eq_zero _ hT' h0
     have hRZ : ∀ i, s' i • 𝟙 (R.obj Z) = 0 := fun i =>
-      smul_id_eq_zero_of_iso (s' i) e (smul_id_biprod_eq_zero (s' i) (hRE i) (by
+      Stacks.CategoryTheory.Pretriangulated.smul_id_eq_zero_of_iso (s' i) e (Stacks.CategoryTheory.Pretriangulated.smul_id_biprod_eq_zero (s' i) (hRE i) (by
         rw [← Functor.map_id, ← Functor.map_smul]
         exact (congrArg (shiftFunctor D (1 : ℤ)).map (hRE i)).trans (Functor.map_zero _ _ _)))
     refine ⟨Z, G ⊞ (R.obj E)⟦(1 : ℤ)⟧,
@@ -178,9 +178,9 @@ theorem exists_coneTower_restrict_iso_biprod (R : C ⥤ D) [R.CommShift ℤ] [R.
       hQ _ hT hE hE, hRZ, fun i hi => ?_⟩
     rcases Nat.lt_or_ge i.val m with him | him
     · obtain ⟨k, hk'⟩ := hk i him
-      exact exists_pow_smul_id_eq_zero_of_distTriang (s i) _ hT ⟨k, hk'⟩ ⟨k, hk'⟩
+      exact Stacks.CategoryTheory.Pretriangulated.exists_pow_smul_id_eq_zero_of_distTriang (s i) _ hT ⟨k, hk'⟩ ⟨k, hk'⟩
     · obtain rfl : i = j := Fin.ext (by simp only [j]; lia)
-      exact ⟨2, sq_smul_id_eq_zero_of_cone_smul_id (s _) g h hT⟩
+      exact ⟨2, Stacks.CategoryTheory.Pretriangulated.sq_smul_id_eq_zero_of_cone_smul_id (s _) g h hT⟩
 
 end CategoryTheory.Pretriangulated
 
@@ -196,7 +196,7 @@ supported on the complement of `X_r`. -/
 theorem cohomologySupportedOn_compl_basicOpen_of_pow_smul_id {X : Scheme.{u}} (r : Γ(X, ⊤))
     (E : DerivedCategory X.Modules) (k : ℕ)
     (h : globalScalar X.ringCatSheaf r ^ k • 𝟙 E = 0) :
-    CohomologySupportedOn X.ringCatSheaf ((X.basicOpen r : Set X)ᶜ) E := by
+    AlgebraicGeometry.CohomologySupportedOn X.ringCatSheaf ((X.basicOpen r : Set X)ᶜ) E := by
   let V := X.basicOpen r
   have h0 : globalScalar X.ringCatSheaf (r ^ k) • 𝟙 E = 0 :=
     (congrArg (fun s => s • 𝟙 E) (globalScalar_pow X.ringCatSheaf r k)).trans h

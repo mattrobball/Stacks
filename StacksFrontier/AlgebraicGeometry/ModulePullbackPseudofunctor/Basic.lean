@@ -72,7 +72,7 @@ are used directly where that is shorter.
 
 @[expose] public section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits RingedSpaceModuleAdjunction
+open AlgebraicGeometry CategoryTheory CategoryTheory.Limits _root_.Stacks.RingedSpaceModuleAdjunction
 open TopologicalSpace
 
 universe u
@@ -175,7 +175,7 @@ end Stacks.RingedSpace
 namespace AlgebraicGeometry.Scheme.Hom
 
 /-- An isomorphism of schemes is an isomorphism of the underlying ringed spaces. -/
-instance isIso_toShHom {P Q : Scheme.{u}} (f : P ⟶ Q) [IsIso f] : IsIso f.toLRSHom.toShHom :=
+instance _root_.Stacks.AlgebraicGeometry.Scheme.Hom.isIso_toShHom {P Q : Scheme.{u}} (f : P ⟶ Q) [IsIso f] : IsIso f.toLRSHom.toShHom :=
   ⟨(inv f).toLRSHom.toShHom, by
     rw [show f.toLRSHom.toShHom ≫ (inv f).toLRSHom.toShHom =
       (f ≫ inv f).toLRSHom.toShHom from rfl, IsIso.hom_inv_id]; rfl, by

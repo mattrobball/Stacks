@@ -58,11 +58,13 @@ descended along an étale atlas, are
 * [Stacks Project, Tag 084D](https://stacks.math.columbia.edu/tag/084D)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
@@ -71,7 +73,7 @@ section DegreeOne
 open Stacks.AlgebraicGeometry.RelativeProjBridge Stacks.AlgebraicGeometry.ProjRepresentsF1
 open Stacks.AlgebraicGeometry.RelativeProj (relativeProj)
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 namespace RelativeProjPoints
 
@@ -271,7 +273,7 @@ of `Proj_T(f^*𝒜)`, which are isomorphisms by Stacks 01O4,
 `Stacks.AlgebraicGeometry.TwistMapsInvertible.isIso_mulSheaf_twistDataOfGradedAlgebra`. -/
 theorem isIso_mulSheaf_pointTwistAlgebra (T : BigFppfOver B S hS) (f : yoneda.obj T ⟶ X)
     (n m : ℤ) :
-    IsIso (_root_.SheafOfModules.GradedAlgebra.mulSheaf (d.pointTwistAlgebra T f) n m) :=
+    IsIso (SheafOfModules.GradedAlgebra.mulSheaf (d.pointTwistAlgebra T f) n m) :=
   Stacks.AlgebraicGeometry.TwistMapsInvertible.isIso_mulSheaf_twistDataOfGradedAlgebra
     (hgen T f) n m
 
@@ -284,3 +286,4 @@ end DegreeOne
 end AlgebraicGeometry.Space
 
 end
+end Stacks

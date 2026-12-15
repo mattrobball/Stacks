@@ -60,8 +60,8 @@ namespace Stacks.Duality
 The cover criterion of [Stacks, Tag 0A86], carried by
 `Stacks.Duality.isDualizingComplex_upperShriek_of_fts`, is discharged; the remaining hypothesis
 `hchart` is [Stacks, Tag 0AA1] with clause (b) of [Stacks, Remark 0BV2]. -/
-theorem isDualizingComplex_upperShriek_of_fts_of_chart {S : Scheme.{u}} [IsNoetherian S]
-    {X Y : FTS S} (f : X ⟶ Y)
+theorem isDualizingComplex_upperShriek_of_fts_of_chart {S : Scheme.{u}} [AlgebraicGeometry.IsNoetherian S]
+    {X Y : AlgebraicGeometry.FTS S} (f : X ⟶ Y)
     (fShriek : quasiCoherentDerivedCategoryPlus Y.left ⥤ quasiCoherentDerivedCategoryPlus X.left)
     (K : quasiCoherentDerivedCategoryPlus Y.left)
     (hchart : ∀ (U : X.left.Opens) (hU : IsAffineOpen U) (V : Y.left.Opens)

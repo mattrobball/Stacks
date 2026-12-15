@@ -35,15 +35,17 @@ Nothing here carries a `stacks` attribute: Stacks 03DX (1) at every `τ` is regi
 * [Stacks Project, Tag 06WI](https://stacks.math.columbia.edu/tag/06WI)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u
 
 namespace AlgebraicGeometry.BigFppfOver
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S) (T : BigFppfOver B S hS)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S) (T : BigFppfOver B S hS)
 
 /-- At `τ = fppf` the restriction `AlgebraicGeometry.BigFppfOver.baseObjRestrict` is
 `AlgebraicGeometry.BigFppfOver.objRestrict`: one notion, not two. -/
@@ -64,7 +66,7 @@ satisfies the **fppf** sheaf condition by Stacks 03DT
 `AlgebraicGeometry.fpqcDescentOfQuasicoherentHoms`). -/
 public theorem isSheaf_baseObjRestrict_of_hasGlobalPresentation (τ : SiteKind)
     {G : SheafOfModules.{u} (FibredSite.baseRingStructureSheaf B S hS τ)}
-    (h : (G.over T).HasGlobalPresentation) :
+    (h : (SheafOfModules.HasGlobalPresentation (G.over T))) :
     Presheaf.IsSheaf (topology B (objScheme B S hS T) (contains_objScheme B S hS T))
       ((baseObjRestrict B S hS τ T).obj G).val.presheaf := by
   obtain ⟨F, hF, ⟨e⟩⟩ :=
@@ -79,3 +81,4 @@ public theorem isSheaf_baseObjRestrict_of_hasGlobalPresentation (τ : SiteKind)
 end AlgebraicGeometry.BigFppfOver
 
 end
+end Stacks

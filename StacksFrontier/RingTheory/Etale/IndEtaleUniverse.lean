@@ -62,10 +62,11 @@ functoriality of the whole construction, so it is kept private.
 ind-étale, étale algebra, filtered colimit, universe, ULift
 -/
 
+namespace Stacks
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits
-open scoped TensorProduct
+open scoped _root_.TensorProduct
 
 universe u v w
 
@@ -377,3 +378,4 @@ theorem indEtale_tensorProduct {A : Type u} {B : Type v} (S : Type w)
 end StacksDraft
 
 end
+end Stacks

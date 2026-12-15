@@ -79,7 +79,7 @@ model both are forced.
 -- This file uses the locally small derived-category models below, which are not
 -- global instances (see `StacksFrontier.Homology.DerivedCategory.LocallySmall`):
 -- `D(𝒪_X)` for a scheme.
-attribute [local instance] AlgebraicGeometry.Scheme.Modules.hasDerivedCategory
+attribute [local instance] Stacks.AlgebraicGeometry.Scheme.Modules.hasDerivedCategory
 
 @[expose] public noncomputable section
 
@@ -142,8 +142,8 @@ end Lift
 
 section UpperShriek
 
-variable {S : Scheme.{u}} [CompactSpace S] [QuasiSeparatedSpace S] {X Y : FTS S} (f : X ⟶ Y)
-  (j : CompactificationOf (Over.mk f.left))
+variable {S : Scheme.{u}} [CompactSpace S] [QuasiSeparatedSpace S] {X Y : AlgebraicGeometry.FTS S} (f : X ⟶ Y)
+  (j : AlgebraicGeometry.CompactificationOf (Over.mk f.left))
 
 /-- `Stacks.Duality.upperShriekPlus` is this transport applied to `f^!` of [Stacks, Tag 0A9Y] and
 to the boundedness of `Stacks.Duality.isBoundedBelow_upperShriek_obj`. -/
@@ -181,8 +181,8 @@ end StandardTwistedInverseImage
 
 section Dualizing
 
-variable {S : Scheme.{u}} [AlgebraicGeometry.IsNoetherian S] {X Y : FTS S} (f : X ⟶ Y)
-  (j : CompactificationOf (Over.mk f.left))
+variable {S : Scheme.{u}} [AlgebraicGeometry.IsNoetherian S] {X Y : AlgebraicGeometry.FTS S} (f : X ⟶ Y)
+  (j : AlgebraicGeometry.CompactificationOf (Over.mk f.left))
 
 /-- **`f^!` of a dualizing complex is dualizing, on `D⁺_QCoh`.** Let `S` be a Noetherian scheme,
 `f : X ⟶ Y` a morphism of `AlgebraicGeometry.FTS S` and `j` a compactification of `X` over `Y`.

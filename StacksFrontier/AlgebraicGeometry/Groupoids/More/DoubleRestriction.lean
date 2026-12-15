@@ -39,7 +39,8 @@ is the categorical version of `((u', r₀), (u'', r₁)) ↦ (u'', (r₁ ∘ r�
 
 @[expose] public section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits Stacks.Groupoids
+namespace Stacks
+open _root_.AlgebraicGeometry CategoryTheory CategoryTheory.Limits Stacks.Groupoids
 
 universe u
 
@@ -621,3 +622,4 @@ public noncomputable def doubleRestrictionDiagram {S : Scheme.{u}} (G : Groupoid
                 congrArg (fun k => lift s ≫ k) hpairFst0
 
 end AlgebraicGeometry
+end Stacks

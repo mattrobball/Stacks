@@ -67,9 +67,10 @@ bifunctor is constructed for a `RingedSite.{u, u, u}` with modules in `SheafOfMo
 * [Stacks Project, Tag 08JB](https://stacks.math.columbia.edu/tag/08JB)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 open scoped IsMulCommutative
 
 attribute [local instance] HasDerivedCategory.standard
@@ -77,6 +78,7 @@ attribute [local instance] HasDerivedCategory.standard
 universe u
 
 namespace AlgebraicGeometry.RingedSite
+open scoped _root_.AlgebraicGeometry
 
 /-- **Derived completeness at a scalar is carried along by a functor that is additive, preserves
 the countable power of the object, and takes multiplication by the scalar to multiplication by
@@ -183,3 +185,4 @@ theorem isDerivedComplete_derivedSheafHom
 end AlgebraicGeometry.RingedSite
 
 end
+end Stacks

@@ -31,11 +31,13 @@ type over `R`, hence over its degree-zero part, through which the structure map 
 
 @[expose] public noncomputable section
 
+namespace Stacks
 open CategoryTheory MvPolynomial
 
 universe u
 
 namespace AlgebraicGeometry.ModuliEllipticCurves.Weierstrass
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] MvPolynomial.gradedAlgebra
 
@@ -57,9 +59,10 @@ instance : Algebra.FiniteType (gradingOf C 0) (coordRingOf C) := by
 
 /-- **The plane cubic of a Weierstrass equation is proper over the base.** -/
 @[stacks 072S "f_W is proper"]
-instance isProper_projectionOf : IsProper (projectionOf C) := by
-  have h₁ : IsProper (Proj.toSpecZero (gradingOf C)) := inferInstance
-  have h₂ : IsProper (Spec.map (CommRingCat.ofHom (toGradingZeroOf C))) := inferInstance
+instance isProper_projectionOf : AlgebraicGeometry.IsProper (projectionOf C) := by
+  have h₁ : AlgebraicGeometry.IsProper (AlgebraicGeometry.Proj.toSpecZero (gradingOf C)) := inferInstance
+  have h₂ : AlgebraicGeometry.IsProper (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (toGradingZeroOf C))) := inferInstance
   exact MorphismProperty.comp_mem _ _ _ h₁ h₂
 
 end AlgebraicGeometry.ModuliEllipticCurves.Weierstrass
+end Stacks

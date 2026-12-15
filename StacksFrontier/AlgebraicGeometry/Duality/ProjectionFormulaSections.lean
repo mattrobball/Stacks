@@ -154,7 +154,7 @@ lemma counit_pullbackUnit {X Y : RingedSpace.{u, u}} (f : X ⟶ Y)
     (x : ((modulePushforward f).obj F).val.obj U) :
     Hom.app ((modulePullbackPushforwardAdjunction f).counit.app F).val
         ((opensMap f).op.obj U) (pullbackUnit f ((modulePushforward f).obj F) U x) = x :=
-  hom_congr_apply (congrArg (fun k => SheafOfModules.Hom.val k)
+  PresheafOfModules.hom_congr_apply (congrArg (fun k => SheafOfModules.Hom.val k)
     ((modulePullbackPushforwardAdjunction f).right_triangle_components (Y := F))) U x
 
 end Stacks.RingedSpace
@@ -192,7 +192,7 @@ lemma projectionFormulaMap_app_eq (W : (Opens S.toRingedSpace.carrier)ᵒᵖ)
               S.toRingedSpace.sheaf).unit.app
               (PresheafOfModules.tensorObj (O := (S.toRingedSpace).presheaf)
                 (((modulePushforward h.toLRSHom.toShHom).obj G)).val (H).val)) W (x ⊗ₜ y))) :=
-  hom_congr_apply (congrArg SheafOfModules.Hom.val (projectionFormulaMap_eq h G H)) W _
+  PresheafOfModules.hom_congr_apply (congrArg SheafOfModules.Hom.val (projectionFormulaMap_eq h G H)) W _
 
 /-- **The projection-formula morphism on local sections.**  Let `W` be an open of `S`, `x` a
 section of `G` over `h⁻¹W` — equivalently, of `h_*G` over `W` — and `y` a section of `H` over
@@ -259,7 +259,7 @@ lemma projectionFormulaMap_unique
           ((opensMap h.toLRSHom.toShHom).op.obj W)
           (x ⊗ₜ pullbackUnit h.toLRSHom.toShHom H W y)) :
     θ = projectionFormulaMap h G H :=
-  Stacks.SheafOfModules.Tensor.sheafification_hom_ext (tensorObj_hom_ext fun W x y ↦
+  Stacks.SheafOfModules.Tensor.sheafification_hom_ext (PresheafOfModules.tensorObj_hom_ext fun W x y ↦
     (hθ W x y).trans (projectionFormulaMap_unit_tmul h G H W x y).symm)
 
 /-! ### Invertibility of the projection-formula morphism is local on the base -/

@@ -59,13 +59,15 @@ through Stacks 06S0; the result used here covers all six at once, the decent cas
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u w
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **Stacks 0DTS.** Let `𝒳` be an algebraic stack over `S` and let `x : Spec k ⟶ 𝒳` be a
 field-valued point with automorphism group algebraic space `G_x = Isom_𝒳(x, x)` over `Spec k`.
@@ -119,3 +121,4 @@ theorem isRepresentable_pointAutomorphismSpace (𝒳 : AlgebraicStacks.{u, w} B 
     (automorphismGroupSpace B S hS 𝒳.val 𝒳.property U y) x.isSpec hdec hlft
 
 end AlgebraicGeometry.Stack
+end Stacks

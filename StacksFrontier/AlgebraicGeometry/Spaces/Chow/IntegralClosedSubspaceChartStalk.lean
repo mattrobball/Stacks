@@ -42,17 +42,19 @@ are needed here for the irreducible components of an arbitrary space.
 * [Stacks Project, Tag 0EQL](https://stacks.math.columbia.edu/tag/0EQL)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory TopologicalSpace
+open _root_.CategoryTheory _root_.TopologicalSpace
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] pointTopology
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 variable {X : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (hX : IsAlgebraicSpace B S hS X)
     (V : IntegralClosedSubspace B S hS X)
 
@@ -129,7 +131,7 @@ theorem IntegralClosedSubspace.range_baseChangeChartProj (W : SmallEtale B S hS 
 
 /-- **The scheme of `W ×_X V` is reduced**, `V` being an integral algebraic space. -/
 theorem IntegralClosedSubspace.isReduced_chartScheme_baseChangeChart (W : SmallEtale B S hS X) :
-    IsReduced (chartScheme (V.baseChangeChart B S hS hX W)) :=
+    AlgebraicGeometry.IsReduced (chartScheme (V.baseChangeChart B S hS hX W)) :=
   isReduced_chartScheme_of_isIntegralSpace V.isClosedSubspace.1 V.isIntegralSpace _
 
 /-- **A point of `W ×_X V` has coheight zero exactly when it lies over the generic point of
@@ -144,7 +146,7 @@ theorem IntegralClosedSubspace.coheight_eq_zero_iff_baseChangeChart (W : SmallEt
   have : T0Space (points B S hS V.subspace.toFunctor) := V.t0Space_points B S hS
   rw [coheight_eq_codimension_chartSchemeToPoints B S hS V.isClosedSubspace.1
     V.isIntegralSpace.2.1]
-  exact codimension_closureSingleton_eq_zero_iff _
+  exact TopologicalSpace.codimension_closureSingleton_eq_zero_iff _
 
 /-- **The pullbacks of the minimal primes of the local ring of `W ×_X V` are the primes of
 `A = 𝒪_{W, u}` over the generic point of `V`.** -/
@@ -250,3 +252,4 @@ theorem IntegralClosedSubspace.minimalPrimes_ker_stalkMap_baseChangeChartProj
 end AlgebraicGeometry.Space
 
 end
+end Stacks

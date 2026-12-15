@@ -34,6 +34,7 @@ Project, Tag 0BTP.
 * [Stacks Project, Tag 0BQN](https://stacks.math.columbia.edu/tag/0BQN)
 -/
 
+namespace Stacks
 @[expose] public section
 
 noncomputable section
@@ -43,13 +44,14 @@ open CategoryTheory CategoryTheory.Limits
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
-variable {X Y : Scheme.{u}}
+variable {X Y : AlgebraicGeometry.Scheme.{u}}
 
 /-- **Base change of finite étale covers along a surjective morphism is faithful.** Every point
 of the target is in the image, hence specializes into it, so
 `AlgebraicGeometry.faithful_finiteEtaleBaseChange_of_forall_exists_specializes` applies. -/
-theorem faithful_finiteEtaleBaseChange_of_surjective (f : X ⟶ Y) [Surjective f] :
+theorem faithful_finiteEtaleBaseChange_of_surjective (f : X ⟶ Y) [AlgebraicGeometry.Surjective f] :
     (finiteEtaleBaseChange f).Faithful :=
   faithful_finiteEtaleBaseChange_of_forall_exists_specializes f
     fun y ↦ ⟨y, f.surjective y, specializes_refl y⟩
@@ -63,7 +65,7 @@ A universal homeomorphism is surjective, which is all that faithfulness uses. -/
 @[stacks 0BQN "faithfulness of the base change functor `FÉt_Y ⥤ FÉt_X`"]
 theorem faithful_finiteEtaleBaseChange_of_universalHomeomorphism (f : X ⟶ Y)
     [UniversalHomeomorphism f] : (finiteEtaleBaseChange f).Faithful :=
-  have : Surjective f :=
+  have : AlgebraicGeometry.Surjective f :=
     ⟨(UniversalHomeomorphism.universally_isHomeomorph _ _ _ IsPullback.of_id_snd).surjective⟩
   faithful_finiteEtaleBaseChange_of_surjective f
 
@@ -72,3 +74,4 @@ end AlgebraicGeometry
 end
 
 end
+end Stacks

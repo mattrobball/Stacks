@@ -44,7 +44,8 @@ is Mathlib's `ExactPairing X Y`, which Mathlib phrases as `HasRightDual X`.
 
 @[expose] public section
 
-open CategoryTheory MonoidalCategory
+namespace Stacks
+open _root_.CategoryTheory MonoidalCategory
 
 namespace CategoryTheory.GradedCategory.TwistedKaroubi
 
@@ -90,3 +91,4 @@ noncomputable def rightRigidCategoryOfHasRightDualOfObj
   rightDual M := (nonempty_hasRightDual_of_ofObj M (h M.X)).some
 
 end CategoryTheory.GradedCategory.TwistedKaroubi
+end Stacks

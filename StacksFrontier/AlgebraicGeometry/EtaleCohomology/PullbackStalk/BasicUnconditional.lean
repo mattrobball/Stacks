@@ -25,13 +25,15 @@ declarations beside the ones there: over more general coefficient universes, or 
 are carried there as hypotheses discharged, together with the new results built on them.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.GrothendieckTopology
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.GrothendieckTopology
 
 universe u v w r
 
 namespace CategoryTheory.GrothendieckTopology.Point
+open scoped _root_.CategoryTheory.GrothendieckTopology.Point
 
 open Opposite
 
@@ -61,6 +63,7 @@ variable {C D : Type*} [Category* C] [Category* D]
 end CategoryTheory.GrothendieckTopology.Point
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- Pull a section over `V` back to an étale neighborhood `U` mapping to the base change
 of `V`. -/
@@ -98,7 +101,7 @@ public def smallEtalePullbackStalkIsoUniv (B : BigEtaleSite.{u})
   let p := geometricPointSitePoint B S.obj S.property (x.map (B.inclusion.map f))
   let q := geometricPointSitePoint B T.obj T.property x
   haveI : PreservesLimitsOfShape (Discrete PEmpty.{1}) u :=
-    Functor.preservesLimitsOfShape_pempty_of_isTerminal u
+    CategoryTheory.Functor.preservesLimitsOfShape_pempty_of_isTerminal u
       (SmallEtale.finalIsTerminal B S.obj S.property)
       ((SmallEtale.finalIsTerminal B S.obj S.property).isTerminalObj u)
   letI : HasFiniteLimits (SmallEtale B S.obj S.property) :=
@@ -109,7 +112,7 @@ public def smallEtalePullbackStalkIsoUniv (B : BigEtaleSite.{u})
   let eFiber : geometricPointFiber B S.obj S.property (x.map (B.inclusion.map f)) ≅
       u ⋙ geometricPointFiber B T.obj T.property x :=
     geometricPointFiberBaseChangeIso B f x
-  let eElements := CategoryOfElements.equivalenceOfNatIso
+  let eElements := CategoryTheory.CategoryOfElements.equivalenceOfNatIso
     (C := SmallEtale B S.obj S.property)
     (P := geometricPointFiber B S.obj S.property (x.map (B.inclusion.map f)))
     (Q := u ⋙ geometricPointFiber B T.obj T.property x) eFiber
@@ -128,7 +131,7 @@ public def smallEtalePullbackStalkIsoUniv (B : BigEtaleSite.{u})
   letI : HasColimitsOfShape
       (u ⋙ geometricPointFiber B T.obj T.property x).Elementsᵒᵖ (Type (max (u + 1) v)) :=
     hasColimitsOfShape_of_finallySmall _ (Type (max (u + 1) v))
-  let eStalk := CategoryOfElements.sheafColimIsoOfNatIsoGeneral.{_, _, _, max (u + 1) v} J eFiber
+  let eStalk := CategoryTheory.CategoryOfElements.sheafColimIsoOfNatIsoGeneral.{_, _, _, max (u + 1) v} J eFiber
   let eComap := q.sheafFiberComapIso u hcover (Type (max (u + 1) v))
   change (u.sheafPullback (Type (max (u + 1) v)) J K ⋙ q.sheafFiber) ≅ p.sheafFiber
   exact eComap.symm ≪≫ eStalk.symm
@@ -162,7 +165,7 @@ public theorem smallEtalePullbackStalkIso_germ_univ (B : BigEtaleSite.{u})
   let p := geometricPointSitePoint B S.obj S.property (x.map (B.inclusion.map f))
   let q := geometricPointSitePoint B T.obj T.property x
   have : PreservesLimitsOfShape (Discrete PEmpty.{1}) u :=
-    Functor.preservesLimitsOfShape_pempty_of_isTerminal u
+    CategoryTheory.Functor.preservesLimitsOfShape_pempty_of_isTerminal u
       (SmallEtale.finalIsTerminal B S.obj S.property)
       ((SmallEtale.finalIsTerminal B S.obj S.property).isTerminalObj u)
   have : HasFiniteLimits (SmallEtale B S.obj S.property) :=
@@ -171,7 +174,7 @@ public theorem smallEtalePullbackStalkIso_germ_univ (B : BigEtaleSite.{u})
   have : RepresentablyFlat u := flat_of_preservesFiniteLimits u
   let hcover : CoverPreserving J K u := CoverPreserving.of_isContinuous u J K
   let eFiber : p.fiber ≅ u ⋙ q.fiber := geometricPointFiberBaseChangeIso B f x
-  let eElements := CategoryOfElements.equivalenceOfNatIso eFiber
+  let eElements := CategoryTheory.CategoryOfElements.equivalenceOfNatIso eFiber
   have : InitiallySmall.{u} (u ⋙ q.fiber).Elements := by
     have hModel : Functor.Initial (fromInitialModel.{u} p.fiber.Elements) := inferInstance
     have hEquiv : eElements.functor.IsEquivalence := eElements.isEquivalence_functor
@@ -183,7 +186,7 @@ public theorem smallEtalePullbackStalkIso_germ_univ (B : BigEtaleSite.{u})
   have : HasColimitsOfShape (u ⋙ q.fiber).Elementsᵒᵖ (Type (max (u + 1) v)) :=
     hasColimitsOfShape_of_finallySmall _ (Type (max (u + 1) v))
   let eComap := q.sheafFiberComapIso u hcover (Type (max (u + 1) v))
-  let eStalk := CategoryOfElements.sheafColimIsoOfNatIsoGeneral.{_, _, _, max (u + 1) v} J eFiber
+  let eStalk := CategoryTheory.CategoryOfElements.sheafColimIsoOfNatIsoGeneral.{_, _, _, max (u + 1) v} J eFiber
   change ((eComap.symm ≪≫ eStalk.symm).hom.app F)
       (colimit.ι ((Functor.Elements.π q.fiber).op ⋙
         ((u.sheafPullback (Type (max (u + 1) v)) J K).obj F).obj)
@@ -203,8 +206,8 @@ public theorem smallEtalePullbackStalkIso_germ_univ (B : BigEtaleSite.{u})
   let G := (u.sheafPullback (Type (max (u + 1) v)) J K).obj F
   let η := ((u.sheafAdjunctionContinuous (Type (max (u + 1) v)) J K).unit.app F).hom.app
     (Opposite.op V.obj)
-  have hstalk := CategoryOfElements.ι_sheafColimIsoOfNatIso_hom_general J eFiber F V
-  have hcomap := Point.toSheafFiber_sheafFiberComapIso_hom q u hcover F V.obj
+  have hstalk := CategoryTheory.CategoryOfElements.ι_sheafColimIsoOfNatIso_hom_general J eFiber F V
+  have hcomap := CategoryTheory.GrothendieckTopology.Point.toSheafFiber_sheafFiberComapIso_hom q u hcover F V.obj
     (eFiber.hom.app V.obj V.val)
   have hw := q.toPresheafFiber_w a U.val G.obj
   rw [hpoint] at hw
@@ -228,3 +231,4 @@ public theorem smallEtalePullbackStalkIso_germ_univ (B : BigEtaleSite.{u})
 end AlgebraicGeometry
 
 end
+end Stacks

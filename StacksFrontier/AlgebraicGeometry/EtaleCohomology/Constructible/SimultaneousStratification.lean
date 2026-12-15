@@ -55,13 +55,15 @@ statement rather than a weakened theorem.
 * [Stacks Project, Tag 093R](https://stacks.math.columbia.edu/tag/093R)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u w v
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 variable (B : BigEtaleSite.{u}) {D : Type w} [Category.{v} D]
   [∀ (S T : B.Scheme) (f : T ⟶ S),
@@ -77,7 +79,7 @@ public theorem exists_stratification_isStratifiedSheaf_pair (X : B.Scheme)
     (P : ∀ T : B.Scheme, Sheaf (SmallEtale.topology B T.obj T.property) D → Prop)
     (hPIso : ∀ (T : B.Scheme) {F G : Sheaf (SmallEtale.topology B T.obj T.property) D},
       (F ≅ G) → P T F → P T G)
-    (hPImmersion : ∀ (T T' : B.Scheme) (g : T' ⟶ T), IsImmersion (B.inclusion.map g) →
+    (hPImmersion : ∀ (T T' : B.Scheme) (g : T' ⟶ T), AlgebraicGeometry.IsImmersion (B.inclusion.map g) →
       ∀ G : Sheaf (SmallEtale.topology B T.obj T.property) D, P T G →
         P T' (((smallEtaleBaseChange B g).sheafPullback D
           (SmallEtale.topology B T.obj T.property)
@@ -107,3 +109,4 @@ public theorem exists_stratification_isStratifiedSheaf_pair (X : B.Scheme)
 end AlgebraicGeometry
 
 end
+end Stacks

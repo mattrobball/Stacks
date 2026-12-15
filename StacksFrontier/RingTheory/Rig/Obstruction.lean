@@ -61,11 +61,13 @@ that the difference of representatives lies in `J²`.
 * [Stacks Project, Tag 0ALN](https://stacks.math.columbia.edu/tag/0ALN)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Algebra.Extension
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Algebra.Extension
 
 namespace Algebra.Extension
+open scoped _root_.Algebra
 
 /-- The class of `r • x` in the conormal module of an extension is the image of the class of
 `x` under the scalar `r` viewed in the quotient algebra. -/
@@ -155,7 +157,7 @@ hypothesis read through the cokernel description. -/
 public theorem exists_linearMap_comp_differential_eq_smul
     (K : CompletedNaiveCotangentComplex P) (b : B.carrier)
     (hExt : ∀ (N : ModuleCat.{max u v} B.carrier)
-      (ξ : DerivedCategory.Ext (DerivedCategory.Q.obj K.cochainComplex)
+      (ξ : CategoryTheory.DerivedCategory.Ext (DerivedCategory.Q.obj K.cochainComplex)
         ((DerivedCategory.singleFunctor (ModuleCat.{max u v} B.carrier) 0).obj N) 1),
       b • ξ = 0) :
     ∃ H : (Fin P.variableCount → B.carrier) →ₗ[B.carrier] P.extension.Cotangent,
@@ -166,7 +168,7 @@ public theorem exists_linearMap_comp_differential_eq_smul
   have hproj : Module.Projective B.carrier (K.cochainComplex.X 0) := by
     have := h3; infer_instance
   have hAnn : ∀ (N : ModuleCat.{max u v} B.carrier) (x : B.carrier), x ∈ Ideal.span {b} →
-      ∀ ξ : DerivedCategory.Ext (DerivedCategory.Q.obj K.cochainComplex)
+      ∀ ξ : CategoryTheory.DerivedCategory.Ext (DerivedCategory.Q.obj K.cochainComplex)
         ((DerivedCategory.singleFunctor (ModuleCat.{max u v} B.carrier) 0).obj N) 1,
         x • ξ = 0 := by
     intro N x hx ξ
@@ -246,7 +248,7 @@ public theorem exists_conormal_cramer_relation_of_ext_annihilated
     (K : CompletedNaiveCotangentComplex P) (b : B.carrier)
     (β : P.completedPolynomialRing) (hβ : P.toAlgHom β = b)
     (hExt : ∀ (N : ModuleCat.{max u v} B.carrier)
-      (ξ : DerivedCategory.Ext (DerivedCategory.Q.obj K.cochainComplex)
+      (ξ : CategoryTheory.DerivedCategory.Ext (DerivedCategory.Q.obj K.cochainComplex)
         ((DerivedCategory.singleFunctor (ModuleCat.{max u v} B.carrier) 0).obj N) 1),
       b • ξ = 0) :
     ∃ γ : Fin P.variableCount → P.completedPolynomialRing,
@@ -260,3 +262,4 @@ end Retraction
 end Rig
 
 end
+end Stacks

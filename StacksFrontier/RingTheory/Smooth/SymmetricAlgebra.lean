@@ -53,6 +53,7 @@ while the smoothness criterion works with `Function` open, and opening both at o
 
 @[expose] public section
 
+namespace Stacks
 section CotangentComplex
 
 open TensorProduct Module
@@ -667,3 +668,4 @@ theorem symmetricAlgebra_smooth_iff_finite_projective
         finitePresentation := symmetricAlgebra_finitePresentation_of_finite_projective A M }
 
 end Smooth
+end Stacks

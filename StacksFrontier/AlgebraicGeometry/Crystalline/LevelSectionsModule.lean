@@ -76,6 +76,7 @@ section rings to be `D/(p)^{N + e}`, and it remains a carried field of
 * [Stacks Project, Tag 07JN](https://stacks.math.columbia.edu/tag/07JN)
 -/
 
+namespace Stacks
 attribute [local instance high]
   CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
   CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
@@ -85,7 +86,7 @@ attribute [local instance high]
 
 @[expose] public section
 
-open CategoryTheory Opposite AlgebraicGeometry
+open _root_.CategoryTheory Opposite _root_.AlgebraicGeometry
 
 universe u
 
@@ -279,3 +280,5 @@ theorem exists_levelSectionsLimit_val_eq
 end Surjective
 
 end Crystalline.GlobalCrystallineSituation.SmallSite
+end
+end Stacks

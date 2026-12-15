@@ -48,13 +48,15 @@ results of Stacks 06W6 are obtained from it by substituting the fibre equation o
 the datum of the choice of pullbacks.
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory Opposite
+open _root_.CategoryTheory Opposite
 
 universe u₁ u₂ u₃ v₁ v₂ v₃ w
 
 namespace CategoryTheory.Functor
+open scoped _root_.CategoryTheory.Functor
 
 variable {𝒞 : Type u₁} [Category.{v₁} 𝒞] {𝒴 : Type u₃} [Category.{v₃} 𝒴]
 
@@ -82,29 +84,30 @@ variable {p𝒴 : 𝒴 ⥤ 𝒞}
 /-- The cartesian slice datum of an object `Y` of `𝒴` determined by a choice of pullbacks: its
 1-morphism is `CategoryTheory.Functor.ChoiceOfPullbacks.sliceFunctor` at the tautological element
 of the fibre over `p𝒴(Y)`, and its cone is the family of chosen cartesian lifts. -/
-noncomputable def sliceDatum (c : p𝒴.ChoiceOfPullbacks) (Y : 𝒴) :
-    p𝒴.CartesianSliceDatum Y where
-  sliceMor := c.sliceFunctor (Fiber.mk (rfl : p𝒴.obj Y = p𝒴.obj Y))
-  cone W := c.map W.hom (Fiber.mk (rfl : p𝒴.obj Y = p𝒴.obj Y))
+noncomputable def sliceDatum (c : (ChoiceOfPullbacks p𝒴)) (Y : 𝒴) :
+    (Functor.CartesianSliceDatum p𝒴 Y) where
+  sliceMor := c.sliceFunctor (Functor.Fiber.mk (rfl : p𝒴.obj Y = p𝒴.obj Y))
+  cone W := c.map W.hom (Functor.Fiber.mk (rfl : p𝒴.obj Y = p𝒴.obj Y))
   cone_naturality h := c.sliceFunctor_map_fac _ h
   cone_isStronglyCartesian W := c.isStronglyCartesian W.hom _
   sliceMor_map_isHomLift h := c.sliceFunctor_map_isHomLift _ h
 
 /-- The 1-morphism of `sliceDatum c Y` is the slice functor of `c` at `Y`. -/
 @[simp]
-lemma sliceDatum_sliceMor (c : p𝒴.ChoiceOfPullbacks) (Y : 𝒴) :
-    (c.sliceDatum Y).sliceMor = c.sliceFunctor (Fiber.mk (rfl : p𝒴.obj Y = p𝒴.obj Y)) := rfl
+lemma sliceDatum_sliceMor (c : (ChoiceOfPullbacks p𝒴)) (Y : 𝒴) :
+    (c.sliceDatum Y).sliceMor = c.sliceFunctor (Functor.Fiber.mk (rfl : p𝒴.obj Y = p𝒴.obj Y)) := rfl
 
 /-- The component of the cone of `sliceDatum c Y` at `W` is the chosen pullback along `W.hom`. -/
 @[simp]
-lemma sliceDatum_cone (c : p𝒴.ChoiceOfPullbacks) (Y : 𝒴) (W : Over (p𝒴.obj Y)) :
-    (c.sliceDatum Y).cone W = c.map W.hom (Fiber.mk (rfl : p𝒴.obj Y = p𝒴.obj Y)) := rfl
+lemma sliceDatum_cone (c : (ChoiceOfPullbacks p𝒴)) (Y : 𝒴) (W : Over (p𝒴.obj Y)) :
+    (c.sliceDatum Y).cone W = c.map W.hom (Functor.Fiber.mk (rfl : p𝒴.obj Y = p𝒴.obj Y)) := rfl
 
 end ChoiceOfPullbacks
 
 end CategoryTheory.Functor
 
 namespace CategoryTheory.Presheaf
+open scoped _root_.CategoryTheory.Presheaf
 
 variable {𝒞 : Type u₁} [Category.{v₁} 𝒞]
 variable {𝒳 : Type u₂} [Category.{v₂} 𝒳]
@@ -114,7 +117,7 @@ variable {𝒴 : Type u₃} [Category.{v₃} 𝒴]
 two-fibre product commutes with the arrows to `Y`. -/
 lemma pushforwardIndexFunctor_w
     (p𝒳 : 𝒳 ⥤ 𝒞) (p𝒴 : 𝒴 ⥤ 𝒞) (f : 𝒳 ⥤ 𝒴)
-    {Y : 𝒴} (D : p𝒴.CartesianSliceDatum Y)
+    {Y : 𝒴} (D : (Functor.CartesianSliceDatum p𝒴 Y))
     {P Q : TwoFibreProductOver (Over.forget (p𝒴.obj Y)) p𝒳 p𝒴 D.sliceMor f}
     (φ : P ⟶ Q) :
     f.map φ.b ≫ (Q.iso.inv ≫ D.cone Q.x) = P.iso.inv ≫ D.cone P.x := by
@@ -133,7 +136,7 @@ lemma pushforwardIndexFunctor_w
 an object is sent to its comparison arrow `P.y ⟶ Y`. -/
 noncomputable def pushforwardIndexFunctor
     (p𝒳 : 𝒳 ⥤ 𝒞) (p𝒴 : 𝒴 ⥤ 𝒞) (f : 𝒳 ⥤ 𝒴)
-    {Y : 𝒴} (D : p𝒴.CartesianSliceDatum Y) :
+    {Y : 𝒴} (D : (Functor.CartesianSliceDatum p𝒴 Y)) :
     TwoFibreProductOver (Over.forget (p𝒴.obj Y)) p𝒳 p𝒴 D.sliceMor f ⥤
       CostructuredArrow f Y where
   obj P := CostructuredArrow.mk (P.iso.inv ≫ D.cone P.x)
@@ -150,8 +153,8 @@ its slice component is the structure morphism of `Z`, and the comparison isomorp
 the universal property of the chosen cartesian lift together with groupoidness of the fibres. -/
 noncomputable def pushforwardIndexInverseObj
     (p𝒳 : 𝒳 ⥤ 𝒞) (p𝒴 : 𝒴 ⥤ 𝒞) (f : 𝒳 ⥤ 𝒴)
-    {Y : 𝒴} (D : p𝒴.CartesianSliceDatum Y)
-    (h𝒴 : p𝒴.IsFiberedInGroupoids) (hf : f ⋙ p𝒴 = p𝒳)
+    {Y : 𝒴} (D : (Functor.CartesianSliceDatum p𝒴 Y))
+    (h𝒴 : (Functor.IsFiberedInGroupoids p𝒴)) (hf : f ⋙ p𝒴 = p𝒳)
     (Z : CostructuredArrow f Y) :
     TwoFibreProductOver (Over.forget (p𝒴.obj Y)) p𝒳 p𝒴 D.sliceMor f := by
   let W₀ : Over (p𝒴.obj Y) := Over.mk (p𝒴.map Z.hom)
@@ -173,7 +176,7 @@ noncomputable def pushforwardIndexInverseObj
 the arrow the index functor produces. -/
 lemma pushforwardIndexCone_isHomLift
     (p𝒳 : 𝒳 ⥤ 𝒞) (p𝒴 : 𝒴 ⥤ 𝒞) (f : 𝒳 ⥤ 𝒴)
-    {Y : 𝒴} (D : p𝒴.CartesianSliceDatum Y)
+    {Y : 𝒴} (D : (Functor.CartesianSliceDatum p𝒴 Y))
     (P : TwoFibreProductOver (Over.forget (p𝒴.obj Y)) p𝒳 p𝒴 D.sliceMor f) :
     p𝒴.IsHomLift P.x.hom (P.iso.inv ≫ D.cone P.x) := by
   have hver : p𝒴.IsHomLift (𝟙 P.base) P.iso.hom := P.vertical
@@ -185,7 +188,7 @@ lemma pushforwardIndexCone_isHomLift
 comparison square as soon as it is compatible with the cone. -/
 lemma pushforwardIndexSliceMor_map_comp_iso_hom
     (p𝒳 : 𝒳 ⥤ 𝒞) (p𝒴 : 𝒴 ⥤ 𝒞) (f : 𝒳 ⥤ 𝒴)
-    {Y : 𝒴} (D : p𝒴.CartesianSliceDatum Y)
+    {Y : 𝒴} (D : (Functor.CartesianSliceDatum p𝒴 Y))
     {P Q : TwoFibreProductOver (Over.forget (p𝒴.obj Y)) p𝒳 p𝒴 D.sliceMor f}
     (a : P.x ⟶ Q.x) (b : P.y ⟶ Q.y)
     (hb : p𝒴.IsHomLift a.left (f.map b))
@@ -222,8 +225,8 @@ lemma pushforwardIndexSliceMor_map_comp_iso_hom
 section Inverse
 
 variable (p𝒳 : 𝒳 ⥤ 𝒞) (p𝒴 : 𝒴 ⥤ 𝒞) (f : 𝒳 ⥤ 𝒴)
-  {Y : 𝒴} (D : p𝒴.CartesianSliceDatum Y)
-  (h𝒴 : p𝒴.IsFiberedInGroupoids) (hf : f ⋙ p𝒴 = p𝒳)
+  {Y : 𝒴} (D : (Functor.CartesianSliceDatum p𝒴 Y))
+  (h𝒴 : (Functor.IsFiberedInGroupoids p𝒴)) (hf : f ⋙ p𝒴 = p𝒳)
 
 /-- The slice component of `pushforwardIndexInverseObj` is the structure morphism of `Z`. -/
 @[simp]
@@ -336,8 +339,8 @@ end Inverse
 section Unit
 
 variable (p𝒳 : 𝒳 ⥤ 𝒞) (p𝒴 : 𝒴 ⥤ 𝒞) (f : 𝒳 ⥤ 𝒴)
-  {Y : 𝒴} (D : p𝒴.CartesianSliceDatum Y)
-  (h𝒴 : p𝒴.IsFiberedInGroupoids) (hf : f ⋙ p𝒴 = p𝒳)
+  {Y : 𝒴} (D : (Functor.CartesianSliceDatum p𝒴 Y))
+  (h𝒴 : (Functor.IsFiberedInGroupoids p𝒴)) (hf : f ⋙ p𝒴 = p𝒳)
 
 /-- The source of the arrow `pushforwardIndexFunctor` attaches to `P` is `P.y`. -/
 @[simp]
@@ -465,8 +468,8 @@ end Unit
 the sections of the restriction of `ℱ` to the two-fibre product. -/
 noncomputable def pushforwardIndexSectionsEquiv
     (p𝒳 : 𝒳 ⥤ 𝒞) (p𝒴 : 𝒴 ⥤ 𝒞) (f : 𝒳 ⥤ 𝒴)
-    {Y : 𝒴} (D : p𝒴.CartesianSliceDatum Y)
-    (h𝒴 : p𝒴.IsFiberedInGroupoids) (hf : f ⋙ p𝒴 = p𝒳) (ℱ : 𝒳ᵒᵖ ⥤ Type w) :
+    {Y : 𝒴} (D : (Functor.CartesianSliceDatum p𝒴 Y))
+    (h𝒴 : (Functor.IsFiberedInGroupoids p𝒴)) (hf : f ⋙ p𝒴 = p𝒳) (ℱ : 𝒳ᵒᵖ ⥤ Type w) :
     ((CostructuredArrow.proj f Y).op ⋙ ℱ).sections ≃
       ((TwoFibreProductOver.snd (Over.forget (p𝒴.obj Y)) p𝒳 p𝒴
         D.sliceMor f).op ⋙ ℱ).sections where
@@ -610,8 +613,8 @@ The projection from the two-fibre product to `𝒳` pulls the presheaf back by
 restriction; its global sections compute the right Kan extension at `y`. -/
 noncomputable def pushforwardSectionsEquivAux
     (p𝒳 : 𝒳 ⥤ 𝒞) (p𝒴 : 𝒴 ⥤ 𝒞) (f : 𝒳 ⥤ 𝒴)
-    (h𝒴 : p𝒴.IsFiberedInGroupoids) (hf : f ⋙ p𝒴 = p𝒳)
-    {Y : 𝒴} (D : p𝒴.CartesianSliceDatum Y) (ℱ : 𝒳ᵒᵖ ⥤ Type w)
+    (h𝒴 : (Functor.IsFiberedInGroupoids p𝒴)) (hf : f ⋙ p𝒴 = p𝒳)
+    {Y : 𝒴} (D : (Functor.CartesianSliceDatum p𝒴 Y)) (ℱ : 𝒳ᵒᵖ ⥤ Type w)
     [∀ (G : 𝒳ᵒᵖ ⥤ Type w), f.op.HasPointwiseRightKanExtension G] :
     (f.op.ran.obj ℱ).obj (op Y) ≃
       Presheaf.globalSections
@@ -629,8 +632,8 @@ section is obtained by restricting along the comparison arrow to `Y` and then
 applying the counit of the right Kan extension. -/
 lemma pushforwardSectionsEquivAux_apply
     (p𝒳 : 𝒳 ⥤ 𝒞) (p𝒴 : 𝒴 ⥤ 𝒞) (f : 𝒳 ⥤ 𝒴)
-    (h𝒴 : p𝒴.IsFiberedInGroupoids) (hf : f ⋙ p𝒴 = p𝒳)
-    {Y : 𝒴} (D : p𝒴.CartesianSliceDatum Y) (ℱ : 𝒳ᵒᵖ ⥤ Type w)
+    (h𝒴 : (Functor.IsFiberedInGroupoids p𝒴)) (hf : f ⋙ p𝒴 = p𝒳)
+    {Y : 𝒴} (D : (Functor.CartesianSliceDatum p𝒴 Y)) (ℱ : 𝒳ᵒᵖ ⥤ Type w)
     [∀ (G : 𝒳ᵒᵖ ⥤ Type w), f.op.HasPointwiseRightKanExtension G]
     (s : (f.op.ran.obj ℱ).obj (op Y))
     (P : TwoFibreProductOver (Over.forget (p𝒴.obj Y)) p𝒳 p𝒴 D.sliceMor f) :
@@ -657,8 +660,8 @@ lemma pushforwardSectionsEquivAux_apply
 /-- The pushforward identification commutes with maps of presheaves. -/
 lemma pushforwardSectionsEquivAux_naturality
     (p𝒳 : 𝒳 ⥤ 𝒞) (p𝒴 : 𝒴 ⥤ 𝒞) (f : 𝒳 ⥤ 𝒴)
-    (h𝒴 : p𝒴.IsFiberedInGroupoids) (hf : f ⋙ p𝒴 = p𝒳)
-    {Y : 𝒴} (D : p𝒴.CartesianSliceDatum Y) (ℱ 𝒢 : 𝒳ᵒᵖ ⥤ Type w)
+    (h𝒴 : (Functor.IsFiberedInGroupoids p𝒴)) (hf : f ⋙ p𝒴 = p𝒳)
+    {Y : 𝒴} (D : (Functor.CartesianSliceDatum p𝒴 Y)) (ℱ 𝒢 : 𝒳ᵒᵖ ⥤ Type w)
     [∀ (G : 𝒳ᵒᵖ ⥤ Type w), f.op.HasPointwiseRightKanExtension G]
     (η : ℱ ⟶ 𝒢) (s : (f.op.ran.obj ℱ).obj (op Y)) :
     pushforwardSectionsEquivAux p𝒳 p𝒴 f h𝒴 hf D 𝒢
@@ -704,8 +707,8 @@ restriction; its global sections compute the right Kan extension at `y`. -/
 @[stacks 06W6 "canonical identification"]
 public noncomputable def pushforwardSectionsEquiv
     (p𝒳 : 𝒳 ⥤ 𝒞) (p𝒴 : 𝒴 ⥤ 𝒞) (f : 𝒳 ⥤ 𝒴)
-    (h𝒴 : p𝒴.IsFiberedInGroupoids)
-    (hf : f ⋙ p𝒴 = p𝒳) (c : p𝒴.ChoiceOfPullbacks)
+    (h𝒴 : (Functor.IsFiberedInGroupoids p𝒴))
+    (hf : f ⋙ p𝒴 = p𝒳) (c : (Functor.ChoiceOfPullbacks p𝒴))
     {V : 𝒞} (y : p𝒴.Fiber V) (ℱ : 𝒳ᵒᵖ ⥤ Type w)
     [∀ (G : 𝒳ᵒᵖ ⥤ Type w), f.op.HasPointwiseRightKanExtension G] :
     (f.op.ran.obj ℱ).obj (op y.val) ≃
@@ -720,8 +723,8 @@ applying the counit of the right Kan extension. -/
 @[stacks 06W6 "componentwise characterization by the right Kan counit"]
 public theorem pushforwardSectionsEquiv_apply
     (p𝒳 : 𝒳 ⥤ 𝒞) (p𝒴 : 𝒴 ⥤ 𝒞) (f : 𝒳 ⥤ 𝒴)
-    (h𝒴 : p𝒴.IsFiberedInGroupoids)
-    (hf : f ⋙ p𝒴 = p𝒳) (c : p𝒴.ChoiceOfPullbacks)
+    (h𝒴 : (Functor.IsFiberedInGroupoids p𝒴))
+    (hf : f ⋙ p𝒴 = p𝒳) (c : (Functor.ChoiceOfPullbacks p𝒴))
     {V : 𝒞} (y : p𝒴.Fiber V) (ℱ : 𝒳ᵒᵖ ⥤ Type w)
     [∀ (G : 𝒳ᵒᵖ ⥤ Type w), f.op.HasPointwiseRightKanExtension G]
     (s : (f.op.ran.obj ℱ).obj (op y.val))
@@ -738,8 +741,8 @@ public theorem pushforwardSectionsEquiv_apply
 @[stacks 06W6 "naturality in the presheaf"]
 public theorem pushforwardSectionsEquiv_naturality
     (p𝒳 : 𝒳 ⥤ 𝒞) (p𝒴 : 𝒴 ⥤ 𝒞) (f : 𝒳 ⥤ 𝒴)
-    (h𝒴 : p𝒴.IsFiberedInGroupoids)
-    (hf : f ⋙ p𝒴 = p𝒳) (c : p𝒴.ChoiceOfPullbacks)
+    (h𝒴 : (Functor.IsFiberedInGroupoids p𝒴))
+    (hf : f ⋙ p𝒴 = p𝒳) (c : (Functor.ChoiceOfPullbacks p𝒴))
     {V : 𝒞} (y : p𝒴.Fiber V) (ℱ 𝒢 : 𝒳ᵒᵖ ⥤ Type w)
     [∀ (G : 𝒳ᵒᵖ ⥤ Type w), f.op.HasPointwiseRightKanExtension G]
     (η : ℱ ⟶ 𝒢) (s : (f.op.ran.obj ℱ).obj (op y.val)) :
@@ -753,3 +756,4 @@ public theorem pushforwardSectionsEquiv_naturality
 end CategoryTheory.Presheaf
 
 end
+end Stacks

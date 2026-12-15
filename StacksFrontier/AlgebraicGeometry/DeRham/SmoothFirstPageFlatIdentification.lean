@@ -43,20 +43,20 @@ conclusion (4) of [Stacks, Tag 0FML] and a change of coefficients.
 -/
 
 attribute [local instance high]
-  CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
-  CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
+  Stacks.CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
+  Stacks.CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
 
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits TopologicalSpace AlgebraicGeometry
-open RingedSpaceModuleAdjunction
+open _root_.Stacks.RingedSpaceModuleAdjunction
 open Stacks.Cohomology.DerivedAdjunctionOnRingedSpaces
 open Stacks.Cohomology.FilteredComplex (higherDirectImage)
 
 universe u
 
 attribute [local instance 2000] HasDerivedCategory.standard
-attribute [local implicit_reducible] structureSheafRing
+attribute [local implicit_reducible] Stacks.structureSheafRing
   Stacks.SheafOfModules.Tensor.ringSheaf
 
 namespace Stacks.DeRhamSmooth
@@ -163,7 +163,7 @@ sequence of the cohomology functors (`Functor.shiftSequenceCommShiftIso`). -/
 def coefficientFirstPageShiftMap (k : ℕ) (q : ℤ) (M : Modules Y.toRingedSpace) :
     (coefficientFirstPageFlat f g q).obj M ⟶ (coefficientFirstPageSource f g k q).obj M :=
   coefficientFirstPageMapZero f g hflat q M ≫
-    (Functor.shiftSequenceCommShiftIso (coefficientDerivedDirectImage f g)
+    (CategoryTheory.Functor.shiftSequenceCommShiftIso (coefficientDerivedDirectImage f g)
       (DerivedCategory.homologyFunctor _ 0) ((coefficientTargetTensor f).obj M) (-(k : ℤ)) q
       ((k : ℤ) + q) (by omega)).hom
 
@@ -172,7 +172,7 @@ def coefficientFirstPageShiftIso (k : ℕ) (q : ℤ) (M : Modules Y.toRingedSpac
     (hM : M.IsQuasicoherent) :
     (coefficientFirstPageFlat f g q).obj M ≅ (coefficientFirstPageSource f g k q).obj M :=
   coefficientFirstPageIsoZero f g hflat q M hM ≪≫
-    Functor.shiftSequenceCommShiftIso (coefficientDerivedDirectImage f g)
+    CategoryTheory.Functor.shiftSequenceCommShiftIso (coefficientDerivedDirectImage f g)
       (DerivedCategory.homologyFunctor _ 0) ((coefficientTargetTensor f).obj M) (-(k : ℤ)) q
       ((k : ℤ) + q) (by omega)
 
@@ -193,7 +193,7 @@ theorem coefficientFirstPageShiftMap_naturality (k : ℕ) (q : ℤ) {M M' : Modu
   dsimp only [coefficientFirstPageShiftMap]
   exact (Category.assoc _ _ _).symm.trans ((congrArg (· ≫ _)
     (coefficientFirstPageMapZero_naturality f g hflat q φ)).trans ((Category.assoc _ _ _).trans
-    ((congrArg (_ ≫ ·) (Functor.shiftSequenceCommShiftIso_hom_naturality
+    ((congrArg (_ ≫ ·) (CategoryTheory.Functor.shiftSequenceCommShiftIso_hom_naturality
       (coefficientDerivedDirectImage f g) (DerivedCategory.homologyFunctor _ 0)
       ((coefficientTargetTensor f).map φ) (-(k : ℤ)) q ((k : ℤ) + q) (by omega))).trans
       (Category.assoc _ _ _).symm)))

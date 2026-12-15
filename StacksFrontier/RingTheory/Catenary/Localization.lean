@@ -49,7 +49,8 @@ for `Ring.IsUniversallyCatenary` as well.
 
 @[expose] public section
 
-open TopologicalSpace
+namespace Stacks
+open _root_.TopologicalSpace
 
 universe u
 
@@ -80,6 +81,7 @@ theorem AlgebraicGeometry.catenaryOrder_of_catenarySpace {X : Type*} [Topologica
 end Catenary
 
 namespace Ring
+open scoped _root_.Ring
 
 /-- A catenary ring has catenary poset of primes: the two conditions differ only in that
 `Ring.IsCatenary` presents a saturated chain as an `LTSeries` all of whose steps cover, and
@@ -117,7 +119,7 @@ theorem isCatenary_iff_isCatenarySpace_primeSpectrum {R : Type u} [CommRing R] :
 the universe of the base ring, and catenarity of such an algebra is catenarity of its
 spectrum. -/
 theorem isUniversallyCatenary_iff_isUniversallyCatenary {R : Type u} [CommRing R] :
-    IsUniversallyCatenary R ↔ _root_.IsUniversallyCatenary R := by
+    IsUniversallyCatenary R ↔ Stacks.IsUniversallyCatenary R := by
   refine ⟨fun h C _ _ hC => ?_, fun h C _ _ _ =>
     isCatenary_iff_isCatenarySpace_primeSpectrum.mpr (h C ‹Algebra.FiniteType R C›)⟩
   have : Algebra.FiniteType R C := hC
@@ -127,7 +129,7 @@ theorem isUniversallyCatenary_iff_isUniversallyCatenary {R : Type u} [CommRing R
 topological predicate `IsUniversallyCatenary`. -/
 theorem isUniversallyCatenaryNoetherian_iff_isNoetherianRing_and_isUniversallyCatenary
     {R : Type u} [CommRing R] :
-    IsUniversallyCatenaryNoetherian R ↔ IsNoetherianRing R ∧ _root_.IsUniversallyCatenary R :=
+    IsUniversallyCatenaryNoetherian R ↔ IsNoetherianRing R ∧ Stacks.IsUniversallyCatenary R :=
   and_congr_right fun _ => isUniversallyCatenary_iff_isUniversallyCatenary
 
 /-- A localization of a Noetherian universally catenary ring is universally catenary, for the
@@ -155,3 +157,4 @@ theorem isCatenary_and_isUniversallyCatenary_of_isLocalization {R : Type u} [Com
   exact ⟨this, hU.localization S A⟩
 
 end Ring
+end Stacks

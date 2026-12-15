@@ -160,7 +160,7 @@ theorem isIso_of_forall_isIso_pullback_map {X : Scheme.{u}} {ι : Type u} {V : �
     (NatIso.isIso_map_iff (pullbackForgetIso m (j a)) φ).1 h₁
   exact (NatIso.isIso_map_iff (Adjunction.leftAdjointUniq (smallEtaleAdjunctionAb (j a))
     (etaleAbelianInverseImageDirectImageAdj.{u, 0} (j a))) _).1
-    (((smallEtalePullbackAb (j a)).isIso_mapDerivedCategory_map_iff _).1 h₂ n)
+    (((CategoryTheory.Functor.isIso_mapDerivedCategory_map_iff (smallEtalePullbackAb (j a)) _)).1 h₂ n)
 
 /-- A morphism is invertible iff its image under a commuting square with invertible horizontal
 sides is. -/

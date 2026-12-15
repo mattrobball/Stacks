@@ -77,7 +77,7 @@ is a hypothesis of the two `symbolValue` statements below; it is built from the 
 
 @[expose] public section
 
-open IsLocalRing AlgebraicGeometry
+open IsLocalRing _root_.Stacks.AlgebraicGeometry
 
 universe u v w
 
@@ -238,7 +238,7 @@ symbols on the local rings of `C`, and the hypotheses of Stacks 0EAT for `A ⊆ 
 maximal ideals of `B` are all hypotheses here. Stacks 0EAR itself, with every one of them built
 from the preparations, is
 `AlgebraicGeometry.TameSymbolPreparation.symbolValue_eq_of_preparations`. -/
-theorem symbolValue_eq_normPushforward
+theorem _root_.Stacks.AlgebraicGeometry.TameSymbolPreparation.symbolValue_eq_normPushforward
     {B : Type v} [CommRing B] [Algebra A B] [Algebra B C] [IsScalarTower A B C]
     [Module.Finite B C] [Fintype (MaximalSpectrum B)]
     [∀ q : MaximalSpectrum B, IsNoetherianRing (Localization.AtPrime q.asIdeal)]
@@ -271,7 +271,7 @@ theorem symbolValue_eq_normPushforward
           (Localization (Algebra.algebraMapSubmonoid C q.asIdeal.primeCompl))) ≤
         LinearMap.range (Algebra.linearMap (Localization.AtPrime q.asIdeal)
           (Localization (Algebra.algebraMapSubmonoid C q.asIdeal.primeCompl))))
-    (P : TameSymbolPreparation a B) (i j : Fin r)
+    (P : Stacks.AlgebraicGeometry.TameSymbolPreparation a B) (i j : Fin r)
     (x y : nonZeroDivisors A) (hx : (x : A) = a i) (hy : (y : A) = a j) :
     P.symbolValue i j = normPushforward hC symb hinj hquot x y := by
   have : ∀ q : MaximalSpectrum B,
@@ -314,7 +314,7 @@ one input taken as a hypothesis; the source gets it from the glueing of Stacks 0
 This is therefore a conditional step of Stacks 0EAR and not Stacks 0EAR: the refinement and the
 localized hypotheses are assumed here. Stacks 0EAR itself is this statement with all of them
 discharged, `AlgebraicGeometry.TameSymbolPreparation.symbolValue_eq_of_preparations`. -/
-theorem symbolValue_eq_of_common_refinement [Finite (MaximalSpectrum C)]
+theorem _root_.Stacks.AlgebraicGeometry.TameSymbolPreparation.symbolValue_eq_of_common_refinement [Finite (MaximalSpectrum C)]
     {B : Type v} [CommRing B] [Algebra A B] [Algebra B C] [IsScalarTower A B C]
     [Module.Finite B C] [Fintype (MaximalSpectrum B)]
     [∀ q : MaximalSpectrum B, IsNoetherianRing (Localization.AtPrime q.asIdeal)]
@@ -374,13 +374,13 @@ theorem symbolValue_eq_of_common_refinement [Finite (MaximalSpectrum C)]
           (Localization (Algebra.algebraMapSubmonoid C q.asIdeal.primeCompl))) ≤
         LinearMap.range (Algebra.linearMap (Localization.AtPrime q.asIdeal)
           (Localization (Algebra.algebraMapSubmonoid C q.asIdeal.primeCompl))))
-    (P : TameSymbolPreparation a B) (P' : TameSymbolPreparation a B') (i j : Fin r)
+    (P : Stacks.AlgebraicGeometry.TameSymbolPreparation a B) (P' : Stacks.AlgebraicGeometry.TameSymbolPreparation a B') (i j : Fin r)
     (x y : nonZeroDivisors A) (hx : (x : A) = a i) (hy : (y : A) = a j) :
     P.symbolValue i j = P'.symbolValue i j := by
   have : Fintype (MaximalSpectrum C) := Fintype.ofFinite (MaximalSpectrum C)
-  exact (symbolValue_eq_normPushforward hB hC hfibre symb hinj hquot hinjFibre hquotFibre
+  exact (Stacks.AlgebraicGeometry.TameSymbolPreparation.symbolValue_eq_normPushforward hB hC hfibre symb hinj hquot hinjFibre hquotFibre
       P i j x y hx hy).trans
-    (symbolValue_eq_normPushforward hB' hC hfibre' symb hinj hquot hinjFibre' hquotFibre'
+    (Stacks.AlgebraicGeometry.TameSymbolPreparation.symbolValue_eq_normPushforward hB' hC hfibre' symb hinj hquot hinjFibre' hquotFibre'
       P' i j x y hx hy).symm
 
 end Refinement

@@ -32,17 +32,19 @@ applied to `ω_A` placed in degree `-dim(A)`, is the structure sheaf of `Spec(κ
 -- global instances (see `StacksFrontier.Homology.DerivedCategory.LocallySmall`):
 -- `D(R)` for `R`-modules.
 -- `D(𝒪_X)` for a scheme.
+namespace Stacks
 attribute [local instance] ModuleCat.hasDerivedCategory
 attribute [local instance] AlgebraicGeometry.Scheme.Modules.hasDerivedCategory
 
 @[expose] public noncomputable section
 
 open Stacks.Duality (isQuasicoherent_homology_derivedPushforward_of_qcqs)
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- **`j^!(ω_A[-dim A]) ≅ 𝒪_{Spec κ}` at the closed point of `Spec(A)`.** For `(A, 𝔪, κ)` a
 Cohen–Macaulay Noetherian local ring, `j : Spec(κ) ⟶ Spec(A)` the closed point and `ω_A` a
@@ -59,12 +61,12 @@ theorem nonempty_twistedInverseImage_residuePoint_derivedTilde_iso_single (A : T
         (HasDerivedCategory.standard (ModuleCat.{u} A)) n).obj ω)) :
     letI : (Stacks.Duality.quasiCoherentDerivedPushforward (Stacks.Blowup.residuePoint A)
         (isQuasicoherent_homology_derivedPushforward_of_qcqs
-          (Spec.map (CommRingCat.ofHom (IsLocalRing.residue A))))).IsLeftAdjoint :=
+          (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (IsLocalRing.residue A))))).IsLeftAdjoint :=
       isLeftAdjoint_quasiCoherentDerivedPushforward_spec
         (CommRingCat.ofHom (IsLocalRing.residue A))
     Nonempty ((Stacks.Duality.twistedInverseImage (Stacks.Blowup.residuePoint A)
           (isQuasicoherent_homology_derivedPushforward_of_qcqs
-            (Spec.map (CommRingCat.ofHom (IsLocalRing.residue A))))).obj
+            (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (IsLocalRing.residue A))))).obj
         ((derivedTilde (CommRingCat.of A)).obj
           ((DerivedCategory.singleFunctor (ModuleCat.{u} A)
             (-(Dualizing.localRingDimension A : ℤ))).obj ω)) ≅
@@ -87,12 +89,12 @@ theorem RationalSingularitySituation.nonempty_twistedInverseImage_residuePoint_i
         (HasDerivedCategory.standard (ModuleCat.{u} S.A)) n).obj ω)) :
     letI : (Stacks.Duality.quasiCoherentDerivedPushforward (Stacks.Blowup.residuePoint S.A)
         (isQuasicoherent_homology_derivedPushforward_of_qcqs
-          (Spec.map (CommRingCat.ofHom (IsLocalRing.residue S.A))))).IsLeftAdjoint :=
+          (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (IsLocalRing.residue S.A))))).IsLeftAdjoint :=
       isLeftAdjoint_quasiCoherentDerivedPushforward_spec
         (CommRingCat.ofHom (IsLocalRing.residue S.A))
     Nonempty ((Stacks.Duality.twistedInverseImage (Stacks.Blowup.residuePoint S.A)
           (isQuasicoherent_homology_derivedPushforward_of_qcqs
-            (Spec.map (CommRingCat.ofHom (IsLocalRing.residue S.A))))).obj
+            (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (IsLocalRing.residue S.A))))).obj
         ((derivedTilde (CommRingCat.of S.A)).obj
           ((DerivedCategory.singleFunctor (ModuleCat.{u} S.A)
             (-(Dualizing.localRingDimension S.A : ℤ))).obj ω)) ≅
@@ -107,3 +109,4 @@ theorem RationalSingularitySituation.nonempty_twistedInverseImage_residuePoint_i
 end AlgebraicGeometry
 
 end
+end Stacks

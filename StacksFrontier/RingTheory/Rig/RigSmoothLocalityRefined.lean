@@ -18,10 +18,11 @@ further results on the locality of rig-smoothness. A strengthened form of a decl
 module carries the primed name of the original.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory Filter TopologicalRing Rig.CompletedPolynomialPresentation
-open scoped Topology TensorProduct
+open _root_.CategoryTheory Filter TopologicalRing Rig.CompletedPolynomialPresentation
+open scoped _root_.Topology _root_.TensorProduct
 
 namespace Rig
 
@@ -48,9 +49,9 @@ public theorem exists_isRigEtale_adicFiniteTypeAlgebra_of_ringEquiv {X Y : Type 
       (hI : TopologicalRing.IsIdealOfDefinition I),
       IsRigEtale (adicFiniteTypeAlgebra e.toRingHom hft I hI) := by
   obtain ⟨⟨I, hIdef, hIadic⟩, hT2, hCompl⟩ := hX.1
-  have hadic : _root_.RingHom.IsAdic e.toRingHom :=
+  have hadic : RingHom.IsAdic e.toRingHom :=
     ⟨I, hIadic, RingHom.isAdic_ideal_map_of_ringEquiv e he hes I hIadic⟩
-  have hone : _root_.RingHom.IsAdic e.toRingHom ∧
+  have hone : RingHom.IsAdic e.toRingHom ∧
       TopologicalRing.IsTopologicallyOfFiniteType e.toRingHom :=
     ⟨hadic, isTopologicallyOfFiniteType_of_surjective e.toRingHom e.surjective⟩
   have hft : FiniteTypeAdicAlgebraForEveryIdeal e.toRingHom :=
@@ -132,3 +133,4 @@ public theorem rigSmooth_isLocalNoetherian' :
 end Rig
 
 end
+end Stacks

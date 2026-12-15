@@ -75,27 +75,29 @@ span of algebraic spaces lift across the thickening because it is of finite orde
 * [Stacks Project, Tag 04NS](https://stacks.math.columbia.edu/tag/04NS)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits AlgebraicGeometry.Space
+open _root_.CategoryTheory _root_.CategoryTheory.Limits AlgebraicGeometry.Space
 
 universe u
 
 namespace AlgebraicGeometry.C1590Private
+open scoped _root_.AlgebraicGeometry
 
 section Square
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-- A square of the big fppf site of the shape condition (RS*) of Stacks 07Y8 produces: four
 affine corners, a pushout of schemes, and first-order thickenings `i : X ⟶ X'` and
 `b : Y ⟶ Y'`. -/
 structure RSSquare {X X' Y Y' : BigFppfOver B S hS} (i : X ⟶ X') (f : X ⟶ Y) (a : X' ⟶ Y')
     (b : Y ⟶ Y') : Prop where
-  isAffine_X : IsAffine ((BigFppfOver.toScheme B S hS).obj X)
-  isAffine_X' : IsAffine ((BigFppfOver.toScheme B S hS).obj X')
-  isAffine_Y : IsAffine ((BigFppfOver.toScheme B S hS).obj Y)
-  isAffine_Y' : IsAffine ((BigFppfOver.toScheme B S hS).obj Y')
+  isAffine_X : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj X)
+  isAffine_X' : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj X')
+  isAffine_Y : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj Y)
+  isAffine_Y' : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj Y')
   firstOrder_i : Stacks.Thickenings.IsFirstOrderThickening ((BigFppfOver.toScheme B S hS).map i)
   firstOrder_b : Stacks.Thickenings.IsFirstOrderThickening ((BigFppfOver.toScheme B S hS).map b)
   isPushout : IsPushout ((BigFppfOver.toScheme B S hS).map i) ((BigFppfOver.toScheme B S hS).map f)
@@ -173,7 +175,7 @@ end Square
 
 section Thickening
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-- **Properness across a cartesian thickening of the target (Stacks 09ZZ, part (7)).** In a
 cartesian square `V = W ×_T E` of algebraic spaces along a thickening `t : W ⟶ T` of finite
@@ -251,7 +253,7 @@ section Glue
 
 /-- A thickening of finite order along an affine morphism has a compatible atlas. -/
 private theorem nonempty_thickeningAffineAtlas_of_isFiniteOrderThickening
-    {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S} {X X' Y : AlgebraicSpaces B S hS}
+    {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S} {X X' Y : AlgebraicSpaces B S hS}
     (i : X ⟶ X') (f : X ⟶ Y) (hi : IsThickeningHom B S hS i) (hf : Space.IsAffineHom B S hS f.hom)
     (hn : IsFiniteOrderThickening B S hS X' (Subfunctor.range i.hom)) :
     Nonempty (ThickeningAffineAtlas B S hS i f) :=
@@ -379,3 +381,4 @@ end Descent
 end AlgebraicGeometry.C1590Private
 
 end
+end Stacks

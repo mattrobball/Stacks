@@ -56,19 +56,22 @@ functor on morphisms as an equality of arrows, and the unit is extended from `W.
 isomorphism of the `Localization.Lifting` instance.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
 namespace CategoryTheory
+open scoped _root_.CategoryTheory
 
 universe w v u
 
 namespace MorphismProperty
+open scoped _root_.CategoryTheory.MorphismProperty
 
-variable {C : Type u} [Category.{v} C]
+variable {C : Type u} [CategoryTheory.Category.{v} C]
 
 /-- The hypotheses making the objects with property `P` a class of resolutions for the class of
 morphisms `W`: they are local for `W`, and every object maps into one by a morphism of `W`. -/
-structure LocalResolutions (W : MorphismProperty C) (P : C → Prop) where
+structure LocalResolutions (W : CategoryTheory.MorphismProperty C) (P : C → Prop) where
   /-- Precomposition with a morphism of `W` is bijective on morphisms into a `P`-object. -/
   bijective_comp : ∀ {X Y : C} (s : X ⟶ Y), W s → ∀ I : C, P I →
     Function.Bijective (fun g : Y ⟶ I => s ≫ g)
@@ -77,7 +80,7 @@ structure LocalResolutions (W : MorphismProperty C) (P : C → Prop) where
 
 namespace LocalResolutions
 
-variable {W : MorphismProperty C} {P : C → Prop} (H : LocalResolutions W P)
+variable {W : CategoryTheory.MorphismProperty C} {P : C → Prop} (H : LocalResolutions W P)
 
 /-- The chosen resolution of an object. -/
 def obj (X : C) : C := (H.exists_resolution X).choose
@@ -120,10 +123,10 @@ theorem ι_comp_map {X Y : C} (f : X ⟶ Y) : H.ι X ≫ H.map f = f ≫ H.ι Y 
 def functor : C ⥤ C where
   obj := H.obj
   map := H.map
-  map_id X := H.hom_ext (H.prop_obj X) (by rw [H.ι_comp_map, Category.id_comp, Category.comp_id])
+  map_id X := H.hom_ext (H.prop_obj X) (by rw [H.ι_comp_map, CategoryTheory.Category.id_comp, CategoryTheory.Category.comp_id])
   map_comp {X Y Z} f g := H.hom_ext (H.prop_obj Z) (by
-    simp only [← Category.assoc, H.ι_comp_map]
-    simp only [Category.assoc, H.ι_comp_map])
+    simp only [← CategoryTheory.Category.assoc, H.ι_comp_map]
+    simp only [CategoryTheory.Category.assoc, H.ι_comp_map])
 
 /-- The resolution functor sends an object to its chosen resolution. -/
 @[simp] theorem functor_obj (X : C) : H.functor.obj X = H.obj X := rfl
@@ -138,14 +141,14 @@ theorem bijective_comp_map {X Y : C} (s : X ⟶ Y) (hs : W s) {I : C} (hI : P I)
   have hcomp : (fun g : H.obj X ⟶ I => H.ι X ≫ g) ∘ (fun g : H.obj Y ⟶ I => H.map s ≫ g) =
       (fun g : Y ⟶ I => s ≫ g) ∘ (fun g : H.obj Y ⟶ I => H.ι Y ≫ g) := by
     funext g
-    simp only [Function.comp_apply, ← Category.assoc, H.ι_comp_map]
+    simp only [Function.comp_apply, ← CategoryTheory.Category.assoc, H.ι_comp_map]
   refine ((H.bijective_ι_comp X hI).of_comp_iff' _).1 ?_
   rw [hcomp]
   exact (H.bijective_comp s hs I hI).comp (H.bijective_ι_comp Y hI)
 
 /-- The resolution functor sends a morphism of `W` to an isomorphism: a one-sided inverse is
 produced by the previous bijection, and is two-sided by its injectivity half. -/
-theorem isIso_map {X Y : C} (s : X ⟶ Y) (hs : W s) : IsIso (H.map s) := by
+theorem isIso_map {X Y : C} (s : X ⟶ Y) (hs : W s) : CategoryTheory.IsIso (H.map s) := by
   obtain ⟨t, ht : H.map s ≫ t = 𝟙 _⟩ :=
     (H.bijective_comp_map s hs (H.prop_obj X)).surjective (𝟙 (H.obj X))
   refine ⟨⟨t, ht, (H.bijective_comp_map s hs (H.prop_obj Y)).injective ?_⟩⟩
@@ -158,40 +161,40 @@ theorem exists_inverse_ι {I : C} (hI : P I) :
   obtain ⟨t, ht : H.ι I ≫ t = 𝟙 I⟩ :=
     (H.bijective_ι_comp I hI).surjective (𝟙 I)
   refine ⟨t, ht, H.hom_ext (H.prop_obj I) ?_⟩
-  rw [← Category.assoc, ht, Category.id_comp, Category.comp_id]
+  rw [← CategoryTheory.Category.assoc, ht, CategoryTheory.Category.id_comp, CategoryTheory.Category.comp_id]
 
 /-- An object satisfying `P` is already isomorphic to its chosen resolution. -/
-theorem isIso_ι {I : C} (hI : P I) : IsIso (H.ι I) := ⟨H.exists_inverse_ι hI⟩
+theorem isIso_ι {I : C} (hI : P I) : CategoryTheory.IsIso (H.ι I) := ⟨H.exists_inverse_ι hI⟩
 
 /-- The resolution functor inverts `W`. -/
 theorem functor_inverts : W.IsInvertedBy H.functor := fun _ _ s hs => H.isIso_map s hs
 
 /-- The descent of the resolution functor to the localization. -/
 def liftFunctor : W.Localization ⥤ C :=
-  Localization.Construction.lift H.functor H.functor_inverts
+  CategoryTheory.Localization.Construction.lift H.functor H.functor_inverts
 
 /-- The localization functor followed by the descended resolution functor is the resolution
 functor. -/
 theorem Q_comp_liftFunctor : W.Q ⋙ H.liftFunctor = H.functor :=
-  Localization.Construction.fac _ _
+  CategoryTheory.Localization.Construction.fac _ _
 
 /-- The descended resolution functor lifts the resolution functor along the localization
 functor. -/
-instance liftingLiftFunctor : Localization.Lifting W.Q W H.functor H.liftFunctor :=
-  Localization.liftingConstructionLift _ _
+instance liftingLiftFunctor : CategoryTheory.Localization.Lifting W.Q W H.functor H.liftFunctor :=
+  CategoryTheory.Localization.liftingConstructionLift _ _
 
 /-- The descended resolution functor sends the image of a morphism in the localization to its
 resolution. The two morphisms have equal sources and equal targets, which are not definitionally
 equal since the localization is opaque, so this is an equality of arrows. -/
 theorem liftFunctor_Q_map {X Y : C} (f : X ⟶ Y) :
-    Arrow.mk (H.liftFunctor.map (W.Q.map f)) = Arrow.mk (H.map f) :=
-  congrArg (fun F : C ⥤ C => Arrow.mk (F.map f)) H.Q_comp_liftFunctor
+    CategoryTheory.Arrow.mk (H.liftFunctor.map (W.Q.map f)) = CategoryTheory.Arrow.mk (H.map f) :=
+  congrArg (fun F : C ⥤ C => CategoryTheory.Arrow.mk (F.map f)) H.Q_comp_liftFunctor
 
 /-- The chosen inclusions, read in the localization, assemble into a natural transformation from
 the identity to the descended resolution functor followed by the localization functor. -/
 def localizationUnit : 𝟭 W.Localization ⟶ H.liftFunctor ⋙ W.Q :=
-  Localization.liftNatTrans W.Q W W.Q (H.functor ⋙ W.Q) (𝟭 _) (H.liftFunctor ⋙ W.Q)
-    (Functor.whiskerRight
+  CategoryTheory.Localization.liftNatTrans W.Q W W.Q (H.functor ⋙ W.Q) (𝟭 _) (H.liftFunctor ⋙ W.Q)
+    (CategoryTheory.Functor.whiskerRight
       ({ app := H.ι, naturality := fun _ _ f => (H.ι_comp_map f).symm } : 𝟭 C ⟶ H.functor) W.Q)
 
 /-- The component of `localizationUnit` at the image of an object is the image of the chosen
@@ -199,7 +202,7 @@ inclusion, followed by the inverse of the isomorphism `W.Q ⋙ liftFunctor ≅ f
 lifting. -/
 theorem localizationUnit_app_Q_obj (X : C) :
     H.localizationUnit.app (W.Q.obj X) =
-      W.Q.map (H.ι X ≫ (Localization.Lifting.iso W.Q W H.functor H.liftFunctor).inv.app X) := by
+      W.Q.map (H.ι X ≫ (CategoryTheory.Localization.Lifting.iso W.Q W H.functor H.liftFunctor).inv.app X) := by
   simp [localizationUnit]
 
 include H in
@@ -208,25 +211,25 @@ into an object which is local for `W`.** -/
 theorem bijective_Q_map (X : C) {I : C} (hI : P I) :
     Function.Bijective (fun f : X ⟶ I => W.Q.map f) := by
   refine ⟨fun f f' hff' => ?_, fun g => ?_⟩
-  · have hmap : H.map f = H.map f' := (Arrow.mk_inj _ _).1 <|
+  · have hmap : H.map f = H.map f' := (CategoryTheory.Arrow.mk_inj _ _).1 <|
       (H.liftFunctor_Q_map f).symm.trans
-        ((congrArg (fun φ => Arrow.mk (H.liftFunctor.map φ)) hff').trans (H.liftFunctor_Q_map f'))
+        ((congrArg (fun φ => CategoryTheory.Arrow.mk (H.liftFunctor.map φ)) hff').trans (H.liftFunctor_Q_map f'))
     have := H.isIso_ι hI
-    rw [← cancel_mono (H.ι I), ← H.ι_comp_map, ← H.ι_comp_map, hmap]
+    rw [← CategoryTheory.cancel_mono (H.ι I), ← H.ι_comp_map, ← H.ι_comp_map, hmap]
   · obtain ⟨t, ht₁, -⟩ := H.exists_inverse_ι hI
     let ψ : H.obj X ⟶ H.obj I :=
-      (Localization.Lifting.iso W.Q W H.functor H.liftFunctor).inv.app X ≫
-        H.liftFunctor.map g ≫ (Localization.Lifting.iso W.Q W H.functor H.liftFunctor).hom.app I
+      (CategoryTheory.Localization.Lifting.iso W.Q W H.functor H.liftFunctor).inv.app X ≫
+        H.liftFunctor.map g ≫ (CategoryTheory.Localization.Lifting.iso W.Q W H.functor H.liftFunctor).hom.app I
     have hnat : g ≫ W.Q.map (H.ι I) = W.Q.map (H.ι X) ≫ W.Q.map ψ := by
       have h := H.localizationUnit.naturality g
-      simp only [Functor.id_map, Functor.comp_map, localizationUnit_app_Q_obj, Functor.map_comp,
-        Category.assoc] at h
-      simp only [ψ, Functor.map_comp, ← reassoc_of% h]
-      simp [← Functor.map_comp]
+      simp only [CategoryTheory.Functor.id_map, CategoryTheory.Functor.comp_map, localizationUnit_app_Q_obj, CategoryTheory.Functor.map_comp,
+        CategoryTheory.Category.assoc] at h
+      simp only [ψ, CategoryTheory.Functor.map_comp, ← reassoc_of% h]
+      simp [← CategoryTheory.Functor.map_comp]
     refine ⟨H.ι X ≫ ψ ≫ t, ?_⟩
     simp only [W.Q.map_comp]
-    rw [← Category.assoc, ← hnat, Category.assoc, ← W.Q.map_comp, ht₁, W.Q.map_id,
-      Category.comp_id]
+    rw [← CategoryTheory.Category.assoc, ← hnat, CategoryTheory.Category.assoc, ← W.Q.map_comp, ht₁, W.Q.map_id,
+      CategoryTheory.Category.comp_id]
 
 /-! ### Transporting a morphism along the bijection -/
 
@@ -259,13 +262,13 @@ theorem prop_model (Y : W.Localization) : P (H.model Y) := H.prop_obj _
 
 /-- The image of the model is isomorphic to the given object. -/
 def modelIso (Y : W.Localization) : W.Q.obj (H.model Y) ≅ Y :=
-  letI : IsIso (W.Q.map (H.ι (W.Q.objPreimage Y))) :=
-    MorphismProperty.Q_inverts W _ (H.ι_mem (W.Q.objPreimage Y))
-  (asIso (W.Q.map (H.ι (W.Q.objPreimage Y)))).symm ≪≫ W.Q.objObjPreimageIso Y
+  letI : CategoryTheory.IsIso (W.Q.map (H.ι (W.Q.objPreimage Y))) :=
+    CategoryTheory.MorphismProperty.Q_inverts W _ (H.ι_mem (W.Q.objPreimage Y))
+  (CategoryTheory.asIso (W.Q.map (H.ι (W.Q.objPreimage Y)))).symm ≪≫ W.Q.objObjPreimageIso Y
 
 /-! ### Products and direct sums -/
 
-open Limits in
+open _root_.CategoryTheory.Limits in
 include H in
 /-- **The localization functor sends a limit fan all of whose objects are local for `W` to a
 limit fan.** -/
@@ -280,7 +283,7 @@ def isLimitMapFan {T : Type w} {J : T → C} (hJ : ∀ k, P (J k)) {c : C} (hc :
       (fun j => homOfQ H (hJ j) ((H.modelIso s.pt).hom ≫ s.proj j)) k
     rw [fan_mk_proj] at h
     dsimp only [fan_mk_proj]
-    rw [Category.assoc, ← W.Q.map_comp, h, Q_map_homOfQ, Iso.inv_hom_id_assoc]
+    rw [CategoryTheory.Category.assoc, ← W.Q.map_comp, h, Q_map_homOfQ, CategoryTheory.Iso.inv_hom_id_assoc]
   · intro s m hm
     rw [fan_mk_proj] at hm
     have key : homOfQ H hc ((H.modelIso s.pt).hom ≫ m) =
@@ -289,10 +292,10 @@ def isLimitMapFan {T : Type w} {J : T → C} (hJ : ∀ k, P (J k)) {c : C} (hc :
       refine Fan.IsLimit.hom_ext hlim _ _ fun k => ?_
       rw [Fan.IsLimit.fac hlim, fan_mk_proj]
       refine Q_map_injective H (hJ k) ?_
-      rw [W.Q.map_comp, Q_map_homOfQ, Q_map_homOfQ, Category.assoc, hm k]
-    rw [← key, Q_map_homOfQ, Iso.inv_hom_id_assoc]
+      rw [W.Q.map_comp, Q_map_homOfQ, Q_map_homOfQ, CategoryTheory.Category.assoc, hm k]
+    rw [← key, Q_map_homOfQ, CategoryTheory.Iso.inv_hom_id_assoc]
 
-open Limits in
+open _root_.CategoryTheory.Limits in
 include H in
 /-- **The localization functor sends a colimit cofan to a colimit cofan.** No locality is
 needed of the objects of the cofan: it is the object a morphism out of the colimit lands in
@@ -308,8 +311,8 @@ def isColimitMapCofan {T : Type w} {Z : T → C} {c : C} (ι : ∀ k, Z k ⟶ c)
       (fun j => homOfQ H (H.prop_model s.pt) (s.inj j ≫ (H.modelIso s.pt).inv)) k
     rw [cofan_mk_inj] at h
     dsimp only [cofan_mk_inj]
-    rw [← Category.assoc, ← W.Q.map_comp, h, Q_map_homOfQ, Category.assoc, Iso.inv_hom_id,
-      Category.comp_id]
+    rw [← CategoryTheory.Category.assoc, ← W.Q.map_comp, h, Q_map_homOfQ, CategoryTheory.Category.assoc, CategoryTheory.Iso.inv_hom_id,
+      CategoryTheory.Category.comp_id]
   · intro s m hm
     rw [cofan_mk_inj] at hm
     have key : homOfQ H (H.prop_model s.pt) (m ≫ (H.modelIso s.pt).inv) =
@@ -318,8 +321,8 @@ def isColimitMapCofan {T : Type w} {Z : T → C} {c : C} (ι : ∀ k, Z k ⟶ c)
       refine Cofan.IsColimit.hom_ext hcol _ _ fun k => ?_
       rw [Cofan.IsColimit.fac hcol, cofan_mk_inj]
       refine Q_map_injective H (H.prop_model s.pt) ?_
-      rw [W.Q.map_comp, Q_map_homOfQ, Q_map_homOfQ, ← Category.assoc, hm k]
-    rw [← key, Q_map_homOfQ, Category.assoc, Iso.inv_hom_id, Category.comp_id]
+      rw [W.Q.map_comp, Q_map_homOfQ, Q_map_homOfQ, ← CategoryTheory.Category.assoc, hm k]
+    rw [← key, Q_map_homOfQ, CategoryTheory.Category.assoc, CategoryTheory.Iso.inv_hom_id, CategoryTheory.Category.comp_id]
 
 end LocalResolutions
 
@@ -328,3 +331,4 @@ end MorphismProperty
 end CategoryTheory
 
 end
+end Stacks

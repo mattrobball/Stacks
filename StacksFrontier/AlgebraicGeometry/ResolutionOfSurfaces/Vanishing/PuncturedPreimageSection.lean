@@ -59,23 +59,25 @@ composite of the two restrictions has to be assembled before that name is introd
 * [Stacks Project, Tag 0AXK](https://stacks.math.columbia.edu/tag/0AXK)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite TopologicalSpace
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite _root_.TopologicalSpace
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] Scheme.commRingRingCatSheafObj
 
-variable {A : Type u} [CommRing A] [IsLocalRing A] {X : Scheme.{u}}
-  (f : X ⟶ Spec (CommRingCat.of A))
+variable {A : Type u} [CommRing A] [IsLocalRing A] {X : AlgebraicGeometry.Scheme.{u}}
+  (f : X ⟶ AlgebraicGeometry.Spec (CommRingCat.of A))
 
 /-- Away from the closed point of a local ring some element of the maximal ideal is invertible:
 a prime other than the maximal ideal omits one, every prime being contained in it. -/
 private lemma exists_mem_maximalIdeal_notMem_asIdeal
-    (p : (Spec (CommRingCat.of A)).carrier) (hp : p ≠ IsLocalRing.closedPoint A) :
+    (p : (AlgebraicGeometry.Spec (CommRingCat.of A)).carrier) (hp : p ≠ IsLocalRing.closedPoint A) :
     ∃ r ∈ IsLocalRing.maximalIdeal A, r ∉ p.asIdeal := by
   have : p.asIdeal.IsPrime := p.isPrime
   have hle : p.asIdeal ≤ IsLocalRing.maximalIdeal A :=
@@ -91,9 +93,9 @@ omit [IsLocalRing A] in
 its basic open in the spectrum. -/
 private lemma basicOpen_baseSection (r : A) :
     X.basicOpen (baseSection X f r) =
-      f ⁻¹ᵁ ((Spec (CommRingCat.of A)).basicOpen
-        ((Scheme.ΓSpecIso (CommRingCat.of A)).inv r)) := by
-  rw [Scheme.preimage_basicOpen_top]
+      f ⁻¹ᵁ ((AlgebraicGeometry.Spec (CommRingCat.of A)).basicOpen
+        ((AlgebraicGeometry.Scheme.ΓSpecIso (CommRingCat.of A)).inv r)) := by
+  rw [AlgebraicGeometry.Scheme.preimage_basicOpen_top]
   rfl
 
 /-- **A global section annihilated by the maximal ideal of the base restricts to zero over any
@@ -103,16 +105,16 @@ to vanish there. -/
 theorem res_preimage_eq_zero_of_maximalIdeal_smul_eq_zero
     (M : SheafOfModules.{u} X.ringCatSheaf) (s : ToType (M.val.obj (op ⊤)))
     (hs : ∀ r ∈ IsLocalRing.maximalIdeal A, baseSection X f r • s = 0)
-    (W : (Spec (CommRingCat.of A)).Opens) (hW : IsLocalRing.closedPoint A ∉ W) :
+    (W : (AlgebraicGeometry.Spec (CommRingCat.of A)).Opens) (hW : IsLocalRing.closedPoint A ∉ W) :
     Stacks.SheafOfModules.res M (homOfLE (le_top : f ⁻¹ᵁ W ≤ ⊤)) s = 0 := by
   refine Stacks.SheafOfModules.eq_zero_of_locally_zero' M _ fun y hy => ?_
   obtain ⟨r, hrm, hry⟩ :=
     exists_mem_maximalIdeal_notMem_asIdeal (f.base y) (fun h => hW (h ▸ hy))
   have hyb : y ∈ X.basicOpen (baseSection X f r) := by
     rw [basicOpen_baseSection f r]
-    change f.base y ∈ (Spec (CommRingCat.of A)).basicOpen
-      ((Scheme.ΓSpecIso (CommRingCat.of A)).inv r)
-    rw [basicOpen_eq_of_affine (R := CommRingCat.of A) r]
+    change f.base y ∈ (AlgebraicGeometry.Spec (CommRingCat.of A)).basicOpen
+      ((AlgebraicGeometry.Scheme.ΓSpecIso (CommRingCat.of A)).inv r)
+    rw [AlgebraicGeometry.basicOpen_eq_of_affine (R := CommRingCat.of A) r]
     exact (PrimeSpectrum.mem_basicOpen r (f.base y)).2 hry
   refine ⟨X.basicOpen (baseSection X f r) ⊓ f ⁻¹ᵁ W, homOfLE inf_le_right, ⟨hyb, hy⟩, ?_⟩
   rw [Stacks.SheafOfModules.res_res, homOfLE_comp]
@@ -121,7 +123,7 @@ theorem res_preimage_eq_zero_of_maximalIdeal_smul_eq_zero
       (baseSection X f r)) := by
     have h1 : IsUnit (X.ringCatSheaf.obj.map
         (homOfLE (X.basicOpen_le (baseSection X f r))).op (baseSection X f r)) :=
-      RingedSpace.isUnit_res_basicOpen (X := X.toRingedSpace) (baseSection X f r)
+      AlgebraicGeometry.RingedSpace.isUnit_res_basicOpen (X := X.toRingedSpace) (baseSection X f r)
     have h2 := h1.map (ConcreteCategory.hom (X.ringCatSheaf.obj.map (homOfLE (show
         X.basicOpen (baseSection X f r) ⊓ f ⁻¹ᵁ W ≤ X.basicOpen (baseSection X f r)
         from inf_le_left)).op))
@@ -141,3 +143,4 @@ theorem res_preimage_eq_zero_of_maximalIdeal_smul_eq_zero
 end AlgebraicGeometry
 
 end
+end Stacks

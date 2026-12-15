@@ -28,15 +28,17 @@ This module is a helper and carries no `@[stacks]` attribute.
 * [Stacks Project, Tag 08WA](https://stacks.math.columbia.edu/tag/08WA)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 attribute [local instance 2000] CategoryTheory.instHasWeakSheafifyOfHasSheafify
 
 universe u
 
 namespace CategoryTheory.Adjunction
+open scoped _root_.CategoryTheory.Adjunction
 
 /-- **The transpose of `κ ≫ R_γ(η) ≫ C'` is compatible with maps into the units**, for adjunctions
 `L₁ ⊣ R₁`, `L₂ ⊣ R₂`, two comparisons `M₁ : R₂ ⋙ R_γ ≅ K`, `M₂ : R_j ⋙ R₁ ≅ K` and unit maps
@@ -76,8 +78,9 @@ theorem homEquiv_symm_comp_map_comp_of_unit_maps {C₁ C₂ CX CW : Type*} [Cate
 end CategoryTheory.Adjunction
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 -- Without these recorded instances, the instantiation of the abstract lemma below hits the
 -- 200000-heartbeat isDefEq limit (82k unfoldings of `smallEtaleRingedTopos`).
@@ -116,7 +119,7 @@ theorem homEquiv_symm_comp_map_pullbackUnitStructureMap
     ((smallEtaleRingedToposHom B S hS f₁).toModulesHom.pullbackModules).map ι₁ ≫
       RingedToposHom.pullbackUnitStructureMap (smallEtaleRingedToposHom B S hS f₁) ≫
       RingedToposHom.unitStructureMap (smallEtaleRingedToposHom B S hS j) := by
-  have key := Adjunction.homEquiv_symm_comp_map_comp_of_unit_maps
+  have key := CategoryTheory.Adjunction.homEquiv_symm_comp_map_comp_of_unit_maps
     (spaceModuleAdj f₁) (spaceModuleAdj f₂)
     (smallEtaleRingedToposHom B S hS γ).pushforwardModules
     (smallEtaleRingedToposHom B S hS j).pushforwardModules
@@ -134,3 +137,4 @@ theorem homEquiv_symm_comp_map_pullbackUnitStructureMap
 end AlgebraicGeometry.Space
 
 end
+end Stacks

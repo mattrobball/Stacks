@@ -55,20 +55,22 @@ chart the every-chart condition is satisfied by every value and the formula is f
 * [Stacks Project, Tag 0EDN](https://stacks.math.columbia.edu/tag/0EDN)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 /-- **The function of Stacks 0EDN.** The value at `x` of the function induced by a dimension
 function `δ` on the target: `δ` at the image of `x`, plus the finite relative transcendence
 degree at `x`. The fallback value is irrelevant for a morphism locally of finite type, by
 `AlgebraicGeometry.Space.exists_finite_transcendenceDegreeAt`. That it is a dimension function
 is `AlgebraicGeometry.Space.exists_dimensionFunction_inducedDimensionValue`. -/
-noncomputable def inducedDimensionValue (B : BigFppfSite.{u}) (S : Scheme.{u})
+noncomputable def inducedDimensionValue (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u})
     (hS : B.Contains S) {X Y : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
     (δ : points B S hS Y → ℤ) (f : X ⟶ Y) (x : points B S hS X) : ℤ := by
   classical
@@ -78,14 +80,14 @@ noncomputable def inducedDimensionValue (B : BigFppfSite.{u}) (S : Scheme.{u})
 
 /-- **Finiteness of the relative degree.** A morphism of algebraic spaces locally of finite type
 has a finite relative transcendence degree at every point of its source. -/
-theorem exists_finite_transcendenceDegreeAt (B : BigFppfSite.{u}) (S : Scheme.{u})
+theorem exists_finite_transcendenceDegreeAt (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u})
     (hS : B.Contains S) {X Y : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (f : X ⟶ Y)
     (hf : IsLocallyOfFiniteType B S hS f) (x : points B S hS X) :
     ∃ n : ℕ, HasTranscendenceDegreeAt B S hS f x n := by
   classical
   by_cases hc : Nonempty (EtaleChartAtPoint B S hS f x)
   · obtain ⟨c⟩ := hc
-    have hlft : LocallyOfFiniteType ((BigFppfOver.toScheme B S hS).map c.h) :=
+    have hlft : AlgebraicGeometry.LocallyOfFiniteType ((BigFppfOver.toScheme B S hS).map c.h) :=
       hf c.U c.V c.a c.b c.h c.a_etale c.b_etale c.comm
     obtain ⟨n, hn⟩ :=
       MorphismOfGerms.exists_natCast_hasResidueFieldTranscendenceDegree
@@ -99,7 +101,7 @@ theorem exists_finite_transcendenceDegreeAt (B : BigFppfSite.{u}) (S : Scheme.{u
 
 /-- **The pointwise formula.** The induced value at `x` is `δ` at the image of `x` plus the
 relative transcendence degree at `x`, for any value `r` of that degree. -/
-theorem inducedDimensionValue_eq (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+theorem inducedDimensionValue_eq (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {X Y : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (hX : IsAlgebraicSpace B S hS X)
     (hY : IsAlgebraicSpace B S hS Y) (δ : points B S hS Y → ℤ) (f : X ⟶ Y)
     (hf : IsLocallyOfFiniteType B S hS f) (x : points B S hS X) (r : ℕ∞)
@@ -118,3 +120,4 @@ theorem inducedDimensionValue_eq (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.
 end AlgebraicGeometry.Space
 
 end
+end Stacks

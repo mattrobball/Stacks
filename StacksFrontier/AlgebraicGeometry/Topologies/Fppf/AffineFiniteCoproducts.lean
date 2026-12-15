@@ -47,54 +47,56 @@ along a functor preserving the colimits in question.
 * [Stacks Project, Tag 021S](https://stacks.math.columbia.edu/tag/021S)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- Affineness of a scheme is invariant under isomorphism. -/
 public instance isAffine_isClosedUnderIsomorphisms :
-    ObjectProperty.IsClosedUnderIsomorphisms (fun X : Scheme.{u} ↦ IsAffine X) :=
-  ⟨fun e h ↦ have := h; IsAffine.of_isIso e.inv⟩
+    ObjectProperty.IsClosedUnderIsomorphisms (fun X : AlgebraicGeometry.Scheme.{u} ↦ AlgebraicGeometry.IsAffine X) :=
+  ⟨fun e h ↦ have := h; AlgebraicGeometry.IsAffine.of_isIso e.inv⟩
 
 /-- **A finite disjoint union of affine schemes is affine**, as a closure property of the class
 of affine schemes: the empty disjoint union is the empty scheme and a binary one is a
 coproduct of two affine schemes. -/
 @[ega "II 1.4.9" "more general"]
 public instance isAffine_isClosedUnderFiniteCoproducts :
-    ObjectProperty.IsClosedUnderFiniteCoproducts (fun X : Scheme.{u} ↦ IsAffine X) := by
+    ObjectProperty.IsClosedUnderFiniteCoproducts (fun X : AlgebraicGeometry.Scheme.{u} ↦ AlgebraicGeometry.IsAffine X) := by
   have h0 : ObjectProperty.IsClosedUnderColimitsOfShape
-      (fun X : Scheme.{u} ↦ IsAffine X) (Discrete.{0} PEmpty) := by
+      (fun X : AlgebraicGeometry.Scheme.{u} ↦ AlgebraicGeometry.IsAffine X) (Discrete.{0} PEmpty) := by
     apply ObjectProperty.IsClosedUnderColimitsOfShape.mk'
     rintro _ ⟨F, -⟩
-    have hT : IsInitial (colimit F : Scheme.{u}) :=
+    have hT : IsInitial (colimit F : AlgebraicGeometry.Scheme.{u}) :=
       (IsColimit.equivOfNatIsoOfIso F.uniqueFromEmpty _ _
         (by exact Cocone.ext (Iso.refl _) (by rintro ⟨⟨⟩⟩))).toFun (colimit.isColimit F)
-    have : IsEmpty (colimit F : Scheme.{u}) := isInitial_iff_isEmpty.1 ⟨hT⟩
-    exact isAffine_of_isEmpty
+    have : IsEmpty (colimit F : AlgebraicGeometry.Scheme.{u}) := AlgebraicGeometry.isInitial_iff_isEmpty.1 ⟨hT⟩
+    exact AlgebraicGeometry.isAffine_of_isEmpty
   have h2 : ObjectProperty.IsClosedUnderColimitsOfShape
-      (fun X : Scheme.{u} ↦ IsAffine X) (Discrete WalkingPair) := by
+      (fun X : AlgebraicGeometry.Scheme.{u} ↦ AlgebraicGeometry.IsAffine X) (Discrete WalkingPair) := by
     apply ObjectProperty.IsClosedUnderColimitsOfShape.mk'
     rintro _ ⟨F, hF⟩
-    have h₁ : IsAffine (F.obj ⟨WalkingPair.left⟩) := hF ⟨WalkingPair.left⟩
-    have h₂ : IsAffine (F.obj ⟨WalkingPair.right⟩) := hF ⟨WalkingPair.right⟩
-    have : IsAffine (F.obj ⟨WalkingPair.left⟩ ⨿ F.obj ⟨WalkingPair.right⟩) := inferInstance
-    exact IsAffine.of_isIso (HasColimit.isoOfNatIso (diagramIsoPair F)).hom
+    have h₁ : AlgebraicGeometry.IsAffine (F.obj ⟨WalkingPair.left⟩) := hF ⟨WalkingPair.left⟩
+    have h₂ : AlgebraicGeometry.IsAffine (F.obj ⟨WalkingPair.right⟩) := hF ⟨WalkingPair.right⟩
+    have : AlgebraicGeometry.IsAffine (F.obj ⟨WalkingPair.left⟩ ⨿ F.obj ⟨WalkingPair.right⟩) := inferInstance
+    exact AlgebraicGeometry.IsAffine.of_isIso (HasColimit.isoOfNatIso (diagramIsoPair F)).hom
   have : ObjectProperty.IsClosedUnderBinaryCoproducts
-      (fun X : Scheme.{u} ↦ IsAffine X) := ⟨h2.colimitsOfShape_le⟩
+      (fun X : AlgebraicGeometry.Scheme.{u} ↦ AlgebraicGeometry.IsAffine X) := ⟨h2.colimitsOfShape_le⟩
   exact ObjectProperty.IsClosedUnderFiniteCoproducts.mk'
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- Affineness of an object of the big fppf category over `S` is invariant under isomorphism. -/
 public instance isAffineOver_isClosedUnderIsomorphisms :
     (IsAffineOver B S hS).IsClosedUnderIsomorphisms :=
   ⟨fun e h ↦ by
-    change IsAffine ((BigFppfOver.toScheme B S hS).obj _) at h ⊢
-    exact IsAffine.of_isIso ((BigFppfOver.toScheme B S hS).map e.inv)⟩
+    change AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj _) at h ⊢
+    exact AlgebraicGeometry.IsAffine.of_isIso ((BigFppfOver.toScheme B S hS).map e.inv)⟩
 
 /-- The functor to schemes from the big fppf category over `S` preserves finite coproducts: it
 preserves binary coproducts and the initial object. -/
@@ -111,7 +113,7 @@ public instance isAffineOver_isClosedUnderFiniteCoproducts :
     (IsAffineOver B S hS).IsClosedUnderFiniteCoproducts where
   isClosedUnderColimitsOfShape J _ :=
     ObjectProperty.IsClosedUnderColimitsOfShape.inverseImage
-      (J := Discrete J) (fun X : Scheme.{u} ↦ IsAffine X) (BigFppfOver.toScheme B S hS)
+      (J := Discrete J) (fun X : AlgebraicGeometry.Scheme.{u} ↦ AlgebraicGeometry.IsAffine X) (BigFppfOver.toScheme B S hS)
 
 namespace BigAffineFppf
 
@@ -132,3 +134,4 @@ end BigAffineFppf
 end AlgebraicGeometry
 
 end
+end Stacks

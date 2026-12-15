@@ -29,13 +29,15 @@ object and morphism universes.
 * [Stacks Project, Tag 03DF](https://stacks.math.columbia.edu/tag/03DF)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory CategoryTheory.Limits
 
 universe v u v' u' w
 
 namespace AlgebraicGeometry.RingedToposHom
+open scoped _root_.AlgebraicGeometry
 
 variable {X : RingedSite.{u, v, w}} {Y : RingedSite.{u', v', w}}
   [X.J.HasSheafCompose (forget RingCat.{w})] [Y.J.HasSheafCompose (forget RingCat.{w})]
@@ -62,3 +64,4 @@ theorem isStrictlyPerfect_pullbackModules (f : RingedToposHom X Y)
 end AlgebraicGeometry.RingedToposHom
 
 end
+end Stacks

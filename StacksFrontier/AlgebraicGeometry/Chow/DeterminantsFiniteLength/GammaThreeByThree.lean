@@ -42,11 +42,13 @@ block of `g` entries of an admissible sequence one adjacent transposition at a t
 
 @[expose] public section
 
+namespace Stacks
 noncomputable section
 
 open scoped TensorProduct
 
 namespace Module.FiniteLength
+open scoped _root_.Module
 
 universe u vA vB vC vD vE vF vG vH vI
 
@@ -801,3 +803,4 @@ public theorem determinantExactSequenceMap_three_by_three
 
 end Module.FiniteLength
 end
+end Stacks

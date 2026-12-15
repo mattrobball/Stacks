@@ -59,7 +59,7 @@ it, so that `f` becomes `i ≫ π_W`.
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry TopologicalSpace Opposite
-open RingedSpaceModuleAdjunction Stacks.Gysin Stacks.DeRham.GysinCohomologyBaseChange
+open _root_.Stacks.RingedSpaceModuleAdjunction Stacks.Gysin Stacks.DeRham.GysinCohomologyBaseChange
 open AlgebraicGeometry.Scheme.Hom Stacks.AlgebraicGeometry.ConormalEquations
 open Stacks.AlgebraicGeometry.RegularIdealSheaf
 open Stacks.DeRham.GysinCupHodge Stacks.DeRham.GysinCohomologyDeRham
@@ -129,7 +129,7 @@ theorem gysinHodgeFormsMapOfConormalRank_oneFormCohomologyClass
   rw [Stacks.DeRham.GysinCohomologyDeRhamConormal.gysinHodgeFormsMapOfConormalRank_eq]
   refine (congrArg (gysinCohomologyMap (Set.range i.base) (isClosed_range_base i) c
     (pushforwardRelativeForms i π ((0 : ℕ) : ℤ))
-    (relativeDifferentialForms π (((0 : ℕ) : ℤ) + (c : ℤ)))
+    (AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms π (((0 : ℕ) : ℤ) + (c : ℤ)))
     (supportVanishing_relativeDifferentialForms i π hK c hE 0)
     (conormalGysinHom i π 0 hE ≫ (conormalGysinTargetIso i π c 0).hom) 0).hom
     (cohomologyPushforwardIso_oneFormCohomologyClass i π)).trans ?_
@@ -142,30 +142,30 @@ of `gysinHodgeFormsMapOfConormalRank_hodgeRestriction` and `γ^{0,0}(1)` the cla
 `gysinUnitClass`. -/
 theorem gysinCohomologyMap_formRestriction (hK : IsKoszulRegularImmersion i) {c : ℕ}
     (hE : ConormalRank i c) (p q : ℕ)
-    (α : Hgroup X.ringCatSheaf ⊤ q (relativeDifferentialForms π (p : ℤ))) :
-    (hgroupModuleShiftIso (X := X.toRingedSpace) (relativeDifferentialForms π ((p : ℤ) + (c : ℤ)))
+    (α : Hgroup X.ringCatSheaf ⊤ q (AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms π (p : ℤ))) :
+    (hgroupModuleShiftIso (X := X.toRingedSpace) (AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms π ((p : ℤ) + (c : ℤ)))
         0 (q + c) ((q : ℤ) + (c : ℤ)) (by push_cast; ring)).hom
       ((gysinCohomologyMap (Set.range i.base) (isClosed_range_base i) c
           (pushforwardRelativeForms i π (p : ℤ))
-          (relativeDifferentialForms π ((p : ℤ) + (c : ℤ)))
+          (AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms π ((p : ℤ) + (c : ℤ)))
           (supportVanishing_relativeDifferentialForms i π hK c hE p)
           (conormalGysinHom i π p hE ≫ (conormalGysinTargetIso i π c p).hom) q).hom
-        ((Hfunctor X.ringCatSheaf ⊤ q).map (formRestriction i π (p : ℤ)) α)) =
+        ((Hfunctor X.ringCatSheaf ⊤ q).map (AlgebraicGeometry.Scheme.Hom.formRestriction i π (p : ℤ)) α)) =
     ((q : ℤ) * (c : ℤ)).negOnePow •
       (hodgeCupStructureSheaf π p c q c).hom
-        ((hgroupModuleShiftIso (X := X.toRingedSpace) (relativeDifferentialForms π (p : ℤ)) 0 q q
+        ((hgroupModuleShiftIso (X := X.toRingedSpace) (AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms π (p : ℤ)) 0 q q
           (by simp)).hom α ⊗ₜ
-        (hgroupModuleShiftIso (X := X.toRingedSpace) (relativeDifferentialForms π (c : ℤ)) 0
+        (hgroupModuleShiftIso (X := X.toRingedSpace) (AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms π (c : ℤ)) 0
           (0 + c) c (by push_cast; ring)).hom
           ((Hfunctor X.ringCatSheaf ⊤ (0 + c)).map
-            (eqToHom (congrArg (relativeDifferentialForms π) (by push_cast; ring)))
+            (eqToHom (congrArg (AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms π) (by push_cast; ring)))
             (gysinUnitClass i π hK hE))) := by
   have key : hodgeRestriction i π p q ≫ gysinHodgeFormsMapOfConormalRank i π p hE
         (supportVanishing_relativeDifferentialForms i π hK c hE p) q =
-      (Hfunctor X.ringCatSheaf ⊤ q).map (formRestriction i π (p : ℤ)) ≫
+      (Hfunctor X.ringCatSheaf ⊤ q).map (AlgebraicGeometry.Scheme.Hom.formRestriction i π (p : ℤ)) ≫
         gysinCohomologyMap (Set.range i.base) (isClosed_range_base i) c
           (pushforwardRelativeForms i π (p : ℤ))
-          (relativeDifferentialForms π ((p : ℤ) + (c : ℤ)))
+          (AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms π ((p : ℤ) + (c : ℤ)))
           (supportVanishing_relativeDifferentialForms i π hK c hE p)
           (conormalGysinHom i π p hE ≫ (conormalGysinTargetIso i π c p).hom) q := by
     rw [Stacks.DeRham.GysinCohomologyDeRhamConormal.gysinHodgeFormsMapOfConormalRank_eq]
@@ -182,7 +182,7 @@ theorem gysinCohomologyMap_formRestriction (hK : IsKoszulRegularImmersion i) {c 
 (`Stacks.DeRham.GysinCohomologyDeRhamKoszul.koszulGysinCohomologyMap_comm_deRham`). -/
 abbrev formsGysinMap (hK : IsKoszulRegularImmersion i) {c : ℕ} (hE : ConormalRank i c) (p q : ℕ) :=
   gysinCohomologyMap (Set.range i.base) (isClosed_range_base i) c
-    (pushforwardRelativeForms i π (p : ℤ)) (relativeDifferentialForms π ((p : ℤ) + (c : ℤ)))
+    (pushforwardRelativeForms i π (p : ℤ)) (AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms π ((p : ℤ) + (c : ℤ)))
     (supportVanishing_relativeDifferentialForms i π hK c hE p)
     (conormalGysinHom i π p hE ≫ (conormalGysinTargetIso i π c p).hom) q
 
@@ -210,17 +210,17 @@ variable {X W S : Scheme.{u}} (i : X ⟶ W) (πW : W ⟶ S)
 /-- The restriction of forms `Ω^p_{W/S} ⟶ i_*Ω^p_{X/S}` along `i ≫ π_W`, as a morphism of
 `𝒪_W`-modules into the direct image along the morphism of ringed spaces underlying `i`. -/
 def formRestrictionModules (p : ℤ) :
-    (relativeDifferentialForms πW p : RModules W.toRingedSpace) ⟶
-      (modulePushforward i.toLRSHom.toShHom).obj (relativeDifferentialForms (i ≫ πW) p) :=
-  formRestriction i πW p
+    (AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms πW p : RModules W.toRingedSpace) ⟶
+      (modulePushforward i.toLRSHom.toShHom).obj (AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms (i ≫ πW) p) :=
+  AlgebraicGeometry.Scheme.Hom.formRestriction i πW p
 
 /-- **The canonical map of forms along `i` is the restriction of forms**: for `i : X ⟶ W` over
 `S`, with `X` over `S` through `i ≫ π_W`, the map `Ω^p_{W/S} ⟶ i_*Ω^p_{X/S}` of
 [Stacks, Tag 01F9] is the restriction of forms. -/
 theorem formsBaseChangeHom_eq_formRestriction (p : ℕ) :
     (formsBaseChangeHom i πW (i ≫ πW) (𝟙 S) (Category.comp_id _).symm (p : ℤ) :
-      (relativeDifferentialForms πW (p : ℤ) : RModules W.toRingedSpace) ⟶
-        (modulePushforward i.toLRSHom.toShHom).obj (relativeDifferentialForms (i ≫ πW) (p : ℤ))) =
+      (AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms πW (p : ℤ) : RModules W.toRingedSpace) ⟶
+        (modulePushforward i.toLRSHom.toShHom).obj (AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms (i ≫ πW) (p : ℤ))) =
       formRestrictionModules i πW (p : ℤ) ≫ 𝟙 _ :=
   (((modulePullbackPushforwardAdjunction i.toLRSHom.toShHom).homEquiv_unit _ _ _).trans
     (Stacks.DeRhamBaseChange.formsAdjoint_eq i (i ≫ πW) πW (𝟙 S)
@@ -235,7 +235,7 @@ theorem pullbackHgroup_formsBaseChangeHom_self (a m : ℤ) (n : ℕ) (hn : m - a
           (formRestrictionModules i πW (p : ℤ)) ≫
         pullbackHgroup (CohomologyPullbackComparison.canonical i.toLRSHom.toShHom) a m n hn
           (𝟙 ((modulePushforward i.toLRSHom.toShHom).obj
-            (relativeDifferentialForms (i ≫ πW) (p : ℤ)))) :=
+            (AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms (i ≫ πW) (p : ℤ)))) :=
   pullbackHgroup_eq_map_comp_of_eq _ a m n hn _ _ _ (formsBaseChangeHom_eq_formRestriction i πW p)
 
 variable (f : X ⟶ S) (G : W ⟶ X) (wG : G ≫ f = πW ≫ 𝟙 S) (hi : i ≫ G = 𝟙 X)
@@ -248,17 +248,17 @@ theorem formRestriction_comp_retraction_self [IsClosedImmersion i] (wG : G ≫ (
     (a m : ℤ) (n : ℕ) (hn : m - a = n) (p : ℕ) :
     haveI : Fact (Topology.IsClosedEmbedding i.toLRSHom.toShHom.hom.base) := ⟨i.isClosedEmbedding⟩
     haveI := isIso_pullbackHgroup_canonical_id i.toLRSHom.toShHom a m n hn
-      (relativeDifferentialForms (i ≫ πW) (p : ℤ))
+      (AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms (i ≫ πW) (p : ℤ))
     pullbackHgroup (CohomologyPullbackComparison.canonical G.toLRSHom.toShHom) a m n hn
         (formsBaseChangeHom G (i ≫ πW) πW (𝟙 S) wG (p : ℤ)) ≫
       (Hfunctor (structureSheafRing W.toRingedSpace) ⊤ n).map
           (formRestrictionModules i πW (p : ℤ)) =
     inv (pullbackHgroup (CohomologyPullbackComparison.canonical i.toLRSHom.toShHom) a m n hn
       (𝟙 ((modulePushforward i.toLRSHom.toShHom).obj
-        (relativeDifferentialForms (i ≫ πW) (p : ℤ))))) := by
+        (AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms (i ≫ πW) (p : ℤ))))) := by
   have : Fact (Topology.IsClosedEmbedding i.toLRSHom.toShHom.hom.base) := ⟨i.isClosedEmbedding⟩
   have := isIso_pullbackHgroup_canonical_id i.toLRSHom.toShHom a m n hn
-    (relativeDifferentialForms (i ≫ πW) (p : ℤ))
+    (AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms (i ≫ πW) (p : ℤ))
   refine IsIso.eq_inv_of_inv_hom_id ?_
   have h := pullbackHgroup_formsBaseChangeHom_retraction (i ≫ πW) G πW wG i
     (Category.comp_id _).symm hi a m n hn p
@@ -291,8 +291,8 @@ immersion `i` of a class `η` of `Hⁿ(W, Ω^p_{W/S})` is `θ`, then the restric
 `i_*Ω^p_{X/S}` is the ambient copy of `θ` along any retraction `G` of `i`. -/
 theorem formRestriction_eq_of_pullbackHgroup [IsClosedImmersion i] (hf : i ≫ πW = f)
     (w : i ≫ πW = f ≫ 𝟙 S) (a m : ℤ) (n : ℕ) (hn : m - a = n) (p : ℕ)
-    (η : Hgroup (structureSheafRing W.toRingedSpace) ⊤ n (relativeDifferentialForms πW (p : ℤ)))
-    (θ : Hgroup (structureSheafRing X.toRingedSpace) ⊤ n (relativeDifferentialForms f (p : ℤ)))
+    (η : Hgroup (structureSheafRing W.toRingedSpace) ⊤ n (AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms πW (p : ℤ)))
+    (θ : Hgroup (structureSheafRing X.toRingedSpace) ⊤ n (AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms f (p : ℤ)))
     (h : (pullbackHgroup (CohomologyPullbackComparison.canonical i.toLRSHom.toShHom) a m n hn
       (formsBaseChangeHom i πW f (𝟙 S) w (p : ℤ))).hom η = θ) :
     ((Hfunctor (structureSheafRing W.toRingedSpace) ⊤ n).map
@@ -304,13 +304,13 @@ theorem formRestriction_eq_of_pullbackHgroup [IsClosedImmersion i] (hf : i ≫ �
   subst hf h
   have : Fact (Topology.IsClosedEmbedding i.toLRSHom.toShHom.hom.base) := ⟨i.isClosedEmbedding⟩
   have := isIso_pullbackHgroup_canonical_id i.toLRSHom.toShHom a m n hn
-    (relativeDifferentialForms (i ≫ πW) (p : ℤ))
+    (AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms (i ≫ πW) (p : ℤ))
   rw [formRestriction_comp_retraction_self i πW G hi wG a m n hn p]
   have e := pullbackHgroup_formsBaseChangeHom_self i πW a m n hn p
   refine Eq.trans ?_ (congrArg (fun φ => (inv (pullbackHgroup
     (CohomologyPullbackComparison.canonical i.toLRSHom.toShHom) a m n hn
       (𝟙 ((modulePushforward i.toLRSHom.toShHom).obj
-        (relativeDifferentialForms (i ≫ πW) (p : ℤ)))))).hom (φ.hom η)) e).symm
+        (AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms (i ≫ πW) (p : ℤ)))))).hom (φ.hom η)) e).symm
   simp only [AddCommGrpCat.hom_comp, AddMonoidHom.comp_apply]
   exact (inv_hom_apply_chase _ _).symm
 
@@ -322,24 +322,24 @@ theorem ambientCopy_comm_deRham (a m : ℤ) (n : ℕ) (hn : m - a = n) (p : ℕ)
         (formsBaseChangeHom G f πW (𝟙 S) wG (p : ℤ)) ≫
       (Hfunctor (structureSheafRing W.toRingedSpace) ⊤ n).map
         (formRestrictionModules i πW (p : ℤ))) ≫
-        abelianHgroupMap W.toRingedSpace a m n hn (pushforwardDeRhamDifferentialAbHom i πW p) =
-      abelianHgroupMap X.toRingedSpace a m n hn (deRhamDifferentialAbHom f p) ≫
+        abelianHgroupMap W.toRingedSpace a m n hn (AlgebraicGeometry.Scheme.Hom.pushforwardDeRhamDifferentialAbHom i πW p) =
+      abelianHgroupMap X.toRingedSpace a m n hn (AlgebraicGeometry.Scheme.Hom.deRhamDifferentialAbHom f p) ≫
         pullbackHgroup (CohomologyPullbackComparison.canonical G.toLRSHom.toShHom) a m n hn
           (formsBaseChangeHom G f πW (𝟙 S) wG ((p + 1 : ℕ) : ℤ)) ≫
         (Hfunctor (structureSheafRing W.toRingedSpace) ⊤ n).map
           (formRestrictionModules i πW ((p + 1 : ℕ) : ℤ)) := by
   have hR : (Hfunctor (structureSheafRing W.toRingedSpace) ⊤ n).map
         (formRestrictionModules i πW (p : ℤ)) ≫
-        abelianHgroupMap W.toRingedSpace a m n hn (pushforwardDeRhamDifferentialAbHom i πW p) =
-      abelianHgroupMap W.toRingedSpace a m n hn (deRhamDifferentialAbHom πW p) ≫
+        abelianHgroupMap W.toRingedSpace a m n hn (AlgebraicGeometry.Scheme.Hom.pushforwardDeRhamDifferentialAbHom i πW p) =
+      abelianHgroupMap W.toRingedSpace a m n hn (AlgebraicGeometry.Scheme.Hom.deRhamDifferentialAbHom πW p) ≫
         (Hfunctor (structureSheafRing W.toRingedSpace) ⊤ n).map
           (formRestrictionModules i πW ((p + 1 : ℕ) : ℤ)) := by
     refine (congrArg (· ≫ abelianHgroupMap W.toRingedSpace a m n hn
-      (pushforwardDeRhamDifferentialAbHom i πW p)) (abelianHgroupMap_forgetModules_map
+      (AlgebraicGeometry.Scheme.Hom.pushforwardDeRhamDifferentialAbHom i πW p)) (abelianHgroupMap_forgetModules_map
         W.toRingedSpace a m n hn (formRestrictionModules i πW (p : ℤ))).symm).trans ?_
     refine (abelianHgroupMap_comp _ _ _ _ _ _ _).symm.trans ?_
     refine (congrArg (abelianHgroupMap W.toRingedSpace a m n hn)
-      (formRestriction_comm_deRhamDifferentialAbHom i πW p)).trans ?_
+      (AlgebraicGeometry.Scheme.Hom.formRestriction_comm_deRhamDifferentialAbHom i πW p)).trans ?_
     refine (abelianHgroupMap_comp _ _ _ _ _ _ _).trans ?_
     exact congrArg (_ ≫ ·) (abelianHgroupMap_forgetModules_map W.toRingedSpace a m n hn
       (formRestrictionModules i πW ((p + 1 : ℕ) : ℤ)))
@@ -359,17 +359,17 @@ attribute [local instance] Stacks.DeRham.CohomologicalGysin.moduleSheavesHasDeri
 attribute [local instance] AlgebraicGeometry.SheafOfModules.abelianModules
   AlgebraicGeometry.SheafOfModules.hasSheafifyOpens
   AlgebraicGeometry.SheafOfModules.wEqualsLocallyBijectiveOpens
-attribute [local instance] _root_.SheafOfModules.monoidalCategorySheafTensor
-  _root_.SheafOfModules.symmetricCategorySheafTensor
-  _root_.SheafOfModules.monoidalPreadditiveSheafTensor
-  _root_.SheafOfModules.monoidalClosedSheafTensor
-  _root_.SheafOfModules.preservesColimit_tensorRight_sheafTensor
+attribute [local instance] SheafOfModules.monoidalCategorySheafTensor
+  SheafOfModules.symmetricCategorySheafTensor
+  SheafOfModules.monoidalPreadditiveSheafTensor
+  SheafOfModules.monoidalClosedSheafTensor
+  SheafOfModules.preservesColimit_tensorRight_sheafTensor
   Stacks.Cohomology.MonoidalComplexesOfModules.cochainComplexMonoidalCategory
   Stacks.Cohomology.MonoidalComplexesOfModules.cochainComplexSymmetricCategory
 
 open Stacks.SheafOfModules.Tensor (sheafTensor)
 open Stacks.Cohomology.DerivedGlobalCupProduct (cohomologyModule cohomologyCast)
-open AlgebraicGeometry.SheafOfModules (moduleDerived canonicalPairingModule)
+open _root_.Stacks.AlgebraicGeometry.SheafOfModules (moduleDerived canonicalPairingModule)
 
 /-- The multiplication of complexes in degree `0` of `GysinCupHodge` is the one of
 `AlgebraicGeometry.SheafOfModules.singleMultiplication`. -/
@@ -399,23 +399,23 @@ variable {X S : Scheme.{u}} (π : X ⟶ S)
 /-- **The wedge product of two `d`-forms is `(-1)^{d·d}` times the wedge product in the other
 order**, on local sections, at the multiplication of `hodgeCupStructureSheaf`. -/
 theorem mulSheaf_relativeDifferentialForms_swap (d : ℕ) (U : (Opens X.carrier)ᵒᵖ)
-    (x y : (relativeDifferentialForms π (d : ℤ)).val.obj U) :
-    (SheafOfModules.GradedAlgebra.mulSheaf (relativeDifferentialFormsAlgebra π) (d : ℤ)
+    (x y : (AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms π (d : ℤ)).val.obj U) :
+    (SheafOfModules.GradedAlgebra.mulSheaf (AlgebraicGeometry.Scheme.Hom.relativeDifferentialFormsAlgebra π) (d : ℤ)
         (d : ℤ)).val.app U
         ((Stacks.SheafOfModules.Tensor.sheafificationAdjunction X.sheaf).unit.app
-          (PresheafOfModules.tensorObj (relativeDifferentialForms π (d : ℤ)).val
-            (relativeDifferentialForms π (d : ℤ)).val) |>.app U (x ⊗ₜ y)) =
+          (PresheafOfModules.tensorObj (AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms π (d : ℤ)).val
+            (AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms π (d : ℤ)).val) |>.app U (x ⊗ₜ y)) =
       ((-1 : ℤ) ^ (d * d) • SheafOfModules.GradedAlgebra.mulSheaf
-        (relativeDifferentialFormsAlgebra π) (d : ℤ) (d : ℤ)).val.app U
+        (AlgebraicGeometry.Scheme.Hom.relativeDifferentialFormsAlgebra π) (d : ℤ) (d : ℤ)).val.app U
         ((Stacks.SheafOfModules.Tensor.sheafificationAdjunction X.sheaf).unit.app
-          (PresheafOfModules.tensorObj (relativeDifferentialForms π (d : ℤ)).val
-            (relativeDifferentialForms π (d : ℤ)).val) |>.app U (y ⊗ₜ x)) := by
-  refine (SheafOfModules.GradedAlgebra.mulSheaf_unit (relativeDifferentialFormsAlgebra π)
+          (PresheafOfModules.tensorObj (AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms π (d : ℤ)).val
+            (AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms π (d : ℤ)).val) |>.app U (y ⊗ₜ x)) := by
+  refine (SheafOfModules.GradedAlgebra.mulSheaf_unit (AlgebraicGeometry.Scheme.Hom.relativeDifferentialFormsAlgebra π)
     (d : ℤ) (d : ℤ) U x y).trans ?_
-  refine (AlgebraicGeometry.SheafOfModules.formProduct_comm (deRhamAlgebras π) d d U x y).trans ?_
-  refine Eq.trans ?_ (_root_.SheafOfModules.zsmul_val_app _ _ U _).symm
+  refine (AlgebraicGeometry.SheafOfModules.formProduct_comm (AlgebraicGeometry.Scheme.Hom.deRhamAlgebras π) d d U x y).trans ?_
+  refine Eq.trans ?_ (SheafOfModules.zsmul_val_app _ _ U _).symm
   exact congrArg ((-1 : ℤ) ^ (d * d) • ·)
-    (SheafOfModules.GradedAlgebra.mulSheaf_unit (relativeDifferentialFormsAlgebra π)
+    (SheafOfModules.GradedAlgebra.mulSheaf_unit (AlgebraicGeometry.Scheme.Hom.relativeDifferentialFormsAlgebra π)
       (d : ℤ) (d : ℤ) U y x).symm
 
 /-- **The cup product of `hodgeCupStructureSheaf` on `Hᵈ(X, Ωᵈ) × Hᵈ(X, Ωᵈ)` is symmetric**: the
@@ -423,12 +423,12 @@ sign `(-1)^{d·d}` of graded commutativity of the cup product (Cohomology, Lemma
 against the sign `(-1)^{d·d}` of the wedge product of two `d`-forms. -/
 theorem hodgeCupStructureSheaf_swap (d : ℕ)
     (x y : cohomologyModule (moduleDerived (A := X.sheaf)
-      (singleNat (relativeDifferentialForms π (d : ℤ)) 0)) (d : ℤ)) :
+      (singleNat (AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms π (d : ℤ)) 0)) (d : ℤ)) :
     (hodgeCupStructureSheaf π d d d d).hom (x ⊗ₜ y) =
       (hodgeCupStructureSheaf π d d d d).hom (y ⊗ₜ x) := by
   have hcv := AlgebraicGeometry.SheafOfModules.singleMultiplication_comm_value
     (A := X.sheaf) _ ((-1 : ℤ) ^ (d * d) • SheafOfModules.GradedAlgebra.mulSheaf
-      (relativeDifferentialFormsAlgebra π) (d : ℤ) (d : ℤ))
+      (AlgebraicGeometry.Scheme.Hom.relativeDifferentialFormsAlgebra π) (d : ℤ) (d : ℤ))
     (mulSheaf_relativeDifferentialForms_swap π d)
   have hcx := AlgebraicGeometry.SheafOfModules.multiplicationInt_braiding _ _ hcv
   have he := AlgebraicGeometry.SheafOfModules.canonicalPairingModule_comm _ _ hcx (d : ℤ) (d : ℤ)
@@ -448,24 +448,24 @@ theorem hodgeCupStructureSheaf_swap (d : ℕ)
 [Stacks, Tag 0G8C]**: the second factor read through the identification of the degree of the
 forms, for a degree `e` equal to `c` (as `0 + c` and `c`). -/
 theorem hodgeCupStructureSheaf_swap_shift (e c : ℕ) (he : e = c) (h : (e : ℤ) = (c : ℤ))
-    (x y : Hgroup X.ringCatSheaf ⊤ e (relativeDifferentialForms π (e : ℤ))) :
+    (x y : Hgroup X.ringCatSheaf ⊤ e (AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms π (e : ℤ))) :
     (hodgeCupStructureSheaf π e c e c).hom
-        ((hgroupModuleShiftIso (X := X.toRingedSpace) (relativeDifferentialForms π (e : ℤ)) 0 e e
+        ((hgroupModuleShiftIso (X := X.toRingedSpace) (AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms π (e : ℤ)) 0 e e
           (by simp)).hom x ⊗ₜ
-        (hgroupModuleShiftIso (X := X.toRingedSpace) (relativeDifferentialForms π (c : ℤ)) 0 e c
+        (hgroupModuleShiftIso (X := X.toRingedSpace) (AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms π (c : ℤ)) 0 e c
           (by omega)).hom
           ((Hfunctor X.ringCatSheaf ⊤ e).map
-            (eqToHom (congrArg (relativeDifferentialForms π) h)) y)) =
+            (eqToHom (congrArg (AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms π) h)) y)) =
       (hodgeCupStructureSheaf π e c e c).hom
-        ((hgroupModuleShiftIso (X := X.toRingedSpace) (relativeDifferentialForms π (e : ℤ)) 0 e e
+        ((hgroupModuleShiftIso (X := X.toRingedSpace) (AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms π (e : ℤ)) 0 e e
           (by simp)).hom y ⊗ₜ
-        (hgroupModuleShiftIso (X := X.toRingedSpace) (relativeDifferentialForms π (c : ℤ)) 0 e c
+        (hgroupModuleShiftIso (X := X.toRingedSpace) (AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms π (c : ℤ)) 0 e c
           (by omega)).hom
           ((Hfunctor X.ringCatSheaf ⊤ e).map
-            (eqToHom (congrArg (relativeDifferentialForms π) h)) x)) := by
+            (eqToHom (congrArg (AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms π) h)) x)) := by
   subst he
   have hid : ∀ z, ((Hfunctor X.ringCatSheaf ⊤ e).map
-      (eqToHom (congrArg (relativeDifferentialForms π) h))).hom z = z := fun z =>
+      (eqToHom (congrArg (AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms π) h))).hom z = z := fun z =>
     congrArg (fun φ => φ.hom z) ((Hfunctor X.ringCatSheaf ⊤ e).map_id _)
   rw [hid, hid]
   exact hodgeCupStructureSheaf_swap π e _ _
@@ -501,7 +501,7 @@ private theorem formsGysinMap_eq_of_swap {Z Z' W S : Scheme.{u}} (π : W ⟶ S) 
     (hKi : IsKoszulRegularImmersion i) (hEi : ConormalRank i n)
     (hKj : IsKoszulRegularImmersion j) (hEj : ConormalRank j n) {H : AddCommGrpCat.{u}} (ξ : H)
     (Pu Pv : H ⟶ Hgroup (structureSheafRing W.toRingedSpace) ⊤ (0 + n)
-      (relativeDifferentialForms π (((0 : ℕ) : ℤ) + (n : ℤ))))
+      (AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms π (((0 : ℕ) : ℤ) + (n : ℤ))))
     (hu : Pu.hom ξ = gysinUnitClass j π hKj hEj)
     (hres : ((Hfunctor (structureSheafRing W.toRingedSpace) ⊤ (0 + n)).map
         (formRestrictionModules j π ((0 + n : ℕ) : ℤ))).hom (gysinUnitClass i π hKi hEi) =
@@ -518,21 +518,21 @@ private theorem formsGysinMap_eq_of_swap {Z Z' W S : Scheme.{u}} (π : W ⟶ S) 
     (gysinUnitClass i π hKi hEi)
   refine (ConcreteCategory.bijective_of_isIso (hgroupModuleShiftIso
     (X := W.toRingedSpace)
-    (relativeDifferentialForms π (((0 + n : ℕ) : ℤ) + (n : ℤ))) 0
+    (AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms π (((0 + n : ℕ) : ℤ) + (n : ℤ))) 0
     ((0 + n) + n) (((0 + n : ℕ) : ℤ) + (n : ℤ)) (by push_cast; ring)).hom).1 ?_
   exact swap_chase (fun t => (((0 + n : ℕ) : ℤ) * (n : ℤ)).negOnePow • t)
     (fun x y => (hodgeCupStructureSheaf π (0 + n) n ((0 + n : ℕ) : ℤ) (n : ℤ)).hom
       ((hgroupModuleShiftIso (X := W.toRingedSpace)
-        (relativeDifferentialForms π ((0 + n : ℕ) : ℤ)) 0 (0 + n)
+        (AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms π ((0 + n : ℕ) : ℤ)) 0 (0 + n)
           ((0 + n : ℕ) : ℤ) (by simp)).hom x ⊗ₜ
         (hgroupModuleShiftIso (X := W.toRingedSpace)
-          (relativeDifferentialForms π (n : ℤ)) 0 (0 + n) n
+          (AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms π (n : ℤ)) 0 (0 + n) n
           (by push_cast; ring)).hom
           ((Hfunctor W.ringCatSheaf ⊤ (0 + n)).map
-            (eqToHom (congrArg (relativeDifferentialForms π)
+            (eqToHom (congrArg (AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms π)
               (by push_cast; ring))) y)))
     (fun z => (hgroupModuleShiftIso (X := W.toRingedSpace)
-      (relativeDifferentialForms π (((0 + n : ℕ) : ℤ) + (n : ℤ))) 0
+      (AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms π (((0 + n : ℕ) : ℤ) + (n : ℤ))) 0
       ((0 + n) + n) (((0 + n : ℕ) : ℤ) + (n : ℤ)) (by push_cast; ring)).hom
       ((formsGysinMap j π hKj hEj (0 + n) (0 + n)).hom z))
     hΔ hu (hodgeCupStructureSheaf_swap_shift π (0 + n) n (Nat.zero_add n)
@@ -553,7 +553,7 @@ theorem formsGysinMap_diagonal_eq_sectionFst (hσ : σ ≫ f = 𝟙 _) :
     haveI : LocallyOfFinitePresentation (pullback.diagonal f) := by
       have : LocallyOfFinitePresentation (pullback.diagonal f ≫ pullback.fst f f) := by
         rw [pullback.diagonal_fst]; infer_instance
-      exact locallyOfFinitePresentation_of_comp _ (pullback.fst f f)
+      exact AlgebraicGeometry.locallyOfFinitePresentation_of_comp _ (pullback.fst f f)
     haveI := smoothOfRelativeDimension_snd f n
     haveI : Smooth (pullback.snd f f) := SmoothOfRelativeDimension.smooth n _
     haveI := smoothOfRelativeDimension_fst f n
@@ -576,7 +576,7 @@ theorem formsGysinMap_diagonal_eq_sectionFst (hσ : σ ≫ f = 𝟙 _) :
           (0 : ℤ) (((0 : ℕ) : ℤ) + (n : ℤ)) (0 + n) (by omega)
           (formsBaseChangeHom (pullback.fst f f) f (pullback.fst f f ≫ f) (𝟙 _)
             (by rw [Category.comp_id]) (((0 : ℕ) : ℤ) + (n : ℤ))) ≫
-        (Hfunctor (structureSheafRing (pullback f f).toRingedSpace) ⊤ (0 + n)).map
+        (Hfunctor (structureSheafRing (Limits.pullback f f).toRingedSpace) ⊤ (0 + n)).map
           (formRestrictionModules (pullback.diagonal f) (pullback.fst f f ≫ f)
             ((0 + n : ℕ) : ℤ))).hom (sectionGysinClass f σ n)) =
     (formsGysinMap (sectionFst f σ hσ) (pullback.fst f f ≫ f)
@@ -586,13 +586,13 @@ theorem formsGysinMap_diagonal_eq_sectionFst (hσ : σ ≫ f = 𝟙 _) :
           (0 : ℤ) (((0 : ℕ) : ℤ) + (n : ℤ)) (0 + n) (by omega)
           (formsBaseChangeHom (pullback.snd f f) f (pullback.fst f f ≫ f) (𝟙 _)
             (by rw [Category.comp_id, pullback.condition]) (((0 : ℕ) : ℤ) + (n : ℤ))) ≫
-        (Hfunctor (structureSheafRing (pullback f f).toRingedSpace) ⊤ (0 + n)).map
+        (Hfunctor (structureSheafRing (Limits.pullback f f).toRingedSpace) ⊤ (0 + n)).map
           (formRestrictionModules (sectionFst f σ hσ) (pullback.fst f f ≫ f)
             ((0 + n : ℕ) : ℤ))).hom (sectionGysinClass f σ n)) := by
   have : LocallyOfFinitePresentation (pullback.diagonal f) := by
     have : LocallyOfFinitePresentation (pullback.diagonal f ≫ pullback.fst f f) := by
       rw [pullback.diagonal_fst]; infer_instance
-    exact locallyOfFinitePresentation_of_comp _ (pullback.fst f f)
+    exact AlgebraicGeometry.locallyOfFinitePresentation_of_comp _ (pullback.fst f f)
   have := smoothOfRelativeDimension_snd f n
   have : Smooth (pullback.snd f f) := SmoothOfRelativeDimension.smooth n _
   have := smoothOfRelativeDimension_fst f n
@@ -631,7 +631,7 @@ theorem formsGysinMap_diagonal_eq_sectionSnd (hσ : σ ≫ f = 𝟙 _) :
     haveI : LocallyOfFinitePresentation (pullback.diagonal f) := by
       have : LocallyOfFinitePresentation (pullback.diagonal f ≫ pullback.fst f f) := by
         rw [pullback.diagonal_fst]; infer_instance
-      exact locallyOfFinitePresentation_of_comp _ (pullback.fst f f)
+      exact AlgebraicGeometry.locallyOfFinitePresentation_of_comp _ (pullback.fst f f)
     haveI := smoothOfRelativeDimension_snd f n
     haveI : Smooth (pullback.snd f f) := SmoothOfRelativeDimension.smooth n _
     haveI := smoothOfRelativeDimension_fst f n
@@ -654,7 +654,7 @@ theorem formsGysinMap_diagonal_eq_sectionSnd (hσ : σ ≫ f = 𝟙 _) :
           (0 : ℤ) (((0 : ℕ) : ℤ) + (n : ℤ)) (0 + n) (by omega)
           (formsBaseChangeHom (pullback.snd f f) f (pullback.fst f f ≫ f) (𝟙 _)
             (by rw [Category.comp_id, pullback.condition]) (((0 : ℕ) : ℤ) + (n : ℤ))) ≫
-        (Hfunctor (structureSheafRing (pullback f f).toRingedSpace) ⊤ (0 + n)).map
+        (Hfunctor (structureSheafRing (Limits.pullback f f).toRingedSpace) ⊤ (0 + n)).map
           (formRestrictionModules (pullback.diagonal f) (pullback.fst f f ≫ f)
             ((0 + n : ℕ) : ℤ))).hom (sectionGysinClass f σ n)) =
     (formsGysinMap (sectionSnd f σ hσ) (pullback.fst f f ≫ f)
@@ -664,13 +664,13 @@ theorem formsGysinMap_diagonal_eq_sectionSnd (hσ : σ ≫ f = 𝟙 _) :
           (0 : ℤ) (((0 : ℕ) : ℤ) + (n : ℤ)) (0 + n) (by omega)
           (formsBaseChangeHom (pullback.fst f f) f (pullback.fst f f ≫ f) (𝟙 _)
             (by rw [Category.comp_id]) (((0 : ℕ) : ℤ) + (n : ℤ))) ≫
-        (Hfunctor (structureSheafRing (pullback f f).toRingedSpace) ⊤ (0 + n)).map
+        (Hfunctor (structureSheafRing (Limits.pullback f f).toRingedSpace) ⊤ (0 + n)).map
           (formRestrictionModules (sectionSnd f σ hσ) (pullback.fst f f ≫ f)
             ((0 + n : ℕ) : ℤ))).hom (sectionGysinClass f σ n)) := by
   have : LocallyOfFinitePresentation (pullback.diagonal f) := by
     have : LocallyOfFinitePresentation (pullback.diagonal f ≫ pullback.fst f f) := by
       rw [pullback.diagonal_fst]; infer_instance
-    exact locallyOfFinitePresentation_of_comp _ (pullback.fst f f)
+    exact AlgebraicGeometry.locallyOfFinitePresentation_of_comp _ (pullback.fst f f)
   have := smoothOfRelativeDimension_snd f n
   have : Smooth (pullback.snd f f) := SmoothOfRelativeDimension.smooth n _
   have := smoothOfRelativeDimension_fst f n
@@ -720,21 +720,21 @@ theorem formsBaseChangeHom_comp_globalSmul_of_comp (p : ℤ) (c : A) :
     formsBaseChangeHom g f f' (𝟙 _) w p ≫
         (modulePushforward g.toLRSHom.toShHom).map
           (AlgebraicGeometry.globalSmul ((Stacks.Cech.globalRingHom f').hom c)
-            (f'.relativeDifferentialForms p)) =
+            ((AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms f' p))) =
       AlgebraicGeometry.globalSmul ((Stacks.Cech.globalRingHom f).hom c)
-          (f.relativeDifferentialForms p) ≫
+          ((AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms f p)) ≫
         formsBaseChangeHom g f f' (𝟙 _) w p := by
   ext V t
   change (AlgebraicGeometry.globalSmul ((Stacks.Cech.globalRingHom f').hom c)
-        (f'.relativeDifferentialForms p)).app
+        ((AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms f' p))).app
       (g ⁻¹ᵁ V) ((formsBaseChangeHom g f f' (𝟙 _) w p).app V t) =
     (formsBaseChangeHom g f f' (𝟙 _) w p).app V
       ((AlgebraicGeometry.globalSmul ((Stacks.Cech.globalRingHom f).hom c)
-        (f.relativeDifferentialForms p)).app V t)
+        ((AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms f p))).app V t)
   refine (AlgebraicGeometry.globalSmul_app _ _ _ _).trans ?_
   refine Eq.trans ?_ (congrArg _ (AlgebraicGeometry.globalSmul_app _ _ _ _)).symm
   refine Eq.trans ?_ (Scheme.Modules.Hom.app_smul
-    (N := Stacks.Cech.pushforwardModule g (f'.relativeDifferentialForms p))
+    (N := Stacks.Cech.pushforwardModule g ((AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms f' p)))
     (formsBaseChangeHom g f f' (𝟙 _) w p) _ _).symm
   have hb : g.app V (AlgebraicGeometry.restrictTop ((Stacks.Cech.globalRingHom f).hom c) V) =
       AlgebraicGeometry.restrictTop ((Stacks.Cech.globalRingHom f').hom c) (g ⁻¹ᵁ V) := by
@@ -748,23 +748,23 @@ include hg in
 /-- **The pullback map along a morphism over `Spec A` is `A`-linear** on the cohomology of
 forms: it commutes with multiplication by `c ∈ A`. -/
 theorem pullbackHgroup_formsBaseChangeHom_globalSmul_of_comp (p : ℤ) (c : A) (a m : ℤ) (n : ℕ)
-    (hn : m - a = n) (x : Hgroup X.ringCatSheaf ⊤ n (f.relativeDifferentialForms p)) :
+    (hn : m - a = n) (x : Hgroup X.ringCatSheaf ⊤ n ((AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms f p))) :
     (pullbackHgroup (CohomologyPullbackComparison.canonical g.toLRSHom.toShHom) a m n hn
         (formsBaseChangeHom g f f' (𝟙 _) w p)).hom
         (((Hfunctor X.ringCatSheaf ⊤ n).map
           (AlgebraicGeometry.globalSmul ((Stacks.Cech.globalRingHom f).hom c)
-            (f.relativeDifferentialForms p))).hom x) =
+            ((AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms f p)))).hom x) =
       ((Hfunctor X'.ringCatSheaf ⊤ n).map
           (AlgebraicGeometry.globalSmul ((Stacks.Cech.globalRingHom f').hom c)
-            (f'.relativeDifferentialForms p))).hom
+            ((AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms f' p)))).hom
         ((pullbackHgroup (CohomologyPullbackComparison.canonical g.toLRSHom.toShHom) a m n hn
           (formsBaseChangeHom g f f' (𝟙 _) w p)).hom x) :=
   congrArg (fun k => k.hom x) (pullbackHgroup_naturality
     (CohomologyPullbackComparison.canonical g.toLRSHom.toShHom) a m n hn
     (AlgebraicGeometry.globalSmul ((Stacks.Cech.globalRingHom f).hom c)
-      (f.relativeDifferentialForms p))
+      ((AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms f p)))
     (AlgebraicGeometry.globalSmul ((Stacks.Cech.globalRingHom f').hom c)
-      (f'.relativeDifferentialForms p)) _ _
+      ((AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms f' p))) _ _
     (formsBaseChangeHom_comp_globalSmul_of_comp f f' g hg w p c))
 
 end BaseScalars

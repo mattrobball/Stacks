@@ -61,15 +61,17 @@ condition (1).
 * [Stacks Project, Tag 0CBA](https://stacks.math.columbia.edu/tag/0CBA)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.FormalSpace
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
   (P : ∀ {R₁ R₂ : Type u} [CommRing R₁] [TopologicalSpace R₁] [IsTopologicalRing R₁]
     [CommRing R₂] [TopologicalSpace R₂] [IsTopologicalRing R₂], (R₁ →+* R₂) → Prop)
 
@@ -101,15 +103,15 @@ theorem exists_finite_chartFactorization_of_comp
         (∀ s, y s ≫ g = ν s ≫ b) ∧ ∀ s, μ s ≫ ν s = p s ≫ τ := by
   let : HasColimitsOfSize.{u + 1, u + 1} (FppfSheaf B S hS) := Sheaf.instHasColimitsOfSize
   -- `V₀ ×_Z Y` is a formal algebraic space, and `U₀` maps to it
-  have hQ : IsFormalAlgebraicSpace B S hS (pullback b g) :=
+  have hQ : IsFormalAlgebraicSpace B S hS (Limits.pullback b g) :=
     isFormalAlgebraicSpace_pullback_chart_of_etale B S hS hEt hY hZ V₀ b hV₀ hb
-  obtain ⟨ℓ, hℓfst, hℓsnd⟩ : ∃ ℓ : U₀ ⟶ pullback b g,
+  obtain ⟨ℓ, hℓfst, hℓsnd⟩ : ∃ ℓ : U₀ ⟶ Limits.pullback b g,
       ℓ ≫ pullback.fst b g = τ ∧ ℓ ≫ pullback.snd b g = a ≫ f :=
     ⟨pullback.lift τ (a ≫ f) (by rw [Category.assoc, hsq]), pullback.lift_fst _ _ _,
       pullback.lift_snd _ _ _⟩
   -- an atlas `{Mⱼ ⟶ V₀ ×_Z Y}`, and atlases of the fibre products `Mⱼ ×_{V₀ ×_Z Y} U₀`
   obtain ⟨J, M, m, hMaff, hMet, hMsurj⟩ := hQ.2
-  have hT : ∀ j, IsFormalAlgebraicSpace B S hS (pullback (m j) ℓ) := fun j ↦
+  have hT : ∀ j, IsFormalAlgebraicSpace B S hS (Limits.pullback (m j) ℓ) := fun j ↦
     isFormalAlgebraicSpace_pullback_of_isRepresentableEtale_of_isAffineFormal B S hS hEt (m j) ℓ
       hU₀ (hMet j)
   choose K W w hWaff hWet hWsurj using fun j ↦ (hT j).2
@@ -117,8 +119,8 @@ theorem exists_finite_chartFactorization_of_comp
       (fun s ↦ w s.1 s.2 ≫ pullback.snd (m s.1) ℓ) :=
     ⟨fun s ↦ hWaff s.1 s.2, fun s ↦ IsRepresentableEtale.comp B S hS (hWet s.1 s.2)
       (isRepresentableEtale_pullback_snd B S hS (m s.1) ℓ (hMet s.1)),
-      Sheaf.isLocallySurjective_sigmaDesc_sigma_comp (fun j ↦ pullback.snd (m j) ℓ) w
-        (Sheaf.isLocallySurjective_sigmaDesc_pullback_snd ℓ m hMsurj) hWsurj⟩
+      CategoryTheory.Sheaf.isLocallySurjective_sigmaDesc_sigma_comp (fun j ↦ pullback.snd (m j) ℓ) w
+        (CategoryTheory.Sheaf.isLocallySurjective_sigmaDesc_pullback_snd ℓ m hMsurj) hWsurj⟩
   -- finitely many of the charts cover `U₀`
   obtain ⟨σ, hσ, κ, hsub⟩ :=
     exists_finite_subcover_of_isAffineFormalAlgebraicSpace B S hS U₀ _ _ hU₀ hcover
@@ -184,26 +186,26 @@ theorem hasPropertyOnEveryAffineEtaleDiagram_comp_of_isLocal
     isAffineFormalAlgebraicSpace_sigma B S hS W hWcover.1
   have hM : IsAffineFormalAlgebraicSpace B S hS (∐ M) :=
     isAffineFormalAlgebraicSpace_sigma B S hS M hMaff
-  have hsq₁ : (Sigma.desc p ≫ a) ≫ f = Limits.Sigma.map μ ≫ Sigma.desc y :=
+  have hsq₁ : (Limits.Sigma.desc p ≫ a) ≫ f = Limits.Sigma.map μ ≫ Limits.Sigma.desc y :=
     Sigma.hom_ext _ _ fun s ↦ by simpa using hsqf s
-  have hsq₂ : Sigma.desc y ≫ g = Sigma.desc ν ≫ b :=
+  have hsq₂ : Limits.Sigma.desc y ≫ g = Limits.Sigma.desc ν ≫ b :=
     Sigma.hom_ext _ _ fun s ↦ by simpa using hsqg s
-  have hsq₃ : Sigma.desc p ≫ τ = (Limits.Sigma.map μ ≫ Sigma.desc ν) ≫ 𝟙 V₀ :=
+  have hsq₃ : Limits.Sigma.desc p ≫ τ = (Limits.Sigma.map μ ≫ Limits.Sigma.desc ν) ≫ 𝟙 V₀ :=
     Sigma.hom_ext _ _ fun s ↦ by simpa using (hμν s).symm
   -- `P` on `∐ Wₛ ⟶ ∐ Mₛ`, by condition (1) for `f`
   have hμ : HasPropertyOnAffineChartMap B S hS C P (Limits.Sigma.map μ) :=
-    hf (∐ W) (∐ M) (Sigma.desc p ≫ a) (Sigma.desc y) (Limits.Sigma.map μ) hW hM
+    hf (∐ W) (∐ M) (Limits.Sigma.desc p ≫ a) (Limits.Sigma.desc y) (Limits.Sigma.map μ) hW hM
       (IsRepresentableEtale.comp B S hS hp ha) hy' hsq₁
   -- `P` on `∐ Mₛ ⟶ V₀`, by condition (1) for `g`
-  have hν : HasPropertyOnAffineChartMap B S hS C P (Sigma.desc ν) :=
-    hg (∐ M) V₀ (Sigma.desc y) b (Sigma.desc ν) hM hV₀ hy' hb hsq₂
+  have hν : HasPropertyOnAffineChartMap B S hS C P (Limits.Sigma.desc ν) :=
+    hg (∐ M) V₀ (Limits.Sigma.desc y) b (Limits.Sigma.desc ν) hM hV₀ hy' hb hsq₂
   -- `P` on the composite `∐ Wₛ ⟶ V₀`, by the composition axiom
-  have hμν' : HasPropertyOnAffineChartMap B S hS C P (Limits.Sigma.map μ ≫ Sigma.desc ν) :=
+  have hμν' : HasPropertyOnAffineChartMap B S hS C P (Limits.Sigma.map μ ≫ Limits.Sigma.desc ν) :=
     hasPropertyOnAffineChartMap_comp_of_spfPresentation B S hS C P hCw hcomp _ _
-      (hYC (∐ M) (Sigma.desc y) hM hy') hμ hν
+      (hYC (∐ M) (Limits.Sigma.desc y) hM hy') hμ hν
   -- axiom (2), along the surjection `∐ Wₛ ⟶ U₀`
   exact hasPropertyOnAffineChartMap_of_surjectiveChartSquare_of_isLocal B S hS C P hCw hCc
-    hCcompl hP τ (Sigma.desc p) (Limits.Sigma.map μ ≫ Sigma.desc ν) (𝟙 V₀) hW hV₀ hp
+    hCcompl hP τ (Limits.Sigma.desc p) (Limits.Sigma.map μ ≫ Limits.Sigma.desc ν) (𝟙 V₀) hW hV₀ hp
     (isRepresentableEtale_iso_hom B S hS (Iso.refl _)) hWcover.2.2 hsq₃ hμν'
 
 /-! ### The variant of Stacks 0GBI for locally adic\* formal algebraic spaces -/
@@ -265,3 +267,4 @@ theorem hasPropertyOnEveryAffineEtaleDiagram_comp_of_isLocallyAdicStar
 end AlgebraicGeometry.FormalSpace
 
 end
+end Stacks

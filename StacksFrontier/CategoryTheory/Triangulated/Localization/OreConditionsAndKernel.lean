@@ -20,6 +20,7 @@ under a localization functor `Q : 𝒟 ⥤ 𝒟_S` is zero, by seven equivalent 
   [Tag 05R8](https://stacks.math.columbia.edu/tag/05R8).
 -/
 
+namespace Stacks
 section
 
 @[expose] public section
@@ -37,11 +38,12 @@ existence conditions are asserted, not the cancellation conditions that
 also contain.
 -/
 
-open CategoryTheory CategoryTheory.Pretriangulated CategoryTheory.Limits
+open _root_.CategoryTheory CategoryTheory.Pretriangulated CategoryTheory.Limits
 
 universe u v
 
 namespace CategoryTheory.MorphismProperty
+open scoped _root_.CategoryTheory.MorphismProperty
 
 /-- MS6 without the separate shift-stability axiom MS5. -/
 class HasMS6 {C : Type u} [Category.{v} C] [HasShift C ℤ] [Preadditive C]
@@ -60,7 +62,7 @@ instance hasMS6_of_isCompatibleWithTriangulation
     {C : Type u} [Category.{v} C] [HasShift C ℤ] [Preadditive C]
     [Limits.HasZeroObject C] [∀ n : ℤ, (shiftFunctor C n).Additive]
     [Pretriangulated C] (W : MorphismProperty C) [W.IsCompatibleWithTriangulation] :
-    W.HasMS6 where
+    (CategoryTheory.MorphismProperty.HasMS6 W) where
   exists_lift T₁ T₂ hT₁ hT₂ a b ha hb hab :=
     (W.compatible_with_triangulation T₁ T₂ hT₁ hT₂ a b ha hb hab).imp
       fun _ ⟨hc, h₁, h₂⟩ => ⟨hc, h₁, h₂⟩
@@ -72,7 +74,7 @@ theorem isIso_mem_of_hasMS6
     {C : Type u} [Category.{v} C] [HasShift C ℤ] [Preadditive C]
     [Limits.HasZeroObject C] [∀ n : ℤ, (shiftFunctor C n).Additive]
     [Pretriangulated C] (W : MorphismProperty C)
-    [W.ContainsIdentities] [W.HasMS6]
+    [W.ContainsIdentities] [(CategoryTheory.MorphismProperty.HasMS6 W)]
     {X Y : C} (f : X ⟶ Y) [IsIso f] : W f := by
   let : Zero C := HasZeroObject.zero' C
   have hd {Y' : C} (g : X ⟶ Y') [IsIso g] :
@@ -92,12 +94,12 @@ to `f[n + 1]` as an arrow, `f[n] ∈ W ⇔ f[n + 1] ∈ W` for every `n`, and in
 theorem isCompatibleWithShift_iff_of_hasMS6
     {C : Type u} [Category.{v} C] [HasShift C ℤ] [Preadditive C]
     [Limits.HasZeroObject C] [∀ n : ℤ, (shiftFunctor C n).Additive]
-    [Pretriangulated C] (W : MorphismProperty C) [W.IsMultiplicative] [W.HasMS6] :
+    [Pretriangulated C] (W : MorphismProperty C) [W.IsMultiplicative] [(CategoryTheory.MorphismProperty.HasMS6 W)] :
     W.IsCompatibleWithShift ℤ ↔ ∀ ⦃X Y : C⦄ (f : X ⟶ Y), W f ↔ W (f⟦(1 : ℤ)⟧') := by
-  refine ⟨fun _ _ _ f => (IsCompatibleWithShift.iff W f (1 : ℤ)).symm, fun h => ?_⟩
-  have : W.RespectsIso := respectsIso_of_isStableUnderComposition fun _ _ f hf => by
+  refine ⟨fun _ _ _ f => (CategoryTheory.MorphismProperty.IsCompatibleWithShift.iff W f (1 : ℤ)).symm, fun h => ?_⟩
+  have : W.RespectsIso := CategoryTheory.MorphismProperty.respectsIso_of_isStableUnderComposition fun _ _ f hf => by
     have : IsIso f := hf
-    exact W.isIso_mem_of_hasMS6 f
+    exact (isIso_mem_of_hasMS6 W f)
   have key (a b : ℤ) (hab : a + 1 = b) {X Y : C} (f : X ⟶ Y) :
       W (f⟦b⟧') ↔ W (f⟦a⟧') :=
     (W.arrow_iso_iff
@@ -121,10 +123,10 @@ theorem isCompatibleWithTriangulation_iff_shift_one_and_hasMS6
     [Limits.HasZeroObject C] [∀ n : ℤ, (shiftFunctor C n).Additive]
     [Pretriangulated C] (W : MorphismProperty C) [W.IsMultiplicative] :
     W.IsCompatibleWithTriangulation ↔
-      (∀ ⦃X Y : C⦄ (f : X ⟶ Y), W f ↔ W (f⟦(1 : ℤ)⟧')) ∧ W.HasMS6 := by
-  refine ⟨fun _ => ⟨fun _ _ f => (IsCompatibleWithShift.iff W f (1 : ℤ)).symm, inferInstance⟩,
+      (∀ ⦃X Y : C⦄ (f : X ⟶ Y), W f ↔ W (f⟦(1 : ℤ)⟧')) ∧ (CategoryTheory.MorphismProperty.HasMS6 W) := by
+  refine ⟨fun _ => ⟨fun _ _ f => (CategoryTheory.MorphismProperty.IsCompatibleWithShift.iff W f (1 : ℤ)).symm, inferInstance⟩,
     fun ⟨h5, h6⟩ => ?_⟩
-  have : W.IsCompatibleWithShift ℤ := (W.isCompatibleWithShift_iff_of_hasMS6).2 h5
+  have : W.IsCompatibleWithShift ℤ := ((isCompatibleWithShift_iff_of_hasMS6 W)).2 h5
   exact
     { compatible_with_triangulation := fun T₁ T₂ hT₁ hT₂ a b ha hb hab =>
         (h6.exists_lift T₁ T₂ hT₁ hT₂ a b ha hb hab).imp fun _ ⟨hc, h₁, h₂⟩ => ⟨hc, h₁, h₂⟩ }
@@ -204,7 +206,7 @@ section
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Pretriangulated
+open CategoryTheory _root_.CategoryTheory CategoryTheory.Limits CategoryTheory.Pretriangulated
 
 /-!
 ### The objects killed by a localization functor
@@ -381,7 +383,7 @@ lemma A_four_imp_one (hL : S.HasLeftCalculusOfFractions)
 /-- If `S` is saturated and `O` is a zero object, the composite `O ⟶ Z ⟶ O` of zero morphisms
 lies in `S`. -/
 private lemma zero_comp_zero_mem {C : Type*} [Category C] [Preadditive C]
-    (S : MorphismProperty C) (Z : C) (hsat : S.IsSaturatedMultiplicative) {O : C}
+    (S : MorphismProperty C) (Z : C) (hsat : (CategoryTheory.MorphismProperty.IsSaturatedMultiplicative S)) {O : C}
     (hO : IsZero O) : S ((0 : O ⟶ Z) ≫ (0 : Z ⟶ O)) := by
   have : S.ContainsIdentities := hsat.toIsMultiplicative.toContainsIdentities
   rw [zero_comp, hO.eq_of_src 0 (𝟙 O)]
@@ -391,7 +393,7 @@ omit [HasShift 𝒟 ℤ] in
 omit [∀ (n : ℤ), (shiftFunctor 𝒟 n).Additive] [Pretriangulated 𝒟] in
 /-- If `S` is saturated and some zero morphism `Z ⟶ Z'` lies in `S`, then so does the morphism
 `Z ⟶ O` to some zero object `O`. -/
-lemma B_two_imp_six (hsat : S.IsSaturatedMultiplicative) :
+lemma B_two_imp_six (hsat : (CategoryTheory.MorphismProperty.IsSaturatedMultiplicative S)) :
     Cond2 S Z → Cond6 S Z := by
   rintro ⟨Z', hZ'⟩
   obtain ⟨O, hO⟩ := (inferInstance : HasZeroObject 𝒟).zero
@@ -410,7 +412,7 @@ omit [HasShift 𝒟 ℤ] in
 omit [∀ (n : ℤ), (shiftFunctor 𝒟 n).Additive] [Pretriangulated 𝒟] in
 /-- If `S` is saturated and some zero morphism `Z' ⟶ Z` lies in `S`, then so does the morphism
 `O ⟶ Z` from some zero object `O`. -/
-lemma B_three_imp_five (hsat : S.IsSaturatedMultiplicative) :
+lemma B_three_imp_five (hsat : (CategoryTheory.MorphismProperty.IsSaturatedMultiplicative S)) :
     Cond3 S Z → Cond5 S Z := by
   rintro ⟨Z', hZ'⟩
   obtain ⟨O, hO⟩ := (inferInstance : HasZeroObject 𝒟).zero
@@ -428,7 +430,7 @@ lemma B_five_imp_three : Cond5 S Z → Cond3 S Z :=
 /-- If `S` is saturated and `Q.obj Z` is zero, then `Z` is the third object of a distinguished
 triangle whose first morphism lies in `S`. -/
 lemma B_one_imp_seven (hL : S.HasLeftCalculusOfFractions)
-    (hR : S.HasRightCalculusOfFractions) (hsat : S.IsSaturatedMultiplicative) :
+    (hR : S.HasRightCalculusOfFractions) (hsat : (CategoryTheory.MorphismProperty.IsSaturatedMultiplicative S)) :
     Cond1 Q Z → Cond7 S Z := by
   intro hZ
   have h3 : Cond3 S Z := A_one_imp_three S Q Z hR hL hZ
@@ -484,7 +486,7 @@ theorem statementB
     (Z : 𝒟)
     (hL : S.HasLeftCalculusOfFractions)
     (hR : S.HasRightCalculusOfFractions) (hcompat : S.IsCompatibleWithTriangulation)
-    (hsat : S.IsSaturatedMultiplicative) :
+    (hsat : (CategoryTheory.MorphismProperty.IsSaturatedMultiplicative S)) :
     [Cond1 Q Z, Cond2 S Z, Cond3 S Z, Cond4 S Z,
      Cond5 S Z, Cond6 S Z, Cond7 S Z].TFAE := by
   tfae_have 1 → 2 := A_one_imp_two S Q Z hL
@@ -506,3 +508,4 @@ end StacksLocalizationKernel
 end
 
 end
+end Stacks

@@ -214,7 +214,7 @@ keeps its own registration, the index type here being arbitrary. -/
 -- The `@[stacks 0BEH]` registration is deliberately absent here: this statement assumes its
 -- own input, and nonempty_iso_pullback_sectionOfPoint_of_finite (:256) discharges h0BD7.
 theorem nonempty_iso_pullback_sectionOfPoint (k : Type u) [Field k] {X : Scheme.{u}}
-    (f : X ⟶ Spec (.of k)) [IsVariety k f] [IsNormal X] {n : Type u}
+    (f : X ⟶ Spec (.of k)) [AlgebraicGeometry.IsVariety k f] [AlgebraicGeometry.IsNormal X] {n : Type u}
     (U : (𝔸(n; Spec (.of k))).Opens) (p q : Spec (.of k) ⟶ U.toScheme)
     (hp : p ≫ openAffineSpaceOver k U = 𝟙 (Spec (.of k)))
     (hq : q ≫ openAffineSpaceOver k U = 𝟙 (Spec (.of k)))
@@ -258,7 +258,7 @@ from [Stacks, Tag 0BDA]. -/
 two k-rational points: an invertible module on X ×_{Spec k} U has isomorphic restrictions to \
 X × p and X × q"]
 theorem nonempty_iso_pullback_sectionOfPoint_of_finite (k : Type u) [Field k] {X : Scheme.{u}}
-    (f : X ⟶ Spec (.of k)) [IsVariety k f] [IsNormal X] {n : Type u} [Finite n]
+    (f : X ⟶ Spec (.of k)) [AlgebraicGeometry.IsVariety k f] [AlgebraicGeometry.IsNormal X] {n : Type u} [Finite n]
     (U : (𝔸(n; Spec (.of k))).Opens) (p q : Spec (.of k) ⟶ U.toScheme)
     (hp : p ≫ openAffineSpaceOver k U = 𝟙 (Spec (.of k)))
     (hq : q ≫ openAffineSpaceOver k U = 𝟙 (Spec (.of k)))

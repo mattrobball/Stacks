@@ -86,7 +86,7 @@ open Stacks.Divisors
 of a stalk basis spans the generic stalk freely, so a nonzero multiple of it is nonzero.
 
 This is the converse of `Stacks.Divisors.IsCoordinateAt.ne_zero`. -/
-theorem ne_zero_of_isCoordinateAt {X : Scheme.{u}} [IsIntegral X] [IsLocallyNoetherian X]
+theorem ne_zero_of_isCoordinateAt {X : Scheme.{u}} [AlgebraicGeometry.IsIntegral X] [IsLocallyNoetherian X]
     {L : X.Modules} {x : X} (hL : IsTrivializedNear L x)
     {s : L.presheaf.stalk (genericPoint X)} {a : X.functionField}
     (ha : IsCoordinateAt L x s a) (ha0 : a ≠ 0) : s ≠ 0 := by
@@ -100,14 +100,14 @@ theorem ne_zero_of_isCoordinateAt {X : Scheme.{u}} [IsIntegral X] [IsLocallyNoet
 integral schemes a coordinate `a ∈ R(Y)` of `s` at the generic point pulls back to a coordinate
 of `p^*s` (`Stacks.Divisors.IsCoordinateAt.pullback`), and the extension of function fields is
 injective, so that coordinate is again nonzero. -/
-theorem genericStalkPullback_ne_zero {X Y : Scheme.{u}} [IsIntegral X] [IsIntegral Y]
+theorem genericStalkPullback_ne_zero {X Y : Scheme.{u}} [AlgebraicGeometry.IsIntegral X] [AlgebraicGeometry.IsIntegral Y]
     [IsLocallyNoetherian X] [IsLocallyNoetherian Y] (p : X ⟶ Y) [IsDominant p] {L : Y.Modules}
     (hL : ∀ y : Y, IsTrivializedNear L y) {s : L.presheaf.stalk (genericPoint Y)} (hs : s ≠ 0) :
     genericStalkPullback p L s ≠ 0 := by
   obtain ⟨a, ha⟩ := exists_isCoordinateAt (hL (p.base (genericPoint X))) s
   have ha0 : a ≠ 0 := ha.ne_zero hs
   refine ne_zero_of_isCoordinateAt ((hL (p.base (genericPoint X))).pullback) ha.pullback ?_
-  exact fun h ↦ ha0 ((map_eq_zero_iff _ (dominantFunctionFieldMap p).injective).1 h)
+  exact fun h ↦ ha0 ((map_eq_zero_iff _ (AlgebraicGeometry.dominantFunctionFieldMap p).injective).1 h)
 
 /-- An invertible module is trivialized near every point. -/
 private theorem forall_isTrivializedNear_of_isInvertible {X : Scheme.{u}} (L : X.Modules)
@@ -135,15 +135,15 @@ there, which `Stacks.Chow.finrank_functionField_eq_residueDegree` identifies wit
 `[R(X) : R(Y)]`. -/
 theorem properPushforward_fundamentalCycle (C : ChowSituation.{u}) {X Y : Scheme.{u}}
     (sX : X ⟶ C.S) [LocallyOfFiniteType sX] (sY : Y ⟶ C.S) [LocallyOfFiniteType sY]
-    [IsIntegral X] [IsIntegral Y] {n : ℤ} (hnX : schemeDeltaDimension C sX = (n : EInt))
+    [AlgebraicGeometry.IsIntegral X] [AlgebraicGeometry.IsIntegral Y] {n : ℤ} (hnX : schemeDeltaDimension C sX = (n : EInt))
     (hnY : schemeDeltaDimension C sY = (n : EInt)) (f : X ⟶ Y) [IsProper f] [IsDominant f]
     (hf : f ≫ sY = sX) :
-    letI : Algebra Y.functionField X.functionField := (dominantFunctionFieldMap f).toAlgebra
+    letI : Algebra Y.functionField X.functionField := (AlgebraicGeometry.dominantFunctionFieldMap f).toAlgebra
     properPushforward C sX sY f hf n (cycleAssociatedToClosedSubscheme C sX (𝟙 X) n) =
       (Module.finrank Y.functionField X.functionField : ℤ) •
         cycleAssociatedToClosedSubscheme C sY (𝟙 Y) n := by
   classical
-  let _ : Algebra Y.functionField X.functionField := (dominantFunctionFieldMap f).toAlgebra
+  let _ : Algebra Y.functionField X.functionField := (AlgebraicGeometry.dominantFunctionFieldMap f).toAlgebra
   have hgen : f.base (genericPoint X) = genericPoint Y := base_genericPoint_of_isDominant f
   have hrelX : relativeDimension C.dimensionFunction sX (genericPoint X) = n :=
     WithBotTop.coe_injective ((schemeDeltaDimension_eq_genericPoint C sX).symm.trans hnX)
@@ -178,7 +178,7 @@ identity, so the component formula of Stacks 02SO applies at the trivial ideal s
 choice of section is immaterial by Stacks 02SJ (2). The grading is written `n - 1 + 1` so that the
 cycle lies in the domain `Z_{(n-1)+1}(X)` of the cap product without a cast. -/
 theorem firstChernClassCapOfInvertible_fundamentalCycle_eq_mk (C : ChowSituation.{u})
-    {X : Scheme.{u}} (p : X ⟶ C.S) [LocallyOfFiniteType p] [IsIntegral X]
+    {X : Scheme.{u}} (p : X ⟶ C.S) [LocallyOfFiniteType p] [AlgebraicGeometry.IsIntegral X]
     [IsLocallyNoetherian X] {n : ℤ} (hn : schemeDeltaDimension C p = (n : EInt)) (L : X.Modules)
     [AlgebraicGeometry.SheafOfModules.IsInvertible X.sheaf.obj X.ringCatSheaf.property L]
     (s : L.presheaf.stalk (genericPoint X)) (hs : s ≠ 0) :
@@ -190,7 +190,7 @@ theorem firstChernClassCapOfInvertible_fundamentalCycle_eq_mk (C : ChowSituation
           isTrivializedNear_of_isInvertible L x) s).val := by
   classical
   have hLX : ∀ x : X, IsTrivializedNear L x := forall_isTrivializedNear_of_isInvertible L
-  have hIntW : IsIntegral (⊥ : X.IdealSheafData).subscheme :=
+  have hIntW : AlgebraicGeometry.IsIntegral (⊥ : X.IdealSheafData).subscheme :=
     IsIntegral.of_isIso (asIso (⊥ : X.IdealSheafData).subschemeι).inv
   have hLNW : IsLocallyNoetherian (⊥ : X.IdealSheafData).subscheme :=
     LocallyOfFiniteType.isLocallyNoetherian ((⊥ : X.IdealSheafData).subschemeι ≫ p)
@@ -215,7 +215,7 @@ theorem firstChernClassCapOfInvertible_fundamentalCycle_eq_mk (C : ChowSituation
       (meromorphicDivisorCycle C ((⊥ : X.IdealSheafData).subschemeι ≫ p) hnW hLW
         (genericStalkPullback (⊥ : X.IdealSheafData).subschemeι L s)).val := Subtype.ext rfl
   let _ : Algebra X.functionField (⊥ : X.IdealSheafData).subscheme.functionField :=
-    (dominantFunctionFieldMap (⊥ : X.IdealSheafData).subschemeι).toAlgebra
+    (AlgebraicGeometry.dominantFunctionFieldMap (⊥ : X.IdealSheafData).subschemeι).toAlgebra
   have hrank :
       Module.finrank X.functionField (⊥ : X.IdealSheafData).subscheme.functionField = 1 := by
     rw [finrank_functionField_eq_residueDegree (⊥ : X.IdealSheafData).subschemeι]
@@ -256,12 +256,12 @@ Stacks 0B8L, the instance `Stacks.Divisors.pullback_isInvertible`. -/
 @[stacks 02ST "second displayed equation"]
 theorem properChowPushforward_firstChernClassCapOfInvertible_fundamentalCycle
     (C : ChowSituation.{u}) {X Y : Scheme.{u}} (sX : X ⟶ C.S) [LocallyOfFiniteType sX]
-    (sY : Y ⟶ C.S) [LocallyOfFiniteType sY] [IsIntegral X] [IsIntegral Y] {n : ℤ}
+    (sY : Y ⟶ C.S) [LocallyOfFiniteType sY] [AlgebraicGeometry.IsIntegral X] [AlgebraicGeometry.IsIntegral Y] {n : ℤ}
     (hnX : schemeDeltaDimension C sX = (n : EInt))
     (hnY : schemeDeltaDimension C sY = (n : EInt))
     (f : X ⟶ Y) [IsProper f] [IsDominant f] (hf : f ≫ sY = sX) (L : Y.Modules)
     [AlgebraicGeometry.SheafOfModules.IsInvertible Y.sheaf.obj Y.ringCatSheaf.property L] :
-    letI : Algebra Y.functionField X.functionField := (dominantFunctionFieldMap f).toAlgebra
+    letI : Algebra Y.functionField X.functionField := (AlgebraicGeometry.dominantFunctionFieldMap f).toAlgebra
     properChowPushforward C sX sY f hf (n - 1)
           (properPushforwardFactorsThroughRationalEquivalence C sX sY f hf (n - 1))
           (firstChernClassCapOfInvertible C sX (n - 1) ((Scheme.Modules.pullback f).obj L)
@@ -276,7 +276,7 @@ theorem properChowPushforward_firstChernClassCapOfInvertible_fundamentalCycle
           firstChernClassCapOfInvertible C sY (n - 1) L
             (cycleAssociatedToClosedSubscheme C sY (𝟙 Y) (n - 1 + 1)) := by
   classical
-  let _ : Algebra Y.functionField X.functionField := (dominantFunctionFieldMap f).toAlgebra
+  let _ : Algebra Y.functionField X.functionField := (AlgebraicGeometry.dominantFunctionFieldMap f).toAlgebra
   have hLNX : IsLocallyNoetherian X := LocallyOfFiniteType.isLocallyNoetherian sX
   have hLNY : IsLocallyNoetherian Y := LocallyOfFiniteType.isLocallyNoetherian sY
   have hLY : ∀ y : Y, IsTrivializedNear L y := forall_isTrivializedNear_of_isInvertible L

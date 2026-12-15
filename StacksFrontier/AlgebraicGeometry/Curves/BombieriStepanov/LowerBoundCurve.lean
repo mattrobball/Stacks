@@ -41,13 +41,13 @@ namespace Stacks.BombieriStepanov
 variable {k : Type u} [Field k] {X : Scheme.{u}} (p : X ⟶ Spec (.of k))
 
 /-- The structure of `k`-algebra on the function field of a curve is the one of the variety. -/
-theorem functionFieldAlgebra_eq [IsCurve k p] :
-    varietyFunctionFieldAlgebra (⟨X, p⟩ : Variety k) = functionFieldAlgebra p :=
+theorem functionFieldAlgebra_eq [AlgebraicGeometry.IsCurve k p] :
+    AlgebraicGeometry.varietyFunctionFieldAlgebra (⟨X, p⟩ : AlgebraicGeometry.Variety k) = functionFieldAlgebra p :=
   Algebra.algebra_ext _ _ fun c => functionFieldAlgebraMap_eq_fieldToStalk _ c
 
 /-- **The lower bound of the Riemann hypothesis for curves.** -/
 theorem exists_lower_bound_of_isCurve [Fintype k] (pr : ℕ) [Fact pr.Prime] [CharP k pr]
-    [IsProper p] [IsCurve k p] [IsLocallyNoetherian X]
+    [IsProper p] [AlgebraicGeometry.IsCurve k p] [IsLocallyNoetherian X]
     (hdvr : ∀ x : X, coheight x = 1 → IsDiscreteValuationRing (X.presheaf.stalk x))
     (N : ℕ → ℕ) (hNcard : ∀ m : ℕ, m ≠ 0 → ∀ (K : Type u) [Field K] [Algebra k K] [Finite K],
       Module.finrank k K = m → Nat.card (Stacks.EtaleCohomology.fieldValuedPoints p K) = N m) :
@@ -57,10 +57,10 @@ theorem exists_lower_bound_of_isCurve [Fintype k] (pr : ℕ) [Fact pr.Prime] [Ch
   let : Algebra k X.functionField := functionFieldAlgebra p
   -- the function field is finitely generated of transcendence degree one
   have hess : Algebra.EssFiniteType k X.functionField := by
-    have := varietyFunctionField_essFiniteType (⟨X, p⟩ : Variety k)
+    have := AlgebraicGeometry.varietyFunctionField_essFiniteType (⟨X, p⟩ : AlgebraicGeometry.Variety k)
     rwa [functionFieldAlgebra_eq] at this
   have htrK : Algebra.trdeg k X.functionField = 1 := by
-    have := (isCurve_iff_trdeg_functionField_eq_one (⟨X, p⟩ : Variety k)).1 inferInstance
+    have := (AlgebraicGeometry.isCurve_iff_trdeg_functionField_eq_one (⟨X, p⟩ : AlgebraicGeometry.Variety k)).1 inferInstance
     rwa [functionFieldAlgebra_eq] at this
   -- a separating transcendental element
   obtain ⟨s, hs, hsep⟩ := exists_isTranscendenceBasis_and_isSeparable_of_perfectField k
@@ -120,7 +120,7 @@ theorem exists_lower_bound_of_isCurve [Fintype k] (pr : ℕ) [Fact pr.Prime] [Ch
   have : IsFractionRing A X.functionField :=
     integralClosure.isFractionRing_of_finite_extension F₀ X.functionField
   have hkA : ∀ c : k, algebraMap A X.functionField (algebraMap k A c) =
-      (fieldToStalk p (genericPoint X)).hom c := by
+      (AlgebraicGeometry.fieldToStalk p (genericPoint X)).hom c := by
     intro c
     rw [← IsScalarTower.algebraMap_apply k A X.functionField]
     rfl
@@ -154,7 +154,7 @@ Tag 03V8, part (3)) and the `α_i` are paired by `α_i α_j = q`, then `‖α_i�
 The upper bound is `Stacks.BombieriStepanov.exists_upper_bound_of_smooth` and the lower bound
 is `Stacks.BombieriStepanov.exists_lower_bound_of_isCurve`. -/
 theorem norm_eq_sqrt_of_smooth [Fintype k] (pr : ℕ) [Fact pr.Prime] [CharP k pr]
-    [IsProper p] [Smooth p] [GeometricallyIntegral p] [IsCurve k p]
+    [IsProper p] [Smooth p] [AlgebraicGeometry.GeometricallyIntegral p] [AlgebraicGeometry.IsCurve k p]
     (N : ℕ → ℕ) (hNcard : ∀ m : ℕ, m ≠ 0 → ∀ (K : Type u) [Field K] [Algebra k K] [Finite K],
       Module.finrank k K = m → Nat.card (Stacks.EtaleCohomology.fieldValuedPoints p K) = N m)
     {ι : Type*} [Fintype ι] (α : ι → ℂ)

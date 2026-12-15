@@ -36,9 +36,9 @@ is constructible on every big étale site.
 -/
 
 attribute [local instance high]
-  AlgebraicGeometry.hasSheafify_smallEtaleTopology
-  AlgebraicGeometry.Scheme.hasSheafify_smallEtaleTopology
-  AlgebraicGeometry.Scheme.wEqualsLocallyBijective_smallEtaleTopology
+  Stacks.AlgebraicGeometry.hasSheafify_smallEtaleTopology
+  Stacks.AlgebraicGeometry.Scheme.hasSheafify_smallEtaleTopology
+  Stacks.AlgebraicGeometry.Scheme.wEqualsLocallyBijective_smallEtaleTopology
 
 @[expose] public noncomputable section
 
@@ -100,32 +100,32 @@ theorem small_piObj_obj_obj {X : Scheme.{u}} {ι : Type u}
 /-- **Smallness of sections read on the site of Tag 021B.** A sheaf on Mathlib's small étale site
 whose restriction to the size-bounded small étale site has small sections has small sections:
 the latter site is a dense subsite. -/
-theorem small_of_small_sheafEquiv_inverse (B : BigEtaleSite.{u}) {S : Scheme.{u}}
+theorem small_of_small_sheafEquiv_inverse (B : AlgebraicGeometry.BigEtaleSite.{u}) {S : Scheme.{u}}
     (hS : B.Contains S) (F : Sheaf S.smallEtaleTopology AddCommGrpCat.{max (u + 1) v})
-    (h : ∀ W : SmallEtale B S hS, Small.{u + 1}
-      (((SmallEtale.sheafEquiv B S hS AddCommGrpCat.{max (u + 1) v}).inverse.obj F).obj.obj
+    (h : ∀ W : AlgebraicGeometry.SmallEtale B S hS, Small.{u + 1}
+      (((AlgebraicGeometry.SmallEtale.sheafEquiv B S hS AddCommGrpCat.{max (u + 1) v}).inverse.obj F).obj.obj
         (op W)))
     (V : S.Etale) : Small.{u + 1} (F.obj.obj (op V)) := by
-  have : (SmallEtale.toEtaleSite B S hS).IsCoverDense S.smallEtaleTopology :=
-    Functor.IsDenseSubsite.isCoverDense (SmallEtale.topology B S hS) S.smallEtaleTopology _
-  exact small_of_isCoverDense (SmallEtale.toEtaleSite B S hS) S.smallEtaleTopology F h V
+  have : (AlgebraicGeometry.SmallEtale.toEtaleSite B S hS).IsCoverDense S.smallEtaleTopology :=
+    Functor.IsDenseSubsite.isCoverDense (AlgebraicGeometry.SmallEtale.topology B S hS) S.smallEtaleTopology _
+  exact small_of_isCoverDense (AlgebraicGeometry.SmallEtale.toEtaleSite B S hS) S.smallEtaleTopology F h V
 
 /-- The universe-lift functor on abelian groups preserves sheafification on the topology of every
 small étale site over an object of a big étale site. -/
-private theorem preservesSheafification_over_uliftFunctor (B : BigEtaleSite.{u}) {S : Scheme.{u}}
-    (hS : B.Contains S) (V' : SmallEtale B S hS) :
-    ((SmallEtale.topology B S hS).over V').PreservesSheafification
+private theorem preservesSheafification_over_uliftFunctor (B : AlgebraicGeometry.BigEtaleSite.{u}) {S : Scheme.{u}}
+    (hS : B.Contains S) (V' : AlgebraicGeometry.SmallEtale B S hS) :
+    ((AlgebraicGeometry.SmallEtale.topology B S hS).over V').PreservesSheafification
       AddCommGrpCat.uliftFunctor.{v, u + 1} :=
   preservesSheafification_uliftFunctor_of_max.{v} _
 
 section Constructible
 
-variable (B : BigEtaleSite.{u}) {X : Scheme.{u}} (hX : B.Contains X)
+variable (B : AlgebraicGeometry.BigEtaleSite.{u}) {X : Scheme.{u}} (hX : B.Contains X)
   [∀ (S T : B.Scheme) (f : T ⟶ S),
     ((AlgebraicGeometry.smallEtaleBaseChange B f).sheafPushforwardContinuous
       AddCommGrpCat.{max (u + 1) v}
-      (SmallEtale.topology B S.obj S.property)
-      (SmallEtale.topology B T.obj T.property)).IsRightAdjoint]
+      (AlgebraicGeometry.SmallEtale.topology B S.obj S.property)
+      (AlgebraicGeometry.SmallEtale.topology B T.obj T.property)).IsRightAdjoint]
 
 /-- **A constructible sheaf has small sections.** An abelian sheaf at the coefficients
 `AddCommGrpCat.{max (u + 1) v}` which is constructible on a big étale site has `(u + 1)`-small
@@ -135,7 +135,7 @@ theorem small_of_isConstructibleEtaleAbelianSheaf
     (F : Sheaf X.smallEtaleTopology AddCommGrpCat.{max (u + 1) v})
     (hF : IsConstructibleEtaleAbelianSheaf.{u, v} B X hX F) (V : X.Etale) :
     Small.{u + 1} (F.obj.obj (op V)) := by
-  have := SmallEtale.hasWeakSheafify_over_addCommGrpCat.{u, v} B
+  have := AlgebraicGeometry.SmallEtale.hasWeakSheafify_over_addCommGrpCat.{u, v} B
   choose s hs using hF
   let ι := Σ U : X.affineOpens, Fin (s U).n
   let T : ι → Scheme.{u} := fun a ↦ ((s a.1).piece a.2).obj
@@ -154,7 +154,7 @@ theorem small_of_isConstructibleEtaleAbelianSheaf
     intro a W
     have := AlgebraicGeometry.smallEtaleBaseChange_isContinuous B ((s a.1).inclusion a.2)
     have := preservesSheafification_over_uliftFunctor.{v} B ((s a.1).piece a.2).property
-    let e := (SmallEtale.restrictionPullbackBaseChangeIso B AddCommGrpCat.{max (u + 1) v}
+    let e := (AlgebraicGeometry.SmallEtale.restrictionPullbackBaseChangeIso B AddCommGrpCat.{max (u + 1) v}
       ((s a.1).inclusion a.2) (etaleAbelianInverseImageDirectImageAdj.{u, v} (g a))
       (Functor.sheafAdjunctionContinuous _ _ _ _)).app F
     refine small_of_small_sheafEquiv_inverse B ((s a.1).piece a.2).property _ (fun W' ↦ ?_) W
@@ -176,7 +176,7 @@ theorem exists_etaleUlift_iso_isConstructibleOnEveryBigSite
     (hF : IsConstructibleEtaleAbelianSheaf.{u, v} B X hX F) :
     ∃ G : Sheaf X.smallEtaleTopology AddCommGrpCat.{u + 1},
       Nonempty ((etaleUlift.{v} X).obj G ≅ F) ∧ IsConstructibleOnEveryBigSite G := by
-  have := SmallEtale.hasWeakSheafify_over_addCommGrpCat.{u, v} B
+  have := AlgebraicGeometry.SmallEtale.hasWeakSheafify_over_addCommGrpCat.{u, v} B
   obtain ⟨G, ⟨e⟩⟩ := Stacks.Cohomology.CoefficientLift.exists_sheafCompose_iso_of_small.{u + 1, v}
     X.smallEtaleTopology F
     (fun U ↦ small_of_isConstructibleEtaleAbelianSheaf B hX F hF U.unop)
@@ -188,16 +188,16 @@ theorem exists_etaleUlift_iso_isConstructibleOnEveryBigSite
   let g := B.inclusion.map (s.inclusion i)
   have := AlgebraicGeometry.smallEtaleBaseChange_isContinuous B (s.inclusion i)
   have := preservesSheafification_over_uliftFunctor.{v} B P.property
-  let e₁ := (SmallEtale.restrictionPullbackBaseChangeIso B AddCommGrpCat.{u + 1} (s.inclusion i)
+  let e₁ := (AlgebraicGeometry.SmallEtale.restrictionPullbackBaseChangeIso B AddCommGrpCat.{u + 1} (s.inclusion i)
     (etaleAbelianInverseImageDirectImageAdj.{u, 0} g)
     (Functor.sheafAdjunctionContinuous _ _ _ _)).app G
-  let e₂ := (SmallEtale.restrictionPullbackBaseChangeIso B AddCommGrpCat.{max (u + 1) v}
+  let e₂ := (AlgebraicGeometry.SmallEtale.restrictionPullbackBaseChangeIso B AddCommGrpCat.{max (u + 1) v}
     (s.inclusion i) (etaleAbelianInverseImageDirectImageAdj.{u, v} g)
     (Functor.sheafAdjunctionContinuous _ _ _ _)).app F
-  let ρ := (SmallEtale.sheafEquiv B P.obj P.property AddCommGrpCat.{max (u + 1) v}).inverse
-  let e₃ : (sheafCompose (SmallEtale.topology B P.obj P.property)
+  let ρ := (AlgebraicGeometry.SmallEtale.sheafEquiv B P.obj P.property AddCommGrpCat.{max (u + 1) v}).inverse
+  let e₃ : (sheafCompose (AlgebraicGeometry.SmallEtale.topology B P.obj P.property)
         AddCommGrpCat.uliftFunctor.{v, u + 1}).obj
-        ((SmallEtale.sheafEquiv B P.obj P.property AddCommGrpCat.{u + 1}).inverse.obj
+        ((AlgebraicGeometry.SmallEtale.sheafEquiv B P.obj P.property AddCommGrpCat.{u + 1}).inverse.obj
           ((etaleAbelianInverseImage.{u, 0} g).obj G)) ≅
       ρ.obj ((etaleAbelianInverseImage.{u, v} g).obj F) :=
     ρ.mapIso (((etaleAbelianInverseImageUliftIso.{v} g).app G).symm ≪≫

@@ -29,8 +29,9 @@ a standard fpqc covering.
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
-open AlgebraicGeometry
+namespace Stacks
+open _root_.CategoryTheory CategoryTheory.Limits
+open _root_.AlgebraicGeometry
 
 universe u v
 
@@ -75,3 +76,4 @@ theorem isStandardVCovering_of_flat_affineCover
   · simp only [he, Category.assoc, pullback.condition]
 
 end AlgebraicGeometry
+end Stacks

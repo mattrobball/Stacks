@@ -105,26 +105,26 @@ flat `g : P → P'`, a module `M` over `P` that is perfect in degree zero, and a
 `D(P)`, extension of scalars along `g` carries the cohomology of `RHom_P(M, K)` to that of
 `RHom_{P'}(M ⊗_P P', K ⊗_P^L P')`, the two base changes being read through given
 identifications.  This is [Stacks, Tag 0A6A] read in cohomology. -/
-def extendScalarsDerivedHomHomologyIso (M : ModuleCat.{max v u} P)
-    (hM : StacksDraft.Perfect.IsPerfect
+def _root_.Stacks.Dualizing.FlatEpimorphism.extendScalarsDerivedHomHomologyIso (M : ModuleCat.{max v u} P)
+    (hM : Stacks.StacksDraft.Perfect.IsPerfect
       ((DerivedCategory.singleFunctor (ModuleCat.{max v u} P) 0).obj M))
     (M' : ModuleCat.{max v u} P') (eM : (ModuleCat.extendScalars.{u, u, max v u} g).obj M ≅ M')
     (K : DerivedCategory (ModuleCat.{max v u} P)) (K' : DerivedCategory (ModuleCat.{max v u} P'))
     (eK : letI : PreservesFiniteLimits (ModuleCat.extendScalars.{u, u, max v u} g) :=
-        extendScalars_preservesFiniteLimits_of_flat'.{u, v} g hg
+        Stacks.extendScalars_preservesFiniteLimits_of_flat'.{u, v} g hg
       (ModuleCat.extendScalars.{u, u, max v u} g).mapDerivedCategory.obj K ≅ K')
     (i : ℤ) :
     (ModuleCat.extendScalars.{u, u, max v u} g).obj
         ((DerivedCategory.homologyFunctor (ModuleCat.{max v u} P) i).obj
-          ((Dualizing.dualizingDerivedHomFunctor.{u, max u v} P K).obj
+          ((Stacks.Dualizing.dualizingDerivedHomFunctor.{u, max u v} P K).obj
             (.op ((DerivedCategory.singleFunctor (ModuleCat.{max v u} P) 0).obj M)))) ≅
       (DerivedCategory.homologyFunctor (ModuleCat.{max v u} P') i).obj
-          ((Dualizing.dualizingDerivedHomFunctor.{u, max u v} P' K').obj
+          ((Stacks.Dualizing.dualizingDerivedHomFunctor.{u, max u v} P' K').obj
             (.op ((DerivedCategory.singleFunctor (ModuleCat.{max v u} P') 0).obj M'))) := by
   let F := ModuleCat.extendScalars.{u, u, max v u} g
   let W := HomologicalComplex.quasiIso (ModuleCat.{max v u} P) (ComplexShape.up ℤ)
   letI : F.Additive := (ModuleCat.extendRestrictScalarsAdj g).left_adjoint_additive
-  letI : PreservesFiniteLimits F := extendScalars_preservesFiniteLimits_of_flat'.{u, v} g hg
+  letI : PreservesFiniteLimits F := Stacks.extendScalars_preservesFiniteLimits_of_flat'.{u, v} g hg
   letI : PreservesColimitsOfSize.{0, 0} F :=
     (ModuleCat.extendRestrictScalarsAdj g).leftAdjoint_preservesColimits
   letI : PreservesFiniteColimits F := PreservesColimitsOfSize.preservesFiniteColimits F
@@ -132,8 +132,8 @@ def extendScalarsDerivedHomHomologyIso (M : ModuleCat.{max v u} P)
     Functor.isLeftDerivedFunctor_of_inverts W F.mapDerivedCategory F.mapDerivedCategoryFactors
   let X := (DerivedCategory.singleFunctor (ModuleCat.{max v u} P) 0).obj M
   let X' := (DerivedCategory.singleFunctor (ModuleCat.{max v u} P') 0).obj M'
-  let HA := (Dualizing.dualizingDerivedHomFunctor.{u, max u v} P K).obj (.op X)
-  let HB := (Dualizing.dualizingDerivedHomFunctor.{u, max u v} P' K').obj (.op X')
+  let HA := (Stacks.Dualizing.dualizingDerivedHomFunctor.{u, max u v} P K).obj (.op X)
+  let HB := (Stacks.Dualizing.dualizingDerivedHomFunctor.{u, max u v} P' K').obj (.op X')
   let eX : F.mapDerivedCategory.obj X ≅ X' :=
     (F.mapDerivedCategorySingleFunctor 0).app M ≪≫
       (DerivedCategory.singleFunctor (ModuleCat.{max v u} P') 0).mapIso eM
@@ -146,7 +146,7 @@ def extendScalarsDerivedHomHomologyIso (M : ModuleCat.{max v u} P)
       (.op X, K)) ≅ _
     exact asIso β ≪≫
       (Stacks.DerivedHom.ScalarTransportedInternalHom.hom P').mapIso (eX.symm.op.prod eK)
-  exact ((StacksDraft.DerivedCategoryHomology.mapDerivedCategoryHomologyIso F i).app HA).symm ≪≫
+  exact ((Stacks.StacksDraft.DerivedCategoryHomology.mapDerivedCategoryHomologyIso F i).app HA).symm ≪≫
     (DerivedCategory.homologyFunctor (ModuleCat.{max v u} P') i).mapIso eHom
 
 end ExtBaseChange
@@ -158,59 +158,59 @@ variable {R R' : Type u} [CommRing R] [CommRing R'] [Algebra R R'] {n : ℕ}
   (ψ : MvPolynomial (Fin n) R →+* R') (hψ : ψ.comp MvPolynomial.C = algebraMap R R')
 
 /-- The base change `MvPolynomial (Fin n) R → MvPolynomial (Fin n) R'` of `R → R'`. -/
-abbrev polyMap : MvPolynomial (Fin n) R →+* MvPolynomial (Fin n) R' :=
+abbrev _root_.Stacks.Dualizing.FlatEpimorphism.polyMap : MvPolynomial (Fin n) R →+* MvPolynomial (Fin n) R' :=
   MvPolynomial.map (algebraMap R R')
 
 /-- The evaluation `R'[x_1, …, x_n] → R'` at the images under `ψ` of the variables. -/
-def evalHom : MvPolynomial (Fin n) R' →+* R' :=
+def _root_.Stacks.Dualizing.FlatEpimorphism.evalHom : MvPolynomial (Fin n) R' →+* R' :=
   MvPolynomial.eval₂Hom (RingHom.id R') fun i => ψ (MvPolynomial.X i)
 
 omit [Algebra R R'] in
-theorem evalHom_C (c : R') : evalHom ψ (MvPolynomial.C c) = c := by
-  simp [evalHom]
+theorem _root_.Stacks.Dualizing.FlatEpimorphism.evalHom_C (c : R') : Stacks.Dualizing.FlatEpimorphism.evalHom ψ (MvPolynomial.C c) = c := by
+  simp [Stacks.Dualizing.FlatEpimorphism.evalHom]
 
 omit [Algebra R R'] in
-theorem evalHom_surjective : Function.Surjective (evalHom ψ) :=
-  fun c => ⟨MvPolynomial.C c, evalHom_C ψ c⟩
+theorem _root_.Stacks.Dualizing.FlatEpimorphism.evalHom_surjective : Function.Surjective (Stacks.Dualizing.FlatEpimorphism.evalHom ψ) :=
+  fun c => ⟨MvPolynomial.C c, Stacks.Dualizing.FlatEpimorphism.evalHom_C ψ c⟩
 
 include hψ in
-theorem evalHom_comp_polyMap : (evalHom ψ).comp (polyMap (R := R) (R' := R') (n := n)) = ψ := by
+theorem _root_.Stacks.Dualizing.FlatEpimorphism.evalHom_comp_polyMap : (Stacks.Dualizing.FlatEpimorphism.evalHom ψ).comp (Stacks.Dualizing.FlatEpimorphism.polyMap (R := R) (R' := R') (n := n)) = ψ := by
   apply MvPolynomial.ringHom_ext
   · intro r
-    simp [evalHom, polyMap, ← hψ]
+    simp [Stacks.Dualizing.FlatEpimorphism.evalHom, Stacks.Dualizing.FlatEpimorphism.polyMap, ← hψ]
   · intro i
-    simp [evalHom, polyMap]
+    simp [Stacks.Dualizing.FlatEpimorphism.evalHom, Stacks.Dualizing.FlatEpimorphism.polyMap]
 
 /-- The comparison `(N|_P) ⊗_P P' → N|_{P'}`, `q ⊗ m ↦ q • m`, for an `R'`-module `N`. -/
-def baseChangeHom (N : ModuleCat.{max v u} R') :
-    (ModuleCat.extendScalars.{u, u, max v u} (polyMap (R := R) (R' := R') (n := n))).obj
+def _root_.Stacks.Dualizing.FlatEpimorphism.baseChangeHom (N : ModuleCat.{max v u} R') :
+    (ModuleCat.extendScalars.{u, u, max v u} (Stacks.Dualizing.FlatEpimorphism.polyMap (R := R) (R' := R') (n := n))).obj
         ((ModuleCat.restrictScalars ψ).obj N) ⟶
-      (ModuleCat.restrictScalars (evalHom ψ)).obj N :=
-  ((ModuleCat.extendRestrictScalarsAdj.{v} (polyMap (R := R) (R' := R') (n := n))).homEquiv
-    _ _).symm (ModuleCat.restrictScalarsComp'App _ (evalHom ψ) ψ
-      (evalHom_comp_polyMap ψ hψ).symm N).hom
+      (ModuleCat.restrictScalars (Stacks.Dualizing.FlatEpimorphism.evalHom ψ)).obj N :=
+  ((ModuleCat.extendRestrictScalarsAdj.{v} (Stacks.Dualizing.FlatEpimorphism.polyMap (R := R) (R' := R') (n := n))).homEquiv
+    _ _).symm (ModuleCat.restrictScalarsComp'App _ (Stacks.Dualizing.FlatEpimorphism.evalHom ψ) ψ
+      (Stacks.Dualizing.FlatEpimorphism.evalHom_comp_polyMap ψ hψ).symm N).hom
 
-theorem baseChangeHom_tmul (N : ModuleCat.{max v u} R') (q : MvPolynomial (Fin n) R') (m : N) :
-    baseChangeHom ψ hψ N (q ⊗ₜ[MvPolynomial (Fin n) R, polyMap] m) =
-      (evalHom ψ q • m : N) :=
+theorem _root_.Stacks.Dualizing.FlatEpimorphism.baseChangeHom_tmul (N : ModuleCat.{max v u} R') (q : MvPolynomial (Fin n) R') (m : N) :
+    Stacks.Dualizing.FlatEpimorphism.baseChangeHom ψ hψ N (q ⊗ₜ[MvPolynomial (Fin n) R, Stacks.Dualizing.FlatEpimorphism.polyMap] m) =
+      (Stacks.Dualizing.FlatEpimorphism.evalHom ψ q • m : N) :=
   rfl
 
 /-- `R'[x_1, …, x_n]` as a module over `R[x_1, …, x_n]`, the left factor of the base change. -/
-abbrev leftFactor (R R' : Type u) [CommRing R] [CommRing R'] [Algebra R R'] (n : ℕ) :
+abbrev _root_.Stacks.Dualizing.FlatEpimorphism.leftFactor (R R' : Type u) [CommRing R] [CommRing R'] [Algebra R R'] (n : ℕ) :
     ModuleCat (MvPolynomial (Fin n) R) :=
-  (ModuleCat.restrictScalars (polyMap (R := R) (R' := R') (n := n))).obj
+  (ModuleCat.restrictScalars (Stacks.Dualizing.FlatEpimorphism.polyMap (R := R) (R' := R') (n := n))).obj
     (ModuleCat.of (MvPolynomial (Fin n) R') (MvPolynomial (Fin n) R'))
 
 /-- An `R'`-module read over `R[x_1, …, x_n]` through `ψ`. -/
-abbrev restricted (N : ModuleCat.{max v u} R') : ModuleCat.{max v u} (MvPolynomial (Fin n) R) :=
+abbrev _root_.Stacks.Dualizing.FlatEpimorphism.restricted (N : ModuleCat.{max v u} R') : ModuleCat.{max v u} (MvPolynomial (Fin n) R) :=
   (ModuleCat.restrictScalars ψ).obj N
 
 /-- A polynomial over `R'`, read in `leftFactor`. -/
-def toQ (R : Type u) {R' : Type u} [CommRing R] [CommRing R'] [Algebra R R'] {n : ℕ}
-    (q : MvPolynomial (Fin n) R') : leftFactor R R' n := q
+def _root_.Stacks.Dualizing.FlatEpimorphism.toQ (R : Type u) {R' : Type u} [CommRing R] [CommRing R'] [Algebra R R'] {n : ℕ}
+    (q : MvPolynomial (Fin n) R') : Stacks.Dualizing.FlatEpimorphism.leftFactor R R' n := q
 
 /-- An element of an `R'`-module, read in its restriction along `ψ`. -/
-def toM {N : ModuleCat.{max v u} R'} (m : N) : restricted ψ N := m
+def _root_.Stacks.Dualizing.FlatEpimorphism.toM {N : ModuleCat.{max v u} R'} (m : N) : Stacks.Dualizing.FlatEpimorphism.restricted ψ N := m
 
 section
 
@@ -218,20 +218,20 @@ variable (N : ModuleCat.{max v u} R')
 
 local notation "P₀" => MvPolynomial (Fin n) R
 local notation "P₁" => MvPolynomial (Fin n) R'
-local notation "Q" => leftFactor R R' n
-local notation "Mψ" => restricted ψ N
+local notation "Q" => Stacks.Dualizing.FlatEpimorphism.leftFactor R R' n
+local notation "Mψ" => Stacks.Dualizing.FlatEpimorphism.restricted ψ N
 
 variable [Algebra.IsEpi R R']
 
 include hψ in
 /-- **Constants pass through the tensor product.**  Since `R → R'` is an epimorphism,
 `c ⊗ m = 1 ⊗ c m` for a constant `c ∈ R'` of `R'[x_1, …, x_n]`. -/
-theorem one_tmul_smul_eq_C_tmul (c : R') (m : N) :
-    (toQ R (1 : P₁)) ⊗ₜ[P₀] (toM ψ (c • m : N)) =
-      (toQ R (MvPolynomial.C c : P₁)) ⊗ₜ[P₀] (toM ψ m) := by
+theorem _root_.Stacks.Dualizing.FlatEpimorphism.one_tmul_smul_eq_C_tmul (c : R') (m : N) :
+    (Stacks.Dualizing.FlatEpimorphism.toQ R (1 : P₁)) ⊗ₜ[P₀] (Stacks.Dualizing.FlatEpimorphism.toM ψ (c • m : N)) =
+      (Stacks.Dualizing.FlatEpimorphism.toQ R (MvPolynomial.C c : P₁)) ⊗ₜ[P₀] (Stacks.Dualizing.FlatEpimorphism.toM ψ m) := by
   let f : R' →+ R' →+ TensorProduct P₀ Q Mψ :=
     AddMonoidHom.mk' (fun c => AddMonoidHom.mk'
-      (fun d => (toQ R (MvPolynomial.C c : P₁)) ⊗ₜ[P₀] (toM ψ (d • m : N)))
+      (fun d => (Stacks.Dualizing.FlatEpimorphism.toQ R (MvPolynomial.C c : P₁)) ⊗ₜ[P₀] (Stacks.Dualizing.FlatEpimorphism.toM ψ (d • m : N)))
       (fun d d' => by rw [add_smul]; exact TensorProduct.tmul_add _ _ _))
       (fun c c' => by
         ext d
@@ -241,72 +241,72 @@ theorem one_tmul_smul_eq_C_tmul (c : R') (m : N) :
     intro r c d
     have hr : ψ (MvPolynomial.C r) = algebraMap R R' r := by
       rw [← hψ]; rfl
-    have hC : toQ R (MvPolynomial.C (r • c) : P₁) =
-        (MvPolynomial.C r : P₀) • toQ R (MvPolynomial.C c : P₁) := by
-      change (MvPolynomial.C (r • c) : P₁) = polyMap (MvPolynomial.C r) * MvPolynomial.C c
+    have hC : Stacks.Dualizing.FlatEpimorphism.toQ R (MvPolynomial.C (r • c) : P₁) =
+        (MvPolynomial.C r : P₀) • Stacks.Dualizing.FlatEpimorphism.toQ R (MvPolynomial.C c : P₁) := by
+      change (MvPolynomial.C (r • c) : P₁) = Stacks.Dualizing.FlatEpimorphism.polyMap (MvPolynomial.C r) * MvPolynomial.C c
       rw [Algebra.smul_def, MvPolynomial.C_mul]
-      simp [polyMap]
-    have hm : (toM ψ ((r • d) • m : N)) = (MvPolynomial.C r : P₀) • (toM ψ (d • m : N)) := by
+      simp [Stacks.Dualizing.FlatEpimorphism.polyMap]
+    have hm : (Stacks.Dualizing.FlatEpimorphism.toM ψ ((r • d) • m : N)) = (MvPolynomial.C r : P₀) • (Stacks.Dualizing.FlatEpimorphism.toM ψ (d • m : N)) := by
       change ((r • d) • m : N) = ψ (MvPolynomial.C r) • (d • m)
       rw [hr, Algebra.smul_def, mul_smul]
-    change (toQ R (MvPolynomial.C (r • c) : P₁)) ⊗ₜ[P₀] (toM ψ (d • m : N)) =
-      (toQ R (MvPolynomial.C c : P₁)) ⊗ₜ[P₀] (toM ψ ((r • d) • m : N))
+    change (Stacks.Dualizing.FlatEpimorphism.toQ R (MvPolynomial.C (r • c) : P₁)) ⊗ₜ[P₀] (Stacks.Dualizing.FlatEpimorphism.toM ψ (d • m : N)) =
+      (Stacks.Dualizing.FlatEpimorphism.toQ R (MvPolynomial.C c : P₁)) ⊗ₜ[P₀] (Stacks.Dualizing.FlatEpimorphism.toM ψ ((r • d) • m : N))
     rw [hC, hm]
     exact TensorProduct.smul_tmul _ _ _
   let β := TensorProduct.liftAddHom f hf
   have h := congrArg β ((Algebra.isEpi_iff_forall_one_tmul_eq R R').mp inferInstance c)
   simp only [β, TensorProduct.liftAddHom_tmul] at h
-  change (toQ R (MvPolynomial.C 1 : P₁)) ⊗ₜ[P₀] (toM ψ (c • m : N)) =
-    (toQ R (MvPolynomial.C c : P₁)) ⊗ₜ[P₀] (toM ψ ((1 : R') • m : N)) at h
+  change (Stacks.Dualizing.FlatEpimorphism.toQ R (MvPolynomial.C 1 : P₁)) ⊗ₜ[P₀] (Stacks.Dualizing.FlatEpimorphism.toM ψ (c • m : N)) =
+    (Stacks.Dualizing.FlatEpimorphism.toQ R (MvPolynomial.C c : P₁)) ⊗ₜ[P₀] (Stacks.Dualizing.FlatEpimorphism.toM ψ ((1 : R') • m : N)) at h
   rwa [MvPolynomial.C_1, one_smul] at h
 
 include hψ in
 /-- Every tensor `q ⊗ m` is `1 ⊗ q m`. -/
-theorem one_tmul_evalHom_smul (q : P₁) (m : N) :
-    (toQ R (1 : P₁)) ⊗ₜ[P₀] (toM ψ (evalHom ψ q • m : N)) = (toQ R q) ⊗ₜ[P₀] (toM ψ m) := by
+theorem _root_.Stacks.Dualizing.FlatEpimorphism.one_tmul_evalHom_smul (q : P₁) (m : N) :
+    (Stacks.Dualizing.FlatEpimorphism.toQ R (1 : P₁)) ⊗ₜ[P₀] (Stacks.Dualizing.FlatEpimorphism.toM ψ (Stacks.Dualizing.FlatEpimorphism.evalHom ψ q • m : N)) = (Stacks.Dualizing.FlatEpimorphism.toQ R q) ⊗ₜ[P₀] (Stacks.Dualizing.FlatEpimorphism.toM ψ m) := by
   induction q using MvPolynomial.induction_on generalizing m with
-  | C c => rw [evalHom_C]; exact one_tmul_smul_eq_C_tmul ψ hψ N c m
+  | C c => rw [Stacks.Dualizing.FlatEpimorphism.evalHom_C]; exact Stacks.Dualizing.FlatEpimorphism.one_tmul_smul_eq_C_tmul ψ hψ N c m
   | add p q hp hq =>
     rw [map_add, add_smul]
-    change (toQ R (1 : P₁)) ⊗ₜ[P₀] (toM ψ ((evalHom ψ p • m : N)) + (toM ψ (evalHom ψ q • m : N))) =
-      ((toQ R p) + (toQ R q)) ⊗ₜ[P₀] (toM ψ m)
+    change (Stacks.Dualizing.FlatEpimorphism.toQ R (1 : P₁)) ⊗ₜ[P₀] (Stacks.Dualizing.FlatEpimorphism.toM ψ ((Stacks.Dualizing.FlatEpimorphism.evalHom ψ p • m : N)) + (Stacks.Dualizing.FlatEpimorphism.toM ψ (Stacks.Dualizing.FlatEpimorphism.evalHom ψ q • m : N))) =
+      ((Stacks.Dualizing.FlatEpimorphism.toQ R p) + (Stacks.Dualizing.FlatEpimorphism.toQ R q)) ⊗ₜ[P₀] (Stacks.Dualizing.FlatEpimorphism.toM ψ m)
     rw [TensorProduct.tmul_add, hp, hq, TensorProduct.add_tmul]
   | mul_X p i hp =>
-    have hX : (toQ R (p * MvPolynomial.X i : P₁)) = (MvPolynomial.X i : P₀) • (toQ R p) := by
-      change (p * MvPolynomial.X i : P₁) = polyMap (MvPolynomial.X i) * p
-      simp [polyMap, mul_comm]
-    have hm : (toM ψ (ψ (MvPolynomial.X i) • m : N)) = (MvPolynomial.X i : P₀) • (toM ψ m) := rfl
-    have he : evalHom ψ (p * MvPolynomial.X i) = evalHom ψ p * ψ (MvPolynomial.X i) := by
-      simp [evalHom]
+    have hX : (Stacks.Dualizing.FlatEpimorphism.toQ R (p * MvPolynomial.X i : P₁)) = (MvPolynomial.X i : P₀) • (Stacks.Dualizing.FlatEpimorphism.toQ R p) := by
+      change (p * MvPolynomial.X i : P₁) = Stacks.Dualizing.FlatEpimorphism.polyMap (MvPolynomial.X i) * p
+      simp [Stacks.Dualizing.FlatEpimorphism.polyMap, mul_comm]
+    have hm : (Stacks.Dualizing.FlatEpimorphism.toM ψ (ψ (MvPolynomial.X i) • m : N)) = (MvPolynomial.X i : P₀) • (Stacks.Dualizing.FlatEpimorphism.toM ψ m) := rfl
+    have he : Stacks.Dualizing.FlatEpimorphism.evalHom ψ (p * MvPolynomial.X i) = Stacks.Dualizing.FlatEpimorphism.evalHom ψ p * ψ (MvPolynomial.X i) := by
+      simp [Stacks.Dualizing.FlatEpimorphism.evalHom]
     rw [he, mul_smul, hp, hX, hm]
     exact (TensorProduct.smul_tmul _ _ _).symm
 
 include hψ in
 /-- The comparison `N|_P ⊗_P P' → N|_{P'}` is bijective, its inverse being `m ↦ 1 ⊗ m`. -/
-theorem baseChangeHom_bijective : Function.Bijective (baseChangeHom ψ hψ N) := by
-  refine ⟨fun x y hxy => ?_, fun m => ⟨(toQ R (1 : P₁)) ⊗ₜ[P₀] (toM ψ m), ?_⟩⟩
+theorem _root_.Stacks.Dualizing.FlatEpimorphism.baseChangeHom_bijective : Function.Bijective (Stacks.Dualizing.FlatEpimorphism.baseChangeHom ψ hψ N) := by
+  refine ⟨fun x y hxy => ?_, fun m => ⟨(Stacks.Dualizing.FlatEpimorphism.toQ R (1 : P₁)) ⊗ₜ[P₀] (Stacks.Dualizing.FlatEpimorphism.toM ψ m), ?_⟩⟩
   · have key : ∀ x : TensorProduct P₀ Q Mψ,
-        (toQ R (1 : P₁)) ⊗ₜ[P₀] (toM ψ (baseChangeHom ψ hψ N x : N)) = x := by
+        (Stacks.Dualizing.FlatEpimorphism.toQ R (1 : P₁)) ⊗ₜ[P₀] (Stacks.Dualizing.FlatEpimorphism.toM ψ (Stacks.Dualizing.FlatEpimorphism.baseChangeHom ψ hψ N x : N)) = x := by
       intro x
       induction x using TensorProduct.inductionOn with
-      | tmul q m => exact one_tmul_evalHom_smul ψ hψ N q m
+      | tmul q m => exact Stacks.Dualizing.FlatEpimorphism.one_tmul_evalHom_smul ψ hψ N q m
       | add x y hx hy =>
-        exact (congrArg (fun z => toQ R (1 : P₁) ⊗ₜ[P₀] toM ψ z)
-          (map_add (baseChangeHom ψ hψ N).hom x y)).trans
+        exact (congrArg (fun z => Stacks.Dualizing.FlatEpimorphism.toQ R (1 : P₁) ⊗ₜ[P₀] Stacks.Dualizing.FlatEpimorphism.toM ψ z)
+          (map_add (Stacks.Dualizing.FlatEpimorphism.baseChangeHom ψ hψ N).hom x y)).trans
             ((TensorProduct.tmul_add _ _ _).trans (congrArg₂ (· + ·) hx hy))
     rw [← key x, ← key y]
     exact congrArg _ hxy
-  · change evalHom ψ 1 • m = m
+  · change Stacks.Dualizing.FlatEpimorphism.evalHom ψ 1 • m = m
     rw [map_one, one_smul]
 
 /-- **Base change along `P → P'` of an `R'`-module is the module itself.**  For `R → R'` an
 epimorphism, `P = R[x_1, …, x_n]`, `P' = R'[x_1, …, x_n]` and a map `ψ : P → R'` over `R`,
 every `R'`-module `N` satisfies `N|_P ⊗_P P' = N|_{P'}`, the second restriction being along the
 evaluation `P' → R'` at the images of the variables. -/
-def baseChangeIso :
-    (ModuleCat.extendScalars.{u, u, max v u} (polyMap (R := R) (R' := R') (n := n))).obj Mψ ≅
-      (ModuleCat.restrictScalars (evalHom ψ)).obj N :=
-  (LinearEquiv.ofBijective (baseChangeHom ψ hψ N).hom (baseChangeHom_bijective ψ hψ N)).toModuleIso
+def _root_.Stacks.Dualizing.FlatEpimorphism.baseChangeIso :
+    (ModuleCat.extendScalars.{u, u, max v u} (Stacks.Dualizing.FlatEpimorphism.polyMap (R := R) (R' := R') (n := n))).obj Mψ ≅
+      (ModuleCat.restrictScalars (Stacks.Dualizing.FlatEpimorphism.evalHom ψ)).obj N :=
+  (LinearEquiv.ofBijective (Stacks.Dualizing.FlatEpimorphism.baseChangeHom ψ hψ N).hom (Stacks.Dualizing.FlatEpimorphism.baseChangeHom_bijective ψ hψ N)).toModuleIso
 
 end
 
@@ -319,23 +319,23 @@ variable {P B : Type u} [CommRing P] [CommRing B] (ψ : P →+* B)
 /-- **The cohomology of `RHom_ψ(K)` is that of `RHom_P(B, K)`**, as modules over `P`: both are
 `Ext^q_P(B, K)`, by [Stacks, Tag 0A71] on the one side and by the comparison of `Ext` with the
 cohomology of derived Hom on the other. -/
-def derivedHomHomologyIso (K : DerivedCategory (ModuleCat.{max v u} P)) (q : ℤ) :
+def _root_.Stacks.Dualizing.FlatEpimorphism.derivedHomHomologyIso (K : DerivedCategory (ModuleCat.{max v u} P)) (q : ℤ) :
     (ModuleCat.restrictScalars ψ).obj
         ((DerivedCategory.homologyFunctor (ModuleCat.{max v u} B) q).obj
-          ((Dualizing.derivedHom.{u, v} ψ).obj K)) ≅
+          ((Stacks.Dualizing.derivedHom.{u, v} ψ).obj K)) ≅
       (DerivedCategory.homologyFunctor (ModuleCat.{max v u} P) q).obj
-        ((Dualizing.dualizingDerivedHomFunctor.{u, max u v} P K).obj
+        ((Stacks.Dualizing.dualizingDerivedHomFunctor.{u, max u v} P K).obj
           (.op ((DerivedCategory.singleFunctor (ModuleCat.{max v u} P) 0).obj
             ((ModuleCat.restrictScalars ψ).obj (ModuleCat.of B (ULift.{v} B)))))) := by
   letI : Algebra P B := ψ.toAlgebra
-  let e := (Dualizing.derivedCoextendScalarsHomologyLinearEquivExt ψ
-    (Dualizing.derivedHom.{u, v} ψ) (InvertibleKernel.derivedHomUnit.{u, v} ψ)).linearEquiv K q
+  let e := (Stacks.Dualizing.derivedCoextendScalarsHomologyLinearEquivExt ψ
+    (Stacks.Dualizing.derivedHom.{u, v} ψ) (Stacks.Dualizing.InvertibleKernel.derivedHomUnit.{u, v} ψ)).linearEquiv K q
   let M := (ModuleCat.restrictScalars ψ).obj (ModuleCat.of B (ULift.{v} B))
-  let e₂ : DerivedCategory.Ext ((DerivedCategory.singleFunctor (ModuleCat.{max v u} P) 0).obj M)
+  let e₂ : Stacks.CategoryTheory.DerivedCategory.Ext ((DerivedCategory.singleFunctor (ModuleCat.{max v u} P) 0).obj M)
       K q ≃ₗ[P] (DerivedCategory.homologyFunctor (ModuleCat.{max v u} P) q).obj
-        ((Dualizing.dualizingDerivedHomFunctor.{u, max u v} P K).obj
+        ((Stacks.Dualizing.dualizingDerivedHomFunctor.{u, max u v} P K).obj
           (.op ((DerivedCategory.singleFunctor (ModuleCat.{max v u} P) 0).obj M))) :=
-    Dualizing.extIntoOmegaAtLinearEquiv.{u, max u v} P K q M
+    Stacks.Dualizing.extIntoOmegaAtLinearEquiv.{u, max u v} P K q M
   exact (e.trans e₂).toModuleIso
 
 end Homology
@@ -345,7 +345,7 @@ section Single
 variable {A : Type u} [CommRing A]
 
 /-- An object of `D(A)` with the cohomology of a single complex `W[-c]` is that single complex. -/
-theorem nonempty_iso_single_of_homologyIso (X : DerivedCategory (ModuleCat.{max v u} A))
+theorem _root_.Stacks.Dualizing.FlatEpimorphism.nonempty_iso_single_of_homologyIso (X : DerivedCategory (ModuleCat.{max v u} A))
     (W : ModuleCat.{max v u} A) (c : ℤ)
     (h : ∀ q : ℤ, Nonempty ((DerivedCategory.homologyFunctor (ModuleCat.{max v u} A) q).obj X ≅
       (DerivedCategory.homologyFunctor (ModuleCat.{max v u} A) q).obj
@@ -377,30 +377,30 @@ variable {R R' : Type u} [CommRing R] [CommRing R'] [Algebra R R']
 
 /-- The presentation of the identity of `R'` by `R'[x_1, …, x_n] → R'`, evaluation at the images
 of the variables of a presentation `p` of `R → R'`. -/
-def evalPresentation (p : PolynomialPresentation (algebraMap R R')) :
-    PolynomialPresentation (algebraMap R' R') where
+def _root_.Stacks.Dualizing.FlatEpimorphism.evalPresentation (p : Stacks.Dualizing.PolynomialPresentation (algebraMap R R')) :
+    Stacks.Dualizing.PolynomialPresentation (algebraMap R' R') where
   variableCount := p.variableCount
-  toRingHom := evalHom p.toRingHom
+  toRingHom := Stacks.Dualizing.FlatEpimorphism.evalHom p.toRingHom
   commutes := RingHom.ext fun c => by
-    rw [RingHom.comp_apply, evalHom_C]
+    rw [RingHom.comp_apply, Stacks.Dualizing.FlatEpimorphism.evalHom_C]
     rfl
-  surjective := evalHom_surjective _
+  surjective := Stacks.Dualizing.FlatEpimorphism.evalHom_surjective _
 
 /-- **`ω_{R'/R'} = R'` at the presentation `evalPresentation p`**, by [Stacks, Tag 0BZJ] and the
 one-variable computation at the localization of `R'` away from `1`. -/
-theorem nonempty_evalPresentation_upperShriek_unit (p : PolynomialPresentation (algebraMap R R')) :
-    Nonempty ((evalPresentation p).upperShriekFunctor.{u, v}.obj
-      (Stacks0BZE.unitObject.{u, v} R') ≅ Stacks0BZE.unitObject.{u, v} R') := by
+theorem _root_.Stacks.Dualizing.FlatEpimorphism.nonempty_evalPresentation_upperShriek_unit (p : Stacks.Dualizing.PolynomialPresentation (algebraMap R R')) :
+    Nonempty ((Stacks.Dualizing.FlatEpimorphism.evalPresentation p).upperShriekFunctor.{u, v}.obj
+      (Stacks.Stacks0BZE.unitObject.{u, v} R') ≅ Stacks.Stacks0BZE.unitObject.{u, v} R') := by
   let : IsLocalization.Away (1 : R') R' :=
     IsLocalization.away_of_isUnit_of_bijective R' isUnit_one Function.bijective_id
-  obtain ⟨e⟩ := PolynomialPresentation.nonempty_upperShriekFunctor_iso.{u, v} (algebraMap R' R')
-    (evalPresentation p) (awayPresentation (1 : R') (S := R'))
-  exact ⟨e.app _ ≪≫ upperShriekFunctor_unitObject_iso_away (1 : R')⟩
+  obtain ⟨e⟩ := Stacks.Dualizing.PolynomialPresentation.nonempty_upperShriekFunctor_iso.{u, v} (algebraMap R' R')
+    (Stacks.Dualizing.FlatEpimorphism.evalPresentation p) (Stacks.Dualizing.awayPresentation (1 : R') (S := R'))
+  exact ⟨e.app _ ≪≫ Stacks.Dualizing.upperShriekFunctor_unitObject_iso_away (1 : R')⟩
 
 /-- `R[x_1, …, x_n] → R'[x_1, …, x_n]` is flat when `R → R'` is. -/
-theorem polyMap_flat [Module.Flat R R'] (n : ℕ) : (polyMap (R := R) (R' := R') (n := n)).Flat := by
+theorem _root_.Stacks.Dualizing.FlatEpimorphism.polyMap_flat [Module.Flat R R'] (n : ℕ) : (Stacks.Dualizing.FlatEpimorphism.polyMap (R := R) (R' := R') (n := n)).Flat := by
   let := MvPolynomial.algebraMvPolynomial (σ := Fin n) (R := R) (S := R')
-  exact RingHom.flat_algebraMap_iff.mpr (flat_mvPolynomial_of_flat (Fin n))
+  exact RingHom.flat_algebraMap_iff.mpr (Stacks.Dualizing.flat_mvPolynomial_of_flat (Fin n))
 
 variable [Module.Flat R R'] [Algebra.IsEpi R R'] [Algebra.FinitePresentation R R']
 
@@ -411,97 +411,97 @@ isomorphic cohomology in every degree.  Indeed `P → P'` is flat and `R'` is pe
 [Stacks, Tag 0A6A] identifies the base change to `P'` of the cohomology of the first with the
 cohomology of `RHom_{P'}(R' ⊗_P P', P')`; and since `R → R'` is an epimorphism, both
 `R' ⊗_P P'` and the base change of an `R'`-module are the module itself. -/
-theorem nonempty_homologyIso (p : PolynomialPresentation (algebraMap R R')) (q : ℤ) :
+theorem _root_.Stacks.Dualizing.FlatEpimorphism.nonempty_homologyIso (p : Stacks.Dualizing.PolynomialPresentation (algebraMap R R')) (q : ℤ) :
     Nonempty ((DerivedCategory.homologyFunctor (ModuleCat.{max v u} R') q).obj
-        ((Dualizing.derivedHom.{u, v} p.toRingHom).obj (Stacks0BZE.unitObject.{u, v} p.Poly)) ≅
+        ((Stacks.Dualizing.derivedHom.{u, v} p.toRingHom).obj (Stacks.Stacks0BZE.unitObject.{u, v} p.Poly)) ≅
       (DerivedCategory.homologyFunctor (ModuleCat.{max v u} R') q).obj
-        ((Dualizing.derivedHom.{u, v} (evalHom p.toRingHom)).obj
-          (Stacks0BZE.unitObject.{u, v} (MvPolynomial (Fin p.variableCount) R')))) := by
+        ((Stacks.Dualizing.derivedHom.{u, v} (Stacks.Dualizing.FlatEpimorphism.evalHom p.toRingHom)).obj
+          (Stacks.Stacks0BZE.unitObject.{u, v} (MvPolynomial (Fin p.variableCount) R')))) := by
   let ψ := p.toRingHom
   have hψ : ψ.comp MvPolynomial.C = algebraMap R R' := p.commutes
-  let g := polyMap (R := R) (R' := R') (n := p.variableCount)
-  have hg : g.Flat := polyMap_flat p.variableCount
-  let ψ' := evalHom ψ
+  let g := Stacks.Dualizing.FlatEpimorphism.polyMap (R := R) (R' := R') (n := p.variableCount)
+  have hg : g.Flat := Stacks.Dualizing.FlatEpimorphism.polyMap_flat p.variableCount
+  let ψ' := Stacks.Dualizing.FlatEpimorphism.evalHom ψ
   let N₀ := ModuleCat.of R' (ULift.{v} R')
-  have hM : StacksDraft.Perfect.IsPerfect
+  have hM : Stacks.StacksDraft.Perfect.IsPerfect
       ((DerivedCategory.singleFunctor (ModuleCat.{max v u} p.Poly) 0).obj
         ((ModuleCat.restrictScalars ψ).obj N₀)) := by
     let : Algebra p.Poly R' := ψ.toAlgebra
-    have hA : StacksDraft.Perfect.IsPerfectModule (R := p.Poly) R' :=
+    have hA : Stacks.StacksDraft.Perfect.IsPerfectModule (R := p.Poly) R' :=
       p.isPerfectModule_of_flat_of_finitePresentation
         (RingHom.flat_algebraMap_iff.mpr inferInstance)
         (RingHom.finitePresentation_algebraMap.mpr inferInstance)
-    have hU : StacksDraft.Perfect.IsPerfectModule (R := p.Poly) (ULift.{v} R') :=
-      StacksDraft.Perfect.isPerfectModule_ulift R' hA
-    exact StacksDraft.Perfect.isPerfect_of_iso
+    have hU : Stacks.StacksDraft.Perfect.IsPerfectModule (R := p.Poly) (ULift.{v} R') :=
+      Stacks.StacksDraft.Perfect.isPerfectModule_ulift R' hA
+    exact Stacks.StacksDraft.Perfect.isPerfect_of_iso
       ((DerivedCategory.singleFunctor (ModuleCat.{max v u} p.Poly) 0).mapIso
-        (InvertibleKernel.restrictedLiftIso.{u, v} (R := p.Poly) (A := R'))) hU
+        (Stacks.Dualizing.InvertibleKernel.restrictedLiftIso.{u, v} (R := p.Poly) (A := R'))) hU
   let eK : let : PreservesFiniteLimits (ModuleCat.extendScalars.{u, u, max v u} g) :=
-        extendScalars_preservesFiniteLimits_of_flat'.{u, v} g hg
+        Stacks.extendScalars_preservesFiniteLimits_of_flat'.{u, v} g hg
       (ModuleCat.extendScalars.{u, u, max v u} g).mapDerivedCategory.obj
-          (Stacks0BZE.unitObject.{u, v} p.Poly) ≅
-        Stacks0BZE.unitObject.{u, v} (MvPolynomial (Fin p.variableCount) R') := by
+          (Stacks.Stacks0BZE.unitObject.{u, v} p.Poly) ≅
+        Stacks.Stacks0BZE.unitObject.{u, v} (MvPolynomial (Fin p.variableCount) R') := by
     let : PreservesFiniteLimits (ModuleCat.extendScalars.{u, u, max v u} g) :=
-      extendScalars_preservesFiniteLimits_of_flat'.{u, v} g hg
+      Stacks.extendScalars_preservesFiniteLimits_of_flat'.{u, v} g hg
     exact ((ModuleCat.extendScalars.{u, u, max v u} g).mapDerivedCategorySingleFunctor 0).app
         (ModuleCat.of p.Poly (ULift.{max v u} p.Poly)) ≪≫
       (DerivedCategory.singleFunctor (ModuleCat.{max v u} _) 0).mapIso
-        (extendScalarsULiftIso.{u, v} g)
+        (Stacks.Dualizing.extendScalarsULiftIso.{u, v} g)
   let HX := (DerivedCategory.homologyFunctor (ModuleCat.{max v u} R') q).obj
-    ((Dualizing.derivedHom.{u, v} ψ).obj (Stacks0BZE.unitObject.{u, v} p.Poly))
+    ((Stacks.Dualizing.derivedHom.{u, v} ψ).obj (Stacks.Stacks0BZE.unitObject.{u, v} p.Poly))
   let HY := (DerivedCategory.homologyFunctor (ModuleCat.{max v u} R') q).obj
-    ((Dualizing.derivedHom.{u, v} ψ').obj
-      (Stacks0BZE.unitObject.{u, v} (MvPolynomial (Fin p.variableCount) R')))
+    ((Stacks.Dualizing.derivedHom.{u, v} ψ').obj
+      (Stacks.Stacks0BZE.unitObject.{u, v} (MvPolynomial (Fin p.variableCount) R')))
   let e : (ModuleCat.restrictScalars ψ').obj HX ≅ (ModuleCat.restrictScalars ψ').obj HY :=
-    (baseChangeIso ψ hψ HX).symm ≪≫
+    (Stacks.Dualizing.FlatEpimorphism.baseChangeIso ψ hψ HX).symm ≪≫
       (ModuleCat.extendScalars.{u, u, max v u} g).mapIso
-        (derivedHomHomologyIso ψ (Stacks0BZE.unitObject.{u, v} p.Poly) q) ≪≫
-      extendScalarsDerivedHomHomologyIso g hg _ hM _ (baseChangeIso ψ hψ N₀) _ _ eK q ≪≫
-      (derivedHomHomologyIso ψ' _ q).symm
+        (Stacks.Dualizing.FlatEpimorphism.derivedHomHomologyIso ψ (Stacks.Stacks0BZE.unitObject.{u, v} p.Poly) q) ≪≫
+      Stacks.Dualizing.FlatEpimorphism.extendScalarsDerivedHomHomologyIso g hg _ hM _ (Stacks.Dualizing.FlatEpimorphism.baseChangeIso ψ hψ N₀) _ _ eK q ≪≫
+      (Stacks.Dualizing.FlatEpimorphism.derivedHomHomologyIso ψ' _ q).symm
   let : Algebra (MvPolynomial (Fin p.variableCount) R') R' := ψ'.toAlgebra
-  exact ⟨(InvertibleKernel.linearEquivOfSurjectiveRestriction.{u, v} ψ'
-    (evalHom_surjective ψ) HX HY e.toLinearEquiv).toModuleIso⟩
+  exact ⟨(Stacks.Dualizing.InvertibleKernel.linearEquivOfSurjectiveRestriction.{u, v} ψ'
+    (Stacks.Dualizing.FlatEpimorphism.evalHom_surjective ψ) HX HY e.toLinearEquiv).toModuleIso⟩
 
 /-- **`ω_{R'/R} = R'` for a flat epimorphism of finite presentation.**  Let `R → R'` be flat, of
 finite presentation and an epimorphism of rings.  Then the relative dualizing complex
 `φ^!(R)` of any polynomial presentation of `R → R'` is `R'` in degree zero. -/
-theorem nonempty_upperShriekFunctor_unitObject_iso (p : PolynomialPresentation (algebraMap R R')) :
-    Nonempty (p.upperShriekFunctor.{u, v}.obj (Stacks0BZE.unitObject.{u, v} R) ≅
-      Stacks0BZE.unitObject.{u, v} R') := by
+theorem _root_.Stacks.Dualizing.FlatEpimorphism.nonempty_upperShriekFunctor_unitObject_iso (p : Stacks.Dualizing.PolynomialPresentation (algebraMap R R')) :
+    Nonempty (p.upperShriekFunctor.{u, v}.obj (Stacks.Stacks0BZE.unitObject.{u, v} R) ≅
+      Stacks.Stacks0BZE.unitObject.{u, v} R') := by
   let n : ℤ := (p.variableCount : ℤ)
   let W := ModuleCat.of R' (ULift.{max v u} R')
   let D := DerivedCategory (ModuleCat.{max v u} R')
-  let X := (Dualizing.derivedHom.{u, v} p.toRingHom).obj (Stacks0BZE.unitObject.{u, v} p.Poly)
-  let Y := (Dualizing.derivedHom.{u, v} (evalHom p.toRingHom)).obj
-    (Stacks0BZE.unitObject.{u, v} (MvPolynomial (Fin p.variableCount) R'))
-  obtain ⟨e₁⟩ := nonempty_evalPresentation_upperShriek_unit.{u, v} p
+  let X := (Stacks.Dualizing.derivedHom.{u, v} p.toRingHom).obj (Stacks.Stacks0BZE.unitObject.{u, v} p.Poly)
+  let Y := (Stacks.Dualizing.derivedHom.{u, v} (Stacks.Dualizing.FlatEpimorphism.evalHom p.toRingHom)).obj
+    (Stacks.Stacks0BZE.unitObject.{u, v} (MvPolynomial (Fin p.variableCount) R'))
+  obtain ⟨e₁⟩ := Stacks.Dualizing.FlatEpimorphism.nonempty_evalPresentation_upperShriek_unit.{u, v} p
   let eY₀ : (shiftFunctor D n).obj Y ≅ (DerivedCategory.singleFunctor _ 0).obj W :=
-    (shiftFunctor D n).mapIso ((Dualizing.derivedHom.{u, v} (evalHom p.toRingHom)).mapIso
-      (evalPresentation p).derivedExtensionUnitObjectIso.symm) ≪≫ e₁
+    (shiftFunctor D n).mapIso ((Stacks.Dualizing.derivedHom.{u, v} (Stacks.Dualizing.FlatEpimorphism.evalHom p.toRingHom)).mapIso
+      (Stacks.Dualizing.FlatEpimorphism.evalPresentation p).derivedExtensionUnitObjectIso.symm) ≪≫ e₁
   let eY : Y ≅ (DerivedCategory.singleFunctor (ModuleCat.{max v u} R') n).obj W :=
     (shiftFunctorCompIsoId D n (-n) (by omega)).symm.app Y ≪≫ (shiftFunctor D (-n)).mapIso eY₀ ≪≫
       ((DerivedCategory.singleFunctors (ModuleCat.{max v u} R')).shiftIso (-n) n 0
         (by omega)).app W
-  obtain ⟨eX⟩ := nonempty_iso_single_of_homologyIso X W n fun q => by
-    obtain ⟨κ⟩ := nonempty_homologyIso.{u, v} p q
+  obtain ⟨eX⟩ := Stacks.Dualizing.FlatEpimorphism.nonempty_iso_single_of_homologyIso X W n fun q => by
+    obtain ⟨κ⟩ := Stacks.Dualizing.FlatEpimorphism.nonempty_homologyIso.{u, v} p q
     exact ⟨κ ≪≫ (DerivedCategory.homologyFunctor _ q).mapIso eY⟩
-  exact ⟨(shiftFunctor D n).mapIso ((Dualizing.derivedHom.{u, v} p.toRingHom).mapIso
+  exact ⟨(shiftFunctor D n).mapIso ((Stacks.Dualizing.derivedHom.{u, v} p.toRingHom).mapIso
       p.derivedExtensionUnitObjectIso ≪≫ eX) ≪≫
     ((DerivedCategory.singleFunctors (ModuleCat.{max v u} R')).shiftIso n 0 n (by omega)).app W⟩
 
 /-- **[Stacks, Tag 0C0H] for a flat epimorphism of finite presentation.**  Let `R → R'` be flat,
 of finite presentation and an epimorphism of rings.  Then the algebraic upper shriek functor of
 `φ : R → R'`, read at any polynomial presentation, is `- ⊗_R^L R'`. -/
-theorem nonempty_upperShriekFunctor_iso_derivedTensorProduct
-    (p : PolynomialPresentation (algebraMap R R')) :
+theorem _root_.Stacks.Dualizing.FlatEpimorphism.nonempty_upperShriekFunctor_iso_derivedTensorProduct
+    (p : Stacks.Dualizing.PolynomialPresentation (algebraMap R R')) :
     Nonempty (p.upperShriekFunctor.{u, v} ≅
-      derivedTensorProductOver.{u, v} (algebraMap R R') (Stacks0BZE.unitObject.{u, v} R')) := by
+      Stacks.Dualizing.derivedTensorProductOver.{u, v} (algebraMap R R') (Stacks.Stacks0BZE.unitObject.{u, v} R')) := by
   obtain ⟨e₀⟩ := p.upperShriekFunctor_iso_derivedTensorProduct.{u, v}
     (p.isPerfectModule_of_flat_of_finitePresentation
       (RingHom.flat_algebraMap_iff.mpr inferInstance)
       (RingHom.finitePresentation_algebraMap.mpr inferInstance))
-  obtain ⟨e₁⟩ := nonempty_upperShriekFunctor_unitObject_iso.{u, v} p
-  exact ⟨e₀ ≪≫ derivedTensorProductOverIsoCongr _ e₁⟩
+  obtain ⟨e₁⟩ := Stacks.Dualizing.FlatEpimorphism.nonempty_upperShriekFunctor_unitObject_iso.{u, v} p
+  exact ⟨e₀ ≪≫ Stacks.Dualizing.derivedTensorProductOverIsoCongr _ e₁⟩
 
 end Main
 
@@ -516,7 +516,7 @@ presentation.**  An open immersion is flat and locally of finite presentation, a
 off the ring map for a morphism of affine schemes; it is a monomorphism, and `Spec` is faithful, so
 the ring map is an epimorphism. -/
 @[ega "IV 17.9.1" "(a) ⇒ (b), special case"]
-theorem flat_finitePresentation_isEpi_of_isOpenImmersion {R R' : Type u} [CommRing R]
+theorem _root_.Stacks.Dualizing.flat_finitePresentation_isEpi_of_isOpenImmersion {R R' : Type u} [CommRing R]
     [CommRing R'] (φ : R →+* R') (hφ : IsOpenImmersion (Spec.map (CommRingCat.ofHom φ))) :
     letI : Algebra R R' := φ.toAlgebra
     Module.Flat R R' ∧ Algebra.FinitePresentation R R' ∧ Algebra.IsEpi R R' := by
@@ -550,18 +550,18 @@ identifies the cohomology of `ω_{R'/R} = φ^!(R)` with that of `ω_{R'/R'}` com
 presentation `R'[x_1, …, x_n] → R'` obtained by base change, which is `R'` by the localization
 clause at `1 ∈ R'`.  So `φ^!(R) = R'`, and [Stacks, Tag 0BZU] — `φ` being flat of finite
 presentation, hence perfect — gives `φ^!(K) = K ⊗_R^L R'`. -/
-theorem nonempty_upperShriekFunctor_iso_derivedTensorProduct_of_isOpenImmersion
+theorem _root_.Stacks.Dualizing.nonempty_upperShriekFunctor_iso_derivedTensorProduct_of_isOpenImmersion
     {R R' : Type u} [CommRing R] [CommRing R'] (φ : R →+* R')
     (hφ : IsOpenImmersion (Spec.map (CommRingCat.ofHom φ))) :
-    Nonempty (PolynomialPresentation φ) ∧
-      ∀ p : PolynomialPresentation φ, Nonempty (p.upperShriekFunctor.{u, v} ≅
-        derivedTensorProductOver.{u, v} φ (Stacks0BZE.unitObject.{u, v} R')) := by
+    Nonempty (Stacks.Dualizing.PolynomialPresentation φ) ∧
+      ∀ p : Stacks.Dualizing.PolynomialPresentation φ, Nonempty (p.upperShriekFunctor.{u, v} ≅
+        Stacks.Dualizing.derivedTensorProductOver.{u, v} φ (Stacks.Stacks0BZE.unitObject.{u, v} R')) := by
   let : Algebra R R' := φ.toAlgebra
-  obtain ⟨hflat, hfp, hepi⟩ := flat_finitePresentation_isEpi_of_isOpenImmersion φ hφ
-  refine ⟨nonempty_polynomialPresentation φ
+  obtain ⟨hflat, hfp, hepi⟩ := Stacks.Dualizing.flat_finitePresentation_isEpi_of_isOpenImmersion φ hφ
+  refine ⟨Stacks.Dualizing.nonempty_polynomialPresentation φ
     (RingHom.FiniteType.of_finitePresentation (RingHom.finitePresentation_algebraMap.mpr hfp)),
     fun p => ?_⟩
-  exact FlatEpimorphism.nonempty_upperShriekFunctor_iso_derivedTensorProduct.{u, v}
+  exact Stacks.Dualizing.FlatEpimorphism.nonempty_upperShriekFunctor_iso_derivedTensorProduct.{u, v}
     (R := R) (R' := R') p
 
 /-- **[Stacks, Tag 0C0H].**  Let `R` be a ring.
@@ -579,19 +579,19 @@ from `f`.  The source assumes `R` Noetherian, which neither clause needs.  The f
 [Stacks, Tag 0BZH] at `R[x] → R[x]/(fx - 1)` as in the source; the second is
 `Dualizing.nonempty_upperShriekFunctor_iso_derivedTensorProduct_of_isOpenImmersion`. -/
 @[stacks 0C0H]
-theorem upperShriekFunctor_iso_derivedTensorProduct_away_and_of_isOpenImmersion
+theorem _root_.Stacks.Dualizing.upperShriekFunctor_iso_derivedTensorProduct_away_and_of_isOpenImmersion
     {R : Type u} [CommRing R] :
     (∀ (f : R) (S : Type u) [CommRing S] [Algebra R S] [IsLocalization.Away f S]
-        (p : PolynomialPresentation (algebraMap R S)),
+        (p : Stacks.Dualizing.PolynomialPresentation (algebraMap R S)),
         Nonempty (p.upperShriekFunctor.{u, v} ≅
-          derivedTensorProductOver.{u, v} (algebraMap R S) (Stacks0BZE.unitObject.{u, v} S))) ∧
+          Stacks.Dualizing.derivedTensorProductOver.{u, v} (algebraMap R S) (Stacks.Stacks0BZE.unitObject.{u, v} S))) ∧
       ∀ (R' : Type u) [CommRing R'] (φ : R →+* R'),
         IsOpenImmersion (Spec.map (CommRingCat.ofHom φ)) →
-          Nonempty (PolynomialPresentation φ) ∧
-            ∀ p : PolynomialPresentation φ, Nonempty (p.upperShriekFunctor.{u, v} ≅
-              derivedTensorProductOver.{u, v} φ (Stacks0BZE.unitObject.{u, v} R')) :=
-  ⟨fun f _ _ _ _ p => nonempty_upperShriekFunctor_iso_derivedTensorProduct_away.{u, v} f p,
-    fun _ _ φ hφ => nonempty_upperShriekFunctor_iso_derivedTensorProduct_of_isOpenImmersion.{u, v}
+          Nonempty (Stacks.Dualizing.PolynomialPresentation φ) ∧
+            ∀ p : Stacks.Dualizing.PolynomialPresentation φ, Nonempty (p.upperShriekFunctor.{u, v} ≅
+              Stacks.Dualizing.derivedTensorProductOver.{u, v} φ (Stacks.Stacks0BZE.unitObject.{u, v} R')) :=
+  ⟨fun f _ _ _ _ p => Stacks.Dualizing.nonempty_upperShriekFunctor_iso_derivedTensorProduct_away.{u, v} f p,
+    fun _ _ φ hφ => Stacks.Dualizing.nonempty_upperShriekFunctor_iso_derivedTensorProduct_of_isOpenImmersion.{u, v}
       φ hφ⟩
 
 end Dualizing

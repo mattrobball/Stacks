@@ -25,16 +25,18 @@ dévissage of Stacks 05IA rather than by Stacks 080Q.
 * [Stacks Project, Tag 05MS](https://stacks.math.columbia.edu/tag/05MS)
 -/
 
+namespace Stacks
 @[expose] public section
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- **Freeness of rank `p` near a point gives a free stalk of rank `p` there.** The witness
 neighbourhood carries the module as finite locally free of rank `p`, so the stalk of its
 restriction there is free of rank `p`, and the inclusion of an open is flat. -/
-theorem StalkFreeOfRank.of_freeAtPointOfRank {X : Scheme.{u}} (F : X.Modules) [F.IsFiniteType]
+theorem StalkFreeOfRank.of_freeAtPointOfRank {X : AlgebraicGeometry.Scheme.{u}} (F : X.Modules) [F.IsFiniteType]
     (x : X) (p : ℕ) (h : FreeAtPointOfRank F x p) :
     StalkFreeOfRank F x p := by
   obtain ⟨U, hxU, hrank⟩ := h
@@ -44,3 +46,4 @@ theorem StalkFreeOfRank.of_freeAtPointOfRank {X : Scheme.{u}} (F : X.Modules) [F
 end AlgebraicGeometry
 
 end
+end Stacks

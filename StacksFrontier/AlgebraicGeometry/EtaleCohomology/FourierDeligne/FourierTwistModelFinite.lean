@@ -66,18 +66,18 @@ theorem isLocallyConstantWith_etaleModuleConstantSheaf (Λ : Type) [CommRing Λ]
 
 /-- **An affine scheme locally of finite type over an object of a big étale site is in the
 site.** -/
-theorem schemeSizeBelow_of_locallyOfFiniteType (B : BigEtaleSite.{u}) {T S : Scheme.{u}}
-    [IsAffine T] (f : T ⟶ S) [LocallyOfFiniteType f] (hS : schemeSizeBelow B.cutoff S) :
-    schemeSizeBelow B.cutoff T := by
+theorem schemeSizeBelow_of_locallyOfFiniteType (B : AlgebraicGeometry.BigEtaleSite.{u}) {T S : Scheme.{u}}
+    [IsAffine T] (f : T ⟶ S) [LocallyOfFiniteType f] (hS : AlgebraicGeometry.schemeSizeBelow B.cutoff S) :
+    AlgebraicGeometry.schemeSizeBelow B.cutoff T := by
   have hcov : (⨆ _ : ULift.{u} Unit, (⟨⊤, isAffineOpen_top T⟩ : T.affineOpens).val) = ⊤ := by
     ext x
     simp
-  have hI : Cardinal.mk (ULift.{u} Unit) ≤ S.size ^ Cardinal.aleph0 :=
+  have hI : Cardinal.mk (ULift.{u} Unit) ≤ (AlgebraicGeometry.Scheme.size S) ^ Cardinal.aleph0 :=
     calc
       Cardinal.mk (ULift.{u} Unit) ≤ Cardinal.aleph0 := Cardinal.mk_le_aleph0
-      _ ≤ S.size := Scheme.aleph0_le_size _
-      _ ≤ S.size ^ Cardinal.aleph0 := Cardinal.self_le_power _ (by simp)
-  exact Scheme.size_lt_of_locallyOfFiniteType_of_affineCover B.aleph0_lt_cutoff
+      _ ≤ (AlgebraicGeometry.Scheme.size S) := AlgebraicGeometry.Scheme.aleph0_le_size _
+      _ ≤ (AlgebraicGeometry.Scheme.size S) ^ Cardinal.aleph0 := Cardinal.self_le_power _ (by simp)
+  exact AlgebraicGeometry.Scheme.size_lt_of_locallyOfFiniteType_of_affineCover B.aleph0_lt_cutoff
     B.cutoff_isStrongPrelimit f (fun _ => ⟨⊤, isAffineOpen_top T⟩) hcov hI hS
 
 /-- **`𝔸¹_K ⟶ Spec K` is smooth.** -/
@@ -91,7 +91,7 @@ theorem smooth_specMap_algebraMap_polynomial (K : Type u) [Field K] :
 theorem ftlcProperty_etaleModuleConstantSheaf_tensor (Λ : Type) [CommRing Λ] {X : Scheme.{u}}
     (E : ModuleCat.{u + 1} Λ) [Module.Finite Λ E] (L : EtaleModules.{u, 0} Λ X)
     (hL : IsLocallyFreeEtaleModule Λ L) :
-    ftlcProperty X Λ (etaleModuleConstantSheaf Λ E X ⊗ L) :=
+    AlgebraicGeometry.ftlcProperty X Λ (etaleModuleConstantSheaf Λ E X ⊗ L) :=
   isLocallyConstantWith_of_imp Λ (by
     rintro E' ⟨E₁, E₂, h₁, h₂, rfl⟩
     have := h₁
@@ -113,7 +113,7 @@ variable (K : Type u) [Field K] [Algebra k K] {V : Scheme.{u}} (jV : V ⟶ Spec 
 omit [Fintype k] [IsOpenImmersion jV] in
 /-- **The model `𝔸¹_K ×_{𝔸¹_k} V` is nonempty**: `𝔸¹_K ⟶ 𝔸¹_k` is onto. -/
 theorem nonempty_fourierTwistModel [Nonempty V] :
-    Nonempty ↥(pullback (fourierTwistModelMap k K) jV : Scheme.{u}) := by
+    Nonempty ↥(Limits.pullback (fourierTwistModelMap k K) jV : Scheme.{u}) := by
   have : Surjective (Spec.map (CommRingCat.ofHom (algebraMap k K))) :=
     ⟨fun _ => ⟨(default : Spec (.of K)), Subsingleton.elim _ _⟩⟩
   have hw : Surjective (fourierTwistModelMap k K) :=
@@ -138,11 +138,11 @@ theorem isOpenImmersion_specMap_fourierTwistModelRingHom :
 normal. -/
 theorem isGeometricallyUnibranch_spec_of_isOpenImmersion {A : Type u} [CommRing A]
     (Φ : K[X] →+* A) [IsOpenImmersion (Spec.map (CommRingCat.ofHom Φ))] :
-    IsGeometricallyUnibranch (Spec (.of A)) := by
+    AlgebraicGeometry.IsGeometricallyUnibranch (Spec (.of A)) := by
   have := smooth_specMap_algebraMap_polynomial K
-  have : IsNormal (Spec (.of A)) := isNormal_of_smooth_over_field
+  have : AlgebraicGeometry.IsNormal (Spec (.of A)) := AlgebraicGeometry.isNormal_of_smooth_over_field
     (Spec.map (CommRingCat.ofHom Φ) ≫ Spec.map (CommRingCat.ofHom (algebraMap K K[X])))
-  exact isGeometricallyUnibranch_of_isNormal
+  exact AlgebraicGeometry.isGeometricallyUnibranch_of_isNormal
 
 /-- **The Artin–Schreier cover of `c x`, `c ≠ 0`, over an open of `𝔸¹_K` is connected.** -/
 theorem connectedSpace_cover_aeval_C_mul_X_of_isOpenImmersion {A : Type u} [CommRing A]
@@ -150,19 +150,19 @@ theorem connectedSpace_cover_aeval_C_mul_X_of_isOpenImmersion {A : Type u} [Comm
     [IsOpenImmersion (Spec.map (CommRingCat.ofHom Φ.toRingHom))] {c : K} (hc : c ≠ 0) :
     ConnectedSpace (cover k A ((Φ.comp (aeval (C c * Polynomial.X))) Polynomial.X)).left := by
   rw [AlgHom.comp_apply, aeval_X]
-  have : IsDomain (Ring k (C c * Polynomial.X : K[X])) :=
+  have : IsDomain (ArtinSchreier.Ring k (C c * Polynomial.X : K[X])) :=
     isDomain_ring_scaledAffineLine k (Units.mk0 c hc)
   have : IrreducibleSpace (cover k K[X] (C c * Polynomial.X)).left :=
-    inferInstanceAs (IrreducibleSpace (Spec (.of (Ring k (C c * Polynomial.X : K[X])))))
+    inferInstanceAs (IrreducibleSpace (Spec (.of (ArtinSchreier.Ring k (C c * Polynomial.X : K[X])))))
   exact connectedSpace_cover_of_isOpenImmersion k (C c * Polynomial.X) Φ
 
-variable (Λ : Type) [CommRing Λ] [Finite Λ] (ψ : AddChar k Λ) (B : BigEtaleSite.{u})
-  (p₀ : (finiteEtaleFiberFunctor (affineLineOrigin k)).obj (cover k (Polynomial k) Polynomial.X))
+variable (Λ : Type) [CommRing Λ] [Finite Λ] (ψ : AddChar k Λ) (B : AlgebraicGeometry.BigEtaleSite.{u})
+  (p₀ : (AlgebraicGeometry.finiteEtaleFiberFunctor (affineLineOrigin k)).obj (cover k (Polynomial k) Polynomial.X))
 
 /-- **`L_ψ(σ x)` on the model** `Spec Γ(𝔸¹_K ×_{𝔸¹_k} V)`: the inverse image of `L_ψ` along
 `x ↦ σ x`. -/
 abbrev fourierTwistModelSheaf (σ : K) :
-    EtaleModules.{u, 0} Λ (Spec Γ(pullback (fourierTwistModelMap k K) jV, ⊤)) :=
+    EtaleModules.{u, 0} Λ (Spec Γ(Limits.pullback (fourierTwistModelMap k K) jV, ⊤)) :=
   (etaleModuleInverseImage.{u, 0} Λ (Spec.map (CommRingCat.ofHom
     ((fourierTwistModelRingHom k K jV).comp (aeval (C σ * Polynomial.X : K[X])).toRingHom)))).obj
     (affineLineArtinSchreierSheaf k Λ ψ B p₀)
@@ -170,7 +170,7 @@ abbrev fourierTwistModelSheaf (σ : K) :
 /-- **`L_ψ(a x) ⊗ L_ψ(b x) ≅ L_ψ((a + b) x)`** on a connected `Spec A` over `𝔸¹_K`. -/
 theorem nonempty_inverseImage_aeval_C_mul_X_tensor_iso {A : Type u} [CommRing A] [Algebra k A]
     [ConnectedSpace (Spec (.of A))] (Φ : K[X] →ₐ[k] A)
-    (hA : schemeSizeBelow B.cutoff (Spec (.of A))) (a b : K) :
+    (hA : AlgebraicGeometry.schemeSizeBelow B.cutoff (Spec (.of A))) (a b : K) :
     Nonempty ((etaleModuleInverseImage.{u, 0} Λ (Spec.map (CommRingCat.ofHom
         (Φ.comp (aeval (C a * Polynomial.X))).toRingHom))).obj
           (affineLineArtinSchreierSheaf k Λ ψ B p₀) ⊗
@@ -190,7 +190,7 @@ theorem nonempty_inverseImage_aeval_C_mul_X_tensor_iso {A : Type u} [CommRing A]
 /-- **`L_ψ(0 x)` is the unit** on a connected `Spec A` over `𝔸¹_K`. -/
 theorem nonempty_inverseImage_aeval_zero_iso_unit {A : Type u} [CommRing A] [Algebra k A]
     [ConnectedSpace (Spec (.of A))] (Φ : K[X] →ₐ[k] A)
-    (hA : schemeSizeBelow B.cutoff (Spec (.of A))) :
+    (hA : AlgebraicGeometry.schemeSizeBelow B.cutoff (Spec (.of A))) :
     Nonempty ((etaleModuleInverseImage.{u, 0} Λ (Spec.map (CommRingCat.ofHom
         (Φ.comp (aeval (C (0 : K) * Polynomial.X))).toRingHom))).obj
           (affineLineArtinSchreierSheaf k Λ ψ B p₀) ≅
@@ -206,19 +206,19 @@ theorem nonempty_inverseImage_aeval_zero_iso_unit {A : Type u} [CommRing A] [Alg
 connected: it becomes constant with value `E` on that cover. -/
 theorem isSimpleModule_monodromyAction_constantSheaf_tensor_inverseImage {A : Type u}
     [CommRing A] [Algebra k A] [IrreducibleSpace (Spec (.of A))] [Nonempty (Spec (.of A))]
-    (hU : IsGeometricallyUnibranch (Spec (.of A))) (hA : schemeSizeBelow B.cutoff (Spec (.of A)))
+    (hU : AlgebraicGeometry.IsGeometricallyUnibranch (Spec (.of A))) (hA : AlgebraicGeometry.schemeSizeBelow B.cutoff (Spec (.of A)))
     (φ : k[X] →ₐ[k] A) [ConnectedSpace (cover k A (φ Polynomial.X)).left]
-    (x₀ : GeometricPoint (Spec (.of A))) (E : ModuleCat.{u + 1} Λ) [IsSimpleModule Λ E]
+    (x₀ : AlgebraicGeometry.GeometricPoint (Spec (.of A))) (E : ModuleCat.{u + 1} Λ) [IsSimpleModule Λ E]
     [Finite E] :
-    IsSimpleModule Λ ((monodromyAction x₀).obj (etaleModuleConstantSheaf Λ E (Spec (.of A)) ⊗
+    IsSimpleModule Λ ((AlgebraicGeometry.monodromyAction x₀).obj (etaleModuleConstantSheaf Λ E (Spec (.of A)) ⊗
       (etaleModuleInverseImage.{u, 0} Λ (Spec.map (CommRingCat.ofHom φ.toRingHom))).obj
         (affineLineArtinSchreierSheaf k Λ ψ B p₀)).obj).V := by
   have : Module.Finite Λ E := Module.Finite.of_finite
   let g := φ Polynomial.X
   let W : (Spec (.of A)).Etale := Scheme.Etale.mk (Stacks.ArtinSchreier.coverHom k A g)
-  have : ConnectedSpace (Spec (.of (Ring k g))) := ‹ConnectedSpace (cover k A g).left›
-  have : Nonempty W.left := ‹ConnectedSpace (Spec (.of (Ring k g)))›.toNonempty
-  let φ' : k[X] →ₐ[k] Ring k g := (IsScalarTower.toAlgHom k A (Ring k g)).comp φ
+  have : ConnectedSpace (Spec (.of (ArtinSchreier.Ring k g))) := ‹ConnectedSpace (cover k A g).left›
+  have : Nonempty W.left := ‹ConnectedSpace (Spec (.of (ArtinSchreier.Ring k g)))›.toNonempty
+  let φ' : k[X] →ₐ[k] ArtinSchreier.Ring k g := (IsScalarTower.toAlgHom k A (ArtinSchreier.Ring k g)).comp φ
   obtain ⟨c₂⟩ :=
     nonempty_etaleModuleInverseImage_artinSchreierLevelSheaf_iso_constantSheaf_of_basePoint
     (k := k) (A := k[X]) (Λ := Λ) (ψ := ψ) (B := B) (hX := schemeSizeBelow_spec_polynomial k B)
@@ -227,7 +227,7 @@ theorem isSimpleModule_monodromyAction_constantSheaf_tensor_inverseImage {A : Ty
     (c := AdjoinRoot.root (poly k g))
     (h := Stacks.ArtinSchreier.coverHom k A g ≫ Spec.map (CommRingCat.ofHom φ.toRingHom))
     (by
-      change algebraMap A (Ring k g) g = _
+      change algebraMap A (ArtinSchreier.Ring k g) g = _
       rw [root_pow_card]
       ring)
     (by
@@ -242,7 +242,7 @@ theorem isSimpleModule_monodromyAction_constantSheaf_tensor_inverseImage {A : Ty
     (Functor.Monoidal.μIso (etaleModuleInverseImage.{u, 0} Λ W.hom) _ _).symm ≪≫
       ((etaleModuleInverseImageConstantIso Λ W.hom).app E ⊗ᵢ (c₁ ≪≫ c₂ ≪≫
         (etaleModuleTensorUnitIso Λ _).symm)) ≪≫ ρ_ _
-  exact isSimpleModule_monodromyAction_of_inverseImage_iso hU x₀ _
+  exact AlgebraicGeometry.isSimpleModule_monodromyAction_of_inverseImage_iso hU x₀ _
     (ftlcProperty_etaleModuleConstantSheaf_tensor Λ E _ (isLocallyFreeEtaleModule_inverseImage Λ _
       (isLocallyFreeEtaleModule_affineLineArtinSchreierSheaf k Λ ψ B p₀))) W eW
 
@@ -250,9 +250,9 @@ theorem isSimpleModule_monodromyAction_constantSheaf_tensor_inverseImage {A : Ty
 connected. -/
 theorem eq_zero_of_hom_constantSheaf_tensor_inverseImage (hψ : ∑ a : k, ψ a = 0)
     (hq : IsUnit (Fintype.card k : Λ)) {A : Type u} [CommRing A] [Algebra k A]
-    [ConnectedSpace (Spec (.of A))] (hA : schemeSizeBelow B.cutoff (Spec (.of A)))
+    [ConnectedSpace (Spec (.of A))] (hA : AlgebraicGeometry.schemeSizeBelow B.cutoff (Spec (.of A)))
     (φ : k[X] →ₐ[k] A) [ConnectedSpace (cover k A (φ Polynomial.X)).left]
-    (x₀ : GeometricPoint (Spec (.of A))) (E : ModuleCat.{u + 1} Λ) [IsSimpleModule Λ E]
+    (x₀ : AlgebraicGeometry.GeometricPoint (Spec (.of A))) (E : ModuleCat.{u + 1} Λ) [IsSimpleModule Λ E]
     [Finite E] (f : etaleModuleConstantSheaf Λ E (Spec (.of A)) ⟶
       etaleModuleConstantSheaf Λ E (Spec (.of A)) ⊗
         (etaleModuleInverseImage.{u, 0} Λ (Spec.map (CommRingCat.ofHom φ.toRingHom))).obj
@@ -276,8 +276,8 @@ orthogonal, and `Spec A` is irreducible and normal. -/
 theorem finite_setOf_ne_zero_of_isOpenImmersion (hψ : ∑ a : k, ψ a = 0)
     (hq : IsUnit (Fintype.card k : Λ)) {A : Type u} [CommRing A] (Φ : K[X] →+* A)
     [IsOpenImmersion (Spec.map (CommRingCat.ofHom Φ))] [Nonempty (Spec (.of A))]
-    (hA : schemeSizeBelow B.cutoff (Spec (.of A))) (N : EtaleModules.{u, 0} Λ (Spec (.of A)))
-    (hN : ftlcProperty (Spec (.of A)) Λ N) (E : ModuleCat.{u + 1} Λ) [IsSimpleModule Λ E]
+    (hA : AlgebraicGeometry.schemeSizeBelow B.cutoff (Spec (.of A))) (N : EtaleModules.{u, 0} Λ (Spec (.of A)))
+    (hN : AlgebraicGeometry.ftlcProperty (Spec (.of A)) Λ N) (E : ModuleCat.{u + 1} Λ) [IsSimpleModule Λ E]
     [Finite E] :
     {σ : K | ∃ φ : N ⊗ (etaleModuleInverseImage.{u, 0} Λ (Spec.map (CommRingCat.ofHom
           (Φ.comp (aeval (C σ * Polynomial.X : K[X])).toRingHom)))).obj
@@ -309,9 +309,9 @@ theorem finite_setOf_ne_zero_of_isOpenImmersion (hψ : ∑ a : k, ψ a = 0)
   have : Module.Finite Λ E := Module.Finite.of_finite
   let Ec := etaleModuleConstantSheaf Λ E (Spec (.of A))
   let F : K → EtaleModules.{u, 0} Λ (Spec (.of A)) := fun σ => Ec ⊗ L (-σ)
-  let x₀ : GeometricPoint (Spec (.of A)) :=
-    GeometricPoint.ofPoint (Spec (.of A)) (Classical.arbitrary _)
-  have hsimple : ∀ σ : K, σ ≠ 0 → IsSimpleModule Λ ((monodromyAction x₀).obj (F σ).obj).V :=
+  let x₀ : AlgebraicGeometry.GeometricPoint (Spec (.of A)) :=
+    AlgebraicGeometry.GeometricPoint.ofPoint (Spec (.of A)) (Classical.arbitrary _)
+  have hsimple : ∀ σ : K, σ ≠ 0 → IsSimpleModule Λ ((AlgebraicGeometry.monodromyAction x₀).obj (F σ).obj).V :=
     fun σ hσ => by
       have := hconn (-σ) (neg_ne_zero.2 hσ)
       exact isSimpleModule_monodromyAction_constantSheaf_tensor_inverseImage k Λ ψ B p₀ hU hA
@@ -325,7 +325,7 @@ theorem finite_setOf_ne_zero_of_isOpenImmersion (hψ : ∑ a : k, ψ a = 0)
     rw [Limits.zero_comp]
     exact eq_zero_of_hom_constantSheaf_tensor_inverseImage k Λ ψ B p₀ hψ hq hA (φ (-j.val + i.val))
       x₀ E _
-  have : Finite ι := finite_of_ne_zero_hom_of_orthogonal hU x₀ N hN (fun i : ι => F i.val)
+  have : Finite ι := AlgebraicGeometry.finite_of_ne_zero_hom_of_orthogonal hU x₀ N hN (fun i : ι => F i.val)
     (fun i => ftlcProperty_etaleModuleConstantSheaf_tensor Λ E _ (hLfree (-i.val)))
     (fun i => hsimple i.val i.property.1)
     (fun i => invertibleTwist Λ (e₁ i.val) i.property.2.choose)
@@ -342,28 +342,28 @@ open `V ⊆ 𝔸¹_k` locally constant with finite values and a finite simple `�
 (`Stacks.EtaleCohomology.finite_setOf_ne_zero_of_isOpenImmersion`, the model being an open of
 `𝔸¹_K`). -/
 theorem finite_setOf_ne_zero_fourierTwistModel (hψ : ∑ a : k, ψ a = 0)
-    (hq : IsUnit (Fintype.card k : Λ)) (hK : schemeSizeBelow B.cutoff (Spec (.of K)))
+    (hq : IsUnit (Fintype.card k : Λ)) (hK : AlgebraicGeometry.schemeSizeBelow B.cutoff (Spec (.of K)))
     [Nonempty V] (M : EtaleModules.{u, 0} Λ V)
     (hM : Stacks.ConstantSheaf.IsLocallyConstantWith Λ V.smallEtaleTopology
       (fun E => Module.Finite Λ E) M)
     (E : ModuleCat.{u + 1} Λ) [IsSimpleModule Λ E] [Finite E] :
     haveI := isAffine_fourierTwistModel k K jV
     {σ : K | ∃ φ : (etaleModuleInverseImage.{u, 0} Λ
-          ((pullback (fourierTwistModelMap k K) jV).isoSpec.inv ≫
+          ((Limits.pullback (fourierTwistModelMap k K) jV).isoSpec.inv ≫
             pullback.snd (fourierTwistModelMap k K) jV)).obj M ⊗
           fourierTwistModelSheaf k K jV Λ ψ B p₀ σ ⟶
-          etaleModuleConstantSheaf Λ E (Spec Γ(pullback (fourierTwistModelMap k K) jV, ⊤)),
+          etaleModuleConstantSheaf Λ E (Spec Γ(Limits.pullback (fourierTwistModelMap k K) jV, ⊤)),
         φ ≠ 0}.Finite := by
   have := isAffine_fourierTwistModel k K jV
   have := isOpenImmersion_specMap_fourierTwistModelRingHom k K jV
-  let Y := pullback (fourierTwistModelMap k K) jV
+  let Y := Limits.pullback (fourierTwistModelMap k K) jV
   have : Nonempty Y := nonempty_fourierTwistModel k K jV
   have : Nonempty (Spec Γ(Y, ⊤)) := ⟨Y.isoSpec.hom (Classical.arbitrary Y)⟩
   let π : Spec Γ(Y, ⊤) ⟶ Spec (.of K) :=
     Spec.map (CommRingCat.ofHom (fourierTwistModelRingHom k K jV)) ≫
       Spec.map (CommRingCat.ofHom (algebraMap K K[X]))
   have := smooth_specMap_algebraMap_polynomial K
-  have hA : schemeSizeBelow B.cutoff (Spec Γ(Y, ⊤)) :=
+  have hA : AlgebraicGeometry.schemeSizeBelow B.cutoff (Spec Γ(Y, ⊤)) :=
     schemeSizeBelow_of_locallyOfFiniteType B π hK
   have hN := isLocallyConstantWith_of_imp Λ (fun E hE => (ModuleCat.isFG_iff E).2 hE)
     (isLocallyConstantWith_inverseImage Λ _ (Y.isoSpec.inv ≫ pullback.snd _ jV) hM)

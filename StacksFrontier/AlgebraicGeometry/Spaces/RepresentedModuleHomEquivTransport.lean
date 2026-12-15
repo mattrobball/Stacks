@@ -94,13 +94,15 @@ a separately built morphism.
   along a morphism of ringed sites.
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u
 
 namespace AlgebraicGeometry.SmallEtale
+open scoped _root_.AlgebraicGeometry
 
 variable (B : BigEtaleSite.{u}) {X Y : B.Scheme} (r : X ⟶ Y)
 
@@ -113,11 +115,11 @@ It is `Stacks.CategoryTheory.transportMate` of
 unique correction under which the two transpositions correspond, which is
 `AlgebraicGeometry.SmallEtale.homEquiv_associatedModuleBaseChange`. -/
 noncomputable def associatedModuleBaseChangeMate :
-    Scheme.Modules.pushforward (schemeHom B r) ⋙ associatedModule B Y.obj Y.property ⟶
+    AlgebraicGeometry.Scheme.Modules.pushforward (schemeHom B r) ⋙ associatedModule B Y.obj Y.property ⟶
       associatedModule B X.obj X.property ⋙
         SheafOfModules.pushforward.{u} (smallEtaleStructureMapRing B r) :=
   Stacks.CategoryTheory.transportMate
-    (Scheme.Modules.pullbackPushforwardAdjunction (schemeHom B r))
+    (AlgebraicGeometry.Scheme.Modules.pullbackPushforwardAdjunction (schemeHom B r))
     (associatedModuleAdjunction B X.obj X.property)
     (associatedModuleAdjunction B Y.obj Y.property)
     (SheafOfModules.pullbackPushforwardAdjunction.{u} (smallEtaleStructureMapRing B r))
@@ -132,14 +134,14 @@ followed by `AlgebraicGeometry.SmallEtale.associatedModuleBaseChangeMate`.
 This is `Stacks.CategoryTheory.homEquiv_transport` at the square of ringed sites whose two
 routes `AlgebraicGeometry.SmallEtale.associatedModuleBaseChangeIso` compares. -/
 theorem homEquiv_associatedModuleBaseChange (𝓕 : Y.obj.Modules) (𝓖 : X.obj.Modules)
-    (u : (Scheme.Modules.pullback (schemeHom B r)).obj 𝓕 ⟶ 𝓖) :
+    (u : (AlgebraicGeometry.Scheme.Modules.pullback (schemeHom B r)).obj 𝓕 ⟶ 𝓖) :
     (SheafOfModules.pullbackPushforwardAdjunction.{u} (smallEtaleStructureMapRing B r)).homEquiv
         ((associatedModule B Y.obj Y.property).obj 𝓕)
         ((associatedModule B X.obj X.property).obj 𝓖)
         ((associatedModuleBaseChangeIso B r).inv.app 𝓕 ≫
           (associatedModule B X.obj X.property).map u) =
       (associatedModule B Y.obj Y.property).map
-          ((Scheme.Modules.pullbackPushforwardAdjunction (schemeHom B r)).homEquiv 𝓕 𝓖 u) ≫
+          ((AlgebraicGeometry.Scheme.Modules.pullbackPushforwardAdjunction (schemeHom B r)).homEquiv 𝓕 𝓖 u) ≫
         (associatedModuleBaseChangeMate B r).app 𝓖 :=
   Stacks.CategoryTheory.homEquiv_transport _ _ _ _ (associatedModuleBaseChangeIso B r) u
 
@@ -149,7 +151,7 @@ corrected by `AlgebraicGeometry.SmallEtale.associatedModuleBaseChangeMate` is th
 along `AlgebraicGeometry.SmallEtale.associatedModuleBaseChangeIso` of the associated module of
 the Zariski transpose of `v`. -/
 theorem homEquiv_symm_associatedModuleBaseChange (𝓕 : Y.obj.Modules) (𝓖 : X.obj.Modules)
-    (v : 𝓕 ⟶ (Scheme.Modules.pushforward (schemeHom B r)).obj 𝓖) :
+    (v : 𝓕 ⟶ (AlgebraicGeometry.Scheme.Modules.pushforward (schemeHom B r)).obj 𝓖) :
     ((SheafOfModules.pullbackPushforwardAdjunction.{u}
           (smallEtaleStructureMapRing B r)).homEquiv
         ((associatedModule B Y.obj Y.property).obj 𝓕)
@@ -158,7 +160,7 @@ theorem homEquiv_symm_associatedModuleBaseChange (𝓕 : Y.obj.Modules) (𝓖 : 
           (associatedModuleBaseChangeMate B r).app 𝓖) =
       (associatedModuleBaseChangeIso B r).inv.app 𝓕 ≫
         (associatedModule B X.obj X.property).map
-          (((Scheme.Modules.pullbackPushforwardAdjunction (schemeHom B r)).homEquiv 𝓕 𝓖).symm
+          (((AlgebraicGeometry.Scheme.Modules.pullbackPushforwardAdjunction (schemeHom B r)).homEquiv 𝓕 𝓖).symm
             v) :=
   Stacks.CategoryTheory.homEquiv_symm_transport _ _ _ _ (associatedModuleBaseChangeIso B r) v
 
@@ -174,16 +176,17 @@ theorem unit_associatedModuleBaseChange (𝓕 : Y.obj.Modules) :
         (SheafOfModules.pushforward.{u} (smallEtaleStructureMapRing B r)).map
           ((associatedModuleBaseChangeIso B r).inv.app 𝓕) =
       (associatedModule B Y.obj Y.property).map
-          ((Scheme.Modules.pullbackPushforwardAdjunction (schemeHom B r)).unit.app 𝓕) ≫
+          ((AlgebraicGeometry.Scheme.Modules.pullbackPushforwardAdjunction (schemeHom B r)).unit.app 𝓕) ≫
         (associatedModuleBaseChangeMate B r).app
-          ((Scheme.Modules.pullback (schemeHom B r)).obj 𝓕) :=
+          ((AlgebraicGeometry.Scheme.Modules.pullback (schemeHom B r)).obj 𝓕) :=
   Stacks.CategoryTheory.unit_transport _ _ _ _ (associatedModuleBaseChangeIso B r) 𝓕
 
 end AlgebraicGeometry.SmallEtale
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **Reading a module on the small étale site of an algebraic space `yoneda.obj U` on the small
 étale site of the scheme underlying `U` is left adjoint to reading one back.**  This is the
@@ -391,3 +394,4 @@ noncomputable def representedModulePullbackFunctorIso :
 end AlgebraicGeometry.Space
 
 end
+end Stacks

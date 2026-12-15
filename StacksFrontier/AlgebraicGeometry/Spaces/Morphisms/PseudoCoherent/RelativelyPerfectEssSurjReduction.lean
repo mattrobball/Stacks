@@ -34,16 +34,18 @@ All names below are in the namespace `AlgebraicGeometry.Space.RelativeDescentSit
 * [Stacks Project, Tag 08GP](https://stacks.math.columbia.edu/tag/08GP)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.Opposite
 
 universe u v
 
 namespace AlgebraicGeometry.Space.RelativeDescentSituation
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
-  {hZ : B.Contains (⊤_ Scheme.{u})} {I : Type v} [Preorder I] [IsDirected I (· ≤ ·)]
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
+  {hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u})} {I : Type v} [Preorder I] [IsDirected I (· ≤ ·)]
   (D : RelativeDescentSituation B S hS hZ I)
 
 /-- For `g : W ⟶ Y₀`: every situation with the inverse system of `D` whose space `F.X₀` over the
@@ -100,7 +102,7 @@ theorem relativelyPerfectEssentiallySurjective_of_affine
         hsq v'
     have sqU : IsPullback (U.fromPreimage v') ((U.preimage v').ι ≫ v) (U.ι ≫ W.obj.hom.hom)
         D.p₀ :=
-      (Subfunctor.isPullback_preimage v' U).paste_vert sq
+      (CategoryTheory.Subfunctor.isPullback_preimage v' U).paste_vert sq
     have sqV : IsPullback (pullback.fst f v') (pullback.snd f v' ≫ v) V.obj.hom.hom D.p₀ := by
       simpa only [hf] using (IsPullback.of_hasPullback f v').paste_vert sq
     have hfpp := D.initial_isFinitePresentation
@@ -124,13 +126,13 @@ theorem relativelyPerfectEssentiallySurjective_of_affine
         hF₀ (isQuasiCompactSpace_of_isQuasiCompact_of_isAffineSpace B S hS _ hVaff hVqc')
         hVaqs hsq'.isEtale
     have hPalg := (edsInter B S hS (W := D'.initialSource) hsq').property
-    have hPqc : IsQuasiCompactSpace B S hS (pullback (U.preimage v').ι (pullback.snd f v')) :=
+    have hPqc : IsQuasiCompactSpace B S hS (Limits.pullback (U.preimage v').ι (pullback.snd f v')) :=
       isQuasiCompactSpace_of_isQuasiCompact_of_isAffineSpace B S hS
         (pullback.snd (U.preimage v').ι (pullback.snd f v') ≫ pullback.fst f v') hVaff
         (isQuasiCompact_comp B S hS hsq'.isAlgebraicSpace hVaff.isAlgebraicSpace _ _
           (isQuasiCompact_of_isPullback B S hS (IsPullback.of_hasPullback _ _) hfpU.2.1) hVqc')
     have hPqs : IsAbsolutelyQuasiSeparated B S hS hZ
-        (pullback (U.preimage v').ι (pullback.snd f v')) :=
+        (Limits.pullback (U.preimage v').ι (pullback.snd f v')) :=
       isAbsolutelyQuasiSeparated_of_mono B S hS hZ hPalg
         (pullback.snd (U.preimage v').ι (pullback.snd f v')) inferInstance hVaqs
     have hfpP : IsFinitePresentation B S hS
@@ -141,7 +143,7 @@ theorem relativelyPerfectEssentiallySurjective_of_affine
       (hff _)
     · refine hPU (D'.edsOpenSource hsq' hfpU) (U.fromPreimage v') ((U.preimage v').ι ≫ v) sqU ?_
       change (U.preimage v').ι ≫ F.p₀ = _
-      rw [hp, ← Category.assoc, ← (Subfunctor.isPullback_preimage v' U).w, Category.assoc]
+      rw [hp, ← Category.assoc, ← (CategoryTheory.Subfunctor.isPullback_preimage v' U).w, Category.assoc]
     · refine hPV (D'.edsEtaleSource hsq' hfpV) (pullback.fst f v') (pullback.snd f v' ≫ v) sqV ?_
       change pullback.snd f v' ≫ F.p₀ = _
       rw [hp, ← Category.assoc, ← pullback.condition, Category.assoc, hf]
@@ -159,3 +161,4 @@ theorem relativelyPerfectColimit_of_held'
 end AlgebraicGeometry.Space.RelativeDescentSituation
 
 end
+end Stacks

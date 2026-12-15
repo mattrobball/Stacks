@@ -84,11 +84,13 @@ surjectivity of `CategoryTheory.Functor.fiber_essSurj_of_isEquivalenceOver` to t
 * [Stacks Project, Tag 042V](https://stacks.math.columbia.edu/tag/042V)
 -/
 
+namespace Stacks
 @[expose] public section
 
 namespace CategoryTheory.Functor
+open scoped _root_.CategoryTheory _root_.CategoryTheory.Functor
 
-open CategoryTheory
+open CategoryTheory _root_.CategoryTheory
 
 universe vb v u₁ u₂ u₃ u₄
 
@@ -102,7 +104,7 @@ variable {𝒞 : Type u₁} [Category.{vb} 𝒞] {𝒜 : Type u₂} [Category.{v
 the quasi-inverse is again over the base and that the unit and the counit are vertical. The unit
 is reoriented, `CategoryTheory.Functor.IsEquivalenceOver` stating it as `E ⋙ inv ≅ 𝟭`. -/
 def IsEquivalenceOver.toEquivalence (hEeq : IsEquivalenceOver p p' E) : 𝒜 ≌ ℬ :=
-  Equivalence.mk E hEeq.inv hEeq.unitIso.symm hEeq.counitIso
+  CategoryTheory.Equivalence.mk E hEeq.inv hEeq.unitIso.symm hEeq.counitIso
 
 /-- An equivalence over the base is full. -/
 theorem IsEquivalenceOver.full (hEeq : IsEquivalenceOver p p' E) : E.Full :=
@@ -129,7 +131,7 @@ theorem essSurj_fiberFunctorOfCompEq_of_isEquivalenceOver (hE : E ⋙ p' = p)
 /-- **The functor induced on a fibre by a composite of 1-morphisms over the base is the composite
 of the induced functors.** -/
 theorem fiberFunctorOfCompEq_comp_eq [p.IsFibered] [p'.IsFibered] [q.IsFibered]
-    (hE : p.IsFibredOneMorphism p' E) (hK : p'.IsFibredOneMorphism q K) (U : 𝒞) :
+    (hE : (IsFibredOneMorphism p p' E)) (hK : (IsFibredOneMorphism p' q K)) (U : 𝒞) :
     fiberFunctorOfCompEq (hE.comp hK).comp_eq U =
       fiberFunctorOfCompEq hE.comp_eq U ⋙ fiberFunctorOfCompEq hK.comp_eq U := rfl
 
@@ -140,7 +142,7 @@ every object of the site over `U`.** Its component there is the fibre functor of
 which is fully faithful, conjugated by the comparison isomorphisms of the chosen pullbacks, and
 conjugation by isomorphisms is a bijection. -/
 theorem bijective_morPresheafMap_app_of_isEquivalenceOver [p.IsFibered] [p'.IsFibered]
-    (hE : p.IsFibredOneMorphism p' E) (hEeq : IsEquivalenceOver p p' E)
+    (hE : (IsFibredOneMorphism p p' E)) (hEeq : IsEquivalenceOver p p' E)
     {U : 𝒞} (a b : p.Fiber U) (g : (Over U)ᵒᵖ) :
     Function.Bijective ((hE.morPresheafMap a b).app g) := by
   set e := hE.mapPullbackFiberIso a g.unop.hom
@@ -149,7 +151,7 @@ theorem bijective_morPresheafMap_app_of_isEquivalenceOver [p.IsFibered] [p'.IsFi
       (e.symm.homCongr e'.symm) ∘ (fiberFunctorOfCompEq hE.comp_eq g.unop.left).map := rfl
   rw [he]
   exact (e.symm.homCongr e'.symm).bijective.comp
-    ((FullyFaithful.nonempty_iff_map_bijective _).mp
+    ((Functor.FullyFaithful.nonempty_iff_map_bijective _).mp
       (fullyFaithful_fiberFunctorOfCompEq hE.comp_eq hEeq.full hEeq.faithful g.unop.left) _ _)
 
 namespace Stackification
@@ -161,8 +163,8 @@ the maps of morphism presheaves induced by `K` are locally injective and locally
 so are those induced by `E ⋙ K`: the two maps compose, and the one induced by the equivalence is
 bijective over every object, hence locally injective and locally surjective. -/
 theorem isLocallyInjective_and_isLocallySurjective_comp_of_isEquivalenceOver
-    (hE : p.IsFibredOneMorphism p' E) (hEeq : IsEquivalenceOver p p' E)
-    (hK : p'.IsFibredOneMorphism q K) (J : GrothendieckTopology 𝒞)
+    (hE : (IsFibredOneMorphism p p' E)) (hEeq : IsEquivalenceOver p p' E)
+    (hK : (IsFibredOneMorphism p' q K)) (J : GrothendieckTopology 𝒞)
     (hKmor : ∀ (U : 𝒞) (a b : p'.Fiber U),
       Presheaf.IsLocallyInjective (J.over U) (hK.morPresheafMap a b) ∧
         Presheaf.IsLocallySurjective (J.over U) (hK.morPresheafMap a b))
@@ -188,21 +190,21 @@ This is clause (2) of Stacks 02ZN transported one object at a time, so that what
 carries the clause for `K` carries it for `E ⋙ K` — a covering family as well as a covering
 sieve. -/
 theorem essImage_comp_apply_of_isEquivalenceOver
-    (hE : p.IsFibredOneMorphism p' E) (hEeq : IsEquivalenceOver p p' E)
-    (hK : p'.IsFibredOneMorphism q K) {V : 𝒞} {z : q.Fiber V}
+    (hE : (IsFibredOneMorphism p p' E)) (hEeq : IsEquivalenceOver p p' E)
+    (hK : (IsFibredOneMorphism p' q K)) {V : 𝒞} {z : q.Fiber V}
     (h : (fiberFunctorOfCompEq hK.comp_eq V).essImage z) :
     (fiberFunctorOfCompEq (hE.comp hK).comp_eq V).essImage z := by
   have := essSurj_fiberFunctorOfCompEq_of_isEquivalenceOver hE.comp_eq hEeq V
   rw [fiberFunctorOfCompEq_comp_eq hE hK V]
-  exact essImage_comp_apply_of_essSurj.mpr h
+  exact Functor.essImage_comp_apply_of_essSurj.mpr h
 
 /-- **Clause (2) of Stacks 02ZN transports along an equivalence over the site on the source.** The
 *same* covering sieve works, by
 `CategoryTheory.Functor.Stackification.essImage_comp_apply_of_isEquivalenceOver` at each of its
 arrows. -/
 theorem essImage_comp_of_isEquivalenceOver
-    (hE : p.IsFibredOneMorphism p' E) (hEeq : IsEquivalenceOver p p' E)
-    (hK : p'.IsFibredOneMorphism q K) (J : GrothendieckTopology 𝒞)
+    (hE : (IsFibredOneMorphism p p' E)) (hEeq : IsEquivalenceOver p p' E)
+    (hK : (IsFibredOneMorphism p' q K)) (J : GrothendieckTopology 𝒞)
     (hKobj : ∀ (U : 𝒞) (x : q.Fiber U), ∃ R ∈ J U,
       ∀ ⦃V : 𝒞⦄ ⦃f : V ⟶ U⦄, R.arrows f →
         (fiberFunctorOfCompEq hK.comp_eq V).essImage (pullbackFiber q x f))
@@ -218,8 +220,8 @@ in the shape the recognition criterion of Stacks 02ZN and 02ZP consumes: from th
 a 1-morphism `K` out of `p'` and an equivalence `E` over `𝒞` from `p` to `p'`, the two clauses for
 `E ⋙ K` out of `p`. -/
 theorem isLocallyBijective_morPresheafMap_comp_of_isEquivalenceOver
-    (hE : p.IsFibredOneMorphism p' E) (hEeq : IsEquivalenceOver p p' E)
-    (hK : p'.IsFibredOneMorphism q K) (J : GrothendieckTopology 𝒞)
+    (hE : (IsFibredOneMorphism p p' E)) (hEeq : IsEquivalenceOver p p' E)
+    (hK : (IsFibredOneMorphism p' q K)) (J : GrothendieckTopology 𝒞)
     (hKmor : ∀ (U : 𝒞) (a b : p'.Fiber U),
       Presheaf.IsLocallyInjective (J.over U) (hK.morPresheafMap a b) ∧
         Presheaf.IsLocallySurjective (J.over U) (hK.morPresheafMap a b))
@@ -241,7 +243,7 @@ That form carries the strict commutation of its forward functor with the structu
 only preservation of strongly cartesian morphisms has to be supplied separately. -/
 theorem isLocallyBijective_morPresheafMap_comp_of_equivalenceOver
     (e : StacksRepresentableCFG.EquivalenceOver p p')
-    (hE : p.IsFibredOneMorphism p' e.hom.functor) (hK : p'.IsFibredOneMorphism q K)
+    (hE : (IsFibredOneMorphism p p' e.hom.functor)) (hK : (IsFibredOneMorphism p' q K))
     (J : GrothendieckTopology 𝒞)
     (hKmor : ∀ (U : 𝒞) (a b : p'.Fiber U),
       Presheaf.IsLocallyInjective (J.over U) (hK.morPresheafMap a b) ∧
@@ -263,3 +265,4 @@ end Stackification
 end CategoryTheory.Functor
 
 end
+end Stacks

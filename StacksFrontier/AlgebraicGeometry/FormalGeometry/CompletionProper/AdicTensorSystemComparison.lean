@@ -95,7 +95,7 @@ tensor square on `W''`. For `w : W ⟶ W''`, `N` on `W''`, `M` on `W` with
   `w^*(N ⊗ N) ⟶ w^*N ⊗ w^*N ⟶ M ⊗ M ⟶ M ⟶ w^*N`,
 
 the first factor being the comparison of [Stacks, Tag 01CD]. -/
-public def tensorDescentApp {W W'' : Scheme.{u}} (w : W ⟶ W'') (N : W''.Modules) (M : W.Modules)
+public def _root_.Stacks.AlgebraicGeometry.tensorDescentApp {W W'' : Scheme.{u}} (w : W ⟶ W'') (N : W''.Modules) (M : W.Modules)
     (ε : (Scheme.Modules.pullback w).obj N ⟶ M) (δ : M ⟶ (Scheme.Modules.pullback w).obj N)
     (mul : (((Stacks.SheafOfModules.Tensor.sheafTensor.{u, u, u, u, u}
       ⟨W.toRingedSpace.presheaf, W.toRingedSpace.IsSheaf⟩).obj M).obj M) ⟶ M) :
@@ -111,12 +111,12 @@ public def tensorDescentApp {W W'' : Scheme.{u}} (w : W ⟶ W'') (N : W''.Module
 
 /-- `AlgebraicGeometry.tensorDescentApp` is the composite
 `w^*(N ⊗ N) ⟶ w^*N ⊗ w^*N ⟶ M ⊗ M ⟶ M ⟶ w^*N`. -/
-public theorem tensorDescentApp_eq {W W'' : Scheme.{u}} (w : W ⟶ W'') (N : W''.Modules)
+public theorem _root_.Stacks.AlgebraicGeometry.tensorDescentApp_eq {W W'' : Scheme.{u}} (w : W ⟶ W'') (N : W''.Modules)
     (M : W.Modules) (ε : (Scheme.Modules.pullback w).obj N ⟶ M)
     (δ : M ⟶ (Scheme.Modules.pullback w).obj N)
     (mul : (((Stacks.SheafOfModules.Tensor.sheafTensor.{u, u, u, u, u}
       ⟨W.toRingedSpace.presheaf, W.toRingedSpace.IsSheaf⟩).obj M).obj M) ⟶ M) :
-    tensorDescentApp w N M ε δ mul =
+    Stacks.AlgebraicGeometry.tensorDescentApp w N M ε δ mul =
       (schemePullbackTensorIso w N N).hom ≫
         ((Functor.uncurry.obj (Stacks.SheafOfModules.Tensor.sheafTensor.{u, u, u, u, u}
           ⟨W.toRingedSpace.presheaf, W.toRingedSpace.IsSheaf⟩)).map
@@ -128,14 +128,14 @@ public theorem tensorDescentApp_eq {W W'' : Scheme.{u}} (w : W ⟶ W'') (N : W''
 /-! ### The commuting square, as pure category algebra -/
 
 /-- A functor carries a four-fold composite to the composite of the four images. -/
-private theorem map_comp_four {C D : Type*} [Category C] [Category D] (F : C ⥤ D)
+private theorem _root_.Stacks.AlgebraicGeometry.map_comp_four {C D : Type*} [Category C] [Category D] (F : C ⥤ D)
     {O₀ O₁ O₂ O₃ O₄ : C} (a : O₀ ⟶ O₁) (b : O₁ ⟶ O₂) (c : O₂ ⟶ O₃) (d : O₃ ⟶ O₄) :
     F.map (a ≫ b ≫ c ≫ d) = F.map a ≫ F.map b ≫ F.map c ≫ F.map d := by
   simp only [Functor.map_comp]
 
 /-- Pasting five commuting squares: the square of `AlgebraicGeometry.tensorDescentApp_comm` in
 an abstract category. -/
-private theorem descentChain {C : Type*} [Category C]
+private theorem _root_.Stacks.AlgebraicGeometry.descentChain {C : Type*} [Category C]
     {O₀ O₁ O₂ O₃ O₄ O₅ O₆ O₇ O₈ O₉ Oa Ob : C}
     {pc : O₀ ⟶ O₁} {pt : O₁ ⟶ O₂} {pm : O₂ ⟶ O₃} {pd : O₃ ⟶ O₄} {tN : O₄ ⟶ O₅}
     {φ : O₃ ⟶ O₆} {δ : O₆ ⟶ O₅} {cB : O₂ ⟶ O₇} {mφ : O₇ ⟶ O₈} {mul : O₈ ⟶ O₆}
@@ -161,11 +161,11 @@ variable {W W' W'' : Scheme.{u}} (i : W ⟶ W') (v : W' ⟶ W'') (N : W''.Module
   {M' : W'.Modules} {M : W.Modules}
 
 /-- The inverse image of `AlgebraicGeometry.tensorDescentApp`, with the four factors separated. -/
-private theorem map_tensorDescentApp (ε' : (Scheme.Modules.pullback v).obj N ⟶ M')
+private theorem _root_.Stacks.AlgebraicGeometry.map_tensorDescentApp (ε' : (Scheme.Modules.pullback v).obj N ⟶ M')
     (δ' : M' ⟶ (Scheme.Modules.pullback v).obj N)
     (mul' : (((Stacks.SheafOfModules.Tensor.sheafTensor.{u, u, u, u, u}
       ⟨W'.toRingedSpace.presheaf, W'.toRingedSpace.IsSheaf⟩).obj M').obj M') ⟶ M') :
-    (Scheme.Modules.pullback i).map (tensorDescentApp v N M' ε' δ' mul') =
+    (Scheme.Modules.pullback i).map (Stacks.AlgebraicGeometry.tensorDescentApp v N M' ε' δ' mul') =
       (Scheme.Modules.pullback i).map (schemePullbackTensorIso v N N).hom ≫
         (Scheme.Modules.pullback i).map
             ((Functor.uncurry.obj (Stacks.SheafOfModules.Tensor.sheafTensor.{u, u, u, u, u}
@@ -174,12 +174,12 @@ private theorem map_tensorDescentApp (ε' : (Scheme.Modules.pullback v).obj N �
                 (Y := (M', M'))
                 ((ε', ε') : (_, _) ⟶ (_, _))) ≫
           (Scheme.Modules.pullback i).map mul' ≫ (Scheme.Modules.pullback i).map δ' := by
-  rw [tensorDescentApp_eq]
-  exact map_comp_four _ _ _ _ _
+  rw [Stacks.AlgebraicGeometry.tensorDescentApp_eq]
+  exact Stacks.AlgebraicGeometry.map_comp_four _ _ _ _ _
 
 /-- The hypothesis `hmul` of `AlgebraicGeometry.tensorDescentApp_comm` with the comparison of
 [Stacks, Tag 01CD] moved to the other side. -/
-private theorem map_mul_comp_of_tensorSheafMap_comp {φ : (Scheme.Modules.pullback i).obj M' ⟶ M}
+private theorem _root_.Stacks.AlgebraicGeometry.map_mul_comp_of_tensorSheafMap_comp {φ : (Scheme.Modules.pullback i).obj M' ⟶ M}
     {mul' : (((Stacks.SheafOfModules.Tensor.sheafTensor.{u, u, u, u, u}
       ⟨W'.toRingedSpace.presheaf, W'.toRingedSpace.IsSheaf⟩).obj M').obj M') ⟶ M'}
     {mul : (((Stacks.SheafOfModules.Tensor.sheafTensor.{u, u, u, u, u}
@@ -202,7 +202,7 @@ private theorem map_mul_comp_of_tensorSheafMap_comp {φ : (Scheme.Modules.pullba
 
 /-- The two tensor factors of the square compose, and by the hypothesis `hε` the composite is the
 transition tensored with itself followed by `ε`. -/
-private theorem tensorSheafMap_comp_of_comm {Z : W.Modules}
+private theorem _root_.Stacks.AlgebraicGeometry.tensorSheafMap_comp_of_comm {Z : W.Modules}
     {φ : (Scheme.Modules.pullback i).obj M' ⟶ M}
     (ε' : (Scheme.Modules.pullback v).obj N ⟶ M') {ε : Z ⟶ M}
     {t : (Scheme.Modules.pullback i).obj ((Scheme.Modules.pullback v).obj N) ⟶ Z}
@@ -253,7 +253,7 @@ transitions commutes.
 The two transitions `tN` and `tT` are the composites of the two pseudofunctoriality
 isomorphisms; at the adic morphisms they are the canonical transitions, by
 `AlgebraicGeometry.pullbackComp_pullbackCongr_app_eq_adicThickeningCompletionTransition`. -/
-public theorem tensorDescentApp_comm {W W' W'' : Scheme.{u}} (i : W ⟶ W') (v : W' ⟶ W'')
+public theorem _root_.Stacks.AlgebraicGeometry.tensorDescentApp_comm {W W' W'' : Scheme.{u}} (i : W ⟶ W') (v : W' ⟶ W'')
     {w : W ⟶ W''} (hw : i ≫ v = w) (N : W''.Modules) {M' : W'.Modules} {M : W.Modules}
     (mul' : (((Stacks.SheafOfModules.Tensor.sheafTensor.{u, u, u, u, u}
       ⟨W'.toRingedSpace.presheaf, W'.toRingedSpace.IsSheaf⟩).obj M').obj M') ⟶ M')
@@ -286,11 +286,11 @@ public theorem tensorDescentApp_comm {W W' W'' : Scheme.{u}} (i : W ⟶ W') (v :
         (Scheme.Modules.pullback i).map mul' ≫ φ)
     (hε : (Scheme.Modules.pullback i).map ε' ≫ φ = tN ≫ ε)
     (hδ : (Scheme.Modules.pullback i).map δ' ≫ tN = φ ≫ δ) :
-    (Scheme.Modules.pullback i).map (tensorDescentApp v N M' ε' δ' mul') ≫ tN =
-      tT ≫ tensorDescentApp w N M ε δ mul := by
+    (Scheme.Modules.pullback i).map (Stacks.AlgebraicGeometry.tensorDescentApp v N M' ε' δ' mul') ≫ tN =
+      tT ≫ Stacks.AlgebraicGeometry.tensorDescentApp w N M ε δ mul := by
   subst htN htT
   refine Eq.trans (congrArg (fun z => z ≫ ((Scheme.Modules.pullbackComp i v).hom.app N ≫
-    (Scheme.Modules.pullbackCongr hw).hom.app N)) (map_tensorDescentApp i v N ε' δ' mul')) ?_
+    (Scheme.Modules.pullbackCongr hw).hom.app N)) (Stacks.AlgebraicGeometry.map_tensorDescentApp i v N ε' δ' mul')) ?_
   refine Eq.trans ?_ (congrArg
     (fun z => ((Scheme.Modules.pullbackComp i v).hom.app
         (((Stacks.SheafOfModules.Tensor.sheafTensor.{u, u, u, u, u}
@@ -298,10 +298,10 @@ public theorem tensorDescentApp_comm {W W' W'' : Scheme.{u}} (i : W ⟶ W') (v :
       (Scheme.Modules.pullbackCongr hw).hom.app
         (((Stacks.SheafOfModules.Tensor.sheafTensor.{u, u, u, u, u}
           ⟨W''.toRingedSpace.presheaf, W''.toRingedSpace.IsSheaf⟩).obj N).obj N)) ≫ z)
-    (tensorDescentApp_eq w N M ε δ mul).symm)
-  exact descentChain hδ (map_mul_comp_of_tensorSheafMap_comp i hmul)
+    (Stacks.AlgebraicGeometry.tensorDescentApp_eq w N M ε δ mul).symm)
+  exact Stacks.AlgebraicGeometry.descentChain hδ (Stacks.AlgebraicGeometry.map_mul_comp_of_tensorSheafMap_comp i hmul)
     (schemePullbackTensorIso_tensorSheafMap_hom i ε' ε')
-    (tensorSheafMap_comp_of_comm i v N ε' hε)
+    (Stacks.AlgebraicGeometry.tensorSheafMap_comp_of_comm i v N ε' hε)
     (schemePullbackTensorIso_pullbackCompCongr i v hw N N)
 
 end AlgebraicGeometry

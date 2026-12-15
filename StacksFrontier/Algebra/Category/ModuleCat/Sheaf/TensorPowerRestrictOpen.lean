@@ -38,7 +38,7 @@ is `Stacks.SheafOfModules.TensorPower.tensorPower`, the image of the structure s
 @[expose] public section
 
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits Opposite TopologicalSpace
-open RingedSpaceModuleAdjunction
+open _root_.Stacks.RingedSpaceModuleAdjunction
 open Stacks.Cohomology.HigherDirectImage
 
 universe u
@@ -50,7 +50,7 @@ is a sheaf. -/
 theorem ringedSpaceIsSheaf (X : RingedSpace.{u, u}) :
     Presheaf.IsSheaf (Opens.grothendieckTopology (X : TopCat))
       (Stacks.SheafOfModules.TensorSheafification.structureRingPresheaf X.presheaf) :=
-  (_root_.structureSheaf X.sheaf).property
+  (structureSheaf X.sheaf).property
 
 /-- The open-image functor `Opens U ⥤ Opens X` of an open subset is continuous. -/
 @[sga "4 III 1.9.2"]

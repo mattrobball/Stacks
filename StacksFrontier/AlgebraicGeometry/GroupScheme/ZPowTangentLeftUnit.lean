@@ -44,7 +44,8 @@ of the pair `(θ ≫ [n], θ)` followed by the multiplication.
 
 @[expose] public section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits MonoidalCategory
+namespace Stacks
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.CategoryTheory.Limits MonoidalCategory
 open CartesianMonoidalCategory
 open scoped CategoryTheory.MonObj
 
@@ -121,7 +122,7 @@ theorem specMap_comp_dottedTangentArrow_cast {X S : Scheme.{u}} (f : X ⟶ S)
 /-- The bookkeeping half of `AlgebraicGeometry.pullbackLift_comp_mul_eq_add`, for an arbitrary
 morphism `m` out of the fibre product which agrees with the first projection over the base. -/
 private theorem pullbackLift_comp_eq_of_tangentMap {X S : Scheme.{u}} (p : X ⟶ S) (y : X)
-    [IsIso (p.residueFieldMap y)] (z : ↑(pullback p p)) (m : pullback p p ⟶ X)
+    [IsIso (p.residueFieldMap y)] (z : ↑(Limits.pullback p p)) (m : Limits.pullback p p ⟶ X)
     (h₁ : pullback.fst p p z = y) (h₂ : pullback.snd p p z = y) (hm : m z = y)
     (hbase : m ≫ p = pullback.fst p p ≫ p)
     [IsIso (p.residueFieldMap (pullback.fst p p z))]
@@ -174,7 +175,7 @@ of `G/S` at the identity point over `s`, lifted to the fibre product `G ×_S G` 
 the multiplication, give the dual-number arrow of `v + w`. -/
 theorem pullbackLift_comp_mul_eq_add (v w : DottedTangentArrow G.hom ((η[G]).left s)) :
     pullback.lift v.val w.val (v.property.2.trans w.property.2.symm) ≫
-      ((Over.tensorObj_left G G) ▸ (μ[G]).left : pullback G.hom G.hom ⟶ G.left) =
+      ((Over.tensorObj_left G G) ▸ (μ[G]).left : Limits.pullback G.hom G.hom ⟶ G.left) =
       (v + w).val := by
   obtain ⟨h₁, h₂, hm, hbase, i₁, i₂, i₃, H⟩ := tangentMap_mul_at_identity G s
   have hcast : ∀ {x y : G.left} (h : x = y) (u : DottedTangentArrow G.hom x),
@@ -202,7 +203,7 @@ theorem pullbackLift_comp_mul_eq_add (v w : DottedTangentArrow G.hom ((η[G]).le
   have := E.snd_residueField_isIso
   rw [tangentMap_apply _ (pullback.fst G.hom G.hom ≫ G.hom) G.hom hbase _ _
     (dualNumberCongr (asIso (Scheme.Hom.residueFieldMap
-      ((Over.tensorObj_left G G) ▸ (μ[G]).left : pullback G.hom G.hom ⟶ G.left)
+      ((Over.tensorObj_left G G) ▸ (μ[G]).left : Limits.pullback G.hom G.hom ⟶ G.left)
       ((Over.tensorObj_left G G) ▸
         ((lift (η[G]) (η[G])).left s)))).commRingCatIsoToRingEquiv.symm).toRingHom
     (fun ⟨_, _⟩ => rfl) (fun ⟨_, _⟩ => rfl)] at key
@@ -307,3 +308,4 @@ theorem unramifiedAt_pow_id_left [LocallyOfFiniteType G.hom] (n : ℕ)
     (Over.w _)).1 (injective_tangentMap_pow_id_left G s n hn)
 
 end AlgebraicGeometry
+end Stacks

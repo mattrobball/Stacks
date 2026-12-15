@@ -31,13 +31,15 @@ the base change of the chart to a prime divisor through `ζ` is described in
 * [Stacks Project, Tag 0EQV](https://stacks.math.columbia.edu/tag/0EQV)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory Opposite
+open _root_.CategoryTheory Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] pointTopology
 attribute [local instance] chartMeromorphicAlgebra
@@ -67,7 +69,7 @@ theorem exists_keyFormulaLocalChart {n : ℤ}
     (ht : IsRegularMeromorphicSection.{u, u} D.site D.base D.base_mem X hX.1 N t)
     (Y : IntegralClosedSubspace D.site D.base D.base_mem X)
     (hY : deltaDimension D sX Y = n - 2) :
-    ∃ (W : SmallEtale D.site D.base D.base_mem X) (_ : IsAffine (chartScheme W))
+    ∃ (W : SmallEtale D.site D.base D.base_mem X) (_ : AlgebraicGeometry.IsAffine (chartScheme W))
       (w : chartScheme W)
       (eL : (W' : SmallEtale D.site D.base D.base_mem X) → (W' ⟶ W) → L.val.obj (op W'))
       (hcL : ∀ (W₁ W₂ : SmallEtale D.site D.base D.base_mem X) (k : W₁ ⟶ W) (g : W₂ ⟶ W₁),
@@ -104,3 +106,4 @@ theorem exists_keyFormulaLocalChart {n : ℤ}
 end AlgebraicGeometry.Space
 
 end
+end Stacks

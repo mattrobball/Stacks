@@ -73,11 +73,13 @@ surjective.
 * [Stacks Project, Tag 0GU2](https://stacks.math.columbia.edu/tag/0GU2)
 -/
 
+namespace Stacks
 @[expose] public section
 
 universe u v
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 open TopologicalSpace
 
@@ -88,21 +90,21 @@ A quasi-compact open `V` is a Noetherian scheme, hence a Noetherian topological 
 every subspace is quasi-compact; the image of a quasi-compact subspace of `V` under the
 inclusion is the corresponding intersection with `V`. -/
 @[ega "I 6.1.2" "more general"]
-theorem isCompact_inter_of_isLocallyNoetherian {X : Scheme.{u}} [IsLocallyNoetherian X]
+theorem isCompact_inter_of_isLocallyNoetherian {X : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsLocallyNoetherian X]
     (V : X.Opens) (hV : IsCompact (V : Set X)) (s : Set X) :
     IsCompact ((V : Set X) ∩ s) := by
   have : CompactSpace V.toScheme := isCompact_iff_compactSpace.mp hV
-  have : IsNoetherian V.toScheme := ⟨⟩
+  have : AlgebraicGeometry.IsNoetherian V.toScheme := ⟨⟩
   have hnoeth : NoetherianSpace V.toScheme := inferInstance
   rw [← Subtype.image_preimage_coe]
   exact (hnoeth.isCompact (Subtype.val ⁻¹' s)).image continuous_subtypeVal
 
 /-! ### Families supported on a subset -/
 
-variable {X : Scheme.{u}} {T : Set X} (G : T → Type v) [∀ x, AddCommGroup (G x)]
+variable {X : AlgebraicGeometry.Scheme.{u}} {T : Set X} (G : T → Type v) [∀ x, AddCommGroup (G x)]
 
 /-- The subgroup of pointwise families vanishing at every point of `T` outside `W`. -/
-def supportedOn (X : Scheme.{u}) (T : Set X) (G : T → Type v) [∀ x, AddCommGroup (G x)]
+def supportedOn (X : AlgebraicGeometry.Scheme.{u}) (T : Set X) (G : T → Type v) [∀ x, AddCommGroup (G x)]
     (W : Set X) : AddSubgroup (∀ x : T, G x) where
   carrier := {a | ∀ x : T, (x : X) ∉ W → a x = 0}
   zero_mem' _ _ := rfl
@@ -190,7 +192,7 @@ theorem locallyFiniteTruncate_idem (W : Set X) (a : locallyFiniteDirectSum X T G
 /-! ### The split short exact sequence -/
 
 /-- The families supported on `W`, as a subgroup of the locally finite direct sum. -/
-def supportedOnSubgroup (X : Scheme.{u}) (T : Set X) (G : T → Type v)
+def supportedOnSubgroup (X : AlgebraicGeometry.Scheme.{u}) (T : Set X) (G : T → Type v)
     [∀ x, AddCommGroup (G x)] (W : Set X) :
     AddSubgroup (locallyFiniteDirectSum X T G) :=
   (supportedOn X T G W).comap (locallyFiniteDirectSum X T G).subtype
@@ -222,7 +224,7 @@ in `U` is locally finite on `X`.** For a quasi-compact open `V` of `X` the inter
 `isCompact_inter_of_isLocallyNoetherian`, and the support of the family in `V` is already
 contained in `V ∩ U`. This is the step that makes restriction to `U` surjective in the
 degreewise sequence of Stacks 0GUA. -/
-theorem mem_locallyFiniteDirectSum_of_subset_isOpen [IsLocallyNoetherian X] (U : X.Opens)
+theorem mem_locallyFiniteDirectSum_of_subset_isOpen [AlgebraicGeometry.IsLocallyNoetherian X] (U : X.Opens)
     {a : ∀ x : T, G x} (hsupp : a ∈ supportedOn X T G (U : Set X))
     (hfin : ∀ V : X.Opens, IsCompact (V : Set X) → (V : Set X) ⊆ (U : Set X) →
       {x : T | (x : X) ∈ (V : Set X) ∧ a x ≠ 0}.Finite) :
@@ -237,3 +239,4 @@ theorem mem_locallyFiniteDirectSum_of_subset_isOpen [IsLocallyNoetherian X] (U :
 end AlgebraicGeometry
 
 end
+end Stacks

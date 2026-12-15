@@ -35,11 +35,13 @@ the effectivity.
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+namespace Stacks
+open _root_.CategoryTheory CategoryTheory.Limits
 
 universe w v₁ u₁ v₂ u₂ v₃ u₃
 
 namespace CategoryTheory.Functor
+open scoped _root_.CategoryTheory.Functor
 
 variable {𝒞 : Type u₁} {𝒮 : Type u₂} [Category.{v₁} 𝒞] [Category.{v₂} 𝒮]
 
@@ -87,7 +89,7 @@ variable {𝒳' : Type u₃} [Category.{v₃} 𝒳'] {p : 𝒮 ⥤ 𝒞} (b : �
 /-- The image under `b` of a restriction for `b ⋙ p` is a restriction for `p`, when `p` is fibred
 in groupoids (so that every lift is strongly cartesian). -/
 @[simps, implicit_reducible]
-def Restriction.imageComp (hp : p.IsFiberedInGroupoids) {V U : 𝒞} {f : V ⟶ U} {x : 𝒳'}
+def Restriction.imageComp (hp : (Functor.IsFiberedInGroupoids p)) {V U : 𝒞} {f : V ⟶ U} {x : 𝒳'}
     {hx : (b ⋙ p).obj x = U} (xr : Restriction (b ⋙ p) f x hx) :
     Restriction p f (b.obj x) hx where
   pt := b.obj xr.pt
@@ -105,7 +107,7 @@ theorem fibreHom_comp_iff {U : 𝒞} {a c : 𝒳'} (ha : (b ⋙ p).obj a = U) (h
   isHomLift_comp_iff b p _ φ
 
 /-- `b` sends canonical comparisons of restrictions for `b ⋙ p` to those of their images. -/
-theorem Restriction.map_compTo (hp : p.IsFiberedInGroupoids) {W V U : 𝒞} (g : W ⟶ V)
+theorem Restriction.map_compTo (hp : (Functor.IsFiberedInGroupoids p)) {W V U : 𝒞} (g : W ⟶ V)
     (f : V ⟶ U) {h : W ⟶ U} (hh : h = g ≫ f) {x : 𝒳'} {hx : (b ⋙ p).obj x = U}
     (xr : Restriction (b ⋙ p) f x hx) (xrW : Restriction (b ⋙ p) h x hx) :
     b.map (Restriction.compTo (b ⋙ p) g f hh xr xrW) =
@@ -119,7 +121,7 @@ theorem Restriction.map_compTo (hp : p.IsFiberedInGroupoids) {W V U : 𝒞} (g :
       rw [← b.map_comp, Restriction.compTo_hom])).symm
 
 /-- Canonical restrictions for `b ⋙ p` are sent by `b` to canonical restrictions for `p`. -/
-theorem IsRestrictionOf.imageComp (hp : p.IsFiberedInGroupoids) {W V Ux Uy : 𝒞} {g : W ⟶ V}
+theorem IsRestrictionOf.imageComp (hp : (Functor.IsFiberedInGroupoids p)) {W V Ux Uy : 𝒞} {g : W ⟶ V}
     {fx : V ⟶ Ux} {fy : V ⟶ Uy} {hx_ : W ⟶ Ux} {hy_ : W ⟶ Uy}
     {hfx : hx_ = g ≫ fx} {hfy : hy_ = g ≫ fy} {x y : 𝒳'} {hx : (b ⋙ p).obj x = Ux}
     {hy : (b ⋙ p).obj y = Uy} {xr : Restriction (b ⋙ p) fx x hx}
@@ -133,7 +135,7 @@ theorem IsRestrictionOf.imageComp (hp : p.IsFiberedInGroupoids) {W V Ux Uy : �
 
 /-- For a faithful `b`, a morphism of `b ⋙ p` is a canonical restriction exactly when its image
 under `b` is one for `p`. -/
-theorem isRestrictionOf_imageComp_iff [b.Faithful] (hp : p.IsFiberedInGroupoids)
+theorem isRestrictionOf_imageComp_iff [b.Faithful] (hp : (Functor.IsFiberedInGroupoids p))
     {W V Ux Uy : 𝒞} {g : W ⟶ V} {fx : V ⟶ Ux} {fy : V ⟶ Uy} {hx_ : W ⟶ Ux} {hy_ : W ⟶ Uy}
     {hfx : hx_ = g ≫ fx} {hfy : hy_ = g ≫ fy} {x y : 𝒳'} {hx : (b ⋙ p).obj x = Ux}
     {hy : (b ⋙ p).obj y = Uy} {xr : Restriction (b ⋙ p) fx x hx}
@@ -149,7 +151,7 @@ theorem isRestrictionOf_imageComp_iff [b.Faithful] (hp : p.IsFiberedInGroupoids)
 
 /-- The `Isom` sheaf condition for `p` at the images of two objects of `𝒳'` gives it for `b ⋙ p`,
 when `b` is fully faithful. -/
-theorem isomIsSheafFor_comp [b.Full] [b.Faithful] (hp : p.IsFiberedInGroupoids) {U : 𝒞}
+theorem isomIsSheafFor_comp [b.Full] [b.Faithful] (hp : (Functor.IsFiberedInGroupoids p)) {U : 𝒞}
     (x y : 𝒳') (hx : (b ⋙ p).obj x = U) (hy : (b ⋙ p).obj y = U) {I : Type w} (V : I → 𝒞)
     (f : ∀ i, V i ⟶ U) (Vij : I → I → 𝒞) (pr₁ : ∀ i j, Vij i j ⟶ V i)
     (pr₂ : ∀ i j, Vij i j ⟶ V j) (hVij : ∀ i j, IsPullback (pr₁ i j) (pr₂ i j) (f i) (f j))
@@ -199,7 +201,7 @@ variable {U : 𝒞} {I : Type w} {V : I → 𝒞} {f : ∀ i, V i ⟶ U}
 /-- The image under `b` of a descent datum for `b ⋙ p`, a descent datum for `p` relative to the
 same covering family. -/
 @[simps, implicit_reducible]
-def DescentDatum.imageComp (hp : p.IsFiberedInGroupoids)
+def DescentDatum.imageComp (hp : (Functor.IsFiberedInGroupoids p))
     (D : DescentDatum (b ⋙ p) V f Vij pr₁ pr₂ hVij Vijk s₁₂ s₂₃ hVijk q₁ q₂ q₃ hq₁ hq₂ hq₃) :
     DescentDatum p V f Vij pr₁ pr₂ hVij Vijk s₁₂ s₂₃ hVijk q₁ q₂ q₃ hq₁ hq₂ hq₃ where
   x i := b.obj (D.x i)
@@ -256,7 +258,7 @@ private theorem isHomLift_inv_comp_hom_comp {V U : 𝒞} {g : V ⟶ U} {x x₀ a
 itself, when `b` is fully faithful and every object of `𝒮` is isomorphic over an identity to an
 object in the image of `b`. -/
 theorem DescentDatum.isEffective_of_imageComp [b.Full] [b.Faithful]
-    (hp : p.IsFiberedInGroupoids) (hr : (b ⋙ p).IsFiberedInGroupoids)
+    (hp : (Functor.IsFiberedInGroupoids p)) (hr : (Functor.IsFiberedInGroupoids (b ⋙ p)))
     (hess : ∀ x : 𝒮, ∃ (x' : 𝒳') (u : b.obj x' ≅ x), p.IsHomLift (𝟙 (p.obj (b.obj x'))) u.hom)
     (D : DescentDatum (b ⋙ p) V f Vij pr₁ pr₂ hVij Vijk s₁₂ s₂₃ hVijk q₁ q₂ q₃ hq₁ hq₂ hq₃)
     (hD : (D.imageComp b hp).IsEffective) : D.IsEffective := by
@@ -363,8 +365,8 @@ is fibred in groupoids, it is a stack in groupoids over `(𝒞, J)`. -/
 theorem IsStackInGroupoids.comp_of_full_of_faithful {J : GrothendieckTopology 𝒞}
     {𝒳' : Type u₃} [Category.{v₃} 𝒳'] {p : 𝒮 ⥤ 𝒞} (b : 𝒳' ⥤ 𝒮) [b.Full] [b.Faithful]
     (hess : ∀ x : 𝒮, ∃ (x' : 𝒳') (u : b.obj x' ≅ x), p.IsHomLift (𝟙 (p.obj (b.obj x'))) u.hom)
-    (hr : (b ⋙ p).IsFiberedInGroupoids) (h : p.IsStackInGroupoids.{w} J) :
-    (b ⋙ p).IsStackInGroupoids.{w} J where
+    (hr : (Functor.IsFiberedInGroupoids (b ⋙ p))) (h : (IsStackInGroupoids.{w} p J)) :
+    (IsStackInGroupoids.{w} (b ⋙ p) J) where
   isFiberedInGroupoids := hr
   isom_isSheaf := fun {_} x y hx hy {_} V f hf Vij pr₁ pr₂ hVij xr yr xrij yrij =>
     isomIsSheafFor_comp b h.isFiberedInGroupoids x y hx hy V f Vij pr₁ pr₂ hVij xr yr xrij yrij
@@ -375,3 +377,4 @@ theorem IsStackInGroupoids.comp_of_full_of_faithful {J : GrothendieckTopology �
         (D.imageComp b h.isFiberedInGroupoids))
 
 end CategoryTheory.Functor
+end Stacks

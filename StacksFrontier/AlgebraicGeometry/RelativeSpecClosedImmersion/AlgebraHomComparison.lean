@@ -60,14 +60,14 @@ pushed-forward structure sheaves. -/
 theorem relativeSpectrumMapOfAlgebraHom_eq :
     haveI := hB
     relativeSpectrumMapOfAlgebraHom s B hB ψ =
-      (relativeSpecMapOfAlgebraHom s.algebra B ψ).left := by
+      (AlgebraicGeometry.relativeSpecMapOfAlgebraHom s.algebra B ψ).left := by
   have := hB
   refine (relativeSpecRepresentableBy s).homEquiv.injective
     ((relativeSpectrumMapOfAlgebraHom_homEquiv s B hB ψ).trans ?_)
   refine (pullback_universalRelativeSpecPair_eq _ _
-    (Over.w (relativeSpecMapOfAlgebraHom s.algebra B ψ)) fun U h => ?_).symm
-  have key := pushforwardAlgebraMap_app (relativeSpecMapOfAlgebraHom s.algebra B ψ) U.val h
-  rw [pushforwardAlgebraMap_relativeSpecMapOfAlgebraHom] at key
+    (Over.w (AlgebraicGeometry.relativeSpecMapOfAlgebraHom s.algebra B ψ)) fun U h => ?_).symm
+  have key := pushforwardAlgebraMap_app (AlgebraicGeometry.relativeSpecMapOfAlgebraHom s.algebra B ψ) U.val h
+  rw [AlgebraicGeometry.pushforwardAlgebraMap_relativeSpecMapOfAlgebraHom] at key
   have hA : (universalAlgebraMap s).right.app (op U.val) ≫
       (pushforwardAlgebraIso s.algebra).hom.right.hom.app (op U.val) = 𝟙 _ :=
     congrArg (fun f : s.algebra ⟶ s.algebra => f.right.hom.app (op U.val))

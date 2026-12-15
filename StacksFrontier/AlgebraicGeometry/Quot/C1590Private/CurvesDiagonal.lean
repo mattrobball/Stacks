@@ -53,11 +53,13 @@ tags.
 * [Stacks Project, Tag 0DPF](https://stacks.math.columbia.edu/tag/0DPF)
 -/
 
+namespace Stacks
 @[expose] public section
 
 universe u
 
 namespace AlgebraicGeometry.C1590Private
+open scoped _root_.AlgebraicGeometry
 
 variable (B : BigFppfSite.{u}) (hZ : B.Contains integerBase)
 
@@ -82,3 +84,4 @@ theorem hasRepresentableDiagonal_curvesFiberedCategory :
 end AlgebraicGeometry.C1590Private
 
 end
+end Stacks

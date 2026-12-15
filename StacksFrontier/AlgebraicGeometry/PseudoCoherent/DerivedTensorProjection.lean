@@ -88,7 +88,7 @@ attribute [local instance] HasDerivedCategory.standard
 
 namespace Stacks.AlgebraicGeometry.AffineTilde
 
-open _root_.AlgebraicGeometry
+open _root_.AlgebraicGeometry _root_.Stacks.AlgebraicGeometry
 
 /-- The comparison functor of an affine scheme is additive. -/
 public instance additive_tildeOf (Z : Scheme.{u}) [IsAffine Z] : (tildeOf Z).Additive := by
@@ -125,7 +125,7 @@ namespace Scheme.Modules
 `Stacks.DerivedTensor.RingedSite.isLE_derivedTensorProduct` with its two boundedness hypotheses
 taken explicitly, so that it applies to objects presented at the
 `AlgebraicGeometry.Scheme.Modules` spelling of the category of modules. -/
-public theorem isLE_derivedTensorProduct (Z : Scheme.{u}) (K G : DerivedCategory Z.Modules)
+public theorem _root_.Stacks.AlgebraicGeometry.Scheme.Modules.isLE_derivedTensorProduct (Z : Scheme.{u}) (K G : DerivedCategory Z.Modules)
     (a b : ℤ) (hK : K.IsLE a) (hG : G.IsLE b) :
     (((canonicalDerivedTensorProduct Z.sheaf).tensor.obj K).obj G).IsLE (a + b) := by
   have h : ∀ K' G' : Stacks.DerivedTensor.RingedSite.DerivedModules Z.sheaf,
@@ -141,7 +141,7 @@ public theorem isLE_derivedTensorProduct (Z : Scheme.{u}) (K G : DerivedCategory
 `𝒪_Z[0]` is a K-flat complex, so the one-sided comparison computes the derived tensor product
 with it as the total tensor complex; the Koszul symmetry moves it to the right factor, where the
 unit law on complexes removes it. -/
-public def derivedTensorUnitLeftIso (Z : Scheme.{u}) (G : DerivedCategory Z.Modules) :
+public def _root_.Stacks.AlgebraicGeometry.Scheme.Modules.derivedTensorUnitLeftIso (Z : Scheme.{u}) (G : DerivedCategory Z.Modules) :
     ((canonicalDerivedTensorProduct Z.sheaf).tensor.obj
         ((DerivedCategory.singleFunctor Z.Modules 0).obj
           (SheafOfModules.unit Z.ringCatSheaf))).obj G ≅ G :=
@@ -170,7 +170,7 @@ end AlgebraicGeometry
 
 namespace Stacks.ClosedImmersion
 
-open _root_.AlgebraicGeometry
+open _root_.AlgebraicGeometry _root_.Stacks.AlgebraicGeometry
 
 /-- **The projection formula at the structure sheaf, for a closed immersion of schemes.** For
 `i : U ⟶ Z` a closed immersion and `G` an arbitrary object of `D(𝒪_Z)`, the object `Ri_*Li^*G`

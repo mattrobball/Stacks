@@ -44,6 +44,7 @@ identify the two minor ideals.
 
 @[expose] public section
 
+namespace Stacks
 private def columnSpan {R : Type*} [CommRing R] {ι κ : Type*}
     (A : Matrix ι κ R) : Submodule R (ι → R) :=
   Submodule.span R (Set.range fun j : κ => fun i : ι => A i j)
@@ -541,3 +542,4 @@ theorem minorIdeal_eq_of_quotientLinearEquiv {R : Type*} [CommRing R]
       rw [spanMinorIdeal_stabilize_sub V (n + m - k) n, show n + m - k - n = m - k by omega]
     _ = minorIdeal B (m - k) := by
       simpa [V] using (minorIdeal_eq_spanMinorIdeal B (m - k)).symm
+end Stacks

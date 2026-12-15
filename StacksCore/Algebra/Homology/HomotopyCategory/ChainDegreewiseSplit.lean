@@ -55,12 +55,14 @@ on `HomologicalComplex.shortComplexFunctor` instead.
 
 @[expose] public section
 
-open CategoryTheory Category ComplexShape Limits HomologicalComplex
-open CategoryTheory.ShortComplex.Splitting
+namespace Stacks
+open _root_.CategoryTheory Category ComplexShape Limits HomologicalComplex
+open _root_.CategoryTheory.ShortComplex.Splitting
 
 universe v u
 
 namespace ChainComplex
+open scoped _root_.ChainComplex
 
 variable {C : Type u} [Category.{v} C] [Preadditive C]
 
@@ -168,27 +170,27 @@ lemma homOfDegreewiseSplit_f_comp_f (n : ℤ) :
 /-! ## Tag 011F: dependence on the splittings -/
 
 /-- The family `h_n : C_n ⟶ A_n` of Stacks 011F, with `s'_n = s_n + i_n ∘ h_n`. -/
-def sectionSubHom (n : ℤ) : S.X₃.X n ⟶ S.X₁.X n := sectionSub (σ n) (σ' n)
+def sectionSubHom (n : ℤ) : S.X₃.X n ⟶ S.X₁.X n := CategoryTheory.ShortComplex.Splitting.sectionSub (σ n) (σ' n)
 
 /-- The family `g_n : C_n ⟶ A_n` by which the two projections differ, with
 `π'_n = π_n + g_n ∘ q_n`. -/
-def retractionSubHom (n : ℤ) : S.X₃.X n ⟶ S.X₁.X n := retractionSub (σ n) (σ' n)
+def retractionSubHom (n : ℤ) : S.X₃.X n ⟶ S.X₁.X n := CategoryTheory.ShortComplex.Splitting.retractionSub (σ n) (σ' n)
 
 /-- `s'_n = s_n + i_n ∘ h_n`, which is the sentence of Stacks 011F defining `h`; `h` is unique by
 `ShortComplex.Splitting.sectionSub_unique`. -/
 lemma sectionHom_eq_add (n : ℤ) :
     sectionHom S σ' n = sectionHom S σ n + sectionSubHom S σ σ' n ≫ S.f.f n :=
-  s_eq_add_sectionSub (σ n) (σ' n)
+  CategoryTheory.ShortComplex.Splitting.s_eq_add_sectionSub (σ n) (σ' n)
 
 /-- `π'_n = π_n + g_n ∘ q_n`. -/
 lemma retractionHom_eq_add (n : ℤ) :
     retractionHom S σ' n = retractionHom S σ n + S.g.f n ≫ retractionSubHom S σ σ' n :=
-  r_eq_add_retractionSub (σ n) (σ' n)
+  CategoryTheory.ShortComplex.Splitting.r_eq_add_retractionSub (σ n) (σ' n)
 
 /-- `g_n = -h_n`, the chain-complex reading of 011L(1). -/
 lemma retractionSubHom_eq_neg (n : ℤ) :
     retractionSubHom S σ σ' n = -sectionSubHom S σ σ' n :=
-  retractionSub_eq_neg_sectionSub (σ n) (σ' n)
+  CategoryTheory.ShortComplex.Splitting.retractionSub_eq_neg_sectionSub (σ n) (σ' n)
 
 /-- The two connecting morphisms of 011D differ, degreewise, by
 `d_{C,n} ∘ h_{n-1} - h_n ∘ d_{A,n}`. This is the whole computational content of 011F; everything
@@ -295,3 +297,4 @@ theorem homologyMap_homOfDegreewiseSplit (S : ShortComplex (ChainComplex C ℤ))
 end
 
 end ChainComplex
+end Stacks

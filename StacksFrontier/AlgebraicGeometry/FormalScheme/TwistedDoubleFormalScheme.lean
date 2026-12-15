@@ -34,11 +34,13 @@ for `η n`.
 * `AlgebraicGeometry.TwistedDouble.𝔛`: the twisted double, as a formal scheme à la EGA.
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory Opposite TopologicalSpace
+open _root_.CategoryTheory Opposite TopologicalSpace
 
 namespace AlgebraicGeometry.TwistedDouble
+open scoped _root_.AlgebraicGeometry
 
 open LocallyTopologicallyRingedSpace PowerSeriesFormalSpectrum
 
@@ -58,7 +60,7 @@ theorem mem_pt_iff (n : ℕ) (p : Y) : p ∈ pt n ↔ pointsEquiv p = BouquetRin
   (pointsEquiv_mem_spfBasicOpen_C (BouquetRing.y n) p).trans (BouquetRing.mem_basicOpen_y_iff n _)
 
 /-- The opens `pt n` are pairwise disjoint. -/
-theorem pt_disjoint : Pairwise fun i j => pt i ⊓ pt j = ⊥ := by
+theorem pt_disjoint : _root_.Pairwise fun i j => pt i ⊓ pt j = ⊥ := by
   intro i j hij
   refine eq_bot_iff.mpr fun p hp => ?_
   have hi := (mem_pt_iff i p).mp hp.1
@@ -124,7 +126,7 @@ theorem h_eq (b : Bool) : h b = doubleι Y W φ φ_base b :=
   Hom.ext' (doubleChartIso_inv_comp_ofRestrict Y W φ φ_base b)
 
 /-- The inclusion `h b` of the `b`-th copy of `Y` is an open immersion. -/
-instance (b : Bool) : PresheafedSpace.IsOpenImmersion (h b).toHom := by
+instance (b : Bool) : AlgebraicGeometry.PresheafedSpace.IsOpenImmersion (h b).toHom := by
   rw [h_eq]; exact isOpenImmersion_doubleι Y W φ φ_base b
 
 /-- Two points of the two copies of `Y` agree in `D` exactly when they are the same point of `Y`,
@@ -155,7 +157,7 @@ theorem pt_le_W (n : ℕ) : pt n ≤ W := le_iSup pt n
 /-- The point `η n` of `D`: the image of `pt n` in either copy of `Y`. -/
 noncomputable def η (n : ℕ) : Opens D :=
   ⟨(h false).toHom.base '' (pt n : Set Y),
-    (PresheafedSpace.IsOpenImmersion.base_open (f := (h false).toHom)).isOpenMap _ (pt n).is_open'⟩
+    (AlgebraicGeometry.PresheafedSpace.IsOpenImmersion.base_open (f := (h false).toHom)).isOpenMap _ (pt n).is_open'⟩
 
 /-- A point of the `b`-th copy of `Y` lies in `η n` exactly when it lies in `pt n`. -/
 theorem h_base_mem_η_iff (b : Bool) (n : ℕ) (x : Y) : (h b).toHom.base x ∈ η n ↔ x ∈ pt n := by
@@ -181,14 +183,14 @@ noncomputable def k (n : ℕ) : (Y.restrict W).restrict (disjointGlueCover pt n)
   (Y.restrict W).ofRestrict (disjointGlueCover pt n) ≫ Y.ofRestrict W
 
 /-- The inclusion `k n` of `pt n` into `Y` is an open immersion. -/
-instance (n : ℕ) : PresheafedSpace.IsOpenImmersion (k n).toHom := by
-  change PresheafedSpace.IsOpenImmersion
+instance (n : ℕ) : AlgebraicGeometry.PresheafedSpace.IsOpenImmersion (k n).toHom := by
+  change AlgebraicGeometry.PresheafedSpace.IsOpenImmersion
     ((Y.restrict W).toPresheafedSpace.ofRestrict (disjointGlueCover pt n).isOpenEmbedding ≫
       Y.toPresheafedSpace.ofRestrict W.isOpenEmbedding)
-  exact PresheafedSpace.IsOpenImmersion.comp
-    (H := PresheafedSpace.IsOpenImmersion.ofRestrict (Y.restrict W).toPresheafedSpace
+  exact AlgebraicGeometry.PresheafedSpace.IsOpenImmersion.comp
+    (H := AlgebraicGeometry.PresheafedSpace.IsOpenImmersion.ofRestrict (Y.restrict W).toPresheafedSpace
       (disjointGlueCover pt n).isOpenEmbedding) _
-    (hg := PresheafedSpace.IsOpenImmersion.ofRestrict Y.toPresheafedSpace W.isOpenEmbedding)
+    (hg := AlgebraicGeometry.PresheafedSpace.IsOpenImmersion.ofRestrict Y.toPresheafedSpace W.isOpenEmbedding)
 
 /-- The range of the inclusion `k n` is `pt n`. -/
 theorem range_k (n : ℕ) : Set.range (k n).toHom.base = (pt n : Set Y) := by
@@ -218,3 +220,4 @@ theorem k_comp_h_true (n : ℕ) : k n ≫ h true = k n ≫ (σ n).hom ≫ h fals
 end AlgebraicGeometry.TwistedDouble
 
 end
+end Stacks

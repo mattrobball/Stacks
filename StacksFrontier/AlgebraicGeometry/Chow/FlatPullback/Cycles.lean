@@ -42,7 +42,7 @@ theorem flatPullback_cycleAssociatedToClosedSubscheme (C : ChowSituation.{u})
     {X' X Z : Scheme.{u}} (sX' : X' ⟶ C.S) [LocallyOfFiniteType sX']
     (sX : X ⟶ C.S) [LocallyOfFiniteType sX] (f : X' ⟶ X) [LocallyOfFiniteType f] [Flat f]
     (hbase : f ≫ sX = sX') (r : ℕ) (hf : AlgebraicGeometry.RelativeDimension f r) (k : ℤ)
-    (i : Z ⟶ X) [IsClosedImmersion i] [IsIntegral Z]
+    (i : Z ⟶ X) [IsClosedImmersion i] [AlgebraicGeometry.IsIntegral Z]
     (hZ : schemeDeltaDimension C (i ≫ sX) = (k : EInt)) :
     flatPullback C sX' sX f hbase r hf k (cycleAssociatedToClosedSubscheme C sX i k) =
       cycleAssociatedToClosedSubscheme C sX' (pullback.fst f i) (k + (r : ℤ)) := by

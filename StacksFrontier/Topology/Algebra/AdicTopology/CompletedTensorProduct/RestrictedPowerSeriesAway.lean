@@ -57,6 +57,7 @@ the level `n` identifications.
 * [Stacks Project, Tag 0GGG](https://stacks.math.columbia.edu/tag/0GGG)
 -/
 
+namespace Stacks
 @[expose] public section
 
 namespace TopologicalRing
@@ -547,3 +548,4 @@ end
 end TopologicalRing
 
 end
+end Stacks

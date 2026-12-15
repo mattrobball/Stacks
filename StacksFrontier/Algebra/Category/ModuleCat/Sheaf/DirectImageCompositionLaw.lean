@@ -151,33 +151,33 @@ theorem ringUnitComp_eq : ringUnitComp φ ψ O = ringUnit (ψ.comp φ) O := by
         ((sheafCompose J (forget RingCat.{w})).map
           (inverseImageRingSheafCompIso φ ψ O).hom) =
       𝟙 ((ψ.comp φ).pushforward.obj
-        (φ.inverseImage.obj (ψ.inverseImage.obj (Sheaf.ringSheaf O)))) :=
+        (φ.inverseImage.obj (ψ.inverseImage.obj (CategoryTheory.Sheaf.ringSheaf O)))) :=
     (congrArg (ψ.comp φ).pushforward.map
           (pullbackRingSheafCompIso_hom_ringSheafMap J K φ.inverseImage ψ.inverseImage O)).trans
       ((ψ.comp φ).pushforward.map_id _)
-  have houter : ∀ z, (Sheaf.sectionsFunctor L X).map ((ψ.comp φ).pushforward.map
+  have houter : ∀ z, (CategoryTheory.Sheaf.sectionsFunctor L X).map ((ψ.comp φ).pushforward.map
         ((sheafCompose J (forget RingCat.{w})).map
           (inverseImageRingSheafCompIso φ ψ O).hom)) z = z := fun z ↦
-    (congrArg (fun m ↦ (Sheaf.sectionsFunctor L X).map m z) hid).trans
-      ((Sheaf.sectionsFunctor L X).map_id_apply _ z)
+    (congrArg (fun m ↦ (CategoryTheory.Sheaf.sectionsFunctor L X).map m z) hid).trans
+      ((CategoryTheory.Sheaf.sectionsFunctor L X).map_id_apply _ z)
   have hunit : (sheafCompose K (forget RingCat.{w'})).map
         (ringUnit φ (inverseImageRingSheaf ψ O)) =
-      φ.adj.unit.app (ψ.inverseImage.obj (Sheaf.ringSheaf O)) :=
+      φ.adj.unit.app (ψ.inverseImage.obj (CategoryTheory.Sheaf.ringSheaf O)) :=
     ringSheafMap_ringUnit φ (inverseImageRingSheaf ψ O)
-  change (Sheaf.sectionsFunctor L X).map ((ψ.comp φ).pushforward.map
+  change (CategoryTheory.Sheaf.sectionsFunctor L X).map ((ψ.comp φ).pushforward.map
         ((sheafCompose J (forget RingCat.{w})).map (inverseImageRingSheafCompIso φ ψ O).hom))
-      ((Sheaf.sectionsFunctor L X).map (ψ.pushforward.map
+      ((CategoryTheory.Sheaf.sectionsFunctor L X).map (ψ.pushforward.map
           ((sheafCompose K (forget RingCat.{w'})).map
             (ringUnit φ (inverseImageRingSheaf ψ O))))
-        ((Sheaf.sectionsFunctor L X).map (ψ.adj.unit.app (Sheaf.ringSheaf O)) x)) =
-      (Sheaf.sectionsFunctor L X).map ((ψ.comp φ).adj.unit.app (Sheaf.ringSheaf O)) x
+        ((CategoryTheory.Sheaf.sectionsFunctor L X).map (ψ.adj.unit.app (CategoryTheory.Sheaf.ringSheaf O)) x)) =
+      (CategoryTheory.Sheaf.sectionsFunctor L X).map ((ψ.comp φ).adj.unit.app (CategoryTheory.Sheaf.ringSheaf O)) x
   refine (houter _).trans ?_
   rw [hunit]
-  refine Eq.trans ((Sheaf.sectionsFunctor L X).map_comp_apply
-    (ψ.adj.unit.app (Sheaf.ringSheaf O))
-    (ψ.pushforward.map (φ.adj.unit.app (ψ.inverseImage.obj (Sheaf.ringSheaf O)))) x).symm ?_
-  exact congrArg (fun m ↦ (Sheaf.sectionsFunctor L X).map m x)
-    (Adjunction.comp_unit_app ψ.adj φ.adj (Sheaf.ringSheaf O)).symm
+  refine Eq.trans ((CategoryTheory.Sheaf.sectionsFunctor L X).map_comp_apply
+    (ψ.adj.unit.app (CategoryTheory.Sheaf.ringSheaf O))
+    (ψ.pushforward.map (φ.adj.unit.app (ψ.inverseImage.obj (CategoryTheory.Sheaf.ringSheaf O)))) x).symm ?_
+  exact congrArg (fun m ↦ (CategoryTheory.Sheaf.sectionsFunctor L X).map m x)
+    (Adjunction.comp_unit_app ψ.adj φ.adj (CategoryTheory.Sheaf.ringSheaf O)).symm
 
 /-! ## The composition law -/
 

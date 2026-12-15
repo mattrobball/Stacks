@@ -73,11 +73,12 @@ on that ground.
 * [Stacks Project, Tag 06E0](https://stacks.math.columbia.edu/tag/06E0)
 -/
 
+namespace Stacks
 @[expose] public section
 
 universe u v
 
-open scoped TensorProduct
+open scoped _root_.TensorProduct
 
 namespace StacksDraft
 
@@ -325,3 +326,4 @@ theorem existsUnique_minimalPrimes_of_compositionLaw_indEtale_base
 end StacksDraft
 
 end
+end Stacks

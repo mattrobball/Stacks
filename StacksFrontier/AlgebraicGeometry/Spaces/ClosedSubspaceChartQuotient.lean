@@ -53,15 +53,17 @@ Project; it is the chartwise reading of Stacks 03M9 which the source performs in
 a closed subspace is computed on an affine chart.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **An affine étale chart of a closed subspace over an affine étale chart of the ambient
 space, presenting its ring as a quotient.**  Let `Zc ⊆ X` be a closed subspace of an algebraic
@@ -74,7 +76,7 @@ the defining ideal of `Zc` at `W`. -/
 theorem exists_affine_chartDiagram_of_closedSubspace
     (X : AlgebraicSpaces B S hS) (Zc : ClosedSubspaces B S hS X.obj)
     (W : SmallEtale B S hS X.obj)
-    (hW : IsAffine ((BigFppfOver.toScheme B S hS).obj W.obj.left)) :
+    (hW : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj W.obj.left)) :
     ∃ (U : SmallEtale B S hS (⟨Zc.val.toFunctor, Zc.property.1⟩ : AlgebraicSpaces B S hS).obj)
       (gm : (SmallEtale.toOver B S hS (⟨Zc.val.toFunctor, Zc.property.1⟩ :
             AlgebraicSpaces B S hS).obj).obj U ⟶
@@ -82,7 +84,7 @@ theorem exists_affine_chartDiagram_of_closedSubspace
       (hcomm : U.obj.hom ≫ (ObjectProperty.homMk Zc.val.ι :
             (⟨Zc.val.toFunctor, Zc.property.1⟩ : AlgebraicSpaces B S hS) ⟶ X).hom =
           yoneda.map gm ≫ W.obj.hom),
-      IsAffine ((BigFppfOver.toScheme B S hS).obj U.obj.left) ∧
+      AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj U.obj.left) ∧
       Function.Surjective (chartDiagramRestrict B S hS
         (ObjectProperty.homMk Zc.val.ι :
           (⟨Zc.val.toFunctor, Zc.property.1⟩ : AlgebraicSpaces B S hS) ⟶ X)
@@ -100,13 +102,14 @@ theorem exists_affine_chartDiagram_of_closedSubspace
         (ObjectProperty.homMk Zc.val.ι :
           (⟨Zc.val.toFunctor, Zc.property.1⟩ : AlgebraicSpaces B S hS) ⟶ X) Zc.property.2.rep W⟩,
     Zc.property.2.rep.snd W.obj.hom, Zc.property.2.rep.w W.obj.hom, ?_, ?_, ?_⟩
-  · exact isAffine_of_isAffineHom
+  · exact AlgebraicGeometry.isAffine_of_isAffineHom
       ((BigFppfOver.toScheme B S hS).map (Zc.property.2.rep.snd W.obj.hom))
-  · exact Scheme.Hom.app_surjective
-      ((BigFppfOver.toScheme B S hS).map (Zc.property.2.rep.snd W.obj.hom)) ⊤ (isAffineOpen_top _)
+  · exact AlgebraicGeometry.Scheme.Hom.app_surjective
+      ((BigFppfOver.toScheme B S hS).map (Zc.property.2.rep.snd W.obj.hom)) ⊤ (AlgebraicGeometry.isAffineOpen_top _)
   · rw [definingIdealAt_eq_ker]
     rfl
 
 end AlgebraicGeometry.Space
 
 end
+end Stacks

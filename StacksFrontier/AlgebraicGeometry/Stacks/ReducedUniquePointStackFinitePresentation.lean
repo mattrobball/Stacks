@@ -45,20 +45,22 @@ This file proves (1) ⟹ (2) and the equivalence.
 * [Stacks Project, Tag 06Q3](https://stacks.math.columbia.edu/tag/06Q3)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 universe u w
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **A morphism of objects of the big fppf site which is locally of finite presentation induces
 a 1-morphism of the algebraic stacks they represent which is locally of finite presentation.** -/
 theorem isLocallyOfFinitePresentation_schemeFibredCategoryMap {V U : BigFppfOver B S hS}
-    (j : V ⟶ U) (hj : LocallyOfFinitePresentation ((BigFppfOver.toScheme B S hS).map j)) :
+    (j : V ⟶ U) (hj : AlgebraicGeometry.LocallyOfFinitePresentation ((BigFppfOver.toScheme B S hS).map j)) :
     AlgebraicStacks.IsLocallyOfFinitePresentation B S hS
       (Bicategory.InducedBicategory.mkHom (schemeFibredCategoryMap B S hS j) :
         schemeStack.{u, w} B S hS V ⟶ schemeStack.{u, w} B S hS U) := by
@@ -71,8 +73,8 @@ theorem isLocallyOfFinitePresentation_schemeFibredCategoryMap {V U : BigFppfOver
       (schemeStack.{u, w} B S hS V).property (schemeStack.{u, w} B S hS U).property
       (yoneda.obj V) (yoneda.obj U)
       (isAlgebraicSpace_yoneda B S hS V) (isAlgebraicSpace_yoneda B S hS U)
-      (PresheafOfCategories.sliceElementsEquivalenceOver V)
-      (PresheafOfCategories.sliceElementsEquivalenceOver U),
+      (CategoryTheory.PresheafOfCategories.sliceElementsEquivalenceOver V)
+      (CategoryTheory.PresheafOfCategories.sliceElementsEquivalenceOver U),
     representingMap_schemeFibredCategoryMap]
   exact (Space.holdsOnEveryEtaleChart_yoneda_map_iff B S hS
     LocallyOfFinitePresentation.isEtaleLocalOnSourceAndTarget j).2 hj
@@ -87,7 +89,7 @@ theorem exists_locallyOfFinitePresentation_surjective_fieldSpectrumCover
     ∃ (F : FieldSpectrum B S hS) (f : schemeStack.{u, w} B S hS F.base ⟶ 𝒵),
       AlgebraicStacks.IsLocallyOfFinitePresentation B S hS f ∧ IsSurjective B S hS f := by
   obtain ⟨U, a, haSurj, haSmooth, hUnoeth⟩ := hnoeth
-  have : IsLocallyNoetherian ((BigFppfOver.toScheme B S hS).obj U) := hUnoeth
+  have : AlgebraicGeometry.IsLocallyNoetherian ((BigFppfOver.toScheme B S hS).obj U) := hUnoeth
   obtain ⟨z⟩ := hne
   obtain ⟨zU, -⟩ := haSurj z
   let := pointTopology B S hS (schemeFibredCategory B S hS U)
@@ -96,10 +98,10 @@ theorem exists_locallyOfFinitePresentation_surjective_fieldSpectrumCover
     exists_mono_locallyOfFinitePresentation_from_spec_isField
       ((BigFppfOver.toScheme B S hS).obj U) x
   let : Field R := hfield.toField
-  have hcontains : B.Contains (Spec (CommRingCat.of R)) :=
+  have hcontains : B.Contains (AlgebraicGeometry.Spec (CommRingCat.of R)) :=
     BigFppfSite.contains_of_mono B g U.left.property
   obtain ⟨Z, j, e, hje⟩ := Space.exists_siteObject_toScheme_map_eq B S hS hcontains g
-  have hjlfp : LocallyOfFinitePresentation ((BigFppfOver.toScheme B S hS).map j) := by
+  have hjlfp : AlgebraicGeometry.LocallyOfFinitePresentation ((BigFppfOver.toScheme B S hS).map j) := by
     rw [hje]
     infer_instance
   refine ⟨{ carrier := R, base := Z, isSpec := e },
@@ -144,3 +146,4 @@ theorem
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

@@ -133,8 +133,8 @@ end Stacks.SheafOfModules
 
 namespace AlgebraicGeometry.Space
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
-    (X : AlgebraicSpaces B S hS)
+variable (B : Stacks.AlgebraicGeometry.BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+    (X : Stacks.AlgebraicGeometry.AlgebraicSpaces B S hS)
 
 /-! ### The comparison of Stacks 04M0 on modules -/
 
@@ -142,71 +142,71 @@ variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
 Reindexing along the comparison of the slice of the small étale site of `X` at an étale chart
 with the small étale site of the chart is an equivalence of the two categories of sheaves of
 modules; its functor is `AlgebraicGeometry.Space.chartSmallEtaleRestriction`, definitionally. -/
-noncomputable def chartModuleReindexEquivalence (A : SmallEtale B S hS X.obj) :
-    SheafOfModules.{u} ((structureRingSheaf B S hS X).over A) ≌
-      SheafOfModules.{u} (chartStructureRingSheaf B S hS X A) :=
+noncomputable def _root_.Stacks.AlgebraicGeometry.Space.chartModuleReindexEquivalence (A : Stacks.AlgebraicGeometry.Space.SmallEtale B S hS X.obj) :
+    SheafOfModules.{u} ((Stacks.AlgebraicGeometry.Space.structureRingSheaf B S hS X).over A) ≌
+      SheafOfModules.{u} (Stacks.AlgebraicGeometry.Space.chartStructureRingSheaf B S hS X A) :=
   @Stacks.SheafOfModules.reindexEquivalence _ _ _ _
-    ((SmallEtale.topology B S hS X.obj).over A)
-    (SmallEtale.topology B S hS (chartSpace B S hS X A).obj)
-    (SmallEtale.chartLocalizationEquivalence B S hS X.obj A)
-    (isContinuous_chartLocalization_chartSpace B S hS X A)
+    ((Stacks.AlgebraicGeometry.Space.SmallEtale.topology B S hS X.obj).over A)
+    (Stacks.AlgebraicGeometry.Space.SmallEtale.topology B S hS (Stacks.AlgebraicGeometry.Space.chartSpace B S hS X A).obj)
+    (Stacks.AlgebraicGeometry.Space.SmallEtale.chartLocalizationEquivalence B S hS X.obj A)
+    (Stacks.AlgebraicGeometry.Space.isContinuous_chartLocalization_chartSpace B S hS X A)
     inferInstance
-    ((structureRingSheaf B S hS X).over A)
+    ((Stacks.AlgebraicGeometry.Space.structureRingSheaf B S hS X).over A)
 
 /-- The functor of `AlgebraicGeometry.Space.chartModuleReindexEquivalence` sends the restriction
 of an `𝒪_X`-module to the slice at a chart to its restriction to the small étale site of the
 chart. -/
-theorem chartModuleReindexEquivalence_functor_obj
-    (M : SheafOfModules.{u} (structureRingSheaf B S hS X)) (A : SmallEtale B S hS X.obj) :
-    (chartModuleReindexEquivalence B S hS X A).functor.obj (M.over A) =
-      chartSmallEtaleRestriction B S hS X M A := rfl
+theorem _root_.Stacks.AlgebraicGeometry.Space.chartModuleReindexEquivalence_functor_obj
+    (M : SheafOfModules.{u} (Stacks.AlgebraicGeometry.Space.structureRingSheaf B S hS X)) (A : Stacks.AlgebraicGeometry.Space.SmallEtale B S hS X.obj) :
+    (Stacks.AlgebraicGeometry.Space.chartModuleReindexEquivalence B S hS X A).functor.obj (M.over A) =
+      Stacks.AlgebraicGeometry.Space.chartSmallEtaleRestriction B S hS X M A := rfl
 
 /-! ### The four legs of the transport -/
 
 /-- **The restriction to the small étale site of a chart is a bijection on Hom-sets.**  Morphisms
 of the restrictions of `M` and `N` to the slice of the small étale site of `X` at an étale chart
 are exactly morphisms of their restrictions to the small étale site of the chart. -/
-noncomputable def chartSmallEtaleRestrictionHomEquiv
-    (M N : SheafOfModules.{u} (structureRingSheaf B S hS X)) (A : SmallEtale B S hS X.obj) :
+noncomputable def _root_.Stacks.AlgebraicGeometry.Space.chartSmallEtaleRestrictionHomEquiv
+    (M N : SheafOfModules.{u} (Stacks.AlgebraicGeometry.Space.structureRingSheaf B S hS X)) (A : Stacks.AlgebraicGeometry.Space.SmallEtale B S hS X.obj) :
     (M.over A ⟶ N.over A) ≃
-      (chartSmallEtaleRestriction B S hS X M A ⟶ chartSmallEtaleRestriction B S hS X N A) :=
-  (chartModuleReindexEquivalence B S hS X A).fullyFaithfulFunctor.homEquiv
+      (Stacks.AlgebraicGeometry.Space.chartSmallEtaleRestriction B S hS X M A ⟶ Stacks.AlgebraicGeometry.Space.chartSmallEtaleRestriction B S hS X N A) :=
+  (Stacks.AlgebraicGeometry.Space.chartModuleReindexEquivalence B S hS X A).fullyFaithfulFunctor.homEquiv
 
 /-- Morphisms of the quasi-coherent restrictions of `M` and `N` to the small étale site of a
 chart are morphisms of the underlying sheaves of modules: the inclusion of the quasi-coherent
 modules is fully faithful. -/
-noncomputable def chartSmallEtaleQcohHomEquiv
-    (M N : SheafOfModules.{u} (structureRingSheaf B S hS X))
-    (hM : M.IsQuasicoherentOnSite) (hN : N.IsQuasicoherentOnSite)
-    (A : SmallEtale B S hS X.obj) :
-    (chartSmallEtaleQcoh B S hS X M hM A ⟶ chartSmallEtaleQcoh B S hS X N hN A) ≃
-      (chartSmallEtaleRestriction B S hS X M A ⟶ chartSmallEtaleRestriction B S hS X N A) :=
-  (SheafOfModules.isQuasicoherentOnSite.{u + 1, u, u, u}
-    (chartStructureRingSheaf B S hS X A)).fullyFaithfulι.homEquiv
+noncomputable def _root_.Stacks.AlgebraicGeometry.Space.chartSmallEtaleQcohHomEquiv
+    (M N : SheafOfModules.{u} (Stacks.AlgebraicGeometry.Space.structureRingSheaf B S hS X))
+    (hM : (Stacks.SheafOfModules.IsQuasicoherentOnSite M)) (hN : (Stacks.SheafOfModules.IsQuasicoherentOnSite N))
+    (A : Stacks.AlgebraicGeometry.Space.SmallEtale B S hS X.obj) :
+    (Stacks.AlgebraicGeometry.Space.chartSmallEtaleQcoh B S hS X M hM A ⟶ Stacks.AlgebraicGeometry.Space.chartSmallEtaleQcoh B S hS X N hN A) ≃
+      (Stacks.AlgebraicGeometry.Space.chartSmallEtaleRestriction B S hS X M A ⟶ Stacks.AlgebraicGeometry.Space.chartSmallEtaleRestriction B S hS X N A) :=
+  (Stacks.SheafOfModules.isQuasicoherentOnSite.{u + 1, u, u, u}
+    (Stacks.AlgebraicGeometry.Space.chartStructureRingSheaf B S hS X A)).fullyFaithfulι.homEquiv
 
 /-- **Descent, Proposition 03DX (2) and the representable case of Stacks 03ED are a bijection on
 Hom-sets.**  Morphisms of the quasi-coherent restrictions of `M` and `N` to the small étale site
 of a chart are exactly morphisms of the quasi-coherent modules they become on the chart's
 scheme. -/
-noncomputable def chartSchemeQcohHomEquiv
-    (M N : SheafOfModules.{u} (structureRingSheaf B S hS X))
-    (hM : M.IsQuasicoherentOnSite) (hN : N.IsQuasicoherentOnSite)
-    (A : SmallEtale B S hS X.obj) :
-    (chartSmallEtaleQcoh B S hS X M hM A ⟶ chartSmallEtaleQcoh B S hS X N hN A) ≃
-      (chartSchemeQcoh B S hS X M hM A ⟶ chartSchemeQcoh B S hS X N hN A) :=
-  (representedQuasicoherentSchemeEquivalence B S hS
-    ((SmallEtale.toOver B S hS X.obj).obj A)).fullyFaithfulInverse.homEquiv
+noncomputable def _root_.Stacks.AlgebraicGeometry.Space.chartSchemeQcohHomEquiv
+    (M N : SheafOfModules.{u} (Stacks.AlgebraicGeometry.Space.structureRingSheaf B S hS X))
+    (hM : (Stacks.SheafOfModules.IsQuasicoherentOnSite M)) (hN : (Stacks.SheafOfModules.IsQuasicoherentOnSite N))
+    (A : Stacks.AlgebraicGeometry.Space.SmallEtale B S hS X.obj) :
+    (Stacks.AlgebraicGeometry.Space.chartSmallEtaleQcoh B S hS X M hM A ⟶ Stacks.AlgebraicGeometry.Space.chartSmallEtaleQcoh B S hS X N hN A) ≃
+      (Stacks.AlgebraicGeometry.Space.chartSchemeQcoh B S hS X M hM A ⟶ Stacks.AlgebraicGeometry.Space.chartSchemeQcoh B S hS X N hN A) :=
+  (Stacks.AlgebraicGeometry.Space.representedQuasicoherentSchemeEquivalence B S hS
+    ((Stacks.AlgebraicGeometry.Space.SmallEtale.toOver B S hS X.obj).obj A)).fullyFaithfulInverse.homEquiv
 
 /-- Morphisms of the quasi-coherent chart restrictions are morphisms of the underlying
 `AlgebraicGeometry.Scheme.Modules`: the inclusion of the quasi-coherent modules on the chart's
 scheme is fully faithful. -/
-noncomputable def chartSchemeModuleObjHomEquiv
-    (M N : SheafOfModules.{u} (structureRingSheaf B S hS X))
-    (hM : M.IsQuasicoherentOnSite) (hN : N.IsQuasicoherentOnSite)
-    (A : SmallEtale B S hS X.obj) :
-    (chartSchemeQcoh B S hS X M hM A ⟶ chartSchemeQcoh B S hS X N hN A) ≃
-      (chartSchemeModule B S hS X M hM A ⟶ chartSchemeModule B S hS X N hN A) :=
-  (SheafOfModules.isQuasicoherent (chartScheme A).ringCatSheaf).fullyFaithfulι.homEquiv
+noncomputable def _root_.Stacks.AlgebraicGeometry.Space.chartSchemeModuleObjHomEquiv
+    (M N : SheafOfModules.{u} (Stacks.AlgebraicGeometry.Space.structureRingSheaf B S hS X))
+    (hM : (Stacks.SheafOfModules.IsQuasicoherentOnSite M)) (hN : (Stacks.SheafOfModules.IsQuasicoherentOnSite N))
+    (A : Stacks.AlgebraicGeometry.Space.SmallEtale B S hS X.obj) :
+    (Stacks.AlgebraicGeometry.Space.chartSchemeQcoh B S hS X M hM A ⟶ Stacks.AlgebraicGeometry.Space.chartSchemeQcoh B S hS X N hN A) ≃
+      (Stacks.AlgebraicGeometry.Space.chartSchemeModule B S hS X M hM A ⟶ Stacks.AlgebraicGeometry.Space.chartSchemeModule B S hS X N hN A) :=
+  (SheafOfModules.isQuasicoherent (Stacks.AlgebraicGeometry.Space.chartScheme A).ringCatSheaf).fullyFaithfulι.homEquiv
 
 /-! ### The transport -/
 
@@ -220,39 +220,39 @@ quasi-coherent `AlgebraicGeometry.Scheme.Modules` which `M` and `N` become on th
 This is the transport along which a statement about morphisms of quasi-coherent modules on a
 scheme becomes a statement about morphisms of the restrictions to a chart of an algebraic
 space. -/
-noncomputable def chartSchemeModuleHomEquiv
-    (M N : SheafOfModules.{u} (structureRingSheaf B S hS X))
-    (hM : M.IsQuasicoherentOnSite) (hN : N.IsQuasicoherentOnSite)
-    (A : SmallEtale B S hS X.obj) :
+noncomputable def _root_.Stacks.AlgebraicGeometry.Space.chartSchemeModuleHomEquiv
+    (M N : SheafOfModules.{u} (Stacks.AlgebraicGeometry.Space.structureRingSheaf B S hS X))
+    (hM : (Stacks.SheafOfModules.IsQuasicoherentOnSite M)) (hN : (Stacks.SheafOfModules.IsQuasicoherentOnSite N))
+    (A : Stacks.AlgebraicGeometry.Space.SmallEtale B S hS X.obj) :
     (M.over A ⟶ N.over A) ≃
-      (chartSchemeModule B S hS X M hM A ⟶ chartSchemeModule B S hS X N hN A) :=
-  ((chartSmallEtaleRestrictionHomEquiv B S hS X M N A).trans
-      (chartSmallEtaleQcohHomEquiv B S hS X M N hM hN A).symm).trans
-    ((chartSchemeQcohHomEquiv B S hS X M N hM hN A).trans
-      (chartSchemeModuleObjHomEquiv B S hS X M N hM hN A))
+      (Stacks.AlgebraicGeometry.Space.chartSchemeModule B S hS X M hM A ⟶ Stacks.AlgebraicGeometry.Space.chartSchemeModule B S hS X N hN A) :=
+  ((Stacks.AlgebraicGeometry.Space.chartSmallEtaleRestrictionHomEquiv B S hS X M N A).trans
+      (Stacks.AlgebraicGeometry.Space.chartSmallEtaleQcohHomEquiv B S hS X M N hM hN A).symm).trans
+    ((Stacks.AlgebraicGeometry.Space.chartSchemeQcohHomEquiv B S hS X M N hM hN A).trans
+      (Stacks.AlgebraicGeometry.Space.chartSchemeModuleObjHomEquiv B S hS X M N hM hN A))
 
 /-- **The forward direction of the transport is the chart restriction functor.**  On a morphism
 coming from a morphism of quasi-coherent `𝒪_X`-modules, the bijection of
 `AlgebraicGeometry.Space.chartSchemeModuleHomEquiv` is the action of
 `AlgebraicGeometry.Space.chartSchemeModuleFunctor` on morphisms. -/
-theorem chartSchemeModuleHomEquiv_restrictionFunctor_map (A : SmallEtale B S hS X.obj)
-    {M N : (SheafOfModules.isQuasicoherentOnSite.{u + 1, u, u, u}
-      (structureRingSheaf B S hS X)).FullSubcategory} (φ : M ⟶ N) :
-    chartSchemeModuleHomEquiv B S hS X M.obj N.obj M.property N.property A
-        ((SheafOfModules.overFunctor (structureRingSheaf B S hS X) A).map φ.hom) =
-      (chartSchemeModuleFunctor B S hS X A).map φ := rfl
+theorem _root_.Stacks.AlgebraicGeometry.Space.chartSchemeModuleHomEquiv_restrictionFunctor_map (A : Stacks.AlgebraicGeometry.Space.SmallEtale B S hS X.obj)
+    {M N : (Stacks.SheafOfModules.isQuasicoherentOnSite.{u + 1, u, u, u}
+      (Stacks.AlgebraicGeometry.Space.structureRingSheaf B S hS X)).FullSubcategory} (φ : M ⟶ N) :
+    Stacks.AlgebraicGeometry.Space.chartSchemeModuleHomEquiv B S hS X M.obj N.obj M.property N.property A
+        ((SheafOfModules.overFunctor (Stacks.AlgebraicGeometry.Space.structureRingSheaf B S hS X) A).map φ.hom) =
+      (Stacks.AlgebraicGeometry.Space.chartSchemeModuleFunctor B S hS X A).map φ := rfl
 
 /-- **Every morphism of the chart restrictions comes from a morphism on the slice at the chart.**
 This is the direction of `AlgebraicGeometry.Space.chartSchemeModuleHomEquiv` in which a
 surjectivity statement proved for quasi-coherent modules on the chart's scheme is transported
 back to the small étale site of the algebraic space. -/
-theorem exists_chartSchemeModuleHomEquiv
-    (M N : SheafOfModules.{u} (structureRingSheaf B S hS X))
-    (hM : M.IsQuasicoherentOnSite) (hN : N.IsQuasicoherentOnSite)
-    (A : SmallEtale B S hS X.obj)
-    (g : chartSchemeModule B S hS X M hM A ⟶ chartSchemeModule B S hS X N hN A) :
-    ∃ f : M.over A ⟶ N.over A, chartSchemeModuleHomEquiv B S hS X M N hM hN A f = g :=
-  (chartSchemeModuleHomEquiv B S hS X M N hM hN A).surjective g
+theorem _root_.Stacks.AlgebraicGeometry.Space.exists_chartSchemeModuleHomEquiv
+    (M N : SheafOfModules.{u} (Stacks.AlgebraicGeometry.Space.structureRingSheaf B S hS X))
+    (hM : (Stacks.SheafOfModules.IsQuasicoherentOnSite M)) (hN : (Stacks.SheafOfModules.IsQuasicoherentOnSite N))
+    (A : Stacks.AlgebraicGeometry.Space.SmallEtale B S hS X.obj)
+    (g : Stacks.AlgebraicGeometry.Space.chartSchemeModule B S hS X M hM A ⟶ Stacks.AlgebraicGeometry.Space.chartSchemeModule B S hS X N hN A) :
+    ∃ f : M.over A ⟶ N.over A, Stacks.AlgebraicGeometry.Space.chartSchemeModuleHomEquiv B S hS X M N hM hN A f = g :=
+  (Stacks.AlgebraicGeometry.Space.chartSchemeModuleHomEquiv B S hS X M N hM hN A).surjective g
 
 end AlgebraicGeometry.Space
 

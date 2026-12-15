@@ -77,13 +77,13 @@ of the inverse-image adjunction on global sections
 (`AlgebraicGeometry.Scheme.Hom.inverseImageGlobalSections`). -/
 def deRhamScalars : k →+* (AlgebraicGeometry.SheafOfModules.underlyingRingSheaf
     ((TopCat.Sheaf.pullback CommRingCat.{u} c.base).obj (Spec (.of k)).sheaf)).obj.obj (op ⊤) :=
-  (Scheme.Hom.inverseImageGlobalSections c).hom.comp (Scheme.ΓSpecIso (.of k)).inv.hom
+  (AlgebraicGeometry.Scheme.Hom.inverseImageGlobalSections c).hom.comp (Scheme.ΓSpecIso (.of k)).inv.hom
 
 /-- **Relative de Rham cohomology `H^n_{dR}(V/k)` as a `k`-module**, through `deRhamScalars`. -/
 abbrev deRhamModule (n : ℤ) : ModuleCat.{u} k :=
   (ModuleCat.restrictScalars (deRhamScalars c)).obj
-    (AlgebraicGeometry.SheafOfModules.deRhamCohomology (Scheme.Hom.deRhamAlgebras c)
-      (AlgebraicGeometry.SheafOfModules.deRhamDifferential (Scheme.Hom.deRhamAlgebras c)) n)
+    (AlgebraicGeometry.SheafOfModules.deRhamCohomology (AlgebraicGeometry.Scheme.Hom.deRhamAlgebras c)
+      (AlgebraicGeometry.SheafOfModules.deRhamDifferential (AlgebraicGeometry.Scheme.Hom.deRhamAlgebras c)) n)
 
 /-- `H^n_{dR}(V/k)` read in another, equal, degree. -/
 def deRhamCastLinear {m n : ℤ} (h : m = n) : deRhamModule c m →ₗ[k] deRhamModule c n := by
@@ -96,8 +96,8 @@ over `k`. -/
 def deRhamCupLinear (i j : ℤ) :
     deRhamModule c i →ₗ[k] deRhamModule c j →ₗ[k] deRhamModule c (i + j) :=
   LinearMap.mk₂ k
-    (fun x y => AlgebraicGeometry.SheafOfModules.deRhamCohomologyCup (Scheme.Hom.deRhamAlgebras c)
-      (AlgebraicGeometry.SheafOfModules.deRhamDifferential (Scheme.Hom.deRhamAlgebras c)) i j x y)
+    (fun x y => AlgebraicGeometry.SheafOfModules.deRhamCohomologyCup (AlgebraicGeometry.Scheme.Hom.deRhamAlgebras c)
+      (AlgebraicGeometry.SheafOfModules.deRhamDifferential (AlgebraicGeometry.Scheme.Hom.deRhamAlgebras c)) i j x y)
     (fun x x' y => AlgebraicGeometry.SheafOfModules.deRhamCohomologyCup_add_left _ _ i j x x' y)
     (fun r x y => AlgebraicGeometry.SheafOfModules.deRhamCohomologyCup_smul_left _ _ i j
       (deRhamScalars c r) x y)
@@ -181,7 +181,7 @@ def deRhamClassAddEquiv {V : Scheme.{u}} (c : V ⟶ Spec (.of k)) (n : ℤ) :
     letI := @HasDerivedCategory.standard.{u, u + 1}
     (DerivedCategory.homologyFunctor (ModuleCat.{u} (baseRing (Spec (.of k)).toRingedSpace)) n).obj
         ((sectionsOverBase (inverseImageBaseProjection c)).obj
-          (DerivedCategory.Q.obj (leftComplex c (Scheme.Hom.deRhamDiffOpCochainComplex c)))) ≃+
+          (DerivedCategory.Q.obj (leftComplex c (AlgebraicGeometry.Scheme.Hom.deRhamDiffOpCochainComplex c)))) ≃+
       deRhamModule c n :=
   letI := @HasDerivedCategory.standard.{u, u + 1}
   (deRhamClassIso c n).toLinearEquiv.toAddEquiv
@@ -191,7 +191,7 @@ theorem deRhamClassAddEquiv_smul {V : Scheme.{u}} (c : V ⟶ Spec (.of k)) (n : 
     (m : letI := @HasDerivedCategory.standard.{u, u + 1};
         (DerivedCategory.homologyFunctor (ModuleCat.{u} (baseRing (Spec (.of k)).toRingedSpace))
       n).obj ((sectionsOverBase (inverseImageBaseProjection c)).obj
-        (DerivedCategory.Q.obj (leftComplex c (Scheme.Hom.deRhamDiffOpCochainComplex c))))) :
+        (DerivedCategory.Q.obj (leftComplex c (AlgebraicGeometry.Scheme.Hom.deRhamDiffOpCochainComplex c))))) :
     letI := @HasDerivedCategory.standard.{u, u + 1}
     deRhamClassAddEquiv c n ((AlgebraicGeometry.gammaSectionsRingEquiv k).symm r • m) =
       r • deRhamClassAddEquiv c n m :=
@@ -227,12 +227,12 @@ def deRhamKunnethAddHom (n : ℤ) :
           ((DerivedCategory.homologyFunctor
             (ModuleCat.{u} (baseRing (Spec (.of k)).toRingedSpace)) ij.val.1).obj
             ((sectionsOverBase (inverseImageBaseProjection sX)).obj
-              (DerivedCategory.Q.obj (leftComplex sX (Scheme.Hom.deRhamDiffOpCochainComplex sX)))))
+              (DerivedCategory.Q.obj (leftComplex sX (AlgebraicGeometry.Scheme.Hom.deRhamDiffOpCochainComplex sX)))))
           ((DerivedCategory.homologyFunctor
             (ModuleCat.{u} (baseRing (Spec (.of k)).toRingedSpace)) ij.val.2).obj
             ((sectionsOverBase (inverseImageBaseProjection sY)).obj
               (DerivedCategory.Q.obj
-                (leftComplex sY (Scheme.Hom.deRhamDiffOpCochainComplex sY)))))) →+
+                (leftComplex sY (AlgebraicGeometry.Scheme.Hom.deRhamDiffOpCochainComplex sY)))))) →+
       deRhamModule (pullback.fst sX sY ≫ sX) n :=
   letI := @HasDerivedCategory.standard.{u, u + 1}
   ((deRhamClassIso (pullback.fst sX sY ≫ sX) n).hom.hom.toAddMonoidHom.comp
@@ -253,9 +253,9 @@ theorem bijective_deRhamKunnethAddHom [AlgebraicGeometry.Smooth sX] [AlgebraicGe
   have := isIso_deRhamGlobalKunnethMap_cupProductOnSpace sX sY
   have hΨ := bijective_kunnethSum_of_isField isField_gammaSpec
     ((sectionsOverBase (inverseImageBaseProjection sX)).obj
-      (DerivedCategory.Q.obj (leftComplex sX (Scheme.Hom.deRhamDiffOpCochainComplex sX))))
+      (DerivedCategory.Q.obj (leftComplex sX (AlgebraicGeometry.Scheme.Hom.deRhamDiffOpCochainComplex sX))))
     ((sectionsOverBase (inverseImageBaseProjection sY)).obj
-      (DerivedCategory.Q.obj (leftComplex sY (Scheme.Hom.deRhamDiffOpCochainComplex sY)))) n
+      (DerivedCategory.Q.obj (leftComplex sY (AlgebraicGeometry.Scheme.Hom.deRhamDiffOpCochainComplex sY)))) n
   have hD : Function.Bijective ((DerivedCategory.homologyFunctor
       (ModuleCat.{u} (baseRing (Spec (.of k)).toRingedSpace)) n).map
         (deRhamGlobalKunnethMap sX sY (cupProductOnSpace (Spec (.of k)).toRingedSpace))).hom :=
@@ -303,11 +303,11 @@ theorem bijective_kunnethCupMap [AlgebraicGeometry.Smooth sX] [AlgebraicGeometry
     (M := fun ij => (DerivedCategory.homologyFunctor
       (ModuleCat.{u} (baseRing (Spec (.of k)).toRingedSpace)) ij.val.1).obj
         ((sectionsOverBase (inverseImageBaseProjection sX)).obj
-          (DerivedCategory.Q.obj (leftComplex sX (Scheme.Hom.deRhamDiffOpCochainComplex sX)))))
+          (DerivedCategory.Q.obj (leftComplex sX (AlgebraicGeometry.Scheme.Hom.deRhamDiffOpCochainComplex sX)))))
     (N := fun ij => (DerivedCategory.homologyFunctor
       (ModuleCat.{u} (baseRing (Spec (.of k)).toRingedSpace)) ij.val.2).obj
         ((sectionsOverBase (inverseImageBaseProjection sY)).obj
-          (DerivedCategory.Q.obj (leftComplex sY (Scheme.Hom.deRhamDiffOpCochainComplex sY)))))
+          (DerivedCategory.Q.obj (leftComplex sY (AlgebraicGeometry.Scheme.Hom.deRhamDiffOpCochainComplex sY)))))
     (M' := fun ij => deRhamModule sX ij.val.1) (N' := fun ij => deRhamModule sY ij.val.2)
     (fun ij => deRhamClassAddEquiv sX ij.val.1) (fun ij => deRhamClassAddEquiv_smul sX ij.val.1)
     (fun ij => deRhamClassAddEquiv sY ij.val.2) (fun ij => deRhamClassAddEquiv_smul sY ij.val.2)

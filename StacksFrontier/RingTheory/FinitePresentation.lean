@@ -20,7 +20,9 @@ This file states [Stacks, Tag 00F4] (Lemma 10.6.2) in full, as one conjunction o
 
 @[expose] public section
 
+namespace Stacks
 namespace RingHom
+open scoped _root_.RingHom
 
 universe u v w
 
@@ -39,6 +41,7 @@ theorem finiteType_finitePresentation_comp_and_of_comp {R : Type u} {S' : Type v
       ((g.comp f).FiniteType → g.FiniteType) ∧
       ((g.comp f).FinitePresentation → f.FiniteType → g.FinitePresentation) :=
   ⟨fun hf hg => hg.comp hf, fun hf hg => hg.comp hf, fun h => h.of_comp_finiteType,
-    fun h hf => FinitePresentation.of_comp_finiteType f h hf⟩
+    fun h hf => RingHom.FinitePresentation.of_comp_finiteType f h hf⟩
 
 end RingHom
+end Stacks

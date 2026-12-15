@@ -40,9 +40,10 @@ sheaf being a singleton
 * [Stacks Project, Tag 04I6](https://stacks.math.columbia.edu/tag/04I6)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Sheaf Opposite
+open _root_.CategoryTheory CategoryTheory.Limits _root_.CategoryTheory.Sheaf Opposite
 
 universe w v u v' u'
 
@@ -91,40 +92,41 @@ theorem germ_globalSections_of_sheafFiberIso (hT : IsTerminal T) (hT' : IsTermin
         (g.pushforwardTerminalSectionsEquiv hT hT' E (m.hom.app (op T') b)) := by
   -- the germ of `b` is the image of the germ of the unique section of the terminal sheaf
   have hb : Ψ.toPresheafFiber T' u F.obj b =
-      Ψ.sheafFiber.map (terminalObjHomEquiv hT' F b)
+      Ψ.sheafFiber.map (CategoryTheory.Sheaf.terminalObjHomEquiv hT' F b)
         (Ψ.toPresheafFiber T' u (⊤_ (Sheaf K (Type w))).obj
-          (terminalSheafSection K (op T'))) := by
+          (CategoryTheory.Sheaf.terminalSheafSection K (op T'))) := by
     refine Eq.symm ?_
-    refine (Ψ.toPresheafFiber_naturality_apply (terminalObjHomEquiv hT' F b).hom T' u
-      (terminalSheafSection K (op T'))).trans ?_
-    exact congrArg (Ψ.toPresheafFiber T' u F.obj) ((terminalObjHomEquiv hT' F).left_inv b)
-  have hnat := NatTrans.naturality_apply e.hom (terminalObjHomEquiv hT' F b)
-    (Ψ.toPresheafFiber T' u (⊤_ (Sheaf K (Type w))).obj (terminalSheafSection K (op T')))
+    refine (Ψ.toPresheafFiber_naturality_apply (CategoryTheory.Sheaf.terminalObjHomEquiv hT' F b).hom T' u
+      (CategoryTheory.Sheaf.terminalSheafSection K (op T'))).trans ?_
+    exact congrArg (Ψ.toPresheafFiber T' u F.obj) ((CategoryTheory.Sheaf.terminalObjHomEquiv hT' F).left_inv b)
+  have hnat := NatTrans.naturality_apply e.hom (CategoryTheory.Sheaf.terminalObjHomEquiv hT' F b)
+    (Ψ.toPresheafFiber T' u (⊤_ (Sheaf K (Type w))).obj (CategoryTheory.Sheaf.terminalSheafSection K (op T')))
   have hterm : IsTerminal (g.inverseImage.obj (⊤_ (Sheaf K (Type w)))) :=
     IsTerminal.ofIso terminalIsTerminal (inverseImageTerminalIso g).symm
   have hq : e.hom.app (⊤_ (Sheaf K (Type w)))
-        (Ψ.toPresheafFiber T' u (⊤_ (Sheaf K (Type w))).obj (terminalSheafSection K (op T'))) =
+        (Ψ.toPresheafFiber T' u (⊤_ (Sheaf K (Type w))).obj (CategoryTheory.Sheaf.terminalSheafSection K (op T'))) =
       Φ.sheafFiber.map (inverseImageTerminalIso g).inv
-        (Φ.toPresheafFiber T v (⊤_ (Sheaf J (Type w))).obj (terminalSheafSection J (op T))) :=
-    Φ.eq_of_isTerminal hterm _ _
+        (Φ.toPresheafFiber T v (⊤_ (Sheaf J (Type w))).obj (CategoryTheory.Sheaf.terminalSheafSection J (op T))) :=
+    (CategoryTheory.GrothendieckTopology.Point.eq_of_isTerminal Φ hterm _ _)
   have hcomp : (inverseImageTerminalIso g).inv ≫
-        g.inverseImage.map (terminalObjHomEquiv hT' F b) ≫ (g.adj.homEquiv F E).symm m =
-      g.pushforwardTerminalHomEquiv E (terminalObjHomEquiv hT' F b ≫ m) := by
+        g.inverseImage.map (CategoryTheory.Sheaf.terminalObjHomEquiv hT' F b) ≫ (g.adj.homEquiv F E).symm m =
+      g.pushforwardTerminalHomEquiv E (CategoryTheory.Sheaf.terminalObjHomEquiv hT' F b ≫ m) := by
     change _ = (inverseImageTerminalIso g).inv ≫
-      (g.adj.homEquiv (⊤_ (Sheaf K (Type w))) E).symm (terminalObjHomEquiv hT' F b ≫ m)
+      (g.adj.homEquiv (⊤_ (Sheaf K (Type w))) E).symm (CategoryTheory.Sheaf.terminalObjHomEquiv hT' F b ≫ m)
     rw [g.adj.homEquiv_naturality_left_symm]
   have hmc := (Φ.sheafFiber (A := Type w)).map_comp_apply (inverseImageTerminalIso g).inv
-    (g.inverseImage.map (terminalObjHomEquiv hT' F b) ≫ (g.adj.homEquiv F E).symm m)
-    (Φ.toPresheafFiber T v (⊤_ (Sheaf J (Type w))).obj (terminalSheafSection J (op T)))
+    (g.inverseImage.map (CategoryTheory.Sheaf.terminalObjHomEquiv hT' F b) ≫ (g.adj.homEquiv F E).symm m)
+    (Φ.toPresheafFiber T v (⊤_ (Sheaf J (Type w))).obj (CategoryTheory.Sheaf.terminalSheafSection J (op T)))
   rw [hb, hnat, hq, Functor.comp_map, ← Functor.map_comp_apply, ← hmc, hcomp]
   refine (Φ.toPresheafFiber_naturality_apply
-    (g.pushforwardTerminalHomEquiv E (terminalObjHomEquiv hT' F b ≫ m)).hom T v
-    (terminalSheafSection J (op T))).trans ?_
+    (g.pushforwardTerminalHomEquiv E (CategoryTheory.Sheaf.terminalObjHomEquiv hT' F b ≫ m)).hom T v
+    (CategoryTheory.Sheaf.terminalSheafSection J (op T))).trans ?_
   refine congrArg (Φ.toPresheafFiber T v E.obj) ?_
   rw [g.pushforwardTerminalSectionsEquiv_apply hT hT' E,
-    terminalObjHomEquiv_comp hT' b m]
+    CategoryTheory.Sheaf.terminalObjHomEquiv_comp hT' b m]
   rfl
 
 end MorphismOfTopoi
 
 end
+end Stacks

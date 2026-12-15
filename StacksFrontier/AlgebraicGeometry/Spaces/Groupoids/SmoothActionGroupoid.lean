@@ -34,16 +34,18 @@ stack `[X/G]` of **Stacks 044Q** part (2) is an algebraic stack over `S`.
 * [Stacks Project, Tag 05YQ](https://stacks.math.columbia.edu/tag/05YQ)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits MonoidalCategory CartesianMonoidalCategory
+open _root_.CategoryTheory _root_.CategoryTheory.Limits MonoidalCategory CartesianMonoidalCategory
 open scoped CategoryTheory.MonObj
 
 universe u w
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable {C : BigFppfSite.{u}} {S : Scheme.{u}} {hS : C.Contains S}
+variable {C : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : C.Contains S}
 
 /-- A morphism of presheaves heterogeneously equal to a smooth one, between presheaves equal to
 its source and its target, is itself smooth. -/
@@ -64,7 +66,7 @@ theorem isSmooth_groupoidOfAction (B : AlgebraicSpaces C S hS) (G X : Over B.obj
     (hG : IsAlgebraicSpace C S hS G.left) (hX : IsAlgebraicSpace C S hS X.left)
     (hGsm : IsSmooth C S hS G.hom) :
     GroupoidInAlgebraicSpaces.IsSmooth C S hS (groupoidOfAction B G X hG hX).groupoid := by
-  have hprod : IsAlgebraicSpace C S hS (pullback G.hom X.hom) :=
+  have hprod : IsAlgebraicSpace C S hS (Limits.pullback G.hom X.hom) :=
     isAlgebraicSpace_pullback C S hS G.hom X.hom hG hX B.property
   have hsnd : IsSmooth C S hS (CartesianMonoidalCategory.snd G X).left :=
     (smoothMorphismProperty C S hS).of_isPullback
@@ -91,8 +93,9 @@ theorem isSmooth_groupoidOfAction (B : AlgebraicSpaces C S hS) (G X : Over B.obj
 end AlgebraicGeometry.Space
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
-variable {C : BigFppfSite.{u}} {S : Scheme.{u}} {hS : C.Contains S}
+variable {C : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : C.Contains S}
 
 /-- **The quotient stack of a smooth group action is an algebraic stack** — Stacks 04TK for the
 action groupoid of Stacks 0444. Let a group algebraic space `G`, smooth over an algebraic space
@@ -108,3 +111,4 @@ theorem isAlgebraicStack_quotientStackOfAction (B : AlgebraicSpaces C S hS) (G X
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

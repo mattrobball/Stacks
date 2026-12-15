@@ -77,15 +77,17 @@ them.
 * [Stacks Project, Tag 03FJ](https://stacks.math.columbia.edu/tag/03FJ)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
     {F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} {hF : IsAlgebraicSpace B S hS F}
 
 /-- **The uniform form of Descent, Proposition 03DW on the small étale site of an algebraic
@@ -107,7 +109,7 @@ uses of the sheaf condition are Cohomology on Sites, Lemma 03F8; the cofinality 
 affine covering families is Stacks 04JS; and the Čech vanishing for the coefficients `Mᵃ` is
 Descent, Lemma 03FJ case (a) transported to this site. -/
 theorem surjective_val_app_of_epi_of_kernel_isCartesian_of_essSurj
-    (hEss : ∀ W : SmallEtale B S hS F, IsAffine (chartScheme W) →
+    (hEss : ∀ W : SmallEtale B S hS F, AlgebraicGeometry.IsAffine (chartScheme W) →
       ∀ K : Modules.{u, u} B S hS F hF, IsCartesianOnAffineCharts K →
         ∃ (M : (chartScheme W).Modules) (_ : M.IsQuasicoherent)
           (hM : Presheaf.IsSheaf ((SmallEtale.topology B S hS F).over W)
@@ -117,7 +119,7 @@ theorem surjective_val_app_of_epi_of_kernel_isCartesian_of_essSurj
             SmallEtale.sliceAssociatedModule B S hS F hF W M hM)) :
     ∀ {P Q : Modules.{u, u} B S hS F hF} (q : P ⟶ Q), Epi q →
       IsCartesianOnAffineCharts (kernel q) → ∀ W : SmallEtale B S hS F,
-        IsAffine ((SmallEtale.toOver B S hS F ⋙ BigFppfOver.toScheme B S hS).obj W) →
+        AlgebraicGeometry.IsAffine ((SmallEtale.toOver B S hS F ⋙ BigFppfOver.toScheme B S hS).obj W) →
           Function.Surjective (q.val.app (op W)) :=
   surjective_val_app_of_epi_of_kernel_isCartesian_univ (hF := hF)
     fun K hK W hW E hfin haff hcov =>
@@ -127,3 +129,4 @@ theorem surjective_val_app_of_epi_of_kernel_isCartesian_of_essSurj
 end AlgebraicGeometry.Space
 
 end
+end Stacks

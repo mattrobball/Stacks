@@ -57,18 +57,20 @@ flat chart of the target, and hence a fraction `s / t` of global sections of tha
 * [Stacks Project, Tag 0EQA](https://stacks.math.columbia.edu/tag/0EQA)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory TopologicalSpace
+open _root_.CategoryTheory _root_.TopologicalSpace
 open scoped nonZeroDivisors
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] pointTopology
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {X Y : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
 
 /-! ### The spectrum of the total ring of fractions lies over the generic point -/
@@ -78,8 +80,8 @@ a flat chart of an integral algebraic space whose scheme is affine and locally N
 necessarily reduced. -/
 theorem pointsMap_totalFractionObjectMap_eq_genericPoint_of_isFlat
     (hY : IsAlgebraicSpace B S hS Y) (hintY : IsIntegralSpace B S hS Y)
-    (V : BigFppfOver B S hS) [IsAffine V.left.obj]
-    [IsLocallyNoetherian V.left.obj] (c : yoneda.obj V ⟶ Y) (hc : IsFlat B S hS c)
+    (V : BigFppfOver B S hS) [AlgebraicGeometry.IsAffine V.left.obj]
+    [AlgebraicGeometry.IsLocallyNoetherian V.left.obj] (c : yoneda.obj V ⟶ Y) (hc : IsFlat B S hS c)
     (z : points B S hS (yoneda.obj (totalFractionObject B S hS V))) :
     pointsMap B S hS (yoneda.obj (totalFractionObject B S hS V))
         (yoneda.map (totalFractionObjectMap B S hS V) ≫ c) z =
@@ -94,8 +96,8 @@ theorem pointsMap_totalFractionObjectMap_eq_genericPoint_of_isFlat
 morphism `Spec Q(Γ(V, 𝒪_V)) → Y` factors through every dense open subspace of `Y`. -/
 theorem factorsThroughDenseOpens_totalFractionObject_of_isFlat
     (hY : IsAlgebraicSpace B S hS Y) (hintY : IsIntegralSpace B S hS Y)
-    (V : BigFppfOver B S hS) [IsAffine V.left.obj]
-    [IsLocallyNoetherian V.left.obj] (c : yoneda.obj V ⟶ Y) (hc : IsFlat B S hS c) :
+    (V : BigFppfOver B S hS) [AlgebraicGeometry.IsAffine V.left.obj]
+    [AlgebraicGeometry.IsLocallyNoetherian V.left.obj] (c : yoneda.obj V ⟶ Y) (hc : IsFlat B S hS c) :
     FactorsThroughDenseOpens B S hS hY (totalFractionObject B S hS V)
       (yoneda.map (totalFractionObjectMap B S hS V) ≫ c) := by
   intro W hW
@@ -110,11 +112,11 @@ total ring of fractions of the global sections of a **flat** affine chart, obtai
 rational functions back along the morphism `Spec Q(Γ(V, 𝒪_V)) → Y`. For an étale chart this is
 `AlgebraicGeometry.Space.rationalFunctionsToTotalFractionRing`. -/
 def rationalFunctionsToTotalFractionRingOfFlat (hY : IsAlgebraicSpace B S hS Y)
-    (hintY : IsIntegralSpace B S hS Y) (V : BigFppfOver B S hS) [IsAffine V.left.obj]
-    [IsLocallyNoetherian V.left.obj] (c : yoneda.obj V ⟶ Y)
+    (hintY : IsIntegralSpace B S hS Y) (V : BigFppfOver B S hS) [AlgebraicGeometry.IsAffine V.left.obj]
+    [AlgebraicGeometry.IsLocallyNoetherian V.left.obj] (c : yoneda.obj V ⟶ Y)
     (hc : IsFlat B S hS c) :
     rationalFunctions B S hS hY →+* FractionRing Γ(V.left.obj, ⊤) :=
-  ((Scheme.ΓSpecIso (CommRingCat.of (FractionRing Γ(V.left.obj, ⊤)))).hom.hom).comp
+  ((AlgebraicGeometry.Scheme.ΓSpecIso (CommRingCat.of (FractionRing Γ(V.left.obj, ⊤)))).hom.hom).comp
     (evalSiteRingHom B S hS hY
       (factorsThroughDenseOpens_totalFractionObject_of_isFlat B S hS hY hintY V c hc))
 
@@ -123,21 +125,21 @@ of the total ring of fractions, read in that ring — the statement
 `AlgebraicGeometry.Space.rationalFunctionsToTotalFractionRing_eq_ΓSpecIso` for a flat chart. -/
 theorem rationalFunctionsToTotalFractionRingOfFlat_eq_ΓSpecIso
     (hY : IsAlgebraicSpace B S hS Y) (hintY : IsIntegralSpace B S hS Y)
-    (V : BigFppfOver B S hS) [IsAffine V.left.obj]
-    [IsLocallyNoetherian V.left.obj] (c : yoneda.obj V ⟶ Y) (hc : IsFlat B S hS c)
+    (V : BigFppfOver B S hS) [AlgebraicGeometry.IsAffine V.left.obj]
+    [AlgebraicGeometry.IsLocallyNoetherian V.left.obj] (c : yoneda.obj V ⟶ Y) (hc : IsFlat B S hS c)
     (hm : FactorsThroughDenseOpens B S hS hY (totalFractionObject B S hS V)
       (yoneda.map (totalFractionObjectMap B S hS V) ≫ c))
     (g : rationalFunctions B S hS hY) :
     rationalFunctionsToTotalFractionRingOfFlat B S hS hY hintY V c hc g =
-      (Scheme.ΓSpecIso (CommRingCat.of (FractionRing Γ(V.left.obj, ⊤)))).hom
+      (AlgebraicGeometry.Scheme.ΓSpecIso (CommRingCat.of (FractionRing Γ(V.left.obj, ⊤)))).hom
         (evalSiteRingHom B S hS hY hm g) := rfl
 
 /-- **For an étale chart the reading on a flat chart is the reading of
 `AlgebraicGeometry.Space.rationalFunctionsToTotalFractionRing`.** -/
 theorem rationalFunctionsToTotalFractionRingOfFlat_of_isEtale
     (hY : IsAlgebraicSpace B S hS Y) (hintY : IsIntegralSpace B S hS Y)
-    (V : BigFppfOver B S hS) [IsAffine V.left.obj] [IsReduced V.left.obj]
-    [IsLocallyNoetherian V.left.obj] (c : yoneda.obj V ⟶ Y) (hc : IsEtale B S hS c) :
+    (V : BigFppfOver B S hS) [AlgebraicGeometry.IsAffine V.left.obj] [AlgebraicGeometry.IsReduced V.left.obj]
+    [AlgebraicGeometry.IsLocallyNoetherian V.left.obj] (c : yoneda.obj V ⟶ Y) (hc : IsEtale B S hS c) :
     rationalFunctionsToTotalFractionRingOfFlat B S hS hY hintY V c
         (isFlat_of_isEtale B S hS hc) =
       rationalFunctionsToTotalFractionRing B S hS hY V c hc := rfl
@@ -150,9 +152,9 @@ variable (hX : IsAlgebraicSpace B S hS X) (hY : IsAlgebraicSpace B S hS Y)
     (hintX : IsIntegralSpace B S hS X) (hintY : IsIntegralSpace B S hS Y) (f : X ⟶ Y)
     (hgen : pointsMap B S hS X f (genericPoint B S hS hX hintX) =
       genericPoint B S hS hY hintY)
-    {U V : BigFppfOver B S hS} [IsAffine U.left.obj] [IsReduced U.left.obj]
-    [IsLocallyNoetherian U.left.obj] [IsAffine V.left.obj]
-    [IsLocallyNoetherian V.left.obj]
+    {U V : BigFppfOver B S hS} [AlgebraicGeometry.IsAffine U.left.obj] [AlgebraicGeometry.IsReduced U.left.obj]
+    [AlgebraicGeometry.IsLocallyNoetherian U.left.obj] [AlgebraicGeometry.IsAffine V.left.obj]
+    [AlgebraicGeometry.IsLocallyNoetherian V.left.obj]
 
 include hX hintX hintY hgen in
 /-- **The chart reading of the pullback of a rational function, on a flat chart of the target.**
@@ -234,9 +236,9 @@ theorem exists_rationalFunctionsToTotalFractionRing_rationalFunctionMap_eq_mk'_o
     (i : X ⟶ XA) (f : XA ⟶ Y) (hf : IsFlat B S hS f)
     (hgen : pointsMap B S hS X (i ≫ f) (genericPoint B S hS hX hintX) =
       genericPoint B S hS hY hintY)
-    {U V : BigFppfOver B S hS} [IsAffine U.left.obj] [IsReduced U.left.obj]
-    [IsLocallyNoetherian U.left.obj] [IsAffine V.left.obj]
-    [IsLocallyNoetherian V.left.obj]
+    {U V : BigFppfOver B S hS} [AlgebraicGeometry.IsAffine U.left.obj] [AlgebraicGeometry.IsReduced U.left.obj]
+    [AlgebraicGeometry.IsLocallyNoetherian U.left.obj] [AlgebraicGeometry.IsAffine V.left.obj]
+    [AlgebraicGeometry.IsLocallyNoetherian V.left.obj]
     (cU : yoneda.obj U ⟶ X) (hcU : IsEtale B S hS cU)
     (cV : yoneda.obj V ⟶ XA) (hcV : IsEtale B S hS cV) (j : U ⟶ V)
     (hsq : yoneda.map j ≫ cV = cU ≫ i)
@@ -256,3 +258,4 @@ theorem exists_rationalFunctionsToTotalFractionRing_rationalFunctionMap_eq_mk'_o
 end AlgebraicGeometry.Space
 
 end
+end Stacks

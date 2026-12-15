@@ -26,15 +26,17 @@ makes the relative spectrum of its restriction to `chartScheme V` an object of t
 * [Stacks Project, Tag 01LQ](https://stacks.math.columbia.edu/tag/01LQ)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory Cardinal Opposite
+open _root_.CategoryTheory _root_.Cardinal Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {X : AlgebraicSpaces B S hS}
 
 /-- **A single chart dominating the affine opens of a given one gives a uniform bound.**
@@ -76,3 +78,4 @@ theorem contains_relativeSpec_restrictToChartScheme_of_dominatingChart
 end AlgebraicGeometry.Space
 
 end
+end Stacks

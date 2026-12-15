@@ -258,7 +258,7 @@ theorem isPullback_stage_lift {I : Type u} [Category.{u} I] (D : I ⥤ Scheme.{u
     {i j : I} (e : j ⟶ i) {T X : Scheme.{u}} (g : T ⟶ D.obj i)
     (f : X ⟶ c.pt) (a : X ⟶ T)
     (sq : IsPullback f a (c.π.app i) g) :
-    ∃ a' : X ⟶ pullback g (D.map e),
+    ∃ a' : X ⟶ Limits.pullback g (D.map e),
       IsPullback f a' (c.π.app j) (pullback.snd g (D.map e)) := by
   have hw : a ≫ g = (f ≫ c.π.app j) ≫ D.map e := by
     rw [Category.assoc, c.w]
@@ -401,10 +401,10 @@ theorem isZero_of_isZero_restrictScalars {R S : CommRingCat.{u}} (φ : R ⟶ S)
 agree up to restriction of scalars by [Stacks, Tag 089W]. -/
 theorem isZero_rightDerivedPlus_of_isZero_pushforward {X T : Scheme.{u}} (a : X ⟶ T)
     [IsAffineHom a] (F : X.Modules) [F.IsQuasicoherent] (q : ℕ)
-    (h : IsZero (((Stacks.Cohomology.AffineBase.moduleGlobalSections T).rightDerivedPlus
-      (q : ℤ)).obj ((Scheme.Modules.pushforward a).obj F))) :
-    IsZero (((Stacks.Cohomology.AffineBase.moduleGlobalSections X).rightDerivedPlus
-      (q : ℤ)).obj F) :=
+    (h : IsZero (((CategoryTheory.Functor.rightDerivedPlus (Stacks.Cohomology.AffineBase.moduleGlobalSections T)
+      (q : ℤ))).obj ((Scheme.Modules.pushforward a).obj F))) :
+    IsZero (((CategoryTheory.Functor.rightDerivedPlus (Stacks.Cohomology.AffineBase.moduleGlobalSections X)
+      (q : ℤ))).obj F) :=
   (Stacks.DerivedIndexing.isZero_rightDerived_obj_iff
     (Stacks.Cohomology.AffineBase.moduleGlobalSections X) q F).1
     (isZero_of_isZero_restrictScalars a.appTop _
@@ -417,10 +417,10 @@ theorem isZero_rightDerivedPlus_of_isZero_pushforward {X T : Scheme.{u}} (a : X 
 private theorem isZero_rightDerivedPlus_of_pushforward_vanishing {X T : Scheme.{u}} (a : X ⟶ T)
     [IsAffineHom a] (d : ℕ) (F : X.Modules) (hF : F.IsQuasicoherent)
     (h : ∀ q : ℕ, d < q → ((Scheme.Modules.pushforward a).obj F).IsQuasicoherent →
-      IsZero (((Stacks.Cohomology.AffineBase.moduleGlobalSections T).rightDerivedPlus
-        (q : ℤ)).obj ((Scheme.Modules.pushforward a).obj F)))
+      IsZero (((CategoryTheory.Functor.rightDerivedPlus (Stacks.Cohomology.AffineBase.moduleGlobalSections T)
+        (q : ℤ))).obj ((Scheme.Modules.pushforward a).obj F)))
     (i : ℤ) (hi : (d : ℤ) < i) :
-    IsZero (((Stacks.Cohomology.AffineBase.moduleGlobalSections X).rightDerivedPlus i).obj F) := by
+    IsZero (((CategoryTheory.Functor.rightDerivedPlus (Stacks.Cohomology.AffineBase.moduleGlobalSections X) i)).obj F) := by
   have _ := hF
   obtain ⟨q, rfl⟩ := Int.eq_ofNat_of_zero_le (show (0 : ℤ) ≤ i by omega)
   exact isZero_rightDerivedPlus_of_isZero_pushforward a F q
@@ -436,7 +436,7 @@ theorem isZero_rightDerivedPlus_of_forall_fiber_dim_le_of_finitePresentation
     {X Y : Scheme.{u}} [IsAffine Y] (f : X ⟶ Y) [IsProper f] (hf : FinitePresentation f)
     (d : ℕ) (hd : ∀ y : Y, topologicalKrullDim (f.fiber y) ≤ (d : WithBot ℕ∞))
     (i : ℤ) (hi : (d : ℤ) < i) (F : X.Modules) (hF : F.IsQuasicoherent) :
-    IsZero (((Stacks.Cohomology.AffineBase.moduleGlobalSections X).rightDerivedPlus i).obj F) := by
+    IsZero (((CategoryTheory.Functor.rightDerivedPlus (Stacks.Cohomology.AffineBase.moduleGlobalSections X) i)).obj F) := by
   obtain ⟨T, S, a, g, haff, hnoeth, ha, hg, hdim⟩ :=
     exists_isProper_isLocallyNoetherian_model f ‹IsProper f› hf d hd
   let _ := haff
@@ -462,7 +462,7 @@ theorem isZero_rightDerivedPlus_of_forall_fiber_dim_le_of_affineBase
     {X Y : Scheme.{u}} [IsAffine Y] (f : X ⟶ Y) [IsProper f]
     (d : ℕ) (hd : ∀ y : Y, topologicalKrullDim (f.fiber y) ≤ (d : WithBot ℕ∞))
     (i : ℤ) (hi : (d : ℤ) < i) (F : X.Modules) (hF : F.IsQuasicoherent) :
-    IsZero (((Stacks.Cohomology.AffineBase.moduleGlobalSections X).rightDerivedPlus i).obj F) := by
+    IsZero (((CategoryTheory.Functor.rightDerivedPlus (Stacks.Cohomology.AffineBase.moduleGlobalSections X) i)).obj F) := by
   obtain ⟨T, g, a, hg, hfp, ha, _, hdim⟩ :=
     exists_isClosedImmersion_isProper_finitePresentation_fiber_dim_le f d hd
   let _ := hg
@@ -483,7 +483,7 @@ theorem cohomology_vanishing_of_forall_topologicalKrullDim_fiber_le (d : ℕ) :
     ∀ {X₀ Y₀ : Scheme.{u}} (g : X₀ ⟶ Y₀), IsProper g → IsAffine Y₀ →
       (∀ s : Y₀, topologicalKrullDim (g.fiber s) ≤ (d : WithBot ℕ∞)) →
       ∀ i : ℤ, (d : ℤ) < i → ∀ F : X₀.Modules, F.IsQuasicoherent →
-        IsZero (((Stacks.Cohomology.AffineBase.moduleGlobalSections X₀).rightDerivedPlus i).obj
+        IsZero (((CategoryTheory.Functor.rightDerivedPlus (Stacks.Cohomology.AffineBase.moduleGlobalSections X₀) i)).obj
           F) :=
   fun g _ _ hfib i hi F hF =>
     isZero_rightDerivedPlus_of_forall_fiber_dim_le_of_affineBase g d hfib i hi F hF

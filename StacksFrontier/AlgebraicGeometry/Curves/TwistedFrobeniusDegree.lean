@@ -28,19 +28,21 @@ has degree `p ^ f`. A *twisted Frobenius* is an endomorphism `φ` of `C` over `k
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Stacks.Frobenius
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Stacks.Frobenius
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- **The tower law for the degree** ([Stacks, Tag 02NZ]): for dominant morphisms of integral
 schemes, locally of finite type, with finite extensions of function fields,
 `deg(f ≫ g) = deg f · deg g`. -/
-theorem degreeOver_comp_of_pos {X Y Z : Scheme.{u}} (f : X ⟶ Y) (g : Y ⟶ Z)
-    [IsIntegral X] [IsIntegral Y] [IsIntegral Z]
-    [LocallyOfFiniteType f] [IsDominant f] [LocallyOfFiniteType g] [IsDominant g]
-    [LocallyOfFiniteType (f ≫ g)]
+theorem degreeOver_comp_of_pos {X Y Z : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y) (g : Y ⟶ Z)
+    [AlgebraicGeometry.IsIntegral X] [AlgebraicGeometry.IsIntegral Y] [AlgebraicGeometry.IsIntegral Z]
+    [AlgebraicGeometry.LocallyOfFiniteType f] [AlgebraicGeometry.IsDominant f] [AlgebraicGeometry.LocallyOfFiniteType g] [AlgebraicGeometry.IsDominant g]
+    [AlgebraicGeometry.LocallyOfFiniteType (f ≫ g)]
     (hf : 0 < degreeOver f) (hg : 0 < degreeOver g) :
     degreeOver (f ≫ g) = degreeOver f * degreeOver g := by
   let : Algebra Y.functionField X.functionField := (dominantFunctionFieldMap f).toAlgebra
@@ -59,19 +61,19 @@ theorem degreeOver_comp_of_pos {X Y Z : Scheme.{u}} (f : X ⟶ Y) (g : Y ⟶ Z)
   rw [h3, finrank_functionField_comp f g rfl rfl rfl, ← h1, ← h2]
 
 /-- The degree only depends on the morphism, not on the proofs of its instance arguments. -/
-theorem degreeOver_congr {X Y : Scheme.{u}} {f f' : X ⟶ Y} (h : f = f') [IsIntegral X]
-    [IsIntegral Y] [LocallyOfFiniteType f] [IsDominant f] [LocallyOfFiniteType f']
-    [IsDominant f'] : degreeOver f = degreeOver f' := by
+theorem degreeOver_congr {X Y : AlgebraicGeometry.Scheme.{u}} {f f' : X ⟶ Y} (h : f = f') [AlgebraicGeometry.IsIntegral X]
+    [AlgebraicGeometry.IsIntegral Y] [AlgebraicGeometry.LocallyOfFiniteType f] [AlgebraicGeometry.IsDominant f] [AlgebraicGeometry.LocallyOfFiniteType f']
+    [AlgebraicGeometry.IsDominant f'] : degreeOver f = degreeOver f' := by
   subst h
   rfl
 
 /-- Over a perfect field the absolute Frobenius of the spectrum is an isomorphism. -/
 theorem isIso_absoluteFrobenius_spec_of_perfectRing (k : Type u) [Field k] (p : ℕ)
-    [Fact p.Prime] [CharP k p] [PerfectRing k p] (hS : IsInCharacteristic (Spec (.of k)) p) :
-    IsIso (absoluteFrobenius (Spec (.of k)) p hS) := by
+    [Fact p.Prime] [CharP k p] [PerfectRing k p] (hS : IsInCharacteristic (AlgebraicGeometry.Spec (.of k)) p) :
+    IsIso (absoluteFrobenius (AlgebraicGeometry.Spec (.of k)) p hS) := by
   have h := specMap_eq_absoluteFrobeniusPow (frobeniusEquiv k p).toRingHom p 1 hS
     (fun a => by simp [frobenius_def])
-  have h1 : absoluteFrobeniusPow (Spec (.of k)) p hS 1 = absoluteFrobenius (Spec (.of k)) p hS :=
+  have h1 : absoluteFrobeniusPow (AlgebraicGeometry.Spec (.of k)) p hS 1 = absoluteFrobenius (AlgebraicGeometry.Spec (.of k)) p hS :=
     by simp [absoluteFrobeniusPow]
   rw [← h1, ← h]
   have : IsIso (CommRingCat.ofHom (frobeniusEquiv k p).toRingHom) :=
@@ -79,55 +81,55 @@ theorem isIso_absoluteFrobenius_spec_of_perfectRing (k : Type u) [Field k] (p : 
   infer_instance
 
 variable {k : Type u} [Field k] (p : ℕ) [Fact p.Prime] [CharP k p] [PerfectRing k p]
-  {X : Scheme.{u}} (pX : X ⟶ Spec (.of k)) [IsCurve k pX] [Smooth pX] [IsProper pX]
+  {X : AlgebraicGeometry.Scheme.{u}} (pX : X ⟶ AlgebraicGeometry.Spec (.of k)) [IsCurve k pX] [AlgebraicGeometry.Smooth pX] [AlgebraicGeometry.IsProper pX]
   (hX : IsInCharacteristic X p)
 
-omit [Smooth pX] [IsProper pX] in
+omit [AlgebraicGeometry.Smooth pX] [AlgebraicGeometry.IsProper pX] in
 include pX in
 /-- The `n`-fold absolute Frobenius of a curve over a perfect field is locally of finite type:
 composed with the structure morphism it is the structure morphism followed by the `n`-fold
 Frobenius of the spectrum of the field, an isomorphism. -/
 theorem locallyOfFiniteType_absoluteFrobeniusPow_curve (n : ℕ) :
-    LocallyOfFiniteType (absoluteFrobeniusPow X p hX n) := by
-  have hS : IsInCharacteristic (Spec (.of k)) p :=
+    AlgebraicGeometry.LocallyOfFiniteType (absoluteFrobeniusPow X p hX n) := by
+  have hS : IsInCharacteristic (AlgebraicGeometry.Spec (.of k)) p :=
     isInCharacteristic_spec k p (CharP.cast_eq_zero k p)
   have := isIso_absoluteFrobenius_spec_of_perfectRing k p hS
-  have hiso : IsIso (absoluteFrobeniusPow (Spec (.of k)) p hS n) := by
+  have hiso : IsIso (absoluteFrobeniusPow (AlgebraicGeometry.Spec (.of k)) p hS n) := by
     induction n with
     | zero => rw [absoluteFrobeniusPow_zero]; infer_instance
     | succ m ih => rw [absoluteFrobeniusPow_succ_eq_comp]; infer_instance
-  have hcomp : LocallyOfFiniteType (absoluteFrobeniusPow X p hX n ≫ pX) := by
+  have hcomp : AlgebraicGeometry.LocallyOfFiniteType (absoluteFrobeniusPow X p hX n ≫ pX) := by
     rw [absoluteFrobeniusPow_naturality pX p hX hS n]
     infer_instance
-  exact locallyOfFiniteType_of_comp _ pX
+  exact AlgebraicGeometry.locallyOfFiniteType_of_comp _ pX
 
-omit [CharP k p] [PerfectRing k p] [IsCurve k pX] [Smooth pX] [IsProper pX] in
+omit [CharP k p] [PerfectRing k p] [IsCurve k pX] [AlgebraicGeometry.Smooth pX] [AlgebraicGeometry.IsProper pX] in
 include pX in
 /-- The absolute Frobenius of a curve over a perfect field is the relative Frobenius followed by
 an isomorphism. -/
 theorem relativeFrobenius_comp_fst_curve
-    (hS : IsInCharacteristic (Spec (.of k)) p) :
-    (relativeFrobenius (Spec (.of k)) p hS (Over.mk pX)).left ≫
-        pullback.fst pX (absoluteFrobenius (Spec (.of k)) p hS) =
+    (hS : IsInCharacteristic (AlgebraicGeometry.Spec (.of k)) p) :
+    (relativeFrobenius (AlgebraicGeometry.Spec (.of k)) p hS (Over.mk pX)).left ≫
+        pullback.fst pX (absoluteFrobenius (AlgebraicGeometry.Spec (.of k)) p hS) =
       absoluteFrobenius X p hX :=
-  relativeFrobenius_fst (Spec (.of k)) p hS (Over.mk pX)
+  relativeFrobenius_fst (AlgebraicGeometry.Spec (.of k)) p hS (Over.mk pX)
 
-omit [IsProper pX] in
+omit [AlgebraicGeometry.IsProper pX] in
 include pX in
 /-- The absolute Frobenius of a curve over a perfect field is dominant. -/
-theorem isDominant_absoluteFrobenius_curve : IsDominant (absoluteFrobenius X p hX) := by
-  have hS : IsInCharacteristic (Spec (.of k)) p :=
+theorem isDominant_absoluteFrobenius_curve : AlgebraicGeometry.IsDominant (absoluteFrobenius X p hX) := by
+  have hS : IsInCharacteristic (AlgebraicGeometry.Spec (.of k)) p :=
     isInCharacteristic_spec k p (CharP.cast_eq_zero k p)
   have := isIso_absoluteFrobenius_spec_of_perfectRing k p hS
-  have : IsCurve k ((frobeniusTwist (Spec (.of k)) p hS).obj (Over.mk pX)).hom :=
+  have : IsCurve k ((frobeniusTwist (AlgebraicGeometry.Spec (.of k)) p hS).obj (Over.mk pX)).hom :=
     isCurve_frobeniusTwist_curve p hS pX
   have := isDominant_of_not_constant k pX
-    ((frobeniusTwist (Spec (.of k)) p hS).obj (Over.mk pX)).hom
-    (relativeFrobenius (Spec (.of k)) p hS (Over.mk pX)).left
+    ((frobeniusTwist (AlgebraicGeometry.Spec (.of k)) p hS).obj (Over.mk pX)).hom
+    (relativeFrobenius (AlgebraicGeometry.Spec (.of k)) p hS (Over.mk pX)).left
     (not_constant_relativeFrobenius_curve p hS pX)
-  have : IsDominant (pullback.fst pX (absoluteFrobenius (Spec (.of k)) p hS)) :=
-    (isDominant_iff _).mpr (Function.Surjective.denseRange
-      (pullback.fst pX (absoluteFrobenius (Spec (.of k)) p hS)).homeomorph.surjective)
+  have : AlgebraicGeometry.IsDominant (pullback.fst pX (absoluteFrobenius (AlgebraicGeometry.Spec (.of k)) p hS)) :=
+    (AlgebraicGeometry.isDominant_iff _).mpr (Function.Surjective.denseRange
+      (pullback.fst pX (absoluteFrobenius (AlgebraicGeometry.Spec (.of k)) p hS)).homeomorph.surjective)
   rw [← relativeFrobenius_comp_fst_curve p pX hX hS]
   infer_instance
 
@@ -136,28 +138,28 @@ include pX in
 has degree `p`** ([Stacks, Tag 0CCF]). -/
 theorem degreeOver_absoluteFrobenius_curve :
     haveI := isDominant_absoluteFrobenius_curve p pX hX
-    haveI : LocallyOfFiniteType (absoluteFrobenius X p hX) := by
+    haveI : AlgebraicGeometry.LocallyOfFiniteType (absoluteFrobenius X p hX) := by
       simpa [absoluteFrobeniusPow] using locallyOfFiniteType_absoluteFrobeniusPow_curve p pX hX 1
     degreeOver (absoluteFrobenius X p hX) = p := by
-  have hS : IsInCharacteristic (Spec (.of k)) p :=
+  have hS : IsInCharacteristic (AlgebraicGeometry.Spec (.of k)) p :=
     isInCharacteristic_spec k p (CharP.cast_eq_zero k p)
   have := isIso_absoluteFrobenius_spec_of_perfectRing k p hS
-  have : IsCurve k ((frobeniusTwist (Spec (.of k)) p hS).obj (Over.mk pX)).hom :=
+  have : IsCurve k ((frobeniusTwist (AlgebraicGeometry.Spec (.of k)) p hS).obj (Over.mk pX)).hom :=
     isCurve_frobeniusTwist_curve p hS pX
   have := locallyOfFiniteType_of_isCurve_comp k pX
-    ((frobeniusTwist (Spec (.of k)) p hS).obj (Over.mk pX)).hom
-    (relativeFrobenius (Spec (.of k)) p hS (Over.mk pX)).left
+    ((frobeniusTwist (AlgebraicGeometry.Spec (.of k)) p hS).obj (Over.mk pX)).hom
+    (relativeFrobenius (AlgebraicGeometry.Spec (.of k)) p hS (Over.mk pX)).left
     (relativeFrobenius_curve_comp p hS pX)
   have := isDominant_of_not_constant k pX
-    ((frobeniusTwist (Spec (.of k)) p hS).obj (Over.mk pX)).hom
-    (relativeFrobenius (Spec (.of k)) p hS (Over.mk pX)).left
+    ((frobeniusTwist (AlgebraicGeometry.Spec (.of k)) p hS).obj (Over.mk pX)).hom
+    (relativeFrobenius (AlgebraicGeometry.Spec (.of k)) p hS (Over.mk pX)).left
     (not_constant_relativeFrobenius_curve p hS pX)
   have := isDominant_absoluteFrobenius_curve p pX hX
-  have : LocallyOfFiniteType (absoluteFrobenius X p hX) := by
+  have : AlgebraicGeometry.LocallyOfFiniteType (absoluteFrobenius X p hX) := by
     simpa [absoluteFrobeniusPow] using locallyOfFiniteType_absoluteFrobeniusPow_curve p pX hX 1
   rw [degreeOver_eq_degreeOver_of_isIso (absoluteFrobenius X p hX)
-    (relativeFrobenius (Spec (.of k)) p hS (Over.mk pX)).left
-    (pullback.fst pX (absoluteFrobenius (Spec (.of k)) p hS))
+    (relativeFrobenius (AlgebraicGeometry.Spec (.of k)) p hS (Over.mk pX)).left
+    (pullback.fst pX (absoluteFrobenius (AlgebraicGeometry.Spec (.of k)) p hS))
     (relativeFrobenius_comp_fst_curve p pX hX hS)]
   exact degreeOver_relativeFrobenius_curve p hS pX
 
@@ -165,11 +167,11 @@ include pX in
 /-- **The `(n + 1)`-fold absolute Frobenius of a smooth proper curve over a perfect field of
 characteristic `p` is dominant and has degree `p ^ (n + 1)`.** -/
 theorem degreeOver_absoluteFrobeniusPow_curve (n : ℕ) :
-    ∃ (_ : IsDominant (absoluteFrobeniusPow X p hX (n + 1))),
+    ∃ (_ : AlgebraicGeometry.IsDominant (absoluteFrobeniusPow X p hX (n + 1))),
       haveI := locallyOfFiniteType_absoluteFrobeniusPow_curve p pX hX (n + 1)
       degreeOver (absoluteFrobeniusPow X p hX (n + 1)) = p ^ (n + 1) := by
   have := isDominant_absoluteFrobenius_curve p pX hX
-  have : LocallyOfFiniteType (absoluteFrobenius X p hX) := by
+  have : AlgebraicGeometry.LocallyOfFiniteType (absoluteFrobenius X p hX) := by
     simpa [absoluteFrobeniusPow] using locallyOfFiniteType_absoluteFrobeniusPow_curve p pX hX 1
   have h1 := degreeOver_absoluteFrobenius_curve p pX hX
   have hpos : 0 < p := (Fact.out : p.Prime).pos
@@ -177,7 +179,7 @@ theorem degreeOver_absoluteFrobeniusPow_curve (n : ℕ) :
   | zero =>
     have hF : absoluteFrobeniusPow X p hX (0 + 1) = absoluteFrobenius X p hX := by
       simp [absoluteFrobeniusPow]
-    have : IsDominant (absoluteFrobeniusPow X p hX (0 + 1)) := by rw [hF]; infer_instance
+    have : AlgebraicGeometry.IsDominant (absoluteFrobeniusPow X p hX (0 + 1)) := by rw [hF]; infer_instance
     refine ⟨inferInstance, ?_⟩
     have := locallyOfFiniteType_absoluteFrobeniusPow_curve p pX hX (0 + 1)
     rw [degreeOver_congr hF, h1, zero_add, pow_one]
@@ -186,7 +188,7 @@ theorem degreeOver_absoluteFrobeniusPow_curve (n : ℕ) :
     have := hdom
     have := locallyOfFiniteType_absoluteFrobeniusPow_curve p pX hX (m + 1)
     have hsucc := absoluteFrobeniusPow_succ_eq_comp X p hX (m + 1)
-    have : IsDominant (absoluteFrobeniusPow X p hX (m + 1 + 1)) := by
+    have : AlgebraicGeometry.IsDominant (absoluteFrobeniusPow X p hX (m + 1 + 1)) := by
       rw [hsucc]; infer_instance
     refine ⟨inferInstance, ?_⟩
     have := locallyOfFiniteType_absoluteFrobeniusPow_curve p pX hX (m + 1 + 1)
@@ -197,12 +199,12 @@ theorem degreeOver_absoluteFrobeniusPow_curve (n : ℕ) :
         (by rw [hdeg]; exact pow_pos hpos _)
     rw [degreeOver_congr hsucc, key, h1, hdeg, ← pow_succ']
 
-omit [Smooth pX] [IsProper pX] in
+omit [AlgebraicGeometry.Smooth pX] [AlgebraicGeometry.IsProper pX] in
 /-- **A twisted Frobenius of a curve over an algebraically closed field has degree `p ^ f`**:
 if `φ` is an endomorphism of `C` over `k` and `Ψ` an automorphism of the scheme `C` with
 `Ψ ≫ φ = F^f`, then `deg φ = p ^ f`. Indeed `F^f` commutes with `Ψ⁻¹`, so `φ = F^f ≫ Ψ⁻¹`, and
 composing with an isomorphism does not change the degree. -/
-theorem degreeOver_eq_pow_of_comp_eq_absoluteFrobeniusPow [Smooth pX] [IsProper pX]
+theorem degreeOver_eq_pow_of_comp_eq_absoluteFrobeniusPow [AlgebraicGeometry.Smooth pX] [AlgebraicGeometry.IsProper pX]
     (φ : X ⟶ X) (w : φ ≫ pX = pX) (hnc : ¬ ∃ y : X, ∀ x : X, φ.base x = y)
     (f : ℕ) (hf : 0 < f) (Ψ : X ≅ X) (hΨ : Ψ.hom ≫ φ = absoluteFrobeniusPow X p hX f) :
     @degreeOver X X φ _ _ (locallyOfFiniteType_of_isCurve_comp k pX pX φ w)
@@ -219,3 +221,4 @@ theorem degreeOver_eq_pow_of_comp_eq_absoluteFrobeniusPow [Smooth pX] [IsProper 
   exact hdeg
 
 end AlgebraicGeometry
+end Stacks

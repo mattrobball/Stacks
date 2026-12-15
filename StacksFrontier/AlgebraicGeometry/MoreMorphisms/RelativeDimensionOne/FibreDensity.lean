@@ -32,22 +32,24 @@ to which the scheme-theoretic fibres are homeomorphic by `Scheme.Hom.fiberHomeo`
 * [Stacks Project, Tag 0GK7](https://stacks.math.columbia.edu/tag/0GK7)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits TopologicalSpace
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.TopologicalSpace
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
-variable {X Y : Scheme.{u}}
+variable {X Y : AlgebraicGeometry.Scheme.{u}}
 
 /-- Density in a scheme-theoretic fibre is density in the set-theoretic fibre. -/
 theorem dense_preimage_fiberι_iff (f : X ⟶ Y) (y : Y) (A : Set X) :
     Dense ((f.fiberι y) ⁻¹' A) ↔ Dense {x : (f : X → Y) ⁻¹' {y} | x.val ∈ A} := by
   have h : (f.fiberι y) ⁻¹' A = (f.fiberHomeo y) ⁻¹' {x : (f : X → Y) ⁻¹' {y} | x.val ∈ A} := by
     ext x
-    simp [Scheme.Hom.fiberHomeo_apply]
+    simp [AlgebraicGeometry.Scheme.Hom.fiberHomeo_apply]
   rw [h]
   exact ⟨fun hd => by
       simpa using hd.preimage (f.fiberHomeo y).symm.isOpenMap,
@@ -55,11 +57,11 @@ theorem dense_preimage_fiberι_iff (f : X ⟶ Y) (y : Y) (A : Set X) :
 
 /-- The set-theoretic fibres of a smooth morphism with geometrically connected fibres are
 irreducible. -/
-theorem isIrreducible_preimage_singleton_of_smooth {Z T : Scheme.{u}} (q : Z ⟶ T) [Smooth q]
-    [GeometricallyConnected q] (s : T) : IsIrreducible ((q : Z → T) ⁻¹' {s}) := by
-  have : Smooth (q.fiberToSpecResidueField s) :=
+theorem isIrreducible_preimage_singleton_of_smooth {Z T : AlgebraicGeometry.Scheme.{u}} (q : Z ⟶ T) [AlgebraicGeometry.Smooth q]
+    [AlgebraicGeometry.GeometricallyConnected q] (s : T) : IsIrreducible ((q : Z → T) ⁻¹' {s}) := by
+  have : AlgebraicGeometry.Smooth (q.fiberToSpecResidueField s) :=
     MorphismProperty.of_isPullback (IsPullback.of_hasPullback q _).flip.flip ‹_›
-  have : IsIntegral (q.fiber s) :=
+  have : AlgebraicGeometry.IsIntegral (q.fiber s) :=
     Stacks.Chow.isIntegral_of_connectedSpace_of_smooth (k := T.residueField s)
       (q.fiberToSpecResidueField s)
   rw [isIrreducible_iff_irreducibleSpace]
@@ -68,8 +70,8 @@ theorem isIrreducible_preimage_singleton_of_smooth {Z T : Scheme.{u}} (q : Z ⟶
 /-- **Density of `ν⁻¹(W)` in the fibres of `Y ⟶ T`.** Let `q̄ : Ȳ ⟶ T` be smooth with
 geometrically connected fibres and `j : Y ⟶ Ȳ` an open immersion. An open subset `O` of `Y` which
 meets every fibre of `j ≫ q̄` is dense in every fibre of `j ≫ q̄`. -/
-theorem dense_preimage_fiberι_of_smooth {Ybar T : Scheme.{u}} (qbar : Ybar ⟶ T) (jY : Y ⟶ Ybar)
-    [Smooth qbar] [GeometricallyConnected qbar] [IsOpenImmersion jY] {O : Set Y} (hO : IsOpen O)
+theorem dense_preimage_fiberι_of_smooth {Ybar T : AlgebraicGeometry.Scheme.{u}} (qbar : Ybar ⟶ T) (jY : Y ⟶ Ybar)
+    [AlgebraicGeometry.Smooth qbar] [AlgebraicGeometry.GeometricallyConnected qbar] [AlgebraicGeometry.IsOpenImmersion jY] {O : Set Y} (hO : IsOpen O)
     (hmeet : ∀ s : T, ∃ y ∈ O, qbar (jY y) = s) (s : T) :
     Dense (((jY ≫ qbar).fiberι s) ⁻¹' O) := by
   rw [dense_preimage_fiberι_iff, dense_iff_inter_open]
@@ -87,15 +89,15 @@ theorem dense_preimage_fiberι_of_smooth {Ybar T : Scheme.{u}} (qbar : Ybar ⟶ 
 /-- **Density of `W` in the fibres of `X ⟶ V`.** Let `ν : Y ⟶ X` be surjective, let `q : Y ⟶ T`
 and `t : T ⟶ V` with `ν ≫ p = q ≫ t`, and let `W ⊆ X`. If `ν⁻¹(W)` is dense in every fibre of
 `q`, then `W` is dense in every fibre of `p`. -/
-theorem dense_preimage_fiberι_of_surjective {T V : Scheme.{u}} (p : X ⟶ V) (t : T ⟶ V)
-    (q : Y ⟶ T) (ν : Y ⟶ X) [Surjective ν] (hcomm : ν ≫ p = q ≫ t) (W : Set X)
+theorem dense_preimage_fiberι_of_surjective {T V : AlgebraicGeometry.Scheme.{u}} (p : X ⟶ V) (t : T ⟶ V)
+    (q : Y ⟶ T) (ν : Y ⟶ X) [AlgebraicGeometry.Surjective ν] (hcomm : ν ≫ p = q ≫ t) (W : Set X)
     (hdense : ∀ s : T, Dense ((q.fiberι s) ⁻¹' (ν ⁻¹' W))) (s : V) :
     Dense ((p.fiberι s) ⁻¹' W) := by
   rw [dense_preimage_fiberι_iff]
   intro x
   obtain ⟨y, hy⟩ := ν.surjective x.val
   have hpt : ∀ y' : Y, p (ν y') = t (q y') := fun y' => by
-    rw [← Scheme.Hom.comp_apply, hcomm, Scheme.Hom.comp_apply]
+    rw [← AlgebraicGeometry.Scheme.Hom.comp_apply, hcomm, AlgebraicGeometry.Scheme.Hom.comp_apply]
   have hys : t (q y) = s := by rw [← hpt, hy]; exact x.property
   let φ : (q : Y → T) ⁻¹' {q y} → (p : X → V) ⁻¹' {s} := fun y' =>
     ⟨ν y'.val, by
@@ -108,3 +110,4 @@ theorem dense_preimage_fiberι_of_surjective {T V : Scheme.{u}} (p : X ⟶ V) (t
 end AlgebraicGeometry
 
 end
+end Stacks

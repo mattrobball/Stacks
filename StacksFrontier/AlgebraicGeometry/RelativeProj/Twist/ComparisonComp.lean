@@ -91,7 +91,7 @@ This is `Stacks.ProjTwistComparison.homEquiv_twistMap` written with
 transposes is stated at. -/
 public theorem transpose_twistMap :
     Stacks.AlgebraicGeometry.PushforwardCocycle.transpose (AlgebraicGeometry.Proj.map φ hφ)
-        (twistingSheaf 𝒜 n) (twistMap φ hφ n)
+        (AlgebraicGeometry.ProjectiveSpectrum.Proj.twistingSheaf 𝒜 n) (twistMap φ hφ n)
       = pushforwardTwistMap φ hφ n :=
   (Stacks.AlgebraicGeometry.Tag07ZGTwist.transpose_eq_homEquiv _ _ _).trans
     (homEquiv_twistMap φ hφ n)
@@ -112,7 +112,7 @@ public theorem pushforwardTwistMap_comp_of_eq (hc : χ = ψ.comp φ) :
             (pushforwardTwistMap ψ hψ n)
         ≫ (Scheme.Modules.pushforwardCongr
             (Stacks.ProjModuleComparison.projMapComp φ hφ ψ hψ χ hχ hc)).hom.app
-            (twistingSheaf 𝒞 n)
+            (AlgebraicGeometry.ProjectiveSpectrum.Proj.twistingSheaf 𝒞 n)
       = pushforwardTwistMap χ hχ n := by
   subst hc
   ext U a
@@ -136,9 +136,9 @@ unknown identifies the left-hand side's transpose with that composite of transpo
 public theorem twistMap_comp_of_eq (hc : χ = ψ.comp φ) :
     (Scheme.Modules.pullbackCongr
             (Stacks.ProjModuleComparison.projMapComp φ hφ ψ hψ χ hχ hc)).inv.app
-          (twistingSheaf 𝒜 n)
+          (AlgebraicGeometry.ProjectiveSpectrum.Proj.twistingSheaf 𝒜 n)
         ≫ (Scheme.Modules.pullbackComp (AlgebraicGeometry.Proj.map ψ hψ)
-            (AlgebraicGeometry.Proj.map φ hφ)).inv.app (twistingSheaf 𝒜 n)
+            (AlgebraicGeometry.Proj.map φ hφ)).inv.app (AlgebraicGeometry.ProjectiveSpectrum.Proj.twistingSheaf 𝒜 n)
         ≫ (Scheme.Modules.pullback (AlgebraicGeometry.Proj.map ψ hψ)).map (twistMap φ hφ n)
         ≫ twistMap ψ hψ n
       = twistMap χ hχ n := by

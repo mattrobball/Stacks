@@ -42,15 +42,17 @@ that `f` be an isomorphism over `U`.
 * [Stacks Project, Tag 0815](https://stacks.math.columbia.edu/tag/0815)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
-variable {X S : Scheme.{u}}
+variable {X S : AlgebraicGeometry.Scheme.{u}}
 
 /-- **Stacks Project, Tag 081T.** Let `f : X ⟶ S` be a proper morphism with `S` quasi-compact and
 quasi-separated, and let `U ⊆ S` be a quasi-compact open such that `f` is an isomorphism over
@@ -66,10 +68,10 @@ This tag is NOT registered on this declaration: the extra input
 (2)-(5) deleted, which is false in general. The tag sits on
 `AlgebraicGeometry.exists_isAdmissibleBlowup_dominating_of_affineCase` below.
 -/
-theorem exists_isAdmissibleBlowup_dominating_of_affineCharts (f : X ⟶ S) [IsProper f]
+theorem exists_isAdmissibleBlowup_dominating_of_affineCharts (f : X ⟶ S) [AlgebraicGeometry.IsProper f]
     [CompactSpace S] [QuasiSeparatedSpace S] (U : S.Opens) (hU : IsCompact (U : Set S))
-    [IsIso (f ∣_ U)] (H : AffineChartFlatteningCentre f X.unitModule U) :
-    ∃ (S' : Scheme.{u}) (b : S' ⟶ S),
+    [IsIso (f ∣_ U)] (H : AffineChartFlatteningCentre f (AlgebraicGeometry.Scheme.unitModule X) U) :
+    ∃ (S' : AlgebraicGeometry.Scheme.{u}) (b : S' ⟶ S),
       Stacks.Blowup.IsAdmissibleBlowup U b ∧ ∃ g : S' ⟶ X, g ≫ f = b :=
   exists_isAdmissibleBlowup_dominating_of_isCompact f U hU
     (strictTransformOpenImmersion_of_affineCharts f U hU H)
@@ -84,10 +86,10 @@ declarations: [Stacks, Tag 080Y] by `AlgebraicGeometry.cartierBoundaryReduction`
 [Stacks, Tag 081S] by `AlgebraicGeometry.strictTransformOpenImmersion_of_isIso_morphismRestrict`,
 each of which stands on its own hypotheses alone. -/
 @[stacks 081T "complete, under exactly the source's hypotheses"]
-theorem exists_isAdmissibleBlowup_dominating_of_affineCase (f : X ⟶ S) [IsProper f]
+theorem exists_isAdmissibleBlowup_dominating_of_affineCase (f : X ⟶ S) [AlgebraicGeometry.IsProper f]
     [CompactSpace S] [QuasiSeparatedSpace S] (U : S.Opens) (hU : IsCompact (U : Set S))
     [IsIso (f ∣_ U)] :
-    ∃ (S' : Scheme.{u}) (b : S' ⟶ S),
+    ∃ (S' : AlgebraicGeometry.Scheme.{u}) (b : S' ⟶ S),
       Stacks.Blowup.IsAdmissibleBlowup U b ∧ ∃ g : S' ⟶ X, g ≫ f = b :=
   exists_isAdmissibleBlowup_dominating_of_isCompact f U hU
     (strictTransformOpenImmersion_of_isIso_morphismRestrict f U hU)
@@ -95,3 +97,4 @@ theorem exists_isAdmissibleBlowup_dominating_of_affineCase (f : X ⟶ S) [IsProp
 end AlgebraicGeometry
 
 end
+end Stacks

@@ -40,15 +40,17 @@ in the proof of Stacks 087E.
 * [Stacks Project, Tag 06EV](https://stacks.math.columbia.edu/tag/06EV)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-- A morphism of algebraic spaces is locally of finite presentation as soon as its composite with
 a surjective étale morphism is: local finite presentation is local on the source in the fppf
@@ -95,7 +97,7 @@ private theorem isSurjective_fromPreimage_of_isSurjective {X Y : AlgebraicSpaces
       (ObjectProperty.homMk G.ι : Gs ⟶ Y) :=
     IsPullback.of_map (ObjectProperty.ι _)
       (ObjectProperty.hom_ext _ (Subfunctor.fromPreimage_ι G can.hom).symm)
-      (Subfunctor.isPullback_preimage can.hom G).flip
+      (CategoryTheory.Subfunctor.isPullback_preimage can.hom G).flip
   exact isSurjective_of_isPullback B S hS hsq hcan
 
 /-- **Flatness and local finite presentation of a strict transform descend along a surjective
@@ -139,7 +141,7 @@ theorem isFlat_and_isLocallyOfFinitePresentation_strictTransformSpaceToBlowUp_of
   have : IsIso m := hpbm.isIso_snd_of_isIso
   have : IsIso m.hom := (inferInstance : IsIso ((ObjectProperty.ι _).map m))
   -- `V' ⟶ X'` is the base change of `can` along `X' ⟶ X ×_A A'`
-  have hsq := Subfunctor.isPullback_preimage can.hom G
+  have hsq := CategoryTheory.Subfunctor.isPullback_preimage can.hom G
   have hcomp : (G.preimage can.hom).ι ≫
       (strictTransformPullbackToBlowUp B S hS (u ≫ f) b).hom ≫ m.hom =
       G.fromPreimage can.hom ≫ G.ι ≫ (strictTransformPullbackToBlowUp B S hS f b).hom := by
@@ -154,7 +156,7 @@ theorem isFlat_and_isLocallyOfFinitePresentation_strictTransformSpaceToBlowUp_of
   have hrs := isSurjective_fromPreimage_of_isSurjective can G hGcl.1 hGpcl.1
     (isSurjective_of_isPullback B S hS hpb.flip hus)
   -- both properties transfer from `V' ⟶ A'` to `V' ⟶ X' ⟶ A'` along the isomorphism `m`
-  have key : ∀ P : MorphismProperty Scheme.{u}, HoldsOnEveryEtaleChart B S hS P
+  have key : ∀ P : MorphismProperty AlgebraicGeometry.Scheme.{u}, HoldsOnEveryEtaleChart B S hS P
       ((strictTransformSubfunctor B S hS (u ≫ f) b (Z.val.preimage b.hom)).ι ≫
         (strictTransformPullbackToBlowUp B S hS (u ≫ f) b).hom) →
       HoldsOnEveryEtaleChart B S hS P (G.fromPreimage can.hom ≫
@@ -171,3 +173,4 @@ theorem isFlat_and_isLocallyOfFinitePresentation_strictTransformSpaceToBlowUp_of
 end AlgebraicGeometry.Space
 
 end
+end Stacks

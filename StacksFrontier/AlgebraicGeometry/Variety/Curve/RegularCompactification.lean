@@ -51,13 +51,15 @@ The compactification is the one of [Stacks, Tag 0BXW], in the form
 * [Stacks Project, Tag 04MU](https://stacks.math.columbia.edu/tag/04MU)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory TopologicalSpace
+open _root_.CategoryTheory _root_.TopologicalSpace
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-! ### Smoothness over a perfect field -/
 
@@ -67,11 +69,11 @@ namespace AlgebraicGeometry
   ega "IV 17.15.2" "Over a perfect field",
   ega "IV 17.15.5" "special case", sga "1 II 5.4" "more general", sga "6 XIV 4.2" "Clause"]
 public theorem smooth_of_isRegular_of_perfectField (k : Type u) [Field k] [PerfectField k]
-    {X : Scheme.{u}} (f : X ⟶ Spec (.of k)) [LocallyOfFiniteType f] (hX : IsRegular X) :
-    Smooth f := by
-  have : LocallyOfFinitePresentation f :=
-    LocallyOfFinitePresentation.iff_locallyOfFiniteType.2 inferInstance
-  rw [← Scheme.Hom.smoothLocus_eq_top_iff, ← top_le_iff]
+    {X : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ AlgebraicGeometry.Spec (.of k)) [AlgebraicGeometry.LocallyOfFiniteType f] (hX : IsRegular X) :
+    AlgebraicGeometry.Smooth f := by
+  have : AlgebraicGeometry.LocallyOfFinitePresentation f :=
+    AlgebraicGeometry.LocallyOfFinitePresentation.iff_locallyOfFiniteType.2 inferInstance
+  rw [← AlgebraicGeometry.Scheme.Hom.smoothLocus_eq_top_iff, ← top_le_iff]
   intro x _
   have hreg : IsRegularLocalRing (X.presheaf.stalk x) :=
     (((isRegular_tfae X).out 1 2 rfl rfl).mp hX).2 x
@@ -83,7 +85,7 @@ public theorem smooth_of_isRegular_of_perfectField (k : Type u) [Field k] [Perfe
 /-- **A scheme with a regular open subscheme and discrete valuation rings at the points outside
 it is regular.** -/
 public theorem isRegular_of_isOpenImmersion_of_isDiscreteValuationRing_stalk_compl
-    {X Y : Scheme.{u}} [IsLocallyNoetherian Y] (j : X ⟶ Y) [IsOpenImmersion j]
+    {X Y : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsLocallyNoetherian Y] (j : X ⟶ Y) [AlgebraicGeometry.IsOpenImmersion j]
     (hX : IsRegular X)
     (hdvr : ∀ y : Y, y ∉ Set.range j.base → ∃ _ : IsDomain (Y.presheaf.stalk y),
       IsDiscreteValuationRing (Y.presheaf.stalk y)) :
@@ -101,7 +103,7 @@ public theorem isRegular_of_isOpenImmersion_of_isDiscreteValuationRing_stalk_com
 /-- **A scheme with an open subscheme of dimension at most one and discrete valuation rings at
 the points outside it has dimension at most one.** -/
 public theorem topologicalKrullDim_le_one_of_isOpenImmersion_of_isDVR_stalk_compl
-    {X Y : Scheme.{u}} (j : X ⟶ Y) [IsOpenImmersion j]
+    {X Y : AlgebraicGeometry.Scheme.{u}} (j : X ⟶ Y) [AlgebraicGeometry.IsOpenImmersion j]
     (hdim : topologicalKrullDim (X : Type u) ≤ 1)
     (hdvr : ∀ y : Y, y ∉ Set.range j.base → ∃ _ : IsDomain (Y.presheaf.stalk y),
       IsDiscreteValuationRing (Y.presheaf.stalk y)) :
@@ -120,14 +122,14 @@ public theorem topologicalKrullDim_le_one_of_isOpenImmersion_of_isDVR_stalk_comp
     exact (IsDiscreteValuationRing.ringKrullDim_eq_one (Y.presheaf.stalk y)).le
 
 /-- **The target of a dominant morphism with irreducible source is irreducible.** -/
-public theorem irreducibleSpace_of_isDominant {X Y : Scheme.{u}} (f : X ⟶ Y) [IrreducibleSpace X]
-    [IsDominant f] : IrreducibleSpace Y := by
+public theorem irreducibleSpace_of_isDominant {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y) [IrreducibleSpace X]
+    [AlgebraicGeometry.IsDominant f] : IrreducibleSpace Y := by
   have hrange : IsIrreducible (Set.range (f.base : X → Y)) := by
     have h := (IrreducibleSpace.isIrreducible_univ X).image (f.base : X → Y)
       (Continuous.continuousOn (by fun_prop))
     rwa [Set.image_univ] at h
   have hcl : closure (Set.range (f.base : X → Y)) = Set.univ :=
-    (IsDominant.denseRange (f := f)).closure_eq
+    (AlgebraicGeometry.IsDominant.denseRange (f := f)).closure_eq
   refine (irreducibleSpace_def Y).mpr ?_
   rw [Set.top_eq_univ, ← hcl]
   exact hrange.closure
@@ -139,10 +141,10 @@ projective curve `X̄` over `k` and an open immersion `j : X ⟶ X̄` over `k` w
 finite set of closed points of `X̄`. -/
 @[stacks 0H1F "the regular projective compactification"]
 public theorem exists_isRegular_isProjectiveMorphism_compactification
-    (k : Type u) [Field k] {X : Scheme.{u}} (p : X ⟶ Spec (.of k)) [IsCurve k p]
+    (k : Type u) [Field k] {X : AlgebraicGeometry.Scheme.{u}} (p : X ⟶ AlgebraicGeometry.Spec (.of k)) [IsCurve k p]
     (hX : IsRegular X) :
-    ∃ (Y : Scheme.{u}) (q : Y ⟶ Spec (.of k)) (j : X ⟶ Y) (hj : IsOpenImmersion j),
-      letI : IsOpenImmersion j := hj
+    ∃ (Y : AlgebraicGeometry.Scheme.{u}) (q : Y ⟶ AlgebraicGeometry.Spec (.of k)) (j : X ⟶ Y) (hj : AlgebraicGeometry.IsOpenImmersion j),
+      letI : AlgebraicGeometry.IsOpenImmersion j := hj
       j ≫ q = p ∧ IsCurve k q ∧ IsProjectiveMorphism q ∧ IsRegular Y ∧
         ((Set.range j.base)ᶜ).Finite ∧
         ∀ y : Y, y ∉ Set.range j.base → IsClosed ({y} : Set Y) := by
@@ -151,8 +153,8 @@ public theorem exists_isRegular_isProjectiveMorphism_compactification
   obtain ⟨Y, q, j, hj, hjq, hproj, hdom, -, hfin, hbdry⟩ :=
     Stacks.CurveProjectiveCompletion.exists_projective_completion_discreteValuation_of_isReduced
       k p hdimX.le
-  have _ : IsProper q := isProper_of_isProjectiveMorphism q hproj
-  have : IsLocallyNoetherian Y := LocallyOfFiniteType.isLocallyNoetherian q
+  have _ : AlgebraicGeometry.IsProper q := isProper_of_isProjectiveMorphism q hproj
+  have : AlgebraicGeometry.IsLocallyNoetherian Y := AlgebraicGeometry.LocallyOfFiniteType.isLocallyNoetherian q
   have hdvr : ∀ y : Y, y ∉ Set.range j.base → ∃ _ : IsDomain (Y.presheaf.stalk y),
       IsDiscreteValuationRing (Y.presheaf.stalk y) := fun y hy => (hbdry y hy).2
   have hregY : IsRegular Y :=
@@ -161,9 +163,9 @@ public theorem exists_isRegular_isProjectiveMorphism_compactification
   have _ : ∀ y : Y, _root_.IsReduced (Y.presheaf.stalk y) := fun y => by
     have := hnormalY.stalk_isDomain y
     infer_instance
-  have : AlgebraicGeometry.IsReduced Y := isReduced_of_isReduced_stalk Y
+  have : AlgebraicGeometry.IsReduced Y := AlgebraicGeometry.isReduced_of_isReduced_stalk Y
   have : IrreducibleSpace Y := irreducibleSpace_of_isDominant j
-  have : AlgebraicGeometry.IsIntegral Y := isIntegral_of_irreducibleSpace_of_isReduced Y
+  have : AlgebraicGeometry.IsIntegral Y := AlgebraicGeometry.isIntegral_of_irreducibleSpace_of_isReduced Y
   have hdimY : topologicalKrullDim (Y : Type u) = 1 :=
     le_antisymm
       (topologicalKrullDim_le_one_of_isOpenImmersion_of_isDVR_stalk_compl j hdimX.le hdvr)
@@ -179,11 +181,11 @@ public theorem exists_isRegular_isProjectiveMorphism_compactification
 immersion `j : X ⟶ X̄` over `k` whose complement is a finite set of closed points of `X̄`. -/
 @[stacks 0H1F "the smooth projective compactification over a perfect field"]
 public theorem exists_smooth_isProjectiveMorphism_compactification_of_perfectField
-    (k : Type u) [Field k] [PerfectField k] {X : Scheme.{u}} (p : X ⟶ Spec (.of k))
+    (k : Type u) [Field k] [PerfectField k] {X : AlgebraicGeometry.Scheme.{u}} (p : X ⟶ AlgebraicGeometry.Spec (.of k))
     [IsCurve k p] (hX : IsRegular X) :
-    Smooth p ∧ ∃ (Y : Scheme.{u}) (q : Y ⟶ Spec (.of k)) (j : X ⟶ Y) (hj : IsOpenImmersion j),
-      letI : IsOpenImmersion j := hj
-      j ≫ q = p ∧ IsCurve k q ∧ IsProjectiveMorphism q ∧ IsRegular Y ∧ Smooth q ∧
+    AlgebraicGeometry.Smooth p ∧ ∃ (Y : AlgebraicGeometry.Scheme.{u}) (q : Y ⟶ AlgebraicGeometry.Spec (.of k)) (j : X ⟶ Y) (hj : AlgebraicGeometry.IsOpenImmersion j),
+      letI : AlgebraicGeometry.IsOpenImmersion j := hj
+      j ≫ q = p ∧ IsCurve k q ∧ IsProjectiveMorphism q ∧ IsRegular Y ∧ AlgebraicGeometry.Smooth q ∧
         ((Set.range j.base)ᶜ).Finite ∧
         ∀ y : Y, y ∉ Set.range j.base → IsClosed ({y} : Set Y) := by
   obtain ⟨Y, q, j, hj, hjq, hcurve, hproj, hregY, hfin, hbdry⟩ :=
@@ -194,3 +196,4 @@ public theorem exists_smooth_isProjectiveMorphism_compactification_of_perfectFie
 end AlgebraicGeometry
 
 end
+end Stacks

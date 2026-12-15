@@ -56,43 +56,43 @@ variable {C : Type*} [Category* C] [Abelian C] [HasDerivedCategory C] (A B : C �
 
 /-- The inclusion of the first summand of a pointwise biproduct of endofunctors. -/
 @[simps]
-def pointwiseBiprod.inl : A ⟶ pointwiseBiprod A B where
+def _root_.Stacks.CategoryTheory.Functor.pointwiseBiprod.inl : A ⟶ Stacks.CategoryTheory.Functor.pointwiseBiprod A B where
   app _ := biprod.inl
   naturality _ _ f := (biprod.inl_map (A.map f) (B.map f)).symm
 
 /-- The inclusion of the second summand of a pointwise biproduct of endofunctors. -/
 @[simps]
-def pointwiseBiprod.inr : B ⟶ pointwiseBiprod A B where
+def _root_.Stacks.CategoryTheory.Functor.pointwiseBiprod.inr : B ⟶ Stacks.CategoryTheory.Functor.pointwiseBiprod A B where
   app _ := biprod.inr
   naturality _ _ f := (biprod.inr_map (A.map f) (B.map f)).symm
 
 /-- The projection to the first summand of a pointwise biproduct of endofunctors. -/
 @[simps]
-def pointwiseBiprod.fst : pointwiseBiprod A B ⟶ A where
+def _root_.Stacks.CategoryTheory.Functor.pointwiseBiprod.fst : Stacks.CategoryTheory.Functor.pointwiseBiprod A B ⟶ A where
   app _ := biprod.fst
   naturality _ _ f := biprod.map_fst (A.map f) (B.map f)
 
 /-- The projection to the second summand of a pointwise biproduct of endofunctors. -/
 @[simps]
-def pointwiseBiprod.snd : pointwiseBiprod A B ⟶ B where
+def _root_.Stacks.CategoryTheory.Functor.pointwiseBiprod.snd : Stacks.CategoryTheory.Functor.pointwiseBiprod A B ⟶ B where
   app _ := biprod.snd
   naturality _ _ f := biprod.map_snd (A.map f) (B.map f)
 
 /-- The image in the derived category of the degreewise pointwise biproduct of a complex is the
 biproduct of the images of the two degreewise summands. -/
-def pointwiseBiprodMapHomologicalComplexQIso (L : CochainComplex C ℤ) :
+def _root_.Stacks.CategoryTheory.Functor.pointwiseBiprodMapHomologicalComplexQIso (L : CochainComplex C ℤ) :
     DerivedCategory.Q.obj
-        (((pointwiseBiprod A B).mapHomologicalComplex (ComplexShape.up ℤ)).obj L) ≅
+        (((Stacks.CategoryTheory.Functor.pointwiseBiprod A B).mapHomologicalComplex (ComplexShape.up ℤ)).obj L) ≅
       DerivedCategory.Q.obj ((A.mapHomologicalComplex (ComplexShape.up ℤ)).obj L) ⊞
         DerivedCategory.Q.obj ((B.mapHomologicalComplex (ComplexShape.up ℤ)).obj L) :=
   let c : ComplexShape ℤ := ComplexShape.up ℤ
-  let i₁ := (NatTrans.mapHomologicalComplex (pointwiseBiprod.inl A B) c).app L
-  let i₂ := (NatTrans.mapHomologicalComplex (pointwiseBiprod.inr A B) c).app L
-  let p₁ := (NatTrans.mapHomologicalComplex (pointwiseBiprod.fst A B) c).app L
-  let p₂ := (NatTrans.mapHomologicalComplex (pointwiseBiprod.snd A B) c).app L
+  let i₁ := (NatTrans.mapHomologicalComplex (Stacks.CategoryTheory.Functor.pointwiseBiprod.inl A B) c).app L
+  let i₂ := (NatTrans.mapHomologicalComplex (Stacks.CategoryTheory.Functor.pointwiseBiprod.inr A B) c).app L
+  let p₁ := (NatTrans.mapHomologicalComplex (Stacks.CategoryTheory.Functor.pointwiseBiprod.fst A B) c).app L
+  let p₂ := (NatTrans.mapHomologicalComplex (Stacks.CategoryTheory.Functor.pointwiseBiprod.snd A B) c).app L
   let b : BinaryBicone (DerivedCategory.Q.obj ((A.mapHomologicalComplex c).obj L))
       (DerivedCategory.Q.obj ((B.mapHomologicalComplex c).obj L)) :=
-    { pt := DerivedCategory.Q.obj (((pointwiseBiprod A B).mapHomologicalComplex c).obj L)
+    { pt := DerivedCategory.Q.obj (((Stacks.CategoryTheory.Functor.pointwiseBiprod A B).mapHomologicalComplex c).obj L)
       fst := DerivedCategory.Q.map p₁
       snd := DerivedCategory.Q.map p₂
       inl := DerivedCategory.Q.map i₁
@@ -130,14 +130,14 @@ variable [PreservesFiniteLimits A] [PreservesFiniteColimits A]
 
 /-- The functor induced on derived categories by a pointwise biproduct of exact endofunctors
 takes an object to the biproduct of the images under the two summands. -/
-def pointwiseBiprodMapDerivedCategoryObjIso (K : DerivedCategory C) :
-    (pointwiseBiprod A B).mapDerivedCategory.obj K ≅
+def _root_.Stacks.CategoryTheory.Functor.pointwiseBiprodMapDerivedCategoryObjIso (K : DerivedCategory C) :
+    (Stacks.CategoryTheory.Functor.pointwiseBiprod A B).mapDerivedCategory.obj K ≅
       A.mapDerivedCategory.obj K ⊞ B.mapDerivedCategory.obj K :=
   let L := DerivedCategory.Q.objPreimage K
   let e : DerivedCategory.Q.obj L ≅ K := DerivedCategory.Q.objObjPreimageIso K
-  (pointwiseBiprod A B).mapDerivedCategory.mapIso e.symm ≪≫
-    (pointwiseBiprod A B).mapDerivedCategoryFactors.app L ≪≫
-    pointwiseBiprodMapHomologicalComplexQIso A B L ≪≫
+  (Stacks.CategoryTheory.Functor.pointwiseBiprod A B).mapDerivedCategory.mapIso e.symm ≪≫
+    (Stacks.CategoryTheory.Functor.pointwiseBiprod A B).mapDerivedCategoryFactors.app L ≪≫
+    Stacks.CategoryTheory.Functor.pointwiseBiprodMapHomologicalComplexQIso A B L ≪≫
     biprod.mapIso ((A.mapDerivedCategoryFactors.app L).symm ≪≫ A.mapDerivedCategory.mapIso e)
       ((B.mapDerivedCategoryFactors.app L).symm ≪≫ B.mapDerivedCategory.mapIso e)
 
@@ -147,7 +147,7 @@ end CategoryTheory.Functor
 
 namespace Stacks.EtaleCohomology
 
-open AlgebraicGeometry DerivedCategoryComparisons
+open _root_.AlgebraicGeometry DerivedCategoryComparisons
 
 attribute [local instance] HasDerivedCategory.standard
   CategoryTheory.Functor.commShiftRightDerivedFunctorPlus
@@ -168,14 +168,14 @@ def plusExtensionByZeroRestrictionιIso (W : X.Opens)
       (etaleModuleExtensionByZeroOfRestriction.{u, r} Λ W.ι).mapDerivedCategory.obj
         (DerivedCategory.Plus.ι.obj K) :=
   DerivedCategory.Plus.ι.mapIso
-      ((Functor.rightDerivedFunctorPlusIsoMapDerivedCategoryPlus
+      ((CategoryTheory.Functor.rightDerivedFunctorPlusIsoMapDerivedCategoryPlus
           (etaleModuleExtensionByZero.{u, r} Λ W.ι)).app _ ≪≫
-        (etaleModuleExtensionByZero.{u, r} Λ W.ι).mapDerivedCategoryPlus.mapIso
-          ((Functor.rightDerivedFunctorPlusIsoMapDerivedCategoryPlus
+        (CategoryTheory.Functor.mapDerivedCategoryPlus (etaleModuleExtensionByZero.{u, r} Λ W.ι)).mapIso
+          ((CategoryTheory.Functor.rightDerivedFunctorPlusIsoMapDerivedCategoryPlus
             (etaleModuleRestriction.{u, r} Λ W.ι)).app K)) ≪≫
     (Iso.refl _ : DerivedCategory.Plus.ι.obj
-        ((etaleModuleExtensionByZero.{u, r} Λ W.ι).mapDerivedCategoryPlus.obj
-          ((etaleModuleRestriction.{u, r} Λ W.ι).mapDerivedCategoryPlus.obj K)) ≅
+        ((CategoryTheory.Functor.mapDerivedCategoryPlus (etaleModuleExtensionByZero.{u, r} Λ W.ι)).obj
+          ((CategoryTheory.Functor.mapDerivedCategoryPlus (etaleModuleRestriction.{u, r} Λ W.ι)).obj K)) ≅
       ((etaleModuleRestriction.{u, r} Λ W.ι).mapDerivedCategory ⋙
         (etaleModuleExtensionByZero.{u, r} Λ W.ι).mapDerivedCategory).obj
           (DerivedCategory.Plus.ι.obj K)) ≪≫
@@ -205,7 +205,7 @@ theorem exists_distTriang_plus_cover (K : DerivedCategory.Plus (EtaleModules.{u,
     (DerivedCategory.Plus.ι.mapBiprod _ _ ≪≫
       biprod.mapIso (plusExtensionByZeroRestrictionιIso Λ U K)
         (plusExtensionByZeroRestrictionιIso Λ V K) ≪≫
-      (Functor.pointwiseBiprodMapDerivedCategoryObjIso _ _ _).symm)
+      (CategoryTheory.Functor.pointwiseBiprodMapDerivedCategoryObjIso _ _ _).symm)
     (Iso.refl _)
 
 end Plus
@@ -226,10 +226,10 @@ private theorem exists_distTriang_of_map_biprod {C D : Type*} [Category* C] [Cat
       Triangle.mk α' β' γ' ∈ distTriang D := by
   have hG := G.map_distinguished _ hT
   have := preservesBinaryBiproducts_of_preservesBiproducts G
-  exact exists_distinguished_of_objIso _ hG _ _ _ a
+  exact CategoryTheory.Pretriangulated.exists_distinguished_of_objIso _ hG _ _ _ a
     (biprod.mapIso b₁ b₂ ≪≫ (G.mapBiprod _ _).symm) k
 
-variable {X Y : Scheme.{u}} {f : X ⟶ Y} (j : CompactificationOf (Over.mk f)) (U V : X.Opens)
+variable {X Y : Scheme.{u}} {f : X ⟶ Y} (j : AlgebraicGeometry.CompactificationOf (Over.mk f)) (U V : X.Opens)
   (hUV : U ⊔ V = ⊤)
 
 include hUV in
@@ -272,9 +272,9 @@ theorem exists_distTriang_derivedLowerShriekUnbounded_cover
       (Stacks.DerivedCategoryComparisons.mapDerivedCategoryCompIso
         (etaleModuleRestriction.{u, r} Λ W.ι) (etaleModuleExtensionByZero.{u, r} Λ W.ι)).symm.app K
   obtain ⟨δ, hT⟩ := exists_distTriang_etaleModuleCover Λ U V hUV K
-  obtain ⟨α, β, γ, hT'⟩ := exists_distinguished_of_objIso _ hT (A (U ⊓ V)) (A U ⊞ A V) K
+  obtain ⟨α, β, γ, hT'⟩ := CategoryTheory.Pretriangulated.exists_distinguished_of_objIso _ hT (A (U ⊓ V)) (A U ⊞ A V) K
     (eA (U ⊓ V))
-    (biprod.mapIso (eA U) (eA V) ≪≫ (Functor.pointwiseBiprodMapDerivedCategoryObjIso _ _ _).symm)
+    (biprod.mapIso (eA U) (eA V) ≪≫ (CategoryTheory.Functor.pointwiseBiprodMapDerivedCategoryObjIso _ _ _).symm)
     (Iso.refl _)
   let G := (etaleModuleExtensionByZero.{u, r} Λ j.immersion).mapDerivedCategory ⋙
     etaleModuleDerivedDirectImageUnbounded.{u, r} Λ j.toBase

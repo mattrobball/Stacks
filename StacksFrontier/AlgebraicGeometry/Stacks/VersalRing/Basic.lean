@@ -52,9 +52,10 @@ constructions named in the `Application type mismatch` messages reducible, toget
 abstract lemma `eqToHom_squeeze`, removes the need for any elaboration-option override.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open AlgebraicGeometry CategoryTheory IsLocalRing
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.IsLocalRing
 
 namespace AlgebraicGeometry.Stack
 
@@ -688,3 +689,4 @@ theorem canonicalArtinianOpenLift_residue
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

@@ -48,6 +48,7 @@ proof of Stacks 0CWB, not a Stacks statement in its own right.
 * [Stacks Project, Tag 0CWB](https://stacks.math.columbia.edu/tag/0CWB)
 -/
 
+namespace Stacks
 @[expose] public section
 
 open CategoryTheory
@@ -57,6 +58,7 @@ open scoped TensorProduct
 universe u v w
 
 namespace Algebra.FormallyUnramified
+open scoped _root_.Algebra _root_.Algebra.FormallyUnramified
 
 /-- **An unramified algebra tensored with a field is reduced.**  If `A` is unramified and
 essentially of finite type over `R` — for instance étale over `R` — and `K` is a field which is an
@@ -66,16 +68,17 @@ The base change `K ⊗_R A` is unramified and essentially of finite type over th
 reduced by `Algebra.FormallyUnramified.isReduced_of_field`; the asserted orientation follows along
 the commutativity isomorphism of the tensor product. -/
 theorem isReduced_tensorProduct_of_field (R : Type u) [CommRing R] (A : Type v) [CommRing A]
-    [Algebra R A] [FormallyUnramified R A] [EssFiniteType R A]
+    [Algebra R A] [_root_.Algebra.FormallyUnramified R A] [_root_.Algebra.EssFiniteType R A]
     (K : Type w) [Field K] [Algebra R K] :
     IsReduced (A ⊗[R] K) :=
-  have : IsReduced (K ⊗[R] A) := isReduced_of_field K (K ⊗[R] A)
+  have : IsReduced (K ⊗[R] A) := _root_.Algebra.FormallyUnramified.isReduced_of_field K (K ⊗[R] A)
   isReduced_of_injective (Algebra.TensorProduct.comm R A K).toRingEquiv
     (Algebra.TensorProduct.comm R A K).injective
 
 end Algebra.FormallyUnramified
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- **The fibre of an étale morphism of affine schemes over a point is reduced.**  For `f : E' ⟶ S`
 étale with `E'` and `S` affine and `s` a point of `S`, the ring
@@ -86,17 +89,18 @@ The two algebra structures are the ones the statement forces: `\Gamma(E', ⊤)` 
 `AlgebraicGeometry.Scheme.Γevaluation`.  Since source and target are affine, `f` being étale makes
 the map on global sections an étale ring map, and the conclusion is
 `Algebra.FormallyUnramified.isReduced_tensorProduct_of_field`. -/
-theorem isReduced_appTop_tensorProduct_residueField {E' S : Scheme.{u}} [IsAffine E'] [IsAffine S]
-    (f : E' ⟶ S) [Etale f] (s : S) :
+theorem isReduced_appTop_tensorProduct_residueField {E' S : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsAffine E'] [AlgebraicGeometry.IsAffine S]
+    (f : E' ⟶ S) [AlgebraicGeometry.Etale f] (s : S) :
     letI : Algebra Γ(S, ⊤) Γ(E', ⊤) := f.appTop.hom.toAlgebra
     letI : Algebra Γ(S, ⊤) (S.residueField s) := (S.Γevaluation s).hom.toAlgebra
     _root_.IsReduced (Γ(E', ⊤) ⊗[Γ(S, ⊤)] S.residueField s) := by
   let : Algebra Γ(S, ⊤) Γ(E', ⊤) := f.appTop.hom.toAlgebra
   let : Algebra Γ(S, ⊤) (S.residueField s) := (S.Γevaluation s).hom.toAlgebra
   have : Algebra.Etale Γ(S, ⊤) Γ(E', ⊤) :=
-    RingHom.etale_algebraMap.mp (HasRingHomProperty.appTop (P := @Etale) f inferInstance)
+    RingHom.etale_algebraMap.mp (AlgebraicGeometry.HasRingHomProperty.appTop (P := @AlgebraicGeometry.Etale) f inferInstance)
   exact Algebra.FormallyUnramified.isReduced_tensorProduct_of_field _ _ _
 
 end AlgebraicGeometry
 
 end
+end Stacks

@@ -36,11 +36,12 @@ up to a unique isomorphism.
 * [Stacks Project, Tag 05EU](https://stacks.math.columbia.edu/tag/05EU)
 -/
 
+namespace Stacks
 universe u v w
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits TensorProduct
+open _root_.CategoryTheory CategoryTheory.Limits _root_.TensorProduct
 open scoped ChangeOfRings
 open Stacks.AdicCompletion.FiniteModule
 
@@ -444,3 +445,4 @@ public theorem AdicCompletion.descent_unique
     exact h.trans (hdu m).symm
 
 end
+end Stacks

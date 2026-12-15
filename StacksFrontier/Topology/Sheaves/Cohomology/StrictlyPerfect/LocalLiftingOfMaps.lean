@@ -56,9 +56,10 @@ sheafification hypotheses they need are automatic only when the site universe ma
 * [Stacks Project, Tag 08C6](https://stacks.math.columbia.edu/tag/08C6)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory TopologicalSpace
+open _root_.CategoryTheory TopologicalSpace
 open CategoryTheory.Limits
 open StrictlyPerfect
 
@@ -162,3 +163,4 @@ theorem exists_local_lift [Epi p] (hE : IsDirectSummandOfFiniteFree E) :
 end StrictlyPerfect.LocalLifting
 
 end
+end Stacks

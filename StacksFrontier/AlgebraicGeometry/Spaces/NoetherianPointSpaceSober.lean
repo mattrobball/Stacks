@@ -48,18 +48,20 @@ absolute notions are phrased on the slice over it.
 * [Stacks Project, Tag 06NJ](https://stacks.math.columbia.edu/tag/06NJ)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits TopologicalSpace
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.TopologicalSpace
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] pointTopology
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
-    (hZ : B.Contains (⊤_ Scheme.{u})) {F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
+    (hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u})) {F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
 
 /-- **Stacks 04ZG, sobriety.** The space of points of a Noetherian algebraic space over `S`
 is sober in the sense of Definition 004X: every irreducible closed subset of it has a unique
@@ -97,3 +99,4 @@ theorem t0Space_and_quasiSober_and_noetherianSpace_points_of_isNoetherian
 end AlgebraicGeometry.Space
 
 end
+end Stacks

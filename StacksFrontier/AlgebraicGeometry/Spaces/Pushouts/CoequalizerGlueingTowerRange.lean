@@ -84,15 +84,17 @@ square `X' ×_X Z_k ⟶ X' ⟶ X ⟵ Z_k` is not needed: the equalizer condition
 `ClosedSubspaceSystem.crossToModification_comp`, pushed through `pushforwardRingMap`.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-! ### Restriction and gluing -/
 
@@ -223,7 +225,7 @@ theorem crossToModification_comp (k : ℕ) :
       T.crossToMember k ≫ T.neighbourhoodSystem.memberToStage D k := by
   refine Over.OverMorphism.ext ?_
   change T.crossFst k ≫ coprod.inl ≫ (D k).π = T.crossSnd k ≫ coprod.inr ≫ (D k).π
-  let L : T.crossSpace k ⟶ pullback (T.neighbourhoodSystem.glueMapAt k)
+  let L : T.crossSpace k ⟶ Limits.pullback (T.neighbourhoodSystem.glueMapAt k)
       (T.neighbourhoodSystem.glueMapAt k) :=
     pullback.lift (T.crossFst k ≫ coprod.inl) (T.crossSnd k ≫ coprod.inr) (by
       rw [Category.assoc, Category.assoc, glueMapAt, coprod.inl_desc, coprod.inr_desc,
@@ -645,3 +647,4 @@ end CoequalizerGlueSituation
 end AlgebraicGeometry.Space
 
 end
+end Stacks

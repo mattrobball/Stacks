@@ -55,6 +55,7 @@ along it is not derived.
 * [Stacks Project, Tag 05ZM](https://stacks.math.columbia.edu/tag/05ZM)
 -/
 
+namespace Stacks
 attribute [local instance high]
   CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
   CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
@@ -68,7 +69,7 @@ attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsL
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Deformation Deformation.Artin
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Deformation Deformation.Artin
 open Stacks.Cohomology.SiteModules
 
 universe u
@@ -76,8 +77,9 @@ universe u
 /-! ### `F / J F` for a module killed by `J` -/
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
   {X : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} {hX : IsAlgebraicSpace B S hS X}
   {A : Type u} [CommRing A]
   (φ : A →+* ↥(GlobalSectionRing
@@ -106,6 +108,7 @@ def idealQuotientIsoOfGlobalSmulEqZero (hF : ∀ c ∈ J, globalSmul _ (φ c) F 
 end AlgebraicGeometry.Space
 
 namespace AlgebraicGeometry.ProperFlatSpaceDeformation
+open scoped _root_.AlgebraicGeometry
 
 /-! ### The closed point of an Artinian local ring -/
 
@@ -116,8 +119,8 @@ variable {Λ k : Type u} [CommRing Λ] [Field k] [Algebra Λ k]
 /-- **`Spec k ⟶ Spec A` is surjective** for an object `A` of `𝒞_Λ`: every prime of the Artinian
 local ring `A` is its maximal ideal, the kernel of the residue map. -/
 theorem surjective_specMap_residueMap (A : ArtinianLocalAlgCat.{u, u, u} Λ k) :
-    Surjective (Spec.map (CommRingCat.ofHom (residueMap A))) := by
-  rw [surjective_iff]
+    AlgebraicGeometry.Surjective (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (residueMap A))) := by
+  rw [AlgebraicGeometry.surjective_iff]
   change Function.Surjective (PrimeSpectrum.comap (residueMap A))
   intro P
   refine ⟨⟨⊥, Ideal.isPrime_bot⟩, PrimeSpectrum.ext ?_⟩
@@ -128,26 +131,26 @@ theorem surjective_specMap_residueMap (A : ArtinianLocalAlgCat.{u, u, u} Λ k) :
 
 /-- `Spec k ⟶ Spec A` is a closed immersion for an object `A` of `𝒞_Λ`. -/
 theorem isClosedImmersion_specMap_residueMap (A : ArtinianLocalAlgCat.{u, u, u} Λ k) :
-    _root_.AlgebraicGeometry.IsClosedImmersion (Spec.map (CommRingCat.ofHom (residueMap A))) :=
-  IsClosedImmersion.spec_of_surjective (CommRingCat.ofHom (residueMap A))
+    _root_.AlgebraicGeometry.IsClosedImmersion (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (residueMap A))) :=
+  AlgebraicGeometry.IsClosedImmersion.spec_of_surjective (CommRingCat.ofHom (residueMap A))
     (residueMap_surjective_of_artinian A)
 
 end ClosedPoint
 
 /-! ### The map of a deformation over the closed point -/
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
-  {Λ k : Type u} [CommRing Λ] [Field k] [Algebra Λ k] {iΛ : Spec (.of Λ) ⟶ S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
+  {Λ k : Type u} [CommRing Λ] [Field k] [Algebra Λ k] {iΛ : AlgebraicGeometry.Spec (.of Λ) ⟶ S}
   {x₀ : CartesianProperFlatSpaces B S hS}
   {hx₀ : (cartesianProperFlatProjection B S hS ⋙ Over.post B.inclusion).obj x₀ =
-    Over.mk (Spec.map (CommRingCat.ofHom (algebraMap Λ k)) ≫ iΛ)}
+    Over.mk (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap Λ k)) ≫ iΛ)}
   (a : DeformationObject iΛ (cartesianProperFlatProjection B S hS ⋙ Over.post B.inclusion) x₀
     hx₀)
 
 /-- **The closed point `Spec k ⟶ Spec A` of a deformation**, as a morphism of the site between
 the charts of `x₀` and of the deformation: the base of the arrow `x₀ ⟶ x`. -/
 def closedPointMap :
-    algebraOver k B S hS (Spec.map (CommRingCat.ofHom (algebraMap Λ k)) ≫ iΛ)
+    algebraOver k B S hS (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap Λ k)) ≫ iΛ)
         (contains_specialFibre x₀ hx₀) ⟶
       algebraOver a.algebra B S hS a.toS a.contains :=
   eqToHom (obj_eq_specialFibre x₀ hx₀).symm ≫
@@ -157,7 +160,7 @@ def closedPointMap :
 map. -/
 theorem toScheme_map_closedPointMap :
     (BigFppfOver.toScheme B S hS).map (closedPointMap a) =
-      Spec.map (CommRingCat.ofHom (residueMap a.algebra)) := by
+      AlgebraicGeometry.Spec.map (CommRingCat.ofHom (residueMap a.algebra)) := by
   rw [← a.arrow_base]
   simp only [closedPointMap, Functor.map_comp, eqToHom_map]
   rfl
@@ -171,7 +174,7 @@ theorem isClosedImmersion_toScheme_map_closedPointMap :
 
 /-- The closed point of a deformation is a surjective morphism of schemes. -/
 theorem surjective_toScheme_map_closedPointMap :
-    Surjective ((BigFppfOver.toScheme B S hS).map (closedPointMap a)) := by
+    AlgebraicGeometry.Surjective ((BigFppfOver.toScheme B S hS).map (closedPointMap a)) := by
   rw [toScheme_map_closedPointMap]
   exact surjective_specMap_residueMap a.algebra
 
@@ -255,18 +258,18 @@ theorem surjective_appTop_closedPointMap :
   rw [toScheme_map_closedPointMap]
   intro y
   obtain ⟨x, hx⟩ := residueMap_surjective_of_artinian a.algebra
-    ((Scheme.ΓSpecIso (CommRingCat.of k)).hom y)
-  refine ⟨(Scheme.ΓSpecIso (CommRingCat.of a.algebra)).inv x, ?_⟩
-  apply (ConcreteCategory.bijective_of_isIso (Scheme.ΓSpecIso (CommRingCat.of k)).hom).1
-  have h := congrArg (fun g => g.hom ((Scheme.ΓSpecIso (CommRingCat.of a.algebra)).inv x))
-    (Scheme.ΓSpecIso_naturality (CommRingCat.ofHom (residueMap a.algebra)))
-  change ((Spec.map (CommRingCat.ofHom (residueMap a.algebra))).appTop ≫
-    (Scheme.ΓSpecIso (CommRingCat.of k)).hom).hom
-      ((Scheme.ΓSpecIso (CommRingCat.of a.algebra)).inv x) = _
+    ((AlgebraicGeometry.Scheme.ΓSpecIso (CommRingCat.of k)).hom y)
+  refine ⟨(AlgebraicGeometry.Scheme.ΓSpecIso (CommRingCat.of a.algebra)).inv x, ?_⟩
+  apply (ConcreteCategory.bijective_of_isIso (AlgebraicGeometry.Scheme.ΓSpecIso (CommRingCat.of k)).hom).1
+  have h := congrArg (fun g => g.hom ((AlgebraicGeometry.Scheme.ΓSpecIso (CommRingCat.of a.algebra)).inv x))
+    (AlgebraicGeometry.Scheme.ΓSpecIso_naturality (CommRingCat.ofHom (residueMap a.algebra)))
+  change ((AlgebraicGeometry.Spec.map (CommRingCat.ofHom (residueMap a.algebra))).appTop ≫
+    (AlgebraicGeometry.Scheme.ΓSpecIso (CommRingCat.of k)).hom).hom
+      ((AlgebraicGeometry.Scheme.ΓSpecIso (CommRingCat.of a.algebra)).inv x) = _
   rw [h]
   change (CommRingCat.ofHom (residueMap a.algebra)).hom
-    (((Scheme.ΓSpecIso (CommRingCat.of a.algebra)).inv ≫
-      (Scheme.ΓSpecIso (CommRingCat.of a.algebra)).hom).hom x) = _
+    (((AlgebraicGeometry.Scheme.ΓSpecIso (CommRingCat.of a.algebra)).inv ≫
+      (AlgebraicGeometry.Scheme.ΓSpecIso (CommRingCat.of a.algebra)).hom).hom x) = _
   rw [Iso.inv_hom_id]
   exact hx
 
@@ -281,13 +284,13 @@ def specialFibrePushforwardPullbackIso (M : Space.Modules.{u, u} B S hS a.point.
         (Space.ProperFlatLift.chartStructureMap a.point a.obj_eq) c) M = 0) :
     (Space.modulePushforward B S hS (specialFibreMap a)).obj
         ((Space.modulePullback B S hS (specialFibreMap a)).obj M) ≅ M :=
-  haveI : IsAffine ((BigFppfOver.toScheme B S hS).obj
+  haveI : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj
       (algebraOver a.algebra B S hS a.toS a.contains)) :=
-    inferInstanceAs (IsAffine (Spec (CommRingCat.of a.algebra)))
-  haveI : IsAffine ((BigFppfOver.toScheme B S hS).obj
-      (algebraOver k B S hS (Spec.map (CommRingCat.ofHom (algebraMap Λ k)) ≫ iΛ)
+    inferInstanceAs (AlgebraicGeometry.IsAffine (AlgebraicGeometry.Spec (CommRingCat.of a.algebra)))
+  haveI : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj
+      (algebraOver k B S hS (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap Λ k)) ≫ iΛ)
         (contains_specialFibre x₀ hx₀))) :=
-    inferInstanceAs (IsAffine (Spec (CommRingCat.of k)))
+    inferInstanceAs (AlgebraicGeometry.IsAffine (AlgebraicGeometry.Spec (CommRingCat.of k)))
   (Space.baseChangeQuotientIso B S hS _ (closedPointMap a) _ _ (isPullback_specialFibreMap a)
       (isClosedImmersion_toScheme_map_closedPointMap a) (surjective_appTop_closedPointMap a)
       M).symm ≪≫
@@ -431,3 +434,4 @@ theorem preservesFiniteLimits_pushforwardModules_specialFibreModelHom :
 end AlgebraicGeometry.ProperFlatSpaceDeformation
 
 end
+end Stacks

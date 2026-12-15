@@ -69,9 +69,9 @@ namespace Stacks.Sites.ExtensionByZero.FreeModuleUniverse
 universe a w v u
 
 open Stacks.Sites.OverModules
-open AlgebraicGeometry (RingedSite)
+open _root_.Stacks.AlgebraicGeometry (RingedSite)
 open Stacks.SheafOfModules.Tensor (ringSheaf sheafification sheafificationIso)
-open AlgebraicGeometry.SheafOfModules.PresheafOfModules (tensorRight)
+open _root_.Stacks.AlgebraicGeometry.SheafOfModules.PresheafOfModules (tensorRight)
 open Stacks.SheafOfModules.TensorColimits (tensorCommIso
   tensorSheafificationIsoGeneral)
 
@@ -101,12 +101,12 @@ noncomputable def tensorLeftIsoSheafTensorRight (O : Sheaf J CommRingCat.{w})
     (Stacks.SheafOfModules.Tensor.sheafTensor.{u, v, w, a, a} O).obj F ≅
       (Stacks.SheafOfModules.Tensor.sheafTensor O).flip.obj F :=
   NatIso.ofComponents
-    (fun A => (sheafification O).mapIso ((tensorCommIso J O F.val).app A.val)) (by
+    (fun A => (Stacks.SheafOfModules.Tensor.sheafification O).mapIso ((tensorCommIso J O F.val).app A.val)) (by
       intro A B morphism
-      exact (((sheafification O).map_comp _ _).symm.trans
-        (congrArg (sheafification O).map
+      exact (((Stacks.SheafOfModules.Tensor.sheafification O).map_comp _ _).symm.trans
+        (congrArg (Stacks.SheafOfModules.Tensor.sheafification O).map
           ((tensorCommIso J O F.val).hom.naturality morphism.val))).trans
-        ((sheafification O).map_comp _ _))
+        ((Stacks.SheafOfModules.Tensor.sheafification O).map_comp _ _))
 
 /-- Tensoring on the right with `F` commutes with sheafification, at the free module
 universe. -/
@@ -211,7 +211,7 @@ noncomputable def restrictionTensorIso
     Functor.isoWhiskerLeft I (Functor.isoWhiskerRight γ S) ≪≫
     Functor.isoWhiskerLeft I (Functor.isoWhiskerLeft T' ε.symm) ≪≫
     Functor.isoWhiskerLeft I (Functor.isoWhiskerLeft T'
-      (Functor.isoWhiskerRight (sheafificationIso (X.O.over U)) (extendByZero.{a} X U)))
+      (Functor.isoWhiskerRight (Stacks.SheafOfModules.Tensor.sheafificationIso (X.O.over U)) (extendByZero.{a} X U)))
 
 end Sheaf
 

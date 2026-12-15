@@ -73,7 +73,8 @@ equivalences `Deformation.Examples.schemeEndpointsProductInfEquiv` and
 
 @[expose] public noncomputable section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits
+namespace Stacks
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
@@ -272,3 +273,4 @@ theorem schemeMorphismDeformation_sixTermExact :
     exact_schemeMorphismTangentPair'_schemeMorphismObstructionLinearMap f pX pY hf⟩
 
 end Deformation.Examples
+end Stacks

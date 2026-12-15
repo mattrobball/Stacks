@@ -57,15 +57,17 @@ than found by instance synthesis.
 * [Stacks Project, Tag 06F5](https://stacks.math.columbia.edu/tag/06F5)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u v
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **Stacks 06F4.** Étaleness of a morphism of algebraic spaces over `S` is local on the
 source for the étale topology. -/
@@ -74,12 +76,12 @@ instance isEtale_isLocalAtSource_etale :
     MorphismProperty.IsLocalAtSource
       (fun ⦃F G : AlgebraicSpaces B S hS⦄ (f : F ⟶ G) => IsEtale B S hS f.hom)
       (Topology.etale.precoverage.{u, v} B S hS) := by
-  let : MorphismProperty.IsLocalAtSource (@Etale.{u} : MorphismProperty Scheme.{u})
+  let : MorphismProperty.IsLocalAtSource (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (Topology.schemePrecoverage .etale) := etale_isLocalAtSource
   have hchart :
       (fun ⦃F G : AlgebraicSpaces B S hS⦄ (f : F ⟶ G) => IsEtale B S hS f.hom) =
       (fun ⦃F G : AlgebraicSpaces B S hS⦄ (f : F ⟶ G) =>
-        HoldsOnEveryEtaleChart B S hS (@Etale.{u} : MorphismProperty Scheme.{u}) f.hom) := by
+        HoldsOnEveryEtaleChart B S hS (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}) f.hom) := by
     funext F G f
     exact propext (isEtale_iff_holdsOnEveryEtaleChart B S hS F.property G.property f.hom)
   rw [hchart]
@@ -94,8 +96,8 @@ instance isLocallyQuasiFinite_isLocalAtSource_etale :
       (fun ⦃F G : AlgebraicSpaces B S hS⦄ (f : F ⟶ G) => IsLocallyQuasiFinite B S hS f.hom)
       (Topology.etale.precoverage.{u, v} B S hS) := by
   let : MorphismProperty.IsLocalAtSource
-      ((@LocallyOfFiniteType.{u} : MorphismProperty Scheme.{u}) ⊓
-        (@LocallyQuasiFinite.{u} : MorphismProperty Scheme.{u}))
+      ((@AlgebraicGeometry.LocallyOfFiniteType.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}) ⊓
+        (@AlgebraicGeometry.LocallyQuasiFinite.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}))
       (Topology.schemePrecoverage .etale) := locallyQuasiFinite_isLocalAtSource_etale
   exact Topology.isLocalAtSource_of_schemes B S hS .etale
     (Topology.hasCoveringStability_etale B S hS) _
@@ -104,3 +106,4 @@ instance isLocallyQuasiFinite_isLocalAtSource_etale :
 end AlgebraicGeometry.Space
 
 end
+end Stacks

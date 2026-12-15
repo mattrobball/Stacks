@@ -44,15 +44,17 @@ on generators into membership in the annihilator subsheaf.
 * [Stacks Project, Tag 0856](https://stacks.math.columbia.edu/tag/0856)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     (F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u) (hF : IsAlgebraicSpace B S hS F)
 
 variable {B S hS F hF}
@@ -89,7 +91,7 @@ germ of a section of the subsheaf annihilated by `I` exactly when every germ at 
 section of `I` kills it; that is, `G'_x̄ = {s ∈ G_x̄ | I_x̄ s = 0}` inside `G_x̄`. -/
 @[stacks 0856 "part (3)"]
 theorem exists_germ_annihilatorSubmodule_iff
-    (hI : I.toSheafOfModules.IsQuasicoherentOnSite)
+    (hI : (SheafOfModules.IsQuasicoherentOnSite I.toSheafOfModules))
     (hIft : SheafOfModules.IsFiniteTypeOnSite I.toSheafOfModules)
     (x : GeometricPoint B S hS F)
     (s : geometricModuleStalk B S hS ⟨F, hF⟩ x G) :
@@ -158,3 +160,4 @@ theorem exists_germ_annihilatorSubmodule_iff
 end AlgebraicGeometry.Space
 
 end
+end Stacks

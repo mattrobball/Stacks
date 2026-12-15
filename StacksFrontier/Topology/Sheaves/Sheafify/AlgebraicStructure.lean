@@ -37,6 +37,7 @@ Supporting constructions:
 
 @[expose] public section
 
+namespace Stacks
 open CategoryTheory Limits TopologicalSpace
 
 universe u w
@@ -142,3 +143,4 @@ theorem exists_sheafification (A : AlgebraicStructureType.{u, u}) (X : TopCat.{u
   exists_sheafification_univ A X P
 
 end AlgebraicStructureType
+end Stacks

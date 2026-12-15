@@ -45,7 +45,7 @@ variable {k : Type u} [Field k]
 theorem properChowPushforward_dimPart_restrict {M N : Scheme.{u}}
     (sM : M ⟶ (fieldChowSituation k).S) (sN : N ⟶ (fieldChowSituation k).S)
     [LocallyOfFiniteType sM] [LocallyOfFiniteType sN] [Smooth sM] {n : ℕ}
-    (hM : RelativeDimension sM n) (φ : M ⟶ N) [IsProper φ] (hφ : φ ≫ sN = sM) (m : ℤ)
+    (hM : AlgebraicGeometry.RelativeDimension sM n) (φ : M ⟶ N) [IsProper φ] (hφ : φ ≫ sN = sM) (m : ℤ)
     (x : chowGroup (fieldChowSituation k) sM m) :
     haveI := (isClopenDecomposition_dimPart sM).isProper_ι n
     properChowPushforward (fieldChowSituation k) (partBase sM n) sN ((dimPart sM n).ι ≫ φ)
@@ -75,7 +75,7 @@ schemes over `k` of constant dimensions `n` and `n'`, the reading in codimension
 codimension `p = n - m`. -/
 theorem chowGroupToCodimension_properChowPushforward
     {M N : (SmoothProjectiveScheme k).FullSubcategory}
-    {n n' : ℕ} (hM : RelativeDimension M.obj.hom n) (f : M ⟶ N) (m p q : ℤ) (hp : p = n - m)
+    {n n' : ℕ} (hM : AlgebraicGeometry.RelativeDimension M.obj.hom n) (f : M ⟶ N) (m p q : ℤ) (hp : p = n - m)
     (hq : q = n' - m) (x : chowGroup (fieldChowSituation k) M.obj.hom m) :
     haveI := SmoothProjectiveScheme.isProper_hom_left f
     chowGroupToCodimension N.obj.hom m q
@@ -102,7 +102,7 @@ theorem chowGroupToCodimension_properChowPushforward
 
 /-- For `X` of constant dimension `d`, the Chow groups of a part `X_e` with `e ≠ d` are trivial. -/
 private theorem chowGroup_partBase_eq_of_ne {X : Scheme.{u}} (sX : X ⟶ (fieldChowSituation k).S)
-    [LocallyOfFiniteType sX] [Smooth sX] {d e : ℕ} (hX : RelativeDimension sX d) (he : e ≠ d)
+    [LocallyOfFiniteType sX] [Smooth sX] {d e : ℕ} (hX : AlgebraicGeometry.RelativeDimension sX d) (he : e ≠ d)
     {m : ℤ} (x y : chowGroup (fieldChowSituation k) (partBase sX e) m) : x = y := by
   have := isEmpty_dimPart_of_ne sX hX he
   have := subsingleton_chowGroup_of_isEmpty (fieldChowSituation k) (partBase sX e) m
@@ -114,7 +114,7 @@ dimension `N`, the canonical intersection product of Stacks 0FC0 on classes grad
 codimensions `N - a` and `N - b`. -/
 theorem chowGroupToCodimension_selfIntersectionProduct {W : Scheme.{u}}
     (sW : W ⟶ (fieldChowSituation k).S) [LocallyOfFiniteType sW] [Smooth sW] {N : ℕ}
-    (hN : RelativeDimension sW N) (a b i j : ℤ) (ha : a = N - i) (hb : b = N - j)
+    (hN : AlgebraicGeometry.RelativeDimension sW N) (a b i j : ℤ) (ha : a = N - i) (hb : b = N - j)
     (x : chowGroup (fieldChowSituation k) sW a) (y : chowGroup (fieldChowSituation k) sW b) :
     chowGroupToCodimension sW (a + b - N) (i + j)
         (selfIntersectionProduct (fieldChowSituation k)
@@ -141,7 +141,7 @@ pure dimension `e`, the class of the cycle `[Z]_m`, `m = e`, read in codimension
 `[Z] ∈ CH^c(X)`. -/
 theorem chowGroupToCodimension_mk_cycleAssociatedToClosedSubscheme {X Z : Scheme.{u}}
     (sX : X ⟶ (fieldChowSituation k).S) [Smooth sX] (i : Z ⟶ X) [IsClosedImmersion i] {e : ℕ}
-    (hZ : RelativeDimension (i ≫ sX) e) (m c : ℤ) (hm : m = e) :
+    (hZ : AlgebraicGeometry.RelativeDimension (i ≫ sX) e) (m c : ℤ) (hm : m = e) :
     chowGroupToCodimension sX m c
         (QuotientAddGroup.mk (cycleAssociatedToClosedSubscheme (fieldChowSituation k) sX i m)) =
       closedSubschemeClass sX i c := by

@@ -26,6 +26,7 @@ ring of a residual representation with fixed determinant is finite over `ℤ_[�
 
 @[expose] public section
 
+namespace Stacks
 open IsLocalRing
 
 namespace IsLocalRing
@@ -87,6 +88,7 @@ theorem eq_algebraMap_of_isIntegral [IsDomain S] {K : Type*} [Field K] [Finite K
 end IsLocalRing
 
 namespace Matrix
+open scoped _root_.Matrix
 
 variable {n : Type*} [Fintype n] [DecidableEq n]
 
@@ -97,19 +99,19 @@ theorem trace_pow_char {S : Type*} [CommRing S] (p : ℕ) [Fact p.Prime] [CharP 
     (X : Matrix n n S) : (X ^ p).trace = X.trace ^ p := by
   cases isEmpty_or_nonempty n
   · simp [Matrix.trace, zero_pow (Fact.out : p.Prime).ne_zero]
-  have hcharmatrix : (charmatrix X) ^ p =
-      (Polynomial.expand S p : Polynomial S →+* Polynomial S).mapMatrix (charmatrix (X ^ p)) := by
+  have hcharmatrix : (_root_.Matrix.charmatrix X) ^ p =
+      (Polynomial.expand S p : Polynomial S →+* Polynomial S).mapMatrix (_root_.Matrix.charmatrix (X ^ p)) := by
     apply matPolyEquiv.injective
-    rw [map_pow, matPolyEquiv_charmatrix, matPolyEquiv_eq_X_pow_sub_C,
+    rw [map_pow, _root_.Matrix.matPolyEquiv_charmatrix, matPolyEquiv_eq_X_pow_sub_C,
       sub_pow_char_of_commute (p := p) (h := Polynomial.commute_X _), ← Polynomial.C_pow]
   have hexp : Polynomial.expand S p (X ^ p).charpoly = X.charpoly ^ p := by
     unfold Matrix.charpoly
-    rw [← det_pow, hcharmatrix, ← RingHom.map_det]
+    rw [← _root_.Matrix.det_pow, hcharmatrix, ← RingHom.map_det]
     rfl
   have hfrob : (X ^ p).charpoly = X.charpoly.map (frobenius S p) := by
     apply Polynomial.expand_injective (Fact.out : p.Prime).pos
     rw [hexp, ← Polynomial.map_frobenius_expand, Polynomial.map_expand]
-  rw [trace_eq_neg_charpoly_coeff, trace_eq_neg_charpoly_coeff, hfrob, Polynomial.coeff_map,
+  rw [_root_.Matrix.trace_eq_neg_charpoly_coeff, _root_.Matrix.trace_eq_neg_charpoly_coeff, hfrob, Polynomial.coeff_map,
     frobenius_def, neg_pow, neg_one_pow_char, neg_one_mul]
 
 /-- Iterated Frobenius on traces: `tr (X ^ p ^ k) = (tr X) ^ p ^ k` in characteristic `p`. -/
@@ -120,3 +122,4 @@ theorem trace_pow_char_pow {S : Type*} [CommRing S] (p : ℕ) [Fact p.Prime] [Ch
   | succ k ih => rw [pow_succ, pow_mul, trace_pow_char, ih, ← pow_mul]
 
 end Matrix
+end Stacks

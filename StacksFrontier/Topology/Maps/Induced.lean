@@ -28,19 +28,21 @@ as it is contained in a closed set which the range contains, which is
 @[expose] public section
 
 -- The former @[stacks 09R8] theorems are the Mathlib theorems.
+namespace Stacks
 add_to_stacks 09R8 "(1) the induced topology is the weakest one making the map continuous"
   continuous_iff_le_induced
 add_to_stacks 09R8 "(2) the opens are the preimages of opens" isOpen_induced_iff
 add_to_stacks 09R8 "(3) the closed sets are the preimages of closed sets" isClosed_induced_iff
 
 namespace Topology.IsInducing
+open scoped _root_.Topology _root_.Topology.IsInducing
 
 variable {X Y : Type*} [TopologicalSpace X] [TopologicalSpace Y] {f : X → Y}
 
 /-- The image of a closed set under an inducing map is closed, provided it is contained in a
 closed set which is itself contained in the range: the image is closed in the range, and
 intersecting the witnessing closed set of `Y` with the sandwiching one removes the range. -/
-theorem isClosed_image_of_subset_of_subset_range (hf : IsInducing f) {s : Set X}
+theorem isClosed_image_of_subset_of_subset_range (hf : Topology.IsInducing f) {s : Set X}
     (hs : IsClosed s) {C : Set Y} (hC : IsClosed C) (hsC : f '' s ⊆ C)
     (hCf : C ⊆ Set.range f) : IsClosed (f '' s) := by
   obtain ⟨t, ht, hts⟩ := hf.image_eq_isClosed_inter_range hs
@@ -52,3 +54,4 @@ theorem isClosed_image_of_subset_of_subset_range (hf : IsInducing f) {s : Set X}
   exact ht.inter hC
 
 end Topology.IsInducing
+end Stacks

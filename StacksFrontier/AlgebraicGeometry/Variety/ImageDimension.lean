@@ -50,33 +50,35 @@ The `k`-algebra structure on a residue field is not an instance: as in
 a `letI` as the composite of global sections with evaluation at the point.
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory Set TopologicalSpace
+open CategoryTheory Set _root_.TopologicalSpace
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- Along a morphism `f : X ⟶ Y` of schemes over a field `k`, the residue field of `Y` at
 `f x` embeds into the residue field of `X` at `x` compatibly with `k`, so its transcendence
 degree over `k` is at most that of `κ(x)`. -/
-theorem trdeg_residueField_map_le (k : Type u) [Field k] {X Y : Scheme.{u}} (f : X ⟶ Y)
-    (sX : X ⟶ Spec (.of k)) (sY : Y ⟶ Spec (.of k)) (hf : f ≫ sY = sX) (x : X) :
+theorem trdeg_residueField_map_le (k : Type u) [Field k] {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y)
+    (sX : X ⟶ AlgebraicGeometry.Spec (.of k)) (sY : Y ⟶ AlgebraicGeometry.Spec (.of k)) (hf : f ≫ sY = sX) (x : X) :
     letI : Algebra k (Y.residueField (f x)) :=
-      ((Scheme.ΓSpecIso (.of k)).inv ≫ sY.appTop ≫ Y.Γevaluation (f x)).hom.toAlgebra
+      ((AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).inv ≫ sY.appTop ≫ Y.Γevaluation (f x)).hom.toAlgebra
     letI : Algebra k (X.residueField x) :=
-      ((Scheme.ΓSpecIso (.of k)).inv ≫ sX.appTop ≫ X.Γevaluation x).hom.toAlgebra
+      ((AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).inv ≫ sX.appTop ≫ X.Γevaluation x).hom.toAlgebra
     Algebra.trdeg k (Y.residueField (f x)) ≤ Algebra.trdeg k (X.residueField x) := by
   let : Algebra k (Y.residueField (f x)) :=
-    ((Scheme.ΓSpecIso (.of k)).inv ≫ sY.appTop ≫ Y.Γevaluation (f x)).hom.toAlgebra
+    ((AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).inv ≫ sY.appTop ≫ Y.Γevaluation (f x)).hom.toAlgebra
   let : Algebra k (X.residueField x) :=
-    ((Scheme.ΓSpecIso (.of k)).inv ≫ sX.appTop ≫ X.Γevaluation x).hom.toAlgebra
-  have hcomm : ((Scheme.ΓSpecIso (.of k)).inv ≫ sY.appTop ≫ Y.Γevaluation (f x)) ≫
+    ((AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).inv ≫ sX.appTop ≫ X.Γevaluation x).hom.toAlgebra
+  have hcomm : ((AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).inv ≫ sY.appTop ≫ Y.Γevaluation (f x)) ≫
       f.residueFieldMap x =
-      (Scheme.ΓSpecIso (.of k)).inv ≫ sX.appTop ≫ X.Γevaluation x := by
-    rw [← hf, Scheme.Hom.comp_appTop]
-    simp only [Category.assoc, Scheme.Γevaluation_naturality]
+      (AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).inv ≫ sX.appTop ≫ X.Γevaluation x := by
+    rw [← hf, AlgebraicGeometry.Scheme.Hom.comp_appTop]
+    simp only [Category.assoc, AlgebraicGeometry.Scheme.Γevaluation_naturality]
   let φ : Y.residueField (f x) →ₐ[k] X.residueField x :=
     { (f.residueFieldMap x).hom with
       commutes' := fun r => ConcreteCategory.congr_hom hcomm r }
@@ -85,14 +87,14 @@ theorem trdeg_residueField_map_le (k : Type u) [Field k] {X Y : Scheme.{u}} (f :
 /-- The closure of the image of a point of a scheme locally of finite type over a field has
 dimension at most that of the closure of the point itself. -/
 theorem topologicalKrullDim_closure_singleton_image_le (k : Type u) [Field k]
-    {X Y : Scheme.{u}} (f : X ⟶ Y) (sX : X ⟶ Spec (.of k)) (sY : Y ⟶ Spec (.of k))
-    [LocallyOfFiniteType sX] [LocallyOfFiniteType sY] (hf : f ≫ sY = sX) (x : X) :
+    {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y) (sX : X ⟶ AlgebraicGeometry.Spec (.of k)) (sY : Y ⟶ AlgebraicGeometry.Spec (.of k))
+    [AlgebraicGeometry.LocallyOfFiniteType sX] [AlgebraicGeometry.LocallyOfFiniteType sY] (hf : f ≫ sY = sX) (x : X) :
     topologicalKrullDim (closure ({f x} : Set Y)) ≤
       topologicalKrullDim (closure ({x} : Set X)) := by
   let : Algebra k (Y.residueField (f x)) :=
-    ((Scheme.ΓSpecIso (.of k)).inv ≫ sY.appTop ≫ Y.Γevaluation (f x)).hom.toAlgebra
+    ((AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).inv ≫ sY.appTop ≫ Y.Γevaluation (f x)).hom.toAlgebra
   let : Algebra k (X.residueField x) :=
-    ((Scheme.ΓSpecIso (.of k)).inv ≫ sX.appTop ≫ X.Γevaluation x).hom.toAlgebra
+    ((AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).inv ≫ sX.appTop ≫ X.Γevaluation x).hom.toAlgebra
   rw [topologicalKrullDim_closure_singleton_eq_trdeg k Y sY (f x),
     topologicalKrullDim_closure_singleton_eq_trdeg k X sX x]
   exact WithBot.coe_le_coe.mpr
@@ -102,9 +104,9 @@ theorem topologicalKrullDim_closure_singleton_image_le (k : Type u) [Field k]
 type over a field `k`, with `X` a Noetherian space, and let `A ⊆ X` be closed. Then the closure
 of `f '' A` has dimension at most that of `A`. -/
 @[ega "IV 5.4.2" "partial"]
-theorem topologicalKrullDim_closure_image_le (k : Type u) [Field k] {X Y : Scheme.{u}}
-    (f : X ⟶ Y) (sX : X ⟶ Spec (.of k)) (sY : Y ⟶ Spec (.of k))
-    [LocallyOfFiniteType sX] [LocallyOfFiniteType sY] [NoetherianSpace X]
+theorem topologicalKrullDim_closure_image_le (k : Type u) [Field k] {X Y : AlgebraicGeometry.Scheme.{u}}
+    (f : X ⟶ Y) (sX : X ⟶ AlgebraicGeometry.Spec (.of k)) (sY : Y ⟶ AlgebraicGeometry.Spec (.of k))
+    [AlgebraicGeometry.LocallyOfFiniteType sX] [AlgebraicGeometry.LocallyOfFiniteType sY] [NoetherianSpace X]
     (hf : f ≫ sY = sX) {A : Set X} (hA : IsClosed A) :
     topologicalKrullDim (closure (f.base '' A) : Set Y) ≤ topologicalKrullDim A := by
   classical
@@ -141,9 +143,9 @@ theorem topologicalKrullDim_closure_image_le (k : Type u) [Field k] {X Y : Schem
 type over a field `k` with `X` a Noetherian space. Then the closure of the image of `f` has
 dimension at most that of `X`. -/
 @[ega "IV 5.4.2" "partial"]
-theorem topologicalKrullDim_closure_range_le (k : Type u) [Field k] {X Y : Scheme.{u}}
-    (f : X ⟶ Y) (sX : X ⟶ Spec (.of k)) (sY : Y ⟶ Spec (.of k))
-    [LocallyOfFiniteType sX] [LocallyOfFiniteType sY] [NoetherianSpace X]
+theorem topologicalKrullDim_closure_range_le (k : Type u) [Field k] {X Y : AlgebraicGeometry.Scheme.{u}}
+    (f : X ⟶ Y) (sX : X ⟶ AlgebraicGeometry.Spec (.of k)) (sY : Y ⟶ AlgebraicGeometry.Spec (.of k))
+    [AlgebraicGeometry.LocallyOfFiniteType sX] [AlgebraicGeometry.LocallyOfFiniteType sY] [NoetherianSpace X]
     (hf : f ≫ sY = sX) :
     topologicalKrullDim (closure (Set.range f.base) : Set Y) ≤ topologicalKrullDim X := by
   have h := topologicalKrullDim_closure_image_le k f sX sY hf
@@ -153,3 +155,4 @@ theorem topologicalKrullDim_closure_range_le (k : Type u) [Field k] {X Y : Schem
 end AlgebraicGeometry
 
 end
+end Stacks

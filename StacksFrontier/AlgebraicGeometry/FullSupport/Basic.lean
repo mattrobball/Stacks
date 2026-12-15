@@ -40,7 +40,7 @@ hypothesis is needed.
 
 @[expose] public noncomputable section
 
-open AlgebraicGeometry CategoryTheory SheafOfModules TopologicalSpace
+open AlgebraicGeometry CategoryTheory SheafOfModules _root_.Stacks.AlgebraicGeometry.SheafOfModules TopologicalSpace
 
 universe u
 
@@ -80,7 +80,7 @@ variable {Z : Scheme.{u}}
 
 /-- **Over a nonempty open of an integral scheme, the sections of a submodule of the structure
 sheaf have full support as soon as one of them is nonzero.** -/
-theorem support_sections_eq_univ [IsIntegral Z]
+theorem support_sections_eq_univ [AlgebraicGeometry.IsIntegral Z]
     (N : (SheafOfModules.unit Z.ringCatSheaf).Submodule) (V : Z.Opens) [Nonempty V]
     (m : Γ(N.toSheafOfModules, V)) (hm : m ≠ 0) :
     Module.support Γ(Z, V) Γ(N.toSheafOfModules, V) = Set.univ :=
@@ -88,7 +88,7 @@ theorem support_sections_eq_univ [IsIntegral Z]
     (fun _ h => Subtype.ext h) (fun _ _ => rfl) hm
 
 /-- **A nonzero section over an affine open puts every point of that open in the support.** -/
-theorem mem_supp_of_ne_zero_sections [IsIntegral Z]
+theorem mem_supp_of_ne_zero_sections [AlgebraicGeometry.IsIntegral Z]
     (N : (SheafOfModules.unit Z.ringCatSheaf).Submodule)
     (hq : (N.toSheafOfModules : Z.Modules).IsQuasicoherent)
     (V : Z.affineOpens) {y : Z} (hy : y ∈ V.val)
@@ -102,7 +102,7 @@ theorem mem_supp_of_ne_zero_sections [IsIntegral Z]
   trivial
 
 /-- **An affine open that meets the support is contained in it.** -/
-theorem mem_supp_of_mem_affineOpen [IsIntegral Z]
+theorem mem_supp_of_mem_affineOpen [AlgebraicGeometry.IsIntegral Z]
     (N : (SheafOfModules.unit Z.ringCatSheaf).Submodule)
     (hq : (N.toSheafOfModules : Z.Modules).IsQuasicoherent)
     (V : Z.affineOpens) {x y : Z} (hx : x ∈ V.val) (hy : y ∈ V.val)
@@ -124,13 +124,13 @@ theorem exists_affineOpen_mem (x : Z) : ∃ V : Z.affineOpens, x ∈ V.val := by
   exact ⟨⟨V, hV⟩, hxV⟩
 
 /-- The generic point lies in every affine open of an integral scheme that contains a point. -/
-private theorem genericPoint_mem_of_mem [IsIntegral Z] {V : Z.affineOpens} {x : Z} (hx : x
+private theorem genericPoint_mem_of_mem [AlgebraicGeometry.IsIntegral Z] {V : Z.affineOpens} {x : Z} (hx : x
     ∈ V.val) :
     genericPoint Z ∈ V.val :=
   ((genericPoint_spec Z).mem_open_set_iff V.val.isOpen).mpr ⟨x, Set.mem_univ x, hx⟩
 
 /-- **The generic point lies in the support as soon as the support is nonempty.** -/
-theorem genericPoint_mem_supp_of_nonempty [IsIntegral Z]
+theorem genericPoint_mem_supp_of_nonempty [AlgebraicGeometry.IsIntegral Z]
     (N : (SheafOfModules.unit Z.ringCatSheaf).Submodule)
     (hq : (N.toSheafOfModules : Z.Modules).IsQuasicoherent)
     (hne : (SheafOfModules.supp N.toSheafOfModules).Nonempty) :
@@ -141,7 +141,7 @@ theorem genericPoint_mem_supp_of_nonempty [IsIntegral Z]
 
 /-- **A quasi-coherent submodule of the structure sheaf of an integral scheme with nonempty
 support has full support.** -/
-theorem supp_eq_univ_of_nonempty [IsIntegral Z]
+theorem supp_eq_univ_of_nonempty [AlgebraicGeometry.IsIntegral Z]
     (N : (SheafOfModules.unit Z.ringCatSheaf).Submodule)
     (hq : (N.toSheafOfModules : Z.Modules).IsQuasicoherent)
     (hne : (SheafOfModules.supp N.toSheafOfModules).Nonempty) :
@@ -153,7 +153,7 @@ theorem supp_eq_univ_of_nonempty [IsIntegral Z]
 
 /-- **On an integral scheme the support of a quasi-coherent submodule of the structure sheaf is
 empty or everything.** -/
-theorem supp_eq_empty_or_eq_univ [IsIntegral Z]
+theorem supp_eq_empty_or_eq_univ [AlgebraicGeometry.IsIntegral Z]
     (N : (SheafOfModules.unit Z.ringCatSheaf).Submodule)
     (hq : (N.toSheafOfModules : Z.Modules).IsQuasicoherent) :
     SheafOfModules.supp N.toSheafOfModules = ∅ ∨
@@ -163,7 +163,7 @@ theorem supp_eq_empty_or_eq_univ [IsIntegral Z]
 
 /-- **A nonzero quasi-coherent sheaf of ideals on an integral scheme has full support**: if the
 associated sheaf of modules is not a zero object, its support is the whole space. -/
-theorem supp_eq_univ_of_not_isZero [IsIntegral Z]
+theorem supp_eq_univ_of_not_isZero [AlgebraicGeometry.IsIntegral Z]
     (N : (SheafOfModules.unit Z.ringCatSheaf).Submodule)
     (hq : (N.toSheafOfModules : Z.Modules).IsQuasicoherent)
     (hN : ¬ Limits.IsZero (N.toSheafOfModules : Z.Modules)) :
@@ -173,7 +173,7 @@ theorem supp_eq_univ_of_not_isZero [IsIntegral Z]
 
 /-- **The generic point lies in the support of a nonzero quasi-coherent sheaf of ideals on an
 integral scheme.** -/
-theorem genericPoint_mem_supp_of_not_isZero [IsIntegral Z]
+theorem genericPoint_mem_supp_of_not_isZero [AlgebraicGeometry.IsIntegral Z]
     (N : (SheafOfModules.unit Z.ringCatSheaf).Submodule)
     (hq : (N.toSheafOfModules : Z.Modules).IsQuasicoherent)
     (hN : ¬ Limits.IsZero (N.toSheafOfModules : Z.Modules)) :

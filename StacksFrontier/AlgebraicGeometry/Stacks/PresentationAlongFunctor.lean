@@ -52,8 +52,8 @@ theorem isPresentedByGlobalSections_of_terminal_ofPresieve (I K : Type u)
       ∃ T : Presieve V, Sieve.generate T ∈ J V ∧ ∀ ⦃B : C⦄ (g : B ⟶ V), T g →
         ∃ d : K →₀ R.obj.obj (op B), c.mapRange (R.obj.map g.op).hom (map_zero _) =
           d.sum fun k r ↦ r • (ρ k).mapRange (R.obj.map (ht.from B).op).hom (map_zero _)) :
-    N.IsPresentedByGlobalSections ∧
-      (Finite I → Finite K → N.IsFinitelyPresentedByGlobalSections) := by
+    (IsPresentedByGlobalSections N) ∧
+      (Finite I → Finite K → (IsFinitelyPresentedByGlobalSections N)) := by
   classical
   refine isPresentedByGlobalSections_of_terminal t ht N I K s ρ hρ (fun V x ↦ ?_) (fun V c hc ↦ ?_)
   · obtain ⟨T, hT, hx⟩ := hgen V x
@@ -110,10 +110,10 @@ theorem isPresentedByGlobalSections_pushforward_of_terminal
           c.mapRange (R.obj.map (Fn.map g).op).hom (map_zero _) =
             d.sum fun k r ↦ r • (ρ k).mapRange (R.obj.map (Fn.map (ht.from B)).op).hom
               (map_zero _)) :
-    ((_root_.SheafOfModules.pushforward.{u} (F := Fn) (eqToHom h.symm)).obj
-        M).IsPresentedByGlobalSections ∧
-      (Finite I → Finite K → ((_root_.SheafOfModules.pushforward.{u} (F := Fn)
-        (eqToHom h.symm)).obj M).IsFinitelyPresentedByGlobalSections) := by
+    (IsPresentedByGlobalSections ((_root_.SheafOfModules.pushforward.{u} (F := Fn) (eqToHom h.symm)).obj
+        M)) ∧
+      (Finite I → Finite K → (IsFinitelyPresentedByGlobalSections ((_root_.SheafOfModules.pushforward.{u} (F := Fn)
+        (eqToHom h.symm)).obj M))) := by
   subst h
   exact isPresentedByGlobalSections_of_terminal_ofPresieve t ht
     ((_root_.SheafOfModules.pushforward.{u} (F := Fn) (𝟙 _)).obj M) I K s ρ hρ hgen hrel

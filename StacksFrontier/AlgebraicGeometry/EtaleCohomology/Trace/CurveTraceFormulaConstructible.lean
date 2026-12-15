@@ -35,14 +35,14 @@ All in the namespace `Stacks.EtaleCohomology`:
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits Opposite Topology
-open AlgebraicGeometry AlgebraicGeometry.Scheme Stacks.Frobenius CategoryTheory.FilteredDerived
+open AlgebraicGeometry AlgebraicGeometry.Scheme Stacks.Frobenius _root_.Stacks.CategoryTheory.FilteredDerived
 
 universe u r
 
 namespace Stacks.EtaleCohomology
 
-attribute [local instance] SmallEtale.hasWeakSheafify_over_moduleCat_ring
-  SmallEtale.isRightAdjoint_smallEtalePushforward_moduleCat_ring
+attribute [local instance] AlgebraicGeometry.SmallEtale.hasWeakSheafify_over_moduleCat_ring
+  AlgebraicGeometry.SmallEtale.isRightAdjoint_smallEtalePushforward_moduleCat_ring
 
 /-- Local constancy with finite projective values of a restriction only depends on the étale
 morphism, not on its spelling. -/
@@ -77,19 +77,19 @@ private theorem isFiniteProjectiveLocallyConstant_restriction_opensRange {Λ : T
 /-- **A constructible flat sheaf on a reduced Noetherian scheme is locally constant with finite
 projective values on a dense open**, on Mathlib's small étale site. -/
 theorem exists_dense_isFiniteProjectiveLocallyConstant_of_isConstructibleFlat
-    (B : BigEtaleSite.{u}) (X : B.Scheme) [IsReduced X.obj] [TopologicalSpace.NoetherianSpace X.obj]
+    (B : AlgebraicGeometry.BigEtaleSite.{u}) (X : B.Scheme) [AlgebraicGeometry.IsReduced X.obj] [TopologicalSpace.NoetherianSpace X.obj]
     (Λ : Type r) [Ring Λ] (F : EtaleModules.{u, r} Λ X.obj)
     (hF : IsConstructibleFlatEtaleModule B X Λ F) :
     ∃ O : X.obj.Opens, Dense (O : Set X.obj) ∧
       Stacks.ConstantSheaf.IsFiniteProjectiveLocallyConstant Λ O.toScheme.smallEtaleTopology
         ((etaleModuleRestriction.{u, r} Λ O.ι).obj F) := by
   obtain ⟨O, o, ho, hd, hloc⟩ :=
-    exists_dense_isOpenImmersion_isFiniteProjectiveLocallyConstant B Λ X (ι := Unit)
+    AlgebraicGeometry.exists_dense_isOpenImmersion_isFiniteProjectiveLocallyConstant B Λ X (ι := Unit)
       (fun _ => (etaleModulesToSmallEtale B X Λ).obj F) (fun _ => hF)
   let e := B.inclusion.map o
   have he : Stacks.ConstantSheaf.IsFiniteProjectiveLocallyConstant Λ O.obj.smallEtaleTopology
       ((etaleModuleInverseImage.{u, r} Λ e).obj F) :=
-    (SmallEtale.isFiniteProjectiveLocallyConstant_sheafEquiv_inverse_iff B O Λ _).1
+    (AlgebraicGeometry.SmallEtale.isFiniteProjectiveLocallyConstant_sheafEquiv_inverse_iff B O Λ _).1
       (Stacks.ConstantSheaf.isFiniteProjectiveLocallyConstant_congr _ _
         (etaleModulesToSmallEtalePullbackIso B Λ o F).symm (hloc ()))
   exact ⟨e.opensRange, hd, isFiniteProjectiveLocallyConstant_restriction_opensRange e F he⟩
@@ -98,7 +98,7 @@ theorem exists_dense_isFiniteProjectiveLocallyConstant_of_isConstructibleFlat
 terms locally constant with finite projective values on one dense open**, on Mathlib's small étale
 site. -/
 theorem exists_dense_isFiniteProjectiveLocallyConstant_of_complex
-    (B : BigEtaleSite.{u}) (X : B.Scheme) [IsReduced X.obj] [TopologicalSpace.NoetherianSpace X.obj]
+    (B : AlgebraicGeometry.BigEtaleSite.{u}) (X : B.Scheme) [AlgebraicGeometry.IsReduced X.obj] [TopologicalSpace.NoetherianSpace X.obj]
     (Λ : Type r) [Ring Λ] (C : CochainComplex (EtaleModules.{u, r} Λ X.obj) ℤ) (a b : ℤ)
     (ha : C.IsStrictlyGE a) (hb : C.IsStrictlyLE b)
     (hC : ∀ i, IsConstructibleFlatEtaleModule B X Λ (C.X i)) :
@@ -110,7 +110,7 @@ theorem exists_dense_isFiniteProjectiveLocallyConstant_of_complex
   let e := B.inclusion.map o
   exact ⟨e.opensRange, hd, fun i =>
     isFiniteProjectiveLocallyConstant_restriction_opensRange e (C.X i)
-      ((SmallEtale.isFiniteProjectiveLocallyConstant_sheafEquiv_inverse_iff B O Λ _).1 (hloc i))⟩
+      ((AlgebraicGeometry.SmallEtale.isFiniteProjectiveLocallyConstant_sheafEquiv_inverse_iff B O Λ _).1 (hloc i))⟩
 
 section Standard
 
@@ -126,7 +126,7 @@ the trace formula for `j_! K` on `X̄` follows from the one for `t_! i^{-1} K` o
 of `X'` in `X̄`, `t : X' ⟶ Z̄` being the induced compactification: `K ≅ i_* i^{-1} K` and
 `j_! i_* ≅ ι_* t_!` for the closed immersion `ι : Z̄ ⟶ X̄`. -/
 theorem cohomologicalTraceFormula_extensionByZero_of_surjective_isClosedImmersion
-    {X : Scheme.{u}} (f : X ⟶ Spec (.of k)) [QuasiCompact f] (J : CompactificationOf (Over.mk f))
+    {X : Scheme.{u}} (f : X ⟶ Spec (.of k)) [QuasiCompact f] (J : AlgebraicGeometry.CompactificationOf (Over.mk f))
     {X' : Scheme.{u}} (i : X' ⟶ X) [IsClosedImmersion i] (hi : Function.Surjective i.base)
     (K : CochainComplex.Plus (EtaleModules.{u, 0} Λ X)) (hK : HasPerfectStalks Λ K)
     (hK' : HasPerfectStalks Λ
@@ -194,7 +194,7 @@ private theorem topologicalKrullDim_le_one_of_surjective_isClosedImmersion {X X'
 suffices to prove it for the inverse image `i^{-1} F` and the compactification `J.restrictClosed i`
 of the source. -/
 private theorem cohomologicalTraceFormula_single_of_surjective_isClosedImmersion
-    {X : Scheme.{u}} (f : X ⟶ Spec (.of k)) [QuasiCompact f] (J : CompactificationOf (Over.mk f))
+    {X : Scheme.{u}} (f : X ⟶ Spec (.of k)) [QuasiCompact f] (J : AlgebraicGeometry.CompactificationOf (Over.mk f))
     {X' : Scheme.{u}} (i : X' ⟶ X) [IsClosedImmersion i] (hi : Function.Surjective i.base)
     (F : EtaleModules.{u, 0} Λ X)
     (hFs : HasPerfectStalks Λ
@@ -236,9 +236,9 @@ lying in the big étale site `B`, with a compactification `j : X ⟶ X̄`, and `
 sheaf of `Λ`-modules on Mathlib's small étale site of `X` with perfect stalks. -/
 theorem cohomologicalTraceFormula_extensionByZero_of_curveTraceCore_of_isConstructibleFlat
     [Algebra.IsAlgebraic k kbar] {hΛ : (Nat.card Λ : k) ≠ 0}
-    (hcore : CurveTraceCore Λ k hΛ kbar p q hcard) (B : BigEtaleSite.{u}) (X : B.Scheme)
+    (hcore : CurveTraceCore Λ k hΛ kbar p q hcard) (B : AlgebraicGeometry.BigEtaleSite.{u}) (X : B.Scheme)
     (f : X.obj ⟶ Spec (.of k)) [LocallyOfFiniteType f] [QuasiCompact f] [IsSeparated f]
-    (hdim : topologicalKrullDim X.obj ≤ 1) (J : CompactificationOf (Over.mk f))
+    (hdim : topologicalKrullDim X.obj ≤ 1) (J : AlgebraicGeometry.CompactificationOf (Over.mk f))
     (F : EtaleModules.{u, 0} Λ X.obj) (hF : IsConstructibleFlatEtaleModule B X Λ F)
     (hFs : HasPerfectStalks Λ
       ⟨(CochainComplex.singleFunctor _ 0).obj F, CochainComplex.plus_singleFunctor_obj F⟩) :
@@ -250,8 +250,8 @@ theorem cohomologicalTraceFormula_extensionByZero_of_curveTraceCore_of_isConstru
   let i := (Scheme.IdealSheafData.vanishingIdeal TC).subschemeι
   let X' := (Scheme.IdealSheafData.vanishingIdeal TC).subscheme
   have hi : Function.Surjective i.base :=
-    Set.range_eq_univ.1 (Scheme.IdealSheafData.range_subschemeι_vanishingIdeal TC)
-  let XB : B.Scheme := B.obj X' (Scheme.size_lt_of_isClosedImmersion i X.property)
+    Set.range_eq_univ.1 (AlgebraicGeometry.Scheme.IdealSheafData.range_subschemeι_vanishingIdeal TC)
+  let XB : B.Scheme := B.obj X' (AlgebraicGeometry.Scheme.size_lt_of_isClosedImmersion i X.property)
   let iB : XB ⟶ X := ObjectProperty.homMk i
   have : LocallyOfFiniteType i :=
     ((IsFinite.iff_isIntegralHom_and_locallyOfFiniteType i).mp
@@ -259,7 +259,7 @@ theorem cohomologicalTraceFormula_extensionByZero_of_curveTraceCore_of_isConstru
   have : LocallyOfFiniteType (i ≫ f) := MorphismProperty.comp_mem _ i f ‹_› ‹_›
   have : IsLocallyNoetherian X' := LocallyOfFiniteType.isLocallyNoetherian (i ≫ f)
   have : CompactSpace X' := QuasiCompact.compactSpace_of_compactSpace (i ≫ f)
-  have : IsNoetherian X' := { }
+  have : AlgebraicGeometry.IsNoetherian X' := { }
   obtain ⟨O, hOd, hOl⟩ :=
     exists_dense_isFiniteProjectiveLocallyConstant_of_isConstructibleFlat B XB Λ
       ((etaleModuleInverseImage.{u, 0} Λ i).obj F)
@@ -276,9 +276,9 @@ dimension at most one over `k`, lying in the big étale site `B`, with a compact
 `[a, a + N]`, all of whose terms are constructible flat sheaves of `Λ`-modules. -/
 theorem cohomologicalTraceFormula_extensionByZero_of_curveTraceCore_of_constructibleFlat_complex
     [Algebra.IsAlgebraic k kbar] {hΛ : (Nat.card Λ : k) ≠ 0}
-    (hcore : CurveTraceCore Λ k hΛ kbar p q hcard) (B : BigEtaleSite.{u}) (X : B.Scheme)
+    (hcore : CurveTraceCore Λ k hΛ kbar p q hcard) (B : AlgebraicGeometry.BigEtaleSite.{u}) (X : B.Scheme)
     (f : X.obj ⟶ Spec (.of k)) [LocallyOfFiniteType f] [QuasiCompact f] [IsSeparated f]
-    (hdim : topologicalKrullDim X.obj ≤ 1) (J : CompactificationOf (Over.mk f))
+    (hdim : topologicalKrullDim X.obj ≤ 1) (J : AlgebraicGeometry.CompactificationOf (Over.mk f))
     (K : CochainComplex.Plus (EtaleModules.{u, 0} Λ X.obj)) (hKs : HasPerfectStalks Λ K) (a : ℤ)
     (N : ℕ) (hlo : ∀ n, n < a → IsZero (K.obj.X n)) (hhi : ∀ n, a + N < n → IsZero (K.obj.X n))
     (hK : ∀ n, IsConstructibleFlatEtaleModule B X Λ (K.obj.X n)) :
@@ -289,8 +289,8 @@ theorem cohomologicalTraceFormula_extensionByZero_of_curveTraceCore_of_construct
   let i := (Scheme.IdealSheafData.vanishingIdeal TC).subschemeι
   let X' := (Scheme.IdealSheafData.vanishingIdeal TC).subscheme
   have hi : Function.Surjective i.base :=
-    Set.range_eq_univ.1 (Scheme.IdealSheafData.range_subschemeι_vanishingIdeal TC)
-  let XB : B.Scheme := B.obj X' (Scheme.size_lt_of_isClosedImmersion i X.property)
+    Set.range_eq_univ.1 (AlgebraicGeometry.Scheme.IdealSheafData.range_subschemeι_vanishingIdeal TC)
+  let XB : B.Scheme := B.obj X' (AlgebraicGeometry.Scheme.size_lt_of_isClosedImmersion i X.property)
   let iB : XB ⟶ X := ObjectProperty.homMk i
   have : LocallyOfFiniteType i :=
     ((IsFinite.iff_isIntegralHom_and_locallyOfFiniteType i).mp
@@ -299,7 +299,7 @@ theorem cohomologicalTraceFormula_extensionByZero_of_curveTraceCore_of_construct
   let K' := (etaleModuleInverseImage.{u, 0} Λ i).mapCochainComplexPlus.obj K
   have : IsLocallyNoetherian X' := LocallyOfFiniteType.isLocallyNoetherian (i ≫ f)
   have : CompactSpace X' := QuasiCompact.compactSpace_of_compactSpace (i ≫ f)
-  have : IsNoetherian X' := { }
+  have : AlgebraicGeometry.IsNoetherian X' := { }
   have hlo' : ∀ n, n < a → IsZero (K'.obj.X n) := fun n hn =>
     Functor.map_isZero (etaleModuleInverseImage.{u, 0} Λ i) (hlo n hn)
   have hhi' : ∀ n, a + N < n → IsZero (K'.obj.X n) := fun n hn =>
@@ -324,7 +324,7 @@ theorem cohomologicalTraceFormula_extensionByZero_of_curveTraceCore_of_locallyCo
     [Algebra.IsAlgebraic k kbar] {hΛ : (Nat.card Λ : k) ≠ 0}
     (hcore : CurveTraceCore Λ k hΛ kbar p q hcard) {X : Scheme.{u}}
     (f : X ⟶ Spec (.of k)) [LocallyOfFiniteType f] [QuasiCompact f] [IsSeparated f]
-    (hdim : topologicalKrullDim X ≤ 1) (J : CompactificationOf (Over.mk f))
+    (hdim : topologicalKrullDim X ≤ 1) (J : AlgebraicGeometry.CompactificationOf (Over.mk f))
     (F : EtaleModules.{u, 0} Λ X)
     (hF : Stacks.ConstantSheaf.IsFiniteProjectiveLocallyConstant Λ X.smallEtaleTopology F)
     (hFs : HasPerfectStalks Λ
@@ -337,7 +337,7 @@ theorem cohomologicalTraceFormula_extensionByZero_of_curveTraceCore_of_locallyCo
   let i := (Scheme.IdealSheafData.vanishingIdeal TC).subschemeι
   let X' := (Scheme.IdealSheafData.vanishingIdeal TC).subscheme
   have hi : Function.Surjective i.base :=
-    Set.range_eq_univ.1 (Scheme.IdealSheafData.range_subschemeι_vanishingIdeal TC)
+    Set.range_eq_univ.1 (AlgebraicGeometry.Scheme.IdealSheafData.range_subschemeι_vanishingIdeal TC)
   have hdim' := topologicalKrullDim_le_one_of_surjective_isClosedImmersion i hi hdim
   have : LocallyOfFiniteType i :=
     ((IsFinite.iff_isIntegralHom_and_locallyOfFiniteType i).mp

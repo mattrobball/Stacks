@@ -28,14 +28,16 @@ subcategory).
 * `CochainComplex.KFlatMonoidal.derivedFunctorBraided`
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory Limits MonoidalCategory
+open _root_.CategoryTheory Limits MonoidalCategory
 open CochainComplex.KFlatBifunctor
 
 universe w w' v₁ v₂ u₁ u₂
 
 namespace CochainComplex.KFlatMonoidal
+open scoped _root_.CochainComplex
 
 attribute [local instance] homotopyMonoidal homotopyBraided
 
@@ -70,7 +72,7 @@ variable {A : Type u₁} [Category.{v₁} A] [Abelian A] [MonoidalCategory A]
 /-- `F.mapHomologicalComplex`, braided by the hypothesis `hFβ`. -/
 @[instance_reducible]
 def mapHomologicalComplexBraidedOf : (F.mapHomologicalComplex (ComplexShape.up ℤ)).Braided :=
-  { toMonoidal := Functor.mapHomologicalComplexMonoidal F
+  { toMonoidal := CategoryTheory.Functor.mapHomologicalComplexMonoidal F
     braided := hFβ }
 
 /-! ### The homotopy categories -/
@@ -81,17 +83,17 @@ symmetries of complexes, with the monoidal structure `mapHomotopyCategoryMonoida
 def mapHomotopyCategoryBraided : (F.mapHomotopyCategory (ComplexShape.up ℤ)).Braided :=
   letI := mapHomotopyCategoryLifting F
   letI := mapHomologicalComplexBraidedOf F hFβ
-  (Localization.Monoidal.functorBraidedOfComp
+  (CategoryTheory.Localization.Monoidal.functorBraidedOfComp
     (Localization.Monoidal.toMonoidalCategory (HomotopyCategory.quotient A (ComplexShape.up ℤ))
       (HomologicalComplex.homotopyEquivalences A (ComplexShape.up ℤ))
       (Iso.refl (homotopyUnit A)))
     (HomologicalComplex.homotopyEquivalences A (ComplexShape.up ℤ))
-    F.mapHomotopyCategoryLocalized
+    (CategoryTheory.Functor.mapHomotopyCategoryLocalized F)
     (F.mapHomologicalComplex (ComplexShape.up ℤ) ⋙
       Localization.Monoidal.toMonoidalCategory
         (HomotopyCategory.quotient B (ComplexShape.up ℤ))
         (HomologicalComplex.homotopyEquivalences B (ComplexShape.up ℤ))
-        (Iso.refl (homotopyUnit B))) : F.mapHomotopyCategoryLocalized.Braided)
+        (Iso.refl (homotopyUnit B))) : (CategoryTheory.Functor.mapHomotopyCategoryLocalized F).Braided)
 
 /-- `mapHomotopyCategoryBraided` extends `mapHomotopyCategoryMonoidal`. -/
 lemma mapHomotopyCategoryBraided_toMonoidal :
@@ -101,8 +103,8 @@ lemma mapHomotopyCategoryBraided_toMonoidal :
 /-! ### The K-flat objects -/
 
 variable (hF : ∀ K : CochainComplex A ℤ,
-  _root_.CochainComplex.KFlatBifunctor.KFlat (curriedTensor A) K →
-    _root_.CochainComplex.KFlatBifunctor.KFlat (curriedTensor B)
+  KFlatBifunctor.KFlat (curriedTensor A) K →
+    KFlatBifunctor.KFlat (curriedTensor B)
       ((F.mapHomologicalComplex (ComplexShape.up ℤ)).obj K))
 
 /-- **The restriction of `F.mapHomotopyCategory` to the K-flat objects is braided**, the K-flat
@@ -111,7 +113,7 @@ objects being full braided subcategories on both sides. -/
 def kFlatLiftBraided : (kFlatLift F hF).Braided :=
   letI := mapHomotopyCategoryBraided F hFβ
   { toMonoidal := kFlatLiftMonoidal F hF
-    braided := (ObjectProperty.liftLaxBraided _ _ _).braided }
+    braided := (CategoryTheory.ObjectProperty.liftLaxBraided _ _ _).braided }
 
 /-- `kFlatLiftBraided` extends `kFlatLiftMonoidal`. -/
 lemma kFlatLiftBraided_toMonoidal :
@@ -122,9 +124,9 @@ lemma kFlatLiftBraided_toMonoidal :
 
 variable [HasDerivedCategory.{w} A] [HasDerivedCategory.{w'} B]
   (hresA : ∀ G : CochainComplex A ℤ, ∃ (P : CochainComplex A ℤ) (f : P ⟶ G),
-    _root_.CochainComplex.KFlatBifunctor.KFlat (curriedTensor A) P ∧ QuasiIso f)
+    KFlatBifunctor.KFlat (curriedTensor A) P ∧ QuasiIso f)
   (hresB : ∀ G : CochainComplex B ℤ, ∃ (P : CochainComplex B ℤ) (f : P ⟶ G),
-    _root_.CochainComplex.KFlatBifunctor.KFlat (curriedTensor B) P ∧ QuasiIso f)
+    KFlatBifunctor.KFlat (curriedTensor B) P ∧ QuasiIso f)
   (Φ : DerivedCategory A ⥤ DerivedCategory B)
   (e : kFlatQ (curriedTensor A) ⋙ Φ ≅ kFlatLift F hF ⋙ kFlatQ (curriedTensor B))
 
@@ -139,7 +141,7 @@ def derivedFunctorBraided :
   letI := kFlatQ_isLocalization (curriedTensor B) hresB
   letI := kFlatLiftBraided F hFβ hF
   letI := derivedFunctorLifting F hF hresA hresB Φ e
-  (Localization.Monoidal.functorBraidedOfComp
+  (CategoryTheory.Localization.Monoidal.functorBraidedOfComp
     (Localization.Monoidal.toMonoidalCategory (kFlatQ (curriedTensor A))
       (kFlatQuasiIso (curriedTensor A))
       (Iso.refl ((kFlatQ (curriedTensor A)).obj (𝟙_ _))))
@@ -160,3 +162,4 @@ lemma derivedFunctorBraided_toMonoidal :
 end CochainComplex.KFlatMonoidal
 
 end
+end Stacks

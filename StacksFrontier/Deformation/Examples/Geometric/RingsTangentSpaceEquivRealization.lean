@@ -124,11 +124,12 @@ set-theoretic choice of lifts enters and no datum is extracted from an existence
 * [Stacks Project, Tag 06IB](https://stacks.math.columbia.edu/tag/06IB)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
 universe w
 
-open CategoryTheory TensorProduct TrivSqZeroExt Stacks.Deformation
+open _root_.CategoryTheory _root_.TensorProduct TrivSqZeroExt Stacks.Deformation
 
 namespace Deformation.Examples
 
@@ -443,7 +444,7 @@ include hstr
 /-- The comparison map of Stacks 063Y carries the section back to the identification of the
 kernel. -/
 public lemma tensorSMulHom_realizationTensorSection (x : P ⊗[k] V) :
-    (kerIdeal k V).tensorSMulHom E.B' (realizationTensorSection E x) = kerIncl E x := by
+    (Ideal.tensorSMulHom (kerIdeal k V) E.B' (realizationTensorSection E x)) = kerIncl E x := by
   induction x with
   | tmul p v =>
       rw [realizationTensorSection_tmul, Ideal.tensorSMulHom_tmul]
@@ -483,7 +484,7 @@ public lemma realizationTensorSection_surjective :
 factors as the identification of the kernel composed with the surjective section, so its
 injectivity is that of the identification. -/
 public lemma injective_tensorSMulHom_realization :
-    Function.Injective ((kerIdeal k V).tensorSMulHom E.B') := by
+    Function.Injective ((Ideal.tensorSMulHom (kerIdeal k V) E.B')) := by
   intro z z' h
   obtain ⟨x, rfl⟩ := realizationTensorSection_surjective E hstr z
   obtain ⟨x', rfl⟩ := realizationTensorSection_surjective E hstr z'
@@ -510,8 +511,8 @@ public lemma flat_realization : Module.Flat (TrivSqZeroExt k V) E.B' := by
     IsScalarTower.of_algebraMap_eq fun a ↦ (isFirstOrderReduction_toRed E hstr a).symm
   have := flat_quotKerIdeal_target (k := k) (V := V) (P := P)
   have hsurj : Function.Surjective (algebraMap E.B' P) := toRed_surjective E
-  refine ((((kerIdeal k V).bijective_tensorSMulHomToKer_iff E.B' P (kerIdeal_sq k V) hsurj
-    inferInstance).1 ⟨?_, ?_⟩).1)
+  refine ((((Ideal.bijective_tensorSMulHomToKer_iff (kerIdeal k V) E.B' P (kerIdeal_sq k V) hsurj
+    inferInstance)).1 ⟨?_, ?_⟩).1)
   · intro z z' h
     exact injective_tensorSMulHom_realization E hstr (congrArg Subtype.val h)
   · intro y
@@ -753,3 +754,4 @@ end Realization
 end Deformation.Examples
 
 end
+end Stacks

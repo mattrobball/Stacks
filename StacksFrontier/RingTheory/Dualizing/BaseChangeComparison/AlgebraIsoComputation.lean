@@ -73,9 +73,10 @@ Stacks 0E2A, not a statement of it.
 * [Stacks Project, Tag 065Z](https://stacks.math.columbia.edu/tag/065Z)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Functor
+open _root_.CategoryTheory _root_.CategoryTheory.Functor
 open scoped ChangeOfRings
 
 attribute [local instance] HasDerivedCategory.standard
@@ -338,3 +339,4 @@ theorem derivedBaseChangeAlgebraIso_hom_eq_single :
 end Dualizing
 
 end
+end Stacks

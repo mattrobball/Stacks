@@ -31,13 +31,15 @@ of the two cycles dies at some later level, where `z` becomes a boundary.
   functors.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory CategoryTheory.Limits
 
 universe w v u
 
 namespace HomologicalComplex
+open scoped _root_.HomologicalComplex
 
 variable {ι : Type*} [Preorder ι] [IsDirected ι (· ≤ ·)] [Nonempty ι]
 
@@ -62,7 +64,7 @@ theorem exists_homologyMap_eq_zero_of_isZero_homology
     (hker : ∀ (n : ℕ) (k : ι) (x : (K k).X n), (τ k).f n x = 0 →
       ∃ (l : ι) (h : k ≤ l), (ρ h).f n x = 0)
     (j : ℕ) (hL : IsZero (L.homology j)) (ξ : K₀.homology j) :
-    ∃ l : ι, homologyMap (σ l) j ξ = 0 := by
+    ∃ l : ι, HomologicalComplex.homologyMap (σ l) j ξ = 0 := by
   let p := (ComplexShape.up ℕ).prev j
   -- exactness of `X^{j-1} → Z^j → H^j`
   have hex : ∀ M : CochainComplex AddCommGrpCat.{w} ℕ,
@@ -70,7 +72,7 @@ theorem exists_homologyMap_eq_zero_of_isZero_homology
     fun M => ShortComplex.exact_of_g_is_cokernel _ (M.homologyIsCokernel p j rfl)
   obtain ⟨z, rfl⟩ := (AddCommGrpCat.epi_iff_surjective (K₀.homologyπ j)).1 inferInstance ξ
   let k₀ : ι := Classical.arbitrary ι
-  let yL := cyclesMap (σ k₀ ≫ τ k₀) j z
+  let yL := HomologicalComplex.cyclesMap (σ k₀ ≫ τ k₀) j z
   have hyL : L.homologyπ j yL = 0 := (AddCommGrpCat.subsingleton_of_isZero hL).elim _ _
   obtain ⟨w', hw'⟩ := (ShortComplex.ab_exact_iff _).1 (hex L) yL hyL
   obtain ⟨k₁, w₁, hw₁⟩ := hsurj p w'
@@ -82,7 +84,7 @@ theorem exists_homologyMap_eq_zero_of_isZero_homology
     rw [← hσρ hk₀m, Category.assoc, hρτ]
   have he : (τ m).f j e = 0 := by
     have h1 : (τ m).f j ((σ m).f j z₂) = L.iCycles j yL := by
-      have := ConcreteCategory.congr_hom (cyclesMap_i (σ k₀ ≫ τ k₀) j) z
+      have := ConcreteCategory.congr_hom (HomologicalComplex.cyclesMap_i (σ k₀ ≫ τ k₀) j) z
       simp only [ConcreteCategory.comp_apply] at this
       rw [this, ← hστ]
       rfl
@@ -99,9 +101,9 @@ theorem exists_homologyMap_eq_zero_of_isZero_homology
   obtain ⟨l, hml, hl⟩ := hker j m e he
   refine ⟨l, ?_⟩
   -- at the level `l` the cycle `z` is a boundary
-  have hbd : cyclesMap (σ l) j z = (K l).toCycles p j ((ρ hml).f p ((ρ hk₁m).f p w₁)) := by
+  have hbd : HomologicalComplex.cyclesMap (σ l) j z = (K l).toCycles p j ((ρ hml).f p ((ρ hk₁m).f p w₁)) := by
     apply (AddCommGrpCat.mono_iff_injective ((K l).iCycles j)).1 inferInstance
-    have h1 := ConcreteCategory.congr_hom (cyclesMap_i (σ l) j) z
+    have h1 := ConcreteCategory.congr_hom (HomologicalComplex.cyclesMap_i (σ l) j) z
     have h2 := ConcreteCategory.congr_hom ((K l).toCycles_i p j) ((ρ hml).f p ((ρ hk₁m).f p w₁))
     simp only [ConcreteCategory.comp_apply] at h1 h2
     rw [h1, h2]
@@ -111,7 +113,7 @@ theorem exists_homologyMap_eq_zero_of_isZero_homology
       rfl
     rw [hl] at h3
     exact (sub_eq_zero.1 h3.symm)
-  have := ConcreteCategory.congr_hom (homologyπ_naturality (σ l) j) z
+  have := ConcreteCategory.congr_hom (HomologicalComplex.homologyπ_naturality (σ l) j) z
   simp only [ConcreteCategory.comp_apply] at this
   rw [this, hbd]
   have h0 := ConcreteCategory.congr_hom ((K l).toCycles_comp_homologyπ p j)
@@ -156,10 +158,10 @@ theorem exists_rightDerived_app_eq_zero_of_isZero
     (fun h => by rw [← NatTrans.comp_app, ← NatTrans.mapHomologicalComplex_comp, hρθ])
     (fun n y => hsurj (P.cocomplex.X n) y)
     (fun n k x hx => hker (P.cocomplex.X n) k x hx)
-    i (hF.of_iso (P.isoRightDerivedObj' Ψ i).symm) ((P.isoRightDerivedObj' Φ₀ i).hom ξ)
+    i (hF.of_iso ((InjectiveResolution.isoRightDerivedObj' P Ψ i)).symm) (((InjectiveResolution.isoRightDerivedObj' P Φ₀ i)).hom ξ)
   refine ⟨l, ?_⟩
   have h := homologyMap_comp_isoRightDerivedObj'_inv (s l) P i
-  have h' := congrArg (fun φ => (ConcreteCategory.hom φ) ((P.isoRightDerivedObj' Φ₀ i).hom ξ)) h
+  have h' := congrArg (fun φ => (ConcreteCategory.hom φ) (((InjectiveResolution.isoRightDerivedObj' P Φ₀ i)).hom ξ)) h
   dsimp only at h'
   rw [ConcreteCategory.comp_apply, hl, map_zero, ConcreteCategory.comp_apply,
     Iso.hom_inv_id_apply] at h'
@@ -168,3 +170,4 @@ theorem exists_rightDerived_app_eq_zero_of_isZero
 end CategoryTheory
 
 end
+end Stacks

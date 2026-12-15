@@ -63,6 +63,7 @@ in a private helper (and directly in the definition);
 case in which the open immersion is the inclusion `Uo.ι` of an open subscheme.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits
@@ -70,53 +71,55 @@ open CategoryTheory CategoryTheory.Limits
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
-variable {W X Y Z : Scheme.{u}} {f' : W ⟶ X} {i' : W ⟶ Y} {i : X ⟶ Z} {f : Y ⟶ Z}
+variable {W X Y Z : AlgebraicGeometry.Scheme.{u}} {f' : W ⟶ X} {i' : W ⟶ Y} {i : X ⟶ Z} {f : Y ⟶ Z}
 
 /-- The base change `i'` of an open immersion `i` along any morphism is an open immersion. -/
-private theorem isOpenImmersion_of_isPullback_aux [IsOpenImmersion i] (h : IsPullback f' i' i f) :
-    IsOpenImmersion i' :=
-  MorphismProperty.IsStableUnderBaseChange.of_isPullback (P := @IsOpenImmersion) h inferInstance
+private theorem isOpenImmersion_of_isPullback_aux [AlgebraicGeometry.IsOpenImmersion i] (h : IsPullback f' i' i f) :
+    AlgebraicGeometry.IsOpenImmersion i' :=
+  MorphismProperty.IsStableUnderBaseChange.of_isPullback (P := @AlgebraicGeometry.IsOpenImmersion) h inferInstance
 
 /-- The image of the base change of an open immersion is the inverse image of its image, read as
 an equality of ranges of the underlying continuous maps. This is
 `AlgebraicGeometry.preimage_opensRange_of_isPullback` in the shape
 `AlgebraicGeometry.IsOpenImmersion.isoOfRangeEq` consumes. -/
-theorem range_base_eq_of_isPullback [IsOpenImmersion i] (h : IsPullback f' i' i f) :
+theorem range_base_eq_of_isPullback [AlgebraicGeometry.IsOpenImmersion i] (h : IsPullback f' i' i f) :
     Set.range i'.base = Set.range (f ⁻¹ᵁ i.opensRange).ι.base := by
   have := isOpenImmersion_of_isPullback_aux h
-  rw [← Scheme.Hom.coe_opensRange, ← Scheme.Hom.coe_opensRange, Scheme.Opens.opensRange_ι,
+  rw [← AlgebraicGeometry.Scheme.Hom.coe_opensRange, ← AlgebraicGeometry.Scheme.Hom.coe_opensRange, AlgebraicGeometry.Scheme.Opens.opensRange_ι,
     preimage_opensRange_of_isPullback h.flip]
 
 /-- **The apex of a cartesian square one of whose legs is an open immersion is the preimage open
 subscheme.** In the square above, `W` is isomorphic to the open subscheme `f ⁻¹ᵁ i.opensRange` of
 `Y`; `AlgebraicGeometry.isoPreimageOpensRange_of_isPullback_hom_ι` says the isomorphism is
 compatible with the two morphisms to `Y`. -/
-noncomputable def isoPreimageOpensRange_of_isPullback [IsOpenImmersion i]
+noncomputable def isoPreimageOpensRange_of_isPullback [AlgebraicGeometry.IsOpenImmersion i]
     (h : IsPullback f' i' i f) : W ≅ (f ⁻¹ᵁ i.opensRange).toScheme :=
-  haveI := MorphismProperty.IsStableUnderBaseChange.of_isPullback (P := @IsOpenImmersion) h
+  haveI := MorphismProperty.IsStableUnderBaseChange.of_isPullback (P := @AlgebraicGeometry.IsOpenImmersion) h
     inferInstance
-  IsOpenImmersion.isoOfRangeEq i' (f ⁻¹ᵁ i.opensRange).ι (range_base_eq_of_isPullback h)
+  AlgebraicGeometry.IsOpenImmersion.isoOfRangeEq i' (f ⁻¹ᵁ i.opensRange).ι (range_base_eq_of_isPullback h)
 
 /-- **The identification of the apex with the preimage open subscheme is compatible with the two
 morphisms to `Y`.** -/
 @[reassoc (attr := simp)]
-lemma isoPreimageOpensRange_of_isPullback_hom_ι [IsOpenImmersion i]
+lemma isoPreimageOpensRange_of_isPullback_hom_ι [AlgebraicGeometry.IsOpenImmersion i]
     (h : IsPullback f' i' i f) :
     (isoPreimageOpensRange_of_isPullback h).hom ≫ (f ⁻¹ᵁ i.opensRange).ι = i' :=
   have := isOpenImmersion_of_isPullback_aux h
-  IsOpenImmersion.isoOfRangeEq_hom_fac i' (f ⁻¹ᵁ i.opensRange).ι
+  AlgebraicGeometry.IsOpenImmersion.isoOfRangeEq_hom_fac i' (f ⁻¹ᵁ i.opensRange).ι
     (range_base_eq_of_isPullback h)
 
 /-- The inverse form of the previous compatibility. -/
 @[reassoc (attr := simp)]
-lemma isoPreimageOpensRange_of_isPullback_inv_comp [IsOpenImmersion i]
+lemma isoPreimageOpensRange_of_isPullback_inv_comp [AlgebraicGeometry.IsOpenImmersion i]
     (h : IsPullback f' i' i f) :
     (isoPreimageOpensRange_of_isPullback h).inv ≫ i' = (f ⁻¹ᵁ i.opensRange).ι :=
   have := isOpenImmersion_of_isPullback_aux h
-  IsOpenImmersion.isoOfRangeEq_inv_fac i' (f ⁻¹ᵁ i.opensRange).ι
+  AlgebraicGeometry.IsOpenImmersion.isoOfRangeEq_inv_fac i' (f ⁻¹ᵁ i.opensRange).ι
     (range_base_eq_of_isPullback h)
 
 end AlgebraicGeometry
 
 end
+end Stacks

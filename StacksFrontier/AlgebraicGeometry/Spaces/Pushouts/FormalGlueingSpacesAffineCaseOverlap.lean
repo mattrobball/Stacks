@@ -42,19 +42,21 @@ Stacks 03LU is only ever applied to sections whose type is the iterated direct i
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- Every algebraic space has a surjective étale scheme chart. -/
 theorem exists_surjective_chart (Y : AlgebraicSpaces B S hS) :
     ∃ V : SmallEtale B S hS Y.obj,
       (MorphismProperty.presheaf (MorphismProperty.inverseImage
-        (@AlgebraicGeometry.Surjective.{u} : MorphismProperty Scheme.{u})
+        (@AlgebraicGeometry.Surjective.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
         (BigFppfOver.toScheme B S hS))) V.obj.hom := by
   obtain ⟨V₀, q, hqS, hqE⟩ := Y.property.exists_atlas
   exact ⟨⟨CostructuredArrow.mk q, hqE⟩, hqS⟩
@@ -64,13 +66,13 @@ theorem exists_surjective_chart (Y : AlgebraicSpaces B S hS) :
 theorem exists_surjective_chart_over {Y' Y : AlgebraicSpaces B S hS} (g : Y' ⟶ Y)
     (V : SmallEtale B S hS Y.obj)
     (hV : (MorphismProperty.presheaf (MorphismProperty.inverseImage
-      (@AlgebraicGeometry.Surjective.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.Surjective.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS))) V.obj.hom) :
     ∃ (U' : SmallEtale B S hS Y'.obj)
       (d : (SmallEtale.toOver B S hS Y'.obj).obj U' ⟶ (SmallEtale.toOver B S hS Y.obj).obj V),
       U'.obj.hom ≫ g.hom = yoneda.map d ≫ V.obj.hom ∧
       (MorphismProperty.presheaf (MorphismProperty.inverseImage
-        (@AlgebraicGeometry.Surjective.{u} : MorphismProperty Scheme.{u})
+        (@AlgebraicGeometry.Surjective.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
         (BigFppfOver.toScheme B S hS))) U'.obj.hom := by
   obtain ⟨U₀, p, α, hcomm, hpS, hpE⟩ :=
     exists_surjective_etale_presentation_lift B S hS Y'.property Y.property g.hom V.obj.left
@@ -545,8 +547,9 @@ theorem pushforwardUnitGlobal_baseChange_unit_sections {X Y X' Y' Z : AlgebraicS
 end AlgebraicGeometry.Space
 
 namespace AlgebraicGeometry.Space.FormalGlueingSituation
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
     (D : FormalGlueingSituation B S hS)
 
 /-- The second canonical map of Stacks 0AEX at a triple, as a composite of two morphisms. -/
@@ -721,3 +724,4 @@ theorem overlapReading_restrictionOverlapMap (t : D.moduleGlueingComma)
         (modulePullback B S hS D.openImmersionOver)) t eL _ hγ x
 
 end AlgebraicGeometry.Space.FormalGlueingSituation
+end Stacks

@@ -94,7 +94,7 @@ namespace MorphismOfTopoi
 universe v v' u u'
 
 variable {E : Type u} [Category.{v} E] {D : Type u'} [Category.{v'} D]
-  (f : MorphismOfTopoi E D) (G : D) [HasPullbacks D]
+  (f : Stacks.MorphismOfTopoi E D) (G : D) [HasPullbacks D]
   [CartesianMonoidalCategory E] [CartesianMonoidalCategory D]
 
 /-- **Stacks 04H1's inverse-image square, undone and followed by the projection to the first
@@ -104,7 +104,7 @@ The component of `MorphismOfTopoi.inverseImageCompToOverIso` at `Z` is, on under
 product comparison `f⁻¹Z ⊗ f⁻¹G ≅ f⁻¹(Z ⊗ G)`, so this is
 `CategoryTheory.Functor.Monoidal.μ_fst` for the monoidal structure that the left exactness of
 `f⁻¹` supplies. -/
-theorem left_inverseImageCompToOverIso_inv_app_comp_fst (Z : D) :
+theorem _root_.Stacks.MorphismOfTopoi.left_inverseImageCompToOverIso_inv_app_comp_fst (Z : D) :
     ((f.inverseImageCompToOverIso G).inv.app Z).left ≫
         fst (f.inverseImage.obj Z) (f.inverseImage.obj G) =
       f.inverseImage.map (fst Z G) := by
@@ -125,7 +125,7 @@ The proof applies the common left adjoint `Over.forget G ⋙ f⁻¹` of the two 
 left and the adjunct along `(f')⁻¹ ⊣ f'_*` on the right, leaving
 `left_inverseImageCompToOverIso_inv_app_comp_fst` on one side and the naturality of the counit of
 `CategoryTheory.forgetAdjToOver` on the other. -/
-theorem homEquiv_inverseImageCompToOverIso_inv_app_comp (Z : D) :
+theorem _root_.Stacks.MorphismOfTopoi.homEquiv_inverseImageCompToOverIso_inv_app_comp (Z : D) :
     ((f.over G).adj.homEquiv ((toOver G).obj Z)
           ((toOver (f.inverseImage.obj G)).obj (f.inverseImage.obj Z)))
         ((f.inverseImageCompToOverIso G).inv.app Z) ≫
@@ -135,7 +135,7 @@ theorem homEquiv_inverseImageCompToOverIso_inv_app_comp (Z : D) :
         ((f.over G).inverseImage.obj ((toOver G).obj Z)) (f.inverseImage.obj Z)).symm
         ((f.inverseImageCompToOverIso G).inv.app Z) = f.inverseImage.map (fst Z G) := by
     rw [forgetAdjToOver.homEquiv_symm]
-    exact left_inverseImageCompToOverIso_inv_app_comp_fst f G Z
+    exact Stacks.MorphismOfTopoi.left_inverseImageCompToOverIso_inv_app_comp_fst f G Z
   have hR : (f.adj.homEquiv ((Over.forget G).obj ((toOver G).obj Z)) (f.inverseImage.obj Z)).symm
         (((forgetAdjToOver G).homEquiv ((toOver G).obj Z)
           (f.pushforward.obj (f.inverseImage.obj Z))).symm ((toOver G).map (f.adj.unit.app Z))) =

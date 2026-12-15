@@ -419,7 +419,7 @@ end Stacks.OnePointRingedSpace
 
 namespace Stacks.RingedSpace
 
-open AlgebraicGeometry TopologicalSpace
+open _root_.AlgebraicGeometry TopologicalSpace
 
 /-- **Clause 3 of Stacks Tag 0B8M, with the commutative algebra as a hypothesis.** If some
 commutative ring carries an invertible module that is not free, then there is a ringed space with

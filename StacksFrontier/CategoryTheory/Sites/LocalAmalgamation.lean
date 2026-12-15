@@ -37,6 +37,7 @@ proved first, and then gluing is checked locally for the coarse topology.
 * [Stacks Project, Tag 00Z9](https://stacks.math.columbia.edu/tag/00Z9)
 -/
 
+namespace Stacks
 @[expose] public section
 
 open CategoryTheory Opposite
@@ -44,18 +45,19 @@ open CategoryTheory Opposite
 universe w v u
 
 namespace CategoryTheory.Presieve.FamilyOfElements
+open scoped _root_.CategoryTheory.Presieve _root_.CategoryTheory.Presieve.FamilyOfElements
 
 variable {C : Type u} [Category.{v} C] {P : Cᵒᵖ ⥤ Type w} {X : C} {R : Sieve X}
 
 /-- The value of a family of elements at an arrow only depends on the arrow. -/
-lemma congr_arrow (x : FamilyOfElements P R.arrows) {Y : C} {f f' : Y ⟶ X} (e : f = f')
+lemma congr_arrow (x : Presieve.FamilyOfElements P R.arrows) {Y : C} {f f' : Y ⟶ X} (e : f = f')
     (hf : R f) (hf' : R f') : x f hf = x f' hf' := by
   subst e
   rfl
 
 /-- The sieve of arrows `h : Y ⟶ X` over which the family `x` has an amalgamation: a section of
 `P` over `Y` restricting to `x (g ≫ h)` along every `g` with `g ≫ h` in `R`. -/
-def amalgamationSieve (x : FamilyOfElements P R.arrows) : Sieve X where
+def amalgamationSieve (x : Presieve.FamilyOfElements P R.arrows) : Sieve X where
   arrows Y h := ∃ y : P.obj (op Y), ∀ ⦃Z : C⦄ (g : Z ⟶ Y) (hg : R (g ≫ h)),
     P.map g.op y = x (g ≫ h) hg
   downward_closed := by
@@ -67,8 +69,8 @@ def amalgamationSieve (x : FamilyOfElements P R.arrows) : Sieve X where
 
 /-- The sieve attached to a pulled back family contains the pullback of the sieve attached to the
 family. -/
-lemma amalgamationSieve_pullback (x : FamilyOfElements P R.arrows) {Y : C} (f : Y ⟶ X) :
-    (x.pullback f).amalgamationSieve ≤ x.amalgamationSieve.pullback f := by
+lemma amalgamationSieve_pullback (x : Presieve.FamilyOfElements P R.arrows) {Y : C} (f : Y ⟶ X) :
+    (Presieve.FamilyOfElements.amalgamationSieve (x.pullback f)) ≤ (Presieve.FamilyOfElements.amalgamationSieve x).pullback f := by
   rintro W h ⟨y, hy⟩
   refine ⟨y, fun Z g hg ↦ ?_⟩
   rw [hy g (by simpa only [Sieve.pullback_apply, Category.assoc] using hg)]
@@ -80,17 +82,17 @@ amalgamation. -/
 theorem exists_isAmalgamation_of_amalgamationSieve_mem (J : GrothendieckTopology C)
     (hP : Presieve.IsSheaf J P)
     (hsep : ∀ ⦃Y : C⦄ (f : Y ⟶ X), Presieve.IsSeparatedFor P (R.pullback f).arrows)
-    (x : FamilyOfElements P R.arrows) (hx : x.Compatible) (hA : x.amalgamationSieve ∈ J X) :
+    (x : Presieve.FamilyOfElements P R.arrows) (hx : x.Compatible) (hA : (Presieve.FamilyOfElements.amalgamationSieve x) ∈ J X) :
     ∃ t, x.IsAmalgamation t := by
-  let A := x.amalgamationSieve
+  let A := (Presieve.FamilyOfElements.amalgamationSieve x)
   have huniq : ∀ ⦃Y : C⦄ (h : Y ⟶ X) (y y' : P.obj (op Y)),
       (∀ ⦃Z : C⦄ (g : Z ⟶ Y) (hg : R (g ≫ h)), P.map g.op y = x (g ≫ h) hg) →
       (∀ ⦃Z : C⦄ (g : Z ⟶ Y) (hg : R (g ≫ h)), P.map g.op y' = x (g ≫ h) hg) → y = y' :=
     fun Y h y y' hy hy' ↦ hsep h (x.pullback h) y y' hy hy'
   choose y hy using fun (Y : C) (h : Y ⟶ X) (hh : A.arrows h) ↦ hh
-  let yF : FamilyOfElements P A.arrows := fun Y h hh ↦ y Y h hh
+  let yF : Presieve.FamilyOfElements P A.arrows := fun Y h hh ↦ y Y h hh
   have hycomp : yF.Compatible := by
-    rw [compatible_iff_sieveCompatible]
+    rw [Presieve.compatible_iff_sieveCompatible]
     intro Y W h k hh
     refine (huniq (k ≫ h) _ _ (fun Z g hg ↦ ?_) (hy _ _ _)).symm
     rw [← Functor.map_comp_apply, ← op_comp,
@@ -111,7 +113,7 @@ theorem exists_isAmalgamation_of_amalgamationSieve_mem (J : GrothendieckTopology
 
 /-- A sieve is covering as soon as its pullback along every member of a family generating a
 covering sieve is covering. -/
-theorem _root_.CategoryTheory.GrothendieckTopology.mem_of_pullback_mem_of_generate
+theorem _root_.Stacks.CategoryTheory.GrothendieckTopology.mem_of_pullback_mem_of_generate
     {C : Type u} [Category.{v} C] (J : GrothendieckTopology C) {X : C} {R : Presieve X}
     (hR : Sieve.generate R ∈ J X) (D : Sieve X)
     (h : ∀ ⦃Y : C⦄ (f : Y ⟶ X), R f → D.pullback f ∈ J Y) : D ∈ J X := by
@@ -123,3 +125,4 @@ theorem _root_.CategoryTheory.GrothendieckTopology.mem_of_pullback_mem_of_genera
 end CategoryTheory.Presieve.FamilyOfElements
 
 end
+end Stacks

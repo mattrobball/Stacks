@@ -63,9 +63,10 @@ identification of the special fibre is surjective on points
 * [Stacks Project, Tag 0DY7](https://stacks.math.columbia.edu/tag/0DY7)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits TopologicalSpace
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.TopologicalSpace
 
 universe u
 
@@ -281,7 +282,7 @@ of the special fibre provide.
 **No `@[stacks 0E3X]` attribute**: the tag asserts that the functor is an equivalence, and
 essential surjectivity is not proved here. -/
 theorem schemeMorphismSourceForgetful_exists_lift_of_isHomLift_id
-    (h0 : IsIso (C := Y.Modules) (Scheme.Modules.unitToPushforwardUnit f))
+    (h0 : IsIso (C := Y.Modules) (AlgebraicGeometry.Scheme.Modules.unitToPushforwardUnit f))
     (hR : IsZero (((Scheme.Modules.pushforward f).rightDerived 1).obj
       (SheafOfModules.unit X.ringCatSheaf)))
     (R Q : schemeMorphismDeformationCategory f pX pY hf)
@@ -330,19 +331,19 @@ theorem schemeMorphismSourceForgetful_exists_lift_of_isHomLift_id
   -- the comparisons of structure sheaves are invertible
   have hu : ∀ D : schemeMorphismDeformationCategory f pX pY hf,
       IsIso (C := D.left.target.Modules)
-        (Scheme.Modules.unitToPushforwardUnit D.left.morphism) :=
+        (AlgebraicGeometry.Scheme.Modules.unitToPushforwardUnit D.left.morphism) :=
     isIso_unitToPushforwardUnit_of_deformation f pX pY hf h0 hR
   have hc : ∀ D : schemeMorphismDeformationCategory f pX pY hf, IsIso D.left.morphism.c := fun D =>
-    Scheme.isIso_c_of_isIso_app _ (Scheme.isIso_app_of_isIso_unitToPushforwardUnit _ (hu D))
+    AlgebraicGeometry.Scheme.isIso_c_of_isIso_app _ (AlgebraicGeometry.Scheme.isIso_app_of_isIso_unitToPushforwardUnit _ (hu D))
   have := hc Q
   have := hc R
   have htc : IsIso t.c := PresheafedSpace.c_isIso_of_iso t.toPshHom
   have huc : IsIso (t ≫ R.left.morphism).c := inferInstanceAs (IsIso (R.left.morphism.c ≫
     (TopCat.Presheaf.pushforward CommRingCat.{u} R.left.morphism.base).map t.c))
   -- the two target families have the same underlying space
-  have e1 : f.base ≫ qt.base = qs.base ≫ Q.left.morphism.base := Scheme.Hom.congr_base hQsq
-  have e2 : f.base ≫ rt.base = rs.base ≫ R.left.morphism.base := Scheme.Hom.congr_base hRsq
-  have e3 : qs.base ≫ t.base = rs.base := Scheme.Hom.congr_base htsc
+  have e1 : f.base ≫ qt.base = qs.base ≫ Q.left.morphism.base := AlgebraicGeometry.Scheme.Hom.congr_base hQsq
+  have e2 : f.base ≫ rt.base = rs.base ≫ R.left.morphism.base := AlgebraicGeometry.Scheme.Hom.congr_base hRsq
+  have e3 : qs.base ≫ t.base = rs.base := AlgebraicGeometry.Scheme.Hom.congr_base htsc
   have hsq : Q.left.morphism.base ≫ (inv qt.base ≫ rt.base) = (t ≫ R.left.morphism).base := by
     rw [← cancel_epi qs.base, ← Category.assoc, ← e1, Scheme.Hom.comp_base, reassoc_of% e3, ← e2]
     simp
@@ -351,14 +352,14 @@ theorem schemeMorphismSourceForgetful_exists_lift_of_isHomLift_id
       ∃ φ : Q.left.target ⟶ R.left.target, IsIso φ ∧
         φ.base = inv qt.base ≫ rt.base ∧
         Q.left.morphism ≫ φ = t ≫ R.left.morphism :=
-    ⟨(Scheme.isoOfPushforwardStructureSheaf Q.left.morphism (t ≫ R.left.morphism)
+    ⟨(AlgebraicGeometry.Scheme.isoOfPushforwardStructureSheaf Q.left.morphism (t ≫ R.left.morphism)
         (inv qt.base ≫ rt.base) hsq).hom, inferInstance,
-      Scheme.isoOfPushforwardStructureSheaf_hom_base _ _ _ hsq,
-      Scheme.comp_isoOfPushforwardStructureSheaf_hom _ _ _ hsq⟩
+      AlgebraicGeometry.Scheme.isoOfPushforwardStructureSheaf_hom_base _ _ _ hsq,
+      AlgebraicGeometry.Scheme.comp_isoOfPushforwardStructureSheaf_hom _ _ _ hsq⟩
   have := hφiso
   -- compatibility with the identifications of the special fibre
   have hspecial : qt ≫ φ = rt := by
-    refine Scheme.Hom.eq_of_comp_eq_of_mono_app f
+    refine AlgebraicGeometry.Scheme.Hom.eq_of_comp_eq_of_mono_app f
       (fun W => mono_app_of_isIso_unitToPushforwardUnit f h0 W) ?_ ?_
     · rw [Scheme.Hom.comp_base, hφbase]
       simp
@@ -371,7 +372,7 @@ theorem schemeMorphismSourceForgetful_exists_lift_of_isHomLift_id
       ((isTerminal_residueFieldBase (Λ := Λ) (k := k)).hom_ext R.hom.base (b ≫ Q.hom.base))).trans
         (congrArg (pY ≫ ·) (baseSpecMap_comp b Q.hom.base))
   have htb : φ ≫ R.left.targetToBase = Q.left.targetToBase ≫ baseSpecMap b := by
-    refine Scheme.Hom.eq_of_comp_eq_of_mono_app Q.left.morphism
+    refine AlgebraicGeometry.Scheme.Hom.eq_of_comp_eq_of_mono_app Q.left.morphism
       (fun W => mono_app_of_isIso_unitToPushforwardUnit Q.left.morphism (hu Q) W) ?_ ?_
     · refine TopCat.hom_ext (ContinuousMap.ext fun y => ?_)
       obtain ⟨z, rfl⟩ := hqtsurj y
@@ -400,7 +401,7 @@ fullness to the arrows lying over an identity of `𝒞_Λ`, which
 **No `@[stacks 0E3X]` attribute**: the tag asserts that the functor is an equivalence, and
 essential surjectivity is not proved here. -/
 theorem schemeMorphismSourceForgetful_full_of_specialFibre
-    (h0 : IsIso (C := Y.Modules) (Scheme.Modules.unitToPushforwardUnit f))
+    (h0 : IsIso (C := Y.Modules) (AlgebraicGeometry.Scheme.Modules.unitToPushforwardUnit f))
     (hR : IsZero (((Scheme.Modules.pushforward f).rightDerived 1).obj
       (SheafOfModules.unit X.ringCatSheaf))) :
     (schemeMorphismSourceForgetful f pX pY hf).Full :=
@@ -411,3 +412,4 @@ theorem schemeMorphismSourceForgetful_full_of_specialFibre
 end Deformation.Examples
 
 end
+end Stacks

@@ -95,7 +95,7 @@ variable {C : Type u} [SmallCategory C] (J : GrothendieckTopology C)
 K-injective resolutions the derived construction runs on. -/
 instance isGrothendieckAbelian_sheaf :
     IsGrothendieckAbelian.{u} (Sheaf J AddCommGrpCat.{u}) :=
-  Sheaf.isGrothendieckAbelian_of_small J AddCommGrpCat.{u}
+  CategoryTheory.Sheaf.isGrothendieckAbelian_of_small J AddCommGrpCat.{u}
 
 omit [HasWeakSheafify J (Type u)] in
 /-- Every complex of abelian sheaves on a small site admits a K-injective resolution whose

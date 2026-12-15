@@ -60,10 +60,11 @@ a functional.
 * [Stacks Project, Tag 0ALN](https://stacks.math.columbia.edu/tag/0ALN)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
-open ComplexShape (upIntRelNegOneZero)
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
+open _root_.Stacks.ComplexShape (upIntRelNegOneZero)
 open HomologicalComplex.homotopyCofiber (inlX inrX sndX fstX desc)
 
 attribute [local instance] HasDerivedCategory.standard
@@ -377,14 +378,14 @@ def shiftSingleQIso (Z : ModuleCat.{w} B) :
 /-- The first extension class of the two-term complex `cone(dd)` attached to a functional
 `f : X ⟶ Z` on its conormal term: the class of the explicit cochain map `coneDesc dd f`. -/
 def extOneClass (dd : X ⟶ Y) (f : X ⟶ Z) :
-    DerivedCategory.Ext
+    CategoryTheory.DerivedCategory.Ext
       (DerivedCategory.Q.obj (HomologicalComplex.homotopyCofiber (singleMap dd)))
       ((DerivedCategory.singleFunctor (ModuleCat.{w} B) 0).obj Z) 1 :=
   DerivedCategory.Q.map (coneDesc dd f) ≫ (shiftSingleQIso Z).hom
 
 /-- The extension class of a functional on the conormal term, as a `B`-linear map. -/
 def extOneClassMap (dd : X ⟶ Y) (Z : ModuleCat.{w} B) :
-    (X ⟶ Z) →ₗ[B] DerivedCategory.Ext
+    (X ⟶ Z) →ₗ[B] CategoryTheory.DerivedCategory.Ext
       (DerivedCategory.Q.obj (HomologicalComplex.homotopyCofiber (singleMap dd)))
       ((DerivedCategory.singleFunctor (ModuleCat.{w} B) 0).obj Z) 1 where
   toFun := extOneClass dd
@@ -436,7 +437,7 @@ precomposition with `dd` on the dual modules — as an equivalence of `B`-module
 explicit map: the class of `f` is the class of the cochain map `coneDesc dd f`. -/
 def cokernelExtOneEquiv (dd : X ⟶ Y) :
     ((X ⟶ Z) ⧸ LinearMap.range (Linear.leftComp B Z dd)) ≃ₗ[B]
-      DerivedCategory.Ext
+      CategoryTheory.DerivedCategory.Ext
         (DerivedCategory.Q.obj (HomologicalComplex.homotopyCofiber (singleMap dd)))
         ((DerivedCategory.singleFunctor (ModuleCat.{w} B) 0).obj Z) 1 :=
   LinearEquiv.ofBijective
@@ -495,7 +496,7 @@ lemma map_range_leftComp (dl : M₁ →ₗ[B] M₀) :
 group of the mapping cone of `dl : M₁ →ₗ[B] M₀`, with `M₀` free, is the cokernel of
 precomposition with `dl` on the dual modules, as an equivalence of `B`-modules. -/
 def extOneTwoTermLinearEquiv [Small.{w} B] [Module.Free B M₀] (dl : M₁ →ₗ[B] M₀) :
-    DerivedCategory.Ext
+    CategoryTheory.DerivedCategory.Ext
         (DerivedCategory.Q.obj (HomologicalComplex.homotopyCofiber
           (singleMap (ModuleCat.ofHom dl))))
         ((DerivedCategory.singleFunctor (ModuleCat.{w} B) 0).obj (ModuleCat.of B Nc)) 1 ≃ₗ[B]
@@ -574,7 +575,7 @@ equivalence of `B`-modules, given by an explicit map: the class of a conormal fu
 the class of the cochain map `ExtCokernelLinear.coneDesc` of `f`. The source complex is written
 with the lifted conormal differential `uliftedCotangentComplex`. -/
 def presentationCokernelExtOneEquiv :
-    DerivedCategory.Ext
+    CategoryTheory.DerivedCategory.Ext
         (DerivedCategory.Q.obj (HomologicalComplex.homotopyCofiber
           (ExtCokernelLinear.singleMap
             (ModuleCat.ofHom (uliftedCotangentComplex P N)))))
@@ -590,7 +591,7 @@ def presentationCokernelExtOneEquiv :
 functional `f`: the class of the cochain map which is `f` on the conormal summand of the
 mapping cone and zero on the cotangent-space summand. -/
 def presentationExtOneClass (f : P.toExtension.Cotangent →ₗ[B] N) :
-    DerivedCategory.Ext
+    CategoryTheory.DerivedCategory.Ext
       (DerivedCategory.Q.obj (HomologicalComplex.homotopyCofiber
         (ExtCokernelLinear.singleMap
           (ModuleCat.ofHom (uliftedCotangentComplex P N)))))
@@ -669,7 +670,7 @@ precomposition with that differential on the dual modules, as an equivalence of 
 it is `presentationCokernelExtOneEquiv`, which on the class of a conormal functional `f` is the
 residue class of `f`. -/
 def extOne_naiveCotangentComplex_linearEquiv_cokernel :
-    DerivedCategory.Ext
+    CategoryTheory.DerivedCategory.Ext
         ((DerivedCategory.Q :
             CochainComplex (ModuleCat.{max uA uB uι uN} B) ℤ ⥤ _).obj
           (CochainComplex.mappingCone
@@ -693,3 +694,4 @@ end Presentation
 end NaiveCotangent
 
 end
+end Stacks

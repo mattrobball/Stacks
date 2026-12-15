@@ -30,17 +30,19 @@ Riemann–Roch computations of the proof of Stacks 0DSQ.
 * [Stacks Project, Tag 0DSQ](https://stacks.math.columbia.edu/tag/0DSQ)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u
 
 namespace AlgebraicGeometry.CurveTensorPowerEuler
+open scoped _root_.AlgebraicGeometry
 
 open ProperFlatFibreEulerCharacteristic Stacks.Ample
 
-variable (k : Type u) [Field k] {X : Scheme.{u}} (f : X ⟶ Spec (.of k)) [IsProper f]
+variable (k : Type u) [Field k] {X : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ AlgebraicGeometry.Spec (.of k)) [AlgebraicGeometry.IsProper f]
   (hdim : topologicalKrullDim X ≤ 1)
 
 include hdim in
@@ -85,3 +87,4 @@ theorem eulerSum_tensorPowModule (L : X.Modules) [IsInvertibleModule X L] (m : �
 end AlgebraicGeometry.CurveTensorPowerEuler
 
 end
+end Stacks

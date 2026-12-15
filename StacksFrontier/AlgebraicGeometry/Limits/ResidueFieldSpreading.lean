@@ -36,31 +36,33 @@ the images of `y`.
 * `AlgebraicGeometry.ResidueFieldSpreading.isColimit`: `κ(y)` is their colimit.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite TopologicalSpace Topology
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite _root_.TopologicalSpace _root_.Topology
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- Equal morphisms have equal `appLE` maps, whatever the proofs of the inclusions. -/
-lemma Scheme.Hom.appLE_eq_of_eq {X Y : Scheme.{u}} {f g : X ⟶ Y} (h : f = g) {U : Y.Opens}
+lemma Scheme.Hom.appLE_eq_of_eq {X Y : AlgebraicGeometry.Scheme.{u}} {f g : X ⟶ Y} (h : f = g) {U : Y.Opens}
     {V : X.Opens} (e : V ≤ f ⁻¹ᵁ U) (e' : V ≤ g ⁻¹ᵁ U) : f.appLE U V e = g.appLE U V e' := by
   subst h; rfl
 
 /-- For `x` in an affine open `U`, the canonical map `Spec κ(x) → X` is the spectrum of evaluation
 at `x` followed by `Spec Γ(X, U) → X`. -/
 @[reassoc]
-lemma IsAffineOpen.SpecMap_evaluation_fromSpec {X : Scheme.{u}} {U : X.Opens} (hU : IsAffineOpen U)
+lemma IsAffineOpen.SpecMap_evaluation_fromSpec {X : AlgebraicGeometry.Scheme.{u}} {U : X.Opens} (hU : AlgebraicGeometry.IsAffineOpen U)
     (x : X) (hx : x ∈ U) :
-    Spec.map (X.evaluation U x hx) ≫ hU.fromSpec = X.fromSpecResidueField x := by
-  rw [Scheme.fromSpecResidueField, ← hU.fromSpecStalk_eq_fromSpecStalk hx,
-    IsAffineOpen.fromSpecStalk, ← Scheme.germ_residue, Spec.map_comp, Category.assoc]
+    AlgebraicGeometry.Spec.map (X.evaluation U x hx) ≫ hU.fromSpec = X.fromSpecResidueField x := by
+  rw [AlgebraicGeometry.Scheme.fromSpecResidueField, ← hU.fromSpecStalk_eq_fromSpecStalk hx,
+    AlgebraicGeometry.IsAffineOpen.fromSpecStalk, ← AlgebraicGeometry.Scheme.germ_residue, AlgebraicGeometry.Spec.map_comp, Category.assoc]
 
 namespace ResidueFieldSpreading
 
-variable {I : Type u} [Preorder I] (D : Iᵒᵖ ⥤ Scheme.{u}) (c : Cone D) {i₀ : I}
+variable {I : Type u} [Preorder I] (D : Iᵒᵖ ⥤ AlgebraicGeometry.Scheme.{u}) (c : Cone D) {i₀ : I}
   (U₀ : (D.obj (op i₀)).Opens) (y : c.pt) (hy : c.π.app (op i₀) y ∈ U₀)
 
 /-- The preimage of `U₀` in a stage over `i₀`. -/
@@ -69,7 +71,7 @@ abbrev stageOpen (k : Over (op i₀)) : (D.obj k.left).Opens := D.map k.hom ⁻�
 /-- The preimage of `U₀` in the limit lies in the preimage of `stageOpen D U₀ k`. -/
 lemma le_stageOpen (k : Over (op i₀)) :
     c.π.app (op i₀) ⁻¹ᵁ U₀ ≤ c.π.app k.left ⁻¹ᵁ stageOpen D U₀ k := by
-  rw [← Scheme.Hom.comp_preimage, c.w]
+  rw [← AlgebraicGeometry.Scheme.Hom.comp_preimage, c.w]
 
 include hy in
 /-- The image of `y` in a stage over `i₀` lies in the preimage of `U₀`. -/
@@ -88,7 +90,7 @@ def stageEval (k : Over (op i₀)) : Γ(D.obj k.left, stageOpen D U₀ k) ⟶ c.
 /-- `stageOpen D U₀ k'` lies in the preimage of `stageOpen D U₀ k` for `k'` over `k`. -/
 lemma stageOpen_le {k k' : Over (op i₀)} (m : k' ⟶ k) :
     stageOpen D U₀ k' ≤ D.map m.left ⁻¹ᵁ stageOpen D U₀ k := by
-  rw [← Scheme.Hom.comp_preimage, ← D.map_comp, Over.w m]
+  rw [← AlgebraicGeometry.Scheme.Hom.comp_preimage, ← D.map_comp, Over.w m]
 
 /-- Restriction of sections from one stage to a later one. -/
 def stageRes {k k' : Over (op i₀)} (m : k' ⟶ k) :
@@ -103,7 +105,7 @@ instance {k k' : Over (op i₀)} : Subsingleton (k' ⟶ k) :=
 @[reassoc]
 lemma stageRes_comp {k k' k'' : Over (op i₀)} (m : k' ⟶ k) (m' : k'' ⟶ k') :
     stageRes D U₀ m ≫ stageRes D U₀ m' = stageRes D U₀ (m' ≫ m) := by
-  rw [stageRes, stageRes, stageRes, Scheme.Hom.appLE_comp_appLE]
+  rw [stageRes, stageRes, stageRes, AlgebraicGeometry.Scheme.Hom.appLE_comp_appLE]
   exact Scheme.Hom.appLE_eq_of_eq (by rw [Over.comp_left, D.map_comp]) _ _
 
 /-- Restriction along the identity is the identity. -/
@@ -111,7 +113,7 @@ lemma stageRes_id (k : Over (op i₀)) : stageRes D U₀ (𝟙 k) = 𝟙 _ := by
   have h : D.map (Over.Hom.left (𝟙 k)) = 𝟙 _ := by rw [Over.id_left, D.map_id]
   rw [stageRes,
     Scheme.Hom.appLE_eq_of_eq (U := stageOpen D U₀ k) (V := stageOpen D U₀ k) h _ le_rfl]
-  dsimp only [Scheme.Hom.appLE]
+  dsimp only [AlgebraicGeometry.Scheme.Hom.appLE]
   exact (D.obj k.left).presheaf.map_id (op (stageOpen D U₀ k))
 
 /-- Restriction to a later stage followed by pullback to the limit is pullback to the limit. -/
@@ -121,7 +123,7 @@ lemma stageRes_appLE {k k' : Over (op i₀)} (m : k' ⟶ k) :
       (le_stageOpen D c U₀ k') =
     (c.π.app k.left).appLE (stageOpen D U₀ k) (c.π.app (op i₀) ⁻¹ᵁ U₀)
       (le_stageOpen D c U₀ k) := by
-  simp only [stageRes, Scheme.Hom.appLE_comp_appLE]
+  simp only [stageRes, AlgebraicGeometry.Scheme.Hom.appLE_comp_appLE]
   exact Scheme.Hom.appLE_eq_of_eq (c.w m.left) _ _
 
 /-- Evaluation at `y` commutes with restriction to a later stage. -/
@@ -306,36 +308,36 @@ instance : IsDirected (Index D c U₀ y hy) (· ≤ ·) where
       stageRes_stageEval]
     exact mul_ne_zero a.hg b.hg
 
-variable [∀ {i j : Iᵒᵖ} (f : i ⟶ j), IsAffineHom (D.map f)]
+variable [∀ {i j : Iᵒᵖ} (f : i ⟶ j), AlgebraicGeometry.IsAffineHom (D.map f)]
 
 /-- Sections of the limit over the preimage of `U₀` come from sections of the stages. -/
-lemma exists_appLE_eq (hc : IsLimit c) (hU₀ : IsAffineOpen U₀)
+lemma exists_appLE_eq (hc : IsLimit c) (hU₀ : AlgebraicGeometry.IsAffineOpen U₀)
     (s : Γ(c.pt, c.π.app (op i₀) ⁻¹ᵁ U₀)) :
     ∃ (k : Over (op i₀)) (t : Γ(D.obj k.left, stageOpen D U₀ k)),
       (c.π.app k.left).appLE (stageOpen D U₀ k) _ (le_stageOpen D c U₀ k) t = s := by
   have : Nonempty I := ⟨i₀⟩
-  have (k : Over (op i₀)) : IsAffine ((opensDiagram D (op i₀) U₀).obj k) :=
+  have (k : Over (op i₀)) : AlgebraicGeometry.IsAffine ((AlgebraicGeometry.opensDiagram D (op i₀) U₀).obj k) :=
     hU₀.preimage (D.map _)
-  obtain ⟨k, t, ht⟩ := exists_appTop_π_eq_of_isAffine_of_isLimit _ _
-    (isLimitOpensCone D c hc (op i₀) U₀) ((c.π.app (op i₀) ⁻¹ᵁ U₀).topIso.inv s)
+  obtain ⟨k, t, ht⟩ := AlgebraicGeometry.exists_appTop_π_eq_of_isAffine_of_isLimit _ _
+    (AlgebraicGeometry.isLimitOpensCone D c hc (op i₀) U₀) ((c.π.app (op i₀) ⁻¹ᵁ U₀).topIso.inv s)
   refine ⟨k, (stageOpen D U₀ k).topIso.hom t, ?_⟩
   have h := congrArg (c.π.app (op i₀) ⁻¹ᵁ U₀).topIso.hom ht
   rw [Iso.inv_hom_id_apply] at h
   rw [← h]
   have e := congrArg (fun φ => ((c.π.app (op i₀) ⁻¹ᵁ U₀).topIso.hom) (φ t))
-    (Scheme.Hom.resLE_app_top (f := c.π.app k.left) (e := le_stageOpen D c U₀ k))
+    (AlgebraicGeometry.Scheme.Hom.resLE_app_top (f := c.π.app k.left) (e := le_stageOpen D c U₀ k))
   refine Eq.trans ?_ e.symm
   exact (Iso.inv_hom_id_apply (c.π.app (op i₀) ⁻¹ᵁ U₀).topIso _).symm
 
 /-- If `U₀` is affine, so is its preimage in the limit. -/
-private lemma isAffineOpen_preimage_π (hc : IsLimit c) (hU₀ : IsAffineOpen U₀) :
-    IsAffineOpen (X := c.pt) (c.π.app (op i₀) ⁻¹ᵁ U₀) := by
+private lemma isAffineOpen_preimage_π (hc : IsLimit c) (hU₀ : AlgebraicGeometry.IsAffineOpen U₀) :
+    AlgebraicGeometry.IsAffineOpen (X := c.pt) (c.π.app (op i₀) ⁻¹ᵁ U₀) := by
   have : Nonempty I := ⟨i₀⟩
-  have := isAffineHom_π_app D c hc (op i₀)
+  have := AlgebraicGeometry.isAffineHom_π_app D c hc (op i₀)
   exact hU₀.preimage _
 
 /-- Every element of `κ(y)` comes from some `(A_k / 𝔭_k)[1/g]`. -/
-lemma exists_toResidueFieldHom_eq (hc : IsLimit c) (hU₀ : IsAffineOpen U₀)
+lemma exists_toResidueFieldHom_eq (hc : IsLimit c) (hU₀ : AlgebraicGeometry.IsAffineOpen U₀)
     (z : c.pt.residueField y) :
     ∃ (a : Index D c U₀ y hy) (x : ring D c U₀ y hy a), toResidueFieldHom D c U₀ y hy a x = z := by
   have hUy := isAffineOpen_preimage_π D c U₀ hc hU₀
@@ -380,7 +382,7 @@ lemma exists_toResidueFieldHom_eq (hc : IsLimit c) (hU₀ : IsAffineOpen U₀)
   exact mul_right_cancel₀ hne (h₁.trans h₂.symm)
 
 /-- **`κ(y)` is the filtered colimit of the rings `(A_k / 𝔭_k)[1/g]`.** -/
-def isColimit (hc : IsLimit c) (hU₀ : IsAffineOpen U₀) : IsColimit (cocone D c U₀ y hy) := by
+def isColimit (hc : IsLimit c) (hU₀ : AlgebraicGeometry.IsAffineOpen U₀) : IsColimit (cocone D c U₀ y hy) := by
   have : ReflectsFilteredColimits (forget CommRingCat.{u}) :=
     ⟨fun _ ↦ reflectsColimitsOfShape_of_reflectsIsomorphisms⟩
   refine isColimitOfReflects (forget CommRingCat.{u}) (Types.FilteredColimit.isColimitOf'
@@ -396,12 +398,12 @@ def isColimit (hc : IsLimit c) (hU₀ : IsAffineOpen U₀) : IsColimit (cocone D
 
 section Geometric
 
-variable (hU₀ : IsAffineOpen U₀)
+variable (hU₀ : AlgebraicGeometry.IsAffineOpen U₀)
 
 omit [IsDirected I (· ≤ ·)] in
 include hU₀ in
 /-- If `U₀` is affine, so is its preimage in every stage over `i₀`. -/
-lemma isAffineOpen_stageOpen (k : Over (op i₀)) : IsAffineOpen (stageOpen D U₀ k) :=
+lemma isAffineOpen_stageOpen (k : Over (op i₀)) : AlgebraicGeometry.IsAffineOpen (stageOpen D U₀ k) :=
   hU₀.preimage (D.map k.hom)
 
 /-- The canonical map `A_k → (A_k / 𝔭_k)[1/g]`, as a morphism of rings. -/
@@ -409,7 +411,7 @@ def toRingHom (a : Index D c U₀ y hy) :
     Γ(D.obj a.k.left, stageOpen D U₀ a.k) ⟶ (ringFunctor D c U₀ y hy).obj a :=
   CommRingCat.ofHom (toRing D c U₀ y hy a)
 
-omit [IsDirected I (· ≤ ·)] [∀ {i j : Iᵒᵖ} (f : i ⟶ j), IsAffineHom (D.map f)] in
+omit [IsDirected I (· ≤ ·)] [∀ {i j : Iᵒᵖ} (f : i ⟶ j), AlgebraicGeometry.IsAffineHom (D.map f)] in
 /-- The canonical maps `A_k → (A_k / 𝔭_k)[1/g]` commute with the transition maps. -/
 @[reassoc]
 lemma toRingHom_comp_map {a b : Index D c U₀ y hy} (h : a ⟶ b) :
@@ -418,7 +420,7 @@ lemma toRingHom_comp_map {a b : Index D c U₀ y hy} (h : a ⟶ b) :
   ext x
   exact transition_toRing D c U₀ y hy (leOfHom h) x
 
-omit [IsDirected I (· ≤ ·)] [∀ {i j : Iᵒᵖ} (f : i ⟶ j), IsAffineHom (D.map f)] in
+omit [IsDirected I (· ≤ ·)] [∀ {i j : Iᵒᵖ} (f : i ⟶ j), AlgebraicGeometry.IsAffineHom (D.map f)] in
 /-- The composite `A_k → (A_k / 𝔭_k)[1/g] → κ(y)` is evaluation at `y`. -/
 @[reassoc]
 lemma toRingHom_comp_toResidueField (a : Index D c U₀ y hy) :
@@ -428,30 +430,30 @@ lemma toRingHom_comp_toResidueField (a : Index D c U₀ y hy) :
 
 /-- The locally closed piece `Spec (A_k / 𝔭_k)[1/g] → S_k`. -/
 def stageSpecMap (a : Index D c U₀ y hy) :
-    Spec ((ringFunctor D c U₀ y hy).obj a) ⟶ D.obj a.k.left :=
-  Spec.map (toRingHom D c U₀ y hy a) ≫ (isAffineOpen_stageOpen D U₀ hU₀ a.k).fromSpec
+    AlgebraicGeometry.Spec ((ringFunctor D c U₀ y hy).obj a) ⟶ D.obj a.k.left :=
+  AlgebraicGeometry.Spec.map (toRingHom D c U₀ y hy a) ≫ (isAffineOpen_stageOpen D U₀ hU₀ a.k).fromSpec
 
 /-- The locally closed piece, as a scheme over the base stage `S_{i₀}`. -/
-def baseMap (a : Index D c U₀ y hy) : Spec ((ringFunctor D c U₀ y hy).obj a) ⟶ D.obj (op i₀) :=
+def baseMap (a : Index D c U₀ y hy) : AlgebraicGeometry.Spec ((ringFunctor D c U₀ y hy).obj a) ⟶ D.obj (op i₀) :=
   stageSpecMap D c U₀ y hy hU₀ a ≫ D.map a.k.hom
 
 /-- The inverse system of the schemes `Spec (A_k / 𝔭_k)[1/g]`. -/
-abbrev specDiagram : (Index D c U₀ y hy)ᵒᵖ ⥤ Scheme.{u} :=
-  (ringFunctor D c U₀ y hy).op ⋙ Scheme.Spec
+abbrev specDiagram : (Index D c U₀ y hy)ᵒᵖ ⥤ AlgebraicGeometry.Scheme.{u} :=
+  (ringFunctor D c U₀ y hy).op ⋙ AlgebraicGeometry.Scheme.Spec
 
 /-- The structure morphisms of the pieces to the base stage, as a natural transformation. -/
 def toBase : specDiagram D c U₀ y hy ⟶ (Functor.const _).obj (D.obj (op i₀)) where
   app a := baseMap D c U₀ y hy hU₀ a.unop
   naturality {a b} h := by
-    simp only [specDiagram, Functor.comp_map, Functor.op_map, Scheme.Spec_map, Quiver.Hom.unop_op,
+    simp only [specDiagram, Functor.comp_map, Functor.op_map, AlgebraicGeometry.Scheme.Spec_map, Quiver.Hom.unop_op,
       Functor.const_obj_map, Category.comp_id, Functor.const_obj_obj]
     rw [baseMap, baseMap, stageSpecMap, stageSpecMap, Category.assoc, Category.assoc,
-      ← Spec.map_comp_assoc, toRingHom_comp_map, Spec.map_comp_assoc, stageRes,
-      IsAffineOpen.SpecMap_appLE_fromSpec_assoc, ← D.map_comp, Over.w]
+      ← AlgebraicGeometry.Spec.map_comp_assoc, toRingHom_comp_map, AlgebraicGeometry.Spec.map_comp_assoc, stageRes,
+      AlgebraicGeometry.IsAffineOpen.SpecMap_appLE_fromSpec_assoc, ← D.map_comp, Over.w]
 
 /-- The cone of the pieces with vertex `Spec κ(y)`. -/
 abbrev specCone : Cone (specDiagram D c U₀ y hy) :=
-  Scheme.Spec.mapCone (cocone D c U₀ y hy).op
+  AlgebraicGeometry.Scheme.Spec.mapCone (cocone D c U₀ y hy).op
 
 /-- The projection of `Spec κ(y)` to a piece, followed by the piece's map to the base stage, is the
 canonical map `Spec κ(y) → S_{i₀}`. -/
@@ -459,15 +461,15 @@ lemma specCone_π_baseMap (hc : IsLimit c) (a : Index D c U₀ y hy) :
     (specCone D c U₀ y hy).π.app (op a) ≫ baseMap D c U₀ y hy hU₀ a =
       c.pt.fromSpecResidueField y ≫ c.π.app (op i₀) := by
   have hUy := isAffineOpen_preimage_π D c U₀ hc hU₀
-  change Spec.map (toResidueField D c U₀ y hy a) ≫ baseMap D c U₀ y hy hU₀ a = _
-  rw [baseMap, stageSpecMap, Category.assoc, ← Spec.map_comp_assoc, toRingHom_comp_toResidueField,
+  change AlgebraicGeometry.Spec.map (toResidueField D c U₀ y hy a) ≫ baseMap D c U₀ y hy hU₀ a = _
+  rw [baseMap, stageSpecMap, Category.assoc, ← AlgebraicGeometry.Spec.map_comp_assoc, toRingHom_comp_toResidueField,
     stageEval,
-    Spec.map_comp_assoc, IsAffineOpen.SpecMap_appLE_fromSpec_assoc (hV := hUy),
+    AlgebraicGeometry.Spec.map_comp_assoc, AlgebraicGeometry.IsAffineOpen.SpecMap_appLE_fromSpec_assoc (hV := hUy),
     IsAffineOpen.SpecMap_evaluation_fromSpec_assoc, ← Cone.w c a.k.hom]
 
 /-- **`Spec κ(y)` is the limit of the pieces `Spec (A_k / 𝔭_k)[1/g]`.** -/
 def isLimitSpecCone (hc : IsLimit c) : IsLimit (specCone D c U₀ y hy) :=
-  isLimitOfPreserves Scheme.Spec (isColimit D c U₀ y hy hc hU₀).op
+  isLimitOfPreserves AlgebraicGeometry.Scheme.Spec (isColimit D c U₀ y hy hc hU₀).op
 
 /-- The pieces, as schemes over the base stage. -/
 abbrev overDiagram : (Index D c U₀ y hy)ᵒᵖ ⥤ Over (D.obj (op i₀)) :=
@@ -483,10 +485,10 @@ abbrev overCone (hc : IsLimit c) : Cone (overDiagram D c U₀ y hy hU₀) :=
 def isLimitOverCone (hc : IsLimit c) : IsLimit (overCone D c U₀ y hy hU₀ hc) :=
   Over.isLimitLiftCone _ _ _ _ _ (isLimitSpecCone D c U₀ y hy hU₀ hc)
 
-variable {X₀ : Scheme.{u}} (g₀ : X₀ ⟶ D.obj (op i₀))
+variable {X₀ : AlgebraicGeometry.Scheme.{u}} (g₀ : X₀ ⟶ D.obj (op i₀))
 
 /-- The base changes `X₀ ×_{S_{i₀}} Spec (A_k / 𝔭_k)[1/g]`. -/
-abbrev fibreDiagram : (Index D c U₀ y hy)ᵒᵖ ⥤ Scheme.{u} :=
+abbrev fibreDiagram : (Index D c U₀ y hy)ᵒᵖ ⥤ AlgebraicGeometry.Scheme.{u} :=
   overDiagram D c U₀ y hy hU₀ ⋙ Over.pullback g₀ ⋙ Over.forget X₀
 
 /-- The fibre `X₀ ×_{S_{i₀}} Spec κ(y)` as a cone over the base changes of the pieces. -/
@@ -504,49 +506,49 @@ end Geometric
 
 /-- Two modules on `X₀` have isomorphic pullbacks to the base change of `g₀ : X₀ ⟶ S` along
 `q : T ⟶ S`. -/
-def IsoAlong {X₀ S T : Scheme.{u}} (g₀ : X₀ ⟶ S) (M N : X₀.Modules) (q : T ⟶ S) : Prop :=
-  Nonempty ((Scheme.Modules.pullback (pullback.snd q g₀)).obj M ≅
-    (Scheme.Modules.pullback (pullback.snd q g₀)).obj N)
+def IsoAlong {X₀ S T : AlgebraicGeometry.Scheme.{u}} (g₀ : X₀ ⟶ S) (M N : X₀.Modules) (q : T ⟶ S) : Prop :=
+  Nonempty ((AlgebraicGeometry.Scheme.Modules.pullback (pullback.snd q g₀)).obj M ≅
+    (AlgebraicGeometry.Scheme.Modules.pullback (pullback.snd q g₀)).obj N)
 
 /-- Isomorphic pullbacks along `t'` are the same as isomorphic pullbacks along `t` after pulling
 back along `φ`, when `φ ≫ t = t'`. -/
-private lemma nonempty_iso_pullback_comp_iff {A B X₀ : Scheme.{u}} (φ : A ⟶ B) {t : B ⟶ X₀}
+private lemma nonempty_iso_pullback_comp_iff {A B X₀ : AlgebraicGeometry.Scheme.{u}} (φ : A ⟶ B) {t : B ⟶ X₀}
     {t' : A ⟶ X₀} (h : φ ≫ t = t') {M N : X₀.Modules} :
-    Nonempty ((Scheme.Modules.pullback t').obj M ≅ (Scheme.Modules.pullback t').obj N) ↔
-      Nonempty ((Scheme.Modules.pullback φ).obj ((Scheme.Modules.pullback t).obj M) ≅
-        (Scheme.Modules.pullback φ).obj ((Scheme.Modules.pullback t).obj N)) := by
+    Nonempty ((AlgebraicGeometry.Scheme.Modules.pullback t').obj M ≅ (AlgebraicGeometry.Scheme.Modules.pullback t').obj N) ↔
+      Nonempty ((AlgebraicGeometry.Scheme.Modules.pullback φ).obj ((AlgebraicGeometry.Scheme.Modules.pullback t).obj M) ≅
+        (AlgebraicGeometry.Scheme.Modules.pullback φ).obj ((AlgebraicGeometry.Scheme.Modules.pullback t).obj N)) := by
   constructor
   · rintro ⟨e⟩
-    exact ⟨((Scheme.Modules.pullbackComp φ t).app M) ≪≫ (Scheme.Modules.pullbackCongr h).app M ≪≫
-      e ≪≫ (Scheme.Modules.pullbackCongr h).symm.app N ≪≫
-        ((Scheme.Modules.pullbackComp φ t).app N).symm⟩
+    exact ⟨((AlgebraicGeometry.Scheme.Modules.pullbackComp φ t).app M) ≪≫ (AlgebraicGeometry.Scheme.Modules.pullbackCongr h).app M ≪≫
+      e ≪≫ (AlgebraicGeometry.Scheme.Modules.pullbackCongr h).symm.app N ≪≫
+        ((AlgebraicGeometry.Scheme.Modules.pullbackComp φ t).app N).symm⟩
   · rintro ⟨e⟩
-    exact ⟨(Scheme.Modules.pullbackCongr h).symm.app M ≪≫
-      ((Scheme.Modules.pullbackComp φ t).app M).symm ≪≫ e ≪≫
-        (Scheme.Modules.pullbackComp φ t).app N ≪≫ (Scheme.Modules.pullbackCongr h).app N⟩
+    exact ⟨(AlgebraicGeometry.Scheme.Modules.pullbackCongr h).symm.app M ≪≫
+      ((AlgebraicGeometry.Scheme.Modules.pullbackComp φ t).app M).symm ≪≫ e ≪≫
+        (AlgebraicGeometry.Scheme.Modules.pullbackComp φ t).app N ≪≫ (AlgebraicGeometry.Scheme.Modules.pullbackCongr h).app N⟩
 
 /-- Isomorphic pullbacks along `t` give isomorphic pullbacks along any `φ ≫ t`. -/
-lemma nonempty_iso_pullback_of_comp {A B X₀ : Scheme.{u}} (φ : A ⟶ B) {t : B ⟶ X₀}
+lemma nonempty_iso_pullback_of_comp {A B X₀ : AlgebraicGeometry.Scheme.{u}} (φ : A ⟶ B) {t : B ⟶ X₀}
     {t' : A ⟶ X₀} (h : φ ≫ t = t') {M N : X₀.Modules}
-    (e : Nonempty ((Scheme.Modules.pullback t).obj M ≅ (Scheme.Modules.pullback t).obj N)) :
-    Nonempty ((Scheme.Modules.pullback t').obj M ≅ (Scheme.Modules.pullback t').obj N) :=
-  (nonempty_iso_pullback_comp_iff φ h).mpr ⟨(Scheme.Modules.pullback φ).mapIso e.some⟩
+    (e : Nonempty ((AlgebraicGeometry.Scheme.Modules.pullback t).obj M ≅ (AlgebraicGeometry.Scheme.Modules.pullback t).obj N)) :
+    Nonempty ((AlgebraicGeometry.Scheme.Modules.pullback t').obj M ≅ (AlgebraicGeometry.Scheme.Modules.pullback t').obj N) :=
+  (nonempty_iso_pullback_comp_iff φ h).mpr ⟨(AlgebraicGeometry.Scheme.Modules.pullback φ).mapIso e.some⟩
 
 /-- Isomorphic pullbacks along `q` give isomorphic pullbacks along any `w ≫ q`. -/
-lemma IsoAlong.comp {X₀ S T T' : Scheme.{u}} {g₀ : X₀ ⟶ S} {M N : X₀.Modules} {q : T ⟶ S}
+lemma IsoAlong.comp {X₀ S T T' : AlgebraicGeometry.Scheme.{u}} {g₀ : X₀ ⟶ S} {M N : X₀.Modules} {q : T ⟶ S}
     (h : IsoAlong g₀ M N q) (w : T' ⟶ T) : IsoAlong g₀ M N (w ≫ q) :=
   nonempty_iso_pullback_of_comp (pullback.map (w ≫ q) g₀ q g₀ w (𝟙 _) (𝟙 _)
     (Category.comp_id _) (by rw [Category.comp_id, Category.id_comp]))
     (by rw [pullback.lift_snd, Category.comp_id]) h
 
 /-- `IsoAlong` transports along an equality of morphisms. -/
-lemma IsoAlong.of_eq {X₀ S T : Scheme.{u}} {g₀ : X₀ ⟶ S} {M N : X₀.Modules} {q q' : T ⟶ S}
+lemma IsoAlong.of_eq {X₀ S T : AlgebraicGeometry.Scheme.{u}} {g₀ : X₀ ⟶ S} {M N : X₀.Modules} {q q' : T ⟶ S}
     (h : IsoAlong g₀ M N q) (e : q = q') : IsoAlong g₀ M N q' := e ▸ h
 
 section Spreading
 
-variable (hU₀ : IsAffineOpen U₀) {X₀ : Scheme.{u}}
-  (g₀ : X₀ ⟶ D.obj (op i₀)) [QuasiCompact g₀] [QuasiSeparated g₀]
+variable (hU₀ : AlgebraicGeometry.IsAffineOpen U₀) {X₀ : AlgebraicGeometry.Scheme.{u}}
+  (g₀ : X₀ ⟶ D.obj (op i₀)) [AlgebraicGeometry.QuasiCompact g₀] [AlgebraicGeometry.QuasiSeparated g₀]
 
 /-- **An isomorphism on the fibre over `y` spreads out to one of the pieces.** -/
 theorem exists_isoAlong_baseMap (hc : IsLimit c) (M N : X₀.Modules)
@@ -556,17 +558,17 @@ theorem exists_isoAlong_baseMap (hc : IsLimit c) (M N : X₀.Modules)
     ∃ a : Index D c U₀ y hy, IsoAlong g₀ M N (baseMap D c U₀ y hy hU₀ a) := by
   classical
   have : Nonempty I := ⟨i₀⟩
-  have hfl : ∀ {a b} (f : a ⟶ b), IsAffineHom ((fibreDiagram D c U₀ y hy hU₀ g₀).map f) := by
+  have hfl : ∀ {a b} (f : a ⟶ b), AlgebraicGeometry.IsAffineHom ((fibreDiagram D c U₀ y hy hU₀ g₀).map f) := by
     intro a b f
-    refine MorphismProperty.overPullbackMap (P := @IsAffineHom) g₀ _ ?_
-    change IsAffineHom (Spec.map _)
+    refine MorphismProperty.overPullbackMap (P := @AlgebraicGeometry.IsAffineHom) g₀ _ ?_
+    change AlgebraicGeometry.IsAffineHom (AlgebraicGeometry.Spec.map _)
     infer_instance
   have hcs : ∀ a, CompactSpace ((fibreDiagram D c U₀ y hy hU₀ g₀).obj a) := fun a => by
-    change CompactSpace ↥(pullback (baseMap D c U₀ y hy hU₀ a.unop) g₀)
+    change CompactSpace ↥(Limits.pullback (baseMap D c U₀ y hy hU₀ a.unop) g₀)
     infer_instance
   have hqs : ∀ a, QuasiSeparatedSpace ((fibreDiagram D c U₀ y hy hU₀ g₀).obj a) := fun a => by
-    change QuasiSeparatedSpace ↥(pullback (baseMap D c U₀ y hy hU₀ a.unop) g₀)
-    exact quasiSeparatedSpace_of_quasiSeparated (pullback.fst (baseMap D c U₀ y hy hU₀ a.unop) g₀)
+    change QuasiSeparatedSpace ↥(Limits.pullback (baseMap D c U₀ y hy hU₀ a.unop) g₀)
+    exact AlgebraicGeometry.quasiSeparatedSpace_of_quasiSeparated (pullback.fst (baseMap D c U₀ y hy hU₀ a.unop) g₀)
   let a₀ : Index D c U₀ y hy := Classical.arbitrary _
   let t₀ := pullback.snd (baseMap D c U₀ y hy hU₀ a₀) g₀
   have hleg : ∀ (a : (Index D c U₀ y hy)ᵒᵖ) (b : Index D c U₀ y hy) (f : a ⟶ op b),
@@ -594,17 +596,17 @@ end Spreading
 
 section Points
 
-omit [IsDirected I (· ≤ ·)] [∀ {i j : Iᵒᵖ} (f : i ⟶ j), IsAffineHom (D.map f)] in
+omit [IsDirected I (· ≤ ·)] [∀ {i j : Iᵒᵖ} (f : i ⟶ j), AlgebraicGeometry.IsAffineHom (D.map f)] in
 /-- Evaluation at `y` is evaluation at the image of `y` in the stage, followed by the map of
 residue fields. -/
 lemma stageEval_eq (k : Over (op i₀)) :
     stageEval D c U₀ y hy k = (D.obj k.left).evaluation (stageOpen D U₀ k) (c.π.app k.left y)
       (mem_stageOpen D c U₀ y hy k) ≫ (c.π.app k.left).residueFieldMap y := by
-  rw [Scheme.evaluation_naturality, stageEval, Scheme.Hom.appLE, Category.assoc]
+  rw [AlgebraicGeometry.Scheme.evaluation_naturality, stageEval, AlgebraicGeometry.Scheme.Hom.appLE, Category.assoc]
   congr 1
   exact c.pt.presheaf.germ_res'_assoc _ _ _ _
 
-omit [IsDirected I (· ≤ ·)] [∀ {i j : Iᵒᵖ} (f : i ⟶ j), IsAffineHom (D.map f)] in
+omit [IsDirected I (· ≤ ·)] [∀ {i j : Iᵒᵖ} (f : i ⟶ j), AlgebraicGeometry.IsAffineHom (D.map f)] in
 /-- A section vanishes at `y` if and only if it vanishes at the image of `y` in the stage. -/
 lemma stageEval_eq_zero_iff (k : Over (op i₀)) (x : Γ(D.obj k.left, stageOpen D U₀ k)) :
     stageEval D c U₀ y hy k x = 0 ↔
@@ -618,15 +620,15 @@ lemma stageEval_eq_zero_iff (k : Over (op i₀)) (x : Γ(D.obj k.left, stageOpen
 def pieceSet (a : Index D c U₀ y hy) : Set (D.obj a.k.left) :=
   ((D.obj a.k.left).basicOpen a.g : Set (D.obj a.k.left)) ∩ closure {c.π.app a.k.left y}
 
-omit [IsDirected I (· ≤ ·)] [∀ {i j : Iᵒᵖ} (f : i ⟶ j), IsAffineHom (D.map f)] in
+omit [IsDirected I (· ≤ ·)] [∀ {i j : Iᵒᵖ} (f : i ⟶ j), AlgebraicGeometry.IsAffineHom (D.map f)] in
 /-- The image of `y` in `S_k` lies in the piece of index `(k, g)`. -/
 lemma mem_pieceSet (a : Index D c U₀ y hy) : c.π.app a.k.left y ∈ pieceSet D c U₀ y hy a := by
   refine ⟨?_, subset_closure rfl⟩
-  rw [SetLike.mem_coe, ← Scheme.evaluation_ne_zero_iff_mem_basicOpen _ _
+  rw [SetLike.mem_coe, ← AlgebraicGeometry.Scheme.evaluation_ne_zero_iff_mem_basicOpen _ _
     (mem_stageOpen D c U₀ y hy a.k), ne_eq, ← stageEval_eq_zero_iff]
   exact a.hg
 
-omit [IsDirected I (· ≤ ·)] [∀ {i j : Iᵒᵖ} (f : i ⟶ j), IsAffineHom (D.map f)] in
+omit [IsDirected I (· ≤ ·)] [∀ {i j : Iᵒᵖ} (f : i ⟶ j), AlgebraicGeometry.IsAffineHom (D.map f)] in
 /-- In a Noetherian stage, the piece of index `(k, g)` is locally constructible. -/
 lemma isLocallyConstructible_pieceSet (a : Index D c U₀ y hy) [NoetherianSpace (D.obj a.k.left)] :
     Topology.IsLocallyConstructible (pieceSet D c U₀ y hy a) := by
@@ -637,23 +639,23 @@ lemma isLocallyConstructible_pieceSet (a : Index D c U₀ y hy) [NoetherianSpace
 
 variable {a : Index D c U₀ y hy} {t : D.obj a.k.left}
 
-omit [IsDirected I (· ≤ ·)] [∀ {i j : Iᵒᵖ} (f : i ⟶ j), IsAffineHom (D.map f)] in
+omit [IsDirected I (· ≤ ·)] [∀ {i j : Iᵒᵖ} (f : i ⟶ j), AlgebraicGeometry.IsAffineHom (D.map f)] in
 /-- A point of the piece lies in the preimage of `U₀`. -/
 lemma mem_stageOpen_of_mem_pieceSet (ht : t ∈ pieceSet D c U₀ y hy a) : t ∈ stageOpen D U₀ a.k :=
   (D.obj a.k.left).basicOpen_le a.g ht.1
 
-omit [IsDirected I (· ≤ ·)] [∀ {i j : Iᵒᵖ} (f : i ⟶ j), IsAffineHom (D.map f)] in
+omit [IsDirected I (· ≤ ·)] [∀ {i j : Iᵒᵖ} (f : i ⟶ j), AlgebraicGeometry.IsAffineHom (D.map f)] in
 /-- A section vanishing at `y` vanishes at every point of the piece. -/
 lemma evaluation_eq_zero_of_mem_pieceSet (ht : t ∈ pieceSet D c U₀ y hy a)
     (x : Γ(D.obj a.k.left, stageOpen D U₀ a.k)) (hx : stageEval D c U₀ y hy a.k x = 0) :
     (D.obj a.k.left).evaluation _ t (mem_stageOpen_of_mem_pieceSet D c U₀ y hy ht) x = 0 := by
   by_contra hne
-  have hne' := (Scheme.evaluation_ne_zero_iff_mem_basicOpen _ _ _ _).mp hne
+  have hne' := (AlgebraicGeometry.Scheme.evaluation_ne_zero_iff_mem_basicOpen _ _ _ _).mp hne
   obtain ⟨z, hz, rfl⟩ := mem_closure_iff.mp ht.2 _ ((D.obj a.k.left).basicOpen x).isOpen hne'
-  rw [stageEval_eq_zero_iff, Scheme.evaluation_eq_zero_iff_notMem_basicOpen] at hx
+  rw [stageEval_eq_zero_iff, AlgebraicGeometry.Scheme.evaluation_eq_zero_iff_notMem_basicOpen] at hx
   exact hx hz
 
-omit [IsDirected I (· ≤ ·)] [∀ {i j : Iᵒᵖ} (f : i ⟶ j), IsAffineHom (D.map f)] in
+omit [IsDirected I (· ≤ ·)] [∀ {i j : Iᵒᵖ} (f : i ⟶ j), AlgebraicGeometry.IsAffineHom (D.map f)] in
 /-- At a point of the piece, the value of `g` is a unit of the residue field. -/
 lemma isUnit_evaluation_of_mem_pieceSet (ht : t ∈ pieceSet D c U₀ y hy a) :
     IsUnit ((Ideal.Quotient.lift (stagePrime D c U₀ y hy a.k)
@@ -661,7 +663,7 @@ lemma isUnit_evaluation_of_mem_pieceSet (ht : t ∈ pieceSet D c U₀ y hy a) :
         fun x hx => evaluation_eq_zero_of_mem_pieceSet D c U₀ y hy ht x (RingHom.mem_ker.mp hx))
       (Ideal.Quotient.mk (stagePrime D c U₀ y hy a.k) a.g)) := by
   rw [Ideal.Quotient.lift_mk]
-  exact isUnit_iff_ne_zero.mpr ((Scheme.evaluation_ne_zero_iff_mem_basicOpen _ _ _ _).mpr ht.1)
+  exact isUnit_iff_ne_zero.mpr ((AlgebraicGeometry.Scheme.evaluation_ne_zero_iff_mem_basicOpen _ _ _ _).mpr ht.1)
 
 /-- The residue field of a point of the piece receives the ring of the piece. -/
 def liftResidueFieldHom (ht : t ∈ pieceSet D c U₀ y hy a) :
@@ -674,7 +676,7 @@ def liftResidueField (ht : t ∈ pieceSet D c U₀ y hy a) :
     (ringFunctor D c U₀ y hy).obj a ⟶ (D.obj a.k.left).residueField t :=
   CommRingCat.ofHom (liftResidueFieldHom D c U₀ y hy ht)
 
-omit [IsDirected I (· ≤ ·)] [∀ {i j : Iᵒᵖ} (f : i ⟶ j), IsAffineHom (D.map f)] in
+omit [IsDirected I (· ≤ ·)] [∀ {i j : Iᵒᵖ} (f : i ⟶ j), AlgebraicGeometry.IsAffineHom (D.map f)] in
 /-- The composite `A_k → (A_k / 𝔭_k)[1/g] → κ(t)` is evaluation at `t`. -/
 lemma toRingHom_comp_liftResidueField (ht : t ∈ pieceSet D c U₀ y hy a) :
     toRingHom D c U₀ y hy a ≫ liftResidueField D c U₀ y hy ht =
@@ -686,11 +688,11 @@ lemma toRingHom_comp_liftResidueField (ht : t ∈ pieceSet D c U₀ y hy a) :
 
 omit [IsDirected I (· ≤ ·)] in
 /-- **Every point of the piece factors through the piece.** -/
-lemma SpecMap_liftResidueField_stageSpecMap (hU₀ : IsAffineOpen U₀)
+lemma SpecMap_liftResidueField_stageSpecMap (hU₀ : AlgebraicGeometry.IsAffineOpen U₀)
     (ht : t ∈ pieceSet D c U₀ y hy a) :
-    Spec.map (liftResidueField D c U₀ y hy ht) ≫ stageSpecMap D c U₀ y hy hU₀ a =
+    AlgebraicGeometry.Spec.map (liftResidueField D c U₀ y hy ht) ≫ stageSpecMap D c U₀ y hy hU₀ a =
       (D.obj a.k.left).fromSpecResidueField t := by
-  rw [stageSpecMap, ← Spec.map_comp_assoc, toRingHom_comp_liftResidueField,
+  rw [stageSpecMap, ← AlgebraicGeometry.Spec.map_comp_assoc, toRingHom_comp_liftResidueField,
     IsAffineOpen.SpecMap_evaluation_fromSpec]
 
 end Points
@@ -711,32 +713,32 @@ every point of `C`.
 The set `C` is `V(𝔭) ∩ D(g)` inside an affine open of `S_k`, where `𝔭` is the prime of the image
 of `y`. -/
 theorem exists_isLocallyConstructible_isoAlong {I : Type u} [Preorder I] [IsDirected I (· ≤ ·)]
-    (D : Iᵒᵖ ⥤ Scheme.{u}) [∀ {i j : Iᵒᵖ} (f : i ⟶ j), IsAffineHom (D.map f)]
+    (D : Iᵒᵖ ⥤ AlgebraicGeometry.Scheme.{u}) [∀ {i j : Iᵒᵖ} (f : i ⟶ j), AlgebraicGeometry.IsAffineHom (D.map f)]
     [∀ i, NoetherianSpace (D.obj i)] (c : Cone D) (hc : IsLimit c) (i₀ : I)
-    {X₀ : Scheme.{u}} (g₀ : X₀ ⟶ D.obj (op i₀)) [QuasiCompact g₀] [QuasiSeparated g₀]
+    {X₀ : AlgebraicGeometry.Scheme.{u}} (g₀ : X₀ ⟶ D.obj (op i₀)) [AlgebraicGeometry.QuasiCompact g₀] [AlgebraicGeometry.QuasiSeparated g₀]
     (M N : X₀.Modules) (hM : SheafOfModules.IsFiniteLocallyFree.{u, u, u} M)
     (hN : SheafOfModules.IsFiniteLocallyFree.{u, u, u} N) (y : c.pt)
     (h : IsoAlong g₀ M N (c.pt.fromSpecResidueField y ≫ c.π.app (op i₀))) :
     ∃ (k : Over (op i₀)) (C : Set (D.obj k.left)), Topology.IsLocallyConstructible C ∧
       c.π.app k.left y ∈ C ∧
       ∀ t ∈ C, IsoAlong g₀ M N ((D.obj k.left).fromSpecResidueField t ≫ D.map k.hom) := by
-  obtain ⟨_, ⟨U₀, hU₀ : IsAffineOpen U₀, rfl⟩, hyU, -⟩ :=
+  obtain ⟨_, ⟨U₀, hU₀ : AlgebraicGeometry.IsAffineOpen U₀, rfl⟩, hyU, -⟩ :=
     (D.obj (op i₀)).isBasis_affineOpens.exists_subset_of_mem_open
       (Set.mem_univ (c.π.app (op i₀) y)) isOpen_univ
   obtain ⟨a, ha⟩ := exists_isoAlong_baseMap D c U₀ y hyU hU₀ g₀ hc M N hM hN h
   refine ⟨a.k, pieceSet D c U₀ y hyU a, isLocallyConstructible_pieceSet D c U₀ y hyU a,
     mem_pieceSet D c U₀ y hyU a, fun t ht => ?_⟩
-  refine (ha.comp (Spec.map (liftResidueField D c U₀ y hyU ht))).of_eq ?_
+  refine (ha.comp (AlgebraicGeometry.Spec.map (liftResidueField D c U₀ y hyU ht))).of_eq ?_
   rw [baseMap, ← Category.assoc, SpecMap_liftResidueField_stageSpecMap]
 
 /-- The fibre condition is inherited by the points over a point: if `M` and `N` are isomorphic on
 the fibre over `ψ t`, they are isomorphic on the fibre over `t`. -/
-lemma ResidueFieldSpreading.IsoAlong.of_residueField {X₀ S A B : Scheme.{u}} {g₀ : X₀ ⟶ S}
+lemma ResidueFieldSpreading.IsoAlong.of_residueField {X₀ S A B : AlgebraicGeometry.Scheme.{u}} {g₀ : X₀ ⟶ S}
     {M N : X₀.Modules} (ψ : A ⟶ B) (qB : B ⟶ S) (t : A)
     (h : ResidueFieldSpreading.IsoAlong g₀ M N (B.fromSpecResidueField (ψ t) ≫ qB)) :
     ResidueFieldSpreading.IsoAlong g₀ M N (A.fromSpecResidueField t ≫ ψ ≫ qB) :=
-  (h.comp (Spec.map (ψ.residueFieldMap t))).of_eq
-    (by rw [Scheme.Hom.SpecMap_residueFieldMap_fromSpecResidueField_assoc])
+  (h.comp (AlgebraicGeometry.Spec.map (ψ.residueFieldMap t))).of_eq
+    (by rw [AlgebraicGeometry.Scheme.Hom.SpecMap_residueFieldMap_fromSpecResidueField_assoc])
 
 open ResidueFieldSpreading in
 /-- **A pointwise fibre condition on the limit holds at every point of some stage.**
@@ -748,11 +750,11 @@ quasi-compact and quasi-separated, and `(M i, N i)` a family of pairs of finite 
 fibre, then there is a stage `S_j` over every point of which some pair has isomorphic pullbacks
 to the fibre. -/
 theorem exists_stage_forall_isoAlong {I : Type u} [Preorder I] [IsDirected I (· ≤ ·)]
-    (D : Iᵒᵖ ⥤ Scheme.{u}) [∀ {i j : Iᵒᵖ} (f : i ⟶ j), IsAffineHom (D.map f)]
+    (D : Iᵒᵖ ⥤ AlgebraicGeometry.Scheme.{u}) [∀ {i j : Iᵒᵖ} (f : i ⟶ j), AlgebraicGeometry.IsAffineHom (D.map f)]
     [∀ i, NoetherianSpace (D.obj i)] [∀ i : I, CompactSpace (D.obj (op i))]
     [∀ i : I, QuasiSeparatedSpace (D.obj (op i))] (c : Cone D) (hc : IsLimit c)
     [CompactSpace c.pt] [QuasiSeparatedSpace c.pt] (i₀ : I)
-    {X₀ : Scheme.{u}} (g₀ : X₀ ⟶ D.obj (op i₀)) [QuasiCompact g₀] [QuasiSeparated g₀]
+    {X₀ : AlgebraicGeometry.Scheme.{u}} (g₀ : X₀ ⟶ D.obj (op i₀)) [AlgebraicGeometry.QuasiCompact g₀] [AlgebraicGeometry.QuasiSeparated g₀]
     {ι : Type*} (M N : ι → X₀.Modules)
     (hM : ∀ i, SheafOfModules.IsFiniteLocallyFree.{u, u, u} (M i))
     (hN : ∀ i, SheafOfModules.IsFiniteLocallyFree.{u, u, u} (N i))
@@ -814,3 +816,4 @@ theorem exists_stage_forall_isoAlong {I : Type u} [Preorder I] [IsDirected I (·
 end AlgebraicGeometry
 
 end
+end Stacks

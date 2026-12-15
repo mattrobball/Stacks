@@ -28,6 +28,7 @@ of `A` over `p` and `τ : κ(q) → κ(m_S)` a `κ(p)`-algebra map. There is a u
 * `existsUnique_algHom_henselian_of_residue_datum`: the étale case of Tag 08HQ.
 -/
 
+namespace Stacks
 @[expose] public section
 
 open Algebra IsLocalRing Ideal TensorProduct in
@@ -827,3 +828,4 @@ theorem existsUnique_algHom_henselian_of_residue_datum
   exact ⟨f, hf, fun g hg => huniq g f hg hf⟩
 
 end
+end Stacks

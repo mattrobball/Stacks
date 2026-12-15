@@ -53,9 +53,10 @@ sheafification adjunction, whose components are the isomorphisms of that file.
 * [Stacks Project, Tag 06W1](https://stacks.math.columbia.edu/tag/06W1)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u v w m j jv
 
@@ -83,10 +84,11 @@ theorem Adjunction.preservesColimitsOfShape_of_comp_reflector {P Q T : Type*} [C
 end CategoryTheory
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 variable (B : BigFppfSite.{u}) (E : BigEtaleSite.{u}) (h : E.cutoff = B.cutoff)
-  (S : Scheme.{u}) (hS : B.Contains S)
-  {𝒳 : Type v} [Category.{w} 𝒳] (p : 𝒳 ⥤ BigFppfOver B S hS) (hp : p.IsFiberedInGroupoids)
+  (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
+  {𝒳 : Type v} [Category.{w} 𝒳] (p : 𝒳 ⥤ BigFppfOver B S hS) (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p))
 
 /-- **Stacks 06WJ.** The restriction `F ↦ x^*F|_{U_ét}` to the small étale site of the scheme
 below an object `x`, as a functor from the étale sheaves of modules on `𝒳` to the sheaves of
@@ -125,7 +127,7 @@ theorem isLocallyQuasicoherent_iff
     (F : SheafOfModules.{m} (ringStructureSheafCore B S hS p hp (etaleTopology B)
       (etaleTopology_le_topology B))) :
     IsLocallyQuasicoherent B E h S hS p hp F.val ↔
-      ∀ x : 𝒳, ((restrictSheafToSmallEtale B E h S hS p hp x).obj F).IsQuasicoherentOnSite :=
+      ∀ x : 𝒳, (Stacks.SheafOfModules.IsQuasicoherentOnSite ((restrictSheafToSmallEtale B E h S hS p hp x).obj F)) :=
   ⟨fun hF x => (hF.2 x).choose_spec, fun H => ⟨F.isSheaf, fun x => ⟨_, H x⟩⟩⟩
 
 section Limits
@@ -320,8 +322,8 @@ instance preservesColimitsOfShape_restrictSheafToSmallEtale (x : 𝒳) (K : Type
         restrictSheafToSmallEtale.{u, v, w, u} B E h S hS p hp x) :=
     preservesColimitsOfShape_of_natIso
       (asIso (restrictSheafificationComparison B E h S hS p hp x))
-  exact (etaleSheafificationAdjunction B S hS p hp).preservesColimitsOfShape_of_comp_reflector
-    _ K
+  exact (CategoryTheory.Adjunction.preservesColimitsOfShape_of_comp_reflector (etaleSheafificationAdjunction B S hS p hp)
+    _ K)
 
 /-- The restriction of étale sheaves of modules to a small étale site is right exact. -/
 instance preservesFiniteColimits_restrictSheafToSmallEtale (x : 𝒳) :
@@ -352,7 +354,7 @@ site of the scheme below an object preserves colimits, and quasi-coherent module
 instance isClosedUnderColimitsOfShape_isLocallyQuasicoherent (K : Type j) [Category.{jv} K]
     [HasColimitsOfShape K AddCommGrpCat.{u}]
     [∀ R : CommRingCat.{u}, HasColimitsOfShape K (ModuleCat.{u} R)]
-    [∀ U : Scheme.{u}, HasColimitsOfShape K (SheafOfModules.{u} U.ringCatSheaf)] :
+    [∀ U : AlgebraicGeometry.Scheme.{u}, HasColimitsOfShape K (SheafOfModules.{u} U.ringCatSheaf)] :
     (isLocallyQuasicoherent.{u, v, w, u} B E h S hS p hp).IsClosedUnderColimitsOfShape K where
   colimitsOfShape_le := by
     rintro F ⟨c⟩
@@ -405,3 +407,4 @@ instance isClosedUnderFiniteProducts_isLocallyQuasicoherent :
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

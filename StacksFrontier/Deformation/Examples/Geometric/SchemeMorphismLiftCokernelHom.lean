@@ -64,11 +64,12 @@ nose, only the derivations to take their values in `f_*𝒪_X`.
   homomorphisms are taken out of.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.CategoryTheory.Limits
 open RingedSpaceModuleAdjunction
-open AlgebraicGeometry.RingedSpaceThickening (pulledConormalMap
+open _root_.Stacks.AlgebraicGeometry.RingedSpaceThickening (pulledConormalMap
   pulledCokernelConormalIsoPullbackCotangent)
 
 universe u
@@ -108,3 +109,4 @@ def schemeMorphismDerivationsEquivCokernelHom
 end Deformation.Examples
 
 end
+end Stacks

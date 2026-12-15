@@ -118,7 +118,7 @@ namespace AlgebraicGeometry
 
 /-- **The spectra of the factors of a finite product of rings cover the spectrum of the
 product.** This is surjectivity of `PrimeSpectrum.sigmaToPi`. -/
-public theorem iUnion_range_specMap_evalRingHom {ι : Type} [Finite ι] (R : ι → Type u)
+public theorem _root_.Stacks.AlgebraicGeometry.iUnion_range_specMap_evalRingHom {ι : Type} [Finite ι] (R : ι → Type u)
     [∀ i, CommRing (R i)] :
     (⋃ i, Set.range (Spec.map (CommRingCat.ofHom (Pi.evalRingHom R i)))) = Set.univ := by
   refine Set.eq_univ_of_forall fun x ↦ ?_
@@ -128,7 +128,7 @@ public theorem iUnion_range_specMap_evalRingHom {ι : Type} [Finite ι] (R : ι 
 /-- **A scheme mapping compatibly into two distinct factors of a finite product of rings is
 empty**: distinct factors of a product ring have disjoint spectra inside the spectrum of the
 product. This is injectivity of `PrimeSpectrum.sigmaToPi`. -/
-public theorem isEmpty_of_commSq_specMap_evalRingHom {ι : Type} (R : ι → Type u)
+public theorem _root_.Stacks.AlgebraicGeometry.isEmpty_of_commSq_specMap_evalRingHom {ι : Type} (R : ι → Type u)
     [∀ i, CommRing (R i)] {i j : ι} (hij : i ≠ j) {Z : Scheme.{u}}
     {a : Z ⟶ Spec (CommRingCat.of (R i))} {b : Z ⟶ Spec (CommRingCat.of (R j))}
     (h : a ≫ Spec.map (CommRingCat.ofHom (Pi.evalRingHom R i)) =
@@ -149,14 +149,14 @@ namespace AdequateFunctor
 compatibly with the canonical map from the algebra. `AdequateFunctor.cechBaseChange` is built
 from a pushout of commutative rings, and `Algebra.IsPushout.equiv` identifies that pushout with
 the tensor product. -/
-public theorem exists_ringEquiv_cechBaseChange {A A' : Type u} [CommRing A] [CommRing A']
+public theorem _root_.Stacks.AdequateFunctor.exists_ringEquiv_cechBaseChange {A A' : Type u} [CommRing A] [CommRing A']
     [Algebra A A'] (B : CommAlgCat.{u} A) (f : A →+* A') (hf : algebraMap A A' = f) :
-    ∃ e : (↥B ⊗[A] A') ≃+* ↥((cechBaseChange f).obj B),
-      ∀ b : ↥B, e (b ⊗ₜ (1 : A')) = ((cechUnit f).app B).hom b := by
+    ∃ e : (↥B ⊗[A] A') ≃+* ↥((Stacks.AdequateFunctor.cechBaseChange f).obj B),
+      ∀ b : ↥B, e (b ⊗ₜ (1 : A')) = ((Stacks.AdequateFunctor.cechUnit f).app B).hom b := by
   subst hf
   set f := algebraMap A A'
-  set B' : Type u := ↥((baseChangeFunctor f).obj B)
-  let : Algebra ↥B B' := (((baseChangeRingHom f).app (op (op B))).hom).toAlgebra
+  set B' : Type u := ↥((Stacks.AdequateFunctor.baseChangeFunctor f).obj B)
+  let : Algebra ↥B B' := (((Stacks.AdequateFunctor.baseChangeRingHom f).app (op (op B))).hom).toAlgebra
   let : Algebra A B' := ((algebraMap A' B').comp f).toAlgebra
   let : IsScalarTower A A' B' := IsScalarTower.of_algebraMap_eq' rfl
   set U := (commAlgCatEquivUnder (CommRingCat.of A)).functor.obj B
@@ -179,7 +179,7 @@ public theorem exists_ringEquiv_cechBaseChange {A A' : Type u} [CommRing A] [Com
 /-- **An algebra over a ring presented as a finite product is the product of its base changes
 to the factors**, in the form the tensor product gives it. The presentation is taken as an
 algebra isomorphism `ε` rather than read off the two algebra structures on a product type. -/
-public theorem bijective_tmul_one_pi {R : Type u} [CommRing R] {ι : Type*} [Finite ι]
+public theorem _root_.Stacks.AdequateFunctor.bijective_tmul_one_pi {R : Type u} [CommRing R] {ι : Type*} [Finite ι]
     (R' : ι → Type u) [∀ j, CommRing (R' j)] [∀ j, Algebra R (R' j)]
     (C : Type u) [CommRing C] [Algebra R C] (ε : R ≃ₐ[R] (∀ j, R' j)) :
     Function.Bijective (fun c : C ↦ fun j ↦ (c ⊗ₜ[R] (1 : R' j))) := by
@@ -200,49 +200,49 @@ public theorem bijective_tmul_one_pi {R : Type u} [CommRing R] {ι : Type*} [Fin
 
 /-- **An algebra over a finite product ring is the product of its base changes along the
 projections**, through the canonical maps of `AdequateFunctor.cechUnit`. -/
-public theorem bijective_pi_cechUnit {ι : Type} [Finite ι]
+public theorem _root_.Stacks.AdequateFunctor.bijective_pi_cechUnit {ι : Type} [Finite ι]
     (D : ι → Type u) [∀ j, CommRing (D j)] (C : CommAlgCat.{u} (∀ j, D j)) :
     Function.Bijective (fun (c : ↥C) (j : ι) ↦
-      ((cechUnit (Pi.evalRingHom D j)).app C).hom c) := by
+      ((Stacks.AdequateFunctor.cechUnit (Pi.evalRingHom D j)).app C).hom c) := by
   let : ∀ j, Algebra (∀ k, D k) (D j) := fun j ↦ (Pi.evalRingHom D j).toAlgebra
   let ε : (∀ k, D k) ≃ₐ[∀ k, D k] (∀ j, D j) :=
     AlgEquiv.ofCommutes (RingEquiv.refl (∀ k, D k)) fun _ ↦ rfl
-  choose e he using fun j ↦ exists_ringEquiv_cechBaseChange (A := ∀ k, D k) (A' := D j) C
+  choose e he using fun j ↦ Stacks.AdequateFunctor.exists_ringEquiv_cechBaseChange (A := ∀ k, D k) (A' := D j) C
     (Pi.evalRingHom D j) rfl
-  have key : (fun (c : ↥C) (j : ι) ↦ ((cechUnit (Pi.evalRingHom D j)).app C).hom c) =
+  have key : (fun (c : ↥C) (j : ι) ↦ ((Stacks.AdequateFunctor.cechUnit (Pi.evalRingHom D j)).app C).hom c) =
       (fun (z : ∀ j, ↥C ⊗[∀ k, D k] D j) (j : ι) ↦ e j (z j)) ∘
         (fun (c : ↥C) (j : ι) ↦ c ⊗ₜ[∀ k, D k] (1 : D j)) :=
     funext fun c ↦ funext fun j ↦ (he j c).symm
   rw [key]
   exact (Equiv.piCongrRight fun j ↦ (e j).toEquiv).bijective.comp
-    (bijective_tmul_one_pi (R := ∀ k, D k) D ↥C ε)
+    (Stacks.AdequateFunctor.bijective_tmul_one_pi (R := ∀ k, D k) D ↥C ε)
 
 /-- The isomorphism of `AdequateFunctor.bijective_pi_cechUnit`: an algebra over a finite
 product ring is the product of its base changes along the projections. -/
-public noncomputable def cechUnitPiEquiv {ι : Type} [Fintype ι] [DecidableEq ι]
+public noncomputable def _root_.Stacks.AdequateFunctor.cechUnitPiEquiv {ι : Type} [Fintype ι] [DecidableEq ι]
     (D : ι → Type u) [∀ j, CommRing (D j)] (C : CommAlgCat.{u} (∀ j, D j)) :
-    ↥C ≃+* (∀ j, ↥((cechBaseChange (Pi.evalRingHom D j)).obj C)) :=
+    ↥C ≃+* (∀ j, ↥((Stacks.AdequateFunctor.cechBaseChange (Pi.evalRingHom D j)).obj C)) :=
   RingEquiv.ofBijective
-    (RingHom.pi fun j ↦ ((cechUnit (Pi.evalRingHom D j)).app C).hom.toRingHom)
-    (bijective_pi_cechUnit D C)
+    (RingHom.pi fun j ↦ ((Stacks.AdequateFunctor.cechUnit (Pi.evalRingHom D j)).app C).hom.toRingHom)
+    (Stacks.AdequateFunctor.bijective_pi_cechUnit D C)
 
 /-- **The spectrum of an algebra over a finite product ring is the disjoint union of the
 spectra of its base changes along the projections.** The isomorphism is produced existentially
 so that it is an opaque constant where it is used: typeclass synthesis does not see through a
 local definition whose body is `AdequateFunctor.cechUnitPiEquiv`. -/
-public theorem exists_isIso_specMap_cechUnitPi {ι : Type} [Finite ι]
+public theorem _root_.Stacks.AdequateFunctor.exists_isIso_specMap_cechUnitPi {ι : Type} [Finite ι]
     (D : ι → Type u) [∀ j, CommRing (D j)] (C : CommAlgCat.{u} (∀ j, D j)) :
-    ∃ k : Spec (CommRingCat.of (∀ j, ↥((cechBaseChange (Pi.evalRingHom D j)).obj C))) ⟶
+    ∃ k : Spec (CommRingCat.of (∀ j, ↥((Stacks.AdequateFunctor.cechBaseChange (Pi.evalRingHom D j)).obj C))) ⟶
         Spec (CommRingCat.of ↥C),
       IsIso k ∧ ∀ j, Spec.map (CommRingCat.ofHom
-          ((cechUnit (Pi.evalRingHom D j)).app C).hom.toRingHom) =
+          ((Stacks.AdequateFunctor.cechUnit (Pi.evalRingHom D j)).app C).hom.toRingHom) =
         Spec.map (CommRingCat.ofHom (Pi.evalRingHom
-          (fun j ↦ ↥((cechBaseChange (Pi.evalRingHom D j)).obj C)) j)) ≫ k := by
+          (fun j ↦ ↥((Stacks.AdequateFunctor.cechBaseChange (Pi.evalRingHom D j)).obj C)) j)) ≫ k := by
   classical
   have := Fintype.ofFinite ι
   let kiso : CommRingCat.of ↥C ≅
-      CommRingCat.of (∀ j, ↥((cechBaseChange (Pi.evalRingHom D j)).obj C)) :=
-    (cechUnitPiEquiv D C).toCommRingCatIso
+      CommRingCat.of (∀ j, ↥((Stacks.AdequateFunctor.cechBaseChange (Pi.evalRingHom D j)).obj C)) :=
+    (Stacks.AdequateFunctor.cechUnitPiEquiv D C).toCommRingCatIso
   refine ⟨Spec.map kiso.hom, ⟨Spec.map kiso.inv, ?_, ?_⟩, fun j ↦ ?_⟩
   · rw [← Spec.map_comp, kiso.inv_hom_id, Spec.map_id]
   · rw [← Spec.map_comp, kiso.hom_inv_id, Spec.map_id]
@@ -256,55 +256,55 @@ variable {ι : Type} [Finite ι] (D : ι → Type u) [∀ j, CommRing (D j)]
 
 /-- **The spectrum of a base change of an algebra over a product ring along a projection is an
 open subscheme of its spectrum.** -/
-public theorem isOpenImmersion_specMap_cechUnit (j : ι) :
+public theorem _root_.Stacks.AdequateFunctor.isOpenImmersion_specMap_cechUnit (j : ι) :
     IsOpenImmersion (Spec.map (CommRingCat.ofHom
-      ((cechUnit (Pi.evalRingHom D j)).app C).hom.toRingHom)) := by
-  obtain ⟨k, hk, hkeq⟩ := exists_isIso_specMap_cechUnitPi D C
+      ((Stacks.AdequateFunctor.cechUnit (Pi.evalRingHom D j)).app C).hom.toRingHom)) := by
+  obtain ⟨k, hk, hkeq⟩ := Stacks.AdequateFunctor.exists_isIso_specMap_cechUnitPi D C
   have := hk
   rw [hkeq j]
   exact @IsOpenImmersion.comp _ _ _ _ _
     (inferInstance : IsOpenImmersion (Spec.map (CommRingCat.ofHom
-      (Pi.evalRingHom (fun i ↦ ↥((cechBaseChange (Pi.evalRingHom D i)).obj C)) j))))
+      (Pi.evalRingHom (fun i ↦ ↥((Stacks.AdequateFunctor.cechBaseChange (Pi.evalRingHom D i)).obj C)) j))))
     inferInstance
 
 /-- **The spectra of the base changes of an algebra over a product ring along the projections
 cover its spectrum.** -/
-public theorem iUnion_range_specMap_cechUnit :
+public theorem _root_.Stacks.AdequateFunctor.iUnion_range_specMap_cechUnit :
     (⋃ j, Set.range (Spec.map (CommRingCat.ofHom
-      ((cechUnit (Pi.evalRingHom D j)).app C).hom.toRingHom))) = Set.univ := by
-  obtain ⟨k, hk, hkeq⟩ := exists_isIso_specMap_cechUnitPi D C
+      ((Stacks.AdequateFunctor.cechUnit (Pi.evalRingHom D j)).app C).hom.toRingHom))) = Set.univ := by
+  obtain ⟨k, hk, hkeq⟩ := Stacks.AdequateFunctor.exists_isIso_specMap_cechUnitPi D C
   have := hk
   have hcancel : ∀ y : ↥(Spec (CommRingCat.of ↥C)), k ((inv k) y) = y := fun y ↦ by
     rw [← Scheme.Hom.comp_apply, IsIso.inv_hom_id]
     rfl
   refine Set.eq_univ_of_forall fun x ↦ ?_
   obtain ⟨j, p, hp⟩ := Set.mem_iUnion.mp (by
-    rw [AlgebraicGeometry.iUnion_range_specMap_evalRingHom
-      (fun j ↦ ↥((cechBaseChange (Pi.evalRingHom D j)).obj C))]
+    rw [Stacks.AlgebraicGeometry.iUnion_range_specMap_evalRingHom
+      (fun j ↦ ↥((Stacks.AdequateFunctor.cechBaseChange (Pi.evalRingHom D j)).obj C))]
     exact Set.mem_univ ((inv k) x))
   refine Set.mem_iUnion.mpr ⟨j, p, ?_⟩
   rw [hkeq j]
   change k ((Spec.map (CommRingCat.ofHom (Pi.evalRingHom
-    (fun j ↦ ↥((cechBaseChange (Pi.evalRingHom D j)).obj C)) j))) p) = x
+    (fun j ↦ ↥((Stacks.AdequateFunctor.cechBaseChange (Pi.evalRingHom D j)).obj C)) j))) p) = x
   rw [hp]
   exact hcancel x
 
 /-- **Two distinct base changes of an algebra over a product ring have no common source over
 its spectrum.** -/
-public theorem isEmpty_of_commSq_specMap_cechUnit {i j : ι} (hij : i ≠ j) {Z : Scheme.{u}}
-    {a : Z ⟶ Spec (CommRingCat.of ↥((cechBaseChange (Pi.evalRingHom D i)).obj C))}
-    {b : Z ⟶ Spec (CommRingCat.of ↥((cechBaseChange (Pi.evalRingHom D j)).obj C))}
+public theorem _root_.Stacks.AdequateFunctor.isEmpty_of_commSq_specMap_cechUnit {i j : ι} (hij : i ≠ j) {Z : Scheme.{u}}
+    {a : Z ⟶ Spec (CommRingCat.of ↥((Stacks.AdequateFunctor.cechBaseChange (Pi.evalRingHom D i)).obj C))}
+    {b : Z ⟶ Spec (CommRingCat.of ↥((Stacks.AdequateFunctor.cechBaseChange (Pi.evalRingHom D j)).obj C))}
     (h : a ≫ Spec.map (CommRingCat.ofHom
-          ((cechUnit (Pi.evalRingHom D i)).app C).hom.toRingHom) =
+          ((Stacks.AdequateFunctor.cechUnit (Pi.evalRingHom D i)).app C).hom.toRingHom) =
       b ≫ Spec.map (CommRingCat.ofHom
-          ((cechUnit (Pi.evalRingHom D j)).app C).hom.toRingHom)) :
+          ((Stacks.AdequateFunctor.cechUnit (Pi.evalRingHom D j)).app C).hom.toRingHom)) :
     IsEmpty Z := by
-  obtain ⟨k, hk, hkeq⟩ := exists_isIso_specMap_cechUnitPi D C
+  obtain ⟨k, hk, hkeq⟩ := Stacks.AdequateFunctor.exists_isIso_specMap_cechUnitPi D C
   have := hk
   rw [hkeq i, hkeq j] at h
   simp only [← Category.assoc] at h
-  exact AlgebraicGeometry.isEmpty_of_commSq_specMap_evalRingHom
-    (fun j ↦ ↥((cechBaseChange (Pi.evalRingHom D j)).obj C)) hij ((cancel_mono k).mp h)
+  exact Stacks.AlgebraicGeometry.isEmpty_of_commSq_specMap_evalRingHom
+    (fun j ↦ ↥((Stacks.AdequateFunctor.cechBaseChange (Pi.evalRingHom D j)).obj C)) hij ((cancel_mono k).mp h)
 
 end PiCover
 
@@ -312,7 +312,7 @@ end AdequateFunctor
 
 namespace Stacks.Adequate
 
-variable {τ : CoveringTopology} {S : Scheme.{u}}
+variable {τ : AlgebraicGeometry.CoveringTopology} {S : Scheme.{u}}
 
 /-! ### The empty sieve covers an empty object of the site -/
 
@@ -336,7 +336,7 @@ section Product
 
 variable (B : BigSite τ S) (F : SheafOfModules.{max u m} B.structureSheaf)
   {ι : Type} [Finite ι] (D : ι → Type u) [∀ j, CommRing (D j)]
-  (hD : ∀ j, schemeSizeBelow B.cutoff (Spec (CommRingCat.of (D j))))
+  (hD : ∀ j, AlgebraicGeometry.schemeSizeBelow B.cutoff (Spec (CommRingCat.of (D j))))
   (hmap : Spec (CommRingCat.of (∀ j, D j)) ⟶ S)
 
 /-- **The sections of `F` over the spectrum of an algebra of the site over a product base ring
@@ -346,20 +346,20 @@ The base changes are the degree-one Čech terms of the projections, their spectr
 of the decomposition `Spec C = ⨆ⱼ Spec (C ⊗_{A'} A'ⱼ)`, and the restriction maps are the Čech
 augmentations. -/
 public theorem bijective_cechAugmentationOn_pi
-    (C : AdequateFunctor.AlgebrasInSite (∀ j, D j) (schemeSizeBelow B.cutoff)) :
+    (C : AdequateFunctor.AlgebrasInSite (∀ j, D j) (AlgebraicGeometry.schemeSizeBelow B.cutoff)) :
     Function.Bijective (fun (x : (affineSectionFunctor B F
         (CommRingCat.of (∀ j, D j)) hmap).obj (op (op C))) (j : ι) ↦
-      ((AdequateFunctor.cechAugmentationOn (Pi.evalRingHom D j) (schemeSizeBelow B.cutoff)
+      ((AdequateFunctor.cechAugmentationOn (Pi.evalRingHom D j) (AlgebraicGeometry.schemeSizeBelow B.cutoff)
         (siteBaseChangeClosed (Pi.evalRingHom D j) (hD j))
         (affineSectionFunctor B F (CommRingCat.of (∀ j, D j)) hmap)).app (op (op C))) x) := by
   -- the covering family, in the site and in schemes
   set V : ι → B.category := fun j ↦
     (affineSpecOver B (CommRingCat.of (∀ j, D j)) hmap).obj (op
-      ((AdequateFunctor.cechBaseChangeOn (Pi.evalRingHom D j) (schemeSizeBelow B.cutoff)
+      ((AdequateFunctor.cechBaseChangeOn (Pi.evalRingHom D j) (AlgebraicGeometry.schemeSizeBelow B.cutoff)
         (siteBaseChangeClosed (Pi.evalRingHom D j) (hD j))).obj C)) with hV
   set w : ∀ j, V j ⟶ (affineSpecOver B (CommRingCat.of (∀ j, D j)) hmap).obj (op C) := fun j ↦
     (affineSpecOver B (CommRingCat.of (∀ j, D j)) hmap).map
-      ((AdequateFunctor.cechUnitOn (Pi.evalRingHom D j) (schemeSizeBelow B.cutoff)
+      ((AdequateFunctor.cechUnitOn (Pi.evalRingHom D j) (AlgebraicGeometry.schemeSizeBelow B.cutoff)
         (siteBaseChangeClosed (Pi.evalRingHom D j) (hD j))).app C).op with hw
   have hleft : ∀ j, (B.toOver.map (w j)).left = Spec.map (CommRingCat.ofHom
       ((AdequateFunctor.cechUnit (Pi.evalRingHom D j)).app C.obj).hom.toRingHom) :=
@@ -392,8 +392,8 @@ public theorem bijective_cechAugmentationOn_pi
   rw [Function.bijective_iff_existsUnique]
   intro x
   obtain ⟨t, ht, huniq⟩ :=
-    (isSheaf_forget_presheaf.{u, m} B F).existsUnique_section_of_disjoint_arrows
-      w hcov hmono hdisj x
+    (CategoryTheory.Presieve.IsSheaf.existsUnique_section_of_disjoint_arrows (isSheaf_forget_presheaf.{u, m} B F)
+      w hcov hmono hdisj x)
   exact ⟨t, funext ht, fun y hy ↦ huniq y fun j ↦ congrFun hy j⟩
 
 /-- **The affine-section functor at a product base ring is the product of the degree-one Čech
@@ -402,7 +402,7 @@ limit is detected objectwise by `Stacks.Adequate.bijective_cechAugmentationOn_pi
 public noncomputable def isLimitFanCechOnceOn_pi :
     IsLimit (Fan.mk (affineSectionFunctor B F (CommRingCat.of (∀ j, D j)) hmap)
       (fun j ↦ AdequateFunctor.cechAugmentationOn (Pi.evalRingHom D j)
-        (schemeSizeBelow B.cutoff) (siteBaseChangeClosed (Pi.evalRingHom D j) (hD j))
+        (AlgebraicGeometry.schemeSizeBelow B.cutoff) (siteBaseChangeClosed (Pi.evalRingHom D j) (hD j))
         (affineSectionFunctor B F (CommRingCat.of (∀ j, D j)) hmap))) :=
   PresheafOfModules.evaluationJointlyReflectsLimits _ _ fun X ↦
     isLimitOfBijectiveDiscreteCone _
@@ -422,16 +422,16 @@ the projections, by `Stacks.Adequate.isLimitFanCechOnceOn_pi`; each of those is 
 `AdequateFunctor.isAdequate_pushforwardOn`, applied to `F_{F, A'ⱼ}` read through
 `Stacks.Adequate.affineSectionRestriction`; and a finite product of adequate functors is
 adequate by `Stacks.Adequate.affineAdequateFiniteProducts`. -/
-public theorem standardAffineProductAdequacy {τ : CoveringTopology} {S : Scheme.{u}}
+public theorem standardAffineProductAdequacy {τ : AlgebraicGeometry.CoveringTopology} {S : Scheme.{u}}
     (B : BigSite τ S) (F : SheafOfModules.{max u m} B.structureSheaf) :
     StandardAffineProductAdequacy.{u, m} B F := by
   classical
   intro A f hA n A' g hstd hsize hadq
   set D : Fin n → Type u := fun j ↦ ↥(coveringAlgebra A' g j)
-  have hD : ∀ j, schemeSizeBelow B.cutoff (Spec (CommRingCat.of (D j))) := hsize
+  have hD : ∀ j, AlgebraicGeometry.schemeSizeBelow B.cutoff (Spec (CommRingCat.of (D j))) := hsize
   set hmap : Spec (CommRingCat.of (∀ j, D j)) ⟶ S :=
     Spec.map (CommRingCat.ofHom (algebraMap ↥A ↥(coveringPi A' g))) ≫ f with hmap0
-  have hPi : schemeSizeBelow B.cutoff (Spec (CommRingCat.of (∀ j, D j))) :=
+  have hPi : AlgebraicGeometry.schemeSizeBelow B.cutoff (Spec (CommRingCat.of (∀ j, D j))) :=
     schemeSizeBelow_Spec_pi B A' hsize
   -- the structure morphism of the `j`-th factor, read through the product
   have hgj : ∀ j, Spec.map (CommRingCat.ofHom (Pi.evalRingHom D j)) ≫ hmap = g j ≫ f :=
@@ -444,31 +444,31 @@ public theorem standardAffineProductAdequacy {τ : CoveringTopology} {S : Scheme
     _ _ (isLimitFanCechOnceOn_pi B F D hD hmap) ?_
   rintro ⟨j⟩
   change AdequateFunctor.IsAdequate _ (AdequateFunctor.cechOnceOn (Pi.evalRingHom D j)
-    (schemeSizeBelow B.cutoff) (siteBaseChangeClosed (Pi.evalRingHom D j) (hD j))
+    (AlgebraicGeometry.schemeSizeBelow B.cutoff) (siteBaseChangeClosed (Pi.evalRingHom D j) (hD j))
     (affineSectionFunctor B F (CommRingCat.of (∀ j, D j)) hmap))
   rw [AdequateFunctor.cechOnceOn_eq_pushforwardOn]
   refine AdequateFunctor.isAdequate_pushforwardOn.{m} (Pi.evalRingHom D j)
-    (schemeSizeBelow B.cutoff) (siteBaseChangeClosed (Pi.evalRingHom D j) (hD j)) _ ?_
+    (AlgebraicGeometry.schemeSizeBelow B.cutoff) (siteBaseChangeClosed (Pi.evalRingHom D j) (hD j)) _ ?_
   obtain ⟨e⟩ := affineSectionRestriction.{u, m} B F (CommRingCat.of (∀ j, D j))
     (CommRingCat.of (D j)) (CommRingCat.ofHom (Pi.evalRingHom D j)) hmap
   have hadq' : AdequateFunctor.IsAdequate
-      (AdequateFunctor.siteAlgebraInclusion (D j) (schemeSizeBelow B.cutoff))
+      (AdequateFunctor.siteAlgebraInclusion (D j) (AlgebraicGeometry.schemeSizeBelow B.cutoff))
       (affineSectionFunctor B F (CommRingCat.of (D j))
         (Spec.map (CommRingCat.ofHom (Pi.evalRingHom D j)) ≫ hmap)) := by
     rw [hgj j]
     exact hadq j
   exact hadq'.of_iso (e ≪≫ (AdequateFunctor.restrictFunctorOn.{max u m, u}
-      (Pi.evalRingHom D j) (schemeSizeBelow B.cutoff)).mapIso
+      (Pi.evalRingHom D j) (AlgebraicGeometry.schemeSizeBelow B.cutoff)).mapIso
         (AdequateFunctor.presheafOfModulesUliftIso.{u, max u m} _ _) ≪≫
     (AdequateFunctor.restrictZeroOnIso.{max u m} (Pi.evalRingHom D j)
-      (schemeSizeBelow B.cutoff) _).symm).symm
+      (AlgebraicGeometry.schemeSizeBelow B.cutoff) _).symm).symm
 
 /-- **`Stacks.Adequate.StandardAffineDescent` holds, with no hypothesis.** This is the last
 input of [Stacks, Tag 06VI] that the library did not supply:
 `Stacks.Adequate.standardAffineDescent_of_productAdequacy` reduced it to
 `Stacks.Adequate.StandardAffineProductAdequacy`, and
 `Stacks.Adequate.standardAffineProductAdequacy` proves that. -/
-public theorem standardAffineDescent {τ : CoveringTopology} {S : Scheme.{u}}
+public theorem standardAffineDescent {τ : AlgebraicGeometry.CoveringTopology} {S : Scheme.{u}}
     (B : BigSite τ S) (F : SheafOfModules.{max u m} B.structureSheaf) :
     StandardAffineDescent.{u, m} B F :=
   standardAffineDescent_of_productAdequacy.{u, m} B F (standardAffineProductAdequacy.{u, m} B F)

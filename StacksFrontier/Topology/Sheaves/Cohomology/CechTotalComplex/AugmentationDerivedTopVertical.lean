@@ -83,7 +83,7 @@ open Stacks.Cech.CupProduct (tensorModules)
 open Stacks.Cech.ModuleCupProduct (CoeffRing sectionsComplexFunctor totalCechComplexFunctorA)
 open Stacks.SheafOfModules.Tensor (sheafTensor)
 open Stacks.Cohomology.GlobalKunneth (baseSections tensorBase)
-open CochainComplex.DerivedTensor (canonicalDerivedTensorProductFunctor)
+open _root_.Stacks.CochainComplex.DerivedTensor (canonicalDerivedTensorProductFunctor)
 open scoped CategoryTheory.Prod
 
 universe u w uC vC
@@ -100,7 +100,7 @@ tensor bifunctor `Stacks.Cech.CupProduct.tensorModules`** of the Čech cup produ
 [Stacks, Tag 07MB]. This holds by definition: `tensorModules R` is
 `MonoidalCategory.curriedTensor (ModuleCat R)` and `HomologicalComplex.tensorHom` is
 `HomologicalComplex.mapBifunctorMap` at that bifunctor. -/
-theorem tensorHom_eq_mapBifunctorMap_tensorModules {K K' L L' : CochainComplex (ModuleCat.{u} R) ℤ}
+theorem _root_.Stacks.CochainComplex.DerivedTensor.ToTotal.tensorHom_eq_mapBifunctorMap_tensorModules {K K' L L' : CochainComplex (ModuleCat.{u} R) ℤ}
     (a : K ⟶ K') (b : L ⟶ L') :
     HomologicalComplex.tensorHom a b =
       HomologicalComplex.mapBifunctorMap a b (tensorModules R) (up ℤ) :=
@@ -109,11 +109,11 @@ theorem tensorHom_eq_mapBifunctorMap_tensorModules {K K' L L' : CochainComplex (
 /-- **The total tensor complex of a morphism of pairs `(a, b)` is the `mapBifunctorMap` of `a`
 and `b` at `Stacks.Cech.CupProduct.tensorModules`**: tensoring in each variable separately
 composes to tensoring in both. -/
-theorem totalTensorPair_map_eq_tensorModules
+theorem _root_.Stacks.CochainComplex.DerivedTensor.ToTotal.totalTensorPair_map_eq_tensorModules
     {K K' L L' : CochainComplex (ModuleCat.{u} R) ℤ} (a : K ⟶ K') (b : L ⟶ L') :
-    (totalTensorPair R).map (a ×ₘ b) =
+    (Stacks.CochainComplex.DerivedTensor.ToTotal.totalTensorPair R).map (a ×ₘ b) =
       HomologicalComplex.mapBifunctorMap a b (tensorModules R) (up ℤ) :=
-  (totalTensorPair_map a b).trans (tensorHom_eq_mapBifunctorMap_tensorModules R a b)
+  (Stacks.CochainComplex.DerivedTensor.ToTotal.totalTensorPair_map a b).trans (Stacks.CochainComplex.DerivedTensor.ToTotal.tensorHom_eq_mapBifunctorMap_tensorModules R a b)
 
 /-- **The top vertical of [Stacks, Tag 0FKV]'s left-hand column.**
 
@@ -126,18 +126,18 @@ The target is written with `HomologicalComplex.mapBifunctorMap` of
 `Stacks.Cech.CupProduct.tensorModules`, as in the Čech augmentation square
 `Stacks.Cech.LinearCupProduct.naiveCupProduct_cechCupProduct`.  It holds for all complexes,
 K-flat or not, bounded or not. -/
-theorem canonicalDerivedToTensorNatTrans_naturality
+theorem _root_.Stacks.CochainComplex.DerivedTensor.ToTotal.canonicalDerivedToTensorNatTrans_naturality
     {K K' L L' : CochainComplex (ModuleCat.{u} R) ℤ} (a : K ⟶ K') (b : L ⟶ L') :
     (Functor.uncurry.obj (canonicalDerivedTensorProductFunctor R)).map
           (DerivedCategory.Q.map a ×ₘ DerivedCategory.Q.map b) ≫
-        (canonicalDerivedToTensorNatTrans R).app (K', L') =
-      (canonicalDerivedToTensorNatTrans R).app (K, L) ≫
+        (Stacks.CochainComplex.DerivedTensor.ToTotal.canonicalDerivedToTensorNatTrans R).app (K', L') =
+      (Stacks.CochainComplex.DerivedTensor.ToTotal.canonicalDerivedToTensorNatTrans R).app (K, L) ≫
         DerivedCategory.Q.map
           (HomologicalComplex.mapBifunctorMap a b (tensorModules R) (up ℤ)) :=
-  ((canonicalDerivedToTensorNatTrans R).naturality (a ×ₘ b)).trans
+  ((Stacks.CochainComplex.DerivedTensor.ToTotal.canonicalDerivedToTensorNatTrans R).naturality (a ×ₘ b)).trans
     (congrArg
-      (fun f => (canonicalDerivedToTensorNatTrans R).app (K, L) ≫ DerivedCategory.Q.map f)
-      (totalTensorPair_map_eq_tensorModules R a b))
+      (fun f => (Stacks.CochainComplex.DerivedTensor.ToTotal.canonicalDerivedToTensorNatTrans R).app (K, L) ≫ DerivedCategory.Q.map f)
+      (Stacks.CochainComplex.DerivedTensor.ToTotal.totalTensorPair_map_eq_tensorModules R a b))
 
 /-- **The three squares of [Stacks, Tag 0FKV]'s left-hand column pasted, with every object,
 morphism and comparison a variable.**
@@ -146,7 +146,7 @@ Given a naturality square `hnat` for the two comparisons `ntl`, `ntu` along `a`,
 commuting square `haug` for `mbm`, `cup`, `nv`, `c`, and a factorization `hq` of `c` followed by
 `g`, the canonical comparison followed by `cup` and `g`, precomposed with `a ⊗^𝐋 b`, is the
 canonical comparison followed by `nv` and `r`. -/
-theorem canonicalDerivedToTensorNatTrans_comp_of_paste
+theorem _root_.Stacks.CochainComplex.DerivedTensor.ToTotal.canonicalDerivedToTensorNatTrans_comp_of_paste
     {X X2 Y Y2 Z Z2 T T2 : CochainComplex (ModuleCat.{u} R) ℤ}
     (a : X ⟶ X2) (b : Y ⟶ Y2) (c : Z ⟶ Z2)
     (mbm : T ⟶ T2) (nv : T ⟶ Z) (cup : T2 ⟶ Z2)
@@ -172,7 +172,7 @@ theorem canonicalDerivedToTensorNatTrans_comp_of_paste
 `canonicalDerivedToTensorComp` at `cup`, followed by `g`, precomposed with `a ⊗^𝐋 b`, is
 `canonicalDerivedToTensorComp` at `nv` followed by `r`, as soon as
 `Tot(a ⊗ b) ≫ cup = nv ≫ c` and `Q c ≫ g = r`. -/
-theorem canonicalDerivedToTensorComp_paste
+theorem _root_.Stacks.CochainComplex.DerivedTensor.ToTotal.canonicalDerivedToTensorComp_paste
     {X X2 Y Y2 Z Z2 : CochainComplex (ModuleCat.{u} R) ℤ}
     (a : X ⟶ X2) (b : Y ⟶ Y2) (c : Z ⟶ Z2)
     (nv : HomologicalComplex.mapBifunctor X Y (tensorModules R) (up ℤ) ⟶ Z)
@@ -183,15 +183,15 @@ theorem canonicalDerivedToTensorComp_paste
     (hq : DerivedCategory.Q.map c ≫ g = r) :
     (Functor.uncurry.obj (canonicalDerivedTensorProductFunctor R)).map
           (DerivedCategory.Q.map a ×ₘ DerivedCategory.Q.map b) ≫
-        canonicalDerivedToTensorComp R X2 Y2 Z2 cup ≫ g =
-      canonicalDerivedToTensorComp R X Y Z nv ≫ r := by
-  unfold canonicalDerivedToTensorComp
+        Stacks.CochainComplex.DerivedTensor.ToTotal.canonicalDerivedToTensorComp R X2 Y2 Z2 cup ≫ g =
+      Stacks.CochainComplex.DerivedTensor.ToTotal.canonicalDerivedToTensorComp R X Y Z nv ≫ r := by
+  unfold Stacks.CochainComplex.DerivedTensor.ToTotal.canonicalDerivedToTensorComp
   simp only [Category.assoc]
-  exact canonicalDerivedToTensorNatTrans_comp_of_paste R a b c
+  exact Stacks.CochainComplex.DerivedTensor.ToTotal.canonicalDerivedToTensorNatTrans_comp_of_paste R a b c
     (HomologicalComplex.mapBifunctorMap a b (tensorModules R) (up ℤ)) nv cup
-    ((canonicalDerivedToTensorNatTrans R).app (X, Y))
-    ((canonicalDerivedToTensorNatTrans R).app (X2, Y2))
-    (canonicalDerivedToTensorNatTrans_naturality R a b) haug g r hq
+    ((Stacks.CochainComplex.DerivedTensor.ToTotal.canonicalDerivedToTensorNatTrans R).app (X, Y))
+    ((Stacks.CochainComplex.DerivedTensor.ToTotal.canonicalDerivedToTensorNatTrans R).app (X2, Y2))
+    (Stacks.CochainComplex.DerivedTensor.ToTotal.canonicalDerivedToTensorNatTrans_naturality R a b) haug g r hq
 
 end CochainComplex.DerivedTensor.ToTotal
 
@@ -200,7 +200,7 @@ namespace Stacks.Cech.LinearCupProduct
 attribute [local instance 10000] HasDerivedCategory.standard
 attribute [local instance] ModuleCat.hasLimitsOfSize ModuleCat.hasColimitsOfSize
 
-open CochainComplex.DerivedTensor.ToTotal (canonicalDerivedToTensorNatTrans
+open _root_.Stacks.CochainComplex.DerivedTensor.ToTotal (canonicalDerivedToTensorNatTrans
   canonicalDerivedToTensorNatTrans_comp_of_paste canonicalDerivedToTensorNatTrans_naturality)
 
 /-- **The left-hand column of [Stacks, Tag 0FKV], reduced along the augmentation of
@@ -304,7 +304,7 @@ namespace Stacks.Cech.CupProductSquare
 attribute [local instance 10000] HasDerivedCategory.standard
 attribute [local instance] ModuleCat.hasLimitsOfSize ModuleCat.hasColimitsOfSize
 
-open CochainComplex.DerivedTensor.ToTotal (canonicalDerivedToTensorComp
+open _root_.Stacks.CochainComplex.DerivedTensor.ToTotal (canonicalDerivedToTensorComp
   canonicalDerivedToTensorComp_paste)
 open Stacks.Cech.SheafTensorPairing (augmentationA naiveCupProductA
   augmentationA_cechCupProductSheafTensor)

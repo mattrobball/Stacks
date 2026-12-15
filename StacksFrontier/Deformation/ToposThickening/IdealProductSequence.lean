@@ -70,10 +70,11 @@ The source and target ringed topoi share their section universe, as they must:
 * [Stacks Project, Tag 08MB](https://stacks.math.columbia.edu/tag/08MB)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
-open AlgebraicGeometry (RingedSite RingedToposHom ClosedRingedImmersion)
+open _root_.CategoryTheory CategoryTheory.Limits
+open _root_.Stacks.AlgebraicGeometry (RingedSite RingedToposHom ClosedRingedImmersion)
 
 universe v u v' u' w
 
@@ -223,3 +224,4 @@ end Thickening
 end Deformation.ToposThickening
 
 end
+end Stacks

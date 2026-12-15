@@ -39,9 +39,10 @@ morphisms of schemes, so the hypotheses of (RS*) transfer unchanged.
 * [Stacks Project, Tag 0CXQ](https://stacks.math.columbia.edu/tag/0CXQ)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.CategoryTheory.Limits
 open CategoryTheory.TwoFibreProductOver CategoryTheory.TwoFibreProductOver.DiagonalFibre
 
 namespace Deformation.Artin
@@ -49,9 +50,9 @@ namespace Deformation.Artin
 universe u v w
 
 attribute [local implicit_reducible] CategoryTheory.Functor.Fiber
-  _root_.CategoryTheory.TwoFibreProductOver.fst
-  _root_.CategoryTheory.TwoFibreProductOver.snd
-  _root_.CategoryTheory.TwoFibreProductOver.diagonal
+  fst
+  snd
+  diagonal
 
 section General
 
@@ -74,7 +75,7 @@ theorem isHomLift_id_of_eqToHom (p : X ⥤ 𝒞) {R T : 𝒞} (h : R = T) {a b :
   (IsHomLift.lift_comp_eqToHom_iff p (𝟙 R) φ h).mp (by simpa using ‹p.IsHomLift (eqToHom h) φ›)
 
 /-- Naturality of `sectOf` along a morphism `u`, followed by a further morphism `m`. -/
-private theorem map_comp_sectOf_comp {A B : TwoFibreProductOver p𝒯 p (ProdP p) Y (Diag p)}
+private theorem map_comp_sectOf_comp {A B : CategoryTheory.TwoFibreProductOver p𝒯 p (ProdP p) Y (Diag p)}
     (u : A ⟶ B) {c : X} (m : (Y₂' Y).obj B.x ⟶ c) :
     (Y₁' Y).map u.a ≫ sectOf B ≫ m = sectOf A ≫ (Y₂' Y).map u.a ≫ m := by
   rw [← Category.assoc, ← sectOf_naturality, Category.assoc]
@@ -82,11 +83,11 @@ private theorem map_comp_sectOf_comp {A B : TwoFibreProductOver p𝒯 p (ProdP p
 end General
 
 variable (B : AlgebraicGeometry.BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
-  (𝒳 : CatFiberedInGroupoids.{u, v, u + 1, w} (AlgebraicGeometry.BigFppfOver B S hS))
+  (𝒳 : CategoryTheory.CatFiberedInGroupoids.{u, v, u + 1, w} (AlgebraicGeometry.BigFppfOver B S hS))
   (V : AlgebraicGeometry.BigFppfOver B S hS)
   (y : AlgebraicGeometry.BigFppfOver B V.left.obj V.left.property ⥤
-    (CatFiberedInGroupoids.product 𝒳 𝒳).val.obj)
-  (hy : y ⋙ (CatFiberedInGroupoids.product 𝒳 𝒳).val.p = Over.map V.hom)
+    (CategoryTheory.CatFiberedInGroupoids.product 𝒳 𝒳).val.obj)
+  (hy : y ⋙ (CategoryTheory.CatFiberedInGroupoids.product 𝒳 𝒳).val.p = Over.map V.hom)
 
 /-- The square of the big affine fppf site of `S` underlying a square of that of `V`. -/
 abbrev affineToBase : AlgebraicGeometry.BigAffineFppf B V.left.obj V.left.property ⥤
@@ -102,26 +103,26 @@ include hy in
 theorem satisfiesRSStar_diagonalFibre
     (hRS : SatisfiesRSStar B S hS 𝒳.val.p 𝒳.isFiberedInGroupoids) :
     SatisfiesRSStar B V.left.obj V.left.property
-      (TwoFibreProductOver.fst (Over.map V.hom) 𝒳.val.p
-        (CatFiberedInGroupoids.product 𝒳 𝒳).val.p y
+      (fst (Over.map V.hom) 𝒳.val.p
+        (CategoryTheory.CatFiberedInGroupoids.product 𝒳 𝒳).val.p y
         (AlgebraicGeometry.Stack.diagonalBasedFunctor B S hS 𝒳).toFunctor)
       (AlgebraicGeometry.Stack.fst_isFiberedInGroupoids_overMap V.hom 𝒳.val.p
-        (CatFiberedInGroupoids.product 𝒳 𝒳).val.p y
+        (CategoryTheory.CatFiberedInGroupoids.product 𝒳 𝒳).val.p y
         (AlgebraicGeometry.Stack.diagonalBasedFunctor B S hS 𝒳).toFunctor
-        𝒳.isFiberedInGroupoids (CatFiberedInGroupoids.product 𝒳 𝒳).isFiberedInGroupoids hy
+        𝒳.isFiberedInGroupoids (CategoryTheory.CatFiberedInGroupoids.product 𝒳 𝒳).isFiberedInGroupoids hy
         (AlgebraicGeometry.Stack.diagonalBasedFunctor B S hS 𝒳).w) := by
   intro U' V' W' Z' f g i j h hpull hsurj hker
   let p := 𝒳.val.p
-  have hp : p.IsFiberedInGroupoids := 𝒳.isFiberedInGroupoids
+  have hp : (CategoryTheory.Functor.IsFiberedInGroupoids p) := 𝒳.isFiberedInGroupoids
   let : p.IsFibered := hp.isFibered
-  let q := TwoFibreProductOver.fst (Over.map V.hom) 𝒳.val.p
-    (CatFiberedInGroupoids.product 𝒳 𝒳).val.p y
+  let q := fst (Over.map V.hom) 𝒳.val.p
+    (CategoryTheory.CatFiberedInGroupoids.product 𝒳 𝒳).val.p y
     (AlgebraicGeometry.Stack.diagonalBasedFunctor B S hS 𝒳).toFunctor
-  have hq : q.IsFiberedInGroupoids :=
+  have hq : (CategoryTheory.Functor.IsFiberedInGroupoids q) :=
     AlgebraicGeometry.Stack.fst_isFiberedInGroupoids_overMap V.hom 𝒳.val.p
-      (CatFiberedInGroupoids.product 𝒳 𝒳).val.p y
+      (CategoryTheory.CatFiberedInGroupoids.product 𝒳 𝒳).val.p y
       (AlgebraicGeometry.Stack.diagonalBasedFunctor B S hS 𝒳).toFunctor
-      𝒳.isFiberedInGroupoids (CatFiberedInGroupoids.product 𝒳 𝒳).isFiberedInGroupoids hy
+      𝒳.isFiberedInGroupoids (CategoryTheory.CatFiberedInGroupoids.product 𝒳 𝒳).isFiberedInGroupoids hy
       (AlgebraicGeometry.Stack.diagonalBasedFunctor B S hS 𝒳).w
   have : q.Faithful := faithful_fst
   let : q.IsFibered := hq.isFibered
@@ -131,7 +132,7 @@ theorem satisfiesRSStar_diagonalFibre
   -- (RS*) for `𝒳` at the image of the square
   have hS' := hRS (φ.obj U') (φ.obj V') (φ.obj W') (φ.obj Z') (φ.map f) (φ.map g) (φ.map i)
     (φ.map j) (by rw [← φ.map_comp, ← φ.map_comp, h]) hpull hsurj hker
-  let cS := Functor.chosenPullbacks p
+  let cS := CategoryTheory.Functor.chosenPullbacks p
   have hwS : ιS.map (φ.map f) ≫ ιS.map (φ.map i) = ιS.map (φ.map g) ≫ ιS.map (φ.map j) := by
     simpa only [Functor.map_comp] using congrArg ιS.map (show φ.map f ≫ φ.map i =
       φ.map g ≫ φ.map j by rw [← φ.map_comp, ← φ.map_comp, h])
@@ -277,3 +278,4 @@ theorem satisfiesRSStar_diagonalFibre
 end Deformation.Artin
 
 end
+end Stacks

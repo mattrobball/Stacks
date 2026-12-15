@@ -93,10 +93,10 @@ theorem dimClosureAt_eq_ringKrullDim_quotient_primeIdealOf (k : Type u) [Field k
   have hj : hU.fromSpec q = x := hU.fromSpec_primeIdealOf ⟨x, hx⟩
   let : Algebra k (X.residueField x) :=
     ((Scheme.ΓSpecIso (.of k)).inv ≫ fX.appTop ≫ X.Γevaluation x).hom.toAlgebra
-  have h1 := topologicalKrullDim_closure_singleton_eq_trdeg k X fX x
+  have h1 := AlgebraicGeometry.topologicalKrullDim_closure_singleton_eq_trdeg k X fX x
   have h2 := Stacks.CurveProjectiveCompletion.trdeg_residueField_of_isOpenImmersion k hU.fromSpec
     (Spec.map (CommRingCat.ofHom (algebraMap k Γ(X, U)))) fX hcomp q
-  have h3 := trdeg_spec_residueField k Γ(X, U) q
+  have h3 := AlgebraicGeometry.trdeg_spec_residueField k Γ(X, U) q
   have hft : Algebra.FiniteType k Γ(X, U) := by
     rw [← RingHom.finiteType_algebraMap]
     have h := fX.finiteType_appLE (isAffineOpen_top (Spec (.of k))) hU (le_top)
@@ -132,8 +132,8 @@ variable {X : Scheme.{u}} (L : X.Modules) [Stacks.Ample.IsInvertibleModule X L]
 /-- The prime of the chart ring `Γ_*(X, L)₍cb₎` at a point `x` of the chart: the homogeneous prime
 of `x` in `Proj Γ_*(X, L)`, extended to the localization at `cb` and cut back to degree zero. -/
 def chartPrime (ch : ConsecutiveChart L) (x : X) :
-    Ideal (HomogeneousLocalization.Away (grading L) ch.gR) :=
-  Ideal.comap (algebraMap (HomogeneousLocalization.Away (grading L) ch.gR)
+    Ideal (HomogeneousLocalization.Away (AmpleFiniteAvoidance.grading L) ch.gR) :=
+  Ideal.comap (algebraMap (HomogeneousLocalization.Away (AmpleFiniteAvoidance.grading L) ch.gR)
       (Localization.Away ch.gR))
     (Ideal.map (algebraMap (sectionRing L) (Localization.Away ch.gR))
       ((projHomOfIsAmple L hL).base x).asHomogeneousIdeal.toIdeal)
@@ -142,7 +142,7 @@ omit [IsIso (projHomOfIsAmple L hL)] in
 /-- At a point of the chart the product `cb` is outside the homogeneous prime of the point. -/
 theorem gR_notMem (ch : ConsecutiveChart L) {x : X} (hx : x ∈ ch.nv) :
     ch.gR ∉ ((projHomOfIsAmple L hL).base x).asHomogeneousIdeal := by
-  have h : x ∈ projHomOfIsAmple L hL ⁻¹ᵁ Proj.basicOpen (grading L) ch.gR := by
+  have h : x ∈ projHomOfIsAmple L hL ⁻¹ᵁ Proj.basicOpen (AmpleFiniteAvoidance.grading L) ch.gR := by
     rw [Stacks.SectionRingProjMorphism.projHomOfIsAmple_preimage_projBasicOpen L hL ch.prod
       ch.deg_pos]
     exact hx
@@ -165,8 +165,8 @@ omit [IsIso (projHomOfIsAmple L hL)] in
 /-- Membership of a fraction `z / (cb)ⁿ` in the chart prime: `z` lies in the homogeneous prime of
 the point. -/
 theorem mk_mem_chartPrime_iff (ch : ConsecutiveChart L) {x : X} (hx : x ∈ ch.nv) (n : ℕ)
-    (z : sectionRing L) (hz : z ∈ grading L (n • (ch.m + 1 + ch.m))) :
-    HomogeneousLocalization.Away.mk (grading L)
+    (z : sectionRing L) (hz : z ∈ AmpleFiniteAvoidance.grading L (n • (ch.m + 1 + ch.m))) :
+    HomogeneousLocalization.Away.mk (AmpleFiniteAvoidance.grading L)
         (Stacks.ExternalGrading.of_mem_summand (ch.m + 1 + ch.m) ch.prod) n z hz ∈
           chartPrime L hL ch x ↔
       z ∈ ((projHomOfIsAmple L hL).base x).asHomogeneousIdeal := by
@@ -184,16 +184,16 @@ theorem mk_mem_chartPrime_iff (ch : ConsecutiveChart L) {x : X} (hx : x ∈ ch.n
 /-- Membership of the image of a fraction `z / (cb)ⁿ` under the chart ring map in the prime of a
 point `x` of the affine open `X_{cb}`: `z` lies in the homogeneous prime of `x`. -/
 theorem chartRingMap_mk_mem_primeIdealOf_iff (ch : ConsecutiveChart L) {x : X} (hx : x ∈ ch.nv)
-    (n : ℕ) (z : sectionRing L) (hz : z ∈ grading L (n • (ch.m + 1 + ch.m))) :
+    (n : ℕ) (z : sectionRing L) (hz : z ∈ AmpleFiniteAvoidance.grading L (n • (ch.m + 1 + ch.m))) :
     Stacks.SectionRingChartMap.chartRingMap L ch.prod le_rfl
-        (HomogeneousLocalization.Away.mk (grading L)
+        (HomogeneousLocalization.Away.mk (AmpleFiniteAvoidance.grading L)
           (Stacks.ExternalGrading.of_mem_summand (ch.m + 1 + ch.m) ch.prod) n z hz) ∈
         ((ch.isAffineOpen_nv hL).primeIdealOf ⟨x, hx⟩).asIdeal ↔
       z ∈ ((projHomOfIsAmple L hL).base x).asHomogeneousIdeal := by
   set D := ch.m + 1 + ch.m with hD
   have hP : (((projHomOfIsAmple L hL).base x).asHomogeneousIdeal.toIdeal).IsPrime :=
     ((projHomOfIsAmple L hL).base x).isPrime
-  have hgz : ch.gR * z ∈ grading L (D * (n + 1)) := by
+  have hgz : ch.gR * z ∈ AmpleFiniteAvoidance.grading L (D * (n + 1)) := by
     have h := SetLike.mul_mem_graded (Stacks.ExternalGrading.of_mem_summand D ch.prod) hz
     convert h using 2
     simp only [smul_eq_mul]
@@ -209,7 +209,7 @@ theorem chartRingMap_mk_mem_primeIdealOf_iff (ch : ConsecutiveChart L) {x : X} (
     (Stacks.SectionProduct.globalSection X _ t) (U := ch.nv)
     (Stacks.SectionRingChartMap.le_nvOpen_powSec L ch.prod le_rfl (n + 1) (Nat.le_add_left 1 n))
     f hres.symm
-  rw [← not_iff_not, ← mem_basicOpen_iff_notMem_primeIdealOf (ch.isAffineOpen_nv hL), ← hb]
+  rw [← not_iff_not, ← AlgebraicGeometry.mem_basicOpen_iff_notMem_primeIdealOf (ch.isAffineOpen_nv hL), ← hb]
   have hpos : 0 < D * (n + 1) := Nat.mul_pos ch.deg_pos (Nat.succ_pos n)
   have hpre := Stacks.SectionRingProjMorphism.projHomOfIsAmple_preimage_projBasicOpen L hL t hpos
   change (x ∈ nvOpen L t ∧ x ∈ ch.nv) ↔ _
@@ -227,13 +227,13 @@ theorem chartPrime_eq_comap (ch : ConsecutiveChart L) {x : X} (hx : x ∈ ch.nv)
     chartPrime L hL ch x = ((ch.isAffineOpen_nv hL).primeIdealOf ⟨x, hx⟩).asIdeal.comap
       (Stacks.SectionRingChartMap.chartRingMap L ch.prod le_rfl) := by
   ext r
-  obtain ⟨n, z, hz, rfl⟩ := HomogeneousLocalization.Away.mk_surjective (grading L)
+  obtain ⟨n, z, hz, rfl⟩ := HomogeneousLocalization.Away.mk_surjective (AmpleFiniteAvoidance.grading L)
     (Stacks.ExternalGrading.of_mem_summand (ch.m + 1 + ch.m) ch.prod) r
   rw [Ideal.mem_comap, chartRingMap_mk_mem_primeIdealOf_iff, mk_mem_chartPrime_iff L hL ch hx]
 
 /-- **The chart ring map as an isomorphism** `Γ_*(X, L)₍cb₎ ≃+* Γ(X, X_{cb})`. -/
 def chartRingEquiv (ch : ConsecutiveChart L) :
-    HomogeneousLocalization.Away (grading L) ch.gR ≃+* Γ(X, ch.nv) :=
+    HomogeneousLocalization.Away (AmpleFiniteAvoidance.grading L) ch.gR ≃+* Γ(X, ch.nv) :=
   RingEquiv.ofBijective (Stacks.SectionRingChartMap.chartRingMap L ch.prod le_rfl)
     (Stacks.SectionRingChartBijective.chartRingMap_bijective L hL ch.deg_pos ch.prod)
 
@@ -249,7 +249,7 @@ theorem depth_stalk_eq_depth_chartPrime (ch : ConsecutiveChart L) {x : X} (hx : 
         (TopCat.Presheaf.stalk (C := Ab.{u}) G.val.presheaf x) =
       Module.depth (Localization.AtPrime (chartPrime L hL ch x)) (IsLocalRing.maximalIdeal _)
         (LocalizedModule (chartPrime L hL ch x).primeCompl
-          (GradedModuleDegreeZeroLocalization (grading L)
+          (GradedModuleDegreeZeroLocalization (AmpleFiniteAvoidance.grading L)
             (Stacks.SectionRingProjQuasicoherent.gradedTwistedSections L G).grade ch.gR)) := by
   have := chartPrime_isPrime L hL ch hx
   have hU := ch.isAffineOpen_nv hL
@@ -259,12 +259,12 @@ theorem depth_stalk_eq_depth_chartPrime (ch : ConsecutiveChart L) {x : X} (hx : 
   set M := Stacks.SectionRingProjQuasicoherent.gradedTwistedSections L G
   let iso : restrictedTilde L hL M ≅ G :=
     (restrictedTildeTwistedSectionsIso L hL).app ⟨G, inferInstance⟩
-  let φ : GradedModuleDegreeZeroLocalization (grading L) M.grade ch.gR ≃+ Γ(G, ch.nv) :=
+  let φ : GradedModuleDegreeZeroLocalization (AmpleFiniteAvoidance.grading L) M.grade ch.gR ≃+ Γ(G, ch.nv) :=
     (chartSectionsOf L hL M ch.prod ch.deg_pos).symm.trans
       { Stacks.Algebraization.sectionsEquivOfIso iso ch.nv with
         map_add' := fun a b => map_add _ a b }
-  have hφ : ∀ (r : HomogeneousLocalization.Away (grading L) ch.gR)
-      (n : GradedModuleDegreeZeroLocalization (grading L) M.grade ch.gR),
+  have hφ : ∀ (r : HomogeneousLocalization.Away (AmpleFiniteAvoidance.grading L) ch.gR)
+      (n : GradedModuleDegreeZeroLocalization (AmpleFiniteAvoidance.grading L) M.grade ch.gR),
       φ (r • n) = chartRingEquiv L hL ch r • φ n := by
     intro r n
     obtain ⟨σ, rfl⟩ := (chartSectionsOf L hL M ch.prod ch.deg_pos).surjective n
@@ -280,16 +280,16 @@ theorem depth_stalk_eq_depth_chartPrime (ch : ConsecutiveChart L) {x : X} (hx : 
   have h2 := LocalizedModule.depth_atPrime_comap_eq_of_ringEquiv (chartRingEquiv L hL ch) φ hφ
     (hU.primeIdealOf ⟨x, hx⟩).asIdeal
   have hc : (hU.primeIdealOf ⟨x, hx⟩).asIdeal.comap
-      ((chartRingEquiv L hL ch : HomogeneousLocalization.Away (grading L) ch.gR ≃+* Γ(X, ch.nv)) :
-        HomogeneousLocalization.Away (grading L) ch.gR →+* Γ(X, ch.nv)) = chartPrime L hL ch x :=
+      ((chartRingEquiv L hL ch : HomogeneousLocalization.Away (AmpleFiniteAvoidance.grading L) ch.gR ≃+* Γ(X, ch.nv)) :
+        HomogeneousLocalization.Away (AmpleFiniteAvoidance.grading L) ch.gR →+* Γ(X, ch.nv)) = chartPrime L hL ch x :=
     (chartPrime_eq_comap L hL ch hx).symm
-  have key : ∀ (I : Ideal (HomogeneousLocalization.Away (grading L) ch.gR)) [I.IsPrime],
+  have key : ∀ (I : Ideal (HomogeneousLocalization.Away (AmpleFiniteAvoidance.grading L) ch.gR)) [I.IsPrime],
       (hU.primeIdealOf ⟨x, hx⟩).asIdeal.comap
-        ((chartRingEquiv L hL ch : HomogeneousLocalization.Away (grading L) ch.gR ≃+*
-          Γ(X, ch.nv)) : HomogeneousLocalization.Away (grading L) ch.gR →+* Γ(X, ch.nv)) = I →
+        ((chartRingEquiv L hL ch : HomogeneousLocalization.Away (AmpleFiniteAvoidance.grading L) ch.gR ≃+*
+          Γ(X, ch.nv)) : HomogeneousLocalization.Away (AmpleFiniteAvoidance.grading L) ch.gR →+* Γ(X, ch.nv)) = I →
       Module.depth (Localization.AtPrime I) (IsLocalRing.maximalIdeal _)
           (LocalizedModule I.primeCompl
-            (GradedModuleDegreeZeroLocalization (grading L) M.grade ch.gR)) =
+            (GradedModuleDegreeZeroLocalization (AmpleFiniteAvoidance.grading L) M.grade ch.gR)) =
         Module.depth (Localization.AtPrime (hU.primeIdealOf ⟨x, hx⟩).asIdeal)
           (IsLocalRing.maximalIdeal _)
           (LocalizedModule (hU.primeIdealOf ⟨x, hx⟩).asIdeal.primeCompl Γ(G, ch.nv)) := by
@@ -302,12 +302,12 @@ modulo the chart prime, for `X` locally of finite type over a field. -/
 theorem dimClosureAt_eq_ringKrullDim_chartPrime (k : Type u) [Field k] (fX : X ⟶ Spec (.of k))
     [LocallyOfFiniteType fX] (ch : ConsecutiveChart L) {x : X} (hx : x ∈ ch.nv) :
     Stacks.Algebraization.dimClosureAt X x =
-      ringKrullDim (HomogeneousLocalization.Away (grading L) ch.gR ⧸ chartPrime L hL ch x) := by
+      ringKrullDim (HomogeneousLocalization.Away (AmpleFiniteAvoidance.grading L) ch.gR ⧸ chartPrime L hL ch x) := by
   have hU := ch.isAffineOpen_nv hL
   rw [dimClosureAt_eq_ringKrullDim_quotient_primeIdealOf k fX hU hx]
   set e := chartRingEquiv L hL ch
   have hmap : (hU.primeIdealOf ⟨x, hx⟩).asIdeal =
-      (chartPrime L hL ch x).map (e : HomogeneousLocalization.Away (grading L) ch.gR →+* _) := by
+      (chartPrime L hL ch x).map (e : HomogeneousLocalization.Away (AmpleFiniteAvoidance.grading L) ch.gR →+* _) := by
     rw [chartPrime_eq_comap L hL ch hx]
     exact (Ideal.map_comap_of_surjective _ e.surjective _).symm
   exact (ringKrullDim_eq_of_ringEquiv (Ideal.quotientEquiv _ _ e hmap)).symm

@@ -52,7 +52,7 @@ namespace dualizingModule
 
 variable {A : Type u} {B : Type v} [CommRing A] [CommRing B] [Algebra A B]
 
-open Topology CategoryTheory Opposite AlgebraicGeometry
+open Topology _root_.CategoryTheory Opposite AlgebraicGeometry
 
 private lemma quasiFiniteAt_of_finiteOpenFactorization
     {A : Type u} {B : Type v} [CommRing A] [CommRing B] [Algebra A B]

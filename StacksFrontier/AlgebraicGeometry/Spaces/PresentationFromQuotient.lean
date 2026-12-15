@@ -54,9 +54,10 @@ algebraicity of the quotient. The kernel-pair statement has no hypothesis on the
 * [Stacks Project, Tag 02WW](https://stacks.math.columbia.edu/tag/02WW)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits Opposite
+open _root_.AlgebraicGeometry _root_.CategoryTheory CategoryTheory.Limits Opposite
 
 universe u v w
 
@@ -498,3 +499,4 @@ noncomputable def quotientPresentation
 end AlgebraicGeometry.Space
 
 end
+end Stacks

@@ -355,7 +355,7 @@ intrinsic form 059E (1): every map `f` from a finitely presented module into the
 question dominates and is dominated by a map `g` into a finitely presented module, domination
 meaning containment of the kernels of the maps `· ⊗ id_T`. -/
 @[stacks 05CN "Mittag-Leffler is spelled out inline as condition (1) of 059E."]
-public theorem Module.mittagLeffler_tensorProduct {R : Type u} [CommRing R] [Small.{v} R]
+public theorem _root_.Stacks.Module.mittagLeffler_tensorProduct {R : Type u} [CommRing R] [Small.{v} R]
     {M N : Type v} [AddCommGroup M] [Module R M] [AddCommGroup N] [Module R N]
     (hM : ∀ (P : Type v) [AddCommGroup P] [Module R P] [Module.FinitePresentation R P]
       (f : P →ₗ[R] M), ∃ (Q : Type v) (_ : AddCommGroup Q) (_ : Module R Q)

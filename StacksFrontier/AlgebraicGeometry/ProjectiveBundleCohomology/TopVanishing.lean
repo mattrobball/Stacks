@@ -20,7 +20,7 @@ of constant rank `n + 1`, `Rⁿ π_* 𝒪_{𝐏(E)}(d) = 0` for `d ≥ -n`.
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits TopologicalSpace Opposite AlgebraicGeometry
-open AlgebraicGeometry.ProjectiveSpectrum.Proj (twistingSheaf)
+open _root_.Stacks.AlgebraicGeometry.ProjectiveSpectrum.Proj (twistingSheaf)
 open Stacks.AlgebraicGeometry.RelativeProj
 open Stacks.AlgebraicGeometry.RelativeProjTwists
 
@@ -71,9 +71,9 @@ public theorem isZero_rightDerivedPlus_pushforward_twist_top {n : ℕ} (hn : 1 �
     (hfree : Scheme.Modules.IsFiniteLocallyFreeOfRank E (n + 1))
     (D : TwistData (Stacks.SymGraded.schemeSheafGradedAlgebra E hqc)) (d : ℤ)
     (hd : -(n : ℤ) ≤ d) :
-    IsZero (((Scheme.Modules.pushforward
-        (relativeProj (Stacks.SymGraded.schemeSheafGradedAlgebra E hqc)).toBase).rightDerivedPlus
-      (n : ℤ)).obj (D.algebra.piece d)) := by
+    IsZero (((CategoryTheory.Functor.rightDerivedPlus (Scheme.Modules.pushforward
+        (relativeProj (Stacks.SymGraded.schemeSheafGradedAlgebra E hqc)).toBase)
+      (n : ℤ))).obj (D.algebra.piece d)) := by
   obtain ⟨m, rfl⟩ : ∃ m, n = m + 1 := ⟨n - 1, by omega⟩
   exact isZero_rightDerivedPlus_pushforward_twist_of_poly E hqc (m + 1) hfree D d (m + 1)
     fun R => isZero_Hgroup_twistingSheaf_top R m d hd

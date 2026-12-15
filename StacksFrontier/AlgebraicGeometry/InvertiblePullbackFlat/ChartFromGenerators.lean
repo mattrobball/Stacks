@@ -160,7 +160,7 @@ the tag's hypothesis list and conclusion spelling; the fibre hypothesis is used 
 `AlgebraicGeometry.IsIntegral.nonempty`. -/
 theorem exists_isInvertible_pullback_iso_of_isIntegral_fiber
     {X Y : Scheme.{u}} (f : X ⟶ Y) [Flat f]
-    (hfiber : ∀ y : Y, IsIntegral (f.fiber y))
+    (hfiber : ∀ y : Y, AlgebraicGeometry.IsIntegral (f.fiber y))
     (L : X.Modules) (chart : Y → Y.Opens) (hmem : ∀ y, y ∈ chart y)
     (gen : ∀ y, GeneratorSections X.toRingedSpace L (f ⁻¹ᵁ chart y))
     (hu : ∀ i j : Y, ∃ w : (Γ(Y, chart i ⊓ chart j))ˣ,

@@ -79,20 +79,22 @@ system object and misses the available instance on the image.
 * [Stacks Project, Tag 01R9](https://stacks.math.columbia.edu/tag/01R9).
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe v u
 
 namespace AlgebraicGeometry.LimitNoetherianSituation
+open scoped _root_.AlgebraicGeometry
 
 variable {I : Type v} [Preorder I] [Nonempty I] [IsDirected I (· ≤ ·)]
   {D : LimitNoetherianSituation.{v, u} I}
 
 namespace GoodDiagram
 
-variable {X : Scheme.{u}} {f : X ⟶ D.limitScheme}
+variable {X : AlgebraicGeometry.Scheme.{u}} {f : X ⟶ D.limitScheme}
 
 /-- Each stage of the image system is a quasi-separated space: it is a closed subscheme of a
 base change of the model, which is locally Noetherian because the model is of finite type over a
@@ -100,8 +102,8 @@ Noetherian stage. -/
 public instance quasiSeparatedSpace_imageSystem_obj (G : GoodDiagram D f)
     (j : Over (op G.index)) : QuasiSeparatedSpace (G.imageSystem.obj j) :=
   have h₁ : QuasiSeparatedSpace (G.stageTarget j) := inferInstance
-  have h₂ : QuasiSeparated (G.stageMap j).imageι := inferInstance
-  @quasiSeparatedSpace_of_quasiSeparated _ _ (G.stageMap j).imageι h₁ h₂
+  have h₂ : AlgebraicGeometry.QuasiSeparated (G.stageMap j).imageι := inferInstance
+  @AlgebraicGeometry.quasiSeparatedSpace_of_quasiSeparated _ _ (G.stageMap j).imageι h₁ h₂
 
 /-- The cone leg from `X` followed by the structure morphism of a stage of the restricted image
 system down to the base system is the projection of `X` to that stage of the base system. -/
@@ -119,7 +121,7 @@ end GoodDiagram
 
 namespace MorphismAt
 
-variable {X Y : Scheme.{u}} {pX : X ⟶ D.limitScheme} {pY : Y ⟶ D.limitScheme} {f : X ⟶ Y}
+variable {X Y : AlgebraicGeometry.Scheme.{u}} {pX : X ⟶ D.limitScheme} {pY : Y ⟶ D.limitScheme} {f : X ⟶ Y}
 
 /-- The cone leg from `X` followed by the morphism of a stage of the source's restricted image
 system to the stage of the target's good diagram is `X ⟶ Y ⟶ V ⟶ S_{i_2}`. This is the
@@ -154,11 +156,11 @@ variable (GX : GoodDiagram D pX) (GY : GoodDiagram D pY) {i₀ : I}
 stage `i_0`. -/
 public noncomputable abbrev sourceToBase (j : Over (op i₀)) :
     (Over.map (homOfLE hX).op ⋙ GX.imageSystem).obj j ⟶
-      (Over.map (homOfLE hX).op ⋙ GX.imageSystem).obj (tailBase i₀) :=
-  (Over.map (homOfLE hX).op ⋙ GX.imageSystem).map (toTailBase j)
+      (Over.map (homOfLE hX).op ⋙ GX.imageSystem).obj (CategoryTheory.tailBase i₀) :=
+  (Over.map (homOfLE hX).op ⋙ GX.imageSystem).map (CategoryTheory.toTailBase j)
 
-variable (h₀ : (Over.map (homOfLE hX).op ⋙ GX.imageSystem).obj (tailBase i₀) ⟶ GY.W)
-  (hover : h₀ ≫ GY.modelMap = (GX.restrictedStructureMap hX GY hY).app (tailBase i₀))
+variable (h₀ : (Over.map (homOfLE hX).op ⋙ GX.imageSystem).obj (CategoryTheory.tailBase i₀) ⟶ GY.W)
+  (hover : h₀ ≫ GY.modelMap = (GX.restrictedStructureMap hX GY hY).app (CategoryTheory.tailBase i₀))
 
 /-- The morphism from a stage of the source's image system into the ambient base change
 `S_j ×_{S_{i_2}} V` of the target's model: its projection to the base system is the structure
@@ -168,12 +170,12 @@ public noncomputable def ambientHom (j : Over (op i₀)) :
     (Over.map (homOfLE hX).op ⋙ GX.imageSystem).obj j ⟶
       GY.stageTarget ((Over.map (homOfLE hY).op).obj j) :=
   pullback.lift (GX.restrictedStageProj hX j) (sourceToBase GX hX j ≫ h₀) (by
-    have hn := (GX.restrictedStructureMap hX GY hY).naturality (toTailBase j)
+    have hn := (GX.restrictedStructureMap hX GY hY).naturality (CategoryTheory.toTailBase j)
     simp only [Functor.const_obj_obj, Functor.const_obj_map, Category.comp_id] at hn
     calc GX.restrictedStageProj hX j ≫
             D.system.map ((Over.map (homOfLE hY).op).obj j).hom
         = (GX.restrictedStructureMap hX GY hY).app j := rfl
-      _ = sourceToBase GX hX j ≫ (GX.restrictedStructureMap hX GY hY).app (tailBase i₀) :=
+      _ = sourceToBase GX hX j ≫ (GX.restrictedStructureMap hX GY hY).app (CategoryTheory.tailBase i₀) :=
           hn.symm
       _ = (sourceToBase GX hX j ≫ h₀) ≫ GY.modelMap := by rw [Category.assoc, hover])
 
@@ -206,13 +208,13 @@ public lemma ambientHom_naturality {j k : Over (op i₀)} (a : j ⟶ k) :
       Over.map_map_left]
   · rw [Category.assoc, ambientHom_snd, Category.assoc, GY.stageTargetMap_snd,
       ambientHom_snd, ← Category.assoc, ← Functor.map_comp,
-      show a ≫ toTailBase k = toTailBase j from Subsingleton.elim _ _]
+      show a ≫ CategoryTheory.toTailBase k = CategoryTheory.toTailBase j from Subsingleton.elim _ _]
 
 /-- The cone leg from `X` followed by the morphism into the ambient base change is `f` followed
 by the stage map of the target's good diagram. This is what forces the morphism into the
 scheme-theoretic image. -/
 public lemma π_comp_ambientHom (f : X ⟶ Y) (hf : f ≫ pY = pX)
-    (hfac : GX.imageCone.π.app ((Over.map (homOfLE hX).op).obj (tailBase i₀)) ≫ h₀ =
+    (hfac : GX.imageCone.π.app ((Over.map (homOfLE hX).op).obj (CategoryTheory.tailBase i₀)) ≫ h₀ =
       f ≫ GY.toModel) (j : Over (op i₀)) :
     GX.imageCone.π.app ((Over.map (homOfLE hX).op).obj j) ≫
         ambientHom GX GY hX hY h₀ hover j =
@@ -222,8 +224,8 @@ public lemma π_comp_ambientHom (f : X ⟶ Y) (hf : f ≫ pY = pX)
       Category.assoc, GY.stageMap_fst, ← Category.assoc, hf]
     rfl
   · have hw : GX.imageCone.π.app ((Over.map (homOfLE hX).op).obj j) ≫ sourceToBase GX hX j =
-        GX.imageCone.π.app ((Over.map (homOfLE hX).op).obj (tailBase i₀)) :=
-      (GX.imageCone.whisker (Over.map (homOfLE hX).op)).w (toTailBase j)
+        GX.imageCone.π.app ((Over.map (homOfLE hX).op).obj (CategoryTheory.tailBase i₀)) :=
+      (GX.imageCone.whisker (Over.map (homOfLE hX).op)).w (CategoryTheory.toTailBase j)
     rw [Category.assoc, ambientHom_snd, ← Category.assoc, hw, hfac, Category.assoc,
       GY.stageMap_snd]
 
@@ -232,11 +234,11 @@ target's, obtained by factoring
 `AlgebraicGeometry.LimitNoetherianSituation.MorphismAt.ambientHom` through the scheme-theoretic
 image `Y_j`. -/
 public noncomputable def stageHom (f : X ⟶ Y) (hf : f ≫ pY = pX)
-    (hfac : GX.imageCone.π.app ((Over.map (homOfLE hX).op).obj (tailBase i₀)) ≫ h₀ =
+    (hfac : GX.imageCone.π.app ((Over.map (homOfLE hX).op).obj (CategoryTheory.tailBase i₀)) ≫ h₀ =
       f ≫ GY.toModel) (j : Over (op i₀)) :
     (Over.map (homOfLE hX).op ⋙ GX.imageSystem).obj j ⟶
       (Over.map (homOfLE hY).op ⋙ GY.imageSystem).obj j :=
-  have _hdom : IsSchemeTheoreticallyDominant
+  have _hdom : AlgebraicGeometry.IsSchemeTheoreticallyDominant
       (GX.imageCone.π.app ((Over.map (homOfLE hX).op).obj j)) :=
     GX.isSchemeTheoreticallyDominant_π _
   IsClosedImmersion.liftOfDominant (GY.restrictedImageι hY j)
@@ -252,17 +254,17 @@ public noncomputable def stageHom (f : X ⟶ Y) (hf : f ≫ pY = pX)
 ambient base change is `ambientHom`. -/
 @[simp]
 public lemma stageHom_restrictedImageι (f : X ⟶ Y) (hf : f ≫ pY = pX)
-    (hfac : GX.imageCone.π.app ((Over.map (homOfLE hX).op).obj (tailBase i₀)) ≫ h₀ =
+    (hfac : GX.imageCone.π.app ((Over.map (homOfLE hX).op).obj (CategoryTheory.tailBase i₀)) ≫ h₀ =
       f ≫ GY.toModel) (j : Over (op i₀)) :
     stageHom GX GY hX hY h₀ hover f hf hfac j ≫ GY.restrictedImageι hY j =
       ambientHom GX GY hX hY h₀ hover j :=
-  IsClosedImmersion.lift_fac _ _ _
+  AlgebraicGeometry.IsClosedImmersion.lift_fac _ _ _
 
 /-- **Stacks Project, Tag 0CNR, existence, assembled.** A factorisation of `X ⟶ Y ⟶ V` through
 one stage of the source's image system, over `S_{i_2}`, induces a morphism of the two image
 systems on the whole tail above that stage. -/
 public noncomputable def ofModelHom (f : X ⟶ Y) (hf : f ≫ pY = pX)
-    (hfac : GX.imageCone.π.app ((Over.map (homOfLE hX).op).obj (tailBase i₀)) ≫ h₀ =
+    (hfac : GX.imageCone.π.app ((Over.map (homOfLE hX).op).obj (CategoryTheory.tailBase i₀)) ≫ h₀ =
       f ≫ GY.toModel) :
     MorphismAt D f GX GY i₀ hX hY where
   maps :=
@@ -300,7 +302,7 @@ quasi-separatedness, finite-type or quasi-compactness hypotheses the source carr
 of which are consequences of the good diagrams. -/
 @[stacks 0CNR "existence"]
 public theorem exists_morphismAt_of_dominant (D : LimitNoetherianSituation.{v, u} I)
-    {X Y : Scheme.{u}} {pX : X ⟶ D.limitScheme} {pY : Y ⟶ D.limitScheme}
+    {X Y : AlgebraicGeometry.Scheme.{u}} {pX : X ⟶ D.limitScheme} {pY : Y ⟶ D.limitScheme}
     (f : X ⟶ Y) (hf : f ≫ pY = pX)
     (GX : GoodDiagram D pX) (GY : GoodDiagram D pY) :
     ∃ (i₀ : I) (hX : GX.index ≤ i₀) (hY : GY.index ≤ i₀),
@@ -312,7 +314,7 @@ public theorem exists_morphismAt_of_dominant (D : LimitNoetherianSituation.{v, u
     Scheme.exists_π_app_comp_eq_of_locallyOfFinitePresentation_of_dominant'
       (GX.tailImageSystem hX₁) (GX.tailImageCone hX₁) (GX.isLimitTailImageCone hX₁)
       (GX.tailImageHom hX₁)
-      (GX.stageMap ((Over.map (homOfLE hX₁).op).obj (tailBase i₁)))
+      (GX.stageMap ((Over.map (homOfLE hX₁).op).obj (CategoryTheory.tailBase i₁)))
       (fun x => GX.imageCone_π_comp_imageOverHom hX₁ ((tailToOver i₁).obj x))
       (fun x => GX.isAffineHom_imageOverHom hX₁ ((tailToOver i₁).obj x))
       (GX.isAffineHom_stageMap _)
@@ -341,7 +343,7 @@ which carry the source's names and types.
 
 namespace Tag0CNRExistence
 
-open AlgebraicGeometry AlgebraicGeometry.LimitNoetherianSituation
+open AlgebraicGeometry _root_.AlgebraicGeometry AlgebraicGeometry.LimitNoetherianSituation
 
 example {I : Type v} [Preorder I] [Nonempty I] [IsDirected I (· ≤ ·)]
     (D : LimitNoetherianSituation.{v, u} I)
@@ -357,3 +359,4 @@ example {I : Type v} [Preorder I] [Nonempty I] [IsDirected I (· ≤ ·)]
 end Tag0CNRExistence
 
 end
+end Stacks

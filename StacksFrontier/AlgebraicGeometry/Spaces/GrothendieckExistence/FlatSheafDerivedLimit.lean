@@ -28,6 +28,7 @@ the coherator, `AlgebraicGeometry.Space.affineCoheratorCase`, which carries no h
 * [Stacks Project, Tag 0CST](https://stacks.math.columbia.edu/tag/0CST)
 -/
 
+namespace Stacks
 attribute [local instance]
   AlgebraicGeometry.Space.FlatSheafExistenceSituation.hasProduct_derivedSystem
 attribute [local instance] AlgebraicGeometry.Space.additive_shiftFunctor_spaceDerivedCategory
@@ -38,11 +39,12 @@ attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsL
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Pretriangulated Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.Pretriangulated Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] isGrothendieckAbelian_modules enoughInjectives_modules
 
@@ -65,21 +67,21 @@ D_QCoh(O_X), and every derived limit K of (F_n) in D_QCoh(O_X) lies in D^b with 
 sheaves only in degrees at least 0; proved with no hypothesis beyond Situation 0CX4"]
 theorem derivedLimit_bounded :
     (spaceQuasicoherentProp D.B D.S D.containsLimitBase D.X.left).ι.IsLeftAdjoint ∧
-    (∃ L, IsDerivedLimit D.derivedSystem L) ∧
+    (∃ L, CategoryTheory.Pretriangulated.IsDerivedLimit D.derivedSystem L) ∧
     (∀ (DQ : spaceDerivedCategory D.B D.S D.containsLimitBase D.X.left ⥤
         (spaceQuasicoherentProp D.B D.S D.containsLimitBase D.X.left).FullSubcategory)
       (_ : (spaceQuasicoherentProp D.B D.S D.containsLimitBase D.X.left).ι ⊣ DQ)
       (L : spaceDerivedCategory D.B D.S D.containsLimitBase D.X.left),
-      IsDerivedLimit D.derivedSystem L →
+      CategoryTheory.Pretriangulated.IsDerivedLimit D.derivedSystem L →
         (∃ _ : HasProduct fun n : ℕ => D.quasicoherentSystem.obj ⟨n⟩,
-          IsDerivedLimit D.quasicoherentSystem (DQ.obj L)) ∧
+          CategoryTheory.Pretriangulated.IsDerivedLimit D.quasicoherentSystem (DQ.obj L)) ∧
         SpaceCohomologyVanishesBelow D.X.left 0
           ((spaceQuasicoherentProp D.B D.S D.containsLimitBase D.X.left).ι.obj (DQ.obj L)) ∧
         ∃ c : ℤ, SpaceCohomologyVanishesAbove D.B D.S D.containsLimitBase D.X.left c
           ((spaceQuasicoherentProp D.B D.S D.containsLimitBase D.X.left).ι.obj (DQ.obj L))) ∧
     ∀ (_ : HasProduct fun n : ℕ => D.quasicoherentSystem.obj ⟨n⟩)
       (K : (spaceQuasicoherentProp D.B D.S D.containsLimitBase D.X.left).FullSubcategory),
-      IsDerivedLimit D.quasicoherentSystem K →
+      CategoryTheory.Pretriangulated.IsDerivedLimit D.quasicoherentSystem K →
         SpaceCohomologyVanishesBelow D.X.left 0
           ((spaceQuasicoherentProp D.B D.S D.containsLimitBase D.X.left).ι.obj K) ∧
         ∃ c : ℤ, SpaceCohomologyVanishesAbove D.B D.S D.containsLimitBase D.X.left c
@@ -91,3 +93,4 @@ end FlatSheafExistenceSituation
 end AlgebraicGeometry.Space
 
 end
+end Stacks

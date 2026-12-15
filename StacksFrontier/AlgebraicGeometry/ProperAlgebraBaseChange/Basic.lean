@@ -238,7 +238,7 @@ Together with [Stacks, Tag 01SB] (`isEquivalence_pushforward_proj`) this is what
 quasi-coherent module over `f^* B̃` be read as a quasi-coherent module on `X'`. -/
 noncomputable def pushforwardProjIso :
     pushforwardAlgebra (proj A B f) ≅ (algebraPullback f).obj (specAlgebraSheaf A B) :=
-  (pushforwardAlgebraIsoOfOverIso (baseChangeOverIso A B f)).symm ≪≫
+  (AlgebraicGeometry.pushforwardAlgebraIsoOfOverIso (baseChangeOverIso A B f)).symm ≪≫
     pushforwardAlgebraIso ((algebraPullback f).obj (specAlgebraSheaf A B))
 
 /-- **[Stacks, Tag 01SB] at the affine projection `π : X' ⟶ X`.** Direct image along `π` is an

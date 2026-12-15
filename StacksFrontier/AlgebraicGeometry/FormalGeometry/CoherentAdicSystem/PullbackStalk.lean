@@ -46,12 +46,12 @@ Generation is read off the stalk formula by induction on the tensor product: a p
 @[expose] public noncomputable section
 
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits Opposite TopologicalSpace
-open RingedSpaceModuleAdjunction Stacks.ModuleSkyscraper
+open _root_.Stacks.RingedSpaceModuleAdjunction Stacks.ModuleSkyscraper
 open scoped AlgebraicGeometry TensorProduct
 
 universe u
 
-attribute [local implicit_reducible] structureSheafRing
+attribute [local implicit_reducible] Stacks.structureSheafRing
 
 namespace Stacks.Algebraization
 

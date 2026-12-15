@@ -52,6 +52,7 @@ universe-polymorphic, and specialises to this.
 * [Stacks Project, Tag 09KN](https://stacks.math.columbia.edu/tag/09KN)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
 namespace DifferentialGradedModule
@@ -115,3 +116,4 @@ theorem exists_cover (A : DifferentialGradedAlgebra R) (M : DifferentialGradedMo
 end DifferentialGradedModule
 
 end
+end Stacks

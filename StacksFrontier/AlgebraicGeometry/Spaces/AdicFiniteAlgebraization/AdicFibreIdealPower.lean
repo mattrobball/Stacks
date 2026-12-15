@@ -44,34 +44,36 @@ extension of `I` (`AlgebraicGeometry.Space.baseIdealSheaf_obj_of_isAffine`).
 * [Stacks Project, Tag 08B7](https://stacks.math.columbia.edu/tag/08B7)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 variable (A : Type u) [CommRing A] (I : Ideal A) (B : BigFppfSite.{u})
-  (hA : B.Contains (Spec (.of A)))
-  {X : (BigFppfOver B (Spec (.of A)) hA)ᵒᵖ ⥤ Type u}
-  (hX : IsAlgebraicSpace B (Spec (.of A)) hA X) (f : X ⟶ yoneda.obj (baseObject A B hA))
+  (hA : B.Contains (AlgebraicGeometry.Spec (.of A)))
+  {X : (BigFppfOver B (AlgebraicGeometry.Spec (.of A)) hA)ᵒᵖ ⥤ Type u}
+  (hX : IsAlgebraicSpace B (AlgebraicGeometry.Spec (.of A)) hA X) (f : X ⟶ yoneda.obj (baseObject A B hA))
 
 /-- On an affine étale chart, the sections of the `(n + 1)`-st power of `I 𝒪_X` are the
 `(n + 1)`-st power of the extension of `I`. -/
-theorem idealPow_baseIdealSheaf_obj_of_isAffine (n : ℕ) (V : SmallEtale B (Spec (.of A)) hA X)
-    (hV : IsAffine ((SmallEtale.toOver B (Spec (.of A)) hA X ⋙
-      BigFppfOver.toScheme B (Spec (.of A)) hA).obj V)) :
+theorem idealPow_baseIdealSheaf_obj_of_isAffine (n : ℕ) (V : SmallEtale B (AlgebraicGeometry.Spec (.of A)) hA X)
+    (hV : AlgebraicGeometry.IsAffine ((SmallEtale.toOver B (AlgebraicGeometry.Spec (.of A)) hA X ⋙
+      BigFppfOver.toScheme B (AlgebraicGeometry.Spec (.of A)) hA).obj V)) :
     (Stacks.Sites.idealPow (baseIdealSheaf A ⟨X, hX⟩ I) (n + 1)).obj (op V) =
       Ideal.map (chartBaseRingHom A ⟨X, hX⟩ V) I ^ (n + 1) := by
-  have h := chartSubmodule_idealPowSubmodule_eq_of_isAffine B (Spec (.of A)) hA X hX
-    (baseIdealSheaf A ⟨X, hX⟩ I) (unitModule B (Spec (.of A)) hA hX) isCartesianOnAffineCharts_unit
+  have h := chartSubmodule_idealPowSubmodule_eq_of_isAffine B (AlgebraicGeometry.Spec (.of A)) hA X hX
+    (baseIdealSheaf A ⟨X, hX⟩ I) (unitModule B (AlgebraicGeometry.Spec (.of A)) hA hX) isCartesianOnAffineCharts_unit
     (isCartesianOnAffineCharts_baseIdealSheaf A ⟨X, hX⟩ I) (n + 1) hV
   rw [idealPowSubmodule_unit_eq_idealPow] at h
   change (Stacks.Sites.idealPow (baseIdealSheaf A ⟨X, hX⟩ I) (n + 1)).obj (op V) = _ at h
   refine h.trans ?_
-  change chartSectionIdeal B (Spec (.of A)) hA X hX (baseIdealSheaf A ⟨X, hX⟩ I) V ^ (n + 1) •
-    (⊤ : Ideal (chartRing B (Spec (.of A)) hA X hX V)) = _
+  change chartSectionIdeal B (AlgebraicGeometry.Spec (.of A)) hA X hX (baseIdealSheaf A ⟨X, hX⟩ I) V ^ (n + 1) •
+    (⊤ : Ideal (chartRing B (AlgebraicGeometry.Spec (.of A)) hA X hX V)) = _
   rw [smul_eq_mul, Ideal.mul_top]
   exact congrArg (· ^ (n + 1)) (baseIdealSheaf_obj_of_isAffine A ⟨X, hX⟩ I V hV)
 
@@ -84,19 +86,19 @@ theorem map_map_pow_of_comp_eq {R₀ R T : Type*} [CommRing R₀] [CommRing R] [
 
 /-- The ring map of an étale chart to the base, read through `Γ(Spec A) ≅ A`, is the structure
 ring map of the chart. -/
-theorem appTop_chartToBaseObject_comp_ΓSpecIso_inv (V : SmallEtale B (Spec (.of A)) hA X) :
-    ((BigFppfOver.toScheme B (Spec (.of A)) hA).map (chartToBaseObject A B hA V)).appTop.hom.comp
-        (Scheme.ΓSpecIso (.of A)).inv.hom =
+theorem appTop_chartToBaseObject_comp_ΓSpecIso_inv (V : SmallEtale B (AlgebraicGeometry.Spec (.of A)) hA X) :
+    ((BigFppfOver.toScheme B (AlgebraicGeometry.Spec (.of A)) hA).map (chartToBaseObject A B hA V)).appTop.hom.comp
+        (AlgebraicGeometry.Scheme.ΓSpecIso (.of A)).inv.hom =
       chartBaseRingHom A ⟨X, hX⟩ V :=
   RingHom.ext fun _ => rfl
 
 /-- **The kernel ideal sheaf of `ι_n : X_n ⟶ X` is `(I 𝒪_X) ^ (n + 1)`.** -/
 theorem kernelIdealSheaf_adicFibreFstHom_eq_idealPow (n : ℕ) :
-    kernelIdealSheaf B (Spec (.of A)) hA (adicFibreFstHom A I B hA hX f n) =
+    kernelIdealSheaf B (AlgebraicGeometry.Spec (.of A)) hA (adicFibreFstHom A I B hA hX f n) =
       Stacks.Sites.idealPow (baseIdealSheaf A ⟨X, hX⟩ I) (n + 1) := by
-  refine structureSubmodule_ext_of_forall_isAffine B (Spec (.of A)) hA ⟨X, hX⟩ _ _
+  refine structureSubmodule_ext_of_forall_isAffine B (AlgebraicGeometry.Spec (.of A)) hA ⟨X, hX⟩ _ _
     fun V hV => ?_
-  have : IsAffine ((BigFppfOver.toScheme B (Spec (.of A)) hA).obj V.obj.left) := hV
+  have : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B (AlgebraicGeometry.Spec (.of A)) hA).obj V.obj.left) := hV
   rw [kernelIdealSheaf_adicFibreFstHom_obj_of_isAffine]
   refine Eq.trans ?_ (idealPow_baseIdealSheaf_obj_of_isAffine A I B hA hX n V hV).symm
   exact map_map_pow_of_comp_eq _ _ _ (appTop_chartToBaseObject_comp_ΓSpecIso_inv A B hA hX V) I
@@ -106,19 +108,20 @@ theorem kernelIdealSheaf_adicFibreFstHom_eq_idealPow (n : ℕ) :
 of the comparison of the systems on the adic fibres with the coherent adic systems along
 `I 𝒪_X`. -/
 theorem kerIdealSmul_adicFibreFstHom_eq_idealPowerMultiple (n : ℕ)
-    (M : Modules.{u, u} B (Spec (.of A)) hA X hX) :
-    kerIdealSmul B (Spec (.of A)) hA (adicFibreFstHom A I B hA hX f n) M =
-      idealPowerMultiple B (Spec (.of A)) hA X hX (baseIdealSheaf A ⟨X, hX⟩ I) (n + 1) M := by
+    (M : Modules.{u, u} B (AlgebraicGeometry.Spec (.of A)) hA X hX) :
+    kerIdealSmul B (AlgebraicGeometry.Spec (.of A)) hA (adicFibreFstHom A I B hA hX f n) M =
+      idealPowerMultiple B (AlgebraicGeometry.Spec (.of A)) hA X hX (baseIdealSheaf A ⟨X, hX⟩ I) (n + 1) M := by
   have hK : SheafOfModules.kerIdeal
-      (structureSharp B (Spec (.of A)) hA (adicFibreFstHom A I B hA hX f n)) =
+      (structureSharp B (AlgebraicGeometry.Spec (.of A)) hA (adicFibreFstHom A I B hA hX f n)) =
       Stacks.Sites.idealPow (baseIdealSheaf A ⟨X, hX⟩ I) (n + 1) := by
     refine Eq.trans ?_ (kernelIdealSheaf_adicFibreFstHom_eq_idealPow A I B hA hX f n)
     ext U a
     exact SheafOfModules.mem_kerIdeal _ U a
-  exact (kerIdealSmul_eq_idealSmul B (Spec (.of A)) hA (adicFibreFstHom A I B hA hX f n) M).trans
+  exact (kerIdealSmul_eq_idealSmul B (AlgebraicGeometry.Spec (.of A)) hA (adicFibreFstHom A I B hA hX f n) M).trans
     ((congrArg (fun K => Stacks.Sites.idealSmul K (⊤ : M.Submodule)) hK).trans
-      (idealPowerMultiple_eq_idealPowSubmodule B (Spec (.of A)) hA X hX _ (n + 1) M).symm)
+      (idealPowerMultiple_eq_idealPowSubmodule B (AlgebraicGeometry.Spec (.of A)) hA X hX _ (n + 1) M).symm)
 
 end AlgebraicGeometry.Space
 
 end
+end Stacks

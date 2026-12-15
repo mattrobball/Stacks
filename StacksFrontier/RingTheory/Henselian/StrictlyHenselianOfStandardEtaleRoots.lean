@@ -49,6 +49,7 @@ a field restricting to `A → κ(p)`, whose kernel lies over `p`.
 
 @[expose] public section
 
+namespace Stacks
 open Polynomial IsLocalRing
 
 universe u
@@ -128,11 +129,12 @@ theorem strictlyHenselianLocalRing_of_exists_root {R : Type u} [CommRing R] [IsL
   rw [← hfmap, eval_map_apply, ha, map_zero]
 
 namespace AdjoinRoot
+open scoped _root_.AdjoinRoot
 
 /-- A square matrix over a field is nilpotent exactly when its characteristic polynomial is
 `X ^ n`. -/
 @[sga "3 XIV 2.13" "special case"]
-theorem _root_.Matrix.isNilpotent_iff_charpoly_eq_X_pow {K : Type u} [Field K] {n : Type*}
+theorem _root_.Stacks.Matrix.isNilpotent_iff_charpoly_eq_X_pow {K : Type u} [Field K] {n : Type*}
     [Fintype n] [DecidableEq n] (M : Matrix n n K) :
     IsNilpotent M ↔ M.charpoly = X ^ Fintype.card n := by
   refine ⟨fun hM ↦ ?_, fun hM ↦ ⟨Fintype.card n, ?_⟩⟩
@@ -142,7 +144,7 @@ theorem _root_.Matrix.isNilpotent_iff_charpoly_eq_X_pow {K : Type u} [Field K] {
 
 /-- A monic polynomial of degree `n` over a field is `X ^ n` exactly when its coefficients below
 degree `n` vanish. -/
-theorem _root_.Polynomial.Monic.eq_X_pow_iff_coeff_eq_zero {K : Type u} [Field K] {n : ℕ}
+theorem _root_.Stacks.Polynomial.Monic.eq_X_pow_iff_coeff_eq_zero {K : Type u} [Field K] {n : ℕ}
     {P : K[X]} (hP : P.Monic) (hdeg : P.natDegree = n) :
     P = X ^ n ↔ ∀ i : Fin n, P.coeff i = 0 := by
   refine ⟨fun h i ↦ by rw [h, coeff_X_pow, ite_eq_right i.isLt.ne], fun h ↦ ?_⟩
@@ -155,14 +157,14 @@ theorem _root_.Polynomial.Monic.eq_X_pow_iff_coeff_eq_zero {K : Type u} [Field K
 /-- The entries of the matrix of multiplication by `mk f e` in the power basis of `A[X]/(f)`: the
 `(i, j)` entry is the `i`-th coefficient of `e X ^ j` reduced modulo `f`. -/
 theorem leftMulMatrix_powerBasis'_apply {A : Type u} [CommRing A] {f : A[X]} (hf : f.Monic)
-    (e : A[X]) (i j : Fin (powerBasis' hf).dim) :
-    Algebra.leftMulMatrix (powerBasis' hf).basis (mk f e) i j =
+    (e : A[X]) (i j : Fin (AdjoinRoot.powerBasis' hf).dim) :
+    Algebra.leftMulMatrix (AdjoinRoot.powerBasis' hf).basis (AdjoinRoot.mk f e) i j =
       ((e * X ^ (j : ℕ)) %ₘ f).coeff i := by
   refine (Algebra.leftMulMatrix_eq_repr_mul _ _ i j).trans ?_
-  have hj : (powerBasis' hf).basis j = mk f (X ^ (j : ℕ)) := by
-    rw [PowerBasis.coe_basis, powerBasis'_gen, map_pow, mk_X]
+  have hj : (AdjoinRoot.powerBasis' hf).basis j = AdjoinRoot.mk f (X ^ (j : ℕ)) := by
+    rw [PowerBasis.coe_basis, AdjoinRoot.powerBasis'_gen, map_pow, AdjoinRoot.mk_X]
   rw [hj, ← map_mul]
-  exact (powerBasisAux'_repr_apply_to_fun hf _ i).trans (by rw [modByMonicHom_mk])
+  exact (AdjoinRoot.powerBasisAux'_repr_apply_to_fun hf _ i).trans (by rw [AdjoinRoot.modByMonicHom_mk])
 
 /-- **The non-nilpotence of `e` modulo a monic `f` is cut out, uniformly in the field, by finitely
 many elements.** For a monic `f ∈ A[X]` and `e ∈ A[X]` there are `c₀, …, c_{n-1} ∈ A` such that,
@@ -177,13 +179,13 @@ theorem exists_coeffs_not_isNilpotent_iff {A : Type u} [CommRing A] (f e : A[X])
     (hf : f.Monic) :
     ∃ (n : ℕ) (c : Fin n → A), ∀ (K : Type u) [Field K] (ψ : A →+* K),
       ¬ IsNilpotent (AdjoinRoot.mk (f.map ψ) (e.map ψ)) ↔ ∃ i, ψ (c i) ≠ 0 := by
-  set M := Algebra.leftMulMatrix (powerBasis' hf).basis (mk f e)
+  set M := Algebra.leftMulMatrix (AdjoinRoot.powerBasis' hf).basis (AdjoinRoot.mk f e)
   refine ⟨f.natDegree, fun i ↦ M.charpoly.coeff i, fun K _ ψ ↦ ?_⟩
   have hfψ : (f.map ψ).Monic := hf.map ψ
   have hdeg : (f.map ψ).natDegree = f.natDegree := hf.natDegree_map ψ
-  set b := (powerBasis' hfψ).basis.reindex
-    (finCongr (show (powerBasis' hfψ).dim = (powerBasis' hf).dim from hdeg))
-  have hM : Algebra.leftMulMatrix b (mk (f.map ψ) (e.map ψ)) = M.map ψ := by
+  set b := (AdjoinRoot.powerBasis' hfψ).basis.reindex
+    (finCongr (show (AdjoinRoot.powerBasis' hfψ).dim = (AdjoinRoot.powerBasis' hf).dim from hdeg))
+  have hM : Algebra.leftMulMatrix b (AdjoinRoot.mk (f.map ψ) (e.map ψ)) = M.map ψ := by
     ext i j
     refine (Algebra.leftMulMatrix_eq_repr_mul b _ i j).trans (Eq.trans ?_
       (congrArg ψ (leftMulMatrix_powerBasis'_apply hf e i j)).symm)
@@ -196,14 +198,15 @@ theorem exists_coeffs_not_isNilpotent_iff {A : Type u} [CommRing A] (f e : A[X])
   simp only [not_not]
   rw [← IsNilpotent.map_iff (Algebra.leftMulMatrix_injective b), hM,
     Matrix.isNilpotent_iff_charpoly_eq_X_pow, Fintype.card_fin,
-    (M.map ψ).charpoly_monic.eq_X_pow_iff_coeff_eq_zero
-      (by rw [Matrix.charpoly_natDegree_eq_dim, Fintype.card_fin])]
+    (Polynomial.Monic.eq_X_pow_iff_coeff_eq_zero (M.map ψ).charpoly_monic
+      (by rw [Matrix.charpoly_natDegree_eq_dim, Fintype.card_fin]))]
   simp only [Matrix.charpoly_map, coeff_map]
   rfl
 
 end AdjoinRoot
 
 namespace StandardEtalePair
+open scoped _root_.StandardEtalePair
 
 /-- **A prime lies under a prime of a standard étale algebra when the localized polynomial is
 not nilpotent in its fibre.** Let `P = (f, g)` be a standard étale pair over `A` and `p` a prime
@@ -257,8 +260,9 @@ theorem comap_surjective_of_not_isNilpotent {A : Type u} [CommRing A] (P : Stand
         (P.g.map (algebraMap A p.ResidueField)))) :
     Function.Surjective (PrimeSpectrum.comap (algebraMap A P.Ring)) := by
   intro p
-  obtain ⟨q, hq, hqp⟩ := P.exists_comap_eq_of_not_isNilpotent p.asIdeal (h p.asIdeal)
+  obtain ⟨q, hq, hqp⟩ := (StandardEtalePair.exists_comap_eq_of_not_isNilpotent P p.asIdeal (h p.asIdeal))
   exact ⟨⟨q, hq⟩, PrimeSpectrum.ext hqp⟩
 
 end StandardEtalePair
 
+end Stacks

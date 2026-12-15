@@ -84,9 +84,10 @@ chosen generating family on the slices over a covering sieve.
 * [Stacks Project, Tag 099F](https://stacks.math.columbia.edu/tag/099F)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u v
 
@@ -105,11 +106,12 @@ theorem isZero_complex_X_of_neg (F : Finset (Fin r) ⥤ 𝒜) {p : ℤ} (hp : p 
 end CategoryTheory.AlternatingCech
 
 namespace AlgebraicGeometry.RingedSite
+open scoped _root_.AlgebraicGeometry
 
 variable (X : RingedSite.{u, u, u}) [HasWeakSheafify X.J CommRingCat.{u}]
   [HasWeakSheafify X.J AddCommGrpCat.{u}] [X.J.WEqualsLocallyBijective AddCommGrpCat.{u}]
   [HasSheafify X.J AddCommGrpCat.{u}] {r : ℕ}
-  (f : Fin r → Presheaf.globalSections (X.O.obj ⋙ forget CommRingCat.{u}))
+  (f : Fin r → CategoryTheory.Presheaf.globalSections (X.O.obj ⋙ forget CommRingCat.{u}))
 
 section Wrappers
 
@@ -207,7 +209,7 @@ section Product
 /-- The index type of the degree-`p` term, in the `ℤ`-valued spelling the extended alternating
 Čech complex uses and the `ℕ`-valued one the direct sum uses. -/
 def cechIdxEquiv (p : ℕ) :
-    AlternatingCech.Idx r (p : ℤ) ≃ ExtendedAlternatingCech.Idx r p where
+    CategoryTheory.AlternatingCech.Idx r (p : ℤ) ≃ ExtendedAlternatingCech.Idx r p where
   toFun S := ⟨S.val, by exact_mod_cast S.property⟩
   invFun S := ⟨S.val, by exact_mod_cast S.property⟩
   left_inv _ := rfl
@@ -215,7 +217,7 @@ def cechIdxEquiv (p : ℕ) :
 
 /-- `cechIdxEquiv` does not change the underlying subset. -/
 @[simp]
-theorem cechIdxEquiv_val (p : ℕ) (S : AlternatingCech.Idx r (p : ℤ)) :
+theorem cechIdxEquiv_val (p : ℕ) (S : CategoryTheory.AlternatingCech.Idx r (p : ℤ)) :
     (cechIdxEquiv p S).val = S.val :=
   rfl
 
@@ -224,19 +226,19 @@ written the way the extended alternating Čech complex writes it**. The two spel
 factor — the summand `cechSummandPresheaf X f S` and the value `(cechSummandFunctor X f).obj S`
 of the system at `S` — agree only after a semireducible definition unfolds, which `rw` and
 `simp` will not do, so the comparison below is phrased throughout in this one. -/
-def cechTermProj (p : ℕ) (S : AlternatingCech.Idx r (p : ℤ)) :
+def cechTermProj (p : ℕ) (S : CategoryTheory.AlternatingCech.Idx r (p : ℤ)) :
     cechPresheafTerm X f p ⟶ (cechSummandFunctor X f).obj S.val :=
   cechSummandProjection X f p (cechIdxEquiv p S)
 
 /-- The inclusion of the factor indexed by `S` into the degree-`p` term, in the same spelling. -/
-def cechTermIncl (p : ℕ) (S : AlternatingCech.Idx r (p : ℤ)) :
+def cechTermIncl (p : ℕ) (S : CategoryTheory.AlternatingCech.Idx r (p : ℤ)) :
     (cechSummandFunctor X f).obj S.val ⟶ cechPresheafTerm X f p :=
   cechSummandInclusion X f p (cechIdxEquiv p S)
 
 omit [HasWeakSheafify X.J CommRingCat.{u}] [HasWeakSheafify X.J AddCommGrpCat.{u}]
   [X.J.WEqualsLocallyBijective AddCommGrpCat.{u}] [HasSheafify X.J AddCommGrpCat.{u}] in
 /-- The projection onto the factor indexed by `S` is a retraction of the inclusion of it. -/
-theorem cechTermIncl_comp_cechTermProj_self (p : ℕ) (S : AlternatingCech.Idx r (p : ℤ)) :
+theorem cechTermIncl_comp_cechTermProj_self (p : ℕ) (S : CategoryTheory.AlternatingCech.Idx r (p : ℤ)) :
     cechTermIncl X f p S ≫ cechTermProj X f p S = 𝟙 _ :=
   cechSummandInclusion_comp_cechSummandProjection_self X f p (cechIdxEquiv p S)
 
@@ -244,7 +246,7 @@ omit [HasWeakSheafify X.J CommRingCat.{u}] [HasWeakSheafify X.J AddCommGrpCat.{u
   [X.J.WEqualsLocallyBijective AddCommGrpCat.{u}] [HasSheafify X.J AddCommGrpCat.{u}] in
 /-- The inclusion of one factor followed by the projection onto a distinct one is zero. -/
 theorem cechTermIncl_comp_cechTermProj_of_ne (p : ℕ)
-    {S T : AlternatingCech.Idx r (p : ℤ)} (h : S ≠ T) :
+    {S T : CategoryTheory.AlternatingCech.Idx r (p : ℤ)} (h : S ≠ T) :
     cechTermIncl X f p S ≫ cechTermProj X f p T = 0 :=
   cechSummandInclusion_comp_cechSummandProjection_of_ne X f p fun he =>
     h ((cechIdxEquiv p).injective he)
@@ -253,7 +255,7 @@ omit [HasWeakSheafify X.J CommRingCat.{u}] [HasWeakSheafify X.J AddCommGrpCat.{u
   [X.J.WEqualsLocallyBijective AddCommGrpCat.{u}] [HasSheafify X.J AddCommGrpCat.{u}] in
 /-- The idempotents cut out by the factors of the degree-`p` term sum to the identity. -/
 theorem sum_cechTermProj_comp_cechTermIncl (p : ℕ) :
-    ∑ S : AlternatingCech.Idx r (p : ℤ), cechTermProj X f p S ≫ cechTermIncl X f p S =
+    ∑ S : CategoryTheory.AlternatingCech.Idx r (p : ℤ), cechTermProj X f p S ≫ cechTermIncl X f p S =
       𝟙 (cechPresheafTerm X f p) := by
   rw [← sum_cechSummandProjection_comp_cechSummandInclusion X f p]
   exact Fintype.sum_equiv (cechIdxEquiv p) _
@@ -263,10 +265,10 @@ theorem sum_cechTermProj_comp_cechTermIncl (p : ℕ) :
 extended alternating Čech complex of the system of its summands.** The map into the product is
 assembled from the projections onto the summands, and the map out of it from the inclusions. -/
 def cechPresheafTermIsoTerm (p : ℕ) :
-    cechPresheafTerm X f p ≅ AlternatingCech.term (cechSummandFunctor X f) (p : ℤ) where
+    cechPresheafTerm X f p ≅ CategoryTheory.AlternatingCech.term (cechSummandFunctor X f) (p : ℤ) where
   hom := Pi.lift (cechTermProj X f p)
-  inv := ∑ S : AlternatingCech.Idx r (p : ℤ),
-    Pi.π (fun T : AlternatingCech.Idx r (p : ℤ) => (cechSummandFunctor X f).obj T.val) S ≫
+  inv := ∑ S : CategoryTheory.AlternatingCech.Idx r (p : ℤ),
+    Pi.π (fun T : CategoryTheory.AlternatingCech.Idx r (p : ℤ) => (cechSummandFunctor X f).obj T.val) S ≫
       cechTermIncl X f p S
   hom_inv_id := by
     rw [Preadditive.comp_sum, ← sum_cechTermProj_comp_cechTermIncl X f p]
@@ -283,9 +285,9 @@ omit [HasWeakSheafify X.J CommRingCat.{u}] [HasWeakSheafify X.J AddCommGrpCat.{u
   [X.J.WEqualsLocallyBijective AddCommGrpCat.{u}] [HasSheafify X.J AddCommGrpCat.{u}] in
 /-- The component of `cechPresheafTermIsoTerm` at `S` is the projection onto the factor `S`. -/
 @[simp]
-theorem cechPresheafTermIsoTerm_hom_comp_pi (p : ℕ) (S : AlternatingCech.Idx r (p : ℤ)) :
+theorem cechPresheafTermIsoTerm_hom_comp_pi (p : ℕ) (S : CategoryTheory.AlternatingCech.Idx r (p : ℤ)) :
     (cechPresheafTermIsoTerm X f p).hom ≫
-        Pi.π (fun T : AlternatingCech.Idx r (p : ℤ) =>
+        Pi.π (fun T : CategoryTheory.AlternatingCech.Idx r (p : ℤ) =>
           (cechSummandFunctor X f).obj T.val) S =
       cechTermProj X f p S :=
   Pi.lift_comp_π _ _
@@ -294,13 +296,13 @@ theorem cechPresheafTermIsoTerm_hom_comp_pi (p : ℕ) (S : AlternatingCech.Idx r
 `((p + 1 : ℕ) : ℤ)`. The two agree, but only definitionally, and the alternating differential out
 of degree `p` lands in the first while the degree-`(p + 1)` term of the `ℕ`-indexed complex is
 indexed by the second; this names the passage so that no statement below has to cross it. -/
-def cechIdxSucc (p : ℕ) (T : AlternatingCech.Idx r ((p : ℤ) + 1)) :
-    AlternatingCech.Idx r ((p + 1 : ℕ) : ℤ) :=
+def cechIdxSucc (p : ℕ) (T : CategoryTheory.AlternatingCech.Idx r ((p : ℤ) + 1)) :
+    CategoryTheory.AlternatingCech.Idx r ((p + 1 : ℕ) : ℤ) :=
   ⟨T.val, by push_cast; exact T.property⟩
 
 /-- `cechIdxSucc` does not change the underlying subset. -/
 @[simp]
-theorem cechIdxSucc_val (p : ℕ) (T : AlternatingCech.Idx r ((p : ℤ) + 1)) :
+theorem cechIdxSucc_val (p : ℕ) (T : CategoryTheory.AlternatingCech.Idx r ((p : ℤ) + 1)) :
     (cechIdxSucc p T).val = T.val :=
   rfl
 
@@ -310,7 +312,7 @@ spelling of the degree differs, and the two spellings agree definitionally but n
 syntactically, which is what would otherwise stop every rewrite below. -/
 def cechPresheafTermIsoTermSucc (p : ℕ) :
     cechPresheafTerm X f (p + 1) ≅
-      AlternatingCech.term (cechSummandFunctor X f) ((p : ℤ) + 1) :=
+      CategoryTheory.AlternatingCech.term (cechSummandFunctor X f) ((p : ℤ) + 1) :=
   cechPresheafTermIsoTerm X f (p + 1)
 
 omit [HasWeakSheafify X.J CommRingCat.{u}] [HasWeakSheafify X.J AddCommGrpCat.{u}]
@@ -318,9 +320,9 @@ omit [HasWeakSheafify X.J CommRingCat.{u}] [HasWeakSheafify X.J AddCommGrpCat.{u
 /-- The same as `cechPresheafTermIsoTerm_hom_comp_pi`, in degree `p + 1` and at the index type
 the alternating differential out of degree `p` lands in. -/
 theorem cechPresheafTermIsoTermSucc_hom_comp_pi (p : ℕ)
-    (S : AlternatingCech.Idx r ((p : ℤ) + 1)) :
+    (S : CategoryTheory.AlternatingCech.Idx r ((p : ℤ) + 1)) :
     (cechPresheafTermIsoTermSucc X f p).hom ≫
-        Pi.π (fun T : AlternatingCech.Idx r ((p : ℤ) + 1) =>
+        Pi.π (fun T : CategoryTheory.AlternatingCech.Idx r ((p : ℤ) + 1) =>
           (cechSummandFunctor X f).obj T.val) S =
       cechTermProj X f (p + 1) (cechIdxSucc p S) :=
   Pi.lift_comp_π _ _
@@ -332,11 +334,11 @@ differential uses: its component at a subset `T` of cardinality `p + 1` is the a
 over the elements `k` of `T`, of the projections onto the factors indexed by `T ∖ k` followed by
 the transition maps of the system into the factor indexed by `T`. -/
 theorem cechPresheafDifferential_comp_cechTermProj (p : ℕ)
-    (T : AlternatingCech.Idx r ((p : ℤ) + 1)) :
+    (T : CategoryTheory.AlternatingCech.Idx r ((p : ℤ) + 1)) :
     cechPresheafDifferential X f p ≫ cechTermProj X f (p + 1) (cechIdxSucc p T) =
       ∑ k ∈ T.val.attach, Cech.cechSign T.val k.val •
-        (cechTermProj X f p (AlternatingCech.Idx.erase T k) ≫
-          (cechSummandFunctor X f).map (homOfLE (AlternatingCech.Idx.erase_subset T k))) := by
+        (cechTermProj X f p (CategoryTheory.AlternatingCech.Idx.erase T k) ≫
+          (cechSummandFunctor X f).map (homOfLE (CategoryTheory.AlternatingCech.Idx.erase_subset T k))) := by
   rw [← Finset.univ_eq_attach]
   exact cechPresheafDifferential_comp_cechSummandProjection X f p
     (cechIdxEquiv (p + 1) (cechIdxSucc p T))
@@ -347,24 +349,24 @@ omit [HasWeakSheafify X.J CommRingCat.{u}] [HasWeakSheafify X.J AddCommGrpCat.{u
 differential.** -/
 theorem cechPresheafTermIsoTerm_comp_d (p : ℕ) :
     (cechPresheafTermIsoTerm X f p).hom ≫
-        (AlternatingCech.complex (cechSummandFunctor X f)).d (p : ℤ) ((p : ℤ) + 1) =
+        (CategoryTheory.AlternatingCech.complex (cechSummandFunctor X f)).d (p : ℤ) ((p : ℤ) + 1) =
       cechPresheafDifferential X f p ≫ (cechPresheafTermIsoTermSucc X f p).hom := by
-  have hd : (AlternatingCech.complex (cechSummandFunctor X f)).d (p : ℤ) ((p : ℤ) + 1) =
-      AlternatingCech.d (cechSummandFunctor X f) (p : ℤ) :=
-    AlternatingCech.complex_d _ _
+  have hd : (CategoryTheory.AlternatingCech.complex (cechSummandFunctor X f)).d (p : ℤ) ((p : ℤ) + 1) =
+      CategoryTheory.AlternatingCech.d (cechSummandFunctor X f) (p : ℤ) :=
+    CategoryTheory.AlternatingCech.complex_d _ _
   rw [hd]
   refine Pi.hom_ext _ _ fun T => ?_
   refine (Category.assoc _ _ _).trans (Eq.trans ?_ (Category.assoc _ _ _).symm)
   rw [cechPresheafTermIsoTermSucc_hom_comp_pi]
   refine Eq.trans ?_ (cechPresheafDifferential_comp_cechTermProj X f p T).symm
-  rw [AlternatingCech.d_comp_pi, Preadditive.comp_sum]
+  rw [CategoryTheory.AlternatingCech.d_comp_pi, Preadditive.comp_sum]
   refine Finset.sum_congr rfl fun k _ => ?_
   refine (Preadditive.comp_zsmul _ _ _).trans
     (congrArg (fun m => Cech.cechSign T.val k.val • m) ?_)
   exact (Category.assoc _ _ _).symm.trans
     (congrArg (fun m => m ≫ (cechSummandFunctor X f).map
-        (homOfLE (AlternatingCech.Idx.erase_subset T k)))
-      (cechPresheafTermIsoTerm_hom_comp_pi X f p (AlternatingCech.Idx.erase T k)))
+        (homOfLE (CategoryTheory.AlternatingCech.Idx.erase_subset T k)))
+      (cechPresheafTermIsoTerm_hom_comp_pi X f p (CategoryTheory.AlternatingCech.Idx.erase T k)))
 
 end Product
 
@@ -374,7 +376,7 @@ section Complex
 equal to `n`. -/
 def cechTermIso (n : ℕ) (p : ℤ) (hnp : (n : ℤ) = p) :
     ((cechPresheafComplexNat X f).X n ≅
-      (AlternatingCech.complex (cechSummandFunctor X f)).X p) :=
+      (CategoryTheory.AlternatingCech.complex (cechSummandFunctor X f)).X p) :=
   hnp ▸ cechPresheafTermIsoTerm X f n
 
 omit [HasWeakSheafify X.J CommRingCat.{u}] [HasWeakSheafify X.J AddCommGrpCat.{u}]
@@ -387,10 +389,10 @@ theorem cechTermIso_self (n : ℕ) :
 /-- **The presheaf of Čech complexes is the extended alternating Čech complex of the system of
 its summands.** -/
 def cechPresheafComplexIsoAlternating :
-    cechPresheafComplex X f ≅ AlternatingCech.complex (cechSummandFunctor X f) :=
+    cechPresheafComplex X f ≅ CategoryTheory.AlternatingCech.complex (cechSummandFunctor X f) :=
   HomologicalComplex.extendUpNatIso (cechPresheafComplexNat X f)
-    (AlternatingCech.complex (cechSummandFunctor X f))
-    (fun _ hp => AlternatingCech.isZero_complex_X_of_neg _ hp) (cechTermIso X f)
+    (CategoryTheory.AlternatingCech.complex (cechSummandFunctor X f))
+    (fun _ hp => CategoryTheory.AlternatingCech.isZero_complex_X_of_neg _ hp) (cechTermIso X f)
     (fun n p q hp hq => by
       subst hp
       subst hq
@@ -408,11 +410,12 @@ def sheafifiedCechIsoExtendedAlternatingCech :
     sheafifiedCech X f ≅ extendedAlternatingCech X f :=
   ((moduleSheafificationFunctor X).mapHomologicalComplex (ComplexShape.up ℤ)).mapIso
       (cechPresheafComplexIsoAlternating X f) ≪≫
-    AlternatingCech.mapComplexIso (moduleSheafificationFunctor X) (cechSummandFunctor X f) ≪≫
-    AlternatingCech.complexMapIso (cechSummandFunctorSheafificationIso X f)
+    CategoryTheory.AlternatingCech.mapComplexIso (moduleSheafificationFunctor X) (cechSummandFunctor X f) ≪≫
+    CategoryTheory.AlternatingCech.complexMapIso (cechSummandFunctorSheafificationIso X f)
 
 end Complex
 
 end AlgebraicGeometry.RingedSite
 
 end
+end Stacks

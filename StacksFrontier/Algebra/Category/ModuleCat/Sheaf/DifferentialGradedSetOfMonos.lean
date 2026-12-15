@@ -62,10 +62,12 @@ are transported to `ULiftHom` along the canonical equivalence.
 
 public section
 
-open CategoryTheory
+namespace Stacks
+open _root_.CategoryTheory
 open CategoryTheory.Limits
 
 namespace SheafOfModules.DifferentialGradedModule
+open scoped _root_.SheafOfModules
 
 universe u v w t
 
@@ -1042,3 +1044,4 @@ noncomputable def functorSetOfMonos {X : AlgebraicGeometry.RingedSite.{u, u, u}}
     exact hmap
 
 end SheafOfModules.DifferentialGradedModule
+end Stacks

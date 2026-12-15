@@ -86,6 +86,7 @@ removed.
 * [Stacks Project, Proposition 60.21.1, Tag 07JN](https://stacks.math.columbia.edu/tag/07JN)
 -/
 
+namespace Stacks
 attribute [local instance high]
   CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
   CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
@@ -95,7 +96,7 @@ attribute [local instance high]
 
 @[expose] public noncomputable section
 
-open CategoryTheory AlgebraicGeometry Opposite
+open _root_.CategoryTheory _root_.AlgebraicGeometry Opposite
 
 universe u
 
@@ -227,8 +228,8 @@ end Crystalline
 
 namespace Crystalline.GlobalCrystallineSituation.SmallSite
 
-attribute [local instance] _root_.Crystalline.moduleMulOppositeOfCommRing
-  _root_.Crystalline.isCentralScalarOfCommRing
+attribute [local instance] Crystalline.moduleMulOppositeOfCommRing
+  Crystalline.isCentralScalarOfCommRing
 
 namespace LevelForms07JG
 
@@ -239,7 +240,7 @@ variable {S : GlobalCrystallineSituation.{u}} {A : Type u} [CommRing A] {D : Div
   (hdp : ∀ e : ℕ, DividedPowers.IsDPMorphism D.dividedPowers
     (crysDividedPowers S (L.levelSystem.obj e).obj) (L.levelCrysRingHom e))
   (hbase : ∀ (e : ℕ) (a : A), L.levelDerivationFun e (g a) = 0)
-  (huniv : _root_.Crystalline.IsUniversalDividedPowerDerivation Omega d)
+  (huniv : IsUniversalDividedPowerDerivation Omega d)
   (p : ℕ) (k : ℕ → ℕ)
   (hkill : ∀ e : ℕ, DividedPowers.pAdicIdeal (A := (D : Type u)) p ^ k e •
     (⊤ : Submodule (D : Type u) (L.levelDiffSections e)) = ⊥)
@@ -268,16 +269,16 @@ derivation through `d`, extended to the completion through the level's cutoff `k
 def completedOmegaMap (e : ℕ) :
     AdicCompletion (DividedPowers.pAdicIdeal (A := (D : Type u)) p) Omega →ₗ[(D : Type u)]
       L.levelDiffSections e :=
-  _root_.Crystalline.completionLift _ (k e) (universalLift L hdp hbase huniv (d := d) e) (hkill e)
+  Crystalline.completionLift _ (k e) (universalLift L hdp hbase huniv (d := d) e) (hkill e)
 
 /-- **The reduction carries the derivation of the situation to the derivation of the level**,
 which is the field `...SmallSite.LevelForms07JG.omegaMap_derivation`. -/
 theorem completedOmegaMap_derivation (e : ℕ) (a : (D : Type u)) :
     completedOmegaMap L hdp hbase huniv p k hkill e (completedDerivation d p a) =
       L.levelDerivationFun e a := by
-  change _root_.Crystalline.completionLift _ (k e) (universalLift L hdp hbase huniv (d := d) e)
+  change Crystalline.completionLift _ (k e) (universalLift L hdp hbase huniv (d := d) e)
       (hkill e) (AdicCompletion.of _ _ (d a)) = _
-  rw [_root_.Crystalline.completionLift_of]
+  rw [Crystalline.completionLift_of]
   exact universalLift_derivation L hdp hbase huniv e a
 
 /-- **The reductions are compatible with the restrictions of the system**, which is the field
@@ -288,7 +289,7 @@ theorem completedOmegaMap_restrict (hmono : Monotone k) (e : ℕ)
     crysDiffSectionsMap (L.levelStep e)
         (completedOmegaMap L hdp hbase huniv p k hkill (e + 1) w) =
       completedOmegaMap L hdp hbase huniv p k hkill e w :=
-  _root_.Crystalline.completionLift_comp _ (hmono (Nat.le_succ e))
+  Crystalline.completionLift_comp _ (hmono (Nat.le_succ e))
     (universalLift L hdp hbase huniv (d := d) e)
     (universalLift L hdp hbase huniv (d := d) (e + 1)) (L.levelDiffRestrict e)
     (fun x ↦ congrArg (fun f : Omega →ₗ[(D : Type u)] L.levelDiffSections e ↦ f x)
@@ -369,7 +370,7 @@ coefficient sheaf. -/
 theorem pow_smul_top_wholeSpaceLevelDiffSections_eq_bot (n e : ℕ) :
     DividedPowers.pAdicIdeal (A := ((wholeSpaceSystemEnvelope hp n).ring : Type u))
           (affineSituation S hp).p ^
-        (_root_.Crystalline.uniformLevel (affineSituation S hp) + e) •
+        (uniformLevel (affineSituation S hp) + e) •
       (⊤ : Submodule ((wholeSpaceSystemEnvelope hp n).ring : Type u)
         ((wholeSpaceLevelScalars hp n).levelDiffSections e)) = ⊥ := by
   refine le_antisymm (fun x hx ↦ ?_) bot_le
@@ -378,7 +379,7 @@ theorem pow_smul_top_wholeSpaceLevelDiffSections_eq_bot (n e : ℕ) :
     obtain ⟨c, rfl⟩ := ha
     have h0 : (wholeSpaceLevelScalars hp n).levelCrysRingHom e
         (((affineSituation S hp).p : ((wholeSpaceSystemEnvelope hp n).ring : Type u)) ^
-          (_root_.Crystalline.uniformLevel (affineSituation S hp) + e)) = 0 :=
+          (uniformLevel (affineSituation S hp) + e)) = 0 :=
       levelRingHom_pow_wholeSpaceLevelScalars_eq_zero hp n e
     rw [Submodule.mem_bot, LevelScalars07JG.levelDiffSections_smul_def, map_mul, h0, zero_mul,
       zero_smul]
@@ -389,7 +390,7 @@ omit [WholeSpacePresentation S hp] [IsAffine S.X] [IsAffine S.S.scheme] in
 `...SmallSite.pow_smul_top_wholeSpaceLevelDiffSections_eq_bot` is monotone, which is the other
 hypothesis `...SmallSite.LevelForms07JG.ofUniversalCompletion` asks of it. -/
 theorem monotone_uniformLevel_add :
-    Monotone fun e : ℕ ↦ _root_.Crystalline.uniformLevel (affineSituation S hp) + e :=
+    Monotone fun e : ℕ ↦ uniformLevel (affineSituation S hp) + e :=
   fun _ _ h ↦ Nat.add_le_add_left h _
 
 end WholeSpace
@@ -397,3 +398,4 @@ end WholeSpace
 end Crystalline.GlobalCrystallineSituation.SmallSite
 
 end
+end Stacks

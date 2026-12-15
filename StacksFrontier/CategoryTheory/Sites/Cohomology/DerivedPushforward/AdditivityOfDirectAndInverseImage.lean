@@ -92,11 +92,11 @@ is the pair of the two underlying morphisms followed by the addition map of the 
 the hom-level form of additivity, in the shape a finite-product-preserving functor can
 transport. -/
 lemma moduleSheafFunctor_map_add_eq (φ ψ : G ⟶ G') :
-    (moduleSheafFunctor O).map (φ + ψ) =
-      Limits.prod.lift ((moduleSheafFunctor O).map φ) ((moduleSheafFunctor O).map ψ) ≫
-        Sheaf.moduleAddHom O G' := by
-  refine Sheaf.hom_ext_sections (fun X s ↦ ?_)
-  rw [Functor.map_comp_apply, Functor.map_lift_apply, Sheaf.sectionsFunctor_map_moduleAddHom]
+    (CategoryTheory.Sheaf.moduleSheafFunctor O).map (φ + ψ) =
+      Limits.prod.lift ((CategoryTheory.Sheaf.moduleSheafFunctor O).map φ) ((CategoryTheory.Sheaf.moduleSheafFunctor O).map ψ) ≫
+        CategoryTheory.Sheaf.moduleAddHom O G' := by
+  refine CategoryTheory.Sheaf.hom_ext_sections (fun X s ↦ ?_)
+  rw [Functor.map_comp_apply, CategoryTheory.Functor.map_lift_apply, CategoryTheory.Sheaf.sectionsFunctor_map_moduleAddHom]
   rfl
 
 omit [J.HasSheafCompose (forget RingCat.{ww})] [J.HasSheafCompose (forget AddCommGrpCat.{ww})] in
@@ -104,38 +104,38 @@ omit [J.HasSheafCompose (forget RingCat.{ww})] [J.HasSheafCompose (forget AddCom
 sections applied to the underlying morphism of sheaves of sets. This is
 `moduleSheafFunctor_map_pullbackModuleMap` at the level of a single element. -/
 lemma pullbackModuleFunctor_map_apply (χ : G ⟶ G') (X : Cᵒᵖ)
-    (x : (Φ ⋙ Sheaf.sectionsFunctor J X).obj (Sheaf.moduleSheaf O G)) :
+    (x : (Φ ⋙ CategoryTheory.Sheaf.sectionsFunctor J X).obj (CategoryTheory.Sheaf.moduleSheaf O G)) :
     (((pullbackModuleFunctor J Φ O).map χ).val.app X).hom x =
-      (Φ ⋙ Sheaf.sectionsFunctor J X).map ((moduleSheafFunctor O).map χ) x := rfl
+      (Φ ⋙ CategoryTheory.Sheaf.sectionsFunctor J X).map ((CategoryTheory.Sheaf.moduleSheafFunctor O).map χ) x := rfl
 
 omit [J.HasSheafCompose (forget RingCat.{ww})] [J.HasSheafCompose (forget AddCommGrpCat.{ww})] in
 /-- The addition of two morphisms of inverse-image modules, read on a section. -/
 lemma pullbackModuleFunctor_add_apply
     (α β : (pullbackModuleFunctor J Φ O).obj G ⟶ (pullbackModuleFunctor J Φ O).obj G')
-    (X : Cᵒᵖ) (x : (Φ ⋙ Sheaf.sectionsFunctor J X).obj (Sheaf.moduleSheaf O G)) :
+    (X : Cᵒᵖ) (x : (Φ ⋙ CategoryTheory.Sheaf.sectionsFunctor J X).obj (CategoryTheory.Sheaf.moduleSheaf O G)) :
     ((α + β).val.app X).hom x = (α.val.app X).hom x + (β.val.app X).hom x := rfl
 
 omit [J.HasSheafCompose (forget RingCat.{ww})] [K.HasSheafCompose (forget RingCat.{ww'})]
   [J.HasSheafCompose (forget AddCommGrpCat.{ww})] in
 /-- The addition of the transported module structure is `moduleAddObj`. -/
 lemma pullbackModuleFunctor_addObj_eq (X : Cᵒᵖ)
-    (a b : (Φ ⋙ Sheaf.sectionsFunctor J X).obj (Sheaf.moduleSheaf O G')) :
-    letI := Sheaf.moduleObjAddCommGroup O G' (Φ ⋙ Sheaf.sectionsFunctor J X)
-    a + b = Sheaf.moduleAddObj O G' (Φ ⋙ Sheaf.sectionsFunctor J X) a b := rfl
+    (a b : (Φ ⋙ CategoryTheory.Sheaf.sectionsFunctor J X).obj (CategoryTheory.Sheaf.moduleSheaf O G')) :
+    letI := CategoryTheory.Sheaf.moduleObjAddCommGroup O G' (Φ ⋙ CategoryTheory.Sheaf.sectionsFunctor J X)
+    a + b = CategoryTheory.Sheaf.moduleAddObj O G' (Φ ⋙ CategoryTheory.Sheaf.sectionsFunctor J X) a b := rfl
 
 omit [J.HasSheafCompose (forget RingCat.{ww})] [K.HasSheafCompose (forget RingCat.{ww'})]
   [J.HasSheafCompose (forget AddCommGrpCat.{ww})] in
 /-- `Φ` followed by sections carries the additivity square of `moduleSheafFunctor_map_add_eq` to
 the addition of the transported module. Stated at the raw type of that module. -/
 lemma pullbackModuleFunctor_map_addObj (X : Cᵒᵖ) (φ ψ : G ⟶ G')
-    (x : (Φ ⋙ Sheaf.sectionsFunctor J X).obj (Sheaf.moduleSheaf O G)) :
-    letI := Sheaf.moduleObjAddCommGroup O G' (Φ ⋙ Sheaf.sectionsFunctor J X)
-    (Φ ⋙ Sheaf.sectionsFunctor J X).map
-        (Limits.prod.lift ((moduleSheafFunctor O).map φ) ((moduleSheafFunctor O).map ψ) ≫
-          Sheaf.moduleAddHom O G') x =
-      (Φ ⋙ Sheaf.sectionsFunctor J X).map ((moduleSheafFunctor O).map φ) x +
-        (Φ ⋙ Sheaf.sectionsFunctor J X).map ((moduleSheafFunctor O).map ψ) x := by
-  rw [Functor.map_comp_apply, Functor.map_lift_apply]
+    (x : (Φ ⋙ CategoryTheory.Sheaf.sectionsFunctor J X).obj (CategoryTheory.Sheaf.moduleSheaf O G)) :
+    letI := CategoryTheory.Sheaf.moduleObjAddCommGroup O G' (Φ ⋙ CategoryTheory.Sheaf.sectionsFunctor J X)
+    (Φ ⋙ CategoryTheory.Sheaf.sectionsFunctor J X).map
+        (Limits.prod.lift ((CategoryTheory.Sheaf.moduleSheafFunctor O).map φ) ((CategoryTheory.Sheaf.moduleSheafFunctor O).map ψ) ≫
+          CategoryTheory.Sheaf.moduleAddHom O G') x =
+      (Φ ⋙ CategoryTheory.Sheaf.sectionsFunctor J X).map ((CategoryTheory.Sheaf.moduleSheafFunctor O).map φ) x +
+        (Φ ⋙ CategoryTheory.Sheaf.sectionsFunctor J X).map ((CategoryTheory.Sheaf.moduleSheafFunctor O).map ψ) x := by
+  rw [Functor.map_comp_apply, CategoryTheory.Functor.map_lift_apply]
   rfl
 
 /-- **Stacks 03D2**, additivity: the inverse image of sheaves of modules along a
@@ -146,7 +146,7 @@ instance additive_pullbackModuleFunctor : (pullbackModuleFunctor J Φ O).Additiv
     refine SheafOfModules.hom_ext (PresheafOfModules.hom_ext fun X ↦
       ModuleCat.hom_ext (LinearMap.ext fun x ↦ ?_))
     refine (pullbackModuleFunctor_map_apply J Φ O (φ + ψ) X x).trans ?_
-    refine ((congrArg (fun m ↦ (Φ ⋙ Sheaf.sectionsFunctor J X).map m x)
+    refine ((congrArg (fun m ↦ (Φ ⋙ CategoryTheory.Sheaf.sectionsFunctor J X).map m x)
       (moduleSheafFunctor_map_add_eq O φ ψ)).trans ?_).trans
         (pullbackModuleFunctor_add_apply J Φ O _ _ X x).symm
     exact pullbackModuleFunctor_map_addObj J Φ O X φ ψ x

@@ -60,13 +60,15 @@ of an arbitrary scheme `S`, and `S = Spec(ℤ)` recovers the source's statement.
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe w v u
 
 namespace AlgebraicGeometry.SpacesDescent
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-- A pullback square of algebraic space presheaves is a pullback square in `AlgebraicSpaces`. -/
 private theorem isPullback_homMk {A F Y Z : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
@@ -101,8 +103,8 @@ theorem of_forall_isPullback_of_isLocalAtTarget
     {U : BigFppfOver B S hS} {F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
     (hF : IsAlgebraicSpace B S hS F) (π : F ⟶ yoneda.obj U) {K : Type v}
     (W : K → BigFppfOver B S hS) (g : ∀ k, W k ⟶ U)
-    (hflat : ∀ k, Flat ((BigFppfOver.toScheme B S hS).map (g k)))
-    (hlfp : ∀ k, LocallyOfFinitePresentation ((BigFppfOver.toScheme B S hS).map (g k)))
+    (hflat : ∀ k, AlgebraicGeometry.Flat ((BigFppfOver.toScheme B S hS).map (g k)))
+    (hlfp : ∀ k, AlgebraicGeometry.LocallyOfFinitePresentation ((BigFppfOver.toScheme B S hS).map (g k)))
     (hsurj : ∀ x : (BigFppfOver.toScheme B S hS).obj U, ∃ k,
       x ∈ Set.range ((BigFppfOver.toScheme B S hS).map (g k)))
     (X : K → (BigFppfOver B S hS)ᵒᵖ ⥤ Type u) (hX : ∀ k, IsAlgebraicSpace B S hS (X k))
@@ -141,8 +143,8 @@ theorem exists_refinement_of_mem_topology {U : BigFppfOver B S hS} {ι : Type*}
     (hcov : Sieve.generate (Presieve.ofArrows V f) ∈ BigFppfOver.topology B S hS U) :
     ∃ (K : Type (u + 1)) (W : K → BigFppfOver B S hS) (g : ∀ k, W k ⟶ U) (κ : K → ι)
       (h : ∀ k, W k ⟶ V (κ k)), (∀ k, h k ≫ f (κ k) = g k) ∧
-      (∀ k, Flat ((BigFppfOver.toScheme B S hS).map (g k))) ∧
-      (∀ k, LocallyOfFinitePresentation ((BigFppfOver.toScheme B S hS).map (g k))) ∧
+      (∀ k, AlgebraicGeometry.Flat ((BigFppfOver.toScheme B S hS).map (g k))) ∧
+      (∀ k, AlgebraicGeometry.LocallyOfFinitePresentation ((BigFppfOver.toScheme B S hS).map (g k))) ∧
       (∀ x : (BigFppfOver.toScheme B S hS).obj U, ∃ k,
         x ∈ Set.range ((BigFppfOver.toScheme B S hS).map (g k))) := by
   obtain ⟨K, Wb, m, hmR, hflat, hlfp, hsurj⟩ := exists_family_of_mem_topology B S hS hcov
@@ -176,11 +178,11 @@ theorem of_forall_isPullback_of_mem_topology
     R (ObjectProperty.homMk π :
       (⟨F, hF⟩ : AlgebraicSpaces B S hS) ⟶ ⟨yoneda.obj U, isAlgebraicSpace_yoneda B S hS U⟩) := by
   obtain ⟨K, W, g, κ, h, hh, hflat, hlfp, hsurj⟩ := exists_refinement_of_mem_topology hcov
-  have hXk : ∀ k, IsAlgebraicSpace B S hS (pullback (q (κ k)) (yoneda.map (h k))) := fun k =>
+  have hXk : ∀ k, IsAlgebraicSpace B S hS (Limits.pullback (q (κ k)) (yoneda.map (h k))) := fun k =>
     isAlgebraicSpace_pullback B S hS _ _ (hX (κ k)) (isAlgebraicSpace_yoneda B S hS _)
       (isAlgebraicSpace_yoneda B S hS _)
   refine of_forall_isPullback_of_isLocalAtTarget R hF π W g hflat hlfp hsurj
-    (fun k => pullback (q (κ k)) (yoneda.map (h k))) hXk
+    (fun k => Limits.pullback (q (κ k)) (yoneda.map (h k))) hXk
     (fun k => pullback.fst _ _ ≫ ζ (κ k)) (fun k => pullback.snd _ _) (fun k => ?_) (fun k => ?_)
   · exact isPullback_pullback_fst_comp (hsq (κ k)) (h k) (g k) (hh k)
   · exact MorphismProperty.IsStableUnderBaseChange.of_isPullback
@@ -240,11 +242,11 @@ theorem hasRelativeDimensionLE_of_forall_isPullback_of_mem_topology (n : ℕ)
     (hrel : ∀ i, Space.HasRelativeDimensionLE n B S hS (q i)) :
     Space.HasRelativeDimensionLE n B S hS π := by
   obtain ⟨K, W, g, κ, h, hh, -, -, hsurj⟩ := exists_refinement_of_mem_topology hcov
-  have hXk : ∀ k, IsAlgebraicSpace B S hS (pullback (q (κ k)) (yoneda.map (h k))) := fun k =>
+  have hXk : ∀ k, IsAlgebraicSpace B S hS (Limits.pullback (q (κ k)) (yoneda.map (h k))) := fun k =>
     isAlgebraicSpace_pullback B S hS _ _ (hX (κ k)) (isAlgebraicSpace_yoneda B S hS _)
       (isAlgebraicSpace_yoneda B S hS _)
   refine hasRelativeDimensionLE_of_forall_isPullback n hF π hπ W g hsurj
-    (fun k => pullback (q (κ k)) (yoneda.map (h k))) hXk
+    (fun k => Limits.pullback (q (κ k)) (yoneda.map (h k))) hXk
     (fun k => pullback.fst _ _ ≫ ζ (κ k)) (fun k => pullback.snd _ _) (fun k => ?_) (fun k => ?_)
   · exact isPullback_pullback_fst_comp (hsq (κ k)) (h k) (g k) (hh k)
   · intro x
@@ -256,10 +258,11 @@ theorem hasRelativeDimensionLE_of_forall_isPullback_of_mem_topology (n : ℕ)
 end AlgebraicGeometry.SpacesDescent
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 open SpacesDescent
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- A morphism of the comma category of Stacks 04U8 which is strongly cartesian over some
 morphism of the base exhibits the structure morphism of its source as a base change of the
@@ -272,7 +275,7 @@ theorem isPullback_hom_of_isStronglyCartesian_over {V U : BigFppfOver B S hS}
     (f : V ⟶ U) (φ : y ⟶ x) (h : (spacesProjection B S hS).IsStronglyCartesian f φ) :
     IsPullback y.hom φ.left.hom (yoneda.map φ.right) x.hom :=
   isPullback_hom_of_isStronglyCartesian B S hS φ
-    (Functor.StronglyCartesianWide.mem_of_isStronglyCartesian φ f h)
+    (CategoryTheory.Functor.StronglyCartesianWide.mem_of_isStronglyCartesian φ f h)
 
 /-- The data of the locality condition of
 `CategoryTheory.Functor.isStackInGroupoids_wideSubcategory_of_isStack_restrict` for the comma
@@ -331,7 +334,7 @@ theorem isProperFlatSpace_of_isStronglyCartesian {V U : BigFppfOver B S hS}
     (f : V ⟶ U) (φ : y ⟶ x) (h : (spacesProjection B S hS).IsStronglyCartesian f φ)
     (hx : isProperFlatSpace B S hS x) : isProperFlatSpace B S hS y := by
   have hsq := isPullback_commaHomAsSpaceMap_of_isStronglyCartesian B S hS φ
-    (Functor.StronglyCartesianWide.mem_of_isStronglyCartesian φ f h)
+    (CategoryTheory.Functor.StronglyCartesianWide.mem_of_isStronglyCartesian φ f h)
   exact ⟨(Space.isFinitePresentation_isStableUnderBaseChange B S hS).of_isPullback hsq hx.1,
     (Space.isFlat_isStableUnderBaseChange B S hS).of_isPullback hsq hx.2.1,
     (Space.isProper_isStableUnderBaseChange B S hS).of_isPullback hsq hx.2.2⟩
@@ -391,10 +394,10 @@ properties equal to finite typeness.
 
 This proves Stacks 0D1G (its first sentence); the theorem is not registered here. -/
 theorem cartesianFiniteTypeProjection_isStackInGroupoids :
-    (cartesianFiniteTypeProjection B S hS).IsStackInGroupoids.{w}
-      (BigFppfOver.topology B S hS) :=
+    (CategoryTheory.Functor.IsStackInGroupoids.{w} (cartesianFiniteTypeProjection B S hS)
+      (BigFppfOver.topology B S hS)) :=
   have := spacesProjection_isFibered B S hS
-  Functor.isStackInGroupoids_wideSubcategory_of_isStack_restrict (spacesProjection B S hS)
+  CategoryTheory.Functor.isStackInGroupoids_wideSubcategory_of_isStack_restrict (spacesProjection B S hS)
     (isFiniteTypeSpace B S hS) (closedUnderStronglyCartesian_isFiniteTypeSpace B S hS)
     (isFiniteTypeSpace B S hS) le_rfl (BigFppfOver.topology B S hS)
     (finiteTypeSpacesProjection_isStack_of_bootstrap B S hS)
@@ -413,10 +416,10 @@ finite-type families of Stacks 04UD.
 
 This proves Stacks 0D1G (its second sentence); the theorem is not registered here. -/
 theorem cartesianProperFlatProjection_isStackInGroupoids :
-    (cartesianProperFlatProjection B S hS).IsStackInGroupoids.{w}
-      (BigFppfOver.topology B S hS) :=
+    (CategoryTheory.Functor.IsStackInGroupoids.{w} (cartesianProperFlatProjection B S hS)
+      (BigFppfOver.topology B S hS)) :=
   have := spacesProjection_isFibered B S hS
-  Functor.isStackInGroupoids_wideSubcategory_of_isStack_restrict (spacesProjection B S hS)
+  CategoryTheory.Functor.isStackInGroupoids_wideSubcategory_of_isStack_restrict (spacesProjection B S hS)
     (isFiniteTypeSpace B S hS) (closedUnderStronglyCartesian_isFiniteTypeSpace B S hS)
     (isProperFlatSpace B S hS) (isProperFlatSpace_le_isFiniteTypeSpace B S hS)
     (BigFppfOver.topology B S hS) (finiteTypeSpacesProjection_isStack_of_bootstrap B S hS)
@@ -429,3 +432,4 @@ theorem cartesianProperFlatProjection_isStackInGroupoids :
       exact isProperFlatSpace_of_forall_isPullback B S hS x y φ hcov hsq hy)
 
 end AlgebraicGeometry
+end Stacks

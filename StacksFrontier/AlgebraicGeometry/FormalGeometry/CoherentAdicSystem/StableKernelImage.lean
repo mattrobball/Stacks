@@ -83,11 +83,11 @@ open scoped AlgebraicGeometry
 
 universe u
 
-attribute [local instance] AlgebraicGeometry.Scheme.Modules.submoduleCompleteLattice
+attribute [local instance] Stacks.AlgebraicGeometry.Scheme.Modules.submoduleCompleteLattice
 
 namespace Stacks.Coherent
 
-variable {X : Scheme.{u}} [IsNoetherian X] (I : X.IdealSheafData) {F G : CoherentAdicSystems I}
+variable {X : Scheme.{u}} [AlgebraicGeometry.IsNoetherian X] (I : X.IdealSheafData) {F G : CoherentAdicSystems I}
 
 /-! ### The stabilization level -/
 
@@ -156,12 +156,14 @@ public theorem stableKernelImageIncl_comp (α : F ⟶ G) (m : ℕ) :
 modules: the terms of a coherent adic system are coherent and coherent modules are closed under
 kernels and images. -/
 public theorem stableKernelImage_isCoherent (α : F ⟶ G) (m : ℕ) :
-    (stableKernelImage I α m).IsCoherent := by
-  have hcohF : ∀ n : ℕ, (F.obj.obj (op n)).IsCoherent := F.property.isCoherent
-  have hcohG : ∀ n : ℕ, (G.obj.obj (op n)).IsCoherent := G.property.isCoherent
-  have hcohker : ∀ n : ℕ, (kernel (α.hom.app (op n))).IsCoherent := fun n =>
+    (Root.SheafOfModules.IsCoherent (stableKernelImage I α m)) := by
+  have hcohF : ∀ n : ℕ, (Root.SheafOfModules.IsCoherent (F.obj.obj (op n))) := F.property.isCoherent
+  have hcohG : ∀ n : ℕ, (Root.SheafOfModules.IsCoherent (G.obj.obj (op n))) := G.property.isCoherent
+  have hcohker : ∀ n : ℕ, (Root.SheafOfModules.IsCoherent (kernel (α.hom.app (op n)))) := fun n =>
     AlgebraicGeometry.CoherentAbelian.isCoherent_kernel (α.hom.app (op n))
-  exact isCoherent_image _
+  let l := kernelStableLevel I α m
+  exact @isCoherent_image X _ _ (hcohker l) (hcohF m)
+    (kernel.ι (α.hom.app (op l)) ≫ F.obj.map (homOfLE (le_kernelStableLevel I α m)).op)
 
 /-- **The stabilization, as an identification.** Past the stabilization level of `F_m`, the
 kernel image in `F_m` computed from level `l` is identified with the stable kernel image by a

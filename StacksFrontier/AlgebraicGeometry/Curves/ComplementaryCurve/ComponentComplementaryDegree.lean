@@ -76,8 +76,8 @@ theorem complementaryCurveIdeal_vanishingIdeal_eq_inf
     (Λ : Finset (Set X))
     (hΛ : ∀ Z : Set X, Z ∈ Λ ↔ Z ∈ irreducibleComponents X ∧ Z ⊆ (I.support : Set X))
     {Z₀ : Set X} (hZ₀ : Z₀ ∈ Λ) :
-    complementaryCurveIdeal (vanishingIdeal (Closeds.closure Z₀)) =
-      complementaryCurveIdeal I ⊓
+    AlgebraicGeometry.complementaryCurveIdeal (vanishingIdeal (Closeds.closure Z₀)) =
+      AlgebraicGeometry.complementaryCurveIdeal I ⊓
         (Λ.erase Z₀).inf fun Z => vanishingIdeal (Closeds.closure Z) := by
   classical
   have hZ₀comp : Z₀ ∈ irreducibleComponents X := ((hΛ Z₀).mp hZ₀).1
@@ -87,7 +87,7 @@ theorem complementaryCurveIdeal_vanishingIdeal_eq_inf
   have hnsub : ∀ C ∈ irreducibleComponents X, C ≠ Z₀ →
       ¬ C ⊆ ((vanishingIdeal (Closeds.closure Z₀)).support : Set X) := fun C hC hne h =>
     hne (eq_of_mem_irreducibleComponents_subset hC hZ₀comp (hsupp ▸ h))
-  have hcomp (J : X.IdealSheafData) : complementaryCurveIdeal J =
+  have hcomp (J : X.IdealSheafData) : AlgebraicGeometry.complementaryCurveIdeal J =
       vanishingIdeal (⨆ C : {C : Set X // C ∈ irreducibleComponents X ∧
         ¬ C ⊆ (J.support : Set X)}, Closeds.closure C.val) :=
     complementaryCurveIdeal_eq_union_irreducibleComponents hX_nodal J
@@ -128,26 +128,26 @@ theorem finrank_structureSheafCohomology_zero_sup_complementaryCurveIdeal_compon
     (I : X.IdealSheafData) (Λ : Finset (Set X))
     (hΛ : ∀ Z : Set X, Z ∈ Λ ↔ Z ∈ irreducibleComponents X ∧ Z ⊆ (I.support : Set X))
     {Z₀ : Set X} (hZ₀ : Z₀ ∈ Λ) :
-    Module.finrank k (structureSheafCohomology
+    Module.finrank k (AlgebraicGeometry.structureSheafCohomology
         ((vanishingIdeal (Closeds.closure Z₀) ⊔
-          complementaryCurveIdeal (vanishingIdeal (Closeds.closure Z₀))).subschemeι ≫
+          AlgebraicGeometry.complementaryCurveIdeal (vanishingIdeal (Closeds.closure Z₀))).subschemeι ≫
             (X ↘ Spec (.of k))) 0)
-      = Module.finrank k (structureSheafCohomology
-          ((vanishingIdeal (Closeds.closure Z₀) ⊔ complementaryCurveIdeal I).subschemeι ≫
+      = Module.finrank k (AlgebraicGeometry.structureSheafCohomology
+          ((vanishingIdeal (Closeds.closure Z₀) ⊔ AlgebraicGeometry.complementaryCurveIdeal I).subschemeι ≫
             (X ↘ Spec (.of k))) 0)
-        + ∑ Z ∈ Λ.erase Z₀, Module.finrank k (structureSheafCohomology
+        + ∑ Z ∈ Λ.erase Z₀, Module.finrank k (AlgebraicGeometry.structureSheafCohomology
             ((vanishingIdeal (Closeds.closure Z₀) ⊔
               vanishingIdeal (Closeds.closure Z)).subschemeι ≫ (X ↘ Spec (.of k))) 0) := by
   classical
   have hZ₀comp : Z₀ ∈ irreducibleComponents X := ((hΛ Z₀).mp hZ₀).1
   have hZ₀sub : Z₀ ⊆ (I.support : Set X) := ((hΛ Z₀).mp hZ₀).2
   have hsib : ∀ Z ∈ Λ.erase Z₀, vanishingIdeal (Closeds.closure Z) ⊔
-      (complementaryCurveIdeal I ⊔ vanishingIdeal (Closeds.closure Z₀)) = ⊤ := by
+      (AlgebraicGeometry.complementaryCurveIdeal I ⊔ vanishingIdeal (Closeds.closure Z₀)) = ⊤ := by
     intro Z hZ
     obtain ⟨hne, hmem⟩ := Finset.mem_erase.mp hZ
     have h := sup_sup_complementaryCurveIdeal_eq_top hX_dimension hX_nodal I
       ((hΛ Z).mp hmem).1 hZ₀comp hne ((hΛ Z).mp hmem).2 hZ₀sub
-    rw [← h, sup_assoc, sup_comm (complementaryCurveIdeal I)]
+    rw [← h, sup_assoc, sup_comm (AlgebraicGeometry.complementaryCurveIdeal I)]
   have hthree : ∀ Z ∈ Λ.erase Z₀, ∀ W ∈ Λ.erase Z₀, Z ≠ W →
       vanishingIdeal (Closeds.closure Z) ⊔ vanishingIdeal (Closeds.closure W) ⊔
         vanishingIdeal (Closeds.closure Z₀) = ⊤ := by
@@ -156,30 +156,30 @@ theorem finrank_structureSheafCohomology_zero_sup_complementaryCurveIdeal_compon
     obtain ⟨hneW, hmemW⟩ := Finset.mem_erase.mp hW
     exact sup_sup_vanishingIdeal_eq_top hX_dimension hX_nodal ((hΛ Z).mp hmemZ).1
       ((hΛ W).mp hmemW).1 hZ₀comp hZW hneZ hneW
-  have htop : complementaryCurveIdeal I ⊔
+  have htop : AlgebraicGeometry.complementaryCurveIdeal I ⊔
       ((Λ.erase Z₀).inf fun Z => vanishingIdeal (Closeds.closure Z)) ⊔
         vanishingIdeal (Closeds.closure Z₀) = ⊤ := by
-    have h := Scheme.IdealSheafData.finsetInf_sup_eq_top
+    have h := AlgebraicGeometry.Scheme.IdealSheafData.finsetInf_sup_eq_top
       (fun Z : Set X => vanishingIdeal (Closeds.closure Z))
-      (complementaryCurveIdeal I ⊔ vanishingIdeal (Closeds.closure Z₀)) (Λ.erase Z₀) hsib
-    rw [← h, sup_comm (complementaryCurveIdeal I), ← sup_assoc]
+      (AlgebraicGeometry.complementaryCurveIdeal I ⊔ vanishingIdeal (Closeds.closure Z₀)) (Λ.erase Z₀) hsib
+    rw [← h, sup_comm (AlgebraicGeometry.complementaryCurveIdeal I), ← sup_assoc]
   have hid : vanishingIdeal (Closeds.closure Z₀) ⊔
-      complementaryCurveIdeal (vanishingIdeal (Closeds.closure Z₀)) =
-      (vanishingIdeal (Closeds.closure Z₀) ⊔ complementaryCurveIdeal I) ⊓
+      AlgebraicGeometry.complementaryCurveIdeal (vanishingIdeal (Closeds.closure Z₀)) =
+      (vanishingIdeal (Closeds.closure Z₀) ⊔ AlgebraicGeometry.complementaryCurveIdeal I) ⊓
         (vanishingIdeal (Closeds.closure Z₀) ⊔
           ((Λ.erase Z₀).inf fun Z => vanishingIdeal (Closeds.closure Z))) := by
     rw [complementaryCurveIdeal_vanishingIdeal_eq_inf hX_nodal I Λ hΛ hZ₀,
       sup_comm (vanishingIdeal (Closeds.closure Z₀)),
-      Scheme.IdealSheafData.sup_inf_right_of_sup_sup_eq_top htop,
-      sup_comm (complementaryCurveIdeal I),
+      AlgebraicGeometry.Scheme.IdealSheafData.sup_inf_right_of_sup_sup_eq_top htop,
+      sup_comm (AlgebraicGeometry.complementaryCurveIdeal I),
       sup_comm ((Λ.erase Z₀).inf fun Z => vanishingIdeal (Closeds.closure Z))]
-  have hcom : (vanishingIdeal (Closeds.closure Z₀) ⊔ complementaryCurveIdeal I) ⊔
+  have hcom : (vanishingIdeal (Closeds.closure Z₀) ⊔ AlgebraicGeometry.complementaryCurveIdeal I) ⊔
       (vanishingIdeal (Closeds.closure Z₀) ⊔
         ((Λ.erase Z₀).inf fun Z => vanishingIdeal (Closeds.closure Z))) = ⊤ := by
-    rw [sup_sup_sup_comm, sup_idem, ← htop, sup_comm (complementaryCurveIdeal I), sup_assoc,
+    rw [sup_sup_sup_comm, sup_idem, ← htop, sup_comm (AlgebraicGeometry.complementaryCurveIdeal I), sup_assoc,
       sup_comm (vanishingIdeal (Closeds.closure Z₀))]
     exact sup_assoc _ _ _
-  rw [hid, finrank_structureSheafCohomology_zero_inf_eq_add_of_sup_eq_top k
+  rw [hid, AlgebraicGeometry.finrank_structureSheafCohomology_zero_inf_eq_add_of_sup_eq_top k
     (X ↘ Spec (.of k)) _ _ hcom inferInstance]
   congr 1
   have hpair : ∀ Z ∈ Λ.erase Z₀, ∀ W ∈ Λ.erase Z₀, Z ≠ W →
@@ -189,10 +189,10 @@ theorem finrank_structureSheafCohomology_zero_sup_complementaryCurveIdeal_compon
     rw [sup_sup_sup_comm, sup_idem]
     exact hthree Z hZ W hW hZW
   rw [sup_comm (vanishingIdeal (Closeds.closure Z₀)),
-    Scheme.IdealSheafData.finsetInf_sup_of_pairwise
+    AlgebraicGeometry.Scheme.IdealSheafData.finsetInf_sup_of_pairwise
       (fun Z : Set X => vanishingIdeal (Closeds.closure Z))
       (vanishingIdeal (Closeds.closure Z₀)) (Λ.erase Z₀) hthree,
-    finrank_structureSheafCohomology_zero_finsetInf_eq_sum k (X ↘ Spec (.of k))
+    AlgebraicGeometry.finrank_structureSheafCohomology_zero_finsetInf_eq_sum k (X ↘ Spec (.of k))
       (fun Z : Set X => vanishingIdeal (Closeds.closure Z) ⊔
         vanishingIdeal (Closeds.closure Z₀)) (Λ.erase Z₀) hpair
       inferInstance]

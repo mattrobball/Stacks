@@ -34,8 +34,9 @@ The two degree-zero assertions of the remark are
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
-open AlgebraicGeometry Stacks.GroupCohomology Stacks.Frobenius Stacks.EtaleCohomology
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
+open _root_.AlgebraicGeometry Stacks.GroupCohomology Stacks.Frobenius Stacks.EtaleCohomology
 
 universe u
 
@@ -151,3 +152,4 @@ theorem properCurveCompactSupportTwoEquiv_naturality [IsProper f]
     (CompactificationOf.ofProper f) v x using 2 <;> rfl
 
 end AlgebraicGeometry
+end Stacks

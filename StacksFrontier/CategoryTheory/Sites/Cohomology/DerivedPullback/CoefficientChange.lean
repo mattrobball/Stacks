@@ -64,7 +64,7 @@ variable {C : Type u} [SmallCategory C] {J : GrothendieckTopology C}
 /-- The ringed topos on a fixed site with a given sheaf of commutative rings as its structure
 sheaf. -/
 abbrev ringedTopos (J : GrothendieckTopology C) (O : Sheaf J CommRingCat.{u}) :
-    RingedSite.{u, u, u} :=
+    AlgebraicGeometry.RingedSite.{u, u, u} :=
   { C := C, J := J, O := O }
 
 variable {O O' : Sheaf J CommRingCat.{u}}
@@ -74,12 +74,12 @@ exists along every morphism of ringed topoi, and the identity functor of a site,
 morphism of sites underlying a coefficient change, is a morphism of sites. -/
 theorem hasLeftDerivedFunctor_pullbackOnHomotopy_coefficientChange (α : O ⟶ O') :
     (pullbackOnHomotopy
-        (RingedToposSiteHom.coefficientChange.{u, u, u} J α)).HasLeftDerivedFunctor
+        (AlgebraicGeometry.RingedToposSiteHom.coefficientChange.{u, u, u} J α)).HasLeftDerivedFunctor
       (HomotopyCategory.quasiIso
         (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf (ringedTopos J O).O))
         (ComplexShape.up ℤ)) :=
   hasLeftDerivedFunctor_pullbackOnHomotopy
-    (RingedToposSiteHom.coefficientChange.{u, u, u} J α) (Functor.isMorphismOfSites_id J)
+    (AlgebraicGeometry.RingedToposSiteHom.coefficientChange.{u, u, u} J α) (CategoryTheory.Functor.isMorphismOfSites_id J)
 
 attribute [local instance]
   Stacks.Cohomology.hasLeftDerivedFunctor_pullbackOnHomotopy_coefficientChange
@@ -92,7 +92,7 @@ abbrev derivedCoefficientChange (α : O ⟶ O') :
         (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf (ringedTopos J O).O)) ⥤
       DerivedCategory
         (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf (ringedTopos J O').O)) :=
-  derivedPullback (RingedToposSiteHom.coefficientChange.{u, u, u} J α)
+  derivedPullback (AlgebraicGeometry.RingedToposSiteHom.coefficientChange.{u, u, u} J α)
 
 /-- The canonical comparison of the derived change of coefficient rings with degreewise
 extension of scalars. The underlying morphism of sites being the identity, which is a morphism
@@ -100,8 +100,8 @@ of sites by `CategoryTheory.Functor.isMorphismOfSites_id`, it is invertible on e
 complex of `O`-modules with flat terms. -/
 abbrev derivedCoefficientChangeComparison (α : O ⟶ O') :
     DerivedCategory.Qh ⋙ derivedCoefficientChange α ⟶
-      pullbackOnHomotopy (RingedToposSiteHom.coefficientChange.{u, u, u} J α) :=
-  derivedPullbackComparison (RingedToposSiteHom.coefficientChange.{u, u, u} J α)
+      pullbackOnHomotopy (AlgebraicGeometry.RingedToposSiteHom.coefficientChange.{u, u, u} J α) :=
+  derivedPullbackComparison (AlgebraicGeometry.RingedToposSiteHom.coefficientChange.{u, u, u} J α)
 
 end Stacks.Cohomology
 

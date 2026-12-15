@@ -81,7 +81,8 @@ universe u
 
 namespace Stacks.StrictTransform
 
-open AlgebraicGeometry.Scheme.Modules hiding pullback
+open _root_.AlgebraicGeometry.Scheme.Modules hiding pullback
+open _root_.Stacks.AlgebraicGeometry.Scheme.Modules
 
 variable {X S : Scheme.{u}}
 

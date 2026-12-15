@@ -92,13 +92,15 @@ an explicit proposition rather than by `Algebra.HasGoingUp`, so it is produced f
 * [Stacks Project, Tag 055B](https://stacks.math.columbia.edu/tag/055B)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open scoped DirectSum Pointwise
+open scoped _root_.DirectSum Pointwise
 
 universe u v w
 
 namespace Module
+open scoped _root_.Module
 
 /-- Localizing two linearly equivalent modules at the same submonoid gives the same flatness
 condition over a common base. -/
@@ -365,12 +367,12 @@ public theorem smooth_lowerAlgebra (D : CompleteDevissageAt R S N q) (i : Fin D.
   | empty hN => exact Fin.elim0 i
   | nonempty E => exact E.toCompleteDevissage.smooth i
 
-open AlgebraicGeometry in
+open _root_.AlgebraicGeometry in
 /-- Every lower algebra `B` of a complete dévissage at a prime has geometrically irreducible
 fibres over the base: `Spec B → Spec R` is geometrically irreducible. -/
 public theorem geometricallyIrreducible_lowerAlgebra (D : CompleteDevissageAt R S N q)
     (i : Fin D.length) :
-    GeometricallyIrreducible (Spec.map (CommRingCat.ofHom (algebraMap R (D.lowerAlgebra i)))) := by
+    AlgebraicGeometry.GeometricallyIrreducible (Spec.map (CommRingCat.ofHom (algebraMap R (D.lowerAlgebra i)))) := by
   cases D with
   | empty hN => exact Fin.elim0 i
   | nonempty E => exact E.toCompleteDevissage.geometricallyIrreducibleFibers i
@@ -430,7 +432,7 @@ public theorem free_of_flat [IsLocalRing R] [Module R N] [IsScalarTower R S N]
     Module.Free R N :=
   D.free (injective_alpha_of_flat D hq hflat) (projective_lowerAlgebra D)
 
-open AlgebraicGeometry in
+open _root_.AlgebraicGeometry in
 /-- **Stacks Project, Tag 05I4.** Let `(R, 𝔪)` be a local ring, let `R → S` be a ring map of
 finite presentation, let `N` be a finite `S`-module and let `q` be a prime of `S` lying over `𝔪`.
 Assume that `N_q` is flat over `R` and that `D` is a complete dévissage of `N/S/R` at `q`. Then `N`
@@ -444,7 +446,7 @@ public theorem finitePresentation_free_linearEquiv_directSum_of_flat [IsLocalRin
     (hflat : Module.Flat R (LocalizedModule q.primeCompl N)) :
     Module.FinitePresentation S N ∧ Module.Free R N ∧
       (∀ i : Fin D.length, Algebra.Smooth R (D.lowerAlgebra i) ∧
-        GeometricallyIrreducible
+        AlgebraicGeometry.GeometricallyIrreducible
           (Spec.map (CommRingCat.ofHom (algebraMap R (D.lowerAlgebra i))))) ∧
       Nonempty (N ≃ₗ[R] ⨁ i : Fin D.length, (Fin (D.multiplicity i) →₀ D.lowerAlgebra i)) :=
   ⟨D.finitePresentation_of_flat hq hflat, D.free_of_flat hq hflat,
@@ -456,3 +458,4 @@ end CompleteDevissageAt
 end Module
 
 end
+end Stacks

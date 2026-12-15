@@ -45,22 +45,24 @@ choice of fibre product, so the base change of an elementary distinguished squar
 * [Stacks Project, Tag 08GN](https://stacks.math.columbia.edu/tag/08GN)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 universe u v
 
 /-- Pullbacks of presheaves on the big fppf site (instance search times out without this
 shortcut). -/
 local instance hasPullbacks_presheaf_RelativelyPerfectHomDescentInduction
-    {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S} :
+    {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S} :
     HasPullbacks ((BigFppfOver B S hS)ᵒᵖ ⥤ Type u) := inferInstance
 
 local instance (priority := high) hasPullback_presheaf_RelativelyPerfectHomDescentInduction
-    {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+    {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
     {X Y Z : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (f : X ⟶ Z) (g : Y ⟶ Z) :
     HasLimit (cospan f g) :=
   HasLimitsOfShape.has_limit _
@@ -73,8 +75,8 @@ namespace RelativeDescentSituation
 standard model of the derived category, so the declarations below are stated at it too. -/
 attribute [local instance 10000] HasDerivedCategory.standard
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
-  {hZ : B.Contains (⊤_ Scheme.{u})} {I : Type v} [Preorder I] [IsDirected I (· ≤ ·)]
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
+  {hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u})} {I : Type v} [Preorder I] [IsDirected I (· ≤ ·)]
   {D : RelativeDescentSituation B S hS hZ I} (P : DerivedPullbackComposition B S hS)
 
 /-- The object `w_!(w^*K₀)` depends only on the morphism `w`. -/
@@ -127,11 +129,11 @@ theorem shiftedHomDescent_extendRestrict_of_qcqs (K₀ L₀ : D.InitialDerived)
 change of `(U, f)` along `p` to the intersection `U ×_W V`. -/
 def pullbackPreimageιLift {W V X' : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (U : Subfunctor W)
     (f : V ⟶ W) (p : X' ⟶ W) :
-    pullback (U.preimage p).ι (pullback.snd f p) ⟶ pullback U.ι f :=
+    Limits.pullback (U.preimage p).ι (pullback.snd f p) ⟶ Limits.pullback U.ι f :=
   pullback.lift (pullback.fst (U.preimage p).ι (pullback.snd f p) ≫ U.fromPreimage p)
     (pullback.snd (U.preimage p).ι (pullback.snd f p) ≫ pullback.fst f p) (by
       simp only [Category.assoc]
-      rw [(Subfunctor.isPullback_preimage p U).w, ← Category.assoc, pullback.condition,
+      rw [(CategoryTheory.Subfunctor.isPullback_preimage p U).w, ← Category.assoc, pullback.condition,
         Category.assoc, ← pullback.condition])
 
 /-- The intersection of the base change along `p : X' ⟶ W` of an elementary distinguished
@@ -142,7 +144,7 @@ theorem isPullback_pullbackPreimageιLift {W V X' : (BigFppfOver B S hS)ᵒᵖ �
       (pullback.fst (U.preimage p).ι (pullback.snd f p) ≫ (U.preimage p).ι)
       (pullback.fst U.ι f ≫ U.ι) p := by
   have hAB := (IsPullback.of_hasPullback (U.preimage p).ι (pullback.snd f p)).paste_horiz
-    (Subfunctor.isPullback_preimage p U)
+    (CategoryTheory.Subfunctor.isPullback_preimage p U)
   rw [← pullback.condition] at hAB
   have hTop := IsPullback.of_right (h₁₁ := pullbackPreimageιLift U f p)
     (by rw [pullbackPreimageιLift, pullback.lift_fst]; exact hAB)
@@ -192,7 +194,7 @@ theorem shiftedHomDescent_of_affine (K₀ L₀ : D.InitialDerived)
       isElementaryDistinguishedSquare_preimage B S hS W.obj.left.property X'.property U f hsq v'
     refine shiftedHomDescent_extendRestrict_of_eds P (W := X') v hv hsq' K₀ L₀ ?_ ?_ ?_
     · exact hPU (edsOpen B S hS hsq') _ _ (U.fromPreimage v')
-        ((Subfunctor.isPullback_preimage v' U).paste_vert sq)
+        ((CategoryTheory.Subfunctor.isPullback_preimage v' U).paste_vert sq)
     · refine hPV (edsEtale B S hS hsq') _ _ (pullback.fst f v') ?_
       have h := (IsPullback.of_hasPullback f v').paste_vert sq
       rwa [hf] at h
@@ -206,3 +208,4 @@ end RelativeDescentSituation
 end AlgebraicGeometry.Space
 
 end
+end Stacks

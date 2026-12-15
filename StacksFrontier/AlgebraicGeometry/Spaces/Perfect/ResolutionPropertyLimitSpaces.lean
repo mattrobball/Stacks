@@ -25,16 +25,18 @@ resolution property if and only if some `X_i` has it.
 * [Stacks Project, Tag 0GUU](https://stacks.math.columbia.edu/tag/0GUU)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Cardinal
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.Cardinal
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
-    (hZ : B.Contains (⊤_ Scheme.{u}))
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
+    (hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u}))
 variable {I : Type u} [Category.{u} I] [IsCofiltered I]
     (D : I ⥤ (BigFppfOver B S hS)ᵒᵖ ⥤ Type u)
 variable (hSize : #I < B.cutoff.ord.cof)
@@ -117,3 +119,4 @@ noncomputable def arrowIsoOfNatIso {C C' : Type*} [Category* C] [Category* C'] {
 end AlgebraicGeometry.Space
 
 end
+end Stacks

@@ -199,7 +199,7 @@ on the same site.** The homogeneous pieces are the restrictions of scalars of th
 sections are literally the sections of `A`, and the multiplication and the unit are those of `A`:
 restriction of scalars changes only the action of the scalars, and the two linearity laws of the
 multiplication are the original ones at the image scalar. -/
-def scalarRestrict (θ : S ⟶ R) (A : GradedAlgebra.{t, a} R) : GradedAlgebra.{t, a} S where
+def _root_.Stacks.SheafOfModules.GradedAlgebra.scalarRestrict (θ : S ⟶ R) (A : Stacks.SheafOfModules.GradedAlgebra.{t, a} R) : Stacks.SheafOfModules.GradedAlgebra.{t, a} S where
   piece n := (_root_.SheafOfModules.restrictScalars.{a} θ).obj (A.piece n)
   mul i j :=
     { app V := (A.mul i j).app V
@@ -214,33 +214,33 @@ def scalarRestrict (θ : S ⟶ R) (A : GradedAlgebra.{t, a} R) : GradedAlgebra.{
 /-- The homogeneous piece of degree `n` of the restriction of scalars is the restriction of
 scalars of the piece of degree `n` of the original. -/
 @[simp]
-theorem scalarRestrict_piece (θ : S ⟶ R) (A : GradedAlgebra.{t, a} R) (n : ℤ) :
-    (scalarRestrict θ A).piece n =
+theorem _root_.Stacks.SheafOfModules.GradedAlgebra.scalarRestrict_piece (θ : S ⟶ R) (A : Stacks.SheafOfModules.GradedAlgebra.{t, a} R) (n : ℤ) :
+    (Stacks.SheafOfModules.GradedAlgebra.scalarRestrict θ A).piece n =
       (_root_.SheafOfModules.restrictScalars.{a} θ).obj (A.piece n) :=
   rfl
 
 /-- The multiplication of the restriction of scalars is that of the original, on local
 sections. -/
-theorem scalarRestrict_mul_app (θ : S ⟶ R) (A : GradedAlgebra.{t, a} R) (i j : ℤ) (V : Cᵒᵖ)
+theorem _root_.Stacks.SheafOfModules.GradedAlgebra.scalarRestrict_mul_app (θ : S ⟶ R) (A : Stacks.SheafOfModules.GradedAlgebra.{t, a} R) (i j : ℤ) (V : Cᵒᵖ)
     (x : (A.piece i).val.obj V) (y : (A.piece j).val.obj V) :
-    ((scalarRestrict θ A).mul i j).app V x y = (A.mul i j).app V x y :=
+    ((Stacks.SheafOfModules.GradedAlgebra.scalarRestrict θ A).mul i j).app V x y = (A.mul i j).app V x y :=
   rfl
 
 /-- The unit of the restriction of scalars is that of the original, on sections. -/
-theorem scalarRestrict_one_eval (θ : S ⟶ R) (A : GradedAlgebra.{t, a} R) (V : Cᵒᵖ) :
-    (scalarRestrict θ A).one.eval V = A.one.eval V :=
+theorem _root_.Stacks.SheafOfModules.GradedAlgebra.scalarRestrict_one_eval (θ : S ⟶ R) (A : Stacks.SheafOfModules.GradedAlgebra.{t, a} R) (V : Cᵒᵖ) :
+    (Stacks.SheafOfModules.GradedAlgebra.scalarRestrict θ A).one.eval V = A.one.eval V :=
   rfl
 
 section Hom
 
-variable {A B : GradedAlgebra.{t, a} R}
+variable {A B : Stacks.SheafOfModules.GradedAlgebra.{t, a} R}
 
 /-- **The restriction of scalars of a unital homomorphism of sheaves of graded algebras.** Each
 component is the restriction of scalars of the corresponding component, and the two
 compatibilities are the original ones, the restricted algebra having the same multiplication and
 the same unit on sections. -/
-def UnitalHom.scalarRestrict (θ : S ⟶ R) (g : UnitalHom A B) :
-    UnitalHom (GradedAlgebra.scalarRestrict θ A) (GradedAlgebra.scalarRestrict θ B) where
+def _root_.Stacks.SheafOfModules.GradedAlgebra.UnitalHom.scalarRestrict (θ : S ⟶ R) (g : Stacks.SheafOfModules.GradedAlgebra.UnitalHom A B) :
+    Stacks.SheafOfModules.GradedAlgebra.UnitalHom (Stacks.SheafOfModules.GradedAlgebra.scalarRestrict θ A) (Stacks.SheafOfModules.GradedAlgebra.scalarRestrict θ B) where
   app n := (_root_.SheafOfModules.restrictScalars.{a} θ).map (g.app n)
   map_mul i j V x y := g.map_mul i j V x y
   map_one V := g.map_one V
@@ -248,23 +248,23 @@ def UnitalHom.scalarRestrict (θ : S ⟶ R) (g : UnitalHom A B) :
 /-- The degree-`n` component of the restriction of scalars of `g` is the restriction of scalars
 of the degree-`n` component of `g`. -/
 @[simp]
-theorem UnitalHom.scalarRestrict_app (θ : S ⟶ R) (g : UnitalHom A B) (n : ℤ) :
+theorem _root_.Stacks.SheafOfModules.GradedAlgebra.UnitalHom.scalarRestrict_app (θ : S ⟶ R) (g : Stacks.SheafOfModules.GradedAlgebra.UnitalHom A B) (n : ℤ) :
     (g.scalarRestrict θ).app n = (_root_.SheafOfModules.restrictScalars.{a} θ).map (g.app n) :=
   rfl
 
 /-- **The restriction of scalars of a degree-one generator.** -/
-abbrev genScalarRestrict (θ : S ⟶ R) {M : _root_.SheafOfModules.{a} R} (ι : M ⟶ A.piece 1) :
+abbrev _root_.Stacks.SheafOfModules.GradedAlgebra.genScalarRestrict (θ : S ⟶ R) {M : _root_.SheafOfModules.{a} R} (ι : M ⟶ A.piece 1) :
     (_root_.SheafOfModules.restrictScalars.{a} θ).obj M ⟶
-      (GradedAlgebra.scalarRestrict θ A).piece 1 :=
+      (Stacks.SheafOfModules.GradedAlgebra.scalarRestrict θ A).piece 1 :=
   (_root_.SheafOfModules.restrictScalars.{a} θ).map ι
 
 /-- **A square-zero degree-one generator restricts to a square-zero degree-one generator**, and
 conversely: the condition is one on local sections, which restriction of scalars leaves
 unchanged. -/
-theorem squareZero_scalarRestrict_iff (θ : S ⟶ R) {M : _root_.SheafOfModules.{a} R}
+theorem _root_.Stacks.SheafOfModules.GradedAlgebra.squareZero_scalarRestrict_iff (θ : S ⟶ R) {M : _root_.SheafOfModules.{a} R}
     (ι : M ⟶ A.piece 1) :
-    SquareZero (A := GradedAlgebra.scalarRestrict θ A) (genScalarRestrict θ ι) ↔
-      SquareZero ι :=
+    Stacks.SheafOfModules.GradedAlgebra.SquareZero (A := Stacks.SheafOfModules.GradedAlgebra.scalarRestrict θ A) (Stacks.SheafOfModules.GradedAlgebra.genScalarRestrict θ ι) ↔
+      Stacks.SheafOfModules.GradedAlgebra.SquareZero ι :=
   Iff.rfl
 
 end Hom
@@ -276,7 +276,7 @@ variable (θ : S ⟶ R) [Presheaf.IsLocallySurjective J θ.hom]
 /-- **Restriction of scalars along a locally surjective morphism of sheaves of rings is fully
 faithful.** This is `PresheafOfModules.restrictHomEquivOfIsLocallySurjective` read on sheaves of
 modules, where the sheaf hypothesis on the target is automatic. -/
-def scalarRestrictHomEquiv (M N : _root_.SheafOfModules.{a} R) :
+def _root_.Stacks.SheafOfModules.GradedAlgebra.scalarRestrictHomEquiv (M N : _root_.SheafOfModules.{a} R) :
     (M ⟶ N) ≃ ((_root_.SheafOfModules.restrictScalars.{a} θ).obj M ⟶
       (_root_.SheafOfModules.restrictScalars.{a} θ).obj N) where
   toFun f := (_root_.SheafOfModules.restrictScalars.{a} θ).map f
@@ -292,37 +292,37 @@ def scalarRestrictHomEquiv (M N : _root_.SheafOfModules.{a} R) :
 
 section Lift
 
-variable {A B : GradedAlgebra.{t, a} R}
+variable {A B : Stacks.SheafOfModules.GradedAlgebra.{t, a} R}
 
 /-- **A unital homomorphism of the restrictions of scalars comes from a unital homomorphism.**
 Each component is lifted by `scalarRestrictHomEquiv`, which is the identity on local sections, so
 multiplicativity and unitality are the given ones unchanged. -/
-def UnitalHom.scalarRestrictLift
-    (g : UnitalHom (GradedAlgebra.scalarRestrict θ A) (GradedAlgebra.scalarRestrict θ B)) :
-    UnitalHom A B where
-  app n := (scalarRestrictHomEquiv θ (A.piece n) (B.piece n)).symm (g.app n)
+def _root_.Stacks.SheafOfModules.GradedAlgebra.UnitalHom.scalarRestrictLift
+    (g : Stacks.SheafOfModules.GradedAlgebra.UnitalHom (Stacks.SheafOfModules.GradedAlgebra.scalarRestrict θ A) (Stacks.SheafOfModules.GradedAlgebra.scalarRestrict θ B)) :
+    Stacks.SheafOfModules.GradedAlgebra.UnitalHom A B where
+  app n := (Stacks.SheafOfModules.GradedAlgebra.scalarRestrictHomEquiv θ (A.piece n) (B.piece n)).symm (g.app n)
   map_mul i j V x y := g.map_mul i j V x y
   map_one V := g.map_one V
 
 /-- **The bijection on unital homomorphisms of sheaves of graded algebras.** -/
-def UnitalHom.scalarRestrictEquiv :
-    UnitalHom A B ≃
-      UnitalHom (GradedAlgebra.scalarRestrict θ A) (GradedAlgebra.scalarRestrict θ B) where
+def _root_.Stacks.SheafOfModules.GradedAlgebra.UnitalHom.scalarRestrictEquiv :
+    Stacks.SheafOfModules.GradedAlgebra.UnitalHom A B ≃
+      Stacks.SheafOfModules.GradedAlgebra.UnitalHom (Stacks.SheafOfModules.GradedAlgebra.scalarRestrict θ A) (Stacks.SheafOfModules.GradedAlgebra.scalarRestrict θ B) where
   toFun g := g.scalarRestrict θ
   invFun g := g.scalarRestrictLift θ
-  left_inv g := UnitalHom.ext fun n =>
-    (scalarRestrictHomEquiv θ (A.piece n) (B.piece n)).symm_apply_apply (g.app n)
-  right_inv g := UnitalHom.ext fun n =>
-    (scalarRestrictHomEquiv θ (A.piece n) (B.piece n)).apply_symm_apply (g.app n)
+  left_inv g := Stacks.SheafOfModules.GradedAlgebra.UnitalHom.ext fun n =>
+    (Stacks.SheafOfModules.GradedAlgebra.scalarRestrictHomEquiv θ (A.piece n) (B.piece n)).symm_apply_apply (g.app n)
+  right_inv g := Stacks.SheafOfModules.GradedAlgebra.UnitalHom.ext fun n =>
+    (Stacks.SheafOfModules.GradedAlgebra.scalarRestrictHomEquiv θ (A.piece n) (B.piece n)).apply_symm_apply (g.app n)
 
 /-- **Extending a generator is detected after restriction of scalars.** A unital homomorphism
 carries `ι` to `κ` exactly when its restriction of scalars carries the restricted `ι` to the
 restricted `κ`, restriction of scalars being faithful. -/
-theorem genScalarRestrict_comp_app_iff {M : _root_.SheafOfModules.{a} R} (ι : M ⟶ A.piece 1)
-    (κ : M ⟶ B.piece 1) (f : UnitalHom A B) :
-    genScalarRestrict θ ι ≫ (f.scalarRestrict θ).app 1 = genScalarRestrict θ κ ↔
+theorem _root_.Stacks.SheafOfModules.GradedAlgebra.genScalarRestrict_comp_app_iff {M : _root_.SheafOfModules.{a} R} (ι : M ⟶ A.piece 1)
+    (κ : M ⟶ B.piece 1) (f : Stacks.SheafOfModules.GradedAlgebra.UnitalHom A B) :
+    Stacks.SheafOfModules.GradedAlgebra.genScalarRestrict θ ι ≫ (f.scalarRestrict θ).app 1 = Stacks.SheafOfModules.GradedAlgebra.genScalarRestrict θ κ ↔
       ι ≫ f.app 1 = κ := by
-  rw [← (scalarRestrictHomEquiv θ M (B.piece 1)).injective.eq_iff]
+  rw [← (Stacks.SheafOfModules.GradedAlgebra.scalarRestrictHomEquiv θ M (B.piece 1)).injective.eq_iff]
   exact (Eq.congr_left ((_root_.SheafOfModules.restrictScalars.{a} θ).map_comp ι (f.app 1))).symm
 
 /-- **The universal property of an exterior algebra crosses a change of the ring sheaf.** If the
@@ -336,21 +336,21 @@ restricts to one over `S` with the restricted generator, which is again square z
 homomorphism of the restrictions extending the restricted generator; and
 `SheafOfModules.GradedAlgebra.UnitalHom.scalarRestrictEquiv` carries that bijectively back,
 compatibly with extending the generator by `genScalarRestrict_comp_app_iff`. -/
-theorem IsExteriorAlgebra.of_scalarRestrict {M : _root_.SheafOfModules.{a} R}
+theorem _root_.Stacks.SheafOfModules.GradedAlgebra.IsExteriorAlgebra.of_scalarRestrict {M : _root_.SheafOfModules.{a} R}
     {ι : M ⟶ A.piece 1}
-    (h : IsExteriorAlgebra (GradedAlgebra.scalarRestrict θ A) (genScalarRestrict θ ι)) :
-    IsExteriorAlgebra A ι := by
-  refine ⟨(squareZero_scalarRestrict_iff θ ι).1 h.1, fun B κ hκ => ?_⟩
-  obtain ⟨g, hg, hg'⟩ := h.2 (GradedAlgebra.scalarRestrict θ B) (genScalarRestrict θ κ)
-    ((squareZero_scalarRestrict_iff θ κ).2 hκ)
-  refine ⟨(UnitalHom.scalarRestrictEquiv θ).symm g, ?_, fun f hf => ?_⟩
-  · refine (genScalarRestrict_comp_app_iff θ ι κ _).1 ?_
-    rw [show ((UnitalHom.scalarRestrictEquiv θ).symm g).scalarRestrict θ = g from
-      (UnitalHom.scalarRestrictEquiv θ).apply_symm_apply g]
+    (h : Stacks.SheafOfModules.GradedAlgebra.IsExteriorAlgebra (Stacks.SheafOfModules.GradedAlgebra.scalarRestrict θ A) (Stacks.SheafOfModules.GradedAlgebra.genScalarRestrict θ ι)) :
+    Stacks.SheafOfModules.GradedAlgebra.IsExteriorAlgebra A ι := by
+  refine ⟨(Stacks.SheafOfModules.GradedAlgebra.squareZero_scalarRestrict_iff θ ι).1 h.1, fun B κ hκ => ?_⟩
+  obtain ⟨g, hg, hg'⟩ := h.2 (Stacks.SheafOfModules.GradedAlgebra.scalarRestrict θ B) (Stacks.SheafOfModules.GradedAlgebra.genScalarRestrict θ κ)
+    ((Stacks.SheafOfModules.GradedAlgebra.squareZero_scalarRestrict_iff θ κ).2 hκ)
+  refine ⟨(Stacks.SheafOfModules.GradedAlgebra.UnitalHom.scalarRestrictEquiv θ).symm g, ?_, fun f hf => ?_⟩
+  · refine (Stacks.SheafOfModules.GradedAlgebra.genScalarRestrict_comp_app_iff θ ι κ _).1 ?_
+    rw [show ((Stacks.SheafOfModules.GradedAlgebra.UnitalHom.scalarRestrictEquiv θ).symm g).scalarRestrict θ = g from
+      (Stacks.SheafOfModules.GradedAlgebra.UnitalHom.scalarRestrictEquiv θ).apply_symm_apply g]
     exact hg
-  · refine (UnitalHom.scalarRestrictEquiv θ).injective ?_
-    rw [(UnitalHom.scalarRestrictEquiv θ).apply_symm_apply]
-    exact hg' _ ((genScalarRestrict_comp_app_iff θ ι κ f).2 hf)
+  · refine (Stacks.SheafOfModules.GradedAlgebra.UnitalHom.scalarRestrictEquiv θ).injective ?_
+    rw [(Stacks.SheafOfModules.GradedAlgebra.UnitalHom.scalarRestrictEquiv θ).apply_symm_apply]
+    exact hg' _ ((Stacks.SheafOfModules.GradedAlgebra.genScalarRestrict_comp_app_iff θ ι κ f).2 hf)
 
 end Lift
 
@@ -364,7 +364,7 @@ variable {O R₁ R₂ : Sheaf J RingCat.{t}}
   (α₁ : O ⟶ R₁) [Presheaf.IsLocallySurjective J α₁.hom]
   (α₂ : O ⟶ R₂) [Presheaf.IsLocallySurjective J α₂.hom]
   (θ : R₁ ⟶ R₂) (hθ : α₁ ≫ θ = α₂)
-  (A : GradedAlgebra.{t, t} O)
+  (A : Stacks.SheafOfModules.GradedAlgebra.{t, t} O)
   (hA₁ : ∀ (n : ℤ) (V : Cᵒᵖ) (b : O.obj.obj V), b ∈ RingHom.ker (α₁.hom.app V).hom →
     ∀ m : (A.piece n).val.obj V, b • m = 0)
   (hA₂ : ∀ (n : ℤ) (V : Cᵒᵖ) (b : O.obj.obj V), b ∈ RingHom.ker (α₂.hom.app V).hom →
@@ -378,37 +378,37 @@ local sections.
 The two algebras have the same pieces by
 `Stacks.SheafOfModules.ChangeOfRings.liftedSheafRingIso`, and the multiplication and the unit of
 each are those of `A`, so the two laws are `rfl`. -/
-def descendRingIsoHom :
-    UnitalHom (scalarRestrict θ (descend α₂ A hA₂)) (descend α₁ A hA₁) where
+def _root_.Stacks.SheafOfModules.GradedAlgebra.descendRingIsoHom :
+    Stacks.SheafOfModules.GradedAlgebra.UnitalHom (Stacks.SheafOfModules.GradedAlgebra.scalarRestrict θ (Stacks.SheafOfModules.GradedAlgebra.descend α₂ A hA₂)) (Stacks.SheafOfModules.GradedAlgebra.descend α₁ A hA₁) where
   app n := (liftedSheafRingIso α₁ α₂ θ hθ (A.piece n) (hA₁ n) (hA₂ n)).hom
   map_mul _ _ _ _ _ := rfl
   map_one _ := rfl
 
 include hθ in
 /-- The transport is the identity on local sections. -/
-theorem descendRingIsoHom_app_val_app (n : ℤ) (V : Cᵒᵖ)
-    (x : ((scalarRestrict θ (descend α₂ A hA₂)).piece n).val.obj V) :
-    ((descendRingIsoHom α₁ α₂ θ hθ A hA₁ hA₂).app n).val.app V x = x :=
+theorem _root_.Stacks.SheafOfModules.GradedAlgebra.descendRingIsoHom_app_val_app (n : ℤ) (V : Cᵒᵖ)
+    (x : ((Stacks.SheafOfModules.GradedAlgebra.scalarRestrict θ (Stacks.SheafOfModules.GradedAlgebra.descend α₂ A hA₂)).piece n).val.obj V) :
+    ((Stacks.SheafOfModules.GradedAlgebra.descendRingIsoHom α₁ α₂ θ hθ A hA₁ hA₂).app n).val.app V x = x :=
   rfl
 
 include hθ in
 /-- **Every degree of the transport is an isomorphism.** -/
-instance isIso_descendRingIsoHom_app (n : ℤ) :
-    IsIso ((descendRingIsoHom α₁ α₂ θ hθ A hA₁ hA₂).app n) :=
+instance _root_.Stacks.SheafOfModules.GradedAlgebra.isIso_descendRingIsoHom_app (n : ℤ) :
+    IsIso ((Stacks.SheafOfModules.GradedAlgebra.descendRingIsoHom α₁ α₂ θ hθ A hA₁ hA₂).app n) :=
   (liftedSheafRingIso α₁ α₂ θ hθ (A.piece n) (hA₁ n) (hA₂ n)).isIso_hom
 
 include hθ in
 /-- **The transport, as an isomorphism of sheaves of graded `R₁`-algebras.** -/
-def descendRingIso :
-    scalarRestrict θ (descend α₂ A hA₂) ≅ descend α₁ A hA₁ where
-  hom := (descendRingIsoHom α₁ α₂ θ hθ A hA₁ hA₂).toHom
-  inv := (descendRingIsoHom α₁ α₂ θ hθ A hA₁ hA₂).inverse.toHom
+def _root_.Stacks.SheafOfModules.GradedAlgebra.descendRingIso :
+    Stacks.SheafOfModules.GradedAlgebra.scalarRestrict θ (Stacks.SheafOfModules.GradedAlgebra.descend α₂ A hA₂) ≅ Stacks.SheafOfModules.GradedAlgebra.descend α₁ A hA₁ where
+  hom := (Stacks.SheafOfModules.GradedAlgebra.descendRingIsoHom α₁ α₂ θ hθ A hA₁ hA₂).toHom
+  inv := (Stacks.SheafOfModules.GradedAlgebra.descendRingIsoHom α₁ α₂ θ hθ A hA₁ hA₂).inverse.toHom
   hom_inv_id := by
-    refine Hom.ext fun n => ?_
-    simpa using IsIso.hom_inv_id ((descendRingIsoHom α₁ α₂ θ hθ A hA₁ hA₂).app n)
+    refine Stacks.SheafOfModules.GradedAlgebra.Hom.ext fun n => ?_
+    simpa using IsIso.hom_inv_id ((Stacks.SheafOfModules.GradedAlgebra.descendRingIsoHom α₁ α₂ θ hθ A hA₁ hA₂).app n)
   inv_hom_id := by
-    refine Hom.ext fun n => ?_
-    simpa using IsIso.inv_hom_id ((descendRingIsoHom α₁ α₂ θ hθ A hA₁ hA₂).app n)
+    refine Stacks.SheafOfModules.GradedAlgebra.Hom.ext fun n => ?_
+    simpa using IsIso.inv_hom_id ((Stacks.SheafOfModules.GradedAlgebra.descendRingIsoHom α₁ α₂ θ hθ A hA₁ hA₂).app n)
 
 include hθ in
 /-- **The conclusion: the universal property of an exterior algebra crosses an identification of
@@ -423,19 +423,19 @@ the descent along `α₁` to the restriction of scalars along `θ` of the descen
 (`SheafOfModules.GradedAlgebra.IsUniversal.ofDegreewiseIso`), and
 `SheafOfModules.GradedAlgebra.IsExteriorAlgebra.of_scalarRestrict` lifts it off that restriction
 of scalars, which is where the full faithfulness of restriction of scalars is used. -/
-theorem isExteriorAlgebra_descend_of_ringIso [Presheaf.IsLocallySurjective J θ.hom]
-    {M : _root_.SheafOfModules.{t} R₂} {ι : M ⟶ (descend α₂ A hA₂).piece 1}
-    (h : IsExteriorAlgebra (descend α₁ A hA₁)
-      (genScalarRestrict θ ι ≫ (descendRingIsoHom α₁ α₂ θ hθ A hA₁ hA₂).app 1)) :
-    IsExteriorAlgebra (descend α₂ A hA₂) ι := by
-  have : ∀ n, IsIso ((descendRingIsoHom α₁ α₂ θ hθ A hA₁ hA₂).inverse.app n) :=
+theorem _root_.Stacks.SheafOfModules.GradedAlgebra.isExteriorAlgebra_descend_of_ringIso [Presheaf.IsLocallySurjective J θ.hom]
+    {M : _root_.SheafOfModules.{t} R₂} {ι : M ⟶ (Stacks.SheafOfModules.GradedAlgebra.descend α₂ A hA₂).piece 1}
+    (h : Stacks.SheafOfModules.GradedAlgebra.IsExteriorAlgebra (Stacks.SheafOfModules.GradedAlgebra.descend α₁ A hA₁)
+      (Stacks.SheafOfModules.GradedAlgebra.genScalarRestrict θ ι ≫ (Stacks.SheafOfModules.GradedAlgebra.descendRingIsoHom α₁ α₂ θ hθ A hA₁ hA₂).app 1)) :
+    Stacks.SheafOfModules.GradedAlgebra.IsExteriorAlgebra (Stacks.SheafOfModules.GradedAlgebra.descend α₂ A hA₂) ι := by
+  have : ∀ n, IsIso ((Stacks.SheafOfModules.GradedAlgebra.descendRingIsoHom α₁ α₂ θ hθ A hA₁ hA₂).inverse.app n) :=
     fun n => inferInstanceAs
-      (IsIso (inv ((descendRingIsoHom α₁ α₂ θ hθ A hA₁ hA₂).app n)))
-  refine IsExteriorAlgebra.of_scalarRestrict θ ?_
+      (IsIso (inv ((Stacks.SheafOfModules.GradedAlgebra.descendRingIsoHom α₁ α₂ θ hθ A hA₁ hA₂).app n)))
+  refine Stacks.SheafOfModules.GradedAlgebra.IsExteriorAlgebra.of_scalarRestrict θ ?_
   have key := h.isUniversal.ofDegreewiseIso
-    (descendRingIsoHom α₁ α₂ θ hθ A hA₁ hA₂).inverse
-    (h.1.compUnitalHom (descendRingIsoHom α₁ α₂ θ hθ A hA₁ hA₂).inverse)
-  rwa [Category.assoc, UnitalHom.inverse_app, IsIso.hom_inv_id, Category.comp_id] at key
+    (Stacks.SheafOfModules.GradedAlgebra.descendRingIsoHom α₁ α₂ θ hθ A hA₁ hA₂).inverse
+    (h.1.compUnitalHom (Stacks.SheafOfModules.GradedAlgebra.descendRingIsoHom α₁ α₂ θ hθ A hA₁ hA₂).inverse)
+  rwa [Category.assoc, Stacks.SheafOfModules.GradedAlgebra.UnitalHom.inverse_app, IsIso.hom_inv_id, Category.comp_id] at key
 
 end Descend
 

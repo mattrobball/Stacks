@@ -51,7 +51,7 @@ relations (`Stacks.Chow.complexChern_eq_mul_mappingCone`,
 @[expose] public noncomputable section
 
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits CategoryTheory.Pretriangulated
-open StrictlyPerfect
+open _root_.Stacks.StrictlyPerfect
 open Stacks.Cohomology.DerivedAdjunctionOnRingedSpaces (derivedPullback)
 
 universe u
@@ -65,7 +65,7 @@ variable {X : Scheme.{u}}
 /-- **Condition (1) of Stacks 0F9F**: there is an envelope `f : Y ⟶ X` such that `Lf^*a` is
 represented by a map of locally bounded complexes of finite locally free `𝒪_Y`-modules. -/
 def HasEnvelopeMapPresentation {E₁ E₂ : DerivedCategory X.Modules} (a : E₁ ⟶ E₂) : Prop :=
-  ∃ (Y : Scheme.{u}) (f : Y ⟶ X) (_ : IsEnvelope f) (P₁ P₂ : CochainComplex Y.Modules ℤ)
+  ∃ (Y : Scheme.{u}) (f : Y ⟶ X) (_ : AlgebraicGeometry.IsEnvelope f) (P₁ P₂ : CochainComplex Y.Modules ℤ)
     (α : P₁ ⟶ P₂) (e₁ : DerivedCategory.Q.obj P₁ ≅ (derivedPullback f.toLRSHom.toShHom).obj E₁)
     (e₂ : DerivedCategory.Q.obj P₂ ≅ (derivedPullback f.toLRSHom.toShHom).obj E₂),
     IsLocallyBoundedFiniteLocallyFree P₁ ∧ IsLocallyBoundedFiniteLocallyFree P₂ ∧
@@ -85,7 +85,7 @@ theorem hasEnvelopeMapPresentation_of_hasMapPresentation {E₁ E₂ : DerivedCat
     {a : E₁ ⟶ E₂} (h : HasMapPresentation a) : HasEnvelopeMapPresentation a := by
   obtain ⟨P₁, P₂, α, e₁, e₂, h₁, h₂, w⟩ := h
   let ι := Cohomology.DerivedPullbackAlongIso.derivedPullbackIdIso X.toRingedSpace
-  refine ⟨X, 𝟙 X, ⟨inferInstance, isCompletelyDecomposed_id X⟩, P₁, P₂, α, e₁ ≪≫ (ι.app E₁).symm,
+  refine ⟨X, 𝟙 X, ⟨inferInstance, AlgebraicGeometry.isCompletelyDecomposed_id X⟩, P₁, P₂, α, e₁ ≪≫ (ι.app E₁).symm,
     e₂ ≪≫ (ι.app E₂).symm, h₁, h₂, ?_⟩
   change DerivedCategory.Q.map α ≫ e₂.hom ≫ ι.inv.app E₂ = (e₁.hom ≫ ι.inv.app E₁) ≫ _
   exact (Category.assoc _ _ _).symm.trans ((congrArg (· ≫ ι.inv.app E₂) w).trans
@@ -113,7 +113,7 @@ and the mapping cone `C(α)^•` represent `Lf^*E₁`, `Lf^*E₂`, `Lf^*E₃`: `
 and a distinguished triangle is determined up to isomorphism by its first morphism. -/
 theorem exists_envelope_triangle_presentation (T : Triangle (DerivedCategory X.Modules))
     (hT : T ∈ distTriang _) (h : HasEnvelopeMapPresentation T.mor₁) :
-    ∃ (Y : Scheme.{u}) (f : Y ⟶ X) (_ : IsEnvelope f) (P₁ P₂ : CochainComplex Y.Modules ℤ)
+    ∃ (Y : Scheme.{u}) (f : Y ⟶ X) (_ : AlgebraicGeometry.IsEnvelope f) (P₁ P₂ : CochainComplex Y.Modules ℤ)
       (α : P₁ ⟶ P₂) (_ : IsLocallyBoundedFiniteLocallyFree P₁)
       (_ : IsLocallyBoundedFiniteLocallyFree P₂),
       Nonempty ((derivedPullback f.toLRSHom.toShHom).obj T.obj₁ ≅ DerivedCategory.Q.obj P₁) ∧

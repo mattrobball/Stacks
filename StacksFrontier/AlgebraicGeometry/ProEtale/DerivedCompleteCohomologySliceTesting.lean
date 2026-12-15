@@ -37,9 +37,10 @@ pro-étale site of a scheme, which is not essentially small, carries one in ever
 * [Stacks Project, Tag 099Q](https://stacks.math.columbia.edu/tag/099Q)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits AlgebraicGeometry AlgebraicGeometry.RingedSite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.AlgebraicGeometry AlgebraicGeometry.RingedSite
 open scoped IsMulCommutative
 
 attribute [local instance] HasDerivedCategory.standard
@@ -86,3 +87,4 @@ theorem isDerivedComplete_iff_homology_of_sliceTestingFamily
 end AlgebraicGeometry.RingedSite
 
 end
+end Stacks

@@ -46,11 +46,13 @@ field-valued representative decides `InducesIsomorphismAt`.
 * [Stacks Project, Tag 0DTW](https://stacks.math.columbia.edu/tag/0DTW)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 namespace CategoryTheory.Functor
+open scoped _root_.CategoryTheory.Functor
 
 universe uC vC uX vX uY vY
 
@@ -61,7 +63,7 @@ variable {C : Type uC} [Category.{vC} C] {X : Type uX} [Category.{vX} X]
 for any isomorphism `e`: the conjugate of an automorphism lying over an identity lies over an
 identity, because `p` sends `e⁻¹ ≫ α ≫ e` to `p e⁻¹ ≫ p e = 𝟙`. -/
 def verticalAutConj (p : X ⥤ C) {a b : X} (e : a ≅ b) :
-    p.verticalAut a ≃* p.verticalAut b where
+    (verticalAut p a) ≃* (verticalAut p) b where
   toFun α := ⟨Aut.autMulEquivOfIso e α, by
     simp only [mem_verticalAut_iff]
     change p.map (e.inv ≫ (α : Aut a).asIso.hom ≫ e.hom) = _
@@ -83,7 +85,7 @@ object only depends on the object up to an *arbitrary* isomorphism. -/
 theorem bijective_verticalAutMap_of_iso' (F : X ⥤ Y) (hF : F ⋙ pY = pX) {a b : X} (e : a ≅ b)
     (hb : Function.Bijective (verticalAutMap F hF b)) :
     Function.Bijective (verticalAutMap F hF a) := by
-  have key : (verticalAutMap F hF a : pX.verticalAut a → _) =
+  have key : (verticalAutMap F hF a : (verticalAut pX a) → _) =
       (verticalAutConj pY (F.mapIso e)).symm ∘ (verticalAutMap F hF b) ∘
         (verticalAutConj pX e) := by
     funext α
@@ -101,32 +103,32 @@ theorem bijective_verticalAutMap_of_iso' (F : X ⥤ Y) (hF : F ⋙ pY = pX) {a b
 
 /-- An endomorphism in a fibre lying over an identity: `p` sends it to an identity. -/
 lemma map_fiberInclusion_map_eq_id (p : X ⥤ C) {c : C} {A : p.Fiber c} (m : A ⟶ A) :
-    p.map (Fiber.fiberInclusion.map m) = 𝟙 (p.obj A.val) := by
-  have h := IsHomLift.fac' p (𝟙 c) (Fiber.fiberInclusion.map m)
+    p.map (Functor.Fiber.fiberInclusion.map m) = 𝟙 (p.obj A.val) := by
+  have h := IsHomLift.fac' p (𝟙 c) (Functor.Fiber.fiberInclusion.map m)
   simp only [Category.id_comp, eqToHom_trans, eqToHom_refl] at h
   exact h
 
 /-- The automorphisms of an object `A` of the fibre category of `p` over `c` are the vertical
 automorphisms of the underlying object of `A`. -/
 noncomputable def fiberIsoEndEquiv (p : X ⥤ C) {c : C} (A : p.Fiber c) :
-    {m : A ⟶ A // IsIso m} ≃ p.verticalAut A.val where
+    {m : A ⟶ A // IsIso m} ≃ (verticalAut p A.val) where
   toFun m := haveI := m.property
-    ⟨Aut.of (Fiber.fiberInclusion.mapIso (asIso m.val)),
+    ⟨Aut.of (Functor.Fiber.fiberInclusion.mapIso (asIso m.val)),
       (mem_verticalAut_iff p _).mpr (map_fiberInclusion_map_eq_id p m.val)⟩
   invFun α :=
-    haveI : IsHomLift p (𝟙 c) (α : Aut A.val).asIso.hom :=
+    haveI : Functor.IsHomLift p (𝟙 c) (α : Aut A.val).asIso.hom :=
       IsHomLift.of_fac' p _ _ A.property A.property (by simp [verticalAut.cond α])
-    haveI : IsHomLift p (𝟙 c) (α : Aut A.val).asIso.inv :=
+    haveI : Functor.IsHomLift p (𝟙 c) (α : Aut A.val).asIso.inv :=
       IsHomLift.of_fac' p _ _ A.property A.property (by
         have h0 : p.map ((α : Aut A.val).asIso.hom ≫ (α : Aut A.val).asIso.inv) = p.map (𝟙 _) :=
           congrArg p.map (α : Aut A.val).asIso.hom_inv_id
         rw [p.map_comp, verticalAut.cond α, Category.id_comp, p.map_id] at h0
         simp [h0])
-    ⟨Fiber.homMk p c (α : Aut A.val).asIso.hom,
-      ⟨Fiber.homMk p c (α : Aut A.val).asIso.inv,
-        Fiber.hom_ext (α : Aut A.val).asIso.hom_inv_id,
-            Fiber.hom_ext (α : Aut A.val).asIso.inv_hom_id⟩⟩
-  left_inv m := Subtype.ext (Fiber.hom_ext rfl)
+    ⟨Functor.Fiber.homMk p c (α : Aut A.val).asIso.hom,
+      ⟨Functor.Fiber.homMk p c (α : Aut A.val).asIso.inv,
+        Functor.Fiber.hom_ext (α : Aut A.val).asIso.hom_inv_id,
+            Functor.Fiber.hom_ext (α : Aut A.val).asIso.inv_hom_id⟩⟩
+  left_inv m := Subtype.ext (Functor.Fiber.hom_ext rfl)
   right_inv α := Subtype.ext (Aut.ext (Iso.ext rfl))
 
 /-- **Bijectivity on fibre automorphisms is bijectivity on vertical automorphisms.** Let
@@ -140,7 +142,7 @@ theorem bijective_fiberConj_iff (F : X ⥤ Y) (hF : F ⋙ pY = pX) {c : C} (A : 
       (⟨ψ.hom ≫ (fiberFunctorOfCompEq hF c).map m.val ≫ ψ.inv,
         by have := m.property; infer_instance⟩ : {m : B' ⟶ B' // IsIso m})) ↔
       Function.Bijective (verticalAutMap F hF A.val) := by
-  let e : F.obj A.val ≅ B'.val := (Fiber.fiberInclusion.mapIso ψ).symm
+  let e : F.obj A.val ≅ B'.val := (Functor.Fiber.fiberInclusion.mapIso ψ).symm
   have key : (fun m : {m : A ⟶ A // IsIso m} =>
       (⟨ψ.hom ≫ (fiberFunctorOfCompEq hF c).map m.val ≫ ψ.inv,
         by have := m.property; infer_instance⟩ : {m : B' ⟶ B' // IsIso m})) =
@@ -162,10 +164,11 @@ theorem bijective_fiberConj_iff (F : X ⥤ Y) (hF : F ⋙ pY = pX) {c : C} (A : 
 end CategoryTheory.Functor
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 universe u w
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
   {𝒳 𝒴 : AlgebraicStacks.{u, w} B S hS}
 
 /-- **The map of Isom sheaves on sections is the map of vertical automorphism groups.** For a
@@ -179,11 +182,11 @@ theorem bijective_isomSpaceMap_app_iff_bijective_automorphismGroupMap (f : 𝒳 
     letI : 𝒳.val.val.p.IsFibered := 𝒳.val.isFiberedInGroupoids.isFibered
     Function.Bijective ((isomSpaceMap B S hS 𝒳.val 𝒴.val f.hom.hom U x x).app W) ↔
       Function.Bijective (automorphismGroupMap B S hS f
-        (Functor.pullbackFiber 𝒳.val.val.p x (sliceObj B S hS U W).hom).val) := by
+        (CategoryTheory.Functor.pullbackFiber 𝒳.val.val.p x (sliceObj B S hS U W).hom).val) := by
   let : 𝒳.val.val.p.IsFibered := 𝒳.val.isFiberedInGroupoids.isFibered
   let : 𝒴.val.val.p.IsFibered := 𝒴.val.isFiberedInGroupoids.isFibered
-  exact Functor.bijective_fiberConj_iff (CatFiberedInGroupoids.homFunctor f.hom)
-    (CatFiberedInGroupoids.homFunctor_comp_p f.hom) _ _
+  exact CategoryTheory.Functor.bijective_fiberConj_iff (CategoryTheory.CatFiberedInGroupoids.homFunctor f.hom)
+    (CategoryTheory.CatFiberedInGroupoids.homFunctor_comp_p f.hom) _ _
     ((isFibredOneMorphism_basedFunctor B S hS 𝒳.val 𝒴.val f.hom.hom).mapPullbackFiberIso x
       (sliceObj B S hS U W).hom)
 
@@ -196,7 +199,7 @@ theorem isIso_pointAutomorphismSpaceMap_iff_forall (f : 𝒳 ⟶ 𝒴)
     IsIso (pointAutomorphismSpaceMap B S hS f p) ↔
       ∀ W : (BigFppfOver B p.base.left.obj p.base.left.property)ᵒᵖ,
         Function.Bijective (automorphismGroupMap B S hS f
-          (Functor.pullbackFiber 𝒳.val.val.p (Functor.Fiber.mk p.over)
+          (CategoryTheory.Functor.pullbackFiber 𝒳.val.val.p (Functor.Fiber.mk p.over)
             (sliceObj B S hS p.base W).hom).val) := by
   rw [NatTrans.isIso_iff_isIso_app]
   refine forall_congr' fun W => ?_
@@ -238,7 +241,7 @@ theorem inducesIsomorphismAtObject_of_isIso_pointAutomorphismSpaceMap (f : 𝒳 
   have : 𝒳.val.val.p.IsStronglyCartesian i.hom φ :=
     𝒳.val.isFiberedInGroupoids.isStronglyCartesian_homLift i.hom φ
   have : IsIso φ := Functor.IsStronglyCartesian.isIso_of_base_isIso 𝒳.val.val.p i.hom φ
-  exact Functor.bijective_verticalAutMap_of_iso' _ _ (asIso φ) (hall W)
+  exact CategoryTheory.Functor.bijective_verticalAutMap_of_iso' _ _ (asIso φ) (hall W)
 
 /-- **Stacks 0DTW through one representative.** A 1-morphism `f : 𝒳 ⟶ 𝒴` of algebraic stacks
 induces an isomorphism between automorphism groups at a point `q ∈ |𝒳|` as soon as the map
@@ -278,3 +281,4 @@ theorem inducesIsomorphismAt_iff_isIso_pointAutomorphismSpaceMap (f : 𝒳 ⟶ �
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

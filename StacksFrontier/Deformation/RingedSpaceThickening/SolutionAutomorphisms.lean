@@ -88,9 +88,10 @@ single sections of `𝒪_S` to all of `f⁻¹𝒪_S` by
   relative derivations
 -/
 
+namespace Stacks
 @[expose] public section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits Opposite TopologicalSpace
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite TopologicalSpace
 open RingedSpaceModuleAdjunction
 
 universe u
@@ -1184,3 +1185,4 @@ end DeformationSolution
 end AlgebraicGeometry.RingedSpaceThickening
 
 end
+end Stacks

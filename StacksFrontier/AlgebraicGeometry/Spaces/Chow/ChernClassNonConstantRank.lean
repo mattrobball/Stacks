@@ -62,11 +62,13 @@ is the inverse image along the inclusion of `X_r`
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 /-- The two degree identifications `CH_a(Y) = CH_b(Y)` along `a = b`, of the projective bundle
 relation and of the Chow cohomology algebra, agree. -/
@@ -364,3 +366,4 @@ theorem rankDecomposition_chowGroup_chernClassOfFiniteLocallyFree :
 end NonConstantRank
 
 end AlgebraicGeometry.Space
+end Stacks

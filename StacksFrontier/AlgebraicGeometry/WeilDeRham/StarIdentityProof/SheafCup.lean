@@ -27,20 +27,20 @@ identity `(★)` of [Stacks, Tag 0G8J].
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry TopologicalSpace Opposite
-open RingedSpaceModuleAdjunction Stacks.Gysin Stacks.DeRham.GysinCohomologyBaseChange
+open _root_.Stacks.RingedSpaceModuleAdjunction Stacks.Gysin Stacks.DeRham.GysinCohomologyBaseChange
 open AlgebraicGeometry.Scheme.Hom Stacks.DeRham.CohomologicalGysin
 open Stacks.DeRham.GysinCupHodge
 open Stacks.SheafOfModules.Tensor (sheafTensor)
 open Stacks.Cohomology.GlobalKunneth (baseSections baseRing)
 open Stacks.Cohomology.DerivedGlobalCupProduct (cohomologyModule)
-open AlgebraicGeometry.SheafOfModules (moduleDerived canonicalPairingModule tensorBifunctorNat
+open _root_.Stacks.AlgebraicGeometry.SheafOfModules (moduleDerived canonicalPairingModule tensorBifunctorNat
   baseRingedSpace multiplicationInt)
 open scoped Stacks.StandardDerivedModel
 
 universe u
 
-attribute [local implicit_reducible] structureSheafRing
-  AlgebraicGeometry.SheafOfModules.baseRingedSpace Stacks.SheafOfModules.Tensor.ringSheaf
+attribute [local implicit_reducible] Stacks.structureSheafRing
+  baseRingedSpace Stacks.SheafOfModules.Tensor.ringSheaf
 
 namespace Stacks.WeilDeRham
 
@@ -353,7 +353,7 @@ theorem comp₂_val_app {C : Type*} [Category C] {J : GrothendieckTopology C} {R
 section GradedHEq
 
 variable {C : Type*} [Category C] {J : GrothendieckTopology C} {R : Sheaf J RingCat}
-  (A : _root_.SheafOfModules.GradedAlgebra R) {U : Cᵒᵖ}
+  (A : SheafOfModules.GradedAlgebra R) {U : Cᵒᵖ}
 
 /-- The multiplication of a sheaf of graded algebras respects heterogeneous equality of its
 arguments. -/
@@ -387,8 +387,8 @@ theorem zero_heq_zero {i i' : ℤ} (h : i = i') :
   rfl
 
 /-- A unital homomorphism respects heterogeneous equality. -/
-theorem unitalHom_app_heq {B : _root_.SheafOfModules.GradedAlgebra R}
-    (φ : _root_.SheafOfModules.GradedAlgebra.UnitalHom A B) {i i' : ℤ} (h : i = i')
+theorem unitalHom_app_heq {B : SheafOfModules.GradedAlgebra R}
+    (φ : SheafOfModules.GradedAlgebra.UnitalHom A B) {i i' : ℤ} (h : i = i')
     {x : (A.piece i).val.obj U} {x' : (A.piece i').val.obj U} (hx : HEq x x') :
     HEq ((φ.app i).val.app U x) ((φ.app i').val.app U x') := by
   subst h
@@ -412,8 +412,8 @@ variable {C : Type u} [Category.{u} C] {J : GrothendieckTopology C}
   [J.WEqualsLocallyBijective AddCommGrpCat.{u}] [HasWeakSheafify J AddCommGrpCat.{u}]
 
 /-- The tensor product with a fixed left factor, on a local pure tensor. -/
-theorem sheafTensor_obj_map_val_app_unit (F : _root_.SheafOfModules.{u} (Sheaf.toRingCat J Osharp))
-    {G G' : _root_.SheafOfModules.{u} (Sheaf.toRingCat J Osharp)} (g : G ⟶ G') (V : Cᵒᵖ)
+theorem sheafTensor_obj_map_val_app_unit (F : _root_.SheafOfModules.{u} (CategoryTheory.Sheaf.toRingCat J Osharp))
+    {G G' : _root_.SheafOfModules.{u} (CategoryTheory.Sheaf.toRingCat J Osharp)} (g : G ⟶ G') (V : Cᵒᵖ)
     (x : F.val.obj V) (y : G.val.obj V) :
     (((sheafTensor Osharp).obj F).map g).val.app V
         ((PresheafOfModules.tensorSheafUnit F G).app V (x ⊗ₜ y)) =
@@ -425,8 +425,8 @@ theorem sheafTensor_obj_map_val_app_unit (F : _root_.SheafOfModules.{u} (Sheaf.t
 
 /-- The tensor product with a fixed right factor, on a local pure tensor. -/
 theorem sheafTensor_map_app_val_app_unit
-    {F F' : _root_.SheafOfModules.{u} (Sheaf.toRingCat J Osharp)}
-    (a : F ⟶ F') (G : _root_.SheafOfModules.{u} (Sheaf.toRingCat J Osharp)) (V : Cᵒᵖ)
+    {F F' : _root_.SheafOfModules.{u} (CategoryTheory.Sheaf.toRingCat J Osharp)}
+    (a : F ⟶ F') (G : _root_.SheafOfModules.{u} (CategoryTheory.Sheaf.toRingCat J Osharp)) (V : Cᵒᵖ)
     (x : F.val.obj V) (y : G.val.obj V) :
     (((sheafTensor Osharp).map a).app G).val.app V
         ((PresheafOfModules.tensorSheafUnit F G).app V (x ⊗ₜ y)) =
@@ -439,8 +439,8 @@ theorem sheafTensor_map_app_val_app_unit
 /-- **Morphisms out of `F ⊗ G` are determined on the summands of a finite decomposition of `G`**:
 if `∑ₖ pₖ ≫ iₖ = 𝟙 G`, two morphisms agreeing after each `F ◁ iₖ` are equal. -/
 theorem tensor_hom_ext_of_sum_eq_id {ι : Type*} [Fintype ι]
-    {F G Q : _root_.SheafOfModules.{u} (Sheaf.toRingCat J Osharp)}
-    {B : ι → _root_.SheafOfModules.{u} (Sheaf.toRingCat J Osharp)} (i : ∀ k, B k ⟶ G)
+    {F G Q : _root_.SheafOfModules.{u} (CategoryTheory.Sheaf.toRingCat J Osharp)}
+    {B : ι → _root_.SheafOfModules.{u} (CategoryTheory.Sheaf.toRingCat J Osharp)} (i : ∀ k, B k ⟶ G)
     (p : ∀ k, G ⟶ B k) (hsum : ∑ k, p k ≫ i k = 𝟙 G)
     {φ ψ : ((sheafTensor Osharp).obj F).obj G ⟶ Q}
     (h : ∀ k, ((sheafTensor Osharp).obj F).map (i k) ≫ φ =
@@ -474,7 +474,7 @@ end TensorSections
 
 section PullbackComparison
 
-open _root_.SheafOfModules.GradedAlgebra
+open _root_.Stacks.SheafOfModules.GradedAlgebra
 
 variable {Y₁ Y₂ : RingedSpace.{u, u}} (g : Y₁ ⟶ Y₂)
 
@@ -482,7 +482,7 @@ variable {Y₁ Y₂ : RingedSpace.{u, u}} (g : Y₁ ⟶ Y₂)
 pullback-unit image of its value. -/
 theorem modulePullback_map_unit_val_app {M N : _root_.SheafOfModules.{u} (structureSheafRing Y₂)}
     (φ : M ⟶ N) (U : (Opens Y₂.carrier)ᵒᵖ) (x : M.val.obj U) :
-    ((modulePullback g).map φ).val.app ((opensMap g).op.obj U)
+    ((modulePullback g).map φ).val.app ((RingedSpaceModuleAdjunction.opensMap g).op.obj U)
         (((modulePullbackPushforwardAdjunction g).unit.app M).val.app U x) =
       ((modulePullbackPushforwardAdjunction g).unit.app N).val.app U (φ.val.app U x) := by
   have e : (modulePullbackPushforwardAdjunction g).homEquiv M _ ((modulePullback g).map φ) =
@@ -492,8 +492,8 @@ theorem modulePullback_map_unit_val_app {M N : _root_.SheafOfModules.{u} (struct
   exact (homEquiv_val_app g _ U x).symm.trans (congrArg (fun ψ => ψ.val.app U x) e)
 
 variable {F F' : _root_.SheafOfModules.{u} (structureSheafRing Y₂)}
-  {A A' : _root_.SheafOfModules.GradedAlgebra.{u, u} (structureSheafRing Y₂)} {ι : F ⟶ A.piece 1}
-  {ι' : F' ⟶ A'.piece 1} {B : _root_.SheafOfModules.GradedAlgebra.{u, u} (structureSheafRing Y₁)}
+  {A A' : SheafOfModules.GradedAlgebra.{u, u} (structureSheafRing Y₂)} {ι : F ⟶ A.piece 1}
+  {ι' : F' ⟶ A'.piece 1} {B : SheafOfModules.GradedAlgebra.{u, u} (structureSheafRing Y₁)}
   {κ : (modulePullback g).obj F ⟶ B.piece 1} {κ' : (modulePullback g).obj F' ⟶ B.piece 1}
 
 /-- **The comparison of Tag 01CI after the map of exterior algebras induced by `ρ : F ⟶ F'`** is
@@ -503,37 +503,37 @@ pullback of the map of exterior algebras induced by `ρ` gives the comparison fo
 theorem modulePullback_map_comp_pullbackComparison (hA : IsExteriorAlgebra A ι)
     (hA' : IsExteriorAlgebra A' ι') (hκ : SquareZero κ) (hκ' : SquareZero κ') (ρ : F ⟶ F')
     (hρ : (modulePullback g).map ρ ≫ κ' = κ) (n : ℤ) :
-    (modulePullback g).map ((hA.map hA' ρ).app n) ≫ pullbackComparison g hA' hκ' n =
-      pullbackComparison g hA hκ n := by
+    (modulePullback g).map ((hA.map hA' ρ).app n) ≫ SheafOfModules.GradedAlgebra.pullbackComparison g hA' hκ' n =
+      SheafOfModules.GradedAlgebra.pullbackComparison g hA hκ n := by
   have key : ∀ (m : ℤ) (U : (Opens Y₂.carrier)ᵒᵖ) (z : (A.piece m).val.obj U)
       (z' : (A'.piece m).val.obj U), ((hA.map hA' ρ).app m).val.app U z = z' →
-      ((modulePullback g).map ((hA.map hA' ρ).app m) ≫ pullbackComparison g hA' hκ' m).val.app
-          ((opensMap g).op.obj U)
+      ((modulePullback g).map ((hA.map hA' ρ).app m) ≫ SheafOfModules.GradedAlgebra.pullbackComparison g hA' hκ' m).val.app
+          ((RingedSpaceModuleAdjunction.opensMap g).op.obj U)
           (((modulePullbackPushforwardAdjunction g).unit.app (A.piece m)).val.app U z) =
-        (pullbackComparison g hA' hκ' m).val.app ((opensMap g).op.obj U)
+        (SheafOfModules.GradedAlgebra.pullbackComparison g hA' hκ' m).val.app ((RingedSpaceModuleAdjunction.opensMap g).op.obj U)
           (((modulePullbackPushforwardAdjunction g).unit.app (A'.piece m)).val.app U z') := by
     rintro m U z - rfl
-    exact congrArg ((pullbackComparison g hA' hκ' m).val.app ((opensMap g).op.obj U))
+    exact congrArg ((SheafOfModules.GradedAlgebra.pullbackComparison g hA' hκ' m).val.app ((RingedSpaceModuleAdjunction.opensMap g).op.obj U))
       (modulePullback_map_unit_val_app g _ U z)
   refine pullbackComparison_unique g hA hκ
-    (fun n => (modulePullback g).map ((hA.map hA' ρ).app n) ≫ pullbackComparison g hA' hκ' n)
+    (fun n => (modulePullback g).map ((hA.map hA' ρ).app n) ≫ SheafOfModules.GradedAlgebra.pullbackComparison g hA' hκ' n)
     (fun i j U a b => ?_) (fun U => ?_) (fun U s => ?_) n
   · refine (key _ U _ _ ((hA.map hA' ρ).map_mul i j U a b)).trans ?_
     refine (pullbackComparison_mul g hA' hκ' i j U _ _).trans ?_
-    exact congrArg₂ (fun y z => (B.mul i j).app ((opensMap g).op.obj U) y z)
-      (congrArg ((pullbackComparison g hA' hκ' i).val.app ((opensMap g).op.obj U))
+    exact congrArg₂ (fun y z => (B.mul i j).app ((RingedSpaceModuleAdjunction.opensMap g).op.obj U) y z)
+      (congrArg ((SheafOfModules.GradedAlgebra.pullbackComparison g hA' hκ' i).val.app ((RingedSpaceModuleAdjunction.opensMap g).op.obj U))
         (modulePullback_map_unit_val_app g _ U a).symm)
-      (congrArg ((pullbackComparison g hA' hκ' j).val.app ((opensMap g).op.obj U))
+      (congrArg ((SheafOfModules.GradedAlgebra.pullbackComparison g hA' hκ' j).val.app ((RingedSpaceModuleAdjunction.opensMap g).op.obj U))
         (modulePullback_map_unit_val_app g _ U b).symm)
   · exact (key 0 U _ _ ((hA.map hA' ρ).map_one U)).trans (pullbackComparison_one g hA' hκ' U)
   · have h₁ : ((hA.map hA' ρ).app 1).val.app U (ι.val.app U s) = ι'.val.app U (ρ.val.app U s) :=
       congrArg (fun φ : F ⟶ A'.piece 1 => φ.val.app U s) (hA.map_app_one hA' ρ)
     refine (key 1 U _ _ h₁).trans ?_
     refine (pullbackComparison_generator g hA' hκ' U _).trans ?_
-    refine (congrArg (κ'.val.app ((opensMap g).op.obj U))
+    refine (congrArg (κ'.val.app ((RingedSpaceModuleAdjunction.opensMap g).op.obj U))
       (modulePullback_map_unit_val_app g ρ U s).symm).trans ?_
     exact congrArg (fun φ : (modulePullback g).obj F ⟶ B.piece 1 => φ.val.app
-      ((opensMap g).op.obj U) (((modulePullbackPushforwardAdjunction g).unit.app F).val.app U s))
+      ((RingedSpaceModuleAdjunction.opensMap g).op.obj U) (((modulePullbackPushforwardAdjunction g).unit.app F).val.app U s))
       hρ
 
 end PullbackComparison

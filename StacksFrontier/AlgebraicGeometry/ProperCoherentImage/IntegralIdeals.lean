@@ -62,10 +62,11 @@ hypothesis. [Stacks, Tag 02O5]'s labels name unconditional assertions, so none i
 * [Stacks Project, Tag 01YF](https://stacks.math.columbia.edu/tag/01YF)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
-open AlgebraicGeometry
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
+open _root_.AlgebraicGeometry
 
 universe u
 
@@ -81,7 +82,7 @@ the reverse is `higherDirectImageIsCoherentOverAffineBase_of_integralIdeals`, th
 The irreducible dévissage of [Stacks, Tag 01YF] for Noetherian schemes is carried as a
 hypothesis, as it is there; it is used only in the reverse direction. -/
 theorem higherDirectImageIsCoherentOverAffineBase_iff_integralIdeals
-    (hirr : ∀ Y : Scheme.{u}, IsNoetherian Y →
+    (hirr : ∀ Y : Scheme.{u}, AlgebraicGeometry.IsNoetherian Y →
       Stacks.AlgebraicGeometry.DevissageNoetherian.HasIrreducibleDevissage Y) :
     HigherDirectImageIsCoherentOverAffineBase.{u} ↔
       HigherDirectImageIsCoherentOnIntegralIdeals.{u} :=
@@ -98,7 +99,7 @@ Noetherian scheme and every coherent module — is exactly as strong as the stat
 closed immersion of an *integral* scheme and `I` a quasi-coherent *ideal* sheaf on it. That is
 the statement at which the source's own proof applies Chow's lemma. -/
 theorem higherDirectImageIsCoherent_iff_integralIdeals
-    (hirr : ∀ Y : Scheme.{u}, IsNoetherian Y →
+    (hirr : ∀ Y : Scheme.{u}, AlgebraicGeometry.IsNoetherian Y →
       Stacks.AlgebraicGeometry.DevissageNoetherian.HasIrreducibleDevissage Y) :
     HigherDirectImageIsCoherent.{u} ↔ HigherDirectImageIsCoherentOnIntegralIdeals.{u} :=
   higherDirectImageIsCoherent_iff_overAffineBase.trans
@@ -107,3 +108,4 @@ theorem higherDirectImageIsCoherent_iff_integralIdeals
 end AlgebraicGeometry.ProperCoherentImage
 
 end
+end Stacks

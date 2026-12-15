@@ -76,7 +76,7 @@ open scoped AlgebraicGeometry
 
 universe u
 
-attribute [local instance] AlgebraicGeometry.Scheme.Modules.submoduleCompleteLattice
+attribute [local instance] Stacks.AlgebraicGeometry.Scheme.Modules.submoduleCompleteLattice
 
 namespace Stacks.Coherent
 
@@ -98,7 +98,7 @@ with cokernels which preserves cokernels preserves all finite colimits.
 
 It is *not* left exact: the levelwise kernel of a morphism of coherent adic systems need not be
 one again. -/
-public theorem coherentAdicInclusion_preservesFiniteColimits {X : Scheme.{u}} [IsNoetherian X]
+public theorem coherentAdicInclusion_preservesFiniteColimits {X : Scheme.{u}} [AlgebraicGeometry.IsNoetherian X]
     (I : X.IdealSheafData) :
     PreservesFiniteColimits (ObjectProperty.ι (IsCoherentAdicSystem I)) :=
   have : HasFiniteBiproducts (CoherentAdicSystems I) :=
@@ -159,7 +159,7 @@ public theorem isCoherentAdicSystem_map
       L.map (idealPowerMultiple J n M).ι ≫ φ = 0 ↔
         (idealPowerMultiple K n (L.obj M)).ι ≫ φ = 0)
     (F : CoherentAdicSystems J)
-    (hF : ∀ n : ℕ, (L.obj (F.obj.obj (op n))).IsCoherent) :
+    (hF : ∀ n : ℕ, (Root.SheafOfModules.IsCoherent (L.obj (F.obj.obj (op n))))) :
     IsCoherentAdicSystem K (F.obj ⋙ L) := by
   refine ⟨hF, fun n => ?_, fun n => ?_⟩
   · exact idealPowerMultiple_eq_bot_map L J K (n + 1) _ (hw (n + 1) _)
@@ -181,13 +181,13 @@ public theorem isCoherentAdicSystem_map
 /-- **Termwise pullback of a coherent adic system along `𝒥` is a coherent adic system along
 `ℐ = f^{-1}𝒥 𝒪_X`.** -/
 public theorem isCoherentAdicSystem_pullback
-    {X Y : Scheme.{u}} [IsNoetherian X] [IsNoetherian Y]
+    {X Y : Scheme.{u}} [AlgebraicGeometry.IsNoetherian X] [AlgebraicGeometry.IsNoetherian Y]
     (f : X ⟶ Y) (J : Y.IdealSheafData) (G : CoherentAdicSystems J) :
     IsCoherentAdicSystem (J.comap f) (G.obj ⋙ Scheme.Modules.pullback f) :=
   isCoherentAdicSystem_map (Scheme.Modules.pullback f) J (J.comap f)
     (fun n M _ φ => pullback_idealPowerMultiple_comp_eq_zero_iff f J n M φ) G
     (fun n => by
-      have _ : (G.obj.obj (op n)).IsCoherent := G.property.isCoherent n
+      have _ : (Root.SheafOfModules.IsCoherent (G.obj.obj (op n))) := G.property.isCoherent n
       exact AlgebraicGeometry.isCoherent_pullback f (G.obj.obj (op n)))
 
 /-- **Stacks 0887: the functor `f^* : Coh(Y, 𝒥) ⟶ Coh(X, ℐ)`.** For a morphism `f : X ⟶ Y` of
@@ -197,7 +197,7 @@ from the coherent adic systems along `𝒥` to those along `ℐ = f^{-1}𝒥 �
 It is built as a lift of termwise pullback, so its action on objects and morphisms is the
 canonical one; see `Stacks.Coherent.coherentAdicPullback_obj_obj`. -/
 @[stacks 0887 "the functor f^*"]
-public def coherentAdicPullback {X Y : Scheme.{u}} [IsNoetherian X] [IsNoetherian Y]
+public def coherentAdicPullback {X Y : Scheme.{u}} [AlgebraicGeometry.IsNoetherian X] [AlgebraicGeometry.IsNoetherian Y]
     (f : X ⟶ Y) (J : Y.IdealSheafData) :
     CoherentAdicSystems J ⥤ CoherentAdicSystems (J.comap f) :=
   ObjectProperty.lift (IsCoherentAdicSystem (J.comap f))
@@ -207,15 +207,15 @@ public def coherentAdicPullback {X Y : Scheme.{u}} [IsNoetherian X] [IsNoetheria
 
 /-- **The functor of Stacks 0887 sends the system `(G_n)` to the system `(f^*G_n)`.** -/
 @[stacks 0887 "the functor sends (G n) to (f^* G n)"]
-public theorem coherentAdicPullback_obj_obj {X Y : Scheme.{u}} [IsNoetherian X] [IsNoetherian Y]
+public theorem coherentAdicPullback_obj_obj {X Y : Scheme.{u}} [AlgebraicGeometry.IsNoetherian X] [AlgebraicGeometry.IsNoetherian Y]
     (f : X ⟶ Y) (J : Y.IdealSheafData) (G : CoherentAdicSystems J) (n : ℕᵒᵖ) :
     ((coherentAdicPullback f J).obj G).obj.obj n =
       (Scheme.Modules.pullback f).obj (G.obj.obj n) :=
   rfl
 
 /-- The pullback functor on coherent adic systems acts on morphisms by termwise pullback. -/
-public theorem coherentAdicPullback_map_hom_app {X Y : Scheme.{u}} [IsNoetherian X]
-    [IsNoetherian Y] (f : X ⟶ Y) (J : Y.IdealSheafData) {F G : CoherentAdicSystems J}
+public theorem coherentAdicPullback_map_hom_app {X Y : Scheme.{u}} [AlgebraicGeometry.IsNoetherian X]
+    [AlgebraicGeometry.IsNoetherian Y] (f : X ⟶ Y) (J : Y.IdealSheafData) {F G : CoherentAdicSystems J}
     (α : F ⟶ G) (n : ℕᵒᵖ) :
     ((coherentAdicPullback f J).map α).hom.app n =
       (Scheme.Modules.pullback f).map (α.hom.app n) :=
@@ -230,8 +230,8 @@ of `Coh(Y, 𝒥)` preserves finite colimits, cokernels there being levelwise; so
 `f^*` with the inclusion of `Coh(X, ℐ)` preserves finite colimits, and that inclusion reflects
 them. -/
 @[stacks 0887 "right exactness"]
-public theorem coherentAdicPullback_rightExact {X Y : Scheme.{u}} [IsNoetherian X]
-    [IsNoetherian Y] (f : X ⟶ Y) (J : Y.IdealSheafData) :
+public theorem coherentAdicPullback_rightExact {X Y : Scheme.{u}} [AlgebraicGeometry.IsNoetherian X]
+    [AlgebraicGeometry.IsNoetherian Y] (f : X ⟶ Y) (J : Y.IdealSheafData) :
     PreservesFiniteColimits (coherentAdicPullback f J) := by
   set ιP := ObjectProperty.ι (IsCoherentAdicSystem J)
   set ιQ := ObjectProperty.ι (IsCoherentAdicSystem (J.comap f))
@@ -257,7 +257,7 @@ The kernel of `α` in `Coh(X, ℐ)` is zero, so its terms vanish; by
 `Stacks.Coherent.kernelImageQuotients_eventuallyConstant` those terms are the adic quotients of
 the stable kernel images, so a stable kernel image maps to zero in `F_n`, and the kernel of `α_l`
 factors through it at the stabilization level. -/
-public theorem mono_eventualKernelVanishes {X : Scheme.{u}} [IsNoetherian X]
+public theorem mono_eventualKernelVanishes {X : Scheme.{u}} [AlgebraicGeometry.IsNoetherian X]
     (I : X.IdealSheafData) {F G : CoherentAdicSystems I} (α : F ⟶ G) [Mono α] (n : ℕ) :
     ∃ (l : ℕ) (h : n ≤ l), kernel.ι (α.hom.app (op l)) ≫ F.obj.map (homOfLE h).op = 0 := by
   have hz : coherentAdicKernelι I α = 0 := by
@@ -295,8 +295,8 @@ If `α` is a monomorphism then at each level `n` the kernel of `α_l` dies after
 some higher level `l`; flatness makes the pullback commute with that kernel, and the transition
 maps of a coherent adic system are epimorphisms, so every component of a morphism annihilated by
 the pullback of `α` vanishes. -/
-public theorem coherentAdicPullback_preservesMonomorphisms {X Y : Scheme.{u}} [IsNoetherian X]
-    [IsNoetherian Y] (f : X ⟶ Y) (J : Y.IdealSheafData) [Flat f] :
+public theorem coherentAdicPullback_preservesMonomorphisms {X Y : Scheme.{u}} [AlgebraicGeometry.IsNoetherian X]
+    [AlgebraicGeometry.IsNoetherian Y] (f : X ⟶ Y) (J : Y.IdealSheafData) [Flat f] :
     (coherentAdicPullback f J).PreservesMonomorphisms where
   preserves {F G} α hα := by
     have _ := AlgebraicGeometry.preservesFiniteLimits_modulesPullback_of_flat f
@@ -347,7 +347,7 @@ public theorem preservesFiniteLimits_of_preservesMonos_of_rightExact
 /-- **Stacks 0887: along a flat morphism the pullback functor on coherent adic systems is
 exact.** -/
 @[stacks 0887 "exactness when f is flat"]
-public theorem coherentAdicPullback_exact {X Y : Scheme.{u}} [IsNoetherian X] [IsNoetherian Y]
+public theorem coherentAdicPullback_exact {X Y : Scheme.{u}} [AlgebraicGeometry.IsNoetherian X] [AlgebraicGeometry.IsNoetherian Y]
     (f : X ⟶ Y) (J : Y.IdealSheafData) [Flat f] :
     exactFunctor _ _ (coherentAdicPullback f J) := by
   rw [exactFunctor_iff]
@@ -406,7 +406,7 @@ This is `Stacks.Coherent.isKernelCokernelAnnihilatedByPower_whiskerRight_pullbac
 `Stacks.Coherent.coherentAdicPullback_map_hom_app`: the pullback functor on coherent adic systems
 acts on morphisms by termwise pullback. -/
 public theorem isKernelCokernelAnnihilatedByPower_coherentAdicPullback_map {X Y : Scheme.{u}}
-    [IsNoetherian X] [IsNoetherian Y] (f : X ⟶ Y) [Flat f] (J : Y.IdealSheafData)
+    [AlgebraicGeometry.IsNoetherian X] [AlgebraicGeometry.IsNoetherian Y] (f : X ⟶ Y) [Flat f] (J : Y.IdealSheafData)
     {F G : CoherentAdicSystems J} (α : F ⟶ G)
     (hα : IsKernelCokernelAnnihilatedByPower J α.hom) :
     IsKernelCokernelAnnihilatedByPower (J.comap f) ((coherentAdicPullback f J).map α).hom :=

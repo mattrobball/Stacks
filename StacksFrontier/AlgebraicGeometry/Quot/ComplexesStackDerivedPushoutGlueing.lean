@@ -50,11 +50,12 @@ built on them within its budget.
 * [Stacks Project, Tag 0DLK](https://stacks.math.columbia.edu/tag/0DLK)
 -/
 
+namespace Stacks
 attribute [local instance 10000] AlgebraicGeometry.Space.modules_abelian
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
@@ -254,7 +255,7 @@ section Transport
 universe v₁ v₂ u₁ u₂
 
 variable {A : Type u₁} [Category.{v₁} A] {D : A → Type u₂} [∀ a, Category.{v₂} (D a)]
-  (P : PullbackData A D)
+  (P : CategoryTheory.PullbackData A D)
 
 /-- The associativity of the composition comparisons of a coherent pullback datum, at an
 object. -/
@@ -265,7 +266,7 @@ theorem compIso_hom_app_comp_map_compIso_hom_app (hP : P.IsCoherent) {a b c d : 
         (P.compIso (f ≫ g) p).hom.app N ≫ (P.compIso f g).hom.app ((P.pull p).obj N) := by
   have h := congrArg (fun e => e.hom.app N)
     (hP.triangle_comp (f := f) (g := g) (p := p) rfl rfl rfl (Category.assoc f g p))
-  simp only [PullbackData.triangle_eq, Iso.trans_hom, eqToIso.hom, NatTrans.comp_app,
+  simp only [CategoryTheory.PullbackData.triangle_eq, Iso.trans_hom, eqToIso.hom, NatTrans.comp_app,
     eqToHom_refl, Category.id_comp, Functor.isoWhiskerLeft_hom, Functor.whiskerLeft_app,
     Functor.isoWhiskerRight_hom, Functor.whiskerRight_app, Functor.associator_hom_app,
     Category.comp_id, eqToHom_app] at h
@@ -344,8 +345,9 @@ noncomputable def modelEquivSelfFunctorIso {C : Type*} [Category* C] [Abelian C]
 end StacksDraft.DerivedModel
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- The standard model of `D(𝒪_X)`, for the small étale ringed topos of `X`. -/
 noncomputable abbrev smallEtaleStdModel (X : AlgebraicSpaces B S hS) :
@@ -460,3 +462,4 @@ theorem exists_glue_of_isPushout_of_derivedPushoutEssentialImage
 end AlgebraicGeometry.Space
 
 end
+end Stacks

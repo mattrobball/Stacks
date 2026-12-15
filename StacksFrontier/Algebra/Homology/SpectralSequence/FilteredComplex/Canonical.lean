@@ -74,13 +74,15 @@ that the explicit construction here does not need.
 * [Stacks Project, Lemma 012O](https://stacks.math.columbia.edu/tag/012O)
 -/
 
+namespace Stacks
 @[expose] public section
 
 universe v u
 
-open CategoryTheory Limits Opposite
+open _root_.CategoryTheory Limits Opposite
 
 namespace CochainComplex
+open scoped _root_.CochainComplex
 
 namespace Filtered
 
@@ -192,3 +194,4 @@ end Filtered
 end CochainComplex
 
 end
+end Stacks

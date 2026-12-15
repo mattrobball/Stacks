@@ -212,8 +212,8 @@ variable {X : TopCat.{u}}
 
 /-- Restriction of abelian sheaves to a subset, as a functor. -/
 abbrev restrictionFunctor (X : TopCat.{u}) (Z : Set X) :
-    Sheaf (Opens.grothendieckTopology X) AddCommGrpCat.{u} ⥤
-      Sheaf (Opens.grothendieckTopology (TopCat.of Z)) AddCommGrpCat.{u} :=
+    CategoryTheory.Sheaf (Opens.grothendieckTopology X) AddCommGrpCat.{u} ⥤
+      CategoryTheory.Sheaf (Opens.grothendieckTopology (TopCat.of Z)) AddCommGrpCat.{u} :=
   TopCat.Sheaf.pullback AddCommGrpCat.{u} (Stacks.subsetInclusion X Z)
 
 /-- The restriction of abelian sheaves to `Z` is additive. -/
@@ -281,9 +281,9 @@ theorem freeRestrictionMap_comp {U V : OpenNhdsSet Z} (h : V.obj ⟶ U.obj) :
 
 section Map
 
-variable [HasExt.{u} (Sheaf (Opens.grothendieckTopology X) AddCommGrpCat.{u})]
-  [HasExt.{u} (Sheaf (Opens.grothendieckTopology (TopCat.of Z)) AddCommGrpCat.{u})]
-  (F : Sheaf (Opens.grothendieckTopology X) AddCommGrpCat.{u})
+variable [HasExt.{u} (CategoryTheory.Sheaf (Opens.grothendieckTopology X) AddCommGrpCat.{u})]
+  [HasExt.{u} (CategoryTheory.Sheaf (Opens.grothendieckTopology (TopCat.of Z)) AddCommGrpCat.{u})]
+  (F : CategoryTheory.Sheaf (Opens.grothendieckTopology X) AddCommGrpCat.{u})
 
 /-- The diagram `U ↦ H^p(U, F)` over the open neighbourhoods of `Z`. -/
 def openNeighborhoodCohomology (p : ℕ) : (OpenNhdsSet Z)ᵒᵖ ⥤ AddCommGrpCat.{u} :=
@@ -342,7 +342,7 @@ theorem cohomologyOfClosedMap_ι (p : ℕ) (U : (OpenNhdsSet Z)ᵒᵖ)
       cohomologyOfClosedMapComp Z F p U.unop x :=
   by rw [← ConcreteCategory.comp_apply, cohomologyOfClosedMap, colimit.ι_desc]; rfl
 
-omit [HasExt.{u} (Sheaf (Opens.grothendieckTopology (TopCat.of Z)) AddCommGrpCat.{u})] in
+omit [HasExt.{u} (CategoryTheory.Sheaf (Opens.grothendieckTopology (TopCat.of Z)) AddCommGrpCat.{u})] in
 /-- Every element of the colimit over the open neighbourhoods of `Z` is represented by a class on
 one of them. -/
 theorem exists_colimit_ι_openNeighborhoodCohomology (p : ℕ)
@@ -433,12 +433,12 @@ end Map
 
 section DimensionShift
 
-variable [HasExt.{u} (Sheaf (Opens.grothendieckTopology X) AddCommGrpCat.{u})]
-  [HasExt.{u} (Sheaf (Opens.grothendieckTopology (TopCat.of Z)) AddCommGrpCat.{u})]
+variable [HasExt.{u} (CategoryTheory.Sheaf (Opens.grothendieckTopology X) AddCommGrpCat.{u})]
+  [HasExt.{u} (CategoryTheory.Sheaf (Opens.grothendieckTopology (TopCat.of Z)) AddCommGrpCat.{u})]
 
 /-- **The comparison map is compatible with postcomposition by an `Ext`-class.** -/
 theorem cohomologyOfClosedMap_ι_comp
-    {F G : Sheaf (Opens.grothendieckTopology X) AddCommGrpCat.{u}} {m : ℕ}
+    {F G : CategoryTheory.Sheaf (Opens.grothendieckTopology X) AddCommGrpCat.{u}} {m : ℕ}
     (β : Ext.{u} F G m) (p q : ℕ) (hpq : p + m = q) (U : (OpenNhdsSet Z)ᵒᵖ)
     (x : Ext.{u} ((freeYoneda (Opens.grothendieckTopology X)).obj U.unop.obj) F p) :
     cohomologyOfClosedMap Z G q
@@ -456,14 +456,14 @@ theorem cohomologyOfClosedMap_ι_comp
     (β.mapExactFunctor (restrictionFunctor X Z)) (zero_add p) hpq
     (show 0 + p + m = q by lia)).symm
 
-omit [HasExt.{u} (Sheaf (Opens.grothendieckTopology X) AddCommGrpCat.{u})] in
+omit [HasExt.{u} (CategoryTheory.Sheaf (Opens.grothendieckTopology X) AddCommGrpCat.{u})] in
 attribute [local instance 2000]
   HomotopyCategory.Plus.instHasPointwiseRightDerivedFunctorQuasiIso in
 /-- **The positive-degree `Ext`-groups out of the free abelian sheaf on `Z` into the restriction
 of an injective abelian sheaf vanish**, when `Z` is quasi-compact and any two distinct points of
 `Z` have disjoint open neighbourhoods in `X`. -/
 theorem ext_eq_zero_of_injective_restriction
-    (I : Sheaf (Opens.grothendieckTopology X) AddCommGrpCat.{u}) [Injective I]
+    (I : CategoryTheory.Sheaf (Opens.grothendieckTopology X) AddCommGrpCat.{u}) [Injective I]
     (hZ : IsCompact Z)
     (hSep : ∀ x ∈ Z, ∀ y ∈ Z, x ≠ y →
       ∃ A B : Set X, IsOpen A ∧ IsOpen B ∧ x ∈ A ∧ y ∈ B ∧ Disjoint A B)
@@ -472,7 +472,7 @@ theorem ext_eq_zero_of_injective_restriction
       ((restrictionFunctor X Z).obj I) p) :
     y = 0 := by
   let : HasDerivedCategory.{u + 1}
-      (Sheaf (Opens.grothendieckTopology (TopCat.of Z)) AddCommGrpCat.{u}) :=
+      (CategoryTheory.Sheaf (Opens.grothendieckTopology (TopCat.of Z)) AddCommGrpCat.{u}) :=
     HasDerivedCategory.standard _
   let : HasDerivedCategory.{u + 1} AddCommGrpCat.{u} := HasDerivedCategory.standard _
   have hinj : Injective (C := TopCat.Sheaf AddCommGrpCat.{u} X) I := ‹Injective I›

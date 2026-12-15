@@ -94,45 +94,45 @@ themselves. The uses below name that one. -/
 
 /-- The fibre of a morphism locally of finite type is locally of finite type over the residue
 field of its base point. -/
-private theorem locallyOfFiniteType_fiberToSpecResidueField_of_locallyOfFiniteType
+private theorem _root_.Stacks.AlgebraicGeometry.locallyOfFiniteType_fiberToSpecResidueField_of_locallyOfFiniteType
     {X S : Scheme.{u}} (f : X ⟶ S) [LocallyOfFiniteType f] (s : S) :
     LocallyOfFiniteType (f.fiberToSpecResidueField s) :=
   locallyOfFiniteType_isStableUnderBaseChange.of_isPullback
     (IsPullback.of_hasPullback f (S.fromSpecResidueField s)) inferInstance
 
 /-- The fibre of a morphism locally of finite type is locally Noetherian. -/
-private theorem isLocallyNoetherian_fiber_of_locallyOfFiniteType' {X S : Scheme.{u}}
+private theorem _root_.Stacks.AlgebraicGeometry.isLocallyNoetherian_fiber_of_locallyOfFiniteType' {X S : Scheme.{u}}
     (f : X ⟶ S) [LocallyOfFiniteType f] (s : S) : IsLocallyNoetherian (f.fiber s) :=
-  have := locallyOfFiniteType_fiberToSpecResidueField_of_locallyOfFiniteType f s
+  have := Stacks.AlgebraicGeometry.locallyOfFiniteType_fiberToSpecResidueField_of_locallyOfFiniteType f s
   LocallyOfFiniteType.isLocallyNoetherian (f.fiberToSpecResidueField s)
 
 /-- The generic fibre of a dominant morphism locally of finite type between irreducible schemes
 has finite dimension: it is nonempty, irreducible and locally of finite type over the residue
 field at the generic point of the target, so its dimension is its local dimension at any
 point. -/
-public theorem exists_nat_topologicalKrullDim_fiber_genericPoint_eq {X S : Scheme.{u}}
+public theorem _root_.Stacks.AlgebraicGeometry.exists_nat_topologicalKrullDim_fiber_genericPoint_eq {X S : Scheme.{u}}
     (f : X ⟶ S) [IrreducibleSpace X] [IrreducibleSpace S] [IsDominant f]
     [LocallyOfFiniteType f] :
     ∃ d : ℕ, topologicalKrullDim (f.fiber (genericPoint S)) = (d : WithBot ℕ∞) := by
   have hirr : IrreducibleSpace (f.fiber (genericPoint S)) :=
-    apply_genericPoint_eq_genericPoint f ▸ irreducibleSpace_fiber_apply_genericPoint f
-  have := locallyOfFiniteType_fiberToSpecResidueField_of_locallyOfFiniteType f (genericPoint S)
+    Stacks.AlgebraicGeometry.apply_genericPoint_eq_genericPoint f ▸ Stacks.AlgebraicGeometry.irreducibleSpace_fiber_apply_genericPoint f
+  have := Stacks.AlgebraicGeometry.locallyOfFiniteType_fiberToSpecResidueField_of_locallyOfFiniteType f (genericPoint S)
   obtain ⟨p⟩ := hirr.toNonempty
-  obtain ⟨n, hn⟩ := exists_topologicalKrullDimAt_le
+  obtain ⟨n, hn⟩ := Stacks.AlgebraicGeometry.exists_topologicalKrullDimAt_le
     (f.fiber (genericPoint S)) (S.residueField (genericPoint S))
     (f.fiberToSpecResidueField (genericPoint S)) p
   have heq : topologicalKrullDim (f.fiber (genericPoint S))
-      = topologicalKrullDimAt (f.fiber (genericPoint S)) p :=
-    topologicalKrullDim_eq_topologicalKrullDimAt_of_irreducible
+      = Stacks.topologicalKrullDimAt (f.fiber (genericPoint S)) p :=
+    Stacks.AlgebraicGeometry.topologicalKrullDim_eq_topologicalKrullDimAt_of_irreducible
       (S.residueField (genericPoint S)) _ (f.fiberToSpecResidueField (genericPoint S)) p
   have hbot : topologicalKrullDim (f.fiber (genericPoint S)) ≠ ⊥ := by
-    rw [Ne, topologicalKrullDim_eq_bot_iff_isEmpty]
+    rw [Ne, Stacks.topologicalKrullDim_eq_bot_iff_isEmpty]
     exact fun h => h.elim p
   have htop : topologicalKrullDim (f.fiber (genericPoint S)) ≠ ⊤ := by
     rw [heq]
     intro h
     rw [h, top_le_iff] at hn
-    exact natCast_ne_top_withBot n hn
+    exact Stacks.natCast_ne_top_withBot n hn
   obtain ⟨a, ha⟩ := WithBot.ne_bot_iff_exists.mp hbot
   have ha' : a ≠ ⊤ := by
     rintro rfl
@@ -144,7 +144,7 @@ end AlgebraicGeometry
 
 namespace Stacks.Divisors
 
-open AlgebraicGeometry
+open _root_.AlgebraicGeometry
 
 /-- The local dimension of the scheme-theoretic fibre of the closed subscheme cut out by an
 ideal sheaf `I`, read inside the ambient fibre: at a point `w` of the subscheme lying over `t`
@@ -159,10 +159,10 @@ public theorem topologicalKrullDimAt_fiber_subscheme_eq {X S : Scheme.{u}} (f : 
       = topologicalKrullDimAt ↥(f.fiberι t ⁻¹' (I.support : Set X)) ⟨p, hmem⟩ := by
   subst ht
   rw [topologicalKrullDimAt_eq_of_homeomorph
-    (I.fiberHomeo f ((I.subschemeι ≫ f) w)) ((I.subschemeι ≫ f).asFiber w)]
+    ((AlgebraicGeometry.Scheme.IdealSheafData.fiberHomeo I f ((I.subschemeι ≫ f) w))) ((I.subschemeι ≫ f).asFiber w)]
   congr 1
   refine Subtype.ext ((f.fiberι ((I.subschemeι ≫ f) w)).isEmbedding.injective ?_)
-  rw [Scheme.IdealSheafData.fiberHomeo_apply, Scheme.Hom.fiberι_fiberMap,
+  rw [AlgebraicGeometry.Scheme.IdealSheafData.fiberHomeo_apply, AlgebraicGeometry.Scheme.Hom.fiberι_fiberMap,
     Scheme.Hom.fiberι_asFiber, hp]
 
 /-- **Stacks 053R, the Noetherian case.** Let `f : X ⟶ S` be a dominant morphism locally of
@@ -187,8 +187,8 @@ public theorem fiber_support_eq_union_irreducibleComponents {X S : Scheme.{u}} (
       ⋃₀ {C : Set (f.fiber s) | C ∈ irreducibleComponents (f.fiber s) ∧
         C ⊆ (f.fiberι s) ⁻¹' (I.support : Set X)} := by
   have hgen : ∀ y ∈ (I.support : Set X), f y ≠ genericPoint S :=
-    (I.isEmpty_fiber_comp_iff f (genericPoint S)).mp hgeneric
-  obtain ⟨d, hd⟩ := exists_nat_topologicalKrullDim_fiber_genericPoint_eq f
+    ((AlgebraicGeometry.Scheme.IdealSheafData.isEmpty_fiber_comp_iff I f (genericPoint S))).mp hgeneric
+  obtain ⟨d, hd⟩ := AlgebraicGeometry.exists_nat_topologicalKrullDim_fiber_genericPoint_eq f
   have hWclosed : IsClosed (f.fiberι s ⁻¹' (I.support : Set X)) :=
     I.isClosed_supportSet.preimage (f.fiberι s).continuous
   refine Set.eq_sUnion_irreducibleComponents_of_forall _ fun y hy => ?_
@@ -197,11 +197,11 @@ public theorem fiber_support_eq_union_irreducibleComponents {X S : Scheme.{u}} (
   have hmaxfib : ∀ q : f.fiber s, q ⤳ ξ → q = ξ := by
     intro z hz
     by_contra hzx
-    have := isLocallyNoetherian_fiber_of_locallyOfFiniteType' f s
+    have := AlgebraicGeometry.isLocallyNoetherian_fiber_of_locallyOfFiniteType' f s
     obtain ⟨N, hNopen, hξN, hNnoeth⟩ :=
-      isLocallyNoetherianSpace_of_isLocallyNoetherian (f.fiber s) ξ
+      AlgebraicGeometry.isLocallyNoetherianSpace_of_isLocallyNoetherian (f.fiber s) ξ
     have hdimξ : topologicalKrullDimAt (f.fiber s) ξ ≤ (d : WithBot ℕ∞) :=
-      le_of_eq ((topologicalKrullDimAt_fiber_eq_of_le f s hdim ξ).trans hd)
+      le_of_eq ((AlgebraicGeometry.topologicalKrullDimAt_fiber_eq_of_le f s hdim ξ).trans hd)
     obtain ⟨k, hkd, hkdim⟩ :=
       exists_le_topologicalKrullDimAt_of_specializes hWclosed hξW hξmax hz hzx hNopen hξN hdimξ
     -- Transport the bound to the fibre of the closed subscheme.
@@ -222,7 +222,7 @@ public theorem fiber_support_eq_union_irreducibleComponents {X S : Scheme.{u}} (
       (by rw [hw, hw']; exact hξ'x)
     have hw'dim : topologicalKrullDimAt ((I.subschemeι ≫ f).fiber ((I.subschemeι ≫ f) w'))
         ((I.subschemeι ≫ f).asFiber w') ≤ (k : WithBot ℕ∞) :=
-      hsp.mem_open (isOpen_setOf_fiberDimensionAt_le (I.subschemeι ≫ f) k) hwdim
+      hsp.mem_open (AlgebraicGeometry.isOpen_setOf_fiberDimensionAt_le (I.subschemeι ≫ f) k) hwdim
     -- At `ξ'` the local dimension of the fibre of the subscheme is that of the ambient fibre.
     have hfibξ' : f.fiberι (f ξ') (f.asFiber ξ') = ξ' := f.fiberι_asFiber ξ'
     have hmemW' : f.asFiber ξ' ∈ f.fiberι (f ξ') ⁻¹' (I.support : Set X) := by
@@ -235,9 +235,9 @@ public theorem fiber_support_eq_union_irreducibleComponents {X S : Scheme.{u}} (
         ((f.range_fiberι (f ξ')).le ⟨q, rfl⟩) ?_
       have hmap := hq.map (f.fiberι (f ξ')).continuous
       rwa [hfibξ'] at hmap
-    have := isLocallyNoetherian_fiber_of_locallyOfFiniteType' f (f ξ')
+    have := AlgebraicGeometry.isLocallyNoetherian_fiber_of_locallyOfFiniteType' f (f ξ')
     obtain ⟨N', hN'open, hξ'N', hN'noeth⟩ :=
-      isLocallyNoetherianSpace_of_isLocallyNoetherian (f.fiber (f ξ')) (f.asFiber ξ')
+      AlgebraicGeometry.isLocallyNoetherianSpace_of_isLocallyNoetherian (f.fiber (f ξ')) (f.asFiber ξ')
     have hW'closed : IsClosed (f.fiberι (f ξ') ⁻¹' (I.support : Set X)) :=
       I.isClosed_supportSet.preimage (f.fiberι (f ξ')).continuous
     have hlower : (d : WithBot ℕ∞) ≤
@@ -245,7 +245,7 @@ public theorem fiber_support_eq_union_irreducibleComponents {X S : Scheme.{u}} (
           ⟨f.asFiber ξ', hmemW'⟩ := by
       rw [topologicalKrullDimAt_subtype_eq_of_isMax hmaxξ' hN'open hξ'N' hW'closed hmemW',
         ← hd]
-      exact topologicalKrullDim_fiber_genericPoint_le f ξ'
+      exact AlgebraicGeometry.topologicalKrullDim_fiber_genericPoint_le f ξ'
     rw [topologicalKrullDimAt_fiber_subscheme_eq f I w'
       (show (I.subschemeι ≫ f) w' = f ξ' by rw [Scheme.Hom.comp_apply, hw'])
       (f.asFiber ξ') (hfibξ'.trans hw'.symm) hmemW'] at hw'dim

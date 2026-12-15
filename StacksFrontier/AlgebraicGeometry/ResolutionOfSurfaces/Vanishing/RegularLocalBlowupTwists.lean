@@ -137,7 +137,7 @@ the library and are re-enabled here by `attribute [local instance]`.
 @[expose] public noncomputable section
 
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits MonoidalCategory Opposite
-open AlgebraicGeometry.ProjectiveSpectrum.Proj (twistingSheaf twistSheafOfModules)
+open _root_.Stacks.AlgebraicGeometry.ProjectiveSpectrum.Proj (twistingSheaf twistSheafOfModules)
 open Stacks.AlgebraicGeometry.ProjTwistFunctor (twistFunctor)
 open Stacks.ProjectiveCohomology (polyGrading isZero_Hgroup_proj_of_lt)
 
@@ -177,22 +177,22 @@ instances. -/
 theorem isZero_rightDerivedPlus_one_of_epi_of_isColimit_cofan {X : Scheme.{u}}
     [CompactSpace (X : Type u)] [QuasiSeparatedSpace (X : Type u)] {J : Type u}
     {N : X.Modules} (c : Cofan fun _ : J => N) (hc : IsColimit c) (hNqc : N.IsQuasicoherent)
-    (hN : IsZero (((Stacks.Cohomology.AffineBase.moduleGlobalSections X).rightDerivedPlus 1).obj
+    (hN : IsZero (((CategoryTheory.Functor.rightDerivedPlus (Stacks.Cohomology.AffineBase.moduleGlobalSections X) 1)).obj
       N))
     (F : X.Modules) [F.IsQuasicoherent] (π : c.pt ⟶ F) (hπ : Epi π)
     (h₂ : ∀ G : X.Modules, G.IsQuasicoherent →
-      IsZero (((Stacks.Cohomology.AffineBase.moduleGlobalSections X).rightDerivedPlus 2).obj G)) :
-    IsZero (((Stacks.Cohomology.AffineBase.moduleGlobalSections X).rightDerivedPlus 1).obj F) := by
+      IsZero (((CategoryTheory.Functor.rightDerivedPlus (Stacks.Cohomology.AffineBase.moduleGlobalSections X) 2)).obj G)) :
+    IsZero (((CategoryTheory.Functor.rightDerivedPlus (Stacks.Cohomology.AffineBase.moduleGlobalSections X) 1)).obj F) := by
   have := hπ
   have hpt : c.pt.IsQuasicoherent :=
     Stacks.AlgebraicGeometry.QuasicoherentColimits.isQuasicoherent_of_isColimit
       (D := Discrete.functor fun _ : J => N) (fun _ => hNqc) hc
   have e : (Stacks.Cohomology.AffineBase.moduleGlobalSections X).rightDerived 1 ≅
-      (Stacks.Cohomology.AffineBase.moduleGlobalSections X).rightDerivedPlus ((1 : ℕ) : ℤ) :=
+      (CategoryTheory.Functor.rightDerivedPlus (Stacks.Cohomology.AffineBase.moduleGlobalSections X) ((1 : ℕ) : ℤ)) :=
     Stacks.DerivedIndexing.rightDerivedIso
       (Stacks.Cohomology.AffineBase.moduleGlobalSections X) 1
   have hmid : IsZero
-      (((Stacks.Cohomology.AffineBase.moduleGlobalSections X).rightDerivedPlus 1).obj c.pt) :=
+      (((CategoryTheory.Functor.rightDerivedPlus (Stacks.Cohomology.AffineBase.moduleGlobalSections X) 1)).obj c.pt) :=
     IsZero.of_iso
       (Stacks.AlgebraicGeometry.TopDegreeBaseChange.isZero_rightDerived_of_isColimit_cofan X 1 c hc
         (IsZero.of_iso hN (e.app N))) (e.app c.pt).symm
@@ -213,7 +213,7 @@ variable {A : Type u} [CommRing A] [IsNoetherianRing A] {I : Ideal A}
 /-- `H^p(X, ℱ) = 0` iff the `p`-th right derived functor of global sections vanishes on `ℱ`. -/
 private theorem isZero_rightDerivedPlus_iff_isZero_hgroup {X : Scheme.{u}} (p : ℕ)
     (G : X.Modules) :
-    IsZero (((Stacks.Cohomology.AffineBase.moduleGlobalSections X).rightDerivedPlus p).obj G) ↔
+    IsZero (((CategoryTheory.Functor.rightDerivedPlus (Stacks.Cohomology.AffineBase.moduleGlobalSections X) p)).obj G) ↔
       IsZero (Hgroup X.ringCatSheaf ⊤ p G) :=
   (Stacks.DerivedIndexing.isZero_rightDerivedPlus_obj_iff _
     (rfl : ((p : ℕ) : ℤ) = ((p : ℕ) : ℕ)) _).trans
@@ -240,7 +240,7 @@ theorem isZero_hgroup_one_twistingSheaf_of_two_generators
   have : Epi (projSpaceQuotientMap x hx hspan) := epi_projSpaceQuotientMap x hx hspan
   have hse : (ShortComplex.mk (kernel.ι (projSpaceQuotientMap x hx hspan))
       (projSpaceQuotientMap x hx hspan) (kernel.condition _)).ShortExact :=
-    ShortComplex.shortExact_mk_kernel_ι _
+    CategoryTheory.ShortComplex.shortExact_mk_kernel_ι _
   have hseT :=
     Stacks.AlgebraicGeometry.TwistFlatness.shortExact_map_twistFunctor_of_adjoin_degree_one
       (polyGrading A 1)
@@ -258,7 +258,7 @@ theorem isZero_hgroup_one_twistingSheaf_of_two_generators
         twistingSheaf (polyGrading A 1) n := λ_ (twistingSheaf (polyGrading A 1) n)
     exact h'.of_iso ((Hfunctor (AlgebraicGeometry.Proj (polyGrading A 1)).ringCatSheaf ⊤ 1).mapIso
       e)
-  · have : _root_.SheafOfModules.IsCoherent (kernel (projSpaceQuotientMap x hx hspan)) :=
+  · have : Root.SheafOfModules.IsCoherent (kernel (projSpaceQuotientMap x hx hspan)) :=
       isCoherent_kernel_projSpaceQuotientMap x hx hspan
     have hq : (kernel (projSpaceQuotientMap x hx hspan)).IsQuasicoherent :=
       isQuasicoherent_of_isCoherent _
@@ -291,8 +291,8 @@ theorem isZero_hgroup_of_two_le_of_two_generators
 private theorem isZero_rightDerivedPlus_two_blowUpSpec {A : Type u} [CommRing A] {I : Ideal A}
     (x : Fin 2 → A) (hx : ∀ j, x j ∈ I) (hspan : I = Ideal.span (Set.range x))
     (G : (blowUpSpec I).Modules) (hG : G.IsQuasicoherent) :
-    IsZero (((Stacks.Cohomology.AffineBase.moduleGlobalSections (blowUpSpec I)).rightDerivedPlus
-      2).obj G) :=
+    IsZero (((CategoryTheory.Functor.rightDerivedPlus (Stacks.Cohomology.AffineBase.moduleGlobalSections (blowUpSpec I))
+      2)).obj G) :=
   have := hG
   (isZero_rightDerivedPlus_iff_isZero_hgroup 2 G).2
     (isZero_hgroup_of_two_le_of_two_generators x hx hspan G 2 le_rfl)

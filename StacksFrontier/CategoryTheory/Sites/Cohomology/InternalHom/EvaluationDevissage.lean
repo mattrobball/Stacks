@@ -44,9 +44,10 @@ the variable `P`:
 * [Stacks Project, Lemma 36.10.12 (Tag 08JJ)](https://stacks.math.columbia.edu/tag/08JJ)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
@@ -147,3 +148,4 @@ theorem evaluationMap_single_quasiIso_of_isFiniteFreeSummand (k : ℤ)
 end AlgebraicGeometry.RingedSite
 
 end
+end Stacks

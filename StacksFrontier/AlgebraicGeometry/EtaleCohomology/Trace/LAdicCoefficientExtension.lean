@@ -29,26 +29,26 @@ coefficients of the Artin–Schreier sheaves `L_ψ`), `O_λ` is finite over `ℤ
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits AlgebraicGeometry AlgebraicGeometry.SmallEtale
+open CategoryTheory CategoryTheory.Limits AlgebraicGeometry _root_.Stacks.AlgebraicGeometry.SmallEtale
 
 universe u
 
 namespace Stacks.EtaleCohomology
 
-variable (B : BigEtaleSite.{u}) (X : B.Scheme) (ℓ : ℕ)
+variable (B : AlgebraicGeometry.BigEtaleSite.{u}) (X : B.Scheme) (ℓ : ℕ)
 
 variable [∀ (n : ℕ) (S T : B.Scheme) (f : T ⟶ S),
   ((AlgebraicGeometry.smallEtaleBaseChange B f).sheafPushforwardContinuous
     (ModuleCat.{u + 1} (ZMod (ℓ ^ (n + 1))))
-    (SmallEtale.topology B S.obj S.property)
-    (SmallEtale.topology B T.obj T.property)).IsRightAdjoint]
-variable [∀ (n : ℕ) (T : B.Scheme) (V : SmallEtale B T.obj T.property),
-  HasWeakSheafify ((SmallEtale.topology B T.obj T.property).over V)
+    (topology B S.obj S.property)
+    (topology B T.obj T.property)).IsRightAdjoint]
+variable [∀ (n : ℕ) (T : B.Scheme) (V : AlgebraicGeometry.SmallEtale B T.obj T.property),
+  HasWeakSheafify ((topology B T.obj T.property).over V)
     (ModuleCat.{u + 1} (ZMod (ℓ ^ (n + 1))))]
 variable [∀ n : ℕ, HasWeakSheafify
-  (SmallEtale.topology B X.obj X.property)
+  (topology B X.obj X.property)
   (ModuleCat.{u + 1} (ZMod (ℓ ^ (n + 1))))]
-variable [IsNoetherian X.obj] [Fact ℓ.Prime]
+variable [AlgebraicGeometry.IsNoetherian X.obj] [Fact ℓ.Prime]
 
 variable {B X ℓ}
 
@@ -207,20 +207,20 @@ public theorem LAdicSheaf.eq_scalarRingHom (F : LAdicSheaf B X ℓ) (φ : ℤ_[�
 
 /-- The map of level-`n` stalks induced by a morphism depends only on its level-`n` component. -/
 public theorem finiteLevelStalkMap_congr {F G : LAdicSheaf B X ℓ} {φ ψ : F ⟶ G}
-    (s : GeometricPoint X.obj) (n : ℕ) (h : φ.app n = ψ.app n) :
+    (s : AlgebraicGeometry.GeometricPoint X.obj) (n : ℕ) (h : φ.app n = ψ.app n) :
     finiteLevelStalkMap φ s n = finiteLevelStalkMap ψ s n := by
   unfold finiteLevelStalkMap
   rw [h]
 
 /-- The map of finite-level stalks as an additive map of morphism groups. -/
-public def finiteLevelStalkMapAddHom (F G : LAdicSheaf B X ℓ) (s : GeometricPoint X.obj) (n : ℕ) :
+public def finiteLevelStalkMapAddHom (F G : LAdicSheaf B X ℓ) (s : AlgebraicGeometry.GeometricPoint X.obj) (n : ℕ) :
     (F ⟶ G) →+ (finiteLevelStalk B X ℓ F s n ⟶ finiteLevelStalk B X ℓ G s n) where
   toFun φ := finiteLevelStalkMap φ s n
   map_zero' := finiteLevelStalkMap_zero F G s n
   map_add' φ ψ := finiteLevelStalkMap_add φ ψ s n
 
 /-- **Multiplication by `c ∈ ℤ_ℓ` acts on the ℓ-adic stalk as the scalar `c`.** -/
-public theorem LAdicSheaf.stalkMap_scalarEnd (F : LAdicSheaf B X ℓ) (s : GeometricPoint X.obj)
+public theorem LAdicSheaf.stalkMap_scalarEnd (F : LAdicSheaf B X ℓ) (s : AlgebraicGeometry.GeometricPoint X.obj)
     (c : ℤ_[ℓ]) (v : LAdicSheaf.stalk B X ℓ F s) :
     LAdicSheaf.stalkMap (LAdicSheaf.scalarEnd F c) s v = c • v := by
   apply Subtype.ext
@@ -244,7 +244,7 @@ section CompactSupport
 
 variable {k : Type u} [Field k] [Fintype k] (f : X.obj ⟶ Spec (.of k))
   [LocallyOfFiniteType f] [QuasiCompact f] [IsSeparated f]
-  (j : CompactificationOf (Over.mk f)) (kbar : Type u) [Field kbar] [Algebra k kbar]
+  (j : AlgebraicGeometry.CompactificationOf (Over.mk f)) (kbar : Type u) [Field kbar] [Algebra k kbar]
 
 /-- On the level-`n` sheaf, multiplication by `c` is multiplication by the residue of `c` modulo
 `ℓⁿ⁺¹`. -/
@@ -321,18 +321,18 @@ public theorem act_algebraMap (c : ℤ_[ℓ]) :
     (RingHom.congr_fun (LAdicSheaf.eq_scalarRingHom F.toLAdicSheaf (F.act.comp (algebraMap _ _))) c)
 
 /-- The `O`-module structure on the ℓ-adic stalk, through the action of `O` on the sheaf. -/
-public instance stalkModule (s : GeometricPoint X.obj) :
+public instance stalkModule (s : AlgebraicGeometry.GeometricPoint X.obj) :
     Module O (LAdicSheaf.stalk B X ℓ F.toLAdicSheaf s) :=
   Module.compHom _ ((LAdicSheaf.stalkEndRingHom F.toLAdicSheaf s).comp F.act)
 
 /-- `o ∈ O` acts on the stalk of an `O`-sheaf as the stalk map of its action on the sheaf. -/
-public theorem smul_stalk_def (s : GeometricPoint X.obj) (o : O)
+public theorem smul_stalk_def (s : AlgebraicGeometry.GeometricPoint X.obj) (o : O)
     (v : LAdicSheaf.stalk B X ℓ F.toLAdicSheaf s) :
     o • v = LAdicSheaf.stalkMap (F.act o).asHom s v :=
   rfl
 
 /-- The `O`-module structure on the stalk of an `O`-sheaf extends its `ℤ_ℓ`-module structure. -/
-public instance stalk_isScalarTower (s : GeometricPoint X.obj) :
+public instance stalk_isScalarTower (s : AlgebraicGeometry.GeometricPoint X.obj) :
     IsScalarTower ℤ_[ℓ] O (LAdicSheaf.stalk B X ℓ F.toLAdicSheaf s) where
   smul_assoc c o v := by
     rw [smul_stalk_def, smul_stalk_def, Algebra.smul_def, map_mul, End.mul_asHom, act_algebraMap]
@@ -340,7 +340,7 @@ public instance stalk_isScalarTower (s : GeometricPoint X.obj) :
 
 /-- **The action of an endomorphism of the geometric point (e.g. the geometric Frobenius) on the
 stalk of an `O`-sheaf is `O`-linear.** -/
-public def stalkEnd {s : GeometricPoint X.obj} (a : GeometricPoint.Hom s s) :
+public def stalkEnd {s : AlgebraicGeometry.GeometricPoint X.obj} (a : AlgebraicGeometry.GeometricPoint.Hom s s) :
     LAdicSheaf.stalk B X ℓ F.toLAdicSheaf s →ₗ[O] LAdicSheaf.stalk B X ℓ F.toLAdicSheaf s where
   toFun := LAdicSheaf.stalkEnd B X ℓ F.toLAdicSheaf a
   map_add' := map_add _
@@ -350,7 +350,7 @@ public def stalkEnd {s : GeometricPoint X.obj} (a : GeometricPoint.Hom s s) :
 
 /-- Restricted to `ℤ_ℓ`, the `O`-linear action of an endomorphism of the geometric point on the
 stalk is its `ℤ_ℓ`-linear action. -/
-public theorem stalkEnd_restrictScalars {s : GeometricPoint X.obj} (a : GeometricPoint.Hom s s) :
+public theorem stalkEnd_restrictScalars {s : AlgebraicGeometry.GeometricPoint X.obj} (a : AlgebraicGeometry.GeometricPoint.Hom s s) :
     (F.stalkEnd a).restrictScalars ℤ_[ℓ] = LAdicSheaf.stalkEnd B X ℓ F.toLAdicSheaf a :=
   rfl
 
@@ -358,7 +358,7 @@ section CompactSupport
 
 variable {k : Type u} [Field k] [Fintype k] (f : X.obj ⟶ Spec (.of k))
   [LocallyOfFiniteType f] [QuasiCompact f] [IsSeparated f]
-  (j : CompactificationOf (Over.mk f)) (kbar : Type u) [Field kbar] [Algebra k kbar]
+  (j : AlgebraicGeometry.CompactificationOf (Over.mk f)) (kbar : Type u) [Field kbar] [Algebra k kbar]
 
 /-- The `O`-module structure on `Hⁱ_c(X_k̄, F)`, through the action of `O` on the sheaf. -/
 public instance compactlySupportedCohomologyModule (i : ℤ) :

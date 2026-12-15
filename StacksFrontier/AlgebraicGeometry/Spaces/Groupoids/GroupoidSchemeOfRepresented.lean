@@ -49,9 +49,10 @@ for hold by construction.
 * [Stacks Project, Tag 0DUM](https://stacks.math.columbia.edu/tag/0DUM)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe w v u
 
@@ -166,8 +167,9 @@ end Deformation.GroupoidObject
 /-! ### The groupoid object of a represented groupoid -/
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
   {U R : BigFppfOver B S hS} (s t : R ⟶ U)
   (c : Deformation.composableArrows (yoneda.obj U) (yoneda.obj R)
     (yoneda.map s) (yoneda.map t) ⟶ yoneda.obj R)
@@ -512,3 +514,4 @@ theorem representedGroupoidScheme_target :
 end AlgebraicGeometry.Space
 
 end
+end Stacks

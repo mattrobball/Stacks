@@ -53,11 +53,12 @@ self-extensions.
 * [Stacks Project, Tag 0D6D](https://stacks.math.columbia.edu/tag/0D6D)
 -/
 
+namespace Stacks
 attribute [local instance 10000] AlgebraicGeometry.Space.modules_abelian
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u v₁ u₁ v₂ u₂
 
@@ -88,7 +89,7 @@ inverse image along the inverse isomorphism, and the unit and the counit are the
 of the two composites with the inverse images along the identities, followed by the unit
 laws. -/
 def pullEquivalence {a b : A} (φ : a ≅ b) : D b ≌ D a :=
-  Equivalence.mk (P.pull φ.hom) (P.pull φ.inv)
+  CategoryTheory.Equivalence.mk (P.pull φ.hom) (P.pull φ.inv)
     ((P.idIso b).symm ≪≫ P.triangle φ.inv_hom_id)
     ((P.triangle φ.hom_inv_id).symm ≪≫ P.idIso a)
 
@@ -103,8 +104,9 @@ end PullbackData
 end CategoryTheory
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-- The derived pullback along a morphism of algebraic spaces commutes with the shift
 (Stacks 06YY). -/
@@ -126,7 +128,7 @@ theorem subsingleton_hom_shift_pull_of_iso {Z W : AlgebraicSpaces B S hS} (φ : 
   have : ((smallEtaleDerivedPullbackData B S hS).pullEquivalence φ).functor.CommShift ℤ :=
     smallEtaleDerivedPullbackData_pull_commShift φ.hom
   ((smallEtaleDerivedPullbackData B S hS).pullEquivalence φ).fullyFaithfulFunctor
-    |>.subsingleton_hom_shift M i h
+    |>(CategoryTheory.Functor.FullyFaithful.subsingleton_hom_shift (hF := ·) M i h)
 
 variable {X Y : AlgebraicSpaces B S hS}
 
@@ -162,7 +164,7 @@ theorem of_isPullback (h : HasNoNegativeFieldFibreExt f E) {T₀ : SchemesOver Y
     AlgebraicSpaces.isPullback_fiberProduct B S hS f T₀.hom
   let φ : Z ≅ baseChangeSpace f T₀ := hpb.isoIsPullback _ _ hT
   have hφ : φ.hom ≫ baseChangeProjection f T₀ = p := hpb.isoIsPullback_hom_fst _ _ hT
-  exact subsingleton_hom_shift_of_iso
+  exact CategoryTheory.subsingleton_hom_shift_of_iso
     (((smallEtaleDerivedPullbackData B S hS).triangle hφ).app E).symm i
     (subsingleton_hom_shift_pull_of_iso φ _ i (h T₀ hT₀ i hi))
 
@@ -183,7 +185,7 @@ theorem baseChange (h : HasNoNegativeFieldFibreExt f E) (V : Over Y) :
       (baseChangeInclusion (overInclusion f V) T₀) f T₁.hom :=
     (AlgebraicSpaces.isPullback_fiberProduct B S hS (overInclusion f V) T₀.hom).paste_horiz
       (AlgebraicSpaces.isPullback_fiberProduct B S hS f V.hom)
-  exact subsingleton_hom_shift_of_iso
+  exact CategoryTheory.subsingleton_hom_shift_of_iso
     (((smallEtaleDerivedPullbackData B S hS).compIso
       (baseChangeProjection (overInclusion f V) T₀) (overProjection f V)).app E) i
     (h.of_isPullback (T₀ := T₁) hT₀ hpb i hi)
@@ -203,3 +205,5 @@ theorem ComplexesSituation.hasNoNegativeFibreExt_of_hasNoNegativeFieldFibreExt
     hT₀ (isPullback_baseChangeMap D.f y) i hi
 
 end AlgebraicGeometry.Space
+end
+end Stacks

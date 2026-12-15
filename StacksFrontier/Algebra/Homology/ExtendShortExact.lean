@@ -36,11 +36,13 @@ isomorphism. In a degree in no image all three terms are zero objects, which giv
 first map, `Epi` of the second and exactness at once.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
 open CategoryTheory Category Limits
 
 namespace HomologicalComplex
+open scoped _root_.HomologicalComplex
 
 universe v u
 
@@ -50,24 +52,24 @@ variable {ι ι' : Type*} {c : ComplexShape ι} {c' : ComplexShape ι'}
 /-- The extensions along `e` of the two maps of a short complex of homological complexes still
 compose to zero. -/
 theorem extendMap_comp_extendMap (S : ShortComplex (HomologicalComplex C c)) :
-    extendMap S.f e ≫ extendMap S.g e = 0 := by
-  rw [← extendMap_comp, S.zero, extendMap_zero]
+    _root_.HomologicalComplex.extendMap S.f e ≫ _root_.HomologicalComplex.extendMap S.g e = 0 := by
+  rw [← _root_.HomologicalComplex.extendMap_comp, S.zero, _root_.HomologicalComplex.extendMap_zero]
 
 /-- **Extending along an embedding of complex shapes preserves short exactness.** If `S` is a
 short exact sequence of homological complexes over `c`, then the sequence of extensions along
 `e : c.Embedding c'` is a short exact sequence of homological complexes over `c'`. -/
 theorem shortExact_extend (S : ShortComplex (HomologicalComplex C c)) (hS : S.ShortExact) :
-    (ShortComplex.mk (extendMap S.f e) (extendMap S.g e)
+    (ShortComplex.mk (_root_.HomologicalComplex.extendMap S.f e) (_root_.HomologicalComplex.extendMap S.g e)
       (extendMap_comp_extendMap e S)).ShortExact := by
-  apply shortExact_of_degreewise_shortExact
+  apply _root_.HomologicalComplex.shortExact_of_degreewise_shortExact
   intro n
   by_cases hn : ∃ i, e.f i = n
   · obtain ⟨i, hi⟩ := hn
     refine ShortComplex.shortExact_of_iso (ShortComplex.isoMk
       (S.X₁.extendXIso e hi).symm (S.X₂.extendXIso e hi).symm (S.X₃.extendXIso e hi).symm
-      ?_ ?_) ((shortExact_iff_degreewise_shortExact S).1 hS i)
-    · simp [extendMap_f S.f e hi]
-    · simp [extendMap_f S.g e hi]
+      ?_ ?_) ((_root_.HomologicalComplex.shortExact_iff_degreewise_shortExact S).1 hS i)
+    · simp [_root_.HomologicalComplex.extendMap_f S.f e hi]
+    · simp [_root_.HomologicalComplex.extendMap_f S.g e hi]
   · have hn' : ∀ i, e.f i ≠ n := fun i hi => hn ⟨i, hi⟩
     exact
       { mono_f := (S.X₁.isZero_extend_X e n hn').mono _
@@ -77,3 +79,4 @@ theorem shortExact_extend (S : ShortComplex (HomologicalComplex C c)) (hS : S.Sh
 end HomologicalComplex
 
 end
+end Stacks

@@ -500,7 +500,7 @@ instance isQuasicoherent_sheaf : T.sheaf.IsQuasicoherent :=
 `Γ(Y, U)`-module. -/
 theorem isCoherent_sheaf [IsLocallyNoetherian Y]
     (hT : ∀ U : Y.affineOpens, Module.Finite Γ(Y, U) (T.obj U)) :
-    _root_.SheafOfModules.IsCoherent T.sheaf :=
+    Root.SheafOfModules.IsCoherent T.sheaf :=
   Stacks.SheafOfModules.isCoherent_gluedModules_ofModules
     (U := fun i : Y.affineOpens => (i : Y.Opens)) (iSup_affineOpens_eq_top Y) T.chart _ _ _
     (fun i => isQuasicoherent_restrict_chartSheaf i (T.obj i))

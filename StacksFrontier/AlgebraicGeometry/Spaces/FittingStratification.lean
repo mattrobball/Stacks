@@ -62,15 +62,17 @@ about them as `AlgebraicGeometry.Space.iInf_fittingClosedSubspace_eq_sheafify_bo
 * [Stacks Project, Tag 07ZA](https://stacks.math.columbia.edu/tag/07ZA)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory Opposite
+open _root_.CategoryTheory Opposite
 
 universe u m
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
     {F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} {hF : IsAlgebraicSpace B S hS F}
 
 /-! ### The chain of Fitting ideal sheaves -/
@@ -110,7 +112,7 @@ theorem monotone_fittingIdeal (G : Modules.{u, m} B S hS F hF) :
 sections of the Fitting ideal sheaf are all of `𝒪_F`. -/
 theorem fittingIdeal_obj_eq_top_of_fittingIdealOnChart_eq_top
     (G : Modules.{u, m} B S hS F hF) (r : ℕ) (U : SmallEtale B S hS F)
-    (hU : IsAffine ((SmallEtale.toOver B S hS F ⋙ BigFppfOver.toScheme B S hS).obj U))
+    (hU : AlgebraicGeometry.IsAffine ((SmallEtale.toOver B S hS F ⋙ BigFppfOver.toScheme B S hS).obj U))
     [Module.Finite (chartRing B S hS F hF U) (G.val.obj (op U))]
     (h : fittingIdealOnChart B S hS F hF G r U = ⊤) :
     (fittingIdeal B S hS F hF G r).obj (op U) = ⊤ :=
@@ -124,7 +126,7 @@ This is the chartwise computation `fittingIdeal_basic_properties` of Stacks 07ZA
 to the Fitting ideal sheaf. -/
 theorem fittingIdeal_obj_eq_top_of_span_eq_top
     (G : Modules.{u, m} B S hS F hF) {r : ℕ} (U : SmallEtale B S hS F)
-    (hU : IsAffine ((SmallEtale.toOver B S hS F ⋙ BigFppfOver.toScheme B S hS).obj U))
+    (hU : AlgebraicGeometry.IsAffine ((SmallEtale.toOver B S hS F ⋙ BigFppfOver.toScheme B S hS).obj U))
     (s : Fin r → G.val.obj (op U))
     (hs : Submodule.span (chartRing B S hS F hF U) (Set.range s) = ⊤) :
     (fittingIdeal B S hS F hF G r).obj (op U) = ⊤ := by
@@ -161,7 +163,7 @@ variable (B S hS) in
 elements lies in the `r`-th Fitting unit locus, hence outside the `r`-th Fitting zero locus. -/
 theorem mem_idealUnitLocus_fittingIdeal_of_span_eq_top (X : AlgebraicSpaces B S hS)
     (G : Modules.{u, m} B S hS X.obj X.property) {r : ℕ} (U : SmallEtale B S hS X.obj)
-    (hU : IsAffine ((SmallEtale.toOver B S hS X.obj ⋙ BigFppfOver.toScheme B S hS).obj U))
+    (hU : AlgebraicGeometry.IsAffine ((SmallEtale.toOver B S hS X.obj ⋙ BigFppfOver.toScheme B S hS).obj U))
     (s : Fin r → G.val.obj (op U))
     (hs : Submodule.span (chartRing B S hS X.obj X.property U) (Set.range s) = ⊤)
     {x : points B S hS X.obj}
@@ -185,7 +187,7 @@ theorem iInter_idealZeroLocus_fittingIdeal_eq_empty (X : AlgebraicSpaces B S hS)
     (G : Modules.{u, m} B S hS X.obj X.property)
     (hgen : ∀ x : points B S hS X.obj, ∃ (r : ℕ) (U : SmallEtale B S hS X.obj)
       (s : Fin r → G.val.obj (op U)),
-      IsAffine ((SmallEtale.toOver B S hS X.obj ⋙ BigFppfOver.toScheme B S hS).obj U) ∧
+      AlgebraicGeometry.IsAffine ((SmallEtale.toOver B S hS X.obj ⋙ BigFppfOver.toScheme B S hS).obj U) ∧
         Submodule.span (chartRing B S hS X.obj X.property U) (Set.range s) = ⊤ ∧
         x ∈ Set.range (pointsMap B S hS
           (yoneda.obj ((SmallEtale.toOver B S hS X.obj).obj U)) U.obj.hom)) :
@@ -198,3 +200,4 @@ theorem iInter_idealZeroLocus_fittingIdeal_eq_empty (X : AlgebraicSpaces B S hS)
 end AlgebraicGeometry.Space
 
 end
+end Stacks

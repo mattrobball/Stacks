@@ -75,7 +75,7 @@ theorem exists_rep_smallEtaleLanAb (F : Sheaf (smallEtaleTopology Y) Ab.{u + 1})
     ∃ (W : Y.Etale) (k : U ⟶ (smallEtaleBaseChange f).obj W) (s : ToType (F.obj.obj (op W))),
       (smallEtaleLanAb f F).map k.op
         (((smallEtaleBaseChange f).op.lanUnit.app F.obj).app (op W) s) = t := by
-  have : PreservesFilteredColimitsOfSize.{u, u + 1} (forget AddCommGrpCat.{u + 1}) :=
+  have : PreservesFilteredColimitsOfSize.{u, u + 1} (CategoryTheory.forget AddCommGrpCat.{u + 1}) :=
     preservesFilteredColimitsOfSize_of_univLE.{u + 1, u + 1, u, u + 1} _
   have hcolim := Functor.isPointwiseLeftKanExtensionOfIsLeftKanExtension
       ((smallEtaleBaseChange f).op.lan.obj F.obj)
@@ -92,7 +92,7 @@ theorem exists_eq_zero_of_smallEtaleLanAb_eq_zero (F : Sheaf (smallEtaleTopology
       (((smallEtaleBaseChange f).op.lanUnit.app F.obj).app (op W) h) = 0) :
     ∃ (W' : Y.Etale) (q : W' ⟶ W) (k' : U ⟶ (smallEtaleBaseChange f).obj W'),
       k' ≫ (smallEtaleBaseChange f).map q = k ∧ F.obj.map q.op h = 0 := by
-  have : PreservesFilteredColimitsOfSize.{u, u + 1} (forget AddCommGrpCat.{u + 1}) :=
+  have : PreservesFilteredColimitsOfSize.{u, u + 1} (CategoryTheory.forget AddCommGrpCat.{u + 1}) :=
     preservesFilteredColimitsOfSize_of_univLE.{u + 1, u + 1, u, u + 1} _
   have hcolim := Functor.isPointwiseLeftKanExtensionOfIsLeftKanExtension
       ((smallEtaleBaseChange f).op.lan.obj F.obj)

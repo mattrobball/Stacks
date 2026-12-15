@@ -67,23 +67,25 @@ is applied, since the category of subobjects satisfying a property is only essen
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite TopologicalSpace
-open SheafOfModules
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite TopologicalSpace
+open _root_.SheafOfModules
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- The global sections of the restriction of `M` to the open subscheme `W` are the sections
 of `M` over `W`. -/
-public noncomputable def restrictTopIso {X : Scheme.{u}} (M : X.Modules) (W : X.Opens) :
+public noncomputable def restrictTopIso {X : AlgebraicGeometry.Scheme.{u}} (M : X.Modules) (W : X.Opens) :
     Γ(M.restrict W.ι, ⊤) ≅ Γ(M, W) :=
   M.restrictAppIso W.ι ⊤ ≪≫ M.presheaf.mapIso (eqToIso (by simp)).op
 
 /-- The isomorphism `restrictTopIso` is natural in the module. -/
-public lemma restrictTopIso_naturality {X : Scheme.{u}} {M N : X.Modules}
+public lemma restrictTopIso_naturality {X : AlgebraicGeometry.Scheme.{u}} {M N : X.Modules}
     (f : M ⟶ N) (W : X.Opens) :
-    ((Scheme.Modules.restrictFunctor W.ι).map f).app ⊤ ≫ (restrictTopIso N W).hom =
+    ((AlgebraicGeometry.Scheme.Modules.restrictFunctor W.ι).map f).app ⊤ ≫ (restrictTopIso N W).hom =
       (restrictTopIso M W).hom ≫ f.app W := by
   change f.app (W.ι ''ᵁ ⊤) ≫ N.presheaf.map _ = M.presheaf.map _ ≫ f.app W
   exact (f.mapPresheaf.naturality _).symm
@@ -105,7 +107,7 @@ type containing the section, and [Stacks, Tag 01PF]
 across `X`. Quasi-compactness of `W` is all that is asked of it, so there is no need to shrink
 to an affine open first. -/
 @[ega "I 9.4.3" "exhaustion clause"]
-theorem exists_finiteTypeQuasicoherentSubobject_section {X : Scheme.{u}} (F : X.Modules)
+theorem exists_finiteTypeQuasicoherentSubobject_section {X : AlgebraicGeometry.Scheme.{u}} (F : X.Modules)
     [CompactSpace X] [QuasiSeparatedSpace X] [F.IsQuasicoherent]
     (W : X.Opens) (hW : IsCompact (W : Set X)) (s : Γ(F, W)) :
     ∃ G : Subobject F, (G : X.Modules).IsQuasicoherent ∧ (G : X.Modules).IsFiniteType ∧
@@ -142,15 +144,15 @@ theorem exists_finiteTypeQuasicoherentSubobject_section {X : Scheme.{u}} (F : X.
     exists_finiteTypeQuasicoherentSubobject_extension F W hW I
   let p : O ⟶ (I : W.toScheme.Modules) := factorThruImageSubobject f
   let g : O ⟶ (G : X.Modules).restrict W.ι := p ≫ e.inv
-  have hg : g ≫ (Scheme.Modules.restrictFunctor W.ι).map G.arrow = f := by
+  have hg : g ≫ (AlgebraicGeometry.Scheme.Modules.restrictFunctor W.ι).map G.arrow = f := by
     dsimp only [g]
     rw [Category.assoc, he, Iso.inv_hom_id_assoc]
     exact imageSubobject_arrow_comp f
   let zSrc := ((G : X.Modules).restrict W.ι).unitHomEquiv g
   have hzSrc : SheafOfModules.sectionsMap
-      ((Scheme.Modules.restrictFunctor W.ι).map G.arrow) zSrc = sLoc := by
+      ((AlgebraicGeometry.Scheme.Modules.restrictFunctor W.ι).map G.arrow) zSrc = sLoc := by
     calc
-      _ = Fw.unitHomEquiv (g ≫ (Scheme.Modules.restrictFunctor W.ι).map G.arrow) :=
+      _ = Fw.unitHomEquiv (g ≫ (AlgebraicGeometry.Scheme.Modules.restrictFunctor W.ι).map G.arrow) :=
         (SheafOfModules.unitHomEquiv_comp_apply g _).symm
       _ = Fw.unitHomEquiv f := congrArg Fw.unitHomEquiv hg
       _ = sLoc := Fw.unitHomEquiv.apply_symm_apply sLoc
@@ -158,12 +160,12 @@ theorem exists_finiteTypeQuasicoherentSubobject_section {X : Scheme.{u}} (F : X.
     change Fw.presheaf.map (𝟙 _) sTop = sTop
     exact ConcreteCategory.congr_hom (Fw.presheaf.map_id (op ⊤)) sTop
   have hzSrcTop :
-      (((Scheme.Modules.restrictFunctor W.ι).map G.arrow).val.app (op ⊤))
+      (((AlgebraicGeometry.Scheme.Modules.restrictFunctor W.ι).map G.arrow).val.app (op ⊤))
         (zSrc.val (op ⊤)) = sTop :=
     (congrArg (fun z : Fw.sections => z.val (op ⊤)) hzSrc).trans hsLocTop
   refine ⟨G, hGqc, hGft, (restrictTopIso (G : X.Modules) W).hom (zSrc.val (op ⊤)), ?_⟩
   have hnat : (restrictTopIso F W).hom
-      ((((Scheme.Modules.restrictFunctor W.ι).map G.arrow).app ⊤) (zSrc.val (op ⊤))) =
+      ((((AlgebraicGeometry.Scheme.Modules.restrictFunctor W.ι).map G.arrow).app ⊤) (zSrc.val (op ⊤))) =
       (G.arrow.app W) ((restrictTopIso (G : X.Modules) W).hom (zSrc.val (op ⊤))) := by
     have h := ConcreteCategory.congr_hom (restrictTopIso_naturality G.arrow W)
       (zSrc.val (op ⊤))
@@ -171,14 +173,14 @@ theorem exists_finiteTypeQuasicoherentSubobject_section {X : Scheme.{u}} (F : X.
       (ConcreteCategory.comp_apply _ _ _)
   rw [← hnat]
   change (restrictTopIso F W).hom
-    ((((Scheme.Modules.restrictFunctor W.ι).map G.arrow).val.app (op ⊤))
+    ((((AlgebraicGeometry.Scheme.Modules.restrictFunctor W.ι).map G.arrow).val.app (op ⊤))
       (zSrc.val (op ⊤))) = s
   rw [hzSrcTop]
   exact ConcreteCategory.congr_hom (Iso.inv_hom_id (restrictTopIso F W)) s
 
 /-- A section of a submodule is a section of any larger submodule, with the same image in the
 ambient module. -/
-private lemma exists_section_of_le {X : Scheme.{u}} {F : X.Modules} {A C : Subobject F}
+private lemma exists_section_of_le {X : AlgebraicGeometry.Scheme.{u}} {F : X.Modules} {A C : Subobject F}
     (h : A ≤ C) (V : X.Opens) (u : Γ((A : X.Modules), V)) :
     ∃ v : Γ((C : X.Modules), V), C.arrow.app V v = A.arrow.app V u :=
   ⟨(Subobject.ofLE A C h).app V u, by
@@ -187,7 +189,7 @@ private lemma exists_section_of_le {X : Scheme.{u}} {F : X.Modules} {A C : Subob
 
 /-- Finite type quasi-coherent subobjects cover a quasi-coherent module on a qcqs scheme. -/
 lemma iSup_finiteTypeQuasicoherentSubobject_eq_top
-    {X : Scheme.{u}} (F : X.Modules)
+    {X : AlgebraicGeometry.Scheme.{u}} (F : X.Modules)
     [CompactSpace X] [QuasiSeparatedSpace X] [F.IsQuasicoherent] :
     (⨆ G : FiniteTypeQuasicoherentSubobject F, G.obj) = ⊤ := by
   classical
@@ -200,7 +202,7 @@ lemma iSup_finiteTypeQuasicoherentSubobject_eq_top
     apply (TopCat.Sheaf.isLocallySurjective_iff_epi qSheaf).1
     rw [TopCat.Presheaf.isLocallySurjective_iff]
     intro U t x hx
-    obtain ⟨W, hW, hxW, hWU⟩ := exists_isAffineOpen_mem_and_subset hx
+    obtain ⟨W, hW, hxW, hWU⟩ := AlgebraicGeometry.exists_isAffineOpen_mem_and_subset hx
     have hWle : W ≤ U := fun y hy => hWU hy
     let sW : Γ(F, W) := F.presheaf.map (homOfLE hWle).op t
     obtain ⟨G, hGqc, hGft, tG, htG⟩ :=
@@ -221,7 +223,7 @@ colimit is a *directed* one — is
 assertion, so the tag is attached to both. -/
 @[stacks 01PG, ega "I 9.4.9" "quasi-compact scheme"]
 noncomputable def isColimit_finiteTypeQuasicoherentSubobjectCocone
-    {X : Scheme.{u}} (F : X.Modules)
+    {X : AlgebraicGeometry.Scheme.{u}} (F : X.Modules)
     [CompactSpace X] [QuasiSeparatedSpace X] [F.IsQuasicoherent] :
     IsColimit (finiteTypeQuasicoherentSubobjectCocone F) := by
   classical
@@ -270,7 +272,7 @@ universe v
 /-- **Two quasi-coherent submodules of finite type lie in a common one.** The quasi-coherent
 submodules of finite type of a quasi-coherent module form a filtered diagram, so any two of them
 admit an upper bound that is again quasi-coherent and of finite type. -/
-theorem exists_finiteTypeQuasicoherentSubobject_sup {X : Scheme.{u}} {F : X.Modules}
+theorem exists_finiteTypeQuasicoherentSubobject_sup {X : AlgebraicGeometry.Scheme.{u}} {F : X.Modules}
     [F.IsQuasicoherent] {A B : Subobject F}
     (hAqc : (A : X.Modules).IsQuasicoherent) (hAft : (A : X.Modules).IsFiniteType)
     (hBqc : (B : X.Modules).IsQuasicoherent) (hBft : (B : X.Modules).IsFiniteType) :
@@ -292,7 +294,7 @@ This is [Stacks, Tag 01PG] in the form its consumers use: the diagram of quasi-c
 submodules of finite type is filtered, so the one-section statement
 `AlgebraicGeometry.exists_finiteTypeQuasicoherentSubobject_section` can be amalgamated over a
 finite index set. -/
-theorem exists_finiteTypeQuasicoherentSubobject_finset_sections {X : Scheme.{u}} (F : X.Modules)
+theorem exists_finiteTypeQuasicoherentSubobject_finset_sections {X : AlgebraicGeometry.Scheme.{u}} (F : X.Modules)
     [CompactSpace X] [QuasiSeparatedSpace X] [F.IsQuasicoherent]
     {ι : Type v} (W : ι → X.Opens) (hW : ∀ j, IsCompact (W j : Set X))
     (s : ∀ j, Γ(F, W j)) (t : Finset ι) :
@@ -317,7 +319,7 @@ theorem exists_finiteTypeQuasicoherentSubobject_finset_sections {X : Scheme.{u}}
 
 /-- **Finitely many sections over quasi-compact opens come from a single quasi-coherent submodule
 of finite type**, indexed by a finite type rather than by a finite subset. -/
-theorem exists_finiteTypeQuasicoherentSubobject_sections {X : Scheme.{u}} (F : X.Modules)
+theorem exists_finiteTypeQuasicoherentSubobject_sections {X : AlgebraicGeometry.Scheme.{u}} (F : X.Modules)
     [CompactSpace X] [QuasiSeparatedSpace X] [F.IsQuasicoherent]
     {ι : Type v} [Finite ι] (W : ι → X.Opens) (hW : ∀ j, IsCompact (W j : Set X))
     (s : ∀ j, Γ(F, W j)) :
@@ -334,7 +336,7 @@ given sections.** Let `I` be a quasi-coherent submodule of `F` on a quasi-compac
 quasi-separated scheme, and let a section of `I` over a quasi-compact open `W j` be given for
 each `j` in a finite index type. Then there is a quasi-coherent submodule `G ≤ I` of finite type
 whose sections already account for all of them inside `F`. -/
-theorem exists_finiteTypeQuasicoherentSubobject_le_sections {X : Scheme.{u}} {F : X.Modules}
+theorem exists_finiteTypeQuasicoherentSubobject_le_sections {X : AlgebraicGeometry.Scheme.{u}} {F : X.Modules}
     [CompactSpace X] [QuasiSeparatedSpace X] (I : Subobject F)
     (hI : (I : X.Modules).IsQuasicoherent)
     {ι : Type v} [Finite ι] (W : ι → X.Opens) (hW : ∀ j, IsCompact (W j : Set X))
@@ -359,3 +361,4 @@ theorem exists_finiteTypeQuasicoherentSubobject_le_sections {X : Scheme.{u}} {F 
   rw [hu]
 
 end AlgebraicGeometry
+end Stacks

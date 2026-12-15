@@ -21,32 +21,34 @@ statement are needed: neither `HasFiniteBiproducts` nor an ambient additive cate
 
 @[expose] public section
 
+namespace Stacks
 namespace CategoryTheory
+open scoped _root_.CategoryTheory
 
-open Limits MonoidalCategory
+open _root_.CategoryTheory.Limits _root_.CategoryTheory.MonoidalCategory
 
-variable {C : Type*} [Category C] [MonoidalCategory C]
+variable {C : Type*} [CategoryTheory.Category C] [CategoryTheory.MonoidalCategory C]
 
-variable [Preadditive C] [MonoidalPreadditive C]
+variable [CategoryTheory.Preadditive C] [CategoryTheory.MonoidalPreadditive C]
 
-omit [MonoidalCategory C] [MonoidalPreadditive C] in
+omit [CategoryTheory.MonoidalCategory C] [CategoryTheory.MonoidalPreadditive C] in
 /-- Reassemble a sum of the two biproduct legs sandwiched between fixed maps. -/
 private lemma comp_biprod_total_comp {W Z Y₁ Y₂ : C} [HasBinaryBiproduct Y₁ Y₂]
     (f : W ⟶ Y₁ ⊞ Y₂) (g : Y₁ ⊞ Y₂ ⟶ Z) :
     f ≫ biprod.fst ≫ biprod.inl ≫ g + f ≫ biprod.snd ≫ biprod.inr ≫ g = f ≫ g := by
-  rw [← Preadditive.comp_add, ← Category.assoc biprod.fst, ← Category.assoc biprod.snd,
-    ← Preadditive.add_comp, biprod.total, Category.id_comp]
+  rw [← CategoryTheory.Preadditive.comp_add, ← CategoryTheory.Category.assoc biprod.fst, ← CategoryTheory.Category.assoc biprod.snd,
+    ← CategoryTheory.Preadditive.add_comp, biprod.total, CategoryTheory.Category.id_comp]
 
 section Binary
 
 variable {X₁ X₂ Y₁ Y₂ : C} [HasBinaryBiproduct X₁ X₂] [HasBinaryBiproduct Y₁ Y₂]
-  [ExactPairing X₁ Y₁] [ExactPairing X₂ Y₂]
+  [CategoryTheory.ExactPairing X₁ Y₁] [CategoryTheory.ExactPairing X₂ Y₂]
 
 /-- **Stacks 0FFT**: the biproduct of two exact pairings is an exact pairing. In Stacks'
 language, if `Yᵢ` is a left dual of `Xᵢ` for `i = 1, 2` then `Y₁ ⊕ Y₂` is a left dual of
 `X₁ ⊕ X₂`. Note that, unlike `ExactPairing.tensor`, the factors are not reversed. -/
 @[stacks 0FFT]
-noncomputable instance ExactPairing.biprod : ExactPairing (X₁ ⊞ X₂) (Y₁ ⊞ Y₂) where
+noncomputable instance ExactPairing.biprod : CategoryTheory.ExactPairing (X₁ ⊞ X₂) (Y₁ ⊞ Y₂) where
   coevaluation' :=
     η_ X₁ Y₁ ≫ (biprod.inl ⊗ₘ biprod.inl) + η_ X₂ Y₂ ≫ (biprod.inr ⊗ₘ biprod.inr)
   evaluation' :=
@@ -73,31 +75,31 @@ end Binary
 section Family
 
 variable {J : Type*} [Fintype J] {X Y : J → C} [HasBiproduct X] [HasBiproduct Y]
-  [∀ j, ExactPairing (X j) (Y j)]
+  [∀ j, CategoryTheory.ExactPairing (X j) (Y j)]
 
-omit [MonoidalCategory C] [MonoidalPreadditive C] in
+omit [CategoryTheory.MonoidalCategory C] [CategoryTheory.MonoidalPreadditive C] in
 /-- The finite-family analogue of `comp_biprod_total_comp`. -/
 private lemma comp_biproduct_total_comp {W Z : C} (f : W ⟶ ⨁ Y) (g : ⨁ Y ⟶ Z) :
     (∑ j : J, f ≫ biproduct.π Y j ≫ biproduct.ι Y j ≫ g) = f ≫ g := by
-  simp [← Category.assoc, ← Preadditive.sum_comp]
-  simp [← Preadditive.comp_sum]
+  simp [← CategoryTheory.Category.assoc, ← CategoryTheory.Preadditive.sum_comp]
+  simp [← CategoryTheory.Preadditive.comp_sum]
 
 /-- **Stacks 0FFT** for a finite family: `⨁ Y` is a left dual of `⨁ X` as soon as each `Y j`
 is a left dual of `X j`. -/
 @[stacks 0FFT "for an arbitrary finite family"]
-noncomputable instance ExactPairing.biproduct : ExactPairing (⨁ X) (⨁ Y) where
+noncomputable instance ExactPairing.biproduct : CategoryTheory.ExactPairing (⨁ X) (⨁ Y) where
   coevaluation' :=
     ∑ j : J, η_ (X j) (Y j) ≫ (biproduct.ι X j ⊗ₘ biproduct.ι Y j)
   evaluation' :=
     ∑ j : J, (biproduct.π Y j ⊗ₘ biproduct.π X j) ≫ ε_ (X j) (Y j)
   coevaluation_evaluation' := by
-    simp only [whiskerLeft_sum, sum_whiskerRight, Preadditive.sum_comp, Preadditive.comp_sum,
+    simp only [CategoryTheory.whiskerLeft_sum, CategoryTheory.sum_whiskerRight, CategoryTheory.Preadditive.sum_comp, CategoryTheory.Preadditive.comp_sum,
       coevaluation_evaluation_comp,  ← comp_biproduct_total_comp (ρ_ (⨁ Y)).hom (λ_ (⨁ Y)).inv]
     refine Finset.sum_congr rfl fun a _ => ?_
     rw [Finset.sum_eq_single a]
     all_goals simp +contextual [-comp_whiskerRight, whiskerRight_coevaluation_evaluation]
   evaluation_coevaluation' := by
-    simp only [whiskerLeft_sum, sum_whiskerRight, Preadditive.sum_comp, Preadditive.comp_sum,
+    simp only [CategoryTheory.whiskerLeft_sum, CategoryTheory.sum_whiskerRight, CategoryTheory.Preadditive.sum_comp, CategoryTheory.Preadditive.comp_sum,
       evaluation_coevaluation_comp, ← comp_biproduct_total_comp (λ_ (⨁ X)).hom (ρ_ (⨁ X)).inv]
     refine Finset.sum_congr rfl fun a _ => ?_
     rw [Finset.sum_eq_single a]
@@ -107,8 +109,9 @@ end Family
 
 /-- **Stacks 0FFT**, packaged: a biproduct of objects with right duals has a right dual. -/
 @[stacks 0FFT, implicit_reducible]
-noncomputable def hasRightDualBiprod {X₁ X₂ : C} [HasRightDual X₁] [HasRightDual X₂]
-    [HasBinaryBiproduct X₁ X₂] [HasBinaryBiproduct (X₁ᘁ) (X₂ᘁ)] : HasRightDual (X₁ ⊞ X₂) where
+noncomputable def hasRightDualBiprod {X₁ X₂ : C} [CategoryTheory.HasRightDual X₁] [CategoryTheory.HasRightDual X₂]
+    [HasBinaryBiproduct X₁ X₂] [HasBinaryBiproduct (X₁ᘁ) (X₂ᘁ)] : CategoryTheory.HasRightDual (X₁ ⊞ X₂) where
   rightDual := X₁ᘁ ⊞ X₂ᘁ
 
 end CategoryTheory
+end Stacks

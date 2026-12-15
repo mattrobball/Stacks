@@ -118,8 +118,8 @@ noncomputable def rightDerivedPushforwardCompIso (n : ℕ) :
 This is `rightDerivedPushforwardCompIso` read through
 `Stacks.DerivedIndexing.rightDerivedIso`, the comparison of the two indexings. -/
 noncomputable def rightDerivedPlusPushforwardCompIso (n : ℕ) :
-    ((Scheme.Modules.pushforward (i ≫ f)).rightDerivedPlus (n : ℤ)).obj G ≅
-      ((Scheme.Modules.pushforward f).rightDerivedPlus (n : ℤ)).obj
+    ((CategoryTheory.Functor.rightDerivedPlus (Scheme.Modules.pushforward (i ≫ f)) (n : ℤ))).obj G ≅
+      ((CategoryTheory.Functor.rightDerivedPlus (Scheme.Modules.pushforward f) (n : ℤ))).obj
         ((Scheme.Modules.pushforward i).obj G) :=
   ((Stacks.DerivedIndexing.rightDerivedIso
       (Scheme.Modules.pushforward (i ≫ f)) n).app G).symm ≪≫
@@ -131,8 +131,8 @@ noncomputable def rightDerivedPlusPushforwardCompIso (n : ℕ) :
 degree.** In negative degrees both sides vanish, so there is nothing to compare; in nonnegative
 degrees this is `rightDerivedPlusPushforwardCompIso`. -/
 theorem nonempty_rightDerivedPlusPushforwardCompIso (p : ℤ) :
-    Nonempty (((Scheme.Modules.pushforward (i ≫ f)).rightDerivedPlus p).obj G ≅
-      ((Scheme.Modules.pushforward f).rightDerivedPlus p).obj
+    Nonempty (((CategoryTheory.Functor.rightDerivedPlus (Scheme.Modules.pushforward (i ≫ f)) p)).obj G ≅
+      ((CategoryTheory.Functor.rightDerivedPlus (Scheme.Modules.pushforward f) p)).obj
         ((Scheme.Modules.pushforward i).obj G)) := by
   rcases lt_or_ge p 0 with hp | hp
   · exact ⟨(Stacks.AlgebraicGeometry.HigherDirectImage.isZero_higherDirectImage_of_neg
@@ -163,10 +163,10 @@ affine. -/
 theorem exists_isProper_rightDerivedPlus_iso
     (hF : IsProperOver f ⟨SheafOfModules.supp F, SheafOfModules.isClosed_supp F⟩) :
     ∃ (J : X.IdealSheafData) (G : J.subscheme.Modules),
-      G.IsCoherent ∧ IsProper (J.subschemeι ≫ f) ∧
+      (Root.SheafOfModules.IsCoherent G) ∧ IsProper (J.subschemeι ≫ f) ∧
         ∀ p : ℤ, Nonempty
-          (((Scheme.Modules.pushforward f).rightDerivedPlus p).obj F ≅
-            ((Scheme.Modules.pushforward (J.subschemeι ≫ f)).rightDerivedPlus p).obj G) := by
+          (((CategoryTheory.Functor.rightDerivedPlus (Scheme.Modules.pushforward f) p)).obj F ≅
+            ((CategoryTheory.Functor.rightDerivedPlus (Scheme.Modules.pushforward (J.subschemeι ≫ f)) p)).obj G) := by
   have : IsLocallyNoetherian X := LocallyOfFiniteType.isLocallyNoetherian f
   obtain ⟨G, hG, ⟨e⟩⟩ :=
     AlgebraicGeometry.Scheme.Modules.exists_coherent_module_on_schemeTheoreticSupport F
@@ -176,7 +176,7 @@ theorem exists_isProper_rightDerivedPlus_iso
       f F).1 hF, fun p ↦ ?_⟩
   obtain ⟨c⟩ := nonempty_rightDerivedPlusPushforwardCompIso
     (AlgebraicGeometry.Scheme.Modules.schemeTheoreticSupport F).subschemeι f G p
-  exact ⟨((Scheme.Modules.pushforward f).rightDerivedPlus p).mapIso e.symm ≪≫ c.symm⟩
+  exact ⟨((CategoryTheory.Functor.rightDerivedPlus (Scheme.Modules.pushforward f) p)).mapIso e.symm ≪≫ c.symm⟩
 
 /-- **[Stacks, Tag 08DS], with [Stacks, Tag 02O5] as its only hypothesis.** For `S` locally
 Noetherian, `f` locally of finite type and `F` quasi-coherent of finite type with support proper
@@ -193,10 +193,10 @@ It is discharged in
 resulting hypothesis-free statement. -/
 theorem isCoherent_rightDerivedPlus_of_isProperOver_supp
     (hF : IsProperOver f ⟨SheafOfModules.supp F, SheafOfModules.isClosed_supp F⟩)
-    (h02O5 : ∀ (Z : Scheme.{u}) (g : Z ⟶ S), IsProper g → ∀ G : Z.Modules, G.IsCoherent →
-      ∀ q : ℕ, (((Scheme.Modules.pushforward g).rightDerivedPlus (q : ℤ)).obj G).IsCoherent)
+    (h02O5 : ∀ (Z : Scheme.{u}) (g : Z ⟶ S), IsProper g → ∀ G : Z.Modules, (Root.SheafOfModules.IsCoherent G) →
+      ∀ q : ℕ, (Root.SheafOfModules.IsCoherent (((CategoryTheory.Functor.rightDerivedPlus (Scheme.Modules.pushforward g) (q : ℤ))).obj G)))
     (p : ℤ) :
-    (((Scheme.Modules.pushforward f).rightDerivedPlus p).obj F).IsCoherent := by
+    (Root.SheafOfModules.IsCoherent (((CategoryTheory.Functor.rightDerivedPlus (Scheme.Modules.pushforward f) p)).obj F)) := by
   rcases lt_or_ge p 0 with hp | hp
   · exact Stacks.AlgebraicGeometry.CoherentDevissage.isCoherent_of_isZero
       (R := S.ringCatSheaf)
@@ -212,9 +212,9 @@ theorem isCoherent_rightDerivedPlus_of_isProperOver_supp
 `f_* F`, which is `R ⁰ f_* F` because the pushforward is left exact. -/
 theorem isCoherent_pushforward_of_isProperOver_supp
     (hF : IsProperOver f ⟨SheafOfModules.supp F, SheafOfModules.isClosed_supp F⟩)
-    (h02O5 : ∀ (Z : Scheme.{u}) (g : Z ⟶ S), IsProper g → ∀ G : Z.Modules, G.IsCoherent →
-      ∀ q : ℕ, (((Scheme.Modules.pushforward g).rightDerivedPlus (q : ℤ)).obj G).IsCoherent) :
-    ((Scheme.Modules.pushforward f).obj F).IsCoherent :=
+    (h02O5 : ∀ (Z : Scheme.{u}) (g : Z ⟶ S), IsProper g → ∀ G : Z.Modules, (Root.SheafOfModules.IsCoherent G) →
+      ∀ q : ℕ, (Root.SheafOfModules.IsCoherent (((CategoryTheory.Functor.rightDerivedPlus (Scheme.Modules.pushforward g) (q : ℤ))).obj G))) :
+    (Root.SheafOfModules.IsCoherent ((Scheme.Modules.pushforward f).obj F)) :=
   have := isCoherent_rightDerivedPlus_of_isProperOver_supp f F hF h02O5 0
   Stacks.AlgebraicGeometry.CoherentDevissage.isCoherent_of_iso (R := S.ringCatSheaf)
     (Stacks.AlgebraicGeometry.HigherDirectImage.higherDirectImageZeroIso f F).symm
@@ -228,7 +228,7 @@ immersion with `f`, hence affine, and it is proper, so it is finite and
 rather than one of its clauses. -/
 theorem isCoherent_rightDerivedPlus_of_isAffineHom [IsAffineHom f]
     (hF : IsProperOver f ⟨SheafOfModules.supp F, SheafOfModules.isClosed_supp F⟩) (p : ℤ) :
-    (((Scheme.Modules.pushforward f).rightDerivedPlus p).obj F).IsCoherent := by
+    (Root.SheafOfModules.IsCoherent (((CategoryTheory.Functor.rightDerivedPlus (Scheme.Modules.pushforward f) p)).obj F)) := by
   obtain ⟨J, G, hG, hJ, he⟩ := exists_isProper_rightDerivedPlus_iso f F hF
   have :=
     AlgebraicGeometry.ProperCoherentImage.isCoherent_higherDirectImage_of_isProper_of_isAffineHom

@@ -94,15 +94,17 @@ case. None of that is in the library.
 * [Stacks Project, Tag 0AJ7](https://stacks.math.columbia.edu/tag/0AJ7)
 * [Stacks Project, Tag 0AN3](https://stacks.math.columbia.edu/tag/0AN3)
 -/
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 namespace AlgebraicGeometry.FormalSpace
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **The fibre product of two affine formal algebraic spaces over an affine formal algebraic
 space is an affine formal algebraic space.** Over such a base no hypothesis is left: the
@@ -114,7 +116,7 @@ theorem isAffineFormalAlgebraicSpace_pullback_of_isAffineFormalAlgebraicSpace
     (hZ : IsAffineFormalAlgebraicSpace B S hS Z)
     (hX : IsAffineFormalAlgebraicSpace B S hS X)
     (hY : IsAffineFormalAlgebraicSpace B S hS Y) :
-    IsAffineFormalAlgebraicSpace B S hS (pullback p q) :=
+    IsAffineFormalAlgebraicSpace B S hS (Limits.pullback p q) :=
   isAffineFormalAlgebraicSpace_pullback B S hS p q
     (hasRepresentableRelativeProducts_of_isAffineFormalAlgebraicSpace B S hS hZ)
     (IsAffineFormalAlgebraicSpace.isSeparated B S hS hZ) hX hY
@@ -123,47 +125,47 @@ theorem isAffineFormalAlgebraicSpace_pullback_of_isAffineFormalAlgebraicSpace
 
 section McQuillan
 
-open scoped TensorProduct
+open scoped _root_.TensorProduct
 
 /-- The ring map corresponding to a morphism of schemes into the spectrum of a ring. -/
-private noncomputable abbrev specHomOf {R : CommRingCat.{u}} {T : Scheme.{u}}
-    (h : T ⟶ Spec R) : R ⟶ Γ(T, ⊤) :=
-  (Scheme.ΓSpecIso R).inv ≫ h.appTop
+private noncomputable abbrev specHomOf {R : CommRingCat.{u}} {T : AlgebraicGeometry.Scheme.{u}}
+    (h : T ⟶ AlgebraicGeometry.Spec R) : R ⟶ Γ(T, ⊤) :=
+  (AlgebraicGeometry.Scheme.ΓSpecIso R).inv ≫ h.appTop
 
 /-- A morphism of schemes into the spectrum of a ring is recovered from the ring map it
 induces on global sections. -/
-private theorem toSpecΓ_specHomOf {R : CommRingCat.{u}} {T : Scheme.{u}} (h : T ⟶ Spec R) :
-    T.toSpecΓ ≫ Spec.map (specHomOf h) = h := by
-  rw [Spec.map_comp, ← Scheme.toSpecΓ_naturality_assoc, toSpecΓ_SpecMap_ΓSpecIso_inv,
+private theorem toSpecΓ_specHomOf {R : CommRingCat.{u}} {T : AlgebraicGeometry.Scheme.{u}} (h : T ⟶ AlgebraicGeometry.Spec R) :
+    T.toSpecΓ ≫ AlgebraicGeometry.Spec.map (specHomOf h) = h := by
+  rw [AlgebraicGeometry.Spec.map_comp, ← AlgebraicGeometry.Scheme.toSpecΓ_naturality_assoc, AlgebraicGeometry.toSpecΓ_SpecMap_ΓSpecIso_inv,
     Category.comp_id]
 
 /-- A closed immersion of an affine scheme into the spectrum of a ring is surjective on global
 sections. -/
-private theorem surjective_specHomOf {R : CommRingCat.{u}} {T : Scheme.{u}} (h : T ⟶ Spec R)
+private theorem surjective_specHomOf {R : CommRingCat.{u}} {T : AlgebraicGeometry.Scheme.{u}} (h : T ⟶ AlgebraicGeometry.Spec R)
     [_root_.AlgebraicGeometry.IsClosedImmersion h] :
     Function.Surjective (specHomOf h).hom.toIntAlgHom := by
   obtain ⟨-, hs⟩ := _root_.AlgebraicGeometry.IsClosedImmersion.isAffine_surjective_of_isAffine h
-  change Function.Surjective ((Scheme.ΓSpecIso R).inv ≫ h.appTop).hom
+  change Function.Surjective ((AlgebraicGeometry.Scheme.ΓSpecIso R).inv ≫ h.appTop).hom
   rw [CommRingCat.hom_comp, RingHom.coe_comp]
-  exact hs.comp (ConcreteCategory.bijective_of_isIso (Scheme.ΓSpecIso R).inv).2
+  exact hs.comp (ConcreteCategory.bijective_of_isIso (AlgebraicGeometry.Scheme.ΓSpecIso R).inv).2
 
 /-- The ring map out of the tensor product over `ℤ` determined by two morphisms of schemes
 into two spectra. -/
-private noncomputable abbrev tensorHom {A₁ A₂ : CommRingCat.{u}} {T : Scheme.{u}}
-    (h₁ : T ⟶ Spec A₁) (h₂ : T ⟶ Spec A₂) :
+private noncomputable abbrev tensorHom {A₁ A₂ : CommRingCat.{u}} {T : AlgebraicGeometry.Scheme.{u}}
+    (h₁ : T ⟶ AlgebraicGeometry.Spec A₁) (h₂ : T ⟶ AlgebraicGeometry.Spec A₂) :
     (↥A₁ ⊗[ℤ] ↥A₂) →+* ↥Γ(T, ⊤) :=
   (Algebra.TensorProduct.lift (specHomOf h₁).hom.toIntAlgHom (specHomOf h₂).hom.toIntAlgHom
     (fun _ _ ↦ Commute.all _ _)).toRingHom
 
 /-- Postcomposing a morphism into the spectrum of a ring with a morphism of schemes
 postcomposes the ring map out of the tensor product over `ℤ`. -/
-private theorem tensorHom_comp {A₁ A₂ : CommRingCat.{u}} {T T' : Scheme.{u}} (u : T' ⟶ T)
-    (h₁ : T ⟶ Spec A₁) (h₂ : T ⟶ Spec A₂) :
+private theorem tensorHom_comp {A₁ A₂ : CommRingCat.{u}} {T T' : AlgebraicGeometry.Scheme.{u}} (u : T' ⟶ T)
+    (h₁ : T ⟶ AlgebraicGeometry.Spec A₁) (h₂ : T ⟶ AlgebraicGeometry.Spec A₂) :
     tensorHom (u ≫ h₁) (u ≫ h₂) = u.appTop.hom.comp (tensorHom h₁ h₂) := by
   refine RingHom.ext fun w ↦ ?_
   induction w with
   | tmul a b =>
-    simp only [tensorHom, specHomOf, Scheme.Hom.comp_appTop, CommRingCat.hom_comp,
+    simp only [tensorHom, specHomOf, AlgebraicGeometry.Scheme.Hom.comp_appTop, CommRingCat.hom_comp,
       AlgHom.toRingHom_eq_coe, RingHom.coe_coe, Algebra.TensorProduct.lift_tmul,
       RingHom.toIntAlgHom_coe, RingHom.coe_comp, Function.comp_apply]
     exact (map_mul _ _ _).symm
@@ -172,8 +174,8 @@ private theorem tensorHom_comp {A₁ A₂ : CommRingCat.{u}} {T T' : Scheme.{u}}
 /-- The ring map out of the tensor product over `ℤ` attached to two morphisms into spectra
 which factor through two further morphisms is the map attached to those further morphisms,
 composed with the tensor product of the two factorisations. -/
-private theorem tensorHom_comp_eq {A₁ A₂ : CommRingCat.{u}} {T T₁ T₂ : Scheme.{u}}
-    (u₁ : T ⟶ T₁) (u₂ : T ⟶ T₂) (k₁ : T₁ ⟶ Spec A₁) (k₂ : T₂ ⟶ Spec A₂)
+private theorem tensorHom_comp_eq {A₁ A₂ : CommRingCat.{u}} {T T₁ T₂ : AlgebraicGeometry.Scheme.{u}}
+    (u₁ : T ⟶ T₁) (u₂ : T ⟶ T₂) (k₁ : T₁ ⟶ AlgebraicGeometry.Spec A₁) (k₂ : T₂ ⟶ AlgebraicGeometry.Spec A₂)
     (w : ↥A₁ ⊗[ℤ] ↥A₂) :
     tensorHom (u₁ ≫ k₁) (u₂ ≫ k₂) w =
       (Algebra.TensorProduct.lift u₁.appTop.hom.toIntAlgHom u₂.appTop.hom.toIntAlgHom
@@ -182,7 +184,7 @@ private theorem tensorHom_comp_eq {A₁ A₂ : CommRingCat.{u}} {T T₁ T₂ : S
           (specHomOf k₂).hom.toIntAlgHom w) := by
   induction w with
   | tmul a b =>
-    simp only [tensorHom, specHomOf, Scheme.Hom.comp_appTop, CommRingCat.hom_comp,
+    simp only [tensorHom, specHomOf, AlgebraicGeometry.Scheme.Hom.comp_appTop, CommRingCat.hom_comp,
       AlgHom.toRingHom_eq_coe, RingHom.coe_coe, Algebra.TensorProduct.lift_tmul,
       Algebra.TensorProduct.map_tmul, RingHom.toIntAlgHom_coe, RingHom.coe_comp,
       Function.comp_apply]
@@ -190,42 +192,42 @@ private theorem tensorHom_comp_eq {A₁ A₂ : CommRingCat.{u}} {T T₁ T₂ : S
 
 /-- The morphism into the spectrum of the tensor product over `ℤ` of two rings determined by
 two morphisms into their spectra. -/
-private noncomputable def tensorApp {A₁ A₂ : CommRingCat.{u}} {T : Scheme.{u}}
-    (h₁ : T ⟶ Spec A₁) (h₂ : T ⟶ Spec A₂) :
-    T ⟶ Spec (CommRingCat.of (↥A₁ ⊗[ℤ] ↥A₂)) :=
-  T.toSpecΓ ≫ Spec.map (CommRingCat.ofHom (tensorHom h₁ h₂))
+private noncomputable def tensorApp {A₁ A₂ : CommRingCat.{u}} {T : AlgebraicGeometry.Scheme.{u}}
+    (h₁ : T ⟶ AlgebraicGeometry.Spec A₁) (h₂ : T ⟶ AlgebraicGeometry.Spec A₂) :
+    T ⟶ AlgebraicGeometry.Spec (CommRingCat.of (↥A₁ ⊗[ℤ] ↥A₂)) :=
+  T.toSpecΓ ≫ AlgebraicGeometry.Spec.map (CommRingCat.ofHom (tensorHom h₁ h₂))
 
 /-- The morphism into the spectrum of the tensor product is natural in the source. -/
-private theorem comp_tensorApp {A₁ A₂ : CommRingCat.{u}} {T T' : Scheme.{u}} (u : T' ⟶ T)
-    (h₁ : T ⟶ Spec A₁) (h₂ : T ⟶ Spec A₂) :
+private theorem comp_tensorApp {A₁ A₂ : CommRingCat.{u}} {T T' : AlgebraicGeometry.Scheme.{u}} (u : T' ⟶ T)
+    (h₁ : T ⟶ AlgebraicGeometry.Spec A₁) (h₂ : T ⟶ AlgebraicGeometry.Spec A₂) :
     u ≫ tensorApp h₁ h₂ = tensorApp (u ≫ h₁) (u ≫ h₂) := by
   have key : CommRingCat.ofHom (tensorHom h₁ h₂) ≫ u.appTop =
       CommRingCat.ofHom (tensorHom (u ≫ h₁) (u ≫ h₂)) := by
     refine CommRingCat.hom_ext ?_
     rw [CommRingCat.hom_comp, CommRingCat.hom_ofHom, CommRingCat.hom_ofHom, tensorHom_comp]
-  rw [tensorApp, tensorApp, ← Category.assoc, Scheme.toSpecΓ_naturality, Category.assoc,
-    ← Spec.map_comp, key]
+  rw [tensorApp, tensorApp, ← Category.assoc, AlgebraicGeometry.Scheme.toSpecΓ_naturality, Category.assoc,
+    ← AlgebraicGeometry.Spec.map_comp, key]
 
 /-- The morphism into the spectrum of the tensor product out of an affine scheme is a closed
 immersion as soon as the ring map it is built from is surjective. -/
-private theorem isClosedImmersion_tensorApp {A₁ A₂ : CommRingCat.{u}} {T : Scheme.{u}}
-    [IsAffine T] (h₁ : T ⟶ Spec A₁) (h₂ : T ⟶ Spec A₂)
+private theorem isClosedImmersion_tensorApp {A₁ A₂ : CommRingCat.{u}} {T : AlgebraicGeometry.Scheme.{u}}
+    [AlgebraicGeometry.IsAffine T] (h₁ : T ⟶ AlgebraicGeometry.Spec A₁) (h₂ : T ⟶ AlgebraicGeometry.Spec A₂)
     (hsurj : Function.Surjective (tensorHom h₁ h₂)) :
     _root_.AlgebraicGeometry.IsClosedImmersion (tensorApp h₁ h₂) := by
   have _ :
-      _root_.AlgebraicGeometry.IsClosedImmersion (Spec.map (CommRingCat.ofHom (tensorHom h₁ h₂))) :=
+      _root_.AlgebraicGeometry.IsClosedImmersion (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (tensorHom h₁ h₂))) :=
     _root_.AlgebraicGeometry.IsClosedImmersion.spec_of_surjective _ hsurj
   rw [tensorApp]
   exact (MorphismProperty.cancel_left_of_respectsIso
-    (@_root_.AlgebraicGeometry.IsClosedImmersion.{u} : MorphismProperty Scheme.{u}) _ _).mpr
+    (@_root_.AlgebraicGeometry.IsClosedImmersion.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}) _ _).mpr
       inferInstance
 
 /-- The morphism of a fibre product of fppf sheaves to the spectrum of the tensor product over
 `ℤ` of two rings receiving the two factors. -/
 private noncomputable def mapToSchemeTensor {X Y Z : FppfSheaf B S hS}
     (p : X ⟶ Z) (q : Y ⟶ Z) {A₁ A₂ : CommRingCat.{u}}
-    (m₁ : MapToScheme B S hS (Spec A₁) X) (m₂ : MapToScheme B S hS (Spec A₂) Y) :
-    MapToScheme B S hS (Spec (CommRingCat.of (↥A₁ ⊗[ℤ] ↥A₂))) (pullback p q) where
+    (m₁ : MapToScheme B S hS (AlgebraicGeometry.Spec A₁) X) (m₂ : MapToScheme B S hS (AlgebraicGeometry.Spec A₂) Y) :
+    MapToScheme B S hS (AlgebraicGeometry.Spec (CommRingCat.of (↥A₁ ⊗[ℤ] ↥A₂))) (Limits.pullback p q) where
   app T g := tensorApp (m₁.app T (g ≫ pullback.fst p q)) (m₂.app T (g ≫ pullback.snd p q))
   app_naturality T T' u g := by
     rw [comp_tensorApp, Category.assoc, Category.assoc,
@@ -247,7 +249,7 @@ theorem hasAffineClosedImmersionCriterion_pullback
     (hZsep : IsSeparated B S hS Z)
     (hX : HasAffineClosedImmersionCriterionMapToSpec B S hS X)
     (hY : HasAffineClosedImmersionCriterionMapToSpec B S hS Y) :
-    HasAffineClosedImmersionCriterionMapToSpec B S hS (pullback p q) := by
+    HasAffineClosedImmersionCriterionMapToSpec B S hS (Limits.pullback p q) := by
   classical
   obtain ⟨hXaff, A₁, m₁, hm₁⟩ := hX
   obtain ⟨hYaff, A₂, m₂, hm₂⟩ := hY
@@ -257,7 +259,7 @@ theorem hasAffineClosedImmersionCriterion_pullback
   intro T g hg
   obtain ⟨T₁, T₂, h₁, h₂, u₁, u₂, hci₁, hci₂, hfst, hsnd, hsurj⟩ :=
     exists_isClosedImmersion_factorisation_pullback B S hS p q hZrep hZsep hXaff hYaff T hg
-  have _ : ∀ T' : BigAffineFppf B S hS, IsAffine ((BigFppfOver.toScheme B S hS).obj
+  have _ : ∀ T' : BigAffineFppf B S hS, AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj
     ((BigAffineFppf.inclusion B S hS).obj T')) := fun T' ↦ T'.property
   have _ := hm₁ T₁ h₁ hci₁
   have _ := hm₂ T₂ h₂ hci₂
@@ -289,7 +291,7 @@ theorem hasSomeSurjectivePresentation_pullback
     (hZsep : IsSeparated B S hS Z)
     (hX : HasSomeSurjectivePresentation B S hS X)
     (hY : HasSomeSurjectivePresentation B S hS Y) :
-    HasSomeSurjectivePresentation B S hS (pullback p q) :=
+    HasSomeSurjectivePresentation B S hS (Limits.pullback p q) :=
   (HasAffineClosedImmersionCriterionMapToSpec.hasAllSurjectivePresentations B S hS
     (hasAffineClosedImmersionCriterion_pullback B S hS p q hZ hZsep
       (hasAffineClosedImmersionCriterion_of_hasSomeSurjectivePresentation B S hS hX)
@@ -301,3 +303,4 @@ end McQuillan
 end AlgebraicGeometry.FormalSpace
 
 end
+end Stacks

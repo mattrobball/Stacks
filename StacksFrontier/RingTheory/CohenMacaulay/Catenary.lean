@@ -373,15 +373,15 @@ case `M = R`, where the support condition holds for every ring. See the module d
   ega "0 16.5.12" "local CM ring case",
   ega "IV 6.3.7" "CM ring itself",
   ega "IV 7.2.7" "universally catenary", sga "6 X 1.5" "Affine ambient case"]
-public theorem Ring.IsUniversallyCatenary.of_isCohenMacaulay_of_support_eq_univ {R : Type u}
+public theorem _root_.Stacks.Ring.IsUniversallyCatenary.of_isCohenMacaulay_of_support_eq_univ {R : Type u}
     [CommRing R] [IsNoetherianRing R] {M : Type v} [AddCommGroup M] [Module R M]
-    [Module.Finite R M] (hM : Module.IsCohenMacaulay R M)
+    [Module.Finite R M] (hM : Stacks.Module.IsCohenMacaulay R M)
     (hsupp : Module.support R M = Set.univ) :
-    Ring.IsUniversallyCatenary R := by
+    Stacks.Ring.IsUniversallyCatenary R := by
   intro C _ _ _
   obtain ⟨n, f, hf⟩ :=
     Algebra.FiniteType.iff_quotient_mvPolynomial''.mp ‹Algebra.FiniteType R C›
-  refine Ring.IsCatenary.of_surjective (f := (f : MvPolynomial (Fin n) R →+* C)) hf ?_
+  refine Stacks.Ring.IsCatenary.of_surjective (f := (f : MvPolynomial (Fin n) R →+* C)) hf ?_
   exact Stacks.CohenMacaulay.UniversallyCatenary.isCatenary_of_isCohenMacaulay
     (M := TensorProduct R (MvPolynomial (Fin n) R) M)
     (hM.mvPolynomial_of_isBaseChange (TensorProduct.isBaseChange R M _))

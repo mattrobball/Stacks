@@ -57,7 +57,8 @@ specification lemmas. In the converse construction, `ExactFunctorInducingData.ex
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+namespace Stacks
+open _root_.CategoryTheory CategoryTheory.Limits
 open scoped FintypeCatDiscrete CategoryTheory.PreGaloisCategory
 
 universe u v u' v' w
@@ -564,3 +565,4 @@ public noncomputable def exactFunctorInducingData
   Classical.choice (nonempty_exactFunctorInducingData F F' h)
 
 end CategoryTheory
+end Stacks

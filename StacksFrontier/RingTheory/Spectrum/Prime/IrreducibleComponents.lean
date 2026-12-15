@@ -8,9 +8,11 @@ import StacksCore.Tactic.EgaSgaAttribute
 # Irreducible components of `Spec R` through a prime and minimal primes of `R_𝔭`
 -/
 
+namespace Stacks
 @[expose] public section
 
 namespace PrimeSpectrum
+open scoped _root_.PrimeSpectrum
 
 variable (R : Type*) [CommSemiring R] (𝔭 : Ideal R) [hp : 𝔭.IsPrime]
   (S : Type*) [CommSemiring S] [Algebra R S] [IsLocalization.AtPrime S 𝔭]
@@ -34,17 +36,17 @@ abbrev irreducibleComponentsThrough : Set (Set (PrimeSpectrum R)) :=
 def primesBelowEquivIrreducibleClosedThrough :
     { q : Ideal R // q.IsPrime ∧ q ≤ 𝔭 } ≃ irreducibleClosedThrough R 𝔭 where
   toFun q :=
-    ⟨zeroLocus (q.val : Set R), by
+    ⟨_root_.PrimeSpectrum.zeroLocus (q.val : Set R), by
       have hq : q.val.IsPrime := q.property.1
-      exact ⟨isClosed_zeroLocus _, (isIrreducible_zeroLocus_iff_of_radical _ hq.isRadical).mpr hq,
-        (mem_zeroLocus _ _).mpr (SetLike.coe_subset_coe.mpr q.property.2)⟩⟩
+      exact ⟨_root_.PrimeSpectrum.isClosed_zeroLocus _, (_root_.PrimeSpectrum.isIrreducible_zeroLocus_iff_of_radical _ hq.isRadical).mpr hq,
+        (_root_.PrimeSpectrum.mem_zeroLocus _ _).mpr (SetLike.coe_subset_coe.mpr q.property.2)⟩⟩
   invFun Z :=
-    ⟨vanishingIdeal (Z.val : Set (PrimeSpectrum R)),
-      isIrreducible_iff_vanishingIdeal_isPrime.mp Z.property.2.1,
-      fun _ hf => (mem_vanishingIdeal _ _).mp hf _ Z.property.2.2⟩
-  left_inv q := Subtype.ext <| (vanishingIdeal_zeroLocus_eq_radical q.val).trans
+    ⟨_root_.PrimeSpectrum.vanishingIdeal (Z.val : Set (PrimeSpectrum R)),
+      _root_.PrimeSpectrum.isIrreducible_iff_vanishingIdeal_isPrime.mp Z.property.2.1,
+      fun _ hf => (_root_.PrimeSpectrum.mem_vanishingIdeal _ _).mp hf _ Z.property.2.2⟩
+  left_inv q := Subtype.ext <| (_root_.PrimeSpectrum.vanishingIdeal_zeroLocus_eq_radical q.val).trans
     q.property.1.isRadical.radical
-  right_inv Z := Subtype.ext <| (zeroLocus_vanishingIdeal_eq_closure Z.val).trans
+  right_inv Z := Subtype.ext <| (_root_.PrimeSpectrum.zeroLocus_vanishingIdeal_eq_closure Z.val).trans
     Z.property.1.closure_eq
 
 /-- Part (1): The irreducible closed subsets of `Spec(R)` passing through `𝔭`
@@ -62,36 +64,36 @@ def minimalPrimesBelowEquivIrreducibleComponentsThrough :
     { q : Ideal R // q ∈ minimalPrimes R ∧ q ≤ 𝔭 } ≃
       irreducibleComponentsThrough R 𝔭 where
   toFun q :=
-    ⟨zeroLocus (q.val : Set R), by
+    ⟨_root_.PrimeSpectrum.zeroLocus (q.val : Set R), by
       have hqprime : q.val.IsPrime := q.property.1.isPrime
-      refine ⟨?_, (mem_zeroLocus _ _).mpr (SetLike.coe_subset_coe.mpr q.property.2)⟩
+      refine ⟨?_, (_root_.PrimeSpectrum.mem_zeroLocus _ _).mpr (SetLike.coe_subset_coe.mpr q.property.2)⟩
       rw [irreducibleComponents_eq_maximals_closed]
-      refine ⟨⟨isClosed_zeroLocus _,
-        (isIrreducible_zeroLocus_iff_of_radical _ hqprime.isRadical).mpr hqprime⟩, ?_⟩
+      refine ⟨⟨_root_.PrimeSpectrum.isClosed_zeroLocus _,
+        (_root_.PrimeSpectrum.isIrreducible_zeroLocus_iff_of_radical _ hqprime.isRadical).mpr hqprime⟩, ?_⟩
       rintro Z ⟨hZclosed, hZirr⟩ hsub
-      have hJle : vanishingIdeal Z ≤ q.val := by
-        rw [← hqprime.isRadical.radical, ← vanishingIdeal_zeroLocus_eq_radical]
-        exact vanishingIdeal_anti_mono hsub
-      rw [← le_antisymm hJle (q.property.1.2 ⟨isIrreducible_iff_vanishingIdeal_isPrime.mp hZirr,
-        bot_le⟩ hJle), zeroLocus_vanishingIdeal_eq_closure, hZclosed.closure_eq]⟩
+      have hJle : _root_.PrimeSpectrum.vanishingIdeal Z ≤ q.val := by
+        rw [← hqprime.isRadical.radical, ← _root_.PrimeSpectrum.vanishingIdeal_zeroLocus_eq_radical]
+        exact _root_.PrimeSpectrum.vanishingIdeal_anti_mono hsub
+      rw [← le_antisymm hJle (q.property.1.2 ⟨_root_.PrimeSpectrum.isIrreducible_iff_vanishingIdeal_isPrime.mp hZirr,
+        bot_le⟩ hJle), _root_.PrimeSpectrum.zeroLocus_vanishingIdeal_eq_closure, hZclosed.closure_eq]⟩
   invFun Z :=
-    ⟨vanishingIdeal (Z.val : Set (PrimeSpectrum R)), by
+    ⟨_root_.PrimeSpectrum.vanishingIdeal (Z.val : Set (PrimeSpectrum R)), by
       have hZcomp : Z.val ∈ irreducibleComponents (PrimeSpectrum R) := Z.property.1
       have hZclosed : IsClosed (Z.val : Set (PrimeSpectrum R)) :=
         isClosed_of_mem_irreducibleComponents _ hZcomp
-      refine ⟨⟨⟨isIrreducible_iff_vanishingIdeal_isPrime.mp hZcomp.1, bot_le⟩, ?_⟩,
-        fun f hf => (mem_vanishingIdeal _ _).mp hf _ Z.property.2⟩
+      refine ⟨⟨⟨_root_.PrimeSpectrum.isIrreducible_iff_vanishingIdeal_isPrime.mp hZcomp.1, bot_le⟩, ?_⟩,
+        fun f hf => (_root_.PrimeSpectrum.mem_vanishingIdeal _ _).mp hf _ Z.property.2⟩
       rintro J ⟨hJpr, -⟩ hJle
-      have hsub : (Z.val : Set (PrimeSpectrum R)) ⊆ zeroLocus (J : Set R) := by
-        rw [← hZclosed.closure_eq, ← zeroLocus_vanishingIdeal_eq_closure]
-        exact zeroLocus_anti_mono_ideal hJle
+      have hsub : (Z.val : Set (PrimeSpectrum R)) ⊆ _root_.PrimeSpectrum.zeroLocus (J : Set R) := by
+        rw [← hZclosed.closure_eq, ← _root_.PrimeSpectrum.zeroLocus_vanishingIdeal_eq_closure]
+        exact _root_.PrimeSpectrum.zeroLocus_anti_mono_ideal hJle
       rw [irreducibleComponents_eq_maximals_closed] at hZcomp
-      have heq : zeroLocus (J : Set R) = Z.val := (hZcomp.2 ⟨isClosed_zeroLocus _,
-        (isIrreducible_zeroLocus_iff_of_radical _ hJpr.isRadical).mpr hJpr⟩ hsub).antisymm hsub
-      rw [← heq, vanishingIdeal_zeroLocus_eq_radical, hJpr.isRadical.radical]⟩
-  left_inv q := Subtype.ext <| (vanishingIdeal_zeroLocus_eq_radical q.val).trans
+      have heq : _root_.PrimeSpectrum.zeroLocus (J : Set R) = Z.val := (hZcomp.2 ⟨_root_.PrimeSpectrum.isClosed_zeroLocus _,
+        (_root_.PrimeSpectrum.isIrreducible_zeroLocus_iff_of_radical _ hJpr.isRadical).mpr hJpr⟩ hsub).antisymm hsub
+      rw [← heq, _root_.PrimeSpectrum.vanishingIdeal_zeroLocus_eq_radical, hJpr.isRadical.radical]⟩
+  left_inv q := Subtype.ext <| (_root_.PrimeSpectrum.vanishingIdeal_zeroLocus_eq_radical q.val).trans
     q.property.1.isPrime.isRadical.radical
-  right_inv Z := Subtype.ext <| (zeroLocus_vanishingIdeal_eq_closure Z.val).trans
+  right_inv Z := Subtype.ext <| (_root_.PrimeSpectrum.zeroLocus_vanishingIdeal_eq_closure Z.val).trans
     (isClosed_of_mem_irreducibleComponents _ Z.property.1).closure_eq
 
 /-- The minimal primes of a localization `S` of `R` at `𝔭` correspond, via
@@ -158,29 +160,30 @@ of the vanishing ideal of `Z`. -/
 @[simp]
 lemma coe_irreducibleClosedThroughEquiv (Z : irreducibleClosedThrough R 𝔭) :
     (irreducibleClosedThroughEquiv R 𝔭 S Z : Ideal S) =
-      (vanishingIdeal Z.val).map (algebraMap R S) := rfl
+      (_root_.PrimeSpectrum.vanishingIdeal Z.val).map (algebraMap R S) := rfl
 
 /-- The irreducible closed subset attached to a prime `q` of `S` is the zero locus of its
 contraction to `R`. -/
 @[simp]
 lemma coe_irreducibleClosedThroughEquiv_symm (q : { q : Ideal S // q.IsPrime }) :
     ((irreducibleClosedThroughEquiv R 𝔭 S).symm q : Set (PrimeSpectrum R)) =
-      zeroLocus (q.val.under R) := rfl
+      _root_.PrimeSpectrum.zeroLocus (q.val.under R) := rfl
 
 /-- The minimal prime of `S` attached to an irreducible component `Z` through `𝔭` is the
 extension of the vanishing ideal of `Z`. -/
 @[simp]
 lemma coe_irreducibleComponentsThroughEquiv (Z : irreducibleComponentsThrough R 𝔭) :
     (irreducibleComponentsThroughEquiv R 𝔭 S Z : Ideal S) =
-      (vanishingIdeal Z.val).map (algebraMap R S) := rfl
+      (_root_.PrimeSpectrum.vanishingIdeal Z.val).map (algebraMap R S) := rfl
 
 /-- The irreducible component attached to a minimal prime `q` of `S` is the zero locus of its
 contraction to `R`. -/
 @[simp]
 lemma coe_irreducibleComponentsThroughEquiv_symm (q : minimalPrimes S) :
     ((irreducibleComponentsThroughEquiv R 𝔭 S).symm q : Set (PrimeSpectrum R)) =
-      zeroLocus (q.val.under R) := rfl
+      _root_.PrimeSpectrum.zeroLocus (q.val.under R) := rfl
 
 end PrimeSpectrum
 
 end
+end Stacks

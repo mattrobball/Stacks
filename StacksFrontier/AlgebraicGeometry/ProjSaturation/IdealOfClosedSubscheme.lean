@@ -113,13 +113,15 @@ At the quotient by a homogeneous ideal it is
 * [Stacks Project, Tag 0801](https://stacks.math.columbia.edu/tag/0801)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory TopologicalSpace Opposite
+open _root_.CategoryTheory TopologicalSpace Opposite
 
 namespace AlgebraicGeometry.ProjectiveSpectrum.Proj
+open scoped _root_.AlgebraicGeometry _root_.AlgebraicGeometry.ProjectiveSpectrum _root_.AlgebraicGeometry.ProjectiveSpectrum.Proj
 
-open AlgebraicGeometry
+open AlgebraicGeometry _root_.AlgebraicGeometry
 
 universe u w
 
@@ -134,7 +136,7 @@ function `b / f ^ n` of `b`, both being sections over `D₊(f)`. -/
 theorem chartFraction_pow_mul_left (hf : f ∈ 𝒮 d) (N n : ℕ) (b : 𝒮 (n • d))
     (c : 𝒮 ((N + n) • d)) (hc : (c : S) = f ^ N * (b : S)) :
     chartFraction 𝒮 hf (N + n) c = chartFraction 𝒮 hf n b := by
-  refine congrArg (Proj.awayToSection 𝒮 f).hom (HomogeneousLocalization.val_injective _ ?_)
+  refine congrArg (ProjectiveSpectrum.Proj.awayToSection 𝒮 f).hom (HomogeneousLocalization.val_injective _ ?_)
   rw [HomogeneousLocalization.Away.val_mk, HomogeneousLocalization.Away.val_mk, hc]
   refine Localization.mk_eq_mk_iff.mpr (Localization.r_of_eq ?_)
   change f ^ n * (f ^ N * (b : S)) = f ^ (N + n) * (b : S)
@@ -149,9 +151,9 @@ only propositionally equal to the `n • d` the indexing of `chartFraction` dema
 local equation this way discharges the cast by `subst` once instead of at every use site. -/
 theorem zeroScheme_degreeSection_ideal_basicOpen_of_degree_eq (hf : f ∈ 𝒮 d) (hd : 0 < d)
     (n : ℕ) {m : ℕ} (hm : n • d = m) (b : 𝒮 m) (hb : (b : S) ∈ 𝒮 (n • d))
-    [SheafOfModules.IsInvertible (Proj 𝒮).sheaf.obj (Proj 𝒮).ringCatSheaf.property
+    [SheafOfModules.IsInvertible (AlgebraicGeometry.Proj 𝒮).sheaf.obj (AlgebraicGeometry.Proj 𝒮).ringCatSheaf.property
       (twistingSheafModule 𝒮 (m : ℤ))] :
-    (zeroScheme (Proj 𝒮) (twistingSheafModule 𝒮 (m : ℤ)) (degreeSection 𝒮 m b)).ideal
+    (zeroScheme (AlgebraicGeometry.Proj 𝒮) (twistingSheafModule 𝒮 (m : ℤ)) (degreeSection 𝒮 m b)).ideal
         ⟨Proj.basicOpen 𝒮 f, Proj.isAffineOpen_basicOpen 𝒮 f hf hd⟩
       = Ideal.span {chartFraction 𝒮 hf n ⟨(b : S), hb⟩} := by
   subst hm
@@ -171,7 +173,7 @@ Noetherian hypothesis enters. -/
 theorem mem_idealOfClosedSubscheme_of_forall_chartFraction_mem_ker (hd : 0 < d)
     {ι : Type*} (fam : ι → S) (hfam : ∀ j, fam j ∈ 𝒮 d)
     (hcov : ⨆ j, Proj.basicOpen 𝒮 (fam j) = ⊤)
-    {Z : Scheme.{u}} (i : Z ⟶ Proj 𝒮) [IsClosedImmersion i] {m : ℕ} (z : 𝒮 (m • d))
+    {Z : Scheme.{u}} (i : Z ⟶ AlgebraicGeometry.Proj 𝒮) [IsClosedImmersion i] {m : ℕ} (z : 𝒮 (m • d))
     (hz : ∀ j : ι, chartFraction 𝒮 (hfam j) m z ∈
       RingHom.ker (i.app (Proj.basicOpen 𝒮 (fam j))).hom) :
     (z : S) ∈ idealOfClosedSubscheme 𝒮 i := by
@@ -196,11 +198,11 @@ function of `f ^ N b` is the chart function of `b`, which therefore lies in
 chartwise criterion applies. -/
 theorem mem_idealOfClosedSubscheme_of_forall_mul_mem
     (hgen : Algebra.adjoin (𝒮 0) ((𝒮 1 : Set S)) = ⊤)
-    {Z : Scheme.{u}} (i : Z ⟶ Proj 𝒮) [IsClosedImmersion i] {n : ℕ} (b : 𝒮 n) (N : ℕ)
+    {Z : Scheme.{u}} (i : Z ⟶ AlgebraicGeometry.Proj 𝒮) [IsClosedImmersion i] {n : ℕ} (b : 𝒮 n) (N : ℕ)
     (hb : ∀ y : S, y ∈ 𝒮 N → y * (b : S) ∈ idealOfClosedSubscheme 𝒮 i) :
     (b : S) ∈ idealOfClosedSubscheme 𝒮 i := by
-  have inst : ∀ k : ℤ, SheafOfModules.IsInvertible (Proj 𝒮).sheaf.obj
-      (Proj 𝒮).ringCatSheaf.property (twistingSheaf 𝒮 k) :=
+  have inst : ∀ k : ℤ, SheafOfModules.IsInvertible (AlgebraicGeometry.Proj 𝒮).sheaf.obj
+      (AlgebraicGeometry.Proj 𝒮).ringCatSheaf.property (twistingSheaf 𝒮 k) :=
     algebraicGeometry_isInvertible_twistingSheaf 𝒮 hgen
   have hsm : ∀ {k : ℕ} {x : S}, x ∈ 𝒮 k ↔ x ∈ 𝒮 (k • 1) := by simp
   have hb1 : (b : S) ∈ 𝒮 (n • 1) := hsm.mp b.property
@@ -223,7 +225,7 @@ multiplies into the ideal of a closed subscheme `Z ⊆ Proj 𝒮` already lies i
 No Noetherian hypothesis is needed. -/
 theorem saturated_idealOfClosedSubscheme
     (hgen : Algebra.adjoin (𝒮 0) ((𝒮 1 : Set S)) = ⊤)
-    {Z : Scheme.{u}} (i : Z ⟶ Proj 𝒮) [IsClosedImmersion i] (x : S)
+    {Z : Scheme.{u}} (i : Z ⟶ AlgebraicGeometry.Proj 𝒮) [IsClosedImmersion i] (x : S)
     (hx : ∃ N : ℕ, ∀ y : S, y ∈ 𝒮 N → y * x ∈ idealOfClosedSubscheme 𝒮 i) :
     x ∈ idealOfClosedSubscheme 𝒮 i := by
   classical
@@ -246,7 +248,7 @@ homogeneous ideal `I(Z)`; relevance is
 saturation. -/
 theorem isHomogeneous_and_not_irrelevant_le_of_mem_associatedPrimes_idealOfClosedSubscheme
     [IsNoetherianRing S] (hgen : Algebra.adjoin (𝒮 0) ((𝒮 1 : Set S)) = ⊤)
-    {Z : Scheme.{u}} (i : Z ⟶ Proj 𝒮) [IsClosedImmersion i] {p : Ideal S}
+    {Z : Scheme.{u}} (i : Z ⟶ AlgebraicGeometry.Proj 𝒮) [IsClosedImmersion i] {p : Ideal S}
     (hp : p ∈ Submodule.associatedPrimes (idealOfClosedSubscheme 𝒮 i)) :
     Ideal.IsHomogeneous 𝒮 p ∧ ¬(HomogeneousIdeal.irrelevant 𝒮).toIdeal ≤ p :=
   Stacks.GradedRing.isHomogeneous_and_not_irrelevant_le_of_mem_associatedPrimes 𝒮
@@ -263,7 +265,7 @@ that some whole degree of `R[T₀, …, T_{e-1}]` multiplies into the ideal of `
 lies in it. The degree-one generation hypothesis of the general statement holds for a polynomial
 ring. -/
 theorem projectiveSpace_saturated_idealOfClosedSubscheme {Z : Scheme.{u}}
-    (i : Z ⟶ Proj (MvPolynomial.homogeneousSubmodule (Fin e) R)) [IsClosedImmersion i]
+    (i : Z ⟶ AlgebraicGeometry.Proj (MvPolynomial.homogeneousSubmodule (Fin e) R)) [IsClosedImmersion i]
     (x : MvPolynomial (Fin e) R)
     (hx : ∃ N : ℕ, ∀ y : MvPolynomial (Fin e) R,
       y ∈ MvPolynomial.homogeneousSubmodule (Fin e) R N →
@@ -276,7 +278,7 @@ theorem projectiveSpace_saturated_idealOfClosedSubscheme {Z : Scheme.{u}}
 subscheme is a homogeneous prime not containing the irrelevant ideal.** -/
 theorem projectiveSpace_isHomogeneous_and_not_irrelevant_le_of_mem_associatedPrimes
     [IsNoetherianRing R] {Z : Scheme.{u}}
-    (i : Z ⟶ Proj (MvPolynomial.homogeneousSubmodule (Fin e) R)) [IsClosedImmersion i]
+    (i : Z ⟶ AlgebraicGeometry.Proj (MvPolynomial.homogeneousSubmodule (Fin e) R)) [IsClosedImmersion i]
     {p : Ideal (MvPolynomial (Fin e) R)}
     (hp : p ∈ Submodule.associatedPrimes
       (idealOfClosedSubscheme (MvPolynomial.homogeneousSubmodule (Fin e) R) i)) :
@@ -291,3 +293,4 @@ end ProjectiveSpace
 end AlgebraicGeometry.ProjectiveSpectrum.Proj
 
 end
+end Stacks

@@ -19,11 +19,13 @@ finite-product-preserving functor to types.
 
 @[expose] public section
 
+namespace Stacks
 open CategoryTheory Limits
 
 universe t t' w v u
 
 namespace CategoryTheory.Functor
+open scoped _root_.CategoryTheory.Functor
 
 variable {D : Type u} [Category.{v} D] [HasFiniteProducts D]
 
@@ -171,6 +173,7 @@ end CategoryTheory.Functor
 /-! ## Sections of a sheaf of types -/
 
 namespace CategoryTheory.Sheaf
+open scoped _root_.CategoryTheory.Sheaf
 
 variable {C : Type u} [Category.{v} C] (J : GrothendieckTopology C)
 
@@ -220,6 +223,7 @@ end CategoryTheory.Sheaf
 /-! ## The sheaf condition for a presheaf of rings -/
 
 namespace CategoryTheory.Presheaf
+open scoped _root_.CategoryTheory.Presheaf
 
 open Opposite
 
@@ -296,8 +300,9 @@ end CategoryTheory.Presheaf
 /-! ## Pointwise operations on sheaves of types -/
 
 namespace CategoryTheory.Sheaf
+open scoped _root_.CategoryTheory.Sheaf
 
-open _root_.CategoryTheory.Functor
+open _root_.CategoryTheory.Functor _root_.Stacks.CategoryTheory.Functor
 
 variable {C : Type u} [Category.{v} C] {J : GrothendieckTopology C}
 
@@ -630,3 +635,4 @@ noncomputable def ringObjHom :
 end RingTransport
 
 end CategoryTheory.Sheaf
+end Stacks

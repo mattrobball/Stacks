@@ -80,24 +80,24 @@ theorem complementZeroLocus_eq (A : Type u) [CommRing A] (I : Ideal A) :
 complement `W` of the support of `J` factors as an affine morphism `W ⟶ X'` followed by `b`. -/
 theorem exists_affineHom_to_blowUp {X : Scheme.{u}} (J : X.IdealSheafData) (W : X.Opens)
     (hW : W = J.support.compl) :
-    ∃ j : (W : Scheme) ⟶ blowUp J, IsAffineHom j ∧ j ≫ blowUpToBase J = W.ι := by
+    ∃ j : (W : Scheme) ⟶ AlgebraicGeometry.blowUp J, IsAffineHom j ∧ j ≫ AlgebraicGeometry.blowUpToBase J = W.ι := by
   subst hW
-  have hiso : IsIso (blowUpToBase J ∣_ J.support.compl) :=
-    isIso_blowUp_restrict_compl_support J
-  have hpre : blowUpToBase J ⁻¹ᵁ J.support.compl = (exceptionalIdeal J).support.compl := by
+  have hiso : IsIso (AlgebraicGeometry.blowUpToBase J ∣_ J.support.compl) :=
+    AlgebraicGeometry.isIso_blowUp_restrict_compl_support J
+  have hpre : AlgebraicGeometry.blowUpToBase J ⁻¹ᵁ J.support.compl = (AlgebraicGeometry.exceptionalIdeal J).support.compl := by
     apply TopologicalSpace.Opens.ext
-    change (blowUpToBase J).base ⁻¹' ((J.support : Set X)ᶜ)
-      = ((exceptionalIdeal J).support : Set (blowUp J))ᶜ
+    change (AlgebraicGeometry.blowUpToBase J).base ⁻¹' ((J.support : Set X)ᶜ)
+      = ((AlgebraicGeometry.exceptionalIdeal J).support : Set (AlgebraicGeometry.blowUp J))ᶜ
     rw [Set.preimage_compl, Scheme.IdealSheafData.support_comap]
     rfl
-  have haff : IsAffineHom (blowUpToBase J ⁻¹ᵁ J.support.compl).ι := by
+  have haff : IsAffineHom (AlgebraicGeometry.blowUpToBase J ⁻¹ᵁ J.support.compl).ι := by
     rw [hpre]
     exact Stacks.Divisors.isAffineHom_compl_of_isEffectiveCartierDivisor _
       (Stacks.BlowUpChartCover.isEffectiveCartierDivisor_exceptionalIdeal J)
-  refine ⟨(asIso (blowUpToBase J ∣_ J.support.compl)).inv ≫
-    (blowUpToBase J ⁻¹ᵁ J.support.compl).ι, inferInstance, ?_⟩
-  rw [Category.assoc, ← morphismRestrict_ι (blowUpToBase J) J.support.compl]
-  exact (asIso (blowUpToBase J ∣_ J.support.compl)).inv_hom_id_assoc _
+  refine ⟨(asIso (AlgebraicGeometry.blowUpToBase J ∣_ J.support.compl)).inv ≫
+    (AlgebraicGeometry.blowUpToBase J ⁻¹ᵁ J.support.compl).ι, inferInstance, ?_⟩
+  rw [Category.assoc, ← morphismRestrict_ι (AlgebraicGeometry.blowUpToBase J) J.support.compl]
+  exact (asIso (AlgebraicGeometry.blowUpToBase J ∣_ J.support.compl)).inv_hom_id_assoc _
 
 /-- Let `X` be an affine locally Noetherian scheme, `J` an ideal sheaf on `X` and `W` the
 complement of its support, with `W ⟶ X` quasi-compact. If every fibre of the blowup of `J` has
@@ -106,7 +106,7 @@ dimension at most `e`, then `Hⁿ(W, 𝓕) = 0` for every quasi-coherent `𝓕` 
 theorem isZero_hgroup_of_blowUp_fibre_dim_le
     {X : Scheme.{u}} [IsAffine X] [IsLocallyNoetherian X] (J : X.IdealSheafData)
     (W : X.Opens) (hW : W = J.support.compl) (hqc : QuasiCompact W.ι) (e : ℕ)
-    (hdim : ∀ y : X, topologicalKrullDim ((blowUpToBase J).fiber y) ≤ (e : WithBot ℕ∞))
+    (hdim : ∀ y : X, topologicalKrullDim ((AlgebraicGeometry.blowUpToBase J).fiber y) ≤ (e : WithBot ℕ∞))
     (F : (W : Scheme).Modules) (hF : F.IsQuasicoherent)
     (n : ℕ) (hn : e + 1 ≤ n) :
     IsZero (Hgroup (W : Scheme).ringCatSheaf ⊤ n F) := by
@@ -120,19 +120,19 @@ theorem isZero_hgroup_of_blowUp_fibre_dim_le
       IsZero (((Scheme.Modules.pushforward j).rightDerived q).obj F) :=
     fun q hq => Stacks.AffineHigherDirectImage.isZero_rightDerived_pushforward j F q hq
   have hbvan : ∀ p : ℕ, e + 1 ≤ p →
-      IsZero (((Scheme.Modules.pushforward (blowUpToBase J)).rightDerived p).obj
+      IsZero (((Scheme.Modules.pushforward (AlgebraicGeometry.blowUpToBase J)).rightDerived p).obj
         ((Scheme.Modules.pushforward j).obj F)) := by
     intro p hp
     refine (Stacks.DerivedIndexing.isZero_rightDerivedPlus_obj_iff
-      (Scheme.Modules.pushforward (blowUpToBase J)) (rfl : ((p : ℤ)) = (p : ℤ)) _).1 ?_
+      (Scheme.Modules.pushforward (AlgebraicGeometry.blowUpToBase J)) (rfl : ((p : ℤ)) = (p : ℤ)) _).1 ?_
     refine AlgebraicGeometry.isZero_of_forall_isZero_stalk _ fun y => ?_
     exact isZero_stalk_rightDerivedPlus_of_fiber_dimension_le_of_isQuasicoherent
-      (blowUpToBase J) y e (hdim y) ((Scheme.Modules.pushforward j).obj F) (p : ℤ) (by omega)
+      (AlgebraicGeometry.blowUpToBase J) y e (hdim y) ((Scheme.Modules.pushforward j).obj F) (p : ℤ) (by omega)
   have hvan : ∀ q : ℕ, e + 1 ≤ q →
-      IsZero (((Scheme.Modules.pushforward W.ι).rightDerivedPlus (q : ℤ)).obj F) := by
+      IsZero (((CategoryTheory.Functor.rightDerivedPlus (Scheme.Modules.pushforward W.ι) (q : ℤ))).obj F) := by
     intro q hq
     have hc := isZero_rightDerived_pushforward_comp_of_isZero
-      j (blowUpToBase J) F (e + 1) hFvan hbvan q hq
+      j (AlgebraicGeometry.blowUpToBase J) F (e + 1) hFvan hbvan q hq
     rw [hjcomp] at hc
     exact (Stacks.DerivedIndexing.isZero_rightDerivedPlus_obj_iff
       (Scheme.Modules.pushforward W.ι) (rfl : ((q : ℤ)) = (q : ℤ)) _).2 hc
@@ -142,7 +142,7 @@ theorem isZero_hgroup_of_blowUp_fibre_dim_le
 /-- If every fibre of the blowup of an ideal sheaf `J` on `X` is empty, then the support of `J` is
 all of `X`. -/
 theorem support_eq_univ_of_blowUp_fibre_isEmpty {X : Scheme.{u}} (J : X.IdealSheafData)
-    (hdim : ∀ y : X, topologicalKrullDim ((blowUpToBase J).fiber y) < (0 : WithBot ℕ∞)) :
+    (hdim : ∀ y : X, topologicalKrullDim ((AlgebraicGeometry.blowUpToBase J).fiber y) < (0 : WithBot ℕ∞)) :
     (J.support : Set X) = Set.univ := by
   obtain ⟨j, -, hjcomp⟩ := exists_affineHom_to_blowUp J J.support.compl rfl
   refine Set.eq_univ_of_forall fun x => ?_
@@ -152,13 +152,13 @@ theorem support_eq_univ_of_blowUp_fibre_isEmpty {X : Scheme.{u}} (J : X.IdealShe
       = ((J.support.compl : X.Opens) : Set X) :=
     Scheme.Opens.range_ι (J.support.compl : X.Opens)
   have hsub : Set.range (⇑(Scheme.Opens.ι J.support.compl))
-      ⊆ Set.range (⇑(blowUpToBase J)) := by
+      ⊆ Set.range (⇑(AlgebraicGeometry.blowUpToBase J)) := by
     rw [← hjcomp]
     rintro y ⟨t, ht⟩
     exact ⟨j t, by rw [← ht, Scheme.Hom.comp_apply]⟩
-  obtain ⟨y, hy⟩ : x ∈ Set.range (⇑(blowUpToBase J)) := hsub (hrangeEq ▸ hxW)
-  obtain ⟨z⟩ : Nonempty ((blowUpToBase J).fiber x) := ⟨hy ▸ (blowUpToBase J).asFiber y⟩
-  have hnonneg : (0 : WithBot ℕ∞) ≤ topologicalKrullDim ((blowUpToBase J).fiber x) := by
+  obtain ⟨y, hy⟩ : x ∈ Set.range (⇑(AlgebraicGeometry.blowUpToBase J)) := hsub (hrangeEq ▸ hxW)
+  obtain ⟨z⟩ : Nonempty ((AlgebraicGeometry.blowUpToBase J).fiber x) := ⟨hy ▸ (AlgebraicGeometry.blowUpToBase J).asFiber y⟩
+  have hnonneg : (0 : WithBot ℕ∞) ≤ topologicalKrullDim ((AlgebraicGeometry.blowUpToBase J).fiber x) := by
     rw [topologicalKrullDim, Order.krullDim_nonneg_iff]
     exact ⟨⟨closure ({z} : Set _), isIrreducible_singleton.closure, isClosed_closure⟩⟩
   exact absurd (hdim x) (not_lt_of_ge hnonneg)
@@ -178,7 +178,7 @@ The Leray spectral sequence then gives `Rⁿ (b ∘ j)_* 𝓕 = 0` for `n ≥ d`
 theorem cohomologicalDimension_le_of_blowUp_fibre_dim_lt
     (A : Type u) [CommRing A] [IsNoetherianRing A] (I : Ideal A) (d : ℕ)
     (hdim : ∀ y : Spec (CommRingCat.of A),
-      topologicalKrullDim ((blowUpToBase (specIdealSheaf A I)).fiber y) < (d : WithBot ℕ∞)) :
+      topologicalKrullDim ((AlgebraicGeometry.blowUpToBase (specIdealSheaf A I)).fiber y) < (d : WithBot ℕ∞)) :
     cohomologicalDimension A I I.fg_of_isNoetherianRing ≤ (d : ℤ) := by
   have hI : I.FG := I.fg_of_isNoetherianRing
   refine cohomologicalDimension_le A I hI (d : ℤ) ⟨by omega, ?_⟩

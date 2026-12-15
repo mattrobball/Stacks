@@ -31,17 +31,19 @@ functor `Stacks.SheafOfModules.openSubspaceSiteFunctor`.
 * [Stacks Project, Section 17.21](https://stacks.math.columbia.edu/tag/01CF)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Sheaf Opposite
-  AlgebraicGeometry TopologicalSpace RingedSpaceModuleAdjunction
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.Sheaf Opposite
+  _root_.AlgebraicGeometry _root_.TopologicalSpace RingedSpaceModuleAdjunction
   Stacks.SheafOfModules.PushforwardSheafification
 
 universe u
 
 namespace SheafOfModules
+open scoped _root_.SheafOfModules
 
-open _root_.SheafOfModules.GradedAlgebra Stacks.SheafOfModules
+open _root_.Stacks.SheafOfModules.GradedAlgebra Stacks.SheafOfModules
 
 variable {X : RingedSpace.{u, u}} (M : SheafOfModules.{u} (structureSheafRing X))
   (A : GradedAlgebra.{u, u} (structureSheafRing X)) (gen : M ⟶ A.piece 1)
@@ -148,3 +150,4 @@ end Canonical
 end SheafOfModules
 
 end
+end Stacks

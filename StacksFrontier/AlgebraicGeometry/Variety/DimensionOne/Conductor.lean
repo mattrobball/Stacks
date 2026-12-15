@@ -33,7 +33,9 @@ multiplication by `I` is unchanged after quotienting a flat module by its `J`-mu
 
 @[expose] public section
 
+namespace Stacks
 namespace Ideal
+open scoped _root_.Ideal
 
 universe u v
 
@@ -104,3 +106,4 @@ public theorem multipleQuotientMap_bijective
     exact ⟨⟨x, hx⟩, Subtype.ext hxy⟩
 
 end Ideal
+end Stacks

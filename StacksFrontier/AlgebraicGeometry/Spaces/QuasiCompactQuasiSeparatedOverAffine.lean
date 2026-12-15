@@ -74,15 +74,17 @@ through the permanence property avoids that transport entirely.
 * [Stacks Project, Tag 073K](https://stacks.math.columbia.edu/tag/073K)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-! ### Quasi-separatedness of an affine algebraic space -/
 
@@ -92,11 +94,11 @@ The representing object has affine underlying scheme, hence quasi-separated unde
 topological space, so the isomorphism with the presheaf it represents exhibits the space as a
 quasi-separated scheme in the sense of Stacks 03JX condition (ι); the implication `(ι) ⇒ (η)`
 is `AlgebraicGeometry.Space.isAbsolutelyQuasiSeparated_of_isQuasiSeparatedScheme`. -/
-theorem IsAffineSpace.isAbsolutelyQuasiSeparated (hZ : B.Contains (⊤_ Scheme.{u}))
+theorem IsAffineSpace.isAbsolutelyQuasiSeparated (hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u}))
     {F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (h : IsAffineSpace B S hS F) :
     IsAbsolutelyQuasiSeparated B S hS hZ F := by
   obtain ⟨T, hT, ⟨e⟩⟩ := h
-  have _ : IsAffine ((BigFppfOver.toScheme B S hS).obj T) := hT
+  have _ : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj T) := hT
   exact isAbsolutelyQuasiSeparated_of_isQuasiSeparatedScheme B S hS F hZ
     ⟨T, inferInstance, ⟨Functor.representableByEquiv.symm e.symm⟩⟩
 
@@ -131,7 +133,7 @@ An affine algebraic space is quasi-separated over the terminal scheme, so Stacks
 applies to `f`.  Algebraicity of the source enters there, through representability of the
 relative diagonal of `f`. -/
 theorem isAbsolutelyQuasiSeparated_of_isQuasiSeparated_of_isAffineSpace
-    (hZ : B.Contains (⊤_ Scheme.{u})) (f : X ⟶ Y) (hX : IsAlgebraicSpace B S hS X)
+    (hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u})) (f : X ⟶ Y) (hX : IsAlgebraicSpace B S hS X)
     (hY : IsAffineSpace B S hS Y) (hf : IsQuasiSeparated B S hS f) :
     IsAbsolutelyQuasiSeparated B S hS hZ X :=
   isAbsolutelyQuasiSeparated_of_isQuasiSeparated B S hS hZ hX
@@ -140,3 +142,4 @@ theorem isAbsolutelyQuasiSeparated_of_isQuasiSeparated_of_isAffineSpace
 end AlgebraicGeometry.Space
 
 end
+end Stacks

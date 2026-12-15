@@ -47,13 +47,15 @@ itself and characterized by its composites with all limit projections.
 * [Stacks Project, Tag 07KZ](https://stacks.math.columbia.edu/tag/07KZ)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
 universe w v u
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Pretriangulated
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.Pretriangulated
 
 namespace DerivedCategory
+open scoped _root_.DerivedCategory
 
 variable {A : Type u} [Category.{v} A] [Abelian A]
   [HasProductsOfShape ℕ A] [HasExactLimitsOfShape (Discrete ℕ) A]
@@ -100,8 +102,8 @@ theorem exists_milnor_shortExact_of_distTriang
   let d : (∏ᶜ X) ⟶ ∏ᶜ X := Pi.lift fun n =>
     Pi.π X n - Pi.π X (n + 1) ≫ F.map (homOfLE (Nat.le_succ n)).op
   let T := Triangle.mk a d b
-  let H := homologyFunctor A r
-  let H₁ := homologyFunctor A (r - 1)
+  let H := _root_.DerivedCategory.homologyFunctor A r
+  let H₁ := _root_.DerivedCategory.homologyFunctor A (r - 1)
   let δ₁ := Pi.lift fun n : ℕ =>
     Pi.π (fun n => H₁.obj (X n)) n - Pi.π (fun n => H₁.obj (X n)) (n + 1) ≫
       H₁.map (F.map (homOfLE (Nat.le_succ n)).op)
@@ -117,19 +119,19 @@ theorem exists_milnor_shortExact_of_distTriang
     Stacks.DerivedLimit.map_inverseSystemDifference_comp_piComparison H₁ F
   have hd₀ : H.map d ≫ e₀.hom = e₀.hom ≫ δ₀ :=
     Stacks.DerivedLimit.map_inverseSystemDifference_comp_piComparison H F
-  let c := HomologySequence.δ T (r - 1) r
+  let c := _root_.DerivedCategory.HomologySequence.δ T (r - 1) r
   have hc : δ₁ ≫ e₁.inv ≫ c = 0 := by
     rw [← cancel_epi e₁.hom, ← Category.assoc, ← hd₁]
     simp only [Category.assoc, Iso.hom_inv_id_assoc, comp_zero]
-    exact HomologySequence.comp_δ T hT (r - 1) r
+    exact _root_.DerivedCategory.HomologySequence.comp_δ T hT (r - 1) r
   have had : a ≫ d = 0 := comp_distTriang_mor_zero₁₂ T hT
-  have hca : c ≫ H.map a = 0 := HomologySequence.δ_comp T hT (r - 1) r
+  have hca : c ≫ H.map a = 0 := _root_.DerivedCategory.HomologySequence.δ_comp T hT (r - 1) r
   have ha : (H.map a ≫ e₀.hom) ≫ δ₀ = 0 := by
     rw [Category.assoc, ← hd₀, ← Category.assoc, ← H.map_comp, had, H.map_zero, zero_comp]
   let i := cokernel.desc δ₁ (e₁.inv ≫ c) hc
   let q₀ := kernel.lift δ₀ (H.map a ≫ e₀.hom) ha
   let eLim : limit (F ⋙ H) ≅ kernel δ₀ :=
-    (inverseSystemLimitKernelForkIsLimit (F ⋙ H)).conePointUniqueUpToIso
+    (CategoryTheory.Limits.inverseSystemLimitKernelForkIsLimit (F ⋙ H)).conePointUniqueUpToIso
       (limit.isLimit _)
   let q := q₀ ≫ eLim.inv
   have heLim : eLim.hom ≫ kernel.ι δ₀ = Pi.lift (fun n : ℕ => limit.π (F ⋙ H) ⟨n⟩) :=
@@ -145,10 +147,10 @@ theorem exists_milnor_shortExact_of_distTriang
     refine limit.hom_ext fun ⟨n⟩ => ?_
     simp only [Category.assoc, hqn, reassoc_of% hi, reassoc_of% hca, zero_comp, comp_zero]
   have hprev : (ShortComplex.mk δ₁ (e₁.inv ≫ c) hc).Exact := by
-    apply ShortComplex.exact_of_iso _ (HomologySequence.exact₃ T hT (r - 1) r)
+    apply ShortComplex.exact_of_iso _ (_root_.DerivedCategory.HomologySequence.exact₃ T hT (r - 1) r)
     exact ShortComplex.isoMk e₁ e₁ (Iso.refl _) (by simpa [T, H₁] using hd₁.symm) (by simp [c])
   have hcurr : (ShortComplex.mk (H.map a ≫ e₀.hom) δ₀ ha).Exact := by
-    apply ShortComplex.exact_of_iso _ (HomologySequence.exact₂ T hT r)
+    apply ShortComplex.exact_of_iso _ (_root_.DerivedCategory.HomologySequence.exact₂ T hT r)
     exact ShortComplex.isoMk (Iso.refl _) e₀ e₀ (by simp [T, H]) (by simpa [T, H] using hd₀.symm)
   have : Mono i := hprev.mono_cokernelDesc
   have : Epi q₀ := hcurr.epi_kernelLift
@@ -158,7 +160,7 @@ theorem exists_milnor_shortExact_of_distTriang
   let S := ShortComplex.mk i (H.map a) (by
     rw [← cancel_epi (cokernel.π δ₁), ← Category.assoc, hi]
     simp only [Category.assoc, hca, comp_zero])
-  let φ : ShortComplex.mk c (H.map a) (HomologySequence.δ_comp T hT (r - 1) r) ⟶ S :=
+  let φ : ShortComplex.mk c (H.map a) (_root_.DerivedCategory.HomologySequence.δ_comp T hT (r - 1) r) ⟶ S :=
     { τ₁ := e₁.hom ≫ cokernel.π δ₁
       τ₂ := 𝟙 _
       τ₃ := 𝟙 _
@@ -166,7 +168,7 @@ theorem exists_milnor_shortExact_of_distTriang
       comm₂₃ := by simp [S] }
   have hS : S.Exact :=
     (ShortComplex.exact_iff_of_epi_of_isIso_of_mono φ).mp
-      (HomologySequence.exact₁ T hT (r - 1) r)
+      (_root_.DerivedCategory.HomologySequence.exact₁ T hT (r - 1) r)
   let ψ : ShortComplex.mk i q hiq ⟶ S :=
     { τ₁ := 𝟙 _
       τ₂ := 𝟙 _
@@ -178,3 +180,4 @@ theorem exists_milnor_shortExact_of_distTriang
 end DerivedCategory
 
 end
+end Stacks

@@ -26,7 +26,9 @@ strictly larger than `S ⊔ S'`; the statement here names the product submonoid 
 
 @[expose] public section
 
+namespace Stacks
 namespace IsLocalization
+open scoped _root_.IsLocalization
 
 variable {A : Type*} [CommRing A] (S S' : Submonoid A) (B T : Type*) [CommRing B] [CommRing T]
   [Algebra A B] [Algebra B T] [Algebra A T] [IsScalarTower A B T]
@@ -69,3 +71,4 @@ noncomputable def algEquivSupOfIsLocalizationMap [IsLocalization S' B]
   IsLocalization.algEquiv (S ⊔ S') (Localization (S ⊔ S')) T
 
 end IsLocalization
+end Stacks

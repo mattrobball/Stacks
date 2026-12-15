@@ -13,17 +13,19 @@ public import StacksFrontier.AlgebraicGeometry.Spaces.PointsTopologyUnique
   chart on which the function is locally constant.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory Topology
+open _root_.CategoryTheory _root_.Topology
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] pointTopology
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **Local constancy on the points of an algebraic space is étale local.** A function on `|X|`
 is locally constant as soon as every point is the image of a point of an étale chart
@@ -33,7 +35,7 @@ theorem isLocallyConstant_of_forall_exists_chart {X : (BigFppfOver B S hS)ᵒᵖ
     (hX : IsAlgebraicSpace B S hS X) {Y : Type*} (f : points B S hS X → Y)
     (h : ∀ x, ∃ (U : BigFppfOver B S hS) (φ : yoneda.obj U ⟶ X)
       (_ : (MorphismProperty.presheaf (MorphismProperty.inverseImage
-        (@Etale.{u} : MorphismProperty Scheme.{u}) (BigFppfOver.toScheme B S hS))) φ)
+        (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}) (BigFppfOver.toScheme B S hS))) φ)
       (u : (BigFppfOver.toScheme B S hS).obj U),
       pointsMap B S hS (yoneda.obj U) φ ((schemePointsHomeomorph B S hS U).symm u) = x ∧
         IsLocallyConstant (f ∘ pointsMap B S hS (yoneda.obj U) φ ∘
@@ -54,3 +56,4 @@ theorem isLocallyConstant_of_forall_exists_chart {X : (BigFppfOver B S hS)ᵒᵖ
 end AlgebraicGeometry.Space
 
 end
+end Stacks

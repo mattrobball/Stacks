@@ -43,9 +43,10 @@ subscheme with generic point `x`. This file computes
 * [Stacks Project, Tag 0EME](https://stacks.math.columbia.edu/tag/0EME)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory TopologicalSpace
+open _root_.CategoryTheory TopologicalSpace
 open Stacks.AlgebraicGeometry.CodimensionOneObstruction
 
 universe u
@@ -90,16 +91,17 @@ theorem isAssociatedPrimeStacks_comap_iff_of_surjective {R S : Type*} [CommRing 
     exact ⟨hprime.mpr hp, n, by rw [hann n, hn]⟩
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- For a closed immersion `i : W ⟶ U` and a quasi-coherent `𝒪_W`-module `M`, the point `i w`
 is associated to `i_* M` exactly when `w` is associated to `M`. -/
-theorem isAssociatedPoint_pushforward_iff_of_isClosedImmersion {W U : Scheme.{u}} (i : W ⟶ U)
-    [IsClosedImmersion i] (M : W.Modules) [M.IsQuasicoherent] (w : W) :
-    Stacks.Divisors.IsAssociatedPoint ((Scheme.Modules.pushforward i).obj M) (i w) ↔
+theorem isAssociatedPoint_pushforward_iff_of_isClosedImmersion {W U : AlgebraicGeometry.Scheme.{u}} (i : W ⟶ U)
+    [AlgebraicGeometry.IsClosedImmersion i] (M : W.Modules) [M.IsQuasicoherent] (w : W) :
+    Stacks.Divisors.IsAssociatedPoint ((AlgebraicGeometry.Scheme.Modules.pushforward i).obj M) (i w) ↔
       Stacks.Divisors.IsAssociatedPoint M w := by
   have hfib : i ⁻¹' ({i w} : Set U) = {w} :=
     Set.eq_singleton_iff_unique_mem.2
-      ⟨rfl, fun z hz ↦ (IsClosedImmersion.isClosedEmbedding i).injective hz⟩
+      ⟨rfl, fun z hz ↦ (AlgebraicGeometry.IsClosedImmersion.isClosedEmbedding i).injective hz⟩
   obtain ⟨e⟩ := stalk_isomorphic_pushforward_of_finite_singleton_fiber i w hfib M
   let φ := ConcreteCategory.hom (i.stalkMap w)
   let _ : Module (U.presheaf.stalk (i w))
@@ -124,8 +126,8 @@ Associated and weakly associated points agree on a locally Noetherian scheme
 of the irreducible components ([Stacks, Tag 0EME]); and an irreducible sober `T0` space has
 exactly one of those. -/
 @[ega "IV 3.2.1" "special case"]
-theorem schemeAssociatedPoints_eq_singleton_genericPoint (W : Scheme.{u}) [IsIntegral W]
-    [IsLocallyNoetherian W] :
+theorem schemeAssociatedPoints_eq_singleton_genericPoint (W : AlgebraicGeometry.Scheme.{u}) [AlgebraicGeometry.IsIntegral W]
+    [AlgebraicGeometry.IsLocallyNoetherian W] :
     Stacks.Divisors.schemeAssociatedPoints W = {genericPoint W} :=
   calc Stacks.Divisors.schemeAssociatedPoints W
       = Stacks.Divisors.schemeWeaklyAssociatedPoints W :=
@@ -135,10 +137,10 @@ theorem schemeAssociatedPoints_eq_singleton_genericPoint (W : Scheme.{u}) [IsInt
 
 /-- If `W` is integral and locally Noetherian and `i : W ⟶ U` is a closed immersion, the only
 point of `U` associated to `i_* 𝒪_W` is the image of the generic point of `W`. -/
-theorem associatedPoints_pushforward_unit_eq_singleton {W U : Scheme.{u}} (i : W ⟶ U)
-    [IsClosedImmersion i] [IsIntegral W] [IsLocallyNoetherian W] :
+theorem associatedPoints_pushforward_unit_eq_singleton {W U : AlgebraicGeometry.Scheme.{u}} (i : W ⟶ U)
+    [AlgebraicGeometry.IsClosedImmersion i] [AlgebraicGeometry.IsIntegral W] [AlgebraicGeometry.IsLocallyNoetherian W] :
     Stacks.Divisors.associatedPoints
-        ((Scheme.Modules.pushforward i).obj (SheafOfModules.unit W.ringCatSheaf))
+        ((AlgebraicGeometry.Scheme.Modules.pushforward i).obj (SheafOfModules.unit W.ringCatSheaf))
       = {i (genericPoint W)} := by
   refine Set.eq_singleton_iff_unique_mem.2 ⟨?_, fun y hy ↦ ?_⟩
   · exact (isAssociatedPoint_pushforward_iff_of_isClosedImmersion i _ _).mpr
@@ -154,21 +156,21 @@ theorem associatedPoints_pushforward_unit_eq_singleton {W U : Scheme.{u}} (i : W
 /-- For `x` a point of a locally Noetherian scheme `U` and
 `i_x : W_x → U` the integral closed subscheme with generic point `x`, the only point of `U`
 associated to `i_{x,*} 𝒪_{W_x}` is `x` itself. -/
-theorem associatedPoints_pointClosureStructureSheaf {U : Scheme.{u}} [IsLocallyNoetherian U]
+theorem associatedPoints_pointClosureStructureSheaf {U : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsLocallyNoetherian U]
     (x : U) : Stacks.Divisors.associatedPoints (pointClosureStructureSheaf x) = {x} := by
-  have : IsIntegral (Scheme.IdealSheafData.vanishingIdeal
+  have : AlgebraicGeometry.IsIntegral (AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal
       (Closeds.closure ({x} : Set U))).subscheme :=
     Scheme.IdealSheafData.isIntegral_subscheme_vanishingIdeal_closure x
-  have : IsLocallyNoetherian (Scheme.IdealSheafData.vanishingIdeal
+  have : AlgebraicGeometry.IsLocallyNoetherian (AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal
       (Closeds.closure ({x} : Set U))).subscheme :=
     Scheme.IdealSheafData.isLocallyNoetherian_subscheme _
   have h := associatedPoints_pushforward_unit_eq_singleton
-    (Scheme.IdealSheafData.vanishingIdeal (Closeds.closure ({x} : Set U))).subschemeι
+    (AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal (Closeds.closure ({x} : Set U))).subschemeι
   rwa [Scheme.IdealSheafData.subschemeι_genericPoint_vanishingIdeal_closure x] at h
 
 /-- The inclusion `Ass(i_{x,*} 𝒪_{W_x}) ⊆ {x}`. -/
-theorem associatedPoints_pointClosureStructureSheaf_subset {U : Scheme.{u}}
-    [IsLocallyNoetherian U] (x : U) :
+theorem associatedPoints_pointClosureStructureSheaf_subset {U : AlgebraicGeometry.Scheme.{u}}
+    [AlgebraicGeometry.IsLocallyNoetherian U] (x : U) :
     Stacks.Divisors.associatedPoints (pointClosureStructureSheaf x) ⊆ {x} :=
   (associatedPoints_pointClosureStructureSheaf x).le
 
@@ -177,15 +179,15 @@ theorem associatedPoints_pointClosureStructureSheaf_subset {U : Scheme.{u}}
 coherent. If `φ` is injective on the stalk at `x`, then the pushforward of `i_{x,*} 𝒪_{W_x}`
 along `j` is coherent. -/
 theorem isCoherent_pushforward_pointClosure_of_injective_stalk_at
-    {U X : Scheme.{u}} [IsLocallyNoetherian X] (j : U ⟶ X) [IsOpenImmersion j] (x : U)
+    {U X : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsLocallyNoetherian X] (j : U ⟶ X) [AlgebraicGeometry.IsOpenImmersion j] (x : U)
     {F : U.Modules} [F.IsQuasicoherent]
     (φ : pointClosureStructureSheaf x ⟶ F)
     (hφ : Function.Injective
         ((TopCat.Presheaf.stalkFunctor AddCommGrpCat.{u} x).map
           ((PresheafOfModules.toPresheaf U.ringCatSheaf.obj).map φ.val)).hom)
-    (hF : ((Scheme.Modules.pushforward j).obj F).IsCoherent) :
-    ((Scheme.Modules.pushforward j).obj (pointClosureStructureSheaf x)).IsCoherent := by
-  have : IsLocallyNoetherian U := isLocallyNoetherian_of_isOpenImmersion j
+    (hF : (Root.SheafOfModules.IsCoherent ((AlgebraicGeometry.Scheme.Modules.pushforward j).obj F))) :
+    (Root.SheafOfModules.IsCoherent ((AlgebraicGeometry.Scheme.Modules.pushforward j).obj (pointClosureStructureSheaf x))) := by
+  have : AlgebraicGeometry.IsLocallyNoetherian U := AlgebraicGeometry.isLocallyNoetherian_of_isOpenImmersion j
   refine isCoherent_pushforward_pointClosure_of_injective_on_associatedPoints j x φ (fun y ↦ ?_) hF
   rcases eq_or_ne y x with rfl | hy
   · exact Or.inl hφ
@@ -194,3 +196,4 @@ theorem isCoherent_pushforward_pointClosure_of_injective_stalk_at
 end AlgebraicGeometry
 
 end
+end Stacks

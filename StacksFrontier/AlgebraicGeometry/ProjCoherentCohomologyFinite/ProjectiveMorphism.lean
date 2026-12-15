@@ -71,7 +71,7 @@ of `Stacks.AlgebraicGeometry.ProjPolyChart.projCompare` carries the structure mo
 `Proj` model to that of the base-change model. -/
 theorem projCompare_inv_comp_projToSpecCoeff (n : ℕ) :
     (asIso (projCompare R n)).inv ≫ projToSpecCoeff R n
-      = projectiveSpaceOver n (Spec (CommRingCat.of R)) ↘ Spec (CommRingCat.of R) :=
+      = AlgebraicGeometry.projectiveSpaceOver n (Spec (CommRingCat.of R)) ↘ Spec (CommRingCat.of R) :=
   Eq.trans
     (congrArg (fun m => (asIso (projCompare R n)).inv ≫ m) (projCompare_fst R n).symm)
     ((asIso (projCompare R n)).inv_hom_id_assoc _)
@@ -102,9 +102,9 @@ theorem isIso_projToSpecCoeff_zero : IsIso (projToSpecCoeff R 0) := by
 coherent.** For `R` Noetherian and `g : Y ⟶ Spec R` H-projective, `R^q g_* 𝒢` is coherent for
 every coherent `𝒢` and every `q`. -/
 theorem isCoherent_rightDerived_of_isProjectiveMorphism [IsNoetherianRing R] {Y : Scheme.{u}}
-    (g : Y ⟶ Spec (CommRingCat.of R)) (hg : IsProjectiveMorphism g)
-    (G : Y.Modules) (hG : G.IsCoherent) (q : ℕ) :
-    (((Scheme.Modules.pushforward g).rightDerived q).obj G).IsCoherent := by
+    (g : Y ⟶ Spec (CommRingCat.of R)) (hg : AlgebraicGeometry.IsProjectiveMorphism g)
+    (G : Y.Modules) (hG : (Root.SheafOfModules.IsCoherent G)) (q : ℕ) :
+    (Root.SheafOfModules.IsCoherent (((Scheme.Modules.pushforward g).rightDerived q).obj G)) := by
   obtain ⟨n, i, hi, hcomp⟩ := hg
   have hj : (i ≫ (asIso (projCompare R n)).inv) ≫ projToSpecCoeff R n = g := by
     rw [Category.assoc, projCompare_inv_comp_projToSpecCoeff R n]
@@ -115,17 +115,17 @@ theorem isCoherent_rightDerived_of_isProjectiveMorphism [IsNoetherianRing R] {Y 
   have hLN : IsLocallyNoetherian (AlgebraicGeometry.Proj
       (MvPolynomial.homogeneousSubmodule (Fin (n + 1)) R)) :=
     Stacks.AlgebraicGeometry.Proj.isLocallyNoetherian_proj _
-  have hjG : ((Scheme.Modules.pushforward
-      (i ≫ (asIso (projCompare R n)).inv)).obj G).IsCoherent :=
-    isCoherent_pushforward_of_isClosedImmersion _ G
+  have hjG : (Root.SheafOfModules.IsCoherent ((Scheme.Modules.pushforward
+      (i ≫ (asIso (projCompare R n)).inv)).obj G)) :=
+    AlgebraicGeometry.isCoherent_pushforward_of_isClosedImmersion _ G
   cases n with
   | succ m => exact forall_isCoherent_rightDerived_projectiveSpace R m _ hjG q
   | zero =>
     have := isIso_projToSpecCoeff_zero R
     rcases Nat.eq_zero_or_pos q with rfl | hq
-    · have hc : ((Scheme.Modules.pushforward (projToSpecCoeff R 0)).obj
-          ((Scheme.Modules.pushforward (i ≫ (asIso (projCompare R 0)).inv)).obj G)).IsCoherent :=
-        isCoherent_pushforward_of_isClosedImmersion _ _
+    · have hc : (Root.SheafOfModules.IsCoherent ((Scheme.Modules.pushforward (projToSpecCoeff R 0)).obj
+          ((Scheme.Modules.pushforward (i ≫ (asIso (projCompare R 0)).inv)).obj G))) :=
+        AlgebraicGeometry.isCoherent_pushforward_of_isClosedImmersion _ _
       exact Stacks.AlgebraicGeometry.CoherentDevissage.isCoherent_of_iso
         (Stacks.AlgebraicGeometry.DerivedPushforward.pushforwardRightDerivedZeroObjIso
           (projToSpecCoeff R 0) _)

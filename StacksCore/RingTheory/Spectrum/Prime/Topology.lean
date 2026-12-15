@@ -6,6 +6,7 @@ import StacksCore.Tactic.StacksAttribute
 
 /-! ## Prime Spectrum Topology -/
 
+namespace Stacks
 add_to_stacks 00DZ PrimeSpectrum.basicOpen
 add_to_stacks 00E0 "11" PrimeSpectrum.basicOpen_eq_zeroLocus_compl
 add_to_stacks 00E0 "12" PrimeSpectrum.basicOpen_eq_bot_iff
@@ -26,40 +27,41 @@ add_to_stacks 04PM PrimeSpectrum.instSpectralSpace
 variable {R : Type*} [CommSemiring R]
 
 namespace PrimeSpectrum
+open scoped _root_.PrimeSpectrum
 
 open TopologicalSpace
 
 @[stacks 00E0 "17"]
 theorem basicOpen_eq_top_iff_isUnit {f : R} :
-    basicOpen f = ⊤ ↔ IsUnit f := by
-  rw [← Ideal.span_singleton_eq_top, ← zeroLocus_empty_iff_eq_top, zeroLocus_span,
-    ← TopologicalSpace.Opens.coe_eq_univ, basicOpen_eq_zeroLocus_compl, Set.compl_univ_iff]
+    _root_.PrimeSpectrum.basicOpen f = ⊤ ↔ IsUnit f := by
+  rw [← Ideal.span_singleton_eq_top, ← _root_.PrimeSpectrum.zeroLocus_empty_iff_eq_top, _root_.PrimeSpectrum.zeroLocus_span,
+    ← TopologicalSpace.Opens.coe_eq_univ, _root_.PrimeSpectrum.basicOpen_eq_zeroLocus_compl, Set.compl_univ_iff]
 
 @[stacks 00E0 "13", ega "I 1.1.9" "last clause"]
 theorem basicOpen_eq_of_unit_mul {f f' u : R} (hu : IsUnit u) (h : f = u * f') :
-    basicOpen f = basicOpen f' := by
-  rw [h, basicOpen_mul, basicOpen_eq_top_iff_isUnit.mpr hu, top_inf_eq]
+    _root_.PrimeSpectrum.basicOpen f = _root_.PrimeSpectrum.basicOpen f' := by
+  rw [h, _root_.PrimeSpectrum.basicOpen_mul, basicOpen_eq_top_iff_isUnit.mpr hu, top_inf_eq]
 
 @[stacks 00E0 "14"]
 theorem exists_basicOpen_disjoint_zeroLocus {I : Ideal R} {p : PrimeSpectrum R}
-    (hp : p ∉ zeroLocus (I : Set R)) : ∃ f : R, p ∈ basicOpen f ∧
-      (basicOpen f : Set (PrimeSpectrum R)) ∩ zeroLocus (I : Set R) = ∅ := by
-  rw [mem_zeroLocus] at hp
+    (hp : p ∉ _root_.PrimeSpectrum.zeroLocus (I : Set R)) : ∃ f : R, p ∈ _root_.PrimeSpectrum.basicOpen f ∧
+      (_root_.PrimeSpectrum.basicOpen f : Set (PrimeSpectrum R)) ∩ _root_.PrimeSpectrum.zeroLocus (I : Set R) = ∅ := by
+  rw [_root_.PrimeSpectrum.mem_zeroLocus] at hp
   obtain ⟨f, hfI, hfp⟩ := Set.not_subset.mp hp
-  refine ⟨f, (mem_basicOpen f p).mpr hfp, ?_⟩
+  refine ⟨f, (_root_.PrimeSpectrum.mem_basicOpen f p).mpr hfp, ?_⟩
   rw [Set.eq_empty_iff_forall_notMem]
   rintro q ⟨hqf, hqI⟩
-  rw [mem_zeroLocus] at hqI
-  exact (mem_basicOpen f q).mp hqf (hqI hfI)
+  rw [_root_.PrimeSpectrum.mem_zeroLocus] at hqI
+  exact (_root_.PrimeSpectrum.mem_basicOpen f q).mp hqf (hqI hfI)
 
 @[stacks 00E0 "16"]
 theorem iUnion_basicOpen_eq_compl_zeroLocus {ι : Type*} (f : ι → R) :
-    (⋃ i, (basicOpen (f i) : Set (PrimeSpectrum R))) = (zeroLocus (Set.range f))ᶜ := by
-  simp [basicOpen_eq_zeroLocus_compl, ← Set.compl_iInter, ← zeroLocus_iUnion]
+    (⋃ i, (_root_.PrimeSpectrum.basicOpen (f i) : Set (PrimeSpectrum R))) = (_root_.PrimeSpectrum.zeroLocus (Set.range f))ᶜ := by
+  simp [_root_.PrimeSpectrum.basicOpen_eq_zeroLocus_compl, ← Set.compl_iInter, ← _root_.PrimeSpectrum.zeroLocus_iUnion]
 
-attribute [local grind =] mul_zero add_zero basicOpen_zero basicOpen_one Opens.coe_bot
+attribute [local grind =] mul_zero add_zero _root_.PrimeSpectrum.basicOpen_zero _root_.PrimeSpectrum.basicOpen_one Opens.coe_bot
   Opens.coe_top Opens.coe_eq_empty in
-attribute [local grind .] Set.univ_eq_empty_iff basicOpen_eq_zeroLocus_compl isClopen_compl_iff in
+attribute [local grind .] Set.univ_eq_empty_iff _root_.PrimeSpectrum.basicOpen_eq_zeroLocus_compl isClopen_compl_iff in
 /-- **Stacks 00EF**, in its most general form. Over a semiring the statement must be phrased with
 *complementary pairs* rather than idempotents: an idempotent need not have a complement, so
 "every idempotent is `0` or `1`" is strictly stronger than preconnectedness there. Mathlib's own
@@ -75,11 +77,11 @@ theorem preconnectedSpace_iff_mul_eq_zero_add_eq_one :
   rw [preconnectedSpace_iff_clopen]
   refine ⟨fun h e f mul add ↦ ?_, fun h s hs ↦ ?_⟩
   · obtain ⟨he, hf⟩ := IsIdempotentElem.of_mul_add mul add
-    refine (h _ (isClopen_basicOpen_of_mul_add e f mul add)).casesOn
+    refine (h _ (_root_.PrimeSpectrum.isClopen_basicOpen_of_mul_add e f mul add)).casesOn
       (fun hs ↦ Or.inl ?_) (fun hs ↦ Or.inr ?_)
     <;> exact IsIdempotentElem.eq_zero_of_isNilpotent (by assumption) <|
-      basicOpen_eq_bot_iff _|>.1 <| by grind [zeroLocus_eq_basicOpen_of_mul_add, Set.compl_univ]
-  · obtain ⟨e, f, mul, add, rfl⟩ := isClopen_iff_mul_add.1 hs
+      _root_.PrimeSpectrum.basicOpen_eq_bot_iff _|>.1 <| by grind [_root_.PrimeSpectrum.zeroLocus_eq_basicOpen_of_mul_add, Set.compl_univ]
+  · obtain ⟨e, f, mul, add, rfl⟩ := _root_.PrimeSpectrum.isClopen_iff_mul_add.1 hs
     grind
 
 section CommRing
@@ -121,16 +123,16 @@ not open — and there is no converse: for `I = (x)` in `k[x]/(x²)` the set `V(
 `Spec R`, hence clopen, while `I * I = 0 ≠ I`. -/
 @[stacks 00EH "(3)"]
 theorem isClopen_zeroLocus_of_isIdempotentElem_of_fg {I : Ideal R} (hfg : I.FG)
-    (h : IsIdempotentElem I) : IsClopen (zeroLocus (I : Set R)) := by
+    (h : IsIdempotentElem I) : IsClopen (_root_.PrimeSpectrum.zeroLocus (I : Set R)) := by
   obtain ⟨e, he, rfl⟩ := (I.isIdempotentElem_iff_of_fg hfg).mp h
-  rw [Ideal.submodule_span_eq, zeroLocus_span]
-  exact isClopen_iff_zeroLocus.mpr ⟨e, he, rfl⟩
+  rw [Ideal.submodule_span_eq, _root_.PrimeSpectrum.zeroLocus_span]
+  exact _root_.PrimeSpectrum.isClopen_iff_zeroLocus.mpr ⟨e, he, rfl⟩
 
 end CommRing
 
 end PrimeSpectrum
 
-open PrimeSpectrum IsLocalRing
+open PrimeSpectrum _root_.PrimeSpectrum IsLocalRing
 /-- **Stacks 00E9**, clause (1) ⇔ (2): a ring is local if and only if its spectrum has exactly
 one closed point.
 
@@ -150,3 +152,5 @@ theorem isLocalRing_iff_existsUnique_isClosed_singleton {R : Type*} [CommSemirin
   have hm := maximalIdeal.isMaximal R
   exact ⟨⟨maximalIdeal R, hm.isPrime⟩, hm, fun q hq =>
     PrimeSpectrum.ext ((maximal_ideal_unique R).unique hq hm)⟩
+end
+end Stacks

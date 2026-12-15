@@ -44,17 +44,19 @@ on `Y ∖ D`. Over an affine object `Sb` of the site, finitely many such functio
 * [Stacks Project, Tag 0841](https://stacks.math.columbia.edu/tag/0841)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 namespace AlgebraicGeometry.C1590Private
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
 open Space
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- An étale chart of the open complement `Y ∖ Z` of a closed subspace, read as a chart of `Y`,
 misses `Z`: the unit function lies in the defining ideal of `Z` there. The base change of
@@ -255,31 +257,31 @@ theorem pullbackToGlobalFunctions_comp_schemeSpaceMap (Y : AlgebraicSpaces B S h
     {T T' : BigFppfOver B S hS} (f : Y ⟶ schemeSpace T) (h : T ⟶ T') :
     pullbackToGlobalFunctions B S hS Y T' (f ≫ schemeSpaceMap h) =
       (pullbackToGlobalFunctions B S hS Y T f).comp
-        (Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map h).op).hom := by
+        (AlgebraicGeometry.Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map h).op).hom := by
   ext s U
   have key : yoneda.preimage (U.unop.obj.hom ≫ f.hom ≫ yoneda.map h) =
       yoneda.preimage (U.unop.obj.hom ≫ f.hom) ≫ h := yoneda.map_injective <| by
     rw [Functor.map_preimage, Functor.map_comp, Functor.map_preimage]
     exact (Category.assoc _ _ _).symm
-  have e := congrArg (fun k => (Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map k).op).hom s) key
+  have e := congrArg (fun k => (AlgebraicGeometry.Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map k).op).hom s) key
   simp only [Functor.map_comp, op_comp, CommRingCat.hom_comp] at e
   exact e
 
 /-- On an affine scheme `Z`, the composite `Spec Γ(Z)[x] ⟶ Spec Γ(Z) ≅ Z` pulls a global function
 back to the constant polynomial. -/
-theorem ΓSpecIso_hom_appTop_spec_comp_isoSpec_inv (Z : Scheme.{u}) [IsAffine Z] (n : ℕ)
+theorem ΓSpecIso_hom_appTop_spec_comp_isoSpec_inv (Z : AlgebraicGeometry.Scheme.{u}) [AlgebraicGeometry.IsAffine Z] (n : ℕ)
     (s : Γ(Z, ⊤)) :
-    (Scheme.ΓSpecIso (CommRingCat.of (MvPolynomial (Fin n) Γ(Z, ⊤)))).hom.hom
-      ((Scheme.Γ.map (Spec.map (CommRingCat.ofHom (algebraMap Γ(Z, ⊤)
+    (AlgebraicGeometry.Scheme.ΓSpecIso (CommRingCat.of (MvPolynomial (Fin n) Γ(Z, ⊤)))).hom.hom
+      ((AlgebraicGeometry.Scheme.Γ.map (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap Γ(Z, ⊤)
         (MvPolynomial (Fin n) Γ(Z, ⊤)))) ≫ Z.isoSpec.inv).op).hom s) = MvPolynomial.C s := by
-  have hinv : Z.isoSpec.inv.appTop ≫ (Scheme.ΓSpecIso Γ(Z, ⊤)).hom = 𝟙 _ := by
-    rw [← Scheme.toSpecΓ_appTop, ← Scheme.Hom.comp_appTop, Scheme.toSpecΓ_isoSpec_inv,
-      Scheme.Hom.id_appTop]
-  have key : (Spec.map (CommRingCat.ofHom (algebraMap Γ(Z, ⊤)
+  have hinv : Z.isoSpec.inv.appTop ≫ (AlgebraicGeometry.Scheme.ΓSpecIso Γ(Z, ⊤)).hom = 𝟙 _ := by
+    rw [← AlgebraicGeometry.Scheme.toSpecΓ_appTop, ← AlgebraicGeometry.Scheme.Hom.comp_appTop, AlgebraicGeometry.Scheme.toSpecΓ_isoSpec_inv,
+      AlgebraicGeometry.Scheme.Hom.id_appTop]
+  have key : (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap Γ(Z, ⊤)
         (MvPolynomial (Fin n) Γ(Z, ⊤)))) ≫ Z.isoSpec.inv).appTop ≫
-      (Scheme.ΓSpecIso (CommRingCat.of (MvPolynomial (Fin n) Γ(Z, ⊤)))).hom =
+      (AlgebraicGeometry.Scheme.ΓSpecIso (CommRingCat.of (MvPolynomial (Fin n) Γ(Z, ⊤)))).hom =
       CommRingCat.ofHom (algebraMap Γ(Z, ⊤) (MvPolynomial (Fin n) Γ(Z, ⊤))) := by
-    rw [Scheme.Hom.comp_appTop, Category.assoc, Scheme.ΓSpecIso_naturality, ← Category.assoc]
+    rw [AlgebraicGeometry.Scheme.Hom.comp_appTop, Category.assoc, AlgebraicGeometry.Scheme.ΓSpecIso_naturality, ← Category.assoc]
     exact (congrArg (· ≫ CommRingCat.ofHom (algebraMap Γ(Z, ⊤) (MvPolynomial (Fin n) Γ(Z, ⊤))))
       hinv).trans (Category.id_comp _)
   exact congrArg (fun φ => φ.hom s) key
@@ -290,10 +292,10 @@ multiplication against the chart pullback of `b` is injective on the regular fun
 source chart: the base-change comparison is bijective and the base change of a free module of
 rank one is free of rank one. -/
 theorem smul_modulePullbackChartSection_injective {X Y : AlgebraicSpaces B S hS} (f : X ⟶ Y)
-    (M : Space.Modules.{u, u} B S hS Y.obj Y.property) (hM : M.IsQuasicoherentOnSite)
+    (M : Space.Modules.{u, u} B S hS Y.obj Y.property) (hM : (SheafOfModules.IsQuasicoherentOnSite M))
     (d : ChartDiagram B S hS X.obj Y.obj f.hom)
-    (haU : IsAffine ((Space.SmallEtale.toOver B S hS X.obj ⋙ BigFppfOver.toScheme B S hS).obj d.U))
-    (haV : IsAffine ((Space.SmallEtale.toOver B S hS Y.obj ⋙ BigFppfOver.toScheme B S hS).obj d.V))
+    (haU : AlgebraicGeometry.IsAffine ((Space.SmallEtale.toOver B S hS X.obj ⋙ BigFppfOver.toScheme B S hS).obj d.U))
+    (haV : AlgebraicGeometry.IsAffine ((Space.SmallEtale.toOver B S hS Y.obj ⋙ BigFppfOver.toScheme B S hS).obj d.V))
     (b : M.val.obj (op d.V))
     (hb : Function.Bijective fun r : chartRing B S hS Y.obj Y.property d.V => r • b) :
     Function.Injective fun a : chartRing B S hS X.obj X.property d.U =>
@@ -327,33 +329,33 @@ variable {B : BigFppfSite.{u}} {hZ : B.Contains integerBase}
 
 /-- The morphism `Spec A[x₁, …, xₙ] ⟶ Spec A` is locally of finite type. -/
 instance locallyOfFiniteType_spec_algebraMap_mvPolynomial (A : CommRingCat.{u}) (n : ℕ) :
-    LocallyOfFiniteType (Spec.map (CommRingCat.ofHom (algebraMap A (MvPolynomial (Fin n) A)))) :=
-  HasRingHomProperty.Spec_iff.2 (RingHom.finiteType_algebraMap.2 inferInstance)
+    AlgebraicGeometry.LocallyOfFiniteType (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap A (MvPolynomial (Fin n) A)))) :=
+  AlgebraicGeometry.HasRingHomProperty.Spec_iff.2 (RingHom.finiteType_algebraMap.2 inferInstance)
 
 /-- The affine space `𝔸ⁿ` over an affine object `Sb` of the site, as an object of the site: the
 spectrum of the polynomial ring in `n` variables over `Γ(Sb, 𝒪)`, contained in the site because it
 is of finite type over `Sb`. -/
 noncomputable def affineSpaceOver (Sb : BigFppfOver B integerBase hZ)
-    [IsAffine ((BigFppfOver.toScheme B integerBase hZ).obj Sb)] (n : ℕ) :
+    [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B integerBase hZ).obj Sb)] (n : ℕ) :
     BigFppfOver B integerBase hZ :=
   BigFppfOver.siteObjectOver B integerBase hZ Sb
     (Space.contains_of_locallyOfFiniteType_of_quasiCompact B integerBase hZ (Y₀ := Sb)
-      (Spec.map (CommRingCat.ofHom (algebraMap Γ((BigFppfOver.toScheme B integerBase hZ).obj Sb, ⊤)
+      (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap Γ((BigFppfOver.toScheme B integerBase hZ).obj Sb, ⊤)
         (MvPolynomial (Fin n) Γ((BigFppfOver.toScheme B integerBase hZ).obj Sb, ⊤)))) ≫
         ((BigFppfOver.toScheme B integerBase hZ).obj Sb).isoSpec.inv))
-    (Spec.map (CommRingCat.ofHom (algebraMap Γ((BigFppfOver.toScheme B integerBase hZ).obj Sb, ⊤)
+    (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap Γ((BigFppfOver.toScheme B integerBase hZ).obj Sb, ⊤)
         (MvPolynomial (Fin n) Γ((BigFppfOver.toScheme B integerBase hZ).obj Sb, ⊤)))) ≫
         ((BigFppfOver.toScheme B integerBase hZ).obj Sb).isoSpec.inv)
 
 /-- The affine space `𝔸ⁿ_{Sb}` over an affine object `Sb` of the site is affine. -/
 instance (Sb : BigFppfOver B integerBase hZ)
-    [IsAffine ((BigFppfOver.toScheme B integerBase hZ).obj Sb)] (n : ℕ) :
-    IsAffine ((BigFppfOver.toScheme B integerBase hZ).obj (affineSpaceOver Sb n)) :=
-  inferInstanceAs (IsAffine (Spec _))
+    [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B integerBase hZ).obj Sb)] (n : ℕ) :
+    AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B integerBase hZ).obj (affineSpaceOver Sb n)) :=
+  inferInstanceAs (AlgebraicGeometry.IsAffine (AlgebraicGeometry.Spec _))
 
 /-- The structure morphism `𝔸ⁿ_{Sb} ⟶ Sb`. -/
 noncomputable def affineSpaceOverProj (Sb : BigFppfOver B integerBase hZ)
-    [IsAffine ((BigFppfOver.toScheme B integerBase hZ).obj Sb)] (n : ℕ) :
+    [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B integerBase hZ).obj Sb)] (n : ℕ) :
     affineSpaceOver Sb n ⟶ Sb :=
   BigFppfOver.siteMapOver B integerBase hZ Sb _ _
 
@@ -361,61 +363,61 @@ noncomputable def affineSpaceOverProj (Sb : BigFppfOver B integerBase hZ)
 functions `r` on `Y`: the coordinates go to the `r j` and the scalars are pulled back along
 `p`. -/
 noncomputable def ratioRingHom (Sb : BigFppfOver B integerBase hZ)
-    [IsAffine ((BigFppfOver.toScheme B integerBase hZ).obj Sb)] {n : ℕ}
+    [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B integerBase hZ).obj Sb)] {n : ℕ}
     (Y : AlgebraicSpaces B integerBase hZ) (p : Y ⟶ schemeSpace Sb)
     (r : Fin n → globalFunctions B integerBase hZ Y.obj) :
     Γ((BigFppfOver.toScheme B integerBase hZ).obj (affineSpaceOver Sb n), ⊤) →+*
       globalFunctions B integerBase hZ Y.obj :=
   (MvPolynomial.eval₂Hom (pullbackToGlobalFunctions B integerBase hZ Y Sb p) r).comp
-    (Scheme.ΓSpecIso (CommRingCat.of (MvPolynomial (Fin n)
+    (AlgebraicGeometry.Scheme.ΓSpecIso (CommRingCat.of (MvPolynomial (Fin n)
       Γ((BigFppfOver.toScheme B integerBase hZ).obj Sb, ⊤)))).hom.hom
 
 /-- **The morphism `Y ⟶ 𝔸ⁿ_{Sb}` of `n` global functions** over a morphism `p : Y ⟶ Sb` to an
 affine object of the site (Stacks 05Z1). -/
 noncomputable def ratioMap (Sb : BigFppfOver B integerBase hZ)
-    [IsAffine ((BigFppfOver.toScheme B integerBase hZ).obj Sb)] {n : ℕ}
+    [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B integerBase hZ).obj Sb)] {n : ℕ}
     (Y : AlgebraicSpaces B integerBase hZ) (p : Y ⟶ schemeSpace Sb)
     (r : Fin n → globalFunctions B integerBase hZ Y.obj) :
     Y ⟶ schemeSpace (affineSpaceOver Sb n) :=
-  (morphismToAffineEquiv B integerBase hZ Y (affineSpaceOver Sb n) specULiftZIsTerminal).val.symm
+  (morphismToAffineEquiv B integerBase hZ Y (affineSpaceOver Sb n) AlgebraicGeometry.specULiftZIsTerminal).val.symm
     (ratioRingHom Sb Y p r)
 
 /-- The equivalence between morphisms `Y ⟶ T` to an affine object and ring homomorphisms
 `Γ(T, 𝒪) ⟶ Γ(Y, 𝒪)` sends a morphism to its pullback on global functions. -/
 theorem morphismToAffineEquiv_apply (Y : AlgebraicSpaces B integerBase hZ)
-    (T : BigFppfOver B integerBase hZ) [IsAffine ((BigFppfOver.toScheme B integerBase hZ).obj T)]
+    (T : BigFppfOver B integerBase hZ) [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B integerBase hZ).obj T)]
     (f : Y ⟶ schemeSpace T) :
-    (morphismToAffineEquiv B integerBase hZ Y T specULiftZIsTerminal).val f =
+    (morphismToAffineEquiv B integerBase hZ Y T AlgebraicGeometry.specULiftZIsTerminal).val f =
       pullbackToGlobalFunctions B integerBase hZ Y T f := rfl
 
 /-- The pullback of global functions along `ratioMap Sb Y p r` is `ratioRingHom Sb Y p r`. -/
 theorem pullbackToGlobalFunctions_ratioMap (Sb : BigFppfOver B integerBase hZ)
-    [IsAffine ((BigFppfOver.toScheme B integerBase hZ).obj Sb)] {n : ℕ}
+    [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B integerBase hZ).obj Sb)] {n : ℕ}
     (Y : AlgebraicSpaces B integerBase hZ) (p : Y ⟶ schemeSpace Sb)
     (r : Fin n → globalFunctions B integerBase hZ Y.obj) :
     pullbackToGlobalFunctions B integerBase hZ Y (affineSpaceOver Sb n) (ratioMap Sb Y p r) =
       ratioRingHom Sb Y p r :=
   (morphismToAffineEquiv B integerBase hZ Y (affineSpaceOver Sb n)
-    specULiftZIsTerminal).val.apply_symm_apply _
+    AlgebraicGeometry.specULiftZIsTerminal).val.apply_symm_apply _
 
 /-- The structure morphism `𝔸ⁿ_{Sb} ⟶ Sb` pulls a global function `s` on `Sb` back to the
 constant polynomial `C s`. -/
 theorem ΓSpecIso_hom_Γ_map_affineSpaceOverProj (Sb : BigFppfOver B integerBase hZ)
-    [IsAffine ((BigFppfOver.toScheme B integerBase hZ).obj Sb)] (n : ℕ)
+    [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B integerBase hZ).obj Sb)] (n : ℕ)
     (s : Γ((BigFppfOver.toScheme B integerBase hZ).obj Sb, ⊤)) :
-    (Scheme.ΓSpecIso (CommRingCat.of (MvPolynomial (Fin n)
+    (AlgebraicGeometry.Scheme.ΓSpecIso (CommRingCat.of (MvPolynomial (Fin n)
       Γ((BigFppfOver.toScheme B integerBase hZ).obj Sb, ⊤)))).hom.hom
-      ((Scheme.Γ.map ((BigFppfOver.toScheme B integerBase hZ).map
+      ((AlgebraicGeometry.Scheme.Γ.map ((BigFppfOver.toScheme B integerBase hZ).map
         (affineSpaceOverProj Sb n)).op).hom s) = MvPolynomial.C s :=
   ΓSpecIso_hom_appTop_spec_comp_isoSpec_inv _ n s
 
 /-- The morphism of global functions lies over `Sb`. -/
 theorem ratioMap_comp_proj (Sb : BigFppfOver B integerBase hZ)
-    [IsAffine ((BigFppfOver.toScheme B integerBase hZ).obj Sb)] {n : ℕ}
+    [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B integerBase hZ).obj Sb)] {n : ℕ}
     (Y : AlgebraicSpaces B integerBase hZ) (p : Y ⟶ schemeSpace Sb)
     (r : Fin n → globalFunctions B integerBase hZ Y.obj) :
     ratioMap Sb Y p r ≫ schemeSpaceMap (affineSpaceOverProj Sb n) = p := by
-  apply (morphismToAffineEquiv B integerBase hZ Y Sb specULiftZIsTerminal).val.injective
+  apply (morphismToAffineEquiv B integerBase hZ Y Sb AlgebraicGeometry.specULiftZIsTerminal).val.injective
   rw [morphismToAffineEquiv_apply, morphismToAffineEquiv_apply,
     pullbackToGlobalFunctions_comp_schemeSpaceMap, pullbackToGlobalFunctions_ratioMap]
   ext s : 1
@@ -424,7 +426,7 @@ theorem ratioMap_comp_proj (Sb : BigFppfOver B integerBase hZ)
 
 /-- The underlying morphism of `ratioMap Sb Y p r` composed with the projection is `p.hom`. -/
 private theorem ratioMap_comp_proj_hom (Sb : BigFppfOver B integerBase hZ)
-    [IsAffine ((BigFppfOver.toScheme B integerBase hZ).obj Sb)] {n : ℕ}
+    [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B integerBase hZ).obj Sb)] {n : ℕ}
     (Y : AlgebraicSpaces B integerBase hZ) (p : Y ⟶ schemeSpace Sb)
     (r : Fin n → globalFunctions B integerBase hZ Y.obj) :
     (ratioMap Sb Y p r).hom ≫ (schemeSpaceMap (affineSpaceOverProj Sb n)).hom = p.hom :=
@@ -432,7 +434,7 @@ private theorem ratioMap_comp_proj_hom (Sb : BigFppfOver B integerBase hZ)
 
 /-- If `p : Y ⟶ Sb` is locally of finite type, then so is `ratioMap Sb Y p r`. -/
 theorem isLocallyOfFiniteType_ratioMap (Sb : BigFppfOver B integerBase hZ)
-    [IsAffine ((BigFppfOver.toScheme B integerBase hZ).obj Sb)] {n : ℕ}
+    [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B integerBase hZ).obj Sb)] {n : ℕ}
     (Y : AlgebraicSpaces B integerBase hZ) (p : Y ⟶ schemeSpace Sb)
     (r : Fin n → globalFunctions B integerBase hZ Y.obj)
     (hp : IsLocallyOfFiniteType B integerBase hZ p.hom) :
@@ -442,7 +444,7 @@ theorem isLocallyOfFiniteType_ratioMap (Sb : BigFppfOver B integerBase hZ)
 
 /-- If `p : Y ⟶ Sb` is separated, then so is `ratioMap Sb Y p r`. -/
 theorem isSeparated_ratioMap (Sb : BigFppfOver B integerBase hZ)
-    [IsAffine ((BigFppfOver.toScheme B integerBase hZ).obj Sb)] {n : ℕ}
+    [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B integerBase hZ).obj Sb)] {n : ℕ}
     (Y : AlgebraicSpaces B integerBase hZ) (p : Y ⟶ schemeSpace Sb)
     (r : Fin n → globalFunctions B integerBase hZ Y.obj)
     (hp : Space.IsSeparated B integerBase hZ p.hom) :
@@ -454,3 +456,4 @@ end AffineSpace
 end AlgebraicGeometry.C1590Private
 
 end
+end Stacks

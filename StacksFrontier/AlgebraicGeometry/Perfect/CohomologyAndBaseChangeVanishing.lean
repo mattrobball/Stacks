@@ -64,7 +64,7 @@ variable {A : Type u} [CommRing A] {X : Scheme.{u}} (f : X ⟶ Spec (.of A))
   (F : X.Modules) [F.IsQuasicoherent]
 
 /-- The Čech model is perfect. -/
-theorem isPerfect_Q_baseAlternatingCechComplex [IsNoetherianRing A] [IsProper f] [F.IsCoherent]
+theorem isPerfect_Q_baseAlternatingCechComplex [IsNoetherianRing A] [IsProper f] [(Root.SheafOfModules.IsCoherent F)]
     (hUaff : ∀ i, IsAffineOpen (U i))
     (haff : ∀ (r : ℕ) (s : Fin (r + 1) → I), IsAffineOpen (⨅ k, U (s k)))
     (hflat : IsFlatOver f.toLRSHom.toShHom F) :
@@ -124,7 +124,7 @@ theorem finrank_derivedFibreHomology_eq_zero [IsSeparated f]
 /-- **Near a point whose fibre has no higher cohomology the Čech model is exact in positive
 degrees.** If the fibre `X_p` has no cohomology in positive degrees, then on a principal open
 `D(g) ∋ p` the base change of the Čech model to `A_g` has no homology outside degree `0`. -/
-theorem exists_away_isZero_homology [IsNoetherianRing A] [IsProper f] [F.IsCoherent]
+theorem exists_away_isZero_homology [IsNoetherianRing A] [IsProper f] [(Root.SheafOfModules.IsCoherent F)]
     (hUaff : ∀ i, IsAffineOpen (U i))
     (haff : ∀ (r : ℕ) (s : Fin (r + 1) → I), IsAffineOpen (⨅ k, U (s k)))
     (hflat : IsFlatOver f.toLRSHom.toShHom F)
@@ -174,7 +174,7 @@ def baseChangeModelIsoExtend {B : Type u} [CommRing B] (φ : A →+* B) :
 
 include hU in
 /-- **The base-changed alternating Čech complex is exact in positive degrees near `p`.** -/
-theorem exists_away_exactAt_alternating [IsNoetherianRing A] [IsProper f] [F.IsCoherent]
+theorem exists_away_exactAt_alternating [IsNoetherianRing A] [IsProper f] [(Root.SheafOfModules.IsCoherent F)]
     (hUaff : ∀ i, IsAffineOpen (U i))
     (haff : ∀ (r : ℕ) (s : Fin (r + 1) → I), IsAffineOpen (⨅ k, U (s k)))
     (hflat : IsFlatOver f.toLRSHom.toShHom F)
@@ -388,7 +388,7 @@ is `g ∉ p` such that for every `A_g`-algebra `B` (given by `ψ : A_g ⟶ B`) a
 `X'` of `X` to `B`, the pullback of `F` to `X'` has no cohomology in positive degrees, and its
 global sections are the base change of `Γ(X, F)` along `A ⟶ B`, through the canonical pullback of
 sections. -/
-theorem exists_away_cohomologyBaseChange [IsNoetherianRing A] [IsProper f] [F.IsCoherent]
+theorem exists_away_cohomologyBaseChange [IsNoetherianRing A] [IsProper f] [(Root.SheafOfModules.IsCoherent F)]
     (hflat : IsFlatOver f.toLRSHom.toShHom F)
     (p : Ideal A) [p.IsPrime] {Xp : Scheme.{u}} {fp : Xp ⟶ Spec (.of p.ResidueField)}
     {gp : Xp ⟶ X}

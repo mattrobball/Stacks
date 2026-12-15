@@ -141,21 +141,21 @@ annihilator ideal sheaf of `SheafHom(ℱ, 𝒢)`; the support of an ideal sheaf 
 support of a coherent module is the support of its annihilator. -/
 public theorem supp_internalHomCoherent_subset {X : Scheme.{u}} [IsLocallyNoetherian X]
     (F G : AlgebraicGeometry.SheafOfModules.CoherentModules X.ringCatSheaf) :
-    _root_.SheafOfModules.supp (internalHomCoherent X F G).obj ⊆
-      _root_.SheafOfModules.supp G.obj := by
-  have hG : G.obj.IsCoherent := G.property
-  have hH : (internalHomCoherent X F G).obj.IsCoherent := (internalHomCoherent X F G).property
-  have hGbot : idealPowerMultiple (annihilatorIdeal G.obj) 1 G.obj = ⊥ :=
-    (le_annihilatorIdeal_iff_idealPowerMultiple_one_eq_bot G.obj (annihilatorIdeal G.obj)).1
+    SheafOfModules.supp (internalHomCoherent X F G).obj ⊆
+      SheafOfModules.supp G.obj := by
+  have hG : (Root.SheafOfModules.IsCoherent G.obj) := G.property
+  have hH : (Root.SheafOfModules.IsCoherent (internalHomCoherent X F G).obj) := (internalHomCoherent X F G).property
+  have hGbot : idealPowerMultiple (AlgebraicGeometry.annihilatorIdeal G.obj) 1 G.obj = ⊥ :=
+    (le_annihilatorIdeal_iff_idealPowerMultiple_one_eq_bot G.obj (AlgebraicGeometry.annihilatorIdeal G.obj)).1
       le_rfl
-  have hHbot : idealPowerMultiple (annihilatorIdeal G.obj) 1
+  have hHbot : idealPowerMultiple (AlgebraicGeometry.annihilatorIdeal G.obj) 1
       (internalHomCoherent X F G).obj = ⊥ :=
     idealPowerMultiple_sheafHom_eq_bot 1 (coherentObj F) G.obj hGbot
-  have hle : annihilatorIdeal G.obj ≤ annihilatorIdeal (internalHomCoherent X F G).obj :=
+  have hle : AlgebraicGeometry.annihilatorIdeal G.obj ≤ AlgebraicGeometry.annihilatorIdeal (internalHomCoherent X F G).obj :=
     (le_annihilatorIdeal_iff_idealPowerMultiple_one_eq_bot
-      (internalHomCoherent X F G).obj (annihilatorIdeal G.obj)).2 hHbot
-  rw [supp_eq_support_annihilatorIdeal (internalHomCoherent X F G).obj,
-    supp_eq_support_annihilatorIdeal G.obj]
+      (internalHomCoherent X F G).obj (AlgebraicGeometry.annihilatorIdeal G.obj)).2 hHbot
+  rw [AlgebraicGeometry.supp_eq_support_annihilatorIdeal (internalHomCoherent X F G).obj,
+    AlgebraicGeometry.supp_eq_support_annihilatorIdeal G.obj]
   exact fun x hx => Scheme.IdealSheafData.support_antitone hle hx
 
 /-- **The internal hom has support proper over the base as soon as its target does.** This is the
@@ -169,14 +169,14 @@ public theorem hasProperSupport_internalHomCoherent {X S : Scheme.{u}} (f : X �
     (F G : AlgebraicGeometry.SheafOfModules.CoherentModules X.ringCatSheaf)
     (hG : HasProperSupport f G.obj) :
     HasProperSupport f (internalHomCoherent X F G).obj := by
-  have hH : (internalHomCoherent X F G).obj.IsCoherent := (internalHomCoherent X F G).property
+  have hH : (Root.SheafOfModules.IsCoherent (internalHomCoherent X F G).obj) := (internalHomCoherent X F G).property
   have : (internalHomCoherent X F G).obj.IsFiniteType :=
-    _root_.SheafOfModules.IsCoherent.isFiniteType (M := (internalHomCoherent X F G).obj)
+    Root.SheafOfModules.IsCoherent.isFiniteType (M := (internalHomCoherent X F G).obj)
   obtain ⟨Z, hZ, hZproper⟩ := hG
-  refine ⟨⟨_root_.SheafOfModules.supp (internalHomCoherent X F G).obj,
-    _root_.SheafOfModules.isClosed_supp (internalHomCoherent X F G).obj⟩, rfl, ?_⟩
-  refine isProperOver_of_le f ?_ hZproper
-  change _root_.SheafOfModules.supp (internalHomCoherent X F G).obj ≤ (Z : Set X)
+  refine ⟨⟨SheafOfModules.supp (internalHomCoherent X F G).obj,
+    SheafOfModules.isClosed_supp (internalHomCoherent X F G).obj⟩, rfl, ?_⟩
+  refine AlgebraicGeometry.isProperOver_of_le f ?_ hZproper
+  change SheafOfModules.supp (internalHomCoherent X F G).obj ≤ (Z : Set X)
   rw [hZ]
   exact supp_internalHomCoherent_subset F G
 

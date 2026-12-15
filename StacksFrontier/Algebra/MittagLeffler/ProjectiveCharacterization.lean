@@ -86,7 +86,7 @@ generated, hence projective by Stacks 059X, and a direct sum of projective modul
 -/
 private lemma projective_directSum_of_mittagLeffler (R : Type u) [CommRing R] [Small.{v} R]
     {ι : Type v} (N : ι → Type v) [∀ i, AddCommGroup (N i)] [∀ i, Module R (N i)]
-    [Module.Flat R (⨁ i, N i)] (hML : _root_.Module.IsMittagLefflerKerEq R (⨁ i, N i))
+    [Module.Flat R (⨁ i, N i)] (hML : Stacks.Module.IsMittagLefflerKerEq R (⨁ i, N i))
     (hcg : ∀ i, ∃ s : Set (N i), s.Countable ∧ Submodule.span R s = ⊤) :
     Module.Projective R (⨁ i, N i) :=
   have : ∀ i, Module.Projective R (N i) := fun i =>
@@ -102,7 +102,7 @@ Stacks 058W, 058X, 058Y and 0590 state their decompositions in; the equivalence 
 is what carries the hypotheses over to `projective_directSum_of_mittagLeffler`. -/
 private lemma projective_of_mittagLeffler_of_sSupIndep_countable_span (R : Type u) [CommRing R]
     [Small.{v} R] {M : Type v} [AddCommGroup M] [Module R M] [Module.Flat R M]
-    (hML : _root_.Module.IsMittagLefflerKerEq R M) {S : Set (Submodule R M)}
+    (hML : Stacks.Module.IsMittagLefflerKerEq R M) {S : Set (Submodule R M)}
     (hindep : sSupIndep S) (htop : sSup S = ⊤)
     (hcg : ∀ N ∈ S, ∃ t : Set M, t.Countable ∧ Submodule.span R t = N) :
     Module.Projective R M := by
@@ -230,7 +230,7 @@ an independent set of submodules of `M` with supremum `⊤`, each spanned by a c
 submodules of `M` with supremum `⊤`, as in 058W and 058Y, with countable generation as a countable
 spanning set, as in 0590. Test data in the universe of `M`, whence `Small.{v} R`. See the module
 docstring."]
-public theorem Module.projective_iff_flat_and_mittagLeffler_and_exists_sSupIndep_countable_span
+public theorem _root_.Stacks.Module.projective_iff_flat_and_mittagLeffler_and_exists_sSupIndep_countable_span
     (R : Type u) [CommRing R] [Small.{v} R] (M : Type v) [AddCommGroup M] [Module R M] :
     Module.Projective R M ↔
       Module.Flat R M ∧

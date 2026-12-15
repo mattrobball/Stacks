@@ -58,15 +58,17 @@ topology on all schemes is the unbounded standard example.
 
 @[expose] public section
 
-open Cardinal CategoryTheory
+namespace Stacks
+open _root_.Cardinal _root_.CategoryTheory
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- The property that a scheme has cardinal size strictly below `κ`. -/
-public abbrev schemeSizeBelow (κ : Cardinal.{u}) : ObjectProperty Scheme.{u} :=
-  fun X => X.size < κ
+public abbrev schemeSizeBelow (κ : Cardinal.{u}) : ObjectProperty AlgebraicGeometry.Scheme.{u} :=
+  fun X => (AlgebraicGeometry.Scheme.size X) < κ
 
 /-- The full subcategory of schemes whose cardinal size is strictly below `κ`; it models the
 category `Sch_α` of Stacks 000J. -/
@@ -74,7 +76,7 @@ public abbrev SchemeBelow (κ : Cardinal.{u}) := (schemeSizeBelow κ).FullSubcat
 
 /-- The canonical inclusion of the size-bounded full subcategory into the category of all
 schemes. -/
-public abbrev schemeBelowInclusion (κ : Cardinal.{u}) : SchemeBelow κ ⥤ Scheme.{u} :=
+public abbrev schemeBelowInclusion (κ : Cardinal.{u}) : SchemeBelow κ ⥤ AlgebraicGeometry.Scheme.{u} :=
   (schemeSizeBelow κ).ι
 
 /-- An étale covering in the bounded category is a family which becomes an étale covering
@@ -82,7 +84,7 @@ of schemes under the canonical inclusion. -/
 public abbrev IsEtaleCovering {κ : Cardinal.{u}}
     (𝒰 : Covering.{u + 1, u, u + 1} (SchemeBelow κ)) : Prop :=
   (𝒰.2.map (schemeBelowInclusion κ)).presieve₀ ∈
-    Scheme.etalePrecoverage ((schemeBelowInclusion κ).obj 𝒰.1)
+    AlgebraicGeometry.Scheme.etalePrecoverage ((schemeBelowInclusion κ).obj 𝒰.1)
 
 /-- A size-bounded variant of the big étale site of Stacks 021A, used throughout the library: a
 size-bounded full category of schemes and the class of all étale covering families on it whose
@@ -92,7 +94,7 @@ conditions on limits and colimits are not imposed, and the ordinal `coveringOrdi
 nothing; it therefore differs from Stacks 021A, which is `AlgebraicGeometry.StacksBigEtaleSite`. -/
 public structure BigEtaleSite where
   /-- The initially chosen set of schemes. -/
-  S₀ : Set Scheme.{u}
+  S₀ : Set AlgebraicGeometry.Scheme.{u}
   /-- The initial collection is a set at the universe in which sizes are measured. -/
   small_S₀ : Small.{u} S₀
   /-- The cardinal cutoff defining the underlying category. -/
@@ -104,7 +106,7 @@ public structure BigEtaleSite where
   /-- The cutoff has uncountable cofinality. -/
   aleph0_lt_cutoff_cof : ℵ₀ < cutoff.ord.cof
   /-- Every initially chosen scheme belongs to the bounded category. -/
-  mem_cutoff_of_mem : ∀ X ∈ S₀, X.size < cutoff
+  mem_cutoff_of_mem : ∀ X ∈ S₀, (AlgebraicGeometry.Scheme.size X) < cutoff
   /-- The initially chosen set of étale covering families among the initial schemes. -/
   initialCoverings : Set (Covering (SchemeBelow cutoff))
   /-- The initial covering collection is set-sized. -/
@@ -151,7 +153,7 @@ public abbrev inclusion (B : BigEtaleSite.{u}) : B.Scheme ⥤ AlgebraicGeometry.
 
 /-- A scheme is contained in a big étale site when it lies below its size cutoff. -/
 public abbrev Contains (B : BigEtaleSite.{u}) (X : AlgebraicGeometry.Scheme.{u}) : Prop :=
-  X.size < B.cutoff
+  (AlgebraicGeometry.Scheme.size X) < B.cutoff
 
 /-- Regard a scheme contained in a big étale site as an object of its underlying
 category. -/
@@ -203,15 +205,15 @@ that is, the natural morphism between the two is an isomorphism.
 
 A countable diagram category is a category whose objects and morphism sets are countable; every
 such category is equivalent to one in `Type`, which is where the diagram categories range. -/
-public structure IsBigSchemeCategory (S₀ : Set Scheme.{u}) (Sch : ObjectProperty Scheme.{u}) :
+public structure IsBigSchemeCategory (S₀ : Set AlgebraicGeometry.Scheme.{u}) (Sch : ObjectProperty AlgebraicGeometry.Scheme.{u}) :
     Prop where
   /-- The objects of `Sch` form a set. -/
   small : Small.{u} (Subtype Sch)
   /-- Condition (1) of Stacks 000J: `S₀` consists of objects of `Sch`. -/
   mem_of_mem : ∀ X ∈ S₀, Sch X
   /-- Condition (2) of Stacks 000J. -/
-  exists_iso_of_size_le : ∀ S : Scheme.{u}, Sch S → ∀ T : Scheme.{u},
-    T.size ≤ Cardinal.stacksBound S.size → ∃ S' : Scheme.{u}, Sch S' ∧ Nonempty (T ≅ S')
+  exists_iso_of_size_le : ∀ S : AlgebraicGeometry.Scheme.{u}, Sch S → ∀ T : AlgebraicGeometry.Scheme.{u},
+    (AlgebraicGeometry.Scheme.size T) ≤ Cardinal.stacksBound (AlgebraicGeometry.Scheme.size S) → ∃ S' : AlgebraicGeometry.Scheme.{u}, Sch S' ∧ Nonempty (T ≅ S')
   /-- Condition (3) of Stacks 000J, existence: a countable limit exists in `Sch` if and only if it
   exists in the category of schemes. -/
   hasLimit_iff : ∀ (I : Type) [SmallCategory I] [CountableCategory I]
@@ -230,9 +232,9 @@ public structure IsBigSchemeCategory (S₀ : Set Scheme.{u}) (Sch : ObjectProper
 /-- A family of morphisms with fixed target in a full subcategory `Sch` of schemes is an étale
 covering (Stacks 0215) if its image in the category of schemes is a jointly surjective family of
 étale morphisms. -/
-public abbrev IsEtaleCoveringIn (Sch : ObjectProperty Scheme.{u})
+public abbrev IsEtaleCoveringIn (Sch : ObjectProperty AlgebraicGeometry.Scheme.{u})
     (𝒰 : Covering.{u + 1, u, u} Sch.FullSubcategory) : Prop :=
-  (𝒰.2.map Sch.ι).presieve₀ ∈ Scheme.etalePrecoverage (Sch.ι.obj 𝒰.1)
+  (𝒰.2.map Sch.ι).presieve₀ ∈ AlgebraicGeometry.Scheme.etalePrecoverage (Sch.ι.obj 𝒰.1)
 
 /-- **Stacks 021A.** A big étale site: a site `Sch_étale` in the sense of Stacks 00VH constructed
 as follows.
@@ -254,19 +256,19 @@ its index set in `Type u`. -/
 @[stacks 021A]
 public structure StacksBigEtaleSite where
   /-- The chosen set of schemes. -/
-  S₀ : Set Scheme.{u}
+  S₀ : Set AlgebraicGeometry.Scheme.{u}
   /-- `S₀` is a set. -/
   small_S₀ : Small.{u} S₀
   /-- The chosen set of étale coverings among the schemes of `S₀`. -/
-  Cov₀ : Set (Covering.{u + 1, u, u} Scheme.{u})
+  Cov₀ : Set (Covering.{u + 1, u, u} AlgebraicGeometry.Scheme.{u})
   /-- `Cov₀` is a set. -/
   small_Cov₀ : Small.{u} Cov₀
   /-- Every member of `Cov₀` is an étale covering. -/
-  etale_of_mem_Cov₀ : ∀ 𝒰 ∈ Cov₀, 𝒰.2.presieve₀ ∈ Scheme.etalePrecoverage 𝒰.1
+  etale_of_mem_Cov₀ : ∀ 𝒰 ∈ Cov₀, 𝒰.2.presieve₀ ∈ AlgebraicGeometry.Scheme.etalePrecoverage 𝒰.1
   /-- The target and every source of a member of `Cov₀` belong to `S₀`. -/
   mem_S₀_of_mem_Cov₀ : ∀ 𝒰 ∈ Cov₀, 𝒰.1 ∈ S₀ ∧ ∀ i, 𝒰.2.X i ∈ S₀
   /-- The underlying category, as a full subcategory of the category of schemes. -/
-  Sch : ObjectProperty Scheme.{u}
+  Sch : ObjectProperty AlgebraicGeometry.Scheme.{u}
   /-- The underlying category is constructed as in Stacks 000J starting with `S₀`. -/
   isBigSchemeCategory : IsBigSchemeCategory S₀ Sch
   /-- The chosen set of coverings. -/
@@ -277,7 +279,7 @@ public structure StacksBigEtaleSite where
   etale_of_mem_Cov : ∀ 𝒰 ∈ Cov, IsEtaleCoveringIn Sch 𝒰
   /-- Condition (1) of Stacks 000X: `Cov₀ ⊂ Cov`. -/
   exists_mem_Cov_of_mem_Cov₀ : ∀ 𝒰 ∈ Cov₀, ∃ 𝒱 ∈ Cov,
-    (⟨Sch.ι.obj 𝒱.1, 𝒱.2.map Sch.ι⟩ : Covering.{u + 1, u, u} Scheme.{u}) = 𝒰
+    (⟨Sch.ι.obj 𝒱.1, 𝒱.2.map Sch.ι⟩ : Covering.{u + 1, u, u} AlgebraicGeometry.Scheme.{u}) = 𝒰
   /-- Condition (2) of Stacks 000X: `Cov` satisfies the axioms of a site. -/
   isSite : IsSite (· ∈ Cov)
   /-- Condition (3) of Stacks 000X: every étale covering is combinatorially equivalent to a member
@@ -331,7 +333,7 @@ public theorem generate_mem_topology_of_isEtaleCoveringIn
   obtain ⟨U, E⟩ := 𝒰
   obtain ⟨V, F⟩ := 𝒱
   obtain rfl : U = V := h
-  rw [PreZeroHypercover.presieve₀_eq_of_combinatoriallyEquivalent hE]
+  rw [CategoryTheory.PreZeroHypercover.presieve₀_eq_of_combinatoriallyEquivalent hE]
   exact B.generate_mem_topology h𝒱
 
 end StacksBigEtaleSite
@@ -342,3 +344,4 @@ add_to_sga "4 VII 1.3" AlgebraicGeometry.Scheme.etaleTopology
 add_to_sga "4 XVII 0.10" "étale topology on Sch" AlgebraicGeometry.Scheme.etaleTopology
 
 end AlgebraicGeometry
+end Stacks

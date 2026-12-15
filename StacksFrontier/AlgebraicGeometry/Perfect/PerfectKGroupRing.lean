@@ -70,17 +70,19 @@ is stated at `AlgebraicGeometry.RingedSpace.IsPerfect`, which is the same predic
 * [Stacks Project, Tag 0F8I](https://stacks.math.columbia.edu/tag/0F8I)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.MonoidalCategory
-open CategoryTheory.Pretriangulated
-open AlgebraicGeometry StrictlyPerfect
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.MonoidalCategory
+open _root_.CategoryTheory.Pretriangulated
+open _root_.AlgebraicGeometry StrictlyPerfect
 open Stacks.SheafOfModules.DerivedMonoidal
 open Stacks.Cohomology.PerfectComplexes
 
 universe u d
 
 namespace AlgebraicGeometry.RingedSpace
+open scoped _root_.AlgebraicGeometry.RingedSpace
 
 variable (X : RingedSpace.{u, u})
   [HasDerivedCategory.{d} (Stacks.DerivedTensor.RingedSite.Modules X.sheaf)]
@@ -91,16 +93,16 @@ variable (X : RingedSpace.{u, u})
 some complex, since `DerivedCategory.Q` is essentially surjective, and that complex receives a
 quasi-isomorphism from a K-flat one by Tag 06YS. -/
 theorem exists_kFlatRepresentative (A : DerivedModules X.sheaf) :
-    ∃ P : CochainComplex (Mod X.sheaf) ℤ,
+    ∃ P : CochainComplex (SheafOfModules.DerivedMonoidal.Mod X.sheaf) ℤ,
       Stacks.SheafOfModules.IsKFlat X.sheaf P ∧
-        Nonempty ((DerivedCategory.Q (C := Mod X.sheaf)).obj P ≅ A) := by
+        Nonempty ((DerivedCategory.Q (C := SheafOfModules.DerivedMonoidal.Mod X.sheaf)).obj P ≅ A) := by
   obtain ⟨P, p, hP, hp⟩ :=
-    exists_kFlat_resolution X.sheaf ((DerivedCategory.Q (C := Mod X.sheaf)).objPreimage A)
+    exists_kFlat_resolution X.sheaf ((DerivedCategory.Q (C := SheafOfModules.DerivedMonoidal.Mod X.sheaf)).objPreimage A)
   refine ⟨P, hP, ⟨?_⟩⟩
-  have : IsIso ((DerivedCategory.Q (C := Mod X.sheaf)).map p) :=
+  have : IsIso ((DerivedCategory.Q (C := SheafOfModules.DerivedMonoidal.Mod X.sheaf)).map p) :=
     (DerivedCategory.isIso_Q_map_iff_quasiIso _ p).mpr hp
-  exact asIso ((DerivedCategory.Q (C := Mod X.sheaf)).map p) ≪≫
-    (DerivedCategory.Q (C := Mod X.sheaf)).objObjPreimageIso A
+  exact asIso ((DerivedCategory.Q (C := SheafOfModules.DerivedMonoidal.Mod X.sheaf)).map p) ≪≫
+    (DerivedCategory.Q (C := SheafOfModules.DerivedMonoidal.Mod X.sheaf)).objObjPreimageIso A
 
 /-! ### The derived tensor product is the monoidal tensor product, on objects -/
 
@@ -139,7 +141,7 @@ braiding and left unitor are those of the symmetric monoidal structure of Tag 0F
 through `AlgebraicGeometry.RingedSpace.derivedTensorObjIso`. The unit object is the structure
 sheaf in degree zero rather than the abstract monoidal unit, so that the unit of the resulting
 ring is the class the source names. -/
-def derivedTensorStructure : K0.TensorStructure (DerivedModules X.sheaf) :=
+def derivedTensorStructure : CategoryTheory.Pretriangulated.K0.TensorStructure (DerivedModules X.sheaf) :=
   letI := (symmetricMonoidalDerived X.sheaf).monoidal
   letI := (symmetricMonoidalDerived X.sheaf).symmetric
   let e := derivedTensorObjIso X T
@@ -148,8 +150,8 @@ def derivedTensorStructure : K0.TensorStructure (DerivedModules X.sheaf) :=
     isTriangulatedRight := T.exact_right
     commShiftLeft := T.commShift_left
     isTriangulatedLeft := T.exact_left
-    one := (DerivedCategory.Q (C := Mod X.sheaf)).obj
-      ((CochainComplex.singleFunctor (Mod X.sheaf) 0).obj
+    one := (DerivedCategory.Q (C := SheafOfModules.DerivedMonoidal.Mod X.sheaf)).obj
+      ((CochainComplex.singleFunctor (SheafOfModules.DerivedMonoidal.Mod X.sheaf) 0).obj
         (SheafOfModules.unit (Stacks.SheafOfModules.Tensor.ringSheaf.{u, u, u} X.sheaf)))
     associator := fun A B C =>
       e ((T.tensor.obj A).obj B) C ≪≫ whiskerRightIso (e A B) C ≪≫ α_ A B C ≪≫
@@ -164,10 +166,10 @@ def derivedTensorStructure : K0.TensorStructure (DerivedModules X.sheaf) :=
 triangulated subcategory (Tag 08CR), are closed under the derived tensor product (Tag 09J5) and
 contain the structure sheaf in degree zero, which is strictly perfect. -/
 def perfectTensorStructure :
-    K0.TensorStructure
+    CategoryTheory.Pretriangulated.K0.TensorStructure
       (ObjectProperty.FullSubcategory
         (Stacks.Cohomology.PerfectComplexes.IsPerfect.{u, u, d} (X := X))) :=
-  @K0.TensorStructure.restrict _ _ _ _ _ _ _ (derivedTensorStructure X T)
+  @CategoryTheory.Pretriangulated.K0.TensorStructure.restrict _ _ _ _ _ _ _ (derivedTensorStructure X T)
     (Stacks.Cohomology.PerfectComplexes.IsPerfect.{u, u, d} (X := X))
     (Stacks.Cohomology.PerfectTriangulatedSubcategory.isTriangulated_isPerfect X)
     (fun _ _ hA hB => isPerfect_derivedTensorProduct X T _ _ hA hB)
@@ -185,23 +187,24 @@ The source states this for a scheme; it holds for any ringed space, and for an a
 derived tensor product of `𝒪_X`-modules, which is the generality Tag 09J5 is stated in. -/
 @[stacks 0FDK "perfect_k_ring", sga "6 IV 2.7" "b) ring str. on K'"]
 theorem exists_derivedTensorProduct_commRing :
-    ∃ r : CommRing (K0 (ObjectProperty.FullSubcategory
+    ∃ r : CommRing (CategoryTheory.Pretriangulated.K0 (ObjectProperty.FullSubcategory
         (Stacks.Cohomology.PerfectComplexes.IsPerfect.{u, u, d} (X := X)))),
-      r.toAddCommGroup = (inferInstance : AddCommGroup (K0 (ObjectProperty.FullSubcategory
+      r.toAddCommGroup = (inferInstance : AddCommGroup (CategoryTheory.Pretriangulated.K0 (ObjectProperty.FullSubcategory
         (Stacks.Cohomology.PerfectComplexes.IsPerfect.{u, u, d} (X := X))))) ∧
       (∀ (K L : ObjectProperty.FullSubcategory
             (Stacks.Cohomology.PerfectComplexes.IsPerfect.{u, u, d} (X := X)))
           (h : Stacks.Cohomology.PerfectComplexes.IsPerfect (X := X)
             ((T.tensor.obj K.obj).obj L.obj)),
-        r.mul (K0.cls K) (K0.cls L) = K0.cls ⟨(T.tensor.obj K.obj).obj L.obj, h⟩) ∧
+        r.mul (CategoryTheory.Pretriangulated.K0.cls K) (CategoryTheory.Pretriangulated.K0.cls L) = CategoryTheory.Pretriangulated.K0.cls ⟨(T.tensor.obj K.obj).obj L.obj, h⟩) ∧
       (∀ h : Stacks.Cohomology.PerfectComplexes.IsPerfect (X := X)
-          ((DerivedCategory.Q (C := Mod X.sheaf)).obj
-            ((CochainComplex.singleFunctor (Mod X.sheaf) 0).obj
+          ((DerivedCategory.Q (C := SheafOfModules.DerivedMonoidal.Mod X.sheaf)).obj
+            ((CochainComplex.singleFunctor (SheafOfModules.DerivedMonoidal.Mod X.sheaf) 0).obj
               (SheafOfModules.unit (Stacks.SheafOfModules.Tensor.ringSheaf.{u, u, u} X.sheaf)))),
-        r.one = K0.cls ⟨_, h⟩) := by
+        r.one = CategoryTheory.Pretriangulated.K0.cls ⟨_, h⟩) := by
   obtain ⟨r, hadd, hmul, hone⟩ := (perfectTensorStructure X T).exists_commRing
   exact ⟨r, hadd, fun K L _ => hmul K L, fun _ => hone⟩
 
 end AlgebraicGeometry.RingedSpace
 
 end
+end Stacks

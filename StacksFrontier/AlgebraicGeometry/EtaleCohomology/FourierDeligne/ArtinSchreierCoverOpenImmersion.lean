@@ -40,7 +40,7 @@ namespace AlgebraicGeometry
 /-- **Every open of the affine line over a field is affine**: the complement of the image of an
 open immersion `V ⟶ Spec K[X]` is the zero locus of one polynomial `g` (`K[X]` is a principal
 ideal domain), so `V` is the basic open `D(g)`. -/
-theorem isAffine_of_isOpenImmersion_polynomial (K : Type u) [Field K] {V : Scheme.{u}}
+theorem _root_.Stacks.AlgebraicGeometry.isAffine_of_isOpenImmersion_polynomial (K : Type u) [Field K] {V : Scheme.{u}}
     (jV : V ⟶ Spec (.of K[X])) [IsOpenImmersion jV] : IsAffine V := by
   let C : Set (PrimeSpectrum K[X]) := (Set.range jV.base)ᶜ
   have hC : IsClosed C := jV.isOpenEmbedding.isOpen_range.isClosed_compl

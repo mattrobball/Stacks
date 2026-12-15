@@ -25,21 +25,23 @@ readings at the étale scheme points along the comparison maps of the points.
 * [Stacks Project, Tag 0B4I](https://stacks.math.columbia.edu/tag/0B4I)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits MonoidalCategory
-open AlgebraicGeometry.SheafOfModules (IsInvertible)
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.MonoidalCategory
+open _root_.Stacks.AlgebraicGeometry.SheafOfModules (IsInvertible)
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] modulesMonoidalCategory
 attribute [local instance] Stacks.ProjectiveBundleConormal.monoidalSheafTensor
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
   (X : AlgebraicSpaces B S hS) (E : SheafOfModules.{u} (structureRingSheaf B S hS X))
-  (hE : E.IsQuasicoherentOnSite) (hb : SymmetricAlgebraBounded X E)
+  (hE : (SheafOfModules.IsQuasicoherentOnSite E)) (hb : SymmetricAlgebraBounded X E)
   {X' : AlgebraicSpaces B S hS} (g : X' ⟶ X)
   (hb' : SymmetricAlgebraBounded X' ((modulePullback B S hS g).obj E))
   {T T' : BigFppfOver B S hS} (u : yoneda.obj T ⟶ X.obj) (v : yoneda.obj T' ⟶ X'.obj) (h : T' ⟶ T)
@@ -57,7 +59,7 @@ conormal sheaves of the sections `k_u`, `k'_v` of the fibres, are compatible wit
 comparison `h^*u^* ≅ v^*g^*`, the base-change map `sB : g^*K ⟶ K'` and the base-change map of
 conormal sheaves along the square of sections. -/
 structure ConormalChartSourceCompat {K : Modules.{u, u} B S hS X.obj X.property}
-    (hK : K.IsQuasicoherentOnSite)
+    (hK : (SheafOfModules.IsQuasicoherentOnSite K))
     {K' : Modules.{u, u} B S hS X'.obj X'.property} (sB : (modulePullback B S hS g).obj K ⟶ K')
     {a₁ a₂ : ((BigFppfOver.toScheme B S hS).obj T).Modules}
     {b₁ b₂ : ((BigFppfOver.toScheme B S hS).obj T').Modules}
@@ -85,7 +87,7 @@ structure ConormalChartSourceCompat {K : Modules.{u, u} B S hS X.obj X.property}
     haveI := isClosedImmersion_sectionFibreLift X' ((modulePullback B S hS g).obj E)
       (isQuasicoherentOnSite_modulePullback_projectiveBundle X E hE g) hb' σ' hσ' T' v
     (CategoryTheory.Functor.conormalGlueComparison
-      (Scheme.Modules.pullback ((BigFppfOver.toScheme B S hS).map h)) (zariskiReadingFunctor T)
+      (AlgebraicGeometry.Scheme.Modules.pullback ((BigFppfOver.toScheme B S hS).map h)) (zariskiReadingFunctor T)
       (zariskiReadingFunctor T') (Ku := ((modulePullback B S hS (pointHom u)).obj K))
       (Kx := ((modulePullback B S hS (pointHom v)).obj ((modulePullback B S hS g).obj K)))
       (N := ((modulePullback B S hS (yonedaSpaceMap h)).obj
@@ -95,9 +97,9 @@ structure ConormalChartSourceCompat {K : Modules.{u, u} B S hS X.obj X.property}
       g = yonedaSpaceMap h ≫ pointHom u).symm) ≪≫ (modulePullbackCompIso B S hS (pointHom v)
       g).symm).inv.app K) (zariskiReadingPullbackIso h ((modulePullback B S hS (pointHom u)).obj
       K) (isQuasicoherentOnSite_modulePullback_of_isQuasicoherentOnSite B S hS (pointHom u) K
-      hK)).inv) ≫ (Scheme.Modules.pullback ((BigFppfOver.toScheme B S hS).map h)).map s ≫
-      (Scheme.Modules.pullback ((BigFppfOver.toScheme B S hS).map h)).map θ.hom ≫
-      (Scheme.Modules.pullback ((BigFppfOver.toScheme B S hS).map h)).map F.hom ≫
+      hK)).inv) ≫ (AlgebraicGeometry.Scheme.Modules.pullback ((BigFppfOver.toScheme B S hS).map h)).map s ≫
+      (AlgebraicGeometry.Scheme.Modules.pullback ((BigFppfOver.toScheme B S hS).map h)).map θ.hom ≫
+      (AlgebraicGeometry.Scheme.Modules.pullback ((BigFppfOver.toScheme B S hS).map h)).map F.hom ≫
       (Stacks.Conormal.conormalBaseChangeMap
       (toScheme_map_sectionFibreLift_comp_sectionFibreBaseChangeComparison X E hE hb g hb' u v h
       hvh σ hσ σ' hσ' comm)) =
@@ -109,7 +111,7 @@ structure ConormalChartSourceCompat {K : Modules.{u, u} B S hS X.obj X.property}
 stated as `ConormalChartSourceCompat`. -/
 theorem zariskiReading_conormal_baseChange_chart_of_compat (hu : IsEtale B S hS u)
     (hv : IsEtale B S hS v)
-    {K : Modules.{u, u} B S hS X.obj X.property} (hK : K.IsQuasicoherentOnSite)
+    {K : Modules.{u, u} B S hS X.obj X.property} (hK : (SheafOfModules.IsQuasicoherentOnSite K))
     {K' : Modules.{u, u} B S hS X'.obj X'.property}
       (φ : K ⟶ (conormalModuleOfImmersion B S hS (relativeProjSymmetricAlgebra X E hE hb).property
       X.property σ.hom
@@ -666,3 +668,4 @@ theorem sectionConormalIso_baseChange_of (Q : InvertibleQuotient X E)
 end AlgebraicGeometry.Space
 
 end
+end Stacks

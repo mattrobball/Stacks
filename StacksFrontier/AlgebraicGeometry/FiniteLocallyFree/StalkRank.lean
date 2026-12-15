@@ -18,13 +18,15 @@ vanishes away from the support of `E`.
   `E` vanishes outside the support of `E`.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory TopologicalSpace
+open _root_.CategoryTheory _root_.TopologicalSpace
 
 universe u
 
 namespace AlgebraicGeometry.Scheme.Modules
+open scoped _root_.AlgebraicGeometry _root_.AlgebraicGeometry.Scheme _root_.AlgebraicGeometry.Scheme.Modules
 
 /-- The free module on an arbitrary index type over a nonzero commutative ring has rank the
 cardinality of the index type, read in `ℕ`. -/
@@ -32,7 +34,7 @@ private theorem finrank_finsupp_self_eq_natCard (R : Type u) (ι : Type u) [Comm
     [Nontrivial R] : Module.finrank R (ι →₀ R) = Nat.card ι := by
   rw [Module.finrank, rank_finsupp_self, Cardinal.lift_id, Nat.card]
 
-variable {X : Scheme.{u}} (E : X.Modules)
+variable {X : AlgebraicGeometry.Scheme.{u}} (E : X.Modules)
   [AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFree.{u, u, u} E]
 
 /-- The rank of a finite locally free module on a scheme at a point is the rank of its stalk
@@ -59,12 +61,12 @@ theorem finiteLocallyFreeRank_eq_finrank_stalk (x : X) :
 /-- The rank of a finite locally free module on a scheme vanishes at every point outside its
 support. -/
 theorem finiteLocallyFreeRank_eq_zero_of_notMem_supp {x : X}
-    (hx : x ∉ _root_.SheafOfModules.supp E) : finiteLocallyFreeRank E x = 0 := by
+    (hx : x ∉ SheafOfModules.supp E) : finiteLocallyFreeRank E x = 0 := by
   have : Nontrivial (ToType (TopCat.Presheaf.stalk X.sheaf.obj x)) :=
     LocallyFreeRank.scheme_stalksNontrivial X x
   have : Subsingleton (ToType (TopCat.Presheaf.stalk (toRingSheafModule E).val.presheaf x)) :=
     not_nontrivial_iff_subsingleton.mp fun h ↦ hx
-      ((_root_.SheafOfModules.mem_supp_iff_nontrivial_stalk E x).mpr h)
+      ((SheafOfModules.mem_supp_iff_nontrivial_stalk E x).mpr h)
   exact (finiteLocallyFreeRank_eq_finrank_stalk E x).trans
     (@Module.finrank_zero_of_subsingleton _ _ _ _
       (LocallyFreeRank.instModuleStalkF X.toTopCat X.sheaf (toRingSheafModule E) x) _ _)
@@ -72,3 +74,4 @@ theorem finiteLocallyFreeRank_eq_zero_of_notMem_supp {x : X}
 end AlgebraicGeometry.Scheme.Modules
 
 end
+end Stacks

@@ -55,22 +55,24 @@ All in the namespace `AlgebraicGeometry.Stack`:
 
 @[expose] public section
 
-open CategoryTheory Opposite
+namespace Stacks
+open _root_.CategoryTheory Opposite
 
 universe u v w m
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 variable (B : BigFppfSite.{u}) (E : BigEtaleSite.{u}) (h : E.cutoff = B.cutoff)
-  (S : Scheme.{u}) (hS : B.Contains S)
-  {𝒳 : Type v} [Category.{w} 𝒳] (p : 𝒳 ⥤ BigFppfOver B S hS) (hp : p.IsFiberedInGroupoids)
+  (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
+  {𝒳 : Type v} [Category.{w} 𝒳] (p : 𝒳 ⥤ BigFppfOver B S hS) (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p))
 
 open AffineCategory in
 /-- **A quasi-coherent module on `𝒳_{fppf}` is cartesian over the arrows between affine objects**:
 its base-change comparison `𝒪(x₁) ⊗_{𝒪(x₂)} 𝓕(x₂) ⟶ 𝓕(x₁)` is bijective. -/
 theorem bijective_restrictionBaseChange_of_isQuasicoherentOnSite
     (M : SheafOfModules.{u} (FibredSite.ringStructureSheafCore B S hS p hp .fppf))
-    (hM : M.IsQuasicoherentOnSite) {x₁ x₂ : 𝒳} (e : x₁ ⟶ x₂)
+    (hM : (SheafOfModules.IsQuasicoherentOnSite M)) {x₁ x₂ : 𝒳} (e : x₁ ⟶ x₂)
     (h₁ : _root_.AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj (p.obj x₁)))
     (h₂ : _root_.AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj (p.obj x₂))) :
     Function.Bijective (Stacks.PresheafOfModules.restrictionBaseChange.{v, w, u, u}
@@ -92,7 +94,7 @@ module universe `max (u + 1) v w m`. -/
 theorem bijective_restrictionBaseChange_of_isQuasicoherentOnSite_freeModuleUniverse
     (M : SheafOfModules.{max (u + 1) v w m}
       (FibredSite.ringStructureSheafCore B S hS p hp .fppf))
-    (hM : M.IsQuasicoherentOnSite) {x₁ x₂ : 𝒳} (e : x₁ ⟶ x₂)
+    (hM : (SheafOfModules.IsQuasicoherentOnSite M)) {x₁ x₂ : 𝒳} (e : x₁ ⟶ x₂)
     (h₁ : _root_.AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj (p.obj x₁)))
     (h₂ : _root_.AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj (p.obj x₂))) :
     Function.Bijective (Stacks.PresheafOfModules.restrictionBaseChange.{v, w, u,
@@ -111,7 +113,7 @@ map `c_φ : f_{small}^*(F|_{V_ét}) ⟶ F|_{U_ét}` of Stacks 06WC is locally bi
 an isomorphism of sheaves after sheafifying its source. -/
 theorem isLocallyBijectiveRestrictModulePullbackComparison_of_isQuasicoherentOnSite
     (M : SheafOfModules.{u} (FibredSite.ringStructureSheafCore B S hS p hp .fppf))
-    (hM : M.IsQuasicoherentOnSite) {x y : 𝒳} (φ : x ⟶ y) :
+    (hM : (SheafOfModules.IsQuasicoherentOnSite M)) {x y : 𝒳} (φ : x ⟶ y) :
     IsLocallyBijectiveRestrictModulePullbackComparisonUnivLE.{u, v, w, u} B E h S hS p hp
       (etaleTopology B) (etaleTopology_le_topology B) φ M.val :=
   isLocallyBijectiveRestrictModulePullbackComparisonUnivLE_of_cartesian.{u, v, w, u}
@@ -124,7 +126,7 @@ theorem
     isLocallyBijectiveRestrictModulePullbackComparison_of_isQuasicoherentOnSite_freeModuleUniverse
     (M : SheafOfModules.{max (u + 1) v w m}
       (FibredSite.ringStructureSheafCore B S hS p hp .fppf))
-    (hM : M.IsQuasicoherentOnSite) {x y : 𝒳} (φ : x ⟶ y) :
+    (hM : (SheafOfModules.IsQuasicoherentOnSite M)) {x y : 𝒳} (φ : x ⟶ y) :
     IsLocallyBijectiveRestrictModulePullbackComparisonUnivLE.{u, v, w, max (u + 1) v w m}
       B E h S hS p hp (etaleTopology B) (etaleTopology_le_topology B) φ M.val :=
   isLocallyBijectiveRestrictModulePullbackComparisonUnivLE_of_cartesian.{u, v, w,
@@ -138,7 +140,7 @@ theorem
 theorem hasSheafFlatBaseChangeProperty_of_isQuasicoherentOnSite_freeModuleUniverse
     (M : SheafOfModules.{max (u + 1) v w m}
       (FibredSite.ringStructureSheafCore B S hS p hp .fppf))
-    (hM : M.IsQuasicoherentOnSite) :
+    (hM : (SheafOfModules.IsQuasicoherentOnSite M)) :
     HasSheafFlatBaseChangeProperty.{u, v, w, max (u + 1) v w m} B E h S hS p hp
       (etaleTopology B) (etaleTopology_le_topology B) M.val :=
   fun φ _ =>
@@ -149,7 +151,7 @@ theorem hasSheafFlatBaseChangeProperty_of_isQuasicoherentOnSite_freeModuleUniver
 theorem isLocallyQuasicoherentWithSheafFlatBaseChange_of_isQuasicoherentOnSite_freeModuleUniverse
     (M : SheafOfModules.{max (u + 1) v w m}
       (FibredSite.ringStructureSheafCore B S hS p hp .fppf))
-    (hM : M.IsQuasicoherentOnSite) :
+    (hM : (SheafOfModules.IsQuasicoherentOnSite M)) :
     IsLocallyQuasicoherentWithSheafFlatBaseChange.{u, v, w, max (u + 1) v w m}
       B E h S hS p hp M.val :=
   ⟨isLocallyQuasicoherent_of_isQuasicoherentOnSite_freeModuleUniverse.{u, v, w, m}
@@ -202,3 +204,4 @@ theorem locallyQuasicoherentSheafFlatBaseChangeEtaleModules_toSiteModules_succ
 end AlgebraicStacks
 
 end AlgebraicGeometry.Stack
+end Stacks

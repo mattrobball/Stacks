@@ -199,8 +199,8 @@ universe u
 
 namespace AlgebraicGeometry.Space
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
-    {X Y X' Y' : AlgebraicSpaces B S hS}
+variable {B : Stacks.AlgebraicGeometry.BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+    {X Y X' Y' : Stacks.AlgebraicGeometry.AlgebraicSpaces B S hS}
 
 section Square
 
@@ -217,28 +217,28 @@ presented as a mate by `AlgebraicGeometry.Space.moduleBaseChangeMap_eq_mate`, it
 are the ones here with their right adjoints transported along `modulePushforwardIso`, and its
 comparison of the two composite direct images is the one here conjugated by the four comparisons
 — which is how `AlgebraicGeometry.Space.toposPushforwardSquareComparisonIso` is defined. -/
-theorem toposModuleBaseChangeMap_eq_moduleBaseChangeMap (comm : g' ≫ f = f' ≫ g) :
-    toposModuleBaseChangeMap f g f' g' comm =
-      Functor.whiskerRight (modulePushforwardIso B S hS f).hom (modulePullback B S hS g) ≫
-        moduleBaseChangeMap f g f' g' comm ≫
-        Functor.whiskerLeft (modulePullback B S hS g') (modulePushforwardIso B S hS f').inv := by
-  rw [moduleBaseChangeMap_eq_mate f g f' g' comm]
+theorem _root_.Stacks.AlgebraicGeometry.Space.toposModuleBaseChangeMap_eq_moduleBaseChangeMap (comm : g' ≫ f = f' ≫ g) :
+    Stacks.AlgebraicGeometry.Space.toposModuleBaseChangeMap f g f' g' comm =
+      Functor.whiskerRight (Stacks.AlgebraicGeometry.Space.modulePushforwardIso B S hS f).hom (Stacks.AlgebraicGeometry.Space.modulePullback B S hS g) ≫
+        Stacks.AlgebraicGeometry.Space.moduleBaseChangeMap f g f' g' comm ≫
+        Functor.whiskerLeft (Stacks.AlgebraicGeometry.Space.modulePullback B S hS g') (Stacks.AlgebraicGeometry.Space.modulePushforwardIso B S hS f').inv := by
+  rw [Stacks.AlgebraicGeometry.Space.moduleBaseChangeMap_eq_mate f g f' g' comm]
   exact Stacks.Cohomology.BaseChange.mate_ofNatIsoRight
-    (toposModulePullbackAdjunction g) (modulePushforwardIso B S hS g)
-    (toposModulePullbackAdjunction g') (modulePushforwardIso B S hS g')
-    (modulePushforwardIso B S hS f) (modulePushforwardIso B S hS f')
-    (modulePushforwardSquareComparisonIso f g f' g' comm)
+    (Stacks.AlgebraicGeometry.Space.toposModulePullbackAdjunction g) (Stacks.AlgebraicGeometry.Space.modulePushforwardIso B S hS g)
+    (Stacks.AlgebraicGeometry.Space.toposModulePullbackAdjunction g') (Stacks.AlgebraicGeometry.Space.modulePushforwardIso B S hS g')
+    (Stacks.AlgebraicGeometry.Space.modulePushforwardIso B S hS f) (Stacks.AlgebraicGeometry.Space.modulePushforwardIso B S hS f')
+    (Stacks.AlgebraicGeometry.Space.modulePushforwardSquareComparisonIso f g f' g' comm)
 
 /-- `AlgebraicGeometry.Space.toposModuleBaseChangeMap_eq_moduleBaseChangeMap` at an
 `𝒪_X`-module:  the two whiskerings become the comparison of **Stacks 03LU** at `f`, pushed into
 `g^*`, and its inverse at `f'`, evaluated at `(g')^*K`. -/
-theorem toposModuleBaseChangeMap_app_eq (comm : g' ≫ f = f' ≫ g)
-    (K : Modules.{u, u} B S hS X.obj X.property) :
-    (toposModuleBaseChangeMap f g f' g' comm).app K =
-      (modulePullback B S hS g).map ((modulePushforwardIso B S hS f).hom.app K) ≫
-        (moduleBaseChangeMap f g f' g' comm).app K ≫
-        (modulePushforwardIso B S hS f').inv.app ((modulePullback B S hS g').obj K) := by
-  rw [toposModuleBaseChangeMap_eq_moduleBaseChangeMap f g f' g' comm]
+theorem _root_.Stacks.AlgebraicGeometry.Space.toposModuleBaseChangeMap_app_eq (comm : g' ≫ f = f' ≫ g)
+    (K : Stacks.AlgebraicGeometry.Space.Modules.{u, u} B S hS X.obj X.property) :
+    (Stacks.AlgebraicGeometry.Space.toposModuleBaseChangeMap f g f' g' comm).app K =
+      (Stacks.AlgebraicGeometry.Space.modulePullback B S hS g).map ((Stacks.AlgebraicGeometry.Space.modulePushforwardIso B S hS f).hom.app K) ≫
+        (Stacks.AlgebraicGeometry.Space.moduleBaseChangeMap f g f' g' comm).app K ≫
+        (Stacks.AlgebraicGeometry.Space.modulePushforwardIso B S hS f').inv.app ((Stacks.AlgebraicGeometry.Space.modulePullback B S hS g').obj K) := by
+  rw [Stacks.AlgebraicGeometry.Space.toposModuleBaseChangeMap_eq_moduleBaseChangeMap f g f' g' comm]
   rfl
 
 end Square
@@ -259,17 +259,17 @@ descends from, and so is the spelling at which the reduction of part (1) consume
 case.  It is **not** part (1), which quantifies over all `i ≥ 0`;  see the implementation notes of
 this file for the one step still missing between this and degree zero of the map of higher direct
 images. -/
-theorem isIso_toposModuleBaseChangeMap_app_of_isFlat {f : X ⟶ Y} {g : Y' ⟶ Y} {f' : X' ⟶ Y'}
-    {g' : X' ⟶ X} (sq : IsPullback g' f' f g) (hfqc : IsQuasiCompact B S hS f.hom)
-    (hfqs : IsQuasiSeparated B S hS f.hom) (hg : IsFlat B S hS g.hom)
-    (F : Modules.{u, u} B S hS X.obj X.property) (hF : F.IsQuasicoherentOnSite) :
-    IsIso ((toposModuleBaseChangeMap f g f' g' sq.w).app F) := by
-  have := isIso_moduleBaseChangeMap_app_of_isFlat sq hfqc hfqs hg F hF
-  rw [toposModuleBaseChangeMap_app_eq f g f' g' sq.w F]
-  exact ((modulePullback B S hS g).mapIso ((modulePushforwardIso B S hS f).app F) ≪≫
-    asIso ((moduleBaseChangeMap f g f' g' sq.w).app F) ≪≫
-    ((modulePushforwardIso B S hS f').app
-      ((modulePullback B S hS g').obj F)).symm).isIso_hom
+theorem _root_.Stacks.AlgebraicGeometry.Space.isIso_toposModuleBaseChangeMap_app_of_isFlat {f : X ⟶ Y} {g : Y' ⟶ Y} {f' : X' ⟶ Y'}
+    {g' : X' ⟶ X} (sq : IsPullback g' f' f g) (hfqc : Stacks.AlgebraicGeometry.Space.IsQuasiCompact B S hS f.hom)
+    (hfqs : Stacks.AlgebraicGeometry.Space.IsQuasiSeparated B S hS f.hom) (hg : Stacks.AlgebraicGeometry.Space.IsFlat B S hS g.hom)
+    (F : Stacks.AlgebraicGeometry.Space.Modules.{u, u} B S hS X.obj X.property) (hF : (Stacks.SheafOfModules.IsQuasicoherentOnSite F)) :
+    IsIso ((Stacks.AlgebraicGeometry.Space.toposModuleBaseChangeMap f g f' g' sq.w).app F) := by
+  have := Stacks.AlgebraicGeometry.Space.isIso_moduleBaseChangeMap_app_of_isFlat sq hfqc hfqs hg F hF
+  rw [Stacks.AlgebraicGeometry.Space.toposModuleBaseChangeMap_app_eq f g f' g' sq.w F]
+  exact ((Stacks.AlgebraicGeometry.Space.modulePullback B S hS g).mapIso ((Stacks.AlgebraicGeometry.Space.modulePushforwardIso B S hS f).app F) ≪≫
+    asIso ((Stacks.AlgebraicGeometry.Space.moduleBaseChangeMap f g f' g' sq.w).app F) ≪≫
+    ((Stacks.AlgebraicGeometry.Space.modulePushforwardIso B S hS f').app
+      ((Stacks.AlgebraicGeometry.Space.modulePullback B S hS g').obj F)).symm).isIso_hom
 
 end AlgebraicGeometry.Space
 

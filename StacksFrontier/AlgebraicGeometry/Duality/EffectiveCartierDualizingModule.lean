@@ -53,7 +53,7 @@ formula `Stacks.Divisors.nonempty_homologyOne_derivedSheafHomExactSupport_iso`, 
 
 @[expose] public noncomputable section
 
-open AlgebraicGeometry CategoryTheory RingedSpaceModuleAdjunction
+open AlgebraicGeometry CategoryTheory _root_.Stacks.RingedSpaceModuleAdjunction
 
 attribute [local instance 10000] HasDerivedCategory.standard
 
@@ -74,13 +74,13 @@ read on a module through clause (7) of the same tag. -/
 theorem isDualizingModule_normalTensorPullback (ω : X.Modules) [ω.IsQuasicoherent] (n : ℤ)
     (hω : Stacks.Duality.IsDualizingComplex
       ((DerivedCategory.singleFunctor X.Modules n).obj ω)) :
-    letI : IsLocallyNoetherian D.subscheme := D.isLocallyNoetherian_subscheme
+    letI : IsLocallyNoetherian D.subscheme := (AlgebraicGeometry.Scheme.IdealSheafData.isLocallyNoetherian_subscheme D)
     Stacks.Duality.IsDualizingModule
       (((Stacks.SheafOfModules.Tensor.sheafTensor
             (Stacks.SheafOfModules.ringedSite D.subscheme.sheaf).O).obj
           ((Scheme.Modules.pullback D.subschemeι).obj (divisorSheaf D))).obj
         ((Scheme.Modules.pullback D.subschemeι).obj ω)) := by
-  let : IsLocallyNoetherian D.subscheme := D.isLocallyNoetherian_subscheme
+  let : IsLocallyNoetherian D.subscheme := (AlgebraicGeometry.Scheme.IdealSheafData.isLocallyNoetherian_subscheme D)
   have h1 : (divisorSheaf D).IsQuasicoherent := inferInstance
   have h2 : ω.IsQuasicoherent := inferInstance
   exact Stacks.Duality.isDualizingModule_of_iso
@@ -104,12 +104,12 @@ general is `Stacks.Duality.isDualizingComplex_upperShriek_obj` ([Stacks, Tag 0AA
 theorem isDualizingModule_homologyOne_derivedSheafHomExactSupport (ω : X.Modules)
     [ω.IsQuasicoherent] (n : ℤ) (hω : Stacks.Duality.IsDualizingComplex
       ((DerivedCategory.singleFunctor X.Modules n).obj ω)) :
-    letI : IsLocallyNoetherian D.subscheme := D.isLocallyNoetherian_subscheme
+    letI : IsLocallyNoetherian D.subscheme := (AlgebraicGeometry.Scheme.IdealSheafData.isLocallyNoetherian_subscheme D)
     Stacks.Duality.IsDualizingModule
       ((DerivedCategory.homologyFunctor D.subscheme.Modules 1).obj
         ((closedQuotient D).derivedSheafHomExactSupport.obj
           ((DerivedCategory.singleFunctor X.Modules 0).obj ω))) := by
-  let : IsLocallyNoetherian D.subscheme := D.isLocallyNoetherian_subscheme
+  let : IsLocallyNoetherian D.subscheme := (AlgebraicGeometry.Scheme.IdealSheafData.isLocallyNoetherian_subscheme D)
   obtain ⟨e⟩ := nonempty_homologyOne_derivedSheafHomExactSupport_iso D ω
   exact Stacks.Duality.isDualizingModule_of_iso e.symm
     (isDualizingModule_normalTensorPullback D ω n hω)

@@ -71,11 +71,13 @@ lives in `Type 0` — is replaced throughout by the equivalent `ULiftHom (ULift 
 * [Stacks Project, Tag 0BMP](https://stacks.math.columbia.edu/tag/0BMP)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open Cardinal CategoryTheory CategoryTheory.Limits
+open _root_.Cardinal _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
@@ -108,14 +110,14 @@ lemma pushoutScheme_jointly_surjective (p : pushoutScheme s) :
   obtain ⟨w, hw⟩ := (pushoutCoprodDesc_surjective s).surj p
   obtain ⟨(y | x), rfl⟩ := (AlgebraicGeometry.coprodMk s.Y s.X).surjective w
   · exact Or.inl ⟨y, by
-      simpa [pushoutCoprodDesc, ← Scheme.Hom.comp_apply, coprod.inl_desc] using hw⟩
+      simpa [pushoutCoprodDesc, ← AlgebraicGeometry.Scheme.Hom.comp_apply, coprod.inl_desc] using hw⟩
   · exact Or.inr ⟨x, by
-      simpa [pushoutCoprodDesc, ← Scheme.Hom.comp_apply, coprod.inr_desc] using hw⟩
+      simpa [pushoutCoprodDesc, ← AlgebraicGeometry.Scheme.Hom.comp_apply, coprod.inr_desc] using hw⟩
 
 /-- The affine opens of the pushout are no more numerous than the two schemes being glued are
 large. -/
 private lemma mk_affineOpens_pushoutScheme_le :
-    #(pushoutScheme s).affineOpens ≤ max s.X.size s.Y.size := by
+    #(pushoutScheme s).affineOpens ≤ max (AlgebraicGeometry.Scheme.size s.X) (AlgebraicGeometry.Scheme.size s.Y) := by
   let f : (pushoutScheme s).affineOpens → s.X.affineOpens × s.Y.affineOpens := fun U =>
     (⟨pushoutInl s ⁻¹ᵁ U.val, U.property.preimage (pushoutInl s)⟩,
       ⟨pushoutInr s ⁻¹ᵁ U.val, U.property.preimage (pushoutInr s)⟩)
@@ -139,7 +141,7 @@ private lemma mk_affineOpens_pushoutScheme_le :
       Cardinal.mk_le_of_injective hf
     _ = #(s.X.affineOpens) * #(s.Y.affineOpens) := by simp [Cardinal.mk_prod]
     _ ≤ max (max #(s.X.affineOpens) #(s.Y.affineOpens)) ℵ₀ := Cardinal.mul_le_max _ _
-    _ ≤ max s.X.size s.Y.size := max_le
+    _ ≤ max (AlgebraicGeometry.Scheme.size s.X) (AlgebraicGeometry.Scheme.size s.Y) := max_le
       (max_le_max (Scheme.mk_affineOpens_le_size s.X)
         (Scheme.mk_affineOpens_le_size s.Y))
       ((Scheme.aleph0_le_size s.X).trans (le_max_left _ _))
@@ -147,21 +149,21 @@ private lemma mk_affineOpens_pushoutScheme_le :
 /-- The sections of the pushout over an affine open are no more numerous than the two schemes
 being glued are large. -/
 private lemma mk_sections_pushoutScheme_le (U : (pushoutScheme s).affineOpens) :
-    #Γ(pushoutScheme s, U.val) ≤ max s.X.size s.Y.size := by
+    #Γ(pushoutScheme s, U.val) ≤ max (AlgebraicGeometry.Scheme.size s.X) (AlgebraicGeometry.Scheme.size s.Y) := by
   let hPB := (pushoutStructureSheaf_isPullback s U.val).map (forget CommRingCat)
   let f : Γ(pushoutScheme s, U.val) → Γ(s.Y, pushoutInr s ⁻¹ᵁ U.val) ×
       Γ(s.X, pushoutInl s ⁻¹ᵁ U.val) := fun a =>
     ((pushoutInr s).app U.val a, (pushoutInl s).app U.val a)
   have hf : Function.Injective f := fun a b hab =>
     PullbackCone.IsLimit.type_ext hPB.isLimit (congrArg Prod.fst hab) (congrArg Prod.snd hab)
-  have hY : #Γ(s.Y, pushoutInr s ⁻¹ᵁ U.val) ≤ max s.X.size s.Y.size :=
+  have hY : #Γ(s.Y, pushoutInr s ⁻¹ᵁ U.val) ≤ max (AlgebraicGeometry.Scheme.size s.X) (AlgebraicGeometry.Scheme.size s.Y) :=
     le_trans (Scheme.mk_sections_le_size s.Y
       ⟨pushoutInr s ⁻¹ᵁ U.val, U.property.preimage (pushoutInr s)⟩)
-      (le_max_right s.X.size s.Y.size)
-  have hX : #Γ(s.X, pushoutInl s ⁻¹ᵁ U.val) ≤ max s.X.size s.Y.size :=
+      (le_max_right (AlgebraicGeometry.Scheme.size s.X) (AlgebraicGeometry.Scheme.size s.Y))
+  have hX : #Γ(s.X, pushoutInl s ⁻¹ᵁ U.val) ≤ max (AlgebraicGeometry.Scheme.size s.X) (AlgebraicGeometry.Scheme.size s.Y) :=
     le_trans (Scheme.mk_sections_le_size s.X
       ⟨pushoutInl s ⁻¹ᵁ U.val, U.property.preimage (pushoutInl s)⟩)
-      (le_max_left s.X.size s.Y.size)
+      (le_max_left (AlgebraicGeometry.Scheme.size s.X) (AlgebraicGeometry.Scheme.size s.Y))
   calc
     #(Γ(pushoutScheme s, U.val)) ≤
         #(Γ(s.Y, pushoutInr s ⁻¹ᵁ U.val) × Γ(s.X, pushoutInl s ⁻¹ᵁ U.val)) :=
@@ -170,13 +172,13 @@ private lemma mk_sections_pushoutScheme_le (U : (pushoutScheme s).affineOpens) :
       simp [Cardinal.mk_prod]
     _ ≤ max (max #Γ(s.Y, pushoutInr s ⁻¹ᵁ U.val)
         #Γ(s.X, pushoutInl s ⁻¹ᵁ U.val)) ℵ₀ := Cardinal.mul_le_max _ _
-    _ ≤ max s.X.size s.Y.size :=
+    _ ≤ max (AlgebraicGeometry.Scheme.size s.X) (AlgebraicGeometry.Scheme.size s.Y) :=
       max_le (max_le hY hX) ((Scheme.aleph0_le_size s.X).trans (le_max_left _ _))
 
 /-- The pushout along a closed immersion and an integral morphism is no bigger than the two
 schemes being glued: a big site containing `X` and `Y` contains the pushout. -/
 lemma pushoutScheme_size_le :
-    (pushoutScheme s).size ≤ max s.X.size s.Y.size :=
+    (AlgebraicGeometry.Scheme.size (pushoutScheme s)) ≤ max (AlgebraicGeometry.Scheme.size s.X) (AlgebraicGeometry.Scheme.size s.Y) :=
   Scheme.size_le_of_bounds ((Scheme.aleph0_le_size s.X).trans (le_max_left _ _))
     (mk_affineOpens_pushoutScheme_le s) (mk_sections_pushoutScheme_le s)
 
@@ -293,7 +295,7 @@ private noncomputable def cartesianDiagramOfSpanMap
     (hCart : ∀ {i j : WalkingSpan} (f : i ⟶ j),
       IsPullback (E.map f) (p.app i) (p.app j)
         ((span (fppfOverI s B hS hX hZ) (fppfOverJ s B hS hY hZ)).map f))
-    (hEtale : ∀ i, Etale ((BigFppfOver.toScheme B s.S hS).map (p.app i)))
+    (hEtale : ∀ i, AlgebraicGeometry.Etale ((BigFppfOver.toScheme B s.S hS).map (p.app i)))
     (hSep : ∀ i, _root_.AlgebraicGeometry.IsSeparated
       ((BigFppfOver.toScheme B s.S hS).map (p.app i))) :
     CartesianDiagram s := by
@@ -351,20 +353,20 @@ private theorem exists_etaleDescent_span
     (hCart : ∀ {i j : WalkingSpan} (f : i ⟶ j),
       IsPullback (E.map f) (p.app i) (p.app j)
         ((span (fppfOverI s B hS hX hZ) (fppfOverJ s B hS hY hZ)).map f))
-    (hEtale : ∀ i, Etale ((BigFppfOver.toScheme B s.S hS).map (p.app i)))
+    (hEtale : ∀ i, AlgebraicGeometry.Etale ((BigFppfOver.toScheme B s.S hS).map (p.app i)))
     (hSep : ∀ i, _root_.AlgebraicGeometry.IsSeparated
       ((BigFppfOver.toScheme B s.S hS).map (p.app i))) :
     ∃ (U : BigFppfOver B s.S hS) (v : U ⟶ fppfOverPushout s B hS hP)
       (q : E ⟶ (Functor.const WalkingSpan).obj U),
-      Etale ((BigFppfOver.toScheme B s.S hS).map v) ∧
+      AlgebraicGeometry.Etale ((BigFppfOver.toScheme B s.S hS).map v) ∧
         ∀ i, IsPullback (p.app i) (q.app i)
           ((pushoutSpanCocone s B hS hX hY hZ hP).ι.app i) v := by
   classical
   let Q := BigFppfOver.toScheme B s.S hS
   let d := cartesianDiagramOfSpanMap s B hS hX hY hZ E p hCart hEtale hSep
-  let : Etale d.f := hEtale WalkingSpan.left
-  let : Etale d.g := hEtale WalkingSpan.right
-  let : Etale d.h := hEtale WalkingSpan.zero
+  let : AlgebraicGeometry.Etale d.f := hEtale WalkingSpan.left
+  let : AlgebraicGeometry.Etale d.g := hEtale WalkingSpan.right
+  let : AlgebraicGeometry.Etale d.h := hEtale WalkingSpan.zero
   let t := inducedSituation s d
   have hDX : B.Contains d.X' := (E.obj WalkingSpan.left).left.property
   have hDY : B.Contains d.Y' := (E.obj WalkingSpan.right).left.property
@@ -407,7 +409,7 @@ private theorem exists_etaleDescent_span
 private theorem exists_etaleDescent
     (E : LiftedWalkingSpan.{u} ⥤ BigFppfOver B s.S hS)
     (p : E ⟶ liftedPushoutDiagram s B hS hX hY hZ)
-    (hEtale : ∀ i, Etale ((BigFppfOver.toScheme B s.S hS).map (p.app i)))
+    (hEtale : ∀ i, AlgebraicGeometry.Etale ((BigFppfOver.toScheme B s.S hS).map (p.app i)))
     (hSep : ∀ i, _root_.AlgebraicGeometry.IsSeparated
       ((BigFppfOver.toScheme B s.S hS).map (p.app i)))
     (hCart : ∀ {i j} (f : i ⟶ j), IsPullback (E.map f) (p.app i) (p.app j)
@@ -415,7 +417,7 @@ private theorem exists_etaleDescent
     ∃ (U : BigFppfOver B s.S hS)
       (v : U ⟶ (liftedPushoutCocone s B hS hX hY hZ hP).pt)
       (q : E ⟶ (Functor.const LiftedWalkingSpan.{u}).obj U),
-      Etale ((BigFppfOver.toScheme B s.S hS).map v) ∧
+      AlgebraicGeometry.Etale ((BigFppfOver.toScheme B s.S hS).map v) ∧
         ∀ i, IsPullback (p.app i) (q.app i)
           ((liftedPushoutCocone s B hS hX hY hZ hP).ι.app i) v := by
   let E' := liftedWalkingSpanEquiv.functor ⋙ E
@@ -459,15 +461,15 @@ private noncomputable abbrev schemePushoutCocone : Cocone (span s.i s.j) :=
 /-- A cocone over the span whose legs are pullbacks of the pushout square along a separated étale
 morphism is a colimit: by [Stacks Project, Tag 0ECL] its vertex is itself a pushout. -/
 private noncomputable def isColimit_of_etale_isSeparated
-    {E : WalkingSpan ⥤ Scheme.{u}} (c : Cocone E)
+    {E : WalkingSpan ⥤ AlgebraicGeometry.Scheme.{u}} (c : Cocone E)
     (p : E ⟶ span s.i s.j) (v : c.pt ⟶ pushoutScheme s)
-    [Etale v] [_root_.AlgebraicGeometry.IsSeparated v]
+    [AlgebraicGeometry.Etale v] [_root_.AlgebraicGeometry.IsSeparated v]
     (h : ∀ i, IsPullback (p.app i) (c.ι.app i) ((schemePushoutCocone s).ι.app i) v) :
     IsColimit c := by
   classical
   apply Classical.choice
   let W : etaleSchemesOver s :=
-    ⟨Over.mk v, (show Etale v from inferInstance),
+    ⟨Over.mk v, (show AlgebraicGeometry.Etale v from inferInstance),
       (show _root_.AlgebraicGeometry.IsSeparated v from inferInstance),
       (locallyQuasiFinite_of_etale v).1, (locallyQuasiFinite_of_etale v).2⟩
   obtain ⟨F, hF, hobj, _⟩ := etaleTriple_pushout_equivalence s
@@ -514,10 +516,10 @@ private noncomputable def isColimit_of_etale_isSeparated
 set_option backward.defeqAttrib.useBackward true in
 set_option backward.isDefEq.respectTransparency false in
 private noncomputable def isColimit_baseChange_of_etale_isSeparated
-    {E : WalkingSpan ⥤ Scheme.{u}} (c : Cocone E)
+    {E : WalkingSpan ⥤ AlgebraicGeometry.Scheme.{u}} (c : Cocone E)
     (p : E ⟶ span s.i s.j) (v : c.pt ⟶ pushoutScheme s)
     (h : ∀ i, IsPullback (p.app i) (c.ι.app i) ((schemePushoutCocone s).ι.app i) v)
-    {V : Scheme.{u}} (f : V ⟶ c.pt) [Etale (f ≫ v)]
+    {V : AlgebraicGeometry.Scheme.{u}} (f : V ⟶ c.pt) [AlgebraicGeometry.Etale (f ≫ v)]
     [_root_.AlgebraicGeometry.IsSeparated (f ≫ v)] :
     IsColimit (baseChangeCocone c f) := by
   let E' := c.toCostructuredArrow ⋙ CostructuredArrow.toOver _ _ ⋙
@@ -535,7 +537,7 @@ private noncomputable def isColimit_baseChange_of_etale_isSeparated
     dsimp [v']
     rw [← Category.assoc, ← pullback.condition]
     simp
-  let : Etale v' := by rw [hv']; infer_instance
+  let : AlgebraicGeometry.Etale v' := by rw [hv']; infer_instance
   let : _root_.AlgebraicGeometry.IsSeparated v' := by rw [hv']; infer_instance
   apply isColimit_of_etale_isSeparated s c' p' v'
   intro i
@@ -552,14 +554,14 @@ private noncomputable def isColimit_baseChange_of_etale_isSeparated
   exact hsmall.paste_horiz (h i)
 
 private noncomputable def isColimit_of_etale
-    {E : WalkingSpan ⥤ Scheme.{u}} (c : Cocone E)
-    (p : E ⟶ span s.i s.j) (v : c.pt ⟶ pushoutScheme s) [Etale v]
+    {E : WalkingSpan ⥤ AlgebraicGeometry.Scheme.{u}} (c : Cocone E)
+    (p : E ⟶ span s.i s.j) (v : c.pt ⟶ pushoutScheme s) [AlgebraicGeometry.Etale v]
     (h : ∀ i, IsPullback (p.app i) (c.ι.app i) ((schemePushoutCocone s).ι.app i) v) :
     IsColimit c := by
   let C := c.pt.affineCover
   apply Classical.choice
   apply isColimit_of_fpqc c C.X C.f
-    (Scheme.zariskiPrecoverage_le_fpqcPrecoverage _ C.mem₀)
+    (AlgebraicGeometry.Scheme.zariskiPrecoverage_le_fpqcPrecoverage _ C.mem₀)
   · exact fun i => ⟨isColimit_baseChange_of_etale_isSeparated s c p v h (C.f i)⟩
   · intro i j
     let f := pullback.fst (C.f i) (C.f j)
@@ -571,7 +573,7 @@ private noncomputable def isColimit_of_etale
 private noncomputable def isColimit_liftedPushoutCocone_of_etale
     (U : BigFppfOver B s.S hS)
     (v : U ⟶ (liftedPushoutCocone s B hS hX hY hZ hP).pt)
-    (hv : Etale ((BigFppfOver.toScheme B s.S hS).map v))
+    (hv : AlgebraicGeometry.Etale ((BigFppfOver.toScheme B s.S hS).map v))
     (E : LiftedWalkingSpan.{u} ⥤ BigFppfOver B s.S hS)
     (p : E ⟶ liftedPushoutDiagram s B hS hX hY hZ)
     (q : E ⟶ (Functor.const LiftedWalkingSpan.{u}).obj U)
@@ -710,3 +712,4 @@ theorem pushout_isPushout_algebraicSpaces :
 end AlgebraicGeometry.Space
 
 end
+end Stacks

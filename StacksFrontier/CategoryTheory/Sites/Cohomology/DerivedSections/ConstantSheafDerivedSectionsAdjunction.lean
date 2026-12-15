@@ -272,7 +272,7 @@ adjoint is not exact and is not claimed to be; only the left one is, and
 `CategoryTheory.Adjunction.derived` asks exactness of neither. -/
 def derivedConstantSheafAdjunction :
     derivedConstantSheaf J A ⊣ derivedSections J A (op T) :=
-  (Adjunction.mapHomologicalComplexAdjunction (constantSheafAdj J A hT)
+  (CategoryTheory.Adjunction.mapHomologicalComplexAdjunction (constantSheafAdj J A hT)
       (ComplexShape.up ℤ)).derived
     (HomologicalComplex.quasiIso A (ComplexShape.up ℤ))
     (HomologicalComplex.quasiIso (Sheaf J A) (ComplexShape.up ℤ))
@@ -284,7 +284,7 @@ sections, read through the factorization of the derived constant sheaf. -/
 theorem derivedConstantSheafAdjunction_unit_fac (K : CochainComplex A ℤ) :
     (derivedConstantSheafAdjunction J A hT).unit.app (DerivedCategory.Q.obj K) ≫
         (derivedSections J A (op T)).map ((derivedConstantSheafFactors J A).hom.app K) =
-      DerivedCategory.Q.map ((Adjunction.mapHomologicalComplexAdjunction
+      DerivedCategory.Q.map ((CategoryTheory.Adjunction.mapHomologicalComplexAdjunction
           (constantSheafAdj J A hT) (ComplexShape.up ℤ)).unit.app K) ≫
         (derivedSectionsUnit J A (op T)).app
           (((constantSheaf J A).mapHomologicalComplex (ComplexShape.up ℤ)).obj K) :=
@@ -296,7 +296,7 @@ theorem derivedConstantSheafAdjunction_unit_fac (K : CochainComplex A ℤ) :
 
 section SmallEtale
 
-open AlgebraicGeometry
+open _root_.AlgebraicGeometry
 
 variable (X : Scheme.{u})
 

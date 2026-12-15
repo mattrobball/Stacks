@@ -160,13 +160,13 @@ def evaluationLeftAdjointObjIsoFreeSimplicial (m : SimplexCategory) (Y : A) :
       Stacks.ChaoticSite.SimplexValued.freeSimplicial m Y :=
   isoOfHomEquivs (T := fun Z : SimplexCategoryᵒᵖ ⥤ A => (Y ⟶ Z.obj (op m)))
     (fun Z => (evaluationAdjunctionRight A (op m)).homEquiv Y Z)
-    (fun Z => Equiv.ofBijective (SimplicialObject.constProdStd.phi Y m.len Z)
-      (SimplicialObject.constProdStd.phi_bijective Y m.len Z))
+    (fun Z => Equiv.ofBijective (CategoryTheory.SimplicialObject.constProdStd.phi Y m.len Z)
+      (CategoryTheory.SimplicialObject.constProdStd.phi_bijective Y m.len Z))
     (fun k t => t ≫ k.app (op m))
     (fun a k => (evaluationAdjunctionRight A (op m)).homEquiv_naturality_right a k)
     (fun b k => by
-      change SimplicialObject.constProdStd.incl Y m.len ≫ (b ≫ k).app (op m) =
-        (SimplicialObject.constProdStd.incl Y m.len ≫ b.app (op m)) ≫ k.app (op m)
+      change CategoryTheory.SimplicialObject.constProdStd.incl Y m.len ≫ (b ≫ k).app (op m) =
+        (CategoryTheory.SimplicialObject.constProdStd.incl Y m.len ≫ b.app (op m)) ≫ k.app (op m)
       rw [NatTrans.comp_app, Category.assoc])
 
 end FreeSimplicial

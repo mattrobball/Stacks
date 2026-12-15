@@ -18,6 +18,7 @@ public import StacksFrontier.Homology.Perfect.FibreCriterion.BaseChangeSurjectiv
 import Mathlib
 import StacksCore.Tactic.EgaSgaAttribute
 
+namespace Stacks
 @[expose] public section
 
 /-!
@@ -30,7 +31,7 @@ decomposition and its uniqueness, and the splitting criterion [stacks 0A1V]
 Part of `StacksFrontier.Homology.Perfect.FibreCriterion`; see that module for the overview.
 -/
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Pretriangulated
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.Pretriangulated
 open scoped TensorProduct
 
 attribute [local instance] HasDerivedCategory.standard
@@ -687,3 +688,4 @@ theorem exists_localization_finite_free_homology_and_iso_biprod
 end StacksDraft.Perfect
 
 end
+end Stacks

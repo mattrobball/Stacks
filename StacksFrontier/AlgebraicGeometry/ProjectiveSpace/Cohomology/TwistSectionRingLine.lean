@@ -44,7 +44,7 @@ isomorphism
 open DirectSum
 open Stacks.AlgebraicGeometry.ProjPolyChart (polyGrading)
 open Stacks.AlgebraicGeometry.ProjTwistSections
-open AlgebraicGeometry.ProjectiveSpectrum.Proj (twistGlobalSections degreeSection degreeSectionHom
+open _root_.Stacks.AlgebraicGeometry.ProjectiveSpectrum.Proj (twistGlobalSections degreeSection degreeSectionHom
   degreeSectionHom_apply)
 
 universe u w

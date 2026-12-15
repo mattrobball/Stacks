@@ -11,6 +11,7 @@ at the points of the scheme in the image of the slice, and part (2) of Stacks 0D
 part (1) by covering arguments.
 -/
 
+namespace Stacks
 attribute [local instance 10000] AlgebraicGeometry.Space.modules_abelian
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
 attribute [local instance]
@@ -22,15 +23,16 @@ attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsL
 
 attribute [local instance 2000] CategoryTheory.Abelian.hasBinaryBiproducts
 
-open CategoryTheory CategoryTheory.Limits Opposite StacksDraft.TorAmplitude
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite StacksDraft.TorAmplitude
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance 10000] HasDerivedCategory.standard
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S} {T T' : BigFppfOver B S hS}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S} {T T' : BigFppfOver B S hS}
   (g : T ⟶ T')
 
 attribute [local instance] Stacks.hasSheafCompose_forget₂_commRingCat
@@ -95,7 +97,7 @@ theorem hasTorAmplitude_derivedRestriction_representedZariski_iff
 
 /-- The structure morphism of an étale chart of `yoneda.obj T` is étale on schemes. -/
 theorem etale_representedChartSchemeMap (V : SmallEtale B S hS (yoneda.obj T)) :
-    Etale (representedChartSchemeMap V) :=
+    AlgebraicGeometry.Etale (representedChartSchemeMap V) :=
   etale_of_comp_etale_chart B S hS V.property (idEtaleChart B S hS T).property
     (by change yoneda.map (yoneda.preimage V.obj.hom) ≫ 𝟙 _ = V.obj.hom
         rw [Category.comp_id, Functor.map_preimage])
@@ -155,8 +157,8 @@ theorem locallyHasFiniteTorDimension_derivedScalarRestriction_iff_representedZar
       Stacks.SheafOfModules.DerivedTensorProduct.LocallyHasFiniteTorDimension Tfam
         ((derivedScalarRestriction B S hS (representedSpaceMap B S hS g)).obj
           ((representedZariskiDerivedPullback B S hS T).obj E)) := by
-  open Scheme.Hom in
-  rw [locallyHasFiniteTorDimension_derivedScalarRestriction_iff_cover_hasTorAmplitudeAtPoint]
+  open _root_.AlgebraicGeometry.Scheme.Hom in
+  rw [AlgebraicGeometry.Scheme.Hom.locallyHasFiniteTorDimension_derivedScalarRestriction_iff_cover_hasTorAmplitudeAtPoint]
   refine ⟨fun ⟨I, U, hU, hb⟩ W => ?_, fun h => ?_⟩
   · choose a b hab using hb
     let R : Presieve W := fun V _ => ∃ i, ∀ v : chartScheme V,
@@ -202,3 +204,4 @@ theorem locallyHasFiniteTorDimension_derivedScalarRestriction_iff_representedZar
 end AlgebraicGeometry.Space
 
 end
+end Stacks

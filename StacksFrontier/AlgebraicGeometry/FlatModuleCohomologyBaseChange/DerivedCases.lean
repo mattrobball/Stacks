@@ -51,7 +51,7 @@ what a triangle argument compares.
 universe u
 
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits
-open RingedSpaceModuleAdjunction
+open _root_.Stacks.RingedSpaceModuleAdjunction
 open Stacks.AlgebraicGeometry.Tag01XLDerivedIso
 
 namespace Stacks.AlgebraicGeometry.ModuleBaseChange
@@ -76,8 +76,8 @@ theorem isIso_derivedComparison_app_single_of_degreewise (H : IsPullback g' f' f
         (SheafOfModules.{u} (structureSheafRing X.toRingedSpace)) 0).obj F)
     (hL : IsIso ((modulePushforward f.toLRSHom.toShHom).rightDerivedFunctorPlusUnith.app L))
     (hiso : ∀ n : ℤ, IsIso ((underivedComparison H.w G).app (L.obj.as.X n)))
-    (hac : ∀ n : ℤ, (modulePushforward f'.toLRSHom.toShHom).rightAcyclic
-      ((totalCoefficients g' f' G).obj (L.obj.as.X n))) :
+    (hac : ∀ n : ℤ, (CategoryTheory.Functor.rightAcyclic (modulePushforward f'.toLRSHom.toShHom)
+      ((totalCoefficients g' f' G).obj (L.obj.as.X n)))) :
     IsIso ((derivedComparison G H.w hG).app
       ((DerivedCategory.Plus.singleFunctor
         (SheafOfModules.{u} (structureSheafRing X.toRingedSpace)) 0).obj F)) :=
@@ -103,32 +103,32 @@ theorem isIso_derivedComparison_app_single_of_rightAcyclic (H : IsPullback g' f'
     (G : SheafOfModules.{u} (structureSheafRing S'.toRingedSpace)) [G.IsQuasicoherent]
     (hG : AlgebraicGeometry.IsFlatOver g.toLRSHom.toShHom G)
     (F : SheafOfModules.{u} (structureSheafRing X.toRingedSpace))
-    (hFac : (modulePushforward f.toLRSHom.toShHom).rightAcyclic F)
+    (hFac : (CategoryTheory.Functor.rightAcyclic (modulePushforward f.toLRSHom.toShHom) F))
     (hcmp : IsIso ((underivedComparison H.w G).app F))
-    (hac : (modulePushforward f'.toLRSHom.toShHom).rightAcyclic
-      ((totalCoefficients g' f' G).obj F)) :
+    (hac : (CategoryTheory.Functor.rightAcyclic (modulePushforward f'.toLRSHom.toShHom)
+      ((totalCoefficients g' f' G).obj F))) :
     IsIso ((derivedComparison G H.w hG).app
       ((DerivedCategory.Plus.singleFunctor
         (SheafOfModules.{u} (structureSheafRing X.toRingedSpace)) 0).obj F)) := by
   refine isIso_derivedComparison_app_single_of_degreewise H G hG F
     ((HomotopyCategory.Plus.singleFunctor
       (SheafOfModules.{u} (structureSheafRing X.toRingedSpace)) 0).obj F)
-    ((Functor.singleFunctorPlusIsoCompQh
+    ((CategoryTheory.Functor.singleFunctorPlusIsoCompQh
       (A := SheafOfModules.{u} (structureSheafRing X.toRingedSpace)) 0).app F).symm ?_ ?_ ?_
-  · refine Functor.isIso_rightDerivedFunctorPlusUnit_app_of_rightAcyclic _ _ fun n => ?_
+  · refine CategoryTheory.Functor.isIso_rightDerivedFunctorPlusUnit_app_of_rightAcyclic _ _ fun n => ?_
     exact property_single_obj_X _
-      (fun e => (modulePushforward f.toLRSHom.toShHom).rightAcyclic.prop_of_iso e)
-      (fun hz => haveI := hz.injective; Functor.rightAcyclic_of_injective _ _) F hFac n
+      (fun e => (CategoryTheory.Functor.rightAcyclic (modulePushforward f.toLRSHom.toShHom)).prop_of_iso e)
+      (fun hz => haveI := hz.injective; CategoryTheory.Functor.rightAcyclic_of_injective _ _) F hFac n
   · exact property_single_obj_X (fun X => IsIso ((underivedComparison H.w G).app X))
       (fun e => (NatTrans.isIso_app_iff_of_iso _ e).1)
       (fun hz => isIso_of_isZero (Functor.map_isZero _ hz) (Functor.map_isZero _ hz) _) F hcmp
   · exact property_single_obj_X
-      (fun X => (modulePushforward f'.toLRSHom.toShHom).rightAcyclic
-        ((totalCoefficients g' f' G).obj X))
-      (fun e => (modulePushforward f'.toLRSHom.toShHom).rightAcyclic.prop_of_iso
+      (fun X => (CategoryTheory.Functor.rightAcyclic (modulePushforward f'.toLRSHom.toShHom)
+        ((totalCoefficients g' f' G).obj X)))
+      (fun e => (CategoryTheory.Functor.rightAcyclic (modulePushforward f'.toLRSHom.toShHom)).prop_of_iso
         ((totalCoefficients g' f' G).mapIso e))
       (fun hz => haveI := ((totalCoefficients g' f' G).map_isZero hz).injective
-        Functor.rightAcyclic_of_injective _ _) F hac
+        CategoryTheory.Functor.rightAcyclic_of_injective _ _) F hac
 
 /-- **The derived comparison of [Stacks, Tag 0GN5] is invertible at `F[0]` for an affine
 morphism.**  This is the derived form of

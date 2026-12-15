@@ -89,7 +89,7 @@ theorem square_eqToIso_topDegreeFunctor_obj_eq {N : ModuleCat.{u} Γ((V : Scheme
         (eqToIso (topDegreeFunctor_obj_eq S F' N)).hom ≫
           (ModuleCat.restrictScalars (algebraMap (S.restrictBase V).affineBaseRing
               Γ((((S.restrictBase V).affineBaseOver)).left, ⊤))).map
-            (((moduleGlobalSections (S.f' ⁻¹ᵁ V : Scheme)).rightDerived S.d).map
+            (((Cohomology.AffineBase.moduleGlobalSections (S.f' ⁻¹ᵁ V : Scheme)).rightDerived S.d).map
               ((Functor.uncurry.obj (Stacks.SheafOfModules.Tensor.sheafTensor
                   ⟨(S.f' ⁻¹ᵁ V : Scheme).toRingedSpace.presheaf,
                     (S.f' ⁻¹ᵁ V : Scheme).toRingedSpace.IsSheaf⟩)).map

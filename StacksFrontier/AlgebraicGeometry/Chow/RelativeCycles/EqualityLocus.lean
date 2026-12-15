@@ -133,10 +133,10 @@ exactly when the family vanishes on the fibre over `g t`. -/
 theorem baseChangeFamily_apply_eq_zero_iff {X S S' : Scheme.{u}} (f : X ⟶ S)
     [LocallyOfFiniteType f] (g : S' ⟶ S) (r : ℕ) (α : FamilyOfCycles f r) (t : S') :
     baseChangeFamily f g r α t = 0 ↔ α (g t) = 0 := by
-  have hcond : ∀ z : (pullback f g : Scheme.{u}),
+  have hcond : ∀ z : (Limits.pullback f g : Scheme.{u}),
       f (pullback.fst f g z) = g (pullback.snd f g z) := fun z => by
     simpa only [Scheme.Hom.comp_apply] using
-      congrArg (fun m : (pullback f g : Scheme.{u}) ⟶ S => m z) (pullback.condition (f := f))
+      congrArg (fun m : (Limits.pullback f g : Scheme.{u}) ⟶ S => m z) (pullback.condition (f := f))
   have e₁ : ¬ baseChangeFamily f g r α t = 0 ↔
       t ∈ pullback.snd f g '' supportOfFamily (pullback.snd f g) (baseChangeFamily f g r α) := by
     rw [image_supportOfFamily_eq_setOf_ne_zero]
@@ -346,7 +346,7 @@ containing no point of `E` that specializes from `η`. Being closed is a local p
 Noetherian open neighbourhood `isClosed_of_stableUnderSpecialization_of_forall_notMem`
 applies. -/
 theorem isClosed_of_stableUnderSpecialization_of_forall_notMem_of_isLocallyNoetherianSpace
-    {A : Type*} [TopologicalSpace A] [QuasiSober A] (hA : IsLocallyNoetherianSpace A)
+    {A : Type*} [TopologicalSpace A] [QuasiSober A] (hA : Stacks.TopologicalSpace.IsLocallyNoetherianSpace A)
     {E : Set A} (hspec : StableUnderSpecialization E)
     (hnbhd : ∀ η ∉ E, ∃ O : Set A, IsOpen O ∧ η ∈ O ∧ ∀ t ∈ O, η ⤳ t → t ∉ E) :
     IsClosed E := by
@@ -382,7 +382,7 @@ theorem exists_isOpen_forall_specializes_mem_of_isConstructible {A : Type*}
   have hD : Topology.IsConstructible (closure ({η} : Set A) ∩ Cᶜ) := hcl.inter hC.compl
   refine ⟨(closure (closure ({η} : Set A) ∩ Cᶜ))ᶜ, isClosed_closure.isOpen_compl, fun hηD ↦ ?_,
     fun t ht hηt ↦ ?_⟩
-  · obtain ⟨z, hz, hzη⟩ := hD.exists_mem_specializes_of_mem_closure hηD
+  · obtain ⟨z, hz, hzη⟩ := (Topology.IsConstructible.exists_mem_specializes_of_mem_closure hD hηD)
     have hz' : z = η := (hzη.antisymm (specializes_iff_mem_closure.mpr hz.1)).eq
     exact hz.2 (hz' ▸ hη)
   · by_contra htC
@@ -408,8 +408,8 @@ theorem exists_isOpen_forall_specializes_exists_specializes {X S : Scheme.{u}} (
     (show a ∈ f ⁻¹ᵁ V from hfaV)
   have : IsAffine (V : Scheme.{u}) := hV
   have : IsAffine (W : Scheme.{u}) := hW
-  have : IsNoetherian (V : Scheme.{u}) := {}
-  have : IsNoetherian (W : Scheme.{u}) := {}
+  have : AlgebraicGeometry.IsNoetherian (V : Scheme.{u}) := {}
+  have : AlgebraicGeometry.IsNoetherian (W : Scheme.{u}) := {}
   let g : (W : Scheme.{u}) ⟶ V := f.resLE V W hWV
   have hg : ∀ w, ((Scheme.Opens.ι V) (g w) : S) = f ((Scheme.Opens.ι W) w) := fun w ↦ by
     rw [← Scheme.Hom.comp_apply, Scheme.Hom.resLE_comp_ι, Scheme.Hom.comp_apply]

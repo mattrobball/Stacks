@@ -58,9 +58,10 @@ functional, which by `Stacks 0GPU`
 * [Stacks Project, Tag 0GPU](https://stacks.math.columbia.edu/tag/0GPU)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory
+open _root_.CategoryTheory
 open scoped TensorProduct
 
 universe u
@@ -138,11 +139,11 @@ over `A` of its termwise base change `[A ⊗_R U → A ⊗_R V]`. Both are compu
 the dual differential by `Stacks 0GPU`, and the comparison between those cokernels is the
 tensor-hom adjunction. -/
 def extOneBaseChange (d : U →ₗ[R] V) :
-    DerivedCategory.Ext
+    CategoryTheory.DerivedCategory.Ext
         (DerivedCategory.Q.obj (HomologicalComplex.homotopyCofiber
           (NaiveCotangent.ExtCokernelLinear.singleMap (ModuleCat.ofHom d))))
         ((DerivedCategory.singleFunctor (ModuleCat.{u} R) 0).obj (ModuleCat.of R M)) 1 ≃+
-      DerivedCategory.Ext
+      CategoryTheory.DerivedCategory.Ext
         (DerivedCategory.Q.obj (HomologicalComplex.homotopyCofiber
           (NaiveCotangent.ExtCokernelLinear.singleMap
             (ModuleCat.ofHom (d.baseChange A)))))
@@ -210,12 +211,12 @@ realized as the mapping cone of their differential, so that the conormal module 
 `-1`. -/
 @[stacks 07YI "Ext¹_R(NL_{R/Λ}, I) = Ext¹_A(NL_{R/Λ} ⊗_R A, I)"]
 def extOneNaiveCotangentBaseChange :
-    DerivedCategory.Ext
+    CategoryTheory.DerivedCategory.Ext
         (DerivedCategory.Q.obj (HomologicalComplex.homotopyCofiber
           (NaiveCotangent.ExtCokernelLinear.singleMap
             (ModuleCat.ofHom P.toExtension.cotangentComplex))))
         ((DerivedCategory.singleFunctor (ModuleCat.{u} R) 0).obj (ModuleCat.of R M)) 1 ≃+
-      DerivedCategory.Ext
+      CategoryTheory.DerivedCategory.Ext
         (DerivedCategory.Q.obj (HomologicalComplex.homotopyCofiber
           (NaiveCotangent.ExtCokernelLinear.singleMap
             (ModuleCat.ofHom (P.toExtension.cotangentComplex.baseChange A)))))
@@ -239,3 +240,4 @@ end Presentation
 end Deformation.Artin.KeyExample
 
 end
+end Stacks

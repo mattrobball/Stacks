@@ -62,15 +62,17 @@ algebraic space, for which the identity of that object is a surjective étale at
 * [Stacks Project, Tag 0AIN](https://stacks.math.columbia.edu/tag/0AIN)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 namespace AlgebraicGeometry.FormalSpace
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **A stage of the presentation of an affine formal algebraic space, reduced and affine,
 including into it by a representable thickening.** Let `X` be an affine formal algebraic space
@@ -84,8 +86,8 @@ stage by a thickening of schemes. -/
 theorem exists_reduced_affine_thickening_of_isAffineFormal
     (X : FppfSheaf B S hS) (hX : IsAffineFormalAlgebraicSpace B S hS X) :
     ∃ (T : BigFppfOver B S hS) (g : yonedaSheaf B S hS T ⟶ X),
-      IsReduced ((BigFppfOver.toScheme B S hS).obj T) ∧
-        IsAffine ((BigFppfOver.toScheme B S hS).obj T) ∧
+      AlgebraicGeometry.IsReduced ((BigFppfOver.toScheme B S hS).obj T) ∧
+        AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj T) ∧
           Space.IsRepresentableThickeningULift.{u + 1} B S hS g.hom := by
   classical
   obtain ⟨I, pre, hne, hdir, D, hD, ⟨e⟩⟩ := hX.2
@@ -94,19 +96,19 @@ theorem exists_reduced_affine_thickening_of_isAffineFormal
   let _ : IsDirected I (· ≤ ·) := hdir
   let J := BigFppfOver.topology B S hS
   let _ : J.Subcanonical := bigFppfOver_subcanonical B S hS
-  let F := Sheaf.sheafifiedYoneda J
+  let F := CategoryTheory.Sheaf.sheafifiedYoneda J
   let P := MorphismProperty.inverseImage
-    (@Stacks.Thickenings.IsThickening : MorphismProperty Scheme.{u})
+    (@Stacks.Thickenings.IsThickening : MorphismProperty AlgebraicGeometry.Scheme.{u})
     (BigFppfOver.toScheme B S hS)
   let _ : P.RespectsIso := MorphismProperty.RespectsIso.inverseImage _ _
   let _ : P.IsStableUnderComposition :=
     MorphismProperty.IsStableUnderComposition.inverseImage _
   let _ : PreservesLimitsOfShape WalkingCospan F := by
-    dsimp [F, Sheaf.sheafifiedYoneda]
+    dsimp [F, CategoryTheory.Sheaf.sheafifiedYoneda]
     infer_instance
   let i₀ : I := Classical.arbitrary I
   let T₀ : BigFppfOver B S hS := (BigAffineFppf.inclusion B S hS).obj (D.obj i₀)
-  have hT₀ : IsAffine ((BigFppfOver.toScheme B S hS).obj T₀) :=
+  have hT₀ : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj T₀) :=
     BigAffineFppf.isAffine_toScheme_obj B S hS (D.obj i₀)
   let Tred : BigFppfOver B S hS := siteReduction B S hS T₀
   let r : F.obj Tred ⟶ X :=
@@ -130,15 +132,15 @@ reduced.** Any atlas of the space is étale over that object, hence has reduced 
 theorem hasEtaleLocalPropertyULift_isReduced_of_isEtaleULift
     {F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type (u + 1)}
     (hF : Space.IsAlgebraicSpaceULift.{u + 1} B S hS F) (T : BigFppfOver B S hS)
-    (hT : IsReduced ((BigFppfOver.toScheme B S hS).obj T))
+    (hT : AlgebraicGeometry.IsReduced ((BigFppfOver.toScheme B S hS).obj T))
     (f : F ⟶ (uliftYoneda.{u + 1}).obj T)
     (hf : Space.IsEtaleULift.{u + 1} B S hS f) :
-    Space.HasEtaleLocalPropertyULift.{u + 1} B S hS F (fun V : Scheme.{u} ↦ IsReduced V) := by
+    Space.HasEtaleLocalPropertyULift.{u + 1} B S hS F (fun V : AlgebraicGeometry.Scheme.{u} ↦ AlgebraicGeometry.IsReduced V) := by
   obtain ⟨V, p, hps, hpe⟩ := hF.exists_atlas
   refine ⟨V, p, hps, hpe, ?_⟩
   let a : V ⟶ T := (uliftYoneda.{u + 1}).preimage (p ≫ f)
   have ha : (uliftYoneda.{u + 1}).map a = p ≫ f := (uliftYoneda.{u + 1}).map_preimage _
-  have : Etale ((BigFppfOver.toScheme B S hS).map a) := by
+  have : AlgebraicGeometry.Etale ((BigFppfOver.toScheme B S hS).map a) := by
     refine (hf V p hpe).property (𝟙 _) (𝟙 _) a ?_
     simpa only [ha] using IsPullback.of_id_fst (f := p ≫ f)
   exact isReduced_of_smooth ((BigFppfOver.toScheme B S hS).map a)
@@ -149,7 +151,7 @@ because its underlying scheme is; the unique factorization clause is then
 `AlgebraicGeometry.FormalSpace.isReduction_of_isRepresentableThickening`. -/
 theorem isReduction_yonedaSheaf_of_isRepresentableThickening {X : FppfSheaf B S hS}
     (T : BigFppfOver B S hS) (g : yonedaSheaf B S hS T ⟶ X)
-    (hT : IsReduced ((BigFppfOver.toScheme B S hS).obj T))
+    (hT : AlgebraicGeometry.IsReduced ((BigFppfOver.toScheme B S hS).obj T))
     (hg : Space.IsRepresentableThickeningULift.{u + 1} B S hS g.hom) :
     IsReduction B S hS X (yonedaSheaf B S hS T) g :=
   isReduction_of_isRepresentableThickening B S hS g
@@ -164,8 +166,8 @@ morphism `h_T ⟶ X` which is a representable thickening and exhibits `h_T` as a
 theorem exists_isReduction_reduced_affine_siteObject_of_isAffineFormal
     (X : FppfSheaf B S hS) (hX : IsAffineFormalAlgebraicSpace B S hS X) :
     ∃ (T : BigFppfOver B S hS) (g : yonedaSheaf B S hS T ⟶ X),
-      IsReduced ((BigFppfOver.toScheme B S hS).obj T) ∧
-        IsAffine ((BigFppfOver.toScheme B S hS).obj T) ∧
+      AlgebraicGeometry.IsReduced ((BigFppfOver.toScheme B S hS).obj T) ∧
+        AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj T) ∧
           Space.IsRepresentableThickeningULift.{u + 1} B S hS g.hom ∧
             IsReduction B S hS X (yonedaSheaf B S hS T) g := by
   obtain ⟨T, g, hTred, hTaff, hg⟩ :=
@@ -176,3 +178,4 @@ theorem exists_isReduction_reduced_affine_siteObject_of_isAffineFormal
 end AlgebraicGeometry.FormalSpace
 
 end
+end Stacks

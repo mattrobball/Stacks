@@ -32,11 +32,13 @@ immersion, into the lift of the canonical map `Ω^•_{X'/S} ⟶ Rj_*Ω^•_{E/S
 * [Stacks Project, Tag 0FUW](https://stacks.math.columbia.edu/tag/0FUW)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 namespace CategoryTheory.Functor
+open scoped _root_.CategoryTheory.Functor
 
 variable {C D : Type*} [Category* C] [Category* D] [HasShift C ℤ] [HasShift D ℤ]
   (G : C ⥤ D) [G.CommShift ℤ]
@@ -132,7 +134,7 @@ theorem exists_comp_unitQ_eq_map {A : CochainComplex C₁ ℤ} {B : CochainCompl
     simp only [Category.assoc, ← Functor.map_comp, Iso.hom_inv_id_app, Iso.hom_inv_id_app_assoc]
     simp
   obtain ⟨s, hs⟩ :=
-    F.mapDerivedCategory.exists_comp_eq_map_shift_comp_shiftFunctorCompIsoId ζ _ _ h'
+    (CategoryTheory.Functor.exists_comp_eq_map_shift_comp_shiftFunctorCompIsoId F.mapDerivedCategory ζ _ _ h')
   refine ⟨(Stacks.ClosedImmersion.mapDerivedCategoryIsoTotalRightDerived F).inv.app _ ≫ s, ?_⟩
   rw [unitQ_eq, Category.assoc, ← Category.assoc (DerivedCategory.Q.map κ₀), ← Category.assoc s,
     hs, ← (Stacks.ClosedImmersion.mapDerivedCategoryIsoTotalRightDerived F).inv.naturality_assoc]
@@ -164,3 +166,4 @@ theorem exists_comp_unitQ_eq_map_of_eq (F' : C₁ ⥤ C₂) [F'.Additive] [Prese
 end StacksDraft.ExactFunctorShiftedLift
 
 end
+end Stacks

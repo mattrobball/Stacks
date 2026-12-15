@@ -20,6 +20,7 @@ functors.
   functors `D(𝒪_X) ⥤ AddCommGrpCat` (universe-lifted).
 -/
 
+namespace Stacks
 attribute [local instance 10000] AlgebraicGeometry.Space.modules_abelian
 
 -- This file uses the locally small derived-category models below, which are not
@@ -29,18 +30,19 @@ attribute [local instance] ModuleCat.hasDerivedCategory
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 open Stacks.Cohomology.SiteModules
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance 10000] HasDerivedCategory.standard
 attribute [local instance 20000] ModuleCat.hasDerivedCategory
 attribute [local instance] isGrothendieckAbelian_modules
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S} (X : AlgebraicSpaces B S hS)
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S} (X : AlgebraicSpaces B S hS)
 
 /-- The structure sheaf of `X` as an `𝒪_X`-module on the small étale site. -/
 abbrev unitModuleSmallEtale : Modules.{u, u} B S hS X.obj X.property :=
@@ -112,8 +114,8 @@ def globalSectionsZeroHomologyHomotopyIso :
       ((moduleGlobalSectionsSmallEtale.{u, u} B S hS X.obj X.property).mapHomologicalComplex
         (ComplexShape.up ℤ))
       (Functor.isoWhiskerRight
-        ((forget₂ (ModuleCat.{u + 1} (globalSectionRingSmallEtale B S hS X.obj X.property))
-          AddCommGrpCat.{u + 1}).mapHomologicalComplexHomologyIso (ComplexShape.up ℤ) 0)
+        ((CategoryTheory.Functor.mapHomologicalComplexHomologyIso (forget₂ (ModuleCat.{u + 1} (globalSectionRingSmallEtale B S hS X.obj X.property))
+          AddCommGrpCat.{u + 1}) (ComplexShape.up ℤ) 0))
         AddCommGrpCat.uliftFunctor.{u + 1, u + 1}) ≪≫
     Functor.isoWhiskerLeft
       ((moduleGlobalSectionsSmallEtale.{u, u} B S hS X.obj X.property).mapHomologicalComplex
@@ -172,7 +174,7 @@ K-injective resolution. -/
 theorem hasRightDerivedFunctor_globalSectionsZeroHomologyHomotopy :
     (globalSectionsZeroHomologyHomotopy X).HasRightDerivedFunctor
       (HomotopyCategory.quasiIso (Modules.{u, u} B S hS X.obj X.property) (ComplexShape.up ℤ)) :=
-  haveI := (Functor.hasPointwiseRightDerivedFunctor_and_isIso_app_of_exists_quasiIso_isKInjective
+  haveI := (CategoryTheory.Functor.hasPointwiseRightDerivedFunctor_and_isIso_app_of_exists_quasiIso_isKInjective
     (globalSectionsZeroHomologyHomotopy X)
     (Stacks.Injectives.exists_kInjective_resolution_of_grothendieck
       (C := Modules.{u, u} B S hS X.obj X.property))).1
@@ -260,3 +262,4 @@ theorem cohomologyIsoUnitHomShift_homologySequenceδ
 end AlgebraicGeometry.Space
 
 end
+end Stacks

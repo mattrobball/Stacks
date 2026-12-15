@@ -63,13 +63,14 @@ map `Lf^*NL_{𝒪_ℬ/𝒪_{ℬ'}} ⟶ NL_{𝒪/𝒪_{ℬ'}}`
 * [Stacks Project, Tag 08UF](https://stacks.math.columbia.edu/tag/08UF)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
-open AlgebraicGeometry (RingedSite RingedToposHom)
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
+open _root_.Stacks.AlgebraicGeometry (RingedSite RingedToposHom)
 open Stacks.Sheaves.ToposPullback (pullbackCommRingSheafFunctorId)
 open Stacks.Sheaves.ToposPushforward (inverseImageCommRingFunctor)
-open Deformation.ToposThickening.InverseImageExtension (invImage baseIso invIdeal invKernelIncl
+open _root_.Stacks.Deformation.ToposThickening.InverseImageExtension (invImage baseIso invIdeal invKernelIncl
   invKernelIncl_mem invIdealPreimage invKernelIncl_invIdealPreimage prescribedAdjoint
   restrictedIdeal comp_fSharpInverseImage_eq Data)
 
@@ -141,7 +142,7 @@ iterated inverse image, and the inverse image along the identity of `Sh(ℬ)` is
 def compBaseIso : (inverseImageCommRingFunctor S.compBase.toToposHom).obj S.baseExtension ≅
     (inverseImageCommRingFunctor S.f.toToposHom).obj S.baseExtension :=
   (baseIso S.baseThickening S.f).symm ≪≫
-    (invImage S.f).mapIso ((pullbackCommRingSheafFunctorId B.J).app S.baseExtension)
+    (InverseImageExtension.invImage S.f).mapIso ((pullbackCommRingSheafFunctorId B.J).app S.baseExtension)
 
 /-- The structure map of `t ∘ f` is `f⁻¹(t^♯) ≫ f^♯`, read through `compBaseIso`. -/
 theorem compBaseIso_hom_comp_fSharpInverseImage :
@@ -149,7 +150,7 @@ theorem compBaseIso_hom_comp_fSharpInverseImage :
         S.f.fSharpInverseImage = S.compBase.fSharpInverseImage := by
   rw [comp_fSharpInverseImage_eq, baseThickening_fSharpInverseImage]
   refine Eq.trans ?_ (congrArg (fun m => (baseIso S.baseThickening S.f).inv ≫ m ≫
-    S.f.fSharpInverseImage) (Functor.map_comp (invImage S.f)
+    S.f.fSharpInverseImage) (Functor.map_comp (InverseImageExtension.invImage S.f)
       ((pullbackCommRingSheafFunctorId B.J).hom.app S.baseExtension) S.baseReduction).symm)
   simp only [compBaseIso, Iso.trans_hom, Iso.symm_hom, Category.assoc]
   rfl
@@ -238,7 +239,7 @@ theorem prescribedAdjoint_prescribedPullbackMap :
 /-- The section of the kernel of `f⁻¹(t^♯)` given by a section of `S.I`. -/
 def idealKernelSection (U : X.Cᵒᵖ) (x : S.I.val.obj U) :
     Stacks.Sites.Conormal.kernelIdeal
-      ((invImage S.f).map S.baseThickeningSolution.reduction).hom U :=
+      ((InverseImageExtension.invImage S.f).map S.baseThickeningSolution.reduction).hom U :=
   ⟨S.idealInclusion.val.app U x, S.idealZero U x⟩
 
 omit [HasSheafify B.J AddCommGrpCat] [B.J.WEqualsLocallyBijective AddCommGrpCat] in
@@ -291,7 +292,7 @@ def toCompatibleHom (P : S.CompatibleFirstOrderThickening) :
     (S.liftData (S.toCompSolution P)).CompatibleHom where
   hom := P.baseMap
   base_comm := by
-    change (invImage S.f).map ((pullbackCommRingSheafFunctorId B.J).hom.app S.baseExtension) ≫
+    change (InverseImageExtension.invImage S.f).map ((pullbackCommRingSheafFunctorId B.J).hom.app S.baseExtension) ≫
         P.baseMap = (baseIso S.baseThickening S.f).hom ≫ S.compBaseIso.hom ≫ P.baseMap
     simp only [compBaseIso, Iso.trans_hom, Iso.symm_hom, Category.assoc, Iso.hom_inv_id_assoc]
     rfl
@@ -331,7 +332,7 @@ omit [HasSheafify B.J AddCommGrpCat] [B.J.WEqualsLocallyBijective AddCommGrpCat]
 extension of `(t ∘ f)⁻¹𝒪_{ℬ'}`-algebras. -/
 theorem compBaseIso_hom_comp_compatibleHom (Q : S.compProblem.CompatibleFirstOrderThickening)
     (h : (S.liftData Q).CompatibleHom) : S.compBaseIso.hom ≫ h.hom = Q.baseMap := by
-  have hb : (invImage S.f).map ((pullbackCommRingSheafFunctorId B.J).hom.app S.baseExtension) ≫
+  have hb : (InverseImageExtension.invImage S.f).map ((pullbackCommRingSheafFunctorId B.J).hom.app S.baseExtension) ≫
       h.hom = (baseIso S.baseThickening S.f).hom ≫ Q.baseMap := h.base_comm
   exact (Category.assoc _ _ _).trans
     ((congrArg ((baseIso S.baseThickening S.f).inv ≫ ·) hb).trans (Iso.inv_hom_id_assoc _ _))
@@ -382,9 +383,9 @@ def compatibleHomOfIso {Q₁ Q₂ : S.compProblem.CompatibleFirstOrderThickening
     (S.liftData Q₂).CompatibleHom where
   hom := h.hom ≫ e.hom.hom
   base_comm := by
-    have hb : (invImage S.f).map ((pullbackCommRingSheafFunctorId B.J).hom.app S.baseExtension) ≫
+    have hb : (InverseImageExtension.invImage S.f).map ((pullbackCommRingSheafFunctorId B.J).hom.app S.baseExtension) ≫
         h.hom = (baseIso S.baseThickening S.f).hom ≫ Q₁.baseMap := h.base_comm
-    change (invImage S.f).map ((pullbackCommRingSheafFunctorId B.J).hom.app S.baseExtension) ≫
+    change (InverseImageExtension.invImage S.f).map ((pullbackCommRingSheafFunctorId B.J).hom.app S.baseExtension) ≫
         h.hom ≫ e.hom.hom = (baseIso S.baseThickening S.f).hom ≫ Q₂.baseMap
     exact (Category.assoc _ _ _).symm.trans ((congrArg (· ≫ e.hom.hom) hb).trans
       ((Category.assoc _ _ _).trans (congrArg (_ ≫ ·) e.baseMap_comm)))
@@ -448,7 +449,7 @@ section Fibre
 
 attribute [local instance 10000] HasDerivedCategory.standard
 
-open Deformation.ToposThickening.LiftingMorphismDerived (pullbackExtClass restrictExtClass
+open _root_.Stacks.Deformation.ToposThickening.LiftingMorphismDerived (pullbackExtClass restrictExtClass
   nonempty_compatibleHom_iff)
 
 /-- **The fibre of `Ext¹_𝒪(NL_{𝒪/𝒪_{ℬ'}}, 𝒢) ⟶ Ext¹_𝒪(Lf^*NL_{𝒪_ℬ/𝒪_{ℬ'}}, 𝒢)` over the image of
@@ -512,3 +513,4 @@ end Fibre
 end Deformation.ToposThickening.RingedToposExtensionProblem
 
 end
+end Stacks

@@ -28,7 +28,7 @@ the key lemma of [Stacks, Tag 03UZ].
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry AlgebraicGeometry.Scheme
-open Stacks.Frobenius CategoryTheory.FilteredDerived Stacks.CharSeriesTraceDetection
+open Stacks.Frobenius _root_.Stacks.CategoryTheory.FilteredDerived Stacks.CharSeriesTraceDetection
 
 universe u w
 
@@ -40,14 +40,14 @@ variable (R : Type) [Ring R] {k : Type u} [Field k] [Fintype k] {X : Scheme.{u}}
   (f : X ⟶ Spec (.of k)) (k' : Type u) [Field k'] [Fintype k'] [Algebra k k']
   (kbar : Type u) [Field kbar] [IsAlgClosed kbar] [Algebra k' kbar] (p qq : ℕ) [Fact p.Prime]
   [CharP kbar p] (hcard' : Fintype.card k' = p ^ qq)
-  {H : Type w} [Group H] (C : EtaleGaloisCovering X H) (N : Type (u + 1)) [AddCommGroup N]
+  {H : Type w} [Group H] (C : AlgebraicGeometry.EtaleGaloisCovering X H) (N : Type (u + 1)) [AddCommGroup N]
   [Module R N] (ρ : H →* Module.End R N) (eN : N ≃ₗ[R] R) (τ : H → R)
   (hτ : ∀ g x, eN (ρ g x) = eN x * τ g)
   (P : EtaleModules.{u, 0} R X) (eP : P ≅ C.descentSheaf.{u, 0, w, 0} R N ρ)
 
 /-- The inverse image to `X ×_k k'` of a sheaf placed in degree `0`. -/
 abbrev baseChangeSingle (G : EtaleModules.{u, 0} R X) :
-    CochainComplex.Plus (EtaleModules.{u, 0} R (pullback f (specAlgebraMap k k'))) :=
+    CochainComplex.Plus (EtaleModules.{u, 0} R (Limits.pullback f (specAlgebraMap k k'))) :=
   (etaleModuleInverseImage.{u, 0} R
       (pullback.fst f (specAlgebraMap k k'))).mapCochainComplexPlus.obj
     ((Stacks.DerivedIndexing.singlePlusFunctor (EtaleModules.{u, 0} R X) 0).obj G)

@@ -59,15 +59,17 @@ in the source definition.
 * [Stacks Project, Tag 06C4](https://stacks.math.columbia.edu/tag/06C4)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {X Y : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
 
 /-- **Stacks 06C4, part (1).** A morphism of algebraic spaces over `S` is a *local complete
@@ -76,8 +78,8 @@ charts induces a local complete intersection morphism of schemes. -/
 @[stacks 06C4 "part (1): local complete intersection morphisms"]
 abbrev IsLocalCompleteIntersection (f : X ⟶ Y) : Prop :=
   HoldsOnEveryEtaleChart B S hS
-    (@_root_.AlgebraicGeometry.IsLocalCompleteIntersectionMorphism.{u} :
-      MorphismProperty Scheme.{u}) f
+    (@IsLocalCompleteIntersectionMorphism.{u} :
+      MorphismProperty AlgebraicGeometry.Scheme.{u}) f
 
 /-- **Stacks 06C4, part (2).** A morphism of algebraic spaces over `S` is *Koszul at* a
 point `x` of its source when it is a local complete intersection morphism on an open
@@ -93,3 +95,4 @@ abbrev KoszulAt (f : X ⟶ Y) (x : points B S hS X) : Prop :=
 end AlgebraicGeometry.Space
 
 end
+end Stacks

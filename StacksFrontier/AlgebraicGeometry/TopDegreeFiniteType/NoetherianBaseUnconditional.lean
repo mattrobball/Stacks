@@ -75,7 +75,7 @@ theorem isFiniteType_rightDerived_of_isProper_of_isLocallyNoetherian {X Y : Sche
     (((Scheme.Modules.pushforward f).rightDerived d).obj F).IsFiniteType :=
   isFiniteType_rightDerived_of_moduleFinite_cohomology f F d
     (fun X₀ S₀ g hg hS₀ hS₀N G hG n =>
-      @_root_.AlgebraicGeometry.ProperCoherenceWitness.moduleFinite_cohomology
+      @ProperCoherenceWitness.moduleFinite_cohomology
         X₀ S₀ g hg hS₀ hS₀N G hG n)
 
 end Stacks.AlgebraicGeometry.TopDegreeFiniteType

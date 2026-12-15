@@ -25,7 +25,7 @@ pulling back along `f` carries the Koszul filtration of `𝐏(E)` to that of `�
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry TopologicalSpace Opposite
-open Stacks.RingedSpace PresheafOfModules RingedSpaceModuleAdjunction
+open Stacks.RingedSpace PresheafOfModules _root_.Stacks.RingedSpaceModuleAdjunction
 open Stacks.AlgebraicGeometry.RelativeProjBridge Stacks.AlgebraicGeometry.RelativeProj
 open Stacks.AlgebraicGeometry.RelativeProjTwists
 open scoped TensorProduct
@@ -359,18 +359,18 @@ public theorem projectionFormulaMap_pullback (F : X.Modules) :
   have hP' := projectionFormulaMap'_unit_tmul p.toLRSHom.toShHom F G U s t
   have hα' := pushforwardPullbackIso_hom_app_rfl f p
     ((Stacks.ProjectionFormula.tensorRightInvertible X ((Scheme.Modules.pullback p).obj G)).obj F)
-    U.unop ((tensorSheafUnit (Osharp := X.sheaf) F ((pullbackFunctor p.toLRSHom.toShHom).obj G)).app
-      ((opensMap p.toLRSHom.toShHom).op.obj U) (s ⊗ₜ pullbackUnit p.toLRSHom.toShHom G U t))
+    U.unop ((PresheafOfModules.tensorSheafUnit (Osharp := X.sheaf) F ((pullbackFunctor p.toLRSHom.toShHom).obj G)).app
+      ((RingedSpaceModuleAdjunction.opensMap p.toLRSHom.toShHom).op.obj U) (s ⊗ₜ pullbackUnit p.toLRSHom.toShHom G U t))
   have hΨ := tensorPullbackIso_unit f.toLRSHom.toShHom
     (Iso.refl ((Scheme.Modules.pullback f).obj F))
-    (pullbackPullbackIso' f p (f ≫ p) rfl g) ((opensMap p.toLRSHom.toShHom).op.obj U) s
+    (pullbackPullbackIso' f p (f ≫ p) rfl g) ((RingedSpaceModuleAdjunction.opensMap p.toLRSHom.toShHom).op.obj U) s
     (pullbackUnit p.toLRSHom.toShHom G U t)
   have hpp := pullbackPullbackIso_rfl_pbUnit f p G U.unop t
   have hg : pbUnit (f ≫ p) G' U.unop (g.hom.val.app U t) =
       ((Scheme.Modules.pullback (f ≫ p)).map g.hom).val.app _ (pbUnit (f ≫ p) G U.unop t) :=
     congrArg (fun φ => φ.val.app U t)
       ((Scheme.Modules.pullbackPushforwardAdjunction (f ≫ p)).unit.naturality g.hom)
-  refine Eq.trans (_root_.SheafOfModules.comp_val_app_apply _ _ _ _) ?_
+  refine Eq.trans (Root.SheafOfModules.comp_val_app_apply _ _ _ _) ?_
   refine Eq.trans (congrArg
     (((Stacks.ProjectionFormula.pushforwardTensorRightNatTrans (f ≫ p) G').app
       ((Scheme.Modules.pullback f).obj F)).val.app U)
@@ -378,17 +378,17 @@ public theorem projectionFormulaMap_pullback (F : X.Modules) :
       (J := Opens.grothendieckTopology T.carrier) (Osharp := T.sheaf)
       (f := (pushforwardPullbackIso f p (f ≫ p) rfl).hom.app F) (g := g.hom) (V := U) _ _ _ _)) ?_
   refine Eq.trans hP ?_
-  refine Eq.trans ?_ (_root_.SheafOfModules.comp_val_app_apply _ _ _ _).symm
+  refine Eq.trans ?_ (Root.SheafOfModules.comp_val_app_apply _ _ _ _).symm
   refine Eq.trans ?_ (congrArg ((((pushforwardPullbackIso f p (f ≫ p) rfl).hom.app _ ≫
     (Scheme.Modules.pushforward (f ≫ p)).map
       ((tensorPullbackNatIso f p (f ≫ p) rfl g).hom.app F))).val.app U) hP').symm
-  refine Eq.trans ?_ (_root_.SheafOfModules.comp_val_app_apply _ _ _ _).symm
+  refine Eq.trans ?_ (Root.SheafOfModules.comp_val_app_apply _ _ _ _).symm
   refine Eq.trans ?_ (congrArg (((Scheme.Modules.pushforward (f ≫ p)).map
       ((tensorPullbackNatIso f p (f ≫ p) rfl g).hom.app F)).val.app U) hα').symm
   refine Eq.trans ?_ hΨ.symm
-  refine congrArg₂ (fun a b => (tensorSheafUnit (Osharp := X'.sheaf) _ _).app _ (a ⊗ₜ b)) hα ?_
+  refine congrArg₂ (fun a b => (PresheafOfModules.tensorSheafUnit (Osharp := X'.sheaf) _ _).app _ (a ⊗ₜ b)) hα ?_
   refine Eq.trans hg ?_
-  refine Eq.trans ?_ (_root_.SheafOfModules.comp_val_app_apply _ _ _ _).symm
+  refine Eq.trans ?_ (Root.SheafOfModules.comp_val_app_apply _ _ _ _).symm
   exact (congrArg (((Scheme.Modules.pullback (f ≫ p)).map g.hom).val.app _) hpp).symm
 
 /-- The comparison of the projection formulas of `p` and of `p'`, as a morphism of δ-functors,
@@ -398,10 +398,10 @@ public def projectionFormulaPullbackLeft :
     projectionSourceDelta p G ⟶ ((pushDelta p').precomp (Scheme.Modules.pullback f)).postcomp
       (Stacks.ProjectionFormula.tensorRightInvertible T G') :=
   (projectionFormulaDelta p G).hom ≫
-    DeltaFunctor.postcompHom (Stacks.ProjectionFormula.tensorRightInvertible T G)
+    CategoryTheory.DeltaFunctor.postcompHom (Stacks.ProjectionFormula.tensorRightInvertible T G)
       (directImageComparison p p' (Scheme.Modules.pullback f)
         (pushforwardPullbackIso f p p' hbase)).hom ≫
-    DeltaFunctor.postcompNatTrans ((pushDelta p').precomp (Scheme.Modules.pullback f))
+    CategoryTheory.DeltaFunctor.postcompNatTrans ((pushDelta p').precomp (Scheme.Modules.pullback f))
       (Stacks.ProjectionFormula.tensorRightInvertible T G) (tensorRightNatTrans g.hom)
 
 /-- The comparison of the projection formulas of `p` and of `p'`, as a morphism of δ-functors,
@@ -468,11 +468,11 @@ public theorem projectionFormulaPullback_zero (F : X.Modules) :
   have hL :
       ((projectionFormulaDelta p G).hom.app 0).app F = (projectionFormulaZero p G).hom.app F :=
     congrArg (fun η => NatTrans.app η F)
-      (DeltaFunctor.IsUniversal.isoOfIso_hom_app_zero (projectionFormulaZero p G))
+      (CategoryTheory.DeltaFunctor.IsUniversal.isoOfIso_hom_app_zero (projectionFormulaZero p G))
   have hR : ((projectionFormulaDelta p' G').hom.app 0).app ((Scheme.Modules.pullback f).obj F) =
       (projectionFormulaZero p' G').hom.app ((Scheme.Modules.pullback f).obj F) :=
     congrArg (fun η => NatTrans.app η ((Scheme.Modules.pullback f).obj F))
-      (DeltaFunctor.IsUniversal.isoOfIso_hom_app_zero (projectionFormulaZero p' G'))
+      (CategoryTheory.DeltaFunctor.IsUniversal.isoOfIso_hom_app_zero (projectionFormulaZero p' G'))
   have hτ := directImageComparisonApp_zero p p' (Scheme.Modules.pullback f)
     (pushforwardPullbackIso f p p' hbase) F
   have hτ' := directImageComparisonApp_zero p p' (Scheme.Modules.pullback f)
@@ -632,11 +632,11 @@ public theorem projectionFormulaDeltaApp_pullback (q : ℕ) (F : X.Modules) :
         ((Scheme.Modules.pushforward p').rightDerived q).map
           ((tensorPullbackNatIso f p p' hbase g).hom.app F) ≫
         (projectionFormulaDeltaApp p' G' ((Scheme.Modules.pullback f).obj F) q).hom := by
-  have h := DeltaFunctor.IsUniversal.hom_ext_zero (projectionSourceDelta p G)
+  have h := CategoryTheory.DeltaFunctor.IsUniversal.hom_ext_zero (projectionSourceDelta p G)
     (η := projectionFormulaPullbackLeft f p p' hbase g)
     (γ := projectionFormulaPullbackRight f p p' hbase g)
     (NatTrans.ext (funext (projectionFormulaPullback_zero f p p' hbase g)))
-  refine Eq.trans ?_ (congrArg (fun η => (DeltaFunctor.Hom.app η q).app F) h)
+  refine Eq.trans ?_ (congrArg (fun η => (CategoryTheory.DeltaFunctor.Hom.app η q).app F) h)
   exact congrArg ((projectionFormulaDeltaApp p G F q).hom ≫ ·)
     ((congrArg₂ (tensorMap (Z := T.toRingedSpace)) (Category.comp_id _).symm
       (Category.id_comp g.hom).symm).trans (tensorMap_comp (Z := T.toRingedSpace) _ _ _ _).symm)

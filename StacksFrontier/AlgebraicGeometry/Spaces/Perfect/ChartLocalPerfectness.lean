@@ -37,6 +37,7 @@ each chart space `V` is isomorphic to a bounded complex of retracts of finite fr
 * [Stacks Project, Tag 04M0](https://stacks.math.columbia.edu/tag/04M0)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.modulePullback_additive
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify_over
@@ -46,15 +47,16 @@ attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsL
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance 10000] HasDerivedCategory.standard
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S} {X : AlgebraicSpaces B S hS}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S} {X : AlgebraicSpaces B S hS}
 
 /-- Sheafification of abelian presheaves exists on the slice at `V` of the small étale site
 of `X`. -/
@@ -158,7 +160,7 @@ theorem exists_slice_model_of_chart_model
     (V : SmallEtale B S hS X.obj)
     (P : CochainComplex
       (SheafOfModules.{u} (ringedToposStructureRingSheaf B S hS (chartSpace B S hS X V))) ℤ)
-    (hP : ∀ j, IsRetractOfFiniteFree
+    (hP : ∀ j, CategoryTheory.IsRetractOfFiniteFree
       (SheafOfModules.unit (ringedToposStructureRingSheaf B S hS (chartSpace B S hS X V))) (P.X j))
     (a b : ℤ) (ha : P.IsStrictlyGE a) (hb : P.IsStrictlyLE b)
     (φ : (DerivedCategory.Q).obj P ⟶
@@ -195,7 +197,7 @@ theorem exists_slice_model_of_chart_model
       · exact P.isZero_of_isStrictlyGE a i hlt
       · exact P.isZero_of_isStrictlyLE b i hlt
     · obtain ⟨n, i, r, hir⟩ :=
-        IsRetractOfFiniteFree.map (F := G) ηV.symm (hP j)
+        CategoryTheory.IsRetractOfFiniteFree.map (F := G) ηV.symm (hP j)
       let O₁ := SheafOfModules.unit ((structureRingSheaf B S hS X).over V)
       let eb : SheafOfModules.free (R := (structureRingSheaf B S hS X).over V)
           (ULift.{u} (Fin n)) ≅ ⨁ fun _ : Fin n => O₁ :=
@@ -232,7 +234,7 @@ theorem exists_slice_model_of_chart_model
       rw [hψ, Functor.map_comp]
       exact IsIso.comp_isIso
     have h2 : IsIso ((DerivedCategory.homologyFunctor _ j).map (G.mapDerivedCategory.map ψ)) :=
-      (G.isIso_homologyFunctor_map_mapDerivedCategory_map_iff ψ j).2 (Functor.map_isIso G _)
+      ((CategoryTheory.Functor.isIso_homologyFunctor_map_mapDerivedCategory_map_iff G ψ j)).2 (Functor.map_isIso G _)
     rw [hH]
     exact IsIso.comp_isIso' inferInstance (IsIso.comp_isIso' h2 inferInstance)
   · intro j hj
@@ -240,7 +242,7 @@ theorem exists_slice_model_of_chart_model
       rw [hψ, Functor.map_comp]
       exact epi_comp' hj (IsIso.epi_of_iso _)
     have h2 : Epi ((DerivedCategory.homologyFunctor _ j).map (G.mapDerivedCategory.map ψ)) :=
-      (RingedSite.epi_map_iff_of_natIso (G.mapDerivedCategoryHomologyIso j) ψ).2
+      (RingedSite.epi_map_iff_of_natIso ((CategoryTheory.Functor.mapDerivedCategoryHomologyIso G j)) ψ).2
         (G.map_epi _)
     rw [hH]
     exact epi_comp' (IsIso.epi_of_iso _) (epi_comp' h2 (IsIso.epi_of_iso _))
@@ -278,7 +280,7 @@ theorem isPseudoCoherentFrom_of_chart_approximation
         ∀ ⦃V : SmallEtale B S hS X.obj⦄ (g : V ⟶ U), R g →
           ∃ P : CochainComplex (SheafOfModules.{u}
               (ringedToposStructureRingSheaf B S hS (chartSpace B S hS X V))) ℤ,
-            (∀ j, IsRetractOfFiniteFree (SheafOfModules.unit
+            (∀ j, CategoryTheory.IsRetractOfFiniteFree (SheafOfModules.unit
               (ringedToposStructureRingSheaf B S hS (chartSpace B S hS X V))) (P.X j)) ∧
             (∃ a b : ℤ, P.IsStrictlyGE a ∧ P.IsStrictlyLE b) ∧
             ∃ φ : (DerivedCategory.Q).obj P ⟶
@@ -297,3 +299,4 @@ theorem isPseudoCoherentFrom_of_chart_approximation
 end AlgebraicGeometry.Space
 
 end
+end Stacks

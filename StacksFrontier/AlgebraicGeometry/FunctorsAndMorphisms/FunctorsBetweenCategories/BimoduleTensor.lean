@@ -51,12 +51,14 @@ already present; `ModuleCat.isoOfRegularAction` then identifies `F` with tensori
 
 @[expose] public section
 
+namespace Stacks
 namespace ModuleCat
+open scoped _root_.ModuleCat
 
 universe u
 
-open CategoryTheory CategoryTheory.Limits
-open scoped TensorProduct MonoidalCategory
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
+open scoped TensorProduct MonoidalCategory _root_.ModuleCat.MonoidalCategory
 
 variable (A B : Type u) [CommRing A] [CommRing B]
 
@@ -332,3 +334,4 @@ public lemma tfae_iso_tensorFunctor_preserves_colimits_isLeftAdjoint
   tfae_finish
 
 end ModuleCat
+end Stacks

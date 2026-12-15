@@ -107,7 +107,8 @@ Unifying the two developments therefore waits on Tag 09KH.
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 /- This file is stated against the admissible-sequence pretriangulated structure of Tag 09KH,
 which is not an instance; it is activated here explicitly. -/
@@ -570,15 +571,15 @@ theorem homologicalKernel_degreeZeroHomology_eq_acyclic :
 instance acyclic_isTriangulated' : (acyclic' A).IsTriangulated := by
   rw [← homologicalKernel_degreeZeroHomology_eq_acyclic A]
   let := degreeZeroHomologyOnHomotopy_isHomological A
-  exact (Functor.isTriangulated_and_isSaturated_homologicalKernel
+  exact (CategoryTheory.Functor.isTriangulated_and_isSaturated_homologicalKernel
     (degreeZeroHomologyOnHomotopy A)).1
 
 /-- The triangulated subcategory of acyclic modules is saturated. -/
 @[stacks 09KW "saturation of acyclic modules"]
-instance acyclic_isSaturated' : (acyclic' A).IsSaturated := by
+instance acyclic_isSaturated' : (CategoryTheory.ObjectProperty.IsSaturated (acyclic' A)) := by
   rw [← homologicalKernel_degreeZeroHomology_eq_acyclic A]
   let := degreeZeroHomologyOnHomotopy_isHomological A
-  exact (Functor.isTriangulated_and_isSaturated_homologicalKernel
+  exact (CategoryTheory.Functor.isTriangulated_and_isSaturated_homologicalKernel
     (degreeZeroHomologyOnHomotopy A)).2
 
 /-- Degree-`i` cohomology factors through the homotopy category as the `i`-fold shift followed by
@@ -650,11 +651,11 @@ instance quasiIsomorphisms_hasRightCalculusOfFractions' :
 /-- Quasi-isomorphisms form a saturated multiplicative system. -/
 @[stacks 09KW "saturated multiplicative system"]
 theorem quasiIsomorphisms_isSaturated' :
-    (quasiIsomorphisms' A).IsSaturated := by
+    (CategoryTheory.MorphismProperty.IsSaturated (quasiIsomorphisms' A)) := by
   rw [← acyclic_trW_eq_quasiIsomorphisms' A,
     ← homologicalKernel_degreeZeroHomology_eq_acyclic A]
   let := degreeZeroHomologyOnHomotopy_isHomological A
-  exact (Functor.isSaturated_homologicalKernel_and_mem_trW_iff_and_exists_lift
+  exact (CategoryTheory.Functor.isSaturated_homologicalKernel_and_mem_trW_iff_and_exists_lift
     (degreeZeroHomologyOnHomotopy A)
     (degreeZeroHomologyOnHomotopy A).homologicalKernel.trW.Q).2.1.1
 
@@ -664,7 +665,8 @@ the acyclic differential graded modules. -/
 theorem localization_kernel_eq_acyclic' :
     ((quasiIsomorphisms' A).Q).kernel = acyclic' A := by
   rw [← acyclic_trW_eq_quasiIsomorphisms' A]
-  exact ObjectProperty.isLeast_trW_kernel_and_kernel_eq_self.2
+  exact CategoryTheory.ObjectProperty.isLeast_trW_kernel_and_kernel_eq_self.2
     (acyclic' A) (acyclic' A).trW.Q
 
 end DifferentialGradedModule
+end Stacks

@@ -85,9 +85,9 @@ variable {X Y : Scheme.{u}}
 
 /-- A universal homeomorphism of schemes is a homeomorphism on underlying topological spaces:
 it is its own base change along the identity. -/
-theorem isHomeomorph_base_of_universalHomeomorphism (f : X ⟶ Y) [UniversalHomeomorphism f] :
+theorem isHomeomorph_base_of_universalHomeomorphism (f : X ⟶ Y) [AlgebraicGeometry.UniversalHomeomorphism f] :
     IsHomeomorph f.base :=
-  UniversalHomeomorphism.universally_isHomeomorph _ _ _ IsPullback.of_id_snd
+  AlgebraicGeometry.UniversalHomeomorphism.universally_isHomeomorph _ _ _ IsPullback.of_id_snd
 
 /-- A morphism of the small étale site of `X` which is an isomorphism on underlying schemes has
 every point of its target in its image. -/
@@ -103,7 +103,7 @@ immersion. Then there is a scheme `V` étale over `Y` — an open subscheme of `
 morphism `X ×_Y V ⟶ U` over `X` which is an isomorphism of schemes.
 
 The open subscheme of `Y` is the image of `U` under the homeomorphism `f.base`. -/
-theorem exists_hom_isIso_left_of_isOpenImmersion (f : X ⟶ Y) [UniversalHomeomorphism f]
+theorem exists_hom_isIso_left_of_isOpenImmersion (f : X ⟶ Y) [AlgebraicGeometry.UniversalHomeomorphism f]
     (U : X.Etale) [IsOpenImmersion U.hom] :
     ∃ (V : Y.Etale) (m : (smallEtaleBaseChange f).obj V ⟶ U), IsIso m.left := by
   have hf := isHomeomorph_base_of_universalHomeomorphism f
@@ -135,7 +135,7 @@ isomorphic, in the small étale site of `X`, to the base change of a scheme éta
 
 This is the essential surjectivity half of Stacks Project, Tag 04DZ restricted to open
 immersions; it is the degree-one case of the induction in the source. -/
-theorem exists_isoBaseChange_of_isOpenImmersion (f : X ⟶ Y) [UniversalHomeomorphism f]
+theorem exists_isoBaseChange_of_isOpenImmersion (f : X ⟶ Y) [AlgebraicGeometry.UniversalHomeomorphism f]
     (U : X.Etale) [IsOpenImmersion U.hom] :
     ∃ V : Y.Etale, Nonempty ((smallEtaleBaseChange f).obj V ≅ U) := by
   obtain ⟨V, m, hm⟩ := exists_hom_isIso_left_of_isOpenImmersion f U
@@ -150,7 +150,7 @@ This is the instance of the condition of
 a general `U` is Stacks Project, Tag 04DW, which is proved in this library, by
 `Stacks.EtaleCohomology.hasPropertyC_of_isIntegralHom_of_isClosedEmbedding`; what is special
 about an open immersion is that the dominating morphism is here an isomorphism. -/
-theorem exists_mem_range_hom_of_isOpenImmersion (f : X ⟶ Y) [UniversalHomeomorphism f]
+theorem exists_mem_range_hom_of_isOpenImmersion (f : X ⟶ Y) [AlgebraicGeometry.UniversalHomeomorphism f]
     (U : X.Etale) [IsOpenImmersion U.hom] (u : U.left) :
     ∃ (V : Y.Etale) (m : (smallEtaleBaseChange f).obj V ⟶ U),
       u ∈ Set.range m.left := by

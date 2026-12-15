@@ -62,13 +62,15 @@ are worth recording:
 * [Stacks Project, Tag 06YU](https://stacks.math.columbia.edu/tag/06YU)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory CategoryTheory.Limits
 
 noncomputable section
 
 namespace CochainComplex.KFlatBifunctor
+open scoped _root_.CochainComplex
 
 /-! ### The derived category identifies homotopic morphisms -/
 
@@ -410,3 +412,4 @@ end CochainComplex.KFlatBifunctor
 end
 
 end
+end Stacks

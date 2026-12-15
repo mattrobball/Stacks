@@ -59,9 +59,10 @@ the morphisms of the site underlying them (`AlgebraicGeometry.Stack.schemeStackM
 * [Stacks Project, Tag 076Z](https://stacks.math.columbia.edu/tag/076Z)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits AlgebraicGeometry
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.AlgebraicGeometry
 
 namespace AlgebraicGeometry.Stack.AlgebraicStacks
 
@@ -175,7 +176,7 @@ theorem conjugateSchemeStackHomIso_isHomLift {A₀ P₀ : BigFppfOver B S hS} (g
   have h1 : (Over.forget P₀).IsHomLift (𝟙 (𝒜.val.val.p.obj x))
       ((g.hom.hom.toFunctor ⋙ ec.hom.functor).map (ea.unitIso.hom.app x)) :=
     have := ea.isHomLift_unitIso_hom_app x
-    Functor.isHomLift_map_of_comp_eq hw _ _
+    CategoryTheory.Functor.isHomLift_map_of_comp_eq hw _ _
   let ψ := algStackHomHomIso B S hS
     (schemeStackMapIso B S hS (conjugateSchemeStackHom B S hS g ea ec))
   let η := (BasedNatTrans.forgetful _ _).mapIso ψ
@@ -210,27 +211,27 @@ theorem isAffineRepresentable_twoFibreProductAlgebraicStack (g : 𝒜 ⟶ 𝒬) 
   let eb : StacksRepresentableCFG.EquivalenceOver 𝒯.val.val.p (Over.forget T₀) := eb₀
   set a₀ := siteMap B S hS (conjugateSchemeStackHom B S hS g ea ec)
   set b₀ := siteMap B S hS (conjugateSchemeStackHom B S hS t eb ec)
-  let M := TwoFibreProductOver.mapCorners ea.hom.w eb.hom.w ec.hom.w
+  let M := CategoryTheory.TwoFibreProductOver.mapCorners ea.hom.w eb.hom.w ec.hom.w
     (F' := Over.map a₀) (G' := Over.map b₀)
     (conjugateSchemeStackHomIso B S hS g ea ec) (conjugateSchemeStackHomIso B S hS t eb ec)
     (conjugateSchemeStackHomIso_isHomLift B S hS g ea ec)
     (conjugateSchemeStackHomIso_isHomLift B S hS t eb ec)
-  have hM : M.IsEquivalence := TwoFibreProductOver.isEquivalence_mapCorners ea eb ec rfl rfl _ _
+  have hM : M.IsEquivalence := CategoryTheory.TwoFibreProductOver.isEquivalence_mapCorners ea eb ec rfl rfl _ _
     (conjugateSchemeStackHomIso_isHomLift B S hS g ea ec)
     (conjugateSchemeStackHomIso_isHomLift B S hS t eb ec)
   have hpb := isPullback_sitePullback B S hS a₀ b₀
-  have hfib₂ : (TwoFibreProductOver.structureFunctor (Over.forget A₀) (Over.forget T₀)
-      (Over.forget P₀) (Over.map a₀) (Over.map b₀)).IsFiberedInGroupoids :=
-    TwoFibreProductOver.isFiberedInGroupoids _ _ _ _ _
-      (Functor.IsFiberedInGroupoids.over_forget A₀) (Functor.IsFiberedInGroupoids.over_forget T₀)
-      (Functor.IsFiberedInGroupoids.over_forget P₀) rfl rfl
+  have hfib₂ : (CategoryTheory.Functor.IsFiberedInGroupoids (CategoryTheory.TwoFibreProductOver.structureFunctor (Over.forget A₀) (Over.forget T₀)
+      (Over.forget P₀) (Over.map a₀) (Over.map b₀))) :=
+    CategoryTheory.TwoFibreProductOver.isFiberedInGroupoids _ _ _ _ _
+      (CategoryTheory.Functor.IsFiberedInGroupoids.over_forget A₀) (CategoryTheory.Functor.IsFiberedInGroupoids.over_forget T₀)
+      (CategoryTheory.Functor.IsFiberedInGroupoids.over_forget P₀) rfl rfl
   obtain ⟨e₁⟩ := StacksRepresentableCFG.nonempty_equivalenceOver_of_isEquivalence
     (twoFibreProductAlgebraicStack B S hS g t).val.isFiberedInGroupoids hfib₂ M
-    (TwoFibreProductOver.mapCorners_comp_structureFunctor _ _ _ _ _ _ _) hM
+    (CategoryTheory.TwoFibreProductOver.mapCorners_comp_structureFunctor _ _ _ _ _ _ _) hM
   obtain ⟨e₂⟩ := StacksRepresentableCFG.nonempty_equivalenceOver_of_isEquivalence
-    (Functor.IsFiberedInGroupoids.over_forget (sitePullbackObj B S hS a₀ b₀)) hfib₂
-    (TwoFibreProductOver.slicePullback hpb)
-    (TwoFibreProductOver.slicePullback_comp_structureFunctor hpb) inferInstance
+    (CategoryTheory.Functor.IsFiberedInGroupoids.over_forget (sitePullbackObj B S hS a₀ b₀)) hfib₂
+    (CategoryTheory.TwoFibreProductOver.slicePullback hpb)
+    (CategoryTheory.TwoFibreProductOver.slicePullback_comp_structureFunctor hpb) inferInstance
   refine ⟨sitePullbackObj B S hS a₀ b₀, ?_, ⟨e₁.trans e₂.symm⟩⟩
   rw [toScheme_obj_sitePullbackObj]
   have : IsAffine ((BigFppfOver.toScheme B S hS).obj A₀) := hA₀
@@ -243,3 +244,4 @@ end TwoFibreProduct
 end AlgebraicGeometry.Stack.AlgebraicStacks
 
 end
+end Stacks

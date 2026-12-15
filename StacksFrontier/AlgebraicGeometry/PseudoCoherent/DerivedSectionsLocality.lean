@@ -38,10 +38,11 @@ restriction to every affine open `U` is the complex of quasi-coherent sheaves at
 * [The Stacks Project, Lemma 36.3.5 (06Z0)](https://stacks.math.columbia.edu/tag/06Z0)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory TopologicalSpace
-open scoped AlgebraicGeometry
+open _root_.CategoryTheory _root_.TopologicalSpace
+open scoped _root_.AlgebraicGeometry
 
 namespace AlgebraicGeometry
 
@@ -49,18 +50,18 @@ universe u
 
 attribute [local instance] HasDerivedCategory.standard
 
-variable {X S : Scheme.{u}}
+variable {X S : AlgebraicGeometry.Scheme.{u}}
 
 /-- **Affine presentation by derived sections.** On every affine open `U` of `X` the restriction
 `E|_U` is the complex of quasi-coherent sheaves attached to an object `K` of `D(Γ(X, U))`,
 transported from `Spec Γ(X, U)` to `U` along `AlgebraicGeometry.IsAffineOpen.isoSpec`, and `K` is
 the complex of derived sections `RΓ(U, E)`. -/
 public abbrev AffineDerivedSectionsPresentation (E : DerivedCategory X.Modules) : Prop :=
-  ∀ (U : X.Opens) (hU : IsAffineOpen U),
+  ∀ (U : X.Opens) (hU : AlgebraicGeometry.IsAffineOpen U),
     ∃ K : DerivedCategory (ModuleCat.{u} Γ(X, U)),
-      Nonempty ((Scheme.Modules.restrictFunctor U.ι).mapDerivedCategory.obj E ≅
-          (Scheme.Modules.pushforward hU.isoSpec.inv).mapDerivedCategory.obj
-            ((tilde.functor Γ(X, U)).mapDerivedCategory.obj K)) ∧
+      Nonempty ((AlgebraicGeometry.Scheme.Modules.restrictFunctor U.ι).mapDerivedCategory.obj E ≅
+          (AlgebraicGeometry.Scheme.Modules.pushforward hU.isoSpec.inv).mapDerivedCategory.obj
+            ((AlgebraicGeometry.tilde.functor Γ(X, U)).mapDerivedCategory.obj K)) ∧
         Nonempty (K ≅ (derivedSectionsUnbounded X U).obj E)
 
 /-- **Relative pseudo-coherence at one affine pair.** For `f : X ⟶ S` locally of finite type, an
@@ -70,10 +71,10 @@ object `E` of `D(𝒪_X)` presented on every affine open as in
 complex of sections `RΓ(U, E)` is `m`-pseudo-coherent relative to `Γ(S, V)`. -/
 public theorem AffineDerivedSectionsPresentation.isPseudoCoherentFromOnAffinePair_iff
     {E : DerivedCategory X.Modules} (hpres : AffineDerivedSectionsPresentation E) (f : X ⟶ S)
-    [LocallyOfFiniteType f] (m : ℤ) {U : X.Opens} (hU : IsAffineOpen U) {V : S.Opens}
-    (hV : IsAffineOpen V) (e : U ≤ f ⁻¹ᵁ V) :
-    f.IsPseudoCoherentFromOnAffinePair E m ⟨U, hU⟩ ⟨V, hV⟩ e ↔
-      f.DerivedSectionsPseudoCoherentOn' E m hU hV e := by
+    [AlgebraicGeometry.LocallyOfFiniteType f] (m : ℤ) {U : X.Opens} (hU : AlgebraicGeometry.IsAffineOpen U) {V : S.Opens}
+    (hV : AlgebraicGeometry.IsAffineOpen V) (e : U ≤ f ⁻¹ᵁ V) :
+    (Scheme.Hom.IsPseudoCoherentFromOnAffinePair f E m ⟨U, hU⟩ ⟨V, hV⟩ e) ↔
+      (Scheme.Hom.DerivedSectionsPseudoCoherentOn' f E m hU hV e) := by
   obtain ⟨K, ⟨hEK⟩, ⟨hKΓ⟩⟩ := hpres U hU
   exact isPseudoCoherentFromOnAffinePair_iff_derivedSectionsPseudoCoherentOn' f E m hU hV e K
     hEK hKΓ
@@ -92,7 +93,7 @@ following are equivalent:
 
 The derived sections are the unbounded ones, so no boundedness hypothesis is imposed on `E`. -/
 public theorem derivedSectionsPseudoCoherentComparison'_of_affinePresentation (f : X ⟶ S)
-    [LocallyOfFiniteType f] (E : DerivedCategory X.Modules)
+    [AlgebraicGeometry.LocallyOfFiniteType f] (E : DerivedCategory X.Modules)
     (hE : ∀ i : ℤ, ((DerivedCategory.homologyFunctor X.Modules i).obj E).IsQuasicoherent)
     (hpres : AffineDerivedSectionsPresentation E) (m : ℤ) :
     DerivedSectionsPseudoCoherentComparison' f E hE m := by
@@ -113,3 +114,4 @@ public theorem derivedSectionsPseudoCoherentComparison'_of_affinePresentation (f
 end AlgebraicGeometry
 
 end
+end Stacks

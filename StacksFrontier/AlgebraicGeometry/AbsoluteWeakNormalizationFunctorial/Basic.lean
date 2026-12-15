@@ -40,6 +40,7 @@ No hypothesis beyond those of Tag 0EUR is used: `A` and `A'` are arbitrary commu
 * [Stacks Project, Tag 0EUR](https://stacks.math.columbia.edu/tag/0EUR)
 -/
 
+namespace Stacks
 public section
 
 open CategoryTheory CategoryTheory.Limits
@@ -47,13 +48,14 @@ open CategoryTheory CategoryTheory.Limits
 universe u v
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 
-open Algebra
+open _root_.Algebra
 open scoped TensorProduct
 
 private noncomputable def isColimit_forgetCommAlgCat
-    {R : Type u} [CommRing R] {J : Type*} [Category* J] [IsConnected J]
+    {R : Type u} [CommRing R] {J : Type*} [Category* J] [CategoryTheory.IsConnected J]
     {F : J ⥤ CommAlgCat.{u} R} {c : Cocone F} (hc : IsColimit c) :
     IsColimit ((forget₂ (CommAlgCat.{u} R) CommRingCat).mapCocone c) := by
   have : PreservesColimitsOfShape J (forget₂ (CommAlgCat.{u} R) CommRingCat) := by
@@ -68,7 +70,7 @@ private noncomputable def isColimit_underlyingUniverseLift
     IsColimit ((CategoryTheory.uliftFunctor.{v, u}).mapCocone
       ((forget CommRingCat.{u}).mapCocone
         ((forget₂ (CommAlgCat.{u} R) CommRingCat).mapCocone c))) := by
-  let : IsConnected J := IsFiltered.isConnected J
+  let : CategoryTheory.IsConnected J := IsFiltered.isConnected J
   let hcR := isColimit_forgetCommAlgCat hc
   let hcT := isColimitOfPreserves (forget CommRingCat.{u}) hcR
   exact isColimitOfPreserves CategoryTheory.uliftFunctor.{v, u} hcT
@@ -161,28 +163,28 @@ private noncomputable def smallTensorRep
   exact ⟨P.eval.obj, g.symm⟩
 
 private theorem isPurelyInseparable_specResidueFieldMap_iff {A B : Type u}
-    [CommRing A] [CommRing B] [Algebra A B] (z : Spec (.of B)) :
-    letI : (Spec.map (CommRingCat.ofHom (algebraMap A B)) z).asIdeal.IsPrime :=
-      (Spec.map (CommRingCat.ofHom (algebraMap A B)) z).isPrime
+    [CommRing A] [CommRing B] [Algebra A B] (z : AlgebraicGeometry.Spec (.of B)) :
+    letI : (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap A B)) z).asIdeal.IsPrime :=
+      (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap A B)) z).isPrime
     letI : z.asIdeal.IsPrime := z.isPrime
-    ((Scheme.Spec.map (CommRingCat.ofHom (algebraMap A B)).op).residueFieldMap
+    ((AlgebraicGeometry.Scheme.Spec.map (CommRingCat.ofHom (algebraMap A B)).op).residueFieldMap
         z).hom.IsPurelyInseparable ↔
-      (Ideal.ResidueField.map (Spec.map (CommRingCat.ofHom (algebraMap A B)) z).asIdeal
-        z.asIdeal (algebraMap A B) (by simpa only [Spec.map_apply, CommRingCat.hom_ofHom]
+      (Ideal.ResidueField.map (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap A B)) z).asIdeal
+        z.asIdeal (algebraMap A B) (by simpa only [AlgebraicGeometry.Spec.map_apply, CommRingCat.hom_ofHom]
           using PrimeSpectrum.comap_asIdeal (algebraMap A B) z)).IsPurelyInseparable := by
-  let f : Spec (.of B) ⟶ Spec (.of A) :=
-    Scheme.Spec.map (CommRingCat.ofHom (algebraMap A B)).op
-  let pSpec := Spec.map (CommRingCat.ofHom (algebraMap A B)) z
+  let f : AlgebraicGeometry.Spec (.of B) ⟶ AlgebraicGeometry.Spec (.of A) :=
+    AlgebraicGeometry.Scheme.Spec.map (CommRingCat.ofHom (algebraMap A B)).op
+  let pSpec := AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap A B)) z
   let p₀ := pSpec.asIdeal
   let q₀ := z.asIdeal
   let : p₀.IsPrime := pSpec.isPrime
   let : q₀.IsPrime := z.isPrime
   have hpq : p₀ = q₀.comap (algebraMap A B) := by
-    simpa [p₀, q₀, pSpec, Spec.map_apply] using
+    simpa [p₀, q₀, pSpec, AlgebraicGeometry.Spec.map_apply] using
       (PrimeSpectrum.comap_asIdeal (algebraMap A B) z)
   let idealMap := Ideal.ResidueField.map p₀ q₀ (algebraMap A B) hpq
-  let ePiso := Scheme.Spec.residueFieldIso (CommRingCat.of A) pSpec
-  let eQiso := Scheme.Spec.residueFieldIso (CommRingCat.of B) z
+  let ePiso := AlgebraicGeometry.Scheme.Spec.residueFieldIso (CommRingCat.of A) pSpec
+  let eQiso := AlgebraicGeometry.Scheme.Spec.residueFieldIso (CommRingCat.of B) z
   let eP := ePiso.commRingCatIsoToRingEquiv
   let eQ := eQiso.commRingCatIsoToRingEquiv
   have hP : eP.symm.toRingHom = ePiso.inv.hom := rfl
@@ -192,10 +194,10 @@ private theorem isPurelyInseparable_specResidueFieldMap_iff {A B : Type u}
       ((f.residueFieldMap z).hom.comp eP.symm.toRingHom) = idealMap := by
     rw [← RingHom.comp_assoc, hQ, hP]
     rw [CommRingCat.hom_comp ePiso.inv
-        ((Spec.map (CommRingCat.ofHom (algebraMap A B))).residueFieldMap z ≫ eQiso.hom),
+        ((AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap A B))).residueFieldMap z ≫ eQiso.hom),
       CommRingCat.hom_comp
-        ((Spec.map (CommRingCat.ofHom (algebraMap A B))).residueFieldMap z) eQiso.hom] at hbridge
-    simpa [ePiso, eQiso, f, pSpec, p₀, q₀, idealMap, Spec.map_apply,
+        ((AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap A B))).residueFieldMap z) eQiso.hom] at hbridge
+    simpa [ePiso, eQiso, f, pSpec, p₀, q₀, idealMap, AlgebraicGeometry.Spec.map_apply,
       CommRingCat.hom_ofHom] using hbridge
   change (f.residueFieldMap z).hom.IsPurelyInseparable ↔ idealMap.IsPurelyInseparable
   refine ⟨fun hpure ↦ hbridge' ▸
@@ -219,20 +221,20 @@ private theorem isPurelyInseparable_specResidueFieldMap_iff {A B : Type u}
 private theorem universalHomeomorphism_ringCriterion {A B : Type u}
     [CommRing A] [CommRing B] [Algebra A B]
     (hB : UniversalHomeomorphism
-      (Scheme.Spec.map (CommRingCat.ofHom (algebraMap A B)).op)) :
+      (AlgebraicGeometry.Scheme.Spec.map (CommRingCat.ofHom (algebraMap A B)).op)) :
     Algebra.IsIntegral A B ∧
       Function.Bijective (PrimeSpectrum.comap (algebraMap A B)) ∧
       (∀ (p : Ideal A) [p.IsPrime] (q : Ideal B) [q.IsPrime]
         (hpq : p = q.comap (algebraMap A B)),
         (Ideal.ResidueField.map p q (algebraMap A B) hpq).IsPurelyInseparable) := by
-  let f : Spec (.of B) ⟶ Spec (.of A) :=
-    Scheme.Spec.map (CommRingCat.ofHom (algebraMap A B)).op
+  let f : AlgebraicGeometry.Spec (.of B) ⟶ AlgebraicGeometry.Spec (.of A) :=
+    AlgebraicGeometry.Scheme.Spec.map (CommRingCat.ofHom (algebraMap A B)).op
   obtain ⟨hInt, hUI, _⟩ :=
     (universalHomeomorphism_iff_integral_universallyInjective_surjective f).mp hB
   have hbij : Function.Bijective (PrimeSpectrum.comap (algebraMap A B)) :=
     (hB.universally_isHomeomorph _ _ _ IsPullback.of_id_snd).bijective
-  have hcrit := ((tfae_universallyInjective f).out 1 3).mp hUI
-  refine ⟨algebraMap_isIntegral_iff.mp (IsIntegralHom.SpecMap_iff.mp hInt), hbij, ?_⟩
+  have hcrit := ((AlgebraicGeometry.tfae_universallyInjective f).out 1 3).mp hUI
+  refine ⟨algebraMap_isIntegral_iff.mp (AlgebraicGeometry.IsIntegralHom.SpecMap_iff.mp hInt), hbij, ?_⟩
   rintro _ _ q hq rfl
   exact (isPurelyInseparable_specResidueFieldMap_iff ⟨q, hq⟩).mp (hcrit.2 ⟨q, hq⟩)
 
@@ -244,14 +246,14 @@ private theorem universalHomeomorphism_of_ringCriterion {A B : Type u}
       (hpq : p = q.comap (algebraMap A B)),
       (Ideal.ResidueField.map p q (algebraMap A B) hpq).IsPurelyInseparable) :
     UniversalHomeomorphism
-      (Scheme.Spec.map (CommRingCat.ofHom (algebraMap A B)).op) := by
-  let f : Spec (.of B) ⟶ Spec (.of A) :=
-    Scheme.Spec.map (CommRingCat.ofHom (algebraMap A B)).op
+      (AlgebraicGeometry.Scheme.Spec.map (CommRingCat.ofHom (algebraMap A B)).op) := by
+  let f : AlgebraicGeometry.Spec (.of B) ⟶ AlgebraicGeometry.Spec (.of A) :=
+    AlgebraicGeometry.Scheme.Spec.map (CommRingCat.ofHom (algebraMap A B)).op
   apply (universalHomeomorphism_iff_integral_universallyInjective_surjective f).mpr
-  refine ⟨IsIntegralHom.SpecMap_iff.mpr (algebraMap_isIntegral_iff.mpr hInt), ?_, ?_⟩
-  · apply ((tfae_universallyInjective f).out 1 3).mpr
+  refine ⟨AlgebraicGeometry.IsIntegralHom.SpecMap_iff.mpr (algebraMap_isIntegral_iff.mpr hInt), ?_, ?_⟩
+  · apply ((AlgebraicGeometry.tfae_universallyInjective f).out 1 3).mpr
     exact ⟨hbij.injective, fun z ↦ (isPurelyInseparable_specResidueFieldMap_iff z).mpr
-      (@hins _ (Spec.map (CommRingCat.ofHom (algebraMap A B)) z).isPrime _ z.isPrime _)⟩
+      (@hins _ (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap A B)) z).isPrime _ z.isPrime _)⟩
   · exact ⟨hbij.surjective⟩
 
 private theorem universalHomeomorphism_smallBaseChange
@@ -261,9 +263,9 @@ private theorem universalHomeomorphism_smallBaseChange
     [IsScalarTower A A' A']
     (e : (A' ⊗[A] B) ≃ₐ[A'] C)
     (hB : UniversalHomeomorphism
-      (Scheme.Spec.map (CommRingCat.ofHom (algebraMap A B)).op)) :
+      (AlgebraicGeometry.Scheme.Spec.map (CommRingCat.ofHom (algebraMap A B)).op)) :
     UniversalHomeomorphism
-      (Scheme.Spec.map (CommRingCat.ofHom (algebraMap A' C)).op) := by
+      (AlgebraicGeometry.Scheme.Spec.map (CommRingCat.ofHom (algebraMap A' C)).op) := by
   let T := A' ⊗[A] B
   let : Algebra B T := Algebra.TensorProduct.rightAlgebra
   let : IsScalarTower A B T := inferInstance
@@ -303,55 +305,55 @@ private theorem universalHomeomorphism_smallBaseChange
 private noncomputable def stageRep
     {A : Type u} {A' : Type v} [CommRing A] [CommRing A']
     [Algebra A A'] [IsScalarTower A A' A']
-    (i : AbsoluteWeakNormalizationIndex A) :
+    (i : Stacks.Algebra.AbsoluteWeakNormalizationIndex A) :
     Σ C : CommAlgCat.{v} A',
-      (A' ⊗[A] (absoluteWeakNormalizationDiagram A).obj i) ≃ₐ[A'] C := by
-  let : Algebra.FinitePresentation A ((absoluteWeakNormalizationDiagram A).obj i) :=
-    absoluteWeakNormalizationDiagram_obj_finitePresentation A i
+      (A' ⊗[A] (Stacks.Algebra.absoluteWeakNormalizationDiagram A).obj i) ≃ₐ[A'] C := by
+  let : Algebra.FinitePresentation A ((Stacks.Algebra.absoluteWeakNormalizationDiagram A).obj i) :=
+    Stacks.Algebra.absoluteWeakNormalizationDiagram_obj_finitePresentation A i
   exact smallTensorRep
 
 private noncomputable def candidateSmall
     {A : Type u} {A' : Type v} [CommRing A] [CommRing A']
     [Algebra A A'] [IsScalarTower A A' A']
-    (i : AbsoluteWeakNormalizationIndex A) :
+    (i : Stacks.Algebra.AbsoluteWeakNormalizationIndex A) :
     AbsoluteWeakNormalizationCategory A' :=
   ⟨(stageRep (A := A) (A' := A') i).1,
     universalHomeomorphism_smallBaseChange
       (stageRep (A := A) (A' := A') i).2
-      (absoluteWeakNormalizationDiagram_obj_universalHomeomorphism A i)⟩
+      (Stacks.Algebra.absoluteWeakNormalizationDiagram_obj_universalHomeomorphism A i)⟩
 
 private noncomputable def candidateSmallMap
     {A : Type u} {A' : Type v} [CommRing A] [CommRing A']
     [Algebra A A'] [IsScalarTower A A' A']
-    {i j : AbsoluteWeakNormalizationIndex A} (f : i ⟶ j) :
+    {i j : Stacks.Algebra.AbsoluteWeakNormalizationIndex A} (f : i ⟶ j) :
     candidateSmall (A := A) (A' := A') i ⟶
       candidateSmall (A := A) (A' := A') j := by
   let ri := stageRep (A := A) (A' := A') i
   let rj := stageRep (A := A) (A' := A') j
-  let t : (A' ⊗[A] (absoluteWeakNormalizationDiagram A).obj i) →ₐ[A']
-      (A' ⊗[A] (absoluteWeakNormalizationDiagram A).obj j) :=
-    Algebra.TensorProduct.map (AlgHom.id A' A') ((absoluteWeakNormalizationDiagram A).map f).hom
+  let t : (A' ⊗[A] (Stacks.Algebra.absoluteWeakNormalizationDiagram A).obj i) →ₐ[A']
+      (A' ⊗[A] (Stacks.Algebra.absoluteWeakNormalizationDiagram A).obj j) :=
+    Algebra.TensorProduct.map (AlgHom.id A' A') ((Stacks.Algebra.absoluteWeakNormalizationDiagram A).map f).hom
   exact ObjectProperty.homMk (CommAlgCat.ofHom
     (rj.2.toAlgHom.comp (t.comp ri.2.symm.toAlgHom)))
 
 private noncomputable def stageComponent
     {A : Type u} {A' : Type v} [CommRing A] [CommRing A']
     [Algebra A A'] [IsScalarTower A A' A']
-    (i : AbsoluteWeakNormalizationIndex A) :
-    (absoluteWeakNormalizationDiagram A).obj i →+* AbsoluteWeakNormalization A' := by
+    (i : Stacks.Algebra.AbsoluteWeakNormalizationIndex A) :
+    (Stacks.Algebra.absoluteWeakNormalizationDiagram A).obj i →+* Stacks.Algebra.AbsoluteWeakNormalization A' := by
   let r := stageRep (A := A) (A' := A') i
   let k := (absoluteWeakNormalizationCategoryObject_isTerminal A').from
     (candidateSmall (A := A) (A' := A') i)
   exact (k.hom.hom.toRingHom.comp r.2.toRingHom).comp
     (Algebra.TensorProduct.includeRight (R := A) (A := A')
-      (B := (absoluteWeakNormalizationDiagram A).obj i)).toRingHom
+      (B := (Stacks.Algebra.absoluteWeakNormalizationDiagram A).obj i)).toRingHom
 
 private theorem stageComponent_naturality
     {A : Type u} {A' : Type v} [CommRing A] [CommRing A']
     [Algebra A A'] [IsScalarTower A A' A']
-    {i j : AbsoluteWeakNormalizationIndex A} (f : i ⟶ j) :
+    {i j : Stacks.Algebra.AbsoluteWeakNormalizationIndex A} (f : i ⟶ j) :
     (stageComponent (A := A) (A' := A') j).comp
-      ((absoluteWeakNormalizationDiagram A).map f).hom.toRingHom =
+      ((Stacks.Algebra.absoluteWeakNormalizationDiagram A).map f).hom.toRingHom =
       stageComponent (A := A) (A' := A') i := by
   let ri := stageRep (A := A) (A' := A') i
   let rj := stageRep (A := A) (A' := A') j
@@ -367,38 +369,38 @@ private theorem stageComponent_naturality
     simpa [t, CommAlgCat.hom_comp] using congrArg (fun q => q.hom.hom) ht
   have hi : t.hom.hom (ri.2
       (Algebra.TensorProduct.includeRight (R := A) (A := A')
-        (B := (absoluteWeakNormalizationDiagram A).obj i) x)) =
+        (B := (Stacks.Algebra.absoluteWeakNormalizationDiagram A).obj i) x)) =
       rj.2 (Algebra.TensorProduct.includeRight (R := A) (A := A')
-        (B := (absoluteWeakNormalizationDiagram A).obj j)
-        (((absoluteWeakNormalizationDiagram A).map f).hom x)) := by
+        (B := (Stacks.Algebra.absoluteWeakNormalizationDiagram A).obj j)
+        (((Stacks.Algebra.absoluteWeakNormalizationDiagram A).map f).hom x)) := by
     change (rj.2.toAlgHom.comp
       ((Algebra.TensorProduct.map (AlgHom.id A' A')
-        ((absoluteWeakNormalizationDiagram A).map f).hom).comp
+        ((Stacks.Algebra.absoluteWeakNormalizationDiagram A).map f).hom).comp
         ri.2.symm.toAlgHom)) (ri.2 _) = _
     simp [Algebra.TensorProduct.includeRight_apply]
   change kj.hom.hom (rj.2 (Algebra.TensorProduct.includeRight
-      (R := A) (A := A') (B := (absoluteWeakNormalizationDiagram A).obj j)
-      (((absoluteWeakNormalizationDiagram A).map f).hom x))) =
+      (R := A) (A := A') (B := (Stacks.Algebra.absoluteWeakNormalizationDiagram A).obj j)
+      (((Stacks.Algebra.absoluteWeakNormalizationDiagram A).map f).hom x))) =
     ki.hom.hom (ri.2 (Algebra.TensorProduct.includeRight
-      (R := A) (A := A') (B := (absoluteWeakNormalizationDiagram A).obj i) x))
+      (R := A) (A := A') (B := (Stacks.Algebra.absoluteWeakNormalizationDiagram A).obj i) x))
   rw [← hi]
   exact (AlgHom.ext_iff.mp ht') _
 
 private theorem stageComponent_algebraMap
     {A : Type u} {A' : Type v} [CommRing A] [CommRing A']
     [Algebra A A'] [IsScalarTower A A' A']
-    (i : AbsoluteWeakNormalizationIndex A) (a : A) :
+    (i : Stacks.Algebra.AbsoluteWeakNormalizationIndex A) (a : A) :
     stageComponent (A := A) (A' := A') i
-      (algebraMap A ((absoluteWeakNormalizationDiagram A).obj i) a) =
-      algebraMap A' (AbsoluteWeakNormalization A') (algebraMap A A' a) := by
+      (algebraMap A ((Stacks.Algebra.absoluteWeakNormalizationDiagram A).obj i) a) =
+      algebraMap A' (Stacks.Algebra.AbsoluteWeakNormalization A') (algebraMap A A' a) := by
   let r := stageRep (A := A) (A' := A') i
   let k := (absoluteWeakNormalizationCategoryObject_isTerminal A').from
     (candidateSmall (A := A) (A' := A') i)
   change k.hom.hom (r.2 (Algebra.TensorProduct.includeRight
-    (R := A) (A := A') (B := (absoluteWeakNormalizationDiagram A).obj i)
-    (algebraMap A ((absoluteWeakNormalizationDiagram A).obj i) a))) = _
+    (R := A) (A := A') (B := (Stacks.Algebra.absoluteWeakNormalizationDiagram A).obj i)
+    (algebraMap A ((Stacks.Algebra.absoluteWeakNormalizationDiagram A).obj i) a))) = _
   rw [Algebra.TensorProduct.includeRight.commutes, IsScalarTower.algebraMap_apply A A'
-    (A' ⊗[A] (absoluteWeakNormalizationDiagram A).obj i), r.2.commutes]
+    (A' ⊗[A] (Stacks.Algebra.absoluteWeakNormalizationDiagram A).obj i), r.2.commutes]
   change k.hom.hom (algebraMap A' (candidateSmall (A := A) (A' := A') i).obj
     (algebraMap A A' a)) = _
   exact k.hom.hom.commutes _
@@ -419,24 +421,24 @@ private theorem ringHom_ext_of_filteredColimit
 private theorem eq_stageComponent_of_comp_algebraMap
     {A : Type u} {A' : Type v} [CommRing A] [CommRing A']
     [Algebra A A'] [IsScalarTower A A' A']
-    (ψ : AbsoluteWeakNormalization A →+* AbsoluteWeakNormalization A')
-    (hψ : ψ.comp (algebraMap A (AbsoluteWeakNormalization A)) =
-      (algebraMap A' (AbsoluteWeakNormalization A')).comp (algebraMap A A'))
-    (i : AbsoluteWeakNormalizationIndex A) (x : (absoluteWeakNormalizationDiagram A).obj i) :
-    ψ ((colimit.ι (absoluteWeakNormalizationDiagram A) i).hom x) =
+    (ψ : Stacks.Algebra.AbsoluteWeakNormalization A →+* Stacks.Algebra.AbsoluteWeakNormalization A')
+    (hψ : ψ.comp (algebraMap A (Stacks.Algebra.AbsoluteWeakNormalization A)) =
+      (algebraMap A' (Stacks.Algebra.AbsoluteWeakNormalization A')).comp (algebraMap A A'))
+    (i : Stacks.Algebra.AbsoluteWeakNormalizationIndex A) (x : (Stacks.Algebra.absoluteWeakNormalizationDiagram A).obj i) :
+    ψ ((colimit.ι (Stacks.Algebra.absoluteWeakNormalizationDiagram A) i).hom x) =
       stageComponent (A := A) (A' := A') i x := by
   let Z := (absoluteWeakNormalizationCategoryObject A').obj
   let : Algebra A Z := Algebra.compHom Z (algebraMap A A')
   let : IsScalarTower A A' Z :=
     IsScalarTower.of_algebraMap_eq' (R := A) (S := A') (A := Z) rfl
-  let D := absoluteWeakNormalizationDiagram A
-  let ψalg : AbsoluteWeakNormalization A →ₐ[A] Z :=
+  let D := Stacks.Algebra.absoluteWeakNormalizationDiagram A
+  let ψalg : Stacks.Algebra.AbsoluteWeakNormalization A →ₐ[A] Z :=
     { ψ with
       commutes' a := by
         have ha := (RingHom.ext_iff.mp hψ) a
-        change ψ (algebraMap A (AbsoluteWeakNormalization A) a) =
-          (algebraMap A' (AbsoluteWeakNormalization A')) (algebraMap A A' a) at ha
-        change ψ (algebraMap A (AbsoluteWeakNormalization A) a) = algebraMap A Z a
+        change ψ (algebraMap A (Stacks.Algebra.AbsoluteWeakNormalization A) a) =
+          (algebraMap A' (Stacks.Algebra.AbsoluteWeakNormalization A')) (algebraMap A A' a) at ha
+        change ψ (algebraMap A (Stacks.Algebra.AbsoluteWeakNormalization A) a) = algebraMap A Z a
         rw [ha]
         rfl }
   let r := stageRep (A := A) (A' := A') i
@@ -475,25 +477,25 @@ normalizations. -/
 @[stacks 0EUR "awn_functoriality"]
 public theorem existsUnique_absoluteWeakNormalizationMap
     {A : Type u} {A' : Type v} [CommRing A] [CommRing A'] (φ : A →+* A') :
-    ∃! φawn : AbsoluteWeakNormalization A →+* AbsoluteWeakNormalization A',
-      φawn.comp (algebraMap A (AbsoluteWeakNormalization A)) =
-        (algebraMap A' (AbsoluteWeakNormalization A')).comp φ := by
+    ∃! φawn : Stacks.Algebra.AbsoluteWeakNormalization A →+* Stacks.Algebra.AbsoluteWeakNormalization A',
+      φawn.comp (algebraMap A (Stacks.Algebra.AbsoluteWeakNormalization A)) =
+        (algebraMap A' (Stacks.Algebra.AbsoluteWeakNormalization A')).comp φ := by
   let : Algebra A A' := RingHom.toAlgebra φ
   let : IsScalarTower A A' A' :=
     IsScalarTower.of_algebraMap_eq' (R := A) (S := A') (A := A') rfl
-  let D := absoluteWeakNormalizationDiagram A
-  let g : ∀ i, D.obj i →+* AbsoluteWeakNormalization A' :=
+  let D := Stacks.Algebra.absoluteWeakNormalizationDiagram A
+  let g : ∀ i, D.obj i →+* Stacks.Algebra.AbsoluteWeakNormalization A' :=
     fun i => stageComponent (A := A) (A' := A') i
   have hg : ∀ {i j} (f : i ⟶ j), (g j).comp (D.map f).hom.toRingHom = g i :=
     fun f ↦ stageComponent_naturality f
-  let q : AbsoluteWeakNormalization A →+* AbsoluteWeakNormalization A' :=
+  let q : Stacks.Algebra.AbsoluteWeakNormalization A →+* Stacks.Algebra.AbsoluteWeakNormalization A' :=
     ringHomOfFilteredColimit (colimit.isColimit D) g hg
   refine ⟨q, ?_, fun ψ hψ ↦ ringHom_ext_of_filteredColimit (colimit.isColimit D) fun i x ↦ ?_⟩
   · ext a
-    let : Nonempty (AbsoluteWeakNormalizationIndex A) := IsFiltered.nonempty
-    let i : AbsoluteWeakNormalizationIndex A := Classical.arbitrary _
-    change q (algebraMap A (AbsoluteWeakNormalization A) a) =
-      algebraMap A' (AbsoluteWeakNormalization A') (φ a)
+    let : Nonempty (Stacks.Algebra.AbsoluteWeakNormalizationIndex A) := IsFiltered.nonempty
+    let i : Stacks.Algebra.AbsoluteWeakNormalizationIndex A := Classical.arbitrary _
+    change q (algebraMap A (Stacks.Algebra.AbsoluteWeakNormalization A) a) =
+      algebraMap A' (Stacks.Algebra.AbsoluteWeakNormalization A') (φ a)
     rw [← (colimit.ι D i).hom.commutes a]
     exact (ringHomOfFilteredColimit_fac (colimit.isColimit D) g hg i _).trans
       (stageComponent_algebraMap i a)
@@ -503,3 +505,4 @@ public theorem existsUnique_absoluteWeakNormalizationMap
 end AlgebraicGeometry
 
 end
+end Stacks

@@ -61,11 +61,13 @@ abstract variables; rewriting the composite `e.inv ≫ j` underneath
 
 @[expose] public section
 
-open CategoryTheory Limits Opposite
+namespace Stacks
+open _root_.CategoryTheory Limits Opposite
 
 universe u
 
 namespace PresheafOfModules.Submodule
+open scoped _root_.PresheafOfModules _root_.PresheafOfModules.Submodule
 
 variable {C : Type u} [Category.{u} C] {R : Cᵒᵖ ⥤ RingCat.{u}}
   {P Q : PresheafOfModules.{u} R}
@@ -78,6 +80,7 @@ lemma mem_range_iff (f : P ⟶ Q) (U : Cᵒᵖ) (y : Q.obj U) :
 end PresheafOfModules.Submodule
 
 namespace SheafOfModules.Submodule
+open scoped _root_.SheafOfModules _root_.SheafOfModules.Submodule
 
 variable {C : Type u} [Category.{u} C] {J : GrothendieckTopology C} {R : Sheaf J RingCat.{u}}
   {M K K' : SheafOfModules.{u} R}
@@ -256,7 +259,7 @@ lemma ofSubobject_monotone : Monotone (ofSubobject (M := M)) := fun _ _ h =>
 
 /-- Passing from submodules to subobjects is monotone. -/
 lemma toSubobject_monotone : Monotone (toSubobject (M := M)) := fun _ _ h =>
-  Subobject.mk_le_mk_of_comm (homOfLE h) (homOfLE_ι h)
+  Subobject.mk_le_mk_of_comm (Root.SheafOfModules.Submodule.homOfLE h) (homOfLE_ι h)
 
 /-- The order isomorphism between the submodules and the subobjects of a sheaf of modules,
 sending a submodule to the subobject presented by its inclusion and a subobject to the
@@ -282,8 +285,9 @@ lemma orderIsoSubobject_symm_apply (S : Subobject M) :
 end SheafOfModules.Submodule
 
 namespace AlgebraicGeometry.Scheme.Modules
+open scoped _root_.AlgebraicGeometry _root_.AlgebraicGeometry.Scheme _root_.AlgebraicGeometry.Scheme.Modules
 
-variable {X : Scheme.{u}} {F K K' : X.Modules}
+variable {X : AlgebraicGeometry.Scheme.{u}} {F K K' : X.Modules}
 
 /-- A monomorphism of `𝒪ₓ`-modules is a monomorphism in the category of sheaves of modules
 over the structure sheaf. -/
@@ -315,12 +319,12 @@ noncomputable def rangeSubmodule (j : K ⟶ F) [Mono j] : F.Submodule :=
 
 /-- The sections of `rangeSubmodule j` over `U` are the range of `j` on sections over `U`. -/
 @[simp]
-lemma rangeSubmodule_obj (j : K ⟶ F) [Mono j] (U : (Opens X)ᵒᵖ) :
+lemma rangeSubmodule_obj (j : K ⟶ F) [Mono j] (U : (AlgebraicGeometry.Scheme.Opens X)ᵒᵖ) :
     (rangeSubmodule j).obj U = LinearMap.range (j.val.app U).hom :=
   rfl
 
 /-- Membership in the image subsheaf of a monomorphism of `𝒪ₓ`-modules, unfolded. -/
-lemma mem_rangeSubmodule_iff (j : K ⟶ F) [Mono j] (U : (Opens X)ᵒᵖ) (y : F.val.obj U) :
+lemma mem_rangeSubmodule_iff (j : K ⟶ F) [Mono j] (U : (AlgebraicGeometry.Scheme.Opens X)ᵒᵖ) (y : F.val.obj U) :
     y ∈ (rangeSubmodule j).obj U ↔ ∃ x, j.val.app U x = y :=
   Iff.rfl
 
@@ -394,9 +398,9 @@ lemma isIso_map_of_inv_comp {C D : Type*} [Category C] [Category D] (G : C ⥤ D
 /-- If a monomorphism becomes an isomorphism after restriction to an open, so does the
 inclusion of its image subsheaf. -/
 lemma isIso_restrictFunctor_map_rangeSubmodule_ι (j : K ⟶ F) [Mono j] (W : X.Opens)
-    (hiso : IsIso ((Scheme.Modules.restrictFunctor W.ι).map j)) :
-    IsIso ((Scheme.Modules.restrictFunctor W.ι).map (rangeSubmodule j).ι) :=
-  isIso_map_of_inv_comp (Scheme.Modules.restrictFunctor W.ι) (rangeSubmoduleIso j)
+    (hiso : IsIso ((AlgebraicGeometry.Scheme.Modules.restrictFunctor W.ι).map j)) :
+    IsIso ((AlgebraicGeometry.Scheme.Modules.restrictFunctor W.ι).map (rangeSubmodule j).ι) :=
+  isIso_map_of_inv_comp (AlgebraicGeometry.Scheme.Modules.restrictFunctor W.ι) (rangeSubmoduleIso j)
     (rangeSubmoduleIso_inv_comp j) hiso
 
 /-! ### The correspondence with categorical subobjects -/
@@ -409,7 +413,7 @@ noncomputable def subobjectSubmodule (S : Subobject F) : F.Submodule :=
 /-- The sections of `subobjectSubmodule S` over `U` are the range of the arrow of `S` on
 sections. -/
 @[simp]
-lemma subobjectSubmodule_obj (S : Subobject F) (U : (Opens X)ᵒᵖ) :
+lemma subobjectSubmodule_obj (S : Subobject F) (U : (AlgebraicGeometry.Scheme.Opens X)ᵒᵖ) :
     (subobjectSubmodule S).obj U = LinearMap.range (S.arrow.val.app U).hom :=
   rfl
 
@@ -487,7 +491,7 @@ noncomputable def restrictSubobjectSubmodule (F : X.Modules) (U : X.Opens)
 `G` on sections over `W`. -/
 @[simp]
 lemma restrictSubobjectSubmodule_obj (F : X.Modules) (U : X.Opens)
-    (G : Subobject (F.restrict U.ι)) (W : (Opens U.toScheme)ᵒᵖ) :
+    (G : Subobject (F.restrict U.ι)) (W : (AlgebraicGeometry.Scheme.Opens U.toScheme)ᵒᵖ) :
     (restrictSubobjectSubmodule F U G).obj W = LinearMap.range (G.arrow.val.app W).hom :=
   rfl
 
@@ -529,13 +533,14 @@ an isomorphism over an open `W`, is, up to isomorphism, the inclusion of a subsh
 the same three properties. -/
 theorem exists_submodule_isIso_restrict_of_mono
     (j : K ⟶ F) [Mono j] [K.IsFiniteType] [K.IsQuasicoherent] (W : X.Opens)
-    (hiso : IsIso ((Scheme.Modules.restrictFunctor W.ι).map j)) :
+    (hiso : IsIso ((AlgebraicGeometry.Scheme.Modules.restrictFunctor W.ι).map j)) :
     ∃ N : F.Submodule, N.toSheafOfModules.IsFiniteType ∧
       N.toSheafOfModules.IsQuasicoherent ∧
-      IsIso ((Scheme.Modules.restrictFunctor W.ι).map N.ι) ∧
+      IsIso ((AlgebraicGeometry.Scheme.Modules.restrictFunctor W.ι).map N.ι) ∧
       ∃ e : K ≅ N.toSheafOfModules, e.hom ≫ N.ι = j :=
   ⟨rangeSubmodule j, isFiniteType_rangeSubmodule j, isQuasicoherent_rangeSubmodule j,
     isIso_restrictFunctor_map_rangeSubmodule_ι j W hiso,
     rangeSubmoduleIso j, rangeSubmoduleIso_hom_ι j⟩
 
 end AlgebraicGeometry.Scheme.Modules
+end Stacks

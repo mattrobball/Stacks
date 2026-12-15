@@ -300,7 +300,7 @@ section Situation
 
 variable {X₀ S₀ X Y : Scheme.{u}} (g₀ : X₀ ⟶ S₀) [IsProper g₀] [IsAffine S₀] (d : ℕ)
   (hvan : ∀ j : ℤ, (d : ℤ) < j → ∀ G : X₀.Modules, G.IsQuasicoherent →
-    IsZero (((Scheme.Modules.pushforward g₀).rightDerivedPlus j).obj G))
+    IsZero (((CategoryTheory.Functor.rightDerivedPlus (Scheme.Modules.pushforward g₀) j)).obj G))
 
 omit [IsProper g₀] [IsAffine S₀] in
 /-- **The two ring maps `Γ(S₀, ⊤) ⟶ Γ(X, ⊤)` around a cartesian square agree.** -/
@@ -333,14 +333,14 @@ def topDegreeFunctorObjIso (G₀ : X₀.Modules) (hqc : G₀.IsQuasicoherent)
         ⟨(Scheme.Modules.pushforward p).obj ((Scheme.Modules.pullback p).obj G₀),
           isQuasicoherent_pushforward_pullback g₀ G₀ hqc hsq⟩ :=
   (ModuleCat.restrictScalars _).mapIso
-    (((moduleGlobalSections X₀).rightDerived d).mapIso
+    (((Cohomology.AffineBase.moduleGlobalSections X₀).rightDerived d).mapIso
       (pushforwardIsoTensorTilde g₀ p g u hsq G₀ hqc
         ((Scheme.Modules.pullback p).obj G₀) (Iso.refl _)).symm)
 
 /-- **The Eilenberg–Watts module of the Noetherian stage is a finitely presented
 `Γ(S₀, ⊤)`-module**: `Φ(Γ(S₀, ⊤))` is finitely presented, for `g₀` proper onto an affine
 **Noetherian** base and `G₀` of finite presentation. -/
-theorem finitePresentation_topDegreeFunctor_obj_self [IsNoetherian S₀] (G₀ : X₀.Modules)
+theorem finitePresentation_topDegreeFunctor_obj_self [AlgebraicGeometry.IsNoetherian S₀] (G₀ : X₀.Modules)
     [G₀.IsFinitePresentation] :
     Module.FinitePresentation (situation g₀ d hvan).affineBaseRing
       (((situation g₀ d hvan).topDegreeFunctor
@@ -367,7 +367,7 @@ theorem isFinitePresentation_rightDerived_pullback_of_finitePresentation_cohomol
     {p : X ⟶ X₀} {g : X ⟶ Y} {u : Y ⟶ S₀} [IsAffine Y] (hsq : IsPullback p g g₀ u)
     (h : Module.FinitePresentation Γ(Y, ⊤)
       ((ModuleCat.restrictScalars g.appTop.hom).obj
-        (((moduleGlobalSections X).rightDerived d).obj
+        (((Cohomology.AffineBase.moduleGlobalSections X).rightDerived d).obj
           ((Scheme.Modules.pullback p).obj G₀)))) :
     (((Scheme.Modules.pushforward g).rightDerived d).obj
       ((Scheme.Modules.pullback p).obj G₀)).IsFinitePresentation := by
@@ -404,7 +404,7 @@ def topDegreeFunctorObjCohomologyIso (G₀ : X₀.Modules) (hqc : G₀.IsQuasico
           (ModuleCat.of Γ(Y, ⊤) Γ(Y, ⊤))) ≅
       (ModuleCat.restrictScalars u.appTop.hom).obj
         ((ModuleCat.restrictScalars g.appTop.hom).obj
-          (((moduleGlobalSections X).rightDerived d).obj
+          (((Cohomology.AffineBase.moduleGlobalSections X).rightDerived d).obj
             ((Scheme.Modules.pullback p).obj G₀))) :=
   haveI : IsAffineHom p := isAffineHom_of_isPullback hsq
   haveI : ((Scheme.Modules.pullback p).obj G₀).IsQuasicoherent :=
@@ -421,7 +421,7 @@ def topDegreeFunctorObjCohomologyIso (G₀ : X₀.Modules) (hqc : G₀.IsQuasico
 abbrev pullbackCohomologyModule (p : X ⟶ X₀) (g : X ⟶ Y) (G₀ : X₀.Modules) :
     ModuleCat.{u} Γ(Y, ⊤) :=
   (ModuleCat.restrictScalars g.appTop.hom).obj
-    (((moduleGlobalSections X).rightDerived d).obj ((Scheme.Modules.pullback p).obj G₀))
+    (((Cohomology.AffineBase.moduleGlobalSections X).rightDerived d).obj ((Scheme.Modules.pullback p).obj G₀))
 
 /-- `Γ(Y, ⊤)` as a `Γ(S₀, ⊤)`-module, through `u` at the open `⊤`. -/
 abbrev baseAlgebraModule (u : Y ⟶ S₀) : ModuleCat.{u} Γ(S₀, ⊤) :=
@@ -465,16 +465,16 @@ theorem topDegreeFunctorObjCohomologyIso_hom_apply (G₀ : X₀.Modules) (hqc : 
         ModuleCat.{u} Γ(S₀, ⊤)) : Type u),
       ((eqToHom (topDegreeCohomology_eq g₀ d hvan _
           (isQuasicoherent_pushforward_pullback g₀ G₀ hqc hsq))).hom z :
-        (((moduleGlobalSections X₀).rightDerived d).obj
+        (((Cohomology.AffineBase.moduleGlobalSections X₀).rightDerived d).obj
           ((Scheme.Modules.pushforward p).obj
             ((Scheme.Modules.pullback p).obj G₀)) : Type u)) = z :=
     fun z ↦ hcast _ _ _ HEq.rfl
   have h2 : ∀ z : (((ModuleCat.restrictScalars g₀.appTop.hom).obj
           ((ModuleCat.restrictScalars p.appTop.hom).obj
-            (((moduleGlobalSections X).rightDerived d).obj
+            (((Cohomology.AffineBase.moduleGlobalSections X).rightDerived d).obj
               ((Scheme.Modules.pullback p).obj G₀)))) : Type u),
       ((eqToHom (restrictScalars_appTop_eq g₀ hsq
-          (((moduleGlobalSections X).rightDerived d).obj
+          (((Cohomology.AffineBase.moduleGlobalSections X).rightDerived d).obj
             ((Scheme.Modules.pullback p).obj G₀)))).hom z :
         (pullbackCohomologyModule d p g G₀ : Type u)) = z :=
     fun z ↦ hcast _ _ _ HEq.rfl
@@ -502,7 +502,7 @@ theorem topDegreeFunctorObjCohomologyIso_smul (G₀ : X₀.Modules) (hqc : G₀.
   let : Linear (Γ(Y, ⊤) : Type u) X.Modules :=
     AlgebraicGeometry.modulesLinear (Γ(Y, ⊤) : Type u)
       (Over.mk (g ≫ Y.isoSpec.hom) : Over (Spec (CommRingCat.of (Γ(Y, ⊤) : Type u))))
-  have hD := map_comm ((moduleGlobalSections X₀).rightDerived d)
+  have hD := map_comm ((Cohomology.AffineBase.moduleGlobalSections X₀).rightDerived d)
     (comm_inv (pushforwardIsoTensorTilde g₀ p g u hsq G₀ hqc
         ((Scheme.Modules.pullback p).obj G₀) (Iso.refl _))
       (pushforwardIsoTensorTilde_smul g₀ p g u hsq G₀ hqc
@@ -510,19 +510,19 @@ theorem topDegreeFunctorObjCohomologyIso_smul (G₀ : X₀.Modules) (hqc : G₀.
   have hA : ((topDegreeFunctorObjIso g₀ d hvan G₀ hqc hsq).hom.hom
         ((((situation g₀ d hvan).topDegreeFunctor ⟨G₀, hqc⟩).map
           (mulLeftMap u a)).hom y) :
-      (((moduleGlobalSections X₀).rightDerived d).obj
+      (((Cohomology.AffineBase.moduleGlobalSections X₀).rightDerived d).obj
         ((Scheme.Modules.pushforward p).obj
           ((Scheme.Modules.pullback p).obj G₀)) : Type u)) =
-      (((moduleGlobalSections X₀).rightDerived d).map
+      (((Cohomology.AffineBase.moduleGlobalSections X₀).rightDerived d).map
           ((Scheme.Modules.pushforward p).map
             (a • 𝟙 ((Scheme.Modules.pullback p).obj G₀)))).hom
         ((topDegreeFunctorObjIso g₀ d hvan G₀ hqc hsq).hom.hom y) :=
     LinearMap.congr_fun (congrArg ModuleCat.Hom.hom hD) y
-  have hB : ∀ z : ((((moduleGlobalSections X₀).rightDerived d).obj
+  have hB : ∀ z : ((((Cohomology.AffineBase.moduleGlobalSections X₀).rightDerived d).obj
         ((Scheme.Modules.pushforward p).obj
           ((Scheme.Modules.pullback p).obj G₀))) : Type u),
       ((cohomologyIsoPushforward p ((Scheme.Modules.pullback p).obj G₀) d).inv.hom
-          ((((moduleGlobalSections X₀).rightDerived d).map
+          ((((Cohomology.AffineBase.moduleGlobalSections X₀).rightDerived d).map
               ((Scheme.Modules.pushforward p).map
                 (a • 𝟙 ((Scheme.Modules.pullback p).obj G₀)))).hom z) :
         (pullbackCohomologyModule d p g G₀ : Type u)) =
@@ -553,7 +553,7 @@ Y --u--> S₀
 be cartesian with `Y` affine. Then `R ᵈ g_* (p^* G₀)` is of finite presentation; `Y` carries no
 Noetherian hypothesis. -/
 theorem isFinitePresentation_rightDerived_pullback_of_noetherianModel
-    [IsNoetherian S₀] (G₀ : X₀.Modules) [G₀.IsFinitePresentation]
+    [AlgebraicGeometry.IsNoetherian S₀] (G₀ : X₀.Modules) [G₀.IsFinitePresentation]
     {p : X ⟶ X₀} {g : X ⟶ Y} {u : Y ⟶ S₀} [IsAffine Y] (hsq : IsPullback p g g₀ u) :
     (((Scheme.Modules.pushforward g).rightDerived d).obj
       ((Scheme.Modules.pullback p).obj G₀)).IsFinitePresentation := by

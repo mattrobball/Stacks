@@ -76,12 +76,12 @@ abstract categories.
 * [Stacks Project, Tag 08GE](https://stacks.math.columbia.edu/tag/08GE)
 -/
 
-attribute [local instance 10000] AlgebraicGeometry.Space.modules_abelian
-attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
-attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify_over
-attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasWeakSheafify_over
-attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsLocallyBijective
-attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsLocallyBijective_over
+attribute [local instance 10000] Stacks.AlgebraicGeometry.Space.modules_abelian
+attribute [local instance] Stacks.AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
+attribute [local instance] Stacks.AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify_over
+attribute [local instance] Stacks.AlgebraicGeometry.Space.smallEtaleRingedSite_hasWeakSheafify_over
+attribute [local instance] Stacks.AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsLocallyBijective
+attribute [local instance] Stacks.AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsLocallyBijective_over
 
 @[expose] public noncomputable section
 
@@ -129,65 +129,65 @@ namespace AlgebraicGeometry.Space
 
 universe w w' w₁ w₂ w₃ w₄ t₁ t₂ t₃ t₄ u
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : Stacks.AlgebraicGeometry.BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
 
 section Detection
 
-variable {T Y' : AlgebraicSpaces B S hS} (p : T ⟶ Y')
+variable {T Y' : Stacks.AlgebraicGeometry.AlgebraicSpaces B S hS} (p : T ⟶ Y')
 
 /-- **Isomorphisms in `D(𝒪_T)` are étale local on `Y'`, at arbitrary models.** For a morphism
 `p : T ⟶ Y'` of algebraic spaces, a morphism of `D(𝒪_T)` whose derived pullback to `T ×_{Y'} W` is
 invertible for every étale chart `W` of `Y'` with affine underlying scheme is invertible. -/
-theorem isIso_of_forall_isIso_smallEtaleDerivedModulePullbackOfModels_pullbackFst
-    (mT : HasDerivedCategory.{w} (SheafOfModules.{u} (ringedToposStructureRingSheaf B S hS T)))
-    (mTW : ∀ W : SmallEtale B S hS Y'.obj, HasDerivedCategory.{w'} (SheafOfModules.{u}
-      (ringedToposStructureRingSheaf B S hS (pullback p (chartToSpace B S hS Y' W)))))
+theorem _root_.Stacks.AlgebraicGeometry.Space.isIso_of_forall_isIso_smallEtaleDerivedModulePullbackOfModels_pullbackFst
+    (mT : HasDerivedCategory.{w} (SheafOfModules.{u} (Stacks.AlgebraicGeometry.Space.ringedToposStructureRingSheaf B S hS T)))
+    (mTW : ∀ W : Stacks.AlgebraicGeometry.Space.SmallEtale B S hS Y'.obj, HasDerivedCategory.{w'} (SheafOfModules.{u}
+      (Stacks.AlgebraicGeometry.Space.ringedToposStructureRingSheaf B S hS (pullback p (Stacks.AlgebraicGeometry.Space.chartToSpace B S hS Y' W)))))
     {K L : @DerivedCategory _ _ _ mT} (φ : K ⟶ L)
-    (h : ∀ W : SmallEtale B S hS Y'.obj, IsAffineChart B S hS Y'.obj W →
-      IsIso ((smallEtaleDerivedModulePullbackOfModels B S hS
-        (pullback.fst p (chartToSpace B S hS Y' W)) (mTW W) mT).map φ)) :
+    (h : ∀ W : Stacks.AlgebraicGeometry.Space.SmallEtale B S hS Y'.obj, Stacks.AlgebraicGeometry.Space.IsAffineChart B S hS Y'.obj W →
+      IsIso ((Stacks.AlgebraicGeometry.Space.smallEtaleDerivedModulePullbackOfModels B S hS
+        (pullback.fst p (Stacks.AlgebraicGeometry.Space.chartToSpace B S hS Y' W)) (mTW W) mT).map φ)) :
     IsIso φ := by
-  let := HasDerivedCategory.standard (SheafOfModules.{u} (ringedToposStructureRingSheaf B S hS T))
-  let := HasDerivedCategory.standard (Modules.{u, u} B S hS T.obj T.property)
-  let e := StacksDraft.DerivedModel.modelEquiv
-    (HasDerivedCategory.standard (SheafOfModules.{u} (ringedToposStructureRingSheaf B S hS T))) mT
+  let := HasDerivedCategory.standard (SheafOfModules.{u} (Stacks.AlgebraicGeometry.Space.ringedToposStructureRingSheaf B S hS T))
+  let := HasDerivedCategory.standard (Stacks.AlgebraicGeometry.Space.Modules.{u, u} B S hS T.obj T.property)
+  let e := Stacks.StacksDraft.DerivedModel.modelEquiv
+    (HasDerivedCategory.standard (SheafOfModules.{u} (Stacks.AlgebraicGeometry.Space.ringedToposStructureRingSheaf B S hS T))) mT
   suffices hφ : IsIso (e.inverse.map φ) from isIso_of_reflects_iso φ e.inverse
   rw [DerivedCategory.isIso_iff]
   intro n
-  refine isIso_of_forall_isIso_modulePullback_pullbackFst B S hS p _ fun W hW => ?_
-  let a := pullback.fst p (chartToSpace B S hS Y' W)
-  let ha := isEtale_pullbackFst_chartToSpace B S hS p W
+  refine Stacks.AlgebraicGeometry.Space.isIso_of_forall_isIso_modulePullback_pullbackFst B S hS p _ fun W hW => ?_
+  let a := pullback.fst p (Stacks.AlgebraicGeometry.Space.chartToSpace B S hS Y' W)
+  let ha := Stacks.AlgebraicGeometry.Space.isEtale_pullbackFst_chartToSpace B S hS p W
   let := HasDerivedCategory.standard (SheafOfModules.{u}
-    (ringedToposStructureRingSheaf B S hS (pullback p (chartToSpace B S hS Y' W))))
-  let := HasDerivedCategory.standard (Modules.{u, u} B S hS
-    (pullback p (chartToSpace B S hS Y' W)).obj (pullback p (chartToSpace B S hS Y' W)).property)
-  let eW := StacksDraft.DerivedModel.modelEquiv (HasDerivedCategory.standard (SheafOfModules.{u}
-    (ringedToposStructureRingSheaf B S hS (pullback p (chartToSpace B S hS Y' W))))) (mTW W)
-  have : (etaleModulePullback.{u, u} B S hS a ha).Additive :=
-    etaleModulePullback_additive B S hS a ha
-  have : PreservesFiniteLimits (etaleModulePullback.{u, u} B S hS a ha) :=
-    preservesFiniteLimits_etaleModulePullback B S hS a ha
-  have : PreservesFiniteColimits (etaleModulePullback.{u, u} B S hS a ha) :=
-    preservesFiniteColimits_etaleModulePullback B S hS a ha
-  have h₀ : IsIso ((smallEtaleDerivedModulePullback B S hS a).map (e.inverse.map φ)) := by
-    have : IsIso (eW.functor.map ((smallEtaleDerivedModulePullback B S hS a).map
+    (Stacks.AlgebraicGeometry.Space.ringedToposStructureRingSheaf B S hS (pullback p (Stacks.AlgebraicGeometry.Space.chartToSpace B S hS Y' W))))
+  let := HasDerivedCategory.standard (Stacks.AlgebraicGeometry.Space.Modules.{u, u} B S hS
+    (pullback p (Stacks.AlgebraicGeometry.Space.chartToSpace B S hS Y' W)).obj (pullback p (Stacks.AlgebraicGeometry.Space.chartToSpace B S hS Y' W)).property)
+  let eW := Stacks.StacksDraft.DerivedModel.modelEquiv (HasDerivedCategory.standard (SheafOfModules.{u}
+    (Stacks.AlgebraicGeometry.Space.ringedToposStructureRingSheaf B S hS (pullback p (Stacks.AlgebraicGeometry.Space.chartToSpace B S hS Y' W))))) (mTW W)
+  have : (Stacks.AlgebraicGeometry.Space.etaleModulePullback.{u, u} B S hS a ha).Additive :=
+    Stacks.AlgebraicGeometry.Space.etaleModulePullback_additive B S hS a ha
+  have : PreservesFiniteLimits (Stacks.AlgebraicGeometry.Space.etaleModulePullback.{u, u} B S hS a ha) :=
+    Stacks.AlgebraicGeometry.Space.preservesFiniteLimits_etaleModulePullback B S hS a ha
+  have : PreservesFiniteColimits (Stacks.AlgebraicGeometry.Space.etaleModulePullback.{u, u} B S hS a ha) :=
+    Stacks.AlgebraicGeometry.Space.preservesFiniteColimits_etaleModulePullback B S hS a ha
+  have h₀ : IsIso ((Stacks.AlgebraicGeometry.Space.smallEtaleDerivedModulePullback B S hS a).map (e.inverse.map φ)) := by
+    have : IsIso (eW.functor.map ((Stacks.AlgebraicGeometry.Space.smallEtaleDerivedModulePullback B S hS a).map
         (e.inverse.map φ))) := h W hW
     exact isIso_of_reflects_iso _ eW.functor
-  have h₁ : IsIso ((etaleModulePullback.{u, u} B S hS a ha).mapDerivedCategory.map
+  have h₁ : IsIso ((Stacks.AlgebraicGeometry.Space.etaleModulePullback.{u, u} B S hS a ha).mapDerivedCategory.map
       (e.inverse.map φ)) :=
-    (NatIso.isIso_map_iff (smallEtaleDerivedModulePullbackIsoEtale B S hS a ha) _).1 h₀
+    (NatIso.isIso_map_iff (Stacks.AlgebraicGeometry.Space.smallEtaleDerivedModulePullbackIsoEtale B S hS a ha) _).1 h₀
   rw [DerivedCategory.isIso_iff] at h₁
-  let φ' : (show DerivedCategory (Modules.{u, u} B S hS T.obj T.property) from e.inverse.obj K) ⟶
-      (show DerivedCategory (Modules.{u, u} B S hS T.obj T.property) from e.inverse.obj L) :=
+  let φ' : (show DerivedCategory (Stacks.AlgebraicGeometry.Space.Modules.{u, u} B S hS T.obj T.property) from e.inverse.obj K) ⟶
+      (show DerivedCategory (Stacks.AlgebraicGeometry.Space.Modules.{u, u} B S hS T.obj T.property) from e.inverse.obj L) :=
     e.inverse.map φ
-  have h₂ : IsIso ((etaleModulePullback.{u, u} B S hS a ha).map
-      ((DerivedCategory.homologyFunctor (Modules.{u, u} B S hS T.obj T.property) n).map φ')) :=
-    (Functor.isIso_homologyFunctor_map_mapDerivedCategory_map_iff
-      (C₁ := Modules.{u, u} B S hS T.obj T.property)
-      (C₂ := Modules.{u, u} B S hS (pullback p (chartToSpace B S hS Y' W)).obj
-        (pullback p (chartToSpace B S hS Y' W)).property)
-      (etaleModulePullback.{u, u} B S hS a ha) φ' n).1 (h₁ n)
-  exact (NatIso.isIso_map_iff (modulePullbackIsoEtaleModulePullback B S hS a ha) _).2 h₂
+  have h₂ : IsIso ((Stacks.AlgebraicGeometry.Space.etaleModulePullback.{u, u} B S hS a ha).map
+      ((DerivedCategory.homologyFunctor (Stacks.AlgebraicGeometry.Space.Modules.{u, u} B S hS T.obj T.property) n).map φ')) :=
+    (Stacks.CategoryTheory.Functor.isIso_homologyFunctor_map_mapDerivedCategory_map_iff
+      (C₁ := Stacks.AlgebraicGeometry.Space.Modules.{u, u} B S hS T.obj T.property)
+      (C₂ := Stacks.AlgebraicGeometry.Space.Modules.{u, u} B S hS (pullback p (Stacks.AlgebraicGeometry.Space.chartToSpace B S hS Y' W)).obj
+        (pullback p (Stacks.AlgebraicGeometry.Space.chartToSpace B S hS Y' W)).property)
+      (Stacks.AlgebraicGeometry.Space.etaleModulePullback.{u, u} B S hS a ha) φ' n).1 (h₁ n)
+  exact (NatIso.isIso_map_iff (Stacks.AlgebraicGeometry.Space.modulePullbackIsoEtaleModulePullback B S hS a ha) _).2 h₂
 
 end Detection
 
@@ -196,30 +196,30 @@ section PseudoCoherent
 /-- **Derived pullback preserves pseudo-coherence, at arbitrary models**: Stacks 08H4
 (`AlgebraicGeometry.Space.isPseudoCoherent_smallEtaleDerivedModulePullback`) read through the
 comparisons of the models with the standard ones. -/
-theorem isPseudoCoherent_smallEtaleDerivedModulePullbackOfModels {X Y : AlgebraicSpaces B S hS}
+theorem _root_.Stacks.AlgebraicGeometry.Space.isPseudoCoherent_smallEtaleDerivedModulePullbackOfModels {X Y : Stacks.AlgebraicGeometry.AlgebraicSpaces B S hS}
     (g : X ⟶ Y)
-    (mX : HasDerivedCategory.{w} (SheafOfModules.{u} (ringedToposStructureRingSheaf B S hS X)))
-    (mY : HasDerivedCategory.{w'} (SheafOfModules.{u} (ringedToposStructureRingSheaf B S hS Y)))
+    (mX : HasDerivedCategory.{w} (SheafOfModules.{u} (Stacks.AlgebraicGeometry.Space.ringedToposStructureRingSheaf B S hS X)))
+    (mY : HasDerivedCategory.{w'} (SheafOfModules.{u} (Stacks.AlgebraicGeometry.Space.ringedToposStructureRingSheaf B S hS Y)))
     (E : @DerivedCategory _ _ _ mY)
     (hE : letI : HasDerivedCategory.{w'} (SheafOfModules.{u}
         (Stacks.SheafOfModules.Tensor.ringSheaf
-            (smallEtaleRingedSite B S hS Y.obj Y.property).O)) := mY
-      (smallEtaleRingedSite B S hS Y.obj Y.property).IsPseudoCoherent E) :
+            (Stacks.AlgebraicGeometry.Space.smallEtaleRingedSite B S hS Y.obj Y.property).O)) := mY
+      (Stacks.AlgebraicGeometry.Space.smallEtaleRingedSite B S hS Y.obj Y.property).IsPseudoCoherent E) :
     letI : HasDerivedCategory.{w} (SheafOfModules.{u}
         (Stacks.SheafOfModules.Tensor.ringSheaf
-            (smallEtaleRingedSite B S hS X.obj X.property).O)) := mX
-    (smallEtaleRingedSite B S hS X.obj X.property).IsPseudoCoherent
-      ((smallEtaleDerivedModulePullbackOfModels B S hS g mX mY).obj E) := by
-  let := HasDerivedCategory.standard (SheafOfModules.{u} (ringedToposStructureRingSheaf B S hS X))
-  let := HasDerivedCategory.standard (SheafOfModules.{u} (ringedToposStructureRingSheaf B S hS Y))
+            (Stacks.AlgebraicGeometry.Space.smallEtaleRingedSite B S hS X.obj X.property).O)) := mX
+    (Stacks.AlgebraicGeometry.Space.smallEtaleRingedSite B S hS X.obj X.property).IsPseudoCoherent
+      ((Stacks.AlgebraicGeometry.Space.smallEtaleDerivedModulePullbackOfModels B S hS g mX mY).obj E) := by
+  let := HasDerivedCategory.standard (SheafOfModules.{u} (Stacks.AlgebraicGeometry.Space.ringedToposStructureRingSheaf B S hS X))
+  let := HasDerivedCategory.standard (SheafOfModules.{u} (Stacks.AlgebraicGeometry.Space.ringedToposStructureRingSheaf B S hS Y))
   obtain ⟨K, hK, ⟨e⟩⟩ := hE
-  have i₁ := ((StacksDraft.DerivedModel.modelInverseCompQIso (HasDerivedCategory.standard
-      (SheafOfModules.{u} (ringedToposStructureRingSheaf B S hS Y))) mY).app K).symm ≪≫
-    (StacksDraft.DerivedModel.modelEquiv _ mY).inverse.mapIso e
-  obtain ⟨P, hP, ⟨e'⟩⟩ := isPseudoCoherent_smallEtaleDerivedModulePullback g _ ⟨K, hK, ⟨i₁⟩⟩
-  have i₂ := ((StacksDraft.DerivedModel.modelCompQIso (HasDerivedCategory.standard
-      (SheafOfModules.{u} (ringedToposStructureRingSheaf B S hS X))) mX).app P).symm ≪≫
-    (StacksDraft.DerivedModel.modelEquiv _ mX).functor.mapIso e'
+  have i₁ := ((Stacks.StacksDraft.DerivedModel.modelInverseCompQIso (HasDerivedCategory.standard
+      (SheafOfModules.{u} (Stacks.AlgebraicGeometry.Space.ringedToposStructureRingSheaf B S hS Y))) mY).app K).symm ≪≫
+    (Stacks.StacksDraft.DerivedModel.modelEquiv _ mY).inverse.mapIso e
+  obtain ⟨P, hP, ⟨e'⟩⟩ := Stacks.AlgebraicGeometry.Space.isPseudoCoherent_smallEtaleDerivedModulePullback g _ ⟨K, hK, ⟨i₁⟩⟩
+  have i₂ := ((Stacks.StacksDraft.DerivedModel.modelCompQIso (HasDerivedCategory.standard
+      (SheafOfModules.{u} (Stacks.AlgebraicGeometry.Space.ringedToposStructureRingSheaf B S hS X))) mX).app P).symm ≪≫
+    (Stacks.StacksDraft.DerivedModel.modelEquiv _ mX).functor.mapIso e'
   exact ⟨P, hP, ⟨i₂⟩⟩
 
 end PseudoCoherent
@@ -227,43 +227,43 @@ end PseudoCoherent
 
 section Models
 
-open Stacks.CategoryTheory.BaseChange MilnorPatching
+open Stacks.CategoryTheory.BaseChange _root_.Stacks.MilnorPatching
 
 /-- `Lf^*` read at arbitrary models commutes with the shifts: the comparisons of models
 (`StacksDraft.Perfect.derivedEquivalenceCommShift`) and `Lf^*`
 (`AlgebraicGeometry.Space.commShift_smallEtaleDerivedModulePullback`) do. -/
-abbrev commShift_smallEtaleDerivedModulePullbackOfModels {X Y : AlgebraicSpaces B S hS}
+abbrev _root_.Stacks.AlgebraicGeometry.Space.commShift_smallEtaleDerivedModulePullbackOfModels {X Y : Stacks.AlgebraicGeometry.AlgebraicSpaces B S hS}
     (f : X ⟶ Y)
-    (mX : HasDerivedCategory.{w} (SheafOfModules.{u} (ringedToposStructureRingSheaf B S hS X)))
-    (mY : HasDerivedCategory.{w'} (SheafOfModules.{u} (ringedToposStructureRingSheaf B S hS Y))) :
-    ((smallEtaleStdModelEquiv Y mY).inverse ⋙ smallEtaleDerivedModulePullback B S hS f ⋙
-      (smallEtaleStdModelEquiv X mX).functor).CommShift ℤ :=
-  conjCommShift (smallEtaleStdModelEquiv Y mY) (smallEtaleStdModelEquiv X mX)
-    (smallEtaleDerivedModulePullback B S hS f) (commShift_smallEtaleDerivedModulePullback B S hS f)
-    (StacksDraft.Perfect.derivedEquivalenceCommShift (HasDerivedCategory.standard
-      (SheafOfModules.{u} (ringedToposStructureRingSheaf B S hS Y))) mY)
-    (StacksDraft.Perfect.derivedEquivalenceCommShift (HasDerivedCategory.standard
-      (SheafOfModules.{u} (ringedToposStructureRingSheaf B S hS X))) mX)
+    (mX : HasDerivedCategory.{w} (SheafOfModules.{u} (Stacks.AlgebraicGeometry.Space.ringedToposStructureRingSheaf B S hS X)))
+    (mY : HasDerivedCategory.{w'} (SheafOfModules.{u} (Stacks.AlgebraicGeometry.Space.ringedToposStructureRingSheaf B S hS Y))) :
+    ((Stacks.AlgebraicGeometry.Space.smallEtaleStdModelEquiv Y mY).inverse ⋙ Stacks.AlgebraicGeometry.Space.smallEtaleDerivedModulePullback B S hS f ⋙
+      (Stacks.AlgebraicGeometry.Space.smallEtaleStdModelEquiv X mX).functor).CommShift ℤ :=
+  conjCommShift (Stacks.AlgebraicGeometry.Space.smallEtaleStdModelEquiv Y mY) (Stacks.AlgebraicGeometry.Space.smallEtaleStdModelEquiv X mX)
+    (Stacks.AlgebraicGeometry.Space.smallEtaleDerivedModulePullback B S hS f) (Stacks.AlgebraicGeometry.Space.commShift_smallEtaleDerivedModulePullback B S hS f)
+    (Stacks.StacksDraft.Perfect.derivedEquivalenceCommShift (HasDerivedCategory.standard
+      (SheafOfModules.{u} (Stacks.AlgebraicGeometry.Space.ringedToposStructureRingSheaf B S hS Y))) mY)
+    (Stacks.StacksDraft.Perfect.derivedEquivalenceCommShift (HasDerivedCategory.standard
+      (SheafOfModules.{u} (Stacks.AlgebraicGeometry.Space.ringedToposStructureRingSheaf B S hS X))) mX)
 
 /-- `Lf^*` read at arbitrary models is triangulated: the comparisons of models
 (`StacksDraft.Perfect.derivedEquivalence_isTriangulated`) and `Lf^*`
 (`AlgebraicGeometry.Space.isTriangulated_smallEtaleDerivedModulePullback`) are. -/
-theorem isTriangulated_smallEtaleDerivedModulePullbackOfModels {X Y : AlgebraicSpaces B S hS}
+theorem _root_.Stacks.AlgebraicGeometry.Space.isTriangulated_smallEtaleDerivedModulePullbackOfModels {X Y : Stacks.AlgebraicGeometry.AlgebraicSpaces B S hS}
     (f : X ⟶ Y)
-    (mX : HasDerivedCategory.{w} (SheafOfModules.{u} (ringedToposStructureRingSheaf B S hS X)))
-    (mY : HasDerivedCategory.{w'} (SheafOfModules.{u} (ringedToposStructureRingSheaf B S hS Y))) :
+    (mX : HasDerivedCategory.{w} (SheafOfModules.{u} (Stacks.AlgebraicGeometry.Space.ringedToposStructureRingSheaf B S hS X)))
+    (mY : HasDerivedCategory.{w'} (SheafOfModules.{u} (Stacks.AlgebraicGeometry.Space.ringedToposStructureRingSheaf B S hS Y))) :
     letI := mX
     letI := mY
-    letI := commShift_smallEtaleDerivedModulePullbackOfModels f mX mY
-    ((smallEtaleStdModelEquiv Y mY).inverse ⋙ smallEtaleDerivedModulePullback B S hS f ⋙
-      (smallEtaleStdModelEquiv X mX).functor).IsTriangulated :=
-  conjCommShift_isTriangulated (smallEtaleStdModelEquiv Y mY) (smallEtaleStdModelEquiv X mX)
-    (smallEtaleDerivedModulePullback B S hS f)
-    (isTriangulated_smallEtaleDerivedModulePullback B S hS f)
-    (StacksDraft.Perfect.derivedEquivalence_isTriangulated (HasDerivedCategory.standard
-      (SheafOfModules.{u} (ringedToposStructureRingSheaf B S hS Y))) mY)
-    (StacksDraft.Perfect.derivedEquivalence_isTriangulated (HasDerivedCategory.standard
-      (SheafOfModules.{u} (ringedToposStructureRingSheaf B S hS X))) mX)
+    letI := Stacks.AlgebraicGeometry.Space.commShift_smallEtaleDerivedModulePullbackOfModels f mX mY
+    ((Stacks.AlgebraicGeometry.Space.smallEtaleStdModelEquiv Y mY).inverse ⋙ Stacks.AlgebraicGeometry.Space.smallEtaleDerivedModulePullback B S hS f ⋙
+      (Stacks.AlgebraicGeometry.Space.smallEtaleStdModelEquiv X mX).functor).IsTriangulated :=
+  conjCommShift_isTriangulated (Stacks.AlgebraicGeometry.Space.smallEtaleStdModelEquiv Y mY) (Stacks.AlgebraicGeometry.Space.smallEtaleStdModelEquiv X mX)
+    (Stacks.AlgebraicGeometry.Space.smallEtaleDerivedModulePullback B S hS f)
+    (Stacks.AlgebraicGeometry.Space.isTriangulated_smallEtaleDerivedModulePullback B S hS f)
+    (Stacks.StacksDraft.Perfect.derivedEquivalence_isTriangulated (HasDerivedCategory.standard
+      (SheafOfModules.{u} (Stacks.AlgebraicGeometry.Space.ringedToposStructureRingSheaf B S hS Y))) mY)
+    (Stacks.StacksDraft.Perfect.derivedEquivalence_isTriangulated (HasDerivedCategory.standard
+      (SheafOfModules.{u} (Stacks.AlgebraicGeometry.Space.ringedToposStructureRingSheaf B S hS X))) mX)
 
 end Models
 
@@ -277,49 +277,49 @@ whose second map is the glueing map (`AlgebraicGeometry.Space.pushoutGlueingMapO
 `Lj^* M' ⟶ M` and `L(f')^* M' ⟶ K'` adjoint to the two components of the first map are
 isomorphisms. `AlgebraicGeometry.Space.DerivedPushoutGlueingIsIso` asks this of every
 pseudo-coherent triple on a pushout. -/
-def PushoutGlueingIsIsoStep {X X' Y Y' : AlgebraicSpaces B S hS} (i : X ⟶ X') (f : X ⟶ Y)
+def _root_.Stacks.AlgebraicGeometry.Space.PushoutGlueingIsIsoStep {X X' Y Y' : Stacks.AlgebraicGeometry.AlgebraicSpaces B S hS} (i : X ⟶ X') (f : X ⟶ Y)
     (f' : X' ⟶ Y') (j : Y ⟶ Y') (w : i ≫ f' = f ≫ j)
-    (mY' : HasDerivedCategory.{w₁} (SheafOfModules.{u} (ringedToposStructureRingSheaf B S hS Y')))
-    (mY : HasDerivedCategory.{w₂} (SheafOfModules.{u} (ringedToposStructureRingSheaf B S hS Y)))
-    (mX : HasDerivedCategory.{w₃} (SheafOfModules.{u} (ringedToposStructureRingSheaf B S hS X)))
-    (mX' : HasDerivedCategory.{w₄} (SheafOfModules.{u} (ringedToposStructureRingSheaf B S hS X')))
+    (mY' : HasDerivedCategory.{w₁} (SheafOfModules.{u} (Stacks.AlgebraicGeometry.Space.ringedToposStructureRingSheaf B S hS Y')))
+    (mY : HasDerivedCategory.{w₂} (SheafOfModules.{u} (Stacks.AlgebraicGeometry.Space.ringedToposStructureRingSheaf B S hS Y)))
+    (mX : HasDerivedCategory.{w₃} (SheafOfModules.{u} (Stacks.AlgebraicGeometry.Space.ringedToposStructureRingSheaf B S hS X)))
+    (mX' : HasDerivedCategory.{w₄} (SheafOfModules.{u} (Stacks.AlgebraicGeometry.Space.ringedToposStructureRingSheaf B S hS X')))
     (M : @DerivedCategory _ _ _ mY) (K' : @DerivedCategory _ _ _ mX')
-    (α : (smallEtaleDerivedModulePullbackOfModels B S hS f mX mY).obj M ≅
-      (smallEtaleDerivedModulePullbackOfModels B S hS i mX mX').obj K') : Prop :=
+    (α : (Stacks.AlgebraicGeometry.Space.smallEtaleDerivedModulePullbackOfModels B S hS f mX mY).obj M ≅
+      (Stacks.AlgebraicGeometry.Space.smallEtaleDerivedModulePullbackOfModels B S hS i mX mX').obj K') : Prop :=
   ∀ {M' : @DerivedCategory _ _ _ mY'}
-    (u : letI := mY'; M' ⟶ (smallEtaleDerivedModulePushforwardOfModels B S hS j mY mY').obj M ⊞
-      (smallEtaleDerivedModulePushforwardOfModels B S hS f' mX' mY').obj K')
-    (v : letI := mY'; (smallEtaleDerivedModulePushforwardOfModels B S hS j mY mY').obj
-      ((smallEtaleDerivedModulePushforwardOfModels B S hS f mX mY).obj
-        ((smallEtaleDerivedModulePullbackOfModels B S hS i mX mX').obj K')) ⟶ M'⟦(1 : ℤ)⟧),
+    (u : letI := mY'; M' ⟶ (Stacks.AlgebraicGeometry.Space.smallEtaleDerivedModulePushforwardOfModels B S hS j mY mY').obj M ⊞
+      (Stacks.AlgebraicGeometry.Space.smallEtaleDerivedModulePushforwardOfModels B S hS f' mX' mY').obj K')
+    (v : letI := mY'; (Stacks.AlgebraicGeometry.Space.smallEtaleDerivedModulePushforwardOfModels B S hS j mY mY').obj
+      ((Stacks.AlgebraicGeometry.Space.smallEtaleDerivedModulePushforwardOfModels B S hS f mX mY).obj
+        ((Stacks.AlgebraicGeometry.Space.smallEtaleDerivedModulePullbackOfModels B S hS i mX mX').obj K')) ⟶ M'⟦(1 : ℤ)⟧),
     (letI := mY'; Pretriangulated.Triangle.mk u
-      (pushoutGlueingMapOfModels i f f' j w mY' mY mX mX' M K' α.hom) v ∈
+      (Stacks.AlgebraicGeometry.Space.pushoutGlueingMapOfModels i f f' j w mY' mY mX mX' M K' α.hom) v ∈
         distTriang (@DerivedCategory _ _ _ mY')) →
-    IsIso (((smallEtaleDerivedModuleAdjunctionOfModels B S hS j mY mY').homEquiv _ _).symm
+    IsIso (((Stacks.AlgebraicGeometry.Space.smallEtaleDerivedModuleAdjunctionOfModels B S hS j mY mY').homEquiv _ _).symm
         (letI := mY'; u ≫ biprod.fst)) ∧
-      IsIso (((smallEtaleDerivedModuleAdjunctionOfModels B S hS f' mX' mY').homEquiv _ _).symm
+      IsIso (((Stacks.AlgebraicGeometry.Space.smallEtaleDerivedModuleAdjunctionOfModels B S hS f' mX' mY').homEquiv _ _).symm
         (letI := mY'; u ≫ biprod.snd))
 
 end Step
 
 section Cube
 
-open Stacks.CategoryTheory.BaseChange MilnorPatching
+open Stacks.CategoryTheory.BaseChange _root_.Stacks.MilnorPatching
 
-variable {Y' Y X X' W YW XW X'W : AlgebraicSpaces B S hS}
+variable {Y' Y X X' W YW XW X'W : Stacks.AlgebraicGeometry.AlgebraicSpaces B S hS}
   (i : X ⟶ X') (f : X ⟶ Y) (f' : X' ⟶ Y') (j : Y ⟶ Y') (iW : XW ⟶ X'W) (fW : XW ⟶ YW)
   (f'W : X'W ⟶ W) (jW : YW ⟶ W) (h : W ⟶ Y') (hY : YW ⟶ Y) (hX : XW ⟶ X) (hX' : X'W ⟶ X')
   (w : i ≫ f' = f ≫ j) (wW : iW ≫ f'W = fW ≫ jW) (hi : hX ≫ i = iW ≫ hX')
   (sqj : IsPullback hY jW j h) (sqf : IsPullback hX fW f hY) (sqf' : IsPullback hX' f'W f' h)
-  (hh : IsEtale B S hS h.hom)
-  (mY' : HasDerivedCategory.{w₁} (SheafOfModules.{u} (ringedToposStructureRingSheaf B S hS Y')))
-  (mY : HasDerivedCategory.{w₂} (SheafOfModules.{u} (ringedToposStructureRingSheaf B S hS Y)))
-  (mX : HasDerivedCategory.{w₃} (SheafOfModules.{u} (ringedToposStructureRingSheaf B S hS X)))
-  (mX' : HasDerivedCategory.{w₄} (SheafOfModules.{u} (ringedToposStructureRingSheaf B S hS X')))
-  (mW : HasDerivedCategory.{t₁} (SheafOfModules.{u} (ringedToposStructureRingSheaf B S hS W)))
-  (mYW : HasDerivedCategory.{t₂} (SheafOfModules.{u} (ringedToposStructureRingSheaf B S hS YW)))
-  (mXW : HasDerivedCategory.{t₃} (SheafOfModules.{u} (ringedToposStructureRingSheaf B S hS XW)))
-  (mX'W : HasDerivedCategory.{t₄} (SheafOfModules.{u} (ringedToposStructureRingSheaf B S hS X'W)))
+  (hh : Stacks.AlgebraicGeometry.Space.IsEtale B S hS h.hom)
+  (mY' : HasDerivedCategory.{w₁} (SheafOfModules.{u} (Stacks.AlgebraicGeometry.Space.ringedToposStructureRingSheaf B S hS Y')))
+  (mY : HasDerivedCategory.{w₂} (SheafOfModules.{u} (Stacks.AlgebraicGeometry.Space.ringedToposStructureRingSheaf B S hS Y)))
+  (mX : HasDerivedCategory.{w₃} (SheafOfModules.{u} (Stacks.AlgebraicGeometry.Space.ringedToposStructureRingSheaf B S hS X)))
+  (mX' : HasDerivedCategory.{w₄} (SheafOfModules.{u} (Stacks.AlgebraicGeometry.Space.ringedToposStructureRingSheaf B S hS X')))
+  (mW : HasDerivedCategory.{t₁} (SheafOfModules.{u} (Stacks.AlgebraicGeometry.Space.ringedToposStructureRingSheaf B S hS W)))
+  (mYW : HasDerivedCategory.{t₂} (SheafOfModules.{u} (Stacks.AlgebraicGeometry.Space.ringedToposStructureRingSheaf B S hS YW)))
+  (mXW : HasDerivedCategory.{t₃} (SheafOfModules.{u} (Stacks.AlgebraicGeometry.Space.ringedToposStructureRingSheaf B S hS XW)))
+  (mX'W : HasDerivedCategory.{t₄} (SheafOfModules.{u} (Stacks.AlgebraicGeometry.Space.ringedToposStructureRingSheaf B S hS X'W)))
 
 include i f f' j iW fW f'W jW h hY hX hX' w wW hi sqj sqf sqf' hh mY' mY mX mX' mW mYW mXW mX'W in
 /-- **The isomorphism step of Stacks 0DL7 is étale local, for algebraic spaces at arbitrary
@@ -330,80 +330,80 @@ glueing map of the restricted triple, then for every distinguished triangle on t
 This is `MilnorPatching.isIso_map_homEquiv_symm_of_conjBaseChange` with the cube condition
 `AlgebraicGeometry.Space.smallEtaleDerivedPullback_cube` and the canonical form of Stacks 08GE,
 `AlgebraicGeometry.Space.isIso_smallEtaleDerivedModuleBaseChangeMap`. -/
-theorem pushoutGlueingMap_isIso_restrict
+theorem _root_.Stacks.AlgebraicGeometry.Space.pushoutGlueingMap_isIso_restrict
     (M : @DerivedCategory _ _ _ mY) (K' : @DerivedCategory _ _ _ mX')
-    (α : ((smallEtaleStdModelEquiv Y mY).inverse ⋙ smallEtaleDerivedModulePullback B S hS f ⋙
-        (smallEtaleStdModelEquiv X mX).functor).obj M ≅
-      ((smallEtaleStdModelEquiv X' mX').inverse ⋙ smallEtaleDerivedModulePullback B S hS i ⋙
-        (smallEtaleStdModelEquiv X mX).functor).obj K') :
+    (α : ((Stacks.AlgebraicGeometry.Space.smallEtaleStdModelEquiv Y mY).inverse ⋙ Stacks.AlgebraicGeometry.Space.smallEtaleDerivedModulePullback B S hS f ⋙
+        (Stacks.AlgebraicGeometry.Space.smallEtaleStdModelEquiv X mX).functor).obj M ≅
+      ((Stacks.AlgebraicGeometry.Space.smallEtaleStdModelEquiv X' mX').inverse ⋙ Stacks.AlgebraicGeometry.Space.smallEtaleDerivedModulePullback B S hS i ⋙
+        (Stacks.AlgebraicGeometry.Space.smallEtaleStdModelEquiv X mX).functor).obj K') :
     letI := mY'
     letI := mW
-    type_of% (MilnorPatching.isIso_map_homEquiv_symm_of_conjBaseChange_iso
-    (smallEtaleStdModelEquiv Y' mY') (smallEtaleStdModelEquiv Y mY)
-    (smallEtaleStdModelEquiv X' mX') (smallEtaleStdModelEquiv X mX)
-    (smallEtaleStdModelEquiv W mW) (smallEtaleStdModelEquiv YW mYW)
-    (smallEtaleStdModelEquiv X'W mX'W) (smallEtaleStdModelEquiv XW mXW)
-    (smallEtaleDerivedModuleAdjunction B S hS j) (smallEtaleDerivedModuleAdjunction B S hS f')
-    (smallEtaleDerivedModuleAdjunction B S hS f) (smallEtaleDerivedModuleAdjunction B S hS i)
-    (smallEtaleDerivedModuleAdjunction B S hS jW) (smallEtaleDerivedModuleAdjunction B S hS f'W)
-    (smallEtaleDerivedModuleAdjunction B S hS fW) (smallEtaleDerivedModuleAdjunction B S hS iW)
-    (hΦs := commShift_smallEtaleDerivedModulePullbackOfModels h mW mY')
-    (hΦt := isTriangulated_smallEtaleDerivedModulePullbackOfModels h mW mY')
-    (smallEtaleDerivedModulePullbackCompIso B S hS f j)
-    (smallEtaleDerivedModulePullbackCongr B S hS w.symm)
-    (smallEtaleDerivedModulePullbackCompIso B S hS i f')
-    (smallEtaleDerivedModulePullbackCompIso B S hS fW jW)
-    (smallEtaleDerivedModulePullbackCongr B S hS wW.symm)
-    (smallEtaleDerivedModulePullbackCompIso B S hS iW f'W)
-    (smallEtaleDerivedModulePullbackCompIso B S hS jW h)
-    (smallEtaleDerivedModulePullbackSquareIso B S hS j h jW hY sqj.w)
-    (smallEtaleDerivedModulePullbackCompIso B S hS fW hY)
-    (smallEtaleDerivedModulePullbackSquareIso B S hS f hY fW hX sqf.w)
-    (smallEtaleDerivedModulePullbackCompIso B S hS f'W h)
-    (smallEtaleDerivedModulePullbackSquareIso B S hS f' h f'W hX' sqf'.w)
-    (smallEtaleDerivedModulePullbackCompIso B S hS iW hX')
-    (smallEtaleDerivedModulePullbackSquareIso B S hS i hX' iW hX hi)
-    (fun N ↦ smallEtaleDerivedPullback_cube i f f' j iW fW f'W jW h hY hX hX' w wW sqj.w sqf.w
+    type_of% (isIso_map_homEquiv_symm_of_conjBaseChange_iso
+    (Stacks.AlgebraicGeometry.Space.smallEtaleStdModelEquiv Y' mY') (Stacks.AlgebraicGeometry.Space.smallEtaleStdModelEquiv Y mY)
+    (Stacks.AlgebraicGeometry.Space.smallEtaleStdModelEquiv X' mX') (Stacks.AlgebraicGeometry.Space.smallEtaleStdModelEquiv X mX)
+    (Stacks.AlgebraicGeometry.Space.smallEtaleStdModelEquiv W mW) (Stacks.AlgebraicGeometry.Space.smallEtaleStdModelEquiv YW mYW)
+    (Stacks.AlgebraicGeometry.Space.smallEtaleStdModelEquiv X'W mX'W) (Stacks.AlgebraicGeometry.Space.smallEtaleStdModelEquiv XW mXW)
+    (Stacks.AlgebraicGeometry.Space.smallEtaleDerivedModuleAdjunction B S hS j) (Stacks.AlgebraicGeometry.Space.smallEtaleDerivedModuleAdjunction B S hS f')
+    (Stacks.AlgebraicGeometry.Space.smallEtaleDerivedModuleAdjunction B S hS f) (Stacks.AlgebraicGeometry.Space.smallEtaleDerivedModuleAdjunction B S hS i)
+    (Stacks.AlgebraicGeometry.Space.smallEtaleDerivedModuleAdjunction B S hS jW) (Stacks.AlgebraicGeometry.Space.smallEtaleDerivedModuleAdjunction B S hS f'W)
+    (Stacks.AlgebraicGeometry.Space.smallEtaleDerivedModuleAdjunction B S hS fW) (Stacks.AlgebraicGeometry.Space.smallEtaleDerivedModuleAdjunction B S hS iW)
+    (hΦs := Stacks.AlgebraicGeometry.Space.commShift_smallEtaleDerivedModulePullbackOfModels h mW mY')
+    (hΦt := Stacks.AlgebraicGeometry.Space.isTriangulated_smallEtaleDerivedModulePullbackOfModels h mW mY')
+    (Stacks.AlgebraicGeometry.Space.smallEtaleDerivedModulePullbackCompIso B S hS f j)
+    (Stacks.AlgebraicGeometry.Space.smallEtaleDerivedModulePullbackCongr B S hS w.symm)
+    (Stacks.AlgebraicGeometry.Space.smallEtaleDerivedModulePullbackCompIso B S hS i f')
+    (Stacks.AlgebraicGeometry.Space.smallEtaleDerivedModulePullbackCompIso B S hS fW jW)
+    (Stacks.AlgebraicGeometry.Space.smallEtaleDerivedModulePullbackCongr B S hS wW.symm)
+    (Stacks.AlgebraicGeometry.Space.smallEtaleDerivedModulePullbackCompIso B S hS iW f'W)
+    (Stacks.AlgebraicGeometry.Space.smallEtaleDerivedModulePullbackCompIso B S hS jW h)
+    (Stacks.AlgebraicGeometry.Space.smallEtaleDerivedModulePullbackSquareIso B S hS j h jW hY sqj.w)
+    (Stacks.AlgebraicGeometry.Space.smallEtaleDerivedModulePullbackCompIso B S hS fW hY)
+    (Stacks.AlgebraicGeometry.Space.smallEtaleDerivedModulePullbackSquareIso B S hS f hY fW hX sqf.w)
+    (Stacks.AlgebraicGeometry.Space.smallEtaleDerivedModulePullbackCompIso B S hS f'W h)
+    (Stacks.AlgebraicGeometry.Space.smallEtaleDerivedModulePullbackSquareIso B S hS f' h f'W hX' sqf'.w)
+    (Stacks.AlgebraicGeometry.Space.smallEtaleDerivedModulePullbackCompIso B S hS iW hX')
+    (Stacks.AlgebraicGeometry.Space.smallEtaleDerivedModulePullbackSquareIso B S hS i hX' iW hX hi)
+    (fun N ↦ Stacks.AlgebraicGeometry.Space.smallEtaleDerivedPullback_cube i f f' j iW fW f'W jW h hY hX hX' w wW sqj.w sqf.w
       sqf'.w hi N)
-    (isIso_smallEtaleDerivedModuleBaseChangeMap j h jW hY sqj hh)
-    (isIso_smallEtaleDerivedModuleBaseChangeMap f hY fW hX sqf
-      (isEtale_of_isPullback B S hS _ _ _ _ sqj.flip hh))
-    (isIso_smallEtaleDerivedModuleBaseChangeMap f' h f'W hX' sqf' hh)
-    M K' α (hΦ := additive_smallEtaleDerivedModulePullbackOfModels h mW mY')) :=
+    (Stacks.AlgebraicGeometry.Space.isIso_smallEtaleDerivedModuleBaseChangeMap j h jW hY sqj hh)
+    (Stacks.AlgebraicGeometry.Space.isIso_smallEtaleDerivedModuleBaseChangeMap f hY fW hX sqf
+      (Stacks.AlgebraicGeometry.Space.isEtale_of_isPullback B S hS _ _ _ _ sqj.flip hh))
+    (Stacks.AlgebraicGeometry.Space.isIso_smallEtaleDerivedModuleBaseChangeMap f' h f'W hX' sqf' hh)
+    M K' α (hΦ := Stacks.AlgebraicGeometry.Space.additive_smallEtaleDerivedModulePullbackOfModels h mW mY')) :=
   let := mY'
   let := mW
-  (MilnorPatching.isIso_map_homEquiv_symm_of_conjBaseChange_iso
-    (smallEtaleStdModelEquiv Y' mY') (smallEtaleStdModelEquiv Y mY)
-    (smallEtaleStdModelEquiv X' mX') (smallEtaleStdModelEquiv X mX)
-    (smallEtaleStdModelEquiv W mW) (smallEtaleStdModelEquiv YW mYW)
-    (smallEtaleStdModelEquiv X'W mX'W) (smallEtaleStdModelEquiv XW mXW)
-    (smallEtaleDerivedModuleAdjunction B S hS j) (smallEtaleDerivedModuleAdjunction B S hS f')
-    (smallEtaleDerivedModuleAdjunction B S hS f) (smallEtaleDerivedModuleAdjunction B S hS i)
-    (smallEtaleDerivedModuleAdjunction B S hS jW) (smallEtaleDerivedModuleAdjunction B S hS f'W)
-    (smallEtaleDerivedModuleAdjunction B S hS fW) (smallEtaleDerivedModuleAdjunction B S hS iW)
-    (hΦs := commShift_smallEtaleDerivedModulePullbackOfModels h mW mY')
-    (hΦt := isTriangulated_smallEtaleDerivedModulePullbackOfModels h mW mY')
-    (smallEtaleDerivedModulePullbackCompIso B S hS f j)
-    (smallEtaleDerivedModulePullbackCongr B S hS w.symm)
-    (smallEtaleDerivedModulePullbackCompIso B S hS i f')
-    (smallEtaleDerivedModulePullbackCompIso B S hS fW jW)
-    (smallEtaleDerivedModulePullbackCongr B S hS wW.symm)
-    (smallEtaleDerivedModulePullbackCompIso B S hS iW f'W)
-    (smallEtaleDerivedModulePullbackCompIso B S hS jW h)
-    (smallEtaleDerivedModulePullbackSquareIso B S hS j h jW hY sqj.w)
-    (smallEtaleDerivedModulePullbackCompIso B S hS fW hY)
-    (smallEtaleDerivedModulePullbackSquareIso B S hS f hY fW hX sqf.w)
-    (smallEtaleDerivedModulePullbackCompIso B S hS f'W h)
-    (smallEtaleDerivedModulePullbackSquareIso B S hS f' h f'W hX' sqf'.w)
-    (smallEtaleDerivedModulePullbackCompIso B S hS iW hX')
-    (smallEtaleDerivedModulePullbackSquareIso B S hS i hX' iW hX hi)
-    (fun N ↦ smallEtaleDerivedPullback_cube i f f' j iW fW f'W jW h hY hX hX' w wW sqj.w sqf.w
+  (isIso_map_homEquiv_symm_of_conjBaseChange_iso
+    (Stacks.AlgebraicGeometry.Space.smallEtaleStdModelEquiv Y' mY') (Stacks.AlgebraicGeometry.Space.smallEtaleStdModelEquiv Y mY)
+    (Stacks.AlgebraicGeometry.Space.smallEtaleStdModelEquiv X' mX') (Stacks.AlgebraicGeometry.Space.smallEtaleStdModelEquiv X mX)
+    (Stacks.AlgebraicGeometry.Space.smallEtaleStdModelEquiv W mW) (Stacks.AlgebraicGeometry.Space.smallEtaleStdModelEquiv YW mYW)
+    (Stacks.AlgebraicGeometry.Space.smallEtaleStdModelEquiv X'W mX'W) (Stacks.AlgebraicGeometry.Space.smallEtaleStdModelEquiv XW mXW)
+    (Stacks.AlgebraicGeometry.Space.smallEtaleDerivedModuleAdjunction B S hS j) (Stacks.AlgebraicGeometry.Space.smallEtaleDerivedModuleAdjunction B S hS f')
+    (Stacks.AlgebraicGeometry.Space.smallEtaleDerivedModuleAdjunction B S hS f) (Stacks.AlgebraicGeometry.Space.smallEtaleDerivedModuleAdjunction B S hS i)
+    (Stacks.AlgebraicGeometry.Space.smallEtaleDerivedModuleAdjunction B S hS jW) (Stacks.AlgebraicGeometry.Space.smallEtaleDerivedModuleAdjunction B S hS f'W)
+    (Stacks.AlgebraicGeometry.Space.smallEtaleDerivedModuleAdjunction B S hS fW) (Stacks.AlgebraicGeometry.Space.smallEtaleDerivedModuleAdjunction B S hS iW)
+    (hΦs := Stacks.AlgebraicGeometry.Space.commShift_smallEtaleDerivedModulePullbackOfModels h mW mY')
+    (hΦt := Stacks.AlgebraicGeometry.Space.isTriangulated_smallEtaleDerivedModulePullbackOfModels h mW mY')
+    (Stacks.AlgebraicGeometry.Space.smallEtaleDerivedModulePullbackCompIso B S hS f j)
+    (Stacks.AlgebraicGeometry.Space.smallEtaleDerivedModulePullbackCongr B S hS w.symm)
+    (Stacks.AlgebraicGeometry.Space.smallEtaleDerivedModulePullbackCompIso B S hS i f')
+    (Stacks.AlgebraicGeometry.Space.smallEtaleDerivedModulePullbackCompIso B S hS fW jW)
+    (Stacks.AlgebraicGeometry.Space.smallEtaleDerivedModulePullbackCongr B S hS wW.symm)
+    (Stacks.AlgebraicGeometry.Space.smallEtaleDerivedModulePullbackCompIso B S hS iW f'W)
+    (Stacks.AlgebraicGeometry.Space.smallEtaleDerivedModulePullbackCompIso B S hS jW h)
+    (Stacks.AlgebraicGeometry.Space.smallEtaleDerivedModulePullbackSquareIso B S hS j h jW hY sqj.w)
+    (Stacks.AlgebraicGeometry.Space.smallEtaleDerivedModulePullbackCompIso B S hS fW hY)
+    (Stacks.AlgebraicGeometry.Space.smallEtaleDerivedModulePullbackSquareIso B S hS f hY fW hX sqf.w)
+    (Stacks.AlgebraicGeometry.Space.smallEtaleDerivedModulePullbackCompIso B S hS f'W h)
+    (Stacks.AlgebraicGeometry.Space.smallEtaleDerivedModulePullbackSquareIso B S hS f' h f'W hX' sqf'.w)
+    (Stacks.AlgebraicGeometry.Space.smallEtaleDerivedModulePullbackCompIso B S hS iW hX')
+    (Stacks.AlgebraicGeometry.Space.smallEtaleDerivedModulePullbackSquareIso B S hS i hX' iW hX hi)
+    (fun N ↦ Stacks.AlgebraicGeometry.Space.smallEtaleDerivedPullback_cube i f f' j iW fW f'W jW h hY hX hX' w wW sqj.w sqf.w
       sqf'.w hi N)
-    (isIso_smallEtaleDerivedModuleBaseChangeMap j h jW hY sqj hh)
-    (isIso_smallEtaleDerivedModuleBaseChangeMap f hY fW hX sqf
-      (isEtale_of_isPullback B S hS _ _ _ _ sqj.flip hh))
-    (isIso_smallEtaleDerivedModuleBaseChangeMap f' h f'W hX' sqf' hh)
-    M K' α (hΦ := additive_smallEtaleDerivedModulePullbackOfModels h mW mY'))
+    (Stacks.AlgebraicGeometry.Space.isIso_smallEtaleDerivedModuleBaseChangeMap j h jW hY sqj hh)
+    (Stacks.AlgebraicGeometry.Space.isIso_smallEtaleDerivedModuleBaseChangeMap f hY fW hX sqf
+      (Stacks.AlgebraicGeometry.Space.isEtale_of_isPullback B S hS _ _ _ _ sqj.flip hh))
+    (Stacks.AlgebraicGeometry.Space.isIso_smallEtaleDerivedModuleBaseChangeMap f' h f'W hX' sqf' hh)
+    M K' α (hΦ := Stacks.AlgebraicGeometry.Space.additive_smallEtaleDerivedModulePullbackOfModels h mW mY'))
 
 include i f f' j iW fW f'W jW h hY hX hX' w wW hi sqj sqf sqf' hh mY' mY mX mX' mW mYW mXW mX'W in
 /-- **The isomorphism step of Stacks 0DL7 is étale local**, in the shape of
@@ -412,33 +412,33 @@ base-changed square for the restrictions of `M` and `K'` and every isomorphism `
 inverse images, then for every distinguished triangle on the glueing map of `(M, K', α)` the maps
 `Lj^* M' ⟶ M` and `L(f')^* M' ⟶ K'` become isomorphisms after restriction along `YW ⟶ Y` and
 `X'W ⟶ X'`. -/
-theorem isIso_restrict_of_pushoutGlueingIsIsoStep
+theorem _root_.Stacks.AlgebraicGeometry.Space.isIso_restrict_of_pushoutGlueingIsIsoStep
     (M : @DerivedCategory _ _ _ mY) (K' : @DerivedCategory _ _ _ mX')
-    (α : (smallEtaleDerivedModulePullbackOfModels B S hS f mX mY).obj M ≅
-      (smallEtaleDerivedModulePullbackOfModels B S hS i mX mX').obj K')
-    (hA : ∀ αW : (smallEtaleDerivedModulePullbackOfModels B S hS fW mXW mYW).obj
-        ((smallEtaleDerivedModulePullbackOfModels B S hS hY mYW mY).obj M) ≅
-        (smallEtaleDerivedModulePullbackOfModels B S hS iW mXW mX'W).obj
-          ((smallEtaleDerivedModulePullbackOfModels B S hS hX' mX'W mX').obj K'),
-      PushoutGlueingIsIsoStep B S hS iW fW f'W jW wW mW mYW mXW mX'W
-        ((smallEtaleDerivedModulePullbackOfModels B S hS hY mYW mY).obj M)
-        ((smallEtaleDerivedModulePullbackOfModels B S hS hX' mX'W mX').obj K') αW)
+    (α : (Stacks.AlgebraicGeometry.Space.smallEtaleDerivedModulePullbackOfModels B S hS f mX mY).obj M ≅
+      (Stacks.AlgebraicGeometry.Space.smallEtaleDerivedModulePullbackOfModels B S hS i mX mX').obj K')
+    (hA : ∀ αW : (Stacks.AlgebraicGeometry.Space.smallEtaleDerivedModulePullbackOfModels B S hS fW mXW mYW).obj
+        ((Stacks.AlgebraicGeometry.Space.smallEtaleDerivedModulePullbackOfModels B S hS hY mYW mY).obj M) ≅
+        (Stacks.AlgebraicGeometry.Space.smallEtaleDerivedModulePullbackOfModels B S hS iW mXW mX'W).obj
+          ((Stacks.AlgebraicGeometry.Space.smallEtaleDerivedModulePullbackOfModels B S hS hX' mX'W mX').obj K'),
+      Stacks.AlgebraicGeometry.Space.PushoutGlueingIsIsoStep B S hS iW fW f'W jW wW mW mYW mXW mX'W
+        ((Stacks.AlgebraicGeometry.Space.smallEtaleDerivedModulePullbackOfModels B S hS hY mYW mY).obj M)
+        ((Stacks.AlgebraicGeometry.Space.smallEtaleDerivedModulePullbackOfModels B S hS hX' mX'W mX').obj K') αW)
     {M' : @DerivedCategory _ _ _ mY'}
-    (u : letI := mY'; M' ⟶ (smallEtaleDerivedModulePushforwardOfModels B S hS j mY mY').obj M ⊞
-      (smallEtaleDerivedModulePushforwardOfModels B S hS f' mX' mY').obj K')
-    (v : letI := mY'; (smallEtaleDerivedModulePushforwardOfModels B S hS j mY mY').obj
-      ((smallEtaleDerivedModulePushforwardOfModels B S hS f mX mY).obj
-        ((smallEtaleDerivedModulePullbackOfModels B S hS i mX mX').obj K')) ⟶ M'⟦(1 : ℤ)⟧)
+    (u : letI := mY'; M' ⟶ (Stacks.AlgebraicGeometry.Space.smallEtaleDerivedModulePushforwardOfModels B S hS j mY mY').obj M ⊞
+      (Stacks.AlgebraicGeometry.Space.smallEtaleDerivedModulePushforwardOfModels B S hS f' mX' mY').obj K')
+    (v : letI := mY'; (Stacks.AlgebraicGeometry.Space.smallEtaleDerivedModulePushforwardOfModels B S hS j mY mY').obj
+      ((Stacks.AlgebraicGeometry.Space.smallEtaleDerivedModulePushforwardOfModels B S hS f mX mY).obj
+        ((Stacks.AlgebraicGeometry.Space.smallEtaleDerivedModulePullbackOfModels B S hS i mX mX').obj K')) ⟶ M'⟦(1 : ℤ)⟧)
     (hT : letI := mY'; Pretriangulated.Triangle.mk u
-      (pushoutGlueingMapOfModels i f f' j w mY' mY mX mX' M K' α.hom) v ∈
+      (Stacks.AlgebraicGeometry.Space.pushoutGlueingMapOfModels i f f' j w mY' mY mX mX' M K' α.hom) v ∈
         distTriang (@DerivedCategory _ _ _ mY')) :
-    IsIso ((smallEtaleDerivedModulePullbackOfModels B S hS hY mYW mY).map
-        (((smallEtaleDerivedModuleAdjunctionOfModels B S hS j mY mY').homEquiv _ _).symm
+    IsIso ((Stacks.AlgebraicGeometry.Space.smallEtaleDerivedModulePullbackOfModels B S hS hY mYW mY).map
+        (((Stacks.AlgebraicGeometry.Space.smallEtaleDerivedModuleAdjunctionOfModels B S hS j mY mY').homEquiv _ _).symm
           (letI := mY'; u ≫ biprod.fst))) ∧
-      IsIso ((smallEtaleDerivedModulePullbackOfModels B S hS hX' mX'W mX').map
-        (((smallEtaleDerivedModuleAdjunctionOfModels B S hS f' mX' mY').homEquiv _ _).symm
+      IsIso ((Stacks.AlgebraicGeometry.Space.smallEtaleDerivedModulePullbackOfModels B S hS hX' mX'W mX').map
+        (((Stacks.AlgebraicGeometry.Space.smallEtaleDerivedModuleAdjunctionOfModels B S hS f' mX' mY').homEquiv _ _).symm
           (letI := mY'; u ≫ biprod.snd))) :=
-  pushoutGlueingMap_isIso_restrict i f f' j iW fW f'W jW h hY hX hX' w wW hi sqj sqf sqf' hh mY'
+  Stacks.AlgebraicGeometry.Space.pushoutGlueingMap_isIso_restrict i f f' j iW fW f'W jW h hY hX hX' w wW hi sqj sqf sqf' hh mY'
     mY mX mX' mW mYW mXW mX'W M K' α (fun αW _ uW vW hW ↦ hA αW uW vW hW) u v hT
 
 end Cube
@@ -454,54 +454,54 @@ isomorphism step (`AlgebraicGeometry.Space.PushoutGlueingIsIsoStep`) holds for t
 the square along `W ⟶ Y'` (`AlgebraicGeometry.Space.chartCubeI`), at any models and for every
 `α : LfW^* M ≅ LiW^* K'`. This is the affine case of the proof of Stacks 0DL7, where the source
 passes to rings. It is a statement, not a theorem. -/
-def DerivedPushoutGlueingIsIsoOnAffineChart : Prop :=
-  ∀ {X X' Y : AlgebraicSpaces B S hS} (i : X ⟶ X') (f : X ⟶ Y),
-    IsThickeningHom B S hS i → IsAffineHom B S hS f.hom → ∀ [HasPushout i f]
-    (W : SmallEtale B S hS (pushout i f).obj), IsAffineChart B S hS (pushout i f).obj W →
-    IsAffineHom B S hS
-      (pullback.snd (pushout.inl i f) (chartToSpace B S hS (pushout i f) W)).hom →
+def _root_.Stacks.AlgebraicGeometry.Space.DerivedPushoutGlueingIsIsoOnAffineChart : Prop :=
+  ∀ {X X' Y : Stacks.AlgebraicGeometry.AlgebraicSpaces B S hS} (i : X ⟶ X') (f : X ⟶ Y),
+    Stacks.AlgebraicGeometry.Space.IsThickeningHom B S hS i → Stacks.AlgebraicGeometry.Space.IsAffineHom B S hS f.hom → ∀ [HasPushout i f]
+    (W : Stacks.AlgebraicGeometry.Space.SmallEtale B S hS (pushout i f).obj), Stacks.AlgebraicGeometry.Space.IsAffineChart B S hS (pushout i f).obj W →
+    Stacks.AlgebraicGeometry.Space.IsAffineHom B S hS
+      (pullback.snd (pushout.inl i f) (Stacks.AlgebraicGeometry.Space.chartToSpace B S hS (pushout i f) W)).hom →
     ∀ (mW : HasDerivedCategory.{t₁} (SheafOfModules.{u}
-        (ringedToposStructureRingSheaf B S hS (chartSpace B S hS (pushout i f) W))))
-      (mYW : HasDerivedCategory.{t₂} (SheafOfModules.{u} (ringedToposStructureRingSheaf B S hS
-        (pullback (pushout.inr i f) (chartToSpace B S hS (pushout i f) W)))))
-      (mXW : HasDerivedCategory.{t₃} (SheafOfModules.{u} (ringedToposStructureRingSheaf B S hS
-        (chartCubeX f (pushout.inr i f) (chartToSpace B S hS (pushout i f) W)))))
-      (mX'W : HasDerivedCategory.{t₄} (SheafOfModules.{u} (ringedToposStructureRingSheaf B S hS
-        (pullback (pushout.inl i f) (chartToSpace B S hS (pushout i f) W)))))
+        (Stacks.AlgebraicGeometry.Space.ringedToposStructureRingSheaf B S hS (Stacks.AlgebraicGeometry.Space.chartSpace B S hS (pushout i f) W))))
+      (mYW : HasDerivedCategory.{t₂} (SheafOfModules.{u} (Stacks.AlgebraicGeometry.Space.ringedToposStructureRingSheaf B S hS
+        (pullback (pushout.inr i f) (Stacks.AlgebraicGeometry.Space.chartToSpace B S hS (pushout i f) W)))))
+      (mXW : HasDerivedCategory.{t₃} (SheafOfModules.{u} (Stacks.AlgebraicGeometry.Space.ringedToposStructureRingSheaf B S hS
+        (Stacks.AlgebraicGeometry.Space.chartCubeX f (pushout.inr i f) (Stacks.AlgebraicGeometry.Space.chartToSpace B S hS (pushout i f) W)))))
+      (mX'W : HasDerivedCategory.{t₄} (SheafOfModules.{u} (Stacks.AlgebraicGeometry.Space.ringedToposStructureRingSheaf B S hS
+        (pullback (pushout.inl i f) (Stacks.AlgebraicGeometry.Space.chartToSpace B S hS (pushout i f) W)))))
       (M : @DerivedCategory _ _ _ mYW) (K' : @DerivedCategory _ _ _ mX'W),
       (letI : HasDerivedCategory.{t₂} (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf
-          (smallEtaleRingedSite B S hS
-            (pullback (pushout.inr i f) (chartToSpace B S hS (pushout i f) W)).obj
-            (pullback (pushout.inr i f) (chartToSpace B S hS (pushout i f) W)).property).O)) := mYW;
-        (smallEtaleRingedSite B S hS
-          (pullback (pushout.inr i f) (chartToSpace B S hS (pushout i f) W)).obj
+          (Stacks.AlgebraicGeometry.Space.smallEtaleRingedSite B S hS
+            (pullback (pushout.inr i f) (Stacks.AlgebraicGeometry.Space.chartToSpace B S hS (pushout i f) W)).obj
+            (pullback (pushout.inr i f) (Stacks.AlgebraicGeometry.Space.chartToSpace B S hS (pushout i f) W)).property).O)) := mYW;
+        (Stacks.AlgebraicGeometry.Space.smallEtaleRingedSite B S hS
+          (pullback (pushout.inr i f) (Stacks.AlgebraicGeometry.Space.chartToSpace B S hS (pushout i f) W)).obj
           (pullback (pushout.inr i f)
-              (chartToSpace B S hS (pushout i f) W)).property).IsPseudoCoherent
+              (Stacks.AlgebraicGeometry.Space.chartToSpace B S hS (pushout i f) W)).property).IsPseudoCoherent
             M) →
       (letI : HasDerivedCategory.{t₄} (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf
-          (smallEtaleRingedSite B S hS
-            (pullback (pushout.inl i f) (chartToSpace B S hS (pushout i f) W)).obj
+          (Stacks.AlgebraicGeometry.Space.smallEtaleRingedSite B S hS
+            (pullback (pushout.inl i f) (Stacks.AlgebraicGeometry.Space.chartToSpace B S hS (pushout i f) W)).obj
             (pullback (pushout.inl i f)
-                (chartToSpace B S hS (pushout i f) W)).property).O)) := mX'W;
-        (smallEtaleRingedSite B S hS
-          (pullback (pushout.inl i f) (chartToSpace B S hS (pushout i f) W)).obj
+                (Stacks.AlgebraicGeometry.Space.chartToSpace B S hS (pushout i f) W)).property).O)) := mX'W;
+        (Stacks.AlgebraicGeometry.Space.smallEtaleRingedSite B S hS
+          (pullback (pushout.inl i f) (Stacks.AlgebraicGeometry.Space.chartToSpace B S hS (pushout i f) W)).obj
           (pullback (pushout.inl i f)
-              (chartToSpace B S hS (pushout i f) W)).property).IsPseudoCoherent
+              (Stacks.AlgebraicGeometry.Space.chartToSpace B S hS (pushout i f) W)).property).IsPseudoCoherent
             K') →
-      ∀ α : (smallEtaleDerivedModulePullbackOfModels B S hS
-          (pullback.snd f (pullback.fst (pushout.inr i f) (chartToSpace B S hS (pushout i f) W)))
+      ∀ α : (Stacks.AlgebraicGeometry.Space.smallEtaleDerivedModulePullbackOfModels B S hS
+          (pullback.snd f (pullback.fst (pushout.inr i f) (Stacks.AlgebraicGeometry.Space.chartToSpace B S hS (pushout i f) W)))
           mXW mYW).obj M ≅
-        (smallEtaleDerivedModulePullbackOfModels B S hS
-          (chartCubeI i f (pushout.inl i f) (pushout.inr i f) pushout.condition
-            (chartToSpace B S hS (pushout i f) W)) mXW mX'W).obj K',
-      PushoutGlueingIsIsoStep B S hS
-        (chartCubeI i f (pushout.inl i f) (pushout.inr i f) pushout.condition
-          (chartToSpace B S hS (pushout i f) W))
-        (pullback.snd f (pullback.fst (pushout.inr i f) (chartToSpace B S hS (pushout i f) W)))
-        (pullback.snd (pushout.inl i f) (chartToSpace B S hS (pushout i f) W))
-        (pullback.snd (pushout.inr i f) (chartToSpace B S hS (pushout i f) W))
-        (chartCubeI_snd i f (pushout.inl i f) (pushout.inr i f) pushout.condition
-          (chartToSpace B S hS (pushout i f) W)) mW mYW mXW mX'W M K' α
+        (Stacks.AlgebraicGeometry.Space.smallEtaleDerivedModulePullbackOfModels B S hS
+          (Stacks.AlgebraicGeometry.Space.chartCubeI i f (pushout.inl i f) (pushout.inr i f) pushout.condition
+            (Stacks.AlgebraicGeometry.Space.chartToSpace B S hS (pushout i f) W)) mXW mX'W).obj K',
+      Stacks.AlgebraicGeometry.Space.PushoutGlueingIsIsoStep B S hS
+        (Stacks.AlgebraicGeometry.Space.chartCubeI i f (pushout.inl i f) (pushout.inr i f) pushout.condition
+          (Stacks.AlgebraicGeometry.Space.chartToSpace B S hS (pushout i f) W))
+        (pullback.snd f (pullback.fst (pushout.inr i f) (Stacks.AlgebraicGeometry.Space.chartToSpace B S hS (pushout i f) W)))
+        (pullback.snd (pushout.inl i f) (Stacks.AlgebraicGeometry.Space.chartToSpace B S hS (pushout i f) W))
+        (pullback.snd (pushout.inr i f) (Stacks.AlgebraicGeometry.Space.chartToSpace B S hS (pushout i f) W))
+        (Stacks.AlgebraicGeometry.Space.chartCubeI_snd i f (pushout.inl i f) (pushout.inr i f) pushout.condition
+          (Stacks.AlgebraicGeometry.Space.chartToSpace B S hS (pushout i f) W)) mW mYW mXW mX'W M K' α
 
 /-- **The isomorphism step of Stacks 0DL7 from its affine case.** The isomorphism step
 `AlgebraicGeometry.Space.DerivedPushoutGlueingIsIso` follows from its case on the affine étale
@@ -515,43 +515,43 @@ restriction carries the glueing map to the glueing map of the restricted triple
 (`AlgebraicGeometry.Space.isIso_restrict_of_pushoutGlueingIsIsoStep`), whose terms stay
 pseudo-coherent
 (`AlgebraicGeometry.Space.isPseudoCoherent_smallEtaleDerivedModulePullbackOfModels`). -/
-theorem derivedPushoutGlueingIsIso_of_onAffineChart
-    (hA : DerivedPushoutGlueingIsIsoOnAffineChart.{u + 1, u + 1, u + 1, u + 1, u} B S hS)
-    (hinl : ∀ {X X' Y : AlgebraicSpaces B S hS} (i : X ⟶ X') (f : X ⟶ Y),
-      IsThickeningHom B S hS i → IsAffineHom B S hS f.hom → ∀ [HasPushout i f],
-        IsAffineHom B S hS (pushout.inl i f).hom) :
-    DerivedPushoutGlueingIsIso.{w₁, w₂, w₃, w₄, u} B S hS := by
+theorem _root_.Stacks.AlgebraicGeometry.Space.derivedPushoutGlueingIsIso_of_onAffineChart
+    (hA : Stacks.AlgebraicGeometry.Space.DerivedPushoutGlueingIsIsoOnAffineChart.{u + 1, u + 1, u + 1, u + 1, u} B S hS)
+    (hinl : ∀ {X X' Y : Stacks.AlgebraicGeometry.AlgebraicSpaces B S hS} (i : X ⟶ X') (f : X ⟶ Y),
+      Stacks.AlgebraicGeometry.Space.IsThickeningHom B S hS i → Stacks.AlgebraicGeometry.Space.IsAffineHom B S hS f.hom → ∀ [HasPushout i f],
+        Stacks.AlgebraicGeometry.Space.IsAffineHom B S hS (pushout.inl i f).hom) :
+    Stacks.AlgebraicGeometry.Space.DerivedPushoutGlueingIsIso.{w₁, w₂, w₃, w₄, u} B S hS := by
   intro X X' Y i f hi hf _ hY' hY hX hX' M K' hM hK' α M' u v hT
-  have key : ∀ W : SmallEtale B S hS (pushout i f).obj, IsAffineChart B S hS (pushout i f).obj W →
-      _ := fun W hW ↦ isIso_restrict_of_pushoutGlueingIsIsoStep i f (pushout.inl i f)
+  have key : ∀ W : Stacks.AlgebraicGeometry.Space.SmallEtale B S hS (pushout i f).obj, Stacks.AlgebraicGeometry.Space.IsAffineChart B S hS (pushout i f).obj W →
+      _ := fun W hW ↦ Stacks.AlgebraicGeometry.Space.isIso_restrict_of_pushoutGlueingIsIsoStep i f (pushout.inl i f)
     (pushout.inr i f)
-    (chartCubeI i f (pushout.inl i f) (pushout.inr i f) pushout.condition
-      (chartToSpace B S hS (pushout i f) W))
-    (pullback.snd f (pullback.fst (pushout.inr i f) (chartToSpace B S hS (pushout i f) W)))
-    (pullback.snd (pushout.inl i f) (chartToSpace B S hS (pushout i f) W))
-    (pullback.snd (pushout.inr i f) (chartToSpace B S hS (pushout i f) W))
-    (chartToSpace B S hS (pushout i f) W)
-    (pullback.fst (pushout.inr i f) (chartToSpace B S hS (pushout i f) W))
-    (pullback.fst f (pullback.fst (pushout.inr i f) (chartToSpace B S hS (pushout i f) W)))
-    (pullback.fst (pushout.inl i f) (chartToSpace B S hS (pushout i f) W))
+    (Stacks.AlgebraicGeometry.Space.chartCubeI i f (pushout.inl i f) (pushout.inr i f) pushout.condition
+      (Stacks.AlgebraicGeometry.Space.chartToSpace B S hS (pushout i f) W))
+    (pullback.snd f (pullback.fst (pushout.inr i f) (Stacks.AlgebraicGeometry.Space.chartToSpace B S hS (pushout i f) W)))
+    (pullback.snd (pushout.inl i f) (Stacks.AlgebraicGeometry.Space.chartToSpace B S hS (pushout i f) W))
+    (pullback.snd (pushout.inr i f) (Stacks.AlgebraicGeometry.Space.chartToSpace B S hS (pushout i f) W))
+    (Stacks.AlgebraicGeometry.Space.chartToSpace B S hS (pushout i f) W)
+    (pullback.fst (pushout.inr i f) (Stacks.AlgebraicGeometry.Space.chartToSpace B S hS (pushout i f) W))
+    (pullback.fst f (pullback.fst (pushout.inr i f) (Stacks.AlgebraicGeometry.Space.chartToSpace B S hS (pushout i f) W)))
+    (pullback.fst (pushout.inl i f) (Stacks.AlgebraicGeometry.Space.chartToSpace B S hS (pushout i f) W))
     pushout.condition
-    (chartCubeI_snd i f (pushout.inl i f) (pushout.inr i f) pushout.condition
-      (chartToSpace B S hS (pushout i f) W))
-    (chartCubeI_fst i f (pushout.inl i f) (pushout.inr i f) pushout.condition
-      (chartToSpace B S hS (pushout i f) W))
+    (Stacks.AlgebraicGeometry.Space.chartCubeI_snd i f (pushout.inl i f) (pushout.inr i f) pushout.condition
+      (Stacks.AlgebraicGeometry.Space.chartToSpace B S hS (pushout i f) W))
+    (Stacks.AlgebraicGeometry.Space.chartCubeI_fst i f (pushout.inl i f) (pushout.inr i f) pushout.condition
+      (Stacks.AlgebraicGeometry.Space.chartToSpace B S hS (pushout i f) W))
     (IsPullback.of_hasPullback _ _) (IsPullback.of_hasPullback _ _)
-    (IsPullback.of_hasPullback _ _) (isEtale_chartToSpace B S hS _ W) hY' hY hX hX'
+    (IsPullback.of_hasPullback _ _) (Stacks.AlgebraicGeometry.Space.isEtale_chartToSpace B S hS _ W) hY' hY hX hX'
     (HasDerivedCategory.standard _) (HasDerivedCategory.standard _)
     (HasDerivedCategory.standard _) (HasDerivedCategory.standard _) M K' α
     (fun αW ↦ hA i f hi hf W hW
-      (isAffineHom_of_isPullback
-        (AlgebraicSpaces.isPullback_hom B S hS (IsPullback.of_hasPullback _ _)) (hinl i f hi hf))
+      (Stacks.AlgebraicGeometry.Space.isAffineHom_of_isPullback
+        (Stacks.AlgebraicGeometry.AlgebraicSpaces.isPullback_hom B S hS (IsPullback.of_hasPullback _ _)) (hinl i f hi hf))
       _ _ _ _ _ _
-      (isPseudoCoherent_smallEtaleDerivedModulePullbackOfModels _ _ hY M hM)
-      (isPseudoCoherent_smallEtaleDerivedModulePullbackOfModels _ _ hX' K' hK') αW) u v hT
-  exact ⟨isIso_of_forall_isIso_smallEtaleDerivedModulePullbackOfModels_pullbackFst
+      (Stacks.AlgebraicGeometry.Space.isPseudoCoherent_smallEtaleDerivedModulePullbackOfModels _ _ hY M hM)
+      (Stacks.AlgebraicGeometry.Space.isPseudoCoherent_smallEtaleDerivedModulePullbackOfModels _ _ hX' K' hK') αW) u v hT
+  exact ⟨Stacks.AlgebraicGeometry.Space.isIso_of_forall_isIso_smallEtaleDerivedModulePullbackOfModels_pullbackFst
       (pushout.inr i f) hY (fun _ ↦ HasDerivedCategory.standard _) _ fun W hW ↦ (key W hW).1,
-    isIso_of_forall_isIso_smallEtaleDerivedModulePullbackOfModels_pullbackFst
+    Stacks.AlgebraicGeometry.Space.isIso_of_forall_isIso_smallEtaleDerivedModulePullbackOfModels_pullbackFst
       (pushout.inl i f) hX' (fun _ ↦ HasDerivedCategory.standard _) _ fun W hW ↦ (key W hW).2⟩
 
 /-- **Stacks 0DL7 from its affine case.** The essential image statement
@@ -559,14 +559,14 @@ theorem derivedPushoutGlueingIsIso_of_onAffineChart
 affine étale charts of the pushout
 (`AlgebraicGeometry.Space.DerivedPushoutGlueingIsIsoOnAffineChart`) and the affineness of
 `X' ⟶ Y'`. -/
-theorem derivedPushoutEssentialImage_of_onAffineChart
-    (hA : DerivedPushoutGlueingIsIsoOnAffineChart.{u + 1, u + 1, u + 1, u + 1, u} B S hS)
-    (hinl : ∀ {X X' Y : AlgebraicSpaces B S hS} (i : X ⟶ X') (f : X ⟶ Y),
-      IsThickeningHom B S hS i → IsAffineHom B S hS f.hom → ∀ [HasPushout i f],
-        IsAffineHom B S hS (pushout.inl i f).hom) :
-    DerivedPushoutEssentialImage.{w₁, w₂, w₃, w₄, u} B S hS :=
-  derivedPushoutEssentialImage_of_derivedPushoutGlueingIsIso B S hS
-    (derivedPushoutGlueingIsIso_of_onAffineChart hA hinl)
+theorem _root_.Stacks.AlgebraicGeometry.Space.derivedPushoutEssentialImage_of_onAffineChart
+    (hA : Stacks.AlgebraicGeometry.Space.DerivedPushoutGlueingIsIsoOnAffineChart.{u + 1, u + 1, u + 1, u + 1, u} B S hS)
+    (hinl : ∀ {X X' Y : Stacks.AlgebraicGeometry.AlgebraicSpaces B S hS} (i : X ⟶ X') (f : X ⟶ Y),
+      Stacks.AlgebraicGeometry.Space.IsThickeningHom B S hS i → Stacks.AlgebraicGeometry.Space.IsAffineHom B S hS f.hom → ∀ [HasPushout i f],
+        Stacks.AlgebraicGeometry.Space.IsAffineHom B S hS (pushout.inl i f).hom) :
+    Stacks.AlgebraicGeometry.Space.DerivedPushoutEssentialImage.{w₁, w₂, w₃, w₄, u} B S hS :=
+  Stacks.AlgebraicGeometry.Space.derivedPushoutEssentialImage_of_derivedPushoutGlueingIsIso B S hS
+    (Stacks.AlgebraicGeometry.Space.derivedPushoutGlueingIsIso_of_onAffineChart hA hinl)
 
 end Reduction
 

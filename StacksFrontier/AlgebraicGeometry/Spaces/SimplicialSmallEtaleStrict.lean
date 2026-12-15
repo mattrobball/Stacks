@@ -29,15 +29,17 @@ surjective, `V/X_n` being realized by `(n, V, 𝟙)`, so it is an equivalence wi
   transition functors compose on the nose.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory Opposite CategoryTheory.Limits
+open _root_.CategoryTheory Opposite _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space.SimplicialSpacesEtaleSite
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
   (X : SimplicialObject (AlgebraicSpaces B S hS))
 
 /-- An object of the strict degree-`n` component of `X_{spaces,étale}`: a simplicial degree `k`,
@@ -130,8 +132,8 @@ def StrictObj.transition {m n : SimplexCategory} (φ : m ⟶ n) (x : StrictObj X
 `X(ψ ≫ φ)` and along `X(ψ)` then `X(φ)`. -/
 def StrictObj.realizeCompHom {k m n : SimplexCategory} (V : SpacesEtale B S hS (X.obj (op k)))
     (ψ : k ⟶ m) (φ : m ⟶ n) :
-    pullback V.obj.hom (X.map (ψ ≫ φ).op) ⟶
-      pullback (pullback.snd V.obj.hom (X.map ψ.op)) (X.map φ.op) :=
+    Limits.pullback V.obj.hom (X.map (ψ ≫ φ).op) ⟶
+      Limits.pullback (pullback.snd V.obj.hom (X.map ψ.op)) (X.map φ.op) :=
   pullback.lift (pullback.lift (pullback.fst _ _) (pullback.snd _ _ ≫ X.map φ.op) (by
       rw [pullback.condition, op_comp, X.map_comp, Category.assoc]))
     (pullback.snd _ _) (pullback.lift_snd _ _ _)
@@ -170,14 +172,14 @@ theorem StrictObj.realizeCompHom_comp_fst {k l m n : SimplexCategory}
 /-- The comparison `V ×_{X_k} X_n ⟶ (V ×_{X_k} X_m) ×_{X_m} X_n` underlying
 `StrictObj.transitionRealizeIso`. -/
 abbrev StrictObj.transitionRealizeHom {m n : SimplexCategory} (φ : m ⟶ n) (x : StrictObj X m) :
-    pullback x.obj.obj.hom (X.map (x.simplex ≫ φ).op) ⟶
-      pullback (pullback.snd x.obj.obj.hom (X.map x.simplex.op)) (X.map φ.op) :=
+    Limits.pullback x.obj.obj.hom (X.map (x.simplex ≫ φ).op) ⟶
+      Limits.pullback (pullback.snd x.obj.obj.hom (X.map x.simplex.op)) (X.map φ.op) :=
   StrictObj.realizeCompHom x.obj x.simplex φ
 
 /-- The inverse comparison `(V ×_{X_k} X_m) ×_{X_m} X_n ⟶ V ×_{X_k} X_n`. -/
 def StrictObj.transitionRealizeInv {m n : SimplexCategory} (φ : m ⟶ n) (x : StrictObj X m) :
-    pullback (pullback.snd x.obj.obj.hom (X.map x.simplex.op)) (X.map φ.op) ⟶
-      pullback x.obj.obj.hom (X.map (x.simplex ≫ φ).op) :=
+    Limits.pullback (pullback.snd x.obj.obj.hom (X.map x.simplex.op)) (X.map φ.op) ⟶
+      Limits.pullback x.obj.obj.hom (X.map (x.simplex ≫ φ).op) :=
   pullback.lift (pullback.fst _ _ ≫ pullback.fst _ _) (pullback.snd _ _) (by
     rw [Category.assoc, pullback.condition, ← Category.assoc, pullback.condition,
       Category.assoc, op_comp, X.map_comp])
@@ -327,7 +329,7 @@ identity. -/
 theorem StrictObj.transitionRealizeHom_id_fst {n : SimplexCategory} (x : StrictObj X n) :
     StrictObj.transitionRealizeHom (𝟙 n) x ≫
         pullback.fst (pullback.snd x.obj.obj.hom (X.map x.simplex.op)) (X.map (𝟙 n).op) =
-      𝟙 (pullback x.obj.obj.hom (X.map x.simplex.op)) := by
+      𝟙 (Limits.pullback x.obj.obj.hom (X.map x.simplex.op)) := by
   refine (StrictObj.transitionRealizeHom_fst (𝟙 n) x).trans (pullback.hom_ext ?_ ?_)
   · exact (pullback.lift_fst _ _ _).trans (Category.id_comp _).symm
   · refine (pullback.lift_snd _ _ _).trans ((congrArg (pullback.snd _ _ ≫ ·)
@@ -379,3 +381,4 @@ def strictCosimplicial : SimplexCategory ⥤ Cat.{u + 1, u + 1} where
 end AlgebraicGeometry.Space.SimplicialSpacesEtaleSite
 
 end
+end Stacks

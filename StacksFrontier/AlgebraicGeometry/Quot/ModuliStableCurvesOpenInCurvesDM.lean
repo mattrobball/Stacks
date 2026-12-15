@@ -24,13 +24,15 @@ particular they are DM (Stacks 050D) and Deligne–Mumford stacks (Stacks 03YO).
 * [Stacks Project, Tag 0DSW](https://stacks.math.columbia.edu/tag/0DSW)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe w u
 
 namespace AlgebraicGeometry.curvesSmall
+open scoped _root_.AlgebraicGeometry
 
 variable {B : BigFppfSite.{u}} {hZ : B.Contains integerBase}
 
@@ -82,3 +84,4 @@ theorem moduliStableCurves_isOpenSubstack_curvesDM (g : ℕ) :
 end AlgebraicGeometry.curvesSmall
 
 end
+end Stacks

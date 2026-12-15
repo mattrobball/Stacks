@@ -36,13 +36,15 @@ together with the coherence `shift_shiftFunctorCompIsoId_inv_app`, which makes t
 side the image of an identity.
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Pretriangulated
+open _root_.CategoryTheory _root_.CategoryTheory.Limits CategoryTheory.Pretriangulated
 
 universe w v u
 
 namespace CategoryTheory.Functor
+open scoped _root_.CategoryTheory.Functor
 
 variable {D : Type*} [Category* D] {A : Type*} [Category* A]
   [HasShift D ℤ] (F : D ⥤ A) [F.ShiftSequence ℤ]
@@ -64,6 +66,7 @@ theorem shiftMap_shiftFunctorCompIsoId_inv_app (X : D) (a a' : ℤ) (ha' : 1 + a
 end CategoryTheory.Functor
 
 namespace CochainComplex
+open scoped _root_.CochainComplex
 
 variable {C : Type u} [Category.{v} C] [Abelian C] [HasDerivedCategory.{w} C]
   {K L : CochainComplex C ℤ}
@@ -75,27 +78,28 @@ triangle `C(φ)[-1] ⟶ K ⟶ L ⟶ C(φ)[-1][1]` is `CochainComplex.coneHomolog
 induced by the inclusion `mappingCone.inr φ` read through the identification
 `Hⁿ¹(C(φ)[-1]) ≅ Hⁿ⁰(C(φ))`. -/
 theorem homologyδOfTriangle_mappingCocone_triangle (φ : K ⟶ L) (n₀ n₁ : ℤ) (h : n₀ + 1 = n₁) :
-    homologyδOfTriangle (mappingCocone.triangle φ) n₀ n₁ h =
+    _root_.CochainComplex.homologyδOfTriangle (_root_.CochainComplex.mappingCocone.triangle φ) n₀ n₁ h =
       coneHomologyConnecting φ n₀ n₁ (by omega) := by
   have key : HomologicalComplex.homologyMap
         ((shiftFunctorCompIsoId (CochainComplex C ℤ) (-1 : ℤ) 1 (by omega)).inv.app
-          (mappingCone φ)) n₀ ≫
+          (_root_.CochainComplex.mappingCone φ)) n₀ ≫
       ((HomologicalComplex.homologyFunctor C (ComplexShape.up ℤ) 0).shiftIso 1 n₀ n₁
-        (by omega)).hom.app (mappingCocone φ) =
+        (by omega)).hom.app (_root_.CochainComplex.mappingCocone φ) =
       (shiftedMappingConeHomologyIso φ n₁ n₀ (by omega)).inv :=
-    Functor.shiftMap_shiftFunctorCompIsoId_inv_app
-      (HomologicalComplex.homologyFunctor C (ComplexShape.up ℤ) 0) (mappingCone φ) n₀ n₁ (by omega)
-  have h1 : HomologicalComplex.homologyMap (mappingCocone.triangle φ).mor₃ n₀ =
-      HomologicalComplex.homologyMap (mappingCone.inr φ) n₀ ≫
+    CategoryTheory.Functor.shiftMap_shiftFunctorCompIsoId_inv_app
+      (HomologicalComplex.homologyFunctor C (ComplexShape.up ℤ) 0) (_root_.CochainComplex.mappingCone φ) n₀ n₁ (by omega)
+  have h1 : HomologicalComplex.homologyMap (_root_.CochainComplex.mappingCocone.triangle φ).mor₃ n₀ =
+      HomologicalComplex.homologyMap (_root_.CochainComplex.mappingCone.inr φ) n₀ ≫
         HomologicalComplex.homologyMap
           ((shiftFunctorCompIsoId (CochainComplex C ℤ) (-1 : ℤ) 1 (by omega)).inv.app
-            (mappingCone φ)) n₀ :=
+            (_root_.CochainComplex.mappingCone φ)) n₀ :=
     HomologicalComplex.homologyMap_comp _ _ n₀
   exact (congrArg (fun k => k ≫ ((HomologicalComplex.homologyFunctor C (ComplexShape.up ℤ)
-        0).shiftIso 1 n₀ n₁ (by omega)).hom.app (mappingCocone φ)) h1).trans
+        0).shiftIso 1 n₀ n₁ (by omega)).hom.app (_root_.CochainComplex.mappingCocone φ)) h1).trans
     ((Category.assoc _ _ _).trans (congrArg (fun k =>
-      HomologicalComplex.homologyMap (mappingCone.inr φ) n₀ ≫ k) key))
+      HomologicalComplex.homologyMap (_root_.CochainComplex.mappingCone.inr φ) n₀ ≫ k) key))
 
 end CochainComplex
 
 end
+end Stacks

@@ -31,13 +31,15 @@ the fibre `X_s` has no rational tail and no rational bridge if and only if there
 * [Stacks Project, Tag 0E6Q](https://stacks.math.columbia.edu/tag/0E6Q)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 variable {B : BigFppfSite.{u}} {hZ : B.Contains integerBase}
 
@@ -87,3 +89,4 @@ end CurveFamily
 end AlgebraicGeometry
 
 end
+end Stacks

@@ -47,6 +47,7 @@ multiplication by a pulled-back function.
 * [Stacks Project, Tag 08EX](https://stacks.math.columbia.edu/tag/08EX)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.moduleChartSections
 attribute [local instance] AlgebraicGeometry.Space.modulePushforward_additive
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
@@ -54,15 +55,16 @@ attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsL
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite Stacks.Cohomology.SiteModules
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.Opposite Stacks.Cohomology.SiteModules
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] hasInjectiveResolutions_modules
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 section Pushforward
 
@@ -121,12 +123,12 @@ def rightDerivedPushforwardGlobalSectionsLinearEquiv (F : Modules.{u, u} B S hS 
             (smallEtaleRingedSite B S hS Z.obj Z.property).O)).rightDerived q).obj F)
       ≃ₗ[A] (ModuleCat.restrictScalars φ).obj (spaceCohomology B S hS X q |>.obj F) :=
   have := modulePushforward_additive B S hS f
-  (((Functor.rightDerivedCompIso
+  (((CategoryTheory.Functor.rightDerivedCompIso
       (modulePushforward B S hS f ⋙ globalSectionsFunctor.{u + 1, u, u, u}
       (Stacks.SheafOfModules.Tensor.ringSheaf (smallEtaleRingedSite B S hS Z.obj Z.property).O))
       (ModuleCat.restrictScalars ρ) q).app F).symm ≪≫
-    (Functor.rightDerivedIsoOfNatIso (globalSectionsPushforwardRestrictIso f ρ φ hφ) q).app F ≪≫
-    (Functor.rightDerivedCompIso (globalSectionsFunctor.{u + 1, u, u, u}
+    (CategoryTheory.Functor.rightDerivedIsoOfNatIso (globalSectionsPushforwardRestrictIso f ρ φ hφ) q).app F ≪≫
+    (CategoryTheory.Functor.rightDerivedCompIso (globalSectionsFunctor.{u + 1, u, u, u}
       (Stacks.SheafOfModules.Tensor.ringSheaf (smallEtaleRingedSite B S hS X.obj X.property).O))
       (ModuleCat.restrictScalars φ) q).app F).toLinearEquiv
 
@@ -137,8 +139,9 @@ end AlgebraicGeometry.Space
 
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-- For an object `T` of the site, the map from `Γ(T, 𝒪_T)` to the global functions of the
 small étale site of `T` induced by the identity of `T`, followed by evaluation at the identity
@@ -152,7 +155,7 @@ theorem globalSectionEval_comp_baseFunctionsToGlobalSections_id (T : BigFppfOver
   have h : yoneda.preimage ((idEtaleChart B S hS T).obj.hom ≫
       (𝟙 (schemeSpace T) : schemeSpace T ⟶ schemeSpace T).hom) = 𝟙 T :=
     yoneda.map_injective (by rw [Functor.map_preimage]; ext; rfl)
-  change (Scheme.Γ.map (op ((BigFppfOver.toScheme B S hS).map (yoneda.preimage
+  change (AlgebraicGeometry.Scheme.Γ.map (op ((BigFppfOver.toScheme B S hS).map (yoneda.preimage
     ((idEtaleChart B S hS T).obj.hom ≫
       (𝟙 (schemeSpace (B := B) (S := S) (hS := hS) T) :
         schemeSpace T ⟶ schemeSpace T).hom))))).hom r = r
@@ -220,9 +223,9 @@ with `f' : X_V = V ×_Y X ⟶ V` the base change.  Then `H^q(X_V, F|_{X_V})`, a 
 functions on `V` through `f'`, is isomorphic to the sections of `R^q f_*F` over `V`. -/
 def chartSectionsHigherDirectImageLinearEquiv (f : X ⟶ Y)
     (hfqc : IsQuasiCompact B S hS f.hom) (hfqs : IsQuasiSeparated B S hS f.hom)
-    (F : Modules.{u, u} B S hS X.obj X.property) [F.IsQuasicoherentOnSite] (V : SmallEtale B S
+    (F : Modules.{u, u} B S hS X.obj X.property) [(SheafOfModules.IsQuasicoherentOnSite F)] (V : SmallEtale B S
         hS Y.obj)
-    (hV : IsAffine ((BigFppfOver.toScheme B S hS).obj ((SmallEtale.toOver B S hS Y.obj).obj V)))
+    (hV : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj ((SmallEtale.toOver B S hS Y.obj).obj V)))
     (q : ℕ) :
     have := hasInjectiveResolutions_modules B S hS X.obj X.property
     letI : Module Γ((BigFppfOver.toScheme B S hS).obj ((SmallEtale.toOver B S hS Y.obj).obj V), ⊤)
@@ -268,3 +271,4 @@ def chartSectionsHigherDirectImageLinearEquiv (f : X ⟶ Y)
 
 end AlgebraicGeometry.Space
 end
+end Stacks

@@ -188,7 +188,7 @@ noncomputable def isColimitCoforkShYonedaTerminal {V U : C} (a b : V ⟶ U)
   refine isColimitCoforkOfEq
     (congrArg (presheafToSheaf J (Type u)).map (yonedaPairToPullback_fst a b))
     (congrArg (presheafToSheaf J (Type u)).map (yonedaPairToPullback_snd a b)) _
-    (Sheaf.isColimitCoforkOfLocallySurjective J (yonedaAugmentation U)
+    (CategoryTheory.Sheaf.isColimitCoforkOfLocallySurjective J (yonedaAugmentation U)
       isTerminal_constPUnitPresheaf (yonedaPairToPullback a b))
 
 /-- **Stacks 0792, instantiated.** Let `(C, J)` be a site, let `U` be an object whose

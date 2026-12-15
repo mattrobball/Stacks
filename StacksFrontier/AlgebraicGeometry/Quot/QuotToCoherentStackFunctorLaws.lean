@@ -94,6 +94,7 @@ mixes them only in the type of an isomorphism of functors is.
 * [Stacks Project, Tag 03LU](https://stacks.math.columbia.edu/tag/03LU)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.modulePullback_preservesEpimorphisms
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
 attribute [local instance]
@@ -102,7 +103,7 @@ attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsL
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 namespace CategoryTheory
 
@@ -116,6 +117,7 @@ theorem comp_assoc_of_eq {C : Type*} [Category* C] {A A' A'' A''' : C} {p : A �
 end CategoryTheory
 
 namespace CategoryTheory.Functor
+open scoped _root_.CategoryTheory.Functor
 
 /-- The component at `M` of a comparison which factors through two comparisons and an
 identification `L ≅ L₁ ⋙ L₂`. -/
@@ -123,8 +125,8 @@ theorem hom_app_of_eq_compWhisker {C : Type*} {D₀ : Type*} {D₁ : Type*} {D�
     [Category* C] [Category* D₀] [Category* D₁] [Category* D₂]
     {P₀ : C ⥤ D₀} {P₁ : C ⥤ D₁} {P₂ : C ⥤ D₂} {L₁ : D₀ ⥤ D₁} {L₂ : D₁ ⥤ D₂} {L : D₀ ⥤ D₂}
     (c₁ : P₁ ≅ P₀ ⋙ L₁) (c₂ : P₂ ≅ P₁ ⋙ L₂) (c : P₂ ≅ P₀ ⋙ L) (τ : L ≅ L₁ ⋙ L₂)
-    (hfac : c = (c₂ ≪≫ isoWhiskerRight c₁ L₂ ≪≫ associator P₀ L₁ L₂) ≪≫
-      (isoWhiskerLeft P₀ τ).symm) (M : C) :
+    (hfac : c = (c₂ ≪≫ Functor.isoWhiskerRight c₁ L₂ ≪≫ Functor.associator P₀ L₁ L₂) ≪≫
+      (Functor.isoWhiskerLeft P₀ τ).symm) (M : C) :
     c.hom.app M = c₂.hom.app M ≫ L₂.map (c₁.hom.app M) ≫ τ.inv.app (P₀.obj M) := by
   subst hfac
   simp
@@ -132,10 +134,11 @@ theorem hom_app_of_eq_compWhisker {C : Type*} {D₀ : Type*} {D₁ : Type*} {D�
 end CategoryTheory.Functor
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 namespace QuotSituation
 
@@ -178,9 +181,9 @@ theorem quotientPullbackCokernelIso_hom_id_of_factorization {T : SchemesOver D.Y
         Functor.isoWhiskerLeft (modulePullback B S hS (D.sourceProjection T)) γ.symm) :
     (D.quotientPullbackCokernelIso (𝟙 T) K).hom =
       eqToHom (congrArg (fun J : Subobject (D.baseChangeModule T) => Limits.cokernel J.arrow)
-          (Functor.conjSubobject_id γ.symm (D.baseChangeComparison (𝟙 T)) hγ K)) ≫
+          (CategoryTheory.Functor.conjSubobject_id γ.symm (D.baseChangeComparison (𝟙 T)) hγ K)) ≫
         γ.inv.app (Limits.cokernel K.arrow) :=
-  Functor.conjSubobjectCokernelIso_id γ.symm (D.baseChangeComparison (𝟙 T)) hγ K
+  CategoryTheory.Functor.conjSubobjectCokernelIso_id γ.symm (D.baseChangeComparison (𝟙 T)) hγ K
 
 /-- **Stacks 0DP6, the unit law for the module comparison.**  The module comparison the morphism
 `Quot_{F/X/B} ⟶ Coh_{X/B}` attaches to the identity of a test scheme is the unit comparison out
@@ -195,7 +198,7 @@ theorem quotientPullbackCokernelIso_hom_id (hc : ModulePushforwardCoherence B S 
     {T : SchemesOver D.Y} (K : Subobject (D.baseChangeModule T)) :
     (D.quotientPullbackCokernelIso (𝟙 T) K).hom =
       eqToHom (congrArg (fun J : Subobject (D.baseChangeModule T) => Limits.cokernel J.arrow)
-          (Functor.conjSubobject_id (D.toCoherentSituation.idComparison hc T).symm
+          (CategoryTheory.Functor.conjSubobject_id (D.toCoherentSituation.idComparison hc T).symm
             (D.baseChangeComparison (𝟙 T)) (D.baseChangeComparison_id_idComparison hc T) K)) ≫
         (D.toCoherentSituation.idComparison hc T).inv.app (Limits.cokernel K.arrow) :=
   D.quotientPullbackCokernelIso_hom_id_of_factorization K
@@ -266,7 +269,7 @@ theorem quotientPullbackProjection_comp {T'' T' T : SchemesOver D.Y} (h : T'' �
           (modulePullback B S hS (D.relativeMap (h ≫ k))).map (D.quotientProjection T K) :=
         congrArg (fun x => x ≫ (modulePullback B S hS (D.relativeMap (h ≫ k))).map
             (D.quotientProjection T K))
-          (Functor.hom_app_of_eq_compWhisker (D.baseChangeComparison k)
+          (CategoryTheory.Functor.hom_app_of_eq_compWhisker (D.baseChangeComparison k)
             (D.baseChangeComparison h) (D.baseChangeComparison (h ≫ k)) τ hτ D.F)
     _ = (D.baseChangeComparison h).hom.app D.F ≫
           ((modulePullback B S hS (D.relativeMap h)).map
@@ -363,7 +366,7 @@ theorem quotientProjection_comp_quotientPullbackCokernelIso_hom_comp
             τ.inv.app (D.quotientModule T K))) :=
   ((D.quotientProjection_comp_quotientPullbackCokernelIso_hom (h ≫ k) K).trans
       (D.quotientPullbackProjection_comp h k K τ hτ)).trans
-    (comp_assoc_of_eq (D.quotientProjection_comp_quotientPullbackCokernelIso_hom h
+    (CategoryTheory.comp_assoc_of_eq (D.quotientProjection_comp_quotientPullbackCokernelIso_hom h
       (D.quotientPullback k K)) _)
 
 /-- **The composition law for the module comparison, for an abstract comparison of iterated
@@ -393,7 +396,7 @@ theorem quotientPullbackCokernelIso_hom_comp_of_factorization {T'' T' T : Scheme
             τ.inv.app (D.quotientModule T K))) :=
   (cancel_epi (D.quotientProjection T'' (D.quotientPullback (h ≫ k) K))).1
     ((D.quotientProjection_comp_quotientPullbackCokernelIso_hom_comp h k K τ hτ).trans
-      (comp_assoc_of_eq (D.quotientProjection_comp_eqToHom he) _))
+      (CategoryTheory.comp_assoc_of_eq (D.quotientProjection_comp_eqToHom he) _))
 
 /-- **The base-change comparison for a composite of morphisms of test schemes factors through
 the composition comparison of `Coh_{X/B}`.**  This is
@@ -444,3 +447,4 @@ end QuotSituation
 end AlgebraicGeometry.Space
 
 end
+end Stacks

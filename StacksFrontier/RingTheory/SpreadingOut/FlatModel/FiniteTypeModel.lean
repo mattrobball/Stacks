@@ -21,9 +21,10 @@ Stacks 02JO.
 
 @[expose] public section
 
+namespace Stacks
 universe u v w
 
-open scoped TensorProduct
+open scoped _root_.TensorProduct
 
 /-- A finite family in a directed preorder has a common upper bound above any given index. -/
 private theorem exists_ge_forall_le {ι α : Type*} [Preorder ι] [IsDirected ι (· ≤ ·)]
@@ -128,6 +129,7 @@ theorem LinearMap.exists_comp_eq_of_finitePresentation {K P : Type*} [CommRing K
     hφ, LinearMap.comp_apply]
 
 namespace Algebra.FiniteTypeSystem
+open scoped _root_.Algebra
 
 attribute [local instance] Algebra.TensorProduct.rightAlgebra
 
@@ -263,7 +265,7 @@ theorem Module.Flat.exists_finiteType_model {R S : Type u} [CommRing R] [CommRin
         Module.Flat R₀ M₀ ∧ Algebra.IsPushout R₀ R S₀ S ∧ IsBaseChange S f := by
   obtain ⟨R₀, S₀, P, _, _, _, _, _, _, _, _, f, _, _, _, _, hf⟩ :=
     Algebra.exists_subring_finiteType_int_isPushout_isBaseChange (R := R) (S := S) M
-  obtain ⟨i, hi⟩ := exists_flat_stage R₀ S₀ P fun q =>
+  obtain ⟨i, hi⟩ := Stacks.Algebra.FiniteTypeSystem.exists_flat_stage R₀ S₀ P fun q =>
     have := Module.Flat.of_isLocalizedModule_of_tower (R := R) q.asIdeal.primeCompl
       (LocalizedModule.mkLinearMap q.asIdeal.primeCompl M)
     (Module.flat_localizedModule_atPrime_iff_of_isBaseChange f hf q.asIdeal).mp this
@@ -272,10 +274,10 @@ theorem Module.Flat.exists_finiteType_model {R S : Type u} [CommRing R] [CommRin
   have : IsScalarTower T S M := .of_algebraMap_smul fun _ _ => rfl
   have : IsScalarTower S₀ T M := .to₁₂₄ S₀ T S M
   let hP := TensorProduct.isBaseChange S₀ P T
-  refine ⟨Base R₀ i, T, T ⊗[S₀] P, inferInstance, inferInstance, inferInstance, inferInstance,
+  refine ⟨Stacks.Algebra.FiniteTypeSystem.Base R₀ i, T, T ⊗[S₀] P, inferInstance, inferInstance, inferInstance, inferInstance,
     inferInstance, inferInstance, inferInstance, inferInstance, inferInstance, inferInstance,
     inferInstance, inferInstance, inferInstance, inferInstance, hP.lift f, inferInstance,
-    inferInstance, inferInstance, hi, ringToRing_isPushout R₀ S₀ i, hP.of_comp ?_⟩
+    inferInstance, inferInstance, hi, Stacks.Algebra.FiniteTypeSystem.ringToRing_isPushout R₀ S₀ i, hP.of_comp ?_⟩
   rwa [IsBaseChange.lift_comp]
 
 attribute [local instance] Algebra.TensorProduct.rightAlgebra in
@@ -341,3 +343,4 @@ theorem Module.Flat.exists_finitePresentation_model_of_directed {R S : Type u} [
     (Algebra.IsPushout.comp_iff R₀ (A i) S₀ T).mp inferInstance, hM.of_comp ?_⟩
   · exact Module.Flat.of_linearEquiv (Algebra.IsPushout.cancelBaseChange R₀ (A i) S₀ T M₀)
   · rwa [IsBaseChange.lift_comp]
+end Stacks

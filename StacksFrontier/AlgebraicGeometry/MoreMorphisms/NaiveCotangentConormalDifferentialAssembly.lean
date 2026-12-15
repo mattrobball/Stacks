@@ -76,8 +76,8 @@ open Stacks.SheafOfModules
 open Stacks.Sites.FreeAlgebra
 open Stacks.NaiveCotangentSixTermSequence (ringedSpaceHom)
 open Stacks.ConormalSequenceRight
-open HomologicalComplex (doubleIsoOfIsZero)
-open RingedSpaceModuleAdjunction
+open _root_.Stacks.HomologicalComplex (doubleIsoOfIsZero)
+open _root_.Stacks.RingedSpaceModuleAdjunction
 
 universe u
 
@@ -135,7 +135,7 @@ theorem hsq_of_transpose
         (inverseImageMiddleRing (ringedSpaceHom i)) X.toRingedSpace.sheaf
         (inverseImageFirstRingMap (ringedSpaceHom i) (ringedSpaceHom g))
         (ringedSpaceStructureMap (ringedSpaceHom i))).X₂ ≅
-      (Scheme.Modules.pullback i).obj (Scheme.Hom.relativeDifferentials g))
+      (Scheme.Modules.pullback i).obj (AlgebraicGeometry.Scheme.Hom.relativeDifferentials g))
     (hτ : (Stacks.Conormal.DefiningIdealBridge.idealSheafBridge i).hom ≫
           Stacks.Conormal.Sites.conormalTranspose i ≫
           (modulePushforward i.liftCoborder.toLRSHom.toShHom).map
@@ -187,7 +187,7 @@ def towerComplexIso
         (inverseImageMiddleRing (ringedSpaceHom i)) X.toRingedSpace.sheaf
         (inverseImageFirstRingMap (ringedSpaceHom i) (ringedSpaceHom g))
         (ringedSpaceStructureMap (ringedSpaceHom i))).X₂ ≅
-      (Scheme.Modules.pullback i).obj (Scheme.Hom.relativeDifferentials g))
+      (Scheme.Modules.pullback i).obj (AlgebraicGeometry.Scheme.Hom.relativeDifferentials g))
     (hsq : (Stacks.Conormal.Sites.sitesConormalSheafIsoConormalSheaf i).hom ≫
         (Stacks.Conormal.DefiningIdealBridge.conormalSheafBridge i).inv ≫
           conormalDifferential i g =
@@ -235,7 +235,7 @@ def derivedIso (hg : Stacks.Smooth.FormallySmoothScheme g)
         (inverseImageMiddleRing (ringedSpaceHom i)) X.toRingedSpace.sheaf
         (inverseImageFirstRingMap (ringedSpaceHom i) (ringedSpaceHom g))
         (ringedSpaceStructureMap (ringedSpaceHom i))).X₂ ≅
-      (Scheme.Modules.pullback i).obj (Scheme.Hom.relativeDifferentials g))
+      (Scheme.Modules.pullback i).obj (AlgebraicGeometry.Scheme.Hom.relativeDifferentials g))
     (hsq : (Stacks.Conormal.Sites.sitesConormalSheafIsoConormalSheaf i).hom ≫
         (Stacks.Conormal.DefiningIdealBridge.conormalSheafBridge i).inv ≫
           conormalDifferential i g =
@@ -246,7 +246,7 @@ def derivedIso (hg : Stacks.Smooth.FormallySmoothScheme g)
         (inverseImageFirstRingMap (ringedSpaceHom i) (ringedSpaceHom g))
         (ringedSpaceStructureMap (ringedSpaceHom i))).f ≫ τ.hom) :
     DerivedCategory.Q.obj
-        (Scheme.naiveCotangentComplex (i ≫ g) : CochainComplex X.Modules ℤ) ≅
+        (AlgebraicGeometry.Scheme.naiveCotangentComplex (i ≫ g) : CochainComplex X.Modules ℤ) ≅
       DerivedCategory.Q.obj (conormalDifferentialComplex i g) :=
   Stacks.NaiveCotangentTower.schemeTowerIso i g hg ≪≫
     DerivedCategory.Q.mapIso (towerComplexIso i g τ hsq)

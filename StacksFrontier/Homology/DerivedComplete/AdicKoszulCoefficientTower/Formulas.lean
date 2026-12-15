@@ -42,9 +42,10 @@ All data are explicit. The verification certificate supplies only proofs of thei
 * [Stacks Project, Tag 091Z](https://stacks.math.columbia.edu/tag/091Z)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.MonoidalCategory
+open _root_.CategoryTheory _root_.CategoryTheory.Limits CategoryTheory.MonoidalCategory
 
 universe u v
 
@@ -568,7 +569,7 @@ end
 
 noncomputable section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.MonoidalCategory
+open _root_.CategoryTheory _root_.CategoryTheory.Limits CategoryTheory.MonoidalCategory
 
 universe u v
 
@@ -746,3 +747,4 @@ private theorem filteredTransitionTerm_naturality {r : ℕ} (f : Fin r → A)
 end KoszulCoefficientTower
 
 end
+end Stacks

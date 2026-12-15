@@ -85,7 +85,7 @@ by a route that does not use this file.
 @[expose] public noncomputable section
 
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits Opposite TopologicalSpace
-open RingedSpaceModuleAdjunction (opensMap)
+open _root_.Stacks.RingedSpaceModuleAdjunction (opensMap)
 open Stacks.Cohomology.DerivedAdjunctionOnRingedSpaces (exists_quasiIso_isKInjective)
 open Stacks.Cohomology.HypercohomologyEdge.HomologyComparison
   (exactPostcomposeUnit exactPostcomposeUnit_comp exactPostcomposeUnit_whiskerRight)

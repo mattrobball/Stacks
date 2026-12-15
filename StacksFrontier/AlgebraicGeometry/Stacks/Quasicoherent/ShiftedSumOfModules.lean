@@ -63,9 +63,10 @@ For an algebraic stack all of them hold, and they are discharged in
 * [Stacks Project, Tag 07D9](https://stacks.math.columbia.edu/tag/07D9)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Pretriangulated AlgebraicGeometry
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.Pretriangulated _root_.AlgebraicGeometry
 
 universe m u v w
 
@@ -80,7 +81,7 @@ variable (B : BigFppfSite.{u}) (E : BigEtaleSite.{u}) (h : E.cutoff = B.cutoff)
 section
 
 variable {𝒳 : Type v} [Category.{w} 𝒳] (p : 𝒳 ⥤ BigFppfOver B S hS)
-  (hp : p.IsFiberedInGroupoids)
+  (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p))
   [HasSheafify (BigFppfOver.associatedTopology B S hS p .fppf) AddCommGrpCat.{u}]
   [(BigFppfOver.associatedTopology B S hS p .fppf).WEqualsLocallyBijective AddCommGrpCat.{u}]
   [EnoughInjectives (fppfSiteModules B S hS p hp)]
@@ -108,10 +109,10 @@ are the finite partial sums, whose limit is the product
 (`Stacks.ShiftedSum.isIso_piLift_sigmaPi_of_distTriang_truncation`). -/
 theorem isIso_coproductToProduct_shiftedSingleFamily_of_isZero_rightDerived
     (F : ℕ → fppfSiteModules B S hS p hp)
-    (hcov : (BigFppfOver.associatedTopology B S hS p .fppf).HasEnoughObjects
-      (fun x => IsAffineOver B S hS (p.obj x)))
+    (hcov : (CategoryTheory.GrothendieckTopology.HasEnoughObjects (BigFppfOver.associatedTopology B S hS p .fppf)
+      (fun x => IsAffineOver B S hS (p.obj x))))
     (hvan : ∀ n : ℕ, ∀ V : 𝒳, IsAffineOver B S hS (p.obj V) → ∀ q : ℕ, 0 < q →
-      IsZero (((SheafOfModules.evaluation (fppfSiteRingSheaf B S hS p hp)
+      IsZero (((_root_.SheafOfModules.evaluation (fppfSiteRingSheaf B S hS p hp)
         (.op V)).rightDerived q).obj (F n))) :
     IsIso (Pi.lift (Sigma.π (shiftedSingleFamily B S hS p hp F))) := by
   classical
@@ -130,7 +131,7 @@ theorem isIso_coproductToProduct_shiftedSingleFamily_of_isZero_rightDerived
     hasProducts_shrink.{0, m} (C := DerivedCategory (fppfSiteModules B S hS p hp))
   -- the vanishing hypothesis of Stacks 0D6P for the sum, from `hvan`
   have hvan' : ∀ V : 𝒳, IsAffineOver B S hS (p.obj V) → ∀ q : ℕ, 0 < q → ∀ r : ℤ,
-      IsZero (((SheafOfModules.evaluation (fppfSiteRingSheaf B S hS p hp)
+      IsZero (((_root_.SheafOfModules.evaluation (fppfSiteRingSheaf B S hS p hp)
         (.op V)).rightDerived q).obj
           ((DerivedCategory.homologyFunctor (fppfSiteModules B S hS p hp) r).obj
             (∐ shiftedSingleFamily B S hS p hp F))) := by
@@ -143,7 +144,7 @@ theorem isIso_coproductToProduct_shiftedSingleFamily_of_isZero_rightDerived
           (DerivedCategory.singleFunctorCompHomologyFunctorIso
             (fppfSiteModules B S hS p hp) (-(n : ℤ))).app (F n)
       exact (hvan n V hV q hq).of_iso
-        (((SheafOfModules.evaluation (fppfSiteRingSheaf B S hS p hp) (.op V)).rightDerived
+        (((_root_.SheafOfModules.evaluation (fppfSiteRingSheaf B S hS p hp) (.op V)).rightDerived
           q).mapIso hiso)
     · have hz := Stacks.ShiftedSum.isZero_homologyCoproduct_of_pos
         (shiftedSingleFamily B S hS p hp F) hle r hr
@@ -179,7 +180,7 @@ end
 section
 
 variable {𝒳 : Type v} [Category.{u + 1} 𝒳] (p : 𝒳 ⥤ BigFppfOver B S hS)
-  (hp : p.IsFiberedInGroupoids)
+  (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p))
   [HasSheafify (BigFppfOver.associatedTopology B S hS p .fppf) AddCommGrpCat.{u}]
   [(BigFppfOver.associatedTopology B S hS p .fppf).WEqualsLocallyBijective AddCommGrpCat.{u}]
   [EnoughInjectives (fppfSiteModules B S hS p hp)]
@@ -215,3 +216,4 @@ end
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

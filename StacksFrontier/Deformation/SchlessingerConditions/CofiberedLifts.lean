@@ -43,12 +43,13 @@ phrased with `Deformation.isStronglyCocartesian_of_isCofiberedInGroupoids` it is
 strongly cocartesian universal property is the direct form needed.
 -/
 
+namespace Stacks
 @[expose] public section
 
 namespace Deformation
 
 section
-open CategoryTheory
+open _root_.CategoryTheory
 universe u v u₁ v₁ u₂ v₂
 
 variable {F : Type u₁} [Category.{v₁} F] {C : Type u} [Category.{v} C] {p : F ⥤ C}
@@ -224,3 +225,4 @@ end
 end Deformation
 
 end
+end Stacks

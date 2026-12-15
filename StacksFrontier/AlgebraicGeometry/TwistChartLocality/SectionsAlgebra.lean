@@ -145,13 +145,13 @@ The identity is stated at a point `z` of the image of `mapHom ⁻¹ᵁ D₊(f)`,
 `image_preimage_basicOpen`; the right-hand side reads the value of the target section at `z`
 through `mem_basicOpen_map_of_mem_image`. -/
 public theorem twistSection_degreeZeroFraction_val (ψ : 𝒜 →+*ᵍ ℬ) (n : ℤ) {f : A} {d : ℕ}
-    (hf : f ∈ 𝒜 d) (k : ℕ) (m : A) (hm : m ∈ twistGrading (S := A) 𝒜 n (k • (d : ℤ)))
+    (hf : f ∈ 𝒜 d) (k : ℕ) (m : A) (hm : m ∈ ProjectiveSpectrum.Proj.twistGrading (S := A) 𝒜 n (k • (d : ℤ)))
     (z : ↑((mapDomain 𝒜 ℬ ψ).ι ''ᵁ (mapHom 𝒜 ℬ ψ ⁻¹ᵁ AlgebraicGeometry.Proj.basicOpen 𝒜 f))) :
     (twistSection 𝒜 ℬ ψ n (AlgebraicGeometry.Proj.basicOpen 𝒜 f)
-        (degreeZeroToSection 𝒜 (twistGrading (S := A) 𝒜 n) f
-          (degreeZeroFraction 𝒜 (twistGrading (S := A) 𝒜 n) hf k m hm))).val z =
-      (degreeZeroToSection ℬ (twistGrading (S := B) ℬ n) (ψ f)
-        (degreeZeroFraction ℬ (twistGrading (S := B) ℬ n) (mem_of_mem 𝒜 ℬ ψ hf) k (ψ m)
+        (ProjectiveSpectrum.Proj.degreeZeroToSection 𝒜 (ProjectiveSpectrum.Proj.twistGrading (S := A) 𝒜 n) f
+          (ProjectiveSpectrum.Proj.degreeZeroFraction 𝒜 (ProjectiveSpectrum.Proj.twistGrading (S := A) 𝒜 n) hf k m hm))).val z =
+      (ProjectiveSpectrum.Proj.degreeZeroToSection ℬ (ProjectiveSpectrum.Proj.twistGrading (S := B) ℬ n) (ψ f)
+        (ProjectiveSpectrum.Proj.degreeZeroFraction ℬ (ProjectiveSpectrum.Proj.twistGrading (S := B) ℬ n) (mem_of_mem 𝒜 ℬ ψ hf) k (ψ m)
           (map_mem_twistGrading 𝒜 ℬ ψ n _ hm))).val
         ⟨z.val, mem_basicOpen_map_of_mem_image 𝒜 ℬ ψ z⟩ := by
   have hzc : ψ f ∈
@@ -159,11 +159,11 @@ public theorem twistSection_degreeZeroFraction_val (ψ : 𝒜 →+*ᵍ ℬ) (n :
     mem_basicOpen_map_of_mem_image 𝒜 ℬ ψ z
   refine Eq.trans (twistSection_val 𝒜 ℬ ψ n _ _ z) ?_
   refine Eq.trans (congrArg (twistFibreMap 𝒜 ℬ ψ (liftPt 𝒜 ℬ ψ z))
-    (degreeZeroToSection_fraction 𝒜 (twistGrading (S := A) 𝒜 n) hf k m hm _)) ?_
+    (ProjectiveSpectrum.Proj.degreeZeroToSection_fraction 𝒜 (ProjectiveSpectrum.Proj.twistGrading (S := A) 𝒜 n) hf k m hm _)) ?_
   refine Eq.trans (twistFibreMap_mk 𝒜 ℬ ψ (liftPt 𝒜 ℬ ψ z) m (f ^ k) _
     (by rw [map_pow]; exact Submonoid.pow_mem _ hzc k)) ?_
   refine Eq.trans ?_
-    (degreeZeroToSection_fraction ℬ (twistGrading (S := B) ℬ n) (mem_of_mem 𝒜 ℬ ψ hf) k (ψ m)
+    (ProjectiveSpectrum.Proj.degreeZeroToSection_fraction ℬ (ProjectiveSpectrum.Proj.twistGrading (S := B) ℬ n) (mem_of_mem 𝒜 ℬ ψ hf) k (ψ m)
       (map_mem_twistGrading 𝒜 ℬ ψ n _ hm)
       ⟨z.val, mem_basicOpen_map_of_mem_image 𝒜 ℬ ψ z⟩).symm
   exact congrArg (LocalizedModule.mk (ψ m)) (Subtype.ext (map_pow ψ f k))
@@ -177,14 +177,14 @@ The adjoint morphism acts on sections as
 `Stacks.AlgebraicGeometry.ProjTwistCompare.twistSection` by construction, so this is the
 previous result in the spelling a consumer of the morphism meets. -/
 public theorem twistPushforwardMap_degreeZeroFraction_val (ψ : 𝒜 →+*ᵍ ℬ) (n : ℤ) {f : A} {d : ℕ}
-    (hf : f ∈ 𝒜 d) (k : ℕ) (m : A) (hm : m ∈ twistGrading (S := A) 𝒜 n (k • (d : ℤ)))
+    (hf : f ∈ 𝒜 d) (k : ℕ) (m : A) (hm : m ∈ ProjectiveSpectrum.Proj.twistGrading (S := A) 𝒜 n (k • (d : ℤ)))
     (z : ↑((mapDomain 𝒜 ℬ ψ).ι ''ᵁ (mapHom 𝒜 ℬ ψ ⁻¹ᵁ AlgebraicGeometry.Proj.basicOpen 𝒜 f))) :
     (((twistPushforwardMap 𝒜 ℬ ψ n).val.app
             (Opposite.op (AlgebraicGeometry.Proj.basicOpen 𝒜 f))).hom'
-          (degreeZeroToSection 𝒜 (twistGrading (S := A) 𝒜 n) f
-            (degreeZeroFraction 𝒜 (twistGrading (S := A) 𝒜 n) hf k m hm))).val z =
-      (degreeZeroToSection ℬ (twistGrading (S := B) ℬ n) (ψ f)
-        (degreeZeroFraction ℬ (twistGrading (S := B) ℬ n) (mem_of_mem 𝒜 ℬ ψ hf) k (ψ m)
+          (ProjectiveSpectrum.Proj.degreeZeroToSection 𝒜 (ProjectiveSpectrum.Proj.twistGrading (S := A) 𝒜 n) f
+            (ProjectiveSpectrum.Proj.degreeZeroFraction 𝒜 (ProjectiveSpectrum.Proj.twistGrading (S := A) 𝒜 n) hf k m hm))).val z =
+      (ProjectiveSpectrum.Proj.degreeZeroToSection ℬ (ProjectiveSpectrum.Proj.twistGrading (S := B) ℬ n) (ψ f)
+        (ProjectiveSpectrum.Proj.degreeZeroFraction ℬ (ProjectiveSpectrum.Proj.twistGrading (S := B) ℬ n) (mem_of_mem 𝒜 ℬ ψ hf) k (ψ m)
           (map_mem_twistGrading 𝒜 ℬ ψ n _ hm))).val
         ⟨z.val, mem_basicOpen_map_of_mem_image 𝒜 ℬ ψ z⟩ :=
   twistSection_degreeZeroFraction_val 𝒜 ℬ ψ n hf k m hm z
@@ -273,9 +273,9 @@ is spanned by the fractions `x / f ^ k` with `x` homogeneous of degree `k · deg
 span is respected because the map is semilinear by `awayModuleMap_smul_val`. -/
 public theorem awayModuleMap_mem (ψ : 𝒜 →+*ᵍ ℬ) (f : A) (t : ℤ)
     {z : LocalizedModule.Away (R := A) f A}
-    (hz : z ∈ GradedModuleDegreeZeroLocalization 𝒜 (twistGrading (S := A) 𝒜 t) f) :
+    (hz : z ∈ GradedModuleDegreeZeroLocalization 𝒜 (ProjectiveSpectrum.Proj.twistGrading (S := A) 𝒜 t) f) :
     awayModuleMap 𝒜 ℬ ψ f z ∈
-      GradedModuleDegreeZeroLocalization ℬ (twistGrading (S := B) ℬ t) (ψ f) := by
+      GradedModuleDegreeZeroLocalization ℬ (ProjectiveSpectrum.Proj.twistGrading (S := B) ℬ t) (ψ f) := by
   induction hz using Submodule.span_induction with
   | mem w hw =>
       obtain ⟨e, k, hfe, x, hx, rfl⟩ := hw
@@ -294,15 +294,15 @@ public theorem awayModuleMap_mem (ψ : 𝒜 →+*ᵍ ℬ) (f : A) (t : ℤ)
 denominator, as an additive map between the degree-zero localizations of the twists. It is
 semilinear over `HomogeneousLocalization.Away.map ψ f` by `twistDegreeZeroMap_smul`. -/
 public def twistDegreeZeroMap (ψ : 𝒜 →+*ᵍ ℬ) (f : A) (t : ℤ) :
-    GradedModuleDegreeZeroLocalization 𝒜 (twistGrading (S := A) 𝒜 t) f →+
-      GradedModuleDegreeZeroLocalization ℬ (twistGrading (S := B) ℬ t) (ψ f) where
+    GradedModuleDegreeZeroLocalization 𝒜 (ProjectiveSpectrum.Proj.twistGrading (S := A) 𝒜 t) f →+
+      GradedModuleDegreeZeroLocalization ℬ (ProjectiveSpectrum.Proj.twistGrading (S := B) ℬ t) (ψ f) where
   toFun z := ⟨awayModuleMap 𝒜 ℬ ψ f z.val, awayModuleMap_mem 𝒜 ℬ ψ f t z.property⟩
   map_zero' := Subtype.ext (map_zero (awayModuleMap 𝒜 ℬ ψ f))
   map_add' a b := Subtype.ext (map_add (awayModuleMap 𝒜 ℬ ψ f) a.val b.val)
 
 /-- The algebraic map is semilinear over the ring homomorphism `𝒜₍f₎ ⟶ ℬ₍ψ f₎`. -/
 public theorem twistDegreeZeroMap_smul (ψ : 𝒜 →+*ᵍ ℬ) (f : A) (t : ℤ) (r : Away 𝒜 f)
-    (z : GradedModuleDegreeZeroLocalization 𝒜 (twistGrading (S := A) 𝒜 t) f) :
+    (z : GradedModuleDegreeZeroLocalization 𝒜 (ProjectiveSpectrum.Proj.twistGrading (S := A) 𝒜 t) f) :
     twistDegreeZeroMap 𝒜 ℬ ψ f t (r • z) =
       HomogeneousLocalization.Away.map ψ f r • twistDegreeZeroMap 𝒜 ℬ ψ f t z :=
   Subtype.ext (awayModuleMap_smul_val 𝒜 ℬ ψ f r z.val)
@@ -310,10 +310,10 @@ public theorem twistDegreeZeroMap_smul (ψ : 𝒜 →+*ᵍ ℬ) (f : A) (t : ℤ
 /-- **The algebraic map on a homogeneous fraction.** `m / f ^ k` goes to `ψ m / (ψ f) ^ k`. -/
 public theorem twistDegreeZeroMap_degreeZeroFraction (ψ : 𝒜 →+*ᵍ ℬ) {f : A} {d : ℕ}
     (hf : f ∈ 𝒜 d) (t : ℤ) (k : ℕ) (m : A)
-    (hm : m ∈ twistGrading (S := A) 𝒜 t (k • (d : ℤ))) :
+    (hm : m ∈ ProjectiveSpectrum.Proj.twistGrading (S := A) 𝒜 t (k • (d : ℤ))) :
     twistDegreeZeroMap 𝒜 ℬ ψ f t
-        (degreeZeroFraction 𝒜 (twistGrading (S := A) 𝒜 t) hf k m hm) =
-      degreeZeroFraction ℬ (twistGrading (S := B) ℬ t) (mem_of_mem 𝒜 ℬ ψ hf) k (ψ m)
+        (ProjectiveSpectrum.Proj.degreeZeroFraction 𝒜 (ProjectiveSpectrum.Proj.twistGrading (S := A) 𝒜 t) hf k m hm) =
+      ProjectiveSpectrum.Proj.degreeZeroFraction ℬ (ProjectiveSpectrum.Proj.twistGrading (S := B) ℬ t) (mem_of_mem 𝒜 ℬ ψ hf) k (ψ m)
         (map_mem_twistGrading 𝒜 ℬ ψ t _ hm) := by
   refine Subtype.ext ?_
   change awayModuleMap 𝒜 ℬ ψ f (LocalizedModule.mk m ⟨f ^ k, ⟨k, rfl⟩⟩) = _
@@ -334,9 +334,9 @@ public theorem twistFibreMap_moduleToFiber (ψ : 𝒜 →+*ᵍ ℬ) {f : A}
     (z : ↑((mapDomain 𝒜 ℬ ψ).ι ''ᵁ (mapHom 𝒜 ℬ ψ ⁻¹ᵁ AlgebraicGeometry.Proj.basicOpen 𝒜 f)))
     (v : LocalizedModule.Away (R := A) f A) :
     twistFibreMap 𝒜 ℬ ψ (liftPt 𝒜 ℬ ψ z)
-        (moduleToFiber (M := A) 𝒜 f
+        (ProjectiveSpectrum.Proj.moduleToFiber (M := A) 𝒜 f
           ⟨basePoint 𝒜 ℬ ψ (liftPt 𝒜 ℬ ψ z), liftPt_mem 𝒜 ℬ ψ z⟩ v) =
-      moduleToFiber (M := B) ℬ (ψ f) ⟨z.val, mem_basicOpen_map_of_mem_image 𝒜 ℬ ψ z⟩
+      ProjectiveSpectrum.Proj.moduleToFiber (M := B) ℬ (ψ f) ⟨z.val, mem_basicOpen_map_of_mem_image 𝒜 ℬ ψ z⟩
         (awayModuleMap 𝒜 ℬ ψ f v) := by
   have hzc : ψ f ∈
       (ambientPoint 𝒜 ℬ ψ (liftPt 𝒜 ℬ ψ z)).asHomogeneousIdeal.toIdeal.primeCompl :=
@@ -350,12 +350,12 @@ public theorem twistFibreMap_moduleToFiber (ψ : 𝒜 →+*ᵍ ℬ) {f : A}
       rw [← hk, map_pow]
       exact Submonoid.pow_mem _ hzc k
     refine Eq.trans (congrArg (twistFibreMap 𝒜 ℬ ψ (liftPt 𝒜 ℬ ψ z))
-      (moduleToFiber_mk 𝒜 f ⟨basePoint 𝒜 ℬ ψ (liftPt 𝒜 ℬ ψ z), liftPt_mem 𝒜 ℬ ψ z⟩ m s)) ?_
+      (ProjectiveSpectrum.Proj.moduleToFiber_mk 𝒜 f ⟨basePoint 𝒜 ℬ ψ (liftPt 𝒜 ℬ ψ z), liftPt_mem 𝒜 ℬ ψ z⟩ m s)) ?_
     refine Eq.trans (twistFibreMap_mk 𝒜 ℬ ψ (liftPt 𝒜 ℬ ψ z) m (s : A) _ hψs) ?_
-    refine Eq.trans ?_ (congrArg (moduleToFiber (M := B) ℬ (ψ f)
+    refine Eq.trans ?_ (congrArg (ProjectiveSpectrum.Proj.moduleToFiber (M := B) ℬ (ψ f)
       ⟨z.val, mem_basicOpen_map_of_mem_image 𝒜 ℬ ψ z⟩)
       (awayModuleMap_mk 𝒜 ℬ ψ f m s hs')).symm
-    exact (moduleToFiber_mk ℬ (ψ f) ⟨z.val, mem_basicOpen_map_of_mem_image 𝒜 ℬ ψ z⟩
+    exact (ProjectiveSpectrum.Proj.moduleToFiber_mk ℬ (ψ f) ⟨z.val, mem_basicOpen_map_of_mem_image 𝒜 ℬ ψ z⟩
       (ψ m) ⟨ψ (s : A), hs'⟩).symm
 
 /-- **Tag 01MY's comparison on sections over a standard chart is the algebraic map
@@ -367,11 +367,11 @@ determined by its image under `twistDegreeZeroMap` over `D₊(ψ f)`. Composed w
 `image_preimage_basicOpen`, which identifies the open carrying the target section, this is the
 degree-zero-localization-level description of `Γ(D₊(f), θ n)`. -/
 public theorem twistSection_degreeZeroToSection_val (ψ : 𝒜 →+*ᵍ ℬ) (n : ℤ) {f : A}
-    (v : GradedModuleDegreeZeroLocalization 𝒜 (twistGrading (S := A) 𝒜 n) f)
+    (v : GradedModuleDegreeZeroLocalization 𝒜 (ProjectiveSpectrum.Proj.twistGrading (S := A) 𝒜 n) f)
     (z : ↑((mapDomain 𝒜 ℬ ψ).ι ''ᵁ (mapHom 𝒜 ℬ ψ ⁻¹ᵁ AlgebraicGeometry.Proj.basicOpen 𝒜 f))) :
     (twistSection 𝒜 ℬ ψ n (AlgebraicGeometry.Proj.basicOpen 𝒜 f)
-        (degreeZeroToSection 𝒜 (twistGrading (S := A) 𝒜 n) f v)).val z =
-      (degreeZeroToSection ℬ (twistGrading (S := B) ℬ n) (ψ f)
+        (ProjectiveSpectrum.Proj.degreeZeroToSection 𝒜 (ProjectiveSpectrum.Proj.twistGrading (S := A) 𝒜 n) f v)).val z =
+      (ProjectiveSpectrum.Proj.degreeZeroToSection ℬ (ProjectiveSpectrum.Proj.twistGrading (S := B) ℬ n) (ψ f)
         (twistDegreeZeroMap 𝒜 ℬ ψ f n v)).val
         ⟨z.val, mem_basicOpen_map_of_mem_image 𝒜 ℬ ψ z⟩ :=
   twistFibreMap_moduleToFiber 𝒜 ℬ ψ z v.val

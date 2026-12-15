@@ -64,7 +64,7 @@ namespace Stacks.Chow
 of an irreducible component of `X`. -/
 theorem Scheme.Opens.ι_mem_genericPoints {X : Scheme.{u}} (U : X.Opens) {η : (U : Scheme.{u})}
     (hη : η ∈ genericPoints (U : Scheme.{u})) : U.ι.base η ∈ genericPoints X := by
-  rw [mem_genericPoints_iff_forall_specializes_eq] at hη ⊢
+  rw [TopologicalSpace.mem_genericPoints_iff_forall_specializes_eq] at hη ⊢
   intro y hy
   have hyU : y ∈ U := hy.mem_open U.isOpen η.property
   have h' : (⟨y, hyU⟩ : (U : Scheme.{u})) ⤳ η :=
@@ -80,7 +80,7 @@ theorem chowCohomologyCapFundamentalClass_bijective_of_isEmpty (C : ChowSituatio
     ⟨0, @Subsingleton.elim _ (subsingleton_chowGroup_of_isEmpty C sX (d - p)) _ _⟩⟩
   rw [← sub_eq_zero, BivariantClass.eq_zero_iff_capsIntegral_canonical]
   intro T g _ _ k
-  have : IsEmpty (pullback (𝟙 X) g : Scheme.{u}) :=
+  have : IsEmpty (Limits.pullback (𝟙 X) g : Scheme.{u}) :=
     ⟨fun z ↦ isEmptyElim ((pullback.fst (𝟙 X) g).base z)⟩
   exact @Subsingleton.elim _ (subsingleton_chowGroup_of_isEmpty C _ _) _ 0
 

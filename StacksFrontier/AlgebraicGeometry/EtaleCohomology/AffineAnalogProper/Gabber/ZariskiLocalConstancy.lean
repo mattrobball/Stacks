@@ -172,7 +172,7 @@ theorem exists_opens_etaleAbelianInverseImage_iso_constant {R : Scheme.{u}}
     rfl
   obtain ⟨E, hfin, ⟨e⟩⟩ := hconst i
   obtain ⟨e'⟩ := nonempty_etaleAbelianInverseImage_iso_constant_of_overPullback (Xs i) K E e
-  obtain ⟨V, hyV, g, hg⟩ := exists_opens_section_of_etale (Xs i).hom w (hw' ▸ hlocal y)
+  obtain ⟨V, hyV, g, hg⟩ := AlgebraicGeometry.exists_opens_section_of_etale (Xs i).hom w (hw' ▸ hlocal y)
   refine ⟨V, hw' ▸ hyV, E, hfin, ⟨?_⟩⟩
   exact (etaleAbelianInverseImageCompIso'.{u, 0} g (Xs i).hom V.ι hg.symm).app K ≪≫
     (etaleAbelianInverseImage.{u, 0} g).mapIso e' ≪≫

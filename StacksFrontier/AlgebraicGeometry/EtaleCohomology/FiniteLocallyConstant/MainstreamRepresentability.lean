@@ -52,7 +52,7 @@ variable {C : Type*} [Category* C] {D : Type*} [Category* D]
 exhibits `(C, J)` as a dense subsite of `(D, K)`, then for every object `W` of `C` the functor
 `Over.post G : C/W ⥤ D/G(W)` exhibits the localized site `(C/W, J/W)` as a dense subsite of
 `(D/G(W), K/G(W))`. -/
-theorem isDenseSubsite_overPost_of_fullyFaithful [G.IsDenseSubsite J K] [G.Full] [G.Faithful]
+theorem _root_.Stacks.CategoryTheory.Functor.isDenseSubsite_overPost_of_fullyFaithful [G.IsDenseSubsite J K] [G.Full] [G.Faithful]
     (W : C) :
     (Over.post (X := W) G).IsDenseSubsite (J.over W) (K.over (G.obj W)) := by
   have := IsDenseSubsite.isCoverDense J K G
@@ -102,7 +102,7 @@ theorem nonempty_overPullback_sheafPushforwardContinuous (F : Sheaf K (Type max 
     Nonempty ((constantSheaf (J.over W) (Type max u' v')).obj E ≅
       (J.overPullback (Type max u' v') W).obj
         ((G.sheafPushforwardContinuous (Type max u' v') J K).obj F)) := by
-  have := Functor.isDenseSubsite_overPost_of_fullyFaithful J K G W
+  have := CategoryTheory.Functor.isDenseSubsite_overPost_of_fullyFaithful J K G W
   let Φ := (Over.post (X := W) G).sheafPushforwardContinuous (Type max u' v')
     (J.over W) (K.over (G.obj W))
   have hconst : Φ.obj ((constantSheaf (K.over (G.obj W)) (Type max u' v')).obj E) ≅
@@ -162,19 +162,19 @@ theorem exists_isFinite_iso_uliftYoneda_of_isFiniteLocallyConstant {X : Scheme.{
     [Stacks.ConstantSheaf.IsFiniteLocallyConstant X.smallEtaleTopology P] :
     ∃ V : X.Etale, IsFinite V.hom ∧
       Nonempty (P ≅ X.smallEtaleTopology.uliftYoneda.{u + 1}.obj V) := by
-  let B := BigEtaleSite.containing X
-  have hXB : B.Contains X := BigEtaleSite.contains_containing X
-  let G := SmallEtale.toEtaleSite B X hXB
-  let push := G.sheafPushforwardContinuous (Type (u + 1)) (SmallEtale.topology B X hXB)
+  let B := AlgebraicGeometry.BigEtaleSite.containing X
+  have hXB : B.Contains X := AlgebraicGeometry.BigEtaleSite.contains_containing X
+  let G := AlgebraicGeometry.SmallEtale.toEtaleSite B X hXB
+  let push := G.sheafPushforwardContinuous (Type (u + 1)) (AlgebraicGeometry.SmallEtale.topology B X hXB)
     X.smallEtaleTopology
-  have : Stacks.ConstantSheaf.IsFiniteLocallyConstant (SmallEtale.topology B X hXB)
+  have : Stacks.ConstantSheaf.IsFiniteLocallyConstant (AlgebraicGeometry.SmallEtale.topology B X hXB)
       (push.obj P) :=
     Stacks.ConstantSheaf.isFiniteLocallyConstant_sheafPushforwardContinuous _ _ G _
   obtain ⟨U, hUfin, ⟨φ⟩⟩ :=
     (isFiniteLocallyConstant_iff_finiteEtaleRepresentable B ⟨X, hXB⟩ (push.obj P)).1 this
   let hG : G.FullyFaithful := Functor.FullyFaithful.ofFullyFaithful G
   let e : push.obj (X.smallEtaleTopology.uliftYoneda.{u + 1}.obj (G.obj U)) ≅
-      (SmallEtale.topology B X hXB).uliftYoneda.{u + 1}.obj U :=
+      (AlgebraicGeometry.SmallEtale.topology B X hXB).uliftYoneda.{u + 1}.obj U :=
     (fullyFaithfulSheafToPresheaf _ _).preimageIso (NatIso.ofComponents
       (fun W => (Equiv.ulift.trans (hG.homEquiv.symm.trans Equiv.ulift.symm)).toIso)
       (fun {W W'} g => by

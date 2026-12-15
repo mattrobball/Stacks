@@ -84,7 +84,7 @@ loses nothing. `CategoryTheory.HasDerivedCategory.standard` is mentioned nowhere
 -- This file uses the locally small derived-category models below, which are not
 -- global instances (see `StacksFrontier.Homology.DerivedCategory.LocallySmall`):
 -- `D(R)` for `R`-modules.
-attribute [local instance] ModuleCat.hasDerivedCategory
+attribute [local instance] Stacks.ModuleCat.hasDerivedCategory
 
 @[expose] public noncomputable section
 

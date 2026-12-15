@@ -184,7 +184,7 @@ docstring. It is the reason this statement does not discharge the `hDev` of
 at the system being algebraized, and is then the conclusion of Stacks 088C itself. -/
 public theorem exists_isKernelCokernelAnnihilatedByPower_properDirectImage_of_isProper
     (A : Type u) [CommRing A] [IsNoetherianRing A] (I : Ideal A) [IsAdicComplete I A]
-    {X' X : Scheme.{u}} [IsNoetherian X'] [IsNoetherian X]
+    {X' X : Scheme.{u}} [AlgebraicGeometry.IsNoetherian X'] [AlgebraicGeometry.IsNoetherian X]
     (f : X ⟶ Spec (.of A)) (π : X' ⟶ X) [IsProper π] [IsProper f]
     (𝒦 : X.IdealSheafData)
     (𝓕 : AlgebraicGeometry.SheafOfModules.CoherentModules X'.ringCatSheaf)
@@ -252,7 +252,7 @@ public theorem essImage_completionFunctor_of_devissageComparison
         (completionFunctor X (baseIdealSheaf A I f)).essImage 𝓕 := by
   let _ : IsLocallyNoetherian X := LocallyOfFiniteType.isLocallyNoetherian f
   let _ : CompactSpace X := QuasiCompact.compactSpace_of_compactSpace f
-  let _ : IsNoetherian X := { }
+  let _ : AlgebraicGeometry.IsNoetherian X := { }
   intro 𝓕 H α hα
   refine essImage_completionFunctor_of_isKernelCokernelAnnihilatedByPower
     (baseIdealSheaf A I f) 𝒦 𝓕 (fun e => ?_) H (ObjectProperty.homMk α) hα

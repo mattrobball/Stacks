@@ -64,23 +64,25 @@ point of a presheaf fibre product is determined by its two projections,
 * [Stacks Project, Tag 06K5](https://stacks.math.columbia.edu/tag/06K5)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 namespace AlgebraicGeometry.GroupoidInAlgebraicSpaces
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
 /-- Pullbacks of presheaves on the big fppf site over `S`, given directly: instance search for
 them times out under Lean v4.35.0. -/
 local instance (priority := high) hasPullbacks_presheaf_groupoidObjectOfSpaces
-    {C : BigFppfSite.{u}} {S : Scheme.{u}} {hS : C.Contains S} :
+    {C : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : C.Contains S} :
     HasPullbacks ((BigFppfOver C S hS)ᵒᵖ ⥤ Type u) :=
   Limits.functorCategoryHasLimitsOfShape
 
 local instance (priority := high) hasPullback_presheaf_groupoidObjectOfSpaces
-    {C : BigFppfSite.{u}} {S : Scheme.{u}} {hS : C.Contains S}
+    {C : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : C.Contains S}
     {X Y Z : (BigFppfOver C S hS)ᵒᵖ ⥤ Type u} (f : X ⟶ Z) (g : Y ⟶ Z) :
     HasLimit (cospan f g) :=
   hasPullbacks_presheaf_groupoidObjectOfSpaces.has_limit _
@@ -95,13 +97,13 @@ be rewritten inside a composite of presheaf morphisms: `CategoryTheory.Category.
 applied by unification at `implicit` transparency, which does not unfold
 `AlgebraicGeometry.AlgebraicSpaces.fiberProduct`, so a composite whose first factor is
 `G.comp.hom` with its original domain cannot be re-associated. -/
-noncomputable def compOnPairs {C : BigFppfSite.{u}} {S : Scheme.{u}} {hS : C.Contains S}
+noncomputable def compOnPairs {C : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : C.Contains S}
     {B : AlgebraicSpaces C S hS} (G : GroupoidInAlgebraicSpaces C S hS B) :
-    pullback G.source.hom G.target.hom ⟶ G.arrows.obj :=
+    Limits.pullback G.source.hom G.target.hom ⟶ G.arrows.obj :=
   G.comp.hom
 
 /-- The composition with its domain named is the composition of the quintuple. -/
-theorem compOnPairs_eq {C : BigFppfSite.{u}} {S : Scheme.{u}} {hS : C.Contains S}
+theorem compOnPairs_eq {C : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : C.Contains S}
     {B : AlgebraicSpaces C S hS} (G : GroupoidInAlgebraicSpaces C S hS B) :
     compOnPairs G = G.comp.hom := rfl
 
@@ -109,10 +111,10 @@ theorem compOnPairs_eq {C : BigFppfSite.{u}} {S : Scheme.{u}} {hS : C.Contains S
 are known.**  A family of points of the presheaf fibre product of the source and the target,
 indexed by a presheaf, is sent by the composition of the quintuple to the composite of its two
 projections in the groupoid of points over the test object. -/
-theorem comp_app_pair {C : BigFppfSite.{u}} {S : Scheme.{u}} {hS : C.Contains S}
+theorem comp_app_pair {C : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : C.Contains S}
     {B : AlgebraicSpaces C S hS} (G : GroupoidInAlgebraicSpaces C S hS B)
     {F : (BigFppfOver C S hS)ᵒᵖ ⥤ Type u}
-    (k : F ⟶ pullback G.source.hom G.target.hom) (T : (BigFppfOver C S hS)ᵒᵖ) (x : F.obj T)
+    (k : F ⟶ Limits.pullback G.source.hom G.target.hom) (T : (BigFppfOver C S hS)ᵒᵖ) (x : F.obj T)
     (a b : G.arrows.obj.obj T)
     (ha : (pullback.fst G.source.hom G.target.hom).app T (k.app T x) = a)
     (hb : (pullback.snd G.source.hom G.target.hom).app T (k.app T x) = b)
@@ -129,7 +131,7 @@ theorem comp_app_pair {C : BigFppfSite.{u}} {S : Scheme.{u}} {hS : C.Contains S}
 
 /-- The identity arrow of a groupoid in algebraic spaces, at a point of a test object, is the
 identity arrow of the groupoid of points there. -/
-theorem identityHom_app_eq_identityArrow {C : BigFppfSite.{u}} {S : Scheme.{u}}
+theorem identityHom_app_eq_identityArrow {C : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}}
     {hS : C.Contains S} {B : AlgebraicSpaces C S hS} (G : GroupoidInAlgebraicSpaces C S hS B)
     (T : (BigFppfOver C S hS)ᵒᵖ) (x : G.objects.obj.obj T) :
     (identityHom G).hom.app T x = (G.toGroupoidInFunctors.pointwiseData T).identityArrow x :=
@@ -137,9 +139,9 @@ theorem identityHom_app_eq_identityArrow {C : BigFppfSite.{u}} {S : Scheme.{u}}
 
 /-- The composition of a groupoid in algebraic spaces at a point of the presheaf fibre product is
 the composite of its two projections in the groupoid of points. -/
-private theorem comp_app_eq_comp_app_fst_snd {C : BigFppfSite.{u}} {S : Scheme.{u}}
+private theorem comp_app_eq_comp_app_fst_snd {C : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}}
     {hS : C.Contains S} {B : AlgebraicSpaces C S hS} (G : GroupoidInAlgebraicSpaces C S hS B)
-    (T : (BigFppfOver C S hS)ᵒᵖ) (q : (pullback G.source.hom G.target.hom).obj T) :
+    (T : (BigFppfOver C S hS)ᵒᵖ) (q : (Limits.pullback G.source.hom G.target.hom).obj T) :
     G.comp.hom.app T q = G.toGroupoidInFunctors.comp.app T
       ⟨((pullback.fst G.source.hom G.target.hom).app T q,
         (pullback.snd G.source.hom G.target.hom).app T q),
@@ -148,7 +150,7 @@ private theorem comp_app_eq_comp_app_fst_snd {C : BigFppfSite.{u}} {S : Scheme.{
 
 /-- The composite of a composable pair of arrows of a groupoid in algebraic spaces has the
 source of the arrow composed first. -/
-theorem comp_hom_comp_source_hom {C : BigFppfSite.{u}} {S : Scheme.{u}} {hS : C.Contains S}
+theorem comp_hom_comp_source_hom {C : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : C.Contains S}
     {B : AlgebraicSpaces C S hS} (G : GroupoidInAlgebraicSpaces C S hS B) :
     compOnPairs G ≫ G.source.hom =
       pullback.snd G.source.hom G.target.hom ≫ G.source.hom := by
@@ -161,7 +163,7 @@ theorem comp_hom_comp_source_hom {C : BigFppfSite.{u}} {S : Scheme.{u}} {hS : C.
 
 /-- The composite of a composable pair of arrows of a groupoid in algebraic spaces has the
 target of the arrow composed last. -/
-theorem comp_hom_comp_target_hom {C : BigFppfSite.{u}} {S : Scheme.{u}} {hS : C.Contains S}
+theorem comp_hom_comp_target_hom {C : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : C.Contains S}
     {B : AlgebraicSpaces C S hS} (G : GroupoidInAlgebraicSpaces C S hS B) :
     compOnPairs G ≫ G.target.hom =
       pullback.fst G.source.hom G.target.hom ≫ G.target.hom := by
@@ -200,13 +202,13 @@ quintuple; the identity and the inverse are the ones the quintuple determines, S
 object of composable pairs is the presheaf fibre product of the source and the target, on which
 the composition of the quintuple is given, and the object of composable triples is the presheaf
 fibre product of the second with the first projection. -/
-noncomputable def toGroupoidObject {C : BigFppfSite.{u}} {S : Scheme.{u}} {hS : C.Contains S}
+noncomputable def toGroupoidObject {C : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : C.Contains S}
     {B : AlgebraicSpaces C S hS} (G : GroupoidInAlgebraicSpaces C S hS B) :
     Deformation.GroupoidObject ((BigFppfOver C S hS)ᵒᵖ ⥤ Type u) where
   objects := G.objects.obj
   arrows := G.arrows.obj
-  pairs := pullback G.source.hom G.target.hom
-  triples := pullback (pullback.snd G.source.hom G.target.hom)
+  pairs := Limits.pullback G.source.hom G.target.hom
+  triples := Limits.pullback (pullback.snd G.source.hom G.target.hom)
     (pullback.fst G.source.hom G.target.hom)
   source := G.source.hom
   target := G.target.hom
@@ -298,68 +300,68 @@ noncomputable def toGroupoidObject {C : BigFppfSite.{u}} {S : Scheme.{u}} {hS : 
 
 /-- The object presheaf of the groupoid object of a groupoid in algebraic spaces is the
 underlying presheaf of its object space. -/
-@[simp] theorem toGroupoidObject_objects {C : BigFppfSite.{u}} {S : Scheme.{u}}
+@[simp] theorem toGroupoidObject_objects {C : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}}
     {hS : C.Contains S} {B : AlgebraicSpaces C S hS}
     (G : GroupoidInAlgebraicSpaces C S hS B) :
     (toGroupoidObject G).objects = G.objects.obj := rfl
 
 /-- The arrow presheaf of the groupoid object of a groupoid in algebraic spaces is the
 underlying presheaf of its arrow space. -/
-@[simp] theorem toGroupoidObject_arrows {C : BigFppfSite.{u}} {S : Scheme.{u}}
+@[simp] theorem toGroupoidObject_arrows {C : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}}
     {hS : C.Contains S} {B : AlgebraicSpaces C S hS}
     (G : GroupoidInAlgebraicSpaces C S hS B) :
     (toGroupoidObject G).arrows = G.arrows.obj := rfl
 
 /-- The object of composable pairs of the groupoid object of a groupoid in algebraic spaces is
 the presheaf fibre product of its source and target. -/
-@[simp] theorem toGroupoidObject_pairs {C : BigFppfSite.{u}} {S : Scheme.{u}}
+@[simp] theorem toGroupoidObject_pairs {C : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}}
     {hS : C.Contains S} {B : AlgebraicSpaces C S hS}
     (G : GroupoidInAlgebraicSpaces C S hS B) :
-    (toGroupoidObject G).pairs = pullback G.source.hom G.target.hom := rfl
+    (toGroupoidObject G).pairs = Limits.pullback G.source.hom G.target.hom := rfl
 
 /-- The source of the groupoid object of a groupoid in algebraic spaces is its source. -/
-@[simp] theorem toGroupoidObject_source {C : BigFppfSite.{u}} {S : Scheme.{u}}
+@[simp] theorem toGroupoidObject_source {C : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}}
     {hS : C.Contains S} {B : AlgebraicSpaces C S hS}
     (G : GroupoidInAlgebraicSpaces C S hS B) :
     (toGroupoidObject G).source = G.source.hom := rfl
 
 /-- The target of the groupoid object of a groupoid in algebraic spaces is its target. -/
-@[simp] theorem toGroupoidObject_target {C : BigFppfSite.{u}} {S : Scheme.{u}}
+@[simp] theorem toGroupoidObject_target {C : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}}
     {hS : C.Contains S} {B : AlgebraicSpaces C S hS}
     (G : GroupoidInAlgebraicSpaces C S hS B) :
     (toGroupoidObject G).target = G.target.hom := rfl
 
 /-- The composition of the groupoid object of a groupoid in algebraic spaces is its
 composition. -/
-@[simp] theorem toGroupoidObject_comp {C : BigFppfSite.{u}} {S : Scheme.{u}}
+@[simp] theorem toGroupoidObject_comp {C : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}}
     {hS : C.Contains S} {B : AlgebraicSpaces C S hS}
     (G : GroupoidInAlgebraicSpaces C S hS B) :
     (toGroupoidObject G).comp = compOnPairs G := rfl
 
 /-- The identity of the groupoid object of a groupoid in algebraic spaces is the unit the
 quintuple determines. -/
-@[simp] theorem toGroupoidObject_identity {C : BigFppfSite.{u}} {S : Scheme.{u}}
+@[simp] theorem toGroupoidObject_identity {C : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}}
     {hS : C.Contains S} {B : AlgebraicSpaces C S hS}
     (G : GroupoidInAlgebraicSpaces C S hS B) :
     (toGroupoidObject G).identity = (identityHom G).hom := rfl
 
 /-- The inverse of the groupoid object of a groupoid in algebraic spaces is the inverse the
 quintuple determines. -/
-@[simp] theorem toGroupoidObject_inverse {C : BigFppfSite.{u}} {S : Scheme.{u}}
+@[simp] theorem toGroupoidObject_inverse {C : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}}
     {hS : C.Contains S} {B : AlgebraicSpaces C S hS}
     (G : GroupoidInAlgebraicSpaces C S hS B) :
     (toGroupoidObject G).inverse = (inverseHom G).hom := rfl
 
 /-- The first projection of the object of composable pairs of the groupoid object of a groupoid
 in algebraic spaces is the first projection of the presheaf fibre product. -/
-@[simp] theorem toGroupoidObject_fst {C : BigFppfSite.{u}} {S : Scheme.{u}}
+@[simp] theorem toGroupoidObject_fst {C : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}}
     {hS : C.Contains S} {B : AlgebraicSpaces C S hS}
     (G : GroupoidInAlgebraicSpaces C S hS B) :
     (toGroupoidObject G).fst = pullback.fst G.source.hom G.target.hom := rfl
 
 /-- The second projection of the object of composable pairs of the groupoid object of a groupoid
 in algebraic spaces is the second projection of the presheaf fibre product. -/
-@[simp] theorem toGroupoidObject_snd {C : BigFppfSite.{u}} {S : Scheme.{u}}
+@[simp] theorem toGroupoidObject_snd {C : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}}
     {hS : C.Contains S} {B : AlgebraicSpaces C S hS}
     (G : GroupoidInAlgebraicSpaces C S hS B) :
     (toGroupoidObject G).snd = pullback.snd G.source.hom G.target.hom := rfl
@@ -367,3 +369,4 @@ in algebraic spaces is the second projection of the presheaf fibre product. -/
 end AlgebraicGeometry.GroupoidInAlgebraicSpaces
 
 end
+end Stacks

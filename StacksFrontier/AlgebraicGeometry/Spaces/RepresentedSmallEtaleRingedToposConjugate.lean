@@ -95,14 +95,16 @@ Nothing here states a whole Stacks tag, so nothing here is registered.
 * [Stacks Project, Tag 04M6](https://stacks.math.columbia.edu/tag/04M6)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 open Stacks.Sheaves.ToposPullback Stacks.Sheaves.ToposPushforward
 
 universe u
 
 namespace AlgebraicGeometry.RingedToposHom
+open scoped _root_.AlgebraicGeometry
 
 universe v₁ u₁ w₁ v₂ u₂
 
@@ -224,14 +226,15 @@ end Conjugation
 end AlgebraicGeometry.RingedToposHom
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S) (U : BigFppfOver B S hS)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S) (U : BigFppfOver B S hS)
 
 /-- **The structure map of the identification read from the scheme side, in inverse-image form,
 is the identity on underlying sheaves of sets.** -/
 theorem forgetRing_map_representedSmallEtaleRingedToposInverse_fSharpInverseImage :
-    (_root_.AlgebraicGeometry.RingedSite.toRingedTopos
-        (_root_.AlgebraicGeometry.smallEtaleRingedSite (associatedBigEtaleSite B)
+    (AlgebraicGeometry.RingedSite.toRingedTopos
+        (AlgebraicGeometry.smallEtaleRingedSite (associatedBigEtaleSite B)
           ((BigFppfOver.toScheme B S hS).obj U) U.left.property)).forgetRing.map
         (representedSmallEtaleRingedToposInverse B S hS U).fSharpInverseImage = 𝟙 _ := by
   rw [representedSmallEtaleRingedToposInverse_fSharpInverseImage]
@@ -240,11 +243,11 @@ theorem forgetRing_map_representedSmallEtaleRingedToposInverse_fSharpInverseImag
 /-- The same, in the spelling `AlgebraicGeometry.RingedToposHom.fSharpInverseImageForget`. -/
 theorem representedSmallEtaleRingedToposInverse_fSharpInverseImageForget :
     (representedSmallEtaleRingedToposInverse B S hS U).fSharpInverseImageForget =
-      𝟙 ((_root_.AlgebraicGeometry.RingedSite.toRingedTopos
-          (_root_.AlgebraicGeometry.smallEtaleRingedSite (associatedBigEtaleSite B)
+      𝟙 ((AlgebraicGeometry.RingedSite.toRingedTopos
+          (AlgebraicGeometry.smallEtaleRingedSite (associatedBigEtaleSite B)
             ((BigFppfOver.toScheme B S hS).obj U) U.left.property)).forgetRing.obj
-        (_root_.AlgebraicGeometry.RingedSite.toRingedTopos
-          (_root_.AlgebraicGeometry.smallEtaleRingedSite (associatedBigEtaleSite B)
+        (AlgebraicGeometry.RingedSite.toRingedTopos
+          (AlgebraicGeometry.smallEtaleRingedSite (associatedBigEtaleSite B)
             ((BigFppfOver.toScheme B S hS).obj U) U.left.property)).O) :=
   (RingedToposHom.forgetRing_map_fSharpInverseImage_eq_fSharpInverseImageForget
       (representedSmallEtaleRingedToposInverse B S hS U)).symm.trans
@@ -256,11 +259,11 @@ identity (`AlgebraicGeometry.Space.representedSmallEtaleEquivalence_counit_app`)
 the regular functions along it changes nothing. -/
 theorem representedSmallEtaleSheafCongr_counitIso_inv_structureSheaf :
     (representedSmallEtaleSheafCongr B S hS U).counitIso.inv.app
-        ((_root_.AlgebraicGeometry.RingedSite.toRingedTopos
-            (_root_.AlgebraicGeometry.smallEtaleRingedSite (associatedBigEtaleSite B)
+        ((AlgebraicGeometry.RingedSite.toRingedTopos
+            (AlgebraicGeometry.smallEtaleRingedSite (associatedBigEtaleSite B)
               ((BigFppfOver.toScheme B S hS).obj U) U.left.property)).forgetRing.obj
-          (_root_.AlgebraicGeometry.RingedSite.toRingedTopos
-            (_root_.AlgebraicGeometry.smallEtaleRingedSite (associatedBigEtaleSite B)
+          (AlgebraicGeometry.RingedSite.toRingedTopos
+            (AlgebraicGeometry.smallEtaleRingedSite (associatedBigEtaleSite B)
               ((BigFppfOver.toScheme B S hS).obj U) U.left.property)).O) = 𝟙 _ :=
   rfl
 
@@ -318,15 +321,15 @@ noncomputable def representedSmallEtaleRingedToposCompInverse :
         (representedSmallEtaleRingedToposHom B S hS U)
         (representedSmallEtaleRingedToposInverse B S hS U))
       (RingedToposHom.id.{u, u + 1, u}
-        (_root_.AlgebraicGeometry.RingedSite.toRingedTopos
-          (_root_.AlgebraicGeometry.smallEtaleRingedSite (associatedBigEtaleSite B)
+        (AlgebraicGeometry.RingedSite.toRingedTopos
+          (AlgebraicGeometry.smallEtaleRingedSite (associatedBigEtaleSite B)
             ((BigFppfOver.toScheme B S hS).obj U) U.left.property))) :=
   RingedToposHom.TwoIso.ofInverseImageIsoForget.{u, u + 1, u, u, u + 1}
     (representedSmallEtaleSheafCongr B S hS U).counitIso.symm
     (by
       refine Eq.trans ?_ (RingedToposHom.fSharpInverseImageForget_id
-        (_root_.AlgebraicGeometry.RingedSite.toRingedTopos
-          (_root_.AlgebraicGeometry.smallEtaleRingedSite (associatedBigEtaleSite B)
+        (AlgebraicGeometry.RingedSite.toRingedTopos
+          (AlgebraicGeometry.smallEtaleRingedSite (associatedBigEtaleSite B)
             ((BigFppfOver.toScheme B S hS).obj U) U.left.property))).symm
       rw [representedSmallEtaleRingedToposCompInverse_fSharpInverseImageForget B S hS U]
       exact (Category.comp_id _).trans
@@ -362,11 +365,11 @@ to `AlgebraicGeometry.Space.schemeOfRepresentedRingedToposHom`: it conjugates by
 identifications taken in the other direction. -/
 noncomputable def spaceOfSchemeRingedToposHom
     (χ : RingedToposHom
-      (_root_.AlgebraicGeometry.RingedSite.toRingedTopos
-        (_root_.AlgebraicGeometry.smallEtaleRingedSite (associatedBigEtaleSite B)
+      (AlgebraicGeometry.RingedSite.toRingedTopos
+        (AlgebraicGeometry.smallEtaleRingedSite (associatedBigEtaleSite B)
           ((BigFppfOver.toScheme B S hS).obj U) U.left.property))
-      (_root_.AlgebraicGeometry.RingedSite.toRingedTopos
-        (_root_.AlgebraicGeometry.smallEtaleRingedSite (associatedBigEtaleSite B)
+      (AlgebraicGeometry.RingedSite.toRingedTopos
+        (AlgebraicGeometry.smallEtaleRingedSite (associatedBigEtaleSite B)
           ((BigFppfOver.toScheme B S hS).obj V) V.left.property))) :
     RingedToposHom
       (smallEtaleRingedTopos B S hS ⟨yoneda.obj U, isAlgebraicSpace_yoneda B S hS U⟩)
@@ -381,11 +384,11 @@ noncomputable def spaceOfSchemeRingedToposHom
 nothing else. -/
 noncomputable def twoIsoSpaceOfSchemeRingedToposHom
     {χ₁ χ₂ : RingedToposHom
-      (_root_.AlgebraicGeometry.RingedSite.toRingedTopos
-        (_root_.AlgebraicGeometry.smallEtaleRingedSite (associatedBigEtaleSite B)
+      (AlgebraicGeometry.RingedSite.toRingedTopos
+        (AlgebraicGeometry.smallEtaleRingedSite (associatedBigEtaleSite B)
           ((BigFppfOver.toScheme B S hS).obj U) U.left.property))
-      (_root_.AlgebraicGeometry.RingedSite.toRingedTopos
-        (_root_.AlgebraicGeometry.smallEtaleRingedSite (associatedBigEtaleSite B)
+      (AlgebraicGeometry.RingedSite.toRingedTopos
+        (AlgebraicGeometry.smallEtaleRingedSite (associatedBigEtaleSite B)
           ((BigFppfOver.toScheme B S hS).obj V) V.left.property))}
     (t : RingedToposHom.TwoIso.{u, u + 1, u, u, u + 1, u} χ₁ χ₂) :
     RingedToposHom.TwoIso.{u, u + 1, u, u, u + 1, u}
@@ -453,7 +456,7 @@ noncomputable def twoIsoSchemeOfSmallEtaleRingedToposHom :
     RingedToposHom.TwoIso.{u, u + 1, u, u, u + 1, u}
       (schemeOfRepresentedRingedToposHom B S hS U V
         (smallEtaleRingedToposHom B S hS (representedSpaceMap B S hS g)))
-      (_root_.AlgebraicGeometry.smallEtaleRingedToposHom (associatedBigEtaleSite B) g.left) :=
+      (AlgebraicGeometry.smallEtaleRingedToposHom (associatedBigEtaleSite B) g.left) :=
   RingedToposHom.TwoIso.conjugateOfSquare.{u, u + 1, u, u, u + 1, u, u, u + 1, u, u, u + 1, u}
     (representedSmallEtaleRingedToposNaturalityOfMap B S hS U V g)
     (representedSmallEtaleRingedToposCompInverse B S hS U)
@@ -471,7 +474,7 @@ noncomputable def reflectTwoIsoSmallEtaleRingedToposHom
       (smallEtaleRingedTopos B S hS ⟨yoneda.obj V, isAlgebraicSpace_yoneda B S hS V⟩)}
     (t : RingedToposHom.TwoIso.{u, u + 1, u, u, u + 1, u}
       (schemeOfRepresentedRingedToposHom B S hS U V ψ)
-      (_root_.AlgebraicGeometry.smallEtaleRingedToposHom (associatedBigEtaleSite B) g.left)) :
+      (AlgebraicGeometry.smallEtaleRingedToposHom (associatedBigEtaleSite B) g.left)) :
     RingedToposHom.TwoIso.{u, u + 1, u, u, u + 1, u} ψ
       (smallEtaleRingedToposHom B S hS (representedSpaceMap B S hS g)) :=
   reflectTwoIsoSchemeOfRepresentedRingedToposHom B S hS U V
@@ -480,3 +483,4 @@ noncomputable def reflectTwoIsoSmallEtaleRingedToposHom
 end AlgebraicGeometry.Space
 
 end
+end Stacks

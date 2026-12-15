@@ -176,7 +176,7 @@ The first hypothesis gives injectivity, by
 `Stacks.Algebraization.mono_comparisonMap_of_associatedPoints_specializes_vanishing`; the second
 gives surjectivity, by `Stacks.Algebraization.surjective_comparisonMap_iff`; and a bijective
 morphism of abelian groups is an isomorphism. -/
-theorem isIso_comparisonMap_of_associatedPoints_of_realized [IsNoetherianRing A] [F.IsCoherent]
+theorem isIso_comparisonMap_of_associatedPoints_of_realized [IsNoetherianRing A] [(Root.SheafOfModules.IsCoherent F)]
     (hAss : ∀ x : (complementZeroLocus A a : Scheme),
       x ∈ Stacks.Divisors.associatedPoints F →
       ∃ y : (complementZeroLocus A a : Scheme), x ⤳ y ∧ I ≤ y.val.asIdeal)
@@ -207,7 +207,7 @@ compatible family of sections of the quotients by the powers of `f` is realized 
 `M̃` on a single open `V ⊆ U` containing `U ∩ V(f)`. -/
 theorem isIso_principalComparisonMap_of_associatedPoints_of_realized (A : Type u) [CommRing A]
     [IsNoetherianRing A] (f : A) (a : Ideal A) (M : ModuleCat.{u} A)
-    [(complementTilde A a M).IsCoherent]
+    [(Root.SheafOfModules.IsCoherent (complementTilde A a M))]
     (hAss : ∀ x : (complementZeroLocus A a : Scheme),
       x ∈ Stacks.Divisors.associatedPoints (complementTilde A a M) →
       ∃ y : (complementZeroLocus A a : Scheme), x ⤳ y ∧ f ∈ y.val.asIdeal)

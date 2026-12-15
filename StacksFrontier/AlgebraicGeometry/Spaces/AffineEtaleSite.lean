@@ -37,18 +37,20 @@ with
 
 @[expose] public section
 
-open CategoryTheory
+namespace Stacks
+open _root_.CategoryTheory
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     (F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u)
 
 /-- An étale chart of `F` is an *affine* chart when its underlying scheme is affine. -/
 abbrev IsAffineChart : ObjectProperty (SmallEtale B S hS F) :=
-  fun X ↦ IsAffine ((BigFppfOver.toScheme B S hS).obj ((SmallEtale.toOver B S hS F).obj X))
+  fun X ↦ AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj ((SmallEtale.toOver B S hS F).obj X))
 
 /-- The *affine étale site* of a presheaf `F` on the big fppf site of `S`, as a category: its
 objects are the étale charts of `F` with affine source, and its morphisms are the morphisms of
@@ -71,12 +73,12 @@ abbrev toSchemes : AffineEtale B S hS F ⥤ B.Schemes :=
   inclusion B S hS F ⋙ SmallEtale.toSchemes B S hS F
 
 /-- The scheme underlying an affine étale chart. -/
-abbrev toScheme : AffineEtale B S hS F ⥤ Scheme.{u} :=
+abbrev toScheme : AffineEtale B S hS F ⥤ AlgebraicGeometry.Scheme.{u} :=
   toOver B S hS F ⋙ BigFppfOver.toScheme B S hS
 
 /-- The scheme underlying an affine étale chart is affine. -/
 instance isAffine_toScheme (X : AffineEtale B S hS F) :
-    IsAffine ((toScheme B S hS F).obj X) :=
+    AlgebraicGeometry.IsAffine ((toScheme B S hS F).obj X) :=
   X.property
 
 /-- A family of affine étale charts of `F` is a covering family exactly when it is a covering
@@ -105,3 +107,4 @@ abbrev topology : GrothendieckTopology (AffineEtale B S hS F) :=
 end AffineEtale
 
 end AlgebraicGeometry.Space
+end Stacks

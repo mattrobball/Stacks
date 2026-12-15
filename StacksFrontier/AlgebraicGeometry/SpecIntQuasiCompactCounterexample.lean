@@ -97,7 +97,7 @@ private theorem finite_of_diff_mem_ultrafilter_finite {α : Type*}
 private theorem isCompact_of_ultrafilter_restrictions {α X : Type*}
     [TopologicalSpace X] (U : Ultrafilter α) (hU : (U : Filter α) ≤ Filter.cofinite)
     (V : α → Set X) (hV : ∀ a, IsOpen (V a))
-    (hd : Pairwise fun a b => Disjoint (V a) (V b)) (T : Set X)
+    (hd : _root_.Pairwise fun a b => Disjoint (V a) (V b)) (T : Set X)
     (hcompact : ∀ A ∈ U, IsCompact (T \ ⋃ a ∈ A, V a)) : IsCompact T := by
   classical
   apply isCompact_of_finite_subcover
@@ -352,7 +352,7 @@ private theorem isClosed_of_primeLocalizationOver_preimage {R : Type*} [CommRing
     exact (@IsClopen.compl _ (constructibleTopology (PrimeSpectrum R)) _
       ((PrimeSpectrum.isCompact_basicOpen _).isClopen_constructibleTopology_of_isOpen
         (PrimeSpectrum.basicOpen _).isOpen)).2
-  have hd : Pairwise fun p q => Disjoint (V p) (V q) := fun p q hpq =>
+  have hd : _root_.Pairwise fun p q => Disjoint (V p) (V q) := fun p q hpq =>
     Set.disjoint_left.2 fun _ hp hq => false_of_ne_primes_mem_prime hpq hp hq
   have hcompact : @IsCompact _ (constructibleTopology (PrimeSpectrum R)) T := by
     apply @isCompact_of_ultrafilter_restrictions Nat.Primes (PrimeSpectrum R)
@@ -372,7 +372,7 @@ private theorem isClosed_of_primeLocalizationOver_preimage {R : Type*} [CommRing
       IsClosed.isCompact_constructibleTopology
         (IsClosed.isClosed_constructibleTopology (hT ⟨A, hA⟩))
     exact @IsCompact.image _ _ (constructibleTopology _) (constructibleTopology _) _ f hc
-      (PrimeSpectrum.isSpectralMap_comap _).continuous_constructibleTopology
+      (IsSpectralMap.continuous_constructibleTopology (PrimeSpectrum.isSpectralMap_comap _))
   apply isClosed_of_isClosed_constructibleTopology_of_stableUnderSpecialization
     (@IsCompact.isClosed _ (constructibleTopology _) (t2Space_constructibleTopology _) T hcompact)
   intro x y hxy hx
@@ -952,8 +952,8 @@ private theorem jointlySurjective_of_mem_canonicalTopology
 private theorem primeLocalization_not_isQuasiCompactObject_of_cover
     (hcover : Sieve.ofArrows primeLocalizationFamilySource primeLocalizationFamilyMap ∈
       Sheaf.canonicalTopology Scheme.{0} (Spec (CommRingCat.of ℤ))) :
-    ¬(Sheaf.canonicalTopology Scheme.{0}).IsQuasiCompactObject
-      (Spec (CommRingCat.of ℤ)) := by
+    ¬(CategoryTheory.GrothendieckTopology.IsQuasiCompactObject (Sheaf.canonicalTopology Scheme.{0})
+      (Spec (CommRingCat.of ℤ))) := by
   intro hqc
   let E : PreZeroHypercover.{1} (Spec (CommRingCat.of ℤ)) :=
     { I₀ := ULift.{1} primeLocalizationIndex
@@ -980,8 +980,8 @@ private theorem primeLocalization_not_isQuasiCompactObject_of_cover
 on the category of schemes. -/
 @[stacks 0EUG]
 public theorem specInt_not_isQuasiCompactObject_canonicalTopology :
-    ¬(Sheaf.canonicalTopology Scheme.{0}).IsQuasiCompactObject
-      (Spec (CommRingCat.of ℤ)) := by
+    ¬(CategoryTheory.GrothendieckTopology.IsQuasiCompactObject (Sheaf.canonicalTopology Scheme.{0})
+      (Spec (CommRingCat.of ℤ))) := by
   apply primeLocalization_not_isQuasiCompactObject_of_cover
   apply (isUniversalEffectiveEpiFamily_iff_mem_canonicalTopology _ _).mp
   apply AlgebraicGeometry.isUniversalEffectiveEpiFamily_of_affine_of_submersive

@@ -127,15 +127,17 @@ because this file declares the structure and so precedes its construction.
 * [Stacks Project, Tag 03G2](https://stacks.math.columbia.edu/tag/03G2)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Functor
+open _root_.CategoryTheory _root_.CategoryTheory.Functor
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
     {V W X Y Z : AlgebraicSpaces B S hS}
 
 /-- The comparison `g^* ∘ f^* ≅ (f ≫ g)^*` of inverse images of Stacks 03LU is the comparison
@@ -144,20 +146,20 @@ of left adjoints induced by the comparison `f_* ∘ g_* ≅ (f ≫ g)_*` of dire
 This holds with no hypothesis; it is the normalization that carries every coherence of the
 comparison of direct images over to the comparison of inverse images. -/
 theorem modulePullbackCompIso_eq_leftAdjointCompIso
-    (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S) {X Y Z : AlgebraicSpaces B S hS}
+    (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S) {X Y Z : AlgebraicSpaces B S hS}
     (f : X ⟶ Y) (g : Y ⟶ Z) :
     modulePullbackCompIso B S hS f g =
       Adjunction.leftAdjointCompIso (modulePullbackAdjunction B S hS g)
         (modulePullbackAdjunction B S hS f) (modulePullbackAdjunction B S hS (f ≫ g))
         (modulePushforwardCompIso B S hS f g) :=
-  Adjunction.leftAdjointUniq_ofNatIsoRight_comp _ _ _ _
+  CategoryTheory.Adjunction.leftAdjointUniq_ofNatIsoRight_comp _ _ _ _
 
 /-- **Pseudofunctoriality of the direct image of `𝒪`-modules of Stacks 03LU.**
 
 The data of an identification `(𝟙 X)_* ≅ 𝟭` of the direct image along an identity with the
 identity functor, such that the comparison `f_* ∘ g_* ≅ (f ≫ g)_*` of Stacks 03LU satisfies the
 associativity coherence for three composable morphisms and the two unit laws. -/
-structure ModulePushforwardCoherence (B : BigFppfSite.{u}) (S : Scheme.{u})
+structure ModulePushforwardCoherence (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u})
     (hS : B.Contains S) where
   /-- The direct image along an identity is the identity functor. -/
   idIso : ∀ X : AlgebraicSpaces B S hS,
@@ -167,7 +169,7 @@ structure ModulePushforwardCoherence (B : BigFppfSite.{u}) (S : Scheme.{u})
   assoc : ∀ {W X Y Z : AlgebraicSpaces B S hS} (f : W ⟶ X) (g : X ⟶ Y) (h : Y ⟶ Z),
     isoWhiskerLeft (modulePushforward B S hS f) (modulePushforwardCompIso B S hS g h) ≪≫
         modulePushforwardCompIso B S hS f (g ≫ h) =
-      (associator (modulePushforward B S hS f) (modulePushforward B S hS g)
+      (Functor.associator (modulePushforward B S hS f) (modulePushforward B S hS g)
           (modulePushforward B S hS h)).symm ≪≫
         isoWhiskerRight (modulePushforwardCompIso B S hS f g)
           (modulePushforward B S hS h) ≪≫
@@ -194,7 +196,7 @@ theorem modulePullbackCompIso_assoc (hc : ModulePushforwardCoherence B S hS)
     (f : W ⟶ X) (g : X ⟶ Y) (h : Y ⟶ Z) :
     isoWhiskerLeft (modulePullback B S hS h) (modulePullbackCompIso B S hS f g) ≪≫
         modulePullbackCompIso B S hS (f ≫ g) h =
-      (associator (modulePullback B S hS h) (modulePullback B S hS g)
+      (Functor.associator (modulePullback B S hS h) (modulePullback B S hS g)
           (modulePullback B S hS f)).symm ≪≫
         isoWhiskerRight (modulePullbackCompIso B S hS g h) (modulePullback B S hS f) ≪≫
         modulePullbackCompIso B S hS f (g ≫ h) := by
@@ -258,7 +260,7 @@ Taking the composite as a hypothesis rather than writing `f ≫ g` is what lets 
 indexed by a category of test objects use the comparison at a morphism that *equals* a
 composite without first rewriting; the comparison of Stacks 03LU is the case `k = f ≫ g`,
 recorded in `AlgebraicGeometry.Space.modulePullbackTriangle_rfl`. -/
-def modulePullbackTriangle (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+def modulePullbackTriangle (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {X Y Z : AlgebraicSpaces B S hS} {f : X ⟶ Y} {g : Y ⟶ Z} {k : X ⟶ Z} (hk : f ≫ g = k) :
     modulePullback B S hS k ≅ modulePullback B S hS g ⋙ modulePullback B S hS f :=
   eqToIso (congrArg (modulePullback B S hS) hk.symm) ≪≫
@@ -300,7 +302,7 @@ theorem modulePullbackTriangle_congr_left {f f' : X ⟶ Y} (hff : f = f') {g : Y
 
 /-- The comparison of the two iterated inverse images along the two sides of a commuting
 square `e ≫ l = r ≫ q` of morphisms of algebraic spaces. -/
-def modulePullbackSquare (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+def modulePullbackSquare (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {V W X Z : AlgebraicSpaces B S hS} {e : V ⟶ W} {l : W ⟶ Z} {r : V ⟶ X} {q : X ⟶ Z}
     {k : V ⟶ Z} (hk : e ≫ l = k) (hk' : r ≫ q = k) :
     modulePullback B S hS l ⋙ modulePullback B S hS e ≅
@@ -383,3 +385,4 @@ end ModulePushforwardCoherence
 end AlgebraicGeometry.Space
 
 end
+end Stacks

@@ -69,7 +69,7 @@ namespace Stacks.SheafOfModules.DerivedTensorProduct
 
 attribute [local instance] Stacks.hasSheafCompose_forget₂_commRingCat
 
-variable {Z : RingedSite.{u, u, u}}
+variable {Z : AlgebraicGeometry.RingedSite.{u, u, u}}
   [HasSheafify Z.J AddCommGrpCat.{u}]
   [Z.J.WEqualsLocallyBijective AddCommGrpCat.{u}]
   [∀ U : Z.C, HasSheafify (Z.J.over U) AddCommGrpCat.{u}]
@@ -78,17 +78,17 @@ variable {Z : RingedSite.{u, u, u}}
   [∀ (U : Z.C) (W : Over U),
     ((Z.J.over U).over W).WEqualsLocallyBijective AddCommGrpCat.{u}]
 
-attribute [local instance] RingedSite.sliceHasSheafify RingedSite.sliceWEqualsLocallyBijective
-  RingedSite.sliceRestrictionPreservesFiniteLimits
-  RingedSite.sliceRestrictionPreservesFiniteColimits
+attribute [local instance] AlgebraicGeometry.RingedSite.sliceHasSheafify AlgebraicGeometry.RingedSite.sliceWEqualsLocallyBijective
+  AlgebraicGeometry.RingedSite.sliceRestrictionPreservesFiniteLimits
+  AlgebraicGeometry.RingedSite.sliceRestrictionPreservesFiniteColimits
   critGenIterHasSheafify critGenIterWEq critGenTripleHasSheafify critGenTripleWEq
 
-variable [HasDerivedCategory.{d} (RingedSite.Modules.{u, u, u} Z)]
-  [∀ U : Z.C, HasDerivedCategory.{d} (RingedSite.Modules.{u, u, u} (Z.over U))]
+variable [HasDerivedCategory.{d} (AlgebraicGeometry.RingedSite.Modules.{u, u, u} Z)]
+  [∀ U : Z.C, HasDerivedCategory.{d} (AlgebraicGeometry.RingedSite.Modules.{u, u, u} (Z.over U))]
   [∀ (U : Z.C) (W : (Z.over U).C),
-    HasDerivedCategory.{d} (RingedSite.Modules.{u, u, u} ((Z.over U).over W))]
+    HasDerivedCategory.{d} (AlgebraicGeometry.RingedSite.Modules.{u, u, u} ((Z.over U).over W))]
 
-attribute [local instance] RingedSite.sliceHasDerivedCategory sliceDerived
+attribute [local instance] AlgebraicGeometry.RingedSite.sliceHasDerivedCategory sliceDerived
   critGenIterDerived critGenIterRingSheafDerived
 
 /-- **Restriction to a slice is additive on derived categories.** It is the functor induced by
@@ -96,21 +96,21 @@ an exact functor, hence triangulated, hence additive; stated as an instance beca
 `AlgebraicGeometry.RingedSite.derivedRestriction` is a definition which instance search does not
 unfold. -/
 local instance derivedRestrictionAdditiveGeneral (V : Z.C) :
-    (RingedSite.derivedRestriction.{u, u, u, d} Z V).Additive :=
+    (AlgebraicGeometry.RingedSite.derivedRestriction.{u, u, u, d} Z V).Additive :=
   inferInstanceAs ((SheafOfModules.overFunctor.{u}
     (Stacks.SheafOfModules.Tensor.ringSheaf.{u, u, u} Z.O) V).mapDerivedCategory).Additive
 
 /-- **Restriction to a slice preserves binary biproducts on derived categories**, being
 additive. -/
 local instance derivedRestrictionPreservesBinaryBiproductsGeneral (V : Z.C) :
-    PreservesBinaryBiproducts (RingedSite.derivedRestriction.{u, u, u, d} Z V) :=
+    PreservesBinaryBiproducts (AlgebraicGeometry.RingedSite.derivedRestriction.{u, u, u, d} Z V) :=
   preservesBinaryBiproducts_of_preservesBiproducts _
 
 variable
   [∀ U : Z.C, (Stacks.SheafOfModules.Tensor.sheafTensor.{u, u, u, u, u} (Z.over U).O).Additive]
   [∀ (U : Z.C) M,
     ((Stacks.SheafOfModules.Tensor.sheafTensor.{u, u, u, u, u} (Z.over U).O).obj M).Additive]
-  [∀ (U : Z.C) (K L : CochainComplex (RingedSite.Modules.{u, u, u} (Z.over U)) ℤ),
+  [∀ (U : Z.C) (K L : CochainComplex (AlgebraicGeometry.RingedSite.Modules.{u, u, u} (Z.over U)) ℤ),
     HomologicalComplex.HasMapBifunctor K L
       (Stacks.SheafOfModules.Tensor.sheafTensor (Z.over U).O) (ComplexShape.up ℤ)]
   [∀ (U : Z.C) (W : (Z.over U).C),
@@ -119,7 +119,7 @@ variable
     ((Stacks.SheafOfModules.Tensor.sheafTensor.{u, u, u, u, u}
       ((Z.over U).over W).O).obj M).Additive]
   [∀ (U : Z.C) (W : (Z.over U).C)
-    (K L : CochainComplex (RingedSite.Modules.{u, u, u} ((Z.over U).over W)) ℤ),
+    (K L : CochainComplex (AlgebraicGeometry.RingedSite.Modules.{u, u, u} ((Z.over U).over W)) ℤ),
     HomologicalComplex.HasMapBifunctor K L
       (Stacks.SheafOfModules.Tensor.sheafTensor ((Z.over U).over W).O) (ComplexShape.up ℤ)]
 
@@ -130,14 +130,14 @@ omit [∀ (U : Z.C) (W : Over U), HasSheafify ((Z.J.over U).over W) AddCommGrpCa
   [∀ (U : Z.C) (W : Over U),
     ((Z.J.over U).over W).WEqualsLocallyBijective AddCommGrpCat.{u}]
   [∀ (U : Z.C) (W : (Z.over U).C),
-    HasDerivedCategory.{d} (RingedSite.Modules.{u, u, u} ((Z.over U).over W))]
+    HasDerivedCategory.{d} (AlgebraicGeometry.RingedSite.Modules.{u, u, u} ((Z.over U).over W))]
   [∀ (U : Z.C) (W : (Z.over U).C),
     (Stacks.SheafOfModules.Tensor.sheafTensor.{u, u, u, u, u} ((Z.over U).over W).O).Additive]
   [∀ (U : Z.C) (W : (Z.over U).C) M,
     ((Stacks.SheafOfModules.Tensor.sheafTensor.{u, u, u, u, u}
       ((Z.over U).over W).O).obj M).Additive]
   [∀ (U : Z.C) (W : (Z.over U).C)
-    (K L : CochainComplex (RingedSite.Modules.{u, u, u} ((Z.over U).over W)) ℤ),
+    (K L : CochainComplex (AlgebraicGeometry.RingedSite.Modules.{u, u, u} ((Z.over U).over W)) ℤ),
     HomologicalComplex.HasMapBifunctor K L
       (Stacks.SheafOfModules.Tensor.sheafTensor ((Z.over U).over W).O) (ComplexShape.up ℤ)] in
 /-- **Locally finite Tor dimension passes to the first summand of a biproduct.** Restriction to
@@ -145,7 +145,7 @@ a slice is additive, hence carries the biproduct `K ⊞ L` to the biproduct of t
 and Stacks 08G3 applies on the slice. -/
 theorem locallyHasFiniteTorDimension_left_of_biprod_general
     (T : ∀ U : Z.C, DerivedTensorProduct.{u, u, u, d} (Z.over U))
-    (K L : RingedSite.DerivedModules.{u, u, u, d} Z)
+    (K L : AlgebraicGeometry.RingedSite.DerivedModules.{u, u, u, d} Z)
     (h : LocallyHasFiniteTorDimension T (K ⊞ L)) :
     LocallyHasFiniteTorDimension T K := by
   intro U
@@ -153,27 +153,27 @@ theorem locallyHasFiniteTorDimension_left_of_biprod_general
   refine ⟨S, hS, fun {V} f hf => ?_⟩
   obtain ⟨a, b, hamp⟩ := hdata f hf
   exact ⟨a, b, (hasTorAmplitude_of_biprod (T V) _ _ a b
-    (hamp.of_iso ((RingedSite.derivedRestriction.{u, u, u, d} Z V).mapBiprod K L))).1⟩
+    (hamp.of_iso ((AlgebraicGeometry.RingedSite.derivedRestriction.{u, u, u, d} Z V).mapBiprod K L))).1⟩
 
 omit [∀ (U : Z.C) (W : Over U), HasSheafify ((Z.J.over U).over W) AddCommGrpCat.{u}]
   [∀ (U : Z.C) (W : Over U),
     ((Z.J.over U).over W).WEqualsLocallyBijective AddCommGrpCat.{u}]
   [∀ (U : Z.C) (W : (Z.over U).C),
-    HasDerivedCategory.{d} (RingedSite.Modules.{u, u, u} ((Z.over U).over W))]
+    HasDerivedCategory.{d} (AlgebraicGeometry.RingedSite.Modules.{u, u, u} ((Z.over U).over W))]
   [∀ (U : Z.C) (W : (Z.over U).C),
     (Stacks.SheafOfModules.Tensor.sheafTensor.{u, u, u, u, u} ((Z.over U).over W).O).Additive]
   [∀ (U : Z.C) (W : (Z.over U).C) M,
     ((Stacks.SheafOfModules.Tensor.sheafTensor.{u, u, u, u, u}
       ((Z.over U).over W).O).obj M).Additive]
   [∀ (U : Z.C) (W : (Z.over U).C)
-    (K L : CochainComplex (RingedSite.Modules.{u, u, u} ((Z.over U).over W)) ℤ),
+    (K L : CochainComplex (AlgebraicGeometry.RingedSite.Modules.{u, u, u} ((Z.over U).over W)) ℤ),
     HomologicalComplex.HasMapBifunctor K L
       (Stacks.SheafOfModules.Tensor.sheafTensor ((Z.over U).over W).O) (ComplexShape.up ℤ)] in
 /-- **Locally finite Tor dimension passes to the second summand of a biproduct**, by exchanging
 the two summands. -/
 theorem locallyHasFiniteTorDimension_right_of_biprod_general
     (T : ∀ U : Z.C, DerivedTensorProduct.{u, u, u, d} (Z.over U))
-    (K L : RingedSite.DerivedModules.{u, u, u, d} Z)
+    (K L : AlgebraicGeometry.RingedSite.DerivedModules.{u, u, u, d} Z)
     (h : LocallyHasFiniteTorDimension T (K ⊞ L)) :
     LocallyHasFiniteTorDimension T L := by
   intro U
@@ -181,7 +181,7 @@ theorem locallyHasFiniteTorDimension_right_of_biprod_general
   refine ⟨S, hS, fun {V} f hf => ?_⟩
   obtain ⟨a, b, hamp⟩ := hdata f hf
   exact ⟨a, b, (hasTorAmplitude_of_biprod (T V) _ _ a b
-    (hamp.of_iso ((RingedSite.derivedRestriction.{u, u, u, d} Z V).mapBiprod K L))).2⟩
+    (hamp.of_iso ((AlgebraicGeometry.RingedSite.derivedRestriction.{u, u, u, d} Z V).mapBiprod K L))).2⟩
 
 /-- **Stacks 08GA.** Let `(C, O)` be a ringed site and let `K` and `L` be objects of `D(O)`. If
 `K ⊞ L` is perfect, then so is `K`.
@@ -191,26 +191,26 @@ By Stacks 08G8 the biproduct is pseudo-coherent and locally has finite Tor dimen
 backwards gives perfectness. Stacks 08G8 is read against the derived tensor product of Stacks
 06YU on the slices and on the iterated slices; neither occurs in the statement. -/
 theorem isPerfect_left_of_biprod_general
-    (K L : RingedSite.DerivedModules.{u, u, u, d} Z) (h : Z.IsPerfect (K ⊞ L)) :
+    (K L : AlgebraicGeometry.RingedSite.DerivedModules.{u, u, u, d} Z) (h : Z.IsPerfect (K ⊞ L)) :
     Z.IsPerfect K := by
   let T : ∀ U : Z.C, DerivedTensorProduct.{u, u, u, d} (Z.over U) := fun U =>
     _root_.Stacks.SheafOfModules.canonicalDerivedTensorProduct.{u, u, d} (Z.over U)
   obtain ⟨hpc, htor⟩ :=
     (isPerfect_iff_isPseudoCoherent_and_locallyHasFiniteTorDimension_general' T (K ⊞ L)).1 h
   exact (isPerfect_iff_isPseudoCoherent_and_locallyHasFiniteTorDimension_general' T K).2
-    ⟨RingedSite.isPseudoCoherent_left_of_biprod_general Z K L hpc,
+    ⟨AlgebraicGeometry.RingedSite.isPseudoCoherent_left_of_biprod_general Z K L hpc,
       locallyHasFiniteTorDimension_left_of_biprod_general T K L htor⟩
 
 /-- **Stacks 08GA.** If `K ⊞ L` is perfect, then so is `L`. -/
 theorem isPerfect_right_of_biprod_general
-    (K L : RingedSite.DerivedModules.{u, u, u, d} Z) (h : Z.IsPerfect (K ⊞ L)) :
+    (K L : AlgebraicGeometry.RingedSite.DerivedModules.{u, u, u, d} Z) (h : Z.IsPerfect (K ⊞ L)) :
     Z.IsPerfect L := by
   let T : ∀ U : Z.C, DerivedTensorProduct.{u, u, u, d} (Z.over U) := fun U =>
     _root_.Stacks.SheafOfModules.canonicalDerivedTensorProduct.{u, u, d} (Z.over U)
   obtain ⟨hpc, htor⟩ :=
     (isPerfect_iff_isPseudoCoherent_and_locallyHasFiniteTorDimension_general' T (K ⊞ L)).1 h
   exact (isPerfect_iff_isPseudoCoherent_and_locallyHasFiniteTorDimension_general' T L).2
-    ⟨RingedSite.isPseudoCoherent_right_of_biprod_general Z K L hpc,
+    ⟨AlgebraicGeometry.RingedSite.isPseudoCoherent_right_of_biprod_general Z K L hpc,
       locallyHasFiniteTorDimension_right_of_biprod_general T K L htor⟩
 
 end Stacks.SheafOfModules.DerivedTensorProduct

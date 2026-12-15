@@ -65,9 +65,10 @@ Stacks 0A94 are.
 * [Stacks Project, Tag 0A8Z](https://stacks.math.columbia.edu/tag/0A8Z)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory Opposite CochainComplex.HomComplex
+open _root_.CategoryTheory Opposite CochainComplex.HomComplex
 
 universe u v
 
@@ -124,7 +125,7 @@ theorem homologyAddEquiv_mapHomologyIso_homologyπ {K M : CochainComplex C ℤ}
           (K.HomComplex M)).homologyπ 0 (HomologicalComplex.cyclesMap φ.hom 0 z)) =
       ULift.up (((K.HomComplex M).sc 0).homologyπ w) :=
     (ConcreteCategory.congr_hom
-        (ShortComplex.homologyπ_comp_mapHomologyIso_hom ((K.HomComplex M).sc 0)
+        (CategoryTheory.ShortComplex.homologyπ_comp_mapHomologyIso_hom ((K.HomComplex M).sc 0)
           AddCommGrpCat.uliftFunctor.{u}) (HomologicalComplex.cyclesMap φ.hom 0 z)).trans
       (congrArg (ConcreteCategory.hom (AddCommGrpCat.uliftFunctor.{u}.map
         ((K.HomComplex M).sc 0).homologyπ)) hw)
@@ -305,3 +306,4 @@ theorem symm_sheafHomGlobalHomologyEquivDerivedCategoryHom_Q_map
 end AlgebraicGeometry.RingedSite
 
 end
+end Stacks

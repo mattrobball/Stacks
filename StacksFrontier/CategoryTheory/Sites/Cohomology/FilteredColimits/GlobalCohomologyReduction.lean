@@ -91,7 +91,7 @@ lemma isIso_colimit_post_rightDerived_globalSections_of_acyclic (S : Set (Sheaf 
         ∃ K' ∈ S, ∃ g : K' ⟶ G, Sheaf.IsLocallySurjective (g ≫ f))
     (h_product : ∀ K ∈ S, ∀ K' ∈ S,
       ∃ K'' ∈ S, ∃ f : K'' ⟶ K ⨯ K', Sheaf.IsLocallySurjective f)
-    (h_quasiCompact : ∀ K ∈ S, Sheaf.IsQuasiCompact K)
+    (h_quasiCompact : ∀ K ∈ S, CategoryTheory.Sheaf.IsQuasiCompact K)
     {I : Type u} [SmallCategory I] [IsFiltered I]
     (hacyclic : ∀ (n : ℕ) (G : I ⥤ Sheaf J Ab.{u}), (∀ i, Injective (G.obj i)) →
       IsZero (((Sheaf.Γ J Ab.{u}).rightDerived (n + 1)).obj (colimit G)))

@@ -16,15 +16,17 @@ the open subobjects of the limit induced by opens of the least stage (`openAt`,
 `exists_openPresentation`).
 -/
 
+namespace Stacks
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits Opposite TopologicalSpace
 
 namespace AlgebraicGeometry.ExtendingFunctors
+open scoped _root_.AlgebraicGeometry
 
 universe v w u
 
-variable {S : Scheme.{u}}
+variable {S : AlgebraicGeometry.Scheme.{u}}
 
 variable {P : ObjectProperty (Over S)}
 
@@ -88,7 +90,7 @@ open of `S` by objects of the subcategory which are locally of finite presentati
 colimit `F'(Y) = colim_l F(V_l)` is a filtered colimit, so every element of `F'(Y)` is the image
 of an element of some `F(V_l)`. -/
 theorem exists_affineExtensionι_eq (c : Cone (D ⋙ (lfpPart P).ι)) (hc : IsLimit c)
-    (ci : c.pt ≅ Y) (haff : ∀ l, IsAffine (D.obj l).obj.left)
+    (ci : c.pt ≅ Y) (haff : ∀ l, AlgebraicGeometry.IsAffine (D.obj l).obj.left)
     (x : (affineExtension P F).obj (op Y)) :
     ∃ (l : Λ) (y : (lfpRestriction P F).obj (op (D.obj (op l)))),
       affineExtensionι P F (D.obj (op l)) (ci.inv ≫ c.π.app (op l)) y = x :=
@@ -97,7 +99,7 @@ theorem exists_affineExtensionι_eq (c : Cone (D ⋙ (lfpPart P).ι)) (hc : IsLi
 /-- **Two sections coming from the same stage of a presentation and agreeing over an affine
 object agree at a later stage.** -/
 theorem exists_map_eq_of_affineExtensionι_eq (c : Cone (D ⋙ (lfpPart P).ι)) (hc : IsLimit c)
-    (ci : c.pt ≅ Y) (haff : ∀ l, IsAffine (D.obj l).obj.left) {l : Λ}
+    (ci : c.pt ≅ Y) (haff : ∀ l, AlgebraicGeometry.IsAffine (D.obj l).obj.left) {l : Λ}
     (y y' : (lfpRestriction P F).obj (op (D.obj (op l))))
     (h : affineExtensionι P F (D.obj (op l)) (ci.inv ≫ c.π.app (op l)) y
       = affineExtensionι P F (D.obj (op l)) (ci.inv ≫ c.π.app (op l)) y') :
@@ -190,30 +192,30 @@ lemma openAt_preimage (W : (D.obj (op (⊥ : Λ))).obj.left.Opens) {l m : Λᵒ�
     ((D ⋙ (lfpPart P).ι).map φ).left ⁻¹ᵁ (openAt W m.unop) = openAt W l.unop := by
   have h : φ ≫ (homOfLE (bot_le : (⊥ : Λ) ≤ m.unop)).op
       = (homOfLE (bot_le : (⊥ : Λ) ≤ l.unop)).op := Subsingleton.elim _ _
-  rw [openAt, openAt, ← Scheme.Hom.comp_preimage, ← Over.comp_left, ← Functor.map_comp, h]
+  rw [openAt, openAt, ← AlgebraicGeometry.Scheme.Hom.comp_preimage, ← Over.comp_left, ← Functor.map_comp, h]
 
 /-- The inverse image in the limit of a presentation of the opens `openAt W l` is independent
 of the stage. -/
 lemma preimage_openAt (c : Cone (D ⋙ (lfpPart P).ι))
     (W : (D.obj (op (⊥ : Λ))).obj.left.Opens) (l : Λᵒᵖ) :
     (c.π.app l).left ⁻¹ᵁ (openAt W l.unop) = (c.π.app (op (⊥ : Λ))).left ⁻¹ᵁ W := by
-  rw [openAt, ← Scheme.Hom.comp_preimage, ← Over.comp_left, c.w]
+  rw [openAt, ← AlgebraicGeometry.Scheme.Hom.comp_preimage, ← Over.comp_left, c.w]
 
 /-- The structure morphisms over `S` of the open subobjects `openAt W l` of the stages of a
 presentation. -/
 noncomputable def openAtToBase (W : (D.obj (op (⊥ : Λ))).obj.left.Opens) :
-    (botToOver Λ ⋙ opensDiagram ((D ⋙ (lfpPart P).ι) ⋙ Over.forget S) (op (⊥ : Λ)) W) ⟶
+    (botToOver Λ ⋙ AlgebraicGeometry.opensDiagram ((D ⋙ (lfpPart P).ι) ⋙ Over.forget S) (op (⊥ : Λ)) W) ⟶
       (Functor.const Λᵒᵖ).obj S where
   app l := (openAt W l.unop).ι ≫ (D.obj l).obj.hom
   naturality := by
     intro l m φ
-    have h1 := Scheme.Hom.resLE_comp_ι (((D ⋙ (lfpPart P).ι) ⋙ Over.forget S).map φ)
+    have h1 := AlgebraicGeometry.Scheme.Hom.resLE_comp_ι (((D ⋙ (lfpPart P).ι) ⋙ Over.forget S).map φ)
       (U := openAt W m.unop) (V := openAt W l.unop) (le_of_eq (openAt_preimage W φ).symm)
     have h2 : ((D ⋙ (lfpPart P).ι) ⋙ Over.forget S).map φ ≫ (D.obj m).obj.hom
         = (D.obj l).obj.hom := Over.w ((D ⋙ (lfpPart P).ι).map φ)
-    have key : (opensDiagram ((D ⋙ (lfpPart P).ι) ⋙ Over.forget S) (op (⊥ : Λ)) W).map
+    have key : (AlgebraicGeometry.opensDiagram ((D ⋙ (lfpPart P).ι) ⋙ Over.forget S) (op (⊥ : Λ)) W).map
           ((botToOver Λ).map φ)
-        = Scheme.Hom.resLE (((D ⋙ (lfpPart P).ι) ⋙ Over.forget S).map φ)
+        = AlgebraicGeometry.Scheme.Hom.resLE (((D ⋙ (lfpPart P).ι) ⋙ Over.forget S).map φ)
           (openAt W m.unop) (openAt W l.unop) (le_of_eq (openAt_preimage W φ).symm) := rfl
     simp only [Functor.comp_map, Functor.const_obj_obj, Functor.const_obj_map, Category.comp_id]
     rw [key]
@@ -241,74 +243,74 @@ presentation over `S`. The inclusions of the open subobjects assemble into a mor
 systems. -/
 theorem exists_openPresentation (hP1 : HasAffineOpens P)
     (c : Cone (D ⋙ (lfpPart P).ι)) (hc : IsLimit c)
-    (haff : ∀ l, IsAffine (D.obj l).obj.left)
-    (W : (D.obj (op (⊥ : Λ))).obj.left.Opens) (hW : IsAffineOpen W) :
+    (haff : ∀ l, AlgebraicGeometry.IsAffine (D.obj l).obj.left)
+    (W : (D.obj (op (⊥ : Λ))).obj.left.Opens) (hW : AlgebraicGeometry.IsAffineOpen W) :
     ∃ (D' : Λᵒᵖ ⥤ (lfpPart P).FullSubcategory) (r : D' ⟶ D)
       (π' : (Functor.const Λᵒᵖ).obj (overOpen c.pt ((c.π.app (op (⊥ : Λ))).left ⁻¹ᵁ W)) ⟶
         D' ⋙ (lfpPart P).ι)
-      (_ : IsLimit (Cone.mk _ π')) (_ : ∀ l, IsAffine (D'.obj l).obj.left)
+      (_ : IsLimit (Cone.mk _ π')) (_ : ∀ l, AlgebraicGeometry.IsAffine (D'.obj l).obj.left)
       (e : ∀ l : Λᵒᵖ, overOpen (D.obj l).obj (openAt W l.unop) ≅ (D'.obj l).obj),
       (∀ l, (lfpPart P).ι.map (r.app l)
         = (e l).inv ≫ overOpenι (D.obj l).obj (openAt W l.unop)) ∧
       ∀ l, π'.app l ≫ (lfpPart P).ι.map (r.app l)
         = overOpenι c.pt ((c.π.app (op (⊥ : Λ))).left ⁻¹ᵁ W) ≫ c.π.app l := by
   classical
-  have hDaff : ∀ l, IsAffine (((D ⋙ (lfpPart P).ι) ⋙ Over.forget S).obj l) := haff
+  have hDaff : ∀ l, AlgebraicGeometry.IsAffine (((D ⋙ (lfpPart P).ι) ⋙ Over.forget S).obj l) := haff
   have hAffHom : ∀ {i j : Λᵒᵖ} (f : i ⟶ j),
-      IsAffineHom (((D ⋙ (lfpPart P).ι) ⋙ Over.forget S).map f) := by
+      AlgebraicGeometry.IsAffineHom (((D ⋙ (lfpPart P).ι) ⋙ Over.forget S).map f) := by
     intro i j f
     have := hDaff i
     have := hDaff j
-    exact isAffineHom_of_isAffine _
+    exact AlgebraicGeometry.isAffineHom_of_isAffine _
   have hcsch : IsLimit ((Over.forget S).mapCone c) := isLimitOfPreserves (Over.forget S) hc
   have := initial_botToOver Λ
   have hlim := (Functor.Initial.isLimitWhiskerEquiv (botToOver Λ)
-      (opensCone ((D ⋙ (lfpPart P).ι) ⋙ Over.forget S) ((Over.forget S).mapCone c)
+      (AlgebraicGeometry.opensCone ((D ⋙ (lfpPart P).ι) ⋙ Over.forget S) ((Over.forget S).mapCone c)
         (op (⊥ : Λ)) W)).symm
-    (isLimitOpensCone ((D ⋙ (lfpPart P).ι) ⋙ Over.forget S) ((Over.forget S).mapCone c)
+    (AlgebraicGeometry.isLimitOpensCone ((D ⋙ (lfpPart P).ι) ⋙ Over.forget S) ((Over.forget S).mapCone c)
       hcsch (op (⊥ : Λ)) W)
   have hp : ∀ l : Λᵒᵖ, (Cone.whisker (botToOver Λ)
-      (opensCone ((D ⋙ (lfpPart P).ι) ⋙ Over.forget S) ((Over.forget S).mapCone c)
+      (AlgebraicGeometry.opensCone ((D ⋙ (lfpPart P).ι) ⋙ Over.forget S) ((Over.forget S).mapCone c)
         (op (⊥ : Λ)) W)).π.app l ≫ (openAtToBase W).app l
       = ((c.π.app (op (⊥ : Λ))).left ⁻¹ᵁ W).ι ≫ c.pt.hom := by
     intro l
     have key : (Cone.whisker (botToOver Λ)
-          (opensCone ((D ⋙ (lfpPart P).ι) ⋙ Over.forget S) ((Over.forget S).mapCone c)
+          (AlgebraicGeometry.opensCone ((D ⋙ (lfpPart P).ι) ⋙ Over.forget S) ((Over.forget S).mapCone c)
             (op (⊥ : Λ)) W)).π.app l
-        = Scheme.Hom.resLE (c.π.app l).left (openAt W l.unop)
+        = AlgebraicGeometry.Scheme.Hom.resLE (c.π.app l).left (openAt W l.unop)
           ((c.π.app (op (⊥ : Λ))).left ⁻¹ᵁ W) (le_of_eq (preimage_openAt c W l).symm) := rfl
     rw [key, openAtToBase_app]
-    exact (Scheme.Hom.resLE_comp_ι_assoc ..).trans
+    exact (AlgebraicGeometry.Scheme.Hom.resLE_comp_ι_assoc ..).trans
       (congrArg (((c.π.app (op (⊥ : Λ))).left ⁻¹ᵁ W).ι ≫ ·) (Over.w (c.π.app l)))
   have hclift := Over.isLimitLiftCone _ (openAtToBase W) _ _ hp hlim
-  have hOpen : ∀ l : Λᵒᵖ, IsAffineOpen (openAt W l.unop) := by
+  have hOpen : ∀ l : Λᵒᵖ, AlgebraicGeometry.IsAffineOpen (openAt W l.unop) := by
     intro l
     have := hAffHom ((homOfLE (bot_le : (⊥ : Λ) ≤ l.unop)).op)
     exact hW.preimage _
   have hmem : ∀ l : Λᵒᵖ, ∃ Y : Over S, lfpPart P Y ∧
       Nonempty (overOpen (D.obj l).obj (openAt W l.unop) ≅ Y) := by
     intro l
-    have haffl : IsAffine (D.obj l).obj.left := haff l
+    have haffl : AlgebraicGeometry.IsAffine (D.obj l).obj.left := haff l
     obtain ⟨Y, hPY, ⟨i⟩⟩ := hP1 (D.obj l).obj (D.obj l).property.1 ⟨openAt W l.unop, hOpen l⟩
     refine ⟨Y, ⟨hPY, ?_⟩, ⟨i⟩⟩
-    have hlfp : LocallyOfFinitePresentation (D.obj l).obj.hom := (D.obj l).property.2
+    have hlfp : AlgebraicGeometry.LocallyOfFinitePresentation (D.obj l).obj.hom := (D.obj l).property.2
     have hw : i.inv.left ≫ (overOpen (D.obj l).obj (openAt W l.unop)).hom = Y.hom := Over.w i.inv
     have hiso : IsIso i.inv.left := inferInstanceAs (IsIso ((Over.forget S).map i.inv))
     rw [← hw]
-    exact inferInstanceAs (LocallyOfFinitePresentation
+    exact inferInstanceAs (AlgebraicGeometry.LocallyOfFinitePresentation
       (i.inv.left ≫ (openAt W l.unop).ι ≫ (D.obj l).obj.hom))
   choose Y hY e using hmem
   have hGι : ∀ {l m : Λᵒᵖ} (φ : l ⟶ m),
-      (Over.lift (botToOver Λ ⋙ opensDiagram ((D ⋙ (lfpPart P).ι) ⋙ Over.forget S)
+      (Over.lift (botToOver Λ ⋙ AlgebraicGeometry.opensDiagram ((D ⋙ (lfpPart P).ι) ⋙ Over.forget S)
           (op (⊥ : Λ)) W) (openAtToBase W)).map φ
           ≫ overOpenι (D.obj m).obj (openAt W m.unop)
         = overOpenι (D.obj l).obj (openAt W l.unop) ≫ (D ⋙ (lfpPart P).ι).map φ := by
     intro l m φ
     refine Over.OverMorphism.ext ?_
     simp only [Over.comp_left, overOpenι_left, Over.lift_map]
-    exact Scheme.Hom.resLE_comp_ι _ _
+    exact AlgebraicGeometry.Scheme.Hom.resLE_comp_ι _ _
   have hnat : ∀ {l m : Λᵒᵖ} (φ : l ⟶ m),
-      ((Over.lift (botToOver Λ ⋙ opensDiagram ((D ⋙ (lfpPart P).ι) ⋙ Over.forget S)
+      ((Over.lift (botToOver Λ ⋙ AlgebraicGeometry.opensDiagram ((D ⋙ (lfpPart P).ι) ⋙ Over.forget S)
             (op (⊥ : Λ)) W) (openAtToBase W)).copyObj Y (fun l => (e l).some)).map φ
           ≫ ((e m).some.inv ≫ overOpenι (D.obj m).obj (openAt W m.unop))
         = ((e l).some.inv ≫ overOpenι (D.obj l).obj (openAt W l.unop))
@@ -332,25 +334,25 @@ theorem exists_openPresentation (hP1 : HasAffineOpens P)
     (IsLimit.postcomposeHomEquiv _ _).symm hclift, ?_, (fun l => (e l).some),
     (fun l => rfl), ?_⟩
   · intro l
-    have h0 : IsAffine (overOpen (D.obj l).obj (openAt W l.unop)).left := hOpen l
-    have h2 : IsAffine (Y l).left := by
+    have h0 : AlgebraicGeometry.IsAffine (overOpen (D.obj l).obj (openAt W l.unop)).left := hOpen l
+    have h2 : AlgebraicGeometry.IsAffine (Y l).left := by
       have eiso : (Y l).left ≅ (overOpen (D.obj l).obj (openAt W l.unop)).left :=
         ((Over.forget S).mapIso (e l).some).symm
-      exact IsAffine.of_isIso eiso.hom
+      exact AlgebraicGeometry.IsAffine.of_isIso eiso.hom
     exact h2
   · intro l
     have hkey : (Over.liftCone
-          (botToOver Λ ⋙ opensDiagram ((D ⋙ (lfpPart P).ι) ⋙ Over.forget S) (op (⊥ : Λ)) W)
+          (botToOver Λ ⋙ AlgebraicGeometry.opensDiagram ((D ⋙ (lfpPart P).ι) ⋙ Over.forget S) (op (⊥ : Λ)) W)
           (openAtToBase W)
           (Cone.whisker (botToOver Λ)
-            (opensCone ((D ⋙ (lfpPart P).ι) ⋙ Over.forget S) ((Over.forget S).mapCone c)
+            (AlgebraicGeometry.opensCone ((D ⋙ (lfpPart P).ι) ⋙ Over.forget S) ((Over.forget S).mapCone c)
               (op (⊥ : Λ)) W))
           (((c.π.app (op (⊥ : Λ))).left ⁻¹ᵁ W).ι ≫ c.pt.hom) hp).π.app l
           ≫ overOpenι (D.obj l).obj (openAt W l.unop)
         = overOpenι c.pt ((c.π.app (op (⊥ : Λ))).left ⁻¹ᵁ W) ≫ c.π.app l := by
       refine Over.OverMorphism.ext ?_
       simp only [Over.comp_left, overOpenι_left]
-      exact Scheme.Hom.resLE_comp_ι _ _
+      exact AlgebraicGeometry.Scheme.Hom.resLE_comp_ι _ _
     refine Eq.trans ?_ hkey
     refine Eq.trans (Category.assoc _ _ _) ?_
     exact congrArg (fun k => _ ≫ k) (Iso.hom_inv_id_assoc (e l).some _)
@@ -360,3 +362,4 @@ end OpenPresentation
 end AlgebraicGeometry.ExtendingFunctors
 
 end
+end Stacks

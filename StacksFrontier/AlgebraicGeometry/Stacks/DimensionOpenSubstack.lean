@@ -72,15 +72,17 @@ descent universe at which algebraicity is tested; the two are independent.
 * [Stacks Project, Tag 0DRN](https://stacks.math.columbia.edu/tag/0DRN)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 universe u w
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 variable {𝒱 𝒳 : AlgebraicStacks.{u, w} B S hS}
 
@@ -125,8 +127,8 @@ theorem relativeStackDimensionAt_eq_zero_of_isOpenImmersion (j : 𝒱 ⟶ 𝒳)
   obtain ⟨p, q, hp, hq⟩ := exists_admissible_fieldFibreStackDimensionAt B S hS j v
   rw [relativeStackDimensionAt_eq_fieldFibreStackDimensionAt.{u, w} B S hS j hjft h𝒱 h𝒳 v p q
     hp hq]
-  have hsqc : Bicategory.IsTwoFibreProduct (fieldFibreStackSquare B S hS j p).underlying :=
-    CatFiberedInGroupoids.isTwoFibreProduct_twoFibreProductSquare.{u, u, u + 1, u + 1}
+  have hsqc : CategoryTheory.Bicategory.IsTwoFibreProduct (fieldFibreStackSquare B S hS j p).underlying :=
+    CategoryTheory.CatFiberedInGroupoids.isTwoFibreProduct_twoFibreProductSquare.{u, u, u + 1, u + 1}
       (fieldValuedPointStackMorphism.{u, w} B S hS 𝒳 p).hom j.hom
   have hZrep : IsRepresentableByAlgebraicSpace B S hS
       (fieldFibreStackSquare B S hS j p).pt.val :=
@@ -147,7 +149,7 @@ theorem relativeStackDimensionAt_eq_zero_of_isOpenImmersion (j : 𝒱 ⟶ 𝒳)
   have hopenimm : Space.IsOpenImmersion B S hS
       (representingMap B S hS (fieldFibreStackSquare B S hS j p).pt.val
         (schemeFibredCategory B S hS p.base) W (yoneda.obj p.base) eW
-        (PresheafOfCategories.sliceElementsEquivalenceOver p.base)
+        (CategoryTheory.PresheafOfCategories.sliceElementsEquivalenceOver p.base)
         (fieldFibreStackSquare B S hS j p).fst.hom) :=
     isOpenImmersion_representingMap B S hS (fieldFibreStackSquare B S hS j p).fst.hom
       (isRepresentableByAlgebraicSpaces_baseChange.{u, u, u + 1} B S hS
@@ -157,7 +159,7 @@ theorem relativeStackDimensionAt_eq_zero_of_isOpenImmersion (j : 𝒱 ⟶ 𝒳)
         𝒱.val 𝒳.val (schemeFibredCategory B S hS p.base) j.hom
         (fieldValuedPointStackMorphism.{u, w} B S hS 𝒳 p).hom _ hsqc hj.2)
       W (yoneda.obj p.base) hW (isAlgebraicSpace_yoneda B S hS p.base) eW
-      (PresheafOfCategories.sliceElementsEquivalenceOver p.base)
+      (CategoryTheory.PresheafOfCategories.sliceElementsEquivalenceOver p.base)
   -- so the fibre has dimension zero at `x`
   have hdim : Space.dimensionAtPoint B S hS W hW x = 0 := by
     rw [Space.dimensionAtPoint_eq_of_isEtale B S hS hW (isAlgebraicSpace_yoneda B S hS p.base) _
@@ -280,3 +282,4 @@ theorem relativeStackDimensionAt_pointsMap_eq_of_isOpenImmersion
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

@@ -62,9 +62,10 @@ one — the shape `Stacks.SheafOfModules.reindexRing` abbreviates and that
 * [Stacks Project, Tag 06W9](https://stacks.math.columbia.edu/tag/06W9)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open AlgebraicGeometry CategoryTheory
+open _root_.AlgebraicGeometry _root_.CategoryTheory
 
 universe u v w
 
@@ -77,7 +78,7 @@ the slice at `x`, including all restriction maps. -/
 theorem ringStructureSheafCore_overPost
     (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
     {𝒳 : Type v} [Category.{w} 𝒳]
-    (p : 𝒳 ⥤ BigFppfOver B S hS) (hp : p.IsFiberedInGroupoids)
+    (p : 𝒳 ⥤ BigFppfOver B S hS) (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p))
     (τ : GrothendieckTopology B.Schemes) (hτ : τ ≤ B.topology) (x : 𝒳) :
     (Over.forget x).op ⋙ (ringStructureSheafCore B S hS p hp τ hτ).obj =
       (Over.post (X := x) (p ⋙ Over.forget (B.obj hS))).op ⋙
@@ -86,7 +87,7 @@ theorem ringStructureSheafCore_overPost
 
 variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
   {𝒳 : Type v} [Category.{w} 𝒳]
-  (p : 𝒳 ⥤ BigFppfOver B S hS) (hp : p.IsFiberedInGroupoids)
+  (p : 𝒳 ⥤ BigFppfOver B S hS) (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p))
 
 /-- **Stacks 06W0** as an equivalence of categories `𝒳/x ≌ (Sch/U)`, `U = p(x)`: the canonical
 functor `CategoryTheory.Over.post` of `AlgebraicGeometry.Stack.isEquivalence_overPost`, with the
@@ -165,3 +166,4 @@ theorem sheafPushforwardContinuous_baseRingStructureSheaf
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

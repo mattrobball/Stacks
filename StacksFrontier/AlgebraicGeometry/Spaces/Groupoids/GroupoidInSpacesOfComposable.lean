@@ -86,9 +86,10 @@ identification is chosen.
 * [Stacks Project, Tag 06K3](https://stacks.math.columbia.edu/tag/06K3)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 namespace Deformation.PointwiseGroupoid
 
@@ -181,10 +182,11 @@ theorem isPullback_comp_snd (H : PointwiseGroupoid source target comp) :
 end Deformation.PointwiseGroupoid
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
-variable {C : BigFppfSite.{u}} {S : Scheme.{u}} {hS : C.Contains S}
+variable {C : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : C.Contains S}
 
 /-- Two equal morphisms of set-valued presheaves agree at every point. -/
 theorem natTrans_app_congr {F G : (BigFppfOver C S hS)ᵒᵖ ⥤ Type u} {a b : F ⟶ G}
@@ -528,3 +530,4 @@ end Space
 end AlgebraicGeometry
 
 end
+end Stacks

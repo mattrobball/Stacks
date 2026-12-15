@@ -85,14 +85,14 @@ def pushforwardSectionsIso (f : X ⟶ S) :
 /-- **Serre vanishing as right acyclicity.** A quasi-coherent module on an affine scheme is
 right acyclic for global sections. -/
 theorem rightAcyclic_sectionsFunctor_of_isQuasicoherent (S : Scheme.{u}) [IsAffine S]
-    (F : S.Modules) [F.IsQuasicoherent] : (sectionsFunctor S ⊤).rightAcyclic F := by
+    (F : S.Modules) [F.IsQuasicoherent] : (CategoryTheory.Functor.rightAcyclic (sectionsFunctor S ⊤) F) := by
   refine (rightAcyclic_iff_isZero_rightDerived (sectionsFunctor S ⊤) F).2 fun p hp ↦ ?_
   have hAb : IsZero (((sectionsFunctor S ⊤ ⋙
       forget₂ (ModuleCat.{u} Γ(S, ⊤)) AddCommGrpCat.{u}).rightDerived p).obj F) :=
     Stacks.Cohomology.Cech.isZero_hgroup_of_isAffineOpen S F ⊤ (isAffineOpen_top S) p hp
   exact ModuleCat.isZero_iff_subsingleton.mpr (AddCommGrpCat.subsingleton_of_isZero
-    (hAb.of_iso (((sectionsFunctor S ⊤).rightDerivedCompIso
-      (forget₂ (ModuleCat.{u} Γ(S, ⊤)) AddCommGrpCat.{u}) p).app F).symm))
+    (hAb.of_iso (((CategoryTheory.Functor.rightDerivedCompIso (sectionsFunctor S ⊤)
+      (forget₂ (ModuleCat.{u} Γ(S, ⊤)) AddCommGrpCat.{u}) p)).app F).symm))
 
 /-! ### Exactness of global sections on a pushed-forward injective resolution -/
 
@@ -112,12 +112,12 @@ theorem preservesLeftHomologyOf_pushforward_injectiveResolution (n : ℕ)
         (injectiveResolution ((quasicoherentInclusion X).obj A)).cocomplex).sc n) := by
   have hqc : ((quasicoherentInclusion X).obj A).IsQuasicoherent := A.property
   set I := injectiveResolution ((quasicoherentInclusion X).obj A)
-  refine ((sectionsFunctor S ⊤).rightAcyclic_cycles_and_preservesLeftHomologyOf_sc _
-    (fun i ↦ ?_) (fun i ↦ ?_) n).2
+  refine ((CategoryTheory.Functor.rightAcyclic_cycles_and_preservesLeftHomologyOf_sc (sectionsFunctor S ⊤) _
+    (fun i ↦ ?_) (fun i ↦ ?_) n)).2
   · exact Stacks.SchemeCohomology.rightAcyclic_schemePushforward_obj f ⊤ _ (I.injective i)
   · have := Stacks.AlgebraicGeometry.HigherDirectImageQcoh.isQuasicoherent_rightDerived f
       ((quasicoherentInclusion X).obj A) i
-    exact (sectionsFunctor S ⊤).rightAcyclic.prop_of_iso
+    exact (CategoryTheory.Functor.rightAcyclic (sectionsFunctor S ⊤)).prop_of_iso
       (I.isoRightDerivedObj (Scheme.Modules.pushforward f) i)
       (rightAcyclic_sectionsFunctor_of_isQuasicoherent S
         (((Scheme.Modules.pushforward f).rightDerived i).obj
@@ -133,10 +133,10 @@ def sectionsRightDerivedPushforwardIso (n : ℕ) :
   have : (ModuleCat.restrictScalars f.appTop.hom).PreservesHomology :=
     Stacks.Cohomology.CechAcyclic.preservesHomology_restrictScalars f.appTop.hom
   Functor.isoWhiskerLeft (quasicoherentInclusion X)
-      (((sectionsFunctor X ⊤).rightDerivedCompIso
-        (ModuleCat.restrictScalars f.appTop.hom) n).symm ≪≫
-      Functor.rightDerivedIsoOfNatIso (pushforwardSectionsIso f).symm n) ≪≫
-    (Functor.rightDerivedCompIsoOfPreservesLeftHomology (quasicoherentInclusion X)
+      (((CategoryTheory.Functor.rightDerivedCompIso (sectionsFunctor X ⊤)
+        (ModuleCat.restrictScalars f.appTop.hom) n)).symm ≪≫
+      CategoryTheory.Functor.rightDerivedIsoOfNatIso (pushforwardSectionsIso f).symm n) ≪≫
+    (CategoryTheory.Functor.rightDerivedCompIsoOfPreservesLeftHomology (quasicoherentInclusion X)
       (Scheme.Modules.pushforward f) (sectionsFunctor S ⊤) n
       (preservesLeftHomologyOf_pushforward_injectiveResolution f n)).symm
 
@@ -148,9 +148,9 @@ schemes with `S` affine. For every `q : ℤ` the cohomology `H^q(X, F)` of a qua
 @[stacks 01XK, ega "III 1.4.14" "affine base, Z=point"]
 def cohomologyIsoSectionsRightDerivedPushforward (q : ℤ) :
     quasicoherentInclusion X ⋙
-        (sectionsFunctor X ⊤).rightDerivedPlus q ⋙ ModuleCat.restrictScalars f.appTop.hom ≅
+        (CategoryTheory.Functor.rightDerivedPlus (sectionsFunctor X ⊤) q) ⋙ ModuleCat.restrictScalars f.appTop.hom ≅
       quasicoherentInclusion X ⋙
-        (Scheme.Modules.pushforward f).rightDerivedPlus q ⋙ sectionsFunctor S ⊤ := by
+        (CategoryTheory.Functor.rightDerivedPlus (Scheme.Modules.pushforward f) q) ⋙ sectionsFunctor S ⊤ := by
   by_cases hq : 0 ≤ q
   · rw [show q = (q.toNat : ℤ) from (Int.toNat_of_nonneg hq).symm]
     exact Functor.isoWhiskerLeft (quasicoherentInclusion X)

@@ -92,7 +92,7 @@ is plumbing, and tagging it would register a result that is not there.
 @[expose] public section
 
 open CategoryTheory MonoidalCategory TopologicalSpace AlgebraicGeometry
-open RingedSpaceModuleAdjunction Stacks.RingedSpace PresheafOfModules
+open _root_.Stacks.RingedSpaceModuleAdjunction Stacks.RingedSpace PresheafOfModules
 
 open scoped TensorProduct
 

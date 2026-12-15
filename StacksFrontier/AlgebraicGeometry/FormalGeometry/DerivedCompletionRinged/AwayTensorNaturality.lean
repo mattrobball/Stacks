@@ -70,25 +70,27 @@ natural isomorphism of bifunctors, so its naturality at `(𝟙, τ)` is exactly 
 * [Stacks Project, Tag 099B](https://stacks.math.columbia.edu/tag/099B)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite AlgebraicGeometry.SheafOfModules
-open IsLocalization.Away
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite AlgebraicGeometry.SheafOfModules
+open _root_.IsLocalization.Away
 
 universe u
 
 namespace AlgebraicGeometry.RingedSite
+open scoped _root_.AlgebraicGeometry
 
 variable (X : RingedSite.{u, u, u}) [HasWeakSheafify X.J CommRingCat.{u}]
 
 section Dvd
 
-variable {h h' : Presheaf.globalSections (X.O.obj ⋙ forget CommRingCat.{u})}
+variable {h h' : CategoryTheory.Presheaf.globalSections (X.O.obj ⋙ forget CommRingCat.{u})}
 
 omit [HasWeakSheafify X.J CommRingCat.{u}] in
 /-- Every power of `h` is invertible in the sectionwise localization at `h`. -/
 theorem isUnit_toAwayPresheaf_self
-    (k : Presheaf.globalSections (X.O.obj ⋙ forget CommRingCat.{u})) (U : X.Cᵒᵖ) (n : ℕ) :
+    (k : CategoryTheory.Presheaf.globalSections (X.O.obj ⋙ forget CommRingCat.{u})) (U : X.Cᵒᵖ) (n : ℕ) :
     IsUnit (((toAwayPresheaf k).app U).hom (globalSectionVal k U ^ n)) :=
   IsLocalization.map_units ((awayPresheaf k).obj U)
     (⟨globalSectionVal k U ^ n, n, rfl⟩ : (awayMultiplicativeSubpresheaf k).obj U)
@@ -110,7 +112,7 @@ theorem isUnit_toAwaySheaf_of_dvd (U : X.Cᵒᵖ)
 omit [HasWeakSheafify X.J CommRingCat.{u}] in
 /-- Divisibility of the values is inherited by the products with a fixed global section. -/
 theorem dvd_globalSectionVal_mulGlobalSection
-    (g : Presheaf.globalSections (X.O.obj ⋙ forget CommRingCat.{u})) (U : X.Cᵒᵖ)
+    (g : CategoryTheory.Presheaf.globalSections (X.O.obj ⋙ forget CommRingCat.{u})) (U : X.Cᵒᵖ)
     (hd : globalSectionVal h U ∣ globalSectionVal h' U) :
     globalSectionVal (mulGlobalSection X g h) U ∣
       globalSectionVal (mulGlobalSection X g h') U := by
@@ -121,7 +123,7 @@ end Dvd
 
 section PresheafTransition
 
-variable {h h' : Presheaf.globalSections (X.O.obj ⋙ forget CommRingCat.{u})}
+variable {h h' : CategoryTheory.Presheaf.globalSections (X.O.obj ⋙ forget CommRingCat.{u})}
   (hu : ∀ (U : X.Cᵒᵖ) (n : ℕ),
     IsUnit (((toAwayPresheaf h').app U).hom (globalSectionVal h U ^ n)))
 
@@ -219,8 +221,8 @@ end PresheafTransition
 
 section SectionNaturality
 
-variable (g : Presheaf.globalSections (X.O.obj ⋙ forget CommRingCat.{u}))
-  {h h' : Presheaf.globalSections (X.O.obj ⋙ forget CommRingCat.{u})}
+variable (g : CategoryTheory.Presheaf.globalSections (X.O.obj ⋙ forget CommRingCat.{u}))
+  {h h' : CategoryTheory.Presheaf.globalSections (X.O.obj ⋙ forget CommRingCat.{u})}
   (hu : ∀ (U : X.Cᵒᵖ) (n : ℕ),
     IsUnit (((toAwayPresheaf h').app U).hom (globalSectionVal h U ^ n)))
   (huM : ∀ (U : X.Cᵒᵖ) (n : ℕ),
@@ -292,28 +294,28 @@ theorem awayTensorSectionIso_naturality_right_tmul (U : X.Cᵒᵖ)
   let := isLocalizationAway_away_mul X g h U
   let := isLocalizationAway_away_mul X g h' U
   have hL : (awayPresheafTransitionAlgHomOfIsUnit X huM U).comp
-        (toMulLeft (globalSectionVal g U) (globalSectionVal h U) ((awayPresheaf g).obj U)
+        (IsLocalization.Away.toMulLeft (globalSectionVal g U) (globalSectionVal h U) ((awayPresheaf g).obj U)
           ((awayPresheaf (mulGlobalSection X g h)).obj U)) =
-      toMulLeft (globalSectionVal g U) (globalSectionVal h' U) ((awayPresheaf g).obj U)
+      IsLocalization.Away.toMulLeft (globalSectionVal g U) (globalSectionVal h' U) ((awayPresheaf g).obj U)
         ((awayPresheaf (mulGlobalSection X g h')).obj U) :=
     (IsLocalization.algHom_subsingleton (Submonoid.powers (globalSectionVal g U))).elim _ _
   have hR : (awayPresheafTransitionAlgHomOfIsUnit X huM U).comp
-        (toMulRight (globalSectionVal g U) (globalSectionVal h U) ((awayPresheaf h).obj U)
+        (IsLocalization.Away.toMulRight (globalSectionVal g U) (globalSectionVal h U) ((awayPresheaf h).obj U)
           ((awayPresheaf (mulGlobalSection X g h)).obj U)) =
-      (toMulRight (globalSectionVal g U) (globalSectionVal h' U) ((awayPresheaf h').obj U)
+      (IsLocalization.Away.toMulRight (globalSectionVal g U) (globalSectionVal h' U) ((awayPresheaf h').obj U)
           ((awayPresheaf (mulGlobalSection X g h')).obj U)).comp
         (awayPresheafTransitionAlgHomOfIsUnit X hu U) :=
     (IsLocalization.algHom_subsingleton (Submonoid.powers (globalSectionVal h U))).elim _ _
   have hLx : ((awayPresheafTransitionOfIsUnit X huM).app U).hom
-        (toMulLeft (globalSectionVal g U) (globalSectionVal h U) ((awayPresheaf g).obj U)
+        (IsLocalization.Away.toMulLeft (globalSectionVal g U) (globalSectionVal h U) ((awayPresheaf g).obj U)
           ((awayPresheaf (mulGlobalSection X g h)).obj U) x) =
-      toMulLeft (globalSectionVal g U) (globalSectionVal h' U) ((awayPresheaf g).obj U)
+      IsLocalization.Away.toMulLeft (globalSectionVal g U) (globalSectionVal h' U) ((awayPresheaf g).obj U)
         ((awayPresheaf (mulGlobalSection X g h')).obj U) x :=
     DFunLike.congr_fun hL x
   have hRy : ((awayPresheafTransitionOfIsUnit X huM).app U).hom
-        (toMulRight (globalSectionVal g U) (globalSectionVal h U) ((awayPresheaf h).obj U)
+        (IsLocalization.Away.toMulRight (globalSectionVal g U) (globalSectionVal h U) ((awayPresheaf h).obj U)
           ((awayPresheaf (mulGlobalSection X g h)).obj U) y) =
-      toMulRight (globalSectionVal g U) (globalSectionVal h' U) ((awayPresheaf h').obj U)
+      IsLocalization.Away.toMulRight (globalSectionVal g U) (globalSectionVal h' U) ((awayPresheaf h').obj U)
         ((awayPresheaf (mulGlobalSection X g h')).obj U)
         (((awayPresheafTransitionOfIsUnit X hu).app U).hom y) :=
     DFunLike.congr_fun hR y
@@ -346,7 +348,7 @@ end SectionNaturality
 
 section Sheafification
 
-variable {h h' : Presheaf.globalSections (X.O.obj ⋙ forget CommRingCat.{u})}
+variable {h h' : CategoryTheory.Presheaf.globalSections (X.O.obj ⋙ forget CommRingCat.{u})}
 
 omit [HasWeakSheafify X.J CommRingCat.{u}] in
 /-- The map from a sheaf of modules into a sheafification is natural in the presheaf: this is
@@ -398,8 +400,8 @@ end Sheafification
 
 section SheafNaturality
 
-variable (g : Presheaf.globalSections (X.O.obj ⋙ forget CommRingCat.{u}))
-  {h h' : Presheaf.globalSections (X.O.obj ⋙ forget CommRingCat.{u})}
+variable (g : CategoryTheory.Presheaf.globalSections (X.O.obj ⋙ forget CommRingCat.{u}))
+  {h h' : CategoryTheory.Presheaf.globalSections (X.O.obj ⋙ forget CommRingCat.{u})}
   (hu : ∀ (U : X.Cᵒᵖ) (n : ℕ),
     IsUnit (((toAwayPresheaf h').app U).hom (globalSectionVal h U ^ n)))
   (huM : ∀ (U : X.Cᵒᵖ) (n : ℕ),
@@ -422,7 +424,7 @@ end SheafNaturality
 
 section Bridge
 
-variable {h h' : Presheaf.globalSections (X.O.obj ⋙ forget CommRingCat.{u})}
+variable {h h' : CategoryTheory.Presheaf.globalSections (X.O.obj ⋙ forget CommRingCat.{u})}
 
 /-- **The bridge of `AwayTensorBridge.lean` is natural in `h`**: the same statement as
 `AlgebraicGeometry.RingedSite.awaySheafificationIsoAwayModule_naturality`, at the spelling of
@@ -445,13 +447,13 @@ section Assembly
 
 attribute [local implicit_reducible] Stacks.SheafOfModules.Tensor.ringSheaf
 
-variable (g : Presheaf.globalSections (X.O.obj ⋙ forget CommRingCat.{u}))
-  {h h' : Presheaf.globalSections (X.O.obj ⋙ forget CommRingCat.{u})}
+variable (g : CategoryTheory.Presheaf.globalSections (X.O.obj ⋙ forget CommRingCat.{u}))
+  {h h' : CategoryTheory.Presheaf.globalSections (X.O.obj ⋙ forget CommRingCat.{u})}
 
 /-- The fourfold composite that `AlgebraicGeometry.RingedSite.awayTensorSheafIso` is, written
 out. -/
 theorem awayTensorSheafIso_hom
-    (k : Presheaf.globalSections (X.O.obj ⋙ forget CommRingCat.{u})) :
+    (k : CategoryTheory.Presheaf.globalSections (X.O.obj ⋙ forget CommRingCat.{u})) :
     (awayTensorSheafIso X g k).hom =
       (Functor.uncurry.obj (Stacks.SheafOfModules.Tensor.sheafTensor.{u, u, u} X.O)).map
           (((awayModuleSheafificationIso X g).inv, (awayModuleSheafificationIso X k).inv) :
@@ -599,3 +601,4 @@ end Assembly
 end AlgebraicGeometry.RingedSite
 
 end
+end Stacks

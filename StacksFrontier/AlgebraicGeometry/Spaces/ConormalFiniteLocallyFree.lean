@@ -56,20 +56,22 @@ points because it is a base change of the given chart, composed with Stacks 060D
 * [Stacks Project, Tag 060D](https://stacks.math.columbia.edu/tag/060D)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-! ### Finite local freeness and the inverse image of modules -/
 
 /-- Finite local freeness on the site is invariant under isomorphism of modules. -/
-private theorem isFiniteLocallyFreeOnSite_iff_of_iso {B : BigFppfSite.{u}} {S : Scheme.{u}}
+private theorem isFiniteLocallyFreeOnSite_iff_of_iso {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}}
     {hS : B.Contains S} {X : AlgebraicSpaces B S hS} {M N : Modules.{u, u} B S hS X.obj X.property}
     (e : M ≅ N) :
     SheafOfModules.IsFiniteLocallyFreeOnSite M ↔ SheafOfModules.IsFiniteLocallyFreeOnSite N :=
@@ -128,7 +130,7 @@ public theorem isFiniteLocallyFreeOnSite_conormalModule_preimage_iff
   have hW : IsClosedSubspace B S hS (Z.val.preimage g.hom) :=
     isClosedSubspace_preimage B S hS g.hom Z.val X'.property V'.property Z.property
   have hsq : IsPullback (Z.val.fromPreimage g.hom) (Z.val.preimage g.hom).ι Z.val.ι g.hom :=
-    Subfunctor.isPullback_preimage g.hom Z.val
+    CategoryTheory.Subfunctor.isPullback_preimage g.hom Z.val
   have hsqS : IsPullback
       (ObjectProperty.homMk (Z.val.fromPreimage g.hom) :
         (⟨(Z.val.preimage g.hom).toFunctor, hW.1⟩ : AlgebraicSpaces B S hS) ⟶
@@ -155,3 +157,4 @@ public theorem isFiniteLocallyFreeOnSite_conormalModule_preimage_iff
 end AlgebraicGeometry.Space
 
 end
+end Stacks

@@ -125,18 +125,20 @@ three corners is kept.
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe v u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- **Transport of a closed immersion into a fibre product along three isomorphisms.** If the
 two legs of a comparison into `Y² ×_{Y⁴} Y³` become, after three isomorphisms `Y² ≅ Y²'`,
 `Y³ ≅ Y³'`, `Y⁴ ≅ Y⁴'` compatible with the two morphisms into the fourth object, the legs of a
 comparison into `Y²' ×_{Y⁴'} Y³'` which is a closed immersion, then the original comparison is a
 closed immersion too. -/
-theorem isClosedImmersion_pullback_lift_of_isIso {X₁ Y₂ Y₃ Y₄ Y₂' Y₃' Y₄' : Scheme.{u}}
+theorem isClosedImmersion_pullback_lift_of_isIso {X₁ Y₂ Y₃ Y₄ Y₂' Y₃' Y₄' : AlgebraicGeometry.Scheme.{u}}
     {β : Y₂ ⟶ Y₄} {α : Y₃ ⟶ Y₄} {β' : Y₂' ⟶ Y₄'} {α' : Y₃' ⟶ Y₄'}
     {u : X₁ ⟶ Y₂} {v : X₁ ⟶ Y₃} {u' : X₁ ⟶ Y₂'} {v' : X₁ ⟶ Y₃'}
     (f₂ : Y₂ ⟶ Y₂') (f₃ : Y₃ ⟶ Y₃') (f₄ : Y₄ ⟶ Y₄')
@@ -144,17 +146,17 @@ theorem isClosedImmersion_pullback_lift_of_isIso {X₁ Y₂ Y₃ Y₄ Y₂' Y₃
     (e₁ : β ≫ f₄ = f₂ ≫ β') (e₂ : α ≫ f₄ = f₃ ≫ α')
     (hu : u ≫ f₂ = u') (hv : v ≫ f₃ = v')
     (hc : u ≫ β = v ≫ α) (hc' : u' ≫ β' = v' ≫ α')
-    (h' : IsClosedImmersion (pullback.lift u' v' hc')) :
-    IsClosedImmersion (pullback.lift u v hc) := by
+    (h' : AlgebraicGeometry.IsClosedImmersion (pullback.lift u' v' hc')) :
+    AlgebraicGeometry.IsClosedImmersion (pullback.lift u v hc) := by
   have key : pullback.lift u v hc ≫ pullback.map β α β' α' f₂ f₃ f₄ e₁ e₂ =
       pullback.lift u' v' hc' := by
     refine pullback.hom_ext ?_ ?_
     · rw [Category.assoc, pullback.lift_fst, pullback.lift_fst_assoc, pullback.lift_fst, hu]
     · rw [Category.assoc, pullback.lift_snd, pullback.lift_snd_assoc, pullback.lift_snd, hv]
-  have hcomp : IsClosedImmersion
+  have hcomp : AlgebraicGeometry.IsClosedImmersion
       (pullback.lift u v hc ≫ pullback.map β α β' α' f₂ f₃ f₄ e₁ e₂) := by
     rwa [key]
-  exact (MorphismProperty.cancel_right_of_respectsIso (P := @IsClosedImmersion) _
+  exact (MorphismProperty.cancel_right_of_respectsIso (P := @AlgebraicGeometry.IsClosedImmersion) _
     (pullback.map β α β' α' f₂ f₃ f₄ e₁ e₂)).mp hcomp
 
 namespace LimitNoetherianSituation
@@ -164,7 +166,7 @@ variable {I : Type v} [Preorder I] [Nonempty I] [IsDirected I (· ≤ ·)]
 
 namespace MorphismAt
 
-variable {X₁ X₂ X₃ X₄ : Scheme.{u}} {s₁ : X₁ ⟶ D.limitScheme} {s₂ : X₂ ⟶ D.limitScheme}
+variable {X₁ X₂ X₃ X₄ : AlgebraicGeometry.Scheme.{u}} {s₁ : X₁ ⟶ D.limitScheme} {s₂ : X₂ ⟶ D.limitScheme}
   {s₃ : X₃ ⟶ D.limitScheme} {s₄ : X₄ ⟶ D.limitScheme}
   {p : X₁ ⟶ X₃} {q : X₁ ⟶ X₂} {a : X₃ ⟶ X₄} {b : X₂ ⟶ X₄}
   {G₁ : GoodDiagram D s₁} {G₂ : GoodDiagram D s₂} {G₃ : GoodDiagram D s₃}
@@ -196,12 +198,12 @@ theorem isClosedImmersion_fibreComparisonApp_congr (P : MorphismAt D p G₁ G₃
     (hA : A.maps.app j = A'.maps.app j) (hB : B.maps.app j = B'.maps.app j)
     (hj : P.maps.app j ≫ A.maps.app j = Q.maps.app j ≫ B.maps.app j)
     (hj' : P.maps.app j ≫ A'.maps.app j = Q.maps.app j ≫ B'.maps.app j)
-    (hci : IsClosedImmersion (fibreComparisonApp P Q A' B' j hj')) :
-    IsClosedImmersion (fibreComparisonApp P Q A B j hj) := by
-  have hcomp : IsClosedImmersion
+    (hci : AlgebraicGeometry.IsClosedImmersion (fibreComparisonApp P Q A' B' j hj')) :
+    AlgebraicGeometry.IsClosedImmersion (fibreComparisonApp P Q A B j hj) := by
+  have hcomp : AlgebraicGeometry.IsClosedImmersion
       (fibreComparisonApp P Q A B j hj ≫ (pullback.congrHom hB hA).hom) := by
     rwa [fibreComparisonApp_comp_congrHom P Q j hA hB hj hj']
-  exact (MorphismProperty.cancel_right_of_respectsIso (P := @IsClosedImmersion) _
+  exact (MorphismProperty.cancel_right_of_respectsIso (P := @AlgebraicGeometry.IsClosedImmersion) _
     (pullback.congrHom hB hA).hom).mp hcomp
 
 /-- **Independence of the closed immersion from the choice of good diagrams for the last three
@@ -233,14 +235,14 @@ theorem isClosedImmersion_fibreComparisonApp_of_iso
           ((E₃'.comp' A).ofIdComp.comp' E₄).ofCompId.maps.app j =
         (Q.comp' E₂).ofCompId.maps.app j ≫
           ((E₂'.comp' B).ofIdComp.comp' E₄).ofCompId.maps.app j)
-    (hci : IsClosedImmersion (fibreComparisonApp (P.comp' E₃).ofCompId (Q.comp' E₂).ofCompId
+    (hci : AlgebraicGeometry.IsClosedImmersion (fibreComparisonApp (P.comp' E₃).ofCompId (Q.comp' E₂).ofCompId
       ((E₃'.comp' A).ofIdComp.comp' E₄).ofCompId ((E₂'.comp' B).ofIdComp.comp' E₄).ofCompId
       j hj')) :
-    IsClosedImmersion (fibreComparisonApp P Q A B j hj) := by
+    AlgebraicGeometry.IsClosedImmersion (fibreComparisonApp P Q A B j hj) := by
   have : IsIso (E₂.maps.app j) := ⟨_, hc₂, hc₂'⟩
   have : IsIso (E₃.maps.app j) := ⟨_, hc₃, hc₃'⟩
   have : IsIso (E₄.maps.app j) := ⟨_, hc₄, hc₄'⟩
-  change IsClosedImmersion (pullback.lift (Q.maps.app j) (P.maps.app j) hj.symm)
+  change AlgebraicGeometry.IsClosedImmersion (pullback.lift (Q.maps.app j) (P.maps.app j) hj.symm)
   refine isClosedImmersion_pullback_lift_of_isIso (E₂.maps.app j) (E₃.maps.app j)
     (E₄.maps.app j) ?_ ?_ rfl rfl hj.symm hj'.symm hci
   · change B.maps.app j ≫ E₄.maps.app j =
@@ -256,11 +258,11 @@ end MorphismAt
 `a` and `b` are flat and of finite presentation. -/
 private theorem eventually_isIso_fibreComparisonApp_of_isClosedImmersion
     (D : LimitNoetherianSituation.{v, u} I)
-    {X₁ X₂ X₃ X₄ : Scheme.{u}} {s₁ : X₁ ⟶ D.limitScheme} {s₂ : X₂ ⟶ D.limitScheme}
+    {X₁ X₂ X₃ X₄ : AlgebraicGeometry.Scheme.{u}} {s₁ : X₁ ⟶ D.limitScheme} {s₂ : X₂ ⟶ D.limitScheme}
     {s₃ : X₃ ⟶ D.limitScheme} {s₄ : X₄ ⟶ D.limitScheme}
-    [QuasiSeparated s₂] [LocallyOfFiniteType s₂] [QuasiCompact s₂]
-    [QuasiSeparated s₃] [LocallyOfFiniteType s₃] [QuasiCompact s₃]
-    [QuasiSeparated s₄] [LocallyOfFiniteType s₄] [QuasiCompact s₄]
+    [AlgebraicGeometry.QuasiSeparated s₂] [AlgebraicGeometry.LocallyOfFiniteType s₂] [AlgebraicGeometry.QuasiCompact s₂]
+    [AlgebraicGeometry.QuasiSeparated s₃] [AlgebraicGeometry.LocallyOfFiniteType s₃] [AlgebraicGeometry.QuasiCompact s₃]
+    [AlgebraicGeometry.QuasiSeparated s₄] [AlgebraicGeometry.LocallyOfFiniteType s₄] [AlgebraicGeometry.QuasiCompact s₄]
     {p : X₁ ⟶ X₃} {q : X₁ ⟶ X₂} {a : X₃ ⟶ X₄} {b : X₂ ⟶ X₄}
     (hsq : IsPullback q p b a) (hb : b ≫ s₄ = s₂) (ha : a ≫ s₄ = s₃)
     {G₁ : GoodDiagram D s₁} {G₂ : GoodDiagram D s₂} {G₃ : GoodDiagram D s₃}
@@ -271,8 +273,8 @@ private theorem eventually_isIso_fibreComparisonApp_of_isClosedImmersion
     (hcomm : ∀ j : Over (op i₀), i₉ ≤ unop j.left →
       P.maps.app j ≫ A.maps.app j = Q.maps.app j ≫ B.maps.app j)
     (hci : ∀ (j : Over (op i₀)) (hj : i₉ ≤ unop j.left),
-      IsClosedImmersion (MorphismAt.fibreComparisonApp P Q A B j (hcomm j hj)))
-    (hfla : Flat a) (hflb : Flat b) (hfa : FinitePresentation a) (hfb : FinitePresentation b) :
+      AlgebraicGeometry.IsClosedImmersion (MorphismAt.fibreComparisonApp P Q A B j (hcomm j hj)))
+    (hfla : AlgebraicGeometry.Flat a) (hflb : AlgebraicGeometry.Flat b) (hfa : FinitePresentation a) (hfb : FinitePresentation b) :
     ∃ (i₁₀ : I) (k : i₉ ≤ i₁₀), ∀ (j : Over (op i₀)) (hj : i₁₀ ≤ unop j.left),
       IsIso (MorphismAt.fibreComparisonApp P Q A B j (hcomm j (k.trans hj))) := by
   obtain ⟨iPA, kPA, hPA⟩ := eventually_isPullback_limit_morphismAt' D a ha hfa G₃ G₄ i₀ h₃ h₄ A
@@ -284,8 +286,8 @@ private theorem eventually_isIso_fibreComparisonApp_of_isClosedImmersion
   obtain ⟨m, km₁, km₂⟩ := exists_ge_ge m₁ m₂
   obtain ⟨i₁₀, k910, km⟩ := exists_ge_ge i₉ m
   refine ⟨i₁₀, k910, fun j hj => ?_⟩
-  have : Flat (A.maps.app j) := hFA j (((km₂A.trans km₂).trans km).trans hj)
-  have : Flat (B.maps.app j) := hFB j (((km₂B.trans km₂).trans km).trans hj)
+  have : AlgebraicGeometry.Flat (A.maps.app j) := hFA j (((km₂A.trans km₂).trans km).trans hj)
+  have : AlgebraicGeometry.Flat (B.maps.app j) := hFB j (((km₂B.trans km₂).trans km).trans hj)
   exact MorphismAt.isIso_fibreComparisonApp hsq P Q A B j (hcomm j (k910.trans hj))
     (hPA j (((km₁A.trans km₁).trans km).trans hj))
     (hPB j (((km₁B.trans km₁).trans km).trans hj))
@@ -299,11 +301,11 @@ the source's own proof uses them, and
 independent choices to it. -/
 theorem exists_eventually_isClosedImmersion_and_isIso_fibreComparison_of_modelOver
     (D : LimitNoetherianSituation.{v, u} I)
-    {X₁ X₂ X₃ X₄ : Scheme.{u}} {s₁ : X₁ ⟶ D.limitScheme} {s₂ : X₂ ⟶ D.limitScheme}
+    {X₁ X₂ X₃ X₄ : AlgebraicGeometry.Scheme.{u}} {s₁ : X₁ ⟶ D.limitScheme} {s₂ : X₂ ⟶ D.limitScheme}
     {s₃ : X₃ ⟶ D.limitScheme} {s₄ : X₄ ⟶ D.limitScheme}
-    [QuasiSeparated s₂] [LocallyOfFiniteType s₂] [QuasiCompact s₂]
-    [QuasiSeparated s₃] [LocallyOfFiniteType s₃] [QuasiCompact s₃]
-    [QuasiSeparated s₄] [LocallyOfFiniteType s₄] [QuasiCompact s₄]
+    [AlgebraicGeometry.QuasiSeparated s₂] [AlgebraicGeometry.LocallyOfFiniteType s₂] [AlgebraicGeometry.QuasiCompact s₂]
+    [AlgebraicGeometry.QuasiSeparated s₃] [AlgebraicGeometry.LocallyOfFiniteType s₃] [AlgebraicGeometry.QuasiCompact s₃]
+    [AlgebraicGeometry.QuasiSeparated s₄] [AlgebraicGeometry.LocallyOfFiniteType s₄] [AlgebraicGeometry.QuasiCompact s₄]
     {p : X₁ ⟶ X₃} {q : X₁ ⟶ X₂} {a : X₃ ⟶ X₄} {b : X₂ ⟶ X₄}
     (hsq : IsPullback q p b a) (hq : q ≫ s₂ = s₁) (hb : b ≫ s₄ = s₂) (ha : a ≫ s₄ = s₃)
     (G₄ : GoodDiagram D s₄) (M₂ : G₄.ModelOver b s₂) (M₃ : G₄.ModelOver a s₃)
@@ -316,8 +318,8 @@ theorem exists_eventually_isClosedImmersion_and_isIso_fibreComparison_of_modelOv
       (hcomm : ∀ j : Over (op i₀), i₉ ≤ unop j.left →
         P.maps.app j ≫ A.maps.app j = Q.maps.app j ≫ B.maps.app j),
       (∀ (j : Over (op i₀)) (hj : i₉ ≤ unop j.left),
-          IsClosedImmersion (MorphismAt.fibreComparisonApp P Q A B j (hcomm j hj))) ∧
-        (Flat a → Flat b → FinitePresentation a → FinitePresentation b →
+          AlgebraicGeometry.IsClosedImmersion (MorphismAt.fibreComparisonApp P Q A B j (hcomm j hj))) ∧
+        (AlgebraicGeometry.Flat a → AlgebraicGeometry.Flat b → FinitePresentation a → FinitePresentation b →
           ∃ (i₁₀ : I) (k : i₉ ≤ i₁₀), ∀ (j : Over (op i₀)) (hj : i₁₀ ≤ unop j.left),
             IsIso (MorphismAt.fibreComparisonApp P Q A B j (hcomm j (k.trans hj)))) := by
   obtain ⟨i₆, k06, hComm⟩ := eventually_comp_eq_comp_morphismAt D hsq.w.symm P Q A B
@@ -335,7 +337,7 @@ theorem exists_eventually_isClosedImmersion_and_isIso_fibreComparison_of_modelOv
       P.maps.app j ≫ A.maps.app j = Q.maps.app j ≫ B.maps.app j :=
     fun j hj => hComm j (k69.trans hj)
   have hci : ∀ (j : Over (op i₀)) (hj : i₉ ≤ unop j.left),
-      IsClosedImmersion (MorphismAt.fibreComparisonApp P Q A B j (hcomm j hj)) := by
+      AlgebraicGeometry.IsClosedImmersion (MorphismAt.fibreComparisonApp P Q A B j (hcomm j hj)) := by
     intro j hj
     have hA := hEqA j ((kA4.trans k49).trans hj)
     have hB := hEqB j ((kB4.trans k49).trans hj)
@@ -362,11 +364,11 @@ stage, by `AlgebraicGeometry.LimitNoetherianSituation.MorphismAt.stageModelOver`
   "closed immersion of the comparison, for four independently chosen good diagrams"]
 theorem exists_eventually_isClosedImmersion_fibreComparison_of_goodDiagram
     (D : LimitNoetherianSituation.{v, u} I)
-    {X₁ X₂ X₃ X₄ : Scheme.{u}} {s₁ : X₁ ⟶ D.limitScheme} {s₂ : X₂ ⟶ D.limitScheme}
+    {X₁ X₂ X₃ X₄ : AlgebraicGeometry.Scheme.{u}} {s₁ : X₁ ⟶ D.limitScheme} {s₂ : X₂ ⟶ D.limitScheme}
     {s₃ : X₃ ⟶ D.limitScheme} {s₄ : X₄ ⟶ D.limitScheme}
-    [QuasiSeparated s₂] [LocallyOfFiniteType s₂] [QuasiCompact s₂]
-    [QuasiSeparated s₃] [LocallyOfFiniteType s₃] [QuasiCompact s₃]
-    [QuasiSeparated s₄] [LocallyOfFiniteType s₄] [QuasiCompact s₄]
+    [AlgebraicGeometry.QuasiSeparated s₂] [AlgebraicGeometry.LocallyOfFiniteType s₂] [AlgebraicGeometry.QuasiCompact s₂]
+    [AlgebraicGeometry.QuasiSeparated s₃] [AlgebraicGeometry.LocallyOfFiniteType s₃] [AlgebraicGeometry.QuasiCompact s₃]
+    [AlgebraicGeometry.QuasiSeparated s₄] [AlgebraicGeometry.LocallyOfFiniteType s₄] [AlgebraicGeometry.QuasiCompact s₄]
     {p : X₁ ⟶ X₃} {q : X₁ ⟶ X₂} {a : X₃ ⟶ X₄} {b : X₂ ⟶ X₄}
     (hsq : IsPullback q p b a) (hq : q ≫ s₂ = s₁) (hb : b ≫ s₄ = s₂) (ha : a ≫ s₄ = s₃)
     (G₁ : GoodDiagram D s₁) (G₂ : GoodDiagram D s₂) (G₃ : GoodDiagram D s₃)
@@ -376,7 +378,7 @@ theorem exists_eventually_isClosedImmersion_fibreComparison_of_goodDiagram
     (A : MorphismAt D a G₃ G₄ i₀ h₃ h₄) (B : MorphismAt D b G₂ G₄ i₀ h₂ h₄) :
     ∃ (i₇ : I) (_ : i₀ ≤ i₇), ∀ (j : Over (op i₀)) (_ : i₇ ≤ unop j.left)
       (hj : P.maps.app j ≫ A.maps.app j = Q.maps.app j ≫ B.maps.app j),
-      IsClosedImmersion (MorphismAt.fibreComparisonApp P Q A B j hj) := by
+      AlgebraicGeometry.IsClosedImmersion (MorphismAt.fibreComparisonApp P Q A B j hj) := by
   obtain ⟨m₂, u₂, v₂, F₂, F₂', hF₂⟩ :=
     exists_eventual_iso_imageSystem' D s₂ G₂
       (B.stageModelOver (Over.mk (𝟙 (op i₀)))).toGoodDiagram
@@ -445,11 +447,11 @@ lets each of them start at its own index, which is
 `exists_eventually_isClosedImmersion_and_isIso_fibreComparison_of_fourIndices`. -/
 theorem exists_eventually_isClosedImmersion_and_isIso_fibreComparison
     (D : LimitNoetherianSituation.{v, u} I)
-    {X₁ X₂ X₃ X₄ : Scheme.{u}} {s₁ : X₁ ⟶ D.limitScheme} {s₂ : X₂ ⟶ D.limitScheme}
+    {X₁ X₂ X₃ X₄ : AlgebraicGeometry.Scheme.{u}} {s₁ : X₁ ⟶ D.limitScheme} {s₂ : X₂ ⟶ D.limitScheme}
     {s₃ : X₃ ⟶ D.limitScheme} {s₄ : X₄ ⟶ D.limitScheme}
-    [QuasiSeparated s₂] [LocallyOfFiniteType s₂] [QuasiCompact s₂]
-    [QuasiSeparated s₃] [LocallyOfFiniteType s₃] [QuasiCompact s₃]
-    [QuasiSeparated s₄] [LocallyOfFiniteType s₄] [QuasiCompact s₄]
+    [AlgebraicGeometry.QuasiSeparated s₂] [AlgebraicGeometry.LocallyOfFiniteType s₂] [AlgebraicGeometry.QuasiCompact s₂]
+    [AlgebraicGeometry.QuasiSeparated s₃] [AlgebraicGeometry.LocallyOfFiniteType s₃] [AlgebraicGeometry.QuasiCompact s₃]
+    [AlgebraicGeometry.QuasiSeparated s₄] [AlgebraicGeometry.LocallyOfFiniteType s₄] [AlgebraicGeometry.QuasiCompact s₄]
     {p : X₁ ⟶ X₃} {q : X₁ ⟶ X₂} {a : X₃ ⟶ X₄} {b : X₂ ⟶ X₄}
     (hsq : IsPullback q p b a) (hq : q ≫ s₂ = s₁) (hb : b ≫ s₄ = s₂) (ha : a ≫ s₄ = s₃)
     (G₁ : GoodDiagram D s₁) (G₂ : GoodDiagram D s₂) (G₃ : GoodDiagram D s₃)
@@ -461,8 +463,8 @@ theorem exists_eventually_isClosedImmersion_and_isIso_fibreComparison
       (hcomm : ∀ j : Over (op i₀), i₉ ≤ unop j.left →
         P.maps.app j ≫ A.maps.app j = Q.maps.app j ≫ B.maps.app j),
       (∀ (j : Over (op i₀)) (hj : i₉ ≤ unop j.left),
-          IsClosedImmersion (MorphismAt.fibreComparisonApp P Q A B j (hcomm j hj))) ∧
-        (Flat a → Flat b → FinitePresentation a → FinitePresentation b →
+          AlgebraicGeometry.IsClosedImmersion (MorphismAt.fibreComparisonApp P Q A B j (hcomm j hj))) ∧
+        (AlgebraicGeometry.Flat a → AlgebraicGeometry.Flat b → FinitePresentation a → FinitePresentation b →
           ∃ (i₁₀ : I) (k : i₉ ≤ i₁₀), ∀ (j : Over (op i₀)) (hj : i₁₀ ≤ unop j.left),
             IsIso (MorphismAt.fibreComparisonApp P Q A B j (hcomm j (k.trans hj)))) := by
   obtain ⟨i₆, k06, hComm⟩ := eventually_comp_eq_comp_morphismAt D hsq.w.symm P Q A B
@@ -474,7 +476,7 @@ theorem exists_eventually_isClosedImmersion_and_isIso_fibreComparison
       P.maps.app j ≫ A.maps.app j = Q.maps.app j ≫ B.maps.app j :=
     fun j hj => hComm j (k69.trans hj)
   have hci : ∀ (j : Over (op i₀)) (hj : i₉ ≤ unop j.left),
-      IsClosedImmersion (MorphismAt.fibreComparisonApp P Q A B j (hcomm j hj)) :=
+      AlgebraicGeometry.IsClosedImmersion (MorphismAt.fibreComparisonApp P Q A B j (hcomm j hj)) :=
     fun j hj => hci₀ j (k79.trans hj) (hcomm j hj)
   exact ⟨i₉, k06.trans k69, hcomm, hci, eventually_isIso_fibreComparisonApp_of_isClosedImmersion
     D hsq hb ha P Q A B hcomm hci⟩
@@ -508,11 +510,11 @@ The four morphisms of systems are read on the stages above `i₉` by restriction
 @[stacks 0CNW]
 theorem exists_eventually_isClosedImmersion_and_isIso_fibreComparison_of_fourIndices
     (D : LimitNoetherianSituation.{v, u} I)
-    {X₁ X₂ X₃ X₄ : Scheme.{u}} {s₁ : X₁ ⟶ D.limitScheme} {s₂ : X₂ ⟶ D.limitScheme}
+    {X₁ X₂ X₃ X₄ : AlgebraicGeometry.Scheme.{u}} {s₁ : X₁ ⟶ D.limitScheme} {s₂ : X₂ ⟶ D.limitScheme}
     {s₃ : X₃ ⟶ D.limitScheme} {s₄ : X₄ ⟶ D.limitScheme}
-    [QuasiSeparated s₂] [LocallyOfFiniteType s₂] [QuasiCompact s₂]
-    [QuasiSeparated s₃] [LocallyOfFiniteType s₃] [QuasiCompact s₃]
-    [QuasiSeparated s₄] [LocallyOfFiniteType s₄] [QuasiCompact s₄]
+    [AlgebraicGeometry.QuasiSeparated s₂] [AlgebraicGeometry.LocallyOfFiniteType s₂] [AlgebraicGeometry.QuasiCompact s₂]
+    [AlgebraicGeometry.QuasiSeparated s₃] [AlgebraicGeometry.LocallyOfFiniteType s₃] [AlgebraicGeometry.QuasiCompact s₃]
+    [AlgebraicGeometry.QuasiSeparated s₄] [AlgebraicGeometry.LocallyOfFiniteType s₄] [AlgebraicGeometry.QuasiCompact s₄]
     {p : X₁ ⟶ X₃} {q : X₁ ⟶ X₂} {a : X₃ ⟶ X₄} {b : X₂ ⟶ X₄}
     (hsq : IsPullback q p b a) (hq : q ≫ s₂ = s₁) (hb : b ≫ s₄ = s₂) (ha : a ≫ s₄ = s₃)
     (G₁ : GoodDiagram D s₁) (G₂ : GoodDiagram D s₂) (G₃ : GoodDiagram D s₃)
@@ -525,9 +527,9 @@ theorem exists_eventually_isClosedImmersion_and_isIso_fibreComparison_of_fourInd
       (hcomm : ∀ j : Over (op i₉),
         (P.restrict' k₇).maps.app j ≫ (A.restrict' k₅).maps.app j =
           (Q.restrict' k₈).maps.app j ≫ (B.restrict' k₆).maps.app j),
-      (∀ j : Over (op i₉), IsClosedImmersion (MorphismAt.fibreComparisonApp
+      (∀ j : Over (op i₉), AlgebraicGeometry.IsClosedImmersion (MorphismAt.fibreComparisonApp
           (P.restrict' k₇) (Q.restrict' k₈) (A.restrict' k₅) (B.restrict' k₆) j (hcomm j))) ∧
-        (Flat a → Flat b → FinitePresentation a → FinitePresentation b →
+        (AlgebraicGeometry.Flat a → AlgebraicGeometry.Flat b → FinitePresentation a → FinitePresentation b →
           ∃ (i₁₀ : I) (_ : i₉ ≤ i₁₀), ∀ j : Over (op i₉), i₁₀ ≤ unop j.left →
             IsIso (MorphismAt.fibreComparisonApp
               (P.restrict' k₇) (Q.restrict' k₈) (A.restrict' k₅) (B.restrict' k₆) j
@@ -552,3 +554,4 @@ theorem exists_eventually_isClosedImmersion_and_isIso_fibreComparison_of_fourInd
 end LimitNoetherianSituation
 
 end AlgebraicGeometry
+end Stacks

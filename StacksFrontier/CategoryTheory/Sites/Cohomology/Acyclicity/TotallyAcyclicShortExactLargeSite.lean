@@ -50,19 +50,19 @@ lemma splitEpi_moduleSheafFunctor_general {C : Type*} [Category.{u} C]
     (R : Sheaf J RingCat.{u})
     (S : ShortComplex (SheafOfModules.{u} R)) (hS : S.ShortExact)
     (h₁ : IsTotallyAcyclic J ((SheafOfModules.toSheaf R).obj S.X₁)) :
-    Nonempty (SplitEpi ((Sheaf.moduleSheafFunctor R).map S.g)) := by
+    Nonempty (SplitEpi ((CategoryTheory.Sheaf.moduleSheafFunctor R).map S.g)) := by
   let toAb := SheafOfModules.toSheaf.{u} R
   let forgetAb := sheafCompose J (forget AddCommGrpCat.{u})
   let K : Sheaf J (Type u) := forgetAb.obj (toAb.obj S.X₃)
-  let adj := Presheaf.freeAbelianSheafAdj.{u} J
-  let a : (Presheaf.freeAbelianSheaf J).obj K.obj ⟶ toAb.obj S.X₃ :=
+  let adj := CategoryTheory.Presheaf.freeAbelianSheafAdj.{u} J
+  let a : (CategoryTheory.Presheaf.freeAbelianSheaf J).obj K.obj ⟶ toAb.obj S.X₃ :=
     (adj.homEquiv K.obj (toAb.obj S.X₃)).symm (𝟙 K.obj)
   obtain ⟨b, hb⟩ := exists_lift_of_shortExact
-    ((Presheaf.freeAbelianSheaf J).obj K.obj) (hS.map_of_exact toAb) (h₁ K 1 le_rfl) a
+    ((CategoryTheory.Presheaf.freeAbelianSheaf J).obj K.obj) (hS.map_of_exact toAb) (h₁ K 1 le_rfl) a
   refine ⟨⟨⟨adj.homEquiv K.obj (toAb.obj S.X₂) b⟩, ?_⟩⟩
   apply Sheaf.hom_ext
   change adj.homEquiv K.obj (toAb.obj S.X₂) b ≫
-      (sheafToPresheaf J AddCommGrpCat.{u} ⋙ Presheaf.forgetAbelian).map (toAb.map S.g) = 𝟙 K.obj
+      (sheafToPresheaf J AddCommGrpCat.{u} ⋙ CategoryTheory.Presheaf.forgetAbelian).map (toAb.map S.g) = 𝟙 K.obj
   rw [← adj.homEquiv_naturality_right]
   change adj.homEquiv K.obj (toAb.obj S.X₃) (b ≫ (S.map toAb).g) = 𝟙 K.obj
   rw [hb]

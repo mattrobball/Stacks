@@ -71,15 +71,17 @@ product over `(f, g)`, which is the ordering the statement fixes.
 * [Stacks Project, Tag 06QF](https://stacks.math.columbia.edu/tag/06QF)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 namespace AlgebraicGeometry.Stack.AlgebraicStacks
+open scoped _root_.AlgebraicGeometry
 
 universe u w
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 variable {𝒳 𝒴 𝒴' : Stack.AlgebraicStacks.{u, w} B S hS}
 
@@ -94,8 +96,8 @@ the big fppf site of `S`; Stacks 06P0 in the form
 `Q.snd`, and the comparison 2-cell `P.snd ≅ c ≫ Q.snd` is absorbed by
 `CategoryTheory.IsGerbeOver.of_verticalNatIso`. -/
 theorem isGerbeOver_snd_of_isGerbeOver_snd {f : 𝒳 ⟶ 𝒴} {g : 𝒴' ⟶ 𝒴}
-    {P Q : Bicategory.TwoCommSq f g} (hP : Bicategory.IsTwoFibreProduct P)
-    (hQ : Bicategory.IsTwoFibreProduct Q) (h : IsGerbeOver B S hS P.snd) :
+    {P Q : CategoryTheory.Bicategory.TwoCommSq f g} (hP : CategoryTheory.Bicategory.IsTwoFibreProduct P)
+    (hQ : CategoryTheory.Bicategory.IsTwoFibreProduct Q) (h : IsGerbeOver B S hS P.snd) :
     IsGerbeOver B S hS Q.snd := by
   classical
   -- The comparison pre-morphisms between the two models, and the 2-cells witnessing that they
@@ -103,38 +105,38 @@ theorem isGerbeOver_snd_of_isGerbeOver_snd {f : 𝒳 ⟶ 𝒴} {g : 𝒴' ⟶ �
   obtain ⟨c, -⟩ := Quotient.exists_rep (hQ.from P)
   obtain ⟨d, -⟩ := Quotient.exists_rep (hP.from Q)
   obtain ⟨θ, -, -⟩ := Quotient.exact
-    (hP.hom_ext (Quotient.mk _ (c.comp d)) (Quotient.mk _ (Bicategory.TwoCommSq.PreHom.id P)))
+    (hP.hom_ext (Quotient.mk _ (c.comp d)) (Quotient.mk _ (CategoryTheory.Bicategory.TwoCommSq.PreHom.id P)))
   obtain ⟨ε, -, -⟩ := Quotient.exact
-    (hQ.hom_ext (Quotient.mk _ (d.comp c)) (Quotient.mk _ (Bicategory.TwoCommSq.PreHom.id Q)))
+    (hQ.hom_ext (Quotient.mk _ (d.comp c)) (Quotient.mk _ (CategoryTheory.Bicategory.TwoCommSq.PreHom.id Q)))
   -- The comparison is an equivalence over the big fppf site of `S`.
-  have eOverPt : Functor.IsEquivalenceOver P.pt.val.val.p Q.pt.val.val.p
-      (CatFiberedInGroupoids.homFunctor c.hom.hom) :=
-    { inv := CatFiberedInGroupoids.homFunctor d.hom.hom
+  have eOverPt : CategoryTheory.Functor.IsEquivalenceOver P.pt.val.val.p Q.pt.val.val.p
+      (CategoryTheory.CatFiberedInGroupoids.homFunctor c.hom.hom) :=
+    { inv := CategoryTheory.CatFiberedInGroupoids.homFunctor d.hom.hom
       inv_over := d.hom.hom.hom.w
       unitIso := underlyingIso B S hS θ
       counitIso := underlyingIso B S hS ε
       unit_vertical := isVerticalNatTrans_underlyingIso B S hS θ
       counit_vertical := isVerticalNatTrans_underlyingIso B S hS ε }
-  have hpP : CatFiberedInGroupoids.homFunctor P.snd.hom ⋙ 𝒴'.val.val.p = P.pt.val.val.p :=
-    CatFiberedInGroupoids.homFunctor_comp_p P.snd.hom
-  have hpQ : CatFiberedInGroupoids.homFunctor Q.snd.hom ⋙ 𝒴'.val.val.p = Q.pt.val.val.p :=
-    CatFiberedInGroupoids.homFunctor_comp_p Q.snd.hom
-  have hpc : (CatFiberedInGroupoids.homFunctor c.hom.hom ⋙
-      CatFiberedInGroupoids.homFunctor Q.snd.hom) ⋙ 𝒴'.val.val.p = P.pt.val.val.p := by
+  have hpP : CategoryTheory.CatFiberedInGroupoids.homFunctor P.snd.hom ⋙ 𝒴'.val.val.p = P.pt.val.val.p :=
+    CategoryTheory.CatFiberedInGroupoids.homFunctor_comp_p P.snd.hom
+  have hpQ : CategoryTheory.CatFiberedInGroupoids.homFunctor Q.snd.hom ⋙ 𝒴'.val.val.p = Q.pt.val.val.p :=
+    CategoryTheory.CatFiberedInGroupoids.homFunctor_comp_p Q.snd.hom
+  have hpc : (CategoryTheory.CatFiberedInGroupoids.homFunctor c.hom.hom ⋙
+      CategoryTheory.CatFiberedInGroupoids.homFunctor Q.snd.hom) ⋙ 𝒴'.val.val.p = P.pt.val.val.p := by
     rw [Functor.assoc, hpQ]
     exact c.hom.hom.hom.w
   -- The comparison 2-cell moves the condition from `P.snd` to `c ≫ Q.snd`.
   have hcomposite : CategoryTheory.IsGerbeOver (BigFppfOver.topology B S hS) 𝒴'.val.val.p
-      (CatFiberedInGroupoids.homFunctor c.hom.hom ⋙
-        CatFiberedInGroupoids.homFunctor Q.snd.hom) :=
+      (CategoryTheory.CatFiberedInGroupoids.homFunctor c.hom.hom ⋙
+        CategoryTheory.CatFiberedInGroupoids.homFunctor Q.snd.hom) :=
     h.of_verticalNatIso (hpP.trans hpc.symm) (underlyingIso B S hS c.isoSnd)
       (isVerticalNatTrans_underlyingIso B S hS c.isoSnd)
   -- Stacks 06P0 moves it the last step to `Q.snd`.
-  have eOver : Functor.IsEquivalenceOver
-      ((CatFiberedInGroupoids.homFunctor c.hom.hom ⋙
-        CatFiberedInGroupoids.homFunctor Q.snd.hom) ⋙ 𝒴'.val.val.p)
-      (CatFiberedInGroupoids.homFunctor Q.snd.hom ⋙ 𝒴'.val.val.p)
-      (CatFiberedInGroupoids.homFunctor c.hom.hom) := by
+  have eOver : CategoryTheory.Functor.IsEquivalenceOver
+      ((CategoryTheory.CatFiberedInGroupoids.homFunctor c.hom.hom ⋙
+        CategoryTheory.CatFiberedInGroupoids.homFunctor Q.snd.hom) ⋙ 𝒴'.val.val.p)
+      (CategoryTheory.CatFiberedInGroupoids.homFunctor Q.snd.hom ⋙ 𝒴'.val.val.p)
+      (CategoryTheory.CatFiberedInGroupoids.homFunctor c.hom.hom) := by
     rw [hpc, hpQ]
     exact eOverPt
   exact CategoryTheory.IsGerbeOver.of_isEquivalenceOver_base rfl eOver hcomposite
@@ -157,14 +159,14 @@ This is the descent direction; the base-change direction is
 `AlgebraicGeometry.Stack.AlgebraicStacks.isGerbeOver_of_isTwoFibreProduct`, Stacks 06QE. -/
 @[stacks 06QF]
 theorem isGerbeOver_of_snd_of_isSurjective_isFlat_isLfp {f : 𝒳 ⟶ 𝒴} {g : 𝒴' ⟶ 𝒴}
-    (P : Bicategory.TwoCommSq f g) (hP : Bicategory.IsTwoFibreProduct P)
+    (P : CategoryTheory.Bicategory.TwoCommSq f g) (hP : CategoryTheory.Bicategory.IsTwoFibreProduct P)
     (hgsurj : Stack.IsSurjective B S hS g) (hgflat : IsFlat B S hS g)
     (hglfp : IsLocallyOfFinitePresentation B S hS g)
     (hgerbe : IsGerbeOver B S hS P.snd) :
     IsGerbeOver B S hS f := by
   refine CategoryTheory.IsGerbeOver.of_twoFibreProduct
-    (G := CatFiberedInGroupoids.homFunctor g.hom) 𝒴.val.property ?_ ?_ ?_
-  · rw [CatFiberedInGroupoids.homFunctor_comp_p]
+    (G := CategoryTheory.CatFiberedInGroupoids.homFunctor g.hom) 𝒴.val.property ?_ ?_ ?_
+  · rw [CategoryTheory.CatFiberedInGroupoids.homFunctor_comp_p]
     exact 𝒳.val.property
   · -- Stacks 06QA: every object of a fibre of `𝒴` is fppf-locally in the image of `g`.
     intro U y hy
@@ -172,12 +174,13 @@ theorem isGerbeOver_of_snd_of_isSurjective_isFlat_isLfp {f : 𝒳 ⟶ 𝒴} {g :
       exists_fppfCovering_fibre_lift B S hS g hgsurj hgflat hglfp U ⟨y, hy⟩
     exact ⟨T, hT, fun _ _ hk => hlift hk⟩
   · -- Stacks 06P4 asks for the condition at the canonical model of the base change.
-    rw [CatFiberedInGroupoids.homFunctor_comp_p g.hom,
-      CatFiberedInGroupoids.homFunctor_comp_p f.hom]
+    rw [CategoryTheory.CatFiberedInGroupoids.homFunctor_comp_p g.hom,
+      CategoryTheory.CatFiberedInGroupoids.homFunctor_comp_p f.hom]
     exact isGerbeOver_snd_of_isGerbeOver_snd B S hS hP
-      (Bicategory.isTwoFibreProduct_swap (isTwoFibreProduct_twoFibreProductSquare B S hS g f))
+      (CategoryTheory.Bicategory.isTwoFibreProduct_swap (isTwoFibreProduct_twoFibreProductSquare B S hS g f))
       hgerbe
 
 end AlgebraicGeometry.Stack.AlgebraicStacks
 
 end
+end Stacks

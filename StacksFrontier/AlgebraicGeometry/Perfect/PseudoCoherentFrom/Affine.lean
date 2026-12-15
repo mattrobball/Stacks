@@ -71,10 +71,11 @@ of that approximation, and finitely many such neighbourhoods cover.
 * [Stacks Project, Definition 15.64.1 (064Q)](https://stacks.math.columbia.edu/tag/064Q)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Pretriangulated AlgebraicGeometry
-  TopologicalSpace
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.Pretriangulated _root_.AlgebraicGeometry
+  _root_.TopologicalSpace
 open StrictlyPerfect
 open Stacks.PseudoCoherence
 
@@ -132,6 +133,7 @@ theorem epi_homologyMap_mapDerivedCategoryHom (F : C ⥤ D) [F.Additive]
 end CategoryTheory
 
 namespace AlgebraicGeometry.RingedSpace
+open scoped _root_.AlgebraicGeometry.RingedSpace
 
 universe u d
 
@@ -295,8 +297,8 @@ public theorem isPseudoCoherentFrom_tilde_of_module {A : Type u} [CommRing A]
   let : R.Additive := restrictModules_additive X ⊤
   let : PreservesFiniteLimits R := restrictModules_preservesFiniteLimits X ⊤
   let : PreservesFiniteColimits R := restrictModules_preservesFiniteColimits X ⊤
-  let αF := mapDerivedCategoryHom F α
-  let αU := mapDerivedCategoryHom R αF
+  let αF := CategoryTheory.mapDerivedCategoryHom F α
+  let αU := CategoryTheory.mapDerivedCategoryHom R αF
   have hlocal : ∀ x : X.carrier, ∃ U : Opens X.carrier, x ∈ U ∧
       ∃ Q : CochainComplex (OXMod.{u, u} (X.restrict U.isOpenEmbedding)) ℤ,
         IsStrictlyPerfect Q ∧
@@ -307,10 +309,10 @@ public theorem isPseudoCoherentFrom_tilde_of_module {A : Type u} [CommRing A]
     exact ⟨⊤, trivial, restrictComplex (Fc.obj P) ⊤,
       isStrictlyPerfect_restrictComplex
         (isStrictlyPerfect_tilde_of_isBoundedFiniteFree P hP) ⊤, αU,
-      fun i hi => isIso_homologyMap_mapDerivedCategoryHom R αF i
-        (isIso_homologyMap_mapDerivedCategoryHom F α i (hαgt i hi)),
-      epi_homologyMap_mapDerivedCategoryHom R αF m
-        (epi_homologyMap_mapDerivedCategoryHom F α m hαepi)⟩
+      fun i hi => CategoryTheory.isIso_homologyMap_mapDerivedCategoryHom R αF i
+        (CategoryTheory.isIso_homologyMap_mapDerivedCategoryHom F α i (hαgt i hi)),
+      CategoryTheory.epi_homologyMap_mapDerivedCategoryHom R αF m
+        (CategoryTheory.epi_homologyMap_mapDerivedCategoryHom F α m hαepi)⟩
   exact DerivedCharacterization.isPseudoCoherentFrom_of_local_derived_approximation
     (DerivedCategory.Q.obj (Fc.obj M)) m (Fc.obj M) (Iso.refl _) hlocal
 
@@ -433,7 +435,7 @@ private theorem module_isPseudoCoherentFrom_of_tilde_of_window {A : Type u} [Com
         (F.mapDerivedCategory.obj C) m :=
       isPseudoCoherentFrom_obj₃_of_distinguished m (F.mapDerivedCategory.mapTriangle.obj T)
         (F.mapDerivedCategory.map_distinguished T hT) hPS hS
-    exact _root_.PseudoCoherence.isPseudoCoherent_of_distinguished_two m T hT (hP' m)
+    exact isPseudoCoherent_of_distinguished_two m T hT (hP' m)
       (ih C hC hCS)
 
 /-! ### Tag 08E7 -/
@@ -503,3 +505,4 @@ public theorem isPseudoCoherent_tilde_iff {A : Type u} [CommRing A]
 end AlgebraicGeometry.RingedSpace
 
 end
+end Stacks

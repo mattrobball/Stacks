@@ -52,13 +52,15 @@ which rests on [Stacks, Tags 0AGS and 0AXF]). This is the inductive step of a pr
 * [Stacks Project, Tag 0BBT](https://stacks.math.columbia.edu/tag/0BBT)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite TopologicalSpace
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite _root_.TopologicalSpace
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- A local ring is its own localization at its maximal ideal. -/
 theorem nonempty_ringEquiv_localization_maximalIdeal (A : Type u) [CommRing A] [IsLocalRing A] :
@@ -72,34 +74,34 @@ theorem nonempty_ringEquiv_localization_maximalIdeal (A : Type u) [CommRing A] [
 its local rings over the centre are regular, its other local rings are those of the base, and it
 is normal. -/
 @[ega "IV 19.4.4" "special case"]
-theorem isRegularLocalRing_stalk_blowUp_and_isNormal {X : Scheme.{u}} [IsNormal X] (w : X)
+theorem isRegularLocalRing_stalk_blowUp_and_isNormal {X : AlgebraicGeometry.Scheme.{u}} [IsNormal X] (w : X)
     (hw : IsClosed ({w} : Set X)) [IsRegularLocalRing (X.presheaf.stalk w)]
     (hdim : ringKrullDim (X.presheaf.stalk w) = 2) :
-    (∀ y : blowUp (Scheme.IdealSheafData.vanishingIdeal (⟨{w}, hw⟩ : Closeds X)),
-      blowUpToBase (Scheme.IdealSheafData.vanishingIdeal (⟨{w}, hw⟩ : Closeds X)) y = w →
-        IsRegularLocalRing ((blowUp (Scheme.IdealSheafData.vanishingIdeal
+    (∀ y : blowUp (AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal (⟨{w}, hw⟩ : Closeds X)),
+      blowUpToBase (AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal (⟨{w}, hw⟩ : Closeds X)) y = w →
+        IsRegularLocalRing ((blowUp (AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal
           (⟨{w}, hw⟩ : Closeds X))).presheaf.stalk y)) ∧
-      IsNormal (blowUp (Scheme.IdealSheafData.vanishingIdeal (⟨{w}, hw⟩ : Closeds X))) := by
+      IsNormal (blowUp (AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal (⟨{w}, hw⟩ : Closeds X))) := by
   have hreg := fun y hy => isRegularLocalRing_stalk_blowUp_of_mapsTo
-    (Scheme.IdealSheafData.vanishingIdeal (⟨{w}, hw⟩ : Closeds X)) w hw rfl inferInstance hdim y hy
+    (AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal (⟨{w}, hw⟩ : Closeds X)) w hw rfl inferInstance hdim y hy
   refine ⟨hreg, (isNormal_iff_stalk_normal _).2 fun y => ?_⟩
-  by_cases hy : blowUpToBase (Scheme.IdealSheafData.vanishingIdeal (⟨{w}, hw⟩ : Closeds X)) y = w
+  by_cases hy : blowUpToBase (AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal (⟨{w}, hw⟩ : Closeds X)) y = w
   · have := hreg y hy
     exact ⟨IsRegularLocalRing.isDomain _, isIntegrallyClosed_of_isRegularLocalRing _⟩
   · have := isIso_stalkMap_blowUpToBase_of_ne w hw y hy
     have := IsNormal.stalk_normal (X := X)
-      (blowUpToBase (Scheme.IdealSheafData.vanishingIdeal (⟨{w}, hw⟩ : Closeds X)) y)
-    let e := (asIso ((blowUpToBase (Scheme.IdealSheafData.vanishingIdeal
+      (blowUpToBase (AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal (⟨{w}, hw⟩ : Closeds X)) y)
+    let e := (asIso ((blowUpToBase (AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal
       (⟨{w}, hw⟩ : Closeds X))).stalkMap y)).commRingCatIsoToRingEquiv
-    have : IsDomain ((blowUp (Scheme.IdealSheafData.vanishingIdeal
+    have : IsDomain ((blowUp (AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal
         (⟨{w}, hw⟩ : Closeds X))).presheaf.stalk y) :=
       Function.Injective.isDomain e.symm.toRingHom e.symm.injective
     exact ⟨this, IsIntegrallyClosed.of_equiv e⟩
 
 /-- `H¹(𝒪) = 0` passes from a scheme to an isomorphic one. -/
-theorem isZero_structureSheafH1_of_isIso {X Y : Scheme.{u}} (φ : X ⟶ Y) [IsIso φ]
+theorem isZero_structureSheafH1_of_isIso {X Y : AlgebraicGeometry.Scheme.{u}} (φ : X ⟶ Y) [IsIso φ]
     (h : IsZero (structureSheafH1 X)) : IsZero (structureSheafH1 Y) := by
-  have hc : IsIso φ.c := PresheafedSpace.c_isIso_of_iso φ.toPshHom
+  have hc : IsIso φ.c := AlgebraicGeometry.PresheafedSpace.c_isIso_of_iso φ.toPshHom
   have : Subsingleton (structureSheafH1 X) := ModuleCat.isZero_iff_subsingleton.mp h
   have : Subsingleton ((forget₂ (ModuleCat.{u} (X.ringCatSheaf.obj.obj (op ⊤)))
       AddCommGrpCat.{u}).obj (structureSheafH1 X)) := this
@@ -108,7 +110,7 @@ theorem isZero_structureSheafH1_of_isIso {X Y : Scheme.{u}} (φ : X ⟶ Y) [IsIs
 
 /-- A scheme whose stalk map at `y` is an isomorphism onto a regular local ring has regular
 local ring at `y`. -/
-private theorem isRegularLocalRing_stalk_of_isIso_stalkMap {X Y : Scheme.{u}} (f : X ⟶ Y) (y : X)
+private theorem isRegularLocalRing_stalk_of_isIso_stalkMap {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y) (y : X)
     [IsIso (f.stalkMap y)] [IsRegularLocalRing (Y.presheaf.stalk (f y))] :
     IsRegularLocalRing (X.presheaf.stalk y) :=
   IsRegularLocalRing.of_ringEquiv (asIso (f.stalkMap y)).commRingCatIsoToRingEquiv
@@ -119,17 +121,17 @@ is a closed point with a regular local ring, two-dimensional because the stage i
 of `Spec A`; the blowup is regular over the centre and an isomorphism elsewhere, so it is normal,
 its normalization is an isomorphism, and `H¹(𝒪) = 0` survives the blowup. -/
 theorem isRegularLocalRing_and_isZero_of_normalizedBlowUpSeq (A : Type u) [CommRing A]
-    [IsRegularLocalRing A] [IsNagataRing A] (hdim : ringKrullDim A = 2) {W : Scheme.{u}}
-    {g : W ⟶ Spec (.of A)} (hseq : NormalizedBlowUpSeq (Spec (.of A)) W g) :
+    [IsRegularLocalRing A] [IsNagataRing A] (hdim : ringKrullDim A = 2) {W : AlgebraicGeometry.Scheme.{u}}
+    {g : W ⟶ AlgebraicGeometry.Spec (.of A)} (hseq : NormalizedBlowUpSeq (AlgebraicGeometry.Spec (.of A)) W g) :
     (∀ w : W, IsClosed ({w} : Set W) → IsRegularLocalRing (W.presheaf.stalk w)) ∧
       IsZero (structureSheafH1 W) := by
   have : IsNormalDomain A := isNormalDomain_of_isRegularLocalRing A
   have : IsNoetherianRing A := (inferInstance : IsNagataRing A).isNoetherianRing
-  have : IsNormal (Spec (.of A)) :=
+  have : IsNormal (AlgebraicGeometry.Spec (.of A)) :=
     isNormal_spec_of_isNormalRing (IsNormalRing.of_isIntegrallyClosed A)
-  have : IsLocallyNoetherian (Spec (.of A)) := isLocallyNoetherian_Spec.mpr inferInstance
-  have hS : IsNagataScheme (Spec (.of A)) := isNagataScheme_spec_of_isNagataRing A inferInstance
-  have hdimS : topologicalKrullDim (Spec (.of A)) = 2 :=
+  have : AlgebraicGeometry.IsLocallyNoetherian (AlgebraicGeometry.Spec (.of A)) := AlgebraicGeometry.isLocallyNoetherian_Spec.mpr inferInstance
+  have hS : IsNagataScheme (AlgebraicGeometry.Spec (.of A)) := isNagataScheme_spec_of_isNagataRing A inferInstance
+  have hdimS : topologicalKrullDim (AlgebraicGeometry.Spec (.of A)) = 2 :=
     (PrimeSpectrum.topologicalKrullDim_eq_ringKrullDim A).trans hdim
   induction hseq with
   | refl =>
@@ -139,7 +141,7 @@ theorem isRegularLocalRing_and_isZero_of_normalizedBlowUpSeq (A : Type u) [CommR
         exact PrimeSpectrum.ext (IsLocalRing.eq_maximalIdeal hmax)
       subst hwc
       obtain ⟨e⟩ := nonempty_ringEquiv_localization_maximalIdeal A
-      exact IsRegularLocalRing.of_ringEquiv ((e.trans (Spec.stalkIso (CommRingCat.of A)
+      exact IsRegularLocalRing.of_ringEquiv ((e.trans (AlgebraicGeometry.Spec.stalkIso (CommRingCat.of A)
         (IsLocalRing.closedPoint A)).commRingCatIsoToRingEquiv.symm))
     · exact (isZeroFirstStructureSheafCohomology_iff_isZero_rightDerived _).1
         (firstStructureSheafCohomologyVanishes_of_isAffine _)
@@ -147,10 +149,10 @@ theorem isRegularLocalRing_and_isZero_of_normalizedBlowUpSeq (A : Type u) [CommR
     obtain ⟨hreg, hH⟩ := ih
     obtain ⟨-, hLN, hN, -⟩ := prev.properties hS
     obtain ⟨hmod, -⟩ := prev.isModification hS hdimS
-    have : IsIntegral X := hmod.source_isIntegral
+    have : AlgebraicGeometry.IsIntegral X := hmod.source_isIntegral
     have hd2 := ringKrullDim_stalk_eq_two_of_isModification A hdim f hmod x hx
     have := hreg x hx
-    set M := Scheme.IdealSheafData.vanishingIdeal (⟨{x}, hx⟩ : Closeds X) with hM
+    set M := AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal (⟨{x}, hx⟩ : Closeds X) with hM
     have hblowH : IsZero (structureSheafH1 (blowUp M)) :=
       isZero_rightDerived_evaluation_one_blowUp_pointIdeal x hx hd2 hH
     obtain ⟨hregB, hBN⟩ := isRegularLocalRing_stalk_blowUp_and_isNormal x hx hd2
@@ -175,3 +177,4 @@ theorem isRegularLocalRing_and_isZero_of_normalizedBlowUpSeq (A : Type u) [CommR
 end AlgebraicGeometry
 
 end
+end Stacks

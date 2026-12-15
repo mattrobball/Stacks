@@ -86,11 +86,13 @@ automorphism group algebraic spaces themselves in
 * [Stacks Project, Tag 06R5](https://stacks.math.columbia.edu/tag/06R5)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 namespace CategoryTheory.Functor
+open scoped _root_.CategoryTheory.Functor
 
 universe uC vC uX vX uY vY
 
@@ -106,16 +108,16 @@ def verticalAut (p : X ⥤ C) (a : X) : Subgroup (Aut a) := (p.mapAut a).ker
 `p` sends it to the identity of `p.obj a`. -/
 @[simp]
 lemma mem_verticalAut_iff (p : X ⥤ C) {a : X} (α : Aut a) :
-    α ∈ p.verticalAut a ↔ p.map α.asIso.hom = 𝟙 (p.obj a) := by
+    α ∈ (Functor.verticalAut p a) ↔ p.map α.asIso.hom = 𝟙 (p.obj a) := by
   rw [verticalAut, MonoidHom.mem_ker]
   exact ⟨fun h => congrArg (fun x => x.asIso.hom) h, fun h => Aut.ext (Iso.ext h)⟩
 
 /-- The defining equation of the automorphism group: its elements lie over an identity. -/
-lemma verticalAut.cond {p : X ⥤ C} {a : X} (α : p.verticalAut a) :
+lemma verticalAut.cond {p : X ⥤ C} {a : X} (α : (Functor.verticalAut p a)) :
     p.map (α : Aut a).asIso.hom = 𝟙 (p.obj a) := (mem_verticalAut_iff p _).mp α.property
 
 /-- The object of the relative inertia determined by an element of an automorphism group. -/
-def verticalAut.toRelativeInertia {p : X ⥤ C} {a : X} (α : p.verticalAut a) :
+def verticalAut.toRelativeInertia {p : X ⥤ C} {a : X} (α : (Functor.verticalAut p a)) :
     RelativeInertia p where
   obj := a
   auto := α
@@ -131,8 +133,8 @@ private lemma map_map_eq (F : X ⥤ Y) (hF : F ⋙ pY = pX) {a b : X} (m : a ⟶
 /-- A functor over `C` carries automorphisms lying over an identity to automorphisms lying over
 an identity, hence induces a homomorphism of automorphism groups. -/
 def verticalAutMap (F : X ⥤ Y) (hF : F ⋙ pY = pX) (a : X) :
-    pX.verticalAut a →* pY.verticalAut (F.obj a) :=
-  ((F.mapAut a).comp (pX.verticalAut a).subtype).codRestrict _ <| by
+    (Functor.verticalAut pX a) →* (Functor.verticalAut pY) (F.obj a) :=
+  ((F.mapAut a).comp ((Functor.verticalAut pX a)).subtype).codRestrict _ <| by
     intro α
     simp only [mem_verticalAut_iff]
     change pY.map (F.map (α : Aut a).asIso.hom) = _
@@ -141,7 +143,7 @@ def verticalAutMap (F : X ⥤ Y) (hF : F ⋙ pY = pX) (a : X) :
 
 /-- The homomorphism `verticalAutMap F hF a` sends an automorphism `α` of `a` to `F.map α`. -/
 @[simp]
-lemma verticalAutMap_coe_hom (F : X ⥤ Y) (hF : F ⋙ pY = pX) (a : X) (α : pX.verticalAut a) :
+lemma verticalAutMap_coe_hom (F : X ⥤ Y) (hF : F ⋙ pY = pX) (a : X) (α : (Functor.verticalAut pX a)) :
     ((verticalAutMap F hF a α : Aut (F.obj a))).asIso.hom = F.map (α : Aut a).asIso.hom := rfl
 
 private lemma map_inv_eq_eqToHom (p : X ⥤ C) {a b : X} (e : a ≅ b) {hab : p.obj a = p.obj b}
@@ -152,7 +154,7 @@ private lemma map_inv_eq_eqToHom (p : X ⥤ C) {a b : X} (e : a ≅ b) {hab : p.
 /-- Conjugation by an isomorphism lying over an identity identifies the automorphism groups of
 its source and target. -/
 def verticalAutCongr (p : X ⥤ C) {a b : X} (e : a ≅ b) {hab : p.obj a = p.obj b}
-    (he : p.map e.hom = eqToHom hab) : p.verticalAut a ≃* p.verticalAut b where
+    (he : p.map e.hom = eqToHom hab) : (Functor.verticalAut p a) ≃* (Functor.verticalAut p) b where
   toFun α := ⟨Aut.autMulEquivOfIso e α, by
     simp only [mem_verticalAut_iff]
     change p.map (e.inv ≫ (α : Aut a).asIso.hom ≫ e.hom) = _
@@ -182,7 +184,7 @@ theorem bijective_verticalAutMap_of_iso (F : X ⥤ Y) (hF : F ⋙ pY = pX) {a b 
     (hb : Function.Bijective (verticalAutMap F hF b)) :
     Function.Bijective (verticalAutMap F hF a) := by
   have heY := map_map_eq_eqToHom F hF e he
-  have key : (verticalAutMap F hF a : pX.verticalAut a → _) =
+  have key : (verticalAutMap F hF a : (Functor.verticalAut pX a) → _) =
       (verticalAutCongr pY (F.mapIso e) heY).symm ∘ (verticalAutMap F hF b) ∘
         (verticalAutCongr pX e he) := by
     funext α
@@ -213,7 +215,7 @@ theorem injective_verticalAutMap_of_full
   apply Iso.ext
   have hh : F.map (β : Aut a).asIso.hom = F.map (α : Aut a).asIso.hom := by
     simpa using
-      (congrArg (fun z : pY.verticalAut (F.obj a) => (z : Aut (F.obj a)).asIso.hom) h).symm
+      (congrArg (fun z : (Functor.verticalAut pY (F.obj a)) => (z : Aut (F.obj a)).asIso.hom) h).symm
   simpa using (inertiaPullbackComparison_reflects_comm pX pY F hF
     ⟨a, α, verticalAut.cond α⟩ ⟨a, β, verticalAut.cond β⟩ (𝟙 a) (by simpa using hh)).symm
 
@@ -241,20 +243,21 @@ end Inertia
 end CategoryTheory.Functor
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
-open CategoryTheory
+open CategoryTheory _root_.CategoryTheory
 
 universe u w
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
   {𝒳 𝒴 : AlgebraicStacks.{u, w} B S hS}
 
 /-- The homomorphism from the automorphism group of an object of `𝒳` to the automorphism group
 of its image under a 1-morphism `f : 𝒳 ⟶ 𝒴` of algebraic stacks. For an object lying over `T`
 this is the map on `T`-sections of the automorphism group algebraic spaces. -/
 def automorphismGroupMap (f : 𝒳 ⟶ 𝒴) (a : 𝒳.val.val.obj) :
-    𝒳.val.val.p.verticalAut a →*
-      𝒴.val.val.p.verticalAut ((CatFiberedInGroupoids.homFunctor f.hom).obj a) :=
+    (Functor.verticalAut 𝒳.val.val.p a) →*
+      (Functor.verticalAut 𝒴.val.val.p) ((CatFiberedInGroupoids.homFunctor f.hom).obj a) :=
   Functor.verticalAutMap (CatFiberedInGroupoids.homFunctor f.hom)
     (CatFiberedInGroupoids.homFunctor_comp_p f.hom) a
 
@@ -341,3 +344,4 @@ theorem inducesIsomorphismAt_iff_forall_representatives (f : 𝒳 ⟶ 𝒴)
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

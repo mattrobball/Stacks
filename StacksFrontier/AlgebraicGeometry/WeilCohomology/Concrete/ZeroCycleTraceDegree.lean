@@ -124,8 +124,8 @@ theorem chowDegree_closedPointHom (s : (fieldChowSituation k).S) :
         (QuotientAddGroup.mk (cycleAssociatedToClosedSubscheme (fieldChowSituation k) Y.obj.hom
           (closedPointHom hy hsep).hom.left 0)) =
       (Y.obj.hom.residueDegree y : ℤ) := by
-  have : IsIntegral (closedPointObj hy hsep).obj.left :=
-    inferInstanceAs (IsIntegral (Spec (.of (Y.obj.left.residueField y))))
+  have : AlgebraicGeometry.IsIntegral (closedPointObj hy hsep).obj.left :=
+    inferInstanceAs (AlgebraicGeometry.IsIntegral (Spec (.of (Y.obj.left.residueField y))))
   have hgen : (closedPointHom hy hsep).hom.left (genericPoint (closedPointObj hy hsep).obj.left) =
       y :=
     Scheme.fromSpecResidueField_apply (X := Y.obj.left) y _
@@ -172,7 +172,7 @@ theorem exists_zeroCycleToCodimension_eq {X : (SmoothProjectiveScheme k).FullSub
       exact @Subsingleton.elim _ (subsingleton_chowGroup_of_isEmpty _ _ _) _ _
   · rw [codimensionDegree_apply, Subsingleton.elim s (IsLocalRing.closedPoint k),
       Subsingleton.elim (genericPoint (fieldChowSituation k).S) (IsLocalRing.closedPoint k)]
-    exact (chowDegree_properChowPushforward k X.obj.hom (partBase X.obj.hom d)
+    exact (AlgebraicGeometry.chowDegree_properChowPushforward k X.obj.hom (partBase X.obj.hom d)
       (dimPart X.obj.hom d).ι rfl β₀).symm
 
 namespace WeilData

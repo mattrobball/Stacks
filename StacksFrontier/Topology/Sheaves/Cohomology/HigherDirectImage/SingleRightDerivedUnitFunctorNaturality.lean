@@ -86,7 +86,7 @@ in the bounded below homotopy category: `singleMapPlusHom Φ M` followed by `τ`
 zero is the action of `τ` on `M[0]` followed by `singleMapPlusHom Φ' M`. -/
 lemma singleMapPlusHom_natTrans (M : A) :
     singleMapPlusHom Φ M ≫ (HomotopyCategory.Plus.singleFunctor B 0).map (τ.app M) =
-      (Functor.mapHomotopyCategoryPlusNatTrans τ).app
+      (CategoryTheory.Functor.mapHomotopyCategoryPlusNatTrans τ).app
           ((HomotopyCategory.Plus.singleFunctor A 0).obj M) ≫ singleMapPlusHom Φ' M := by
   refine (HomotopyCategory.Plus.ι B).map_injective ?_
   have h1 (Ψ : A ⥤ B) [Ψ.Additive] : (HomotopyCategory.Plus.ι B).map (singleMapPlusHom Ψ M) =
@@ -114,20 +114,20 @@ identification of the image in `D⁺(ℬ)` of `Φ` applied termwise to `M[0]` wi
 by `τ` placed in degree zero, is the degreewise action of `τ` followed by the identification for
 `Φ'`. -/
 lemma mapSingleFunctorCompQhIso_hom_app_natTrans (M : A) :
-    (Functor.mapSingleFunctorCompQhIso Φ).hom.app M ≫
+    (CategoryTheory.Functor.mapSingleFunctorCompQhIso Φ).hom.app M ≫
         (DerivedCategory.Plus.singleFunctor B 0).map (τ.app M) =
       DerivedCategory.Plus.Qh.map
-          ((Functor.mapHomotopyCategoryPlusNatTrans τ).app
+          ((CategoryTheory.Functor.mapHomotopyCategoryPlusNatTrans τ).app
             ((HomotopyCategory.Plus.singleFunctor A 0).obj M)) ≫
-        (Functor.mapSingleFunctorCompQhIso Φ').hom.app M := by
-  refine (cancel_mono ((Functor.singleFunctorPlusIsoCompQh (A := B) 0).hom.app
+        (CategoryTheory.Functor.mapSingleFunctorCompQhIso Φ').hom.app M := by
+  refine (cancel_mono ((CategoryTheory.Functor.singleFunctorPlusIsoCompQh (A := B) 0).hom.app
     (Φ'.obj M))).1 ?_
   have hnat : (DerivedCategory.Plus.singleFunctor B 0).map (τ.app M) ≫
-      (Functor.singleFunctorPlusIsoCompQh (A := B) 0).hom.app (Φ'.obj M) =
-      (Functor.singleFunctorPlusIsoCompQh (A := B) 0).hom.app (Φ.obj M) ≫
+      (CategoryTheory.Functor.singleFunctorPlusIsoCompQh (A := B) 0).hom.app (Φ'.obj M) =
+      (CategoryTheory.Functor.singleFunctorPlusIsoCompQh (A := B) 0).hom.app (Φ.obj M) ≫
         DerivedCategory.Plus.Qh.map
           ((HomotopyCategory.Plus.singleFunctor B 0).map (τ.app M)) :=
-    (Functor.singleFunctorPlusIsoCompQh (A := B) 0).hom.naturality (τ.app M)
+    (CategoryTheory.Functor.singleFunctorPlusIsoCompQh (A := B) 0).hom.naturality (τ.app M)
   refine (Category.assoc _ _ _).trans ?_
   refine Eq.trans ?_ (Category.assoc _ _ _).symm
   refine (CategoryTheory.whisker_eq _ hnat).trans ?_
@@ -144,13 +144,13 @@ lemma mapSingleFunctorCompQhIso_hom_app_natTrans (M : A) :
 form. -/
 lemma mapSingleFunctorCompQhIso_inv_app_natTrans (M : A) :
     (DerivedCategory.Plus.singleFunctor B 0).map (τ.app M) ≫
-        ((Functor.mapSingleFunctorCompQhIso Φ').app M).inv =
-      ((Functor.mapSingleFunctorCompQhIso Φ).app M).inv ≫
+        ((CategoryTheory.Functor.mapSingleFunctorCompQhIso Φ').app M).inv =
+      ((CategoryTheory.Functor.mapSingleFunctorCompQhIso Φ).app M).inv ≫
         DerivedCategory.Plus.Qh.map
-          ((Functor.mapHomotopyCategoryPlusNatTrans τ).app
+          ((CategoryTheory.Functor.mapHomotopyCategoryPlusNatTrans τ).app
             ((HomotopyCategory.Plus.singleFunctor A 0).obj M)) :=
-  (CommSq.horiz_inv (f := (Functor.mapSingleFunctorCompQhIso Φ).app M)
-    (i := (Functor.mapSingleFunctorCompQhIso Φ').app M)
+  (CommSq.horiz_inv (f := (CategoryTheory.Functor.mapSingleFunctorCompQhIso Φ).app M)
+    (i := (CategoryTheory.Functor.mapSingleFunctorCompQhIso Φ').app M)
     ⟨mapSingleFunctorCompQhIso_hom_app_natTrans Φ Φ' τ M⟩).w.symm
 
 end Coherence
@@ -172,7 +172,7 @@ Then `τ` placed in degree zero, followed by the unit of `RΦ'`, is the unit of 
 lemma singleRightDerivedUnit_fac_app (τ : Φ ⟶ Φ')
     (σ : Φ.mapHomotopyCategoryPlus ⟶ Φ'.mapHomotopyCategoryPlus)
     (ρ : Φ.rightDerivedFunctorPlus ⟶ Φ'.rightDerivedFunctorPlus)
-    (hσ : σ = Functor.mapHomotopyCategoryPlusNatTrans τ)
+    (hσ : σ = CategoryTheory.Functor.mapHomotopyCategoryPlusNatTrans τ)
     (hρ : ∀ K : HomotopyCategory.Plus A,
       Φ.rightDerivedFunctorPlusUnith.app K ≫ ρ.app (DerivedCategory.Plus.Qh.obj K) =
         DerivedCategory.Plus.Qh.map (σ.app K) ≫
@@ -185,16 +185,16 @@ lemma singleRightDerivedUnit_fac_app (τ : Φ ⟶ Φ')
   subst hσ
   have hρM := hρ ((HomotopyCategory.Plus.singleFunctor A 0).obj M)
   have hnatρ : Φ.rightDerivedFunctorPlus.map
-        ((Functor.singleFunctorPlusIsoCompQh (A := A) 0).inv.app M) ≫
+        ((CategoryTheory.Functor.singleFunctorPlusIsoCompQh (A := A) 0).inv.app M) ≫
       ρ.app ((DerivedCategory.Plus.singleFunctor A 0).obj M) =
       ρ.app (DerivedCategory.Plus.Qh.obj
           ((HomotopyCategory.Plus.singleFunctor A 0).obj M)) ≫
         Φ'.rightDerivedFunctorPlus.map
-          ((Functor.singleFunctorPlusIsoCompQh (A := A) 0).inv.app M) :=
-    ρ.naturality ((Functor.singleFunctorPlusIsoCompQh (A := A) 0).inv.app M)
+          ((CategoryTheory.Functor.singleFunctorPlusIsoCompQh (A := A) 0).inv.app M) :=
+    ρ.naturality ((CategoryTheory.Functor.singleFunctorPlusIsoCompQh (A := A) 0).inv.app M)
   rw [singleRightDerivedUnit_app, singleRightDerivedUnit_app, Category.assoc, Category.assoc,
     hnatρ, ← Category.assoc (Φ.rightDerivedFunctorPlusUnith.app _), hρM, Category.assoc,
-    ← Category.assoc ((Functor.mapSingleFunctorCompQhIso Φ).app M).inv]
+    ← Category.assoc ((CategoryTheory.Functor.mapSingleFunctorCompQhIso Φ).app M).inv]
   exact (Category.assoc _ _ _).symm.trans
     (CategoryTheory.eq_whisker (mapSingleFunctorCompQhIso_inv_app_natTrans Φ Φ' τ M) _)
 
@@ -205,24 +205,24 @@ theorem singleRightDerivedUnit_natIso_hom_app (e : Φ ≅ Φ') (M : A) :
     (DerivedCategory.Plus.singleFunctor B 0).map (e.hom.app M) ≫
         (singleRightDerivedUnit Φ').app M =
       (singleRightDerivedUnit Φ).app M ≫
-        (Functor.rightDerivedFunctorPlusNatIso e).hom.app
+        (CategoryTheory.Functor.rightDerivedFunctorPlusNatIso e).hom.app
           ((DerivedCategory.Plus.singleFunctor A 0).obj M) :=
   singleRightDerivedUnit_fac_app Φ Φ' e.hom
-    (Functor.mapHomotopyCategoryPlusNatIso e).hom
-    (Functor.rightDerivedFunctorPlusNatIso e).hom rfl
-    (fun K ↦ Functor.rightDerivedFunctorPlusNatIso_hom_fac_app e K) M
+    (CategoryTheory.Functor.mapHomotopyCategoryPlusNatIso e).hom
+    (CategoryTheory.Functor.rightDerivedFunctorPlusNatIso e).hom rfl
+    (fun K ↦ CategoryTheory.Functor.rightDerivedFunctorPlusNatIso_hom_fac_app e K) M
 
 /-- The inverse form of `singleRightDerivedUnit_natIso_hom_app`. -/
 theorem singleRightDerivedUnit_natIso_inv_app (e : Φ ≅ Φ') (M : A) :
     (DerivedCategory.Plus.singleFunctor B 0).map (e.inv.app M) ≫
         (singleRightDerivedUnit Φ).app M =
       (singleRightDerivedUnit Φ').app M ≫
-        (Functor.rightDerivedFunctorPlusNatIso e).inv.app
+        (CategoryTheory.Functor.rightDerivedFunctorPlusNatIso e).inv.app
           ((DerivedCategory.Plus.singleFunctor A 0).obj M) :=
   singleRightDerivedUnit_fac_app Φ' Φ e.inv
-    (Functor.mapHomotopyCategoryPlusNatIso e).inv
-    (Functor.rightDerivedFunctorPlusNatIso e).inv rfl
-    (fun K ↦ Functor.rightDerivedFunctorPlusNatIso_inv_fac_app e K) M
+    (CategoryTheory.Functor.mapHomotopyCategoryPlusNatIso e).inv
+    (CategoryTheory.Functor.rightDerivedFunctorPlusNatIso e).inv rfl
+    (fun K ↦ CategoryTheory.Functor.rightDerivedFunctorPlusNatIso_inv_fac_app e K) M
 
 end Unit
 

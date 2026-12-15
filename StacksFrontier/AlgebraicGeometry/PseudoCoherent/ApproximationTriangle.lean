@@ -55,9 +55,10 @@ is `DerivedCategory.homologyFunctor C j` by `rfl`
 * [Stacks Project, Lemma 20.49.2 (Tag 09VA)](https://stacks.math.columbia.edu/tag/09VA)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Pretriangulated StrictlyPerfect
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.Pretriangulated StrictlyPerfect
 
 universe d u v₁ u₁
 
@@ -103,8 +104,9 @@ public theorem isZero_homology_obj₃_of_distinguished {C : Type u₁} [Category
 end CategoryTheory
 
 namespace AlgebraicGeometry.RingedSpace
+open scoped _root_.AlgebraicGeometry _root_.AlgebraicGeometry.RingedSpace
 
-variable {X : RingedSpace.{u, u}} [HasDerivedCategory.{d} (OXMod.{u, u} X)]
+variable {X : AlgebraicGeometry.RingedSpace.{u, u}} [HasDerivedCategory.{d} (OXMod.{u, u} X)]
 
 /-- **Stacks 08CC part (1) with an `m`-pseudo-coherent approximation.** Let `φ : A ⟶ B` be a
 morphism of `D(𝒪_X)` which is an isomorphism on cohomology in every degree above `m` and an
@@ -124,8 +126,9 @@ public theorem isPseudoCoherentFrom_of_approximation (m : ℤ)
   obtain ⟨Cone, g, h, hT⟩ := distinguished_cocone_triangle φ
   refine isPseudoCoherentFrom_obj₂_of_distinguished m (Triangle.mk φ g h) hT hA ?_
   exact isPseudoCoherentFrom_of_isZero_homology_ge _ m fun j hj =>
-    isZero_homology_obj₃_of_distinguished m (Triangle.mk φ g h) hT hiso hepi j hj
+    CategoryTheory.isZero_homology_obj₃_of_distinguished m (Triangle.mk φ g h) hT hiso hepi j hj
 
 end AlgebraicGeometry.RingedSpace
 
 end
+end Stacks

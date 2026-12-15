@@ -52,17 +52,19 @@ invoking Tag 0BAC in its finite-type form, which is available because `Y` is red
 * [Stacks Project, Tag 0552](https://stacks.math.columbia.edu/tag/0552)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory TopologicalSpace
+open CategoryTheory _root_.TopologicalSpace
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- In an irreducible scheme, the generic point is the generic point of every open containing
 it. -/
-private theorem isGenericPoint_mk_genericPoint_opens {X : Scheme.{u}} [IrreducibleSpace X]
+private theorem isGenericPoint_mk_genericPoint_opens {X : AlgebraicGeometry.Scheme.{u}} [IrreducibleSpace X]
     (U : X.Opens) (h : genericPoint X ∈ U) :
     IsGenericPoint (⟨genericPoint X, h⟩ : U.toScheme) Set.univ := by
   rw [isGenericPoint_def]
@@ -78,7 +80,7 @@ private theorem isGenericPoint_mk_genericPoint_opens {X : Scheme.{u}} [Irreducib
   exact ⟨_, hvz ▸ hv, rfl⟩
 
 /-- The domain of a partial map out of an irreducible scheme is irreducible. -/
-private theorem irreducibleSpace_partialMap_domain {X Y : Scheme.{u}} [IrreducibleSpace X]
+private theorem irreducibleSpace_partialMap_domain {X Y : AlgebraicGeometry.Scheme.{u}} [IrreducibleSpace X]
     (g : X.PartialMap Y) : IrreducibleSpace g.domain.toScheme :=
   Subtype.irreducibleSpace ⟨g.dense_domain.nonempty_iff.mpr inferInstance,
     (IrreducibleSpace.isIrreducible_univ X).isPreirreducible.open_subset g.domain.is_open'
@@ -86,7 +88,7 @@ private theorem irreducibleSpace_partialMap_domain {X Y : Scheme.{u}} [Irreducib
 
 /-- A morphism of irreducible schemes sending the generic point to the generic point, with an
 isomorphism of stalks there, is birational. -/
-private theorem isBirational_of_map_genericPoint {X Y : Scheme.{u}} [IrreducibleSpace X]
+private theorem isBirational_of_map_genericPoint {X Y : AlgebraicGeometry.Scheme.{u}} [IrreducibleSpace X]
     [IrreducibleSpace Y] (f : X ⟶ Y) (hf : f (genericPoint X) = genericPoint Y)
     [IsIso (f.stalkMap (genericPoint X))] : IsBirational f :=
   isBirational_of_bijOn_of_isIso_stalkMap f
@@ -104,24 +106,24 @@ private instance finite_irreducibleComponents_of_irreducibleSpace {Z : Type*} [T
 
 /-- A partial map over the base which is birational and is defined on a dense open makes integral
 schemes birational over the base. -/
-private theorem birationalOver_of_partialMap {S X Y : Scheme.{u}} (sX : X ⟶ S) (sY : Y ⟶ S)
-    [IsIntegral X] [IsIntegral Y] [LocallyOfFiniteType sX] (g : X.PartialMap Y)
+private theorem birationalOver_of_partialMap {S X Y : AlgebraicGeometry.Scheme.{u}} (sX : X ⟶ S) (sY : Y ⟶ S)
+    [AlgebraicGeometry.IsIntegral X] [AlgebraicGeometry.IsIntegral Y] [AlgebraicGeometry.LocallyOfFiniteType sX] (g : X.PartialMap Y)
     (hg : g.hom ≫ sY = g.domain.ι ≫ sX) (hbir : IsBirational g.hom) :
-    Scheme.BirationalOver sX sY := by
+    AlgebraicGeometry.Scheme.BirationalOver sX sY := by
   have := irreducibleSpace_partialMap_domain g
-  let : LocallyOfFiniteType (g.hom ≫ sY) := by
+  let : AlgebraicGeometry.LocallyOfFiniteType (g.hom ≫ sY) := by
     rw [hg]
     infer_instance
   exact (g.domain.birationalOver_of_dense sX g.dense_domain).symm.trans
     (birationalOver_of_isBirational (g.domain.ι ≫ sX) sY g.hom hbir hg
-      (Or.inl ⟨locallyOfFiniteType_of_comp g.hom sY, inferInstance⟩))
+      (Or.inl ⟨AlgebraicGeometry.locallyOfFiniteType_of_comp g.hom sY, inferInstance⟩))
 
 /-- An isomorphism of the local rings at the generic points of two integral schemes over a
 base, compatible with the structure morphisms, is realized by a birational partial map over the
 base as soon as both are locally of finite type over it. -/
-private theorem exists_partialMap_isBirational_of_genericStalkIso {S X Y : Scheme.{u}}
-    (sX : X ⟶ S) (sY : Y ⟶ S) [IsIntegral X] [IsIntegral Y]
-    [LocallyOfFiniteType sX] [LocallyOfFiniteType sY]
+private theorem exists_partialMap_isBirational_of_genericStalkIso {S X Y : AlgebraicGeometry.Scheme.{u}}
+    (sX : X ⟶ S) (sY : Y ⟶ S) [AlgebraicGeometry.IsIntegral X] [AlgebraicGeometry.IsIntegral Y]
+    [AlgebraicGeometry.LocallyOfFiniteType sX] [AlgebraicGeometry.LocallyOfFiniteType sY]
     (h : sX (genericPoint X) = sY (genericPoint Y))
     (e : X.presheaf.stalk (genericPoint X) ≅ Y.presheaf.stalk (genericPoint Y))
     (H : h ▸ (sX.stalkMap (genericPoint X) ≫ e.hom) = sY.stalkMap (genericPoint Y)) :
@@ -135,12 +137,12 @@ private theorem exists_partialMap_isBirational_of_genericStalkIso {S X Y : Schem
       commutes := transport_comp_inv C.S.presheaf.stalk h
         (C.toBaseSource.stalkMap (C.genericPoint i)) e
         (C.toBaseTarget.stalkMap (genericPoint Y)) H }
-  let : LocallyOfFiniteType C.toBaseTarget := inferInstanceAs (LocallyOfFiniteType sY)
-  let : IsReduced C.X := inferInstanceAs (IsReduced X)
+  let : AlgebraicGeometry.LocallyOfFiniteType C.toBaseTarget := inferInstanceAs (AlgebraicGeometry.LocallyOfFiniteType sY)
+  let : AlgebraicGeometry.IsReduced C.X := inferInstanceAs (AlgebraicGeometry.IsReduced X)
   obtain ⟨r, hr⟩ :=
     (GenericPointMapContext.bijective_genericPointMapForRationalMaps_of_isReduced C).2 d
   let : IrreducibleSpace C.X := inferInstanceAs (IrreducibleSpace X)
-  have : r.val.IsOver C.toBaseSource C.toBaseTarget := Scheme.RationalMap.isOver_iff.mpr r.property
+  have : r.val.IsOver C.toBaseSource C.toBaseTarget := AlgebraicGeometry.Scheme.RationalMap.isOver_iff.mpr r.property
   obtain ⟨g, hgOver, hgR⟩ := r.val.exists_partialMap_over C.toBaseSource C.toBaseTarget
   have hg : g.hom ≫ C.toBaseTarget = g.domain.ι ≫ C.toBaseSource := hgOver.over
   let i0 : Fin C.numberOfComponents := ⟨0, by simp [C]⟩
@@ -174,26 +176,26 @@ private theorem exists_partialMap_isBirational_of_genericStalkIso {S X Y : Schem
 base, compatible with the structure morphisms, makes them birational over that base as soon as
 both are locally of finite type over it. -/
 @[ega "I 6.5.5" "(ii)"]
-private theorem birationalOver_of_genericStalkIso {S X Y : Scheme.{u}}
-    (sX : X ⟶ S) (sY : Y ⟶ S) [IsIntegral X] [IsIntegral Y]
-    [LocallyOfFiniteType sX] [LocallyOfFiniteType sY]
+private theorem birationalOver_of_genericStalkIso {S X Y : AlgebraicGeometry.Scheme.{u}}
+    (sX : X ⟶ S) (sY : Y ⟶ S) [AlgebraicGeometry.IsIntegral X] [AlgebraicGeometry.IsIntegral Y]
+    [AlgebraicGeometry.LocallyOfFiniteType sX] [AlgebraicGeometry.LocallyOfFiniteType sY]
     (h : sX (genericPoint X) = sY (genericPoint Y))
     (e : X.presheaf.stalk (genericPoint X) ≅ Y.presheaf.stalk (genericPoint Y))
     (H : h ▸ (sX.stalkMap (genericPoint X) ≫ e.hom) = sY.stalkMap (genericPoint Y)) :
-    Scheme.BirationalOver sX sY :=
+    AlgebraicGeometry.Scheme.BirationalOver sX sY :=
   let ⟨g, hg, hbir⟩ := exists_partialMap_isBirational_of_genericStalkIso sX sY h e H
   birationalOver_of_partialMap sX sY g hg hbir
 
 /-- For integral schemes locally of finite type over a base, an isomorphism of the residue
 fields at the generic points over the base makes them birational over that base. -/
-public theorem birationalOver_of_residueFieldIso {S X Y : Scheme.{u}}
-    (sX : X ⟶ S) (sY : Y ⟶ S) [IsIntegral X] [IsIntegral Y]
-    [LocallyOfFiniteType sX] [LocallyOfFiniteType sY]
+public theorem birationalOver_of_residueFieldIso {S X Y : AlgebraicGeometry.Scheme.{u}}
+    (sX : X ⟶ S) (sY : Y ⟶ S) [AlgebraicGeometry.IsIntegral X] [AlgebraicGeometry.IsIntegral Y]
+    [AlgebraicGeometry.LocallyOfFiniteType sX] [AlgebraicGeometry.LocallyOfFiniteType sY]
     (h : sX (genericPoint X) = sY (genericPoint Y))
     (e : X.residueField (genericPoint X) ≅ Y.residueField (genericPoint Y))
     (he : h ▸ (sX.residueFieldMap (genericPoint X) ≫ e.hom) =
       sY.residueFieldMap (genericPoint Y)) :
-    Scheme.BirationalOver sX sY :=
+    AlgebraicGeometry.Scheme.BirationalOver sX sY :=
   let ⟨e', he'⟩ := exists_genericStalkIso_of_residueFieldIso sX sY h e he
   birationalOver_of_genericStalkIso sX sY h e' he'
 
@@ -201,11 +203,11 @@ public theorem birationalOver_of_residueFieldIso {S X Y : Scheme.{u}}
 isomorphism of dense open subschemes over the base), the existence of isomorphic nonempty open
 subschemes over the base, and the existence of an isomorphism of the residue fields at the
 generic points over the base are equivalent. -/
-public theorem birationalOver_tfae_of_isIntegral {S X Y : Scheme.{u}}
-    (sX : X ⟶ S) (sY : Y ⟶ S) [IsIntegral X] [IsIntegral Y]
-    [LocallyOfFiniteType sX] [LocallyOfFiniteType sY] :
+public theorem birationalOver_tfae_of_isIntegral {S X Y : AlgebraicGeometry.Scheme.{u}}
+    (sX : X ⟶ S) (sY : Y ⟶ S) [AlgebraicGeometry.IsIntegral X] [AlgebraicGeometry.IsIntegral Y]
+    [AlgebraicGeometry.LocallyOfFiniteType sX] [AlgebraicGeometry.LocallyOfFiniteType sY] :
     List.TFAE
-      [Scheme.BirationalOver sX sY,
+      [AlgebraicGeometry.Scheme.BirationalOver sX sY,
         ∃ (U : X.Opens) (V : Y.Opens), (U : Set X).Nonempty ∧ (V : Set Y).Nonempty ∧
           ∃ e : U.toScheme ≅ V.toScheme, e.hom ≫ V.ι ≫ sY = U.ι ≫ sX,
         ∃ (h : sX (genericPoint X) = sY (genericPoint Y))
@@ -220,9 +222,9 @@ public theorem birationalOver_tfae_of_isIntegral {S X Y : Scheme.{u}}
 /-- For integral schemes locally of finite type over a base, an isomorphism of the residue
 fields at the generic points over the base produces nonempty open subschemes which are
 isomorphic over the base. -/
-public theorem exists_nonempty_open_iso_of_residueFieldIso {S X Y : Scheme.{u}}
-    (sX : X ⟶ S) (sY : Y ⟶ S) [IsIntegral X] [IsIntegral Y]
-    [LocallyOfFiniteType sX] [LocallyOfFiniteType sY]
+public theorem exists_nonempty_open_iso_of_residueFieldIso {S X Y : AlgebraicGeometry.Scheme.{u}}
+    (sX : X ⟶ S) (sY : Y ⟶ S) [AlgebraicGeometry.IsIntegral X] [AlgebraicGeometry.IsIntegral Y]
+    [AlgebraicGeometry.LocallyOfFiniteType sX] [AlgebraicGeometry.LocallyOfFiniteType sY]
     (h : sX (genericPoint X) = sY (genericPoint Y))
     (e : X.residueField (genericPoint X) ≅ Y.residueField (genericPoint Y))
     (he : h ▸ (sX.residueFieldMap (genericPoint X) ≫ e.hom) =
@@ -235,3 +237,4 @@ public theorem exists_nonempty_open_iso_of_residueFieldIso {S X Y : Scheme.{u}}
 end AlgebraicGeometry
 
 end
+end Stacks

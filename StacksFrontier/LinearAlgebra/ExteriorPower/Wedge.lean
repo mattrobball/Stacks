@@ -32,9 +32,11 @@ multiplication of the exterior algebra restricts to an `R`-bilinear map
   with that vector as an element of `⋀[R]^1 M`.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
 namespace exteriorPower
+open scoped _root_.exteriorPower
 
 variable {R : Type*} [CommRing R] {M : Type*} [AddCommGroup M] [Module R M]
 
@@ -53,13 +55,13 @@ theorem coe_degCongr {m n : ℕ} (h : m = n) (x : ⋀[R]^m M) :
 /-- The unit `1` of the exterior algebra, as the canonical generator of the zeroth exterior power —
 the empty wedge. -/
 def unitDegZero (R : Type*) [CommRing R] (M : Type*) [AddCommGroup M] [Module R M] :
-    ⋀[R]^0 M := ιMulti R 0 Fin.elim0
+    ⋀[R]^0 M := exteriorPower.ιMulti R 0 Fin.elim0
 
 /-- `exteriorPower.unitDegZero R M` is the unit `1` of the exterior algebra. -/
 @[simp]
 theorem coe_unitDegZero (R : Type*) [CommRing R] (M : Type*) [AddCommGroup M] [Module R M] :
     ((unitDegZero R M : ⋀[R]^0 M) : ExteriorAlgebra R M) = 1 := by
-  rw [unitDegZero, ιMulti_apply_coe, ExteriorAlgebra.ιMulti_zero_apply]
+  rw [unitDegZero, exteriorPower.ιMulti_apply_coe, ExteriorAlgebra.ιMulti_zero_apply]
 
 /-- A vector sits in the first exterior power. -/
 theorem ι_mem_degreeOne (x : M) : ExteriorAlgebra.ι R x ∈ ⋀[R]^1 M := by
@@ -94,15 +96,15 @@ theorem wedgeMul_apply_coe (p q : ℕ) (x : ⋀[R]^p M) (y : ⋀[R]^q M) :
 
 /-- The wedge of two generators concatenates the two families of vectors. -/
 theorem wedgeMul_ιMulti (p q : ℕ) (u : Fin p → M) (v : Fin q → M) :
-    wedgeMul p q (ιMulti R p u) (ιMulti R q v) = ιMulti R (p + q) (Fin.append u v) :=
+    wedgeMul p q (exteriorPower.ιMulti R p u) (exteriorPower.ιMulti R q v) = exteriorPower.ιMulti R (p + q) (Fin.append u v) :=
   Subtype.ext (by
-    simp only [wedgeMul_apply_coe, ιMulti_apply_coe, ExteriorAlgebra.ιMulti_mul_ιMulti])
+    simp only [wedgeMul_apply_coe, exteriorPower.ιMulti_apply_coe, ExteriorAlgebra.ιMulti_mul_ιMulti])
 
 /-- The maps `⋀^n φ` induced by a linear map `φ` are multiplicative for the wedge product. -/
 theorem wedgeMul_map {N : Type*} [AddCommGroup N] [Module R N] (p q : ℕ) (φ : M →ₗ[R] N)
     (x : ⋀[R]^p M) (y : ⋀[R]^q M) :
-    map (p + q) φ (wedgeMul p q x y) = wedgeMul p q (map p φ x) (map q φ y) :=
-  Subtype.ext (by simp only [wedgeMul_apply_coe, coe_map, map_mul])
+    exteriorPower.map (p + q) φ (wedgeMul p q x y) = wedgeMul p q (exteriorPower.map p φ x) (exteriorPower.map q φ y) :=
+  Subtype.ext (by simp only [wedgeMul_apply_coe, exteriorPower.coe_map, map_mul])
 
 /-- Wedging with a vector `e` on the left, `⋀^n M → ⋀^{n+1} M`, is the wedge product with `e` as an
 element of `⋀^1 M`, reindexed from `⋀^{1+n} M` to `⋀^{n+1} M`. -/
@@ -164,3 +166,4 @@ theorem wedgeMul_assoc (p q r : ℕ) (x : ⋀[R]^p M) (y : ⋀[R]^q M) (z : ⋀[
 end exteriorPower
 
 end
+end Stacks

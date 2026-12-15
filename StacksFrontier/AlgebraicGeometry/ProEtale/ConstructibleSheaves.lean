@@ -48,23 +48,25 @@ of big pro-étale site nor a containment witness enters the statement.
 * [Stacks Project, Tag 09AJ](https://stacks.math.columbia.edu/tag/09AJ)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u v w
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 namespace ProEtale
 
 /-- Inverse image of a pro-étale sheaf of modules along a morphism of schemes: the left Kan
 extension of its restriction along pro-étale base change, sheafified. -/
-public def proetaleModuleInverseImage {Y X : Scheme.{u}} (g : Y ⟶ X) (Λ : Type v) [CommRing Λ] :
-    Sheaf (Scheme.ProEt.topology X) (ModuleCat.{max (u + 1) v w} Λ) ⥤
-      Sheaf (Scheme.ProEt.topology Y) (ModuleCat.{max (u + 1) v w} Λ) :=
+public def proetaleModuleInverseImage {Y X : AlgebraicGeometry.Scheme.{u}} (g : Y ⟶ X) (Λ : Type v) [CommRing Λ] :
+    Sheaf (AlgebraicGeometry.Scheme.ProEt.topology X) (ModuleCat.{max (u + 1) v w} Λ) ⥤
+      Sheaf (AlgebraicGeometry.Scheme.ProEt.topology Y) (ModuleCat.{max (u + 1) v w} Λ) :=
   Functor.sheafPullbackConstruction.sheafPullback (Scheme.proetaleBaseChange g)
-    (ModuleCat.{max (u + 1) v w} Λ) (Scheme.ProEt.topology X) (Scheme.ProEt.topology Y)
+    (ModuleCat.{max (u + 1) v w} Λ) (AlgebraicGeometry.Scheme.ProEt.topology X) (AlgebraicGeometry.Scheme.ProEt.topology Y)
 
 /-- **Stacks 09AJ.** A sheaf of `Λ`-modules on the small pro-étale site of `X` is
 *constructible* when every affine open `U` of `X` admits a finite decomposition into
@@ -82,12 +84,12 @@ that universe no longer free. The two are stated with different local-constancy 
 `Stacks.ConstantSheaf.IsFiniteTypeLocallyConstantModuleSheaf` here against
 `Stacks.ConstantSheaf.IsFiniteTypeLocallyConstant` there — and identifying them is not done. -/
 @[stacks 09AJ]
-public abbrev IsConstructibleModuleSheaf' (X : Scheme.{u}) (Λ : Type v) [CommRing Λ]
+public abbrev IsConstructibleModuleSheaf' (X : AlgebraicGeometry.Scheme.{u}) (Λ : Type v) [CommRing Λ]
     [IsNoetherianRing Λ]
-    (F : Sheaf (Scheme.ProEt.topology X) (ModuleCat.{max (u + 1) v w} Λ)) : Prop :=
+    (F : Sheaf (AlgebraicGeometry.Scheme.ProEt.topology X) (ModuleCat.{max (u + 1) v w} Λ)) : Prop :=
   ∀ U : X.affineOpens, ∃ s : Scheme.ConstructibleStratification X U.val, ∀ i,
     Stacks.ConstantSheaf.IsFiniteTypeLocallyConstantModuleSheaf.{u, u + 1, max v w, v}
-      (Scheme.ProEt.topology (s.piece i)) Λ
+      (AlgebraicGeometry.Scheme.ProEt.topology (s.piece i)) Λ
       ((proetaleModuleInverseImage.{u, v, w} (s.inclusion i) Λ).obj F)
 
 end ProEtale
@@ -95,3 +97,4 @@ end ProEtale
 end AlgebraicGeometry
 
 end
+end Stacks

@@ -58,11 +58,13 @@ subcategory site with that of the ambient one — is
 * [Stacks Project, Tag 07AK](https://stacks.math.columbia.edu/tag/07AK)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 /-! The inclusion of a full subcategory is fully faithful with no hypothesis at all, so the first
 assertion Stacks 07AK makes about the inclusion is Mathlib's
@@ -70,7 +72,7 @@ assertion Stacks 07AK makes about the inclusion is Mathlib's
 
 universe u v w
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
   {X : Type v} [Category.{w} X] (p : X ⥤ BigFppfOver B S hS) (P : ObjectProperty X)
 
 /-- **The closure condition of Stacks 07AK (1).** A full subcategory of `𝒳` is closed under the
@@ -83,10 +85,10 @@ The disjunction is what ties the closure property to the topology, and it is als
 condition. -/
 def IsClosedUnderSitePullback (τ : SiteKind) : Prop :=
   (τ = .etale ∧ ∀ {x y : X} (f : x ⟶ y),
-      Smooth (B.inclusion.map (p.map f).left) → P y → P x) ∨
+      AlgebraicGeometry.Smooth (B.inclusion.map (p.map f).left) → P y → P x) ∨
   (τ = .fppf ∧ ∀ {x y : X} (f : x ⟶ y),
-      Flat (B.inclusion.map (p.map f).left) →
-      LocallyOfFinitePresentation (B.inclusion.map (p.map f).left) → P y → P x)
+      AlgebraicGeometry.Flat (B.inclusion.map (p.map f).left) →
+      AlgebraicGeometry.LocallyOfFinitePresentation (B.inclusion.map (p.map f).left) → P y → P x)
 
 /-- **Continuity of the inclusion in Stacks 07AK.** Let `p : 𝒳 ⥤ (Sch/S)` be a category fibred
 in groupoids over the big fppf category of a scheme `S` in `B`, let `τ` be the étale or the fppf
@@ -100,8 +102,8 @@ Stacks 03FF, the fppf half is
 `AlgebraicGeometry.Stack.isContinuous_ι_fppfTopology`, and the hypothesis chooses between
 them. -/
 theorem isContinuous_ι_associatedTopology_of_isClosedUnderSitePullback (τ : SiteKind)
-    (hp : p.IsFiberedInGroupoids) (hclose : IsClosedUnderSitePullback B S hS p P τ) :
-    P.ι.IsContinuous (P.ι.inheritedTopology (BigFppfOver.associatedTopology B S hS p τ))
+    (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p)) (hclose : IsClosedUnderSitePullback B S hS p P τ) :
+    P.ι.IsContinuous ((CategoryTheory.Functor.inheritedTopology P.ι (BigFppfOver.associatedTopology B S hS p τ)))
       (BigFppfOver.associatedTopology B S hS p τ) := by
   rcases hclose with ⟨rfl, h⟩ | ⟨rfl, h⟩
   · exact isContinuous_ι_etaleTopology B S hS p (etalePrecoverage B)
@@ -113,8 +115,8 @@ theorem isContinuous_ι_associatedTopology_of_isClosedUnderSitePullback (τ : Si
 `AlgebraicGeometry.Stack.isContinuous_ι_associatedTopology_of_isClosedUnderSitePullback` the
 inclusion of the full subcategory is also cocontinuous. -/
 theorem isCocontinuous_ι_associatedTopology_of_isClosedUnderSitePullback (τ : SiteKind)
-    (hp : p.IsFiberedInGroupoids) (hclose : IsClosedUnderSitePullback B S hS p P τ) :
-    P.ι.IsCocontinuous (P.ι.inheritedTopology (BigFppfOver.associatedTopology B S hS p τ))
+    (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p)) (hclose : IsClosedUnderSitePullback B S hS p P τ) :
+    P.ι.IsCocontinuous ((CategoryTheory.Functor.inheritedTopology P.ι (BigFppfOver.associatedTopology B S hS p τ)))
       (BigFppfOver.associatedTopology B S hS p τ) := by
   rcases hclose with ⟨rfl, h⟩ | ⟨rfl, h⟩
   · exact isCocontinuous_ι_etaleTopology B S hS p (etalePrecoverage B)
@@ -130,23 +132,23 @@ The sheaves take values in `Type max v w`, which is the universe in which the sh
 either site live. -/
 @[stacks 07AK "the morphism of topoi `g : Sh(𝒳'_τ) ⟶ Sh(𝒳_τ)` defined by the inclusion, \
 whose inverse image is restriction to `𝒳'`"]
-def inclusionToposMorphism (τ : SiteKind) (hp : p.IsFiberedInGroupoids)
+def inclusionToposMorphism (τ : SiteKind) (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p))
     (hclose : IsClosedUnderSitePullback B S hS p P τ) :
     MorphismOfTopoi
-      (Sheaf (P.ι.inheritedTopology (BigFppfOver.associatedTopology B S hS p τ))
+      (Sheaf ((CategoryTheory.Functor.inheritedTopology P.ι (BigFppfOver.associatedTopology B S hS p τ)))
         (Type max v w))
       (Sheaf (BigFppfOver.associatedTopology B S hS p τ) (Type max v w)) := by
   letI := isCocontinuous_ι_associatedTopology_of_isClosedUnderSitePullback B S hS p P τ hp hclose
   exact {
     pushforward := P.ι.sheafPushforwardCocontinuous (Type max v w)
-      (P.ι.inheritedTopology (BigFppfOver.associatedTopology B S hS p τ))
+      ((CategoryTheory.Functor.inheritedTopology P.ι (BigFppfOver.associatedTopology B S hS p τ)))
       (BigFppfOver.associatedTopology B S hS p τ)
-    inverseImage := P.ι.sheafPullbackCocontinuous (Type max v w)
-      (P.ι.inheritedTopology (BigFppfOver.associatedTopology B S hS p τ))
-      (BigFppfOver.associatedTopology B S hS p τ)
-    adj := P.ι.sheafAdjunctionPullbackCocontinuous (Type max v w)
-      (P.ι.inheritedTopology (BigFppfOver.associatedTopology B S hS p τ))
-      (BigFppfOver.associatedTopology B S hS p τ)
+    inverseImage := (CategoryTheory.Functor.sheafPullbackCocontinuous P.ι (Type max v w)
+      ((CategoryTheory.Functor.inheritedTopology P.ι (BigFppfOver.associatedTopology B S hS p τ)))
+      (BigFppfOver.associatedTopology B S hS p τ))
+    adj := (CategoryTheory.Functor.sheafAdjunctionPullbackCocontinuous P.ι (Type max v w)
+      ((CategoryTheory.Functor.inheritedTopology P.ι (BigFppfOver.associatedTopology B S hS p τ)))
+      (BigFppfOver.associatedTopology B S hS p τ))
     preservesFiniteLimits := by infer_instance }
 
 /-- **The inverse image in Stacks 07AK is restriction.** Because the inclusion is both continuous
@@ -157,22 +159,23 @@ inclusion.
 
 The source's remaining assertion — that `H^p(𝒳'_τ, g^{-1}F) = H^p(𝒳_τ, F)` for every abelian
 sheaf `F` — is `AlgebraicGeometry.Stack.subsiteCohomologyIsoOfAtlas`. -/
-def inclusionToposMorphism_inverseImageIso (τ : SiteKind) (hp : p.IsFiberedInGroupoids)
+def inclusionToposMorphism_inverseImageIso (τ : SiteKind) (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p))
     (hclose : IsClosedUnderSitePullback B S hS p P τ) :
     letI : P.ι.IsContinuous
-        (P.ι.inheritedTopology (BigFppfOver.associatedTopology B S hS p τ))
+        ((CategoryTheory.Functor.inheritedTopology P.ι (BigFppfOver.associatedTopology B S hS p τ)))
         (BigFppfOver.associatedTopology B S hS p τ) :=
       isContinuous_ι_associatedTopology_of_isClosedUnderSitePullback B S hS p P τ hp hclose
     (inclusionToposMorphism B S hS p P τ hp hclose).inverseImage ≅
       P.ι.sheafPushforwardContinuous (Type max v w)
-        (P.ι.inheritedTopology (BigFppfOver.associatedTopology B S hS p τ))
+        ((CategoryTheory.Functor.inheritedTopology P.ι (BigFppfOver.associatedTopology B S hS p τ)))
         (BigFppfOver.associatedTopology B S hS p τ) := by
   letI := isContinuous_ι_associatedTopology_of_isClosedUnderSitePullback B S hS p P τ hp hclose
   letI := isCocontinuous_ι_associatedTopology_of_isClosedUnderSitePullback B S hS p P τ hp hclose
-  exact P.ι.sheafPullbackCocontinuousIsoSheafPushforwardContinuous (Type max v w)
-    (P.ι.inheritedTopology (BigFppfOver.associatedTopology B S hS p τ))
-    (BigFppfOver.associatedTopology B S hS p τ)
+  exact (CategoryTheory.Functor.sheafPullbackCocontinuousIsoSheafPushforwardContinuous P.ι (Type max v w)
+    ((CategoryTheory.Functor.inheritedTopology P.ι (BigFppfOver.associatedTopology B S hS p τ)))
+    (BigFppfOver.associatedTopology B S hS p τ))
 
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

@@ -37,15 +37,17 @@ Stacks 04UT).
 * [Stacks Project, Tag 02ZI](https://stacks.math.columbia.edu/tag/02ZI)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable {𝒞 : BigFppfSite.{u}} {S : Scheme.{u}} {hS : 𝒞.Contains S}
+variable {𝒞 : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : 𝒞.Contains S}
   {B : (BigFppfOver 𝒞 S hS)ᵒᵖ ⥤ Type u} {hB : IsAlgebraicSpace 𝒞 S hS B}
   {G : GroupAlgebraicSpace 𝒞 S hS B hB}
 
@@ -58,12 +60,12 @@ theorem hasEffectiveDescent_projection_of_isAlgebraicSpace_total
     (hB : IsAlgebraicSpace 𝒞 S hS B) (G : GroupAlgebraicSpace 𝒞 S hS B hB)
     (htarget : letI : (SheafTorsors.projection G.obj).IsFibered :=
         (SheafTorsors.projection_isFiberedInGroupoids G.obj).isFibered
-      Functor.HasEffectiveDescent (SheafTorsors.projection G.obj)
+      CategoryTheory.Functor.HasEffectiveDescent (SheafTorsors.projection G.obj)
         (BigFppfOver.topology 𝒞 S hS))
     (halg : ∀ T : SheafTorsors G.obj, IsAlgebraicSpace 𝒞 S hS T.total.left) :
     letI : (projection hB G).IsFibered :=
       (projection_isFiberedInGroupoids (hB := hB) (G := G)).isFibered
-    Functor.HasEffectiveDescent (projection hB G) (BigFppfOver.topology 𝒞 S hS) := by
+    CategoryTheory.Functor.HasEffectiveDescent (projection hB G) (BigFppfOver.topology 𝒞 S hS) := by
   let : (projection hB G).IsFibered :=
     (projection_isFiberedInGroupoids (hB := hB) (G := G)).isFibered
   let : (SheafTorsors.projection G.obj).IsFibered :=
@@ -72,7 +74,7 @@ theorem hasEffectiveDescent_projection_of_isAlgebraicSpace_total
     (projection_isFiberedInGroupoids (hB := hB) (G := G)).isFibered
   let : (BasedCategory.ofFunctor (SheafTorsors.projection G.obj)).p.IsFibered :=
     (SheafTorsors.projection_isFiberedInGroupoids G.obj).isFibered
-  exact (StacksRepresentableCFG.EquivalenceOver.toBasedEquivalence
+  exact (CategoryTheory.StacksRepresentableCFG.EquivalenceOver.toBasedEquivalence
       (𝒳 := BasedCategory.ofFunctor (projection hB G))
       (𝒴 := BasedCategory.ofFunctor (SheafTorsors.projection G.obj))
       (StacksRepresentableCFG.EquivalenceOver.ofFunctorIsEquivalenceOver
@@ -87,11 +89,11 @@ theorem hasEffectiveDescent_projection_iff (hB : IsAlgebraicSpace 𝒞 S hS B)
     (G : GroupAlgebraicSpace 𝒞 S hS B hB)
     (htarget : letI : (SheafTorsors.projection G.obj).IsFibered :=
         (SheafTorsors.projection_isFiberedInGroupoids G.obj).isFibered
-      Functor.HasEffectiveDescent (SheafTorsors.projection G.obj)
+      CategoryTheory.Functor.HasEffectiveDescent (SheafTorsors.projection G.obj)
         (BigFppfOver.topology 𝒞 S hS)) :
     letI : (projection hB G).IsFibered :=
       (projection_isFiberedInGroupoids (hB := hB) (G := G)).isFibered
-    (Functor.HasEffectiveDescent (projection hB G) (BigFppfOver.topology 𝒞 S hS) ↔
+    (CategoryTheory.Functor.HasEffectiveDescent (projection hB G) (BigFppfOver.topology 𝒞 S hS) ↔
       ∀ T : SheafTorsors G.obj, IsAlgebraicSpace 𝒞 S hS T.total.left) :=
   ⟨fun hdesc => isAlgebraicSpace_total_of_hasEffectiveDescent hB G hdesc,
     hasEffectiveDescent_projection_of_isAlgebraicSpace_total hB G htarget⟩
@@ -103,13 +105,13 @@ theorem nonempty_isEquivalenceOver_iff_hasEffectiveDescent
     (hB : IsAlgebraicSpace 𝒞 S hS B) (G : GroupAlgebraicSpace 𝒞 S hS B hB)
     (htarget : letI : (SheafTorsors.projection G.obj).IsFibered :=
         (SheafTorsors.projection_isFiberedInGroupoids G.obj).isFibered
-      Functor.HasEffectiveDescent (SheafTorsors.projection G.obj)
+      CategoryTheory.Functor.HasEffectiveDescent (SheafTorsors.projection G.obj)
         (BigFppfOver.topology 𝒞 S hS)) :
     letI : (projection hB G).IsFibered :=
       (projection_isFiberedInGroupoids (hB := hB) (G := G)).isFibered
-    (Nonempty (Functor.IsEquivalenceOver (projection hB G) (SheafTorsors.projection G.obj)
+    (Nonempty (CategoryTheory.Functor.IsEquivalenceOver (projection hB G) (SheafTorsors.projection G.obj)
         (comparison hB G)) ↔
-      Functor.HasEffectiveDescent (projection hB G) (BigFppfOver.topology 𝒞 S hS)) :=
+      CategoryTheory.Functor.HasEffectiveDescent (projection hB G) (BigFppfOver.topology 𝒞 S hS)) :=
   (nonempty_isEquivalenceOver_comparison_iff_isAlgebraicSpace_total hB G).trans
     (hasEffectiveDescent_projection_iff hB G htarget).symm
 
@@ -118,3 +120,4 @@ end FppfTorsors
 end AlgebraicGeometry.Space
 
 end
+end Stacks

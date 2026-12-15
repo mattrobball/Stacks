@@ -73,15 +73,17 @@ it is obtained from `Stacks.Injectives.kInjectiveResolutionFunctor` directly rat
 * [Stacks Project, Tag 03DB](https://stacks.math.columbia.edu/tag/03DB)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigEtaleSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigEtaleSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-! ### Grothendieck abelianness at the two spellings of the site -/
 
@@ -141,3 +143,4 @@ end SmallEtale
 end AlgebraicGeometry
 
 end
+end Stacks

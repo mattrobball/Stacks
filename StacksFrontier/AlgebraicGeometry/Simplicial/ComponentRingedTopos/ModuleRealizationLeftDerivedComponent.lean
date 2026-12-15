@@ -40,13 +40,14 @@ on `m`, which carries an extra degeneracy, so it is contracted onto `K_m`.
 * [Stacks Project, Tag 0D9T](https://stacks.math.columbia.edu/tag/0D9T)
 -/
 
+namespace Stacks
 attribute [local instance]
   CategoryTheory.SimplicialSiteSituation.hasLeftDerivedFunctor_transitionPullbackOnHomotopy
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Functor AlgebraicGeometry
-open CategoryTheory.Pretriangulated
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.Functor _root_.AlgebraicGeometry
+open _root_.CategoryTheory.Pretriangulated
 open Stacks.Cohomology.DerivedPushforward
 open scoped Simplicial
 
@@ -336,7 +337,7 @@ theorem exists_isCartesianDerivedModule_realizing_moduleSystem
   let := derivedTotalModules_hasCountableCoproducts (S := S) (O := O)
   obtain ⟨P, K, p, q, hp⟩ := exists_leftDerivedModuleRealization T hT hHom
   have := P.isIso_π_zero
-  let i : leftDerivedModuleRealizationTerm S O T ⦋0⦌ ⟶ K := inv (P.π 0) ≫
+  let i : leftDerivedModuleRealizationTerm S O T ⦋0⦌ ⟶ K := CategoryTheory.inv (P.π 0) ≫
     (shiftFunctorZero (DerivedCategory (S.totalRingedTopos O).Modules) ℤ).inv.app (P.obj 0) ≫
       Limits.Sigma.ι P.sequence.obj 0 ≫ p
   have hi : P.π 0 ≫ i =
@@ -367,3 +368,4 @@ theorem exists_isCartesianDerivedModule_realizing_moduleSystem
 end CategoryTheory.SimplicialSiteSituation
 
 end
+end Stacks

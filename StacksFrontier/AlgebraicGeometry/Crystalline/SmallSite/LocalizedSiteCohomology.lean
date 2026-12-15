@@ -53,6 +53,7 @@ Everything below lives in the namespace `Crystalline.GlobalCrystallineSituation.
 * [Stacks Project, Tag 072W](https://stacks.math.columbia.edu/tag/072W)
 -/
 
+namespace Stacks
 attribute [local instance high]
   CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
   CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
@@ -63,7 +64,7 @@ attribute [local instance high]
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Abelian CategoryTheory.Limits AlgebraicGeometry Opposite
+open _root_.CategoryTheory CategoryTheory.Abelian _root_.CategoryTheory.Limits _root_.AlgebraicGeometry Opposite
 
 universe u
 
@@ -82,18 +83,18 @@ the generic `WEqualsLocallyBijective` instance), so that the abelian structures 
 elaborated form; use it by name only where a term is wanted. -/
 theorem instHasSheafifyOver :
     HasSheafify ((smallTopology S).over A) AddCommGrpCat.{u + 1} :=
-  GrothendieckTopology.hasSheafify_addCommGrpCat.{u + 1, u, u + 1} _
+  CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat.{u + 1, u, u + 1} _
 
 /-- Abelian sheaves on the localized site `Cris(X/S)/A` are locally `(u + 1)`-small. -/
 instance instLocallySmallOver :
     LocallySmall.{u + 1} (Sheaf ((smallTopology S).over A) AddCommGrpCat.{u + 1}) :=
-  Sheaf.locallySmall_of_small.{u + 1, u + 1, u, u + 1, u + 2} ((smallTopology S).over A)
+  CategoryTheory.Sheaf.locallySmall_of_small.{u + 1, u + 1, u, u + 1, u + 2} ((smallTopology S).over A)
     AddCommGrpCat.{u + 1}
 
 /-- **Abelian sheaves on the localized site `Cris(X/S)/A` have enough injectives.** -/
 instance instEnoughInjectivesOver :
     EnoughInjectives (Sheaf ((smallTopology S).over A) AddCommGrpCat.{u + 1}) :=
-  Sheaf.enoughInjectives_of_small.{u + 1, u + 1, u, u + 1, u + 2} ((smallTopology S).over A)
+  CategoryTheory.Sheaf.enoughInjectives_of_small.{u + 1, u + 1, u, u + 1, u + 2} ((smallTopology S).over A)
     AddCommGrpCat.{u + 1}
 
 /-- **`Ext`-groups of abelian sheaves on `Cris(X/S)/A` exist in `Type (u + 1)`.** -/
@@ -172,7 +173,7 @@ def overCohomologyFunctorIsoRightDerivedSections (j : ℕ) :
     restrictToOver S A ⋙ overCohomologyFunctor S A j ≅ (sectionsFunctorOver S A).rightDerived j :=
   Functor.isoWhiskerLeft (restrictToOver S A) (overRightDerivedGlobalSectionsIso S A j).symm ≪≫
     Functor.isoWhiskerLeft (restrictToOver S A)
-      (Functor.rightDerivedIsoOfNatIso (overGlobalSectionsIsoSections S A) j) ≪≫
+      (CategoryTheory.Functor.rightDerivedIsoOfNatIso (overGlobalSectionsIsoSections S A) j) ≪≫
     Stacks.Cohomology.LocalizedSite.overPullbackRightDerivedSectionsIso.{u, u + 1, u + 1}
       (smallTopology S) A j (Over.mk (𝟙 A))
 
@@ -190,3 +191,4 @@ end Crystalline.GlobalCrystallineSituation.SmallSite
 end
 
 end
+end Stacks

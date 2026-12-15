@@ -61,17 +61,19 @@ Stacks 087E and 0GUW:
 * [Stacks Project, Tag 0AS2](https://stacks.math.columbia.edu/tag/0AS2)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] pointTopology
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-- Pullbacks of presheaves on the big fppf site (instance search times out without this
 shortcut). -/
@@ -111,7 +113,7 @@ theorem flat_morphismRestrict_of_isEtale {Q : BigFppfOver B S hS}
       (pointsToScheme B S hS Q ⁻¹' (U₀ : Set _))).ι)]
     {V : BigFppfOver B S hS} (u : yoneda.obj V ⟶ X) (hu : IsEtale B S hS u) (g : V ⟶ Q)
     (hg : u ≫ f = yoneda.map g) :
-    Flat ((BigFppfOver.toScheme B S hS).map g ∣_ U₀) := by
+    AlgebraicGeometry.Flat ((BigFppfOver.toScheme B S hS).map g ∣_ U₀) := by
   set U := openSubspaceOfPoints B S hS (yoneda.obj Q) (pointsToScheme B S hS Q ⁻¹' (U₀ : Set _))
     with hUdef
   have hUr : U = Subfunctor.range (yoneda.map (openSubHom Q U₀)) :=
@@ -137,8 +139,8 @@ theorem flat_morphismRestrict_of_isEtale {Q : BigFppfOver B S hS}
     rw [← pullback.lift_snd a (yoneda.map h ≫ t) ha]
     exact isEtale_comp B S hS hâ (isEtale_of_isIso B S hS _)
   have hh : IsEtale B S hS (yoneda.map h) := isEtale_of_comp_mono B S hS _ t hht
-  have : Etale ((BigFppfOver.toScheme B S hS).map h) := etale_of_isEtale_yoneda_map B S hS hh
-  exact inferInstanceAs (Flat ((BigFppfOver.toScheme B S hS).map h))
+  have : AlgebraicGeometry.Etale ((BigFppfOver.toScheme B S hS).map h) := etale_of_isEtale_yoneda_map B S hS hh
+  exact inferInstanceAs (AlgebraicGeometry.Flat ((BigFppfOver.toScheme B S hS).map h))
 
 /-- **Stacks 087G over a Noetherian affine scheme.** Let `W` be an object of the site whose
 underlying scheme is affine and Noetherian, let `U₀` be an open of it and `U ⊆ W` the open
@@ -146,7 +148,7 @@ subspace of the points over `U₀`. Let `f : X ⟶ W` be a proper morphism of al
 is an isomorphism over `U`. Then there is a `U`-admissible blowup `b : S' ⟶ W` which dominates
 `X`: `b` factors through `f`. -/
 theorem exists_isAdmissibleBlowup_dominating_of_isAffine (W : BigFppfOver B S hS)
-    [IsAffine ((BigFppfOver.toScheme B S hS).obj W)]
+    [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj W)]
     [AlgebraicGeometry.IsNoetherian ((BigFppfOver.toScheme B S hS).obj W)]
     (U₀ : ((BigFppfOver.toScheme B S hS).obj W).Opens) (X : Over (yoneda.obj W))
     (hX : IsAlgebraicSpace B S hS X.left)
@@ -172,13 +174,13 @@ theorem exists_isAdmissibleBlowup_dominating_of_isAffine (W : BigFppfOver B S hS
   have hV := AlgebraicGeometry.isAlgebraicSpace_yoneda B S hS V
   obtain ⟨g, hg⟩ : ∃ g : V ⟶ W, u ≫ X.hom = yoneda.map g :=
     ⟨yoneda.preimage (u ≫ X.hom), (yoneda.map_preimage _).symm⟩
-  have : LocallyOfFiniteType ((BigFppfOver.toScheme B S hS).map g) := by
+  have : AlgebraicGeometry.LocallyOfFiniteType ((BigFppfOver.toScheme B S hS).map g) := by
     refine (isLocallyOfFiniteType_yoneda_map_iff B S hS g).1 ?_
     rw [← hg]
     exact isLocallyOfFiniteType_comp' B S hS u X.hom hX hQ
       (isLocallyOfFiniteType_of_isEtale' B S hS u hue) hf.2.1.1
   have : CompactSpace ((BigFppfOver.toScheme B S hS).obj V) := inferInstance
-  have : Flat ((BigFppfOver.toScheme B S hS).map g ∣_ U₀) :=
+  have : AlgebraicGeometry.Flat ((BigFppfOver.toScheme B S hS).map g ∣_ U₀) :=
     flat_morphismRestrict_of_isEtale U₀ X.hom u hue g hg
   obtain ⟨K, hKfp, hKsupp, hKflat⟩ :=
     exists_supportSet_eq_compl_flat_strictTransformToBlowUp ((BigFppfOver.toScheme B S hS).map g)
@@ -211,18 +213,18 @@ theorem exists_isAdmissibleBlowup_dominating_of_isAffine (W : BigFppfOver B S hS
     rw [hUr, hι]
     refine isQuasiCompact_isIso_comp B S hS _
       (Space.isQuasiCompact_yoneda_map_of_quasiCompact B S hS _ ?_)
-    have : IsLocallyNoetherian ((BigFppfOver.toScheme B S hS).obj W) := inferInstance
+    have : AlgebraicGeometry.IsLocallyNoetherian ((BigFppfOver.toScheme B S hS).obj W) := inferInstance
     rw [toScheme_map_openSubHom B S hS]
-    exact inferInstanceAs (QuasiCompact U₀.ι)
+    exact inferInstanceAs (AlgebraicGeometry.QuasiCompact U₀.ι)
   have hqc : IsQuasiCompact B S hS (U.preimage (yoneda.map (blowUpObjHom W K))).ι :=
-    isQuasiCompact_of_isPullback B S hS (Subfunctor.isPullback_preimage _ _) hUqc
+    isQuasiCompact_of_isPullback B S hS (CategoryTheory.Subfunctor.isPullback_preimage _ _) hUqc
   exact exists_comp_eq_of_isFlat hQ hP hX X.hom hf U hU _ hqc hdense
     (isFlat_modificationSection_of_flat_strictTransformToBlowUp U₀ hX X.hom u hue hus g hg K
       hKsupp hKflat hqc)
 
 /-- The open subspace `U = Spec(A) ∖ V(I)` of the algebraic space represented by `Spec(A)`. -/
 theorem isOpenSubspace_compl_zeroLocusPoints {A : Type u} [CommRing A]
-    (hA : B.Contains (Spec (.of A))) (s : Spec (.of A) ⟶ S) (I : Ideal A) :
+    (hA : B.Contains (AlgebraicGeometry.Spec (.of A))) (s : AlgebraicGeometry.Spec (.of A) ⟶ S) (I : Ideal A) :
     IsOpenSubspace B S hS (openSubspaceOfPoints B S hS
       (yoneda.obj (FormalSpace.affineOver B S hS hA s))
       (FormalSpace.zeroLocusPoints B S hS hA s I)ᶜ) := by
@@ -243,7 +245,7 @@ The algebraic spaces are those over an arbitrary base scheme `S` of the big fppf
 `AlgebraicGeometry.Space.IsAdmissibleBlowup`. -/
 @[stacks 0AE6]
 theorem exists_isAdmissibleBlowup_dominating_of_isLocalRing {A : Type u} [CommRing A]
-    [IsLocalRing A] [IsNoetherianRing A] (hA : B.Contains (Spec (.of A))) (s : Spec (.of A) ⟶ S)
+    [IsLocalRing A] [IsNoetherianRing A] (hA : B.Contains (AlgebraicGeometry.Spec (.of A))) (s : AlgebraicGeometry.Spec (.of A) ⟶ S)
     (X : Over (yoneda.obj (FormalSpace.affineOver B S hS hA s)))
     (hX : IsFiniteTypeModification B S hS
       (openSubspaceOfPoints B S hS (yoneda.obj (FormalSpace.affineOver B S hS hA s))
@@ -266,9 +268,9 @@ theorem exists_isAdmissibleBlowup_dominating_of_isLocalRing {A : Type u} [CommRi
     rfl
   have : AlgebraicGeometry.IsNoetherian
       ((BigFppfOver.toScheme B S hS).obj (FormalSpace.affineOver B S hS hA s)) :=
-    inferInstanceAs (AlgebraicGeometry.IsNoetherian (Spec (.of A)))
-  have : IsAffine ((BigFppfOver.toScheme B S hS).obj (FormalSpace.affineOver B S hS hA s)) :=
-    inferInstanceAs (IsAffine (Spec (.of A)))
+    inferInstanceAs (AlgebraicGeometry.IsNoetherian (AlgebraicGeometry.Spec (.of A)))
+  have : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj (FormalSpace.affineOver B S hS hA s)) :=
+    inferInstanceAs (AlgebraicGeometry.IsAffine (AlgebraicGeometry.Spec (.of A)))
   have hiso := hX.isIso_pullback_snd
   rw [hUeq] at hiso
   obtain ⟨S', b, ⟨Z, hZfp, hZdisj, hZbl⟩, g, hg⟩ :=
@@ -285,3 +287,4 @@ theorem exists_isAdmissibleBlowup_dominating_of_isLocalRing {A : Type u} [CommRi
 end AlgebraicGeometry.Space
 
 end
+end Stacks

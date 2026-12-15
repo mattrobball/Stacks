@@ -111,7 +111,7 @@ none of this is needed.
 @[expose] public noncomputable section
 
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits TopologicalSpace
-open RingedSpaceModuleAdjunction
+open _root_.Stacks.RingedSpaceModuleAdjunction
 
 universe u d
 
@@ -120,7 +120,7 @@ universe u d
 namespace CategoryTheory.DerivedCategory
 
 /-- An object of the unbounded derived category with no cohomology is a zero object. -/
-lemma isZero_of_forall_isZero_homology {C : Type*} [Category* C] [Abelian C]
+lemma _root_.Stacks.CategoryTheory.DerivedCategory.isZero_of_forall_isZero_homology {C : Type*} [Category* C] [Abelian C]
     [HasDerivedCategory C] {E : DerivedCategory C}
     (h : ∀ n : ℤ, IsZero ((DerivedCategory.homologyFunctor C n).obj E)) : IsZero E := by
   have hiso : IsIso (0 : E ⟶ E) := by
@@ -144,18 +144,18 @@ variable {X : TopCat.{u}} (O : Sheaf (Opens.grothendieckTopology X) RingCat.{u})
 /-- **Cohomological support, as vanishing of the derived stalks.** A complex of
 `𝒪`-modules has its cohomology sheaves supported on `T` exactly when its derived stalk
 vanishes at every point outside `T`. -/
-theorem cohomologySupportedOn_iff_forall_isZero_derivedStalk (T : Set X)
+theorem _root_.Stacks.AlgebraicGeometry.cohomologySupportedOn_iff_forall_isZero_derivedStalk (T : Set X)
     (E : DerivedCategory (SheafOfModules.{u} O)) :
-    CohomologySupportedOn O T E ↔ ∀ y : X, y ∉ T →
-      IsZero ((SheafOfModules.stalkFunctor O y).mapDerivedCategory.obj E) := by
+    Stacks.AlgebraicGeometry.CohomologySupportedOn O T E ↔ ∀ y : X, y ∉ T →
+      IsZero ((Stacks.AlgebraicGeometry.SheafOfModules.stalkFunctor O y).mapDerivedCategory.obj E) := by
   refine ⟨fun hE y hy => ?_, fun hE n y hy => ?_⟩
-  · refine DerivedCategory.isZero_of_forall_isZero_homology fun n => ?_
-    refine IsZero.of_iso ?_ (((SheafOfModules.stalkFunctor O y).mapDerivedCategoryHomologyIso
-      n).app E)
-    exact (SheafOfModules.isZero_stalkFunctor_obj_iff O y _).2 (hE n y hy)
-  · rw [← SheafOfModules.isZero_stalkFunctor_obj_iff O y]
+  · refine Stacks.CategoryTheory.DerivedCategory.isZero_of_forall_isZero_homology fun n => ?_
+    refine IsZero.of_iso ?_ (((Stacks.CategoryTheory.Functor.mapDerivedCategoryHomologyIso (Stacks.AlgebraicGeometry.SheafOfModules.stalkFunctor O y)
+      n)).app E)
+    exact (Stacks.AlgebraicGeometry.SheafOfModules.isZero_stalkFunctor_obj_iff O y _).2 (hE n y hy)
+  · rw [← Stacks.AlgebraicGeometry.SheafOfModules.isZero_stalkFunctor_obj_iff O y]
     exact IsZero.of_iso (Functor.map_isZero (DerivedCategory.homologyFunctor _ n) (hE y hy))
-      (((SheafOfModules.stalkFunctor O y).mapDerivedCategoryHomologyIso n).app E).symm
+      (((Stacks.CategoryTheory.Functor.mapDerivedCategoryHomologyIso (Stacks.AlgebraicGeometry.SheafOfModules.stalkFunctor O y) n)).app E).symm
 
 end AlgebraicGeometry
 

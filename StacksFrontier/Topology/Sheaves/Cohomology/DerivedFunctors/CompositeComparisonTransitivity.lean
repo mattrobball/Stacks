@@ -113,7 +113,7 @@ theorem homologyMapFunctorIso_inv_app_comp (G : B ⥤ D) (G' : D ⥤ D') [G.Addi
         (homologyMapFunctorIso G' p).inv.app
           ((G.mapHomologicalComplex (ComplexShape.up ℕ)).obj L) =
       (homologyMapFunctorIso (G ⋙ G') p).inv.app L :=
-  (ShortComplex.mapHomologyIso_comp_inv (L.sc p) G G').symm
+  (CategoryTheory.ShortComplex.mapHomologyIso_comp_inv (L.sc p) G G').symm
 
 /-- `Stacks.Cohomology.ModuleComparison.homologyMapFunctorIso` is natural in the complex. -/
 theorem homologyMapFunctorIso_inv_app_naturality (G' : D ⥤ D') [G'.Additive]

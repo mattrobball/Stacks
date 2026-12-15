@@ -59,15 +59,17 @@ boundary are therefore composed in term mode rather than rewritten.
 * [Stacks Project, Tag 056J](https://stacks.math.columbia.edu/tag/056J)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits TopologicalSpace Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.TopologicalSpace Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Scheme.Modules
+open scoped _root_.AlgebraicGeometry _root_.AlgebraicGeometry.Scheme _root_.AlgebraicGeometry.Scheme.Modules
 
-variable {X : Scheme.{u}}
+variable {X : AlgebraicGeometry.Scheme.{u}}
 
 /-- An epimorphism of modules on a scheme, read in the category of sheaves of modules over the
 structure sheaf. The category instance on `AlgebraicGeometry.Scheme.Modules` is a copy of the
@@ -92,7 +94,7 @@ theorem isClosed_supp_cokernel {A B : X.Modules} (f : A ⟶ B) (hB : B.IsFiniteT
 ring. The type is deliberately not ascribed with `AlgebraicGeometry.Scheme.Modules` as its
 domain: that ascription replaces the category instance by its copy, after which instance search
 no longer finds the functor's exactness properties. -/
-abbrev stalkFunctor (X : Scheme.{u}) (x : X) :=
+abbrev stalkFunctor (X : AlgebraicGeometry.Scheme.{u}) (x : X) :=
   AlgebraicGeometry.SheafOfModules.stalkFunctor X.ringCatSheaf x
 
 /-- A point misses the support of a module exactly when the stalk there is a zero module. -/
@@ -107,7 +109,7 @@ surjective exactly when `x` misses the support of the cokernel of `f`: taking st
 colimits, so the stalk of `cokernel f` is the cokernel of the stalk map of `f`. -/
 theorem surjective_stalkLinearMap_iff_notMem_supp_cokernel {A B : X.Modules} (f : A ⟶ B)
     (x : X) :
-    Function.Surjective (stalkLinearMap A B f x) ↔ x ∉ SheafOfModules.supp (cokernel f) := by
+    Function.Surjective (Root.AlgebraicGeometry.stalkLinearMap A B f x) ↔ x ∉ SheafOfModules.supp (cokernel f) := by
   refine Iff.trans (Iff.symm (ModuleCat.epi_iff_surjective ((stalkFunctor X x).map f)))
     (Iff.trans ?_ (notMem_supp_iff_isZero_stalk (cokernel f) x).symm)
   exact ⟨fun _ => IsZero.of_iso (isZero_cokernel_of_epi ((stalkFunctor X x).map f))
@@ -143,34 +145,35 @@ theorem supp_cokernel_epi_comp {A B C : X.Modules} (i : A ⟶ B) [Epi i] (g : B 
 /-- The stalk map of a composite is the composite of the stalk maps. -/
 theorem stalkLinearMap_comp {A B C : X.Modules} (u : A ⟶ B) (v : B ⟶ C) (x : X)
     (z : A.presheaf.stalk x) :
-    stalkLinearMap A C (u ≫ v) x z = stalkLinearMap B C v x (stalkLinearMap A B u x z) :=
+    Root.AlgebraicGeometry.stalkLinearMap A C (u ≫ v) x z = Root.AlgebraicGeometry.stalkLinearMap B C v x (Root.AlgebraicGeometry.stalkLinearMap A B u x z) :=
   congrArg (fun g : (stalkFunctor X x).obj A ⟶ (stalkFunctor X x).obj C =>
     ConcreteCategory.hom g z) ((stalkFunctor X x).map_comp u v)
 
 /-- The stalk map of the identity is the identity. -/
 theorem stalkLinearMap_id (A : X.Modules) (x : X) (z : A.presheaf.stalk x) :
-    stalkLinearMap A A (𝟙 A) x z = z :=
+    Root.AlgebraicGeometry.stalkLinearMap A A (𝟙 A) x z = z :=
   congrArg (fun g : (stalkFunctor X x).obj A ⟶ (stalkFunctor X x).obj A =>
     ConcreteCategory.hom g z) ((stalkFunctor X x).map_id A)
 
 /-- The stalk map of a split epimorphism is surjective; in particular the stalk map of an
 isomorphism is, taking for the section the inverse. -/
 theorem surjective_stalkLinearMap_of_section {A B : X.Modules} (f : A ⟶ B) (g : B ⟶ A)
-    (h : g ≫ f = 𝟙 B) (x : X) : Function.Surjective (stalkLinearMap A B f x) := fun w =>
-  ⟨stalkLinearMap B A g x w,
+    (h : g ≫ f = 𝟙 B) (x : X) : Function.Surjective (Root.AlgebraicGeometry.stalkLinearMap A B f x) := fun w =>
+  ⟨Root.AlgebraicGeometry.stalkLinearMap B A g x w,
     (stalkLinearMap_comp g f x w).symm.trans
-      ((congrArg (fun k : B ⟶ B => stalkLinearMap B B k x w) h).trans
+      ((congrArg (fun k : B ⟶ B => Root.AlgebraicGeometry.stalkLinearMap B B k x w) h).trans
         (stalkLinearMap_id B x w))⟩
 
 /-- The stalk map of a morphism whose composite with a morphism out of it is surjective is
 itself surjective. -/
 theorem surjective_stalkLinearMap_of_comp {A B C : X.Modules} (u : A ⟶ B) (v : B ⟶ C) (x : X)
-    (h : Function.Surjective (stalkLinearMap A C (u ≫ v) x)) :
-    Function.Surjective (stalkLinearMap B C v x) := by
+    (h : Function.Surjective (Root.AlgebraicGeometry.stalkLinearMap A C (u ≫ v) x)) :
+    Function.Surjective (Root.AlgebraicGeometry.stalkLinearMap B C v x) := by
   intro w
   obtain ⟨z, hz⟩ := h w
-  exact ⟨stalkLinearMap A B u x z, (stalkLinearMap_comp u v x z).symm.trans hz⟩
+  exact ⟨Root.AlgebraicGeometry.stalkLinearMap A B u x z, (stalkLinearMap_comp u v x z).symm.trans hz⟩
 
 end AlgebraicGeometry.Scheme.Modules
 
 end
+end Stacks

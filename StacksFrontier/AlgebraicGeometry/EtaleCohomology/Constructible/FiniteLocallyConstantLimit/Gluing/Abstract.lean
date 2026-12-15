@@ -26,15 +26,18 @@ members (Mathlib's `CategoryTheory.Pseudofunctor.DescentData'`):
   overlaps and triple overlaps given by pullback squares.
 -/
 
+namespace Stacks
 @[expose] public section
 
 namespace CategoryTheory
+open scoped _root_.CategoryTheory
 
-open Opposite Limits
+open Opposite _root_.CategoryTheory.Limits
 
 namespace Pseudofunctor
+open scoped _root_.CategoryTheory.Pseudofunctor
 
-variable {C : Type*} [Category C] (F : Pseudofunctor (LocallyDiscrete Cᵒᵖ) Cat)
+variable {C : Type*} [CategoryTheory.Category C] (F : CategoryTheory.Pseudofunctor (CategoryTheory.LocallyDiscrete Cᵒᵖ) CategoryTheory.Cat)
   {ι : Type*} {S : C} {X : ι → C} (f : ∀ i, X i ⟶ S)
   (sq : ∀ i j, ChosenPullback (f i) (f j))
   (sq₃ : ∀ (i₁ i₂ i₃ : ι), ChosenPullback₃ (sq i₁ i₂) (sq i₂ i₃) (sq i₁ i₃))
@@ -47,10 +50,10 @@ public theorem pullHom_map_comp {X₁ X₂ Y : C} {M₁ N₁ : F.obj (.mk (op X�
     (φ : (F.map f₁.op.toLoc).toFunctor.obj M₁ ⟶ (F.map f₂.op.toLoc).toFunctor.obj M₂)
     {Y' : C} (g : Y' ⟶ Y) (gf₁ : Y' ⟶ X₁) (gf₂ : Y' ⟶ X₂)
     (hgf₁ : g ≫ f₁ = gf₁) (hgf₂ : g ≫ f₂ = gf₂) :
-    LocallyDiscreteOpToCat.pullHom ((F.map f₁.op.toLoc).toFunctor.map a ≫ φ) g gf₁ gf₂ hgf₁
+    CategoryTheory.Pseudofunctor.LocallyDiscreteOpToCat.pullHom ((F.map f₁.op.toLoc).toFunctor.map a ≫ φ) g gf₁ gf₂ hgf₁
         hgf₂ =
       (F.map gf₁.op.toLoc).toFunctor.map a ≫
-        LocallyDiscreteOpToCat.pullHom φ g gf₁ gf₂ hgf₁ hgf₂ := by
+        CategoryTheory.Pseudofunctor.LocallyDiscreteOpToCat.pullHom φ g gf₁ gf₂ hgf₁ hgf₂ := by
   simpa using pullHom_map_comp_map a (𝟙 _) φ g gf₁ gf₂ hgf₁ hgf₂
 
 variable {F} in
@@ -61,9 +64,9 @@ public theorem pullHom_comp_map {X₁ X₂ Y : C} {M₁ : F.obj (.mk (op X₁))}
     (φ : (F.map f₁.op.toLoc).toFunctor.obj M₁ ⟶ (F.map f₂.op.toLoc).toFunctor.obj M₂)
     {Y' : C} (g : Y' ⟶ Y) (gf₁ : Y' ⟶ X₁) (gf₂ : Y' ⟶ X₂)
     (hgf₁ : g ≫ f₁ = gf₁) (hgf₂ : g ≫ f₂ = gf₂) :
-    LocallyDiscreteOpToCat.pullHom (φ ≫ (F.map f₂.op.toLoc).toFunctor.map b) g gf₁ gf₂ hgf₁
+    CategoryTheory.Pseudofunctor.LocallyDiscreteOpToCat.pullHom (φ ≫ (F.map f₂.op.toLoc).toFunctor.map b) g gf₁ gf₂ hgf₁
         hgf₂ =
-      LocallyDiscreteOpToCat.pullHom φ g gf₁ gf₂ hgf₁ hgf₂ ≫
+      CategoryTheory.Pseudofunctor.LocallyDiscreteOpToCat.pullHom φ g gf₁ gf₂ hgf₁ hgf₂ ≫
         (F.map gf₂.op.toLoc).toFunctor.map b := by
   simpa using pullHom_map_comp_map (𝟙 _) b φ g gf₁ gf₂ hgf₁ hgf₂
 
@@ -84,7 +87,7 @@ public theorem exists_map_eq_of_full_toDescentData
       comm := by
         intro Y r i j f₁ f₂ hf₁ hf₂
         obtain ⟨u, hu₁, hu₂⟩ := (sq i j).isPullback.exists_lift f₁ f₂ (by rw [hf₁, hf₂])
-        have hu : u ≫ (sq i j).p = r := by rw [← (sq i j).hp₁, ← Category.assoc, hu₁, hf₁]
+        have hu : u ≫ (sq i j).p = r := by rw [← (sq i j).hp₁, ← CategoryTheory.Category.assoc, hu₁, hf₁]
         rw [← ((F.toDescentData f).obj N).pullHom_hom u (sq i j).p r hu (sq i j).p₁ (sq i j).p₂
             (sq i j).hp₁ (sq i j).hp₂ f₁ f₂ hu₁ hu₂,
           ← ((F.toDescentData f).obj M).pullHom_hom u (sq i j).p r hu (sq i j).p₁ (sq i j).p₂
@@ -95,7 +98,7 @@ public theorem exists_map_eq_of_full_toDescentData
         have h2 := pullHom_comp_map (φ j)
           (((F.toDescentData f).obj M).hom (sq i j).p (sq i j).p₁ (sq i j).p₂
             (sq i j).hp₁ (sq i j).hp₂) u f₁ f₂ hu₁ hu₂
-        exact h1.symm.trans ((congrArg (fun z => LocallyDiscreteOpToCat.pullHom z u f₁ f₂
+        exact h1.symm.trans ((congrArg (fun z => CategoryTheory.Pseudofunctor.LocallyDiscreteOpToCat.pullHom z u f₁ f₂
           hu₁ hu₂) (hφ i j)).trans h2) }
   obtain ⟨ψ, hψ⟩ := (F.toDescentData f).map_surjective m
   refine ⟨ψ, fun i => ?_⟩
@@ -107,7 +110,7 @@ squares `O i j` and their structure morphisms `r i j` to `S`. -/
 public theorem exists_map_eq_of_full_toDescentData_of_isPullback
     [(F.toDescentData f).Full] (M N : F.obj (.mk (op S)))
     (O : ι → ι → C) (p : ∀ i j, O i j ⟶ X i) (q : ∀ i j, O i j ⟶ X j) (r : ∀ i j, O i j ⟶ S)
-    (hO : ∀ i j, IsPullback (p i j) (q i j) (f i) (f j))
+    (hO : ∀ i j, CategoryTheory.IsPullback (p i j) (q i j) (f i) (f j))
     (hr₁ : ∀ i j, p i j ≫ f i = r i j) (hr₂ : ∀ i j, q i j ≫ f j = r i j)
     (φ : ∀ i, (F.map (f i).op.toLoc).toFunctor.obj M ⟶ (F.map (f i).op.toLoc).toFunctor.obj N)
     (hφ : ∀ i j, (F.map (p i j).op.toLoc).toFunctor.map (φ i) ≫
@@ -126,15 +129,15 @@ public theorem exists_iso_of_isEquivalence_toDescentData
       ∀ i j, (F.map (sq i j).p₁.op.toLoc).toFunctor.map (ε i).hom ≫ D.hom i j =
         ((F.toDescentData f).obj M).hom (sq i j).p (sq i j).p₁ (sq i j).p₂
           (sq i j).hp₁ (sq i j).hp₂ ≫ (F.map (sq i j).p₂.op.toLoc).toFunctor.map (ε j).hom := by
-  obtain ⟨M, ⟨e⟩⟩ := Functor.EssSurj.mem_essImage (F := F.toDescentData f)
-    ((DescentData'.toDescentDataFunctor F sq sq₃).obj D)
+  obtain ⟨M, ⟨e⟩⟩ := CategoryTheory.Functor.EssSurj.mem_essImage (F := F.toDescentData f)
+    ((CategoryTheory.Pseudofunctor.DescentData'.toDescentDataFunctor F sq sq₃).obj D)
   refine ⟨M, fun i => ⟨e.hom.hom i, e.inv.hom i, ?_, ?_⟩, fun i j => ?_⟩
-  · exact congrArg (fun φ => DescentData.Hom.hom φ i) e.hom_inv_id
-  · exact congrArg (fun φ => DescentData.Hom.hom φ i) e.inv_hom_id
+  · exact congrArg (fun φ => CategoryTheory.Pseudofunctor.DescentData.Hom.hom φ i) e.hom_inv_id
+  · exact congrArg (fun φ => CategoryTheory.Pseudofunctor.DescentData.Hom.hom φ i) e.inv_hom_id
   · have h := e.hom.comm (sq i j).p (sq i j).p₁ (sq i j).p₂ (sq i j).hp₁ (sq i j).hp₂
-    have hD : ((DescentData'.toDescentDataFunctor F sq sq₃).obj D).hom (sq i j).p
+    have hD : ((CategoryTheory.Pseudofunctor.DescentData'.toDescentDataFunctor F sq sq₃).obj D).hom (sq i j).p
         (sq i j).p₁ (sq i j).p₂ (sq i j).hp₁ (sq i j).hp₂ = D.hom i j :=
-      DescentData'.pullHom'_p₁_p₂ D.hom i j
+      CategoryTheory.Pseudofunctor.DescentData'.pullHom'_p₁_p₂ D.hom i j
     rw [hD] at h
     exact h
 
@@ -145,23 +148,23 @@ public def descentDataPrimeOfIso (obj : ∀ i, F.obj (.mk (op (X i))))
     (hom : ∀ i j, (F.map (sq i j).p₁.op.toLoc).toFunctor.obj (obj i) ≅
       (F.map (sq i j).p₂.op.toLoc).toFunctor.obj (obj j))
     (hom_comp : ∀ i₁ i₂ i₃,
-      DescentData'.pullHom' (fun i j => (hom i j).hom) (sq₃ i₁ i₂ i₃).p (sq₃ i₁ i₂ i₃).p₁
+      CategoryTheory.Pseudofunctor.DescentData'.pullHom' (fun i j => (hom i j).hom) (sq₃ i₁ i₂ i₃).p (sq₃ i₁ i₂ i₃).p₁
           (sq₃ i₁ i₂ i₃).p₂ ≫
-        DescentData'.pullHom' (fun i j => (hom i j).hom) (sq₃ i₁ i₂ i₃).p (sq₃ i₁ i₂ i₃).p₂
+        CategoryTheory.Pseudofunctor.DescentData'.pullHom' (fun i j => (hom i j).hom) (sq₃ i₁ i₂ i₃).p (sq₃ i₁ i₂ i₃).p₂
           (sq₃ i₁ i₂ i₃).p₃ =
-      DescentData'.pullHom' (fun i j => (hom i j).hom) (sq₃ i₁ i₂ i₃).p (sq₃ i₁ i₂ i₃).p₁
+      CategoryTheory.Pseudofunctor.DescentData'.pullHom' (fun i j => (hom i j).hom) (sq₃ i₁ i₂ i₃).p (sq₃ i₁ i₂ i₃).p₁
           (sq₃ i₁ i₂ i₃).p₃) :
     F.DescentData' sq sq₃ where
   obj := obj
   hom i j := (hom i j).hom
   pullHom'_hom_self i := by
-    have h := DescentData'.comp_pullHom'' (fun i j => (hom i j).hom) hom_comp (f i) (𝟙 (X i))
+    have h := CategoryTheory.Pseudofunctor.DescentData'.comp_pullHom'' (fun i j => (hom i j).hom) hom_comp (f i) (𝟙 (X i))
       (𝟙 (X i)) (𝟙 (X i)) (by simp) (by simp) (by simp)
-    have : IsIso (DescentData'.pullHom' (fun i j => (hom i j).hom) (f i) (𝟙 (X i)) (𝟙 (X i))
+    have : CategoryTheory.IsIso (CategoryTheory.Pseudofunctor.DescentData'.pullHom' (fun i j => (hom i j).hom) (f i) (𝟙 (X i)) (𝟙 (X i))
         (by simp) (by simp)) := by
-      dsimp only [DescentData'.pullHom', LocallyDiscreteOpToCat.pullHom]
+      dsimp only [CategoryTheory.Pseudofunctor.DescentData'.pullHom', CategoryTheory.Pseudofunctor.LocallyDiscreteOpToCat.pullHom]
       infer_instance
-    exact (cancel_mono _).mp (h.trans (Category.id_comp _).symm)
+    exact (CategoryTheory.cancel_mono _).mp (h.trans (CategoryTheory.Category.id_comp _).symm)
   pullHom'_hom_comp := hom_comp
 
 /-- **Descent data on chosen pullbacks are effective along a family of effective descent**, for a
@@ -171,11 +174,11 @@ public theorem exists_iso_of_isEquivalence_toDescentData_of_iso
     (hom : ∀ i j, (F.map (sq i j).p₁.op.toLoc).toFunctor.obj (obj i) ≅
       (F.map (sq i j).p₂.op.toLoc).toFunctor.obj (obj j))
     (hom_comp : ∀ i₁ i₂ i₃,
-      DescentData'.pullHom' (fun i j => (hom i j).hom) (sq₃ i₁ i₂ i₃).p (sq₃ i₁ i₂ i₃).p₁
+      CategoryTheory.Pseudofunctor.DescentData'.pullHom' (fun i j => (hom i j).hom) (sq₃ i₁ i₂ i₃).p (sq₃ i₁ i₂ i₃).p₁
           (sq₃ i₁ i₂ i₃).p₂ ≫
-        DescentData'.pullHom' (fun i j => (hom i j).hom) (sq₃ i₁ i₂ i₃).p (sq₃ i₁ i₂ i₃).p₂
+        CategoryTheory.Pseudofunctor.DescentData'.pullHom' (fun i j => (hom i j).hom) (sq₃ i₁ i₂ i₃).p (sq₃ i₁ i₂ i₃).p₂
           (sq₃ i₁ i₂ i₃).p₃ =
-      DescentData'.pullHom' (fun i j => (hom i j).hom) (sq₃ i₁ i₂ i₃).p (sq₃ i₁ i₂ i₃).p₁
+      CategoryTheory.Pseudofunctor.DescentData'.pullHom' (fun i j => (hom i j).hom) (sq₃ i₁ i₂ i₃).p (sq₃ i₁ i₂ i₃).p₁
           (sq₃ i₁ i₂ i₃).p₃) :
     ∃ (M : F.obj (.mk (op S))) (ε : ∀ i, (F.map (f i).op.toLoc).toFunctor.obj M ≅ obj i),
       ∀ i j, (F.map (sq i j).p₁.op.toLoc).toFunctor.map (ε i).hom ≫ (hom i j).hom =
@@ -191,20 +194,20 @@ public theorem exists_iso_of_isEquivalence_toDescentData_of_iso'
     (hom : ∀ i j, (F.map (sq i j).p₁.op.toLoc).toFunctor.obj (obj i) ≅
       (F.map (sq i j).p₂.op.toLoc).toFunctor.obj (obj j))
     (hom_comp : ∀ i₁ i₂ i₃,
-      LocallyDiscreteOpToCat.pullHom (hom i₁ i₂).hom (sq₃ i₁ i₂ i₃).p₁₂ (sq₃ i₁ i₂ i₃).p₁
+      CategoryTheory.Pseudofunctor.LocallyDiscreteOpToCat.pullHom (hom i₁ i₂).hom (sq₃ i₁ i₂ i₃).p₁₂ (sq₃ i₁ i₂ i₃).p₁
           (sq₃ i₁ i₂ i₃).p₂ (sq₃ i₁ i₂ i₃).p₁₂_p₁ (sq₃ i₁ i₂ i₃).p₁₂_p₂ ≫
-        LocallyDiscreteOpToCat.pullHom (hom i₂ i₃).hom (sq₃ i₁ i₂ i₃).p₂₃ (sq₃ i₁ i₂ i₃).p₂
+        CategoryTheory.Pseudofunctor.LocallyDiscreteOpToCat.pullHom (hom i₂ i₃).hom (sq₃ i₁ i₂ i₃).p₂₃ (sq₃ i₁ i₂ i₃).p₂
           (sq₃ i₁ i₂ i₃).p₃ (sq₃ i₁ i₂ i₃).p₂₃_p₂ (sq₃ i₁ i₂ i₃).p₂₃_p₃ =
-      LocallyDiscreteOpToCat.pullHom (hom i₁ i₃).hom (sq₃ i₁ i₂ i₃).p₁₃ (sq₃ i₁ i₂ i₃).p₁
+      CategoryTheory.Pseudofunctor.LocallyDiscreteOpToCat.pullHom (hom i₁ i₃).hom (sq₃ i₁ i₂ i₃).p₁₃ (sq₃ i₁ i₂ i₃).p₁
           (sq₃ i₁ i₂ i₃).p₃ (sq₃ i₁ i₂ i₃).p₁₃_p₁ (sq₃ i₁ i₂ i₃).p₁₃_p₃) :
     ∃ (M : F.obj (.mk (op S))) (ε : ∀ i, (F.map (f i).op.toLoc).toFunctor.obj M ≅ obj i),
       ∀ i j, (F.map (sq i j).p₁.op.toLoc).toFunctor.map (ε i).hom ≫ (hom i j).hom =
         ((F.toDescentData f).obj M).hom (sq i j).p (sq i j).p₁ (sq i j).p₂
           (sq i j).hp₁ (sq i j).hp₂ ≫ (F.map (sq i j).p₂.op.toLoc).toFunctor.map (ε j).hom :=
   exists_iso_of_isEquivalence_toDescentData_of_iso F f sq sq₃ obj hom (fun i₁ i₂ i₃ => by
-    rw [DescentData'.pullHom'₁₂_eq_pullHom_of_chosenPullback₃,
-      DescentData'.pullHom'₂₃_eq_pullHom_of_chosenPullback₃,
-      DescentData'.pullHom'₁₃_eq_pullHom_of_chosenPullback₃]
+    rw [CategoryTheory.Pseudofunctor.DescentData'.pullHom'₁₂_eq_pullHom_of_chosenPullback₃,
+      CategoryTheory.Pseudofunctor.DescentData'.pullHom'₂₃_eq_pullHom_of_chosenPullback₃,
+      CategoryTheory.Pseudofunctor.DescentData'.pullHom'₁₃_eq_pullHom_of_chosenPullback₃]
     exact hom_comp i₁ i₂ i₃)
 
 /-- **Gluing data are effective along a family of effective descent**, with the overlaps given
@@ -215,11 +218,11 @@ overlaps is the family of gluing isomorphisms of the canonical descent datum of 
 public theorem exists_iso_of_isEquivalence_toDescentData_of_isPullback
     [(F.toDescentData f).IsEquivalence]
     (O : ι → ι → C) (p : ∀ i j, O i j ⟶ X i) (q : ∀ i j, O i j ⟶ X j) (r : ∀ i j, O i j ⟶ S)
-    (hO : ∀ i j, IsPullback (p i j) (q i j) (f i) (f j))
+    (hO : ∀ i j, CategoryTheory.IsPullback (p i j) (q i j) (f i) (f j))
     (hr₁ : ∀ i j, p i j ≫ f i = r i j) (hr₂ : ∀ i j, q i j ≫ f j = r i j)
     (T : ι → ι → ι → C) (a₁₂ : ∀ i j k, T i j k ⟶ O i j) (a₂₃ : ∀ i j k, T i j k ⟶ O j k)
     (a₁₃ : ∀ i j k, T i j k ⟶ O i k)
-    (hT : ∀ i j k, IsPullback (a₁₂ i j k) (a₂₃ i j k) (q i j) (p j k))
+    (hT : ∀ i j k, CategoryTheory.IsPullback (a₁₂ i j k) (a₂₃ i j k) (q i j) (p j k))
     (t₁ : ∀ i j k, T i j k ⟶ X i) (t₂ : ∀ i j k, T i j k ⟶ X j) (t₃ : ∀ i j k, T i j k ⟶ X k)
     (h₁₂₁ : ∀ i j k, a₁₂ i j k ≫ p i j = t₁ i j k) (h₁₂₂ : ∀ i j k, a₁₂ i j k ≫ q i j = t₂ i j k)
     (h₂₃₁ : ∀ i j k, a₂₃ i j k ≫ p j k = t₂ i j k) (h₂₃₂ : ∀ i j k, a₂₃ i j k ≫ q j k = t₃ i j k)
@@ -228,11 +231,11 @@ public theorem exists_iso_of_isEquivalence_toDescentData_of_isPullback
     (hom : ∀ i j, (F.map (p i j).op.toLoc).toFunctor.obj (obj i) ≅
       (F.map (q i j).op.toLoc).toFunctor.obj (obj j))
     (hom_comp : ∀ i j k,
-      LocallyDiscreteOpToCat.pullHom (hom i j).hom (a₁₂ i j k) (t₁ i j k) (t₂ i j k)
+      CategoryTheory.Pseudofunctor.LocallyDiscreteOpToCat.pullHom (hom i j).hom (a₁₂ i j k) (t₁ i j k) (t₂ i j k)
           (h₁₂₁ i j k) (h₁₂₂ i j k) ≫
-        LocallyDiscreteOpToCat.pullHom (hom j k).hom (a₂₃ i j k) (t₂ i j k) (t₃ i j k)
+        CategoryTheory.Pseudofunctor.LocallyDiscreteOpToCat.pullHom (hom j k).hom (a₂₃ i j k) (t₂ i j k) (t₃ i j k)
           (h₂₃₁ i j k) (h₂₃₂ i j k) =
-      LocallyDiscreteOpToCat.pullHom (hom i k).hom (a₁₃ i j k) (t₁ i j k) (t₃ i j k)
+      CategoryTheory.Pseudofunctor.LocallyDiscreteOpToCat.pullHom (hom i k).hom (a₁₃ i j k) (t₁ i j k) (t₃ i j k)
           (h₁₃₁ i j k) (h₁₃₂ i j k)) :
     ∃ (M : F.obj (.mk (op S))) (ε : ∀ i, (F.map (f i).op.toLoc).toFunctor.obj M ≅ obj i),
       ∀ i j, (F.map (p i j).op.toLoc).toFunctor.map (ε i).hom ≫ (hom i j).hom =
@@ -251,7 +254,7 @@ public theorem exists_iso_of_isEquivalence_toDescentData_of_isPullback
                f_p₂ := h₁₃₂ i j k
                f_p := by
                  change a₁₃ i j k ≫ r i k = a₁₂ i j k ≫ r i j
-                 rw [← hr₁ i k, ← hr₁ i j, ← Category.assoc, ← Category.assoc, h₁₃₁ i j k,
+                 rw [← hr₁ i k, ← hr₁ i j, ← CategoryTheory.Category.assoc, ← CategoryTheory.Category.assoc, h₁₃₁ i j k,
                    h₁₂₁ i j k] }
         hp₁ := h₁₂₁ i j k
         hp₃ := h₂₃₂ i j k })
@@ -265,3 +268,4 @@ end Pseudofunctor
 end CategoryTheory
 
 end
+end Stacks

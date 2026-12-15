@@ -34,6 +34,7 @@ Stacks 09DM is `CommAlgCat.homology_cone_fundamentalMor_of_weaklyEtale`: for `A 
 * [Stacks Project, Tag 08T0](https://stacks.math.columbia.edu/tag/08T0)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.hasSheafify_smallEtaleRingedTopos
 attribute [local instance] AlgebraicGeometry.Space.wEqualsLocallyBijective_smallEtaleRingedTopos
 attribute [local instance high] CategoryTheory.Sheaf.hasSheafifyAddCommGrpCat
@@ -41,12 +42,13 @@ attribute [local instance high] CategoryTheory.Sheaf.hasSheafifyAddCommGrpCat
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Pretriangulated
-open scoped TensorProduct
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.Pretriangulated
+open scoped _root_.TensorProduct
 
 universe u v w
 
 namespace CommAlgCat
+open scoped _root_.CommAlgCat
 
 section WeaklyEtale
 
@@ -87,6 +89,7 @@ end WeaklyEtale
 end CommAlgCat
 
 namespace CategoryTheory.Sheaf
+open scoped _root_.CategoryTheory.Sheaf
 
 attribute [local instance] HasDerivedCategory.standard
 
@@ -397,11 +400,12 @@ theorem exists_distTriang_derivedModuleFiber_fundamental (a : A ⟶ A₂)
   · exact (Category.comp_id _).trans rfl
   · exact (Category.assoc _ _ _).trans ((congrArg (_ ≫ ·)
       ((Functor.map_comp _ _ _).symm.trans ((congrArg _ e₁.hom_inv_id).trans
-        (Functor.map_id _ _)))).trans ((Category.comp_id _).trans (Category.id_comp _).symm))
+        (CategoryTheory.Functor.map_id _ _)))).trans ((Category.comp_id _).trans (Category.id_comp _).symm))
 
 end CategoryTheory.Sheaf
 
 namespace CategoryTheory.Sheaf
+open scoped _root_.CategoryTheory.Sheaf
 
 variable {C : Type u} [Category.{v} C] {J : GrothendieckTopology C}
   {A₁ A₂ A₃ D : Sheaf J CommRingCat.{w}} {f₁ : A₁ ⟶ D} {f₂ : A₂ ⟶ D} {f₃ : A₃ ⟶ D}
@@ -418,8 +422,9 @@ theorem sq_inv (e : A₁ ≅ A₂) (hsq : f₁ ≫ 𝟙 D = e.hom ≫ f₂) : f�
 end CategoryTheory.Sheaf
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
   {X Y Z W : AlgebraicSpaces B S hS} {f : X ⟶ Z} {g : Y ⟶ Z} {p : W ⟶ X} {q : W ⟶ Y}
 
 attribute [local instance] HasDerivedCategory.standard
@@ -436,7 +441,7 @@ theorem sq_compCotangentComplexIso (k : W ⟶ Y) (l : Y ⟶ Z) :
       (compBaseIso k l).inv ≫
         ((smallEtaleRingedToposHomULift l).comp (smallEtaleRingedToposHomULift
             k)).fSharpInverseImage :=
-  Sheaf.sq_inv (compBaseIso k l)
+  CategoryTheory.Sheaf.sq_inv (compBaseIso k l)
     (RingedToposHom.comp_fSharpInverseImage_eq_tower.{u, u + 1, u, u, u + 1} _ _)
 
 /-- The structure map of the composite of `k` and `l` agrees with `liftedStructureMap (k ≫ l)`
@@ -445,7 +450,7 @@ theorem sq_compCotangentComplexULiftIso (k : W ⟶ Y) (l : Y ⟶ Z) :
     ((smallEtaleRingedToposHomULift l).comp (smallEtaleRingedToposHomULift k)).fSharpInverseImage ≫
         𝟙 _ =
       ((compBaseIso k l).hom ≫ (towerBaseULiftIso k l).hom) ≫ liftedStructureMap (k ≫ l) :=
-  Sheaf.sq_comp (RingedToposHom.comp_fSharpInverseImage_eq_tower.{u, u + 1, u, u, u + 1} _ _)
+  CategoryTheory.Sheaf.sq_comp (RingedToposHom.comp_fSharpInverseImage_eq_tower.{u, u + 1, u, u, u + 1} _ _)
     (towerStructureMap_eq k l)
 
 /-- For equal morphisms `k₁ = k₂`, the structure maps `liftedStructureMap k₁` and
@@ -498,12 +503,12 @@ theorem sq_columnBaseMap (h : p ≫ f = q ≫ g) :
       (smallEtaleRingedToposHomULift q).fSharpInverseImage) ≫ 𝟙 _ =
       columnBaseMap h ≫ liftedStructureMap p := by
   rw [← columnBaseMap_eq h]
-  exact Sheaf.sq_comp (sq_compCotangentComplexIso q g) (Sheaf.sq_comp
-    (sq_compCotangentComplexULiftIso q g) (Sheaf.sq_comp (sq_eqToHom h.symm) (Sheaf.sq_comp
-      (Sheaf.sq_inv (compBaseIso p f ≪≫ towerBaseULiftIso p f)
-        (sq_compCotangentComplexULiftIso p f)) (Sheaf.sq_comp
+  exact CategoryTheory.Sheaf.sq_comp (sq_compCotangentComplexIso q g) (CategoryTheory.Sheaf.sq_comp
+    (sq_compCotangentComplexULiftIso q g) (CategoryTheory.Sheaf.sq_comp (sq_eqToHom h.symm) (CategoryTheory.Sheaf.sq_comp
+      (CategoryTheory.Sheaf.sq_inv (compBaseIso p f ≪≫ towerBaseULiftIso p f)
+        (sq_compCotangentComplexULiftIso p f)) (CategoryTheory.Sheaf.sq_comp
       (RingedToposHom.comp_fSharpInverseImage_eq_tower.{u, u + 1, u, u, u + 1} _ _)
-      (Sheaf.sq_comp (by simp) (sq_cotangentComplexIso p))))))
+      (CategoryTheory.Sheaf.sq_comp (by simp) (sq_cotangentComplexIso p))))))
 
 /-- The string of changes of base and identifications of cotangent complexes that follows the
 first arrow of Tag 08SZ in `fibreProductColumnUnit_comp_transitivityCounit`. -/
@@ -516,7 +521,7 @@ abbrev columnChain (h : p ≫ f = q ≫ g) :=
     (RingedToposHom.compCotangentComplexIso.{u, u + 1, u, u, u + 1} (smallEtaleRingedToposHomULift
         f)
       (smallEtaleRingedToposHomULift p)).hom ≫
-    Sheaf.towerCotangentChangeOfBase.{u + 1, u, u} (SmallEtale.topology B S hS W.obj)
+    CategoryTheory.Sheaf.towerCotangentChangeOfBase.{u + 1, u, u} (SmallEtale.topology B S hS W.obj)
       (RingedToposHom.towerBaseMap.{u, u + 1, u, u, u + 1, u, u, u + 1, u + 1}
         (smallEtaleRingedToposHomULift f) (smallEtaleRingedToposHomULift p))
       (smallEtaleRingedToposHomULift p).fSharpInverseImage ≫
@@ -526,13 +531,13 @@ abbrev columnChain (h : p ≫ f = q ≫ g) :=
 point of the small étale site of `W`. -/
 theorem isPointStalkBaseMap_columnChain (h : p ≫ f = q ≫ g)
     (Φ : (SmallEtale.topology B S hS W.obj).Point.{u + 1}) :
-    Sheaf.IsPointStalkBaseMap.{u + 1, u, u} (SmallEtale.topology B S hS W.obj) Φ
+    CategoryTheory.Sheaf.IsPointStalkBaseMap.{u + 1, u, u} (SmallEtale.topology B S hS W.obj) Φ
       (columnBaseMap h) (sq_columnBaseMap h) (columnChain h) := by
   have h7 := isPointStalkBaseMap_cotangentComplexIso Φ p (sq_cotangentComplexIso p)
   have h6 := isPointStalkBaseMap_towerCotangentChangeOfBase Φ p f
   have h5 := isPointStalkBaseMap_compCotangentComplexIso_hom Φ p f
   have h4 := isPointStalkBaseMap_compCotangentComplexULiftIso_inv Φ p f
-    (Sheaf.sq_inv (compBaseIso p f ≪≫ towerBaseULiftIso p f) (sq_compCotangentComplexULiftIso p f))
+    (CategoryTheory.Sheaf.sq_inv (compBaseIso p f ≪≫ towerBaseULiftIso p f) (sq_compCotangentComplexULiftIso p f))
   have h3 := isPointStalkBaseMap_eqToHom Φ h.symm (sq_eqToHom h.symm)
   have h2 := isPointStalkBaseMap_compCotangentComplexULiftIso_hom Φ q g
     (sq_compCotangentComplexULiftIso q g)
@@ -551,7 +556,7 @@ first arrow of Tag 08SZ and the string `columnChain`. -/
 theorem fibreProductColumnUnit_comp_transitivityCounit_eq (h : p ≫ f = q ≫ g) :
     fibreProductColumnUnit h ≫ transitivityCounit p f =
       (derivedPullbackCotangentComplexIso q g).hom ≫
-        DerivedCategory.Q.map (Sheaf.towerCotangentBaseChange.{u + 1, u, u}
+        DerivedCategory.Q.map (CategoryTheory.Sheaf.towerCotangentBaseChange.{u + 1, u, u}
             (SmallEtale.topology B S hS W.obj)
             (RingedToposHom.towerBaseMap.{u, u + 1, u, u, u + 1, u, u, u + 1, u + 1}
               (smallEtaleRingedToposHomULift g) (smallEtaleRingedToposHomULift q))
@@ -568,3 +573,4 @@ theorem fibreProductColumnUnit_comp_transitivityCounit_eq (h : p ≫ f = q ≫ g
 end AlgebraicGeometry.Space
 
 end
+end Stacks

@@ -144,16 +144,18 @@ is not independent there.
   étale ringed topoi of a morphism of algebraic spaces.
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsLocallyBijective
 
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 open Stacks.Sheaves.ToposPushforward
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 section Presheaf
 
@@ -178,14 +180,14 @@ private theorem exists_transposeFactorizationAux {D : Type u₁} [Category.{v₁
 arbitrary site so that the applications below, where the morphisms are large terms, do not
 rewrite inside them. -/
 private theorem congr_sections {J : GrothendieckTopology C} {A A' : Sheaf J (Type w)}
-    {m m' : A ⟶ A'} (h : m = m') (U : Cᵒᵖ) (s : (Sheaf.sectionsFunctor J U).obj A) :
-    (ConcreteCategory.hom ((Sheaf.sectionsFunctor J U).map m)) s =
-      (ConcreteCategory.hom ((Sheaf.sectionsFunctor J U).map m')) s := by
+    {m m' : A ⟶ A'} (h : m = m') (U : Cᵒᵖ) (s : (CategoryTheory.Sheaf.sectionsFunctor J U).obj A) :
+    (ConcreteCategory.hom ((CategoryTheory.Sheaf.sectionsFunctor J U).map m)) s =
+      (ConcreteCategory.hom ((CategoryTheory.Sheaf.sectionsFunctor J U).map m')) s := by
   rw [h]
 
 end Presheaf
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 section Universal
 
@@ -334,17 +336,17 @@ theorem sheafOfDifferentialsMap_comp_eq_iff_structureSharpSet (f : X' ⟶ X) (p 
         sheafOfDifferentialsMap B S hS f p p' q hcomm ≫ k₂ ↔
       structureSharpSet B S hS f ≫ (smallEtaleDirectImage B S hS f).map
           (universalDerivationHom B S hS p' ≫
-            (Sheaf.moduleSheafFunctor (structureRingSheaf B S hS X')).map k₁) =
+            (CategoryTheory.Sheaf.moduleSheafFunctor (structureRingSheaf B S hS X')).map k₁) =
         structureSharpSet B S hS f ≫ (smallEtaleDirectImage B S hS f).map
           (universalDerivationHom B S hS p' ≫
-            (Sheaf.moduleSheafFunctor (structureRingSheaf B S hS X')).map k₂) := by
+            (CategoryTheory.Sheaf.moduleSheafFunctor (structureRingSheaf B S hS X')).map k₂) := by
   have hpt (k : sheafOfDifferentials B S hS p' ⟶ N)
       (U : (SmallEtale B S hS X.obj)ᵒᵖ) (t : (structureRingSheaf B S hS X).obj.obj U) :
       ((((modulePullbackAdjunction B S hS f).homEquiv (sheafOfDifferentials B S hS p) N
             (sheafOfDifferentialsMap B S hS f p p' q hcomm ≫ k)).val.app U).hom)
           ((universalDerivation B S hS p).d t) =
         ((smallEtaleDirectImage B S hS f).map
-            ((Sheaf.moduleSheafFunctor (structureRingSheaf B S hS X')).map k)).hom.app U
+            ((CategoryTheory.Sheaf.moduleSheafFunctor (structureRingSheaf B S hS X')).map k)).hom.app U
           ((pushforwardUniversalDerivationHom B S hS f p').hom.app U t) := by
     rw [Adjunction.homEquiv_naturality_right]
     exact congrArg _
@@ -352,15 +354,15 @@ theorem sheafOfDifferentialsMap_comp_eq_iff_structureSharpSet (f : X' ⟶ X) (p 
   have hcomp (k : sheafOfDifferentials B S hS p' ⟶ N) :
       structureSharpSet B S hS f ≫ (smallEtaleDirectImage B S hS f).map
           (universalDerivationHom B S hS p' ≫
-            (Sheaf.moduleSheafFunctor (structureRingSheaf B S hS X')).map k) =
+            (CategoryTheory.Sheaf.moduleSheafFunctor (structureRingSheaf B S hS X')).map k) =
         pushforwardUniversalDerivationHom B S hS f p' ≫
           (smallEtaleDirectImage B S hS f).map
-            ((Sheaf.moduleSheafFunctor (structureRingSheaf B S hS X')).map k) := by
+            ((CategoryTheory.Sheaf.moduleSheafFunctor (structureRingSheaf B S hS X')).map k) := by
     rw [Functor.map_comp]
     rfl
   rw [hcomp k₁, hcomp k₂]
   refine ⟨fun h ↦ ?_, fun h ↦ ?_⟩
-  · refine Sheaf.hom_ext_sections fun U t ↦ ?_
+  · refine CategoryTheory.Sheaf.hom_ext_sections fun U t ↦ ?_
     have hm := congrArg (fun m ↦ (SheafOfModules.Hom.val
       ((modulePullbackAdjunction B S hS f).homEquiv (sheafOfDifferentials B S hS p) N m)).app U) h
     exact (hpt k₁ U t).symm.trans
@@ -400,7 +402,7 @@ theorem sheafOfDifferentialsMap_comp_eq_iff (f : X' ⟶ X) (p : X ⟶ Y) (p' : X
     ⟨fun h U s ↦
       congr_sections (structureSharpInverseImage_of_structureSharpSetComp B S hS f _ _ h) U s,
      fun h ↦ structureSharpSetComp_of_structureSharpInverseImage B S hS f _ _
-      (Sheaf.hom_ext_sections fun U s ↦ h U s)⟩
+      (CategoryTheory.Sheaf.hom_ext_sections fun U s ↦ h U s)⟩
 
 end Square
 
@@ -519,3 +521,4 @@ end Exactness
 end AlgebraicGeometry.Space
 
 end
+end Stacks

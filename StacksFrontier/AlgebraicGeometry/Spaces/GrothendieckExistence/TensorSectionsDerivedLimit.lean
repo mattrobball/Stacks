@@ -36,6 +36,7 @@ with a perfect `E` is right adjoint to tensoring with its dual (Stacks 08J8, 08J
   the image of a derived-limit triangle is distinguished.
 -/
 
+namespace Stacks
 attribute [local instance]
   AlgebraicGeometry.Space.FlatSheafExistenceSituation.hasProduct_derivedSystem
 attribute [local instance] AlgebraicGeometry.Space.additive_representedAffineSections
@@ -53,11 +54,12 @@ attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsL
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Pretriangulated Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.Pretriangulated _root_.Opposite _root_.CategoryTheory.Pretriangulated.Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 namespace FlatSheafExistenceSituation
 
@@ -95,7 +97,7 @@ theorem isIso_tensorSectionsFunctor_map_counit
     (adj : (spaceQuasicoherentProp D.B D.S D.containsLimitBase D.X.left).ι ⊣ DQ)
     (L : spaceDerivedCategory D.B D.S D.containsLimitBase D.X.left) :
     IsIso ((D.tensorSectionsFunctor E).map (adj.counit.app L)) :=
-  Adjunction.isIso_map_counit_app_of_forall adj (D.tensorSectionsAdjunction E hE)
+  CategoryTheory.Adjunction.isIso_map_counit_app_of_forall adj (D.tensorSectionsAdjunction E hE)
     (fun Y => qcohDerived_smallEtaleDerivedTensor D.X.left _ _
       (derivedQuasicoherent_smallEtaleDerivedModulePullback D.B D.S D.containsLimitBase D.X.hom _
         (qcohDerived_representedAffineDerivedAssociated_obj D.B D.S D.containsLimitBase
@@ -173,7 +175,7 @@ theorem tensorSections_derivedLimit_triangle
   have hd : G.map d ≫ e.hom = e.hom ≫ d' :=
     Stacks.InverseSystem.map_piLift_sub_comp_piComparison G P
       fun n => D.derivedSystem.map (homOfLE (Nat.le_succ n)).op
-  refine ⟨e.inv ≫ T₃.mor₃, isomorphic_distinguished _ h₃ _
+  refine ⟨e.inv ≫ T₃.mor₃, Pretriangulated.isomorphic_distinguished _ h₃ _
     (Triangle.isoMk _ _ (Iso.refl _) e.symm e.symm ?_ ?_ ?_)⟩
   · change (G.map p ≫ e.hom) ≫ e.inv = 𝟙 _ ≫ G.map p
     simp only [Category.assoc, Iso.hom_inv_id, Category.comp_id, Category.id_comp]
@@ -188,3 +190,5 @@ end StandardModel
 end FlatSheafExistenceSituation
 
 end AlgebraicGeometry.Space
+end
+end Stacks

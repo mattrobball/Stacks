@@ -67,7 +67,7 @@ structure IsShriekable {X Y : Scheme.{u}} (f : X ⟶ Y) : Prop where
   /-- The target is Noetherian, so that `f` admits a compactification. -/
   target_noetherian : AlgebraicGeometry.IsNoetherian Y
   /-- The morphism is separated and of finite type. -/
-  separatedFiniteType : isSeparatedFiniteType f
+  separatedFiniteType : AlgebraicGeometry.isSeparatedFiniteType f
 
 /-- A scheme of finite type over a Noetherian base. This is the standing hypothesis on the
 schemes `X` of [Stacks, Tag 0AU5]: unlike the objects of `FTS_S`, they are *not* assumed

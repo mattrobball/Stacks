@@ -45,15 +45,17 @@ For a sheaf of sets this is `AlgebraicGeometry.Space.bijective_restrictSectionsT
 * [Stacks Project, Tag 03M8](https://stacks.math.columbia.edu/tag/03M8)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe w w' u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     (X : AlgebraicSpaces B S hS)
 
 variable {A : Type w} [Category.{w'} A]
@@ -138,7 +140,7 @@ theorem isZero_obj_of_isZero_chart (P : Sheaf (SpacesEtale.topology B S hS X) A)
   have hpb := IsPullback.of_hasPullback g g
   (IsZero.iff_id_eq_zero _).2 <| Fork.IsLimit.hom_ext
     (isLimitForkOfSurjectiveSingleton B S hS P.obj P.property hg hpb
-      (Presheaf.fork_condition_of_isPullback P.obj hpb)) (hU.eq_of_tgt _ _)
+      (CategoryTheory.Presheaf.fork_condition_of_isPullback P.obj hpb)) (hU.eq_of_tgt _ _)
 
 end Vanishing
 
@@ -211,3 +213,4 @@ def ΓTerminalNatIso :
 end AlgebraicGeometry.Space
 
 end
+end Stacks

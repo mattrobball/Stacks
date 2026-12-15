@@ -25,9 +25,11 @@ linear independence of the `b_j` force `ρ(a_{jl}) = 0`.
 * `Module.Flat.mem_ker_smul_top_of_sum_smul_eq_zero`.
 -/
 
+namespace Stacks
 @[expose] public section
 
 namespace Module.Flat
+open scoped _root_.Module _root_.Module.Flat
 
 variable {R : Type*} [CommRing R] {k : Type*} [Field k] (ρ : R →+* k)
   {M : Type*} [AddCommGroup M] [Module k M] (ι : M →+ R)
@@ -56,3 +58,4 @@ theorem mem_ker_smul_top_of_sum_smul_eq_zero (hinj : Function.Injective ι)
 end Module.Flat
 
 end
+end Stacks

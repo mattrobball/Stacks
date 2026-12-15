@@ -125,9 +125,10 @@ arbitrary equivalence.
 * [Stacks Project, Tag 04TS](https://stacks.math.columbia.edu/tag/04TS)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory Opposite Limits
+open _root_.CategoryTheory Opposite Limits
 
 universe t w₁ w₂ v u u'
 
@@ -136,6 +137,7 @@ namespace CategoryTheory
 /-! ### Representability and restriction along an equivalence -/
 
 namespace Functor.RepresentableBy
+open scoped _root_.CategoryTheory.Functor _root_.CategoryTheory.Functor.RepresentableBy
 
 variable {A : Type u} [Category.{v} A] {B : Type u'} [Category.{v} B]
 
@@ -154,7 +156,7 @@ transports to a representation of the presheaf itself, the representing object b
 by the equivalence. -/
 def whiskerEquivalenceSymm (e : A ≌ B) {G : Bᵒᵖ ⥤ Type v} {A₀ : A}
     (r : (e.functor.op ⋙ G).RepresentableBy A₀) : G.RepresentableBy (e.functor.obj A₀) :=
-  (r.whiskerEquivalence e.symm).ofIso
+  ((Functor.RepresentableBy.whiskerEquivalence (r := r) e.symm)).ofIso
     (Functor.isoWhiskerRight (NatIso.op e.counitIso).symm G)
 
 end Functor.RepresentableBy
@@ -166,13 +168,14 @@ theorem isRepresentable_whiskerLeft_op_iff {A : Type u} [Category.{v} A] {B : Ty
     (e.functor.op ⋙ G).IsRepresentable ↔ G.IsRepresentable := by
   constructor
   · rintro ⟨a, ⟨r⟩⟩
-    exact (r.whiskerEquivalenceSymm e).isRepresentable
+    exact ((Functor.RepresentableBy.whiskerEquivalenceSymm (r := r) e)).isRepresentable
   · rintro ⟨b, ⟨r⟩⟩
-    exact (r.whiskerEquivalence e).isRepresentable
+    exact ((Functor.RepresentableBy.whiskerEquivalence (r := r) e)).isRepresentable
 
 /-! ### A presheaf times a representable, and the restriction to a slice -/
 
 namespace Functor.RepresentableBy
+open scoped _root_.CategoryTheory.Functor _root_.CategoryTheory.Functor.RepresentableBy
 
 variable {D : Type u} [Category.{v} D] {a : D} {F : Dᵒᵖ ⥤ Type v}
 
@@ -219,19 +222,19 @@ that pair again. -/
 lemma prod_homEquiv_symm_spec {V : D} (q : V ⟶ a) (t : F.obj (op V)) :
     (r.homEquiv.symm (q, t) ≫ (r.homEquiv (𝟙 Z)).1,
       F.map (r.homEquiv.symm (q, t)).op (r.homEquiv (𝟙 Z)).2) = (q, t) :=
-  (r.prod_homEquiv_eq (r.homEquiv.symm (q, t))).symm.trans
+  ((Functor.RepresentableBy.prod_homEquiv_eq r (r.homEquiv.symm (q, t)))).symm.trans
     (r.homEquiv.apply_symm_apply (q, t))
 
 /-- The morphism corresponding to a pair `(q, t)` lies over `q`. -/
 lemma prod_homEquiv_symm_comp {V : D} (q : V ⟶ a) (t : F.obj (op V)) :
     r.homEquiv.symm (q, t) ≫ (r.homEquiv (𝟙 Z)).1 = q :=
-  (Prod.ext_iff.mp (r.prod_homEquiv_symm_spec q t)).1
+  (Prod.ext_iff.mp ((Functor.RepresentableBy.prod_homEquiv_symm_spec r q t))).1
 
 /-- Restricting the tautological section of `F` over `Z` along the morphism corresponding to a
 pair `(q, t)` gives back `t`. -/
 lemma prod_map_homEquiv_symm {V : D} (q : V ⟶ a) (t : F.obj (op V)) :
     F.map (r.homEquiv.symm (q, t)).op (r.homEquiv (𝟙 Z)).2 = t :=
-  (Prod.ext_iff.mp (r.prod_homEquiv_symm_spec q t)).2
+  (Prod.ext_iff.mp ((Functor.RepresentableBy.prod_homEquiv_symm_spec r q t))).2
 
 /-- A representation of `h_a ⨯ F` by `Z` is a representation of the restriction of `F` to `D/a` by
 the structure morphism `Z ⟶ a` read off from it: a morphism `W ⟶ Z` over `a` is the same thing as
@@ -240,14 +243,14 @@ def overForget : ((Over.forget a).op ⋙ F).RepresentableBy (Over.mk (r.homEquiv
   homEquiv {W} :=
     { toFun g := F.map g.left.op (r.homEquiv (𝟙 Z)).2
       invFun t := Over.homMk (r.homEquiv.symm (W.hom, t))
-        (r.prod_homEquiv_symm_comp W.hom t)
+        ((Functor.RepresentableBy.prod_homEquiv_symm_comp r W.hom t))
       left_inv g := by
         apply Over.OverMorphism.ext
         change r.homEquiv.symm (W.hom, F.map g.left.op (r.homEquiv (𝟙 Z)).2) = g.left
         refine r.homEquiv.symm_apply_eq.2 ?_
-        rw [r.prod_homEquiv_eq g.left]
+        rw [(Functor.RepresentableBy.prod_homEquiv_eq r g.left)]
         exact Prod.ext (Over.w g).symm rfl
-      right_inv t := r.prod_map_homEquiv_symm W.hom t }
+      right_inv t := (Functor.RepresentableBy.prod_map_homEquiv_symm r W.hom t) }
   homEquiv_comp {W W'} g' g := by
     change F.map (g' ≫ g).left.op _ = F.map g'.left.op (F.map g.left.op _)
     simp
@@ -289,12 +292,12 @@ theorem isRepresentable_overForget_iff {D : Type u} [Category.{v} D] (a : D) (F 
   constructor
   · rintro ⟨W, ⟨rW⟩⟩
     obtain ⟨Z, p, rfl⟩ := Over.mk_surjective W
-    have := rW.prodYoneda.isRepresentable
+    have := (Functor.RepresentableBy.prodYoneda rW).isRepresentable
     exact isRepresentable_of_natIso _ (FunctorToTypes.binaryProductIso (yoneda.obj a) F).symm
   · intro h
     obtain ⟨Z, ⟨r⟩⟩ : (FunctorToTypes.prod (yoneda.obj a) F).IsRepresentable :=
       isRepresentable_of_natIso _ (FunctorToTypes.binaryProductIso (yoneda.obj a) F)
-    exact r.overForget.isRepresentable
+    exact (Functor.RepresentableBy.overForget r).isRepresentable
 
 /-- Let `S` be an object of a category `C`, let `T` be an object over `S` and let `F` be a presheaf
 of types on `C/S`. Then the product `h_T ⨯ F` is representable if and only if the restriction of
@@ -311,6 +314,7 @@ theorem isRepresentable_overMap_iff {C : Type u} [Category.{v} C] {S : C} (T : O
 /-! ### Components of an isomorphism of descent data -/
 
 namespace Pseudofunctor.DescentData
+open scoped _root_.CategoryTheory.Pseudofunctor _root_.CategoryTheory.Pseudofunctor.DescentData
 
 variable {C : Type u} [Category.{v} C] {F : Pseudofunctor (LocallyDiscrete Cᵒᵖ) Cat.{w₁, w₂}}
   {ι : Type t} {S : C} {X : ι → C} {f : ∀ i, X i ⟶ S}
@@ -320,14 +324,15 @@ variable {C : Type u} [Category.{v} C] {F : Pseudofunctor (LocallyDiscrete Cᵒ�
 def objIso {D₁ D₂ : F.DescentData f} (e : D₁ ≅ D₂) (i : ι) : D₁.obj i ≅ D₂.obj i where
   hom := e.hom.hom i
   inv := e.inv.hom i
-  hom_inv_id := by rw [← comp_hom, e.hom_inv_id, id_hom]
-  inv_hom_id := by rw [← comp_hom, e.inv_hom_id, id_hom]
+  hom_inv_id := by rw [← Pseudofunctor.DescentData.comp_hom, e.hom_inv_id, Pseudofunctor.DescentData.id_hom]
+  inv_hom_id := by rw [← Pseudofunctor.DescentData.comp_hom, e.inv_hom_id, Pseudofunctor.DescentData.id_hom]
 
 end Pseudofunctor.DescentData
 
 /-! ### Locally representable sheaves and descent data -/
 
 namespace GrothendieckTopology
+open scoped _root_.CategoryTheory.GrothendieckTopology
 
 variable {C : Type u} [Category.{v} C] (J : GrothendieckTopology C)
   {ι : Type t} {S : C} {X : ι → C} (f : ∀ i, X i ⟶ S)
@@ -447,3 +452,4 @@ end GrothendieckTopology
 end CategoryTheory
 
 end
+end Stacks

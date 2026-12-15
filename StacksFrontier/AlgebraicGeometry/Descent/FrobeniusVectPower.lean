@@ -69,41 +69,44 @@ order in which `AlgebraicGeometry.betaVectIso` is stated.
 
 @[expose] public section
 
-open CategoryTheory Stacks.Frobenius
+namespace Stacks
+open _root_.CategoryTheory Stacks.Frobenius
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-! ### Pseudofunctoriality of restriction of vector bundles -/
 
 namespace Scheme.Vect
+open scoped _root_.AlgebraicGeometry.Scheme
 
-variable {X Y Z : Scheme.{u}}
+variable {X Y Z : AlgebraicGeometry.Scheme.{u}}
 
 variable (X) in
 /-- **Restriction of a vector bundle along the identity is the identity.** This is
 `AlgebraicGeometry.Scheme.Modules.pullbackId` transported to the full subcategories of finite
 locally free modules. -/
-noncomputable def pullbackId : pullback (𝟙 X) ≅ 𝟭 X.Vect :=
+noncomputable def pullbackId : pullback (𝟙 X) ≅ 𝟭 (Vect X) :=
   NatIso.ofComponents
-    (fun M ↦ ObjectProperty.isoMk _ ((Scheme.Modules.pullbackId X).app M.obj))
+    (fun M ↦ ObjectProperty.isoMk _ ((AlgebraicGeometry.Scheme.Modules.pullbackId X).app M.obj))
     (fun {_ _} φ ↦ ObjectProperty.hom_ext _
-      ((Scheme.Modules.pullbackId X).hom.naturality φ.hom))
+      ((AlgebraicGeometry.Scheme.Modules.pullbackId X).hom.naturality φ.hom))
 
 /-- The component of `AlgebraicGeometry.Scheme.Vect.pullbackId` on underlying sheaves of
 modules is the component of `AlgebraicGeometry.Scheme.Modules.pullbackId`. -/
 @[simp]
-lemma pullbackId_hom_app_hom (M : X.Vect) :
-    ((pullbackId X).hom.app M).hom = (Scheme.Modules.pullbackId X).hom.app M.obj :=
+lemma pullbackId_hom_app_hom (M : (Vect X)) :
+    ((pullbackId X).hom.app M).hom = (AlgebraicGeometry.Scheme.Modules.pullbackId X).hom.app M.obj :=
   rfl
 
 /-- The component of the inverse of `AlgebraicGeometry.Scheme.Vect.pullbackId` on underlying
 sheaves of modules is the component of the inverse of
 `AlgebraicGeometry.Scheme.Modules.pullbackId`. -/
 @[simp]
-lemma pullbackId_inv_app_hom (M : X.Vect) :
-    ((pullbackId X).inv.app M).hom = (Scheme.Modules.pullbackId X).inv.app M.obj :=
+lemma pullbackId_inv_app_hom (M : (Vect X)) :
+    ((pullbackId X).inv.app M).hom = (AlgebraicGeometry.Scheme.Modules.pullbackId X).inv.app M.obj :=
   rfl
 
 /-- **Restriction of a vector bundle along a composite is the composite of the restrictions.**
@@ -113,23 +116,23 @@ then along `g : X ⟶ Y` is restricting along `g ≫ h`. -/
 noncomputable def pullbackComp (g : X ⟶ Y) (h : Y ⟶ Z) :
     pullback h ⋙ pullback g ≅ pullback (g ≫ h) :=
   NatIso.ofComponents
-    (fun M ↦ ObjectProperty.isoMk _ ((Scheme.Modules.pullbackComp g h).app M.obj))
+    (fun M ↦ ObjectProperty.isoMk _ ((AlgebraicGeometry.Scheme.Modules.pullbackComp g h).app M.obj))
     (fun {_ _} φ ↦ ObjectProperty.hom_ext _
-      ((Scheme.Modules.pullbackComp g h).hom.naturality φ.hom))
+      ((AlgebraicGeometry.Scheme.Modules.pullbackComp g h).hom.naturality φ.hom))
 
 /-- The component of `AlgebraicGeometry.Scheme.Vect.pullbackComp` on underlying sheaves of
 modules is the component of `AlgebraicGeometry.Scheme.Modules.pullbackComp`. -/
 @[simp]
-lemma pullbackComp_hom_app_hom (g : X ⟶ Y) (h : Y ⟶ Z) (M : Z.Vect) :
-    ((pullbackComp g h).hom.app M).hom = (Scheme.Modules.pullbackComp g h).hom.app M.obj :=
+lemma pullbackComp_hom_app_hom (g : X ⟶ Y) (h : Y ⟶ Z) (M : (Vect Z)) :
+    ((pullbackComp g h).hom.app M).hom = (AlgebraicGeometry.Scheme.Modules.pullbackComp g h).hom.app M.obj :=
   rfl
 
 /-- The component of the inverse of `AlgebraicGeometry.Scheme.Vect.pullbackComp` on underlying
 sheaves of modules is the component of the inverse of
 `AlgebraicGeometry.Scheme.Modules.pullbackComp`. -/
 @[simp]
-lemma pullbackComp_inv_app_hom (g : X ⟶ Y) (h : Y ⟶ Z) (M : Z.Vect) :
-    ((pullbackComp g h).inv.app M).hom = (Scheme.Modules.pullbackComp g h).inv.app M.obj :=
+lemma pullbackComp_inv_app_hom (g : X ⟶ Y) (h : Y ⟶ Z) (M : (Vect Z)) :
+    ((pullbackComp g h).inv.app M).hom = (AlgebraicGeometry.Scheme.Modules.pullbackComp g h).inv.app M.obj :=
   rfl
 
 /-- **Restrictions of vector bundles along equal morphisms agree.** This is
@@ -137,23 +140,23 @@ lemma pullbackComp_inv_app_hom (g : X ⟶ Y) (h : Y ⟶ Z) (M : Z.Vect) :
 finite locally free modules. -/
 noncomputable def pullbackCongr {g h : X ⟶ Y} (e : g = h) : pullback g ≅ pullback h :=
   NatIso.ofComponents
-    (fun M ↦ ObjectProperty.isoMk _ ((Scheme.Modules.pullbackCongr e).app M.obj))
+    (fun M ↦ ObjectProperty.isoMk _ ((AlgebraicGeometry.Scheme.Modules.pullbackCongr e).app M.obj))
     (fun {_ _} φ ↦ ObjectProperty.hom_ext _
-      ((Scheme.Modules.pullbackCongr e).hom.naturality φ.hom))
+      ((AlgebraicGeometry.Scheme.Modules.pullbackCongr e).hom.naturality φ.hom))
 
 /-- The component of `AlgebraicGeometry.Scheme.Vect.pullbackCongr` on underlying sheaves of
 modules is the component of `AlgebraicGeometry.Scheme.Modules.pullbackCongr`. -/
 @[simp]
-lemma pullbackCongr_hom_app_hom {g h : X ⟶ Y} (e : g = h) (M : Y.Vect) :
-    ((pullbackCongr e).hom.app M).hom = (Scheme.Modules.pullbackCongr e).hom.app M.obj :=
+lemma pullbackCongr_hom_app_hom {g h : X ⟶ Y} (e : g = h) (M : (Vect Y)) :
+    ((pullbackCongr e).hom.app M).hom = (AlgebraicGeometry.Scheme.Modules.pullbackCongr e).hom.app M.obj :=
   rfl
 
 /-- The component of the inverse of `AlgebraicGeometry.Scheme.Vect.pullbackCongr` on underlying
 sheaves of modules is the component of the inverse of
 `AlgebraicGeometry.Scheme.Modules.pullbackCongr`. -/
 @[simp]
-lemma pullbackCongr_inv_app_hom {g h : X ⟶ Y} (e : g = h) (M : Y.Vect) :
-    ((pullbackCongr e).inv.app M).hom = (Scheme.Modules.pullbackCongr e).inv.app M.obj :=
+lemma pullbackCongr_inv_app_hom {g h : X ⟶ Y} (e : g = h) (M : (Vect Y)) :
+    ((pullbackCongr e).inv.app M).hom = (AlgebraicGeometry.Scheme.Modules.pullbackCongr e).inv.app M.obj :=
   rfl
 
 end Scheme.Vect
@@ -163,7 +166,7 @@ end Scheme.Vect
 /-- **Frobenius pullback of vector bundles is restriction along the absolute Frobenius.** Both
 functors are the lift to finite locally free modules of pullback along
 `Stacks.Frobenius.absoluteFrobenius`, so the two spellings agree definitionally. -/
-lemma frobeniusPullback_eq_vectPullback (X : Scheme.{u}) (p : ℕ) [Fact p.Prime]
+lemma frobeniusPullback_eq_vectPullback (X : AlgebraicGeometry.Scheme.{u}) (p : ℕ) [Fact p.Prime]
     (hX : IsInCharacteristic X p) :
     frobeniusPullback X p hX = Scheme.Vect.pullback (absoluteFrobenius X p hX) :=
   rfl
@@ -172,7 +175,7 @@ lemma frobeniusPullback_eq_vectPullback (X : Scheme.{u}) (p : ℕ) [Fact p.Prime
 absolute Frobenius.** The case `N = 0` is restriction along the identity, and the inductive
 step is `AlgebraicGeometry.Scheme.Vect.pullbackComp` together with
 `AlgebraicGeometry.absoluteFrobeniusPow_succ_eq_comp`. -/
-noncomputable def frobeniusPullbackIterIso (X : Scheme.{u}) (p : ℕ) [Fact p.Prime]
+noncomputable def frobeniusPullbackIterIso (X : AlgebraicGeometry.Scheme.{u}) (p : ℕ) [Fact p.Prime]
     (hX : IsInCharacteristic X p) : ∀ N : ℕ,
     frobeniusPullbackIter X p hX N ≅ Scheme.Vect.pullback (absoluteFrobeniusPow X p hX N)
   | 0 =>
@@ -192,11 +195,11 @@ noncomputable def frobeniusPullbackIterIso (X : Scheme.{u}) (p : ℕ) [Fact p.Pr
 `MilnorPatching.OneGeneratorFrobenius.frobeniusPow_apply`. -/
 noncomputable def frobeniusPullbackIterSpecIso (A : Type u) [CommRing A] (p : ℕ) [Fact p.Prime]
     (hp : (p : A) = 0) (N : ℕ) :
-    frobeniusPullbackIter (Spec (CommRingCat.of A)) p
+    frobeniusPullbackIter (AlgebraicGeometry.Spec (CommRingCat.of A)) p
         (AlgebraicGeometry.isInCharacteristic_spec A p hp) N ≅
-      Scheme.Vect.pullback (Spec.map (CommRingCat.ofHom
+      Scheme.Vect.pullback (AlgebraicGeometry.Spec.map (CommRingCat.ofHom
         (MilnorPatching.OneGeneratorFrobenius.frobeniusPow A p hp N))) :=
-  frobeniusPullbackIterIso (Spec (CommRingCat.of A)) p (isInCharacteristic_spec A p hp) N ≪≫
+  frobeniusPullbackIterIso (AlgebraicGeometry.Spec (CommRingCat.of A)) p (isInCharacteristic_spec A p hp) N ≪≫
     Scheme.Vect.pullbackCongr (specMap_eq_absoluteFrobeniusPow
       (MilnorPatching.OneGeneratorFrobenius.frobeniusPow A p hp N) p N
       (isInCharacteristic_spec A p hp)
@@ -213,18 +216,18 @@ so restricting a vector bundle on `Spec A` along `Spec` of the quotient map and 
 noncomputable def betaVectIso (A : Type u) [CommRing A] (f : A) (J : Ideal A) (n : ℕ)
     (hann : ∀ x ∈ J, f ^ n * x = 0) (p : ℕ) [Fact p.Prime] (hp : (p : A) = 0)
     (N : ℕ) (hN : n + 1 ≤ p ^ N) :
-    Scheme.Vect.pullback (Spec.map (CommRingCat.ofHom
+    Scheme.Vect.pullback (AlgebraicGeometry.Spec.map (CommRingCat.ofHom
         (Ideal.Quotient.mk (J ⊓ Ideal.span {f})))) ⋙
-      Scheme.Vect.pullback (Spec.map (CommRingCat.ofHom
+      Scheme.Vect.pullback (AlgebraicGeometry.Spec.map (CommRingCat.ofHom
         (MilnorPatching.OneGeneratorFrobenius.betaHom hann p hp N hN))) ≅
-    Scheme.Vect.pullback (Spec.map (CommRingCat.ofHom
+    Scheme.Vect.pullback (AlgebraicGeometry.Spec.map (CommRingCat.ofHom
       (MilnorPatching.OneGeneratorFrobenius.frobeniusPow A p hp N))) :=
   Scheme.Vect.pullbackComp
-      (Spec.map (CommRingCat.ofHom
+      (AlgebraicGeometry.Spec.map (CommRingCat.ofHom
         (MilnorPatching.OneGeneratorFrobenius.betaHom hann p hp N hN)))
-      (Spec.map (CommRingCat.ofHom (Ideal.Quotient.mk (J ⊓ Ideal.span {f})))) ≪≫
+      (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (Ideal.Quotient.mk (J ⊓ Ideal.span {f})))) ≪≫
     Scheme.Vect.pullbackCongr (by
-      rw [← Spec.map_comp, ← CommRingCat.ofHom_comp,
+      rw [← AlgebraicGeometry.Spec.map_comp, ← CommRingCat.ofHom_comp,
         MilnorPatching.OneGeneratorFrobenius.betaHom_comp_mk])
 
 /-- **The other Frobenius factorisation of Stacks Example 0EVG, read on vector bundles.**
@@ -236,19 +239,20 @@ along `Spec` of that power map. The vanishing of `p` in the quotient is
 noncomputable def betaVectIso' (A : Type u) [CommRing A] (f : A) (J : Ideal A) (n : ℕ)
     (hann : ∀ x ∈ J, f ^ n * x = 0) (p : ℕ) [Fact p.Prime] (hp : (p : A) = 0)
     (N : ℕ) (hN : n + 1 ≤ p ^ N) :
-    Scheme.Vect.pullback (Spec.map (CommRingCat.ofHom
+    Scheme.Vect.pullback (AlgebraicGeometry.Spec.map (CommRingCat.ofHom
         (MilnorPatching.OneGeneratorFrobenius.betaHom hann p hp N hN))) ⋙
-      Scheme.Vect.pullback (Spec.map (CommRingCat.ofHom
+      Scheme.Vect.pullback (AlgebraicGeometry.Spec.map (CommRingCat.ofHom
         (Ideal.Quotient.mk (J ⊓ Ideal.span {f})))) ≅
-    Scheme.Vect.pullback (Spec.map (CommRingCat.ofHom
+    Scheme.Vect.pullback (AlgebraicGeometry.Spec.map (CommRingCat.ofHom
       (MilnorPatching.OneGeneratorFrobenius.frobeniusPow (A ⧸ (J ⊓ Ideal.span {f})) p
         (MilnorPatching.OneGeneratorFrobenius.natCast_quotient_eq_zero f J hp) N))) :=
   Scheme.Vect.pullbackComp
-      (Spec.map (CommRingCat.ofHom (Ideal.Quotient.mk (J ⊓ Ideal.span {f}))))
-      (Spec.map (CommRingCat.ofHom
+      (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (Ideal.Quotient.mk (J ⊓ Ideal.span {f}))))
+      (AlgebraicGeometry.Spec.map (CommRingCat.ofHom
         (MilnorPatching.OneGeneratorFrobenius.betaHom hann p hp N hN))) ≪≫
     Scheme.Vect.pullbackCongr (by
-      rw [← Spec.map_comp, ← CommRingCat.ofHom_comp,
+      rw [← AlgebraicGeometry.Spec.map_comp, ← CommRingCat.ofHom_comp,
         MilnorPatching.OneGeneratorFrobenius.mk_comp_betaHom])
 
 end AlgebraicGeometry
+end Stacks

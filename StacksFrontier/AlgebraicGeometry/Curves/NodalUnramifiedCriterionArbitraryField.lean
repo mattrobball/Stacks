@@ -38,13 +38,13 @@ and only if it is a local complete intersection over `κ(s)` and the closed subs
 its relative singular ideal is unramified over `κ(s)`. -/
 theorem hasAtWorstNodalSingularities_fiber_iff {X S : Scheme.{u}} (f : X ⟶ S)
     [LocallyOfFinitePresentation f] :
-    ∀ s : S, Nonempty (f.fiber s) → Equidimensional (f.fiber s) →
+    ∀ s : S, Nonempty (f.fiber s) → TopologicalSpace.Equidimensional (f.fiber s) →
       topologicalKrullDim (f.fiber s) = (1 : WithBot ℕ∞) →
       letI : (f.fiber s).Over (Spec (.of (S.residueField s))) :=
         ⟨f.fiberToSpecResidueField s⟩
       (HasAtWorstNodalSingularities (S.residueField s) (f.fiber s) ↔
-        IsLocalCompleteIntersectionOverField (f.fiberToSpecResidueField s) ∧
-          Unramified ((relativeSingularIdeal (f.fiberToSpecResidueField s)).subschemeι ≫
+        AlgebraicGeometry.IsLocalCompleteIntersectionOverField (f.fiberToSpecResidueField s) ∧
+          AlgebraicGeometry.Unramified ((AlgebraicGeometry.relativeSingularIdeal (f.fiberToSpecResidueField s)).subschemeι ≫
             f.fiberToSpecResidueField s)) := by
   have : LocallyOfFiniteType f := inferInstance
   intro s _ hequi hdim

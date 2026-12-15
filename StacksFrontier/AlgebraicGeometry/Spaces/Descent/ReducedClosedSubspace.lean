@@ -75,17 +75,19 @@ place where the subspace is not treated as an abstract presheaf.
 * [Stacks Project, Tag 03E8](https://stacks.math.columbia.edu/tag/03E8)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite TopologicalSpace
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite _root_.TopologicalSpace
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] pointTopology
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-! ### The diagonal of a subfunctor -/
 
@@ -102,7 +104,7 @@ theorem relativelyRepresentable_diag_subfunctor {F : (BigFppfOver B S hS)ᵒᵖ 
   intro b k
   obtain ⟨c, snd, fst, hsq⟩ :=
     Functor.relativelyRepresentable.of_diag hF (g ≫ W.ι) (k ≫ W.ι)
-  exact ⟨c, snd, fst, IsPullback.of_comp_mono' W.ι hsq⟩
+  exact ⟨c, snd, fst, CategoryTheory.IsPullback.of_comp_mono' W.ι hsq⟩
 
 /-! ### Factoring a reduced object of the site through the reduced induced closed subscheme -/
 
@@ -116,7 +118,7 @@ is the part of the chart lying over `T`, and the hypothesis says exactly that th
 morphism lies in it. -/
 theorem mem_subschemePoints_atlasReducedSubscheme_of_isReduced (φ : yoneda.obj U ⟶ X)
     (T : Set (points B S hS X)) (hT : IsClosed T) {V : BigFppfOver B S hS}
-    (hV : IsReduced ((BigFppfOver.toScheme B S hS).obj V)) (α : V ⟶ U)
+    (hV : AlgebraicGeometry.IsReduced ((BigFppfOver.toScheme B S hS).obj V)) (α : V ⟶ U)
     (hα : Set.range (pointsMap B S hS (yoneda.obj V) (yoneda.map α ≫ φ)) ⊆ T) :
     α ∈ (subschemePoints B S hS (atlasReducedSubscheme B S hS φ T hT)).obj (op V) := by
   have := hV
@@ -147,10 +149,10 @@ atlas is the presentation of the reduced induced closed subscheme supplied by
 subspace is a subfunctor of `X`. -/
 theorem isAlgebraicSpace_reducedClosedSubspaceOfChart
     (hs : (MorphismProperty.presheaf (MorphismProperty.inverseImage
-      (@Surjective.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.Surjective.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS))) φ)
     (he : (MorphismProperty.presheaf (MorphismProperty.inverseImage
-      (@_root_.AlgebraicGeometry.Etale.{u} : MorphismProperty Scheme.{u})
+      (@_root_.AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS))) φ)
     (hX : IsAlgebraicSpace B S hS X) (T : Set (points B S hS X)) (hT : IsClosed T) :
     IsAlgebraicSpace B S hS (reducedClosedSubspaceOfChart B S hS φ T hT).toFunctor where
@@ -184,14 +186,14 @@ Stacks 0356, hence through the subspace. The factorization is then descended to 
 the sheaf condition of the subspace, the chart of the source being surjective étale. -/
 theorem exists_lift_reducedClosedSubspaceOfChart_iff_pointsMap_range_subset
     (hs : (MorphismProperty.presheaf (MorphismProperty.inverseImage
-      (@Surjective.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.Surjective.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS))) φ)
     (he : (MorphismProperty.presheaf (MorphismProperty.inverseImage
-      (@_root_.AlgebraicGeometry.Etale.{u} : MorphismProperty Scheme.{u})
+      (@_root_.AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS))) φ)
     (hX : IsAlgebraicSpace B S hS X) (T : Set (points B S hS X)) (hT : IsClosed T)
     {Y : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (hY : IsAlgebraicSpace B S hS Y)
-    (hred : HasEtaleLocalProperty B S hS Y (fun Z : Scheme.{u} => IsReduced Z))
+    (hred : HasEtaleLocalProperty B S hS Y (fun Z : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsReduced Z))
     (f : Y ⟶ X) :
     (∃ g : Y ⟶ (reducedClosedSubspaceOfChart B S hS φ T hT).toFunctor,
         g ≫ (reducedClosedSubspaceOfChart B S hS φ T hT).ι = f) ↔
@@ -206,8 +208,8 @@ theorem exists_lift_reducedClosedSubspaceOfChart_iff_pointsMap_range_subset
   -- A surjective étale chart of the source, lifted along `f` to the chart of the target.
   obtain ⟨V, p, α, hpα, hpSurj, hpEtale⟩ :=
     exists_surjective_etale_presentation_lift B S hS hY hX f U φ hs he
-  have hVred : IsReduced ((BigFppfOver.toScheme B S hS).obj V) :=
-    (exists_atlas_iff_forall_etale B S hS Y (fun Z : Scheme.{u} => IsReduced Z) hY).1 hred
+  have hVred : AlgebraicGeometry.IsReduced ((BigFppfOver.toScheme B S hS).obj V) :=
+    (exists_atlas_iff_forall_etale B S hS Y (fun Z : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsReduced Z) hY).1 hred
       V p hpEtale
   -- The chart of the source factors through the subspace.
   have hchartPoints :
@@ -217,7 +219,7 @@ theorem exists_lift_reducedClosedSubspaceOfChart_iff_pointsMap_range_subset
     rw [congrFun (pointsMap_comp B S hS (yoneda.obj V) p f) z]
     exact hf ⟨_, rfl⟩
   obtain ⟨g₀, hg₀⟩ : ∃ g₀ : yoneda.obj V ⟶ Zs.toFunctor, g₀ ≫ Zs.ι = p ≫ f := by
-    rw [← Subfunctor.mem_obj_iff_exists, hpα, yonedaEquiv_yoneda_map_comp]
+    rw [← CategoryTheory.Subfunctor.mem_obj_iff_exists, hpα, yonedaEquiv_yoneda_map_comp]
     have hmem := mem_subschemePoints_atlasReducedSubscheme_of_isReduced B S hS φ T hT hVred
       α hchartPoints
     rwa [← preimage_invariantSubspace B S hS hs (atlasReducedSubscheme B S hS φ T hT)
@@ -233,7 +235,7 @@ theorem exists_lift_reducedClosedSubspaceOfChart_iff_pointsMap_range_subset
         (hpSurj.rep.fst yA ≫ g₀) ≫ Zs.ι := by
       rw [← reassoc_of% hpSurj.rep.w yA, Category.assoc, hg₀]
     rw [← yonedaEquiv_comp, yonedaEquiv_naturality, hkey]
-    exact (Subfunctor.mem_obj_iff_exists Zs _).2 ⟨_, rfl⟩
+    exact (CategoryTheory.Subfunctor.mem_obj_iff_exists Zs _).2 ⟨_, rfl⟩
   exact ⟨Subfunctor.lift f hle, Subfunctor.lift_ι _ _⟩
 
 /-- **Stacks 03JJ at the reduced closed subspace**, with no descent hypothesis. A morphism from
@@ -243,7 +245,7 @@ theorem exists_lift_reducedClosedSubspace_iff_pointsMap_range_subset
     (X : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u) (hX : IsAlgebraicSpace B S hS X)
     (T : Set (points B S hS X)) (hT : IsClosed T)
     {Y : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (hY : IsAlgebraicSpace B S hS Y)
-    (hred : HasEtaleLocalProperty B S hS Y (fun Z : Scheme.{u} => IsReduced Z))
+    (hred : HasEtaleLocalProperty B S hS Y (fun Z : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsReduced Z))
     (f : Y ⟶ X) :
     (∃ g : Y ⟶ (reducedClosedSubspace B S hS X hX T hT).toFunctor,
         g ≫ (reducedClosedSubspace B S hS X hX T hT).ι = f) ↔
@@ -255,3 +257,4 @@ theorem exists_lift_reducedClosedSubspace_iff_pointsMap_range_subset
 end AlgebraicGeometry.Space
 
 end
+end Stacks

@@ -17,15 +17,17 @@ pullback, along the projection `q⁻¹(T) ⟶ T`, of a quasi-coherent module on 
 `T`.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 namespace CoherentSituation
 
@@ -59,7 +61,7 @@ abbrev squareZeroConormalModule {T T' : BigFppfOver B S hS} (i : T ⟶ T')
 quasi-coherent. -/
 theorem isQuasicoherentOnSite_squareZeroConormalModule {T T' : BigFppfOver B S hS} (i : T ⟶ T')
     (hi : IsSquareZeroClosedImmersion B S hS i) :
-    (squareZeroConormalModule i hi).IsQuasicoherentOnSite :=
+    (SheafOfModules.IsQuasicoherentOnSite (squareZeroConormalModule i hi)) :=
   isQuasicoherentOnSite_modulePullback_of_isQuasicoherentOnSite B S hS _ _
     (isQuasicoherentOnSite_conormalModule B S hS _ _)
 
@@ -82,3 +84,4 @@ def modulePullbackConormalIsoSquareZeroPreimageProjection {T T' : BigFppfOver B 
 end AlgebraicGeometry.Space
 
 end
+end Stacks

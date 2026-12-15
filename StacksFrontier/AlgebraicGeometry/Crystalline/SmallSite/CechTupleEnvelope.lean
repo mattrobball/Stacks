@@ -103,6 +103,7 @@ being different — the remark's transition `T(α)_e ⟶ T(α ∘ φ)_e` lies ov
 * [Stacks Project, Tag 07L4](https://stacks.math.columbia.edu/tag/07L4)
 -/
 
+namespace Stacks
 attribute [local instance high]
   CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
   CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
@@ -112,7 +113,7 @@ attribute [local instance high]
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits AlgebraicGeometry Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.AlgebraicGeometry Opposite
 
 universe u
 
@@ -143,7 +144,7 @@ def interSituation [Scheme.IsSeparated S.X] (c : CechCovering S Λ) {n : ℕ}
   algebraC := (baseToSections S (c.inter α)).toAlgebra
   ideal_map_eq_bot := by
     refine Ideal.map_eq_bot_iff_le_ker _ |>.mpr fun s hs ↦ ?_
-    change sectionsRestrict (le_top : c.inter α ≤ ⊤) (baseSectionsToSections S s) = 0
+    change AlgebraicGeometry.sectionsRestrict (le_top : c.inter α ≤ ⊤) (baseSectionsToSections S s) = 0
     rw [baseSectionsToSections_eq_zero_of_mem S s hs, map_zero]
   prime_nilpotent := by
     have h := isNilpotent_prime_sections_of_isAffineOpen S (c.inter α) (c.isAffineOpen_inter α)
@@ -402,3 +403,4 @@ end Envelope
 end Crystalline.GlobalCrystallineSituation.SmallSite
 
 end
+end Stacks

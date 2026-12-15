@@ -53,7 +53,7 @@ universe u m w w'
 
 namespace Stacks.Adequate
 
-variable {τ : CoveringTopology} {A : CommRingCat.{u}} (B : BigSite τ (Spec A))
+variable {τ : AlgebraicGeometry.CoveringTopology} {A : CommRingCat.{u}} (B : BigSite τ (Spec A))
   [HasSheafify B.topology AddCommGrpCat.{m}]
   [B.topology.WEqualsLocallyBijective AddCommGrpCat.{m}]
   [(adequate.{u, m} B).ContainsZero] [(adequate.{u, m} B).IsClosedUnderKernels]
@@ -66,7 +66,7 @@ variable {τ : CoveringTopology} {A : CommRingCat.{u}} (B : BigSite τ (Spec A))
   (Ψ : DerivedCategory.Plus (SheafOfModules.{m} B.structureSheaf) ⥤
     DerivedCategory.Plus (adequate.{u, m} B).FullSubcategory)
   [Ψ.CommShift ℤ] [Ψ.IsTriangulated]
-  (adj : (adequate.{u, m} B).ι.mapDerivedCategoryPlus ⊣ Ψ) [adj.CommShift ℤ]
+  (adj : (CategoryTheory.Functor.mapDerivedCategoryPlus (adequate.{u, m} B).ι) ⊣ Ψ) [adj.CommShift ℤ]
   (hΨ : ∀ (L : DerivedCategory.Plus (SheafOfModules.{m} B.structureSheaf)) (n : ℤ),
     L.IsGE n → (Ψ.obj L).IsGE n)
   (hunit : ∀ F : (adequate.{u, m} B).FullSubcategory,

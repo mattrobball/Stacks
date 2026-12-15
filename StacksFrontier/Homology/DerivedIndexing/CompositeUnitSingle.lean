@@ -108,8 +108,8 @@ omit [HasDerivedCategory C] [HasDerivedCategory D] [EnoughInjectives C] [EnoughI
 /-- **The comparison `((Q ∘ P)ℱ)[0] ⟶ (Q ∘ P)(ℱ[0])` in `D⁺`** is the comparison for `Q` at `Pℱ`
 followed by the class of `Q` of the comparison for `P` at `ℱ`. -/
 public theorem mapSingleFunctorCompQhIso_inv_app_comp (G : C) :
-    (Functor.mapSingleFunctorCompQhIso (P ⋙ Q)).inv.app G =
-      (Functor.mapSingleFunctorCompQhIso Q).inv.app (P.obj G) ≫
+    (CategoryTheory.Functor.mapSingleFunctorCompQhIso (P ⋙ Q)).inv.app G =
+      (CategoryTheory.Functor.mapSingleFunctorCompQhIso Q).inv.app (P.obj G) ≫
         DerivedCategory.Plus.Qh.map (Q.mapHomotopyCategoryPlus.map
           ((HomotopyCategory.Plus.quotient D).map ((mapSinglePlus P 0).app G))) := by
   refine (mapSingleFunctorCompQhIso_inv_app_eq (P ⋙ Q) G).trans ?_
@@ -129,14 +129,14 @@ public theorem rightDerivedPlusUnitSingle_comp_compTrans (G : C) :
         (rightDerivedPlusCompTrans P Q).app ((DerivedCategory.Plus.singleFunctor C 0).obj G) =
       (rightDerivedPlusUnitSingle Q).app (P.obj G) ≫
         Q.rightDerivedFunctorPlus.map ((rightDerivedPlusUnitSingle P).app G) := by
-  have hm : (Functor.singleFunctorPlusIsoCompQh (A := D) 0).inv.app (P.obj G) ≫
-      (Functor.mapSingleFunctorCompQhIso P).inv.app G =
+  have hm : (CategoryTheory.Functor.singleFunctorPlusIsoCompQh (A := D) 0).inv.app (P.obj G) ≫
+      (CategoryTheory.Functor.mapSingleFunctorCompQhIso P).inv.app G =
         DerivedCategory.Plus.Qh.map
           ((HomotopyCategory.Plus.quotient D).map ((mapSinglePlus P 0).app G)) :=
     (congrArg (_ ≫ ·) (mapSingleFunctorCompQhIso_inv_app_eq P G)).trans
       (Iso.inv_hom_id_app_assoc _ _ _)
   have hnat := (rightDerivedPlusCompTrans P Q).naturality
-    ((Functor.singleFunctorPlusIsoCompQh (A := C) 0).inv.app G)
+    ((CategoryTheory.Functor.singleFunctorPlusIsoCompQh (A := C) 0).inv.app G)
   have hfac :
       (P ⋙ Q).rightDerivedFunctorPlusUnith.app ((HomotopyCategory.Plus.singleFunctor C 0).obj G) ≫
       (rightDerivedPlusCompTrans P Q).app
@@ -173,7 +173,7 @@ omit [HasDerivedCategory C] [HasDerivedCategory D] [EnoughInjectives C] [EnoughI
 public theorem quotient_map_mapSinglePlus_natTrans {F₁ F₂ : C ⥤ D} [F₁.Additive] [F₂.Additive]
     (τ : F₁ ⟶ F₂) (G : C) :
     (HomotopyCategory.Plus.quotient D).map ((mapSinglePlus F₁ 0).app G) ≫
-        (Functor.mapHomotopyCategoryPlusNatTrans τ).app
+        (CategoryTheory.Functor.mapHomotopyCategoryPlusNatTrans τ).app
           ((HomotopyCategory.Plus.singleFunctor C 0).obj G) =
       (HomotopyCategory.Plus.singleFunctor D 0).map (τ.app G) ≫
         (HomotopyCategory.Plus.quotient D).map ((mapSinglePlus F₂ 0).app G) := by
@@ -203,15 +203,15 @@ public theorem rightDerivedPlusUnitSingle_comp_natTrans {F₁ F₂ : C ⥤ D} [F
       (DerivedCategory.Plus.singleFunctor D 0).map (τ.app G) ≫
         (rightDerivedPlusUnitSingle F₂).app G := by
   have hnat := (rightDerivedFunctorPlusNatTrans τ).naturality
-    ((Functor.singleFunctorPlusIsoCompQh (A := C) 0).inv.app G)
+    ((CategoryTheory.Functor.singleFunctorPlusIsoCompQh (A := C) 0).inv.app G)
   have hfac := rightDerivedFunctorPlusNatTrans_app τ
     ((HomotopyCategory.Plus.singleFunctor C 0).obj G)
-  have hs := (Functor.singleFunctorPlusIsoCompQh (A := D) 0).hom.naturality (τ.app G)
-  have hm : (Functor.mapSingleFunctorCompQhIso F₁).inv.app G ≫
-      DerivedCategory.Plus.Qh.map ((Functor.mapHomotopyCategoryPlusNatTrans τ).app
+  have hs := (CategoryTheory.Functor.singleFunctorPlusIsoCompQh (A := D) 0).hom.naturality (τ.app G)
+  have hm : (CategoryTheory.Functor.mapSingleFunctorCompQhIso F₁).inv.app G ≫
+      DerivedCategory.Plus.Qh.map ((CategoryTheory.Functor.mapHomotopyCategoryPlusNatTrans τ).app
         ((HomotopyCategory.Plus.singleFunctor C 0).obj G)) =
       (DerivedCategory.Plus.singleFunctor D 0).map (τ.app G) ≫
-        (Functor.mapSingleFunctorCompQhIso F₂).inv.app G := by
+        (CategoryTheory.Functor.mapSingleFunctorCompQhIso F₂).inv.app G := by
     refine (congrArg (· ≫ _) (mapSingleFunctorCompQhIso_inv_app_eq F₁ G)).trans ?_
     refine Eq.trans ?_ (congrArg (_ ≫ ·) (mapSingleFunctorCompQhIso_inv_app_eq F₂ G)).symm
     refine (Category.assoc _ _ _).trans ?_

@@ -31,13 +31,15 @@ pair.
 * [Stacks Project, Tag 07SU](https://stacks.math.columbia.edu/tag/07SU)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] AlgebraicGeometry.hasPullbacks_bigFppfOver
   AlgebraicGeometry.preservesPullbacks_bigFppfOverToScheme
@@ -65,7 +67,7 @@ theorem isPullback_of_kernelPair_of_isPullback {C : Type*} [Category* C] {V V' F
     · rw [hs.lift_fst, hR.lift_snd, Category.assoc, ht, ← Category.assoc, hm₂]
     · rw [hs.lift_snd]; exact hm₁
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 section BaseChange
 
@@ -76,7 +78,7 @@ variable {J : Type u} [Category.{u} J] (F : J ⥤ BigFppfOver B S hS) (j₀ : J)
 system `F` in a category with fibre products, indexed by the slice over `j₀`. -/
 noncomputable abbrev overStageBaseChange {C : Type*} [Category* C] [HasPullbacks C] {J : Type*}
     [Category* J] (F : J ⥤ C) (j₀ : J) {U₀ : C} (a₀ : U₀ ⟶ F.obj j₀) : Over j₀ ⥤ C where
-  obj j := pullback (F.map j.hom) a₀
+  obj j := Limits.pullback (F.map j.hom) a₀
   map {j k} e := pullback.lift (pullback.fst _ _ ≫ F.map e.left) (pullback.snd _ _) (by
     rw [Category.assoc, ← F.map_comp, Over.w e, pullback.condition])
   map_id j := by apply pullback.hom_ext <;> simp
@@ -299,9 +301,9 @@ private theorem comp_lift_eq_lift_comp_map {C : Type*} [Category* C] [HasPullbac
     (h₁ : x ≫ a = b ≫ s) (h₂ : c ≫ f = x ≫ m) :
     x ≫ pullback.lift a m ha = pullback.lift b c hb ≫ pullback.map r k v p s f s₀ e₁ e₂ := by
   apply pullback.hom_ext
-  · rw [Category.assoc, Category.assoc, pullback.lift_fst, pullback.map_fst,
+  · rw [Category.assoc, Category.assoc, pullback.lift_fst, CategoryTheory.Limits.pullback.map_fst,
       pullback.lift_fst_assoc, h₁]
-  · rw [Category.assoc, Category.assoc, pullback.lift_snd, pullback.map_snd,
+  · rw [Category.assoc, Category.assoc, pullback.lift_snd, CategoryTheory.Limits.pullback.map_snd,
       pullback.lift_snd_assoc, h₂]
 
 /-- The kernel pair of a base change of the atlas is the base change of the kernel pair, along
@@ -388,7 +390,7 @@ theorem tgtLim_π (j : Over j₀) :
 
 section Properties
 
-variable {P' : MorphismProperty Scheme.{u}} [P'.IsStableUnderBaseChange]
+variable {P' : MorphismProperty AlgebraicGeometry.Scheme.{u}} [P'.IsStableUnderBaseChange]
 
 /-- If a property stable under base change holds for `E.p`, it holds for the projection of the
 atlas of each base change to the atlas of the system. -/
@@ -420,7 +422,7 @@ theorem compactSpace_atlasSystem (j : Over j₀) :
   have := E.baseChange_atlasSystem_fst E.quasiCompact_p j
   have := compactSpace_of_isQuasiCompactSpace_yoneda_obj B S hS
     (P.isQuasiCompactSpace_atlas j.left)
-  exact QuasiCompact.compactSpace_of_compactSpace
+  exact AlgebraicGeometry.QuasiCompact.compactSpace_of_compactSpace
     ((BigFppfOver.toScheme B S hS).map (pullback.fst (P.atlas.map j.hom) E.p))
 
 /-- The atlas of each base change is quasi-separated. -/
@@ -428,7 +430,7 @@ theorem quasiSeparatedSpace_atlasSystem (j : Over j₀) :
     QuasiSeparatedSpace ((BigFppfOver.toScheme B S hS).obj (E.atlasSystem.obj j)) := by
   have := E.baseChange_atlasSystem_fst E.quasiSeparated_p j
   have := P.quasiSeparatedSpace_atlas j.left
-  exact quasiSeparatedSpace_of_quasiSeparated
+  exact AlgebraicGeometry.quasiSeparatedSpace_of_quasiSeparated
     ((BigFppfOver.toScheme B S hS).map (pullback.fst (P.atlas.map j.hom) E.p))
 
 /-- The kernel pair of the atlas of each base change is quasi-compact. -/
@@ -437,7 +439,7 @@ theorem compactSpace_relationSystem (j : Over j₀) :
   have := E.baseChange_relationSystem_fst E.quasiCompact_p j
   have := compactSpace_of_isQuasiCompactSpace_yoneda_obj B S hS
     (P.isQuasiCompactSpace_relation j.left)
-  exact QuasiCompact.compactSpace_of_compactSpace
+  exact AlgebraicGeometry.QuasiCompact.compactSpace_of_compactSpace
     ((BigFppfOver.toScheme B S hS).map (pullback.fst (P.relation.map j.hom) E.k))
 
 /-- The kernel pair of the atlas of each base change is quasi-separated. -/
@@ -445,7 +447,7 @@ theorem quasiSeparatedSpace_relationSystem (j : Over j₀) :
     QuasiSeparatedSpace ((BigFppfOver.toScheme B S hS).obj (E.relationSystem.obj j)) := by
   have := E.baseChange_relationSystem_fst E.quasiSeparated_p j
   have := P.quasiSeparatedSpace_relation j.left
-  exact quasiSeparatedSpace_of_quasiSeparated
+  exact AlgebraicGeometry.quasiSeparatedSpace_of_quasiSeparated
     ((BigFppfOver.toScheme B S hS).map (pullback.fst (P.relation.map j.hom) E.k))
 
 /-- The transition morphisms of the atlases of the base changes are affine. -/
@@ -466,9 +468,9 @@ theorem isAffineHom_relationSystem_map {i j : Over j₀} (e : i ⟶ j) :
 
 variable [IsCofiltered J] (hD : ∀ j, IsAlgebraicSpace B S hS (D.obj j))
   (hW : IsAlgebraicSpace B S hS W) (hg : IsPullback g (yoneda.map w') w P.limitAtlas)
-  (hg_surj : (MorphismProperty.inverseImage (@Surjective.{u} : MorphismProperty Scheme.{u})
+  (hg_surj : (MorphismProperty.inverseImage (@AlgebraicGeometry.Surjective.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
     (BigFppfOver.toScheme B S hS)).presheaf g)
-  (hg_et : (MorphismProperty.inverseImage (@Etale.{u} : MorphismProperty Scheme.{u})
+  (hg_et : (MorphismProperty.inverseImage (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
     (BigFppfOver.toScheme B S hS)).presheaf g)
 
 /-- The cone with vertex `W` over the base changes of a stage model. -/
@@ -608,3 +610,4 @@ end LimitPresentation
 end AlgebraicGeometry.Space
 
 end
+end Stacks

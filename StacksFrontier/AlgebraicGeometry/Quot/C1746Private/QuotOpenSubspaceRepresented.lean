@@ -35,15 +35,17 @@ of the proper `Quot^P_{𝒢/X'/B}`.
 * [Stacks Project, Tag 0DPD](https://stacks.math.columbia.edu/tag/0DPD)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space.QuotOpenSubspaceSituation
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
   (D : QuotOpenSubspaceSituation B S hS) (M : Modules.{u, u} B S hS D.Y.obj D.Y.property)
   [hM : Stacks.SheafOfModules.IsInvertible (structurePresheaf B S hS D.Y.obj)
     ((Stacks.SheafOfModules.Tensor.ringSheaf
@@ -194,3 +196,4 @@ theorem exists_isOpenImmersion_represented_hilbertPolynomialQuot
 end AlgebraicGeometry.Space.QuotOpenSubspaceSituation
 
 end
+end Stacks

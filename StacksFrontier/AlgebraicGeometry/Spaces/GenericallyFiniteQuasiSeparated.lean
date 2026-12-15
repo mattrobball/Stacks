@@ -101,17 +101,19 @@ out of (3) take these as explicit data; the converse concludes their existence.
 * [Stacks Project, Tag 073B](https://stacks.math.columbia.edu/tag/073B)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] pointTopology
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {X Y : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
 
 /-- Pullbacks of presheaves on the big fppf site over `S` (instance search times out
@@ -286,20 +288,20 @@ private theorem fieldFiber_nonempty_implies_setFiber_nonempty
     {X Y : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
     (f : X ⟶ Y) (p : FieldValuedPoint B S hS Y) :
     (Set.univ : Set (points B S hS
-      (pullback f (yonedaEquiv.symm p.value)))).Nonempty →
+      (Limits.pullback f (yonedaEquiv.symm p.value)))).Nonempty →
     (setFibre B S hS f p).Nonempty := by
   intro h
   obtain ⟨w⟩ := h
   obtain ⟨r, rfl⟩ := Quot.exists_rep w
   let α := yonedaEquiv.symm p.value
   let q := FieldValuedPoint.map B S hS _ (pullback.snd f α) r
-  let x := pointsMap B S hS (pullback f α) (pullback.fst f α) r.class
+  let x := pointsMap B S hS (Limits.pullback f α) (pullback.fst f α) r.class
   have hq : pointsMap B S hS (yoneda.obj (p.siteObject B S hS Y)) α q.class = p.class :=
     pointsMap_yoneda_eq_class B S hS p q
   have hcomp : pointsMap B S hS X f x =
       pointsMap B S hS (yoneda.obj (p.siteObject B S hS Y)) α
-        (pointsMap B S hS (pullback f α) (pullback.snd f α) r.class) := by
-    have hh := congrArg (fun k => pointsMap B S hS (pullback f α) k r.class)
+        (pointsMap B S hS (Limits.pullback f α) (pullback.snd f α) r.class) := by
+    have hh := congrArg (fun k => pointsMap B S hS (Limits.pullback f α) k r.class)
       pullback.condition
     simpa [x, pointsMap_comp,
       FieldValuedPoint.siteObject] using hh
@@ -349,11 +351,11 @@ public theorem exists_quasiCompact_openSubspace_covering_finite
       have hopen : IsOpenImmersion B S hS U.ι := hU.2
       change (MorphismProperty.presheaf
         (MorphismProperty.inverseImage
-          (@AlgebraicGeometry.IsOpenImmersion.{u} : MorphismProperty Scheme.{u})
+          (@AlgebraicGeometry.IsOpenImmersion.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
           (BigFppfOver.toScheme B S hS))) U.ι at hopen
       change (MorphismProperty.presheaf
         (MorphismProperty.inverseImage
-          (@AlgebraicGeometry.IsImmersion.{u} : MorphismProperty Scheme.{u})
+          (@AlgebraicGeometry.IsImmersion.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
           (BigFppfOver.toScheme B S hS))) U.ι
       refine ⟨hopen.1, ?_⟩
       intro A' B' g fst snd hpull
@@ -393,27 +395,27 @@ public theorem locallyOfFiniteType_of_openImmersion
   let T := BigFppfOver.toScheme B S hS
   have hle :
       (MorphismProperty.inverseImage
-        (@AlgebraicGeometry.IsOpenImmersion.{u} : MorphismProperty Scheme.{u}) T) ≤
+        (@AlgebraicGeometry.IsOpenImmersion.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}) T) ≤
       (MorphismProperty.inverseImage
-        (@LocallyOfFiniteType.{u} : MorphismProperty Scheme.{u}) T) := by
+        (@AlgebraicGeometry.LocallyOfFiniteType.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}) T) := by
     intro A' B' f hf
     change AlgebraicGeometry.IsOpenImmersion (T.map f) at hf
     let : AlgebraicGeometry.IsOpenImmersion (T.map f) := hf
-    change LocallyOfFiniteType (T.map f)
+    change AlgebraicGeometry.LocallyOfFiniteType (T.map f)
     infer_instance
   have hi' :
       ((MorphismProperty.inverseImage
-        (@AlgebraicGeometry.IsOpenImmersion.{u} : MorphismProperty Scheme.{u}) T).relative
+        (@AlgebraicGeometry.IsOpenImmersion.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}) T).relative
         yoneda) i := hi
   have hrel := MorphismProperty.relative_monotone (F := yoneda) hle i hi'
   let : MorphismProperty.IsLocalAtTarget
-      (@LocallyOfFiniteType.{u} : MorphismProperty Scheme.{u}) Scheme.fpqcPrecoverage :=
+      (@AlgebraicGeometry.LocallyOfFiniteType.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}) AlgebraicGeometry.Scheme.fpqcPrecoverage :=
     Stacks.Descent.locallyOfFiniteType_isLocalAtTarget_fpqc
   let : MorphismProperty.IsLocalAtTarget
-      (@LocallyOfFiniteType.{u} : MorphismProperty Scheme.{u}) Scheme.fppfPrecoverage :=
-    MorphismProperty.IsLocalAtTarget.of_le Scheme.fppfPrecoverage_le_fpqcPrecoverage
+      (@AlgebraicGeometry.LocallyOfFiniteType.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}) AlgebraicGeometry.Scheme.fppfPrecoverage :=
+    MorphismProperty.IsLocalAtTarget.of_le AlgebraicGeometry.Scheme.fppfPrecoverage_le_fpqcPrecoverage
   exact (holdsOnEveryEtaleChart_iff_relative B S hS
-    (@LocallyOfFiniteType.{u} : MorphismProperty Scheme.{u})
+    (@AlgebraicGeometry.LocallyOfFiniteType.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
     LocallyOfFiniteType.isEtaleLocalOnSourceAndTarget
     hF hG i hrel.1).2 hrel
 
@@ -497,13 +499,13 @@ theorem exists_isOpenSubspace_isFinite_openRestriction_of_finite_setFibre
     hfinite.preimage (pointsMap_injective_of_mono B S hS U₀.ι).injOn |>.subset fun x hx => by
       simpa only [F₀, F, Set.mem_ofPred_eq, Set.mem_preimage, hf₀pt] using hx
   have hfield₀ : Set.Finite (Set.univ : Set (points B S hS
-      (pullback f₀ (yonedaEquiv.symm p.value)))) :=
+      (Limits.pullback f₀ (yonedaEquiv.symm p.value)))) :=
     (finite_setFibre_iff_finite_fieldFibre_of_isAbsolutelyQuasiSeparated B S hS hU₀alg hY f₀
       hf₀qs hf₀lft hYqs y hy p hp).mp hfinite₀
   obtain ⟨V, hV, hyV, hVfinite⟩ :=
     (exists_isOpenSubspace_isFinite_pullback_snd_of_finite_fieldFiber B S hS hU₀alg hY f₀
       hf₀qs hf₀type y p hp hy) hfield₀
-  let P := pullback f₀ V.ι
+  let P := Limits.pullback f₀ V.ι
   let hP : IsAlgebraicSpace B S hS P :=
     isAlgebraicSpace_pullback B S hS f₀ V.ι hU₀alg hV.1 hY
   let p₀ := pullback.fst f₀ V.ι
@@ -511,7 +513,7 @@ theorem exists_isOpenSubspace_isFinite_openRestriction_of_finite_setFibre
   let e := p₀ ≫ U₀.ι
   let Popen : MorphismProperty (BigFppfOver B S hS) :=
     MorphismProperty.inverseImage
-      (@AlgebraicGeometry.IsOpenImmersion.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.IsOpenImmersion.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)
   let : Popen.presheaf.IsStableUnderBaseChange :=
     MorphismProperty.relative_isStableUnderBaseChange Popen
@@ -608,3 +610,4 @@ end FiniteRestriction
 end AlgebraicGeometry.Space
 
 end
+end Stacks

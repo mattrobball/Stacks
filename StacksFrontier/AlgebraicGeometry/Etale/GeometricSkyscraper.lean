@@ -39,15 +39,17 @@ the étale development can speak of skyscrapers without unfolding the point.
 * [Stacks Project, Tag 03PU](https://stacks.math.columbia.edu/tag/03PU)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory CategoryTheory.Limits Opposite
 
 universe u v w
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigEtaleSite.{u}) (S : Scheme.{u}) (hS : B.Contains S) (s : GeometricPoint S)
+variable (B : BigEtaleSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S) (s : GeometricPoint S)
   (A : Type v) [Category.{w} A] [HasProducts.{u} A]
 
 /-- The skyscraper sheaf functor at a geometric point `s̄` of `S`: the object `M` goes to the
@@ -78,3 +80,4 @@ public def etaleStalkSkyscraperAdjunction [HasColimitsOfSize.{u, u} A] :
 end AlgebraicGeometry
 
 end
+end Stacks

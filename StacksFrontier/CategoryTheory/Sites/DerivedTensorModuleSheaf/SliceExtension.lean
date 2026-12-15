@@ -529,7 +529,7 @@ theorem HasTorAmplitude.overPullback {K : DerivedCategory (Sheaf J (ModuleCat.{w
   have h₀ : IsZero (jl.obj ((DerivedCategory.homologyFunctor _ i).obj
       (jV.mapDerivedCategory.obj K ⊗ (DerivedCategory.singleFunctor _ 0).obj G'))) :=
     (h (jl.obj G') i hi).of_iso (jl.mapIso ((DerivedCategory.homologyFunctor _ i).mapIso e₁) ≪≫
-      ((jl.mapDerivedCategoryHomologyIso i).app _).symm ≪≫
+      (((CategoryTheory.Functor.mapDerivedCategoryHomologyIso jl i)).app _).symm ≪≫
       (DerivedCategory.homologyFunctor _ i).mapIso (jl.mapDerivedCategoryFactors.app T ≪≫
         DerivedCategory.Q.mapIso e₂ ≪≫ e₃))
   exact (isZero_of_isZero_sheafPullback_overForget V J Λ _ h₀).of_iso
@@ -561,12 +561,12 @@ theorem kFlat_overPullback {P : CochainComplex (Sheaf J (ModuleCat.{w} Λ)) ℤ}
       ((curriedTensor _).map f).app (jV.obj b) + ((curriedTensor _).map g).app (jV.obj b)
     rw [Functor.map_add]
     rfl⟩
-  have e := Functor.mapBifunctorTotalIso F (curriedTensor _) jl (𝟭 _) jl
+  have e := CategoryTheory.Functor.mapBifunctorTotalIso F (curriedTensor _) jl (𝟭 _) jl
     (sheafPullbackOverForgetTensorSwapIso V J Λ) (ComplexShape.up ℤ) (ComplexShape.up ℤ)
     (ComplexShape.up ℤ) (sheafPullbackOverForgetTensorSwapIso_hom_naturality_left V J Λ)
     (sheafPullbackOverForgetTensorSwapIso_hom_naturality_right V J Λ) G P
   have h₂ : ((jl.mapHomologicalComplex (ComplexShape.up ℤ)).obj
-      (totalComplex F G P)).ExactAt n := (hP _ (hG.map jl) n).of_iso e.symm
+      (totalComplex F G P)).ExactAt n := (hP _ ((HomologicalComplex.Acyclic.map (hM := hG) jl)) n).of_iso e.symm
   rw [HomologicalComplex.exactAt_iff, ShortComplex.exact_iff_isZero_homology] at h₂ ⊢
   exact isZero_of_isZero_sheafPullback_overForget V J Λ _
     (h₂.of_iso (ShortComplex.mapHomologyIso ((totalComplex F G P).sc n) jl).symm)

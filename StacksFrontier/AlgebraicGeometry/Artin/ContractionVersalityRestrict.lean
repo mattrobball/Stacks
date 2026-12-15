@@ -29,23 +29,25 @@ finite type point is closed, as Lemma 0GI9 requires.
 * [Stacks Project, Tag 0GIA](https://stacks.math.columbia.edu/tag/0GIA)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Artin.ContractionSituation
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
     (c : ContractionSituation B S hS)
 
 /-- The restriction `ξ|_O ∈ F(O)` of an element `ξ ∈ F(V)` to an open `O ⊆ V`. -/
 def restrictElement (x : (contractionFunctor c).Elementsᵒᵖ)
     (O : x.unop.obj.unop.obj.left.obj.Opens) : (contractionFunctor c).Elementsᵒᵖ :=
-  haveI : IsLocallyNoetherian x.unop.obj.unop.obj.left.obj := x.unop.obj.unop.property
+  haveI : AlgebraicGeometry.IsLocallyNoetherian x.unop.obj.unop.obj.left.obj := x.unop.obj.unop.property
   op ((contractionFunctor c).elementsMk (op ⟨BigFppfOver.openSubObj B S hS x.unop.obj.unop.obj O,
-      inferInstanceAs (IsLocallyNoetherian (O : Scheme.{u}))⟩)
+      inferInstanceAs (AlgebraicGeometry.IsLocallyNoetherian (O : AlgebraicGeometry.Scheme.{u}))⟩)
     (mapTriple c (BigFppfOver.openSubHom B S hS x.unop.obj.unop.obj O) x.unop.val))
 
 /-- The arrow `ξ|_O ⟶ ξ` of the category over schemes attached to `F`. -/
@@ -89,9 +91,9 @@ private theorem exists_comp_restrictElementHom_eq (x : (contractionFunctor c).El
 `Spec Λ ⟶ S`, the lifting property of `ξ|_O` at a residue point `κ` of `O` is that of `ξ` at `κ`
 followed by the inclusion `O ⟶ V`. -/
 theorem liftsAtResiduePoint_restrictElement_iff {Λ k : Type u} [CommRing Λ] [Field k]
-    [Algebra Λ k] (iΛ : Spec (.of Λ) ⟶ S) (x : (contractionFunctor c).Elementsᵒᵖ)
+    [Algebra Λ k] (iΛ : AlgebraicGeometry.Spec (.of Λ) ⟶ S) (x : (contractionFunctor c).Elementsᵒᵖ)
     (O : x.unop.obj.unop.obj.left.obj.Opens)
-    (κ : Spec (.of k) ⟶
+    (κ : AlgebraicGeometry.Spec (.of k) ⟶
       ((LocallyNoetherianOver.elementsToOver B S hS (contractionFunctor c)).obj
         (restrictElement c x O)).left) :
     Deformation.Artin.LiftsAtResiduePoint iΛ
@@ -108,7 +110,7 @@ theorem liftsAtResiduePoint_restrictElement_iff {Λ k : Type u} [CommRing Λ] [F
   let j := ((Over.post B.inclusion).map ι₁).left
   have : Mono j := inferInstanceAs (Mono O.ι)
   have hjrange : ∀ w, j w ∈ (O : Set x.unop.obj.unop.obj.left.obj) := fun w => by
-    rw [← Scheme.Opens.range_ι O]
+    rw [← AlgebraicGeometry.Scheme.Opens.range_ι O]
     exact ⟨w, rfl⟩
   constructor
   · intro hU A A' f hf y z hy hz i hi a ha
@@ -129,13 +131,13 @@ theorem liftsAtResiduePoint_restrictElement_iff {Λ k : Type u} [CommRing Λ] [F
     let φ₁ : y.unop.obj.unop.obj ⟶ BigFppfOver.openSubObj B S hS x.unop.obj.unop.obj O :=
       a₁.unop.hom.unop.hom
     have hφ₁ : φ₁ ≫ ι₁ = φ := congrArg (fun m : y ⟶ x => m.unop.hom.unop.hom) ha₁x
-    have ha₁ : Spec.map (CommRingCat.ofHom (Deformation.Artin.residueMap A)) ≫
+    have ha₁ : AlgebraicGeometry.Spec.map (CommRingCat.ofHom (Deformation.Artin.residueMap A)) ≫
         Deformation.Artin.schemeMap
           (LocallyNoetherianOver.elementsToOver B S hS (contractionFunctor c)) hy rfl a₁ = κ := by
-      have key : (Spec.map (CommRingCat.ofHom (Deformation.Artin.residueMap A)) ≫
+      have key : (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (Deformation.Artin.residueMap A)) ≫
           Deformation.Artin.schemeMap
             (LocallyNoetherianOver.elementsToOver B S hS (contractionFunctor c)) hy rfl a₁ :
-            Spec (.of k) ⟶ ((Over.post B.inclusion).obj
+            AlgebraicGeometry.Spec (.of k) ⟶ ((Over.post B.inclusion).obj
               (BigFppfOver.openSubObj B S hS x.unop.obj.unop.obj O)).left) ≫ j =
             κ ≫ ((Over.post B.inclusion).map
               (BigFppfOver.openSubHom B S hS x.unop.obj.unop.obj O)).left := by
@@ -158,7 +160,7 @@ theorem liftsAtResiduePoint_restrictElement_iff {Λ k : Type u} [CommRing Λ] [F
     have hya : mapTriple c (φ₁ ≫ ι₁) ξ = y.unop.val := (mapTriple_comp c φ₁ ι₁ ξ).trans hy₁
     let a : y ⟶ x := Quiver.Hom.op
       ⟨(ObjectProperty.homMk (φ₁ ≫ ι₁) : y.unop.obj.unop ⟶ x.unop.obj.unop).op, hya⟩
-    have ha : Spec.map (CommRingCat.ofHom (Deformation.Artin.residueMap A)) ≫
+    have ha : AlgebraicGeometry.Spec.map (CommRingCat.ofHom (Deformation.Artin.residueMap A)) ≫
         Deformation.Artin.schemeMap
           (LocallyNoetherianOver.elementsToOver B S hS (contractionFunctor c)) hy rfl a =
         κ ≫ j := by
@@ -221,24 +223,24 @@ theorem isVersalAt_restrictElement_iff (x : (contractionFunctor c).Elementsᵒ�
   -- an affine open `Spec Λ ⊆ S` through which the residue point of `j u'` factors
   let i := S.affineOpenCover.idx (Deformation.Artin.basePoint U (j u'))
   let Λ := (S.affineOpenCover.X i : Type u)
-  let iΛ : Spec (.of Λ) ⟶ S := S.affineOpenCover.f i
+  let iΛ : AlgebraicGeometry.Spec (.of Λ) ⟶ S := S.affineOpenCover.f i
   have hcov : Deformation.Artin.basePoint U (j u') ∈ Set.range iΛ.base :=
     S.affineOpenCover.covers _
-  have hres : Spec.map (j.residueFieldMap u') ≫ U.left.fromSpecResidueField (j u') =
+  have hres : AlgebraicGeometry.Spec.map (j.residueFieldMap u') ≫ U.left.fromSpecResidueField (j u') =
       U'.left.fromSpecResidueField u' ≫ j :=
-    Scheme.Hom.SpecMap_residueFieldMap_fromSpecResidueField j u'
+    AlgebraicGeometry.Scheme.Hom.SpecMap_residueFieldMap_fromSpecResidueField j u'
   have hcomp : U'.left.fromSpecResidueField u' ≫ U'.hom =
-      Spec.map (j.residueFieldMap u') ≫ (U.left.fromSpecResidueField (j u') ≫ U.hom) := by
+      AlgebraicGeometry.Spec.map (j.residueFieldMap u') ≫ (U.left.fromSpecResidueField (j u') ≫ U.hom) := by
     rw [← hjU, ← Category.assoc, ← hres, Category.assoc]
   have H : Set.range (U.left.fromSpecResidueField (j u') ≫ U.hom).base ⊆
       Set.range iΛ.base := by
     rintro _ ⟨s, rfl⟩
     have hs : s = IsLocalRing.closedPoint (U.left.residueField (j u')) :=
-      Subsingleton.elim (α := Spec (U.left.residueField (j u'))) _ _
+      Subsingleton.elim (α := AlgebraicGeometry.Spec (U.left.residueField (j u'))) _ _
     rw [hs]
     exact hcov
   have H' : Set.range (U'.left.fromSpecResidueField u' ≫ U'.hom).base ⊆ Set.range iΛ.base := by
-    rw [hcomp, Scheme.Hom.comp_base, TopCat.coe_comp]
+    rw [hcomp, AlgebraicGeometry.Scheme.Hom.comp_base, TopCat.coe_comp]
     exact (Set.range_comp_subset_range _ _).trans H
   let algU : Algebra Λ (U.left.residueField (j u')) :=
     Deformation.Artin.chartResidueAlgebra iΛ U (j u') H
@@ -257,13 +259,13 @@ theorem isVersalAt_restrictElement_iff (x : (contractionFunctor c).Elementsᵒ�
           (algebraMap Λ (U.left.residueField (j u') : Type u))) =
           CommRingCat.ofHom (algebraMap Λ (U.left.residueField (j u') : Type u)) ≫
             j.residueFieldMap u' := rfl
-      rw [h₁, Spec.map_comp, Category.assoc, hcU, ← Category.assoc, hres, Category.assoc, hjU,
+      rw [h₁, AlgebraicGeometry.Spec.map_comp, Category.assoc, hcU, ← Category.assoc, hres, Category.assoc, hjU,
         hcU']
     exact fun l => RingHom.congr_fun h l
   let e : (U.left.residueField (j u') : Type u) ≃ₐ[Λ] (U'.left.residueField u' : Type u) :=
     AlgEquiv.ofCommutes (asIso (j.residueFieldMap u')).commRingCatIsoToRingEquiv hlin
   have heq : U'.left.fromSpecResidueField u' ≫ j =
-      Spec.map (CommRingCat.ofHom e.toAlgHom.toRingHom) ≫
+      AlgebraicGeometry.Spec.map (CommRingCat.ofHom e.toAlgHom.toRingHom) ≫
         U.left.fromSpecResidueField (j u') := hres.symm
   refine (Deformation.Artin.isVersalAt_iff_liftsAtResiduePoint_chart iΛ U' u' qF
     (restrictElement c x O) rfl hcU').trans ?_
@@ -278,3 +280,4 @@ theorem isVersalAt_restrictElement_iff (x : (contractionFunctor c).Elementsᵒ�
 end AlgebraicGeometry.Artin.ContractionSituation
 
 end
+end Stacks

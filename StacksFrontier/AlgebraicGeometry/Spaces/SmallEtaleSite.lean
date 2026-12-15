@@ -95,13 +95,15 @@ values in modules over rings of sections, whose universe is not the universe of 
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u v
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     (F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u)
 
 /-- An *étale chart* of a presheaf `F` on the big fppf site of `S` is a scheme chart
@@ -109,7 +111,7 @@ variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
 étale morphism of schemes. -/
 abbrev IsEtaleChart : ObjectProperty (CostructuredArrow yoneda F) :=
   fun X ↦ (MorphismProperty.presheaf (MorphismProperty.inverseImage
-    (@AlgebraicGeometry.Etale.{u} : MorphismProperty Scheme.{u})
+    (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
     (BigFppfOver.toScheme B S hS))) X.hom
 
 /-- **Stacks 03ED, parts (1) and (2).** The *small étale site* of a presheaf `F` on the big
@@ -244,8 +246,9 @@ end ModuleCoefficients
 end SmallEtale
 
 /-- The scheme underlying an étale chart of `F`. -/
-abbrev chartScheme {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
-    {F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (U : SmallEtale B S hS F) : Scheme.{u} :=
+abbrev chartScheme {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
+    {F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (U : SmallEtale B S hS F) : AlgebraicGeometry.Scheme.{u} :=
   (BigFppfOver.toScheme B S hS).obj ((SmallEtale.toOver B S hS F).obj U)
 
 end AlgebraicGeometry.Space
+end Stacks

@@ -53,7 +53,7 @@ variable {k : Type u} [Field k] (X : (SmoothProjectiveScheme k).FullSubcategory)
 (Varieties, Lemma 0BUG (1), (3), (4)): `X` is proper and, being smooth, geometrically reduced. -/
 theorem etale_globalSections_of_smoothProjective :
     Algebra.Etale k (globalSections X) ∧ Module.Finite k (globalSections X) := by
-  have : GeometricallyReduced X.obj.hom := geometricallyReduced_of_smooth X.obj.hom
+  have : AlgebraicGeometry.GeometricallyReduced X.obj.hom := AlgebraicGeometry.geometricallyReduced_of_smooth X.obj.hom
   exact Stacks.AlgebraicGeometry.ProperSectionsGeom.etale_globalSections_of_geometricallyReduced
     k X.obj.hom
 

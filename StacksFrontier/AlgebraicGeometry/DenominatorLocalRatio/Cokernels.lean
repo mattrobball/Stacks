@@ -91,7 +91,7 @@ variable (L : SheafOfModules.{u} (O X))
 
 /-- A sheaf of modules on a scheme, read as a sheaf of modules on the underlying ringed space. -/
 abbrev asModuleSheaf (F : SheafOfModules.{u} (O X)) :
-    RingedSpace.ModuleSheaf.{u} X.toRingedSpace :=
+    AlgebraicGeometry.RingedSpace.ModuleSheaf.{u} X.toRingedSpace :=
   ⟨F.val, F.isSheaf⟩
 
 /-- **A point near which a morphism of sheaves of modules is sectionwise surjective is not in
@@ -147,7 +147,7 @@ lemma isUnit_res_of_le_basicOpen {V : Opens X} (b : Γ(X, V)) {W : Opens X}
   rw [key]
   exact h2
 
-variable (s : MeromorphicSection.{u, u} X.sheaf L)
+variable (s : AlgebraicGeometry.MeromorphicSection.{u, u} X.sheaf L)
 
 /-- The denominator relation restricts to a smaller open set. -/
 lemma toK_app_eq_sectionMap_app_restrict {V W : Opens X} (hWV : W ≤ V)

@@ -78,9 +78,9 @@ theorem isHQuasiProjective_of_isAmple {X S : Scheme.{u}} (f : X ⟶ S) (L : X.Mo
     Stacks.AmpleProjectiveImmersion.exists_immersion_projectiveSpaceOver_of_isAmple f L hL hgap
   obtain ⟨n, i, hi, hif, -⟩ := hd d₀ le_rfl
   rw [← Stacks.HProjective.over_projectiveSpaceOver] at hif
-  have hic : QuasiCompact (i ≫ (projectiveSpaceOver n S ↘ S)) := by rw [hif]; exact hqc
+  have hic : QuasiCompact (i ≫ (AlgebraicGeometry.projectiveSpaceOver n S ↘ S)) := by rw [hif]; exact hqc
   exact ⟨n, i, hi,
-    quasiCompact_of_comp_isSeparated i (projectiveSpaceOver n S ↘ S) inferInstance hic, hif⟩
+    quasiCompact_of_comp_isSeparated i (AlgebraicGeometry.projectiveSpaceOver n S ↘ S) inferInstance hic, hif⟩
 
 /-- **Tag 07RM's conclusion from absolute ampleness**, given
 `Stacks.AmpleProjectiveImmersion.ImmersionTwistGap`: the morphism factors as an open immersion

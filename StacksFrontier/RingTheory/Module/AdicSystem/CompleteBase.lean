@@ -95,7 +95,7 @@ theorem isMittagLeffler_of_equiv {X Y : ℕ → Type w}
     intro n
     rw [Functor.ofOpSequence_map_homOfLE_succ, Functor.ofOpSequence_map_homOfLE_succ]
     exact ConcreteCategory.hom_ext _ _ fun x => hcomm n x
-  exact Functor.isMittagLeffler_of_surjective_natTrans
+  exact CategoryTheory.Functor.isMittagLeffler_of_surjective_natTrans
     (NatTrans.ofOpSequence (fun n => TypeCat.ofHom (fun x => ε n x)) hnat)
     (fun i => (ε i.unop).surjective) hML
 

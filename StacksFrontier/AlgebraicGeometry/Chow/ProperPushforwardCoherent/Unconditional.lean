@@ -65,16 +65,16 @@ equation itself is
 @[stacks 02R6 "part (2)"]
 theorem properPushforward_cycleAssociatedToCoherentSheaf_unconditional (C : ChowSituation.{u})
     (sX : X ⟶ C.S) [LocallyOfFiniteType sX] (sY : Y ⟶ C.S) [LocallyOfFiniteType sY] (f : X ⟶ Y)
-    [IsProper f] (hf : f ≫ sY = sX) (F : X.Modules) [F.IsCoherent] (k : ℤ)
+    [IsProper f] (hf : f ≫ sY = sX) (F : X.Modules) [(Root.SheafOfModules.IsCoherent F)] (k : ℤ)
     (hFk : schemeDeltaDimension C ((reducedSupport F).subschemeι ≫ sX) ≤ (k : EInt)) :
-    letI : ((Scheme.Modules.pushforward f).obj F).IsCoherent :=
+    letI : (Root.SheafOfModules.IsCoherent ((Scheme.Modules.pushforward f).obj F)) :=
       haveI : IsLocallyNoetherian Y := LocallyOfFiniteType.isLocallyNoetherian sY
       properDirectImageIsCoherent f F
     properPushforward C sX sY f hf k (cycleAssociatedToCoherentSheaf C sX F k hFk) =
       cycleAssociatedToCoherentSheaf C sY ((Scheme.Modules.pushforward f).obj F) k
         (schemeDeltaDimension_reducedSupport_pushforward_le C sX sY f hf F hFk) :=
   let : IsLocallyNoetherian Y := LocallyOfFiniteType.isLocallyNoetherian sY
-  let : ((Scheme.Modules.pushforward f).obj F).IsCoherent := properDirectImageIsCoherent f F
+  let : (Root.SheafOfModules.IsCoherent ((Scheme.Modules.pushforward f).obj F)) := properDirectImageIsCoherent f F
   properPushforward_cycleAssociatedToCoherentSheaf C sX sY f hf F k hFk
 
 /-- **[Stacks, Tag 02R6], part (1).** Let `f : X ⟶ Y` be a proper morphism of schemes locally of
@@ -91,8 +91,8 @@ theorem properPushforward_cycleAssociatedToClosedSubscheme_unconditional (C : Ch
     [LocallyOfFiniteType sY] (f : X ⟶ Y) [IsProper f] (hf : f ≫ sY = sX) (i : Z ⟶ X)
     [IsClosedImmersion i] (k : ℤ) (hZ : schemeDeltaDimension C (i ≫ sX) ≤ (k : EInt)) :
     letI : IsLocallyNoetherian X := LocallyOfFiniteType.isLocallyNoetherian sX
-    letI : ((Scheme.Modules.pushforward f).obj
-        ((Scheme.Modules.pushforward i).obj (Ample.unitModule Z))).IsCoherent :=
+    letI : (Root.SheafOfModules.IsCoherent ((Scheme.Modules.pushforward f).obj
+        ((Scheme.Modules.pushforward i).obj (Ample.unitModule Z)))) :=
       haveI : IsLocallyNoetherian Y := LocallyOfFiniteType.isLocallyNoetherian sY
       properDirectImageIsCoherent f ((Scheme.Modules.pushforward i).obj (Ample.unitModule Z))
     properPushforward C sX sY f hf k (cycleAssociatedToClosedSubscheme C sX i k) =
@@ -104,8 +104,8 @@ theorem properPushforward_cycleAssociatedToClosedSubscheme_unconditional (C : Ch
           (schemeDeltaDimension_reducedSupport_pushforwardStructureSheaf_le C sX i hZ)) :=
   let : IsLocallyNoetherian X := LocallyOfFiniteType.isLocallyNoetherian sX
   let : IsLocallyNoetherian Y := LocallyOfFiniteType.isLocallyNoetherian sY
-  let : ((Scheme.Modules.pushforward f).obj
-      ((Scheme.Modules.pushforward i).obj (Ample.unitModule Z))).IsCoherent :=
+  let : (Root.SheafOfModules.IsCoherent ((Scheme.Modules.pushforward f).obj
+      ((Scheme.Modules.pushforward i).obj (Ample.unitModule Z)))) :=
     properDirectImageIsCoherent f ((Scheme.Modules.pushforward i).obj (Ample.unitModule Z))
   properPushforward_cycleAssociatedToClosedSubscheme C sX sY f hf i k hZ
 

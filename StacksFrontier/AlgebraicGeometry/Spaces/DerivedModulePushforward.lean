@@ -101,19 +101,21 @@ sites.
 * [Stacks Project, Tag 03LU](https://stacks.math.columbia.edu/tag/03LU)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.modulePushforward_additive
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsLocallyBijective
 
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- The `𝒪_F`-modules on the small étale ringed site of an algebraic space form a Grothendieck
 abelian category, at the universe of the structure rings.
@@ -158,7 +160,7 @@ theorem hasPointwiseRightDerivedFunctor_modulePushforward (f : X ⟶ Y)
     ((modulePushforward B S hS f).mapHomotopyCategory (ComplexShape.up ℤ) ⋙
         DerivedCategory.Qh).HasPointwiseRightDerivedFunctor
       (HomotopyCategory.quasiIso (Modules.{u, u} B S hS X.obj X.property) (ComplexShape.up ℤ)) :=
-  (Functor.hasPointwiseRightDerivedFunctor_and_isIso_app_of_exists_quasiIso_isKInjective.{
+  (CategoryTheory.Functor.hasPointwiseRightDerivedFunctor_and_isIso_app_of_exists_quasiIso_isKInjective.{
       u + 1, u + 1, u + 1, u + 1, u + 1, u + 1} _
     (exists_quasiIso_isKInjective_modules B S hS X.obj X.property)).1
 
@@ -196,7 +198,7 @@ theorem isIso_app_of_isKInjective_modulePushforward (f : X ⟶ Y)
     (I : CochainComplex (Modules.{u, u} B S hS X.obj X.property) ℤ) (hI : I.IsKInjective) :
     IsIso (α.app ((HomotopyCategory.quotient (Modules.{u, u} B S hS X.obj X.property)
       (ComplexShape.up ℤ)).obj I)) :=
-  (Functor.hasPointwiseRightDerivedFunctor_and_isIso_app_of_exists_quasiIso_isKInjective.{
+  (CategoryTheory.Functor.hasPointwiseRightDerivedFunctor_and_isIso_app_of_exists_quasiIso_isKInjective.{
       u + 1, u + 1, u + 1, u + 1, u + 1, u + 1} _
     (exists_quasiIso_isKInjective_modules B S hS X.obj X.property)).2 L RF α I hI
 
@@ -229,3 +231,4 @@ end Standard
 end AlgebraicGeometry.Space
 
 end
+end Stacks

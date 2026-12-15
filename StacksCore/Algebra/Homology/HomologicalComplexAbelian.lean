@@ -21,9 +21,11 @@ these mean monomorphism and epimorphism, which is how (2) and (3) are read here.
 
 @[expose] public section
 
+namespace Stacks
 open CategoryTheory Limits
 
 namespace HomologicalComplex
+open scoped _root_.HomologicalComplex
 
 variable {C ι : Type*} [Category* C] [HasZeroMorphisms C] {c : ComplexShape ι}
   {K L : HomologicalComplex C c}
@@ -33,14 +35,14 @@ is one in each degree. -/
 @[stacks 010Y "(2)", stacks 0114 "(2)"]
 lemma mono_iff_degreewise_mono [HasFiniteLimits C] (φ : K ⟶ L) :
     Mono φ ↔ ∀ i, Mono (φ.f i) :=
-  ⟨fun _ i ↦ (eval C c i).map_mono φ, mono_of_mono_f φ⟩
+  ⟨fun _ i ↦ (HomologicalComplex.eval C c i).map_mono φ, HomologicalComplex.mono_of_mono_f φ⟩
 
 /-- **Stacks 010Y (3) and 0114 (3).** A morphism of complexes is an epimorphism if and only if it
 is one in each degree. -/
 @[stacks 010Y "(3)", stacks 0114 "(3)"]
 lemma epi_iff_degreewise_epi [HasFiniteColimits C] (φ : K ⟶ L) :
     Epi φ ↔ ∀ i, Epi (φ.f i) :=
-  ⟨fun _ i ↦ (eval C c i).map_epi φ, epi_of_epi_f φ⟩
+  ⟨fun _ i ↦ (HomologicalComplex.eval C c i).map_epi φ, HomologicalComplex.epi_of_epi_f φ⟩
 
 end HomologicalComplex
 
@@ -53,3 +55,4 @@ exactness at the middle term in every degree."
   HomologicalComplex.exact_iff_degreewise_exact
 
 add_to_stacks 0114 "(4)" HomologicalComplex.exact_iff_degreewise_exact
+end Stacks

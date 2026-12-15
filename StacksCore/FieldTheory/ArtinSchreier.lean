@@ -19,7 +19,8 @@ import StacksCore.RingTheory.Trace.Basic
 
 @[expose] public section
 
-open Polynomial IntermediateField Finset
+namespace Stacks
+open _root_.Polynomial _root_.IntermediateField Finset
 
 namespace Polynomial
 
@@ -52,7 +53,7 @@ from which the version over an arbitrary characteristic-`p` ring is obtained by 
 theorem X_pow_sub_X_sub_C_polynomial_eq_prod (p : ℕ) [Fact p.Prime] :
     (X ^ p - X - C (X ^ p - X) : (ZMod p)[X][X]) =
       ∏ i ∈ range p, (X - C (X + (i : (ZMod p)[X]))) := by
-  refine monic_X_pow_sub_X_sub_C.eq_prod_X_sub_C_of_card' ?_
+  refine (Monic.eq_prod_X_sub_C_of_card' monic_X_pow_sub_X_sub_C) ?_
     (by rw [natDegree_X_pow_sub_X_sub_C, card_range]) ?_
   · refine (add_right_injective _).comp_injOn ?_
     simpa using CharP.natCast_injOn_Iio (ZMod p)[X] p
@@ -72,7 +73,7 @@ theorem X_pow_sub_X_sub_C_eq_prod {R : Type*} [CommRing R] (p : ℕ) [Fact p.Pri
 /-- If `f * g` is associated to a finite product of primes `∏ i ∈ s, r i`, then `s` splits into a
 subset `t ⊆ s` such that `f` is associated to `∏ i ∈ t, r i` and `g` is associated to
 `∏ i ∈ s \ t, r i`. -/
-theorem _root_.Associated.of_mul_prod
+theorem _root_.Stacks.Associated.of_mul_prod
     {M : Type*} [CommMonoidWithZero M] [IsCancelMulZero M]
     {ι : Type*} [DecidableEq ι] {s : Finset ι} {r : ι → M} (hp : ∀ i ∈ s, Prime (r i))
     {f g : M} (hfg : Associated (f * g) (∏ i ∈ s, r i)) :
@@ -122,7 +123,7 @@ theorem irreducible_X_pow_sub_X_sub_C {F : Type*} [Field F] {p : ℕ} [Fact p.Pr
   replace hfg := congr(($hfg).map (algebraMap F K))
   simp_rw [Polynomial.map_mul, Polynomial.map_sub, Polynomial.map_pow, map_X, map_C, hab,
     X_pow_sub_X_sub_C_eq_prod] at hfg
-  obtain ⟨t, hts, hft, hgt⟩ := (Associated.of_eq hfg).symm.of_mul_prod fun _ _ ↦ prime_X_sub_C _
+  obtain ⟨t, hts, hft, hgt⟩ := (Stacks.Associated.of_mul_prod (hfg := (Associated.of_eq hfg).symm)) fun _ _ ↦ prime_X_sub_C _
   replace hft := eq_of_monic_of_associated (hfm.map _) (monic_prod_X_sub_C _ _) hft
   have hpt : ¬p ∣ #t := by
     have hfdt := congr(($hft).natDegree)
@@ -158,7 +159,7 @@ end Polynomial
 theorem pow_sub_sub_pow_sub_eq_prod {R : Type*} [CommRing R] (p : ℕ) [Fact p.Prime] [CharP R p]
     (a b : R) : a ^ p - a - (b ^ p - b) = ∏ i ∈ range p, (a - (b + i)) := by
   let := ZMod.algebra R p
-  simpa using congr($(X_pow_sub_X_sub_C_eq_prod p b).aeval a)
+  simpa using congr($(Polynomial.X_pow_sub_X_sub_C_eq_prod p b).aeval a)
 
 /-- In a characteristic-`p` integral domain, if `a^p - a = b^p - b` then `a = b + i` for some
 natural number `i < p`. -/
@@ -171,8 +172,8 @@ theorem exists_eq_add_of_pow_sub_eq_pow_sub {R : Type*} [CommRing R] [IsDomain R
 /-- In `AdjoinRoot (X^p - X - C a)` over a characteristic-`p` ring, the image of `a` under the
 canonical map equals `root^p - root`, where `root` is the formal adjoined root. -/
 theorem AdjoinRoot.of_eq_root_pow_sub_root {F : Type*} [CommRing F] {p : ℕ}
-    {a : F} : of (X ^ p - X - C a) a = .root _ ^ p - .root _ := .symm <| by
-  have := isRoot_root (X ^ p - X - C a)
+    {a : F} : AdjoinRoot.of (X ^ p - X - C a) a = .root _ ^ p - .root _ := .symm <| by
+  have := AdjoinRoot.isRoot_root (X ^ p - X - C a)
   simpa [sub_eq_zero]
 
 /-- Over a field `F` of characteristic `p`, if `X^p - X - C a` has no root in `F`, then the
@@ -182,31 +183,31 @@ instance (F : Type*) [Field F] {p : ℕ} [Fact p.Prime] [CharP F p] (a : F)
     IsSplittingField F (AdjoinRoot (X ^ p - X - C a)) (X ^ p - X - C a) where
   splits' := by
     have := charP_of_injective_algebraMap' (A := AdjoinRoot (X ^ p - X - C a)) F p
-    simpa [AdjoinRoot.of_eq_root_pow_sub_root, -map_sub] using splits_X_pow_sub_X_sub_C
+    simpa [AdjoinRoot.of_eq_root_pow_sub_root, -map_sub] using Polynomial.splits_X_pow_sub_X_sub_C
   adjoin_rootSet' := by
     rw [eq_top_iff, ← AdjoinRoot.adjoinRoot_eq_top, Algebra.adjoin_le_iff, Set.singleton_subset_iff]
-    refine Algebra.subset_adjoin <| mem_rootSet.mpr ⟨monic_X_pow_sub_X_sub_C.ne_zero, ?_⟩
+    refine Algebra.subset_adjoin <| mem_rootSet.mpr ⟨Polynomial.monic_X_pow_sub_X_sub_C.ne_zero, ?_⟩
     rw [AdjoinRoot.aeval_eq, AdjoinRoot.mk_self]
 
 /-- The Artin–Schreier extension `AdjoinRoot (X^p - X - C a)` of a characteristic-`p` field `F`
 is Galois, since `X^p - X - C a` is separable. -/
 instance (F : Type*) [Field F] {p : ℕ} [Fact p.Prime] [CharP F p] (a : F)
     [Fact (∀ x, x ^ p ≠ x + a)] : IsGalois F (AdjoinRoot (X ^ p - X - C a)) :=
-  .of_separable_splitting_field (p := X ^ p - X - C a) separable_X_pow_sub_X_sub_C
+  .of_separable_splitting_field (p := X ^ p - X - C a) Polynomial.separable_X_pow_sub_X_sub_C
 
 /-- `AdjoinRoot (X^p - X - C a)` is a finite module over `R`, since `X^p - X - C a` is monic. -/
 instance (R : Type*) [CommRing R] {p : ℕ} [Fact p.Prime] (a : R) :
     let := (AdjoinRoot.instAlgebra (X ^ p - X - C a) (S := R)).toModule -- temp
     Module.Finite R (AdjoinRoot (X ^ p - X - C a)) :=
-  monic_X_pow_sub_X_sub_C.finite_adjoinRoot
+  Polynomial.monic_X_pow_sub_X_sub_C.finite_adjoinRoot
 
 /-- The Galois group of the Artin–Schreier extension `AdjoinRoot (X^p - X - C a)/F` is cyclic:
 it has prime order `p` since `[AdjoinRoot (X^p - X - C a) : F] = p`. -/
 instance (F : Type*) [Field F] {p : ℕ} [Fact p.Prime] [CharP F p] (a : F)
     [Fact (∀ x, x ^ p ≠ x + a)] : IsCyclic Gal(AdjoinRoot (X ^ p - X - C a)/F) :=
   isCyclic_of_prime_card (p := p) <| by
-    rw [IsGalois.card_aut_eq_finrank, monic_X_pow_sub_X_sub_C.finrank_adjoinRoot,
-      natDegree_X_pow_sub_X_sub_C]
+    rw [IsGalois.card_aut_eq_finrank, (Polynomial.Monic.finrank_adjoinRoot Polynomial.monic_X_pow_sub_X_sub_C),
+      Polynomial.natDegree_X_pow_sub_X_sub_C]
 
 /-- If `b` is an Artin–Schreier root of `a`, i.e. `b^p = b + a`, and the polynomial
 `X^p - X - C a` has no root in `F`, then the minimal polynomial of `b` over `F` is
@@ -215,8 +216,8 @@ theorem minpoly_eq_X_pow_sub_X_sub_C {F K : Type*} [Field F] [Field K] [Algebra 
     {p : ℕ} [Fact p.Prime] [CharP F p]
     {a : F} {b : K} (hab : b ^ p = b + algebraMap F K a) (ha : ∀ x, x ^ p ≠ x + a) :
     minpoly F b = X ^ p - X - C a := .symm <|
-  minpoly.eq_of_irreducible_of_monic (irreducible_X_pow_sub_X_sub_C ha) (by simp [hab])
-    monic_X_pow_sub_X_sub_C
+  minpoly.eq_of_irreducible_of_monic (Polynomial.irreducible_X_pow_sub_X_sub_C ha) (by simp [hab])
+    Polynomial.monic_X_pow_sub_X_sub_C
 
 /-- Variant of `minpoly_eq_X_pow_sub_X_sub_C` where the hypothesis is replaced by the equivalent
 condition that `b` is not in the image of `algebraMap F K`. -/
@@ -245,7 +246,7 @@ theorem exists_minpoly_eq_X_pow_sub_X_sub_C_of_apply_eq_add_one
     rw [map_sub, map_pow, hσb, ← sub_eq_zero, pow_sub_sub_pow_sub_eq_prod]
     exact prod_eq_zero (i := 1) (by simp [hp.one_lt]) (by simp)
   let ⟨a, ha⟩ : b ^ p - b ∈ (⊥ : IntermediateField F K) := by
-    rw [← hσ, mem_fixedField_zpowers_iff, hσbp]
+    rw [← hσ, IntermediateField.mem_fixedField_zpowers_iff, hσbp]
   have hb : b ∉ (⊥ : IntermediateField F K) := fun ⟨a, ha⟩ ↦ by simp [← ha] at hσb
   ⟨a, minpoly_eq_X_pow_sub_X_sub_C' (by simp [← sub_eq_iff_eq_add', ← ha]) hb⟩
 
@@ -286,6 +287,7 @@ theorem IsGalois.exists_artinSchreier_of_finrank_eq_char
     convert IsGalois.fixedField_top (F := F) (E := K)
     rwa [Subgroup.eq_top_iff']
   refine ⟨((σ.toLinearMap - 1) ^ (p - 2)) w, ?_, a, .symm ?_⟩
-  · rw [Field.primitive_element_iff_minpoly_natDegree_eq, ha, natDegree_X_pow_sub_X_sub_C, hp]
+  · rw [Field.primitive_element_iff_minpoly_natDegree_eq, ha, Polynomial.natDegree_X_pow_sub_X_sub_C, hp]
   · have := minpoly.aeval F (((σ.toLinearMap - 1) ^ (p - 2)) w)
     simpa [-minpoly.aeval, ha, sub_eq_zero]
+end Stacks

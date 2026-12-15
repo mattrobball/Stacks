@@ -79,7 +79,7 @@ public theorem exists_specializes_height_one
       S.U.ι.base y' = S.Yι.base z' ∧
       Order.height (S.U.ι.base y') = 1 ∧
       S.U.toScheme.fromSpecStalk y' q = y ∧
-      IdealSheafData.stalk (idealOnOpen S) y' ≤ q.asIdeal ∧
+      AlgebraicGeometry.IdealSheafData.stalk (idealOnOpen S) y' ≤ q.asIdeal ∧
       ringKrullDim (S.U.toScheme.presheaf.stalk y' ⧸ q.asIdeal) = 1 := by
   classical
   -- The prime of `A` under `y`, of coheight two.

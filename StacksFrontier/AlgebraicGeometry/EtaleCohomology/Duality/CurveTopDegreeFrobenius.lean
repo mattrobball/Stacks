@@ -32,7 +32,7 @@ attribute [local instance]
 variable {k : Type u} [Field k] [Fintype k] (Y : Over (Spec (.of k))) (K : Type u) [Field K]
   [Algebra k K] [IsAlgClosed K] (p f : ℕ) [Fact p.Prime] [CharP k p]
   (hcard : Fintype.card k = p ^ f)
-  [IsCurve K (pullback.snd Y.hom (specAlgebraMap k K))]
+  [AlgebraicGeometry.IsCurve K (pullback.snd Y.hom (specAlgebraMap k K))]
   [Smooth (pullback.snd Y.hom (specAlgebraMap k K))]
   [IsProper (pullback.snd Y.hom (specAlgebraMap k K))]
 
@@ -42,7 +42,7 @@ proper curve over `K`, and `ℓ` a prime invertible in `K`, restriction along
 `π̄ = π_Y × id` multiplies every class of `H²(Y_K, ℤ/ℓⁿ)` by `p ^ f`. -/
 theorem constantExtRestriction_geometricFrobeniusBaseChange_two_of_curve {ℓ : ℕ}
     [Fact ℓ.Prime] (hℓ : IsUnit (ℓ : K)) (n : ℕ)
-    (z : Ext (Stacks.Cohomology.GlobalSections.constantModuleSheaf (ZMod (ℓ ^ n))
+    (z : Abelian.Ext (Stacks.Cohomology.GlobalSections.constantModuleSheaf (ZMod (ℓ ^ n))
         (fieldBaseChange Y K).smallEtaleTopology)
       (Stacks.Cohomology.GlobalSections.constantModuleSheaf (ZMod (ℓ ^ n))
         (fieldBaseChange Y K).smallEtaleTopology) 2) :

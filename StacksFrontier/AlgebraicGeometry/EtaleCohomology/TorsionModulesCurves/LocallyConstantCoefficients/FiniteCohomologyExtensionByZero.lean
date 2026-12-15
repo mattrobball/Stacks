@@ -83,14 +83,14 @@ theorem isConstructibleEtaleModule_of_isFiniteTypeLocallyConstantModuleSheaf {X 
     (hG : Stacks.ConstantSheaf.IsFiniteTypeLocallyConstantModuleSheaf.{u, u + 1, r}
       X.smallEtaleTopology Λ G) :
     IsConstructibleEtaleModule Λ G :=
-  have : ∀ (T : (BigEtaleSite.containing X).Scheme) (V : SmallEtale _ T.obj T.property),
-      HasWeakSheafify ((SmallEtale.topology _ T.obj T.property).over V)
+  have : ∀ (T : (AlgebraicGeometry.BigEtaleSite.containing X).Scheme) (V : AlgebraicGeometry.SmallEtale _ T.obj T.property),
+      HasWeakSheafify ((AlgebraicGeometry.SmallEtale.topology _ T.obj T.property).over V)
         (ModuleCat.{max (u + 1) r} Λ) :=
-    fun T V => SmallEtale.hasWeakSheafify_over_moduleCat _ Λ T V
-  isConstructibleModuleSheaf_of_isFiniteTypeLocallyConstant (BigEtaleSite.containing X)
-    ((BigEtaleSite.containing X).obj X (BigEtaleSite.contains_containing X)) Λ _
+    fun T V => AlgebraicGeometry.SmallEtale.hasWeakSheafify_over_moduleCat _ Λ T V
+  AlgebraicGeometry.isConstructibleModuleSheaf_of_isFiniteTypeLocallyConstant (AlgebraicGeometry.BigEtaleSite.containing X)
+    ((AlgebraicGeometry.BigEtaleSite.containing X).obj X (AlgebraicGeometry.BigEtaleSite.contains_containing X)) Λ _
     ((isFiniteTypeLocallyConstantModuleSheaf_etaleModuleToBoundedSite_iff Λ
-      (BigEtaleSite.containing X) (BigEtaleSite.contains_containing X) G).2 hG)
+      (AlgebraicGeometry.BigEtaleSite.containing X) (AlgebraicGeometry.BigEtaleSite.contains_containing X) G).2 hG)
 
 /-- A scheme of finite type over a field is Noetherian. -/
 private theorem isNoetherian_of_finiteType {k : Type u} [Field k] {X : Scheme.{u}}
@@ -110,26 +110,26 @@ private theorem nsmul_id_obj_eq_zero {C D : Type*} [Category C] [Category D] [Pr
 which is normal: one over which the normalization is an isomorphism. -/
 theorem exists_dense_opens_isNormal_of_isReduced
     {k : Type u} [Field k] [IsAlgClosed k] {X : Scheme.{u}} (π : X ⟶ Spec (.of k))
-    [IsSeparated π] [LocallyOfFiniteType π] [QuasiCompact π] [IsReduced X] :
-    ∃ W₀ : X.Opens, Dense (W₀ : Set X) ∧ IsNormal W₀.toScheme := by
+    [IsSeparated π] [LocallyOfFiniteType π] [QuasiCompact π] [AlgebraicGeometry.IsReduced X] :
+    ∃ W₀ : X.Opens, Dense (W₀ : Set X) ∧ AlgebraicGeometry.IsNormal W₀.toScheme := by
   have : QuasiSeparatedSpace X := quasiSeparatedSpace_of_quasiSeparated π
   have := isNoetherian_of_finiteType π
   -- the dense normal open `W₀` over which the normalization is an isomorphism
-  set ν := normalizationOverField k π
-  have : IsFinite ν := isFinite_normalizationOverField k π
-  have : IsNormal (normalizationSchemeOverField k π) :=
-    Scheme.isNormal_normalizationScheme X (finite_irreducibleComponents_of_locallyOfFiniteType k π)
+  set ν := AlgebraicGeometry.normalizationOverField k π
+  have : IsFinite ν := AlgebraicGeometry.isFinite_normalizationOverField k π
+  have : AlgebraicGeometry.IsNormal (AlgebraicGeometry.normalizationSchemeOverField k π) :=
+    AlgebraicGeometry.Scheme.isNormal_normalizationScheme X (AlgebraicGeometry.finite_irreducibleComponents_of_locallyOfFiniteType k π)
   -- supplied explicitly: instance search for `LocallyOfFiniteType (ν ≫ π)` times out
   have : LocallyOfFiniteType ν := IsFinite.instLocallyOfFiniteType ν
   have : LocallyOfFiniteType (ν ≫ π) := locallyOfFiniteType_comp ν π
   have := isNoetherian_of_finiteType (ν ≫ π)
   have : Finite (irreducibleComponents X) :=
     NoetherianSpace.finite_irreducibleComponents.to_subtype
-  have : Finite (irreducibleComponents (normalizationSchemeOverField k π)) :=
+  have : Finite (irreducibleComponents (AlgebraicGeometry.normalizationSchemeOverField k π)) :=
     NoetherianSpace.finite_irreducibleComponents.to_subtype
-  obtain ⟨W₀, hW₀d, hW₀iso⟩ := exists_dense_open_isIso_morphismRestrict_of_isIntegralHom ν
-    (Scheme.isBirational_normalization X _) (Or.inl ⟨inferInstance, inferInstance⟩)
-  exact ⟨W₀, hW₀d, isNormal_of_iso (asIso (ν ∣_ W₀)).symm⟩
+  obtain ⟨W₀, hW₀d, hW₀iso⟩ := AlgebraicGeometry.exists_dense_open_isIso_morphismRestrict_of_isIntegralHom ν
+    (AlgebraicGeometry.Scheme.isBirational_normalization X _) (Or.inl ⟨inferInstance, inferInstance⟩)
+  exact ⟨W₀, hW₀d, AlgebraicGeometry.isNormal_of_iso (asIso (ν ∣_ W₀)).symm⟩
 
 /-- **The case of an irreducible open of a reduced curve.** Let `X` be a reduced separated scheme
 of finite type over an algebraically closed field `k` of dimension at most one, `W ⊆ X` an
@@ -142,7 +142,7 @@ Lemma 0GJE for `W₀` replaces `j_{W!} 𝒢` by the extension by zero from `W �
 irreducible and normal, hence geometrically unibranch, and there the source's proof applies. -/
 theorem module_finite_cohomology_extensionByZero_of_isIrreducible_of_isReduced
     {k : Type u} [Field k] [IsAlgClosed k] {X : Scheme.{u}} (π : X ⟶ Spec (.of k))
-    [IsSeparated π] [LocallyOfFiniteType π] [QuasiCompact π] [IsReduced X]
+    [IsSeparated π] [LocallyOfFiniteType π] [QuasiCompact π] [AlgebraicGeometry.IsReduced X]
     (hX : topologicalKrullDim X ≤ 1) (W : X.Opens) (hW : IsIrreducible (W : Set X))
     (G : EtaleModules.{u, r} Λ W)
     (hG : Stacks.ConstantSheaf.IsFiniteTypeLocallyConstantModuleSheaf.{u, u + 1, r}
@@ -155,10 +155,10 @@ theorem module_finite_cohomology_extensionByZero_of_isIrreducible_of_isReduced
   have := isNoetherian_of_finiteType π
   obtain ⟨W₀, hW₀d, _⟩ := exists_dense_opens_isNormal_of_isReduced π
   -- the open `P = W ∩ W₀`
-  let P := pullback W.ι W₀.ι
+  let P := Limits.pullback W.ι W₀.ι
   let p₁ : P ⟶ W := pullback.fst W.ι W₀.ι
   let p₂ : P ⟶ W₀ := pullback.snd W.ι W₀.ι
-  have : IsNormal P := isNormal_of_isOpenImmersion p₂
+  have : AlgebraicGeometry.IsNormal P := AlgebraicGeometry.isNormal_of_isOpenImmersion p₂
   have : IrreducibleSpace W := Subtype.irreducibleSpace hW
   have : Nonempty P := by
     obtain ⟨x, hxW, hxW₀⟩ := hW₀d.inter_open_nonempty (W : Set X) W.isOpen hW.nonempty
@@ -166,14 +166,14 @@ theorem module_finite_cohomology_extensionByZero_of_isIrreducible_of_isReduced
       ⟨x, hxW⟩ ⟨x, hxW₀⟩ (by simp)
     exact ⟨z⟩
   have : IrreducibleSpace P := p₁.isOpenEmbedding.irreducibleSpace
-  have hP : IsGeometricallyUnibranch P := isGeometricallyUnibranch_of_isNormal
+  have hP : AlgebraicGeometry.IsGeometricallyUnibranch P := AlgebraicGeometry.isGeometricallyUnibranch_of_isNormal
   -- Lemma 0GJE for the dense open `W₀`
   set F := (etaleModuleExtensionByZero.{u, r} Λ W.ι).obj G
   have hc : IsConstructibleEtaleModule Λ F :=
     isConstructibleEtaleModule_etaleModuleExtensionByZero Λ W.ι G
       (isConstructibleEtaleModule_of_isFiniteTypeLocallyConstantModuleSheaf Λ G hG)
-  let B := BigEtaleSite.containing X
-  have hXB : B.Contains X := BigEtaleSite.contains_containing X
+  let B := AlgebraicGeometry.BigEtaleSite.containing X
+  have hXB : B.Contains X := AlgebraicGeometry.BigEtaleSite.contains_containing X
   refine (module_finite_cohomology_iff_extensionByZero_of_dense B Λ (B.obj X hXB) π hX F
     ((isConstructibleEtaleModule_iff_isConstructibleModuleSheaf Λ B hXB F).1 hc) W₀.ι
     (by rwa [Scheme.Opens.range_ι]) q).2 ?_
@@ -204,7 +204,7 @@ Theorem 0GJI to irreducible opens
 leads to `module_finite_cohomology_extensionByZero_of_isIrreducible_of_isReduced`. -/
 theorem module_finite_cohomology_extensionByZero_of_isReduced
     {k : Type u} [Field k] [IsAlgClosed k] {X : Scheme.{u}} (π : X ⟶ Spec (.of k))
-    [IsSeparated π] [LocallyOfFiniteType π] [QuasiCompact π] [IsReduced X]
+    [IsSeparated π] [LocallyOfFiniteType π] [QuasiCompact π] [AlgebraicGeometry.IsReduced X]
     (hX : topologicalKrullDim X ≤ 1) {U : Scheme.{u}} (j : U ⟶ X) [IsOpenImmersion j]
     (G : EtaleModules.{u, r} Λ U)
     (hG : Stacks.ConstantSheaf.IsFiniteTypeLocallyConstantModuleSheaf.{u, u + 1, r}
@@ -246,10 +246,10 @@ theorem module_finite_cohomology_extensionByZero_of_isFiniteTypeLocallyConstant
     (h : ℓ.Coprime (ringExpChar k) ∨ IsProper π) (q : ℕ) :
     Module.Finite Λ (((etaleModuleGlobalSections.{u, r} Λ X).rightDerived q).obj
       ((etaleModuleExtensionByZero.{u, r} Λ j).obj G)) := by
-  let i := X.reductionι
-  have : Surjective i := ⟨X.surjective_reductionι⟩
-  let i' : pullback j i ⟶ U := pullback.fst j i
-  let j' : pullback j i ⟶ X.reduction := pullback.snd j i
+  let i := (AlgebraicGeometry.Scheme.reductionι X)
+  have : Surjective i := ⟨(AlgebraicGeometry.Scheme.surjective_reductionι X)⟩
+  let i' : Limits.pullback j i ⟶ U := pullback.fst j i
+  let j' : Limits.pullback j i ⟶ (AlgebraicGeometry.Scheme.reduction X) := pullback.snd j i
   -- `𝒢 ≅ i'_* i'^{-1} 𝒢`
   let o := (⊥ : U.Opens).ι
   have ho : Set.range o.base = (Set.range i'.base)ᶜ := by
@@ -267,8 +267,8 @@ theorem module_finite_cohomology_extensionByZero_of_isFiniteTypeLocallyConstant
       (etaleModuleExtensionByZeroDirectImageIso.{u, r} Λ i' j' j i
         (IsPullback.of_hasPullback j i)).app _
   -- the reduced curve
-  have hXr : topologicalKrullDim X.reduction ≤ 1 :=
-    (topologicalKrullDim_le_of_isIntegralHom i).trans hX
+  have hXr : topologicalKrullDim (AlgebraicGeometry.Scheme.reduction X) ≤ 1 :=
+    (AlgebraicGeometry.topologicalKrullDim_le_of_isIntegralHom i).trans hX
   -- supplied explicitly: instance search for `LocallyOfFiniteType (i ≫ π)` times out
   have : LocallyOfFiniteType i := IsFinite.instLocallyOfFiniteType i
   have : LocallyOfFiniteType (i ≫ π) := locallyOfFiniteType_comp i π
@@ -278,7 +278,7 @@ theorem module_finite_cohomology_extensionByZero_of_isFiniteTypeLocallyConstant
     (nsmul_id_obj_eq_zero (etaleModuleInverseImage.{u, r} Λ i') hGn)
     (h.imp id fun hp => by
       have := hp
-      have : IsFinite i := inferInstanceAs (IsFinite X.reductionι)
+      have : IsFinite i := inferInstanceAs (IsFinite (AlgebraicGeometry.Scheme.reductionι X))
       infer_instance) q
   exact Module.Finite.equiv ((moduleEtaleCohomology_isIntegralHom_iso.{u, r} Λ i q _) ≪≫
     ((etaleModuleGlobalSections.{u, r} Λ X).rightDerived q).mapIso e.symm).toLinearEquiv

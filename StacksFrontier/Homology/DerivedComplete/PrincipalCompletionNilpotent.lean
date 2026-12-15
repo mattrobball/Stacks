@@ -44,9 +44,10 @@ sequence of powers whose intersection is nilpotent, hence zero.
 * [The Stacks Project, Tag 0G5V](https://stacks.math.columbia.edu/tag/0G5V)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 attribute [local instance] HasDerivedCategory.standard
 
@@ -195,3 +196,4 @@ end PrincipalCompletionNilpotent
 end
 
 end
+end Stacks

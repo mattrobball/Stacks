@@ -141,7 +141,7 @@ def resAddEquivOfEq {X : Type u} [TopologicalSpace X]
 over the intersection of the standard charts the tuple selects. -/
 abbrev twistInterSections (R : Type u) [CommRing R] (n : ℕ) (d : ℤ) {p : ℕ}
     (x : Fin (p + 1) → ULift.{u} (Fin (n + 1))) : Type u :=
-  ToType ((abSections (ProjectiveSpectrum.Proj.twistingSheaf (polyGrading R n) d)).obj
+  ToType ((abSections (AlgebraicGeometry.ProjectiveSpectrum.Proj.twistingSheaf (polyGrading R n) d)).obj
     (op (CechCochains.inter (X := TopCat.of (AlgebraicGeometry.Proj (polyGrading R n)))
       (basicOpenXAtUniverse R n) x)))
 
@@ -168,7 +168,7 @@ theorem coe_interChartAddEquiv (R : Type u) [CommRing R] (n : ℕ) (d : ℤ) (p 
         (Fin (n + 1) → ℤ) →₀ R)
       = ((chartSectionsAddEquivTwistChart R n d (Finset.image (chartIndices x) Finset.univ)
             (image_univ_nonempty (chartIndices x))
-            (res (abSections (ProjectiveSpectrum.Proj.twistingSheaf (polyGrading R n) d))
+            (res (abSections (AlgebraicGeometry.ProjectiveSpectrum.Proj.twistingSheaf (polyGrading R n) d))
               (inter_eq_basicOpen_chartDenom R n p x hx).ge u) :
           twistChart R n d (↑(Finset.image (chartIndices x) Finset.univ) :
             Set (Fin (n + 1)))) : (Fin (n + 1) → ℤ) →₀ R) :=
@@ -207,19 +207,19 @@ theorem coe_ordInterChartAddEquiv_restr (R : Type u) [CommRing R] (n : ℕ) (d :
     (u : twistInterSections R n d k.val) :
     ((ordInterChartAddEquiv R n d r l
           (CechCochains.restr (X := TopCat.of (AlgebraicGeometry.Proj (polyGrading R n)))
-            (abSections (ProjectiveSpectrum.Proj.twistingSheaf (polyGrading R n) d)) h u) :
+            (abSections (AlgebraicGeometry.ProjectiveSpectrum.Proj.twistingSheaf (polyGrading R n) d)) h u) :
         twistChart R n d (Set.range (chartIndices l.val))) : (Fin (n + 1) → ℤ) →₀ R)
       = ((ordInterChartAddEquiv R n d q k u :
           twistChart R n d (Set.range (chartIndices k.val))) : (Fin (n + 1) → ℤ) →₀ R) := by
   have hres :
-      res (abSections (ProjectiveSpectrum.Proj.twistingSheaf (polyGrading R n) d))
+      res (abSections (AlgebraicGeometry.ProjectiveSpectrum.Proj.twistingSheaf (polyGrading R n) d))
           (ord_inter_eq_basicOpen_chartDenom R n l).ge
           (CechCochains.restr (X := TopCat.of (AlgebraicGeometry.Proj (polyGrading R n)))
-            (abSections (ProjectiveSpectrum.Proj.twistingSheaf (polyGrading R n) d)) h u)
-        = res (abSections (ProjectiveSpectrum.Proj.twistingSheaf (polyGrading R n) d))
+            (abSections (AlgebraicGeometry.ProjectiveSpectrum.Proj.twistingSheaf (polyGrading R n) d)) h u)
+        = res (abSections (AlgebraicGeometry.ProjectiveSpectrum.Proj.twistingSheaf (polyGrading R n) d))
             (basicOpen_chartDenom_le R n (Finset.image (chartIndices k.val) Finset.univ)
               (Finset.image (chartIndices l.val) Finset.univ) hkl)
-            (res (abSections (ProjectiveSpectrum.Proj.twistingSheaf (polyGrading R n) d))
+            (res (abSections (AlgebraicGeometry.ProjectiveSpectrum.Proj.twistingSheaf (polyGrading R n) d))
               (ord_inter_eq_basicOpen_chartDenom R n k).ge u) :=
     (res_res _ _ h u).trans (res_res _ _ _ u).symm
   refine (coe_interChartAddEquiv R n d r l.val _ _).trans ?_
@@ -255,7 +255,7 @@ differ only by the universe lift of the coordinate indices. -/
 def twistOrdFamilyAddEquiv (R : Type u) [CommRing R] (n : ℕ) (d : ℤ) (p : ℕ) :
     CechCochains.OrdCochain (X := TopCat.of (AlgebraicGeometry.Proj (polyGrading R n)))
         (basicOpenXAtUniverse R n)
-        (abSections (ProjectiveSpectrum.Proj.twistingSheaf (polyGrading R n) d)) p
+        (abSections (AlgebraicGeometry.ProjectiveSpectrum.Proj.twistingSheaf (polyGrading R n) d)) p
       ≃+ ((i : OrdTuple n p) → twistChart R n d (Set.range i.val)) where
   toFun s i := ordInterChartAddEquiv R n d p (ordIndexUp n p i) (s (ordIndexUp n p i))
   invFun f i := (ordInterChartAddEquiv R n d p i).symm (f (ordIndexDown n p i))
@@ -273,7 +273,7 @@ the corresponding chart. -/
 def twistOrdCochainEquiv (R : Type u) [CommRing R] (n : ℕ) (d : ℤ) (p : ℕ) :
     CechCochains.OrdCochain (X := TopCat.of (AlgebraicGeometry.Proj (polyGrading R n)))
         (basicOpenXAtUniverse R n)
-        (abSections (ProjectiveSpectrum.Proj.twistingSheaf (polyGrading R n) d)) p
+        (abSections (AlgebraicGeometry.ProjectiveSpectrum.Proj.twistingSheaf (polyGrading R n) d)) p
       ≃+ laurentCechCochains R n d p :=
   (twistOrdFamilyAddEquiv R n d p).trans (ordChartEquiv R n d p).toAddEquiv.symm
 
@@ -282,7 +282,7 @@ components. -/
 theorem ordChartEquiv_twistOrdCochainEquiv (R : Type u) [CommRing R] (n : ℕ) (d : ℤ) (p : ℕ)
     (s : CechCochains.OrdCochain (X := TopCat.of (AlgebraicGeometry.Proj (polyGrading R n)))
       (basicOpenXAtUniverse R n)
-      (abSections (ProjectiveSpectrum.Proj.twistingSheaf (polyGrading R n) d)) p) :
+      (abSections (AlgebraicGeometry.ProjectiveSpectrum.Proj.twistingSheaf (polyGrading R n) d)) p) :
     ordChartEquiv R n d p (twistOrdCochainEquiv R n d p s) = twistOrdFamilyAddEquiv R n d p s :=
   (ordChartEquiv R n d p).apply_symm_apply _
 
@@ -292,7 +292,7 @@ cochain at that tuple. -/
 theorem coe_twistOrdCochainEquiv_apply (R : Type u) [CommRing R] (n : ℕ) (d : ℤ) (p : ℕ)
     (s : CechCochains.OrdCochain (X := TopCat.of (AlgebraicGeometry.Proj (polyGrading R n)))
       (basicOpenXAtUniverse R n)
-      (abSections (ProjectiveSpectrum.Proj.twistingSheaf (polyGrading R n) d)) p)
+      (abSections (AlgebraicGeometry.ProjectiveSpectrum.Proj.twistingSheaf (polyGrading R n) d)) p)
     (i : OrdTuple n p) :
     ((twistOrdCochainEquiv R n d p s : laurentCechCochains R n d p) : LaurentCochain R n)
         (Finset.image i.val Finset.univ)
@@ -321,22 +321,22 @@ by term and map by map. -/
 theorem twistOrdCochainEquiv_ordD (R : Type u) [CommRing R] (n : ℕ) (d : ℤ) (p : ℕ)
     (s : CechCochains.OrdCochain (X := TopCat.of (AlgebraicGeometry.Proj (polyGrading R n)))
       (basicOpenXAtUniverse R n)
-      (abSections (ProjectiveSpectrum.Proj.twistingSheaf (polyGrading R n) d)) p) :
+      (abSections (AlgebraicGeometry.ProjectiveSpectrum.Proj.twistingSheaf (polyGrading R n) d)) p) :
     twistOrdCochainEquiv R n d (p + 1)
         (CechCochains.ordD (X := TopCat.of (AlgebraicGeometry.Proj (polyGrading R n)))
           (basicOpenXAtUniverse R n)
-          (abSections (ProjectiveSpectrum.Proj.twistingSheaf (polyGrading R n) d)) p s)
+          (abSections (AlgebraicGeometry.ProjectiveSpectrum.Proj.twistingSheaf (polyGrading R n) d)) p s)
       = laurentCechDiffRestrict R n d p (twistOrdCochainEquiv R n d p s) := by
   refine (ordChartEquiv R n d (p + 1)).injective
     ((ordChartEquiv_twistOrdCochainEquiv R n d (p + 1) _).trans
       (funext fun i => Subtype.ext ?_))
   have hd : CechCochains.ordD (X := TopCat.of (AlgebraicGeometry.Proj (polyGrading R n)))
         (basicOpenXAtUniverse R n)
-        (abSections (ProjectiveSpectrum.Proj.twistingSheaf (polyGrading R n) d)) p s
+        (abSections (AlgebraicGeometry.ProjectiveSpectrum.Proj.twistingSheaf (polyGrading R n) d)) p s
         (ordIndexUp n (p + 1) i)
       = ∑ j : Fin (p + 2), ((-1 : ℤ) ^ (j : ℕ)) •
           CechCochains.restr (X := TopCat.of (AlgebraicGeometry.Proj (polyGrading R n)))
-            (abSections (ProjectiveSpectrum.Proj.twistingSheaf (polyGrading R n) d))
+            (abSections (AlgebraicGeometry.ProjectiveSpectrum.Proj.twistingSheaf (polyGrading R n) d))
             (CechCochains.inter_le_omit (basicOpenXAtUniverse R n)
               (ordIndexUp n (p + 1) i).val j)
             (s (ordIndexUp n p ⟨i.val ∘ j.succAbove,

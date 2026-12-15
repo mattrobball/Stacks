@@ -59,7 +59,7 @@ transformation `D ⟹ const c.pt`, followed by the identification of the colimit
 diagram with its value, is the canonical map `colimit D ⟶ c.pt`. This is what lets a statement
 about `colimMap`, such as `CategoryTheory.Limits.Cocone.isColimitOfIsIsoColimMapι`, be applied to
 `colimit.desc`. -/
-theorem colimMap_comp_constPointIso {J : Type u} [Category.{u} J] [IsConnected J]
+theorem colimMap_comp_constPointIso {J : Type u} [Category.{u} J] [CategoryTheory.IsConnected J]
     {C : Type*} [Category C] {D : J ⥤ C} [HasColimitsOfShape J C] (c : Cocone D) :
     colimMap c.ι ≫ ((colimit.isColimit _).coconePointUniqueUpToIso
         (isColimitConstCocone J c.pt)).hom = colimit.desc D c := by
@@ -110,7 +110,7 @@ def isColimit_cocone_of_exists_mem (F : X.Modules) (κ : Cardinal.{u})
     IsFiltered.of_equivalence (equivSmallModel _)
   have : HasExactColimitsOfShape (CardinalGeneratedQuasicoherentSubobject F κ) X.Modules :=
     HasExactColimitsOfShape.of_domain_equivalence X.Modules (equivSmallModel _).symm
-  have : IsConnected (CardinalGeneratedQuasicoherentSubobject F κ) := IsFiltered.isConnected _
+  have : CategoryTheory.IsConnected (CardinalGeneratedQuasicoherentSubobject F κ) := IsFiltered.isConnected _
   have : ∀ G : CardinalGeneratedQuasicoherentSubobject F κ,
       Mono ((cardinalGeneratedQuasicoherentSubobjectCocone F κ).ι.app G) :=
     fun G => Subobject.arrow_mono G.obj

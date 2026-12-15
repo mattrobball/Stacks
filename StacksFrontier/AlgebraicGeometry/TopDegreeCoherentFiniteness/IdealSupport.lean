@@ -12,13 +12,15 @@ open neighbourhood of the generic point, so `𝒪_Z/ℐ` is supported off that o
 supported at the generic point.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite TopologicalSpace
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite _root_.TopologicalSpace
 
 universe u
 
 namespace AlgebraicGeometry.TopDegree
+open scoped _root_.AlgebraicGeometry
 
 /-- The source of an epimorphism of abelian groups has a nonzero element if the target does. -/
 private theorem exists_ne_zero_of_epi {A B : Ab.{u}} (f : A ⟶ B) [Epi f] {b : B} (hb : b ≠ 0) :
@@ -28,10 +30,10 @@ private theorem exists_ne_zero_of_epi {A B : Ab.{u}} (f : A ⟶ B) [Epi f] {b : 
 
 /-- **A nonzero quasi-coherent ideal of an integral scheme fills a neighbourhood of the generic
 point**, in the form: the inclusion is an isomorphism over an open containing the generic point. -/
-theorem exists_isIso_restrict_ideal_ι {Z : Scheme.{u}} [IsIntegral Z]
+theorem exists_isIso_restrict_ideal_ι {Z : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsIntegral Z]
     (H : (SheafOfModules.unit Z.ringCatSheaf).Submodule) (hz : ¬ IsZero H.toSheafOfModules) :
     ∃ U : Z.Opens, genericPoint Z ∈ U ∧
-      IsIso ((Scheme.Modules.restrictFunctor U.ι).map H.ι) := by
+      IsIso ((AlgebraicGeometry.Scheme.Modules.restrictFunctor U.ι).map H.ι) := by
   classical
   have hs : ∃ (U : Z.Opens) (s : Γ(H.toSheafOfModules, U)),
       (s.val : Γ(Z, U)) ≠ 0 := by
@@ -49,10 +51,10 @@ theorem exists_isIso_restrict_ideal_ι {Z : Scheme.{u}} [IsIntegral Z]
   let t : Γ(Z, U) := s.val
   let V := Z.basicOpen t
   have hV : (V : Set Z).Nonempty :=
-    V.ne_bot_iff_nonempty.mp (fun h => hs ((basicOpen_eq_bot_iff t).mp h))
+    V.ne_bot_iff_nonempty.mp (fun h => hs ((AlgebraicGeometry.basicOpen_eq_bot_iff t).mp h))
   have hξ : genericPoint Z ∈ V :=
     ((genericPoint_spec Z).mem_open_set_iff V.isOpen).mpr (by simpa using hV)
-  refine ⟨V, hξ, Scheme.Modules.Hom.isIso_iff_isIso_app.mpr fun W => ?_⟩
+  refine ⟨V, hξ, AlgebraicGeometry.Scheme.Modules.Hom.isIso_iff_isIso_app.mpr fun W => ?_⟩
   let W' : Z.Opens := V.ι ''ᵁ W
   have hWV : W' ≤ V := by simpa [W'] using V.ι.image_le_opensRange W
   let k : W' ⟶ U := homOfLE (hWV.trans (Z.basicOpen_le t))
@@ -73,26 +75,26 @@ theorem exists_isIso_restrict_ideal_ι {Z : Scheme.{u}} [IsIntegral Z]
       (a' * (↑(v⁻¹) : Γ(Z, W'))) htH
     change (a' * (↑(v⁻¹) : Γ(Z, W'))) * ((Z.presheaf.map k.op) t) ∈ _ at h
     rwa [← hv, mul_assoc, Units.inv_mul, mul_one] at h
-  have : Mono (Scheme.Modules.Hom.app ((Scheme.Modules.restrictFunctor V.ι).map H.ι) W) :=
+  have : Mono (AlgebraicGeometry.Scheme.Modules.Hom.app ((AlgebraicGeometry.Scheme.Modules.restrictFunctor V.ι).map H.ι) W) :=
     (AddCommGrpCat.mono_iff_injective _).mpr Subtype.val_injective
-  have : Epi (Scheme.Modules.Hom.app ((Scheme.Modules.restrictFunctor V.ι).map H.ι) W) :=
+  have : Epi (AlgebraicGeometry.Scheme.Modules.Hom.app ((AlgebraicGeometry.Scheme.Modules.restrictFunctor V.ι).map H.ι) W) :=
     (AddCommGrpCat.epi_iff_surjective _).mpr fun a => ⟨⟨a, htop.ge trivial⟩, rfl⟩
   exact isIso_of_mono_of_epi _
 
 
 /-- A nonzero quasi-coherent ideal of an integral scheme is supported at the generic point. -/
-theorem genericPoint_mem_supp_ideal {Z : Scheme.{u}} [IsIntegral Z]
+theorem genericPoint_mem_supp_ideal {Z : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsIntegral Z]
     (H : (SheafOfModules.unit Z.ringCatSheaf).Submodule) (hz : ¬ IsZero H.toSheafOfModules) :
     genericPoint Z ∈ SheafOfModules.supp H.toSheafOfModules := by
   obtain ⟨U, hU, hi⟩ := exists_isIso_restrict_ideal_ι H hz
   have := hi
   have hst : IsIso ((TopCat.Presheaf.stalkFunctor Ab.{u} (genericPoint Z)).map
-      (Scheme.Modules.Hom.mapPresheaf H.ι)) :=
+      (AlgebraicGeometry.Scheme.Modules.Hom.mapPresheaf H.ι)) :=
     (NatIso.isIso_map_iff
-      (Scheme.Modules.restrictStalkNatIso U.ι (⟨genericPoint Z, hU⟩ : U)) H.ι).mp
+      (AlgebraicGeometry.Scheme.Modules.restrictStalkNatIso U.ι (⟨genericPoint Z, hU⟩ : U)) H.ι).mp
         (by
-          change IsIso ((Scheme.Modules.toPresheaf _ ⋙ TopCat.Presheaf.stalkFunctor Ab.{u} _).map
-            ((Scheme.Modules.restrictFunctor U.ι).map H.ι))
+          change IsIso ((AlgebraicGeometry.Scheme.Modules.toPresheaf _ ⋙ TopCat.Presheaf.stalkFunctor Ab.{u} _).map
+            ((AlgebraicGeometry.Scheme.Modules.restrictFunctor U.ι).map H.ι))
           infer_instance)
   let O : Z.Modules := SheafOfModules.unit Z.ringCatSheaf
   have h1 : O.presheaf.germ ⊤ (genericPoint Z) trivial (1 : Γ(Z, ⊤)) ≠ 0 := by
@@ -108,14 +110,14 @@ theorem genericPoint_mem_supp_ideal {Z : Scheme.{u}} [IsIntegral Z]
     change (Z.presheaf.map k.op) 1 = (Z.presheaf.map l.op) 0 at hW
     simp at hW
   have : Epi ((TopCat.Presheaf.stalkFunctor Ab.{u} (genericPoint Z)).map
-    (Scheme.Modules.Hom.mapPresheaf H.ι)) := inferInstance
+    (AlgebraicGeometry.Scheme.Modules.Hom.mapPresheaf H.ι)) := inferInstance
   exact @exists_ne_zero_of_epi _ _ _ this _ h1
 
 /-- A point in the support of a module is carried into the support of its direct image along a
 closed immersion. -/
-theorem mem_supp_pushforward_of_mem {W X : Scheme.{u}} (i : W ⟶ X) [IsClosedImmersion i]
+theorem mem_supp_pushforward_of_mem {W X : AlgebraicGeometry.Scheme.{u}} (i : W ⟶ X) [AlgebraicGeometry.IsClosedImmersion i]
     (F : W.Modules) (x : W) (hx : x ∈ SheafOfModules.supp F) :
-    i.base x ∈ SheafOfModules.supp ((Scheme.Modules.pushforward i).obj F) := by
+    i.base x ∈ SheafOfModules.supp ((AlgebraicGeometry.Scheme.Modules.pushforward i).obj F) := by
   let a := @TopCat.Presheaf.stalkPushforward Ab.{u} _ AddCommGrpCat.hasColimitsOfSize.{u, u, u} _ _
     i.base F.presheaf x
   have : IsIso a := @TopCat.Presheaf.stalkPushforward.stalkPushforward_iso_of_isInducing
@@ -127,11 +129,11 @@ theorem mem_supp_pushforward_of_mem {W X : Scheme.{u}} (i : W ⟶ X) [IsClosedIm
 
 /-- **The direct image of a nonzero ideal of an integral closed subscheme is supported on the
 whole subscheme**, in the form: every closed set containing its support contains the image. -/
-theorem range_subset_of_supp_pushforward_ideal_subset {W X : Scheme.{u}} (i : W ⟶ X)
-    [IsClosedImmersion i] [IsIntegral W]
+theorem range_subset_of_supp_pushforward_ideal_subset {W X : AlgebraicGeometry.Scheme.{u}} (i : W ⟶ X)
+    [AlgebraicGeometry.IsClosedImmersion i] [AlgebraicGeometry.IsIntegral W]
     (H : (SheafOfModules.unit W.ringCatSheaf).Submodule) (hz : ¬ IsZero H.toSheafOfModules)
     (T : Set X) (hTc : IsClosed T)
-    (hT : SheafOfModules.supp ((Scheme.Modules.pushforward i).obj H.toSheafOfModules) ⊆ T) :
+    (hT : SheafOfModules.supp ((AlgebraicGeometry.Scheme.Modules.pushforward i).obj H.toSheafOfModules) ⊆ T) :
     Set.range i.base ⊆ T := by
   have hη := hT (mem_supp_pushforward_of_mem i _ _ (genericPoint_mem_supp_ideal H hz))
   rintro _ ⟨w, rfl⟩
@@ -141,3 +143,4 @@ theorem range_subset_of_supp_pushforward_ideal_subset {W X : Scheme.{u}} (i : W 
 end AlgebraicGeometry.TopDegree
 
 end
+end Stacks

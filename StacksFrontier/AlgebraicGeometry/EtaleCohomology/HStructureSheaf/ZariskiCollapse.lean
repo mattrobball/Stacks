@@ -59,13 +59,15 @@ finite presentation.
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite TopologicalSpace
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite _root_.TopologicalSpace
 
 universe u
 
 namespace AlgebraicGeometry.BigHOver
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigHSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigHSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **The small Zariski site of `S` inside the big h category over `S`**: an open `V` of `S` goes
 to the open immersion `V ⟶ S`. -/
@@ -88,14 +90,14 @@ theorem opensHypercover_mem_fppfPrecoverage {U : S.Opens} (R : Sieve U)
     (opensHypercover B S hS R).presieve₀ ∈ fppfPrecoverage B S hS ((opensToBigH B S hS).obj U) := by
   refine ⟨opensHypercover B S hS R, rfl, ?_⟩
   rw [PreZeroHypercover.presieve₀_map, PreZeroHypercover.presieve₀, Presieve.map_ofArrows,
-    Scheme.fppfPrecoverage, Scheme.ofArrows_mem_precoverage_iff]
+    AlgebraicGeometry.Scheme.fppfPrecoverage, AlgebraicGeometry.Scheme.ofArrows_mem_precoverage_iff]
   refine ⟨fun x ↦ ?_, fun i ↦ ?_⟩
   · obtain ⟨V, g, hg, hV⟩ := hR x.val x.property
     refine ⟨⟨⟨V, g, hg⟩⟩, ⟨⟨x.val, hV⟩, ?_⟩⟩
     change S.homOfLE (leOfHom g) _ = x
-    exact (Scheme.homOfLE_apply' (leOfHom g) x.val hV).trans (Subtype.ext rfl)
-  · have : IsOpenImmersion ((BigHOver.toScheme B S hS).map ((opensHypercover B S hS R).f i)) :=
-      inferInstanceAs (IsOpenImmersion (S.homOfLE (leOfHom i.down.2.val)))
+    exact (AlgebraicGeometry.Scheme.homOfLE_apply' (leOfHom g) x.val hV).trans (Subtype.ext rfl)
+  · have : AlgebraicGeometry.IsOpenImmersion ((BigHOver.toScheme B S hS).map ((opensHypercover B S hS R).f i)) :=
+      inferInstanceAs (AlgebraicGeometry.IsOpenImmersion (S.homOfLE (leOfHom i.down.2.val)))
     exact ⟨inferInstance, inferInstance⟩
 
 /-- **The small Zariski site of `S` is cover preserving into the big h site over `S`**: an open
@@ -154,7 +156,7 @@ cohomology of an abelian h sheaf `F` vanishes in degree `p` over every affine op
 `R^p ε_* F = 0`: the affine opens below an open of `S` cover it. -/
 theorem isZero_rightDerived_zariskiRestriction (F : Sheaf (BigHOver.topology B S hS)
     AddCommGrpCat.{u}) (p : ℕ)
-    (hF : ∀ V : S.Opens, IsAffineOpen V →
+    (hF : ∀ V : S.Opens, AlgebraicGeometry.IsAffineOpen V →
       IsZero ((((sheafSections (BigHOver.topology B S hS) AddCommGrpCat.{u}).obj
         (op ((opensToBigH B S hS).obj V))).rightDerived p).obj F)) :
     IsZero (((zariskiRestriction B S hS).rightDerived p).obj F) :=
@@ -170,7 +172,7 @@ abelian h sheaf `F` whose higher cohomology over every affine open of `S` vanish
 This is the Leray collapse `Stacks.Cohomology.BiggerSite.rightDerivedSectionsCollapseIso` along
 the inclusion of the small Zariski site, at the open `⊤`, which goes to a final object. -/
 def rightDerivedSectionsFinalIsoZariski (F : Sheaf (BigHOver.topology B S hS) AddCommGrpCat.{u})
-    (hF : ∀ (V : S.Opens), IsAffineOpen V → ∀ p : ℕ, 0 < p →
+    (hF : ∀ (V : S.Opens), AlgebraicGeometry.IsAffineOpen V → ∀ p : ℕ, 0 < p →
       IsZero ((((sheafSections (BigHOver.topology B S hS) AddCommGrpCat.{u}).obj
         (op ((opensToBigH B S hS).obj V))).rightDerived p).obj F))
     (i : ℕ) :
@@ -178,7 +180,7 @@ def rightDerivedSectionsFinalIsoZariski (F : Sheaf (BigHOver.topology B S hS) Ad
         (op (BigHOver.final B S hS))).rightDerived i).obj F ≅
       (((sheafSections (Opens.grothendieckTopology S) AddCommGrpCat.{u}).obj
         (op ⊤)).rightDerived i).obj ((zariskiRestriction B S hS).obj F) :=
-  ((Functor.rightDerivedIsoOfNatIso ((sheafSections (BigHOver.topology B S hS)
+  ((CategoryTheory.Functor.rightDerivedIsoOfNatIso ((sheafSections (BigHOver.topology B S hS)
       AddCommGrpCat.{u}).mapIso (opensToBigHTopIsoFinal B S hS).op) i).app F) ≪≫
     (Stacks.Cohomology.BiggerSite.rightDerivedSectionsCollapseIso
       (Opens.grothendieckTopology S) (BigHOver.topology B S hS) (opensToBigH B S hS) F ⊤ i
@@ -188,3 +190,4 @@ def rightDerivedSectionsFinalIsoZariski (F : Sheaf (BigHOver.topology B S hS) Ad
 end Collapse
 
 end AlgebraicGeometry.BigHOver
+end Stacks

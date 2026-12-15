@@ -87,15 +87,17 @@ carries a 0AJ2 attribute.
 * [Stacks Project, Tag 09ZU](https://stacks.math.columbia.edu/tag/09ZU)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Stacks.Thickenings
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Stacks.Thickenings
 
 namespace AlgebraicGeometry.FormalSpace
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-! ### The affine case -/
 
@@ -104,13 +106,13 @@ schemes is a **thickening**. It is an `abbrev` so that the instances of `Morphis
 inherits -- stability under composition and under base change -- are found by instance
 resolution. -/
 private abbrev IsThickeningSite : MorphismProperty (BigFppfOver B S hS) :=
-  MorphismProperty.inverseImage (@IsThickening : MorphismProperty Scheme.{u})
+  MorphismProperty.inverseImage (@IsThickening : MorphismProperty AlgebraicGeometry.Scheme.{u})
     (BigFppfOver.toScheme B S hS)
 
 private instance isStableUnderBaseChange_isThickeningSite :
     (IsThickeningSite B S hS).IsStableUnderBaseChange :=
   BigFppfOver.isStableUnderBaseChange_inverseImage B S hS
-    (@IsThickening : MorphismProperty Scheme.{u})
+    (@IsThickening : MorphismProperty AlgebraicGeometry.Scheme.{u})
 
 /-- **The fibre product of two affine formal algebraic spaces over a formal algebraic space is a
 formal algebraic space.**
@@ -128,17 +130,17 @@ theorem isFormalAlgebraicSpace_pullback_of_isAffineFormal_of_isFormal
     (hZ : IsFormalAlgebraicSpace B S hS Z)
     (hX : IsAffineFormalAlgebraicSpace B S hS X)
     (hY : IsAffineFormalAlgebraicSpace B S hS Y) :
-    IsFormalAlgebraicSpace B S hS (pullback p q) := by
+    IsFormalAlgebraicSpace B S hS (Limits.pullback p q) := by
   classical
   let J := BigFppfOver.topology B S hS
   let : HasColimitsOfSize.{u + 1, u + 1} (FppfSheaf B S hS) := Sheaf.instHasColimitsOfSize
   have : J.Subcanonical := bigFppfOver_subcanonical B S hS
-  have : (Sheaf.sheafifiedYoneda J).Full := inferInstance
-  have : (Sheaf.sheafifiedYoneda J).Faithful := inferInstance
-  have : PreservesLimitsOfShape WalkingCospan (Sheaf.sheafifiedYoneda J) :=
+  have : (CategoryTheory.Sheaf.sheafifiedYoneda J).Full := inferInstance
+  have : (CategoryTheory.Sheaf.sheafifiedYoneda J).Faithful := inferInstance
+  have : PreservesLimitsOfShape WalkingCospan (CategoryTheory.Sheaf.sheafifiedYoneda J) :=
     preservesLimitsOfShape_walkingCospan_sheafifiedYoneda B S hS
   have hZrep := hasRepresentableRelativeProducts_of_isFormalAlgebraicSpace B S hS hZ
-  have hset : SatisfiesSetTheoreticCondition B S hS (pullback p q) :=
+  have hset : SatisfiesSetTheoreticCondition B S hS (Limits.pullback p q) :=
     satisfiesSetTheoreticCondition_pullback' B S hS p q hZrep hX.1
       (hasRepresentableRelativeProducts_of_isAffineFormalAlgebraicSpace B S hS hX) hY.1
       (hasRepresentableRelativeProducts_of_isAffineFormalAlgebraicSpace B S hS hY)
@@ -151,75 +153,75 @@ theorem isFormalAlgebraicSpace_pullback_of_isAffineFormal_of_isFormal
   let : Nonempty I₂ := hne₂
   let : IsDirected I₂ (· ≤ ·) := hdir₂
   set F₁ : I₁ ⥤ FppfSheaf B S hS :=
-    D₁ ⋙ BigAffineFppf.inclusion B S hS ⋙ Sheaf.sheafifiedYoneda J with hF₁
+    D₁ ⋙ BigAffineFppf.inclusion B S hS ⋙ CategoryTheory.Sheaf.sheafifiedYoneda J with hF₁
   set F₂ : I₂ ⥤ FppfSheaf B S hS :=
-    D₂ ⋙ BigAffineFppf.inclusion B S hS ⋙ Sheaf.sheafifiedYoneda J with hF₂
+    D₂ ⋙ BigAffineFppf.inclusion B S hS ⋙ CategoryTheory.Sheaf.sheafifiedYoneda J with hF₂
   set c₁ := colimit.cocone F₁ with hc₁
   set c₂ := colimit.cocone F₂ with hc₂
   set a : c₁.pt ⟶ Z := eX.inv ≫ p with ha
   set b : c₂.pt ⟶ Z := eY.inv ≫ q with hb
-  have h₁ : IsUniversalColimit c₁ := sheaf_filteredColimit_isUniversalColimit J F₁
-  have h₂ : IsUniversalColimit c₂ := sheaf_filteredColimit_isUniversalColimit J F₂
+  have h₁ : IsUniversalColimit c₁ := CategoryTheory.Limits.sheaf_filteredColimit_isUniversalColimit J F₁
+  have h₂ : IsUniversalColimit c₂ := CategoryTheory.Limits.sheaf_filteredColimit_isUniversalColimit J F₂
   -- the two-variable diagram of stages, reindexed by the product preorder
   set Θ := CategoryTheory.prodPreorderEquivalence I₁ I₂ with hΘ
-  set Big := Functor.uncurry.obj (relativeProductDiagram c₁ c₂ a b) with hBig
+  set Big := Functor.uncurry.obj (CategoryTheory.Limits.relativeProductDiagram c₁ c₂ a b) with hBig
   set E₀ : CategoryTheory.ProdPreorder I₁ I₂ ⥤ FppfSheaf B S hS := Θ.functor ⋙ Big with hE₀
-  have hE₀colim : IsColimit ((relativeProductCocone c₁ c₂ a b).whisker Θ.functor) :=
-    (isColimit_relativeProductCocone c₁ c₂ a b h₁ h₂).whiskerEquivalence Θ
+  have hE₀colim : IsColimit ((CategoryTheory.Limits.relativeProductCocone c₁ c₂ a b).whisker Θ.functor) :=
+    (CategoryTheory.Limits.isColimit_relativeProductCocone c₁ c₂ a b h₁ h₂).whiskerEquivalence Θ
   -- every stage is represented by an object of the site
   have hess : ∀ l : CategoryTheory.ProdPreorder I₁ I₂,
-      (Sheaf.sheafifiedYoneda J).essImage (E₀.obj l) := by
+      (CategoryTheory.Sheaf.sheafifiedYoneda J).essImage (E₀.obj l) := by
     intro l
     obtain ⟨P, pr, fs, hpb⟩ := hZrep (c₁.ι.app (Θ.functor.obj l).1 ≫ a)
       (c₂.ι.app (Θ.functor.obj l).2 ≫ b)
     exact ⟨P, ⟨hpb.isoPullback⟩⟩
-  set Dsite := Functor.essImage.liftFunctor E₀ (Sheaf.sheafifiedYoneda J) hess with hDsite
-  have eD : Dsite ⋙ Sheaf.sheafifiedYoneda J ≅ E₀ :=
-    Functor.essImage.liftFunctorCompIso E₀ (Sheaf.sheafifiedYoneda J) hess
+  set Dsite := Functor.essImage.liftFunctor E₀ (CategoryTheory.Sheaf.sheafifiedYoneda J) hess with hDsite
+  have eD : Dsite ⋙ CategoryTheory.Sheaf.sheafifiedYoneda J ≅ E₀ :=
+    Functor.essImage.liftFunctorCompIso E₀ (CategoryTheory.Sheaf.sheafifiedYoneda J) hess
   -- the transitions of the lifted diagram are thickenings
   have hthick : ∀ ⦃l m : CategoryTheory.ProdPreorder I₁ I₂⦄ (f : l ⟶ m),
       IsThickening ((BigFppfOver.toScheme B S hS).map (Dsite.map f)) := by
     intro l m f
     have : ((IsThickeningSite B S hS).relative
-        (Sheaf.sheafifiedYoneda J)).IsStableUnderBaseChange :=
+        (CategoryTheory.Sheaf.sheafifiedYoneda J)).IsStableUnderBaseChange :=
       MorphismProperty.relative_isStableUnderBaseChange (IsThickeningSite B S hS)
     have : (IsThickeningSite B S hS).IsStableUnderComposition :=
       MorphismProperty.IsStableUnderComposition.inverseImage (BigFppfOver.toScheme B S hS)
     have : ((IsThickeningSite B S hS).relative
-        (Sheaf.sheafifiedYoneda J)).IsStableUnderComposition :=
+        (CategoryTheory.Sheaf.sheafifiedYoneda J)).IsStableUnderComposition :=
       MorphismProperty.relative_isStableUnderComposition (IsThickeningSite B S hS)
     -- the first-variable leg
-    have hQ₁ : (IsThickeningSite B S hS).relative (Sheaf.sheafifiedYoneda J)
+    have hQ₁ : (IsThickeningSite B S hS).relative (CategoryTheory.Sheaf.sheafifiedYoneda J)
         (F₁.map (Θ.functor.map f).1) :=
       MorphismProperty.relative_map (hD₁ (Θ.functor.map f).1)
-    have hbase : (IsThickeningSite B S hS).relative (Sheaf.sheafifiedYoneda J)
-        (relativeBaseTransition c₁ c₂ a b (Θ.functor.map f).1 (Θ.functor.obj l).2) :=
+    have hbase : (IsThickeningSite B S hS).relative (CategoryTheory.Sheaf.sheafifiedYoneda J)
+        (CategoryTheory.Limits.relativeBaseTransition c₁ c₂ a b (Θ.functor.map f).1 (Θ.functor.obj l).2) :=
       MorphismProperty.IsStableUnderBaseChange.of_isPullback
-        (isPullback_relativeBaseTransition c₁ c₂ a b
+        (CategoryTheory.Limits.isPullback_relativeBaseTransition c₁ c₂ a b
           (Θ.functor.map f).1 (Θ.functor.obj l).2).flip hQ₁
     -- the second-variable leg
-    have hQ₂ : (IsThickeningSite B S hS).relative (Sheaf.sheafifiedYoneda J)
+    have hQ₂ : (IsThickeningSite B S hS).relative (CategoryTheory.Sheaf.sheafifiedYoneda J)
         (F₂.map (Θ.functor.map f).2) :=
       MorphismProperty.relative_map (hD₂ (Θ.functor.map f).2)
-    have hstage : (IsThickeningSite B S hS).relative (Sheaf.sheafifiedYoneda J)
-        (relativeStageTransition c₁ c₂ a b (Θ.functor.obj m).1 (Θ.functor.map f).2) :=
+    have hstage : (IsThickeningSite B S hS).relative (CategoryTheory.Sheaf.sheafifiedYoneda J)
+        (CategoryTheory.Limits.relativeStageTransition c₁ c₂ a b (Θ.functor.obj m).1 (Θ.functor.map f).2) :=
       MorphismProperty.IsStableUnderBaseChange.of_isPullback
-        (equifibered_relativeStageSnd c₁ c₂ a b (Θ.functor.obj m).1
+        (CategoryTheory.Limits.equifibered_relativeStageSnd c₁ c₂ a b (Θ.functor.obj m).1
           (Θ.functor.map f).2).flip hQ₂
-    have hcomp : (IsThickeningSite B S hS).relative (Sheaf.sheafifiedYoneda J) (E₀.map f) := by
-      change (IsThickeningSite B S hS).relative (Sheaf.sheafifiedYoneda J)
+    have hcomp : (IsThickeningSite B S hS).relative (CategoryTheory.Sheaf.sheafifiedYoneda J) (E₀.map f) := by
+      change (IsThickeningSite B S hS).relative (CategoryTheory.Sheaf.sheafifiedYoneda J)
         (Big.map (Θ.functor.map f))
-      rw [uncurry_relativeProductDiagram_map]
+      rw [CategoryTheory.Limits.uncurry_relativeProductDiagram_map]
       exact MorphismProperty.comp_mem _ _ _ hbase hstage
-    have harr : Arrow.mk ((Dsite ⋙ Sheaf.sheafifiedYoneda J).map f) ≅ Arrow.mk (E₀.map f) :=
+    have harr : Arrow.mk ((Dsite ⋙ CategoryTheory.Sheaf.sheafifiedYoneda J).map f) ≅ Arrow.mk (E₀.map f) :=
       Arrow.isoMk (eD.app l) (eD.app m) (eD.hom.naturality f).symm
     change IsThickeningSite B S hS (Dsite.map f)
     exact MorphismProperty.of_relative_map
       ((MorphismProperty.arrow_mk_iso_iff
-        (P := (IsThickeningSite B S hS).relative (Sheaf.sheafifiedYoneda J)) harr).mpr hcomp)
+        (P := (IsThickeningSite B S hS).relative (CategoryTheory.Sheaf.sheafifiedYoneda J)) harr).mpr hcomp)
   -- the fibre product is the colimit of the lifted diagram
   refine isFormalAlgebraicSpace_of_colimit_siteThickenings B S hS Dsite hthick
-    (pullback p q) hset ⟨?_⟩
+    (Limits.pullback p q) hset ⟨?_⟩
   have hsq : IsPullback (pullback.fst a b ≫ eX.inv) (pullback.snd a b ≫ eY.inv) p q := by
     refine (IsPullback.of_hasPullback a b).of_iso (Iso.refl _) eX.symm eY.symm (Iso.refl _)
       ?_ ?_ ?_ ?_
@@ -250,7 +252,7 @@ theorem isFormalAlgebraicSpace_pullback_of_isFormalAlgebraicSpace
     (hZ : IsFormalAlgebraicSpace B S hS Z)
     (hX : IsFormalAlgebraicSpace B S hS X)
     (hY : IsFormalAlgebraicSpace B S hS Y) :
-    IsFormalAlgebraicSpace B S hS (pullback p q) :=
+    IsFormalAlgebraicSpace B S hS (Limits.pullback p q) :=
   isFormalAlgebraicSpace_pullback_of_affineStages_of_representableProducts B S hS p q
     (hasRepresentableRelativeProducts_of_isFormalAlgebraicSpace B S hS hZ) hX hY
     (fun _X' _Y' p' q' hX' hY' ↦
@@ -271,7 +273,7 @@ theorem isFormalAlgebraicSpace_pullback_chart_of_isFormalAlgebraicSpace
     (hY : IsFormalAlgebraicSpace B S hS Y)
     (hV : IsAffineFormalAlgebraicSpace B S hS V)
     (hX : IsFormalAlgebraicSpace B S hS X) :
-    IsFormalAlgebraicSpace B S hS (pullback v f) :=
+    IsFormalAlgebraicSpace B S hS (Limits.pullback v f) :=
   isFormalAlgebraicSpace_pullback_of_isFormalAlgebraicSpace B S hS v f hY
     (isFormalAlgebraicSpace_of_isAffineFormalAlgebraicSpace B S hS hV) hX
 
@@ -305,3 +307,4 @@ instance hasPullbacks_formalAlgebraicSpaces : HasPullbacks (FormalAlgebraicSpace
 end AlgebraicGeometry.FormalSpace
 
 end
+end Stacks

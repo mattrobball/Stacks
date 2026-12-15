@@ -44,13 +44,13 @@ known.
 -/
 
 attribute [local instance high]
-  CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
-  CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
+  Stacks.CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
+  Stacks.CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
 
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry
-open Stacks.DeRhamDirectImage AlgebraicGeometry.DeRhamLerayHirsch
+open Stacks.DeRhamDirectImage _root_.Stacks.AlgebraicGeometry.DeRhamLerayHirsch
 open Stacks.Cohomology.DerivedAdjunctionOnRingedSpaces (derivedPushforward)
 open scoped Stacks.StandardDerivedModel
 
@@ -60,7 +60,7 @@ attribute [-instance] CategoryTheory.catToReflQuiver
 
 -- The statements mix the `Modules` and `ModuleSheaves` spellings of the categories of modules,
 -- which agree only at default transparency; these make them agree for unification.
-attribute [local implicit_reducible] AlgebraicGeometry.RingedSpace.inverseImage
+attribute [local implicit_reducible] Stacks.AlgebraicGeometry.RingedSpace.inverseImage
 
 namespace Stacks.DeRham.BlowupTriangle
 
@@ -115,11 +115,11 @@ variable {X Y S : Scheme.{u}} (f : X ⟶ Y) (g : Y ⟶ S) (L : X.Modules)
 /-- The first Chern class `c₁^{dR}(ℒ) ∈ H^2_{dR}(X/S)` of an invertible module, relative to `S`
 through `f ≫ g`, in the degree `((2 : ℕ) : ℤ)` of the Leray--Hirsch morphism of its powers. -/
 abbrev chernClassTwo :
-    SheafOfModules.deRhamCohomology (Scheme.Hom.deRhamAlgebras (f ≫ g))
-      (SheafOfModules.deRhamDifferential (Scheme.Hom.deRhamAlgebras (f ≫ g))) ((2 : ℕ) : ℤ) :=
-  SheafOfModules.deRhamCohomologyFirstChernClass (X := X.toRingedSpace)
-    (Scheme.Hom.deRhamAlgebras (f ≫ g))
-    (SheafOfModules.deRhamDifferential (Scheme.Hom.deRhamAlgebras (f ≫ g))) L
+    AlgebraicGeometry.SheafOfModules.deRhamCohomology (AlgebraicGeometry.Scheme.Hom.deRhamAlgebras (f ≫ g))
+      (AlgebraicGeometry.SheafOfModules.deRhamDifferential (AlgebraicGeometry.Scheme.Hom.deRhamAlgebras (f ≫ g))) ((2 : ℕ) : ℤ) :=
+  AlgebraicGeometry.SheafOfModules.deRhamCohomologyFirstChernClass (X := X.toRingedSpace)
+    (AlgebraicGeometry.Scheme.Hom.deRhamAlgebras (f ≫ g))
+    (AlgebraicGeometry.SheafOfModules.deRhamDifferential (AlgebraicGeometry.Scheme.Hom.deRhamAlgebras (f ≫ g))) L
     (Stacks.SheafOfModules.IsInvertible.ofAlgebraicGeometry _ _ L hL)
 
 /-- The untwisted map of [Stacks, Tag 0FU7] for `c₁^{dR}(ℒ)` is the untwisted map of the class

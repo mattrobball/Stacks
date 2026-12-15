@@ -55,7 +55,7 @@ theorem corrMap_lof_lof_tmul {X Y : (SmoothProjectiveScheme k).FullSubcategory} 
     haveI := isIso_dimPart_self_ι Y.obj.hom hY.relativeDimension
     (corrMap hA hB hC X Y 0 n (DirectSum.lof ℚ ℕ _ d (DirectSum.lof ℚ ℕ _ e (q ⊗ₜ[ℤ] α))) a :
         W.H Y) =
-      (q : F) • (W.blockAct hA.perfectPairing hX hY (W.cycleClassRing (prod X Y) d
+      (q : F) • (W.blockAct hA.perfectPairing hX hY (W.cycleClassRing (WeilCohomology.SmoothProjectiveScheme.prod X Y) d
         (chowGroupToCodimension (X ⊗ Y).obj.hom ((e : ℤ) - 0) d
           (chowPushforwardOfIso (fieldChowSituation k)
             (prodBase (partBase X.obj.hom d) (partBase Y.obj.hom e))
@@ -78,14 +78,14 @@ theorem corrMap_lof_lof_tmul {X Y : (SmoothProjectiveScheme k).FullSubcategory} 
   have hXd' := isNonemptyEquidimensional_part X hXd
   have hYe' := isNonemptyEquidimensional_part Y hYe
   have hcc : W.corrClass (part X d) (part Y e) e 0 d (blockEquiv X Y d e 0 (q ⊗ₜ[ℤ] α)) =
-      (q : F) • W.pull (prodMap (partι X d) (partι Y e)) (W.cycleClassRing (prod X Y) d
+      (q : F) • W.pull (prodMap (partι X d) (partι Y e)) (W.cycleClassRing (WeilCohomology.SmoothProjectiveScheme.prod X Y) d
         T) := by
-    change (q : F) • W.cycleClassRing (prod (part X d) (part Y e)) d
-      (chowGroupToCodimension (prod (part X d) (part Y e)).obj.hom ((e : ℤ) - 0) d α) = _
+    change (q : F) • W.cycleClassRing (WeilCohomology.SmoothProjectiveScheme.prod (part X d) (part Y e)) d
+      (chowGroupToCodimension (WeilCohomology.SmoothProjectiveScheme.prod (part X d) (part Y e)).obj.hom ((e : ℤ) - 0) d α) = _
     congr 1
     have h₁ := cycleClassRing_codimensionGysin hC.pullback (partι X d ⊗ₘ partι Y e) d
       T
-    exact (congrArg (W.cycleClassRing (prod (part X d) (part Y e)) d)
+    exact (congrArg (W.cycleClassRing (WeilCohomology.SmoothProjectiveScheme.prod (part X d) (part Y e)) d)
       (codimensionGysin_chowGroupToCodimension_partTransport hX.relativeDimension
         hY.relativeDimension ((e : ℤ) - 0) d α)).symm.trans h₁
   rw [corrMap_lof_lof, blockMap_of_nonempty hA hB hC n hXd hYe]

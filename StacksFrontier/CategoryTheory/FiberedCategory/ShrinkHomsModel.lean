@@ -28,36 +28,39 @@ morphism of the fibre over `p a` from `a` to the chosen pullback of `b` along `�
   `w`-small base whose fibres have `w`-small hom sets is locally `w`-small.
 -/
 
+namespace Stacks
 @[expose] public section
 
 namespace CategoryTheory
+open scoped _root_.CategoryTheory
 
 universe w v₁ v₂ u₁ u₂
 
 namespace Functor
+open scoped _root_.CategoryTheory.Functor
 
-variable {𝒞 : Type u₁} [Category.{v₁} 𝒞] {𝒳 : Type u₂} [Category.{v₂} 𝒳]
+variable {𝒞 : Type u₁} [CategoryTheory.Category.{v₁} 𝒞] {𝒳 : Type u₂} [CategoryTheory.Category.{v₂} 𝒳]
 
 /-- A prefibred category over a locally `w`-small base whose fibres have `w`-small hom sets is
 locally `w`-small. -/
-theorem locallySmall_of_small_fiberHom (p : 𝒳 ⥤ 𝒞) [p.IsPreFibered] [LocallySmall.{w} 𝒞]
-    (h : ∀ (U : 𝒞) (x y : p.Fiber U), Small.{w} (x ⟶ y)) : LocallySmall.{w} 𝒳 where
+theorem locallySmall_of_small_fiberHom (p : 𝒳 ⥤ 𝒞) [p.IsPreFibered] [CategoryTheory.LocallySmall.{w} 𝒞]
+    (h : ∀ (U : 𝒞) (x y : p.Fiber U), Small.{w} (x ⟶ y)) : CategoryTheory.LocallySmall.{w} 𝒳 where
   hom_small a b := by
     let Y : (p.obj a ⟶ p.obj b) → p.Fiber (p.obj a) := fun φ =>
-      Fiber.mk (IsPreFibered.pullbackObj_proj (rfl : p.obj b = p.obj b) φ)
-    have key (α : a ⟶ b) : ∃ β : a ⟶ IsPreFibered.pullbackObj (rfl : p.obj b = p.obj b) (p.map α),
-        IsHomLift p (𝟙 (p.obj a)) β ∧
-          β ≫ IsPreFibered.pullbackMap (rfl : p.obj b = p.obj b) (p.map α) = α :=
-      have := IsHomLift.map (p := p) α
-      ⟨_, IsCartesian.map_isHomLift p (p.map α) _ α,
-        IsCartesian.fac p (p.map α) (IsPreFibered.pullbackMap rfl (p.map α)) α⟩
+      CategoryTheory.Functor.Fiber.mk (CategoryTheory.Functor.IsPreFibered.pullbackObj_proj (rfl : p.obj b = p.obj b) φ)
+    have key (α : a ⟶ b) : ∃ β : a ⟶ CategoryTheory.Functor.IsPreFibered.pullbackObj (rfl : p.obj b = p.obj b) (p.map α),
+        CategoryTheory.Functor.IsHomLift p (𝟙 (p.obj a)) β ∧
+          β ≫ CategoryTheory.Functor.IsPreFibered.pullbackMap (rfl : p.obj b = p.obj b) (p.map α) = α :=
+      have := CategoryTheory.Functor.IsHomLift.map (p := p) α
+      ⟨_, CategoryTheory.Functor.IsCartesian.map_isHomLift p (p.map α) _ α,
+        CategoryTheory.Functor.IsCartesian.fac p (p.map α) (CategoryTheory.Functor.IsPreFibered.pullbackMap rfl (p.map α)) α⟩
     choose lift hlift hfac using key
-    let F : (a ⟶ b) → Σ φ : p.obj a ⟶ p.obj b, (Fiber.mk (rfl : p.obj a = p.obj a) ⟶ Y φ) :=
+    let F : (a ⟶ b) → Σ φ : p.obj a ⟶ p.obj b, (CategoryTheory.Functor.Fiber.mk (rfl : p.obj a = p.obj a) ⟶ Y φ) :=
       fun α => ⟨p.map α, ⟨lift α, hlift α⟩⟩
-    let G : (Σ φ : p.obj a ⟶ p.obj b, (Fiber.mk (rfl : p.obj a = p.obj a) ⟶ Y φ)) → (a ⟶ b) :=
-      fun s => (show a ⟶ IsPreFibered.pullbackObj (rfl : p.obj b = p.obj b) s.1 from s.2.val) ≫
-        IsPreFibered.pullbackMap (rfl : p.obj b = p.obj b) s.1
-    have (φ : p.obj a ⟶ p.obj b) : Small.{w} (Fiber.mk (rfl : p.obj a = p.obj a) ⟶ Y φ) :=
+    let G : (Σ φ : p.obj a ⟶ p.obj b, (CategoryTheory.Functor.Fiber.mk (rfl : p.obj a = p.obj a) ⟶ Y φ)) → (a ⟶ b) :=
+      fun s => (show a ⟶ CategoryTheory.Functor.IsPreFibered.pullbackObj (rfl : p.obj b = p.obj b) s.1 from s.2.val) ≫
+        CategoryTheory.Functor.IsPreFibered.pullbackMap (rfl : p.obj b = p.obj b) s.1
+    have (φ : p.obj a ⟶ p.obj b) : Small.{w} (CategoryTheory.Functor.Fiber.mk (rfl : p.obj a = p.obj a) ⟶ Y φ) :=
       h _ _ _
     exact small_of_injective (f := F) (Function.LeftInverse.injective (g := G) hfac)
 
@@ -67,7 +70,7 @@ end CategoryTheory
 
 namespace StacksRepresentableCFG
 
-open CategoryTheory
+open CategoryTheory _root_.CategoryTheory
 
 universe w v₁ v₂ u₁ u₂
 
@@ -103,3 +106,4 @@ noncomputable def shrinkHomsEquivalenceOver (p : 𝒳 ⥤ 𝒞) [LocallySmall.{w
 end StacksRepresentableCFG
 
 end
+end Stacks

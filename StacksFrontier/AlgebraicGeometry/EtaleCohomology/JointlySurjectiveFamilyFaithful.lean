@@ -42,17 +42,19 @@ point.
 * [Stacks Project, Tag 04FN](https://stacks.math.columbia.edu/tag/04FN)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 section Stalks
 
-variable (B : BigEtaleSite.{u}) (X : Scheme.{u}) (hX : B.Contains X)
+variable (B : BigEtaleSite.{u}) (X : AlgebraicGeometry.Scheme.{u}) (hX : B.Contains X)
 
 /-- **Two morphisms of sheaves of sets on the small étale site with the same germs are equal.**
 Over every object of the site the sieve on which the two images of a section agree is covering,
@@ -143,3 +145,4 @@ public theorem jointlyFaithful_smallEtaleSetPullback
 end AlgebraicGeometry
 
 end
+end Stacks

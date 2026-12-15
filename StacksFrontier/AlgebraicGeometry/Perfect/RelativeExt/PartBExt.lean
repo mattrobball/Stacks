@@ -46,7 +46,7 @@ variable {S : Scheme.{u}} (L : DStd S)
 
 /-- **`Ext^i_{𝒪_S}(L, ℱ)`**, for an object `L` of `D(𝒪_S)` and an `𝒪_S`-module `ℱ`. -/
 abbrev baseExtGroup (F : SheafOfModules.{u} (structureSheafRing S.toRingedSpace)) (i : ℤ) :=
-  DerivedCategory.Ext L ((DerivedCategory.singleFunctor _ 0).obj F) i
+  CategoryTheory.DerivedCategory.Ext L ((DerivedCategory.singleFunctor _ 0).obj F) i
 
 /-- **Functoriality of `Ext^i_{𝒪_S}(L, ℱ)` in `ℱ`.** -/
 def baseExtMap (i : ℤ) {F F' : SheafOfModules.{u} (structureSheafRing S.toRingedSpace)}
@@ -96,7 +96,7 @@ variable {U S : Scheme.{u}} {g : U ⟶ S} {G : CochainComplex (TModules U.toRing
 include hb hcolim hη in
 /-- **`Hom(L, N) ≃+ Hom(E, Φ N)`**, `ψ ↦ η ≫ Φ(ψ)`, naturally in `N ∈ D^+_QCoh(𝒪_S)`. -/
 def partBTheta :
-    ShiftedHom.NaturalHomIdentification (𝟭 (DStd S)) (partBΦ hG) L E (plusQCohDerived S) where
+    CategoryTheory.ShiftedHom.NaturalHomIdentification (𝟭 (DStd S)) (partBΦ hG) L E (plusQCohDerived S) where
   equiv N hN := AddEquiv.ofBijective
     (AddMonoidHom.mk' (fun ψ : L ⟶ N => η ≫ (partBΦ hG).map ψ) fun ψ ψ' => by
       change η ≫ (partBΦ hG).map (ψ + ψ') = η ≫ (partBΦ hG).map ψ + η ≫ (partBΦ hG).map ψ'
@@ -126,7 +126,7 @@ include hb hcolim hη in
 of `partBTheta` to shifted morphisms, read through `Φ(ℱ[0]) ≅ 𝒢 ⊗ g^*ℱ`. -/
 def partBExtIso (i : ℤ) (F : SheafOfModules.{u} (structureSheafRing S.toRingedSpace))
     (hF : F.IsQuasicoherent) : baseExtGroup L F i ≃+ relativeExtGroup g G E F i :=
-  (@ShiftedHom.transport _ _ _ _ _ _ _ _ _ _ _ _ _ (Functor.CommShift.id _)
+  (@CategoryTheory.ShiftedHom.transport _ _ _ _ _ _ _ _ _ _ _ _ _ (Functor.CommShift.id _)
     (pullbackTensorDerivedFunctor_commShift hG) _ _ _
     (partBTheta (D := D) (hG := hG) (b := b) (hb := hb) (hcolim := hcolim)
       (η := η) (hη := hη)) (plusQCohDerived_shift S) _
@@ -140,7 +140,7 @@ theorem partBExtIso_naturality (i : ℤ)
     (hF' : F'.IsQuasicoherent) (v : F ⟶ F') (z : baseExtGroup L F i) :
     partBExtIso D hG b hb hcolim η hη i F' hF' (baseExtMap L i v z) =
       relativeExtMap g G E i v (partBExtIso D hG b hb hcolim η hη i F hF z) := by
-  have h1 := @ShiftedHom.transport_naturality _ _ _ _ _ _ _ _ _ _ _ _ _ (Functor.CommShift.id _)
+  have h1 := @CategoryTheory.ShiftedHom.transport_naturality _ _ _ _ _ _ _ _ _ _ _ _ _ (Functor.CommShift.id _)
     (pullbackTensorDerivedFunctor_commShift hG) _ _ _
     (partBTheta D hG b hb hcolim η hη) (plusQCohDerived_shift S) _ _
     (plusQCohDerived_single S F hF)
@@ -157,7 +157,7 @@ theorem partBExtIso_naturality (i : ℤ)
     ((Category.assoc _ _ _).trans ((congrArg (_ ≫ ·) e).trans (Category.assoc _ _ _).symm))
 
 /-- Inverting the isomorphisms in a square of connecting morphisms. -/
-theorem _root_.CategoryTheory.ShiftedHom.conj_iso_symm {C : Type*} [Category C] [HasShift C ℤ]
+theorem _root_.Stacks.CategoryTheory.ShiftedHom.conj_iso_symm {C : Type*} [Category C] [HasShift C ℤ]
     {Y₃ Y₁ Z₃ Z₁ : C} (δ : ShiftedHom Y₃ Y₁ (1 : ℤ)) (δ' : ShiftedHom Z₃ Z₁ (1 : ℤ))
     (e₃ : Y₃ ≅ Z₃) (e₁ : Y₁ ≅ Z₁) (h : δ ≫ e₁.hom⟦(1 : ℤ)⟧' = e₃.hom ≫ δ') :
     δ' ≫ e₁.inv⟦(1 : ℤ)⟧' = e₃.inv ≫ δ := by
@@ -174,7 +174,7 @@ theorem partBExtIso_boundary
     (h : 1 + n = m) (z : baseExtGroup L A.X₃ n) :
     partBExtIso D hG b hb hcolim η hη m A.X₁ h₁ (baseExtBoundaryMap L hA n m h z) =
       relativeExtBoundaryMap E hG hA n m h (partBExtIso D hG b hb hcolim η hη n A.X₃ h₃ z) := by
-  have h1 := @ShiftedHom.transport_comp_map _ _ _ _ _ _ _ _ _ _ _ _ _ (Functor.CommShift.id _)
+  have h1 := @CategoryTheory.ShiftedHom.transport_comp_map _ _ _ _ _ _ _ _ _ _ _ _ _ (Functor.CommShift.id _)
     (pullbackTensorDerivedFunctor_commShift hG) _ _ _
     (partBTheta D hG b hb hcolim η hη) (plusQCohDerived_shift S) _ _
     (plusQCohDerived_single S A.X₃ h₃)
@@ -182,9 +182,9 @@ theorem partBExtIso_boundary
   rw [ShiftedHom.id_map] at h1
   have hδ2 := map_singleδ_relativeExtTargetIso_shiftedHom hG hA
   exact (congrArg (· ≫ ((relativeExtTargetIso hG).hom.app A.X₁)⟦m⟧') h1).trans
-    (ShiftedHom.comp_conj' _ _ (relativeExtBoundary hG hA)
+    (CategoryTheory.ShiftedHom.comp_conj' _ _ (relativeExtBoundary hG hA)
       ((relativeExtTargetIso hG).app A.X₃) ((relativeExtTargetIso hG).app A.X₁)
-      (ShiftedHom.conj_iso_symm _ _ _ _ hδ2) h)
+      (CategoryTheory.ShiftedHom.conj_iso_symm _ _ _ _ hδ2) h)
 
 include hG hb hcolim in
 /-- **The coprojections `dₙ` are isomorphisms on cohomology in any range of degrees bounded below
@@ -200,14 +200,14 @@ end Stage
 
 /-- **`L ∈ D(𝒪_S)` is pseudo-coherent**, in the sense of [Stacks, Tag 08FT]. -/
 abbrev IsPseudoCoherentObject {S : Scheme.{u}} (L : DStd S) : Prop :=
-  RingedSpace.IsPseudoCoherent (X := S.toRingedSpace) L
+  AlgebraicGeometry.RingedSpace.IsPseudoCoherent (X := S.toRingedSpace) L
 
 /-- **The system of `PartBApproxSystem` has a homotopy colimit**, with coprojections. -/
 theorem exists_isHomotopyColimitWith_partBSystem {U S : Scheme.{u}} {g : U ⟶ S}
     {G : CochainComplex (TModules U.toRingedSpace) ℤ} {E : DStd U} (D : PartBApproxSystem g G E)
     [HasCoproduct (partBSystem D).obj] :
     ∃ (L : DStd S) (d : ∀ n, (partBSystem D).obj n ⟶ L),
-      IsHomotopyColimitWith (partBSystem D) L d := by
+      CategoryTheory.Pretriangulated.IsHomotopyColimitWith (partBSystem D) L d := by
   obtain ⟨L, hL⟩ := CategoryTheory.Triangulated.exists_isHomotopyColimit (partBSystem D)
   obtain ⟨d, hd⟩ := hL.exists_isHomotopyColimitWith
   exact ⟨L, d, hd⟩

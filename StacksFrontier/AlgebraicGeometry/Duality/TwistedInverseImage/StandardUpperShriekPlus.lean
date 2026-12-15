@@ -154,7 +154,7 @@ end BoundedBelow
 
 section FTS
 
-variable {S : Scheme.{u}} [IsNoetherian S] {X Y : AlgebraicGeometry.FTS S} (f : X ⟶ Y)
+variable {S : Scheme.{u}} [AlgebraicGeometry.IsNoetherian S] {X Y : AlgebraicGeometry.FTS S} (f : X ⟶ Y)
 
 /-- **Clause (4)(a) of [Stacks, Section 0AU3] at the constructed twisted inverse image.** Let `S`
 be a Noetherian scheme, let `f : X ⟶ Y` be a morphism of `AlgebraicGeometry.FTS S` and let `K` be

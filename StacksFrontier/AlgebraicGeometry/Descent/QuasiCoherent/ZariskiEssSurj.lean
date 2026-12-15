@@ -248,7 +248,7 @@ theorem unit_pullbackPushforwardAdjunction_comp (h : Z' ⟶ Z) (c : Z'' ⟶ Z') 
           ((pullback h).obj A)) ≫
         (pushforwardComp c h).hom.app _ ≫
         (pushforward (c ≫ h)).map ((pullbackComp c h).hom.app A) := by
-  have key := unit_conjugateEquiv (Adjunction.comp
+  have key := unit_conjugateEquiv (CategoryTheory.Adjunction.comp
       (pullbackPushforwardAdjunction h) (pullbackPushforwardAdjunction c))
       (pullbackPushforwardAdjunction (c ≫ h)) (pullbackComp c h).inv A
   rw [conjugateEquiv_pullbackComp_inv, CategoryTheory.Adjunction.comp_unit_app] at key
@@ -325,7 +325,7 @@ private theorem isIso_pushUnit_homOfLE_app_of_inf_le {S : Scheme.{u}} (Ua W V : 
 theorem pullHom_eq' {Z₁ Z₂ Y Y' : Scheme.{u}} {M₁ : Z₁.Modules} {M₂ : Z₂.Modules}
     (f₁ : Y ⟶ Z₁) (f₂ : Y ⟶ Z₂) (φ : (pullback f₁).obj M₁ ⟶ (pullback f₂).obj M₂)
     (c : Y' ⟶ Y) (gf₁ : Y' ⟶ Z₁) (gf₂ : Y' ⟶ Z₂) (h₁ : c ≫ f₁ = gf₁) (h₂ : c ≫ f₂ = gf₂) :
-    pullHom (F := modulePullbackPseudofunctor) (M₁ := M₁) (M₂ := M₂) φ c gf₁ gf₂ h₁ h₂ =
+    pullHom (F := AlgebraicGeometry.modulePullbackPseudofunctor) (M₁ := M₁) (M₂ := M₂) φ c gf₁ gf₂ h₁ h₂ =
       ((pullbackComp c f₁).app M₁ ≪≫ (pullbackCongr h₁).app M₁).inv ≫ (pullback c).map φ ≫
         ((pullbackComp c f₂).app M₂ ≪≫ (pullbackCongr h₂).app M₂).hom := by
   subst h₁ h₂
@@ -348,7 +348,7 @@ theorem pullbackCompHom_comp_pullHom {Z₁ Z₂ Y Y' : Scheme.{u}} {M₁ : Z₁.
     (f₁ : Y ⟶ Z₁) (f₂ : Y ⟶ Z₂) (φ : (pullback f₁).obj M₁ ⟶ (pullback f₂).obj M₂)
     (c : Y' ⟶ Y) (gf₁ : Y' ⟶ Z₁) (gf₂ : Y' ⟶ Z₂) (h₁ : c ≫ f₁ = gf₁) (h₂ : c ≫ f₂ = gf₂)
     (ψ : (pullback gf₁).obj M₁ ⟶ (pullback gf₂).obj M₂)
-    (hψ : pullHom (F := modulePullbackPseudofunctor) (M₁ := M₁) (M₂ := M₂) φ c gf₁ gf₂ h₁ h₂ =
+    (hψ : pullHom (F := AlgebraicGeometry.modulePullbackPseudofunctor) (M₁ := M₁) (M₂ := M₂) φ c gf₁ gf₂ h₁ h₂ =
       ψ) :
     pullbackCompHom c f₁ gf₁ h₁ M₁ ≫ ψ =
       (pullback c).map φ ≫ pullbackCompHom c f₂ gf₂ h₂ M₂ := by
@@ -362,7 +362,7 @@ theorem pullbackCompHom_comp_pullHom {Z₁ Z₂ Y Y' : Scheme.{u}} {M₁ : Z₁.
 section Transitions
 
 variable {I : Type v} {U : I → S.Opens}
-  (D : modulePullbackPseudofunctor.DescentData (fun i ↦ (U i).ι))
+  (D : AlgebraicGeometry.modulePullbackPseudofunctor.DescentData (fun i ↦ (U i).ι))
 
 /-- The pushforward to `S` of the restriction of `D.obj a` to an open `W ≤ U a`. -/
 def descentRestrict (W : S.Opens) (a : I) (haW : W ≤ U a) : S.Modules :=
@@ -549,10 +549,10 @@ they are indexed by a subtype of `S.Opens`, hence by a type in the universe of t
 whatever the universe of the original index type. -/
 theorem essSurj_toDescentData_of_opens
     (hopens : ∀ (T : Scheme.{u}) (J : Type u) (W : J → T.Opens), ⨆ j, W j = ⊤ →
-      (modulePullbackPseudofunctor.toDescentData (fun j ↦ (W j).ι)).EssSurj)
+      (AlgebraicGeometry.modulePullbackPseudofunctor.toDescentData (fun j ↦ (W j).ι)).EssSurj)
     {S : Scheme.{u}} {I : Type v} {Y : I → Scheme.{u}} (f : ∀ i, Y i ⟶ S)
     [∀ i, IsOpenImmersion (f i)] (hf : ⨆ i, (f i).opensRange = ⊤) :
-    (modulePullbackPseudofunctor.toDescentData f).EssSurj := by
+    (AlgebraicGeometry.modulePullbackPseudofunctor.toDescentData f).EssSurj := by
   obtain ⟨K, W, hW, hfac⟩ : ∃ (K : Type u) (W : K → S.Opens), (⨆ j, W j = ⊤) ∧
       ∀ j, ∃ (i : I) (b : (W j).toScheme ⟶ Y i), (W j).ι = b ≫ f i := by
     refine ⟨↥(Set.range fun i ↦ (f i).opensRange), Subtype.val, le_antisymm le_top ?_, ?_⟩
@@ -566,7 +566,7 @@ theorem essSurj_toDescentData_of_opens
   have := hopens S K W hW
   have := (fullyFaithfulToDescentData hWι).full
   have := (fullyFaithfulToDescentData hWι).faithful
-  have : (modulePullbackPseudofunctor.toDescentData fun j ↦ (W j).ι).IsEquivalence := { }
+  have : (AlgebraicGeometry.modulePullbackPseudofunctor.toDescentData fun j ↦ (W j).ι).IsEquivalence := { }
   have h₁ : Sieve.ofArrows _ (fun j ↦ (W j).ι) ∈ Scheme.zariskiTopology.{u} S := by
     refine Precoverage.generate_mem_toGrothendieck ?_
     rw [Scheme.ofArrows_mem_precoverage_iff]
@@ -580,7 +580,7 @@ theorem essSurj_toDescentData_of_opens
     obtain ⟨i, b, hb⟩ := hfac j
     exact ⟨i, a ≫ b, by rw [hb, Category.assoc]⟩
   have := Pseudofunctor.DescentData.isEquivalence_toDescentData_of_sieve_le
-    modulePullbackPseudofunctor h₁ h₂ (f := f)
+    AlgebraicGeometry.modulePullbackPseudofunctor h₁ h₂ (f := f)
   infer_instance
 
 
@@ -733,7 +733,7 @@ theorem unit_comp_pushforward_map (g : Z ⟶ S) (h : Z' ⟶ Z) (g' : Z' ⟶ S) (
 for `c ≫ h = k`, at `A`, is `Stacks.Descent.pullbackCompHom c h k hk A`. -/
 theorem mapComp'_inv_app_eq (c : Z'' ⟶ Z') (h : Z' ⟶ Z) (k : Z'' ⟶ Z) (hk : c ≫ h = k)
     (A : Z.Modules) :
-    (modulePullbackPseudofunctor.mapComp' h.op.toLoc c.op.toLoc k.op.toLoc
+    (AlgebraicGeometry.modulePullbackPseudofunctor.mapComp' h.op.toLoc c.op.toLoc k.op.toLoc
         (by rw [← Quiver.Hom.comp_toLoc, ← op_comp, hk])).inv.toNatTrans.app A =
       pullbackCompHom c h k hk A := by
   subst hk; rfl
@@ -758,16 +758,16 @@ theorem ofObj_hom_comp_mapComp'_inv_app {C : Type u₂} [Category.{v₂} C]
 theorem ofObj_hom_comp_pullbackCompHom {I : Type v} {Y : I → Scheme.{u}} {f : ∀ i, Y i ⟶ S}
     (N : S.Modules) {T : Scheme.{u}} (q : T ⟶ S) {i₁ i₂ : I}
     (f₁ : T ⟶ Y i₁) (f₂ : T ⟶ Y i₂) (h₁ : f₁ ≫ f i₁ = q) (h₂ : f₂ ≫ f i₂ = q) :
-    (Pseudofunctor.DescentData.ofObj (F := modulePullbackPseudofunctor) (f := f) N).hom
+    (Pseudofunctor.DescentData.ofObj (F := AlgebraicGeometry.modulePullbackPseudofunctor) (f := f) N).hom
           q f₁ f₂ h₁ h₂ ≫ pullbackCompHom f₂ (f i₂) q h₂ N =
       pullbackCompHom f₁ (f i₁) q h₁ N := by
   rw [← mapComp'_inv_app_eq f₂ (f i₂) q h₂ N, ← mapComp'_inv_app_eq f₁ (f i₁) q h₁ N]
-  exact ofObj_hom_comp_mapComp'_inv_app (F := modulePullbackPseudofunctor) N q f₁ f₂ h₁ h₂
+  exact ofObj_hom_comp_mapComp'_inv_app (F := AlgebraicGeometry.modulePullbackPseudofunctor) N q f₁ f₂ h₁ h₂
 
 section Retype
 
 variable {I : Type v} {U : I → S.Opens}
-  (D : modulePullbackPseudofunctor.DescentData (fun i ↦ (U i).ι))
+  (D : AlgebraicGeometry.modulePullbackPseudofunctor.DescentData (fun i ↦ (U i).ι))
 
 /-- **`D.obj a`, retyped as an object of `(U a).toScheme.Modules`.**  A term of type
 `↑(AlgebraicGeometry.modulePullbackPseudofunctor.obj _)` is definitionally one of type
@@ -983,7 +983,7 @@ def chosenPullback₃Opens (U₁ U₂ U₃ : S.Opens) :
 section Glue
 
 variable {I : Type u} {U : I → S.Opens}
-  (D : modulePullbackPseudofunctor.DescentData (fun i ↦ (U i).ι))
+  (D : AlgebraicGeometry.modulePullbackPseudofunctor.DescentData (fun i ↦ (U i).ι))
 
 /-- The restriction of `D.obj a` to an open `W ≤ U a`, pushed forward to `S`.  This is
 `Stacks.Descent.descentRestrict` written with `Stacks.Descent.descentObj`, so that the
@@ -1180,12 +1180,12 @@ end Glue
 hypothesis on the family is needed: the glued module `Stacks.Descent.glueModule` restricts to
 the given descent datum over every member, whether or not they cover `S`. -/
 theorem essSurj_toDescentData_opens {S : Scheme.{u}} {I : Type u} (U : I → S.Opens) :
-    (modulePullbackPseudofunctor.toDescentData (fun i ↦ (U i).ι)).EssSurj where
+    (AlgebraicGeometry.modulePullbackPseudofunctor.toDescentData (fun i ↦ (U i).ι)).EssSurj where
   mem_essImage D := by
     choose e he using fun i ↦ exists_pullbackIso (U i).ι
       (glueMatchedπ (glueFst D) (glueSnd D) i) (isIso_restrictFunctor_map_glueMatchedπ D i)
     refine ⟨glueModule D, ⟨(Pseudofunctor.DescentData'.descentDataEquivalence
-      modulePullbackPseudofunctor (fun a b ↦ chosenPullbackOpens (U a) (U b))
+      AlgebraicGeometry.modulePullbackPseudofunctor (fun a b ↦ chosenPullbackOpens (U a) (U b))
       (fun a b c ↦ chosenPullback₃Opens (U a) (U b) (U c))).fullyFaithfulInverse.preimageIso
         (Pseudofunctor.DescentData'.isoMk (fun i ↦ e i) ?_)⟩⟩
     intro i₁ i₂
@@ -1203,7 +1203,7 @@ theorem essSurj_toDescentData_opens {S : Scheme.{u}} {I : Type u} (U : I → S.O
 `AlgebraicGeometry.modulePullbackPseudofunctor` an equivalence for such a family. -/
 theorem essSurj_toDescentData_zariski {S : Scheme.{u}} {I : Type v} {Y : I → Scheme.{u}}
     (f : ∀ i, Y i ⟶ S) [∀ i, IsOpenImmersion (f i)] (hf : ⨆ i, (f i).opensRange = ⊤) :
-    (modulePullbackPseudofunctor.toDescentData f).EssSurj :=
+    (AlgebraicGeometry.modulePullbackPseudofunctor.toDescentData f).EssSurj :=
   essSurj_toDescentData_of_opens (fun _ _ V _ ↦ essSurj_toDescentData_opens V) f hf
 
 /-- **The effectivity half of Stacks 023E.**  Every quasi-coherent descent datum for a family
@@ -1214,14 +1214,14 @@ half is `Stacks.Descent.nonempty_fullyFaithful_canonicalDescentFunctor_zariski`.
 @[stacks 023E "zariski_effectivity"]
 theorem isEffective_zariski {S : Scheme.{u}} {I : Type v} {Y : I → Scheme.{u}}
     (f : ∀ i, Y i ⟶ S) [∀ i, IsOpenImmersion (f i)] (hf : ⨆ i, (f i).opensRange = ⊤)
-    (D : QuasicoherentDescentData f) : D.IsEffective :=
+    (D : AlgebraicGeometry.QuasicoherentDescentData f) : D.IsEffective :=
   have := essSurj_toDescentData_zariski f hf
   isEffective_of_essSurj_zariski f hf D
 
 /-- **The effectivity half of Stacks 023E**, for an open covering of a scheme in the form of an
 `AlgebraicGeometry.Scheme.OpenCover`. -/
 theorem isEffective_openCover {S : Scheme.{u}} (𝒰 : Scheme.OpenCover.{v} S)
-    (D : QuasicoherentDescentData 𝒰.f) : D.IsEffective :=
+    (D : AlgebraicGeometry.QuasicoherentDescentData 𝒰.f) : D.IsEffective :=
   isEffective_zariski 𝒰.f 𝒰.iSup_opensRange D
 
 end Stacks.Descent

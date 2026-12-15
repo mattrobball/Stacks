@@ -60,7 +60,7 @@ namespace MvPolynomial
 
 /-- A rational polynomial is determined by its values at integral tuples. -/
 @[sga "6 V 2.6" "partial"]
-theorem eq_of_eval_intCast {σ : Type*} {P Q : MvPolynomial σ ℚ}
+theorem _root_.Stacks.MvPolynomial.eq_of_eval_intCast {σ : Type*} {P Q : MvPolynomial σ ℚ}
     (h : ∀ n : σ → ℤ, eval (fun i ↦ (n i : ℚ)) P = eval (fun i ↦ (n i : ℚ)) Q) : P = Q := by
   refine funext_set (fun _ ↦ Set.range ((↑) : ℤ → ℚ))
     (fun _ ↦ Set.infinite_range_of_injective Int.cast_injective) fun x hx ↦ ?_
@@ -104,18 +104,18 @@ theorem twistedSheaf_fin_zero (F : X.Modules) (L : Fin 0 → X.Modules)
 
 /-- The tensor product of a coherent module on `X` with an invertible module is coherent. -/
 def TensorInvertibleCoherent (X : Scheme.{u}) : Prop :=
-  ∀ (M N : X.Modules), M.IsCoherent → Stacks.Ample.IsInvertibleModule X N →
-    (((Stacks.SheafOfModules.Tensor.sheafTensor ⟨X.presheaf, Presheaf.isSheaf_of_isSheaf_comp _
+  ∀ (M N : X.Modules), (Root.SheafOfModules.IsCoherent M) → Stacks.Ample.IsInvertibleModule X N →
+    (Root.SheafOfModules.IsCoherent (((Stacks.SheafOfModules.Tensor.sheafTensor ⟨X.presheaf, Presheaf.isSheaf_of_isSheaf_comp _
       X.presheaf (forget₂ CommRingCat RingCat)
-      (Stacks.SheafInternalHom.isSheaf_structureRingPresheaf X)⟩).obj M).obj N).IsCoherent
+      (Stacks.SheafInternalHom.isSheaf_structureRingPresheaf X)⟩).obj M).obj N))
 
 /-- If the tensor product of a coherent module with an invertible module on `X` is always
 coherent, then every twist of a coherent module `F` is coherent. -/
 theorem twistedSheaf_isCoherent (hstep : TensorInvertibleCoherent X) (F : X.Modules)
-    [F.IsCoherent] (L : Fin r → X.Modules) [∀ i, Stacks.Ample.IsInvertibleModule X (L i)]
-    (n : Fin r → ℤ) : (twistedSheaf F L n).IsCoherent := by
-  suffices H : ∀ (l : List (Fin r)) (M : X.Modules), M.IsCoherent →
-      (l.foldl (fun M i ↦ twistStep (L i) (n i) M) M).IsCoherent from
+    [(Root.SheafOfModules.IsCoherent F)] (L : Fin r → X.Modules) [∀ i, Stacks.Ample.IsInvertibleModule X (L i)]
+    (n : Fin r → ℤ) : (Root.SheafOfModules.IsCoherent (twistedSheaf F L n)) := by
+  suffices H : ∀ (l : List (Fin r)) (M : X.Modules), (Root.SheafOfModules.IsCoherent M) →
+      (Root.SheafOfModules.IsCoherent (l.foldl (fun M i ↦ twistStep (L i) (n i) M) M)) from
     H (List.finRange r) F inferInstance
   intro l
   induction l with
@@ -132,15 +132,15 @@ variable (k : Type u) [Field k]
 the value of `P` is `χ(X, F ⊗ L₁^{⊗ n₁} ⊗ ⋯ ⊗ L_r^{⊗ n_r})`. -/
 def RepresentsEulerCharacteristics (f : X ⟶ Spec (.of k)) [IsProper f] (F : X.Modules)
     (L : Fin r → X.Modules) [∀ i, Stacks.Ample.IsInvertibleModule X (L i)]
-    [∀ n, (twistedSheaf F L n).IsCoherent] (P : MvPolynomial (Fin r) ℚ) : Prop :=
+    [∀ n, (Root.SheafOfModules.IsCoherent (twistedSheaf F L n))] (P : MvPolynomial (Fin r) ℚ) : Prop :=
   ∀ n : Fin r → ℤ, MvPolynomial.eval (fun i ↦ (n i : ℚ)) P =
-    ((eulerCharacteristic k f (twistedSheaf F L n) : ℤ) : ℚ)
+    ((AlgebraicGeometry.eulerCharacteristic k f (twistedSheaf F L n) : ℤ) : ℚ)
 
 /-- Two rational polynomials whose values at every integral tuple are the Euler characteristics
 of the twists of `F` are equal. -/
 theorem eq_of_representsEulerCharacteristics (f : X ⟶ Spec (.of k)) [IsProper f] (F : X.Modules)
     (L : Fin r → X.Modules) [∀ i, Stacks.Ample.IsInvertibleModule X (L i)]
-    [∀ n, (twistedSheaf F L n).IsCoherent] {P Q : MvPolynomial (Fin r) ℚ}
+    [∀ n, (Root.SheafOfModules.IsCoherent (twistedSheaf F L n))] {P Q : MvPolynomial (Fin r) ℚ}
     (hP : RepresentsEulerCharacteristics k f F L P)
     (hQ : RepresentsEulerCharacteristics k f F L Q) : P = Q :=
   MvPolynomial.eq_of_eval_intCast fun n ↦ (hP n).trans (hQ n).symm
@@ -150,7 +150,7 @@ a field are the values of a rational polynomial which is zero or whose total deg
 the dimension of the support of the module. -/
 def IsEulerNumericalPolynomial (f : X ⟶ Spec (.of k)) [IsProper f] (F : X.Modules)
     (L : Fin r → X.Modules) [∀ i, Stacks.Ample.IsInvertibleModule X (L i)]
-    [∀ n, (twistedSheaf F L n).IsCoherent] : Prop :=
+    [∀ n, (Root.SheafOfModules.IsCoherent (twistedSheaf F L n))] : Prop :=
   ∃ P : MvPolynomial (Fin r) ℚ,
     (P = 0 ∨ (P.totalDegree : WithBot ℕ∞) ≤ topologicalKrullDim (SheafOfModules.supp F)) ∧
       RepresentsEulerCharacteristics k f F L P
@@ -166,11 +166,11 @@ theorem topologicalKrullDim_nonneg {T : Type*} [TopologicalSpace T] [Nonempty T]
 coherent module `F` of nonempty support form a numerical polynomial of total degree at most
 `dim Supp F`. -/
 theorem isEulerNumericalPolynomial_fin_zero (f : X ⟶ Spec (.of k)) [IsProper f]
-    (F : X.Modules) [F.IsCoherent] (L : Fin 0 → X.Modules)
+    (F : X.Modules) [(Root.SheafOfModules.IsCoherent F)] (L : Fin 0 → X.Modules)
     [∀ i, Stacks.Ample.IsInvertibleModule X (L i)]
-    [∀ n, (twistedSheaf F L n).IsCoherent] (hF : (SheafOfModules.supp F).Nonempty) :
+    [∀ n, (Root.SheafOfModules.IsCoherent (twistedSheaf F L n))] (hF : (SheafOfModules.supp F).Nonempty) :
     IsEulerNumericalPolynomial k f F L := by
-  refine ⟨MvPolynomial.C ((eulerCharacteristic k f F : ℤ) : ℚ), Or.inr ?_, fun n ↦ ?_⟩
+  refine ⟨MvPolynomial.C ((AlgebraicGeometry.eulerCharacteristic k f F : ℤ) : ℚ), Or.inr ?_, fun n ↦ ?_⟩
   · have : Nonempty (SheafOfModules.supp F) := Set.nonempty_coe_sort.mpr hF
     rw [MvPolynomial.totalDegree_C]
     simpa using topologicalKrullDim_nonneg (T := (SheafOfModules.supp F : Set X))

@@ -47,13 +47,15 @@ subsite of the small étale site (Stacks 04JS).  Two consequences are drawn:
 * [Stacks Project, Section 17.21](https://stacks.math.columbia.edu/tag/01CF)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace SymmetricAlgebra
+open scoped _root_.SymmetricAlgebra
 
 universe w
 
@@ -79,8 +81,9 @@ theorem cardinalMk_le_max (R : Type w) [CommRing R] (M : Type w) [AddCommGroup M
 end SymmetricAlgebra
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S) (W : AlgebraicSpaces B S hS)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S) (W : AlgebraicSpaces B S hS)
   (F : SheafOfModules.{u} (structureRingSheaf B S hS W))
 
 /-- **The sectionwise symmetric powers of a module cartesian on affine charts form a sheaf on the
@@ -109,7 +112,7 @@ theorem isSheaf_affineEtale_symPowInt (hF : IsCartesianOnAffineCharts F) (n : �
       (AffineEtale.topology B S hS W.obj) ?_
   · intro U E hfin hE
     have _ := hfin
-    obtain ⟨hcov, hfl⟩ := (Scheme.presieve₀_mem_precoverage_iff
+    obtain ⟨hcov, hfl⟩ := (AlgebraicGeometry.Scheme.presieve₀_mem_precoverage_iff
       (E.map (AffineEtale.toScheme B S hS W.obj))).mp hE
     exact faithfullyFlat_pi_affineEtaleChartRings B S hS W.obj E.X E.f hcov hfl
   · intro _ _ _ _ _ _ _ _ h
@@ -123,7 +126,7 @@ isomorphism**, the affine charts forming a dense subsite on which the presheaf i
 -/
 theorem isIso_symmetricAlgebra_unit_app (hF : IsCartesianOnAffineCharts F) (n : ℕ)
     (U : SmallEtale B S hS W.obj)
-    (hU : IsAffine ((SmallEtale.toOver B S hS W.obj ⋙ BigFppfOver.toScheme B S hS).obj U)) :
+    (hU : AlgebraicGeometry.IsAffine ((SmallEtale.toOver B S hS W.obj ⋙ BigFppfOver.toScheme B S hS).obj U)) :
     IsIso (((PresheafOfModules.sheafificationAdjunction.{u}
         (𝟙 (structureRingSheaf B S hS W).obj)).unit.app
           (PresheafOfModules.symPowInt.{u, u + 1, u, u} (n : ℤ) F.val)).app (op U)) := by
@@ -135,7 +138,7 @@ theorem isIso_symmetricAlgebra_unit_app (hF : IsCartesianOnAffineCharts F) (n : 
   have h : IsIso ((toSheafify (SmallEtale.topology B S hS W.obj)
       (PresheafOfModules.symPowInt.{u, u + 1, u, u} (n : ℤ) F.val).presheaf).app
         (op ((AffineEtale.inclusion B S hS W.obj).obj ⟨U, hU⟩))) :=
-    Presheaf.isIso_toSheafify_app_of_isDenseSubsite _ _ _ _
+    CategoryTheory.Presheaf.isIso_toSheafify_app_of_isDenseSubsite _ _ _ _
       (isSheaf_affineEtale_symPowInt B S hS W F hF n) ⟨U, hU⟩
   have key := @PresheafOfModules.toPresheaf_map_sheafificationAdjunction_unit_app _ _
     (SmallEtale.topology B S hS W.obj) _ (structureRingSheaf B S hS W) (𝟙 _)
@@ -197,7 +200,7 @@ theorem isCartesianOnAffineCharts_symmetricAlgebra_piece (hF : IsCartesianOnAffi
 (Stacks 01CK on the small étale site of an algebraic space). -/
 theorem isQuasicoherentOnSite_symmetricAlgebra_piece_of_isCartesianOnAffineCharts
     (hF : IsCartesianOnAffineCharts F) (n : ℕ) :
-    ((symmetricAlgebra B S hS W F).piece (n : ℤ)).IsQuasicoherentOnSite :=
+    (SheafOfModules.IsQuasicoherentOnSite ((symmetricAlgebra B S hS W F).piece (n : ℤ))) :=
   isQuasicoherentOnSite_of_isCartesianOnAffineCharts _
     (isCartesianOnAffineCharts_symmetricAlgebra_piece B S hS W F hF n)
 
@@ -205,7 +208,7 @@ theorem isQuasicoherentOnSite_symmetricAlgebra_piece_of_isCartesianOnAffineChart
 `ℱ(U)` and `ℵ₀`**: they are `Symⁿ_{𝒪(U)}(ℱ(U))`. -/
 theorem mk_symmetricAlgebra_piece_sections_le (hF : IsCartesianOnAffineCharts F) (n : ℕ)
     (U : SmallEtale B S hS W.obj)
-    (hU : IsAffine ((SmallEtale.toOver B S hS W.obj ⋙ BigFppfOver.toScheme B S hS).obj U)) :
+    (hU : AlgebraicGeometry.IsAffine ((SmallEtale.toOver B S hS W.obj ⋙ BigFppfOver.toScheme B S hS).obj U)) :
     Cardinal.mk (((symmetricAlgebra B S hS W F).piece (n : ℤ)).val.obj (op U)) ≤
       max (max (Cardinal.mk ((structureSheaf B S hS W.obj W.property).obj.obj (op U)))
         (Cardinal.mk (F.val.obj (op U)))) Cardinal.aleph0 := by
@@ -221,3 +224,4 @@ theorem mk_symmetricAlgebra_piece_sections_le (hF : IsCartesianOnAffineCharts F)
 end AlgebraicGeometry.Space
 
 end
+end Stacks

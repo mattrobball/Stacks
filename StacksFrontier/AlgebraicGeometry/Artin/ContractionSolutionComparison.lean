@@ -46,17 +46,19 @@ over `S`: `X_{/T}` agrees with `W` as a functor.
 * [Stacks Project, Tag 0GHC](https://stacks.math.columbia.edu/tag/0GHC)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe v u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 namespace Space
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 attribute [local instance] pointTopology
 
@@ -173,7 +175,7 @@ end Space
 
 namespace FormalSpace
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 attribute [local instance] Space.pointTopology
 
@@ -203,7 +205,7 @@ end FormalSpace
 
 namespace Artin.ContractionSituation
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
     (c : ContractionSituation B S hS)
 
 attribute [local instance] Space.pointTopology
@@ -238,7 +240,7 @@ theorem nonempty_compatibilityWitness_univ (V : BigFppfOver B S hS)
   have sq := IsPullback.of_hasPullback ξ c.g
   obtain ⟨hrep, hprop⟩ :=
     FormalSpace.IsProper.of_isPullback B S hS sq c.isFormalModification_g.isProper
-  have hP : Space.IsAlgebraicSpaceULift.{u + 1} B S hS (pullback ξ c.g).obj :=
+  have hP : Space.IsAlgebraicSpaceULift.{u + 1} B S hS (Limits.pullback ξ c.g).obj :=
     Space.isAlgebraicSpaceULift_of_isRepresentable_uliftYoneda.{u + 1} B S hS
       (pullback.fst ξ c.g).hom (Iso.refl _) hrep
   have hVL : Space.IsAlgebraicSpaceULift.{u + 1} B S hS ((uliftYoneda.{u + 1}).obj V) :=
@@ -277,7 +279,7 @@ theorem nonempty_compatibilityWitness_univ (V : BigFppfOver B S hS)
   have := Space.isIso_completionSheafInclusion B S hS V₀ hT₀
   let sV₀ := Space.sheafifiedULiftIso B S hS V₀ hV₀.isSheaf
   let e' : Space.completionSheaf B S hS V₀ (Space.pointsMap B S hS V₀ p₀ ⁻¹' Set.univ) ≅
-      pullback ξ c.g :=
+      Limits.pullback ξ c.g :=
     asIso (Space.completionSheafInclusion B S hS V₀ _) ≪≫
       ObjectProperty.isoMk _ (sV₀.symm ≪≫ e₀)
   have hempty : (Set.univ : Set (Space.points B S hS (yoneda.obj V)))ᶜ = ∅ := Set.compl_univ
@@ -303,7 +305,7 @@ theorem nonempty_compatibilityWitness_univ (V : BigFppfOver B S hS)
       (isAlgebraicSpace_yoneda B S hS V).isSheaf p₀, hp₀]
   have hkey : Space.sheafifiedULiftMap B S hS p₀ ≫
       (ObjectProperty.isoMk _ sY.symm : _ ≅ FormalSpace.schemeSheaf B S hS V).hom =
-      (ObjectProperty.isoMk _ (sV₀.symm ≪≫ e₀) : _ ≅ pullback ξ c.g).hom ≫
+      (ObjectProperty.isoMk _ (sV₀.symm ≪≫ e₀) : _ ≅ Limits.pullback ξ c.g).hom ≫
         pullback.fst ξ c.g := by
     rw [← Iso.eq_comp_inv]
     apply Sheaf.hom_ext
@@ -323,7 +325,7 @@ theorem nonempty_compatibilityWitness_univ (V : BigFppfOver B S hS)
     simp only [sX', Category.assoc, Iso.inv_hom_id, Category.comp_id]
     rfl
   have hkey₂ : Space.sheafifiedULiftMap B S hS x₀ =
-      (ObjectProperty.isoMk _ (sV₀.symm ≪≫ e₀) : _ ≅ pullback ξ c.g).hom ≫
+      (ObjectProperty.isoMk _ (sV₀.symm ≪≫ e₀) : _ ≅ Limits.pullback ξ c.g).hom ≫
         pullback.snd ξ c.g ≫ Space.completionSheafInclusion B S hS c.X' c.T' := by
     apply Sheaf.hom_ext
     rw [hx₀']
@@ -435,3 +437,4 @@ end Artin.ContractionSituation
 end AlgebraicGeometry
 
 end
+end Stacks

@@ -67,18 +67,20 @@ no choice of a point of a fibre product is made.
 * [Stacks Project, Tag 00ON](https://stacks.math.columbia.edu/tag/00ON)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- Reading the local dimension of a fibre at a point of the ambient scheme, through the
 homeomorphism onto the topological fibre, agrees with reading it at the canonical point of the
 fibre through that point. -/
-lemma ringKrullDim_stalk_fiberHomeo_symm {A B : Scheme.{u}} (q : A ⟶ B) (a : A) (b : B)
+lemma ringKrullDim_stalk_fiberHomeo_symm {A B : AlgebraicGeometry.Scheme.{u}} (q : A ⟶ B) (a : A) (b : B)
     (hb : q a = b) :
     ringKrullDim ((q.fiber b).presheaf.stalk ((q.fiberHomeo b).symm ⟨a, hb⟩)) =
       ringKrullDim ((q.fiber (q a)).presheaf.stalk (q.asFiber a)) := by
@@ -87,7 +89,7 @@ lemma ringKrullDim_stalk_fiberHomeo_symm {A B : Scheme.{u}} (q : A ⟶ B) (a : A
 
 /-- Reading the local dimension of a fibre is compatible with replacing the point and the base
 point by equal ones. -/
-private lemma ringKrullDim_stalk_fiberHomeo_symm_congr {A B : Scheme.{u}} (q : A ⟶ B)
+private lemma ringKrullDim_stalk_fiberHomeo_symm_congr {A B : AlgebraicGeometry.Scheme.{u}} (q : A ⟶ B)
     {a a' : A} {b b' : B} (ha : a = a') (hb : b = b') (hab : q a = b) (hab' : q a' = b') :
     ringKrullDim ((q.fiber b).presheaf.stalk ((q.fiberHomeo b).symm ⟨a, hab⟩)) =
       ringKrullDim ((q.fiber b').presheaf.stalk ((q.fiberHomeo b').symm ⟨a', hab'⟩)) := by
@@ -97,7 +99,7 @@ private lemma ringKrullDim_stalk_fiberHomeo_symm_congr {A B : Scheme.{u}} (q : A
 
 /-- Transporting the residue-field extension at a point along an equality of the image point
 leaves the transcendence degree unchanged. -/
-lemma trdeg_residueFieldMap_congr {A B : Scheme.{u}} (q : A ⟶ B) (a : A) (b : B)
+lemma trdeg_residueFieldMap_congr {A B : AlgebraicGeometry.Scheme.{u}} (q : A ⟶ B) (a : A) (b : B)
     (hb : q a = b) :
     letI := ((B.residueFieldCongr hb).inv ≫ q.residueFieldMap a).hom.toAlgebra
     letI := (q.residueFieldMap a).hom.toAlgebra
@@ -108,19 +110,19 @@ lemma trdeg_residueFieldMap_congr {A B : Scheme.{u}} (q : A ⟶ B) (a : A) (b : 
 
 /-- A nonempty scheme has a point whose local ring is zero-dimensional: on an affine open
 neighbourhood of any point, a minimal prime below the corresponding prime has height zero. -/
-public lemma exists_ringKrullDim_stalk_eq_zero (Y : Scheme.{u}) (y₀ : Y) :
+public lemma exists_ringKrullDim_stalk_eq_zero (Y : AlgebraicGeometry.Scheme.{u}) (y₀ : Y) :
     ∃ y : Y, ringKrullDim (Y.presheaf.stalk y) = 0 := by
-  obtain ⟨R, j, hj, hjy⟩ := Scheme.exists_affine_mem_range_and_range_subset
+  obtain ⟨R, j, hj, hjy⟩ := AlgebraicGeometry.Scheme.exists_affine_mem_range_and_range_subset
     (X := Y) (x := y₀) (show y₀ ∈ (⊤ : Y.Opens) from trivial)
   obtain ⟨z, hz⟩ := Set.mem_range.mp hjy.1
   have : z.asIdeal.IsPrime := z.isPrime
   obtain ⟨p, hp, hpz⟩ := Ideal.exists_minimalPrimes_le
     (I := (⊥ : Ideal R)) (J := z.asIdeal) bot_le
   have : p.IsPrime := hp.isPrime
-  let p' : Spec R := ⟨p, hp.isPrime⟩
+  let p' : AlgebraicGeometry.Spec R := ⟨p, hp.isPrime⟩
   refine ⟨j p', ?_⟩
-  rw [ringKrullDim_stalk_eq_coheight,
-    coheight_eq_of_isOpenImmersion j, ← idealHeight_eq_coheight R p']
+  rw [AlgebraicGeometry.ringKrullDim_stalk_eq_coheight,
+    AlgebraicGeometry.coheight_eq_of_isOpenImmersion j, ← AlgebraicGeometry.idealHeight_eq_coheight R p']
   simp [p', Ideal.height_eq_zero_iff.mpr hp]
 
 /-- A finite summand of `WithBot ℕ∞` can be cancelled from both sides of an equation. -/
@@ -147,8 +149,8 @@ dimension of the local ring of the fibre through the point. -/
   ega "IV 14.2.1" "special case",
   ega "IV 21.10.7" "special case",
   ega "IV 5.5.2" "special case"]
-public theorem ringKrullDim_stalk_eq_add_ringKrullDim_stalk_fiber_of_flat {A B : Scheme.{u}}
-    (φ : A ⟶ B) [Flat φ] [IsLocallyNoetherian A] [IsLocallyNoetherian B] (a : A) :
+public theorem ringKrullDim_stalk_eq_add_ringKrullDim_stalk_fiber_of_flat {A B : AlgebraicGeometry.Scheme.{u}}
+    (φ : A ⟶ B) [AlgebraicGeometry.Flat φ] [AlgebraicGeometry.IsLocallyNoetherian A] [AlgebraicGeometry.IsLocallyNoetherian B] (a : A) :
     ringKrullDim (A.presheaf.stalk a) =
       ringKrullDim (B.presheaf.stalk (φ a)) +
         ringKrullDim ((φ.fiber (φ a)).presheaf.stalk (φ.asFiber a)) := by
@@ -156,7 +158,7 @@ public theorem ringKrullDim_stalk_eq_add_ringKrullDim_stalk_fiber_of_flat {A B :
     (φ.stalkMap a).hom.toAlgebra
   have hflat : Module.Flat ↥(B.presheaf.stalk (φ a)) ↥(A.presheaf.stalk a) := by
     change (φ.stalkMap a).hom.Flat
-    exact Flat.stalkMap φ a
+    exact AlgebraicGeometry.Flat.stalkMap φ a
   have : IsLocalHom
       (algebraMap ↥(B.presheaf.stalk (φ a)) ↥(A.presheaf.stalk a)) := by
     change IsLocalHom (φ.stalkMap a).hom
@@ -171,22 +173,22 @@ end Flat
 
 section BaseChange
 
-variable {X' X S' S : Scheme.{u}} {g' : X' ⟶ X} {f' : X' ⟶ S'} {f : X ⟶ S} {g : S' ⟶ S}
+variable {X' X S' S : AlgebraicGeometry.Scheme.{u}} {g' : X' ⟶ X} {f' : X' ⟶ S'} {f : X ⟶ S} {g : S' ⟶ S}
 
 /-- In a fibre product diagram, the two images of a point of `X'` in `S` agree. -/
 private lemma apply_eq_of_isPullback (hsq : IsPullback g' f' f g) (x' : X') :
     f (g' x') = g (f' x') := by
-  simpa only [← Scheme.Hom.comp_apply] using congrArg (fun r : X' ⟶ S ↦ r.base x') hsq.w
+  simpa only [← AlgebraicGeometry.Scheme.Hom.comp_apply] using congrArg (fun r : X' ⟶ S ↦ r.base x') hsq.w
 
 /-- The morphism of fibres induced by a fibre product diagram is flat: it is the base change of
 the residue-field extension `κ(g s') ⟶ κ(s')` along the fibre of `f` over `g s'`. -/
 private lemma flat_fiberMap_of_isPullback (hsq : IsPullback g' f' f g) (s' : S') :
-    Flat (fiberMap f' g' g f hsq.w s') := by
+    AlgebraicGeometry.Flat (fiberMap f' g' g f hsq.w s') := by
   have hfib : IsPullback (fiberMap f' g' g f hsq.w s') (f'.fiberToSpecResidueField s')
-      (f.fiberToSpecResidueField (g s')) (Spec.map (g.residueFieldMap s')) :=
-    isPullback_fiberToSpecResidueField_of_isPullback hsq s'
-  have hSpec : Flat (Spec.map (g.residueFieldMap s')) :=
-    Flat.SpecMap_iff.mpr (RingHom.Flat.of_isField (Field.toIsField _) _)
+      (f.fiberToSpecResidueField (g s')) (AlgebraicGeometry.Spec.map (g.residueFieldMap s')) :=
+    AlgebraicGeometry.isPullback_fiberToSpecResidueField_of_isPullback hsq s'
+  have hSpec : AlgebraicGeometry.Flat (AlgebraicGeometry.Spec.map (g.residueFieldMap s')) :=
+    AlgebraicGeometry.Flat.SpecMap_iff.mpr (RingHom.Flat.of_isField (Field.toIsField _) _)
   exact MorphismProperty.of_isPullback hfib.flip hSpec
 
 /-- The morphism of fibres induced by a fibre product diagram sends the canonical point of `x'`
@@ -198,8 +200,8 @@ public lemma fiberMap_asFiber_eq (hsq : IsPullback g' f' f g) (x' : X')
   apply (f.fiberι (g (f' x'))).isEmbedding.injective
   change (fiberMap f' g' g f hsq.w (f' x') ≫ f.fiberι (g (f' x'))) (f'.asFiber x') = _
   rw [fiberMap_fiberι f' g' g f hsq.w (f' x')]
-  simp only [Scheme.Hom.comp_apply, Scheme.Hom.fiberι_fiberHomeo_symm,
-    Scheme.Hom.fiberι_asFiber]
+  simp only [AlgebraicGeometry.Scheme.Hom.comp_apply, AlgebraicGeometry.Scheme.Hom.fiberι_fiberHomeo_symm,
+    AlgebraicGeometry.Scheme.Hom.fiberι_asFiber]
 
 /-- **Stacks Project, Tag 02FY part (2).** In a fibre product diagram with `f` locally of finite
 type, the dimension of the local ring at `x'` of the fibre of the induced morphism of fibres, plus
@@ -207,18 +209,18 @@ the dimension of the local ring of `X_s` at `x = g' x'`, is the dimension of the
 `X'_{s'}` at `x'`. -/
 @[stacks 02FY "local_ring_differences"]
 public theorem fiberMap_ringKrullDim_stalk_add_eq (hsq : IsPullback g' f' f g)
-    [LocallyOfFiniteType f] (x' : X') :
+    [AlgebraicGeometry.LocallyOfFiniteType f] (x' : X') :
     ringKrullDim (((fiberMap f' g' g f hsq.w (f' x')).fiber
             (fiberMap f' g' g f hsq.w (f' x') (f'.asFiber x'))).presheaf.stalk
           ((fiberMap f' g' g f hsq.w (f' x')).asFiber (f'.asFiber x'))) +
         ringKrullDim ((f.fiber (g (f' x'))).presheaf.stalk
           (fiberMap f' g' g f hsq.w (f' x') (f'.asFiber x'))) =
       ringKrullDim ((f'.fiber (f' x')).presheaf.stalk (f'.asFiber x')) := by
-  have : LocallyOfFiniteType f' := MorphismProperty.of_isPullback hsq inferInstance
-  have : Flat (fiberMap f' g' g f hsq.w (f' x')) := flat_fiberMap_of_isPullback hsq (f' x')
-  have : IsLocallyNoetherian (f.fiber (g (f' x'))) :=
+  have : AlgebraicGeometry.LocallyOfFiniteType f' := MorphismProperty.of_isPullback hsq inferInstance
+  have : AlgebraicGeometry.Flat (fiberMap f' g' g f hsq.w (f' x')) := flat_fiberMap_of_isPullback hsq (f' x')
+  have : AlgebraicGeometry.IsLocallyNoetherian (f.fiber (g (f' x'))) :=
     isLocallyNoetherian_fiber_of_locallyOfFiniteType f (g (f' x'))
-  have : IsLocallyNoetherian (f'.fiber (f' x')) :=
+  have : AlgebraicGeometry.IsLocallyNoetherian (f'.fiber (f' x')) :=
     isLocallyNoetherian_fiber_of_locallyOfFiniteType f' (f' x')
   rw [ringKrullDim_stalk_eq_add_ringKrullDim_stalk_fiber_of_flat
     (fiberMap f' g' g f hsq.w (f' x')) (f'.asFiber x'), add_comm]
@@ -228,7 +230,7 @@ transcendence degree: the dimension of the local ring at `x'` of the fibre of th
 morphism of fibres, plus `trdeg_{κ(s')} κ(x')`, is `trdeg_{κ(s)} κ(x)`. -/
 @[stacks 02FY "local_ring_differences"]
 public theorem fiberMap_ringKrullDim_stalk_add_trdeg_eq (hsq : IsPullback g' f' f g)
-    [LocallyOfFiniteType f] (x' : X') :
+    [AlgebraicGeometry.LocallyOfFiniteType f] (x' : X') :
     letI := (f.residueFieldMap (g' x')).hom.toAlgebra
     letI := (f'.residueFieldMap x').hom.toAlgebra
     ringKrullDim (((fiberMap f' g' g f hsq.w (f' x')).fiber
@@ -242,8 +244,8 @@ public theorem fiberMap_ringKrullDim_stalk_add_trdeg_eq (hsq : IsPullback g' f' 
     (f.residueFieldMap (g' x')).hom.toAlgebra
   let : Algebra ↥(S'.residueField (f' x')) ↥(X'.residueField x') :=
     (f'.residueFieldMap x').hom.toAlgebra
-  have : LocallyOfFiniteType f' := MorphismProperty.of_isPullback hsq inferInstance
-  have : IsLocallyNoetherian (f.fiber (g (f' x'))) :=
+  have : AlgebraicGeometry.LocallyOfFiniteType f' := MorphismProperty.of_isPullback hsq inferInstance
+  have : AlgebraicGeometry.IsLocallyNoetherian (f.fiber (g (f' x'))) :=
     isLocallyNoetherian_fiber_of_locallyOfFiniteType f (g (f' x'))
   have hbase := apply_eq_of_isPullback hsq x'
   have hstalk : ringKrullDim ((f.fiber (g (f' x'))).presheaf.stalk
@@ -266,7 +268,7 @@ public theorem fiberMap_ringKrullDim_stalk_add_trdeg_eq (hsq : IsPullback g' f' 
 under base change. -/
 @[stacks 02FY "local_ring_differences"]
 public theorem ringKrullDim_stalk_fiber_le_of_baseChange (hsq : IsPullback g' f' f g)
-    [LocallyOfFiniteType f] (x' : X') :
+    [AlgebraicGeometry.LocallyOfFiniteType f] (x' : X') :
     ringKrullDim ((f.fiber (g (f' x'))).presheaf.stalk
         (fiberMap f' g' g f hsq.w (f' x') (f'.asFiber x'))) ≤
       ringKrullDim ((f'.fiber (f' x')).presheaf.stalk (f'.asFiber x')) :=
@@ -277,7 +279,7 @@ public theorem ringKrullDim_stalk_fiber_le_of_baseChange (hsq : IsPullback g' f'
 extension cannot grow under base change. -/
 @[stacks 02FY "local_ring_differences"]
 public theorem trdeg_residueField_le_of_baseChange (hsq : IsPullback g' f' f g)
-    [LocallyOfFiniteType f] (x' : X') :
+    [AlgebraicGeometry.LocallyOfFiniteType f] (x' : X') :
     letI := (f.residueFieldMap (g' x')).hom.toAlgebra
     letI := (f'.residueFieldMap x').hom.toAlgebra
     Algebra.trdeg ↥(S'.residueField (f' x')) ↥(X'.residueField x') ≤
@@ -287,7 +289,7 @@ public theorem trdeg_residueField_le_of_baseChange (hsq : IsPullback g' f' f g)
   let : Algebra ↥(S'.residueField (f' x')) ↥(X'.residueField x') :=
     (f'.residueFieldMap x').hom.toAlgebra
   have : Algebra.EssFiniteType ↥(S.residueField (f (g' x'))) ↥(X.residueField (g' x')) :=
-    RingHom.EssFiniteType.residueFieldMap (LocallyOfFiniteType.stalkMap f (g' x'))
+    RingHom.EssFiniteType.residueFieldMap (AlgebraicGeometry.LocallyOfFiniteType.stalkMap f (g' x'))
   have hcoe :
       (Cardinal.toENat (Algebra.trdeg ↥(S'.residueField (f' x')) ↥(X'.residueField x')) :
           WithBot ℕ∞) ≤
@@ -309,12 +311,12 @@ public lemma exists_pullback_point_ringKrullDim_stalk_fiberMap_eq_zero
       ringKrullDim (((fiberMap f' g' g f hpb.w (f' x')).fiber
             (fiberMap f' g' g f hpb.w (f' x') (f'.asFiber x'))).presheaf.stalk
           ((fiberMap f' g' g f hpb.w (f' x')).asFiber (f'.asFiber x'))) = 0 := by
-  obtain ⟨x₀, hx₀, hs₀⟩ := Scheme.exists_preimage_of_isPullback hpb x s' h
+  obtain ⟨x₀, hx₀, hs₀⟩ := AlgebraicGeometry.Scheme.exists_preimage_of_isPullback hpb x s' h
   let φ := fiberMap f' g' g f hpb.w s'
   let y₀ : f'.fiber s' := (f'.fiberHomeo s').symm ⟨x₀, hs₀⟩
   let t : f.fiber (g s') := (f.fiberHomeo (g s')).symm ⟨x, h⟩
   have hφ_under (a : f'.fiber s') : f.fiberι (g s') (φ a) = g' (f'.fiberι s' a) := by
-    rw [← Scheme.Hom.comp_apply, ← Scheme.Hom.comp_apply,
+    rw [← AlgebraicGeometry.Scheme.Hom.comp_apply, ← AlgebraicGeometry.Scheme.Hom.comp_apply,
       show φ ≫ f.fiberι (g s') = f'.fiberι s' ≫ g' from fiberMap_fiberι f' g' g f hpb.w s']
   have hφy₀ : φ y₀ = t := by
     apply (f.fiberι (g s')).isEmbedding.injective
@@ -357,7 +359,7 @@ there is a common lift `x'` of `x` and `s'` to `X'` at which neither the dimensi
 ring of the fibre nor the transcendence degree of the residue-field extension changes. -/
 @[stacks 02FY "zero_difference_lift"]
 public theorem exists_pullback_point_preserving_fibre_dimension_and_trdeg
-    (hpb : IsPullback g' f' f g) [LocallyOfFiniteType f] (s' : S') (x : X) (h : f x = g s') :
+    (hpb : IsPullback g' f' f g) [AlgebraicGeometry.LocallyOfFiniteType f] (s' : S') (x : X) (h : f x = g s') :
     ∃ (x' : X') (_hx : g' x' = x) (hs' : f' x' = s'),
       ringKrullDim ((f'.fiber s').presheaf.stalk ((f'.fiberHomeo s').symm ⟨x', hs'⟩)) =
           ringKrullDim ((f.fiber (g s')).presheaf.stalk
@@ -375,7 +377,7 @@ public theorem exists_pullback_point_preserving_fibre_dimension_and_trdeg
     rw [ringKrullDim_stalk_fiberHomeo_symm f' x' s' hs']
     exact hd.symm.trans
       (ringKrullDim_stalk_fiberHomeo_symm_congr f hx (congrArg g hs') ebase h)
-  · have : LocallyOfFiniteType f' := MorphismProperty.of_isPullback hpb inferInstance
+  · have : AlgebraicGeometry.LocallyOfFiniteType f' := MorphismProperty.of_isPullback hpb inferInstance
     let : Algebra ↥(S.residueField (f (g' x'))) ↥(X.residueField (g' x')) :=
       (f.residueFieldMap (g' x')).hom.toAlgebra
     let : Algebra ↥(S'.residueField (f' x')) ↥(X'.residueField x') :=
@@ -384,9 +386,9 @@ public theorem exists_pullback_point_preserving_fibre_dimension_and_trdeg
     dsimp only at ht
     rw [hzero, zero_add] at ht
     have : Algebra.EssFiniteType ↥(S.residueField (f (g' x'))) ↥(X.residueField (g' x')) :=
-      RingHom.EssFiniteType.residueFieldMap (LocallyOfFiniteType.stalkMap f (g' x'))
+      RingHom.EssFiniteType.residueFieldMap (AlgebraicGeometry.LocallyOfFiniteType.stalkMap f (g' x'))
     have : Algebra.EssFiniteType ↥(S'.residueField (f' x')) ↥(X'.residueField x') :=
-      RingHom.EssFiniteType.residueFieldMap (LocallyOfFiniteType.stalkMap f' x')
+      RingHom.EssFiniteType.residueFieldMap (AlgebraicGeometry.LocallyOfFiniteType.stalkMap f' x')
     have hcard := (Cardinal.toENat_eq_iff_of_le_aleph0 (trdeg_lt_aleph0 _ _).le
       (trdeg_lt_aleph0 _ _).le).mp (WithBot.coe_eq_coe.mp ht)
     calc
@@ -402,3 +404,4 @@ end BaseChange
 end AlgebraicGeometry
 
 end
+end Stacks

@@ -57,6 +57,7 @@ connection, their functoriality and the transported Tag 07LD live.
 * [Stacks Project, Tag 07N5](https://stacks.math.columbia.edu/tag/07N5)
 -/
 
+namespace Stacks
 attribute [local instance high]
   CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
   CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
@@ -69,8 +70,8 @@ attribute [local instance high]
 
 @[expose] public noncomputable section
 
-open CategoryTheory AlgebraicGeometry Opposite
-open scoped TensorProduct
+open _root_.CategoryTheory _root_.AlgebraicGeometry Opposite
+open scoped _root_.TensorProduct
 open Stacks.DeRham.DifferentialDescent
 
 universe u
@@ -142,7 +143,7 @@ instance moduleSectionsDPRingSmallSections (T : CrystallineThickening S) :
 
 variable [IsAffine S.S.scheme]
 
-variable (hF : F.IsQuasicoherentOnSite)
+variable (hF : (Stacks.SheafOfModules.IsQuasicoherentOnSite F))
 
 /-! ### The canonical connection in the divided power spelling -/
 
@@ -353,7 +354,7 @@ theorem crystalDeRhamPresheafDegreeZeroIso_hom_app_tmul (T : (AffineCris S)ᵒ�
 
 section Row
 
-open DividedPowers DividedPowerPolynomial
+open _root_.DividedPowers DividedPowerPolynomial
 
 variable {T T' : AffineCris S} (k : T ⟶ T') (W : Type u)
   (e : (DeRhamPair.polyRing (sectionsDPRing S T'.obj.obj) W : Type u) →ₐ[Γ(S.S.scheme, ⊤)]
@@ -369,7 +370,7 @@ include hfe in
 /-- `e` turns the scalar action of `Γ(T', 𝒪_{T'})` on the divided power polynomial algebra into
 multiplication by its image along `sectionsDPRingMap`. -/
 theorem polyPresentation_smul (b : sectionsDPRing S T'.obj.obj)
-    (q : setIndexedDividedPowerPolynomialAlgebra (sectionsDPRing S T'.obj.obj) W) :
+    (q : DividedPowers.setIndexedDividedPowerPolynomialAlgebra (sectionsDPRing S T'.obj.obj) W) :
     e (b • q) = sectionsDPRingMap k.hom.hom b * e q := by
   rw [Algebra.smul_def, map_mul, ← hfe]
   rfl
@@ -377,7 +378,7 @@ theorem polyPresentation_smul (b : sectionsDPRing S T'.obj.obj)
 /-- The map `B⟨x_w⟩ ⊗_{Γ(T')} ℱ(T') → Γ(T) ⊗_{Γ(T')} ℱ(T')`, `q ⊗ m ↦ e(q) ⊗ m`, into the source
 of the base change of sections of `ℱ` along `k`. -/
 def polyPresentationCross :
-    setIndexedDividedPowerPolynomialAlgebra (sectionsDPRing S T'.obj.obj) W ⊗[
+    DividedPowers.setIndexedDividedPowerPolynomialAlgebra (sectionsDPRing S T'.obj.obj) W ⊗[
         sectionsDPRing S T'.obj.obj] F.val.obj (op T'.obj) →+
       ringAlong k.hom.hom ⊗[crysSheafRing S T'.obj.obj] F.val.obj (op T'.obj) :=
   TensorProduct.liftAddHom
@@ -400,7 +401,7 @@ def polyPresentationCross :
 omit [IsAffine S.S.scheme] in
 /-- `polyPresentationCross` on a pure tensor. -/
 theorem polyPresentationCross_tmul
-    (q : setIndexedDividedPowerPolynomialAlgebra (sectionsDPRing S T'.obj.obj) W)
+    (q : DividedPowers.setIndexedDividedPowerPolynomialAlgebra (sectionsDPRing S T'.obj.obj) W)
     (m : F.val.obj (op T'.obj)) :
     polyPresentationCross k W e hfe (q ⊗ₜ m) = ringAlongSection k.hom.hom (e q) ⊗ₜ m := rfl
 
@@ -408,11 +409,11 @@ include hfe he'e in
 /-- The inverse of `polyPresentationCross`, `t ⊗ m ↦ e⁻¹(t) ⊗ m`. -/
 def polyPresentationCrossInv :
     ringAlong k.hom.hom ⊗[crysSheafRing S T'.obj.obj] F.val.obj (op T'.obj) →+
-      setIndexedDividedPowerPolynomialAlgebra (sectionsDPRing S T'.obj.obj) W ⊗[
+      DividedPowers.setIndexedDividedPowerPolynomialAlgebra (sectionsDPRing S T'.obj.obj) W ⊗[
         sectionsDPRing S T'.obj.obj] F.val.obj (op T'.obj) :=
   TensorProduct.liftAddHom
     (AddMonoidHom.mk' (fun t ↦ (TensorProduct.mk (sectionsDPRing S T'.obj.obj)
-        (setIndexedDividedPowerPolynomialAlgebra (sectionsDPRing S T'.obj.obj) W)
+        (DividedPowers.setIndexedDividedPowerPolynomialAlgebra (sectionsDPRing S T'.obj.obj) W)
         (F.val.obj (op T'.obj)) (e' (siteRingAlong k.hom.hom t))).toAddMonoidHom)
       (fun t t' ↦ AddMonoidHom.ext fun m ↦ by
         change e' (siteRingAlong k.hom.hom (t + t')) ⊗ₜ m =
@@ -432,7 +433,7 @@ def polyPresentationCrossInv :
         (hb b (siteRingAlong k.hom.hom t))).trans
         (TensorProduct.smul_tmul (R := sectionsDPRing S T'.obj.obj)
           (R' := sectionsDPRing S T'.obj.obj)
-          (M := setIndexedDividedPowerPolynomialAlgebra (sectionsDPRing S T'.obj.obj) W) b
+          (M := DividedPowers.setIndexedDividedPowerPolynomialAlgebra (sectionsDPRing S T'.obj.obj) W) b
           (e' (siteRingAlong k.hom.hom t)) m))
 
 omit [IsAffine S.S.scheme] in
@@ -444,7 +445,7 @@ omit [IsAffine S.S.scheme] in
 /-- The linearisation `B⟨x_w⟩ ⊗_{Γ(T')} ℱ(T') → ℱ(T)` of the restriction map along the presentation
 `e` is the base change of sections of `ℱ` along `k`, after `polyPresentationCross`. -/
 theorem polyModuleMap_eq_crysBaseChange
-    (z : setIndexedDividedPowerPolynomialAlgebra (sectionsDPRing S T'.obj.obj) W
+    (z : DividedPowers.setIndexedDividedPowerPolynomialAlgebra (sectionsDPRing S T'.obj.obj) W
       ⊗[sectionsDPRing S T'.obj.obj] F.val.obj (op T'.obj)) :
     DeRhamPair.polyModuleMap W (sectionsDPRingMap k.hom.hom) (crystalPairRestrict k) e hfe z =
       crysBaseChange F k.hom (polyPresentationCross k W e hfe z) := by
@@ -466,7 +467,7 @@ theorem polyPresentationCross_crossInv
 omit [IsAffine S.S.scheme] in
 /-- `polyPresentationCrossInv` is a left inverse of `polyPresentationCross`. -/
 theorem polyPresentationCrossInv_cross
-    (z : setIndexedDividedPowerPolynomialAlgebra (sectionsDPRing S T'.obj.obj) W
+    (z : DividedPowers.setIndexedDividedPowerPolynomialAlgebra (sectionsDPRing S T'.obj.obj) W
       ⊗[sectionsDPRing S T'.obj.obj] F.val.obj (op T'.obj)) :
     polyPresentationCrossInv k W e hfe e' he'e (polyPresentationCross k W e hfe z) = z := by
   induction z using TensorProduct.inductionOn with
@@ -519,14 +520,14 @@ end Row
 
 section BigSite
 
-variable {N : SheafOfModules.{u} (crystallineStructureSheaf S)} (hN : N.IsQuasicoherentOnSite)
+variable {N : SheafOfModules.{u} (crystallineStructureSheaf S)} (hN : (Stacks.SheafOfModules.IsQuasicoherentOnSite N))
 
 omit [IsAffine S.S.scheme] in
 include hN in
 /-- **The restriction to `Cris(X/S)` of a quasi-coherent module on `CRIS(X/S)` is quasi-coherent**
 ([Stacks, Tag 07IT] on both sites). -/
 theorem isQuasicoherentOnSite_restrictSheafOfModules :
-    (restrictSheafOfModules N).IsQuasicoherentOnSite :=
+    (Stacks.SheafOfModules.IsQuasicoherentOnSite (restrictSheafOfModules N)) :=
   (isQuasiCoherentCrystal_restrictSheafOfModules hN).1
 
 /-- **The presheaf of de Rham complexes of a quasi-coherent module on `CRIS(X/S)`** on the affine
@@ -546,3 +547,5 @@ abbrev bigCrystalPairConnection (T : AffineCris S) :
 end BigSite
 
 end Crystalline.GlobalCrystallineSituation
+end
+end Stacks

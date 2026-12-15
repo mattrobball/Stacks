@@ -83,15 +83,17 @@ whose local-finiteness hypothesis is supplied by
 * [Stacks Project, Tag 035Q](https://stacks.math.columbia.edu/tag/035Q)
 * [Stacks Project, Tag 0H7D](https://stacks.math.columbia.edu/tag/0H7D)
 -/
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits TopologicalSpace
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.TopologicalSpace
 
 universe u
 
 namespace AlgebraicGeometry.Scheme
+open scoped _root_.AlgebraicGeometry _root_.AlgebraicGeometry.Scheme
 
-variable (X : Scheme.{u})
+variable (X : AlgebraicGeometry.Scheme.{u})
 
 /-! ### The reduced irreducible components -/
 
@@ -101,53 +103,53 @@ abbrev componentCloseds (Z : irreducibleComponents X) : Closeds X :=
 
 /-- An irreducible component of `X` with its reduced induced closed subscheme structure. -/
 @[ega "IV 13.1.2" "partial", sga "4 IX 5.6" "The schemes Y_i"]
-abbrev reducedComponent (Z : irreducibleComponents X) : Scheme.{u} :=
-  (IdealSheafData.vanishingIdeal (X.componentCloseds Z)).subscheme
+abbrev reducedComponent (Z : irreducibleComponents X) : AlgebraicGeometry.Scheme.{u} :=
+  (AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal ((AlgebraicGeometry.Scheme.componentCloseds X Z))).subscheme
 
 /-- The closed immersion of a reduced irreducible component of `X` into `X`. -/
-abbrev reducedComponentι (Z : irreducibleComponents X) : X.reducedComponent Z ⟶ X :=
-  (IdealSheafData.vanishingIdeal (X.componentCloseds Z)).subschemeι
+abbrev reducedComponentι (Z : irreducibleComponents X) : (AlgebraicGeometry.Scheme.reducedComponent X Z) ⟶ X :=
+  (AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal ((AlgebraicGeometry.Scheme.componentCloseds X Z))).subschemeι
 
 /-- The underlying set of a reduced irreducible component is the component itself. -/
 @[simp] theorem range_reducedComponentι (Z : irreducibleComponents X) :
-    Set.range (X.reducedComponentι Z) = (Z : Set X) :=
+    Set.range ((AlgebraicGeometry.Scheme.reducedComponentι X Z)) = (Z : Set X) :=
   IdealSheafData.range_subschemeι_vanishingIdeal _
 
 /-- A reduced irreducible component is an irreducible scheme. -/
 instance irreducibleSpace_reducedComponent (Z : irreducibleComponents X) :
-    IrreducibleSpace (X.reducedComponent Z) :=
+    IrreducibleSpace ((AlgebraicGeometry.Scheme.reducedComponent X Z)) :=
   IdealSheafData.irreducibleSpace_subscheme X _
-    ((X.range_reducedComponentι Z).symm ▸ Z.property.1)
+    (((AlgebraicGeometry.Scheme.range_reducedComponentι X Z)).symm ▸ Z.property.1)
 
 /-- A reduced irreducible component is an integral scheme: it is reduced by construction and
 irreducible because its underlying space is an irreducible component of `X`. -/
 @[ega "II 6.5.1" "partial"]
 instance isIntegral_reducedComponent (Z : irreducibleComponents X) :
-    IsIntegral (X.reducedComponent Z) :=
-  isIntegral_of_irreducibleSpace_of_isReduced _
+    AlgebraicGeometry.IsIntegral ((AlgebraicGeometry.Scheme.reducedComponent X Z)) :=
+  AlgebraicGeometry.isIntegral_of_irreducibleSpace_of_isReduced _
 
 /-- Every point of a reduced irreducible component lies in that component. -/
-theorem reducedComponentι_mem (Z : irreducibleComponents X) (w : X.reducedComponent Z) :
-    X.reducedComponentι Z w ∈ (Z : Set X) := by
-  rw [← X.range_reducedComponentι Z]
+theorem reducedComponentι_mem (Z : irreducibleComponents X) (w : (AlgebraicGeometry.Scheme.reducedComponent X Z)) :
+    (AlgebraicGeometry.Scheme.reducedComponentι X Z w) ∈ (Z : Set X) := by
+  rw [← (AlgebraicGeometry.Scheme.range_reducedComponentι X Z)]
   exact ⟨w, rfl⟩
 
 /-- The generic point of a reduced irreducible component of `X` is the generic point of the
 corresponding irreducible component of `X`. -/
 theorem isGenericPoint_reducedComponentι (Z : irreducibleComponents X) :
-    IsGenericPoint (X.reducedComponentι Z (genericPoint (X.reducedComponent Z)))
+    IsGenericPoint ((AlgebraicGeometry.Scheme.reducedComponentι X Z (genericPoint ((AlgebraicGeometry.Scheme.reducedComponent X Z)))))
       (Z : Set X) := by
-  have h := (X.reducedComponentι Z).isClosedEmbedding.closure_image_eq
-    ({genericPoint (X.reducedComponent Z)} : Set (X.reducedComponent Z))
+  have h := ((AlgebraicGeometry.Scheme.reducedComponentι X Z)).isClosedEmbedding.closure_image_eq
+    ({genericPoint ((AlgebraicGeometry.Scheme.reducedComponent X Z))} : Set ((AlgebraicGeometry.Scheme.reducedComponent X Z)))
   rw [Set.image_singleton, genericPoint_closure, Set.image_univ,
-    X.range_reducedComponentι Z] at h
+    (AlgebraicGeometry.Scheme.range_reducedComponentι X Z)] at h
   exact h
 
 /-- A reduced irreducible component of `X` has finitely many irreducible components on each of
 its opens, so it has a normalization: it is an irreducible scheme, so each of its opens is
 preirreducible. -/
 theorem finite_irreducibleComponents_reducedComponent (Z : irreducibleComponents X) :
-    ∀ U : (X.reducedComponent Z).Opens, IsCompact (U : Set (X.reducedComponent Z)) →
+    ∀ U : ((AlgebraicGeometry.Scheme.reducedComponent X Z)).Opens, IsCompact (U : Set ((AlgebraicGeometry.Scheme.reducedComponent X Z))) →
       (irreducibleComponents U).Finite :=
   fun U _ ↦ finite_irreducibleComponents_isOpen_of_irreducibleSpace U.is_open'
 
@@ -156,32 +158,32 @@ theorem finite_irreducibleComponents_reducedComponent (Z : irreducibleComponents
 /-- A reduced irreducible component of `X`, as a closed subscheme of the reduction of `X`: the
 component is reduced, so its closed immersion into `X` factors through the reduction. -/
 def reducedComponentToReduction (Z : irreducibleComponents X) :
-    X.reducedComponent Z ⟶ X.nilradical.subscheme :=
-  Classical.choose (existsUnique_lift_nilradical_subschemeι (X.reducedComponentι Z))
+    (AlgebraicGeometry.Scheme.reducedComponent X Z) ⟶ X.nilradical.subscheme :=
+  Classical.choose (existsUnique_lift_nilradical_subschemeι ((AlgebraicGeometry.Scheme.reducedComponentι X Z)))
 
 /-- The closed immersion of a reduced irreducible component of `X` is its closed immersion into
 the reduction of `X` followed by the closed immersion of the reduction. -/
 @[simp]
 theorem reducedComponentToReduction_subschemeι (Z : irreducibleComponents X) :
-    X.reducedComponentToReduction Z ≫ X.nilradical.subschemeι = X.reducedComponentι Z :=
+    (AlgebraicGeometry.Scheme.reducedComponentToReduction X Z) ≫ X.nilradical.subschemeι = (AlgebraicGeometry.Scheme.reducedComponentι X Z) :=
   (Classical.choose_spec
-    (existsUnique_lift_nilradical_subschemeι (X.reducedComponentι Z))).1
+    (existsUnique_lift_nilradical_subschemeι ((AlgebraicGeometry.Scheme.reducedComponentι X Z)))).1
 
 /-- The morphism from a reduced irreducible component of `X` to the reduction of `X` is a closed
 immersion. -/
 instance isClosedImmersion_reducedComponentToReduction (Z : irreducibleComponents X) :
-    IsClosedImmersion (X.reducedComponentToReduction Z) := by
-  have : IsClosedImmersion (X.reducedComponentToReduction Z ≫ X.nilradical.subschemeι) := by
-    rw [X.reducedComponentToReduction_subschemeι Z]; infer_instance
-  exact IsClosedImmersion.of_comp_isClosedImmersion _ X.nilradical.subschemeι
+    AlgebraicGeometry.IsClosedImmersion ((AlgebraicGeometry.Scheme.reducedComponentToReduction X Z)) := by
+  have : AlgebraicGeometry.IsClosedImmersion ((AlgebraicGeometry.Scheme.reducedComponentToReduction X Z) ≫ X.nilradical.subschemeι) := by
+    rw [(AlgebraicGeometry.Scheme.reducedComponentToReduction_subschemeι X Z)]; infer_instance
+  exact AlgebraicGeometry.IsClosedImmersion.of_comp_isClosedImmersion _ X.nilradical.subschemeι
 
 /-- A point of a reduced irreducible component of `X`, viewed in the reduction of `X` and then
 in `X`, lies in that component. -/
 theorem subschemeι_reducedComponentToReduction_mem (Z : irreducibleComponents X)
-    (w : X.reducedComponent Z) :
-    X.nilradical.subschemeι (X.reducedComponentToReduction Z w) ∈ (Z : Set X) := by
-  rw [← Scheme.Hom.comp_apply, X.reducedComponentToReduction_subschemeι Z]
-  exact X.reducedComponentι_mem Z w
+    (w : (AlgebraicGeometry.Scheme.reducedComponent X Z)) :
+    X.nilradical.subschemeι ((AlgebraicGeometry.Scheme.reducedComponentToReduction X Z w)) ∈ (Z : Set X) := by
+  rw [← AlgebraicGeometry.Scheme.Hom.comp_apply, (AlgebraicGeometry.Scheme.reducedComponentToReduction_subschemeι X Z)]
+  exact (AlgebraicGeometry.Scheme.reducedComponentι_mem X Z w)
 
 /-- A point of the reduction of `X` is a generic point of an irreducible component exactly when
 its image in `X` is: the closed immersion of the reduction is a homeomorphism. -/
@@ -189,9 +191,9 @@ theorem mem_genericPoints_subschemeι_nilradical_iff {x : X.nilradical.subscheme
     X.nilradical.subschemeι x ∈ genericPoints X ↔
       x ∈ genericPoints X.nilradical.subscheme := by
   refine ⟨fun h ↦ ?_, mem_genericPoints_subschemeι_nilradical X⟩
-  have hx : X.homeomorphNilradicalSubscheme x ∈ genericPoints X := h
+  have hx : (homeomorphNilradicalSubscheme X x) ∈ genericPoints X := h
   simpa using mem_genericPoints_of_generalizingMap
-    X.homeomorphNilradicalSubscheme.symm.isOpenEmbedding.generalizingMap hx
+    (homeomorphNilradicalSubscheme X).symm.isOpenEmbedding.generalizingMap hx
 
 /-! ### Local finiteness of the family of irreducible components -/
 
@@ -232,61 +234,61 @@ theorem finite_setOf_irreducibleComponents_inter_nonempty {V : Set X} (hV : IsOp
 /-- The canonical morphism to the reduction of `X` from the coproduct of the reduced irreducible
 components of `X`. -/
 def reducedComponentsToReduction :
-    (∐ fun Z : irreducibleComponents X ↦ X.reducedComponent Z) ⟶ X.nilradical.subscheme :=
-  Sigma.desc X.reducedComponentToReduction
+    (∐ fun Z : irreducibleComponents X ↦ (AlgebraicGeometry.Scheme.reducedComponent X Z)) ⟶ X.nilradical.subscheme :=
+  Sigma.desc (AlgebraicGeometry.Scheme.reducedComponentToReduction X)
 
 /-- The value at a point of a summand of the morphism to the reduction of `X` from the coproduct
 of the reduced irreducible components. -/
 @[simp]
 theorem reducedComponentsToReduction_sigmaι (Z : irreducibleComponents X)
-    (w : X.reducedComponent Z) :
-    X.reducedComponentsToReduction
-        (Sigma.ι (fun Z : irreducibleComponents X ↦ X.reducedComponent Z) Z w) =
-      X.reducedComponentToReduction Z w := by
-  rw [← Scheme.Hom.comp_apply, reducedComponentsToReduction, Sigma.ι_comp_desc]
+    (w : (AlgebraicGeometry.Scheme.reducedComponent X Z)) :
+    (AlgebraicGeometry.Scheme.reducedComponentsToReduction X
+        (Sigma.ι (fun Z : irreducibleComponents X ↦ (AlgebraicGeometry.Scheme.reducedComponent X Z)) Z w)) =
+      (AlgebraicGeometry.Scheme.reducedComponentToReduction X Z w) := by
+  rw [← AlgebraicGeometry.Scheme.Hom.comp_apply, reducedComponentsToReduction, Sigma.ι_comp_desc]
 
 /-- The generic point of a reduced irreducible component of `X`, read in the reduction of `X` and
 then in `X`, is the generic point of that component of `X`. -/
 theorem isGenericPoint_reducedComponentToReduction (Z : irreducibleComponents X) :
     IsGenericPoint (X.nilradical.subschemeι
-        (X.reducedComponentToReduction Z (genericPoint (X.reducedComponent Z))))
+        ((AlgebraicGeometry.Scheme.reducedComponentToReduction X Z (genericPoint ((AlgebraicGeometry.Scheme.reducedComponent X Z))))))
       (Z : Set X) := by
-  rw [← Scheme.Hom.comp_apply, X.reducedComponentToReduction_subschemeι Z]
-  exact X.isGenericPoint_reducedComponentι Z
+  rw [← AlgebraicGeometry.Scheme.Hom.comp_apply, (AlgebraicGeometry.Scheme.reducedComponentToReduction_subschemeι X Z)]
+  exact (AlgebraicGeometry.Scheme.isGenericPoint_reducedComponentι X Z)
 
 /-- The generic point of a reduced irreducible component of `X` is a generic point of an
 irreducible component of the reduction of `X`. -/
 theorem mem_genericPoints_reducedComponentToReduction (Z : irreducibleComponents X) :
-    X.reducedComponentToReduction Z (genericPoint (X.reducedComponent Z)) ∈
+    (AlgebraicGeometry.Scheme.reducedComponentToReduction X Z (genericPoint ((AlgebraicGeometry.Scheme.reducedComponent X Z)))) ∈
       genericPoints X.nilradical.subscheme := by
   have h : closure
-      {X.nilradical.subschemeι (X.reducedComponentToReduction Z
-        (genericPoint (X.reducedComponent Z)))} ∈ irreducibleComponents X := by
-    rw [X.isGenericPoint_reducedComponentToReduction Z]
+      {X.nilradical.subschemeι ((AlgebraicGeometry.Scheme.reducedComponentToReduction X Z
+        (genericPoint ((AlgebraicGeometry.Scheme.reducedComponent X Z)))))} ∈ irreducibleComponents X := by
+    rw [(AlgebraicGeometry.Scheme.isGenericPoint_reducedComponentToReduction X Z)]
     exact Z.property
-  exact X.mem_genericPoints_subschemeι_nilradical_iff.1 h
+  exact (AlgebraicGeometry.Scheme.mem_genericPoints_subschemeι_nilradical_iff X).1 h
 
 /-- The generic point of a summand is a generic point of an irreducible component of the
 coproduct of the reduced irreducible components of `X`. -/
 theorem mem_genericPoints_sigmaι_genericPoint (Z : irreducibleComponents X) :
-    Sigma.ι (fun Z : irreducibleComponents X ↦ X.reducedComponent Z) Z
-        (genericPoint (X.reducedComponent Z)) ∈
-      genericPoints (∐ fun Z : irreducibleComponents X ↦ X.reducedComponent Z : Scheme.{u}) :=
+    Sigma.ι (fun Z : irreducibleComponents X ↦ (AlgebraicGeometry.Scheme.reducedComponent X Z)) Z
+        (genericPoint ((AlgebraicGeometry.Scheme.reducedComponent X Z))) ∈
+      genericPoints (∐ fun Z : irreducibleComponents X ↦ (AlgebraicGeometry.Scheme.reducedComponent X Z) : AlgebraicGeometry.Scheme.{u}) :=
   (mem_genericPoints_sigmaι_iff _ Z _).2
     (by rw [genericPoints_eq_singleton]; exact Set.mem_singleton _)
 
 /-- Every generic point of an irreducible component of the coproduct of the reduced irreducible
 components of `X` is the generic point of one of the summands. -/
 theorem exists_eq_sigmaι_genericPoint
-    {s : (∐ fun Z : irreducibleComponents X ↦ X.reducedComponent Z : Scheme.{u})}
+    {s : (∐ fun Z : irreducibleComponents X ↦ (AlgebraicGeometry.Scheme.reducedComponent X Z) : AlgebraicGeometry.Scheme.{u})}
     (hs : s ∈ genericPoints
-      (∐ fun Z : irreducibleComponents X ↦ X.reducedComponent Z : Scheme.{u})) :
+      (∐ fun Z : irreducibleComponents X ↦ (AlgebraicGeometry.Scheme.reducedComponent X Z) : AlgebraicGeometry.Scheme.{u})) :
     ∃ Z : irreducibleComponents X,
-      Sigma.ι (fun Z : irreducibleComponents X ↦ X.reducedComponent Z) Z
-        (genericPoint (X.reducedComponent Z)) = s := by
+      Sigma.ι (fun Z : irreducibleComponents X ↦ (AlgebraicGeometry.Scheme.reducedComponent X Z)) Z
+        (genericPoint ((AlgebraicGeometry.Scheme.reducedComponent X Z))) = s := by
   obtain ⟨Z, w, rfl⟩ := exists_sigmaι_eq _ s
   refine ⟨Z, ?_⟩
-  have hw : w ∈ genericPoints (X.reducedComponent Z) :=
+  have hw : w ∈ genericPoints ((AlgebraicGeometry.Scheme.reducedComponent X Z)) :=
     (mem_genericPoints_sigmaι_iff _ Z w).1 hs
   rw [genericPoints_eq_singleton, Set.mem_singleton_iff] at hw
   rw [hw]
@@ -297,72 +299,72 @@ bijectively with the generic points of the reduction, and at such a point both l
 the residue field there: the one on the reduction because the reduction is reduced, and the
 closed immersion of the component is surjective on stalks. -/
 theorem isBirational_reducedComponentsToReduction :
-    IsBirational X.reducedComponentsToReduction := by
-  have hRred : IsReduced X.nilradical.subscheme := by
-    simpa only [IdealSheafData.vanishingIdeal_top] using
+    IsBirational (AlgebraicGeometry.Scheme.reducedComponentsToReduction X) := by
+  have hRred : AlgebraicGeometry.IsReduced X.nilradical.subscheme := by
+    simpa only [AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal_top] using
       IdealSheafData.isReduced_subscheme_vanishingIdeal (X := X) ⊤
   have hinj : Function.Injective X.nilradical.subschemeι :=
     X.nilradical.subschemeι.isClosedEmbedding.injective
   refine isBirational_of_bijOn_of_isIso_stalkMap _ ⟨?_, ?_, ?_⟩ ?_
   · intro s hs
-    obtain ⟨Z, rfl⟩ := X.exists_eq_sigmaι_genericPoint hs
-    rw [X.reducedComponentsToReduction_sigmaι]
-    exact X.mem_genericPoints_reducedComponentToReduction Z
+    obtain ⟨Z, rfl⟩ := (exists_eq_sigmaι_genericPoint X hs)
+    rw [(AlgebraicGeometry.Scheme.reducedComponentsToReduction_sigmaι X)]
+    exact (AlgebraicGeometry.Scheme.mem_genericPoints_reducedComponentToReduction X Z)
   · intro s hs t ht hst
-    obtain ⟨Z, rfl⟩ := X.exists_eq_sigmaι_genericPoint hs
-    obtain ⟨Z', rfl⟩ := X.exists_eq_sigmaι_genericPoint ht
-    rw [X.reducedComponentsToReduction_sigmaι, X.reducedComponentsToReduction_sigmaι] at hst
+    obtain ⟨Z, rfl⟩ := (exists_eq_sigmaι_genericPoint X hs)
+    obtain ⟨Z', rfl⟩ := (exists_eq_sigmaι_genericPoint X ht)
+    rw [(AlgebraicGeometry.Scheme.reducedComponentsToReduction_sigmaι X), (AlgebraicGeometry.Scheme.reducedComponentsToReduction_sigmaι X)] at hst
     have hZ : (Z : Set X) = (Z' : Set X) := by
-      rw [← X.isGenericPoint_reducedComponentToReduction Z,
-        ← X.isGenericPoint_reducedComponentToReduction Z', hst]
+      rw [← (AlgebraicGeometry.Scheme.isGenericPoint_reducedComponentToReduction X Z),
+        ← (AlgebraicGeometry.Scheme.isGenericPoint_reducedComponentToReduction X Z'), hst]
     obtain rfl : Z = Z' := Subtype.ext hZ
     rfl
   · intro η hη
     have hpη : X.nilradical.subschemeι η ∈ genericPoints X :=
-      X.mem_genericPoints_subschemeι_nilradical_iff.2 hη
+      (AlgebraicGeometry.Scheme.mem_genericPoints_subschemeι_nilradical_iff X).2 hη
     set Z : irreducibleComponents X :=
       genericPoints.component ⟨X.nilradical.subschemeι η, hpη⟩ with hZdef
-    refine ⟨Sigma.ι (fun Z : irreducibleComponents X ↦ X.reducedComponent Z) Z
-      (genericPoint (X.reducedComponent Z)),
-      X.mem_genericPoints_sigmaι_genericPoint Z, ?_⟩
-    rw [X.reducedComponentsToReduction_sigmaι]
-    refine hinj ((X.isGenericPoint_reducedComponentToReduction Z).eq ?_)
+    refine ⟨Sigma.ι (fun Z : irreducibleComponents X ↦ (AlgebraicGeometry.Scheme.reducedComponent X Z)) Z
+      (genericPoint ((AlgebraicGeometry.Scheme.reducedComponent X Z))),
+      (AlgebraicGeometry.Scheme.mem_genericPoints_sigmaι_genericPoint X Z), ?_⟩
+    rw [(AlgebraicGeometry.Scheme.reducedComponentsToReduction_sigmaι X)]
+    refine hinj (((AlgebraicGeometry.Scheme.isGenericPoint_reducedComponentToReduction X Z)).eq ?_)
     exact genericPoints.isGenericPoint ⟨X.nilradical.subschemeι η, hpη⟩
   · intro s hs
-    obtain ⟨Z, rfl⟩ := X.exists_eq_sigmaι_genericPoint hs
+    obtain ⟨Z, rfl⟩ := (exists_eq_sigmaι_genericPoint X hs)
     have hmem : closure
-        {X.reducedComponentToReduction Z (genericPoint (X.reducedComponent Z))} ∈
+        {(AlgebraicGeometry.Scheme.reducedComponentToReduction X Z (genericPoint ((AlgebraicGeometry.Scheme.reducedComponent X Z))))} ∈
           irreducibleComponents X.nilradical.subscheme :=
-      X.mem_genericPoints_reducedComponentToReduction Z
+      (AlgebraicGeometry.Scheme.mem_genericPoints_reducedComponentToReduction X Z)
     have hfield : IsField (X.nilradical.subscheme.presheaf.stalk
-        (X.reducedComponentToReduction Z (genericPoint (X.reducedComponent Z)))) :=
-      isField_stalk_of_closure_mem_irreducibleComponents _ _ hmem
+        ((AlgebraicGeometry.Scheme.reducedComponentToReduction X Z (genericPoint ((AlgebraicGeometry.Scheme.reducedComponent X Z)))))) :=
+      AlgebraicGeometry.isField_stalk_of_closure_mem_irreducibleComponents _ _ hmem
     let : Field (X.nilradical.subscheme.presheaf.stalk
-      (X.reducedComponentToReduction Z (genericPoint (X.reducedComponent Z)))) := hfield.toField
-    have hiso : IsIso ((X.reducedComponentToReduction Z).stalkMap
-        (genericPoint (X.reducedComponent Z))) := by
+      ((AlgebraicGeometry.Scheme.reducedComponentToReduction X Z (genericPoint ((AlgebraicGeometry.Scheme.reducedComponent X Z)))))) := hfield.toField
+    have hiso : IsIso (((AlgebraicGeometry.Scheme.reducedComponentToReduction X Z)).stalkMap
+        (genericPoint ((AlgebraicGeometry.Scheme.reducedComponent X Z)))) := by
       refine (ConcreteCategory.isIso_iff_bijective _).2 ⟨RingHom.injective _, ?_⟩
-      exact SurjectiveOnStalks.stalkMap_surjective (X.reducedComponentToReduction Z) _
-    have hopen : IsIso ((Sigma.ι (fun Z : irreducibleComponents X ↦ X.reducedComponent Z)
-        Z).stalkMap (genericPoint (X.reducedComponent Z))) :=
-      (IsOpenImmersion.iff_isIso_stalkMap.mp inferInstance).2 _
-    have hcongr := Scheme.Hom.stalkMap_congr_hom
-      (Sigma.ι (fun Z : irreducibleComponents X ↦ X.reducedComponent Z) Z ≫
-        X.reducedComponentsToReduction)
-      (X.reducedComponentToReduction Z)
-      (Sigma.ι_comp_desc X.reducedComponentToReduction Z)
-      (genericPoint (X.reducedComponent Z))
-    rw [Scheme.Hom.stalkMap_comp] at hcongr
-    have hcomp : IsIso (X.reducedComponentsToReduction.stalkMap
-        (Sigma.ι (fun Z : irreducibleComponents X ↦ X.reducedComponent Z) Z
-          (genericPoint (X.reducedComponent Z))) ≫
-        (Sigma.ι (fun Z : irreducibleComponents X ↦ X.reducedComponent Z) Z).stalkMap
-          (genericPoint (X.reducedComponent Z))) := by
+      exact AlgebraicGeometry.SurjectiveOnStalks.stalkMap_surjective ((AlgebraicGeometry.Scheme.reducedComponentToReduction X Z)) _
+    have hopen : IsIso ((Sigma.ι (fun Z : irreducibleComponents X ↦ (AlgebraicGeometry.Scheme.reducedComponent X Z))
+        Z).stalkMap (genericPoint ((AlgebraicGeometry.Scheme.reducedComponent X Z)))) :=
+      (AlgebraicGeometry.IsOpenImmersion.iff_isIso_stalkMap.mp inferInstance).2 _
+    have hcongr := AlgebraicGeometry.Scheme.Hom.stalkMap_congr_hom
+      (Sigma.ι (fun Z : irreducibleComponents X ↦ (AlgebraicGeometry.Scheme.reducedComponent X Z)) Z ≫
+        (AlgebraicGeometry.Scheme.reducedComponentsToReduction X))
+      ((AlgebraicGeometry.Scheme.reducedComponentToReduction X Z))
+      (Sigma.ι_comp_desc (AlgebraicGeometry.Scheme.reducedComponentToReduction X) Z)
+      (genericPoint ((AlgebraicGeometry.Scheme.reducedComponent X Z)))
+    rw [AlgebraicGeometry.Scheme.Hom.stalkMap_comp] at hcongr
+    have hcomp : IsIso ((AlgebraicGeometry.Scheme.reducedComponentsToReduction X).stalkMap
+        (Sigma.ι (fun Z : irreducibleComponents X ↦ (AlgebraicGeometry.Scheme.reducedComponent X Z)) Z
+          (genericPoint ((AlgebraicGeometry.Scheme.reducedComponent X Z)))) ≫
+        (Sigma.ι (fun Z : irreducibleComponents X ↦ (AlgebraicGeometry.Scheme.reducedComponent X Z)) Z).stalkMap
+          (genericPoint ((AlgebraicGeometry.Scheme.reducedComponent X Z)))) := by
       rw [hcongr]
       exact IsIso.comp_isIso' (Iso.isIso_hom _) hiso
     exact IsIso.of_isIso_comp_right _
-      ((Sigma.ι (fun Z : irreducibleComponents X ↦ X.reducedComponent Z) Z).stalkMap
-        (genericPoint (X.reducedComponent Z)))
+      ((Sigma.ι (fun Z : irreducibleComponents X ↦ (AlgebraicGeometry.Scheme.reducedComponent X Z)) Z).stalkMap
+        (genericPoint ((AlgebraicGeometry.Scheme.reducedComponent X Z))))
 
 /-! ### An integral birational morphism from a normal scheme is the normalization -/
 
@@ -373,20 +375,20 @@ Tag 035Q part (3) identifies the normalization of `X` with the normalization of 
 Tag 0H7D makes the latter's normalization morphism an isomorphism because the source is
 normal. -/
 @[ega "IV 17.15.14.1" "(i)"]
-theorem exists_iso_normalizationScheme_of_isIntegralHom_of_isBirational {X Y : Scheme.{u}}
+theorem exists_iso_normalizationScheme_of_isIntegralHom_of_isBirational {X Y : AlgebraicGeometry.Scheme.{u}}
     (hX : ∀ U : X.Opens, IsCompact (U : Set X) → (irreducibleComponents U).Finite)
-    (α : Y ⟶ X) [IsIntegralHom α] [IsNormal Y]
+    (α : Y ⟶ X) [AlgebraicGeometry.IsIntegralHom α] [IsNormal Y]
     (hcomponents : ∀ U : X.Opens, IsCompact (U : Set X) →
       (irreducibleComponents (α ⁻¹ᵁ U)).Finite)
     (hbirational : ∀ U : X.Opens, IsCompact (U : Set X) → IsBirational (α ∣_ U)) :
-    ∃ e : Y ≅ X.normalizationScheme hX, e.hom ≫ X.normalization hX = α := by
+    ∃ e : Y ≅ (normalizationScheme X hX), e.hom ≫ (normalization X hX) = α := by
   obtain ⟨hY, g, e, hg, he⟩ :=
     exists_normalizationFactorization_of_integral_of_birational hX α hcomponents hbirational
-  have hiso : IsIso (Y.normalization hY) :=
-    (Y.isIso_normalization_iff_isNormal hY).2 inferInstance
-  have hinv : e.inv ≫ X.normalization hX = Y.normalization hY ≫ α := by
+  have hiso : IsIso ((normalization Y hY)) :=
+    ((isIso_normalization_iff_isNormal Y hY)).2 inferInstance
+  have hinv : e.inv ≫ (normalization X hX) = (normalization Y hY) ≫ α := by
     rw [← hg, ← he]; simp
-  refine ⟨(asIso (Y.normalization hY)).symm ≪≫ e.symm, ?_⟩
+  refine ⟨(asIso ((normalization Y hY))).symm ≪≫ e.symm, ?_⟩
   simp only [Iso.trans_hom, Iso.symm_hom, asIso_inv, Category.assoc, hinv,
     IsIso.inv_hom_id_assoc]
 
@@ -396,30 +398,30 @@ theorem exists_iso_normalizationScheme_of_isIntegralHom_of_isBirational {X Y : S
 relative normalization. -/
 theorem isIntegralHom_normalization
     (hX : ∀ U : X.Opens, IsCompact (U : Set X) → (irreducibleComponents U).Finite) :
-    IsIntegralHom (X.normalization hX) := by
+    AlgebraicGeometry.IsIntegralHom ((normalization X hX)) := by
   have := quasiCompactFromGenericPointResidueFields X hX
   have := quasiSeparatedFromGenericPointResidueFields X
   exact inferInstanceAs
-    (IsIntegralHom (fromGenericPointResidueFields X).fromNormalization)
+    (AlgebraicGeometry.IsIntegralHom (fromGenericPointResidueFields X).fromNormalization)
 
 /-- The coproduct of the normalizations of the reduced irreducible components of `X`. -/
-abbrev sigmaNormalizationReducedComponent : Scheme.{u} :=
-  ∐ fun Z : irreducibleComponents X ↦ (X.reducedComponent Z).normalizationScheme
-    (X.finite_irreducibleComponents_reducedComponent Z)
+abbrev sigmaNormalizationReducedComponent : AlgebraicGeometry.Scheme.{u} :=
+  ∐ fun Z : irreducibleComponents X ↦ (normalizationScheme ((AlgebraicGeometry.Scheme.reducedComponent X Z))
+    ((AlgebraicGeometry.Scheme.finite_irreducibleComponents_reducedComponent X Z)))
 
 /-- The canonical morphism to the reduction of `X` from the coproduct of the normalizations of
 the reduced irreducible components of `X`. -/
 @[sga "3 X 5.14.0"]
 def sigmaNormalizationToReduction :
-    X.sigmaNormalizationReducedComponent ⟶ X.nilradical.subscheme :=
-  Sigma.desc fun Z ↦ (X.reducedComponent Z).normalization
-    (X.finite_irreducibleComponents_reducedComponent Z) ≫ X.reducedComponentToReduction Z
+    (AlgebraicGeometry.Scheme.sigmaNormalizationReducedComponent X) ⟶ X.nilradical.subscheme :=
+  Sigma.desc fun Z ↦ (normalization ((AlgebraicGeometry.Scheme.reducedComponent X Z))
+    ((AlgebraicGeometry.Scheme.finite_irreducibleComponents_reducedComponent X Z))) ≫ (AlgebraicGeometry.Scheme.reducedComponentToReduction X Z)
 
 /-- The coproduct of the normalizations of the reduced irreducible components of `X` is a normal
 scheme. -/
 instance isNormal_sigmaNormalizationReducedComponent :
-    IsNormal X.sigmaNormalizationReducedComponent :=
-  isNormal_sigma _ fun Z ↦ (X.reducedComponent Z).isNormal_normalizationScheme _
+    IsNormal (AlgebraicGeometry.Scheme.sigmaNormalizationReducedComponent X) :=
+  isNormal_sigma _ fun Z ↦ (isNormal_normalizationScheme ((AlgebraicGeometry.Scheme.reducedComponent X Z)) _)
 
 /-- The canonical morphism to the reduction of `X` from the coproduct of the normalizations of
 the reduced irreducible components is integral: each summand is integral over `X`, and only
@@ -427,46 +429,46 @@ finitely many summands meet any affine open of the reduction, because only finit
 irreducible components of `X` meet a quasi-compact open. -/
 theorem isIntegralHom_sigmaNormalizationToReduction
     (hX : ∀ U : X.Opens, IsCompact (U : Set X) → (irreducibleComponents U).Finite) :
-    IsIntegralHom X.sigmaNormalizationToReduction := by
-  have hsummand : ∀ Z : irreducibleComponents X, IsIntegralHom
-      ((X.reducedComponent Z).normalization
-        (X.finite_irreducibleComponents_reducedComponent Z) ≫
-          X.reducedComponentToReduction Z) := by
+    AlgebraicGeometry.IsIntegralHom (AlgebraicGeometry.Scheme.sigmaNormalizationToReduction X) := by
+  have hsummand : ∀ Z : irreducibleComponents X, AlgebraicGeometry.IsIntegralHom
+      ((normalization ((AlgebraicGeometry.Scheme.reducedComponent X Z))
+        ((AlgebraicGeometry.Scheme.finite_irreducibleComponents_reducedComponent X Z))) ≫
+          (AlgebraicGeometry.Scheme.reducedComponentToReduction X Z)) := by
     intro Z
-    have := (X.reducedComponent Z).isIntegralHom_normalization
-      (X.finite_irreducibleComponents_reducedComponent Z)
+    have := (isIntegralHom_normalization ((AlgebraicGeometry.Scheme.reducedComponent X Z))
+      ((AlgebraicGeometry.Scheme.finite_irreducibleComponents_reducedComponent X Z)))
     infer_instance
   refine isIntegralHom_sigmaDesc _ fun U hU ↦ ?_
-  have hVopen : IsOpen (X.homeomorphNilradicalSubscheme ''
+  have hVopen : IsOpen ((homeomorphNilradicalSubscheme X) ''
       (U : Set X.nilradical.subscheme)) :=
-    X.homeomorphNilradicalSubscheme.isOpen_image.mpr U.is_open'
-  have hVc : IsCompact (X.homeomorphNilradicalSubscheme ''
+    (homeomorphNilradicalSubscheme X).isOpen_image.mpr U.is_open'
+  have hVc : IsCompact ((homeomorphNilradicalSubscheme X) ''
       (U : Set X.nilradical.subscheme)) :=
-    hU.isCompact.image X.homeomorphNilradicalSubscheme.continuous
+    hU.isCompact.image (homeomorphNilradicalSubscheme X).continuous
   refine Set.Finite.subset
-    (X.finite_setOf_irreducibleComponents_inter_nonempty hVopen (hX ⟨_, hVopen⟩ hVc)) ?_
+    ((AlgebraicGeometry.Scheme.finite_setOf_irreducibleComponents_inter_nonempty X hVopen (hX ⟨_, hVopen⟩ hVc))) ?_
   intro Z hZ
   obtain ⟨w, hw⟩ := (Opens.ne_bot_iff_nonempty _).1 hZ
-  exact ⟨_, X.subschemeι_reducedComponentToReduction_mem Z _, ⟨_, hw, rfl⟩⟩
+  exact ⟨_, (AlgebraicGeometry.Scheme.subschemeι_reducedComponentToReduction_mem X Z _), ⟨_, hw, rfl⟩⟩
 
 /-- The canonical morphism to the reduction of `X` from the coproduct of the normalizations of
 the reduced irreducible components is birational: it is the coproduct of the birational
 normalization morphisms of the components followed by the birational morphism from the coproduct
 of the components themselves. -/
 theorem isBirational_sigmaNormalizationToReduction :
-    IsBirational X.sigmaNormalizationToReduction := by
-  have heq : X.sigmaNormalizationToReduction =
+    IsBirational (AlgebraicGeometry.Scheme.sigmaNormalizationToReduction X) := by
+  have heq : (AlgebraicGeometry.Scheme.sigmaNormalizationToReduction X) =
       (Sigma.desc fun Z : irreducibleComponents X ↦
-        (X.reducedComponent Z).normalization
-          (X.finite_irreducibleComponents_reducedComponent Z) ≫
-        Sigma.ι (fun Z : irreducibleComponents X ↦ X.reducedComponent Z) Z) ≫
-        X.reducedComponentsToReduction := by
+        (normalization ((AlgebraicGeometry.Scheme.reducedComponent X Z))
+          ((AlgebraicGeometry.Scheme.finite_irreducibleComponents_reducedComponent X Z))) ≫
+        Sigma.ι (fun Z : irreducibleComponents X ↦ (AlgebraicGeometry.Scheme.reducedComponent X Z)) Z) ≫
+        (AlgebraicGeometry.Scheme.reducedComponentsToReduction X) := by
     refine Sigma.hom_ext _ _ fun Z ↦ ?_
     simp [sigmaNormalizationToReduction, reducedComponentsToReduction]
   rw [heq]
   exact IsBirational.comp
-    (isBirational_sigmaMap _ fun Z ↦ (X.reducedComponent Z).isBirational_normalization _)
-    X.isBirational_reducedComponentsToReduction
+    (isBirational_sigmaMap _ fun Z ↦ (isBirational_normalization ((AlgebraicGeometry.Scheme.reducedComponent X Z)) _))
+    (AlgebraicGeometry.Scheme.isBirational_reducedComponentsToReduction X)
 
 /-- **Stacks Project, Tag 0CDV.** Let `X` be a scheme whose quasi-compact opens have finitely
 many irreducible components, and give each irreducible component of `X` its reduced induced
@@ -475,26 +477,26 @@ its canonical morphism to `X`, is the normalization of `X`. -/
 @[stacks 0CDV]
 theorem exists_iso_normalizationScheme_sigma_reducedComponent
     (hX : ∀ U : X.Opens, IsCompact (U : Set X) → (irreducibleComponents U).Finite) :
-    ∃ e : (∐ fun Z : irreducibleComponents X ↦ (X.reducedComponent Z).normalizationScheme
-        (X.finite_irreducibleComponents_reducedComponent Z)) ≅ X.normalizationScheme hX,
-      e.hom ≫ X.normalization hX =
+    ∃ e : (∐ fun Z : irreducibleComponents X ↦ (normalizationScheme ((AlgebraicGeometry.Scheme.reducedComponent X Z))
+        ((AlgebraicGeometry.Scheme.finite_irreducibleComponents_reducedComponent X Z)))) ≅ (normalizationScheme X hX),
+      e.hom ≫ (normalization X hX) =
         Sigma.desc fun Z : irreducibleComponents X ↦
-          (X.reducedComponent Z).normalization
-            (X.finite_irreducibleComponents_reducedComponent Z) ≫ X.reducedComponentι Z := by
-  have := X.isIntegralHom_sigmaNormalizationToReduction hX
-  have hβbir := X.isBirational_sigmaNormalizationToReduction
+          (normalization ((AlgebraicGeometry.Scheme.reducedComponent X Z))
+            ((AlgebraicGeometry.Scheme.finite_irreducibleComponents_reducedComponent X Z))) ≫ (AlgebraicGeometry.Scheme.reducedComponentι X Z) := by
+  have := (isIntegralHom_sigmaNormalizationToReduction X hX)
+  have hβbir := (AlgebraicGeometry.Scheme.isBirational_sigmaNormalizationToReduction X)
   have hcomponents : ∀ U : X.nilradical.subscheme.Opens,
       IsCompact (U : Set X.nilradical.subscheme) →
-      (irreducibleComponents (X.sigmaNormalizationToReduction ⁻¹ᵁ U)).Finite := by
+      (irreducibleComponents ((AlgebraicGeometry.Scheme.sigmaNormalizationToReduction X) ⁻¹ᵁ U)).Finite := by
     intro U hUc
     exact finite_irreducibleComponents_of_isCompact_sigma _ _
-      (X.sigmaNormalizationToReduction.isCompact_preimage hUc)
+      ((AlgebraicGeometry.Scheme.sigmaNormalizationToReduction X).isCompact_preimage hUc)
   obtain ⟨e₁, he₁⟩ := exists_iso_normalizationScheme_of_isIntegralHom_of_isBirational
-    (X.finite_irreducibleComponents_reduction hX) X.sigmaNormalizationToReduction
+    ((finite_irreducibleComponents_reduction X hX)) (AlgebraicGeometry.Scheme.sigmaNormalizationToReduction X)
     hcomponents fun U _ ↦ hβbir.morphismRestrict U
-  obtain ⟨e₂, he₂⟩ := X.exists_normalizationScheme_iso_reduction hX
-  have hinv : e₂.inv ≫ X.normalization hX =
-      X.nilradical.subscheme.normalization (X.finite_irreducibleComponents_reduction hX) ≫
+  obtain ⟨e₂, he₂⟩ := (exists_normalizationScheme_iso_reduction X hX)
+  have hinv : e₂.inv ≫ (normalization X hX) =
+      (normalization X.nilradical.subscheme ((finite_irreducibleComponents_reduction X hX))) ≫
         X.nilradical.subschemeι := by
     rw [← he₂]; simp
   refine ⟨e₁ ≪≫ e₂.symm, ?_⟩
@@ -509,16 +511,17 @@ each of those is integral and normal. -/
 @[stacks 035Q "normalization_disjoint_union_of_integral_normal"]
 theorem exists_iso_sigma_isIntegral_isNormal_normalizationScheme
     (hX : ∀ U : X.Opens, IsCompact (U : Set X) → (irreducibleComponents U).Finite) :
-    ∃ (ι : Type u) (Y : ι → Scheme.{u})
-        (_ : ∀ i, IsNormal (Y i)) (_ : ∀ i, IsIntegral (Y i)),
-      Nonempty (X.normalizationScheme hX ≅ ∐ Y) := by
-  obtain ⟨e, -⟩ := X.exists_iso_normalizationScheme_sigma_reducedComponent hX
+    ∃ (ι : Type u) (Y : ι → AlgebraicGeometry.Scheme.{u})
+        (_ : ∀ i, IsNormal (Y i)) (_ : ∀ i, AlgebraicGeometry.IsIntegral (Y i)),
+      Nonempty ((normalizationScheme X hX) ≅ ∐ Y) := by
+  obtain ⟨e, -⟩ := (exists_iso_normalizationScheme_sigma_reducedComponent X hX)
   exact ⟨irreducibleComponents X,
-    fun Z ↦ (X.reducedComponent Z).normalizationScheme
-      (X.finite_irreducibleComponents_reducedComponent Z),
-    fun Z ↦ (X.reducedComponent Z).isNormal_normalizationScheme _,
+    fun Z ↦ (normalizationScheme ((AlgebraicGeometry.Scheme.reducedComponent X Z))
+      ((AlgebraicGeometry.Scheme.finite_irreducibleComponents_reducedComponent X Z))),
+    fun Z ↦ (isNormal_normalizationScheme ((AlgebraicGeometry.Scheme.reducedComponent X Z)) _),
     fun _ ↦ inferInstance, ⟨e.symm⟩⟩
 
 end AlgebraicGeometry.Scheme
 
 end
+end Stacks

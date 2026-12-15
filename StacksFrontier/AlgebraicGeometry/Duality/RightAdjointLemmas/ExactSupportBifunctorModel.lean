@@ -87,9 +87,10 @@ category, where `calc` and `rewrite` do work.
 * [Stacks Project, Tag 0A8Z](https://stacks.math.columbia.edu/tag/0A8Z)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits Opposite TopologicalSpace
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite _root_.TopologicalSpace
 
 attribute [local instance 10000] HasDerivedCategory.standard
 
@@ -241,7 +242,7 @@ theorem Q_map_exactSupportHomComplexIso_comp
         DerivedCategory.Q.map (AlgebraicGeometry.RingedSite.homMap (ringedSiteX S) w (𝟙 I) ≫
           AlgebraicGeometry.RingedSite.structureSheafHomEvaluation (ringedSiteX S) I) =
       DerivedCategory.Q.map
-        ((Adjunction.mapHomologicalComplexAdjunction
+        ((CategoryTheory.Adjunction.mapHomologicalComplexAdjunction
           S.modulePushforwardSheafHomExactSupportAdjunction (ComplexShape.up ℤ)).counit.app I) :=
   Eq.trans (DerivedCategory.Q.map_comp _ _).symm
     (congrArg (fun t => DerivedCategory.Q.map t)
@@ -267,7 +268,7 @@ theorem exactSupportHomComplexIso_comp_derivedTrace
               (DerivedCategory.Q.map w).op).app (DerivedCategory.Q.obj I) ≫
           structureEvaluation S I) =
       DerivedCategory.Q.map
-        ((Adjunction.mapHomologicalComplexAdjunction
+        ((CategoryTheory.Adjunction.mapHomologicalComplexAdjunction
           S.modulePushforwardSheafHomExactSupportAdjunction (ComplexShape.up ℤ)).counit.app I) :=
   Eq.trans (Category.assoc _ _ _)
     (Eq.trans
@@ -568,3 +569,4 @@ theorem structureBifunctorModelIso_trace
 end RingedSpaceModuleAdjunction.ClosedQuotientMorphismOfRingedSpaces
 
 end
+end Stacks

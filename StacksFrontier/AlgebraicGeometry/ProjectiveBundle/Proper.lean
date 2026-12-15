@@ -114,8 +114,8 @@ variable {C : Type u} [Category.{v} C] {O : Cᵒᵖ ⥤ CommRingCat.{w}}
 
 /-- The degree-zero identification of the sectionwise symmetric algebra takes the algebra unit
 to `1`. -/
-theorem symmetricAlgebraPieceZeroIso_hom_one (W : Cᵒᵖ) :
-    Hom.app (symmetricAlgebraPieceZeroIso F).hom W ((symPowIntOne F).eval W) =
+theorem _root_.Stacks.PresheafOfModules.symmetricAlgebraPieceZeroIso_hom_one (W : Cᵒᵖ) :
+    Hom.app (Stacks.PresheafOfModules.symmetricAlgebraPieceZeroIso F).hom W ((Stacks.PresheafOfModules.symPowIntOne F).eval W) =
       (1 : (O ⋙ forget₂ CommRingCat.{w} RingCat.{w}).obj W) := by
   change SymmetricAlgebra.algebraMapInv
       (1 : SymmetricAlgebra ((O ⋙ forget₂ CommRingCat.{w} RingCat.{w}).obj W) (F.obj W)) = 1
@@ -129,20 +129,20 @@ variable {C : Type u} [Category.{v} C] (J : GrothendieckTopology C)
   [J.HasSheafCompose (forget₂ CommRingCat.{w} RingCat.{w})]
   {Osharp : Sheaf J CommRingCat.{w}}
   [J.WEqualsLocallyBijective AddCommGrpCat.{w}] [HasWeakSheafify J AddCommGrpCat.{w}]
-  (F : SheafOfModules.{w} (toRingCat J Osharp))
+  (F : SheafOfModules.{w} (Stacks.CategoryTheory.Sheaf.toRingCat J Osharp))
 
 /-- **The degree-zero identification `Sym⁰(F) ≅ O` takes the algebra unit to `1`.** This is the
 hypothesis of `Stacks.RelativeProj.Situation.bijective_smul_one_of_isoUnit` for a symmetric
 algebra. -/
-theorem sheafifiedSymmetricPieceZeroIso_one (W : Cᵒᵖ) :
-    (sheafifiedSymmetricPieceZeroIso J F).hom.val.app W
-        ((sheafifiedSymmetricAlgebra J F).one.eval W) =
-      (1 : (toRingCat J Osharp).obj.obj W) := by
-  refine (PresheafOfModules.sheafifyCounitIso_map_comp_apply (𝟙 (toRingCat J Osharp).obj)
-    (SheafOfModules.unit (toRingCat J Osharp))
-    (PresheafOfModules.symmetricAlgebraPieceZeroIso F.val).hom W
-    ((PresheafOfModules.symPowIntOne F.val).eval W)).trans ?_
-  exact PresheafOfModules.symmetricAlgebraPieceZeroIso_hom_one F.val W
+theorem _root_.Stacks.SheafOfModules.sheafifiedSymmetricPieceZeroIso_one (W : Cᵒᵖ) :
+    (Stacks.SheafOfModules.sheafifiedSymmetricPieceZeroIso J F).hom.val.app W
+        ((Stacks.SheafOfModules.sheafifiedSymmetricAlgebra J F).one.eval W) =
+      (1 : (Stacks.CategoryTheory.Sheaf.toRingCat J Osharp).obj.obj W) := by
+  refine (Stacks.PresheafOfModules.sheafifyCounitIso_map_comp_apply (𝟙 (Stacks.CategoryTheory.Sheaf.toRingCat J Osharp).obj)
+    (SheafOfModules.unit (Stacks.CategoryTheory.Sheaf.toRingCat J Osharp))
+    (Stacks.PresheafOfModules.symmetricAlgebraPieceZeroIso F.val).hom W
+    ((Stacks.PresheafOfModules.symPowIntOne F.val).eval W)).trans ?_
+  exact Stacks.PresheafOfModules.symmetricAlgebraPieceZeroIso_hom_one F.val W
 
 end SheafOfModules
 
@@ -153,14 +153,14 @@ namespace AlgebraicGeometry.SheafOfModules
 variable {X : Scheme.{u}}
 
 /-- An isomorphism of sheaves of modules is sectionwise inverse on elements. -/
-private theorem app_hom_app_inv_apply {C : Type*} [Category C] {J : GrothendieckTopology C}
+private theorem _root_.Stacks.AlgebraicGeometry.SheafOfModules.app_hom_app_inv_apply {C : Type*} [Category C] {J : GrothendieckTopology C}
     {R : Sheaf J RingCat} {M N : _root_.SheafOfModules R} (e : M ≅ N) (W : Cᵒᵖ)
     (y : N.val.obj W) : e.hom.val.app W (e.inv.val.app W y) = y :=
   (by rw [e.inv_hom_id]; rfl : (e.inv ≫ e.hom).val.app W y = y)
 
 /-- **A finite spanning family of local sections transports along an isomorphism of sheaves of
 modules.** -/
-theorem exists_finset_span_of_iso {M N : X.Modules} (e : M ≅ N) (V : X.Opens)
+theorem _root_.Stacks.AlgebraicGeometry.SheafOfModules.exists_finset_span_of_iso {M N : X.Modules} (e : M ≅ N) (V : X.Opens)
     (g : Finset (N.val.obj (op V)))
     (hg : Submodule.span (X.ringCatSheaf.obj.obj (op V)) (g : Set (N.val.obj (op V))) = ⊤) :
     ∃ g' : Finset (M.val.obj (op V)),
@@ -179,13 +179,13 @@ theorem exists_finset_span_of_iso {M N : X.Modules} (e : M ≅ N) (V : X.Opens)
     | zero => rw [map_zero]; exact Submodule.zero_mem _
     | add a b _ _ ha hb => rw [map_add]; exact Submodule.add_mem _ ha hb
     | smul r a _ ha => rw [map_smul]; exact Submodule.smul_mem _ _ ha
-  exact app_hom_app_inv_apply e.symm (op V) x ▸ key _ (hg ▸ trivial)
+  exact Stacks.AlgebraicGeometry.SheafOfModules.app_hom_app_inv_apply e.symm (op V) x ▸ key _ (hg ▸ trivial)
 
 /-- **Finitely many sections span over a smaller open.** If a sheaf of modules is generated over
 an open `W` by finitely many sections whose associated morphism out of the free sheaf is an
 isomorphism, then its sections over any open `V ≤ W` are spanned by the restrictions of those
 sections. -/
-theorem exists_finset_span_of_generatingSections (E : X.Modules) (W V : X.Opens) (hV : V ≤ W)
+theorem _root_.Stacks.AlgebraicGeometry.SheafOfModules.exists_finset_span_of_generatingSections (E : X.Modules) (W V : X.Opens) (hV : V ≤ W)
     (σ : (E.over W).GeneratingSections) [Finite σ.I] [IsIso σ.π] :
     ∃ g : Finset (E.val.obj (op V)),
       Submodule.span (X.ringCatSheaf.obj.obj (op V)) (g : Set (E.val.obj (op V))) = ⊤ := by
@@ -198,7 +198,7 @@ theorem exists_finset_span_of_generatingSections (E : X.Modules) (W V : X.Opens)
   obtain ⟨a, ha⟩ := Stacks.SheafOfModules.exists_eq_sum_smul_freeHomEquiv σ.π
     (op (Over.mk (homOfLE hV)))
     ((asIso σ.π).inv.val.app (op (Over.mk (homOfLE hV))) x)
-  replace ha := ha.trans (app_hom_app_inv_apply (asIso σ.π) (op (Over.mk (homOfLE hV))) x)
+  replace ha := ha.trans (Stacks.AlgebraicGeometry.SheafOfModules.app_hom_app_inv_apply (asIso σ.π) (op (Over.mk (homOfLE hV))) x)
   have hmem : ∀ i : σ.I,
       ((E.over W).freeHomEquiv σ.π i).eval (op (Over.mk (homOfLE hV))) ∈
         Submodule.span (X.ringCatSheaf.obj.obj (op V))
@@ -219,8 +219,8 @@ Mathlib has this as an instance for a locally free sheaf of modules over an arbi
 instance synthesis does not reach it from finite local freeness on the site of opens of a
 scheme: the slice sheafification hypotheses of that instance are solved before its site is
 determined, so this is stated again for a scheme, where those hypotheses hold. -/
-instance isQuasicoherent_of_isFiniteLocallyFree (E : X.Modules)
-    [h : SheafOfModules.IsFiniteLocallyFree.{u, u, u} E] : E.IsQuasicoherent := by
+instance _root_.Stacks.AlgebraicGeometry.SheafOfModules.isQuasicoherent_of_isFiniteLocallyFree (E : X.Modules)
+    [h : Stacks.AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFree.{u, u, u} E] : E.IsQuasicoherent := by
   obtain ⟨q, hq, -⟩ := h.exists_isFiniteLocallyFreeData
   let _ : q.IsLocallyFreeData := hq
   exact q.quasiCoherentData.isQuasicoherent
@@ -229,8 +229,8 @@ instance isQuasicoherent_of_isFiniteLocallyFree (E : X.Modules)
 open around every point.** The local free presentations of `E` live on a cover by arbitrary
 opens, and the affine opens form a basis, so the presentation over a member of that cover
 restricts to an affine open around any of its points. -/
-theorem exists_affineOpen_finset_span (E : X.Modules)
-    [h : SheafOfModules.IsFiniteLocallyFree.{u, u, u} E] (x : ↥X) :
+theorem _root_.Stacks.AlgebraicGeometry.SheafOfModules.exists_affineOpen_finset_span (E : X.Modules)
+    [h : Stacks.AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFree.{u, u, u} E] (x : ↥X) :
     ∃ V : X.affineOpens, x ∈ V.val ∧ ∃ g : Finset (E.val.obj (op V.val)),
       Submodule.span (X.ringCatSheaf.obj.obj (op V.val)) (g : Set (E.val.obj (op V.val))) = ⊤ := by
   obtain ⟨q, hq, hqf⟩ := h.exists_isFiniteLocallyFreeData
@@ -242,7 +242,7 @@ theorem exists_affineOpen_finset_span (E : X.Modules)
   have _ : IsIso (q.generators i).π := hq.isIso i
   have _ : Finite (q.generators i).I := (hqf.isFiniteType i).finite
   exact ⟨⟨V, hV⟩, hxV,
-    exists_finset_span_of_generatingSections E (q.X i) V hVW (q.generators i)⟩
+    Stacks.AlgebraicGeometry.SheafOfModules.exists_finset_span_of_generatingSections E (q.X i) V hVW (q.generators i)⟩
 
 end AlgebraicGeometry.SheafOfModules
 
@@ -385,7 +385,7 @@ part is the structure sheaf and it is generated in degree one by `ℰ`, which is
 finitely many sections on a cover of `X` by affine opens. -/
 @[stacks 0800 "proper, for the projective bundle of a finite locally free module"]
 theorem isProper_projectiveBundleToBase
-    [SheafOfModules.IsFiniteLocallyFree.{u, u, u} E] :
+    [AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFree.{u, u, u} E] :
     IsProper (projectiveBundleToBase X E) := by
   classical
   set T : Set X.affineOpens := {V | ∃ g : Finset (E.val.obj (op V.val)),

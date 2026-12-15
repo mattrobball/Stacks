@@ -112,15 +112,17 @@ over which flatness is vacuous.
 * [Stacks Project, Tag 08FC](https://stacks.math.columbia.edu/tag/08FC)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite TopologicalSpace
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite _root_.TopologicalSpace
 
 universe u
 
 namespace AlgebraicGeometry.BigFppfOver
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 attribute [local instance] hasSheafify_type_baseOver
 
@@ -141,7 +143,7 @@ It carries no `@[stacks 05VG]` attribute, being one implication of a clause the 
 an equivalence; the attribute sits on that equivalence,
 `AlgebraicGeometry.BigFppfOver.isFlat_baseAssociatedModule_iff`. -/
 public theorem isFlat_baseAssociatedModule_of_isFlat (τ : SiteKind) (𝓗 : S.Modules)
-    (h𝓗 : Stacks.SheafOfModules.IsFlat.{u, u, u, u} (O := S.zariskiRingedSite.O) 𝓗) :
+    (h𝓗 : Stacks.SheafOfModules.IsFlat.{u, u, u, u} (O := (AlgebraicGeometry.Scheme.zariskiRingedSite S).O) 𝓗) :
     Stacks.SheafOfModules.IsFlat.{u, u + 1, u, u} (O := (baseRingedSite B S hS τ).O)
       ((baseAssociatedModule B S hS τ).obj 𝓗) := by
   refine Stacks.ModuleUp.isFlat_of_iso_anySite (O := (baseRingedSite B S hS τ).O)
@@ -218,33 +220,33 @@ omit [𝓗.IsQuasicoherent] in
 big site.**  Pulling a section of `𝓗` back to the open subscheme `U` is semilinear over
 `AlgebraicGeometry.Scheme.Hom.appLE`, so it carries a relation to a relation. -/
 private lemma sum_smul_pullbackSectionHom_eq_zero {U : S.Opens}
-    (hUle : (⊤ : (Scheme.Opens.toScheme U).Opens) ≤ Scheme.Opens.ι U ⁻¹ᵁ U) {n : ℕ}
+    (hUle : (⊤ : (AlgebraicGeometry.Scheme.Opens.toScheme U).Opens) ≤ AlgebraicGeometry.Scheme.Opens.ι U ⁻¹ᵁ U) {n : ℕ}
     (a : Fin n → Γ(S, U)) (s : Fin n → Γ(𝓗, U)) (hrelU : ∑ i, a i • s i = 0) :
-    ∑ i, (Scheme.Hom.appLE (Scheme.Opens.ι U) U ⊤ hUle (a i) :
+    ∑ i, (AlgebraicGeometry.Scheme.Hom.appLE (AlgebraicGeometry.Scheme.Opens.ι U) U ⊤ hUle (a i) :
           ToType
             ((Stacks.SheafOfModules.Tensor.ringSheaf (baseRingedSite B S hS τ).O).obj.obj
               (op (opensObj B S hS U)))) •
-        (pullbackSectionHom (Scheme.Opens.ι U) 𝓗 U ⊤ hUle (s i) :
+        (pullbackSectionHom (AlgebraicGeometry.Scheme.Opens.ι U) 𝓗 U ⊤ hUle (s i) :
           ToType ((sectionsSheafOfModules B S hS τ 𝓗).val.obj
             (op (opensObj B S hS U)))) = 0 := by
   refine Eq.trans (Eq.symm (Eq.trans
-    (map_sum (pullbackSectionHom (Scheme.Opens.ι U) 𝓗 U ⊤ hUle).hom
+    (map_sum (pullbackSectionHom (AlgebraicGeometry.Scheme.Opens.ι U) 𝓗 U ⊤ hUle).hom
       (fun i => a i • s i) Finset.univ)
     (Finset.sum_congr rfl fun i _ =>
-      pullbackSectionHom_smul (Scheme.Opens.ι U) 𝓗 U ⊤ hUle (a i) (s i)))) ?_
+      pullbackSectionHom_smul (AlgebraicGeometry.Scheme.Opens.ι U) 𝓗 U ⊤ hUle (a i) (s i)))) ?_
   rw [hrelU]
-  exact map_zero (pullbackSectionHom (Scheme.Opens.ι U) 𝓗 U ⊤ hUle).hom
+  exact map_zero (pullbackSectionHom (AlgebraicGeometry.Scheme.Opens.ι U) 𝓗 U ⊤ hUle).hom
 
 /-- **Restricting a pulled-back section along a morphism of the big site pulls it back further.**
 The sections of `𝓗ᵃ` over an object are the sections of the pullback of `𝓗` to it, and its
 restriction maps are the pullback maps on sections; this is
 `AlgebraicGeometry.pullbackSectionsMap_pullbackSectionHom` read at that identification. -/
 private lemma sectionsSheaf_map_pullbackSectionHom {U : S.Opens}
-    (hUle : (⊤ : (Scheme.Opens.toScheme U).Opens) ≤ Scheme.Opens.ι U ⁻¹ᵁ U)
+    (hUle : (⊤ : (AlgebraicGeometry.Scheme.Opens.toScheme U).Opens) ≤ AlgebraicGeometry.Scheme.Opens.ι U ⁻¹ᵁ U)
     {c : BigFppfOver B S hS} (q : c ⟶ opensObj B S hS U)
     (hcle : (⊤ : ((toScheme B S hS).obj c).Opens) ≤ c.hom.hom ⁻¹ᵁ U) (sec : Γ(𝓗, U)) :
     ((sectionsSheafOfModules B S hS τ 𝓗).val.map q.op).hom
-        (pullbackSectionHom (Scheme.Opens.ι U) 𝓗 U ⊤ hUle sec)
+        (pullbackSectionHom (AlgebraicGeometry.Scheme.Opens.ι U) 𝓗 U ⊤ hUle sec)
       = pullbackSectionHom c.hom.hom 𝓗 U ⊤ hcle sec :=
   pullbackSectionsMap_pullbackSectionHom 𝓗
     ((Over.post (X := B.obj hS) B.inclusion).map q) U hUle hcle sec
@@ -253,40 +255,40 @@ private lemma sectionsSheaf_map_pullbackSectionHom {U : S.Opens}
 function on `U` in the global functions of the open subscheme `U` is its image in the global
 functions of the source of `q`. -/
 private lemma app_top_appLE {U : S.Opens}
-    (hUle : (⊤ : (Scheme.Opens.toScheme U).Opens) ≤ Scheme.Opens.ι U ⁻¹ᵁ U)
+    (hUle : (⊤ : (AlgebraicGeometry.Scheme.Opens.toScheme U).Opens) ≤ AlgebraicGeometry.Scheme.Opens.ι U ⁻¹ᵁ U)
     {c : BigFppfOver B S hS} (q : c ⟶ opensObj B S hS U)
     (hcle : (⊤ : ((toScheme B S hS).obj c).Opens) ≤ c.hom.hom ⁻¹ᵁ U) (r : Γ(S, U)) :
-    ((toScheme B S hS).map q).app ⊤ (Scheme.Hom.appLE (Scheme.Opens.ι U) U ⊤ hUle r)
-      = Scheme.Hom.appLE c.hom.hom U ⊤ hcle r := by
-  have hcq : c.hom.hom = (toScheme B S hS).map q ≫ Scheme.Opens.ι U := hom_hom_eq B S hS q
+    ((toScheme B S hS).map q).app ⊤ (AlgebraicGeometry.Scheme.Hom.appLE (AlgebraicGeometry.Scheme.Opens.ι U) U ⊤ hUle r)
+      = AlgebraicGeometry.Scheme.Hom.appLE c.hom.hom U ⊤ hcle r := by
+  have hcq : c.hom.hom = (toScheme B S hS).map q ≫ AlgebraicGeometry.Scheme.Opens.ι U := hom_hom_eq B S hS q
   revert hcle
   rw [hcq]
   intro hcle
-  have hb : Scheme.Hom.appLE ((toScheme B S hS).map q)
-      (⊤ : (Scheme.Opens.toScheme U).Opens) (⊤ : ((toScheme B S hS).obj c).Opens) le_rfl
+  have hb : AlgebraicGeometry.Scheme.Hom.appLE ((toScheme B S hS).map q)
+      (⊤ : (AlgebraicGeometry.Scheme.Opens.toScheme U).Opens) (⊤ : ((toScheme B S hS).obj c).Opens) le_rfl
       = ((toScheme B S hS).map q).app ⊤ :=
     Scheme.Hom.appLE_preimage_self ((toScheme B S hS).map q) ⊤
   rw [← hb]
   exact congrArg
     (fun k : Γ(S, U) ⟶ Γ((toScheme B S hS).obj c, ⊤) => ConcreteCategory.hom k r)
-    (Scheme.Hom.appLE_comp_appLE ((toScheme B S hS).map q) (Scheme.Opens.ι U) U ⊤ ⊤ hUle le_rfl)
+    (AlgebraicGeometry.Scheme.Hom.appLE_comp_appLE ((toScheme B S hS).map q) (AlgebraicGeometry.Scheme.Opens.ι U) U ⊤ ⊤ hUle le_rfl)
 
 omit [𝓗.IsQuasicoherent] in
 /-- **Faithfully flat descent of a factorization, read at a point.**  Let `g : T ⟶ S` be flat,
 `y` a point of `T` and `U` an open of `S` containing its image and containing the whole of `T`.
 A relation among sections of `𝓗` over `U` whose pullback to `T` admits a finite free
 factorization already vanishes trivially at the stalk at `g y`. -/
-private lemma vanishesTrivially_of_factorization {T : Scheme.{u}} (g : T ⟶ S) [Flat g] (y : ↥T)
+private lemma vanishesTrivially_of_factorization {T : AlgebraicGeometry.Scheme.{u}} (g : T ⟶ S) [AlgebraicGeometry.Flat g] (y : ↥T)
     {U : S.Opens} (hxU : g.base y ∈ U) (hgle : (⊤ : T.Opens) ≤ g ⁻¹ᵁ U)
     {l : ℕ} (a : Fin l → Γ(S, U)) (s : Fin l → Γ(𝓗, U))
     (φ : Fin l → ToType (S.presheaf.stalk (g.base y)))
     (σ : Fin l → ToType (TopCat.Presheaf.stalk 𝓗.val.presheaf (g.base y)))
     (hga : ∀ i, S.presheaf.germ U (g.base y) hxU (a i) = φ i)
     (hgs : ∀ i, TopCat.Presheaf.germ 𝓗.val.presheaf U (g.base y) hxU (s i) = σ i)
-    {k : ℕ} (t : Fin k → Γ((Scheme.Modules.pullback g).obj 𝓗, ⊤))
+    {k : ℕ} (t : Fin k → Γ((AlgebraicGeometry.Scheme.Modules.pullback g).obj 𝓗, ⊤))
     (Bm : Fin k → Fin l → Γ(T, ⊤))
     (h1 : ∀ i, pullbackSectionHom g 𝓗 U ⊤ hgle (s i) = ∑ κ, Bm κ i • t κ)
-    (h2 : ∀ κ, ∑ i, Bm κ i * Scheme.Hom.appLE g U ⊤ hgle (a i) = 0) :
+    (h2 : ∀ κ, ∑ i, Bm κ i * AlgebraicGeometry.Scheme.Hom.appLE g U ⊤ hgle (a i) = 0) :
     TensorProduct.VanishesTrivially (ToType (S.presheaf.stalk (g.base y))) φ σ := by
   classical
   let : Algebra (S.presheaf.stalk (g.base y)) (T.presheaf.stalk y) :=
@@ -294,18 +296,18 @@ private lemma vanishesTrivially_of_factorization {T : Scheme.{u}} (g : T ⟶ S) 
   have : IsLocalHom (algebraMap (S.presheaf.stalk (g.base y)) (T.presheaf.stalk y)) := by
     rw [RingHom.algebraMap_toAlgebra]
     infer_instance
-  have : Module.Flat (S.presheaf.stalk (g.base y)) (T.presheaf.stalk y) := Flat.stalkMap g y
+  have : Module.Flat (S.presheaf.stalk (g.base y)) (T.presheaf.stalk y) := AlgebraicGeometry.Flat.stalkMap g y
   have : Module.FaithfullyFlat (S.presheaf.stalk (g.base y)) (T.presheaf.stalk y) :=
     Module.FaithfullyFlat.of_flat_of_isLocalHom
   obtain ⟨e₀, he₀⟩ := RingedSpaceModuleAdjunction.exists_modulePullbackStalkLinearEquiv
     g.toLRSHom.toShHom 𝓗 y
-  let e : ToType (TopCat.Presheaf.stalk ((Scheme.Modules.pullback g).obj 𝓗).val.presheaf y)
+  let e : ToType (TopCat.Presheaf.stalk ((AlgebraicGeometry.Scheme.Modules.pullback g).obj 𝓗).val.presheaf y)
       ≃ₗ[T.presheaf.stalk y]
       TensorProduct (S.presheaf.stalk (g.base y)) (T.presheaf.stalk y)
         (ToType (TopCat.Presheaf.stalk 𝓗.val.presheaf (g.base y))) := e₀
   have he : ∀ (V : S.Opens) (hv : g.base y ∈ V) (hvle : (⊤ : T.Opens) ≤ g ⁻¹ᵁ V)
       (tt : Γ(𝓗, V)),
-      e (TopCat.Presheaf.germ ((Scheme.Modules.pullback g).obj 𝓗).val.presheaf ⊤ y trivial
+      e (TopCat.Presheaf.germ ((AlgebraicGeometry.Scheme.Modules.pullback g).obj 𝓗).val.presheaf ⊤ y trivial
           (pullbackSectionHom g 𝓗 V ⊤ hvle tt))
         = (1 : T.presheaf.stalk y) ⊗ₜ
             TopCat.Presheaf.germ 𝓗.val.presheaf V (g.base y) hv tt := fun V hv hvle tt =>
@@ -314,33 +316,33 @@ private lemma vanishesTrivially_of_factorization {T : Scheme.{u}} (g : T ⟶ S) 
   refine Stacks.FlatDescent.vanishesTrivially_of_baseChange (B := T.presheaf.stalk y) ?_
   refine TensorProduct.VanishesTrivially.of_fintype
     (fun i κ => T.presheaf.germ ⊤ y trivial (Bm κ i))
-    (fun κ => e (TopCat.Presheaf.germ ((Scheme.Modules.pullback g).obj 𝓗).val.presheaf
+    (fun κ => e (TopCat.Presheaf.germ ((AlgebraicGeometry.Scheme.Modules.pullback g).obj 𝓗).val.presheaf
       ⊤ y trivial (t κ))) ?_ ?_
   · intro i
     calc (1 : T.presheaf.stalk y) ⊗ₜ σ i
-        = e (TopCat.Presheaf.germ ((Scheme.Modules.pullback g).obj 𝓗).val.presheaf ⊤ y trivial
+        = e (TopCat.Presheaf.germ ((AlgebraicGeometry.Scheme.Modules.pullback g).obj 𝓗).val.presheaf ⊤ y trivial
             (pullbackSectionHom g 𝓗 U ⊤ hgle (s i))) := by
           rw [← hgs i]
           exact (he U hxU hgle (s i)).symm
-      _ = e (TopCat.Presheaf.germ ((Scheme.Modules.pullback g).obj 𝓗).val.presheaf ⊤ y trivial
+      _ = e (TopCat.Presheaf.germ ((AlgebraicGeometry.Scheme.Modules.pullback g).obj 𝓗).val.presheaf ⊤ y trivial
             (∑ κ, Bm κ i • t κ)) :=
           congrArg (fun z => e (TopCat.Presheaf.germ
-            ((Scheme.Modules.pullback g).obj 𝓗).val.presheaf ⊤ y trivial z)) (h1 i)
+            ((AlgebraicGeometry.Scheme.Modules.pullback g).obj 𝓗).val.presheaf ⊤ y trivial z)) (h1 i)
       _ = ∑ κ, T.presheaf.germ ⊤ y trivial (Bm κ i) •
-            e (TopCat.Presheaf.germ ((Scheme.Modules.pullback g).obj 𝓗).val.presheaf
+            e (TopCat.Presheaf.germ ((AlgebraicGeometry.Scheme.Modules.pullback g).obj 𝓗).val.presheaf
               ⊤ y trivial (t κ)) := by
           refine (congrArg e (germ_sum_smul (R := T.presheaf)
-            ((Scheme.Modules.pullback g).obj 𝓗).val y ⊤ trivial (fun κ => Bm κ i) t)).trans ?_
+            ((AlgebraicGeometry.Scheme.Modules.pullback g).obj 𝓗).val y ⊤ trivial (fun κ => Bm κ i) t)).trans ?_
           exact (map_sum e _ _).trans (Finset.sum_congr rfl fun κ _ => e.map_smul _ _)
   · intro κ
-    have hgr : ∀ i, T.presheaf.germ ⊤ y trivial (Scheme.Hom.appLE g U ⊤ hgle (a i))
+    have hgr : ∀ i, T.presheaf.germ ⊤ y trivial (AlgebraicGeometry.Scheme.Hom.appLE g U ⊤ hgle (a i))
         = algebraMap (S.presheaf.stalk (g.base y)) (T.presheaf.stalk y) (φ i) := fun i => by
       rw [RingHom.algebraMap_toAlgebra, ← hga i]
       exact (TopCat.Presheaf.germ_res_apply T.presheaf (homOfLE hgle) y trivial _).trans
-        (Scheme.Hom.germ_stalkMap_apply g U y hxU (a i)).symm
+        (AlgebraicGeometry.Scheme.Hom.germ_stalkMap_apply g U y hxU (a i)).symm
     calc ∑ i, T.presheaf.germ ⊤ y trivial (Bm κ i) •
             algebraMap (S.presheaf.stalk (g.base y)) (T.presheaf.stalk y) (φ i)
-        = T.presheaf.germ ⊤ y trivial (∑ i, Bm κ i * Scheme.Hom.appLE g U ⊤ hgle (a i)) := by
+        = T.presheaf.germ ⊤ y trivial (∑ i, Bm κ i * AlgebraicGeometry.Scheme.Hom.appLE g U ⊤ hgle (a i)) := by
           rw [map_sum]
           exact Finset.sum_congr rfl fun i _ => by rw [map_mul, hgr i, smul_eq_mul]
       _ = 0 := by rw [h2 κ, map_zero]
@@ -368,24 +370,24 @@ private lemma vanishesTrivially_stalk (x : ↥S)
     (baseRingedSite B S hS τ).O (sectionsSheafOfModules B S hS τ 𝓗)).1 hflat'
   obtain ⟨U, hxU, a, s, hga, hgs, hrelU⟩ :=
     exists_relation_over_open (X := S) (R := S.presheaf) 𝓗.val x φ σ hrel
-  have hUle : (⊤ : (Scheme.Opens.toScheme U).Opens) ≤ Scheme.Opens.ι U ⁻¹ᵁ U :=
+  have hUle : (⊤ : (AlgebraicGeometry.Scheme.Opens.toScheme U).Opens) ≤ AlgebraicGeometry.Scheme.Opens.ι U ⁻¹ᵁ U :=
     Scheme.Opens.top_le_ι_preimage (le_refl U)
   obtain ⟨Rv, hRv, hfac⟩ := H (opensObj B S hS U) l
-    (fun i => Scheme.Hom.appLE (Scheme.Opens.ι U) U ⊤ hUle (a i))
-    (fun i => pullbackSectionHom (Scheme.Opens.ι U) 𝓗 U ⊤ hUle (s i))
+    (fun i => AlgebraicGeometry.Scheme.Hom.appLE (AlgebraicGeometry.Scheme.Opens.ι U) U ⊤ hUle (a i))
+    (fun i => pullbackSectionHom (AlgebraicGeometry.Scheme.Opens.ι U) 𝓗 U ⊤ hUle (s i))
     (sum_smul_pullbackSectionHom_eq_zero S 𝓗 hUle a s hrelU)
   obtain ⟨c, q, hq, hflatq, -, hmem⟩ := exists_mem_of_mem_topology B S hS
-    (baseOverTopology_le_fppf B S hS τ _ hRv) (⟨x, hxU⟩ : ↥(Scheme.Opens.toScheme U))
+    (baseOverTopology_le_fppf B S hS τ _ hRv) (⟨x, hxU⟩ : ↥(AlgebraicGeometry.Scheme.Opens.toScheme U))
   obtain ⟨y, hy⟩ := hmem
-  have hcq : c.hom.hom = (toScheme B S hS).map q ≫ Scheme.Opens.ι U := hom_hom_eq B S hS q
+  have hcq : c.hom.hom = (toScheme B S hS).map q ≫ AlgebraicGeometry.Scheme.Opens.ι U := hom_hom_eq B S hS q
   have hcle : (⊤ : ((toScheme B S hS).obj c).Opens) ≤ c.hom.hom ⁻¹ᵁ U := by
     rw [hcq]
     exact fun z _ => hUle trivial
   have hyx : c.hom.hom.base y = x := by
     rw [hcq]
-    exact congrArg (fun w => (Scheme.Opens.ι U).base w) hy
-  have : Flat ((toScheme B S hS).map q) := hflatq
-  have : Flat c.hom.hom := by
+    exact congrArg (fun w => (AlgebraicGeometry.Scheme.Opens.ι U).base w) hy
+  have : AlgebraicGeometry.Flat ((toScheme B S hS).map q) := hflatq
+  have : AlgebraicGeometry.Flat c.hom.hom := by
     rw [hcq]
     infer_instance
   obtain ⟨k, t, Bm, hfac1, hfac2⟩ := hfac q hq
@@ -411,7 +413,7 @@ germs, which is
 public theorem isFlat_of_isFlat_baseAssociatedModule
     (hflat : Stacks.SheafOfModules.IsFlat.{u, u + 1, u, u}
       (O := (baseRingedSite B S hS τ).O) ((baseAssociatedModule B S hS τ).obj 𝓗)) :
-    Stacks.SheafOfModules.IsFlat.{u, u, u, u} (O := S.zariskiRingedSite.O) 𝓗 := by
+    Stacks.SheafOfModules.IsFlat.{u, u, u, u} (O := (AlgebraicGeometry.Scheme.zariskiRingedSite S).O) 𝓗 := by
   have key : ∀ x : ↥S, Module.Flat (ToType (S.presheaf.stalk x))
       (ToType (TopCat.Presheaf.stalk 𝓗.val.presheaf x)) := fun x =>
     Module.Flat.of_forall_isTrivialRelation fun {_} {φ} {σ} hrel =>
@@ -431,7 +433,7 @@ the sections of the pullback of `𝓗` to `T` only for a quasi-coherent `𝓗`. 
 @[stacks 05VG "flat (03ER (3)), big site (Sch/S)_τ at every τ, at the comparison functor of \
 03DX itself"]
 public theorem isFlat_baseAssociatedModule_iff :
-    Stacks.SheafOfModules.IsFlat.{u, u, u, u} (O := S.zariskiRingedSite.O) 𝓗 ↔
+    Stacks.SheafOfModules.IsFlat.{u, u, u, u} (O := (AlgebraicGeometry.Scheme.zariskiRingedSite S).O) 𝓗 ↔
       Stacks.SheafOfModules.IsFlat.{u, u + 1, u, u} (O := (baseRingedSite B S hS τ).O)
         ((baseAssociatedModule B S hS τ).obj 𝓗) :=
   ⟨isFlat_baseAssociatedModule_of_isFlat B S hS τ 𝓗,
@@ -442,3 +444,4 @@ end Converse
 end AlgebraicGeometry.BigFppfOver
 
 end
+end Stacks

@@ -57,15 +57,17 @@ parameter `Q`, asked only to contain the identities and to be stable under compo
 * [Stacks Project, Tag 0ERV](https://stacks.math.columbia.edu/tag/0ERV)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.hasCokernel_modules
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe v u u₁ v₁ w₁
 
 namespace AlgebraicGeometry.RingedSite
+open scoped _root_.AlgebraicGeometry
 
 variable (X : RingedSite.{u₁, v₁, w₁})
 
@@ -89,7 +91,7 @@ theorem IsFiniteLocallyFreeOfRank.isZero_of_rank_zero
         simp only [show (0 : F.over (V i) ⟶ F.over (V i)).val = 0 from rfl] at this
         exact this
       exact (key a).trans (key b).symm
-    have hU := Sheaf.isZero_sections_of_isZero_sections_of_covering
+    have hU := CategoryTheory.Sheaf.isZero_sections_of_isZero_sections_of_covering
       ((SheafOfModules.toSheaf _).obj F) (Presieve.ofArrows V f) hcov
       (fun Y g hg => by
         obtain ⟨i⟩ := hg
@@ -102,31 +104,32 @@ theorem IsFiniteLocallyFreeOfRank.isZero_of_rank_zero
 end AlgebraicGeometry.RingedSite
 
 namespace AlgebraicGeometry.Space.PrivateChern
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance 10000] smallEtaleModulesAbelian
 
 attribute [local instance 10000] abelian_modules
 
 /-- The `𝒪_F`-modules on an algebraic space `F` have a zero object. -/
-local instance (priority := 10000) hasZeroObject_modules {B : BigFppfSite.{u}} {S : Scheme.{u}}
+local instance (priority := 10000) hasZeroObject_modules {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}}
     {hS : B.Contains S} (F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u) (hF : IsAlgebraicSpace B S hS F) :
     HasZeroObject (Modules.{u, u} B S hS F hF) :=
   @Abelian.hasZeroObject _ _ (abelian_modules B S hS F hF)
 
 /-- The `𝒪_F`-modules on an algebraic space `F` have an initial object. -/
-local instance (priority := 10000) hasInitial_modules {B : BigFppfSite.{u}} {S : Scheme.{u}}
+local instance (priority := 10000) hasInitial_modules {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}}
     {hS : B.Contains S} (F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u) (hF : IsAlgebraicSpace B S hS F) :
     HasInitial (Modules.{u, u} B S hS F hF) :=
   @HasZeroObject.hasInitial _ _ (hasZeroObject_modules F hF)
 
 /-- The initial morphisms of `𝒪_F`-modules are monomorphisms. -/
 local instance (priority := 10000) initialMonoClass_modules {B : BigFppfSite.{u}}
-    {S : Scheme.{u}} {hS : B.Contains S} (F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u)
+    {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S} (F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u)
     (hF : IsAlgebraicSpace B S hS F) : InitialMonoClass (Modules.{u, u} B S hS F hF) :=
   @HasZeroObject.initialMonoClass _ _ (hasZeroObject_modules F hF)
 
 /-- The `𝒪_F`-modules on an algebraic space have cokernels, from their abelian structure. -/
-local instance (priority := 10000) hasCokernels_modules {B : BigFppfSite.{u}} {S : Scheme.{u}}
+local instance (priority := 10000) hasCokernels_modules {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}}
     {hS : B.Contains S} (F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u) (hF : IsAlgebraicSpace B S hS F) :
     HasCokernels (Modules.{u, u} B S hS F hF) :=
   letI := smallEtaleModulesAbelian B S hS (X := (⟨F, hF⟩ : AlgebraicSpaces B S hS))
@@ -136,7 +139,7 @@ local instance (priority := 10000) hasCokernels_modules {B : BigFppfSite.{u}} {S
 
 section Modules
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **The inverse image of a module of rank `r` has rank `r`**, along any morphism of algebraic
 spaces: the rank is read on points, and every point of the target is in the rank locus of `r`. -/
@@ -171,8 +174,8 @@ morphism of algebraic spaces carries a filtration with invertible successive quo
 filtration with invertible successive quotients. -/
 theorem hasFiltrationOfLength_modulePullback {X Y : AlgebraicSpaces B S hS} (f : X ⟶ Y)
     (hf : IsFlat B S hS f.hom) {r : ℕ} {M : Modules.{u, u} B S hS Y.obj Y.property}
-    (h : (invertibleModules B S hS Y).HasFiltrationOfLength r M) :
-    (invertibleModules B S hS X).HasFiltrationOfLength r ((modulePullback B S hS f).obj M) := by
+    (h : (CategoryTheory.ObjectProperty.HasFiltrationOfLength (invertibleModules B S hS Y) r M)) :
+    (CategoryTheory.ObjectProperty.HasFiltrationOfLength (invertibleModules B S hS X) r ((modulePullback B S hS f).obj M)) := by
   have := preservesMonomorphisms_modulePullback_of_isFlat B S hS f hf
   have := (modulePullbackAdjunction B S hS f).isLeftAdjoint
   have := (modulePullbackAdjunction B S hS f).leftAdjoint_preservesColimits
@@ -186,9 +189,9 @@ length `s` with invertible quotients, then the inverse image of `M` has one of l
 theorem hasFiltrationOfLength_succ_modulePullback {X Y : AlgebraicSpaces B S hS} (f : X ⟶ Y)
     (hf : IsFlat B S hS f.hom) {s : ℕ} {E' M : Modules.{u, u} B S hS Y.obj Y.property} (ι : E' ⟶ M)
     [Mono ι] (hι : IsInvertibleModule Y (cokernel ι))
-    (h : (invertibleModules B S hS X).HasFiltrationOfLength s ((modulePullback B S hS f).obj E')) :
-    (invertibleModules B S hS X).HasFiltrationOfLength (s + 1)
-      ((modulePullback B S hS f).obj M) := by
+    (h : (CategoryTheory.ObjectProperty.HasFiltrationOfLength (invertibleModules B S hS X) s ((modulePullback B S hS f).obj E'))) :
+    (CategoryTheory.ObjectProperty.HasFiltrationOfLength (invertibleModules B S hS X) (s + 1)
+      ((modulePullback B S hS f).obj M)) := by
   have := preservesMonomorphisms_modulePullback_of_isFlat B S hS f hf
   have := (modulePullbackAdjunction B S hS f).isLeftAdjoint
   have := (modulePullbackAdjunction B S hS f).leftAdjoint_preservesColimits
@@ -257,8 +260,8 @@ def IsSplitting (Q : MorphismProperty ((BigFppfOver D.site D.base D.base_mem)ᵒ
     (_ : IsFlat D.site D.base D.base_mem π)
     (_ : HasRelativeDimension d D.site D.base D.base_mem π),
     Q π ∧ HasInjectiveChowBaseChange.{v} D sX π d ∧
-      ∀ i, (invertibleModules D.site D.base D.base_mem ⟨P, hP.1⟩).HasFiltrationOfLength (r i)
-        ((spaceModulePullback D hX.1 hP.1 π).obj (E i))
+      ∀ i, (CategoryTheory.ObjectProperty.HasFiltrationOfLength (invertibleModules D.site D.base D.base_mem ⟨P, hP.1⟩) (r i)
+        ((spaceModulePullback D hX.1 hP.1 π).obj (E i)))
 
 /-- **The identity splits a family of modules of rank `0`**, since a module of rank `0` is zero. -/
 theorem isSplitting_id_of_rank_eq_zero
@@ -383,7 +386,7 @@ theorem isSplitting_of_hasSplittingStep
     let g₁ : (⟨P₁, hP₁.1⟩ : AlgebraicSpaces D.site D.base D.base_mem) ⟶ ⟨X, hX.1⟩ :=
       ObjectProperty.homMk π₁
     have := isClosedUnderIsomorphisms_invertibleModules D.site D.base D.base_mem ⟨P₂, hP₂.1⟩
-    refine ObjectProperty.HasFiltrationOfLength.of_iso
+    refine CategoryTheory.ObjectProperty.HasFiltrationOfLength.of_iso
       ((modulePullbackCompIso D.site D.base D.base_mem g₂ g₁).app (E i)) ?_
     rcases eq_or_ne i i₀ with rfl | hi
     · rw [hs]
@@ -454,3 +457,4 @@ end Induction
 end AlgebraicGeometry.Space.PrivateChern
 
 end
+end Stacks

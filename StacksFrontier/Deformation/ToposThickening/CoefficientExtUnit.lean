@@ -98,13 +98,13 @@ variable {k : Type u} [Field k] {O₀ : Sheaf J CommRingCat.{u}}
   [HasDerivedCategory.{d₀} (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf O₀))]
 
 /-- The derived tensor product with an isomorphism of sheaves of modules. -/
-def derivedTensorRightMapIso
+def _root_.Stacks.Deformation.ComplexLift.derivedTensorRightMapIso
     {I₀ I₀' : SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf O₀)} (e : I₀ ≅ I₀') :
-    derivedTensorRight.{d₀} I₀ ≅ derivedTensorRight.{d₀} I₀' where
-  hom := derivedTensorRightMap.{d₀} e.hom
-  inv := derivedTensorRightMap.{d₀} e.inv
-  hom_inv_id := by rw [← derivedTensorRightMap_comp, e.hom_inv_id, derivedTensorRightMap_id]
-  inv_hom_id := by rw [← derivedTensorRightMap_comp, e.inv_hom_id, derivedTensorRightMap_id]
+    Stacks.Deformation.ComplexLift.derivedTensorRight.{d₀} I₀ ≅ Stacks.Deformation.ComplexLift.derivedTensorRight.{d₀} I₀' where
+  hom := Stacks.Deformation.ComplexLift.derivedTensorRightMap.{d₀} e.hom
+  inv := Stacks.Deformation.ComplexLift.derivedTensorRightMap.{d₀} e.inv
+  hom_inv_id := by rw [← Stacks.Deformation.ComplexLift.derivedTensorRightMap_comp, e.hom_inv_id, Stacks.Deformation.ComplexLift.derivedTensorRightMap_id]
+  inv_hom_id := by rw [← Stacks.Deformation.ComplexLift.derivedTensorRightMap_comp, e.inv_hom_id, Stacks.Deformation.ComplexLift.derivedTensorRightMap_id]
 
 section Scalar
 
@@ -115,16 +115,16 @@ omit [J.HasSheafCompose (forget₂ CommRingCat RingCat)] in
 acts on every tensor product `M ⊗_{O₀} I₀` as the scalar `c`, then the induced endomorphism of
 `- ⊗^L I₀` is `c` at every object, for the `k`-linear structure of the derived category induced
 by that of the modules. -/
-theorem derivedTensorRightMap_eq_smul (c : k)
+theorem _root_.Stacks.Deformation.ComplexLift.derivedTensorRightMap_eq_smul (c : k)
     {I₀ : SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf O₀)} (a : I₀ ⟶ I₀)
     (ha : ∀ M : SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf O₀),
       ((Stacks.SheafOfModules.Tensor.sheafTensor.{u + 1, u, u, u, u} O₀).flip.map a).app M =
         c • 𝟙 _)
     (X : DerivedCategory (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf O₀))) :
-    (derivedTensorRightMap.{d₀} a).app X = c • 𝟙 _ := by
-  have key : derivedTensorRightMap.{d₀} a = c • 𝟙 (derivedTensorRight.{d₀} I₀) := by
-    refine derivedTensorRightMap_ext _ _ fun Y => ?_
-    rw [derivedTensorRightMap_app_Q, NatTrans.app_smul, NatTrans.id_app, Linear.smul_comp,
+    (Stacks.Deformation.ComplexLift.derivedTensorRightMap.{d₀} a).app X = c • 𝟙 _ := by
+  have key : Stacks.Deformation.ComplexLift.derivedTensorRightMap.{d₀} a = c • 𝟙 (Stacks.Deformation.ComplexLift.derivedTensorRight.{d₀} I₀) := by
+    refine Stacks.Deformation.ComplexLift.derivedTensorRightMap_ext _ _ fun Y => ?_
+    rw [Stacks.Deformation.ComplexLift.derivedTensorRightMap_app_Q, NatTrans.app_smul, NatTrans.id_app, Linear.smul_comp,
       Category.id_comp]
     have hY : (NatTrans.mapHomologicalComplex
         ((Stacks.SheafOfModules.Tensor.sheafTensor.{u + 1, u, u, u, u} O₀).flip.map a)
@@ -142,84 +142,84 @@ variable (θ : Stacks.TensorByBaseModule.constantRingPresheaf (C := C) k ⟶ O�
 /-- **The scalar condition on a `k`-linear structure of `O₀`-modules**: `c ∈ k` acts on every
 `M ⊗_{O₀} (O₀ ⊗_k k)` as `M ⊗ (O₀ ⊗_k c)`. For the structure of Stacks 0D0T (multiplication by
 the global function `θ(c)`) this is the `O₀`-bilinearity of the tensor product. -/
-def IsCoefficientScalar : Prop :=
+def _root_.Stacks.Deformation.ComplexLift.IsCoefficientScalar : Prop :=
   ∀ (c : k) (M : SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf O₀)),
     ((Stacks.SheafOfModules.Tensor.sheafTensor.{u + 1, u, u, u, u} O₀).flip.map
-      ((coefficientModule θ).map (c • 𝟙 (FGModuleCat.of k k)))).app M = c • 𝟙 _
+      ((Stacks.Deformation.ComplexLift.coefficientModule θ).map (c • 𝟙 (FGModuleCat.of k k)))).app M = c • 𝟙 _
 
 variable {θ}
 variable (K₀ : DerivedCategory (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf O₀)))
 
 /-- The identification `K₀ ⊗^L (O₀ ⊗_k k) ≅ K₀`: the derived tensor product with
 `O₀ ⊗_k k ≅ O₀`, followed by `- ⊗^L O₀ ≅ 𝟭`. -/
-def coefficientUnitIso :
-    (derivedTensorRight.{d₀} ((coefficientModule θ).obj (FGModuleCat.of k k))).obj K₀ ≅ K₀ :=
-  ((derivedTensorRightMapIso.{d₀} (coefficientModuleUnitIso θ)) ≪≫
-    derivedTensorRightUnitIso.{d₀} O₀).app K₀
+def _root_.Stacks.Deformation.ComplexLift.coefficientUnitIso :
+    (Stacks.Deformation.ComplexLift.derivedTensorRight.{d₀} ((Stacks.Deformation.ComplexLift.coefficientModule θ).obj (FGModuleCat.of k k))).obj K₀ ≅ K₀ :=
+  ((Stacks.Deformation.ComplexLift.derivedTensorRightMapIso.{d₀} (Stacks.Deformation.ComplexLift.coefficientModuleUnitIso θ)) ≪≫
+    Stacks.Deformation.ComplexLift.derivedTensorRightUnitIso.{d₀} O₀).app K₀
 
 /-- **`Ext¹(K₀, K₀)` is `k`-linearly the obstruction group at `V = k`**, for a `k`-linear
 structure on `O₀`-modules satisfying the scalar condition. -/
-def coefficientExtUnitLinearEquiv (hθ : IsCoefficientScalar θ) :
-    (K₀ ⟶ K₀⟦(1 : ℤ)⟧) ≃ₗ[k] (coefficientExtLinearFunctor.{d₀} θ K₀).obj (FGModuleCat.of k k) where
-  toFun h := h ≫ (coefficientUnitIso K₀).inv⟦(1 : ℤ)⟧'
-  invFun h := (show K₀ ⟶ ((derivedTensorRight.{d₀}
-      ((coefficientModule θ).obj (FGModuleCat.of k k))).obj K₀)⟦(1 : ℤ)⟧ from h) ≫
-    (coefficientUnitIso K₀).hom⟦(1 : ℤ)⟧'
+def _root_.Stacks.Deformation.ComplexLift.coefficientExtUnitLinearEquiv (hθ : Stacks.Deformation.ComplexLift.IsCoefficientScalar θ) :
+    (K₀ ⟶ K₀⟦(1 : ℤ)⟧) ≃ₗ[k] (Stacks.Deformation.ComplexLift.coefficientExtLinearFunctor.{d₀} θ K₀).obj (FGModuleCat.of k k) where
+  toFun h := h ≫ (Stacks.Deformation.ComplexLift.coefficientUnitIso K₀).inv⟦(1 : ℤ)⟧'
+  invFun h := (show K₀ ⟶ ((Stacks.Deformation.ComplexLift.derivedTensorRight.{d₀}
+      ((Stacks.Deformation.ComplexLift.coefficientModule θ).obj (FGModuleCat.of k k))).obj K₀)⟦(1 : ℤ)⟧ from h) ≫
+    (Stacks.Deformation.ComplexLift.coefficientUnitIso K₀).hom⟦(1 : ℤ)⟧'
   left_inv h := by
-    change (h ≫ (coefficientUnitIso K₀).inv⟦(1 : ℤ)⟧') ≫ (coefficientUnitIso K₀).hom⟦(1 : ℤ)⟧' = h
+    change (h ≫ (Stacks.Deformation.ComplexLift.coefficientUnitIso K₀).inv⟦(1 : ℤ)⟧') ≫ (Stacks.Deformation.ComplexLift.coefficientUnitIso K₀).hom⟦(1 : ℤ)⟧' = h
     rw [Category.assoc, ← CategoryTheory.Functor.map_comp, Iso.inv_hom_id,
       CategoryTheory.Functor.map_id, Category.comp_id]
   right_inv h := by
-    change ((show K₀ ⟶ ((derivedTensorRight.{d₀}
-      ((coefficientModule θ).obj (FGModuleCat.of k k))).obj K₀)⟦(1 : ℤ)⟧ from h) ≫
-        (coefficientUnitIso K₀).hom⟦(1 : ℤ)⟧') ≫ (coefficientUnitIso K₀).inv⟦(1 : ℤ)⟧' = h
+    change ((show K₀ ⟶ ((Stacks.Deformation.ComplexLift.derivedTensorRight.{d₀}
+      ((Stacks.Deformation.ComplexLift.coefficientModule θ).obj (FGModuleCat.of k k))).obj K₀)⟦(1 : ℤ)⟧ from h) ≫
+        (Stacks.Deformation.ComplexLift.coefficientUnitIso K₀).hom⟦(1 : ℤ)⟧') ≫ (Stacks.Deformation.ComplexLift.coefficientUnitIso K₀).inv⟦(1 : ℤ)⟧' = h
     rw [Category.assoc, ← CategoryTheory.Functor.map_comp, Iso.hom_inv_id,
       CategoryTheory.Functor.map_id, Category.comp_id]
   map_add' h h' := Preadditive.add_comp _ _ _ h h' _
   map_smul' c h := by
-    change (c • h) ≫ (coefficientUnitIso K₀).inv⟦(1 : ℤ)⟧' =
-      (h ≫ (coefficientUnitIso K₀).inv⟦(1 : ℤ)⟧') ≫
-        ((derivedTensorRightMap.{d₀} ((coefficientModule θ).map (c • 𝟙 _))).app K₀)⟦(1 : ℤ)⟧'
-    rw [derivedTensorRightMap_eq_smul c _ (hθ c) K₀, Functor.map_smul,
+    change (c • h) ≫ (Stacks.Deformation.ComplexLift.coefficientUnitIso K₀).inv⟦(1 : ℤ)⟧' =
+      (h ≫ (Stacks.Deformation.ComplexLift.coefficientUnitIso K₀).inv⟦(1 : ℤ)⟧') ≫
+        ((Stacks.Deformation.ComplexLift.derivedTensorRightMap.{d₀} ((Stacks.Deformation.ComplexLift.coefficientModule θ).map (c • 𝟙 _))).app K₀)⟦(1 : ℤ)⟧'
+    rw [Stacks.Deformation.ComplexLift.derivedTensorRightMap_eq_smul c _ (hθ c) K₀, Functor.map_smul,
       CategoryTheory.Functor.map_id, Linear.comp_smul, Category.comp_id, Linear.smul_comp]
 
 /-- **`Ext⁰(K₀, K₀)` is `k`-linearly the group `Hom(K₀, K₀ ⊗^L (O₀ ⊗_k k))`**, for a `k`-linear
 structure on `O₀`-modules satisfying the scalar condition. -/
-def coefficientHomUnitLinearEquiv (hθ : IsCoefficientScalar θ) :
-    (K₀ ⟶ K₀) ≃ₗ[k] (coefficientHomLinearFunctor.{d₀} θ K₀).obj (FGModuleCat.of k k) where
-  toFun h := h ≫ (coefficientUnitIso K₀).inv
-  invFun h := (show K₀ ⟶ (derivedTensorRight.{d₀}
-      ((coefficientModule θ).obj (FGModuleCat.of k k))).obj K₀ from h) ≫
-    (coefficientUnitIso K₀).hom
+def _root_.Stacks.Deformation.ComplexLift.coefficientHomUnitLinearEquiv (hθ : Stacks.Deformation.ComplexLift.IsCoefficientScalar θ) :
+    (K₀ ⟶ K₀) ≃ₗ[k] (Stacks.Deformation.ComplexLift.coefficientHomLinearFunctor.{d₀} θ K₀).obj (FGModuleCat.of k k) where
+  toFun h := h ≫ (Stacks.Deformation.ComplexLift.coefficientUnitIso K₀).inv
+  invFun h := (show K₀ ⟶ (Stacks.Deformation.ComplexLift.derivedTensorRight.{d₀}
+      ((Stacks.Deformation.ComplexLift.coefficientModule θ).obj (FGModuleCat.of k k))).obj K₀ from h) ≫
+    (Stacks.Deformation.ComplexLift.coefficientUnitIso K₀).hom
   left_inv h := by
-    change (h ≫ (coefficientUnitIso K₀).inv) ≫ (coefficientUnitIso K₀).hom = h
+    change (h ≫ (Stacks.Deformation.ComplexLift.coefficientUnitIso K₀).inv) ≫ (Stacks.Deformation.ComplexLift.coefficientUnitIso K₀).hom = h
     rw [Category.assoc, Iso.inv_hom_id, Category.comp_id]
   right_inv h := by
-    change ((show K₀ ⟶ (derivedTensorRight.{d₀}
-      ((coefficientModule θ).obj (FGModuleCat.of k k))).obj K₀ from h) ≫
-        (coefficientUnitIso K₀).hom) ≫ (coefficientUnitIso K₀).inv = h
+    change ((show K₀ ⟶ (Stacks.Deformation.ComplexLift.derivedTensorRight.{d₀}
+      ((Stacks.Deformation.ComplexLift.coefficientModule θ).obj (FGModuleCat.of k k))).obj K₀ from h) ≫
+        (Stacks.Deformation.ComplexLift.coefficientUnitIso K₀).hom) ≫ (Stacks.Deformation.ComplexLift.coefficientUnitIso K₀).inv = h
     rw [Category.assoc, Iso.hom_inv_id, Category.comp_id]
   map_add' h h' := Preadditive.add_comp _ _ _ h h' _
   map_smul' c h := by
-    change (c • h) ≫ (coefficientUnitIso K₀).inv =
-      (h ≫ (coefficientUnitIso K₀).inv) ≫
-        (derivedTensorRightMap.{d₀} ((coefficientModule θ).map (c • 𝟙 _))).app K₀
-    rw [derivedTensorRightMap_eq_smul c _ (hθ c) K₀, Linear.comp_smul, Category.comp_id,
+    change (c • h) ≫ (Stacks.Deformation.ComplexLift.coefficientUnitIso K₀).inv =
+      (h ≫ (Stacks.Deformation.ComplexLift.coefficientUnitIso K₀).inv) ≫
+        (Stacks.Deformation.ComplexLift.derivedTensorRightMap.{d₀} ((Stacks.Deformation.ComplexLift.coefficientModule θ).map (c • 𝟙 _))).app K₀
+    rw [Stacks.Deformation.ComplexLift.derivedTensorRightMap_eq_smul c _ (hθ c) K₀, Linear.comp_smul, Category.comp_id,
       Linear.smul_comp]
 
 /-- **The obstruction group at `V = k` is finite dimensional when `Ext¹(K₀, K₀)` is**, for a
 `k`-linear structure on `O₀`-modules satisfying the scalar condition. -/
-theorem finiteDimensional_coefficientExt_unit (hθ : IsCoefficientScalar θ)
+theorem _root_.Stacks.Deformation.ComplexLift.finiteDimensional_coefficientExt_unit (hθ : Stacks.Deformation.ComplexLift.IsCoefficientScalar θ)
     [FiniteDimensional k (K₀ ⟶ K₀⟦(1 : ℤ)⟧)] :
-    FiniteDimensional k ((coefficientExtLinearFunctor.{d₀} θ K₀).obj (FGModuleCat.of k k)) :=
-  (coefficientExtUnitLinearEquiv K₀ hθ).finiteDimensional
+    FiniteDimensional k ((Stacks.Deformation.ComplexLift.coefficientExtLinearFunctor.{d₀} θ K₀).obj (FGModuleCat.of k k)) :=
+  (Stacks.Deformation.ComplexLift.coefficientExtUnitLinearEquiv K₀ hθ).finiteDimensional
 
 /-- **The group `Hom(K₀, K₀ ⊗^L (O₀ ⊗_k k))` is finite dimensional when `Ext⁰(K₀, K₀)` is**, for
 a `k`-linear structure on `O₀`-modules satisfying the scalar condition. -/
-theorem finiteDimensional_coefficientHom_unit (hθ : IsCoefficientScalar θ)
+theorem _root_.Stacks.Deformation.ComplexLift.finiteDimensional_coefficientHom_unit (hθ : Stacks.Deformation.ComplexLift.IsCoefficientScalar θ)
     [FiniteDimensional k (K₀ ⟶ K₀)] :
-    FiniteDimensional k ((coefficientHomLinearFunctor.{d₀} θ K₀).obj (FGModuleCat.of k k)) :=
-  (coefficientHomUnitLinearEquiv K₀ hθ).finiteDimensional
+    FiniteDimensional k ((Stacks.Deformation.ComplexLift.coefficientHomLinearFunctor.{d₀} θ K₀).obj (FGModuleCat.of k k)) :=
+  (Stacks.Deformation.ComplexLift.coefficientHomUnitLinearEquiv K₀ hθ).finiteDimensional
 
 end Scalar
 
@@ -229,18 +229,18 @@ omit [HasDerivedCategory (SheafOfModules (Stacks.SheafOfModules.Tensor.ringSheaf
 multiplication by the global function `θ(c)` (the structure of Stacks 0D0T when `θ` is the
 structure map), `O₀ ⊗_k (c · 𝟙_k)` acts on every `M ⊗_{O₀} (O₀ ⊗_k k)` as `c`: the functor
 `O₀ ⊗_k -` is `k`-linear, and the tensor product is `O₀`-linear in its second factor. -/
-theorem isCoefficientScalar_linearOfHom
+theorem _root_.Stacks.Deformation.ComplexLift.isCoefficientScalar_linearOfHom
     (θ : Stacks.TensorByBaseModule.constantRingPresheaf (C := C) k ⟶ O₀.obj) :
     letI : Linear k (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf O₀)) :=
       Stacks.TensorByBaseModule.linearOfHom k J O₀ θ
-    IsCoefficientScalar θ := by
+    Stacks.Deformation.ComplexLift.IsCoefficientScalar θ := by
   let : Linear k (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf O₀)) :=
     Stacks.TensorByBaseModule.linearOfHom k J O₀ θ
   intro c M
-  have h1 : (coefficientModule θ).map (c • 𝟙 (FGModuleCat.of k k)) =
+  have h1 : (Stacks.Deformation.ComplexLift.coefficientModule θ).map (c • 𝟙 (FGModuleCat.of k k)) =
       Stacks.Cohomology.SiteModules.globalSmul _
         (Stacks.TensorByBaseModule.globalSectionRingHomOfHom k J O₀ θ c)
-        ((coefficientModule θ).obj (FGModuleCat.of k k)) := by
+        ((Stacks.Deformation.ComplexLift.coefficientModule θ).obj (FGModuleCat.of k k)) := by
     let := Stacks.TensorByBaseModule.linearOfHom k J O₀ θ
     let := Stacks.TensorByBaseModule.tensorByBaseModuleOfHom_linear k J O₀
       (SheafOfModules.unit _) θ
@@ -249,7 +249,7 @@ theorem isCoefficientScalar_linearOfHom
     rw [Functor.map_smul, CategoryTheory.Functor.map_id]
     exact Category.comp_id _
   change ((Stacks.SheafOfModules.Tensor.sheafTensor.{u + 1, u, u, u, u} O₀).obj M).map
-    ((coefficientModule θ).map (c • 𝟙 (FGModuleCat.of k k))) = _
+    ((Stacks.Deformation.ComplexLift.coefficientModule θ).map (c • 𝟙 (FGModuleCat.of k k))) = _
   rw [h1]
   have : ∀ U, IsMulCommutative ((Stacks.commRingSheafToRingSheaf O₀).obj.obj U) :=
     fun U => Stacks.ringPresheaf_isMulCommutative O₀.obj U

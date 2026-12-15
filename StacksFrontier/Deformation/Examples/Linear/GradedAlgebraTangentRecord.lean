@@ -72,9 +72,10 @@ Stacks does not tag the steps of a proof.
 * [Stacks Project, Tag 0DVZ](https://stacks.math.columbia.edu/tag/0DVZ)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory Deformation Deformation.Examples MvPolynomial TensorProduct
+open _root_.CategoryTheory Deformation Deformation.Examples _root_.MvPolynomial _root_.TensorProduct
 
 namespace Deformation.Examples.ProjectiveGradedAlgebra
 
@@ -760,3 +761,4 @@ end Final
 end Deformation.Examples.ProjectiveGradedAlgebra
 
 end
+end Stacks

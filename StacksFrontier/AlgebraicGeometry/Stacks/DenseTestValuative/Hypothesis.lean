@@ -53,15 +53,17 @@ the only case the proof of Stacks 0CQM needs.
 * [Stacks Project, Tag 0CLM](https://stacks.math.columbia.edu/tag/0CLM)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Bicategory
+open _root_.CategoryTheory _root_.CategoryTheory.Bicategory
 
 universe u w
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 namespace ValuativeCriterion
 
@@ -74,7 +76,7 @@ abbrev DenseTestExistence {𝒰 𝒳 𝒴 : AlgebraicStacks.{u, w} B S hS} (h : 
     Prop :=
   ∀ q : ValuativeSquare B S hS (h ≫ f), IsDiscreteValuationRing q.R →
     ∃ e : (ValuativeSquare.compRight B S hS q).DominatingExtension,
-      Nonempty (DottedArrow (e.k ≫ (ValuativeSquare.compRight B S hS q).x) e.j f.hom
+      Nonempty (CategoryTheory.DottedArrow (e.k ≫ (ValuativeSquare.compRight B S hS q).x) e.j f.hom
         (e.a ≫ (ValuativeSquare.compRight B S hS q).y) e.inducedGamma)
 
 end ValuativeCriterion
@@ -100,14 +102,14 @@ noncomputable def throughLift (σ : h' ≫ π ≅ u ≫ h) (τ : f' ≅ π ≫ f
 noncomputable def throughLiftUpper (σ : h' ≫ π ≅ u ≫ h) (τ : f' ≅ π ≫ f)
     (q : ValuativeSquare B S hS (h' ≫ f'))
     (e₁ : (compRight B S hS (throughLift B S hS σ τ q)).DominatingExtension)
-    (d₁ : DottedArrow (e₁.k ≫ (compRight B S hS (throughLift B S hS σ τ q)).x) e₁.j f.hom
+    (d₁ : CategoryTheory.DottedArrow (e₁.k ≫ (compRight B S hS (throughLift B S hS σ τ q)).x) e₁.j f.hom
       (e₁.a ≫ (compRight B S hS (throughLift B S hS σ τ q)).y) e₁.inducedGamma) :
     ValuativeSquare B S hS π where
   R := e₁.R'
   K := e₁.K'
   ring_mem := e₁.ring_mem
   field_mem := e₁.field_mem
-  base := Spec.map (CommRingCat.ofHom e₁.ringMap) ≫ q.base
+  base := AlgebraicGeometry.Spec.map (CommRingCat.ofHom e₁.ringMap) ≫ q.base
   genericMap := e₁.genericMap
   genericMap_left := e₁.genericMap_left
   j := e₁.j
@@ -145,11 +147,11 @@ theorem denseTestExistence_of_lift {h : 𝒰 ⟶ 𝒳} {f : 𝒳 ⟶ 𝒴} {h' :
     (e₂.ringMap.comp e₁.ringMap) (e₂.fieldMap.comp e₁.fieldMap)
     ⟨fun a ha => e₁.isLocalHom.map_nonunit a
       (e₂.isLocalHom.map_nonunit _ ha)⟩ ?_ e₂.ring_mem e₂.field_mem
-    (Spec.map (CommRingCat.ofHom e₂.ringMap) ≫
-      Spec.map (CommRingCat.ofHom e₁.ringMap) ≫ q.base) ?_
-    (Spec.map (CommRingCat.ofHom (algebraMap e₂.R' e₂.K')) ≫
-      Spec.map (CommRingCat.ofHom e₂.ringMap) ≫
-        Spec.map (CommRingCat.ofHom e₁.ringMap) ≫ q.base) rfl
+    (AlgebraicGeometry.Spec.map (CommRingCat.ofHom e₂.ringMap) ≫
+      AlgebraicGeometry.Spec.map (CommRingCat.ofHom e₁.ringMap) ≫ q.base) ?_
+    (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap e₂.R' e₂.K')) ≫
+      AlgebraicGeometry.Spec.map (CommRingCat.ofHom e₂.ringMap) ≫
+        AlgebraicGeometry.Spec.map (CommRingCat.ofHom e₁.ringMap) ≫ q.base) rfl
     (e₂.specialOver ≫ e₁.specialOver) ?_
     (e₂.genericOver ≫ e₁.genericOver) ?_
     e₂.genericMap e₂.genericMap_left
@@ -187,3 +189,4 @@ end ValuativeCriterion
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

@@ -79,7 +79,7 @@ variable {C : Type u} [Category.{v} C] {D : Type*} [Category* D]
   {S : Sheaf J RingCat.{w}} {R : Sheaf K RingCat.{w}} [Functor.IsContinuous G J K]
 
 /-- Restriction of sheaves of modules along a continuous functor is additive. -/
-instance instAdditivePushforward
+instance _root_.Stacks.SheafOfModules.instAdditivePushforward
     (φ : S ⟶ (G.sheafPushforwardContinuous RingCat.{w} J K).obj R) :
     (SheafOfModules.pushforward.{w} φ).Additive where
   map_add := rfl
@@ -87,12 +87,12 @@ instance instAdditivePushforward
 variable (T : Sheaf J RingCat.{w})
 
 /-- Restriction of sheaves of modules to a slice site is additive. -/
-instance instAdditiveOverFunctor (X : C) : (SheafOfModules.overFunctor.{w} T X).Additive where
+instance _root_.Stacks.SheafOfModules.instAdditiveOverFunctor (X : C) : (SheafOfModules.overFunctor.{w} T X).Additive where
   map_add := rfl
 
 /-- Restriction of sheaves of modules from the slice site over `Y` to the slice site over `X`
 along `h : X ⟶ Y` is additive. -/
-instance instAdditiveOverMap {X Y : C} (h : X ⟶ Y) :
+instance _root_.Stacks.SheafOfModules.instAdditiveOverMap {X Y : C} (h : X ⟶ Y) :
     (SheafOfModules.overMap.{w} T h).Additive where
   map_add := rfl
 

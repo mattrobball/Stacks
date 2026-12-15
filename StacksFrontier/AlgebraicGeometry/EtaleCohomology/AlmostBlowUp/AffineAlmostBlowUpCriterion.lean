@@ -96,27 +96,29 @@ transported across the identification by hand.
 * [Stacks Project, Tag 0EWM](https://stacks.math.columbia.edu/tag/0EWM)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 open Stacks.Sites.CoarserTopology Stacks.Cohomology.MayerVietoris
 
 universe u v r
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] HasDerivedCategory.standard
 
 /-- An almost blowup square of the big h category over `S` whose base is affine, bundled with
 its centre. The vertices are, in order, the exceptional subscheme, the modification, the centre
 and the base. -/
-structure AffineAlmostBlowUpSquare (B : BigHSite.{u}) (S : Scheme.{u}) (hS : B.Contains S) where
+structure AffineAlmostBlowUpSquare (B : BigHSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S) where
   /-- The square of the site. -/
   square : Square (BigHOver B S hS)
   /-- The centre, a quasi-coherent ideal sheaf on the underlying scheme of the base. -/
   center : ((BigHOver.toScheme B S hS).obj square.X₄).IdealSheafData
   /-- The underlying scheme of the base is affine. -/
-  isAffine_base : IsAffine ((BigHOver.toScheme B S hS).obj square.X₄)
+  isAffine_base : AlgebraicGeometry.IsAffine ((BigHOver.toScheme B S hS).obj square.X₄)
   /-- The centre and the modification form an almost blowup square. -/
   isAlmostBlowUpSquare :
     IsAlmostBlowUpSquare center ((BigHOver.toScheme B S hS).map square.f₂₄)
@@ -134,7 +136,7 @@ h category over `S` that a `J'`-sheaf of sets whose restriction maps along every
 blowup square form a cartesian square is a sheaf for the h topology.
 
 For the fppf topology this is the converse direction of Stacks 0EVF. -/
-def IsAffineAlmostBlowUpDetecting (B : BigHSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+def IsAffineAlmostBlowUpDetecting (B : BigHSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     (J' : GrothendieckTopology (BigHOver B S hS)) : Prop :=
   ∀ F : Sheaf J' (Type (u + 1)),
     (∀ sq : AffineAlmostBlowUpSquare B S hS, (sq.square.op.map F.obj).IsPullback) →
@@ -142,7 +144,7 @@ def IsAffineAlmostBlowUpDetecting (B : BigHSite.{u}) (S : Scheme.{u}) (hS : B.Co
 
 /-- The h topology detects h sheaves: a sheaf for the h topology is one, whatever its
 restriction maps along affine almost blowup squares do. -/
-theorem isAffineAlmostBlowUpDetecting_self (B : BigHSite.{u}) (S : Scheme.{u})
+theorem isAffineAlmostBlowUpDetecting_self (B : BigHSite.{u}) (S : AlgebraicGeometry.Scheme.{u})
     (hS : B.Contains S) :
     IsAffineAlmostBlowUpDetecting B S hS (BigHOver.topology B S hS) :=
   fun F _ ↦ F.property
@@ -151,7 +153,7 @@ end BigHOver
 
 section
 
-variable (B : BigHSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigHSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
   (O : Sheaf (BigHOver.topology B S hS) CommRingCat.{r})
   {J' : GrothendieckTopology (BigHOver B S hS)} (hJ : J' ≤ BigHOver.topology B S hS)
   [HasSheafify (BigHOver.topology B S hS) AddCommGrpCat.{v}]
@@ -305,3 +307,4 @@ end
 end AlgebraicGeometry
 
 end
+end Stacks

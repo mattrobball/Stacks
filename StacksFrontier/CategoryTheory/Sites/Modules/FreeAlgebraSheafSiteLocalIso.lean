@@ -77,7 +77,7 @@ namespace Stacks.Sites.FreeAlgebra
 
 variable {C : Type u} [Category.{v} C] (J : GrothendieckTopology C)
   [HasWeakSheafify J CommRingCat.{w}] [J.HasSheafCompose (forget CommRingCat.{w})]
-  (A : Sheaf J CommRingCat.{w}) {E₁ E₂ : Functor Cᵒᵖ (Type w)}
+  (A : Sheaf J CommRingCat.{w}) {E₁ E₂ : CategoryTheory.Functor Cᵒᵖ (Type w)}
 
 omit [HasWeakSheafify J CommRingCat.{w}] in
 /-- The underlying presheaf of sets of a sheaf of commutative rings is a sheaf of sets. -/

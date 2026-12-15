@@ -27,15 +27,17 @@ is that canonical map, corestricted to its image.
 * [Stacks Project, Tag 02OS](https://stacks.math.columbia.edu/tag/02OS)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory Opposite Stacks.SheafOfModules
+open _root_.CategoryTheory Opposite Stacks.SheafOfModules
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
-variable {X : Scheme.{u}} (I : X.IdealSheafData) (U : X.affineOpens) (a : I.ideal U)
+variable {X : AlgebraicGeometry.Scheme.{u}} (I : X.IdealSheafData) (U : X.affineOpens) (a : I.ideal U)
 
 /-- **On the chart at `a`, the isomorphism of Stacks 02OS (3) is the chartwise comparison at
 `a`.**  The isomorphism is glued from the chartwise comparisons, and a glued comparison agrees
@@ -69,3 +71,4 @@ theorem incl_app_twistOneIsoExceptionalIdealModule_hom {V : (blowUp I).Opens}
 end AlgebraicGeometry
 
 end
+end Stacks

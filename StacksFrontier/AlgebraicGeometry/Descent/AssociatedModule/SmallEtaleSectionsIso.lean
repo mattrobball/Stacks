@@ -79,15 +79,17 @@ transport.
 * [Stacks Project, Tag 070S](https://stacks.math.columbia.edu/tag/070S), part (2).
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.SmallEtale
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigEtaleSite.{u}) (S : Scheme.{u}) (hS : B.Contains S) (F : S.Modules)
+variable (B : BigEtaleSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S) (F : S.Modules)
   [F.IsQuasicoherent]
 
 /-- The presheaf of modules underlying the sections-defined `𝓕^a` of [Stacks, Tag 03DU] (4) on
@@ -162,7 +164,7 @@ with the defining equation
 `AlgebraicGeometry.SmallEtale.associatedModuleOfSections_presheaf_obj`. -/
 public noncomputable def associatedModuleObjSectionsIso (T : (SmallEtale B S hS)ᵒᵖ) :
     ((associatedModule B S hS).obj F).val.presheaf.obj T ≅
-      AddCommGrpCat.of Γ((Scheme.Modules.pullback (toOver B S hS |>.obj T.unop).hom).obj F, ⊤) :=
+      AddCommGrpCat.of Γ((AlgebraicGeometry.Scheme.Modules.pullback (toOver B S hS |>.obj T.unop).hom).obj F, ⊤) :=
   ((SheafOfModules.forget (structureSheaf B S hS) ⋙
     PresheafOfModules.toPresheaf (structureSheaf B S hS).obj ⋙
       (evaluation (SmallEtale B S hS)ᵒᵖ AddCommGrpCat.{u}).obj T).mapIso
@@ -171,3 +173,4 @@ public noncomputable def associatedModuleObjSectionsIso (T : (SmallEtale B S hS)
 end AlgebraicGeometry.SmallEtale
 
 end
+end Stacks

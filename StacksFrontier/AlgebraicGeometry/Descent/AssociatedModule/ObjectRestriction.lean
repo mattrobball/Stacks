@@ -108,37 +108,40 @@ identity is assembled from `congrArg` and `Eq.trans` rather than rewritten.
 * [Stacks Project, Tag 03FH](https://stacks.math.columbia.edu/tag/03FH)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits TopologicalSpace
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.TopologicalSpace
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- **Restriction along a morphism commutes with the identification of global functions.**  For
 `f : X ⟶ Y` and `V` an open of `Y`, the morphism `f⁻¹(V) ⟶ V` that `f` restricts to carries the
 identification `Γ(Y, V) ≅ Γ(V, 𝒪_V)` to `f^♯`.  This is
 `AlgebraicGeometry.Scheme.Opens.topIso_inv_appTop` with the inclusion of one open in another
 replaced by an arbitrary morphism of schemes. -/
-public theorem Scheme.Opens.topIso_inv_appTop_of_comp {X Y : Scheme.{u}} (f : X ⟶ Y)
+public theorem Scheme.Opens.topIso_inv_appTop_of_comp {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y)
     (V : Y.Opens) (l : (f ⁻¹ᵁ V).toScheme ⟶ V.toScheme)
     (hl : l ≫ V.ι = (f ⁻¹ᵁ V).ι ≫ f) :
     (V.topIso).inv ≫ l.appTop = f.app V ≫ ((f ⁻¹ᵁ V).topIso).inv := by
   have hres : l = f.resLE V (f ⁻¹ᵁ V) le_rfl := by
-    rw [← cancel_mono V.ι, hl, Scheme.Hom.resLE_comp_ι]
-  rw [hres, show Scheme.Hom.appTop (Scheme.Hom.resLE f V (f ⁻¹ᵁ V) le_rfl)
-      = Scheme.Hom.app (Scheme.Hom.resLE f V (f ⁻¹ᵁ V) le_rfl) ⊤ from rfl,
-    Scheme.Hom.resLE_app_top, Scheme.Hom.appLE_eq_app, Iso.inv_hom_id_assoc]
+    rw [← cancel_mono V.ι, hl, AlgebraicGeometry.Scheme.Hom.resLE_comp_ι]
+  rw [hres, show AlgebraicGeometry.Scheme.Hom.appTop (AlgebraicGeometry.Scheme.Hom.resLE f V (f ⁻¹ᵁ V) le_rfl)
+      = AlgebraicGeometry.Scheme.Hom.app (AlgebraicGeometry.Scheme.Hom.resLE f V (f ⁻¹ᵁ V) le_rfl) ⊤ from rfl,
+    AlgebraicGeometry.Scheme.Hom.resLE_app_top, AlgebraicGeometry.Scheme.Hom.appLE_eq_app, Iso.inv_hom_id_assoc]
 
 end AlgebraicGeometry
 
 namespace AlgebraicGeometry.BigFppfOver
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S) (T : BigFppfOver B S hS)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S) (T : BigFppfOver B S hS)
 
 /-- The scheme of an object of the big fppf category over `S`. -/
-public abbrev objScheme : Scheme.{u} := (toScheme B S hS).obj T
+public abbrev objScheme : AlgebraicGeometry.Scheme.{u} := (toScheme B S hS).obj T
 
 /-- The scheme of an object of the big fppf category over `S` is one of the site. -/
 public theorem contains_objScheme : B.Contains (objScheme B S hS T) := T.left.property
@@ -207,7 +210,7 @@ public theorem range_le_of_le_preimage (V : S.Opens) (A : (objScheme B S hS T).O
     Set.range ⇑(((objToBig B S hS T).obj A).left.hom.hom) ⊆ (V : Set ↥S) := by
   rintro x ⟨y, rfl⟩
   have hy : A.ι y ∈ (A : Set ↥(objScheme B S hS T)) := by
-    rw [← Scheme.Opens.range_ι]
+    rw [← AlgebraicGeometry.Scheme.Opens.range_ι]
     exact ⟨y, rfl⟩
   exact hA hy
 
@@ -359,13 +362,13 @@ public theorem comparisonComp_objStarIso :
     ((hom_hom_eq B S hS (homOfRangeLe B S hS V.unop
         (range_le_of_le_preimage B S hS T V.unop _ le_rfl))).symm.trans
       (objToBig_obj_left_hom_hom B S hS T _))
-  change (forget₂ CommRingCat RingCat.{u}).map (Scheme.Opens.topIso (X := S) V.unop).inv ≫
+  change (forget₂ CommRingCat RingCat.{u}).map (AlgebraicGeometry.Scheme.Opens.topIso (X := S) V.unop).inv ≫
       (forget₂ CommRingCat RingCat.{u}).map
         ((homOfRangeLe B S hS V.unop
           (range_le_of_le_preimage B S hS T V.unop _ le_rfl)).left.hom).appTop =
     (forget₂ CommRingCat RingCat.{u}).map ((objHom B S hS T).app V.unop) ≫
       (forget₂ CommRingCat RingCat.{u}).map
-        (Scheme.Opens.topIso (X := objScheme B S hS T)
+        (AlgebraicGeometry.Scheme.Opens.topIso (X := objScheme B S hS T)
           ((Opens.map (objHom B S hS T).base).obj V.unop)).inv
   exact ((forget₂ CommRingCat RingCat.{u}).map_comp _ _).symm.trans
     ((congrArg (forget₂ CommRingCat RingCat.{u}).map key).trans
@@ -389,12 +392,12 @@ site.**  The associated module of the pullback of an `𝒪_S`-module along the s
 `f : X ⟶ S` of an object `T` of the big fppf category over `S` is the restriction of its
 associated module to the localization of the big fppf site of `S` at `T`. -/
 public noncomputable def associatedModuleObjIso :
-    Scheme.Modules.pullback (objHom B S hS T) ⋙
+    AlgebraicGeometry.Scheme.Modules.pullback (objHom B S hS T) ⋙
         SheafOfModules.pullback.{u} (objSliceStructureMap B S hS T) ≅
       SheafOfModules.pullback.{u} (structureMap B S hS) ⋙
         SheafOfModules.overFunctor.{u} (structureSheaf B S hS) T :=
   haveI : (SheafOfModules.pushforward.{u} (objHom B S hS T).toRingCatSheafHom).IsRightAdjoint :=
-    inferInstanceAs (Scheme.Modules.pushforward (objHom B S hS T)).IsRightAdjoint
+    inferInstanceAs (AlgebraicGeometry.Scheme.Modules.pushforward (objHom B S hS T)).IsRightAdjoint
   SheafOfModules.pullbackSquareIso.{u} (objHom B S hS T).toRingCatSheafHom
       (objSliceStructureMap B S hS T) (structureMap B S hS)
       (SheafOfModules.pushforwardOver T) (objStarIso B S hS T)
@@ -405,10 +408,11 @@ public noncomputable def associatedModuleObjIso :
 module.**  `(f^*𝓕)^a ≅ (𝓕^a)|_{(Sch/S)_fppf / T}`. -/
 public noncomputable def associatedModuleObjObjIso (𝓕 : S.Modules) :
     (SheafOfModules.pullback.{u} (objSliceStructureMap B S hS T)).obj
-        ((Scheme.Modules.pullback (objHom B S hS T)).obj 𝓕) ≅
+        ((AlgebraicGeometry.Scheme.Modules.pullback (objHom B S hS T)).obj 𝓕) ≅
       ((associatedModule B S hS).obj 𝓕).over T :=
   (associatedModuleObjIso B S hS T).app 𝓕
 
 end AlgebraicGeometry.BigFppfOver
 
 end
+end Stacks

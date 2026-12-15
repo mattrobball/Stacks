@@ -339,7 +339,7 @@ theorem isRightDerivedFunctor_of_isIso_app_quotient_isKInjective
       IsIso (α.app ((HomotopyCategory.quotient A (ComplexShape.up ℤ)).obj I))) :
     R.IsRightDerivedFunctor α (HomotopyCategory.quasiIso A (ComplexShape.up ℤ)) := by
   let W := HomotopyCategory.quasiIso A (ComplexShape.up ℤ)
-  have h := F.hasPointwiseRightDerivedFunctor_and_isIso_app_of_exists_quasiIso_isKInjective hA
+  have h := (CategoryTheory.Functor.hasPointwiseRightDerivedFunctor_and_isIso_app_of_exists_quasiIso_isKInjective F hA)
   have : F.HasPointwiseRightDerivedFunctor W := h.1
   have : F.HasRightDerivedFunctor W :=
     Functor.hasRightDerivedFunctor_of_hasPointwiseRightDerivedFunctor F W

@@ -40,20 +40,22 @@ of components of `Z` and hence lie outside the codimension-two set.
 * [Stacks Project, Tag 0BXH](https://stacks.math.columbia.edu/tag/0BXH)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory Stacks.Divisors TopologicalSpace
+open _root_.CategoryTheory Stacks.Divisors _root_.TopologicalSpace
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 @[ega "IV 21.10.5" "special case"]
 private theorem support_nowhereDense_of_codimension_one
-    {X : Scheme.{u}} [IsNoetherian X] (I : X.IdealSheafData)
+    {X : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsNoetherian X] (I : X.IdealSheafData)
     (hcodim : ∀ Z ∈ irreducibleComponents I.subscheme,
       ∀ x : I.subscheme, IsGenericPoint x Z →
-        codimension (IrreducibleCloseds.closureSingleton (I.subschemeι x)) = 1) :
+        codimension (TopologicalSpace.IrreducibleCloseds.closureSingleton (I.subschemeι x)) = 1) :
     IsNowhereDense (I.support : Set X) := by
   change interior (closure (I.support : Set X)) = ∅
   rw [I.support.isClosed.closure_eq]
@@ -85,9 +87,9 @@ private theorem support_nowhereDense_of_codimension_one
       simpa only [Cimg] using hηYC.image I.subschemeι.continuous
     rwa [hCimgClosed.closure_eq] at h
   have hηY_eq : I.subschemeι ηY = η := hηYimg.eq (by simpa [hCimgEq] using hηgenX)
-  have hcodim0 : codimension (IrreducibleCloseds.closureSingleton η) = 0 := by
+  have hcodim0 : codimension (TopologicalSpace.IrreducibleCloseds.closureSingleton η) = 0 := by
     rw [codimension_eq_coheight]
-    have hEq : IrreducibleCloseds.closureSingleton η =
+    have hEq : TopologicalSpace.IrreducibleCloseds.closureSingleton η =
         (⟨(Cx : Set X), Cx.property.1, isClosed_of_mem_irreducibleComponents _ Cx.property⟩ :
           IrreducibleCloseds X) :=
       IrreducibleCloseds.ext hηgenX.def
@@ -98,24 +100,24 @@ private theorem support_nowhereDense_of_codimension_one
   norm_num at hcodim1
 
 private theorem associatedPoints_are_generic_of_noEmbeddedPoints
-    {X : Scheme.{u}} [IsLocallyNoetherian X] (hno : HasNoEmbeddedPoints X)
+    {X : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsLocallyNoetherian X] (hno : HasNoEmbeddedPoints X)
     (x : X) (hx : x ∈ Stacks.Divisors.schemeAssociatedPoints X) :
     ∃ Z ∈ irreducibleComponents X, IsGenericPoint x Z := by
   by_contra h
   exact hno x <| (isEmbeddedPoint_iff_not_genericPoint X x).2 ⟨hx, h⟩
 
 private theorem associatedPoints_subset_open_of_codimension_one
-    {X : Scheme.{u}} [IsLocallyNoetherian X] (I : X.IdealSheafData)
+    {X : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsLocallyNoetherian X] (I : X.IdealSheafData)
     (hno : HasNoEmbeddedPoints I.subscheme)
     (hcodim : ∀ Z ∈ irreducibleComponents I.subscheme,
       ∀ x : I.subscheme, IsGenericPoint x Z →
-        codimension (IrreducibleCloseds.closureSingleton (I.subschemeι x)) = 1)
+        codimension (TopologicalSpace.IrreducibleCloseds.closureSingleton (I.subschemeι x)) = 1)
     (U : X.Opens)
     (hbad : ∀ x : X, x ∈ I.support → x ∉ (U : Set X) →
-      (2 : ℕ∞) ≤ codimension (IrreducibleCloseds.closureSingleton x)) :
+      (2 : ℕ∞) ≤ codimension (TopologicalSpace.IrreducibleCloseds.closureSingleton x)) :
     ∀ x ∈ Stacks.Divisors.schemeAssociatedPoints I.subscheme, I.subschemeι x ∈ U := by
-  have : IsLocallyNoetherian I.subscheme :=
-    LocallyOfFiniteType.isLocallyNoetherian I.subschemeι
+  have : AlgebraicGeometry.IsLocallyNoetherian I.subscheme :=
+    AlgebraicGeometry.LocallyOfFiniteType.isLocallyNoetherian I.subschemeι
   intro x hx
   obtain ⟨Z, hZ, hgeneric⟩ :=
     associatedPoints_are_generic_of_noEmbeddedPoints hno x hx
@@ -130,7 +132,7 @@ private theorem associatedPoints_subset_open_of_codimension_one
   norm_num at hlarge
 
 private theorem subschemeMap_isIso_on_agreement_open
-    {X : Scheme.{u}} [IsLocallyNoetherian X] (E I : X.IdealSheafData)
+    {X : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsLocallyNoetherian X] (E I : X.IdealSheafData)
     (U : X.Opens) (hEq : E.comap U.ι = I.comap U.ι)
     (f : E.subscheme ⟶ I.subscheme)
     (hcomp : f ≫ I.subschemeι = E.subschemeι) :
@@ -140,9 +142,9 @@ private theorem subschemeMap_isIso_on_agreement_open
   have hpre : f ⁻¹ᵁ V = W := by
     ext y
     change I.subschemeι (f y) ∈ U ↔ E.subschemeι y ∈ U
-    rw [← Scheme.Hom.comp_apply f I.subschemeι y, hcomp]
+    rw [← AlgebraicGeometry.Scheme.Hom.comp_apply f I.subschemeι y, hcomp]
   let e : (f ⁻¹ᵁ V).toScheme ≅ W.toScheme :=
-    Scheme.isoOfEq E.subscheme hpre
+    AlgebraicGeometry.Scheme.isoOfEq E.subscheme hpre
   let iE : W.toScheme ⟶ U.toScheme := E.subschemeι ∣_ U
   let iI : V.toScheme ⟶ U.toScheme := I.subschemeι ∣_ U
   let g : W.toScheme ⟶ V.toScheme := e.inv ≫ (f ∣_ V)
@@ -156,21 +158,21 @@ private theorem subschemeMap_isIso_on_agreement_open
           (e.inv ≫ (f ∣_ V)) ≫ ((I.subschemeι ∣_ U) ≫ U.ι) := by
             rw [Category.assoc]
       _ = (e.inv ≫ (f ∣_ V)) ≫ (V.ι ≫ I.subschemeι) := by
-            rw [morphismRestrict_ι]
+            rw [AlgebraicGeometry.morphismRestrict_ι]
       _ = (e.inv ≫ ((f ∣_ V) ≫ V.ι)) ≫ I.subschemeι := by
             simp [Category.assoc]
       _ = (e.inv ≫ ((f ⁻¹ᵁ V).ι ≫ f)) ≫ I.subschemeι := by
-            rw [morphismRestrict_ι]
+            rw [AlgebraicGeometry.morphismRestrict_ι]
       _ = (e.inv ≫ (f ⁻¹ᵁ V).ι) ≫ (f ≫ I.subschemeι) := by
             simp [Category.assoc]
       _ = W.ι ≫ E.subschemeι := by rw [he, hcomp]
-      _ = (E.subschemeι ∣_ U) ≫ U.ι := by rw [morphismRestrict_ι]
+      _ = (E.subschemeι ∣_ U) ≫ U.ι := by rw [AlgebraicGeometry.morphismRestrict_ι]
   have hker : iE.ker = iI.ker := by
     change (E.subschemeι ∣_ U).ker = (I.subschemeι ∣_ U).ker
     rw [ker_morphismRestrict_eq_comap,
       ker_morphismRestrict_eq_comap,
       E.ker_subschemeι, I.ker_subschemeι, hEq]
-  have _ : IsIso g := IsClosedImmersion.isIso_of_ker_eq iE iI g hgi hker
+  have _ : IsIso g := AlgebraicGeometry.IsClosedImmersion.isIso_of_ker_eq iE iI g hgi hker
   exact IsIso.of_isIso_comp_left (e.inv) (f ∣_ V)
 
 private theorem stalkFunctor_map_injective_of_app_injective_on_open
@@ -220,7 +222,7 @@ private theorem stalkFunctor_map_injective_of_app_injective_on_open
 
 /-- If the restriction of `f` to an open `V` is an isomorphism, then `f.app W` is an
 isomorphism for every open `W ≤ V`. -/
-private theorem isIso_app_of_le_of_isIso_morphismRestrict {Y Z : Scheme.{u}} (f : Y ⟶ Z)
+private theorem isIso_app_of_le_of_isIso_morphismRestrict {Y Z : AlgebraicGeometry.Scheme.{u}} (f : Y ⟶ Z)
     {V : Z.Opens} [IsIso (f ∣_ V)] {W : Z.Opens} (hWV : W ≤ V) : IsIso (f.app W) := by
   have hImage : V.ι ''ᵁ (V.ι ⁻¹ᵁ W) = W := by
     ext y
@@ -230,16 +232,16 @@ private theorem isIso_app_of_le_of_isIso_morphismRestrict {Y Z : Scheme.{u}} (f 
     · intro hy
       exact ⟨⟨y, hWV hy⟩, hy, rfl⟩
   have : IsIso (f.app (V.ι ''ᵁ (V.ι ⁻¹ᵁ W)) ≫
-      Y.presheaf.map (eqToHom (image_morphismRestrict_preimage f V (V.ι ⁻¹ᵁ W))).op) := by
+      Y.presheaf.map (eqToHom (AlgebraicGeometry.image_morphismRestrict_preimage f V (V.ι ⁻¹ᵁ W))).op) := by
     have : IsIso ((f ∣_ V).app (V.ι ⁻¹ᵁ W)) := inferInstance
-    rw [← morphismRestrict_app f V (V.ι ⁻¹ᵁ W)]
+    rw [← AlgebraicGeometry.morphismRestrict_app f V (V.ι ⁻¹ᵁ W)]
     exact this
   have hAppImage : IsIso (f.app (V.ι ''ᵁ (V.ι ⁻¹ᵁ W))) :=
     IsIso.of_isIso_comp_right (f.app (V.ι ''ᵁ (V.ι ⁻¹ᵁ W)))
-      (Y.presheaf.map (eqToHom (image_morphismRestrict_preimage f V (V.ι ⁻¹ᵁ W))).op)
+      (Y.presheaf.map (eqToHom (AlgebraicGeometry.image_morphismRestrict_preimage f V (V.ι ⁻¹ᵁ W))).op)
   exact hImage ▸ hAppImage
 
-private theorem toPresheaf_map_unitToPushforwardObjUnit_app_apply {Y Z : Scheme.{u}}
+private theorem toPresheaf_map_unitToPushforwardObjUnit_app_apply {Y Z : AlgebraicGeometry.Scheme.{u}}
     (f : Y ⟶ Z) (W : Z.Opens) (r) :
     ConcreteCategory.hom (((PresheafOfModules.toPresheaf Z.ringCatSheaf.obj).map
         (SheafOfModules.unitToPushforwardObjUnit f.toRingCatSheafHom).val).app
@@ -250,11 +252,11 @@ private theorem toPresheaf_map_unitToPushforwardObjUnit_app_apply {Y Z : Scheme.
       (X := Opposite.op W) r)
 
 private theorem mono_unitToPushforwardObjUnit_of_isIso_morphismRestrict
-    {Y Z : Scheme.{u}} [IsLocallyNoetherian Z] (f : Y ⟶ Z) [QuasiCompact f] [QuasiSeparated f]
+    {Y Z : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsLocallyNoetherian Z] (f : Y ⟶ Z) [AlgebraicGeometry.QuasiCompact f] [AlgebraicGeometry.QuasiSeparated f]
     (V : Z.Opens) [IsIso (f ∣_ V)] (hV : ∀ x ∈ schemeAssociatedPoints Z, x ∈ V) :
     Mono (SheafOfModules.unitToPushforwardObjUnit f.toRingCatSheafHom :
       SheafOfModules.unit Z.ringCatSheaf ⟶
-        (Scheme.Modules.pushforward f).obj (SheafOfModules.unit Y.ringCatSheaf)) := by
+        (AlgebraicGeometry.Scheme.Modules.pushforward f).obj (SheafOfModules.unit Y.ringCatSheaf)) := by
   have _ : ((SheafOfModules.pushforward f.toRingCatSheafHom).obj
       (SheafOfModules.unit Y.ringCatSheaf)).IsQuasicoherent :=
     pushforward_isQuasicoherent f (SheafOfModules.unit Y.ringCatSheaf)
@@ -273,25 +275,25 @@ private theorem mono_unitToPushforwardObjUnit_of_isIso_morphismRestrict
   · exact Or.inr hx
 
 private theorem eq_of_le_of_comap_eq_of_associatedPoints_mem
-    {X : Scheme.{u}} [IsLocallyNoetherian X] {E I : X.IdealSheafData} (hIE : I ≤ E)
+    {X : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsLocallyNoetherian X] {E I : X.IdealSheafData} (hIE : I ≤ E)
     (U : X.Opens) (hEq : E.comap U.ι = I.comap U.ι)
     (hU : ∀ x ∈ schemeAssociatedPoints I.subscheme, I.subschemeι x ∈ U) : E = I := by
-  let f : E.subscheme ⟶ I.subscheme := Scheme.IdealSheafData.inclusion hIE
+  let f : E.subscheme ⟶ I.subscheme := AlgebraicGeometry.Scheme.IdealSheafData.inclusion hIE
   have hcomp : f ≫ I.subschemeι = E.subschemeι := by
     simp [f]
-  have : IsLocallyNoetherian I.subscheme :=
-    LocallyOfFiniteType.isLocallyNoetherian I.subschemeι
+  have : AlgebraicGeometry.IsLocallyNoetherian I.subscheme :=
+    AlgebraicGeometry.LocallyOfFiniteType.isLocallyNoetherian I.subschemeι
   have _ := subschemeMap_isIso_on_agreement_open E I U hEq f hcomp
   let m : SheafOfModules.unit I.subscheme.ringCatSheaf ⟶
-      (Scheme.Modules.pushforward f).obj (SheafOfModules.unit E.subscheme.ringCatSheaf) :=
+      (AlgebraicGeometry.Scheme.Modules.pushforward f).obj (SheafOfModules.unit E.subscheme.ringCatSheaf) :=
     SheafOfModules.unitToPushforwardObjUnit f.toRingCatSheafHom
   have hmono : Mono m :=
     mono_unitToPushforwardObjUnit_of_isIso_morphismRestrict f (I.subschemeι ⁻¹ᵁ U) hU
   let α := (PresheafOfModules.toPresheaf I.subscheme.ringCatSheaf.obj).map m.val
   have hmonoα : Mono α := by
-    change Mono ((Scheme.Modules.toPresheaf I.subscheme).map m)
+    change Mono ((AlgebraicGeometry.Scheme.Modules.toPresheaf I.subscheme).map m)
     exact @Functor.PreservesMonomorphisms.preserves _ _ _ _
-      (Scheme.Modules.toPresheaf I.subscheme) inferInstance _ _ m hmono
+      (AlgebraicGeometry.Scheme.Modules.toPresheaf I.subscheme) inferInstance _ _ m hmono
   have hfapp (W : I.subscheme.Opens) : Function.Injective (f.app W) := by
     intro r s hrs
     have hmonoApp : Mono (α.app (Opposite.op W)) :=
@@ -300,26 +302,26 @@ private theorem eq_of_le_of_comap_eq_of_associatedPoints_mem
       ((toPresheaf_map_unitToPushforwardObjUnit_app_apply f W r).trans
         (hrs.trans (toPresheaf_map_unitToPushforwardObjUnit_app_apply f W s).symm))
   have hker : f.ker = ⊥ := by
-    apply Scheme.IdealSheafData.ext_of_iSup_eq_top
-      (fun W : I.subscheme.affineOpens => W) (iSup_affineOpens_eq_top I.subscheme)
+    apply AlgebraicGeometry.Scheme.IdealSheafData.ext_of_iSup_eq_top
+      (fun W : I.subscheme.affineOpens => W) (AlgebraicGeometry.iSup_affineOpens_eq_top I.subscheme)
     intro W
-    rw [Scheme.Hom.ker_apply]
-    simpa [Scheme.IdealSheafData.ideal_bot] using
+    rw [AlgebraicGeometry.Scheme.Hom.ker_apply]
+    simpa [AlgebraicGeometry.Scheme.IdealSheafData.ideal_bot] using
       (RingHom.injective_iff_ker_eq_bot (f.app W.val).hom).1 (hfapp W.val)
-  have _ : IsIso f := IsClosedImmersion.isIso_iff_ker_eq_bot.mpr hker
+  have _ : IsIso f := AlgebraicGeometry.IsClosedImmersion.isIso_iff_ker_eq_bot.mpr hker
   have hkerEq : E.subschemeι.ker = I.subschemeι.ker := by
-    rw [← hcomp, Scheme.Hom.ker_comp_of_isIso f]
+    rw [← hcomp, AlgebraicGeometry.Scheme.Hom.ker_comp_of_isIso f]
   simpa only [E.ker_subschemeι, I.ker_subschemeι] using hkerEq
 
 /-- A codimension-one closed subscheme with no embedded points is an effective Cartier
 divisor when the ambient local rings along it are UFDs, or the ambient scheme is regular. -/
 @[stacks 0BXH, ega "IV 21.6.9" "(ii) c) ⇒ b)"]
 theorem isEffectiveCartierDivisor_of_codimension_one
-    {X : Scheme.{u}} [IsNoetherian X] (I : X.IdealSheafData)
+    {X : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsNoetherian X] (I : X.IdealSheafData)
     (hno : HasNoEmbeddedPoints I.subscheme)
     (hcodim : ∀ Z ∈ irreducibleComponents I.subscheme,
       ∀ x : I.subscheme, IsGenericPoint x Z →
-        codimension (IrreducibleCloseds.closureSingleton (I.subschemeι x)) = 1)
+        codimension (TopologicalSpace.IrreducibleCloseds.closureSingleton (I.subschemeι x)) = 1)
     (hlocal : (∀ x : X, x ∈ I.support →
       UniqueFactorizationMonoid (X.presheaf.stalk x)) ∨ IsRegular X) :
     IsEffectiveCartierDivisor I := by
@@ -327,7 +329,7 @@ theorem isEffectiveCartierDivisor_of_codimension_one
   obtain ⟨D, Z', hD, hZ', hcover⟩ := exists_integral_effectiveCartierDivisors_cover
     X I (support_nowhereDense_of_codimension_one I hcodim) hlocal
   let Dfun : {J : X.IdealSheafData // J ∈ D} → X.IdealSheafData := fun j => j.val
-  have hDfun (j) : IsIntegral (Dfun j).subscheme ∧ IsEffectiveCartierDivisor (Dfun j) :=
+  have hDfun (j) : AlgebraicGeometry.IsIntegral (Dfun j).subscheme ∧ IsEffectiveCartierDivisor (Dfun j) :=
     hD j.val j.property
   have hcover' : (I.support : Set X) ⊆ (Z' : Set X) ∪ ⋃ j, ((Dfun j).support : Set X) := by
     intro x hx
@@ -347,3 +349,4 @@ theorem isEffectiveCartierDivisor_of_codimension_one
 end AlgebraicGeometry
 
 end
+end Stacks

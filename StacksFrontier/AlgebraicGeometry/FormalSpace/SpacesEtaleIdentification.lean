@@ -114,15 +114,17 @@ the objects of `C` is a `Nonempty`.
 * [Stacks Project, Tag 0GB7](https://stacks.math.columbia.edu/tag/0GB7)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 namespace AlgebraicGeometry.FormalSpace
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-! ### From representable étale to representable smooth -/
 
@@ -134,8 +136,8 @@ private theorem hasPropertyULift_smooth_of_isRepresentableEtale {X Y : FppfSheaf
     Space.HasPropertyULift.{u + 1} B S hS (Space.smoothPropertyULift.{u + 1} B S hS)
       f.hom hf.1 := fun U ξ ↦
   holdsOnEveryEtaleChartULift_of_isEtaleULift_over_site B S hS
-    (@AlgebraicGeometry.Smooth.{u} : MorphismProperty Scheme.{u})
-    (fun k hk ↦ by have : Etale k := hk; infer_instance) _ (hf.2 U ξ)
+    (@AlgebraicGeometry.Smooth.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
+    (fun k hk ↦ by have : AlgebraicGeometry.Etale k := hk; infer_instance) _ (hf.2 U ξ)
 
 /-! ### The reduction of a formal algebraic space representable étale over `X` -/
 
@@ -160,7 +162,7 @@ theorem nonempty_reduction_of_isRepresentableEtale {X : FppfSheaf B S hS}
     Space.exists_comp_uliftFunctor_iso_of_isAlgebraicSpaceULift B S hS
       (key (IsPullback.of_hasPullback φ R.inclusion)).algebraic
   set V : AlgebraicSpaces B S hS := ⟨F', hF'⟩
-  set ê : liftSheaf B S hS V ≅ pullback φ R.inclusion := ObjectProperty.isoMk _ e
+  set ê : liftSheaf B S hS V ≅ Limits.pullback φ R.inclusion := ObjectProperty.isoMk _ e
   have hsq : IsPullback (ê.hom ≫ pullback.fst φ R.inclusion)
       (ê.hom ≫ pullback.snd φ R.inclusion) φ R.inclusion :=
     IsPullback.of_iso_pullback
@@ -306,3 +308,4 @@ theorem spacesEtaleComparison_isEquivalence {X : FppfSheaf B S hS}
 end AlgebraicGeometry.FormalSpace
 
 end
+end Stacks

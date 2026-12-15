@@ -181,18 +181,20 @@ scanner matches the bare tag.
 * [Stacks Project, Tag 0GZX](https://stacks.math.columbia.edu/tag/0GZX)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 open Stacks.AlgebraicGeometry.SectionsBaseChange
 open Stacks.PresheafOfModules
 open Stacks.AlgebraicGeometry.FlatBaseChangeCohomology
-open scoped TensorProduct
+open scoped _root_.TensorProduct
 open scoped ChangeOfRings
 
 universe u
 
 namespace AlgebraicGeometry.SmallEtale
+open scoped _root_.AlgebraicGeometry
 
 variable (B : BigEtaleSite.{u}) {X Y : B.Scheme} (a : X ⟶ Y)
 
@@ -243,14 +245,14 @@ variable (𝓕 : X.obj.Modules) [𝓕.IsQuasicoherent]
 
 /-- Over the whole space, pullback of global functions along a morphism of schemes is
 `AlgebraicGeometry.Scheme.Hom.appLE` at `⊤`. -/
-public theorem appTop_eq_appLE {Z W : Scheme.{u}} (h : Z ⟶ W) :
+public theorem appTop_eq_appLE {Z W : AlgebraicGeometry.Scheme.{u}} (h : Z ⟶ W) :
     h.appTop = h.appLE ⊤ ⊤ (le_preimage_top h ⊤) :=
   (appLE_top_eq_app h).symm
 
 /-- **The base algebra structure of a morphism of schemes is extension of scalars along the
 restriction map of global functions.**  The two ring maps agree only propositionally, `appLE`
 at `⊤` carrying an application of `CategoryTheory.Functor.map` to an identity. -/
-public theorem baseAlgebra_eq {Z W : Scheme.{u}} (h : Z ⟶ W) :
+public theorem baseAlgebra_eq {Z W : AlgebraicGeometry.Scheme.{u}} (h : Z ⟶ W) :
     h.appTop.hom.toAlgebra = baseAlgebra h :=
   congrArg (fun t : Γ(W, ⊤) ⟶ Γ(Z, ⊤) => RingHom.toAlgebra t.hom) (appTop_eq_appLE h)
 
@@ -265,13 +267,13 @@ be composed until they are identified. -/
 public theorem isModule_pushforward_eq_baseModule (W : SmallEtale B Y.obj Y.property) :
     (((smallPushforward B a).obj (associatedModuleOfSections B X.obj X.property 𝓕)).val.obj
         (op W)).isModule
-      = baseModule (bcProj B a W) ((Scheme.Modules.pullback (bcStruct B a W)).obj 𝓕) ⊤ :=
+      = baseModule (bcProj B a W) ((AlgebraicGeometry.Scheme.Modules.pullback (bcStruct B a W)).obj 𝓕) ⊤ :=
   Module.ext (by
     funext r x
     exact congrArg (fun t : Γ((SmallEtale.toScheme B Y.obj Y.property).obj W, ⊤) ⟶
           Γ((bcOver B a W).left, ⊤) =>
         (CommRingCat.Hom.hom t) r •
-          (show ↑Γ((Scheme.Modules.pullback (bcStruct B a W)).obj 𝓕, ⊤) from x))
+          (show ↑Γ((AlgebraicGeometry.Scheme.Modules.pullback (bcStruct B a W)).obj 𝓕, ⊤) from x))
       (appTop_eq_appLE (bcProj B a W)))
 
 /-- The `Γ(V, 𝒪)`-algebra structure on `Γ(U, 𝒪)` that the base-change map of the small étale
@@ -287,7 +289,7 @@ spelling `Γ(-, ⊤)`. -/
 @[instance_reducible]
 public def pushforwardSectionsModule (W : SmallEtale B Y.obj Y.property) :
     Module Γ((SmallEtale.toScheme B Y.obj Y.property).obj W, ⊤)
-      Γ((Scheme.Modules.pullback (bcStruct B a W)).obj 𝓕, ⊤) :=
+      Γ((AlgebraicGeometry.Scheme.Modules.pullback (bcStruct B a W)).obj 𝓕, ⊤) :=
   (((smallPushforward B a).obj
     (associatedModuleOfSections B X.obj X.property 𝓕)).val.obj (op W)).isModule
 
@@ -349,16 +351,16 @@ any `Γ(S, ⊤)`-algebra structure on `Γ(T, ⊤)` and any `Γ(S, ⊤)`-module s
 `AlgebraicGeometry.Scheme.Γ` rather than along `appLE ⊤ ⊤` — can then pass its own, instead of
 transporting the conclusion along an equation of instances. -/
 public theorem exists_linearEquiv_sections_baseChange_of_eq
-    {S T Z W : Scheme.{u}} {q : T ⟶ S} {iX : Z ⟶ S} {p : W ⟶ Z} {k : W ⟶ T}
+    {S T Z W : AlgebraicGeometry.Scheme.{u}} {q : T ⟶ S} {iX : Z ⟶ S} {p : W ⟶ Z} {k : W ⟶ T}
     (H : IsPullback p k iX q)
-    [AlgebraicGeometry.IsAffine S] [AlgebraicGeometry.IsAffine T] [Flat q]
+    [AlgebraicGeometry.IsAffine S] [AlgebraicGeometry.IsAffine T] [AlgebraicGeometry.Flat q]
     [CompactSpace Z] [QuasiSeparatedSpace Z]
     (F : Z.Modules) [F.IsQuasicoherent]
     [alg : Algebra Γ(S, ⊤) Γ(T, ⊤)] (halg : alg = baseAlgebra q)
     [mod : Module Γ(S, ⊤) Γ(F, ⊤)] (hmod : mod = baseModule iX F ⊤) :
-    letI := baseModule k ((Scheme.Modules.pullback p).obj F) ⊤
+    letI := baseModule k ((AlgebraicGeometry.Scheme.Modules.pullback p).obj F) ⊤
     ∃ e : Γ(T, ⊤) ⊗[Γ(S, ⊤)] Γ(F, ⊤) ≃ₗ[Γ(T, ⊤)]
-        Γ((Scheme.Modules.pullback p).obj F, ⊤),
+        Γ((AlgebraicGeometry.Scheme.Modules.pullback p).obj F, ⊤),
       ∀ (b : Γ(T, ⊤)) (x : Γ(F, ⊤)),
         e (b ⊗ₜ[Γ(S, ⊤)] x) = b • pullbackSectionsHom p F ⊤ ⊤ (le_preimage_top p ⊤) x := by
   subst halg
@@ -413,7 +415,7 @@ public theorem smul_sections_smallPushforward (W : SmallEtale B Y.obj Y.property
         (op ((smallEtaleBaseChange B a).obj W))) from
       ((smallEtaleStructureMapRing B a).hom.app (op W)).hom b) • m =
       ((bcProj B a W).appTop).hom b •
-        (show ↑Γ((Scheme.Modules.pullback (bcStruct B a W)).obj 𝓕, ⊤) from m) :=
+        (show ↑Γ((AlgebraicGeometry.Scheme.Modules.pullback (bcStruct B a W)).obj 𝓕, ⊤) from m) :=
   rfl
 
 /-- **The restriction map of the presheaf of Stacks 03DS along the base change of an arrow** is
@@ -512,7 +514,7 @@ public theorem restrictionBaseChange_pushforward_tmul_gamma
     ((associatedModuleOfSections B X.obj X.property 𝓕).val.map
       ((smallEtaleBaseChange B a).map g).op x)).trans ?_
   refine congrArg
-    (fun m : ↑Γ((Scheme.Modules.pullback (bcStruct B a U)).obj 𝓕, ⊤) =>
+    (fun m : ↑Γ((AlgebraicGeometry.Scheme.Modules.pullback (bcStruct B a U)).obj 𝓕, ⊤) =>
       ((bcProj B a U).appTop).hom b • m) ?_
   have h := val_map_apply_eq_pullbackSectionsMap (B := B) (𝓕 := 𝓕)
     ((smallEtaleBaseChange B a).map g).op x
@@ -561,14 +563,14 @@ carries then unfolds `Module.compHom` and stops.  At the base change itself it i
 cone — the elaborator's reduction counters there are dominated by `Limits.limit.cone` at 92252
 unfoldings, `smallEtaleBaseChange` at 66346 and `Over.post` at 52228 — and does not finish inside
 any reasonable heartbeat budget. -/
-public theorem sectionsComparison_smul_pullbackSectionsHom {S W : Scheme.{u}} (F : S.Modules)
+public theorem sectionsComparison_smul_pullbackSectionsHom {S W : AlgebraicGeometry.Scheme.{u}} (F : S.Modules)
     {P Q : Over S} (φ : P ⟶ Q) (pr : P.left ⟶ W) (b : Γ(W, ⊤))
-    (x : Γ((Scheme.Modules.pullback Q.hom).obj F, ⊤)) :
-    letI := baseModule pr ((Scheme.Modules.pullback φ.left).obj
-      ((Scheme.Modules.pullback Q.hom).obj F)) ⊤
+    (x : Γ((AlgebraicGeometry.Scheme.Modules.pullback Q.hom).obj F, ⊤)) :
+    letI := baseModule pr ((AlgebraicGeometry.Scheme.Modules.pullback φ.left).obj
+      ((AlgebraicGeometry.Scheme.Modules.pullback Q.hom).obj F)) ⊤
     AlgebraicGeometry.sectionsLinearEquivOfIso
         (Stacks.Sites.pullbackSectionsComparison F φ) ⊤
-        (b • pullbackSectionsHom φ.left ((Scheme.Modules.pullback Q.hom).obj F) ⊤ ⊤
+        (b • pullbackSectionsHom φ.left ((AlgebraicGeometry.Scheme.Modules.pullback Q.hom).obj F) ⊤ ⊤
           (le_preimage_top φ.left ⊤) x) =
       (pr.appLE ⊤ ⊤ (le_preimage_top pr ⊤)).hom b •
         AlgebraicGeometry.pullbackSectionsMap F φ x :=
@@ -586,12 +588,12 @@ omit [SheafOfModules.IsQuasicoherent 𝓕] in
 public theorem bcSectionsComparison_smul_pullbackSectionsHom
     {U V : SmallEtale B Y.obj Y.property} (g : U ⟶ V)
     (b : Γ((SmallEtale.toScheme B Y.obj Y.property).obj U, ⊤))
-    (x : Γ((Scheme.Modules.pullback (bcStruct B a V)).obj 𝓕, ⊤)) :
-    letI := baseModule (bcProj B a U) ((Scheme.Modules.pullback (bcMap B a g)).obj
-      ((Scheme.Modules.pullback (bcStruct B a V)).obj 𝓕)) ⊤
+    (x : Γ((AlgebraicGeometry.Scheme.Modules.pullback (bcStruct B a V)).obj 𝓕, ⊤)) :
+    letI := baseModule (bcProj B a U) ((AlgebraicGeometry.Scheme.Modules.pullback (bcMap B a g)).obj
+      ((AlgebraicGeometry.Scheme.Modules.pullback (bcStruct B a V)).obj 𝓕)) ⊤
     bcSectionsComparison B a 𝓕 g
         (b • pullbackSectionsHom (bcMap B a g)
-          ((Scheme.Modules.pullback (bcStruct B a V)).obj 𝓕) ⊤ ⊤
+          ((AlgebraicGeometry.Scheme.Modules.pullback (bcStruct B a V)).obj 𝓕) ⊤ ⊤
           (le_preimage_top (bcMap B a g) ⊤) x) =
       ((bcProj B a U).appLE ⊤ ⊤ (le_preimage_top (bcProj B a U) ⊤)).hom b •
         AlgebraicGeometry.pullbackSectionsMap 𝓕
@@ -605,27 +607,27 @@ public theorem bcSectionsComparison_smul_pullbackSectionsHom
 
 /-- The base change of an affine object of the small étale site of `Y` along a quasi-compact
 morphism is quasi-compact. -/
-public theorem compactSpace_bcOver [QuasiCompact (schemeHom B a)]
+public theorem compactSpace_bcOver [AlgebraicGeometry.QuasiCompact (schemeHom B a)]
     (V : SmallEtale B Y.obj Y.property)
     [AlgebraicGeometry.IsAffine ((SmallEtale.toScheme B Y.obj Y.property).obj V)] :
     CompactSpace (bcOver B a V).left :=
-  (quasiCompact_iff_compactSpace (bcProj B a V)).mp
+  (AlgebraicGeometry.quasiCompact_iff_compactSpace (bcProj B a V)).mp
     (MorphismProperty.IsStableUnderBaseChange.of_isPullback (isPullback_bcProj B a V).flip
       inferInstance)
 
 /-- The base change of an affine object of the small étale site of `Y` along a quasi-separated
 morphism is quasi-separated. -/
-public theorem quasiSeparatedSpace_bcOver [QuasiSeparated (schemeHom B a)]
+public theorem quasiSeparatedSpace_bcOver [AlgebraicGeometry.QuasiSeparated (schemeHom B a)]
     (V : SmallEtale B Y.obj Y.property)
     [AlgebraicGeometry.IsAffine ((SmallEtale.toScheme B Y.obj Y.property).obj V)] :
     QuasiSeparatedSpace (bcOver B a V).left :=
-  (quasiSeparated_iff_quasiSeparatedSpace (bcProj B a V)).mp
+  (AlgebraicGeometry.quasiSeparated_iff_quasiSeparatedSpace (bcProj B a V)).mp
     (MorphismProperty.IsStableUnderBaseChange.of_isPullback (isPullback_bcProj B a V).flip
       inferInstance)
 
 /-- The pullback of `𝓕` to the base change of an object is quasi-coherent. -/
 public instance isQuasicoherent_pullback_bcStruct (V : SmallEtale B Y.obj Y.property) :
-    ((Scheme.Modules.pullback (bcStruct B a V)).obj 𝓕).IsQuasicoherent :=
+    ((AlgebraicGeometry.Scheme.Modules.pullback (bcStruct B a V)).obj 𝓕).IsQuasicoherent :=
   Stacks.Modules.isQuasicoherent_pullback (bcStruct B a V) 𝓕 inferInstance
 
 /-! ### Cartesianness -/
@@ -645,12 +647,12 @@ scalar and the section of the formula on a pure tensor are the arguments of that
 work of matching the sections of `f_{small, *}(𝓕^a)` over an object against the global sections of
 a pullback is done here, once, and the consumer below substitutes. -/
 public theorem exists_equiv_sections_baseChange_bcMap
-    [QuasiCompact (schemeHom B a)] [QuasiSeparated (schemeHom B a)]
+    [AlgebraicGeometry.QuasiCompact (schemeHom B a)] [AlgebraicGeometry.QuasiSeparated (schemeHom B a)]
     {U V : SmallEtale B Y.obj Y.property} (g : U ⟶ V)
     [AlgebraicGeometry.IsAffine ((SmallEtale.toScheme B Y.obj Y.property).obj U)]
     [AlgebraicGeometry.IsAffine ((SmallEtale.toScheme B Y.obj Y.property).obj V)] :
-    letI := baseModule (bcProj B a U) ((Scheme.Modules.pullback (bcMap B a g)).obj
-      ((Scheme.Modules.pullback (bcStruct B a V)).obj 𝓕)) ⊤
+    letI := baseModule (bcProj B a U) ((AlgebraicGeometry.Scheme.Modules.pullback (bcMap B a g)).obj
+      ((AlgebraicGeometry.Scheme.Modules.pullback (bcStruct B a V)).obj 𝓕)) ⊤
     letI : Module ↑((smallEtaleRingedSite B Y.obj Y.property).O.obj.obj (op V))
         ↑(((smallPushforward B a).obj
           (associatedModuleOfSections B X.obj X.property 𝓕)).val.obj (op V)) :=
@@ -660,8 +662,8 @@ public theorem exists_equiv_sections_baseChange_bcMap
           ((smallEtaleRingedSite B Y.obj Y.property).O.obj.map g.op).hom).obj
         (((smallPushforward B a).obj
           (associatedModuleOfSections B X.obj X.property 𝓕)).val.obj (op V))) ≃
-        Γ((Scheme.Modules.pullback (bcMap B a g)).obj
-          ((Scheme.Modules.pullback (bcStruct B a V)).obj 𝓕), ⊤),
+        Γ((AlgebraicGeometry.Scheme.Modules.pullback (bcMap B a g)).obj
+          ((AlgebraicGeometry.Scheme.Modules.pullback (bcStruct B a V)).obj 𝓕), ⊤),
       (∀ p q, ε (p + q) = ε p + ε q) ∧
       ∀ (b : ↑((smallEtaleRingedSite B Y.obj Y.property).O.obj.obj (op U)))
         (x : ↑(((smallPushforward B a).obj
@@ -670,13 +672,13 @@ public theorem exists_equiv_sections_baseChange_bcMap
             ((smallEtaleRingedSite B Y.obj Y.property).O.obj.map g.op).hom] x) =
           (show Γ((SmallEtale.toScheme B Y.obj Y.property).obj U, ⊤) from b) •
             pullbackSectionsHom (bcMap B a g)
-              ((Scheme.Modules.pullback (bcStruct B a V)).obj 𝓕) ⊤ ⊤
+              ((AlgebraicGeometry.Scheme.Modules.pullback (bcStruct B a V)).obj 𝓕) ⊤ ⊤
               (le_preimage_top (bcMap B a g) ⊤)
-              (show Γ((Scheme.Modules.pullback (bcStruct B a V)).obj 𝓕, ⊤) from x) := by
+              (show Γ((AlgebraicGeometry.Scheme.Modules.pullback (bcStruct B a V)).obj 𝓕, ⊤) from x) := by
   have _ := compactSpace_bcOver B a V
   have _ := quasiSeparatedSpace_bcOver B a V
   obtain ⟨e, he⟩ := exists_linearEquiv_sections_baseChange_of_eq (isPullback_bcMap B a g)
-    ((Scheme.Modules.pullback (bcStruct B a V)).obj 𝓕)
+    ((AlgebraicGeometry.Scheme.Modules.pullback (bcStruct B a V)).obj 𝓕)
     (alg := pushforwardSectionsAlgebra B g)
     (baseAlgebra_eq ((SmallEtale.toScheme B Y.obj Y.property).map g))
     (mod := pushforwardSectionsModule B a 𝓕 V)
@@ -695,7 +697,7 @@ the source of the base-change map, and the additivity and bijectivity of
 `LinearEquiv.bijective` rather than from the fields of the linear equivalence, which would have to
 be projected out of `Stacks.Sites.pullbackSectionsComparison` at the fibre product first. -/
 public theorem isIso_restrictionBaseChange_pushforward_sections
-    [QuasiCompact (schemeHom B a)] [QuasiSeparated (schemeHom B a)]
+    [AlgebraicGeometry.QuasiCompact (schemeHom B a)] [AlgebraicGeometry.QuasiSeparated (schemeHom B a)]
     {U V : SmallEtale B Y.obj Y.property} (g : U ⟶ V)
     [AlgebraicGeometry.IsAffine ((SmallEtale.toScheme B Y.obj Y.property).obj U)]
     [AlgebraicGeometry.IsAffine ((SmallEtale.toScheme B Y.obj Y.property).obj V)] :
@@ -742,7 +744,7 @@ associated module of Stacks 03DV rather than at the sections-defined one.**
 `AlgebraicGeometry.SmallEtale.isIso_restrictionBaseChange_pushforward_sections` transported along
 `AlgebraicGeometry.SmallEtale.smallPushforwardAssociatedModuleValIso`. -/
 public theorem isIso_restrictionBaseChange_pushforward_associatedModule
-    [QuasiCompact (schemeHom B a)] [QuasiSeparated (schemeHom B a)]
+    [AlgebraicGeometry.QuasiCompact (schemeHom B a)] [AlgebraicGeometry.QuasiSeparated (schemeHom B a)]
     {U V : SmallEtale B Y.obj Y.property} (g : U ⟶ V)
     [AlgebraicGeometry.IsAffine ((SmallEtale.toScheme B Y.obj Y.property).obj U)]
     [AlgebraicGeometry.IsAffine ((SmallEtale.toScheme B Y.obj Y.property).obj V)] :
@@ -762,7 +764,7 @@ restriction of sheaves of modules being a direct image along that inclusion.
 
 The sheaf of modules is a *parameter*:  this identification of the two readings of one map is then
 all that happens here, and a caller instantiating it solves for nothing. -/
-public theorem canonicalMap_smallAffineEtaleModuleRestriction (S : Scheme.{u})
+public theorem canonicalMap_smallAffineEtaleModuleRestriction (S : AlgebraicGeometry.Scheme.{u})
     (hS : B.Contains S) (M : SheafOfModules.{u} (structureSheaf B S hS))
     {U V : SmallAffineEtale B S hS} (g : U ⟶ V) :
     Stacks.SheafOfModules.canonicalMap (smallAffineEtaleRingedSite B S hS)
@@ -776,7 +778,7 @@ by `AlgebraicGeometry.SmallEtale.canonicalMap_smallAffineEtaleModuleRestriction`
 is named so that a caller can pass it rather than have it searched for:  the two maps are the same
 term, but instance synthesis only sees that after the base-change comparison of a ringed site is
 unfolded into the adjoint transpose it abbreviates. -/
-public theorem isIso_canonicalMap_smallAffineEtaleModuleRestriction (S : Scheme.{u})
+public theorem isIso_canonicalMap_smallAffineEtaleModuleRestriction (S : AlgebraicGeometry.Scheme.{u})
     (hS : B.Contains S) (M : SheafOfModules.{u} (structureSheaf B S hS))
     {U V : SmallAffineEtale B S hS} (g : U ⟶ V)
     [hi : IsIso (restrictionBaseChange (R := (smallEtaleRingedSite B S hS).O.obj) M.val
@@ -804,7 +806,7 @@ the identification of the site-theoretic base-change map with that comparison, a
 scalar structures of
 `AlgebraicGeometry.SmallEtale.isModule_pushforward_eq_baseModule`. -/
 public theorem smallAffineEtale_isIso_canonicalMap_smallPushforward_associatedModule
-    [QuasiCompact (schemeHom B a)] [QuasiSeparated (schemeHom B a)]
+    [AlgebraicGeometry.QuasiCompact (schemeHom B a)] [AlgebraicGeometry.QuasiSeparated (schemeHom B a)]
     ⦃U V : SmallAffineEtale B Y.obj Y.property⦄ (g : U ⟶ V) :
     IsIso (Stacks.SheafOfModules.canonicalMap (smallAffineEtaleRingedSite B Y.obj Y.property)
       ((smallAffineEtaleModuleRestriction B Y.obj Y.property).obj
@@ -837,12 +839,12 @@ Zariski site of `Y`, which is quasi-coherent by
 and the associated module of a quasi-coherent module is quasi-coherent on the site by
 Stacks 03DV (2). -/
 public theorem isQuasicoherentOnSite_smallPushforward_associatedModule
-    [QuasiCompact (schemeHom B a)] [QuasiSeparated (schemeHom B a)] :
-    ((smallPushforward B a).obj
-      ((associatedModule B X.obj X.property).obj 𝓕)).IsQuasicoherentOnSite :=
-  have hGaff : ((smallAffineEtaleModuleRestriction B Y.obj Y.property).obj
+    [AlgebraicGeometry.QuasiCompact (schemeHom B a)] [AlgebraicGeometry.QuasiSeparated (schemeHom B a)] :
+    (SheafOfModules.IsQuasicoherentOnSite ((smallPushforward B a).obj
+      ((associatedModule B X.obj X.property).obj 𝓕))) :=
+  have hGaff : (SheafOfModules.IsQuasicoherentOnSite ((smallAffineEtaleModuleRestriction B Y.obj Y.property).obj
       ((smallPushforward B a).obj
-        ((associatedModule B X.obj X.property).obj 𝓕))).IsQuasicoherentOnSite :=
+        ((associatedModule B X.obj X.property).obj 𝓕)))) :=
     smallAffineEtale_isQuasicoherentOnSite_of_canonicalMap_isIso B Y.obj Y.property _
       (fun {_ _} g =>
         smallAffineEtale_isIso_canonicalMap_smallPushforward_associatedModule B a 𝓕 g)
@@ -866,12 +868,12 @@ associated module of the quasi-coherent `𝒪_X`-module `ε_{X,*}𝓖`. -/
 𝒪-modules on the small étale site of X to quasi-coherent 𝒪-modules on the small étale site of Y, \
 for f quasi-compact and quasi-separated"]
 public theorem isQuasicoherentOnSite_smallPushforward
-    [QuasiCompact (schemeHom B a)] [QuasiSeparated (schemeHom B a)]
+    [AlgebraicGeometry.QuasiCompact (schemeHom B a)] [AlgebraicGeometry.QuasiSeparated (schemeHom B a)]
     (𝓖 : SheafOfModules.{u} (structureSheaf B X.obj X.property))
-    (h𝓖 : 𝓖.IsQuasicoherentOnSite) :
-    ((smallPushforward B a).obj 𝓖).IsQuasicoherentOnSite := by
-  have hGaff : ((smallAffineEtaleModuleRestriction B X.obj X.property).obj
-      𝓖).IsQuasicoherentOnSite :=
+    (h𝓖 : (SheafOfModules.IsQuasicoherentOnSite 𝓖)) :
+    (SheafOfModules.IsQuasicoherentOnSite ((smallPushforward B a).obj 𝓖)) := by
+  have hGaff : (SheafOfModules.IsQuasicoherentOnSite ((smallAffineEtaleModuleRestriction B X.obj X.property).obj
+      𝓖)) :=
     smallAffineEtale_isQuasicoherentOnSite_restriction B X.obj X.property 𝓖 h𝓖
   have : SheafOfModules.IsQuasicoherent (R := X.obj.ringCatSheaf)
       ((restrictModule B X.obj X.property).obj 𝓖) :=
@@ -893,9 +895,9 @@ discharged by
 @[stacks 03LC "part (3) at τ = étale, the commuting square f_{small, *}(𝓕^a) ≅ (f_*𝓕)^a, at \
 one module"]
 public def associatedModuleSmallPushforwardIsoOfQcqs
-    [QuasiCompact (schemeHom B a)] [QuasiSeparated (schemeHom B a)] :
+    [AlgebraicGeometry.QuasiCompact (schemeHom B a)] [AlgebraicGeometry.QuasiSeparated (schemeHom B a)] :
     (associatedModule B Y.obj Y.property).obj
-        ((Scheme.Modules.pushforward (schemeHom B a)).obj 𝓕) ≅
+        ((AlgebraicGeometry.Scheme.Modules.pushforward (schemeHom B a)).obj 𝓕) ≅
       (smallPushforward B a).obj ((associatedModule B X.obj X.property).obj 𝓕) :=
   associatedModuleSmallPushforwardIso B a 𝓕
     (isQuasicoherentOnSite_smallPushforward_associatedModule B a 𝓕)
@@ -903,3 +905,4 @@ public def associatedModuleSmallPushforwardIsoOfQcqs
 end AlgebraicGeometry.SmallEtale
 
 end
+end Stacks

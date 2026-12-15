@@ -92,9 +92,10 @@ of `KoszulCechHomotopyColimit.lean`, in the spelling `K ⊗^𝐋_𝒪 K_n^∨` o
 * [Stacks Project, Tag 0A0E](https://stacks.math.columbia.edu/tag/0A0E)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u v w
 
@@ -186,11 +187,12 @@ def mapIso (e : F ≅ G) : complex F ≅ complex G where
 end CategoryTheory.AlternatingCech
 
 namespace AlgebraicGeometry.RingedSite
+open scoped _root_.AlgebraicGeometry
 
 open scoped IsMulCommutative
 
 variable (X : RingedSite.{u, u, u}) {r : ℕ}
-  (f : Fin r → Presheaf.globalSections (X.O.obj ⋙ forget CommRingCat.{u}))
+  (f : Fin r → CategoryTheory.Presheaf.globalSections (X.O.obj ⋙ forget CommRingCat.{u}))
 
 /-- The value over an object of the site of the monomial `∏_i f_i^{e_i}` in the chosen global
 sections. -/
@@ -310,7 +312,7 @@ complex: the term in degree `p` is the product of copies of `𝒪` indexed by th
 multiplications by `f_{T ∖ S}^{n+1}`. It is concentrated in degrees `0, …, r`. -/
 def koszulPowerComplex (n : ℕ) :
     CochainComplex (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf X.O)) ℤ :=
-  AlternatingCech.complex (koszulPowerFunctor X f n)
+  CategoryTheory.AlternatingCech.complex (koszulPowerFunctor X f n)
 
 /-- Every term of the system `koszulPowerFunctor` is the structure sheaf `𝒪`. -/
 @[simp]
@@ -323,23 +325,23 @@ theorem koszulPowerFunctor_obj (n : ℕ) (S : Finset (Fin r)) :
 complex of `koszulPowerFunctor`. -/
 @[simp]
 theorem koszulPowerComplex_X (n : ℕ) (p : ℤ) :
-    (koszulPowerComplex X f n).X p = AlternatingCech.term (koszulPowerFunctor X f n) p :=
+    (koszulPowerComplex X f n).X p = CategoryTheory.AlternatingCech.term (koszulPowerFunctor X f n) p :=
   rfl
 
 /-- The Koszul complex vanishes in a degree with no subsets of that cardinality. -/
 private theorem isZero_koszulPowerComplex_X_of_isEmpty (n : ℕ) {p : ℤ}
-    (h : IsEmpty (AlternatingCech.Idx r p)) : IsZero ((koszulPowerComplex X f n).X p) :=
+    (h : IsEmpty (CategoryTheory.AlternatingCech.Idx r p)) : IsZero ((koszulPowerComplex X f n).X p) :=
   (IsZero.iff_id_eq_zero _).2 (Pi.hom_ext _ _ fun b => h.elim b)
 
 /-- The Koszul complex vanishes in negative degrees. -/
 theorem isZero_koszulPowerComplex_X_of_neg (n : ℕ) {p : ℤ} (hp : p < 0) :
     IsZero ((koszulPowerComplex X f n).X p) :=
-  isZero_koszulPowerComplex_X_of_isEmpty X f n (AlternatingCech.isEmpty_idx_of_neg hp)
+  isZero_koszulPowerComplex_X_of_isEmpty X f n (CategoryTheory.AlternatingCech.isEmpty_idx_of_neg hp)
 
 /-- The Koszul complex vanishes above degree `r`. -/
 theorem isZero_koszulPowerComplex_X_of_lt (n : ℕ) {p : ℤ} (hp : (r : ℤ) < p) :
     IsZero ((koszulPowerComplex X f n).X p) :=
-  isZero_koszulPowerComplex_X_of_isEmpty X f n (AlternatingCech.isEmpty_idx_of_lt hp)
+  isZero_koszulPowerComplex_X_of_isEmpty X f n (CategoryTheory.AlternatingCech.isEmpty_idx_of_lt hp)
 
 /-- **The map of systems from the `(n+1)`-st to the `(n+2)`-nd Koszul powers**: at the subset
 `S` it is multiplication by `f_S`. -/
@@ -359,7 +361,7 @@ def koszulPowerTrans (n : ℕ) : koszulPowerFunctor X f n ⟶ koszulPowerFunctor
 factor indexed by `S`. -/
 def koszulPowerComplexMap (n : ℕ) :
     koszulPowerComplex X f n ⟶ koszulPowerComplex X f (n + 1) :=
-  AlternatingCech.map (koszulPowerTrans X f n)
+  CategoryTheory.AlternatingCech.map (koszulPowerTrans X f n)
 
 /-- **The sequential diagram of the Koszul complexes on the positive powers of
 `f_1, …, f_r`**, with the maps `koszulPowerComplexMap` between successive powers. The index `n`
@@ -377,3 +379,4 @@ theorem koszulPowerSystem_obj (n : ℕ) :
 end AlgebraicGeometry.RingedSite
 
 end
+end Stacks

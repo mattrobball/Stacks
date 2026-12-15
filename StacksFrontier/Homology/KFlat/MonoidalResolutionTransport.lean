@@ -79,11 +79,13 @@ the module documentation of `StacksFrontier/Homology/ConstMapDerivedCategoryMono
 * [Stacks Project, Tag 0FPT](https://stacks.math.columbia.edu/tag/0FPT)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.MonoidalCategory
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.MonoidalCategory
 
 namespace CochainComplex.KFlatBifunctor
+open scoped _root_.CochainComplex
 
 variable {A A' : Type*} [Category A] [Category A'] [Abelian A] [Abelian A']
   [MonoidalCategory A] [MonoidalCategory A']
@@ -119,3 +121,4 @@ theorem exists_kFlat_resolution_of_monoidalEquivalence
 end CochainComplex.KFlatBifunctor
 
 end
+end Stacks

@@ -68,34 +68,36 @@ The index category is free — objects in `w`, morphisms in `v`, schemes in `u` 
 
 @[expose] public section
 
+namespace Stacks
 open CategoryTheory CategoryTheory.Limits TopologicalSpace
 
 universe v w u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- Two opens with the same inverse image along an isomorphism are equal. -/
-lemma opens_eq_of_iso_preimage_eq {X Y : Scheme.{u}} (e : X ≅ Y) {A B : Y.Opens}
+lemma opens_eq_of_iso_preimage_eq {X Y : AlgebraicGeometry.Scheme.{u}} (e : X ≅ Y) {A B : Y.Opens}
     (h : e.hom ⁻¹ᵁ A = e.hom ⁻¹ᵁ B) : A = B := by
   have h1 : ∀ C : Y.Opens, e.inv ⁻¹ᵁ (e.hom ⁻¹ᵁ C) = C := fun C ↦ by
-    rw [← Scheme.Hom.comp_preimage, e.inv_hom_id]
+    rw [← AlgebraicGeometry.Scheme.Hom.comp_preimage, e.inv_hom_id]
     rfl
   rw [← h1 A, h, h1 B]
 
 section Cone
 
-variable {J : Type w} [Category.{v} J] {Dw Dx Dy : J ⥤ Scheme.{u}} (α : Dw ⟶ Dx) (β : Dw ⟶ Dy)
-  [∀ j, IsOpenImmersion (α.app j)] [∀ j, IsOpenImmersion (β.app j)]
-  {S : Scheme.{u}} (U₁ U₂ : S.Opens)
-  (pX : (Functor.const J).obj (U₁ : Scheme.{u}) ⟶ Dx)
-  (pY : (Functor.const J).obj (U₂ : Scheme.{u}) ⟶ Dy)
-  (pW : (Functor.const J).obj ((U₁ ⊓ U₂ : S.Opens) : Scheme.{u}) ⟶ Dw)
+variable {J : Type w} [Category.{v} J] {Dw Dx Dy : J ⥤ AlgebraicGeometry.Scheme.{u}} (α : Dw ⟶ Dx) (β : Dw ⟶ Dy)
+  [∀ j, AlgebraicGeometry.IsOpenImmersion (α.app j)] [∀ j, AlgebraicGeometry.IsOpenImmersion (β.app j)]
+  {S : AlgebraicGeometry.Scheme.{u}} (U₁ U₂ : S.Opens)
+  (pX : (Functor.const J).obj (U₁ : AlgebraicGeometry.Scheme.{u}) ⟶ Dx)
+  (pY : (Functor.const J).obj (U₂ : AlgebraicGeometry.Scheme.{u}) ⟶ Dy)
+  (pW : (Functor.const J).obj ((U₁ ⊓ U₂ : S.Opens) : AlgebraicGeometry.Scheme.{u}) ⟶ Dw)
   (hXW : ∀ j, S.homOfLE (inf_le_left : U₁ ⊓ U₂ ≤ U₁) ≫ pX.app j = pW.app j ≫ α.app j)
   (hYW : ∀ j, S.homOfLE (inf_le_right : U₁ ⊓ U₂ ≤ U₂) ≫ pY.app j = pW.app j ≫ β.app j)
 
 /-- The leg of the cone of step (iii) at one stage, read on the glueing of the two opens. -/
 noncomputable def gluePairOpensDescApp
-    (pW : (Functor.const J).obj ((U₁ ⊓ U₂ : S.Opens) : Scheme.{u}) ⟶ Dw)
+    (pW : (Functor.const J).obj ((U₁ ⊓ U₂ : S.Opens) : AlgebraicGeometry.Scheme.{u}) ⟶ Dw)
     (hXW : ∀ j, S.homOfLE (inf_le_left : U₁ ⊓ U₂ ≤ U₁) ≫ pX.app j = pW.app j ≫ α.app j)
     (hYW : ∀ j, S.homOfLE (inf_le_right : U₁ ⊓ U₂ ≤ U₂) ≫ pY.app j = pW.app j ≫ β.app j)
     (j : J) :
@@ -188,17 +190,17 @@ lemma ι_gluePairFunctorCone_app_right (j : J) :
   exact gluePairInr_gluePairOpensDescApp α β U₁ U₂ pX pY pW hXW hYW j
 
 /-- The leg `AlgebraicGeometry.gluePairOpensDescApp` on a point of the first open of the glueing. -/
-private lemma gluePairOpensDescApp_inl_apply (j : J) (p : (U₁ : Scheme.{u})) :
+private lemma gluePairOpensDescApp_inl_apply (j : J) (p : (U₁ : AlgebraicGeometry.Scheme.{u})) :
     gluePairOpensDescApp α β U₁ U₂ pX pY pW hXW hYW j (Scheme.gluePairInl _ _ p) =
       Scheme.gluePairInl (α.app j) (β.app j) (pX.app j p) := by
-  rw [← Scheme.Hom.comp_apply, gluePairInl_gluePairOpensDescApp, Scheme.Hom.comp_apply]
+  rw [← AlgebraicGeometry.Scheme.Hom.comp_apply, gluePairInl_gluePairOpensDescApp, AlgebraicGeometry.Scheme.Hom.comp_apply]
 
 /-- The leg `AlgebraicGeometry.gluePairOpensDescApp` on a point of the second open of the
 glueing. -/
-private lemma gluePairOpensDescApp_inr_apply (j : J) (q : (U₂ : Scheme.{u})) :
+private lemma gluePairOpensDescApp_inr_apply (j : J) (q : (U₂ : AlgebraicGeometry.Scheme.{u})) :
     gluePairOpensDescApp α β U₁ U₂ pX pY pW hXW hYW j (Scheme.gluePairInr _ _ q) =
       Scheme.gluePairInr (α.app j) (β.app j) (pY.app j q) := by
-  rw [← Scheme.Hom.comp_apply, gluePairInr_gluePairOpensDescApp, Scheme.Hom.comp_apply]
+  rw [← AlgebraicGeometry.Scheme.Hom.comp_apply, gluePairInr_gluePairOpensDescApp, AlgebraicGeometry.Scheme.Hom.comp_apply]
 
 include hS in
 /-- **The first leg of the glued stages pulls back along the cone to the first open.**  This is
@@ -211,7 +213,7 @@ lemma preimage_opensRange_gluePairFunctorCone_left
     (gluePairFunctorCone α β U₁ U₂ pX pY pW hXW hYW hS).app j ⁻¹ᵁ
         ((gluePairFunctorInl α β).app j).opensRange = U₁ := by
   refine opens_eq_of_iso_preimage_eq (Scheme.gluePairOpensIso S U₁ U₂ hS) ?_
-  rw [← Scheme.Hom.comp_preimage, gluePairOpensIso_hom_gluePairFunctorCone_app,
+  rw [← AlgebraicGeometry.Scheme.Hom.comp_preimage, gluePairOpensIso_hom_gluePairFunctorCone_app,
     Scheme.gluePairOpensIso_hom, Scheme.preimage_gluePairOpensHom_left]
   refine le_antisymm (fun t ht ↦ ?_) (fun t ht ↦ ?_)
   · obtain ⟨p, rfl⟩ | ⟨q, rfl⟩ := Scheme.gluePair_jointly_surjective _ _ t
@@ -238,7 +240,7 @@ lemma preimage_opensRange_gluePairFunctorCone_right
     (gluePairFunctorCone α β U₁ U₂ pX pY pW hXW hYW hS).app j ⁻¹ᵁ
         ((gluePairFunctorInr α β).app j).opensRange = U₂ := by
   refine opens_eq_of_iso_preimage_eq (Scheme.gluePairOpensIso S U₁ U₂ hS) ?_
-  rw [← Scheme.Hom.comp_preimage, gluePairOpensIso_hom_gluePairFunctorCone_app,
+  rw [← AlgebraicGeometry.Scheme.Hom.comp_preimage, gluePairOpensIso_hom_gluePairFunctorCone_app,
     Scheme.gluePairOpensIso_hom, Scheme.preimage_gluePairOpensHom_right]
   refine le_antisymm (fun t ht ↦ ?_) (fun t ht ↦ ?_)
   · obtain ⟨p, rfl⟩ | ⟨q, rfl⟩ := Scheme.gluePair_jointly_surjective _ _ t
@@ -262,3 +264,4 @@ lemma preimage_opensRange_gluePairFunctorCone_right
 end Cone
 
 end AlgebraicGeometry
+end Stacks

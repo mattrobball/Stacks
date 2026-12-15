@@ -23,18 +23,20 @@ cocycle condition of `β` pulled back along `(pr₀, c ∘ (i, 1)) : R ×_{t, U,
   of the compatibility of `β⁻¹` with the two transition morphisms.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 open Stacks.AlgebraicGeometry.EquivariantQuasicoherentPullback
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 open GroupoidInAlgebraicSpaces
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
   {A : AlgebraicSpaces B S hS} (G : GroupoidInAlgebraicSpaces B S hS A)
 
 /-- **The cocycle condition of a transition morphism, pulled back to the pairs with a common
@@ -281,3 +283,4 @@ theorem groupoidModulePullbackTransition_targetPairsHom :
 end AlgebraicGeometry.Space
 
 end
+end Stacks

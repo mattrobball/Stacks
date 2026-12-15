@@ -72,15 +72,17 @@ so none of them unfolds the `sInf`.
 * [Stacks Project, Tag 0CPU](https://stacks.math.columbia.edu/tag/0CPU)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 universe u w
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-- The intersection of all the closed substacks of `𝒴` through which a 1-morphism
 `f : 𝒳 ⟶ 𝒴` of algebraic stacks factors, as a property of the objects of `𝒴`. -/
@@ -252,3 +254,4 @@ theorem schemeTheoreticImageCandidate_comp {𝒲 𝒳 𝒴 : AlgebraicStacks.{u,
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

@@ -64,17 +64,19 @@ is an isomorphism.
   quasi-excellents, Exposé XVIII-A (L. Illusie), last remark of §2, Astérisque 363–364 (2014)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory IsLocalRing Stacks.StrictHenselization
+open _root_.CategoryTheory _root_.IsLocalRing Stacks.StrictHenselization
 
 universe u v w
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- **On an integral scheme, a stalk maps injectively to the function field**, and so does its
 composite with any ring map out of the function field into a nontrivial ring. -/
-theorem Scheme.injective_stalkSpecializes_comp_of_isIntegral {X : Scheme.{u}} [IsIntegral X]
+theorem Scheme.injective_stalkSpecializes_comp_of_isIntegral {X : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsIntegral X]
     {x y : X} (hx : x = genericPoint X) (h : x ⤳ y) {R : CommRingCat.{u}} [Nontrivial R]
     (g : X.presheaf.stalk x ⟶ R) :
     Function.Injective (X.presheaf.stalkSpecializes h ≫ g).hom := by
@@ -89,10 +91,11 @@ theorem Scheme.injective_stalkSpecializes_comp_of_isIntegral {X : Scheme.{u}} [I
     rw [← X.presheaf.germ_stalkSpecializes hyU h, CommRingCat.hom_comp, RingHom.comp_apply]
     exact hs
   have ha : a = 0 :=
-    germ_injective_of_isIntegral X _ _ (h1.trans (map_zero _).symm)
+    AlgebraicGeometry.germ_injective_of_isIntegral X _ _ (h1.trans (map_zero _).symm)
   rw [ha, map_zero]
 
 namespace Scheme.ZariskiRiemann
+open scoped _root_.AlgebraicGeometry.Scheme
 
 variable {B : Type u} [CommRing B] [IsDomain B]
 
@@ -107,7 +110,7 @@ def closureModel : ProperModel B where
   Y := M.j.image
   f := M.j.imageι ≫ M.f
   j := M.j.toImage
-  fac := by rw [Scheme.Hom.toImage_imageι_assoc, M.fac]
+  fac := by rw [AlgebraicGeometry.Scheme.Hom.toImage_imageι_assoc, M.fac]
 
 /-- The closure of the generic point refines the model, by the closed immersion `Z ⟶ Y`. -/
 def closureRefinement : Refinement M.closureModel M where
@@ -115,11 +118,11 @@ def closureRefinement : Refinement M.closureModel M where
   comm := rfl
   fac := M.j.toImage_imageι
 
-instance isClosedImmersion_closureRefinement_π : IsClosedImmersion M.closureRefinement.π :=
-  inferInstanceAs (IsClosedImmersion M.j.imageι)
+instance isClosedImmersion_closureRefinement_π : AlgebraicGeometry.IsClosedImmersion M.closureRefinement.π :=
+  inferInstanceAs (AlgebraicGeometry.IsClosedImmersion M.j.imageι)
 
 /-- The closure of the generic point is integral. -/
-instance isIntegral_closureModel : IsIntegral M.closureModel.Y :=
+instance isIntegral_closureModel : AlgebraicGeometry.IsIntegral M.closureModel.Y :=
   Scheme.Hom.isIntegral_image M.j
 
 /-- The point `j(η)` is the generic point of its closure. -/
@@ -144,11 +147,11 @@ theorem closureModel_j_eq_genericPoint :
 /-- **On an integral model with generic point `j(η)`, the stalk map at the center is
 injective**: `𝒪_{Y, y} ⟶ V ⊆ K` is the specialization map into the function field `𝒪_{Y, j(η)}`
 followed by the map of fields `𝒪_{Y, j(η)} ⟶ K` induced by `j`. -/
-theorem centerStalkMap_injective_of_isIntegral [IsIntegral M.Y]
+theorem centerStalkMap_injective_of_isIntegral [AlgebraicGeometry.IsIntegral M.Y]
     (hgen : M.j (closedPoint (FractionRing B)) = genericPoint M.Y) :
     Function.Injective (M.centerStalkMap V hV).hom := by
   have hinj := Scheme.injective_stalkSpecializes_comp_of_isIntegral hgen
-    (M.j_specializes_centerPoint V hV) (Scheme.stalkClosedPointTo M.j)
+    (M.j_specializes_centerPoint V hV) (AlgebraicGeometry.Scheme.stalkClosedPointTo M.j)
   rw [← M.centerStalkMap_comp_algebraMap V hV, CommRingCat.hom_comp, RingHom.coe_comp] at hinj
   exact hinj.of_comp
 
@@ -161,10 +164,10 @@ theorem centerStalkMap_closureModel_injective :
 closed immersion `Z ⟶ Y` at the center is surjective. -/
 theorem centerRange_closureModel : M.closureModel.centerRange V hV = M.centerRange V hV := by
   refine le_antisymm ?_ (M.closureRefinement.centerRange_mono hV)
-  have key : ∀ l : Spec (.of V) ⟶ M.Y, l = M.closureModel.center V hV ≫ M.closureRefinement.π →
-      M.closureModel.centerRange V hV ≤ (Scheme.stalkClosedPointTo l).hom.range := by
+  have key : ∀ l : AlgebraicGeometry.Spec (.of V) ⟶ M.Y, l = M.closureModel.center V hV ≫ M.closureRefinement.π →
+      M.closureModel.centerRange V hV ≤ (AlgebraicGeometry.Scheme.stalkClosedPointTo l).hom.range := by
     rintro l rfl
-    rw [Scheme.stalkClosedPointTo_comp]
+    rw [AlgebraicGeometry.Scheme.stalkClosedPointTo_comp]
     rintro _ ⟨s, rfl⟩
     obtain ⟨t, rfl⟩ := M.closureRefinement.π.stalkMap_surjective _ s
     exact ⟨t, rfl⟩
@@ -204,7 +207,7 @@ theorem coe_closureCenterStalkEquiv
 /-- **Integral models with injective stalk maps at the center are cofinal**: every model is
 refined by one, the closure of its generic point, with the same `A_Y`. -/
 theorem exists_refinement_centerStalkMap_injective :
-    ∃ (M' : ProperModel B) (_ : Refinement M' M) (_ : IsIntegral M'.Y),
+    ∃ (M' : ProperModel B) (_ : Refinement M' M) (_ : AlgebraicGeometry.IsIntegral M'.Y),
       M'.j (closedPoint (FractionRing B)) = genericPoint M'.Y ∧
       Function.Injective (M'.centerStalkMap V hV).hom ∧
       M'.centerRange V hV = M.centerRange V hV :=
@@ -215,7 +218,7 @@ theorem exists_refinement_centerStalkMap_injective :
 `AlgebraicGeometry.Scheme.ZariskiRiemann.centerRanges` is the image of an injective stalk map at
 the center of an integral model with generic point `j(η)`. -/
 theorem exists_isIntegral_of_mem_centerRanges (a : centerRanges V hV) :
-    ∃ (M : ProperModel B) (_ : IsIntegral M.Y),
+    ∃ (M : ProperModel B) (_ : AlgebraicGeometry.IsIntegral M.Y),
       M.j (closedPoint (FractionRing B)) = genericPoint M.Y ∧
       Function.Injective (M.centerStalkMap V hV).hom ∧ M.centerRange V hV = a.val := by
   obtain ⟨_, M, rfl⟩ := a
@@ -251,3 +254,4 @@ end Scheme.ZariskiRiemann
 end AlgebraicGeometry
 
 end
+end Stacks

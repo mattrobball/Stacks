@@ -69,9 +69,9 @@ image of `y` has a local homomorphism `𝒪_{T,t} ⟶ 𝒪_{Y,y}` over `S` while
 the residue field below: the local homomorphism would make `𝒪_{Y,y}` dominate `𝒪_{T,t}`, and a
 closed centre has a residue field integral over the residue field below. -/
 theorem exists_finite_contracted_forall_exists_lift
-    {S Y : Scheme.{u}} [IsNoetherian S] [IsIntegral S] [IsNormal S] (hNagata : IsNagataScheme S)
-    (hdim : topologicalKrullDim S ≤ 2) [IsIntegral Y] [IsNormal Y] (q : Y ⟶ S) [IsProper q]
-    (hq : IsBirational q) :
+    {S Y : Scheme.{u}} [AlgebraicGeometry.IsNoetherian S] [AlgebraicGeometry.IsIntegral S] [AlgebraicGeometry.IsNormal S] (hNagata : IsNagataScheme S)
+    (hdim : topologicalKrullDim S ≤ 2) [AlgebraicGeometry.IsIntegral Y] [AlgebraicGeometry.IsNormal Y] (q : Y ⟶ S) [IsProper q]
+    (hq : AlgebraicGeometry.IsBirational q) :
     ∃ F : Set Y, F.Finite ∧
       (∀ y ∈ F, ¬ IsClosed ({y} : Set Y) ∧ IsClosed ({q y} : Set S) ∧
         IsDiscreteValuationRing (Y.presheaf.stalk y) ∧
@@ -80,16 +80,16 @@ theorem exists_finite_contracted_forall_exists_lift
             (q.residueFieldMap y).hom.toAlgebra (Y.residue y u) ∧
           ∃ a b : S.presheaf.stalk (q y), (q.stalkMap y).hom b ≠ 0 ∧
             (q.stalkMap y).hom a = u * (q.stalkMap y).hom b) ∧
-      ∀ (T : Scheme.{u}) [IsNormal T] (l : T ⟶ S) [IsProper l], IsBirational l →
+      ∀ (T : Scheme.{u}) [AlgebraicGeometry.IsNormal T] (l : T ⟶ S) [IsProper l], AlgebraicGeometry.IsBirational l →
         (∀ y ∈ F, ∀ (t : T) (ψ : T.presheaf.stalk t ⟶ Y.presheaf.stalk y) (ht : l t = q y),
           IsLocalHom ψ.hom →
           l.stalkMap t ≫ ψ = (S.presheaf.stalkCongr (.of_eq ht)).hom ≫ q.stalkMap y →
           (l.residueFieldMap t).hom.IsIntegral → False) →
         ∃ g : T ⟶ Y, g ≫ q = l := by
   classical
-  have : IsNoetherian Y := isNoetherian_of_isProper_over_noetherian q
-  have : IsReduced Y := isReduced_of_isReduced_stalk Y
-  have hlocS : ∀ s : S, ∃ U : S.Opens, s ∈ U ∧ IsIntegral U.toScheme := fun s =>
+  have : AlgebraicGeometry.IsNoetherian Y := isNoetherian_of_isProper_over_noetherian q
+  have : AlgebraicGeometry.IsReduced Y := isReduced_of_isReduced_stalk Y
+  have hlocS : ∀ s : S, ∃ U : S.Opens, s ∈ U ∧ AlgebraicGeometry.IsIntegral U.toScheme := fun s =>
     have : Nonempty (⊤ : S.Opens) := ⟨⟨s, trivial⟩⟩
     ⟨⊤, trivial, isIntegral_of_isOpenImmersion (⊤ : S.Opens).ι⟩
   have hdimY : topologicalKrullDim Y ≤ 2 :=
@@ -103,17 +103,17 @@ theorem exists_finite_contracted_forall_exists_lift
   · obtain ⟨u, hu⟩ := exists_transcendental_residue_of_nonclosed q y hy.1 hy.2
     exact ⟨u, hu, exists_stalk_numerator_denominator_of_birational q hq y u⟩
   intro T _ l _ hl hT
-  have : IsNoetherian T := isNoetherian_of_isProper_over_noetherian l
-  have : IsReduced T := isReduced_of_isReduced_stalk T
+  have : AlgebraicGeometry.IsNoetherian T := isNoetherian_of_isProper_over_noetherian l
+  have : AlgebraicGeometry.IsReduced T := isReduced_of_isReduced_stalk T
   have hdimT : topologicalKrullDim T ≤ 2 :=
     (topologicalKrullDim_le_of_birational_of_locally_integral l hl hlocS).trans hdim
   obtain ⟨W, p, q', h, hW, hp, hq'p, hfin, hpb, hq'b⟩ :=
     exists_common_normal_modification hNagata hdim l q hl hq
-  have : IsNormal W := hW
+  have : AlgebraicGeometry.IsNormal W := hW
   have : IsProper p := hp
   have : IsProper q' := hq'p
-  have : IsNoetherian W := isNoetherian_of_isProper_over_noetherian p
-  have : IsReduced W := isReduced_of_isReduced_stalk W
+  have : AlgebraicGeometry.IsNoetherian W := isNoetherian_of_isProper_over_noetherian p
+  have : AlgebraicGeometry.IsReduced W := isReduced_of_isReduced_stalk W
   have : IsFinite (Limits.pullback.lift p q' h) := hfin
   have := isFinite_pullback_lift_symm p q' h
   have : IsIso p := by

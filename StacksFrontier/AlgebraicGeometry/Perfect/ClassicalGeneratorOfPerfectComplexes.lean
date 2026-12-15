@@ -58,8 +58,8 @@ where those direct sums do not exist.
 -- global instances (see `StacksFrontier.Homology.DerivedCategory.LocallySmall`):
 -- `D(R)` for sheaves of modules on a small site.
 -- `D(𝒪_X)` for a scheme.
-attribute [local instance] SheafOfModules.hasDerivedCategory
-attribute [local instance] AlgebraicGeometry.Scheme.Modules.hasDerivedCategory
+attribute [local instance] Stacks.SheafOfModules.hasDerivedCategory
+attribute [local instance] Stacks.AlgebraicGeometry.Scheme.Modules.hasDerivedCategory
 
 @[expose] public noncomputable section
 
@@ -81,20 +81,20 @@ generator of `D`, and let `P` be a property of objects of `D` which is closed un
 sums, satisfies the two-out-of-three property for distinguished triangles, is closed under direct
 summands, holds on every shift of `E`, and holds only on compact objects. Then `P` is exactly the
 triangulated envelope `⟨E⟩` of `E`. -/
-theorem triangEnvelope_eq_of_le_isCompactObject_of_isWeakTriangulatedGenerator
-    (E : D) [IsCompactObject.{v} E] (P : ObjectProperty D)
+theorem _root_.Stacks.CategoryTheory.ObjectProperty.triangEnvelope_eq_of_le_isCompactObject_of_isWeakTriangulatedGenerator
+    (E : D) [Stacks.CategoryTheory.IsCompactObject.{v} E] (P : ObjectProperty D)
     (hsum : ∀ K L : D, P K → P L → P (K ⊞ L))
     (hext₁ : ∀ T ∈ distTriang D, P T.obj₂ → P T.obj₃ → P T.obj₁)
     (hext₂ : ∀ T ∈ distTriang D, P T.obj₁ → P T.obj₃ → P T.obj₂)
     (hext₃ : ∀ T ∈ distTriang D, P T.obj₁ → P T.obj₂ → P T.obj₃)
     (hsummand : ∀ K L : D, P (K ⊞ L) → P K ∧ P L)
     (hshift : ∀ n : ℤ, P ((CategoryTheory.shiftFunctor D n).obj E))
-    (hcompact : P ≤ IsCompactObject.{v, _, _} (C := D))
-    (hgen : (ObjectProperty.singleton E).IsWeakTriangulatedGenerator) :
+    (hcompact : P ≤ Stacks.CategoryTheory.IsCompactObject.{v, _, _} (C := D))
+    (hgen : (Stacks.CategoryTheory.ObjectProperty.IsWeakTriangulatedGenerator (ObjectProperty.singleton E))) :
     (ObjectProperty.singleton E).triangEnvelope = P := by
-  refine le_antisymm (triangEnvelope_singleton_le_of_sums_of_extensions_of_summands E P hsum
+  refine le_antisymm (Stacks.CategoryTheory.ObjectProperty.triangEnvelope_singleton_le_of_sums_of_extensions_of_summands E P hsum
     hext₁ hext₂ hext₃ hsummand hshift) ?_
-  rw [((isWeakTriangulatedGenerator_iff_triangEnvelope_eq_isCompactObject_and_isCompactlyGenerated
+  rw [((Stacks.CategoryTheory.ObjectProperty.isWeakTriangulatedGenerator_iff_triangEnvelope_eq_isCompactObject_and_isCompactlyGenerated
     E).1 hgen).1]
   exact hcompact
 
@@ -207,15 +207,15 @@ instance isTriangulated_perfectObjects : (perfectObjects X).IsTriangulated where
 
 /-- **`D_perf(𝒪_X)` is saturated in `D_QCoh(𝒪_X)`** ([Stacks, Tag 05RB]): a direct summand of a
 perfect object is perfect. -/
-instance isSaturated_perfectObjects : (perfectObjects X).IsSaturated :=
-  ObjectProperty.IsSaturated.of_isStableUnderRetracts _
+instance isSaturated_perfectObjects : (CategoryTheory.ObjectProperty.IsSaturated (perfectObjects X)) :=
+  CategoryTheory.ObjectProperty.IsSaturated.of_isStableUnderRetracts _
 
 /-- **`D_perf(𝒪_X)` is a thick subcategory of `D_QCoh(𝒪_X)`**: strictly full, triangulated and
 saturated. -/
 theorem isClosedUnderIsomorphisms_isTriangulated_and_isSaturated_perfectObjects
     (X : Scheme.{u}) :
     (perfectObjects X).IsClosedUnderIsomorphisms ∧ (perfectObjects X).IsTriangulated ∧
-      (perfectObjects X).IsSaturated :=
+      (CategoryTheory.ObjectProperty.IsSaturated (perfectObjects X)) :=
   ⟨inferInstance, inferInstance, inferInstance⟩
 
 /-- **Every object built from a perfect `G` is perfect**, i.e. `⟨G⟩ ≤ D_perf(𝒪_X)`. No hypothesis
@@ -223,7 +223,7 @@ on `X` is needed. -/
 theorem triangEnvelope_singleton_le_perfectObjects
     (G : Stacks.Duality.quasiCoherentDerivedCategory X) (hG : perfectObjects X G) :
     (ObjectProperty.singleton G).triangEnvelope ≤ perfectObjects X :=
-  ObjectProperty.triangEnvelope_singleton_le_of_sums_of_extensions_of_summands G
+  CategoryTheory.ObjectProperty.triangEnvelope_singleton_le_of_sums_of_extensions_of_summands G
     (perfectObjects X) perfectObjects_biprod
     (fun T hT => perfectObjects_obj₁_of_distinguished T hT)
     (fun T hT => perfectObjects_obj₂_of_distinguished T hT)
@@ -235,11 +235,11 @@ theorem triangEnvelope_singleton_le_perfectObjects
 private theorem triangEnvelope_singleton_eq_isCompactObject [CompactSpace X] [QuasiSeparatedSpace X]
     (G : Stacks.Duality.quasiCoherentDerivedCategory X)
     (hG : Stacks.Cohomology.PerfectComplexes.IsPerfect (X := X.toRingedSpace) G.obj)
-    (hgen : (ObjectProperty.singleton G).IsWeakTriangulatedGenerator) :
+    (hgen : (CategoryTheory.ObjectProperty.IsWeakTriangulatedGenerator (ObjectProperty.singleton G))) :
     (ObjectProperty.singleton G).triangEnvelope =
-      IsCompactObject.{u, _, _} (C := Stacks.Duality.quasiCoherentDerivedCategory X) :=
-  have : IsCompactObject.{u} G := Stacks.Duality.QcqsPerfect.isCompactObject_of_isPerfect X G hG
-  ((isWeakTriangulatedGenerator_iff_triangEnvelope_eq_isCompactObject_and_isCompactlyGenerated
+      CategoryTheory.IsCompactObject.{u, _, _} (C := Stacks.Duality.quasiCoherentDerivedCategory X) :=
+  have : CategoryTheory.IsCompactObject.{u} G := Stacks.Duality.QcqsPerfect.isCompactObject_of_isPerfect X G hG
+  ((CategoryTheory.ObjectProperty.isWeakTriangulatedGenerator_iff_triangEnvelope_eq_isCompactObject_and_isCompactlyGenerated
       G).1 hgen).1
 
 /-- **Stacks 0GEF**. Let `X` be a quasi-compact and quasi-separated scheme and let `G` be a perfect
@@ -254,7 +254,7 @@ theorem triangEnvelope_eq_perfectObjects_of_isWeakTriangulatedGenerator
     (X : Scheme.{u}) [CompactSpace X] [QuasiSeparatedSpace X]
     (G : Stacks.Duality.quasiCoherentDerivedCategory X)
     (hG : Stacks.Cohomology.PerfectComplexes.IsPerfect (X := X.toRingedSpace) G.obj)
-    (hgen : (ObjectProperty.singleton G).IsWeakTriangulatedGenerator) :
+    (hgen : (CategoryTheory.ObjectProperty.IsWeakTriangulatedGenerator (ObjectProperty.singleton G))) :
     (ObjectProperty.singleton G).triangEnvelope = perfectObjects X :=
   le_antisymm (triangEnvelope_singleton_le_perfectObjects G hG)
     ((triangEnvelope_singleton_eq_isCompactObject G hG hgen) ▸ fun _ hK =>
@@ -267,8 +267,8 @@ theorem isCompactObject_eq_perfectObjects_of_isWeakTriangulatedGenerator
     (X : Scheme.{u}) [CompactSpace X] [QuasiSeparatedSpace X]
     (G : Stacks.Duality.quasiCoherentDerivedCategory X)
     (hG : Stacks.Cohomology.PerfectComplexes.IsPerfect (X := X.toRingedSpace) G.obj)
-    (hgen : (ObjectProperty.singleton G).IsWeakTriangulatedGenerator) :
-    (IsCompactObject.{u, _, _} (C := Stacks.Duality.quasiCoherentDerivedCategory X)) =
+    (hgen : (CategoryTheory.ObjectProperty.IsWeakTriangulatedGenerator (ObjectProperty.singleton G))) :
+    (CategoryTheory.IsCompactObject.{u, _, _} (C := Stacks.Duality.quasiCoherentDerivedCategory X)) =
       perfectObjects X :=
   (triangEnvelope_singleton_eq_isCompactObject G hG hgen).symm.trans
     (triangEnvelope_eq_perfectObjects_of_isWeakTriangulatedGenerator X G hG hgen)

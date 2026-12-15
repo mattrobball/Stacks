@@ -38,7 +38,9 @@ indexed by the module length.
 
 noncomputable section
 
+namespace Stacks
 namespace DualNumber
+open scoped _root_.DualNumber
 
 open Module.FiniteLength
 
@@ -96,3 +98,4 @@ theorem span_symbol_dualGenerator_eq_top (k : Type u) [Field k] :
     (dualGenerator k) (dualGeneratorEntries_span_eq_top k)
 
 end DualNumber
+end Stacks

@@ -56,9 +56,10 @@ off at an arbitrary package, which is the shape in which the statement is used.
 * [Stacks Project, Tag 01PC](https://stacks.math.columbia.edu/tag/01PC)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory AlgebraicGeometry Opposite
+open _root_.CategoryTheory _root_.AlgebraicGeometry Opposite
 
 universe u
 
@@ -175,3 +176,4 @@ theorem internalHomTildeIsoIso_inv_app_toOpen (R : CommRingCat.{u}) (M N : Modul
 end AlgebraicGeometry
 
 end
+end Stacks

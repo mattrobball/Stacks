@@ -24,11 +24,13 @@ the base change map.
 * [Stacks Project, Tag 07A7](https://stacks.math.columbia.edu/tag/07A7)
 -/
 
+namespace Stacks
 attribute [local instance 10000] AlgebraicGeometry.Space.modules_abelian
 
 @[expose] public noncomputable section
 
 namespace CategoryTheory.Functor
+open scoped _root_.CategoryTheory _root_.CategoryTheory.Functor
 
 /-- **Pulling back and composing with a counit is bijective when the base change map is
 invertible.**  For an adjunction `Lf' ⊣ Rf'`, morphisms `σ : Lf'(Lq N) ⟶ Lp(Lf N)` and
@@ -39,12 +41,12 @@ theorem bijective_comp_counit_of_isIso {CY CY' CX CX' : Type*} [Category* CY] [C
     (adj : Lf' ⊣ Rf') {Lf : CY ⥤ CX} {Lp : CX ⥤ CX'} {O N : CY} {R : CX} {M' : CX'}
     (ι : M' ≅ Lf'.obj (Lq.obj O)) (σ : Lf'.obj (Lq.obj N) ⟶ Lp.obj (Lf.obj N))
     (ε : Lf.obj N ⟶ R) (bc : Lq.obj N ⟶ Rf'.obj (Lp.obj R))
-    (hbc : (adj.homEquiv _ _).symm bc = σ ≫ Lp.map ε) (hiso : IsIso bc) :
+    (hbc : (adj.homEquiv _ _).symm bc = σ ≫ Lp.map ε) (hiso : CategoryTheory.IsIso bc) :
     Function.Bijective (fun β : Lq.obj O ⟶ Lq.obj N => ι.hom ≫ Lf'.map β ≫ σ ≫ Lp.map ε) := by
   have e : (fun β : Lq.obj O ⟶ Lq.obj N => ι.hom ≫ Lf'.map β ≫ σ ≫ Lp.map ε) =
       (fun γ => ι.hom ≫ γ) ∘ (adj.homEquiv _ _).symm ∘ (fun β => β ≫ bc) := by
     funext β
-    simp only [Function.comp_apply, Adjunction.homEquiv_naturality_left_symm, hbc]
+    simp only [Function.comp_apply, CategoryTheory.Adjunction.homEquiv_naturality_left_symm, hbc]
   rw [e]
   exact (bijective_iso_hom_comp ι _).comp
     ((Equiv.bijective _).comp (bijective_comp_isIso (hi := hiso) _ _))
@@ -56,24 +58,25 @@ theorem homEquiv_symm_eq_of_square {CY CY' CX CX' : Type*} [Category* CY] [Categ
     [Category* CX] [Category* CX'] {Lq : CY ⥤ CY'} {Lf' : CY' ⥤ CX'} {Rf' : CX' ⥤ CY'}
     (adj : Lf' ⊣ Rf') {Lf : CY ⥤ CX} {Lp : CX ⥤ CX'} {K₁ K₂ : CY ⥤ CX'}
     (c₁ : Lq ⋙ Lf' ≅ K₁) (c₂ : Lf ⋙ Lp ≅ K₂) (h : K₂ = K₁) (sq : Lf ⋙ Lp ≅ K₁)
-    (hsq : sq = c₂ ≪≫ eqToIso h) {N : CY} {R : CX}
+    (hsq : sq = c₂ ≪≫ CategoryTheory.eqToIso h) {N : CY} {R : CX}
     (ε : Lf.obj N ⟶ R) (bc : Lq.obj N ⟶ Rf'.obj (Lp.obj R))
     (hbc : (adj.homEquiv _ _).symm bc = c₁.hom.app N ≫ sq.inv.app N ≫ Lp.map ε) :
     (adj.homEquiv _ _).symm bc =
-      (eqToIso h ≪≫ c₁.symm).inv.app N ≫ c₂.symm.hom.app N ≫ Lp.map ε := by
+      (CategoryTheory.eqToIso h ≪≫ c₁.symm).inv.app N ≫ c₂.symm.hom.app N ≫ Lp.map ε := by
   subst hsq
   rw [hbc]
-  simp only [Iso.trans_inv, Iso.symm_inv, Iso.symm_hom, NatTrans.comp_app, Category.assoc]
+  simp only [CategoryTheory.Iso.trans_inv, CategoryTheory.Iso.symm_inv, CategoryTheory.Iso.symm_hom, CategoryTheory.NatTrans.comp_app, CategoryTheory.Category.assoc]
 
 end CategoryTheory.Functor
 
-open CategoryTheory CategoryTheory.Limits
+open CategoryTheory _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-- `Rf_*` for a morphism of algebraic spaces, the derived direct image of the morphism of small
 étale ringed topoi, typed on `AlgebraicGeometry.Space.derivedModules`. -/
@@ -197,3 +200,4 @@ theorem bijective_pullBaseChangeRelHom (hc : SmallEtaleDerivedPullbackDataCompIs
 end AlgebraicGeometry.Space
 
 end
+end Stacks

@@ -104,7 +104,7 @@ site.
 @[expose] public noncomputable section
 
 open CategoryTheory Limits AlgebraicGeometry MonoidalCategory CategoryTheory.Sheaf
-open AlgebraicGeometry.SheafOfModules Stacks.Sheaves.RingedToposModules
+open _root_.Stacks.AlgebraicGeometry.SheafOfModules Stacks.Sheaves.RingedToposModules
 
 universe w v u
 
@@ -122,13 +122,13 @@ variable {A B D E : Sheaf J (Type w)}
 product of three sheaves of types. This is the three-variable form of
 `CategoryTheory.Sheaf.binaryOpHom`, and is built from it by reading the ternary operation as a
 binary one on `A ⨯ B` and `D`. -/
-noncomputable def ternaryOpHom
+noncomputable def _root_.Stacks.CategoryTheory.Sheaf.ternaryOpHom
     (op : ∀ X : Cᵒᵖ, A.obj.obj X → B.obj.obj X → D.obj.obj X → E.obj.obj X)
     (hop : ∀ {X Y : Cᵒᵖ} (g : X ⟶ Y) (a : A.obj.obj X) (b : B.obj.obj X) (d : D.obj.obj X),
       E.obj.map g (op X a b d) =
         op Y (A.obj.map g a) (B.obj.map g b) (D.obj.map g d)) :
     (A ⨯ B) ⨯ D ⟶ E :=
-  binaryOpHom (A := A ⨯ B) (B := D) (E := E)
+  Stacks.CategoryTheory.Sheaf.binaryOpHom (A := A ⨯ B) (B := D) (E := E)
     (fun X s d ↦ op X ((Limits.prod.fst : A ⨯ B ⟶ A).hom.app X s)
       ((Limits.prod.snd : A ⨯ B ⟶ B).hom.app X s) d)
     (fun {_ _} g s d ↦ by
@@ -137,16 +137,16 @@ noncomputable def ternaryOpHom
 /-- On sections over `X`, the morphism `ternaryOpHom op hop` sends `((a, b), d)` to
 `op X a b d`. -/
 @[simp]
-lemma sectionsFunctor_map_ternaryOpHom (op) (hop) (X : Cᵒᵖ)
-    (a : (sectionsFunctor J X).obj A) (b : (sectionsFunctor J X).obj B)
-    (d : (sectionsFunctor J X).obj D) :
-    (sectionsFunctor J X).map (ternaryOpHom (A := A) (B := B) (D := D) (E := E) op hop)
-      (prodObjMk (prodObjMk a b) d) = op X a b d := by
-  have h₁ : (Limits.prod.fst : A ⨯ B ⟶ A).hom.app X (prodObjMk a b) = a :=
-    map_fst_prodObjMk (P := sectionsFunctor J X) a b
-  have h₂ : (Limits.prod.snd : A ⨯ B ⟶ B).hom.app X (prodObjMk a b) = b :=
-    map_snd_prodObjMk (P := sectionsFunctor J X) a b
-  rw [ternaryOpHom, sectionsFunctor_map_binaryOpHom, h₁, h₂]
+lemma _root_.Stacks.CategoryTheory.Sheaf.sectionsFunctor_map_ternaryOpHom (op) (hop) (X : Cᵒᵖ)
+    (a : (Stacks.CategoryTheory.Sheaf.sectionsFunctor J X).obj A) (b : (Stacks.CategoryTheory.Sheaf.sectionsFunctor J X).obj B)
+    (d : (Stacks.CategoryTheory.Sheaf.sectionsFunctor J X).obj D) :
+    (Stacks.CategoryTheory.Sheaf.sectionsFunctor J X).map (Stacks.CategoryTheory.Sheaf.ternaryOpHom (A := A) (B := B) (D := D) (E := E) op hop)
+      (Stacks.CategoryTheory.Functor.prodObjMk (Stacks.CategoryTheory.Functor.prodObjMk a b) d) = op X a b d := by
+  have h₁ : (Limits.prod.fst : A ⨯ B ⟶ A).hom.app X (Stacks.CategoryTheory.Functor.prodObjMk a b) = a :=
+    Stacks.CategoryTheory.Functor.map_fst_prodObjMk (P := Stacks.CategoryTheory.Sheaf.sectionsFunctor J X) a b
+  have h₂ : (Limits.prod.snd : A ⨯ B ⟶ B).hom.app X (Stacks.CategoryTheory.Functor.prodObjMk a b) = b :=
+    Stacks.CategoryTheory.Functor.map_snd_prodObjMk (P := Stacks.CategoryTheory.Sheaf.sectionsFunctor J X) a b
+  rw [Stacks.CategoryTheory.Sheaf.ternaryOpHom, Stacks.CategoryTheory.Sheaf.sectionsFunctor_map_binaryOpHom, h₁, h₂]
 
 end TernaryOperations
 
@@ -241,10 +241,10 @@ variable {C : Type u} [Category.{v} C] {J : GrothendieckTopology C}
 tensor product of the underlying presheaves of modules: pair three sections and take their
 iterated tensor. -/
 def pairingOfTensorHom₃ (t : (A.val ⊗ B.val) ⊗ D.val ⟶ N.val) :
-    (moduleSheaf (commRingSheaf J O hO) A ⨯ moduleSheaf (commRingSheaf J O hO) B) ⨯
-        moduleSheaf (commRingSheaf J O hO) D ⟶
-      moduleSheaf (commRingSheaf J O hO) N :=
-  ternaryOpHom (fun U (a : A.val.obj U) (b : B.val.obj U) (c : D.val.obj U) ↦
+    (CategoryTheory.Sheaf.moduleSheaf (commRingSheaf J O hO) A ⨯ CategoryTheory.Sheaf.moduleSheaf (commRingSheaf J O hO) B) ⨯
+        CategoryTheory.Sheaf.moduleSheaf (commRingSheaf J O hO) D ⟶
+      CategoryTheory.Sheaf.moduleSheaf (commRingSheaf J O hO) N :=
+  CategoryTheory.Sheaf.ternaryOpHom (fun U (a : A.val.obj U) (b : B.val.obj U) (c : D.val.obj U) ↦
       t.app U ((a ⊗ₜ[(O ⋙ forget₂ CommRingCat.{w} RingCat.{w}).obj U] b) ⊗ₜ c))
     (fun {U _} g a b c ↦ (PresheafOfModules.naturality_apply t g
       ((a ⊗ₜ[(O ⋙ forget₂ CommRingCat.{w} RingCat.{w}).obj U] b) ⊗ₜ c)).symm)
@@ -257,11 +257,11 @@ lemma pairingApp₃_pairingOfTensorHom₃ (t : (A.val ⊗ B.val) ⊗ D.val ⟶ N
     (a : A.val.obj U) (b : B.val.obj U) (c : D.val.obj U) :
     pairingApp₃ (commRingSheaf J O hO) (pairingOfTensorHom₃ t) U a b c =
       t.app U ((a ⊗ₜ[(O ⋙ forget₂ CommRingCat.{w} RingCat.{w}).obj U] b) ⊗ₜ c) :=
-  sectionsFunctor_map_ternaryOpHom
-    (A := moduleSheaf (commRingSheaf J O hO) A)
-    (B := moduleSheaf (commRingSheaf J O hO) B)
-    (D := moduleSheaf (commRingSheaf J O hO) D)
-    (E := moduleSheaf (commRingSheaf J O hO) N) _ _ U a b c
+  CategoryTheory.Sheaf.sectionsFunctor_map_ternaryOpHom
+    (A := CategoryTheory.Sheaf.moduleSheaf (commRingSheaf J O hO) A)
+    (B := CategoryTheory.Sheaf.moduleSheaf (commRingSheaf J O hO) B)
+    (D := CategoryTheory.Sheaf.moduleSheaf (commRingSheaf J O hO) D)
+    (E := CategoryTheory.Sheaf.moduleSheaf (commRingSheaf J O hO) N) _ _ U a b c
 
 /-- The triple pairing determined by a morphism out of the double objectwise tensor product is
 trilinear. -/
@@ -292,8 +292,8 @@ lemma isTrilinearPairing_pairingOfTensorHom₃ (t : (A.val ⊗ B.val) ⊗ D.val 
 /-- The morphism out of the double objectwise tensor product of the underlying presheaves of
 modules determined by a trilinear pairing of local sections. -/
 def tensorHomOfPairing₃
-    {p : (moduleSheaf (commRingSheaf J O hO) A ⨯ moduleSheaf (commRingSheaf J O hO) B) ⨯
-      moduleSheaf (commRingSheaf J O hO) D ⟶ moduleSheaf (commRingSheaf J O hO) N}
+    {p : (CategoryTheory.Sheaf.moduleSheaf (commRingSheaf J O hO) A ⨯ CategoryTheory.Sheaf.moduleSheaf (commRingSheaf J O hO) B) ⨯
+      CategoryTheory.Sheaf.moduleSheaf (commRingSheaf J O hO) D ⟶ CategoryTheory.Sheaf.moduleSheaf (commRingSheaf J O hO) N}
     (hp : IsTrilinearPairing (commRingSheaf J O hO) p) :
     (A.val ⊗ B.val) ⊗ D.val ⟶ N.val where
   app U := ModuleCat.ofHom
@@ -309,8 +309,8 @@ def tensorHomOfPairing₃
 of `p` at the local sections `a`, `b`, `c`. -/
 @[simp]
 lemma tensorHomOfPairing₃_app_tmul_tmul
-    {p : (moduleSheaf (commRingSheaf J O hO) A ⨯ moduleSheaf (commRingSheaf J O hO) B) ⨯
-      moduleSheaf (commRingSheaf J O hO) D ⟶ moduleSheaf (commRingSheaf J O hO) N}
+    {p : (CategoryTheory.Sheaf.moduleSheaf (commRingSheaf J O hO) A ⨯ CategoryTheory.Sheaf.moduleSheaf (commRingSheaf J O hO) B) ⨯
+      CategoryTheory.Sheaf.moduleSheaf (commRingSheaf J O hO) D ⟶ CategoryTheory.Sheaf.moduleSheaf (commRingSheaf J O hO) N}
     (hp : IsTrilinearPairing (commRingSheaf J O hO) p) (U : Cᵒᵖ)
     (a : A.val.obj U) (b : B.val.obj U) (c : D.val.obj U) :
     (tensorHomOfPairing₃ hp).app U
@@ -321,8 +321,8 @@ lemma tensorHomOfPairing₃_app_tmul_tmul
 the underlying sheaves of sets of `A`, `B` and `D` with values in `N` are the same thing as
 morphisms of presheaves of modules out of `(A ⊗ B) ⊗ D`. -/
 def trilinearEquivPresheafTensorHom :
-    { p : (moduleSheaf (commRingSheaf J O hO) A ⨯ moduleSheaf (commRingSheaf J O hO) B) ⨯
-        moduleSheaf (commRingSheaf J O hO) D ⟶ moduleSheaf (commRingSheaf J O hO) N //
+    { p : (CategoryTheory.Sheaf.moduleSheaf (commRingSheaf J O hO) A ⨯ CategoryTheory.Sheaf.moduleSheaf (commRingSheaf J O hO) B) ⨯
+        CategoryTheory.Sheaf.moduleSheaf (commRingSheaf J O hO) D ⟶ CategoryTheory.Sheaf.moduleSheaf (commRingSheaf J O hO) N //
       IsTrilinearPairing (commRingSheaf J O hO) p } ≃ ((A.val ⊗ B.val) ⊗ D.val ⟶ N.val) where
   toFun p := tensorHomOfPairing₃ p.property
   invFun t := ⟨pairingOfTensorHom₃ t, isTrilinearPairing_pairingOfTensorHom₃ t⟩
@@ -406,8 +406,8 @@ morphisms of sheaves of modules out of `(F ⊗_A G) ⊗_A H`. This is the three-
 `Stacks.SheafOfModules.bilinearEquivTensorSheafHom`, stated for a sheaf of rings on an arbitrary
 site and three arbitrary sheaves of modules over it. -/
 def trilinearEquivTensorSheafHom :
-    { p : (moduleSheaf (commRingSheaf J A hA) F ⨯ moduleSheaf (commRingSheaf J A hA) G) ⨯
-        moduleSheaf (commRingSheaf J A hA) H ⟶ moduleSheaf (commRingSheaf J A hA) N //
+    { p : (CategoryTheory.Sheaf.moduleSheaf (commRingSheaf J A hA) F ⨯ CategoryTheory.Sheaf.moduleSheaf (commRingSheaf J A hA) G) ⨯
+        CategoryTheory.Sheaf.moduleSheaf (commRingSheaf J A hA) H ⟶ CategoryTheory.Sheaf.moduleSheaf (commRingSheaf J A hA) N //
       IsTrilinearPairing (commRingSheaf J A hA) p } ≃
         ((((Stacks.SheafOfModules.Tensor.sheafTensor
             ⟨A, Presheaf.isSheaf_of_isSheaf_comp _ (A) (forget₂ CommRingCat RingCat) (hA)⟩).obj

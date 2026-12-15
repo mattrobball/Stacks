@@ -33,11 +33,13 @@ which for sheaves of sets is injectivity on sections over every object of the si
 * [Stacks Project, Tag 0AQB](https://stacks.math.columbia.edu/tag/0AQB)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 namespace AlgebraicGeometry.FormalSpace
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
@@ -47,7 +49,7 @@ algebraic spaces: a family of maps into it whose sources are affine formal algeb
 each of which is representable by algebraic spaces and étale, and whose induced map from the
 coproduct is a surjection of sheaves. -/
 @[stacks 0AIM]
-abbrev IsFormalAlgebraicSpace (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+abbrev IsFormalAlgebraicSpace (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     (X : FppfSheaf B S hS) : Prop :=
   letI : HasColimitsOfSize.{u + 1, u + 1} (FppfSheaf B S hS) := Sheaf.instHasColimitsOfSize
   SatisfiesSetTheoreticCondition B S hS X ∧
@@ -69,3 +71,4 @@ add_to_sga "4 II 3.2" CategoryTheory.Mono
 add_to_ega "IV 8.11.5.1" CategoryTheory.Mono
 
 end
+end Stacks

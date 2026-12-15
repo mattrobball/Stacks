@@ -68,9 +68,10 @@ element.
 * [Stacks Project, Tag 0AWS](https://stacks.math.columbia.edu/tag/0AWS)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 attribute [local instance] HasDerivedCategory.standard
 
@@ -150,7 +151,7 @@ theorem exists_homology_concentrated_of_isMaximalCohenMacaulay_self
     (K⟦-m⟧) hm).out 1 2).mp hlift
   have htransfer : ∀ i : ℤ,
       ¬ IsZero ((DerivedCategory.homologyFunctor (ModuleCat.{max u v} A) i).obj K) →
-      Nontrivial (DerivedCategory.Ext
+      Nontrivial (CategoryTheory.DerivedCategory.Ext
         ((DerivedCategory.singleFunctor (ModuleCat.{max u v} A) 0).obj
           (ModuleCat.of A (ULift.{v} A))) (K⟦-m⟧) (m + i)) := by
     intro i hi
@@ -349,3 +350,4 @@ theorem isOpen_and_dense_setOf_isCohenMacaulayLocalRingPropForm
 end Dualizing
 
 end
+end Stacks

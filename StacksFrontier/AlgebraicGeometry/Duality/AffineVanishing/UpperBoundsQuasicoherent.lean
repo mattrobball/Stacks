@@ -19,9 +19,10 @@ public import StacksCore.Tactic.StacksAttribute
 Results complementing `StacksFrontier.AlgebraicGeometry.Duality.AffineVanishing.UpperBounds`.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Pretriangulated
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.Pretriangulated
 
 universe u
 
@@ -30,14 +31,16 @@ namespace CategoryTheory.Pretriangulated
 end CategoryTheory.Pretriangulated
 
 namespace Stacks.DerivedLimit
+open scoped _root_.Stacks.DerivedLimit
 
 variable {A : Type*} [Category A] [Abelian A] [HasDerivedCategory A]
 
-variable (E : DerivedCategory A) [HasProduct fun n : ℕ ↦ (truncGETower A E).obj ⟨n⟩]
+variable (E : DerivedCategory A) [HasProduct fun n : ℕ ↦ (DerivedLimit.truncGETower A E).obj ⟨n⟩]
 
 end Stacks.DerivedLimit
 
 namespace Stacks.SmallDerivedCategory
+open scoped _root_.Stacks.SmallDerivedCategory
 
 /-! ### The canonical truncations and an object property -/
 
@@ -91,8 +94,9 @@ end Stacks.SmallDerivedCategory
 /-! ### Stacks 08D4 for a scheme -/
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
-open Stacks.DerivedLimit Stacks.SmallDerivedCategory
+open _root_.Stacks.DerivedLimit _root_.Stacks.SmallDerivedCategory
 
 attribute [local instance] HasDerivedCategory.standard
 
@@ -107,7 +111,7 @@ theorem containsZero_isQuasicoherent_of_sheaf {T : TopCat.{u}}
 
 section Bounds
 
-variable (X : Scheme.{u}) {B : Type*} [Category B] [Abelian B] [HasDerivedCategory B]
+variable (X : AlgebraicGeometry.Scheme.{u}) {B : Type*} [Category B] [Abelian B] [HasDerivedCategory B]
   [HasProductsOfShape ℕ B] [HasExactLimitsOfShape (Discrete ℕ) B]
   (F : SheafOfModules.{u} X.ringCatSheaf ⥤ B) [F.Additive]
   [PreservesLimitsOfShape (Discrete ℕ) F]
@@ -122,3 +126,4 @@ end Bounds
 end AlgebraicGeometry
 
 end
+end Stacks

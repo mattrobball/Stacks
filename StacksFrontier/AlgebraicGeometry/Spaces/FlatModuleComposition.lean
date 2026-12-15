@@ -67,15 +67,17 @@ of `F`, which is not part of the formal statements.
 * [Stacks Project, Tag 039V](https://stacks.math.columbia.edu/tag/039V)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u m
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- Faithful flatness of the geometric stalk `F_{x̄}` of an `𝒪_X`-module over the étale local
 ring `𝒪_{Y, ȳ}` of the target at the image geometric point `ȳ = f ∘ x̄`, the scalars being
@@ -206,3 +208,4 @@ theorem isFlatAt_of_nontrivial_fibre_of_isFlatOverAtGeometricPoint
 end AlgebraicGeometry.Space
 
 end
+end Stacks

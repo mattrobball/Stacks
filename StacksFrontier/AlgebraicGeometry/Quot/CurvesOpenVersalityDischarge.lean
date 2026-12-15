@@ -42,19 +42,21 @@ Stacks 0D3X, and Stacks 0D59 is to be registered on their instances at the prove
 * [Stacks Project, Tag 07XQ](https://stacks.math.columbia.edu/tag/07XQ)
 -/
 
+namespace Stacks
 @[expose] public section
 
 attribute [local implicit_reducible] AlgebraicGeometry.curvesProjectionOver
 
-open CategoryTheory Deformation.Artin
+open _root_.CategoryTheory Deformation.Artin
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- `Spec ℤ`, in the form `AlgebraicGeometry.integerBase` the stack of curves is defined over, is a
 Noetherian scheme. -/
-theorem isNoetherian_integerBase : IsNoetherian integerBase.{u} :=
+theorem isNoetherian_integerBase : AlgebraicGeometry.IsNoetherian integerBase.{u} :=
   have : IsNoetherianRing (ULift.{u} ℤ) :=
     isNoetherianRing_of_ringEquiv ℤ ULift.ringEquiv.symm
   inferInstance
@@ -65,7 +67,7 @@ variable (B : BigFppfSite.{u}) (hZ : B.Contains integerBase)
 `Spaces'_{fp, flat, proper}` satisfies openness of versality over every Noetherian base scheme,
 then the stack of curves satisfies openness of versality over `Spec ℤ`: `Spec ℤ` is Noetherian. -/
 theorem curves_openVersality_specZ_of_noetherianProperFlat
-    (hPF : ∀ (S : Scheme.{u}) [IsNoetherian S] (hS : B.Contains S),
+    (hPF : ∀ (S : AlgebraicGeometry.Scheme.{u}) [AlgebraicGeometry.IsNoetherian S] (hS : B.Contains S),
       OpenVersalityOf (cartesianProperFlatProjection B S hS ⋙ Over.post B.inclusion)) :
     OpenVersalityOf (curvesProjectionOver B hZ ⋙ Over.post B.inclusion) :=
   have := isNoetherian_integerBase.{u}
@@ -75,9 +77,9 @@ theorem curves_openVersality_specZ_of_noetherianProperFlat
 `Spaces'_{fp, flat, proper}` satisfies openness of versality over every Noetherian base scheme,
 then so does the base change of the stack of curves to any Noetherian scheme `S`. -/
 theorem curves_openVersality_of_noetherianProperFlat
-    (hPF : ∀ (S : Scheme.{u}) [IsNoetherian S] (hS : B.Contains S),
+    (hPF : ∀ (S : AlgebraicGeometry.Scheme.{u}) [AlgebraicGeometry.IsNoetherian S] (hS : B.Contains S),
       OpenVersalityOf (cartesianProperFlatProjection B S hS ⋙ Over.post B.inclusion))
-    (S : Scheme.{u}) [IsNoetherian S] (hS : B.Contains S) :
+    (S : AlgebraicGeometry.Scheme.{u}) [AlgebraicGeometry.IsNoetherian S] (hS : B.Contains S) :
     OpenVersalityOf
       (CostructuredArrow.pre (AlgebraicGeometry.curvesProjection B hZ)
         (𝟭 B.Schemes) (B.obj hS) ⋙ Over.post B.inclusion) :=
@@ -86,3 +88,4 @@ theorem curves_openVersality_of_noetherianProperFlat
 end AlgebraicGeometry
 
 end
+end Stacks

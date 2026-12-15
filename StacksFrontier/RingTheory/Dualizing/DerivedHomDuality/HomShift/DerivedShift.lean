@@ -75,9 +75,10 @@ does not follow formally from this one.
 * [Stacks Project, Tag 0FNN](https://stacks.math.columbia.edu/tag/0FNN)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CochainComplex CochainComplex.HomComplex
+open _root_.CategoryTheory _root_.CochainComplex CochainComplex.HomComplex
 
 namespace StacksDraft.DerivedHom.HomShift
 
@@ -280,3 +281,4 @@ theorem dualizingDerivedHomShift_naturality (Ω : DerivedCategory (ModuleCat.{ma
 end Dualizing
 
 end
+end Stacks

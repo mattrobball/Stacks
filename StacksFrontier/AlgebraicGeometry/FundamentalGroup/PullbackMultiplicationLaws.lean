@@ -76,9 +76,9 @@ public theorem multiplication_comp_underlyingModuleMap_tensorHom {X : Scheme.{u}
         Stacks.RelativeSpec.AlgebraSheaf.multiplication B :=
   Stacks.PullbackTensorCoherence.tensor_hom_ext fun U x y =>
     ((congrArg (fun t => ((Stacks.RelativeSpec.AlgebraSheaf.underlyingModuleMap ψ).val.app U) t)
-        (multiplication_tmul' A U x y)).trans
+        (AlgebraicGeometry.multiplication_tmul' A U x y)).trans
       (Stacks.RelativeSpec.AlgebraSheaf.underlyingModuleMap_mulSection ψ U x y)).trans
-    ((multiplication_tmul' B U _ _).symm.trans
+    ((AlgebraicGeometry.multiplication_tmul' B U _ _).symm.trans
       (congrArg (fun t => ((Stacks.RelativeSpec.AlgebraSheaf.multiplication B).val.app U) t)
         (Stacks.PullbackTensorCoherence.tensorHom_tmul _ _ U x y).symm))
 
@@ -267,7 +267,7 @@ public theorem schemePullbackTensorIso_pullbackObjFactorIso (j : Y' ⟶ Y) (g : 
   (congrArg (fun z => ((Scheme.Modules.pullback j).map (schemePullbackTensorIso g P Q).hom ≫
         (schemePullbackTensorIso j ((Scheme.Modules.pullback g).obj P)
           ((Scheme.Modules.pullback g).obj Q)).hom) ≫ z)
-      (tensorSheafMap_eq_tensorHom _ _)).symm.trans
+      (AlgebraicGeometry.tensorSheafMap_eq_tensorHom _ _)).symm.trans
     (Stacks.Tag01VSPullbackTensor.schemePullbackTensorIso_pullbackCompCongr j g hj P Q)
 
 /-- The comparison of [Stacks, Tag 01CD] is natural, in monoidal notation. -/
@@ -277,10 +277,10 @@ public theorem schemePullbackTensorIso_naturality (j : Y' ⟶ Y) {P P' Q Q' : Y.
       (schemePullbackTensorIso j P Q).hom ≫
         ((Scheme.Modules.pullback j).map a ⊗ₘ (Scheme.Modules.pullback j).map b) :=
   (congrArg (fun z => (Scheme.Modules.pullback j).map z ≫ (schemePullbackTensorIso j P' Q').hom)
-      (tensorSheafMap_eq_tensorHom a b)).symm.trans
+      (AlgebraicGeometry.tensorSheafMap_eq_tensorHom a b)).symm.trans
     ((Stacks.Tag01VSPullbackTensor.schemePullbackTensorIso_tensorSheafMap_hom j a b).trans
       (congrArg (fun z => (schemePullbackTensorIso j P Q).hom ≫ z)
-        (tensorSheafMap_eq_tensorHom _ _)))
+        (AlgebraicGeometry.tensorSheafMap_eq_tensorHom _ _)))
 
 /-- **The tensor product of two morphisms between pullbacks**, read through the comparison
 `g^*(P ⊗ Q) ≅ g^*P ⊗ g^*Q` of [Stacks, Tag 01CD]. -/
@@ -328,7 +328,7 @@ public theorem pullbackTensorHom_assoc_iff :
           (schemePullbackTensorIso g G G).inv ≫ μ) := by
   have := assoc_transport (schemePullbackTensorIso g G G) (schemePullbackTensorIso g (G ⊗ G) G)
     (schemePullbackTensorIso g G (G ⊗ G)) ((Scheme.Modules.pullback g).map (α_ G G G).hom) μ
-    (schemePullbackTensorIso_associator g G G G)
+    (AlgebraicGeometry.schemePullbackTensorIso_associator g G G G)
   simp only [pullbackTensorHom]
   exact this
 
@@ -341,7 +341,7 @@ public theorem pullback_tensorSheafSwap_iff :
           ((Scheme.Modules.pullback g).obj G) ((Scheme.Modules.pullback g).obj G)).hom ≫
           (schemePullbackTensorIso g G G).inv ≫ μ = (schemePullbackTensorIso g G G).inv ≫ μ) :=
   comm_transport (schemePullbackTensorIso g G G) _ _ μ
-    (schemePullbackTensorIso_tensorSheafSwap g G G)
+    (AlgebraicGeometry.schemePullbackTensorIso_tensorSheafSwap g G G)
 
 /-- **The left unit law of a multiplication on a pullback, in two readings.** -/
 public theorem pullback_leftUnitor_inv_comp
@@ -351,7 +351,7 @@ public theorem pullback_leftUnitor_inv_comp
         (Scheme.Modules.pullback g).obj G) ≫ (schemePullbackTensorIso g G G).inv ≫ μ := by
   have := unit_transport (schemePullbackTensorIso g G G) (schemePullbackTensorIso g _ G)
     (Stacks.AlgebraicGeometry.AffineBaseChange.pullbackUnitIso g)
-    ((Scheme.Modules.pullback g).mapIso (λ_ G)) (schemePullbackTensorIso_leftUnitor g G) η μ
+    ((Scheme.Modules.pullback g).mapIso (λ_ G)) (AlgebraicGeometry.schemePullbackTensorIso_leftUnitor g G) η μ
   exact this
 
 end Laws
@@ -374,7 +374,7 @@ public theorem pullbackTensorHom_assoc_of_iso
           (schemePullbackTensorIso g G G).hom ≫ (φ.hom ⊗ₘ φ.hom) ≫ mul ≫ φ.inv :=
   assoc_of_conj (schemePullbackTensorIso g G G) (schemePullbackTensorIso g (G ⊗ G) G)
     (schemePullbackTensorIso g G (G ⊗ G)) ((Scheme.Modules.pullback g).map (α_ G G G).hom)
-    (schemePullbackTensorIso_associator g G G G) φ mul h
+    (AlgebraicGeometry.schemePullbackTensorIso_associator g G G G) φ mul h
 
 /-- **A multiplication on a pullback transported from a commutative one is commutative.** -/
 public theorem pullback_tensorSheafSwap_of_iso
@@ -388,13 +388,13 @@ public theorem pullback_tensorSheafSwap_of_iso
       (φ.hom ⊗ₘ φ.hom) = (φ.hom ⊗ₘ φ.hom) ≫
         (Stacks.SheafOfModules.TensorPresentations.tensorSheafSwap Y.toRingedSpace M M).hom :=
     (congrArg (fun z => (Stacks.SheafOfModules.TensorPresentations.tensorSheafSwap
-        Y.toRingedSpace _ _).hom ≫ z) (tensorSheafMap_eq_tensorHom φ.hom φ.hom).symm).trans
+        Y.toRingedSpace _ _).hom ≫ z) (AlgebraicGeometry.tensorSheafMap_eq_tensorHom φ.hom φ.hom).symm).trans
       ((Stacks.SheafOfModules.TensorPresentations.tensorSheafSwap_naturality
         Y.toRingedSpace φ.hom φ.hom).trans
       (congrArg (fun z => z ≫ (Stacks.SheafOfModules.TensorPresentations.tensorSheafSwap
-        Y.toRingedSpace M M).hom) (tensorSheafMap_eq_tensorHom φ.hom φ.hom)))
+        Y.toRingedSpace M M).hom) (AlgebraicGeometry.tensorSheafMap_eq_tensorHom φ.hom φ.hom)))
   exact comm_of_conj (schemePullbackTensorIso g G G) _ _
-    (schemePullbackTensorIso_tensorSheafSwap g G G) _ _ mul φ.inv hn h
+    (AlgebraicGeometry.schemePullbackTensorIso_tensorSheafSwap g G G) _ _ mul φ.inv hn h
 
 /-- **A multiplication on a pullback transported from a unital one has the transported unit as
 a left unit.** -/
@@ -406,7 +406,7 @@ public theorem pullback_leftUnitor_inv_of_iso (u : 𝟙_ Y.Modules ⟶ M)
             φ.inv = 𝟙 _ :=
   unit_of_conj (schemePullbackTensorIso g G G) (schemePullbackTensorIso g _ G)
     (Stacks.AlgebraicGeometry.AffineBaseChange.pullbackUnitIso g)
-    ((Scheme.Modules.pullback g).mapIso (λ_ G)) (schemePullbackTensorIso_leftUnitor g G) φ mul u h
+    ((Scheme.Modules.pullback g).mapIso (λ_ G)) (AlgebraicGeometry.schemePullbackTensorIso_leftUnitor g G) φ mul u h
 
 end Conjugate
 

@@ -71,15 +71,17 @@ two closed subspaces have the same defining ideal sheaf and hence agree.
 * [Stacks Project, Tag 03EC](https://stacks.math.columbia.edu/tag/03EC)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-! ### The chart ideal sheaf of a sum -/
 
@@ -141,7 +143,7 @@ theorem chartKer_preimage (f : Y ⟶ X) (Z : ClosedSubspaces B S hS X.obj)
 closed subscheme that the chart ideal sheaf cuts out. -/
 theorem definingIdealAt_eq_ker_appTop_of_chartKer_eq (X : AlgebraicSpaces B S hS)
     (Z : ClosedSubspaces B S hS X.obj) (A : SmallEtale B S hS X.obj)
-    [IsAffine ((BigFppfOver.toScheme B S hS).obj A.obj.left)]
+    [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj A.obj.left)]
     (I : ((BigFppfOver.toScheme B S hS).obj A.obj.left).IdealSheafData)
     (h : chartKer B S hS X Z A.obj.hom = I) :
     definingIdealAt B S hS X Z (op A) = RingHom.ker (I.subschemeι.appTop).hom :=
@@ -216,7 +218,7 @@ theorem preimage_sumClosedSubspaces (f : Y ⟶ X) (D₁ D₂ : ClosedSubspaces B
   refine definingIdealSheaf_injective B S hS Y ?_
   refine structureSubmodule_ext_of_forall_isAffine_hom B S hS Y (sumChartOver B S hS f)
     (sumChartOver_isSurjective B S hS f) _ _ fun A hA m => ?_
-  have hAff : IsAffine ((BigFppfOver.toScheme B S hS).obj A.obj.left) := hA
+  have hAff : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj A.obj.left) := hA
   have hw : yoneda.map ((SmallEtale.toOver B S hS Y.obj).map m) ≫
       (sumChartOver B S hS f).obj.hom = A.obj.hom := CostructuredArrow.w m.hom
   have hr : yoneda.map ((SmallEtale.toOver B S hS Y.obj).map m ≫
@@ -239,7 +241,7 @@ theorem preimage_sumClosedSubspaces (f : Y ⟶ X) (D₁ D₂ : ClosedSubspaces B
       chartKer_sumClosedSubspaces B S hS X D₁ D₂, Stacks.IdealSheaf.comap_mul]
   have e : ∀ D : ClosedSubspaces B S hS X.obj, chartKer B S hS Y ⟨D.val.preimage f.hom,
         isClosedSubspace_preimage B S hS f.hom D.val X.property Y.property D.property⟩ A.obj.hom =
-      Scheme.IdealSheafData.ofIdealTop (definingIdealAt B S hS Y
+      AlgebraicGeometry.Scheme.IdealSheafData.ofIdealTop (definingIdealAt B S hS Y
         ⟨D.val.preimage f.hom,
             isClosedSubspace_preimage B S hS f.hom D.val X.property Y.property D.property⟩
             (op A)) :=
@@ -268,3 +270,4 @@ theorem isPullbackDefined_sumClosedSubspaces (f : Y ⟶ X) (D₁ D₂ : ClosedSu
 end AlgebraicGeometry.Space
 
 end
+end Stacks

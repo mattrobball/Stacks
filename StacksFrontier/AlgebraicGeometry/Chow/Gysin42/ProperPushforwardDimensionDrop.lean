@@ -192,7 +192,7 @@ point that can carry a coefficient is the generic point of `T`, and the coeffici
 generic-fibre sum of Stacks 02RU. -/
 theorem properPushforward_meromorphicDivisorCycle_eq_zero_of_schemeDeltaDimension_lt
     (C : ChowSituation.{u}) {X Y : Scheme.{u}} (sX : X ⟶ C.S) [LocallyOfFiniteType sX]
-    (sY : Y ⟶ C.S) [LocallyOfFiniteType sY] [IsIntegral X] [IsIntegral Y]
+    (sY : Y ⟶ C.S) [LocallyOfFiniteType sY] [AlgebraicGeometry.IsIntegral X] [AlgebraicGeometry.IsIntegral Y]
     [IsLocallyNoetherian X] [IsLocallyNoetherian Y] {n : ℤ}
     (hnX : schemeDeltaDimension C sX = (n : EInt))
     (hlt : schemeDeltaDimension C sY < (n : EInt))
@@ -228,24 +228,24 @@ theorem properPushforward_meromorphicDivisorCycle_eq_zero_of_schemeDeltaDimensio
       -- a coordinate of `t` at the generic point, which the whole generic fibre will use
       obtain ⟨a, ha⟩ := exists_isCoordinateAt (hL (genericPoint Y)) s
       have ha0 : a ≠ 0 := ha.ne_zero hs
-      have hb0 : dominantFunctionFieldMap p a ≠ 0 := fun h ↦
-        ha0 ((dominantFunctionFieldMap p).injective (by rw [h, map_zero]))
+      have hb0 : AlgebraicGeometry.dominantFunctionFieldMap p a ≠ 0 := fun h ↦
+        ha0 ((AlgebraicGeometry.dominantFunctionFieldMap p).injective (by rw [h, map_zero]))
       have hgen : relativeDimension C.dimensionFunction sY (genericPoint Y) = n - 1 := by
         rw [← hd]
         exact hdd
       -- above the generic point the divisor cycle of `p^*t` is the divisor of the coordinate
       have hfib : ∀ x : X, p.base x = genericPoint Y →
           ((meromorphicDivisorCycle C sX hnX hL' (genericStalkPullback p L s)).val :
-              AlgebraicCycle X ℤ) x = X.ord (dominantFunctionFieldMap p a) x := by
+              AlgebraicCycle X ℤ) x = X.ord (AlgebraicGeometry.dominantFunctionFieldMap p a) x := by
         intro x hxy
         have ha' : IsCoordinateAt L (p.base x) s a := by rw [hxy]; exact ha
-        by_cases hx : ∃ Z : PrimeDivisor X, Z.genericPoint = x
+        by_cases hx : ∃ Z : AlgebraicGeometry.PrimeDivisor X, Z.genericPoint = x
         · obtain ⟨Z, rfl⟩ := hx
           rw [meromorphicDivisorCycle_genericPoint]
           exact orderOfVanishing_eq (hL' Z.genericPoint) ha'.pullback
-        · have hne : ∀ Z : PrimeDivisor X, Z.genericPoint ≠ x := fun Z hZ ↦ hx ⟨Z, hZ⟩
+        · have hne : ∀ Z : AlgebraicGeometry.PrimeDivisor X, Z.genericPoint ≠ x := fun Z hZ ↦ hx ⟨Z, hZ⟩
           have hcoh : coheight x ≠ 1 := fun h ↦
-            hne (PrimeDivisor.ofCoheightOne x h) (PrimeDivisor.genericPoint_ofCoheightOne x h)
+            hne (AlgebraicGeometry.PrimeDivisor.ofCoheightOne x h) (AlgebraicGeometry.PrimeDivisor.genericPoint_ofCoheightOne x h)
           rw [meromorphicDivisorCycle_eq_zero C sX hnX hL' _ x hne,
             X.ord_eq_zero_of_coheight_neq_one hcoh]
       rw [properPushforward_apply_of_relativeDimension_eq C sX sY p hp (n - 1) _ _ hgen,
@@ -253,7 +253,7 @@ theorem properPushforward_meromorphicDivisorCycle_eq_zero_of_schemeDeltaDimensio
               ((meromorphicDivisorCycle C sX hnX hL' (genericStalkPullback p L s)).val :
                 AlgebraicCycle X ℤ) x * (p.residueDegree x : ℤ)) =
             ∑ᶠ x ∈ p.base ⁻¹' {genericPoint Y},
-              X.ord (dominantFunctionFieldMap p a) x * (p.residueDegree x : ℤ) from
+              X.ord (AlgebraicGeometry.dominantFunctionFieldMap p a) x * (p.residueDegree x : ℤ) from
           finsum_congr fun x ↦ finsum_congr fun hx ↦ by rw [hfib x hx]]
       exact genericFibreDegreeVanishes C sY p hnXc hnY' _ hb0
     · exact properPushforward_apply_eq_zero_of_relativeDimension_ne C sX sY p hp (n - 1) _ y
@@ -271,7 +271,7 @@ case of Stacks 02TA consumes, `L` being the restriction of an invertible module 
 component. -/
 theorem properPushforward_meromorphicDivisorCycleOfInvertible_eq_zero
     (C : ChowSituation.{u}) {X Y : Scheme.{u}} (sX : X ⟶ C.S) [LocallyOfFiniteType sX]
-    (sY : Y ⟶ C.S) [LocallyOfFiniteType sY] [IsIntegral X] [IsIntegral Y]
+    (sY : Y ⟶ C.S) [LocallyOfFiniteType sY] [AlgebraicGeometry.IsIntegral X] [AlgebraicGeometry.IsIntegral Y]
     [IsLocallyNoetherian X] [IsLocallyNoetherian Y] {n : ℤ}
     (hnX : schemeDeltaDimension C sX = (n : EInt))
     (hlt : schemeDeltaDimension C sY < (n : EInt))

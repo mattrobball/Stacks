@@ -35,15 +35,17 @@ Stacks 0GHK replaces `Y` by something proper (step 2 of the design in
 * [Stacks Project, Tag 01WA](https://stacks.math.columbia.edu/tag/01WA)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable {A : Type u} [CommRing A] {B : BigFppfSite.{u}} {hS : B.Contains (Spec (.of A))}
+variable {A : Type u} [CommRing A] {B : BigFppfSite.{u}} {hS : B.Contains (AlgebraicGeometry.Spec (.of A))}
 
 /-- **A proper compactification of an étale chart of a quasi-separated space.** Let `Y` be an
 algebraic space quasi-separated and of finite type over `S = Spec A`. There are an affine scheme
@@ -52,31 +54,31 @@ subscheme through `o`, an algebraic space `V̄` finite over `Y` through `π̄`, 
 `Ṽ` with an open immersion `k : V ⟶ Ṽ` and a closed immersion `c : Ṽ ⟶ V̄ ×_S P`, such that
 `V ⟶ Ṽ ⟶ V̄ ×_S P` lies over `v` on the first factor (after `π̄`) and is `o` on the second. -/
 theorem exists_chartCompactification
-    {Y : (BigFppfOver B (Spec (.of A)) hS)ᵒᵖ ⥤ Type u} (hY : IsAlgebraicSpace B _ hS Y)
+    {Y : (BigFppfOver B (AlgebraicGeometry.Spec (.of A)) hS)ᵒᵖ ⥤ Type u} (hY : IsAlgebraicSpace B _ hS Y)
     {fY : Y ⟶ yoneda.obj (baseObject A B hS)}
     (hqY : IsQuasiSeparated B _ hS fY) (hfY : IsFiniteType B _ hS fY) :
-    ∃ (V : BigFppfOver B (Spec (.of A)) hS) (v : yoneda.obj V ⟶ Y)
-      (P : BigFppfOver B (Spec (.of A)) hS) (p : P ⟶ baseObject A B hS) (o : V ⟶ P)
-      (Vb : (BigFppfOver B (Spec (.of A)) hS)ᵒᵖ ⥤ Type u) (πb : Vb ⟶ Y)
-      (Vt : (BigFppfOver B (Spec (.of A)) hS)ᵒᵖ ⥤ Type u) (k : yoneda.obj V ⟶ Vt)
-      (c : Vt ⟶ pullback (πb ≫ fY) (yoneda.map p)),
+    ∃ (V : BigFppfOver B (AlgebraicGeometry.Spec (.of A)) hS) (v : yoneda.obj V ⟶ Y)
+      (P : BigFppfOver B (AlgebraicGeometry.Spec (.of A)) hS) (p : P ⟶ baseObject A B hS) (o : V ⟶ P)
+      (Vb : (BigFppfOver B (AlgebraicGeometry.Spec (.of A)) hS)ᵒᵖ ⥤ Type u) (πb : Vb ⟶ Y)
+      (Vt : (BigFppfOver B (AlgebraicGeometry.Spec (.of A)) hS)ᵒᵖ ⥤ Type u) (k : yoneda.obj V ⟶ Vt)
+      (c : Vt ⟶ Limits.pullback (πb ≫ fY) (yoneda.map p)),
       IsEtale B _ hS v ∧ IsSurjective B _ hS v ∧
       IsProper B _ hS (yoneda.map p) ∧ IsOpenImmersion B _ hS (yoneda.map o) ∧
       IsAlgebraicSpace B _ hS Vb ∧ IsFinite B _ hS πb ∧
       IsAlgebraicSpace B _ hS Vt ∧ IsOpenImmersion B _ hS k ∧ IsClosedImmersion B _ hS c ∧
       k ≫ c ≫ pullback.fst _ _ ≫ πb = v ∧ k ≫ c ≫ pullback.snd _ _ = yoneda.map o := by
-  have hZ : B.Contains (⊤_ Scheme.{u}) := B.contains_terminal
+  have hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u}) := B.contains_terminal
   have hbase : IsAlgebraicSpace B _ hS (yoneda.obj (baseObject A B hS)) :=
     isAlgebraicSpace_yoneda B _ hS _
-  have hterm := isTerminal_yoneda_obj_base B (Spec (.of A)) hS
+  have hterm := isTerminal_yoneda_obj_base B (AlgebraicGeometry.Spec (.of A)) hS
   have hfY' : fY = hterm.from Y := hterm.hom_ext _ _
   -- the chart and its projective compactification
-  have hft : IsFiniteType B _ hS ((isTerminal_yoneda_obj_base B (Spec (.of A)) hS).from Y) := by
-    rw [← (isTerminal_yoneda_obj_base B (Spec (.of A)) hS).hom_ext fY
-      ((isTerminal_yoneda_obj_base B (Spec (.of A)) hS).from Y)]
+  have hft : IsFiniteType B _ hS ((isTerminal_yoneda_obj_base B (AlgebraicGeometry.Spec (.of A)) hS).from Y) := by
+    rw [← (isTerminal_yoneda_obj_base B (AlgebraicGeometry.Spec (.of A)) hS).hom_ext fY
+      ((isTerminal_yoneda_obj_base B (AlgebraicGeometry.Spec (.of A)) hS).from Y)]
     exact hfY
-  have key : ∃ (V : BigFppfOver B (Spec (.of A)) hS) (v : yoneda.obj V ⟶ Y),
-      IsEtale B _ hS v ∧ IsSeparated B _ hS v ∧ ∃ (P : BigFppfOver B (Spec (.of A)) hS)
+  have key : ∃ (V : BigFppfOver B (AlgebraicGeometry.Spec (.of A)) hS) (v : yoneda.obj V ⟶ Y),
+      IsEtale B _ hS v ∧ IsSeparated B _ hS v ∧ ∃ (P : BigFppfOver B (AlgebraicGeometry.Spec (.of A)) hS)
         (o : V ⟶ P), CompactSpace ((BigFppfOver.toScheme B _ hS).obj V) ∧
         IsSurjective B _ hS v ∧
         _root_.AlgebraicGeometry.IsOpenImmersion ((BigFppfOver.toScheme B _ hS).map o) ∧
@@ -96,9 +98,9 @@ theorem exists_chartCompactification
   have hYqc : IsQuasiCompactSpace B _ hS Y :=
     isQuasiCompactSpace_of_iso B _ hS (asIso (pullback.snd (𝟙 _) fY))
       (hfY.2 _ hbase (isQuasiCompact_yoneda_of_compact B _ hS _ (by
-        change CompactSpace (Spec (.of A)); infer_instance)) (𝟙 _))
+        change CompactSpace (AlgebraicGeometry.Spec (.of A)); infer_instance)) (𝟙 _))
   have hbaseqs := isAbsolutelyQuasiSeparated_yoneda_of_isAffine B _ hS hZ (baseObject A B hS)
-    (by change IsAffine (Spec (.of A)); infer_instance)
+    (by change AlgebraicGeometry.IsAffine (AlgebraicGeometry.Spec (.of A)); infer_instance)
   have hYqs : IsAbsolutelyQuasiSeparated B _ hS hZ Y :=
     isAbsolutelyQuasiSeparated_of_isQuasiSeparated B _ hS hZ hY hbaseqs hqY
   -- Zariski's main theorem for the chart
@@ -112,12 +114,12 @@ theorem exists_chartCompactification
   -- the immersion `(j, o) : V ⟶ V̄ ×_S P`
   have hPyo := isAlgebraicSpace_yoneda B _ hS P
   have hw : j ≫ πb ≫ fY = yoneda.map o ≫ yoneda.map p := hterm.hom_ext _ _
-  let ι : yoneda.obj V ⟶ pullback (πb ≫ fY) (yoneda.map p) := pullback.lift j (yoneda.map o) hw
+  let ι : yoneda.obj V ⟶ Limits.pullback (πb ≫ fY) (yoneda.map p) := pullback.lift j (yoneda.map o) hw
   have hw' : 𝟙 _ ≫ (j ≫ πb ≫ fY) = yoneda.map o ≫ yoneda.map p := by
     rw [Category.id_comp]; exact hw
-  let γ : yoneda.obj V ⟶ pullback (j ≫ πb ≫ fY) (yoneda.map p) :=
+  let γ : yoneda.obj V ⟶ Limits.pullback (j ≫ πb ≫ fY) (yoneda.map p) :=
     pullback.lift (𝟙 _) (yoneda.map o) hw'
-  let m : pullback (j ≫ πb ≫ fY) (yoneda.map p) ⟶ pullback (πb ≫ fY) (yoneda.map p) :=
+  let m : Limits.pullback (j ≫ πb ≫ fY) (yoneda.map p) ⟶ Limits.pullback (πb ≫ fY) (yoneda.map p) :=
     pullback.lift (pullback.fst _ _ ≫ j) (pullback.snd _ _)
       (by rw [Category.assoc, pullback.condition])
   have hιfac : ι = γ ≫ m := by
@@ -138,13 +140,13 @@ theorem exists_chartCompactification
     exact (IsPullback.of_hasPullback (j ≫ πb ≫ fY) (yoneda.map p)).flip
   have hm : IsOpenImmersion B _ hS m := by
     have : (MorphismProperty.presheaf (MorphismProperty.inverseImage
-        (@AlgebraicGeometry.IsOpenImmersion.{u} : MorphismProperty Scheme.{u})
-        (BigFppfOver.toScheme B (Spec (.of A)) hS))).IsStableUnderBaseChange :=
+        (@AlgebraicGeometry.IsOpenImmersion.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
+        (BigFppfOver.toScheme B (AlgebraicGeometry.Spec (.of A)) hS))).IsStableUnderBaseChange :=
       MorphismProperty.relative_isStableUnderBaseChange _
     exact MorphismProperty.of_isPullback hsq.flip hj
-  have hP1 : IsAlgebraicSpace B _ hS (pullback (j ≫ πb ≫ fY) (yoneda.map p)) :=
+  have hP1 : IsAlgebraicSpace B _ hS (Limits.pullback (j ≫ πb ≫ fY) (yoneda.map p)) :=
     isAlgebraicSpace_pullback B _ hS _ _ hVyo hPyo hbase
-  have hP2 : IsAlgebraicSpace B _ hS (pullback (πb ≫ fY) (yoneda.map p)) :=
+  have hP2 : IsAlgebraicSpace B _ hS (Limits.pullback (πb ≫ fY) (yoneda.map p)) :=
     isAlgebraicSpace_pullback B _ hS _ _ hVb hPyo hbase
   have hιimm : IsImmersion B _ hS ι := by
     rw [hιfac]
@@ -164,3 +166,4 @@ theorem exists_chartCompactification
 end AlgebraicGeometry.Space
 
 end
+end Stacks

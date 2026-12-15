@@ -36,7 +36,8 @@ surjective when it is so modulo `I`.
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Pretriangulated
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits CategoryTheory.Pretriangulated
   CochainComplex.DerivedExtensionScalars
 open scoped ZeroObject TensorProduct
 
@@ -238,3 +239,4 @@ theorem span_singleton_pow_le_jacobson_bot_of_isAdicComplete {R : Type u} [CommR
   exact pow_le_jacobson_bot_of_isAdicComplete hN
 
 end StacksDraft.PseudoCoherence
+end Stacks

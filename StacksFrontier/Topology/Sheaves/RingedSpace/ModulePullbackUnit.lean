@@ -76,14 +76,16 @@ content is the identification of the unit with `f^♯`.
 * [Stacks Project, Tag 01R3](https://stacks.math.columbia.edu/tag/01R3)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits TopologicalSpace
+open _root_.AlgebraicGeometry CategoryTheory CategoryTheory.Limits TopologicalSpace
 open RingedSpaceModuleAdjunction
 
 universe u
 
 namespace TopologicalSpace.Opens
+open scoped _root_.TopologicalSpace.Opens
 
 /-- **The inverse-image functor on opens is final.** For a continuous map `g : X ⟶ Y` and an
 open `U` of `X`, the category of opens `V` of `Y` with `U ≤ g⁻¹ V` has the terminal object
@@ -228,3 +230,4 @@ theorem epi_unit_app_of_epi {M N : SheafOfModules.{u} (structureSheafRing Y)} (p
 end RingedSpaceModuleAdjunction
 
 end
+end Stacks

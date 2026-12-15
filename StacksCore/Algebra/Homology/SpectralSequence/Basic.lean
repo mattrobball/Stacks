@@ -45,14 +45,16 @@ infinity page (mathlib#25848) in `StacksCore.Algebra.Homology.SpectralSequence.E
 
 @[expose] public section
 
+namespace Stacks
 add_to_stacks 011N "(1) `(E_r, d_r)_{r ≥ r₀}` with `E_{r+1} ≅ Ker(d_r)/Im(d_r)`; any shapes"
   CategoryTheory.SpectralSequence
 add_to_stacks 011N "(2) `f_r : E_r ⟶ E'_r` commuting with `d_r`, `f_{r+1}` induced by `f_r`"
   CategoryTheory.SpectralSequence.Hom
 
 namespace CategoryTheory.SpectralSequence
+open scoped _root_.CategoryTheory _root_.CategoryTheory.SpectralSequence
 
-variable (C : Type*) [Category* C] [Abelian C] (r₀ : ℤ)
+variable (C : Type*) [Category* C] [CategoryTheory.Abelian C] (r₀ : ℤ)
 
 /-- Stacks' ungraded spectral sequences `(E_r, d_r)_{r ≥ r₀}` in `C`: `E_r ∈ C`,
 `d_r : E_r → E_r` with `d_r ∘ d_r = 0`, and `E_{r+1} ≅ Ker(d_r)/Im(d_r)`. This is Mathlib's
@@ -60,7 +62,7 @@ variable (C : Type*) [Category* C] [Abelian C] (r₀ : ℤ)
 that shape is one object `X ()` with one differential `d () () : X () ⟶ X ()` squaring to zero.
 Stacks' `(E_r, d_r)_{r ≥ 1}` is `r₀ = 1`. -/
 @[stacks 011N "(1) the ungraded case: `d_r : E_r → E_r`, `E_{r+1} ≅ Ker(d_r)/Im(d_r)`"]
-abbrev Ungraded := SpectralSequence C (fun _ ↦ ComplexShape.refl Unit) r₀
+abbrev Ungraded := CategoryTheory.SpectralSequence C (fun _ ↦ ComplexShape.refl Unit) r₀
 
 namespace Ungraded
 
@@ -100,3 +102,4 @@ lemma Hom.homologyMap_comm (φ : E ⟶ E') (r : ℤ) (hr : r₀ ≤ r := by lia)
 end Ungraded
 
 end CategoryTheory.SpectralSequence
+end Stacks

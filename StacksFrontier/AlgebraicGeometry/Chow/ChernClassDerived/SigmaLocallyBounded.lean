@@ -49,61 +49,63 @@ differ by an isomorphism of schemes, along which the vanishing is transported.
 * [Stacks Project, Tag 0F9E](https://stacks.math.columbia.edu/tag/0F9E)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits TopologicalSpace
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.TopologicalSpace
 open AlgebraicGeometry.RingedSpace.PseudoCoherence
-open AlgebraicGeometry.Scheme.Modules (restrictFunctor restrictFunctorComp restrictFunctorCongr)
+open _root_.AlgebraicGeometry.Scheme.Modules (restrictFunctor restrictFunctorComp restrictFunctorCongr)
 open Stacks.AlgebraicGeometry.PerfectCohomology (restrictModulesIsoRestrict)
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
-variable {I : Type u} (W : I → Scheme.{u})
+variable {I : Type u} (W : I → AlgebraicGeometry.Scheme.{u})
 
 /-- A term of a complex on a coproduct of schemes is finite locally free as soon as its
 restriction to each summand is: finite local freeness is local on the base, and the summand
 charts cover the coproduct. -/
-theorem isFiniteLocallyFree_of_pullback_sigmaι (M : (∐ W : Scheme.{u}).Modules)
+theorem isFiniteLocallyFree_of_pullback_sigmaι (M : (∐ W : AlgebraicGeometry.Scheme.{u}).Modules)
     (h : ∀ i, SheafOfModules.IsFiniteLocallyFree.{u, u, u}
-      ((Scheme.Modules.pullback (Sigma.ι W i)).obj M)) :
+      ((AlgebraicGeometry.Scheme.Modules.pullback (Sigma.ι W i)).obj M)) :
     SheafOfModules.IsFiniteLocallyFree.{u, u, u} M := by
   rw [← Scheme.Modules.isFiniteLocallyFree_iff]
   refine Scheme.Modules.isFiniteLocallyFree_of_isOpenImmersion_cover (fun i => Sigma.ι W i)
-    (sigmaOpenCover W).iSup_opensRange fun i => ?_
+    (AlgebraicGeometry.sigmaOpenCover W).iSup_opensRange fun i => ?_
   exact Scheme.Modules.IsFiniteLocallyFree.of_iso
-    ((Scheme.Modules.restrictFunctorIsoPullback (Sigma.ι W i)).app M).symm
+    ((AlgebraicGeometry.Scheme.Modules.restrictFunctorIsoPullback (Sigma.ι W i)).app M).symm
     ((Scheme.Modules.isFiniteLocallyFree_iff _).2 (h i))
 
 /-- A sheaf of modules on a coproduct of schemes vanishes on the image of an open of a summand
 as soon as its restriction to that summand vanishes on the open. -/
-theorem isZero_restrictModules_image_of_isZero (M : (∐ W : Scheme.{u}).Modules) (i : I)
+theorem isZero_restrictModules_image_of_isZero (M : (∐ W : AlgebraicGeometry.Scheme.{u}).Modules) (i : I)
     (V : (W i).Opens)
     (hV : IsZero ((restrictModules (W i).toRingedSpace V).obj
-      ((Scheme.Modules.pullback (Sigma.ι W i)).obj M))) :
-    IsZero ((restrictModules (∐ W : Scheme.{u}).toRingedSpace (Sigma.ι W i ''ᵁ V)).obj M) := by
+      ((AlgebraicGeometry.Scheme.Modules.pullback (Sigma.ι W i)).obj M))) :
+    IsZero ((restrictModules (∐ W : AlgebraicGeometry.Scheme.{u}).toRingedSpace (Sigma.ι W i ''ᵁ V)).obj M) := by
   have h0 : IsZero ((restrictFunctor V.ι).obj
-      ((Scheme.Modules.pullback (Sigma.ι W i)).obj M)) :=
+      ((AlgebraicGeometry.Scheme.Modules.pullback (Sigma.ι W i)).obj M)) :=
     hV.of_iso ((restrictModulesIsoRestrict (W i) V).app _).symm
   have h1 : IsZero ((restrictFunctor V.ι).obj ((restrictFunctor (Sigma.ι W i)).obj M)) :=
     h0.of_iso ((restrictFunctor V.ι).mapIso
-      ((Scheme.Modules.restrictFunctorIsoPullback (Sigma.ι W i)).app M))
+      ((AlgebraicGeometry.Scheme.Modules.restrictFunctorIsoPullback (Sigma.ι W i)).app M))
   have h2 : IsZero ((restrictFunctor (V.ι ≫ Sigma.ι W i)).obj M) :=
     h1.of_iso ((restrictFunctorComp V.ι (Sigma.ι W i)).app M)
   have hrange : Set.range (Sigma.ι W i ''ᵁ V).ι.base =
       Set.range (V.ι ≫ Sigma.ι W i).base := by
     simp [Set.range_comp]
   let φ : (Sigma.ι W i ''ᵁ V).toScheme ≅ V.toScheme :=
-    IsOpenImmersion.isoOfRangeEq (Sigma.ι W i ''ᵁ V).ι (V.ι ≫ Sigma.ι W i) hrange
+    AlgebraicGeometry.IsOpenImmersion.isoOfRangeEq (Sigma.ι W i ''ᵁ V).ι (V.ι ≫ Sigma.ι W i) hrange
   have hfac : (Sigma.ι W i ''ᵁ V).ι = φ.hom ≫ (V.ι ≫ Sigma.ι W i) :=
-    (IsOpenImmersion.isoOfRangeEq_hom_fac (Sigma.ι W i ''ᵁ V).ι (V.ι ≫ Sigma.ι W i)
+    (AlgebraicGeometry.IsOpenImmersion.isoOfRangeEq_hom_fac (Sigma.ι W i ''ᵁ V).ι (V.ι ≫ Sigma.ι W i)
       hrange).symm
   have h3 : IsZero ((restrictFunctor (Sigma.ι W i ''ᵁ V).ι).obj M) :=
     (Functor.map_isZero (restrictFunctor φ.hom) h2).of_iso
       ((restrictFunctorCongr hfac).app M ≪≫ (restrictFunctorComp φ.hom
         (V.ι ≫ Sigma.ι W i)).app M)
-  exact h3.of_iso ((restrictModulesIsoRestrict (∐ W : Scheme.{u}) (Sigma.ι W i ''ᵁ V)).app M)
+  exact h3.of_iso ((restrictModulesIsoRestrict (∐ W : AlgebraicGeometry.Scheme.{u}) (Sigma.ι W i ''ᵁ V)).app M)
 
 /-- **Local boundedness with finite locally free terms is detected on the summands of a
 coproduct of schemes.** If the degreewise restriction of a complex `P` of sheaves of modules on
@@ -115,14 +117,14 @@ Local boundedness is a condition at each point separately: a point of `∐ W` li
 summand, which supplies an open `V` of itself and bounds valid there, and the image of `V` in
 `∐ W` is an open neighbourhood of the point on which the same bounds hold. -/
 theorem isLocallyBoundedFiniteLocallyFree_of_pullback_sigmaι
-    (P : CochainComplex (∐ W : Scheme.{u}).Modules ℤ)
+    (P : CochainComplex (∐ W : AlgebraicGeometry.Scheme.{u}).Modules ℤ)
     (h : ∀ i, Stacks.Chow.IsLocallyBoundedFiniteLocallyFree
-      (((Scheme.Modules.pullback (Sigma.ι W i)).mapHomologicalComplex
+      (((AlgebraicGeometry.Scheme.Modules.pullback (Sigma.ι W i)).mapHomologicalComplex
         (ComplexShape.up ℤ)).obj P)) :
     Stacks.Chow.IsLocallyBoundedFiniteLocallyFree P := by
   refine ⟨fun n => isFiniteLocallyFree_of_pullback_sigmaι W (P.X n) fun i => (h i).1 n,
     fun x => ?_⟩
-  obtain ⟨i, y, rfl⟩ := (sigmaOpenCover W).exists_eq x
+  obtain ⟨i, y, rfl⟩ := (AlgebraicGeometry.sigmaOpenCover W).exists_eq x
   obtain ⟨V, hyV, lo, hi, hbd⟩ := (h i).2 y
   exact ⟨Sigma.ι W i ''ᵁ V, ⟨y, hyV, rfl⟩, lo, hi, fun n hn =>
     isZero_restrictModules_image_of_isZero W (P.X n) i V (hbd n hn)⟩
@@ -130,3 +132,4 @@ theorem isLocallyBoundedFiniteLocallyFree_of_pullback_sigmaι
 end AlgebraicGeometry
 
 end
+end Stacks

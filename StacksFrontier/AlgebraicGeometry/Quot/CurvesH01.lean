@@ -93,11 +93,13 @@ stack `Curves` (Tag 0D5A). Neither open substack is constructed in this library.
 of open substacks is the inequality of their object properties, which
 this theorem gives through their characterizations (1) in Tags 0E6I and 0E1F. -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
@@ -190,7 +192,7 @@ theorem CurveFamily.isCohenMacaulayDimOneFamily_of_hom_of_surjective {X Y : Curv
 
 /-- The fibre of a morphism of schemes over a point of a one-point target is the whole source, so
 the two have the same dimension. -/
-theorem Scheme.Hom.topologicalKrullDim_fiber_of_subsingleton {X Y : Scheme.{u}} (f : X ⟶ Y)
+theorem Scheme.Hom.topologicalKrullDim_fiber_of_subsingleton {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y)
     [Subsingleton Y] (y : Y) : topologicalKrullDim (f.fiber y) = topologicalKrullDim X := by
   have hpre : f ⁻¹' {y} = Set.univ :=
     Set.eq_univ_of_forall fun _ => Set.mem_preimage.mpr (Set.mem_singleton_iff.mpr
@@ -200,23 +202,23 @@ theorem Scheme.Hom.topologicalKrullDim_fiber_of_subsingleton {X Y : Scheme.{u}} 
 
 /-- A morphism of the site whose morphism of algebraic spaces is proper is proper on underlying
 schemes. -/
-theorem isProper_toScheme_map_of_isProper_yoneda_map {S : Scheme.{u}} {hS : B.Contains S}
+theorem isProper_toScheme_map_of_isProper_yoneda_map {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
     {T U : BigFppfOver B S hS} (g : T ⟶ U) (hg : Space.IsProper B S hS (yoneda.map g)) :
-    IsProper ((BigFppfOver.toScheme B S hS).map g) := by
+    AlgebraicGeometry.IsProper ((BigFppfOver.toScheme B S hS).map g) := by
   have hstab : (MorphismProperty.inverseImage
-      (@IsProper.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.IsProper.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).IsStableUnderBaseChange :=
     ⟨fun hsq hg ↦ MorphismProperty.IsStableUnderBaseChange.of_isPullback
-      (P := @IsProper) (hsq.map (BigFppfOver.toScheme B S hS)) hg⟩
+      (P := @AlgebraicGeometry.IsProper) (hsq.map (BigFppfOver.toScheme B S hS)) hg⟩
   exact (MorphismProperty.relative_map_iff (F := yoneda)
     (P := MorphismProperty.inverseImage
-      (@IsProper.{u} : MorphismProperty Scheme.{u}) (BigFppfOver.toScheme B S hS))).mp
+      (@AlgebraicGeometry.IsProper.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}) (BigFppfOver.toScheme B S hS))).mp
     ((Space.presheaf_isProper_iff B S hS (yoneda.map g) (isAlgebraicSpace_yoneda B S hS T)
       (isAlgebraicSpace_yoneda B S hS U) (Functor.relativelyRepresentable.map yoneda g)).mp hg)
 
 /-- Pullback of global regular functions along `schemeSpaceMap g` is bijective exactly when
 pullback of global sections along the underlying morphism of schemes is. -/
-private theorem bijective_globalFunctionsMap_iff_appTop {S : Scheme.{u}} {hS : B.Contains S}
+private theorem bijective_globalFunctionsMap_iff_appTop {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
     {T T' : BigFppfOver B S hS} (g : T ⟶ T') :
     Function.Bijective (Space.globalFunctionsMap B S hS (schemeSpaceMap g)) ↔
       Function.Bijective ((BigFppfOver.toScheme B S hS).map g).appTop := by
@@ -258,7 +260,7 @@ the scheme `T` is proper of dimension one over `k` with only constant global fun
 Cohen–Macaulay and equidimensional by Tag 0BY5. -/
 theorem isCohenMacaulay_and_hasRelativeDimension_one_schemeSpaceMap
     {T U : BigFppfOver B integerBase hZ} (g : T ⟶ U) (k : Type u) [Field k]
-    (hU : (BigFppfOver.toScheme B integerBase hZ).obj U = Spec (.of k))
+    (hU : (BigFppfOver.toScheme B integerBase hZ).obj U = AlgebraicGeometry.Spec (.of k))
     (hflat : Space.IsFlat B integerBase hZ (schemeSpaceMap g).hom)
     (hproper : Space.IsProper B integerBase hZ (schemeSpaceMap g).hom)
     (hfp : Space.IsFinitePresentation B integerBase hZ (schemeSpaceMap g).hom)
@@ -267,13 +269,13 @@ theorem isCohenMacaulay_and_hasRelativeDimension_one_schemeSpaceMap
     Space.IsCohenMacaulay B integerBase hZ (schemeSpaceMap g).hom ∧
       Space.HasRelativeDimension 1 B integerBase hZ (schemeSpaceMap g).hom := by
   set F := BigFppfOver.toScheme B integerBase hZ with hF
-  have : Flat (F.map g) := (Space.holdsOnEveryEtaleChart_yoneda_map_iff B integerBase hZ
+  have : AlgebraicGeometry.Flat (F.map g) := (Space.holdsOnEveryEtaleChart_yoneda_map_iff B integerBase hZ
     Flat.isEtaleLocalOnSourceAndTarget g).mp hflat
-  have : LocallyOfFinitePresentation (F.map g) :=
+  have : AlgebraicGeometry.LocallyOfFinitePresentation (F.map g) :=
     (Space.holdsOnEveryEtaleChart_yoneda_map_iff B integerBase hZ
       LocallyOfFinitePresentation.isEtaleLocalOnSourceAndTarget g).mp hfp.1
-  have : IsProper (F.map g) := isProper_toScheme_map_of_isProper_yoneda_map B g hproper
-  have hfib : ∀ v, IsLocallyNoetherian ((F.map g).fiber v) := fun v =>
+  have : AlgebraicGeometry.IsProper (F.map g) := isProper_toScheme_map_of_isProper_yoneda_map B g hproper
+  have hfib : ∀ v, AlgebraicGeometry.IsLocallyNoetherian ((F.map g).fiber v) := fun v =>
     isLocallyNoetherian_fiber_of_locallyOfFinitePresentation (F.map g) v
   have hΓS : Function.Bijective (F.map g).appTop.hom :=
     (bijective_globalFunctionsMap_iff_appTop B g).mp hΓ
@@ -282,8 +284,8 @@ theorem isCohenMacaulay_and_hasRelativeDimension_one_schemeSpaceMap
   have hdimS : topologicalKrullDim (F.obj T) = 1 :=
     (fiberDimension_yoneda_map_of_subsingleton B hZ g hproper.2.1
       ((Space.pointsEquivScheme B integerBase hZ U).symm v)).symm.trans (hdim _)
-  have hBY5 : ∀ (Y : Scheme.{u}) (_ : Y = Spec (.of k)) {X : Scheme.{u}} (f : X ⟶ Y)
-      [IsProper f], topologicalKrullDim X = 1 → Function.Bijective f.appTop.hom →
+  have hBY5 : ∀ (Y : AlgebraicGeometry.Scheme.{u}) (_ : Y = AlgebraicGeometry.Spec (.of k)) {X : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y)
+      [AlgebraicGeometry.IsProper f], topologicalKrullDim X = 1 → Function.Bijective f.appTop.hom →
         IsCohenMacaulay X ∧ TopologicalSpace.Equidimensional X := by
     intro Y hY X f _ hdimX hΓX
     subst hY
@@ -303,17 +305,17 @@ theorem isCohenMacaulay_and_hasRelativeDimension_one_schemeSpaceMap
 /-- When the target of a morphism of algebraic spaces is represented by an object of the site
 whose underlying scheme is the spectrum of a field, relative dimension `d` at a point is
 absolute dimension `d` at that point: over a field the fibre of a chart is the chart itself. -/
-theorem Space.hasRelativeDimensionAt_iff_dimensionAtPoint_of_eq_spec {S : Scheme.{u}}
+theorem Space.hasRelativeDimensionAt_iff_dimensionAtPoint_of_eq_spec {S : AlgebraicGeometry.Scheme.{u}}
     {hS : B.Contains S} {F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (hF : IsAlgebraicSpace B S hS F)
     {V : BigFppfOver B S hS} (k : Type u) [Field k]
-    (hV : (BigFppfOver.toScheme B S hS).obj V = Spec (.of k)) (f : F ⟶ yoneda.obj V)
+    (hV : (BigFppfOver.toScheme B S hS).obj V = AlgebraicGeometry.Spec (.of k)) (f : F ⟶ yoneda.obj V)
     (x : Space.points B S hS F) (d : ℕ∞) :
     Space.HasRelativeDimensionAt d B S hS f x ↔
       Space.dimensionAtPoint B S hS F hF x = (d : WithBot ℕ∞) := by
   have hT : IsAlgebraicSpace B S hS (yoneda.obj V) := isAlgebraicSpace_yoneda B S hS V
   have hiff := Space.holdsOnEveryEtaleChartAtPoint_iff_some B S hS
     (@HasFiberDimensionAt.{u} d) (fiberDimensionAt_isEtaleLocalOnSourceAndTarget d) hF hT f x
-  have hgen : ∀ (Y : Scheme.{u}) (_ : Y = Spec (.of k)) {X : Scheme.{u}} (h : X ⟶ Y) (t : X),
+  have hgen : ∀ (Y : AlgebraicGeometry.Scheme.{u}) (_ : Y = AlgebraicGeometry.Spec (.of k)) {X : AlgebraicGeometry.Scheme.{u}} (h : X ⟶ Y) (t : X),
       topologicalKrullDimAt (h.fiber (h t)) (h.asFiber t) = topologicalKrullDimAt X t := by
     intro Y hY X h t
     subst hY
@@ -364,7 +366,7 @@ local rings have dimension at most one, so Tag 0ADD makes every point lie in a r
 open subspace. Replacing the family by the isomorphic family whose total space is that scheme,
 Tag 0BY5 applies to it. -/
 theorem CurveFamily.isCohenMacaulayDimOneFamily_of_base_eq_spec (Y : CurveFamily B hZ) (k : Type u)
-    [Field k] (hU : (BigFppfOver.toScheme B integerBase hZ).obj Y.base = Spec (.of k))
+    [Field k] (hU : (BigFppfOver.toScheme B integerBase hZ).obj Y.base = AlgebraicGeometry.Spec (.of k))
     (hΓ : HasUniversallyBijectiveGlobalFunctions B hZ Y)
     (hdim : ∀ y, Space.fiberDimension B integerBase hZ Y.toBase.hom y = 1) :
     IsCohenMacaulayDimOneFamily B hZ Y := by
@@ -373,11 +375,11 @@ theorem CurveFamily.isCohenMacaulayDimOneFamily_of_base_eq_spec (Y : CurveFamily
     Space.isAbsolutelySeparated_of_isSeparated_to_affine B integerBase hZ B.contains_terminal
       Y.base (hU ▸ inferInstance) Y.toBase.hom Y.proper.1
   have hnoeth : Space.HasEtaleLocalProperty B integerBase hZ Y.total.obj
-      (fun T : Scheme.{u} => IsLocallyNoetherian T) :=
+      (fun T : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsLocallyNoetherian T) :=
     Space.hasEtaleLocalProperty_isLocallyNoetherian_of_isLocallyOfFiniteType B integerBase hZ
       Y.total.property (schemeSpace Y.base).property Y.toBase.hom Y.proper.2.1.1
       (Space.hasEtaleLocalProperty_of_representable B integerBase hZ (yoneda.obj Y.base)
-        (fun T : Scheme.{u} => IsLocallyNoetherian T) Y.base (Iso.refl _)
+        (fun T : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsLocallyNoetherian T) Y.base (Iso.refl _)
         (by rw [hU]; infer_instance))
   have hdimle : Space.dimension B integerBase hZ Y.total.obj Y.total.property ≤ 1 := by
     refine iSup_le fun x => ?_
@@ -560,17 +562,18 @@ global sections of the quasi-compact, quasi-separated scheme `X` commute with th
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] Space.pointTopology
 
 namespace Space
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-- The fibre dimension is unchanged by precomposition with an isomorphism of the source. -/
 theorem fiberDimension_iso_comp {W X Y : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (e : W ≅ X)
@@ -609,7 +612,7 @@ theorem fiberDimension_eq_comp_of_isPullback {W X Z Y : (BigFppfOver B S hS)ᵒ�
     (hX : IsAlgebraicSpace B S hS X) (hY : IsAlgebraicSpace B S hS Y)
     (hZ : IsAlgebraicSpace B S hS Z) (hf : IsFiniteType B S hS f) :
     fiberDimension B S hS p = fiberDimension B S hS f ∘ pointsMap B S hS Z g := by
-  have hpb : IsAlgebraicSpace B S hS (pullback f g) :=
+  have hpb : IsAlgebraicSpace B S hS (Limits.pullback f g) :=
     isAlgebraicSpace_pullback B S hS f g hX hZ hY
   have hfg : IsFiniteType B S hS (pullback.snd f g) :=
     MorphismProperty.IsStableUnderBaseChange.of_isPullback
@@ -760,7 +763,7 @@ theorem curvesH01_isOpenSubstack_and_factors_iff_of
 
 namespace Space
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-- Pullback of global regular functions along the morphism of algebraic spaces represented by a
 morphism `g` of the site is bijective exactly when pullback of global sections along the
@@ -780,10 +783,10 @@ section OverField
 variable (hpush : ∀ X : CurveFamily B hZ, HasBijectiveGlobalFunctionsOnFieldFibres B hZ X →
     HasUniversallyBijectiveGlobalFunctions B hZ X)
   {T W : BigFppfOver B integerBase hZ} (g : T ⟶ W)
-  (k : Type u) [Field k] (hW : (BigFppfOver.toScheme B integerBase hZ).obj W = Spec (.of k))
-  (hflat : Flat ((BigFppfOver.toScheme B integerBase hZ).map g))
-  (hproper : IsProper ((BigFppfOver.toScheme B integerBase hZ).map g))
-  (hlfp : LocallyOfFinitePresentation ((BigFppfOver.toScheme B integerBase hZ).map g))
+  (k : Type u) [Field k] (hW : (BigFppfOver.toScheme B integerBase hZ).obj W = AlgebraicGeometry.Spec (.of k))
+  (hflat : AlgebraicGeometry.Flat ((BigFppfOver.toScheme B integerBase hZ).map g))
+  (hproper : AlgebraicGeometry.IsProper ((BigFppfOver.toScheme B integerBase hZ).map g))
+  (hlfp : AlgebraicGeometry.LocallyOfFinitePresentation ((BigFppfOver.toScheme B integerBase hZ).map g))
   (hqc : Space.IsQuasiCompact B integerBase hZ (schemeSpaceMap g).hom)
   (hsep : Space.IsSeparated B integerBase hZ (schemeSpaceMap g).hom)
   (hqsep : Space.IsQuasiSeparated B integerBase hZ (schemeSpaceMap g).hom)
@@ -844,12 +847,12 @@ theorem hasBijectiveGlobalFunctionsOnFieldFibres_curveFamilyOfSchemeMorphism
       ((BigFppfOver.toScheme B integerBase hZ).map g)
       ((BigFppfOver.toScheme B integerBase hZ).map v) :=
     Functor.map_isPullback (BigFppfOver.toScheme B integerBase hZ) (IsPullback.of_hasPullback g v)
-  have : IsAffine ((BigFppfOver.toScheme B integerBase hZ).obj W) := by
+  have : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B integerBase hZ).obj W) := by
     rw [hW]; infer_instance
-  have : IsAffine ((BigFppfOver.toScheme B integerBase hZ).obj p.siteObject) :=
-    inferInstanceAs (IsAffine (Spec (.of p.carrier)))
-  have : Flat ((BigFppfOver.toScheme B integerBase hZ).map v) := by
-    have h1 : Flat ((BigFppfOver.toScheme B integerBase hZ).map v ≫ eqToHom hW) :=
+  have : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B integerBase hZ).obj p.siteObject) :=
+    inferInstanceAs (AlgebraicGeometry.IsAffine (AlgebraicGeometry.Spec (.of p.carrier)))
+  have : AlgebraicGeometry.Flat ((BigFppfOver.toScheme B integerBase hZ).map v) := by
+    have h1 : AlgebraicGeometry.Flat ((BigFppfOver.toScheme B integerBase hZ).map v ≫ eqToHom hW) :=
       inferInstance
     have h2 : (BigFppfOver.toScheme B integerBase hZ).map v =
         ((BigFppfOver.toScheme B integerBase hZ).map v ≫ eqToHom hW) ≫ eqToHom hW.symm := by
@@ -858,9 +861,9 @@ theorem hasBijectiveGlobalFunctionsOnFieldFibres_curveFamilyOfSchemeMorphism
     infer_instance
   have := hproper
   have : CompactSpace ((BigFppfOver.toScheme B integerBase hZ).obj T) :=
-    QuasiCompact.compactSpace_of_compactSpace ((BigFppfOver.toScheme B integerBase hZ).map g)
+    AlgebraicGeometry.QuasiCompact.compactSpace_of_compactSpace ((BigFppfOver.toScheme B integerBase hZ).map g)
   have : QuasiSeparatedSpace ((BigFppfOver.toScheme B integerBase hZ).obj T) :=
-    quasiSeparatedSpace_of_quasiSeparated ((BigFppfOver.toScheme B integerBase hZ).map g)
+    AlgebraicGeometry.quasiSeparatedSpace_of_quasiSeparated ((BigFppfOver.toScheme B integerBase hZ).map g)
   have : IsIso ((BigFppfOver.toScheme B integerBase hZ).map g).appTop :=
     (ConcreteCategory.isIso_iff_bijective _).2 hg
   exact (ConcreteCategory.isIso_iff_bijective _).1
@@ -896,12 +899,12 @@ theorem isH01CurveFamily_curveFamilyOfSchemeMorphism_iff_of :
         topologicalKrullDim ((BigFppfOver.toScheme B integerBase hZ).obj T) = 1 := by
   have hcomp : ⇑((BigFppfOver.toScheme B integerBase hZ).map g ≫ eqToHom hW).appTop =
       ⇑((BigFppfOver.toScheme B integerBase hZ).map g).appTop ∘ ⇑(eqToHom hW).appTop := by
-    rw [Scheme.Hom.comp_appTop]
+    rw [AlgebraicGeometry.Scheme.Hom.comp_appTop]
     funext x
     exact ConcreteCategory.comp_apply _ _ x
   have hiso : Function.Bijective ⇑(eqToHom hW).appTop :=
     (ConcreteCategory.isIso_iff_bijective _).1
-      (inferInstanceAs (IsIso (Scheme.Γ.map (eqToHom hW).op)))
+      (inferInstanceAs (IsIso (AlgebraicGeometry.Scheme.Γ.map (eqToHom hW).op)))
   rw [hcomp, Function.Bijective.of_comp_iff _ hiso]
   exact and_congr
     (hasUniversallyBijectiveGlobalFunctions_curveFamilyOfSchemeMorphism_iff_of hpush g k hW hflat
@@ -941,10 +944,10 @@ theorem curvesH01_isOpenSubstack_and_factors_iff_and_over_field_iff_of
           z ⋙ ObjectProperty.ι (IsH01CurveFamily B hZ) = y) ↔
         IsH01CurveFamily B hZ (y.obj (Over.mk (𝟙 U.left))))) ∧
     (∀ {T W : BigFppfOver B integerBase hZ} (g : T ⟶ W) (k : Type u) [Field k]
-      (hW : (BigFppfOver.toScheme B integerBase hZ).obj W = Spec (.of k))
-      (hflat : Flat ((BigFppfOver.toScheme B integerBase hZ).map g))
-      (hproper : IsProper ((BigFppfOver.toScheme B integerBase hZ).map g))
-      (hlfp : LocallyOfFinitePresentation ((BigFppfOver.toScheme B integerBase hZ).map g))
+      (hW : (BigFppfOver.toScheme B integerBase hZ).obj W = AlgebraicGeometry.Spec (.of k))
+      (hflat : AlgebraicGeometry.Flat ((BigFppfOver.toScheme B integerBase hZ).map g))
+      (hproper : AlgebraicGeometry.IsProper ((BigFppfOver.toScheme B integerBase hZ).map g))
+      (hlfp : AlgebraicGeometry.LocallyOfFinitePresentation ((BigFppfOver.toScheme B integerBase hZ).map g))
       (hqc : Space.IsQuasiCompact B integerBase hZ (schemeSpaceMap g).hom)
       (hsep : Space.IsSeparated B integerBase hZ (schemeSpaceMap g).hom)
       (hqsep : Space.IsQuasiSeparated B integerBase hZ (schemeSpaceMap g).hom)
@@ -971,3 +974,4 @@ theorem curvesH01_isOpenSubstack_and_factors_iff_and_over_field_iff_of
 end AlgebraicGeometry
 
 end
+end Stacks

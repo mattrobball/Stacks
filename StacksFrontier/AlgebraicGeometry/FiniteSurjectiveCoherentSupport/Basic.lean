@@ -148,7 +148,7 @@ lemma nontrivial_stalk_unit (W : Scheme.{u}) (x : W) :
 
 /-- The generic point of an integral scheme lies in the support of the direct image of its
 structure sheaf, provided the fibre of the morphism over its image is that point alone. -/
-lemma mem_supp_pushforward_unit {W X : Scheme.{u}} (g : W ⟶ X) [IsFinite g] [IsIntegral W]
+lemma mem_supp_pushforward_unit {W X : Scheme.{u}} (g : W ⟶ X) [IsFinite g] [AlgebraicGeometry.IsIntegral W]
     (hfibre : g.base ⁻¹' ({g (genericPoint W)} : Set X) = {genericPoint W}) :
     g (genericPoint W) ∈ SheafOfModules.supp
       ((Scheme.Modules.pushforward g).obj (SheafOfModules.unit W.ringCatSheaf)) := by
@@ -162,7 +162,7 @@ lemma mem_supp_pushforward_unit {W X : Scheme.{u}} (g : W ⟶ X) [IsFinite g] [I
       (TopCat.Presheaf.stalk (C := Ab.{u})
         (SheafOfModules.unit W.ringCatSheaf).val.presheaf (genericPoint W)) :=
     Module.compHom _ (g.stalkMap (genericPoint W)).hom
-  obtain ⟨e⟩ := _root_.AlgebraicGeometry.stalk_isomorphic_pushforward_of_finite_singleton_fiber
+  obtain ⟨e⟩ := stalk_isomorphic_pushforward_of_finite_singleton_fiber
     g (genericPoint W) hfibre (SheafOfModules.unit W.ringCatSheaf)
   have := (ConcreteCategory.bijective_of_isIso e.hom).injective.nontrivial
   exact exists_ne 0
@@ -221,7 +221,7 @@ field, so the local homomorphism `𝒪_{X,q} ⟶ 𝒪_{W,ξ'}` kills the maximal
 The target point `q` is a variable, with the identification `g ξ' = q` a hypothesis, so that
 transport to another spelling of the point is a `subst` rather than a comparison of stalks along
 `TopCat.Presheaf.stalkSpecializes`. -/
-lemma smul_maximalIdeal_stalk_eq_zero {W X : Scheme.{u}} (g : W ⟶ X) [IsFinite g] [IsIntegral W]
+lemma smul_maximalIdeal_stalk_eq_zero {W X : Scheme.{u}} (g : W ⟶ X) [IsFinite g] [AlgebraicGeometry.IsIntegral W]
     (hfibre : g.base ⁻¹' ({g (genericPoint W)} : Set X) = {genericPoint W})
     (q : X) (hq : g (genericPoint W) = q) :
     (letI : Module (X.presheaf.stalk q)
@@ -254,7 +254,7 @@ lemma smul_maximalIdeal_stalk_eq_zero {W X : Scheme.{u}} (g : W ⟶ X) [IsFinite
       (TopCat.Presheaf.stalk (C := Ab.{u})
         (SheafOfModules.unit W.ringCatSheaf).val.presheaf (genericPoint W)) :=
     Module.compHom _ (g.stalkMap (genericPoint W)).hom
-  obtain ⟨e⟩ := _root_.AlgebraicGeometry.stalk_isomorphic_pushforward_of_finite_singleton_fiber
+  obtain ⟨e⟩ := stalk_isomorphic_pushforward_of_finite_singleton_fiber
     g (genericPoint W) hfibre (SheafOfModules.unit W.ringCatSheaf)
   have hkill : g.stalkMap (genericPoint W) a = 0 := by
     by_contra hne
@@ -273,7 +273,7 @@ lemma smul_maximalIdeal_stalk_eq_zero {W X : Scheme.{u}} (g : W ⟶ X) [IsFinite
 /-- The fibre of a finite morphism out of an integral scheme over the image of the generic point
 is that point alone. -/
 private lemma preimage_singleton_genericPoint_eq {W X : Scheme.{u}} (g : W ⟶ X) [IsFinite g]
-    [IsIntegral W] : g.base ⁻¹' ({g (genericPoint W)} : Set X) = {genericPoint W} := by
+    [AlgebraicGeometry.IsIntegral W] : g.base ⁻¹' ({g (genericPoint W)} : Set X) = {genericPoint W} := by
   have _ : DiscreteTopology (g.base ⁻¹' ({g (genericPoint W)} : Set X)) :=
     isDiscrete_iff_discreteTopology.mp (g.isDiscrete_preimage_singleton (g (genericPoint W)))
   ext z
@@ -286,10 +286,10 @@ private lemma preimage_singleton_genericPoint_eq {W X : Scheme.{u}} (g : W ⟶ X
 /-- The construction behind [Stacks, Tag 01YO], with the closure of the chosen point of the fibre
 supplied as an integral closed subscheme `j : W ⟶ Y` whose generic point lies over `ξ`. -/
 theorem exists_isCoherent_of_pointClosure {X Y Z W : Scheme.{u}} (f : Y ⟶ X) [IsFinite f]
-    [IsLocallyNoetherian X] (i : Z ⟶ X) [IsClosedImmersion i] [IsIntegral Z]
-    (j : W ⟶ Y) [IsClosedImmersion j] [IsIntegral W]
+    [IsLocallyNoetherian X] (i : Z ⟶ X) [IsClosedImmersion i] [AlgebraicGeometry.IsIntegral Z]
+    (j : W ⟶ Y) [IsClosedImmersion j] [AlgebraicGeometry.IsIntegral W]
     (hpoint : f (j (genericPoint W)) = i (genericPoint Z)) :
-    ∃ F : Y.Modules, F.IsCoherent ∧
+    ∃ F : Y.Modules, (Root.SheafOfModules.IsCoherent F) ∧
       SheafOfModules.supp ((Scheme.Modules.pushforward f).obj F) = Set.range i ∧
       (let G := (Scheme.Modules.pushforward f).obj F
        let x := i (genericPoint Z)
@@ -327,7 +327,7 @@ theorem exists_isCoherent_of_pointClosure {X Y Z W : Scheme.{u}} (f : Y ⟶ X) [
         (SheafOfModules.unit W.ringCatSheaf)).IsQuasicoherent :=
       AffinePushforward.pushforward_isQuasicoherent_of_isAffineHom (j ≫ f) _
     intro z hz
-    refine _root_.AlgebraicGeometry.Scheme.Modules.stableUnderSpecialization_supp X _
+    refine AlgebraicGeometry.Scheme.Modules.stableUnderSpecialization_supp X _
       (hxgen.specializes hz) ?_
     rw [← hgpoint]
     exact mem_supp_pushforward_unit (j ≫ f) hfibre
@@ -340,8 +340,8 @@ coherent module `ℱ` on `Y` whose direct image `f_* ℱ` has support exactly `Z
 @[stacks 01YO]
 theorem exists_isCoherent_supp_pushforward_eq_range
     {X Y Z : Scheme.{u}} (f : Y ⟶ X) [IsFinite f] [Surjective f]
-    [IsLocallyNoetherian X] (i : Z ⟶ X) [IsClosedImmersion i] [IsIntegral Z] :
-    ∃ F : Y.Modules, F.IsCoherent ∧
+    [IsLocallyNoetherian X] (i : Z ⟶ X) [IsClosedImmersion i] [AlgebraicGeometry.IsIntegral Z] :
+    ∃ F : Y.Modules, (Root.SheafOfModules.IsCoherent F) ∧
       SheafOfModules.supp ((Scheme.Modules.pushforward f).obj F) = Set.range i ∧
       (let G := (Scheme.Modules.pushforward f).obj F
        let x := i (genericPoint Z)

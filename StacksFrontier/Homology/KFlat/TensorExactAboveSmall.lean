@@ -42,7 +42,8 @@ Fix a degree `k > m` and write `d₁ : C^{k-1} → C^k`, `d₂ : C^k → C^{k+1}
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u v w w' wR wA
 
@@ -89,6 +90,7 @@ theorem flat_quotient_of_rTensor_subtype_injective_small {R : Type u} [CommRing 
 end StacksDraft.TorAmplitude
 
 namespace CochainComplex.KFlat
+open scoped _root_.CochainComplex
 
 variable {R : Type u} [CommRing R]
 
@@ -169,13 +171,14 @@ theorem kFlat_of_isZero_homology_tensorComplex_small
     (C : CochainComplex (ModuleCat.{max u v} R) ℤ) [∀ i, Module.Flat R (C.X i)] (m : ℤ)
     (hC : ∀ (M : ModuleCat.{u} R) (k : ℤ), m < k →
       IsZero ((StacksDraft.TorAmplitude.tensorComplex C M).homology k)) :
-    C.KFlat :=
+    (KFlat C) :=
   kFlat_of_isZero_homology_tensorComplex C m fun M k hk ↦
     isZero_homology_tensorComplex_of_small C m hC M k hk
 
 end CochainComplex.KFlat
 
 namespace CochainComplex.DerivedExtensionScalars.TotalDerivedExtensionScalars
+open scoped _root_.CochainComplex
 
 /-- **Derived extension of scalars is computed termwise** on a complex `C` of flat `R`-modules
 such that, for every `R`-module `M` in the universe of `R`, the termwise tensor product
@@ -193,3 +196,4 @@ theorem comparison_isIso_of_isZero_homology_tensorComplex_small
     CochainComplex.KFlat.isZero_homology_tensorComplex_of_small C m hC M k hk
 
 end CochainComplex.DerivedExtensionScalars.TotalDerivedExtensionScalars
+end Stacks

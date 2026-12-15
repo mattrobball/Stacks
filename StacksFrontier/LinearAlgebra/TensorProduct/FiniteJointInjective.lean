@@ -46,6 +46,7 @@ consumer working over a field discharges them once `Module.Free.of_divisionRing`
 `Module.Flat.of_free` are available as instances.
 -/
 
+namespace Stacks
 @[expose] public section
 
 open scoped TensorProduct
@@ -66,7 +67,7 @@ variable {M : Type v} [AddCommGroup M] [Module R M]
 /-- The `j`-th component of `TensorProduct.piRightHom` is
 `LinearMap.lTensor _ (LinearMap.proj j)`. -/
 theorem piRightHom_apply_eq_lTensor_proj (w : M ⊗[R] (∀ j, N j)) (j : J) :
-    piRightHom R R M N w j = LinearMap.lTensor M (LinearMap.proj j) w := by
+    TensorProduct.piRightHom R R M N w j = LinearMap.lTensor M (LinearMap.proj j) w := by
   induction w using TensorProduct.inductionOn with
   | tmul x f => simp
   | add w w' hw hw' => simp [hw, hw']
@@ -118,10 +119,10 @@ theorem eq_zero_of_lTensor_proj (w : M ⊗[R] (∀ j, N j))
     (h : ∀ j, LinearMap.lTensor M (LinearMap.proj j) w = 0) : w = 0 := by
   classical
   let _ := Fintype.ofFinite J
-  refine (piRight R R M N).injective ?_
+  refine (TensorProduct.piRight R R M N).injective ?_
   rw [map_zero]
   funext j
-  rw [piRight_apply, piRightHom_apply_eq_lTensor_proj]
+  rw [TensorProduct.piRight_apply, piRightHom_apply_eq_lTensor_proj]
   exact h j
 
 end Right
@@ -205,3 +206,4 @@ end Conclusion
 end TensorProduct
 
 end
+end Stacks

@@ -35,13 +35,15 @@ contravariant half of [Stacks, Tag 08JC]
 * [Stacks Project, Tag 08JC](https://stacks.math.columbia.edu/tag/08JC)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite Pretriangulated
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite Pretriangulated
 
 universe u
 
 namespace AlgebraicGeometry.RingedSite
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] HasDerivedCategory.standard
 
@@ -105,3 +107,4 @@ theorem bijective_precomp_of_isIso_derivedSheafHom_map
 end AlgebraicGeometry.RingedSite
 
 end
+end Stacks

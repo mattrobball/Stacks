@@ -49,59 +49,61 @@ there are `φ(n)` of those. It is the sheafification of the comparison
 * [Stacks Project, Tag 03P5](https://stacks.math.columbia.edu/tag/03P5)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 namespace ConstantRootsOfUnity
 
 /-! ### The comparison from the constant presheaf -/
 
 /-- The structure ring homomorphism of the base field into the global functions. -/
-def baseHom (k : Type u) [Field k] {X : Scheme.{u}} (f : X ⟶ Spec (.of k)) :
-    k →+* Scheme.Γ.obj (op X) :=
-  ((Scheme.ΓSpecIso (.of k)).inv ≫ f.appTop).hom
+def baseHom (k : Type u) [Field k] {X : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ AlgebraicGeometry.Spec (.of k)) :
+    k →+* AlgebraicGeometry.Scheme.Γ.obj (op X) :=
+  ((AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).inv ≫ f.appTop).hom
 
 /-- The `n`-th roots of unity of the base field, as units of the global functions. -/
-def cyclicToGlobalUnits (k : Type u) [Field k] [IsAlgClosed k] {X : Scheme.{u}}
-    (f : X ⟶ Spec (.of k)) (n : ℕ) (hn : 0 < n) (hnk : IsUnit (n : k)) :
+def cyclicToGlobalUnits (k : Type u) [Field k] [IsAlgClosed k] {X : AlgebraicGeometry.Scheme.{u}}
+    (f : X ⟶ AlgebraicGeometry.Spec (.of k)) (n : ℕ) (hn : 0 < n) (hnk : IsUnit (n : k)) :
     AddCommGrpCat.of (ULift.{u} (ZMod n)) ⟶
-      AddCommGrpCat.of (Additive ((Scheme.Γ.obj (op X))ˣ)) :=
+      AddCommGrpCat.of (Additive ((AlgebraicGeometry.Scheme.Γ.obj (op X))ˣ)) :=
   AddCommGrpCat.ofHom
     (((MonoidHom.toAdditive
         ((Units.map (baseHom k f).toMonoidHom).comp (rootsOfUnity n k).subtype)).comp
       (zmodAddEquivRootsOfUnity k n hn hnk).toAddMonoidHom).comp
       (AddEquiv.ulift.{0, u} (α := ZMod n)).toAddMonoidHom)
 
-variable (B : BigEtaleSite.{u}) (k : Type u) [Field k] [IsAlgClosed k] {X : Scheme.{u}}
-  (f : X ⟶ Spec (.of k)) (hX : B.Contains X) (n : ℕ) (hn : 0 < n) (hnk : IsUnit (n : k))
+variable (B : BigEtaleSite.{u}) (k : Type u) [Field k] [IsAlgClosed k] {X : AlgebraicGeometry.Scheme.{u}}
+  (f : X ⟶ AlgebraicGeometry.Spec (.of k)) (hX : B.Contains X) (n : ℕ) (hn : 0 < n) (hnk : IsUnit (n : k))
 
 /-- The structure homomorphism of the base field into the sections over an étale object. -/
 def structHom (T : SmallEtale B X hX) :
-    k →+* Scheme.Γ.obj (op ((SmallEtale.toScheme B X hX).obj T)) :=
-  ((Scheme.Γ.map ((SmallEtale.toScheme B X hX).map
+    k →+* AlgebraicGeometry.Scheme.Γ.obj (op ((SmallEtale.toScheme B X hX).obj T)) :=
+  ((AlgebraicGeometry.Scheme.Γ.map ((SmallEtale.toScheme B X hX).map
     ((SmallEtale.finalIsTerminal B X hX).from T)).op).hom).comp (baseHom k f)
 
 omit [IsAlgClosed k] in
 /-- The structure homomorphisms are compatible with restriction along a morphism of the small
 étale site. -/
 theorem structHom_naturality {T T' : SmallEtale B X hX} (g : T' ⟶ T) (x : k) :
-    (Scheme.Γ.map ((SmallEtale.toScheme B X hX).map g).op).hom
+    (AlgebraicGeometry.Scheme.Γ.map ((SmallEtale.toScheme B X hX).map g).op).hom
         (structHom B k f hX T x) = structHom B k f hX T' x := by
   have hcomp : g ≫ (SmallEtale.finalIsTerminal B X hX).from T =
       (SmallEtale.finalIsTerminal B X hX).from T' :=
     (SmallEtale.finalIsTerminal B X hX).hom_ext _ _
-  change (Scheme.Γ.map ((SmallEtale.toScheme B X hX).map g).op).hom
-      ((Scheme.Γ.map ((SmallEtale.toScheme B X hX).map
+  change (AlgebraicGeometry.Scheme.Γ.map ((SmallEtale.toScheme B X hX).map g).op).hom
+      ((AlgebraicGeometry.Scheme.Γ.map ((SmallEtale.toScheme B X hX).map
         ((SmallEtale.finalIsTerminal B X hX).from T)).op).hom (baseHom k f x)) = _
-  change ((Scheme.Γ.map ((SmallEtale.toScheme B X hX).map
+  change ((AlgebraicGeometry.Scheme.Γ.map ((SmallEtale.toScheme B X hX).map
         ((SmallEtale.finalIsTerminal B X hX).from T)).op) ≫
-      (Scheme.Γ.map ((SmallEtale.toScheme B X hX).map g).op)).hom (baseHom k f x) = _
-  rw [← Scheme.Γ.map_comp, ← op_comp, ← Functor.map_comp, hcomp]
+      (AlgebraicGeometry.Scheme.Γ.map ((SmallEtale.toScheme B X hX).map g).op)).hom (baseHom k f x) = _
+  rw [← AlgebraicGeometry.Scheme.Γ.map_comp, ← op_comp, ← Functor.map_comp, hcomp]
   rfl
 
 /-- The comparison from the constant presheaf with value `𝐙/n𝐙` to `𝐆_m`, sending a residue
@@ -126,8 +128,8 @@ def constToUnits :
 of unity `zeta k n hn hnk j` under `structHom`. -/
 theorem constToUnits_app_val (T : SmallEtale B X hX) (j : ZMod n) :
     ((Additive.toMul ((constToUnits B k f hX n hn hnk).app (op T) (ULift.up j)) :
-        (Scheme.Γ.obj (op ((SmallEtale.toScheme B X hX).obj T)))ˣ) :
-        Scheme.Γ.obj (op ((SmallEtale.toScheme B X hX).obj T))) =
+        (AlgebraicGeometry.Scheme.Γ.obj (op ((SmallEtale.toScheme B X hX).obj T)))ˣ) :
+        AlgebraicGeometry.Scheme.Γ.obj (op ((SmallEtale.toScheme B X hX).obj T))) =
       structHom B k f hX T ((zeta k n hn hnk j : kˣ) : k) := rfl
 
 end ConstantRootsOfUnity
@@ -149,8 +151,8 @@ theorem additive_nsmul_toMul (A : Type u) [CommGroup A] (m : ℕ) (x : Additive 
 
 section
 
-variable (B : BigEtaleSite.{u}) (k : Type u) [Field k] [IsAlgClosed k] {X : Scheme.{u}}
-  (f : X ⟶ Spec (.of k)) (hX : B.Contains X) (n : ℕ) (hn : 0 < n) (hnk : IsUnit (n : k))
+variable (B : BigEtaleSite.{u}) (k : Type u) [Field k] [IsAlgClosed k] {X : AlgebraicGeometry.Scheme.{u}}
+  (f : X ⟶ AlgebraicGeometry.Spec (.of k)) (hX : B.Contains X) (n : ℕ) (hn : 0 < n) (hnk : IsUnit (n : k))
   [HasSheafify (SmallEtale.topology B X hX) AddCommGrpCat.{u}]
 
 omit [HasSheafify (SmallEtale.topology B X hX) AddCommGrpCat] in
@@ -267,7 +269,7 @@ theorem constToUnits_isLocallyInjective :
       (constToUnits_app_val B k f hX n hn hnk T.unop a.down).symm.trans
         ((congrArg (fun z => (Additive.toMul z).val) hab).trans
           (constToUnits_app_val B k f hX n hn hnk T.unop b.down))
-    have hzero : (1 : Scheme.Γ.obj (op ((SmallEtale.toScheme B X hX).obj T.unop))) = 0 := by
+    have hzero : (1 : AlgebraicGeometry.Scheme.Γ.obj (op ((SmallEtale.toScheme B X hX).obj T.unop))) = 0 := by
       refine one_eq_zero_of_map_eq_zero (structHom B k f hX T.unop) hne ?_
       rw [map_sub, hval, sub_self]
     have hempty : IsEmpty ((SmallEtale.toScheme B X hX).obj T.unop) :=
@@ -296,10 +298,10 @@ omit [HasSheafify (SmallEtale.topology B X hX) AddCommGrpCat] in
 small étale site, one of the `n` constants. -/
 theorem exists_cover_const_of_pow_eq_one {ζ : k} (hζ : IsPrimitiveRoot ζ n)
     (T : SmallEtale B X hX)
-    (w : Scheme.Γ.obj (op ((SmallEtale.toScheme B X hX).obj T))) (hw : w ^ n = 1) :
+    (w : AlgebraicGeometry.Scheme.Γ.obj (op ((SmallEtale.toScheme B X hX).obj T))) (hw : w ^ n = 1) :
     ∃ (I : Type (u + 1)) (W : I → SmallEtale B X hX) (a : ∀ i, W i ⟶ T) (jj : I → ZMod n),
       Sieve.ofArrows W a ∈ SmallEtale.topology B X hX T ∧
-        ∀ i, (Scheme.Γ.map ((SmallEtale.toScheme B X hX).map (a i)).op).hom w =
+        ∀ i, (AlgebraicGeometry.Scheme.Γ.map ((SmallEtale.toScheme B X hX).map (a i)).op).hom w =
           structHom B k f hX (W i) ((zeta k n hn hnk (jj i) : kˣ) : k) := by
   classical
   have hgeom := fun y => exists_open_pullback_eq_const hn hζ
@@ -344,15 +346,15 @@ theorem constToRoots_isLocallySurjective :
   have hwn : ((Additive.toMul (((kernel.ι (powerSheaf (SmallEtale.topology B X hX)
         (SmallEtale.toScheme B X hX) (unitsPresheaf_isSheaf_smallEtale B X hX)
           n)).hom.app (op T)) s)).val :
-      Scheme.Γ.obj (op ((SmallEtale.toScheme B X hX).obj T))) ^ n = 1 := by
+      AlgebraicGeometry.Scheme.Γ.obj (op ((SmallEtale.toScheme B X hX).obj T))) ^ n = 1 := by
     have h2 : (n • (((kernel.ι (powerSheaf (SmallEtale.topology B X hX)
         (SmallEtale.toScheme B X hX) (unitsPresheaf_isSheaf_smallEtale B X hX)
           n)).hom.app (op T)) s) :
-        Additive ((Scheme.Γ.obj (op ((SmallEtale.toScheme B X hX).obj T)))ˣ)) = 0 := hnsmul
+        Additive ((AlgebraicGeometry.Scheme.Γ.obj (op ((SmallEtale.toScheme B X hX).obj T)))ˣ)) = 0 := hnsmul
     have h5 : (Additive.toMul (((kernel.ι (powerSheaf (SmallEtale.topology B X hX)
         (SmallEtale.toScheme B X hX) (unitsPresheaf_isSheaf_smallEtale B X hX)
           n)).hom.app (op T)) s) :
-        (Scheme.Γ.obj (op ((SmallEtale.toScheme B X hX).obj T)))ˣ) ^ n = 1 :=
+        (AlgebraicGeometry.Scheme.Γ.obj (op ((SmallEtale.toScheme B X hX).obj T)))ˣ) ^ n = 1 :=
       (additive_nsmul_toMul _ n _).symm.trans (congrArg Additive.toMul h2)
     have h6 := congrArg Units.val h5
     rw [Units.val_pow_eq_pow_val, Units.val_one] at h6
@@ -371,7 +373,7 @@ theorem constToRoots_isLocallySurjective :
         (((kernel.ι (powerSheaf (SmallEtale.topology B X hX)
           (SmallEtale.toScheme B X hX) (unitsPresheaf_isSheaf_smallEtale B X hX)
             n)).hom.app (op T)) s))).val =
-      (Scheme.Γ.map ((SmallEtale.toScheme B X hX).map (a i)).op).hom
+      (AlgebraicGeometry.Scheme.Γ.map ((SmallEtale.toScheme B X hX).map (a i)).op).hom
         (Additive.toMul (((kernel.ι (powerSheaf (SmallEtale.topology B X hX)
           (SmallEtale.toScheme B X hX) (unitsPresheaf_isSheaf_smallEtale B X hX)
             n)).hom.app (op T)) s)).val := rfl
@@ -409,7 +411,7 @@ The isomorphism depends on the choice of isomorphism `𝐙/n𝐙 ≅ μ_n(k)` ma
   sga "4½ Arcata 3.3.5" "more general",
   sga "5 VI 3.2" "partial"]
 def constantZModSheafIsoRootsOfUnitySheaf (B : BigEtaleSite.{u}) (k : Type u) [Field k]
-    [IsAlgClosed k] {X : Scheme.{u}} (f : X ⟶ Spec (.of k)) (hX : B.Contains X) (n : ℕ)
+    [IsAlgClosed k] {X : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ AlgebraicGeometry.Spec (.of k)) (hX : B.Contains X) (n : ℕ)
     (hn : 0 < n) (hnk : IsUnit (n : k))
     [HasSheafify (SmallEtale.topology B X hX) AddCommGrpCat.{u}]
     [(SmallEtale.topology B X hX).WEqualsLocallyBijective AddCommGrpCat.{u}] :
@@ -440,3 +442,4 @@ def constantZModSheafIsoRootsOfUnitySheaf (B : BigEtaleSite.{u}) (k : Type u) [F
 end AlgebraicGeometry
 
 end
+end Stacks

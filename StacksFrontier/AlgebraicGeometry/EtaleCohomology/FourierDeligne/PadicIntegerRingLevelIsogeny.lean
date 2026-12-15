@@ -153,36 +153,36 @@ section Sheaves
 
 attribute [local instance] padicIntAlgebraOfRat
 
-variable (B : BigEtaleSite.{u}) (X : B.Scheme) [ConnectedSpace X.obj] (x : GeometricPoint X.obj)
+variable (B : AlgebraicGeometry.BigEtaleSite.{u}) (X : B.Scheme) [ConnectedSpace X.obj] (x : AlgebraicGeometry.GeometricPoint X.obj)
   {ℓ : ℕ} [Fact ℓ.Prime] {m r : ℕ}
   [∀ (n : ℕ) (S T : B.Scheme) (f : T ⟶ S),
     ((AlgebraicGeometry.smallEtaleBaseChange B f).sheafPushforwardContinuous
       (ModuleCat.{u + 1} (ZMod (ℓ ^ (n + 1))))
-      (SmallEtale.topology B S.obj S.property)
-      (SmallEtale.topology B T.obj T.property)).IsRightAdjoint]
-  [∀ (n : ℕ) (T : B.Scheme) (V : SmallEtale B T.obj T.property),
-    HasWeakSheafify ((SmallEtale.topology B T.obj T.property).over V)
+      (AlgebraicGeometry.SmallEtale.topology B S.obj S.property)
+      (AlgebraicGeometry.SmallEtale.topology B T.obj T.property)).IsRightAdjoint]
+  [∀ (n : ℕ) (T : B.Scheme) (V : AlgebraicGeometry.SmallEtale B T.obj T.property),
+    HasWeakSheafify ((AlgebraicGeometry.SmallEtale.topology B T.obj T.property).over V)
       (ModuleCat.{u + 1} (ZMod (ℓ ^ (n + 1))))]
-  [∀ n : ℕ, HasWeakSheafify (SmallEtale.topology B X.obj X.property)
+  [∀ n : ℕ, HasWeakSheafify (AlgebraicGeometry.SmallEtale.topology B X.obj X.property)
     (ModuleCat.{u + 1} (ZMod (ℓ ^ (n + 1))))]
-  [IsNoetherian X.obj]
+  [AlgebraicGeometry.IsNoetherian X.obj]
   {E : Type} [Field E] [Algebra ℚ_[ℓ] E] [FiniteDimensional ℚ_[ℓ] E] {D : ℕ}
   (β : Module.Basis (Fin D) ℤ_[ℓ] (integralClosure ℤ_[ℓ] E))
 
 omit [∀ (n : ℕ) (S T : B.Scheme) (f : T ⟶ S),
     ((AlgebraicGeometry.smallEtaleBaseChange B f).sheafPushforwardContinuous
       (ModuleCat.{u + 1} (ZMod (ℓ ^ (n + 1))))
-      (SmallEtale.topology B S.obj S.property)
-      (SmallEtale.topology B T.obj T.property)).IsRightAdjoint]
-  [∀ (n : ℕ) (T : B.Scheme) (V : SmallEtale B T.obj T.property),
-    HasWeakSheafify ((SmallEtale.topology B T.obj T.property).over V)
+      (AlgebraicGeometry.SmallEtale.topology B S.obj S.property)
+      (AlgebraicGeometry.SmallEtale.topology B T.obj T.property)).IsRightAdjoint]
+  [∀ (n : ℕ) (T : B.Scheme) (V : AlgebraicGeometry.SmallEtale B T.obj T.property),
+    HasWeakSheafify ((AlgebraicGeometry.SmallEtale.topology B T.obj T.property).over V)
       (ModuleCat.{u + 1} (ZMod (ℓ ^ (n + 1))))]
-  [∀ n : ℕ, HasWeakSheafify (SmallEtale.topology B X.obj X.property)
+  [∀ n : ℕ, HasWeakSheafify (AlgebraicGeometry.SmallEtale.topology B X.obj X.property)
     (ModuleCat.{u + 1} (ZMod (ℓ ^ (n + 1))))]
   [AlgebraicGeometry.IsNoetherian X.obj] in
 /-- **The lisse sheaf of `N · 1` on a level module is multiplication by `N`.** -/
 theorem lisseEtaleSheaf_map_levelModuleHom_nsmul_one
-    {ρ : EtaleFundamentalGroup X.obj x →* GL (Fin r) ℤ_[ℓ]}
+    {ρ : AlgebraicGeometry.EtaleFundamentalGroup X.obj x →* GL (Fin r) ℤ_[ℓ]}
     (hρ : Continuous ρ) (N : ℕ)
     (h : ∀ g, (N • (1 : Matrix (Fin r) (Fin r) ℤ_[ℓ])) * (ρ g).val =
       (ρ g).val * (N • (1 : Matrix (Fin r) (Fin r) ℤ_[ℓ]))) (k : ℕ) :
@@ -194,18 +194,18 @@ theorem lisseEtaleSheaf_map_levelModuleHom_nsmul_one
 omit [∀ (n : ℕ) (S T : B.Scheme) (f : T ⟶ S),
     ((AlgebraicGeometry.smallEtaleBaseChange B f).sheafPushforwardContinuous
       (ModuleCat.{u + 1} (ZMod (ℓ ^ (n + 1))))
-      (SmallEtale.topology B S.obj S.property)
-      (SmallEtale.topology B T.obj T.property)).IsRightAdjoint]
-  [∀ (n : ℕ) (T : B.Scheme) (V : SmallEtale B T.obj T.property),
-    HasWeakSheafify ((SmallEtale.topology B T.obj T.property).over V)
+      (AlgebraicGeometry.SmallEtale.topology B S.obj S.property)
+      (AlgebraicGeometry.SmallEtale.topology B T.obj T.property)).IsRightAdjoint]
+  [∀ (n : ℕ) (T : B.Scheme) (V : AlgebraicGeometry.SmallEtale B T.obj T.property),
+    HasWeakSheafify ((AlgebraicGeometry.SmallEtale.topology B T.obj T.property).over V)
       (ModuleCat.{u + 1} (ZMod (ℓ ^ (n + 1))))]
-  [∀ n : ℕ, HasWeakSheafify (SmallEtale.topology B X.obj X.property)
+  [∀ n : ℕ, HasWeakSheafify (AlgebraicGeometry.SmallEtale.topology B X.obj X.property)
     (ModuleCat.{u + 1} (ZMod (ℓ ^ (n + 1))))]
   [AlgebraicGeometry.IsNoetherian X.obj] in
 /-- **The lisse sheaves of intertwiners `A`, `A'` with `A' A = N · 1` compose to `N`.** -/
 private theorem lisseEtaleSheaf_map_levelModuleHom_comp_of_mul {r' : ℕ}
-    {ρ : EtaleFundamentalGroup X.obj x →* GL (Fin r) ℤ_[ℓ]}
-    {ρ' : EtaleFundamentalGroup X.obj x →* GL (Fin r') ℤ_[ℓ]} (hρ : Continuous ρ)
+    {ρ : AlgebraicGeometry.EtaleFundamentalGroup X.obj x →* GL (Fin r) ℤ_[ℓ]}
+    {ρ' : AlgebraicGeometry.EtaleFundamentalGroup X.obj x →* GL (Fin r') ℤ_[ℓ]} (hρ : Continuous ρ)
     (hρ' : Continuous ρ') (A : Matrix (Fin r') (Fin r) ℤ_[ℓ])
     (hA : ∀ g, A * (ρ g).val = (ρ' g).val * A) (A' : Matrix (Fin r) (Fin r') ℤ_[ℓ])
     (hA' : ∀ g, A' * (ρ' g).val = (ρ g).val * A') (N : ℕ)
@@ -216,10 +216,10 @@ private theorem lisseEtaleSheaf_map_levelModuleHom_comp_of_mul {r' : ℕ}
     rw [← h, Matrix.mul_assoc, hA, ← Matrix.mul_assoc, hA', Matrix.mul_assoc])]
   exact lisseEtaleSheaf_map_levelModuleHom_nsmul_one B X x hρ _ _ _
 
-omit [∀ (n : ℕ) (T : B.Scheme) (V : SmallEtale B T.obj T.property),
-    HasWeakSheafify ((SmallEtale.topology B T.obj T.property).over V)
+omit [∀ (n : ℕ) (T : B.Scheme) (V : AlgebraicGeometry.SmallEtale B T.obj T.property),
+    HasWeakSheafify ((AlgebraicGeometry.SmallEtale.topology B T.obj T.property).over V)
       (ModuleCat.{u + 1} (ZMod (ℓ ^ (n + 1))))]
-  [∀ n : ℕ, HasWeakSheafify (SmallEtale.topology B X.obj X.property)
+  [∀ n : ℕ, HasWeakSheafify (AlgebraicGeometry.SmallEtale.topology B X.obj X.property)
     (ModuleCat.{u + 1} (ZMod (ℓ ^ (n + 1))))] in
 /-- **Levels of an `O_E`-model against the levels of `ℱ_ρ`**: integral intertwiners `A`, `A'`
 between `Res_β τ_O` and `ρ` with `A A' = A' A = ℓᵃ` give, at every level `n`, an `ℓᵃ`-isogeny of
@@ -227,11 +227,11 @@ sheaves of `ℤ_ℓ`-modules between `ℱ_{τ_O mod ℓ^{n+1}}` (scalars restric
 `ℤ_ℓ → O_E/ℓ^{n+1}`) and the `n`-th level of `ℱ_ρ`, carrying multiplication by `o ∈ O_E` to the
 map of levels of every intertwiner `M` of `ρ` with `A Res_β(o) = M A` and `A' M = Res_β(o) A'`. -/
 theorem exists_levelIsogeny_lisseEtaleSheaf_padicTower
-    (τO : EtaleFundamentalGroup X.obj x →* GL (Fin m) (integralClosure ℤ_[ℓ] E))
+    (τO : AlgebraicGeometry.EtaleFundamentalGroup X.obj x →* GL (Fin m) (integralClosure ℤ_[ℓ] E))
     (hτO : ∀ k : ℕ, IsOpen (((Matrix.GeneralLinearGroup.map (Ideal.Quotient.mk
       (Ideal.span {(ℓ : integralClosure ℤ_[ℓ] E) ^ k}))).comp τO).ker :
-        Set (EtaleFundamentalGroup X.obj x)))
-    (ρ : EtaleFundamentalGroup X.obj x →* GL (Fin r) ℤ_[ℓ]) (hρ : Continuous ρ)
+        Set (AlgebraicGeometry.EtaleFundamentalGroup X.obj x)))
+    (ρ : AlgebraicGeometry.EtaleFundamentalGroup X.obj x →* GL (Fin r) ℤ_[ℓ]) (hρ : Continuous ρ)
     (A : Matrix (Fin r) (Fin (m * D)) ℤ_[ℓ])
     (hA : ∀ g, A * (restrictScalarsRepresentation B X x β τO g).val = (ρ g).val * A)
     (A' : Matrix (Fin (m * D)) (Fin r) ℤ_[ℓ])

@@ -51,9 +51,10 @@ homeomorphism.
 * [Stacks Project, Tag 09B0](https://stacks.math.columbia.edu/tag/09B0)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits
+open _root_.AlgebraicGeometry CategoryTheory CategoryTheory.Limits
 
 namespace AlgebraicGeometry.ProEtale
 
@@ -153,3 +154,4 @@ theorem exists_faithfullyFlat_indZariski_wLocal_extremallyDisconnected (A : Type
 end AlgebraicGeometry.ProEtale
 
 end
+end Stacks

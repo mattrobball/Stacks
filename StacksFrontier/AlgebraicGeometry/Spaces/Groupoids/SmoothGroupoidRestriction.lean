@@ -62,15 +62,17 @@ condition is one-sided, it follows from
 * [Stacks Project, Tag 04YN](https://stacks.math.columbia.edu/tag/04YN)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.GroupoidInAlgebraicSpaces
+open scoped _root_.AlgebraicGeometry
 
-variable {C : BigFppfSite.{u}} {S : Scheme.{u}} {hS : C.Contains S}
+variable {C : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : C.Contains S}
   {B : AlgebraicSpaces C S hS}
   (G : GroupoidInAlgebraicSpaces C S hS B) (Z : Subfunctor G.objects.obj)
   (hZ : IsAlgebraicSpace C S hS Z.toFunctor)
@@ -271,3 +273,4 @@ theorem isSmoothGroupoid_restrict_invariantOpen (hG : IsSmooth C S hS G)
 end AlgebraicGeometry.GroupoidInAlgebraicSpaces
 
 end
+end Stacks

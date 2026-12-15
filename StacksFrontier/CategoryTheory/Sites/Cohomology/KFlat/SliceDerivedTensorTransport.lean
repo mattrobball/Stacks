@@ -68,7 +68,7 @@ universe d u
 
 namespace Stacks.Cohomology.SliceDerivedTensor
 
-variable (X : RingedSite.{u, u, u}) (U : X.C)
+variable (X : AlgebraicGeometry.RingedSite.{u, u, u}) (U : X.C)
   [HasSheafify X.J AddCommGrpCat.{u}]
   [X.J.WEqualsLocallyBijective AddCommGrpCat.{u}]
   [HasSheafify (X.J.over U) AddCommGrpCat.{u}]
@@ -175,7 +175,7 @@ instance hasTotal_mapBicomplex_restriction (K L : CochainComplex (Modules X.O) �
           (ComplexShape.up ℤ) (ComplexShape.up ℤ)).obj K).obj L))
       (ComplexShape.up ℤ) :=
   HomologicalComplex₂.hasTotal_of_iso
-    (Functor.mapBifunctorBicomplexIso (sheafTensor X.O) (sheafTensor (X.O.over U))
+    (CategoryTheory.Functor.mapBifunctorBicomplexIso (sheafTensor X.O) (sheafTensor (X.O.over U))
       (restriction X U) (restriction X U) (restriction X U)
       (sliceTensorIso X U) (ComplexShape.up ℤ) (ComplexShape.up ℤ)
       (fun f N => sliceTensorIso_naturality_left X U f N)

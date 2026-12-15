@@ -176,7 +176,7 @@ def kummerClass : Sheaf.H.{u + 1, u + 1} (Stacks.Kummer.rootsOfUnitySheaf.{u, u 
       (@Stacks.Divisors.picardClass _ σ.ker
         (Stacks.Hilbert.isEffectiveCartierDivisor_ker_section σ hσ)))
 
-variable [IsAlgClosed Ω] [IsCurve Ω pZ] [Smooth pZ] [IsProper pZ]
+variable [IsAlgClosed Ω] [AlgebraicGeometry.IsCurve Ω pZ] [Smooth pZ] [IsProper pZ]
   [HasExt.{u + 1} (Sheaf Z.smallEtaleTopology AddCommGrpCat.{u + 1})]
 
 include sq in
@@ -206,7 +206,7 @@ theorem smoothProperCurveTrace_pullback_kummerClass (hℓΩ : IsUnit (ℓ : Ω))
   rw [h1, Stacks.Kummer.smoothProperCurveTrace_kummerδ,
     Stacks.Kummer.etaleH1MultiplicativeAddEquivPicard_naturality, AddEquiv.apply_symm_apply]
   have := picardDegree_schemePullbackClass_picardClass_ker p σ hσ t sq
-    (IsCurve.topologicalKrullDim_eq_one (f := pZ)).le
+    (AlgebraicGeometry.IsCurve.topologicalKrullDim_eq_one (f := pZ)).le
   change ((Stacks.Picard.picardDegree pZ _
     (Stacks.Picard.schemePullbackClass h (Stacks.Divisors.picardClass σ.ker)) : ℤ) : ZMod ℓ) = 1
   rw [this, Int.cast_one]

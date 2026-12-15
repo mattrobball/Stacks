@@ -41,15 +41,17 @@ pullback `modulePullback` of Stacks 03LU, and so inherits from it:
 * [Stacks Project, Tag 0DKL](https://stacks.math.columbia.edu/tag/0DKL)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
   {X X' Y Y' : AlgebraicSpaces B S hS}
 
 /-- The pullback of a zero module along a morphism of algebraic spaces is zero. -/
@@ -66,10 +68,10 @@ theorem isZero_smallEtalePullbackModules_obj (g : X' ⟶ X)
 of a quasi-coherent module is quasi-coherent. -/
 theorem isQuasicoherentOnSite_smallEtalePullbackModules_obj (g : X' ⟶ X)
     (M : SheafOfModules.{u} (ringedToposStructureRingSheaf B S hS X))
-    (hM : M.IsQuasicoherentOnSite) :
-    ((Stacks.Sheaves.RingedToposModules.RingedToposHom.pullbackModules
+    (hM : (Stacks.SheafOfModules.IsQuasicoherentOnSite M)) :
+    (Stacks.SheafOfModules.IsQuasicoherentOnSite ((Stacks.Sheaves.RingedToposModules.RingedToposHom.pullbackModules
       (X := smallEtaleRingedTopos B S hS X') (Y := smallEtaleRingedTopos B S hS X)
-        (smallEtaleRingedToposHom B S hS g).toModulesHom).obj M).IsQuasicoherentOnSite :=
+        (smallEtaleRingedToposHom B S hS g).toModulesHom).obj M)) :=
   SheafOfModules.IsQuasicoherentOnSite.of_iso
     ((pullbackModulesIsoModulePullback B S hS g).app M).symm
     (isQuasicoherentOnSite_modulePullback_of_isQuasicoherentOnSite B S hS g M hM)
@@ -81,13 +83,13 @@ over `Y` along `f`, then for a cartesian square `X' = X ×_Y Y'` the pullback `(
 theorem isFlatOverAtGeometricPoint_smallEtalePullbackModules_obj {g' : X' ⟶ X} {f' : X' ⟶ Y'}
     {f : X ⟶ Y} {g : Y' ⟶ Y} (hpb : IsPullback g' f' f g)
     (M : SheafOfModules.{u} (ringedToposStructureRingSheaf B S hS X))
-    (hM : M.IsQuasicoherentOnSite) (hfl : IsFlatOver B S hS X.property f.hom M)
+    (hM : (Stacks.SheafOfModules.IsQuasicoherentOnSite M)) (hfl : IsFlatOver B S hS X.property f.hom M)
     (x' : GeometricPoint B S hS X'.obj) :
     IsFlatOverAtGeometricPoint B S hS f'
       ((Stacks.Sheaves.RingedToposModules.RingedToposHom.pullbackModules
         (X := smallEtaleRingedTopos B S hS X') (Y := smallEtaleRingedTopos B S hS X)
           (smallEtaleRingedToposHom B S hS g').toModulesHom).obj M) x' := by
-  have h2 : ((modulePullback B S hS g').obj M).IsQuasicoherentOnSite :=
+  have h2 : (Stacks.SheafOfModules.IsQuasicoherentOnSite ((modulePullback B S hS g').obj M)) :=
     isQuasicoherentOnSite_modulePullback_of_isQuasicoherentOnSite B S hS g' M hM
   exact (@isFlatOver_iff_forall_isFlatOverAtGeometricPoint B S hS _ _ f' _
     (isQuasicoherentOnSite_smallEtalePullbackModules_obj g' M hM)).1
@@ -109,3 +111,4 @@ theorem isFlatOver_smallEtalePullbackModules_obj_comp (j : X' ⟶ X) (hj : IsEta
 end AlgebraicGeometry.Space
 
 end
+end Stacks

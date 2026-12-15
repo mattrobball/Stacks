@@ -56,11 +56,13 @@ since the regular module's pieces are the algebra's own.
 
 @[expose] public section
 
+namespace Stacks
 open CategoryTheory CategoryTheory.Limits
 
 universe t a v u
 
 namespace SheafOfModules
+open scoped _root_.SheafOfModules
 
 namespace DifferentialGradedModule
 
@@ -177,8 +179,8 @@ private theorem actionCochain_delta {A : DifferentialGradedAlgebra.{t, a} R}
     SheafOfModules.comp_val, PresheafOfModules.comp_app,
     ModuleCat.comp_apply]
   simp only [Int.reduceNeg, Category.assoc, ComplexShape.up_Rel, neg_add_cancel_comm,
-    sub_add_cancel, HomologicalComplex.eqToHom_comp_d, Int.negOnePow_zero, one_smul, add_val,
-    comp_val, PresheafOfModules.add_app, PresheafOfModules.comp_app, ModuleCat.hom_add,
+    sub_add_cancel, HomologicalComplex.eqToHom_comp_d, Int.negOnePow_zero, one_smul, _root_.SheafOfModules.add_val,
+    _root_.SheafOfModules.comp_val, PresheafOfModules.add_app, PresheafOfModules.comp_app, ModuleCat.hom_add,
     ModuleCat.hom_comp, LinearMap.add_apply, LinearMap.coe_comp, Function.comp_apply,
     ConcreteCategory.hom_ofHom, LinearMap.coe_mk, AddHom.coe_mk]
   have hM := M.leibniz (-1) p U (y.eval U) a
@@ -980,3 +982,4 @@ theorem coneIdentity_hom_equiv_sections (A : DifferentialGradedAlgebra.{t, a} R)
 end DifferentialGradedModule
 
 end SheafOfModules
+end Stacks

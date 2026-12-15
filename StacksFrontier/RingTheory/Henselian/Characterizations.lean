@@ -49,6 +49,7 @@ algebras in a single universe; the four conditions here quantify over algebras i
 
 @[expose] public section
 
+namespace Stacks
 open IsLocalRing Polynomial TensorProduct
 
 universe u v
@@ -417,3 +418,4 @@ theorem henselian_tfae (R : Type u) [CommRing R] [IsLocalRing R] :
   tfae_finish
 
 end IsLocalRing
+end Stacks

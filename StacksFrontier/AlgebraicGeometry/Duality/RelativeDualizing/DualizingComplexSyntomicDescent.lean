@@ -136,8 +136,8 @@ is needed; the two conversions to the honest derived functors happen once each.
 @[expose] public noncomputable section
 
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits CategoryTheory.MonoidalCategory
-open CochainComplex.DerivedExtensionScalars
-open RingedSpaceModuleAdjunction
+open _root_.Stacks.CochainComplex.DerivedExtensionScalars
+open _root_.Stacks.RingedSpaceModuleAdjunction
 open Stacks.Cohomology.DerivedAdjunctionOnRingedSpaces (derivedPullback)
 
 universe u
@@ -148,7 +148,7 @@ namespace AlgebraicGeometry
 
 /-- The inclusion of an affine open `V ⊆ f⁻¹(U)` into an affine open `U` of the target, read on
 spectra, is the spectrum of `f.appLE U V`. -/
-theorem IsAffineOpen.isoSpec_hom_specMap_appLE {X Y : Scheme.{u}} (f : X ⟶ Y)
+theorem _root_.Stacks.AlgebraicGeometry.IsAffineOpen.isoSpec_hom_specMap_appLE {X Y : Scheme.{u}} (f : X ⟶ Y)
     {U : Y.Opens} (hU : IsAffineOpen U) {V : X.Opens} (hV : IsAffineOpen V)
     (hVU : V ≤ f ⁻¹ᵁ U) :
     hV.isoSpec.hom ≫ Spec.map (f.appLE U V hVU) = f.resLE U V hVU ≫ hU.isoSpec.hom := by
@@ -157,15 +157,15 @@ theorem IsAffineOpen.isoSpec_hom_specMap_appLE {X Y : Scheme.{u}} (f : X ⟶ Y)
 
 namespace Scheme.Modules
 
-attribute [local instance] AlgebraicGeometry.preservesFiniteLimits_modulesPullback_of_flat
-  AlgebraicGeometry.preservesFiniteColimits_modulesPullback
-  AlgebraicGeometry.pullback_additive
+attribute [local instance] Stacks.AlgebraicGeometry.preservesFiniteLimits_modulesPullback_of_flat
+  Stacks.AlgebraicGeometry.preservesFiniteColimits_modulesPullback
+  Stacks.AlgebraicGeometry.pullback_additive
 
 /-- **The pullback square of an open restriction.** For a commutative square `i ≫ f = g ≫ j` of
 morphisms of schemes with `i` and `j` open immersions, restricting a pullback along `f` to the
 source of `i` is pulling back along `g` the restriction along `j`. Both are degreewise pullback
 along the common composite. -/
-def pullbackRestrictionSquareIso {X Y X' Y' : Scheme.{u}} (f : X ⟶ Y) (g : X' ⟶ Y')
+def _root_.Stacks.AlgebraicGeometry.Scheme.Modules.pullbackRestrictionSquareIso {X Y X' Y' : Scheme.{u}} (f : X ⟶ Y) (g : X' ⟶ Y')
     (i : X' ⟶ X) (j : Y' ⟶ Y) [IsOpenImmersion i] [IsOpenImmersion j] (h : i ≫ f = g ≫ j) :
     Scheme.Modules.pullback f ⋙ Scheme.Modules.restrictFunctor i ≅
       Scheme.Modules.restrictFunctor j ⋙ Scheme.Modules.pullback g :=
@@ -177,7 +177,7 @@ def pullbackRestrictionSquareIso {X Y X' Y' : Scheme.{u}} (f : X ⟶ Y) (g : X' 
 
 /-- `AlgebraicGeometry.Scheme.Modules.pullbackRestrictionSquareIso` on unbounded derived
 categories, for a square whose two horizontal arrows are flat. -/
-def derivedPullbackRestrictionSquareIso {X Y X' Y' : Scheme.{u}} (f : X ⟶ Y) (g : X' ⟶ Y')
+def _root_.Stacks.AlgebraicGeometry.Scheme.Modules.derivedPullbackRestrictionSquareIso {X Y X' Y' : Scheme.{u}} (f : X ⟶ Y) (g : X' ⟶ Y')
     [Flat f] [Flat g] (i : X' ⟶ X) (j : Y' ⟶ Y) [IsOpenImmersion i] [IsOpenImmersion j]
     (h : i ≫ f = g ≫ j) :
     (Scheme.Modules.pullback f).mapDerivedCategory ⋙
@@ -185,19 +185,19 @@ def derivedPullbackRestrictionSquareIso {X Y X' Y' : Scheme.{u}} (f : X ⟶ Y) (
       (Scheme.Modules.restrictFunctor j).mapDerivedCategory ⋙
         (Scheme.Modules.pullback g).mapDerivedCategory :=
   Functor.mapDerivedCategoryCompIso _ _ ≪≫
-    Functor.mapDerivedCategoryCongr (pullbackRestrictionSquareIso f g i j h) ≪≫
+    Stacks.CategoryTheory.Functor.mapDerivedCategoryCongr (Stacks.AlgebraicGeometry.Scheme.Modules.pullbackRestrictionSquareIso f g i j h) ≪≫
     (Functor.mapDerivedCategoryCompIso _ _).symm
 
 /-- **Along a flat morphism the derived pullback is degreewise pullback.** This is
 `AlgebraicGeometry.SpecField.derivedPullbackMapDerivedIso` with the exactness of degreewise
 pullback supplied by flatness. -/
-def derivedPullbackIsoMapDerivedCategory {X Y : Scheme.{u}} (f : X ⟶ Y) [Flat f] :
+def _root_.Stacks.AlgebraicGeometry.Scheme.Modules.derivedPullbackIsoMapDerivedCategory {X Y : Scheme.{u}} (f : X ⟶ Y) [Flat f] :
     derivedPullback f.toLRSHom.toShHom ≅ (Scheme.Modules.pullback f).mapDerivedCategory :=
   letI : PreservesFiniteLimits (modulePullback f.toLRSHom.toShHom) :=
     preservesFiniteLimits_modulePullback_of_isFlat _ fun x => Flat.stalkMap f x
   letI : PreservesFiniteColimits (modulePullback f.toLRSHom.toShHom) :=
     preservesFiniteColimits_modulePullback _
-  SpecField.derivedPullbackMapDerivedIso f.toLRSHom.toShHom
+  Stacks.AlgebraicGeometry.SpecField.derivedPullbackMapDerivedIso f.toLRSHom.toShHom
 
 /-- **The affine comparison square at two nested affine opens.** Let `f : X ⟶ Y` be flat, let `U`
 be an affine open of `Y` and `V` an affine open of `X` with `f(V) ⊆ U`. Pulling back to `V` the
@@ -206,7 +206,7 @@ sheaves associated to its extension of scalars along `f.appLE U V`, read on `V`.
 
 This is [Stacks, Tag 01I9] conjugated by the two canonical isomorphisms `U ≅ Spec Γ(Y, U)` and
 `V ≅ Spec Γ(X, V)`, which identify `f|_V : V ⟶ U` with `Spec (f.appLE U V)`. -/
-def affineModelPullbackIso {X Y : Scheme.{u}} (f : X ⟶ Y) [Flat f]
+def _root_.Stacks.AlgebraicGeometry.Scheme.Modules.affineModelPullbackIso {X Y : Scheme.{u}} (f : X ⟶ Y) [Flat f]
     {U : Y.Opens} (hU : IsAffineOpen U) {V : X.Opens} (hV : IsAffineOpen V)
     (hVU : V ≤ f ⁻¹ᵁ U) :
     (tilde.functor Γ(Y, U) ⋙ Scheme.Modules.restrictFunctor hU.isoSpec.hom) ⋙
@@ -215,16 +215,16 @@ def affineModelPullbackIso {X Y : Scheme.{u}} (f : X ⟶ Y) [Flat f]
         (tilde.functor Γ(X, V) ⋙ Scheme.Modules.restrictFunctor hV.isoSpec.hom) :=
   Functor.associator _ _ _ ≪≫
     Functor.isoWhiskerLeft _
-      (pullbackRestrictionSquareIso (Spec.map (f.appLE U V hVU)) (f.resLE U V hVU)
-        hV.isoSpec.hom hU.isoSpec.hom (hU.isoSpec_hom_specMap_appLE f hV hVU)).symm ≪≫
+      (Stacks.AlgebraicGeometry.Scheme.Modules.pullbackRestrictionSquareIso (Spec.map (f.appLE U V hVU)) (f.resLE U V hVU)
+        hV.isoSpec.hom hU.isoSpec.hom ((Stacks.AlgebraicGeometry.IsAffineOpen.isoSpec_hom_specMap_appLE (hU := hU) f hV hVU))).symm ≪≫
     (Functor.associator _ _ _).symm ≪≫
-    Functor.isoWhiskerRight (pullbackTildeIso Γ(Y, U) Γ(X, V) (f.appLE U V hVU)) _ ≪≫
+    Functor.isoWhiskerRight (Stacks.AlgebraicGeometry.pullbackTildeIso Γ(Y, U) Γ(X, V) (f.appLE U V hVU)) _ ≪≫
     Functor.associator _ _ _
 
 /-- `AlgebraicGeometry.Scheme.Modules.affineModelPullbackIso` on unbounded derived categories,
 with derived extension of scalars on the right: along a flat ring map extension of scalars is
 exact, so its left derived functor is the degreewise one. -/
-def affineModelPullbackDerivedIso {X Y : Scheme.{u}} (f : X ⟶ Y) [Flat f]
+def _root_.Stacks.AlgebraicGeometry.Scheme.Modules.affineModelPullbackDerivedIso {X Y : Scheme.{u}} (f : X ⟶ Y) [Flat f]
     {U : Y.Opens} (hU : IsAffineOpen U) {V : X.Opens} (hV : IsAffineOpen V)
     (hVU : V ≤ f ⁻¹ᵁ U) :
     (tilde.functor Γ(Y, U) ⋙
@@ -234,9 +234,9 @@ def affineModelPullbackDerivedIso {X Y : Scheme.{u}} (f : X ⟶ Y) [Flat f]
         (tilde.functor Γ(X, V) ⋙
           Scheme.Modules.restrictFunctor hV.isoSpec.hom).mapDerivedCategory :=
   letI : PreservesFiniteLimits (ModuleCat.extendScalars.{u, u, u} (f.appLE U V hVU).hom) :=
-    extendScalars_preservesFiniteLimits_of_flat'.{u, u} _ (f.flat_appLE hU hV hVU)
+    Stacks.extendScalars_preservesFiniteLimits_of_flat'.{u, u} _ (f.flat_appLE hU hV hVU)
   Functor.mapDerivedCategoryCompIso _ _ ≪≫
-    Functor.mapDerivedCategoryCongr (affineModelPullbackIso f hU hV hVU) ≪≫
+    Stacks.CategoryTheory.Functor.mapDerivedCategoryCongr (Stacks.AlgebraicGeometry.Scheme.Modules.affineModelPullbackIso f hU hV hVU) ≪≫
     (Functor.mapDerivedCategoryCompIso _ _).symm ≪≫
     (Functor.isoWhiskerRight
       (Stacks.LocalCohomology.derivedExtensionScalarsIsoMapDerivedCategory.{u, u, u}
@@ -245,7 +245,7 @@ def affineModelPullbackDerivedIso {X Y : Scheme.{u}} (f : X ⟶ Y) [Flat f]
 /-- **The presentation of `K|_U` by an object of `D(Γ(Y, U))` pulls back to `V`.** Over an affine
 open `V ⊆ f⁻¹(U)` the derived pullback `Lf^*K` is presented by the derived extension of scalars
 of the object presenting `K` over `U`. -/
-def restrictedDerivedPullbackModelIso {X Y : Scheme.{u}} (f : X ⟶ Y) [Flat f]
+def _root_.Stacks.AlgebraicGeometry.Scheme.Modules.restrictedDerivedPullbackModelIso {X Y : Scheme.{u}} (f : X ⟶ Y) [Flat f]
     {U : Y.Opens} (hU : IsAffineOpen U) {V : X.Opens} (hV : IsAffineOpen V)
     (hVU : V ≤ f ⁻¹ᵁ U) (K : DerivedCategory Y.Modules)
     (M : DerivedCategory (ModuleCat.{u} Γ(Y, U)))
@@ -258,11 +258,11 @@ def restrictedDerivedPullbackModelIso {X Y : Scheme.{u}} (f : X ⟶ Y) [Flat f]
         Scheme.Modules.restrictFunctor hV.isoSpec.hom).mapDerivedCategory.obj
           ((derivedExtensionScalarsGeneral.{u, u, u} (f.appLE U V hVU).hom).functor.obj M) :=
   (Scheme.Modules.restrictFunctor V.ι).mapDerivedCategory.mapIso
-      ((derivedPullbackIsoMapDerivedCategory f).app K) ≪≫
-    (derivedPullbackRestrictionSquareIso f (f.resLE U V hVU) V.ι U.ι
+      ((Stacks.AlgebraicGeometry.Scheme.Modules.derivedPullbackIsoMapDerivedCategory f).app K) ≪≫
+    (Stacks.AlgebraicGeometry.Scheme.Modules.derivedPullbackRestrictionSquareIso f (f.resLE U V hVU) V.ι U.ι
       (f.resLE_comp_ι hVU).symm).app K ≪≫
     (Scheme.Modules.pullback (f.resLE U V hVU)).mapDerivedCategory.mapIso eM ≪≫
-    (affineModelPullbackDerivedIso f hU hV hVU).app M
+    (Stacks.AlgebraicGeometry.Scheme.Modules.affineModelPullbackDerivedIso f hU hV hVU).app M
 
 end Scheme.Modules
 
@@ -312,7 +312,7 @@ theorem exists_model_hasDualizingModelOn_iff [IsLocallyNoetherian X] [IsLocallyN
   obtain ⟨M, ⟨eM⟩⟩ := exists_nonempty_iso_tilde_of_isQuasicoherent hU hK
   exact ⟨M, hasDualizingModelOn_iff_isDualizingComplex_of_model K hU M eM,
     hasDualizingModelOn_iff_isDualizingComplex_of_model _ hV _
-      (Scheme.Modules.restrictedDerivedPullbackModelIso f hU hV hVU K M eM)⟩
+      (AlgebraicGeometry.Scheme.Modules.restrictedDerivedPullbackModelIso f hU hV hVU K M eM)⟩
 
 /-! ### Being a dualizing complex is a pointwise condition -/
 
@@ -418,7 +418,7 @@ theorem surjective_comap_appLE (f : X ⟶ Y) {U : Y.Opens} (hU : IsAffineOpen U)
     rfl
   have h : (Spec.map (f.appLE U V hVU)) (hV.isoSpec.hom q) = p := by
     rw [← Scheme.Hom.comp_apply hV.isoSpec.hom (Spec.map (f.appLE U V hVU)) q,
-      hU.isoSpec_hom_specMap_appLE f hV hVU,
+      (AlgebraicGeometry.IsAffineOpen.isoSpec_hom_specMap_appLE (hU := hU) f hV hVU),
       Scheme.Hom.comp_apply (f.resLE U V hVU) hU.isoSpec.hom q, hq, e]
   exact h
 
@@ -464,12 +464,12 @@ complete intersection of finite type, so a polynomial presentation of it exists 
 tensor formula of [Stacks, Tag 0BZU] carry the dualizing model of `K` at `U` to one of `Lf^*K`
 at `V`; the globalisation is [Stacks, Tag 0A86]. -/
 theorem isDualizingComplex_derivedPullback_of_syntomic [IsLocallyNoetherian X]
-    [IsLocallyNoetherian Y] (f : X ⟶ Y) (hf : Syntomic f) (K : DerivedCategory Y.Modules)
+    [IsLocallyNoetherian Y] (f : X ⟶ Y) (hf : AlgebraicGeometry.Syntomic f) (K : DerivedCategory Y.Modules)
     (hK : ∀ i : ℤ, ((DerivedCategory.homologyFunctor Y.Modules i).obj K).IsQuasicoherent)
     (hKd : IsDualizingComplex K) :
     IsDualizingComplex ((derivedPullback f.toLRSHom.toShHom).obj K) := by
-  have : Flat f := ((syntomic_iff_flat_and_isLocalCompleteIntersectionMorphism f).mp hf).1
-  have hsyn := ((syntomic_tfae f).out 1 2).mp hf
+  have : Flat f := ((AlgebraicGeometry.syntomic_iff_flat_and_isLocalCompleteIntersectionMorphism f).mp hf).1
+  have hsyn := ((AlgebraicGeometry.syntomic_tfae f).out 1 2).mp hf
   refine isDualizingComplex_of_affineLocalAscent f (fun x => ?_) hKd
   obtain ⟨U, V, hVU, hxV, hyU⟩ := exists_affineOpens_le_preimage f x
   refine ⟨U, V, hxV, hyU, fun hmodel => ?_⟩
@@ -500,7 +500,7 @@ syntomic and surjective on spectra; the two sides are compared by the affine com
 and the tensor formula hTensor at each affine pair as explicit parameters; the tag is \
 Stacks.Duality.isDualizingComplex_iff_derivedPullback_of_syntomic_of_surjective"]
 theorem isDualizingComplex_iff_derivedPullback_of_syntomic [IsLocallyNoetherian X]
-    [IsLocallyNoetherian Y] (f : X ⟶ Y) [Surjective f] (hf : Syntomic f)
+    [IsLocallyNoetherian Y] (f : X ⟶ Y) [Surjective f] (hf : AlgebraicGeometry.Syntomic f)
     (p : ∀ (U : Y.affineOpens) (V : X.affineOpens) (hVU : V.val ≤ f ⁻¹ᵁ U.val),
       Dualizing.PolynomialPresentation (f.appLE U.val V.val hVU).hom)
     (hInv : ∀ (U : Y.affineOpens) (V : X.affineOpens) (hVU : V.val ≤ f ⁻¹ᵁ U.val),
@@ -508,7 +508,7 @@ theorem isDualizingComplex_iff_derivedPullback_of_syntomic [IsLocallyNoetherian 
       letI : IsNoetherianRing Γ(X, V.val) := IsLocallyNoetherian.component_noetherian V
       letI := (DerivedCategory.Invertible.derivedCategory_symmetricMonoidalCategory
         Γ(X, V.val)).choose
-      MonoidalCategory.IsInvertible (Dualizing.relativeDualizingUnit (p U V hVU)))
+      CategoryTheory.MonoidalCategory.IsInvertible (Dualizing.relativeDualizingUnit (p U V hVU)))
     (hTensor : ∀ (U : Y.affineOpens) (V : X.affineOpens) (hVU : V.val ≤ f ⁻¹ᵁ U.val)
       (M : DerivedCategory (ModuleCat.{u} Γ(Y, U.val))),
       letI : IsNoetherianRing Γ(Y, U.val) := IsLocallyNoetherian.component_noetherian U
@@ -523,9 +523,9 @@ theorem isDualizingComplex_iff_derivedPullback_of_syntomic [IsLocallyNoetherian 
     (hK : ∀ i : ℤ, ((DerivedCategory.homologyFunctor Y.Modules i).obj K).IsQuasicoherent) :
     IsDualizingComplex K ↔
       IsDualizingComplex ((derivedPullback f.toLRSHom.toShHom).obj K) := by
-  have : Flat f := ((syntomic_iff_flat_and_isLocalCompleteIntersectionMorphism f).mp hf).1
+  have : Flat f := ((AlgebraicGeometry.syntomic_iff_flat_and_isLocalCompleteIntersectionMorphism f).mp hf).1
   have : LocallyOfFinitePresentation f := AlgebraicGeometry.locallyOfFinitePresentation hf
-  have hsyn := ((syntomic_tfae f).out 1 2).mp hf
+  have hsyn := ((AlgebraicGeometry.syntomic_tfae f).out 1 2).mp hf
   refine ⟨fun hKd => isDualizingComplex_of_affineLocalAscent f (fun x => ?_) hKd,
     fun hLd => isDualizingComplex_of_isDualizingComplex_derivedPullback f K hK hLd⟩
   obtain ⟨U, V, hVU, hx, hy, hs⟩ := exists_affineOpens_surjective_resLE f x
@@ -549,7 +549,7 @@ and the tensor formula hTensor at each affine pair as explicit parameters; the t
 Stacks.Duality.isDualizingComplex_iff_derivedPullback_of_flat_lci_of_surjective"]
 theorem isDualizingComplex_iff_derivedPullback_of_flat_lci [IsLocallyNoetherian X]
     [IsLocallyNoetherian Y] (f : X ⟶ Y) [Surjective f] [Flat f]
-    (hlci : IsLocalCompleteIntersectionMorphism f)
+    (hlci : AlgebraicGeometry.IsLocalCompleteIntersectionMorphism f)
     (p : ∀ (U : Y.affineOpens) (V : X.affineOpens) (hVU : V.val ≤ f ⁻¹ᵁ U.val),
       Dualizing.PolynomialPresentation (f.appLE U.val V.val hVU).hom)
     (hInv : ∀ (U : Y.affineOpens) (V : X.affineOpens) (hVU : V.val ≤ f ⁻¹ᵁ U.val),
@@ -557,7 +557,7 @@ theorem isDualizingComplex_iff_derivedPullback_of_flat_lci [IsLocallyNoetherian 
       letI : IsNoetherianRing Γ(X, V.val) := IsLocallyNoetherian.component_noetherian V
       letI := (DerivedCategory.Invertible.derivedCategory_symmetricMonoidalCategory
         Γ(X, V.val)).choose
-      MonoidalCategory.IsInvertible (Dualizing.relativeDualizingUnit (p U V hVU)))
+      CategoryTheory.MonoidalCategory.IsInvertible (Dualizing.relativeDualizingUnit (p U V hVU)))
     (hTensor : ∀ (U : Y.affineOpens) (V : X.affineOpens) (hVU : V.val ≤ f ⁻¹ᵁ U.val)
       (M : DerivedCategory (ModuleCat.{u} Γ(Y, U.val))),
       letI : IsNoetherianRing Γ(Y, U.val) := IsLocallyNoetherian.component_noetherian U
@@ -573,7 +573,7 @@ theorem isDualizingComplex_iff_derivedPullback_of_flat_lci [IsLocallyNoetherian 
     IsDualizingComplex K ↔
       IsDualizingComplex ((derivedPullback f.toLRSHom.toShHom).obj K) :=
   isDualizingComplex_iff_derivedPullback_of_syntomic f
-    ((syntomic_iff_flat_and_isLocalCompleteIntersectionMorphism f).mpr ⟨‹Flat f›, hlci⟩)
+    ((AlgebraicGeometry.syntomic_iff_flat_and_isLocalCompleteIntersectionMorphism f).mpr ⟨‹Flat f›, hlci⟩)
     p hInv hTensor K hK
 
 /-- **Stacks Project, Tag 0E4N, case (3).** Let `f : X ⟶ Y` be a surjective Gorenstein morphism
@@ -589,7 +589,7 @@ parameters; the tag is \
 Stacks.Duality.isDualizingComplex_iff_derivedPullback_of_isGorenstein_of_surjective"]
 theorem isDualizingComplex_iff_derivedPullback_of_gorenstein [IsLocallyNoetherian X]
     [IsLocallyNoetherian Y] (f : X ⟶ Y) [Surjective f] [QuasiCompact f] [LocallyOfFiniteType f]
-    (hF : ∀ y : Y, IsLocallyNoetherian (f.fiber y)) (hGor : Scheme.Hom.IsGorenstein f hF)
+    (hF : ∀ y : Y, IsLocallyNoetherian (f.fiber y)) (hGor : AlgebraicGeometry.Scheme.Hom.IsGorenstein f hF)
     (p : ∀ (U : Y.affineOpens) (V : X.affineOpens) (hVU : V.val ≤ f ⁻¹ᵁ U.val),
       letI : Algebra Γ(Y, U.val) Γ(X, V.val) := (f.appLE U.val V.val hVU).hom.toAlgebra
       Dualizing.PolynomialPresentation (algebraMap Γ(Y, U.val) Γ(X, V.val)))

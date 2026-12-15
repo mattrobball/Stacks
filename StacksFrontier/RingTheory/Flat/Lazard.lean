@@ -44,6 +44,7 @@ input for that step is the factorization lemma
 `Module.Flat.iff_forall_exists_factorization`.
 -/
 
+namespace Stacks
 @[expose] public section
 
 universe u
@@ -61,7 +62,7 @@ theorem Module.DirectLimit.exists_of_fin {R : Type*} [CommRing R] {ι : Type*} [
   rw [Module.DirectLimit.of_f]
   exact hys i
 
-open Module in
+open _root_.Module in
 /-- A directed colimit of flat modules is flat. -/
 theorem Module.Flat.directLimit {R : Type*} [CommRing R] {ι : Type*} [Preorder ι]
     [IsDirected ι (· ≤ ·)] [Nonempty ι] [DecidableEq ι] {G : ι → Type*}
@@ -135,7 +136,7 @@ the same colimit, `M` is the directed colimit of free finite modules.
 The forward direction is packaged as `flat_exists_directLimit_free_finite` below.
 -/
 
-open Module in
+open _root_.Module in
 /-- The colimit of a directed system over a cofinal sub-preorder `{i // P i}` is `R`-linearly
 isomorphic to the colimit over the whole index. -/
 theorem Module.DirectLimit.nonempty_linearEquiv_of_cofinal {R : Type u} [CommRing R] {ι : Type u}
@@ -170,7 +171,7 @@ theorem Module.DirectLimit.nonempty_linearEquiv_of_cofinal {R : Type u} [CommRin
     have hcc' : c ≤ (⟨c', hc'P⟩ : {i : ι // P i}) := hcd.trans hdc'
     have hkey : fsub c ⟨c', hc'P⟩ hcc' v = 0 := by
       change f c.val c' hcc' v = 0
-      rw [← DirectedSystem.map_map (F := G) (f := fun i j h => f i j h) hcd hdc' v, hfv,
+      rw [← _root_.Module.DirectedSystem.map_map (F := G) (f := fun i j h => f i j h) hcd hdc' v, hfv,
         map_zero]
     rw [← Module.DirectLimit.of_f (hij := hcc'), hkey, map_zero]
   · -- surjective
@@ -193,7 +194,7 @@ inclusions `R^J ↪ R^{J'}` composed with quotient projections. The main stateme
 
 section LazardSystem
 
-open Module
+open _root_.Module
 
 /-- Index for the `(J,N)` system. The ambient free module is `(M × ℕ) →₀ R`, so every
 `m : M` has countably many spare basis copies `(m, n)` for `n : ℕ`. The projection
@@ -633,7 +634,7 @@ theorem LazIdx.exists_free_finite_le [Module.Flat R M] :
 
 end LazardSystem
 
-open Module in
+open _root_.Module in
 /-- If `M` is flat, it is the colimit of a directed system of finitely presented modules in
 which the free finite components are cofinal.
 
@@ -653,7 +654,7 @@ theorem flat_exists_finitePresentation_system_free_cofinal {R : Type u} [CommRin
     inferInstance, inferInstance, fun _ _ h => LazIdx.transition h, lazDirectedSystem,
     inferInstance, LazIdx.exists_free_finite_le, LazIdx.nonempty_directLimit_linearEquiv⟩
 
-open Module in
+open _root_.Module in
 /-- **Forward direction of Lazard's theorem.** If `M` is flat, then `M` is the colimit of a
 directed system of free finite `R`-modules. -/
 @[sga "3 VIIA 4.2.1" "more general",
@@ -726,3 +727,4 @@ theorem flat_iff_directLimit_free_finite {R : Type u} [CommRing R] (M : Type u)
   exact Module.Flat.of_linearEquiv e.symm
 
 end
+end Stacks

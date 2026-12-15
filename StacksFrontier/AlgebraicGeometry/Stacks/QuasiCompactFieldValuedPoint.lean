@@ -129,15 +129,17 @@ Stacks 06NW theorem they come from.
 * [Stacks Project, Tag 0GW1](https://stacks.math.columbia.edu/tag/0GW1)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 universe u w
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-! ### The final algebraic stack over `S` -/
 
@@ -153,10 +155,10 @@ theorem eq_structureMorphism (𝒵 : AlgebraicStacks.{u, w} B S hS)
     g = structureMorphism B S hS 𝒵 := by
   apply Bicategory.InducedBicategory.hom_ext
   apply Bicategory.InducedBicategory.hom_ext
-  apply BasedCategory.BasedFunctor.ext'
+  apply CategoryTheory.BasedCategory.BasedFunctor.ext'
   obtain ⟨P, hP⟩ : ∃ P : 𝒵.val.val.obj ⥤ BigFppfOver B S hS,
       P ⋙ Over.iteratedSliceBackward (Over.mk (𝟙 (B.obj hS))) = g.hom.hom.toFunctor :=
-    ⟨_, Over.comp_iteratedSliceForward_comp_iteratedSliceBackward
+    ⟨_, CategoryTheory.Over.comp_iteratedSliceForward_comp_iteratedSliceBackward
       (Over.mk (𝟙 (B.obj hS))) g.hom.hom.toFunctor⟩
   have hw := g.hom.hom.w
   rw [← hP] at hw ⊢
@@ -169,7 +171,7 @@ theorem eq_structureMorphism (𝒵 : AlgebraicStacks.{u, w} B S hS)
   have hP' : P = 𝒵.val.val.p := by
     refine Eq.trans ?_ hw
     refine Eq.trans ?_ hassoc.symm
-    rw [Over.iteratedSliceBackward_mk_id_comp_forget, Functor.comp_id]
+    rw [CategoryTheory.Over.iteratedSliceBackward_mk_id_comp_forget, Functor.comp_id]
   rw [hP']
   rfl
 
@@ -204,7 +206,7 @@ theorem isQuasiCompactStack_schemeStack (T : BigFppfOver B S hS)
 affine, surjective, étale cover of the presheaf it represents, so that presheaf is a
 quasi-compact algebraic space. -/
 theorem isQuasiCompactStack_schemeStack_of_isAffine (T : BigFppfOver B S hS)
-    (hT : IsAffine ((BigFppfOver.toScheme B S hS).obj T)) :
+    (hT : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj T)) :
     IsQuasiCompactStack.{u, w} B S hS (schemeStack.{u, w} B S hS T).val
       (schemeStack.{u, w} B S hS T).property :=
   isQuasiCompactStack_schemeStack.{u, w} B S hS T
@@ -222,7 +224,7 @@ private theorem isQuasiCompactStack_twoFibreProduct_swap
       (twoFibreProductAlgebraicStack B S hS f g).val
       (twoFibreProductAlgebraicStack B S hS f g).property :=
   isQuasiCompactStack_of_isTwoFibreProduct B S hS
-    (Bicategory.isTwoFibreProduct_swap
+    (CategoryTheory.Bicategory.isTwoFibreProduct_swap
       (isTwoFibreProduct_twoFibreProductSquareAlgebraicStacks B S hS g f))
     (isTwoFibreProduct_twoFibreProductSquareAlgebraicStacks B S hS f g) h
 
@@ -246,7 +248,7 @@ private theorem isQuasiCompactStack_twoFibreProduct_of_isSurjective_right
     (isSurjective_of_isTwoFibreProduct B S hS
       (twoFibreProductSquareAlgebraicStacks B S hS
         (twoFibreProductSquareAlgebraicStacks B S hS g f).snd b).swap
-      (Bicategory.isTwoFibreProduct_swap
+      (CategoryTheory.Bicategory.isTwoFibreProduct_swap
         (isTwoFibreProduct_twoFibreProductSquareAlgebraicStacks B S hS
           (twoFibreProductSquareAlgebraicStacks B S hS g f).snd b)) hb)
 
@@ -302,7 +304,7 @@ of morphisms of algebraic spaces.** Unlike
 locality hypothesis on the property, because
 `AlgebraicGeometry.Stack.IsQuasiCompact` is itself the written-out quantifier. -/
 theorem isQuasiCompactFieldValuedPoint_iff_isQuasiCompact
-    (𝒳 : CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS))
+    (𝒳 : CategoryTheory.CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS))
     (p : FieldValuedPoint B S hS 𝒳.val) :
     IsQuasiCompactFieldValuedPoint B S hS 𝒳 p ↔
       ∃ _hf : IsRepresentableByAlgebraicSpaces B S hS
@@ -333,3 +335,4 @@ theorem isQuasiCompactFieldValuedPoint_iff_isQuasiCompactMorphism
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

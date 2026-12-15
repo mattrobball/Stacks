@@ -59,44 +59,46 @@ parameter and so cannot be inferred from the morphism property alone. The
 * [Stacks Project, Tag 036O](https://stacks.math.columbia.edu/tag/036O)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- Being locally of finite type is local on the source for the smooth topology of schemes. -/
 @[sga "3 V 9.1" "special case"]
 instance LocallyOfFiniteType.isLocalAtSource_smoothPrecoverage :
     MorphismProperty.IsLocalAtSource
-      (@LocallyOfFiniteType : MorphismProperty Scheme.{u})
-      (Scheme.precoverage (@Smooth.{u})) :=
+      (@AlgebraicGeometry.LocallyOfFiniteType : MorphismProperty AlgebraicGeometry.Scheme.{u})
+      (AlgebraicGeometry.Scheme.precoverage (@AlgebraicGeometry.Smooth.{u})) :=
   letI : MorphismProperty.RespectsLeft
-      (@LocallyOfFiniteType.{u} : MorphismProperty Scheme.{u})
-      (@Smooth.{u} : MorphismProperty Scheme.{u}) :=
+      (@AlgebraicGeometry.LocallyOfFiniteType.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
+      (@AlgebraicGeometry.Smooth.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}) :=
     { precomp := fun i hi f hf => by
-        have : Smooth i := hi
-        have : LocallyOfFiniteType f := hf
+        have : AlgebraicGeometry.Smooth i := hi
+        have : AlgebraicGeometry.LocallyOfFiniteType f := hf
         exact inferInstance }
-  letI : IsZariskiLocalAtSource (@LocallyOfFiniteType.{u}) :=
-    HasRingHomProperty.instIsZariskiLocalAtSource (Q := RingHom.FiniteType)
-  letI : IsZariskiLocalAtTarget (@LocallyOfFiniteType.{u}) :=
-    HasRingHomProperty.instIsZariskiLocalAtTarget
-      (P := @LocallyOfFiniteType.{u}) (Q := RingHom.FiniteType)
-  isLocalAtSource_smooth_of_affine_descent (@LocallyOfFiniteType.{u})
+  letI : AlgebraicGeometry.IsZariskiLocalAtSource (@AlgebraicGeometry.LocallyOfFiniteType.{u}) :=
+    AlgebraicGeometry.HasRingHomProperty.instIsZariskiLocalAtSource (Q := RingHom.FiniteType)
+  letI : AlgebraicGeometry.IsZariskiLocalAtTarget (@AlgebraicGeometry.LocallyOfFiniteType.{u}) :=
+    AlgebraicGeometry.HasRingHomProperty.instIsZariskiLocalAtTarget
+      (P := @AlgebraicGeometry.LocallyOfFiniteType.{u}) (Q := RingHom.FiniteType)
+  isLocalAtSource_smooth_of_affine_descent (@AlgebraicGeometry.LocallyOfFiniteType.{u})
     fun {_X' _X _Y} _ _ _ g f hg hg' hcomp => by
-      have : Surjective g := hg
-      have : Smooth g := hg'
-      have : LocallyOfFiniteType (g ≫ f) := hcomp
-      rw [HasRingHomProperty.iff_of_isAffine (P := @LocallyOfFiniteType)]
+      have : AlgebraicGeometry.Surjective g := hg
+      have : AlgebraicGeometry.Smooth g := hg'
+      have : AlgebraicGeometry.LocallyOfFiniteType (g ≫ f) := hcomp
+      rw [AlgebraicGeometry.HasRingHomProperty.iff_of_isAffine (P := @AlgebraicGeometry.LocallyOfFiniteType)]
       refine RingHom.finiteType_of_comp_of_faithfullyFlat_of_finitePresentation
         (f := f.appTop.hom) (g := g.appTop.hom) ?_ ?_
-        (Scheme.Hom.finitePresentation_appTop g)
-      · simpa only [Scheme.Hom.comp_appTop, CommRingCat.hom_comp] using
-          HasRingHomProperty.appTop (@LocallyOfFiniteType.{u}) (g ≫ f) hcomp
-      · exact (Flat.flat_and_surjective_iff_faithfullyFlat_of_isAffine g).mp
+        (AlgebraicGeometry.Scheme.Hom.finitePresentation_appTop g)
+      · simpa only [AlgebraicGeometry.Scheme.Hom.comp_appTop, CommRingCat.hom_comp] using
+          AlgebraicGeometry.HasRingHomProperty.appTop (@AlgebraicGeometry.LocallyOfFiniteType.{u}) (g ≫ f) hcomp
+      · exact (AlgebraicGeometry.Flat.flat_and_surjective_iff_faithfullyFlat_of_isAffine g).mp
           ⟨inferInstance, inferInstance⟩
 
 /-- Being locally of finite presentation is local on the source for the smooth topology of
@@ -104,33 +106,34 @@ schemes. -/
 @[sga "3 V 9.1" "special case", sga "3 VIB 10.8" "special case", sga "4 IV 8.5.5" "special case"]
 instance LocallyOfFinitePresentation.isLocalAtSource_smoothPrecoverage :
     MorphismProperty.IsLocalAtSource
-      (@LocallyOfFinitePresentation : MorphismProperty Scheme.{u})
-      (Scheme.precoverage (@Smooth.{u})) :=
+      (@AlgebraicGeometry.LocallyOfFinitePresentation : MorphismProperty AlgebraicGeometry.Scheme.{u})
+      (AlgebraicGeometry.Scheme.precoverage (@AlgebraicGeometry.Smooth.{u})) :=
   letI : MorphismProperty.RespectsLeft
-      (@LocallyOfFinitePresentation.{u} : MorphismProperty Scheme.{u})
-      (@Smooth.{u} : MorphismProperty Scheme.{u}) :=
+      (@AlgebraicGeometry.LocallyOfFinitePresentation.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
+      (@AlgebraicGeometry.Smooth.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}) :=
     { precomp := fun i hi f hf => by
-        have : Smooth i := hi
-        have : LocallyOfFinitePresentation f := hf
+        have : AlgebraicGeometry.Smooth i := hi
+        have : AlgebraicGeometry.LocallyOfFinitePresentation f := hf
         exact inferInstance }
-  letI : IsZariskiLocalAtSource (@LocallyOfFinitePresentation.{u}) :=
-    HasRingHomProperty.instIsZariskiLocalAtSource (Q := RingHom.FinitePresentation)
-  letI : IsZariskiLocalAtTarget (@LocallyOfFinitePresentation.{u}) :=
-    HasRingHomProperty.instIsZariskiLocalAtTarget
-      (P := @LocallyOfFinitePresentation.{u}) (Q := RingHom.FinitePresentation)
-  isLocalAtSource_smooth_of_affine_descent (@LocallyOfFinitePresentation.{u})
+  letI : AlgebraicGeometry.IsZariskiLocalAtSource (@AlgebraicGeometry.LocallyOfFinitePresentation.{u}) :=
+    AlgebraicGeometry.HasRingHomProperty.instIsZariskiLocalAtSource (Q := RingHom.FinitePresentation)
+  letI : AlgebraicGeometry.IsZariskiLocalAtTarget (@AlgebraicGeometry.LocallyOfFinitePresentation.{u}) :=
+    AlgebraicGeometry.HasRingHomProperty.instIsZariskiLocalAtTarget
+      (P := @AlgebraicGeometry.LocallyOfFinitePresentation.{u}) (Q := RingHom.FinitePresentation)
+  isLocalAtSource_smooth_of_affine_descent (@AlgebraicGeometry.LocallyOfFinitePresentation.{u})
     fun {_X' _X _Y} _ _ _ g f hg hg' hcomp => by
-      have : Surjective g := hg
-      have : Smooth g := hg'
-      have : LocallyOfFinitePresentation (g ≫ f) := hcomp
-      rw [HasRingHomProperty.iff_of_isAffine (P := @LocallyOfFinitePresentation)]
+      have : AlgebraicGeometry.Surjective g := hg
+      have : AlgebraicGeometry.Smooth g := hg'
+      have : AlgebraicGeometry.LocallyOfFinitePresentation (g ≫ f) := hcomp
+      rw [AlgebraicGeometry.HasRingHomProperty.iff_of_isAffine (P := @AlgebraicGeometry.LocallyOfFinitePresentation)]
       refine RingHom.finitePresentation_of_comp_of_faithfullyFlat
-        f.appTop.hom g.appTop.hom ?_ ?_ (Scheme.Hom.finitePresentation_appTop g)
-      · simpa only [Scheme.Hom.comp_appTop, CommRingCat.hom_comp] using
-          Scheme.Hom.finitePresentation_appTop (g ≫ f)
-      · exact (Flat.flat_and_surjective_iff_faithfullyFlat_of_isAffine g).mp
+        f.appTop.hom g.appTop.hom ?_ ?_ (AlgebraicGeometry.Scheme.Hom.finitePresentation_appTop g)
+      · simpa only [AlgebraicGeometry.Scheme.Hom.comp_appTop, CommRingCat.hom_comp] using
+          AlgebraicGeometry.Scheme.Hom.finitePresentation_appTop (g ≫ f)
+      · exact (AlgebraicGeometry.Flat.flat_and_surjective_iff_faithfullyFlat_of_isAffine g).mp
           ⟨inferInstance, inferInstance⟩
 
 end AlgebraicGeometry
 
 end
+end Stacks

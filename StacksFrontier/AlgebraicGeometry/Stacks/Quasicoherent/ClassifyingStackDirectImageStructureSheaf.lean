@@ -38,15 +38,17 @@ simplicial operators is the simplicial structure of the nerve.
   `Rf_*(𝒪_𝒳[0]) ≅ Q(K)`.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite Simplicial
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite Simplicial
 open AlgebraicGeometry.Stack.ClassifyingAtlasCech Stacks.Examples
 open Stacks.GroupCohomology.TrivialBar
 
 universe u w
 
 namespace AlgebraicGeometry.Stack.ClassifyingZModTwo
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] hasSheafify_fppfAssociatedTopology_succ
   wEqualsLocallyBijective_fppfAssociatedTopology_succ
@@ -54,7 +56,7 @@ attribute [local instance] hasSheafify_fppfAssociatedTopology_succ
 attribute [local implicit_reducible] CategoryTheory.Bicategory.InducedBicategory
   AlgebraicGeometry.Stack.fibredCategory CategoryTheory.BasedCategory.ofFunctor
 
-variable {C : BigFppfSite.{u}} {S : Scheme.{u}} (hS : C.Contains S)
+variable {C : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} (hS : C.Contains S)
 
 /-! ### Points of `(ℤ/2)_S` attached to simplices of the nerve -/
 
@@ -108,7 +110,7 @@ theorem arr_map {m : ℕ} (θ : ⦋m⦌ ⟶ ⦋n⦌) (x : nerveZModTwo _⦋n⦌)
 points.** -/
 theorem simplexPoints_map (T : BigFppfOver C S hS) {m : ℕ} (θ : ⦋m⦌ ⟶ ⦋n⦌)
     (x : nerveZModTwo _⦋n⦌) :
-    simplexPoints hS T (nerveZModTwo.map θ.op x) = barMap _ θ (simplexPoints hS T x) := by
+    simplexPoints hS T (nerveZModTwo.map θ.op x) = ClassifyingAtlasCech.barMap _ θ (simplexPoints hS T x) := by
   funext j
   change constantPoint T (arr (nerveZModTwo.map θ.op x) j) =
     (Fin.partialProd (fun k => constantPoint T (arr x k)) (θ.toOrderHom j.castSucc))⁻¹ *
@@ -163,14 +165,14 @@ abbrev cechModule : SheafOfModules.{u + 1} (cechRing.{u, w} hS n) :=
 /-- The isomorphism `π(T) ≅ y` of the stack of the base, for `y` over `T`, through which sections
 over trivial torsors are compared with sections over `y`. -/
 def toBaseHom (y : (base.{u, w} hS).val.val.obj) :
-    (CatFiberedInGroupoids.homFunctor (structureMap.{u, w} hS).hom).obj
+    (CategoryTheory.CatFiberedInGroupoids.homFunctor (structureMap.{u, w} hS).hom).obj
         ((atlasFunctor.{u, w} _ (isSmooth_constantZModTwoGroup hS)).obj (atlasObj y.left)) ⟶ y :=
   baseSliceHom y (eqToHom (stackProj_atlasFunctor_obj.{u, w} _
     (isSmooth_constantZModTwoGroup hS) y.left))
 
 /-- The inverse of `toBaseHom`. -/
 def fromBaseHom (y : (base.{u, w} hS).val.val.obj) :
-    y ⟶ (CatFiberedInGroupoids.homFunctor (structureMap.{u, w} hS).hom).obj
+    y ⟶ (CategoryTheory.CatFiberedInGroupoids.homFunctor (structureMap.{u, w} hS).hom).obj
         ((atlasFunctor.{u, w} _ (isSmooth_constantZModTwoGroup hS)).obj (atlasObj y.left)) :=
   Over.homMk (Over.homMk (eqToHom (stackProj_atlasFunctor_obj.{u, w} _
       (isSmooth_constantZModTwoGroup hS) y.left).symm).left
@@ -519,14 +521,14 @@ theorem cechEval_canonicalTuple_barMap {m : ℕ} (θ : ⦋m⦌ ⟶ ⦋n⦌)
     (y : (base.{u, w} hS).val.val.obj) (g : Fin n → (constantZModTwoGroup hS).SitePoint y.left)
     (s : ((cechCosimplicial.{u, w} hS).obj ⦋m⦌).val.obj (op y)) :
     cechEval.{u, w} hS m (cechModule.{u, w} hS m)
-        (canonicalTuple.{u, w} _ _ y.left (barMap _ θ g)) (toBaseHom.{u, w} hS y) s =
+        (canonicalTuple.{u, w} _ _ y.left (ClassifyingAtlasCech.barMap _ θ g)) (toBaseHom.{u, w} hS y) s =
       ConcreteCategory.hom ((cechModule.{u, w} hS m).val.presheaf.map
           (canonicalTupleReindexIso.{u, w} _ (isSmooth_constantZModTwoGroup hS) θ g).inv.op)
         (cechEval.{u, w} hS m (cechModule.{u, w} hS m)
           ((Stacks.RelativeCech.Tuple.reindex _ _ θ.toOrderHom).obj
             (canonicalTuple.{u, w} _ _ y.left g)) (toBaseHom.{u, w} hS y) s) :=
   (congrArg (fun φ => cechEval.{u, w} hS m (cechModule.{u, w} hS m)
-      (canonicalTuple.{u, w} _ _ y.left (barMap _ θ g)) φ s)
+      (canonicalTuple.{u, w} _ _ y.left (ClassifyingAtlasCech.barMap _ θ g)) φ s)
         (canonicalTupleReindexIso_inv_comp_toBaseHom.{u, w} hS n θ y g).symm).trans
     (cechEval_comp.{u, w} hS m (cechModule.{u, w} hS m)
       (canonicalTupleReindexIso.{u, w} _ (isSmooth_constantZModTwoGroup hS) θ g).inv
@@ -573,7 +575,7 @@ theorem pointsEval_cosimplicial_map {m : ℕ} (θ : ⦋m⦌ ⟶ ⦋n⦌) (y : (b
     (g : Fin n → (constantZModTwoGroup hS).SitePoint y.left)
     (s : ((cechCosimplicial.{u, w} hS).obj ⦋m⦌).val.obj (op y)) :
     pointsEval.{u, w} hS n y g ((((cechCosimplicial.{u, w} hS).map θ).val.app (op y)).hom s) =
-      pointsEval.{u, w} hS m y (barMap _ θ g) s :=
+      pointsEval.{u, w} hS m y (ClassifyingAtlasCech.barMap _ θ g) s :=
   (pointsEval_cechCosimplicial_map_eq.{u, w} hS n θ y g s).trans
     (((ConcreteCategory.congr_hom (baseRing_map_canonicalTupleReindexIso_inv.{u, w} hS n θ y g)
       (cechEval.{u, w} hS m (cechModule.{u, w} hS m)
@@ -751,7 +753,7 @@ theorem pointsEval_simplexPoints (y : (base.{u, w} hS).val.val.obj) (x : nerveZM
   have h2 := congrArg (fun f => ((BigFppfOver.toScheme C S hS).map f).appTop.hom
     (cechEval.{u, w} hS n (cechModule.{u, w} hS n) (cechTerminal.{u, w} hS y n).left
       (cechTerminal.{u, w} hS y n).hom s).down) hmor
-  simp only [CategoryTheory.Functor.map_comp, Scheme.Hom.comp_appTop,
+  simp only [CategoryTheory.Functor.map_comp, AlgebraicGeometry.Scheme.Hom.comp_appTop,
     CommRingCat.hom_comp] at h2
   exact (congrArg ((baseRing.{u, w} hS).obj.map (fromBaseHom.{u, w} hS y).op).hom h1).trans h2
 
@@ -812,7 +814,7 @@ theorem bijective_sections_pi (Δ : SimplexCategory) (y : ((base.{u, w} hS).val.
         baseStructureModule.{u, w} hS).val.obj y) (x : nerveZModTwo.obj (op Δ)) =>
       ((Pi.π (fun _ : nerveZModTwo.obj (op Δ) => baseStructureModule.{u, w} hS) x).val.app
         y).hom t) := by
-  let E := SheafOfModules.evaluation (baseRing.{u, w} hS) y
+  let E := _root_.SheafOfModules.evaluation (baseRing.{u, w} hS) y
   let f := fun _ : nerveZModTwo.obj (op Δ) => baseStructureModule.{u, w} hS
   let e : E.obj (∏ᶜ f) ≅ ModuleCat.of _ (∀ x, (f x).val.obj y) :=
     asIso (piComparison E f) ≪≫ ModuleCat.piIsoPi _
@@ -892,3 +894,4 @@ end Iso
 end AlgebraicGeometry.Stack.ClassifyingZModTwo
 
 end
+end Stacks

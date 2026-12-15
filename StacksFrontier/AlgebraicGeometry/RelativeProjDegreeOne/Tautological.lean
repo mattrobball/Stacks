@@ -78,9 +78,9 @@ public theorem epi_tautologicalMap [E.IsQuasicoherent] :
     Epi (tautologicalMap E hqc) := by
   have : IsIso ((Scheme.Modules.pullback
       (relativeProj (schemeSheafGradedAlgebra E hqc)).toBase).map
-        (Scheme.Modules.symmetricAlgebraGen X E)) :=
+        (AlgebraicGeometry.Scheme.Modules.symmetricAlgebraGen X E)) :=
     ((Scheme.Modules.pullback (relativeProj (schemeSheafGradedAlgebra E hqc)).toBase).mapIso
-      (Scheme.Modules.symmetricAlgebraGenIso X E)).isIso_hom
+      (AlgebraicGeometry.Scheme.Modules.symmetricAlgebraGenIso X E)).isIso_hom
   have hepi : @Epi _ _ _ (tautologicalTwist E hqc) (tautologicalTwistMap E hqc 1) :=
     epi_tautologicalTwistMap_one E hqc
   exact @epi_comp _ _ _ _ _ _ inferInstance _ hepi

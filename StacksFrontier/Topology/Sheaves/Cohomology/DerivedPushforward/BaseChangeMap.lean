@@ -119,7 +119,7 @@ the square's degreewise comparison, is recorded in the implementation notes of
 @[expose] public section
 
 open AlgebraicGeometry CategoryTheory
-open RingedSpaceModuleAdjunction Stacks.DerivedPullback.Composition
+open _root_.Stacks.RingedSpaceModuleAdjunction Stacks.DerivedPullback.Composition
 
 namespace StacksDraft.DerivedBaseChangeSplit
 
@@ -134,7 +134,7 @@ square meet.  Comparing the two *functors* exhausts the kernel, because
 definition; comparing the two *objects* obtained by applying them to one complex does not.
 Writing both transports as `CategoryTheory.eqToHom` of an object equality replaces the first
 comparison by the second. -/
-theorem eqToIso_hom_app_eq {F G : C ⥤ D} (h : F = G) (Y : C) (e : F.obj Y = G.obj Y) :
+theorem _root_.Stacks.StacksDraft.DerivedBaseChangeSplit.eqToIso_hom_app_eq {F G : C ⥤ D} (h : F = G) (Y : C) (e : F.obj Y = G.obj Y) :
     (CategoryTheory.eqToIso h).hom.app Y = CategoryTheory.eqToHom e := by
   subst h
   simp

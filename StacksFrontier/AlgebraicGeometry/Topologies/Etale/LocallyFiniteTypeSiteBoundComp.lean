@@ -22,13 +22,15 @@ local rings have the same dimension as those below them.
 * [Stacks Project, Tag 0DC6](https://stacks.math.columbia.edu/tag/0DC6)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory AlgebraicGeometry
+open CategoryTheory _root_.AlgebraicGeometry
 
 universe u
 
 namespace AlgebraicGeometry.Scheme
+open scoped _root_.AlgebraicGeometry.Scheme
 
 /-- **The bound does not grow along étale maps.** If `g : X' ⟶ X` is étale (more generally
 flat, formally unramified and locally of finite type) and `X` is locally Noetherian, then
@@ -45,7 +47,7 @@ public theorem Hom.etaleCohomologyBound_comp_le {X' X S : Scheme.{u}} (g : X' �
   gcongr
   refine iSup_le fun x' => ?_
   refine le_trans (le_of_eq ?_) (le_iSup _ (g.base x'))
-  rw [g.ringKrullDim_stalk_eq_of_formallyUnramified x']
+  rw [(ringKrullDim_stalk_eq_of_formallyUnramified g x')]
   congr 2
   rw [← Hom.trdeg_residueField_eq_of_formallyUnramified f g x', Scheme.residueFieldMap_comp]
   rfl
@@ -53,3 +55,4 @@ public theorem Hom.etaleCohomologyBound_comp_le {X' X S : Scheme.{u}} (g : X' �
 end AlgebraicGeometry.Scheme
 
 end
+end Stacks

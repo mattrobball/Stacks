@@ -27,11 +27,13 @@ ideal of `T`, so that `R₀_𝔭 → T` is a flat local homomorphism and `N` is 
 * [Stacks Project, Tag 0338](https://stacks.math.columbia.edu/tag/0338)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open IsLocalRing
+open _root_.IsLocalRing
 
 namespace Module
+open scoped _root_.Module
 
 variable {R₀ T : Type*} [CommRing R₀] [CommRing T] [IsLocalRing T] [IsNoetherianRing R₀]
   [IsNoetherianRing T] [Algebra R₀ T] [Module.Flat R₀ T]
@@ -97,3 +99,4 @@ theorem depth_eq_add_depth_quotient_of_isBaseChange (i : M₀ →ₗ[R₀] N) (h
 end Module
 
 end
+end Stacks

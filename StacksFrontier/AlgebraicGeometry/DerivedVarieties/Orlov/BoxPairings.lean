@@ -32,24 +32,26 @@ pairing `(a, b) ↦ θ(a) ⊠ ψ(b)` is a box pairing in the sense of
 * [Stacks Project, Section 0G07](https://stacks.math.columbia.edu/tag/0G07)
 -/
 
+namespace Stacks
 attribute [local instance high]
   CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
   CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits MonoidalCategory
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.MonoidalCategory
 open Stacks.DerivedTensor.RingedSite
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance 100000] HasDerivedCategory.standard
 
 section Derived
 
-variable {S X Y : Scheme.{u}} (f : X ⟶ S) (g : Y ⟶ S)
+variable {S X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S) (g : Y ⟶ S)
 
 /-- The derived external product of two morphisms. -/
 def derivedBoxMap {E E' : DerivedCategory X.Modules} {B B' : DerivedCategory Y.Modules}
@@ -62,7 +64,7 @@ theorem derivedBoxMapLeft_comp_derivedBoxMapRight {E E' : DerivedCategory X.Modu
     {B B' : DerivedCategory Y.Modules} (a : E ⟶ E') (b : B ⟶ B') :
     derivedBoxMapRight f g E b ≫ derivedBoxMapLeft f g a B' =
       derivedBoxMapLeft f g a B ≫ derivedBoxMapRight f g E' b :=
-  (((derivedTensorProductFunctor (pullback f g).toRingedSpace.sheaf).map
+  (((derivedTensorProductFunctor (Limits.pullback f g).toRingedSpace.sheaf).map
     ((fourierMukaiPullback f g).map a)).naturality ((dpull (pullback.snd f g)).map b))
 
 /-- The derived external product of morphisms is compatible with composition:
@@ -90,11 +92,11 @@ end Derived
 
 section Linear
 
-variable (k : Type u) [Field k] (A B : Over (Spec (.of k)))
+variable (k : Type u) [Field k] (A B : Over (AlgebraicGeometry.Spec (.of k)))
 
 /-- The braiding of the derived tensor product, as an isomorphism between tensoring on the left
 and on the right with a fixed object. -/
-def derivedTensorFlipIso (W : Scheme.{u}) (C : DerivedCategory W.Modules) :
+def derivedTensorFlipIso (W : AlgebraicGeometry.Scheme.{u}) (C : DerivedCategory W.Modules) :
     (derivedTensorProductFunctor W.toRingedSpace.sheaf).flip.obj C ≅
       (derivedTensorProductFunctor W.toRingedSpace.sheaf).obj C :=
   letI := Stacks.SheafOfModules.DerivedMonoidal.canonicalDerivedMonoidal W.toRingedSpace.sheaf
@@ -102,7 +104,7 @@ def derivedTensorFlipIso (W : Scheme.{u}) (C : DerivedCategory W.Modules) :
   NatIso.ofComponents (fun D => β_ D C) (fun d => BraidedCategory.braiding_naturality_left d C)
 
 /-- Tensoring on the left with a fixed object of `D(𝒪_Z)` is `k`-linear. -/
-theorem derivedTensor_obj_linear (Z : Over (Spec (.of k))) (C : DerivedCategory Z.left.Modules) :
+theorem derivedTensor_obj_linear (Z : Over (AlgebraicGeometry.Spec (.of k))) (C : DerivedCategory Z.left.Modules) :
     letI : Linear k (Stacks.DerivedTensor.RingedSite.Modules Z.left.toRingedSpace.sheaf) :=
       modulesLinear k Z
     ((derivedTensorProductFunctor Z.left.toRingedSpace.sheaf).obj C).Linear k :=
@@ -117,25 +119,25 @@ variable {k A B}
 theorem derivedBoxMapLeft_smul (r : k) {E E' : DerivedCategory A.left.Modules} (a : E ⟶ E')
     (C : DerivedCategory B.left.Modules) :
     letI : Linear k A.left.Modules := modulesLinear k A
-    letI : Linear k (pullback A.hom B.hom).Modules := modulesLinear k (overPullback k A B)
+    letI : Linear k (Limits.pullback A.hom B.hom).Modules := modulesLinear k (overPullback k A B)
     letI : Linear k (Stacks.DerivedTensor.RingedSite.Modules
-      (pullback A.hom B.hom).toRingedSpace.sheaf) := modulesLinear k (overPullback k A B)
+      (Limits.pullback A.hom B.hom).toRingedSpace.sheaf) := modulesLinear k (overPullback k A B)
     derivedBoxMapLeft A.hom B.hom (r • a) C = r • derivedBoxMapLeft A.hom B.hom a C := by
   let : Linear k A.left.Modules := modulesLinear k A
   let : Linear k (SheafOfModules (structureSheafRing A.left.toRingedSpace)) := modulesLinear k A
-  let : Linear k (pullback A.hom B.hom).Modules := modulesLinear k (overPullback k A B)
-  let : Linear k (SheafOfModules (structureSheafRing (pullback A.hom B.hom).toRingedSpace)) :=
+  let : Linear k (Limits.pullback A.hom B.hom).Modules := modulesLinear k (overPullback k A B)
+  let : Linear k (SheafOfModules (structureSheafRing (Limits.pullback A.hom B.hom).toRingedSpace)) :=
     modulesLinear k (overPullback k A B)
   let : Linear k (Stacks.DerivedTensor.RingedSite.Modules
-    (pullback A.hom B.hom).toRingedSpace.sheaf) := modulesLinear k (overPullback k A B)
+    (Limits.pullback A.hom B.hom).toRingedSpace.sheaf) := modulesLinear k (overPullback k A B)
   have : (fourierMukaiPullback A.hom B.hom).Linear k := derivedPullback_linear k
     (Over.homMk (pullback.fst A.hom B.hom) rfl : overPullback k A B ⟶ A)
   have hT := derivedTensor_flip_obj_linear k (overPullback k A B)
     ((dpull (pullback.snd A.hom B.hom)).obj C)
-  change ((derivedTensorProductFunctor (pullback A.hom B.hom).toRingedSpace.sheaf).flip.obj
+  change ((derivedTensorProductFunctor (Limits.pullback A.hom B.hom).toRingedSpace.sheaf).flip.obj
       ((dpull (pullback.snd A.hom B.hom)).obj C)).map ((fourierMukaiPullback A.hom B.hom).map
         (r • a)) =
-    r • ((derivedTensorProductFunctor (pullback A.hom B.hom).toRingedSpace.sheaf).flip.obj
+    r • ((derivedTensorProductFunctor (Limits.pullback A.hom B.hom).toRingedSpace.sheaf).flip.obj
       ((dpull (pullback.snd A.hom B.hom)).obj C)).map ((fourierMukaiPullback A.hom B.hom).map a)
   rw [Functor.map_smul]
   exact hT.map_smul _ _
@@ -144,43 +146,43 @@ theorem derivedBoxMapLeft_smul (r : k) {E E' : DerivedCategory A.left.Modules} (
 theorem derivedBoxMapRight_smul (r : k) (E : DerivedCategory A.left.Modules)
     {C C' : DerivedCategory B.left.Modules} (b : C ⟶ C') :
     letI : Linear k B.left.Modules := modulesLinear k B
-    letI : Linear k (pullback A.hom B.hom).Modules := modulesLinear k (overPullback k A B)
+    letI : Linear k (Limits.pullback A.hom B.hom).Modules := modulesLinear k (overPullback k A B)
     letI : Linear k (Stacks.DerivedTensor.RingedSite.Modules
-      (pullback A.hom B.hom).toRingedSpace.sheaf) := modulesLinear k (overPullback k A B)
+      (Limits.pullback A.hom B.hom).toRingedSpace.sheaf) := modulesLinear k (overPullback k A B)
     derivedBoxMapRight A.hom B.hom E (r • b) = r • derivedBoxMapRight A.hom B.hom E b := by
   let : Linear k B.left.Modules := modulesLinear k B
   let : Linear k (SheafOfModules (structureSheafRing B.left.toRingedSpace)) := modulesLinear k B
-  let : Linear k (pullback A.hom B.hom).Modules := modulesLinear k (overPullback k A B)
-  let : Linear k (SheafOfModules (structureSheafRing (pullback A.hom B.hom).toRingedSpace)) :=
+  let : Linear k (Limits.pullback A.hom B.hom).Modules := modulesLinear k (overPullback k A B)
+  let : Linear k (SheafOfModules (structureSheafRing (Limits.pullback A.hom B.hom).toRingedSpace)) :=
     modulesLinear k (overPullback k A B)
   let : Linear k (Stacks.DerivedTensor.RingedSite.Modules
-    (pullback A.hom B.hom).toRingedSpace.sheaf) := modulesLinear k (overPullback k A B)
+    (Limits.pullback A.hom B.hom).toRingedSpace.sheaf) := modulesLinear k (overPullback k A B)
   have : (dpull (pullback.snd A.hom B.hom)).Linear k := derivedPullback_linear k
     (Over.homMk (pullback.snd A.hom B.hom) pullback.condition.symm : overPullback k A B ⟶ B)
   have hT := derivedTensor_obj_linear k (overPullback k A B)
     ((fourierMukaiPullback A.hom B.hom).obj E)
-  change ((derivedTensorProductFunctor (pullback A.hom B.hom).toRingedSpace.sheaf).obj
+  change ((derivedTensorProductFunctor (Limits.pullback A.hom B.hom).toRingedSpace.sheaf).obj
       ((fourierMukaiPullback A.hom B.hom).obj E)).map ((dpull (pullback.snd A.hom B.hom)).map
-        (r • b)) = r • ((derivedTensorProductFunctor (pullback A.hom B.hom).toRingedSpace.sheaf).obj
+        (r • b)) = r • ((derivedTensorProductFunctor (Limits.pullback A.hom B.hom).toRingedSpace.sheaf).obj
       ((fourierMukaiPullback A.hom B.hom).obj E)).map ((dpull (pullback.snd A.hom B.hom)).map b)
   rw [Functor.map_smul]
   exact hT.map_smul _ _
 
 /-- Tensoring on the right with a fixed object is additive. -/
-theorem derivedTensorFlipAdditive (W : Scheme.{u}) (C : DerivedCategory W.Modules) :
+theorem derivedTensorFlipAdditive (W : AlgebraicGeometry.Scheme.{u}) (C : DerivedCategory W.Modules) :
     ((derivedTensorProductFunctor W.toRingedSpace.sheaf).flip.obj C).Additive := by
   let := (canonicalDerivedTensorProduct W.toRingedSpace.sheaf).commShift_left C
   have := (canonicalDerivedTensorProduct W.toRingedSpace.sheaf).exact_left C
   infer_instance
 
 /-- Tensoring on the left with a fixed object is additive. -/
-theorem derivedTensorObjAdditive (W : Scheme.{u}) (C : DerivedCategory W.Modules) :
+theorem derivedTensorObjAdditive (W : AlgebraicGeometry.Scheme.{u}) (C : DerivedCategory W.Modules) :
     ((derivedTensorProductFunctor W.toRingedSpace.sheaf).obj C).Additive :=
   have := derivedTensorFlipAdditive W C
   Functor.additive_of_iso (derivedTensorFlipIso W C)
 
 /-- The derived pullback along a morphism of schemes is additive. -/
-instance dpull_additive {V W : Scheme.{u}} (p : V ⟶ W) : (dpull p).Additive := by
+instance dpull_additive {V W : AlgebraicGeometry.Scheme.{u}} (p : V ⟶ W) : (dpull p).Additive := by
   let h₁ : (dpull p).CommShift ℤ :=
     Stacks.Cohomology.KFlatDerivedPullback.derivedPullback_commShift (f := p.toLRSHom.toShHom)
   have h₂ : (dpull p).IsTriangulated :=
@@ -193,7 +195,7 @@ theorem derivedBoxMapLeft_add {E E' : DerivedCategory A.left.Modules} (a a' : E 
     (C : DerivedCategory B.left.Modules) :
     derivedBoxMapLeft A.hom B.hom (a + a') C =
       derivedBoxMapLeft A.hom B.hom a C + derivedBoxMapLeft A.hom B.hom a' C := by
-  change ((derivedTensorProductFunctor (pullback A.hom B.hom).toRingedSpace.sheaf).flip.obj
+  change ((derivedTensorProductFunctor (Limits.pullback A.hom B.hom).toRingedSpace.sheaf).flip.obj
       ((dpull (pullback.snd A.hom B.hom)).obj C)).map ((fourierMukaiPullback A.hom B.hom).map
         (a + a')) = _
   rw [Functor.map_add]
@@ -204,7 +206,7 @@ theorem derivedBoxMapRight_add (E : DerivedCategory A.left.Modules)
     {C C' : DerivedCategory B.left.Modules} (b b' : C ⟶ C') :
     derivedBoxMapRight A.hom B.hom E (b + b') =
       derivedBoxMapRight A.hom B.hom E b + derivedBoxMapRight A.hom B.hom E b' := by
-  change ((derivedTensorProductFunctor (pullback A.hom B.hom).toRingedSpace.sheaf).obj
+  change ((derivedTensorProductFunctor (Limits.pullback A.hom B.hom).toRingedSpace.sheaf).obj
       ((fourierMukaiPullback A.hom B.hom).obj E)).map ((dpull (pullback.snd A.hom B.hom)).map
         (b + b')) = _
   rw [Functor.map_add]
@@ -225,11 +227,11 @@ def derivedBoxPairing (Eo : ℕ → DerivedCategory A.left.Modules)
     (ψ : ∀ i j, letI : Linear k B.left.Modules := modulesLinear k B
       (G i ⟶ G j) →ₗ[k] (Go i ⟶ Go j))
     (ψ_comp : ∀ i j l (b : G i ⟶ G j) (b' : G j ⟶ G l), ψ i l (b ≫ b') = ψ i j b ≫ ψ j l b') :
-    letI : Linear k (pullback A.hom B.hom).Modules := modulesLinear k (overPullback k A B)
-    Linear.BoxPairing (k := k) E G (fun i => derivedBox A.hom B.hom (Eo i) (Go i)) :=
+    letI : Linear k (Limits.pullback A.hom B.hom).Modules := modulesLinear k (overPullback k A B)
+    CategoryTheory.Linear.BoxPairing (k := k) E G (fun i => derivedBox A.hom B.hom (Eo i) (Go i)) :=
   letI : Linear k A.left.Modules := modulesLinear k A
   letI : Linear k B.left.Modules := modulesLinear k B
-  letI : Linear k (pullback A.hom B.hom).Modules := modulesLinear k (overPullback k A B)
+  letI : Linear k (Limits.pullback A.hom B.hom).Modules := modulesLinear k (overPullback k A B)
   { box := fun i j => LinearMap.mk₂ k (fun a b => derivedBoxMap A.hom B.hom (θ i j a) (ψ i j b))
       (fun a a' b => by
         simp only [derivedBoxMap, map_add, derivedBoxMapLeft_add, Preadditive.add_comp])
@@ -245,3 +247,5 @@ def derivedBoxPairing (Eo : ℕ → DerivedCategory A.left.Modules)
 end Linear
 
 end AlgebraicGeometry
+end
+end Stacks

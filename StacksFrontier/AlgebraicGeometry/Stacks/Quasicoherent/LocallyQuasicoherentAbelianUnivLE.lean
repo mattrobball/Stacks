@@ -36,13 +36,15 @@ first), hence in `Type m`, and that is all the existence theorems ask for.
 * [Stacks Project, Tag 06WJ](https://stacks.math.columbia.edu/tag/06WJ)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u v w m r j jv
 
 namespace PresheafOfModules
+open scoped _root_.PresheafOfModules
 
 variable {C : Type*} [Category C] {R R' : Cᵒᵖ ⥤ RingCat.{r}} (α : R ⟶ R')
 variable {J : Type j} [Category.{jv} J] [HasColimitsOfShape J AddCommGrpCat.{m}]
@@ -54,10 +56,10 @@ preserves the colimits computed on underlying abelian groups. This is
 `PresheafOfModules.preservesColimitsOfShape_restrictScalars_of_ringUniverse` with the two
 universes separated. -/
 noncomputable instance (priority := low) preservesColimitsOfShape_restrictScalars_univ :
-    PreservesColimitsOfShape J (restrictScalars.{m} α) :=
-  ⟨fun {K} => ⟨fun {_} hc => ⟨evaluationJointlyReflectsColimits (K ⋙ restrictScalars.{m} α) _
+    PreservesColimitsOfShape J (PresheafOfModules.restrictScalars.{m} α) :=
+  ⟨fun {K} => ⟨fun {_} hc => ⟨PresheafOfModules.evaluationJointlyReflectsColimits (K ⋙ PresheafOfModules.restrictScalars.{m} α) _
     fun X => isColimitOfPreserves (ModuleCat.restrictScalars.{m} (α.app X).hom)
-      (isColimitOfPreserves (evaluation R' X) hc)⟩⟩⟩
+      (isColimitOfPreserves (PresheafOfModules.evaluation R' X) hc)⟩⟩⟩
 
 variable {D : Type*} [Category D] (G : C ⥤ D) (T : Dᵒᵖ ⥤ RingCat.{r})
 
@@ -66,15 +68,16 @@ the sections: after evaluation it is a reindexing, and colimits of presheaves of
 computed objectwise. This is `PresheafOfModules.preservesColimitsOfShape_pushforward₀` with the
 two universes separated. -/
 noncomputable instance (priority := low) preservesColimitsOfShape_pushforward₀_univ :
-    PreservesColimitsOfShape J (pushforward₀.{m} G T) :=
-  ⟨fun {K} => ⟨fun {_} hc => ⟨evaluationJointlyReflectsColimits (K ⋙ pushforward₀.{m} G T) _
-    fun X => isColimitOfPreserves (evaluation T (G.op.obj X)) hc⟩⟩⟩
+    PreservesColimitsOfShape J (PresheafOfModules.pushforward₀.{m} G T) :=
+  ⟨fun {K} => ⟨fun {_} hc => ⟨PresheafOfModules.evaluationJointlyReflectsColimits (K ⋙ PresheafOfModules.pushforward₀.{m} G T) _
+    fun X => isColimitOfPreserves (PresheafOfModules.evaluation T (G.op.obj X)) hc⟩⟩⟩
 
 end PresheafOfModules
 
 namespace AlgebraicGeometry.SmallEtale
+open scoped _root_.AlgebraicGeometry
 
-variable (E : BigEtaleSite.{u}) (T : Scheme.{u}) (hT : E.Contains T)
+variable (E : BigEtaleSite.{u}) (T : AlgebraicGeometry.Scheme.{u}) (hT : E.Contains T)
 
 /-- Presheaves of abelian groups with sections in a universe `m` containing `u` on the small
 étale site of a scheme admit a sheafification: the site is essentially small in `Type u`, hence
@@ -82,8 +85,8 @@ in `Type m`. -/
 instance (priority := low) hasSheafify_addCommGrpCat_univLE [UnivLE.{u, m}] :
     HasSheafify (topology E T hT) AddCommGrpCat.{m} :=
   haveI : EssentiallySmall.{m} (SmallEtale E T hT) :=
-    essentiallySmall_trans_univLE (inferInstance : EssentiallySmall.{u} (SmallEtale E T hT))
-  GrothendieckTopology.hasSheafify_addCommGrpCat_of_essentiallySmall.{m} _
+    CategoryTheory.essentiallySmall_trans_univLE (inferInstance : EssentiallySmall.{u} (SmallEtale E T hT))
+  CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_of_essentiallySmall.{m} _
 
 /-- On the small étale site of a scheme, sheafification of presheaves of abelian groups with
 sections in a universe `m` containing `u` inverts exactly the locally bijective maps, by
@@ -91,7 +94,7 @@ transport from a small model of the site. -/
 instance (priority := low) wEqualsLocallyBijective_addCommGrpCat_univLE [UnivLE.{u, m}] :
     (topology E T hT).WEqualsLocallyBijective AddCommGrpCat.{m} :=
   haveI : EssentiallySmall.{m} (SmallEtale E T hT) :=
-    essentiallySmall_trans_univLE (inferInstance : EssentiallySmall.{u} (SmallEtale E T hT))
+    CategoryTheory.essentiallySmall_trans_univLE (inferInstance : EssentiallySmall.{u} (SmallEtale E T hT))
   haveI : ((equivSmallModel.{m} (SmallEtale E T hT)).inverse.inducedTopology
       (topology E T hT)).WEqualsLocallyBijective AddCommGrpCat.{m} := inferInstance
   GrothendieckTopology.WEqualsLocallyBijective.ofEssentiallySmall (topology E T hT)
@@ -99,16 +102,17 @@ instance (priority := low) wEqualsLocallyBijective_addCommGrpCat_univLE [UnivLE.
 end AlgebraicGeometry.SmallEtale
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 variable (B : BigFppfSite.{u}) (E : BigEtaleSite.{u}) (h : E.cutoff = B.cutoff)
-  (S : Scheme.{u}) (hS : B.Contains S)
-  {𝒳 : Type v} [Category.{w} 𝒳] (p : 𝒳 ⥤ BigFppfOver B S hS) (hp : p.IsFiberedInGroupoids)
+  (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
+  {𝒳 : Type v} [Category.{w} 𝒳] (p : 𝒳 ⥤ BigFppfOver B S hS) (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p))
   [UnivLE.{u, m}]
 
 /-- Every slice `𝒳/x` is essentially small in any universe `m` containing `u`. -/
-private theorem essentiallySmall_over_univLE (hp : p.IsFiberedInGroupoids) :
+private theorem essentiallySmall_over_univLE (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p)) :
     ∀ x : 𝒳, EssentiallySmall.{m} (Over x) := fun x =>
-  essentiallySmall_trans_univLE (FibredSite.essentiallySmall_over B S hS p hp x)
+  CategoryTheory.essentiallySmall_trans_univLE (FibredSite.essentiallySmall_over B S hS p hp x)
 
 include hp in
 /-- Abelian presheaves on the associated étale site of `𝒳`, with sections in a universe `m`
@@ -118,7 +122,7 @@ essentially small in `Type u` by **Stacks 06W0**, hence in `Type m`. At `m = u` 
 theorem hasSheafify_etaleAssociatedTopology_univLE :
     HasSheafify (associatedTopology B S hS p (etaleTopology B)) AddCommGrpCat.{m} :=
   have := essentiallySmall_over_univLE.{u, v, w, m} B S hS p hp
-  GrothendieckTopology.hasSheafify_addCommGrpCat_of_essentiallySmall_over _
+  CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_of_essentiallySmall_over _
 
 include hp in
 /-- The weak equivalences of the sheafification of abelian presheaves on the associated étale
@@ -127,7 +131,7 @@ site of `𝒳`, with sections in a universe `m` containing `u`, are the locally 
 theorem wEqualsLocallyBijective_etaleAssociatedTopology_univLE :
     (associatedTopology B S hS p (etaleTopology B)).WEqualsLocallyBijective AddCommGrpCat.{m} :=
   have := essentiallySmall_over_univLE.{u, v, w, m} B S hS p hp
-  GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_of_essentiallySmall_over _
+  CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_of_essentiallySmall_over _
 
 section Shape
 
@@ -337,8 +341,8 @@ instance preservesColimitsOfShape_restrictSheafToSmallEtale_univLE (x : 𝒳) (K
         restrictSheafToSmallEtale.{u, v, w, m} B E h S hS p hp x) :=
     preservesColimitsOfShape_of_natIso
       (asIso (restrictSheafificationComparisonUnivLE B E h S hS p hp x))
-  exact (etaleSheafificationAdjunctionUnivLE B S hS p hp).preservesColimitsOfShape_of_comp_reflector
-    _ K
+  exact (CategoryTheory.Adjunction.preservesColimitsOfShape_of_comp_reflector (etaleSheafificationAdjunctionUnivLE B S hS p hp)
+    _ K)
 
 /-- The restriction of étale sheaves of modules to a small étale site is right exact. -/
 instance preservesFiniteColimits_restrictSheafToSmallEtale_univLE (x : 𝒳) :
@@ -350,3 +354,4 @@ end AlgebraicGeometry.Stack
 end
 
 
+end Stacks

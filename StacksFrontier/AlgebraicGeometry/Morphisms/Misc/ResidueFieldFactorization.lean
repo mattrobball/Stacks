@@ -40,8 +40,9 @@ the coproduct of residue-field points is a monomorphism.
 
 @[expose] public noncomputable section
 
+namespace Stacks
 open CategoryTheory CategoryTheory.Limits TopologicalSpace
-open AlgebraicGeometry
+open _root_.AlgebraicGeometry
 
 universe u
 
@@ -166,7 +167,7 @@ private lemma exists_comp_eq_of_openCover_of_mono
 
 /-- The factorization when the set of points is finite. -/
 private lemma exists_factorization_of_finite_index
-    {X Y : Scheme.{u}} (f : Y ⟶ X) (E : Set X) [IsReduced Y]
+    {X Y : Scheme.{u}} (f : Y ⟶ X) (E : Set X) [AlgebraicGeometry.IsReduced Y]
     (hEfin : E.Finite)
     (hE : ∀ x x' : E, x.val ⤳ x'.val → x.val = x'.val)
     (hf : ∀ y : Y, f y ∈ E) :
@@ -186,7 +187,7 @@ private lemma exists_factorization_of_finite_index
       ∃ q : 𝒰.X x ⟶ Spec (.of (X.residueField x.val)),
         q ≫ X.fromSpecResidueField x.val = 𝒰.f x ≫ f := by
     have : IsOpenImmersion (𝒰.f x) := 𝒰.map_prop x
-    have : IsReduced (𝒰.X x) := isReduced_of_isOpenImmersion (𝒰.f x)
+    have : AlgebraicGeometry.IsReduced (𝒰.X x) := isReduced_of_isOpenImmersion (𝒰.f x)
     refine exists_comp_fromSpecResidueField_eq _ _ ?_
     rintro _ ⟨y, rfl⟩
     exact hpoint x y
@@ -225,7 +226,7 @@ through the coproduct of the corresponding residue-field points. -/
 @[stacks 0H1N]
 theorem exists_factorization_through_residueFields
     {X Y : Scheme.{u}} (f : Y ⟶ X) (E : Set X)
-    [IsLocallyNoetherian X] [IsReduced Y]
+    [IsLocallyNoetherian X] [AlgebraicGeometry.IsReduced Y]
     (hE : ∀ x x' : E, x.val ⤳ x'.val → x.val = x'.val)
     (hf : ∀ y : Y, f y ∈ E) :
     ∃ g : Y ⟶ ∐ fun x : E ↦ Spec (.of (X.residueField x.val)),
@@ -289,7 +290,7 @@ theorem exists_factorization_through_residueFields
   have hfactor (i : 𝒰.I₀) :
       ∃ g : 𝒰.X i ⟶ ∐ fun x : E ↦ Spec (.of (X.residueField x.val)),
         g ≫ Sigma.desc (fun x : E ↦ X.fromSpecResidueField x.val) = localMap i := by
-    have : IsReduced (𝒰.X i) := isReduced_of_isOpenImmersion (𝒰.f i)
+    have : AlgebraicGeometry.IsReduced (𝒰.X i) := isReduced_of_isOpenImmersion (𝒰.f i)
     obtain ⟨g, hg⟩ := exists_factorization_of_finite_index (localMap i) (F i)
       (hFfin i) (hFanti i) (fun y ↦ ⟨y, rfl⟩)
     exact factorization_include_finite_subset (F i) E (hFsub i) (localMap i) g hg
@@ -299,3 +300,4 @@ theorem exists_factorization_through_residueFields
   exact exists_comp_eq_of_openCover_of_mono f _ 𝒰 k hk
 
 end AlgebraicGeometry
+end Stacks

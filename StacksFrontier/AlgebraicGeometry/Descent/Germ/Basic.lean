@@ -47,7 +47,9 @@ representatives to the neighbourhoods on which they agree.
 
 @[expose] public section
 
+namespace Stacks
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 open CategoryTheory
 
@@ -57,7 +59,7 @@ universe u
 @[stacks 04QR "germ_of_scheme"]
 structure GermOfScheme where
   /-- The scheme underlying the germ. -/
-  scheme : Scheme.{u}
+  scheme : AlgebraicGeometry.Scheme.{u}
   /-- The distinguished point of the germ. -/
   point : scheme
 
@@ -109,7 +111,7 @@ end MorphismOfGerms
 distinguished source point, modulo agreement on a possibly smaller such neighbourhood. -/
 @[stacks 04QR "morphism_of_germs"]
 noncomputable def MorphismOfGerms (X S : GermOfScheme.{u}) : Type u :=
-  Quotient (MorphismOfGerms.representativeSetoid X S)
+  _root_.Quotient (MorphismOfGerms.representativeSetoid X S)
 
 namespace MorphismOfGerms
 
@@ -181,10 +183,10 @@ noncomputable def compRepresentative {X Y Z : GermOfScheme.{u}} (f : Representat
         apply Subtype.ext
         change g.source.ι ((f.hom ∣_ g.source)
           ((f.source.ι.isoImage _).inv ⟨X.point, _⟩)) = Y.point
-        rw [← f.map_point, ← Scheme.Hom.comp_apply, morphismRestrict_ι]
+        rw [← f.map_point, ← AlgebraicGeometry.Scheme.Hom.comp_apply, AlgebraicGeometry.morphismRestrict_ι]
         change (((f.source.ι.isoImage _).inv ≫
           (f.hom ⁻¹ᵁ g.source).ι ≫ f.hom) ⟨X.point, _⟩) = _
-        rw [← Category.assoc, Scheme.Opens.isoImage_ι_inv_ι]
+        rw [← Category.assoc, AlgebraicGeometry.Scheme.Opens.isoImage_ι_inv_ι]
         change f.hom (X.scheme.homOfLE _ ⟨X.point, _⟩) =
           f.hom ⟨X.point, f.mem_source⟩
         apply congrArg (fun p : f.source.toScheme ↦ f.hom p)
@@ -199,7 +201,7 @@ theorem representative_ext_of_source_hom {X Y : GermOfScheme.{u}}
   cases f
   cases g
   cases hsource
-  simp only [Scheme.isoOfEq_rfl, Iso.refl_hom, Category.id_comp] at hhom
+  simp only [AlgebraicGeometry.Scheme.isoOfEq_rfl, Iso.refl_hom, Category.id_comp] at hhom
   cases hhom
   rfl
 
@@ -219,7 +221,7 @@ private theorem restrictRepresentative_eq_of_hom_eq {X Y : GermOfScheme.{u}}
     (h : X.scheme.homOfLE hUf ≫ f.hom = X.scheme.homOfLE hUg ≫ g.hom) :
     restrictRepresentative f U hxU hUf = restrictRepresentative g U hxU hUg :=
   representative_ext_of_source_hom rfl
-    (by simpa [restrictRepresentative, Scheme.isoOfEq_rfl] using h)
+    (by simpa [restrictRepresentative, AlgebraicGeometry.Scheme.isoOfEq_rfl] using h)
 
 /-- Composing a restricted representative agrees with restricting the composite. -/
 theorem compRepresentative_restrict_left {X Y Z : GermOfScheme.{u}}
@@ -231,11 +233,11 @@ theorem compRepresentative_restrict_left {X Y Z : GermOfScheme.{u}}
         (compRepresentative (restrictRepresentative f U hxU hU) g).mem_source
         (by
           change U.ι ''ᵁ ((X.scheme.homOfLE hU ≫ f.hom) ⁻¹ᵁ g.source) ≤ _
-          rw [Scheme.Hom.comp_preimage]
+          rw [AlgebraicGeometry.Scheme.Hom.comp_preimage]
           exact X.scheme.ι_image_homOfLE_le_ι_image hU _ ) := by
   refine representative_ext_of_source_hom rfl ?_
-  simp [compRepresentative, restrictRepresentative, morphismRestrict_comp,
-    isoImage_ι_inv_morphismRestrict_homOfLE_assoc]
+  simp [compRepresentative, restrictRepresentative, AlgebraicGeometry.morphismRestrict_comp,
+    AlgebraicGeometry.isoImage_ι_inv_morphismRestrict_homOfLE_assoc]
 
 /-- Composing with a restricted representative agrees with restricting the composite. -/
 theorem compRepresentative_restrict_right {X Y Z : GermOfScheme.{u}}
@@ -249,9 +251,9 @@ theorem compRepresentative_restrict_right {X Y Z : GermOfScheme.{u}}
           simpa only [f.map_point] using hyV)
         (f.source.ι.image_mono (f.hom.preimage_mono hV)) := by
   apply representative_ext_of_source_hom
-  · simp [compRepresentative, restrictRepresentative, Scheme.isoOfEq_rfl,
+  · simp [compRepresentative, restrictRepresentative, AlgebraicGeometry.Scheme.isoOfEq_rfl,
       ← f.source.ι.isoImage_inv_homOfLE_assoc _ _ (f.hom.preimage_mono hV),
-      ← morphismRestrict_homOfLE_assoc f.hom _ _ hV]
+      ← AlgebraicGeometry.morphismRestrict_homOfLE_assoc f.hom _ _ hV]
   · rfl
 
 /-- Representatives whose restrictions to neighbourhoods coincide agree near the
@@ -264,7 +266,7 @@ theorem agreeNear_of_restrict_eq {X Y : GermOfScheme.{u}} (f g : Representative 
   have hUV : U = V := congrArg (fun r : Representative X Y ↦ r.source) h
   have hh := representative_hom_eq_of_eq h
   subst V
-  exact ⟨U, hxU, hUf, hVg, by simpa [restrictRepresentative, Scheme.isoOfEq_rfl] using hh⟩
+  exact ⟨U, hxU, hUf, hVg, by simpa [restrictRepresentative, AlgebraicGeometry.Scheme.isoOfEq_rfl] using hh⟩
 
 /-- Composition of representatives respects agreement near the distinguished points. -/
 theorem compRepresentative_agreeNear {X Y Z : GermOfScheme.{u}}
@@ -307,3 +309,4 @@ theorem comp_mk {X Y Z : GermOfScheme.{u}} (f : Representative X Y) (g : Represe
 end MorphismOfGerms
 
 end AlgebraicGeometry
+end Stacks

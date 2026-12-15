@@ -24,13 +24,15 @@ effective Cartier divisor then `dim 𝒪_{X,ξ} = 1`.
 * [Stacks Project, Tag 0BCN](https://stacks.math.columbia.edu/tag/0BCN)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Stacks.Divisors
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Stacks.Divisors
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 private theorem eq_of_specializes_of_generic_component
     {T : Type*} [TopologicalSpace T] [T0Space T] {x y : T}
@@ -59,13 +61,13 @@ private theorem minimal_prime_of_generic_component
     (hqy (eq_of_specializes_of_generic_component hξ hy).symm)).symm
 
 private theorem chart_prime_minimal
-    {X : Scheme} (I : X.IdealSheafData) (ξ : I.subscheme)
+    {X : AlgebraicGeometry.Scheme} (I : X.IdealSheafData) (ξ : I.subscheme)
     (hξ : ∃ Z : irreducibleComponents I.subscheme,
       IsGenericPoint ξ (Z : Set I.subscheme))
     (U : X.affineOpens) (hxU : I.subschemeι ξ ∈ (U : Set X)) :
     (I.ideal U).IsMinimalPrime
       (U.property.primeIdealOf ⟨I.subschemeι ξ, hxU⟩).asIdeal := by
-  have hU : IsAffineOpen U.val := U.property
+  have hU : AlgebraicGeometry.IsAffineOpen U.val := U.property
   let x : X := I.subschemeι ξ
   let p : PrimeSpectrum Γ(X, U) := hU.primeIdealOf ⟨x, hxU⟩
   have hpfrom : hU.fromSpec p = x := hU.fromSpec_primeIdealOf ⟨x, hxU⟩
@@ -74,7 +76,7 @@ private theorem chart_prime_minimal
   have hJp : I.ideal U ≤ p.asIdeal := by
     intro f hf
     have hnot : x ∉ X.basicOpen f :=
-      (Scheme.mem_zeroLocus_iff X (I.ideal U : Set Γ(X, U.val)) x).mp
+      (AlgebraicGeometry.Scheme.mem_zeroLocus_iff X (I.ideal U : Set Γ(X, U.val)) x).mp
         (I.supportSet_subset_zeroLocus U hxSupport) f hf
     by_contra hfp
     have hxbasic : x ∈ X.basicOpen f := by
@@ -88,7 +90,7 @@ private theorem chart_prime_minimal
   let yX : X := hU.fromSpec qpt
   have hyU : yX ∈ (U : Set X) := by rw [← hU.range_fromSpec]; exact ⟨qpt, rfl⟩
   have hqzero : yX ∈ X.zeroLocus (U := U.val) (I.ideal U) := by
-    apply (Scheme.mem_zeroLocus_iff X (I.ideal U : Set Γ(X, U.val)) yX).2
+    apply (AlgebraicGeometry.Scheme.mem_zeroLocus_iff X (I.ideal U : Set Γ(X, U.val)) yX).2
     intro f hf hbasic
     have hqbasic : qpt ∈ PrimeSpectrum.basicOpen f := by
       rw [← hU.fromSpec_preimage_basicOpen f]
@@ -111,13 +113,13 @@ private theorem chart_prime_minimal
       (hy.symm.trans ((congrArg I.subschemeι hyξ).trans hpfrom.symm))⟩
 
 private theorem quotient_chart_prime_minimal
-    {X D : Scheme.{u}} (i : D ⟶ X) (ξ : D)
+    {X D : AlgebraicGeometry.Scheme.{u}} (i : D ⟶ X) (ξ : D)
     (hξ : ∃ Z : irreducibleComponents D, IsGenericPoint ξ (Z : Set D))
-    (U : X.Opens) (hU : IsAffineOpen U) (hxU : i ξ ∈ U)
+    (U : X.Opens) (hU : AlgebraicGeometry.IsAffineOpen U) (hxU : i ξ ∈ U)
     (K : Ideal Γ(X, U))
-    (e : pullback i U.ι ≅ Spec (.of (Γ(X, U) ⧸ K)))
+    (e : pullback i U.ι ≅ AlgebraicGeometry.Spec (.of (Γ(X, U) ⧸ K)))
     (he : pullback.snd i U.ι ≫ hU.isoSpec.hom =
-      e.hom ≫ Spec.map (CommRingCat.ofHom (Ideal.Quotient.mk K))) :
+      e.hom ≫ AlgebraicGeometry.Spec.map (CommRingCat.ofHom (Ideal.Quotient.mk K))) :
     K.IsMinimalPrime (hU.primeIdealOf ⟨i ξ, hxU⟩).asIdeal := by
   let x : X := i ξ
   let p : PrimeSpectrum Γ(X,U) := hU.primeIdealOf ⟨x,hxU⟩
@@ -125,19 +127,19 @@ private theorem quotient_chart_prime_minimal
   let j : P ⟶ D := pullback.fst i U.ι
   have hEmb : Topology.IsOpenEmbedding j := j.isOpenEmbedding
   have hξRange : ξ ∈ Set.range j := by
-    rw [IsOpenImmersion.range_pullbackFst U.ι i]
+    rw [AlgebraicGeometry.IsOpenImmersion.range_pullbackFst U.ι i]
     change i ξ ∈ U.ι.opensRange
-    simpa only [Scheme.Opens.opensRange_ι] using hxU
+    simpa only [AlgebraicGeometry.Scheme.Opens.opensRange_ι] using hxU
   obtain ⟨z, hz⟩ := hξRange
   have hsnd : (pullback.snd i U.ι) z = ⟨x, hxU⟩ := by
     apply Subtype.ext
     change U.ι ((pullback.snd i U.ι) z) = x
     exact (congrArg (fun g : P ⟶ X => g z) pullback.condition).symm.trans (congrArg i hz)
-  have hpoint : Spec.map (CommRingCat.ofHom (Ideal.Quotient.mk K)) (e.hom z) = p := by
-    have hh := congrArg (fun g : P ⟶ Spec (.of (Γ(X,U))) => g z) he
+  have hpoint : AlgebraicGeometry.Spec.map (CommRingCat.ofHom (Ideal.Quotient.mk K)) (e.hom z) = p := by
+    have hh := congrArg (fun g : P ⟶ AlgebraicGeometry.Spec (.of (Γ(X,U))) => g z) he
     have hh' : hU.isoSpec.hom ((pullback.snd i U.ι) z) =
-        Spec.map (CommRingCat.ofHom (Ideal.Quotient.mk K)) (e.hom z) := by
-      simpa only [Scheme.Hom.comp_apply] using hh
+        AlgebraicGeometry.Spec.map (CommRingCat.ofHom (Ideal.Quotient.mk K)) (e.hom z) := by
+      simpa only [AlgebraicGeometry.Scheme.Hom.comp_apply] using hh
     exact hh'.symm.trans ((congrArg hU.isoSpec.hom hsnd).trans rfl)
   have hcomap : (e.hom z).asIdeal.comap (Ideal.Quotient.mk K) = p.asIdeal :=
     congrArg PrimeSpectrum.asIdeal hpoint
@@ -155,10 +157,10 @@ private theorem quotient_chart_prime_minimal
   have hqspec : qbar ⤳ e.hom z :=
     (PrimeSpectrum.le_iff_specializes qbar (e.hom z)).mp
       ((PrimeSpectrum.asIdeal_le_asIdeal qbar (e.hom z)).mpr hqbar)
-  let E := Scheme.homeoOfIso e
+  let E := AlgebraicGeometry.Scheme.homeoOfIso e
   let y : P := E.symm qbar
   have hyz : y ⤳ z := by
-    simpa [y, E, Scheme.homeoOfIso_apply] using hqspec.map E.symm.continuous
+    simpa [y, E, AlgebraicGeometry.Scheme.homeoOfIso_apply] using hqspec.map E.symm.continuous
   refine ⟨j y, by simpa [hz] using hyz.map j.continuous, ?_⟩
   intro hyξ'
   have hyz' : y = z := hEmb.injective (hyξ'.trans hz.symm)
@@ -167,12 +169,12 @@ private theorem quotient_chart_prime_minimal
     exact (E.apply_symm_apply qbar).symm.trans (congrArg E hyz')
   apply PrimeSpectrum.ext
   have hh := congrArg PrimeSpectrum.asIdeal (show
-    Spec.map (CommRingCat.ofHom (Ideal.Quotient.mk K)) qbar = p by simpa [hqeq] using hpoint)
+    AlgebraicGeometry.Spec.map (CommRingCat.ofHom (Ideal.Quotient.mk K)) qbar = p by simpa [hqeq] using hpoint)
   change (q.asIdeal.map (Ideal.Quotient.mk K)).comap (Ideal.Quotient.mk K) = p.asIdeal at hh
   simpa [Ideal.comap_map_quotientMk, sup_of_le_right hq] using hh
 
 /-- The Krull dimension of a stalk is the height of the corresponding prime of an affine chart. -/
-private theorem ringKrullDim_stalk_eq_height {X : Scheme} {U : X.Opens} (hU : IsAffineOpen U)
+private theorem ringKrullDim_stalk_eq_height {X : AlgebraicGeometry.Scheme} {U : X.Opens} (hU : AlgebraicGeometry.IsAffineOpen U)
     {x : X} (hxU : x ∈ U) :
     ringKrullDim (X.presheaf.stalk x) = (hU.primeIdealOf ⟨x, hxU⟩).asIdeal.height := by
   let _ : Algebra Γ(X, U) (X.presheaf.stalk x) := X.presheaf.algebra_section_stalk ⟨x, hxU⟩
@@ -183,14 +185,14 @@ private theorem ringKrullDim_stalk_eq_height {X : Scheme} {U : X.Opens} (hU : Is
 /-- A component of a locally principal closed subscheme has codimension at most one. -/
 @[stacks 0BCN "part (1)"]
 theorem ringKrullDim_stalk_le_one_of_isLocallyPrincipal
-    {X : Scheme.{u}} [IsLocallyNoetherian X] (I : X.IdealSheafData)
+    {X : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsLocallyNoetherian X] (I : X.IdealSheafData)
     (hI : IsLocallyPrincipal I)
     (ξ : I.subscheme)
     (hξ : ∃ Z : irreducibleComponents I.subscheme, IsGenericPoint ξ (Z : Set I.subscheme)) :
     ringKrullDim (X.presheaf.stalk (I.subschemeι ξ)) ≤ 1 := by
   obtain ⟨U, hxU, hprincipal⟩ := hI (I.subschemeι ξ)
-  have hU : IsAffineOpen U.val := U.property
-  have _ : IsNoetherianRing Γ(X, U.val) := IsLocallyNoetherian.component_noetherian U
+  have hU : AlgebraicGeometry.IsAffineOpen U.val := U.property
+  have _ : IsNoetherianRing Γ(X, U.val) := AlgebraicGeometry.IsLocallyNoetherian.component_noetherian U
   let p := hU.primeIdealOf ⟨I.subschemeι ξ, hxU⟩
   have _ : (I.ideal U).IsPrincipal := hprincipal
   have hpheight : p.asIdeal.height ≤ 1 :=
@@ -202,7 +204,7 @@ theorem ringKrullDim_stalk_le_one_of_isLocallyPrincipal
 /-- A component of an effective Cartier divisor has codimension exactly one. -/
 @[stacks 0BCN "part (2)"]
 theorem ringKrullDim_stalk_eq_one_of_isEffectiveCartierDivisor
-    {X : Scheme.{u}} [IsLocallyNoetherian X] (I : X.IdealSheafData)
+    {X : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsLocallyNoetherian X] (I : X.IdealSheafData)
     (hI : IsEffectiveCartierDivisor I)
     (ξ : I.subscheme)
     (hξ : ∃ Z : irreducibleComponents I.subscheme, IsGenericPoint ξ (Z : Set I.subscheme)) :
@@ -212,7 +214,7 @@ theorem ringKrullDim_stalk_eq_one_of_isEffectiveCartierDivisor
   obtain ⟨U, hU, hxU, f, hf, e, he⟩ :=
     (isEffectiveCartierDivisor_iff_affineLocal I).mp hI (I.subschemeι ξ) hxSupport
   have hmin := quotient_chart_prime_minimal I.subschemeι ξ hξ U hU hxU (Ideal.span {f}) e he
-  have _ : IsNoetherianRing Γ(X,U) := IsLocallyNoetherian.component_noetherian ⟨U, hU⟩
+  have _ : IsNoetherianRing Γ(X,U) := AlgebraicGeometry.IsLocallyNoetherian.component_noetherian ⟨U, hU⟩
   let p : PrimeSpectrum Γ(X,U) := hU.primeIdealOf ⟨I.subschemeι ξ, hxU⟩
   let _ : (Ideal.span {f} : Ideal Γ(X,U)).IsPrincipal := inferInstance
   have hpheight : p.asIdeal.height = 1 := le_antisymm
@@ -226,3 +228,4 @@ theorem ringKrullDim_stalk_eq_one_of_isEffectiveCartierDivisor
 end AlgebraicGeometry
 
 end
+end Stacks

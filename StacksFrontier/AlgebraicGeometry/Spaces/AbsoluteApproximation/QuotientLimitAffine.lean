@@ -40,15 +40,17 @@ local on the target (Stacks 03WG), which gives the claim.
 * [Stacks Project, Tag 03WG](https://stacks.math.columbia.edu/tag/03WG)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite Stacks.Groupoids
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite Stacks.Groupoids
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
   [HasSheafify (BigFppfOver.topology B S hS) (Type u)]
 
 /-- Pullbacks of presheaves on the big fppf site over `S` (instance search times out
@@ -76,7 +78,7 @@ theorem isAffineHom_limit_π
     (cV : Cone E.obj) (hV : IsLimit ((BigFppfOver.toScheme B S hS).mapCone cV))
     (hL : IsAlgebraicSpace B S hS (limit E.quotient)) (i : J) :
     IsAffineHom B S hS (limit.π E.quotient i) := by
-  have : IsConnected J := IsCofiltered.isConnected J
+  have : CategoryTheory.IsConnected J := IsCofiltered.isConnected J
   have hV' : IsLimit cV := BigFppfOver.isLimit_of_isLimit_toScheme B S hS hV
   have sq := E.isPullback_limitToQuotient cV hV' i
   have hπ : _root_.AlgebraicGeometry.IsAffineHom
@@ -110,14 +112,14 @@ theorem exists_iso_limit_quotient_isAffineHom
     {X : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (hX : IsAlgebraicSpace B S hS X)
     (f : yoneda.obj cV.pt ⟶ X) (hf : IsPullback (yoneda.map tL) (yoneda.map sL) f f)
     (hsurj : (MorphismProperty.presheaf (MorphismProperty.inverseImage
-      (@Surjective.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.Surjective.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS))) f)
     (hetale : (MorphismProperty.presheaf (MorphismProperty.inverseImage
-      (@Etale.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS))) f) :
     ∃ e : X ≅ limit E.quotient, f ≫ e.hom = E.limitToQuotient cV ∧
       ∀ i, IsAffineHom B S hS (e.hom ≫ limit.π E.quotient i) := by
-  have : IsConnected J := IsCofiltered.isConnected J
+  have : CategoryTheory.IsConnected J := IsCofiltered.isConnected J
   have hV' : IsLimit cV := BigFppfOver.isLimit_of_isLimit_toScheme B S hS hV
   have hR' : IsLimit cR := BigFppfOver.isLimit_of_isLimit_toScheme B S hS hR
   obtain ⟨e, he⟩ := E.exists_iso_limit_quotient cV hV' cR hR' sL tL hs ht hX.isSheaf f hf
@@ -130,3 +132,4 @@ end EtaleRelationSystem
 end AlgebraicGeometry.Space
 
 end
+end Stacks

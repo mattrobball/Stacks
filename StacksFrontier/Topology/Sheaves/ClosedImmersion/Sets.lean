@@ -32,6 +32,7 @@ The converse description of the essential image, and the full statement of Stack
 
 @[expose] public section
 
+namespace Stacks
 open CategoryTheory TopCat Limits TopologicalSpace Opposite
 
 universe u
@@ -104,3 +105,4 @@ theorem pushforward_stalkIsSingleton_of_notMem
     (ClosedImmersionSheaves.isTerminalStalkPushforwardOfNotMemRange (Stacks.subsetInclusion X Z)
       F.property (Stacks.subsetInclusion_isClosedEmbedding X Z hZ) x
       (by rintro ⟨y, rfl⟩; exact hx y.property))⟩
+end Stacks

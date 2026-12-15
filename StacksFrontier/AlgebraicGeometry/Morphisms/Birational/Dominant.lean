@@ -39,23 +39,26 @@ invokes; it is stated here as `AlgebraicGeometry.isDominant_of_genericPoints_sub
 
 @[expose] public section
 
+namespace Stacks
 open TopologicalSpace
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- A morphism of schemes whose image contains the generic point of every irreducible component
 of the target is dominant. -/
 @[stacks 01RK]
-theorem isDominant_of_genericPoints_subset_range {X S : Scheme.{u}} (f : X ⟶ S)
-    (h : genericPoints S ⊆ Set.range f) : IsDominant f :=
+theorem isDominant_of_genericPoints_subset_range {X S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S)
+    (h : genericPoints S ⊆ Set.range f) : AlgebraicGeometry.IsDominant f :=
   ⟨(dense_iff_closure_eq.mpr (genericPoints.closure (α := S))).mono h⟩
 
 /-- A birational morphism of schemes is dominant. -/
 @[stacks 01RP, ega "I 2.2.9" "more general"]
-theorem IsBirational.isDominant {X Y : Scheme.{u}} {f : X ⟶ Y} (hf : IsBirational f) :
-    IsDominant f :=
+theorem IsBirational.isDominant {X Y : AlgebraicGeometry.Scheme.{u}} {f : X ⟶ Y} (hf : IsBirational f) :
+    AlgebraicGeometry.IsDominant f :=
   isDominant_of_genericPoints_subset_range f hf.bijOn.surjOn.subset_range
 
 end AlgebraicGeometry
+end Stacks

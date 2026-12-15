@@ -42,7 +42,9 @@ as in the statement of Stacks 0520 in
 
 @[expose] public section
 
+namespace Stacks
 namespace Algebra
+open scoped _root_.Algebra
 
 variable {R T : Type*} [CommRing R] [CommRing T] [Algebra R T]
 
@@ -69,3 +71,4 @@ theorem exists_trdeg_residueField_eq_natCast [Algebra.FiniteType R T]
   exact Cardinal.lt_aleph0.mp (trdeg_lt_aleph0 _ _)
 
 end Algebra
+end Stacks

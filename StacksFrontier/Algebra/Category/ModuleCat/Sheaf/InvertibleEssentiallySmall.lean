@@ -177,49 +177,49 @@ variable {M : SheafOfModules.{v} R}
 
 /-- A monomorphism of sheaves of modules is a monomorphism of the underlying presheaves of
 modules, because `SheafOfModules.forget` preserves finite limits. -/
-instance mono_val {M₁ M₂ : SheafOfModules.{v} R} (f : M₁ ⟶ M₂) [Mono f] : Mono f.val :=
+instance _root_.Stacks.SheafOfModules.mono_val {M₁ M₂ : SheafOfModules.{v} R} (f : M₁ ⟶ M₂) [Mono f] : Mono f.val :=
   inferInstanceAs (Mono ((forget R).map f))
 
 /-- Two subobjects of a sheaf of modules, presented by monomorphisms, are comparable exactly
 when the families of pointwise ranges of the underlying morphisms of presheaves of modules
 are. -/
-lemma mk_le_mk_iff_range_le {M₁ M₂ : SheafOfModules.{v} R} (f : M₁ ⟶ M) (g : M₂ ⟶ M)
+lemma _root_.Stacks.SheafOfModules.mk_le_mk_iff_range_le {M₁ M₂ : SheafOfModules.{v} R} (f : M₁ ⟶ M) (g : M₂ ⟶ M)
     [Mono f] [Mono g] :
     Subobject.mk f ≤ Subobject.mk g ↔
-      PresheafOfModules.Submodule.range f.val ≤ PresheafOfModules.Submodule.range g.val := by
+      Stacks.PresheafOfModules.Submodule.range f.val ≤ Stacks.PresheafOfModules.Submodule.range g.val := by
   refine ⟨fun hle => ?_, fun hle => ?_⟩
   · have h : (Subobject.ofMkLEMk f g hle).val ≫ g.val = f.val :=
       congrArg Hom.val (Subobject.ofMkLEMk_comp hle)
     rw [← h]
-    exact PresheafOfModules.Submodule.range_comp_le _ _
+    exact Stacks.PresheafOfModules.Submodule.range_comp_le _ _
   · exact Subobject.mk_le_mk_of_comm ((fullyFaithfulForget R).preimage
-      (show M₁.val ⟶ M₂.val from PresheafOfModules.factorThru f.val g.val hle))
-      ((forget R).map_injective (PresheafOfModules.factorThru_comp f.val g.val hle))
+      (show M₁.val ⟶ M₂.val from Stacks.PresheafOfModules.factorThru f.val g.val hle))
+      ((forget R).map_injective (Stacks.PresheafOfModules.factorThru_comp f.val g.val hle))
 
 /-- The family of pointwise ranges of a representing monomorphism of a subobject of a sheaf of
 modules, as a family of submodules of the underlying presheaf of modules. -/
-noncomputable def rangeSubmodule (P : Subobject M) : M.val.Submodule :=
-  PresheafOfModules.Submodule.range P.arrow.val
+noncomputable def _root_.Stacks.SheafOfModules.rangeSubmodule (P : Subobject M) : M.val.Submodule :=
+  Stacks.PresheafOfModules.Submodule.range P.arrow.val
 
 /-- Two subobjects of a sheaf of modules are comparable exactly when their families of pointwise
 ranges are. -/
-lemma rangeSubmodule_le_iff {P Q : Subobject M} :
-    rangeSubmodule P ≤ rangeSubmodule Q ↔ P ≤ Q := by
+lemma _root_.Stacks.SheafOfModules.rangeSubmodule_le_iff {P Q : Subobject M} :
+    Stacks.SheafOfModules.rangeSubmodule P ≤ Stacks.SheafOfModules.rangeSubmodule Q ↔ P ≤ Q := by
   conv_rhs => rw [← Subobject.mk_arrow P, ← Subobject.mk_arrow Q]
-  exact (mk_le_mk_iff_range_le P.arrow Q.arrow).symm
+  exact (Stacks.SheafOfModules.mk_le_mk_iff_range_le P.arrow Q.arrow).symm
 
 /-- The subobjects of a sheaf of modules `M`, order-embedded in the families of submodules of
 its underlying presheaf of modules. Since the target lives in `Type (max u₁ v)`, this is what
 makes `SheafOfModules.{v} R` well-powered at `max u₁ v`, with the universe of the sections of
 the ring and the universe of the morphisms of the site both free. -/
-noncomputable def subobjectSubmodule (M : SheafOfModules.{v} R) :
+noncomputable def _root_.Stacks.SheafOfModules.subobjectSubmodule (M : SheafOfModules.{v} R) :
     Subobject M ↪o M.val.Submodule :=
-  .ofMapLEIff rangeSubmodule fun _ _ => rangeSubmodule_le_iff
+  .ofMapLEIff Stacks.SheafOfModules.rangeSubmodule fun _ _ => Stacks.SheafOfModules.rangeSubmodule_le_iff
 
 /-- Sheaves of modules are well-powered with the universe of the sections of the ring and the
 universe of the morphisms of the site both free. -/
-instance wellPowered : WellPowered.{max u₁ v} (SheafOfModules.{v} R) where
-  subobject_small M := small_of_injective (subobjectSubmodule M).injective
+instance _root_.Stacks.SheafOfModules.wellPowered : WellPowered.{max u₁ v} (SheafOfModules.{v} R) where
+  subobject_small M := small_of_injective (Stacks.SheafOfModules.subobjectSubmodule M).injective
 
 end Subobject
 

@@ -39,20 +39,22 @@ hypothesis on the index type of a glueing datum.
 * [Stacks Project, Tag 000Q](https://stacks.math.columbia.edu/tag/000Q)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open Cardinal CategoryTheory CategoryTheory.Limits
+open _root_.Cardinal _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 variable {κ : Cardinal.{u}}
 
 /-- The size of a coproduct is at most the maximum of `ℵ₀`, the cardinality of the index type
 and any common bound for the sizes of the summands. -/
-private theorem size_sigmaObj_le_max {ι : Type u} (Y : ι → Scheme.{u}) (c : Cardinal.{u})
-    (hY : ∀ i, (Y i).size ≤ c) : (∐ Y).size ≤ max (max ℵ₀ #ι) c :=
+private theorem size_sigmaObj_le_max {ι : Type u} (Y : ι → AlgebraicGeometry.Scheme.{u}) (c : Cardinal.{u})
+    (hY : ∀ i, (AlgebraicGeometry.Scheme.size (Y i)) ≤ c) : (AlgebraicGeometry.Scheme.size (∐ Y)) ≤ max (max ℵ₀ #ι) c :=
   schemeSize_coproduct_le Y _ ((le_max_left _ _).trans (le_max_left _ _))
     ((le_max_right _ _).trans (le_max_left _ _)) fun j => (hY j).trans (le_max_right _ _)
 
@@ -63,7 +65,7 @@ The hypothesis on the index type is what bounds the supremum of the sizes; the i
 cardinality is then below `κ` because the cofinality of an ordinal is at most the ordinal. -/
 @[stacks 000R "(2), index type below the cofinality"]
 theorem Scheme.size_sigmaObj_lt_of_lt_cof (hκ : ℵ₀ < κ) {ι : Type u} (hι : #ι < κ.ord.cof)
-    (Y : ι → Scheme.{u}) (hY : ∀ i, (Y i).size < κ) : (∐ Y).size < κ :=
+    (Y : ι → AlgebraicGeometry.Scheme.{u}) (hY : ∀ i, (AlgebraicGeometry.Scheme.size (Y i)) < κ) : (AlgebraicGeometry.Scheme.size (∐ Y)) < κ :=
   (size_sigmaObj_le_max Y _ fun j => le_ciSup Cardinal.bddAbove_of_small j).trans_lt
     (max_lt (max_lt hκ (hι.trans_le (Ordinal.cof_ord_le κ)))
       (iSup_lt_of_lt_cof_ord hι hY))
@@ -79,8 +81,8 @@ whose cardinality need not be below `cof κ` — whose members are cut out of af
 fixed scheme, so that their sizes are bounded in terms of that one scheme's. -/
 @[stacks 000R "(2), uniformly bounded family at an index type below the cutoff"]
 theorem Scheme.size_sigmaObj_lt_of_forall_size_le (hκ : ℵ₀ < κ) {ι : Type u} (hι : #ι < κ)
-    (Y : ι → Scheme.{u}) (c : Cardinal.{u}) (hc : c < κ) (hY : ∀ i, (Y i).size ≤ c) :
-    (∐ Y).size < κ :=
+    (Y : ι → AlgebraicGeometry.Scheme.{u}) (c : Cardinal.{u}) (hc : c < κ) (hY : ∀ i, (AlgebraicGeometry.Scheme.size (Y i)) ≤ c) :
+    (AlgebraicGeometry.Scheme.size (∐ Y)) < κ :=
   (size_sigmaObj_le_max Y c hY).trans_lt
     (max_lt (max_lt hκ hι) hc)
 
@@ -95,15 +97,15 @@ The cutoff of a big fppf site is only a strong prelimit of uncountable cofinalit
 index type as large as the point set of a scheme of the site — of cardinality below the cutoff,
 with no reason to be below its cofinality — this is the form that applies. -/
 theorem contains_sigma_of_forall_size_le (B : BigFppfSite.{u}) {I : Type u}
-    (hI : #I < B.cutoff) (Z : I → Scheme.{u}) (c : Cardinal.{u}) (hc : c < B.cutoff)
-    (hZ : ∀ i, (Z i).size ≤ c) : B.Contains (∐ Z) :=
+    (hI : #I < B.cutoff) (Z : I → AlgebraicGeometry.Scheme.{u}) (c : Cardinal.{u}) (hc : c < B.cutoff)
+    (hZ : ∀ i, (AlgebraicGeometry.Scheme.size (Z i)) ≤ c) : B.Contains (∐ Z) :=
   Scheme.size_sigmaObj_lt_of_forall_size_le B.aleph0_lt_cutoff hI Z c hc hZ
 
 /-- A big fppf site is closed under coproducts indexed by a type below the cofinality of its
 size cutoff. An at most countable index type qualifies automatically, which is
 `AlgebraicGeometry.BigFppfSite.contains_sigma`. -/
 theorem contains_sigma_of_lt_cof (B : BigFppfSite.{u}) {I : Type u} (hI : #I < B.cutoff.ord.cof)
-    (Z : I → Scheme.{u}) (hZ : ∀ i, B.Contains (Z i)) : B.Contains (∐ Z) :=
+    (Z : I → AlgebraicGeometry.Scheme.{u}) (hZ : ∀ i, B.Contains (Z i)) : B.Contains (∐ Z) :=
   Scheme.size_sigmaObj_lt_of_lt_cof B.aleph0_lt_cutoff hI Z hZ
 
 end BigFppfSite
@@ -111,3 +113,4 @@ end BigFppfSite
 end AlgebraicGeometry
 
 end
+end Stacks

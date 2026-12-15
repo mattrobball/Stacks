@@ -110,15 +110,17 @@ development carries.  Accordingly no restriction-compatibility clause is proved 
 * [Stacks Project, Tag 0CK6](https://stacks.math.columbia.edu/tag/0CK6)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
   {X W V : AlgebraicSpaces B S hS} (Z : ClosedSubspaces B S hS X.obj)
   (hZ : IsFirstOrderThickening B S hS X Z.val)
   (a : (⟨Z.val.toFunctor, Z.property.1⟩ : AlgebraicSpaces B S hS) ⟶ W) (b : W ⟶ V)
@@ -289,3 +291,4 @@ theorem eq_vadd_of_undeformedLiftsDiff_eq (c c' : UndeformedLifts B S hS Z a b �
 end AlgebraicGeometry.Space
 
 end
+end Stacks

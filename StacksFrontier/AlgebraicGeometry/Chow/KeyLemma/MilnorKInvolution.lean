@@ -33,6 +33,7 @@ Moreover the involution is invisible against `{-1}`: `σ x · {-1} = x · {-1}` 
 
 @[expose] public noncomputable section
 
+namespace Stacks
 universe u
 
 variable {k : Type u} [Field k]
@@ -192,3 +193,4 @@ theorem milnorKInvolution_mul_milnorKNegOne_mul (x y : MilnorKRing k) :
 theorem milnorKInvolution_mul_milnorKNegOne (x : MilnorKRing k) :
     milnorKInvolution k x * milnorKNegOne k = x * milnorKNegOne k := by
   simpa using milnorKInvolution_mul_milnorKNegOne_mul (k := k) x 1
+end Stacks

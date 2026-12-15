@@ -101,7 +101,7 @@ theorem vanishingIdeal_comap_fromSpecStalk_eq_specIdealSheaf {X : Scheme.{u}} (z
     (hz : IsClosed ({z} : Set X)) :
     (Scheme.IdealSheafData.vanishingIdeal (⟨{z}, hz⟩ : Closeds X)).comap (X.fromSpecStalk z) =
       AffineModel.specIdealSheaf (maximalIdeal (X.presheaf.stalk z)) := by
-  rw [vanishingIdeal_singleton_comap_fromSpecStalk z hz, Scheme.ker_SpecMap]
+  rw [AlgebraicGeometry.vanishingIdeal_singleton_comap_fromSpecStalk z hz, AlgebraicGeometry.Scheme.ker_SpecMap]
   change Scheme.IdealSheafData.ofIdealTop
     (Ideal.map _ (RingHom.ker (IsLocalRing.residue (X.presheaf.stalk z)))) = _
   rw [IsLocalRing.ker_residue]
@@ -129,7 +129,7 @@ private theorem isIso_of_flat_preimmersion_surjective {X Y : Scheme.{u}} (f : X 
     [IsPreimmersion f] [Flat f] (hs : Function.Surjective f.base) : IsIso f := by
   have hoe : IsOpenEmbedding f.base :=
     ⟨IsPreimmersion.isEmbedding f, by rw [hs.range_eq]; exact isOpen_univ⟩
-  have _hst : ∀ z : X, IsIso (f.stalkMap z) := fun z => isIso_stalkMap_of_flat_preimmersion f z
+  have _hst : ∀ z : X, IsIso (f.stalkMap z) := fun z => AlgebraicGeometry.isIso_stalkMap_of_flat_preimmersion f z
   have _hoi : IsOpenImmersion f := IsOpenImmersion.of_isIso_stalkMap f hoe
   have _hsj : Surjective f := ⟨hs⟩
   rw [isIso_iff_isOpenImmersion_and_surjective]
@@ -144,10 +144,10 @@ theorem exists_isExceptionalCurveOfFirstKind_exceptionalIdeal_specIdealSheaf (R 
     [CommRing R] [IsRegularLocalRing R] (hdim : ringKrullDim R = 2)
     (K : (Spec (CommRingCat.of R)).IdealSheafData)
     (hK : K = AffineModel.specIdealSheaf (maximalIdeal R)) :
-    ∃ e : projectiveLineProj (ResidueField R) ≅
+    ∃ e : AlgebraicGeometry.projectiveLineProj (ResidueField R) ≅
         (AlgebraicGeometry.exceptionalIdeal K).subscheme,
-      (AlgebraicGeometry.exceptionalIdeal K).IsExceptionalCurveOfFirstKind
-        (ResidueField R) e := by
+      (AlgebraicGeometry.Scheme.IdealSheafData.IsExceptionalCurveOfFirstKind (AlgebraicGeometry.exceptionalIdeal K)
+        (ResidueField R) e) := by
   subst hK
   obtain ⟨ε, hε⟩ := exists_isExceptionalCurveOfFirstKind_exceptionalIdealData R hdim
   obtain ⟨d, hdbase, -⟩ := AffineModel.exists_iso_blowUpTwist (maximalIdeal R)
@@ -168,10 +168,10 @@ theorem exists_isExceptionalCurveOfFirstKind_exceptionalIdeal_of_isPullback {A S
     (hpb : IsPullback (AlgebraicGeometry.blowUpToBase (I.comap g)) h g
       (AlgebraicGeometry.blowUpToBase I))
     (k : Type u) [Field k]
-    (e₀ : projectiveLineProj k ≅ (AlgebraicGeometry.exceptionalIdeal (I.comap g)).subscheme)
-    (hE₀ : (AlgebraicGeometry.exceptionalIdeal (I.comap g)).IsExceptionalCurveOfFirstKind k e₀) :
-    ∃ e : projectiveLineProj k ≅ (AlgebraicGeometry.exceptionalIdeal I).subscheme,
-      (AlgebraicGeometry.exceptionalIdeal I).IsExceptionalCurveOfFirstKind k e := by
+    (e₀ : AlgebraicGeometry.projectiveLineProj k ≅ (AlgebraicGeometry.exceptionalIdeal (I.comap g)).subscheme)
+    (hE₀ : (AlgebraicGeometry.Scheme.IdealSheafData.IsExceptionalCurveOfFirstKind (AlgebraicGeometry.exceptionalIdeal (I.comap g)) k e₀)) :
+    ∃ e : AlgebraicGeometry.projectiveLineProj k ≅ (AlgebraicGeometry.exceptionalIdeal I).subscheme,
+      (AlgebraicGeometry.Scheme.IdealSheafData.IsExceptionalCurveOfFirstKind (AlgebraicGeometry.exceptionalIdeal I) k e) := by
   have hflath : Flat h := MorphismProperty.of_isPullback (P := @Flat) hpb inferInstance
   have hpreh : IsPreimmersion h :=
     MorphismProperty.of_isPullback (P := @IsPreimmersion) hpb inferInstance
@@ -219,15 +219,15 @@ there is an isomorphism `𝐏¹_{κ(a)} ≅ E` under which the normal sheaf of `
 theorem exists_isExceptionalCurveOfFirstKind_exceptionalIdeal_vanishingIdeal {A : Scheme.{u}}
     (a : A) (ha : IsClosed ({a} : Set A)) (hreg : IsRegularLocalRing (A.presheaf.stalk a))
     (hdim : ringKrullDim (A.presheaf.stalk a) = 2) :
-    ∃ e : projectiveLineProj (ResidueField (A.presheaf.stalk a)) ≅
+    ∃ e : AlgebraicGeometry.projectiveLineProj (ResidueField (A.presheaf.stalk a)) ≅
         (AlgebraicGeometry.exceptionalIdeal
           (Scheme.IdealSheafData.vanishingIdeal (⟨{a}, ha⟩ : Closeds A))).subscheme,
-      Scheme.IdealSheafData.IsExceptionalCurveOfFirstKind
+      AlgebraicGeometry.Scheme.IdealSheafData.IsExceptionalCurveOfFirstKind
         (AlgebraicGeometry.exceptionalIdeal
           (Scheme.IdealSheafData.vanishingIdeal (⟨{a}, ha⟩ : Closeds A)))
         (ResidueField (A.presheaf.stalk a)) e := by
   have _hreg : IsRegularLocalRing (A.presheaf.stalk a) := hreg
-  have : Flat (A.fromSpecStalk a) := flat_fromSpecStalk A a
+  have : Flat (A.fromSpecStalk a) := AlgebraicGeometry.flat_fromSpecStalk A a
   obtain ⟨h, hpb⟩ := AlgebraicGeometry.exists_isPullback_blowUpToBase_comap (A.fromSpecStalk a)
     (Scheme.IdealSheafData.vanishingIdeal (⟨{a}, ha⟩ : Closeds A))
   obtain ⟨e₀, hE₀⟩ := exists_isExceptionalCurveOfFirstKind_exceptionalIdeal_specIdealSheaf

@@ -20,13 +20,15 @@ and complete for its own maximal ideal, so [Stacks, Tag 032W] applies to it.
   same for a sequence known only through its top stage.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits TopologicalSpace IsLocalRing
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.TopologicalSpace _root_.IsLocalRing
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- Let `A` be a Noetherian local domain whose completion `A^` is normal. For every
 `Y ⟶ Spec A^` reached by *some* finite sequence of normalized blowups, there is a sequence of
@@ -39,10 +41,10 @@ stage, which is Tag 0BGA, is
 public theorem exists_normalizedBlowUpSeqDescent_of_adicCompletion_unconditional
     (A : Type u) [CommRing A] [IsDomain A] [IsNoetherianRing A] [IsLocalRing A]
     (hnormal : IsNormalRing (AdicCompletion (maximalIdeal A) A))
-    {Y : Scheme.{u}} {g : Y ⟶ Spec (.of (AdicCompletion (maximalIdeal A) A))}
-    (hseq : NormalizedBlowUpSeq (Spec (.of (AdicCompletion (maximalIdeal A) A))) Y g) :
-    ∃ (X : Scheme.{u}) (f : X ⟶ Spec (.of A)) (p : Y ⟶ X),
-      NormalizedBlowUpSeqDescent A X f Y g p ∧ IsProper f :=
+    {Y : AlgebraicGeometry.Scheme.{u}} {g : Y ⟶ AlgebraicGeometry.Spec (.of (AdicCompletion (maximalIdeal A) A))}
+    (hseq : NormalizedBlowUpSeq (AlgebraicGeometry.Spec (.of (AdicCompletion (maximalIdeal A) A))) Y g) :
+    ∃ (X : AlgebraicGeometry.Scheme.{u}) (f : X ⟶ AlgebraicGeometry.Spec (.of A)) (p : Y ⟶ X),
+      NormalizedBlowUpSeqDescent A X f Y g p ∧ AlgebraicGeometry.IsProper f :=
   exists_normalizedBlowUpSeqDescent_of_adicCompletion A hnormal
     IsNagataRing.of_isPrecomplete_maximalIdeal hseq
 
@@ -60,10 +62,10 @@ its own maximal ideal, so [Stacks, Tag 032W] applies to it. -/
 public theorem exists_normalizedBlowUpTowerDescent_of_adicCompletion_unconditional
     (A : Type u) [CommRing A] [IsDomain A] [IsNoetherianRing A] [IsLocalRing A]
     (hnormal : IsNormalRing (AdicCompletion (maximalIdeal A) A))
-    {Y : Scheme.{u}} {g : Y ⟶ Spec (.of (AdicCompletion (maximalIdeal A) A))}
-    (T : NormalizedBlowUpTower (Spec (.of (AdicCompletion (maximalIdeal A) A))) Y g) :
-    ∃ (X : Scheme.{u}) (f : X ⟶ Spec (.of A)) (p : Y ⟶ X),
-      NormalizedBlowUpTowerDescent A T X f p ∧ IsProper f :=
+    {Y : AlgebraicGeometry.Scheme.{u}} {g : Y ⟶ AlgebraicGeometry.Spec (.of (AdicCompletion (maximalIdeal A) A))}
+    (T : NormalizedBlowUpTower (AlgebraicGeometry.Spec (.of (AdicCompletion (maximalIdeal A) A))) Y g) :
+    ∃ (X : AlgebraicGeometry.Scheme.{u}) (f : X ⟶ AlgebraicGeometry.Spec (.of A)) (p : Y ⟶ X),
+      NormalizedBlowUpTowerDescent A T X f p ∧ AlgebraicGeometry.IsProper f :=
   exists_normalizedBlowUpTowerDescent_of_adicCompletion A hnormal
     IsNagataRing.of_isPrecomplete_maximalIdeal T
 
@@ -71,3 +73,4 @@ public theorem exists_normalizedBlowUpTowerDescent_of_adicCompletion_uncondition
 end AlgebraicGeometry
 
 end
+end Stacks

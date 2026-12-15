@@ -66,15 +66,17 @@ below puts it there.
 * [Stacks Project, Tag 0EXE](https://stacks.math.columbia.edu/tag/0EXE)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 namespace AlgebraicGeometry.BigHOver
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
-variable (B : BigHSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigHSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **The Zariski precoverage of the big h category over `S` is the comap of the Zariski
 precoverage of schemes along the inclusion of the site.**  A presieve of the site is a Zariski
@@ -87,7 +89,7 @@ indexed family being the family of images.  The backwards direction needs a
 `CategoryTheory.Presieve.exists_eq_ofArrows` supplies: the site is a `Type (u + 1)` with
 morphisms in `Type u`, so the index type it produces is in `Type (u + 1)`. -/
 theorem zariskiPrecoverage_eq_comap :
-    zariskiPrecoverage B S hS = Scheme.zariskiPrecoverage.{u}.comap (toScheme B S hS) := by
+    zariskiPrecoverage B S hS = AlgebraicGeometry.Scheme.zariskiPrecoverage.{u}.comap (toScheme B S hS) := by
   ext X R
   refine ⟨?_, fun h ↦ ?_⟩
   · rintro ⟨E, rfl, hE⟩
@@ -120,3 +122,4 @@ instance zariskiPrecoverage_isStableUnderComposition :
 end AlgebraicGeometry.BigHOver
 
 end
+end Stacks

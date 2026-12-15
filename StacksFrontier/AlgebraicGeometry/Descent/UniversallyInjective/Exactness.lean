@@ -40,6 +40,7 @@ adjoint.
 
 @[expose] public section
 
+namespace Stacks
 open CategoryTheory CategoryTheory.Limits
 
 universe v₁ v₂ u₁ u₂ u
@@ -49,6 +50,7 @@ add_to_stacks 08WK "exactness of extension of scalars"
 add_to_ega "0 20.6.21" "partial" ModuleCat.preservesFiniteLimits_extendScalars_of_flat
 
 namespace CategoryTheory.Functor
+open scoped _root_.CategoryTheory.Functor
 
 variable {A : Type u₁} [Category.{v₁} A] [Abelian A]
   {B : Type u₂} [Category.{v₂} B] [Abelian B]
@@ -74,6 +76,7 @@ theorem reflectsEpimorphisms_of_preservesFiniteColimits_of_reflectsZeroObjects
 end CategoryTheory.Functor
 
 namespace ModuleCat
+open scoped _root_.ModuleCat
 
 variable {R S : Type u} [CommRing R] [CommRing S]
 
@@ -96,7 +99,7 @@ theorem extendScalars_reflectsMonomorphisms_of_faithfullyFlat (f : R →+* S)
     (hf : f.FaithfullyFlat) :
     (ModuleCat.extendScalars.{u, u, u} f).ReflectsMonomorphisms := by
   let _ := ModuleCat.preservesFiniteLimits_extendScalars_of_flat hf.flat
-  exact Functor.reflectsMonomorphisms_of_preservesFiniteLimits_of_reflectsZeroObjects _
+  exact CategoryTheory.Functor.reflectsMonomorphisms_of_preservesFiniteLimits_of_reflectsZeroObjects _
     (fun M => (extendScalars_isZero_iff_of_faithfullyFlat f hf M).mp)
 
 /-- Extension of scalars along a faithfully flat ring homomorphism reflects epimorphisms. -/
@@ -105,7 +108,8 @@ theorem extendScalars_reflectsMonomorphisms_of_faithfullyFlat (f : R →+* S)
 theorem extendScalars_reflectsEpimorphisms_of_faithfullyFlat (f : R →+* S)
     (hf : f.FaithfullyFlat) :
     (ModuleCat.extendScalars.{u, u, u} f).ReflectsEpimorphisms :=
-  Functor.reflectsEpimorphisms_of_preservesFiniteColimits_of_reflectsZeroObjects _
+  CategoryTheory.Functor.reflectsEpimorphisms_of_preservesFiniteColimits_of_reflectsZeroObjects _
     (fun M => (extendScalars_isZero_iff_of_faithfullyFlat f hf M).mp)
 
 end ModuleCat
+end Stacks

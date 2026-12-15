@@ -41,7 +41,7 @@ in the sense of `RingHom.IsUniversalFirstOrderThickening`. -/
 theorem isUniversalFirstOrderThickening_appTop {Z X Z' : Scheme.{u}}
     {h : Z ⟶ X} {i : Z ⟶ Z'} {h' : Z' ⟶ X} (hi : IsUniversalFirstOrderThickening h i h')
     [IsAffine Z] [IsAffine X] [IsAffine Z'] :
-    h'.appTop.hom.IsUniversalFirstOrderThickening (RingHom.ker i.appTop.hom) := by
+    (RingHom.IsUniversalFirstOrderThickening h'.appTop.hom (RingHom.ker i.appTop.hom)) := by
   let : Algebra Γ(X, ⊤) Γ(Z', ⊤) := h'.appTop.hom.toAlgebra
   let : Algebra Γ(X, ⊤) Γ(Z, ⊤) := h.appTop.hom.toAlgebra
   let : Algebra Γ(Z', ⊤) Γ(Z, ⊤) := i.appTop.hom.toAlgebra

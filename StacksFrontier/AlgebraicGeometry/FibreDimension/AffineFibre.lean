@@ -48,6 +48,7 @@ this file.
 * [Stacks Project, Tag 00QD](https://stacks.math.columbia.edu/tag/00QD)
 -/
 
+namespace Stacks
 @[expose] public section
 
 open CategoryTheory
@@ -57,55 +58,57 @@ universe u
 attribute [local instance] Algebra.TensorProduct.rightAlgebra
 
 namespace PrimeSpectrum
+open scoped _root_.PrimeSpectrum
 
 variable (A B : Type u) [CommRing A] [CommRing B] [Algebra A B] (p : PrimeSpectrum A)
 
 /-- The prime of `B` underlying `(PrimeSpectrum.preimageHomeomorphFiber A B 𝔭).symm q` is the
 contraction of `q` along `B → κ(𝔭) ⊗[A] B`. -/
 public theorem preimageHomeomorphFiber_symm_apply_coe (q : PrimeSpectrum (p.asIdeal.Fiber B)) :
-    ((preimageHomeomorphFiber A B p).symm q : PrimeSpectrum B) =
-      comap (algebraMap B (p.asIdeal.Fiber B)) q :=
+    ((_root_.PrimeSpectrum.preimageHomeomorphFiber A B p).symm q : PrimeSpectrum B) =
+      _root_.PrimeSpectrum.comap (algebraMap B (p.asIdeal.Fiber B)) q :=
   rfl
 
 /-- A prime of `B` is the contraction of a prime of the fibre ring `κ(𝔭) ⊗[A] B` exactly when it
 lies over `𝔭`. -/
 public theorem exists_comap_eq_iff_comap_algebraMap_eq (𝔮 : PrimeSpectrum B) :
     (∃ q : PrimeSpectrum (p.asIdeal.Fiber B),
-        comap (algebraMap B (p.asIdeal.Fiber B)) q = 𝔮) ↔
-      comap (algebraMap A B) 𝔮 = p := by
-  refine ⟨?_, fun h => ⟨preimageHomeomorphFiber A B p ⟨𝔮, h⟩, ?_⟩⟩
+        _root_.PrimeSpectrum.comap (algebraMap B (p.asIdeal.Fiber B)) q = 𝔮) ↔
+      _root_.PrimeSpectrum.comap (algebraMap A B) 𝔮 = p := by
+  refine ⟨?_, fun h => ⟨_root_.PrimeSpectrum.preimageHomeomorphFiber A B p ⟨𝔮, h⟩, ?_⟩⟩
   · rintro ⟨q, rfl⟩
-    exact ((preimageHomeomorphFiber A B p).symm q).property
+    exact ((_root_.PrimeSpectrum.preimageHomeomorphFiber A B p).symm q).property
   · rw [← preimageHomeomorphFiber_symm_apply_coe, Homeomorph.symm_apply_apply]
 
 end PrimeSpectrum
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 variable (A B : Type u) [CommRing A] [CommRing B] [Algebra A B] (p : PrimeSpectrum A)
 
 /-- **The affine fibre.** The scheme-theoretic fibre of `Spec B ⟶ Spec A` over a prime `𝔭` of `A`
 is homeomorphic to `Spec (κ(𝔭) ⊗[A] B)`. -/
 public noncomputable def fiberSpecHomeo :
-    (Spec.map (CommRingCat.ofHom (algebraMap A B))).fiber p ≃ₜ
+    (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap A B))).fiber p ≃ₜ
       PrimeSpectrum (p.asIdeal.Fiber B) :=
-  ((Spec.map (CommRingCat.ofHom (algebraMap A B))).fiberHomeo p).trans
+  ((AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap A B))).fiberHomeo p).trans
     (PrimeSpectrum.preimageHomeomorphFiber A B p)
 
 /-- The image in `Spec B` of a point of the fibre named by a prime `q` of the fibre ring is the
 contraction of `q` along `B → κ(𝔭) ⊗[A] B`. -/
 public theorem fiberι_fiberSpecHomeo_symm (q : PrimeSpectrum (p.asIdeal.Fiber B)) :
-    (Spec.map (CommRingCat.ofHom (algebraMap A B))).fiberι p ((fiberSpecHomeo A B p).symm q) =
+    (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap A B))).fiberι p ((fiberSpecHomeo A B p).symm q) =
       PrimeSpectrum.comap (algebraMap B (p.asIdeal.Fiber B)) q :=
-  (Spec.map (CommRingCat.ofHom (algebraMap A B))).fiberι_fiberHomeo_symm p _
+  (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap A B))).fiberι_fiberHomeo_symm p _
 
 /-- The image in `Spec B` of a point of the fibre is the contraction, along
 `B → κ(𝔭) ⊗[A] B`, of the prime of the fibre ring naming it. -/
 public theorem fiberι_eq_comap_fiberSpecHomeo
-    (x : (Spec.map (CommRingCat.ofHom (algebraMap A B))).fiber p) :
-    (Spec.map (CommRingCat.ofHom (algebraMap A B))).fiberι p x =
+    (x : (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap A B))).fiber p) :
+    (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap A B))).fiberι p x =
       PrimeSpectrum.comap (algebraMap B (p.asIdeal.Fiber B)) (fiberSpecHomeo A B p x) :=
-  (congrArg ((Spec.map (CommRingCat.ofHom (algebraMap A B))).fiberι p)
+  (congrArg ((AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap A B))).fiberι p)
       ((fiberSpecHomeo A B p).symm_apply_apply x)).symm.trans
     (fiberι_fiberSpecHomeo_symm A B p (fiberSpecHomeo A B p x))
 
@@ -113,15 +116,15 @@ public theorem fiberι_eq_comap_fiberSpecHomeo
 `AlgebraicGeometry.fiberSpecHomeo`, to the preimage of `W` along `B → κ(𝔭) ⊗[A] B`. -/
 public theorem fiberSpecHomeo_image_preimage (W : Set (PrimeSpectrum B)) :
     fiberSpecHomeo A B p ''
-        ((Spec.map (CommRingCat.ofHom (algebraMap A B))).fiberι p ⁻¹' W) =
+        ((AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap A B))).fiberι p ⁻¹' W) =
       PrimeSpectrum.comap (algebraMap B (p.asIdeal.Fiber B)) ⁻¹' W :=
   calc fiberSpecHomeo A B p ''
-        ((Spec.map (CommRingCat.ofHom (algebraMap A B))).fiberι p ⁻¹' W)
+        ((AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap A B))).fiberι p ⁻¹' W)
       = (fiberSpecHomeo A B p).symm ⁻¹'
-          ((Spec.map (CommRingCat.ofHom (algebraMap A B))).fiberι p ⁻¹' W) :=
+          ((AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap A B))).fiberι p ⁻¹' W) :=
         congrFun (Set.image_eq_preimage_of_inverse
           (fiberSpecHomeo A B p).symm_apply_apply (fiberSpecHomeo A B p).apply_symm_apply) _
-    _ = ((Spec.map (CommRingCat.ofHom (algebraMap A B))).fiberι p ∘
+    _ = ((AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap A B))).fiberι p ∘
           (fiberSpecHomeo A B p).symm) ⁻¹' W := (Set.preimage_comp ..).symm
     _ = PrimeSpectrum.comap (algebraMap B (p.asIdeal.Fiber B)) ⁻¹' W :=
         congrArg (· ⁻¹' W) (funext (fiberι_fiberSpecHomeo_symm A B p))
@@ -129,7 +132,7 @@ public theorem fiberSpecHomeo_image_preimage (W : Set (PrimeSpectrum B)) :
 /-- **The dimension dictionary.** The dimension of the fibre of `Spec B ⟶ Spec A` over a prime
 `𝔭` of `A` is the Krull dimension of the fibre ring `κ(𝔭) ⊗[A] B`. -/
 public theorem topologicalKrullDim_fiber_specMap_eq :
-    topologicalKrullDim ((Spec.map (CommRingCat.ofHom (algebraMap A B))).fiber p)
+    topologicalKrullDim ((AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap A B))).fiber p)
       = ringKrullDim (p.asIdeal.Fiber B) := by
   rw [← PrimeSpectrum.topologicalKrullDim_eq_ringKrullDim]
   exact IsHomeomorph.topologicalKrullDim_eq _ (fiberSpecHomeo A B p).isHomeomorph
@@ -137,27 +140,28 @@ public theorem topologicalKrullDim_fiber_specMap_eq :
 /-- The generic fibre of `Spec B ⟶ Spec A` for `A` a domain has dimension
 `ringKrullDim (K ⊗[A] B)`, where `K = κ(⊥)` is a fraction field of `A`. -/
 public theorem topologicalKrullDim_fiber_specMap_genericPoint_eq [IsDomain A] :
-    topologicalKrullDim ((Spec.map (CommRingCat.ofHom (algebraMap A B))).fiber
-        (genericPoint (Spec (.of A))))
+    topologicalKrullDim ((AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap A B))).fiber
+        (genericPoint (AlgebraicGeometry.Spec (.of A))))
       = ringKrullDim ((⊥ : Ideal A).Fiber B) := by
   have : IsDomain (CommRingCat.of A) := ‹IsDomain A›
-  rw [genericPoint_eq_bot_of_affine (CommRingCat.of A)]
+  rw [AlgebraicGeometry.genericPoint_eq_bot_of_affine (CommRingCat.of A)]
   exact topologicalKrullDim_fiber_specMap_eq A B ⊥
 
 /-- The local form of the dimension dictionary: the dimension of the fibre of `Spec B ⟶ Spec A`
 at a point `𝔮` of `Spec B` is the relative dimension of `B/A` at `𝔮`. -/
 public theorem topologicalKrullDimAt_fiber_specMap_eq (q : PrimeSpectrum B) :
     topologicalKrullDimAt
-        ((Spec.map (CommRingCat.ofHom (algebraMap A B))).fiber
-          ((Spec.map (CommRingCat.ofHom (algebraMap A B))) q))
-        ((Spec.map (CommRingCat.ofHom (algebraMap A B))).asFiber q) =
+        ((AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap A B))).fiber
+          ((AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap A B))) q))
+        ((AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap A B))).asFiber q) =
       Algebra.relativeDimensionAt A q.asIdeal := by
   rw [topologicalKrullDimAt_eq_of_homeomorph
-    ((Spec.map (CommRingCat.ofHom (algebraMap A B))).fiberHomeo _) _]
+    ((AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap A B))).fiberHomeo _) _]
   unfold Algebra.relativeDimensionAt
   congr 1
-  exact Subtype.ext ((Spec.map (CommRingCat.ofHom (algebraMap A B))).fiberι_asFiber q)
+  exact Subtype.ext ((AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap A B))).fiberι_asFiber q)
 
 end AlgebraicGeometry
 
 end
+end Stacks

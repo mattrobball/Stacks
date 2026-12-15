@@ -52,17 +52,19 @@ the point topology are the preimages of the open sets of the scheme.
 * [Stacks Project, Tag 03HI](https://stacks.math.columbia.edu/tag/03HI)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] pointTopology
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- An isomorphism of presheaves on the big fppf site of `S` induces a homeomorphism of point
 spaces: the two induced maps on points are mutually inverse, and every morphism of presheaves
@@ -143,3 +145,4 @@ theorem isClosedMap_map_relativelyRepresentable_snd
 end AlgebraicGeometry.Space
 
 end
+end Stacks

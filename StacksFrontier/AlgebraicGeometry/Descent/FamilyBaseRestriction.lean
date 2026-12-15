@@ -33,6 +33,7 @@ to `U`, and the construction carries canonical descent data to canonical descent
 * [Stacks Project, Tag 02VU](https://stacks.math.columbia.edu/tag/02VU)
 -/
 
+namespace Stacks
 @[expose] public section
 
 noncomputable section
@@ -40,12 +41,13 @@ noncomputable section
 universe u v
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 /-- The family of morphisms obtained by restricting a family over `S` to an open `U` of `S`:
 its `i`-th member is `f i` restricted over `U`, a morphism `(f i) ⁻¹ᵁ U ⟶ U`. -/
-def PreZeroHypercover.restrictBase {S : Scheme.{u}} (𝒰 : PreZeroHypercover.{u} S)
+def PreZeroHypercover.restrictBase {S : AlgebraicGeometry.Scheme.{u}} (𝒰 : PreZeroHypercover.{u} S)
     (U : S.Opens) : PreZeroHypercover.{u} U.toScheme where
   I₀ := 𝒰.I₀
   X i := ((𝒰.f i) ⁻¹ᵁ U).toScheme
@@ -53,7 +55,7 @@ def PreZeroHypercover.restrictBase {S : Scheme.{u}} (𝒰 : PreZeroHypercover.{u
 
 /-- Restricting a family to an open of the base, as a morphism of families over the inclusion
 of that open. -/
-def MorphismOfSchemeFamilies.ofRestrictBase {S : Scheme.{u}} (𝒰 : PreZeroHypercover.{u} S)
+def MorphismOfSchemeFamilies.ofRestrictBase {S : AlgebraicGeometry.Scheme.{u}} (𝒰 : PreZeroHypercover.{u} S)
     (U : S.Opens) : MorphismOfSchemeFamilies.{u} where
   sourceBase := U.toScheme
   targetBase := S
@@ -63,26 +65,26 @@ def MorphismOfSchemeFamilies.ofRestrictBase {S : Scheme.{u}} (𝒰 : PreZeroHype
   familyHom :=
     { s₀ := id
       h₀ := fun i ↦ ((𝒰.f i) ⁻¹ᵁ U).ι
-      w₀ := fun i ↦ (morphismRestrict_ι (𝒰.f i) U).symm }
+      w₀ := fun i ↦ (AlgebraicGeometry.morphismRestrict_ι (𝒰.f i) U).symm }
 
 /-- The `i`-th member of the family restricted to an open `U` of the base exhibits
 `(f i) ⁻¹ᵁ U` as the base change of `f i` along the inclusion of `U`. -/
-lemma PreZeroHypercover.isPullback_restrictBase {S : Scheme.{u}} (𝒰 : PreZeroHypercover.{u} S)
+lemma PreZeroHypercover.isPullback_restrictBase {S : AlgebraicGeometry.Scheme.{u}} (𝒰 : PreZeroHypercover.{u} S)
     (U : S.Opens) (i : 𝒰.I₀) :
     IsPullback ((PreZeroHypercover.restrictBase 𝒰 U).f i) ((𝒰.f i ⁻¹ᵁ U).ι) U.ι (𝒰.f i) :=
-  isPullback_morphismRestrict (𝒰.f i) U
+  AlgebraicGeometry.isPullback_morphismRestrict (𝒰.f i) U
 
 /-- A property of morphisms stable under base change passes from a member of a family to the
 corresponding member of its restriction to an open of the base. -/
-lemma PreZeroHypercover.restrictBase_prop {S : Scheme.{u}} (𝒰 : PreZeroHypercover.{u} S)
-    (U : S.Opens) {P : MorphismProperty Scheme.{u}} [P.IsStableUnderBaseChange] (i : 𝒰.I₀)
+lemma PreZeroHypercover.restrictBase_prop {S : AlgebraicGeometry.Scheme.{u}} (𝒰 : PreZeroHypercover.{u} S)
+    (U : S.Opens) {P : MorphismProperty AlgebraicGeometry.Scheme.{u}} [P.IsStableUnderBaseChange] (i : 𝒰.I₀)
     (h : P (𝒰.f i)) : P ((PreZeroHypercover.restrictBase 𝒰 U).f i) :=
   MorphismProperty.of_isPullback (PreZeroHypercover.isPullback_restrictBase 𝒰 U i).flip h
 
 /-- A property of morphisms stable under base change passes from the components of a descent
 datum to those of its restriction to an open of the base. -/
-lemma DescentData.restrictBase_prop_obj {S : Scheme.{u}} (𝒰 : PreZeroHypercover.{u} S)
-    (U : S.Opens) {P : MorphismProperty Scheme.{u}} [P.IsStableUnderBaseChange]
+lemma DescentData.restrictBase_prop_obj {S : AlgebraicGeometry.Scheme.{u}} (𝒰 : PreZeroHypercover.{u} S)
+    (U : S.Opens) {P : MorphismProperty AlgebraicGeometry.Scheme.{u}} [P.IsStableUnderBaseChange]
     (D : DescentData 𝒰.f) (i : 𝒰.I₀) (h : P (D.obj i).hom) :
     P ((((MorphismOfSchemeFamilies.pullbackFunctor
       (MorphismOfSchemeFamilies.ofRestrictBase 𝒰 U)).functor.obj D).obj i).hom) := by
@@ -92,11 +94,11 @@ lemma DescentData.restrictBase_prop_obj {S : Scheme.{u}} (𝒰 : PreZeroHypercov
 
 /-- **The restriction of an fpqc covering family to an open of the base is an fpqc covering
 family of that open.** -/
-lemma PreZeroHypercover.mem_fpqcPrecoverage_restrictBase {S : Scheme.{u}}
+lemma PreZeroHypercover.mem_fpqcPrecoverage_restrictBase {S : AlgebraicGeometry.Scheme.{u}}
     (𝒰 : PreZeroHypercover.{u} S) (U : S.Opens)
-    (h𝒰 : Presieve.ofArrows 𝒰.X 𝒰.f ∈ Scheme.fpqcPrecoverage S) :
+    (h𝒰 : Presieve.ofArrows 𝒰.X 𝒰.f ∈ AlgebraicGeometry.Scheme.fpqcPrecoverage S) :
     Presieve.ofArrows (PreZeroHypercover.restrictBase 𝒰 U).X
-        (PreZeroHypercover.restrictBase 𝒰 U).f ∈ Scheme.fpqcPrecoverage U.toScheme :=
+        (PreZeroHypercover.restrictBase 𝒰 U).f ∈ AlgebraicGeometry.Scheme.fpqcPrecoverage U.toScheme :=
   Precoverage.mem_coverings_of_isPullback 𝒰.f h𝒰 U.ι _ (fun i ↦ (𝒰.f i ⁻¹ᵁ U).ι)
     (PreZeroHypercover.isPullback_restrictBase 𝒰 U)
 
@@ -108,8 +110,8 @@ attribute [local implicit_reducible] CanonicalDatum.datum CanonicalDatum.functor
 
 /-- The gluing isomorphisms of the canonical descent datum of `W` preserve the projection
 to `W`. -/
-lemma canonicalDatum_gluingPullbackIso_hom_snd_fst {I : Type v} {S : Scheme.{u}}
-    {X : I → Scheme.{u}} (f : ∀ i, X i ⟶ S) (W : Over S) (i j : I) :
+lemma canonicalDatum_gluingPullbackIso_hom_snd_fst {I : Type v} {S : AlgebraicGeometry.Scheme.{u}}
+    {X : I → AlgebraicGeometry.Scheme.{u}} (f : ∀ i, X i ⟶ S) (W : Over S) (i j : I) :
     ((CanonicalDatum.datum f W).gluingPullbackIso i j).hom ≫
         pullback.snd (f i) (((CanonicalDatum.datum f W).obj j).hom ≫ f j) ≫
         pullback.fst W.hom (f j) =
@@ -263,7 +265,7 @@ end Canonical
 
 /-- The canonical descent datum of a scheme over `S` restricts, over an open `U` of `S`, to the
 canonical descent datum of its base change to `U`. -/
-def DescentData.restrictBaseCanonicalIso {S : Scheme.{u}} (𝒰 : PreZeroHypercover.{u} S)
+def DescentData.restrictBaseCanonicalIso {S : AlgebraicGeometry.Scheme.{u}} (𝒰 : PreZeroHypercover.{u} S)
     (U : S.Opens) (W : Over S) :
     (MorphismOfSchemeFamilies.pullbackFunctor
         (MorphismOfSchemeFamilies.ofRestrictBase 𝒰 U)).functor.obj
@@ -273,7 +275,7 @@ def DescentData.restrictBaseCanonicalIso {S : Scheme.{u}} (𝒰 : PreZeroHyperco
   pullbackFunctorCanonicalObjIsoOver (MorphismOfSchemeFamilies.ofRestrictBase 𝒰 U) W
 
 /-- Family effectivity restricts to an open of the base. -/
-theorem DescentData.isFamilyEffective_restrictBase {S : Scheme.{u}}
+theorem DescentData.isFamilyEffective_restrictBase {S : AlgebraicGeometry.Scheme.{u}}
     {𝒰 : PreZeroHypercover.{u} S} (U : S.Opens) {D : DescentData 𝒰.f}
     (h : D.IsFamilyEffective) :
     ((MorphismOfSchemeFamilies.pullbackFunctor
@@ -289,3 +291,4 @@ end AlgebraicGeometry
 end
 
 end
+end Stacks

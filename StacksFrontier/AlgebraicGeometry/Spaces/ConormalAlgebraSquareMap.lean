@@ -136,16 +136,18 @@ formula, so the generalisation changes no instance of the statement.
 * [Stacks Project, Tag 03LU](https://stacks.math.columbia.edu/tag/03LU)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 open Stacks.Sheaves.GradedAlgebraEssentiallySmall (gradedPull gradedPush gradedPullbackCompIso)
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 variable {Z X X' Z' : AlgebraicSpaces B S hS}
 
 /-! ### The composition comparisons at an arbitrary spelling of the composite -/
@@ -359,3 +361,4 @@ theorem conormalAlgebraSquareMapOfPullbackHom_app (i : Z ⟶ X) (i' : Z' ⟶ X')
 end AlgebraicGeometry.Space
 
 end
+end Stacks

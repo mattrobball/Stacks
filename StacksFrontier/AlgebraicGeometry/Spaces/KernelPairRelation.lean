@@ -50,16 +50,18 @@ the same image under `f` is the pair of projections of the lift into `R` — and
 * [Stacks Project, Tag 0262](https://stacks.math.columbia.edu/tag/0262)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 private noncomputable def kernelPairLift
-    {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+    {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
     {F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
     {R U : BigFppfOver B S hS}
     (f : yoneda.obj U ⟶ F) (s t : R ⟶ U)
@@ -69,7 +71,7 @@ private noncomputable def kernelPairLift
   yoneda.preimage (hR.lift (yoneda.map x) (yoneda.map y) hxy)
 
 private theorem kernelPairLift_props
-    {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+    {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
     {F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
     {R U : BigFppfOver B S hS}
     (f : yoneda.obj U ⟶ F) (s t : R ⟶ U)
@@ -85,7 +87,7 @@ private theorem kernelPairLift_props
 
 section Part1
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 variable {F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
 variable {R U : BigFppfOver B S hS}
 variable (f : yoneda.obj U ⟶ F) (s t : R ⟶ U)
@@ -177,16 +179,16 @@ coequalizer, in fppf sheaves of sets, of its kernel pair: every map to a sheaf w
 identifies the two projections descends uniquely. -/
 @[stacks 0262 "part (3)"]
 theorem isCoequalizer_of_surjectiveEtale
-    (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+    (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} {R U : BigFppfOver B S hS}
     (f : yoneda.obj U ⟶ F) (s t : R ⟶ U)
     (hR : IsPullback (yoneda.map s) (yoneda.map t) f f)
     (hF : IsAlgebraicSpace B S hS F)
     (hsurj : (MorphismProperty.presheaf (MorphismProperty.inverseImage
-      (@Surjective.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.Surjective.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS))) f)
     (hetale : (MorphismProperty.presheaf (MorphismProperty.inverseImage
-      (@Etale.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS))) f) :
     let J := BigFppfOver.topology B S hS
     ∃ (hRsh : Presheaf.IsSheaf J (yoneda.obj R))
@@ -230,9 +232,10 @@ theorem isCoequalizer_of_surjectiveEtale
       simpa only [yonedaEquiv_comp, yonedaEquiv_yoneda_map] using hxy
     exact ⟨kernelPairLift f s t hR x y hxy', (kernelPairLift_props f s t hR x y hxy').1,
       (kernelPairLift_props f s t hR x y hxy').2⟩
-  exact Sheaf.nonempty_isColimitCoforkOfKernelPair sf tf ff w hker
+  exact CategoryTheory.Sheaf.nonempty_isColimitCoforkOfKernelPair sf tf ff w hker
     (isLocallySurjective_of_surjective_etale B S hS f hsurj hetale)
 
 end AlgebraicGeometry.Space
 
 end
+end Stacks

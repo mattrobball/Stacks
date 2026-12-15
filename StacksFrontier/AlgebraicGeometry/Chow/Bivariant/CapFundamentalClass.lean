@@ -77,7 +77,7 @@ def fundamentalClassDegrees : Set ℤ :=
 omit [LocallyOfFiniteType sY] in
 /-- The set of delta-dimensions of the irreducible components of a Noetherian scheme is
 finite. -/
-theorem fundamentalClassDegrees_finite [IsNoetherian Y] : (fundamentalClassDegrees C sY).Finite :=
+theorem fundamentalClassDegrees_finite [AlgebraicGeometry.IsNoetherian Y] : (fundamentalClassDegrees C sY).Finite :=
   (genericPoints.finite TopologicalSpace.NoetherianSpace.finite_irreducibleComponents).image _
 
 /-- The part `[Y]_n` of the fundamental cycle vanishes unless `n` is the delta-dimension of an
@@ -91,12 +91,12 @@ theorem fundamentalCycle_eq_zero_of_notMem_fundamentalClassDegrees {n : ℤ}
 
 /-- **The fundamental class `[Y] = ∑_n [Y]_n ∈ CH_*(Y)`** of a Noetherian scheme locally of finite
 type over the base. -/
-def totalFundamentalClass [IsNoetherian Y] : DirectSum ℤ fun n => chowGroup C sY n :=
+def totalFundamentalClass [AlgebraicGeometry.IsNoetherian Y] : DirectSum ℤ fun n => chowGroup C sY n :=
   ∑ n ∈ (fundamentalClassDegrees_finite C sY).toFinset,
     DirectSum.of (fun n => chowGroup C sY n) n (fundamentalChowClass C sY n)
 
 /-- The degree `n` part of `[Y]` is the class of `[Y]_n`. -/
-theorem totalFundamentalClass_apply [IsNoetherian Y] (n : ℤ) :
+theorem totalFundamentalClass_apply [AlgebraicGeometry.IsNoetherian Y] (n : ℤ) :
     totalFundamentalClass C sY n = fundamentalChowClass C sY n := by
   classical
   rw [totalFundamentalClass, DFinsupp.finsetSum_apply]
@@ -144,7 +144,7 @@ theorem capFundamentalClassAt_apply (n : ℤ) (c : BivariantClass C G sX sY f hf
 
 /-- **Cap product with the fundamental class of the target**, `c ↦ c ∩ [Y] = ∑_n c ∩ [Y]_n`, for
 `c ∈ A^p(X ⟶ Y)` and `Y` Noetherian, with values in `CH_*(X) = ⨁_j CH_j(X)`. -/
-def capFundamentalClass [IsNoetherian Y] :
+def capFundamentalClass [AlgebraicGeometry.IsNoetherian Y] :
     BivariantClass C G sX sY f hf p →+ DirectSum ℤ fun j => chowGroup C sX j :=
   ∑ n ∈ (fundamentalClassDegrees_finite C sY).toFinset,
     (DirectSum.of (fun j => chowGroup C sX j) (n - p)).comp
@@ -152,7 +152,7 @@ def capFundamentalClass [IsNoetherian Y] :
 
 /-- `c ∩ [Y]` is the sum over the degrees `n` of `[Y]` of `c ∩ [Y]_n`, placed in degree
 `n - p` of `CH_*(X)`. -/
-theorem capFundamentalClass_apply [IsNoetherian Y] (c : BivariantClass C G sX sY f hf p) :
+theorem capFundamentalClass_apply [AlgebraicGeometry.IsNoetherian Y] (c : BivariantClass C G sX sY f hf p) :
     capFundamentalClass C G sX sY f hf p c =
       ∑ n ∈ (fundamentalClassDegrees_finite C sY).toFinset,
         DirectSum.of (fun j => chowGroup C sX j) (n - p)
@@ -162,7 +162,7 @@ theorem capFundamentalClass_apply [IsNoetherian Y] (c : BivariantClass C G sX sY
 /-- **The map `A^p(X ⟶ Y) ⊗ 𝐐 ⟶ CH_*(X) ⊗ 𝐐`, `c ↦ c ∩ [Y]`**, of Proposition 42.57.1: the base
 change to `𝐐` of `Stacks.Chow.capFundamentalClass`, with `CH_*(X) ⊗ 𝐐` written as
 `⨁_j CH_j(X) ⊗ 𝐐`. -/
-def rationalCapFundamentalClass [IsNoetherian Y] :
+def rationalCapFundamentalClass [AlgebraicGeometry.IsNoetherian Y] :
     TensorProduct ℤ ℚ (BivariantClass C G sX sY f hf p) →ₗ[ℚ]
       DirectSum ℤ fun j => TensorProduct ℤ ℚ (chowGroup C sX j) :=
   (TensorProduct.directSumRight ℤ ℚ ℚ fun j => chowGroup C sX j).toLinearMap ∘ₗ
@@ -170,7 +170,7 @@ def rationalCapFundamentalClass [IsNoetherian Y] :
 
 /-- On a pure tensor `q ⊗ c`, the rational cap map is the sum over the degrees `n` of `[Y]` of
 `q ⊗ (c ∩ [Y]_n)`, placed in degree `n - p` of `⨁_j CH_j(X) ⊗ 𝐐`. -/
-theorem rationalCapFundamentalClass_tmul [IsNoetherian Y] (q : ℚ)
+theorem rationalCapFundamentalClass_tmul [AlgebraicGeometry.IsNoetherian Y] (q : ℚ)
     (c : BivariantClass C G sX sY f hf p) :
     rationalCapFundamentalClass C G sX sY f hf p (q ⊗ₜ[ℤ] c) =
       ∑ n ∈ (fundamentalClassDegrees_finite C sY).toFinset,

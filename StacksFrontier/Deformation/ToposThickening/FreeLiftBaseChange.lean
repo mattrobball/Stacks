@@ -43,9 +43,10 @@ change free of instance arguments: the target complex is `CochainComplex.extendS
 applied to `P`, which mentions only the ring map.
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory TensorProduct
+open _root_.CategoryTheory _root_.TensorProduct
 
 universe u
 
@@ -248,8 +249,8 @@ noncomputable def FreeDifferentialLift.baseChange {fR : R' →+* R}
     simp
   · intro v
     obtain ⟨w, hw⟩ :=
-      (TensorProduct.isBaseChange S' (S' ⊗[R'] L.X n) S).surjective_of_surjective_algebraMap
-        hfS ((freeLiftBaseChangeComparison hfR fS a b hcomm L n).symm v)
+      (IsBaseChange.surjective_of_surjective_algebraMap (TensorProduct.isBaseChange S' (S' ⊗[R'] L.X n) S)
+        hfS ((freeLiftBaseChangeComparison hfR fS a b hcomm L n).symm v))
     refine ⟨w, ?_⟩
     change freeLiftBaseChangeComparison hfR fS a b hcomm L n ((1 : S) ⊗ₜ[S'] w) = v
     rw [show ((1 : S) ⊗ₜ[S'] w) =
@@ -267,3 +268,4 @@ noncomputable def FreeDifferentialLift.baseChange {fR : R' →+* R}
 end Deformation.Obstruction
 
 end
+end Stacks

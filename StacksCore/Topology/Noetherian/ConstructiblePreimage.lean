@@ -20,6 +20,7 @@ subset is retrocompact, so Mathlib's preimage theorem applies to any continuous 
 
 @[expose] public section
 
+namespace Stacks
 /-- **Stacks 053Y.** Let `f : X → Y` be a continuous map from a Noetherian topological space. If
 `E ⊆ Y` is constructible in `Y`, then `f ⁻¹' E` is constructible in `X`: preimages preserve opens,
 and retrocompactness is automatic in a Noetherian space. -/
@@ -31,3 +32,4 @@ theorem isConstructibleSet_preimage
     (hE : Topology.IsConstructible E) :
     Topology.IsConstructible (f ⁻¹' E) :=
   hE.preimage hf fun _ _ _ ↦ fun _ _ _ ↦ TopologicalSpace.NoetherianSpace.isCompact _
+end Stacks

@@ -59,11 +59,13 @@ rest of the Zariski development speak about the same base-change functor.
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 variable (B : BigZariskiSite.{u}) (T S : B.Schemes) (f : T ⟶ S)
 
@@ -76,9 +78,9 @@ public noncomputable def bigZariskiMorphismInverseImageIso :
       (Over.map f).sheafPushforwardContinuous (Type (u + 1))
         (BigZariskiOver.topology B T.obj T.property)
         (BigZariskiOver.topology B S.obj S.property) :=
-  (Over.map f).sheafPullbackCocontinuousIsoSheafPushforwardContinuous
+  (CategoryTheory.Functor.sheafPullbackCocontinuousIsoSheafPushforwardContinuous (Over.map f)
     (Type (u + 1)) (BigZariskiOver.topology B T.obj T.property)
-    (BigZariskiOver.topology B S.obj S.property)
+    (BigZariskiOver.topology B S.obj S.property))
 
 /-- Direct image is restriction along base change: on an object `U / S` this is the formula
 `f_{big,*}(F)(U / S) ≅ F(U ×_S T / T)`. -/
@@ -87,6 +89,7 @@ public noncomputable def bigZariskiMorphismPushforwardIso :
       (Over.pullback f).sheafPushforwardContinuous (Type (u + 1))
         (BigZariskiOver.topology B S.obj S.property)
         (BigZariskiOver.topology B T.obj T.property) :=
-  (Over.mapPullbackAdj f).sheafPushforwardCocontinuousIso (Type (u + 1))
+  (CategoryTheory.Adjunction.sheafPushforwardCocontinuousIso (adj := (Over.mapPullbackAdj f)) (Type (u + 1)))
 
 end AlgebraicGeometry
+end Stacks

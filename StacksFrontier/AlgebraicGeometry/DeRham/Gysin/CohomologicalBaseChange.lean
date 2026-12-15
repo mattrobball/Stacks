@@ -76,7 +76,7 @@ The cohomology of the closed subscheme is read on the ambient scheme, as `H^q(X,
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry TopologicalSpace
-open RingedSpaceModuleAdjunction
+open _root_.Stacks.RingedSpaceModuleAdjunction
 open Stacks.Cohomology.SupportedComplexes
 open Stacks.Cohomology.DerivedAdjunctionOnRingedSpaces
 open Stacks.DeRham.CohomologicalGysin
@@ -85,7 +85,7 @@ namespace Stacks.DeRham.GysinCohomologyBaseChange
 
 universe u
 
-open DerivedCategory
+open _root_.DerivedCategory _root_.CategoryTheory.DerivedCategory
 
 attribute [local instance] HasDerivedCategory.standard
 attribute [local instance] Stacks.Topology.RingedSpaceSheafifyOpens.opensHasSheafifyAddCommGrpCat
@@ -202,7 +202,7 @@ end Pullback
 
 section Gysin
 
-open Stacks.Gysin AlgebraicGeometry.Scheme.Hom
+open Stacks.Gysin _root_.AlgebraicGeometry.Scheme.Hom
 
 variable {Z X S : Scheme.{u}}
 
@@ -211,7 +211,7 @@ variable {Z X S : Scheme.{u}}
 abbrev AmbientVanishing (π : X ⟶ S) (Zs : Set X.toRingedSpace.carrier) (hZs : IsClosed Zs)
     (c p : ℕ) : Prop :=
   ∀ j : ℤ, j < (c : ℤ) → IsZero (localCohomologySheafOfComplex X.toRingedSpace Zs hZs j
-    ((singleFunctor _ (0 : ℤ)).obj (relativeDifferentialForms π ((p : ℤ) + (c : ℤ)))))
+    ((singleFunctor _ (0 : ℤ)).obj (AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms π ((p : ℤ) + (c : ℤ)))))
 
 /-- **The sheaf `i_*ℋ^c_Z(Ω^{p+c}_{X/S})`, read on `X`**: the target of the sheaf-level Gysin map
 in the shape the construction of [Stacks, Tag 0G8A] consumes. -/
@@ -219,7 +219,7 @@ abbrev ambientLocalCohomology (π : X ⟶ S) (Zs : Set X.toRingedSpace.carrier) 
     (c p : ℕ) : RModules X.toRingedSpace :=
   (modulePushforward (closedSubsetInclusion X.toRingedSpace Zs)).obj
     (localCohomologySheafOfComplex X.toRingedSpace Zs hZs (c : ℤ)
-      ((singleFunctor _ (0 : ℤ)).obj (relativeDifferentialForms π ((p : ℤ) + (c : ℤ)))))
+      ((singleFunctor _ (0 : ℤ)).obj (AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms π ((p : ℤ) + (c : ℤ)))))
 
 /-- **The Gysin edge morphism `i_*ℋ^c_Z(Ω^{p+c}_{X/S})[-c] ⟶ Ω^{p+c}_{X/S}`** of
 [Stacks, Tag 0G8A] on the ambient relative differential forms, the morphism
@@ -227,9 +227,9 @@ abbrev ambientLocalCohomology (π : X ⟶ S) (Zs : Set X.toRingedSpace.carrier) 
 abbrev ambientGysinEdge (π : X ⟶ S) (Zs : Set X.toRingedSpace.carrier) (hZs : IsClosed Zs)
     (c p : ℕ) (hvan : AmbientVanishing π Zs hZs c p) :
     (singleFunctor _ (c : ℤ)).obj (ambientLocalCohomology π Zs hZs c p) ⟶
-      (singleFunctor _ (0 : ℤ)).obj (relativeDifferentialForms π ((p : ℤ) + (c : ℤ))) :=
+      (singleFunctor _ (0 : ℤ)).obj (AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms π ((p : ℤ) + (c : ℤ))) :=
   supportedGysinEdge Zs hZs (c : ℤ)
-    ((singleFunctor _ (0 : ℤ)).obj (relativeDifferentialForms π ((p : ℤ) + (c : ℤ)))) hvan
+    ((singleFunctor _ (0 : ℤ)).obj (AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms π ((p : ℤ) + (c : ℤ)))) hvan
 
 end Gysin
 

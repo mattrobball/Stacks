@@ -71,15 +71,17 @@ transparency attribute.
 * [Stacks Project, Tag 0512](https://stacks.math.columbia.edu/tag/0512)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-! ### Topological preliminaries -/
 
@@ -118,7 +120,7 @@ that test on `CategoryTheory.OverShriek.relocalizeToYoneda`, which is the explic
 structural morphism. Only `AlgebraicGeometry.Space.universallyClosedProperty`'s respecting
 isomorphisms is used, so this needs no locality of universal closedness for the fppf topology. -/
 theorem universallyClosed_iff_forall_relocalize
-    {𝒳 𝒴 : CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS)} (f : 𝒳 ⟶ 𝒴) :
+    {𝒳 𝒴 : CategoryTheory.CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS)} (f : 𝒳 ⟶ 𝒴) :
     UniversallyClosed B S hS f ↔
       ∀ (U : BigFppfOver B S hS)
         (y : BigFppfOver B U.left.obj U.left.property ⥤ 𝒴.val.obj)
@@ -126,10 +128,10 @@ theorem universallyClosed_iff_forall_relocalize
         (T : (BigFppfOver B U.left.obj U.left.property)ᵒᵖ ⥤ Type u)
         (_hT : IsAlgebraicSpace B U.left.obj U.left.property T),
         Nonempty (StacksRepresentableCFG.EquivalenceOver
-          (TwoFibreProductOver.fst (Over.map U.hom) 𝒳.val.p 𝒴.val.p y
-            (CatFiberedInGroupoids.homFunctor f))
-          (presheafOfCategories (T ⋙ typeToCat)).p) →
-        Space.UniversallyClosed B S hS (OverShriek.relocalizeToYoneda U.hom T) := by
+          (CategoryTheory.TwoFibreProductOver.fst (Over.map U.hom) 𝒳.val.p 𝒴.val.p y
+            (CategoryTheory.CatFiberedInGroupoids.homFunctor f))
+          (CategoryTheory.presheafOfCategories (T ⋙ typeToCat)).p) →
+        Space.UniversallyClosed B S hS (CategoryTheory.OverShriek.relocalizeToYoneda U.hom T) := by
   constructor <;> intro H U y hy T hT he
   · exact (prop_algebraicSpaceMap_iff B S hS (Space.universallyClosedProperty B S hS) U T hT).mp
       (H U y hy T hT he)
@@ -144,13 +146,13 @@ spaces, so the canonical maps on points of the two representing charts are homeo
 `AlgebraicGeometry.Stack.isHomeomorph_spacePointMap_representing`, and they identify the two maps
 by `AlgebraicGeometry.Stack.spacePointMap_representing_naturality`. -/
 theorem isClosedMap_pointsMap_iff_isClosedMorphism_representingMap
-    (𝒜 𝒞 : CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS))
+    (𝒜 𝒞 : CategoryTheory.CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS))
     (F G : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u)
     (hF : IsAlgebraicSpace B S hS F) (hG : IsAlgebraicSpace B S hS G)
     (eF : StacksRepresentableCFG.EquivalenceOver
-      𝒜.val.p (presheafOfCategories (F ⋙ typeToCat)).p)
+      𝒜.val.p (CategoryTheory.presheafOfCategories (F ⋙ typeToCat)).p)
     (eG : StacksRepresentableCFG.EquivalenceOver
-      𝒞.val.p (presheafOfCategories (G ⋙ typeToCat)).p)
+      𝒞.val.p (CategoryTheory.presheafOfCategories (G ⋙ typeToCat)).p)
     (a : 𝒜 ⟶ 𝒞) :
     @IsClosedMap _ _ (pointTopology B S hS 𝒜) (pointTopology B S hS 𝒞)
         (pointsMap B S hS 𝒜.val 𝒜.property 𝒞.property a.hom) ↔
@@ -173,10 +175,10 @@ theorem isClosedMap_pointsMap_iff_isClosedMorphism_representingMap
 /-- If two pre-morphisms between 2-fibre products compose to something 2-isomorphic to the
 identity, their maps on points compose to the identity. -/
 private theorem pointsMap_comp_eq_self
-    {𝒵 𝒳 𝒴 : CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS)}
-    {g : 𝒵 ⟶ 𝒴} {f : 𝒳 ⟶ 𝒴} {P Q : Bicategory.TwoCommSq g f}
-    (hQ : Bicategory.IsTwoFibreProduct Q) (a : Bicategory.TwoCommSq.PreHom Q P)
-    (c : Bicategory.TwoCommSq.PreHom P Q) (x : points B S hS Q.pt.val Q.pt.property) :
+    {𝒵 𝒳 𝒴 : CategoryTheory.CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS)}
+    {g : 𝒵 ⟶ 𝒴} {f : 𝒳 ⟶ 𝒴} {P Q : CategoryTheory.Bicategory.TwoCommSq g f}
+    (hQ : CategoryTheory.Bicategory.IsTwoFibreProduct Q) (a : CategoryTheory.Bicategory.TwoCommSq.PreHom Q P)
+    (c : CategoryTheory.Bicategory.TwoCommSq.PreHom P Q) (x : points B S hS Q.pt.val Q.pt.property) :
     pointsMap B S hS P.pt.val P.pt.property Q.pt.property c.hom.hom
       (pointsMap B S hS Q.pt.val Q.pt.property P.pt.property a.hom.hom x) = x := by
   obtain ⟨θ, -, -⟩ := Quotient.exact (hQ.hom_ext (Quotient.mk _ (a.comp c)) (𝟙 Q))
@@ -189,10 +191,10 @@ private theorem pointsMap_comp_eq_self
 groupoids is a homeomorphism on points for the topology of Tag 04XL: the two composites are
 2-isomorphic to the identities, and 2-isomorphic 1-morphisms induce the same map on points. -/
 private theorem isHomeomorph_pointsMap_preHom
-    {𝒵 𝒳 𝒴 : CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS)}
-    {g : 𝒵 ⟶ 𝒴} {f : 𝒳 ⟶ 𝒴} {P Q : Bicategory.TwoCommSq g f}
-    (hP : Bicategory.IsTwoFibreProduct P) (hQ : Bicategory.IsTwoFibreProduct Q)
-    (a : Bicategory.TwoCommSq.PreHom Q P) :
+    {𝒵 𝒳 𝒴 : CategoryTheory.CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS)}
+    {g : 𝒵 ⟶ 𝒴} {f : 𝒳 ⟶ 𝒴} {P Q : CategoryTheory.Bicategory.TwoCommSq g f}
+    (hP : CategoryTheory.Bicategory.IsTwoFibreProduct P) (hQ : CategoryTheory.Bicategory.IsTwoFibreProduct Q)
+    (a : CategoryTheory.Bicategory.TwoCommSq.PreHom Q P) :
     @IsHomeomorph _ _ (pointTopology B S hS Q.pt) (pointTopology B S hS P.pt)
       (pointsMap B S hS Q.pt.val Q.pt.property P.pt.property a.hom.hom) := by
   let c := Quotient.out (hQ.from P)
@@ -206,7 +208,7 @@ private theorem isHomeomorph_pointsMap_preHom
 /-- The identity is a homeomorphism of the points of an algebraic stack for the topology of
 Tag 04XL. Stated separately because that topology is a `def` and not an instance. -/
 private theorem isHomeomorph_id_points
-    (𝒵 : CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS)) :
+    (𝒵 : CategoryTheory.CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS)) :
     @IsHomeomorph _ _ (pointTopology B S hS 𝒵) (pointTopology B S hS 𝒵) id := by
   let _ := pointTopology B S hS 𝒵
   exact ⟨continuous_id, IsOpenMap.id, Function.bijective_id⟩
@@ -216,9 +218,9 @@ private theorem isHomeomorph_id_points
 have first projections which are closed on points together: the comparison 1-morphism is a
 homeomorphism on points for the topology of Tag 04XL, and it identifies the two projections. -/
 theorem isClosedMap_pointsMap_fst_congr
-    {𝒵 𝒳 𝒴 : CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS)}
-    {g : 𝒵 ⟶ 𝒴} {f : 𝒳 ⟶ 𝒴} (P Q : Bicategory.TwoCommSq g f)
-    (hP : Bicategory.IsTwoFibreProduct P) (hQ : Bicategory.IsTwoFibreProduct Q)
+    {𝒵 𝒳 𝒴 : CategoryTheory.CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS)}
+    {g : 𝒵 ⟶ 𝒴} {f : 𝒳 ⟶ 𝒴} (P Q : CategoryTheory.Bicategory.TwoCommSq g f)
+    (hP : CategoryTheory.Bicategory.IsTwoFibreProduct P) (hQ : CategoryTheory.Bicategory.IsTwoFibreProduct Q)
     (h : @IsClosedMap _ _ (pointTopology B S hS P.pt) (pointTopology B S hS 𝒵)
       (pointsMap B S hS P.pt.val P.pt.property 𝒵.property P.fst.hom)) :
     @IsClosedMap _ _ (pointTopology B S hS Q.pt) (pointTopology B S hS 𝒵)
@@ -242,3 +244,4 @@ theorem isClosedMap_pointsMap_fst_congr
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

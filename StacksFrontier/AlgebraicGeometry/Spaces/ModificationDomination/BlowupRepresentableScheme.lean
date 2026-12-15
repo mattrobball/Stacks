@@ -28,15 +28,17 @@ relative `Proj` is the scheme blowup of `T` in `K`
 * `AlgebraicGeometry.Space.isBlowupAlong_closedSubspaceOfIdeal_schemeSpaceMap`.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-- The identity of the space represented by `T` pulls `Z_K` back to itself. -/
 theorem preimageClosedSubspace_id_closedSubspaceOfIdeal (T : BigFppfOver B S hS)
@@ -121,3 +123,4 @@ theorem isBlowupAlong_closedSubspaceOfIdeal_schemeSpaceMap (T : BigFppfOver B S 
 end AlgebraicGeometry.Space
 
 end
+end Stacks

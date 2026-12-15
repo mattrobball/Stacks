@@ -50,7 +50,7 @@ abbrev sectionRingStructureMap : k →+* sectionRing L :=
 
 omit [Stacks.Ample.IsInvertibleModule X L] in
 /-- Every element of degree zero comes from a global function. -/
-theorem exists_sectionRingZeroHom_eq {a : sectionRing L} (ha : a ∈ grading L 0) :
+theorem exists_sectionRingZeroHom_eq {a : sectionRing L} (ha : a ∈ AmpleFiniteAvoidance.grading L 0) :
     ∃ x : Γ(X, ⊤), Stacks.SectionRingZero.sectionRingZeroHom X L x = a := by
   obtain ⟨t, rfl⟩ := ha
   let t' : 𝟙_ X.Modules ⟶ 𝟙_ X.Modules := t
@@ -61,7 +61,7 @@ theorem exists_sectionRingZeroHom_eq {a : sectionRing L} (ha : a ∈ grading L 0
 /-- **Every prime of the section ring containing the irrelevant ideal is maximal**, for `X` proper
 over a field. -/
 public theorem isMaximal_of_irrelevant_le [IsProper fX] (q : Ideal (sectionRing L)) [q.IsPrime]
-    (hq : (HomogeneousIdeal.irrelevant (grading L)).toIdeal ≤ q) : q.IsMaximal := by
+    (hq : (HomogeneousIdeal.irrelevant (AmpleFiniteAvoidance.grading L)).toIdeal ≤ q) : q.IsMaximal := by
   let : Algebra k (sectionRing L ⧸ q) :=
     ((Ideal.Quotient.mk q).comp (sectionRingStructureMap fX L)).toAlgebra
   have hint := Stacks.AlgebraicGeometry.ProperGeomConnected.isIntegral_toSpecΓ_algebraMap fX
@@ -70,14 +70,14 @@ public theorem isMaximal_of_irrelevant_le [IsProper fX] (q : Ideal (sectionRing 
     obtain ⟨a, rfl⟩ := Ideal.Quotient.mk_surjective y
     -- `a` agrees with its degree-zero component modulo `A₊ ⊆ q`
     have h0 : Ideal.Quotient.mk q a = Ideal.Quotient.mk q
-        (DirectSum.decompose (grading L) a 0 : sectionRing L) := by
+        (DirectSum.decompose (AmpleFiniteAvoidance.grading L) a 0 : sectionRing L) := by
       rw [Ideal.Quotient.eq]
       apply hq
-      change GradedRing.proj (grading L) 0 _ = 0
+      change GradedRing.proj (AmpleFiniteAvoidance.grading L) 0 _ = 0
       rw [GradedRing.proj_apply, DirectSum.decompose_sub,
         DirectSum.decompose_coe, DirectSum.sub_apply, DirectSum.of_eq_same,
         AddSubgroupClass.coe_sub, sub_self]
-    obtain ⟨x, hx⟩ := exists_sectionRingZeroHom_eq L (DirectSum.decompose (grading L) a 0).property
+    obtain ⟨x, hx⟩ := exists_sectionRingZeroHom_eq L (DirectSum.decompose (AmpleFiniteAvoidance.grading L) a 0).property
     rw [h0, ← hx]
     let : Algebra k Γ(X, ⊤) :=
       (Stacks.AlgebraicGeometry.GradedProperCohomology.specAlgebraRingHom k fX).toAlgebra

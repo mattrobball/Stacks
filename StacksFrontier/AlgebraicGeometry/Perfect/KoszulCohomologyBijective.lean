@@ -63,9 +63,10 @@ objects is itself represented.
 * [Stacks Project, Tag 08D2](https://stacks.math.columbia.edu/tag/08D2)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits Opposite TopologicalSpace
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite _root_.TopologicalSpace
 
 universe v u
 
@@ -428,3 +429,4 @@ end Assembly
 end Koszul.DerivedSystem
 
 end
+end Stacks

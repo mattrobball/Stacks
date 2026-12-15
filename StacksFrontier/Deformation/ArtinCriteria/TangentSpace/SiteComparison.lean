@@ -20,6 +20,7 @@ formed over all schemes over the base, which is an equivalence
 (`Deformation.Artin.isEquivalence_liftPost`).
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
 namespace Deformation
@@ -27,7 +28,7 @@ namespace Deformation
 /-! ### Transporting chosen pushforwards along an equivalence -/
 
 section TransportChosenPushforwards
-open CategoryTheory CategoryTheory.Functor
+open _root_.CategoryTheory _root_.CategoryTheory.Functor
 universe u₁ v₁ u₂ v₂ u₃ v₃
 
 /-- A choice of pushforwards at a basepoint of a category cofibered in groupoids, built from
@@ -49,8 +50,8 @@ public theorem isHomLift_comp_iff
     {R S : C} {u v : W} (k : R ⟶ S) (ψ : u ⟶ v) :
     (a ⋙ r).IsHomLift k ψ ↔ r.IsHomLift k (a.map ψ) := by
   constructor
-  · intro h; cases h; exact IsHomLift.map r (a.map ψ)
-  · intro h; cases h; exact IsHomLift.map (a ⋙ r) ψ
+  · intro h; cases h; exact CategoryTheory.IsHomLift.map r (a.map ψ)
+  · intro h; cases h; exact CategoryTheory.IsHomLift.map (a ⋙ r) ψ
 
 /-- A strongly cocartesian arrow for `p = a ⋙ r` is carried by an equivalence `a` to a strongly
 cocartesian arrow for `r`, over the same base morphism and the image of the arrow. This is the
@@ -187,7 +188,7 @@ end TransportChosenPushforwards
 /-! ### Transporting the mediating equivalence along a change of its folded legs -/
 
 section LiftEquivalenceCongr
-open CategoryTheory CategoryTheory.Functor
+open _root_.CategoryTheory _root_.CategoryTheory.Functor
 universe u v w u₁ v₁ u₂ v₂ u₃ v₃ u₄ v₄
 
 variable {Λ : Type u} {k : Type w} [CommRing Λ] [Field k] [Algebra Λ k]
@@ -211,8 +212,8 @@ public theorem isEquivalence_lift_congr
     (hB : B ⋙ pG = pW) (hB' : B ⋙ pG' = pW)
     (t : A ⋙ f ≅ B ⋙ g)
     (ht : ∀ x, pF.IsHomLift (𝟙 (pW.obj x)) (t.hom.app x))
-    (hlift : (TwoFibreProductOver.lift pH pG pF f g pW A B hA hB t ht).IsEquivalence) :
-    (TwoFibreProductOver.lift pH' pG' pF f g pW A B hA' hB' t ht).IsEquivalence := by
+    (hlift : (CategoryTheory.TwoFibreProductOver.lift pH pG pF f g pW A B hA hB t ht).IsEquivalence) :
+    (CategoryTheory.TwoFibreProductOver.lift pH' pG' pF f g pW A B hA' hB' t ht).IsEquivalence := by
   subst hpH
   subst hpG
   exact hlift
@@ -226,7 +227,7 @@ namespace Deformation.Artin
 /-! ### Reflecting the slice of the big fppf site out of all schemes over the base -/
 
 section SiteInclusion
-open AlgebraicGeometry CategoryTheory CategoryTheory.Functor
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.CategoryTheory.Functor
 universe u uX vX
 
 variable (B : AlgebraicGeometry.BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
@@ -278,7 +279,7 @@ end SiteInclusion
 /-! ### The 2-fibre product read in the slice of all schemes over the base -/
 
 section Comparison
-open AlgebraicGeometry CategoryTheory CategoryTheory.Functor
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.CategoryTheory.Functor
 universe u u₁ v₁ u₂ v₂ u₃ v₃
 
 variable (B : AlgebraicGeometry.BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
@@ -289,28 +290,28 @@ variable (p𝒳 : 𝒳 ⥤ AlgebraicGeometry.BigFppfOver B S hS)
   (p𝒵 : 𝒵 ⥤ AlgebraicGeometry.BigFppfOver B S hS)
   (Φ : 𝒳 ⥤ 𝒴) (Ψ : 𝒵 ⥤ 𝒴)
 
-attribute [local implicit_reducible] TwoFibreProductOver.lift
-  TwoFibreProductOver.structureFunctor TwoFibreProductOver.fst TwoFibreProductOver.snd
+attribute [local implicit_reducible] CategoryTheory.TwoFibreProductOver.lift
+  CategoryTheory.TwoFibreProductOver.structureFunctor CategoryTheory.TwoFibreProductOver.fst CategoryTheory.TwoFibreProductOver.snd
 
 /-- The first projection of the 2-fibre product is a `1`-morphism over all schemes over `S`. -/
 public theorem fst_comp_post_eq :
-    TwoFibreProductOver.fst p𝒳 p𝒵 p𝒴 Φ Ψ ⋙ p𝒳 ⋙ Over.post B.inclusion =
-      TwoFibreProductOver.structureFunctor p𝒳 p𝒵 p𝒴 Φ Ψ ⋙ Over.post B.inclusion :=
-  congrArg (fun H => H ⋙ Over.post B.inclusion) TwoFibreProductOver.fst_comp_eq
+    CategoryTheory.TwoFibreProductOver.fst p𝒳 p𝒵 p𝒴 Φ Ψ ⋙ p𝒳 ⋙ Over.post B.inclusion =
+      CategoryTheory.TwoFibreProductOver.structureFunctor p𝒳 p𝒵 p𝒴 Φ Ψ ⋙ Over.post B.inclusion :=
+  congrArg (fun H => H ⋙ Over.post B.inclusion) CategoryTheory.TwoFibreProductOver.fst_comp_eq
 
 /-- The second projection of the 2-fibre product is a `1`-morphism over all schemes over `S`. -/
 public theorem snd_comp_post_eq :
-    TwoFibreProductOver.snd p𝒳 p𝒵 p𝒴 Φ Ψ ⋙ p𝒵 ⋙ Over.post B.inclusion =
-      TwoFibreProductOver.structureFunctor p𝒳 p𝒵 p𝒴 Φ Ψ ⋙ Over.post B.inclusion :=
-  congrArg (fun H => H ⋙ Over.post B.inclusion) TwoFibreProductOver.snd_comp_eq
+    CategoryTheory.TwoFibreProductOver.snd p𝒳 p𝒵 p𝒴 Φ Ψ ⋙ p𝒵 ⋙ Over.post B.inclusion =
+      CategoryTheory.TwoFibreProductOver.structureFunctor p𝒳 p𝒵 p𝒴 Φ Ψ ⋙ Over.post B.inclusion :=
+  congrArg (fun H => H ⋙ Over.post B.inclusion) CategoryTheory.TwoFibreProductOver.snd_comp_eq
 
 /-- The comparison `2`-cell of the 2-fibre product is vertical over all schemes over `S`,
 because it is vertical over the site. -/
-public theorem isHomLift_psiIso_post (w : TwoFibreProductOver p𝒳 p𝒵 p𝒴 Φ Ψ) :
+public theorem isHomLift_psiIso_post (w : CategoryTheory.TwoFibreProductOver p𝒳 p𝒵 p𝒴 Φ Ψ) :
     (p𝒴 ⋙ Over.post B.inclusion).IsHomLift
-      (𝟙 ((TwoFibreProductOver.structureFunctor p𝒳 p𝒵 p𝒴 Φ Ψ ⋙
+      (𝟙 ((CategoryTheory.TwoFibreProductOver.structureFunctor p𝒳 p𝒵 p𝒴 Φ Ψ ⋙
         Over.post B.inclusion).obj w))
-      ((TwoFibreProductOver.psiIso p𝒳 p𝒵 p𝒴 Φ Ψ).hom.app w) := by
+      ((CategoryTheory.TwoFibreProductOver.psiIso p𝒳 p𝒵 p𝒴 Φ Ψ).hom.app w) := by
   have hv := w.vertical
   refine IsHomLift.of_fac' (p𝒴 ⋙ Over.post B.inclusion) _ _
     (congrArg (Over.post B.inclusion).obj
@@ -328,15 +329,15 @@ public theorem isHomLift_psiIso_post (w : TwoFibreProductOver p𝒳 p𝒵 p𝒴 
 2-fibre product formed over all schemes over `S`. On objects it only replaces the base object
 of the site by its underlying scheme over `S`. -/
 public abbrev liftPost :
-    TwoFibreProductOver p𝒳 p𝒵 p𝒴 Φ Ψ ⥤
-      TwoFibreProductOver (p𝒳 ⋙ Over.post B.inclusion) (p𝒵 ⋙ Over.post B.inclusion)
+    CategoryTheory.TwoFibreProductOver p𝒳 p𝒵 p𝒴 Φ Ψ ⥤
+      CategoryTheory.TwoFibreProductOver (p𝒳 ⋙ Over.post B.inclusion) (p𝒵 ⋙ Over.post B.inclusion)
         (p𝒴 ⋙ Over.post B.inclusion) Φ Ψ :=
-  TwoFibreProductOver.lift (p𝒳 ⋙ Over.post B.inclusion) (p𝒵 ⋙ Over.post B.inclusion)
+  CategoryTheory.TwoFibreProductOver.lift (p𝒳 ⋙ Over.post B.inclusion) (p𝒵 ⋙ Over.post B.inclusion)
     (p𝒴 ⋙ Over.post B.inclusion) Φ Ψ
-    (TwoFibreProductOver.structureFunctor p𝒳 p𝒵 p𝒴 Φ Ψ ⋙ Over.post B.inclusion)
-    (TwoFibreProductOver.fst p𝒳 p𝒵 p𝒴 Φ Ψ) (TwoFibreProductOver.snd p𝒳 p𝒵 p𝒴 Φ Ψ)
+    (CategoryTheory.TwoFibreProductOver.structureFunctor p𝒳 p𝒵 p𝒴 Φ Ψ ⋙ Over.post B.inclusion)
+    (CategoryTheory.TwoFibreProductOver.fst p𝒳 p𝒵 p𝒴 Φ Ψ) (CategoryTheory.TwoFibreProductOver.snd p𝒳 p𝒵 p𝒴 Φ Ψ)
     (fst_comp_post_eq B S hS p𝒳 p𝒴 p𝒵 Φ Ψ) (snd_comp_post_eq B S hS p𝒳 p𝒴 p𝒵 Φ Ψ)
-    (TwoFibreProductOver.psiIso p𝒳 p𝒵 p𝒴 Φ Ψ) (isHomLift_psiIso_post B S hS p𝒳 p𝒴 p𝒵 Φ Ψ)
+    (CategoryTheory.TwoFibreProductOver.psiIso p𝒳 p𝒵 p𝒴 Φ Ψ) (isHomLift_psiIso_post B S hS p𝒳 p𝒴 p𝒵 Φ Ψ)
 
 /-- Every object of the 2-fibre product formed over all schemes over `S` comes, strictly over
 its own base, from an object of the 2-fibre product formed over the site.
@@ -346,15 +347,15 @@ the site; its `𝒵`-component lies over the same object of the site because the
 injective on objects, and its comparison isomorphism is vertical over the site because being a
 lift is reflected by the inclusion. -/
 public theorem exists_liftPost_iso_over_base
-    (U : Over S) (t : TwoFibreProductOver (p𝒳 ⋙ Over.post B.inclusion)
+    (U : Over S) (t : CategoryTheory.TwoFibreProductOver (p𝒳 ⋙ Over.post B.inclusion)
       (p𝒵 ⋙ Over.post B.inclusion) (p𝒴 ⋙ Over.post B.inclusion) Φ Ψ)
-    (ht : (TwoFibreProductOver.structureFunctor (p𝒳 ⋙ Over.post B.inclusion)
+    (ht : (CategoryTheory.TwoFibreProductOver.structureFunctor (p𝒳 ⋙ Over.post B.inclusion)
       (p𝒵 ⋙ Over.post B.inclusion) (p𝒴 ⋙ Over.post B.inclusion) Φ Ψ).obj t = U) :
-    ∃ w : TwoFibreProductOver p𝒳 p𝒵 p𝒴 Φ Ψ,
-      (TwoFibreProductOver.structureFunctor p𝒳 p𝒵 p𝒴 Φ Ψ ⋙
+    ∃ w : CategoryTheory.TwoFibreProductOver p𝒳 p𝒵 p𝒴 Φ Ψ,
+      (CategoryTheory.TwoFibreProductOver.structureFunctor p𝒳 p𝒵 p𝒴 Φ Ψ ⋙
           Over.post B.inclusion).obj w = U ∧
         ∃ e : (liftPost B S hS p𝒳 p𝒴 p𝒵 Φ Ψ).obj w ≅ t,
-          (TwoFibreProductOver.structureFunctor (p𝒳 ⋙ Over.post B.inclusion)
+          (CategoryTheory.TwoFibreProductOver.structureFunctor (p𝒳 ⋙ Over.post B.inclusion)
             (p𝒵 ⋙ Over.post B.inclusion) (p𝒴 ⋙ Over.post B.inclusion) Φ Ψ).IsHomLift
             (𝟙 U) e.hom := by
   subst ht
@@ -366,7 +367,7 @@ public theorem exists_liftPost_iso_over_base
     have hb : (Over.post B.inclusion).obj (p𝒳.obj t.x) = t.base := t.hx
     rw [(Over.post B.inclusion).map_id, hb]
     exact h
-  let w : TwoFibreProductOver p𝒳 p𝒵 p𝒴 Φ Ψ :=
+  let w : CategoryTheory.TwoFibreProductOver p𝒳 p𝒵 p𝒴 Φ Ψ :=
     { base := p𝒳.obj t.x
       x := t.x
       y := t.y
@@ -378,7 +379,7 @@ public theorem exists_liftPost_iso_over_base
   have hxw : ((liftPost B S hS p𝒳 p𝒴 p𝒵 Φ Ψ).obj w).x = t.x := rfl
   have hyw : ((liftPost B S hS p𝒳 p𝒴 p𝒵 Φ Ψ).obj w).y = t.y := rfl
   let e₀ : (liftPost B S hS p𝒳 p𝒴 p𝒵 Φ Ψ).obj w ⟶ t :=
-    TwoFibreProductOver.Hom.mk' (eqToHom hxw) (eqToHom hyw)
+    CategoryTheory.TwoFibreProductOver.Hom.mk' (eqToHom hxw) (eqToHom hyw)
       (by simp only [eqToHom_map, eqToHom_trans])
       (by
         simp only [eqToHom_refl, CategoryTheory.Functor.map_id, Category.id_comp,
@@ -387,13 +388,13 @@ public theorem exists_liftPost_iso_over_base
   have ha₀ : IsIso e₀.a := inferInstanceAs (IsIso (eqToHom hxw))
   have hb₀ : IsIso e₀.b := inferInstanceAs (IsIso (eqToHom hyw))
   have : IsIso e₀ :=
-    TwoFibreProductOver.isIso_of_isIso_components _ _ _ _ _ e₀ ha₀ hb₀
+    CategoryTheory.TwoFibreProductOver.isIso_of_isIso_components _ _ _ _ _ e₀ ha₀ hb₀
   refine ⟨w, t.hx, asIso e₀, ?_⟩
   refine IsHomLift.of_fac' _ _ _ hbase rfl ?_
   change e₀.hbase = _
-  rw [show e₀.hbase = TwoFibreProductOver.Hom.hbase
-    (TwoFibreProductOver.Hom.mk' (eqToHom hxw) (eqToHom hyw) _ _) from rfl,
-    TwoFibreProductOver.Hom.mk'_hbase]
+  rw [show e₀.hbase = CategoryTheory.TwoFibreProductOver.Hom.hbase
+    (CategoryTheory.TwoFibreProductOver.Hom.mk' (eqToHom hxw) (eqToHom hyw) _ _) from rfl,
+    CategoryTheory.TwoFibreProductOver.Hom.mk'_hbase]
   simp only [eqToHom_refl, CategoryTheory.Functor.map_id, Category.comp_id, Category.id_comp]
 
 /-- The comparison `1`-morphism is faithful: a morphism of a 2-fibre product is determined by
@@ -401,7 +402,7 @@ its two components, and the comparison leaves both unchanged. -/
 public theorem faithful_liftPost : (liftPost B S hS p𝒳 p𝒴 p𝒵 Φ Ψ).Faithful := by
   constructor
   intro w w' φ φ' h
-  exact TwoFibreProductOver.Hom.ext' (congrArg (fun m => m.a) h) (congrArg (fun m => m.b) h)
+  exact CategoryTheory.TwoFibreProductOver.Hom.ext' (congrArg (fun m => m.a) h) (congrArg (fun m => m.b) h)
 
 /-- The comparison `1`-morphism is full: the two components of a morphism of the 2-fibre product
 formed over all schemes over `S` are already a morphism of the 2-fibre product formed over the
@@ -419,8 +420,8 @@ public theorem full_liftPost : (liftPost B S hS p𝒳 p𝒴 p𝒵 Φ Ψ).Full :=
     simp only [CategoryTheory.Functor.map_comp, eqToHom_map]
     exact (IsHomLift.fac (p𝒵 ⋙ Over.post B.inclusion) θ.hbase θ.b).symm.trans
       (IsHomLift.fac (p𝒳 ⋙ Over.post B.inclusion) θ.hbase θ.a)
-  exact ⟨TwoFibreProductOver.Hom.mk' θ.a θ.b hbase θ.w,
-    TwoFibreProductOver.Hom.ext' rfl rfl⟩
+  exact ⟨CategoryTheory.TwoFibreProductOver.Hom.mk' θ.a θ.b hbase θ.w,
+    CategoryTheory.TwoFibreProductOver.Hom.ext' rfl rfl⟩
 
 /-- The comparison `1`-morphism is essentially surjective. -/
 public theorem essSurj_liftPost : (liftPost B S hS p𝒳 p𝒴 p𝒵 Φ Ψ).EssSurj := by
@@ -442,3 +443,4 @@ end Comparison
 end Deformation.Artin
 
 end
+end Stacks

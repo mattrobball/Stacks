@@ -92,7 +92,7 @@ theorem associatedPoints_subset_preimage_schemeAssociatedPoints
       associatedPrimes Γ(Y, W.val) Γ(ω.sheaf, W.val) :=
     (Stacks.RingTheory.AssociatedPrimeStacks.assStacks_eq_associatedPrimes
       Γ(Y, W.val) Γ(ω.sheaf, W.val)) ▸
-      ((isAssociatedPrime_sections_iff_isAssociatedPoint_of_isLocallyNoetherian
+      ((AlgebraicGeometry.isAssociatedPrime_sections_iff_isAssociatedPoint_of_isLocallyNoetherian
         ω.sheaf W.val W.property hyW).mpr hy)
   have hqF : (W.property.primeIdealOf ⟨y, hyW⟩).asIdeal ∈
       associatedPrimes Γ(Y, W.val) (dualizingModule F) := by
@@ -105,7 +105,7 @@ theorem associatedPoints_subset_preimage_schemeAssociatedPoints
         (W.property.primeIdealOf ⟨y, hyW⟩).asIdeal :=
     (congrArg PrimeSpectrum.asIdeal
       (IsAffineOpen.comap_primeIdealOf_appLE U.val U.property W.val W.property hWU hyW)).symm
-  let : (SheafOfModules.unit X.ringCatSheaf).IsCoherent :=
+  let : (Root.SheafOfModules.IsCoherent (SheafOfModules.unit X.ringCatSheaf)) :=
     Stacks.AlgebraicGeometry.CoherenceCriteria.structureSheaf_isCoherent X
   let : (SheafOfModules.unit X.ringCatSheaf).IsQuasicoherent :=
     (Stacks.AlgebraicGeometry.CoherentTFAE.isQuasicoherent_isFiniteType_of_isCoherent
@@ -114,7 +114,7 @@ theorem associatedPoints_subset_preimage_schemeAssociatedPoints
       assStacks Γ(X, U.val) Γ(X, U.val) := by
     rw [Stacks.RingTheory.AssociatedPrimeStacks.assStacks_eq_associatedPrimes]
     exact Set.mem_of_eq_of_mem heq hcomap
-  exact isAssociatedPoint_of_isAssociatedPrime_sections (SheafOfModules.unit X.ringCatSheaf)
+  exact AlgebraicGeometry.isAssociatedPoint_of_isAssociatedPrime_sections (SheafOfModules.unit X.ringCatSheaf)
     U.val U.property (hWU hyW) hstacks
 
 /-- **[Stacks, Tag 0BWM], condition (1).** An open of the source containing the inverse image of
@@ -137,7 +137,7 @@ theorem sect_eq_of_restrictₗ_eq (ω : RelativeDualizingModuleData f) (V : Y.Op
       restrictₗ ω.sheaf (show V ≤ ⊤ from le_top) t) :
     s = t :=
   let : ω.sheaf.IsQuasicoherent := ω.isQuasicoherent
-  restriction_injective_of_associatedPoints_subset Y ω.sheaf V
+  AlgebraicGeometry.restriction_injective_of_associatedPoints_subset Y ω.sheaf V
     (associatedPoints_subset_of_preimage_subset ω V hV) h
 
 /-! ### The situation of the generalized different -/

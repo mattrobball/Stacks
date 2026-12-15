@@ -56,17 +56,19 @@ is obtained from the unrestricted bijection rather than rebuilt.
 * [Stacks Project, Tag 0F6P](https://stacks.math.columbia.edu/tag/0F6P)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u v
 
 namespace AlgebraicGeometry.SmallEtale
+open scoped _root_.AlgebraicGeometry
 
 section OpenPointLift
 
-variable {S : Scheme.{u}} (t : GeometricPoint S) {Z : Scheme.{u}} (W : Z.Opens)
+variable {S : AlgebraicGeometry.Scheme.{u}} (t : GeometricPoint S) {Z : AlgebraicGeometry.Scheme.{u}} (W : Z.Opens)
   (q : t.source ⟶ Z) (hq : q.base default ∈ (W : Set Z))
 
 /-- The factorisation through a Zariski open of a morphism out of the source of a geometric
@@ -74,16 +76,16 @@ point whose image point lies in that open. The source is the spectrum of a field
 is a single point and the containment of the whole image in the open follows from that of the
 single point. -/
 public def openPointLift : t.source ⟶ W.toScheme :=
-  IsOpenImmersion.lift W.ι q (by
+  AlgebraicGeometry.IsOpenImmersion.lift W.ι q (by
     rintro _ ⟨z, rfl⟩
-    rw [Subsingleton.elim z default, Scheme.Opens.range_ι]
+    rw [Subsingleton.elim z default, AlgebraicGeometry.Scheme.Opens.range_ι]
     exact hq)
 
 /-- The factorisation through a Zariski open composed with the open immersion is the original
 morphism. -/
 @[simp]
 public theorem openPointLift_comp_ι : openPointLift t W q hq ≫ W.ι = q :=
-  IsOpenImmersion.lift_fac _ _ _
+  AlgebraicGeometry.IsOpenImmersion.lift_fac _ _ _
 
 end OpenPointLift
 
@@ -150,7 +152,7 @@ public def fiberPointLiftOpenEquiv
     rw [← Category.assoc, openPointLift_comp_ι, fiberPointLift_comp_fst]⟩
   invFun q :=
     ⟨(fiberPointLiftEquiv B f s V u).symm ⟨q.val ≫ W.ι, (Category.assoc _ _ _).trans q.property⟩, by
-      rw [fiberPointLift_symm_apply, ← Scheme.Opens.range_ι]
+      rw [fiberPointLift_symm_apply, ← AlgebraicGeometry.Scheme.Opens.range_ι]
       exact Set.mem_range_self _⟩
   left_inv x := by
     refine Subtype.ext (Subtype.ext ?_)
@@ -191,3 +193,4 @@ end FiberPointSpecPoints
 end AlgebraicGeometry.SmallEtale
 
 end
+end Stacks

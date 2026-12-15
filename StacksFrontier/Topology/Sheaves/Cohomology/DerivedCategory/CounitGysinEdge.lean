@@ -85,7 +85,7 @@ open CategoryTheory Category Limits
 
 namespace Stacks.CounitGysinEdge
 
-open DerivedCategory
+open _root_.DerivedCategory _root_.Stacks.CategoryTheory.DerivedCategory
 
 variable {C : Type u₁} [Category.{v₁} C] [Abelian C] [HasDerivedCategory.{w₁} C]
   {D : Type u₂} [Category.{v₂} D] [Abelian D] [HasDerivedCategory.{w₂} D]
@@ -105,7 +105,7 @@ def edge (c : ℤ) (K : DerivedCategory C) [(RH.obj K).IsGE c] :
     (singleFunctor C c).obj (P.obj ((homologyFunctor D c).obj (RH.obj K))) ⟶ K :=
   (P.mapDerivedCategorySingleFunctor c).inv.app ((homologyFunctor D c).obj (RH.obj K)) ≫
     P.mapDerivedCategory.map
-        ((truncGELTIsoHomologyFunctorCompSingleFunctor c).inv.app (RH.obj K) ≫
+        ((Stacks.DerivedCategory.truncGELTIsoHomologyFunctorCompSingleFunctor c).inv.app (RH.obj K) ≫
           (TStructure.t.truncGE c).map ((TStructure.t.truncLTι (c + 1)).app (RH.obj K)) ≫
             inv ((TStructure.t.truncGEπ c).app (RH.obj K))) ≫
       ε.app K
@@ -118,7 +118,7 @@ theorem edge_eq (c : ℤ) (K : DerivedCategory C) [(RH.obj K).IsGE c] :
     edge RH P ε c K =
       (P.mapDerivedCategorySingleFunctor c).inv.app ((homologyFunctor D c).obj (RH.obj K)) ≫
         P.mapDerivedCategory.map
-            ((truncGELTIsoHomologyFunctorCompSingleFunctor c).inv.app (RH.obj K) ≫
+            ((Stacks.DerivedCategory.truncGELTIsoHomologyFunctorCompSingleFunctor c).inv.app (RH.obj K) ≫
               (TStructure.t.truncGE c).map ((TStructure.t.truncLTι (c + 1)).app (RH.obj K)) ≫
                 inv ((TStructure.t.truncGEπ c).app (RH.obj K))) ≫
           ε.app K :=

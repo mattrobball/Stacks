@@ -43,7 +43,7 @@ open Stacks.Cohomology.Leray (sectionsFunctor)
 universe u v
 
 /-- If two isomorphisms conjugate `a` to `b`, then `a` is zero exactly when `b` is. -/
-private theorem eq_zero_iff_of_comp_eq_comp {C : Type*} [Category C] [Limits.HasZeroMorphisms C]
+private theorem _root_.Stacks.eq_zero_iff_of_comp_eq_comp {C : Type*} [Category C] [Limits.HasZeroMorphisms C]
     {X Y X' Y' : C} {a : X ⟶ Y} {b : X' ⟶ Y'} {d : X ⟶ X'} {e : Y ⟶ Y'} [IsIso d] [IsIso e]
     (h : a ≫ e = d ≫ b) : a = 0 ↔ b = 0 := by
   constructor
@@ -58,7 +58,7 @@ namespace CategoryTheory.ShortComplex
 
 /-- **A morphism of short complexes of modules is zero on homology exactly when it carries every
 cycle to a boundary.** -/
-theorem moduleCat_homologyMap_eq_zero_iff {R : Type u} [Ring R]
+theorem _root_.Stacks.CategoryTheory.ShortComplex.moduleCat_homologyMap_eq_zero_iff {R : Type u} [Ring R]
     {S T : ShortComplex (ModuleCat.{v} R)} (φ : S ⟶ T) :
     homologyMap φ = 0 ↔ ∀ x : S.X₂, S.g x = 0 → ∃ y : T.X₁, T.f y = φ.τ₂ x := by
   have heq := ShortComplex.π_homologyMap_ι φ
@@ -86,7 +86,7 @@ namespace CochainComplex
 
 /-- **A morphism of cochain complexes of modules is zero on `H^{n+1}` exactly when it carries
 every `(n+1)`-cocycle to a coboundary.** -/
-theorem moduleCat_homologyMap_succ_eq_zero_iff {R : Type u} [Ring R]
+theorem _root_.Stacks.CochainComplex.moduleCat_homologyMap_succ_eq_zero_iff {R : Type u} [Ring R]
     {K L : CochainComplex (ModuleCat.{v} R) ℕ} (φ : K ⟶ L) (n : ℕ) :
     HomologicalComplex.homologyMap φ (n + 1) = 0 ↔
       ∀ x : K.X (n + 1), K.d (n + 1) (n + 1 + 1) x = 0 →
@@ -102,8 +102,8 @@ theorem moduleCat_homologyMap_succ_eq_zero_iff {R : Type u} [Ring R]
   change HomologicalComplex.homologyMap φ (n + 1) ≫ (L.homologyIsoSc' n (n + 1) (n + 1 + 1)
       hi hk).hom = (K.homologyIsoSc' n (n + 1) (n + 1 + 1) hi hk).hom ≫
         ShortComplex.homologyMap φ' at hnat
-  exact (eq_zero_iff_of_comp_eq_comp hnat).trans
-    (ShortComplex.moduleCat_homologyMap_eq_zero_iff φ')
+  exact (Stacks.eq_zero_iff_of_comp_eq_comp hnat).trans
+    (Stacks.CategoryTheory.ShortComplex.moduleCat_homologyMap_eq_zero_iff φ')
 
 end CochainComplex
 
@@ -150,15 +150,15 @@ sheaves exactly when the morphism it induces on the alternating Čech complexes 
 `H^{q+1}`. -/
 theorem rightDerived_map_deRham_d_eq_zero_iff_homologyMap (e q : ℕ) :
     ((sectionsFunctor X.carrier ⊤).rightDerived (q + 1)).map
-        ((SheafOfModules.toSheaf _).map (f.deRhamComplex.d e (e + 1))) = 0 ↔
+        ((SheafOfModules.toSheaf _).map ((AlgebraicGeometry.Scheme.Hom.deRhamComplex f).d e (e + 1))) = 0 ↔
       HomologicalComplex.homologyMap
-        (alternatingCechModulePush f U (Scheme.Hom.deRhamPresheafD f e)
-          (Scheme.Hom.deRhamPresheafD_app_smul f e)) (q + 1) = 0 := by
-  have := Scheme.Hom.isQuasicoherent_relativeDifferentialForms f e
-  have := Scheme.Hom.isQuasicoherent_relativeDifferentialForms f (e + 1)
+        (alternatingCechModulePush f U (AlgebraicGeometry.Scheme.Hom.deRhamPresheafD f e)
+          (AlgebraicGeometry.Scheme.Hom.deRhamPresheafD_app_smul f e)) (q + 1) = 0 := by
+  have := AlgebraicGeometry.Scheme.Hom.isQuasicoherent_relativeDifferentialForms f e
+  have := AlgebraicGeometry.Scheme.Hom.isQuasicoherent_relativeDifferentialForms f (e + 1)
   refine (Stacks.Cech.Hypercohomology.rightDerived_toSheaf_map_eq_zero_iff_cech _ _
-    (f.relativeDifferentialForms (e : ℤ)) (f.relativeDifferentialForms ((e + 1 : ℕ) : ℤ))
-    (f.deRhamComplex.d e (e + 1)) U hU (fun _ s => inter_isAffineOpen f U hUaff s) q).trans ?_
+    ((AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms f (e : ℤ))) ((AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms f ((e + 1 : ℕ) : ℤ)))
+    ((AlgebraicGeometry.Scheme.Hom.deRhamComplex f).d e (e + 1)) U hU (fun _ s => inter_isAffineOpen f U hUaff s) q).trans ?_
   rw [homologyMap_alternatingCechModulePush_eq_zero_iff,
     CochainComplex.moduleCat_homologyMap_succ_eq_zero_iff, cechModuleComplex_d,
     cechModuleComplex_d]
@@ -190,7 +190,7 @@ include hU hUaff in
 /-- **The homology of the alternating Čech complex is finite over a Noetherian base** for `f`
 proper and `F` coherent ([Stacks, Tag 02O6]). -/
 theorem moduleFinite_homology_alternatingCechModuleComplex [IsNoetherianRing A] [IsProper f]
-    [F.IsCoherent] (m : ℕ) :
+    [(Root.SheafOfModules.IsCoherent F)] (m : ℕ) :
     Module.Finite A ((alternatingCechModuleComplex f U F).homology m) := by
   have hA := AlgebraicGeometry.ProperCoherenceWitness.moduleFinite_cohomology f F m
   have hsurj : Function.Surjective (Scheme.ΓSpecIso (CommRingCat.of A)).inv.hom :=
@@ -209,7 +209,7 @@ include hU hUaff in
 /-- **The homology of the alternating Čech complex vanishes above the fibre dimension** for `f`
 proper over a Noetherian ring and `F` coherent ([Stacks, Tag 02V7]). -/
 theorem isZero_homology_alternatingCechModuleComplex [IsNoetherianRing A] [IsProper f]
-    [F.IsCoherent] {d : ℕ}
+    [(Root.SheafOfModules.IsCoherent F)] {d : ℕ}
     (hfib : ∀ s : Spec (.of A), topologicalKrullDim (f.fiber s) ≤ (d : WithBot ℕ∞))
     {m : ℕ} (hm : d < m) :
     IsZero ((alternatingCechModuleComplex f U F).homology m) :=

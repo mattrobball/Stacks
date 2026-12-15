@@ -22,7 +22,7 @@ the form used is the hypothesis `h0B9Y`.
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry Opposite
-open AlgebraicGeometry.ProperFlatFibreEulerCharacteristic
+open _root_.Stacks.AlgebraicGeometry.ProperFlatFibreEulerCharacteristic
 
 universe u
 
@@ -68,7 +68,7 @@ omit [Flat f] [LocallyOfFinitePresentation f] [SmoothOfRelativeDimension 1 f] in
 /-- The Picard class of the element `mkZero f hdim σ hσ c hc hdeg` is `c`. -/
 theorem classOfZero_mkZero {T : Over (Spec (.of k))} (c : Stacks.Picard.ofScheme (bc f T))
     (hc : Stacks.Picard.schemePullbackClass (bcSection f σ hσ T) c = 0)
-    (hdeg : ∀ t : T.left, relativeInvertibleDegreeHomAt (bcProj f T)
+    (hdeg : ∀ t : T.left, AlgebraicGeometry.relativeInvertibleDegreeHomAt (bcProj f T)
       (topologicalKrullDim_fiber_bcProj_le f hdim T) t c = 0) :
     classOfZero f hdim σ hσ (mkZero f hdim σ hσ c hc hdeg) = c :=
   smallEquiv_mkZero f hdim σ hσ c hc hdeg
@@ -78,7 +78,7 @@ omit [Flat f] [LocallyOfFinitePresentation f] [SmoothOfRelativeDimension 1 f] in
 point `t` of `T`. -/
 theorem relativeInvertibleDegreeHomAt_classOfZero {T : Over (Spec (.of k))}
     (x : (functorZero f hdim σ hσ ⋙ forget GrpCat).obj (op T)) (t : T.left) :
-    relativeInvertibleDegreeHomAt (bcProj f T) (topologicalKrullDim_fiber_bcProj_le f hdim T) t
+    AlgebraicGeometry.relativeInvertibleDegreeHomAt (bcProj f T) (topologicalKrullDim_fiber_bcProj_le f hdim T) t
       (classOfZero f hdim σ hσ x) = 0 := by
   have h := (mem_groupZero_iff f hdim σ hσ T _).1 (Multiplicative.toAdd x).property t
   rwa [degree_apply] at h
@@ -97,26 +97,26 @@ omit [Flat f] [LocallyOfFinitePresentation f] [IsProper f] [SmoothOfRelativeDime
 include hdimX in
 /-- The base change of `X` to a field extension has dimension at most one. -/
 theorem topologicalKrullDim_bc_fieldExtensionPoint_le (K : Type u) [Field K] [Algebra k K] :
-    topologicalKrullDim ↥(bc f (fieldExtensionPoint k K)) ≤ 1 :=
-  (topologicalKrullDim_baseChange k K _ _ f (IsPullback.of_hasPullback f _)).le.trans hdimX
+    topologicalKrullDim ↥(bc f (AlgebraicGeometry.fieldExtensionPoint k K)) ≤ 1 :=
+  (AlgebraicGeometry.topologicalKrullDim_baseChange k K _ _ f (IsPullback.of_hasPullback f _)).le.trans hdimX
 
 omit [SmoothOfRelativeDimension 1 f] in
 include hdimX in
 /-- **Condition (2)(c) of [Stacks, Tag 0B9Q] for `Pic⁰_{X/k,σ}`, from [Stacks, Tag 0B9Y].** -/
 theorem exists_translate_mem_cohomologySubfunctorZero (θ : Stacks.Picard.ofScheme X)
     (h0B9Y : ∀ (K : Type u) [Field K] [Algebra k K]
-      (c : Stacks.Picard.ofScheme (pullback f (Spec.map (CommRingCat.ofHom (algebraMap k K))))),
-      invertibleCurveDegreeHom K (pullback.snd f (Spec.map (CommRingCat.ofHom (algebraMap k K))))
+      (c : Stacks.Picard.ofScheme (Limits.pullback f (Spec.map (CommRingCat.ofHom (algebraMap k K))))),
+      AlgebraicGeometry.invertibleCurveDegreeHom K (pullback.snd f (Spec.map (CommRingCat.ofHom (algebraMap k K))))
         (topologicalKrullDim_bc_fieldExtensionPoint_le f hdimX K) c = 0 →
-      ∃ c₀ : Stacks.Picard.ofScheme X, invertibleCurveDegreeHom k f hdimX c₀ = 0 ∧
-        Module.finrank K (cohomologyOverField K
+      ∃ c₀ : Stacks.Picard.ofScheme X, AlgebraicGeometry.invertibleCurveDegreeHom k f hdimX c₀ = 0 ∧
+        Module.finrank K (AlgebraicGeometry.cohomologyOverField K
           (pullback.snd f (Spec.map (CommRingCat.ofHom (algebraMap k K))))
           (Stacks.Picard.picardRepresentative _ (c +
             Stacks.Picard.schemePullbackClass
               (pullback.fst f (Spec.map (CommRingCat.ofHom (algebraMap k K)))) c₀ +
             Stacks.Picard.schemePullbackClass
               (pullback.fst f (Spec.map (CommRingCat.ofHom (algebraMap k K)))) θ)).obj 0) = 1 ∧
-        IsZero (cohomologyOverField K
+        IsZero (AlgebraicGeometry.cohomologyOverField K
           (pullback.snd f (Spec.map (CommRingCat.ofHom (algebraMap k K))))
           (Stacks.Picard.picardRepresentative _ (c +
             Stacks.Picard.schemePullbackClass
@@ -124,26 +124,26 @@ theorem exists_translate_mem_cohomologySubfunctorZero (θ : Stacks.Picard.ofSche
             Stacks.Picard.schemePullbackClass
               (pullback.fst f (Spec.map (CommRingCat.ofHom (algebraMap k K)))) θ)).obj 1))
     (K : Type u) [Field K] [Algebra k K]
-    (x : (functorZero f hdim σ hσ ⋙ forget GrpCat).obj (op (fieldExtensionPoint k K))) :
+    (x : (functorZero f hdim σ hσ ⋙ forget GrpCat).obj (op (AlgebraicGeometry.fieldExtensionPoint k K))) :
     ∃ r : (functorZero f hdim σ hσ ⋙ forget GrpCat).obj (op (Over.mk (𝟙 (Spec (.of k))))),
-      (functorZero f hdim σ hσ).map (Over.homMk (fieldExtensionPoint k K).hom).op r * x ∈
+      (functorZero f hdim σ hσ).map (Over.homMk (AlgebraicGeometry.fieldExtensionPoint k K).hom).op r * x ∈
         (cohomologySubfunctorZero f hdim σ hσ
           (perfectDerivedPushforward_of_baseChange baseChangeDerivedPushforward)
-          baseChangeDerivedPushforward θ).obj (op (fieldExtensionPoint k K)) := by
-  have hcdeg : invertibleCurveDegreeHom K (bcProj f (fieldExtensionPoint k K))
+          baseChangeDerivedPushforward θ).obj (op (AlgebraicGeometry.fieldExtensionPoint k K)) := by
+  have hcdeg : AlgebraicGeometry.invertibleCurveDegreeHom K (bcProj f (AlgebraicGeometry.fieldExtensionPoint k K))
       (topologicalKrullDim_bc_fieldExtensionPoint_le f hdimX K)
         (classOfZero f hdim σ hσ x) = 0 := by
-    have hpt : Nonempty (fieldExtensionPoint k K).left := by
+    have hpt : Nonempty (AlgebraicGeometry.fieldExtensionPoint k K).left := by
       change Nonempty (PrimeSpectrum K); infer_instance
     obtain ⟨pt⟩ := hpt
-    rw [← relativeInvertibleDegreeHomAt_spec (bcProj f (fieldExtensionPoint k K))
+    rw [← relativeInvertibleDegreeHomAt_spec (bcProj f (AlgebraicGeometry.fieldExtensionPoint k K))
       (topologicalKrullDim_bc_fieldExtensionPoint_le f hdimX K)
-      (topologicalKrullDim_fiber_bcProj_le f hdim (fieldExtensionPoint k K)) pt]
+      (topologicalKrullDim_fiber_bcProj_le f hdim (AlgebraicGeometry.fieldExtensionPoint k K)) pt]
     exact relativeInvertibleDegreeHomAt_classOfZero f hdim σ hσ x pt
   set c := classOfZero f hdim σ hσ x with hcdef
   obtain ⟨c₀, hc₀deg, h0, h1⟩ := h0B9Y K c hcdeg
   have hr₀deg : ∀ t : (Over.mk (𝟙 (Spec (.of k)))).left,
-      relativeInvertibleDegreeHomAt (bcProj f (Over.mk (𝟙 (Spec (.of k)))))
+      AlgebraicGeometry.relativeInvertibleDegreeHomAt (bcProj f (Over.mk (𝟙 (Spec (.of k)))))
       (topologicalKrullDim_fiber_bcProj_le f hdim (Over.mk (𝟙 (Spec (.of k))))) t
         (normalize f σ hσ (Over.mk (𝟙 (Spec (.of k)))) (Stacks.Picard.schemePullbackClass
           (pullback.fst f (Over.mk (𝟙 (Spec (.of k)))).hom) c₀)) = 0 := by
@@ -153,33 +153,33 @@ theorem exists_translate_mem_cohomologySubfunctorZero (θ : Stacks.Picard.ofSche
       relativeInvertibleDegreeHomAt_spec f hdimX hdim, hc₀deg, sub_zero]
   let r := mkZero f hdim σ hσ _ (schemePullbackClass_bcSection_normalize f σ hσ _ _) hr₀deg
   refine ⟨r, ?_⟩
-  have hT0 : ∀ n : Stacks.Picard.ofScheme (fieldExtensionPoint k K).left, n = 0 :=
+  have hT0 : ∀ n : Stacks.Picard.ofScheme (AlgebraicGeometry.fieldExtensionPoint k K).left, n = 0 :=
     Stacks.Picard.eq_zero_of_isField K
   rw [mem_cohomologySubfunctorZero_iff, classOfZero_mul, classOfZero_map', classOfZero_mkZero,
     ← hcdef, normalize_bcMap, Stacks.Picard.schemePullbackClass_comp, bcMap_fst,
     normalize_eq_self f σ hσ _ _ (hT0 _), isCohomologyClass_iff,
     add_comm (Stacks.Picard.schemePullbackClass _ c₀) c]
-  have hfpT : FinitePresentation (bcProj f (fieldExtensionPoint k K)) :=
-    finitePresentation_bcProj f (fieldExtensionPoint k K)
+  have hfpT : AlgebraicGeometry.FinitePresentation (bcProj f (AlgebraicGeometry.fieldExtensionPoint k K)) :=
+    finitePresentation_bcProj f (AlgebraicGeometry.fieldExtensionPoint k K)
   obtain ⟨hF, hflat⟩ :=
-    isFinitePresentation_and_isFlatOver_of_isInvertible (bcProj f (fieldExtensionPoint k K)) _
-      (Stacks.Picard.picardRepresentative (bc f (fieldExtensionPoint k K)).toRingedSpace
-        (c + Stacks.Picard.schemePullbackClass (pullback.fst f (fieldExtensionPoint k K).hom) c₀ +
-          Stacks.Picard.schemePullbackClass (pullback.fst f (fieldExtensionPoint k K).hom)
+    isFinitePresentation_and_isFlatOver_of_isInvertible (bcProj f (AlgebraicGeometry.fieldExtensionPoint k K)) _
+      (Stacks.Picard.picardRepresentative (bc f (AlgebraicGeometry.fieldExtensionPoint k K)).toRingedSpace
+        (c + Stacks.Picard.schemePullbackClass (pullback.fst f (AlgebraicGeometry.fieldExtensionPoint k K).hom) c₀ +
+          Stacks.Picard.schemePullbackClass (pullback.fst f (AlgebraicGeometry.fieldExtensionPoint k K).hom)
             θ)).property
   have hfinrank : ∀ {M : ModuleCat K}, IsZero M → Module.finrank K M = 0 := fun h => by
     have := ModuleCat.subsingleton_of_isZero h
     exact Module.finrank_zero_of_subsingleton
-  refine hasDerivedPushforwardRank_of_finrank K (bcProj f (fieldExtensionPoint k K)) hfpT _ hF
+  refine hasDerivedPushforwardRank_of_finrank K (bcProj f (AlgebraicGeometry.fieldExtensionPoint k K)) hfpT _ hF
     hflat 0 1 h0 fun j hj => ?_
   rcases j with _ | _ | j
   · exact absurd rfl hj
   · exact hfinrank h1
   · exact hfinrank
-      (isZero_cohomologyOverField_of_topologicalKrullDim_le K (bcProj f (fieldExtensionPoint k K))
-        (Stacks.Picard.picardRepresentative (bc f (fieldExtensionPoint k K)).toRingedSpace
-          (c + Stacks.Picard.schemePullbackClass (pullback.fst f (fieldExtensionPoint k K).hom) c₀ +
-            Stacks.Picard.schemePullbackClass (pullback.fst f (fieldExtensionPoint k K).hom)
+      (AlgebraicGeometry.isZero_cohomologyOverField_of_topologicalKrullDim_le K (bcProj f (AlgebraicGeometry.fieldExtensionPoint k K))
+        (Stacks.Picard.picardRepresentative (bc f (AlgebraicGeometry.fieldExtensionPoint k K)).toRingedSpace
+          (c + Stacks.Picard.schemePullbackClass (pullback.fst f (AlgebraicGeometry.fieldExtensionPoint k K).hom) c₀ +
+            Stacks.Picard.schemePullbackClass (pullback.fst f (AlgebraicGeometry.fieldExtensionPoint k K).hom)
               θ)).obj (d := 1)
         (by exact_mod_cast topologicalKrullDim_bc_fieldExtensionPoint_le f hdimX K)
         (by omega : 1 < j + 2))

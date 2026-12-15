@@ -23,13 +23,14 @@ All derived categories are at the standard model, named explicitly.
 -- `D(R)` for `R`-modules.
 -- `D(R)` for sheaves of modules on a small site.
 -- `D(𝒪_X)` for a scheme.
+namespace Stacks
 attribute [local instance] ModuleCat.hasDerivedCategory
 attribute [local instance] SheafOfModules.hasDerivedCategory
 attribute [local instance] AlgebraicGeometry.Scheme.Modules.hasDerivedCategory
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits AlgebraicGeometry
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.AlgebraicGeometry
 open Stacks.Cohomology.DerivedAdjunctionOnRingedSpaces (derivedPullback derivedPushforward)
 
 universe u
@@ -38,20 +39,20 @@ namespace StacksDraft.Perfect.GeomReducedFibre
 
 /-- **The splitting of `Rf_*𝒪_X` survives base change.** -/
 theorem exists_splitting_of_isPullback {X X' S S' : Scheme.{u}} {f : X ⟶ S} {g : S' ⟶ S}
-    {f' : X' ⟶ S'} {g' : X' ⟶ X} (hsq : IsPullback g' f' f g) (hfp : FinitePresentation f)
+    {f' : X' ⟶ S'} {g' : X' ⟶ X} (hsq : IsPullback g' f' f g) (hfp : AlgebraicGeometry.FinitePresentation f)
     [IsProper f] [Flat f] (b : ℤ) :
     letI := HasDerivedCategory.standard X.Modules
     letI := HasDerivedCategory.standard S.Modules
     letI := HasDerivedCategory.standard X'.Modules
     letI := HasDerivedCategory.standard S'.Modules
     (∃ X₁ P : DerivedCategory S.Modules,
-      Nonempty (ProperFlatFibreEulerCharacteristic.derivedPushforwardModule f
-          (Scheme.unitModule X) ≅ X₁ ⊞ P) ∧
+      Nonempty (AlgebraicGeometry.ProperFlatFibreEulerCharacteristic.derivedPushforwardModule f
+          (AlgebraicGeometry.Scheme.unitModule X) ≅ X₁ ⊞ P) ∧
       HasTorAmplitudeStd S X₁ 0 0 ∧ Stacks.Duality.CompactBoundedness.IsPerfectStd P ∧
       HasTorAmplitudeStd S P 1 b) →
     ∃ X₁ P : DerivedCategory S'.Modules,
-      Nonempty (ProperFlatFibreEulerCharacteristic.derivedPushforwardModule f'
-          (Scheme.unitModule X') ≅ X₁ ⊞ P) ∧
+      Nonempty (AlgebraicGeometry.ProperFlatFibreEulerCharacteristic.derivedPushforwardModule f'
+          (AlgebraicGeometry.Scheme.unitModule X') ≅ X₁ ⊞ P) ∧
       HasTorAmplitudeStd S' X₁ 0 0 ∧ Stacks.Duality.CompactBoundedness.IsPerfectStd P ∧
       HasTorAmplitudeStd S' P 1 b := by
   let := HasDerivedCategory.standard X.Modules
@@ -62,28 +63,29 @@ theorem exists_splitting_of_isPullback {X X' S S' : Scheme.{u}} {f : X ⟶ S} {g
   let := HasDerivedCategory.standard (SheafOfModules.{u} (structureSheafRing S.toSheafedSpace))
   let := HasDerivedCategory.standard (SheafOfModules.{u} (structureSheafRing S'.toSheafedSpace))
   let := HasDerivedCategory.standard (SheafOfModules.{u} (structureSheafRing X'.toSheafedSpace))
-  have : (Scheme.unitModule X).IsFinitePresentation :=
+  have : (AlgebraicGeometry.Scheme.unitModule X).IsFinitePresentation :=
     Stacks.AlgebraicGeometry.ModuleLimits.isFinitePresentation_unit X
-  have hflat : IsFlatOver f.toLRSHom.toShHom (Scheme.unitModule X) := fun x =>
+  have hflat : AlgebraicGeometry.IsFlatOver f.toLRSHom.toShHom (AlgebraicGeometry.Scheme.unitModule X) := fun x =>
     (AlgebraicGeometry.MorphismOfGerms.flat_stalkMap_iff_isFlatOverAt_unit f x).1
       (Flat.stalkMap f x)
-  obtain ⟨ebc⟩ := ProperFlatFibreEulerCharacteristic.baseChangeDerivedPushforward f g f' g' hsq hfp
-    ‹_› (Scheme.unitModule X) ‹_› hflat
+  obtain ⟨ebc⟩ := AlgebraicGeometry.ProperFlatFibreEulerCharacteristic.baseChangeDerivedPushforward f g f' g' hsq hfp
+    ‹_› (AlgebraicGeometry.Scheme.unitModule X) ‹_› hflat
   let L₀ := derivedPullback g.toLRSHom.toShHom
   let L : DerivedCategory S.Modules ⥤ DerivedCategory S'.Modules := L₀
   have : L.Additive := (inferInstance : L₀.Additive)
   have : PreservesBinaryBiproducts L := preservesBinaryBiproducts_of_preservesBiproducts _
-  let eU : ProperFlatFibreEulerCharacteristic.derivedPushforwardModule f'
-      ((Scheme.Modules.pullback g').obj (Scheme.unitModule X)) ≅
-      ProperFlatFibreEulerCharacteristic.derivedPushforwardModule f' (Scheme.unitModule X') :=
+  let eU : AlgebraicGeometry.ProperFlatFibreEulerCharacteristic.derivedPushforwardModule f'
+      ((Scheme.Modules.pullback g').obj (AlgebraicGeometry.Scheme.unitModule X)) ≅
+      AlgebraicGeometry.ProperFlatFibreEulerCharacteristic.derivedPushforwardModule f' (AlgebraicGeometry.Scheme.unitModule X') :=
     (derivedPushforward f'.toLRSHom.toShHom).mapIso
-      ((DerivedCategory.singleFunctor X'.Modules 0).mapIso (Scheme.Modules.pullbackUnitIso g'))
+      ((DerivedCategory.singleFunctor X'.Modules 0).mapIso (AlgebraicGeometry.Scheme.Modules.pullbackUnitIso g'))
   have hT := Stacks.Cohomology.TorAmplitude.Pullback.hasTorAmplitude_derivedPullback
     g.toLRSHom.toShHom
   exact ⟨L.obj X₁, L.obj P, ⟨eU.symm ≪≫ ebc.symm ≪≫ L.mapIso e ≪≫ L.mapBiprod _ _⟩,
-    hT _ _ _ h₁, RingedSpace.KFlatDerivedPullback.isPerfect_derivedPullback _ P hP,
+    hT _ _ _ h₁, AlgebraicGeometry.RingedSpace.KFlatDerivedPullback.isPerfect_derivedPullback _ P hP,
     hT _ _ _ hPb⟩
 
 end StacksDraft.Perfect.GeomReducedFibre
 
 end
+end Stacks

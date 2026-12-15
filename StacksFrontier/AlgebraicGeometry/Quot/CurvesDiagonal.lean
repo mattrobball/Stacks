@@ -73,11 +73,13 @@ clause takes `hqc`.
 * [Stacks Project, Tag 0DPR](https://stacks.math.columbia.edu/tag/0DPR)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 universe u w
 
@@ -197,3 +199,4 @@ theorem isQuasiSeparated_isLocallyOfFinitePresentation_curvesAlgebraicStack_of_i
 end AlgebraicGeometry
 
 end
+end Stacks

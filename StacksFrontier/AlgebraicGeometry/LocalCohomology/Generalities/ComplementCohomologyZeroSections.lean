@@ -45,7 +45,7 @@ two agree on the nose: `Stacks.LocalCohomologySequence.sectionsOnComplement_zero
 open CategoryTheory CategoryTheory.Limits Opposite TopologicalSpace AlgebraicGeometry
 open Stacks.Cohomology.SectionsWithSupport
 open Stacks.LocalCohomologyTilde
-open RingedSpaceModuleAdjunction
+open _root_.Stacks.RingedSpaceModuleAdjunction
 
 universe u
 

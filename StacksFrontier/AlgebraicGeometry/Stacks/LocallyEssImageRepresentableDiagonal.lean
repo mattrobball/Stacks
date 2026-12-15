@@ -47,27 +47,29 @@ along `f`.
 * [Stacks Project, Tag 04SK](https://stacks.math.columbia.edu/tag/04SK)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Functor CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Functor _root_.CategoryTheory.Limits Opposite
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 universe u v w₁ w₂
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- A family of morphisms of the big fppf site of `S` which are étale and jointly surjective on
 underlying schemes generates a covering sieve of the étale topology the site's category carries. -/
 theorem ofArrows_mem_etaleOver_of_etale {V : BigFppfOver B S hS} {I : Type*}
     (Wi : I → BigFppfOver B S hS) (j : ∀ i, Wi i ⟶ V)
-    (het : ∀ i, Etale (B.inclusion.map (j i).left))
+    (het : ∀ i, AlgebraicGeometry.Etale (B.inclusion.map (j i).left))
     (hjs : ∀ x : B.inclusion.obj V.left, ∃ i, x ∈ Set.range (B.inclusion.map (j i).left)) :
     Sieve.ofArrows Wi j ∈ (etaleTopology B).over (B.obj hS) V := by
   rw [GrothendieckTopology.mem_over_iff, Sieve.overEquiv_ofArrows]
   refine Precoverage.generate_mem_toGrothendieck ?_
   rw [etalePrecoverage_eq_comap B, Precoverage.mem_comap_iff, Presieve.map_ofArrows]
-  exact (Scheme.ofArrows_mem_precoverage_iff _).mpr ⟨hjs, het⟩
+  exact (AlgebraicGeometry.Scheme.ofArrows_mem_precoverage_iff _).mpr ⟨hjs, het⟩
 
 /-- **Representability of the diagonal passes to a target locally in the image of a fully
 faithful 1-morphism.** Let `G : 𝒵 ⟶ 𝒴` be a fully faithful 1-morphism of categories fibred in
@@ -76,22 +78,22 @@ of `𝒴` are fppf sheaves, every object of `𝒴` lies fppf locally in the esse
 has effective descent for the étale topology, and the isomorphism presheaves of `𝒵` are
 algebraic spaces, then so are those of `𝒴`. -/
 theorem isAlgebraicSpaceIsomPresheaf_of_locally_essImage
-    {𝒵 : CatFiberedInGroupoids.{u, v, u + 1, w₁} (BigFppfOver B S hS)}
-    {𝒴 : CatFiberedInGroupoids.{u, v, u + 1, w₂} (BigFppfOver B S hS)}
+    {𝒵 : CategoryTheory.CatFiberedInGroupoids.{u, v, u + 1, w₁} (BigFppfOver B S hS)}
+    {𝒴 : CategoryTheory.CatFiberedInGroupoids.{u, v, u + 1, w₂} (BigFppfOver B S hS)}
     (G : 𝒵.val.obj ⥤ 𝒴.val.obj) [G.Full] [G.Faithful]
-    (hG : 𝒵.val.p.IsFibredOneMorphism 𝒴.val.p G)
+    (hG : (CategoryTheory.Functor.IsFibredOneMorphism 𝒵.val.p 𝒴.val.p G))
     (hmor : haveI : 𝒴.val.p.IsFibered := 𝒴.isFiberedInGroupoids.isFibered
       ∀ (T : BigFppfOver B S hS) (x y : 𝒴.val.p.Fiber T),
-        𝒴.val.p.IsMorSheaf (BigFppfOver.topology B S hS) T x y)
+        (CategoryTheory.Functor.IsMorSheaf 𝒴.val.p (BigFppfOver.topology B S hS) T x y))
     (hdesc : haveI : 𝒵.val.p.IsFibered := 𝒵.isFiberedInGroupoids.isFibered
-      𝒵.val.p.HasEffectiveDescent ((etaleTopology B).over (B.obj hS)))
+      (CategoryTheory.Functor.HasEffectiveDescent 𝒵.val.p) ((etaleTopology B).over (B.obj hS)))
     (hloc : haveI : 𝒵.val.p.IsFibered := 𝒵.isFiberedInGroupoids.isFibered
       haveI : 𝒴.val.p.IsFibered := 𝒴.isFiberedInGroupoids.isFibered
       ∀ (T : BigFppfOver B S hS) (y : 𝒴.val.p.Fiber T),
         ∃ R ∈ BigFppfOver.topology B S hS T, ∀ ⦃V : BigFppfOver B S hS⦄ (f : V ⟶ T),
           R.arrows f → ∃ z : 𝒵.val.p.Fiber V,
-            Nonempty ((Fiber.mapOfComp 𝒵.val.p 𝒴.val.p G hG.comp_eq V).obj z ≅
-              pullbackFiber 𝒴.val.p y f))
+            Nonempty ((CategoryTheory.Functor.Fiber.mapOfComp 𝒵.val.p 𝒴.val.p G hG.comp_eq V).obj z ≅
+              CategoryTheory.Functor.pullbackFiber 𝒴.val.p y f))
     (hdiag : IsAlgebraicSpaceIsomPresheaf B S hS 𝒵) :
     IsAlgebraicSpaceIsomPresheaf B S hS 𝒴 := by
   classical
@@ -106,35 +108,35 @@ theorem isAlgebraicSpaceIsomPresheaf_of_locally_essImage
   obtain ⟨I, Wi, fi, V, j, f, hfi, hfac, -, -, -, het, hjs, hflat, hlfp, hsurj⟩ :=
     exists_single_cover_of_mem_topology B S hS (J.intersection_covering hRx hRy)
   have hjet : Sieve.ofArrows Wi j ∈ J' V := ofArrows_mem_etaleOver_of_etale B S hS Wi j het hjs
-  have hmor' : ∀ (a b : 𝒴.val.p.Fiber V), 𝒴.val.p.IsMorSheaf J' V a b := fun a b =>
+  have hmor' : ∀ (a b : 𝒴.val.p.Fiber V), (CategoryTheory.Functor.IsMorSheaf 𝒴.val.p J' V a b) := fun a b =>
     Presheaf.IsSheaf.of_le (fun _ _ h => hJ' _ h) (hmor V a b)
   -- the local preimages glue over the étale covering of `V` by the summands
   have hglue : ∀ (z : 𝒴.val.p.Fiber T) (Rz : Sieve T), (∀ i, Rz.arrows (fi i)) →
       (∀ ⦃W : BigFppfOver B S hS⦄ (g : W ⟶ T), Rz.arrows g → ∃ c : 𝒵.val.p.Fiber W,
-        Nonempty ((Fiber.mapOfComp 𝒵.val.p 𝒴.val.p G hG.comp_eq W).obj c ≅
-          pullbackFiber 𝒴.val.p z g)) →
+        Nonempty ((CategoryTheory.Functor.Fiber.mapOfComp 𝒵.val.p 𝒴.val.p G hG.comp_eq W).obj c ≅
+          CategoryTheory.Functor.pullbackFiber 𝒴.val.p z g)) →
       ∃ a : 𝒵.val.p.Fiber V,
-        Nonempty ((Fiber.mapOfComp 𝒵.val.p 𝒴.val.p G hG.comp_eq V).obj a ≅
-          pullbackFiber 𝒴.val.p z f) := by
+        Nonempty ((CategoryTheory.Functor.Fiber.mapOfComp 𝒵.val.p 𝒴.val.p G hG.comp_eq V).obj a ≅
+          CategoryTheory.Functor.pullbackFiber 𝒴.val.p z f) := by
     intro z Rz hRz hz
-    refine exists_iso_of_locally_essImage hG hdesc hmor' (pullbackFiber 𝒴.val.p z f) hjet ?_
+    refine CategoryTheory.Functor.exists_iso_of_locally_essImage hG hdesc hmor' (CategoryTheory.Functor.pullbackFiber 𝒴.val.p z f) hjet ?_
     intro Y k hk
     obtain ⟨Y', g, _, ⟨i⟩, rfl⟩ := hk
     obtain ⟨c, ⟨ec⟩⟩ := hz (fi i) (hRz i)
-    refine ⟨pullbackFiber 𝒵.val.p c g, ⟨?_⟩⟩
-    exact (mapPullbackFiberIso' hG c g).symm ≪≫ pullbackFiberIso ec g ≪≫
-      pullbackFiberCompIso' z (fi i) g (g ≫ fi i) rfl ≪≫
-      (pullbackFiberCompIso' z f (g ≫ j i) (g ≫ fi i) (by rw [Category.assoc, hfac])).symm
+    refine ⟨CategoryTheory.Functor.pullbackFiber 𝒵.val.p c g, ⟨?_⟩⟩
+    exact (CategoryTheory.Functor.mapPullbackFiberIso' hG c g).symm ≪≫ CategoryTheory.Functor.pullbackFiberIso ec g ≪≫
+      CategoryTheory.Functor.pullbackFiberCompIso' z (fi i) g (g ≫ fi i) rfl ≪≫
+      (CategoryTheory.Functor.pullbackFiberCompIso' z f (g ≫ j i) (g ≫ fi i) (by rw [Category.assoc, hfac])).symm
   obtain ⟨a, ⟨ea⟩⟩ := hglue x Rx (fun i => (hfi i).1) hx
   obtain ⟨b, ⟨eb⟩⟩ := hglue y Ry (fun i => (hfi i).2) hy
   obtain ⟨F₀, hF₀, ⟨i₀⟩⟩ := hdiag V a b
-  have := Comma.isIso_morPresheafMap_of_fullyFaithful hG a b
-  let φ : 𝒵.val.p.isomPresheaf a b ≅ (Over.map f).op ⋙ 𝒴.val.p.isomPresheaf x y :=
+  have := CategoryTheory.Comma.isIso_morPresheafMap_of_fullyFaithful hG a b
+  let φ : (CategoryTheory.Functor.isomPresheaf 𝒵.val.p a b) ≅ (Over.map f).op ⋙ (CategoryTheory.Functor.isomPresheaf 𝒴.val.p x y) :=
     isomPresheafIsoMorPresheaf _ 𝒵.isFiberedInGroupoids a b ≪≫
       asIso (hG.morPresheafMap a b) ≪≫
       (isomPresheafIsoMorPresheaf _ 𝒴.isFiberedInGroupoids _ _).symm ≪≫
       isomPresheafIsoOfIso 𝒴.val.p ea eb ≪≫ isomPresheafPullbackCompIso 𝒴.val.p x y f
-  refine exists_isAlgebraicSpace_of_single_cover B S hS (𝒴.val.p.isomPresheaf x y)
+  refine exists_isAlgebraicSpace_of_single_cover B S hS ((CategoryTheory.Functor.isomPresheaf 𝒴.val.p x y))
     ((Presheaf.isSheaf_of_iso_iff (isomPresheafIsoMorPresheaf _ 𝒴.isFiberedInGroupoids x y)).2
       (hmor T x y)) f hflat hlfp hsurj F₀ hF₀
     (i₀ ≪≫ Functor.isoWhiskerRight
@@ -143,3 +145,4 @@ theorem isAlgebraicSpaceIsomPresheaf_of_locally_essImage
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

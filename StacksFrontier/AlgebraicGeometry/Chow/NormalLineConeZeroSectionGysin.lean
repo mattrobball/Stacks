@@ -444,7 +444,7 @@ theorem normalConeResidualZeroScheme_eq_gysinTripleDivisor :
 `o(Y) = D0` of the canonical section of the zero section and the identification of Stacks 0B6Y. -/
 def normalConeToZeroSectionPullback :
     Stacks.Conormal.normalCone iZY ⟶
-      pullback (gysinTripleInclusion (Stacks.Divisors.divisorSheaf (normalConeZeroSectionIdeal iY))
+      Limits.pullback (gysinTripleInclusion (Stacks.Divisors.divisorSheaf (normalConeZeroSectionIdeal iY))
         (Stacks.Divisors.divisorSheafGlobalSection (normalConeZeroSectionIdeal iY)))
         (normalConeChangeOfCentreMap iZ iY h) :=
   normalConeToNormalConeResidualZeroScheme iY iZ h iZY hZY ≫
@@ -566,7 +566,7 @@ of `Z` in `X`. -/
 theorem ker_eq_comap_ker_of_comp_eq {X Y Z : Scheme.{u}} (iY : Y ⟶ X) [IsClosedImmersion iY]
     (iZ : Z ⟶ X) [IsClosedImmersion iZ] (iZY : Z ⟶ Y) (hZY : iZY ≫ iY = iZ) :
     iZY.ker = iZ.ker.comap iY :=
-  ker_eq_comap_ker_of_isPullback (isPullback_id_of_comp_eq iZY iY iZ hZY)
+  AlgebraicGeometry.ker_eq_comap_ker_of_isPullback (isPullback_id_of_comp_eq iZY iY iZ hZY)
 
 end Source
 

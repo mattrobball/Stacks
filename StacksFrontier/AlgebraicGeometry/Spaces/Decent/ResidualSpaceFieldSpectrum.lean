@@ -68,15 +68,17 @@ only composes an isomorphism with the monomorphism `f`.
 * [Stacks Project, Tag 06R0](https://stacks.math.columbia.edu/tag/06R0)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 variable {X Z : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
 
 /-- A field-valued point of `Z` whose presenting morphism is an isomorphism exhibits `Z` as the
@@ -85,7 +87,7 @@ field. -/
 theorem exists_iso_yoneda_of_isIso_fieldMorphism (q : FieldValuedPoint B S hS Z)
     (hq : IsIso (fieldMorphism B S hS Z q)) :
     ∃ (T : BigFppfOver B S hS) (k : Type u) (_ : Field k),
-      (BigFppfOver.toScheme B S hS).obj T = Spec (.of k) ∧ Nonempty (yoneda.obj T ≅ Z) :=
+      (BigFppfOver.toScheme B S hS).obj T = AlgebraicGeometry.Spec (.of k) ∧ Nonempty (yoneda.obj T ≅ Z) :=
   ⟨q.siteObject B S hS Z, q.carrier, q.field, rfl, ⟨asIso (fieldMorphism B S hS Z q)⟩⟩
 
 /-- **Stacks 0H1R**, the equivalence at a point. Let `X` be an algebraic space over `S`, let `x`
@@ -170,3 +172,4 @@ theorem exists_isIso_fieldMorphism_of_isDecentSpace (hX : IsAlgebraicSpace B S h
 end AlgebraicGeometry.Space
 
 end
+end Stacks

@@ -62,10 +62,11 @@ syntactically so, and a motive mentioning one of them is rejected at `implicit` 
 * [Stacks Project, Tag 03DS](https://stacks.math.columbia.edu/tag/03DS)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory Opposite TopologicalSpace
-open scoped AlgebraicGeometry
+open _root_.CategoryTheory Opposite TopologicalSpace
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
@@ -76,27 +77,27 @@ global function of `X` to `V` and then transporting along
 `AlgebraicGeometry.Scheme.Opens.topIso` is the action of the open immersion of `V` on global
 functions.  So the ring map along which restriction along the open immersion is semilinear is
 the one along which `AlgebraicGeometry.Scheme.Opens.topIso` extends scalars. -/
-public theorem ι_appTop_eq_topIso_inv {X : Scheme.{u}} (V : X.Opens) :
+public theorem ι_appTop_eq_topIso_inv {X : AlgebraicGeometry.Scheme.{u}} (V : X.Opens) :
     V.ι.appTop =
-      X.presheaf.map (homOfLE (le_top (a := V))).op ≫ (Scheme.Opens.topIso V).inv := by
-  simp only [Scheme.Opens.ι_appTop, Scheme.Opens.topIso_inv]
+      X.presheaf.map (homOfLE (le_top (a := V))).op ≫ (AlgebraicGeometry.Scheme.Opens.topIso V).inv := by
+  simp only [AlgebraicGeometry.Scheme.Opens.ι_appTop, AlgebraicGeometry.Scheme.Opens.topIso_inv]
   exact (congrArg X.presheaf.map (Subsingleton.elim _ _)).trans (X.presheaf.map_comp _ _)
 
 /-- **Pushforward of presheaves of modules along a morphism of schemes is a right adjoint**, at
 the spelling `CategoryTheory.PresheafOfModules.pullback` asks for.  Mathlib proves this for an
 arbitrary morphism of presheaves of rings over small sites, but instance search does not unfold
 `CategoryTheory.Functor.sheafPushforwardContinuous` to recognise the shape. -/
-public instance isRightAdjoint_presheafPushforward_ringCatSheafHom {X Y : Scheme.{u}}
+public instance isRightAdjoint_presheafPushforward_ringCatSheafHom {X Y : AlgebraicGeometry.Scheme.{u}}
     (f : Y ⟶ X) : (PresheafOfModules.pushforward.{u} f.toRingCatSheafHom.hom).IsRightAdjoint :=
   PresheafOfModules.instIsRightAdjointPushforward _
 
 /-- **Pushforward of sheaves of modules along a morphism of schemes is a right adjoint**, at the
 spelling `CategoryTheory.SheafOfModules.pullbackIso` asks for. -/
-public instance isRightAdjoint_sheafPushforward_ringCatSheafHom {X Y : Scheme.{u}} (f : Y ⟶ X) :
+public instance isRightAdjoint_sheafPushforward_ringCatSheafHom {X Y : AlgebraicGeometry.Scheme.{u}} (f : Y ⟶ X) :
     (SheafOfModules.pushforward.{u} f.toRingCatSheafHom).IsRightAdjoint :=
-  (Scheme.Modules.pullbackPushforwardAdjunction f).isRightAdjoint
+  (AlgebraicGeometry.Scheme.Modules.pullbackPushforwardAdjunction f).isRightAdjoint
 
-variable {X Y : Scheme.{u}} (f : Y ⟶ X) (F : X.Modules)
+variable {X Y : AlgebraicGeometry.Scheme.{u}} (f : Y ⟶ X) (F : X.Modules)
 
 /-- The pullback of `F`, as a presheaf of modules, along the structure-sheaf comparison of a
 morphism of schemes.  Its sheafification is `f^*F`, by
@@ -110,7 +111,7 @@ sheafification. -/
 public noncomputable def zariskiPullbackSheafifyIso :
     (PresheafOfModules.sheafification.{u} (𝟙 Y.ringCatSheaf.obj)).obj
         (zariskiPullbackPresheaf f F) ≅
-      (Scheme.Modules.pullback f).obj F :=
+      (AlgebraicGeometry.Scheme.Modules.pullback f).obj F :=
   ((SheafOfModules.pullbackIso.{u} f.toRingCatSheafHom).app F).symm
 
 /-- **The canonical morphism from the presheaf-level pullback to `f^*F`**: the sheafification map
@@ -119,7 +120,7 @@ Zariski topology on `Y` (`AlgebraicGeometry.W_zariskiPullbackToSheaf`) and it ca
 a section of `F` under the unit of the presheaf-level adjunction to its image under the unit of
 the sheaf-level one (`AlgebraicGeometry.zariskiPullbackToSheaf_unit`). -/
 public noncomputable def zariskiPullbackToSheaf :
-    zariskiPullbackPresheaf f F ⟶ ((Scheme.Modules.pullback f).obj F).val :=
+    zariskiPullbackPresheaf f F ⟶ ((AlgebraicGeometry.Scheme.Modules.pullback f).obj F).val :=
   (PresheafOfModules.sheafificationAdjunction (𝟙 Y.ringCatSheaf.obj)).unit.app
       (zariskiPullbackPresheaf f F) ≫
     (SheafOfModules.forget Y.ringCatSheaf ⋙
@@ -186,7 +187,7 @@ public theorem zariskiPullbackToSheaf_unit :
         (PresheafOfModules.pushforward.{u} f.toRingCatSheafHom.hom).map
           (zariskiPullbackToSheaf f F) =
       (SheafOfModules.forget X.ringCatSheaf).map
-        ((Scheme.Modules.pullbackPushforwardAdjunction f).unit.app F) := by
+        ((AlgebraicGeometry.Scheme.Modules.pullbackPushforwardAdjunction f).unit.app F) := by
   have h := Adjunction.unit_leftAdjointUniq_hom_app
     (SheafOfModules.pullbackPushforwardAdjunction.{u} f.toRingCatSheafHom)
     (SheafOfModules.PullbackConstruction.adjunction.{u} f.toRingCatSheafHom) F
@@ -266,9 +267,9 @@ public theorem zariskiPullbackToSheaf_unit_app (U : X.Opens) (m : F.val.obj (op 
     (zariskiPullbackToSheaf f F).app (op (f ⁻¹ᵁ U))
         (((PresheafOfModules.pullbackPushforwardAdjunction.{u}
           f.toRingCatSheafHom.hom).unit.app F.val).app (op U) m) =
-      ((Scheme.Modules.pullbackPushforwardAdjunction f).unit.app F).val.app (op U) m := by
+      ((AlgebraicGeometry.Scheme.Modules.pullbackPushforwardAdjunction f).unit.app F).val.app (op U) m := by
   have h2 := congrArg (fun k : F.val ⟶ (PresheafOfModules.pushforward.{u}
-      f.toRingCatSheafHom.hom).obj (((Scheme.Modules.pullback f).obj F).val) =>
+      f.toRingCatSheafHom.hom).obj (((AlgebraicGeometry.Scheme.Modules.pullback f).obj F).val) =>
     PresheafOfModules.Hom.app k (op U)) (zariskiPullbackToSheaf_unit f F)
   rw [PresheafOfModules.comp_app] at h2
   exact ConcreteCategory.congr_hom h2 m
@@ -284,7 +285,7 @@ public theorem zariskiPullbackToSheaf_generator (U : X.Opens) (V : Y.Opens) (h :
       pullbackSectionHom f F U V h m := by
   refine Eq.trans
     (PresheafOfModules.naturality_apply (zariskiPullbackToSheaf f F) (homOfLE h).op _) ?_
-  exact congrArg (fun z => ((Scheme.Modules.pullback f).obj F).val.map (homOfLE h).op z)
+  exact congrArg (fun z => ((AlgebraicGeometry.Scheme.Modules.pullback f).obj F).val.map (homOfLE h).op z)
     (zariskiPullbackToSheaf_unit_app f F U m)
 
 /-- **The span of the pulled-back sections grows as the open of `X` shrinks.**  For `U' ≤ U` and
@@ -330,3 +331,4 @@ public theorem exists_eq_map_of_zariskiPullbackToSheaf_app_eq (V : Y.Opens)
 end AlgebraicGeometry
 
 end
+end Stacks

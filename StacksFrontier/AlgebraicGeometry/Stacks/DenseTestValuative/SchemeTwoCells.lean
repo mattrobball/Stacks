@@ -31,24 +31,26 @@ The subsingleton statement is what lets the compatibility condition of a dotted 
 object of the site: both sides are 2-morphisms into a represented category fibred in groupoids.
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Bicategory
+open _root_.CategoryTheory _root_.CategoryTheory.Bicategory
 
 universe u
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **Two-cells into a represented category fibred in groupoids are unique.** Every component of
 a 2-morphism into the category fibred in groupoids represented by `V` is an arrow of the slice
 over `V` lying over an identity of the base, and such an arrow is determined by its endpoints. -/
 theorem subsingleton_hom₂_schemeFibredCategory
-    {𝒞 : CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS)}
+    {𝒞 : CategoryTheory.CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS)}
     {V : BigFppfOver B S hS} (F G : 𝒞 ⟶ schemeFibredCategory B S hS V) :
     Subsingleton (F ⟶ G) := by
-  refine ⟨fun η θ => CatFiberedInGroupoids.hom₂_ext_app fun A => ?_⟩
+  refine ⟨fun η θ => CategoryTheory.CatFiberedInGroupoids.hom₂_ext_app fun A => ?_⟩
   have _ : (Over.forget V).IsHomLift (𝟙 (𝒞.val.p.obj A)) (η.hom.toNatTrans.app A) :=
     η.hom.isHomLift' A
   have _ : (Over.forget V).IsHomLift (𝟙 (𝒞.val.p.obj A)) (θ.hom.toNatTrans.app A) :=
@@ -83,7 +85,7 @@ theorem schemeMapOfFunctor_eq_of_hom_toFunctor_eq {U V : BigFppfOver B S hS} (r 
     (j : schemeFibredCategory B S hS U ⟶ schemeFibredCategory B S hS V)
     (hj : j.hom.toFunctor = Over.map r) : schemeMapOfFunctor B S hS j.hom = r := by
   have : j = schemeFibredCategoryMap B S hS r :=
-    Bicategory.InducedBicategory.hom_ext (BasedCategory.BasedFunctor.ext' hj)
+    Bicategory.InducedBicategory.hom_ext (CategoryTheory.BasedCategory.BasedFunctor.ext' hj)
   subst this
   exact schemeMapOfFunctor_schemeFibredCategoryMap B S hS r
 
@@ -106,3 +108,4 @@ theorem schemeMapOfFunctor_comp {Q W U : BigFppfOver B S hS}
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

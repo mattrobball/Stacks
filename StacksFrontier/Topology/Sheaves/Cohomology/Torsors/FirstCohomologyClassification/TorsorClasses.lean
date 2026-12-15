@@ -106,7 +106,7 @@ def torsorSetoid (X : TopCat.{u}) (H : TopCat.Sheaf AddCommGrpCat.{v} X) :
 
 /-- Isomorphism classes of torsors under `H`. -/
 abbrev TorsorClass (X : TopCat.{u}) (H : TopCat.Sheaf AddCommGrpCat.{v} X) :=
-  Quotient (torsorSetoid X H)
+  _root_.Quotient (torsorSetoid X H)
 
 /-- The action of a sum, written through `Multiplicative`.  The multiplication on
 `underlyingPresheafOfGroups X H` is the addition of `H`, but the identification is behind a

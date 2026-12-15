@@ -69,7 +69,7 @@ pushforward on Chow groups taken along the descent `Stacks.Chow.properPushforwar
 the descent of Stacks 02S2 is the theorem Stacks.Chow.properPushforwardDescends"]
 theorem bivariantProperPushforwardCap_proper_naturality_unconditional {T T' : Scheme.{u}}
     (t : T ⟶ Z) [LocallyOfFiniteType t] (h : T' ⟶ T) [IsProper h]
-    (h' : pullback g (h ≫ t) ⟶ pullback g t)
+    (h' : Limits.pullback g (h ≫ t) ⟶ Limits.pullback g t)
     (sq : IsPullback (pullback.snd g (h ≫ t)) h' h (pullback.snd g t))
     (hfst : h' ≫ pullback.fst g t = pullback.fst g (h ≫ t)) (k : ℤ)
     (α : chowGroup C ((h ≫ t) ≫ sZ) k) :
@@ -95,7 +95,7 @@ Stacks.Chow.properPushforwardDescends"]
 theorem bivariantProperPushforwardCap_flat_naturality_unconditional {T T' : Scheme.{u}}
     (t : T ⟶ Z) [LocallyOfFiniteType t] (h : T' ⟶ T) [LocallyOfFiniteType h] [Flat h] (r : ℕ)
     (hr : AlgebraicGeometry.RelativeDimension h r)
-    (h' : pullback g (h ≫ t) ⟶ pullback g t)
+    (h' : Limits.pullback g (h ≫ t) ⟶ Limits.pullback g t)
     (sq : IsPullback (pullback.snd g (h ≫ t)) h' h (pullback.snd g t))
     (hfst : h' ≫ pullback.fst g t = pullback.fst g (h ≫ t)) (k : ℤ)
     (α : chowGroup C (t ≫ sZ) k) :
@@ -143,15 +143,15 @@ theorem bivariantProperPushforwardCap_gysin_naturality_ofInvertible {T : Scheme.
     [LocallyOfFiniteType t] (L : T.Modules)
     [AlgebraicGeometry.SheafOfModules.IsInvertible T.sheaf.obj T.ringCatSheaf.property L]
     (s : Γ(L, ⊤)) (k : ℤ)
-    (e : pullback g ((Stacks.Divisors.zeroScheme T L s).subschemeι ≫ t) ≅
-      (Stacks.Divisors.zeroScheme (pullback g t)
+    (e : Limits.pullback g ((Stacks.Divisors.zeroScheme T L s).subschemeι ≫ t) ≅
+      (Stacks.Divisors.zeroScheme (Limits.pullback g t)
         ((Scheme.Modules.pullback (pullback.snd g t)).obj L)
         (AlgebraicGeometry.pullbackGlobalSections (pullback.snd g t) L s)).subscheme)
-    (he : e.hom ≫ (Stacks.Divisors.zeroScheme (pullback g t)
+    (he : e.hom ≫ (Stacks.Divisors.zeroScheme (Limits.pullback g t)
         ((Scheme.Modules.pullback (pullback.snd g t)).obj L)
         (AlgebraicGeometry.pullbackGlobalSections (pullback.snd g t) L s)).subschemeι =
       bivariantBaseChangeMap g t (Stacks.Divisors.zeroScheme T L s).subschemeι)
-    (hbase : e.hom ≫ ((Stacks.Divisors.zeroScheme (pullback g t)
+    (hbase : e.hom ≫ ((Stacks.Divisors.zeroScheme (Limits.pullback g t)
         ((Scheme.Modules.pullback (pullback.snd g t)).obj L)
         (AlgebraicGeometry.pullbackGlobalSections (pullback.snd g t) L s)).subschemeι ≫
         pullback.fst g t ≫ sY) =
@@ -159,7 +159,7 @@ theorem bivariantProperPushforwardCap_gysin_naturality_ofInvertible {T : Scheme.
     (α : chowGroup C (t ≫ sZ) (k + 1)) :
     properChowPushforward C
         (pullback.fst g ((Stacks.Divisors.zeroScheme T L s).subschemeι ≫ t) ≫ sY)
-        ((Stacks.Divisors.zeroScheme (pullback g t)
+        ((Stacks.Divisors.zeroScheme (Limits.pullback g t)
           ((Scheme.Modules.pullback (pullback.snd g t)).obj L)
           (AlgebraicGeometry.pullbackGlobalSections (pullback.snd g t) L s)).subschemeι ≫
           pullback.fst g t ≫ sY) e.hom hbase (k - p)

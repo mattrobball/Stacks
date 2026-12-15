@@ -71,9 +71,10 @@ produces and the two agree by `rfl`; the three identification lemmas record that
 * [Stacks Project, Tag 0DF3](https://stacks.math.columbia.edu/tag/0DF3)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 open Stacks.Cohomology.DerivedPushforwardCompositionOnTopoi (isRightDerivedFunctor_comp
   derivedPushforwardCompUnit pushforwardComputesDerived pushforwardComputesDerived_of_isIso)
 open Stacks.Cohomology.DerivedPullbackPushforwardAdjunction (derivedPushforward
@@ -82,8 +83,9 @@ open Stacks.Cohomology.DerivedPullbackPushforwardAdjunction (derivedPushforward
 universe u
 
 namespace AlgebraicGeometry.BigEtaleSpaceSite
+open scoped _root_.AlgebraicGeometry
 
-variable {S : Scheme.{u}} (T : BigEtaleSpaceSite S)
+variable {S : AlgebraicGeometry.Scheme.{u}} (T : BigEtaleSpaceSite S)
 
 /-! ### The three morphisms of ringed topoi -/
 
@@ -347,3 +349,4 @@ def derivedBigSmallEtaleModulePushforwardIso (f : Y ⟶ X) :
 end AlgebraicGeometry.BigEtaleSpaceSite
 
 end
+end Stacks

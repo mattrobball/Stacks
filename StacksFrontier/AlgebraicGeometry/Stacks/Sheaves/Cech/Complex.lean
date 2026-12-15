@@ -117,11 +117,11 @@ public def tupleIso {p : X ⥤ C} {f : U ⥤ X} {n : ℕ} {a b : Tuple p f n}
 /-- In a category fibred in groupoids over `C`, an isomorphism `g v ≅ y` can be corrected by an
 isomorphism of `V` so as to become vertical over `C`. -/
 public theorem exists_vertical_comparison (p : Y ⥤ C) (g : V ⥤ Y)
-    (hp : (g ⋙ p).IsFiberedInGroupoids) {v : V} {y : Y} (β : g.obj v ≅ y) :
+    (hp : (CategoryTheory.Functor.IsFiberedInGroupoids (g ⋙ p))) {v : V} {y : Y} (β : g.obj v ≅ y) :
     ∃ (v' : V) (η : v' ≅ v), p.IsHomLift (𝟙 (p.obj y)) ((g.mapIso η ≪≫ β).hom) := by
   obtain ⟨v', _, η, hη⟩ := hp.exists_iso_lift (p.mapIso β)
   have hlift : p.IsHomLift (p.mapIso β).hom (g.mapIso η).hom :=
-    (Functor.isHomLift_comp_iff g p _ _).mp hη
+    (CategoryTheory.Functor.isHomLift_comp_iff g p _ _).mp hη
   have hinv : p.IsHomLift (p.map β.inv) (g.map η.inv) :=
     IsHomLift.inv_lift_inv p (p.mapIso β) (g.mapIso η)
   refine ⟨v', η.symm, ?_⟩
@@ -225,7 +225,7 @@ public def nerveMap (α : h ⋙ f ≅ g ⋙ e) (he : e ⋙ pX = pY)
         have key : (e ⋙ pX).IsHomLift (𝟙 ((e ⋙ pX).obj a.target)) (a.comparison i).hom := by
           rw [he]; exact a.comparison_lift i
         have h₂ : pX.IsHomLift (𝟙 (pX.obj (e.obj a.target))) (e.map (a.comparison i).hom) :=
-          (Functor.isHomLift_comp_iff e pX _ _).mp key
+          (CategoryTheory.Functor.isHomLift_comp_iff e pX _ _).mp key
         have h₁ := hα (a.source i)
         exact IsHomLift.comp_lift_id_left' pX
           (pX.obj (f.obj (h.obj (a.source i)))) (α.hom.app (a.source i))
@@ -300,7 +300,7 @@ public lemma nerveMap_full [h.Full] [e.Full] [e.Faithful] (n : ℕ) :
 are: a tuple downstairs is lifted coordinatewise, and the comparison isomorphisms are corrected
 to be vertical by `Stacks.Cech.exists_vertical_comparison`. -/
 public lemma nerveMap_essSurj [h.EssSurj] [e.IsEquivalence]
-    (hpV : (g ⋙ pY).IsFiberedInGroupoids) (n : ℕ) :
+    (hpV : (CategoryTheory.Functor.IsFiberedInGroupoids (g ⋙ pY))) (n : ℕ) :
     (nerveMap pX pY f g h e α he hα n).EssSurj where
   mem_essImage a := by
     let y := e.objPreimage a.target
@@ -346,7 +346,7 @@ public theorem complexPullbackMap_π (n : ℕ) (a : Tuple pY g n) :
 morphism of Čech complexes of part (1) is an isomorphism. -/
 @[stacks 06X5 "part (2)"]
 public theorem isIso_complexPullbackMap [h.IsEquivalence] [e.IsEquivalence]
-    (hpV : (g ⋙ pY).IsFiberedInGroupoids) :
+    (hpV : (CategoryTheory.Functor.IsFiberedInGroupoids (g ⋙ pY))) :
     IsIso (complexPullbackMap pX pY f g h e α he hα F) := by
   have (n : ℕ) : (nerveMap pX pY f g h e α he hα n).IsEquivalence :=
     { faithful := nerveMap_faithful pX pY f g h e α he hα n
@@ -365,7 +365,7 @@ complexes. -/
 @[stacks 06X5 "part (3)"]
 public theorem nonempty_complexIso_of_natIso [Preadditive A] (p : X ⥤ C) (f f' : U ⥤ X)
     (α : f ≅ f') (hα : ∀ u : U, p.IsHomLift (𝟙 (p.obj (f.obj u))) (α.hom.app u))
-    (hpU' : (f' ⋙ p).IsFiberedInGroupoids) (F : Xᵒᵖ ⥤ A)
+    (hpU' : (CategoryTheory.Functor.IsFiberedInGroupoids (f' ⋙ p))) (F : Xᵒᵖ ⥤ A)
     [∀ n : ℕ, HasLimitsOfShape (Tuple p f n)ᵒᵖ A]
     [∀ n : ℕ, HasLimitsOfShape (Tuple p f' n)ᵒᵖ A] :
     Nonempty (complex p f F ≅ complex p f' F) := by

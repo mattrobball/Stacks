@@ -142,7 +142,7 @@ variable {B : Type u} [CommRing B]
 `g` of `R^q j_* F` over `U`, the section of `R^q j'_* F` over `U ×_Y Y'`: the image of `g` under
 the unit of the inverse-image/direct-image adjunction along `π`, followed by the base change map
 `π⁻¹ R^q j_* F ⟶ R^q j'_* F`. -/
-def Refinement.baseChangeSection {M' M : ProperModel B} (φ : Refinement M' M)
+def _root_.Stacks.AlgebraicGeometry.Scheme.ZariskiRiemann.ProperModel.Refinement.baseChangeSection {M' M : Stacks.AlgebraicGeometry.Scheme.ZariskiRiemann.ProperModel B} (φ : Stacks.AlgebraicGeometry.Scheme.ZariskiRiemann.ProperModel.Refinement M' M)
     (F : Sheaf (Spec (.of (FractionRing B))).smallEtaleTopology AddCommGrpCat.{u + 1}) (q : ℕ)
     (U : M.Y.Etale)
     (g : (((etaleAbelianDirectImage.{u, 0} M.j).rightDerived q).obj F).obj.obj (op U)) :
@@ -158,7 +158,7 @@ def Refinement.baseChangeSection {M' M : ProperModel B} (φ : Refinement M' M)
 /-- **The transition map on germs.** The transition map of stalks along a refinement `π` at a
 geometric point `s` of `Y'` sends the germ of `g` at a lift `ℓ` of `s ≫ π` to `U` to the germ of
 the pulled-back section at the corresponding lift of `s` to `U ×_Y Y'`. -/
-theorem Refinement.stalkTransition_toPresheafFiber {M' M : ProperModel B} (φ : Refinement M' M)
+theorem _root_.Stacks.AlgebraicGeometry.Scheme.ZariskiRiemann.ProperModel.Refinement.stalkTransition_toPresheafFiber {M' M : Stacks.AlgebraicGeometry.Scheme.ZariskiRiemann.ProperModel B} (φ : Stacks.AlgebraicGeometry.Scheme.ZariskiRiemann.ProperModel.Refinement M' M)
     (F : Sheaf (Spec (.of (FractionRing B))).smallEtaleTopology AddCommGrpCat.{u + 1}) (q : ℕ)
     (U : M.Y.Etale)
     (g : (((etaleAbelianDirectImage.{u, 0} M.j).rightDerived q).obj F).obj.obj (op U))
@@ -175,7 +175,7 @@ theorem Refinement.stalkTransition_toPresheafFiber {M' M : ProperModel B} (φ : 
   smallEtaleStalkPullbackAbIso_inv_map_toPresheafFiber φ.π s _ _ U ℓ g
 
 /-- **Death of a germ is vanishing of the germ of the pulled-back section.** -/
-theorem Refinement.deadAt_iff_toPresheafFiber {M' M : ProperModel B} (φ : Refinement M' M)
+theorem _root_.Stacks.AlgebraicGeometry.Scheme.ZariskiRiemann.ProperModel.Refinement.deadAt_iff_toPresheafFiber {M' M : Stacks.AlgebraicGeometry.Scheme.ZariskiRiemann.ProperModel B} (φ : Stacks.AlgebraicGeometry.Scheme.ZariskiRiemann.ProperModel.Refinement M' M)
     (F : Sheaf (Spec (.of (FractionRing B))).smallEtaleTopology AddCommGrpCat.{u + 1}) (q : ℕ)
     (U : M.Y.Etale)
     (g : (((etaleAbelianDirectImage.{u, 0} M.j).rightDerived q).obj F).obj.obj (op U))
@@ -188,17 +188,17 @@ theorem Refinement.deadAt_iff_toPresheafFiber {M' M : ProperModel B} (φ : Refin
         (((etaleAbelianDirectImage.{u, 0} M'.j).rightDerived q).obj
           ((etaleAbelianInverseImage.{u, 0} (𝟙 _)).obj F)).obj
         (φ.baseChangeSection F q U g) = 0 := by
-  rw [Refinement.DeadAt, eqToHom_refl, Category.id_comp, stalkTransition_toPresheafFiber]
+  rw [Stacks.AlgebraicGeometry.Scheme.ZariskiRiemann.ProperModel.Refinement.DeadAt, eqToHom_refl, Category.id_comp, Stacks.AlgebraicGeometry.Scheme.ZariskiRiemann.ProperModel.Refinement.stalkTransition_toPresheafFiber]
   exact Iff.rfl
 
 /-- The point of `U ×_Y Y'` of a geometric point `s` of `Y'` and a lift `ℓ` of `s ≫ π` to `U` is
 the image of the closed point under the corresponding lift of `s` to `U ×_Y Y'`. -/
-theorem Refinement.germPoint_eq {M' M : ProperModel B} (φ : Refinement M' M) (U : M.Y.Etale)
+theorem _root_.Stacks.AlgebraicGeometry.Scheme.ZariskiRiemann.ProperModel.Refinement.germPoint_eq {M' M : Stacks.AlgebraicGeometry.Scheme.ZariskiRiemann.ProperModel B} (φ : Stacks.AlgebraicGeometry.Scheme.ZariskiRiemann.ProperModel.Refinement M' M) (U : M.Y.Etale)
     {Ω : Type u} [Field Ω] [IsSepClosed Ω] (s : Spec (.of Ω) ⟶ M'.Y)
     (ℓ : (Scheme.pointSmallEtale (s ≫ φ.π)).fiber.obj U) :
     φ.germPoint U s rfl ℓ =
       ((pointSmallEtaleComapFiberIso φ.π s).hom.app U ℓ).left (default : Spec (.of Ω)) := by
-  have h : pullback.lift (etaleLiftHom ℓ) s (etaleLiftHom_comp ℓ) =
+  have h : pullback.lift (Stacks.AlgebraicGeometry.Scheme.ZariskiRiemann.etaleLiftHom ℓ) s (Stacks.AlgebraicGeometry.Scheme.ZariskiRiemann.etaleLiftHom_comp ℓ) =
       ((pointSmallEtaleComapFiberIso φ.π s).hom.app U ℓ).left := by
     apply pullback.hom_ext
     · rw [pullback.lift_fst]
@@ -207,7 +207,7 @@ theorem Refinement.germPoint_eq {M' M : ProperModel B} (φ : Refinement M' M) (U
       exact (pullback.lift_fst _ _ _).symm
     · rw [pullback.lift_snd]
       exact (Over.w ((pointSmallEtaleComapFiberIso φ.π s).hom.app U ℓ)).symm
-  rw [Refinement.germPoint, h]
+  rw [Stacks.AlgebraicGeometry.Scheme.ZariskiRiemann.ProperModel.Refinement.germPoint, h]
   rfl
 
 end ProperModel
@@ -217,16 +217,16 @@ pulled-back section on `U ×_Y Y'`). If the germ of `g` dies at a geometric poin
 `(s, ℓ)` of `U ×_Y Y'`, the point of `U ×_Y Y'` it defines lies in the dead set: the germ of the
 pulled-back section vanishes on an étale neighbourhood, whose image is an open neighbourhood all
 of whose geometric points lift to it. -/
-theorem germDeathSpreads : GermDeathSpreads.{u} := by
+theorem _root_.Stacks.AlgebraicGeometry.Scheme.ZariskiRiemann.germDeathSpreads : Stacks.AlgebraicGeometry.Scheme.ZariskiRiemann.GermDeathSpreads.{u} := by
   intro B _ _ M' M φ F q U g Ω _ _ s t ht ℓ hd
   subst ht
-  rw [ProperModel.Refinement.deadAt_iff_toPresheafFiber] at hd
+  rw [Stacks.AlgebraicGeometry.Scheme.ZariskiRiemann.ProperModel.Refinement.deadAt_iff_toPresheafFiber] at hd
   obtain ⟨O, hO, hmem, hall⟩ := exists_isOpen_forall_toPresheafFiber_eq_zero _ _ _ s _ hd
-  refine ⟨O, hO, by rwa [ProperModel.Refinement.germPoint_eq], ?_⟩
+  refine ⟨O, hO, by rwa [Stacks.AlgebraicGeometry.Scheme.ZariskiRiemann.ProperModel.Refinement.germPoint_eq], ?_⟩
   intro Ω' _ _ s' t' ht' ℓ' hmem'
   subst ht'
-  rw [ProperModel.Refinement.germPoint_eq] at hmem'
-  rw [ProperModel.Refinement.deadAt_iff_toPresheafFiber]
+  rw [Stacks.AlgebraicGeometry.Scheme.ZariskiRiemann.ProperModel.Refinement.germPoint_eq] at hmem'
+  rw [Stacks.AlgebraicGeometry.Scheme.ZariskiRiemann.ProperModel.Refinement.deadAt_iff_toPresheafFiber]
   exact hall Ω' s' _ hmem'
 
 end AlgebraicGeometry.Scheme.ZariskiRiemann

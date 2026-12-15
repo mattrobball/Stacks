@@ -42,13 +42,15 @@ The chart's coordinate ring is its ring of sections, so the ring map is a map ou
 * [Stacks Project, Tag 0F8S](https://stacks.math.columbia.edu/tag/0F8S)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory StrictlyPerfect
+open _root_.CategoryTheory StrictlyPerfect
 
 universe u d
 
 namespace AlgebraicGeometry.ComplexAndDivisorSituation.AffineChart
+open scoped _root_.AlgebraicGeometry
 
 variable {S : ComplexAndDivisorSituation.{u, d}}
 
@@ -75,3 +77,4 @@ public theorem isPrincipal_determinantalIdeal_baseChange (C : AffineChart S) {B 
 end AlgebraicGeometry.ComplexAndDivisorSituation.AffineChart
 
 end
+end Stacks

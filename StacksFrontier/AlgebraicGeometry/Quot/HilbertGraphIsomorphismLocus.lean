@@ -37,23 +37,25 @@ ambient space `Z ×_Q X` over `T`, the locus in `T` over which the projection
 * [Stacks Project, Tag 03KC](https://stacks.math.columbia.edu/tag/03KC)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
 /-- Pullbacks of presheaves on the big fppf site over `S`, given directly: instance search
 for them times out under Lean v4.35.0. -/
 local instance (priority := high) hasPullbacks_presheaf_hilbertGraphIsomorphismLocus
-    {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S} :
+    {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S} :
     HasPullbacks ((BigFppfOver B S hS)ᵒᵖ ⥤ Type u) :=
   Limits.functorCategoryHasLimitsOfShape
 
 local instance (priority := high) hasPullback_presheaf_hilbertGraphIsomorphismLocus
-    {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+    {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
     {X Y Z : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (f : X ⟶ Z) (g : Y ⟶ Z) :
     HasLimit (cospan f g) :=
   (hasPullbacks_presheaf_hilbertGraphIsomorphismLocus (B := B) (S := S) (hS := hS)).has_limit _
@@ -62,7 +64,7 @@ local instance (priority := high) hasPullback_presheaf_hilbertGraphIsomorphismLo
 
 section BaseChangeTriangle
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {X Y Z X' Y' Z' : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
 
 /-- **A morphism which fits into base-change squares of a triangle over the base is an
@@ -93,7 +95,7 @@ end BaseChangeTriangle
 
 section GraphProjectionBaseChange
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
     {Z X Q : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (z : Z ⟶ Q) (x : X ⟶ Q)
 
 /-- **The canonical retraction of the ambient space of the graph construction commutes with base
@@ -103,30 +105,30 @@ comparison map of the two base changes of `Z`. -/
 theorem graphRetraction_comp_mapFst_of_comparison {W W' : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
     (a : W ⟶ Q)
     (g : W' ⟶ W)
-    (k : pullback (pullback.fst z x ≫ z) (g ≫ a) ⟶ pullback (pullback.fst z x ≫ z) a)
+    (k : Limits.pullback (pullback.fst z x ≫ z) (g ≫ a) ⟶ Limits.pullback (pullback.fst z x ≫ z) a)
     (hk₁ : k ≫ pullback.fst (pullback.fst z x ≫ z) a =
       pullback.fst (pullback.fst z x ≫ z) (g ≫ a))
     (hk₂ : k ≫ pullback.snd (pullback.fst z x ≫ z) a =
       pullback.snd (pullback.fst z x ≫ z) (g ≫ a) ≫ g) :
-    graphRetraction z x (g ≫ a) ≫ pullback.mapFst g a z = k ≫ graphRetraction z x a := by
+    graphRetraction z x (g ≫ a) ≫ CategoryTheory.Limits.pullback.mapFst g a z = k ≫ graphRetraction z x a := by
   refine pullback.hom_ext ?_ ?_
-  · simp only [Category.assoc, pullback.mapFst_fst, graphRetraction_fst_assoc,
+  · simp only [Category.assoc, CategoryTheory.Limits.pullback.mapFst_fst, graphRetraction_fst_assoc,
       graphRetraction_fst]
     exact hk₂.symm
-  · simp only [Category.assoc, pullback.mapFst_snd, graphRetraction_snd]
+  · simp only [Category.assoc, CategoryTheory.Limits.pullback.mapFst_snd, graphRetraction_snd]
     rw [← Category.assoc, hk₁]
 
 /-- **The projection of the inverse image of a subfunctor of `(Z ×_Q X)_W` is the base change of
 the projection of that subfunctor.** -/
 theorem graphProjection_comp_mapFst {W W' : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (a : W ⟶ Q)
     (g : W' ⟶ W)
-    (k : pullback (pullback.fst z x ≫ z) (g ≫ a) ⟶ pullback (pullback.fst z x ≫ z) a)
+    (k : Limits.pullback (pullback.fst z x ≫ z) (g ≫ a) ⟶ Limits.pullback (pullback.fst z x ≫ z) a)
     (hk₁ : k ≫ pullback.fst (pullback.fst z x ≫ z) a =
       pullback.fst (pullback.fst z x ≫ z) (g ≫ a))
     (hk₂ : k ≫ pullback.snd (pullback.fst z x ≫ z) a =
       pullback.snd (pullback.fst z x ≫ z) (g ≫ a) ≫ g)
-    (V : Subfunctor (pullback (pullback.fst z x ≫ z) a)) :
-    graphProjection z x (g ≫ a) (V.preimage k) ≫ pullback.mapFst g a z =
+    (V : Subfunctor (Limits.pullback (pullback.fst z x ≫ z) a)) :
+    graphProjection z x (g ≫ a) (V.preimage k) ≫ CategoryTheory.Limits.pullback.mapFst g a z =
       V.fromPreimage k ≫ graphProjection z x a V := by
   rw [graphProjection, graphProjection, Category.assoc,
     graphRetraction_comp_mapFst_of_comparison z x a g k hk₁ hk₂, Subfunctor.fromPreimage_ι_assoc]
@@ -137,7 +139,7 @@ end GraphProjectionBaseChange
 
 section IsomorphismLocus
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **The isomorphism locus of the graph construction is open.** For two morphisms of algebraic
 spaces to a common base which are both of finite presentation, flat and proper, the locus in a
@@ -181,13 +183,13 @@ theorem hasIsomorphismLocus : HasIsomorphismLocus B S hS := by
     (graphProjection_comp_fst z x (fam.baseChange h).toBase (fam.baseChange h).family.Z)
     (fam.family.Z.fromPreimage (schemeBaseChangeMap (graphAmbientMap B S hS z x hZ hX hQ)
       (HilbertFamilyOver.restrict h fam.toBase)))
-    (pullback.mapFst (yoneda.map h) fam.toBase z)
-    ((Subfunctor.isPullback_preimage (schemeBaseChangeMap
+    (CategoryTheory.Limits.pullback.mapFst (yoneda.map h) fam.toBase z)
+    ((CategoryTheory.Subfunctor.isPullback_preimage (schemeBaseChangeMap
         (graphAmbientMap B S hS z x hZ hX hQ) (HilbertFamilyOver.restrict h fam.toBase))
         fam.family.Z).paste_vert
       (isPullback_schemeBaseChangeMap (graphAmbientMap B S hS z x hZ hX hQ)
         (HilbertFamilyOver.restrict h fam.toBase)))
-    (pullback.isPullback_mapFst (yoneda.map h) fam.toBase z).flip
+    (CategoryTheory.Limits.pullback.isPullback_mapFst (yoneda.map h) fam.toBase z).flip
     (graphProjection_comp_mapFst z x fam.toBase (yoneda.map h) _
       (schemeBaseChangeMap_fst (graphAmbientMap B S hS z x hZ hX hQ)
         (HilbertFamilyOver.restrict h fam.toBase))
@@ -200,3 +202,4 @@ end IsomorphismLocus
 end AlgebraicGeometry.Space
 
 end
+end Stacks

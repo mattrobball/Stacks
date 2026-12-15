@@ -18,6 +18,7 @@ public import StacksFrontier.RingTheory.Regular.Quasiregular
 public import StacksFrontier.RingTheory.Sequence.QuasiRegular.Basic
 import StacksCore.Tactic.EgaSgaAttribute
 
+namespace Stacks
 @[expose] public section
 
 /-!
@@ -80,7 +81,7 @@ namespace Koszul
 
 section FaithfullyFlatDescent
 
-open CategoryTheory.Limits
+open _root_.CategoryTheory.Limits
 open scoped TensorProduct
 
 private lemma isZero_of_faithfullyFlat_baseChange
@@ -98,7 +99,7 @@ private lemma fg_of_isQuasiRegularIdeal_map
   exact Ideal.FG.of_FG_map_of_faithfullyFlat (S := B)
     (Quasiregular.isQuasiregularIdeal_fg hI)
 
-open RingTheory.Sequence
+open _root_.RingTheory.Sequence
 
 private lemma cotangent_finite_projective_descends
     {A B : Type*} [CommRing A] [CommRing B] [Algebra A B]
@@ -408,7 +409,7 @@ private lemma isQuasiregularSeq_of_faithfullyFlat
 
 private lemma isQuasiregularSeq_iff_isQuasiRegular
     {R : Type*} [CommRing R] {r : ℕ} (f : Fin r → R) :
-    Quasiregular.IsQuasiregularSeq f ↔ IsQuasiRegular R (List.ofFn f) := by
+    Quasiregular.IsQuasiregularSeq f ↔ RingTheory.Sequence.IsQuasiRegular R (List.ofFn f) := by
   rw [Quasiregular.IsQuasiregularSeq, isMQuasiregularSeq_iff_bijective_canonicalMap]
   let P := fun s : Σ n, Fin n → R =>
     Function.Bijective (quasiRegularCanonicalMap (M := R) s.2)
@@ -869,7 +870,7 @@ section UpperTriangular
 
 universe u v
 
-open Matrix CategoryTheory
+open _root_.Matrix _root_.CategoryTheory
 open scoped ExteriorAlgebra TensorProduct
 
 private theorem faithfullyFlat_of_retraction {R S : Type*} [CommRing R] [CommRing S]
@@ -1510,3 +1511,4 @@ end UpperTriangular
 end Koszul
 
 end
+end Stacks

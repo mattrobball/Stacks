@@ -65,13 +65,15 @@ case. The cohomology is `AlgebraicGeometry.cohomologyOverField`, the dimension
 * [Stacks Project, Tag 06LH](https://stacks.math.columbia.edu/tag/06LH)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits TopologicalSpace
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.TopologicalSpace
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 variable (k : Type u) [Field k]
 
@@ -89,38 +91,38 @@ theorem topologicalKrullDim_le_of_isClosed_ne_univ {T : Type*} [TopologicalSpace
 separated and of finite type over `k` with `dim Z ≤ n + 1`, and assume the top-degree finiteness
 in dimension `≤ n`. Then `H^{n+1}(Z, 𝒥)` is finite-dimensional for every quasi-coherent ideal
 `𝒥 ⊆ 𝒪_Z`. -/
-theorem finiteDimensional_cohomologyOverField_ideal_of_isIntegral {Z : Scheme.{u}}
-    (g : Z ⟶ Spec (.of k)) [QuasiCompact g] [LocallyOfFiniteType g] [IsSeparated g]
-    [IsIntegral Z] (n : ℕ) (hdim : topologicalKrullDim Z ≤ ((n + 1 : ℕ) : WithBot ℕ∞))
-    (IH : ∀ {W : Scheme.{u}} (h : W ⟶ Spec (.of k)), QuasiCompact h → LocallyOfFiniteType h →
-      IsSeparated h → topologicalKrullDim W ≤ (n : WithBot ℕ∞) →
-      ∀ G : W.Modules, G.IsCoherent → FiniteDimensional k (cohomologyOverField k h G n))
+theorem finiteDimensional_cohomologyOverField_ideal_of_isIntegral {Z : AlgebraicGeometry.Scheme.{u}}
+    (g : Z ⟶ AlgebraicGeometry.Spec (.of k)) [AlgebraicGeometry.QuasiCompact g] [AlgebraicGeometry.LocallyOfFiniteType g] [AlgebraicGeometry.IsSeparated g]
+    [AlgebraicGeometry.IsIntegral Z] (n : ℕ) (hdim : topologicalKrullDim Z ≤ ((n + 1 : ℕ) : WithBot ℕ∞))
+    (IH : ∀ {W : AlgebraicGeometry.Scheme.{u}} (h : W ⟶ AlgebraicGeometry.Spec (.of k)), AlgebraicGeometry.QuasiCompact h → AlgebraicGeometry.LocallyOfFiniteType h →
+      AlgebraicGeometry.IsSeparated h → topologicalKrullDim W ≤ (n : WithBot ℕ∞) →
+      ∀ G : W.Modules, (Root.SheafOfModules.IsCoherent G) → FiniteDimensional k (cohomologyOverField k h G n))
     (J : (SheafOfModules.unit Z.ringCatSheaf).Submodule) [J.toSheafOfModules.IsQuasicoherent] :
     FiniteDimensional k (cohomologyOverField k g J.toSheafOfModules (n + 1)) := by
-  have : IsLocallyNoetherian Z := LocallyOfFiniteType.isLocallyNoetherian g
-  have : CompactSpace Z := QuasiCompact.compactSpace_of_compactSpace g
-  have : IsNoetherian Z := { }
-  have : IrreducibleSpace Z := irreducibleSpace_of_isIntegral Z
-  have hJ : J.toSheafOfModules.IsCoherent :=
+  have : AlgebraicGeometry.IsLocallyNoetherian Z := AlgebraicGeometry.LocallyOfFiniteType.isLocallyNoetherian g
+  have : CompactSpace Z := AlgebraicGeometry.QuasiCompact.compactSpace_of_compactSpace g
+  have : AlgebraicGeometry.IsNoetherian Z := { }
+  have : IrreducibleSpace Z := AlgebraicGeometry.irreducibleSpace_of_isIntegral Z
+  have hJ : (Root.SheafOfModules.IsCoherent J.toSheafOfModules) :=
     Stacks.AlgebraicGeometry.CoherentDevissageGlue.isCoherent_of_isQuasicoherent_submodule_unit J
-  have hdim_supp : ∀ M : Z.Modules, M.IsCoherent → genericPoint Z ∉ _root_.SheafOfModules.supp M →
-      topologicalKrullDim (_root_.SheafOfModules.supp M) ≤ (n : WithBot ℕ∞) :=
+  have hdim_supp : ∀ M : Z.Modules, (Root.SheafOfModules.IsCoherent M) → genericPoint Z ∉ SheafOfModules.supp M →
+      topologicalKrullDim (SheafOfModules.supp M) ≤ (n : WithBot ℕ∞) :=
     fun M hM hM' => topologicalKrullDim_le_of_isClosed_ne_univ
       (Stacks.AlgebraicGeometry.DevissageNoetherian.isClosed_supp_of_isCoherent _ hM)
       (fun h => hM' (h.symm ▸ Set.mem_univ _)) n hdim
-  by_cases hξ : genericPoint Z ∈ _root_.SheafOfModules.supp J.toSheafOfModules
+  by_cases hξ : genericPoint Z ∈ SheafOfModules.supp J.toSheafOfModules
   · have hmono : Mono (C := Z.Modules) J.ι :=
       inferInstanceAs (Mono (C := _root_.SheafOfModules Z.ringCatSheaf) J.ι)
-    have hQ : (cokernel (C := Z.Modules) J.ι).IsCoherent :=
-      _root_.SheafOfModules.cokernel_isCoherent J.ι
+    have hQ : (Root.SheafOfModules.IsCoherent (cokernel (C := Z.Modules) J.ι)) :=
+      SheafOfModules.cokernel_isCoherent J.ι
     have hQdim := hdim_supp _ hQ
-      (_root_.AlgebraicGeometry.notMem_supp_cokernel_genericPoint J.ι hmono hξ)
+      (notMem_supp_cokernel_genericPoint J.ι hmono hξ)
     let S := ShortComplex.cokernelSequence (C := Z.Modules) J.ι
     have hS : S.ShortExact :=
       { exact := ShortComplex.cokernelSequence_exact _
         mono_f := hmono
         epi_g := inferInstanceAs (Epi (cokernel.π J.ι)) }
-    have hQ' : S.X₃.IsCoherent := hQ
+    have hQ' : (Root.SheafOfModules.IsCoherent S.X₃) := hQ
     exact finiteDimensional_cohomologyOverField_one_of_shortExact_succ k g hS n
       (finiteDimensional_cohomologyOverField_of_topologicalKrullDim_supp_le k g S.X₃ n hQdim IH)
       (finiteDimensional_cohomologyOverField_unit_of_isIntegral k g n hdim IH)
@@ -136,13 +138,13 @@ The source states this for `d = dim X`; the hypothesis `dim X ≤ d` is weaker, 
 `dim X < d` the group vanishes by [Stacks, Tag 02UZ]. The proof is the source's induction on `d`;
 see the module documentation. -/
 theorem finiteDimensional_cohomologyOverField_of_topologicalKrullDim_le (d : ℕ) :
-    ∀ {X : Scheme.{u}} (f : X ⟶ Spec (.of k)), QuasiCompact f → LocallyOfFiniteType f →
-      IsSeparated f → topologicalKrullDim X ≤ (d : WithBot ℕ∞) →
-      ∀ F : X.Modules, F.IsCoherent → FiniteDimensional k (cohomologyOverField k f F d) := by
+    ∀ {X : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ AlgebraicGeometry.Spec (.of k)), AlgebraicGeometry.QuasiCompact f → AlgebraicGeometry.LocallyOfFiniteType f →
+      AlgebraicGeometry.IsSeparated f → topologicalKrullDim X ≤ (d : WithBot ℕ∞) →
+      ∀ F : X.Modules, (Root.SheafOfModules.IsCoherent F) → FiniteDimensional k (cohomologyOverField k f F d) := by
   induction d with
   | zero =>
     intro X f _ _ _ hdim F _
-    have : IsFinite f :=
+    have : AlgebraicGeometry.IsFinite f :=
       isFinite_of_finiteType_of_topologicalKrullDim_le_zero k f (by simpa using hdim)
     exact finiteDimensional_cohomologyOverField_of_isFinite k f F 0
   | succ n IH =>
@@ -155,3 +157,4 @@ theorem finiteDimensional_cohomologyOverField_of_topologicalKrullDim_le (d : ℕ
 end AlgebraicGeometry
 
 end
+end Stacks

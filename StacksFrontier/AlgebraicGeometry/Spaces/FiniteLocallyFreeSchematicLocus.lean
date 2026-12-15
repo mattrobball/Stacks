@@ -111,15 +111,17 @@ clause of Tag 0262.
 * [Stacks Project, Tag 07S6](https://stacks.math.columbia.edu/tag/07S6)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- Pullbacks of presheaves on `BigFppfOver B S hS`, given directly: instance search for them
 times out under Lean v4.35.0. -/
@@ -143,7 +145,7 @@ private theorem isOpenImmersion_of_isOpenSubspace_range
   have hcomp : e.hom ≫ (Subfunctor.range g).ι = g := Subfunctor.toRange_ι g
   have h := MorphismProperty.RespectsIso.precomp
     (MorphismProperty.presheaf (MorphismProperty.inverseImage
-      (@AlgebraicGeometry.IsOpenImmersion.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.IsOpenImmersion.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS))) e.hom (Subfunctor.range g).ι hg
   rwa [hcomp] at h
 
@@ -161,10 +163,10 @@ universally closed. -/
 private theorem presheaf_universallyClosed_of_presheaf_isFiniteLocallyFree
     {A A' : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} {f : A ⟶ A'}
     (hf : (MorphismProperty.inverseImage
-      (@Stacks.Morphisms.IsFiniteLocallyFree.{u} : MorphismProperty Scheme.{u})
+      (@Stacks.Morphisms.IsFiniteLocallyFree.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf f) :
     (MorphismProperty.inverseImage
-      (@AlgebraicGeometry.UniversallyClosed.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.UniversallyClosed.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf f := by
   refine ⟨hf.1, ?_⟩
   intro a b g fst snd hpb
@@ -219,7 +221,7 @@ variable (U : BigFppfOver B S hS)
 /-- A member of the standard affine cover of the underlying scheme of an object of the site is
 again small enough for the site. -/
 theorem size_affineCover_lt :
-    (((BigFppfOver.toScheme B S hS).obj U).affineCover.X i).size < B.cutoff :=
+    (AlgebraicGeometry.Scheme.size (((BigFppfOver.toScheme B S hS).obj U).affineCover.X i)) < B.cutoff :=
   Scheme.size_lt_of_isOpenImmersion
     (((BigFppfOver.toScheme B S hS).obj U).affineCover.f i) U.left.property
 
@@ -269,9 +271,9 @@ theorem toScheme_map_affineChartι :
 
 /-- The underlying scheme of an affine chart is affine. -/
 instance isAffine_affineChart :
-    IsAffine ((BigFppfOver.toScheme B S hS).obj (affineChart B S hS U i)) :=
+    AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj (affineChart B S hS U i)) :=
   inferInstanceAs
-    (IsAffine (((BigFppfOver.toScheme B S hS).obj U).affineCover.X i))
+    (AlgebraicGeometry.IsAffine (((BigFppfOver.toScheme B S hS).obj U).affineCover.X i))
 
 /-- The underlying morphism of schemes of a morphism of the big fppf site over `S`. -/
 theorem toScheme_map_eq_inclusion_map_left {T T' : BigFppfOver B S hS} (g : T ⟶ T') :
@@ -363,7 +365,7 @@ theorem exists_affineChart_pointsMap_eq {F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type
 
 /-- A property of represented morphisms of presheaves is inherited by the second projection of
 a pullback square along the first. -/
-private theorem presheaf_snd_of_isPullback (P : MorphismProperty Scheme.{u})
+private theorem presheaf_snd_of_isPullback (P : MorphismProperty AlgebraicGeometry.Scheme.{u})
     {A X' Y' T : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} {fst : T ⟶ X'} {snd : T ⟶ Y'}
     {f : X' ⟶ A} {g : Y' ⟶ A} (hpb : IsPullback fst snd f g)
     (hf : (MorphismProperty.inverseImage P (BigFppfOver.toScheme B S hS)).presheaf f) :
@@ -381,13 +383,13 @@ base change.  Tag 03H4 puts every point of `X` above `y` into it. -/
 theorem exists_isAffine_isOpenImmersion_of_mem_schematicLocus
     {X Y : AlgebraicSpaces B S hS} (f : X ⟶ Y)
     (hflf : (MorphismProperty.inverseImage
-      (@Stacks.Morphisms.IsFiniteLocallyFree.{u} : MorphismProperty Scheme.{u})
+      (@Stacks.Morphisms.IsFiniteLocallyFree.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf f.hom)
     (y : points B S hS Y.obj)
     (hy : y ∈ Set.range (pointsMap B S hS (schematicLocus B S hS Y.obj).toFunctor
       (schematicLocus B S hS Y.obj).ι)) :
     ∃ (U : BigFppfOver B S hS) (i : yoneda.obj U ⟶ X.obj),
-      IsAffine ((BigFppfOver.toScheme B S hS).obj U) ∧ IsOpenImmersion B S hS i ∧
+      AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj U) ∧ IsOpenImmersion B S hS i ∧
       ∀ x : points B S hS X.obj, pointsMap B S hS X.obj f.hom x = y →
         x ∈ Set.range (pointsMap B S hS (yoneda.obj U) i) := by
   classical
@@ -414,14 +416,14 @@ theorem exists_isAffine_isOpenImmersion_of_mem_schematicLocus
   -- The base change of `f` along the affine chart.
   have hsq : IsPullback (hflf.rep.fst α) (yoneda.map (hflf.rep.snd α)) f.hom α :=
     hflf.rep.isPullback α
-  have _ : IsAffine ((BigFppfOver.toScheme B S hS).obj
+  have _ : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj
       (affineChart B S hS G.toFunctor.reprX jj)) :=
     isAffine_affineChart B S hS G.toFunctor.reprX jj
   have _ : Stacks.Morphisms.IsFiniteLocallyFree
       ((BigFppfOver.toScheme B S hS).map (hflf.rep.snd α)) :=
     hflf.2 α (hflf.rep.fst α) (hflf.rep.snd α) hsq
-  have hU₀aff : IsAffine ((BigFppfOver.toScheme B S hS).obj (hflf.rep.pullback α)) :=
-    isAffine_of_isAffineHom ((BigFppfOver.toScheme B S hS).map (hflf.rep.snd α))
+  have hU₀aff : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj (hflf.rep.pullback α)) :=
+    AlgebraicGeometry.isAffine_of_isAffineHom ((BigFppfOver.toScheme B S hS).map (hflf.rep.snd α))
   have hi₀open : IsOpenImmersion B S hS (hflf.rep.fst α) :=
     presheaf_snd_of_isPullback B S hS _ hsq.flip hαopen
   refine ⟨hflf.rep.pullback α, hflf.rep.fst α, hU₀aff, hi₀open, fun x hx => ?_⟩
@@ -488,7 +490,7 @@ private theorem nonempty_isColimitCofork_of_isLocallySurjective
       exact (congrArg yonedaEquiv (hR.lift_fst _ _ hxy')).trans (yonedaEquiv_yoneda_map x)
     · rw [← yonedaEquiv_comp]
       exact (congrArg yonedaEquiv (hR.lift_snd _ _ hxy')).trans (yonedaEquiv_yoneda_map y)
-  exact Sheaf.nonempty_isColimitCoforkOfKernelPair
+  exact CategoryTheory.Sheaf.nonempty_isColimitCoforkOfKernelPair
     (⟨yoneda.map t⟩ : (⟨yoneda.obj R, hRsh⟩ : Sheaf (BigFppfOver.topology B S hS) (Type u)) ⟶
       ⟨yoneda.obj U, hUsh⟩)
     ⟨yoneda.map s⟩ (⟨f⟩ : (⟨yoneda.obj U, hUsh⟩ :
@@ -517,15 +519,15 @@ locally surjective for the fppf topology (Tag 05VM). -/
 theorem isLocallySurjective_of_presheafSurjective_presheafFiniteLocallyFree
     {Z : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (hZ : Presheaf.IsSheaf (BigFppfOver.topology B S hS) Z)
     {W : BigFppfOver B S hS} (ψ : yoneda.obj W ⟶ Z)
-    (hsurj : (MorphismProperty.inverseImage (@Surjective.{u} : MorphismProperty Scheme.{u})
+    (hsurj : (MorphismProperty.inverseImage (@AlgebraicGeometry.Surjective.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf ψ)
     (hflf : (MorphismProperty.inverseImage
-      (@Stacks.Morphisms.IsFiniteLocallyFree.{u} : MorphismProperty Scheme.{u})
+      (@Stacks.Morphisms.IsFiniteLocallyFree.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf ψ) :
     Presheaf.IsLocallySurjective (BigFppfOver.topology B S hS) ψ := by
   have hcomb : (MorphismProperty.inverseImage
-      ((fun _ _ g => Flat g ∧ LocallyOfFinitePresentation g ∧ Surjective g) :
-        MorphismProperty Scheme.{u})
+      ((fun _ _ g => AlgebraicGeometry.Flat g ∧ AlgebraicGeometry.LocallyOfFinitePresentation g ∧ AlgebraicGeometry.Surjective g) :
+        MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf ψ := by
     refine ⟨hflf.rep, fun a b g fst snd hpb => ?_⟩
     have h := (Stacks.Morphisms.isFiniteLocallyFree_iff_isFinite_flat_locallyOfFinitePresentation
@@ -553,13 +555,13 @@ locally of finite presentation instead. -/
 theorem isRepresentable_of_presheafSurjective_presheafFiniteLocallyFree
     {Z : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (hZ : IsAlgebraicSpace B S hS Z)
     {W : BigFppfOver B S hS} (ψ : yoneda.obj W ⟶ Z)
-    (hsurj : (MorphismProperty.inverseImage (@Surjective.{u} : MorphismProperty Scheme.{u})
+    (hsurj : (MorphismProperty.inverseImage (@AlgebraicGeometry.Surjective.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf ψ)
     (hflf : (MorphismProperty.inverseImage
-      (@Stacks.Morphisms.IsFiniteLocallyFree.{u} : MorphismProperty Scheme.{u})
+      (@Stacks.Morphisms.IsFiniteLocallyFree.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf ψ)
     (haffine : ∀ E : Set ((BigFppfOver.toScheme B S hS).obj W), E.Finite →
-      ∃ O : ((BigFppfOver.toScheme B S hS).obj W).Opens, IsAffineOpen O ∧ E ⊆ O) :
+      ∃ O : ((BigFppfOver.toScheme B S hS).obj W).Opens, AlgebraicGeometry.IsAffineOpen O ∧ E ⊆ O) :
     Z.IsRepresentable := by
   classical
   let _ : EssentiallySmall.{u} (BigFppfOver B S hS) :=
@@ -650,14 +652,14 @@ representable open subspace, `V` is contained in the schematic locus, which ther
 `y`. -/
 theorem mem_range_pointsMap_schematicLocus_of_exists_isAffine
     {X Y : AlgebraicSpaces B S hS} (f : X ⟶ Y)
-    (hsurj : (MorphismProperty.inverseImage (@Surjective.{u} : MorphismProperty Scheme.{u})
+    (hsurj : (MorphismProperty.inverseImage (@AlgebraicGeometry.Surjective.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf f.hom)
     (hflf : (MorphismProperty.inverseImage
-      (@Stacks.Morphisms.IsFiniteLocallyFree.{u} : MorphismProperty Scheme.{u})
+      (@Stacks.Morphisms.IsFiniteLocallyFree.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf f.hom)
     (y : points B S hS Y.obj)
     (U : BigFppfOver B S hS) (i : yoneda.obj U ⟶ X.obj)
-    (hUaff : IsAffine ((BigFppfOver.toScheme B S hS).obj U))
+    (hUaff : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj U))
     (hi : IsOpenImmersion B S hS i)
     (hfiber : ∀ x : points B S hS X.obj, pointsMap B S hS X.obj f.hom x = y →
       x ∈ Set.range (pointsMap B S hS (yoneda.obj U) i)) :
@@ -710,7 +712,7 @@ theorem mem_range_pointsMap_schematicLocus_of_exists_isAffine
     by_contra hxU
     exact hx ⟨x, hxU, rfl⟩
   -- The base change of `f` along `V`.
-  have hPalg : IsAlgebraicSpace B S hS (pullback f.hom V.ι) :=
+  have hPalg : IsAlgebraicSpace B S hS (Limits.pullback f.hom V.ι) :=
     isAlgebraicSpace_pullback B S hS f.hom V.ι X.property hV.1 Y.property
   have hpb : IsPullback (pullback.fst f.hom V.ι) (pullback.snd f.hom V.ι) f.hom V.ι :=
     IsPullback.of_hasPullback f.hom V.ι
@@ -719,7 +721,7 @@ theorem mem_range_pointsMap_schematicLocus_of_exists_isAffine
   have _ : Mono (pullback.fst f.hom V.ι) := mono_of_presheaf_isOpenImmersion hpopen
   have hPimg : IsOpenSubspace B S hS (Subfunctor.range (pullback.fst f.hom V.ι)) :=
     isOpenSubspace_range_of_isAlgebraicSpace B S hS hPalg _ hpopen
-  have hsub : Set.range (pointsMap B S hS (pullback f.hom V.ι) (pullback.fst f.hom V.ι)) ⊆
+  have hsub : Set.range (pointsMap B S hS (Limits.pullback f.hom V.ι) (pullback.fst f.hom V.ι)) ⊆
       Set.range (pointsMap B S hS (yoneda.obj U) i) := by
     rintro x ⟨z, rfl⟩
     refine hpre _ ⟨pointsMap B S hS _ (pullback.snd f.hom V.ι) z, ?_⟩
@@ -745,26 +747,26 @@ theorem mem_range_pointsMap_schematicLocus_of_exists_isAffine
   have hkopen : IsOpenImmersion B S hS k :=
     MorphismProperty.RespectsIso.precomp _ _ _
       (MorphismProperty.RespectsIso.postcomp _ _ _ hsubOpen)
-  have hPrep : (pullback f.hom V.ι).IsRepresentable :=
+  have hPrep : (Limits.pullback f.hom V.ι).IsRepresentable :=
     isRepresentable_of_isOpenImmersion_to_yoneda B S hS U _ hkopen
-  set κ := yoneda.preimage ((pullback f.hom V.ι).reprW.hom ≫ k)
+  set κ := yoneda.preimage ((Limits.pullback f.hom V.ι).reprW.hom ≫ k)
   have hκopen : IsOpenImmersion B S hS (yoneda.map κ) := by
     rw [yoneda.map_preimage]
     exact MorphismProperty.RespectsIso.precomp _ _ _ hkopen
   have _ : AlgebraicGeometry.IsOpenImmersion ((BigFppfOver.toScheme B S hS).map κ) :=
     (BigFppfOver.presheaf_inverseImage_yoneda_map_iff B S hS
       (@AlgebraicGeometry.IsOpenImmersion.{u}) _).1 hκopen
-  have _ : IsAffine ((BigFppfOver.toScheme B S hS).obj U) := hUaff
-  have haffine : ∀ E : Set ((BigFppfOver.toScheme B S hS).obj (pullback f.hom V.ι).reprX),
+  have _ : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj U) := hUaff
+  have haffine : ∀ E : Set ((BigFppfOver.toScheme B S hS).obj (Limits.pullback f.hom V.ι).reprX),
       E.Finite → ∃ O : ((BigFppfOver.toScheme B S hS).obj
-        (pullback f.hom V.ι).reprX).Opens, IsAffineOpen O ∧ E ⊆ O := fun E hE =>
+        (Limits.pullback f.hom V.ι).reprX).Opens, AlgebraicGeometry.IsAffineOpen O ∧ E ⊆ O := fun E hE =>
     Stacks.AmpleCluster.exists_affineOpen_containing_finite_of_immersion_affine
       ((BigFppfOver.toScheme B S hS).map κ) hE
   -- The projection to `V` is a surjective finite locally free chart out of that scheme.
-  have hβ : ∀ P : MorphismProperty Scheme.{u},
+  have hβ : ∀ P : MorphismProperty AlgebraicGeometry.Scheme.{u},
       (MorphismProperty.inverseImage P (BigFppfOver.toScheme B S hS)).presheaf f.hom →
       (MorphismProperty.inverseImage P (BigFppfOver.toScheme B S hS)).presheaf
-        ((pullback f.hom V.ι).reprW.hom ≫ pullback.snd f.hom V.ι) := fun P hP =>
+        ((Limits.pullback f.hom V.ι).reprW.hom ≫ pullback.snd f.hom V.ι) := fun P hP =>
     (MorphismProperty.relative_isStableUnderBaseChange _).respectsIso.precomp _ _
       _ (presheaf_snd_of_isPullback B S hS P hpb hP)
   have hVrep : V.toFunctor.IsRepresentable :=
@@ -803,16 +805,16 @@ docstrings for the two arguments. -/
 @[stacks 0BA1]
 theorem mem_range_pointsMap_schematicLocus_iff_exists_isAffine_isOpenImmersion
     {X Y : AlgebraicSpaces B S hS} (f : X ⟶ Y)
-    (hsurj : (MorphismProperty.inverseImage (@Surjective.{u} : MorphismProperty Scheme.{u})
+    (hsurj : (MorphismProperty.inverseImage (@AlgebraicGeometry.Surjective.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf f.hom)
     (hflf : (MorphismProperty.inverseImage
-      (@Stacks.Morphisms.IsFiniteLocallyFree.{u} : MorphismProperty Scheme.{u})
+      (@Stacks.Morphisms.IsFiniteLocallyFree.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf f.hom)
     (y : points B S hS Y.obj) :
     y ∈ Set.range (pointsMap B S hS (schematicLocus B S hS Y.obj).toFunctor
         (schematicLocus B S hS Y.obj).ι) ↔
       ∃ (U : BigFppfOver B S hS) (i : yoneda.obj U ⟶ X.obj),
-        IsAffine ((BigFppfOver.toScheme B S hS).obj U) ∧ IsOpenImmersion B S hS i ∧
+        AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj U) ∧ IsOpenImmersion B S hS i ∧
         ∀ x : points B S hS X.obj, pointsMap B S hS X.obj f.hom x = y →
           x ∈ Set.range (pointsMap B S hS (yoneda.obj U) i) :=
   ⟨exists_isAffine_isOpenImmersion_of_mem_schematicLocus B S hS f hflf y,
@@ -823,3 +825,4 @@ theorem mem_range_pointsMap_schematicLocus_iff_exists_isAffine_isOpenImmersion
 end AlgebraicGeometry.Space
 
 end
+end Stacks

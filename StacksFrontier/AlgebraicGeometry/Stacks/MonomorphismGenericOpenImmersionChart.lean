@@ -106,9 +106,10 @@ to `StacksFrontier.AlgebraicGeometry.Stacks.MonomorphismGenericOpenImmersion`.
 * [Stacks Project, Tag 0DS3](https://stacks.math.columbia.edu/tag/0DS3)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits TopologicalSpace
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.TopologicalSpace
 
 universe u
 
@@ -125,36 +126,37 @@ private theorem exists_isOpen_nonempty_subset_of_topologicalKrullDim_le
     by_contra h
     exact hcon ⟨interior Z, isOpen_interior, Set.ne_empty_iff_nonempty.mp h, interior_subset⟩
   have hnd : IsNowhereDense Z := by rw [IsNowhereDense, hZ.closure_eq]; exact hint
-  exact absurd (hnd.topologicalKrullDim_lt hZ ‹Nonempty T› hfin) (not_lt.mpr hdim)
+  exact absurd ((IsNowhereDense.topologicalKrullDim_lt hnd hZ ‹Nonempty T› hfin)) (not_lt.mpr hdim)
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- The geometric heart of Stacks 0DS2, with the étale-local structure of the unramified
 morphism `g` already extracted as a commutative square: `e` and `p` étale, `c` a closed
 immersion, and a point `z` of `A` at which the local dimension of `V` does not exceed that of
 `A`. Then a non-empty open subscheme of `X` is an open immersion over `Y`. -/
 private theorem exists_opens_isOpenImmersion_comp_of_closedImmersion_square
-    {X Y V A : Scheme.{u}} (g : X ⟶ Y) [Mono g] [IsReduced Y] [IsLocallyNoetherian Y]
-    (p : V ⟶ Y) [Etale p] (c : A ⟶ V) [IsClosedImmersion c] (e : A ⟶ X) [Etale e]
+    {X Y V A : AlgebraicGeometry.Scheme.{u}} (g : X ⟶ Y) [Mono g] [AlgebraicGeometry.IsReduced Y] [AlgebraicGeometry.IsLocallyNoetherian Y]
+    (p : V ⟶ Y) [AlgebraicGeometry.Etale p] (c : A ⟶ V) [AlgebraicGeometry.IsClosedImmersion c] (e : A ⟶ X) [AlgebraicGeometry.Etale e]
     (hsq : e ≫ g = c ≫ p) (z : A)
     (hdim : topologicalKrullDimAt V (c z) ≤ topologicalKrullDimAt A z)
     (hfin : topologicalKrullDimAt V (c z) ≠ ⊤) :
-    ∃ W : X.Opens, (W : Set X).Nonempty ∧ Etale (W.ι ≫ g) ∧
-      IsOpenImmersion (W.ι ≫ g) := by
+    ∃ W : X.Opens, (W : Set X).Nonempty ∧ AlgebraicGeometry.Etale (W.ι ≫ g) ∧
+      AlgebraicGeometry.IsOpenImmersion (W.ι ≫ g) := by
   classical
-  have : IsLocallyNoetherian V := LocallyOfFiniteType.isLocallyNoetherian p
+  have : AlgebraicGeometry.IsLocallyNoetherian V := AlgebraicGeometry.LocallyOfFiniteType.isLocallyNoetherian p
   -- An affine open of `Y` around the image of `z`, over which `V` is reduced.
   obtain ⟨Y₀, hY₀aff, hY₀mem, -⟩ :=
-    exists_isAffineOpen_mem_and_subset (x := p (c z)) (U := ⊤) (Opens.mem_top _)
+    AlgebraicGeometry.exists_isAffineOpen_mem_and_subset (x := p (c z)) (U := ⊤) (Opens.mem_top _)
   have hmem₀ : c z ∈ p ⁻¹ᵁ Y₀ := hY₀mem
-  have : IsAffine Y₀.toScheme := hY₀aff
-  have : IsReduced Y₀.toScheme := isReduced_of_isOpenImmersion Y₀.ι
-  have : IsReduced (p ⁻¹ᵁ Y₀).toScheme := isReduced_of_smooth_of_isAffine (p ∣_ Y₀)
+  have : AlgebraicGeometry.IsAffine Y₀.toScheme := hY₀aff
+  have : AlgebraicGeometry.IsReduced Y₀.toScheme := AlgebraicGeometry.isReduced_of_isOpenImmersion Y₀.ι
+  have : AlgebraicGeometry.IsReduced (p ⁻¹ᵁ Y₀).toScheme := isReduced_of_smooth_of_isAffine (p ∣_ Y₀)
   -- An affine, hence Noetherian, open neighbourhood of `c z` inside it.
   obtain ⟨N₀, hN₀aff, hN₀mem, hN₀sub⟩ :=
-    exists_isAffineOpen_mem_and_subset (x := c z) (U := p ⁻¹ᵁ Y₀) hmem₀
-  have : IsNoetherianRing Γ(V, N₀) := IsLocallyNoetherian.component_noetherian ⟨N₀, hN₀aff⟩
-  have hN₀noeth : NoetherianSpace ↥(N₀ : Set V) := noetherianSpace_of_isAffineOpen N₀ hN₀aff
+    AlgebraicGeometry.exists_isAffineOpen_mem_and_subset (x := c z) (U := p ⁻¹ᵁ Y₀) hmem₀
+  have : IsNoetherianRing Γ(V, N₀) := AlgebraicGeometry.IsLocallyNoetherian.component_noetherian ⟨N₀, hN₀aff⟩
+  have hN₀noeth : NoetherianSpace ↥(N₀ : Set V) := AlgebraicGeometry.noetherianSpace_of_isAffineOpen N₀ hN₀aff
   -- A Noetherian open neighbourhood of `c z` inside it whose Krull dimension is the local
   -- dimension of `V` at `c z`; the local dimension is attained, by `topologicalKrullDimAt`.
   obtain ⟨N, hNopen, hNmem, hNsub, hNnoeth, hNdim⟩ : ∃ N : Set V, IsOpen N ∧ c z ∈ N ∧
@@ -202,46 +204,46 @@ private theorem exists_opens_isOpenImmersion_comp_of_closedImmersion_square
     · rintro _ ⟨t, -, rfl⟩; exact hNsub t.property
   -- `O` is reduced, being an open subscheme of a scheme smooth over a reduced affine scheme.
   have hOle : O ≤ p ⁻¹ᵁ Y₀ := fun _ h => hN₀sub (hOsubN h)
-  have : IsReduced O.toScheme := isReduced_of_isOpenImmersion (V.homOfLE hOle)
+  have : AlgebraicGeometry.IsReduced O.toScheme := AlgebraicGeometry.isReduced_of_isOpenImmersion (V.homOfLE hOle)
   -- The restriction of `c` over `O` is a surjective closed immersion, hence an isomorphism.
-  have : IsClosedImmersion (c ∣_ O) :=
-    IsZariskiLocalAtTarget.restrict (P := @IsClosedImmersion) inferInstance O
+  have : AlgebraicGeometry.IsClosedImmersion (c ∣_ O) :=
+    AlgebraicGeometry.IsZariskiLocalAtTarget.restrict (P := @AlgebraicGeometry.IsClosedImmersion) inferInstance O
   -- Every point of `O` lifts to a point of `c ⁻¹ᵁ O`, since `O` lies in the range of `c`.
   have hlift : ∀ o ∈ (O : Set V), ∃ w : (c ⁻¹ᵁ O).toScheme, c w.val = o := fun o ho => by
     obtain ⟨w, hw⟩ := hOsubZ ho
     exact ⟨⟨w, show c w ∈ O by rw [hw]; exact ho⟩, hw⟩
-  have : Surjective (c ∣_ O) := by
+  have : AlgebraicGeometry.Surjective (c ∣_ O) := by
     refine ⟨fun t => ?_⟩
     obtain ⟨w, hw⟩ := hlift t.val t.property
-    exact ⟨w, Subtype.ext (by rw [morphismRestrict_base_coe]; exact hw)⟩
-  have : IsIso (c ∣_ O) := isIso_of_isClosedImmersion_of_surjective _
+    exact ⟨w, Subtype.ext (by rw [AlgebraicGeometry.morphismRestrict_base_coe]; exact hw)⟩
+  have : IsIso (c ∣_ O) := AlgebraicGeometry.isIso_of_isClosedImmersion_of_surjective _
   -- `W` is the image of `c ⁻¹ᵁ O` under the étale morphism `e`.
   obtain ⟨W, hWrange⟩ : ∃ W : X.Opens, (W : Set X) = Set.range ((c ⁻¹ᵁ O).ι ≫ e) :=
     ⟨⟨_, ((c ⁻¹ᵁ O).ι ≫ e).isOpenMap.isOpen_range⟩, rfl⟩
   -- `c ⁻¹ᵁ O ⟶ W` is étale and surjective, and `c ⁻¹ᵁ O ⟶ W ⟶ Y` is étale.
   have hqsub : Set.range ((c ⁻¹ᵁ O).ι ≫ e) ⊆ Set.range W.ι := by
-    rw [Scheme.Opens.range_ι, hWrange]
-  have hqfac : IsOpenImmersion.lift W.ι ((c ⁻¹ᵁ O).ι ≫ e) hqsub ≫ W.ι =
-      (c ⁻¹ᵁ O).ι ≫ e := IsOpenImmersion.lift_fac _ _ _
-  have : Surjective (IsOpenImmersion.lift W.ι ((c ⁻¹ᵁ O).ι ≫ e) hqsub) := by
+    rw [AlgebraicGeometry.Scheme.Opens.range_ι, hWrange]
+  have hqfac : AlgebraicGeometry.IsOpenImmersion.lift W.ι ((c ⁻¹ᵁ O).ι ≫ e) hqsub ≫ W.ι =
+      (c ⁻¹ᵁ O).ι ≫ e := AlgebraicGeometry.IsOpenImmersion.lift_fac _ _ _
+  have : AlgebraicGeometry.Surjective (AlgebraicGeometry.IsOpenImmersion.lift W.ι ((c ⁻¹ᵁ O).ι ≫ e) hqsub) := by
     refine ⟨fun t => ?_⟩
     obtain ⟨w, hw⟩ : t.val ∈ Set.range ((c ⁻¹ᵁ O).ι ≫ e) := hWrange ▸ t.property
     refine ⟨w, W.ι.isOpenEmbedding.injective ?_⟩
-    rw [← Scheme.Hom.comp_apply, hqfac]
+    rw [← AlgebraicGeometry.Scheme.Hom.comp_apply, hqfac]
     exact hw.trans (W.ι_apply t).symm
-  have : Etale (IsOpenImmersion.lift W.ι ((c ⁻¹ᵁ O).ι ≫ e) hqsub) := by
-    have : Etale (IsOpenImmersion.lift W.ι ((c ⁻¹ᵁ O).ι ≫ e) hqsub ≫ W.ι) := by
+  have : AlgebraicGeometry.Etale (AlgebraicGeometry.IsOpenImmersion.lift W.ι ((c ⁻¹ᵁ O).ι ≫ e) hqsub) := by
+    have : AlgebraicGeometry.Etale (AlgebraicGeometry.IsOpenImmersion.lift W.ι ((c ⁻¹ᵁ O).ι ≫ e) hqsub ≫ W.ι) := by
       rw [hqfac]; infer_instance
-    exact Etale.of_comp _ W.ι
-  have hcomp : IsOpenImmersion.lift W.ι ((c ⁻¹ᵁ O).ι ≫ e) hqsub ≫ (W.ι ≫ g) =
+    exact AlgebraicGeometry.Etale.of_comp _ W.ι
+  have hcomp : AlgebraicGeometry.IsOpenImmersion.lift W.ι ((c ⁻¹ᵁ O).ι ≫ e) hqsub ≫ (W.ι ≫ g) =
       (c ∣_ O) ≫ (O.ι ≫ p) := by
     rw [← Category.assoc, hqfac, Category.assoc, hsq, ← Category.assoc,
-      ← morphismRestrict_ι, Category.assoc]
-  have : Etale (IsOpenImmersion.lift W.ι ((c ⁻¹ᵁ O).ι ≫ e) hqsub ≫ (W.ι ≫ g)) := by
+      ← AlgebraicGeometry.morphismRestrict_ι, Category.assoc]
+  have : AlgebraicGeometry.Etale (AlgebraicGeometry.IsOpenImmersion.lift W.ι ((c ⁻¹ᵁ O).ι ≫ e) hqsub ≫ (W.ι ≫ g)) := by
     rw [hcomp]; infer_instance
-  have hWet : Etale (W.ι ≫ g) :=
+  have hWet : AlgebraicGeometry.Etale (W.ι ≫ g) :=
     Stacks.Etale.etale_of_comp_surjective_etale
-      (IsOpenImmersion.lift W.ι ((c ⁻¹ᵁ O).ι ≫ e) hqsub) (W.ι ≫ g)
+      (AlgebraicGeometry.IsOpenImmersion.lift W.ι ((c ⁻¹ᵁ O).ι ≫ e) hqsub) (W.ι ≫ g)
   have : Mono (W.ι ≫ g) := mono_comp _ _
   refine ⟨W, ?_, hWet, inferInstance⟩
   obtain ⟨o, ho⟩ := hOne
@@ -260,16 +262,16 @@ Noetherian because `𝒳` is; the hypothesis on the local dimensions at `x` is t
 `dim_{u'}(U') ≥ dim_u(U)` of Stacks 0DS3; and the conclusion is what the source needs, since the
 composite of `W ⟶ U` with the smooth chart `U ⟶ 𝒳` is then smooth. -/
 theorem exists_opens_isOpenImmersion_comp_of_mono_of_topologicalKrullDimAt_le
-    {X Y : Scheme.{u}} (g : X ⟶ Y) [Mono g] [LocallyOfFiniteType g]
-    [IsReduced Y] [IsLocallyNoetherian Y] (x : X)
+    {X Y : AlgebraicGeometry.Scheme.{u}} (g : X ⟶ Y) [Mono g] [AlgebraicGeometry.LocallyOfFiniteType g]
+    [AlgebraicGeometry.IsReduced Y] [AlgebraicGeometry.IsLocallyNoetherian Y] (x : X)
     (hdim : topologicalKrullDimAt Y (g x) ≤ topologicalKrullDimAt X x)
     (hfin : topologicalKrullDimAt Y (g x) ≠ ⊤) :
-    ∃ W : X.Opens, (W : Set X).Nonempty ∧ Etale (W.ι ≫ g) ∧
-      IsOpenImmersion (W.ι ≫ g) := by
+    ∃ W : X.Opens, (W : Set X).Nonempty ∧ AlgebraicGeometry.Etale (W.ι ≫ g) ∧
+      AlgebraicGeometry.IsOpenImmersion (W.ι ≫ g) := by
   classical
   -- Stacks 05VH: a monomorphism locally of finite type is unramified.
   have hunr : Unramified g := by
-    have hmono : LocallyOfFiniteType g ∧ Mono g := ⟨inferInstance, inferInstance⟩
+    have hmono : AlgebraicGeometry.LocallyOfFiniteType g ∧ Mono g := ⟨inferInstance, inferInstance⟩
     have h : Unramified g ∧ Mono g :=
       ((universallyInjective_unramified_tfae g).out 3 1).mp hmono
     exact h.1
@@ -279,16 +281,16 @@ theorem exists_opens_isOpenImmersion_comp_of_mono_of_topologicalKrullDimAt_le
       (fun _ => rfl) (fun i j _ => Subsingleton.elim i j) (fun _ => hunr.unramifiedAt x)
   -- The points of a fibre product surject onto the fibre product of the point sets.
   obtain ⟨zz, hzfst, hzsnd⟩ :=
-    Scheme.Pullback.exists_preimage_pullback (f := g) (g := E.toBase) x E.point E.map_point.symm
+    AlgebraicGeometry.Scheme.Pullback.exists_preimage_pullback (f := g) (g := E.toBase) x E.point E.map_point.symm
   obtain ⟨jj, hjz⟩ := hcov 0 zz hzsnd hzfst
-  have hci : IsClosedImmersion ((Vop ⟨0, jj⟩).ι ≫ pullback.snd g E.toBase) :=
+  have hci : AlgebraicGeometry.IsClosedImmersion ((Vop ⟨0, jj⟩).ι ≫ pullback.snd g E.toBase) :=
     (hVop ⟨0, jj⟩).1
   obtain ⟨z₀, hz₀⟩ : ∃ z₀ : (Vop ⟨0, jj⟩).toScheme, (Vop ⟨0, jj⟩).ι z₀ = zz :=
     ⟨⟨zz, hjz⟩, by simp⟩
   have hcz : ((Vop ⟨0, jj⟩).ι ≫ pullback.snd g E.toBase) z₀ = E.point := by
-    rw [Scheme.Hom.comp_apply, hz₀]; exact hzsnd
+    rw [AlgebraicGeometry.Scheme.Hom.comp_apply, hz₀]; exact hzsnd
   have hez : ((Vop ⟨0, jj⟩).ι ≫ pullback.fst g E.toBase) z₀ = x := by
-    rw [Scheme.Hom.comp_apply, hz₀]; exact hzfst
+    rw [AlgebraicGeometry.Scheme.Hom.comp_apply, hz₀]; exact hzfst
   have hsq : ((Vop ⟨0, jj⟩).ι ≫ pullback.fst g E.toBase) ≫ g =
       ((Vop ⟨0, jj⟩).ι ≫ pullback.snd g E.toBase) ≫ E.toBase := by
     rw [Category.assoc, Category.assoc, pullback.condition]
@@ -310,3 +312,4 @@ theorem exists_opens_isOpenImmersion_comp_of_mono_of_topologicalKrullDimAt_le
 end AlgebraicGeometry
 
 end
+end Stacks

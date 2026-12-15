@@ -30,36 +30,38 @@ integrality is stable under finite products.
 * [Stacks Project, Tag 0CNK](https://stacks.math.columbia.edu/tag/0CNK)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits TopologicalSpace
-open CategoryTheory.Limits.ProductsFromFiniteCofiltered
+open _root_.CategoryTheory _root_.CategoryTheory.Limits TopologicalSpace
+open _root_.CategoryTheory.Limits.ProductsFromFiniteCofiltered
 
 universe u v
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- The structure morphism of the product in `Over K` of a finite family of integral morphisms
 is integral. -/
 @[ega "II 6.1.5" "(iv), special case"]
-private theorem isIntegralHom_over_finiteProduct {K : Scheme.{u}} {α : Type v} [Finite α]
+private theorem isIntegralHom_over_finiteProduct {K : AlgebraicGeometry.Scheme.{u}} {α : Type v} [Finite α]
     (Y : α → Over K) [HasFiniteProducts (Over K)]
-    (hY : ∀ a, IsIntegralHom (Y a).hom) : IsIntegralHom (∏ᶜ Y).hom := by
+    (hY : ∀ a, AlgebraicGeometry.IsIntegralHom (Y a).hom) : AlgebraicGeometry.IsIntegralHom (∏ᶜ Y).hom := by
   classical
   have := Fintype.ofFinite α
-  have : MorphismProperty.RespectsIso @IsIntegralHom :=
+  have : MorphismProperty.RespectsIso @AlgebraicGeometry.IsIntegralHom :=
     MorphismProperty.IsStableUnderBaseChange.respectsIso
   refine Fintype.induction_empty_option
-    (P := fun α _ => ∀ (Y : α → Over K), (∀ a, IsIntegralHom (Y a).hom) →
-      IsIntegralHom (∏ᶜ Y).hom) ?_ ?_ ?_ α Y hY
+    (P := fun α _ => ∀ (Y : α → Over K), (∀ a, AlgebraicGeometry.IsIntegralHom (Y a).hom) →
+      AlgebraicGeometry.IsIntegralHom (∏ᶜ Y).hom) ?_ ?_ ?_ α Y hY
   · intro α β _ e ih Z hZ
     have : HasProduct (fun a : α => Z (e a)) :=
       hasProduct_of_equiv_of_iso Z (fun a => Z (e a)) e (fun _ => Iso.refl _)
     let e' : (∏ᶜ fun a : α => Z (e a)) ≅ ∏ᶜ Z := Pi.whiskerEquiv e fun _ => Iso.refl _
     have hSource := ih (fun a : α => Z (e a)) (fun a => hZ (e a))
     have : IsIso e'.hom.left := (Over.forget K).map_isIso e'.hom
-    have hcomp : IsIntegralHom ((e'.hom).left ≫ (∏ᶜ Z).hom) := e'.hom.w.symm ▸ hSource
-    exact (MorphismProperty.cancel_left_of_respectsIso @IsIntegralHom
+    have hcomp : AlgebraicGeometry.IsIntegralHom ((e'.hom).left ≫ (∏ᶜ Z).hom) := e'.hom.w.symm ▸ hSource
+    exact (MorphismProperty.cancel_left_of_respectsIso @AlgebraicGeometry.IsIntegralHom
       (e'.hom).left (∏ᶜ Z).hom).mp hcomp
   · intro Y hY
     have hP : IsTerminal (∏ᶜ Y) := IsTerminal.ofUniqueHom
@@ -67,24 +69,24 @@ private theorem isIntegralHom_over_finiteProduct {K : Scheme.{u}} {α : Type v} 
       (by intro X f; apply Pi.hom_ext; intro a; exact isEmptyElim a)
     let e : (∏ᶜ Y) ≅ ⊤_ (Over K) := hP.uniqueUpToIso terminalIsTerminal
     let eT : (⊤_ (Over K)) ≅ Over.mk (𝟙 K) := terminalIsTerminal.uniqueUpToIso Over.mkIdTerminal
-    have hT : IsIntegralHom (Over.mk (𝟙 K)).hom := inferInstanceAs (IsIntegralHom (𝟙 K))
+    have hT : AlgebraicGeometry.IsIntegralHom (Over.mk (𝟙 K)).hom := inferInstanceAs (AlgebraicGeometry.IsIntegralHom (𝟙 K))
     have : IsIso eT.hom.left := (Over.forget K).map_isIso eT.hom
-    have htop : IsIntegralHom (⊤_ (Over K)).hom := by
-      have hcomp : IsIntegralHom (eT.hom.left ≫ (Over.mk (𝟙 K)).hom) := inferInstance
+    have htop : AlgebraicGeometry.IsIntegralHom (⊤_ (Over K)).hom := by
+      have hcomp : AlgebraicGeometry.IsIntegralHom (eT.hom.left ≫ (Over.mk (𝟙 K)).hom) := inferInstance
       exact eT.hom.w ▸ hcomp
     have : IsIso e.hom.left := (Over.forget K).map_isIso e.hom
-    have hcomp : IsIntegralHom (e.hom.left ≫ (⊤_ (Over K)).hom) := inferInstance
+    have hcomp : AlgebraicGeometry.IsIntegralHom (e.hom.left ≫ (⊤_ (Over K)).hom) := inferInstance
     exact e.hom.w ▸ hcomp
   · intro α _ ih Y hY
     have : HasProduct (fun a : α => Y (some a)) := inferInstance
     let R : Over K := ∏ᶜ (fun a : α => Y (some a))
     let e := overOptionProductIso (K := K) (α := α) Y
-    have hR : IsIntegralHom R.hom := ih (fun a : α => Y (some a)) (fun a => hY (some a))
-    have : IsIntegralHom (Limits.pullback.fst (Y none).hom R.hom) := inferInstance
-    have hpb : IsIntegralHom (Limits.pullback.fst (Y none).hom R.hom ≫ (Y none).hom) := by
-      have : IsIntegralHom (Y none).hom := hY none
+    have hR : AlgebraicGeometry.IsIntegralHom R.hom := ih (fun a : α => Y (some a)) (fun a => hY (some a))
+    have : AlgebraicGeometry.IsIntegralHom (Limits.pullback.fst (Y none).hom R.hom) := inferInstance
+    have hpb : AlgebraicGeometry.IsIntegralHom (Limits.pullback.fst (Y none).hom R.hom ≫ (Y none).hom) := by
+      have : AlgebraicGeometry.IsIntegralHom (Y none).hom := hY none
       infer_instance
-    have hB : IsIntegralHom (Y none ⨯ R).hom := by
+    have hB : AlgebraicGeometry.IsIntegralHom (Y none ⨯ R).hom := by
       have hEq : (Over.prodLeftIsoPullback (Y none) R).hom ≫
           (Limits.pullback.fst (Y none).hom R.hom ≫ (Y none).hom) = (Y none ⨯ R).hom := by
         calc
@@ -97,23 +99,23 @@ private theorem isIntegralHom_over_finiteProduct {K : Scheme.{u}} {α : Type v} 
       rw [← hEq]
       infer_instance
     have : IsIso e.hom.left := (Over.forget K).map_isIso e.hom
-    have hcomp : IsIntegralHom ((e.hom).left ≫ (Y none ⨯ R).hom) := inferInstance
+    have hcomp : AlgebraicGeometry.IsIntegralHom ((e.hom).left ≫ (Y none ⨯ R).hom) := inferInstance
     exact e.hom.w ▸ hcomp
 
 /-- **Stacks Project, Tag 0CNK.** The product over a scheme of an arbitrary family of integral
 morphisms is integral over the base. -/
 @[stacks 0CNK]
-theorem isIntegralHom_product {I : Type u} (S : Scheme.{u})
-    (T : I → Scheme.{u}) (f : ∀ i, T i ⟶ S) [∀ i, IsIntegralHom (f i)] :
+theorem isIntegralHom_product {I : Type u} (S : AlgebraicGeometry.Scheme.{u})
+    (T : I → AlgebraicGeometry.Scheme.{u}) (f : ∀ i, T i ⟶ S) [∀ i, AlgebraicGeometry.IsIntegralHom (f i)] :
     letI : HasProduct (fun i ↦ Over.mk (f i)) := hasProduct_of_isAffineHom S T f
-    IsIntegralHom (∏ᶜ (fun i ↦ Over.mk (f i))).hom := by
+    AlgebraicGeometry.IsIntegralHom (∏ᶜ (fun i ↦ Over.mk (f i))).hom := by
   have : HasProduct (fun i ↦ Over.mk (f i)) := hasProduct_of_isAffineHom S T f
   let g := (∏ᶜ (fun i ↦ Over.mk (f i))).hom
-  have hAffine : IsAffineHom g := by
+  have hAffine : AlgebraicGeometry.IsAffineHom g := by
     let J₀ : (Finset (Discrete I))ᵒᵖ := Opposite.op ∅
     let E := (liftToFinsetObj (Discrete.functor (fun i ↦ Over.mk (f i)))).obj J₀
     let p := (finiteSubproductsCone (fun i ↦ Over.mk (f i))).π.app J₀ |>.left
-    have hp : IsAffineHom p := isAffineHom_finiteSubproductsCone_π_app S T f J₀
+    have hp : AlgebraicGeometry.IsAffineHom p := isAffineHom_finiteSubproductsCone_π_app S T f J₀
     have hEterm : IsTerminal E :=
       IsTerminal.ofUniqueHom (fun Y => Pi.lift (fun x => isEmptyElim x)) fun Y m =>
         Pi.hom_ext _ _ fun x => isEmptyElim x
@@ -122,16 +124,16 @@ theorem isIntegralHom_product {I : Type u} (S : Scheme.{u})
         Over.OverMorphism.ext (by simpa using m.w)
     let e : E ≅ Over.mk (𝟙 S) := hEterm.uniqueUpToIso hT
     let eS : E.left ≅ S := (Over.forget S).mapIso e
-    have hE : IsAffineHom E.hom := by
+    have hE : AlgebraicGeometry.IsAffineHom E.hom := by
       rw [← Over.w e.hom]
-      have hi : IsAffineHom eS.hom := inferInstance
+      have hi : AlgebraicGeometry.IsAffineHom eS.hom := inferInstance
       simpa [eS] using hi
     have heq : p ≫ E.hom = g := by
       simpa [p, E, J₀, g, finiteSubproductsCone] using
         (Over.w ((finiteSubproductsCone (fun i ↦ Over.mk (f i))).π.app J₀))
-    have : IsAffineHom p := hp
-    have : IsAffineHom E.hom := hE
-    have hcomp : IsAffineHom (p ≫ E.hom) := inferInstance
+    have : AlgebraicGeometry.IsAffineHom p := hp
+    have : AlgebraicGeometry.IsAffineHom E.hom := hE
+    have hcomp : AlgebraicGeometry.IsAffineHom (p ≫ E.hom) := inferInstance
     rw [← heq]
     exact hcomp
   refine { toIsAffineHom := hAffine, isIntegral_app := ?_ }
@@ -144,7 +146,7 @@ theorem isIntegralHom_product {I : Type u} (S : Scheme.{u})
   let cMapped : Cone D' := (Over.forget S).mapCone coneOver
   let c' : Cone D' := { pt := X, π := cMapped.π }
   have hcMapped : IsLimit cMapped :=
-    isLimitOfPreserves (Over.forget S) (finiteSubproductsConeIsLimit (fun i => Over.mk (f i)))
+    isLimitOfPreserves (Over.forget S) (CategoryTheory.Limits.ProductsFromFiniteCofiltered.finiteSubproductsConeIsLimit (fun i => Over.mk (f i)))
   have ec : cMapped ≅ c' := Cone.ext (Iso.refl _) (by intro J; rfl)
   have hc' : IsLimit c' := IsLimit.ofIsoLimit hcMapped ec
   let J₀ : (Finset (Discrete I))ᵒᵖ := Opposite.op ∅
@@ -158,23 +160,23 @@ theorem isIntegralHom_product {I : Type u} (S : Scheme.{u})
   let e : E₀ ≅ Over.mk (𝟙 S) := hEterm.uniqueUpToIso hT
   let eS : E₀.left ≅ S := (Over.forget S).mapIso e
   let V : E₀.left.Opens := eS.hom ⁻¹ᵁ U
-  have hV : IsAffineOpen V := hU.preimage eS.hom
-  let hcV := isLimitOpensCone D' c' hc' J₀ V
-  have hStage (J : (Finset (Discrete I))ᵒᵖ) : IsIntegralHom (D.obj J).hom := by
+  have hV : AlgebraicGeometry.IsAffineOpen V := hU.preimage eS.hom
+  let hcV := AlgebraicGeometry.isLimitOpensCone D' c' hc' J₀ V
+  have hStage (J : (Finset (Discrete I))ᵒᵖ) : AlgebraicGeometry.IsIntegralHom (D.obj J).hom := by
     simpa [D, liftToFinsetObj] using
       isIntegralHom_over_finiteProduct (fun x : J.unop => Over.mk (f x.val.as))
-        (fun x => inferInstanceAs (IsIntegralHom (f x.val.as)))
-  have hMapAffine (J : Over J₀) : IsAffineHom (D'.map J.hom) := by
-    have : IsAffineHom (D.obj J₀).hom := (hStage J₀).toIsAffineHom
-    have hcomp : IsAffineHom ((D'.map J.hom) ≫ (D.obj J₀).hom) := by
-      change IsAffineHom ((D.map J.hom).left ≫ (D.obj J₀).hom)
+        (fun x => inferInstanceAs (AlgebraicGeometry.IsIntegralHom (f x.val.as)))
+  have hMapAffine (J : Over J₀) : AlgebraicGeometry.IsAffineHom (D'.map J.hom) := by
+    have : AlgebraicGeometry.IsAffineHom (D.obj J₀).hom := (hStage J₀).toIsAffineHom
+    have hcomp : AlgebraicGeometry.IsAffineHom ((D'.map J.hom) ≫ (D.obj J₀).hom) := by
+      change AlgebraicGeometry.IsAffineHom ((D.map J.hom).left ≫ (D.obj J₀).hom)
       rw [Over.w (D.map J.hom)]
       exact (hStage J.left).toIsAffineHom
-    exact IsAffineHom.of_comp (D'.map J.hom) (D.obj J₀).hom
-  let Eo := opensDiagram D' J₀ V
-  let d := opensCone D' c' J₀ V
-  have (J : Over J₀) : IsAffine (Eo.obj J) :=
-    have : IsAffineHom (D'.map J.hom) := hMapAffine J
+    exact AlgebraicGeometry.IsAffineHom.of_comp (D'.map J.hom) (D.obj J₀).hom
+  let Eo := AlgebraicGeometry.opensDiagram D' J₀ V
+  let d := AlgebraicGeometry.opensCone D' c' J₀ V
+  have (J : Over J₀) : AlgebraicGeometry.IsAffine (Eo.obj J) :=
+    have : AlgebraicGeometry.IsAffineHom (D'.map J.hom) := hMapAffine J
     hV.preimage (D'.map J.hom)
   have heqES : (D.obj J₀).hom = eS.hom := by
     dsimp only [eS]
@@ -188,12 +190,12 @@ theorem isIntegralHom_product {I : Type u} (S : Scheme.{u})
     exact hg0
   have hOpen : (c'.π.app J₀) ⁻¹ᵁ V = g ⁻¹ᵁ U := by
     change p ⁻¹ᵁ (eS.hom ⁻¹ᵁ U) = g ⁻¹ᵁ U
-    rw [← Scheme.Hom.comp_preimage, hg]
+    rw [← AlgebraicGeometry.Scheme.Hom.comp_preimage, hg]
   let gpre : X.Opens := g ⁻¹ᵁ U
   let eX : d.pt ≅ (gpre.toScheme) := c'.pt.isoOfEq hOpen
   let s' : Γ(d.pt, ⊤) := (eX.hom.appTop).hom (gpre.topIso.inv.hom s)
-  obtain ⟨J, t, ht⟩ := exists_appTop_π_eq_of_isAffine_of_isLimit Eo d hcV s'
-  let q : Scheme := (D.obj J.left).left
+  obtain ⟨J, t, ht⟩ := AlgebraicGeometry.exists_appTop_π_eq_of_isAffine_of_isLimit Eo d hcV s'
+  let q : AlgebraicGeometry.Scheme := (D.obj J.left).left
   let qhom : q ⟶ S := (D.obj J.left).hom
   have hcompJ : (D'.map J.hom) ≫ eS.hom = qhom := by
     change (D.map J.hom).left ≫ eS.hom = (D.obj J.left).hom
@@ -201,7 +203,7 @@ theorem isIntegralHom_product {I : Type u} (S : Scheme.{u})
     exact Over.w (D.map J.hom)
   have hJopen : (D'.map J.hom) ⁻¹ᵁ V = qhom ⁻¹ᵁ U := by
     change (D'.map J.hom) ⁻¹ᵁ (eS.hom ⁻¹ᵁ U) = qhom ⁻¹ᵁ U
-    rw [← Scheme.Hom.comp_preimage, hcompJ]
+    rw [← AlgebraicGeometry.Scheme.Hom.comp_preimage, hcompJ]
   let qpre : q.Opens := qhom ⁻¹ᵁ U
   let eOpen : Eo.obj J ≅ qpre.toScheme := q.isoOfEq hJopen
   let tBase : Γ(q, qpre) := qpre.topIso.hom (eOpen.inv.appTop t)
@@ -213,7 +215,7 @@ theorem isIntegralHom_product {I : Type u} (S : Scheme.{u})
     convert h using 1
     simp only [tBase, Iso.hom_inv_id_apply]
     have he : eOpen.inv.appTop ≫ eOpen.hom.appTop = 𝟙 _ := by
-      rw [← Scheme.Hom.comp_appTop]
+      rw [← AlgebraicGeometry.Scheme.Hom.comp_appTop]
       simp
     change t = (eOpen.inv.appTop ≫ eOpen.hom.appTop) t
     rw [he]
@@ -230,19 +232,19 @@ theorem isIntegralHom_product {I : Type u} (S : Scheme.{u})
     intro x
     simp [Jt]
   let eT : Eo.obj Jt ≅ V.toScheme := (D'.obj J₀).isoOfEq hOpenT
-  have heT : eT.hom ≫ V.ι = (opensDiagramι D' J₀ V).app Jt := by
+  have heT : eT.hom ≫ V.ι = (AlgebraicGeometry.opensDiagramι D' J₀ V).app Jt := by
     change ((D'.obj J₀).isoOfEq hOpenT).hom ≫ V.ι = _
-    exact Scheme.isoOfEq_hom_ι _ _
-  have heOpen : eOpen.hom ≫ qpre.ι = (opensDiagramι D' J₀ V).app J := by
+    exact AlgebraicGeometry.Scheme.isoOfEq_hom_ι _ _
+  have heOpen : eOpen.hom ≫ qpre.ι = (AlgebraicGeometry.opensDiagramι D' J₀ V).app J := by
     change (q.isoOfEq hJopen).hom ≫ qpre.ι = _
-    exact Scheme.isoOfEq_hom_ι _ _
-  have hNat : Eo.map m ≫ (opensDiagramι D' J₀ V).app Jt =
-      (opensDiagramι D' J₀ V).app J ≫ D'.map J.hom := by
-    simpa [Eo, m] using (opensDiagramι D' J₀ V).naturality m
-  have hProj : d.π.app Jt ≫ (opensDiagramι D' J₀ V).app Jt =
+    exact AlgebraicGeometry.Scheme.isoOfEq_hom_ι _ _
+  have hNat : Eo.map m ≫ (AlgebraicGeometry.opensDiagramι D' J₀ V).app Jt =
+      (AlgebraicGeometry.opensDiagramι D' J₀ V).app J ≫ D'.map J.hom := by
+    simpa [Eo, m] using (AlgebraicGeometry.opensDiagramι D' J₀ V).naturality m
+  have hProj : d.π.app Jt ≫ (AlgebraicGeometry.opensDiagramι D' J₀ V).app Jt =
       (c'.π.app J₀ ⁻¹ᵁ V).ι ≫ c'.π.app J₀ := by
-    dsimp [d, opensCone, opensDiagramι, Jt]
-    exact Scheme.Hom.resLE_comp_ι _ _
+    dsimp [d, AlgebraicGeometry.opensCone, AlgebraicGeometry.opensDiagramι, Jt]
+    exact AlgebraicGeometry.Scheme.Hom.resLE_comp_ι _ _
   have hStageBase : d.π.app Jt ≫ eT.hom ≫ V.ι =
       (c'.π.app J₀ ⁻¹ᵁ V).ι ≫ c'.π.app J₀ := by
     rw [heT]
@@ -266,28 +268,28 @@ theorem isIntegralHom_product {I : Type u} (S : Scheme.{u})
     apply (cancel_mono U.ι).1
     change eOpen.hom ≫ ((qhom ∣_ U) ≫ U.ι) =
       Eo.map m ≫ eT.hom ≫ ((eS.hom ∣_ U) ≫ U.ι)
-    rw [morphismRestrict_ι, morphismRestrict_ι]
+    rw [AlgebraicGeometry.morphismRestrict_ι, AlgebraicGeometry.morphismRestrict_ι]
     calc
-      _ = (opensDiagramι D' J₀ V).app J ≫ qhom := by
+      _ = (AlgebraicGeometry.opensDiagramι D' J₀ V).app J ≫ qhom := by
         change (eOpen.hom ≫ qpre.ι) ≫ qhom = _
         rw [heOpen]
-      _ = (opensDiagramι D' J₀ V).app J ≫ D'.map J.hom ≫ eS.hom := by
+      _ = (AlgebraicGeometry.opensDiagramι D' J₀ V).app J ≫ D'.map J.hom ≫ eS.hom := by
         rw [hcompJ]
-      _ = Eo.map m ≫ (opensDiagramι D' J₀ V).app Jt ≫ eS.hom := by
+      _ = Eo.map m ≫ (AlgebraicGeometry.opensDiagramι D' J₀ V).app Jt ≫ eS.hom := by
         rw [reassoc_of% hNat]
       _ = Eo.map m ≫ eT.hom ≫ V.ι ≫ eS.hom := by
         simpa [Category.assoc] using
           (congrArg (fun k => Eo.map m ≫ k ≫ eS.hom) heT).symm
   have hEX : eX.hom ≫ (g ⁻¹ᵁ U).ι = (c'.π.app J₀ ⁻¹ᵁ V).ι := by
     change (c'.pt.isoOfEq hOpen).hom ≫ (g ⁻¹ᵁ U).ι = _
-    exact Scheme.isoOfEq_hom_ι c'.pt hOpen
+    exact AlgebraicGeometry.Scheme.isoOfEq_hom_ι c'.pt hOpen
   have hscheme : d.π.app J ≫ eOpen.hom ≫ (qhom ∣_ U) = eX.hom ≫ (g ∣_ U) := by
     apply (cancel_mono U.ι).1
     change d.π.app J ≫ (eOpen.hom ≫ (qhom ∣_ U)) ≫ U.ι = (eX.hom ≫ (g ∣_ U)) ≫ U.ι
     rw [hRestrictStage]
     change d.π.app J ≫ Eo.map m ≫ eT.hom ≫ ((eS.hom ∣_ U) ≫ U.ι) =
       eX.hom ≫ ((g ∣_ U) ≫ U.ι)
-    rw [morphismRestrict_ι, morphismRestrict_ι, hbase]
+    rw [AlgebraicGeometry.morphismRestrict_ι, AlgebraicGeometry.morphismRestrict_ι, hbase]
     change (c'.π.app J₀ ⁻¹ᵁ V).ι ≫ g = (eX.hom ≫ (g ⁻¹ᵁ U).ι) ≫ g
     rw [hEX]
     rfl
@@ -302,7 +304,7 @@ theorem isIntegralHom_product {I : Type u} (S : Scheme.{u})
       ((qhom ∣_ U).appTop).hom.comp U.topIso.inv.hom := by
     have hsq : U.topIso.hom ≫ qhom.appLE U qpre le_rfl =
         (qhom.resLE U qpre le_rfl).appTop ≫ qpre.topIso.hom :=
-      (arrowResLEAppIso qhom U qpre le_rfl).hom.w
+      (AlgebraicGeometry.arrowResLEAppIso qhom U qpre le_rfl).hom.w
     have hUtop : U.topIso.inv ≫ U.topIso.hom = 𝟙 _ := U.topIso.inv_hom_id
     have hVtop : qpre.topIso.hom ≫ qpre.topIso.inv = 𝟙 _ := qpre.topIso.hom_inv_id
     have hcat' : qhom.appLE U qpre le_rfl ≫ qpre.topIso.inv =
@@ -323,25 +325,25 @@ theorem isIntegralHom_product {I : Type u} (S : Scheme.{u})
         _ = U.topIso.inv ≫ (qhom.resLE U qpre le_rfl).appTop := by
           simp only [Category.assoc, hVtop, Category.comp_id]
     have hcat : qhom.app U ≫ qpre.topIso.inv = U.topIso.inv ≫ (qhom ∣_ U).appTop := by
-      simpa only [qhom.app_eq_appLE, ← Scheme.Hom.resLE_eq_morphismRestrict] using hcat'
+      simpa only [qhom.app_eq_appLE, ← AlgebraicGeometry.Scheme.Hom.resLE_eq_morphismRestrict] using hcat'
     simpa only [CommRingCat.hom_comp, RingHom.comp_assoc] using
       congrArg CommRingCat.Hom.hom hcat
   have hAppEq : ((d.π.app J).appTop).hom.comp
       ((eOpen.hom.appTop).hom.comp (((qhom ∣_ U).appTop).hom)) =
       (eX.hom.appTop).hom.comp (((g ∣_ U).appTop).hom) := by
-    have h := congrArg (fun k : Scheme.Hom _ _ => k.appTop) hscheme
-    simp only [Scheme.Hom.comp_appTop] at h
+    have h := congrArg (fun k : AlgebraicGeometry.Scheme.Hom _ _ => k.appTop) hscheme
+    simp only [AlgebraicGeometry.Scheme.Hom.comp_appTop] at h
     simpa only [CommRingCat.hom_comp] using congrArg CommRingCat.Hom.hom h
   have hgRestrict : gpre.topIso.hom.hom.comp
       (((g ∣_ U).appTop).hom.comp U.topIso.inv.hom) = (g.app U).hom := by
     have hsq : U.topIso.hom ≫ g.appLE U gpre le_rfl =
         (g.resLE U gpre le_rfl).appTop ≫ gpre.topIso.hom :=
-      (arrowResLEAppIso g U gpre le_rfl).hom.w
+      (AlgebraicGeometry.arrowResLEAppIso g U gpre le_rfl).hom.w
     have hcat' : U.topIso.inv ≫ (g.resLE U gpre le_rfl).appTop ≫ gpre.topIso.hom =
         g.appLE U gpre le_rfl := by
       rw [← hsq, Iso.inv_hom_id_assoc]
     have hcat : U.topIso.inv ≫ (g ∣_ U).appTop ≫ gpre.topIso.hom = g.app U := by
-      simpa only [← Scheme.Hom.resLE_eq_morphismRestrict, g.app_eq_appLE] using hcat'
+      simpa only [← AlgebraicGeometry.Scheme.Hom.resLE_eq_morphismRestrict, g.app_eq_appLE] using hcat'
     simpa only [CommRingCat.hom_comp, RingHom.comp_assoc] using
       congrArg CommRingCat.Hom.hom hcat
   have hMap : φ.comp fC = (g.app U).hom := by
@@ -366,7 +368,7 @@ theorem isIntegralHom_product {I : Type u} (S : Scheme.{u})
           (((g ∣_ U).appTop).hom.comp U.topIso.inv.hom) := by
           have hid : (eX.inv.appTop).hom.comp (eX.hom.appTop).hom = RingHom.id _ := by
             have hidCat : eX.hom.appTop ≫ eX.inv.appTop = 𝟙 _ := by
-              rw [← Scheme.Hom.comp_appTop]
+              rw [← AlgebraicGeometry.Scheme.Hom.comp_appTop]
               simp
             simpa only [CommRingCat.hom_comp, CommRingCat.hom_id] using
               congrArg CommRingCat.Hom.hom hidCat
@@ -376,7 +378,7 @@ theorem isIntegralHom_product {I : Type u} (S : Scheme.{u})
   have hElt : φ s' = s := by
     have hIso : (eX.inv.appTop).hom.comp (eX.hom.appTop).hom = RingHom.id _ := by
       have hIsoCat : eX.hom.appTop ≫ eX.inv.appTop = 𝟙 _ := by
-        rw [← Scheme.Hom.comp_appTop]
+        rw [← AlgebraicGeometry.Scheme.Hom.comp_appTop]
         simp
       simpa only [CommRingCat.hom_comp, CommRingCat.hom_id] using
         congrArg CommRingCat.Hom.hom hIsoCat
@@ -404,3 +406,4 @@ theorem isIntegralHom_product {I : Type u} (S : Scheme.{u})
 end AlgebraicGeometry
 
 end
+end Stacks

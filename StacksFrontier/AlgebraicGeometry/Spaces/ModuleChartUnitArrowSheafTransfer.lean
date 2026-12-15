@@ -114,15 +114,17 @@ else, so that the reconciliation is spent once rather than inside a composite.
 * [Stacks Project, Tag 03LW](https://stacks.math.columbia.edu/tag/03LW)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory Opposite
+open _root_.CategoryTheory Opposite
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {X Y U : AlgebraicSpaces B S hS}
 
 /-! ### The unit of étale restriction of sheaves of sets, in the module spelling -/
@@ -140,12 +142,12 @@ identification to this definition's body; passing the arrow raw makes the clause
 unstateable, as this file's implementation notes record. -/
 def moduleSheafRestrictionUnitApp (τ : U ⟶ X) (hτ : IsEtale B S hS τ.hom)
     (F : Modules.{u, u} B S hS X.obj X.property) :
-    (Sheaf.moduleSheafFunctor (structureRingSheaf B S hS X)).obj F ⟶
-      (Sheaf.moduleSheafFunctor (structureRingSheaf B S hS X)).obj
+    (CategoryTheory.Sheaf.moduleSheafFunctor (structureRingSheaf B S hS X)).obj F ⟶
+      (CategoryTheory.Sheaf.moduleSheafFunctor (structureRingSheaf B S hS X)).obj
         ((modulePushforward B S hS τ).obj
           ((etaleModulePullback.{u, u} B S hS τ hτ).obj F)) :=
   (smallEtaleSetRestrictionAdjunction B S hS τ hτ).unit.app
-    ((Sheaf.moduleSheafFunctor (structureRingSheaf B S hS X)).obj F)
+    ((CategoryTheory.Sheaf.moduleSheafFunctor (structureRingSheaf B S hS X)).obj F)
 
 /-- **The comparison of the two units of étale restriction, at the name
 `AlgebraicGeometry.Space.moduleSheafRestrictionUnitApp`.**  The sheaf of sets underlying the unit
@@ -157,7 +159,7 @@ which crosses between the two spellings of the target; this restatement is a dec
 own so that the crossing is spent here and nowhere else. -/
 theorem moduleSheafFunctor_map_etaleModulePullbackAdjunction_unit_app_eq (τ : U ⟶ X)
     (hτ : IsEtale B S hS τ.hom) (F : Modules.{u, u} B S hS X.obj X.property) :
-    (Sheaf.moduleSheafFunctor (structureRingSheaf B S hS X)).map
+    (CategoryTheory.Sheaf.moduleSheafFunctor (structureRingSheaf B S hS X)).map
         ((etaleModulePullbackAdjunction B S hS τ hτ).unit.app F) =
       moduleSheafRestrictionUnitApp B S hS τ hτ F :=
   moduleSheafFunctor_map_etaleModulePullbackAdjunction_unit_app B S hS τ hτ F
@@ -182,7 +184,7 @@ is `AlgebraicGeometry.Space.moduleSheafFunctor_map_modulePushforward_map`, which
 so this is the previous comparison under `(smallEtaleDirectImage f).map`. -/
 theorem moduleSheafFunctor_map_modulePushforward_map_unit_app (f : X ⟶ Y) {τ : U ⟶ X}
     (hτ : IsEtale B S hS τ.hom) (F : Modules.{u, u} B S hS X.obj X.property) :
-    (Sheaf.moduleSheafFunctor (structureRingSheaf B S hS Y)).map
+    (CategoryTheory.Sheaf.moduleSheafFunctor (structureRingSheaf B S hS Y)).map
         ((modulePushforward B S hS f).map
           ((etaleModulePullbackAdjunction B S hS τ hτ).unit.app F)) =
       (smallEtaleDirectImage B S hS f).map (moduleSheafRestrictionUnitApp B S hS τ hτ F) :=
@@ -192,3 +194,4 @@ theorem moduleSheafFunctor_map_modulePushforward_map_unit_app (f : X ⟶ Y) {τ 
 end AlgebraicGeometry.Space
 
 end
+end Stacks

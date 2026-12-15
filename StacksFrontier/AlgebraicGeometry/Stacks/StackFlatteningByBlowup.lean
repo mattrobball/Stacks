@@ -39,15 +39,17 @@ quasi-separated, `V` quasi-compact and `𝒳_V ⟶ V` flat and locally of finite
 * [Stacks Project, Tag 0CQ4](https://stacks.math.columbia.edu/tag/0CQ4)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u w
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **An open subspace disjoint from a closed subspace pulls back into the complement.** For
 `b : A' ⟶ A`, an open subspace `V ⊆ A` and a closed subspace `Z ⊆ A` with disjoint point sets,
@@ -71,8 +73,9 @@ theorem preimage_le_openComplement_preimage_of_disjoint {A A' : AlgebraicSpaces 
 end AlgebraicGeometry.Space
 
 namespace AlgebraicGeometry.Stack.AlgebraicStacks
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- Pullbacks of presheaves on the big fppf site of `S` (instance search times out without this
 shortcut). -/
@@ -102,7 +105,7 @@ theorem isQuasiCompactMorphism_isQuasiSeparated_comp_fst_of_isClosedImmersion
   exact isQuasiSeparated_comp B S hS _ _
     (isQuasiSeparated_of_isSeparated B S hS (isSeparated_of_isClosedImmersion B S hS i hi))
     (isQuasiSeparated_baseChange_of_isTwoFibreProduct B S hS f g _
-      (Bicategory.isTwoFibreProduct_swap hQ) hfs)
+      (CategoryTheory.Bicategory.isTwoFibreProduct_swap hQ) hfs)
 
 /-- **[Stacks, Tag 0CQ4], from the statement of [Stacks, Tag 087E].** Let `f : 𝒳 ⟶ Y` be a
 1-morphism from an algebraic stack to an algebraic space and `V ⊆ Y` an open subspace, with `Y`
@@ -184,7 +187,7 @@ theorem exists_isAdmissibleBlowup_isClosedSubstack_isFlat_isFinitePresentation
   -- the chart `U_{Y'} ⟶ 𝒳_{Y'}`
   let Q :=
     twoFibreProductSquare B S hS (algebraicSpaceStackMap.{u, w} B S hS Y'.property hY b.hom) f
-  have hQ : Bicategory.IsTwoFibreProduct Q := isTwoFibreProduct_twoFibreProductSquare B S hS _ f
+  have hQ : CategoryTheory.Bicategory.IsTwoFibreProduct Q := isTwoFibreProduct_twoFibreProductSquare B S hS _ f
   let P := Space.strictTransformPullback B S hS g b
   obtain ⟨c', hc'sm, hc'su, ⟨ec'⟩, -⟩ := Stack.exists_smooth_surjective_baseChangedChart B S hS
     hY Y'.property hUsp P.property f b.hom c φ ec (IsPullback.of_hasPullback φ b.hom).flip Q hQ
@@ -207,3 +210,4 @@ theorem exists_isAdmissibleBlowup_isClosedSubstack_isFlat_isFinitePresentation
 end AlgebraicGeometry.Stack.AlgebraicStacks
 
 end
+end Stacks

@@ -80,15 +80,17 @@ two inputs above.
 * [Stacks Project, Tag 0BEJ](https://stacks.math.columbia.edu/tag/0BEJ)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory TopologicalSpace
+open _root_.CategoryTheory _root_.TopologicalSpace
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
-variable (k : Type u) [Field k] {X : Scheme.{u}} (f : X ⟶ Spec (.of k)) [IsProper f] {r : ℕ}
+variable (k : Type u) [Field k] {X : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ AlgebraicGeometry.Spec (.of k)) [AlgebraicGeometry.IsProper f] {r : ℕ}
   (L : Fin r → X.Modules)
   [∀ i, SheafOfModules.IsInvertible X.presheaf X.ringCatSheaf.property (L i)]
 
@@ -103,14 +105,14 @@ of its proof: `hbase` is Tag 0AYT on zero-dimensional support, and `hstep` is th
 first-difference identity obtained there from a regular meromorphic section of `𝓛_i` and its
 ideal of denominators. Everything else in Tag 0BEM is now discharged. -/
 theorem exists_eulerPolynomial_twistedSheaf (dim : X.Modules → ℕ)
-    (hbase : ∀ (G : X.Modules) (hG : SheafOfModules.IsCoherent G), dim G = 0 →
+    (hbase : ∀ (G : X.Modules) (hG : Root.SheafOfModules.IsCoherent G), dim G = 0 →
       ∃ P : MvPolynomial (Fin r) ℚ, P.totalDegree ≤ 0 ∧
         ∀ n : Fin r → ℤ, MvPolynomial.eval (fun j => (n j : ℚ)) P
           = (@eulerCharacteristic k _ X f _ (twistedSheaf G L n)
               (@twistedSheaf_isCoherent X r G L _ hG n) : ℚ))
-    (hstep : ∀ (G : X.Modules) (hG : SheafOfModules.IsCoherent G), dim G ≠ 0 → ∀ i : Fin r,
-      ∃ (G₁ G₂ : X.Modules) (hG₁ : SheafOfModules.IsCoherent G₁)
-        (hG₂ : SheafOfModules.IsCoherent G₂), dim G₁ < dim G ∧ dim G₂ < dim G ∧
+    (hstep : ∀ (G : X.Modules) (hG : Root.SheafOfModules.IsCoherent G), dim G ≠ 0 → ∀ i : Fin r,
+      ∃ (G₁ G₂ : X.Modules) (hG₁ : Root.SheafOfModules.IsCoherent G₁)
+        (hG₂ : Root.SheafOfModules.IsCoherent G₂), dim G₁ < dim G ∧ dim G₂ < dim G ∧
         ∀ n : Fin r → ℤ,
           (@eulerCharacteristic k _ X f _ (twistedSheaf G L (Function.update n i (n i + 1)))
               (@twistedSheaf_isCoherent X r G L _ hG _) : ℚ)
@@ -120,7 +122,7 @@ theorem exists_eulerPolynomial_twistedSheaf (dim : X.Modules → ℕ)
                 (@twistedSheaf_isCoherent X r G₁ L _ hG₁ n) : ℚ)
               - (@eulerCharacteristic k _ X f _ (twistedSheaf G₂ L n)
                   (@twistedSheaf_isCoherent X r G₂ L _ hG₂ n) : ℚ))
-    (F : X.Modules) (hF : SheafOfModules.IsCoherent F)
+    (F : X.Modules) (hF : Root.SheafOfModules.IsCoherent F)
     (hdim : SheafOfModules.supp F ≠ ∅ →
       ((dim F : ℕ) : WithBot ℕ∞) ≤ topologicalKrullDim (SheafOfModules.supp F)) :
     ∃ P : MvPolynomial (Fin r) ℚ,
@@ -141,13 +143,13 @@ at rank one. This is `AlgebraicGeometry.exists_eulerPolynomial_twistedSheaf` wit
 replaced by that equality, the constant polynomial being supplied here. -/
 theorem exists_eulerPolynomial_twistedSheaf_of_eulerCharacteristic_twist_eq
     (dim : X.Modules → ℕ)
-    (hbase : ∀ (G : X.Modules) (hG : SheafOfModules.IsCoherent G), dim G = 0 →
+    (hbase : ∀ (G : X.Modules) (hG : Root.SheafOfModules.IsCoherent G), dim G = 0 →
       ∀ n : Fin r → ℤ, @eulerCharacteristic k _ X f _ (twistedSheaf G L n)
           (@twistedSheaf_isCoherent X r G L _ hG n)
         = @eulerCharacteristic k _ X f _ G hG)
-    (hstep : ∀ (G : X.Modules) (hG : SheafOfModules.IsCoherent G), dim G ≠ 0 → ∀ i : Fin r,
-      ∃ (G₁ G₂ : X.Modules) (hG₁ : SheafOfModules.IsCoherent G₁)
-        (hG₂ : SheafOfModules.IsCoherent G₂), dim G₁ < dim G ∧ dim G₂ < dim G ∧
+    (hstep : ∀ (G : X.Modules) (hG : Root.SheafOfModules.IsCoherent G), dim G ≠ 0 → ∀ i : Fin r,
+      ∃ (G₁ G₂ : X.Modules) (hG₁ : Root.SheafOfModules.IsCoherent G₁)
+        (hG₂ : Root.SheafOfModules.IsCoherent G₂), dim G₁ < dim G ∧ dim G₂ < dim G ∧
         ∀ n : Fin r → ℤ,
           (@eulerCharacteristic k _ X f _ (twistedSheaf G L (Function.update n i (n i + 1)))
               (@twistedSheaf_isCoherent X r G L _ hG _) : ℚ)
@@ -157,7 +159,7 @@ theorem exists_eulerPolynomial_twistedSheaf_of_eulerCharacteristic_twist_eq
                 (@twistedSheaf_isCoherent X r G₁ L _ hG₁ n) : ℚ)
               - (@eulerCharacteristic k _ X f _ (twistedSheaf G₂ L n)
                   (@twistedSheaf_isCoherent X r G₂ L _ hG₂ n) : ℚ))
-    (F : X.Modules) (hF : SheafOfModules.IsCoherent F)
+    (F : X.Modules) (hF : Root.SheafOfModules.IsCoherent F)
     (hdim : SheafOfModules.supp F ≠ ∅ →
       ((dim F : ℕ) : WithBot ℕ∞) ≤ topologicalKrullDim (SheafOfModules.supp F)) :
     ∃ P : MvPolynomial (Fin r) ℚ,
@@ -175,3 +177,4 @@ theorem exists_eulerPolynomial_twistedSheaf_of_eulerCharacteristic_twist_eq
 end AlgebraicGeometry
 
 end
+end Stacks

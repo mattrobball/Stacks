@@ -23,19 +23,21 @@ algebraic stack along a scheme-valued point as the automorphism presheaf of that
 * `CategoryTheory.TwoFibreProductOver.InertiaFibre.equivalenceOver`: the equivalence over `𝒯`.
 -/
 
+namespace Stacks
 @[expose] public section
 
 namespace CategoryTheory.TwoFibreProductOver.InertiaFibre
+open scoped _root_.CategoryTheory
 
-open DiagonalFibre (VertHom isHomLift_eqToHom_of_id)
+open _root_.Stacks.CategoryTheory.TwoFibreProductOver.DiagonalFibre (VertHom isHomLift_eqToHom_of_id)
 
 universe v₁ v₂ v₃ v₄ u₁ u₂ u₃ u₄
 
-variable {𝒞 : Type u₁} [Category.{v₁} 𝒞] {X : Type u₃} [Category.{v₃} X]
-  {𝒯 : Type u₂} [Category.{v₂} 𝒯] {𝒴 : Type u₄} [Category.{v₄} 𝒴]
+variable {𝒞 : Type u₁} [CategoryTheory.Category.{v₁} 𝒞] {X : Type u₃} [CategoryTheory.Category.{v₃} X]
+  {𝒯 : Type u₂} [CategoryTheory.Category.{v₂} 𝒯] {𝒴 : Type u₄} [CategoryTheory.Category.{v₄} 𝒴]
 variable {p : X ⥤ 𝒞} {p𝒯 : 𝒯 ⥤ 𝒞} {q : 𝒴 ⥤ 𝒞} {F : X ⥤ 𝒴} {Y : 𝒯 ⥤ X}
 
-attribute [local implicit_reducible] _root_.CategoryTheory.TwoFibreProductOver.fst
+attribute [local implicit_reducible] fst
   RelativeInertia.π
 
 /-- The 2-fibre product of the point `Y` with the forgetful functor of the relative inertia. -/
@@ -48,20 +50,20 @@ lemma map_eq_id_of_isHomLift (hF : F ⋙ q = p) [q.Faithful] {x : X} {c : 𝒞} 
     (hφ : p.IsHomLift (𝟙 c) φ) : F.map φ = 𝟙 (F.obj x) := by
   have := hφ
   apply q.map_injective
-  have h := Functor.congr_hom hF φ
-  rw [IsHomLift.fac' p (𝟙 c) φ] at h
-  simp only [Functor.comp_map, Category.id_comp, eqToHom_trans] at h
+  have h := CategoryTheory.Functor.congr_hom hF φ
+  rw [CategoryTheory.IsHomLift.fac' p (𝟙 c) φ] at h
+  simp only [CategoryTheory.Functor.comp_map, CategoryTheory.Category.id_comp, CategoryTheory.eqToHom_trans] at h
   rw [h, q.map_id]
   simp
 
 /-- An endomorphism `α` with `F α = 𝟙` lies over an identity. -/
 lemma isHomLift_auto (hF : F ⋙ q = p) (A : RelativeInertia F) :
     p.IsHomLift (𝟙 (p.obj A.obj)) A.auto.asIso.hom := by
-  refine IsHomLift.of_fac' p _ _ rfl rfl ?_
-  have h := Functor.congr_hom hF A.auto.asIso.hom
-  rw [Functor.comp_map, A.cond, q.map_id] at h
-  simp only [eqToHom_refl, Category.comp_id]
-  simpa [eqToHom_comp_iff, comp_eqToHom_iff] using h.symm
+  refine CategoryTheory.IsHomLift.of_fac' p _ _ rfl rfl ?_
+  have h := CategoryTheory.Functor.congr_hom hF A.auto.asIso.hom
+  rw [CategoryTheory.Functor.comp_map, A.cond, q.map_id] at h
+  simp only [CategoryTheory.eqToHom_refl, CategoryTheory.Category.comp_id]
+  simpa [CategoryTheory.eqToHom_comp_iff, CategoryTheory.comp_eqToHom_iff] using h.symm
 
 /-- The conjugate of the automorphism of an object of the 2-fibre product to `Y a`. -/
 def conjOf (A : Fib p p𝒯 F Y) : Y.obj A.x ⟶ Y.obj A.x :=
@@ -70,7 +72,7 @@ def conjOf (A : Fib p p𝒯 F Y) : Y.obj A.x ⟶ Y.obj A.x :=
 /-- The inverse of the structure isomorphism of an object of the 2-fibre product is vertical. -/
 private lemma isHomLift_inv_iso (A : Fib p p𝒯 F Y) : p.IsHomLift (𝟙 A.base) A.iso.inv := by
   have hv := A.vertical
-  simpa using IsHomLift.lift_id_inv_isIso p A.base A.iso.hom
+  simpa using CategoryTheory.IsHomLift.lift_id_inv_isIso p A.base A.iso.hom
 
 lemma isHomLift_conjOf (hF : F ⋙ q = p) (A : Fib p p𝒯 F Y) :
     p.IsHomLift (𝟙 (p𝒯.obj A.x)) (conjOf A) := by
@@ -83,7 +85,7 @@ lemma isHomLift_conjOf (hF : F ⋙ q = p) (A : Fib p p𝒯 F Y) :
     exact h
   have h : p.IsHomLift (𝟙 A.base ≫ 𝟙 A.base ≫ 𝟙 A.base) (conjOf A) := by
     unfold conjOf; infer_instance
-  simp only [Category.id_comp] at h
+  simp only [CategoryTheory.Category.id_comp] at h
   rw [A.hx]
   exact h
 
@@ -93,7 +95,7 @@ def sectOf (hF : F ⋙ q = p) (A : Fib p p𝒯 F Y) : VertHom p p𝒯 Y Y A.x :=
 
 lemma inv_comp_map (A B : Fib p p𝒯 F Y) (u : A ⟶ B) :
     A.iso.inv ≫ Y.map u.a = u.b.hom ≫ B.iso.inv := by
-  rw [Iso.inv_comp_eq, ← Category.assoc, Iso.eq_comp_inv]
+  rw [CategoryTheory.Iso.inv_comp_eq, ← CategoryTheory.Category.assoc, CategoryTheory.Iso.eq_comp_inv]
   exact u.w
 
 lemma conjOf_naturality (A B : Fib p p𝒯 F Y) (u : A ⟶ B) :
@@ -102,24 +104,24 @@ lemma conjOf_naturality (A B : Fib p p𝒯 F Y) (u : A ⟶ B) :
   have hc : A.y.auto.asIso.hom ≫ u.b.hom = u.b.hom ≫ B.y.auto.asIso.hom := u.b.comm.symm
   unfold conjOf
   calc (A.iso.hom ≫ A.y.auto.asIso.hom ≫ A.iso.inv) ≫ Y.map u.a
-      = A.iso.hom ≫ A.y.auto.asIso.hom ≫ (A.iso.inv ≫ Y.map u.a) := by simp only [Category.assoc]
+      = A.iso.hom ≫ A.y.auto.asIso.hom ≫ (A.iso.inv ≫ Y.map u.a) := by simp only [CategoryTheory.Category.assoc]
     _ = A.iso.hom ≫ (A.y.auto.asIso.hom ≫ u.b.hom) ≫ B.iso.inv := by
-        rw [inv_comp_map A B u]; simp only [Category.assoc]
+        rw [inv_comp_map A B u]; simp only [CategoryTheory.Category.assoc]
     _ = (A.iso.hom ≫ u.b.hom) ≫ B.y.auto.asIso.hom ≫ B.iso.inv := by
-        rw [hc]; simp only [Category.assoc]
+        rw [hc]; simp only [CategoryTheory.Category.assoc]
     _ = Y.map u.a ≫ B.iso.hom ≫ B.y.auto.asIso.hom ≫ B.iso.inv := by
-        rw [hw]; simp only [Category.assoc]
+        rw [hw]; simp only [CategoryTheory.Category.assoc]
 
-variable (hp : p.IsFiberedInGroupoids) (hF : F ⋙ q = p) (hY : Y ⋙ p = p𝒯)
+variable (hp : (Functor.IsFiberedInGroupoids p)) (hF : F ⋙ q = p) (hY : Y ⋙ p = p𝒯)
 
 /-- The presheaf on `𝒯` of vertical automorphisms of the point `Y`. -/
 noncomputable abbrev autPresheaf : 𝒯ᵒᵖ ⥤ Type v₃ := VertHom.presheaf hp hY hY
 
 /-- The comparison functor from the 2-fibre product to the category of elements. -/
 noncomputable def toElements :
-    Fib p p𝒯 F Y ⥤ (presheafOfCategories (autPresheaf hp hY ⋙ typeToCat)).obj where
-  obj A := ⟨A.x, Discrete.mk (sectOf hF A)⟩
-  map {A B} u := ⟨u.a, Discrete.eqToHom
+    Fib p p𝒯 F Y ⥤ (presheafOfCategories (autPresheaf hp hY ⋙ CategoryTheory.typeToCat)).obj where
+  obj A := ⟨A.x, CategoryTheory.Discrete.mk (sectOf hF A)⟩
+  map {A B} u := ⟨u.a, CategoryTheory.Discrete.eqToHom
     (VertHom.restrict_uniq hp hY hY u.a (sectOf hF B) (sectOf hF A)
       (conjOf_naturality A B u))⟩
   map_id _ := PresheafOfCategories.elements_hom_ext _ _ rfl
@@ -128,16 +130,16 @@ noncomputable def toElements :
 variable [q.Faithful]
 
 include hp in
-lemma isIso_vertHom (a : 𝒯) (m : VertHom p p𝒯 Y Y a) : IsIso m.val := by
+lemma isIso_vertHom (a : 𝒯) (m : VertHom p p𝒯 Y Y a) : CategoryTheory.IsIso m.val := by
   have hm := m.property
   have := hp.isStronglyCartesian_homLift (𝟙 (p𝒯.obj a)) m.val
-  exact Functor.IsStronglyCartesian.isIso_of_base_isIso p (𝟙 (p𝒯.obj a)) m.val
+  exact CategoryTheory.Functor.IsStronglyCartesian.isIso_of_base_isIso p (𝟙 (p𝒯.obj a)) m.val
 
 /-- The object of the inertia attached to a vertical automorphism of `Y a`. -/
 noncomputable def inertiaOf (a : 𝒯) (m : VertHom p p𝒯 Y Y a) : RelativeInertia F :=
   haveI := isIso_vertHom hp a m
   { obj := Y.obj a
-    auto := Aut.of (asIso m.val)
+    auto := CategoryTheory.Aut.of (CategoryTheory.asIso m.val)
     cond := map_eq_id_of_isHomLift hF m.val m.property }
 
 /-- The object of the 2-fibre product attached to a vertical automorphism of `Y a`. -/
@@ -146,19 +148,19 @@ noncomputable def objOf (a : 𝒯) (m : VertHom p p𝒯 Y Y a) : Fib p p𝒯 F Y
   x := a
   y := inertiaOf hp hF a m
   hx := rfl
-  hy := Functor.congr_obj hY a
-  iso := Iso.refl _
-  vertical := IsHomLift.id (Functor.congr_obj hY a)
+  hy := CategoryTheory.Functor.congr_obj hY a
+  iso := CategoryTheory.Iso.refl _
+  vertical := CategoryTheory.IsHomLift.id (CategoryTheory.Functor.congr_obj hY a)
 
 lemma isHomLift_π_map {A B : RelativeInertia F} {c d : 𝒞} (f : c ⟶ d) (b : A ⟶ B)
     (h : p.IsHomLift f b.hom) : (RelativeInertia.π F ⋙ p).IsHomLift f b :=
-  IsHomLift.of_fac' _ _ _ (IsHomLift.domain_eq p f b.hom) (IsHomLift.codomain_eq p f b.hom)
-    (IsHomLift.fac' p f b.hom)
+  CategoryTheory.IsHomLift.of_fac' _ _ _ (CategoryTheory.IsHomLift.domain_eq p f b.hom) (CategoryTheory.IsHomLift.codomain_eq p f b.hom)
+    (CategoryTheory.IsHomLift.fac' p f b.hom)
 
 include hF in
 /-- The comparison functor from the category of elements back to the 2-fibre product. -/
 noncomputable def ofElements :
-    (presheafOfCategories (autPresheaf hp hY ⋙ typeToCat)).obj ⥤ Fib p p𝒯 F Y where
+    (presheafOfCategories (autPresheaf hp hY ⋙ CategoryTheory.typeToCat)).obj ⥤ Fib p p𝒯 F Y where
   obj P := objOf hp hF hY P.base P.fiber.as
   map {P Q} u :=
     { hbase := p𝒯.map u.base
@@ -167,15 +169,15 @@ noncomputable def ofElements :
         { hom := Y.map u.base
           comm := by
             have hfib : P.fiber.as = VertHom.restrict hp hY hY u.base Q.fiber.as :=
-              Discrete.eq_of_hom u.fiber
+              CategoryTheory.Discrete.eq_of_hom u.fiber
             change Y.map u.base ≫ Q.fiber.as.val = P.fiber.as.val ≫ Y.map u.base
             rw [hfib]
             exact (VertHom.restrict_fac hp hY hY u.base Q.fiber.as).symm }
-      ha := IsHomLift.map p𝒯 u.base
+      ha := CategoryTheory.IsHomLift.map p𝒯 u.base
       hb := isHomLift_π_map _ _ (VertHom.isHomLift_map hY u.base)
       w := by
         change Y.map u.base ≫ 𝟙 _ = 𝟙 _ ≫ Y.map u.base
-        rw [Category.comp_id, Category.id_comp] }
+        rw [CategoryTheory.Category.comp_id, CategoryTheory.Category.id_comp] }
   map_id P := Hom.ext' rfl (RelativeInertiaHom.ext (Y.map_id P.base))
   map_comp u v := Hom.ext' rfl (RelativeInertiaHom.ext (Y.map_comp u.base v.base))
 
@@ -184,50 +186,50 @@ lemma isHomLift_iso_inv (A : Fib p p𝒯 F Y) : p.IsHomLift (𝟙 A.base) A.iso.
 
 lemma isHomLift_eqToHom_of_base (A : Fib p p𝒯 F Y) {Z W : X} (φ : Z ⟶ W) {R T : 𝒞}
     (e : R = T) (hR : A.base = R)
-    (h : p.IsHomLift (𝟙 A.base) φ) : p.IsHomLift (eqToHom e) φ := by
+    (h : p.IsHomLift (𝟙 A.base) φ) : p.IsHomLift (CategoryTheory.eqToHom e) φ := by
   subst hR e
   exact h
 
 /-- The unit of the equivalence. -/
 noncomputable def unitIso : 𝟭 (Fib p p𝒯 F Y) ≅ toElements hp hF hY ⋙ ofElements hp hF hY :=
-  NatIso.ofComponents
+  CategoryTheory.NatIso.ofComponents
     (fun A =>
       { hom :=
-          { hbase := eqToHom A.hx.symm
+          { hbase := CategoryTheory.eqToHom A.hx.symm
             a := 𝟙 A.x
             b :=
               { hom := A.iso.inv
                 comm := by
                   change A.iso.inv ≫ conjOf A = A.y.auto.asIso.hom ≫ A.iso.inv
                   simp [conjOf] }
-            ha := isHomLift_eqToHom_of_id p𝒯 (𝟙 A.x) A.hx rfl A.hx.symm (IsHomLift.id rfl)
+            ha := isHomLift_eqToHom_of_id p𝒯 (𝟙 A.x) A.hx rfl A.hx.symm (CategoryTheory.IsHomLift.id rfl)
             hb := isHomLift_π_map _ _
               (isHomLift_eqToHom_of_base A A.iso.inv A.hx.symm rfl (isHomLift_iso_inv A))
             w := by
               change Y.map (𝟙 A.x) ≫ 𝟙 _ = A.iso.hom ≫ A.iso.inv
               simp }
         inv :=
-          { hbase := eqToHom A.hx
+          { hbase := CategoryTheory.eqToHom A.hx
             a := 𝟙 A.x
             b :=
               { hom := A.iso.hom
                 comm := by
                   change A.iso.hom ≫ A.y.auto.asIso.hom = conjOf A ≫ A.iso.hom
                   simp [conjOf] }
-            ha := isHomLift_eqToHom_of_id p𝒯 (𝟙 A.x) rfl A.hx A.hx (IsHomLift.id rfl)
+            ha := isHomLift_eqToHom_of_id p𝒯 (𝟙 A.x) rfl A.hx A.hx (CategoryTheory.IsHomLift.id rfl)
             hb := by
               have hv := A.vertical
               exact isHomLift_π_map _ _ (isHomLift_eqToHom_of_base A A.iso.hom A.hx A.hx.symm hv)
             w := by
               change Y.map (𝟙 A.x) ≫ A.iso.hom = 𝟙 _ ≫ A.iso.hom
               simp }
-        hom_inv_id := Hom.ext' (Category.id_comp _) (RelativeInertiaHom.ext A.iso.inv_hom_id)
-        inv_hom_id := Hom.ext' (Category.id_comp _) (RelativeInertiaHom.ext A.iso.hom_inv_id) })
+        hom_inv_id := Hom.ext' (CategoryTheory.Category.id_comp _) (RelativeInertiaHom.ext A.iso.inv_hom_id)
+        inv_hom_id := Hom.ext' (CategoryTheory.Category.id_comp _) (RelativeInertiaHom.ext A.iso.hom_inv_id) })
     (by
       intro A B u
       refine Hom.ext' ?_ (RelativeInertiaHom.ext ?_)
       · change u.a ≫ 𝟙 B.x = 𝟙 A.x ≫ u.a
-        rw [Category.comp_id, Category.id_comp]
+        rw [CategoryTheory.Category.comp_id, CategoryTheory.Category.id_comp]
       · change u.b.hom ≫ B.iso.inv = A.iso.inv ≫ Y.map u.a
         exact (inv_comp_map A B u).symm)
 
@@ -239,26 +241,26 @@ lemma sectOf_objOf (a : 𝒯) (m : VertHom p p𝒯 Y Y a) : sectOf hF (objOf hp 
 /-- The counit of the equivalence. -/
 noncomputable def counitIso :
     ofElements hp hF hY ⋙ toElements hp hF hY ≅
-      𝟭 (presheafOfCategories (autPresheaf hp hY ⋙ typeToCat)).obj :=
-  NatIso.ofComponents
+      𝟭 (presheafOfCategories (autPresheaf hp hY ⋙ CategoryTheory.typeToCat)).obj :=
+  CategoryTheory.NatIso.ofComponents
     (fun P =>
-      { hom := ⟨𝟙 P.base, Discrete.eqToHom
+      { hom := ⟨𝟙 P.base, CategoryTheory.Discrete.eqToHom
           ((sectOf_objOf hp hF hY P.base P.fiber.as).trans
             (VertHom.restrict_id hp hY hY P.fiber.as).symm)⟩
-        inv := ⟨𝟙 P.base, Discrete.eqToHom
+        inv := ⟨𝟙 P.base, CategoryTheory.Discrete.eqToHom
           ((sectOf_objOf hp hF hY P.base P.fiber.as).symm.trans
             (VertHom.restrict_id hp hY hY (sectOf hF (objOf hp hF hY P.base P.fiber.as))).symm)⟩
         hom_inv_id := PresheafOfCategories.elements_hom_ext _ _ (by
           change 𝟙 P.base ≫ 𝟙 P.base = 𝟙 P.base
-          exact Category.id_comp _)
+          exact CategoryTheory.Category.id_comp _)
         inv_hom_id := PresheafOfCategories.elements_hom_ext _ _ (by
           change 𝟙 P.base ≫ 𝟙 P.base = 𝟙 P.base
-          exact Category.id_comp _) })
+          exact CategoryTheory.Category.id_comp _) })
     (by
       intro P Q u
       refine PresheafOfCategories.elements_hom_ext _ _ ?_
       change u.base ≫ 𝟙 Q.base = 𝟙 P.base ≫ u.base
-      exact (Category.comp_id _).trans (Category.id_comp _).symm)
+      exact (CategoryTheory.Category.comp_id _).trans (CategoryTheory.Category.id_comp _).symm)
 
 /-- **The fibre of the relative inertia over a point is the presheaf of vertical
 automorphisms.** The first projection of `𝒯 ×_{Y, X, π} I_{X/𝒴}` is equivalent over `𝒯` to the
@@ -266,7 +268,7 @@ category of elements of the presheaf of vertical automorphisms of `Y`. -/
 noncomputable def equivalenceOver :
     StacksRepresentableCFG.EquivalenceOver
       (fst p𝒯 (RelativeInertia.π F ⋙ p) p Y (RelativeInertia.π F))
-      (presheafOfCategories (autPresheaf hp hY ⋙ typeToCat)).p where
+      (presheafOfCategories (autPresheaf hp hY ⋙ CategoryTheory.typeToCat)).p where
   hom := ⟨toElements hp hF hY, rfl⟩
   inv := ⟨ofElements hp hF hY, rfl⟩
   unitIso := unitIso hp hF hY
@@ -274,18 +276,18 @@ noncomputable def equivalenceOver :
   unit_over := by
     refine StacksRepresentableCFG.whiskerRight_eq_eqToHom _ _ _ ?_
     intro A
-    refine IsHomLift.of_fac' (fst p𝒯 (RelativeInertia.π F ⋙ p) p Y (RelativeInertia.π F))
+    refine CategoryTheory.IsHomLift.of_fac' (fst p𝒯 (RelativeInertia.π F ⋙ p) p Y (RelativeInertia.π F))
       _ _ rfl rfl ?_
     change 𝟙 A.x = _
-    simp only [Category.id_comp, eqToHom_trans]
+    simp only [CategoryTheory.Category.id_comp, CategoryTheory.eqToHom_trans]
     rfl
   counit_over := by
     refine StacksRepresentableCFG.whiskerRight_eq_eqToHom _ _ _ ?_
     intro P
-    refine IsHomLift.of_fac'
-      (presheafOfCategories (autPresheaf hp hY ⋙ typeToCat)).p _ _ rfl rfl ?_
+    refine CategoryTheory.IsHomLift.of_fac'
+      (presheafOfCategories (autPresheaf hp hY ⋙ CategoryTheory.typeToCat)).p _ _ rfl rfl ?_
     change 𝟙 P.base = _
-    simp only [Category.id_comp, eqToHom_trans]
+    simp only [CategoryTheory.Category.id_comp, CategoryTheory.eqToHom_trans]
     rfl
 
 universe t in
@@ -297,8 +299,8 @@ both are lifted to a common value universe. -/
 theorem nonempty_equivalenceOver_fst_iff (G : 𝒯ᵒᵖ ⥤ Type t) :
     Nonempty (StacksRepresentableCFG.EquivalenceOver
         (fst p𝒯 (RelativeInertia.π F ⋙ p) p Y (RelativeInertia.π F))
-        (presheafOfCategories (G ⋙ typeToCat)).p) ↔
-      Nonempty (autPresheaf hp hY ⋙ uliftFunctor.{t, v₃} ≅ G ⋙ uliftFunctor.{v₃, t}) := by
+        (presheafOfCategories (G ⋙ CategoryTheory.typeToCat)).p) ↔
+      Nonempty (autPresheaf hp hY ⋙ CategoryTheory.uliftFunctor.{t, v₃} ≅ G ⋙ CategoryTheory.uliftFunctor.{v₃, t}) := by
   constructor
   · rintro ⟨E⟩
     exact (PresheafOfCategories.nonempty_equivalenceOver_iff (autPresheaf hp hY) G).1
@@ -310,3 +312,4 @@ theorem nonempty_equivalenceOver_fst_iff (G : 𝒯ᵒᵖ ⥤ Type t) :
 end CategoryTheory.TwoFibreProductOver.InertiaFibre
 
 end
+end Stacks

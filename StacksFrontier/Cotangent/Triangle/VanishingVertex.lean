@@ -51,13 +51,15 @@ files apply them to towers whose triangle they obtain elsewhere.
   differential sequence.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Pretriangulated
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.Pretriangulated
 
 universe u v wB wC
 
 namespace CommAlgCat
+open scoped _root_.CommAlgCat
 
 section Display
 
@@ -125,3 +127,4 @@ end Injective
 end CommAlgCat
 
 end
+end Stacks

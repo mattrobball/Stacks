@@ -149,6 +149,7 @@ transporting along `R ⧸ ⊥ ≅ R` costs more than the three-line `Submodule.l
 
 @[expose] public noncomputable section
 
+namespace Stacks
 open CategoryTheory CategoryTheory.Abelian
 
 universe u
@@ -420,3 +421,4 @@ theorem comp_self_eq_zero_of_hasProjectiveDimensionLT_two (B : ModuleCat.{u} P)
   Ext.eq_zero_of_hasProjectiveDimensionLT _ 2 (by lia)
 
 end Deformation.YonedaSquare
+end Stacks

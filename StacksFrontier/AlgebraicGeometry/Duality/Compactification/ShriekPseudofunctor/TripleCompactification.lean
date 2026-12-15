@@ -24,7 +24,7 @@ chase for the triple, `Stacks.Duality.CompositionData.tripleNat`, using [Stacks,
 -- This file uses the locally small derived-category models below, which are not
 -- global instances (see `StacksFrontier.Homology.DerivedCategory.LocallySmall`):
 -- `D(𝒪_X)` for a scheme.
-attribute [local instance] AlgebraicGeometry.Scheme.Modules.hasDerivedCategory
+attribute [local instance] Stacks.AlgebraicGeometry.Scheme.Modules.hasDerivedCategory
 
 @[expose] public noncomputable section
 
@@ -37,38 +37,38 @@ namespace Stacks.Duality
 /-! ### The data of the proof: three compactifications stacked over each other -/
 
 /-- Compactifications given by factorizations with equal proper parts are equal. -/
-theorem _root_.AlgebraicGeometry.CompactificationOf.ofFactorization_congr {X B : Scheme.{u}}
+theorem _root_.Stacks.AlgebraicGeometry.CompactificationOf.ofFactorization_congr {X B : Scheme.{u}}
     {h : X ⟶ B} (P : Scheme.{u}) (ι : X ⟶ P) {π π' : P ⟶ B} [IsOpenImmersion ι] [IsProper π]
     [IsProper π'] (w : ι ≫ π = h) (w' : ι ≫ π' = h) (e : π = π') :
-    CompactificationOf.ofFactorization P ι π w = CompactificationOf.ofFactorization P ι π' w' := by
+    AlgebraicGeometry.CompactificationOf.ofFactorization P ι π w = AlgebraicGeometry.CompactificationOf.ofFactorization P ι π' w' := by
   subst e
   rfl
 
-variable {S : Scheme.{u}} [IsNoetherian S]
+variable {S : Scheme.{u}} [AlgebraicGeometry.IsNoetherian S]
 
 /-- **The comparison of [Stacks, Tag 0AA0] between two compactifications given by factorizations
 with equal proper parts** is the transport along the equality of the proper parts. -/
-theorem compactificationUpperShriekIso_ofFactorization {Xf Yf : FTS S} (h : Xf ⟶ Yf)
-    (P : Scheme.{u}) [IsNoetherian P] (ι : Xf.left ⟶ P) {π π' : P ⟶ Yf.left} [IsOpenImmersion ι]
+theorem compactificationUpperShriekIso_ofFactorization {Xf Yf : AlgebraicGeometry.FTS S} (h : Xf ⟶ Yf)
+    (P : Scheme.{u}) [AlgebraicGeometry.IsNoetherian P] (ι : Xf.left ⟶ P) {π π' : P ⟶ Yf.left} [IsOpenImmersion ι]
     [IsProper π] [IsProper π'] (w : ι ≫ π = h.left) (w' : ι ≫ π' = h.left) (e : π = π') :
-    (compactificationUpperShriekIso h (CompactificationOf.ofFactorization P ι π w)
-        (CompactificationOf.ofFactorization P ι π' w')).hom =
+    (compactificationUpperShriekIso h (AlgebraicGeometry.CompactificationOf.ofFactorization P ι π w)
+        (AlgebraicGeometry.CompactificationOf.ofFactorization P ι π' w')).hom =
       (whiskerLeft (ObjectProperty.ι (isBoundedBelowQuasiCoherentAtModel Yf.left))
         (whiskerRight (congrN e).hom (pb ι)) :
-        compactificationUpperShriek h (CompactificationOf.ofFactorization P ι π w) ⟶
-          compactificationUpperShriek h (CompactificationOf.ofFactorization P ι π' w')) := by
+        compactificationUpperShriek h (AlgebraicGeometry.CompactificationOf.ofFactorization P ι π w) ⟶
+          compactificationUpperShriek h (AlgebraicGeometry.CompactificationOf.ofFactorization P ι π' w')) := by
   subst e
   rw [compactificationUpperShriekIso_refl, congrN_self, Iso.refl_hom, Iso.refl_hom,
     Functor.whiskerRight_id']
   exact (Functor.whiskerLeft_id _).symm
 
 /-- **An isomorphism of compactifications preserves the interior.** -/
-theorem _root_.AlgebraicGeometry.CompactificationOf.preservesInterior_of_isIso {S : Scheme.{u}}
-    {X : Over S} {j k : CompactificationOf X} (g : j ⟶ k)
-    [IsIso (CompactificationOf.Hom.map g)] : CompactificationOf.PreservesInterior g := by
-  have hinj : Function.Injective (CompactificationOf.Hom.map g).base :=
-    (CompactificationOf.Hom.map g).isOpenEmbedding.injective
-  have e := CompactificationOf.immersion_comp_homMap g
+theorem _root_.Stacks.AlgebraicGeometry.CompactificationOf.preservesInterior_of_isIso {S : Scheme.{u}}
+    {X : Over S} {j k : AlgebraicGeometry.CompactificationOf X} (g : j ⟶ k)
+    [IsIso (AlgebraicGeometry.CompactificationOf.Hom.map g)] : AlgebraicGeometry.CompactificationOf.PreservesInterior g := by
+  have hinj : Function.Injective (AlgebraicGeometry.CompactificationOf.Hom.map g).base :=
+    (AlgebraicGeometry.CompactificationOf.Hom.map g).isOpenEmbedding.injective
+  have e := AlgebraicGeometry.CompactificationOf.immersion_comp_homMap g
   ext x
   simp only [Set.mem_preimage, Set.mem_range]
   constructor
@@ -79,9 +79,9 @@ theorem _root_.AlgebraicGeometry.CompactificationOf.preservesInterior_of_isIso {
 
 /-- **Changing the compactification of the first morphism in the isomorphism of
 [Stacks, Tag 0ATX]** is composing with the comparison of [Stacks, Tag 0AA0]. -/
-theorem upperShriekCompIsoAtModel_change_inner {X Y Z : FTS S} {f : X ⟶ Y} {g : Y ⟶ Z}
-    (k : CompactificationOf (Over.mk (f ≫ g).left)) (j j' : CompactificationOf (Over.mk f.left))
-    (i : CompactificationOf (Over.mk g.left)) :
+theorem upperShriekCompIsoAtModel_change_inner {X Y Z : AlgebraicGeometry.FTS S} {f : X ⟶ Y} {g : Y ⟶ Z}
+    (k : AlgebraicGeometry.CompactificationOf (Over.mk (f ≫ g).left)) (j j' : AlgebraicGeometry.CompactificationOf (Over.mk f.left))
+    (i : AlgebraicGeometry.CompactificationOf (Over.mk g.left)) :
     upperShriekCompIsoAtModel k j' i =
       upperShriekCompIsoAtModel k j i ≪≫ isoWhiskerLeft (upperShriekPlusAtModel i)
         (compactificationUpperShriekIso f j j') := by
@@ -95,8 +95,8 @@ theorem upperShriekCompIsoAtModel_change_inner {X Y Z : FTS S} {f : X ⟶ Y} {g 
 
 section Triple
 
-variable {X Y Z T : FTS S} {f : X ⟶ Y} {g : Y ⟶ Z} {h : Z ⟶ T}
-  (E : CompositionData g h) (t : CompactificationOf (Over.mk (f.left ≫ E.top.immersion)))
+variable {X Y Z T : AlgebraicGeometry.FTS S} {f : X ⟶ Y} {g : Y ⟶ Z} {h : Z ⟶ T}
+  (E : CompositionData g h) (t : AlgebraicGeometry.CompactificationOf (Over.mk (f.left ≫ E.top.immersion)))
 
 namespace CompositionData
 
@@ -107,8 +107,8 @@ def tripleLeft : CompositionData f (g ≫ h) := ⟨E.outer, t⟩
 include t in
 /-- The compactification `X ⟶ X̄ ⟶ Ȳ ⟶ Z̄` of `(g ∘ f) ≫ i` for the compactification `Z ⟶ Z̄` of
 `h` of `E`. -/
-def tripleRightTop : CompactificationOf (Over.mk ((f ≫ g).left ≫ E.base.immersion)) :=
-  CompactificationOf.ofFactorization t.space t.immersion (t.toBase ≫ E.top.toBase) (by
+def tripleRightTop : AlgebraicGeometry.CompactificationOf (Over.mk ((f ≫ g).left ≫ E.base.immersion)) :=
+  AlgebraicGeometry.CompactificationOf.ofFactorization t.space t.immersion (t.toBase ≫ E.top.toBase) (by
     rw [← Category.assoc, t.immersion_comp_toBase']
     change (f.left ≫ E.top.immersion) ≫ E.top.toBase = _
     rw [Category.assoc, E.top.immersion_comp_toBase']
@@ -167,8 +167,8 @@ theorem tripleRight_innerImmersion_tripleMap :
 
 include t in
 /-- The compactification `X ⟶ V ⟶ W` of `X` over the compactification `W` of `g` of `E`. -/
-def tripleInnerTop : CompactificationOf (Over.mk (f.left ≫ E.inner.immersion)) :=
-  @CompactificationOf.ofFactorization X.left E.inner.space _ (tripleRight E t).innerSpace
+def tripleInnerTop : AlgebraicGeometry.CompactificationOf (Over.mk (f.left ≫ E.inner.immersion)) :=
+  @AlgebraicGeometry.CompactificationOf.ofFactorization X.left E.inner.space _ (tripleRight E t).innerSpace
     (tripleRight E t).innerImmersion (tripleMap E t) inferInstance (isProper_tripleMap E t)
     (tripleRight_innerImmersion_tripleMap E t)
 
@@ -236,17 +236,17 @@ def tripleComparisonHom : (tripleInner E t).inner ⟶ (tripleLeft E t).inner :=
 omit [AlgebraicGeometry.IsNoetherian S] in
 /-- The underlying morphism of `tripleComparisonHom` is `tripleComparison`. -/
 @[simp] theorem tripleComparisonHom_map :
-    CompactificationOf.Hom.map (tripleComparisonHom E t) = tripleComparison E t := rfl
+    AlgebraicGeometry.CompactificationOf.Hom.map (tripleComparisonHom E t) = tripleComparison E t := rfl
 
 /-- The underlying morphism of `tripleComparisonHom` is an isomorphism. -/
-instance : IsIso (CompactificationOf.Hom.map (tripleComparisonHom E t)) :=
+instance : IsIso (AlgebraicGeometry.CompactificationOf.Hom.map (tripleComparisonHom E t)) :=
   isIso_tripleComparison E t
 
 omit [AlgebraicGeometry.IsNoetherian S] in
 /-- The comparison `U' ⟶ U` preserves the interior, being an isomorphism. -/
 theorem preservesInterior_tripleComparisonHom :
-    CompactificationOf.PreservesInterior (tripleComparisonHom E t) :=
-  CompactificationOf.preservesInterior_of_isIso _
+    AlgebraicGeometry.CompactificationOf.PreservesInterior (tripleComparisonHom E t) :=
+  AlgebraicGeometry.CompactificationOf.preservesInterior_of_isIso _
 
 /-! ### The chase for the triple -/
 

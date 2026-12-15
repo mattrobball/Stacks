@@ -46,7 +46,8 @@ cluster's, in `Relative/Presentation.lean`, `Relative/Defs.lean` and `Relative/L
 * [The Stacks Project, Lemma 15.82.9 (067E)](https://stacks.math.columbia.edu/tag/067E)
 -/
 
-open CategoryTheory CategoryTheory.Limits
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 open scoped ZeroObject
 open CochainComplex.DerivedExtensionScalars
 open StacksDraft.PseudoCoherence
@@ -194,7 +195,7 @@ private noncomputable def localizationAwayHomologyIso {R : Type u} [CommRing R] 
   let : PreservesFiniteLimits F := localizationExtension_preservesFiniteLimits g
   let : PreservesFiniteColimits F := localizationExtension_preservesFiniteColimits g
   exact (mapDerivedCategoryHomologyIso F n).app K ≪≫
-    _root_.PseudoCoherence.extendScalarsAlgebraMapObjIso (S := Localization.Away g) _ ≪≫
+    extendScalarsAlgebraMapObjIso (S := Localization.Away g) _ ≪≫
     LinearEquiv.toModuleIso
       ((IsLocalizedModule.isBaseChange (Submonoid.powers g)
         (Localization.Away g)
@@ -426,29 +427,29 @@ private noncomputable def localizationBaseChangeIsoApp
     { __ := Equiv.refl _
       map_add' := fun _ _ ↦ rfl
       map_smul' := fun r x ↦ (IsScalarTower.algebraMap_smul B r x).symm }
-  exact _root_.PseudoCoherence.extendScalarsAlgebraMapObjIso
+  exact extendScalarsAlgebraMapObjIso
       ((ModuleCat.restrictScalars p).obj M) ≪≫
     LinearEquiv.toModuleIso (e.trans j) ≪≫
     (ModuleCat.restrictScalars q).mapIso
-      (_root_.PseudoCoherence.extendScalarsAlgebraMapObjIso M).symm
+      (extendScalarsAlgebraMapObjIso M).symm
 
 open scoped ChangeOfRings in
 set_option backward.isDefEq.respectTransparency false in
 private lemma extendScalarsAlgebraMapObjIso_hom_tmul
     {R : Type u} {S : Type u} [CommRing R] [CommRing S] [Algebra R S]
     (M : ModuleCat.{u} R) (s : S) (x : M) :
-    (_root_.PseudoCoherence.extendScalarsAlgebraMapObjIso M).hom (s ⊗ₜ[R, algebraMap R S] x) =
+    (extendScalarsAlgebraMapObjIso M).hom (s ⊗ₜ[R, algebraMap R S] x) =
       s ⊗ₜ[R] x := by
-  simp [_root_.PseudoCoherence.extendScalarsAlgebraMapObjIso]
+  simp [extendScalarsAlgebraMapObjIso]
 
 open scoped ChangeOfRings in
 set_option backward.isDefEq.respectTransparency false in
 private lemma extendScalarsAlgebraMapObjIso_inv_tmul
     {R : Type u} {S : Type u} [CommRing R] [CommRing S] [Algebra R S]
     (M : ModuleCat.{u} R) (s : S) (x : M) :
-    (_root_.PseudoCoherence.extendScalarsAlgebraMapObjIso M).inv (s ⊗ₜ[R] x) =
+    (extendScalarsAlgebraMapObjIso M).inv (s ⊗ₜ[R] x) =
       s ⊗ₜ[R, algebraMap R S] x := by
-  simp [_root_.PseudoCoherence.extendScalarsAlgebraMapObjIso, TensorProduct.congr_symm]
+  simp [extendScalarsAlgebraMapObjIso, TensorProduct.congr_symm]
 
 open scoped ChangeOfRings in
 private noncomputable def localizationBaseChangeIso
@@ -467,9 +468,9 @@ private noncomputable def localizationBaseChangeIso
     have hX := localizedTensorEquiv_one_tmul (A := A) g X (show X from x)
     have hY := localizedTensorEquiv_one_tmul (A := A) g Y (φ (show X from x))
     dsimp only at hX hY
-    let aX := (_root_.PseudoCoherence.extendScalarsAlgebraMapObjIso
+    let aX := (extendScalarsAlgebraMapObjIso
       (S := Localization.Away (p g)) X).inv
-    let aY := (_root_.PseudoCoherence.extendScalarsAlgebraMapObjIso
+    let aY := (extendScalarsAlgebraMapObjIso
       (S := Localization.Away (p g)) Y).inv
     let t := (ModuleCat.extendScalars (algebraMap A (Localization.Away (p g)))).map φ
     refine (congrArg aY hY).trans (Eq.trans ?_ (congrArg (fun z ↦ t (aX z)) hX.symm))
@@ -581,3 +582,4 @@ public theorem relativelyPseudoCoherent_iff_localizationAway_of_span_eq_top
     fun h i n ↦ (relativelyPseudoCoherentFrom_iff_localizationAway f hf K n).mpr (h n) i⟩
 
 end PseudoCoherence
+end Stacks

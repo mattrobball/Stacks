@@ -87,14 +87,14 @@ variable {R S : Type r} [Ring R] [Ring S] (f : R →+* S)
 
 /-- Extension of scalars of a sheaf of modules along a homomorphism of not necessarily
 commutative rings: sectionwise extension of scalars, sheafified. -/
-public abbrev extendScalarsSheafNoncomm {C : Type c} [Category.{v} C]
+public abbrev _root_.Stacks.CategoryTheory.extendScalarsSheafNoncomm {C : Type c} [Category.{v} C]
     (J : GrothendieckTopology C) [HasWeakSheafify J (ModuleCat.{max r w} S)] :
     Sheaf J (ModuleCat.{max r w} R) ⥤ Sheaf J (ModuleCat.{max r w} S) :=
   Sheaf.composeAndSheafify J (Stacks.NoncommChangeOfRings.extendScalars.{w} f)
 
 /-- Restriction of scalars along a homomorphism of not necessarily commutative rings sends
 sheaves of modules to sheaves of modules. -/
-lemma hasSheafCompose_restrictScalarsNoncomm {C : Type c} [Category.{v} C]
+lemma _root_.Stacks.CategoryTheory.hasSheafCompose_restrictScalarsNoncomm {C : Type c} [Category.{v} C]
     (J : GrothendieckTopology C) :
     J.HasSheafCompose (ModuleCat.restrictScalars.{max r w} f) := by
   let : Limits.PreservesLimitsOfSize.{v, max c v} (ModuleCat.restrictScalars.{max r w} f) :=
@@ -102,16 +102,16 @@ lemma hasSheafCompose_restrictScalarsNoncomm {C : Type c} [Category.{v} C]
   exact ⟨fun P hP => Presheaf.isSheaf_comp_of_isSheaf J P _ hP⟩
 
 /-- Extension of scalars of a constant sheaf is constant. -/
-def extendScalarsSheafNoncommConstantSheafIso
+def _root_.Stacks.CategoryTheory.extendScalarsSheafNoncommConstantSheafIso
     {C : Type c} [Category.{v} C] (J : GrothendieckTopology C)
     [HasWeakSheafify J (ModuleCat.{max r w} R)]
     [HasWeakSheafify J (ModuleCat.{max r w} S)]
     (E : ModuleCat.{max r w} R) :
-    (extendScalarsSheafNoncomm.{w} f J).obj
+    (Stacks.CategoryTheory.extendScalarsSheafNoncomm.{w} f J).obj
         ((constantSheaf J (ModuleCat.{max r w} R)).obj E) ≅
       (constantSheaf J (ModuleCat.{max r w} S)).obj
         ((Stacks.NoncommChangeOfRings.extendScalars.{w} f).obj E) := by
-  letI := hasSheafCompose_restrictScalarsNoncomm f J
+  letI := Stacks.CategoryTheory.hasSheafCompose_restrictScalarsNoncomm f J
   have : J.PreservesSheafification (Stacks.NoncommChangeOfRings.extendScalars.{w} f) :=
     Sheaf.preservesSheafification_of_adjunction J
       (Stacks.NoncommChangeOfRings.extendRestrictScalarsAdj.{w} f)
@@ -122,18 +122,18 @@ def extendScalarsSheafNoncommConstantSheafIso
       (Functor.constComp Cᵒᵖ E (Stacks.NoncommChangeOfRings.extendScalars.{w} f))
 
 /-- Extension of scalars commutes with restriction to a slice of the site. -/
-def overPullbackExtendScalarsSheafNoncommIso
+def _root_.Stacks.CategoryTheory.overPullbackExtendScalarsSheafNoncommIso
     {C : Type c} [Category.{v} C] [Limits.HasBinaryProducts C] (J : GrothendieckTopology C) (U : C)
     [HasWeakSheafify J (ModuleCat.{max r w} S)]
     [HasWeakSheafify (J.over U) (ModuleCat.{max r w} S)]
     (F : Sheaf J (ModuleCat.{max r w} R)) :
-    (extendScalarsSheafNoncomm.{w} f (J.over U)).obj
+    (Stacks.CategoryTheory.extendScalarsSheafNoncomm.{w} f (J.over U)).obj
         ((J.overPullback (ModuleCat.{max r w} R) U).obj F) ≅
       (J.overPullback (ModuleCat.{max r w} S) U).obj
-        ((extendScalarsSheafNoncomm.{w} f J).obj F) := by
+        ((Stacks.CategoryTheory.extendScalarsSheafNoncomm.{w} f J).obj F) := by
   let T := ModuleCat.restrictScalars.{max r w} f
-  letI := hasSheafCompose_restrictScalarsNoncomm f J
-  letI := hasSheafCompose_restrictScalarsNoncomm f (J.over U)
+  letI := Stacks.CategoryTheory.hasSheafCompose_restrictScalarsNoncomm f J
+  letI := Stacks.CategoryTheory.hasSheafCompose_restrictScalarsNoncomm f (J.over U)
   let eJ := Sheaf.adjunction J (Stacks.NoncommChangeOfRings.extendRestrictScalarsAdj.{w} f)
   let eK := Sheaf.adjunction (J.over U)
     (Stacks.NoncommChangeOfRings.extendRestrictScalarsAdj.{w} f)
@@ -151,7 +151,7 @@ def overPullbackExtendScalarsSheafNoncommIso
   exact (Adjunction.leftAdjointUniq (pR.comp eK) ((eJ.comp pS).ofNatIsoRight rightIso)).app F
 
 /-- Extension of scalars commutes with inverse image along a continuous functor. -/
-def sheafPullbackExtendScalarsSheafNoncommIso
+def _root_.Stacks.CategoryTheory.sheafPullbackExtendScalarsSheafNoncommIso
     {C D : Type c} [Category.{v} C] [Category.{v} D]
     (G : C ⥤ D) (J : GrothendieckTopology C) (K : GrothendieckTopology D)
     [Functor.IsContinuous G J K]
@@ -160,13 +160,13 @@ def sheafPullbackExtendScalarsSheafNoncommIso
     [(G.sheafPushforwardContinuous (ModuleCat.{max r w} R) J K).IsRightAdjoint]
     [(G.sheafPushforwardContinuous (ModuleCat.{max r w} S) J K).IsRightAdjoint]
     (F : Sheaf J (ModuleCat.{max r w} R)) :
-    (extendScalarsSheafNoncomm.{w} f K).obj
+    (Stacks.CategoryTheory.extendScalarsSheafNoncomm.{w} f K).obj
         ((G.sheafPullback (ModuleCat.{max r w} R) J K).obj F) ≅
       (G.sheafPullback (ModuleCat.{max r w} S) J K).obj
-        ((extendScalarsSheafNoncomm.{w} f J).obj F) := by
+        ((Stacks.CategoryTheory.extendScalarsSheafNoncomm.{w} f J).obj F) := by
   let T := ModuleCat.restrictScalars.{max r w} f
-  letI := hasSheafCompose_restrictScalarsNoncomm f J
-  letI := hasSheafCompose_restrictScalarsNoncomm f K
+  letI := Stacks.CategoryTheory.hasSheafCompose_restrictScalarsNoncomm f J
+  letI := Stacks.CategoryTheory.hasSheafCompose_restrictScalarsNoncomm f K
   let eJ := Sheaf.adjunction J (Stacks.NoncommChangeOfRings.extendRestrictScalarsAdj.{w} f)
   let eK := Sheaf.adjunction K (Stacks.NoncommChangeOfRings.extendRestrictScalarsAdj.{w} f)
   let pR := G.sheafAdjunctionContinuous (ModuleCat.{max r w} R) J K
@@ -191,7 +191,7 @@ theorem isFiniteProjectiveLocallyConstant_extendScalarsSheafNoncomm
     [∀ U : C, HasWeakSheafify (J.over U) (ModuleCat.{max r w} S)]
     (F : Sheaf J (ModuleCat.{max r w} R))
     (hF : IsFiniteProjectiveLocallyConstant R J F) :
-    IsFiniteProjectiveLocallyConstant S J ((extendScalarsSheafNoncomm.{w} f J).obj F) := by
+    IsFiniteProjectiveLocallyConstant S J ((CategoryTheory.extendScalarsSheafNoncomm.{w} f J).obj F) := by
   intro U
   rcases hF U with ⟨I, V, g, hg, hV⟩
   refine ⟨I, V, g, hg, fun i => ?_⟩
@@ -199,9 +199,9 @@ theorem isFiniteProjectiveLocallyConstant_extendScalarsSheafNoncomm
   refine ⟨(Stacks.NoncommChangeOfRings.extendScalars.{w} f).obj E,
     Stacks.NoncommChangeOfRings.extendScalars_finite f E,
     Stacks.NoncommChangeOfRings.extendScalars_projective f E, ⟨?_⟩⟩
-  exact (extendScalarsSheafNoncommConstantSheafIso f (J.over (V i)) E).symm ≪≫
-    (extendScalarsSheafNoncomm.{w} f (J.over (V i))).mapIso e ≪≫
-    overPullbackExtendScalarsSheafNoncommIso f J (V i) F
+  exact (CategoryTheory.extendScalarsSheafNoncommConstantSheafIso f (J.over (V i)) E).symm ≪≫
+    (CategoryTheory.extendScalarsSheafNoncomm.{w} f (J.over (V i))).mapIso e ≪≫
+    CategoryTheory.overPullbackExtendScalarsSheafNoncommIso f J (V i) F
 
 end Stacks.ConstantSheaf
 
@@ -211,38 +211,38 @@ namespace AlgebraicGeometry
 necessarily commutative rings: if `F` is a constructible flat sheaf of `R`-modules on the small
 étale site of `X`, then its sheafified extension of scalars is a constructible flat sheaf of
 `S`-modules. -/
-public theorem isConstructibleFlatModuleSheaf_extendScalarsSheafNoncomm
-    (B : BigEtaleSite.{u}) (X : B.Scheme) {R S : Type r} [Ring R] [Ring S] (f : R →+* S)
-    [HasWeakSheafify (SmallEtale.topology B X.obj X.property) (ModuleCat.{max r w} S)]
+public theorem _root_.Stacks.AlgebraicGeometry.isConstructibleFlatModuleSheaf_extendScalarsSheafNoncomm
+    (B : Stacks.AlgebraicGeometry.BigEtaleSite.{u}) (X : B.Scheme) {R S : Type r} [Ring R] [Ring S] (f : R →+* S)
+    [HasWeakSheafify (Stacks.AlgebraicGeometry.SmallEtale.topology B X.obj X.property) (ModuleCat.{max r w} S)]
     [∀ (A T : B.Scheme) (g : T ⟶ A),
-      ((smallEtaleBaseChange B g).sheafPushforwardContinuous (ModuleCat.{max r w} R)
-        (SmallEtale.topology B A.obj A.property)
-        (SmallEtale.topology B T.obj T.property)).IsRightAdjoint]
-    [∀ (T : B.Scheme) (V : SmallEtale B T.obj T.property),
-      HasWeakSheafify ((SmallEtale.topology B T.obj T.property).over V) (ModuleCat.{max r w} R)]
+      ((Stacks.AlgebraicGeometry.smallEtaleBaseChange B g).sheafPushforwardContinuous (ModuleCat.{max r w} R)
+        (Stacks.AlgebraicGeometry.SmallEtale.topology B A.obj A.property)
+        (Stacks.AlgebraicGeometry.SmallEtale.topology B T.obj T.property)).IsRightAdjoint]
+    [∀ (T : B.Scheme) (V : Stacks.AlgebraicGeometry.SmallEtale B T.obj T.property),
+      HasWeakSheafify ((Stacks.AlgebraicGeometry.SmallEtale.topology B T.obj T.property).over V) (ModuleCat.{max r w} R)]
     [∀ (A T : B.Scheme) (g : T ⟶ A),
-      ((smallEtaleBaseChange B g).sheafPushforwardContinuous (ModuleCat.{max r w} S)
-        (SmallEtale.topology B A.obj A.property)
-        (SmallEtale.topology B T.obj T.property)).IsRightAdjoint]
-    [∀ (T : B.Scheme) (V : SmallEtale B T.obj T.property),
-      HasWeakSheafify ((SmallEtale.topology B T.obj T.property).over V) (ModuleCat.{max r w} S)]
-    (F : Sheaf (SmallEtale.topology B X.obj X.property) (ModuleCat.{max r w} R))
-    (hF : IsConstructibleFlatModuleSheaf B X R F) :
-    IsConstructibleFlatModuleSheaf B X S
-      ((extendScalarsSheafNoncomm.{w} f (SmallEtale.topology B X.obj X.property)).obj F) := by
+      ((Stacks.AlgebraicGeometry.smallEtaleBaseChange B g).sheafPushforwardContinuous (ModuleCat.{max r w} S)
+        (Stacks.AlgebraicGeometry.SmallEtale.topology B A.obj A.property)
+        (Stacks.AlgebraicGeometry.SmallEtale.topology B T.obj T.property)).IsRightAdjoint]
+    [∀ (T : B.Scheme) (V : Stacks.AlgebraicGeometry.SmallEtale B T.obj T.property),
+      HasWeakSheafify ((Stacks.AlgebraicGeometry.SmallEtale.topology B T.obj T.property).over V) (ModuleCat.{max r w} S)]
+    (F : Sheaf (Stacks.AlgebraicGeometry.SmallEtale.topology B X.obj X.property) (ModuleCat.{max r w} R))
+    (hF : Stacks.AlgebraicGeometry.IsConstructibleFlatModuleSheaf B X R F) :
+    Stacks.AlgebraicGeometry.IsConstructibleFlatModuleSheaf B X S
+      ((Stacks.CategoryTheory.extendScalarsSheafNoncomm.{w} f (Stacks.AlgebraicGeometry.SmallEtale.topology B X.obj X.property)).obj F) := by
   intro U
   rcases hF U with ⟨stratification, hstratification⟩
   refine ⟨stratification, fun i => ?_⟩
-  let J := SmallEtale.topology B (stratification.piece i).obj (stratification.piece i).property
+  let J := Stacks.AlgebraicGeometry.SmallEtale.topology B (stratification.piece i).obj (stratification.piece i).property
   have : Limits.HasBinaryProducts
-      (SmallEtale B (stratification.piece i).obj (stratification.piece i).property) :=
+      (Stacks.AlgebraicGeometry.SmallEtale B (stratification.piece i).obj (stratification.piece i).property) :=
     hasBinaryProducts_of_hasTerminal_and_pullbacks _
-  have : HasWeakSheafify J (ModuleCat.{max r w} S) := SmallEtale.hasWeakSheafify_of_overTerminal J _
-    (SmallEtale.finalIsTerminal B (stratification.piece i).obj (stratification.piece i).property)
+  have : HasWeakSheafify J (ModuleCat.{max r w} S) := Stacks.AlgebraicGeometry.SmallEtale.hasWeakSheafify_of_overTerminal J _
+    (Stacks.AlgebraicGeometry.SmallEtale.finalIsTerminal B (stratification.piece i).obj (stratification.piece i).property)
   exact Stacks.ConstantSheaf.isFiniteProjectiveLocallyConstant_congr S J
-    (sheafPullbackExtendScalarsSheafNoncommIso f
-      (smallEtaleBaseChange B (stratification.inclusion i))
-      (SmallEtale.topology B X.obj X.property) J F)
+    (Stacks.CategoryTheory.sheafPullbackExtendScalarsSheafNoncommIso f
+      (Stacks.AlgebraicGeometry.smallEtaleBaseChange B (stratification.inclusion i))
+      (Stacks.AlgebraicGeometry.SmallEtale.topology B X.obj X.property) J F)
     (Stacks.ConstantSheaf.isFiniteProjectiveLocallyConstant_extendScalarsSheafNoncomm f J _
       (hstratification i))
 

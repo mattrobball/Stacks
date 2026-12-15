@@ -27,13 +27,15 @@ category of `X`-schemes along which the centre becomes an effective Cartier divi
 * [Stacks Project, Tag 0807](https://stacks.math.columbia.edu/tag/0807)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- **Stacks Project, Tag 0807.** The blowup of a scheme in an effective Cartier divisor is
 the scheme itself: its blowup morphism is an isomorphism.
@@ -41,10 +43,11 @@ the scheme itself: its blowup morphism is an isomorphism.
 This is `Stacks.Blowup.isIso_blowUpToBase_of_isEffectiveCartierDivisor` of
 `StacksFrontier/AlgebraicGeometry/Blowup/CartierCentre.lean`, where the proof and the tag live;
 the name is kept in this namespace because consumers of this file use it unqualified. -/
-theorem isIso_blowUpToBase_of_isEffectiveCartierDivisor {X : Scheme.{u}} (I : X.IdealSheafData)
+theorem isIso_blowUpToBase_of_isEffectiveCartierDivisor {X : AlgebraicGeometry.Scheme.{u}} (I : X.IdealSheafData)
     (hI : Stacks.Divisors.IsEffectiveCartierDivisor I) : IsIso (blowUpToBase I) :=
   Stacks.Blowup.isIso_blowUpToBase_of_isEffectiveCartierDivisor I hI
 
 end AlgebraicGeometry
 
 end
+end Stacks

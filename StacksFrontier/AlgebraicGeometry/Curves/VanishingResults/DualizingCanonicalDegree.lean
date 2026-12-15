@@ -108,13 +108,15 @@ twice each of them.
 * [Stacks Project, Tag 0B5D](https://stacks.math.columbia.edu/tag/0B5D)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 namespace CohenMacaulayCurveSituation
 
@@ -176,8 +178,8 @@ cancel. The hypotheses that are carried are those of
 `curveDegree_dualizingSheafOverField_eq_neg_two_mul`. -/
 public theorem two_mul_eulerCharacteristic_eq_two_mul_curveDegree_sub
     (S : CohenMacaulayCurveSituation.{u}) (E : S.X.Modules) (r : ℕ)
-    [SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} E r] [E.IsCoherent]
-    [(SheafOfModules.unit S.X.ringCatSheaf).IsCoherent]
+    [SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} E r] [(Root.SheafOfModules.IsCoherent E)]
+    [(Root.SheafOfModules.IsCoherent (SheafOfModules.unit S.X.ringCatSheaf))]
     [SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u}
       (Stacks.Duality.dualizingSheafOverField S.f) 1] :
     2 * eulerCharacteristic S.k S.f E =
@@ -196,3 +198,4 @@ end CohenMacaulayCurveSituation
 end AlgebraicGeometry
 
 end
+end Stacks

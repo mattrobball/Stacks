@@ -30,10 +30,10 @@ universe u
 
 namespace Stacks.AbelMap
 
-variable {k : Type u} [Field k] [IsSepClosed k] (B : BigFppfSite.{u}) {X : Scheme.{u}}
+variable {k : Type u} [Field k] [IsSepClosed k] (B : AlgebraicGeometry.BigFppfSite.{u}) {X : Scheme.{u}}
   (hX : B.Contains X) (hk : B.Contains (Spec (.of k))) (f : B.obj hX ⟶ B.obj hk)
-  [IsCurve k (B.inclusion.map f)] [Smooth (B.inclusion.map f)]
-  (hproj : IsProjective (B.inclusion.map f))
+  [AlgebraicGeometry.IsCurve k (B.inclusion.map f)] [Smooth (B.inclusion.map f)]
+  (hproj : AlgebraicGeometry.IsProjective (B.inclusion.map f))
 
 include hproj in
 /-- **Stacks Project, Tag 0BA0, clause (2).** For a smooth projective curve `X` over a separably
@@ -56,8 +56,8 @@ theorem picardScheme_clause_two_bijOn (d : ℤ) :
             (curveSection_comp B hX hk f) d))
       Set.univ
       {x : Stacks.Picard.ofScheme X |
-        @invertibleCurveDegree k _ X (B.inclusion.map f) _
-          (IsCurve.topologicalKrullDim_eq_one (k := k) (f := B.inclusion.map f)).le (rep x)
+        @AlgebraicGeometry.invertibleCurveDegree k _ X (B.inclusion.map f) _
+          (AlgebraicGeometry.IsCurve.topologicalKrullDim_eq_one (k := k) (f := B.inclusion.map f)).le (rep x)
           (Stacks.Picard.picardRepresentative X.toRingedSpace x).property = d} := by
   have := geometricallyIrreducible_of_isSepClosed B hX hk f
   have := isProjectiveVariety_of_isProjective B hX hk f hproj

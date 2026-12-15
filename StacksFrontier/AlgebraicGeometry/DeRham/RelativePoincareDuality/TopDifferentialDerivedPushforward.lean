@@ -32,9 +32,10 @@ model at which the relative cup product of [Stacks, Tag 0B68] is stated.
 * [Stacks Project, Tag 01F1](https://stacks.math.columbia.edu/tag/01F1)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 open scoped Stacks.StandardDerivedModel
 open Stacks.Cohomology.DerivedAdjunctionOnRingedSpaces
   (derivedPushforward homologyFunctor_map_derivedPushforward_singleFunctor_map_eq_zero)
@@ -42,6 +43,7 @@ open Stacks.Cohomology.DerivedAdjunctionOnRingedSpaces
 universe u
 
 namespace AlgebraicGeometry.RelativeDualitySituation
+open scoped _root_.AlgebraicGeometry
 
 variable (D : RelativeDualitySituation.{u})
 
@@ -50,14 +52,15 @@ variable (D : RelativeDualitySituation.{u})
 which is the statement of [Stacks, Tag 0G8J]. -/
 theorem homologyFunctor_map_derivedPushforward_deRham_d_eq_zero
     (h : (Stacks.Cohomology.AbelianSheaf.higherDirectImage D.f.base D.n).map
-      ((SheafOfModules.toSheaf _).map (D.f.deRhamComplex.d (D.n - 1) D.n)) = 0) :
+      ((SheafOfModules.toSheaf _).map ((Scheme.Hom.deRhamComplex D.f).d (D.n - 1) D.n)) = 0) :
     (DerivedCategory.homologyFunctor _ (D.n : ℤ)).map
       ((derivedPushforward (Stacks.DeRhamDirectImage.inverseImageBaseProjection D.f)).map
-        ((DerivedCategory.singleFunctor _ 0).map (D.f.deRhamComplex.d (D.n - 1) D.n))) = 0 :=
+        ((DerivedCategory.singleFunctor _ 0).map ((Scheme.Hom.deRhamComplex D.f).d (D.n - 1) D.n))) = 0 :=
   homologyFunctor_map_derivedPushforward_singleFunctor_map_eq_zero
-    (Stacks.DeRhamDirectImage.inverseImageBaseProjection D.f) (D.f.deRhamComplex.d (D.n - 1) D.n)
+    (Stacks.DeRhamDirectImage.inverseImageBaseProjection D.f) ((Scheme.Hom.deRhamComplex D.f).d (D.n - 1) D.n)
     D.n h
 
 end AlgebraicGeometry.RelativeDualitySituation
 
 end
+end Stacks

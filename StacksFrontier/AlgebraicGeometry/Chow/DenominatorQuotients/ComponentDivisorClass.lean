@@ -71,7 +71,7 @@ vanishing at the generic point of each prime divisor and by zero at every other 
 live in different cycle groups, the first graded `n - 1` from `dim_δ = n` and the second graded
 `k` from `dim_δ = k + 1`. -/
 private theorem val_meromorphicDivisorCycle_eq_val_chernComponentCycle (C : ChowSituation.{u})
-    {V : Scheme.{u}} (q : V ⟶ C.S) [LocallyOfFiniteType q] [IsIntegral V]
+    {V : Scheme.{u}} (q : V ⟶ C.S) [LocallyOfFiniteType q] [AlgebraicGeometry.IsIntegral V]
     [IsLocallyNoetherian V] {m : ℤ}
     (hm : schemeDeltaDimension C q = ((m + 1 : ℤ) : EInt)) {M : V.Modules}
     (hM : ∀ x : V, IsTrivializedNear M x) (t : M.presheaf.stalk (genericPoint V)) :

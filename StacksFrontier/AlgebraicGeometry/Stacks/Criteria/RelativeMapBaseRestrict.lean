@@ -71,22 +71,24 @@ forward 1-morphism, the section is computed from it.
 * [Stacks Project, Tag 06CK](https://stacks.math.columbia.edu/tag/06CK)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory Opposite CategoryTheory.PresheafOfCategories
+open _root_.CategoryTheory Opposite CategoryTheory.PresheafOfCategories
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 universe u v₁ v₂ w₁ w₂
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
   {𝒳 : BasedCategory.{v₁, w₁} (BigFppfOver B S hS)}
   {𝒴 : BasedCategory.{v₂, w₂} (BigFppfOver B S hS)}
   (F : 𝒳 ⥤ᵇ 𝒴) {U U' : BigFppfOver B S hS}
   (y : BigFppfOver B U.left.obj U.left.property ⥤ 𝒴.obj)
   {Xy : (BigFppfOver B U.left.obj U.left.property)ᵒᵖ ⥤ Type u}
   (e : StacksRepresentableCFG.EquivalenceOver
-    (TwoFibreProductOver.fst (Over.map U.hom) 𝒳.p 𝒴.p y F.toFunctor)
+    (CategoryTheory.TwoFibreProductOver.fst (Over.map U.hom) 𝒳.p 𝒴.p y F.toFunctor)
     (discreteProjection Xy))
   (ι : U'.left ⟶ U.left)
 
@@ -101,16 +103,16 @@ point `ι^{-1}y` maps to the base change along `y`, over `CategoryTheory.Over.ma
 `(V, x, α)` is sent to `(j V, x, α)`, the comparison isomorphism being unchanged because
 `(ι^{-1}y)(V)` is `y(j V)`. -/
 noncomputable def relativeFibreProductRestrict (hι : ι ≫ U.hom = U'.hom) :
-    TwoFibreProductOver (Over.map U'.hom) 𝒳.p 𝒴.p (Over.map ι ⋙ y) F.toFunctor ⥤
-      TwoFibreProductOver (Over.map U.hom) 𝒳.p 𝒴.p y F.toFunctor :=
-  TwoFibreProductOver.precomposeFst (Over.map U'.hom) (Over.map U.hom) 𝒳.p 𝒴.p y F.toFunctor
+    CategoryTheory.TwoFibreProductOver (Over.map U'.hom) 𝒳.p 𝒴.p (Over.map ι ⋙ y) F.toFunctor ⥤
+      CategoryTheory.TwoFibreProductOver (Over.map U.hom) 𝒳.p 𝒴.p y F.toFunctor :=
+  CategoryTheory.TwoFibreProductOver.precomposeFst (Over.map U'.hom) (Over.map U.hom) 𝒳.p 𝒴.p y F.toFunctor
     (Over.map ι) (overMap_comp_eq_of_comp_hom ι hι)
 
 /-- The comparison commutes with the two first projections through `CategoryTheory.Over.map ι`. -/
 theorem relativeFibreProductRestrict_comp_fst (hι : ι ≫ U.hom = U'.hom) :
     relativeFibreProductRestrict F y ι hι ⋙
-        TwoFibreProductOver.fst (Over.map U.hom) 𝒳.p 𝒴.p y F.toFunctor =
-      TwoFibreProductOver.fst (Over.map U'.hom) 𝒳.p 𝒴.p (Over.map ι ⋙ y) F.toFunctor ⋙
+        CategoryTheory.TwoFibreProductOver.fst (Over.map U.hom) 𝒳.p 𝒴.p y F.toFunctor =
+      CategoryTheory.TwoFibreProductOver.fst (Over.map U'.hom) 𝒳.p 𝒴.p (Over.map ι ⋙ y) F.toFunctor ⋙
         Over.map ι := rfl
 
 /-- The comparison followed by the given representing equivalence is a 1-morphism into the
@@ -118,7 +120,7 @@ category of elements of `X_y` over `CategoryTheory.Over.map ι` composed with th
 of the restricted 2-fibre product. -/
 theorem relativeFibreProductRestrict_comp_discreteProjection (hι : ι ≫ U.hom = U'.hom) :
     (relativeFibreProductRestrict F y ι hι ⋙ e.hom.functor) ⋙ discreteProjection Xy =
-      TwoFibreProductOver.fst (Over.map U'.hom) 𝒳.p 𝒴.p (Over.map ι ⋙ y) F.toFunctor ⋙
+      CategoryTheory.TwoFibreProductOver.fst (Over.map U'.hom) 𝒳.p 𝒴.p (Over.map ι ⋙ y) F.toFunctor ⋙
         Over.map ι := by
   rw [Functor.assoc, e.hom.w]
   rfl
@@ -127,11 +129,11 @@ theorem relativeFibreProductRestrict_comp_discreteProjection (hι : ι ≫ U.hom
 `X_y` over `j V` *is* a section of `ι^{-1}X_y` over `V`, so the comparison, which lies over
 `CategoryTheory.Over.map ι`, descends to a 1-morphism over the big fppf site of `U'`. -/
 noncomputable def relativeSpaceRestrictFunctor (hι : ι ≫ U.hom = U'.hom) :
-    TwoFibreProductOver (Over.map U'.hom) 𝒳.p 𝒴.p (Over.map ι ⋙ y) F.toFunctor ⥤
-      (presheafOfCategories
-        (((OverShriek.relocalizeRestrict ι).obj Xy) ⋙ typeToCat)).obj :=
+    CategoryTheory.TwoFibreProductOver (Over.map U'.hom) 𝒳.p 𝒴.p (Over.map ι ⋙ y) F.toFunctor ⥤
+      (CategoryTheory.presheafOfCategories
+        (((CategoryTheory.OverShriek.relocalizeRestrict ι).obj Xy) ⋙ typeToCat)).obj :=
   descendRestrictElements ι Xy
-    (TwoFibreProductOver.fst (Over.map U'.hom) 𝒳.p 𝒴.p (Over.map ι ⋙ y) F.toFunctor)
+    (CategoryTheory.TwoFibreProductOver.fst (Over.map U'.hom) 𝒳.p 𝒴.p (Over.map ι ⋙ y) F.toFunctor)
     (relativeFibreProductRestrict F y ι hι ⋙ e.hom.functor)
     (relativeFibreProductRestrict_comp_discreteProjection F y e ι hι)
 
@@ -139,8 +141,8 @@ noncomputable def relativeSpaceRestrictFunctor (hι : ι ≫ U.hom = U'.hom) :
 product. -/
 theorem relativeSpaceRestrictFunctor_comp (hι : ι ≫ U.hom = U'.hom) :
     relativeSpaceRestrictFunctor F y e ι hι ⋙
-        discreteProjection ((OverShriek.relocalizeRestrict ι).obj Xy) =
-      TwoFibreProductOver.fst (Over.map U'.hom) 𝒳.p 𝒴.p (Over.map ι ⋙ y) F.toFunctor :=
+        discreteProjection ((CategoryTheory.OverShriek.relocalizeRestrict ι).obj Xy) =
+      CategoryTheory.TwoFibreProductOver.fst (Over.map U'.hom) 𝒳.p 𝒴.p (Over.map ι ⋙ y) F.toFunctor :=
   descendRestrictElements_comp ι Xy _ _
     (relativeFibreProductRestrict_comp_discreteProjection F y e ι hι)
 
@@ -149,7 +151,7 @@ theorem relativeSpaceRestrictFunctor_comp (hι : ι ≫ U.hom = U'.hom) :
 include e in
 /-- **The first projection of a represented 2-fibre product is faithful.** -/
 theorem faithful_fst_of_representing :
-    (TwoFibreProductOver.fst (Over.map U.hom) 𝒳.p 𝒴.p y F.toFunctor).Faithful := by
+    (CategoryTheory.TwoFibreProductOver.fst (Over.map U.hom) 𝒳.p 𝒴.p y F.toFunctor).Faithful := by
   have _ : e.hom.functor.IsEquivalence := Equivalence.isEquivalence_functor e.toEquivalence
   have _ := faithful_discreteProjection (F := Xy)
   have h : (e.hom.functor ⋙ discreteProjection Xy).Faithful := inferInstance
@@ -159,33 +161,33 @@ include e in
 /-- **The first projection of the restricted 2-fibre product is faithful**, given a representing
 equivalence for the original 2-fibre product. -/
 theorem faithful_fst_relativeFibreProductRestrict (hι : ι ≫ U.hom = U'.hom) :
-    (TwoFibreProductOver.fst (Over.map U'.hom) 𝒳.p 𝒴.p (Over.map ι ⋙ y)
+    (CategoryTheory.TwoFibreProductOver.fst (Over.map U'.hom) 𝒳.p 𝒴.p (Over.map ι ⋙ y)
       F.toFunctor).Faithful := by
   have _ := faithful_fst_of_representing F y e
   refine ⟨fun {z z'} u v h => ?_⟩
   have ha : u.a = v.a := h
-  have himg := (TwoFibreProductOver.fst (Over.map U.hom) 𝒳.p 𝒴.p y F.toFunctor).map_injective
+  have himg := (CategoryTheory.TwoFibreProductOver.fst (Over.map U.hom) 𝒳.p 𝒴.p y F.toFunctor).map_injective
     (a₁ := (relativeFibreProductRestrict F y ι hι).map u)
     (a₂ := (relativeFibreProductRestrict F y ι hι).map v) (congrArg (Over.map ι).map ha)
   have hbcomp : ((relativeFibreProductRestrict F y ι hι).map u).b =
-    ((relativeFibreProductRestrict F y ι hι).map v).b := congrArg TwoFibreProductOver.Hom.b himg
-  exact TwoFibreProductOver.Hom.ext' ha hbcomp
+    ((relativeFibreProductRestrict F y ι hι).map v).b := congrArg CategoryTheory.TwoFibreProductOver.Hom.b himg
+  exact CategoryTheory.TwoFibreProductOver.Hom.ext' ha hbcomp
 
 /-- **The descent is faithful.** -/
 theorem faithful_relativeSpaceRestrictFunctor (hι : ι ≫ U.hom = U'.hom) :
     (relativeSpaceRestrictFunctor F y e ι hι).Faithful := by
   have : (relativeSpaceRestrictFunctor F y e ι hι ⋙
-      discreteProjection ((OverShriek.relocalizeRestrict ι).obj Xy)).Faithful := by
+      discreteProjection ((CategoryTheory.OverShriek.relocalizeRestrict ι).obj Xy)).Faithful := by
     rw [relativeSpaceRestrictFunctor_comp F y e ι hι]
     exact faithful_fst_relativeFibreProductRestrict F y e ι hι
-  exact Functor.Faithful.of_comp _ (discreteProjection ((OverShriek.relocalizeRestrict ι).obj Xy))
+  exact Functor.Faithful.of_comp _ (discreteProjection ((CategoryTheory.OverShriek.relocalizeRestrict ι).obj Xy))
 
 /-- **The descent is full.** -/
 theorem full_relativeSpaceRestrictFunctor (hι : ι ≫ U.hom = U'.hom) :
     (relativeSpaceRestrictFunctor F y e ι hι).Full := by
   refine ⟨fun {z z'} m => ?_⟩
   obtain ⟨b, hb⟩ : ∃ b : z.x ⟶ z'.x,
-      b = (discreteProjection ((OverShriek.relocalizeRestrict ι).obj Xy)).map m := ⟨_, rfl⟩
+      b = (discreteProjection ((CategoryTheory.OverShriek.relocalizeRestrict ι).obj Xy)).map m := ⟨_, rfl⟩
   have hs : sectionOfObj e ((relativeFibreProductRestrict F y ι hι).obj z) rfl =
       Xy.map ((Over.map ι).map b).op
         (sectionOfObj e ((relativeFibreProductRestrict F y ι hι).obj z') rfl) := by
@@ -194,19 +196,19 @@ theorem full_relativeSpaceRestrictFunctor (hι : ι ≫ U.hom = U'.hom) :
   obtain ⟨φ, hφ⟩ := exists_hom_of_sectionOfObj_map e
     (z := (relativeFibreProductRestrict F y ι hι).obj z')
     (z' := (relativeFibreProductRestrict F y ι hι).obj z) rfl rfl ((Over.map ι).map b) hs
-  have hφ' : (TwoFibreProductOver.fst (Over.map U.hom) 𝒳.p 𝒴.p y F.toFunctor).IsHomLift
+  have hφ' : (CategoryTheory.TwoFibreProductOver.fst (Over.map U.hom) 𝒳.p 𝒴.p y F.toFunctor).IsHomLift
       ((Over.map ι).map b) φ := hφ
   have hφa : φ.a = (Over.map ι).map b := by
     have h : φ.a = 𝟙 ((Over.map ι).obj z.x) ≫ (Over.map ι).map b ≫
         𝟙 ((Over.map ι).obj z'.x) :=
-      IsHomLift.fac' (TwoFibreProductOver.fst (Over.map U.hom) 𝒳.p 𝒴.p y F.toFunctor)
+      IsHomLift.fac' (CategoryTheory.TwoFibreProductOver.fst (Over.map U.hom) 𝒳.p 𝒴.p y F.toFunctor)
         ((Over.map ι).map b) φ
     simpa using h
   have haa : (Over.map U.hom).IsHomLift φ.hbase ((Over.map ι).map b) := by
     rw [← hφa]
     exact φ.ha
   have ha : (Over.map U'.hom).IsHomLift φ.hbase b :=
-    Functor.isHomLift_of_isHomLift_map_of_comp_eq (overMap_comp_eq_of_comp_hom ι hι) φ.hbase b haa
+    CategoryTheory.Functor.isHomLift_of_isHomLift_map_of_comp_eq (overMap_comp_eq_of_comp_hom ι hι) φ.hbase b haa
   have hw : (Over.map ι ⋙ y).map b ≫ z'.iso.hom = z.iso.hom ≫ F.toFunctor.map φ.b := by
     have h := φ.w
     rwa [hφa] at h
@@ -236,7 +238,7 @@ theorem essSurj_relativeSpaceRestrictFunctor (hι : ι ≫ U.hom = U'.hom) :
             iso := wiso
             vertical := wvert }, ⟨?_⟩⟩
   refine elementsIsoOfBaseIso (Iso.refl W.base) ?_
-  have hid : ((OverShriek.relocalizeRestrict ι).obj Xy).map (Iso.refl W.base).hom.op
+  have hid : ((CategoryTheory.OverShriek.relocalizeRestrict ι).obj Xy).map (Iso.refl W.base).hom.op
       W.fiber.as = W.fiber.as := by simp
   exact hws.trans hid.symm
 
@@ -251,14 +253,14 @@ theorem isEquivalence_relativeSpaceRestrictFunctor (hι : ι ≫ U.hom = U'.hom)
 /-- **The restriction of a representing presheaf represents the restricted base change**, by an
 equivalence whose forward 1-morphism is `AlgebraicGeometry.Stack.relativeSpaceRestrictFunctor`. -/
 theorem exists_equivalenceOver_relativeSpaceRestrict (hι : ι ≫ U.hom = U'.hom)
-    (h𝒳 : 𝒳.p.IsFiberedInGroupoids) (h𝒴 : 𝒴.p.IsFiberedInGroupoids)
+    (h𝒳 : (CategoryTheory.Functor.IsFiberedInGroupoids 𝒳.p)) (h𝒴 : (CategoryTheory.Functor.IsFiberedInGroupoids 𝒴.p))
     (hy : y ⋙ 𝒴.p = Over.map U.hom) :
     ∃ E : StacksRepresentableCFG.EquivalenceOver
-      (TwoFibreProductOver.fst (Over.map U'.hom) 𝒳.p 𝒴.p (Over.map ι ⋙ y) F.toFunctor)
-      (discreteProjection ((OverShriek.relocalizeRestrict ι).obj Xy)),
+      (CategoryTheory.TwoFibreProductOver.fst (Over.map U'.hom) 𝒳.p 𝒴.p (Over.map ι ⋙ y) F.toFunctor)
+      (discreteProjection ((CategoryTheory.OverShriek.relocalizeRestrict ι).obj Xy)),
       E.hom.functor = relativeSpaceRestrictFunctor F y e ι hι := by
-  have h₁ : (TwoFibreProductOver.fst (Over.map U'.hom) 𝒳.p 𝒴.p (Over.map ι ⋙ y)
-      F.toFunctor).IsFiberedInGroupoids := by
+  have h₁ : (CategoryTheory.Functor.IsFiberedInGroupoids (CategoryTheory.TwoFibreProductOver.fst (Over.map U'.hom) 𝒳.p 𝒴.p (Over.map ι ⋙ y)
+      F.toFunctor)) := by
     refine isFiberedInGroupoids_fst_overMap_of U'.hom h𝒳 h𝒴 ?_ F.w
     rw [Functor.assoc, hy]
     exact overMap_comp_eq_of_comp_hom ι hι
@@ -271,17 +273,17 @@ theorem exists_equivalenceOver_relativeSpaceRestrict (hι : ι ≫ U.hom = U'.ho
 /-- **The restricted representing presheaf, as an equivalence over the big fppf site of `U'`**,
 with forward 1-morphism `AlgebraicGeometry.Stack.relativeSpaceRestrictFunctor`. -/
 noncomputable def relativeSpaceRestrictEquivalence (hι : ι ≫ U.hom = U'.hom)
-    (h𝒳 : 𝒳.p.IsFiberedInGroupoids) (h𝒴 : 𝒴.p.IsFiberedInGroupoids)
+    (h𝒳 : (CategoryTheory.Functor.IsFiberedInGroupoids 𝒳.p)) (h𝒴 : (CategoryTheory.Functor.IsFiberedInGroupoids 𝒴.p))
     (hy : y ⋙ 𝒴.p = Over.map U.hom) :
     StacksRepresentableCFG.EquivalenceOver
-      (TwoFibreProductOver.fst (Over.map U'.hom) 𝒳.p 𝒴.p (Over.map ι ⋙ y) F.toFunctor)
-      (discreteProjection ((OverShriek.relocalizeRestrict ι).obj Xy)) :=
+      (CategoryTheory.TwoFibreProductOver.fst (Over.map U'.hom) 𝒳.p 𝒴.p (Over.map ι ⋙ y) F.toFunctor)
+      (discreteProjection ((CategoryTheory.OverShriek.relocalizeRestrict ι).obj Xy)) :=
   (exists_equivalenceOver_relativeSpaceRestrict F y e ι hι h𝒳 h𝒴 hy).choose
 
 /-- The forward 1-morphism of `AlgebraicGeometry.Stack.relativeSpaceRestrictEquivalence` is the
 descent of the comparison. -/
 theorem relativeSpaceRestrictEquivalence_hom_functor (hι : ι ≫ U.hom = U'.hom)
-    (h𝒳 : 𝒳.p.IsFiberedInGroupoids) (h𝒴 : 𝒴.p.IsFiberedInGroupoids)
+    (h𝒳 : (CategoryTheory.Functor.IsFiberedInGroupoids 𝒳.p)) (h𝒴 : (CategoryTheory.Functor.IsFiberedInGroupoids 𝒴.p))
     (hy : y ⋙ 𝒴.p = Over.map U.hom) :
     (relativeSpaceRestrictEquivalence F y e ι hι h𝒳 h𝒴 hy).hom.functor =
       relativeSpaceRestrictFunctor F y e ι hι :=
@@ -291,7 +293,7 @@ theorem relativeSpaceRestrictEquivalence_hom_functor (hι : ι ≫ U.hom = U'.ho
 data at the image object.** Both sides are sections of `X_y` over `j Z`, since a section of
 `ι^{-1}X_y` over `Z` *is* one of `X_y` over `j Z`. -/
 theorem relativeSection_relocalizeRestrict (hι : ι ≫ U.hom = U'.hom)
-    (h𝒳 : 𝒳.p.IsFiberedInGroupoids) (h𝒴 : 𝒴.p.IsFiberedInGroupoids)
+    (h𝒳 : (CategoryTheory.Functor.IsFiberedInGroupoids 𝒳.p)) (h𝒴 : (CategoryTheory.Functor.IsFiberedInGroupoids 𝒴.p))
     (hy : y ⋙ 𝒴.p = Over.map U.hom)
     (Z : BigFppfOver B U'.left.obj U'.left.property) (x : 𝒳.obj)
     (hx : 𝒳.p.obj x = (Over.map U'.hom).obj Z)
@@ -304,7 +306,7 @@ theorem relativeSection_relocalizeRestrict (hι : ι ≫ U.hom = U'.hom)
       relativeSection F y e ((Over.map ι).obj Z) x hx' α hα' := by
   have hstep : relativeSection F (Over.map ι ⋙ y)
         (relativeSpaceRestrictEquivalence F y e ι hι h𝒳 h𝒴 hy) Z x hx α hα =
-      elementsFiberEquiv ((OverShriek.relocalizeRestrict ι).obj Xy) Z
+      elementsFiberEquiv ((CategoryTheory.OverShriek.relocalizeRestrict ι).obj Xy) Z
         ⟨(relativeSpaceRestrictFunctor F y e ι hι).obj
           (relativeObj F (Over.map ι ⋙ y) Z x hx α hα), rfl⟩ :=
     sectionOfObj_of_hom_functor_eq _ _
@@ -317,7 +319,7 @@ theorem relativeSection_relocalizeRestrict (hι : ι ≫ U.hom = U'.hom)
     (z := (relativeFibreProductRestrict F y ι hι).obj
       (relativeObj F (Over.map ι ⋙ y) Z x hx α hα))
     (z' := relativeObj F y ((Over.map ι).obj Z) x hx' α hα') rfl rfl
-    (TwoFibreProductOver.isoMkVertical
+    (CategoryTheory.TwoFibreProductOver.isoMkVertical
       (U := (Over.map U.hom).obj ((Over.map ι).obj Z))
       (Iso.refl ((Over.map ι).obj Z)) (Iso.refl x) (IsHomLift.id rfl) (IsHomLift.id hx') ?_).hom ?_
   · change y.map (𝟙 ((Over.map ι).obj Z)) ≫ α.hom = α.hom ≫ F.toFunctor.map (𝟙 x)
@@ -331,7 +333,7 @@ theorem relativeSection_relocalizeRestrict (hι : ι ≫ U.hom = U'.hom)
 named by the original data**, along a morphism `κ : j Z ⟶ W` of the big fppf site of `U` and a
 morphism `a` of `𝒳` over it compatible with the two comparison isomorphisms. -/
 theorem relativeSection_relocalizeRestrict_map (hι : ι ≫ U.hom = U'.hom)
-    (h𝒳 : 𝒳.p.IsFiberedInGroupoids) (h𝒴 : 𝒴.p.IsFiberedInGroupoids)
+    (h𝒳 : (CategoryTheory.Functor.IsFiberedInGroupoids 𝒳.p)) (h𝒴 : (CategoryTheory.Functor.IsFiberedInGroupoids 𝒴.p))
     (hy : y ⋙ 𝒴.p = Over.map U.hom)
     (Z : BigFppfOver B U'.left.obj U'.left.property) (W : BigFppfOver B U.left.obj U.left.property)
     (κ : (Over.map ι).obj Z ⟶ W) {x x' : 𝒳.obj} (a : x ⟶ x')
@@ -355,3 +357,4 @@ theorem relativeSection_relocalizeRestrict_map (hι : ι ≫ U.hom = U'.hom)
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

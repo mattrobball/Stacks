@@ -115,7 +115,7 @@ categories of sheaves of modules. The equivalence is
 scalars along the *inverse* of the given isomorphism; applying it to the inverse isomorphism of
 `α` therefore returns `restrictScalars α` on the nose. Instance, so that the quasi-inverse and
 the adjunctions on both sides are available by instance search. -/
-instance isEquivalence_restrictScalars (α : R ⟶ R') [IsIso α] :
+instance _root_.Stacks.SheafOfModules.isEquivalence_restrictScalars (α : R ⟶ R') [IsIso α] :
     (restrictScalars.{uw} α).IsEquivalence :=
   (Stacks.Sheaves.RingedPoint.restrictScalarsEquivalenceOfIso
     (asIso α).symm).isEquivalence_functor
@@ -181,32 +181,32 @@ namespace AlgebraicGeometry.RingedToposHom
 
 universe v u w v' u' w'
 
-variable {X : RingedSite.{u, v, w}} {Y : RingedSite.{u', v', w'}}
+variable {X : Stacks.AlgebraicGeometry.RingedSite.{u, v, w}} {Y : Stacks.AlgebraicGeometry.RingedSite.{u', v', w'}}
   [X.J.HasSheafCompose (forget RingCat.{w})]
   [Y.J.HasSheafCompose (forget RingCat.{w'})]
   [X.J.HasSheafCompose (forget₂ CommRingCat.{w} RingCat.{w})]
   [Y.J.HasSheafCompose (forget₂ CommRingCat.{w'} RingCat.{w'})]
-  (f : RingedToposHom X Y)
+  (f : Stacks.AlgebraicGeometry.RingedToposHom X Y)
 
 /-- **The two forms of the inverse-image structure map agree on underlying sheaves of sets.** The
 `CommRingCat` form `f.fSharpInverseImage` is the transpose of `f♯` under the adjunction
 `f⁻¹ ⊣ f_*` for sheaves of commutative rings, and the `RingCat` form `f.fSharpInverseImageRing`
 is the transpose of the same `f♯` under the adjunction for sheaves of rings; both transposes are
 computed by the transpose for sheaves of sets, of one and the same morphism. -/
-theorem forgetRing_map_fSharpInverseImage :
+theorem _root_.Stacks.AlgebraicGeometry.RingedToposHom.forgetRing_map_fSharpInverseImage :
     X.forgetRing.map f.fSharpInverseImage =
       (sheafCompose X.J (forget RingCat.{w})).map f.fSharpInverseImageRing := by
-  refine (fSharpInverseImage_forget_homEquiv f).trans ?_
-  exact (congrArg (f.toToposHom.adj.homEquiv _ _).symm (fSharpInverseImageRing_adjunct f)).trans
+  refine (Stacks.AlgebraicGeometry.RingedToposHom.fSharpInverseImage_forget_homEquiv f).trans ?_
+  exact (congrArg (f.toToposHom.adj.homEquiv _ _).symm (Stacks.AlgebraicGeometry.RingedToposHom.fSharpInverseImageRing_adjunct f)).trans
     (Equiv.symm_apply_apply _ _)
 
 /-- If the `CommRingCat` form of the inverse-image structure map is invertible, so is the
 `RingCat` form: the two have the same underlying morphism of sheaves of sets, and a morphism of
 sheaves of rings whose underlying morphism of sheaves of sets is invertible is invertible. -/
-instance isIso_fSharpInverseImageRing [IsIso f.fSharpInverseImage] :
+instance _root_.Stacks.AlgebraicGeometry.RingedToposHom.isIso_fSharpInverseImageRing [IsIso f.fSharpInverseImage] :
     IsIso f.fSharpInverseImageRing := by
   have _ : IsIso ((sheafCompose X.J (forget RingCat.{w})).map f.fSharpInverseImageRing) := by
-    rw [← forgetRing_map_fSharpInverseImage]
+    rw [← Stacks.AlgebraicGeometry.RingedToposHom.forgetRing_map_fSharpInverseImage]
     exact (X.forgetRing.mapIso (asIso f.fSharpInverseImage)).isIso_hom
   exact isIso_of_reflects_iso _ (sheafCompose X.J (forget RingCat.{w}))
 
@@ -222,11 +222,11 @@ omit [X.J.HasSheafCompose (forget AddCommGrpCat.{w})]
 scalars is left adjoint to restriction of scalars along the same map, and restriction of scalars
 along an isomorphism is an equivalence; so extension of scalars is the quasi-inverse of that
 equivalence, which has an adjoint on both sides. -/
-theorem isRightAdjoint_extendScalarsFSharp [IsIso f.fSharpInverseImage] :
+theorem _root_.Stacks.AlgebraicGeometry.RingedToposHom.isRightAdjoint_extendScalarsFSharp [IsIso f.fSharpInverseImage] :
     (extendScalarsFSharp f.toModulesHom).IsRightAdjoint := by
   have _ : IsIso (commRingSheafMap X.J (fSharpCommRing f.toModulesHom)
       (inverseImageRingSheaf f.toToposHom (Stacks.SheafOfModules.Tensor.ringSheaf Y.O)).property
-      (Stacks.SheafOfModules.Tensor.ringSheaf X.O).property) := isIso_fSharpInverseImageRing f
+      (Stacks.SheafOfModules.Tensor.ringSheaf X.O).property) := Stacks.AlgebraicGeometry.RingedToposHom.isIso_fSharpInverseImageRing f
   have h : extendScalarsFSharp f.toModulesHom ≅
       (SheafOfModules.restrictScalars.{w} (commRingSheafMap X.J (fSharpCommRing f.toModulesHom)
         (inverseImageRingSheaf f.toToposHom (Stacks.SheafOfModules.Tensor.ringSheaf Y.O)).property
@@ -244,12 +244,12 @@ of right adjoints is a right adjoint.
 The adjointness of the inverse image is an explicit hypothesis rather than an instance: at the
 morphisms this is applied to, the inverse image is read off a projection of the morphism of ringed
 topoi, which instance search does not unfold. -/
-theorem isRightAdjoint_pullbackModules [IsIso f.fSharpInverseImage]
+theorem _root_.Stacks.AlgebraicGeometry.RingedToposHom.isRightAdjoint_pullbackModules [IsIso f.fSharpInverseImage]
     (h : (inverseImageModules f.toToposHom
       (Stacks.SheafOfModules.Tensor.ringSheaf Y.O)).IsRightAdjoint) :
     (f.toModulesHom.pullbackModules).IsRightAdjoint := by
   have _ := h
-  have _ := isRightAdjoint_extendScalarsFSharp f
+  have _ := Stacks.AlgebraicGeometry.RingedToposHom.isRightAdjoint_extendScalarsFSharp f
   exact ((Adjunction.ofIsRightAdjoint (extendScalarsFSharp f.toModulesHom)).comp
     (Adjunction.ofIsRightAdjoint (inverseImageModules f.toToposHom
       (Stacks.SheafOfModules.Tensor.ringSheaf Y.O)))).isRightAdjoint
@@ -258,13 +258,13 @@ variable [(f.toModulesHom.pullbackModules).IsRightAdjoint]
 
 /-- **The lower shriek `f_!` on sheaves of modules**: the left adjoint of the pullback `f^*` of
 Stacks 03D6, when it exists. -/
-def lowerShriekModules :
+def _root_.Stacks.AlgebraicGeometry.RingedToposHom.lowerShriekModules :
     SheafOfModules.{w} (Stacks.SheafOfModules.Tensor.ringSheaf X.O) ⥤
       SheafOfModules.{w'} (Stacks.SheafOfModules.Tensor.ringSheaf Y.O) :=
   (f.toModulesHom.pullbackModules).leftAdjoint
 
 /-- **The adjunction `f_! ⊣ f^*`** defining the lower shriek on sheaves of modules. -/
-def lowerShriekAdjPullbackModules : f.lowerShriekModules ⊣ f.toModulesHom.pullbackModules :=
+def _root_.Stacks.AlgebraicGeometry.RingedToposHom.lowerShriekAdjPullbackModules : f.lowerShriekModules ⊣ f.toModulesHom.pullbackModules :=
   Adjunction.ofIsRightAdjoint _
 
 end Modules

@@ -257,7 +257,7 @@ theorem totalChernClassCohomology_eq_mul_of_shortExact_of_rank (S : ShortComplex
         TotalChowClass.toChowCohomology_zero]
     rw [h0, h0, h0, zero_mul]
   · have h₂ := GenuineChern.isFiniteLocallyFreeOfRank_of_shortExact S hS r₁ r₂ ‹_› ‹_›
-    have hr : r = r₁ + r₂ := Scheme.Modules.isFiniteLocallyFreeOfRank_unique S.X₂ ‹_› h₂ y
+    have hr : r = r₁ + r₂ := AlgebraicGeometry.Scheme.Modules.isFiniteLocallyFreeOfRank_unique S.X₂ ‹_› h₂ y
     subst hr
     convert totalChernClassCohomology_eq_mul_of_shortExact C sY S hS r₁ r₂ using 2
 

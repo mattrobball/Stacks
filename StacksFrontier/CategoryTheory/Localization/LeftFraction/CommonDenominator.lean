@@ -48,9 +48,11 @@ using left calculus of fractions.
 
 @[expose] public section
 
+namespace Stacks
 open CategoryTheory CategoryTheory.MorphismProperty
 
 namespace CategoryTheory.Localization
+open scoped _root_.CategoryTheory.Localization
 
 universe v u
 
@@ -159,3 +161,4 @@ theorem exists_common_leftFraction
     exact exists_common_leftFraction_option L @hα g
 
 end CategoryTheory.Localization
+end Stacks

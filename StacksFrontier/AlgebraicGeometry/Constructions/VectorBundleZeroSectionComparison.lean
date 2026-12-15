@@ -37,16 +37,18 @@ kills the degree-one summand `ℰ`, so the module morphism of the first is zero.
 * [Stacks Project, Tag 01M2](https://stacks.math.columbia.edu/tag/01M2)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite TopologicalSpace
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite _root_.TopologicalSpace
 open Stacks.RelativeSpec Stacks.AffineAlgebraEquivalence
 
 universe u
 
 namespace AlgebraicGeometry.Scheme.Modules
+open scoped _root_.AlgebraicGeometry _root_.AlgebraicGeometry.Scheme _root_.AlgebraicGeometry.Scheme.Modules
 
-variable {S : Scheme.{u}} (E : S.Modules) [E.IsQuasicoherent]
+variable {S : AlgebraicGeometry.Scheme.{u}} (E : S.Modules) [E.IsQuasicoherent]
 
 /-- **The zero section `S ⟶ 𝐕(ℰ)` cut out by the augmentation, as a morphism over `S`.** -/
 def vectorBundleZeroSectionOver : Over.mk (𝟙 S) ⟶ vectorBundleOver S (F := E) :=
@@ -103,3 +105,4 @@ theorem vectorBundleOverZeroSection_left :
 end AlgebraicGeometry.Scheme.Modules
 
 end
+end Stacks

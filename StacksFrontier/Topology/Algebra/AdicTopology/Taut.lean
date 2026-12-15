@@ -37,9 +37,11 @@ map with dense range, which is automatically open and surjective with complete t
 * [Stacks Project, Tag 0GX8](https://stacks.math.columbia.edu/tag/0GX8)
 -/
 
+namespace Stacks
 @[expose] public section
 
 namespace RingHom
+open scoped _root_.RingHom
 
 section
 
@@ -541,3 +543,4 @@ end
 end RingHom
 
 end
+end Stacks

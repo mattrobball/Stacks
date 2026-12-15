@@ -56,14 +56,16 @@ from the instance `AlgebraicGeometry.schemeSizeBelow_isClosedUnderLimitsOfShape_
 * [Stacks Project, Tag 06W0](https://stacks.math.columbia.edu/tag/06W0)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits
+open _root_.AlgebraicGeometry _root_.CategoryTheory CategoryTheory.Limits
 
 universe u v w
 universe u' v' w'
 
 namespace CategoryTheory.Functor
+open scoped _root_.CategoryTheory.Functor
 
 /-- The topology a fibred functor inherits from a topology on its base does satisfy
 `CategoryTheory.Functor.IsInheritedTopology`: a family of strongly cartesian arrows is
@@ -75,7 +77,7 @@ theorem isInheritedTopology_inheritedTopology'
     {C : Type u'} [Category.{w'} C] {X : Type v'} [Category.{w} X]
     (q : X ⥤ C) [q.IsFibered] [HasPullbacks C]
     (J : GrothendieckTopology C) :
-    IsInheritedTopology.{max v' w} q J (q.inheritedTopology J) :=
+    IsInheritedTopology.{max v' w} q J ((inheritedTopology q J)) :=
   isInheritedTopology_inheritedTopology q J
 
 end CategoryTheory.Functor
@@ -89,17 +91,17 @@ add_to_stacks 06W0 "the canonical localization functor" CategoryTheory.Over.post
 /-- Composing a fibred-in-groupoids functor with the forgetful functor to the base scheme
 gives a functor fibred in groupoids over the underlying category of schemes. -/
 private theorem isFiberedInGroupoids_comp_overForget {𝒳 : Type v} [Category.{w} 𝒳]
-    (p : 𝒳 ⥤ BigFppfOver B S hS) (hp : p.IsFiberedInGroupoids) :
-    (p ⋙ Over.forget (B.obj hS)).IsFiberedInGroupoids :=
-  Functor.IsFiberedInGroupoids.comp p (Over.forget (B.obj hS)) hp
-    (Functor.IsFiberedInGroupoids.over_forget (B.obj hS))
+    (p : 𝒳 ⥤ BigFppfOver B S hS) (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p)) :
+    (CategoryTheory.Functor.IsFiberedInGroupoids (p ⋙ Over.forget (B.obj hS))) :=
+  CategoryTheory.Functor.IsFiberedInGroupoids.comp p (Over.forget (B.obj hS)) hp
+    (CategoryTheory.Functor.IsFiberedInGroupoids.over_forget (B.obj hS))
 
 /-- **Stacks 06W0.** The canonical localization functor from the slice of a category fibred in
 groupoids at an object `x` to the schemes over the scheme `x` lies over is an equivalence of
 categories. -/
 @[stacks 06W0 "equivalence of categories"]
 theorem isEquivalence_overPost {𝒳 : Type v} [Category.{w} 𝒳]
-    (p : 𝒳 ⥤ BigFppfOver B S hS) (hp : p.IsFiberedInGroupoids) (x : 𝒳) :
+    (p : 𝒳 ⥤ BigFppfOver B S hS) (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p)) (x : 𝒳) :
     (Over.post (X := x) (p ⋙ Over.forget (B.obj hS))).IsEquivalence :=
   (isFiberedInGroupoids_comp_overForget B S hS p hp).isEquivalence_overPost x
 
@@ -108,34 +110,35 @@ the associated topology with the localization of the base topology at the scheme
 over, so it is an equivalence of sites and not merely of categories. -/
 @[stacks 06W0 "equivalence of site topologies"]
 theorem inducedTopology_overPost {𝒳 : Type v} [Category.{w} 𝒳]
-    (p : 𝒳 ⥤ BigFppfOver B S hS) (hp : p.IsFiberedInGroupoids)
+    (p : 𝒳 ⥤ BigFppfOver B S hS) (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p))
     (τ : GrothendieckTopology B.Schemes) (x : 𝒳) :
     (Over.post (X := x) (p ⋙ Over.forget (B.obj hS))).inducedTopology
         (τ.over (p.obj x).left) =
       (associatedTopology B S hS p τ).over x := by
   let q := p ⋙ Over.forget (B.obj hS)
-  let J𝒳 := q.inheritedTopology τ
+  let J𝒳 := (CategoryTheory.Functor.inheritedTopology q τ)
   let F := Over.post (X := x) q
-  have hq : q.IsFiberedInGroupoids :=
+  have hq : (CategoryTheory.Functor.IsFiberedInGroupoids q) :=
     isFiberedInGroupoids_comp_overForget B S hS p hp
   have he : F.IsEquivalence := hq.isEquivalence_overPost x
-  have hJq : Functor.IsInheritedTopology q τ J𝒳 := by
+  have hJq : CategoryTheory.Functor.IsInheritedTopology q τ J𝒳 := by
     let _ : q.IsFibered := hq.isFibered
-    change Functor.IsInheritedTopology q τ (q.inheritedTopology τ)
-    exact Functor.isInheritedTopology_inheritedTopology q τ
+    change CategoryTheory.Functor.IsInheritedTopology q τ ((CategoryTheory.Functor.inheritedTopology q τ))
+    exact CategoryTheory.Functor.isInheritedTopology_inheritedTopology q τ
   let _ : F.IsDenseSubsite (J𝒳.over x) (τ.over ((p.obj x).left)) :=
     ⟨inferInstance, inferInstance, inferInstance,
-      (Functor.IsInheritedTopology.mem_over_iff_functorPushforward hq hJq _ _).symm⟩
+      (CategoryTheory.Functor.IsInheritedTopology.mem_over_iff_functorPushforward hq hJq _ _).symm⟩
   have hrestricted : F.restrictedTopology (τ.over ((p.obj x).left)) = J𝒳.over x := by
     ext Y T; rw [Functor.mem_restrictedTopology_iff]
     exact Functor.IsDenseSubsite.functorPushforward_mem_iff
   have htop := F.restrictedTopology_eq_inducedTopology_of_isContinuous
     (J := J𝒳.over x) hrestricted
   let _ : p.IsFibered := hp.isFibered
-  rw [show J𝒳 = p.inheritedTopology (τ.over (B.obj hS)) from
-    Functor.inheritedTopology_comp_overForget' (B.obj hS) p τ] at htop
+  rw [show J𝒳 = (CategoryTheory.Functor.inheritedTopology p (τ.over (B.obj hS))) from
+    CategoryTheory.Functor.inheritedTopology_comp_overForget' (B.obj hS) p τ] at htop
   simpa [F, J𝒳] using htop
 
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

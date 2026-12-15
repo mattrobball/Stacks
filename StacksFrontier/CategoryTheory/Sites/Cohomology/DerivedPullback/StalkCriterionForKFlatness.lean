@@ -197,7 +197,7 @@ noncomputable def totalStalkIso (Φ : J.Point.{u}) (D : StalkTensorData O Φ)
   -- The three data of `D` are supplied one at a time rather than inline: with `D.iso` written
   -- as an argument, checking its type against the expected one runs the elaborator's `whnf`
   -- past its budget, while against a goal the same check is immediate.
-  refine Functor.mapBifunctorTotalIso (Stacks.SheafOfModules.Tensor.sheafTensor O)
+  refine CategoryTheory.Functor.mapBifunctorTotalIso (Stacks.SheafOfModules.Tensor.sheafTensor O)
     (curriedTensor (ModuleCat.{u} (structureStalk O Φ)))
     (Stacks.sheafModuleFiberOfCommRing Φ O) (Stacks.sheafModuleFiberOfCommRing Φ O)
     (Stacks.sheafModuleFiberOfCommRing Φ O) ?_ (ComplexShape.up ℤ) (ComplexShape.up ℤ)
@@ -207,14 +207,14 @@ noncomputable def totalStalkIso (Φ : J.Point.{u}) (D : StalkTensorData O Φ)
 /-- **Stacks 0DEN, part (2).** On a ringed site whose underlying site has enough points, a
 complex of `O`-modules whose stalk at every point is a K-flat complex of modules over the
 stalk of `O` is itself K-flat. -/
-theorem kFlat_of_stalks (hJ : J.HasConservativeFamily.{u})
+theorem kFlat_of_stalks (hJ : (CategoryTheory.GrothendieckTopology.HasConservativeFamily.{u} J))
     (D : ∀ Φ : J.Point.{u}, StalkTensorData O Φ)
     (K : CochainComplex (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf O)) ℤ)
     (hK : ∀ Φ : J.Point.{u}, CochainComplex.KFlat.{u, u} (stalkComplex O Φ K)) :
     Stacks.SheafOfModules.IsKFlat O K := by
   have : HasSheafify J AddCommGrpCat.{u} :=
     AlgebraicGeometry.SheafOfModules.hasSheafify_of_locallyBijective
-  obtain ⟨P, hP⟩ := (GrothendieckTopology.hasConservativeFamily_iff_exists J).mp hJ
+  obtain ⟨P, hP⟩ := (CategoryTheory.GrothendieckTopology.hasConservativeFamily_iff_exists J).mp hJ
   intro F hF
   rw [tensorComplex_obj_obj]
   refine (Stacks.acyclic_iff_forall_acyclic_sheafModuleFiberOfCommRing O hP _).mpr fun Φ => ?_

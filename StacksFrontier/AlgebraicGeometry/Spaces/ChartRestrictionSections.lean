@@ -72,15 +72,17 @@ Zariski site, of a module on the small étale site of `T`.
 * [Stacks Project, Tag 03DL](https://stacks.math.columbia.edu/tag/03DL)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S) (X : AlgebraicSpaces B S hS)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S) (X : AlgebraicSpaces B S hS)
 
 /-! ### The chart restriction before sheafification is already a sheaf -/
 
@@ -101,7 +103,7 @@ is the restriction of `AlgebraicGeometry.Space.chartSchemeSmallEtaleModule` alon
 of the small Zariski site of the chart's scheme into its small étale site. -/
 noncomputable def chartRestrictionSheaf (M : Modules.{u, u} B S hS X.obj X.property)
     (A : SmallEtale B S hS X.obj) : (chartScheme A).Modules :=
-  (_root_.AlgebraicGeometry.SmallEtale.restrictModule (associatedBigEtaleSite B)
+  (AlgebraicGeometry.SmallEtale.restrictModule (associatedBigEtaleSite B)
       (chartScheme A) (chartFppfObject B S hS X A).left.property).obj
     (chartSchemeSmallEtaleModule B S hS X M A)
 
@@ -162,7 +164,7 @@ noncomputable def chartOpensTopHom (A : SmallEtale B S hS X.obj) :
 noncomputable abbrev chartOverOfTop (A : SmallEtale B S hS X.obj) : Over A :=
   (SmallEtale.chartLocalizationEquivalence B S hS X.obj A).functor.obj
     ((representedSmallEtaleEquivalence B S hS (chartFppfObject B S hS X A)).inverse.obj
-      (_root_.AlgebraicGeometry.SmallEtale.opensObj (associatedBigEtaleSite B)
+      (AlgebraicGeometry.SmallEtale.opensObj (associatedBigEtaleSite B)
         (chartScheme A) (chartFppfObject B S hS X A).left.property ⊤))
 
 /-- `AlgebraicGeometry.Space.chartOpensTopHom` is the isomorphism of
@@ -217,9 +219,9 @@ noncomputable def chartRestrictionSheafTopEquiv (M : Modules.{u, u} B S hS X.obj
 scheme is quasi-coherent there. -/
 theorem isQuasicoherentOnSite_chartSchemeSmallEtaleModule (M : Modules.{u, u} B S hS X.obj
     X.property)
-    (hM : M.IsQuasicoherentOnSite) (A : SmallEtale B S hS X.obj) :
-    (chartSchemeSmallEtaleModule B S hS X M A).IsQuasicoherentOnSite := by
-  have hlift : (SheafOfModules.uliftForPresentation.{u + 1, u, u, u, u} M).IsQuasicoherentOnSite :=
+    (hM : (SheafOfModules.IsQuasicoherentOnSite M)) (A : SmallEtale B S hS X.obj) :
+    (SheafOfModules.IsQuasicoherentOnSite (chartSchemeSmallEtaleModule B S hS X M A)) := by
+  have hlift : (SheafOfModules.IsQuasicoherentOnSite (SheafOfModules.uliftForPresentation.{u + 1, u, u, u, u} M)) :=
     SheafOfModules.IsQuasicoherentOnSite.of_iso
       (SheafOfModules.uliftForPresentationSelfIso.{u + 1, u, u, u} M).symm hM
   exact (isQuasicoherentOnSite_representedSmallEtaleModule_iff B S hS
@@ -232,9 +234,9 @@ theorem isQuasicoherentOnSite_chartSchemeSmallEtaleModule (M : Modules.{u, u} B 
 /-- **The chart restriction of a quasi-coherent `𝒪_X`-module is quasi-coherent** on the Zariski
 site of the chart's scheme. -/
 theorem isQuasicoherent_chartRestrictionSheaf (M : Modules.{u, u} B S hS X.obj X.property)
-    (hM : M.IsQuasicoherentOnSite) (A : SmallEtale B S hS X.obj) :
+    (hM : (SheafOfModules.IsQuasicoherentOnSite M)) (A : SmallEtale B S hS X.obj) :
     SheafOfModules.IsQuasicoherent (chartRestrictionSheaf B S hS X M A) :=
-  _root_.AlgebraicGeometry.SmallEtale.isQuasicoherent_restrictModule
+  AlgebraicGeometry.SmallEtale.isQuasicoherent_restrictModule
     (associatedBigEtaleSite B) (chartScheme A) (chartFppfObject B S hS X A).left.property
     (chartSchemeSmallEtaleModule B S hS X M A)
     (isQuasicoherentOnSite_chartSchemeSmallEtaleModule B S hS X M hM A)
@@ -242,7 +244,7 @@ theorem isQuasicoherent_chartRestrictionSheaf (M : Modules.{u, u} B S hS X.obj X
 /-- **The restriction of a quasi-coherent `𝒪_X`-module to an étale scheme chart is
 quasi-coherent** on the Zariski site of the chart's scheme. -/
 theorem isQuasicoherent_restrictToChart (M : Modules.{u, u} B S hS X.obj X.property)
-    (hM : M.IsQuasicoherentOnSite) (A : SmallEtale B S hS X.obj) :
+    (hM : (SheafOfModules.IsQuasicoherentOnSite M)) (A : SmallEtale B S hS X.obj) :
     SheafOfModules.IsQuasicoherent (restrictToChart B S hS X.property M A) :=
   (SheafOfModules.isQuasicoherent (chartScheme A).ringCatSheaf).prop_of_iso
     (restrictToChartIsoChartRestrictionSheaf B S hS X M A).symm
@@ -251,3 +253,4 @@ theorem isQuasicoherent_restrictToChart (M : Modules.{u, u} B S hS X.obj X.prope
 end AlgebraicGeometry.Space
 
 end
+end Stacks

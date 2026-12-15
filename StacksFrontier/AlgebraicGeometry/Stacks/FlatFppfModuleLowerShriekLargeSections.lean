@@ -31,17 +31,19 @@ adjoint `g_!` (**Stacks 0789** (2)), the concrete lower shriek of **Stacks 0797*
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u w
 
 namespace AlgebraicGeometry.Stack.FlatFppf
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] hasSheafify_fppfAssociatedTopology_succ
   wEqualsLocallyBijective_fppfAssociatedTopology_succ
   isContinuous_inclusion_topology isCocontinuous_inclusion_topology
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
   (𝒳 : AlgebraicStacks.{u, w} B S hS)
 
 /-- **The lower shriek `g_!` of Stacks 0789 (2) on sheaves of modules at module universe
@@ -73,3 +75,4 @@ instance isIso_moduleLowerShriekSuccAdjunction_unit :
     (ambientRingStructureSheaf B S hS 𝒳)
 
 end AlgebraicGeometry.Stack.FlatFppf
+end Stacks

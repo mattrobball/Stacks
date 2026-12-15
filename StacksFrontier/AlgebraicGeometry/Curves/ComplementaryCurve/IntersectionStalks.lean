@@ -60,11 +60,11 @@ namespace AlgebraicGeometry
 point.** On an affine open neighbourhood contained in the given open, the sections of the
 vanishing ideal are the vanishing ideal of the preimage of the closed set, and that preimage only
 sees the part of the closed set inside the affine open. -/
-theorem IdealSheafData.stalk_vanishingIdeal_congr {X : Scheme.{u}} {S T : Closeds X}
+theorem _root_.Stacks.AlgebraicGeometry.IdealSheafData.stalk_vanishingIdeal_congr {X : Scheme.{u}} {S T : Closeds X}
     {V : X.Opens} {x : X} (hx : x ∈ V)
     (h : (S : Set X) ∩ (V : Set X) = (T : Set X) ∩ (V : Set X)) :
-    IdealSheafData.stalk (Scheme.IdealSheafData.vanishingIdeal S) x =
-      IdealSheafData.stalk (Scheme.IdealSheafData.vanishingIdeal T) x := by
+    Stacks.AlgebraicGeometry.IdealSheafData.stalk (Scheme.IdealSheafData.vanishingIdeal S) x =
+      Stacks.AlgebraicGeometry.IdealSheafData.stalk (Scheme.IdealSheafData.vanishingIdeal T) x := by
   obtain ⟨_, ⟨U, hU, rfl⟩, hxU, hUV⟩ :=
     X.isBasis_affineOpens.exists_subset_of_mem_open hx V.is_open'
   have hideal : (Scheme.IdealSheafData.vanishingIdeal S).ideal ⟨U, hU⟩ =
@@ -74,8 +74,8 @@ theorem IdealSheafData.stalk_vanishingIdeal_congr {X : Scheme.{u}} {S T : Closed
     refine Set.ext fun p => ?_
     have hmem : hU.fromSpec.base p ∈ (V : Set X) := hUV (hU.range_fromSpec.subset ⟨p, rfl⟩)
     exact ⟨fun hp => (h.subset ⟨hp, hmem⟩).1, fun hp => (h.superset ⟨hp, hmem⟩).1⟩
-  rw [IdealSheafData.stalk_eq_map_germ _ x ⟨U, hU⟩ hxU,
-    IdealSheafData.stalk_eq_map_germ _ x ⟨U, hU⟩ hxU, hideal]
+  rw [Stacks.AlgebraicGeometry.IdealSheafData.stalk_eq_map_germ _ x ⟨U, hU⟩ hxU,
+    Stacks.AlgebraicGeometry.IdealSheafData.stalk_eq_map_germ _ x ⟨U, hU⟩ hxU, hideal]
 
 end AlgebraicGeometry
 
@@ -85,7 +85,7 @@ namespace TopologicalSpace
 met only by the components through it.** Local finiteness gives a neighbourhood met by finitely
 many components; removing the finitely many of those which avoid the point leaves an open
 neighbourhood of the point. -/
-theorem exists_isOpen_mem_forall_mem_of_locallyFinite_irreducibleComponents
+theorem _root_.Stacks.TopologicalSpace.exists_isOpen_mem_forall_mem_of_locallyFinite_irreducibleComponents
     {X : Type u} [TopologicalSpace X]
     (hlf : LocallyFinite (fun C : irreducibleComponents X => (C : Set X))) (x : X) :
     ∃ V : Set X, IsOpen V ∧ x ∈ V ∧
@@ -111,23 +111,23 @@ namespace AlgebraicGeometry
 ring there.** Under the correspondence between the components through the point and the minimal
 primes of the local ring, the prime attached to a component has the generic point of that
 component as its image, and the stalk of the component's vanishing ideal is that prime. -/
-theorem stalk_vanishingIdeal_ne_of_ne {X : Scheme.{u}} {x : X} {C D : Set X}
+theorem _root_.Stacks.AlgebraicGeometry.stalk_vanishingIdeal_ne_of_ne {X : Scheme.{u}} {x : X} {C D : Set X}
     (hC : C ∈ irreducibleComponents X) (hD : D ∈ irreducibleComponents X) (hCD : C ≠ D)
     (hxC : x ∈ C) (hxD : x ∈ D) :
-    IdealSheafData.stalk (Scheme.IdealSheafData.vanishingIdeal
+    Stacks.AlgebraicGeometry.IdealSheafData.stalk (Scheme.IdealSheafData.vanishingIdeal
         ⟨C, isClosed_of_mem_irreducibleComponents C hC⟩) x ≠
-      IdealSheafData.stalk (Scheme.IdealSheafData.vanishingIdeal
+      Stacks.AlgebraicGeometry.IdealSheafData.stalk (Scheme.IdealSheafData.vanishingIdeal
         ⟨D, isClosed_of_mem_irreducibleComponents D hD⟩) x := by
   classical
-  set e := irreducibleComponentsEquivMinimalPrimes x with he
+  set e := Stacks.AlgebraicGeometry.irreducibleComponentsEquivMinimalPrimes x with he
   have key : ∀ (W : Set X) (hW : W ∈ irreducibleComponents X) (hxW : x ∈ W),
-      IdealSheafData.stalk (Scheme.IdealSheafData.vanishingIdeal
+      Stacks.AlgebraicGeometry.IdealSheafData.stalk (Scheme.IdealSheafData.vanishingIdeal
           ⟨W, isClosed_of_mem_irreducibleComponents W hW⟩) x =
         (e ⟨⟨W, hW⟩, hxW⟩).val.asIdeal := by
     intro W hW hxW
-    refine stalk_vanishingIdeal_eq_of_mem_minimalPrimes x ⟨W, hW⟩ hxW _
+    refine Stacks.AlgebraicGeometry.stalk_vanishingIdeal_eq_of_mem_minimalPrimes x ⟨W, hW⟩ hxW _
       (e ⟨⟨W, hW⟩, hxW⟩).property ?_
-    rw [he, fromSpecStalk_irreducibleComponentsEquivMinimalPrimes x ⟨⟨W, hW⟩, hxW⟩]
+    rw [he, Stacks.AlgebraicGeometry.fromSpecStalk_irreducibleComponentsEquivMinimalPrimes x ⟨⟨W, hW⟩, hxW⟩]
     have hgen := genericPoints.isGenericPoint_ofComponent (⟨W, hW⟩ : irreducibleComponents X)
     have hmem := subset_closure
       (Set.mem_singleton (genericPoints.ofComponent (⟨W, hW⟩ : irreducibleComponents X)).val)
@@ -139,19 +139,19 @@ theorem stalk_vanishingIdeal_ne_of_ne {X : Scheme.{u}} {x : X} {C D : Set X}
 /-- **At a point of a scheme with exactly two minimal primes in its local ring, the minimal primes
 are the stalks of the vanishing ideals of two distinct components through the point.** Each of the
 two stalks is a minimal prime, the two are distinct, and there are only two minimal primes. -/
-theorem minimalPrimes_stalk_eq_pair {X : Scheme.{u}} {x : X} {C D : Set X}
+theorem _root_.Stacks.AlgebraicGeometry.minimalPrimes_stalk_eq_pair {X : Scheme.{u}} {x : X} {C D : Set X}
     (hC : C ∈ irreducibleComponents X) (hD : D ∈ irreducibleComponents X) (hCD : C ≠ D)
     (hxC : x ∈ C) (hxD : x ∈ D)
     (htwo : Set.encard (minimalPrimes (X.presheaf.stalk x)) = 2) :
     minimalPrimes (X.presheaf.stalk x) =
-      {IdealSheafData.stalk (Scheme.IdealSheafData.vanishingIdeal
+      {Stacks.AlgebraicGeometry.IdealSheafData.stalk (Scheme.IdealSheafData.vanishingIdeal
           ⟨C, isClosed_of_mem_irreducibleComponents C hC⟩) x,
-        IdealSheafData.stalk (Scheme.IdealSheafData.vanishingIdeal
+        Stacks.AlgebraicGeometry.IdealSheafData.stalk (Scheme.IdealSheafData.vanishingIdeal
           ⟨D, isClosed_of_mem_irreducibleComponents D hD⟩) x} := by
   refine ((Set.toFinite _).eq_of_subset_of_encard_le
-    (Set.pair_subset (stalk_vanishingIdeal_mem_minimalPrimes x ⟨C, hC⟩ hxC)
-      (stalk_vanishingIdeal_mem_minimalPrimes x ⟨D, hD⟩ hxD)) ?_).symm
-  rw [htwo, Set.encard_pair (stalk_vanishingIdeal_ne_of_ne hC hD hCD hxC hxD)]
+    (Set.pair_subset (Stacks.AlgebraicGeometry.stalk_vanishingIdeal_mem_minimalPrimes x ⟨C, hC⟩ hxC)
+      (Stacks.AlgebraicGeometry.stalk_vanishingIdeal_mem_minimalPrimes x ⟨D, hD⟩ hxD)) ?_).symm
+  rw [htwo, Set.encard_pair (Stacks.AlgebraicGeometry.stalk_vanishingIdeal_ne_of_ne hC hD hCD hxC hxD)]
 
 end AlgebraicGeometry
 
@@ -176,21 +176,21 @@ theorem compl_support_complementaryCurveIdeal_subset_support
     {k : Type u} [Field k] {X : Scheme.{u}} [X.Over (Spec (.of k))]
     [LocallyOfFiniteType (X ↘ Spec (.of k))]
     (hX_nodal : HasAtWorstNodalSingularities k X) (I : X.IdealSheafData) :
-    ((complementaryCurveIdeal I).support : Set X)ᶜ ⊆ (I.support : Set X) := by
+    ((AlgebraicGeometry.complementaryCurveIdeal I).support : Set X)ᶜ ⊆ (I.support : Set X) := by
   classical
-  have : IsReduced X := isReduced_of_hasAtWorstNodalSingularities k X hX_nodal
+  have : AlgebraicGeometry.IsReduced X := isReduced_of_hasAtWorstNodalSingularities k X hX_nodal
   have : IsLocallyNoetherian X := LocallyOfFiniteType.isLocallyNoetherian (X ↘ Spec (.of k))
   let Zcomps := {C : Set X // C ∈ irreducibleComponents X ∧ ¬ C ⊆ (I.support : Set X)}
-  have hZcomp : complementaryCurveIdeal I = Scheme.IdealSheafData.vanishingIdeal
+  have hZcomp : AlgebraicGeometry.complementaryCurveIdeal I = Scheme.IdealSheafData.vanishingIdeal
       (⨆ C : Zcomps, Closeds.closure C.val) :=
     complementaryCurveIdeal_eq_union_irreducibleComponents hX_nodal I
   have hcomponents : LocallyFinite (fun C : irreducibleComponents X => (C : Set X)) := by
-    simpa using locallyFinite_irreducibleComponents_image (𝟙 X)
+    simpa using AlgebraicGeometry.locallyFinite_irreducibleComponents_image (𝟙 X)
   have hZcomps_closed : IsClosed (⋃ C : Zcomps, (C.val : Set X)) :=
-    (locallyFinite_component_subfamily hcomponents _).isClosed_iUnion fun C =>
+    (TopologicalSpace.locallyFinite_component_subfamily hcomponents _).isClosed_iUnion fun C =>
       isClosed_of_mem_irreducibleComponents C.val C.property.1
   have hZsup : (↑(⨆ C : Zcomps, Closeds.closure C.val) : Set X) = ⋃ C : Zcomps, (C.val : Set X) :=
-    coe_iSup_closure_eq_iUnion_of_isClosed (fun C : Zcomps => C.val)
+    TopologicalSpace.coe_iSup_closure_eq_iUnion_of_isClosed (fun C : Zcomps => C.val)
       (fun C => isClosed_of_mem_irreducibleComponents C.val C.property.1) hZcomps_closed
   intro z hz
   by_contra hzI
@@ -208,21 +208,21 @@ theorem stalk_eq_bot_of_notMem_support_complementaryCurveIdeal
     {k : Type u} [Field k] {X : Scheme.{u}} [X.Over (Spec (.of k))]
     [LocallyOfFiniteType (X ↘ Spec (.of k))]
     (hX_nodal : HasAtWorstNodalSingularities k X)
-    (I : X.IdealSheafData) [IsReduced I.subscheme] {x : X}
-    (hx : x ∉ ((complementaryCurveIdeal I).support : Set X)) :
-    IdealSheafData.stalk I x = ⊥ := by
-  have : IsReduced X := isReduced_of_hasAtWorstNodalSingularities k X hX_nodal
-  let V : X.Opens := ⟨((complementaryCurveIdeal I).support : Set X)ᶜ,
-    (complementaryCurveIdeal I).support.isClosed.isOpen_compl⟩
+    (I : X.IdealSheafData) [AlgebraicGeometry.IsReduced I.subscheme] {x : X}
+    (hx : x ∉ ((AlgebraicGeometry.complementaryCurveIdeal I).support : Set X)) :
+    AlgebraicGeometry.IdealSheafData.stalk I x = ⊥ := by
+  have : AlgebraicGeometry.IsReduced X := isReduced_of_hasAtWorstNodalSingularities k X hX_nodal
+  let V : X.Opens := ⟨((AlgebraicGeometry.complementaryCurveIdeal I).support : Set X)ᶜ,
+    (AlgebraicGeometry.complementaryCurveIdeal I).support.isClosed.isOpen_compl⟩
   have hinter : (I.support : Set X) ∩ (V : Set X) = ((⊤ : Closeds X) : Set X) ∩ (V : Set X) :=
     Set.Subset.antisymm (fun z hz => ⟨trivial, hz.2⟩) fun z hz =>
       ⟨compl_support_complementaryCurveIdeal_subset_support hX_nodal I hz.2, hz.2⟩
-  calc IdealSheafData.stalk I x
-      = IdealSheafData.stalk (Scheme.IdealSheafData.vanishingIdeal I.support) x := by
-        rw [← Scheme.IdealSheafData.eq_vanishingIdeal_of_isReduced_subscheme I I.support rfl]
-    _ = IdealSheafData.stalk
+  calc AlgebraicGeometry.IdealSheafData.stalk I x
+      = AlgebraicGeometry.IdealSheafData.stalk (Scheme.IdealSheafData.vanishingIdeal I.support) x := by
+        rw [← AlgebraicGeometry.Scheme.IdealSheafData.eq_vanishingIdeal_of_isReduced_subscheme I I.support rfl]
+    _ = AlgebraicGeometry.IdealSheafData.stalk
           (Scheme.IdealSheafData.vanishingIdeal (⊤ : Closeds X)) x :=
-        IdealSheafData.stalk_vanishingIdeal_congr (V := V) hx hinter
+        AlgebraicGeometry.IdealSheafData.stalk_vanishingIdeal_congr (V := V) hx hinter
     _ = ⊥ := by
         rw [Scheme.IdealSheafData.vanishingIdeal_top, Scheme.nilradical_eq_bot]
         simp [AlgebraicGeometry.IdealSheafData.stalk]

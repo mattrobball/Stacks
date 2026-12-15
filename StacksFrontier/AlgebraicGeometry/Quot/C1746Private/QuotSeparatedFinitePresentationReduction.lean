@@ -39,15 +39,17 @@ For `Q = Quot^{P, L}_{F/X/B}` the base change to `W` is `Quot^{P, L_W}_{F_W/X_W/
 * [Stacks Project, Tag 0DPD](https://stacks.math.columbia.edu/tag/0DPD)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space.QuotSituation
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S} (D : QuotSituation B S hS)
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S} (D : QuotSituation B S hS)
 
 /-- **A subfunctor `Q` of the Quot presheaf is an algebraic space separated and of finite
 presentation over `B`**: it has a model in the universe of the site which is an algebraic space
@@ -66,7 +68,7 @@ theorem isSeparatedFinitePresentationAlgebraicSpaceOver_of_represented
     (Q : Subfunctor D.quotSitePresheaf)
     (hQ : Presheaf.IsSheaf (BigFppfOver.topology B S hS) Q.toFunctor)
     (h : ∀ (W : BigFppfOver B S hS) (ξ : yoneda.obj W ⟶ D.Y.obj),
-      IsAffine ((BigFppfOver.toScheme B S hS).obj W) →
+      AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj W) →
         ∃ (Z : BigFppfOver B S hS) (q : Z ⟶ W)
           (e : yoneda.obj Z ⋙ uliftFunctor.{u + 1, u} ≅
             (D.baseChangeSubfunctor (ObjectProperty.homMk (Y := D.Y) (X := schemeSpace W) ξ)
@@ -76,8 +78,8 @@ theorem isSeparatedFinitePresentationAlgebraicSpaceOver_of_represented
                 (ObjectProperty.homMk (Y := D.Y) (X := schemeSpace W) ξ)).quotSitePresheafToBase =
             Functor.whiskerRight (yoneda.map q) uliftFunctor.{u + 1, u} ∧
           (_root_.AlgebraicGeometry.IsSeparated ((BigFppfOver.toScheme B S hS).map q) ∧
-            LocallyOfFinitePresentation ((BigFppfOver.toScheme B S hS).map q) ∧
-              QuasiCompact ((BigFppfOver.toScheme B S hS).map q))) :
+            AlgebraicGeometry.LocallyOfFinitePresentation ((BigFppfOver.toScheme B S hS).map q) ∧
+              AlgebraicGeometry.QuasiCompact ((BigFppfOver.toScheme B S hS).map q))) :
     D.IsSeparatedFinitePresentationAlgebraicSpaceOver Q := by
   let M := SubfunctorModel.canonical Q
   refine ⟨M, isAlgebraicSpace_isSeparated_isFinitePresentation_of_isAffine B S hS
@@ -99,7 +101,7 @@ theorem isSeparatedFinitePresentationAlgebraicSpaceOver_hilbertPolynomialQuot_of
         (smallEtaleRingedSite B S hS D.X.obj D.X.property).O)).property L]
     (P : ℤ → ℤ)
     (h : ∀ (W : BigFppfOver B S hS) (ξ : yoneda.obj W ⟶ D.Y.obj),
-      IsAffine ((BigFppfOver.toScheme B S hS).obj W) →
+      AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj W) →
         ∃ (Z : BigFppfOver B S hS) (q : Z ⟶ W)
           (e : yoneda.obj Z ⋙ uliftFunctor.{u + 1, u} ≅
             (@hilbertPolynomialQuot B S hS
@@ -118,8 +120,8 @@ theorem isSeparatedFinitePresentationAlgebraicSpaceOver_hilbertPolynomialQuot_of
               (ObjectProperty.homMk (Y := D.Y) (X := schemeSpace W) ξ)).quotSitePresheafToBase =
             Functor.whiskerRight (yoneda.map q) uliftFunctor.{u + 1, u} ∧
           (_root_.AlgebraicGeometry.IsSeparated ((BigFppfOver.toScheme B S hS).map q) ∧
-            LocallyOfFinitePresentation ((BigFppfOver.toScheme B S hS).map q) ∧
-              QuasiCompact ((BigFppfOver.toScheme B S hS).map q))) :
+            AlgebraicGeometry.LocallyOfFinitePresentation ((BigFppfOver.toScheme B S hS).map q) ∧
+              AlgebraicGeometry.QuasiCompact ((BigFppfOver.toScheme B S hS).map q))) :
     D.IsSeparatedFinitePresentationAlgebraicSpaceOver (D.hilbertPolynomialQuot L P) := by
   refine D.isSeparatedFinitePresentationAlgebraicSpaceOver_of_represented
     (D.hilbertPolynomialQuot L P)
@@ -130,3 +132,4 @@ theorem isSeparatedFinitePresentationAlgebraicSpaceOver_hilbertPolynomialQuot_of
 end AlgebraicGeometry.Space.QuotSituation
 
 end
+end Stacks

@@ -122,25 +122,25 @@ open Stacks.SheafOfModules Stacks.SheafOfModules.Invertible
 
 /-- The `n`-th integer tensor power of an invertible module sheaf on a scheme, ascribed at
 `X.Modules` and at the spelling of the sheaf of rings that `IsAmple` is stated for. -/
-noncomputable abbrev tensorPowerModules {X : Scheme.{u}} (L : X.Modules)
-    [AlgebraicGeometry.SheafOfModules.IsInvertible X.toRingedSpace.presheaf
-      (structureSheafRing X.toRingedSpace).property L] (n : ℤ) : X.Modules :=
+noncomputable abbrev _root_.Stacks.AlgebraicGeometry.Scheme.Modules.tensorPowerModules {X : Scheme.{u}} (L : X.Modules)
+    [Stacks.AlgebraicGeometry.SheafOfModules.IsInvertible X.toRingedSpace.presheaf
+      (Stacks.structureSheafRing X.toRingedSpace).property L] (n : ℤ) : X.Modules :=
   Stacks.SheafOfModules.Invertible.tensorPower X.toRingedSpace.presheaf
-    (structureSheafRing X.toRingedSpace).property L n
+    (Stacks.structureSheafRing X.toRingedSpace).property L n
 
 /-- Every integer tensor power of an invertible module sheaf on a scheme is invertible, at the
 ascribed spelling `tensorPowerModules`. -/
-instance algebraicGeometryIsInvertible_tensorPowerModules {X : Scheme.{u}} (L : X.Modules)
-    [AlgebraicGeometry.SheafOfModules.IsInvertible X.toRingedSpace.presheaf
-      (structureSheafRing X.toRingedSpace).property L] (n : ℤ) :
-    AlgebraicGeometry.SheafOfModules.IsInvertible X.toRingedSpace.presheaf
-      (structureSheafRing X.toRingedSpace).property (tensorPowerModules L n) :=
+instance _root_.Stacks.AlgebraicGeometry.Scheme.Modules.algebraicGeometryIsInvertible_tensorPowerModules {X : Scheme.{u}} (L : X.Modules)
+    [Stacks.AlgebraicGeometry.SheafOfModules.IsInvertible X.toRingedSpace.presheaf
+      (Stacks.structureSheafRing X.toRingedSpace).property L] (n : ℤ) :
+    Stacks.AlgebraicGeometry.SheafOfModules.IsInvertible X.toRingedSpace.presheaf
+      (Stacks.structureSheafRing X.toRingedSpace).property (Stacks.AlgebraicGeometry.Scheme.Modules.tensorPowerModules L n) :=
   Stacks.SheafOfModules.Invertible.tensorPower_isInvertible X.toRingedSpace.presheaf
-    (structureSheafRing X.toRingedSpace).property L n
+    (Stacks.structureSheafRing X.toRingedSpace).property L n
 
 variable {X : Scheme.{u}} (L : X.Modules)
-  [AlgebraicGeometry.SheafOfModules.IsInvertible X.toRingedSpace.presheaf
-    (structureSheafRing X.toRingedSpace).property L]
+  [Stacks.AlgebraicGeometry.SheafOfModules.IsInvertible X.toRingedSpace.presheaf
+    (Stacks.structureSheafRing X.toRingedSpace).property L]
 
 
 end AlgebraicGeometry.Scheme.Modules

@@ -63,7 +63,7 @@ The degrees are integers, as in `Stacks.Ample.tensorPowModule`, so the residue a
 @[expose] public noncomputable section
 
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits MonoidalCategory
-open Stacks.Ample AlgebraicGeometry.SheafOfModules
+open Stacks.Ample _root_.Stacks.AlgebraicGeometry.SheafOfModules
 
 universe u
 

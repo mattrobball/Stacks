@@ -40,17 +40,19 @@ The containment hypothesis is discharged for a family with a uniform size bound 
 * [Stacks Project, Tag 02WQ](https://stacks.math.columbia.edu/tag/02WQ)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite Cardinal
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite _root_.Cardinal
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 namespace BigFppfOver
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
   {I : Type u} (U : I → BigFppfOver B S hS)
   (hU : B.Contains (∐ fun i ↦ (toScheme B S hS).obj (U i)))
 
@@ -104,14 +106,14 @@ def isColimitUliftYonedaSigmaCofanOfContains
   have hcov : Sieve.ofArrows U c.inj ∈ BigFppfOver.topology B S hS c.pt := by
     refine Space.generate_ofArrows_mem_topology_of_openCover B S hS U c.inj (fun i ↦ ?_)
       (fun x ↦ ?_)
-    · change IsOpenImmersion ((toScheme B S hS).map (sigmaInclOfContains B S hS U hU i))
+    · change AlgebraicGeometry.IsOpenImmersion ((toScheme B S hS).map (sigmaInclOfContains B S hS U hU i))
       rw [toScheme_map_sigmaInclOfContains]
-      exact inferInstanceAs (IsOpenImmersion (Sigma.ι (fun i ↦ (toScheme B S hS).obj (U i)) i))
+      exact inferInstanceAs (AlgebraicGeometry.IsOpenImmersion (Sigma.ι (fun i ↦ (toScheme B S hS).obj (U i)) i))
     · obtain ⟨i, y, hy⟩ := exists_sigmaι_eq (fun i ↦ (toScheme B S hS).obj (U i)) x
       refine ⟨i, y, ?_⟩
       change ((toScheme B S hS).map (sigmaInclOfContains B S hS U hU i)).base y = x
       rwa [toScheme_map_sigmaInclOfContains]
-  exact (BigFppfOver.topology B S hS).isColimitCofanMkUliftYoneda.{u + 1} U (c := c) hcov
+  exact (CategoryTheory.GrothendieckTopology.isColimitCofanMkUliftYoneda.{u + 1} (BigFppfOver.topology B S hS) U (c := c) hcov
     (bot_mem_topology_of_isInitial B S hS)
     (by
       intro i j hij Y x y hxy
@@ -122,12 +124,13 @@ def isColimitUliftYonedaSigmaCofanOfContains
           congrArg (toScheme B S hS).map hxy
         simp only [Functor.map_comp, toScheme_map_sigmaInclOfContains] at h
         exact h
-      exact ⟨Over.isInitialOfIsInitialLeft (Y := Y)
+      exact ⟨CategoryTheory.Over.isInitialOfIsInitialLeft (Y := Y)
         (isInitial_schemeBelow B
-          (isInitial_iff_isEmpty.mpr (isEmpty_of_commSq_sigmaι_of_ne ⟨hxy'⟩ hij)).some)⟩)
+          (AlgebraicGeometry.isInitial_iff_isEmpty.mpr (AlgebraicGeometry.isEmpty_of_commSq_sigmaι_of_ne ⟨hxy'⟩ hij)).some)⟩))
 
 end BigFppfOver
 
 end AlgebraicGeometry
 
 end
+end Stacks

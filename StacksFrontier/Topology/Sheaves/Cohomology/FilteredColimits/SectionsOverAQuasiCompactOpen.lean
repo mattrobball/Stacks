@@ -106,7 +106,7 @@ still covers, and that subfamily, with the identity morphisms, refines the given
 finitely many indices. -/
 theorem isQuasiCompactObject_of_isCompact {X : Type u} [TopologicalSpace X] (U : Opens X)
     (hU : IsCompact (U : Set X)) :
-    (Opens.grothendieckTopology X).IsQuasiCompactObject U := by
+    (CategoryTheory.GrothendieckTopology.IsQuasiCompactObject (Opens.grothendieckTopology X) U) := by
   intro 𝒰 h𝒰
   have hcov : (U : Set X) ⊆ ⋃ i, ((𝒰.X i : Opens X) : Set X) := by
     intro x hx
@@ -140,7 +140,7 @@ theorem exists_finite_quasiCompact_refinement {X : Type u} [TopologicalSpace X]
       Finite 𝒱.I₀ ∧ 𝒱.sieve₀ ∈ Opens.grothendieckTopology X U ∧ 𝒱.sieve₀ ≤ S ∧
         ∀ j j' : 𝒱.I₀, ∃ (W : Opens X) (p : W ⟶ 𝒱.X j) (q : W ⟶ 𝒱.X j'),
           IsPullback p q (𝒱.f j) (𝒱.f j') ∧
-            (Opens.grothendieckTopology X).IsQuasiCompactObject W := by
+            (CategoryTheory.GrothendieckTopology.IsQuasiCompactObject (Opens.grothendieckTopology X) W) := by
   classical
   -- The members of the sieve, indexed by themselves, cover `U`; refine that covering.
   obtain ⟨ι, Jf, W, hWopen, hWcomp, hWeq, hWinter, hWref⟩ :=

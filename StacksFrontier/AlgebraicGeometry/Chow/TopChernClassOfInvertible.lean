@@ -86,7 +86,7 @@ namespace Stacks.Chow
 the rank loci of the rank decomposition of Stacks 0ESW are the same open subschemes. -/
 theorem rankStratum_eq_rankLocus {X : Scheme.{u}} (E : X.Modules)
     [AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFree.{u, u, u} E] (r : ℕ) :
-    Scheme.Modules.rankStratum E r = rankLocus E r :=
+    AlgebraicGeometry.Scheme.Modules.rankStratum E r = rankLocus E r :=
   rfl
 
 /-! ### The restriction of a class to a connected component -/
@@ -102,10 +102,10 @@ its operation on the schemes over `X_i`**: two classes of `A^p(X)` operating ali
 theorem bivariantConnectedComponentRestriction_eq_of_idRule_eq {p : ℤ}
     (c d : chowCohomologyComponent C (gysinSystemOfInvertible C) sX p)
     (i : _root_.ConnectedComponents X)
-    (h : ∀ {T : Scheme.{u}} (t : T ⟶ (X.connectedComponentOpens
-        ((Scheme.Hom.continuous (𝟙 X)).connectedComponentsMap i) : Scheme.{u}))
-      [LocallyOfFiniteType t] (k : ℤ) (α : chowGroup C ((t ≫ (X.connectedComponentOpens
-        ((Scheme.Hom.continuous (𝟙 X)).connectedComponentsMap i)).ι) ≫ sX) k),
+    (h : ∀ {T : Scheme.{u}} (t : T ⟶ ((AlgebraicGeometry.Scheme.connectedComponentOpens X
+        ((Scheme.Hom.continuous (𝟙 X)).connectedComponentsMap i)) : Scheme.{u}))
+      [LocallyOfFiniteType t] (k : ℤ) (α : chowGroup C ((t ≫ ((AlgebraicGeometry.Scheme.connectedComponentOpens X
+        ((Scheme.Hom.continuous (𝟙 X)).connectedComponentsMap i))).ι) ≫ sX) k),
       c.idRule C sX (gysinSystemOfInvertible C) _ k α =
         d.idRule C sX (gysinSystemOfInvertible C) _ k α) :
     bivariantConnectedComponentRestriction C (gysinSystemOfInvertible C) sX sX (𝟙 X)
@@ -245,10 +245,10 @@ variable [IsLocallyNoetherian X]
 component `X_i` lands lies in the locus of the rank of `E` on `X_i`. -/
 theorem connectedComponentOpens_connectedComponentsMap_le_rankLocus
     (i : _root_.ConnectedComponents X) :
-    X.connectedComponentOpens ((Scheme.Hom.continuous (𝟙 X)).connectedComponentsMap i) ≤
-      rankLocus E (Scheme.Modules.rankOnConnectedComponent E i) := by
+    (AlgebraicGeometry.Scheme.connectedComponentOpens X ((Scheme.Hom.continuous (𝟙 X)).connectedComponentsMap i)) ≤
+      rankLocus E (AlgebraicGeometry.Scheme.Modules.rankOnConnectedComponent E i) := by
   obtain ⟨x, rfl⟩ := ConnectedComponents.surjective_coe i
-  exact Scheme.Modules.connectedComponentOpens_le_rankStratum E (ConnectedComponents.mk x)
+  exact AlgebraicGeometry.Scheme.Modules.connectedComponentOpens_le_rankStratum E (ConnectedComponents.mk x)
 
 /-- The degree-`p` component of the top Chern class restricted to a connected component `X_i`:
 the restriction of `c_p(E)` if `E` has rank `p` on `X_i`, and zero otherwise. -/
@@ -257,19 +257,19 @@ theorem bivariantConnectedComponentRestriction_topChernTotalClass (p : ℕ)
     bivariantConnectedComponentRestriction C (gysinSystemOfInvertible C) sX sX (𝟙 X)
         (Category.id_comp sX) p (gysinSystemOfInvertible_isNaturalUnderOpenImmersion C)
         (topChernTotalClass C sX E p) i =
-      if p = Scheme.Modules.rankOnConnectedComponent E i then
+      if p = AlgebraicGeometry.Scheme.Modules.rankOnConnectedComponent E i then
         bivariantConnectedComponentRestriction C (gysinSystemOfInvertible C) sX sX (𝟙 X)
           (Category.id_comp sX) p (gysinSystemOfInvertible_isNaturalUnderOpenImmersion C)
           (totalChernOfFiniteLocallyFree C sX E p) i
       else 0 := by
-  have hmem : ∀ {T : Scheme.{u}} (t : T ⟶ (X.connectedComponentOpens
-      ((Scheme.Hom.continuous (𝟙 X)).connectedComponentsMap i) : Scheme.{u})) (y : T),
-      (t ≫ (X.connectedComponentOpens
-        ((Scheme.Hom.continuous (𝟙 X)).connectedComponentsMap i)).ι).base y ∈
-        rankLocus E (Scheme.Modules.rankOnConnectedComponent E i) := fun t y ↦
+  have hmem : ∀ {T : Scheme.{u}} (t : T ⟶ ((AlgebraicGeometry.Scheme.connectedComponentOpens X
+      ((Scheme.Hom.continuous (𝟙 X)).connectedComponentsMap i)) : Scheme.{u})) (y : T),
+      (t ≫ ((AlgebraicGeometry.Scheme.connectedComponentOpens X
+        ((Scheme.Hom.continuous (𝟙 X)).connectedComponentsMap i))).ι).base y ∈
+        rankLocus E (AlgebraicGeometry.Scheme.Modules.rankOnConnectedComponent E i) := fun t y ↦
     connectedComponentOpens_connectedComponentsMap_le_rankLocus E i (t.base y).property
   refine (bivariantConnectedComponentRestriction_eq_of_idRule_eq C sX _
-    (if p = Scheme.Modules.rankOnConnectedComponent E i then totalChernOfFiniteLocallyFree C sX E p
+    (if p = AlgebraicGeometry.Scheme.Modules.rankOnConnectedComponent E i then totalChernOfFiniteLocallyFree C sX E p
       else 0) i fun {T} t _ k α ↦ ?_).trans ?_
   · rw [idRule_topChernTotalClass_of_mem C sX E _ p _ (hmem t) k α]
     split_ifs
@@ -288,10 +288,10 @@ degree-`r` component of `c_top(E)` — that is, of the `r`-th Chern class of Sta
 @[stacks 0FA4 "completed top Chern class"]
 def topChernClassOfInvertible :
     completedBivariantGroup C (gysinSystemOfInvertible C) sX sX (𝟙 X) (Category.id_comp sX) :=
-  fun i ↦ DirectSum.of _ (Scheme.Modules.rankOnConnectedComponent E i : ℤ)
+  fun i ↦ DirectSum.of _ (AlgebraicGeometry.Scheme.Modules.rankOnConnectedComponent E i : ℤ)
     (bivariantConnectedComponentRestriction C (gysinSystemOfInvertible C) sX sX (𝟙 X)
       (Category.id_comp sX) _ (gysinSystemOfInvertible_isNaturalUnderOpenImmersion C)
-      (topChernTotalClass C sX E (Scheme.Modules.rankOnConnectedComponent E i)) i)
+      (topChernTotalClass C sX E (AlgebraicGeometry.Scheme.Modules.rankOnConnectedComponent E i)) i)
 
 /-- On the locus where `E` has rank `r` the top Chern class is the `r`-th Chern class, in degree
 `r`: a connected component `X_i` lies in the locus of the rank `r` of `E` on it, and the degree-`r`
@@ -299,14 +299,14 @@ part of `c_top(E)` there is the restriction to `X_i` of the Chern class `c_r(E)`
 that is `c_r(E|_{X_i})`. -/
 @[stacks 0FA4 "rank-locus Chern component"]
 theorem topChernClassOfInvertible_rankStratum (i : _root_.ConnectedComponents X) :
-    X.connectedComponentOpens i ≤
-        Scheme.Modules.rankStratum E (Scheme.Modules.rankOnConnectedComponent E i) ∧
-      topChernClassOfInvertible C sX E i (Scheme.Modules.rankOnConnectedComponent E i : ℤ) =
+    (AlgebraicGeometry.Scheme.connectedComponentOpens X i) ≤
+        AlgebraicGeometry.Scheme.Modules.rankStratum E (AlgebraicGeometry.Scheme.Modules.rankOnConnectedComponent E i) ∧
+      topChernClassOfInvertible C sX E i (AlgebraicGeometry.Scheme.Modules.rankOnConnectedComponent E i : ℤ) =
         bivariantConnectedComponentRestriction C (gysinSystemOfInvertible C) sX sX (𝟙 X)
           (Category.id_comp sX) _ (gysinSystemOfInvertible_isNaturalUnderOpenImmersion C)
-          (totalChernOfFiniteLocallyFree C sX E (Scheme.Modules.rankOnConnectedComponent E i))
+          (totalChernOfFiniteLocallyFree C sX E (AlgebraicGeometry.Scheme.Modules.rankOnConnectedComponent E i))
           i := by
-  refine ⟨Scheme.Modules.connectedComponentOpens_le_rankStratum E i, ?_⟩
+  refine ⟨AlgebraicGeometry.Scheme.Modules.connectedComponentOpens_le_rankStratum E i, ?_⟩
   rw [topChernClassOfInvertible, DirectSum.of_eq_same,
     bivariantConnectedComponentRestriction_topChernTotalClass, ite_eq_left rfl]
 
@@ -314,21 +314,21 @@ theorem topChernClassOfInvertible_rankStratum (i : _root_.ConnectedComponents X)
 on which `E` has rank `r`, the degree-`p` part of `c_top(E)` vanishes for every `p ≠ r`. -/
 @[stacks 0FA4 "off-rank vanishing"]
 theorem topChernClassOfInvertible_of_ne_rank (i : _root_.ConnectedComponents X) (p : ℤ)
-    (h : p ≠ (Scheme.Modules.rankOnConnectedComponent E i : ℤ)) :
+    (h : p ≠ (AlgebraicGeometry.Scheme.Modules.rankOnConnectedComponent E i : ℤ)) :
     topChernClassOfInvertible C sX E i p = 0 :=
-  DirectSum.of_eq_of_ne (Scheme.Modules.rankOnConnectedComponent E i : ℤ) p _ h
+  DirectSum.of_eq_of_ne (AlgebraicGeometry.Scheme.Modules.rankOnConnectedComponent E i : ℤ) p _ h
 
 /-- If only finitely many of the loci `X_r` are nonempty, then only finitely many degrees occur in
 the top Chern class, so it lies in the ordinary graded group `A^*(X)` inside its completion. -/
 @[stacks 0FA4 "finite-rank-locus case"]
 theorem finite_degrees_topChernClassOfInvertible
-    (hfin : {r : ℕ | (Scheme.Modules.rankStratum E r : Set X).Nonempty}.Finite) :
+    (hfin : {r : ℕ | (AlgebraicGeometry.Scheme.Modules.rankStratum E r : Set X).Nonempty}.Finite) :
     {p : ℤ | ∃ i : _root_.ConnectedComponents X,
       topChernClassOfInvertible C sX E i p ≠ 0}.Finite := by
   refine (hfin.image (fun r : ℕ ↦ (r : ℤ))).subset ?_
   rintro p ⟨i, hp⟩
-  refine ⟨Scheme.Modules.rankOnConnectedComponent E i,
-    Scheme.Modules.nonempty_rankStratum_rankOnConnectedComponent E i, ?_⟩
+  refine ⟨AlgebraicGeometry.Scheme.Modules.rankOnConnectedComponent E i,
+    AlgebraicGeometry.Scheme.Modules.nonempty_rankStratum_rankOnConnectedComponent E i, ?_⟩
   by_contra hne
   exact hp (topChernClassOfInvertible_of_ne_rank C sX E i p (Ne.symm hne))
 
@@ -365,7 +365,7 @@ theorem topChernClassDegreeOfInvertible_natCast (p : ℕ) :
   rw [bivariantConnectedComponentEquiv_apply, bivariantConnectedComponentEquiv_apply,
     bivariantConnectedComponentRestriction_topChernClassDegreeOfInvertible,
     bivariantConnectedComponentRestriction_topChernTotalClass]
-  by_cases hp : p = Scheme.Modules.rankOnConnectedComponent E i
+  by_cases hp : p = AlgebraicGeometry.Scheme.Modules.rankOnConnectedComponent E i
   · subst hp
     rw [ite_eq_left rfl, (topChernClassOfInvertible_rankStratum C sX E i).2]
   · rw [ite_eq_right hp, topChernClassOfInvertible_of_ne_rank C sX E i p (by exact_mod_cast hp)]
@@ -387,7 +387,7 @@ class on `X`, when only finitely many of the loci `X_r` are nonempty: the sum, o
 that occur, of the degree-`r` part of the top Chern class. -/
 @[stacks 0FA4 "ordinary finite top Chern class"]
 def topChernClassFiniteOfInvertible
-    (hfin : {r : ℕ | (Scheme.Modules.rankStratum E r : Set X).Nonempty}.Finite) :
+    (hfin : {r : ℕ | (AlgebraicGeometry.Scheme.Modules.rankStratum E r : Set X).Nonempty}.Finite) :
     nonhomogeneousBivariantGroup C (gysinSystemOfInvertible C) sX sX (𝟙 X)
       (Category.id_comp sX) :=
   ∑ r ∈ hfin.toFinset, DirectSum.of _ (r : ℤ) (topChernClassDegreeOfInvertible C sX E (r : ℤ))
@@ -395,8 +395,8 @@ def topChernClassFiniteOfInvertible
 /-- If the locus `X_r` is nonempty, the degree-`r` component of the finite top Chern class is the
 degree-`r` part of the top Chern class. -/
 theorem topChernClassFiniteOfInvertible_natCast
-    (hfin : {r : ℕ | (Scheme.Modules.rankStratum E r : Set X).Nonempty}.Finite) (r : ℕ)
-    (hr : (Scheme.Modules.rankStratum E r : Set X).Nonempty) :
+    (hfin : {r : ℕ | (AlgebraicGeometry.Scheme.Modules.rankStratum E r : Set X).Nonempty}.Finite) (r : ℕ)
+    (hr : (AlgebraicGeometry.Scheme.Modules.rankStratum E r : Set X).Nonempty) :
     topChernClassFiniteOfInvertible C sX E hfin (r : ℤ) =
       topChernClassDegreeOfInvertible C sX E (r : ℤ) := by
   rw [topChernClassFiniteOfInvertible, DirectSum.sum_apply, Finset.sum_eq_single r]
@@ -408,8 +408,8 @@ theorem topChernClassFiniteOfInvertible_natCast
 /-- The degree-`p` component of the finite top Chern class vanishes when `p` is not the rank `r`
 of any nonempty locus `X_r`. -/
 theorem topChernClassFiniteOfInvertible_eq_zero
-    (hfin : {r : ℕ | (Scheme.Modules.rankStratum E r : Set X).Nonempty}.Finite) (p : ℤ)
-    (hp : ∀ r : ℕ, (Scheme.Modules.rankStratum E r : Set X).Nonempty → (r : ℤ) ≠ p) :
+    (hfin : {r : ℕ | (AlgebraicGeometry.Scheme.Modules.rankStratum E r : Set X).Nonempty}.Finite) (p : ℤ)
+    (hp : ∀ r : ℕ, (AlgebraicGeometry.Scheme.Modules.rankStratum E r : Set X).Nonempty → (r : ℤ) ≠ p) :
     topChernClassFiniteOfInvertible C sX E hfin p = 0 := by
   rw [topChernClassFiniteOfInvertible, DirectSum.sum_apply]
   exact Finset.sum_eq_zero fun b hb ↦
@@ -420,21 +420,21 @@ identification of Stacks 0FDZ: in every degree and on every connected component,
 the corresponding part of `c_top(E)`. -/
 @[stacks 0FA4 "finite-class canonical image"]
 theorem topChernClassFiniteOfInvertible_component
-    (hfin : {r : ℕ | (Scheme.Modules.rankStratum E r : Set X).Nonempty}.Finite) (p : ℤ)
+    (hfin : {r : ℕ | (AlgebraicGeometry.Scheme.Modules.rankStratum E r : Set X).Nonempty}.Finite) (p : ℤ)
     (i : _root_.ConnectedComponents X) :
     bivariantConnectedComponentRestriction C (gysinSystemOfInvertible C) sX sX (𝟙 X)
         (Category.id_comp sX) p (gysinSystemOfInvertible_isNaturalUnderOpenImmersion C)
         (topChernClassFiniteOfInvertible C sX E hfin p) i =
       topChernClassOfInvertible C sX E i p := by
-  by_cases hp : ∃ r : ℕ, (Scheme.Modules.rankStratum E r : Set X).Nonempty ∧ (r : ℤ) = p
+  by_cases hp : ∃ r : ℕ, (AlgebraicGeometry.Scheme.Modules.rankStratum E r : Set X).Nonempty ∧ (r : ℤ) = p
   · obtain ⟨r, hr, rfl⟩ := hp
     rw [topChernClassFiniteOfInvertible_natCast C sX E hfin r hr]
     exact bivariantConnectedComponentRestriction_topChernClassDegreeOfInvertible C sX E (r : ℤ) i
-  · have hp' : ∀ r : ℕ, (Scheme.Modules.rankStratum E r : Set X).Nonempty → (r : ℤ) ≠ p :=
+  · have hp' : ∀ r : ℕ, (AlgebraicGeometry.Scheme.Modules.rankStratum E r : Set X).Nonempty → (r : ℤ) ≠ p :=
       fun r hr hrp ↦ hp ⟨r, hr, hrp⟩
     rw [topChernClassFiniteOfInvertible_eq_zero C sX E hfin p hp', map_zero, Pi.zero_apply,
       topChernClassOfInvertible_of_ne_rank C sX E i p
-        (Ne.symm (hp' _ (Scheme.Modules.nonempty_rankStratum_rankOnConnectedComponent E i)))]
+        (Ne.symm (hp' _ (AlgebraicGeometry.Scheme.Modules.nonempty_rankStratum_rankOnConnectedComponent E i)))]
 
 /-- On the locus where `E` has rank `r`, the component of the finite sum `Σ_r c_r(E|_{X_r})` in
 degree `r` is the `r`-th Chern class: a connected component `X_i` lies in the locus of the rank `r`
@@ -442,19 +442,19 @@ of `E` on it, and the degree-`r` component of the sum there is the restriction o
 `c_r(E|_{X_i})`. -/
 @[stacks 0FA4 "finite-sum rank component"]
 theorem topChernClassFiniteOfInvertible_rankStratum
-    (hfin : {r : ℕ | (Scheme.Modules.rankStratum E r : Set X).Nonempty}.Finite)
+    (hfin : {r : ℕ | (AlgebraicGeometry.Scheme.Modules.rankStratum E r : Set X).Nonempty}.Finite)
     (i : _root_.ConnectedComponents X) :
-    X.connectedComponentOpens i ≤
-        Scheme.Modules.rankStratum E (Scheme.Modules.rankOnConnectedComponent E i) ∧
+    (AlgebraicGeometry.Scheme.connectedComponentOpens X i) ≤
+        AlgebraicGeometry.Scheme.Modules.rankStratum E (AlgebraicGeometry.Scheme.Modules.rankOnConnectedComponent E i) ∧
       bivariantConnectedComponentRestriction C (gysinSystemOfInvertible C) sX sX (𝟙 X)
           (Category.id_comp sX) _ (gysinSystemOfInvertible_isNaturalUnderOpenImmersion C)
           (topChernClassFiniteOfInvertible C sX E hfin
-            (Scheme.Modules.rankOnConnectedComponent E i : ℤ)) i =
+            (AlgebraicGeometry.Scheme.Modules.rankOnConnectedComponent E i : ℤ)) i =
         bivariantConnectedComponentRestriction C (gysinSystemOfInvertible C) sX sX (𝟙 X)
           (Category.id_comp sX) _ (gysinSystemOfInvertible_isNaturalUnderOpenImmersion C)
-          (totalChernOfFiniteLocallyFree C sX E (Scheme.Modules.rankOnConnectedComponent E i))
+          (totalChernOfFiniteLocallyFree C sX E (AlgebraicGeometry.Scheme.Modules.rankOnConnectedComponent E i))
           i :=
-  ⟨Scheme.Modules.connectedComponentOpens_le_rankStratum E i,
+  ⟨AlgebraicGeometry.Scheme.Modules.connectedComponentOpens_le_rankStratum E i,
     (topChernClassFiniteOfInvertible_component C sX E hfin _ i).trans
       (topChernClassOfInvertible_rankStratum C sX E i).2⟩
 
@@ -463,9 +463,9 @@ connected component on which `E` has rank `r`, its degree-`p` component vanishes
 `p ≠ r`. -/
 @[stacks 0FA4 "finite-sum off-rank component"]
 theorem topChernClassFiniteOfInvertible_of_ne_rank
-    (hfin : {r : ℕ | (Scheme.Modules.rankStratum E r : Set X).Nonempty}.Finite)
+    (hfin : {r : ℕ | (AlgebraicGeometry.Scheme.Modules.rankStratum E r : Set X).Nonempty}.Finite)
     (i : _root_.ConnectedComponents X) (p : ℤ)
-    (h : p ≠ (Scheme.Modules.rankOnConnectedComponent E i : ℤ)) :
+    (h : p ≠ (AlgebraicGeometry.Scheme.Modules.rankOnConnectedComponent E i : ℤ)) :
     bivariantConnectedComponentRestriction C (gysinSystemOfInvertible C) sX sX (𝟙 X)
         (Category.id_comp sX) p (gysinSystemOfInvertible_isNaturalUnderOpenImmersion C)
         (topChernClassFiniteOfInvertible C sX E hfin p) i = 0 :=

@@ -31,9 +31,10 @@ sheaf `𝒪_X ⊗_k M`: the ideal of `Y` in `Y'` is `𝒪_Y ⊗_k M` by flatness
 * [Stacks Project, Tag 0E3V](https://stacks.math.columbia.edu/tag/0E3V)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open AlgebraicGeometry CategoryTheory Opposite TopologicalSpace
+open _root_.AlgebraicGeometry _root_.CategoryTheory Opposite _root_.TopologicalSpace
 open Stacks.Sites.Conormal Stacks.Sites.Conormal.IdealRestriction Stacks.Topology
 open AlgebraicGeometry.RingedSpaceThickening RingedSpaceModuleAdjunction
 
@@ -61,13 +62,13 @@ def sourceIdealTheta :
 induced by a section `incl q` of the ideal of `Y` in `Y'` goes to the image of `q` under
 `𝒪_Y ⊗_k M ⟶ f_*(𝒪_X ⊗_k M)`. -/
 def schemeMorphismSourceIdeal :
-    IdealRestriction.{u, u, u, u} (Scheme.liftSourceReduction yε.val.specialMap f)
+    IdealRestriction.{u, u, u, u} (AlgebraicGeometry.Scheme.liftSourceReduction yε.val.specialMap f)
       (schemeMorphismPushCoefficients f pY M) :=
   sourceIdealRestrictionOf f pY yε (sourceIdealTheta f pY M)
 
 /-- **The generators `ũ(m)` of the ideal of the source thickening**: the global section of
 `f⁻¹𝒪_{Y'}` induced by the image in `Γ(Y', 𝒪_{Y'})` of the function `(0, m)` of `Spec k[M]`. -/
-def sourceIdealGenerator (m : M) : (Scheme.liftSource yε.val.specialMap f).obj.obj (op ⊤) :=
+def sourceIdealGenerator (m : M) : (AlgebraicGeometry.Scheme.liftSource yε.val.specialMap f).obj.obj (op ⊤) :=
   ambientSection (f ≫ yε.val.specialMap).toLRSHom.toShHom.hom.base yε.val.scheme.sheaf
     (U := ⊤) (fun _ _ => trivial)
     (((yε.val.rebase yε.property).toBase.appTop).hom (squareZeroSpecFunction (Λ := Λ) M m))
@@ -142,10 +143,10 @@ theorem specialMap_c_rebase_toBase_appTop (m : M) :
 /-- **The generators `ũ(m)` lie in the ideal of the source thickening.** -/
 theorem sourceIdealGenerator_mem (m : M) :
     sourceIdealGenerator f pY yε m ∈
-      kernelIdeal (Scheme.liftSourceReduction yε.val.specialMap f).hom (op ⊤) := by
-  change ((Scheme.liftSourceReduction yε.val.specialMap f).hom.app (op ⊤)).hom
+      kernelIdeal (AlgebraicGeometry.Scheme.liftSourceReduction yε.val.specialMap f).hom (op ⊤) := by
+  change ((AlgebraicGeometry.Scheme.liftSourceReduction yε.val.specialMap f).hom.app (op ⊤)).hom
     (sourceIdealGenerator f pY yε m) = 0
-  refine (Scheme.liftSourceReduction_ambientSection yε.val.specialMap f
+  refine (AlgebraicGeometry.Scheme.liftSourceReduction_ambientSection yε.val.specialMap f
     (W := ⊤) (V := ⊤) _ _).trans ?_
   rw [specialMap_c_rebase_toBase_appTop pY yε m]
   exact map_zero (ambientSection f.toLRSHom.toShHom.hom.base Y.sheaf
@@ -212,3 +213,4 @@ theorem schemeMorphismSourceIdeal_app_generator (m : M) :
 end Deformation.Examples
 
 end
+end Stacks

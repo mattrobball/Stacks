@@ -48,15 +48,17 @@ so it is étale by Stacks 03FV, and étaleness is stable under base change.
 * [Stacks Project, Tag 0AQ0](https://stacks.math.columbia.edu/tag/0AQ0)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- Étaleness of a morphism between algebraic spaces with values in `Type (u + 1)` is the
 étaleness of any morphism of algebraic spaces in the value universe of the site whose universe
@@ -130,8 +132,9 @@ theorem isEtaleULift_of_isPullback {P X Z Y : (BigFppfOver B S hS)ᵒᵖ ⥤ Typ
 end AlgebraicGeometry.Space
 
 namespace AlgebraicGeometry.FormalSpace
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **Cancellation of an étale factor**, the formal-space form of Stacks 05W3. Let
 `k : U ⟶ W` and `q : W ⟶ X` be morphisms of fppf sheaves over `S` with `W` an affine formal
@@ -153,10 +156,10 @@ theorem isRepresentableEtale_of_comp {U W X : FppfSheaf B S hS} (k : U ⟶ W) (q
   dsimp only [ObjectProperty.homMk]
   let ξq := ξ ≫ q.hom
   let a := k.hom ≫ q.hom
-  have hP1 : Space.IsAlgebraicSpaceULift.{u + 1} B S hS (pullback ξq a) := hkqrep T ξq
-  have hP2 : Space.IsAlgebraicSpaceULift.{u + 1} B S hS (pullback ξq q.hom) := hqrep T ξq
+  have hP1 : Space.IsAlgebraicSpaceULift.{u + 1} B S hS (Limits.pullback ξq a) := hkqrep T ξq
+  have hP2 : Space.IsAlgebraicSpaceULift.{u + 1} B S hS (Limits.pullback ξq q.hom) := hqrep T ξq
   have hT := Space.isAlgebraicSpaceULift_uliftYoneda.{u + 1} B S hS T
-  let m : pullback ξq a ⟶ pullback ξq q.hom :=
+  let m : Limits.pullback ξq a ⟶ Limits.pullback ξq q.hom :=
     pullback.lift (pullback.fst ξq a) (pullback.snd ξq a ≫ k.hom)
       (by rw [pullback.condition]; simp [a])
   have hm1 : m ≫ pullback.fst ξq q.hom = pullback.fst ξq a := pullback.lift_fst _ _ _
@@ -164,9 +167,9 @@ theorem isRepresentableEtale_of_comp {U W X : FppfSheaf B S hS} (k : U ⟶ W) (q
   have hmet : Space.IsEtaleULift.{u + 1} B S hS m :=
     Space.isEtaleULift_of_comp B S hS hP1 hP2 hT m (pullback.fst ξq q.hom)
       (by rw [hm1]; exact hkqet T ξq) (hqet T ξq)
-  let σ : (uliftYoneda.{u + 1}).obj T ⟶ pullback ξq q.hom :=
+  let σ : (uliftYoneda.{u + 1}).obj T ⟶ Limits.pullback ξq q.hom :=
     pullback.lift (𝟙 _) ξ (by simp [ξq])
-  let j : pullback ξ k.hom ⟶ pullback ξq a :=
+  let j : Limits.pullback ξ k.hom ⟶ Limits.pullback ξq a :=
     pullback.lift (pullback.fst ξ k.hom) (pullback.snd ξ k.hom)
       (by simp only [ξq, a, ← Category.assoc, pullback.condition])
   -- the square `T ×_X U → U, T ×_X U → T ×_X W, U → W, T ×_X W → W` is cartesian
@@ -193,3 +196,4 @@ theorem isRepresentableEtale_of_comp {U W X : FppfSheaf B S hS} (k : U ⟶ W) (q
 end AlgebraicGeometry.FormalSpace
 
 end
+end Stacks

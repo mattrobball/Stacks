@@ -39,7 +39,7 @@ variable {X : Scheme.{u}} [IsLocallyNoetherian X]
 /-- Let `X` be a locally Noetherian scheme, `U ⊆ X` an open and `G` a coherent `𝒪_X`-module whose
 stalk has depth at least two at every point outside `U`. Then the direct image along `U ⟶ X` of
 the pullback of `G` to `U` is coherent. -/
-theorem isCoherent_pushforward_pullback_of_two_le_depth_of_notMem (G : X.Modules) [G.IsCoherent]
+theorem isCoherent_pushforward_pullback_of_two_le_depth_of_notMem (G : X.Modules) [(Root.SheafOfModules.IsCoherent G)]
     (U : X.Opens)
     (hdepth : ∀ x : X, x ∉ (U : Set X) →
       letI : Module (X.presheaf.stalk x)
@@ -48,11 +48,11 @@ theorem isCoherent_pushforward_pullback_of_two_le_depth_of_notMem (G : X.Modules
       (2 : ℕ∞) ≤ Module.depth (X.presheaf.stalk x)
         (IsLocalRing.maximalIdeal (X.presheaf.stalk x))
         (TopCat.Presheaf.stalk (C := Ab.{u}) G.val.presheaf x)) :
-    ((Scheme.Modules.pushforward U.ι).obj ((Scheme.Modules.pullback U.ι).obj G)).IsCoherent := by
+    (Root.SheafOfModules.IsCoherent ((Scheme.Modules.pushforward U.ι).obj ((Scheme.Modules.pullback U.ι).obj G))) := by
   have hunit := AlgebraicGeometry.isIso_unit_restrict_pushforward_of_depth_ge_two X G U hdepth
-  have : ((𝟭 X.Modules).obj G).IsCoherent := by simpa using (inferInstance : G.IsCoherent)
+  have : (Root.SheafOfModules.IsCoherent ((𝟭 X.Modules).obj G)) := by simpa using (inferInstance : (Root.SheafOfModules.IsCoherent G))
   have hcomp :
-      ((Scheme.Modules.pullback U.ι ⋙ Scheme.Modules.pushforward U.ι).obj G).IsCoherent :=
+      (Root.SheafOfModules.IsCoherent ((Scheme.Modules.pullback U.ι ⋙ Scheme.Modules.pushforward U.ι).obj G)) :=
     Stacks.AlgebraicGeometry.CoherentDevissage.isCoherent_of_iso
       (asIso ((Scheme.Modules.pullbackPushforwardAdjunction U.ι).unit.app G)).symm
   simpa using hcomp
@@ -60,7 +60,7 @@ theorem isCoherent_pushforward_pullback_of_two_le_depth_of_notMem (G : X.Modules
 /-- Let `X` be a locally Noetherian scheme, `j : U ⟶ X` the inclusion of an open, and `G` a
 coherent `𝒪_X`-module whose stalk has depth at least two at every point outside `U`. Then
 `j_*(G|_U)` is coherent. -/
-theorem isCoherent_pushforward_restrict_of_two_le_depth_of_notMem (G : X.Modules) [G.IsCoherent]
+theorem isCoherent_pushforward_restrict_of_two_le_depth_of_notMem (G : X.Modules) [(Root.SheafOfModules.IsCoherent G)]
     (U : X.Opens)
     (hdepth : ∀ x : X, x ∉ (U : Set X) →
       letI : Module (X.presheaf.stalk x)
@@ -69,9 +69,9 @@ theorem isCoherent_pushforward_restrict_of_two_le_depth_of_notMem (G : X.Modules
       (2 : ℕ∞) ≤ Module.depth (X.presheaf.stalk x)
         (IsLocalRing.maximalIdeal (X.presheaf.stalk x))
         (TopCat.Presheaf.stalk (C := Ab.{u}) G.val.presheaf x)) :
-    ((Scheme.Modules.pushforward U.ι).obj (G.restrict U.ι)).IsCoherent :=
-  have : ((Scheme.Modules.pushforward U.ι).obj
-      ((Scheme.Modules.pullback U.ι).obj G)).IsCoherent :=
+    (Root.SheafOfModules.IsCoherent ((Scheme.Modules.pushforward U.ι).obj (G.restrict U.ι))) :=
+  have : (Root.SheafOfModules.IsCoherent ((Scheme.Modules.pushforward U.ι).obj
+      ((Scheme.Modules.pullback U.ι).obj G))) :=
     isCoherent_pushforward_pullback_of_two_le_depth_of_notMem G U hdepth
   Stacks.AlgebraicGeometry.CoherentDevissage.isCoherent_of_iso
     ((Scheme.Modules.pushforward U.ι).mapIso
@@ -81,7 +81,7 @@ theorem isCoherent_pushforward_restrict_of_two_le_depth_of_notMem (G : X.Modules
 coherent `𝒪_X`-module whose stalk has depth at least two at every point outside `U`. Then any
 quasi-coherent `𝒪_X`-module admitting an injection into `j_*(G|_U)` is coherent. -/
 theorem isCoherent_of_mono_pushforward_restrict_of_two_le_depth_of_notMem (G : X.Modules)
-    [G.IsCoherent] (U : X.Opens)
+    [(Root.SheafOfModules.IsCoherent G)] (U : X.Opens)
     (hdepth : ∀ x : X, x ∉ (U : Set X) →
       letI : Module (X.presheaf.stalk x)
           (TopCat.Presheaf.stalk (C := Ab.{u}) G.val.presheaf x) :=
@@ -91,7 +91,7 @@ theorem isCoherent_of_mono_pushforward_restrict_of_two_le_depth_of_notMem (G : X
         (TopCat.Presheaf.stalk (C := Ab.{u}) G.val.presheaf x))
     (H : X.Modules) [H.IsQuasicoherent]
     (ι : H ⟶ (Scheme.Modules.pushforward U.ι).obj (G.restrict U.ι)) [Mono ι] :
-    H.IsCoherent :=
+    (Root.SheafOfModules.IsCoherent H) :=
   Stacks.AlgebraicGeometry.CoherentOfFiniteType.isCoherent_of_mono_of_isQuasicoherent
     (isCoherent_pushforward_restrict_of_two_le_depth_of_notMem G U hdepth) ι
 

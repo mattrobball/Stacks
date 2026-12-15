@@ -40,15 +40,17 @@ are closed under retracts with no hypothesis on the category beyond abelianness,
 * [Stacks Project, Tag 09LK](https://stacks.math.columbia.edu/tag/09LK)
 -/
 
+namespace Stacks
 @[expose] public section
 
 namespace CategoryTheory
+open scoped _root_.CategoryTheory
 
 open CategoryTheory.Limits
 
 universe v v' u u'
 
-variable {C : Type u} [Category.{v} C] [HasShift C ℤ] {A : Type u'} [Category.{v'} A]
+variable {C : Type u} [CategoryTheory.Category.{v} C] [CategoryTheory.HasShift C ℤ] {A : Type u'} [CategoryTheory.Category.{v'} A]
   [HasZeroMorphisms A]
 
 /-- **The kernel of a homological functor is closed under retracts.** If `X` is a retract of `Y`
@@ -75,11 +77,12 @@ unfold.
 With Mathlib's two instances on the same subcategory, the acyclic objects are thick for any
 abelian category. -/
 @[sga "4½ Etat_0 2.4.1" "special case"]
-instance HomotopyCategory.subcategoryAcyclic_isStableUnderRetracts (B : Type u) [Category.{v} B]
-    [Abelian B] : (HomotopyCategory.subcategoryAcyclic B).IsStableUnderRetracts := by
+instance HomotopyCategory.subcategoryAcyclic_isStableUnderRetracts (B : Type u) [CategoryTheory.Category.{v} B]
+    [CategoryTheory.Abelian B] : (HomotopyCategory.subcategoryAcyclic B).IsStableUnderRetracts := by
   dsimp only [HomotopyCategory.subcategoryAcyclic]
   infer_instance
 
 end CategoryTheory
 
 end
+end Stacks

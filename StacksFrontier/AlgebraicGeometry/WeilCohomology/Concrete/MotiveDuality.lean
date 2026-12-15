@@ -39,7 +39,7 @@ degree `d` and the counit degree `-d`, the pairing lifts to `M_k` between `(X, 1
 
 @[expose] public noncomputable section
 
-open AlgebraicGeometry CategoryTheory MonoidalCategory Opposite CategoryTheory.GradedCategory
+open AlgebraicGeometry CategoryTheory MonoidalCategory Opposite _root_.Stacks.CategoryTheory.GradedCategory
 
 universe u
 
@@ -56,7 +56,7 @@ category of correspondences, with unit `η = [Δ] ∈ Corr^d(Spec k, X × X)` an
 `Stacks.WeilCohomology.tensorHom_dualityUnit_associator_tensorHom_dualityCounit` and
 `Stacks.WeilCohomology.dualityUnit_tensorHom_associator_tensorHom_dualityCounit`. -/
 @[instance_reducible]
-def correspondenceExactPairing (hX : RelativeDimension X.obj.hom d) :
+def correspondenceExactPairing (hX : AlgebraicGeometry.RelativeDimension X.obj.hom d) :
     ExactPairing (GradedCompositionData.Obj.mk X : CorrespondenceCategory k)
       (GradedCompositionData.Obj.mk X) := by
   refine ExactPairing.mk (dualityUnit X hX) (dualityCounit X hX) ?_ ?_
@@ -68,23 +68,23 @@ def correspondenceExactPairing (hX : RelativeDimension X.obj.hom d) :
     exact dualityUnit_tensorHom_associator_tensorHom_dualityCounit X hX
 
 /-- The unit of `Stacks.WeilCohomology.correspondenceExactPairing` has degree `d`. -/
-theorem correspondenceExactPairing_coevaluation_mem_grade (hX : RelativeDimension X.obj.hom d) :
+theorem correspondenceExactPairing_coevaluation_mem_grade (hX : AlgebraicGeometry.RelativeDimension X.obj.hom d) :
     @ExactPairing.coevaluation _ _ _ _ _ (correspondenceExactPairing X hX) ∈
-      GradedCategory.grade (R := ℚ) _ _ (d : ℤ) := by
+      CategoryTheory.GradedCategory.grade (R := ℚ) _ _ (d : ℤ) := by
   simp only [tensorObj_eq, tensorUnit_eq]
   exact dualityUnit_mem_grade X hX
 
 /-- The counit of `Stacks.WeilCohomology.correspondenceExactPairing` has degree `-d`. -/
-theorem correspondenceExactPairing_evaluation_mem_grade (hX : RelativeDimension X.obj.hom d) :
+theorem correspondenceExactPairing_evaluation_mem_grade (hX : AlgebraicGeometry.RelativeDimension X.obj.hom d) :
     @ExactPairing.evaluation _ _ _ _ _ (correspondenceExactPairing X hX) ∈
-      GradedCategory.grade (R := ℚ) _ _ (-(d : ℤ)) := by
+      CategoryTheory.GradedCategory.grade (R := ℚ) _ _ (-(d : ℤ)) := by
   simp only [tensorObj_eq, tensorUnit_eq]
   exact dualityCounit_mem_grade X hX
 
 /-- In `M_k`, the triple `(X, 1, d)` is a left dual of `h(X) = (X, 1, 0)`, with unit and counit
 the class of the diagonal. -/
 @[instance_reducible]
-def motiveExactPairingTwist (hX : RelativeDimension X.obj.hom d) :
+def motiveExactPairingTwist (hX : AlgebraicGeometry.RelativeDimension X.obj.hom d) :
     ExactPairing
       ({ TwistedKaroubi.ofObj (R := ℚ)
           (GradedCompositionData.Obj.mk X : CorrespondenceCategory k) with twist := 0 } :
@@ -103,7 +103,7 @@ category `M_k` of Chow motives: there are `η : 𝟏 ⟶ h(X) ⊗ h(X)(d)` and
 identities (Categories, Definition 0FFP; Mathlib's `ExactPairing`). Equidimensionality of
 dimension `d` is `RelativeDimension X.obj.hom d`; `X` may be empty. -/
 @[stacks 0FGI, instance_reducible]
-def motiveExactPairing (hX : RelativeDimension X.obj.hom d) :
+def motiveExactPairing (hX : AlgebraicGeometry.RelativeDimension X.obj.hom d) :
     ExactPairing ((ChowMotiveCat.h k).obj (op X))
       ((ChowMotiveCat.h k).obj (op X) ⊗ ChowMotiveCat.tate k d) :=
   @exactPairingCongrRight _ _ _ _ _ _ (motiveExactPairingTwist X hX)
@@ -113,7 +113,7 @@ def motiveExactPairing (hX : RelativeDimension X.obj.hom d) :
 
 /-- **Stacks 0FGI**, as a statement: `h(X)` has `h(X)(d)` as a left dual in `M_k`. -/
 @[stacks 0FGI]
-theorem nonempty_exactPairing_motive (hX : RelativeDimension X.obj.hom d) :
+theorem nonempty_exactPairing_motive (hX : AlgebraicGeometry.RelativeDimension X.obj.hom d) :
     Nonempty (ExactPairing ((ChowMotiveCat.h k).obj (op X))
       ((ChowMotiveCat.h k).obj (op X) ⊗ ChowMotiveCat.tate k d)) :=
   ⟨motiveExactPairing X hX⟩

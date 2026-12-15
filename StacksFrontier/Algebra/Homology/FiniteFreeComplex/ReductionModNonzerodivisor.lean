@@ -18,9 +18,10 @@ This file proves that exactness of a complex of finite free modules over a local
 except at `R^{n_1}`, by reduction modulo a nonzerodivisor in the maximal ideal (Stacks, Tag 00MZ).
 -/
 
+namespace Stacks
 @[expose] public section
 
-open LinearMap Submodule Matrix
+open LinearMap Submodule _root_.Matrix
 
 variable {R : Type*} [CommRing R]
 
@@ -161,3 +162,4 @@ theorem reduceMat_isComplex (x : R) (n : ℕ → ℕ)
   exact fun i => reduceMat_mul_eq_zero x n φ (h i)
 
 end
+end Stacks

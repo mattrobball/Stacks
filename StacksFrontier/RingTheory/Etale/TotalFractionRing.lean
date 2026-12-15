@@ -53,6 +53,7 @@ submonoids with the same localization are canonically isomorphic.
 * [Stacks Project, Tag 07QP](https://stacks.math.columbia.edu/tag/07QP)
 -/
 
+namespace Stacks
 @[expose] public section
 
 open scoped nonZeroDivisors
@@ -167,3 +168,4 @@ theorem IsLocalization.algebraMapSubmonoid_nonZeroDivisors_of_etale {A B : Type*
     (IsLocalization.algEquiv B⁰ (Localization (Algebra.algebraMapSubmonoid B A⁰)) K)
 
 end
+end Stacks

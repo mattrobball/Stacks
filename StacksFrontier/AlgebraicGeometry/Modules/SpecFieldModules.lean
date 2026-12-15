@@ -50,18 +50,20 @@ a homomorphism out of a field is exact because every module over a field is flat
 * [Stacks Project, Tag 01I9](https://stacks.math.columbia.edu/tag/01I9)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits TopologicalSpace
 
 namespace AlgebraicGeometry.SpecField
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
 /-- The carrier of the spectrum of a field is a subsingleton: a field has exactly one prime
 ideal. -/
 public theorem subsingleton_carrier {R : CommRingCat.{u}} (hR : IsField R) :
-    Subsingleton (Spec R) := by
+    Subsingleton (AlgebraicGeometry.Spec R) := by
   change Subsingleton (PrimeSpectrum R)
   let : Field R := hR.toField
   exact Ring.KrullDimLE.subsingleton_primeSpectrum _
@@ -69,27 +71,27 @@ public theorem subsingleton_carrier {R : CommRingCat.{u}} (hR : IsField R) :
 /-- **Over a field every sheaf of modules on the spectrum comes from its global sections.**  The
 counit `Scheme.Modules.fromTildeΓ` of the associated-sheaf adjunction is invertible. -/
 public theorem isIso_fromTildeΓ {R : CommRingCat.{u}} (hR : IsField R)
-    (M : (Spec R).Modules) : IsIso M.fromTildeΓ := by
+    (M : (AlgebraicGeometry.Spec R).Modules) : IsIso M.fromTildeΓ := by
   have := subsingleton_carrier hR
-  let ΓM : ModuleCat R := (modulesSpecToSheaf.obj M).presheaf.obj (.op ⊤)
-  have hmap : IsIso (modulesSpecToSheaf.map M.fromTildeΓ) := by
-    apply (isIso_iff_of_reflects_iso (modulesSpecToSheaf.map M.fromTildeΓ)
+  let ΓM : ModuleCat R := (AlgebraicGeometry.modulesSpecToSheaf.obj M).presheaf.obj (.op ⊤)
+  have hmap : IsIso (AlgebraicGeometry.modulesSpecToSheaf.map M.fromTildeΓ) := by
+    apply (isIso_iff_of_reflects_iso (AlgebraicGeometry.modulesSpecToSheaf.map M.fromTildeΓ)
       (TopCat.Sheaf.forget _ _)).mp
     rw [NatTrans.isIso_iff_isIso_app]
     rintro ⟨U⟩
     rcases U.eq_bot_or_top with rfl | rfl
-    · change IsIso ((modulesSpecToSheaf.map M.fromTildeΓ).hom.app (.op ⊥))
-      have hF := TopCat.Sheaf.isTerminalOfEmpty (modulesSpecToSheaf.obj M)
-      have hT := TopCat.Sheaf.isTerminalOfEmpty (modulesSpecToSheaf.obj (tilde ΓM))
+    · change IsIso ((AlgebraicGeometry.modulesSpecToSheaf.map M.fromTildeΓ).hom.app (.op ⊥))
+      have hF := TopCat.Sheaf.isTerminalOfEmpty (AlgebraicGeometry.modulesSpecToSheaf.obj M)
+      have hT := TopCat.Sheaf.isTerminalOfEmpty (AlgebraicGeometry.modulesSpecToSheaf.obj (AlgebraicGeometry.tilde ΓM))
       exact ⟨⟨hT.from _, hT.hom_ext _ _, hF.hom_ext _ _⟩⟩
-    · change IsIso ((modulesSpecToSheaf.map M.fromTildeΓ).hom.app (.op ⊤))
-      have : IsIso (tilde.toOpen ΓM ⊤) := tilde.isIso_toOpen_top
-      have heq : tilde.toOpen ΓM ⊤ ≫
-          (modulesSpecToSheaf.map M.fromTildeΓ).hom.app (.op ⊤) = 𝟙 ΓM := by
-        simpa using Scheme.Modules.toOpen_fromTildeΓ_app M ⊤
+    · change IsIso ((AlgebraicGeometry.modulesSpecToSheaf.map M.fromTildeΓ).hom.app (.op ⊤))
+      have : IsIso (AlgebraicGeometry.tilde.toOpen ΓM ⊤) := AlgebraicGeometry.tilde.isIso_toOpen_top
+      have heq : AlgebraicGeometry.tilde.toOpen ΓM ⊤ ≫
+          (AlgebraicGeometry.modulesSpecToSheaf.map M.fromTildeΓ).hom.app (.op ⊤) = 𝟙 ΓM := by
+        simpa using AlgebraicGeometry.Scheme.Modules.toOpen_fromTildeΓ_app M ⊤
       rw [IsIso.eq_inv_of_hom_inv_id heq]
       infer_instance
-  exact SpecModulesToSheafFullyFaithful.isIso_of_isIso_map M.fromTildeΓ
+  exact AlgebraicGeometry.SpecModulesToSheafFullyFaithful.isIso_of_isIso_map M.fromTildeΓ
 
 section Equivalence
 
@@ -99,29 +101,29 @@ include hR
 
 /-- **A sheaf of modules on the spectrum of a field is its module of global sections.**  The
 associated-sheaf adjunction is an equivalence `ModuleCat R ≌ (Spec R).Modules`. -/
-public def modulesEquiv : ModuleCat R ≌ (Spec R).Modules :=
-  haveI : ∀ M : ModuleCat R, IsIso ((tilde.adjunction (R := R)).unit.app M) := fun M =>
-    NatIso.isIso_app_of_isIso (tilde.toTildeΓNatIso (R := R)).hom M
-  haveI : ∀ M : (Spec R).Modules, IsIso ((tilde.adjunction (R := R)).counit.app M) := fun M =>
+public def modulesEquiv : ModuleCat R ≌ (AlgebraicGeometry.Spec R).Modules :=
+  haveI : ∀ M : ModuleCat R, IsIso ((AlgebraicGeometry.tilde.adjunction (R := R)).unit.app M) := fun M =>
+    NatIso.isIso_app_of_isIso (AlgebraicGeometry.tilde.toTildeΓNatIso (R := R)).hom M
+  haveI : ∀ M : (AlgebraicGeometry.Spec R).Modules, IsIso ((AlgebraicGeometry.tilde.adjunction (R := R)).counit.app M) := fun M =>
     isIso_fromTildeΓ hR M
-  (tilde.adjunction (R := R)).toEquivalence
+  (AlgebraicGeometry.tilde.adjunction (R := R)).toEquivalence
 
 /-- The functor of `modulesEquiv` is the associated-sheaf functor. -/
 @[simp]
-public theorem modulesEquiv_functor : (modulesEquiv hR).functor = tilde.functor R := rfl
+public theorem modulesEquiv_functor : (modulesEquiv hR).functor = AlgebraicGeometry.tilde.functor R := rfl
 
 /-- The inverse of `modulesEquiv` is the global-sections functor. -/
 @[simp]
-public theorem modulesEquiv_inverse : (modulesEquiv hR).inverse = moduleSpecΓFunctor := rfl
+public theorem modulesEquiv_inverse : (modulesEquiv hR).inverse = AlgebraicGeometry.moduleSpecΓFunctor := rfl
 
 /-- Global sections on the spectrum of a field preserve finite limits. -/
 public theorem preservesFiniteLimits_moduleSpecΓFunctor :
-    PreservesFiniteLimits (moduleSpecΓFunctor (R := R)) :=
-  have : (moduleSpecΓFunctor (R := R)).IsEquivalence := (modulesEquiv hR).isEquivalence_inverse
+    PreservesFiniteLimits (AlgebraicGeometry.moduleSpecΓFunctor (R := R)) :=
+  have : (AlgebraicGeometry.moduleSpecΓFunctor (R := R)).IsEquivalence := (modulesEquiv hR).isEquivalence_inverse
   inferInstance
 
 /-- The associated-sheaf functor on the spectrum of a field is an equivalence. -/
-public theorem isEquivalence_tildeFunctor : (tilde.functor R).IsEquivalence :=
+public theorem isEquivalence_tildeFunctor : (AlgebraicGeometry.tilde.functor R).IsEquivalence :=
   (modulesEquiv hR).isEquivalence_functor
 
 end Equivalence
@@ -136,10 +138,10 @@ include hR in
 followed by the associated-sheaf functor: the affine pullback comparison of Tag 01I9 precomposed
 with the inverse of `modulesEquiv`. -/
 public def pullbackIso :
-    Scheme.Modules.pullback (Spec.map φ) ≅
-      moduleSpecΓFunctor (R := R) ⋙ ModuleCat.extendScalars φ.hom ⋙ tilde.functor S :=
-  ((modulesEquiv hR).invFunIdAssoc (Scheme.Modules.pullback (Spec.map φ))).symm ≪≫
-    Functor.isoWhiskerLeft (moduleSpecΓFunctor (R := R)) (pullbackTildeIso R S φ)
+    AlgebraicGeometry.Scheme.Modules.pullback (AlgebraicGeometry.Spec.map φ) ≅
+      AlgebraicGeometry.moduleSpecΓFunctor (R := R) ⋙ ModuleCat.extendScalars φ.hom ⋙ AlgebraicGeometry.tilde.functor S :=
+  ((modulesEquiv hR).invFunIdAssoc (AlgebraicGeometry.Scheme.Modules.pullback (AlgebraicGeometry.Spec.map φ))).symm ≪≫
+    Functor.isoWhiskerLeft (AlgebraicGeometry.moduleSpecΓFunctor (R := R)) (pullbackTildeIso R S φ)
 
 include hR in
 /-- A homomorphism out of a field is flat: every module over a field is free, hence flat. -/
@@ -154,30 +156,30 @@ include hR hS in
 `pullbackIso` the outer two functors are halves of equivalences and the middle one is
 extension of scalars along a flat homomorphism. -/
 public theorem preservesFiniteLimits_pullback :
-    PreservesFiniteLimits (Scheme.Modules.pullback (Spec.map φ)) := by
+    PreservesFiniteLimits (AlgebraicGeometry.Scheme.Modules.pullback (AlgebraicGeometry.Spec.map φ)) := by
   have : PreservesFiniteLimits (ModuleCat.extendScalars (CommRingCat.Hom.hom φ)) :=
     ModuleCat.preservesFiniteLimits_extendScalars_of_flat (flat_of_field hR φ)
   have := preservesFiniteLimits_moduleSpecΓFunctor hR
   have := isEquivalence_tildeFunctor hS
-  have : PreservesFiniteLimits (tilde.functor S) := inferInstance
+  have : PreservesFiniteLimits (AlgebraicGeometry.tilde.functor S) := inferInstance
   exact preservesFiniteLimits_of_natIso (pullbackIso hR φ).symm
 
 /-- **Pullback along a morphism of spectra of fields is right exact.**  It is a left adjoint. -/
 public theorem preservesFiniteColimits_pullback :
-    PreservesFiniteColimits (Scheme.Modules.pullback (Spec.map φ)) :=
-  have : PreservesColimitsOfSize.{0, 0} (Scheme.Modules.pullback (Spec.map φ)) :=
-    (Scheme.Modules.pullbackPushforwardAdjunction (Spec.map φ)).leftAdjoint_preservesColimits
+    PreservesFiniteColimits (AlgebraicGeometry.Scheme.Modules.pullback (AlgebraicGeometry.Spec.map φ)) :=
+  have : PreservesColimitsOfSize.{0, 0} (AlgebraicGeometry.Scheme.Modules.pullback (AlgebraicGeometry.Spec.map φ)) :=
+    (AlgebraicGeometry.Scheme.Modules.pullbackPushforwardAdjunction (AlgebraicGeometry.Spec.map φ)).leftAdjoint_preservesColimits
   inferInstance
 
 include hR in
 /-- The global sections of a pullback along a morphism of spectra of fields are the extension
 of scalars of the global sections. -/
-public def pullbackSectionsIso (M : (Spec R).Modules) :
-    (moduleSpecΓFunctor (R := S)).obj ((Scheme.Modules.pullback (Spec.map φ)).obj M) ≅
+public def pullbackSectionsIso (M : (AlgebraicGeometry.Spec R).Modules) :
+    (AlgebraicGeometry.moduleSpecΓFunctor (R := S)).obj ((AlgebraicGeometry.Scheme.Modules.pullback (AlgebraicGeometry.Spec.map φ)).obj M) ≅
       (ModuleCat.extendScalars (CommRingCat.Hom.hom φ)).obj
-        ((moduleSpecΓFunctor (R := R)).obj M) :=
-  (moduleSpecΓFunctor (R := S)).mapIso ((pullbackIso hR φ).app M) ≪≫
-    (tilde.toTildeΓNatIso (R := S)).symm.app _
+        ((AlgebraicGeometry.moduleSpecΓFunctor (R := R)).obj M) :=
+  (AlgebraicGeometry.moduleSpecΓFunctor (R := S)).mapIso ((pullbackIso hR φ).app M) ≪≫
+    (AlgebraicGeometry.tilde.toTildeΓNatIso (R := S)).symm.app _
 
 include hR hS in
 /-- Extension of scalars along a homomorphism of fields does not change the dimension. -/
@@ -193,10 +195,10 @@ public theorem finrank_extendScalars (M : ModuleCat R) :
 include hR hS in
 /-- **The dimension of the global sections is unchanged by pullback along a morphism of spectra
 of fields.** -/
-public theorem finrank_pullback (M : (Spec R).Modules) :
-    Module.finrank S ((moduleSpecΓFunctor (R := S)).obj
-        ((Scheme.Modules.pullback (Spec.map φ)).obj M)) =
-      Module.finrank R ((moduleSpecΓFunctor (R := R)).obj M) :=
+public theorem finrank_pullback (M : (AlgebraicGeometry.Spec R).Modules) :
+    Module.finrank S ((AlgebraicGeometry.moduleSpecΓFunctor (R := S)).obj
+        ((AlgebraicGeometry.Scheme.Modules.pullback (AlgebraicGeometry.Spec.map φ)).obj M)) =
+      Module.finrank R ((AlgebraicGeometry.moduleSpecΓFunctor (R := R)).obj M) :=
   (pullbackSectionsIso hR φ M).toLinearEquiv.finrank_eq.trans
     (finrank_extendScalars hR hS φ _)
 
@@ -205,3 +207,4 @@ end Pullback
 end AlgebraicGeometry.SpecField
 
 end
+end Stacks

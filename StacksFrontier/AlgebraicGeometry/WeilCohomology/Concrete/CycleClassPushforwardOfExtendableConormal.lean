@@ -40,7 +40,7 @@ Tag 067W), along whose second morphism `γ` commutes with pushforward by Lemma 0
 
 @[expose] public noncomputable section
 
-open CategoryTheory AlgebraicGeometry AlgebraicGeometry.VectorBundleKZero Stacks.Chow
+open CategoryTheory AlgebraicGeometry _root_.Stacks.AlgebraicGeometry.VectorBundleKZero Stacks.Chow
 
 universe u w
 
@@ -67,7 +67,7 @@ theorem cycleClassPushforward_of_extendableConormal
       [IsClosedImmersion i.hom.left]
       {e d : ℕ} (hZ : IsNonemptyEquidimensional Z e) (hX : IsNonemptyEquidimensional X d)
       (c : ℤ) (hc : c = d - e),
-      (∃ β : VectorBundleKZero X.obj.left, pullbackRingHom i.hom.left β =
+      (∃ β : AlgebraicGeometry.VectorBundleKZero X.obj.left, pullbackRingHom i.hom.left β =
         classOf Z.obj.left (Stacks.Conormal.conormalSheaf i.hom.left)) →
       𝔚.toWeilData.pushforward 𝔚.perfectPairing i hZ hX 0 0 (2 * c) c (by omega) (by omega)
           (𝔚.toWeilData.unitTw Z 0 0 rfl) =

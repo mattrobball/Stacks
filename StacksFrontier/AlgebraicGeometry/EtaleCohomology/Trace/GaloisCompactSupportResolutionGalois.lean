@@ -51,8 +51,8 @@ lemma isZero_homology_of_isZero_underlying (X : CochainComplex (GaloisModules Λ
     (h : IsZero ((((Stacks.Injectives.continuousModuleUnderlying.{0, u, u + 1} Λ
       (kbar ≃ₐ[k] kbar)).mapHomologicalComplex _).obj X).homology m)) :
     IsZero (X.homology m) := by
-  have e := (Stacks.Injectives.continuousModuleUnderlying.{0, u, u + 1} Λ
-    (kbar ≃ₐ[k] kbar)).mapHomologicalComplexHomologyFunctorIso m
+  have e := (CategoryTheory.Functor.mapHomologicalComplexHomologyFunctorIso (Stacks.Injectives.continuousModuleUnderlying.{0, u, u + 1} Λ
+    (kbar ≃ₐ[k] kbar)) m)
   rw [IsZero.iff_id_eq_zero, ← Functor.map_eq_zero_iff
     (Stacks.Injectives.continuousModuleUnderlying.{0, u, u + 1} Λ (kbar ≃ₐ[k] kbar)),
     CategoryTheory.Functor.map_id]
@@ -66,8 +66,8 @@ lemma homologyMap_eq_zero_of_underlying {X X' : CochainComplex (GaloisModules Λ
       (((Stacks.Injectives.continuousModuleUnderlying.{0, u, u + 1}
         Λ (kbar ≃ₐ[k] kbar)).mapHomologicalComplex _).map f) m = 0) :
     HomologicalComplex.homologyMap f m = 0 := by
-  have e := (Stacks.Injectives.continuousModuleUnderlying.{0, u, u + 1} Λ
-    (kbar ≃ₐ[k] kbar)).mapHomologicalComplexHomologyFunctorIso m
+  have e := (CategoryTheory.Functor.mapHomologicalComplexHomologyFunctorIso (Stacks.Injectives.continuousModuleUnderlying.{0, u, u + 1} Λ
+    (kbar ≃ₐ[k] kbar)) m)
   have hn := e.hom.naturality f
   change HomologicalComplex.homologyMap _ m ≫ _ = _ ≫
     (Stacks.Injectives.continuousModuleUnderlying.{0, u, u + 1} Λ (kbar ≃ₐ[k] kbar)).map
@@ -81,8 +81,8 @@ end Forget
 
 section ChainModel
 
-variable {k : Type u} [Field k] {X : Scheme.{u}} (f : X ⟶ Spec (.of k)) [IsCurve k f] [Smooth f]
-  [GeometricallyConnected f] (j : CompactificationOf (Over.mk f)) (kbar : Type u) [Field kbar]
+variable {k : Type u} [Field k] {X : Scheme.{u}} (f : X ⟶ Spec (.of k)) [AlgebraicGeometry.IsCurve k f] [Smooth f]
+  [GeometricallyConnected f] (j : AlgebraicGeometry.CompactificationOf (Over.mk f)) (kbar : Type u) [Field kbar]
   [Algebra k kbar] [IsAlgClosed kbar] [Algebra.IsSeparable k kbar] (Λ : Type) [Ring Λ] [Finite Λ]
 
 /-- **The Galois chain model `Γ^Gal(I)` of `RΓ^Gal_c(X_k̄, F)` has no cohomology above degree
@@ -124,32 +124,32 @@ namespace AlgebraicGeometry
 
 attribute [local instance] HasDerivedCategory.standard
 
-variable (B : BigEtaleSite.{u}) (X : B.Scheme) [ConnectedSpace X.obj]
-  (x : GeometricPoint X.obj) (Λ : Type) [Ring Λ] [Finite Λ]
-  {k : Type u} [Field k] (f : X.obj ⟶ Spec (.of k)) [IsCurve k f] [Smooth f]
-  [GeometricallyConnected f] (j : CompactificationOf (Over.mk f)) (kbar : Type u) [Field kbar]
+variable (B : Stacks.AlgebraicGeometry.BigEtaleSite.{u}) (X : B.Scheme) [ConnectedSpace X.obj]
+  (x : Stacks.AlgebraicGeometry.GeometricPoint X.obj) (Λ : Type) [Ring Λ] [Finite Λ]
+  {k : Type u} [Field k] (f : X.obj ⟶ Spec (.of k)) [Stacks.AlgebraicGeometry.IsCurve k f] [Smooth f]
+  [GeometricallyConnected f] (j : Stacks.AlgebraicGeometry.CompactificationOf (Over.mk f)) (kbar : Type u) [Field kbar]
   [Algebra k kbar] [IsAlgClosed kbar] [Algebra.IsSeparable k kbar]
 
 /-- **A coeffacement for `Tᵢ` is zero on the Galois chain models** `Γ^Gal(I)` in degree `2 - i`. -/
-theorem homologyMap_galoisHomOpA_eq_zero (i : ℕ) (hi : i ≤ 2)
-    {M N : FiniteTypeContinuousModule.{0, u + 1, u + 1} Λ (EtaleFundamentalGroup X.obj x)}
+theorem _root_.Stacks.AlgebraicGeometry.homologyMap_galoisHomOpA_eq_zero (i : ℕ) (hi : i ≤ 2)
+    {M N : FiniteTypeContinuousModule.{0, u + 1, u + 1} Λ (Stacks.AlgebraicGeometry.EtaleFundamentalGroup X.obj x)}
     (π : M ⟶ N)
-    (h : ((compactSupportRepresentationHomology B X x Λ f j kbar).functor i).map π = 0)
-    (I : CochainComplex.InjectiveResolution ((CochainComplex.singleFunctor _ 0).obj
+    (h : ((Stacks.AlgebraicGeometry.compactSupportRepresentationHomology B X x Λ f j kbar).functor i).map π = 0)
+    (I : Stacks.CochainComplex.InjectiveResolution ((CochainComplex.singleFunctor _ 0).obj
       ((etaleModuleExtensionByZero.{u, 0} Λ j.immersion).obj
-        ((representationSheaf B X x Λ).obj M))))
-    (I' : CochainComplex.InjectiveResolution ((CochainComplex.singleFunctor _ 0).obj
+        ((Stacks.AlgebraicGeometry.representationSheaf B X x Λ).obj M))))
+    (I' : Stacks.CochainComplex.InjectiveResolution ((CochainComplex.singleFunctor _ 0).obj
       ((etaleModuleExtensionByZero.{u, 0} Λ j.immersion).obj
-        ((representationSheaf B X x Λ).obj N))))
+        ((Stacks.AlgebraicGeometry.representationSheaf B X x Λ).obj N))))
     (φ : I.cocomplex ⟶ I'.cocomplex)
     (hφ : I.ι ≫ φ = (CochainComplex.singleFunctor _ 0).map
       ((etaleModuleExtensionByZero.{u, 0} Λ j.immersion).map
-        ((representationSheaf B X x Λ).map π)) ≫ I'.ι) :
+        ((Stacks.AlgebraicGeometry.representationSheaf B X x Λ).map π)) ≫ I'.ι) :
     HomologicalComplex.homologyMap
       (((galoisGlobalSections Λ (Over.mk j.toBase) kbar).mapHomologicalComplex _).map φ)
       ((2 - i : ℕ) : ℤ) = 0 :=
   homologyMap_eq_zero_of_underlying _ _
-    (homologyMap_compactSupportResolution_eq_zero B X x Λ f j kbar i hi π h I I' φ hφ)
+    (Stacks.AlgebraicGeometry.homologyMap_compactSupportResolution_eq_zero B X x Λ f j kbar i hi π h I I' φ hφ)
 
 end AlgebraicGeometry
 

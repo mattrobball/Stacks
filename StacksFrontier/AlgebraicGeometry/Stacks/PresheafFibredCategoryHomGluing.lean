@@ -29,15 +29,17 @@ every `U i` is 2-isomorphic to `x i`.
 * `AlgebraicGeometry.Stack.exists_hom_associatedMap_comp_iso_of_cocycle`: the gluing.
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 section Objects
 
@@ -164,7 +166,7 @@ lemma glueIndex_spec (a : (fibredCategory B S hS (⨆ i, U i).toFunctor).val.obj
     (unionObj U a).fiber.as ∈ (U (glueIndex U a)).obj (op (unionObj U a).base) :=
   (exists_mem_of_mem_iSup U a).choose_spec
 
-variable {𝒳 : CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS)}
+variable {𝒳 : CategoryTheory.CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS)}
   (x : ∀ i, fibredCategory B S hS (U i).toFunctor ⟶ 𝒳)
   (φ : ∀ i j (a : (fibredCategory B S hS Z).val.obj) (hi : a.fiber.as ∈ (U i).obj (op a.base))
     (hj : a.fiber.as ∈ (U j).obj (op a.base)),
@@ -276,14 +278,14 @@ instance : (unionInclusion U).Full where
 /-- The inclusion of the union is locally essentially surjective on fibres when the `U i` cover
 `Z` locally. -/
 lemma essImage_unionInclusion
-    (hZ : (fibredCategory B S hS Z).val.p.IsStack (BigFppfOver.topology B S hS))
+    (hZ : (CategoryTheory.Functor.IsStack (fibredCategory B S hS Z).val.p (BigFppfOver.topology B S hS)))
     (hcov : ∀ (T : BigFppfOver B S hS) (z : Z.obj (op T)), ∃ R ∈ BigFppfOver.topology B S hS T,
       ∀ ⦃V : BigFppfOver B S hS⦄ ⦃f : V ⟶ T⦄, R.arrows f → ∃ i, Z.map f.op z ∈ (U i).obj (op V)) :
     haveI : (fibredCategory B S hS Z).val.p.IsFibered := hZ.isFibered
     ∀ (T : BigFppfOver B S hS) (x' : (fibredCategory B S hS Z).val.p.Fiber T),
       ∃ R ∈ BigFppfOver.topology B S hS T, ∀ ⦃V : BigFppfOver B S hS⦄ ⦃f : V ⟶ T⦄, R.arrows f →
-        (Functor.fiberFunctorOfCompEq (associatedMap B S hS (⨆ i, U i).ι).val.hom.w V).essImage
-          (Functor.pullbackFiber _ x' f) := by
+        (CategoryTheory.Functor.fiberFunctorOfCompEq (associatedMap B S hS (⨆ i, U i).ι).val.hom.w V).essImage
+          (CategoryTheory.Functor.pullbackFiber _ x' f) := by
   have : (fibredCategory B S hS Z).val.p.IsFibered := hZ.isFibered
   rintro _ ⟨a, rfl⟩
   obtain ⟨R, hR, hRcov⟩ := hcov a.base a.fiber.as
@@ -301,12 +303,12 @@ lemma essImage_unionInclusion
     (Functor.IsPreFibered.pullbackMap (p := (fibredCategory B S hS Z).val.p)
       (show (fibredCategory B S hS Z).val.p.obj a = (fibredCategory B S hS Z).val.p.obj a from rfl)
       f) c
-  exact ⟨y, ⟨Functor.Fiber.isoMk e inferInstance⟩⟩
+  exact ⟨y, ⟨CategoryTheory.Functor.Fiber.isoMk e inferInstance⟩⟩
 
 /-- The inclusion of the union of the `U i` into `Z` induces locally injective and locally
 surjective maps on the presheaves of morphisms. -/
 lemma morPresheafMap_unionInclusion
-    (hZ : (fibredCategory B S hS Z).val.p.IsStack (BigFppfOver.topology B S hS)) :
+    (hZ : (CategoryTheory.Functor.IsStack (fibredCategory B S hS Z).val.p (BigFppfOver.topology B S hS))) :
     haveI : (fibredCategory B S hS (⨆ i, U i).toFunctor).val.p.IsFibered :=
       (fibredCategory B S hS (⨆ i, U i).toFunctor).isFiberedInGroupoids.isFibered
     haveI : (fibredCategory B S hS Z).val.p.IsFibered := hZ.isFibered
@@ -322,7 +324,7 @@ lemma morPresheafMap_unionInclusion
   have : (fibredCategory B S hS Z).val.p.IsFibered := hZ.isFibered
   intro T a b
   have : (unionInclusion U).Full := inferInstance
-  have := Comma.isIso_morPresheafMap_of_fullyFaithful
+  have := CategoryTheory.Comma.isIso_morPresheafMap_of_fullyFaithful
     ((fibredCategory B S hS Z).isFiberedInGroupoids.isFibredOneMorphism
       (associatedMap B S hS (⨆ i, U i).ι).val.hom.w) a b
   exact ⟨inferInstance, inferInstance⟩
@@ -335,7 +337,7 @@ variable (hlift : ∀ i j a hi hj, 𝒳.val.p.IsHomLift (𝟙 a.base) (φ i j a 
 
 /-- The 1-morphism out of the union, as a 1-morphism of categories fibred in groupoids. -/
 noncomputable def glueUnionHom : fibredCategory B S hS (⨆ i, U i).toFunctor ⟶ 𝒳 :=
-  (CatFiberedInGroupoids.homEquivBasedFunctor _ _).symm
+  (CategoryTheory.CatFiberedInGroupoids.homEquivBasedFunctor _ _).symm
     ⟨glueFunctor U x φ hlift hnat hcoc, glueFunctor_comp_p U x φ hlift hnat hcoc⟩
 
 /-- The object of the category attached to the union underlying an object of the category
@@ -410,27 +412,27 @@ and let `𝒳` be a stack in groupoids. Given 1-morphisms `x i : U i ⟶ 𝒳` a
 `φ i j : x i ⟶ x j` over `U i ∩ U j`, vertical, natural and satisfying the cocycle condition, there
 is a 1-morphism `y : Z ⟶ 𝒳` whose restriction to every `U i` is 2-isomorphic to `x i`. -/
 theorem exists_hom_associatedMap_comp_iso_of_cocycle
-    (hZ : (fibredCategory B S hS Z).val.p.IsStack (BigFppfOver.topology B S hS))
-    (h𝒳 : 𝒳.val.p.IsStack (BigFppfOver.topology B S hS))
+    (hZ : (CategoryTheory.Functor.IsStack (fibredCategory B S hS Z).val.p (BigFppfOver.topology B S hS)))
+    (h𝒳 : (CategoryTheory.Functor.IsStack 𝒳.val.p (BigFppfOver.topology B S hS)))
     (hcov : ∀ (T : BigFppfOver B S hS) (z : Z.obj (op T)), ∃ R ∈ BigFppfOver.topology B S hS T,
       ∀ ⦃V : BigFppfOver B S hS⦄ ⦃f : V ⟶ T⦄, R.arrows f → ∃ i, Z.map f.op z ∈ (U i).obj (op V)) :
     ∃ y : fibredCategory B S hS Z ⟶ 𝒳,
       ∀ i, Nonempty ((associatedMap B S hS (U i).ι).val ≫ y ≅ x i) := by
-  have hext := Functor.Stackification.extendGroupoid_comp_eq
+  have hext := CategoryTheory.Functor.Stackification.extendGroupoid_comp_eq
     (fibredCategory B S hS (⨆ i, U i).toFunctor).isFiberedInGroupoids
     (fibredCategory B S hS Z).isFiberedInGroupoids hZ 𝒳.isFiberedInGroupoids h𝒳
     (associatedMap B S hS (⨆ i, U i).ι).val.hom.w (glueFunctor_comp_p U x φ hlift hnat hcoc)
     (morPresheafMap_unionInclusion U hZ) (essImage_unionInclusion U hZ hcov)
   let y : fibredCategory B S hS Z ⟶ 𝒳 :=
-    (CatFiberedInGroupoids.homEquivBasedFunctor _ _).symm ⟨_, hext⟩
+    (CategoryTheory.CatFiberedInGroupoids.homEquivBasedFunctor _ _).symm ⟨_, hext⟩
   let eP : (associatedMap B S hS (⨆ i, U i).ι).val ≫ y ≅ glueUnionHom U x φ hlift hnat hcoc :=
     Bicategory.InducedBicategory.isoMk (BasedNatIso.mkNatIso
-      (Functor.Stackification.unitGroupoid
+      (CategoryTheory.Functor.Stackification.unitGroupoid
         (fibredCategory B S hS (⨆ i, U i).toFunctor).isFiberedInGroupoids
         (fibredCategory B S hS Z).isFiberedInGroupoids hZ 𝒳.isFiberedInGroupoids h𝒳
         (associatedMap B S hS (⨆ i, U i).ι).val.hom.w (glueFunctor_comp_p U x φ hlift hnat hcoc)
         (morPresheafMap_unionInclusion U hZ) (essImage_unionInclusion U hZ hcov))
-      (Functor.Stackification.isHomLift_unitGroupoid_app
+      (CategoryTheory.Functor.Stackification.isHomLift_unitGroupoid_app
         (fibredCategory B S hS (⨆ i, U i).toFunctor).isFiberedInGroupoids
         (fibredCategory B S hS Z).isFiberedInGroupoids hZ 𝒳.isFiberedInGroupoids h𝒳
         (associatedMap B S hS (⨆ i, U i).ι).val.hom.w (glueFunctor_comp_p U x φ hlift hnat hcoc)
@@ -448,3 +450,4 @@ end Glue
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

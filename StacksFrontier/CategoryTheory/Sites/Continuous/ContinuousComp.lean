@@ -60,6 +60,7 @@ target.  Those two functors are definitionally but not syntactically equal, so
 defeq to the elaborator and leaves a goal which is a single rewrite.
 -/
 
+namespace Stacks
 @[expose] public section
 
 open CategoryTheory
@@ -67,6 +68,7 @@ open CategoryTheory
 universe t v₁ v₂ v₃ u₁ u₂ u₃ u
 
 namespace CategoryTheory.Functor
+open scoped _root_.CategoryTheory.Functor
 
 variable {C : Type u₁} [Category.{v₁} C] {D : Type u₂} [Category.{v₂} D]
   {E : Type u₃} [Category.{v₃} E]
@@ -85,17 +87,17 @@ even one both of whose sides are built from the same data. -/
 noncomputable def sheafPushforwardContinuousIsoOfCompEq :
     w.sheafPushforwardContinuous A J L ≅
       v.sheafPushforwardContinuous A K L ⋙ u.sheafPushforwardContinuous A J K :=
-  (sheafPushforwardContinuousComp' (eqToIso h) A J K L).symm
+  (Functor.sheafPushforwardContinuousComp' (eqToIso h) A J K L).symm
 
 /-- A morphism of restriction functors equal to the one induced by `eqToHom e` is the
 presheaf-level transport along `e` at each sheaf. -/
 private theorem app_hom_eq_whiskerRight_eqToHom {a b : C ⥤ E}
     [a.IsContinuous J L] [b.IsContinuous J L] (e : a = b)
     (φ : b.sheafPushforwardContinuous A J L ⟶ a.sheafPushforwardContinuous A J L)
-    (hφ : φ = sheafPushforwardContinuousNatTrans (eqToHom e) A J L) (F : Sheaf L A) :
+    (hφ : φ = Functor.sheafPushforwardContinuousNatTrans (eqToHom e) A J L) (F : Sheaf L A) :
     ((φ.app F).hom : b.op ⋙ F.obj ⟶ a.op ⋙ F.obj) =
       Functor.whiskerRight (NatTrans.op (eqToHom e)) F.obj := by
-  rw [hφ, sheafPushforwardContinuousNatTrans_app_hom]
+  rw [hφ, Functor.sheafPushforwardContinuousNatTrans_app_hom]
   rfl
 
 /-- The comparison at a sheaf is the presheaf-level transport along `h`. -/
@@ -103,7 +105,7 @@ theorem sheafPushforwardContinuousIsoOfCompEq_hom_app_hom (F : Sheaf L A) :
     (((sheafPushforwardContinuousIsoOfCompEq u v h A J K L).hom.app F).hom :
         w.op ⋙ F.obj ⟶ u.op ⋙ v.op ⋙ F.obj) =
       Functor.whiskerRight (NatTrans.op (eqToHom h)) F.obj := by
-  have : (u ⋙ v).IsContinuous J L := isContinuous_comp u v J K L
+  have : (u ⋙ v).IsContinuous J L := Functor.isContinuous_comp u v J K L
   exact app_hom_eq_whiskerRight_eqToHom A J L h _ (Category.comp_id _) F
 
 /-- The inverse of the comparison at a sheaf is the presheaf-level transport along `h.symm`. -/
@@ -111,7 +113,7 @@ theorem sheafPushforwardContinuousIsoOfCompEq_inv_app_hom (F : Sheaf L A) :
     (((sheafPushforwardContinuousIsoOfCompEq u v h A J K L).inv.app F).hom :
         u.op ⋙ v.op ⋙ F.obj ⟶ w.op ⋙ F.obj) =
       Functor.whiskerRight (NatTrans.op (eqToHom h.symm)) F.obj := by
-  have : (u ⋙ v).IsContinuous J L := isContinuous_comp u v J K L
+  have : (u ⋙ v).IsContinuous J L := Functor.isContinuous_comp u v J K L
   exact app_hom_eq_whiskerRight_eqToHom A J L h.symm _ (Category.id_comp _) F
 
 /-- On a definitional composition the comparison is the identity. -/
@@ -133,8 +135,8 @@ theorem sheafPushforwardContinuousNatTrans_whiskerRight {u' : C ⥤ D} [u'.IsCon
     (τ : u ⟶ u') (v : D ⥤ E) [v.IsContinuous K L] [(u ⋙ v).IsContinuous J L]
     [(u' ⋙ v).IsContinuous J L] :
     Functor.whiskerLeft (v.sheafPushforwardContinuous A K L)
-        (sheafPushforwardContinuousNatTrans τ A J K) =
-      sheafPushforwardContinuousNatTrans (Functor.whiskerRight τ v) A J L := by
+        (Functor.sheafPushforwardContinuousNatTrans τ A J K) =
+      Functor.sheafPushforwardContinuousNatTrans (Functor.whiskerRight τ v) A J L := by
   ext F X
   rfl
 
@@ -152,8 +154,8 @@ theorem sheafPushforwardContinuousIsoOfCompEq_naturality {u' : C ⥤ D} {w' : C 
     (hσ : Functor.whiskerRight τ v = eqToHom h ≫ σ ≫ eqToHom h'.symm) :
     (sheafPushforwardContinuousIsoOfCompEq u' v h' A J K L).hom ≫
         Functor.whiskerLeft (v.sheafPushforwardContinuous A K L)
-          (sheafPushforwardContinuousNatTrans τ A J K) =
-      sheafPushforwardContinuousNatTrans σ A J L ≫
+          (Functor.sheafPushforwardContinuousNatTrans τ A J K) =
+      Functor.sheafPushforwardContinuousNatTrans σ A J L ≫
         (sheafPushforwardContinuousIsoOfCompEq u v h A J K L).hom := by
   subst h
   subst h'
@@ -167,3 +169,4 @@ theorem sheafPushforwardContinuousIsoOfCompEq_naturality {u' : C ⥤ D} {w' : C 
 end CategoryTheory.Functor
 
 end
+end Stacks

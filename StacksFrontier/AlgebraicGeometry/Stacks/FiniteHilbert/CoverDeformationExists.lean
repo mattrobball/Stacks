@@ -59,13 +59,15 @@ The proof is the source's, and the conormal sequence is read on an étale chart 
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Stack.FiniteHilbert
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **Stacks 06D8.** Let `i : U ⟶ U'` be a first-order thickening of objects of the big fppf
 site of `S` with `U` affine, let `X'` be an algebraic space over `U'` flat over `U'`, let
@@ -78,7 +80,7 @@ The source also assumes `U'` affine; that follows from `U` affine (Stacks 06AD) 
 used. -/
 @[stacks 06D8]
 theorem exists_coverDeformation (d : ℕ) {U U' : BigFppfOver B S hS} (i : U ⟶ U')
-    (hU : IsAffine ((BigFppfOver.toScheme B S hS).obj U))
+    (hU : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj U))
     (hi : Stacks.Thickenings.IsFirstOrderThickening ((BigFppfOver.toScheme B S hS).map i))
     (X' : (BigFppfOver B U'.left.obj U'.left.property)ᵒᵖ ⥤ Type u)
     (hX' : IsAlgebraicSpace B U'.left.obj U'.left.property X')
@@ -87,21 +89,21 @@ theorem exists_coverDeformation (d : ℕ) {U U' : BigFppfOver B S hS} (i : U ⟶
     {Z : BigFppfOver B S hS} (q : Z ⟶ U)
     (hq : Stacks.Morphisms.IsFiniteLocallyFreeOfRank ((BigFppfOver.toScheme B S hS).map q) d)
     (f : yoneda.obj (Over.mk q.left : BigFppfOver B U.left.obj U.left.property) ⟶
-      (OverShriek.relocalizeRestrict i.left).obj X')
+      (CategoryTheory.OverShriek.relocalizeRestrict i.left).obj X')
     (hunr : Space.IsUnramified B U.left.obj U.left.property f)
     (hlci : Space.IsLocalCompleteIntersection B U.left.obj U.left.property f) :
     ∃ (Z' : BigFppfOver B S hS) (q' : Z' ⟶ U') (g : Z ⟶ Z') (hg : IsPullback g q q' i),
       Stacks.Morphisms.IsFiniteLocallyFreeOfRank ((BigFppfOver.toScheme B S hS).map q') d ∧
         ∃ f' : yoneda.obj (Over.mk q'.left : BigFppfOver B U'.left.obj U'.left.property) ⟶ X',
-          OverShriek.restrictYonedaHom i.left (coverComparisonOfSquare hg.w) ≫
-              (OverShriek.relocalizeRestrict i.left).map f' = f := by
+          CategoryTheory.OverShriek.restrictYonedaHom i.left (coverComparisonOfSquare hg.w) ≫
+              (CategoryTheory.OverShriek.relocalizeRestrict i.left).map f' = f := by
   obtain ⟨W, j, y, hj, hjy, -, huniv⟩ :=
     exists_universalThickening_scheme_of_coverDeformationData i hX' q f hunr hU hi hq
   obtain ⟨ZV, WV, XV, V', a, b, jV, pV, iV, qV, fV, gV, ha, ha', hb, hsq, hpV, hX, hfV, hfVlci,
       hfVq, hUniv, hgV⟩ :=
     exists_etaleChart_of_coverDeformationData i hX' hflat q f hunr hlci j hj y hjy huniv
   have := hq
-  have : IsAffine ((BigFppfOver.toScheme B S hS).obj Z) :=
+  have : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj Z) :=
     AlgebraicGeometry.Space.isAffine_of_isFiniteLocallyFree ((BigFppfOver.toScheme B S hS).map q)
       (Stacks.Morphisms.IsFiniteLocallyFreeOfRank.isFiniteLocallyFree _ d) hU
   have hjg : (BigFppfOver.toScheme B U'.left.obj U'.left.property).map j ≫ B.inclusion.map W.hom =
@@ -123,3 +125,4 @@ theorem hasCoverDeformations (d : ℕ) : HasCoverDeformations B S hS d :=
     exists_coverDeformation B S hS d i hU hi X' hX' hflat q hq f hunr hlci
 
 end AlgebraicGeometry.Stack.FiniteHilbert
+end Stacks

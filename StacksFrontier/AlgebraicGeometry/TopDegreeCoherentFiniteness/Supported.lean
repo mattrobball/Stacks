@@ -13,29 +13,31 @@ closed subscheme `i : W ⟶ X` contained in `T`, then `Hⁿ(X, 𝒬)` is finite-
 coherent `𝒬` supported in `T`.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite TopologicalSpace
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite _root_.TopologicalSpace
 
 universe u
 
 namespace AlgebraicGeometry.TopDegree
+open scoped _root_.AlgebraicGeometry
 
-variable (k : Type u) [Field k] {X : Scheme.{u}} (f : X ⟶ Spec (.of k))
+variable (k : Type u) [Field k] {X : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ AlgebraicGeometry.Spec (.of k))
 
 /-- **Supported dévissage.** -/
-theorem finiteDimensional_of_supp_subset [LocallyOfFiniteType f] [QuasiCompact f] (n : ℕ)
+theorem finiteDimensional_of_supp_subset [AlgebraicGeometry.LocallyOfFiniteType f] [AlgebraicGeometry.QuasiCompact f] (n : ℕ)
     (T : Set X) (hTc : IsClosed T)
-    (hW : ∀ {W : Scheme.{u}} (i : W ⟶ X) [IsClosedImmersion i] [IsIntegral W]
+    (hW : ∀ {W : AlgebraicGeometry.Scheme.{u}} (i : W ⟶ X) [AlgebraicGeometry.IsClosedImmersion i] [AlgebraicGeometry.IsIntegral W]
       (I : (SheafOfModules.unit W.ringCatSheaf).Submodule),
-      I.toSheafOfModules.IsCoherent → ¬ IsZero I.toSheafOfModules → Set.range i.base ⊆ T →
+      (Root.SheafOfModules.IsCoherent I.toSheafOfModules) → ¬ IsZero I.toSheafOfModules → Set.range i.base ⊆ T →
         FiniteDimensional k (cohomologyOverField k (i ≫ f) I.toSheafOfModules n))
-    (Q : X.Modules) (hQ : _root_.SheafOfModules.IsCoherent Q)
+    (Q : X.Modules) (hQ : Root.SheafOfModules.IsCoherent Q)
     (hsupp : SheafOfModules.supp Q ⊆ T) :
     FiniteDimensional k (cohomologyOverField k f Q n) := by
-  have : IsLocallyNoetherian X := LocallyOfFiniteType.isLocallyNoetherian f
-  have : CompactSpace X := QuasiCompact.compactSpace_of_compactSpace f
-  have : IsNoetherian X := (isNoetherian_iff X).2 ⟨inferInstance, inferInstance⟩
+  have : AlgebraicGeometry.IsLocallyNoetherian X := AlgebraicGeometry.LocallyOfFiniteType.isLocallyNoetherian f
+  have : CompactSpace X := AlgebraicGeometry.QuasiCompact.compactSpace_of_compactSpace f
+  have : AlgebraicGeometry.IsNoetherian X := (AlgebraicGeometry.isNoetherian_iff X).2 ⟨inferInstance, inferInstance⟩
   refine Stacks.AlgebraicGeometry.CoherentDevissage.property_of_isCoherent X
     (fun G ↦ SheafOfModules.supp G ⊆ T → FiniteDimensional k (cohomologyOverField k f G n))
     ?_ ?_ ?_ Q hQ hsupp
@@ -50,8 +52,8 @@ theorem finiteDimensional_of_supp_subset [LocallyOfFiniteType f] [QuasiCompact f
       (h₁ ((Stacks.Chow.supp_subset_of_mono S.f).trans h₂))
       (h₃ ((Stacks.Chow.supp_subset_of_epi S.g).trans h₂))
   · intro Z i _ _ I hI hsuppI
-    have : IsLocallyNoetherian Z := LocallyOfFiniteType.isLocallyNoetherian i
-    have hIcoh : I.toSheafOfModules.IsCoherent :=
+    have : AlgebraicGeometry.IsLocallyNoetherian Z := AlgebraicGeometry.LocallyOfFiniteType.isLocallyNoetherian i
+    have hIcoh : (Root.SheafOfModules.IsCoherent I.toSheafOfModules) :=
       @Stacks.AlgebraicGeometry.CoherentSubquotients.isCoherent_of_mono Z inferInstance
         (SheafOfModules.unit Z.ringCatSheaf) I.toSheafOfModules
         (Stacks.AlgebraicGeometry.CoherenceCriteria.structureSheaf_isCoherent Z) inferInstance
@@ -59,7 +61,7 @@ theorem finiteDimensional_of_supp_subset [LocallyOfFiniteType f] [QuasiCompact f
     by_cases hz : IsZero I.toSheafOfModules
     · exact finiteDimensional_of_isZero k
         (isZero_cohomologyOverField_of_isZero k f
-          ((Scheme.Modules.pushforward i).map_isZero hz) n)
+          ((AlgebraicGeometry.Scheme.Modules.pushforward i).map_isZero hz) n)
     · have hrange : Set.range i.base ⊆ T :=
         range_subset_of_supp_pushforward_ideal_subset i I hz T hTc hsuppI
       exact finiteDimensional_cohomologyOverField_pushforward_of_isClosedImmersion k i f
@@ -68,3 +70,4 @@ theorem finiteDimensional_of_supp_subset [LocallyOfFiniteType f] [QuasiCompact f
 end AlgebraicGeometry.TopDegree
 
 end
+end Stacks

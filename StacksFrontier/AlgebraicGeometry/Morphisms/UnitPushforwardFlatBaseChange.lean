@@ -22,28 +22,30 @@ with `g : Y' ⟶ Y` flat and `c` quasi-compact and quasi-separated, `𝒪_{Y'} =
 
 @[expose] public section
 
-open CategoryTheory Opposite
+namespace Stacks
+open _root_.CategoryTheory Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Scheme.Hom
+open scoped _root_.AlgebraicGeometry _root_.AlgebraicGeometry.Scheme _root_.AlgebraicGeometry.Scheme.Hom
 
-variable {X Y : Scheme.{u}} (c : X ⟶ Y)
+variable {X Y : AlgebraicGeometry.Scheme.{u}} (c : X ⟶ Y)
 
 /-- `𝒪_Y = c_*𝒪_X` follows from the invertibility of the unit of `c^* ⊣ c_*` at `𝒪_Y`: the unit
 followed by `c_*` of the isomorphism `c^*𝒪_Y ≅ 𝒪_X` is the comparison map. -/
 theorem isIso_unitToPushforwardObjUnit_of_isIso_unit_app_unit
-    (h : IsIso ((Scheme.Modules.pullbackPushforwardAdjunction c).unit.app
+    (h : IsIso ((AlgebraicGeometry.Scheme.Modules.pullbackPushforwardAdjunction c).unit.app
       (SheafOfModules.unit Y.ringCatSheaf))) :
     IsIso (SheafOfModules.unitToPushforwardObjUnit c.toRingCatSheafHom) := by
   let : (SheafOfModules.pushforward c.toRingCatSheafHom).IsRightAdjoint :=
-    (Scheme.Modules.pullbackPushforwardAdjunction c).isRightAdjoint
+    (AlgebraicGeometry.Scheme.Modules.pullbackPushforwardAdjunction c).isRightAdjoint
   have : (TopologicalSpace.Opens.map c.base).Final := Stacks.Topology.final_opensMap _
-  let q : (Scheme.Modules.pullback c).obj (SheafOfModules.unit Y.ringCatSheaf) ⟶
+  let q : (AlgebraicGeometry.Scheme.Modules.pullback c).obj (SheafOfModules.unit Y.ringCatSheaf) ⟶
       SheafOfModules.unit X.ringCatSheaf :=
     SheafOfModules.pullbackObjUnitToUnit c.toRingCatSheafHom
-  have heq : (Scheme.Modules.pullbackPushforwardAdjunction c).unit.app
-        (SheafOfModules.unit Y.ringCatSheaf) ≫ (Scheme.Modules.pushforward c).map q =
+  have heq : (AlgebraicGeometry.Scheme.Modules.pullbackPushforwardAdjunction c).unit.app
+        (SheafOfModules.unit Y.ringCatSheaf) ≫ (AlgebraicGeometry.Scheme.Modules.pushforward c).map q =
       SheafOfModules.unitToPushforwardObjUnit c.toRingCatSheafHom :=
     (Adjunction.homEquiv_unit _ _ _ _).symm.trans
       (SheafOfModules.pullbackPushforwardAdjunction_homEquiv_pullbackObjUnitToUnit _)
@@ -53,15 +55,15 @@ theorem isIso_unitToPushforwardObjUnit_of_isIso_unit_app_unit
 
 /-- **`𝒪_Y = c_*𝒪_X` survives a flat base change**: for a cartesian square with `g` flat and `c`
 quasi-compact and quasi-separated, `𝒪_{Y'} = c'_*𝒪_{X'}` ([Stacks, Tag 02KH] in degree zero). -/
-theorem isIso_unitToPushforwardObjUnit_of_isPullback {X' Y' : Scheme.{u}} {g : Y' ⟶ Y}
-    {g' : X' ⟶ X} {c' : X' ⟶ Y'} (H : IsPullback g' c' c g) [Flat g] [QuasiCompact c]
-    [QuasiSeparated c] (hO : IsIso (SheafOfModules.unitToPushforwardObjUnit c.toRingCatSheafHom)) :
+theorem isIso_unitToPushforwardObjUnit_of_isPullback {X' Y' : AlgebraicGeometry.Scheme.{u}} {g : Y' ⟶ Y}
+    {g' : X' ⟶ X} {c' : X' ⟶ Y'} (H : IsPullback g' c' c g) [AlgebraicGeometry.Flat g] [AlgebraicGeometry.QuasiCompact c]
+    [AlgebraicGeometry.QuasiSeparated c] (hO : IsIso (SheafOfModules.unitToPushforwardObjUnit c.toRingCatSheafHom)) :
     IsIso (SheafOfModules.unitToPushforwardObjUnit c'.toRingCatSheafHom) := by
   have hO' : IsIso (C := Y.Modules)
       (SheafOfModules.unitToPushforwardObjUnit c.toRingCatSheafHom) := hO
   have hc : IsIso c.toLRSHom.toHom.c := by
     have : ∀ U, IsIso (c.toLRSHom.toHom.c.app U) := fun U => by
-      let e := ((Scheme.Modules.toPresheaf Y).mapIso (@asIso _ _ _ _ _ hO')).app U
+      let e := ((AlgebraicGeometry.Scheme.Modules.toPresheaf Y).mapIso (@asIso _ _ _ _ _ hO')).app U
       exact (ConcreteCategory.isIso_iff_bijective (c.app U.unop)).mpr
         (ConcreteCategory.bijective_of_isIso e.hom)
     exact NatIso.isIso_of_isIso_app _
@@ -70,3 +72,4 @@ theorem isIso_unitToPushforwardObjUnit_of_isPullback {X' Y' : Scheme.{u}} {g : Y
       (VectorBundleCodimensionOne.isIso_unit_app_unit_of_isIso_c c hc))
 
 end AlgebraicGeometry.Scheme.Hom
+end Stacks

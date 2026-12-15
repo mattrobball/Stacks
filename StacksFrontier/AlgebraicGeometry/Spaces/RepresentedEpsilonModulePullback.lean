@@ -61,16 +61,18 @@ category structure is involved.  For the same reason the sheafification instance
 * [Stacks Project, Tag 03D7](https://stacks.math.columbia.edu/tag/03D7)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 open Stacks.Sheaves.ToposPullback
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S) (U : BigFppfOver B S hS)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S) (U : BigFppfOver B S hS)
 
 /-- **`ε : (X_étale, 𝒪_X) ⟶ (X_{0,Zar}, 𝒪_{X₀})` presented by a continuous functor of sites.**
 The functor is `AlgebraicGeometry.Space.representedEpsilonFunctor`, reading a Zariski open of
@@ -80,11 +82,11 @@ identification, which is the identity on sections, of the abstract direct image 
 commutative rings with restriction along the functor. -/
 def representedToZariskiRingedToposSiteHom :
     RingedToposSiteHom (smallEtaleRingedTopos B S hS (representedAlgebraicSpace B S hS U))
-      ((BigFppfOver.toScheme B S hS).obj U).zariskiRingedTopos where
+      (AlgebraicGeometry.Scheme.zariskiRingedTopos ((BigFppfOver.toScheme B S hS).obj U)) where
   u := representedEpsilonFunctor B S hS U
   isContinuous := isContinuous_representedEpsilonFunctor B S hS U
   fSharp := (representedToSchemeZariskiRingedToposHom B S hS U).fSharp ≫
-    (@restrictionCommRingIso _ _ _ _ ((BigFppfOver.toScheme B S hS).obj U).zariskiRingedTopos.J
+    (@restrictionCommRingIso _ _ _ _ (AlgebraicGeometry.Scheme.zariskiRingedTopos ((BigFppfOver.toScheme B S hS).obj U)).J
       (smallEtaleRingedTopos B S hS (representedAlgebraicSpace B S hS U)).J _
       (representedEpsilonFunctor B S hS U) (isContinuous_representedEpsilonFunctor B S hS U)
       (smallEtaleRingedTopos B S hS (representedAlgebraicSpace B S hS U)).O).hom
@@ -94,7 +96,7 @@ of `X = h_U`. -/
 theorem hasSheafify_representedSmallEtale_addCommGrpCat :
     HasSheafify (smallEtaleRingedTopos B S hS (representedAlgebraicSpace B S hS U)).J
       AddCommGrpCat.{u + 1} :=
-  GrothendieckTopology.hasSheafify_addCommGrpCat.{u + 1, u, u + 1} _
+  CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat.{u + 1, u, u + 1} _
 
 attribute [local instance] AlgebraicGeometry.Space.hasSheafify_representedSmallEtale_addCommGrpCat
 
@@ -114,7 +116,7 @@ pullback of Stacks 03D6 (2), the left adjoint of `ε_*`, which by Mathlib's cons
 sheafification of `𝒪_X ⊗_{ε⁻¹𝒪_{X₀}} ε⁻¹(-)`. -/
 def representedEpsilonModulePullback :
     SheafOfModules.{u + 1} (Stacks.SheafOfModules.Tensor.ringSheaf
-        ((BigFppfOver.toScheme B S hS).obj U).zariskiRingedTopos.O) ⥤
+        (AlgebraicGeometry.Scheme.zariskiRingedTopos ((BigFppfOver.toScheme B S hS).obj U)).O) ⥤
       SheafOfModules.{u + 1} (Stacks.SheafOfModules.Tensor.ringSheaf
         (smallEtaleRingedTopos B S hS (representedAlgebraicSpace B S hS U)).O) :=
   @SheafOfModules.pullback.{u + 1} _ _ _ _ _ _ _ _ _
@@ -127,7 +129,7 @@ def representedEpsilonModulePushforward :
     SheafOfModules.{u + 1} (Stacks.SheafOfModules.Tensor.ringSheaf
         (smallEtaleRingedTopos B S hS (representedAlgebraicSpace B S hS U)).O) ⥤
       SheafOfModules.{u + 1} (Stacks.SheafOfModules.Tensor.ringSheaf
-        ((BigFppfOver.toScheme B S hS).obj U).zariskiRingedTopos.O) :=
+        (AlgebraicGeometry.Scheme.zariskiRingedTopos ((BigFppfOver.toScheme B S hS).obj U)).O) :=
   @SheafOfModules.pushforward.{u + 1} _ _ _ _ _ _ _ _ _
     (representedToZariskiRingedToposSiteHom B S hS U).isContinuous
     (representedToZariskiRingedToposSiteHom B S hS U).fSharpRing
@@ -152,3 +154,4 @@ instance representedEpsilonModulePullback_additive :
 end AlgebraicGeometry.Space
 
 end
+end Stacks

@@ -43,6 +43,7 @@ produced at all.
 
 @[expose] public section
 
+namespace Stacks
 namespace DGCategory
 
 open CategoryTheory
@@ -178,3 +179,4 @@ theorem rightModuleShift_onK_add (n m : ℤ) :
   exact RightModule.shiftMap_add_comm f.val n m
 
 end DGCategory
+end Stacks

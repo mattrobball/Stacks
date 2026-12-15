@@ -55,15 +55,17 @@ is discharged from
 * [Stacks Project, Tag 0DQ0](https://stacks.math.columbia.edu/tag/0DQ0)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 universe u w
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
   (hc : ModulePushforwardCoherence B S hS) (s : PicardSituation B S hS)
 
 /-- **The relatively ample locus of the Picard stack is open**, with **Stacks 0D3D** discharged.
@@ -117,3 +119,4 @@ theorem exists_openSubstack_picardAmple_isSmooth
 end AlgebraicGeometry.Space
 
 end
+end Stacks

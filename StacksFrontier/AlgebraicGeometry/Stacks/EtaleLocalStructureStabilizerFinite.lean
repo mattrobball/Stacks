@@ -51,14 +51,14 @@ universe u w
 
 /-! ### Arrows of the slice presheaf of arrows over a presented point -/
 
-open AlgebraicGeometry AlgebraicGeometry.Space AlgebraicGeometry.Stack
+open AlgebraicGeometry _root_.Stacks.AlgebraicGeometry.Space _root_.Stacks.AlgebraicGeometry.Stack
 
 namespace Stacks.Groupoids.GroupoidScheme
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} (hS : B.Contains S) (G : GroupoidScheme S)
+variable {B : AlgebraicGeometry.BigFppfSite.{u}} {S : Scheme.{u}} (hS : B.Contains S) (G : GroupoidScheme S)
   (hU : B.Contains G.objects.left) (hR : B.Contains G.arrows.left)
-  (hP : B.Contains (pullback G.source G.target).left)
-  {T : BigFppfOver B S hS} (a : (G.realization B hS hU hR hP).objects.obj.obj (op T))
+  (hP : B.Contains (Limits.pullback G.source G.target).left)
+  {T : AlgebraicGeometry.BigFppfOver B S hS} (a : (G.realization B hS hU hR hP).objects.obj.obj (op T))
 
 /-- The arrow of a section of the slice presheaf `arrowFiberOver` of arrows from `a` to `a`. -/
 noncomputable def arrowFiberOverArrow {W : Over T}
@@ -139,7 +139,7 @@ stabilizer of `G` lie over `u`. -/
 theorem finite_stabilizer_of_iso_arrowFiberOver (u : G.objects.left)
     (τ : ((siteToOver B hS).obj T).left)
     (ha : ∀ τ, (yonedaSchemePointEquiv B hS hU (op T) a).left τ = u)
-    (V' : BigFppfOver B T.left.obj T.left.property) [Finite V'.left.obj]
+    (V' : AlgebraicGeometry.BigFppfOver B T.left.obj T.left.property) [Finite V'.left.obj]
     (e : yoneda.obj V' ≅
       (Over.iteratedSliceBackward T).op ⋙ arrowFiberOver (G.realization B hS hU hR hP) T a a) :
     Set.Finite {y : (AlgebraicGeometry.stabilizer G).left |
@@ -149,15 +149,15 @@ theorem finite_stabilizer_of_iso_arrowFiberOver (u : G.objects.left)
   let π := pullback.snd (AlgebraicGeometry.sourceTarget G) (AlgebraicGeometry.diagonal G)
   let ρ := pullback.fst (AlgebraicGeometry.sourceTarget G) (AlgebraicGeometry.diagonal G)
   have hSt : B.Contains (AlgebraicGeometry.stabilizerOverBase G).left :=
-    BigFppfSite.contains_pullback_left B _ _ hR hU
-  have hPb : B.Contains (pullback π â).left :=
-    BigFppfSite.contains_pullback_left B π â hSt T.left.property
+    AlgebraicGeometry.BigFppfSite.contains_pullback_left B _ _ hR hU
+  have hPb : B.Contains (Limits.pullback π â).left :=
+    AlgebraicGeometry.BigFppfSite.contains_pullback_left B π â hSt T.left.property
   -- the test object `X = G ×_U T` over `T`
-  let X : BigFppfOver B T.left.obj T.left.property :=
+  let X : AlgebraicGeometry.BigFppfOver B T.left.obj T.left.property :=
     Over.mk (⟨(pullback.snd π â).left⟩ : B.obj hPb ⟶ B.obj T.left.property)
   let Xs := (Over.iteratedSliceBackward T).obj X
-  let ι : (siteToOver B hS).obj Xs.left ⟶ pullback π â :=
-    Over.homMk (𝟙 (pullback π â).left)
+  let ι : (siteToOver B hS).obj Xs.left ⟶ Limits.pullback π â :=
+    Over.homMk (𝟙 (Limits.pullback π â).left)
       ((Category.id_comp _).trans (Over.w (pullback.snd π â)).symm)
   have hι : ι ≫ pullback.snd π â = (siteToOver B hS).map Xs.hom :=
     Over.OverMorphism.ext (Category.id_comp _)
@@ -226,15 +226,15 @@ end Stacks.Groupoids.GroupoidScheme
 
 namespace AlgebraicGeometry.Stack
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S} {A : AlgebraicSpaces B S hS}
-  (G : GroupoidInAlgebraicSpaces B S hS A)
+variable {B : Stacks.AlgebraicGeometry.BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S} {A : Stacks.AlgebraicGeometry.AlgebraicSpaces B S hS}
+  (G : Stacks.AlgebraicGeometry.GroupoidInAlgebraicSpaces B S hS A)
 
 /-- **The automorphism space of a presented object of the small model of `[U/R]`** is the slice
 presheaf of arrows of `R` from the presenting point to itself (Stacks 044V), read on the site of
 the base of the object. The small model has the same objects as `[U/R]`, and the comparison
 `[U/R]_{small} ⟶ [U/R]` is fully faithful, so the two isomorphism presheaves agree after a universe
 lift, which is then cancelled. -/
-theorem nonempty_isomSpace_smallQuotientStackCFG_iso (T : BigFppfOver B S hS)
+theorem _root_.Stacks.AlgebraicGeometry.Stack.nonempty_isomSpace_smallQuotientStackCFG_iso (T : Stacks.AlgebraicGeometry.BigFppfOver B S hS)
     (a : G.objects.obj.obj (op T)) (x : (smallQuotientStackCFG G).val.p.Fiber T)
     (hx : x.val = (pointwiseToQuotientStack G).obj ⟨T, a⟩) :
     Nonempty (isomSpace B S hS (smallQuotientStackCFG G) T x x ≅
@@ -244,20 +244,20 @@ theorem nonempty_isomSpace_smallQuotientStackCFG_iso (T : BigFppfOver B S hS)
   have hQ := isFiberedInGroupoids_quotientStack G
   let : (quotientStack G).p.IsFibered := hQ.isFibered
   let F := (smallQuotientStackEquivalence G).functor
-  have hF : (smallQuotientStackCFG G).val.p.IsFibredOneMorphism (quotientStack G).p
+  have hF : (Stacks.CategoryTheory.Functor.IsFibredOneMorphism (smallQuotientStackCFG G).val.p (quotientStack G).p)
       F.toFunctor :=
     { comp_eq := F.w
       map_isStronglyCartesian := by
         intro A A' g a b k hk
         have : (quotientStack G).p.IsHomLift g (F.toFunctor.map k) :=
-          Functor.isHomLift_map_of_comp_eq F.w g k
+          Stacks.CategoryTheory.Functor.isHomLift_map_of_comp_eq F.w g k
         exact hQ.isStronglyCartesian_homLift g _ }
   have : F.toFunctor.Full := inferInstance
   have : F.toFunctor.Faithful := inferInstance
   let e₁ := liftedIsomPresheafIso.{_, _, _, _, _, u + 1} hF
     (smallQuotientStackCFG G).isFiberedInGroupoids hQ x x
-  let e₂ := isomPresheafPullbackIso G T a a ((Functor.fiberFunctorOfCompEq hF.comp_eq T).obj x)
-    ((Functor.fiberFunctorOfCompEq hF.comp_eq T).obj x) hx hx
+  let e₂ := isomPresheafPullbackIso G T a a ((Stacks.CategoryTheory.Functor.fiberFunctorOfCompEq hF.comp_eq T).obj x)
+    ((Stacks.CategoryTheory.Functor.fiberFunctorOfCompEq hF.comp_eq T).obj x) hx hx
   let e₃ := ((fullyFaithfulULiftFunctor.{u + 1, u}).whiskeringRight _).preimageIso (e₁ ≪≫ e₂.symm)
   exact ⟨Functor.isoWhiskerLeft (Over.iteratedSliceBackward T).op e₃⟩
 
@@ -267,19 +267,19 @@ end AlgebraicGeometry.Stack
 
 namespace AlgebraicGeometry.Stack.EtaleLocalStructure
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : Stacks.AlgebraicGeometry.BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
 
 /-- **A finite algebraic space over a finite affine base is represented by a scheme with finitely
 many points.** Read at the identity of the base, the finiteness of
 `AlgebraicGeometry.Stack.EtaleLocalStructure.IsFiniteOverBase` represents the algebraic space by
 an object of the site finite over the base. -/
-theorem exists_iso_yoneda_of_isFiniteOverBase (U : BigFppfOver B S hS) [IsAffine U.left.obj]
-    [Finite U.left.obj] (G : (BigFppfOver B U.left.obj U.left.property)ᵒᵖ ⥤ Type u)
-    (hG : IsFiniteOverBase B S hS U G) :
-    ∃ V : BigFppfOver B U.left.obj U.left.property, Finite V.left.obj ∧ Nonempty (yoneda.obj V
+theorem _root_.Stacks.AlgebraicGeometry.Stack.EtaleLocalStructure.exists_iso_yoneda_of_isFiniteOverBase (U : Stacks.AlgebraicGeometry.BigFppfOver B S hS) [IsAffine U.left.obj]
+    [Finite U.left.obj] (G : (Stacks.AlgebraicGeometry.BigFppfOver B U.left.obj U.left.property)ᵒᵖ ⥤ Type u)
+    (hG : EtaleLocalStructure.IsFiniteOverBase B S hS U G) :
+    ∃ V : Stacks.AlgebraicGeometry.BigFppfOver B U.left.obj U.left.property, Finite V.left.obj ∧ Nonempty (yoneda.obj V
         ≅ G) := by
-  let U' : BigFppfOver B U.left.obj U.left.property := Over.mk (𝟙 _)
-  have hU' : IsAffine ((BigFppfOver.toScheme B U.left.obj U.left.property).obj U') :=
+  let U' : Stacks.AlgebraicGeometry.BigFppfOver B U.left.obj U.left.property := Over.mk (𝟙 _)
+  have hU' : IsAffine ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B U.left.obj U.left.property).obj U') :=
     inferInstanceAs (IsAffine U.left.obj)
   let ξ : yoneda.obj U' ⟶ siteTerminalSpace B S hS U := yoneda.map (terminal.from U')
   have : IsIso ξ := by
@@ -288,7 +288,7 @@ theorem exists_iso_yoneda_of_isFiniteOverBase (U : BigFppfOver B S hS) [IsAffine
     infer_instance
   obtain ⟨V', q, i, -, -, hpb⟩ := hG U' hU' ξ
   have : IsIso i := hpb.isIso_fst_of_isIso
-  exact ⟨V', finite_of_isFiniteOverBase_of_iso B S hS U G V' (asIso i).symm hG, ⟨asIso i⟩⟩
+  exact ⟨V', EtaleLocalStructure.finite_of_isFiniteOverBase_of_iso B S hS U G V' (asIso i).symm hG, ⟨asIso i⟩⟩
 
 variable {𝒳 : AlgebraicStacks.{u, w} B S hS}
 
@@ -297,22 +297,22 @@ For a quotient chart `[U/R] ⟶ 𝒳` and a point `z ∈ |U|` at whose image `x 
 group of `𝒳` is finite (Remark 0DTU), only finitely many points of the stabilizer of the groupoid
 `(U, R, s, t, c)` lie over the point of `U` underlying `z`. This is the step "our assumption on
 `G_x` implies that `G_u` is finite over `u`" of the proof of Stacks 0DU4. -/
-theorem ChartGroupoid.finite_stabilizer (K : ChartGroupoid B S hS 𝒳)
-    (z : Space.points B S hS (yoneda.obj K.U))
-    (hAut : AutomorphismGroupHasProperty B S hS (IsFiniteOverBase B S hS)
+theorem _root_.Stacks.AlgebraicGeometry.Stack.EtaleLocalStructure.ChartGroupoid.finite_stabilizer (K : EtaleLocalStructure.ChartGroupoid B S hS 𝒳)
+    (z : Stacks.AlgebraicGeometry.Space.points B S hS (yoneda.obj K.U))
+    (hAut : AutomorphismGroupHasProperty B S hS (EtaleLocalStructure.IsFiniteOverBase B S hS)
       (AlgebraicStacks.pointsMap B S hS K.map (K.point z))) :
-    Set.Finite {y : (AlgebraicGeometry.stabilizer K.groupoid).left |
-      (AlgebraicGeometry.stabilizer K.groupoid).hom y = Space.pointsToScheme B S hS K.U z} := by
+    Set.Finite {y : (Stacks.AlgebraicGeometry.stabilizer K.groupoid).left |
+      (Stacks.AlgebraicGeometry.stabilizer K.groupoid).hom y = pointsToScheme B S hS K.U z} := by
   let q := Quot.out z
   let p₀ := spaceFieldValuedPoint B S hS (yoneda.obj K.U) q
   let p₁ := fieldValuedPointMap B S hS _ (smallQuotientStackProjection K.realization).hom p₀
   let p := fieldValuedPointMap B S hS _ K.map.hom.hom p₁
-  have hfin : IsFiniteOverBase B S hS p.base (pointAutomorphismSpace B S hS 𝒳.val p) :=
+  have hfin : EtaleLocalStructure.IsFiniteOverBase B S hS p.base (pointAutomorphismSpace B S hS 𝒳.val p) :=
     hAut p rfl
   let T := q.siteObject
   have : IsAffine T.left.obj := inferInstanceAs (IsAffine (Spec (.of q.carrier)))
   have : Finite T.left.obj := inferInstanceAs (Finite (PrimeSpectrum q.carrier))
-  obtain ⟨V', hV', ⟨i⟩⟩ := exists_iso_yoneda_of_isFiniteOverBase T _ hfin
+  obtain ⟨V', hV', ⟨i⟩⟩ := EtaleLocalStructure.exists_iso_yoneda_of_isFiniteOverBase T _ hfin
   let : 𝒳.val.val.p.IsFibered := 𝒳.val.isFiberedInGroupoids.isFibered
   let : K.quotient.val.val.p.IsFibered := K.quotient.val.isFiberedInGroupoids.isFibered
   have := K.full
@@ -320,13 +320,13 @@ theorem ChartGroupoid.finite_stabilizer (K : ChartGroupoid B S hS 𝒳)
   let x : K.quotient.val.val.p.Fiber T := Functor.Fiber.mk p₁.over
   obtain ⟨e₁⟩ := nonempty_isomSpace_iso_of_fullyFaithful B S hS K.map T x
   obtain ⟨e₂⟩ := nonempty_isomSpace_smallQuotientStackCFG_iso K.realization T q.value x rfl
-  have hz : Space.pointsToScheme B S hS K.U z =
-      (BigFppfOver.toScheme B S hS).map q.value (IsLocalRing.closedPoint q.carrier) :=
-    (congrArg (Space.pointsToScheme B S hS K.U) (Quot.out_eq z)).symm
-  have ha : ∀ τ, (Space.yonedaSchemePointEquiv B hS K.contains_objects (op T) q.value).left τ =
-      Space.pointsToScheme B S hS K.U z := by
+  have hz : pointsToScheme B S hS K.U z =
+      (Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).map q.value (IsLocalRing.closedPoint q.carrier) :=
+    (congrArg (pointsToScheme B S hS K.U) (Quot.out_eq z)).symm
+  have ha : ∀ τ, (yonedaSchemePointEquiv B hS K.contains_objects (op T) q.value).left τ =
+      pointsToScheme B S hS K.U z := by
     intro τ
-    have : Subsingleton ((Space.siteToOver B hS).obj T).left :=
+    have : Subsingleton ((siteToOver B hS).obj T).left :=
       inferInstanceAs (Subsingleton (Spec (CommRingCat.of q.carrier)))
     rw [hz, Subsingleton.elim τ (IsLocalRing.closedPoint q.carrier)]
     rfl

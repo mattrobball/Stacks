@@ -22,24 +22,26 @@ and indeed directed, colimit of quasi-coherent algebras of finite presentation (
   set, given `h07SU`.
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
-    (hZ : B.Contains (⊤_ Scheme.{u}))
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
+    (hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u}))
 
 /-- **A quasi-coherent algebra on a qcqs algebraic space is a filtered colimit of quasi-coherent
 algebras of finite presentation**, over absolute Noetherian approximation (`h07SU`). -/
 theorem exists_isColimit_isFinitePresentation_quasicoherentAlgebra_of_noetherianApproximation
-    (h07SU : ∀ Z : (BigFppfOver B (⊤_ Scheme.{u}) hZ)ᵒᵖ ⥤ Type u,
-      IsAlgebraicSpace B (⊤_ Scheme.{u}) hZ Z → IsQuasiCompactSpace B (⊤_ Scheme.{u}) hZ Z →
-        IsAbsolutelyQuasiSeparated B (⊤_ Scheme.{u}) hZ hZ Z →
-          HasNoetherianApproximation B (⊤_ Scheme.{u}) hZ hZ Z)
+    (h07SU : ∀ Z : (BigFppfOver B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ)ᵒᵖ ⥤ Type u,
+      IsAlgebraicSpace B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ Z → IsQuasiCompactSpace B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ Z →
+        IsAbsolutelyQuasiSeparated B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ hZ Z →
+          HasNoetherianApproximation B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ hZ Z)
     {X : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (hX : IsAlgebraicSpace B S hS X)
     (hqc : IsQuasiCompactSpace B S hS X) (hqs : IsAbsolutelyQuasiSeparated B S hS hZ X)
     (𝒜 : AlgebraSheaf.{u, u} B S hS X hX) (h𝒜 : 𝒜.IsQuasicoherent) :
@@ -63,10 +65,10 @@ quasi-coherent `𝒪_Y`-algebra. Granted absolute Noetherian approximation over 
 `𝒪_Y`-algebras of finite presentation indexed by a directed set. -/
 theorem
     exists_directed_isColimit_isFinitePresentation_quasicoherentAlgebra_of_noetherianApproximation
-    (h07SU : ∀ Z : (BigFppfOver B (⊤_ Scheme.{u}) hZ)ᵒᵖ ⥤ Type u,
-      IsAlgebraicSpace B (⊤_ Scheme.{u}) hZ Z → IsQuasiCompactSpace B (⊤_ Scheme.{u}) hZ Z →
-        IsAbsolutelyQuasiSeparated B (⊤_ Scheme.{u}) hZ hZ Z →
-          HasNoetherianApproximation B (⊤_ Scheme.{u}) hZ hZ Z)
+    (h07SU : ∀ Z : (BigFppfOver B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ)ᵒᵖ ⥤ Type u,
+      IsAlgebraicSpace B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ Z → IsQuasiCompactSpace B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ Z →
+        IsAbsolutelyQuasiSeparated B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ hZ Z →
+          HasNoetherianApproximation B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ hZ Z)
     (Y : AlgebraicSpaces B S hS) (𝒜 : QuasicoherentAlgebra B S hS Y)
     (hqc : IsQuasiCompactSpace B S hS Y.obj) (hqs : IsAbsolutelyQuasiSeparated B S hS hZ Y.obj) :
     ∃ (I : Type u) (_ : Preorder I) (_ : Nonempty I) (_ : IsDirected I (· ≤ ·))
@@ -91,3 +93,4 @@ theorem
 end AlgebraicGeometry.Space
 
 end
+end Stacks

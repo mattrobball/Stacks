@@ -96,7 +96,7 @@ The divisibility of `n` by `d` cannot be dropped: for `A = k[f]` with `f` of deg
 `M = A(1)` the sheaf `M̃` on the one-point space `Proj A` is zero while `M_n ≠ 0` for every odd
 `n ≥ -1`. -/
 theorem forall_eq_zero_of_isZero_of_lcm_dvd [IsNoetherianRing S] [Module.Finite S M]
-    (hzero : Limits.IsZero (associatedModuleSheaf 𝒜 𝒨))
+    (hzero : Limits.IsZero (ProjectiveSpectrum.Proj.associatedModuleSheaf 𝒜 𝒨))
     {r : ℕ} (f : Fin r → S) (deg : Fin r → ℕ) (hdeg : ∀ i, 0 < deg i)
     (hfdeg : ∀ i, f i ∈ 𝒜 (deg i))
     (hgen : Algebra.adjoin (Stacks.Veronese.gradeZero 𝒜) (Set.range f) = ⊤)
@@ -168,7 +168,7 @@ degrees of a finite set of homogeneous generators of the ring over its degree-ze
 The divisibility cannot be dropped: for `A = k[f]` with `f` of degree `2` and `M = A(1)` the
 sheaf `M̃` on the one-point space `Proj A` is zero while `M_n ≠ 0` for every odd `n ≥ -1`. -/
 theorem exists_forall_eq_zero_of_isZero [IsNoetherianRing S] [Module.Finite S M]
-    (hzero : Limits.IsZero (associatedModuleSheaf 𝒜 𝒨)) :
+    (hzero : Limits.IsZero (ProjectiveSpectrum.Proj.associatedModuleSheaf 𝒜 𝒨)) :
     ∃ d : ℕ, 0 < d ∧ ∃ n₀ : ℤ,
       ∀ n : ℤ, n₀ ≤ n → (d : ℤ) ∣ n → ∀ x ∈ 𝒨 n, x = (0 : M) := by
   have hft : Algebra.FiniteType (𝒜 0) S :=
@@ -187,7 +187,7 @@ zero in all large multiples of some positive `d`**, the `GradeEventuallyZero` pr
 `Stacks.AlgebraicGeometry.ProjSerreCorrespondence.exists_pow_smul_eq_zero_of_gradeEventuallyZero`.
 -/
 theorem gradeEventuallyZero_of_isZero [IsNoetherianRing S] [Module.Finite S M]
-    (hzero : Limits.IsZero (associatedModuleSheaf 𝒜 𝒨)) :
+    (hzero : Limits.IsZero (ProjectiveSpectrum.Proj.associatedModuleSheaf 𝒜 𝒨)) :
     ∃ d : ℕ, 0 < d ∧ ∃ N : ℕ, ∀ n : ℕ, N ≤ n → ∀ x ∈ 𝒨 ((n : ℤ) * d), x = (0 : M) := by
   obtain ⟨d, hdpos, n₀, hn₀⟩ := exists_forall_eq_zero_of_isZero 𝒜 𝒨 hzero
   refine ⟨d, hdpos, n₀.toNat, fun n hn x hx => ?_⟩

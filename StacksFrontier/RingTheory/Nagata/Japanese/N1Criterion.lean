@@ -57,7 +57,8 @@ Then `R` is universally Japanese.
 
 @[expose] public section
 
-open AlgebraicGeometry
+namespace Stacks
+open _root_.AlgebraicGeometry
 open scoped nonZeroDivisors
 universe u v
 
@@ -66,8 +67,8 @@ universe u v
 suitable nonzero element of `A`. -/
 theorem exists_integral_smul (A : Type*) [CommRing A] [IsDomain A] (Fr : Type*) [Field Fr]
     [Algebra A Fr] [IsFractionRing A Fr] (LL : Type*) [Field LL] [Algebra Fr LL] [Algebra A LL]
-    [IsScalarTower A Fr LL] (x : LL) (hx : IsIntegral Fr x) :
-    ∃ d : A, d ≠ 0 ∧ IsIntegral A (algebraMap A LL d * x) := by
+    [IsScalarTower A Fr LL] (x : LL) (hx : _root_.IsIntegral Fr x) :
+    ∃ d : A, d ≠ 0 ∧ _root_.IsIntegral A (algebraMap A LL d * x) := by
   obtain ⟨m, hm⟩ :=
     IsIntegral.exists_multiple_integral_of_isLocalization (nonZeroDivisors A) (Rₘ := Fr) x hx
   refine ⟨(m : A), nonZeroDivisors.coe_ne_zero m, ?_⟩
@@ -93,7 +94,7 @@ open Polynomial in
 below the leading one into `(g)`: the `i`-th coefficient of `Polynomial.scaleRoots P g` is
 `g ^ (P.natDegree - i) * P.coeff i`. -/
 private theorem exists_monic_dvd_coeff_aeval_eq_zero {S B : Type*} [CommRing S] [CommRing B]
-    [Algebra S B] (g : S) {y : B} (hy : IsIntegral S y) :
+    [Algebra S B] (g : S) {y : B} (hy : _root_.IsIntegral S y) :
     ∃ Q : S[X],
       Q.Monic ∧ (∀ i < Q.natDegree, g ∣ Q.coeff i) ∧ aeval (algebraMap S B g * y) Q = 0 := by
   obtain ⟨P, hPm, hPe⟩ := hy
@@ -227,7 +228,7 @@ theorem isN2_of_isN1_of_clearedBasis {R : Type*} [CommRing R] {S : Type*} [CommR
     [Algebra R S] [Algebra.FiniteType R S] {K : Type*} [Field K] [Algebra S K] [IsFractionRing S K]
     {L : Type u} [Field L] [Algebra K L] [Algebra S L] [IsScalarTower S K L]
     (H : ∀ (T : Type u) [CommRing T] [IsDomain T] [Algebra R T] [Algebra.FiniteType R T], IsN1 T)
-    (s : Finset L) (hsint : ∀ x ∈ s, IsIntegral S x) (hspan : Submodule.span K (s : Set L) = ⊤) :
+    (s : Finset L) (hsint : ∀ x ∈ s, _root_.IsIntegral S x) (hspan : Submodule.span K (s : Set L) = ⊤) :
     Module.Finite S (integralClosure S L) := by
   classical
   set S' := Algebra.adjoin S (s : Set L) with hS'
@@ -271,3 +272,4 @@ theorem isUniversallyJapanese_of_finiteType_isN1 (R : Type u) [CommRing R]
       (fun x hx => by
         obtain ⟨Q, hQm, -, hQe⟩ := hs x hx; exact ⟨Q, hQm, hQe⟩)
       hspan
+end Stacks

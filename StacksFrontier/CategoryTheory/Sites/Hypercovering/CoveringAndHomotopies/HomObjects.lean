@@ -380,7 +380,7 @@ private lemma homFromSSetHomObjEquiv_eq_comp_id (A : SSet.{v'}) (L H : Simplicia
 the tensor product by `T`. -/
 noncomputable def copowerHomObjEquiv (X : D) (T A : SSet.{v'}) (L : SimplicialObject D)
     [∀ m, HasCoproduct (fun _ : T.obj m => ((SimplicialObject.const D).obj X).obj m)] :
-    Functor.HomObj (((SimplicialObject.const D).obj X).copower T) L A ≃
+    Functor.HomObj ((Functor.copower ((SimplicialObject.const D).obj X) T)) L A ≃
       Functor.HomObj ((SimplicialObject.const D).obj X) L (T ⊗ A) where
   toFun y :=
     { app := fun m ta ↦ Sigma.ι
@@ -394,7 +394,7 @@ noncomputable def copowerHomObjEquiv (X : D) (T A : SSet.{v'}) (L : SimplicialOb
               y.app m a) ≫ L.map f
         calc
           _ = Sigma.ι (fun _ : T.obj m => ((SimplicialObject.const D).obj X).obj m) t ≫
-              (((SimplicialObject.const D).obj X).copower T).map f ≫ y.app m' (A.map f a) := by
+              ((Functor.copower ((SimplicialObject.const D).obj X) T)).map f ≫ y.app m' (A.map f a) := by
                 simp
           _ = Sigma.ι (fun _ : T.obj m => ((SimplicialObject.const D).obj X).obj m) t ≫
                 y.app m a ≫ L.map f := by
@@ -405,7 +405,7 @@ noncomputable def copowerHomObjEquiv (X : D) (T A : SSet.{v'}) (L : SimplicialOb
     { app := fun m a ↦ Sigma.desc (fun t ↦ y.app m (t, a))
       naturality := by
         intro m m' f a
-        change (((SimplicialObject.const D).obj X).copower T).map f ≫
+        change ((Functor.copower ((SimplicialObject.const D).obj X) T)).map f ≫
             Sigma.desc (fun t ↦ y.app m' (t, A.map f a)) =
           Sigma.desc (fun t ↦ y.app m (t, a)) ≫ L.map f
         apply Sigma.hom_ext
@@ -413,7 +413,7 @@ noncomputable def copowerHomObjEquiv (X : D) (T A : SSet.{v'}) (L : SimplicialOb
         have hmap : (T ⊗ A).map f (t, a) = (T.map f t, A.map f a) := rfl
         calc
           Sigma.ι (fun _ : T.obj m => ((SimplicialObject.const D).obj X).obj m) t ≫
-              (((SimplicialObject.const D).obj X).copower T).map f ≫
+              ((Functor.copower ((SimplicialObject.const D).obj X) T)).map f ≫
               Sigma.desc (fun t ↦ y.app m' (t, A.map f a)) =
             ((SimplicialObject.const D).obj X).map f ≫
               Sigma.ι (fun _ : T.obj m' => ((SimplicialObject.const D).obj X).obj m')
@@ -443,7 +443,7 @@ noncomputable def copowerHomObjEquiv (X : D) (T A : SSet.{v'}) (L : SimplicialOb
 noncomputable def sSetMapCopowerEquiv (X : D) (T : SSet.{v'}) (K : SimplicialObject D)
     [∀ m, HasCoproduct (fun _ : T.obj m => ((SimplicialObject.const D).obj X).obj m)] :
     (T ⟶ K ⋙ coyoneda.obj (op X)) ≃
-      (((SimplicialObject.const D).obj X).copower T ⟶ K) where
+      ((Functor.copower ((SimplicialObject.const D).obj X) T) ⟶ K) where
   toFun y :=
     { app := fun m ↦ Sigma.desc (fun t ↦ y.app m t)
       naturality := by
@@ -452,7 +452,7 @@ noncomputable def sSetMapCopowerEquiv (X : D) (T : SSet.{v'}) (K : SimplicialObj
         intro t
         calc
           Sigma.ι (fun _ : T.obj m => ((SimplicialObject.const D).obj X).obj m) t ≫
-              (((SimplicialObject.const D).obj X).copower T).map f ≫
+              ((Functor.copower ((SimplicialObject.const D).obj X) T)).map f ≫
               Sigma.desc (fun t ↦ y.app m' t) = y.app m' (T.map f t) := by
             simp
           _ = y.app m t ≫ K.map f := by
@@ -486,7 +486,7 @@ noncomputable def homFromSSetPointsEquiv (A T : SSet.{v'}) (L H : SimplicialObje
   letI : ∀ m, HasCoproduct
       (fun _ : T.obj m => ((SimplicialObject.const D).obj X).obj m) := fun m ↦ by
     simpa using (inferInstance : HasCoproduct (fun _ : T.obj m => X))
-  let W := ((SimplicialObject.const D).obj X).copower T
+  let W := (Functor.copower ((SimplicialObject.const D).obj X) T)
   let e₆ : (T ⊗ A ⟶ L ⋙ coyoneda.obj (op X)) ≃ (A ⊗ T ⟶ L ⋙ coyoneda.obj (op X)) :=
     { toFun := fun f ↦ (β_ A T).hom ≫ f
       invFun := fun f ↦ (β_ A T).inv ≫ f
@@ -511,7 +511,7 @@ lemma homFromSSetPointsEquiv_app {A T : SSet.{v'}} (L H : SimplicialObject D)
     (g : T ⟶ H ⋙ coyoneda.obj (op X)) {k : SimplexCategoryᵒᵖ} (a : A.obj k) (t : T.obj k) :
     (homFromSSetPointsEquiv A T L H hH X g).app k (a, t) =
       Sigma.ι (fun _ : T.obj k => ((SimplicialObject.const D).obj X).obj k) t ≫
-        (Functor.functorHomEquiv (((SimplicialObject.const D).obj X).copower T) L A
+        (Functor.functorHomEquiv ((Functor.copower ((SimplicialObject.const D).obj X) T)) L A
           (hH.homEquiv (sSetMapCopowerEquiv X T H g))).app k a := by
   simp [homFromSSetPointsEquiv, sSetMapCopowerEquiv, homFromSSetHomObjEquiv,
     copowerHomObjEquiv, constHomObjEquiv]
@@ -521,7 +521,7 @@ lemma homFromSSetPointsEquiv_app {A T : SSet.{v'}} (L H : SimplicialObject D)
 lemma copowerHomObjEquiv_comp (X Y : D) (f : X ⟶ Y) (T A : SSet.{v'}) (L : SimplicialObject D)
     [∀ m, HasCoproduct (fun _ : T.obj m => ((SimplicialObject.const D).obj X).obj m)]
     [∀ m, HasCoproduct (fun _ : T.obj m => ((SimplicialObject.const D).obj Y).obj m)]
-    (y : Functor.HomObj (((SimplicialObject.const D).obj Y).copower T) L A) :
+    (y : Functor.HomObj ((Functor.copower ((SimplicialObject.const D).obj Y) T)) L A) :
     copowerHomObjEquiv X T A L
         ((Functor.HomObj.ofNatTrans
           (Functor.copowerMap ((SimplicialObject.const D).map f) (𝟙 T))).comp y) =

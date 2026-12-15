@@ -84,9 +84,10 @@ the same presieve, which is what
 * [Stacks Project, Tag 04CY](https://stacks.math.columbia.edu/tag/04CY)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
@@ -97,15 +98,16 @@ add_to_stacks 04CY "preservation by the big affine fppf functor to schemes"
   AlgebraicGeometry.preservesPullbacks_bigAffineFppfToScheme
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- A jointly surjective family of étale morphisms into an object of the big fppf site over
 `S` generates a covering sieve for the étale topology on the slice over the base scheme. -/
 public theorem mem_etaleTopology_over_of_etale_of_jointlySurjective
     {T' : BigFppfOver B S hS} {ι : Type (u + 1)} (U : ι → BigFppfOver B S hS)
     (j : ∀ k, U k ⟶ T')
-    (hjet : ∀ k, Etale ((BigFppfOver.toScheme B S hS).map (j k)))
+    (hjet : ∀ k, AlgebraicGeometry.Etale ((BigFppfOver.toScheme B S hS).map (j k)))
     (hjsurj : ∀ t' : (BigFppfOver.toScheme B S hS).obj T',
       ∃ (k : ι) (x : (BigFppfOver.toScheme B S hS).obj (U k)),
         ((BigFppfOver.toScheme B S hS).map (j k)).base x = t') :
@@ -113,10 +115,10 @@ public theorem mem_etaleTopology_over_of_etale_of_jointlySurjective
   let E : PreZeroHypercover.{u + 1} T'.left :=
     { I₀ := ι, X := fun k ↦ (U k).left, f := fun k ↦ (j k).left }
   have hEt : IsEtaleCovering (⟨T'.left, E⟩ : Covering B.Schemes) := by
-    change (E.map B.inclusion).presieve₀ ∈ Scheme.etalePrecoverage _
+    change (E.map B.inclusion).presieve₀ ∈ AlgebraicGeometry.Scheme.etalePrecoverage _
     rw [PreZeroHypercover.presieve₀_map, Presieve.map_ofArrows]
-    change Presieve.ofArrows _ _ ∈ Scheme.precoverage @Etale _
-    rw [Scheme.ofArrows_mem_precoverage_iff @Etale]
+    change Presieve.ofArrows _ _ ∈ AlgebraicGeometry.Scheme.precoverage @AlgebraicGeometry.Etale _
+    rw [AlgebraicGeometry.Scheme.ofArrows_mem_precoverage_iff @AlgebraicGeometry.Etale]
     exact ⟨hjsurj, hjet⟩
   rw [GrothendieckTopology.mem_over_iff, Sieve.overEquiv_ofArrows]
   exact Precoverage.generate_mem_toGrothendieck (B.presieve₀_mem_etalePrecoverage E hEt)
@@ -133,8 +135,8 @@ public theorem eq_of_common_square_zero_lift
     (D : RepresentableSurjectiveEtaleSituation.{u})
     (ha : FormallyEtale D.a) (hba : FormallyUnramified (D.a ≫ D.b))
     (V U : BigFppfOver D.B D.S D.hS)
-    (hV : IsAffine ((BigFppfOver.toScheme D.B D.S D.hS).obj V))
-    (hU : IsAffine ((BigFppfOver.toScheme D.B D.S D.hS).obj U))
+    (hV : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme D.B D.S D.hS).obj V))
+    (hU : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme D.B D.S D.hS).obj U))
     (j : V ⟶ U) (hj : IsSquareZeroClosedImmersion D.B D.S D.hS j)
     (x : D.F.obj (op V)) (y : D.H.obj (op U)) (z₁ z₂ : D.G.obj (op U))
     (h₁ : D.a.app (op V) x = D.G.map j.op z₁)
@@ -194,7 +196,7 @@ public theorem formallyUnramified_of_comp_of_isSeparated
   let p : W ⟶ T := s.representable_a.snd g
   let q : yoneda.obj W ⟶ s.F := s.representable_a.fst g
   have hpb : IsPullback q (yoneda.map p) s.a g := s.representable_a.isPullback g
-  have hpe : Etale ((BigFppfOver.toScheme s.B s.S s.hS).map p) :=
+  have hpe : AlgebraicGeometry.Etale ((BigFppfOver.toScheme s.B s.S s.hS).map p) :=
     s.etale_a.property g q p hpb
   have hps : Function.Surjective
       ((BigFppfOver.toScheme s.B s.S s.hS).map p).base :=
@@ -214,10 +216,10 @@ public theorem formallyUnramified_of_comp_of_isSeparated
         (P := @Stacks.Thickenings.IsFirstOrderThickening.{u}) hsqS hi
     have hvClosed : _root_.AlgebraicGeometry.IsClosedImmersion
         ((BigFppfOver.toScheme s.B s.S s.hS).map (pullback.snd i (j k))) := hvThick.1
-    have hUk : IsAffine ((BigFppfOver.toScheme s.B s.S s.hS).obj (U k)) := hUaff k
-    have hVaff : IsAffine ((BigFppfOver.toScheme s.B s.S s.hS).obj
+    have hUk : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme s.B s.S s.hS).obj (U k)) := hUaff k
+    have hVaff : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme s.B s.S s.hS).obj
         (Limits.pullback i (j k))) :=
-      isAffine_of_isAffineHom ((BigFppfOver.toScheme s.B s.S s.hS).map (pullback.snd i (j k)))
+      AlgebraicGeometry.isAffine_of_isAffineHom ((BigFppfOver.toScheme s.B s.S s.hS).map (pullback.snd i (j k)))
     obtain ⟨m, hm⟩ := hlift k (Limits.pullback i (j k)) (pullback.fst i (j k))
       (pullback.snd i (j k)) pullback.condition
     -- the section of `F` carried by the lift, and its image in `G`
@@ -356,15 +358,17 @@ public theorem formallyEtale_of_comp_of_isSeparated
         ((BigFppfOver.toScheme s.B s.S s.hS).map (j l.down)) :=
       (IsPullback.of_hasPullback (j k.down) (j l.down)).map
         (BigFppfOver.toScheme s.B s.S s.hS)
-    have hUk : IsAffine ((BigFppfOver.toScheme s.B s.S s.hS).obj (U k.down)) := hUaff k.down
-    have hUl : IsAffine ((BigFppfOver.toScheme s.B s.S s.hS).obj (U l.down)) := hUaff l.down
-    have hjlAff : IsAffineHom ((BigFppfOver.toScheme s.B s.S s.hS).map (j l.down)) :=
-      isAffineHom_of_isAffine _
-    have hq₁Aff : IsAffineHom ((BigFppfOver.toScheme s.B s.S s.hS).map q₁) :=
+    have hUk : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme s.B s.S s.hS).obj (U k.down)) := hUaff k.down
+    have hUl : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme s.B s.S s.hS).obj (U l.down)) := hUaff l.down
+    have hjlAff : _root_.AlgebraicGeometry.IsAffineHom
+        ((BigFppfOver.toScheme s.B s.S s.hS).map (j l.down)) :=
+      AlgebraicGeometry.isAffineHom_of_isAffine _
+    have hq₁Aff : _root_.AlgebraicGeometry.IsAffineHom
+        ((BigFppfOver.toScheme s.B s.S s.hS).map q₁) :=
       MorphismProperty.IsStableUnderBaseChange.of_isPullback
-        (P := @IsAffineHom.{u}) hQsq.flip hjlAff
-    have hQaff : IsAffine ((BigFppfOver.toScheme s.B s.S s.hS).obj Q) :=
-      isAffine_of_isAffineHom ((BigFppfOver.toScheme s.B s.S s.hS).map q₁)
+        (P := @_root_.AlgebraicGeometry.IsAffineHom.{u}) hQsq.flip hjlAff
+    have hQaff : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme s.B s.S s.hS).obj Q) :=
+      AlgebraicGeometry.isAffine_of_isAffineHom ((BigFppfOver.toScheme s.B s.S s.hS).map q₁)
     -- the base change of the thickening to the pairwise fibre product
     let r : Q ⟶ T' := q₁ ≫ j k.down
     let P := Limits.pullback r i
@@ -380,8 +384,8 @@ public theorem formallyEtale_of_comp_of_isSeparated
         (P := @Stacks.Thickenings.IsFirstOrderThickening.{u}) hPsq.flip hi
     have hpQClosed : _root_.AlgebraicGeometry.IsClosedImmersion
         ((BigFppfOver.toScheme s.B s.S s.hS).map pQ) := hpQThick.1
-    have hPaff : IsAffine ((BigFppfOver.toScheme s.B s.S s.hS).obj P) :=
-      isAffine_of_isAffineHom ((BigFppfOver.toScheme s.B s.S s.hS).map pQ)
+    have hPaff : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme s.B s.S s.hS).obj P) :=
+      AlgebraicGeometry.isAffine_of_isAffineHom ((BigFppfOver.toScheme s.B s.S s.hS).map pQ)
     -- uniqueness of the lift over the fibre product identifies the two restrictions
     have hrestr : ∀ (c : ULift.{u + 1} ((BigFppfOver.toScheme s.B s.S s.hS).obj T))
         (q : Q ⟶ U c.down), q ≫ j c.down = r →
@@ -459,3 +463,4 @@ public theorem formallyEtale_of_comp
 end AlgebraicGeometry.Space
 
 end
+end Stacks

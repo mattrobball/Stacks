@@ -53,13 +53,15 @@ base is written as a spectrum rather than as an arbitrary affine scheme.
 * [Stacks Project, Tag 01VW](https://stacks.math.columbia.edu/tag/01VW)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- **An affine scheme locally of finite type over `Spec R` is H-quasi-projective over
 `Spec R`.** The immersion into a projective space over the base is
@@ -69,12 +71,12 @@ because its source is a compact space and its target is a quasi-separated space.
 This is the input of the step of the proof of Stacks 089J which replaces the affine étale
 chart `W` of the algebraic space by an open subscheme of a scheme projective over the
 base. -/
-theorem isHQuasiProjective_of_isAffine_toSpec {R : CommRingCat.{u}} {W : Scheme.{u}}
-    [IsAffine W] (g : W ⟶ Spec R) [LocallyOfFiniteType g] : IsHQuasiProjective g := by
+theorem isHQuasiProjective_of_isAffine_toSpec {R : CommRingCat.{u}} {W : AlgebraicGeometry.Scheme.{u}}
+    [AlgebraicGeometry.IsAffine W] (g : W ⟶ AlgebraicGeometry.Spec R) [AlgebraicGeometry.LocallyOfFiniteType g] : IsHQuasiProjective g := by
   obtain ⟨m, j, hj, hjS⟩ := exists_isImmersion_projectiveSpaceOver_of_isAffine g
-  have hqs : QuasiSeparatedSpace (projectiveSpaceOver m (Spec R)) :=
+  have hqs : QuasiSeparatedSpace (projectiveSpaceOver m (AlgebraicGeometry.Spec R)) :=
     Stacks.ProjectiveCohomology.quasiSeparatedSpace_projectiveSpaceOverRing m R
-  exact ⟨m, j, hj, quasiCompact_of_compactSpace j, hjS⟩
+  exact ⟨m, j, hj, AlgebraicGeometry.quasiCompact_of_compactSpace j, hjS⟩
 
 /-- **An affine scheme locally of finite type over `Spec R` is an open subscheme of a scheme
 projective over `Spec R`.** This is
@@ -85,12 +87,13 @@ It is the choice of the scheme `Y`, H-projective over the base with `W ⊆ Y` op
 the proof of Stacks 089J forms the `d`-fold product in which the cover is cut out. -/
 @[ega "III 5.2.6" "special case"]
 theorem exists_isOpenImmersion_isProjectiveMorphism_of_isAffine_toSpec {R : CommRingCat.{u}}
-    {W : Scheme.{u}} [IsAffine W] (g : W ⟶ Spec R) [LocallyOfFiniteType g] :
-    ∃ (Y : Scheme.{u}) (j : W ⟶ Y) (p : Y ⟶ Spec R),
-      IsOpenImmersion j ∧ IsProjectiveMorphism p ∧ j ≫ p = g :=
+    {W : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsAffine W] (g : W ⟶ AlgebraicGeometry.Spec R) [AlgebraicGeometry.LocallyOfFiniteType g] :
+    ∃ (Y : AlgebraicGeometry.Scheme.{u}) (j : W ⟶ Y) (p : Y ⟶ AlgebraicGeometry.Spec R),
+      AlgebraicGeometry.IsOpenImmersion j ∧ IsProjectiveMorphism p ∧ j ≫ p = g :=
   exists_isOpenImmersion_isProjectiveMorphism_of_isHQuasiProjective
     (isHQuasiProjective_of_isAffine_toSpec g)
 
 end AlgebraicGeometry
 
 end
+end Stacks

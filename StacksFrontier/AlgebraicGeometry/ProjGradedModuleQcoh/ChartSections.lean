@@ -56,10 +56,12 @@ equal.
 
 @[expose] public section
 
+namespace Stacks
 open CategoryTheory TopologicalSpace Opposite TopCat DirectSum Stacks.GradedLocalization
-open AlgebraicGeometry
+open _root_.AlgebraicGeometry
 
 namespace AlgebraicGeometry.ProjectiveSpectrum.Proj
+open scoped _root_.AlgebraicGeometry.ProjectiveSpectrum _root_.AlgebraicGeometry.ProjectiveSpectrum.Proj
 
 attribute [local implicit_reducible] PresheafOfModules.presheaf SheafOfModules.toSheaf
 attribute [local instance] ProjectiveSpectrum.isPrime
@@ -282,3 +284,4 @@ public lemma standardOpenEquiv_restrict
 end Module
 
 end AlgebraicGeometry.ProjectiveSpectrum.Proj
+end Stacks

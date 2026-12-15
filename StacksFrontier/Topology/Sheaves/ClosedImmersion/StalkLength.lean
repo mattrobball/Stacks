@@ -74,7 +74,7 @@ of `|Y|`; see the note on the tag below.
 @[expose] public noncomputable section
 
 open AlgebraicGeometry CategoryTheory Opposite TopologicalSpace
-open RingedSpaceModuleAdjunction
+open _root_.Stacks.RingedSpaceModuleAdjunction
 
 universe u
 
@@ -150,10 +150,10 @@ theorem length_stalkObj_modulePushforward {Z X : RingedSpace.{u, u}} (i : Z ⟶ 
     Module.length
         (TopCat.Presheaf.stalk (C := RingCat.{u}) (structureSheafRing X).obj
           (ConcreteCategory.hom i.hom.base z))
-        (SheafOfModules.stalkObj (structureSheafRing X) (ConcreteCategory.hom i.hom.base z)
+        (AlgebraicGeometry.SheafOfModules.stalkObj (structureSheafRing X) (ConcreteCategory.hom i.hom.base z)
           ((modulePushforward i).obj G)) =
       Module.length (TopCat.Presheaf.stalk (C := RingCat.{u}) (structureSheafRing Z).obj z)
-        (SheafOfModules.stalkObj (structureSheafRing Z) z G) := by
+        (AlgebraicGeometry.SheafOfModules.stalkObj (structureSheafRing Z) z G) := by
   rw [(stalkPushforwardModuleIso i z hi G).toLinearEquiv.length_eq]
   exact length_restrictScalars_obj_of_surjective _ hs _
 
@@ -168,10 +168,10 @@ the germ maps are surjective. -/
 theorem length_stalkObj_pushforward {Z X : Scheme.{u}} (i : Z ⟶ X) [IsClosedImmersion i]
     (G : Z.Modules) (z : Z) :
     Module.length (TopCat.Presheaf.stalk (C := RingCat.{u}) X.ringCatSheaf.obj (i.base z))
-        (SheafOfModules.stalkObj X.ringCatSheaf (i.base z)
+        (AlgebraicGeometry.SheafOfModules.stalkObj X.ringCatSheaf (i.base z)
           ((Scheme.Modules.pushforward i).obj G)) =
       Module.length (TopCat.Presheaf.stalk (C := RingCat.{u}) Z.ringCatSheaf.obj z)
-        (SheafOfModules.stalkObj Z.ringCatSheaf z G) :=
+        (AlgebraicGeometry.SheafOfModules.stalkObj Z.ringCatSheaf z G) :=
   length_stalkObj_modulePushforward i.toLRSHom.toShHom z
     i.isClosedEmbedding.isInducing
     (surjective_stalkRingMap_of_surjective_stalkMap _ _ (i.stalkMap_surjective z)) G
@@ -186,9 +186,9 @@ two lengths are equal. -/
 theorem length_stalkObj_pushforward_eq_iff {Z X : Scheme.{u}} (i : Z ⟶ X)
     [IsClosedImmersion i] (G : Z.Modules) (z : Z) (d : ℕ∞) :
     Module.length (TopCat.Presheaf.stalk (C := RingCat.{u}) Z.ringCatSheaf.obj z)
-          (SheafOfModules.stalkObj Z.ringCatSheaf z G) = d ↔
+          (AlgebraicGeometry.SheafOfModules.stalkObj Z.ringCatSheaf z G) = d ↔
       Module.length (TopCat.Presheaf.stalk (C := RingCat.{u}) X.ringCatSheaf.obj (i.base z))
-          (SheafOfModules.stalkObj X.ringCatSheaf (i.base z)
+          (AlgebraicGeometry.SheafOfModules.stalkObj X.ringCatSheaf (i.base z)
             ((Scheme.Modules.pushforward i).obj G)) = d := by
   rw [length_stalkObj_pushforward i G z]
 

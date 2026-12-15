@@ -25,15 +25,17 @@ subscheme of `S` through which `T ⟶ S` factors.
 * [Stacks Project, Tag 0CWA](https://stacks.math.columbia.edu/tag/0CWA)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite TensorProduct
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite _root_.TensorProduct
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S) [IsAffine S]
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S) [AlgebraicGeometry.IsAffine S]
 
 namespace ModuleMapFlatTargetSituation
 
@@ -92,8 +94,8 @@ private abbrev baseTestChartSpaceBaseModule
 ring of functions of `V` in the chart-space spelling, the tensor product of that ring with
 `\Gamma(T, ⊤)` over `\Gamma(S, ⊤)`. -/
 private def baseTestChartSpaceAlgEquiv
-    (hT : IsAffine ((BigFppfOver.toScheme B S hS).obj T))
-    (hV : IsAffine (chartScheme V)) :
+    (hT : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj T))
+    (hV : AlgebraicGeometry.IsAffine (chartScheme V)) :
     letI : Algebra Γ(S, ⊤) (Γ((BigFppfOver.toScheme B S hS).obj T, ⊤) : Type u) :=
       siteObjectBaseAlgebra B S hS T
     letI := baseTestChartSpaceBaseAlgebra B S hS D T V
@@ -112,8 +114,8 @@ in `𝒢(V) ⊗_{\Gamma(S, ⊤)} \Gamma(T, ⊤)`, in the chart-space spelling. -
 private theorem tmul_one_eq_zero_chartSpace_of_isZeroAt
     (hzero : (D.toModuleMapSituation B S hS).IsZeroAt (modulePullbackSystem B S hS)
       (D.baseTest B S hS T))
-    (hT : IsAffine ((BigFppfOver.toScheme B S hS).obj T))
-    (hV : IsAffine (chartScheme V)) :
+    (hT : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj T))
+    (hV : AlgebraicGeometry.IsAffine (chartScheme V)) :
     letI : Algebra Γ(S, ⊤) (Γ((BigFppfOver.toScheme B S hS).obj T, ⊤) : Type u) :=
       siteObjectBaseAlgebra B S hS T
     letI := baseTestChartSpaceBaseModule B S hS D T V (D.toModuleMapSituation B S hS).G
@@ -159,8 +161,8 @@ private theorem tmul_one_eq_zero_chartSpace_of_isZeroAt
 private theorem mem_ker_smul_top_chartSpace_of_isZeroAt
     (hzero : (D.toModuleMapSituation B S hS).IsZeroAt (modulePullbackSystem B S hS)
       (D.baseTest B S hS T))
-    (hT : IsAffine ((BigFppfOver.toScheme B S hS).obj T))
-    (hV : IsAffine (chartScheme V)) :
+    (hT : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj T))
+    (hV : AlgebraicGeometry.IsAffine (chartScheme V)) :
     letI := baseTestChartSpaceBaseModule B S hS D T V (D.toModuleMapSituation B S hS).G
     ∀ m : chartSpaceIdSections B S hS
         ((D.toModuleMapSituation B S hS).baseChangeProjection (D.baseTest B S hS T))
@@ -206,8 +208,8 @@ in `I · 𝒢(V)`, where `I = \ker(\Gamma(S, ⊤) ⟶ \Gamma(T, ⊤))`. -/
 theorem val_app_mem_ker_smul_top_of_isZeroAt
     (hzero : (D.toModuleMapSituation B S hS).IsZeroAt (modulePullbackSystem B S hS)
       (D.baseTest B S hS T))
-    (hT : IsAffine ((BigFppfOver.toScheme B S hS).obj T))
-    (hV : IsAffine (chartScheme V)) :
+    (hT : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj T))
+    (hV : AlgebraicGeometry.IsAffine (chartScheme V)) :
     letI : Module Γ(S, ⊤) (D.G.val.obj (op V) : Type u) :=
       Module.compHom _ (chartToBaseRingHom B S hS D.X V)
     ∀ m : D.F.val.obj (op V),
@@ -225,3 +227,4 @@ end ModuleMapFlatTargetSituation
 end AlgebraicGeometry.Space
 
 end
+end Stacks

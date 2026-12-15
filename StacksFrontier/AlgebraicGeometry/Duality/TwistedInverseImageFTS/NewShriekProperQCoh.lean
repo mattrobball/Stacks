@@ -32,7 +32,7 @@ the sheafy trace map of [Stacks, Tag 0B6H] at `K = ω_Y^•` composed with `a(ω
 -- This file uses the locally small derived-category models below, which are not
 -- global instances (see `StacksFrontier.Homology.DerivedCategory.LocallySmall`):
 -- `D(𝒪_X)` for a scheme.
-attribute [local instance] AlgebraicGeometry.Scheme.Modules.hasDerivedCategory
+attribute [local instance] Stacks.AlgebraicGeometry.Scheme.Modules.hasDerivedCategory
 
 @[expose] public noncomputable section
 
@@ -52,7 +52,7 @@ attribute [local instance 10000] HasDerivedCategory.standard
 attribute [local instance] Stacks.AssociatedSheaf.hasModuleSheafify
   Stacks.AssociatedSheaf.moduleSheafifyWEqualsLocallyBijective
 
-variable {X Y : Scheme.{u}} (f : X ⟶ Y) [IsNoetherian X] [IsNoetherian Y] [IsProper f]
+variable {X Y : Scheme.{u}} (f : X ⟶ Y) [AlgebraicGeometry.IsNoetherian X] [AlgebraicGeometry.IsNoetherian Y] [IsProper f]
 
 /-- **The sheafy trace of a proper morphism on all of `D_QCoh`, at the standard model.** For a
 proper morphism `f : X ⟶ Y` of Noetherian schemes, `L ∈ D_QCoh(𝒪_X)` and `M ∈ D_QCoh(𝒪_Y)`
@@ -60,8 +60,8 @@ bounded below, the sheafy trace of [Stacks, Tag 0B6H] is an isomorphism
 `Rf_*R𝓗om(L, a(M)) ≅ R𝓗om(Rf_*L, M)`. -/
 def sheafyTraceIsoStdOfQCoh (L : Std X) (hL : qcoh X L) (M : (qcoh Y).FullSubcategory)
     (hM : DerivedCategoryB.IsBoundedBelow M.obj) :
-    (push f).obj (((sheafHom X).obj (op L)).obj ((rightAdjointStd f).obj M)) ≅
-      ((sheafHom Y).obj (op ((push f).obj L))).obj M.obj :=
+    (push f).obj (((TwistedInverseImageDuality.sheafHom X).obj (op L)).obj ((rightAdjointStd f).obj M)) ≅
+      ((TwistedInverseImageDuality.sheafHom Y).obj (op ((push f).obj L))).obj M.obj :=
   @asIso _ _ _ _ (sheafyTrace f
     (derivedTensorHomAdjunction (Stacks.SheafOfModules.ringedSite X.sheaf))
     (derivedTensorHomAdjunction (Stacks.SheafOfModules.ringedSite Y.sheaf))
@@ -75,7 +75,7 @@ end Trace
 
 namespace NormalizedOnOpens
 
-variable (c : ∀ {X Y : Scheme.{u}} (f : X ⟶ Y), IsShriekable f → CompactificationOf (Over.mk f))
+variable (c : ∀ {X Y : Scheme.{u}} (f : X ⟶ Y), IsShriekable f → AlgebraicGeometry.CompactificationOf (Over.mk f))
   {X Y S : Scheme.{u}} {f : X ⟶ Y} {q : Y ⟶ S} {p : X ⟶ S} (hpe : f ≫ q = p)
   {hp : IsFiniteTypeOverNoetherian p} {hq : IsFiniteTypeOverNoetherian q}
   {ωS : quasiCoherentDerivedCategoryPlusOfModel S}
@@ -89,11 +89,11 @@ def sheafHomDualizingIsoOfQCoh
     (𝒦X : NormalizedOnOpens (UpperShriek.ofCompactifications c) hp ωS)
     (𝒦Y : NormalizedOnOpens (UpperShriek.ofCompactifications c) hq ωS)
     (L : Std X) (hL : qcoh X L) :
-    (push f).obj (((sheafHom X).obj (op L)).obj (stdComplex c 𝒦X)) ≅
-      ((sheafHom Y).obj (op ((push f).obj L))).obj (stdComplex c 𝒦Y) :=
+    (push f).obj (((TwistedInverseImageDuality.sheafHom X).obj (op L)).obj (stdComplex c 𝒦X)) ≅
+      ((TwistedInverseImageDuality.sheafHom Y).obj (op ((push f).obj L))).obj (stdComplex c 𝒦Y) :=
   haveI := hq.source_noetherian
   haveI := hp.source_noetherian
-  (push f).mapIso (((sheafHom X).obj (op L)).mapIso
+  (push f).mapIso (((TwistedInverseImageDuality.sheafHom X).obj (op L)).mapIso
       (rightAdjointStdDualizingIso c hpe hωS 𝒦X 𝒦Y).symm) ≪≫
     sheafyTraceIsoStdOfQCoh f L hL _
       (isBoundedBelow_of_isDualizing_std (isDualizing_stdComplex c hωS 𝒦Y))

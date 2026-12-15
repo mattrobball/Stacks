@@ -40,9 +40,10 @@ small étale site of `U` only sees flat objects
 * [Stacks Project, Tag 0788](https://stacks.math.columbia.edu/tag/0788)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits CategoryTheory.Preadditive Opposite
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.Preadditive Opposite
 
 universe u w
 
@@ -115,3 +116,4 @@ theorem isIso_restrictModuleFunctorToSmallEtale_map_of_isParasitic_sheaf
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

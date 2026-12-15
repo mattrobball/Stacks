@@ -26,16 +26,18 @@ the thickening `Spec (A/ℐ(𝔘)) → Spec (A/L)`.
 * [Stacks Project, Tag 0AIV](https://stacks.math.columbia.edu/tag/0AIV)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits TopologicalSpace Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits TopologicalSpace Opposite
 
 universe u
 
 namespace AlgebraicGeometry.LocallyTopologicallyRingedSpace.IdealSheaf
+open scoped _root_.AlgebraicGeometry
 
 /-- Composition of the images of two morphisms of schemes with a third morphism. -/
-theorem schemeToLTRS_map_comp_assoc {T₁ T₂ T₃ : Scheme.{u}} {Y : LTRS.{u}} (a : T₁ ⟶ T₂)
+theorem schemeToLTRS_map_comp_assoc {T₁ T₂ T₃ : AlgebraicGeometry.Scheme.{u}} {Y : LTRS.{u}} (a : T₁ ⟶ T₂)
     (b : T₂ ⟶ T₃) (c : schemeToLTRSObj T₃ ⟶ Y) :
     schemeToLTRS.map (a ≫ b) ≫ c = schemeToLTRS.map a ≫ (schemeToLTRS.map b ≫ c) :=
   (congrArg (· ≫ c) (schemeToLTRS.map_comp a b)).trans (Category.assoc _ _ _)
@@ -44,7 +46,7 @@ theorem schemeToLTRS_map_comp_assoc {T₁ T₂ T₃ : Scheme.{u}} {Y : LTRS.{u}}
 theorem weakChartPoint_cancel {X : LTRS.{u}} {U : Opens X} (A : Type u) [CommRing A]
     [TopologicalSpace A] [IsTopologicalRing A] [IsLinearTopology A A]
     (hA : TopologicalRing.IsWeaklyAdmissible A) (χ : X.restrict U ≅ spfwLTRS A hA.1)
-    (J : WeakIdealsOfDefinition A) {T : Scheme.{u}} {b b' : T ⟶ Spec (spfQuotientOn A J)}
+    (J : WeakIdealsOfDefinition A) {T : AlgebraicGeometry.Scheme.{u}} {b b' : T ⟶ AlgebraicGeometry.Spec (spfQuotientOn A J)}
     (h : schemeToLTRS.map b ≫ weakChartPoint A hA χ J =
       schemeToLTRS.map b' ≫ weakChartPoint A hA χ J) : b = b' :=
   spfwQuotientPoint_cancel A hA J (weakChartEmbedding_cancel A hA χ
@@ -55,7 +57,7 @@ section Pullback
 variable {𝔛 : McQuillanFormalScheme.{u}} (I : IdealSheaf 𝔛.obj)
   (hI : I.IsWeakIdealOfDefinitionOn (IsWeakAffineFormalOpen 𝔛.obj))
   (hC : I.IsCutOutOn (IsWeakAffineFormalOpen 𝔛.obj))
-  {T : Scheme.{u}} (φ : schemeToLTRSObj T ⟶ 𝔛.obj)
+  {T : AlgebraicGeometry.Scheme.{u}} (φ : schemeToLTRSObj T ⟶ 𝔛.obj)
 
 /-- The morphisms `T' → T` whose composite with a point `φ : T → 𝔛` kills `ℐ`: the base change of
 `h_{(𝔛, 𝒪_𝔛/ℐ)} → h_𝔛` along `φ`. -/
@@ -68,12 +70,12 @@ def pullbackPoints : Subfunctor (yoneda.obj T) where
 
 /-- The base change of `h_{(𝔛, 𝒪_𝔛/ℐ)}` along a point is a Zariski sheaf. -/
 theorem isSheaf_pullbackPoints :
-    Presieve.IsSheaf Scheme.zariskiTopology (pullbackPoints I φ).toFunctor := by
+    Presieve.IsSheaf AlgebraicGeometry.Scheme.zariskiTopology (pullbackPoints I φ).toFunctor := by
   rw [Subfunctor.isSheaf_iff _
     (GrothendieckTopology.Subcanonical.isSheaf_of_isRepresentable (yoneda.obj T))]
   intro T' k hk
-  obtain ⟨𝒰, h𝒰⟩ := Scheme.exists_cover_of_mem_grothendieckTopology hk
-  have hopen : ∀ j, IsOpenImmersion (𝒰.f j) := fun j => 𝒰.map_prop j
+  obtain ⟨𝒰, h𝒰⟩ := AlgebraicGeometry.Scheme.exists_cover_of_mem_grothendieckTopology hk
+  have hopen : ∀ j, AlgebraicGeometry.IsOpenImmersion (𝒰.f j) := fun j => 𝒰.map_prop j
   let W : 𝒰.I₀ → T'.unop.Opens := fun j => (𝒰.f j).opensRange
   refine kills_of_openCover I (schemeToLTRS.map k ≫ φ) W
     (iSup_eq_top_of_forall_exists_mem W fun x => by
@@ -82,13 +84,13 @@ theorem isSheaf_pullbackPoints :
   have hmem : (pullbackPoints I φ).sieveOfSection k (W j).ι := by
     have hj : (pullbackPoints I φ).sieveOfSection k (𝒰.f j) := h𝒰 _ _ (Presieve.ofArrows.mk j)
     have := Sieve.downward_closed _ hj
-      (IsOpenImmersion.isoOfRangeEq (W j).ι (𝒰.f j) (W j).range_ι).hom
-    rwa [IsOpenImmersion.isoOfRangeEq_hom_fac (W j).ι (𝒰.f j) (W j).range_ι] at this
+      (AlgebraicGeometry.IsOpenImmersion.isoOfRangeEq (W j).ι (𝒰.f j) (W j).range_ι).hom
+    rwa [AlgebraicGeometry.IsOpenImmersion.isoOfRangeEq_hom_fac (W j).ι (𝒰.f j) (W j).range_ι] at this
   have h' : I.Kills (schemeToLTRS.map ((W j).ι ≫ k) ≫ φ) := hmem
   rwa [schemeToLTRS_map_comp_assoc] at h'
 
 /-- The sheaf of the base change of `h_{(𝔛, 𝒪_𝔛/ℐ)}` along a point. -/
-noncomputable def pullbackPointsSheaf : Sheaf Scheme.zariskiTopology.{u} (Type u) :=
+noncomputable def pullbackPointsSheaf : Sheaf AlgebraicGeometry.Scheme.zariskiTopology.{u} (Type u) :=
   ⟨(pullbackPoints I φ).toFunctor, (isSheaf_iff_isSheaf_of_type _ _).mpr
     (isSheaf_pullbackPoints I φ)⟩
 
@@ -96,7 +98,7 @@ noncomputable def pullbackPointsSheaf : Sheaf Scheme.zariskiTopology.{u} (Type u
 structure PullbackChart where
   /-- The affine open of `T`. -/
   V : T.Opens
-  isAffineOpen : IsAffineOpen V
+  isAffineOpen : AlgebraicGeometry.IsAffineOpen V
   /-- The weak affine formal open of `𝔛`. -/
   U : Opens 𝔛.obj
   isWeakAffineFormalOpen : IsWeakAffineFormalOpen 𝔛.obj U
@@ -145,7 +147,7 @@ theorem kills_stage : ∀ a ∈ (p.stage I hI).val,
     p.isWeakAffineFormalOpen.chart.iso p.point p.range_point_subset).choose_spec a ha.1
 
 /-- The factorisation `V → Spec (A/L)` of the restricted point through its stage. -/
-noncomputable def factor : p.V.toScheme ⟶ Spec (spfQuotientOn _ (p.stage I hI)) :=
+noncomputable def factor : p.V.toScheme ⟶ AlgebraicGeometry.Spec (spfQuotientOn _ (p.stage I hI)) :=
   (existsUnique_weakChartPoint_factor _ p.isWeakAffineFormalOpen.chart.admissible
     p.isWeakAffineFormalOpen.chart.iso (p.stage I hI) p.point p.range_point_subset
     (p.kills_stage I hI)).choose
@@ -161,8 +163,8 @@ theorem factor_comp : schemeToLTRS.map (p.factor I hI) ≫ weakChartPoint _
 
 /-- The thickening `Spec (A/ℐ(𝔘)) → Spec (A/L)` of the stage. -/
 noncomputable abbrev transition : I.chartScheme hI p.isWeakAffineFormalOpen ⟶
-    Spec (spfQuotientOn _ (p.stage I hI)) :=
-  Spec.map (CommRingCat.ofHom (Ideal.Quotient.factor (p.stage_le I hI)))
+    AlgebraicGeometry.Spec (spfQuotientOn _ (p.stage I hI)) :=
+  AlgebraicGeometry.Spec.map (CommRingCat.ofHom (Ideal.Quotient.factor (p.stage_le I hI)))
 
 /-- The thickening `Spec (A/ℐ(𝔘)) → Spec (A/L)` followed by the quotient point of the stage is the
 quotient point of `ℐ` on the chart. -/
@@ -173,7 +175,7 @@ theorem transition_comp :
   schemeToLTRS_map_comp_weakChartPoint _ _ _ (p.stage_le I hI)
 
 /-- The local piece `V ×_{Spec (A/L)} Spec (A/ℐ(𝔘))` of the base change. -/
-noncomputable abbrev piece : Scheme.{u} := pullback (p.factor I hI) (p.transition I hI)
+noncomputable abbrev piece : AlgebraicGeometry.Scheme.{u} := pullback (p.factor I hI) (p.transition I hI)
 
 /-- The local piece maps to `T` by a morphism whose composite with `φ` factors through the quotient
 point of the chart. -/
@@ -223,38 +225,38 @@ noncomputable def pieceMap : yoneda.obj (p.piece I hI) ⟶ (pullbackPoints I φ)
 
 /-- The morphism `h_{piece} → h_ℐ ×_{h_𝔛} h_T` of a local piece sends `x` to its composite with
 the projection of the local piece to `T`. -/
-theorem pieceMap_app_val {T' : Scheme.{u}} (x : T' ⟶ p.piece I hI) :
+theorem pieceMap_app_val {T' : AlgebraicGeometry.Scheme.{u}} (x : T' ⟶ p.piece I hI) :
     ((p.pieceMap I hI hC).app (op T') x).val =
       x ≫ pullback.fst (p.factor I hI) (p.transition I hI) ≫ p.V.ι :=
   rfl
 
 /-- The inclusion of `k⁻¹(V)` followed by `k : T' → T` lands in `V`. -/
-theorem range_preimage_ι_comp_subset {T' : Scheme.{u}} (k : T' ⟶ T) :
+theorem range_preimage_ι_comp_subset {T' : AlgebraicGeometry.Scheme.{u}} (k : T' ⟶ T) :
     Set.range ((k ⁻¹ᵁ p.V).ι ≫ k) ⊆ Set.range p.V.ι := by
   rintro _ ⟨y, rfl⟩
-  rw [Scheme.Opens.range_ι]
+  rw [AlgebraicGeometry.Scheme.Opens.range_ι]
   exact y.property
 
 /-- The restriction `k⁻¹(V) → V` of a morphism `k : T' → T` to the preimage of the affine open of a
 chart. -/
-noncomputable def restrictV {T' : Scheme.{u}} (k : T' ⟶ T) : (k ⁻¹ᵁ p.V).toScheme ⟶ p.V.toScheme :=
-  IsOpenImmersion.lift p.V.ι ((k ⁻¹ᵁ p.V).ι ≫ k) (p.range_preimage_ι_comp_subset k)
+noncomputable def restrictV {T' : AlgebraicGeometry.Scheme.{u}} (k : T' ⟶ T) : (k ⁻¹ᵁ p.V).toScheme ⟶ p.V.toScheme :=
+  AlgebraicGeometry.IsOpenImmersion.lift p.V.ι ((k ⁻¹ᵁ p.V).ι ≫ k) (p.range_preimage_ι_comp_subset k)
 
 /-- The restriction `k⁻¹(V) → V` followed by `V ↪ T` is the inclusion of `k⁻¹(V)` followed by
 `k`. -/
-theorem restrictV_ι {T' : Scheme.{u}} (k : T' ⟶ T) :
+theorem restrictV_ι {T' : AlgebraicGeometry.Scheme.{u}} (k : T' ⟶ T) :
     p.restrictV k ≫ p.V.ι = (k ⁻¹ᵁ p.V).ι ≫ k :=
-  IsOpenImmersion.lift_fac _ _ _
+  AlgebraicGeometry.IsOpenImmersion.lift_fac _ _ _
 
 /-- The point `k⁻¹(V) → T → 𝔛` lands in the weak affine formal open of the chart. -/
-theorem range_restrictPoint_subset {T' : Scheme.{u}} (k : T' ⟶ T) :
+theorem range_restrictPoint_subset {T' : AlgebraicGeometry.Scheme.{u}} (k : T' ⟶ T) :
     Set.range (schemeToLTRS.map ((k ⁻¹ᵁ p.V).ι ≫ k) ≫ φ).toHom.base ⊆ (p.U : Set 𝔛.obj) := by
   rintro _ ⟨y, rfl⟩
   exact p.maps_to _ y.property
 
 /-- If `k` followed by `φ` kills `ℐ`, then the point `k⁻¹(V) → T → 𝔛` kills the sections of `ℐ`
 over the weak affine formal open of the chart. -/
-theorem restrictPoint_kills {T' : Scheme.{u}} {k : T' ⟶ T} (hk : I.Kills (schemeToLTRS.map k ≫ φ)) :
+theorem restrictPoint_kills {T' : AlgebraicGeometry.Scheme.{u}} {k : T' ⟶ T} (hk : I.Kills (schemeToLTRS.map k ≫ φ)) :
     ∀ t ∈ I.ideal p.U,
       ((schemeToLTRS.map ((k ⁻¹ᵁ p.V).ι ≫ k) ≫ φ).toHom.c.app (op p.U)).val t = 0 := fun t ht => by
   rw [schemeToLTRS_map_comp_assoc]
@@ -263,14 +265,14 @@ theorem restrictPoint_kills {T' : Scheme.{u}} {k : T' ⟶ T} (hk : I.Kills (sche
 variable {I hI} in
 /-- The factorisation `k⁻¹(V) → Spec (A/ℐ(𝔘))` of a morphism `k` whose composite with `φ` kills
 `ℐ`. -/
-noncomputable def restrictQ {T' : Scheme.{u}} {k : T' ⟶ T} (hk : I.Kills (schemeToLTRS.map k ≫ φ)) :
+noncomputable def restrictQ {T' : AlgebraicGeometry.Scheme.{u}} {k : T' ⟶ T} (hk : I.Kills (schemeToLTRS.map k ≫ φ)) :
     (k ⁻¹ᵁ p.V).toScheme ⟶ I.chartScheme hI p.isWeakAffineFormalOpen :=
   (I.existsUnique_chartPoint_factor hI p.isWeakAffineFormalOpen _ (p.range_restrictPoint_subset k)
     (p.restrictPoint_kills I hk)).choose
 
 /-- The factorisation `k⁻¹(V) → Spec (A/ℐ(𝔘))` followed by the quotient point of `ℐ` on the chart
 is the point `k⁻¹(V) → T → 𝔛`. -/
-theorem restrictQ_comp {T' : Scheme.{u}} {k : T' ⟶ T} (hk : I.Kills (schemeToLTRS.map k ≫ φ)) :
+theorem restrictQ_comp {T' : AlgebraicGeometry.Scheme.{u}} {k : T' ⟶ T} (hk : I.Kills (schemeToLTRS.map k ≫ φ)) :
     schemeToLTRS.map (p.restrictQ (hI := hI) hk) ≫ I.chartPoint hI p.isWeakAffineFormalOpen =
       schemeToLTRS.map ((k ⁻¹ᵁ p.V).ι ≫ k) ≫ φ :=
   (I.existsUnique_chartPoint_factor hI p.isWeakAffineFormalOpen _ (p.range_restrictPoint_subset k)
@@ -278,7 +280,7 @@ theorem restrictQ_comp {T' : Scheme.{u}} {k : T' ⟶ T} (hk : I.Kills (schemeToL
 
 /-- The restriction `k⁻¹(V) → V` followed by `V → Spec (A/L)` equals the factorisation
 `k⁻¹(V) → Spec (A/ℐ(𝔘))` followed by the thickening `Spec (A/ℐ(𝔘)) → Spec (A/L)`. -/
-theorem restrictV_factor {T' : Scheme.{u}} {k : T' ⟶ T} (hk : I.Kills (schemeToLTRS.map k ≫ φ)) :
+theorem restrictV_factor {T' : AlgebraicGeometry.Scheme.{u}} {k : T' ⟶ T} (hk : I.Kills (schemeToLTRS.map k ≫ φ)) :
     p.restrictV k ≫ p.factor I hI = p.restrictQ (hI := hI) hk ≫ p.transition I hI := by
   refine weakChartPoint_cancel _ p.isWeakAffineFormalOpen.chart.admissible
     p.isWeakAffineFormalOpen.chart.iso (p.stage I hI) ?_
@@ -293,31 +295,31 @@ theorem restrictV_factor {T' : Scheme.{u}} {k : T' ⟶ T} (hk : I.Kills (schemeT
 variable {I hI} in
 /-- The lift `k⁻¹(V) → V ×_{Spec (A/L)} Spec (A/ℐ(𝔘))` of a morphism `k : T' → T` whose composite
 with `φ` kills `ℐ`. -/
-noncomputable def pieceLift {T' : Scheme.{u}} {k : T' ⟶ T} (hk : I.Kills (schemeToLTRS.map k ≫ φ)) :
+noncomputable def pieceLift {T' : AlgebraicGeometry.Scheme.{u}} {k : T' ⟶ T} (hk : I.Kills (schemeToLTRS.map k ≫ φ)) :
     (k ⁻¹ᵁ p.V).toScheme ⟶ p.piece I hI :=
   pullback.lift (p.restrictV k) (p.restrictQ hk) (p.restrictV_factor I hI hk)
 
 /-- The lift `k⁻¹(V) → V ×_{Spec (A/L)} Spec (A/ℐ(𝔘))` followed by the first projection is the
 restriction `k⁻¹(V) → V`. -/
-theorem pieceLift_fst {T' : Scheme.{u}} {k : T' ⟶ T} (hk : I.Kills (schemeToLTRS.map k ≫ φ)) :
+theorem pieceLift_fst {T' : AlgebraicGeometry.Scheme.{u}} {k : T' ⟶ T} (hk : I.Kills (schemeToLTRS.map k ≫ φ)) :
     p.pieceLift (I := I) (hI := hI) hk ≫ pullback.fst _ _ = p.restrictV k :=
   pullback.lift_fst _ _ _
 
 /-- The lift `k⁻¹(V) → V ×_{Spec (A/L)} Spec (A/ℐ(𝔘))` followed by the second projection is the
 factorisation `k⁻¹(V) → Spec (A/ℐ(𝔘))`. -/
-theorem pieceLift_snd {T' : Scheme.{u}} {k : T' ⟶ T} (hk : I.Kills (schemeToLTRS.map k ≫ φ)) :
+theorem pieceLift_snd {T' : AlgebraicGeometry.Scheme.{u}} {k : T' ⟶ T} (hk : I.Kills (schemeToLTRS.map k ≫ φ)) :
     p.pieceLift (I := I) (hI := hI) hk ≫ pullback.snd _ _ = p.restrictQ hk :=
   pullback.lift_snd _ _ _
 
 /-- The lift `k⁻¹(V) → V ×_{Spec (A/L)} Spec (A/ℐ(𝔘))` followed by the projection to `T` is the
 inclusion of `k⁻¹(V)` followed by `k`. -/
-theorem pieceLift_fst_ι {T' : Scheme.{u}} {k : T' ⟶ T} (hk : I.Kills (schemeToLTRS.map k ≫ φ)) :
+theorem pieceLift_fst_ι {T' : AlgebraicGeometry.Scheme.{u}} {k : T' ⟶ T} (hk : I.Kills (schemeToLTRS.map k ≫ φ)) :
     p.pieceLift (I := I) (hI := hI) hk ≫ pullback.fst _ _ ≫ p.V.ι = (k ⁻¹ᵁ p.V).ι ≫ k := by
   rw [← Category.assoc, pieceLift_fst, restrictV_ι]
 
 /-- Two morphisms into a local piece agree as soon as their composites with `T` agree: the first
 projection is determined after `V ↪ T`, and the second by the quotient point of the chart. -/
-theorem piece_hom_ext {T' : Scheme.{u}} {x y : T' ⟶ p.piece I hI}
+theorem piece_hom_ext {T' : AlgebraicGeometry.Scheme.{u}} {x y : T' ⟶ p.piece I hI}
     (h : x ≫ pullback.fst _ _ ≫ p.V.ι = y ≫ pullback.fst _ _ ≫ p.V.ι) : x = y := by
   have hfst : x ≫ pullback.fst (p.factor I hI) (p.transition I hI) =
       y ≫ pullback.fst (p.factor I hI) (p.transition I hI) :=
@@ -335,7 +337,7 @@ theorem piece_hom_ext {T' : Scheme.{u}} {x y : T' ⟶ p.piece I hI}
   exact (schemeToLTRS_map_comp_assoc _ _ _).symm
 
 /-- A morphism `h_{T'} → h_ℐ ×_{h_𝔛} h_T` acts by precomposition on its own point. -/
-theorem app_val_eq {T' T'' : Scheme.{u}} (g : yoneda.obj T' ⟶ (pullbackPoints I φ).toFunctor)
+theorem app_val_eq {T' T'' : AlgebraicGeometry.Scheme.{u}} (g : yoneda.obj T' ⟶ (pullbackPoints I φ).toFunctor)
     (y : T'' ⟶ T') : (g.app (op T'') y).val = y ≫ (yonedaEquiv g).val := by
   rw [← map_yonedaEquiv]
   rfl
@@ -343,7 +345,7 @@ theorem app_val_eq {T' T'' : Scheme.{u}} (g : yoneda.obj T' ⟶ (pullbackPoints 
 /-- **The local pieces of the base change are relatively representable open immersions.** The base
 change of a local piece along a morphism `k : T' → T` killing `ℐ` is the open subscheme
 `k⁻¹(V) ⊆ T'`. -/
-theorem isOpenImmersion_presheaf_pieceMap : IsOpenImmersion.presheaf (p.pieceMap I hI hC) := by
+theorem isOpenImmersion_presheaf_pieceMap : AlgebraicGeometry.IsOpenImmersion.presheaf (p.pieceMap I hI hC) := by
   refine MorphismProperty.relative.of_exists fun T' g => ?_
   set k := (yonedaEquiv g).val
   have hk : I.Kills (schemeToLTRS.map k ≫ φ) := (yonedaEquiv g).property
@@ -368,14 +370,14 @@ theorem isOpenImmersion_presheaf_pieceMap : IsOpenImmersion.presheaf (p.pieceMap
       rwa [pieceMap_app_val, app_val_eq] at this
     have hy : Set.range y ⊆ Set.range (k ⁻¹ᵁ p.V).ι := by
       rintro _ ⟨z, rfl⟩
-      rw [Scheme.Opens.range_ι]
+      rw [AlgebraicGeometry.Scheme.Opens.range_ι]
       change (y ≫ k) z ∈ p.V
       rw [← hxy']
       exact ((x ≫ pullback.fst (p.factor I hI) (p.transition I hI)) z).property
-    refine ⟨IsOpenImmersion.lift _ y hy, ?_, IsOpenImmersion.lift_fac _ _ _⟩
+    refine ⟨AlgebraicGeometry.IsOpenImmersion.lift _ y hy, ?_, AlgebraicGeometry.IsOpenImmersion.lift_fac _ _ _⟩
     refine p.piece_hom_ext I hI ?_
-    change (IsOpenImmersion.lift _ y hy ≫ p.pieceLift hk) ≫ pullback.fst _ _ ≫ p.V.ι = _
-    rw [Category.assoc, pieceLift_fst_ι, ← Category.assoc, IsOpenImmersion.lift_fac, hxy']
+    change (AlgebraicGeometry.IsOpenImmersion.lift _ y hy ≫ p.pieceLift hk) ≫ pullback.fst _ _ ≫ p.V.ι = _
+    rw [Category.assoc, pieceLift_fst_ι, ← Category.assoc, AlgebraicGeometry.IsOpenImmersion.lift_fac, hxy']
 
 end PullbackChart
 
@@ -390,7 +392,7 @@ namespace PullbackChart
 private theorem exists_pullbackChart_mem (h𝔛 : IsMcQuillanFormalScheme 𝔛.obj) :
     ∃ c : T → PullbackChart φ, ∀ q, q ∈ (c q).V := by
   choose U hxU hU using (isMcQuillanFormalScheme_iff_forall_isWeakAffineFormalOpen _).mp h𝔛
-  have hV : ∀ q : T, ∃ V : T.Opens, IsAffineOpen V ∧ q ∈ V ∧ ∀ x ∈ V, φ.toHom.base x ∈
+  have hV : ∀ q : T, ∃ V : T.Opens, AlgebraicGeometry.IsAffineOpen V ∧ q ∈ V ∧ ∀ x ∈ V, φ.toHom.base x ∈
       U (φ.toHom.base q) := fun q => by
     obtain ⟨_, ⟨V, hV, rfl⟩, hqV, hVU⟩ := T.isBasis_affineOpens.exists_subset_of_mem_open
       (show q ∈ (φ.toHom.base ⁻¹' (U (φ.toHom.base q) : Set 𝔛.obj) : Set T) from hxU _)
@@ -404,14 +406,14 @@ private theorem exists_pullbackChart_mem (h𝔛 : IsMcQuillanFormalScheme 𝔛.o
 
 /-- **The local pieces of the base change are jointly surjective, Zariski locally.** -/
 theorem isLocallySurjective_sigmaDesc_pieceMap (h𝔛 : IsMcQuillanFormalScheme 𝔛.obj) :
-    Presheaf.IsLocallySurjective Scheme.zariskiTopology
+    Presheaf.IsLocallySurjective AlgebraicGeometry.Scheme.zariskiTopology
       (Sigma.desc (pieceFamily I hI hC (φ := φ))) := by
   refine ⟨fun {T'} k => ?_⟩
   obtain ⟨c, hc⟩ := exists_pullbackChart_mem (φ := φ) h𝔛
   let k' : T' ⟶ T := k.val
   have hk : I.Kills (schemeToLTRS.map k' ≫ φ) := k.property
-  rw [Scheme.mem_grothendieckTopology_iff]
-  refine ⟨Scheme.Cover.mkOfCovers T' (fun q => (k' ⁻¹ᵁ (c (k' q)).V).toScheme)
+  rw [AlgebraicGeometry.Scheme.mem_grothendieckTopology_iff]
+  refine ⟨AlgebraicGeometry.Scheme.Cover.mkOfCovers T' (fun q => (k' ⁻¹ᵁ (c (k' q)).V).toScheme)
     (fun q => (k' ⁻¹ᵁ (c (k' q)).V).ι) (fun q => ⟨q, ⟨q, hc _⟩, rfl⟩), ?_⟩
   rintro _ _ ⟨q⟩
   refine ⟨(Sigma.ι (fun p : PullbackChart φ => yoneda.obj (p.piece I hI)) (c (k' q))).app _
@@ -428,8 +430,8 @@ end PullbackChart
 
 /-- The base change of `h_{(𝔛, 𝒪_𝔛/ℐ)} → h_𝔛` along a point `φ : T → 𝔛`, as a scheme glued from the
 local pieces. -/
-noncomputable def pullbackScheme : Scheme.{u} :=
-  (Scheme.LocalRepresentability.glueData (F := pullbackPointsSheaf I φ)
+noncomputable def pullbackScheme : AlgebraicGeometry.Scheme.{u} :=
+  (AlgebraicGeometry.Scheme.LocalRepresentability.glueData (F := pullbackPointsSheaf I φ)
     (f := pieceFamily I hI hC (φ := φ))
     (fun p : PullbackChart φ => p.isOpenImmersion_presheaf_pieceMap I hI hC)).glued
 
@@ -437,7 +439,7 @@ noncomputable def pullbackScheme : Scheme.{u} :=
 noncomputable def pullbackSchemeRepresentableBy (h𝔛 : IsMcQuillanFormalScheme 𝔛.obj) :
     (pullbackPoints I φ).toFunctor.RepresentableBy (pullbackScheme I hI hC (φ := φ)) :=
   haveI := PullbackChart.isLocallySurjective_sigmaDesc_pieceMap I hI hC (φ := φ) h𝔛
-  Scheme.LocalRepresentability.representableBy (F := pullbackPointsSheaf I φ)
+  AlgebraicGeometry.Scheme.LocalRepresentability.representableBy (F := pullbackPointsSheaf I φ)
     (f := pieceFamily I hI hC (φ := φ))
     (fun p : PullbackChart φ => p.isOpenImmersion_presheaf_pieceMap I hI hC)
 
@@ -449,7 +451,7 @@ noncomputable def pullbackProj : pullbackScheme I hI hC (φ := φ) ⟶ T :=
 
 /-- The morphism `T' → T` that the base change scheme assigns to `m : T' → W` is `m` followed by
 the projection `W → T`. -/
-theorem homEquiv_val {T' : Scheme.{u}} (m : T' ⟶ pullbackScheme I hI hC (φ := φ)) :
+theorem homEquiv_val {T' : AlgebraicGeometry.Scheme.{u}} (m : T' ⟶ pullbackScheme I hI hC (φ := φ)) :
     ((pullbackSchemeRepresentableBy I hI hC h𝔛).homEquiv m).val = m ≫ pullbackProj I hI hC h𝔛 := by
   rw [(pullbackSchemeRepresentableBy I hI hC h𝔛).homEquiv_eq]
   rfl
@@ -460,7 +462,7 @@ theorem kills_pullbackProj :
   ((pullbackSchemeRepresentableBy I hI hC h𝔛).homEquiv (𝟙 _)).property
 
 /-- **The universal property of the base change scheme.** -/
-theorem existsUnique_pullbackProj_factor {T' : Scheme.{u}} (k : T' ⟶ T)
+theorem existsUnique_pullbackProj_factor {T' : AlgebraicGeometry.Scheme.{u}} (k : T' ⟶ T)
     (hk : I.Kills (schemeToLTRS.map k ≫ φ)) :
     ∃! m : T' ⟶ pullbackScheme I hI hC (φ := φ), m ≫ pullbackProj I hI hC h𝔛 = k := by
   set e := pullbackSchemeRepresentableBy I hI hC h𝔛 (φ := φ)
@@ -501,7 +503,7 @@ theorem range_pieceToPullback_subset :
     Set.range (p.pieceToPullback I hI hC h𝔛) ⊆
       Set.range (pullbackProj I hI hC h𝔛 (φ := φ) ⁻¹ᵁ p.V).ι := by
   rintro _ ⟨z, rfl⟩
-  rw [Scheme.Opens.range_ι]
+  rw [AlgebraicGeometry.Scheme.Opens.range_ι]
   change (p.pieceToPullback I hI hC h𝔛 ≫ pullbackProj I hI hC h𝔛) z ∈ p.V
   rw [pieceToPullback_proj]
   exact ((pullback.fst (p.factor I hI) (p.transition I hI)) z).property
@@ -510,9 +512,9 @@ theorem range_pieceToPullback_subset :
 projection to the local piece is an isomorphism. -/
 instance isIso_pieceLift :
     IsIso (p.pieceLift (I := I) (hI := hI) (kills_pullbackProj I hI hC h𝔛 (φ := φ))) := by
-  set j := IsOpenImmersion.lift _ _ (p.range_pieceToPullback_subset I hI hC h𝔛)
+  set j := AlgebraicGeometry.IsOpenImmersion.lift _ _ (p.range_pieceToPullback_subset I hI hC h𝔛)
   have hj : j ≫ (pullbackProj I hI hC h𝔛 ⁻¹ᵁ p.V).ι = p.pieceToPullback I hI hC h𝔛 :=
-    IsOpenImmersion.lift_fac _ _ _
+    AlgebraicGeometry.IsOpenImmersion.lift_fac _ _ _
   have hj' : j ≫ (pullbackProj I hI hC h𝔛 ⁻¹ᵁ p.V).ι ≫ pullbackProj I hI hC h𝔛 =
       pullback.fst (p.factor I hI) (p.transition I hI) ≫ p.V.ι := by
     rw [← Category.assoc, hj, pieceToPullback_proj]
@@ -532,7 +534,7 @@ theorem morphismRestrict_pullbackProj :
       p.pieceLift (I := I) (hI := hI) (kills_pullbackProj I hI hC h𝔛 (φ := φ)) ≫
         pullback.fst (p.factor I hI) (p.transition I hI) := by
   refine (cancel_mono p.V.ι).mp ?_
-  rw [morphismRestrict_ι, Category.assoc, p.pieceLift_fst_ι I hI]
+  rw [AlgebraicGeometry.morphismRestrict_ι, Category.assoc, p.pieceLift_fst_ι I hI]
 
 /-- The restriction of the projection of the base change scheme over the affine open of a chart
 is a thickening. -/
@@ -552,10 +554,10 @@ theorem isThickening_pullbackProj :
   obtain ⟨c, hc⟩ := PullbackChart.exists_pullbackChart_mem (φ := φ) h𝔛
   have hcov : iSup (fun q => (c q).V) = ⊤ :=
     iSup_eq_top_of_forall_exists_mem _ fun q => ⟨q, hc q⟩
-  exact ⟨IsZariskiLocalAtTarget.of_iSup_eq_top _ hcov fun q =>
+  exact ⟨AlgebraicGeometry.IsZariskiLocalAtTarget.of_iSup_eq_top _ hcov fun q =>
     ((c q).isThickening_morphismRestrict_pullbackProj I hI hC h𝔛).1,
-    (IsZariskiLocalAtTarget.of_iSup_eq_top (P := @Surjective) _ hcov fun q =>
-      (⟨((c q).isThickening_morphismRestrict_pullbackProj I hI hC h𝔛).2⟩ : Surjective _)).surj⟩
+    (AlgebraicGeometry.IsZariskiLocalAtTarget.of_iSup_eq_top (P := @AlgebraicGeometry.Surjective) _ hcov fun q =>
+      (⟨((c q).isThickening_morphismRestrict_pullbackProj I hI hC h𝔛).2⟩ : AlgebraicGeometry.Surjective _)).surj⟩
 
 end Pullback
 
@@ -566,7 +568,7 @@ variable {𝔛 : McQuillanFormalScheme.{u}} (I : IdealSheaf 𝔛.obj)
   (hC : I.IsCutOutOn (IsWeakAffineFormalOpen 𝔛.obj)) (h𝔛 : IsMcQuillanFormalScheme 𝔛.obj)
 
 /-- A morphism `h_T → h_𝔛` acts by precomposition on its own point. -/
-theorem mcQuillanPoints_app_hom {T T' : Scheme.{u}}
+theorem mcQuillanPoints_app_hom {T T' : AlgebraicGeometry.Scheme.{u}}
     (t : yoneda.obj T ⟶ mcQuillanFormalSchemePoints 𝔛) (y : T' ⟶ T) :
     (t.app (op T') y).hom = schemeToLTRS.map y ≫ (yonedaEquiv t).hom := by
   rw [← map_yonedaEquiv]
@@ -577,12 +579,12 @@ by its sections over the weak affine formal opens, the morphism `h_{(𝔛, 𝒪_
 representable, and its base change along every point `T → 𝔛` of a scheme is a thickening of schemes
 `W → T`. -/
 theorem isThickening_presheaf_quotientMorphism :
-    MorphismProperty.presheaf (@Stacks.Thickenings.IsThickening : MorphismProperty Scheme.{u})
+    MorphismProperty.presheaf (@Stacks.Thickenings.IsThickening : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (I.quotientMorphism hI hC h𝔛) := by
   have : MorphismProperty.RespectsIso
-      (@Stacks.Thickenings.IsThickening : MorphismProperty Scheme.{u}) :=
+      (@Stacks.Thickenings.IsThickening : MorphismProperty AlgebraicGeometry.Scheme.{u}) :=
     MorphismProperty.IsStableUnderBaseChange.respectsIso
-      (P := (@Stacks.Thickenings.IsThickening : MorphismProperty Scheme.{u}))
+      (P := (@Stacks.Thickenings.IsThickening : MorphismProperty AlgebraicGeometry.Scheme.{u}))
   refine MorphismProperty.relative.of_exists fun T t => ?_
   set φ := (yonedaEquiv t).hom
   obtain ⟨k₀, hk₀, -⟩ := I.existsUnique_quotientPoint_factor hI hC h𝔛
@@ -632,7 +634,7 @@ theorem ext_ideal {X : LTRS.{u}} {I J : IdealSheaf X} (h : ∀ V, I.ideal V = J.
 include hC in
 /-- For an ideal sheaf cut out by its sections over the weak affine formal opens, a point of a
 scheme landing in a weak affine formal open `U` and killing `ℐ(U)` kills `ℐ`. -/
-theorem kills_of_isCutOutOn {T : Scheme.{u}} (f : schemeToLTRSObj T ⟶ 𝔛.obj) {U : Opens 𝔛.obj}
+theorem kills_of_isCutOutOn {T : AlgebraicGeometry.Scheme.{u}} (f : schemeToLTRSObj T ⟶ 𝔛.obj) {U : Opens 𝔛.obj}
     (hU : IsWeakAffineFormalOpen 𝔛.obj U) (hf : Set.range f.toHom.base ⊆ (U : Set 𝔛.obj))
     (hkill : ∀ t ∈ I.ideal U, (f.toHom.c.app (op U)).val t = 0) : I.Kills f :=
   kills_of_range_subset I f hf fun V hVU s hs =>
@@ -658,3 +660,4 @@ end Thickening
 end AlgebraicGeometry.LocallyTopologicallyRingedSpace.IdealSheaf
 
 end
+end Stacks

@@ -64,10 +64,10 @@ variable {C : Type u₁} [Category.{v₁} C] {J : GrothendieckTopology C}
 and cocontinuous functor into the slice that carries the structure sheaf to the structure
 sheaf.** -/
 theorem isPresentedByGlobalSections_pushforward_over {M : _root_.SheafOfModules.{w} R}
-    (hM : (M.over y).HasGlobalPresentation) :
-    ((_root_.SheafOfModules.pushforward.{w} ψ).obj (M.over y)).IsPresentedByGlobalSections := by
-  have h₀ : (M.over y).IsPresentedByGlobalSections :=
-    _root_.SheafOfModules.isPresentedByGlobalSections_of_hasGlobalPresentation_of_isTerminal
+    (hM : (SheafOfModules.HasGlobalPresentation (M.over y))) :
+    (IsPresentedByGlobalSections ((_root_.SheafOfModules.pushforward.{w} ψ).obj (M.over y))) := by
+  have h₀ : (IsPresentedByGlobalSections (M.over y)) :=
+    Root.SheafOfModules.isPresentedByGlobalSections_of_hasGlobalPresentation_of_isTerminal
       Over.mkIdTerminal hM
   have := @pushforward_preservesColimits.{u₂, v₂, w, max u₁ v₁, v₁, w} C' _ (Over y) _ J'
     (J.over y) inferInstance
@@ -133,11 +133,11 @@ sheaf of `R`-modules `M` with a global presentation over `y` (Stacks 03DL (6)) t
 continuous and cocontinuous functor, along which
 `Stacks.SheafOfModules.isPresentedByGlobalSections_pushforward_over` applies. -/
 theorem isPresentedByGlobalSections_pushforward_of_isTerminal {M : _root_.SheafOfModules.{w} R}
-    (hM : (M.over y).HasGlobalPresentation) :
-    ((_root_.SheafOfModules.pushforward.{w} χ).obj M).IsPresentedByGlobalSections := by
+    (hM : (SheafOfModules.HasGlobalPresentation (M.over y))) :
+    (IsPresentedByGlobalSections ((_root_.SheafOfModules.pushforward.{w} χ).obj M)) := by
   have := isContinuous_equivalenceOfIsTerminal_inverse J' he
   have := isCocontinuous_equivalenceOfIsTerminal_inverse J' he
-  have := Functor.isContinuous_overPost J' J σ e
+  have := CategoryTheory.Functor.isContinuous_overPost J' J σ e
   let v : C' ⥤ Over y := (Over.equivalenceOfIsTerminal he).inverse ⋙ Over.post σ ⋙ Over.map φ
   have : v.IsContinuous J' (J.over y) := Functor.isContinuous_comp _ _ _ (J'.over e) _
   have : (Over.post σ ⋙ Over.map φ).IsCocontinuous (J'.over e) (J.over y) :=

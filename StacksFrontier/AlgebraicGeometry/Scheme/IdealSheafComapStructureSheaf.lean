@@ -65,13 +65,13 @@ arbitrary `f`, because the hypothesis of the affine base-change theorem [Stacks,
 on the closed immersion `J.subschemeι` — which is affine — rather than on `f`. -/
 noncomputable def comapStructureSheafIso :
     (Scheme.Modules.pullback f).obj
-        ((Scheme.Modules.pushforward J.subschemeι).obj (Scheme.unitModule J.subscheme)) ≅
+        ((Scheme.Modules.pushforward J.subschemeι).obj (AlgebraicGeometry.Scheme.unitModule J.subscheme)) ≅
       (Scheme.Modules.pushforward (J.comap f).subschemeι).obj
-        (Scheme.unitModule (J.comap f).subscheme) :=
+        (AlgebraicGeometry.Scheme.unitModule (J.comap f).subscheme) :=
   AlgebraicGeometry.affinePushforwardBaseChangeIso
       (Stacks.Bertini.isPullback_subschemeι_comap J f).flip _ ≪≫
     (Scheme.Modules.pushforward (J.comap f).subschemeι).mapIso
-      (Scheme.Modules.pullbackUnitIso _)
+      (AlgebraicGeometry.Scheme.Modules.pullbackUnitIso _)
 
 end Stacks.IdealSheaf
 

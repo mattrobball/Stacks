@@ -246,7 +246,7 @@ abbrev cohomologyFunctor [IsTopologicalGroup G]
     [HasDerivedCategory.{d} (Stacks.Injectives.ContinuousModule.{u, v, max u v w} R G)]
     [HasDerivedCategory.{d} (ModuleCat.{max u v w} R)] (i : ℕ) :
     Stacks.Injectives.ContinuousModule.{u, v, max u v w} R G ⥤ ModuleCat.{max u v w} R :=
-  (continuousModuleInvariants.{u, v, max u v w} R G).rightDerivedPlus i
+  (CategoryTheory.Functor.rightDerivedPlus (continuousModuleInvariants.{u, v, max u v w} R G) i)
 
 end Invariants
 

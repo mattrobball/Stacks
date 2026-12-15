@@ -51,9 +51,10 @@ idempotent complete ([Stacks, Tag 05QW], the last conjunct of the omnibus theore
   09KL, 09KP and 09QH.
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 namespace DifferentialGradedModule
 
@@ -114,19 +115,19 @@ private lemma exists_factorThrough_stage_of_distTriang (G : ℕ → D) (t : ∀ 
     {a : V ⟶ V} (ha : ∀ n, σ n ≫ a = σ n - t n ≫ σ (n + 1))
     {L : D} {p : V ⟶ L} {q : L ⟶ V⟦(1 : ℤ)⟧}
     (hT : Pretriangulated.Triangle.mk a p q ∈ distTriang D)
-    (K : D) [hK : IsCompactObject.{u} K] (ζ : K ⟶ L) :
+    (K : D) [hK : CategoryTheory.IsCompactObject.{u} K] (ζ : K ⟶ L) :
     ∃ (n : ℕ) (ρ : K ⟶ G n), ρ ≫ σ n ≫ p = ζ := by
-  have : IsCompactObject.{u} (K⟦(-1 : ℤ)⟧) :=
-    (isCompactObject_iff_isCompactObject_obj (CategoryTheory.shiftFunctor D (-1 : ℤ)) K).mp hK
+  have : CategoryTheory.IsCompactObject.{u} (K⟦(-1 : ℤ)⟧) :=
+    (CategoryTheory.isCompactObject_iff_isCompactObject_obj (CategoryTheory.shiftFunctor D (-1 : ℤ)) K).mp hK
   have h0 : q ≫ a⟦(1 : ℤ)⟧' = 0 := Pretriangulated.comp_distTriang_mor_zero₃₁ _ hT
   have hζq : ζ ≫ q = 0 := by
-    refine Pretriangulated.eq_zero_of_comp_shift_map_eq_zero (b := a)
-      (fun g hg ↦ Pretriangulated.eq_zero_of_comp_eq_zero_of_isColimitCofan
+    refine CategoryTheory.Pretriangulated.eq_zero_of_comp_shift_map_eq_zero (b := a)
+      (fun g hg ↦ CategoryTheory.Pretriangulated.eq_zero_of_comp_eq_zero_of_isColimitCofan
         G t σ hσ ha _ g hg) _ ?_
     simp only [Category.assoc, h0, comp_zero]
   obtain ⟨ψ, hψ⟩ := Pretriangulated.Triangle.coyoneda_exact₃ _ hT _ hζq
   obtain ⟨n, ρ, hρ⟩ :=
-    Pretriangulated.exists_factor_comp_of_isColimitCofan G t σ hσ p
+    CategoryTheory.Pretriangulated.exists_factor_comp_of_isColimitCofan G t σ hσ p
       (leg_comp_eq_of_distTriang ha hT) K ψ
   exact ⟨n, ρ, hρ.symm.trans hψ.symm⟩
 
@@ -254,7 +255,7 @@ direct sum of differential graded modules is a finite sum of morphisms into the 
 right multiplication by a cocycle of the direct sum, and such a cocycle has finite support. -/
 private lemma surjective_cofanMap_toHomotopyCategory_shift (k : ℤ) {I : Type u} [DecidableEq I]
     (N : I → DifferentialGradedModule.{u, u, u} A) :
-    Function.Surjective (cofanMap ((toHomotopyCategory A).obj (shift (regularModule A) k))
+    Function.Surjective (CategoryTheory.cofanMap ((toHomotopyCategory A).obj (shift (regularModule A) k))
       fun i => (toHomotopyCategory A).map (directSumInj N i)) := by
   classical
   intro φ
@@ -297,7 +298,7 @@ private lemma surjective_cofanMap_toHomotopyCategory_shift (k : ℤ) {I : Type u
     rw [DirectSum.sum_support_of y]
     exact hy.symm
   rw [map_sum]
-  simp only [cofanMap_of, ← CategoryTheory.Functor.map_comp]
+  simp only [CategoryTheory.cofanMap_of, ← CategoryTheory.Functor.map_comp]
   rw [← CategoryTheory.Functor.map_sum, hsum, hg]
 
 end RegularModuleShift
@@ -310,12 +311,12 @@ sum of differential graded modules (Tag 09QI), and a morphism `A[k] ⟶ ⨁ᵢ N
 multiplication by a degree `-k` cocycle of the direct sum, hence a finite sum of morphisms into
 the summands. -/
 private lemma isCompactObject_toDerivedCategory_shift_regularModule (k : ℤ) :
-    IsCompactObject.{u} ((toHomotopyCategory A ⋙ (quasiIsomorphisms' A).Q).obj
+    CategoryTheory.IsCompactObject.{u} ((toHomotopyCategory A ⋙ (quasiIsomorphisms' A).Q).obj
       (shift (regularModule A) k)) := by
   classical
   constructor
   intro I _ E _
-  change Function.Bijective (cofanMap _ (Limits.Sigma.ι E))
+  change Function.Bijective (CategoryTheory.cofanMap _ (Limits.Sigma.ι E))
   set L := (quasiIsomorphisms' A).Q
   set Q := toHomotopyCategory A ⋙ L
   choose P a ha hP using fun i : I =>
@@ -347,8 +348,8 @@ private lemma isCompactObject_toDerivedCategory_shift_regularModule (k : ℤ) :
     have h1 : Limits.Sigma.ι E i ≫ d' ≫ d = Limits.Sigma.ι E i := by
       rw [← Category.assoc, hd' i, Category.assoc, hd i, Iso.inv_hom_id_assoc]
     simpa using h1
-  refine bijective_cofanMap_of_iso _ (fun i => Q.map (directSumInj P i)) (Limits.Sigma.ι E) e
-    ⟨d, d', hdd', hd'd⟩ hd ⟨injective_cofanMap _ _ hc, ?_⟩
+  refine CategoryTheory.bijective_cofanMap_of_iso _ (fun i => Q.map (directSumInj P i)) (Limits.Sigma.ι E) e
+    ⟨d, d', hdd', hd'd⟩ hd ⟨CategoryTheory.injective_cofanMap _ _ hc, ?_⟩
   intro ψ
   obtain ⟨φ, hφ⟩ := (map_q_bijective_of_leftOrthogonal
     (leftOrthogonal_acyclic_toHomotopyCategory_shift_regularModule A k)
@@ -360,12 +361,12 @@ private lemma isCompactObject_toDerivedCategory_shift_regularModule (k : ℤ) :
     conv_lhs => rw [← DirectSum.sum_support_of x]
     rw [map_sum]
     refine Finset.sum_congr rfl fun i _ => ?_
-    simp only [cofanMap_of]
+    simp only [CategoryTheory.cofanMap_of]
   refine ⟨∑ i ∈ DFinsupp.support x,
     DirectSum.of (fun i => (Q.obj (shift (regularModule A) k) ⟶ Q.obj (P i))) i
       (L.map (x i)), ?_⟩
   rw [map_sum]
-  simp only [cofanMap_of]
+  simp only [CategoryTheory.cofanMap_of]
   rw [← hφ, hφsum, CategoryTheory.Functor.map_sum]
   exact Finset.sum_congr rfl fun i _ =>
     (L.map_comp (x i) ((toHomotopyCategory A).map (directSumInj P i))).symm
@@ -375,11 +376,11 @@ object.** The compact objects are closed under isomorphisms and form a triangula
 (Tag 09QH), hence are closed under finite direct sums. -/
 private lemma isCompactObject_toDerivedCategory_coproduct_shifts {J : Type u} [Finite J]
     (k : J → ℤ) :
-    IsCompactObject.{u} ((toHomotopyCategory A ⋙ (quasiIsomorphisms' A).Q).obj
+    CategoryTheory.IsCompactObject.{u} ((toHomotopyCategory A ⋙ (quasiIsomorphisms' A).Q).obj
       (∐ fun j => shift (regularModule A) (k j))) := by
-  let C : ObjectProperty (derivedCategory' A) := IsCompactObject.{u}
+  let C : ObjectProperty (derivedCategory' A) := CategoryTheory.IsCompactObject.{u}
   obtain ⟨hcliso, hcltri, _⟩ :=
-    isClosedUnderIsomorphisms_isTriangulated_isSaturated_and_isIdempotentComplete_isCompactObject
+    CategoryTheory.isClosedUnderIsomorphisms_isTriangulated_isSaturated_and_isIdempotentComplete_isCompactObject
       (D := derivedCategory' A)
   have : C.IsClosedUnderIsomorphisms := hcliso
   have : C.IsTriangulated := hcltri
@@ -403,7 +404,7 @@ stages, and a morphism out of a compact object into a derived colimit factors th
 (Tag 094A). -/
 private lemma exists_factorThrough_propertyPFiltration_stage
     {P : DifferentialGradedModule.{u, u, u} A} (F : PropertyPFiltration P)
-    (E : derivedCategory' A) [IsCompactObject.{u} E]
+    (E : derivedCategory' A) [CategoryTheory.IsCompactObject.{u} E]
     (f : E ⟶ (toHomotopyCategory A ⋙ (quasiIsomorphisms' A).Q).obj P) :
     ∃ (n : ℕ) (g : E ⟶ (toHomotopyCategory A ⋙ (quasiIsomorphisms' A).Q).obj (F.F n)),
       g ≫ (toHomotopyCategory A ⋙ (quasiIsomorphisms' A).Q).map (F.ι n) = f := by
@@ -685,11 +686,11 @@ monomorphisms because their quotients are direct sums of shifts of the algebra, 
 the finite direct sums of shifts are compact. -/
 private lemma isCompactObject_of_hasFiniteCellFiltration
     {P : DifferentialGradedModule.{u, u, u} A} (hP : HasFiniteCellFiltration P) :
-    IsCompactObject.{u} ((toHomotopyCategory A ⋙ (quasiIsomorphisms' A).Q).obj P) := by
+    CategoryTheory.IsCompactObject.{u} ((toHomotopyCategory A ⋙ (quasiIsomorphisms' A).Q).obj P) := by
   obtain ⟨n, F, hzero, htop, hquot⟩ := hP
-  let C : ObjectProperty (derivedCategory' A) := IsCompactObject.{u}
+  let C : ObjectProperty (derivedCategory' A) := CategoryTheory.IsCompactObject.{u}
   obtain ⟨hcliso, hcltri, _⟩ :=
-    isClosedUnderIsomorphisms_isTriangulated_isSaturated_and_isIdempotentComplete_isCompactObject
+    CategoryTheory.isClosedUnderIsomorphisms_isTriangulated_isSaturated_and_isIdempotentComplete_isCompactObject
       (D := derivedCategory' A)
   have hC₁ : C.IsClosedUnderIsomorphisms := hcliso
   have hC₂ : C.IsTriangulated := hcltri
@@ -727,7 +728,7 @@ private lemma exists_factorThrough_hasFiniteCellFiltration
     (J : Fin (n + 1) → Type u) (k : ∀ i, J i → ℤ)
     (e : ∀ i : Fin (n + 1), cokernel (F.diagram.map (homOfLE (Nat.le_succ i.val))) ≅
       ∐ fun j : J i => shift (regularModule A') (k i j))
-    (E : derivedCategory' A') [IsCompactObject.{u} E]
+    (E : derivedCategory' A') [CategoryTheory.IsCompactObject.{u} E]
     (f : E ⟶ (toHomotopyCategory A' ⋙ (quasiIsomorphisms' A').Q).obj P) :
     ∃ (P' : DifferentialGradedModule.{u, u, u} A') (p : P' ⟶ P), HasFiniteCellFiltration P' ∧
       ∃ g : E ⟶ (toHomotopyCategory A' ⋙ (quasiIsomorphisms' A').Q).obj P',
@@ -748,7 +749,7 @@ filtration.** Replace the object by the image of a module `P` with a property-(P
 (Tag 094A), and then through a differential graded submodule of `FₙP` with a finite cell
 filtration (Tag 09R2). -/
 private lemma exists_retract_hasFiniteCellFiltration_of_isCompactObject
-    (E : derivedCategory' A) [IsCompactObject.{u} E] :
+    (E : derivedCategory' A) [CategoryTheory.IsCompactObject.{u} E] :
     ∃ P : DifferentialGradedModule.{u, u, u} A, HasFiniteCellFiltration P ∧
       ∃ (i : E ⟶ (toHomotopyCategory A ⋙ (quasiIsomorphisms' A).Q).obj P)
         (r : (toHomotopyCategory A ⋙ (quasiIsomorphisms' A).Q).obj P ⟶ E), i ≫ r = 𝟙 E := by
@@ -776,7 +777,7 @@ summand here, the derived category of a differential graded algebra being idempo
 @[stacks 09R3]
 theorem isCompactObject_iff_exists_retract_hasFiniteCellFiltration
     (A : DifferentialGradedAlgebra.{u, u} R) (E : derivedCategory' A) :
-    IsCompactObject.{u} E ↔
+    CategoryTheory.IsCompactObject.{u} E ↔
       ∃ P : DifferentialGradedModule.{u, u, u} A, HasFiniteCellFiltration P ∧
         ∃ (i : E ⟶ (toHomotopyCategory A ⋙ (quasiIsomorphisms' A).Q).obj P)
           (r : (toHomotopyCategory A ⋙ (quasiIsomorphisms' A).Q).obj P ⟶ E), i ≫ r = 𝟙 E := by
@@ -784,10 +785,11 @@ theorem isCompactObject_iff_exists_retract_hasFiniteCellFiltration
   · intro hE
     exact exists_retract_hasFiniteCellFiltration_of_isCompactObject E
   · rintro ⟨P, hP, i, r, hir⟩
-    exact isCompactObject_of_retract (isCompactObject_of_hasFiniteCellFiltration hP) i r hir
+    exact CategoryTheory.isCompactObject_of_retract (isCompactObject_of_hasFiniteCellFiltration hP) i r hir
 
 end Characterisation
 
 end DifferentialGradedModule
 
 end
+end Stacks

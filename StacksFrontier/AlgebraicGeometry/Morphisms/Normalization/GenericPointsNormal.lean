@@ -34,30 +34,33 @@ integral closedness transport along those ring isomorphisms.
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits TopologicalSpace
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.TopologicalSpace
 
 universe u
 
 namespace AlgebraicGeometry.Scheme
+open scoped _root_.AlgebraicGeometry _root_.AlgebraicGeometry.Scheme
 
 /-- The coproduct of the spectra of the residue fields at the generic points of a scheme is
 normal. -/
-public instance genericPointResidueSpectrum_isNormal (X : Scheme.{u}) :
+public instance genericPointResidueSpectrum_isNormal (X : AlgebraicGeometry.Scheme.{u}) :
     IsNormal (genericPointResidueSpectrum X) := by
   rw [isNormal_iff_stalk_normal]
   intro y
   unfold genericPointResidueSpectrum at y ⊢
-  obtain ⟨⟨η, z⟩, rfl⟩ := (sigmaMk
-    (fun η : genericPoints X ↦ Spec (.of (X.residueField η.val)))).surjective y
-  rw [sigmaMk_mk]
+  obtain ⟨⟨η, z⟩, rfl⟩ := (AlgebraicGeometry.sigmaMk
+    (fun η : genericPoints X ↦ AlgebraicGeometry.Spec (.of (X.residueField η.val)))).surjective y
+  rw [AlgebraicGeometry.sigmaMk_mk]
   let e := (asIso ((Sigma.ι (fun η : genericPoints X ↦
-    Spec (.of (X.residueField η.val))) η).stalkMap z)).commRingCatIsoToRingEquiv
-  let e' := (Spec.stalkIso (.of (X.residueField η.val)) z).commRingCatIsoToRingEquiv
-  have : IsDomain ((Spec (.of (X.residueField η.val))).presheaf.stalk z) :=
+    AlgebraicGeometry.Spec (.of (X.residueField η.val))) η).stalkMap z)).commRingCatIsoToRingEquiv
+  let e' := (AlgebraicGeometry.Spec.stalkIso (.of (X.residueField η.val)) z).commRingCatIsoToRingEquiv
+  have : IsDomain ((AlgebraicGeometry.Spec (.of (X.residueField η.val))).presheaf.stalk z) :=
     Function.Injective.isDomain e' e'.injective
-  have : IsIntegrallyClosed ((Spec (.of (X.residueField η.val))).presheaf.stalk z) :=
+  have : IsIntegrallyClosed ((AlgebraicGeometry.Spec (.of (X.residueField η.val))).presheaf.stalk z) :=
     IsIntegrallyClosed.of_equiv e'.symm
   have : IsDomain _ := Function.Injective.isDomain e e.injective
   exact ⟨this, IsIntegrallyClosed.of_equiv e.symm⟩
 
 end AlgebraicGeometry.Scheme
+end Stacks

@@ -73,20 +73,22 @@ sites quasi-coherence is used: the sections of `𝓕^a` over `T → S` are those
 * [Stacks Project, Tag 08H8](https://stacks.math.columbia.edu/tag/08H8)
 -/
 
+namespace Stacks
 @[expose] public section
 
 universe u
 
 namespace AlgebraicGeometry.Cells05VG
+open scoped _root_.AlgebraicGeometry
 
 /-! ### The big sites `(Sch/S)_τ` -/
 
 /-- **Descent, Lemma 05VG, flat, on the big site `(Sch/S)_Zar`.**  A quasi-coherent
 `𝒪_S`-module `𝓕` is flat if and only if `𝓕^a` is flat as an `𝒪`-module on `(Sch/S)_Zar`. -/
 @[stacks 05VG "flat, big site (Sch/S)_Zar"]
-theorem isFlat_iff_baseAssociatedModule_zariski (B : BigFppfSite.{u}) (S : Scheme.{u})
+theorem isFlat_iff_baseAssociatedModule_zariski (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u})
     (hS : B.Contains S) (𝓕 : S.Modules) [𝓕.IsQuasicoherent] :
-    Stacks.SheafOfModules.IsFlat.{u, u, u, u} (O := S.zariskiRingedSite.O) 𝓕 ↔
+    Stacks.SheafOfModules.IsFlat.{u, u, u, u} (O := (AlgebraicGeometry.Scheme.zariskiRingedSite S).O) 𝓕 ↔
       Stacks.SheafOfModules.IsFlat.{u, u + 1, u, u}
         (O := (BigFppfOver.baseRingedSite B S hS .zariski).O)
         ((BigFppfOver.baseAssociatedModule B S hS .zariski).obj 𝓕) :=
@@ -95,9 +97,9 @@ theorem isFlat_iff_baseAssociatedModule_zariski (B : BigFppfSite.{u}) (S : Schem
 /-- **Descent, Lemma 05VG, flat, on the big site `(Sch/S)_étale`.**  A quasi-coherent
 `𝒪_S`-module `𝓕` is flat if and only if `𝓕^a` is flat as an `𝒪`-module on `(Sch/S)_étale`. -/
 @[stacks 05VG "flat, big site (Sch/S)_étale"]
-theorem isFlat_iff_baseAssociatedModule_etale (B : BigFppfSite.{u}) (S : Scheme.{u})
+theorem isFlat_iff_baseAssociatedModule_etale (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u})
     (hS : B.Contains S) (𝓕 : S.Modules) [𝓕.IsQuasicoherent] :
-    Stacks.SheafOfModules.IsFlat.{u, u, u, u} (O := S.zariskiRingedSite.O) 𝓕 ↔
+    Stacks.SheafOfModules.IsFlat.{u, u, u, u} (O := (AlgebraicGeometry.Scheme.zariskiRingedSite S).O) 𝓕 ↔
       Stacks.SheafOfModules.IsFlat.{u, u + 1, u, u}
         (O := (BigFppfOver.baseRingedSite B S hS .etale).O)
         ((BigFppfOver.baseAssociatedModule B S hS .etale).obj 𝓕) :=
@@ -106,9 +108,9 @@ theorem isFlat_iff_baseAssociatedModule_etale (B : BigFppfSite.{u}) (S : Scheme.
 /-- **Descent, Lemma 05VG, flat, on the big site `(Sch/S)_smooth`.**  A quasi-coherent
 `𝒪_S`-module `𝓕` is flat if and only if `𝓕^a` is flat as an `𝒪`-module on `(Sch/S)_smooth`. -/
 @[stacks 05VG "flat, big site (Sch/S)_smooth"]
-theorem isFlat_iff_baseAssociatedModule_smooth (B : BigFppfSite.{u}) (S : Scheme.{u})
+theorem isFlat_iff_baseAssociatedModule_smooth (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u})
     (hS : B.Contains S) (𝓕 : S.Modules) [𝓕.IsQuasicoherent] :
-    Stacks.SheafOfModules.IsFlat.{u, u, u, u} (O := S.zariskiRingedSite.O) 𝓕 ↔
+    Stacks.SheafOfModules.IsFlat.{u, u, u, u} (O := (AlgebraicGeometry.Scheme.zariskiRingedSite S).O) 𝓕 ↔
       Stacks.SheafOfModules.IsFlat.{u, u + 1, u, u}
         (O := (BigFppfOver.baseRingedSite B S hS .smooth).O)
         ((BigFppfOver.baseAssociatedModule B S hS .smooth).obj 𝓕) :=
@@ -118,9 +120,9 @@ theorem isFlat_iff_baseAssociatedModule_smooth (B : BigFppfSite.{u}) (S : Scheme
 `𝒪_S`-module `𝓕` is flat if and only if `𝓕^a` is flat as an `𝒪`-module on
 `(Sch/S)_syntomic`. -/
 @[stacks 05VG "flat, big site (Sch/S)_syntomic"]
-theorem isFlat_iff_baseAssociatedModule_syntomic (B : BigFppfSite.{u}) (S : Scheme.{u})
+theorem isFlat_iff_baseAssociatedModule_syntomic (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u})
     (hS : B.Contains S) (𝓕 : S.Modules) [𝓕.IsQuasicoherent] :
-    Stacks.SheafOfModules.IsFlat.{u, u, u, u} (O := S.zariskiRingedSite.O) 𝓕 ↔
+    Stacks.SheafOfModules.IsFlat.{u, u, u, u} (O := (AlgebraicGeometry.Scheme.zariskiRingedSite S).O) 𝓕 ↔
       Stacks.SheafOfModules.IsFlat.{u, u + 1, u, u}
         (O := (BigFppfOver.baseRingedSite B S hS .syntomic).O)
         ((BigFppfOver.baseAssociatedModule B S hS .syntomic).obj 𝓕) :=
@@ -129,9 +131,9 @@ theorem isFlat_iff_baseAssociatedModule_syntomic (B : BigFppfSite.{u}) (S : Sche
 /-- **Descent, Lemma 05VG, flat, on the big site `(Sch/S)_fppf`.**  A quasi-coherent
 `𝒪_S`-module `𝓕` is flat if and only if `𝓕^a` is flat as an `𝒪`-module on `(Sch/S)_fppf`. -/
 @[stacks 05VG "flat, big site (Sch/S)_fppf"]
-theorem isFlat_iff_baseAssociatedModule_fppf (B : BigFppfSite.{u}) (S : Scheme.{u})
+theorem isFlat_iff_baseAssociatedModule_fppf (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u})
     (hS : B.Contains S) (𝓕 : S.Modules) [𝓕.IsQuasicoherent] :
-    Stacks.SheafOfModules.IsFlat.{u, u, u, u} (O := S.zariskiRingedSite.O) 𝓕 ↔
+    Stacks.SheafOfModules.IsFlat.{u, u, u, u} (O := (AlgebraicGeometry.Scheme.zariskiRingedSite S).O) 𝓕 ↔
       Stacks.SheafOfModules.IsFlat.{u, u + 1, u, u}
         (O := (BigFppfOver.baseRingedSite B S hS .fppf).O)
         ((BigFppfOver.baseAssociatedModule B S hS .fppf).obj 𝓕) :=
@@ -145,9 +147,9 @@ is flat if and only if `𝓕^a` is flat as an `𝒪`-module on `S_Zar`.
 Quasi-coherence is the source's hypothesis and is not used:
 `AlgebraicGeometry.SmallZariski.isFlat_iff_associatedModule` holds for every `𝒪_S`-module. -/
 @[stacks 05VG "flat, small site S_Zar"]
-theorem isFlat_iff_smallZariskiAssociatedModule (B : BigZariskiSite.{u}) (S : Scheme.{u})
+theorem isFlat_iff_smallZariskiAssociatedModule (B : BigZariskiSite.{u}) (S : AlgebraicGeometry.Scheme.{u})
     (hS : B.Contains S) (𝓕 : S.Modules) [𝓕.IsQuasicoherent] :
-    Stacks.SheafOfModules.IsFlat.{u, u, u, u} (O := S.zariskiRingedSite.O) 𝓕 ↔
+    Stacks.SheafOfModules.IsFlat.{u, u, u, u} (O := (AlgebraicGeometry.Scheme.zariskiRingedSite S).O) 𝓕 ↔
       Stacks.SheafOfModules.IsFlat.{u, u + 1, u, u}
         (O := (smallZariskiRingedSite B S hS).O)
         ((SmallZariski.associatedModule B S hS).obj 𝓕) :=
@@ -159,9 +161,9 @@ theorem isFlat_iff_smallZariskiAssociatedModule (B : BigZariskiSite.{u}) (S : Sc
 Quasi-coherence is the source's hypothesis and is not used:
 `AlgebraicGeometry.SmallEtale.isFlat_associatedModule_iff` holds for every `𝒪_S`-module. -/
 @[stacks 05VG "flat, small site S_étale"]
-theorem isFlat_iff_smallEtaleAssociatedModule (B : BigEtaleSite.{u}) (S : Scheme.{u})
+theorem isFlat_iff_smallEtaleAssociatedModule (B : BigEtaleSite.{u}) (S : AlgebraicGeometry.Scheme.{u})
     (hS : B.Contains S) (𝓕 : S.Modules) [𝓕.IsQuasicoherent] :
-    Stacks.SheafOfModules.IsFlat.{u, u, u, u} (O := S.zariskiRingedSite.O) 𝓕 ↔
+    Stacks.SheafOfModules.IsFlat.{u, u, u, u} (O := (AlgebraicGeometry.Scheme.zariskiRingedSite S).O) 𝓕 ↔
       Stacks.SheafOfModules.IsFlat.{u, u + 1, u, u}
         (O := (smallEtaleRingedSite B S hS).O)
         ((SmallEtale.associatedModule B S hS).obj 𝓕) :=
@@ -170,9 +172,9 @@ theorem isFlat_iff_smallEtaleAssociatedModule (B : BigEtaleSite.{u}) (S : Scheme
 /-- **Descent, Lemma 05VG, flat, on the small site `S_smooth`.**  A quasi-coherent
 `𝒪_S`-module `𝓕` is flat if and only if `𝓕^a` is flat as an `𝒪`-module on `S_smooth`. -/
 @[stacks 05VG "flat, small site S_smooth"]
-theorem isFlat_iff_smallFlatSiteAssociatedModule_smooth (B : BigFppfSite.{u}) (S : Scheme.{u})
+theorem isFlat_iff_smallFlatSiteAssociatedModule_smooth (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u})
     (hS : B.Contains S) (𝓕 : S.Modules) [𝓕.IsQuasicoherent] :
-    Stacks.SheafOfModules.IsFlat.{u, u, u, u} (O := S.zariskiRingedSite.O) 𝓕 ↔
+    Stacks.SheafOfModules.IsFlat.{u, u, u, u} (O := (AlgebraicGeometry.Scheme.zariskiRingedSite S).O) 𝓕 ↔
       Stacks.SheafOfModules.IsFlat.{u, u + 1, u, u}
         (O := (SmallFlatSite.ringedSite B S hS .smooth).O)
         ((SmallFlatSite.associatedModule B S hS .smooth).obj 𝓕) :=
@@ -182,8 +184,8 @@ theorem isFlat_iff_smallFlatSiteAssociatedModule_smooth (B : BigFppfSite.{u}) (S
 `𝒪_S`-module `𝓕` is flat if and only if `𝓕^a` is flat as an `𝒪`-module on `S_syntomic`. -/
 @[stacks 05VG "flat, small site S_syntomic"]
 theorem isFlat_iff_smallFlatSiteAssociatedModule_syntomic (B : BigFppfSite.{u})
-    (S : Scheme.{u}) (hS : B.Contains S) (𝓕 : S.Modules) [𝓕.IsQuasicoherent] :
-    Stacks.SheafOfModules.IsFlat.{u, u, u, u} (O := S.zariskiRingedSite.O) 𝓕 ↔
+    (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S) (𝓕 : S.Modules) [𝓕.IsQuasicoherent] :
+    Stacks.SheafOfModules.IsFlat.{u, u, u, u} (O := (AlgebraicGeometry.Scheme.zariskiRingedSite S).O) 𝓕 ↔
       Stacks.SheafOfModules.IsFlat.{u, u + 1, u, u}
         (O := (SmallFlatSite.ringedSite B S hS .syntomic).O)
         ((SmallFlatSite.associatedModule B S hS .syntomic).obj 𝓕) :=
@@ -192,9 +194,9 @@ theorem isFlat_iff_smallFlatSiteAssociatedModule_syntomic (B : BigFppfSite.{u})
 /-- **Descent, Lemma 05VG, flat, on the small site `S_fppf`.**  A quasi-coherent `𝒪_S`-module
 `𝓕` is flat if and only if `𝓕^a` is flat as an `𝒪`-module on `S_fppf`. -/
 @[stacks 05VG "flat, small site S_fppf"]
-theorem isFlat_iff_smallFlatSiteAssociatedModule_fppf (B : BigFppfSite.{u}) (S : Scheme.{u})
+theorem isFlat_iff_smallFlatSiteAssociatedModule_fppf (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u})
     (hS : B.Contains S) (𝓕 : S.Modules) [𝓕.IsQuasicoherent] :
-    Stacks.SheafOfModules.IsFlat.{u, u, u, u} (O := S.zariskiRingedSite.O) 𝓕 ↔
+    Stacks.SheafOfModules.IsFlat.{u, u, u, u} (O := (AlgebraicGeometry.Scheme.zariskiRingedSite S).O) 𝓕 ↔
       Stacks.SheafOfModules.IsFlat.{u, u + 1, u, u}
         (O := (SmallFlatSite.ringedSite B S hS .fppf).O)
         ((SmallFlatSite.associatedModule B S hS .fppf).obj 𝓕) :=
@@ -203,3 +205,4 @@ theorem isFlat_iff_smallFlatSiteAssociatedModule_fppf (B : BigFppfSite.{u}) (S :
 end AlgebraicGeometry.Cells05VG
 
 end
+end Stacks

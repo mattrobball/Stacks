@@ -66,7 +66,9 @@ ideal is a localization of `R` at a prime of smaller height, and Nagata's criter
 * [Stacks Project, Tag 0AG0](https://stacks.math.columbia.edu/tag/0AG0)
 -/
 
+namespace Stacks
 namespace IsRegularLocalRing
+open scoped _root_.IsRegularLocalRing
 
 /-! ### The Picard group of a localization at an element -/
 
@@ -74,7 +76,7 @@ section
 
 universe u
 
-open CategoryTheory Limits IsLocalRing
+open _root_.CategoryTheory Limits _root_.IsLocalRing
 
 private theorem det_zero_iff_free {A : Type u} [CommRing A]
     (det : K0 A →+ Additive (CommRing.Pic A))
@@ -345,7 +347,7 @@ section
 
 universe u v
 
-open TensorProduct
+open _root_.TensorProduct
 
 private lemma isPrincipal_of_invertible_of_pic_subsingleton
     {R : Type*} [CommRing R] [IsDomain R] (I : Ideal R) [Module.Invertible R I]
@@ -463,7 +465,7 @@ private lemma uniqueFactorizationMonoid_of_locally_ufd_of_pic_subsingleton
 group is a unique factorization domain.** Each height-one prime is locally principal, hence an
 invertible module, hence principal. -/
 @[ega "IV 21.7.6" "Affine integral case"]
-public alias _root_.UniqueFactorizationMonoid.of_localization_maximal_of_pic_subsingleton :=
+public alias _root_.Stacks.UniqueFactorizationMonoid.of_localization_maximal_of_pic_subsingleton :=
   uniqueFactorizationMonoid_of_locally_ufd_of_pic_subsingleton
 
 private lemma exists_prime_parameter (R : Type*) [CommRing R] [IsRegularLocalRing R]
@@ -558,3 +560,4 @@ public theorem uniqueFactorizationMonoid
 end
 
 end IsRegularLocalRing
+end Stacks

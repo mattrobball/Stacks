@@ -63,31 +63,33 @@ which this file's definition makes expressible immediately. Neither is used by a
 * [Stacks Project, Tag 01VX](https://stacks.math.columbia.edu/tag/01VX)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- A morphism of schemes is *quasi-projective* when it is of finite type — locally of finite type
 and quasi-compact — and the source carries an invertible sheaf that is ample relative to it. -/
 @[stacks 01VW "quasi-projective", ega "II 5.3.1"]
-public abbrev IsQuasiProjective {X S : Scheme.{u}} (f : X ⟶ S) : Prop :=
-  (LocallyOfFiniteType f ∧ QuasiCompact f) ∧
+public abbrev IsQuasiProjective {X S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S) : Prop :=
+  (AlgebraicGeometry.LocallyOfFiniteType f ∧ AlgebraicGeometry.QuasiCompact f) ∧
     ∃ L : X.Modules, ∃ hL : AlgebraicGeometry.SheafOfModules.IsInvertible X.presheaf
         X.ringCatSheaf.property L,
       letI :
           AlgebraicGeometry.SheafOfModules.IsInvertible X.presheaf X.ringCatSheaf.property L := hL
       Stacks.RelativeAmple.IsRelativelyAmple f L
 
-variable {X S : Scheme.{u}} {f : X ⟶ S}
+variable {X S : AlgebraicGeometry.Scheme.{u}} {f : X ⟶ S}
 
 /-- A morphism is quasi-projective precisely when it is locally of finite type, quasi-compact, and
 admits an invertible sheaf that is ample relative to it. -/
 public theorem isQuasiProjective_iff :
-    IsQuasiProjective f ↔ ((LocallyOfFiniteType f ∧ QuasiCompact f) ∧
+    IsQuasiProjective f ↔ ((AlgebraicGeometry.LocallyOfFiniteType f ∧ AlgebraicGeometry.QuasiCompact f) ∧
       ∃ L : X.Modules, ∃ hL : AlgebraicGeometry.SheafOfModules.IsInvertible X.presheaf
           X.ringCatSheaf.property L,
         letI : AlgebraicGeometry.SheafOfModules.IsInvertible X.presheaf
@@ -100,12 +102,12 @@ namespace IsQuasiProjective
 /-- **Stacks Project, Tag 01VX, quasi-projective case.** A quasi-projective morphism is locally
 of finite type; here this is part of the definition. -/
 @[stacks 01VX "finite_type"]
-public theorem locallyOfFiniteType (h : IsQuasiProjective f) : LocallyOfFiniteType f := h.1.1
+public theorem locallyOfFiniteType (h : IsQuasiProjective f) : AlgebraicGeometry.LocallyOfFiniteType f := h.1.1
 
 /-- **Stacks Project, Tag 01VX, quasi-projective case.** A quasi-projective morphism is
 quasi-compact; here this is part of the definition. -/
 @[stacks 01VX "finite_type"]
-public theorem quasiCompact (h : IsQuasiProjective f) : QuasiCompact f := h.1.2
+public theorem quasiCompact (h : IsQuasiProjective f) : AlgebraicGeometry.QuasiCompact f := h.1.2
 
 /-- A quasi-projective morphism admits an invertible sheaf that is ample relative to it. -/
 public theorem exists_isRelativelyAmple (h : IsQuasiProjective f) :
@@ -118,7 +120,7 @@ public theorem exists_isRelativelyAmple (h : IsQuasiProjective f) :
 
 /-- A morphism locally of finite type that admits a relatively ample invertible sheaf is
 quasi-projective; quasi-compactness comes from the relatively ample sheaf. -/
-public theorem mk' (hft : LocallyOfFiniteType f) (L : X.Modules)
+public theorem mk' (hft : AlgebraicGeometry.LocallyOfFiniteType f) (L : X.Modules)
     [hL : AlgebraicGeometry.SheafOfModules.IsInvertible X.presheaf X.ringCatSheaf.property L]
     (hL' : Stacks.RelativeAmple.IsRelativelyAmple f L) : IsQuasiProjective f :=
   ⟨⟨hft, hL'.1⟩, L, hL, hL'⟩
@@ -128,3 +130,4 @@ end IsQuasiProjective
 end AlgebraicGeometry
 
 end
+end Stacks

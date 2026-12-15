@@ -67,7 +67,7 @@ lemma derivedUnit_isIsoOnKInjective
     [RF.IsRightDerivedFunctor α (HomotopyCategory.quasiIso C (.up ℤ))]
     (I : CochainComplex C ℤ) [I.IsKInjective] :
     IsIso (α.app ((HomotopyCategory.quotient C (.up ℤ)).obj I)) :=
-  (Functor.hasPointwiseRightDerivedFunctor_and_isIso_app_of_exists_quasiIso_isKInjective.{v, vH, wD,
+  (CategoryTheory.Functor.hasPointwiseRightDerivedFunctor_and_isIso_app_of_exists_quasiIso_isKInjective.{v, vH, wD,
     u, uH, max u v}
     F enoughKInjectives).2 DerivedCategory.Qh RF α I inferInstance
 
@@ -99,7 +99,7 @@ lemma rightDerived_of_kInjectives
       IsIso (α.app ((HomotopyCategory.quotient C (.up ℤ)).obj I))) :
     RF.IsRightDerivedFunctor α (HomotopyCategory.quasiIso C (.up ℤ)) := by
   let _ :=
-    (Functor.hasPointwiseRightDerivedFunctor_and_isIso_app_of_exists_quasiIso_isKInjective.{v, vH,
+    (CategoryTheory.Functor.hasPointwiseRightDerivedFunctor_and_isIso_app_of_exists_quasiIso_isKInjective.{v, vH,
       wD, u, uH, max u v}
     F enoughKInjectives).1
   let R := F.totalRightDerived DerivedCategory.Qh (HomotopyCategory.quasiIso C (.up ℤ))

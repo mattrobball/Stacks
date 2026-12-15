@@ -75,9 +75,10 @@ them in the site, which is a change of shape and not a new assertion.
 * [Stacks Project, Tag 07TD](https://stacks.math.columbia.edu/tag/07TD)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits TopologicalSpace
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.TopologicalSpace
 
 universe u
 
@@ -169,7 +170,7 @@ theorem existsUnique_normSpaceSchemeMap (k : U₂ ⟶ U₁)
       g ≫ Scheme.normalization ((BigFppfOver.toScheme B S hS).obj U₁) hU₁ =
         Scheme.normalization ((BigFppfOver.toScheme B S hS).obj U₂) hU₂ ≫
           (BigFppfOver.toScheme B S hS).map k := by
-  have _ : _root_.AlgebraicGeometry.IsNormal
+  have _ : IsNormal
       (Scheme.normalizationScheme ((BigFppfOver.toScheme B S hS).obj U₂) hU₂) :=
     Scheme.isNormal_normalizationScheme _ hU₂
   exact Scheme.existsUnique_lift_normalization hU₁ _ fun η =>
@@ -398,3 +399,4 @@ lemma surjective_toScheme_map_normSpaceMap (k : U₂ ⟶ U₁)
 end AlgebraicGeometry.Space
 
 end
+end Stacks

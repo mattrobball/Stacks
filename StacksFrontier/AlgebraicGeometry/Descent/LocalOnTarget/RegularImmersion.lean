@@ -96,10 +96,11 @@ ring-level input is `Koszul.regular_ideals_of_faithfullyFlat`, Stacks tag 068N.
 * [Stacks Project, Tag 068N](https://stacks.math.columbia.edu/tag/068N)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits MorphismProperty Opposite TopologicalSpace
-open AlgebraicGeometry
+open _root_.CategoryTheory _root_.CategoryTheory.Limits MorphismProperty Opposite _root_.TopologicalSpace
+open _root_.AlgebraicGeometry
 open Stacks.AlgebraicGeometry
 open Stacks.AlgebraicGeometry.RegularIdealSheaf
 
@@ -260,7 +261,7 @@ private theorem forall_exists_isKoszulSequenceExactOn_iff_kerGeneratedBy
     (D : ℕ → Prop) (Seq : ∀ {A : Type u} [CommRing A] {r : ℕ}, (Fin r → A) → Prop)
     {Z X : Scheme.{u}} (j : Z ⟶ X) [QuasiCompact j]
     (hgerm : ∀ (U : Opens X.toLocallyRingedSpace.toRingedSpace) {r : ℕ}
-      (f : Fin r → X.presheaf.obj (op U)), IsKoszulSequenceExactOn _ U f D ↔
+      (f : Fin r → X.presheaf.obj (Opposite.op U)), IsKoszulSequenceExactOn _ U f D ↔
         ∀ (y : X) (hy : y ∈ U), Seq (germFamily X.toLocallyRingedSpace.toRingedSpace U f y hy))
     (haff : ∀ {U : X.Opens}, IsAffineOpen U → ∀ {r : ℕ} (f : Fin r → Γ(X, U)),
       (∀ (y : X) (hy : y ∈ U), Seq (germFamily X.toLocallyRingedSpace.toRingedSpace U f y hy)) ↔
@@ -421,3 +422,4 @@ theorem kerGeneratedBy_iso_comp
 end AlgebraicGeometry
 
 end
+end Stacks

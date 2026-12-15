@@ -48,15 +48,17 @@ untagged.
   relative differentials of a morphism of schemes.
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u
 
 namespace AlgebraicGeometry.Scheme
+open scoped _root_.AlgebraicGeometry _root_.AlgebraicGeometry.Scheme
 
-variable {X Y : Scheme.{u}} (f : X ⟶ Y)
+variable {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y)
 
 /-- **Stacks 0D0J, degree zero.** The degree `0` cohomology sheaf of the naive cotangent
 complex `NL_{X/Y}` of a morphism of schemes is the sheaf of relative differentials
@@ -80,3 +82,4 @@ theorem isQuasicoherent_homology_naiveCotangentComplex_zero :
 end AlgebraicGeometry.Scheme
 
 end
+end Stacks

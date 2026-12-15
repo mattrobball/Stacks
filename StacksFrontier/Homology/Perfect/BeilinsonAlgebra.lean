@@ -59,8 +59,9 @@ finite.
 
 @[expose] public section
 
-open CategoryTheory
-open CategoryTheory.Limits
+namespace Stacks
+open _root_.CategoryTheory
+open _root_.CategoryTheory.Limits
 
 attribute [local instance] HasDerivedCategory.standard
 
@@ -87,7 +88,7 @@ private lemma moduleCat_isCompactObject_of_finite
     {R : Type u} [Ring R] {M : Type v} [AddCommGroup M] [Module R M]
     [HasCoproducts.{v} (ModuleCat.{v} R)]
     (hM : Module.Finite R M) :
-    IsCompactObject.{v} (ModuleCat.of R M) := by
+    CategoryTheory.IsCompactObject.{v} (ModuleCat.of R M) := by
   classical
   let : Preadditive (ModuleCat.{v} R) := ModuleCat.instPreadditive
   let : Module.Finite R M := hM
@@ -439,7 +440,7 @@ private lemma diagonalRow_finiteLength
 private lemma diagonalRow_isCompact_small
     (k : Type u) [Field k] (n : ℕ) [Small.{v} (beilinsonAlgebra k n)]
     (i : Fin (n + 1)) :
-    IsCompactObject.{v} ((DerivedCategory.singleFunctor
+    CategoryTheory.IsCompactObject.{v} ((DerivedCategory.singleFunctor
       (ModuleCat.{v} ((beilinsonAlgebra k n)ᵐᵒᵖ)) 0).obj
       (ModuleCat.of ((beilinsonAlgebra k n)ᵐᵒᵖ)
         (Shrink.{v} (LinearMap.range (LinearMap.mulRight ((beilinsonAlgebra k n)ᵐᵒᵖ)
@@ -455,7 +456,7 @@ private lemma diagonalRow_isCompact_small
     Module.Finite.equiv (Shrink.linearEquiv R row).symm
   have : Projective (ModuleCat.of R (Shrink.{v} row)) :=
     ModuleCat.projective_of_categoryTheory_projective _
-  have : IsCompactObject.{v} (ModuleCat.of R (Shrink.{v} row)) :=
+  have : CategoryTheory.IsCompactObject.{v} (ModuleCat.of R (Shrink.{v} row)) :=
     CompactSupport.moduleCat_isCompactObject_of_finite (R := R) (M := Shrink.{v} row) inferInstance
   exact StacksDraft.Perfect.isCompactObject_derived_single _ 0
 
@@ -514,9 +515,9 @@ private lemma isCompactObject_single_of_isFiniteLength_of_vanishesAtLE
     (hvanish : VanishesAtLE R M e i)
     (hSimple : ∀ (N : Type v) [AddCommGroup N] [Module R N] [IsSimpleModule R N],
       VanishesAtLE R N e i →
-      IsCompactObject.{v} ((DerivedCategory.singleFunctor (ModuleCat.{v} R) 0).obj
+      CategoryTheory.IsCompactObject.{v} ((DerivedCategory.singleFunctor (ModuleCat.{v} R) 0).obj
         (ModuleCat.of R N))) :
-    IsCompactObject.{v} ((DerivedCategory.singleFunctor (ModuleCat.{v} R) 0).obj
+    CategoryTheory.IsCompactObject.{v} ((DerivedCategory.singleFunctor (ModuleCat.{v} R) 0).obj
       (ModuleCat.of R M)) := by
   induction hM with
   | @of_subsingleton M _ _ hsub =>
@@ -549,15 +550,15 @@ private lemma isCompactObject_single_of_isFiniteLength_of_vanishesAtLE
       let T := hSq.singleTriangle.invRotate
       have hT : T ∈ distTriang (DerivedCategory (ModuleCat.{v} R)) :=
         Pretriangulated.inv_rot_of_distTriang _ hSq.singleTriangle_distinguished
-      have hfirst : IsCompactObject.{v} T.obj₁ := by
-        change IsCompactObject.{v} (((DerivedCategory.singleFunctor (ModuleCat.{v} R) 0).obj
+      have hfirst : CategoryTheory.IsCompactObject.{v} T.obj₁ := by
+        change CategoryTheory.IsCompactObject.{v} (((DerivedCategory.singleFunctor (ModuleCat.{v} R) 0).obj
           (ModuleCat.of R (M ⧸ N)))⟦(-1 : ℤ)⟧)
-        exact isCompactObject_shift (hSimple (M ⧸ N) hQvanish) (-1)
-      have hsecond : IsCompactObject.{v} T.obj₂ := by
-        change IsCompactObject.{v} ((DerivedCategory.singleFunctor (ModuleCat.{v} R) 0).obj
+        exact CategoryTheory.isCompactObject_shift (hSimple (M ⧸ N) hQvanish) (-1)
+      have hsecond : CategoryTheory.IsCompactObject.{v} T.obj₂ := by
+        change CategoryTheory.IsCompactObject.{v} ((DerivedCategory.singleFunctor (ModuleCat.{v} R) 0).obj
           (ModuleCat.of R N))
         exact ih hNvanish
-      have hthird : IsCompactObject.{v} T.obj₃ :=
+      have hthird : CategoryTheory.IsCompactObject.{v} T.obj₃ :=
         CategoryTheory.isCompactObject_obj₃ T hT hfirst hsecond
       simpa [T, S, ModuleCat.shortComplexOfConj] using hthird
 
@@ -566,9 +567,9 @@ private lemma isCompactObject_single_of_isFiniteLength
     {M : Type v} [AddCommGroup M] [Module R M]
     (hM : IsFiniteLength R M)
     (hSimple : ∀ (N : Type v) [AddCommGroup N] [Module R N] [IsSimpleModule R N],
-      IsCompactObject.{v} ((DerivedCategory.singleFunctor (ModuleCat.{v} R) 0).obj
+      CategoryTheory.IsCompactObject.{v} ((DerivedCategory.singleFunctor (ModuleCat.{v} R) 0).obj
         (ModuleCat.of R N))) :
-    IsCompactObject.{v} ((DerivedCategory.singleFunctor (ModuleCat.{v} R) 0).obj
+    CategoryTheory.IsCompactObject.{v} ((DerivedCategory.singleFunctor (ModuleCat.{v} R) 0).obj
       (ModuleCat.of R M)) :=
   isCompactObject_single_of_isFiniteLength_of_vanishesAtLE (n := 0)
     (fun _ => 0) 0 hM (by simp [VanishesAtLE]) (fun N _ _ _ _ => hSimple N)
@@ -584,10 +585,10 @@ private lemma diagonalSimple_isCompact_of_compact_successors
       [IsSimpleModule ((beilinsonAlgebra k n)ᵐᵒᵖ) M],
       VanishesAtLE ((beilinsonAlgebra k n)ᵐᵒᵖ) M
         (fun l => MulOpposite.op (diagonalIdempotent k n l)) j →
-      IsCompactObject.{v} ((DerivedCategory.singleFunctor
+      CategoryTheory.IsCompactObject.{v} ((DerivedCategory.singleFunctor
         (ModuleCat.{v} ((beilinsonAlgebra k n)ᵐᵒᵖ)) 0).obj
           (ModuleCat.of ((beilinsonAlgebra k n)ᵐᵒᵖ) M))) :
-    IsCompactObject.{v} ((DerivedCategory.singleFunctor
+    CategoryTheory.IsCompactObject.{v} ((DerivedCategory.singleFunctor
       (ModuleCat.{v} ((beilinsonAlgebra k n)ᵐᵒᵖ)) 0).obj
         (ModuleCat.of ((beilinsonAlgebra k n)ᵐᵒᵖ) N)) := by
   let A := beilinsonAlgebra k n
@@ -676,7 +677,7 @@ private lemma diagonalSimple_isCompact_of_compact_successors
       (rowEquiv.injective.comp (LinearMap.ker φ).subtype_injective)
   let : HasCoproducts.{v} (DerivedCategory (ModuleCat.{v} R)) :=
     ⟨fun J => hasCoproductsOfShape_derivedCategory J⟩
-  have hkerCompact : IsCompactObject.{v} ((DerivedCategory.singleFunctor
+  have hkerCompact : CategoryTheory.IsCompactObject.{v} ((DerivedCategory.singleFunctor
       (ModuleCat.{v} R) 0).obj (ModuleCat.of R (LinearMap.ker φ))) :=
     isCompactObject_single_of_isFiniteLength_of_vanishesAtLE
       (fun l => e l) j hkerFiniteLength hkernelVan
@@ -686,10 +687,10 @@ private lemma diagonalSimple_isCompact_of_compact_successors
   let T := hS.singleTriangle
   have hT : T ∈ distTriang (DerivedCategory (ModuleCat.{v} R)) :=
     hS.singleTriangle_distinguished
-  have hrow : IsCompactObject.{v} ((DerivedCategory.singleFunctor
+  have hrow : CategoryTheory.IsCompactObject.{v} ((DerivedCategory.singleFunctor
       (ModuleCat.{v} R) 0).obj (ModuleCat.of R row)) := by
     exact diagonalRow_isCompact_small k n j
-  have hNcompact : IsCompactObject.{v} T.obj₃ :=
+  have hNcompact : CategoryTheory.IsCompactObject.{v} T.obj₃ :=
     CategoryTheory.isCompactObject_obj₃ T hT hkerCompact hrow
   simpa [T, S, LinearMap.shortComplexKer] using hNcompact
 
@@ -704,10 +705,10 @@ private lemma diagonalSimple_isCompact_of_vanishesAtLE
       [IsSimpleModule ((beilinsonAlgebra k n)ᵐᵒᵖ) M],
       VanishesAtLE ((beilinsonAlgebra k n)ᵐᵒᵖ) M
         (fun l => MulOpposite.op (diagonalIdempotent k n l)) j →
-      IsCompactObject.{v} ((DerivedCategory.singleFunctor
+      CategoryTheory.IsCompactObject.{v} ((DerivedCategory.singleFunctor
         (ModuleCat.{v} ((beilinsonAlgebra k n)ᵐᵒᵖ)) 0).obj
           (ModuleCat.of ((beilinsonAlgebra k n)ᵐᵒᵖ) M))) :
-    IsCompactObject.{v} ((DerivedCategory.singleFunctor
+    CategoryTheory.IsCompactObject.{v} ((DerivedCategory.singleFunctor
       (ModuleCat.{v} ((beilinsonAlgebra k n)ᵐᵒᵖ)) 0).obj
         (ModuleCat.of ((beilinsonAlgebra k n)ᵐᵒᵖ) N)) := by
   apply diagonalSimple_isCompact_of_compact_successors k n N
@@ -724,7 +725,7 @@ private lemma diagonalSimple_isCompact_by_induction
       [IsSimpleModule ((beilinsonAlgebra k n)ᵐᵒᵖ) N],
       VanishesAtLE ((beilinsonAlgebra k n)ᵐᵒᵖ) N
         (fun j => MulOpposite.op (diagonalIdempotent k n j)) i →
-      IsCompactObject.{v} ((DerivedCategory.singleFunctor
+      CategoryTheory.IsCompactObject.{v} ((DerivedCategory.singleFunctor
         (ModuleCat.{v} ((beilinsonAlgebra k n)ᵐᵒᵖ)) 0).obj
           (ModuleCat.of ((beilinsonAlgebra k n)ᵐᵒᵖ) N)) := by
   intro i N instAdd instModule instSimple hN
@@ -734,7 +735,7 @@ private lemma diagonalSimple_isCompact_by_induction
         [IsSimpleModule ((beilinsonAlgebra k n)ᵐᵒᵖ) N],
         VanishesAtLE ((beilinsonAlgebra k n)ᵐᵒᵖ) N
           (fun j => MulOpposite.op (diagonalIdempotent k n j)) i →
-        IsCompactObject.{v} ((DerivedCategory.singleFunctor
+        CategoryTheory.IsCompactObject.{v} ((DerivedCategory.singleFunctor
           (ModuleCat.{v} ((beilinsonAlgebra k n)ᵐᵒᵖ)) 0).obj
             (ModuleCat.of ((beilinsonAlgebra k n)ᵐᵒᵖ) N)) from
     h (n - i.val) i rfl N hN
@@ -751,7 +752,7 @@ private lemma diagonalSimple_isCompact
     (N : Type v) [AddCommGroup N]
     [Module ((beilinsonAlgebra k n)ᵐᵒᵖ) N]
     [IsSimpleModule ((beilinsonAlgebra k n)ᵐᵒᵖ) N] :
-    IsCompactObject.{v} ((DerivedCategory.singleFunctor
+    CategoryTheory.IsCompactObject.{v} ((DerivedCategory.singleFunctor
       (ModuleCat.{v} ((beilinsonAlgebra k n)ᵐᵒᵖ)) 0).obj
         (ModuleCat.of ((beilinsonAlgebra k n)ᵐᵒᵖ) N)) := by
   apply diagonalSimple_isCompact_of_compact_successors k n N
@@ -763,7 +764,7 @@ private lemma diagonalFiniteLength_single_isCompact
     (M : Type v) [AddCommGroup M]
     [Module ((beilinsonAlgebra k n)ᵐᵒᵖ) M]
     (hM : IsFiniteLength ((beilinsonAlgebra k n)ᵐᵒᵖ) M) :
-    IsCompactObject.{v} ((DerivedCategory.singleFunctor
+    CategoryTheory.IsCompactObject.{v} ((DerivedCategory.singleFunctor
       (ModuleCat.{v} ((beilinsonAlgebra k n)ᵐᵒᵖ)) 0).obj
         (ModuleCat.of ((beilinsonAlgebra k n)ᵐᵒᵖ) M)) := by
   let : HasCoproducts.{v} (DerivedCategory
@@ -778,7 +779,7 @@ private lemma diagonalFinite_single_isCompact
     [Module ((beilinsonAlgebra k n)ᵐᵒᵖ) M]
     (hM : @Module.Finite k M _ _ (Module.compHom M
       (algebraMap k ((beilinsonAlgebra k n)ᵐᵒᵖ)))) :
-    IsCompactObject.{v} ((DerivedCategory.singleFunctor
+    CategoryTheory.IsCompactObject.{v} ((DerivedCategory.singleFunctor
       (ModuleCat.{v} ((beilinsonAlgebra k n)ᵐᵒᵖ)) 0).obj
         (ModuleCat.of ((beilinsonAlgebra k n)ᵐᵒᵖ) M)) := by
   let A := beilinsonAlgebra k n
@@ -854,7 +855,7 @@ private lemma concentratedFiniteCohom_isCompact
     (hfinite : Module.Finite k ((ModuleCat.restrictScalars
       (algebraMap k (beilinsonAlgebra k n)ᵐᵒᵖ)).obj
       ((DerivedCategory.homologyFunctor (ModuleCat.{v} (beilinsonAlgebra k n)ᵐᵒᵖ) a).obj K))) :
-    IsCompactObject.{v} K := by
+    CategoryTheory.IsCompactObject.{v} K := by
   let : HasCoproducts.{v} (DerivedCategory (ModuleCat.{v} (beilinsonAlgebra k n)ᵐᵒᵖ)) :=
     ⟨fun J => hasCoproductsOfShape_derivedCategory J⟩
   let R := (beilinsonAlgebra k n)ᵐᵒᵖ
@@ -867,9 +868,9 @@ private lemma concentratedFiniteCohom_isCompact
   have hM : Module.Finite k (F.obj M) := moduleCat_finite_of_epi eM.hom
   let eShift := ((DerivedCategory.singleFunctors (ModuleCat.{v} R)).shiftIso
     (-a) a 0 (by omega)).app M
-  exact isCompactObject_of_iso e
-    (isCompactObject_of_iso eShift.symm
-      (isCompactObject_shift (diagonalFinite_single_isCompact k n M hM) (-a)))
+  exact CategoryTheory.isCompactObject_of_iso e
+    (CategoryTheory.isCompactObject_of_iso eShift.symm
+      (CategoryTheory.isCompactObject_shift (diagonalFinite_single_isCompact k n M hM) (-a)))
 
 private lemma boundedFiniteCohom_isCompact
     (k : Type u) [Field k] (n : ℕ) [Small.{v} (beilinsonAlgebra k n)]
@@ -880,7 +881,7 @@ private lemma boundedFiniteCohom_isCompact
         (algebraMap k ((beilinsonAlgebra k n)ᵐᵒᵖ))).obj
         ((DerivedCategory.homologyFunctor
           (ModuleCat.{v} ((beilinsonAlgebra k n)ᵐᵒᵖ)) i).obj K))) :
-    IsCompactObject.{v} K := by
+    CategoryTheory.IsCompactObject.{v} K := by
   let R := (beilinsonAlgebra k n)ᵐᵒᵖ
   let H := DerivedCategory.homologyFunctor (ModuleCat.{v} R)
   let F := ModuleCat.restrictScalars (algebraMap k R)
@@ -888,7 +889,7 @@ private lemma boundedFiniteCohom_isCompact
     ⟨fun J => hasCoproductsOfShape_derivedCategory J⟩
   suffices h : ∀ d : ℕ, ∀ (K : DerivedCategory (ModuleCat.{v} R))
       (a b : ℤ), [K.IsGE a] → [K.IsLE b] → a ≤ b → b - a = (d : ℤ) →
-      (∀ i : ℤ, Module.Finite k (F.obj ((H i).obj K))) → IsCompactObject.{v} K from
+      (∀ i : ℤ, Module.Finite k (F.obj ((H i).obj K))) → CategoryTheory.IsCompactObject.{v} K from
     h (Int.toNat (b - a)) K a b hab (by omega) hfinite
   intro d
   induction d using Nat.strong_induction_on with
@@ -919,7 +920,7 @@ private lemma boundedFiniteCohom_isCompact
             (DerivedCategory.isZero_of_isLE T.obj₁ (b - 1) b (by omega))
             (DerivedCategory.isZero_of_isLE T.obj₁ (b - 1) (b + 1) (by omega))
         have : Module.Finite k (F.obj ((H b).obj T.obj₂)) := hfinite b
-        have hT3 : IsCompactObject.{v} T.obj₃ := by
+        have hT3 : CategoryTheory.IsCompactObject.{v} T.obj₃ := by
           apply concentratedFiniteCohom_isCompact k n T.obj₃ b
           let e := F.mapIso (asIso ((H b).map T.mor₂))
           exact moduleCat_finite_of_epi e.hom
@@ -936,11 +937,11 @@ private lemma boundedFiniteCohom_isCompact
             have : Subsingleton (F.obj ((H i).obj T.obj₁)) :=
               ModuleCat.isZero_iff_subsingleton.mp (F.map_isZero hz)
             infer_instance
-        have hT1 : IsCompactObject.{v} T.obj₁ :=
+        have hT1 : CategoryTheory.IsCompactObject.{v} T.obj₁ :=
           ih (d - 1) (by omega) T.obj₁ a (b - 1) (by omega) (by omega) hT1finite
         exact CategoryTheory.isCompactObject_obj₃ T.invRotate
           (Pretriangulated.inv_rot_of_distTriang _ hT)
-          (isCompactObject_shift hT3 (-1)) hT1
+          (CategoryTheory.isCompactObject_shift hT3 (-1)) hT1
 
 /-- A derived right-module object has finite total cohomology if each of its
 cohomology modules is finite-dimensional and only finitely many cohomological
@@ -956,7 +957,7 @@ abbrev HasFiniteTotalCohomology {k : Type u} [Field k] {R : Type*} [Ring R]
 private lemma finiteTotalCohom_isCompact_sameUniverse
     (k : Type u) [Field k] (n : ℕ) [Small.{v} (beilinsonAlgebra k n)]
     (K : DerivedCategory (ModuleCat.{v} ((beilinsonAlgebra k n)ᵐᵒᵖ)))
-    (hK : HasFiniteTotalCohomology (k := k) K) : IsCompactObject.{v} K := by
+    (hK : HasFiniteTotalCohomology (k := k) K) : CategoryTheory.IsCompactObject.{v} K := by
   let R := (beilinsonAlgebra k n)ᵐᵒᵖ
   let H := DerivedCategory.homologyFunctor (ModuleCat.{v} R)
   let S : Set ℤ := {i | Nontrivial ((H i).obj K)}
@@ -1107,7 +1108,7 @@ private lemma finiteTotalCohom_single
 private lemma finiteTotalCohom_of_isCompact_sameUniverse
     (k : Type u) [Field k] (A : Type v) [Ring A] [Algebra k A] [Module.Finite k A]
     (K : DerivedCategory (ModuleCat.{v} Aᵐᵒᵖ))
-    (hK : IsCompactObject.{v} K) : HasFiniteTotalCohomology (k := k) K := by
+    (hK : CategoryTheory.IsCompactObject.{v} K) : HasFiniteTotalCohomology (k := k) K := by
   let R := Aᵐᵒᵖ
   let P : ObjectProperty (DerivedCategory (ModuleCat.{v} R)) :=
     HasFiniteTotalCohomology (k := k)
@@ -1134,7 +1135,7 @@ private lemma finiteTotalCohom_of_isCompact_sameUniverse
 private lemma finiteTotalCohom_of_isCompact_of_small
     (k : Type u) [Field k] (A : Type*) [Ring A] [Algebra k A]
     [Module.Finite k A] [Small.{v} A]
-    (K : DerivedCategory (ModuleCat.{v} Aᵐᵒᵖ)) (hK : IsCompactObject.{v} K) :
+    (K : DerivedCategory (ModuleCat.{v} Aᵐᵒᵖ)) (hK : CategoryTheory.IsCompactObject.{v} K) :
     HasFiniteTotalCohomology (k := k) K := by
   let S := Shrink.{v} A
   let e : S ≃ₐ[k] A := Shrink.algEquiv k A
@@ -1147,7 +1148,7 @@ private lemma finiteTotalCohom_of_isCompact_of_small
     Module.Finite.equiv e.symm.toLinearEquiv
   have hJ := @finiteTotalCohom_of_isCompact_sameUniverse k _ S _ _ hS
     (G.mapDerivedCategory.obj K)
-    ((isCompactObject_iff_isCompactObject_obj G.mapDerivedCategory K).mp hK)
+    ((CategoryTheory.isCompactObject_iff_isCompactObject_obj G.mapDerivedCategory K).mp hK)
   let H := DerivedCategory.homologyFunctor (ModuleCat.{v} Aᵐᵒᵖ)
   let HS := DerivedCategory.homologyFunctor (ModuleCat.{v} Sᵐᵒᵖ)
   let F := ModuleCat.restrictScalars.{v} (algebraMap k Aᵐᵒᵖ)
@@ -1180,7 +1181,7 @@ and only if it is compact. -/
 lemma hasFiniteTotalCohomology_iff_isCompactObject
     (k : Type u) [Field k] (n : ℕ)
     (K : DerivedCategory (ModuleCat.{v} (beilinsonAlgebra k n)ᵐᵒᵖ)) :
-    HasFiniteTotalCohomology (k := k) K ↔ IsCompactObject.{v} K := by
+    HasFiniteTotalCohomology (k := k) K ↔ CategoryTheory.IsCompactObject.{v} K := by
   classical
   let A := beilinsonAlgebra k n
   have : Module.Finite k A := finite_beilinsonAlgebra k n
@@ -1195,7 +1196,7 @@ lemma hasFiniteTotalCohomology_iff_isCompactObject
       exact ModuleCat.isZero_iff_subsingleton.mpr
         (subsingleton_of_not_small_field k ((H i).obj K) hk)
     have hzero : IsZero K := isZero_of_homology_isZero K hz
-    have hcompact : IsCompactObject.{v} K := by
+    have hcompact : CategoryTheory.IsCompactObject.{v} K := by
       constructor
       intro I _ E _
       exact ⟨fun a b _ => DFinsupp.ext fun i => hzero.eq_of_src _ _,
@@ -1204,3 +1205,4 @@ lemma hasFiniteTotalCohomology_iff_isCompactObject
       fun i _ => hz i) hcompact
 
 end StacksDraft.Perfect
+end Stacks

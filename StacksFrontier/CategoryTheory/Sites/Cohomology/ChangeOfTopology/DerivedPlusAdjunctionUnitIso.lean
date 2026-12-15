@@ -55,18 +55,18 @@ omit [HasDerivedCategory A] [HasDerivedCategory B] [EnoughInjectives B]
 complex at each of whose terms the unit of the adjunction is invertible. -/
 theorem isIso_mapHomotopyCategoryPlus_unit_app (adj : L ⊣ R) (M : HomotopyCategory.Plus A)
     (hM : ∀ n : ℤ, IsIso (adj.unit.app (M.obj.as.X n))) :
-    IsIso (adj.mapHomotopyCategoryPlus.unit.app M) := by
+    IsIso ((CategoryTheory.Adjunction.mapHomotopyCategoryPlus adj).unit.app M) := by
   have : ∀ n : ℤ, IsIso
       (((NatTrans.mapHomologicalComplex adj.unit (ComplexShape.up ℤ)).app M.obj.as).f n) :=
     fun n ↦ hM n
   have : IsIso ((NatTrans.mapHomologicalComplex adj.unit (ComplexShape.up ℤ)).app M.obj.as) :=
     HomologicalComplex.Hom.isIso_of_components _
-  have : IsIso ((HomotopyCategory.Plus.ι A).map (adj.mapHomotopyCategoryPlus.unit.app M)) := by
+  have : IsIso ((HomotopyCategory.Plus.ι A).map ((CategoryTheory.Adjunction.mapHomotopyCategoryPlus adj).unit.app M)) := by
     have e := Adjunction.map_restrictFullyFaithful_unit_app (L := L.mapHomotopyCategoryPlus)
-      (R := R.mapHomotopyCategoryPlus) (adj.mapHomotopyCategory (ComplexShape.up ℤ))
+      (R := R.mapHomotopyCategoryPlus) ((CategoryTheory.Adjunction.mapHomotopyCategory adj (ComplexShape.up ℤ)))
       (HomotopyCategory.Plus.fullyFaithfulι A) (HomotopyCategory.Plus.fullyFaithfulι B)
       (Iso.refl _) (Iso.refl _) M
-    rw [Adjunction.mapHomotopyCategoryPlus, e, Adjunction.mapHomotopyCategory_unit_app]
+    rw [CategoryTheory.Adjunction.mapHomotopyCategoryPlus, e, CategoryTheory.Adjunction.mapHomotopyCategory_unit_app]
     have h₁ : IsIso ((HomotopyCategory.quotient A (ComplexShape.up ℤ)).map
         ((NatTrans.mapHomologicalComplex adj.unit (ComplexShape.up ℤ)).app
           ((HomotopyCategory.Plus.ι A).obj M).as)) :=
@@ -83,36 +83,36 @@ theorem isIso_mapHomotopyCategoryPlus_unit_app (adj : L ⊣ R) (M : HomotopyCate
 is invertible and the terms of its image under `L` are right acyclic. -/
 private theorem isIso_derivedPlusAdjunction_unit_app_qh_obj (adj : L ⊣ R)
     (M : HomotopyCategory.Plus A) (hu : ∀ n : ℤ, IsIso (adj.unit.app (M.obj.as.X n)))
-    (hac : ∀ n : ℤ, R.rightAcyclic (L.obj (M.obj.as.X n))) :
+    (hac : ∀ n : ℤ, (CategoryTheory.Functor.rightAcyclic R (L.obj (M.obj.as.X n)))) :
     IsIso ((derivedPlusAdjunction adj).unit.app (DerivedCategory.Plus.Qh.obj M)) := by
-  have : L.mapDerivedCategoryPlus.IsLeftDerivedFunctor
-      L.mapDerivedCategoryPlusFactorsh.hom (HomotopyCategory.Plus.quasiIso A) :=
+  have : (CategoryTheory.Functor.mapDerivedCategoryPlus L).IsLeftDerivedFunctor
+      (CategoryTheory.Functor.mapDerivedCategoryPlusFactorsh L).hom (HomotopyCategory.Plus.quasiIso A) :=
     Functor.isLeftDerivedFunctor_of_inverts (HomotopyCategory.Plus.quasiIso A) _
-      L.mapDerivedCategoryPlusFactorsh
-  have : (L.mapDerivedCategoryPlus ⋙ R.rightDerivedFunctorPlus).IsLeftDerivedFunctor
+      (CategoryTheory.Functor.mapDerivedCategoryPlusFactorsh L)
+  have : ((CategoryTheory.Functor.mapDerivedCategoryPlus L) ⋙ R.rightDerivedFunctorPlus).IsLeftDerivedFunctor
       ((Functor.associator _ _ _).inv ≫ Functor.whiskerRight
-        L.mapDerivedCategoryPlusFactorsh.hom R.rightDerivedFunctorPlus)
+        (CategoryTheory.Functor.mapDerivedCategoryPlusFactorsh L).hom R.rightDerivedFunctorPlus)
       (HomotopyCategory.Plus.quasiIso A) :=
     Functor.isLeftDerivedFunctor_of_inverts (HomotopyCategory.Plus.quasiIso A) _
       ((Functor.associator _ _ _).symm ≪≫ Functor.isoWhiskerRight
-        L.mapDerivedCategoryPlusFactorsh R.rightDerivedFunctorPlus)
-  have hη := adj.mapHomotopyCategoryPlus.derivedη_fac_app (HomotopyCategory.Plus.quasiIso A)
-    L.mapDerivedCategoryPlusFactorsh.hom R.rightDerivedFunctorPlusUnith M
-  have h₁ : IsIso (adj.mapHomotopyCategoryPlus.unit.app M) :=
+        (CategoryTheory.Functor.mapDerivedCategoryPlusFactorsh L) R.rightDerivedFunctorPlus)
+  have hη := (CategoryTheory.Adjunction.mapHomotopyCategoryPlus adj).derivedη_fac_app (HomotopyCategory.Plus.quasiIso A)
+    (CategoryTheory.Functor.mapDerivedCategoryPlusFactorsh L).hom R.rightDerivedFunctorPlusUnith M
+  have h₁ : IsIso ((CategoryTheory.Adjunction.mapHomotopyCategoryPlus adj).unit.app M) :=
     isIso_mapHomotopyCategoryPlus_unit_app adj M hu
   have h₂ : IsIso (R.rightDerivedFunctorPlusUnith.app (L.mapHomotopyCategoryPlus.obj M)) :=
-    Functor.isIso_rightDerivedFunctorPlusUnit_app_of_rightAcyclic R _ hac
+    CategoryTheory.Functor.isIso_rightDerivedFunctorPlusUnit_app_of_rightAcyclic R _ hac
   have : IsIso ((derivedPlusAdjunction adj).unit.app (DerivedCategory.Plus.Qh.obj M) ≫
-      R.rightDerivedFunctorPlus.map (L.mapDerivedCategoryPlusFactorsh.hom.app M)) := by
+      R.rightDerivedFunctorPlus.map ((CategoryTheory.Functor.mapDerivedCategoryPlusFactorsh L).hom.app M)) := by
     have hu' : (derivedPlusAdjunction adj).unit =
-        adj.mapHomotopyCategoryPlus.derivedη (HomotopyCategory.Plus.quasiIso A)
-          L.mapDerivedCategoryPlusFactorsh.hom R.rightDerivedFunctorPlusUnith := by
-      have : (R.rightDerivedFunctorPlus ⋙ L.mapDerivedCategoryPlus).IsRightDerivedFunctor
-          (Functor.whiskerRight R.rightDerivedFunctorPlusUnith L.mapDerivedCategoryPlus ≫
+        (CategoryTheory.Adjunction.mapHomotopyCategoryPlus adj).derivedη (HomotopyCategory.Plus.quasiIso A)
+          (CategoryTheory.Functor.mapDerivedCategoryPlusFactorsh L).hom R.rightDerivedFunctorPlusUnith := by
+      have : (R.rightDerivedFunctorPlus ⋙ (CategoryTheory.Functor.mapDerivedCategoryPlus L)).IsRightDerivedFunctor
+          (Functor.whiskerRight R.rightDerivedFunctorPlusUnith (CategoryTheory.Functor.mapDerivedCategoryPlus L) ≫
             (Functor.associator _ _ _).hom) (HomotopyCategory.Plus.quasiIso B) := by
         apply (HomotopyCategory.Plus.localizerMorphism_derives
           ((R.mapHomotopyCategoryPlus ⋙ DerivedCategory.Plus.Qh) ⋙
-            L.mapDerivedCategoryPlus)).isRightDerivedFunctor_of_isIso
+            (CategoryTheory.Functor.mapDerivedCategoryPlus L))).isRightDerivedFunctor_of_isIso
         intro K
         dsimp
         infer_instance
@@ -121,7 +121,7 @@ private theorem isIso_derivedPlusAdjunction_unit_app_qh_obj (adj : L ⊣ R)
     rw [hu', hη]
     infer_instance
   exact IsIso.of_isIso_comp_right _
-    (R.rightDerivedFunctorPlus.map (L.mapDerivedCategoryPlusFactorsh.hom.app M))
+    (R.rightDerivedFunctorPlus.map ((CategoryTheory.Functor.mapDerivedCategoryPlusFactorsh L).hom.app M))
 
 /-- **The derived unit at the image of an exact functor.** Let `L ⊣ R` with `L` exact and
 `P : 𝒜 ⥤ A` exact. If the unit `P X ⟶ R(L(P X))` is invertible and `L(P X)` is right acyclic
@@ -130,13 +130,13 @@ is invertible for every `K` in `D⁺(𝒜)`. -/
 theorem isIso_derivedPlusAdjunction_unit_app_mapDerivedCategoryPlus
     (P : 𝒜 ⥤ A) [P.Additive] [PreservesFiniteLimits P] [PreservesFiniteColimits P]
     (adj : L ⊣ R) (hu : ∀ X : 𝒜, IsIso (adj.unit.app (P.obj X)))
-    (hac : ∀ X : 𝒜, R.rightAcyclic (L.obj (P.obj X))) (K : DerivedCategory.Plus 𝒜) :
-    IsIso ((derivedPlusAdjunction adj).unit.app (P.mapDerivedCategoryPlus.obj K)) := by
+    (hac : ∀ X : 𝒜, (CategoryTheory.Functor.rightAcyclic R (L.obj (P.obj X)))) (K : DerivedCategory.Plus 𝒜) :
+    IsIso ((derivedPlusAdjunction adj).unit.app ((CategoryTheory.Functor.mapDerivedCategoryPlus P).obj K)) := by
   let K' := DerivedCategory.Plus.Qh.objPreimage K
   let eK : DerivedCategory.Plus.Qh.obj K' ≅ K := DerivedCategory.Plus.Qh.objObjPreimageIso K
   let M := P.mapHomotopyCategoryPlus.obj K'
-  let eM : P.mapDerivedCategoryPlus.obj K ≅ DerivedCategory.Plus.Qh.obj M :=
-    P.mapDerivedCategoryPlus.mapIso eK.symm ≪≫ P.mapDerivedCategoryPlusFactorsh.app K'
+  let eM : (CategoryTheory.Functor.mapDerivedCategoryPlus P).obj K ≅ DerivedCategory.Plus.Qh.obj M :=
+    (CategoryTheory.Functor.mapDerivedCategoryPlus P).mapIso eK.symm ≪≫ (CategoryTheory.Functor.mapDerivedCategoryPlusFactorsh P).app K'
   rw [NatTrans.isIso_app_iff_of_iso _ eM]
   exact isIso_derivedPlusAdjunction_unit_app_qh_obj adj M (fun n ↦ hu _) fun n ↦ hac _
 
@@ -145,7 +145,7 @@ If the unit `X ⟶ R(L X)` is invertible and `L X` is right acyclic for `R` for 
 then the unit `K ⟶ R⁺(L K)` of the derived adjunction is invertible for every `K` in `D⁺(A)`. -/
 theorem isIso_derivedPlusAdjunction_unit_app
     (adj : L ⊣ R) (hu : ∀ X : A, IsIso (adj.unit.app X))
-    (hac : ∀ X : A, R.rightAcyclic (L.obj X)) (K : DerivedCategory.Plus A) :
+    (hac : ∀ X : A, (CategoryTheory.Functor.rightAcyclic R (L.obj X))) (K : DerivedCategory.Plus A) :
     IsIso ((derivedPlusAdjunction adj).unit.app K) := by
   let M := DerivedCategory.Plus.Qh.objPreimage K
   let eM : K ≅ DerivedCategory.Plus.Qh.obj M := (DerivedCategory.Plus.Qh.objObjPreimageIso K).symm
@@ -168,42 +168,42 @@ theorem isIso_derivedPlusAdjunction_counit_app_of_fullyFaithful [R.Full] [R.Fait
   let N := (HomotopyCategory.Plus.quotient B).obj M
   have : ∀ i : ℤ, Injective (N.obj.as.X i) := fun _ => inferInstance
   have : IsIso (R.rightDerivedFunctorPlusUnith.app N) := inferInstance
-  have : (R.rightDerivedFunctorPlus ⋙ L.mapDerivedCategoryPlus).IsRightDerivedFunctor
-      (Functor.whiskerRight R.rightDerivedFunctorPlusUnith L.mapDerivedCategoryPlus ≫
+  have : (R.rightDerivedFunctorPlus ⋙ (CategoryTheory.Functor.mapDerivedCategoryPlus L)).IsRightDerivedFunctor
+      (Functor.whiskerRight R.rightDerivedFunctorPlusUnith (CategoryTheory.Functor.mapDerivedCategoryPlus L) ≫
         (Functor.associator _ _ _).hom) (HomotopyCategory.Plus.quasiIso B) := by
     apply (HomotopyCategory.Plus.localizerMorphism_derives
       ((R.mapHomotopyCategoryPlus ⋙ DerivedCategory.Plus.Qh) ⋙
-        L.mapDerivedCategoryPlus)).isRightDerivedFunctor_of_isIso
+        (CategoryTheory.Functor.mapDerivedCategoryPlus L))).isRightDerivedFunctor_of_isIso
     intro K
     dsimp
     infer_instance
-  have hfac := adj.mapHomotopyCategoryPlus.derivedε_fac_app
-    (HomotopyCategory.Plus.quasiIso B) L.mapDerivedCategoryPlusFactorsh.hom
+  have hfac := (CategoryTheory.Adjunction.mapHomotopyCategoryPlus adj).derivedε_fac_app
+    (HomotopyCategory.Plus.quasiIso B) (CategoryTheory.Functor.mapDerivedCategoryPlusFactorsh L).hom
     R.rightDerivedFunctorPlusUnith N
   have hc' : (derivedPlusAdjunction adj).counit =
-      adj.mapHomotopyCategoryPlus.derivedε (HomotopyCategory.Plus.quasiIso B)
-        L.mapDerivedCategoryPlusFactorsh.hom R.rightDerivedFunctorPlusUnith := by
-    have : L.mapDerivedCategoryPlus.IsLeftDerivedFunctor
-        L.mapDerivedCategoryPlusFactorsh.hom (HomotopyCategory.Plus.quasiIso A) :=
+      (CategoryTheory.Adjunction.mapHomotopyCategoryPlus adj).derivedε (HomotopyCategory.Plus.quasiIso B)
+        (CategoryTheory.Functor.mapDerivedCategoryPlusFactorsh L).hom R.rightDerivedFunctorPlusUnith := by
+    have : (CategoryTheory.Functor.mapDerivedCategoryPlus L).IsLeftDerivedFunctor
+        (CategoryTheory.Functor.mapDerivedCategoryPlusFactorsh L).hom (HomotopyCategory.Plus.quasiIso A) :=
       Functor.isLeftDerivedFunctor_of_inverts (HomotopyCategory.Plus.quasiIso A) _
-        L.mapDerivedCategoryPlusFactorsh
-    have : (L.mapDerivedCategoryPlus ⋙ R.rightDerivedFunctorPlus).IsLeftDerivedFunctor
+        (CategoryTheory.Functor.mapDerivedCategoryPlusFactorsh L)
+    have : ((CategoryTheory.Functor.mapDerivedCategoryPlus L) ⋙ R.rightDerivedFunctorPlus).IsLeftDerivedFunctor
         ((Functor.associator _ _ _).inv ≫ Functor.whiskerRight
-          L.mapDerivedCategoryPlusFactorsh.hom R.rightDerivedFunctorPlus)
+          (CategoryTheory.Functor.mapDerivedCategoryPlusFactorsh L).hom R.rightDerivedFunctorPlus)
         (HomotopyCategory.Plus.quasiIso A) :=
       Functor.isLeftDerivedFunctor_of_inverts (HomotopyCategory.Plus.quasiIso A) _
         ((Functor.associator _ _ _).symm ≪≫ Functor.isoWhiskerRight
-          L.mapDerivedCategoryPlusFactorsh R.rightDerivedFunctorPlus)
+          (CategoryTheory.Functor.mapDerivedCategoryPlusFactorsh L) R.rightDerivedFunctorPlus)
     dsimp only [derivedPlusAdjunction]
     exact Adjunction.derived_counit ..
   rw [← hc'] at hfac
   have : IsIso ((derivedPlusAdjunction adj).counit.app (DerivedCategory.Plus.Qh.obj N)) := by
-    have : IsIso (L.mapDerivedCategoryPlus.map (R.rightDerivedFunctorPlusUnith.app N) ≫
+    have : IsIso ((CategoryTheory.Functor.mapDerivedCategoryPlus L).map (R.rightDerivedFunctorPlusUnith.app N) ≫
         (derivedPlusAdjunction adj).counit.app (DerivedCategory.Plus.Qh.obj N)) := by
       rw [hfac]
       infer_instance
     exact IsIso.of_isIso_comp_left
-      (L.mapDerivedCategoryPlus.map (R.rightDerivedFunctorPlusUnith.app N)) _
+      ((CategoryTheory.Functor.mapDerivedCategoryPlus L).map (R.rightDerivedFunctorPlusUnith.app N)) _
   exact (NatTrans.isIso_app_iff_of_iso _ ((ObjectProperty.isoMk _
     ((DerivedCategory.quotientCompQhIso B).app M.obj) :
       DerivedCategory.Plus.Qh.obj N ≅ DerivedCategory.Plus.Q.obj M) ≪≫ eY)).1 inferInstance

@@ -116,9 +116,10 @@ has a terminal object and fibre products, base change preserves both, and
 * [Stacks Project, Tag 03G2](https://stacks.math.columbia.edu/tag/03G2)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe v₁ v₂ v₃ v₄ u₁ u₂ u₃ u₄ u
 
@@ -148,8 +149,9 @@ theorem CategoryTheory.Adjunction.preservesFiniteLimits_of_conjugate
   preservesFiniteLimits_of_natIso (Adjunction.leftAdjointUniq adjL adj').symm
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-! ### Essential smallness -/
 
@@ -256,7 +258,7 @@ both. -/
 instance preservesFiniteLimits_spacesBaseChange :
     PreservesFiniteLimits (spacesBaseChange B S hS f).functor :=
   have := (SpacesEtale.isTerminal_idObj B S hS Y).hasTerminal
-  have := Functor.preservesLimitsOfShape_pempty_of_isTerminal
+  have := CategoryTheory.Functor.preservesLimitsOfShape_pempty_of_isTerminal
     (spacesBaseChange B S hS f).functor (SpacesEtale.isTerminal_idObj B S hS Y)
     (isTerminal_spacesBaseChange_idObj B S hS f)
   preservesFiniteLimits_of_preservesTerminal_and_pullbacks _
@@ -342,7 +344,7 @@ the sheaves agrees with the universe of the site and the flatness criterion appl
 theorem preservesFiniteLimits_sheafPullback_smallModelBaseChange :
     PreservesFiniteLimits ((smallModelBaseChange B S hS f).sheafPullback (Type u)
       (smallModelTopology B S hS Y) (smallModelTopology B S hS X)) :=
-  Functor.preservesFiniteLimits_sheafPullback _ _ _
+  CategoryTheory.Functor.preservesFiniteLimits_sheafPullback _ _ _
 
 /-- **The input that was missing for Stacks 03G2 at the universe of the structure rings.** The
 spaces-étale inverse image of Stacks 03G2, part (1) is left exact on sheaves of sets valued in
@@ -355,7 +357,7 @@ the conclusion comes back by uniqueness of left adjoints. -/
 instance preservesFiniteLimits_sheafPullback_spacesBaseChange :
     PreservesFiniteLimits ((spacesBaseChange B S hS f).functor.sheafPullback (Type u)
       (SpacesEtale.topology B S hS Y) (SpacesEtale.topology B S hS X)) :=
-  Adjunction.preservesFiniteLimits_of_conjugate
+  CategoryTheory.Adjunction.preservesFiniteLimits_of_conjugate
     (V := (equivSmallModel.{u} (SpacesEtale B S hS Y)).inverse.sheafPushforwardContinuous
       (Type u) (smallModelTopology B S hS Y) (SpacesEtale.topology B S hS Y))
     (W := (equivSmallModel.{u} (SpacesEtale B S hS X)).functor.sheafPushforwardContinuous
@@ -427,3 +429,4 @@ end Descent
 end AlgebraicGeometry.Space
 
 end
+end Stacks

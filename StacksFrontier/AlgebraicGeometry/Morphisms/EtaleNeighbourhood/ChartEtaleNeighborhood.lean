@@ -53,29 +53,31 @@ ring agree.
 * [Stacks Project, Tag 0CAW](https://stacks.math.columbia.edu/tag/0CAW)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory IsLocalRing StacksDraft.ArtinApproximation
+open _root_.CategoryTheory _root_.IsLocalRing StacksDraft.ArtinApproximation
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] PrimeSpectrum.isPrime
 
-variable {X : Scheme.{u}} {U : X.Opens}
+variable {X : AlgebraicGeometry.Scheme.{u}} {U : X.Opens}
 
 /-! ### A morphism out of `Spec D` attached to a ring map on an affine chart -/
 
 /-- **Where the morphism `Spec D ⟶ Spec Γ(X, U) ≅ U ↪ X` sends a prime.** If the prime `u` of
 `D` contracts along `r : Γ(X, U) → D` to the prime of the point `x` of the affine open `U`, then
 the morphism `r` determines carries `u` to `x`. -/
-theorem IsAffineOpen.specMap_fromSpec_apply (hU : IsAffineOpen U) {x : X} (hxU : x ∈ U)
+theorem IsAffineOpen.specMap_fromSpec_apply (hU : AlgebraicGeometry.IsAffineOpen U) {x : X} (hxU : x ∈ U)
     {D : Type u} [CommRing D] (r : Γ(X, U) →+* D) (u : PrimeSpectrum D)
     (hu : Ideal.comap r u.asIdeal = (hU.primeIdealOf ⟨x, hxU⟩).asIdeal) :
-    (Spec.map (CommRingCat.ofHom r) ≫ hU.fromSpec) u = x := by
-  change hU.fromSpec (Spec.map (CommRingCat.ofHom r) u) = x
-  rw [show Spec.map (CommRingCat.ofHom r) u = hU.primeIdealOf ⟨x, hxU⟩ from
+    (AlgebraicGeometry.Spec.map (CommRingCat.ofHom r) ≫ hU.fromSpec) u = x := by
+  change hU.fromSpec (AlgebraicGeometry.Spec.map (CommRingCat.ofHom r) u) = x
+  rw [show AlgebraicGeometry.Spec.map (CommRingCat.ofHom r) u = hU.primeIdealOf ⟨x, hxU⟩ from
     PrimeSpectrum.ext hu]
   exact hU.fromSpec_primeIdealOf ⟨x, hxU⟩
 
@@ -83,25 +85,25 @@ theorem IsAffineOpen.specMap_fromSpec_apply (hU : IsAffineOpen U) {x : X} (hxU :
 carry an affine open `U_X` of `X` into an affine open `V_Y` of `Y`, let `q` be a prime of
 `Γ(X, U_X)` and let `y` be a point of `V_Y`. If `q` contracts along the restriction of `k` on
 sections to the prime of `y`, then the point of `U_X` that `q` cuts out is carried to `y`. -/
-theorem IsAffineOpen.apply_fromSpec_of_comap_eq {Y : Scheme.{u}} (k : X ⟶ Y)
-    (hU : IsAffineOpen U) {VY : Y.Opens} (hVY : IsAffineOpen VY) (hUV : U ≤ k ⁻¹ᵁ VY)
+theorem IsAffineOpen.apply_fromSpec_of_comap_eq {Y : AlgebraicGeometry.Scheme.{u}} (k : X ⟶ Y)
+    (hU : AlgebraicGeometry.IsAffineOpen U) {VY : Y.Opens} (hVY : AlgebraicGeometry.IsAffineOpen VY) (hUV : U ≤ k ⁻¹ᵁ VY)
     (q : PrimeSpectrum Γ(X, U)) {y : Y} (hyV : y ∈ VY)
     (hq : Ideal.comap (k.appLE VY U hUV).hom q.asIdeal =
       (hVY.primeIdealOf ⟨y, hyV⟩).asIdeal) :
     k (hU.fromSpec q) = y := by
   change (hU.fromSpec ≫ k) q = y
-  rw [← IsAffineOpen.SpecMap_appLE_fromSpec k hVY hU hUV]
-  exact hVY.specMap_fromSpec_apply hyV (k.appLE VY U hUV).hom q hq
+  rw [← AlgebraicGeometry.IsAffineOpen.SpecMap_appLE_fromSpec k hVY hU hUV]
+  exact (specMap_fromSpec_apply hVY hyV (k.appLE VY U hUV).hom q hq)
 
 /-- **The composite of `Spec D ⟶ Spec Γ(T, W) ≅ W ↪ T` with a morphism `h : T ⟶ S`.** For an
 affine open `U` of `S` with `W ≤ h ⁻¹ᵁ U` it is the morphism `Spec D ⟶ Spec Γ(S, U) ≅ U ↪ S`
 attached to the restriction of `h` on sections followed by `c`. -/
-theorem IsAffineOpen.specMap_fromSpec_comp {S T : Scheme.{u}} (h : T ⟶ S)
-    {W : T.Opens} (hW : IsAffineOpen W) {U : S.Opens} (hU : IsAffineOpen U) (hWU : W ≤ h ⁻¹ᵁ U)
+theorem IsAffineOpen.specMap_fromSpec_comp {S T : AlgebraicGeometry.Scheme.{u}} (h : T ⟶ S)
+    {W : T.Opens} (hW : AlgebraicGeometry.IsAffineOpen W) {U : S.Opens} (hU : AlgebraicGeometry.IsAffineOpen U) (hWU : W ≤ h ⁻¹ᵁ U)
     {D : Type u} [CommRing D] (c : Γ(T, W) →+* D) :
-    (Spec.map (CommRingCat.ofHom c) ≫ hW.fromSpec) ≫ h =
-      Spec.map (CommRingCat.ofHom (c.comp (h.appLE U W hWU).hom)) ≫ hU.fromSpec := by
-  rw [Category.assoc, ← IsAffineOpen.SpecMap_appLE_fromSpec h hU hW hWU, ← Spec.map_comp_assoc]
+    (AlgebraicGeometry.Spec.map (CommRingCat.ofHom c) ≫ hW.fromSpec) ≫ h =
+      AlgebraicGeometry.Spec.map (CommRingCat.ofHom (c.comp (h.appLE U W hWU).hom)) ≫ hU.fromSpec := by
+  rw [Category.assoc, ← AlgebraicGeometry.IsAffineOpen.SpecMap_appLE_fromSpec h hU hW hWU, ← AlgebraicGeometry.Spec.map_comp_assoc]
   rfl
 
 /-! ### The neighbourhood -/
@@ -110,61 +112,61 @@ theorem IsAffineOpen.specMap_fromSpec_comp {S T : Scheme.{u}} (h : T ⟶ S)
 open `U ∋ x` of `X`, a ring map `r : Γ(X, U) → D` with étale spectrum and a prime `u` of `D`
 contracting to the prime of `x`, the composite `Spec D ⟶ Spec Γ(X, U) ≅ U ↪ X` is étale and
 carries `u` to `x`. -/
-def IsAffineOpen.etaleNeighborhoodOfChart (hU : IsAffineOpen U) {x : X} (hxU : x ∈ U)
+def IsAffineOpen.etaleNeighborhoodOfChart (hU : AlgebraicGeometry.IsAffineOpen U) {x : X} (hxU : x ∈ U)
     {D : Type u} [CommRing D] (r : Γ(X, U) →+* D)
-    [Etale (Spec.map (CommRingCat.ofHom r))] (u : PrimeSpectrum D)
+    [AlgebraicGeometry.Etale (AlgebraicGeometry.Spec.map (CommRingCat.ofHom r))] (u : PrimeSpectrum D)
     (hu : Ideal.comap r u.asIdeal = (hU.primeIdealOf ⟨x, hxU⟩).asIdeal) :
     EtaleNeighborhood X x where
-  scheme := Spec (CommRingCat.of D)
+  scheme := AlgebraicGeometry.Spec (CommRingCat.of D)
   point := u
-  toBase := Spec.map (CommRingCat.ofHom r) ≫ hU.fromSpec
-  map_point := hU.specMap_fromSpec_apply hxU r u hu
+  toBase := AlgebraicGeometry.Spec.map (CommRingCat.ofHom r) ≫ hU.fromSpec
+  map_point := (specMap_fromSpec_apply hU hxU r u hu)
 
 /-- The scheme of `IsAffineOpen.etaleNeighborhoodOfChart` is `Spec D`. -/
 @[simp]
-theorem IsAffineOpen.etaleNeighborhoodOfChart_scheme (hU : IsAffineOpen U) {x : X} (hxU : x ∈ U)
+theorem IsAffineOpen.etaleNeighborhoodOfChart_scheme (hU : AlgebraicGeometry.IsAffineOpen U) {x : X} (hxU : x ∈ U)
     {D : Type u} [CommRing D] (r : Γ(X, U) →+* D)
-    [Etale (Spec.map (CommRingCat.ofHom r))] (u : PrimeSpectrum D)
+    [AlgebraicGeometry.Etale (AlgebraicGeometry.Spec.map (CommRingCat.ofHom r))] (u : PrimeSpectrum D)
     (hu : Ideal.comap r u.asIdeal = (hU.primeIdealOf ⟨x, hxU⟩).asIdeal) :
-    (hU.etaleNeighborhoodOfChart hxU r u hu).scheme = Spec (CommRingCat.of D) := rfl
+    ((etaleNeighborhoodOfChart hU hxU r u hu)).scheme = AlgebraicGeometry.Spec (CommRingCat.of D) := rfl
 
 /-- The distinguished point of `IsAffineOpen.etaleNeighborhoodOfChart` is the prime `u`. -/
 @[simp]
-theorem IsAffineOpen.etaleNeighborhoodOfChart_point (hU : IsAffineOpen U) {x : X} (hxU : x ∈ U)
+theorem IsAffineOpen.etaleNeighborhoodOfChart_point (hU : AlgebraicGeometry.IsAffineOpen U) {x : X} (hxU : x ∈ U)
     {D : Type u} [CommRing D] (r : Γ(X, U) →+* D)
-    [Etale (Spec.map (CommRingCat.ofHom r))] (u : PrimeSpectrum D)
+    [AlgebraicGeometry.Etale (AlgebraicGeometry.Spec.map (CommRingCat.ofHom r))] (u : PrimeSpectrum D)
     (hu : Ideal.comap r u.asIdeal = (hU.primeIdealOf ⟨x, hxU⟩).asIdeal) :
-    (hU.etaleNeighborhoodOfChart hxU r u hu).point = u := rfl
+    ((etaleNeighborhoodOfChart hU hxU r u hu)).point = u := rfl
 
 /-- The structure morphism of `IsAffineOpen.etaleNeighborhoodOfChart` is the composite
 `Spec D ⟶ Spec Γ(X, U) ≅ U ↪ X`. -/
 @[simp]
-theorem IsAffineOpen.etaleNeighborhoodOfChart_toBase (hU : IsAffineOpen U) {x : X} (hxU : x ∈ U)
+theorem IsAffineOpen.etaleNeighborhoodOfChart_toBase (hU : AlgebraicGeometry.IsAffineOpen U) {x : X} (hxU : x ∈ U)
     {D : Type u} [CommRing D] (r : Γ(X, U) →+* D)
-    [Etale (Spec.map (CommRingCat.ofHom r))] (u : PrimeSpectrum D)
+    [AlgebraicGeometry.Etale (AlgebraicGeometry.Spec.map (CommRingCat.ofHom r))] (u : PrimeSpectrum D)
     (hu : Ideal.comap r u.asIdeal = (hU.primeIdealOf ⟨x, hxU⟩).asIdeal) :
-    (hU.etaleNeighborhoodOfChart hxU r u hu).toBase =
-      Spec.map (CommRingCat.ofHom r) ≫ hU.fromSpec := rfl
+    ((etaleNeighborhoodOfChart hU hxU r u hu)).toBase =
+      AlgebraicGeometry.Spec.map (CommRingCat.ofHom r) ≫ hU.fromSpec := rfl
 
 /-- The scheme of the neighbourhood is affine: it is the spectrum of `D`. -/
-instance IsAffineOpen.isAffine_etaleNeighborhoodOfChart (hU : IsAffineOpen U) {x : X}
+instance IsAffineOpen.isAffine_etaleNeighborhoodOfChart (hU : AlgebraicGeometry.IsAffineOpen U) {x : X}
     (hxU : x ∈ U) {D : Type u} [CommRing D] (r : Γ(X, U) →+* D)
-    [Etale (Spec.map (CommRingCat.ofHom r))] (u : PrimeSpectrum D)
+    [AlgebraicGeometry.Etale (AlgebraicGeometry.Spec.map (CommRingCat.ofHom r))] (u : PrimeSpectrum D)
     (hu : Ideal.comap r u.asIdeal = (hU.primeIdealOf ⟨x, hxU⟩).asIdeal) :
-    IsAffine (hU.etaleNeighborhoodOfChart hxU r u hu).scheme :=
-  inferInstanceAs (IsAffine (Spec (CommRingCat.of D)))
+    AlgebraicGeometry.IsAffine ((etaleNeighborhoodOfChart hU hxU r u hu)).scheme :=
+  inferInstanceAs (AlgebraicGeometry.IsAffine (AlgebraicGeometry.Spec (CommRingCat.of D)))
 
 /-- **The neighbourhood is elementary when the residue field does not grow.** If `r` induces a
 bijection of the residue field of the prime of `x` with the residue field of `u`, the residue
 field map of the neighbourhood is an isomorphism, which is the defining condition of an
 *elementary* étale neighbourhood. -/
-theorem IsAffineOpen.isElementary_etaleNeighborhoodOfChart (hU : IsAffineOpen U) {x : X}
+theorem IsAffineOpen.isElementary_etaleNeighborhoodOfChart (hU : AlgebraicGeometry.IsAffineOpen U) {x : X}
     (hxU : x ∈ U) {D : Type u} [CommRing D] (r : Γ(X, U) →+* D)
-    [Etale (Spec.map (CommRingCat.ofHom r))] (u : PrimeSpectrum D)
+    [AlgebraicGeometry.Etale (AlgebraicGeometry.Spec.map (CommRingCat.ofHom r))] (u : PrimeSpectrum D)
     (hu : Ideal.comap r u.asIdeal = (hU.primeIdealOf ⟨x, hxU⟩).asIdeal)
     (hbij : Function.Bijective
       (Ideal.ResidueField.map (hU.primeIdealOf ⟨x, hxU⟩).asIdeal u.asIdeal r hu.symm)) :
-    (hU.etaleNeighborhoodOfChart hxU r u hu).IsElementary := by
+    ((etaleNeighborhoodOfChart hU hxU r u hu)).IsElementary := by
   rw [EtaleNeighborhood.isElementary_iff]
   exact isIso_residueFieldMap_chart hU r u (hU.primeIdealOf ⟨x, hxU⟩)
     (PrimeSpectrum.ext hu) hu hbij
@@ -175,21 +177,21 @@ theorem IsAffineOpen.isElementary_etaleNeighborhoodOfChart (hU : IsAffineOpen U)
 identification of the local ring of `Spec D` at `u` with the localization of `D` there, the map
 of local rings of `Spec D ⟶ Spec Γ(X, U) ≅ U ↪ X` carries the germ at `x` of a section
 `a : Γ(X, U)` to the image of `r a`. -/
-theorem IsAffineOpen.stalkIso_stalkHom_etaleNeighborhoodOfChart_germ (hU : IsAffineOpen U)
+theorem IsAffineOpen.stalkIso_stalkHom_etaleNeighborhoodOfChart_germ (hU : AlgebraicGeometry.IsAffineOpen U)
     {x : X} (hxU : x ∈ U) {D : Type u} [CommRing D] (r : Γ(X, U) →+* D)
-    [Etale (Spec.map (CommRingCat.ofHom r))] (u : PrimeSpectrum D)
+    [AlgebraicGeometry.Etale (AlgebraicGeometry.Spec.map (CommRingCat.ofHom r))] (u : PrimeSpectrum D)
     (hu : Ideal.comap r u.asIdeal = (hU.primeIdealOf ⟨x, hxU⟩).asIdeal) (a : Γ(X, U)) :
-    (Spec.stalkIso (CommRingCat.of D) u).hom.hom
-        ((hU.etaleNeighborhoodOfChart hxU r u hu).stalkHom
+    (AlgebraicGeometry.Spec.stalkIso (CommRingCat.of D) u).hom.hom
+        (((etaleNeighborhoodOfChart hU hxU r u hu)).stalkHom
           ((X.presheaf.germ U x hxU).hom a)) =
       algebraMap D (Localization.AtPrime u.asIdeal) (r a) := by
   have h := congrArg (fun k : Γ(X, U) ⟶ _ => k.hom a)
-    (chart_germ_toSpec hU r u x hxU (hU.specMap_fromSpec_apply hxU r u hu))
+    (chart_germ_toSpec hU r u x hxU ((specMap_fromSpec_apply hU hxU r u hu)))
   simp only [CommRingCat.hom_comp, RingHom.coe_comp, Function.comp_apply] at h
-  rw [show (hU.etaleNeighborhoodOfChart hxU r u hu).stalkHom
+  rw [show ((etaleNeighborhoodOfChart hU hxU r u hu)).stalkHom
       ((X.presheaf.germ U x hxU).hom a) =
-      ((Scheme.ΓSpecIso (CommRingCat.of D)).inv ≫
-        (Spec (CommRingCat.of D)).presheaf.germ ⊤ u trivial).hom (r a) from h]
+      ((AlgebraicGeometry.Scheme.ΓSpecIso (CommRingCat.of D)).inv ≫
+        (AlgebraicGeometry.Spec (CommRingCat.of D)).presheaf.germ ⊤ u trivial).hom (r a) from h]
   exact stalkIso_hom_germ u (r a)
 
 /-- **The map of local rings of the neighbourhood, as a square with
@@ -198,32 +200,32 @@ the chart ring at the prime of `x` which carries germs to images of sections —
 `AlgebraicGeometry.IsAffineOpen.isLocalization_stalk` supplies — the map of local rings of the
 neighbourhood is `Localization.localRingHom` of `r`, read through `eX` and through the canonical
 identification of the local ring of `Spec D` at `u`. -/
-theorem IsAffineOpen.stalkHom_etaleNeighborhoodOfChart (hU : IsAffineOpen U)
+theorem IsAffineOpen.stalkHom_etaleNeighborhoodOfChart (hU : AlgebraicGeometry.IsAffineOpen U)
     {x : X} (hxU : x ∈ U) {D : Type u} [CommRing D] (r : Γ(X, U) →+* D)
-    [Etale (Spec.map (CommRingCat.ofHom r))] (u : PrimeSpectrum D)
+    [AlgebraicGeometry.Etale (AlgebraicGeometry.Spec.map (CommRingCat.ofHom r))] (u : PrimeSpectrum D)
     (hu : Ideal.comap r u.asIdeal = (hU.primeIdealOf ⟨x, hxU⟩).asIdeal)
     (eX : X.presheaf.stalk x ≃+*
       Localization.AtPrime (hU.primeIdealOf ⟨x, hxU⟩).asIdeal)
     (heX : ∀ a : Γ(X, U), eX ((X.presheaf.germ U x hxU).hom a) =
       algebraMap Γ(X, U) (Localization.AtPrime (hU.primeIdealOf ⟨x, hxU⟩).asIdeal) a) :
-    (Spec.stalkIso (CommRingCat.of D) u).commRingCatIsoToRingEquiv.toRingHom.comp
-        (hU.etaleNeighborhoodOfChart hxU r u hu).stalkHom =
+    (AlgebraicGeometry.Spec.stalkIso (CommRingCat.of D) u).commRingCatIsoToRingEquiv.toRingHom.comp
+        ((etaleNeighborhoodOfChart hU hxU r u hu)).stalkHom =
       (Localization.localRingHom (hU.primeIdealOf ⟨x, hxU⟩).asIdeal u.asIdeal r
         hu.symm).comp eX.toRingHom := by
   have hgerm : ∀ a : Γ(X, U), eX.symm
       (algebraMap Γ(X, U) (Localization.AtPrime (hU.primeIdealOf ⟨x, hxU⟩).asIdeal) a) =
       (X.presheaf.germ U x hxU).hom a := fun a =>
     eX.injective (by rw [eX.apply_symm_apply, heX])
-  have key : ((Spec.stalkIso (CommRingCat.of D) u).commRingCatIsoToRingEquiv.toRingHom.comp
-        (hU.etaleNeighborhoodOfChart hxU r u hu).stalkHom).comp
+  have key : ((AlgebraicGeometry.Spec.stalkIso (CommRingCat.of D) u).commRingCatIsoToRingEquiv.toRingHom.comp
+        ((etaleNeighborhoodOfChart hU hxU r u hu)).stalkHom).comp
           (eX.symm : _ →+* _) =
       Localization.localRingHom (hU.primeIdealOf ⟨x, hxU⟩).asIdeal u.asIdeal r hu.symm := by
     refine IsLocalization.ringHom_ext (hU.primeIdealOf ⟨x, hxU⟩).asIdeal.primeCompl
       (RingHom.ext fun a => ?_)
-    change (Spec.stalkIso (CommRingCat.of D) u).hom.hom
-        ((hU.etaleNeighborhoodOfChart hxU r u hu).stalkHom (eX.symm
+    change (AlgebraicGeometry.Spec.stalkIso (CommRingCat.of D) u).hom.hom
+        (((etaleNeighborhoodOfChart hU hxU r u hu)).stalkHom (eX.symm
           (algebraMap Γ(X, U) (Localization.AtPrime (hU.primeIdealOf ⟨x, hxU⟩).asIdeal) a))) = _
-    rw [hgerm a, hU.stalkIso_stalkHom_etaleNeighborhoodOfChart_germ hxU r u hu a,
+    rw [hgerm a, (stalkIso_stalkHom_etaleNeighborhoodOfChart_germ hU hxU r u hu a),
       RingHom.comp_apply, Localization.localRingHom_to_map]
   refine RingHom.ext fun w => ?_
   have hw := RingHom.congr_fun key (eX w)
@@ -232,3 +234,4 @@ theorem IsAffineOpen.stalkHom_etaleNeighborhoodOfChart (hU : IsAffineOpen U)
 end AlgebraicGeometry
 
 end
+end Stacks

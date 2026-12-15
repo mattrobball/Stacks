@@ -193,37 +193,37 @@ end Stacks
 
 namespace AlgebraicGeometry.Space
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
-    {F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} {hF : IsAlgebraicSpace B S hS F}
+variable {B : Stacks.AlgebraicGeometry.BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+    {F : (Stacks.AlgebraicGeometry.BigFppfOver B S hS)ᵒᵖ ⥤ Type u} {hF : Stacks.AlgebraicGeometry.IsAlgebraicSpace B S hS F}
 
 /-! ### The algebras of sections of an algebra sheaf over a chart -/
 
 /-- The algebra structure the structure-algebra map of an algebra sheaf puts on its sections over
 a chart.  Not an instance: it depends on the algebra sheaf. -/
 @[instance_reducible]
-noncomputable def chartSectionsAlgebra (A : AlgebraSheaf.{u, u} B S hS F hF)
-    (U : SmallEtale B S hS F) :
-    Algebra (chartRing B S hS F hF U) (A.right.obj.obj (op U)) :=
+noncomputable def _root_.Stacks.AlgebraicGeometry.Space.chartSectionsAlgebra (A : Stacks.AlgebraicGeometry.Space.AlgebraSheaf.{u, u} B S hS F hF)
+    (U : Stacks.AlgebraicGeometry.Space.SmallEtale B S hS F) :
+    Algebra (Stacks.AlgebraicGeometry.Space.chartRing B S hS F hF U) (A.right.obj.obj (op U)) :=
   (A.algebraMap (op U)).toAlgebra
 
 /-- The algebra structure that the structure-algebra map of an algebra sheaf, composed with
 restriction along `f : V ⟶ U`, puts on the sections over `V` as an algebra over the chart ring
 of `U`.  Not an instance: it depends on `f`. -/
 @[instance_reducible]
-noncomputable def chartSectionsAlgebraOfHom (A : AlgebraSheaf.{u, u} B S hS F hF)
-    {U V : SmallEtale B S hS F} (f : V ⟶ U) :
-    Algebra (chartRing B S hS F hF U) (A.right.obj.obj (op V)) :=
-  ((A.algebraMap (op V)).comp (chartRestrict f)).toAlgebra
+noncomputable def _root_.Stacks.AlgebraicGeometry.Space.chartSectionsAlgebraOfHom (A : Stacks.AlgebraicGeometry.Space.AlgebraSheaf.{u, u} B S hS F hF)
+    {U V : Stacks.AlgebraicGeometry.Space.SmallEtale B S hS F} (f : V ⟶ U) :
+    Algebra (Stacks.AlgebraicGeometry.Space.chartRing B S hS F hF U) (A.right.obj.obj (op V)) :=
+  ((A.algebraMap (op V)).comp (Stacks.AlgebraicGeometry.Space.chartRestrict f)).toAlgebra
 
 /-- Restriction of the sections of an algebra sheaf along a morphism `f : V ⟶ U` of charts, as a
 morphism of algebras over the chart ring of `U`. -/
-noncomputable def chartRestrictAlgHom (A : AlgebraSheaf.{u, u} B S hS F hF)
-    {U V : SmallEtale B S hS F} (f : V ⟶ U) :
-    letI := chartSectionsAlgebra A U
-    letI := chartSectionsAlgebraOfHom A f
-    A.right.obj.obj (op U) →ₐ[chartRing B S hS F hF U] A.right.obj.obj (op V) :=
-  letI := chartSectionsAlgebra A U
-  letI := chartSectionsAlgebraOfHom A f
+noncomputable def _root_.Stacks.AlgebraicGeometry.Space.chartRestrictAlgHom (A : Stacks.AlgebraicGeometry.Space.AlgebraSheaf.{u, u} B S hS F hF)
+    {U V : Stacks.AlgebraicGeometry.Space.SmallEtale B S hS F} (f : V ⟶ U) :
+    letI := Stacks.AlgebraicGeometry.Space.chartSectionsAlgebra A U
+    letI := Stacks.AlgebraicGeometry.Space.chartSectionsAlgebraOfHom A f
+    A.right.obj.obj (op U) →ₐ[Stacks.AlgebraicGeometry.Space.chartRing B S hS F hF U] A.right.obj.obj (op V) :=
+  letI := Stacks.AlgebraicGeometry.Space.chartSectionsAlgebra A U
+  letI := Stacks.AlgebraicGeometry.Space.chartSectionsAlgebraOfHom A f
   { __ := (A.right.obj.map f.op).hom
     commutes' := fun r => A.algebraMap_natural f.op r }
 
@@ -231,61 +231,61 @@ noncomputable def chartRestrictAlgHom (A : AlgebraSheaf.{u, u} B S hS F hF)
 a morphism of algebras.  It is the comparison
 `AlgebraicGeometry.Space.sectionsBaseChange` of the underlying module, remembering the
 multiplication; see `AlgebraicGeometry.Space.chartSectionsBaseChangeAlgHom_apply`. -/
-noncomputable def chartSectionsBaseChangeAlgHom (A : AlgebraSheaf.{u, u} B S hS F hF)
-    {U V : SmallEtale B S hS F} (f : V ⟶ U) :
-    letI := chartAlgebra (hF := hF) f
-    letI := chartSectionsAlgebra A U
-    letI := chartSectionsAlgebra A V
-    TensorProduct (chartRing B S hS F hF U) (chartRing B S hS F hF V)
-        (A.right.obj.obj (op U)) →ₐ[chartRing B S hS F hF V] A.right.obj.obj (op V) :=
-  letI := chartAlgebra (hF := hF) f
-  letI := chartSectionsAlgebra A U
-  letI := chartSectionsAlgebra A V
-  letI := chartSectionsAlgebraOfHom A f
-  haveI : IsScalarTower (chartRing B S hS F hF U) (chartRing B S hS F hF V)
+noncomputable def _root_.Stacks.AlgebraicGeometry.Space.chartSectionsBaseChangeAlgHom (A : Stacks.AlgebraicGeometry.Space.AlgebraSheaf.{u, u} B S hS F hF)
+    {U V : Stacks.AlgebraicGeometry.Space.SmallEtale B S hS F} (f : V ⟶ U) :
+    letI := Stacks.AlgebraicGeometry.Space.chartAlgebra (hF := hF) f
+    letI := Stacks.AlgebraicGeometry.Space.chartSectionsAlgebra A U
+    letI := Stacks.AlgebraicGeometry.Space.chartSectionsAlgebra A V
+    TensorProduct (Stacks.AlgebraicGeometry.Space.chartRing B S hS F hF U) (Stacks.AlgebraicGeometry.Space.chartRing B S hS F hF V)
+        (A.right.obj.obj (op U)) →ₐ[Stacks.AlgebraicGeometry.Space.chartRing B S hS F hF V] A.right.obj.obj (op V) :=
+  letI := Stacks.AlgebraicGeometry.Space.chartAlgebra (hF := hF) f
+  letI := Stacks.AlgebraicGeometry.Space.chartSectionsAlgebra A U
+  letI := Stacks.AlgebraicGeometry.Space.chartSectionsAlgebra A V
+  letI := Stacks.AlgebraicGeometry.Space.chartSectionsAlgebraOfHom A f
+  haveI : IsScalarTower (Stacks.AlgebraicGeometry.Space.chartRing B S hS F hF U) (Stacks.AlgebraicGeometry.Space.chartRing B S hS F hF V)
       (A.right.obj.obj (op V)) := IsScalarTower.of_algebraMap_eq fun _ => rfl
-  Algebra.TensorProduct.lift (Algebra.ofId _ _) (chartRestrictAlgHom A f)
+  Algebra.TensorProduct.lift (Algebra.ofId _ _) (Stacks.AlgebraicGeometry.Space.chartRestrictAlgHom A f)
     fun _ _ => Commute.all _ _
 
 /-- The algebra base change comparison of an algebra sheaf is the base change comparison of its
 underlying module. -/
-theorem chartSectionsBaseChangeAlgHom_apply (A : AlgebraSheaf.{u, u} B S hS F hF)
-    {U V : SmallEtale B S hS F} (f : V ⟶ U) :
-    letI := chartAlgebra (hF := hF) f
-    ∀ z, chartSectionsBaseChangeAlgHom A f z = sectionsBaseChange A.underlyingModule f z := by
-  let _ := chartAlgebra (hF := hF) f
-  let _ := chartSectionsAlgebra A U
-  let _ := chartSectionsAlgebra A V
+theorem _root_.Stacks.AlgebraicGeometry.Space.chartSectionsBaseChangeAlgHom_apply (A : Stacks.AlgebraicGeometry.Space.AlgebraSheaf.{u, u} B S hS F hF)
+    {U V : Stacks.AlgebraicGeometry.Space.SmallEtale B S hS F} (f : V ⟶ U) :
+    letI := Stacks.AlgebraicGeometry.Space.chartAlgebra (hF := hF) f
+    ∀ z, Stacks.AlgebraicGeometry.Space.chartSectionsBaseChangeAlgHom A f z = Stacks.AlgebraicGeometry.Space.sectionsBaseChange A.underlyingModule f z := by
+  let _ := Stacks.AlgebraicGeometry.Space.chartAlgebra (hF := hF) f
+  let _ := Stacks.AlgebraicGeometry.Space.chartSectionsAlgebra A U
+  let _ := Stacks.AlgebraicGeometry.Space.chartSectionsAlgebra A V
   intro z
   induction z with
   | add x y hx hy =>
       exact (map_add _ x y).trans ((congrArg₂ (· + ·) hx hy).trans (map_add _ x y).symm)
-  | tmul b x => exact (chartBaseChange_tmul A.underlyingModule f b x).symm
+  | tmul b x => exact (Stacks.AlgebraicGeometry.Space.chartBaseChange_tmul A.underlyingModule f b x).symm
 
 /-! ### Smoothness of the chart rings of affine charts -/
 
 /-- Restriction of regular functions along a morphism of affine étale charts is a smooth ring
 map: the underlying morphism of affine schemes is étale, hence smooth. -/
-theorem smooth_chartRestrict {U V : SmallEtale B S hS F}
-    (hU : IsAffine ((SmallEtale.toOver B S hS F ⋙ BigFppfOver.toScheme B S hS).obj U))
-    (hV : IsAffine ((SmallEtale.toOver B S hS F ⋙ BigFppfOver.toScheme B S hS).obj V))
-    (f : V ⟶ U) : (chartRestrict (hF := hF) f).Smooth := by
+theorem _root_.Stacks.AlgebraicGeometry.Space.smooth_chartRestrict {U V : Stacks.AlgebraicGeometry.Space.SmallEtale B S hS F}
+    (hU : IsAffine ((Stacks.AlgebraicGeometry.Space.SmallEtale.toOver B S hS F ⋙ Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj U))
+    (hV : IsAffine ((Stacks.AlgebraicGeometry.Space.SmallEtale.toOver B S hS F ⋙ Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj V))
+    (f : V ⟶ U) : (Stacks.AlgebraicGeometry.Space.chartRestrict (hF := hF) f).Smooth := by
   have _ := hU
   have _ := hV
-  have _ : Etale ((SmallEtale.toOver B S hS F ⋙ BigFppfOver.toScheme B S hS).map f) :=
-    etale_toScheme_toOver_map B S hS F f
+  have _ : Etale ((Stacks.AlgebraicGeometry.Space.SmallEtale.toOver B S hS F ⋙ Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).map f) :=
+    Stacks.AlgebraicGeometry.Space.etale_toScheme_toOver_map B S hS F f
   exact HasRingHomProperty.appTop (P := @Smooth)
-    ((SmallEtale.toOver B S hS F ⋙ BigFppfOver.toScheme B S hS).map f) inferInstance
+    ((Stacks.AlgebraicGeometry.Space.SmallEtale.toOver B S hS F ⋙ Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).map f) inferInstance
 
 /-- The chart ring of a smaller affine chart is a smooth algebra over the chart ring of the
 larger one. -/
-theorem smooth_chartAlgebra {U V : SmallEtale B S hS F}
-    (hU : IsAffine ((SmallEtale.toOver B S hS F ⋙ BigFppfOver.toScheme B S hS).obj U))
-    (hV : IsAffine ((SmallEtale.toOver B S hS F ⋙ BigFppfOver.toScheme B S hS).obj V))
+theorem _root_.Stacks.AlgebraicGeometry.Space.smooth_chartAlgebra {U V : Stacks.AlgebraicGeometry.Space.SmallEtale B S hS F}
+    (hU : IsAffine ((Stacks.AlgebraicGeometry.Space.SmallEtale.toOver B S hS F ⋙ Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj U))
+    (hV : IsAffine ((Stacks.AlgebraicGeometry.Space.SmallEtale.toOver B S hS F ⋙ Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj V))
     (f : V ⟶ U) :
-    letI := chartAlgebra (hF := hF) f
-    Algebra.Smooth (chartRing B S hS F hF U) (chartRing B S hS F hF V) :=
-  (smooth_chartRestrict hU hV f).toAlgebra
+    letI := Stacks.AlgebraicGeometry.Space.chartAlgebra (hF := hF) f
+    Algebra.Smooth (Stacks.AlgebraicGeometry.Space.chartRing B S hS F hF U) (Stacks.AlgebraicGeometry.Space.chartRing B S hS F hF V) :=
+  (Stacks.AlgebraicGeometry.Space.smooth_chartRestrict hU hV f).toAlgebra
 
 namespace AlgebraSheaf
 
@@ -293,125 +293,125 @@ namespace AlgebraSheaf
 
 /-- The inclusion of the locally integral sections of an algebra sheaf over a chart into its
 sections, as a morphism of modules over the chart ring. -/
-noncomputable def locallyIntegralSectionsInclusion (A : AlgebraSheaf.{u, u} B S hS F hF)
-    (U : SmallEtale B S hS F) :
-    letI := chartSectionsAlgebra A U
-    (integralClosureSheaf A).underlyingModule.val.obj (op U) →ₗ[chartRing B S hS F hF U]
+noncomputable def _root_.Stacks.AlgebraicGeometry.Space.AlgebraSheaf.locallyIntegralSectionsInclusion (A : Stacks.AlgebraicGeometry.Space.AlgebraSheaf.{u, u} B S hS F hF)
+    (U : Stacks.AlgebraicGeometry.Space.SmallEtale B S hS F) :
+    letI := Stacks.AlgebraicGeometry.Space.chartSectionsAlgebra A U
+    (Stacks.AlgebraicGeometry.Space.AlgebraSheaf.integralClosureSheaf A).underlyingModule.val.obj (op U) →ₗ[Stacks.AlgebraicGeometry.Space.chartRing B S hS F hF U]
       A.right.obj.obj (op U) :=
-  letI := chartSectionsAlgebra A U
+  letI := Stacks.AlgebraicGeometry.Space.chartSectionsAlgebra A U
   { toFun := Subtype.val
     map_add' := fun _ _ => rfl
     map_smul' := fun _ _ => rfl }
 
 /-- The image of the inclusion of the locally integral sections is the subring of locally
 integral sections. -/
-theorem range_locallyIntegralSectionsInclusion (A : AlgebraSheaf.{u, u} B S hS F hF)
-    (U : SmallEtale B S hS F) {x : A.right.obj.obj (op U)} :
-    letI := chartSectionsAlgebra A U
-    x ∈ LinearMap.range (locallyIntegralSectionsInclusion A U) ↔
+theorem _root_.Stacks.AlgebraicGeometry.Space.AlgebraSheaf.range_locallyIntegralSectionsInclusion (A : Stacks.AlgebraicGeometry.Space.AlgebraSheaf.{u, u} B S hS F hF)
+    (U : Stacks.AlgebraicGeometry.Space.SmallEtale B S hS F) {x : A.right.obj.obj (op U)} :
+    letI := Stacks.AlgebraicGeometry.Space.chartSectionsAlgebra A U
+    x ∈ LinearMap.range (Stacks.AlgebraicGeometry.Space.AlgebraSheaf.locallyIntegralSectionsInclusion A U) ↔
       x ∈ A.locallyIntegralSections (op U) :=
   ⟨fun ⟨a, ha⟩ => ha ▸ a.property, fun h => ⟨⟨x, h⟩, rfl⟩⟩
 
 /-- **Over an affine étale chart a locally integral section of a quasi-coherent algebra sheaf is
 integral over the structure sheaf.** -/
-theorem isIntegralLocalOnAffineCharts_of_isQuasicoherent (A : AlgebraSheaf.{u, u} B S hS F hF)
+theorem _root_.Stacks.AlgebraicGeometry.Space.AlgebraSheaf.isIntegralLocalOnAffineCharts_of_isQuasicoherent (A : Stacks.AlgebraicGeometry.Space.AlgebraSheaf.{u, u} B S hS F hF)
     (hA : A.IsQuasicoherent) : A.IsIntegralLocalOnAffineCharts := by
   intro U hU x hx
   obtain ⟨n, z, φ, haff, hmem, -, hpre⟩ :=
-    SmallEtale.exists_finite_affine_etale_ofArrows_le B S hS F hU
-      (mem_locallyIntegralSections.1 hx)
+    Stacks.AlgebraicGeometry.Space.SmallEtale.exists_finite_affine_etale_ofArrows_le B S hS F hU
+      (Stacks.AlgebraicGeometry.Space.AlgebraSheaf.mem_locallyIntegralSections.1 hx)
   obtain ⟨hcover, hetale⟩ := (Scheme.ofArrows_mem_precoverage_iff (P := @Etale.{u})).1 hpre
-  let _ := chartSectionsAlgebra A U
-  let _ : ∀ i, Algebra (chartRing B S hS F hF U) (chartRing B S hS F hF (z i)) :=
-    fun i => chartAlgebra (hF := hF) (φ i)
-  have _ : ∀ i, Algebra.Smooth (chartRing B S hS F hF U) (chartRing B S hS F hF (z i)) :=
-    fun i => smooth_chartAlgebra (hF := hF) hU (haff i) (φ i)
-  let _ : ∀ i, Algebra (chartRing B S hS F hF (z i)) (A.right.obj.obj (op (z i))) :=
-    fun i => chartSectionsAlgebra A (z i)
+  let _ := Stacks.AlgebraicGeometry.Space.chartSectionsAlgebra A U
+  let _ : ∀ i, Algebra (Stacks.AlgebraicGeometry.Space.chartRing B S hS F hF U) (Stacks.AlgebraicGeometry.Space.chartRing B S hS F hF (z i)) :=
+    fun i => Stacks.AlgebraicGeometry.Space.chartAlgebra (hF := hF) (φ i)
+  have _ : ∀ i, Algebra.Smooth (Stacks.AlgebraicGeometry.Space.chartRing B S hS F hF U) (Stacks.AlgebraicGeometry.Space.chartRing B S hS F hF (z i)) :=
+    fun i => Stacks.AlgebraicGeometry.Space.smooth_chartAlgebra (hF := hF) hU (haff i) (φ i)
+  let _ : ∀ i, Algebra (Stacks.AlgebraicGeometry.Space.chartRing B S hS F hF (z i)) (A.right.obj.obj (op (z i))) :=
+    fun i => Stacks.AlgebraicGeometry.Space.chartSectionsAlgebra A (z i)
   have _ := hU
-  have _ : ∀ i, IsAffine ((SmallEtale.toOver B S hS F ⋙ BigFppfOver.toScheme B S hS).obj (z i)) :=
+  have _ : ∀ i, IsAffine ((Stacks.AlgebraicGeometry.Space.SmallEtale.toOver B S hS F ⋙ Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj (z i)) :=
     haff
-  have _ : ∀ i, Flat ((SmallEtale.toOver B S hS F ⋙ BigFppfOver.toScheme B S hS).map (φ i)) :=
+  have _ : ∀ i, Flat ((Stacks.AlgebraicGeometry.Space.SmallEtale.toOver B S hS F ⋙ Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).map (φ i)) :=
     fun i => (Etale.iff_flat_and_formallyUnramified.mp (hetale i)).1
   have hff : (RingHom.pi fun i =>
-      Algebra.algebraMap (chartRing B S hS F hF U)
-        (chartRing B S hS F hF (z i))).FaithfullyFlat :=
-    AlgebraicGeometry.Scheme.faithfullyFlat_pi_appTop
-      (fun i => (SmallEtale.toOver B S hS F ⋙ BigFppfOver.toScheme B S hS).obj (z i))
-      (fun i => (SmallEtale.toOver B S hS F ⋙ BigFppfOver.toScheme B S hS).map (φ i)) hcover
-  refine mem_integralSections.2 (Stacks.isIntegral_of_bijective_tensor
-    (fun i => chartRing B S hS F hF (z i)) (fun i => A.right.obj.obj (op (z i)))
-    (fun i => chartSectionsBaseChangeAlgHom A (φ i)) (fun i => ?_) hff
+      Algebra.algebraMap (Stacks.AlgebraicGeometry.Space.chartRing B S hS F hF U)
+        (Stacks.AlgebraicGeometry.Space.chartRing B S hS F hF (z i))).FaithfullyFlat :=
+    Stacks.AlgebraicGeometry.Scheme.faithfullyFlat_pi_appTop
+      (fun i => (Stacks.AlgebraicGeometry.Space.SmallEtale.toOver B S hS F ⋙ Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj (z i))
+      (fun i => (Stacks.AlgebraicGeometry.Space.SmallEtale.toOver B S hS F ⋙ Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).map (φ i)) hcover
+  refine Stacks.AlgebraicGeometry.Space.AlgebraSheaf.mem_integralSections.2 (Stacks.isIntegral_of_bijective_tensor
+    (fun i => Stacks.AlgebraicGeometry.Space.chartRing B S hS F hF (z i)) (fun i => A.right.obj.obj (op (z i)))
+    (fun i => Stacks.AlgebraicGeometry.Space.chartSectionsBaseChangeAlgHom A (φ i)) (fun i => ?_) hff
     (y := fun i => (A.right.obj.map (φ i).op).hom x) (fun i => ?_) fun i => ?_)
-  · rw [funext (chartSectionsBaseChangeAlgHom_apply A (φ i))]
-    exact isCartesianOnAffineCharts_of_isQuasicoherentOnSite B S hS F hF
+  · rw [funext (Stacks.AlgebraicGeometry.Space.chartSectionsBaseChangeAlgHom_apply A (φ i))]
+    exact Stacks.AlgebraicGeometry.Space.isCartesianOnAffineCharts_of_isQuasicoherentOnSite B S hS F hF
       A.underlyingModule hA U (z i) hU (haff i) (φ i)
-  · exact (chartSectionsBaseChangeAlgHom_apply A (φ i) _).trans
-      (chartBaseChange_one_tmul A.underlyingModule (φ i) x)
-  · exact mem_integralSections.1
-      ((sieveOfSection_integralSubfunctor_apply A x (φ i)).1 (hmem i))
+  · exact (Stacks.AlgebraicGeometry.Space.chartSectionsBaseChangeAlgHom_apply A (φ i) _).trans
+      (Stacks.AlgebraicGeometry.Space.chartBaseChange_one_tmul A.underlyingModule (φ i) x)
+  · exact Stacks.AlgebraicGeometry.Space.AlgebraSheaf.mem_integralSections.1
+      ((Stacks.AlgebraicGeometry.Space.AlgebraSheaf.sieveOfSection_integralSubfunctor_apply A x (φ i)).1 (hmem i))
 
 /-- The sections of the integral closure of the structure sheaf in a quasi-coherent algebra
 sheaf over an affine étale chart are the integral closure of the ring of functions on the chart
 in the sections of the algebra over it. -/
 @[stacks 0820 "the sections of the integral closure over an affine chart"]
-theorem range_integralClosureInclusion_app_eq_integralClosure'
-    (A : AlgebraSheaf.{u, u} B S hS F hF) (hA : A.IsQuasicoherent) (U : SmallEtale B S hS F)
-    (hU : IsAffine ((SmallEtale.toOver B S hS F ⋙ BigFppfOver.toScheme B S hS).obj U)) :
-    letI : Algebra ((structureSheaf B S hS F hF).obj.obj (op U))
+theorem _root_.Stacks.AlgebraicGeometry.Space.AlgebraSheaf.range_integralClosureInclusion_app_eq_integralClosure'
+    (A : Stacks.AlgebraicGeometry.Space.AlgebraSheaf.{u, u} B S hS F hF) (hA : A.IsQuasicoherent) (U : Stacks.AlgebraicGeometry.Space.SmallEtale B S hS F)
+    (hU : IsAffine ((Stacks.AlgebraicGeometry.Space.SmallEtale.toOver B S hS F ⋙ Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj U)) :
+    letI : Algebra ((Stacks.AlgebraicGeometry.Space.structureSheaf B S hS F hF).obj.obj (op U))
         (A.right.obj.obj (op U)) := (A.algebraMap (op U)).toAlgebra
-    Set.range (((integralClosureInclusion A).right.hom.app (op U)).hom) =
-      (integralClosure ((structureSheaf B S hS F hF).obj.obj (op U))
+    Set.range (((Stacks.AlgebraicGeometry.Space.AlgebraSheaf.integralClosureInclusion A).right.hom.app (op U)).hom) =
+      (integralClosure ((Stacks.AlgebraicGeometry.Space.structureSheaf B S hS F hF).obj.obj (op U))
         (A.right.obj.obj (op U)) : Set _) :=
-  range_integralClosureInclusion_app_eq_integralClosure A
-    (isIntegralLocalOnAffineCharts_of_isQuasicoherent A hA) U hU
+  Stacks.AlgebraicGeometry.Space.AlgebraSheaf.range_integralClosureInclusion_app_eq_integralClosure A
+    (Stacks.AlgebraicGeometry.Space.AlgebraSheaf.isIntegralLocalOnAffineCharts_of_isQuasicoherent A hA) U hU
 
 /-! ### Quasi-coherence of the integral closure -/
 
 /-- The locally integral sections of a quasi-coherent algebra sheaf over an affine chart are
 exactly the sections integral over the structure sheaf. -/
-theorem isIntegral_iff_mem_locallyIntegralSections (A : AlgebraSheaf.{u, u} B S hS F hF)
-    (hA : A.IsQuasicoherent) {U : SmallEtale B S hS F}
-    (hU : IsAffine ((SmallEtale.toOver B S hS F ⋙ BigFppfOver.toScheme B S hS).obj U))
+theorem _root_.Stacks.AlgebraicGeometry.Space.AlgebraSheaf.isIntegral_iff_mem_locallyIntegralSections (A : Stacks.AlgebraicGeometry.Space.AlgebraSheaf.{u, u} B S hS F hF)
+    (hA : A.IsQuasicoherent) {U : Stacks.AlgebraicGeometry.Space.SmallEtale B S hS F}
+    (hU : IsAffine ((Stacks.AlgebraicGeometry.Space.SmallEtale.toOver B S hS F ⋙ Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj U))
     (x : A.right.obj.obj (op U)) :
-    letI := chartSectionsAlgebra A U
-    _root_.IsIntegral (chartRing B S hS F hF U) x ↔
-      x ∈ LinearMap.range (locallyIntegralSectionsInclusion A U) := by
-  let _ := chartSectionsAlgebra A U
-  rw [range_locallyIntegralSectionsInclusion]
-  exact ⟨fun h => A.integralSections_le_locallyIntegralSections (op U) (mem_integralSections.2 h),
-    fun h => mem_integralSections.1
-      (isIntegralLocalOnAffineCharts_of_isQuasicoherent A hA U hU x h)⟩
+    letI := Stacks.AlgebraicGeometry.Space.chartSectionsAlgebra A U
+    _root_.IsIntegral (Stacks.AlgebraicGeometry.Space.chartRing B S hS F hF U) x ↔
+      x ∈ LinearMap.range (Stacks.AlgebraicGeometry.Space.AlgebraSheaf.locallyIntegralSectionsInclusion A U) := by
+  let _ := Stacks.AlgebraicGeometry.Space.chartSectionsAlgebra A U
+  rw [Stacks.AlgebraicGeometry.Space.AlgebraSheaf.range_locallyIntegralSectionsInclusion]
+  exact ⟨fun h => A.integralSections_le_locallyIntegralSections (op U) (Stacks.AlgebraicGeometry.Space.AlgebraSheaf.mem_integralSections.2 h),
+    fun h => Stacks.AlgebraicGeometry.Space.AlgebraSheaf.mem_integralSections.1
+      (Stacks.AlgebraicGeometry.Space.AlgebraSheaf.isIntegralLocalOnAffineCharts_of_isQuasicoherent A hA U hU x h)⟩
 
 /-- **The integral closure of the structure sheaf in a quasi-coherent algebra sheaf is cartesian
 on affine charts.** -/
-theorem isCartesianOnAffineCharts_integralClosureSheaf (A : AlgebraSheaf.{u, u} B S hS F hF)
+theorem _root_.Stacks.AlgebraicGeometry.Space.AlgebraSheaf.isCartesianOnAffineCharts_integralClosureSheaf (A : Stacks.AlgebraicGeometry.Space.AlgebraSheaf.{u, u} B S hS F hF)
     (hA : A.IsQuasicoherent) :
-    IsCartesianOnAffineCharts (integralClosureSheaf A).underlyingModule := by
+    Stacks.AlgebraicGeometry.Space.IsCartesianOnAffineCharts (Stacks.AlgebraicGeometry.Space.AlgebraSheaf.integralClosureSheaf A).underlyingModule := by
   intro U V hU hV f
-  let _ := chartAlgebra (hF := hF) f
-  let _ := chartSectionsAlgebra A U
-  let _ := chartSectionsAlgebra A V
-  have _ := smooth_chartAlgebra (hF := hF) hU hV f
+  let _ := Stacks.AlgebraicGeometry.Space.chartAlgebra (hF := hF) f
+  let _ := Stacks.AlgebraicGeometry.Space.chartSectionsAlgebra A U
+  let _ := Stacks.AlgebraicGeometry.Space.chartSectionsAlgebra A V
+  have _ := Stacks.AlgebraicGeometry.Space.smooth_chartAlgebra (hF := hF) hU hV f
   refine Stacks.bijective_of_isIntegral_range
-    (locallyIntegralSectionsInclusion A U) Subtype.val_injective
-    (locallyIntegralSectionsInclusion A V) Subtype.val_injective
-    (isIntegral_iff_mem_locallyIntegralSections A hA hU)
-    (isIntegral_iff_mem_locallyIntegralSections A hA hV)
-    (chartSectionsBaseChangeAlgHom A f) ?_ (sectionsBaseChange _ f) fun b a => ?_
-  · rw [funext (chartSectionsBaseChangeAlgHom_apply A f)]
-    exact isCartesianOnAffineCharts_of_isQuasicoherentOnSite B S hS F hF
+    (Stacks.AlgebraicGeometry.Space.AlgebraSheaf.locallyIntegralSectionsInclusion A U) Subtype.val_injective
+    (Stacks.AlgebraicGeometry.Space.AlgebraSheaf.locallyIntegralSectionsInclusion A V) Subtype.val_injective
+    (Stacks.AlgebraicGeometry.Space.AlgebraSheaf.isIntegral_iff_mem_locallyIntegralSections A hA hU)
+    (Stacks.AlgebraicGeometry.Space.AlgebraSheaf.isIntegral_iff_mem_locallyIntegralSections A hA hV)
+    (Stacks.AlgebraicGeometry.Space.chartSectionsBaseChangeAlgHom A f) ?_ (Stacks.AlgebraicGeometry.Space.sectionsBaseChange _ f) fun b a => ?_
+  · rw [funext (Stacks.AlgebraicGeometry.Space.chartSectionsBaseChangeAlgHom_apply A f)]
+    exact Stacks.AlgebraicGeometry.Space.isCartesianOnAffineCharts_of_isQuasicoherentOnSite B S hS F hF
       A.underlyingModule hA U V hU hV f
-  · rw [chartSectionsBaseChangeAlgHom_apply A f]
+  · rw [Stacks.AlgebraicGeometry.Space.chartSectionsBaseChangeAlgHom_apply A f]
     rfl
 
 /-- **Quasi-coherence of the integral closure.**  The integral closure of the structure sheaf in a
 quasi-coherent sheaf of `𝒪_F`-algebras is again a quasi-coherent sheaf of `𝒪_F`-algebras. -/
 @[stacks 0820 "quasi-coherence of the integral closure"]
-theorem isQuasicoherent_integralClosureSheaf (A : AlgebraSheaf.{u, u} B S hS F hF)
-    (hA : A.IsQuasicoherent) : (integralClosureSheaf A).IsQuasicoherent :=
-  isQuasicoherentOnSite_of_isCartesianOnAffineCharts _
-    (isCartesianOnAffineCharts_integralClosureSheaf A hA)
+theorem _root_.Stacks.AlgebraicGeometry.Space.AlgebraSheaf.isQuasicoherent_integralClosureSheaf (A : Stacks.AlgebraicGeometry.Space.AlgebraSheaf.{u, u} B S hS F hF)
+    (hA : A.IsQuasicoherent) : (Stacks.AlgebraicGeometry.Space.AlgebraSheaf.integralClosureSheaf A).IsQuasicoherent :=
+  Stacks.AlgebraicGeometry.Space.isQuasicoherentOnSite_of_isCartesianOnAffineCharts _
+    (Stacks.AlgebraicGeometry.Space.AlgebraSheaf.isCartesianOnAffineCharts_integralClosureSheaf A hA)
 
 end AlgebraSheaf
 

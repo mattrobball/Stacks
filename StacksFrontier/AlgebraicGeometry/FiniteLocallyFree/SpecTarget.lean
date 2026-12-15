@@ -49,7 +49,7 @@ finite locally free module over that ring. -/
 theorem sheafOfModules_isFiniteLocallyFree_iff_module {R : CommRingCat.{u}} {X : Scheme.{u}}
     (f : X ⟶ Spec R) [IsAffineHom f] :
     letI := ((Scheme.ΓSpecIso R).inv ≫ f.appTop).hom.toAlgebra
-    SheafOfModules.IsFiniteLocallyFree.{u, u, u} (pushforwardStructureSheaf f) ↔
+    AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFree.{u, u, u} (pushforwardStructureSheaf f) ↔
       Module.IsFiniteLocallyFree ↑R ↑Γ(X, ⊤) := by
   let : Algebra ↑R ↑Γ(X, ⊤) := ((Scheme.ΓSpecIso R).inv ≫ f.appTop).hom.toAlgebra
   let M : (Spec R).Modules := pushforwardStructureSheaf f
@@ -63,21 +63,21 @@ theorem sheafOfModules_isFiniteLocallyFree_iff_module {R : CommRingCat.{u}} {X :
     (asIso (Scheme.Modules.fromTildeΓ (R := R) M)).symm
   constructor
   · intro hM
-    have h₁ : SheafOfModules.IsFiniteLocallyFree.{u, u, u}
+    have h₁ : AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFree.{u, u, u}
         (AlgebraicGeometry.tilde (moduleSpecΓFunctor.obj M)) :=
-      SheafOfModules.IsFiniteLocallyFree.of_iso e
-    have h₂ : Scheme.Modules.IsFiniteLocallyFree
+      AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFree.of_iso e
+    have h₂ : AlgebraicGeometry.Scheme.Modules.IsFiniteLocallyFree
         (AlgebraicGeometry.tilde (moduleSpecΓFunctor.obj M)) :=
-      (Scheme.Modules.isFiniteLocallyFree_iff _).mpr h₁
+      (AlgebraicGeometry.Scheme.Modules.isFiniteLocallyFree_iff _).mpr h₁
     exact (tilde_isFiniteLocallyFree_iff ↑R ↑(moduleSpecΓFunctor.obj M)).mp h₂
   · intro hmod
-    have h₂ : Scheme.Modules.IsFiniteLocallyFree
+    have h₂ : AlgebraicGeometry.Scheme.Modules.IsFiniteLocallyFree
         (AlgebraicGeometry.tilde (moduleSpecΓFunctor.obj M)) :=
       (tilde_isFiniteLocallyFree_iff ↑R ↑(moduleSpecΓFunctor.obj M)).mpr hmod
-    have h₁ : SheafOfModules.IsFiniteLocallyFree.{u, u, u}
+    have h₁ : AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFree.{u, u, u}
         (AlgebraicGeometry.tilde (moduleSpecΓFunctor.obj M)) :=
-      (Scheme.Modules.isFiniteLocallyFree_iff _).mp h₂
-    exact SheafOfModules.IsFiniteLocallyFree.of_iso e.symm
+      (AlgebraicGeometry.Scheme.Modules.isFiniteLocallyFree_iff _).mp h₂
+    exact AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFree.of_iso e.symm
 
 /-- A morphism with affine source and target satisfies a property defined by a ring homomorphism
 property exactly when the ring map `Γ(Spec R, ⊤) ⟶ Γ(X, ⊤)`, taken from `R`, satisfies it. -/
@@ -94,7 +94,7 @@ private theorem isFiniteLocallyFree_iff_aux {R : CommRingCat.{u}} {X : Scheme.{u
     IsFiniteLocallyFree f ↔
       IsFinite f ∧ Flat f ∧ LocallyOfFinitePresentation f := by
   have h₁ : IsFiniteLocallyFree f ↔
-      SheafOfModules.IsFiniteLocallyFree.{u, u, u} (pushforwardStructureSheaf f) := by
+      AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFree.{u, u, u} (pushforwardStructureSheaf f) := by
     rw [isFiniteLocallyFree_iff]
     exact and_iff_right ‹IsAffineHom f›
   have hF : IsFinite f ↔ RingHom.Finite ((Scheme.ΓSpecIso R).inv ≫ f.appTop).hom := by

@@ -148,7 +148,7 @@ theorem sigma_ι_comp_pullbackCompRestrictIsoCoproductOfRan_hom (i : I) :
     Sigma.ι (fun i => _root_.SheafOfModules.pullback.{v}
           (ringComparisonSheaf vn vm Jn Jm L O (t i) (τ i))) i ≫
         (pullbackCompRestrictIsoCoproductOfRan vn vm Jn Jm L O t τ hfan).hom =
-      Adjunction.conjugateInj
+      CategoryTheory.Adjunction.conjugateInj
         ((_root_.SheafOfModules.pullbackPushforwardAdjunction.{v}
             (F := vn) (𝟙 (ringSheaf vn Jn L O))).comp (sheafAdjunction.{v} vm Jm L O))
         (fun i => _root_.SheafOfModules.pullbackPushforwardAdjunction.{v}
@@ -179,7 +179,7 @@ theorem homEquiv_sigma_ι_comp_pullbackCompRestrictIsoCoproductOfRan_hom (i : I)
             (sheafAdjunction.{v} vm Jm L O)).homEquiv X T f ≫
         (ranComparisonSheaf.{v} vn vm Jn Jm L O (t i) (τ i)).app T := by
   rw [sigma_ι_comp_pullbackCompRestrictIsoCoproductOfRan_hom vn vm Jn Jm L O t τ hfan i]
-  exact Adjunction.homEquiv_conjugateInj
+  exact CategoryTheory.Adjunction.homEquiv_conjugateInj
     ((_root_.SheafOfModules.pullbackPushforwardAdjunction.{v}
         (F := vn) (𝟙 (ringSheaf vn Jn L O))).comp (sheafAdjunction.{v} vm Jm L O))
     (fun i => _root_.SheafOfModules.pullbackPushforwardAdjunction.{v}

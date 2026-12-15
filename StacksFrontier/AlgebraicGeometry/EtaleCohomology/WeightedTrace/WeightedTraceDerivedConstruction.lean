@@ -61,11 +61,13 @@ that statement at `Λ`-module coefficients and proves it:
 * [Stacks Project, Tag 0F3B](https://stacks.math.columbia.edu/tag/0F3B)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 namespace AlgebraicGeometry.SmallEtale
+open scoped _root_.AlgebraicGeometry
 
 universe u v t r
 
@@ -109,7 +111,7 @@ end PullbackMod
 section FShriekMod
 
 variable (B : BigEtaleSite.{u}) (Λ : Type r) [Ring Λ] {X Y : B.Scheme} (f : X ⟶ Y)
-  [LocallyOfFiniteType (B.inclusion.map f)] [LocallyQuasiFinite (B.inclusion.map f)]
+  [AlgebraicGeometry.LocallyOfFiniteType (B.inclusion.map f)] [AlgebraicGeometry.LocallyQuasiFinite (B.inclusion.map f)]
 
 /-- The identification of the abelian sheaf underlying `f_!M` with `f_!` of the abelian sheaf
 underlying `M` is the identity. -/
@@ -147,7 +149,7 @@ end FShriekMod
 section Trace
 
 variable (B : BigEtaleSite.{u}) (Λ : Type r) [Ring Λ] {X Y : B.Scheme} (f : X ⟶ Y)
-  [LocallyOfFiniteType (B.inclusion.map f)] [LocallyQuasiFinite (B.inclusion.map f)]
+  [AlgebraicGeometry.LocallyOfFiniteType (B.inclusion.map f)] [AlgebraicGeometry.LocallyQuasiFinite (B.inclusion.map f)]
   {w : X.obj → ℤ} (hw : IsWeighting (B.inclusion.map f) w)
 
 /-- **Multiplication by a scalar on the abelian sheaf underlying `f_! f^{-1}M`** is the image
@@ -275,8 +277,8 @@ section Square
 
 variable (B : BigEtaleSite.{u}) (Λ : Type u) [Ring Λ] {X Y X' Y' : B.Scheme}
   (p : X' ⟶ X) (f' : X' ⟶ Y') (f : X ⟶ Y) (g : Y' ⟶ Y)
-  [LocallyOfFiniteType (B.inclusion.map f)] [LocallyQuasiFinite (B.inclusion.map f)]
-  [LocallyOfFiniteType (B.inclusion.map f')] [LocallyQuasiFinite (B.inclusion.map f')]
+  [AlgebraicGeometry.LocallyOfFiniteType (B.inclusion.map f)] [AlgebraicGeometry.LocallyQuasiFinite (B.inclusion.map f)]
+  [AlgebraicGeometry.LocallyOfFiniteType (B.inclusion.map f')] [AlgebraicGeometry.LocallyQuasiFinite (B.inclusion.map f')]
   (sq : IsPullback p f' f g)
 
 /-- **The base-change isomorphism of Stacks 0F5J at `Λ`-module coefficients**,
@@ -314,8 +316,8 @@ public lemma forgetModuleSheaf_map_fShriekBaseChangeMod_hom_app
         ((forgetModuleSheaf.{u, u + 1, u} B X Λ).obj n) :=
   rfl
 
-omit [LocallyOfFiniteType (B.inclusion.map f)] [LocallyQuasiFinite (B.inclusion.map f)]
-  [LocallyOfFiniteType (B.inclusion.map f')] [LocallyQuasiFinite (B.inclusion.map f')] in
+omit [AlgebraicGeometry.LocallyOfFiniteType (B.inclusion.map f)] [AlgebraicGeometry.LocallyQuasiFinite (B.inclusion.map f)]
+  [AlgebraicGeometry.LocallyOfFiniteType (B.inclusion.map f')] [AlgebraicGeometry.LocallyQuasiFinite (B.inclusion.map f')] in
 /-- The morphism of abelian sheaves underlying a component of
 `AlgebraicGeometry.SmallEtale.inverseImageSquareMod` is the corresponding component of the
 abelian comparison `AlgebraicGeometry.SmallEtale.inverseImageSquareIso`. -/
@@ -351,8 +353,8 @@ public theorem fShriekBaseChangeMod_forget (n : ModuleSheaf.{u, u + 1, u} B X Λ
   erw [h, h', fShriekModForgetIso_hom_app, pullbackModForgetIso_hom_app]
   exact comp_id_comp_id _
 
-omit [LocallyOfFiniteType (B.inclusion.map f)] [LocallyQuasiFinite (B.inclusion.map f)]
-  [LocallyOfFiniteType (B.inclusion.map f')] [LocallyQuasiFinite (B.inclusion.map f')] in
+omit [AlgebraicGeometry.LocallyOfFiniteType (B.inclusion.map f)] [AlgebraicGeometry.LocallyQuasiFinite (B.inclusion.map f)]
+  [AlgebraicGeometry.LocallyOfFiniteType (B.inclusion.map f')] [AlgebraicGeometry.LocallyQuasiFinite (B.inclusion.map f')] in
 /-- **The comparison of the two iterated inverse images at `Λ`-coefficients induces the abelian
 one on underlying abelian sheaves**, through the identifications of the `Λ`-linear inverse images
 with the abelian ones. -/
@@ -384,7 +386,7 @@ section Tagged
 
 variable (B : BigEtaleSite.{u}) (Λ : Type u) [Ring Λ] {X Y X' Y' : B.Scheme}
   (p : X' ⟶ X) (f' : X' ⟶ Y') (f : X ⟶ Y) (g : Y' ⟶ Y)
-  [LocallyOfFiniteType (B.inclusion.map f)] [LocallyQuasiFinite (B.inclusion.map f)]
+  [AlgebraicGeometry.LocallyOfFiniteType (B.inclusion.map f)] [AlgebraicGeometry.LocallyQuasiFinite (B.inclusion.map f)]
   (sq : IsPullback p f' f g)
   [HasDerivedCategory.{t} (ModuleSheaf.{u, u + 1, u} B X Λ)]
   [HasDerivedCategory.{t} (ModuleSheaf.{u, u + 1, u} B Y Λ)]
@@ -535,3 +537,4 @@ end Tagged
 end AlgebraicGeometry.SmallEtale
 
 end
+end Stacks

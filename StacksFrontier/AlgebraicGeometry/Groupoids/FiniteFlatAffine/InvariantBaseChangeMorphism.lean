@@ -80,14 +80,14 @@ namespace AlgebraicGeometry
 
 /-- The first projection of a lift into a fibre product of `Over S`, on underlying schemes. -/
 @[reassoc]
-theorem overFibreProduct_lift_left_comp_fst {S : Scheme.{u}} {X Y Z : Over S} (a b : Y ⟶ Z)
+theorem _root_.Stacks.AlgebraicGeometry.overFibreProduct_lift_left_comp_fst {S : Scheme.{u}} {X Y Z : Over S} (a b : Y ⟶ Z)
     (f g : X ⟶ Y) (w : f ≫ a = g ≫ b) :
     (pullback.lift f g w).left ≫ (pullback.fst a b).left = f.left := by
   simpa only [Over.comp_left] using congrArg Over.Hom.left (pullback.lift_fst f g w)
 
 /-- The second projection of a lift into a fibre product of `Over S`, on underlying schemes. -/
 @[reassoc]
-theorem overFibreProduct_lift_left_comp_snd {S : Scheme.{u}} {X Y Z : Over S} (a b : Y ⟶ Z)
+theorem _root_.Stacks.AlgebraicGeometry.overFibreProduct_lift_left_comp_snd {S : Scheme.{u}} {X Y Z : Over S} (a b : Y ⟶ Z)
     (f g : X ⟶ Y) (w : f ≫ a = g ≫ b) :
     (pullback.lift f g w).left ≫ (pullback.snd a b).left = g.left := by
   simpa only [Over.comp_left] using congrArg Over.Hom.left (pullback.lift_snd f g w)
@@ -102,14 +102,14 @@ variable {S : Scheme.{u}} {G G' : GroupoidScheme S}
 
 /-- The map induced on composable arrows reads the first arrow of a composable pair through
 the map on arrows. -/
-theorem mapComposable_comp_fst (F : GroupoidScheme.Hom G' G) :
+theorem _root_.Stacks.AlgebraicGeometry.GroupoidScheme.mapComposable_comp_fst (F : GroupoidScheme.Hom G' G) :
     F.mapComposable ≫ pullback.fst G.source G.target =
       pullback.fst G'.source G'.target ≫ F.mapArrows :=
   pullback.lift_fst _ _ _
 
 /-- The map induced on composable arrows reads the second arrow of a composable pair through
 the map on arrows. -/
-theorem mapComposable_comp_snd (F : GroupoidScheme.Hom G' G) :
+theorem _root_.Stacks.AlgebraicGeometry.GroupoidScheme.mapComposable_comp_snd (F : GroupoidScheme.Hom G' G) :
     F.mapComposable ≫ pullback.snd G.source G.target =
       pullback.snd G'.source G'.target ≫ F.mapArrows :=
   pullback.lift_snd _ _ _
@@ -117,43 +117,43 @@ theorem mapComposable_comp_snd (F : GroupoidScheme.Hom G' G) :
 /-- The map induced on composable arrows, against the first projection, on underlying
 schemes. -/
 @[reassoc]
-theorem mapComposable_comp_fst_left (F : GroupoidScheme.Hom G' G) :
+theorem _root_.Stacks.AlgebraicGeometry.GroupoidScheme.mapComposable_comp_fst_left (F : GroupoidScheme.Hom G' G) :
     F.mapComposable.left ≫ (pullback.fst G.source G.target).left =
       (pullback.fst G'.source G'.target).left ≫ F.mapArrows.left := by
-  simpa only [Over.comp_left] using congrArg Over.Hom.left (mapComposable_comp_fst F)
+  simpa only [Over.comp_left] using congrArg Over.Hom.left (Stacks.AlgebraicGeometry.GroupoidScheme.mapComposable_comp_fst F)
 
 /-- The map induced on composable arrows, against the second projection, on underlying
 schemes. -/
 @[reassoc]
-theorem mapComposable_comp_snd_left (F : GroupoidScheme.Hom G' G) :
+theorem _root_.Stacks.AlgebraicGeometry.GroupoidScheme.mapComposable_comp_snd_left (F : GroupoidScheme.Hom G' G) :
     F.mapComposable.left ≫ (pullback.snd G.source G.target).left =
       (pullback.snd G'.source G'.target).left ≫ F.mapArrows.left := by
-  simpa only [Over.comp_left] using congrArg Over.Hom.left (mapComposable_comp_snd F)
+  simpa only [Over.comp_left] using congrArg Over.Hom.left (Stacks.AlgebraicGeometry.GroupoidScheme.mapComposable_comp_snd F)
 
 /-- Compatibility of a morphism of groupoid schemes with composition, on underlying
 schemes. -/
 @[reassoc]
-theorem comp_left_comp_mapArrows_left (F : GroupoidScheme.Hom G' G) :
+theorem _root_.Stacks.AlgebraicGeometry.GroupoidScheme.comp_left_comp_mapArrows_left (F : GroupoidScheme.Hom G' G) :
     G'.comp.left ≫ F.mapArrows.left = F.mapComposable.left ≫ G.comp.left := by
   simpa only [Over.comp_left] using congrArg Over.Hom.left F.comp_mapArrows
 
 /-- Compatibility of a morphism of groupoid schemes with the identity sections, on underlying
 schemes. -/
 @[reassoc]
-theorem map_identity_left (F : GroupoidScheme.Hom G' G) :
+theorem _root_.Stacks.AlgebraicGeometry.GroupoidScheme.map_identity_left (F : GroupoidScheme.Hom G' G) :
     F.mapObjects.left ≫ G.identity.left = G'.identity.left ≫ F.mapArrows.left := by
   simpa only [Over.comp_left] using congrArg Over.Hom.left F.map_identity
 
 /-- The canonical morphism from the arrow scheme of `G'` to the invariant spectrum of `G'`
 intertwines the map on arrows with the map on invariant rings. -/
-theorem mapArrows_comp_arrowsToInvariantSpectrum (F : GroupoidScheme.Hom G' G) :
-    F.mapArrows.left ≫ arrowsToInvariantSpectrum G =
-      arrowsToInvariantSpectrum G' ≫
-        Spec.map (CommRingCat.ofHom (invariantRingMap F)) := by
-  change F.mapArrows.left ≫ G.source.left ≫ objectsToInvariantSpectrum G =
-    (G'.source.left ≫ objectsToInvariantSpectrum G') ≫ _
+theorem _root_.Stacks.AlgebraicGeometry.GroupoidScheme.mapArrows_comp_arrowsToInvariantSpectrum (F : GroupoidScheme.Hom G' G) :
+    F.mapArrows.left ≫ Stacks.AlgebraicGeometry.GroupoidScheme.arrowsToInvariantSpectrum G =
+      Stacks.AlgebraicGeometry.GroupoidScheme.arrowsToInvariantSpectrum G' ≫
+        Spec.map (CommRingCat.ofHom (Stacks.AlgebraicGeometry.GroupoidScheme.invariantRingMap F)) := by
+  change F.mapArrows.left ≫ G.source.left ≫ Stacks.AlgebraicGeometry.GroupoidScheme.objectsToInvariantSpectrum G =
+    (G'.source.left ≫ Stacks.AlgebraicGeometry.GroupoidScheme.objectsToInvariantSpectrum G') ≫ _
   rw [← Category.assoc, F.map_source_left, Category.assoc,
-    mapObjects_comp_objectsToInvariantSpectrum F, Category.assoc]
+    Stacks.AlgebraicGeometry.GroupoidScheme.mapObjects_comp_objectsToInvariantSpectrum F, Category.assoc]
 
 end Composable
 
@@ -162,55 +162,55 @@ end Composable
 namespace AffineInvariantBaseChange
 
 variable {S : Scheme.{u}} {G : GroupoidScheme S} {C₁ : Type u} [CommRing C₁]
-  [Algebra (invariantRing G) C₁]
+  [Algebra (Stacks.AlgebraicGeometry.invariantRing G) C₁]
 
 /-- The object scheme of a base change is affine. -/
-instance isAffine_objects (bc : AffineInvariantBaseChange G C₁) :
+instance _root_.Stacks.AlgebraicGeometry.GroupoidScheme.AffineInvariantBaseChange.isAffine_objects (bc : Stacks.AlgebraicGeometry.GroupoidScheme.AffineInvariantBaseChange G C₁) :
     IsAffine bc.groupoid.objects.left :=
   IsAffine.of_isIso bc.objectsIso.hom
 
 /-- The arrow scheme of a base change is affine. -/
-instance isAffine_arrows (bc : AffineInvariantBaseChange G C₁) :
+instance _root_.Stacks.AlgebraicGeometry.GroupoidScheme.AffineInvariantBaseChange.isAffine_arrows (bc : Stacks.AlgebraicGeometry.GroupoidScheme.AffineInvariantBaseChange G C₁) :
     IsAffine bc.groupoid.arrows.left :=
   IsAffine.of_isIso bc.arrowsIso.hom
 
 /-- The projection to the scheme of composable arrows, against the first projection. -/
 @[reassoc]
-theorem composableProjection_comp_fst (bc : AffineInvariantBaseChange G C₁) :
+theorem _root_.Stacks.AlgebraicGeometry.GroupoidScheme.AffineInvariantBaseChange.composableProjection_comp_fst (bc : Stacks.AlgebraicGeometry.GroupoidScheme.AffineInvariantBaseChange G C₁) :
     bc.composableProjection ≫ (pullback.fst G.source G.target).left =
       (pullback.fst bc.groupoid.source bc.groupoid.target).left ≫ bc.arrowsProjection :=
   bc.composableProjection_fst
 
 /-- The projection to the scheme of composable arrows, against the second projection. -/
 @[reassoc]
-theorem composableProjection_comp_snd (bc : AffineInvariantBaseChange G C₁) :
+theorem _root_.Stacks.AlgebraicGeometry.GroupoidScheme.AffineInvariantBaseChange.composableProjection_comp_snd (bc : Stacks.AlgebraicGeometry.GroupoidScheme.AffineInvariantBaseChange G C₁) :
     bc.composableProjection ≫ (pullback.snd G.source G.target).left =
       (pullback.snd bc.groupoid.source bc.groupoid.target).left ≫ bc.arrowsProjection :=
   bc.composableProjection_snd
 
 /-- The projection to the arrow scheme of `G` is compatible with composition. -/
 @[reassoc]
-theorem comp_left_comp_arrowsProjection (bc : AffineInvariantBaseChange G C₁) :
+theorem _root_.Stacks.AlgebraicGeometry.GroupoidScheme.AffineInvariantBaseChange.comp_left_comp_arrowsProjection (bc : Stacks.AlgebraicGeometry.GroupoidScheme.AffineInvariantBaseChange G C₁) :
     bc.groupoid.comp.left ≫ bc.arrowsProjection = bc.composableProjection ≫ G.comp.left :=
   bc.projection_comp
 
 /-- The source map of a base change is the base change of the source map of `G`. -/
-theorem source_isPullback (bc : AffineInvariantBaseChange G C₁) :
+theorem _root_.Stacks.AlgebraicGeometry.GroupoidScheme.AffineInvariantBaseChange.source_isPullback (bc : Stacks.AlgebraicGeometry.GroupoidScheme.AffineInvariantBaseChange G C₁) :
     IsPullback bc.arrowsProjection bc.groupoid.source.left G.source.left
       bc.objectsProjection := by
   refine IsPullback.of_bot (v₂₁ := bc.groupoid.objects.hom)
-    (v₂₂ := objectsToInvariantSpectrum G) ?_ bc.projection_source bc.objects_isPullback
+    (v₂₂ := Stacks.AlgebraicGeometry.GroupoidScheme.objectsToInvariantSpectrum G) ?_ bc.projection_source bc.objects_isPullback
   rw [Over.w bc.groupoid.source]
   exact bc.arrows_isPullback
 
 /-- The target map of a base change is the base change of the target map of `G`. -/
-theorem target_isPullback [IsAffine G.objects.left] [IsAffine G.arrows.left]
-    (bc : AffineInvariantBaseChange G C₁) :
+theorem _root_.Stacks.AlgebraicGeometry.GroupoidScheme.AffineInvariantBaseChange.target_isPullback [IsAffine G.objects.left] [IsAffine G.arrows.left]
+    (bc : Stacks.AlgebraicGeometry.GroupoidScheme.AffineInvariantBaseChange G C₁) :
     IsPullback bc.arrowsProjection bc.groupoid.target.left G.target.left
       bc.objectsProjection := by
   refine IsPullback.of_bot (v₂₁ := bc.groupoid.objects.hom)
-    (v₂₂ := objectsToInvariantSpectrum G) ?_ bc.projection_target bc.objects_isPullback
-  rw [Over.w bc.groupoid.target, ← source_comp_objectsToInvariantSpectrum G]
+    (v₂₂ := Stacks.AlgebraicGeometry.GroupoidScheme.objectsToInvariantSpectrum G) ?_ bc.projection_target bc.objects_isPullback
+  rw [Over.w bc.groupoid.target, ← Stacks.AlgebraicGeometry.GroupoidScheme.source_comp_objectsToInvariantSpectrum G]
   exact bc.arrows_isPullback
 
 end AffineInvariantBaseChange
@@ -220,75 +220,75 @@ end AffineInvariantBaseChange
 section Induced
 
 variable {S : Scheme.{u}} {G G' : GroupoidScheme S} {C₁ C'₁ : Type u} [CommRing C₁]
-  [CommRing C'₁] [Algebra (invariantRing G) C₁] [Algebra (invariantRing G') C'₁]
+  [CommRing C'₁] [Algebra (Stacks.AlgebraicGeometry.invariantRing G) C₁] [Algebra (Stacks.AlgebraicGeometry.invariantRing G') C'₁]
   (F : GroupoidScheme.Hom G' G) (ψ : C₁ →+* C'₁)
-  (hψ : ψ.comp (algebraMap (invariantRing G) C₁) =
-    (algebraMap (invariantRing G') C'₁).comp (invariantRingMap F))
-  (bc : AffineInvariantBaseChange G C₁) (bc' : AffineInvariantBaseChange G' C'₁)
+  (hψ : ψ.comp (algebraMap (Stacks.AlgebraicGeometry.invariantRing G) C₁) =
+    (algebraMap (Stacks.AlgebraicGeometry.invariantRing G') C'₁).comp (Stacks.AlgebraicGeometry.GroupoidScheme.invariantRingMap F))
+  (bc : Stacks.AlgebraicGeometry.GroupoidScheme.AffineInvariantBaseChange G C₁) (bc' : Stacks.AlgebraicGeometry.GroupoidScheme.AffineInvariantBaseChange G' C'₁)
 
 include hψ in
 /-- The square formed by the two extensions of the invariant rings and the map on invariant
 rings commutes after applying `Spec`. -/
-theorem invariantSpectrumMap_comp_specMap_invariantRingMap :
-    invariantSpectrumMap G' C'₁ ≫ Spec.map (CommRingCat.ofHom (invariantRingMap F)) =
-      Spec.map (CommRingCat.ofHom ψ) ≫ invariantSpectrumMap G C₁ := by
-  change Spec.map (CommRingCat.ofHom (algebraMap (invariantRing G') C'₁)) ≫
-      Spec.map (CommRingCat.ofHom (invariantRingMap F)) =
+theorem _root_.Stacks.AlgebraicGeometry.GroupoidScheme.invariantSpectrumMap_comp_specMap_invariantRingMap :
+    Stacks.AlgebraicGeometry.GroupoidScheme.invariantSpectrumMap G' C'₁ ≫ Spec.map (CommRingCat.ofHom (Stacks.AlgebraicGeometry.GroupoidScheme.invariantRingMap F)) =
+      Spec.map (CommRingCat.ofHom ψ) ≫ Stacks.AlgebraicGeometry.GroupoidScheme.invariantSpectrumMap G C₁ := by
+  change Spec.map (CommRingCat.ofHom (algebraMap (Stacks.AlgebraicGeometry.invariantRing G') C'₁)) ≫
+      Spec.map (CommRingCat.ofHom (Stacks.AlgebraicGeometry.GroupoidScheme.invariantRingMap F)) =
     Spec.map (CommRingCat.ofHom ψ) ≫
-      Spec.map (CommRingCat.ofHom (algebraMap (invariantRing G) C₁))
+      Spec.map (CommRingCat.ofHom (algebraMap (Stacks.AlgebraicGeometry.invariantRing G) C₁))
   rw [← Spec.map_comp, ← Spec.map_comp, ← CommRingCat.ofHom_comp, ← CommRingCat.ofHom_comp, hψ]
 
 /-- The map on object schemes of the morphism induced by `F` between the two base changes: the
 lift of the map on object schemes of `F` against the cartesian object square of the base change
 of `G`. -/
-def baseChangeMapObjects : bc'.groupoid.objects.left ⟶ bc.groupoid.objects.left :=
+def _root_.Stacks.AlgebraicGeometry.GroupoidScheme.baseChangeMapObjects : bc'.groupoid.objects.left ⟶ bc.groupoid.objects.left :=
   bc.objects_isPullback.lift (bc'.objectsProjection ≫ F.mapObjects.left)
     (bc'.groupoid.objects.hom ≫ Spec.map (CommRingCat.ofHom ψ)) (by
-      rw [Category.assoc, mapObjects_comp_objectsToInvariantSpectrum F, ← Category.assoc,
+      rw [Category.assoc, Stacks.AlgebraicGeometry.GroupoidScheme.mapObjects_comp_objectsToInvariantSpectrum F, ← Category.assoc,
         bc'.objects_isPullback.w, Category.assoc,
-        invariantSpectrumMap_comp_specMap_invariantRingMap F ψ hψ, ← Category.assoc])
+        Stacks.AlgebraicGeometry.GroupoidScheme.invariantSpectrumMap_comp_specMap_invariantRingMap F ψ hψ, ← Category.assoc])
 
 /-- The map on arrow schemes of the morphism induced by `F` between the two base changes: the
 lift of the map on arrow schemes of `F` against the cartesian arrow square of the base change
 of `G`. -/
-def baseChangeMapArrows : bc'.groupoid.arrows.left ⟶ bc.groupoid.arrows.left :=
+def _root_.Stacks.AlgebraicGeometry.GroupoidScheme.baseChangeMapArrows : bc'.groupoid.arrows.left ⟶ bc.groupoid.arrows.left :=
   bc.arrows_isPullback.lift (bc'.arrowsProjection ≫ F.mapArrows.left)
     (bc'.groupoid.arrows.hom ≫ Spec.map (CommRingCat.ofHom ψ)) (by
-      rw [Category.assoc, mapArrows_comp_arrowsToInvariantSpectrum F, ← Category.assoc,
+      rw [Category.assoc, Stacks.AlgebraicGeometry.GroupoidScheme.mapArrows_comp_arrowsToInvariantSpectrum F, ← Category.assoc,
         bc'.arrows_isPullback.w, Category.assoc,
-        invariantSpectrumMap_comp_specMap_invariantRingMap F ψ hψ, ← Category.assoc])
+        Stacks.AlgebraicGeometry.GroupoidScheme.invariantSpectrumMap_comp_specMap_invariantRingMap F ψ hψ, ← Category.assoc])
 
 /-- **The map on object schemes is `F` over the two projections.** -/
 @[reassoc]
-theorem baseChangeMapObjects_comp_objectsProjection :
-    baseChangeMapObjects F ψ hψ bc bc' ≫ bc.objectsProjection =
+theorem _root_.Stacks.AlgebraicGeometry.GroupoidScheme.baseChangeMapObjects_comp_objectsProjection :
+    Stacks.AlgebraicGeometry.GroupoidScheme.baseChangeMapObjects F ψ hψ bc bc' ≫ bc.objectsProjection =
       bc'.objectsProjection ≫ F.mapObjects.left :=
   bc.objects_isPullback.lift_fst _ _ _
 
 /-- **The map on object schemes lies over the map of new base rings.** -/
 @[reassoc]
-theorem baseChangeMapObjects_comp_hom :
-    baseChangeMapObjects F ψ hψ bc bc' ≫ bc.groupoid.objects.hom =
+theorem _root_.Stacks.AlgebraicGeometry.GroupoidScheme.baseChangeMapObjects_comp_hom :
+    Stacks.AlgebraicGeometry.GroupoidScheme.baseChangeMapObjects F ψ hψ bc bc' ≫ bc.groupoid.objects.hom =
       bc'.groupoid.objects.hom ≫ Spec.map (CommRingCat.ofHom ψ) :=
   bc.objects_isPullback.lift_snd _ _ _
 
 /-- **The map on arrow schemes is `F` over the two projections.** -/
 @[reassoc]
-theorem baseChangeMapArrows_comp_arrowsProjection :
-    baseChangeMapArrows F ψ hψ bc bc' ≫ bc.arrowsProjection =
+theorem _root_.Stacks.AlgebraicGeometry.GroupoidScheme.baseChangeMapArrows_comp_arrowsProjection :
+    Stacks.AlgebraicGeometry.GroupoidScheme.baseChangeMapArrows F ψ hψ bc bc' ≫ bc.arrowsProjection =
       bc'.arrowsProjection ≫ F.mapArrows.left :=
   bc.arrows_isPullback.lift_fst _ _ _
 
 /-- **The map on arrow schemes lies over the map of new base rings.** -/
 @[reassoc]
-theorem baseChangeMapArrows_comp_hom :
-    baseChangeMapArrows F ψ hψ bc bc' ≫ bc.groupoid.arrows.hom =
+theorem _root_.Stacks.AlgebraicGeometry.GroupoidScheme.baseChangeMapArrows_comp_hom :
+    Stacks.AlgebraicGeometry.GroupoidScheme.baseChangeMapArrows F ψ hψ bc bc' ≫ bc.groupoid.arrows.hom =
       bc'.groupoid.arrows.hom ≫ Spec.map (CommRingCat.ofHom ψ) :=
   bc.arrows_isPullback.lift_snd _ _ _
 
 /-- A map of base changes commutes with a structure morphism `s' → s` of groupoid schemes as
 soon as it does after the cartesian projections and over the new base rings. -/
-private theorem comp_eq_of_cartesian_lift {X X' Y Y' GX GX' GY GY' B B' C : Scheme.{u}}
+private theorem _root_.Stacks.AlgebraicGeometry.GroupoidScheme.comp_eq_of_cartesian_lift {X X' Y Y' GX GX' GY GY' B B' C : Scheme.{u}}
     {pY : Y ⟶ GY} {hY : Y ⟶ B} {gY : GY ⟶ C} {c : B ⟶ C}
     (hpb : IsPullback pY hY gY c) (mX : X' ⟶ X) (mY : Y' ⟶ Y) (s : X ⟶ Y) (s' : X' ⟶ Y')
     {pX : X ⟶ GX} {pX' : X' ⟶ GX'} {pY' : Y' ⟶ GY'} {hX : X ⟶ B} {hX' : X' ⟶ B'}
@@ -303,102 +303,102 @@ private theorem comp_eq_of_cartesian_lift {X X' Y Y' GX GX' GY GY' B B' C : Sche
   · rw [Category.assoc, Category.assoc, h₈, h₄, h₂, ← h₉, Category.assoc]
 
 /-- The two maps are compatible with the source maps of the two base changes. -/
-theorem baseChangeMapArrows_comp_source :
-    baseChangeMapArrows F ψ hψ bc bc' ≫ bc.groupoid.source.left =
-      bc'.groupoid.source.left ≫ baseChangeMapObjects F ψ hψ bc bc' :=
-  comp_eq_of_cartesian_lift bc.objects_isPullback _ _ _ _
-    (baseChangeMapArrows_comp_arrowsProjection F ψ hψ bc bc')
-    (baseChangeMapArrows_comp_hom F ψ hψ bc bc')
-    (baseChangeMapObjects_comp_objectsProjection F ψ hψ bc bc')
-    (baseChangeMapObjects_comp_hom F ψ hψ bc bc') bc.projection_source bc'.projection_source
+theorem _root_.Stacks.AlgebraicGeometry.GroupoidScheme.baseChangeMapArrows_comp_source :
+    Stacks.AlgebraicGeometry.GroupoidScheme.baseChangeMapArrows F ψ hψ bc bc' ≫ bc.groupoid.source.left =
+      bc'.groupoid.source.left ≫ Stacks.AlgebraicGeometry.GroupoidScheme.baseChangeMapObjects F ψ hψ bc bc' :=
+  Stacks.AlgebraicGeometry.GroupoidScheme.comp_eq_of_cartesian_lift bc.objects_isPullback _ _ _ _
+    (Stacks.AlgebraicGeometry.GroupoidScheme.baseChangeMapArrows_comp_arrowsProjection F ψ hψ bc bc')
+    (Stacks.AlgebraicGeometry.GroupoidScheme.baseChangeMapArrows_comp_hom F ψ hψ bc bc')
+    (Stacks.AlgebraicGeometry.GroupoidScheme.baseChangeMapObjects_comp_objectsProjection F ψ hψ bc bc')
+    (Stacks.AlgebraicGeometry.GroupoidScheme.baseChangeMapObjects_comp_hom F ψ hψ bc bc') bc.projection_source bc'.projection_source
     F.map_source_left (Over.w bc.groupoid.source) (Over.w bc'.groupoid.source)
 
 /-- The two maps are compatible with the target maps of the two base changes. -/
-theorem baseChangeMapArrows_comp_target :
-    baseChangeMapArrows F ψ hψ bc bc' ≫ bc.groupoid.target.left =
-      bc'.groupoid.target.left ≫ baseChangeMapObjects F ψ hψ bc bc' :=
-  comp_eq_of_cartesian_lift bc.objects_isPullback _ _ _ _
-    (baseChangeMapArrows_comp_arrowsProjection F ψ hψ bc bc')
-    (baseChangeMapArrows_comp_hom F ψ hψ bc bc')
-    (baseChangeMapObjects_comp_objectsProjection F ψ hψ bc bc')
-    (baseChangeMapObjects_comp_hom F ψ hψ bc bc') bc.projection_target bc'.projection_target
+theorem _root_.Stacks.AlgebraicGeometry.GroupoidScheme.baseChangeMapArrows_comp_target :
+    Stacks.AlgebraicGeometry.GroupoidScheme.baseChangeMapArrows F ψ hψ bc bc' ≫ bc.groupoid.target.left =
+      bc'.groupoid.target.left ≫ Stacks.AlgebraicGeometry.GroupoidScheme.baseChangeMapObjects F ψ hψ bc bc' :=
+  Stacks.AlgebraicGeometry.GroupoidScheme.comp_eq_of_cartesian_lift bc.objects_isPullback _ _ _ _
+    (Stacks.AlgebraicGeometry.GroupoidScheme.baseChangeMapArrows_comp_arrowsProjection F ψ hψ bc bc')
+    (Stacks.AlgebraicGeometry.GroupoidScheme.baseChangeMapArrows_comp_hom F ψ hψ bc bc')
+    (Stacks.AlgebraicGeometry.GroupoidScheme.baseChangeMapObjects_comp_objectsProjection F ψ hψ bc bc')
+    (Stacks.AlgebraicGeometry.GroupoidScheme.baseChangeMapObjects_comp_hom F ψ hψ bc bc') bc.projection_target bc'.projection_target
     F.map_target_left (Over.w bc.groupoid.target) (Over.w bc'.groupoid.target)
 
 /-- The two maps are compatible with the identity sections of the two base changes. -/
-theorem baseChangeMapObjects_comp_identity :
-    baseChangeMapObjects F ψ hψ bc bc' ≫ bc.groupoid.identity.left =
-      bc'.groupoid.identity.left ≫ baseChangeMapArrows F ψ hψ bc bc' :=
-  comp_eq_of_cartesian_lift bc.arrows_isPullback _ _ _ _
-    (baseChangeMapObjects_comp_objectsProjection F ψ hψ bc bc')
-    (baseChangeMapObjects_comp_hom F ψ hψ bc bc')
-    (baseChangeMapArrows_comp_arrowsProjection F ψ hψ bc bc')
-    (baseChangeMapArrows_comp_hom F ψ hψ bc bc') bc.projection_identity bc'.projection_identity
-    (map_identity_left F) (Over.w bc.groupoid.identity) (Over.w bc'.groupoid.identity)
+theorem _root_.Stacks.AlgebraicGeometry.GroupoidScheme.baseChangeMapObjects_comp_identity :
+    Stacks.AlgebraicGeometry.GroupoidScheme.baseChangeMapObjects F ψ hψ bc bc' ≫ bc.groupoid.identity.left =
+      bc'.groupoid.identity.left ≫ Stacks.AlgebraicGeometry.GroupoidScheme.baseChangeMapArrows F ψ hψ bc bc' :=
+  Stacks.AlgebraicGeometry.GroupoidScheme.comp_eq_of_cartesian_lift bc.arrows_isPullback _ _ _ _
+    (Stacks.AlgebraicGeometry.GroupoidScheme.baseChangeMapObjects_comp_objectsProjection F ψ hψ bc bc')
+    (Stacks.AlgebraicGeometry.GroupoidScheme.baseChangeMapObjects_comp_hom F ψ hψ bc bc')
+    (Stacks.AlgebraicGeometry.GroupoidScheme.baseChangeMapArrows_comp_arrowsProjection F ψ hψ bc bc')
+    (Stacks.AlgebraicGeometry.GroupoidScheme.baseChangeMapArrows_comp_hom F ψ hψ bc bc') bc.projection_identity bc'.projection_identity
+    (Stacks.AlgebraicGeometry.GroupoidScheme.map_identity_left F) (Over.w bc.groupoid.identity) (Over.w bc'.groupoid.identity)
 
 /-- The map on object schemes of the induced morphism, as a morphism over the new base ring of
 `G`. -/
-def baseChangeHomObjects :
+def _root_.Stacks.AlgebraicGeometry.GroupoidScheme.baseChangeHomObjects :
     (Over.map (Spec.map (CommRingCat.ofHom ψ))).obj bc'.groupoid.objects ⟶
       bc.groupoid.objects :=
-  Over.homMk (baseChangeMapObjects F ψ hψ bc bc')
-    (baseChangeMapObjects_comp_hom F ψ hψ bc bc')
+  Over.homMk (Stacks.AlgebraicGeometry.GroupoidScheme.baseChangeMapObjects F ψ hψ bc bc')
+    (Stacks.AlgebraicGeometry.GroupoidScheme.baseChangeMapObjects_comp_hom F ψ hψ bc bc')
 
 /-- The map on arrow schemes of the induced morphism, as a morphism over the new base ring of
 `G`. -/
-def baseChangeHomArrows :
+def _root_.Stacks.AlgebraicGeometry.GroupoidScheme.baseChangeHomArrows :
     (Over.map (Spec.map (CommRingCat.ofHom ψ))).obj bc'.groupoid.arrows ⟶
       bc.groupoid.arrows :=
-  Over.homMk (baseChangeMapArrows F ψ hψ bc bc')
-    (baseChangeMapArrows_comp_hom F ψ hψ bc bc')
+  Over.homMk (Stacks.AlgebraicGeometry.GroupoidScheme.baseChangeMapArrows F ψ hψ bc bc')
+    (Stacks.AlgebraicGeometry.GroupoidScheme.baseChangeMapArrows_comp_hom F ψ hψ bc bc')
 
 /-- The underlying morphism of schemes of `baseChangeHomObjects` is `baseChangeMapObjects`. -/
 @[simp]
-theorem baseChangeHomObjects_left :
-    (baseChangeHomObjects F ψ hψ bc bc').left = baseChangeMapObjects F ψ hψ bc bc' := rfl
+theorem _root_.Stacks.AlgebraicGeometry.GroupoidScheme.baseChangeHomObjects_left :
+    (Stacks.AlgebraicGeometry.GroupoidScheme.baseChangeHomObjects F ψ hψ bc bc').left = Stacks.AlgebraicGeometry.GroupoidScheme.baseChangeMapObjects F ψ hψ bc bc' := rfl
 
 /-- The underlying morphism of schemes of `baseChangeHomArrows` is `baseChangeMapArrows`. -/
 @[simp]
-theorem baseChangeHomArrows_left :
-    (baseChangeHomArrows F ψ hψ bc bc').left = baseChangeMapArrows F ψ hψ bc bc' := rfl
+theorem _root_.Stacks.AlgebraicGeometry.GroupoidScheme.baseChangeHomArrows_left :
+    (Stacks.AlgebraicGeometry.GroupoidScheme.baseChangeHomArrows F ψ hψ bc bc').left = Stacks.AlgebraicGeometry.GroupoidScheme.baseChangeMapArrows F ψ hψ bc bc' := rfl
 
 /-- The two lifts into the schemes of composable arrows agree over the scheme of composable
 arrows of `G`. The two arrows `p` and `q` are the generalized arrows of the base change of `G'`
 underlying `a` and `b`. -/
-theorem lift_comp_composableProjection {T : Over (Spec (.of C₁))}
+theorem _root_.Stacks.AlgebraicGeometry.GroupoidScheme.lift_comp_composableProjection {T : Over (Spec (.of C₁))}
     (a b : T ⟶ (bc'.groupoid.pushforward (Spec.map (CommRingCat.ofHom ψ))).arrows)
-    (w' : (a ≫ baseChangeHomArrows F ψ hψ bc bc') ≫ bc.groupoid.source =
-      (b ≫ baseChangeHomArrows F ψ hψ bc bc') ≫ bc.groupoid.target)
+    (w' : (a ≫ Stacks.AlgebraicGeometry.GroupoidScheme.baseChangeHomArrows F ψ hψ bc bc') ≫ bc.groupoid.source =
+      (b ≫ Stacks.AlgebraicGeometry.GroupoidScheme.baseChangeHomArrows F ψ hψ bc bc') ≫ bc.groupoid.target)
     {base : T.left ⟶ Spec (.of C'₁)}
     (p q : (Over.mk base : Over (Spec (.of C'₁))) ⟶ bc'.groupoid.arrows)
-    (hpa : (a ≫ baseChangeHomArrows F ψ hψ bc bc').left =
-      p.left ≫ baseChangeMapArrows F ψ hψ bc bc')
-    (hqb : (b ≫ baseChangeHomArrows F ψ hψ bc bc').left =
-      q.left ≫ baseChangeMapArrows F ψ hψ bc bc')
+    (hpa : (a ≫ Stacks.AlgebraicGeometry.GroupoidScheme.baseChangeHomArrows F ψ hψ bc bc').left =
+      p.left ≫ Stacks.AlgebraicGeometry.GroupoidScheme.baseChangeMapArrows F ψ hψ bc bc')
+    (hqb : (b ≫ Stacks.AlgebraicGeometry.GroupoidScheme.baseChangeHomArrows F ψ hψ bc bc').left =
+      q.left ≫ Stacks.AlgebraicGeometry.GroupoidScheme.baseChangeMapArrows F ψ hψ bc bc')
     (wpq : p ≫ bc'.groupoid.source = q ≫ bc'.groupoid.target) :
-    (pullback.lift (a ≫ baseChangeHomArrows F ψ hψ bc bc')
-        (b ≫ baseChangeHomArrows F ψ hψ bc bc') w').left ≫ bc.composableProjection =
+    (pullback.lift (a ≫ Stacks.AlgebraicGeometry.GroupoidScheme.baseChangeHomArrows F ψ hψ bc bc')
+        (b ≫ Stacks.AlgebraicGeometry.GroupoidScheme.baseChangeHomArrows F ψ hψ bc bc') w').left ≫ bc.composableProjection =
       (pullback.lift p q wpq).left ≫ bc'.composableProjection ≫ F.mapComposable.left := by
-  refine (overFibreProduct_isPullback G.source G.target).hom_ext ?_ ?_
-  · simp only [Category.assoc, AffineInvariantBaseChange.composableProjection_comp_fst,
-      AffineInvariantBaseChange.composableProjection_comp_fst_assoc,
-      mapComposable_comp_fst_left, overFibreProduct_lift_left_comp_fst_assoc,
-      hpa, baseChangeMapArrows_comp_arrowsProjection]
-  · simp only [Category.assoc, AffineInvariantBaseChange.composableProjection_comp_snd,
-      AffineInvariantBaseChange.composableProjection_comp_snd_assoc,
-      mapComposable_comp_snd_left, overFibreProduct_lift_left_comp_snd_assoc,
-      hqb, baseChangeMapArrows_comp_arrowsProjection]
+  refine (Stacks.AlgebraicGeometry.overFibreProduct_isPullback G.source G.target).hom_ext ?_ ?_
+  · simp only [Category.assoc, Stacks.AlgebraicGeometry.GroupoidScheme.AffineInvariantBaseChange.composableProjection_comp_fst,
+      Stacks.AlgebraicGeometry.GroupoidScheme.AffineInvariantBaseChange.composableProjection_comp_fst_assoc,
+      Stacks.AlgebraicGeometry.GroupoidScheme.mapComposable_comp_fst_left, Stacks.AlgebraicGeometry.overFibreProduct_lift_left_comp_fst_assoc,
+      hpa, Stacks.AlgebraicGeometry.GroupoidScheme.baseChangeMapArrows_comp_arrowsProjection]
+  · simp only [Category.assoc, Stacks.AlgebraicGeometry.GroupoidScheme.AffineInvariantBaseChange.composableProjection_comp_snd,
+      Stacks.AlgebraicGeometry.GroupoidScheme.AffineInvariantBaseChange.composableProjection_comp_snd_assoc,
+      Stacks.AlgebraicGeometry.GroupoidScheme.mapComposable_comp_snd_left, Stacks.AlgebraicGeometry.overFibreProduct_lift_left_comp_snd_assoc,
+      hqb, Stacks.AlgebraicGeometry.GroupoidScheme.baseChangeMapArrows_comp_arrowsProjection]
 
 /-- **Compatibility of the induced morphism with composition of generalized arrows.** -/
-theorem baseChangeHomArrows_compose (T : Over (Spec (.of C₁)))
+theorem _root_.Stacks.AlgebraicGeometry.GroupoidScheme.baseChangeHomArrows_compose (T : Over (Spec (.of C₁)))
     (a b : T ⟶ (bc'.groupoid.pushforward (Spec.map (CommRingCat.ofHom ψ))).arrows)
     (w : a ≫ (bc'.groupoid.pushforward (Spec.map (CommRingCat.ofHom ψ))).source =
       b ≫ (bc'.groupoid.pushforward (Spec.map (CommRingCat.ofHom ψ))).target)
-    (w' : (a ≫ baseChangeHomArrows F ψ hψ bc bc') ≫ bc.groupoid.source =
-      (b ≫ baseChangeHomArrows F ψ hψ bc bc') ≫ bc.groupoid.target) :
+    (w' : (a ≫ Stacks.AlgebraicGeometry.GroupoidScheme.baseChangeHomArrows F ψ hψ bc bc') ≫ bc.groupoid.source =
+      (b ≫ Stacks.AlgebraicGeometry.GroupoidScheme.baseChangeHomArrows F ψ hψ bc bc') ≫ bc.groupoid.target) :
     (bc'.groupoid.pushforward (Spec.map (CommRingCat.ofHom ψ))).compose a b w ≫
-        baseChangeHomArrows F ψ hψ bc bc' =
-      bc.groupoid.compose (a ≫ baseChangeHomArrows F ψ hψ bc bc')
-        (b ≫ baseChangeHomArrows F ψ hψ bc bc') w' := by
+        Stacks.AlgebraicGeometry.GroupoidScheme.baseChangeHomArrows F ψ hψ bc bc' =
+      bc.groupoid.compose (a ≫ Stacks.AlgebraicGeometry.GroupoidScheme.baseChangeHomArrows F ψ hψ bc bc')
+        (b ≫ Stacks.AlgebraicGeometry.GroupoidScheme.baseChangeHomArrows F ψ hψ bc bc') w' := by
   have hb : (a.left ≫ bc'.groupoid.arrows.hom) ≫ Spec.map (CommRingCat.ofHom ψ) = T.hom :=
     Stacks.Groupoids.GroupoidScheme.arrows_base _ _ a
   have hbb : b.left ≫ bc'.groupoid.arrows.hom = a.left ≫ bc'.groupoid.arrows.hom :=
@@ -414,179 +414,179 @@ theorem baseChangeHomArrows_compose (T : Over (Spec (.of C₁)))
     rw [Stacks.Groupoids.GroupoidScheme.pushforward_compose
       (Spec.map (CommRingCat.ofHom ψ)) bc'.groupoid hb a b _ _ rfl rfl wpq w]
     rfl
-  have key := lift_comp_composableProjection F ψ hψ bc bc' a b w'
+  have key := Stacks.AlgebraicGeometry.GroupoidScheme.lift_comp_composableProjection F ψ hψ bc bc' a b w'
     (overDescend (Spec.map (CommRingCat.ofHom ψ)) a rfl)
     (overDescend (Spec.map (CommRingCat.ofHom ψ)) b hbb) rfl rfl wpq
   refine Over.OverMorphism.ext (bc.arrows_isPullback.hom_ext ?_ ?_)
   · have hlhs : ((bc'.groupoid.pushforward (Spec.map (CommRingCat.ofHom ψ))).compose a b w ≫
-          baseChangeHomArrows F ψ hψ bc bc').left ≫ bc.arrowsProjection =
+          Stacks.AlgebraicGeometry.GroupoidScheme.baseChangeHomArrows F ψ hψ bc bc').left ≫ bc.arrowsProjection =
         ((pullback.lift (overDescend (Spec.map (CommRingCat.ofHom ψ)) a rfl)
             (overDescend (Spec.map (CommRingCat.ofHom ψ)) b hbb) wpq).left ≫
           bc'.composableProjection ≫ F.mapComposable.left) ≫ G.comp.left := by
       have hcl : ((bc'.groupoid.pushforward (Spec.map (CommRingCat.ofHom ψ))).compose a b w ≫
-            baseChangeHomArrows F ψ hψ bc bc').left =
+            Stacks.AlgebraicGeometry.GroupoidScheme.baseChangeHomArrows F ψ hψ bc bc').left =
           ((pullback.lift (overDescend (Spec.map (CommRingCat.ofHom ψ)) a rfl)
             (overDescend (Spec.map (CommRingCat.ofHom ψ)) b hbb) wpq).left ≫
-            bc'.groupoid.comp.left) ≫ baseChangeMapArrows F ψ hψ bc bc' := by
+            bc'.groupoid.comp.left) ≫ Stacks.AlgebraicGeometry.GroupoidScheme.baseChangeMapArrows F ψ hψ bc bc' := by
         rw [← hL]
         exact rfl
       rw [hcl]
       simp only [Category.assoc,
-        baseChangeMapArrows_comp_arrowsProjection,
-        AffineInvariantBaseChange.comp_left_comp_arrowsProjection_assoc,
-        comp_left_comp_mapArrows_left]
-    have hrhs : (bc.groupoid.compose (a ≫ baseChangeHomArrows F ψ hψ bc bc')
-            (b ≫ baseChangeHomArrows F ψ hψ bc bc') w').left ≫ bc.arrowsProjection =
-        ((pullback.lift (a ≫ baseChangeHomArrows F ψ hψ bc bc')
-            (b ≫ baseChangeHomArrows F ψ hψ bc bc') w').left ≫
+        Stacks.AlgebraicGeometry.GroupoidScheme.baseChangeMapArrows_comp_arrowsProjection,
+        Stacks.AlgebraicGeometry.GroupoidScheme.AffineInvariantBaseChange.comp_left_comp_arrowsProjection_assoc,
+        Stacks.AlgebraicGeometry.GroupoidScheme.comp_left_comp_mapArrows_left]
+    have hrhs : (bc.groupoid.compose (a ≫ Stacks.AlgebraicGeometry.GroupoidScheme.baseChangeHomArrows F ψ hψ bc bc')
+            (b ≫ Stacks.AlgebraicGeometry.GroupoidScheme.baseChangeHomArrows F ψ hψ bc bc') w').left ≫ bc.arrowsProjection =
+        ((pullback.lift (a ≫ Stacks.AlgebraicGeometry.GroupoidScheme.baseChangeHomArrows F ψ hψ bc bc')
+            (b ≫ Stacks.AlgebraicGeometry.GroupoidScheme.baseChangeHomArrows F ψ hψ bc bc') w').left ≫
           bc.composableProjection) ≫ G.comp.left := by
-      have hr : (bc.groupoid.compose (a ≫ baseChangeHomArrows F ψ hψ bc bc')
-            (b ≫ baseChangeHomArrows F ψ hψ bc bc') w').left =
-          (pullback.lift (a ≫ baseChangeHomArrows F ψ hψ bc bc')
-            (b ≫ baseChangeHomArrows F ψ hψ bc bc') w').left ≫ bc.groupoid.comp.left := rfl
+      have hr : (bc.groupoid.compose (a ≫ Stacks.AlgebraicGeometry.GroupoidScheme.baseChangeHomArrows F ψ hψ bc bc')
+            (b ≫ Stacks.AlgebraicGeometry.GroupoidScheme.baseChangeHomArrows F ψ hψ bc bc') w').left =
+          (pullback.lift (a ≫ Stacks.AlgebraicGeometry.GroupoidScheme.baseChangeHomArrows F ψ hψ bc bc')
+            (b ≫ Stacks.AlgebraicGeometry.GroupoidScheme.baseChangeHomArrows F ψ hψ bc bc') w').left ≫ bc.groupoid.comp.left := rfl
       rw [hr, Category.assoc,
-        AffineInvariantBaseChange.comp_left_comp_arrowsProjection, ← Category.assoc]
+        Stacks.AlgebraicGeometry.GroupoidScheme.AffineInvariantBaseChange.comp_left_comp_arrowsProjection, ← Category.assoc]
     rw [hlhs, hrhs, key]
   · exact (Over.w _).trans (Over.w _).symm
 
 /-- **The morphism of base changes induced by a morphism of affine groupoid schemes**, from the
 base change of `G'`, regarded as a groupoid scheme over the new base ring of `G` through
 `Spec ψ`, to the base change of `G`. -/
-def baseChangeHom :
+def _root_.Stacks.AlgebraicGeometry.GroupoidScheme.baseChangeHom :
     GroupoidScheme.Hom (bc'.groupoid.pushforward (Spec.map (CommRingCat.ofHom ψ)))
       bc.groupoid where
-  mapObjects := baseChangeHomObjects F ψ hψ bc bc'
-  mapArrows := baseChangeHomArrows F ψ hψ bc bc'
-  map_source := Over.OverMorphism.ext (baseChangeMapArrows_comp_source F ψ hψ bc bc')
-  map_target := Over.OverMorphism.ext (baseChangeMapArrows_comp_target F ψ hψ bc bc')
-  map_identity := Over.OverMorphism.ext (baseChangeMapObjects_comp_identity F ψ hψ bc bc')
-  map_comp := baseChangeHomArrows_compose F ψ hψ bc bc'
+  mapObjects := Stacks.AlgebraicGeometry.GroupoidScheme.baseChangeHomObjects F ψ hψ bc bc'
+  mapArrows := Stacks.AlgebraicGeometry.GroupoidScheme.baseChangeHomArrows F ψ hψ bc bc'
+  map_source := Over.OverMorphism.ext (Stacks.AlgebraicGeometry.GroupoidScheme.baseChangeMapArrows_comp_source F ψ hψ bc bc')
+  map_target := Over.OverMorphism.ext (Stacks.AlgebraicGeometry.GroupoidScheme.baseChangeMapArrows_comp_target F ψ hψ bc bc')
+  map_identity := Over.OverMorphism.ext (Stacks.AlgebraicGeometry.GroupoidScheme.baseChangeMapObjects_comp_identity F ψ hψ bc bc')
+  map_comp := Stacks.AlgebraicGeometry.GroupoidScheme.baseChangeHomArrows_compose F ψ hψ bc bc'
 
 /-- **The map on object schemes of the induced morphism is the lift of the map on object
 schemes of `F`.** -/
 @[simp]
-theorem baseChangeHom_mapObjects_left :
-    (baseChangeHom F ψ hψ bc bc').mapObjects.left = baseChangeMapObjects F ψ hψ bc bc' := rfl
+theorem _root_.Stacks.AlgebraicGeometry.GroupoidScheme.baseChangeHom_mapObjects_left :
+    (Stacks.AlgebraicGeometry.GroupoidScheme.baseChangeHom F ψ hψ bc bc').mapObjects.left = Stacks.AlgebraicGeometry.GroupoidScheme.baseChangeMapObjects F ψ hψ bc bc' := rfl
 
 /-- **The map on arrow schemes of the induced morphism is the lift of the map on arrow schemes
 of `F`.** -/
 @[simp]
-theorem baseChangeHom_mapArrows_left :
-    (baseChangeHom F ψ hψ bc bc').mapArrows.left = baseChangeMapArrows F ψ hψ bc bc' := rfl
+theorem _root_.Stacks.AlgebraicGeometry.GroupoidScheme.baseChangeHom_mapArrows_left :
+    (Stacks.AlgebraicGeometry.GroupoidScheme.baseChangeHom F ψ hψ bc bc').mapArrows.left = Stacks.AlgebraicGeometry.GroupoidScheme.baseChangeMapArrows F ψ hψ bc bc' := rfl
 
 /-- The induced morphism is compatible with the projections to the object scheme of `G`. -/
 @[reassoc]
-theorem baseChangeHom_mapObjects_left_comp_objectsProjection :
-    (baseChangeHom F ψ hψ bc bc').mapObjects.left ≫ bc.objectsProjection =
+theorem _root_.Stacks.AlgebraicGeometry.GroupoidScheme.baseChangeHom_mapObjects_left_comp_objectsProjection :
+    (Stacks.AlgebraicGeometry.GroupoidScheme.baseChangeHom F ψ hψ bc bc').mapObjects.left ≫ bc.objectsProjection =
       bc'.objectsProjection ≫ F.mapObjects.left :=
-  baseChangeMapObjects_comp_objectsProjection F ψ hψ bc bc'
+  Stacks.AlgebraicGeometry.GroupoidScheme.baseChangeMapObjects_comp_objectsProjection F ψ hψ bc bc'
 
 /-- The induced morphism is compatible with the projections to the arrow scheme of `G`. -/
 @[reassoc]
-theorem baseChangeHom_mapArrows_left_comp_arrowsProjection :
-    (baseChangeHom F ψ hψ bc bc').mapArrows.left ≫ bc.arrowsProjection =
+theorem _root_.Stacks.AlgebraicGeometry.GroupoidScheme.baseChangeHom_mapArrows_left_comp_arrowsProjection :
+    (Stacks.AlgebraicGeometry.GroupoidScheme.baseChangeHom F ψ hψ bc bc').mapArrows.left ≫ bc.arrowsProjection =
       bc'.arrowsProjection ≫ F.mapArrows.left :=
-  baseChangeMapArrows_comp_arrowsProjection F ψ hψ bc bc'
+  Stacks.AlgebraicGeometry.GroupoidScheme.baseChangeMapArrows_comp_arrowsProjection F ψ hψ bc bc'
 
 /-! ### The cartesian squares of the induced morphism -/
 
 /-- **The source square of the induced morphism is cartesian** as soon as the source square of
 `F` is. -/
-theorem source_isPullback_baseChangeHom
+theorem _root_.Stacks.AlgebraicGeometry.GroupoidScheme.source_isPullback_baseChangeHom
     (hsource : IsPullback F.mapArrows.left G'.source.left G.source.left F.mapObjects.left) :
-    IsPullback (baseChangeMapArrows F ψ hψ bc bc') bc'.groupoid.source.left
-      bc.groupoid.source.left (baseChangeMapObjects F ψ hψ bc bc') := by
+    IsPullback (Stacks.AlgebraicGeometry.GroupoidScheme.baseChangeMapArrows F ψ hψ bc bc') bc'.groupoid.source.left
+      bc.groupoid.source.left (Stacks.AlgebraicGeometry.GroupoidScheme.baseChangeMapObjects F ψ hψ bc bc') := by
   refine IsPullback.of_right (h₁₂ := bc.arrowsProjection) (h₂₂ := bc.objectsProjection) ?_
-    (baseChangeMapArrows_comp_source F ψ hψ bc bc') bc.source_isPullback
-  rw [baseChangeMapArrows_comp_arrowsProjection, baseChangeMapObjects_comp_objectsProjection]
+    (Stacks.AlgebraicGeometry.GroupoidScheme.baseChangeMapArrows_comp_source F ψ hψ bc bc') bc.source_isPullback
+  rw [Stacks.AlgebraicGeometry.GroupoidScheme.baseChangeMapArrows_comp_arrowsProjection, Stacks.AlgebraicGeometry.GroupoidScheme.baseChangeMapObjects_comp_objectsProjection]
   exact bc'.source_isPullback.paste_horiz hsource
 
 /-- **The target square of the induced morphism is cartesian** as soon as the target square of
 `F` is. -/
-theorem target_isPullback_baseChangeHom [IsAffine G.objects.left] [IsAffine G.arrows.left]
+theorem _root_.Stacks.AlgebraicGeometry.GroupoidScheme.target_isPullback_baseChangeHom [IsAffine G.objects.left] [IsAffine G.arrows.left]
     [IsAffine G'.objects.left] [IsAffine G'.arrows.left]
     (htarget : IsPullback F.mapArrows.left G'.target.left G.target.left F.mapObjects.left) :
-    IsPullback (baseChangeMapArrows F ψ hψ bc bc') bc'.groupoid.target.left
-      bc.groupoid.target.left (baseChangeMapObjects F ψ hψ bc bc') := by
+    IsPullback (Stacks.AlgebraicGeometry.GroupoidScheme.baseChangeMapArrows F ψ hψ bc bc') bc'.groupoid.target.left
+      bc.groupoid.target.left (Stacks.AlgebraicGeometry.GroupoidScheme.baseChangeMapObjects F ψ hψ bc bc') := by
   refine IsPullback.of_right (h₁₂ := bc.arrowsProjection) (h₂₂ := bc.objectsProjection) ?_
-    (baseChangeMapArrows_comp_target F ψ hψ bc bc') bc.target_isPullback
-  rw [baseChangeMapArrows_comp_arrowsProjection, baseChangeMapObjects_comp_objectsProjection]
+    (Stacks.AlgebraicGeometry.GroupoidScheme.baseChangeMapArrows_comp_target F ψ hψ bc bc') bc.target_isPullback
+  rw [Stacks.AlgebraicGeometry.GroupoidScheme.baseChangeMapArrows_comp_arrowsProjection, Stacks.AlgebraicGeometry.GroupoidScheme.baseChangeMapObjects_comp_objectsProjection]
   exact bc'.target_isPullback.paste_horiz htarget
 
 /-- **The square formed by the map on object schemes of the induced morphism, the map on object
 schemes of `F` and the two projections is cartesian**, as soon as the new base ring of `G'`
 presents `Spec C'₁` as the fibre product `Spec C' ×_{Spec C} Spec C₁`. -/
-theorem isPullback_baseChangeMapObjects
-    (hbase : IsPullback (invariantSpectrumMap G' C'₁) (Spec.map (CommRingCat.ofHom ψ))
-      (Spec.map (CommRingCat.ofHom (invariantRingMap F))) (invariantSpectrumMap G C₁)) :
-    IsPullback bc'.objectsProjection (baseChangeMapObjects F ψ hψ bc bc')
+theorem _root_.Stacks.AlgebraicGeometry.GroupoidScheme.isPullback_baseChangeMapObjects
+    (hbase : IsPullback (Stacks.AlgebraicGeometry.GroupoidScheme.invariantSpectrumMap G' C'₁) (Spec.map (CommRingCat.ofHom ψ))
+      (Spec.map (CommRingCat.ofHom (Stacks.AlgebraicGeometry.GroupoidScheme.invariantRingMap F))) (Stacks.AlgebraicGeometry.GroupoidScheme.invariantSpectrumMap G C₁)) :
+    IsPullback bc'.objectsProjection (Stacks.AlgebraicGeometry.GroupoidScheme.baseChangeMapObjects F ψ hψ bc bc')
       F.mapObjects.left bc.objectsProjection := by
   refine IsPullback.of_bot (v₂₁ := bc.groupoid.objects.hom)
-    (v₂₂ := objectsToInvariantSpectrum G) ?_
-    (baseChangeMapObjects_comp_objectsProjection F ψ hψ bc bc').symm bc.objects_isPullback
-  rw [baseChangeMapObjects_comp_hom, mapObjects_comp_objectsToInvariantSpectrum F]
+    (v₂₂ := Stacks.AlgebraicGeometry.GroupoidScheme.objectsToInvariantSpectrum G) ?_
+    (Stacks.AlgebraicGeometry.GroupoidScheme.baseChangeMapObjects_comp_objectsProjection F ψ hψ bc bc').symm bc.objects_isPullback
+  rw [Stacks.AlgebraicGeometry.GroupoidScheme.baseChangeMapObjects_comp_hom, Stacks.AlgebraicGeometry.GroupoidScheme.mapObjects_comp_objectsToInvariantSpectrum F]
   exact bc'.objects_isPullback.paste_vert hbase
 
 /-- **The map on object schemes of the induced morphism is étale as soon as the map on object
 schemes of `F` is**, as soon as the new base ring of `G'` presents `Spec C'₁` as the fibre
 product `Spec C' ×_{Spec C} Spec C₁`. -/
-theorem etale_baseChangeMapObjects [Etale F.mapObjects.left]
-    (hbase : IsPullback (invariantSpectrumMap G' C'₁) (Spec.map (CommRingCat.ofHom ψ))
-      (Spec.map (CommRingCat.ofHom (invariantRingMap F))) (invariantSpectrumMap G C₁)) :
-    Etale (baseChangeMapObjects F ψ hψ bc bc') :=
+theorem _root_.Stacks.AlgebraicGeometry.GroupoidScheme.etale_baseChangeMapObjects [Etale F.mapObjects.left]
+    (hbase : IsPullback (Stacks.AlgebraicGeometry.GroupoidScheme.invariantSpectrumMap G' C'₁) (Spec.map (CommRingCat.ofHom ψ))
+      (Spec.map (CommRingCat.ofHom (Stacks.AlgebraicGeometry.GroupoidScheme.invariantRingMap F))) (Stacks.AlgebraicGeometry.GroupoidScheme.invariantSpectrumMap G C₁)) :
+    Etale (Stacks.AlgebraicGeometry.GroupoidScheme.baseChangeMapObjects F ψ hψ bc bc') :=
   MorphismProperty.IsStableUnderBaseChange.of_isPullback (P := @Etale)
-    (isPullback_baseChangeMapObjects F ψ hψ bc bc' hbase) inferInstance
+    (Stacks.AlgebraicGeometry.GroupoidScheme.isPullback_baseChangeMapObjects F ψ hψ bc bc' hbase) inferInstance
 
 /-! ### The induced map on invariant rings -/
 
 /-- Pullback of global functions from the new base ring of `G` along the map on object schemes
 of the induced morphism is pullback along the given map of new base rings. -/
-theorem invInvariantSpectrum_appTop_baseChangeMapObjects :
+theorem _root_.Stacks.AlgebraicGeometry.GroupoidScheme.invInvariantSpectrum_appTop_baseChangeMapObjects :
     (Scheme.ΓSpecIso (.of C₁)).inv ≫ bc.groupoid.objects.hom.appTop ≫
-        (baseChangeMapObjects F ψ hψ bc bc').appTop =
+        (Stacks.AlgebraicGeometry.GroupoidScheme.baseChangeMapObjects F ψ hψ bc bc').appTop =
       CommRingCat.ofHom ψ ≫ (Scheme.ΓSpecIso (.of C'₁)).inv ≫
         bc'.groupoid.objects.hom.appTop := by
-  rw [← Scheme.Hom.comp_appTop, baseChangeMapObjects_comp_hom, Scheme.Hom.comp_appTop,
+  rw [← Scheme.Hom.comp_appTop, Stacks.AlgebraicGeometry.GroupoidScheme.baseChangeMapObjects_comp_hom, Scheme.Hom.comp_appTop,
     Scheme.ΓSpecIso_inv_naturality_assoc]
 
 /-- **The map on invariant rings induced by the new morphism is the given map of new base
 rings.** Read through the canonical maps of Tag 03BK from the two new base rings to the two
 rings of invariant functions, `invariantRingMap` of the induced morphism is `ψ`. -/
-theorem invariantRingMap_baseChangeHom_canonicalMap (x : C₁) :
-    (invariantRingMap (baseChangeHom F ψ hψ bc bc')
+theorem _root_.Stacks.AlgebraicGeometry.GroupoidScheme.invariantRingMap_baseChangeHom_canonicalMap (x : C₁) :
+    (Stacks.AlgebraicGeometry.GroupoidScheme.invariantRingMap (Stacks.AlgebraicGeometry.GroupoidScheme.baseChangeHom F ψ hψ bc bc')
         (bc.canonicalMapToInvariantFunctions x)).val =
       (bc'.canonicalMapToInvariantFunctions (ψ x)).val :=
-  congrArg (fun k => k.hom x) (invInvariantSpectrum_appTop_baseChangeMapObjects F ψ hψ bc bc')
+  congrArg (fun k => k.hom x) (Stacks.AlgebraicGeometry.GroupoidScheme.invInvariantSpectrum_appTop_baseChangeMapObjects F ψ hψ bc bc')
 
 /-- The source square of `AlgebraicGeometry.GroupoidScheme.baseChangeHom` is cartesian as soon
 as the source square of `F` is. -/
-theorem source_isPullback_mapArrows_baseChangeHom
+theorem _root_.Stacks.AlgebraicGeometry.GroupoidScheme.source_isPullback_mapArrows_baseChangeHom
     (hsource : IsPullback F.mapArrows.left G'.source.left G.source.left F.mapObjects.left) :
-    IsPullback (baseChangeHom F ψ hψ bc bc').mapArrows.left
+    IsPullback (Stacks.AlgebraicGeometry.GroupoidScheme.baseChangeHom F ψ hψ bc bc').mapArrows.left
       (bc'.groupoid.pushforward (Spec.map (CommRingCat.ofHom ψ))).source.left
-      bc.groupoid.source.left (baseChangeHom F ψ hψ bc bc').mapObjects.left :=
-  source_isPullback_baseChangeHom F ψ hψ bc bc' hsource
+      bc.groupoid.source.left (Stacks.AlgebraicGeometry.GroupoidScheme.baseChangeHom F ψ hψ bc bc').mapObjects.left :=
+  Stacks.AlgebraicGeometry.GroupoidScheme.source_isPullback_baseChangeHom F ψ hψ bc bc' hsource
 
 /-- The target square of `AlgebraicGeometry.GroupoidScheme.baseChangeHom` is cartesian as soon
 as the target square of `F` is. -/
-theorem target_isPullback_mapArrows_baseChangeHom [IsAffine G.objects.left]
+theorem _root_.Stacks.AlgebraicGeometry.GroupoidScheme.target_isPullback_mapArrows_baseChangeHom [IsAffine G.objects.left]
     [IsAffine G.arrows.left] [IsAffine G'.objects.left] [IsAffine G'.arrows.left]
     (htarget : IsPullback F.mapArrows.left G'.target.left G.target.left F.mapObjects.left) :
-    IsPullback (baseChangeHom F ψ hψ bc bc').mapArrows.left
+    IsPullback (Stacks.AlgebraicGeometry.GroupoidScheme.baseChangeHom F ψ hψ bc bc').mapArrows.left
       (bc'.groupoid.pushforward (Spec.map (CommRingCat.ofHom ψ))).target.left
-      bc.groupoid.target.left (baseChangeHom F ψ hψ bc bc').mapObjects.left :=
-  target_isPullback_baseChangeHom F ψ hψ bc bc' htarget
+      bc.groupoid.target.left (Stacks.AlgebraicGeometry.GroupoidScheme.baseChangeHom F ψ hψ bc bc').mapObjects.left :=
+  Stacks.AlgebraicGeometry.GroupoidScheme.target_isPullback_baseChangeHom F ψ hψ bc bc' htarget
 
 /-- **The map on invariant rings of the induced morphism, transported along the two bijections
 of Tag 03BK, is the given map of new base rings.** -/
-theorem invariantRingMap_baseChangeHom_comp_ofBijective
+theorem _root_.Stacks.AlgebraicGeometry.GroupoidScheme.invariantRingMap_baseChangeHom_comp_ofBijective
     (hbc : Function.Bijective bc.canonicalMapToInvariantFunctions)
     (hbc' : Function.Bijective bc'.canonicalMapToInvariantFunctions) :
-    (invariantRingMap (baseChangeHom F ψ hψ bc bc')).comp
+    (Stacks.AlgebraicGeometry.GroupoidScheme.invariantRingMap (Stacks.AlgebraicGeometry.GroupoidScheme.baseChangeHom F ψ hψ bc bc')).comp
         (RingEquiv.ofBijective _ hbc).toRingHom =
       (RingEquiv.ofBijective _ hbc').toRingHom.comp ψ :=
   RingHom.ext fun x =>
-    Subtype.ext (invariantRingMap_baseChangeHom_canonicalMap F ψ hψ bc bc' x)
+    Subtype.ext (Stacks.AlgebraicGeometry.GroupoidScheme.invariantRingMap_baseChangeHom_canonicalMap F ψ hψ bc bc' x)
 
 end Induced
 
@@ -595,68 +595,68 @@ end Induced
 section Tensor
 
 variable {S : Scheme.{u}} {G G' : GroupoidScheme S} (F : GroupoidScheme.Hom G' G)
-  (C₁ : Type u) [CommRing C₁] [Algebra (invariantRing G) C₁]
+  (C₁ : Type u) [CommRing C₁] [Algebra (Stacks.AlgebraicGeometry.invariantRing G) C₁]
 
 /-- The invariant ring of `G'`, as an algebra over the invariant ring of `G` through the map on
 invariant rings induced by `F`. -/
 @[instance_reducible]
-def invariantRingAlgebra : Algebra (invariantRing G) (invariantRing G') :=
-  (invariantRingMap F).toAlgebra
+def _root_.Stacks.AlgebraicGeometry.GroupoidScheme.invariantRingAlgebra : Algebra (Stacks.AlgebraicGeometry.invariantRing G) (Stacks.AlgebraicGeometry.invariantRing G') :=
+  (Stacks.AlgebraicGeometry.GroupoidScheme.invariantRingMap F).toAlgebra
 
 /-- The specified extension of the invariant ring of `G'` determined by an extension `C₁` of
 the invariant ring of `G`: the tensor product `C' ⊗[C] C₁`. -/
-abbrev tensorBaseRing : Type u :=
-  letI := invariantRingAlgebra F
-  invariantRing G' ⊗[invariantRing G] C₁
+abbrev _root_.Stacks.AlgebraicGeometry.GroupoidScheme.tensorBaseRing : Type u :=
+  letI := Stacks.AlgebraicGeometry.GroupoidScheme.invariantRingAlgebra F
+  Stacks.AlgebraicGeometry.invariantRing G' ⊗[Stacks.AlgebraicGeometry.invariantRing G] C₁
 
 /-- The base change of the map on invariant rings: the right inclusion of `C₁` into
 `C' ⊗[C] C₁`. -/
-def tensorBaseRingMap : C₁ →+* tensorBaseRing F C₁ :=
-  letI := invariantRingAlgebra F
+def _root_.Stacks.AlgebraicGeometry.GroupoidScheme.tensorBaseRingMap : C₁ →+* Stacks.AlgebraicGeometry.GroupoidScheme.tensorBaseRing F C₁ :=
+  letI := Stacks.AlgebraicGeometry.GroupoidScheme.invariantRingAlgebra F
   (Algebra.TensorProduct.includeRight :
-    C₁ →ₐ[invariantRing G] tensorBaseRing F C₁).toRingHom
+    C₁ →ₐ[Stacks.AlgebraicGeometry.invariantRing G] Stacks.AlgebraicGeometry.GroupoidScheme.tensorBaseRing F C₁).toRingHom
 
 /-- The square of the four rings `C`, `C₁`, `C'` and `C' ⊗[C] C₁` commutes. -/
-theorem tensorBaseRing_compatible :
-    letI := invariantRingAlgebra F
-    (tensorBaseRingMap F C₁).comp (algebraMap (invariantRing G) C₁) =
-      (algebraMap (invariantRing G') (tensorBaseRing F C₁)).comp (invariantRingMap F) := by
-  let : Algebra (invariantRing G) (invariantRing G') := invariantRingAlgebra F
+theorem _root_.Stacks.AlgebraicGeometry.GroupoidScheme.tensorBaseRing_compatible :
+    letI := Stacks.AlgebraicGeometry.GroupoidScheme.invariantRingAlgebra F
+    (Stacks.AlgebraicGeometry.GroupoidScheme.tensorBaseRingMap F C₁).comp (algebraMap (Stacks.AlgebraicGeometry.invariantRing G) C₁) =
+      (algebraMap (Stacks.AlgebraicGeometry.invariantRing G') (Stacks.AlgebraicGeometry.GroupoidScheme.tensorBaseRing F C₁)).comp (Stacks.AlgebraicGeometry.GroupoidScheme.invariantRingMap F) := by
+  let : Algebra (Stacks.AlgebraicGeometry.invariantRing G) (Stacks.AlgebraicGeometry.invariantRing G') := Stacks.AlgebraicGeometry.GroupoidScheme.invariantRingAlgebra F
   have h := Algebra.TensorProduct.includeLeftRingHom_comp_algebraMap
-    (R := invariantRing G) (A := invariantRing G') (B := C₁)
+    (R := Stacks.AlgebraicGeometry.invariantRing G) (A := Stacks.AlgebraicGeometry.invariantRing G') (B := C₁)
   exact RingHom.ext fun c => (DFunLike.congr_fun h c).symm
 
 /-- **The spectrum of `C' ⊗[C] C₁` is the fibre product `Spec C' ×_{Spec C} Spec C₁`.** -/
-theorem isPullback_invariantSpectrumMap_tensorBaseRing :
-    letI := invariantRingAlgebra F
-    IsPullback (invariantSpectrumMap G' (tensorBaseRing F C₁))
-      (Spec.map (CommRingCat.ofHom (tensorBaseRingMap F C₁)))
-      (Spec.map (CommRingCat.ofHom (invariantRingMap F)))
-      (invariantSpectrumMap G C₁) :=
-  let := invariantRingAlgebra F
+theorem _root_.Stacks.AlgebraicGeometry.GroupoidScheme.isPullback_invariantSpectrumMap_tensorBaseRing :
+    letI := Stacks.AlgebraicGeometry.GroupoidScheme.invariantRingAlgebra F
+    IsPullback (Stacks.AlgebraicGeometry.GroupoidScheme.invariantSpectrumMap G' (Stacks.AlgebraicGeometry.GroupoidScheme.tensorBaseRing F C₁))
+      (Spec.map (CommRingCat.ofHom (Stacks.AlgebraicGeometry.GroupoidScheme.tensorBaseRingMap F C₁)))
+      (Spec.map (CommRingCat.ofHom (Stacks.AlgebraicGeometry.GroupoidScheme.invariantRingMap F)))
+      (Stacks.AlgebraicGeometry.GroupoidScheme.invariantSpectrumMap G C₁) :=
+  let := Stacks.AlgebraicGeometry.GroupoidScheme.invariantRingAlgebra F
   isPullback_SpecMap_of_isPushout _ _ _ _
-    (CommRingCat.isPushout_tensorProduct (invariantRing G) (invariantRing G') C₁)
+    (CommRingCat.isPushout_tensorProduct (Stacks.AlgebraicGeometry.invariantRing G) (Stacks.AlgebraicGeometry.invariantRing G') C₁)
 
-variable (bc : AffineInvariantBaseChange G C₁)
-  (bc' : AffineInvariantBaseChange G' (tensorBaseRing F C₁))
+variable (bc : Stacks.AlgebraicGeometry.GroupoidScheme.AffineInvariantBaseChange G C₁)
+  (bc' : Stacks.AlgebraicGeometry.GroupoidScheme.AffineInvariantBaseChange G' (Stacks.AlgebraicGeometry.GroupoidScheme.tensorBaseRing F C₁))
 
 /-- **The square formed by the map on object schemes of the induced morphism, the map on object
 schemes of `F` and the two projections is cartesian**, when the new base ring of `G'` is the
 tensor product `C' ⊗[C] C₁`. -/
-theorem isPullback_baseChangeMapObjects_tensorBaseRing :
+theorem _root_.Stacks.AlgebraicGeometry.GroupoidScheme.isPullback_baseChangeMapObjects_tensorBaseRing :
     IsPullback bc'.objectsProjection
-      (baseChangeMapObjects F (tensorBaseRingMap F C₁) (tensorBaseRing_compatible F C₁) bc bc')
+      (Stacks.AlgebraicGeometry.GroupoidScheme.baseChangeMapObjects F (Stacks.AlgebraicGeometry.GroupoidScheme.tensorBaseRingMap F C₁) (Stacks.AlgebraicGeometry.GroupoidScheme.tensorBaseRing_compatible F C₁) bc bc')
       F.mapObjects.left bc.objectsProjection :=
-  isPullback_baseChangeMapObjects F _ _ bc bc'
-    (isPullback_invariantSpectrumMap_tensorBaseRing F C₁)
+  Stacks.AlgebraicGeometry.GroupoidScheme.isPullback_baseChangeMapObjects F _ _ bc bc'
+    (Stacks.AlgebraicGeometry.GroupoidScheme.isPullback_invariantSpectrumMap_tensorBaseRing F C₁)
 
 /-- **The map on object schemes of the induced morphism is étale as soon as the map on object
 schemes of `F` is**, when the new base ring of `G'` is the tensor product `C' ⊗[C] C₁`. -/
-theorem etale_baseChangeMapObjects_tensorBaseRing [Etale F.mapObjects.left] :
-    Etale (baseChangeMapObjects F (tensorBaseRingMap F C₁)
-      (tensorBaseRing_compatible F C₁) bc bc') :=
-  etale_baseChangeMapObjects F _ _ bc bc'
-    (isPullback_invariantSpectrumMap_tensorBaseRing F C₁)
+theorem _root_.Stacks.AlgebraicGeometry.GroupoidScheme.etale_baseChangeMapObjects_tensorBaseRing [Etale F.mapObjects.left] :
+    Etale (Stacks.AlgebraicGeometry.GroupoidScheme.baseChangeMapObjects F (Stacks.AlgebraicGeometry.GroupoidScheme.tensorBaseRingMap F C₁)
+      (Stacks.AlgebraicGeometry.GroupoidScheme.tensorBaseRing_compatible F C₁) bc bc') :=
+  Stacks.AlgebraicGeometry.GroupoidScheme.etale_baseChangeMapObjects F _ _ bc bc'
+    (Stacks.AlgebraicGeometry.GroupoidScheme.isPullback_invariantSpectrumMap_tensorBaseRing F C₁)
 
 end Tensor
 

@@ -68,21 +68,21 @@ open Stacks.AlgebraicGeometry.ProjTwistTensorPow (twistOver twistZeroIsoUnit)
 Serre's computation of the cohomology of the twists (Stacks 01XT) at the zeroth twist. -/
 theorem subsingleton_rightDerived_unit_projectiveSpaceOver (m : ℕ) (W : Scheme.{u}) [IsAffine W]
     (q : ℕ) (hq : 0 < q) :
-    Subsingleton (((moduleGlobalSections (projectiveSpaceOver m W)).rightDerived q).obj
-      (SheafOfModules.unit (projectiveSpaceOver m W).ringCatSheaf)) := by
+    Subsingleton (((AlgebraicGeometry.moduleGlobalSections (AlgebraicGeometry.projectiveSpaceOver m W)).rightDerived q).obj
+      (SheafOfModules.unit (AlgebraicGeometry.projectiveSpaceOver m W).ringCatSheaf)) := by
   have hz := Stacks.ProjectiveSpace.Cohomology.isZero_twistCohomology (↥(Γ(W, ⊤))) m 0 q
     (by omega)
   have hs : Subsingleton ((ModuleCat.restrictScalars
-      ((projectiveSpaceOver m W ↘ W).appTop).hom).obj
-        (((moduleGlobalSections (projectiveSpaceOver m W)).rightDerived q).obj
+      ((AlgebraicGeometry.projectiveSpaceOver m W ↘ W).appTop).hom).obj
+        (((AlgebraicGeometry.moduleGlobalSections (AlgebraicGeometry.projectiveSpaceOver m W)).rightDerived q).obj
           (twistOver m W 0))) :=
     ModuleCat.subsingleton_of_isZero (hz.of_iso
       (Stacks.AlgebraicGeometry.ProjectiveSpaceHigherDirectImage.twistCohomologyIsoRestrictScalars
         m W 0 q).symm)
-  have hs' : Subsingleton (((moduleGlobalSections (projectiveSpaceOver m W)).rightDerived q).obj
+  have hs' : Subsingleton (((AlgebraicGeometry.moduleGlobalSections (AlgebraicGeometry.projectiveSpaceOver m W)).rightDerived q).obj
       (twistOver m W 0)) := hs
   exact ModuleCat.subsingleton_of_isZero ((ModuleCat.isZero_of_subsingleton _).of_iso
-    (((moduleGlobalSections (projectiveSpaceOver m W)).rightDerived q).mapIso
+    (((AlgebraicGeometry.moduleGlobalSections (AlgebraicGeometry.projectiveSpaceOver m W)).rightDerived q).mapIso
       (twistZeroIsoUnit m W)).symm)
 
 /-- A base change of a module onto a nontrivial module is not the zero map.
@@ -144,30 +144,30 @@ variable {A : Type u} [CommRing A] {X : Scheme.{u}} (π : X ⟶ Spec (.of A))
 `exists_generatorSections_preimage_basicOpen`, the pullback of sections to the fibre is a base
 change along `A ⟶ κ(p)` (cohomology and base change), and its target is nonzero. -/
 theorem exists_pullbackGlobalSections_ne_zero [IsNoetherianRing A] [IsProper π] [Flat π]
-    (L : X.Modules) (hL : Stacks.SheafOfModules.IsInvertible X.presheaf X.ringCatIsSheaf L)
+    (L : X.Modules) (hL : Stacks.SheafOfModules.IsInvertible X.presheaf (AlgebraicGeometry.Scheme.ringCatIsSheaf X) L)
     (p : Ideal A) [p.IsPrime] {Xp : Scheme.{u}} {fp : Xp ⟶ Spec (.of p.ResidueField)}
     {gp : Xp ⟶ X}
     (hsq : IsPullback gp fp π (Spec.map (CommRingCat.ofHom (algebraMap A p.ResidueField))))
     (e : (Scheme.Modules.pullback gp).obj L ≅ SheafOfModules.unit Xp.ringCatSheaf)
     (hvan : ∀ i : ℕ, 0 < i → Subsingleton
-      (((moduleGlobalSections Xp).rightDerived i).obj (SheafOfModules.unit Xp.ringCatSheaf)))
+      (((AlgebraicGeometry.moduleGlobalSections Xp).rightDerived i).obj (SheafOfModules.unit Xp.ringCatSheaf)))
     (hfield : IsField Γ(Xp, ⊤)) :
     ∃ s : Γ(L, ⊤), AlgebraicGeometry.pullbackGlobalSections gp L s ≠ 0 := by
   have hLag : AlgebraicGeometry.SheafOfModules.IsInvertible X.presheaf X.ringCatSheaf.property L :=
     (Stacks.SheafOfModules.isInvertible_iff_algebraicGeometry X.presheaf _ L).mp hL
   have : IsLocallyNoetherian X := LocallyOfFiniteType.isLocallyNoetherian π
-  have : L.IsCoherent := Stacks.AlgebraicGeometry.CoherentKernel.isCoherent_of_isInvertible X L
-  have hflat : IsFlatOver π.toLRSHom.toShHom L := by
+  have : (Root.SheafOfModules.IsCoherent L) := Stacks.AlgebraicGeometry.CoherentKernel.isCoherent_of_isInvertible X L
+  have hflat : AlgebraicGeometry.IsFlatOver π.toLRSHom.toShHom L := by
     have : AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank (R := X.ringCatSheaf) L 1 :=
       Stacks.SheafRankOne.isFiniteLocallyFreeOfRank_one_of_isInvertible_scheme X L
     have : AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFree (R := X.ringCatSheaf) L :=
       AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.isFiniteLocallyFree L 1
     exact AlgebraicGeometry.VectorBundleCodimensionOne.isFlatOver_of_isFiniteLocallyFree π L
   have hvan' : ∀ i : ℕ, 0 < i → Subsingleton
-      (((moduleGlobalSections Xp).rightDerived i).obj ((Scheme.Modules.pullback gp).obj L)) :=
+      (((AlgebraicGeometry.moduleGlobalSections Xp).rightDerived i).obj ((Scheme.Modules.pullback gp).obj L)) :=
     fun i hi => ModuleCat.subsingleton_of_isZero
       ((@ModuleCat.isZero_of_subsingleton _ _ _ (hvan i hi)).of_iso
-        (((moduleGlobalSections Xp).rightDerived i).mapIso e))
+        (((AlgebraicGeometry.moduleGlobalSections Xp).rightDerived i).mapIso e))
   obtain ⟨g, hg, n, H⟩ :=
     Stacks.AlgebraicGeometry.ProperFlatGlobalSections.exists_away_cohomologyBaseChange π L hflat
       p hsq hvan'
@@ -196,7 +196,7 @@ pullback of a global section `s` of an invertible `ℒ` to the fibre `X_p` of th
 vanishes nowhere, then `s` generates `ℒ` over `π⁻¹(D(g))` for some `g ∉ p`: the image of the
 vanishing locus of `s` is closed and misses `p`. -/
 theorem exists_generatorSections_of_forall_mem_nonvanishingLocus [IsProper π] (L : X.Modules)
-    (hL : Stacks.SheafOfModules.IsInvertible X.presheaf X.ringCatIsSheaf L)
+    (hL : Stacks.SheafOfModules.IsInvertible X.presheaf (AlgebraicGeometry.Scheme.ringCatIsSheaf X) L)
     (p : Ideal A) [p.IsPrime] {Xp : Scheme.{u}} {fp : Xp ⟶ Spec (.of p.ResidueField)}
     {gp : Xp ⟶ X}
     (hsq : IsPullback gp fp π (Spec.map (CommRingCat.ofHom (algebraMap A p.ResidueField))))
@@ -239,13 +239,13 @@ pullback of `ℒ` to the fibre `X_p` is trivial, `X_p` has no higher cohomology 
 global functions on `X_p` form a field. Then `ℒ` has a generating section over `π⁻¹(D(g))` for
 some `g ∉ p`. -/
 theorem exists_generatorSections_preimage_basicOpen [IsNoetherianRing A] [IsProper π] [Flat π]
-    (L : X.Modules) (hL : Stacks.SheafOfModules.IsInvertible X.presheaf X.ringCatIsSheaf L)
+    (L : X.Modules) (hL : Stacks.SheafOfModules.IsInvertible X.presheaf (AlgebraicGeometry.Scheme.ringCatIsSheaf X) L)
     (p : Ideal A) [p.IsPrime] {Xp : Scheme.{u}} {fp : Xp ⟶ Spec (.of p.ResidueField)}
     {gp : Xp ⟶ X}
     (hsq : IsPullback gp fp π (Spec.map (CommRingCat.ofHom (algebraMap A p.ResidueField))))
     (htriv : Nonempty ((Scheme.Modules.pullback gp).obj L ≅ SheafOfModules.unit Xp.ringCatSheaf))
     (hvan : ∀ i : ℕ, 0 < i → Subsingleton
-      (((moduleGlobalSections Xp).rightDerived i).obj (SheafOfModules.unit Xp.ringCatSheaf)))
+      (((AlgebraicGeometry.moduleGlobalSections Xp).rightDerived i).obj (SheafOfModules.unit Xp.ringCatSheaf)))
     (hfield : IsField Γ(Xp, ⊤)) :
     ∃ g : A, g ∉ p ∧
       Nonempty (GeneratorSections X.toRingedSpace L (π ⁻¹ᵁ PrimeSpectrum.basicOpen g)) := by

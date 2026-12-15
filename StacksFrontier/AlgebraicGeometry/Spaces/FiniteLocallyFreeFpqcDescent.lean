@@ -32,15 +32,17 @@ charts of `X` are compared with Zariski modules on their schemes as recorded by 
 * [Stacks Project, Tag 060X](https://stacks.math.columbia.edu/tag/060X)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u v
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- Let `F` be an `𝒪_X`-module on the small étale site of an algebraic space `X` over `S` and let
 `{f i : X i ⟶ X}` be an fpqc covering such that every pullback `(f i)^*F` is finite locally free.
@@ -52,7 +54,7 @@ theorem isFiniteLocallyFreeOnSite_of_pullback_isFpqcCovering
     {I : Type v} {X : AlgebraicSpaces B S hS} {Xi : I → AlgebraicSpaces B S hS}
     (f : ∀ i, Xi i ⟶ X) (hf : IsFpqcCovering B S hS fun i ↦ (f i).hom)
     (F : Modules.{u, u} B S hS X.obj X.property)
-    (hchart : ∀ (T : SmallEtale B S hS X.obj) (_ : IsAffine (chartScheme T)),
+    (hchart : ∀ (T : SmallEtale B S hS X.obj) (_ : AlgebraicGeometry.IsAffine (chartScheme T)),
       ∃ (M : (chartScheme T).Modules) (_ : M.IsQuasicoherent),
         (SheafOfModules.IsFiniteLocallyFree.{u, u, u} M →
           SheafOfModules.IsFiniteLocallyFreeOnSite
@@ -64,21 +66,21 @@ theorem isFiniteLocallyFreeOnSite_of_pullback_isFpqcCovering
           a ≫ (f i).hom = yoneda.map g ≫ T.obj.hom →
           SheafOfModules.IsFiniteLocallyFreeOnSite ((modulePullback B S hS (f i)).obj F) →
           SheafOfModules.IsFiniteLocallyFree.{u, u, u}
-            ((Scheme.Modules.pullback ((BigFppfOver.toScheme B S hS).map g)).obj M))
+            ((AlgebraicGeometry.Scheme.Modules.pullback ((BigFppfOver.toScheme B S hS).map g)).obj M))
     (hF : ∀ i, SheafOfModules.IsFiniteLocallyFreeOnSite
       ((modulePullback B S hS (f i)).obj F)) :
     SheafOfModules.IsFiniteLocallyFreeOnSite F := by
   refine
     (Stacks.SheafOfModules.isFiniteLocallyFreeOnSite_iff_exists_cover_isFiniteLocallyFreeOnSite
       (smallEtaleRingedSite B S hS X.obj X.property) F).2
-      ⟨{T : SmallEtale B S hS X.obj // IsAffine (chartScheme T)}, fun T ↦ T.val,
+      ⟨{T : SmallEtale B S hS X.obj // AlgebraicGeometry.IsAffine (chartScheme T)}, fun T ↦ T.val,
         SmallEtale.coversTop_affineCharts B S hS X.obj, ?_⟩
   rintro ⟨T, hT⟩
   obtain ⟨M, hMqc, hfree, htransport⟩ := hchart T hT
   obtain ⟨E, _, hmem, hfactor⟩ :=
     hf.2 (⟨(SmallEtale.toOver B S hS X.obj).obj T, hT⟩ : BigAffineFppf B S hS) T.obj.hom
   have hmem' : (E.map (BigAffineFppf.toScheme B S hS)).presieve₀ ∈
-      Scheme.fpqcPrecoverage (chartScheme T) := by
+      AlgebraicGeometry.Scheme.fpqcPrecoverage (chartScheme T) := by
     rwa [PreZeroHypercover.presieve₀_map]
   refine hfree ?_
   refine isFiniteLocallyFree_of_pullback_fpqcCover M (hqc := hMqc)
@@ -89,3 +91,4 @@ theorem isFiniteLocallyFreeOnSite_of_pullback_isFpqcCovering
 end AlgebraicGeometry.Space
 
 end
+end Stacks

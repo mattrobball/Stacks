@@ -51,9 +51,10 @@ equation is used at the isomorphism's own spelling with no rewriting.
 * [Stacks Project, Tag 06XZ](https://stacks.math.columbia.edu/tag/06XZ)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Functor
+open _root_.CategoryTheory _root_.CategoryTheory.Functor
 open CochainComplex.DerivedTensor
 open CochainComplex.DerivedExtensionScalars
 
@@ -140,3 +141,4 @@ theorem tensorBaseChangeMor_transpose_eq_q_obj
 end Dualizing
 
 end
+end Stacks

@@ -35,15 +35,17 @@ that step, so the statements here carry exactly the hypotheses of the source.
 * [Stacks Project, Tag 0208](https://stacks.math.columbia.edu/tag/0208)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 variable {X Y : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
 
 /-- **Stacks 0H1W, (4) implies (1).** Let `f : X ⟶ Y` be a quasi-separated morphism of
@@ -53,7 +55,7 @@ of codimension zero of `X` has at most one dotted arrow, then `f` is separated. 
 theorem isSeparated_of_isLocallyOfFiniteType_of_codimensionZeroUniqueness
     (hX : IsAlgebraicSpace B S hS X) (hY : IsAlgebraicSpace B S hS Y) (f : X ⟶ Y)
     (hqs : IsQuasiSeparated B S hS f) (hlft : IsLocallyOfFiniteType B S hS f)
-    (hnoeth : HasEtaleLocalProperty B S hS Y (fun T : Scheme.{u} => IsLocallyNoetherian T))
+    (hnoeth : HasEtaleLocalProperty B S hS Y (fun T : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsLocallyNoetherian T))
     (h : ValuativeCriterion.CodimensionZeroUniqueness f) :
     IsSeparated B S hS f :=
   isSeparated_of_codimensionZeroUniqueness
@@ -78,7 +80,7 @@ equivalent:
 theorem isSeparated_tfae_of_isLocallyOfFiniteType
     (hX : IsAlgebraicSpace B S hS X) (hY : IsAlgebraicSpace B S hS Y) (f : X ⟶ Y)
     (hqs : IsQuasiSeparated B S hS f) (hlft : IsLocallyOfFiniteType B S hS f)
-    (hnoeth : HasEtaleLocalProperty B S hS Y (fun T : Scheme.{u} => IsLocallyNoetherian T)) :
+    (hnoeth : HasEtaleLocalProperty B S hS Y (fun T : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsLocallyNoetherian T)) :
     List.TFAE
       [ IsSeparated B S hS f,
         ValuativeCriterion.Uniqueness f,
@@ -94,3 +96,4 @@ theorem isSeparated_tfae_of_isLocallyOfFiniteType
 end AlgebraicGeometry.Space
 
 end
+end Stacks

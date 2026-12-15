@@ -32,9 +32,11 @@ giving a natural transformation rather than a natural isomorphism.
   given family, so no information is lost in extending it.
 -/
 
+namespace Stacks
 @[expose] public section
 
 namespace CategoryTheory.NatIso
+open scoped _root_.CategoryTheory _root_.CategoryTheory.NatIso
 
 variable {C D : Type*} [Category* C] [Category* D] (F G : C ⥤ D)
 
@@ -46,25 +48,25 @@ def ofModels {A : Type*} (p : A → C)
     (c : ∀ a, F.obj (p a) ≅ G.obj (p a))
     (hc : ∀ a b (f : p a ⟶ p b), F.map f ≫ (c b).hom = (c a).hom ≫ G.map f)
     (r : C → A) (e : ∀ x, p (r x) ≅ x) : F ≅ G :=
-  NatIso.ofComponents (fun x => (F.mapIso (e x)).symm ≪≫ c (r x) ≪≫ G.mapIso (e x))
+  CategoryTheory.NatIso.ofComponents (fun x => (F.mapIso (e x)).symm ≪≫ c (r x) ≪≫ G.mapIso (e x))
     (by
       intro x y f
       have h := hc (r x) (r y) ((e x).hom ≫ f ≫ (e y).inv)
-      simp only [Functor.map_comp, Category.assoc] at h
+      simp only [CategoryTheory.Functor.map_comp, CategoryTheory.Category.assoc] at h
       dsimp
-      apply (cancel_epi (F.map (e x).hom)).1
-      simp only [Category.assoc, ← F.map_comp_assoc, Iso.hom_inv_id, F.map_id,
-        Category.id_comp]
+      apply (CategoryTheory.cancel_epi (F.map (e x).hom)).1
+      simp only [CategoryTheory.Category.assoc, ← F.map_comp_assoc, CategoryTheory.Iso.hom_inv_id, F.map_id,
+        CategoryTheory.Category.id_comp]
       have h' := congrArg (fun z => z ≫ G.map (e y).hom) h
-      simp only [Functor.map_comp, Category.assoc]
-      simpa only [Category.assoc, ← G.map_comp, Iso.inv_hom_id, G.map_id,
-        Category.comp_id] using h')
+      simp only [CategoryTheory.Functor.map_comp, CategoryTheory.Category.assoc]
+      simpa only [CategoryTheory.Category.assoc, ← G.map_comp, CategoryTheory.Iso.inv_hom_id, G.map_id,
+        CategoryTheory.Category.comp_id] using h')
 
 /-- Transporting along an isomorphism `e` a morphism that is natural for `e.hom` recovers it. -/
 private theorem map_inv_comp_comp_map_hom {X Y : C} (e : X ≅ Y) (u : F.obj X ⟶ G.obj X)
     (v : F.obj Y ⟶ G.obj Y) (h : F.map e.hom ≫ v = u ≫ G.map e.hom) :
     F.map e.inv ≫ u ≫ G.map e.hom = v := by
-  rw [← h, ← F.map_comp_assoc, e.inv_hom_id, F.map_id, Category.id_comp]
+  rw [← h, ← F.map_comp_assoc, e.inv_hom_id, F.map_id, CategoryTheory.Category.id_comp]
 
 /-- The extension of a comparison given on a family of models agrees with that comparison at
 every model object. -/
@@ -78,6 +80,7 @@ lemma ofModels_hom_app_models {A : Type*} (p : A → C)
 end CategoryTheory.NatIso
 
 namespace CategoryTheory.NatTrans
+open scoped _root_.CategoryTheory _root_.CategoryTheory.NatTrans
 
 variable {C D : Type*} [Category* C] [Category* D] (F G : C ⥤ D)
 
@@ -93,14 +96,14 @@ def ofModels {A : Type*} (p : A → C)
   naturality := by
     intro x y f
     have h := hc (r x) (r y) ((e x).hom ≫ f ≫ (e y).inv)
-    simp only [Functor.map_comp, Category.assoc] at h
-    apply (cancel_epi (F.map (e x).hom)).1
-    simp only [Category.assoc, ← F.map_comp_assoc, Iso.hom_inv_id, F.map_id,
-      Category.id_comp]
+    simp only [CategoryTheory.Functor.map_comp, CategoryTheory.Category.assoc] at h
+    apply (CategoryTheory.cancel_epi (F.map (e x).hom)).1
+    simp only [CategoryTheory.Category.assoc, ← F.map_comp_assoc, CategoryTheory.Iso.hom_inv_id, F.map_id,
+      CategoryTheory.Category.id_comp]
     have h' := congrArg (fun z => z ≫ G.map (e y).hom) h
-    simp only [Functor.map_comp, Category.assoc]
-    simpa only [Category.assoc, ← G.map_comp, Iso.inv_hom_id, G.map_id,
-      Category.comp_id] using h'
+    simp only [CategoryTheory.Functor.map_comp, CategoryTheory.Category.assoc]
+    simpa only [CategoryTheory.Category.assoc, ← G.map_comp, CategoryTheory.Iso.inv_hom_id, G.map_id,
+      CategoryTheory.Category.comp_id] using h'
 
 /-- The extension of a family of morphisms given on a family of models agrees with that family
 at every model object. -/
@@ -114,3 +117,4 @@ lemma ofModels_app_models {A : Type*} (p : A → C)
 end CategoryTheory.NatTrans
 
 end
+end Stacks

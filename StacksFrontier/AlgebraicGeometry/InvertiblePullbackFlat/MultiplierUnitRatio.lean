@@ -54,12 +54,12 @@ namespace Stacks.InvertiblePullback
 sections `t_i`, `t_j` of the family differ on `W` by a unit of `𝒪_X(W)`, then at a point of `W`
 the germs of the two multipliers differ by a unit of `𝒪_{Y, φ(x)}`. -/
 theorem exists_isUnit_mul_germ_eq_of_isPullMeromorphicFamily
-    {X Y : Scheme.{u}} (f : X ⟶ Y) [Flat f] [IsIntegral X] [IsIntegral Y]
-    (L : _root_.SheafOfModules.{u} (_root_.structureSheafRing X.toRingedSpace))
-    (s : MeromorphicSection X.sheaf L) {ι : Type*} {A : ι → Y.Opens}
-    (g : ∀ i, (totalQuotientSheafAsModule Y).val.obj (op (A i)))
+    {X Y : Scheme.{u}} (f : X ⟶ Y) [Flat f] [AlgebraicGeometry.IsIntegral X] [AlgebraicGeometry.IsIntegral Y]
+    (L : _root_.SheafOfModules.{u} (structureSheafRing X.toRingedSpace))
+    (s : AlgebraicGeometry.MeromorphicSection X.sheaf L) {ι : Type*} {A : ι → Y.Opens}
+    (g : ∀ i, (AlgebraicGeometry.totalQuotientSheafAsModule Y).val.obj (op (A i)))
     (t : ∀ i, L.val.obj (op ((f ⁻¹ᵁ A i : X.Opens) : Opens X.toRingedSpace.carrier)))
-    (hs : IsRegularMeromorphicSection X.sheaf L s)
+    (hs : AlgebraicGeometry.IsRegularMeromorphicSection X.sheaf L s)
     (ht : IsPullMeromorphicFamily f L s g t)
     (i j : ι) {W : Opens X.toRingedSpace.carrier} {x : X} (hxW : x ∈ W)
     (hWi : W ≤ (f ⁻¹ᵁ A i : X.Opens)) (hWj : W ≤ (f ⁻¹ᵁ A j : X.Opens))
@@ -68,55 +68,55 @@ theorem exists_isUnit_mul_germ_eq_of_isPullMeromorphicFamily
       = c • L.val.restrictₛₗ (homOfLE hWj).op (t j))
     (hxi : f.base x ∈ A i) (hxj : f.base x ∈ A j) :
     ∃ v : ↑(Y.presheaf.stalk (f.base x)), IsUnit v ∧
-      Y.totalQuotientSheaf.presheaf.germ (A i) (f.base x) hxi (g i)
-        = toTotalQuotientStalk Y (f.base x) v *
-          Y.totalQuotientSheaf.presheaf.germ (A j) (f.base x) hxj (g j) := by
+      (AlgebraicGeometry.Scheme.totalQuotientSheaf Y).presheaf.germ (A i) (f.base x) hxi (g i)
+        = AlgebraicGeometry.toTotalQuotientStalk Y (f.base x) v *
+          (AlgebraicGeometry.Scheme.totalQuotientSheaf Y).presheaf.germ (A j) (f.base x) hxj (g j) := by
   have hpull : ∀ (k : ι) (hWk : W ≤ (f ⁻¹ᵁ A k : X.Opens)) (hxk : f.base x ∈ A k),
-      X.totalQuotientSheaf.presheaf.germ W x hxW
+      (AlgebraicGeometry.Scheme.totalQuotientSheaf X).presheaf.germ W x hxW
           (((Stacks.Sheaves.Differentials.ringSheaf (J := Opens.grothendieckTopology X)
-            X.totalQuotientSheaf).obj.map (homOfLE hWk).op).hom
+            (AlgebraicGeometry.Scheme.totalQuotientSheaf X)).obj.map (homOfLE hWk).op).hom
               (((Scheme.ringSheafPullbackOfFlat f).hom.app (op (A k))).hom (g k)))
-        = totalQuotientStalkMap f x
-            (Y.totalQuotientSheaf.presheaf.germ (A k) (f.base x) hxk (g k)) := by
+        = AlgebraicGeometry.totalQuotientStalkMap f x
+            ((AlgebraicGeometry.Scheme.totalQuotientSheaf Y).presheaf.germ (A k) (f.base x) hxk (g k)) := by
     intro k hWk hxk
-    rw [totalQuotientStalkMap_germ f x (A k) hxk (g k)]
-    exact TopCat.Presheaf.germ_res_apply X.totalQuotientSheaf.presheaf (homOfLE hWk) x hxW _
-  have hkappa : X.totalQuotientSheaf.presheaf.germ W x hxW
-        (((toTotalQuotientRingSheaf X).hom.app (op W)).hom c)
-      = toTotalQuotientStalk X x (X.presheaf.germ W x hxW c) :=
-    (TopCat.Presheaf.stalkFunctor_map_germ_apply W x hxW X.toTotalQuotientSheaf.hom c).symm
-  have hgerm : totalQuotientStalkMap f x
-        (Y.totalQuotientSheaf.presheaf.germ (A i) (f.base x) hxi (g i))
-      = toTotalQuotientStalk X x (X.presheaf.germ W x hxW c) *
-        totalQuotientStalkMap f x
-          (Y.totalQuotientSheaf.presheaf.germ (A j) (f.base x) hxj (g j)) := by
+    rw [AlgebraicGeometry.totalQuotientStalkMap_germ f x (A k) hxk (g k)]
+    exact TopCat.Presheaf.germ_res_apply (AlgebraicGeometry.Scheme.totalQuotientSheaf X).presheaf (homOfLE hWk) x hxW _
+  have hkappa : (AlgebraicGeometry.Scheme.totalQuotientSheaf X).presheaf.germ W x hxW
+        (((AlgebraicGeometry.toTotalQuotientRingSheaf X).hom.app (op W)).hom c)
+      = AlgebraicGeometry.toTotalQuotientStalk X x (X.presheaf.germ W x hxW c) :=
+    (TopCat.Presheaf.stalkFunctor_map_germ_apply W x hxW (AlgebraicGeometry.Scheme.toTotalQuotientSheaf X).hom c).symm
+  have hgerm : AlgebraicGeometry.totalQuotientStalkMap f x
+        ((AlgebraicGeometry.Scheme.totalQuotientSheaf Y).presheaf.germ (A i) (f.base x) hxi (g i))
+      = AlgebraicGeometry.toTotalQuotientStalk X x (X.presheaf.germ W x hxW c) *
+        AlgebraicGeometry.totalQuotientStalkMap f x
+          ((AlgebraicGeometry.Scheme.totalQuotientSheaf Y).presheaf.germ (A j) (f.base x) hxj (g j)) := by
     rw [← hpull i hWi hxi, ← hpull j hWj hxj, ← hkappa]
-    exact (congrArg (ConcreteCategory.hom (X.totalQuotientSheaf.presheaf.germ W x hxW))
+    exact (congrArg (ConcreteCategory.hom ((AlgebraicGeometry.Scheme.totalQuotientSheaf X).presheaf.germ W x hxW))
         (restrict_pullback_eq_mul_of_isPullMeromorphicFamily f L s g t hs ht
           i j hWi hWj c hc)).trans
-      (map_mul (ConcreteCategory.hom (X.totalQuotientSheaf.presheaf.germ W x hxW)) _ _)
-  obtain ⟨p, q, d, hd, hpd, hqd⟩ := exists_mul_toTotalQuotientStalk_eq₂ Y (f.base x)
-    (Y.totalQuotientSheaf.presheaf.germ (A i) (f.base x) hxi (g i))
-    (Y.totalQuotientSheaf.presheaf.germ (A j) (f.base x) hxj (g j))
-  have hK : ∀ (a : ↑(Y.totalQuotientSheaf.presheaf.stalk (f.base x)))
+      (map_mul (ConcreteCategory.hom ((AlgebraicGeometry.Scheme.totalQuotientSheaf X).presheaf.germ W x hxW)) _ _)
+  obtain ⟨p, q, d, hd, hpd, hqd⟩ := AlgebraicGeometry.exists_mul_toTotalQuotientStalk_eq₂ Y (f.base x)
+    ((AlgebraicGeometry.Scheme.totalQuotientSheaf Y).presheaf.germ (A i) (f.base x) hxi (g i))
+    ((AlgebraicGeometry.Scheme.totalQuotientSheaf Y).presheaf.germ (A j) (f.base x) hxj (g j))
+  have hK : ∀ (a : ↑((AlgebraicGeometry.Scheme.totalQuotientSheaf Y).presheaf.stalk (f.base x)))
       (e r : ↑(Y.presheaf.stalk (f.base x))),
-      a * toTotalQuotientStalk Y (f.base x) e = toTotalQuotientStalk Y (f.base x) r →
-      totalQuotientStalkMap f x a * toTotalQuotientStalk X x ((f.stalkMap x).hom e)
-        = toTotalQuotientStalk X x ((f.stalkMap x).hom r) := by
+      a * AlgebraicGeometry.toTotalQuotientStalk Y (f.base x) e = AlgebraicGeometry.toTotalQuotientStalk Y (f.base x) r →
+      AlgebraicGeometry.totalQuotientStalkMap f x a * AlgebraicGeometry.toTotalQuotientStalk X x ((f.stalkMap x).hom e)
+        = AlgebraicGeometry.toTotalQuotientStalk X x ((f.stalkMap x).hom r) := by
     intro a e r h
-    rw [← totalQuotientStalkMap_toTotalQuotientStalk f x e,
-      ← totalQuotientStalkMap_toTotalQuotientStalk f x r,
-      ← map_mul (totalQuotientStalkMap f x), h]
+    rw [← AlgebraicGeometry.totalQuotientStalkMap_toTotalQuotientStalk f x e,
+      ← AlgebraicGeometry.totalQuotientStalkMap_toTotalQuotientStalk f x r,
+      ← map_mul (AlgebraicGeometry.totalQuotientStalkMap f x), h]
   have hPi := hK _ d p hpd
   have hPj := hK _ d q hqd
-  have hnum : toTotalQuotientStalk X x ((f.stalkMap x).hom p)
-      = toTotalQuotientStalk X x
+  have hnum : AlgebraicGeometry.toTotalQuotientStalk X x ((f.stalkMap x).hom p)
+      = AlgebraicGeometry.toTotalQuotientStalk X x
           (ConcreteCategory.hom (X.presheaf.germ W x hxW) c * (f.stalkMap x).hom q) := by
-    rw [map_mul (toTotalQuotientStalk X x), ← hPj, ← hPi, hgerm, mul_assoc]
-  obtain ⟨v, hv, hvpq⟩ := exists_isUnit_mul_eq_of_isUnit_stalkMap f x p q
+    rw [map_mul (AlgebraicGeometry.toTotalQuotientStalk X x), ← hPj, ← hPi, hgerm, mul_assoc]
+  obtain ⟨v, hv, hvpq⟩ := AlgebraicGeometry.exists_isUnit_mul_eq_of_isUnit_stalkMap f x p q
     (hcu.map (ConcreteCategory.hom (X.presheaf.germ W x hxW)))
-    (toTotalQuotientStalk_injective X x hnum)
-  exact ⟨v, hv, eq_mul_of_numerator_eq_mul Y (f.base x) hd hpd hqd hvpq⟩
+    (AlgebraicGeometry.toTotalQuotientStalk_injective X x hnum)
+  exact ⟨v, hv, AlgebraicGeometry.eq_mul_of_numerator_eq_mul Y (f.base x) hd hpd hqd hvpq⟩
 
 
 end Stacks.InvertiblePullback

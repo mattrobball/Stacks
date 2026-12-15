@@ -109,7 +109,7 @@ the bottom right arrow is the canonical morphism `Spec K(S') ⟶ S'` (the morphi
 spectrum of the stalk at the generic point), and an integer `d ∣ n` with `R^r h_*(ℤ/dℤ)` nonzero,
 `ℤ/dℤ` being the constant sheaf on `Y`. -/
 public def FunctionFieldFailure {X S : Scheme.{u}} (f : X ⟶ S) (n : ℤ) (r : ℕ) : Prop :=
-  ∃ (S' X' Y : Scheme.{u}) (_ : IsAffine S') (_ : IsIntegral S')
+  ∃ (S' X' Y : Scheme.{u}) (_ : IsAffine S') (_ : AlgebraicGeometry.IsIntegral S')
     (_ : IsNormalDomain Γ(S', ⊤)) (_ : IsAlgClosed S'.functionField)
     (s : S' ⟶ S) (p : X' ⟶ X) (f' : X' ⟶ S') (_hp : IsPullback p f' f s)
     (h : Y ⟶ X') (e : Y ⟶ Spec S'.functionField)
@@ -130,9 +130,9 @@ public theorem functionFieldFailure_of_normalFailureDiagram {X S : Scheme.{u}} (
   let g₀ := S'.fromSpecStalk (genericPoint S')
   let h₀ := pullback.fst f' g₀
   let e₀ := pullback.snd f' g₀
-  refine ⟨S', X', pullback f' g₀, haff, hint, hnorm, hfun, s, p, f', hp, h₀, e₀,
+  refine ⟨S', X', Limits.pullback f' g₀, haff, hint, hnorm, hfun, s, p, f', hp, h₀, e₀,
     IsPullback.of_hasPullback f' g₀, d, hd, ?_⟩
-  let π : Y ⟶ pullback f' g₀ := pullback.lift h (e ≫ Spec.map φ) (by
+  let π : Y ⟶ Limits.pullback f' g₀ := pullback.lift h (e ≫ Spec.map φ) (by
     rw [Category.assoc, hφ]
     exact sq.w)
   have hπfst : π ≫ h₀ = h := pullback.lift_fst _ _ _
@@ -153,7 +153,7 @@ public theorem functionFieldFailure_of_normalFailureDiagram {X S : Scheme.{u}} (
   let : Algebra S'.functionField K := φ.hom.toAlgebra
   have hUnit := isIso_derivedUnit_app_of_isSepClosed hSmoothLimit
     (k := S'.functionField) (K := K) e₀ π e hField
-    ((DerivedCategory.Plus.singleFunctor _ 0).obj (constantZMod (pullback f' g₀) d))
+    ((DerivedCategory.Plus.singleFunctor _ 0).obj (constantZMod (Limits.pullback f' g₀) d))
     (hasTorsionOrdersInvertibleOn_homology_single
       (hasTorsionOrdersInvertibleOn_constantZMod hdpos hdΓ))
   exact fun hz => hNZ <|

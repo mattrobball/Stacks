@@ -161,9 +161,9 @@ at each point of the subscheme. -/
 theorem isEffectiveCartierDivisor_of_stalk_isPrincipal_nonZeroDivisor {X : Scheme.{u}}
     [IsLocallyNoetherian X] (I : X.IdealSheafData)
     (hI : ∀ x : X, x ∈ I.support → ∃ g ∈ nonZeroDivisors (X.presheaf.stalk x),
-      IdealSheafData.stalk I x = Ideal.span {g}) :
+      AlgebraicGeometry.IdealSheafData.stalk I x = Ideal.span {g}) :
     IsEffectiveCartierDivisor I := by
-  have hprincipal : ∀ x : X, x ∈ I.support → (IdealSheafData.stalk I x).IsPrincipal := by
+  have hprincipal : ∀ x : X, x ∈ I.support → (AlgebraicGeometry.IdealSheafData.stalk I x).IsPrincipal := by
     intro x hx
     obtain ⟨g, -, hg⟩ := hI x hx
     exact ⟨g, hg⟩
@@ -173,8 +173,8 @@ theorem isEffectiveCartierDivisor_of_stalk_isPrincipal_nonZeroDivisor {X : Schem
   · exact exists_affineOpen_ideal_eq_span_of_notMem_support I x hx
   obtain ⟨V, hxV, f, hgenV⟩ := isLocallyPrincipal_of_stalk_isPrincipal I hprincipal x
   have hstalkV :
-      IdealSheafData.stalk I x = Ideal.span {(X.presheaf.germ V.val x hxV).hom f} := by
-    rw [IdealSheafData.stalk_eq_map_germ I x V hxV, hgenV, Ideal.map_span, Set.image_singleton]
+      AlgebraicGeometry.IdealSheafData.stalk I x = Ideal.span {(X.presheaf.germ V.val x hxV).hom f} := by
+    rw [AlgebraicGeometry.IdealSheafData.stalk_eq_map_germ I x V hxV, hgenV, Ideal.map_span, Set.image_singleton]
   obtain ⟨g, hgnzd, hgspan⟩ := hI x (Scheme.IdealSheafData.mem_supportSet_iff_mem_support.1 hx)
   have hnzdStalk :
       (X.presheaf.germ V.val x hxV).hom f ∈ nonZeroDivisors (X.presheaf.stalk x) :=

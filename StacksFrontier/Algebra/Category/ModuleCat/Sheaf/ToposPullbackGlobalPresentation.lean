@@ -148,8 +148,8 @@ private noncomputable def overUliftIso {C : Type u} [Category.{v} C]
     {J : GrothendieckTopology C} {R : Sheaf J RingCat.{w}} (U : C)
     (N : _root_.SheafOfModules.{s} R) :
     (_root_.SheafOfModules.overFunctor.{max t s} R U).obj
-        (_root_.SheafOfModules.uliftForPresentation.{u, v, w, s, t} N) ≅
-      _root_.SheafOfModules.uliftForPresentation.{max u v, v, w, s, t}
+        (uliftForPresentation.{u, v, w, s, t} N) ≅
+      uliftForPresentation.{max u v, v, w, s, t}
         ((_root_.SheafOfModules.overFunctor.{s} R U).obj N) :=
   (_root_.SheafOfModules.fullyFaithfulForget _).preimageIso
     (PresheafOfModules.isoMk (fun _ => Iso.refl _) (by
@@ -204,31 +204,31 @@ colimits by `Stacks.SheafOfModules.overFunctor_preservesColimits`.  Restriction 
 the zero morphism and commutes with the universe lift, so the whole cokernel diagram travels. -/
 theorem hasGlobalPresentation_over {C : Type u} [Category.{v} C] {J : GrothendieckTopology C}
     {R : Sheaf J RingCat.{w}} (M : _root_.SheafOfModules.{t} R) (U : C)
-    (h : M.HasGlobalPresentation) : (M.over U).HasGlobalPresentation := by
+    (h : (HasGlobalPresentation M)) : (HasGlobalPresentation (M.over U)) := by
   classical
   let F := _root_.SheafOfModules.overFunctor.{max u v w t} R U
   let _ : PreservesColimitsOfSize.{max u v w t, max u v w t} F :=
     overFunctor_preservesColimits.{u, v, w, t} R U
   let _ : F.PreservesZeroMorphisms := ⟨fun _ _ => rfl⟩
   let _ : PreservesColimitsOfSize.{0, 0} F := preservesColimitsOfSize_shrink F
-  let η₁ : F.obj (_root_.SheafOfModules.uliftForPresentation.{u, v, w, w, max u v t}
+  let η₁ : F.obj (uliftForPresentation.{u, v, w, w, max u v t}
       (_root_.SheafOfModules.unit R)) ≅
-      _root_.SheafOfModules.uliftForPresentation.{max u v, v, w, w, max u v t}
+      uliftForPresentation.{max u v, v, w, w, max u v t}
         (_root_.SheafOfModules.unit (R.over U)) :=
     overUliftIso.{u, v, w, w, max u v t} U (_root_.SheafOfModules.unit R)
-  let ηM : F.obj (_root_.SheafOfModules.uliftForPresentation.{u, v, w, t, max u v w} M) ≅
-      _root_.SheafOfModules.uliftForPresentation.{max u v, v, w, t, max u v w} (M.over U) :=
+  let ηM : F.obj (uliftForPresentation.{u, v, w, t, max u v w} M) ≅
+      uliftForPresentation.{max u v, v, w, t, max u v w} (M.over U) :=
     overUliftIso.{u, v, w, t, max u v w} U M
   obtain ⟨I, K, P, Q, ι, κ, hP, hQ, a, b, hab, hc⟩ := h
-  let ι' : ∀ _ : I, _root_.SheafOfModules.uliftForPresentation.{max u v, v, w, w, max u v t}
+  let ι' : ∀ _ : I, uliftForPresentation.{max u v, v, w, w, max u v t}
       (_root_.SheafOfModules.unit (R.over U)) ⟶ F.obj P := fun i => η₁.inv ≫ F.map (ι i)
-  let κ' : ∀ _ : K, _root_.SheafOfModules.uliftForPresentation.{max u v, v, w, w, max u v t}
+  let κ' : ∀ _ : K, uliftForPresentation.{max u v, v, w, w, max u v t}
       (_root_.SheafOfModules.unit (R.over U)) ⟶ F.obj Q := fun i => η₁.inv ≫ F.map (κ i)
   have hP' : Nonempty (IsColimit (Cofan.mk (F.obj P) ι')) :=
     ⟨isColimitCofanMapPrecompose F η₁.symm ι hP.some⟩
   have hQ' : Nonempty (IsColimit (Cofan.mk (F.obj Q) κ')) :=
     ⟨isColimitCofanMapPrecompose F η₁.symm κ hQ.some⟩
-  let b' : F.obj P ⟶ _root_.SheafOfModules.uliftForPresentation.{max u v, v, w, t, max u v w}
+  let b' : F.obj P ⟶ uliftForPresentation.{max u v, v, w, t, max u v w}
       (M.over U) := F.map b ≫ ηM.hom
   have hab' : F.map a ≫ b' = 0 := by
     simp only [b', ← Category.assoc, ← F.map_comp, hab, F.map_zero, zero_comp]
@@ -248,32 +248,32 @@ The proof is that of `Stacks.SheafOfModules.hasGlobalPresentation_over`: restric
 colimits at the lifted universe of the coproducts
 (`Stacks.SheafOfModules.overFunctor_preservesColimits`), preserves zero morphisms and commutes
 with the universe lift, so the whole cokernel diagram travels. -/
-theorem hasFiniteGlobalPresentation_over (U : C) (h : M.HasFiniteGlobalPresentation) :
-    (M.over U).HasFiniteGlobalPresentation := by
+theorem hasFiniteGlobalPresentation_over (U : C) (h : (HasFiniteGlobalPresentation M)) :
+    (HasFiniteGlobalPresentation (M.over U)) := by
   classical
   let F := _root_.SheafOfModules.overFunctor.{max u v w t} R U
   let _ : PreservesColimitsOfSize.{max u v w t, max u v w t} F :=
     overFunctor_preservesColimits.{u, v, w, t} R U
   let _ : F.PreservesZeroMorphisms := ⟨fun _ _ => rfl⟩
   let _ : PreservesColimitsOfSize.{0, 0} F := preservesColimitsOfSize_shrink F
-  let η₁ : F.obj (_root_.SheafOfModules.uliftForPresentation.{u, v, w, w, max u v t}
+  let η₁ : F.obj (uliftForPresentation.{u, v, w, w, max u v t}
       (_root_.SheafOfModules.unit R)) ≅
-      _root_.SheafOfModules.uliftForPresentation.{max u v, v, w, w, max u v t}
+      uliftForPresentation.{max u v, v, w, w, max u v t}
         (_root_.SheafOfModules.unit (R.over U)) :=
     overUliftIso.{u, v, w, w, max u v t} U (_root_.SheafOfModules.unit R)
-  let ηM : F.obj (_root_.SheafOfModules.uliftForPresentation.{u, v, w, t, max u v w} M) ≅
-      _root_.SheafOfModules.uliftForPresentation.{max u v, v, w, t, max u v w} (M.over U) :=
+  let ηM : F.obj (uliftForPresentation.{u, v, w, t, max u v w} M) ≅
+      uliftForPresentation.{max u v, v, w, t, max u v w} (M.over U) :=
     overUliftIso.{u, v, w, t, max u v w} U M
   obtain ⟨n, k, P, Q, ι, κ, hP, hQ, a, b, hab, hc⟩ := h
-  let ι' : ∀ _ : Fin n, _root_.SheafOfModules.uliftForPresentation.{max u v, v, w, w, max u v t}
+  let ι' : ∀ _ : Fin n, uliftForPresentation.{max u v, v, w, w, max u v t}
       (_root_.SheafOfModules.unit (R.over U)) ⟶ F.obj P := fun i => η₁.inv ≫ F.map (ι i)
-  let κ' : ∀ _ : Fin k, _root_.SheafOfModules.uliftForPresentation.{max u v, v, w, w, max u v t}
+  let κ' : ∀ _ : Fin k, uliftForPresentation.{max u v, v, w, w, max u v t}
       (_root_.SheafOfModules.unit (R.over U)) ⟶ F.obj Q := fun i => η₁.inv ≫ F.map (κ i)
   have hP' : Nonempty (IsColimit (Cofan.mk (F.obj P) ι')) :=
     ⟨isColimitCofanMapPrecompose F η₁.symm ι hP.some⟩
   have hQ' : Nonempty (IsColimit (Cofan.mk (F.obj Q) κ')) :=
     ⟨isColimitCofanMapPrecompose F η₁.symm κ hQ.some⟩
-  let b' : F.obj P ⟶ _root_.SheafOfModules.uliftForPresentation.{max u v, v, w, t, max u v w}
+  let b' : F.obj P ⟶ uliftForPresentation.{max u v, v, w, t, max u v w}
       (M.over U) := F.map b ≫ ηM.hom
   have hab' : F.map a ≫ b' = 0 := by
     simp only [b', ← Category.assoc, ← F.map_comp, hab, F.map_zero, zero_comp]
@@ -287,21 +287,21 @@ restriction to the site over any object, with the same number of generators.
 Restriction preserves colimits at the lifted universe of the coproduct
 (`Stacks.SheafOfModules.overFunctor_preservesColimits`), hence the finite coproduct and, being
 colimit-preserving, epimorphisms; it commutes with the universe lift of the module sections. -/
-theorem hasFiniteGlobalGenerators_over (U : C) (h : M.HasFiniteGlobalGenerators) :
-    (M.over U).HasFiniteGlobalGenerators := by
+theorem hasFiniteGlobalGenerators_over (U : C) (h : (HasFiniteGlobalGenerators M)) :
+    (HasFiniteGlobalGenerators (M.over U)) := by
   classical
   let F := _root_.SheafOfModules.overFunctor.{max u v w t} R U
   let _ : PreservesColimitsOfSize.{max u v w t, max u v w t} F :=
     overFunctor_preservesColimits.{u, v, w, t} R U
   let _ : PreservesColimitsOfSize.{0, 0} F := preservesColimitsOfSize_shrink F
   let _ : F.PreservesEpimorphisms := preservesEpimorphisms_of_preservesColimitsOfShape F
-  let η₁ : F.obj (_root_.SheafOfModules.uliftForPresentation.{u, v, w, w, max u v t}
+  let η₁ : F.obj (uliftForPresentation.{u, v, w, w, max u v t}
       (_root_.SheafOfModules.unit R)) ≅
-      _root_.SheafOfModules.uliftForPresentation.{max u v, v, w, w, max u v t}
+      uliftForPresentation.{max u v, v, w, w, max u v t}
         (_root_.SheafOfModules.unit (R.over U)) :=
     overUliftIso.{u, v, w, w, max u v t} U (_root_.SheafOfModules.unit R)
-  let ηM : F.obj (_root_.SheafOfModules.uliftForPresentation.{u, v, w, t, max u v w} M) ≅
-      _root_.SheafOfModules.uliftForPresentation.{max u v, v, w, t, max u v w} (M.over U) :=
+  let ηM : F.obj (uliftForPresentation.{u, v, w, t, max u v w} M) ≅
+      uliftForPresentation.{max u v, v, w, t, max u v w} (M.over U) :=
     overUliftIso.{u, v, w, t, max u v w} U M
   obtain ⟨n, P, ι, hP, π, hπ⟩ := h
   exact ⟨n, F.obj P, fun i => η₁.inv ≫ F.map (ι i),
@@ -313,7 +313,7 @@ site.** The covering of an object witnessing finite presentation may be taken to
 identity, and the finite global presentation passes to the slice site by
 `Stacks.SheafOfModules.hasFiniteGlobalPresentation_over`. -/
 theorem isFinitePresentationOnSite_of_hasFiniteGlobalPresentation
-    (h : M.HasFiniteGlobalPresentation) : M.IsFinitePresentationOnSite where
+    (h : (HasFiniteGlobalPresentation M)) : (IsFinitePresentationOnSite M) where
   locally_hasFiniteGlobalPresentation U :=
     ⟨ULift.{max u v} PUnit, fun _ => U, fun _ => 𝟙 U,
       ofArrows_id_mem J U,
@@ -324,7 +324,7 @@ covering of an object witnessing finite type may be taken to be the identity, an
 global generators pass to the slice site by
 `Stacks.SheafOfModules.hasFiniteGlobalGenerators_over`. -/
 theorem isFiniteTypeOnSite_of_hasFiniteGlobalGenerators
-    (h : M.HasFiniteGlobalGenerators) : M.IsFiniteTypeOnSite where
+    (h : (HasFiniteGlobalGenerators M)) : (IsFiniteTypeOnSite M) where
   locally_finitelyGenerated U :=
     ⟨ULift.{max u v} PUnit, fun _ => U, fun _ => 𝟙 U,
       ofArrows_id_mem J U,
@@ -347,7 +347,7 @@ of an object witnessing quasi-coherence may be taken to be the identity, and the
 presentation passes to the slice site by
 `Stacks.SheafOfModules.hasGlobalPresentation_over`. -/
 theorem isQuasicoherentOnSite_of_hasGlobalPresentation (M : _root_.SheafOfModules.{m} R)
-    (h : M.HasGlobalPresentation.{u, v, r, m}) : M.IsQuasicoherentOnSite where
+    (h : (HasGlobalPresentation.{u, v, r, m} M)) : (IsQuasicoherentOnSite M) where
   locally_hasGlobalPresentation U :=
     ⟨ULift.{max u v} PUnit, fun _ => U, fun _ => 𝟙 U,
       ofArrows_id_mem J U,
@@ -359,7 +359,7 @@ variable [HasWeakSheafify J AddCommGrpCat.{r}] [J.WEqualsLocallyBijective AddCom
 Mathlib's encoding of a global presentation is converted to the universal-property one by
 `Stacks.SheafOfModules.hasGlobalPresentation_of_presentation`. -/
 theorem isQuasicoherentOnSite_of_presentation {M : _root_.SheafOfModules.{r} R}
-    (P : M.Presentation) : M.IsQuasicoherentOnSite :=
+    (P : M.Presentation) : (IsQuasicoherentOnSite M) :=
   isQuasicoherentOnSite_of_hasGlobalPresentation M
     (hasGlobalPresentation_of_presentation P)
 
@@ -389,7 +389,7 @@ of the site by `SheafOfModules.QuasicoherentData.shrink`. -/
 theorem isQuasicoherentOnSite_of_quasicoherentData {M : _root_.SheafOfModules.{r} R}
     [∀ W : C, HasWeakSheafify (J.over W) AddCommGrpCat.{r}]
     [∀ W : C, (J.over W).WEqualsLocallyBijective AddCommGrpCat.{r}]
-    (q : M.QuasicoherentData.{ww}) : M.IsQuasicoherentOnSite :=
+    (q : M.QuasicoherentData.{ww}) : (IsQuasicoherentOnSite M) :=
   (isQuasicoherentOnSite_iff_exists_cover_hasGlobalPresentation M).2
     ⟨q.shrink.I, q.shrink.X, q.shrink.coversTop,
       fun i => hasGlobalPresentation_of_presentation (q.shrink.presentation i)⟩
@@ -404,7 +404,7 @@ theorem nonempty_quasicoherentData_of_isQuasicoherentOnSite (M : _root_.SheafOfM
     [∀ W : C, HasWeakSheafify (J.over W) AddCommGrpCat.{r}]
     [∀ W : C, (J.over W).WEqualsLocallyBijective AddCommGrpCat.{r}]
     [∀ W : C, EssentiallySmall.{r} (Over W)]
-    (hM : M.IsQuasicoherentOnSite) : Nonempty (M.QuasicoherentData.{u}) := by
+    (hM : (IsQuasicoherentOnSite M)) : Nonempty (M.QuasicoherentData.{u}) := by
   obtain ⟨I, U, hU, hP⟩ := (isQuasicoherentOnSite_iff_exists_cover_hasGlobalPresentation M).1 hM
   exact ⟨{ I := I, X := U, coversTop := hU
            presentation := fun i => (nonempty_presentation_of_hasGlobalPresentation (hP i)).some }⟩
@@ -434,7 +434,7 @@ transported quasi-coherent data of `Stacks.SheafOfModules.QuasicoherentData.map`
 quasi-coherence on the site by
 `Stacks.SheafOfModules.isQuasicoherentOnSite_of_quasicoherentData`. -/
 theorem isQuasicoherentOnSite_of_mapData {q : M.QuasicoherentData.{ww}}
-    (L : QuasicoherentData.MapData F q) : (F.obj M).IsQuasicoherentOnSite :=
+    (L : QuasicoherentData.MapData F q) : (IsQuasicoherentOnSite (F.obj M)) :=
   isQuasicoherentOnSite_of_quasicoherentData (QuasicoherentData.map q L)
 
 omit [HasWeakSheafify J AddCommGrpCat.{u}] [J.WEqualsLocallyBijective AddCommGrpCat.{u}] in
@@ -445,9 +445,9 @@ on the site, with no datum supplied by the caller, and the slices of the source 
 be essentially small in the universe of the module sections so that
 `Stacks.SheafOfModules.nonempty_quasicoherentData_of_isQuasicoherentOnSite` can produce one. -/
 theorem isQuasicoherentOnSite_of_forall_mapData [∀ W : D, EssentiallySmall.{u} (Over W)]
-    (hM : M.IsQuasicoherentOnSite)
+    (hM : (IsQuasicoherentOnSite M))
     (L : ∀ q : M.QuasicoherentData.{u'}, QuasicoherentData.MapData F q) :
-    (F.obj M).IsQuasicoherentOnSite :=
+    (IsQuasicoherentOnSite (F.obj M)) :=
   isQuasicoherentOnSite_of_mapData
     (L (nonempty_quasicoherentData_of_isQuasicoherentOnSite M hM).some)
 
@@ -461,12 +461,12 @@ namespace Stacks.Sheaves.Quasicoherence
 
 section Global
 
-open AlgebraicGeometry Stacks.Sheaves.ToposPullback Stacks.Sheaves.ToposPushforward
+open _root_.AlgebraicGeometry Stacks.Sheaves.ToposPullback Stacks.Sheaves.ToposPushforward
 open Stacks.Sheaves.RingedToposModules Stacks.Sheaves.FinitePresentation
 
 universe v u v' u' w
 
-variable {X : RingedSite.{u, v, w}} {Y : RingedSite.{u', v', w}}
+variable {X : AlgebraicGeometry.RingedSite.{u, v, w}} {Y : AlgebraicGeometry.RingedSite.{u', v', w}}
   [X.J.HasSheafCompose (forget₂ CommRingCat.{w} RingCat.{w})]
   [Y.J.HasSheafCompose (forget₂ CommRingCat.{w} RingCat.{w})]
   [X.J.HasSheafCompose (forget RingCat.{w})]
@@ -519,7 +519,7 @@ of what Stacks 03DO (6) adds; see the implementation notes of this file. -/
 theorem isQuasicoherentOnSite_pullbackModules_of_presentation
     {F : _root_.SheafOfModules.{w} (Stacks.SheafOfModules.Tensor.ringSheaf Y.O)}
     (P : F.Presentation) :
-    ((f.pullbackModules).obj F).IsQuasicoherentOnSite :=
+    (SheafOfModules.IsQuasicoherentOnSite ((f.pullbackModules).obj F)) :=
   Stacks.SheafOfModules.isQuasicoherentOnSite_of_presentation
     (presentationPullbackModules f P)
 
@@ -553,12 +553,12 @@ end Global
 
 section Reduction
 
-open AlgebraicGeometry Stacks.Sheaves.ToposPullback Stacks.Sheaves.ToposPushforward
+open _root_.AlgebraicGeometry Stacks.Sheaves.ToposPullback Stacks.Sheaves.ToposPushforward
 open Stacks.Sheaves.RingedToposModules
 
 universe v u v' u' w ww
 
-variable {X : RingedSite.{u, v, w}} {Y : RingedSite.{u', v', w}}
+variable {X : AlgebraicGeometry.RingedSite.{u, v, w}} {Y : AlgebraicGeometry.RingedSite.{u', v', w}}
   [X.J.HasSheafCompose (forget₂ CommRingCat.{w} RingCat.{w})]
   [Y.J.HasSheafCompose (forget₂ CommRingCat.{w} RingCat.{w})]
   [X.J.HasSheafCompose (forget RingCat.{w})]
@@ -588,7 +588,7 @@ theorem isQuasicoherentOnSite_pullbackModules_of_mapData
     {F : _root_.SheafOfModules.{w} (Stacks.SheafOfModules.Tensor.ringSheaf Y.O)}
     {q : F.QuasicoherentData.{ww}}
     (L : Stacks.SheafOfModules.QuasicoherentData.MapData (f.pullbackModules) q) :
-    ((f.pullbackModules).obj F).IsQuasicoherentOnSite :=
+    (SheafOfModules.IsQuasicoherentOnSite ((f.pullbackModules).obj F)) :=
   Stacks.SheafOfModules.isQuasicoherentOnSite_of_mapData L
 
 omit [X.J.HasSheafCompose (forget AddCommGrpCat.{w})] in
@@ -606,10 +606,10 @@ essentially small in the universe of the module sections, which is what recovers
 theorem isQuasicoherentOnSite_pullbackModules_of_forall_mapData
     [∀ W : Y.C, EssentiallySmall.{w} (Over W)]
     (F : _root_.SheafOfModules.{w} (Stacks.SheafOfModules.Tensor.ringSheaf Y.O))
-    (hF : F.IsQuasicoherentOnSite)
+    (hF : (SheafOfModules.IsQuasicoherentOnSite F))
     (L : ∀ q : F.QuasicoherentData.{u'},
       Stacks.SheafOfModules.QuasicoherentData.MapData (f.pullbackModules) q) :
-    ((f.pullbackModules).obj F).IsQuasicoherentOnSite :=
+    (SheafOfModules.IsQuasicoherentOnSite ((f.pullbackModules).obj F)) :=
   Stacks.SheafOfModules.isQuasicoherentOnSite_of_forall_mapData hF L
 
 end Reduction

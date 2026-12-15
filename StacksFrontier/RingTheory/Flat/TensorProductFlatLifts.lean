@@ -54,11 +54,13 @@ file's composite.
 * [Stacks Project, Tag 08HW](https://stacks.math.columbia.edu/tag/08HW)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
 open scoped TensorProduct
 
 namespace RingHom.Flat
+open scoped _root_.RingHom _root_.RingHom.Flat
 
 universe u v
 
@@ -155,3 +157,4 @@ theorem tensorProduct_of_flat_lifts
 end RingHom.Flat
 
 end
+end Stacks

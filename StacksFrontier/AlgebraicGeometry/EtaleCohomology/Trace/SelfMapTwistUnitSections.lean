@@ -121,10 +121,10 @@ theorem ΓRes_selfMapTwistAction_of_moduleUnitSection (G : EtaleModules.{u, 0} �
   have he : (etaleModuleGlobalSectionsDirectImageIso ψ Λ).hom.app H =
       ΓS.hom.app ((etaleModuleDirectImage.{u, 0} Λ ψ).obj H) ≫ ΓY.inv.app H := rfl
   have hY : ΓY.hom.app H = H.ΓRes (op ((smallEtaleBaseChange ψ).obj (⊤_ X'.Etale))) :=
-    Sheaf.ΓNatIsoSheafSections_hom_app_general hT H
+    CategoryTheory.Sheaf.ΓNatIsoSheafSections_hom_app_general hT H
   have hS : ΓS.hom.app ((etaleModuleDirectImage.{u, 0} Λ ψ).obj H) =
       ((etaleModuleDirectImage.{u, 0} Λ ψ).obj H).ΓRes (op (⊤_ X'.Etale)) :=
-    Sheaf.ΓNatIsoSheafSections_hom_app_general _ _
+    CategoryTheory.Sheaf.ΓNatIsoSheafSections_hom_app_general _ _
   let E : X'.Etale := Scheme.Etale.mk (𝟙 X')
   let k : ⊤_ X'.Etale ⟶ E := (isTerminalEtaleMkId X').from _
   let m : E ⟶ (smallEtaleBaseChange ψ).obj (⊤_ X'.Etale) := hT.from E

@@ -59,7 +59,7 @@ heartbeat ceiling with the same stalk as produced by
 @[expose] public section
 
 open CategoryTheory TopologicalSpace Opposite
-open AlgebraicGeometry.SheafOfModules (isFlat_iff_stalk_flat commStalkRingEquiv_smul_eq')
+open _root_.Stacks.AlgebraicGeometry.SheafOfModules (isFlat_iff_stalk_flat commStalkRingEquiv_smul_eq')
 open Stacks.RelativeDifferentialStalk (algebraStalk)
 open Stacks.Sites.FreeAlgebra Stacks.Sites.Conormal
 

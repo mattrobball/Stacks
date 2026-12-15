@@ -93,7 +93,7 @@ attribute [local instance] isGrothendieckAbelian_sheaf_smallEtale_objectUniverse
 section Coboundary
 
 variable {k : Type u} [Field k] [IsAlgClosed k] {X : Scheme.{u}} (g : X ⟶ Spec (.of k))
-  [IsCurve k g] [Smooth g] {n : ℕ} (hn : IsUnit (n : k))
+  [AlgebraicGeometry.IsCurve k g] [Smooth g] {n : ℕ} (hn : IsUnit (n : k))
 
 /-- **The Kummer coboundary `H¹_étale(X, 𝐆_m) ⟶ H²_étale(X, μ_n)`** of a smooth curve over an
 algebraically closed field in which `n` is invertible: composition with the extension class of
@@ -116,7 +116,7 @@ theorem exists_curveKummerCoboundary_eq
     (ne_zero_of_isUnit_natCast hn) (isUnit_natCast_globalSections_of_isUnit g hn) 1 x
     (Subsingleton.elim _ _)
 
-omit [IsAlgClosed k] [IsCurve k g] [Smooth g] in
+omit [IsAlgClosed k] [AlgebraicGeometry.IsCurve k g] [Smooth g] in
 /-- **The Kummer coboundary kills exactly the `n`-th multiples**: the previous map of the long
 exact sequence of the Kummer sequence is multiplication by `n` on `H¹_étale(X, 𝐆_m)`. -/
 @[sga "4½ Arcata 2.2.4" "partial"]
@@ -135,7 +135,7 @@ end Coboundary
 section Degree
 
 variable {k : Type u} [Field k] [IsAlgClosed k] {X : Scheme.{u}} (g : X ⟶ Spec (.of k))
-  [IsCurve k g] [Smooth g] [IsProper g]
+  [AlgebraicGeometry.IsCurve k g] [Smooth g] [IsProper g]
 
 /-- **The degree modulo `n` on the divisor class group** of a smooth proper curve over an
 algebraically closed field. -/
@@ -221,7 +221,7 @@ end Degree
 section Main
 
 variable {k : Type u} [Field k] [IsAlgClosed k] {X : Scheme.{u}} (g : X ⟶ Spec (.of k))
-  [IsCurve k g] [Smooth g] [IsProper g] {n : ℕ} (hn : IsUnit (n : k))
+  [AlgebraicGeometry.IsCurve k g] [Smooth g] [IsProper g] {n : ℕ} (hn : IsUnit (n : k))
 
 /-- The Kummer coboundary and the degree modulo `n` have the same kernel: both are the `n`-th
 multiples of `H¹_étale(X, 𝐆_m)`. -/

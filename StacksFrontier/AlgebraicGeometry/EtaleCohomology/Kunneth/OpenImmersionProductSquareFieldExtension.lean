@@ -81,8 +81,8 @@ abbrev extensionMap : Spec (.of L) ⟶ Spec (.of K) := Spec.map (CommRingCat.ofH
 /-- The projection `π : Y_L ×_L S_L ⟶ Y ×_K S`, for `S_L = Spec L ×_K S` and
 `Y_L = Spec L ×_K Y`. -/
 abbrev extensionProdMap (S : Scheme.{u}) (sS : S ⟶ Spec (.of K)) :
-    pullback (pullback.fst (extensionMap K L) sY) (pullback.fst (extensionMap K L) sS) ⟶
-      pullback sY sS :=
+    Limits.pullback (pullback.fst (extensionMap K L) sY) (pullback.fst (extensionMap K L) sS) ⟶
+      Limits.pullback sY sS :=
   pullback.map _ _ sY sS (pullback.snd (extensionMap K L) sY) (pullback.snd (extensionMap K L) sS)
     (extensionMap K L) pullback.condition pullback.condition
 
@@ -107,7 +107,7 @@ theorem isPullback_extensionProdMap (S : Scheme.{u}) (sS : S ⟶ Spec (.of K)) :
     (IsPullback.of_hasPullback (extensionMap K L) sS).flip).flip
 
 /-- The base change `j_L : U_L ⟶ X_L` of `j` to `L`. -/
-abbrev extensionOpen : pullback (extensionMap K L) sU ⟶ pullback (extensionMap K L) sX :=
+abbrev extensionOpen : Limits.pullback (extensionMap K L) sU ⟶ Limits.pullback (extensionMap K L) sX :=
   FieldExtensionBaseChange.baseChangeMap (extensionMap K L) sX sU j hj
 
 /-- `j_L : U_L ⟶ X_L` is a morphism over `Spec L`. -/
@@ -133,7 +133,7 @@ the base changed square is invertible exactly when the inverse image along
 theorem isIso_map_higherBaseChangeMapAb_extension_iff [QuasiCompact j] [QuasiSeparated j]
     (i : ℕ) (n : ℤ) (hn : IsUnit (n : K)) (𝓕 : Sheaf (smallEtaleTopology U) Ab.{u + 1})
     (h𝓕 : ∀ (V : U.Etale) (x : 𝓕.obj.obj (Opposite.op V)), n • x = 0) {C : Type*} [Category* C]
-    (Φ : Sheaf (smallEtaleTopology (pullback (pullback.fst (extensionMap K L) sY)
+    (Φ : Sheaf (smallEtaleTopology (Limits.pullback (pullback.fst (extensionMap K L) sY)
       (pullback.fst (extensionMap K L) sX))) Ab.{u + 1} ⥤ C) :
     IsIso (Φ.map ((higherBaseChangeMapAb
         (q (pullback.fst (extensionMap K L) sX) (pullback.fst (extensionMap K L) sY))
@@ -244,7 +244,7 @@ stalk of `q⁻¹ R^i j_* 𝓕 ⟶ R^i h_* p⁻¹ 𝓕` at the image geometric po
 theorem isIso_stalk_higherBaseChangeMapAb_extension_iff [QuasiCompact j] [QuasiSeparated j]
     (i : ℕ) (n : ℤ) (hn : IsUnit (n : K)) (𝓕 : Sheaf (smallEtaleTopology U) Ab.{u + 1})
     (h𝓕 : ∀ (V : U.Etale) (x : 𝓕.obj.obj (Opposite.op V)), n • x = 0)
-    (w : GeometricPoint (pullback (pullback.fst (extensionMap K L) sY)
+    (w : AlgebraicGeometry.GeometricPoint (Limits.pullback (pullback.fst (extensionMap K L) sY)
       (pullback.fst (extensionMap K L) sX))) :
     IsIso ((smallEtaleStalkAb w.hom).map ((higherBaseChangeMapAb
         (q (pullback.fst (extensionMap K L) sX) (pullback.fst (extensionMap K L) sY))
@@ -267,15 +267,15 @@ theorem isIso_stalk_higherBaseChangeMapAb_extension_iff [QuasiCompact j] [QuasiS
 finite type over `K`. -/
 theorem isClosed_singleton_of_isClosed_extensionProdMap [LocallyOfFiniteType sX]
     [LocallyOfFiniteType sY]
-    (w : ↥(pullback (pullback.fst (extensionMap K L) sY) (pullback.fst (extensionMap K L) sX)))
-    (hw : IsClosed ({extensionProdMap K L sY X sX w} : Set ↥(pullback sY sX))) :
+    (w : ↥(Limits.pullback (pullback.fst (extensionMap K L) sY) (pullback.fst (extensionMap K L) sX)))
+    (hw : IsClosed ({extensionProdMap K L sY X sX w} : Set ↥(Limits.pullback sY sX))) :
     IsClosed ({w} : Set _) := by
-  obtain ⟨hY, hX⟩ := (isClosed_singleton_pullback_iff sY sX _).1 hw
+  obtain ⟨hY, hX⟩ := (AlgebraicGeometry.isClosed_singleton_pullback_iff sY sX _).1 hw
   rw [← Scheme.Hom.comp_apply, pullback.lift_fst, Scheme.Hom.comp_apply] at hY
   rw [← Scheme.Hom.comp_apply, pullback.lift_snd, Scheme.Hom.comp_apply] at hX
-  exact (isClosed_singleton_pullback_iff _ _ w).2
-    ⟨isClosed_singleton_of_isClosed_singleton_snd _ sY _ hY,
-      isClosed_singleton_of_isClosed_singleton_snd _ sX _ hX⟩
+  exact (AlgebraicGeometry.isClosed_singleton_pullback_iff _ _ w).2
+    ⟨AlgebraicGeometry.isClosed_singleton_of_isClosed_singleton_snd _ sY _ hY,
+      AlgebraicGeometry.isClosed_singleton_of_isClosed_singleton_snd _ sX _ hX⟩
 
 variable {K L sX sU sY j hj} in
 /-- **Invertibility off the closed points passes to an extension of the base field.** Let `X` and
@@ -288,10 +288,10 @@ theorem isIso_stalk_higherBaseChangeMapAb_extension_of_not_isClosed [QuasiCompac
     [QuasiSeparated j] [LocallyOfFiniteType sX] [LocallyOfFiniteType sY]
     (i : ℕ) (n : ℤ) (hn : IsUnit (n : K)) (𝓕 : Sheaf (smallEtaleTopology U) Ab.{u + 1})
     (h𝓕 : ∀ (V : U.Etale) (x : 𝓕.obj.obj (Opposite.op V)), n • x = 0)
-    (H : ∀ z : GeometricPoint (pullback sY sX), ¬ IsClosed ({z.hom default} : Set _) →
+    (H : ∀ z : AlgebraicGeometry.GeometricPoint (Limits.pullback sY sX), ¬ IsClosed ({z.hom default} : Set _) →
       IsIso ((smallEtaleStalkAb z.hom).map ((higherBaseChangeMapAb (q sX sY) j (h sX sU sY j hj)
         (p sU sY) (h_comp_q sX sU sY j hj) i).app 𝓕)))
-    (w : GeometricPoint (pullback (pullback.fst (extensionMap K L) sY)
+    (w : AlgebraicGeometry.GeometricPoint (Limits.pullback (pullback.fst (extensionMap K L) sY)
       (pullback.fst (extensionMap K L) sX)))
     (hw : ¬ IsClosed ({w.hom default} : Set _)) :
     IsIso ((smallEtaleStalkAb w.hom).map ((higherBaseChangeMapAb

@@ -47,9 +47,10 @@ presentation `P` of `B` over `A` with finite projective conormal module the base
 * [Stacks Project, Tag 0FJU](https://stacks.math.columbia.edu/tag/0FJU)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Algebra
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.Algebra _root_.CategoryTheory.Algebra
 
 namespace NaiveCotangent
 
@@ -154,7 +155,7 @@ end Composites
 
 section ThreeSquares
 
-open TensorProduct
+open _root_.TensorProduct _root_.Algebra.TensorProduct
 
 variable {A B A' B' A'' B'' : Type*} [CommRing A] [CommRing B] [CommRing A'] [CommRing B']
   [CommRing A''] [CommRing B''] [Algebra A B] [Algebra A' B'] [Algebra A'' B'']
@@ -374,3 +375,4 @@ end Span
 end NaiveCotangent
 
 end
+end Stacks

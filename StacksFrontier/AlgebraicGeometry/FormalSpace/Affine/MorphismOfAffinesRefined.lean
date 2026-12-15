@@ -31,13 +31,13 @@ open CategoryTheory CategoryTheory.Limits
 universe w u
 
 namespace AlgebraicGeometry.Space
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : Stacks.AlgebraicGeometry.BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
 
 end AlgebraicGeometry.Space
 
 namespace AlgebraicGeometry.FormalSpace
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : Stacks.AlgebraicGeometry.BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
 
 end AlgebraicGeometry.FormalSpace
 

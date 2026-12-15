@@ -46,9 +46,10 @@ equation of the source is realised as a natural isomorphism of functors, and the
 itself is produced rather than merely asserted to exist.
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe wA wB vA vB uA uB
 
@@ -62,7 +63,7 @@ filtration `mapFilteredObject G X` agrees with the filtration `X.mapOfMono G h` 
 those monomorphisms themselves. -/
 noncomputable def imageMapOfMonoIso (G : A ⥤ B) (X : FilteredObject A ℤᵒᵖ)
     (h : ∀ i, Mono (G.map (X.filtration.ι.app i))) :
-    mapFilteredObject G X ≅ X.mapOfMono G h := by
+    mapFilteredObject G X ≅ (CategoryTheory.FilteredObject.mapOfMono (A := X) G h) := by
   refine FilteredObject.isoMk (Iso.refl _) (fun i => ?_) (fun i => ?_)
   · cases i with
     | op p =>
@@ -84,7 +85,7 @@ morphism of the filtrations cut out by the images of the filtration steps. -/
 noncomputable def mapOfMonoMap {X Y : FilteredObject A ℤᵒᵖ} (G : A ⥤ B) (f : X ⟶ Y)
     (hX : ∀ i, Mono (G.map (X.filtration.ι.app i)))
     (hY : ∀ i, Mono (G.map (Y.filtration.ι.app i))) :
-    X.mapOfMono G hX ⟶ Y.mapOfMono G hY :=
+    (CategoryTheory.FilteredObject.mapOfMono (A := X) G hX) ⟶ (CategoryTheory.FilteredObject.mapOfMono (A := Y) G hY) :=
   FilteredObject.homMk (G.map f.hom) (fun i => G.map (f.natTrans.app i)) (by
     intro i
     dsimp [FilteredObject.mapOfMono]
@@ -134,10 +135,10 @@ noncomputable def gradedImageIso (T : A ⥤ B) [T.Additive] (X : FiniteFilteredO
       T.obj ((FiniteFilteredObject.grP p).obj X) := by
   have := hX (op (p + 1))
   letI : PreservesColimit
-      (parallelPair (X.obj.filtration.step (FilteredObject.succHom p)) 0) T :=
+      (parallelPair ((Filtration.step X.obj.filtration (FilteredObject.succHom p))) 0) T :=
     preservesCokernel_of_injective T _
   let e := (PreservesCokernel.iso T
-    (X.obj.filtration.step (FilteredObject.succHom p))).symm
+    ((Filtration.step X.obj.filtration (FilteredObject.succHom p)))).symm
   exact (FilteredObject.gr p).mapIso
       (imageMapOfMonoIso T X.obj (mono_map_inclusion T X.obj hX)) ≪≫ e
 
@@ -145,7 +146,7 @@ noncomputable def gradedImageIso (T : A ⥤ B) [T.Additive] (X : FiniteFilteredO
 computing the `p`-th graded piece. -/
 private lemma preservesColimit_step_of_injective (T : A ⥤ B) [T.Additive]
     {X : FiniteFilteredObject A} (hX : ∀ i, Injective (X.obj.filtration.obj i)) (p : ℤ) :
-    PreservesColimit (parallelPair (X.obj.filtration.step (FilteredObject.succHom p)) 0) T :=
+    PreservesColimit (parallelPair ((Filtration.step X.obj.filtration (FilteredObject.succHom p))) 0) T :=
   have := hX (op (p + 1))
   preservesCokernel_of_injective T _
 
@@ -169,21 +170,21 @@ lemma gradedImageIso_naturality (T : A ⥤ B) [T.Additive] {X Y : FiniteFiltered
   -- On that filtration the graded piece is a cokernel of a mapped step, so the comparison
   -- morphisms of `T` are natural.
   have key' : (FilteredObject.gr p).map (mapOfMonoMap T f.hom hXm hYm) ≫
-        cokernelComparison (Y.obj.filtration.step (FilteredObject.succHom p)) T =
-      cokernelComparison (X.obj.filtration.step (FilteredObject.succHom p)) T ≫
+        cokernelComparison ((Filtration.step Y.obj.filtration (FilteredObject.succHom p))) T =
+      cokernelComparison ((Filtration.step X.obj.filtration (FilteredObject.succHom p))) T ≫
         T.map ((FilteredObject.gr p).map f.hom) :=
     cokernel_map_comp_cokernelComparison
-      (Y.obj.filtration.step (FilteredObject.succHom p)) T
-      (X.obj.filtration.step (FilteredObject.succHom p))
+      ((Filtration.step Y.obj.filtration (FilteredObject.succHom p))) T
+      ((Filtration.step X.obj.filtration (FilteredObject.succHom p)))
       (f.hom.natTrans.app (op p)) (f.hom.natTrans.app (op (p + 1)))
       (FilteredObject.step_natTrans_app f.hom (FilteredObject.succHom p)).symm
   change (FilteredObject.gr p).map (mapFilteredObjectMap T f.hom) ≫
       ((FilteredObject.gr p).map (imageMapOfMonoIso T Y.obj hYm).hom ≫
         (PreservesCokernel.iso T
-          (Y.obj.filtration.step (FilteredObject.succHom p))).inv) =
+          ((Filtration.step Y.obj.filtration (FilteredObject.succHom p)))).inv) =
     ((FilteredObject.gr p).map (imageMapOfMonoIso T X.obj hXm).hom ≫
         (PreservesCokernel.iso T
-          (X.obj.filtration.step (FilteredObject.succHom p))).inv) ≫
+          ((Filtration.step X.obj.filtration (FilteredObject.succHom p)))).inv) ≫
       T.map ((FilteredObject.gr p).map f.hom)
   rw [PreservesCokernel.iso_inv, PreservesCokernel.iso_inv]
   exact (Category.assoc _ _ _).symm.trans <| (congrArg (· ≫ _) key).trans <|
@@ -195,7 +196,7 @@ lemma injective_filtration_term (K : CochainComplex (FiniteFilteredObject A) ℤ
     (hK : CochainComplex.FilteredDerivedCategory.filteredInjectivePlusC A K) (n : ℤ) (i : ℤᵒᵖ) :
     Injective ((K.X n).obj.filtration.obj i) := by
   let I := (CochainComplex.toFilf.obj K).obj
-  have hI : ∀ n, (CochainComplex.evalFil I n).IsFilteredInjective := fun n =>
+  have hI : ∀ n, (CategoryTheory.FilteredObject.IsFilteredInjective (CochainComplex.evalFil I n)) := fun n =>
     (CochainComplex.isFilteredInjective_evalFil_iff I n).2
       ⟨(CochainComplex.toFilf.obj K).property n, fun q =>
         Injective.of_iso
@@ -438,3 +439,4 @@ noncomputable def filteredRightDerivedFunctorForgetIso (T : A ⥤ B) [T.Additive
 end CategoryTheory.FilteredDerived
 
 end
+end Stacks

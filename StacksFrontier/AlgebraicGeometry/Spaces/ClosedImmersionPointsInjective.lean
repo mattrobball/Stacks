@@ -47,15 +47,17 @@ claimed here.
 * [Stacks Project, Tag 06RV](https://stacks.math.columbia.edu/tag/06RV)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **A closed immersion is injective on points.**  The map on the points of Stacks 03BU
 induced by a closed immersion of presheaves on the big fppf site of `S` is injective: a closed
@@ -80,3 +82,4 @@ theorem pointsMap_hom_injective_of_isClosedImmersion {X Y : AlgebraicSpaces B S 
 end AlgebraicGeometry.Space
 
 end
+end Stacks

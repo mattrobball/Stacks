@@ -81,7 +81,7 @@ action. -/
 theorem capCoeff_baseChangeFamily_of_residueIso {X Y Y' : Scheme.{u}} (A : X ⟶ Y)
     [LocallyOfFiniteType A] (ι : Y' ⟶ Y) (hres : ∀ y : Y', IsIso (ι.residueFieldMap y)) (r : ℕ)
     (δ : FamilyOfCycles A r) (γ' : AlgebraicCycle Y' ℤ) (γ : AlgebraicCycle Y ℤ)
-    (hγ : ∀ y : Y', γ' y = γ (ι y)) (x : ↥(pullback A ι : Scheme.{u})) :
+    (hγ : ∀ y : Y', γ' y = γ (ι y)) (x : ↥(Limits.pullback A ι : Scheme.{u})) :
     capCoeff (pullback.snd A ι) (baseChangeFamily A ι r δ) γ' x =
       capCoeff A δ γ (pullback.fst A ι x) := by
   have hpt : ι (pullback.snd A ι x) = A (pullback.fst A ι x) := by
@@ -101,7 +101,7 @@ theorem capCoeff_baseChangeFamily_comp' {X S T T' : Scheme.{u}} (f : X ⟶ S)
       fiberCycleRestrict (pullback.snd f (g' ≫ g)) (pullback.snd (pullback.snd f g) g')
         (pullbackLeftPullbackSndIso f g g').hom
         (pullbackLeftPullbackSndIso_hom_snd f g g') t r (baseChangeFamily f (g' ≫ g) r α t))
-    (β : AlgebraicCycle T' ℤ) (y : ↥(pullback f (g' ≫ g) : Scheme.{u})) :
+    (β : AlgebraicCycle T' ℤ) (y : ↥(Limits.pullback f (g' ≫ g) : Scheme.{u})) :
     capCoeff (pullback.snd f (g' ≫ g)) (baseChangeFamily f (g' ≫ g) r α) β y =
       capCoeff (pullback.snd (pullback.snd f g) g')
         (baseChangeFamily (pullback.snd f g) g' r (baseChangeFamily f g r α)) β
@@ -128,14 +128,14 @@ theorem fiberι_comp_pullbackFst_eq :
           pullback.fst (g.fiberToSpecResidueField (h t))
             (residueFieldBaseChangeSituation h t).g) ≫ g.fiberι (h t) := by
   rw [fibreBaseChangeIso_hom_fst,
-    restrictedFiberMap_fiberι g (pullback.snd g h) (pullback.fst g h) h pullback.condition t]
+    AlgebraicGeometry.restrictedFiberMap_fiberι g (pullback.snd g h) (pullback.fst g h) h pullback.condition t]
 
 /-- The composite comparison from the fibre over `t` of `X' = X ×_Y Y' ⟶ S'` to the base change
 along `κ(t)/κ(h t)` of `X ×_Y Y_{h t}`: the canonical comparisons of the iterated fibre products
 presenting both as `X ×_Y Y'_t`. -/
 def compBaseChangeChain :
     (pullback.snd f (pullback.fst g h) ≫ pullback.snd g h).fiber t ⟶
-      (pullback (pullback.snd f (g.fiberι (h t)))
+      (Limits.pullback (pullback.snd f (g.fiberι (h t)))
         (pullback.fst (g.fiberToSpecResidueField (h t))
           (residueFieldBaseChangeSituation h t).g) : Scheme.{u}) :=
   (compFiberIso (pullback.snd f (pullback.fst g h)) (pullback.snd g h) t).inv ≫
@@ -227,9 +227,9 @@ theorem compFiberIso_hom_fiberToSpecResidueField (s : S) :
 /-- The comparison, over `Spec κ(t)`, of the base change along `κ(t)/κ(h t)` of `X ×_Y Y_{h t}`
 with the base change along `κ(t)/κ(h t)` of the fibre `X_{h t}`. -/
 def compBaseChangeFibre :
-    (pullback (pullback.snd f (g.fiberι (h t)) ≫ g.fiberToSpecResidueField (h t))
+    (Limits.pullback (pullback.snd f (g.fiberι (h t)) ≫ g.fiberToSpecResidueField (h t))
         (residueFieldBaseChangeSituation h t).g : Scheme.{u}) ⟶
-      (pullback ((f ≫ g).fiberToSpecResidueField (h t))
+      (Limits.pullback ((f ≫ g).fiberToSpecResidueField (h t))
         (residueFieldBaseChangeSituation h t).g : Scheme.{u}) :=
   pullback.map _ _ _ _ (compFiberIso f g (h t)).hom (𝟙 _) (𝟙 _)
     (by rw [Category.comp_id, compFiberIso_hom_fiberToSpecResidueField]) (by simp)
@@ -293,7 +293,7 @@ theorem compBaseChangeChain_comp_compBaseChangeFibre :
     rw [compBaseChangeFibre_comp_fst_assoc, compFiberIso_hom_fiberι,
       pullbackRightPullbackFstIso_hom_fst_assoc, compBaseChangeChain_comp_fst,
       fibreBaseChangeIso_hom_fst_assoc,
-      restrictedFiberMap_fiberι (f ≫ g) (pullback.snd (f ≫ g) h) (pullback.fst (f ≫ g) h) h
+      AlgebraicGeometry.restrictedFiberMap_fiberι (f ≫ g) (pullback.snd (f ≫ g) h) (pullback.fst (f ≫ g) h) h
         pullback.condition t,
       fiberRestrict_fiberι_assoc, pullbackRightPullbackFstIso_hom_fst]
   have d2 : compBaseChangeChain f g h t ≫
@@ -316,7 +316,7 @@ theorem compBaseChangeChain_comp_compBaseChangeFibre :
         (g := (residueFieldBaseChangeSituation h t).g),
       pullbackRightPullbackFstIso_hom_snd_assoc, compBaseChangeChain_comp_snd_assoc,
       fibreBaseChangeIso_hom_fst_assoc,
-      restrictedFiberMap_comp_fiberToSpecResidueField (f ≫ g) (pullback.snd (f ≫ g) h)
+      AlgebraicGeometry.restrictedFiberMap_comp_fiberToSpecResidueField (f ≫ g) (pullback.snd (f ≫ g) h)
         (pullback.fst (f ≫ g) h) h pullback.condition t,
       fiberRestrict_fiberToSpecResidueField_assoc, residueFieldBaseChangeSituation_g]
   have d3 : compBaseChangeChain f g h t ≫
@@ -369,7 +369,7 @@ theorem compFamily_baseChangeFamily (r e : ℕ) (α : FamilyOfCycles f r)
       (baseChangeFamily g h e β t : AlgebraicCycle ((pullback.snd g h).fiber t) ℤ) y =
         (baseChangeCyclePullback (residueFieldBaseChangeSituation h t)
             (g.fiberToSpecResidueField (h t)) (e : ℤ) (β (h t)) :
-          AlgebraicCycle (pullback (g.fiberToSpecResidueField (h t))
+          AlgebraicCycle (Limits.pullback (g.fiberToSpecResidueField (h t))
             (residueFieldBaseChangeSituation h t).g : Scheme.{u}) ℤ)
           ((fibreBaseChangeIso g h t).hom y) := by
     intro y
@@ -389,7 +389,7 @@ theorem compFamily_baseChangeFamily (r e : ℕ) (α : FamilyOfCycles f r)
           (baseChangeFamily f (g.fiberι (h t)) r α))
         (baseChangeCyclePullback (residueFieldBaseChangeSituation h t)
             (g.fiberToSpecResidueField (h t)) (e : ℤ) (β (h t)) :
-          AlgebraicCycle (pullback (g.fiberToSpecResidueField (h t))
+          AlgebraicCycle (Limits.pullback (g.fiberToSpecResidueField (h t))
             (residueFieldBaseChangeSituation h t).g : Scheme.{u}) ℤ)
         (compBaseChangeChain f g h t z) := by
     intro z
@@ -399,7 +399,7 @@ theorem compFamily_baseChangeFamily (r e : ℕ) (α : FamilyOfCycles f r)
       capCoeff_baseChangeFamily_comp f (pullback.fst g h) ((pullback.snd g h).fiberι t) r α
         (baseChangeFamily_baseChangeFamily_of_residueIso f (pullback.fst g h)
           ((pullback.snd g h).fiberι t)
-          (fun w ↦ isIso_residueFieldMap_of_isPreimmersion ((pullback.snd g h).fiberι t) w) r α),
+          (fun w ↦ AlgebraicGeometry.isIso_residueFieldMap_of_isPreimmersion ((pullback.snd g h).fiberι t) w) r α),
       capCoeff_baseChangeFamily_congr f _ _ (fiberι_comp_pullbackFst_eq g h t) r α,
       capCoeff_baseChangeFamily_comp' f (g.fiberι (h t))
         ((fibreBaseChangeIso g h t).hom ≫
@@ -409,7 +409,7 @@ theorem compFamily_baseChangeFamily (r e : ℕ) (α : FamilyOfCycles f r)
           ((fibreBaseChangeIso g h t).hom ≫
             pullback.fst (g.fiberToSpecResidueField (h t))
               (residueFieldBaseChangeSituation h t).g)
-          (fun w ↦ isIso_residueFieldMap_of_isPreimmersion (g.fiberι (h t)) w) r α),
+          (fun w ↦ AlgebraicGeometry.isIso_residueFieldMap_of_isPreimmersion (g.fiberι (h t)) w) r α),
       capCoeff_baseChangeFamily_comp' (pullback.snd f (g.fiberι (h t)))
         (pullback.fst (g.fiberToSpecResidueField (h t))
           (residueFieldBaseChangeSituation h t).g) (fibreBaseChangeIso g h t).hom r
@@ -428,7 +428,7 @@ theorem compFamily_baseChangeFamily (r e : ℕ) (α : FamilyOfCycles f r)
             (residueFieldBaseChangeSituation h t).g) r
           (baseChangeFamily f (g.fiberι (h t)) r α)) _ _ hγ]
     congr 1
-  have hfst : ∀ z : ↥(pullback
+  have hfst : ∀ z : ↥(Limits.pullback
       (pullback.snd f (g.fiberι (h t)) ≫ g.fiberToSpecResidueField (h t))
       (residueFieldBaseChangeSituation h t).g : Scheme.{u}),
       pullback.fst (pullback.snd f (g.fiberι (h t)) ≫ g.fiberToSpecResidueField (h t))

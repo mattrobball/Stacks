@@ -38,15 +38,17 @@ subfunctor, the form of the completion hypothesis of
 * [Stacks Project, Tag 0APV](https://stacks.math.columbia.edu/tag/0APV)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.FormalSpace
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- The inclusion `Z_{/T} ⟶ Z` of the completion of an fppf sheaf of `Type u` along a set of
 its points into the universe lift of `Z`, before sheafifying that universe lift. -/
@@ -125,3 +127,4 @@ theorem exists_factorization_completionSubfunctor_of_completionSheaf
 end AlgebraicGeometry.FormalSpace
 
 end
+end Stacks

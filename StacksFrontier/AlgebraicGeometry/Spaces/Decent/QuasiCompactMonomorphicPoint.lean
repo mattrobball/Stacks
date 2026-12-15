@@ -45,15 +45,17 @@ is too long to spell with it.
 * [Stacks Project, Tag 0ABU](https://stacks.math.columbia.edu/tag/0ABU)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     (X : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u)
 
 local instance (priority := high) : HasPullbacks ((BigFppfOver B S hS)ᵒᵖ ⥤ Type u) :=
@@ -100,7 +102,7 @@ private theorem isFinite_toScheme_map_of_isPullback_fieldMorphism
     (p : FieldValuedPoint B S hS X) (hmono : Mono (fieldMorphism B S hS X p))
     {V W : BigFppfOver B S hS} (ψ : yoneda.obj V ⟶ X)
     (hψ : (MorphismProperty.presheaf (MorphismProperty.inverseImage
-      (@AlgebraicGeometry.Etale.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS))) ψ)
     (hfib : (pointsMap B S hS (yoneda.obj V) ψ ⁻¹' {p.class B S hS X}).Finite)
     (a : W ⟶ V) (g : W ⟶ p.siteObject)
@@ -108,15 +110,15 @@ private theorem isFinite_toScheme_map_of_isPullback_fieldMorphism
     _root_.AlgebraicGeometry.IsFinite ((BigFppfOver.toScheme B S hS).map g) := by
   have _ : Finite ((BigFppfOver.toScheme B S hS).obj W) :=
     finite_toScheme_of_isPullback_fieldMorphism B S hS X p hmono ψ hfib a g sq
-  have hetale : Etale ((BigFppfOver.toScheme B S hS).map g) :=
+  have hetale : AlgebraicGeometry.Etale ((BigFppfOver.toScheme B S hS).map g) :=
     hψ.property (fieldMorphism B S hS X p) (yoneda.map a) g sq
-  have _ : QuasiCompact ((BigFppfOver.toScheme B S hS).map g) := by
-    rw [quasiCompact_iff_forall_isAffineOpen]
+  have _ : AlgebraicGeometry.QuasiCompact ((BigFppfOver.toScheme B S hS).map g) := by
+    rw [AlgebraicGeometry.quasiCompact_iff_forall_isAffineOpen]
     exact fun _ _ ↦ (Set.toFinite _).isCompact
   obtain ⟨hft, hur⟩ :=
     (etale_iff_unramified_over_field p.carrier
       ((BigFppfOver.toScheme B S hS).map g)).mp hetale
-  have _ : IsAffine ((BigFppfOver.toScheme B S hS).obj W) :=
+  have _ : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj W) :=
     isAffine_of_unramified_quasiCompact p.carrier ((BigFppfOver.toScheme B S hS).map g)
   exact isFinite_of_isAffine_of_etale_over_field p.carrier
     ((BigFppfOver.toScheme B S hS).map g)
@@ -127,9 +129,9 @@ point it presents. -/
 private theorem isQuasiCompact_fieldMorphism_of_finite_chart_fibres
     (hX : IsAlgebraicSpace B S hS X) (p : FieldValuedPoint B S hS X)
     (hmono : Mono (fieldMorphism B S hS X p))
-    (hfib : ∀ V : BigFppfOver B S hS, IsAffine ((BigFppfOver.toScheme B S hS).obj V) →
+    (hfib : ∀ V : BigFppfOver B S hS, AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj V) →
       ∀ ψ : yoneda.obj V ⟶ X, (MorphismProperty.presheaf (MorphismProperty.inverseImage
-          (@AlgebraicGeometry.Etale.{u} : MorphismProperty Scheme.{u})
+          (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
           (BigFppfOver.toScheme B S hS))) ψ →
         (pointsMap B S hS (yoneda.obj V) ψ ⁻¹' {p.class B S hS X}).Finite) :
     IsQuasiCompact B S hS (fieldMorphism B S hS X p) :=
@@ -149,7 +151,7 @@ theorem hasQuasiCompactMonomorphicFieldRepresentative_of_hasFiniteChartAndRelati
   have hrel : HasFiniteRelationFiberAt B S hS X x := by
     refine ⟨U, φ, a, a, (isEtale_iff_presheaf_of_yoneda B S hS φ).2 hφ, hax, hax, ?_⟩
     refine hfinR.subset fun r hr ↦ ?_
-    change pointsMap B S hS (pullback φ φ) (pullback.fst φ φ ≫ φ) r = x
+    change pointsMap B S hS (Limits.pullback φ φ) (pullback.fst φ φ ≫ φ) r = x
     rw [pointsMap_comp_apply, hr.1, hax]
   obtain ⟨p, hpx, hmono⟩ :=
     hasMonomorphicFieldRepresentative_of_hasEtaleQuasiCompactFieldRepresentative B S hS hX x
@@ -175,25 +177,25 @@ theorem hasFiniteChartAndRelationFibersAt_of_hasQuasiCompactMonomorphicFieldRepr
     hasFiniteRelationFiberAtEveryEtaleChart_of_hasMonomorphicFieldRepresentative B S hS X hX x
       ⟨p, hpx, hmono⟩
   intro U hU φ hφ
-  have _ : IsAffine ((BigFppfOver.toScheme B S hS).obj U) := hU
+  have _ : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj U) := hU
   have hfinU : (pointsMap B S hS (yoneda.obj U) φ ⁻¹' {x}).Finite := by
     rw [← hpx]
     exact finite_fibre_pointsMap_of_isQuasiCompact_fieldMorphism B S hS p hqc inferInstance φ hφ
   refine ⟨hfinU, ?_⟩
   have hetale : IsEtale B S hS φ := (isEtale_iff_presheaf_of_yoneda B S hS φ).2 hφ
-  have hcover : pointsMap B S hS (pullback φ φ) (pullback.fst φ φ ≫ φ) ⁻¹' {x} ⊆
+  have hcover : pointsMap B S hS (Limits.pullback φ φ) (pullback.fst φ φ ≫ φ) ⁻¹' {x} ⊆
       ⋃ c ∈ pointsMap B S hS (yoneda.obj U) φ ⁻¹' {x},
         ⋃ d ∈ pointsMap B S hS (yoneda.obj U) φ ⁻¹' {x},
-          {r : points B S hS (pullback φ φ) |
-            pointsMap B S hS (pullback φ φ) (pullback.fst φ φ) r = c ∧
-            pointsMap B S hS (pullback φ φ) (pullback.snd φ φ) r = d} := by
+          {r : points B S hS (Limits.pullback φ φ) |
+            pointsMap B S hS (Limits.pullback φ φ) (pullback.fst φ φ) r = c ∧
+            pointsMap B S hS (Limits.pullback φ φ) (pullback.snd φ φ) r = d} := by
     intro r hr
     have hc : pointsMap B S hS (yoneda.obj U) φ
-        (pointsMap B S hS (pullback φ φ) (pullback.fst φ φ) r) = x := by
+        (pointsMap B S hS (Limits.pullback φ φ) (pullback.fst φ φ) r) = x := by
       rw [← pointsMap_comp_apply]
       exact hr
     have hd : pointsMap B S hS (yoneda.obj U) φ
-        (pointsMap B S hS (pullback φ φ) (pullback.snd φ φ) r) = x := by
+        (pointsMap B S hS (Limits.pullback φ φ) (pullback.snd φ φ) r) = x := by
       rw [← pointsMap_comp_apply, ← pullback.condition]
       exact hr
     exact Set.mem_biUnion hc (Set.mem_biUnion hd ⟨rfl, rfl⟩)
@@ -227,3 +229,4 @@ theorem isDecentSpace_iff_hasFiniteChartAndRelationFibersAtEveryPoint
 end AlgebraicGeometry.Space
 
 end
+end Stacks

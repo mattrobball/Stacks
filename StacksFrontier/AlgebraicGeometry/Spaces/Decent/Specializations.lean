@@ -85,17 +85,19 @@ content of Stacks 03JV, which is not proved in this repository.
 * [Stacks Project, Tag 0B7W](https://stacks.math.columbia.edu/tag/0B7W)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] pointTopology
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-! ### The relation of an étale chart, as an object of the site -/
 
@@ -108,11 +110,11 @@ pair of images of a point of `h_R`. -/
 theorem exists_relationChart_of_diagonalRepresentable {X : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
     (hX : IsAlgebraicSpace B S hS X) (U : BigFppfOver B S hS) (φ : yoneda.obj U ⟶ X)
     (hφ : (MorphismProperty.inverseImage
-      (@AlgebraicGeometry.Etale.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf φ) :
     ∃ (R : BigFppfOver B S hS) (t s : R ⟶ U),
-      Etale ((BigFppfOver.toScheme B S hS).map t) ∧
-      Etale ((BigFppfOver.toScheme B S hS).map s) ∧
+      AlgebraicGeometry.Etale ((BigFppfOver.toScheme B S hS).map t) ∧
+      AlgebraicGeometry.Etale ((BigFppfOver.toScheme B S hS).map s) ∧
       yoneda.map t ≫ φ = yoneda.map s ≫ φ ∧
       ∀ a b : points B S hS (yoneda.obj U),
         pointsMap B S hS (yoneda.obj U) φ a = pointsMap B S hS (yoneda.obj U) φ b →
@@ -136,7 +138,7 @@ of the other, are equal.
 This is the point-space form of the discreteness of the fibres of an étale morphism of
 schemes, Stacks 03II. -/
 theorem eq_of_specializes_of_pointsMap_yonedaMap_eq {V U : BigFppfOver B S hS} (j : V ⟶ U)
-    (hj : Etale ((BigFppfOver.toScheme B S hS).map j))
+    (hj : AlgebraicGeometry.Etale ((BigFppfOver.toScheme B S hS).map j))
     (a b : points B S hS (yoneda.obj V))
     (hab : pointsMap B S hS (yoneda.obj V) (yoneda.map j) a =
       pointsMap B S hS (yoneda.obj V) (yoneda.map j) b)
@@ -147,7 +149,7 @@ theorem eq_of_specializes_of_pointsMap_yonedaMap_eq {V U : BigFppfOver B S hS} (
     rw [hf, he, schemePointsHomeomorph_apply, schemePointsHomeomorph_apply,
       ← pointsToScheme_pointsMap, ← pointsToScheme_pointsMap, hab]
   have hs' : e b ⤳ e a := hs.map e.continuous
-  have hEtale : Etale f := hj
+  have hEtale : AlgebraicGeometry.Etale f := hj
   have hdisc : DiscreteTopology (f.fiber (f (e a))) := discreteTopology_fiber f (f (e a))
   have hsub : (⟨e b, hab'.symm⟩ :
       (f ⁻¹' ({f (e a)} : Set ((BigFppfOver.toScheme B S hS).obj U)))) ⤳ ⟨e a, rfl⟩ :=
@@ -167,7 +169,7 @@ This is the point-space form of the fact that generalizations lift along a flat 
 schemes, transported along the identification of the points of a represented presheaf with
 the points of the representing scheme. -/
 theorem exists_specializes_pointsMap_yonedaMap_eq {R U : BigFppfOver B S hS} (t : R ⟶ U)
-    (ht : Flat ((BigFppfOver.toScheme B S hS).map t))
+    (ht : AlgebraicGeometry.Flat ((BigFppfOver.toScheme B S hS).map t))
     (r : points B S hS (yoneda.obj R)) {w w' : points B S hS (yoneda.obj U)}
     (hrt : pointsMap B S hS (yoneda.obj R) (yoneda.map t) r = w) (hs : w' ⤳ w) :
     ∃ r' : points B S hS (yoneda.obj R), r' ⤳ r ∧
@@ -179,9 +181,9 @@ theorem exists_specializes_pointsMap_yonedaMap_eq {R U : BigFppfOver B S hS} (t 
       eU (pointsMap B S hS (yoneda.obj R) (yoneda.map t) z) = g (eR z) :=
     fun z ↦ pointsToScheme_pointsMap B S hS t z
   have hbase : g (eR r) = eU w := by rw [← hnat r, hrt]
-  have hFlat : Flat g := ht
+  have hFlat : AlgebraicGeometry.Flat g := ht
   have hspec : eU w' ⤳ g (eR r) := by rw [hbase]; exact hs.map eU.continuous
-  obtain ⟨d, hdr, hdt⟩ := Flat.generalizingMap g hspec
+  obtain ⟨d, hdr, hdt⟩ := AlgebraicGeometry.Flat.generalizingMap g hspec
   refine ⟨eR.symm d, ?_, ?_⟩
   · have := hdr.map eR.symm.continuous
     rwa [Homeomorph.symm_apply_apply] at this
@@ -192,17 +194,17 @@ theorem exists_specializes_pointsMap_yonedaMap_eq {R U : BigFppfOver B S hS} (t 
 private theorem presheaf_etale_comp {F G H : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
     (f : F ⟶ G) (g : G ⟶ H)
     (hf : (MorphismProperty.inverseImage
-      (@AlgebraicGeometry.Etale.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf f)
     (hg : (MorphismProperty.inverseImage
-      (@AlgebraicGeometry.Etale.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf g) :
     (MorphismProperty.inverseImage
-      (@AlgebraicGeometry.Etale.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf (f ≫ g) := by
   have hQEc := inverseImage_isStableUnderComposition B S hS etale_isStableUnderComposition.{u}
   have hQEpc : (MorphismProperty.inverseImage
-      (@AlgebraicGeometry.Etale.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf.IsStableUnderComposition :=
     MorphismProperty.relative_isStableUnderComposition _
   exact MorphismProperty.comp_mem _ f g hf hg
@@ -211,16 +213,16 @@ private theorem presheaf_etale_comp {F G H : (BigFppfOver B S hS)ᵒᵖ ⥤ Type
 with an étale chart `j : V ⟶ U` by an affine scheme, whose image on points contains the
 points lying in `W`. -/
 private theorem exists_etaleChart_of_isAffineOpen (U : BigFppfOver B S hS)
-    (W : ((BigFppfOver.toScheme B S hS).obj U).Opens) (hW : IsAffineOpen W) :
+    (W : ((BigFppfOver.toScheme B S hS).obj U).Opens) (hW : AlgebraicGeometry.IsAffineOpen W) :
     ∃ (V : BigFppfOver B S hS) (j : V ⟶ U),
-      IsAffine ((BigFppfOver.toScheme B S hS).obj V) ∧
+      AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj V) ∧
       (MorphismProperty.inverseImage
-        (@AlgebraicGeometry.Etale.{u} : MorphismProperty Scheme.{u})
+        (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
         (BigFppfOver.toScheme B S hS)).presheaf (yoneda.map j) ∧
       ∀ z : points B S hS (yoneda.obj U), schemePointsHomeomorph B S hS U z ∈ W →
         ∃ v : points B S hS (yoneda.obj V),
           pointsMap B S hS (yoneda.obj V) (yoneda.map j) v = z := by
-  have hWsize : B.Contains (↑W : Scheme.{u}) :=
+  have hWsize : B.Contains (↑W : AlgebraicGeometry.Scheme.{u}) :=
     (Scheme.size_coe_opens_le ((BigFppfOver.toScheme B S hS).obj U) W).trans_lt U.left.property
   let hWι : B.inclusion.obj (B.obj hWsize) ⟶ B.inclusion.obj U.left := W.ι
   let ι : (B.obj hWsize : B.Schemes) ⟶ U.left := B.inclusion.preimage hWι
@@ -256,14 +258,14 @@ scheme chart of `X` both lie above `x` and `u` is a specialization of `u'`, then
 @[stacks 03IM]
 theorem eq_of_specializes_of_pointsMap_eq {X : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
     (hX : IsAlgebraicSpace B S hS X) (x : points B S hS X)
-    (hfinite : ∀ V : BigFppfOver B S hS, IsAffine ((BigFppfOver.toScheme B S hS).obj V) →
+    (hfinite : ∀ V : BigFppfOver B S hS, AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj V) →
       ∀ ψ : yoneda.obj V ⟶ X, (MorphismProperty.inverseImage
-        (@AlgebraicGeometry.Etale.{u} : MorphismProperty Scheme.{u})
+        (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
         (BigFppfOver.toScheme B S hS)).presheaf ψ →
       (pointsMap B S hS (yoneda.obj V) ψ ⁻¹' {x}).Finite)
     (U : BigFppfOver B S hS) (φ : yoneda.obj U ⟶ X)
     (hφ : (MorphismProperty.inverseImage
-      (@AlgebraicGeometry.Etale.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf φ)
     (u u' : points B S hS (yoneda.obj U))
     (hu : pointsMap B S hS (yoneda.obj U) φ u = x)
@@ -274,7 +276,7 @@ theorem eq_of_specializes_of_pointsMap_eq {X : (BigFppfOver B S hS)ᵒᵖ ⥤ Ty
   -- The relation of the chart, and a point of it above the pair `(u, u')`.
   obtain ⟨R, t, s, ht, hsEt, hrel, hpair⟩ :=
     exists_relationChart_of_diagonalRepresentable B S hS hX U φ hφ
-  have htFlat : Flat ((BigFppfOver.toScheme B S hS).map t) := by have := ht; infer_instance
+  have htFlat : AlgebraicGeometry.Flat ((BigFppfOver.toScheme B S hS).map t) := by have := ht; infer_instance
   obtain ⟨r₀, hr₀t, hr₀s⟩ := hpair u u' (hu.trans hu'.symm)
   -- The tower of the source's proof. The invariant kept along it is that the two projections
   -- of a point of the relation are a specialization of one another; lifting that
@@ -377,7 +379,7 @@ theorem eq_of_specializes_of_pointsMap_eq {X : (BigFppfOver B S hS)ᵒᵖ ⥤ Ty
   -- Restrict the tower to an affine open neighbourhood of `u` in the chart. The fibre of that
   -- affine chart above `x` is finite, contradicting injectivity of the tower.
   obtain ⟨W, hWaff, hWmem, -⟩ :=
-    exists_isAffineOpen_mem_and_subset (U := ⊤)
+    AlgebraicGeometry.exists_isAffineOpen_mem_and_subset (U := ⊤)
       (Set.mem_univ (schemePointsHomeomorph B S hS U (w 0)))
   have hWall : ∀ n, schemePointsHomeomorph B S hS U (w n) ∈ W := by
     intro n
@@ -410,7 +412,7 @@ theorem eq_of_specializes_of_pointsMap_eq_of_hasFiniteChartFibers
     (hdecent : HasFiniteChartFibersAtEveryPoint B S hS X)
     (U : BigFppfOver B S hS) (φ : yoneda.obj U ⟶ X)
     (hφ : (MorphismProperty.inverseImage
-      (@AlgebraicGeometry.Etale.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf φ)
     (u u' : points B S hS (yoneda.obj U))
     (huu' : pointsMap B S hS (yoneda.obj U) φ u = pointsMap B S hS (yoneda.obj U) φ u')
@@ -427,13 +429,13 @@ inclusion is an open immersion, hence étale. -/
 theorem exists_isAffine_etaleChart_pointsMap_eq (U : BigFppfOver B S hS)
     (u : points B S hS (yoneda.obj U)) :
     ∃ (V : BigFppfOver B S hS) (j : V ⟶ U) (v : points B S hS (yoneda.obj V)),
-      IsAffine ((BigFppfOver.toScheme B S hS).obj V) ∧
+      AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj V) ∧
       (MorphismProperty.inverseImage
-        (@AlgebraicGeometry.Etale.{u} : MorphismProperty Scheme.{u})
+        (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
         (BigFppfOver.toScheme B S hS)).presheaf (yoneda.map j) ∧
       pointsMap B S hS (yoneda.obj V) (yoneda.map j) v = u := by
   obtain ⟨W, hWaff, hWmem, -⟩ :=
-    exists_isAffineOpen_mem_and_subset (U := ⊤)
+    AlgebraicGeometry.exists_isAffineOpen_mem_and_subset (U := ⊤)
       (Set.mem_univ (schemePointsHomeomorph B S hS U u))
   obtain ⟨V, j, hVaff, hj, hpt⟩ := exists_etaleChart_of_isAffineOpen B S hS U W hWaff
   obtain ⟨v, hv⟩ := hpt u hWmem
@@ -449,7 +451,7 @@ private theorem exists_specializes_pointsMap_eq_aux
     {x x' : points B S hS X} (hs : x' ⤳ x)
     (U : BigFppfOver B S hS) (φ : yoneda.obj U ⟶ X)
     (hφ : (MorphismProperty.inverseImage
-      (@AlgebraicGeometry.Etale.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf φ)
     (hfinite : (pointsMap B S hS (yoneda.obj U) φ ⁻¹' {x'}).Finite)
     (u : points B S hS (yoneda.obj U)) (hu : pointsMap B S hS (yoneda.obj U) φ u = x) :
@@ -458,7 +460,7 @@ private theorem exists_specializes_pointsMap_eq_aux
   classical
   obtain ⟨R, t, s, ht, hsEt, hrel, hpair⟩ :=
     exists_relationChart_of_diagonalRepresentable B S hS hX U φ hφ
-  have htFlat : Flat ((BigFppfOver.toScheme B S hS).map t) := by have := ht; infer_instance
+  have htFlat : AlgebraicGeometry.Flat ((BigFppfOver.toScheme B S hS).map t) := by have := ht; infer_instance
   set π := pointsMap B S hS (yoneda.obj U) φ with hπ
   have hπrel : ∀ r : points B S hS (yoneda.obj R),
       π (pointsMap B S hS (yoneda.obj R) (yoneda.map t) r) =
@@ -519,14 +521,14 @@ above `x` there is a point `u'` of the chart above `x'` with `u' ⤳ u`. -/
 theorem exists_specializes_pointsMap_eq_of_isEtale
     {X : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (hX : IsAlgebraicSpace B S hS X)
     {x x' : points B S hS X} (hs : x' ⤳ x)
-    (hfinite : ∀ V : BigFppfOver B S hS, IsAffine ((BigFppfOver.toScheme B S hS).obj V) →
+    (hfinite : ∀ V : BigFppfOver B S hS, AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj V) →
       ∀ ψ : yoneda.obj V ⟶ X, (MorphismProperty.inverseImage
-        (@AlgebraicGeometry.Etale.{u} : MorphismProperty Scheme.{u})
+        (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
         (BigFppfOver.toScheme B S hS)).presheaf ψ →
       (pointsMap B S hS (yoneda.obj V) ψ ⁻¹' {x'}).Finite)
     (U : BigFppfOver B S hS) (φ : yoneda.obj U ⟶ X)
     (hφ : (MorphismProperty.inverseImage
-      (@AlgebraicGeometry.Etale.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf φ)
     (u : points B S hS (yoneda.obj U)) (hu : pointsMap B S hS (yoneda.obj U) φ u = x) :
     ∃ u' : points B S hS (yoneda.obj U), u' ⤳ u ∧
@@ -556,9 +558,9 @@ theorem exists_specializes_pointsMap_eq_of_isFlat
     (hY : IsAlgebraicSpace B S hS Y) (hX : IsAlgebraicSpace B S hS X)
     (f : Y ⟶ X) (hf : IsFlat B S hS f)
     {x x' : points B S hS X} (hs : x' ⤳ x)
-    (hfinite : ∀ V : BigFppfOver B S hS, IsAffine ((BigFppfOver.toScheme B S hS).obj V) →
+    (hfinite : ∀ V : BigFppfOver B S hS, AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj V) →
       ∀ ψ : yoneda.obj V ⟶ X, (MorphismProperty.inverseImage
-        (@AlgebraicGeometry.Etale.{u} : MorphismProperty Scheme.{u})
+        (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
         (BigFppfOver.toScheme B S hS)).presheaf ψ →
       (pointsMap B S hS (yoneda.obj V) ψ ⁻¹' {x'}).Finite)
     (y : points B S hS Y) (hy : pointsMap B S hS Y f y = x) :
@@ -581,10 +583,10 @@ theorem exists_specializes_pointsMap_eq_of_isFlat
   set iD : D ⟶ U := hrepU.fst' b with hiD
   set jD : D ⟶ V := hrepU.snd b with hjD
   have hsq : IsPullback (yoneda.map iD) (yoneda.map jD) aU b := hrepU.isPullback' b
-  have hjDet : Etale ((BigFppfOver.toScheme B S hS).map jD) := haUet.property_snd b
+  have hjDet : AlgebraicGeometry.Etale ((BigFppfOver.toScheme B S hS).map jD) := haUet.property_snd b
   set aW : yoneda.obj D ⟶ Y := yoneda.map jD ≫ aV with haW
   have hjDpre : (MorphismProperty.inverseImage
-      (@AlgebraicGeometry.Etale.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf (yoneda.map jD) :=
     (presheaf_yoneda_map_iff B S hS
       AlgebraicGeometry.Etale.etale_isStableUnderBaseChange jD).2 hjDet
@@ -592,7 +594,7 @@ theorem exists_specializes_pointsMap_eq_of_isFlat
   have hcomm : yoneda.map iD ≫ aU = aW ≫ f := by
     rw [hsq.w, haW, hb, Category.assoc]
   -- Flatness of `f` is tested on the étale charts `aW` of `Y` and `aU` of `X`.
-  have hiDflat : Flat ((BigFppfOver.toScheme B S hS).map iD) :=
+  have hiDflat : AlgebraicGeometry.Flat ((BigFppfOver.toScheme B S hS).map iD) :=
     hf D U aW aU iD haWet haUet hcomm
   -- A point of the fibre product above `u` and `v`.
   have hcompat : pointsMap B S hS (yoneda.obj U) aU u = pointsMap B S hS (yoneda.obj V) b v := by
@@ -611,3 +613,4 @@ theorem exists_specializes_pointsMap_eq_of_isFlat
 end AlgebraicGeometry.Space
 
 end
+end Stacks

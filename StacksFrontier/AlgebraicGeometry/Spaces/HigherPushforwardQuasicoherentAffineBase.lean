@@ -32,21 +32,23 @@ Stacks 0720 with the affine-base case discharged is
 * [Stacks Project, Tag 03F3](https://stacks.math.columbia.edu/tag/03F3)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.modulePushforward_additive
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsLocallyBijective
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 attribute [local instance 5000] CategoryTheory.IsGrothendieckAbelian.enoughInjectives
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **The higher direct images of a quasi-coherent module along a quasi-compact and
 quasi-separated morphism are quasi-coherent, granted the affine-base case.**  This is
@@ -56,10 +58,10 @@ the étale morphism `V ×_Y X ⟶ X` of each étale scheme chart `V` of `Y`. -/
 theorem isQuasicoherentOnSite_rightDerived_modulePushforward_of_affineTarget
     {X Y : AlgebraicSpaces B S hS} (f : X ⟶ Y) (hfqc : IsQuasiCompact B S hS f.hom)
     (hfqs : IsQuasiSeparated B S hS f.hom) (F : Modules.{u, u} B S hS X.obj X.property)
-    [F.IsQuasicoherentOnSite] (i : ℕ)
+    [(SheafOfModules.IsQuasicoherentOnSite F)] (i : ℕ)
     (haffine : AffineTargetHigherPushforwardQuasicoherent B S hS i) :
     have := hasInjectiveResolutions_modules B S hS X.obj X.property
-    (((modulePushforward B S hS f).rightDerived i).obj F).IsQuasicoherentOnSite :=
+    (SheafOfModules.IsQuasicoherentOnSite (((modulePushforward B S hS f).rightDerived i).obj F)) :=
   isQuasicoherentOnSite_rightDerived_modulePushforward B S hS f hfqc hfqs F i
     (fun V => preservesInjectiveObjects_etaleModulePullback B S hS
       (chartBaseChangeInclusion B S hS f V) (isEtale_chartBaseChangeInclusion B S hS f V))
@@ -68,3 +70,4 @@ theorem isQuasicoherentOnSite_rightDerived_modulePushforward_of_affineTarget
 end AlgebraicGeometry.Space
 
 end
+end Stacks

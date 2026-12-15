@@ -53,7 +53,7 @@ theorem toReflexiveHull_eq (X : Scheme.{u}) (F : X.Modules)
 /-- The category of coherent modules on a scheme. -/
 abbrev CoherentModules (X : Scheme.{u}) :=
   ObjectProperty.FullSubcategory
-    (C := SheafOfModules.{u} (structureSheaf X.sheaf)) (fun M => M.IsCoherent)
+    (C := SheafOfModules.{u} (structureSheaf X.sheaf)) (fun M => (Root.SheafOfModules.IsCoherent M))
 
 /-- Reflexivity, as a property of objects of the category of coherent modules. -/
 abbrev reflexiveProperty (X : Scheme.{u}) : ObjectProperty (CoherentModules X) :=
@@ -68,7 +68,7 @@ noncomputable abbrev inclusion (X : Scheme.{u}) :
   ObjectProperty.ι _
 
 variable (X : Scheme.{u})
-  (hcoh : ∀ F : X.Modules, F.IsCoherent → (reflexiveHull F).IsCoherent)
+  (hcoh : ∀ F : X.Modules, (Root.SheafOfModules.IsCoherent F) → (Root.SheafOfModules.IsCoherent (reflexiveHull F)))
 
 /-- The double-dual functor on coherent modules. -/
 noncomputable def hullFunctor : CoherentModules X ⥤ CoherentModules X :=
@@ -98,7 +98,7 @@ theorem isIso_hullUnit_app (F : CoherentModules X) (h : IsReflexive F.obj) :
 component of `hullUnit` at `F` gives the component of `hullUnit` at `hullFunctor X hcoh F`, that
 is, `(j_F)^{∨∨} = j_{F^{∨∨}}`. -/
 theorem hullFunctor_map_hullUnit_app
-    (href : ∀ F : X.Modules, F.IsCoherent → IsReflexive (reflexiveHull F))
+    (href : ∀ F : X.Modules, (Root.SheafOfModules.IsCoherent F) → IsReflexive (reflexiveHull F))
     (F : CoherentModules X) :
     (hullFunctor X hcoh).map ((hullUnit X hcoh).app F) =
       (hullUnit X hcoh).app ((hullFunctor X hcoh).obj F) := by
@@ -108,7 +108,7 @@ theorem hullFunctor_map_hullUnit_app
 
 /-- The reflexive hull is a left adjoint of the inclusion of coherent reflexive modules. -/
 noncomputable def hullAdjunction
-    (href : ∀ F : X.Modules, F.IsCoherent → IsReflexive (reflexiveHull F)) :
+    (href : ∀ F : X.Modules, (Root.SheafOfModules.IsCoherent F) → IsReflexive (reflexiveHull F)) :
     (reflexiveProperty X).lift (hullFunctor X hcoh)
         (fun F => href F.obj F.property) ⊣ inclusion X :=
   Stacks.CategoryTheory.reflectionAdjunction (reflexiveProperty X) (hullFunctor X hcoh)
@@ -120,7 +120,7 @@ noncomputable def hullAdjunction
 functor is left adjoint to the inclusion of coherent reflexive modules into coherent modules,
 with unit given by the canonical map `toReflexiveHull` to the double dual. -/
 noncomputable def reflexiveHullAdjunction
-    (href : ∀ F : X.Modules, F.IsCoherent → IsReflexive (reflexiveHull F)) :
+    (href : ∀ F : X.Modules, (Root.SheafOfModules.IsCoherent F) → IsReflexive (reflexiveHull F)) :
     { p : (Σ L : CoherentModules X ⥤ CoherentReflexiveModules X, L ⊣ inclusion X) //
       ∀ F : CoherentModules X,
         ∃ h : (p.1.obj F).obj.obj = reflexiveHull F.obj,
@@ -143,8 +143,8 @@ theorem isCoherent_and_isReflexive_reflexiveHull_of_adjunction
       ∀ F : CoherentModules X,
         ∃ h : (p.1.obj F).obj.obj = reflexiveHull F.obj,
           (p.2.unit.app F).hom ≫ eqToHom h = (toReflexiveHull F.obj).val })
-    (F : X.Modules) (hF : F.IsCoherent) :
-    (reflexiveHull F).IsCoherent ∧ IsReflexive (reflexiveHull F) := by
+    (F : X.Modules) (hF : (Root.SheafOfModules.IsCoherent F)) :
+    (Root.SheafOfModules.IsCoherent (reflexiveHull F)) ∧ IsReflexive (reflexiveHull F) := by
   obtain ⟨h, -⟩ := p.property ⟨F, hF⟩
   exact ⟨h ▸ (p.val.1.obj ⟨F, hF⟩).obj.property, h ▸ (p.val.1.obj ⟨F, hF⟩).property⟩
 

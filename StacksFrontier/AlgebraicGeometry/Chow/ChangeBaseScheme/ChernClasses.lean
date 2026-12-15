@@ -292,7 +292,7 @@ variable {X P : Scheme.{u}} (sX : X ⟶ B.base.S) [LocallyOfFiniteType sX]
 
 /-- The base change `P ×_S S' ⟶ X ×_S S'` of the projection of the bundle. -/
 abbrev bundleBaseChangeMorphism :
-    (pullback (π ≫ sX) B.g : Scheme.{u}) ⟶ (pullback sX B.g : Scheme.{u}) :=
+    (Limits.pullback (π ≫ sX) B.g : Scheme.{u}) ⟶ (Limits.pullback sX B.g : Scheme.{u}) :=
   baseChangeMorphism B sX π
 
 /-- The base change of the projection of the bundle is locally of finite type. -/
@@ -352,7 +352,7 @@ variable (M : P.Modules)
   [AlgebraicGeometry.SheafOfModules.IsInvertible P.sheaf.obj P.ringCatSheaf.property M]
 
 /-- The twist of the base-changed bundle: the pullback of `𝒪_P(1)` to `P ×_S S'`. -/
-abbrev bundleTwistBaseChange : (pullback (π ≫ sX) B.g : Scheme.{u}).Modules :=
+abbrev bundleTwistBaseChange : (Limits.pullback (π ≫ sX) B.g : Scheme.{u}).Modules :=
   (Scheme.Modules.pullback (pullback.fst (π ≫ sX) B.g)).obj M
 
 /-- **[Stacks, Tag 0FVK] and [Stacks, Tag 0FVM], assembled.** Base change carries the `i`-th

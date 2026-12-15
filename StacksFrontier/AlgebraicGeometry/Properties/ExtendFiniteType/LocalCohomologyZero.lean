@@ -74,7 +74,7 @@ open Stacks.LocalCohomology (sectionsWithSupportIn mem_sectionsWithSupportIn_iff
 
 /-- Sections with support in the zero locus of a finitely generated ideal `I` are the
 `I`-power-torsion submodule. -/
-theorem sectionsWithSupportIn_zeroLocus (A : Type u) [CommRing A] {I : Ideal A} (hI : I.FG)
+theorem _root_.Stacks.Module.sectionsWithSupportIn_zeroLocus (A : Type u) [CommRing A] {I : Ideal A} (hI : I.FG)
     (M : Type v) [AddCommGroup M] [Module A M] :
     sectionsWithSupportIn A (PrimeSpectrum.zeroLocus (I : Set A)) M = I.primaryComponent M := by
   ext m

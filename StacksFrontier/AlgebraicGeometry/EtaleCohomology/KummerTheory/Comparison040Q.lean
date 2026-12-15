@@ -55,17 +55,19 @@ the universe of the `Ext`-groups is a parameter of `HasExt` and is not determine
 * [Stacks Project, Tag 040Q](https://stacks.math.columbia.edu/tag/040Q)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 open Stacks.Cohomology.Torsors.Generators (LocalRoots)
 open Stacks.SheafOfModules.Picard (PicardGroup)
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S) (τ : SiteKind) (n : ℕ)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S) (τ : SiteKind) (n : ℕ)
 
 attribute [local instance] baseSchemeFunctions_hasWeakSheafify
   baseSchemeFunctions_wEqualsLocallyBijective
@@ -156,7 +158,7 @@ trivialization of its `n`-th tensor power — up to isomorphism. -/
 @[stacks 040Q "the etale statement: for n invertible on S, H^1_etale(S, mu_n) is the group of \
 pairs (L, alpha) up to isomorphism, as an isomorphism of abelian groups"]
 public noncomputable def pairClassesAddEquivH1Etale
-    (hn : IsUnit (n : Scheme.Γ.obj (op S))) :
+    (hn : IsUnit (n : AlgebraicGeometry.Scheme.Γ.obj (op S))) :
     PairClasses S n ≃+
       Sheaf.H (rootsOfUnitySheaf (BigFppfOver.baseOverTopology B S hS .etale)
         (BigFppfOver.toScheme B S hS) (unitsPresheaf_isSheaf_base B S hS .etale) n) 1 :=
@@ -192,3 +194,4 @@ public noncomputable def pairClassesAddEquivH1Syntomic (hn : 0 < n) :
 end AlgebraicGeometry
 
 end
+end Stacks

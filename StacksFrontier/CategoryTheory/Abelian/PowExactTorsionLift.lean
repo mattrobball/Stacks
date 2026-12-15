@@ -29,9 +29,11 @@ cokernel of multiplication by `p^a`: this is the isomorphism `X / p^a X ≅ X[p^
 
 @[expose] public noncomputable section
 
+namespace Stacks
 namespace CategoryTheory.Abelian
+open scoped _root_.CategoryTheory _root_.CategoryTheory.Abelian
 
-open CategoryTheory Limits Preadditive
+open CategoryTheory _root_.CategoryTheory Limits Preadditive
 
 variable {C : Type*} [Category* C] [Abelian C] {p m a : ℕ} {X' X : C} {e : X' ⟶ X}
 
@@ -95,3 +97,4 @@ theorem map_torsionLift {D : Type*} [Category* D] [Abelian D] (G : C ⥤ D) [G.A
 end IsTorsionKernel
 
 end CategoryTheory.Abelian
+end Stacks

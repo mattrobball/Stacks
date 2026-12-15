@@ -44,7 +44,7 @@ open CategoryTheory CategoryTheory.Limits
 
 /-- A morphism over a base becomes an isomorphism after base change along `g` exactly when a
 morphism over the same base, isomorphic to it as a triangle, does. -/
-theorem CategoryTheory.Limits.isIso_pullbackLift_iff_of_isoOverBase {C : Type*} [Category C]
+theorem _root_.Stacks.CategoryTheory.Limits.isIso_pullbackLift_iff_of_isoOverBase {C : Type*} [Category C]
     {X X' Y Y' Z Z' : C} (k : X ⟶ Y) (a : X ⟶ Z) (b : Y ⟶ Z) (hk : k ≫ b = a) (k' : X' ⟶ Y')
     (a' : X' ⟶ Z) (b' : Y' ⟶ Z) (hk' : k' ≫ b' = a') (eX : X' ≅ X) (eY : Y' ≅ Y)
     (ha : eX.hom ≫ a = a') (hb : eY.hom ≫ b = b') (he : k' ≫ eY.hom = eX.hom ≫ k) (g : Z' ⟶ Z)
@@ -73,26 +73,26 @@ namespace AlgebraicGeometry.Space
 
 universe u
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
-    {Z X Q : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} {z : Z ⟶ Q} {x : X ⟶ Q}
-    (hZ : IsAlgebraicSpace B S hS Z) (hX : IsAlgebraicSpace B S hS X)
-    (hQ : IsAlgebraicSpace B S hS Q)
+variable {B : Stacks.AlgebraicGeometry.BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+    {Z X Q : (Stacks.AlgebraicGeometry.BigFppfOver B S hS)ᵒᵖ ⥤ Type u} {z : Z ⟶ Q} {x : X ⟶ Q}
+    (hZ : Stacks.AlgebraicGeometry.IsAlgebraicSpace B S hS Z) (hX : Stacks.AlgebraicGeometry.IsAlgebraicSpace B S hS X)
+    (hQ : Stacks.AlgebraicGeometry.IsAlgebraicSpace B S hS Q)
 
-local notation "𝒯" => BigFppfOver.toScheme B S hS
+local notation "𝒯" => Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS
 
 /-- A scheme of the big fppf site with a morphism `g` to the scheme underlying `H`, read as a
 morphism of the site over `S`. -/
-abbrev isoLocusTestHom (H : BigFppfOver B S hS) {T' : Scheme.{u}} (hT' : B.Contains T')
-    (g : T' ⟶ (𝒯).obj H) : siteObject B S hS hT' (g ≫ H.hom.hom) ⟶ H :=
+abbrev _root_.Stacks.AlgebraicGeometry.Space.isoLocusTestHom (H : Stacks.AlgebraicGeometry.BigFppfOver B S hS) {T' : Scheme.{u}} (hT' : B.Contains T')
+    (g : T' ⟶ (𝒯).obj H) : Stacks.AlgebraicGeometry.siteObject B S hS hT' (g ≫ H.hom.hom) ⟶ H :=
   Over.homMk (ObjectProperty.homMk g) (ObjectProperty.hom_ext _ rfl)
 
 /-- A morphism `g` from a scheme of the site lands in the range of an open immersion `q` of the
 site exactly when the corresponding morphism of the site factors through `q`. -/
-theorem range_subset_opensRange_iff_exists_fac {V H : BigFppfOver B S hS} (q : V ⟶ H)
+theorem _root_.Stacks.AlgebraicGeometry.Space.range_subset_opensRange_iff_exists_fac {V H : Stacks.AlgebraicGeometry.BigFppfOver B S hS} (q : V ⟶ H)
     [_root_.AlgebraicGeometry.IsOpenImmersion ((𝒯).map q)] {T' : Scheme.{u}}
     (hT' : B.Contains T') (g : T' ⟶ (𝒯).obj H) :
     Set.range g ⊆ (((𝒯).map q).opensRange : Set ((𝒯).obj H)) ↔
-      ∃ t : siteObject B S hS hT' (g ≫ H.hom.hom) ⟶ V, t ≫ q = isoLocusTestHom H hT' g := by
+      ∃ t : Stacks.AlgebraicGeometry.siteObject B S hS hT' (g ≫ H.hom.hom) ⟶ V, t ≫ q = Stacks.AlgebraicGeometry.Space.isoLocusTestHom H hT' g := by
   constructor
   · intro hg
     let l := IsOpenImmersion.lift ((𝒯).map q) g (by rwa [Scheme.Hom.coe_opensRange] at hg)
@@ -104,26 +104,26 @@ theorem range_subset_opensRange_iff_exists_fac {V H : BigFppfOver B S hS} (q : V
     · exact Over.OverMorphism.ext (ObjectProperty.hom_ext _ hl)
   · rintro ⟨t, ht⟩ _ ⟨y, rfl⟩
     refine ⟨((𝒯).map t) y, ?_⟩
-    change ((𝒯).map q) (((𝒯).map t) y) = ((𝒯).map (isoLocusTestHom H hT' g)) y
+    change ((𝒯).map q) (((𝒯).map t) y) = ((𝒯).map (Stacks.AlgebraicGeometry.Space.isoLocusTestHom H hT' g)) y
     rw [← Scheme.Hom.comp_apply, ← Functor.map_comp, ht]
 
 /-- A morphism of the site factors through the base change of the realisation of `Mor_Q(Z, X)`
 in a model of the Hilbert functor along a point `ξ` exactly when the graph projection of the
 family `ξ` names, base changed along that morphism, is an isomorphism. -/
-theorem exists_fac_iff_isIso_graphProjection (hsep : IsSeparated B S hS x)
-    (hfp : IsFinitePresentation B S hS z) (hflat : IsFlat B S hS z) (hproper : IsProper B S hS z)
-    (M : HilbertPresheafModel (graphAmbientMap B S hS z x hZ hX hQ)) {H V : BigFppfOver B S hS}
-    {ξ : yoneda.obj H ⟶ M.presheaf} {s : yoneda.obj V ⟶ relativeHom B S hS Z X Q z x hZ hX hQ}
+theorem _root_.Stacks.AlgebraicGeometry.Space.exists_fac_iff_isIso_graphProjection (hsep : Stacks.AlgebraicGeometry.Space.IsSeparated B S hS x)
+    (hfp : Stacks.AlgebraicGeometry.Space.IsFinitePresentation B S hS z) (hflat : Stacks.AlgebraicGeometry.Space.IsFlat B S hS z) (hproper : Stacks.AlgebraicGeometry.Space.IsProper B S hS z)
+    (M : Stacks.AlgebraicGeometry.Space.HilbertPresheafModel (Stacks.AlgebraicGeometry.Space.graphAmbientMap B S hS z x hZ hX hQ)) {H V : Stacks.AlgebraicGeometry.BigFppfOver B S hS}
+    {ξ : yoneda.obj H ⟶ M.presheaf} {s : yoneda.obj V ⟶ Stacks.AlgebraicGeometry.Space.relativeHom B S hS Z X Q z x hZ hX hQ}
     {q : V ⟶ H}
-    (hpb : IsPullback s (yoneda.map q) (morToHilbertModel z x hZ hX hQ M hsep hfp hflat hproper) ξ)
-    (T' : BigFppfOver B S hS) (h : T' ⟶ H) :
+    (hpb : IsPullback s (yoneda.map q) (Stacks.AlgebraicGeometry.Space.morToHilbertModel z x hZ hX hQ M hsep hfp hflat hproper) ξ)
+    (T' : Stacks.AlgebraicGeometry.BigFppfOver B S hS) (h : T' ⟶ H) :
     (∃ t : T' ⟶ V, t ≫ q = h) ↔
-      IsIso (graphProjection z x ((M.familyEquiv H (yonedaEquiv ξ)).baseChange h).toBase
+      IsIso (Stacks.AlgebraicGeometry.Space.graphProjection z x ((M.familyEquiv H (yonedaEquiv ξ)).baseChange h).toBase
         ((M.familyEquiv H (yonedaEquiv ξ)).baseChange h).family.Z) := by
-  have hmf : ∀ r : (relativeHom B S hS Z X Q z x hZ hX hQ).obj (Opposite.op T'),
+  have hmf : ∀ r : (Stacks.AlgebraicGeometry.Space.relativeHom B S hS Z X Q z x hZ hX hQ).obj (Opposite.op T'),
       M.familyEquiv T'
-          ((morToHilbertModel z x hZ hX hQ M hsep hfp hflat hproper).app (Opposite.op T') r) =
-        (graphTransformation hZ hX hQ hsep hfp hflat hproper).app (Opposite.op T')
+          ((Stacks.AlgebraicGeometry.Space.morToHilbertModel z x hZ hX hQ M hsep hfp hflat hproper).app (Opposite.op T') r) =
+        (Stacks.AlgebraicGeometry.Space.graphTransformation hZ hX hQ hsep hfp hflat hproper).app (Opposite.op T')
           (ULift.up r) :=
     fun r => types_congr_hom (M.iso.inv_hom_id_app (Opposite.op T')) _
   have hξ : M.familyEquiv T' (M.presheaf.map h.op (yonedaEquiv ξ)) =
@@ -131,23 +131,23 @@ theorem exists_fac_iff_isIso_graphProjection (hsep : IsSeparated B S hS x)
     M.familyEquiv_map h _
   constructor
   · rintro ⟨t, rfl⟩
-    have hc : (morToHilbertModel z x hZ hX hQ M hsep hfp hflat hproper).app (Opposite.op T')
+    have hc : (Stacks.AlgebraicGeometry.Space.morToHilbertModel z x hZ hX hQ M hsep hfp hflat hproper).app (Opposite.op T')
         (yonedaEquiv (yoneda.map t ≫ s)) = M.presheaf.map (t ≫ q).op (yonedaEquiv ξ) := by
       rw [← yonedaEquiv_comp, yonedaEquiv_naturality]
       exact congrArg yonedaEquiv (by rw [Category.assoc, hpb.w, Functor.map_comp, Category.assoc])
     have heq := (hmf _).symm.trans ((congrArg (M.familyEquiv T') hc).trans
       (M.familyEquiv_map (t ≫ q) _))
     rw [← heq]
-    exact isIso_graphProjection_range_graphMap z x
-      (relativeHomSections B S hS Z X Q z x hZ hX hQ T' (yonedaEquiv (yoneda.map t ≫ s)))
+    exact Stacks.AlgebraicGeometry.Space.isIso_graphProjection_range_graphMap z x
+      (Stacks.AlgebraicGeometry.Space.relativeHomSections B S hS Z X Q z x hZ hX hQ T' (yonedaEquiv (yoneda.map t ≫ s)))
   · intro hiso
     obtain ⟨r, hr₁, hr₂⟩ := hiso.out
-    have hr := graphTransformation_app_relativeHomSectionOfGraph z x hZ hX hQ hsep hfp hflat
+    have hr := Stacks.AlgebraicGeometry.Space.graphTransformation_app_relativeHomSectionOfGraph z x hZ hX hQ hsep hfp hflat
       hproper ((M.familyEquiv H (yonedaEquiv ξ)).baseChange h) r hr₂ hr₁
     have hc := (M.familyEquiv T').injective ((hmf _).trans (hr.trans hξ.symm))
-    have hs' : yonedaEquiv.symm (relativeHomSectionOfGraph z x hZ hX hQ
+    have hs' : yonedaEquiv.symm (Stacks.AlgebraicGeometry.Space.relativeHomSectionOfGraph z x hZ hX hQ
         ((M.familyEquiv H (yonedaEquiv ξ)).baseChange h) r hr₂) ≫
-          morToHilbertModel z x hZ hX hQ M hsep hfp hflat hproper =
+          Stacks.AlgebraicGeometry.Space.morToHilbertModel z x hZ hX hQ M hsep hfp hflat hproper =
         yoneda.map h ≫ ξ := yonedaEquiv.injective (by
       rwa [yonedaEquiv_comp, Equiv.apply_symm_apply, ← yonedaEquiv_naturality])
     exact ⟨yoneda.preimage (hpb.lift _ _ hs'),
@@ -158,21 +158,21 @@ flat, proper and of finite presentation and `G ⟶ H` proper and of finite prese
 representable, is represented by a morphism `k : W ⟶ V` of schemes over the scheme underlying `H`:
 the base change of `kP` along a scheme `T' ⟶ H` of the site is an isomorphism exactly when the
 base change of `k` is. -/
-theorem exists_scheme_triangle_of_relativelyRepresentable {H : BigFppfOver B S hS}
-    {F G : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (kP : F ⟶ G) (p₁ : F ⟶ yoneda.obj H)
-    (p₂ : G ⟶ yoneda.obj H) (hkP : kP ≫ p₂ = p₁) (hF : IsAlgebraicSpace B S hS F)
-    (hG : IsAlgebraicSpace B S hS G) (hrep₁ : yoneda.relativelyRepresentable p₁)
-    (hrep₂ : yoneda.relativelyRepresentable p₂) (hfp₁ : IsFinitePresentation B S hS p₁)
-    (hfl₁ : IsFlat B S hS p₁) (hpr₁ : IsProper B S hS p₁) (hfp₂ : IsFinitePresentation B S hS p₂)
-    (hpr₂ : IsProper B S hS p₂) :
+theorem _root_.Stacks.AlgebraicGeometry.Space.exists_scheme_triangle_of_relativelyRepresentable {H : Stacks.AlgebraicGeometry.BigFppfOver B S hS}
+    {F G : (Stacks.AlgebraicGeometry.BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (kP : F ⟶ G) (p₁ : F ⟶ yoneda.obj H)
+    (p₂ : G ⟶ yoneda.obj H) (hkP : kP ≫ p₂ = p₁) (hF : Stacks.AlgebraicGeometry.IsAlgebraicSpace B S hS F)
+    (hG : Stacks.AlgebraicGeometry.IsAlgebraicSpace B S hS G) (hrep₁ : yoneda.relativelyRepresentable p₁)
+    (hrep₂ : yoneda.relativelyRepresentable p₂) (hfp₁ : Stacks.AlgebraicGeometry.Space.IsFinitePresentation B S hS p₁)
+    (hfl₁ : Stacks.AlgebraicGeometry.Space.IsFlat B S hS p₁) (hpr₁ : Stacks.AlgebraicGeometry.Space.IsProper B S hS p₁) (hfp₂ : Stacks.AlgebraicGeometry.Space.IsFinitePresentation B S hS p₂)
+    (hpr₂ : Stacks.AlgebraicGeometry.Space.IsProper B S hS p₂) :
     ∃ (W V : Scheme.{u}) (a : W ⟶ (𝒯).obj H) (b : V ⟶ (𝒯).obj H) (k : W ⟶ V) (hk : k ≫ b = a),
-      FinitePresentation a ∧ Flat a ∧ _root_.AlgebraicGeometry.IsProper a ∧
-      FinitePresentation b ∧ _root_.AlgebraicGeometry.IsProper b ∧
+      Stacks.AlgebraicGeometry.FinitePresentation a ∧ Flat a ∧ _root_.AlgebraicGeometry.IsProper a ∧
+      Stacks.AlgebraicGeometry.FinitePresentation b ∧ _root_.AlgebraicGeometry.IsProper b ∧
       ∀ (T' : Scheme.{u}) (hT' : B.Contains T') (g : T' ⟶ (𝒯).obj H),
-        IsIso (baseChangeOverBase B S hS kP p₁ p₂ hkP (yoneda.map (isoLocusTestHom H hT' g))) ↔
+        IsIso (Stacks.AlgebraicGeometry.Space.baseChangeOverBase B S hS kP p₁ p₂ hkP (yoneda.map (Stacks.AlgebraicGeometry.Space.isoLocusTestHom H hT' g))) ↔
           IsIso (pullback.lift (f := b) (g := g) (pullback.fst a g ≫ k) (pullback.snd a g)
             (by rw [Category.assoc, hk, pullback.condition])) := by
-  have hT := isAlgebraicSpace_yoneda B S hS H
+  have hT := Stacks.AlgebraicGeometry.isAlgebraicSpace_yoneda B S hS H
   obtain ⟨W', aa, e₁, he₁⟩ := hrep₁ (𝟙 (yoneda.obj H))
   obtain ⟨V', bb, e₂, he₂⟩ := hrep₂ (𝟙 (yoneda.obj H))
   have he₁iso : IsIso e₁ := he₁.isIso_fst_of_isIso
@@ -184,60 +184,60 @@ theorem exists_scheme_triangle_of_relativelyRepresentable {H : BigFppfOver B S h
     simp only [kk, Functor.map_preimage, Category.assoc, IsIso.inv_hom_id, Category.comp_id]
   have hkk : kk ≫ bb = aa := yoneda.map_injective (by
     rw [Functor.map_comp, ← hw₂, reassoc_of% hkk', hkP, hw₁])
-  have hW'alg := isAlgebraicSpace_yoneda B S hS W'
-  have hV'alg := isAlgebraicSpace_yoneda B S hS V'
-  have hfp1 : IsFinitePresentation B S hS (yoneda.map aa) :=
-    IsFinitePresentation.of_isPullback B S hS hW'alg hF hT hT he₁ hfp₁
-  have hfl1 : IsFlat B S hS (yoneda.map aa) :=
-    isFlat_of_isPullback_of_isAlgebraicSpace B S hS he₁.flip hF hT hfl₁
-  have hpr1 : IsProper B S hS (yoneda.map aa) :=
-    isProper_of_isPullback' hW'alg hF hT hT he₁ hpr₁
-  have hfp2 : IsFinitePresentation B S hS (yoneda.map bb) :=
-    IsFinitePresentation.of_isPullback B S hS hV'alg hG hT hT he₂ hfp₂
-  have hpr2 : IsProper B S hS (yoneda.map bb) :=
-    isProper_of_isPullback' hV'alg hG hT hT he₂ hpr₂
+  have hW'alg := Stacks.AlgebraicGeometry.isAlgebraicSpace_yoneda B S hS W'
+  have hV'alg := Stacks.AlgebraicGeometry.isAlgebraicSpace_yoneda B S hS V'
+  have hfp1 : Stacks.AlgebraicGeometry.Space.IsFinitePresentation B S hS (yoneda.map aa) :=
+    Stacks.AlgebraicGeometry.Space.IsFinitePresentation.of_isPullback B S hS hW'alg hF hT hT he₁ hfp₁
+  have hfl1 : Stacks.AlgebraicGeometry.Space.IsFlat B S hS (yoneda.map aa) :=
+    Stacks.AlgebraicGeometry.Space.isFlat_of_isPullback_of_isAlgebraicSpace B S hS he₁.flip hF hT hfl₁
+  have hpr1 : Stacks.AlgebraicGeometry.Space.IsProper B S hS (yoneda.map aa) :=
+    Stacks.AlgebraicGeometry.Space.isProper_of_isPullback' hW'alg hF hT hT he₁ hpr₁
+  have hfp2 : Stacks.AlgebraicGeometry.Space.IsFinitePresentation B S hS (yoneda.map bb) :=
+    Stacks.AlgebraicGeometry.Space.IsFinitePresentation.of_isPullback B S hS hV'alg hG hT hT he₂ hfp₂
+  have hpr2 : Stacks.AlgebraicGeometry.Space.IsProper B S hS (yoneda.map bb) :=
+    Stacks.AlgebraicGeometry.Space.isProper_of_isPullback' hV'alg hG hT hT he₂ hpr₂
   have haprop : _root_.AlgebraicGeometry.IsProper ((𝒯).map aa) :=
-    (isProper_yoneda_map_iff B S hS aa).1 hpr1
+    (Stacks.AlgebraicGeometry.Space.isProper_yoneda_map_iff B S hS aa).1 hpr1
   have hbprop : _root_.AlgebraicGeometry.IsProper ((𝒯).map bb) :=
-    (isProper_yoneda_map_iff B S hS bb).1 hpr2
+    (Stacks.AlgebraicGeometry.Space.isProper_yoneda_map_iff B S hS bb).1 hpr2
   have haflat : Flat ((𝒯).map aa) :=
-    (holdsOnEveryEtaleChart_yoneda_map_iff B S hS Flat.isEtaleLocalOnSourceAndTarget aa).1 hfl1
-  have hafp : FinitePresentation ((𝒯).map aa) :=
-    FinitePresentation.mk ((holdsOnEveryEtaleChart_yoneda_map_iff B S hS
-      LocallyOfFinitePresentation.isEtaleLocalOnSourceAndTarget aa).1 hfp1.1)
+    (Stacks.AlgebraicGeometry.Space.holdsOnEveryEtaleChart_yoneda_map_iff B S hS Stacks.AlgebraicGeometry.Flat.isEtaleLocalOnSourceAndTarget aa).1 hfl1
+  have hafp : Stacks.AlgebraicGeometry.FinitePresentation ((𝒯).map aa) :=
+    Stacks.AlgebraicGeometry.FinitePresentation.mk ((Stacks.AlgebraicGeometry.Space.holdsOnEveryEtaleChart_yoneda_map_iff B S hS
+      Stacks.AlgebraicGeometry.LocallyOfFinitePresentation.isEtaleLocalOnSourceAndTarget aa).1 hfp1.1)
       inferInstance inferInstance
-  have hbfp : FinitePresentation ((𝒯).map bb) :=
-    FinitePresentation.mk ((holdsOnEveryEtaleChart_yoneda_map_iff B S hS
-      LocallyOfFinitePresentation.isEtaleLocalOnSourceAndTarget bb).1 hfp2.1)
+  have hbfp : Stacks.AlgebraicGeometry.FinitePresentation ((𝒯).map bb) :=
+    Stacks.AlgebraicGeometry.FinitePresentation.mk ((Stacks.AlgebraicGeometry.Space.holdsOnEveryEtaleChart_yoneda_map_iff B S hS
+      Stacks.AlgebraicGeometry.LocallyOfFinitePresentation.isEtaleLocalOnSourceAndTarget bb).1 hfp2.1)
       inferInstance inferInstance
   refine ⟨_, _, (𝒯).map aa, (𝒯).map bb, (𝒯).map kk, by rw [← Functor.map_comp, hkk], hafp,
     haflat, haprop, hbfp, hbprop, fun T' hT' g => ?_⟩
-  have := preservesLimitsOfShape_walkingCospan_toScheme B S hS
-  refine (isIso_pullbackLift_iff_of_isoOverBase kP p₁ p₂ hkP (yoneda.map kk) (yoneda.map aa)
+  have := Stacks.AlgebraicGeometry.Space.preservesLimitsOfShape_walkingCospan_toScheme B S hS
+  refine (Stacks.CategoryTheory.Limits.isIso_pullbackLift_iff_of_isoOverBase kP p₁ p₂ hkP (yoneda.map kk) (yoneda.map aa)
     (yoneda.map bb) (by rw [← Functor.map_comp, hkk]) (asIso e₁)
-    (asIso e₂) hw₁ hw₂ hkk' (yoneda.map (isoLocusTestHom H hT' g))).trans ?_
-  refine (Functor.isIso_pullbackLift_iff_of_preserves yoneda kk aa bb hkk
-    (isoLocusTestHom H hT' g)).symm.trans ?_
-  exact Functor.isIso_pullbackLift_iff_of_preserves (𝒯) kk aa bb hkk (isoLocusTestHom H hT' g)
+    (asIso e₂) hw₁ hw₂ hkk' (yoneda.map (Stacks.AlgebraicGeometry.Space.isoLocusTestHom H hT' g))).trans ?_
+  refine (Stacks.CategoryTheory.Functor.isIso_pullbackLift_iff_of_preserves yoneda kk aa bb hkk
+    (Stacks.AlgebraicGeometry.Space.isoLocusTestHom H hT' g)).symm.trans ?_
+  exact Stacks.CategoryTheory.Functor.isIso_pullbackLift_iff_of_preserves (𝒯) kk aa bb hkk (Stacks.AlgebraicGeometry.Space.isoLocusTestHom H hT' g)
 
 /-- The graph projection of a family over a scheme `H` of the site is represented by a morphism
 `k : W ⟶ V` of schemes over the scheme underlying `H`, with `W` flat, proper and of finite
 presentation and `V` proper and of finite presentation: the graph projection of the family base
 changed along a scheme `T' ⟶ H` of the site is an isomorphism exactly when the base change of `k`
 is. -/
-theorem exists_scheme_triangle_graphProjection (hfp : IsFinitePresentation B S hS z)
-    (hproper : IsProper B S hS z) (hzrep : yoneda.relativelyRepresentable z)
-    (hxrep : yoneda.relativelyRepresentable x) (H : BigFppfOver B S hS)
-    (Y : HilbertFamilyOver (graphAmbientMap B S hS z x hZ hX hQ) H) :
+theorem _root_.Stacks.AlgebraicGeometry.Space.exists_scheme_triangle_graphProjection (hfp : Stacks.AlgebraicGeometry.Space.IsFinitePresentation B S hS z)
+    (hproper : Stacks.AlgebraicGeometry.Space.IsProper B S hS z) (hzrep : yoneda.relativelyRepresentable z)
+    (hxrep : yoneda.relativelyRepresentable x) (H : Stacks.AlgebraicGeometry.BigFppfOver B S hS)
+    (Y : Stacks.AlgebraicGeometry.Space.HilbertFamilyOver (Stacks.AlgebraicGeometry.Space.graphAmbientMap B S hS z x hZ hX hQ) H) :
     ∃ (W V : Scheme.{u}) (a : W ⟶ (𝒯).obj H) (b : V ⟶ (𝒯).obj H) (k : W ⟶ V) (hk : k ≫ b = a),
-      FinitePresentation a ∧ Flat a ∧ _root_.AlgebraicGeometry.IsProper a ∧
-      FinitePresentation b ∧ _root_.AlgebraicGeometry.IsProper b ∧
+      Stacks.AlgebraicGeometry.FinitePresentation a ∧ Flat a ∧ _root_.AlgebraicGeometry.IsProper a ∧
+      Stacks.AlgebraicGeometry.FinitePresentation b ∧ _root_.AlgebraicGeometry.IsProper b ∧
       ∀ (T' : Scheme.{u}) (hT' : B.Contains T') (g : T' ⟶ (𝒯).obj H),
-        IsIso (graphProjection z x (Y.baseChange (isoLocusTestHom H hT' g)).toBase
-            (Y.baseChange (isoLocusTestHom H hT' g)).family.Z) ↔
+        IsIso (Stacks.AlgebraicGeometry.Space.graphProjection z x (Y.baseChange (Stacks.AlgebraicGeometry.Space.isoLocusTestHom H hT' g)).toBase
+            (Y.baseChange (Stacks.AlgebraicGeometry.Space.isoLocusTestHom H hT' g)).family.Z) ↔
           IsIso (pullback.lift (f := b) (g := g) (pullback.fst a g ≫ k) (pullback.snd a g)
             (by rw [Category.assoc, hk, pullback.condition])) := by
-  have hT := isAlgebraicSpace_yoneda B S hS H
+  have hT := Stacks.AlgebraicGeometry.isAlgebraicSpace_yoneda B S hS H
   have hrep1 : yoneda.relativelyRepresentable
       (Y.family.Z.ι ≫ pullback.snd (pullback.fst z x ≫ z) Y.toBase) := by
     refine yoneda.relativelyRepresentable.comp_mem _ _ Y.family.closed.2.rep ?_
@@ -245,20 +245,20 @@ theorem exists_scheme_triangle_graphProjection (hfp : IsFinitePresentation B S h
       (MorphismProperty.pullback_fst _ _ hxrep) hzrep)
   have hrep2 : yoneda.relativelyRepresentable (pullback.fst Y.toBase z) :=
     MorphismProperty.pullback_fst _ _ hzrep
-  have hZHalg := isAlgebraicSpace_pullback B S hS Y.toBase z hT hZ hQ
+  have hZHalg := Stacks.AlgebraicGeometry.isAlgebraicSpace_pullback B S hS Y.toBase z hT hZ hQ
   obtain ⟨W, V, a, b, k, hk, ha, haflat, haprop, hb, hbprop, hiso⟩ :=
-    exists_scheme_triangle_of_relativelyRepresentable (graphProjection z x Y.toBase Y.family.Z)
+    Stacks.AlgebraicGeometry.Space.exists_scheme_triangle_of_relativelyRepresentable (Stacks.AlgebraicGeometry.Space.graphProjection z x Y.toBase Y.family.Z)
       (Y.family.Z.ι ≫ pullback.snd (pullback.fst z x ≫ z) Y.toBase) (pullback.fst Y.toBase z)
-      (graphProjection_comp_fst z x Y.toBase Y.family.Z) Y.family.closed.1 hZHalg hrep1 hrep2
+      (Stacks.AlgebraicGeometry.Space.graphProjection_comp_fst z x Y.toBase Y.family.Z) Y.family.closed.1 hZHalg hrep1 hrep2
       Y.family.finitePresentation Y.family.flat Y.family.proper
-      (IsFinitePresentation.of_isPullback B S hS hZHalg hZ hT hQ
+      (Stacks.AlgebraicGeometry.Space.IsFinitePresentation.of_isPullback B S hS hZHalg hZ hT hQ
         (IsPullback.of_hasPullback Y.toBase z).flip hfp)
-      (isProper_pullback_fst B S hS hZ hQ hT z Y.toBase hproper)
+      (Stacks.AlgebraicGeometry.Space.isProper_pullback_fst B S hS hZ hQ hT z Y.toBase hproper)
   refine ⟨W, V, a, b, k, hk, ha, haflat, haprop, hb, hbprop, fun T' hT' g => ?_⟩
-  exact (isIso_graphProjection_preimage_iff z x (yoneda.map (isoLocusTestHom H hT' g)) Y.toBase
-      Y.family.Z (schemeBaseChangeMap (graphAmbientMap B S hS z x hZ hX hQ)
-        (HilbertFamilyOver.restrict (isoLocusTestHom H hT' g) Y.toBase))
-      (schemeBaseChangeMap_graphAmbientMap hZ hX hQ (isoLocusTestHom H hT' g) Y.toBase)).trans
+  exact (Stacks.AlgebraicGeometry.Space.isIso_graphProjection_preimage_iff z x (yoneda.map (Stacks.AlgebraicGeometry.Space.isoLocusTestHom H hT' g)) Y.toBase
+      Y.family.Z (Stacks.AlgebraicGeometry.Space.schemeBaseChangeMap (Stacks.AlgebraicGeometry.Space.graphAmbientMap B S hS z x hZ hX hQ)
+        (Stacks.AlgebraicGeometry.Space.HilbertFamilyOver.restrict (Stacks.AlgebraicGeometry.Space.isoLocusTestHom H hT' g) Y.toBase))
+      (Stacks.AlgebraicGeometry.Space.schemeBaseChangeMap_graphAmbientMap hZ hX hQ (Stacks.AlgebraicGeometry.Space.isoLocusTestHom H hT' g) Y.toBase)).trans
     (hiso T' hT' g)
 
 /-- **The base change of the realisation of `Mor_Q(Z, X)` along a point over a quasi-compact
@@ -274,29 +274,29 @@ represented by a morphism of schemes over `H` between a flat proper scheme of fi
 and a proper scheme of finite presentation
 (`AlgebraicGeometry.Space.exists_scheme_triangle_graphProjection`), so its isomorphism locus is
 quasi-compact by `AlgebraicGeometry.IsoLocus.isCompact_of_forall_range_subset_iff_isIso`. -/
-theorem exists_isPullback_compactSpace_morToHilbertModel
-    (hsep : IsSeparated B S hS x) (hfp : IsFinitePresentation B S hS z)
-    (hflat : IsFlat B S hS z) (hproper : IsProper B S hS z)
+theorem _root_.Stacks.AlgebraicGeometry.Space.exists_isPullback_compactSpace_morToHilbertModel
+    (hsep : Stacks.AlgebraicGeometry.Space.IsSeparated B S hS x) (hfp : Stacks.AlgebraicGeometry.Space.IsFinitePresentation B S hS z)
+    (hflat : Stacks.AlgebraicGeometry.Space.IsFlat B S hS z) (hproper : Stacks.AlgebraicGeometry.Space.IsProper B S hS z)
     (hzrep : yoneda.relativelyRepresentable z) (hxrep : yoneda.relativelyRepresentable x)
-    (M : HilbertPresheafModel (graphAmbientMap B S hS z x hZ hX hQ))
-    (H : BigFppfOver B S hS) [CompactSpace ((𝒯).obj H)] [QuasiSeparatedSpace ((𝒯).obj H)]
+    (M : Stacks.AlgebraicGeometry.Space.HilbertPresheafModel (Stacks.AlgebraicGeometry.Space.graphAmbientMap B S hS z x hZ hX hQ))
+    (H : Stacks.AlgebraicGeometry.BigFppfOver B S hS) [CompactSpace ((𝒯).obj H)] [QuasiSeparatedSpace ((𝒯).obj H)]
     (ξ : yoneda.obj H ⟶ M.presheaf) :
-    ∃ (V : BigFppfOver B S hS) (s : yoneda.obj V ⟶ relativeHom B S hS Z X Q z x hZ hX hQ)
+    ∃ (V : Stacks.AlgebraicGeometry.BigFppfOver B S hS) (s : yoneda.obj V ⟶ Stacks.AlgebraicGeometry.Space.relativeHom B S hS Z X Q z x hZ hX hQ)
       (q : V ⟶ H),
-      IsPullback s (yoneda.map q) (morToHilbertModel z x hZ hX hQ M hsep hfp hflat hproper) ξ ∧
+      IsPullback s (yoneda.map q) (Stacks.AlgebraicGeometry.Space.morToHilbertModel z x hZ hX hQ M hsep hfp hflat hproper) ξ ∧
       _root_.AlgebraicGeometry.IsOpenImmersion ((𝒯).map q) ∧ CompactSpace ((𝒯).obj V) := by
-  have hopen := morToHilbertModel_isOpenImmersion z x hZ hX hQ M hsep hfp hflat hproper
+  have hopen := Stacks.AlgebraicGeometry.Space.morToHilbertModel_isOpenImmersion z x hZ hX hQ M hsep hfp hflat hproper
   obtain ⟨V, q, s, hpb⟩ := hopen.1 ξ
   have hq : _root_.AlgebraicGeometry.IsOpenImmersion ((𝒯).map q) := hopen.2 ξ s q hpb
   refine ⟨V, s, q, hpb, hq, ?_⟩
   obtain ⟨W, V₀, a, b, k, hk, ha, haflat, haprop, hb, hbprop, hiso⟩ :=
-    exists_scheme_triangle_graphProjection hZ hX hQ hfp hproper hzrep hxrep H
+    Stacks.AlgebraicGeometry.Space.exists_scheme_triangle_graphProjection hZ hX hQ hfp hproper hzrep hxrep H
       (M.familyEquiv H (yonedaEquiv ξ))
   have hcpt : IsCompact (((𝒯).map q).opensRange : Set ((𝒯).obj H)) :=
-    IsoLocus.isCompact_of_forall_range_subset_iff_isIso B
+    Stacks.AlgebraicGeometry.IsoLocus.isCompact_of_forall_range_subset_iff_isIso B
       (show B.Contains ((𝒯).obj H) from H.left.property) a b k hk ha hb _
-      (fun T' hT' g => (range_subset_opensRange_iff_exists_fac q hT' g).trans
-        ((exists_fac_iff_isIso_graphProjection hZ hX hQ hsep hfp hflat hproper M hpb _ _).trans
+      (fun T' hT' g => (Stacks.AlgebraicGeometry.Space.range_subset_opensRange_iff_exists_fac q hT' g).trans
+        ((Stacks.AlgebraicGeometry.Space.exists_fac_iff_isIso_graphProjection hZ hX hQ hsep hfp hflat hproper M hpb _ _).trans
           (hiso T' hT' g)))
   rw [Scheme.Hom.coe_opensRange] at hcpt
   exact isCompact_univ_iff.1

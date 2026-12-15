@@ -83,15 +83,17 @@ smooth.
 * [Stacks Project, Tag 0DS9](https://stacks.math.columbia.edu/tag/0DS9)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **Stacks 03ZE at a cartesian square of presheaves.** If `IsPullback fst snd f g` is a
 cartesian square of presheaves on the big fppf site all four of whose corners are algebraic
@@ -115,8 +117,8 @@ theorem isSmooth_fst_of_isPullback {E₁ E₂ Z T : (BigFppfOver B S hS)ᵒᵖ �
   have hcan : IsPullback (pullback.fst F G).hom (pullback.snd F G).hom f g :=
     AlgebraicSpaces.isPullback_hom B S hS (IsPullback.of_hasPullback F G)
   rw [← sq.isoIsPullback_hom_fst _ _ hcan]
-  exact isSmooth_comp B S hS hT (pullback F G).property hE₁ _ _
-    (isSmooth_of_isEtale B S hS (pullback F G).property
+  exact isSmooth_comp B S hS hT (Limits.pullback F G).property hE₁ _ _
+    (isSmooth_of_isEtale B S hS (Limits.pullback F G).property
       (isEtale_of_isIso B S hS (sq.isoIsPullback _ _ hcan).hom))
     (MorphismProperty.pullback_fst (P := smoothMorphismProperty B S hS) F G hg)
 
@@ -155,8 +157,8 @@ theorem ringKrullDim_etaleLocalRing_stepC_isPullback_of_closedFibre_eq
     (h : U' ⟶ U) (s t : R ⟶ U) (q : A ⟶ R) (m : A ⟶ U') (p : X ⟶ A) (n : X ⟶ U')
     (hAsq : IsPullback q m t h) (hXsq : IsPullback p n (q ≫ s) h)
     (hh : IsSmooth B S hS h)
-    (hNU : HasEtaleLocalProperty B S hS U (fun T : Scheme.{u} => IsLocallyNoetherian T))
-    (hNR : HasEtaleLocalProperty B S hS R (fun T : Scheme.{u} => IsLocallyNoetherian T))
+    (hNU : HasEtaleLocalProperty B S hS U (fun T : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsLocallyNoetherian T))
+    (hNR : HasEtaleLocalProperty B S hS R (fun T : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsLocallyNoetherian T))
     (r : GeometricPoint B S hS X) (x' : GeometricPoint B S hS U')
     (hfst : ringKrullDim (closedFibreEtaleLocalRing B S hS hX p r) =
       ringKrullDim (closedFibreEtaleLocalRing B S hS hU' h x'))
@@ -169,7 +171,7 @@ theorem ringKrullDim_etaleLocalRing_stepC_isPullback_of_closedFibre_eq
         ringKrullDim (etaleLocalRing B S hS X r) := by
   have hq : IsSmooth B S hS q := isSmooth_fst_of_isPullback B S hS hR hU' hU hA hAsq hh
   have hp : IsSmooth B S hS p := isSmooth_fst_of_isPullback B S hS hA hU' hU hX hXsq hh
-  have hNA : HasEtaleLocalProperty B S hS A (fun T : Scheme.{u} => IsLocallyNoetherian T) :=
+  have hNA : HasEtaleLocalProperty B S hS A (fun T : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsLocallyNoetherian T) :=
     isLocallyNoetherian_of_isLocallyOfFiniteType B S hS hA hR q
       (isLocallyOfFiniteType_of_isSmooth B S hS hq) hNR
   rw [ringKrullDim_etaleLocalRing_eq_add_closedFibre_of_isSmooth B S hS hX hA p hp hNA r,
@@ -207,8 +209,8 @@ theorem ringKrullDim_etaleLocalRing_stepC_isPullback_of_isClosed
     (h : U' ⟶ U) (s t : R ⟶ U) (q : A ⟶ R) (m : A ⟶ U') (p : X ⟶ A) (n : X ⟶ U')
     (hAsq : IsPullback q m t h) (hXsq : IsPullback p n (q ≫ s) h)
     (hh : IsSmooth B S hS h)
-    (hNU : HasEtaleLocalProperty B S hS U (fun T : Scheme.{u} => IsLocallyNoetherian T))
-    (hNR : HasEtaleLocalProperty B S hS R (fun T : Scheme.{u} => IsLocallyNoetherian T))
+    (hNU : HasEtaleLocalProperty B S hS U (fun T : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsLocallyNoetherian T))
+    (hNR : HasEtaleLocalProperty B S hS R (fun T : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsLocallyNoetherian T))
     (r : GeometricPoint B S hS X) (x' : GeometricPoint B S hS U')
     (hxfst : geometricPointMap n r = x')
     (hxsnd : geometricPointMap m (geometricPointMap p r) = x')
@@ -234,3 +236,4 @@ end StepC
 end AlgebraicGeometry.Space
 
 end
+end Stacks

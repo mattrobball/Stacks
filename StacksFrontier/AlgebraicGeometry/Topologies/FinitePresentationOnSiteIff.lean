@@ -27,13 +27,15 @@ This file shows that the two agree, in an arbitrary module universe.
 * [Stacks Project, Tag 03DN](https://stacks.math.columbia.edu/tag/03DN)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u v m
 
 namespace SheafOfModules
+open scoped _root_.SheafOfModules
 
 variable {C : Type u} [Category.{v} C] {J : GrothendieckTopology C} {R : Sheaf J RingCat.{m}}
   [∀ X : C, HasWeakSheafify (J.over X) AddCommGrpCat.{m}]
@@ -44,10 +46,11 @@ objects over which it has a finite global presentation, if and only if it is of 
 presentation in Mathlib's sense, a family covering the final object carrying finite presentations
 by free modules. -/
 theorem isFinitePresentationOnSite_iff_isFinitePresentation (M : SheafOfModules.{m} R) :
-    M.IsFinitePresentationOnSite ↔ M.IsFinitePresentation :=
+    (IsFinitePresentationOnSite M) ↔ M.IsFinitePresentation :=
   ⟨isFinitePresentation_of_isFinitePresentationOnSite' M,
-    fun _ => isFinitePresentationOnSite_of_isFinitePresentation M⟩
+    fun _ => Root.SheafOfModules.isFinitePresentationOnSite_of_isFinitePresentation M⟩
 
 end SheafOfModules
 
 end
+end Stacks

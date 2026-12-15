@@ -66,19 +66,19 @@ include hL in
 Then `(𝓕ₙ)` is the completion of a coherent `𝒪_P`-module. -/
 @[stacks 0EL5]
 theorem isCompletionOfCoherent_of_two_lt_depth_add_dim
-    (F : Stacks.Coherent.CoherentAdicSystems (zeroScheme P L s))
-    (hdepth : ∀ q ∈ (zeroScheme P L s).support,
-      ∀ p : PrimeSpectrum (completedLocalRing (zeroScheme P L s) q),
-        ¬ completedLocalIdeal (zeroScheme P L s) q ≤ p.asIdeal →
-        (2 : EInt) < enatToEInt (completedStalkDepth (zeroScheme P L s) F q p) +
-          krullDimToEInt (ringKrullDim (completedLocalRing (zeroScheme P L s) q ⧸ p.asIdeal)) +
+    (F : Stacks.Coherent.CoherentAdicSystems (AlgebraicGeometry.zeroScheme P L s))
+    (hdepth : ∀ q ∈ (AlgebraicGeometry.zeroScheme P L s).support,
+      ∀ p : PrimeSpectrum (completedLocalRing (AlgebraicGeometry.zeroScheme P L s) q),
+        ¬ completedLocalIdeal (AlgebraicGeometry.zeroScheme P L s) q ≤ p.asIdeal →
+        (2 : EInt) < enatToEInt (completedStalkDepth (AlgebraicGeometry.zeroScheme P L s) F q p) +
+          krullDimToEInt (ringKrullDim (completedLocalRing (AlgebraicGeometry.zeroScheme P L s) q ⧸ p.asIdeal)) +
           krullDimToEInt (dimClosureAt P q)) :
     haveI : IsLocallyNoetherian P := LocallyOfFiniteType.isLocallyNoetherian fP
-    IsCompletionOfCoherent (zeroScheme P L s) F := by
+    IsCompletionOfCoherent (AlgebraicGeometry.zeroScheme P L s) F := by
   classical
   have : IsLocallyNoetherian P := LocallyOfFiniteType.isLocallyNoetherian fP
   have : CompactSpace P := QuasiCompact.compactSpace_of_compactSpace fP
-  have : IsNoetherian P := ⟨⟩
+  have : AlgebraicGeometry.IsNoetherian P := ⟨⟩
   have : IsIso (projHomOfIsAmple L hL) :=
     Stacks.SectionRingProjIso.isIso_projHomOfIsAmple_of_isProper L hL fP
   have : IsNoetherianRing (sectionRing L) :=
@@ -93,7 +93,7 @@ theorem isCompletionOfCoherent_of_two_lt_depth_add_dim
     (exists_affineOpen_cohomologicalDimension_zeroScheme_le_one fP L hL s)
     (zeroScheme_hypothesis_b fP L hL s F hdepth) (zeroScheme_hypothesis_c L s F hdepth)
     (zeroScheme_hypothesis_d fP L hL s F hdepth) himm
-  suffices hH : IsCompletionOfCoherent (zeroScheme P L s) H by
+  suffices hH : IsCompletionOfCoherent (AlgebraicGeometry.zeroScheme P L s) H by
     obtain ⟨G, ⟨eG⟩⟩ := hH
     obtain ⟨G', ⟨eG'⟩⟩ := essImage_of_essImage_of_isKernelCokernelAnnihilatedByPower P _ σ hσ
       ⟨G, ⟨(ObjectProperty.fullyFaithfulι _).preimageIso eG⟩⟩
@@ -103,19 +103,19 @@ theorem isCompletionOfCoherent_of_two_lt_depth_add_dim
   rcases Stacks.LefschetzCone.cohomologicalDimension_span_singleton_le_zero_or_eq_one
       (Stacks.LefschetzCone.sectionElt L s) hfg with h0 | h1
   · exact Stacks.LefschetzCone.isCompletionOfCoherent_of_isNilpotent L hL s
-      (Stacks.LefschetzCone.isNilpotent_of_cohomologicalDimension_le_zero (grading L)
+      (Stacks.LefschetzCone.isNilpotent_of_cohomologicalDimension_le_zero (AmpleFiniteAvoidance.grading L)
         (Stacks.LefschetzCone.sectionElt_mem L s) hfg h0) H
-  have hfinite : ∀ G : P.Modules, G.IsCoherent →
+  have hfinite : ∀ G : P.Modules, (Root.SheafOfModules.IsCoherent G) →
       Module.Finite _ (Stacks.TwistedSections.twistModule G L) := fun G _ ↦
     Stacks.AlgebraicGeometry.ProperAmpleCohomology.moduleFinite_twistModule_of_isCoherent
       fP _ L hL
   have hfinH := fun n : ℕ ↦
     hfinite _ (Stacks.LefschetzCone.isCoherent_obj L s H (op n))
   set F'' := canonicalImprovedSystem hdual F hT hT' hTY himm
-  have hcoh : ∀ n, (F''.obj n).IsCoherent :=
+  have hcoh : ∀ n, (Root.SheafOfModules.IsCoherent (F''.obj n)) :=
     isCoherent_canonicalImprovedSystem_obj hdual F hT hT' hTY himm
   have hfin := fun n ↦ hfinite _ (hcoh n)
-  have : ∀ n, ((F'' ⋙ Stacks.LefschetzCone.coneFunctor L s).obj n).IsCoherent := fun n ↦
+  have : ∀ n, (Root.SheafOfModules.IsCoherent ((F'' ⋙ Stacks.LefschetzCone.coneFunctor L s).obj n)) := fun n ↦
     Stacks.LefschetzCone.isCoherent_coneFunctor_obj L s _ (hfin n)
   let : Algebra k (sectionRing L) := (Stacks.LefschetzCone.sectionRingStructureMap fP L).toAlgebra
   have : Algebra.FiniteType k (sectionRing L) :=
@@ -125,7 +125,7 @@ theorem isCompletionOfCoherent_of_two_lt_depth_add_dim
   refine canonicallyExtends_of_cd_one_of_proIso_depthThree (Stacks.LefschetzCone.coneSituation L s)
     _ ⟨K, hK⟩ h1 (F'' ⋙ Stacks.LefschetzCone.coneFunctor L s)
     (Stacks.LefschetzCone.coneSystemProIso L hL s H hfinH F'' e) fun n y z hyz ↦ ?_
-  have := _root_.isQuasicoherent_of_isCoherent (F''.obj (op n))
+  have := isQuasicoherent_of_isCoherent (F''.obj (op n))
   exact Stacks.LefschetzCone.three_le_depthOfStalkOnOpen_coneFunctor_add_distanceToZ L hL s fP
     (F''.obj (op n)) (hfin (op n)) (hdep (op n)) y z hyz
 

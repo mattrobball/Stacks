@@ -89,14 +89,16 @@ that is the form in which Tag 08P8 produces it.
 * [Stacks Project, Tag 08PF](https://stacks.math.columbia.edu/tag/08PF)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory
+open _root_.CategoryTheory
 open Stacks.Sheaves.ToposPullback Stacks.Sheaves.ToposPushforward
 
 universe u
 
 namespace CommAlgCat
+open scoped _root_.CommAlgCat
 
 variable (A : Type u) [CommRing A] (B : CommAlgCat.{u} A)
 
@@ -323,3 +325,4 @@ abbrev polynomialProjection := (polynomialRingedPoint A B).fibredSituation.ringe
 end CommAlgCat
 
 end
+end Stacks

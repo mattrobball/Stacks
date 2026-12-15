@@ -44,15 +44,17 @@ preserves them, and the forgetful functors from `V.Etale` to schemes reflect the
 fully faithful and the second creates connected limits.
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
   {F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} {V : BigFppfOver B S hS} (e : F ≅ yoneda.obj V)
 
 /-- The morphism of the big fppf site of `S` underlying an étale chart of `F`, read through the
@@ -68,15 +70,15 @@ theorem yoneda_map_chartToRepresented (W : SmallEtale B S hS F) :
 
 /-- **The morphism underlying an étale chart of a represented presheaf is étale.** -/
 theorem etale_chartToRepresented (W : SmallEtale B S hS F) :
-    Etale ((BigFppfOver.toScheme B S hS).map (chartToRepresented e W)) := by
+    AlgebraicGeometry.Etale ((BigFppfOver.toScheme B S hS).map (chartToRepresented e W)) := by
   have h : IsEtaleChart B S hS (yoneda.obj V) (CostructuredArrow.mk (W.obj.hom ≫ e.hom)) :=
     (isEtaleChart_comp_iso_iff B S hS e W.obj.hom).2 W.property
   change (MorphismProperty.presheaf (MorphismProperty.inverseImage
-    (@Etale.{u} : MorphismProperty Scheme.{u}) (BigFppfOver.toScheme B S hS)))
+    (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}) (BigFppfOver.toScheme B S hS)))
       (W.obj.hom ≫ e.hom) at h
   rw [← yoneda_map_chartToRepresented e W] at h
   exact MorphismProperty.of_relative_map (F := yoneda)
-    (P := MorphismProperty.inverseImage (@Etale.{u} : MorphismProperty Scheme.{u})
+    (P := MorphismProperty.inverseImage (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)) h
 
 /-- The morphisms underlying charts are compatible with the morphisms of charts. -/
@@ -94,7 +96,7 @@ charts to its underlying morphism of schemes. -/
 noncomputable def representedChartEtale :
     SmallEtale B S hS F ⥤ ((BigFppfOver.toScheme B S hS).obj V).Etale where
   obj W :=
-    MorphismProperty.Over.mk (P := (@Etale.{u} : MorphismProperty Scheme.{u})) (Q := ⊤)
+    MorphismProperty.Over.mk (P := (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})) (Q := ⊤)
       ((BigFppfOver.toScheme B S hS).map (chartToRepresented e W))
       (etale_chartToRepresented e W)
   map {W W'} f :=
@@ -129,15 +131,15 @@ theorem representedChartEtale_map_left {W W' : SmallEtale B S hS F} (f : W ⟶ W
 /-- The composite of `AlgebraicGeometry.Space.representedChartEtale` with the forgetful functors
 to schemes is the functor to schemes of the small étale site. -/
 theorem representedChartEtale_comp_forget :
-    representedChartEtale e ⋙ Scheme.Etale.forget _ ⋙ Over.forget _ =
+    representedChartEtale e ⋙ AlgebraicGeometry.Scheme.Etale.forget _ ⋙ Over.forget _ =
       SmallEtale.toOver B S hS F ⋙ BigFppfOver.toScheme B S hS :=
   rfl
 
 /-- The forgetful functor from the small étale site of a scheme to schemes reflects fibre
 products. -/
-instance reflectsPullbacks_etaleForget (X : Scheme.{u}) :
-    ReflectsLimitsOfShape WalkingCospan (Scheme.Etale.forget X ⋙ Over.forget X) := by
-  have : ReflectsLimitsOfShape WalkingCospan (Scheme.Etale.forget X) :=
+instance reflectsPullbacks_etaleForget (X : AlgebraicGeometry.Scheme.{u}) :
+    ReflectsLimitsOfShape WalkingCospan (AlgebraicGeometry.Scheme.Etale.forget X ⋙ Over.forget X) := by
+  have : ReflectsLimitsOfShape WalkingCospan (AlgebraicGeometry.Scheme.Etale.forget X) :=
     reflectsLimitsOfShape_of_reflectsIsomorphisms
   infer_instance
 
@@ -146,11 +148,11 @@ products.** -/
 instance representedChartEtale_preservesPullbacks :
     PreservesLimitsOfShape WalkingCospan (representedChartEtale e) := by
   have : PreservesLimitsOfShape WalkingCospan
-      (representedChartEtale e ⋙ Scheme.Etale.forget _ ⋙ Over.forget _) := by
+      (representedChartEtale e ⋙ AlgebraicGeometry.Scheme.Etale.forget _ ⋙ Over.forget _) := by
     rw [representedChartEtale_comp_forget]
     infer_instance
   exact preservesLimitsOfShape_of_reflects_of_preserves (representedChartEtale e)
-    (Scheme.Etale.forget _ ⋙ Over.forget _)
+    (AlgebraicGeometry.Scheme.Etale.forget _ ⋙ Over.forget _)
 
 /-- The affine étale site of a represented presheaf, mapped to Mathlib's small étale site of the
 representing scheme. -/
@@ -162,16 +164,17 @@ noncomputable abbrev representedAffineChartEtale :
 instance representedAffineChartEtale_preservesPullbacks :
     PreservesLimitsOfShape WalkingCospan (representedAffineChartEtale e) := by
   have : PreservesLimitsOfShape WalkingCospan
-      (representedAffineChartEtale e ⋙ Scheme.Etale.forget _ ⋙ Over.forget _) :=
+      (representedAffineChartEtale e ⋙ AlgebraicGeometry.Scheme.Etale.forget _ ⋙ Over.forget _) :=
     inferInstanceAs (PreservesLimitsOfShape WalkingCospan (AffineEtale.toScheme B S hS F))
   exact preservesLimitsOfShape_of_reflects_of_preserves (representedAffineChartEtale e)
-    (Scheme.Etale.forget _ ⋙ Over.forget _)
+    (AlgebraicGeometry.Scheme.Etale.forget _ ⋙ Over.forget _)
 
 /-- The scheme underlying the image of an affine chart is affine. -/
 instance isAffine_representedAffineChartEtale_obj_left (W : AffineEtale B S hS F) :
-    IsAffine ((representedAffineChartEtale e).obj W).left :=
+    AlgebraicGeometry.IsAffine ((representedAffineChartEtale e).obj W).left :=
   W.property
 
 end AlgebraicGeometry.Space
 
 end
+end Stacks

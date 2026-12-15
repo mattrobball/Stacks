@@ -55,15 +55,17 @@ objects, and the counit of the slice comparison
 * [Stacks Project, Tag 03LP](https://stacks.math.columbia.edu/tag/03LP)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe w u
 
 namespace AlgebraicGeometry.Space.QuasiCoherentDescent
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
   {X Y : AlgebraicSpaces B S hS} (g : Y ⟶ X) (hg : IsEtale B S hS g.hom)
 
 /-! ### The honest charts of `Y` inside the site of the charts of `g` -/
@@ -222,3 +224,4 @@ theorem isSheaf_of_isSheaf_singleInclusion' (Q : (SingleSite B S hS g hg)ᵒᵖ 
 end AlgebraicGeometry.Space.QuasiCoherentDescent
 
 end
+end Stacks

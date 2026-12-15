@@ -87,22 +87,22 @@ namespace Stacks.ChaoticSite
 section Surjective
 
 variable {C : Type u} [Preorder C] {R : Type u} [CommRing R]
-  {ℬ : _root_.SheafOfModules.DifferentialGradedAlgebra.{u, u} (constRingSheaf (C := C) R)}
+  {ℬ : SheafOfModules.DifferentialGradedAlgebra.{u, u} (constRingSheaf (C := C) R)}
 
 /-- The restriction maps of the sections of a graded injective right differential graded
 `ℬ`-module are surjective, in every degree. -/
 theorem surjective_sections_map_of_gradedInjective
-    {I : _root_.SheafOfModules.DifferentialGradedModule.{u, u, u} ℬ}
-    (hI : _root_.SheafOfModules.DifferentialGradedModule.GradedInjective I) (k : ℤ) {n n' : C}
+    {I : SheafOfModules.DifferentialGradedModule.{u, u, u} ℬ}
+    (hI : SheafOfModules.DifferentialGradedModule.GradedInjective I) (k : ℤ) {n n' : C}
     (h : n ≤ n') :
     Function.Surjective (((sectionsFunctor R).obj (I.complex.X k)).map (homOfLE h).op) :=
-  _root_.SheafOfModules.DifferentialGradedModule.surjective_map_of_gradedInjective hI h k
+  SheafOfModules.DifferentialGradedModule.surjective_map_of_gradedInjective hI h k
 
 /-- **The restriction maps of the sections of a graded injective K-injective right differential
 graded `ℬ`-module are surjective**, in every degree. -/
 theorem surjective_sections_map_of_isDGInjective
-    {I : _root_.SheafOfModules.DifferentialGradedModule.{u, u, u} ℬ}
-    (hI : _root_.SheafOfModules.DifferentialGradedModule.IsDGInjective I) (k : ℤ) {n n' : C}
+    {I : SheafOfModules.DifferentialGradedModule.{u, u, u} ℬ}
+    (hI : SheafOfModules.DifferentialGradedModule.IsDGInjective I) (k : ℤ) {n n' : C}
     (h : n ≤ n') :
     Function.Surjective (((sectionsFunctor R).obj (I.complex.X k)).map (homOfLE h).op) :=
   surjective_sections_map_of_gradedInjective hI.1 k h
@@ -140,13 +140,13 @@ end LimitCone
 
 section DerivedLimit
 
-open _root_.SheafOfModules _root_.SheafOfModules.DifferentialGradedModule Pretriangulated
+open _root_.SheafOfModules _root_.Stacks.SheafOfModules.DifferentialGradedModule Pretriangulated
 
 /-- Being a derived limit is invariant under isomorphism of the limit object. -/
 theorem isDerivedLimit_of_iso {D : Type*} [Category D] [HasZeroObject D] [HasShift D ℤ]
     [Preadditive D] [∀ n : ℤ, (shiftFunctor D n).Additive] [Pretriangulated D]
     {F : ℕᵒᵖ ⥤ D} [HasProduct fun n : ℕ => F.obj ⟨n⟩] {K K' : D} (e : K ≅ K')
-    (h : IsDerivedLimit F K) : IsDerivedLimit F K' := by
+    (h : CategoryTheory.Pretriangulated.IsDerivedLimit F K) : CategoryTheory.Pretriangulated.IsDerivedLimit F K' := by
   obtain ⟨p, δ, hT⟩ := h
   refine ⟨e.inv ≫ p, δ ≫ (shiftFunctor D (1 : ℤ)).map e.hom,
     isomorphic_distinguished _ hT _ (Triangle.isoMk _ _ e.symm (Iso.refl _) (Iso.refl _)
@@ -211,18 +211,18 @@ theorem epi_sectionsTower_map
   rw [sectionsTower_map_f, e]
   exact (ModuleCat.epi_iff_surjective _).2 (hK k _ _ _)
 
-variable (ℬ : DifferentialGradedAlgebra.{u, u} (constRingSheaf (C := LiftedNat.{u}) R))
+variable (ℬ : SheafOfModules.DifferentialGradedAlgebra.{u, u} (constRingSheaf (C := LiftedNat.{u}) R))
 
 /-- **The derived global sections of a graded injective K-injective module are a derived limit**:
 at such a module `I`, `RΓ(I)` is `R lim_n I(n)`, the derived limit in `D(R)` of the tower of
 complexes of sections of `I` over the stages `n`. -/
 theorem isDerivedLimit_derivedGlobalSections_of_isDGInjective
-    {I : DifferentialGradedModule.{u, u, u} ℬ} (hI : IsDGInjective I) :
+    {I : SheafOfModules.DifferentialGradedModule.{u, u, u} ℬ} (hI : IsDGInjective I) :
     letI : HasProductsOfShape ℕ (DerivedCategory (ModuleCat.{u} R)) :=
       Stacks.DerivedProducts.hasProductsOfShape_derivedCategory
-    IsDerivedLimit (sectionsTower R I.complex ⋙ DerivedCategory.Q)
+    CategoryTheory.Pretriangulated.IsDerivedLimit (sectionsTower R I.complex ⋙ DerivedCategory.Q)
       ((derivedGlobalSections R ℬ).obj ((toDerivedCategory.{u, u, u} ℬ).obj
-        ((DifferentialGradedModule.HomotopyCategory.quotient ℬ).obj I))) := by
+        ((SheafOfModules.DifferentialGradedModule.HomotopyCategory.quotient ℬ).obj I))) := by
   let : HasProductsOfShape ℕ (DerivedCategory (ModuleCat.{u} R)) :=
     Stacks.DerivedProducts.hasProductsOfShape_derivedCategory
   have := epi_sectionsTower_map R I.complex
@@ -236,12 +236,12 @@ attribute [local instance] Stacks.SheafOfModules.botWEqualsLocallyBijective in
 represented by a graded injective K-injective module `I`, and `RΓ(M)` is the derived limit of the
 tower of complexes of sections of `I`. -/
 theorem exists_isDerivedLimit_derivedGlobalSections (M : derivedCategory.{u, u, u} ℬ) :
-    ∃ I : DifferentialGradedModule.{u, u, u} ℬ, IsDGInjective I ∧
+    ∃ I : SheafOfModules.DifferentialGradedModule.{u, u, u} ℬ, IsDGInjective I ∧
       Nonempty (M ≅ (toDerivedCategory.{u, u, u} ℬ).obj
-        ((DifferentialGradedModule.HomotopyCategory.quotient ℬ).obj I)) ∧
+        ((SheafOfModules.DifferentialGradedModule.HomotopyCategory.quotient ℬ).obj I)) ∧
       letI : HasProductsOfShape ℕ (DerivedCategory (ModuleCat.{u} R)) :=
         Stacks.DerivedProducts.hasProductsOfShape_derivedCategory
-      IsDerivedLimit (sectionsTower R I.complex ⋙ DerivedCategory.Q)
+      CategoryTheory.Pretriangulated.IsDerivedLimit (sectionsTower R I.complex ⋙ DerivedCategory.Q)
         ((derivedGlobalSections R ℬ).obj M) := by
   let : HasProductsOfShape ℕ (DerivedCategory (ModuleCat.{u} R)) :=
     Stacks.DerivedProducts.hasProductsOfShape_derivedCategory

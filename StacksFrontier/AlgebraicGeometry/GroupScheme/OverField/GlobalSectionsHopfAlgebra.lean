@@ -45,22 +45,24 @@ field is separated ([Stacks, Tag 047L]), so quasi-compactness of `G` is the only
 
 @[expose] public section
 
-open CategoryTheory Limits MonoidalCategory CartesianMonoidalCategory TensorProduct MonObj GrpObj
+namespace Stacks
+open _root_.CategoryTheory Limits MonoidalCategory CartesianMonoidalCategory TensorProduct MonObj GrpObj
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 variable (k : Type u) [Field k]
 
 /-- The schemes over `Spec k` which are quasi-compact and quasi-separated over `Spec k`. -/
-def qcqsOverField : ObjectProperty (Over (Spec (CommRingCat.of k))) :=
-  fun X => QuasiCompact X.hom ∧ QuasiSeparated X.hom
+def qcqsOverField : ObjectProperty (Over (AlgebraicGeometry.Spec (CommRingCat.of k))) :=
+  fun X => AlgebraicGeometry.QuasiCompact X.hom ∧ AlgebraicGeometry.QuasiSeparated X.hom
 
 variable {k}
 
 /-- Being quasi-compact and quasi-separated over `Spec k` is invariant under isomorphism. -/
-lemma qcqsOverField_of_iso {X Y : Over (Spec (CommRingCat.of k))} (e : X ≅ Y)
+lemma qcqsOverField_of_iso {X Y : Over (AlgebraicGeometry.Spec (CommRingCat.of k))} (e : X ≅ Y)
     (hY : qcqsOverField k Y) : qcqsOverField k X := by
   obtain ⟨h1, h2⟩ := hY
   have : IsIso e.hom.left := inferInstanceAs (IsIso ((Over.forget _).mapIso e).hom)
@@ -72,12 +74,12 @@ instance : (qcqsOverField k).IsClosedUnderIsomorphisms where
   of_iso e h := qcqsOverField_of_iso e.symm h
 
 /-- A product over `Spec k` of quasi-compact quasi-separated schemes is one. -/
-lemma qcqsOverField_tensor (X Y : Over (Spec (CommRingCat.of k))) (hX : qcqsOverField k X)
+lemma qcqsOverField_tensor (X Y : Over (AlgebraicGeometry.Spec (CommRingCat.of k))) (hX : qcqsOverField k X)
     (hY : qcqsOverField k Y) : qcqsOverField k (X ⊗ Y) := by
   obtain ⟨_, _⟩ := hX
   obtain ⟨_, _⟩ := hY
-  change QuasiCompact (pullback.fst X.hom Y.hom ≫ X.hom) ∧
-    QuasiSeparated (pullback.fst X.hom Y.hom ≫ X.hom)
+  change AlgebraicGeometry.QuasiCompact (pullback.fst X.hom Y.hom ≫ X.hom) ∧
+    AlgebraicGeometry.QuasiSeparated (pullback.fst X.hom Y.hom ≫ X.hom)
   exact ⟨inferInstance, inferInstance⟩
 
 /-- A terminal object of `Over (Spec k)` is quasi-compact and quasi-separated over `Spec k`. -/
@@ -86,7 +88,7 @@ instance : (qcqsOverField k).IsClosedUnderLimitsOfShape (Discrete.{0} PEmpty) wh
     rintro X ⟨p⟩
     have hX : IsTerminal X := isLimitEquivIsTerminalOfIsEmpty _ (Cone.mk _ p.π) p.isLimit
     refine qcqsOverField_of_iso (hX.uniqueUpToIso isTerminalTensorUnit) ?_
-    change QuasiCompact (𝟙 _) ∧ QuasiSeparated (𝟙 _)
+    change AlgebraicGeometry.QuasiCompact (𝟙 _) ∧ AlgebraicGeometry.QuasiSeparated (𝟙 _)
     exact ⟨inferInstance, inferInstance⟩
 
 /-- A binary product of schemes quasi-compact and quasi-separated over `Spec k` is again
@@ -101,30 +103,30 @@ instance : (qcqsOverField k).IsClosedUnderLimitsOfShape (Discrete WalkingPair) w
 
 section Kunneth
 
-variable (X Y : Over (Spec (CommRingCat.of k)))
-  [QuasiCompact X.hom] [QuasiSeparated X.hom] [QuasiCompact Y.hom] [QuasiSeparated Y.hom]
+variable (X Y : Over (AlgebraicGeometry.Spec (CommRingCat.of k)))
+  [AlgebraicGeometry.QuasiCompact X.hom] [AlgebraicGeometry.QuasiSeparated X.hom] [AlgebraicGeometry.QuasiCompact Y.hom] [AlgebraicGeometry.QuasiSeparated Y.hom]
 
 /-- The global sections of a scheme over `Spec k`, as a `k`-algebra: the value of `algΓ`. -/
-noncomputable abbrev globalSectionsAlg (Z : Over (Spec (CommRingCat.of k))) : CommAlgCat k :=
-  ((algΓ (CommRingCat.of k)).obj Z).unop
+noncomputable abbrev globalSectionsAlg (Z : Over (AlgebraicGeometry.Spec (CommRingCat.of k))) : CommAlgCat k :=
+  ((AlgebraicGeometry.algΓ (CommRingCat.of k)).obj Z).unop
 
 /-- The Künneth isomorphism `Γ(X) ⊗[k] Γ(Y) ≃ Γ(X ×_k Y)` as an isomorphism of `k`-algebras,
 for `X` and `Y` quasi-compact and quasi-separated over `Spec k`. -/
 noncomputable def globalSectionsTensorAlgEquiv :
     (globalSectionsAlg X) ⊗[k] (globalSectionsAlg Y) ≃ₐ[k] (globalSectionsAlg (X ⊗ Y)) :=
   AlgEquiv.ofBijective
-    (Algebra.TensorProduct.productMap ((algΓ (CommRingCat.of k)).map (fst X Y)).unop.hom
-      ((algΓ (CommRingCat.of k)).map (snd X Y)).unop.hom) (by
-    have : CompactSpace X.left := QuasiCompact.compactSpace_of_compactSpace X.hom
-    have : CompactSpace Y.left := QuasiCompact.compactSpace_of_compactSpace Y.hom
-    have : QuasiSeparatedSpace X.left := quasiSeparatedSpace_of_quasiSeparated X.hom
-    have : QuasiSeparatedSpace Y.left := quasiSeparatedSpace_of_quasiSeparated Y.hom
+    (Algebra.TensorProduct.productMap ((AlgebraicGeometry.algΓ (CommRingCat.of k)).map (fst X Y)).unop.hom
+      ((AlgebraicGeometry.algΓ (CommRingCat.of k)).map (snd X Y)).unop.hom) (by
+    have : CompactSpace X.left := AlgebraicGeometry.QuasiCompact.compactSpace_of_compactSpace X.hom
+    have : CompactSpace Y.left := AlgebraicGeometry.QuasiCompact.compactSpace_of_compactSpace Y.hom
+    have : QuasiSeparatedSpace X.left := AlgebraicGeometry.quasiSeparatedSpace_of_quasiSeparated X.hom
+    have : QuasiSeparatedSpace Y.left := AlgebraicGeometry.quasiSeparatedSpace_of_quasiSeparated Y.hom
     let : Algebra k Γ(X.left, ⊤) := inferInstanceAs (Algebra k (globalSectionsAlg X))
     let : Algebra k Γ(Y.left, ⊤) := inferInstanceAs (Algebra k (globalSectionsAlg Y))
     have hb := bijective_globalSectionsTensorDesc X.hom Y.hom rfl rfl
     have heq : ∀ t, Algebra.TensorProduct.productMap
-        ((algΓ (CommRingCat.of k)).map (fst X Y)).unop.hom
-        ((algΓ (CommRingCat.of k)).map (snd X Y)).unop.hom t =
+        ((AlgebraicGeometry.algΓ (CommRingCat.of k)).map (fst X Y)).unop.hom
+        ((AlgebraicGeometry.algΓ (CommRingCat.of k)).map (snd X Y)).unop.hom t =
         globalSectionsTensorDesc X.hom Y.hom rfl rfl t := by
       intro t
       induction t using TensorProduct.inductionOn with
@@ -139,17 +141,17 @@ noncomputable def globalSectionsTensorAlgEquiv :
 @[simp]
 lemma globalSectionsTensorAlgEquiv_tmul (a : globalSectionsAlg X) (b : globalSectionsAlg Y) :
     globalSectionsTensorAlgEquiv X Y (a ⊗ₜ b) =
-      ((algΓ (CommRingCat.of k)).map (fst X Y)).unop.hom a *
-        ((algΓ (CommRingCat.of k)).map (snd X Y)).unop.hom b := rfl
+      ((AlgebraicGeometry.algΓ (CommRingCat.of k)).map (fst X Y)).unop.hom a *
+        ((AlgebraicGeometry.algΓ (CommRingCat.of k)).map (snd X Y)).unop.hom b := rfl
 
 /-- **Künneth**: the global sections functor takes the product of two quasi-compact
 quasi-separated schemes over `Spec k` to a product in `(CommAlgCat k)ᵒᵖ`, i.e. to the tensor
 product of their global sections. -/
 noncomputable def isLimitAlgΓBinaryFan :
-    IsLimit (BinaryFan.mk ((algΓ (CommRingCat.of k)).map (fst X Y))
-      ((algΓ (CommRingCat.of k)).map (snd X Y))) :=
-  (tensorProductIsBinaryProduct ((algΓ (CommRingCat.of k)).obj X)
-      ((algΓ (CommRingCat.of k)).obj Y)).ofIsoLimit
+    IsLimit (BinaryFan.mk ((AlgebraicGeometry.algΓ (CommRingCat.of k)).map (fst X Y))
+      ((AlgebraicGeometry.algΓ (CommRingCat.of k)).map (snd X Y))) :=
+  (tensorProductIsBinaryProduct ((AlgebraicGeometry.algΓ (CommRingCat.of k)).obj X)
+      ((AlgebraicGeometry.algΓ (CommRingCat.of k)).obj Y)).ofIsoLimit
     (Cone.ext (CommAlgCat.isoMk (globalSectionsTensorAlgEquiv X Y)).op.symm (by
       rintro ⟨⟨⟩⟩
       · apply Quiver.Hom.unop_inj
@@ -171,7 +173,7 @@ variable (k) in
 /-- The global sections functor on schemes quasi-compact and quasi-separated over `Spec k`. -/
 noncomputable abbrev qcqsGlobalSections :
     (qcqsOverField k).FullSubcategory ⥤ (CommAlgCat (CommRingCat.of k))ᵒᵖ :=
-  (qcqsOverField k).ι ⋙ algΓ (CommRingCat.of k)
+  (qcqsOverField k).ι ⋙ AlgebraicGeometry.algΓ (CommRingCat.of k)
 
 /-- The global sections functor on schemes quasi-compact and quasi-separated over `Spec k`
 preserves the product of `X` and `Y`. -/
@@ -193,9 +195,9 @@ noncomputable def isTerminalQcqsGlobalSectionsTensorUnit :
   let A := ((qcqsGlobalSections k).obj (𝟙_ _)).unop
   have : IsIso (CommAlgCat.isInitialSelf.to A) := by
     rw [ConcreteCategory.isIso_iff_bijective]
-    change Function.Bijective ((Scheme.ΓSpecIso (CommRingCat.of k)).inv ≫
-      Scheme.Hom.appTop (𝟙 (Spec (CommRingCat.of k))))
-    rw [Scheme.Hom.id_appTop, Category.comp_id]
+    change Function.Bijective ((AlgebraicGeometry.Scheme.ΓSpecIso (CommRingCat.of k)).inv ≫
+      AlgebraicGeometry.Scheme.Hom.appTop (𝟙 (AlgebraicGeometry.Spec (CommRingCat.of k))))
+    rw [AlgebraicGeometry.Scheme.Hom.id_appTop, Category.comp_id]
     exact ConcreteCategory.bijective_of_isIso _
   exact (IsInitial.ofIso CommAlgCat.isInitialSelf (asIso (CommAlgCat.isInitialSelf.to A))).op
 
@@ -224,26 +226,26 @@ end Functor
 
 section Hopf
 
-variable {G : Scheme.{u}} (f : G ⟶ Spec (CommRingCat.of k)) [GrpObj (Over.mk f)]
+variable {G : AlgebraicGeometry.Scheme.{u}} (f : G ⟶ AlgebraicGeometry.Spec (CommRingCat.of k)) [GrpObj (Over.mk f)]
 
 /-- A group scheme over a field is quasi-separated over it, being separated (047L). -/
-instance quasiSeparated_of_grpObj_overField : QuasiSeparated f := by
-  have : IsSeparated f := (isSeparated_iff_isClosedImmersion_one f).2 inferInstance
+instance quasiSeparated_of_grpObj_overField : AlgebraicGeometry.QuasiSeparated f := by
+  have : AlgebraicGeometry.IsSeparated f := (isSeparated_iff_isClosedImmersion_one f).2 inferInstance
   infer_instance
 
 variable [CompactSpace G]
 
 /-- A group scheme over `Spec k` with quasi-compact underlying space is quasi-compact over
 `Spec k`. -/
-instance : QuasiCompact (Over.mk f).hom := (inferInstance : QuasiCompact f)
+instance : AlgebraicGeometry.QuasiCompact (Over.mk f).hom := (inferInstance : AlgebraicGeometry.QuasiCompact f)
 
 /-- A group scheme over `Spec k` is quasi-separated over `Spec k`. -/
-instance : QuasiSeparated (Over.mk f).hom := (inferInstance : QuasiSeparated f)
+instance : AlgebraicGeometry.QuasiSeparated (Over.mk f).hom := (inferInstance : AlgebraicGeometry.QuasiSeparated f)
 
 /-- A quasi-compact group scheme over `Spec k`, as an object of the category of schemes
 quasi-compact and quasi-separated over `Spec k`. -/
 noncomputable abbrev qcqsGroupObj : (qcqsOverField k).FullSubcategory :=
-  ⟨Over.mk f, (inferInstance : QuasiCompact f), (inferInstance : QuasiSeparated f)⟩
+  ⟨Over.mk f, (inferInstance : AlgebraicGeometry.QuasiCompact f), (inferInstance : AlgebraicGeometry.QuasiSeparated f)⟩
 
 attribute [local instance] Functor.Monoidal.ofChosenFiniteProducts in
 /-- The group structure of a quasi-compact group scheme over `Spec k`, in the full subcategory of
@@ -291,23 +293,23 @@ private theorem map_preimage_comp_of_eq_id {C D : Type*} [Category C] [Category 
 lemma counit_globalSectionsHopfAlgebra (a : Γ(G, ⊤)) :
     letI := globalSectionsHopfAlgebra f
     Coalgebra.counit (R := k) a =
-      (Scheme.ΓSpecIso (CommRingCat.of k)).hom (η[Over.mk f].left.appTop a) := by
+      (AlgebraicGeometry.Scheme.ΓSpecIso (CommRingCat.of k)).hom (η[Over.mk f].left.appTop a) := by
   let : (qcqsOverField k).ι.Monoidal := Functor.Monoidal.ofChosenFiniteProducts _
   let : (qcqsGlobalSections k).Monoidal := Functor.Monoidal.ofChosenFiniteProducts _
   have h1 : (qcqsOverField k).ι.map η[qcqsGroupObj f] = η[Over.mk f] :=
-    map_preimage_comp_of_eq_id _ _ _ (toUnit_unique (C := Over (Spec (CommRingCat.of k))) _ _)
+    map_preimage_comp_of_eq_id _ _ _ (toUnit_unique (C := Over (AlgebraicGeometry.Spec (CommRingCat.of k))) _ _)
   have h2 : ∀ x, (Functor.LaxMonoidal.ε (qcqsGlobalSections k)).unop.hom x =
-      (Scheme.ΓSpecIso (CommRingCat.of k)).hom x := by
+      (AlgebraicGeometry.Scheme.ΓSpecIso (CommRingCat.of k)).hom x := by
     intro x
-    obtain ⟨r, rfl⟩ : ∃ r, (Scheme.ΓSpecIso (CommRingCat.of k)).inv r = x :=
-      ⟨(Scheme.ΓSpecIso (CommRingCat.of k)).hom x,
-        Iso.hom_inv_id_apply (Scheme.ΓSpecIso (CommRingCat.of k))
-          (x : Γ(Spec (CommRingCat.of k), ⊤))⟩
+    obtain ⟨r, rfl⟩ : ∃ r, (AlgebraicGeometry.Scheme.ΓSpecIso (CommRingCat.of k)).inv r = x :=
+      ⟨(AlgebraicGeometry.Scheme.ΓSpecIso (CommRingCat.of k)).hom x,
+        Iso.hom_inv_id_apply (AlgebraicGeometry.Scheme.ΓSpecIso (CommRingCat.of k))
+          (x : Γ(AlgebraicGeometry.Spec (CommRingCat.of k), ⊤))⟩
     rw [Iso.inv_hom_id_apply]
     refine Eq.trans ?_ ((Functor.LaxMonoidal.ε (qcqsGlobalSections k)).unop.hom.commutes r)
     congr 1
   change (Functor.LaxMonoidal.ε (qcqsGlobalSections k) ≫
-    (algΓ (CommRingCat.of k)).map ((qcqsOverField k).ι.map η[qcqsGroupObj f])).unop.hom a = _
+    (AlgebraicGeometry.algΓ (CommRingCat.of k)).map ((qcqsOverField k).ι.map η[qcqsGroupObj f])).unop.hom a = _
   rw [h1]
   exact h2 _
 
@@ -334,12 +336,13 @@ lemma globalSectionsTensorAlgEquiv_comul (a : Γ(G, ⊤)) :
       exact ((map_add _ _ _).trans (congrArg₂ _ hs ht)).trans (map_add P.hom.unop.hom _ _).symm
   change globalSectionsTensorAlgEquiv (Over.mk f) (Over.mk f)
     ((Functor.LaxMonoidal.μ (qcqsGlobalSections k) (qcqsGroupObj f) (qcqsGroupObj f) ≫
-      (algΓ (CommRingCat.of k)).map ((qcqsOverField k).ι.map μ[qcqsGroupObj f])).unop.hom a) = _
+      (AlgebraicGeometry.algΓ (CommRingCat.of k)).map ((qcqsOverField k).ι.map μ[qcqsGroupObj f])).unop.hom a) = _
   rw [h1, Functor.Monoidal.μ_of_cartesianMonoidalCategory, h2]
-  change (P.hom ≫ P.inv ≫ (algΓ (CommRingCat.of k)).map μ[Over.mk f]).unop.hom a = _
+  change (P.hom ≫ P.inv ≫ (AlgebraicGeometry.algΓ (CommRingCat.of k)).map μ[Over.mk f]).unop.hom a = _
   rw [P.hom_inv_id_assoc]
   rfl
 
 end Hopf
 
 end AlgebraicGeometry
+end Stacks

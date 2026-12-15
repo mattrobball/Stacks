@@ -42,10 +42,11 @@ Let `X` be a geometrically connected smooth curve over a field `k`, `k̄` an alg
 * [Stacks Project, Tag 03VK](https://stacks.math.columbia.edu/tag/03VK)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
-open AlgebraicGeometry Stacks.GroupCohomology Stacks.Frobenius Stacks.EtaleCohomology
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
+open _root_.AlgebraicGeometry Stacks.GroupCohomology Stacks.Frobenius Stacks.EtaleCohomology
 
 universe u
 
@@ -345,3 +346,4 @@ end Canonical
 end AlgebraicGeometry
 
 end
+end Stacks

@@ -33,7 +33,7 @@ conormal sheaf when `i` is a regular immersion:
 @[expose] public noncomputable section
 
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits Opposite TensorProduct
-open AssociatedGraded Stacks.AlgebraicGeometry.ReflexiveModules
+open _root_.Stacks.AssociatedGraded Stacks.AlgebraicGeometry.ReflexiveModules
 open scoped Stacks.ProjectiveCompletion
 
 universe u
@@ -41,18 +41,18 @@ universe u
 /-! ### `Proj.map` and the structure morphisms to the degree-zero parts -/
 
 /-- `Proj.map` is compatible with structure maps into the degree-zero parts. -/
-theorem _root_.AlgebraicGeometry.Proj.map_toSpecZero_specMap {A B σ τ : Type u} [CommRing A]
+theorem _root_.Stacks.AlgebraicGeometry.Proj.map_toSpecZero_specMap {A B σ τ : Type u} [CommRing A]
     [CommRing B] [SetLike σ A] [AddSubgroupClass σ A] [SetLike τ B] [AddSubgroupClass τ B]
     {𝒜 : ℕ → σ} {ℬ : ℕ → τ} [GradedRing 𝒜] [GradedRing ℬ] (f : 𝒜 →+*ᵍ ℬ)
     (hf : HomogeneousIdeal.irrelevant ℬ ≤ (HomogeneousIdeal.irrelevant 𝒜).map f)
     {R : CommRingCat.{u}} (a : R ⟶ CommRingCat.of (𝒜 0)) (b : R ⟶ CommRingCat.of (ℬ 0))
     (hab : a ≫ CommRingCat.ofHom f.gradedZeroRingHom = b) :
     Proj.map f hf ≫ Proj.toSpecZero 𝒜 ≫ Spec.map a = Proj.toSpecZero ℬ ≫ Spec.map b := by
-  rw [AlgebraicGeometry.Proj.map_toSpecZero_assoc, ← Spec.map_comp, hab]
+  rw [Stacks.AlgebraicGeometry.Proj.map_toSpecZero_assoc, ← Spec.map_comp, hab]
 
 /-- A ring map into the degree-zero part followed by the degree-zero part of `f` is determined
 elementwise. -/
-theorem _root_.GradedRingHom.comp_gradedZeroRingHom_eq {A B σ τ : Type u} [CommRing A]
+theorem _root_.Stacks.GradedRingHom.comp_gradedZeroRingHom_eq {A B σ τ : Type u} [CommRing A]
     [CommRing B] [SetLike σ A] [AddSubgroupClass σ A] [SetLike τ B] [AddSubgroupClass τ B]
     {𝒜 : ℕ → σ} {ℬ : ℕ → τ} [GradedRing 𝒜] [GradedRing ℬ] (f : 𝒜 →+*ᵍ ℬ)
     {R : CommRingCat.{u}} (a : R ⟶ CommRingCat.of (𝒜 0)) (b : R ⟶ CommRingCat.of (ℬ 0))
@@ -85,7 +85,7 @@ identification of `V`. -/
 theorem specMap_infinityChartSectionsIso_infinityChartOver :
     Spec.map (infinityChartSectionsIso U).hom ≫ infinityChartOver U =
       (infinityChartAffineOpen U).property.fromSpec := by
-  have h := SpecMap_appIso_ΓSpecIso_fromSpec (infinityChartOver U)
+  have h := AlgebraicGeometry.SpecMap_appIso_ΓSpecIso_fromSpec (infinityChartOver U)
   refine (congrArg (Spec.map (infinityChartSectionsIso U).hom ≫ ·) h.symm).trans ?_
   change Spec.map (infinityChartSectionsIso U).hom ≫ (Spec.map (infinityChartSectionsIso U).inv ≫
     (infinityChartAffineOpen U).property.fromSpec) = _
@@ -331,10 +331,10 @@ theorem isIso_conormalDegreeOneSurjection_ofIsRegularImmersion :
 
 /-- For a regular immersion, `Sym(𝒩^∨) ⟶ Sym(𝒞_{Z/X,1})` is an isomorphism. -/
 theorem isIso_symmetricAlgebraSheafMap_conormalDegreeOneSurjection :
-    IsIso (Scheme.Modules.symmetricAlgebraSheafMap Z
+    IsIso (AlgebraicGeometry.Scheme.Modules.symmetricAlgebraSheafMap Z
       (VirtualNormalBundle.ofIsRegularImmersion i hi).conormalDegreeOneSurjection) := by
   have h := isIso_conormalDegreeOneSurjection_ofIsRegularImmersion i hi
-  exact Iso.isIso_hom ((Scheme.Modules.symmetricAlgebraSheafFunctor Z).mapIso
+  exact Iso.isIso_hom ((AlgebraicGeometry.Scheme.Modules.symmetricAlgebraSheafFunctor Z).mapIso
     (@asIso _ _ _ _ (VirtualNormalBundle.ofIsRegularImmersion i hi).conormalDegreeOneSurjection h))
 
 omit [IsLocallyNoetherian Z] in
@@ -358,7 +358,7 @@ def conormalSymmetricSectionsEquiv :
   haveI := isIso_symmetricAlgebraSheafMap_conormalDegreeOneSurjection i hi
   haveI := isIso_conormalSymmetricAlgebraSheafHom_of_isRegularImmersion i hi
   (Stacks.SymAlgSections.symSectionsRingEquiv _ (isAffineOpen_centrePreimage i U)).trans
-    ((algebraSheafAppEquiv (Scheme.Modules.symmetricAlgebraSheafMap Z
+    ((algebraSheafAppEquiv (AlgebraicGeometry.Scheme.Modules.symmetricAlgebraSheafMap Z
         (VirtualNormalBundle.ofIsRegularImmersion i hi).conormalDegreeOneSurjection)
           (op (i ⁻¹ᵁ U.val))).trans
       ((algebraSheafAppEquiv (Stacks.Conormal.conormalSymmetricAlgebraSheafHom i)
@@ -374,13 +374,13 @@ theorem conormalAlgebraSheafSectionsEquiv_of (n : ℕ)
         (DirectSum.of (fun k => AssociatedGraded.piece (M := Γ(X, U.val))
           (Stacks.Conormal.chartIdeal i U) k) n y) =
       (Stacks.Conormal.conormalAlgebra i).algebra.ungradedIncl (n : ℤ)
-        ((affineSectionsEquiv i U inferInstance).equiv n y) := by
+        ((AlgebraicGeometry.affineSectionsEquiv i U inferInstance).equiv n y) := by
   induction y using Submodule.Quotient.induction_on with
   | _ a =>
     have ha : (a : Γ(X, U.val)) ∈ Stacks.Conormal.chartIdeal i U ^ n := by simpa using a.property
     refine (Stacks.Conormal.conormalAlgebraSheafSectionsEquiv_of_mk i U inferInstance n a ha).trans
       ?_
-    exact congrArg _ ((affineSectionsEquiv i U inferInstance).map_mk n a).symm
+    exact congrArg _ ((AlgebraicGeometry.affineSectionsEquiv i U inferInstance).map_mk n a).symm
 
 
 /-- **The identification `Sym(Γ(𝒞)) ≅ Gr_I(A)` on a degree-one generator**, read in the sections
@@ -399,29 +399,29 @@ theorem conormalAlgebraSheafSectionsEquiv_conormalSymmetricSectionsEquiv_ι
     ((Stacks.Conormal.conormalAlgebraSheafSectionsEquiv i U inferInstance).symm
     ((algebraSheafAppEquiv (Stacks.Conormal.conormalSymmetricAlgebraSheafHom i)
         (op (i ⁻¹ᵁ U.val)))
-      ((algebraSheafAppEquiv (Scheme.Modules.symmetricAlgebraSheafMap Z φ) (op (i ⁻¹ᵁ U.val)))
+      ((algebraSheafAppEquiv (AlgebraicGeometry.Scheme.Modules.symmetricAlgebraSheafMap Z φ) (op (i ⁻¹ᵁ U.val)))
         (Stacks.SymAlgSections.symSectionsRingEquiv _ (isAffineOpen_centrePreimage i U)
           (SymmetricAlgebra.ι _ _ m))))) = _
   rw [RingEquiv.apply_symm_apply, algebraSheafAppEquiv_apply, algebraSheafAppEquiv_apply]
-  have hgen : ((Scheme.Modules.symmetricAlgebraUnitalHom Z φ).app 1).val.app (op (i ⁻¹ᵁ U.val))
-      ((Scheme.Modules.symmetricAlgebraGen Z _).val.app (op (i ⁻¹ᵁ U.val)) m) =
-      (Scheme.Modules.symmetricAlgebraGen Z (Stacks.Conormal.conormalSheafDegreeOne i)).val.app
+  have hgen : ((AlgebraicGeometry.Scheme.Modules.symmetricAlgebraUnitalHom Z φ).app 1).val.app (op (i ⁻¹ᵁ U.val))
+      ((AlgebraicGeometry.Scheme.Modules.symmetricAlgebraGen Z _).val.app (op (i ⁻¹ᵁ U.val)) m) =
+      (AlgebraicGeometry.Scheme.Modules.symmetricAlgebraGen Z (Stacks.Conormal.conormalSheafDegreeOne i)).val.app
         (op (i ⁻¹ᵁ U.val)) (φ.val.app (op (i ⁻¹ᵁ U.val)) m) :=
     congrArg (fun ψ => ψ.val.app (op (i ⁻¹ᵁ U.val)) m)
-      (Scheme.Modules.symmetricAlgebraGen_comp_symmetricAlgebraUnitalHom Z φ)
+      (AlgebraicGeometry.Scheme.Modules.symmetricAlgebraGen_comp_symmetricAlgebraUnitalHom Z φ)
   have h1 := Stacks.ProjectiveCompletion.symSectionsRingEquiv_ι
     (isAffineOpen_centrePreimage i U) m
-  have h2 : ((Scheme.Modules.symmetricAlgebraSheafMap Z φ).right.hom.app
+  have h2 : ((AlgebraicGeometry.Scheme.Modules.symmetricAlgebraSheafMap Z φ).right.hom.app
       (op (i ⁻¹ᵁ U.val))).hom (Stacks.ProjectiveCompletion.symGenSection _ (i ⁻¹ᵁ U.val) m) =
-      (Scheme.Modules.symmetricAlgebra Z (Stacks.Conormal.conormalSheafDegreeOne i)).ungradedIncl 1
-        ((Scheme.Modules.symmetricAlgebraGen Z (Stacks.Conormal.conormalSheafDegreeOne i)).val.app
+      (AlgebraicGeometry.Scheme.Modules.symmetricAlgebra Z (Stacks.Conormal.conormalSheafDegreeOne i)).ungradedIncl 1
+        ((AlgebraicGeometry.Scheme.Modules.symmetricAlgebraGen Z (Stacks.Conormal.conormalSheafDegreeOne i)).val.app
           (op (i ⁻¹ᵁ U.val)) (φ.val.app (op (i ⁻¹ᵁ U.val)) m)) :=
-    (Scheme.Modules.symmetricAlgebraSheafMap_ungradedIncl Z φ (op (i ⁻¹ᵁ U.val)) 1 _).trans
+    (AlgebraicGeometry.Scheme.Modules.symmetricAlgebraSheafMap_ungradedIncl Z φ (op (i ⁻¹ᵁ U.val)) 1 _).trans
       (congrArg _ hgen)
   have h3 : ((Stacks.Conormal.conormalSymmetricAlgebraSheafHom i).right.hom.app
       (op (i ⁻¹ᵁ U.val))).hom
-      ((Scheme.Modules.symmetricAlgebra Z (Stacks.Conormal.conormalSheafDegreeOne i)).ungradedIncl 1
-        ((Scheme.Modules.symmetricAlgebraGen Z (Stacks.Conormal.conormalSheafDegreeOne i)).val.app
+      ((AlgebraicGeometry.Scheme.Modules.symmetricAlgebra Z (Stacks.Conormal.conormalSheafDegreeOne i)).ungradedIncl 1
+        ((AlgebraicGeometry.Scheme.Modules.symmetricAlgebraGen Z (Stacks.Conormal.conormalSheafDegreeOne i)).val.app
           (op (i ⁻¹ᵁ U.val)) (φ.val.app (op (i ⁻¹ᵁ U.val)) m))) =
       (Stacks.Conormal.conormalAlgebra i).algebra.ungradedIncl 1 (φ.val.app (op (i ⁻¹ᵁ U.val)) m) :=
     (SheafOfModules.GradedAlgebra.ungradedIncl_ungradedSheafMap _ 1 _).trans
@@ -436,7 +436,7 @@ theorem conormalSymmetricSectionsEquiv_ι
     conormalSymmetricSectionsEquiv i U hi (SymmetricAlgebra.ι _ _ m) =
       DirectSum.of (fun k => AssociatedGraded.piece (M := Γ(X, U.val))
         (Stacks.Conormal.chartIdeal i U) k) 1
-        (((affineSectionsEquiv i U inferInstance).equiv 1).symm
+        (((AlgebraicGeometry.affineSectionsEquiv i U inferInstance).equiv 1).symm
           ((VirtualNormalBundle.ofIsRegularImmersion i hi).conormalDegreeOneSurjection.app
             (i ⁻¹ᵁ U.val) m)) := by
   refine (Stacks.Conormal.conormalAlgebraSheafSectionsEquiv i U inferInstance).injective ?_
@@ -452,7 +452,7 @@ theorem exists_conormalSymmetricSectionsEquiv_ι_eq
       conormalSymmetricSectionsEquiv i U hi (SymmetricAlgebra.ι _ _ m) =
         classOfPow _ 1 ⟨x, by simpa using hx⟩ := by
   obtain ⟨y, hy⟩ := Submodule.Quotient.mk_surjective _
-    (((affineSectionsEquiv i U inferInstance).equiv 1).symm
+    (((AlgebraicGeometry.affineSectionsEquiv i U inferInstance).equiv 1).symm
       ((VirtualNormalBundle.ofIsRegularImmersion i hi).conormalDegreeOneSurjection.app
         (i ⁻¹ᵁ U.val) m))
   refine ⟨(y : Γ(X, U.val)), by simpa using y.property, ?_⟩
@@ -476,7 +476,7 @@ theorem conormalSymmetricSectionsEquiv_algebraMap (r : Γ(X, U.val)) :
   change (Stacks.Conormal.conormalAlgebraSheafSectionsEquiv i U inferInstance).symm
     ((algebraSheafAppEquiv (Stacks.Conormal.conormalSymmetricAlgebraSheafHom i)
         (op (i ⁻¹ᵁ U.val)))
-      ((algebraSheafAppEquiv (Scheme.Modules.symmetricAlgebraSheafMap Z φ) (op (i ⁻¹ᵁ U.val)))
+      ((algebraSheafAppEquiv (AlgebraicGeometry.Scheme.Modules.symmetricAlgebraSheafMap Z φ) (op (i ⁻¹ᵁ U.val)))
         (Stacks.SymAlgSections.symSectionsRingEquiv _ (isAffineOpen_centrePreimage i U)
           (algebraMap _ _ ((i.app U.val).hom r))))) = _
   rw [RingEquiv.symm_apply_eq, Stacks.Blowup.gradeZeroRingHom_apply,
@@ -945,7 +945,7 @@ theorem centreChartRestrict_comp_exceptionalChartGradedHom {V : X.affineOpens} (
           (isAffineOpen_centrePreimage i U)).symm (SymmetricAlgebra.ι _ _ n) =
           DirectSum.of ((completionAlgebra (dualSheaf
             (VirtualNormalBundle.ofIsRegularImmersion i hi).bundle)).sectionPieces (i ⁻¹ᵁ U.val)) 1
-            ((Scheme.Modules.symmetricAlgebraGen Z (Stacks.ProjectiveCompletion.completionModule
+            ((AlgebraicGeometry.Scheme.Modules.symmetricAlgebraGen Z (Stacks.ProjectiveCompletion.completionModule
               (dualSheaf (VirtualNormalBundle.ofIsRegularImmersion i hi).bundle))).val.app
                 (op (i ⁻¹ᵁ U.val)) n) :=
         (RingEquiv.symm_apply_eq _).2
@@ -955,12 +955,12 @@ theorem centreChartRestrict_comp_exceptionalChartGradedHom {V : X.affineOpens} (
           (VirtualNormalBundle.ofIsRegularImmersion i hi).bundle)).resRingHom (i.preimage_mono h)
           (DirectSum.of ((completionAlgebra (dualSheaf
             (VirtualNormalBundle.ofIsRegularImmersion i hi).bundle)).sectionPieces (i ⁻¹ᵁ U.val)) 1
-            ((Scheme.Modules.symmetricAlgebraGen Z (Stacks.ProjectiveCompletion.completionModule
+            ((AlgebraicGeometry.Scheme.Modules.symmetricAlgebraGen Z (Stacks.ProjectiveCompletion.completionModule
               (dualSheaf (VirtualNormalBundle.ofIsRegularImmersion i hi).bundle))).val.app
                 (op (i ⁻¹ᵁ U.val)) n)) =
           DirectSum.of ((completionAlgebra (dualSheaf
             (VirtualNormalBundle.ofIsRegularImmersion i hi).bundle)).sectionPieces (i ⁻¹ᵁ V.val)) 1
-            ((Scheme.Modules.symmetricAlgebraGen Z (Stacks.ProjectiveCompletion.completionModule
+            ((AlgebraicGeometry.Scheme.Modules.symmetricAlgebraGen Z (Stacks.ProjectiveCompletion.completionModule
               (dualSheaf (VirtualNormalBundle.ofIsRegularImmersion i hi).bundle))).val.app
                 (op (i ⁻¹ᵁ V.val))
               ((Stacks.ProjectiveCompletion.completionModule (dualSheaf
@@ -972,7 +972,7 @@ theorem centreChartRestrict_comp_exceptionalChartGradedHom {V : X.affineOpens} (
             (VirtualNormalBundle.ofIsRegularImmersion i hi).bundle)).sectionPieces
               (i ⁻¹ᵁ V.val)) 1)
             (PresheafOfModules.naturality_apply
-              (Scheme.Modules.symmetricAlgebraGen Z (Stacks.ProjectiveCompletion.completionModule
+              (AlgebraicGeometry.Scheme.Modules.symmetricAlgebraGen Z (Stacks.ProjectiveCompletion.completionModule
                 (dualSheaf (VirtualNormalBundle.ofIsRegularImmersion i hi).bundle))).val
                   (homOfLE (i.preimage_mono h)).op n).symm)
       have e2 := congrArg (exceptionalChartSymEquiv i V hi)

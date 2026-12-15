@@ -51,7 +51,7 @@ rewriting.
 @[expose] public section
 
 open CategoryTheory MonoidalCategory Opposite
-open AlgebraicGeometry AlgebraicGeometry.RingedSite
+open _root_.Stacks.AlgebraicGeometry _root_.Stacks.AlgebraicGeometry.RingedSite
 open CochainComplex.HomComplex
 open Stacks.Cohomology.InternalHom
 

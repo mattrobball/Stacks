@@ -114,14 +114,14 @@ map of the closed immersion below computable. -/
 def reesPullbackRelativeSpecIso :
     ((Over.pullback X.hom).obj (Over.mk (reesSpecToBase I)) : Over X.left) ≅
       Over.mk (relativeSpecToBase (reesPullbackAlgebra I X)) :=
-  relativeSpecOverIsoOfAlgebraIso _ (reesPullbackAlgebra I X)
+  AlgebraicGeometry.relativeSpecOverIsoOfAlgebraIso _ (reesPullbackAlgebra I X)
     (reesPullbackAlgebraIso I X).symm
 
 /-- **`X' = Spec_X(⨁ₙ ℐⁿ) ⟶ Spec(B) ×_{Spec A} X`**, as a morphism over `X`. -/
 def reesClosedImmersionOver :
     (Over.mk (relativeSpecToBase (reesAlgebraSheaf (baseIdealSheaf A I X.hom))) : Over X.left) ⟶
       (Over.pullback X.hom).obj (Over.mk (reesSpecToBase I)) :=
-  relativeSpecMapOfAlgebraHom (reesPullbackAlgebra I X)
+  AlgebraicGeometry.relativeSpecMapOfAlgebraHom (reesPullbackAlgebra I X)
       (reesAlgebraSheaf (baseIdealSheaf A I X.hom)) (baseReesComapPullbackHom I X) ≫
     (reesPullbackRelativeSpecIso I X).inv
 
@@ -129,13 +129,13 @@ def reesClosedImmersionOver :
 comparison `reesPullbackRelativeSpecIso`. -/
 theorem reesClosedImmersionOver_eq :
     reesClosedImmersionOver I X =
-      relativeSpecMapOfAlgebraHom (reesPullbackAlgebra I X)
+      AlgebraicGeometry.relativeSpecMapOfAlgebraHom (reesPullbackAlgebra I X)
           (reesAlgebraSheaf (baseIdealSheaf A I X.hom)) (baseReesComapPullbackHom I X) ≫
         (reesPullbackRelativeSpecIso I X).inv :=
   rfl
 
 /-- **`X' ⟶ Spec(B) ×_{Spec A} X`.** -/
-def reesClosedImmersion : (reesRelativeSpec I X).left ⟶ pullback (reesSpecToBase I) X.hom :=
+def reesClosedImmersion : (reesRelativeSpec I X).left ⟶ Limits.pullback (reesSpecToBase I) X.hom :=
   (reesClosedImmersionOver I X).left
 
 /-- **It is a closed immersion**: the first factor is one because
@@ -155,7 +155,7 @@ theorem isClosedImmersion_reesClosedImmersion :
 [Stacks, Tag 01S8], whose algebra map is computed. -/
 theorem reesPullbackRelativeSpecIso_inv :
     (reesPullbackRelativeSpecIso I X).inv =
-      fromRelativeSpecOfAlgebraIso _ (reesPullbackAlgebra I X)
+      AlgebraicGeometry.fromRelativeSpecOfAlgebraIso _ (reesPullbackAlgebra I X)
         (reesPullbackAlgebraIso I X).symm :=
   rfl
 
@@ -165,7 +165,7 @@ attribute [local irreducible] reesPullbackAlgebraIso reesPullbackRelativeSpecIso
 theorem pushforwardAlgebraMap_reesClosedImmersionOver_comp :
     pushforwardAlgebraMap (reesClosedImmersionOver I X) =
       pushforwardAlgebraMap ((reesPullbackRelativeSpecIso I X).inv) ≫
-        pushforwardAlgebraMap (relativeSpecMapOfAlgebraHom (reesPullbackAlgebra I X)
+        pushforwardAlgebraMap (AlgebraicGeometry.relativeSpecMapOfAlgebraHom (reesPullbackAlgebra I X)
           (reesAlgebraSheaf (baseIdealSheaf A I X.hom)) (baseReesComapPullbackHom I X)) :=
   (congrArg pushforwardAlgebraMap (reesClosedImmersionOver_eq I X)).trans
     (pushforwardAlgebraMap_comp _ _)
@@ -176,17 +176,17 @@ theorem pushforwardAlgebraMap_reesPullbackRelativeSpecIso_inv :
       (reesPullbackAlgebraIso I X).symm.hom ≫
         (pushforwardAlgebraIso (reesPullbackAlgebra I X)).inv :=
   (congrArg (fun u => pushforwardAlgebraMap u) (reesPullbackRelativeSpecIso_inv I X)).trans
-    (pushforwardAlgebraMap_fromRelativeSpecOfAlgebraIso _ (reesPullbackAlgebra I X)
+    (AlgebraicGeometry.pushforwardAlgebraMap_fromRelativeSpecOfAlgebraIso _ (reesPullbackAlgebra I X)
       (reesPullbackAlgebraIso I X).symm)
 
 /-- The algebra map of the relative spectrum of `ψ` is `ψ`. -/
 theorem pushforwardAlgebraMap_relativeSpecMap_baseReesComapPullbackHom :
-    pushforwardAlgebraMap (relativeSpecMapOfAlgebraHom (reesPullbackAlgebra I X)
+    pushforwardAlgebraMap (AlgebraicGeometry.relativeSpecMapOfAlgebraHom (reesPullbackAlgebra I X)
         (reesAlgebraSheaf (baseIdealSheaf A I X.hom)) (baseReesComapPullbackHom I X)) =
       (pushforwardAlgebraIso (reesPullbackAlgebra I X)).hom ≫
         baseReesComapPullbackHom I X ≫
         (pushforwardAlgebraIso (reesAlgebraSheaf (baseIdealSheaf A I X.hom))).inv :=
-  pushforwardAlgebraMap_relativeSpecMapOfAlgebraHom _ _ _
+  AlgebraicGeometry.pushforwardAlgebraMap_relativeSpecMapOfAlgebraHom _ _ _
 
 /-- **The algebra map of the closed immersion is `ψ`**, between the two identifications. This is
 the point of building the closed immersion out of `overHomOfAlgebraHom`: its ring map on global

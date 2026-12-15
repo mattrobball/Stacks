@@ -61,9 +61,10 @@ version, Stacks 0E2H, run over `A ⊗_R A` (see
 * [Stacks Project, Tag 0E2N](https://stacks.math.columbia.edu/tag/0E2N)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 open Stacks.Cohomology.DerivedAdjunctionOnRingedSpaces (derivedPullback)
 
 universe u
@@ -71,16 +72,17 @@ universe u
 attribute [local instance 10000] HasDerivedCategory.standard
 
 namespace AlgebraicGeometry.Scheme.Hom
+open scoped _root_.AlgebraicGeometry _root_.AlgebraicGeometry.Scheme _root_.AlgebraicGeometry.Scheme.Hom
 
 attribute [local instance] DiagonalOpen.isOpenImmersion DiagonalOpen.isClosedImmersion
 
 /-- `L pr₁^*M|_{W'}` has Tor amplitude bounded below relative to `f × f : W' ⟶ W`, locally on
 `W'`, for `M` `X`-perfect. -/
-theorem DiagonalOpen.locallyHasRelativeTorAmplitudeGE_compProd {X Y S : Scheme.{u}}
-    {g : X ⟶ S} {f : Y ⟶ X} [Flat f] [LocallyOfFinitePresentation f] (Dg : DiagonalOpen g)
+theorem DiagonalOpen.locallyHasRelativeTorAmplitudeGE_compProd {X Y S : AlgebraicGeometry.Scheme.{u}}
+    {g : X ⟶ S} {f : Y ⟶ X} [AlgebraicGeometry.Flat f] [AlgebraicGeometry.LocallyOfFinitePresentation f] (Dg : DiagonalOpen g)
     (Df : DiagonalOpen f) (M : DerivedCategory Y.Modules)
-    (hM : f.IsPerfectRelativeTo (RingedSpace.canonicalCertifiedDerivedSheafTensoringFamily
-      (RingedSpace.inverseImage X.toRingedSpace f.base)) M) :
+    (hM : (IsPerfectRelativeTo f (RingedSpace.canonicalCertifiedDerivedSheafTensoringFamily
+      (RingedSpace.inverseImage X.toRingedSpace f.base)) M)) :
     Stacks.Cohomology.DerivedInternalHomPullback.LocallyHasRelativeTorAmplitudeGE
       (Dg.compProd Df).toLRSHom.toShHom ((Dg.comp Df).derivedPullbackProj M) :=
   Dg.exists_isGE_restrict_tensor_derivedPullbackProj Df M hM
@@ -95,8 +97,8 @@ needs Tor amplitude of `Lq^*M` over `𝒪_{Y ×_S Y}`; this fails for `X = S = S
 `Y = Spec B`, `B` Artinian non-Gorenstein, `M = ω_B`. The proof here uses instead the Tor
 amplitude of `Lq^*M` relative to `f × f`, as the algebraic version 0E2H does over `A ⊗_R A`. -/
 @[stacks 0E30]
-theorem IsRelativeDualizingComplex.comp {X Y S : Scheme.{u}} (g : X ⟶ S) (f : Y ⟶ X)
-    [Flat g] [LocallyOfFinitePresentation g] [Flat f] [LocallyOfFinitePresentation f]
+theorem IsRelativeDualizingComplex.comp {X Y S : AlgebraicGeometry.Scheme.{u}} (g : X ⟶ S) (f : Y ⟶ X)
+    [AlgebraicGeometry.Flat g] [AlgebraicGeometry.LocallyOfFinitePresentation g] [AlgebraicGeometry.Flat f] [AlgebraicGeometry.LocallyOfFinitePresentation f]
     {Dg : DiagonalOpen g} {K : DerivedCategory X.Modules}
     {ξ : Dg.diagonalObject ⟶ Dg.derivedPullbackProj K}
     (hK : IsRelativeDualizingComplex g (RingedSpace.canonicalCertifiedDerivedSheafTensoringFamily
@@ -118,7 +120,7 @@ theorem IsRelativeDualizingComplex.comp {X Y S : Scheme.{u}} (g : X ⟶ S) (f : 
   have hdiag0 :=
     open Stacks.Cohomology.DerivedInternalHomPullback in
     isIso_derivedTensorHomDiagonal_derivedPullback_of_locallyHasRelativeTorAmplitudeGE
-      (Dg.compProd Df).toLRSHom.toShHom (fun w => Flat.stalkMap (Dg.compProd Df) w)
+      (Dg.compProd Df).toLRSHom.toShHom (fun w => AlgebraicGeometry.Flat.stalkMap (Dg.compProd Df) w)
       (Stacks.Duality.TensorHomTorAmplitude.pushforwardDerivedStructureSheaf Dg.diagQuotient)
       (Scheme.isPseudoCoherent_pushforward_derivedStructureSheaf Dg.diag Dg.pseudoCoherent_diag)
       (Dg.derivedPullbackProj K)
@@ -139,3 +141,4 @@ theorem IsRelativeDualizingComplex.comp {X Y S : Scheme.{u}} (g : X ⟶ S) (f : 
 end AlgebraicGeometry.Scheme.Hom
 
 end
+end Stacks

@@ -75,9 +75,10 @@ comparison of base rings for a commutative square, which for a composite is the 
   of modules.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits TopologicalSpace
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.CategoryTheory.Limits TopologicalSpace
 open RingedSpaceModuleAdjunction
 open Stacks.Cohomology.DerivedAdjunctionOnRingedSpaces
 open Stacks.DerivedPullback.Composition (derivedPullbackComparisonOnComplex)
@@ -145,3 +146,4 @@ def derivedPullbackNaiveCotangentComparison (f : X ⟶ S) (t : S ⟶ S') :
 end AlgebraicGeometry.RingedSpaceThickening
 
 end
+end Stacks

@@ -166,7 +166,7 @@ def rightDerivedSectionsOnAffineComplementIso' (n : ℕ) :
         ModuleCat.restrictScalars (complementSectionsRingHom A I) :=
   let _ : (ModuleCat.restrictScalars (complementSectionsRingHom A I)).PreservesHomology :=
     Stacks.Cohomology.CechAcyclic.preservesHomology_restrictScalars _
-  Functor.rightDerivedCompIso
+  CategoryTheory.Functor.rightDerivedCompIso
     (SheafOfModules.evaluation.{u} (Spec (CommRingCat.of A)).ringCatSheaf
       (op (complementZeroLocus A I)))
     (ModuleCat.restrictScalars (complementSectionsRingHom A I)) n

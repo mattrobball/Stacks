@@ -103,11 +103,11 @@ Stacks 0DX3 along `V(I)` together with the closures of the other associated poin
 and `F'` is the kernel of the quotient map, whose stalk at `x₀` vanishes. -/
 theorem exists_shortExact_associatedPoints_subset_singleton
     (A : Type u) [CommRing A] [IsNoetherianRing A] (I a : Ideal A)
-    (F : (complementZeroLocus A a : Scheme).Modules) [F.IsCoherent]
+    (F : (complementZeroLocus A a : Scheme).Modules) [(Root.SheafOfModules.IsCoherent F)]
     (hne : (associatedPointsOffVanishing A I a F).Nonempty) :
     ∃ (F' F'' : (complementZeroLocus A a : Scheme).Modules) (i : F' ⟶ F) (p : F ⟶ F'')
       (w : i ≫ p = 0) (x₀ : (complementZeroLocus A a : Scheme)),
-      (ShortComplex.mk i p w).ShortExact ∧ F'.IsCoherent ∧ F''.IsCoherent ∧
+      (ShortComplex.mk i p w).ShortExact ∧ (Root.SheafOfModules.IsCoherent F') ∧ (Root.SheafOfModules.IsCoherent F'') ∧
       x₀ ∈ Stacks.Divisors.associatedPoints F ∧ ¬ I ≤ x₀.val.asIdeal ∧
       Stacks.Divisors.associatedPoints F'' ⊆ {x₀} ∧
       Stacks.Divisors.associatedPoints F' ⊆ Stacks.Divisors.associatedPoints F ∧
@@ -130,10 +130,10 @@ theorem exists_shortExact_associatedPoints_subset_singleton
     rintro (h | ⟨x, hx, hxne, hxle⟩)
     · exact hx₀S.2 h
     · exact hxne (Subtype.ext (PrimeSpectrum.ext (le_antisymm hxle (hx₀min hx hxle))))
-  let F'' := depthOneQuotient (complementZeroLocus A a : Scheme) T hTstab F
-  let g := toDepthOneQuotient (complementZeroLocus A a : Scheme) T hTstab F
-  have hspec := depthOneQuotient_spec (complementZeroLocus A a : Scheme) T hTstab F
-  have hF''c : F''.IsCoherent := hspec.1
+  let F'' := AlgebraicGeometry.depthOneQuotient (complementZeroLocus A a : Scheme) T hTstab F
+  let g := AlgebraicGeometry.toDepthOneQuotient (complementZeroLocus A a : Scheme) T hTstab F
+  have hspec := AlgebraicGeometry.depthOneQuotient_spec (complementZeroLocus A a : Scheme) T hTstab F
+  have hF''c : (Root.SheafOfModules.IsCoherent F'') := hspec.1
   have _ : Epi g := hspec.2.1
   have hnotass : ∀ y, y ∈ T → y ∉ Stacks.Divisors.associatedPoints F'' := fun y hy =>
     Stacks.Divisors.notMem_associatedPoints_of_one_le_depth F'' y (hspec.2.2.2 y hy)
@@ -182,7 +182,7 @@ theorem exists_shortExact_associatedPoints_subset_singleton
         fun hcon => hx₀notF' (hcon hx₀S)⟩ hSfin
   exact ⟨kernel g, F'', kernel.ι g, g, kernel.condition g, x₀,
     CategoryTheory.ShortComplex.shortExact_mk_kernel_ι g,
-    _root_.SheafOfModules.kernel_isCoherent g, hF''c, hx₀S.1, hx₀S.2, hAss'',
+    SheafOfModules.kernel_isCoherent g, hF''c, hx₀S.1, hx₀S.2, hAss'',
     AlgebraicGeometry.associatedPoints_subset_of_mono (kernel.ι g), hlt⟩
 
 /-- **The induction of the proof of Stacks 0H49.** Over a Noetherian, `f`-adically complete,
@@ -195,9 +195,9 @@ theorem isIso_comparisonMap_span_singleton_of_associatedPoints
     (hcat : Ring.IsUniversallyCatenary A)
     (hfib : ∀ (z : Spec (CommRingCat.of A))
       (q : PrimeSpectrum ((Spec (CommRingCat.of A)).presheaf.stalk z)),
-      HasSerreCondition ((Spec (CommRingCat.of A)).completedLocalRing z
+      HasSerreCondition ((AlgebraicGeometry.Scheme.completedLocalRing (Spec (CommRingCat.of A)) z)
         ⊗[(Spec (CommRingCat.of A)).presheaf.stalk z] q.asIdeal.ResidueField) 1) :
-    ∀ (n : ℕ) (F : (complementZeroLocus A a : Scheme).Modules) [F.IsCoherent],
+    ∀ (n : ℕ) (F : (complementZeroLocus A a : Scheme).Modules) [(Root.SheafOfModules.IsCoherent F)],
       associatedRank A (Ideal.span {f}) a F = n →
       (∀ x : (complementZeroLocus A a : Scheme),
         x ∈ Stacks.Divisors.associatedPoints F → f ∉ x.val.asIdeal →
@@ -259,7 +259,7 @@ module documentation for the rest of the argument. -/
 @[stacks 0H49]
 theorem isIso_comparisonMap_span_singleton_of_two_lt_closureLocalDimension
     (A : Type u) [CommRing A] [IsNoetherianRing A] (a : Ideal A) (f : A) (_hf : f ∈ a)
-    (F : (complementZeroLocus A a : Scheme).Modules) [F.IsCoherent]
+    (F : (complementZeroLocus A a : Scheme).Modules) [(Root.SheafOfModules.IsCoherent F)]
     (hcomplete : IsAdicComplete (Ideal.span {f}) A)
     (hdualizing : ∃ K : DerivedCategory (ModuleCat.{v} A), Dualizing.IsDualizingComplex K)
     (hdimension : ∀ x : (complementZeroLocus A a : Scheme),

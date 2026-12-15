@@ -38,7 +38,7 @@ open AlgebraicGeometry.SmallEtale
 
 attribute [local instance] moduleCat_hasLimitsOfSize
 
-variable (B : BigEtaleSite.{u}) (X : Scheme.{u}) (hX : B.Contains X) (U : SmallEtale B X hX)
+variable (B : AlgebraicGeometry.BigEtaleSite.{u}) (X : Scheme.{u}) (hX : B.Contains X) (U : AlgebraicGeometry.SmallEtale B X hX)
   [IsFinite (B.inclusion.map U.obj.hom)] (Λ : Type v) [Ring Λ]
 
 /-- **For a finite étale morphism `π = (U ⟶ X)` of a big étale site, direct image of sheaves of
@@ -49,14 +49,14 @@ def etaleModuleDirectImageRestrictionAdjOfSmallEtale :
     etaleModuleDirectImage.{u, v} Λ (B.inclusion.map U.obj.hom) ⊣
       etaleModuleRestriction.{u, v} Λ (B.inclusion.map U.obj.hom) := by
   letI : Etale (B.inclusion.map U.obj.hom) := U.property
-  letI : (Scheme.Etale.smallEtaleCompose (B.inclusion.map U.obj.hom)).IsContinuous
+  letI : (AlgebraicGeometry.Scheme.Etale.smallEtaleCompose (B.inclusion.map U.obj.hom)).IsContinuous
       U.obj.left.obj.smallEtaleTopology X.smallEtaleTopology :=
-    Scheme.Etale.smallEtaleCompose_isContinuous _
+    AlgebraicGeometry.Scheme.Etale.smallEtaleCompose_isContinuous _
   let A := ModuleCat.{max (u + 1) v} Λ
   let eX := (sheafEquiv B X hX A).symm
   let eT := (sheafEquiv B U.obj.left.obj U.obj.left.property A).symm
-  let adjB := (moduleExtensionByZeroAdjunction B X hX U Λ).ofNatIsoLeft
-    (moduleExtensionByZeroIsoPushforward B X hX U Λ)
+  let adjB := (AlgebraicGeometry.moduleExtensionByZeroAdjunction B X hX U Λ).ofNatIsoLeft
+    (AlgebraicGeometry.moduleExtensionByZeroIsoPushforward B X hX U Λ)
   let adj := eT.toAdjunction.comp (adjB.comp eX.symm.toAdjunction)
   let iso₁ := toEtaleSitePushforwardBaseChangeIso B (S := ⟨X, hX⟩) U.obj.hom A
   let iso₂ := (toEtaleSiteRestrictionIso B X hX U A).symm
@@ -70,7 +70,7 @@ def etaleModuleDirectImageRestrictionAdjOfSmallEtale :
 /-- A finite étale morphism into a scheme of a big étale site, as an object of the bounded small
 étale site of its target. -/
 def smallEtaleObjOfFiniteEtale {Y : Scheme.{u}} (π : Y ⟶ X) [IsFinite π] [Etale π] :
-    SmallEtale B X hX :=
+    AlgebraicGeometry.SmallEtale B X hX :=
   ⟨Over.mk (Y := B.obj Y (B.contains_of_finiteEtale π ⟨inferInstance, inferInstance⟩ hX))
     (ObjectProperty.homMk π), (inferInstance : Etale π)⟩
 
@@ -86,8 +86,8 @@ variable (Λ : Type v) [Ring Λ] {X Y : Scheme.{u}} (π : Y ⟶ X) [IsFinite π]
 modules on Mathlib's small étale sites: `π_* ⊣ π^{-1}` ([Stacks, Tag 03S7]). -/
 def etaleModuleDirectImageRestrictionAdj :
     etaleModuleDirectImage.{u, v} Λ π ⊣ etaleModuleRestriction.{u, v} Λ π :=
-  let B := BigEtaleSite.containing X
-  let hX : B.Contains X := BigEtaleSite.contains_containing X
+  let B := AlgebraicGeometry.BigEtaleSite.containing X
+  let hX : B.Contains X := AlgebraicGeometry.BigEtaleSite.contains_containing X
   haveI : IsFinite (B.inclusion.map (smallEtaleObjOfFiniteEtale B X hX π).obj.hom) :=
     inferInstanceAs (IsFinite π)
   etaleModuleDirectImageRestrictionAdjOfSmallEtale B X hX (smallEtaleObjOfFiniteEtale B X hX π) Λ

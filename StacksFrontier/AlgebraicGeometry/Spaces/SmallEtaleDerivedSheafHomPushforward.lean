@@ -31,18 +31,20 @@ identified by Stacks 07A4. The isomorphism is the conjugate of that identificati
 * [Stacks Project, Tag 08J8](https://stacks.math.columbia.edu/tag/08J8)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 open Stacks.Cohomology.DerivedPushforward (derivedPushforward)
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance 10000] HasDerivedCategory.standard
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S} {X X' : AlgebraicSpaces B S hS}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S} {X X' : AlgebraicSpaces B S hS}
 
 /-- **Stacks 07A4 in the first variable**: `Lg^*(T ⊗^L M) ≅ Lg^*T ⊗^L Lg^*M`, naturally in `T`,
 read off the bifunctorial isomorphism `smallEtaleDerivedPullbackTensorIso`. -/
@@ -85,3 +87,4 @@ def derivedModulePushforwardSheafHomIso (g : X' ⟶ X)
 end AlgebraicGeometry.Space
 
 end
+end Stacks

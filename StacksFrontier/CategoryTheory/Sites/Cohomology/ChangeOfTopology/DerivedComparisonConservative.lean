@@ -127,12 +127,12 @@ def derivedPlusComparisonSquareIso (S : CohomologyComparison C) {X Y : C} (f : X
       (abelianComparisonAdjunction S.fineCoverage S.coarseCoverage S.coarse_le_fine X)
   let e₁ : (ff ⋙ εY).rightDerivedFunctorPlus ≅
       ff.rightDerivedFunctorPlus ⋙ εY.rightDerivedFunctorPlus :=
-    Functor.rightDerivedFunctorPlusCompIsoOfRightAcyclic ff εY fun I hI ↦
-      Functor.rightAcyclic_obj_of_preservesInjectiveObjects ff εY I hI
+    CategoryTheory.Functor.rightDerivedFunctorPlusCompIsoOfRightAcyclic ff εY fun I hI ↦
+      CategoryTheory.Functor.rightAcyclic_obj_of_preservesInjectiveObjects ff εY I hI
   let e₂ : (εX ⋙ fc).rightDerivedFunctorPlus ≅
       εX.rightDerivedFunctorPlus ⋙ fc.rightDerivedFunctorPlus :=
-    Functor.rightDerivedFunctorPlusCompIsoOfRightAcyclic εX fc fun I hI ↦
-      Functor.rightAcyclic_obj_of_preservesInjectiveObjects εX fc I hI
+    CategoryTheory.Functor.rightDerivedFunctorPlusCompIsoOfRightAcyclic εX fc fun I hI ↦
+      CategoryTheory.Functor.rightAcyclic_obj_of_preservesInjectiveObjects εX fc I hI
   let e₀ : (ff ⋙ εY).rightDerivedFunctorPlus ≅ (εX ⋙ fc).rightDerivedFunctorPlus :=
     Iso.refl _
   e₁.symm ≪≫ e₀ ≪≫ e₂

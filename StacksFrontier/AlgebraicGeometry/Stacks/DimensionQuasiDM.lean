@@ -240,15 +240,17 @@ is a natural number already, the defining condition of Stacks 0AFN requiring it.
 * [Stacks Project, Tag 0DS5](https://stacks.math.columbia.edu/tag/0DS5)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 universe u w
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- Subtracting a relative dimension `d` from a finite dimension `m` of an algebraic space with
 `d ≤ m` leaves a non-negative value. -/
@@ -364,3 +366,4 @@ theorem zero_le_dimension (𝒳 : AlgebraicStacks.{u, w} B S hS)
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

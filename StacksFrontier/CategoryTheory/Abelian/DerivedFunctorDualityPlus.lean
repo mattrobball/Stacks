@@ -38,11 +38,13 @@ of derived categories.
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 namespace CategoryTheory
 
 namespace Equivalence
+open scoped _root_.CategoryTheory.Equivalence
 
 variable {C : Type*} [Category* C] [Abelian C] [EnoughInjectives C]
   {A : Type*} [Category* A] [Abelian A] {A' : Type*} [Category* A'] [Abelian A']
@@ -55,13 +57,14 @@ derived functors `CategoryTheory.Functor.rightDerivedPlus` of the library:
 def leftDerivedCompRightDerivedPlusIsoOfAntiEquivalence (e : Cᵒᵖ ≌ C') (F : C ⥤ A)
     [F.Additive] (F' : C' ⥤ A') [F'.Additive] (δ : Aᵒᵖ ⥤ A') [δ.Additive]
     [δ.PreservesHomology] (α : e.functor ⋙ F' ≅ F.op ⋙ δ) (n : ℕ) :
-    e.functor ⋙ F'.leftDerived n ≅ (F.rightDerivedPlus (n : ℤ)).op ⋙ δ :=
-  e.leftDerivedCompIsoOfAntiEquivalence F F' δ α n ≪≫
+    e.functor ⋙ F'.leftDerived n ≅ ((Functor.rightDerivedPlus F (n : ℤ))).op ⋙ δ :=
+  (leftDerivedCompIsoOfAntiEquivalence e F F' δ α n) ≪≫
     Functor.isoWhiskerRight (NatIso.op (Stacks.DerivedIndexing.rightDerivedIso F n)).symm δ
 
 end Equivalence
 
 namespace Functor
+open scoped _root_.CategoryTheory.Functor
 
 variable {C' : Type*} [Category* C'] [Abelian C'] [EnoughProjectives C']
   {A' : Type*} [Category* A'] [Abelian A'] [HasDerivedCategory C'ᵒᵖ] [HasDerivedCategory A'ᵒᵖ]
@@ -77,10 +80,11 @@ abbrev leftDerivedFunctorMinusOfOp :
 /-- The `n`-th cohomology of `CategoryTheory.Functor.leftDerivedFunctorMinusOfOp` on an object
 placed in degree `0` is the opposite of the `n`-th left derived functor `L_n F'`. -/
 def leftDerivedFunctorMinusOfOpHomologyIso (n : ℕ) :
-    DerivedCategory.Plus.singleFunctor C'ᵒᵖ 0 ⋙ F'.leftDerivedFunctorMinusOfOp ⋙
+    DerivedCategory.Plus.singleFunctor C'ᵒᵖ 0 ⋙ (Functor.leftDerivedFunctorMinusOfOp F') ⋙
         DerivedCategory.Plus.homologyFunctor A'ᵒᵖ (n : ℤ) ≅ (F'.leftDerived n).op :=
-  (Stacks.DerivedIndexing.rightDerivedIso F'.op n).symm ≪≫ F'.rightDerivedOpIso n
+  (Stacks.DerivedIndexing.rightDerivedIso F'.op n).symm ≪≫ (rightDerivedOpIso F' n)
 
 end Functor
 
 end CategoryTheory
+end Stacks

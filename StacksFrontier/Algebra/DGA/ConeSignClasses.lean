@@ -35,9 +35,10 @@ the two directions `DifferentialGradedModule.isDistinguishedTriangle_mappingCone
 * [Stacks Project, Tag 09KF](https://stacks.math.columbia.edu/tag/09KF)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory Limits Pretriangulated
+open _root_.CategoryTheory Limits Pretriangulated
 
 namespace DifferentialGradedModule
 
@@ -147,3 +148,4 @@ theorem mem_distinguishedConeTriangles_iff_isDistinguishedTriangle_negMor₃
 end DifferentialGradedModule
 
 end
+end Stacks

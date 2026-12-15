@@ -45,7 +45,7 @@ instance; it is needed only to write the type of a sheaf of ideals down.
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits AlgebraicGeometry
+open CategoryTheory CategoryTheory.Limits _root_.Stacks.AlgebraicGeometry
 
 universe u v w d u₁ v₁
 
@@ -59,8 +59,8 @@ Every section of the sheaf is a section of that submodule, so the identity facto
 inclusion. -/
 lemma isSplitEpi_ι_top : IsSplitEpi (⊤ : M.Submodule).ι :=
   IsSplitEpi.mk'
-    ⟨(⊤ : M.Submodule).factorThru (𝟙 M) (fun _ _ => by simp [toSubmodule_top]),
-      _root_.SheafOfModules.Submodule.factorThru_ι _ _ _⟩
+    ⟨(Submodule.factorThru (⊤ : M.Submodule) (𝟙 M) (fun _ _ => by simp [toSubmodule_top])),
+      Submodule.factorThru_ι _ _ _⟩
 
 /-- The inclusion of the largest submodule of a sheaf of modules is an epimorphism. -/
 lemma epi_ι_top : Epi (⊤ : M.Submodule).ι :=

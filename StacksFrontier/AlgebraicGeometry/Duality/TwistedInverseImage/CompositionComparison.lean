@@ -21,7 +21,7 @@ the maps `Lf^*K ⊗ᴸ a(𝒪_Y) ⟶ a(K)` of Equation 48.8.0.1 for `f`, `g` and
 -- This file uses the locally small derived-category models below, which are not
 -- global instances (see `StacksFrontier.Homology.DerivedCategory.LocallySmall`):
 -- `D(𝒪_X)` for a scheme.
-attribute [local instance] AlgebraicGeometry.Scheme.Modules.hasDerivedCategory
+attribute [local instance] Stacks.AlgebraicGeometry.Scheme.Modules.hasDerivedCategory
 
 @[expose] public noncomputable section
 
@@ -77,11 +77,11 @@ variable. -/
 @[reassoc]
 lemma comparisonMap_whiskerUnit_naturality {C D : Type*} [Category C] [Category D]
     [MonoidalCategory C] [MonoidalCategory D] {F : C ⥤ D} {G : D ⥤ C} (adj : F ⊣ G)
-    [F.OplaxMonoidal] [∀ (K : C) (M : D), IsIso (adj.projectionMap K M)] {a : C ⥤ D}
+    [F.OplaxMonoidal] [∀ (K : C) (M : D), IsIso ((CategoryTheory.Adjunction.projectionMap adj K M))] {a : C ⥤ D}
     (b : G ⊣ a) {U : C} (w : U ⟶ 𝟙_ C) {X X' : C} (h : X ⟶ X') :
-    adj.comparisonMap b X U ≫ a.map (X ◁ w) ≫ a.map (ρ_ X).hom ≫ a.map h =
-      F.map h ▷ a.obj U ≫ adj.comparisonMap b X' U ≫ a.map (X' ◁ w) ≫ a.map (ρ_ X').hom := by
-  rw [Adjunction.comparisonMap_naturality_left_assoc]
+    (CategoryTheory.Adjunction.comparisonMap adj b X U) ≫ a.map (X ◁ w) ≫ a.map (ρ_ X).hom ≫ a.map h =
+      F.map h ▷ a.obj U ≫ (CategoryTheory.Adjunction.comparisonMap adj b X' U) ≫ a.map (X' ◁ w) ≫ a.map (ρ_ X').hom := by
+  rw [CategoryTheory.Adjunction.comparisonMap_naturality_left_assoc]
   simp only [← Functor.map_comp]
   congr 2
   rw [← whisker_exchange_assoc, MonoidalCategory.rightUnitor_naturality]
@@ -220,7 +220,7 @@ theorem twistedInverseImageCompareWithPullback_comp (K : quasiCoherentDerivedCat
     (twistedInverseImageCompIso f g (isQuasicoherent_homology_derivedPushforward_of_qcqs f)
       (isQuasicoherent_homology_derivedPushforward_of_qcqs g)
       (isQuasicoherent_homology_derivedPushforward_of_qcqs (f ≫ g))).symm
-    (NatTrans.IsMonoidal.δ_comp_tensorHom (quasiCoherentDerivedPullbackCompIso f g).hom)
+    (CategoryTheory.NatTrans.IsMonoidal.δ_comp_tensorHom (quasiCoherentDerivedPullbackCompIso f g).hom)
     (map_quasiCoherentDerivedPushforwardCompIso_comp_counit f g)
     (map_twistedInverseImageCompIso_inv_comp_counit f g)
     (tensorUnit_quasiCoherentDerivedCategory Z) (tensorUnit_quasiCoherentDerivedCategory Y) K

@@ -59,9 +59,10 @@ continuous and cocontinuous.
 * [Stacks Project, Tag 07IQ](https://stacks.math.columbia.edu/tag/07IQ)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits TopologicalSpace Opposite
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.TopologicalSpace Opposite
 
 universe v u
 
@@ -134,7 +135,7 @@ noncomputable def isColimitCokernelCoforkOfForallRestrictOver
           moduleRestrictionSheafOverFunctor.{u + 1} Y.hom) :=
       preservesColimitsOfSize_shrink _
     infer_instance
-  isColimitCokernelCoforkOfConservativeFamily hab
+  CategoryTheory.Limits.isColimitCokernelCoforkOfConservativeFamily hab
     (fun Y : Over B ↦
       show SheafOfModules.{u + 1} ((crystallineStructureSheaf S).over B) ⥤
           SheafOfModules.{u + 1} Y.left.ringRestrictionSheaf from
@@ -146,3 +147,4 @@ end Thickening
 end Crystalline.GlobalCrystallineSituation
 
 end
+end Stacks

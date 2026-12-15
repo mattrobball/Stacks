@@ -38,6 +38,7 @@ Stacks 0E6P (for at-worst-nodal families) and the invertibility clause of Stacks
 * [Stacks Project, Tag 068V](https://stacks.math.columbia.edu/tag/068V)
 -/
 
+namespace Stacks
 attribute [local instance 10000] AlgebraicGeometry.Space.modules_abelian
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
 attribute [local instance]
@@ -48,7 +49,7 @@ attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsL
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
@@ -62,8 +63,9 @@ attribute [local instance 5000] AlgebraicGeometry.Space.SmallEtale.instHasSheafi
   AlgebraicGeometry.Space.SmallEtale.instWEqualsLocallyBijectiveOver
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-- An invertible module on an algebraic space is finite locally free of rank one. -/
 theorem isFiniteLocallyFreeOfIntRank_one_of_isInvertibleModule (Z : AlgebraicSpaces B S hS)
@@ -98,6 +100,7 @@ theorem isInvertibleModule_homology_of_isFiniteLocallyFreeOfIntRankInDegree
 end AlgebraicGeometry.Space
 
 namespace AlgebraicGeometry.CurveFamily
+open scoped _root_.AlgebraicGeometry
 
 variable {B : BigFppfSite.{u}} {hZ : B.Contains integerBase}
 
@@ -106,7 +109,7 @@ family of curves `X → S` over an affine base and a field-valued point `t : Spe
 derived pullback `Lt^* ω^•_{X/S}` is the structure sheaf placed in degree `-1`. -/
 theorem isFreeOfRankInDegree_smallEtaleDerivedModulePullback_affineDualizingComplex
     (G : CurveFamily B hZ)
-    (hA : IsAffine ((BigFppfOver.toScheme B integerBase hZ).obj G.base))
+    (hA : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B integerBase hZ).obj G.base))
     (hG : Space.IsAtWorstNodalOfRelativeDimensionOne B integerBase hZ G.toBase.hom)
     (t : Space.FieldValuedPoint B integerBase hZ G.total.obj) :
     Space.IsFreeOfRankInDegree
@@ -121,7 +124,7 @@ theorem isFreeOfRankInDegree_smallEtaleDerivedModulePullback_affineDualizingComp
     ObjectProperty.homMk (h.lift (yonedaEquiv.symm t.value) (𝟙 _) hw)
   let qs : schemeSpace V ⟶ G.total := ObjectProperty.homMk q
   have ht : t.toSpace = t' ≫ qs := ObjectProperty.hom_ext _ (h.lift_fst _ _ hw).symm
-  have : IsProper ((BigFppfOver.toScheme B integerBase hZ).map v) :=
+  have : AlgebraicGeometry.IsProper ((BigFppfOver.toScheme B integerBase hZ).map v) :=
     isProper_of_isPullback_fieldValuedPoint (isPullback_schemeSpace_of_isPullback_yoneda h)
   let EV := (Space.smallEtaleDerivedModulePullback B integerBase hZ qs).obj
     (affineDualizingComplex G hA).obj
@@ -135,7 +138,7 @@ theorem isFreeOfRankInDegree_smallEtaleDerivedModulePullback_affineDualizingComp
   have hP := isAffineSpace_fieldPoint (G := G) p
   obtain ⟨e, -⟩ := (affineRelativeDualizingComplex G hA).isAffineBaseChangePair
     (schemeSpaceMap v) _ _ sq hP
-  have hqc : M.IsQuasicoherentOnSite :=
+  have hqc : (SheafOfModules.IsQuasicoherentOnSite M) :=
     SheafOfModules.IsQuasicoherentOnSite.of_iso
       ((DerivedCategory.homologyFunctor _ (-1)).mapIso e).symm
       (((Space.affineBaseChangeRightAdjoint B.contains_terminal sq G.finitePresentation hP).obj
@@ -162,10 +165,10 @@ theorem isFreeOfRankInDegree_smallEtaleDerivedModulePullback_affineDualizingComp
   have hω := (isInvertible_dualizingSheafOverField_of_isAtWorstNodal hG h).1
   have : Stacks.SheafOfModules.IsInvertible
       ((BigFppfOver.toScheme B integerBase hZ).obj V).presheaf
-      (_root_.AlgebraicGeometry.SmallEtale.zariskiStructureIsSheaf _) M₀.obj :=
+      (SmallEtale.zariskiStructureIsSheaf _) M₀.obj :=
     have : Stacks.SheafOfModules.IsInvertible
         ((BigFppfOver.toScheme B integerBase hZ).obj V).presheaf
-        (_root_.AlgebraicGeometry.SmallEtale.zariskiStructureIsSheaf _)
+        (SmallEtale.zariskiStructureIsSheaf _)
         (Stacks.Duality.dualizingSheafOverField ((BigFppfOver.toScheme B integerBase hZ).map v)) :=
       Stacks.SheafOfModules.IsInvertible.ofAlgebraicGeometry _ _ _ hω
     Stacks.SheafOfModules.isInvertible_of_iso _ _ e₀.symm
@@ -197,7 +200,7 @@ theorem isFreeOfRankInDegree_smallEtaleDerivedModulePullback_affineDualizingComp
 /-- **Stacks 0E6P for at-worst-nodal families over an affine base:** the relative dualizing
 complex `ω^•_{X/S}` is a finite locally free module of rank one placed in degree `-1`. -/
 theorem isFiniteLocallyFreeOfIntRankInDegree_affineDualizingComplex (G : CurveFamily B hZ)
-    (hA : IsAffine ((BigFppfOver.toScheme B integerBase hZ).obj G.base))
+    (hA : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B integerBase hZ).obj G.base))
     (hG : Space.IsAtWorstNodalOfRelativeDimensionOne B integerBase hZ G.toBase.hom) :
     Space.IsFiniteLocallyFreeOfIntRankInDegree B integerBase hZ G.total
       (affineDualizingComplex G hA).obj (-1) 1 := by
@@ -212,7 +215,7 @@ theorem isFiniteLocallyFreeOfIntRankInDegree_affineDualizingComplex (G : CurveFa
 /-- **The relative dualizing sheaf of an at-worst-nodal family over an affine base is
 invertible** (Stacks 0E6R): `ω_{X/S} = H^{-1}(ω^•_{X/S})` is an invertible `𝒪_X`-module. -/
 theorem isInvertible_homology_affineDualizingComplex (G : CurveFamily B hZ)
-    (hA : IsAffine ((BigFppfOver.toScheme B integerBase hZ).obj G.base))
+    (hA : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B integerBase hZ).obj G.base))
     (hG : Space.IsAtWorstNodalOfRelativeDimensionOne B integerBase hZ G.toBase.hom) :
     Stacks.SheafOfModules.IsInvertible (Space.structurePresheaf B integerBase hZ G.total.obj)
       ((Stacks.SheafOfModules.Tensor.ringSheaf
@@ -235,3 +238,4 @@ theorem isOpenCurvesLocusWithin_hasStableFibres :
 end AlgebraicGeometry.CurveFamily
 
 end
+end Stacks

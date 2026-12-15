@@ -45,11 +45,13 @@ that the first is the sheafification of the second.
 * [Stacks Project, Tag 08TP](https://stacks.math.columbia.edu/tag/08TP)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite Simplicial
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite Simplicial
 
 namespace CategoryTheory.Sheaf
+open scoped _root_.CategoryTheory.Sheaf
 
 universe u v w
 
@@ -339,3 +341,4 @@ noncomputable def cotangentTermSheafifiedIso (n : ℕ) :
 end CategoryTheory.Sheaf
 
 end
+end Stacks

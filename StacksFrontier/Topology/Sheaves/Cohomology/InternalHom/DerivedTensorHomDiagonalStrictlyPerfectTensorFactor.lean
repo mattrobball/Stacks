@@ -32,9 +32,10 @@ is an isomorphism, for every `L` and `M`.
 -/
 
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits AlgebraicGeometry Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.AlgebraicGeometry Opposite
 open Stacks.SheafOfModules.Tensor
 
 universe u
@@ -82,3 +83,4 @@ theorem isIso_derivedTensorHomDiagonal_of_isStrictlyPerfect_tensorFactor
 end AlgebraicGeometry.RingedSite
 
 end
+end Stacks

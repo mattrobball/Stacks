@@ -25,16 +25,18 @@ restrictions to the limit are the twisted comparisons of `η`.
 * [Stacks Project, Tag 07V7](https://stacks.math.columbia.edu/tag/07V7)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Cardinal
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.Cardinal
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
-  (hZ : B.Contains (⊤_ Scheme.{u}))
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
+  (hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u}))
 variable {I : Type u} [Category.{u} I] [IsCofiltered I]
   (D : I ⥤ (BigFppfOver B S hS)ᵒᵖ ⥤ Type u)
   (hL : HasSiteLimit B S hS D)
@@ -361,7 +363,7 @@ theorem exists_isTwistedTransition (hQc : ∀ i, IsQuasiCompactSpace B S hS (D.o
     {P : Modules.{u, u} B S hS (limitSpace B S hS D hL).obj
       (limitSpace B S hS D hL).property}
     {G : Modules.{u, u} B S hS (schemeSpace (C.siteDiagram.obj l)).obj
-      (schemeSpace (C.siteDiagram.obj l)).property} (hG : G.IsFinitePresentationOnSite)
+      (schemeSpace (C.siteDiagram.obj l)).property} (hG : (SheafOfModules.IsFinitePresentationOnSite G))
     (η : (modulePullback B S hS (chartLimitMap B S hS D hL C L)).obj P ≅
       (modulePullback B S hS (schemeSpaceMap (coneLeg B S hS C.siteDiagram L.cone l))).obj G) :
     ∃ (j : Over l.left)
@@ -383,7 +385,7 @@ theorem exists_isTwistedTransition (hQc : ∀ i, IsQuasiCompactSpace B S hS (D.o
   have hUqc : IsQuasiCompactSpace B S hS (schemeSpace (C.siteDiagram.obj l)).obj :=
     isQuasiCompactSpace_yoneda_of_isAffine B S hS _ (C.isAffine_obj l)
   have hUqs : IsAbsolutelyQuasiSeparated B S hS hZ (schemeSpace (C.siteDiagram.obj l)).obj := by
-    have : IsAffine ((BigFppfOver.toScheme B S hS).obj (C.siteDiagram.obj l)) := C.isAffine_obj l
+    have : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj (C.siteDiagram.obj l)) := C.isAffine_obj l
     exact isAbsolutelyQuasiSeparated_of_isQuasiSeparatedScheme B S hS _ hZ
       ⟨C.siteDiagram.obj l, inferInstance, ⟨Functor.RepresentableBy.yoneda _⟩⟩
   have hRqc := isQuasiCompactSpace_pullback_self B S hS hZ
@@ -411,3 +413,4 @@ end Pair
 end AlgebraicGeometry.Space
 
 end
+end Stacks

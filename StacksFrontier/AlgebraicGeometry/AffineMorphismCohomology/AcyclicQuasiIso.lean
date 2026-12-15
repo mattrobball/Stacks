@@ -81,20 +81,20 @@ variable {D : Type u} {E : Type u'} [Category.{v} D] [Category.{v'} E] [Abelian 
 /-- Right acyclicity, as the vanishing of the higher right derived functors: part (2) of
 [Stacks, Tag 015C] for a left exact functor. -/
 theorem rightAcyclic_iff_isZero (A : D) :
-    T.rightAcyclic A ↔ ∀ i > 0, IsZero ((T.rightDerivedPlus i).obj A) :=
-  (Functor.rightAcyclic_iff_isIso_and_isZero_rightDerivedPlus T A).2 inferInstance
+    (CategoryTheory.Functor.rightAcyclic T A) ↔ ∀ i > 0, IsZero (((CategoryTheory.Functor.rightDerivedPlus T i)).obj A) :=
+  (CategoryTheory.Functor.rightAcyclic_iff_isIso_and_isZero_rightDerivedPlus T A).2 inferInstance
 
 /-- Right acyclicity is invariant under isomorphism. -/
-theorem rightAcyclic_of_iso {A B : D} (e : A ≅ B) (hA : T.rightAcyclic A) :
-    T.rightAcyclic B :=
+theorem rightAcyclic_of_iso {A B : D} (e : A ≅ B) (hA : (CategoryTheory.Functor.rightAcyclic T A)) :
+    (CategoryTheory.Functor.rightAcyclic T B) :=
   (rightAcyclic_iff_isZero T B).2 fun i hi =>
-    ((rightAcyclic_iff_isZero T A).1 hA i hi).of_iso ((T.rightDerivedPlus i).mapIso e).symm
+    ((rightAcyclic_iff_isZero T A).1 hA i hi).of_iso (((CategoryTheory.Functor.rightDerivedPlus T i)).mapIso e).symm
 
 omit [PreservesFiniteLimits T] in
 /-- Every object of `𝒟` admits a monomorphism into a right acyclic one: the injective hull
 will do, by `Stacks.Cohomology.Leray.rightAcyclic_of_injective`. -/
 theorem exists_mono_rightAcyclic (A : D) :
-    ∃ (B : D) (_ : T.rightAcyclic B) (i : A ⟶ B), Mono i :=
+    ∃ (B : D) (_ : (CategoryTheory.Functor.rightAcyclic T B)) (i : A ⟶ B), Mono i :=
   ⟨Injective.under A,
     Stacks.Cohomology.Leray.rightAcyclic_of_injective T _ (Injective.injective_under A),
     Injective.ι A, inferInstance⟩
@@ -103,16 +103,16 @@ theorem exists_mono_rightAcyclic (A : D) :
 [Stacks, Tag 05T8] asks for: in a short exact sequence whose first two terms are right acyclic,
 the third is right acyclic and the sequence stays short exact under `T`. -/
 theorem rightAcyclic_shortExact (S : ShortComplex D) (hS : S.ShortExact)
-    (h₁ : T.rightAcyclic S.X₁) (h₂ : T.rightAcyclic S.X₂) :
-    T.rightAcyclic S.X₃ ∧ (S.map T).ShortExact :=
-  (Functor.rightAcyclic_and_shortExact_map_of_shortExact T S hS).2.1 h₁ h₂
+    (h₁ : (CategoryTheory.Functor.rightAcyclic T S.X₁)) (h₂ : (CategoryTheory.Functor.rightAcyclic T S.X₂)) :
+    (CategoryTheory.Functor.rightAcyclic T S.X₃) ∧ (S.map T).ShortExact :=
+  (CategoryTheory.Functor.rightAcyclic_and_shortExact_map_of_shortExact T S hS).2.1 h₁ h₂
 
 /-- The extension by zero of a complex of right acyclic objects has right acyclic terms in
 every integer degree: the degrees in the image of the embedding carry a term of the original
 complex, and the others carry a zero object, which is injective. -/
 theorem rightAcyclic_extend_X (K : CochainComplex D ℕ)
-    (hK : ∀ n, T.rightAcyclic (K.X n)) (m : ℤ) :
-    T.rightAcyclic ((K.extend ComplexShape.embeddingUpNat).X m) := by
+    (hK : ∀ n, (CategoryTheory.Functor.rightAcyclic T (K.X n))) (m : ℤ) :
+    (CategoryTheory.Functor.rightAcyclic T ((K.extend ComplexShape.embeddingUpNat).X m)) := by
   by_cases! hm : ∃ k : ℕ, ComplexShape.embeddingUpNat.f k = m
   · obtain ⟨k, hk⟩ := hm
     exact rightAcyclic_of_iso T (K.extendXIso ComplexShape.embeddingUpNat hk).symm (hK k)
@@ -122,7 +122,7 @@ theorem rightAcyclic_extend_X (K : CochainComplex D ℕ)
 /-- **An additive left exact functor carries a quasi-isomorphism between complexes of acyclic
 objects to a quasi-isomorphism.** -/
 theorem quasiIso_map {K L : CochainComplex D ℕ} (φ : K ⟶ L) [QuasiIso φ]
-    (hK : ∀ n, T.rightAcyclic (K.X n)) (hL : ∀ n, T.rightAcyclic (L.X n)) :
+    (hK : ∀ n, (CategoryTheory.Functor.rightAcyclic T (K.X n))) (hL : ∀ n, (CategoryTheory.Functor.rightAcyclic T (L.X n))) :
     QuasiIso ((T.mapHomologicalComplex (ComplexShape.up ℕ)).map φ) := by
   have : QuasiIso ((ComplexShape.embeddingUpNat.extendFunctor D).map φ) :=
     inferInstanceAs (QuasiIso (HomologicalComplex.extendMap φ ComplexShape.embeddingUpNat))
@@ -130,7 +130,7 @@ theorem quasiIso_map {K L : CochainComplex D ℕ} (φ : K ⟶ L) [QuasiIso φ]
       ((T.mapHomologicalComplex (ComplexShape.up ℕ)).map φ)) := by
     have hz : QuasiIso ((T.mapHomologicalComplex (ComplexShape.up ℤ)).map
         ((ComplexShape.embeddingUpNat.extendFunctor D).map φ)) :=
-      Functor.RightAcyclicCriterion.map_quasiIso T T.rightAcyclic
+      CategoryTheory.Functor.RightAcyclicCriterion.map_quasiIso T (CategoryTheory.Functor.rightAcyclic T)
         (exists_mono_rightAcyclic T) (fun S hS h₁ h₂ => rightAcyclic_shortExact T S hS h₁ h₂) _
         ⟨0, inferInstanceAs (CochainComplex.IsStrictlyGE
           (K.extend ComplexShape.embeddingUpNat) 0)⟩
@@ -153,7 +153,7 @@ theorem quasiIso_map {K L : CochainComplex D ℕ} (φ : K ⟶ L) [QuasiIso φ]
 to a quasi-isomorphism between complexes of `T`-acyclic objects is invertible on homology in
 every degree. -/
 theorem isIso_homologyMap_map {K L : CochainComplex D ℕ} (φ : K ⟶ L) [QuasiIso φ]
-    (hK : ∀ n, T.rightAcyclic (K.X n)) (hL : ∀ n, T.rightAcyclic (L.X n)) (n : ℕ) :
+    (hK : ∀ n, (CategoryTheory.Functor.rightAcyclic T (K.X n))) (hL : ∀ n, (CategoryTheory.Functor.rightAcyclic T (L.X n))) (n : ℕ) :
     IsIso (homologyMap ((T.mapHomologicalComplex (ComplexShape.up ℕ)).map φ) n) := by
   have := quasiIso_map T φ hK hL
   rw [← quasiIsoAt_iff_isIso_homologyMap]

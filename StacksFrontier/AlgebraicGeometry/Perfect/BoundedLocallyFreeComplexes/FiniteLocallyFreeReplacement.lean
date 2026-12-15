@@ -66,7 +66,7 @@ resulting map shortens the interval by one.
 @[expose] public noncomputable section
 
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits TopologicalSpace StrictlyPerfect
+open AlgebraicGeometry CategoryTheory CategoryTheory.Limits TopologicalSpace _root_.Stacks.StrictlyPerfect
 open Stacks.Cohomology.PerfectComplexes Stacks.Cohomology.TorAmplitude
 
 universe u v
@@ -202,7 +202,7 @@ private lemma exists_finiteType_cycle_subobject_epi
   have hμmono : Mono μ := NatTrans.mono_of_mono_app μ
   have hgmono : Mono g := by
     have : IsFiltered ι := inferInstance
-    have : IsConnected ι := @IsFiltered.isConnected ι inferInstance inferInstance
+    have : CategoryTheory.IsConnected ι := @IsFiltered.isConnected ι inferInstance inferInstance
     have : PreservesFiniteLimits (colim (J := ι) (C := X.Modules)) := inferInstance
     have hmap : Mono ((colim (J := ι) (C := X.Modules)).map μ) :=
       preserves_mono_of_preservesLimit _ μ
@@ -359,7 +359,7 @@ private lemma quasiIso_singleToCycles
       (HomologicalComplex.isZero_single_obj_homology (ComplexShape.up ℤ) n P i hi)
       (hvanish i hi) _
 
-open CategoryTheory.Pretriangulated CochainComplex in
+open _root_.CategoryTheory.Pretriangulated _root_.CochainComplex in
 /-- If `g : E ⟶ C(α)` is a quasi-isomorphism, then the cone of the composite
 `E ⟶ C(α) ⟶ A⟦1⟧`, shifted back by one, is quasi-isomorphic to `F`. -/
 private lemma exists_quasiIso_from_shifted_mappingCone
@@ -404,7 +404,7 @@ private lemma exists_quasiIso_from_shifted_mappingCone
   have hfin : QuasiIso (f⟦(-1 : ℤ)⟧' ≫ (shiftShiftNeg F (1 : ℤ)).hom) := inferInstance
   exact ⟨f⟦(-1 : ℤ)⟧' ≫ (shiftShiftNeg F (1 : ℤ)).hom, hfin⟩
 
-open CategoryTheory.Pretriangulated CochainComplex in
+open _root_.CategoryTheory.Pretriangulated _root_.CochainComplex in
 /-- If `Hⁿ(α)` is surjective and `Hⁿ⁺¹(A) = 0`, then the cone of `α` has vanishing `n`-th
 homology. -/
 private lemma isZero_homology_mappingCone_of_epi
@@ -421,7 +421,7 @@ private lemma isZero_homology_mappingCone_of_epi
   rw [← cancel_epi (HomologicalComplex.homologyMap α n), comp_zero]
   exact homologyMap_comp_eq_zero_of_distTriang T hT n
 
-open CategoryTheory.Pretriangulated CochainComplex in
+open _root_.CategoryTheory.Pretriangulated _root_.CochainComplex in
 /-- If `Hⁿ(F) = 0` and `Hⁿ⁺¹(A) = 0`, then the cone of `α : A ⟶ F` has vanishing `n`-th
 homology. -/
 private lemma isZero_homology_mappingCone_of_isZero
@@ -478,7 +478,7 @@ private lemma isFlat_of_isFiniteLocallyFree (X : Scheme.{u}) (P : X.Modules)
     (hP : AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFree (R := X.ringCatSheaf) P) :
     AlgebraicGeometry.SheafOfModules.IsFlat.{u, u, u, u} (O := X.sheaf) P := by
   have : P.IsFinitePresentation := Stacks.FiniteLocallyFree.isFinitePresentation P
-  have : P.IsQuasicoherent := _root_.isQuasicoherent_of_isFinitePresentation P
+  have : P.IsQuasicoherent := isQuasicoherent_of_isFinitePresentation P
   have h : AlgebraicGeometry.SheafOfModules.IsFlat.{u, u, u, u} (O := X.sheaf) P ∧
       P.IsFinitePresentation :=
     ((Stacks.FiniteLocallyFree.ModuleTFAE.finiteLocallyFree_tfae P).out 4 1).mp hP

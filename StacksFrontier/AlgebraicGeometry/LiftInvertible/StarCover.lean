@@ -161,7 +161,7 @@ comparison isomorphism appears.
 @[expose] public section
 
 open AlgebraicGeometry CategoryTheory Opposite TopologicalSpace
-open RingedSpaceModuleAdjunction
+open _root_.Stacks.RingedSpaceModuleAdjunction
 open Stacks.SheafOfModules
 
 universe u
@@ -177,7 +177,7 @@ is `Stacks.PicFinite.pull` on units; declaring the codomain is what makes it ela
 ring are unified. -/
 noncomputable def appUnits (i : Z ⟶ X) (W : X.Opens) :
     (Γ(X, W))ˣ →*
-      ((_root_.structureSheaf Z.toRingedSpace.sheaf).obj.obj (op (i ⁻¹ᵁ W)))ˣ :=
+      ((structureSheaf Z.toRingedSpace.sheaf).obj.obj (op (i ⁻¹ᵁ W)))ˣ :=
   Units.map (Stacks.PicFinite.pull i W).toMonoidHom
 
 /-- The underlying section of `appUnits i W u` is the image of `u` under
@@ -192,7 +192,7 @@ fixes. The hypothesis `i.ker ≤ X.nilradical` is weaker than nilpotency of `i.k
 closed immersion, says exactly that the underlying map of `i` is surjective. -/
 theorem exists_appUnits_eq (i : Z ⟶ X) [IsClosedImmersion i] (hker : i.ker ≤ X.nilradical)
     {U : X.Opens} (hU : IsAffineOpen U)
-    (v : ((_root_.structureSheaf Z.toRingedSpace.sheaf).obj.obj (op (i ⁻¹ᵁ U)))ˣ) :
+    (v : ((structureSheaf Z.toRingedSpace.sheaf).obj.obj (op (i ⁻¹ᵁ U)))ˣ) :
     ∃ w : (Γ(X, U))ˣ, appUnits i U w = v := by
   obtain ⟨w, hw⟩ := exists_units_app_eq i hU (ker_app_le_nilradical i hker ⟨U, hU⟩) v
   exact ⟨w, Units.ext hw⟩

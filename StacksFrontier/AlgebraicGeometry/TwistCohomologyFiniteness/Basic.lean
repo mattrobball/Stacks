@@ -127,12 +127,14 @@ vanishing one.
 * [Stacks Project, Tag 01BW](https://stacks.math.columbia.edu/tag/01BW)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite TopologicalSpace
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite _root_.TopologicalSpace
 open Stacks.Cohomology.CechSheaf Stacks.Cohomology.CechDerived
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
@@ -156,19 +158,19 @@ theorem finiteDimensional_restrictScalars_of_isZero (k : Type u) [Field k] {S : 
 /-- The ring homomorphism from `k` to the global sections of the structure sheaf of a scheme over
 `k`, along which `AlgebraicGeometry.cohomologyOverField` restricts scalars: the inverse of the
 canonical isomorphism `Γ(Spec k) ≅ k` followed by the map on global sections. -/
-def cohomologyOverFieldSectionRingHom (k : Type u) [Field k] {X : Scheme.{u}}
-    (f : X ⟶ Spec (.of k)) : k →+* SectionRing X.ringCatSheaf (⊤ : X.Opens) :=
-  ((Scheme.ΓSpecIso (.of k)).inv ≫ f.appLE ⊤ ⊤ (by simp)).hom
+def cohomologyOverFieldSectionRingHom (k : Type u) [Field k] {X : AlgebraicGeometry.Scheme.{u}}
+    (f : X ⟶ AlgebraicGeometry.Spec (.of k)) : k →+* SectionRing X.ringCatSheaf (⊤ : X.Opens) :=
+  ((AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).inv ≫ f.appLE ⊤ ⊤ (by simp)).hom
 
 /-- `AlgebraicGeometry.cohomologyOverField` is restriction of scalars applied to the right
 derived functor of evaluation at `⊤`. This is the identification that lets the Čech comparison of
 [Stacks, Tag 01EQ], which is stated against the module-valued functor, be applied to it with no
 bridge. -/
-theorem cohomologyOverField_eq (k : Type u) [Field k] {X : Scheme.{u}}
-    (f : X ⟶ Spec (.of k)) (F : X.Modules) (q : ℕ) :
+theorem cohomologyOverField_eq (k : Type u) [Field k] {X : AlgebraicGeometry.Scheme.{u}}
+    (f : X ⟶ AlgebraicGeometry.Spec (.of k)) (F : X.Modules) (q : ℕ) :
     cohomologyOverField k f F q =
       (ModuleCat.restrictScalars (cohomologyOverFieldSectionRingHom k f)).obj
-        (((SheafOfModules.evaluation.{u} X.ringCatSheaf
+        (((_root_.SheafOfModules.evaluation.{u} X.ringCatSheaf
           (op (⊤ : X.Opens))).rightDerived q).obj F) :=
   rfl
 
@@ -178,7 +180,7 @@ development uses, and
 `Stacks.Cohomology.CechAcyclic.isZero_rightDerived_evaluation_iff_isZero_Hgroup` converts it to the
 module-valued one that `AlgebraicGeometry.cohomologyOverField` is built from. -/
 theorem finiteDimensional_cohomologyOverField_of_isZero_Hgroup (k : Type u) [Field k]
-    {X : Scheme.{u}} (f : X ⟶ Spec (.of k)) (F : X.Modules) (q : ℕ)
+    {X : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ AlgebraicGeometry.Spec (.of k)) (F : X.Modules) (q : ℕ)
     (h : IsZero (Hgroup X.ringCatSheaf ⊤ q F)) :
     FiniteDimensional k (cohomologyOverField k f F q) :=
   finiteDimensional_restrictScalars_of_isZero k (cohomologyOverFieldSectionRingHom k f) _
@@ -198,10 +200,10 @@ The lemma `Stacks.Cohomology.CechVanishing.isZero_Hgroup_iff_isZero_cechHomology
 same four steps through `IsZero`; all three nontrivial steps are isomorphisms, so composing them
 as isomorphisms costs nothing extra and is what a finiteness statement needs. -/
 def rightDerivedEvaluationCechHomologyIso
-    (Y : Scheme.{u}) {I : Type u} (U : Y.Opens) (Ui : I → Y.Opens) (hU : U = ⨆ i, Ui i)
-    (haffine : ∀ (r : ℕ) (s : Fin (r + 1) → I), IsAffineOpen (⨅ j, Ui (s j)))
+    (Y : AlgebraicGeometry.Scheme.{u}) {I : Type u} (U : Y.Opens) (Ui : I → Y.Opens) (hU : U = ⨆ i, Ui i)
+    (haffine : ∀ (r : ℕ) (s : Fin (r + 1) → I), AlgebraicGeometry.IsAffineOpen (⨅ j, Ui (s j)))
     (F : Y.Modules) [F.IsQuasicoherent] (p : ℕ) :
-    ((SheafOfModules.evaluation.{u} Y.ringCatSheaf (op U)).rightDerived p).obj F ≅
+    ((_root_.SheafOfModules.evaluation.{u} Y.ringCatSheaf (op U)).rightDerived p).obj F ≅
       (cechComplex.{u, u, u, u} U Ui hU F).homology p :=
   have hiso : IsIso ((cechCohomologyToCohomology Y.ringCatSheaf U Ui hU (p : ℤ)).app F) :=
     Stacks.Cohomology.Affine.isIso_cechCohomologyToCohomology_of_isAffineOpen Y U Ui hU
@@ -211,7 +213,7 @@ def rightDerivedEvaluationCechHomologyIso
   -- `cechCohomologyToCohomology` carries, and the derived global sections of
   -- [Stacks, Tag 01EQ] are then no longer definitionally the right derived functor.
   (@Stacks.DerivedIndexing.rightDerivedIso _ _ _ _ _ _ _
-      (SheafOfModules.evaluation.{u} Y.ringCatSheaf (op U)) _
+      (_root_.SheafOfModules.evaluation.{u} Y.ringCatSheaf (op U)) _
       (HasDerivedCategory.standard _) (HasDerivedCategory.standard _) p).app F ≪≫
     (@asIso _ _ _ _ _ hiso).symm ≪≫
       Stacks.Cohomology.CechVanishing.cechPlusHomologyIso Y.ringCatSheaf U Ui hU F p
@@ -219,9 +221,9 @@ def rightDerivedEvaluationCechHomologyIso
 /-- The same isomorphism for a scheme over a field, read through restriction of scalars, so that
 both sides are `k`-vector spaces and the left-hand side is literally
 `AlgebraicGeometry.cohomologyOverField`. -/
-def cohomologyOverFieldCechHomologyIso (k : Type u) [Field k] {X : Scheme.{u}}
-    (f : X ⟶ Spec (.of k)) {I : Type u} (Ui : I → X.Opens) (hU : (⊤ : X.Opens) = ⨆ i, Ui i)
-    (haffine : ∀ (r : ℕ) (s : Fin (r + 1) → I), IsAffineOpen (⨅ j, Ui (s j)))
+def cohomologyOverFieldCechHomologyIso (k : Type u) [Field k] {X : AlgebraicGeometry.Scheme.{u}}
+    (f : X ⟶ AlgebraicGeometry.Spec (.of k)) {I : Type u} (Ui : I → X.Opens) (hU : (⊤ : X.Opens) = ⨆ i, Ui i)
+    (haffine : ∀ (r : ℕ) (s : Fin (r + 1) → I), AlgebraicGeometry.IsAffineOpen (⨅ j, Ui (s j)))
     (F : X.Modules) [F.IsQuasicoherent] (p : ℕ) :
     cohomologyOverField k f F p ≅
       (ModuleCat.restrictScalars (cohomologyOverFieldSectionRingHom k f)).obj
@@ -234,9 +236,9 @@ finite intersections is a finite-dimensional `k`-vector space, so is `Hᵖ(X, �
 in which a computation with the explicit complex — the whole content of [Stacks, Tag 01XT] — pays
 out as a statement about cohomology. -/
 theorem finiteDimensional_cohomologyOverField_of_finiteDimensional_cechHomology
-    (k : Type u) [Field k] {X : Scheme.{u}} (f : X ⟶ Spec (.of k))
+    (k : Type u) [Field k] {X : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ AlgebraicGeometry.Spec (.of k))
     {I : Type u} (Ui : I → X.Opens) (hU : (⊤ : X.Opens) = ⨆ i, Ui i)
-    (haffine : ∀ (r : ℕ) (s : Fin (r + 1) → I), IsAffineOpen (⨅ j, Ui (s j)))
+    (haffine : ∀ (r : ℕ) (s : Fin (r + 1) → I), AlgebraicGeometry.IsAffineOpen (⨅ j, Ui (s j)))
     (F : X.Modules) [F.IsQuasicoherent] (p : ℕ)
     (hfd : FiniteDimensional k
       ((ModuleCat.restrictScalars (cohomologyOverFieldSectionRingHom k f)).obj
@@ -251,7 +253,7 @@ finite-dimensional `k`-vector space in every degree `≤ N` and vanishes in ever
 then it is finite-dimensional in every degree. Both hypotheses are load-bearing: dropping either
 leaves the other range unprovable. -/
 theorem forall_finiteDimensional_cohomologyOverField_of_le_of_isZero_Hgroup_of_lt
-    (k : Type u) [Field k] {X : Scheme.{u}} (f : X ⟶ Spec (.of k)) (F : X.Modules) (N : ℕ)
+    (k : Type u) [Field k] {X : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ AlgebraicGeometry.Spec (.of k)) (F : X.Modules) (N : ℕ)
     (hle : ∀ q ≤ N, FiniteDimensional k (cohomologyOverField k f F q))
     (hvan : ∀ q, N < q → IsZero (Hgroup X.ringCatSheaf ⊤ q F)) :
     ∀ q : ℕ, FiniteDimensional k (cohomologyOverField k f F q) := by
@@ -267,7 +269,7 @@ field is finite-dimensional unconditionally** — it is zero, by clause (2) of
 [Stacks, Tag 01YS]. No properness, no Noetherian hypothesis and no coherence is needed, and the
 morphism to `Spec k` is arbitrary. -/
 theorem finiteDimensional_cohomologyOverField_projectiveSpace_of_lt (k : Type u) [Field k]
-    (n : ℕ) (f : projectiveSpaceOverRing n (.of k) ⟶ Spec (.of k))
+    (n : ℕ) (f : projectiveSpaceOverRing n (.of k) ⟶ AlgebraicGeometry.Spec (.of k))
     (F : (projectiveSpaceOverRing n (.of k)).Modules) [F.IsQuasicoherent] (q : ℕ) (hq : n < q) :
     FiniteDimensional k (cohomologyOverField k f F q) :=
   finiteDimensional_cohomologyOverField_of_isZero_Hgroup k f F q
@@ -280,7 +282,7 @@ quasi-coherent module whose cohomology is a finite-dimensional `k`-vector space 
 This is what makes the first input of [Stacks, Tag 02O6] on projective space a statement about
 finitely many groups rather than about infinitely many. -/
 theorem forall_finiteDimensional_cohomologyOverField_projectiveSpace_of_le (k : Type u) [Field k]
-    (n : ℕ) (f : projectiveSpaceOverRing n (.of k) ⟶ Spec (.of k))
+    (n : ℕ) (f : projectiveSpaceOverRing n (.of k) ⟶ AlgebraicGeometry.Spec (.of k))
     (F : (projectiveSpaceOverRing n (.of k)).Modules) [F.IsQuasicoherent]
     (hle : ∀ q ≤ n, FiniteDimensional k (cohomologyOverField k f F q)) :
     ∀ q : ℕ, FiniteDimensional k (cohomologyOverField k f F q) :=
@@ -298,7 +300,7 @@ Affineness of the finite intersections of the charts is
 `Stacks.ProjectiveCohomology.isAffineOpen_iInf_chartAtUniverse`, so no hypothesis about the cover
 appears. -/
 theorem forall_finiteDimensional_cohomologyOverField_projectiveSpace_of_cechHomology
-    (k : Type u) [Field k] (n : ℕ) (f : projectiveSpaceOverRing n (.of k) ⟶ Spec (.of k))
+    (k : Type u) [Field k] (n : ℕ) (f : projectiveSpaceOverRing n (.of k) ⟶ AlgebraicGeometry.Spec (.of k))
     (F : (projectiveSpaceOverRing n (.of k)).Modules) [F.IsQuasicoherent]
     (hfd : ∀ q ≤ n, FiniteDimensional k
       ((ModuleCat.restrictScalars (cohomologyOverFieldSectionRingHom k f)).obj
@@ -322,15 +324,15 @@ finite-dimensional in low degrees.** This is
 hypothesis on the resolving family cut down to the degrees `≤ N`, the remaining degrees being
 supplied by vanishing. There is no hypothesis on `f`. -/
 theorem forall_finiteDimensional_cohomologyOverField_of_epi_biprodPow_of_le_of_isZero_Hgroup
-    (k : Type u) [Field k] {X : Scheme.{u}} (f : X ⟶ Spec (.of k)) (T : ℕ → X.Modules) (N : ℕ)
-    (hN : ∀ G : X.Modules, SheafOfModules.IsCoherent G →
+    (k : Type u) [Field k] {X : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ AlgebraicGeometry.Spec (.of k)) (T : ℕ → X.Modules) (N : ℕ)
+    (hN : ∀ G : X.Modules, Root.SheafOfModules.IsCoherent G →
       ∀ q : ℕ, N ≤ q → FiniteDimensional k (cohomologyOverField k f G q))
-    (hTcoh : ∀ d : ℕ, SheafOfModules.IsCoherent (T d))
+    (hTcoh : ∀ d : ℕ, Root.SheafOfModules.IsCoherent (T d))
     (hTle : ∀ (d : ℕ), ∀ q ≤ N, FiniteDimensional k (cohomologyOverField k f (T d) q))
     (hTvan : ∀ d q : ℕ, N < q → IsZero (Hgroup X.ringCatSheaf ⊤ q (T d)))
-    (hgen : ∀ G : X.Modules, SheafOfModules.IsCoherent G →
-      ∃ d r : ℕ, ∃ φ : (T d).biprodPow r ⟶ G, Epi φ) :
-    ∀ G : X.Modules, SheafOfModules.IsCoherent G →
+    (hgen : ∀ G : X.Modules, Root.SheafOfModules.IsCoherent G →
+      ∃ d r : ℕ, ∃ φ : (AlgebraicGeometry.Scheme.Modules.biprodPow (T d) r) ⟶ G, Epi φ) :
+    ∀ G : X.Modules, Root.SheafOfModules.IsCoherent G →
       ∀ q : ℕ, FiniteDimensional k (cohomologyOverField k f G q) :=
   forall_finiteDimensional_cohomologyOverField_of_epi_biprodPow_of_le k f T N hN hTcoh
     (fun d q => forall_finiteDimensional_cohomologyOverField_of_le_of_isZero_Hgroup_of_lt
@@ -353,19 +355,19 @@ vanishing degree is `n + 1`, by clause (2) of [Stacks, Tag 01YS] applied to a co
 assembly uses only to produce that degree, is therefore not needed. The morphism `f` is an
 arbitrary morphism to `Spec k`. -/
 theorem forall_finiteDimensional_cohomologyOverField_projectiveSpace_of_epi_biprodPow
-    (k : Type u) [Field k] (n : ℕ) (f : projectiveSpaceOverRing n (.of k) ⟶ Spec (.of k))
+    (k : Type u) [Field k] (n : ℕ) (f : projectiveSpaceOverRing n (.of k) ⟶ AlgebraicGeometry.Spec (.of k))
     (T : ℕ → (projectiveSpaceOverRing n (.of k)).Modules)
-    (hTcoh : ∀ d : ℕ, SheafOfModules.IsCoherent (T d))
+    (hTcoh : ∀ d : ℕ, Root.SheafOfModules.IsCoherent (T d))
     (hTle : ∀ (d : ℕ), ∀ q ≤ n, FiniteDimensional k (cohomologyOverField k f (T d) q))
-    (hgen : ∀ G : (projectiveSpaceOverRing n (.of k)).Modules, SheafOfModules.IsCoherent G →
-      ∃ d r : ℕ, ∃ φ : (T d).biprodPow r ⟶ G, Epi φ) :
-    ∀ G : (projectiveSpaceOverRing n (.of k)).Modules, SheafOfModules.IsCoherent G →
+    (hgen : ∀ G : (projectiveSpaceOverRing n (.of k)).Modules, Root.SheafOfModules.IsCoherent G →
+      ∃ d r : ℕ, ∃ φ : (AlgebraicGeometry.Scheme.Modules.biprodPow (T d) r) ⟶ G, Epi φ) :
+    ∀ G : (projectiveSpaceOverRing n (.of k)).Modules, Root.SheafOfModules.IsCoherent G →
       ∀ q : ℕ, FiniteDimensional k (cohomologyOverField k f G q) := by
   have hTq : ∀ d : ℕ, (T d).IsQuasicoherent :=
-    fun d => @_root_.isQuasicoherent_of_isCoherent _ _ _ (T d) (hTcoh d)
+    fun d => @isQuasicoherent_of_isCoherent _ _ _ (T d) (hTcoh d)
   refine forall_finiteDimensional_cohomologyOverField_of_epi_biprodPow_of_le_of_isZero_Hgroup
     k f T (n + 1) (fun G hG q hq => ?_) hTcoh (fun d q _ => ?_) (fun d q hq => ?_) hgen
-  · have := @_root_.isQuasicoherent_of_isCoherent _ _ _ G hG
+  · have := @isQuasicoherent_of_isCoherent _ _ _ G hG
     exact finiteDimensional_cohomologyOverField_projectiveSpace_of_lt k n f G q (by omega)
   · exact forall_finiteDimensional_cohomologyOverField_projectiveSpace_of_le k n f (T d) (hTle d) q
   · exact Stacks.ProjectiveCohomology.isZero_Hgroup_of_lt n (.of k) (T d) q (by omega)
@@ -373,3 +375,4 @@ theorem forall_finiteDimensional_cohomologyOverField_projectiveSpace_of_epi_bipr
 end AlgebraicGeometry
 
 end
+end Stacks

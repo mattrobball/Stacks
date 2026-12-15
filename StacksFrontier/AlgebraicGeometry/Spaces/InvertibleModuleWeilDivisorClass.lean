@@ -50,25 +50,27 @@ about it is assumed.
 * [Stacks Project, Tag 0EPV](https://stacks.math.columbia.edu/tag/0EPV)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory Opposite
+open _root_.CategoryTheory Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] pointTopology
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 variable {X : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (hX : IsAlgebraicSpace B S hS X)
 variable (hInt : IsIntegralSpace B S hS X)
-variable (hN : HasEtaleLocalProperty B S hS X (fun Y : Scheme.{u} ↦ IsLocallyNoetherian Y))
+variable (hN : HasEtaleLocalProperty B S hS X (fun Y : AlgebraicGeometry.Scheme.{u} ↦ AlgebraicGeometry.IsLocallyNoetherian Y))
 
 /-- The generic Henselian local ring of a prime divisor is a nontrivial Noetherian ring of Krull
 dimension at most one. -/
 private theorem nontrivial_isNoetherianRing_krullDimLE_genericHenselianLocalRing
-    (hN : HasEtaleLocalProperty B S hS X (fun Y : Scheme.{u} ↦ IsLocallyNoetherian Y)) :
+    (hN : HasEtaleLocalProperty B S hS X (fun Y : AlgebraicGeometry.Scheme.{u} ↦ AlgebraicGeometry.IsLocallyNoetherian Y)) :
     ∀ W : PrimeDivisor B S hS X,
       Nontrivial ↥(W.genericHenselianLocalRing B S hS hX hInt.isDecentSpace) ∧
         IsNoetherianRing ↥(W.genericHenselianLocalRing B S hS hX hInt.isDecentSpace) ∧
@@ -392,3 +394,4 @@ theorem exists_ne_zero_weilDivisorOfSection_meromorphicSectionTensor_eq_add
 end AlgebraicGeometry.Space
 
 end
+end Stacks

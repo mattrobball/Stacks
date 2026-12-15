@@ -156,7 +156,7 @@ homogeneous element of degree `d` is a global section of the degree-`d` twist, b
 def monomialSectionAtUniverse {n : ℕ} {d : ℤ} (e : MonomialIndex.{u} n d) :
     Γ(projectiveSpaceAtUniverseTwistingSheaf.{u} n d, ⊤) :=
   (eqToHom (congrArg (projectiveSpaceAtUniverseTwistingSheaf.{u} n) e.property)).app ⊤
-    (degreeSection (MvPolynomial.homogeneousSubmodule (Fin (n + 1)) (ULift.{u} ℤ)) e.val.degree
+    (ProjectiveSpectrum.Proj.degreeSection (MvPolynomial.homogeneousSubmodule (Fin (n + 1)) (ULift.{u} ℤ)) e.val.degree
       ⟨coordMonomial e, coordMonomial_mem e⟩)
 
 /-- `T^e` as a global section of `𝒪(d)` on `ℙⁿ_S`: the twist on `ℙⁿ_S` is the pullback of the

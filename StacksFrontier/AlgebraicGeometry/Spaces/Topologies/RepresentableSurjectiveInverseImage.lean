@@ -34,19 +34,21 @@ spaces. Inverse image of abelian spaces-étale sheaves along `h_m` reflects zero
 * [Stacks Project, Tag 03G1](https://stacks.math.columbia.edu/tag/03G1)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-- **Inverse image of bounded small étale sheaves of sets along a surjection is faithful.** -/
 theorem faithful_representedSchemesInverseImage_of_surjective {V W : BigFppfOver B S hS}
-    (m : W ⟶ V) (hm : Surjective ((BigFppfOver.toScheme B S hS).map m)) :
+    (m : W ⟶ V) (hm : AlgebraicGeometry.Surjective ((BigFppfOver.toScheme B S hS).map m)) :
     ((representedSchemesPseudofunctor B S hS).map m.op.toLoc).toFunctor.Faithful := by
   let B' := associatedBigEtaleSite B
   have e := SmallEtale.restrictionPullbackBaseChangeIso B' (Type (u + 1))
@@ -57,17 +59,17 @@ theorem faithful_representedSchemesInverseImage_of_surjective {V W : BigFppfOver
   have hU : (Stacks.EtaleCohomology.smallEtaleInverseImage.{u, 0}
       ((BigFppfOver.toScheme B S hS).map m)).Faithful :=
     Stacks.EtaleCohomology.faithful_smallEtaleInverseImage_of_surjective _
-  let ρV := (_root_.AlgebraicGeometry.SmallEtale.toEtaleSite B' V.left.obj
+  let ρV := (SmallEtale.toEtaleSite B' V.left.obj
     V.left.property).sheafPushforwardContinuous (Type (u + 1))
-      (_root_.AlgebraicGeometry.SmallEtale.topology B' V.left.obj V.left.property)
+      (AlgebraicGeometry.SmallEtale.topology B' V.left.obj V.left.property)
       V.left.obj.smallEtaleTopology
-  let ρW := (_root_.AlgebraicGeometry.SmallEtale.toEtaleSite B' W.left.obj
+  let ρW := (SmallEtale.toEtaleSite B' W.left.obj
     W.left.property).sheafPushforwardContinuous (Type (u + 1))
-      (_root_.AlgebraicGeometry.SmallEtale.topology B' W.left.obj W.left.property)
+      (AlgebraicGeometry.SmallEtale.topology B' W.left.obj W.left.property)
       W.left.obj.smallEtaleTopology
-  have hV : ρV.IsEquivalence := (_root_.AlgebraicGeometry.SmallEtale.sheafEquiv B' V.left.obj
+  have hV : ρV.IsEquivalence := (SmallEtale.sheafEquiv B' V.left.obj
     V.left.property (Type (u + 1))).isEquivalence_inverse
-  have hW : ρW.IsEquivalence := (_root_.AlgebraicGeometry.SmallEtale.sheafEquiv B' W.left.obj
+  have hW : ρW.IsEquivalence := (SmallEtale.sheafEquiv B' W.left.obj
     W.left.property (Type (u + 1))).isEquivalence_inverse
   have hc := @Functor.Faithful.comp _ _ _ _ _ _ _ ρW hU hW.faithful
   have hρL := @Functor.Faithful.of_iso _ _ _ _ _ _ hc e.symm
@@ -77,7 +79,7 @@ theorem faithful_representedSchemesInverseImage_of_surjective {V W : BigFppfOver
 /-- **Inverse image of spaces-étale sheaves of sets along `h_m` is faithful** when the morphism of
 schemes underlying `m` is surjective. -/
 theorem faithful_representedSpacesInverseImage_of_surjective {V W : BigFppfOver B S hS}
-    (m : W ⟶ V) (hm : Surjective ((BigFppfOver.toScheme B S hS).map m)) :
+    (m : W ⟶ V) (hm : AlgebraicGeometry.Surjective ((BigFppfOver.toScheme B S hS).map m)) :
     ((representedSpacesPseudofunctor B S hS).map m.op.toLoc).toFunctor.Faithful := by
   have hS' := faithful_representedSchemesInverseImage_of_surjective m hm
   have e := Cat.Hom.toNatIso
@@ -92,8 +94,9 @@ theorem faithful_representedSpacesInverseImage_of_surjective {V W : BigFppfOver 
 end AlgebraicGeometry.Space
 
 namespace AlgebraicGeometry.BigEtaleSpaceSite
+open scoped _root_.AlgebraicGeometry
 
-variable {S : Scheme.{u}} (T : BigEtaleSpaceSite S)
+variable {S : AlgebraicGeometry.Scheme.{u}} (T : BigEtaleSpaceSite S)
 
 /-- **Inverse image along a surjection of schemes reflects zero objects**, read on the
 spaces-étale sites: for a morphism `m : W ⟶ V` of the big fppf site of `S` whose underlying
@@ -131,3 +134,4 @@ theorem representableSurjectiveReflectsZero : RepresentableSurjectiveReflectsZer
 end AlgebraicGeometry.BigEtaleSpaceSite
 
 end
+end Stacks

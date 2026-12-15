@@ -119,9 +119,9 @@ Stacks 09V3, a statement about sheaves of sets, asks for. -/
 theorem typePresheaf_germ_eq_germ_zero (F : X.Sheaf AddCommGrpCat.{u}) {W : Opens X} {x : ↥X}
     (hx : x ∈ W) (t : ToType (F.presheaf.obj (op W)))
     (ht : GermPullback.germAddHom F.presheaf W hx t = 0) :
-    (GermPullback.typePresheaf F.presheaf).germOfSize W x hx t =
-      (GermPullback.typePresheaf F.presheaf).germOfSize W x hx
-        (0 : ToType (F.presheaf.obj (op W))) := by
+    (Stacks.TopCat.Presheaf.germOfSize.{u, u} (GermPullback.typePresheaf F.presheaf) W x hx t) =
+      (Stacks.TopCat.Presheaf.germOfSize.{u, u} (GermPullback.typePresheaf F.presheaf) W x hx
+        (0 : ToType (F.presheaf.obj (op W)))) := by
   rw [GermPullback.germ_zero F.presheaf W hx,
     ← GermPullback.germAddHom_apply F.presheaf W hx]
   exact ht

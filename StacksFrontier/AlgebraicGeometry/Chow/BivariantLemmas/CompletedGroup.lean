@@ -70,11 +70,11 @@ abbrev completedBivariantGroup (C : ChowSituation.{u}) (G : GysinSystem C) {X Y 
     (f : X ⟶ Y) [LocallyOfFiniteType f] (hf : f ≫ sY = sX) : Type (u + 1) :=
   letI : IsLocallyNoetherian X := LocallyOfFiniteType.isLocallyNoetherian sX
   letI : IsLocallyNoetherian Y := LocallyOfFiniteType.isLocallyNoetherian sY
-  ∀ i : ConnectedComponents X,
+  ∀ i : _root_.ConnectedComponents X,
     DirectSum ℤ fun p ↦
-      BivariantClass C G ((X.connectedComponentOpens i).ι ≫ sX)
-        ((Y.connectedComponentOpens (f.continuous.connectedComponentsMap i)).ι ≫ sY)
-        (f.resConnectedComponent i) (f.resConnectedComponent_comp_ι_comp hf i) p
+      BivariantClass C G (((AlgebraicGeometry.Scheme.connectedComponentOpens X i)).ι ≫ sX)
+        (((AlgebraicGeometry.Scheme.connectedComponentOpens Y (f.continuous.connectedComponentsMap i))).ι ≫ sY)
+        ((AlgebraicGeometry.Scheme.Hom.resConnectedComponent f i)) ((_root_.Stacks.AlgebraicGeometry.Scheme.Hom.resConnectedComponent_comp_ι_comp f) hf i) p
 
 end Stacks.Chow
 

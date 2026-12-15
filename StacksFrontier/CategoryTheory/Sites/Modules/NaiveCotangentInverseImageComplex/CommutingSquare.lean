@@ -22,7 +22,7 @@ section ConormalChainSectionValues
 
 universe t v u
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 variable {C : Type u} [Category.{v} C] {J : GrothendieckTopology C}
   [J.HasSheafCompose (forget AddCommGrpCat.{t})] {R : Sheaf J RingCat.{t}}
@@ -31,17 +31,17 @@ variable {C : Type u} [Category.{v} C] {J : GrothendieckTopology C}
 /-- The underlying morphism of sheaves of sets of a morphism of sheaves of modules acts on
 local sections as that morphism does. -/
 lemma sectionsFunctor_map_moduleSheafFunctor_map (α : M ⟶ N) (U : Cᵒᵖ)
-    (s : (Sheaf.sectionsFunctor J U).obj ((Sheaf.moduleSheafFunctor R).obj M)) :
-    (Sheaf.sectionsFunctor J U).map ((Sheaf.moduleSheafFunctor R).map α) s =
+    (s : (CategoryTheory.Sheaf.sectionsFunctor J U).obj ((CategoryTheory.Sheaf.moduleSheafFunctor R).obj M)) :
+    (CategoryTheory.Sheaf.sectionsFunctor J U).map ((CategoryTheory.Sheaf.moduleSheafFunctor R).map α) s =
       α.val.app U s := rfl
 
 /-- The underlying morphism of sheaves of sets of the inclusion of the kernel of a morphism of
 sheaves of modules carries a local section of the kernel to its underlying local section. -/
 lemma sectionsFunctor_map_moduleSheafFunctor_map_kerIota (g : M ⟶ N) (U : Cᵒᵖ)
-    (s : (Sheaf.sectionsFunctor J U).obj
-      ((Sheaf.moduleSheafFunctor R).obj (SheafOfModules.kerObj g))) :
-    (Sheaf.sectionsFunctor J U).map
-        ((Sheaf.moduleSheafFunctor R).map (SheafOfModules.kerIota g)) s = s.val := rfl
+    (s : (CategoryTheory.Sheaf.sectionsFunctor J U).obj
+      ((CategoryTheory.Sheaf.moduleSheafFunctor R).obj (SheafOfModules.kerObj g))) :
+    (CategoryTheory.Sheaf.sectionsFunctor J U).map
+        ((CategoryTheory.Sheaf.moduleSheafFunctor R).map (SheafOfModules.kerIota g)) s = s.val := rfl
 
 end ConormalChainSectionValues
 
@@ -49,7 +49,7 @@ section ChainConsumers
 
 universe w w' v u v' u'
 
-open CategoryTheory AlgebraicGeometry.SheafOfModules
+open _root_.CategoryTheory AlgebraicGeometry.SheafOfModules
 open Stacks.Sites.Conormal
 
 
@@ -76,19 +76,19 @@ lemma inverseImageIdealChain_hypothesis
     (DD : PresheafOfModulesOfCommRing.Derivation' (((SheafOfModules.restrictScalars
           (presentationRingHom.{max u' v' w', v', u'} K φ)).obj
         ((directImageCommModules.{w, w', v, u, v', u'} f B).obj M)).val) b.hom)
-    (hp0 : (Sheaf.moduleSheafFunctor
+    (hp0 : (CategoryTheory.Sheaf.moduleSheafFunctor
             (SheafOfModules.Tensor.ringSheaf.{u', v', max u' v' w'} A)).map p =
-      (Sheaf.moduleSheafFunctor (SheafOfModules.Tensor.ringSheaf.{u', v', max u' v' w'} A)).map
+      (CategoryTheory.Sheaf.moduleSheafFunctor (SheafOfModules.Tensor.ringSheaf.{u', v', max u' v' w'} A)).map
           (SheafOfModules.kerIota (presentationModuleHom.{max u' v' w', v', u'} K
             (presentationRingHom.{max u' v' w', v', u'} K φ))) ≫
         derivationSheafHom b
           ((SheafOfModules.restrictScalars
             (presentationRingHom.{max u' v' w', v', u'} K φ)).obj
               ((directImageCommModules.{w, w', v, u, v', u'} f B).obj M)) DD) :
-    (Sheaf.moduleSheafFunctor (SheafOfModules.Tensor.ringSheaf.{u', v', max u' v' w'} A)).map p ≫
-          (Sheaf.moduleSheafFunctor (SheafOfModules.Tensor.ringSheaf.{u', v', max u' v' w'} A)).map
+    (CategoryTheory.Sheaf.moduleSheafFunctor (SheafOfModules.Tensor.ringSheaf.{u', v', max u' v' w'} A)).map p ≫
+          (CategoryTheory.Sheaf.moduleSheafFunctor (SheafOfModules.Tensor.ringSheaf.{u', v', max u' v' w'} A)).map
             (directImageRestrictScalarsIso f φ M).hom =
-      (Sheaf.moduleSheafFunctor (SheafOfModules.Tensor.ringSheaf.{u', v', max u' v' w'} A)).map
+      (CategoryTheory.Sheaf.moduleSheafFunctor (SheafOfModules.Tensor.ringSheaf.{u', v', max u' v' w'} A)).map
           (SheafOfModules.kerIota (presentationModuleHom.{max u' v' w', v', u'} K
             (presentationRingHom.{max u' v' w', v', u'} K φ))) ≫
         derivationSheafHom b
@@ -96,11 +96,11 @@ lemma inverseImageIdealChain_hypothesis
             ((SheafOfModules.restrictScalars
               (inverseImagePresentationRingHom.{w, w', v, u, v', u'} f φ)).obj M))
           (DD.postcomp (directImageRestrictScalarsIso f φ M).hom.val) := by
-  have h4 := congrArg (fun m ↦ m ≫ (Sheaf.moduleSheafFunctor
+  have h4 := congrArg (fun m ↦ m ≫ (CategoryTheory.Sheaf.moduleSheafFunctor
     (SheafOfModules.Tensor.ringSheaf.{u', v', max u' v' w'} A)).map
       (directImageRestrictScalarsIso f φ M).hom) hp0
   have hd := derivationSheafHom_postcomp b (directImageRestrictScalarsIso f φ M).hom DD
-  have h5 := congrArg (fun m ↦ (Sheaf.moduleSheafFunctor
+  have h5 := congrArg (fun m ↦ (CategoryTheory.Sheaf.moduleSheafFunctor
     (SheafOfModules.Tensor.ringSheaf.{u', v', max u' v' w'} A)).map
       (SheafOfModules.kerIota (presentationModuleHom.{max u' v' w', v', u'} K
         (presentationRingHom.{max u' v' w', v', u'} K φ))) ≫ m) hd.symm
@@ -116,11 +116,11 @@ lemma inverseImageIdealChain_app
     (DD : PresheafOfModulesOfCommRing.Derivation' (((SheafOfModules.restrictScalars
           (presentationRingHom.{max u' v' w', v', u'} K φ)).obj
         ((directImageCommModules.{w, w', v, u, v', u'} f B).obj M)).val) b.hom)
-    (hp : (Sheaf.moduleSheafFunctor
+    (hp : (CategoryTheory.Sheaf.moduleSheafFunctor
             (SheafOfModules.Tensor.ringSheaf.{u', v', max u' v' w'} A)).map p ≫
-          (Sheaf.moduleSheafFunctor (SheafOfModules.Tensor.ringSheaf.{u', v', max u' v' w'} A)).map
+          (CategoryTheory.Sheaf.moduleSheafFunctor (SheafOfModules.Tensor.ringSheaf.{u', v', max u' v' w'} A)).map
             (directImageRestrictScalarsIso f φ M).hom =
-      (Sheaf.moduleSheafFunctor (SheafOfModules.Tensor.ringSheaf.{u', v', max u' v' w'} A)).map
+      (CategoryTheory.Sheaf.moduleSheafFunctor (SheafOfModules.Tensor.ringSheaf.{u', v', max u' v' w'} A)).map
           (SheafOfModules.kerIota (presentationModuleHom.{max u' v' w', v', u'} K
             (presentationRingHom.{max u' v' w', v', u'} K φ))) ≫
         derivationSheafHom b
@@ -162,17 +162,17 @@ lemma inverseImageIdealChain_app_of_sections
       ((inverseImageDerivationEquiv f b ((SheafOfModules.restrictScalars
             (inverseImagePresentationRingHom.{w, w', v, u, v', u'} f φ)).obj M)).symm
           (DD.postcomp (directImageRestrictScalarsIso f φ M).hom.val)).d g.val := by
-  have hp0 : (Sheaf.moduleSheafFunctor
+  have hp0 : (CategoryTheory.Sheaf.moduleSheafFunctor
         (SheafOfModules.Tensor.ringSheaf.{u', v', max u' v' w'} A)).map p =
-      (Sheaf.moduleSheafFunctor (SheafOfModules.Tensor.ringSheaf.{u', v', max u' v' w'} A)).map
+      (CategoryTheory.Sheaf.moduleSheafFunctor (SheafOfModules.Tensor.ringSheaf.{u', v', max u' v' w'} A)).map
           (SheafOfModules.kerIota (presentationModuleHom.{max u' v' w', v', u'} K
             (presentationRingHom.{max u' v' w', v', u'} K φ))) ≫
         derivationSheafHom b
           ((SheafOfModules.restrictScalars
             (presentationRingHom.{max u' v' w', v', u'} K φ)).obj
               ((directImageCommModules.{w, w', v, u, v', u'} f B).obj M)) DD := by
-    refine Sheaf.hom_ext_sections fun V t ↦ ?_
-    refine Eq.trans ?_ ((Sheaf.sectionsFunctor K V).map_comp_apply _ _ t).symm
+    refine CategoryTheory.Sheaf.hom_ext_sections fun V t ↦ ?_
+    refine Eq.trans ?_ ((CategoryTheory.Sheaf.sectionsFunctor K V).map_comp_apply _ _ t).symm
     refine Eq.trans (sectionsFunctor_map_moduleSheafFunctor_map p V t) ?_
     refine Eq.trans ?_ (sectionsFunctor_map_derivationSheafHom b _ DD V _).symm
     rw [sectionsFunctor_map_moduleSheafFunctor_map_kerIota]
@@ -214,7 +214,7 @@ section ConormalInverseImageDesc
 
 universe w w' v u v' u'
 
-open CategoryTheory AlgebraicGeometry.SheafOfModules
+open _root_.CategoryTheory AlgebraicGeometry.SheafOfModules
 open Stacks.Sites.Conormal
 
 variable {C : Type u} [Category.{v} C] {D : Type u'} [Category.{v'} D]
@@ -261,11 +261,11 @@ section InverseImageNaiveCotangentSquareSections
 
 universe u v w u' v' w'
 
-open CategoryTheory CategoryTheory.Limits AlgebraicGeometry.SheafOfModules
+open _root_.CategoryTheory _root_.CategoryTheory.Limits AlgebraicGeometry.SheafOfModules
 open Stacks.Sites.FreeAlgebra Stacks.Sites.Conormal
 open Stacks.Sheaves.RingedToposModules Stacks.Sheaves.ToposPullback
 open Stacks.Sheaves.ToposPushforward
-open CategoryTheory.Sheaf (inverseImageTargetModules)
+open _root_.Stacks.CategoryTheory.Sheaf (inverseImageTargetModules)
 
 
 variable {C : Type u} [Category.{v} C] {D : Type u'} [Category.{v'} D]
@@ -286,12 +286,12 @@ identity of morphisms rather than of values on local sections. -/
 lemma moduleSheafFunctor_map_canonicalConormalDifferential
     (N : _root_.SheafOfModules.{max u' v' w'} (Stacks.SheafOfModules.Tensor.ringSheaf B))
     (h : (canonicalConormalSequence.{v', u', max u' v' w', max u' v' w'} K A B a).X₂ ⟶ N) :
-    (Sheaf.moduleSheafFunctor (Tensor.ringSheaf.{u', v', max u' v' w'}
+    (CategoryTheory.Sheaf.moduleSheafFunctor (Tensor.ringSheaf.{u', v', max u' v' w'}
           (freeAlgebraSheaf K A (underlyingPresheaf K B)))).map
         (conormalModuleHomEquivOf.{max u' v' w', v', u'} K (canonicalPresentation K A B a)
           (presentationRingHom.{max u' v' w', v', u'} K (canonicalPresentation K A B a)) rfl N
           (canonicalConormalDifferential.{u', v', w'} K A B a ≫ h)) =
-      (Sheaf.moduleSheafFunctor (Tensor.ringSheaf.{u', v', max u' v' w'}
+      (CategoryTheory.Sheaf.moduleSheafFunctor (Tensor.ringSheaf.{u', v', max u' v' w'}
             (freeAlgebraSheaf K A (underlyingPresheaf K B)))).map
           (SheafOfModules.kerIota (presentationModuleHom.{max u' v' w', v', u'} K
             (presentationRingHom.{max u' v' w', v', u'} K (canonicalPresentation K A B a)))) ≫
@@ -300,8 +300,8 @@ lemma moduleSheafFunctor_map_canonicalConormalDifferential
             (presentationRingHom.{max u' v' w', v', u'} K
               (canonicalPresentation K A B a))).obj N)
           (naiveCotangentZeroDerivationEquiv.{u', v', w'} K A B a N h) := by
-  refine Sheaf.hom_ext_sections fun U s ↦ ?_
-  refine Eq.trans ?_ ((Sheaf.sectionsFunctor K U).map_comp_apply _ _ s).symm
+  refine CategoryTheory.Sheaf.hom_ext_sections fun U s ↦ ?_
+  refine Eq.trans ?_ ((CategoryTheory.Sheaf.sectionsFunctor K U).map_comp_apply _ _ s).symm
   refine Eq.trans (sectionsFunctor_map_moduleSheafFunctor_map _ U s) ?_
   refine Eq.trans ?_ (sectionsFunctor_map_derivationSheafHom
     (freeAlgebraSheafCoefficientMap K A (underlyingPresheaf K B)) _

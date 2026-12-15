@@ -32,13 +32,15 @@ Together these are the first two assertions of **Stacks Project, Tag 0AYY**.
 * [Stacks Project, Tag 06LH](https://stacks.math.columbia.edu/tag/06LH)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- A dimension in `WithBot ℕ∞` which is less than one is at most zero. -/
 lemma dim_le_zero_of_lt_one {d : WithBot ℕ∞} (hd : d < 1) : d ≤ 0 := by
@@ -52,7 +54,7 @@ lemma dim_le_zero_of_lt_one {d : WithBot ℕ∞} (hd : d < 1) : d ≤ 0 := by
 
 /-- The closed subscheme underlying an effective Cartier divisor on a scheme of dimension at
 most one has dimension at most zero. -/
-theorem topologicalKrullDim_divisorSubscheme_le_zero {X : Scheme.{u}}
+theorem topologicalKrullDim_divisorSubscheme_le_zero {X : AlgebraicGeometry.Scheme.{u}}
     (hdim : topologicalKrullDim X ≤ 1) (D : X.IdealSheafData)
     [Stacks.Divisors.IsEffectiveCartierDivisor D] :
     topologicalKrullDim D.subscheme ≤ 0 := by
@@ -68,20 +70,20 @@ theorem topologicalKrullDim_divisorSubscheme_le_zero {X : Scheme.{u}}
 
 /-- The ring of global sections of a scheme finite over a field is a finite-dimensional vector
 space over that field. -/
-lemma finite_globalSections {k : Type u} [Field k] {Y : Scheme.{u}}
-    (g : Y ⟶ Spec (.of k)) [IsFinite g] :
-    letI : Algebra k Γ(Y, ⊤) := ((Scheme.ΓSpecIso (.of k)).inv ≫ g.appTop).hom.toAlgebra
+lemma finite_globalSections {k : Type u} [Field k] {Y : AlgebraicGeometry.Scheme.{u}}
+    (g : Y ⟶ AlgebraicGeometry.Spec (.of k)) [AlgebraicGeometry.IsFinite g] :
+    letI : Algebra k Γ(Y, ⊤) := ((AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).inv ≫ g.appTop).hom.toAlgebra
     Module.Finite k Γ(Y, ⊤) := by
-  have hΓ : ((Scheme.ΓSpecIso (.of k)).inv).hom.Finite :=
+  have hΓ : ((AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).inv).hom.Finite :=
     RingHom.Finite.of_surjective _ ((ConcreteCategory.isIso_iff_bijective _).mp inferInstance).2
-  exact RingHom.Finite.comp (Scheme.Hom.finite_appTop g) hΓ
+  exact RingHom.Finite.comp (AlgebraicGeometry.Scheme.Hom.finite_appTop g) hΓ
 
 /-- **The first assertion of Stacks Project, Tag 0AYY.** An effective Cartier divisor on a proper
 scheme of dimension at most one over a field is finite over that field. -/
-theorem isFinite_divisorSubscheme (k : Type u) [Field k] {X : Scheme.{u}}
-    (f : X ⟶ Spec (.of k)) [IsProper f] (hdim : topologicalKrullDim X ≤ 1)
+theorem isFinite_divisorSubscheme (k : Type u) [Field k] {X : AlgebraicGeometry.Scheme.{u}}
+    (f : X ⟶ AlgebraicGeometry.Spec (.of k)) [AlgebraicGeometry.IsProper f] (hdim : topologicalKrullDim X ≤ 1)
     (D : X.IdealSheafData) [Stacks.Divisors.IsEffectiveCartierDivisor D] :
-    IsFinite (D.subschemeι ≫ f) := by
+    AlgebraicGeometry.IsFinite (D.subschemeι ≫ f) := by
   have hdimD : topologicalKrullDim D.subscheme ≤ 0 :=
     topologicalKrullDim_divisorSubscheme_le_zero hdim D
   cases isEmpty_or_nonempty D.subscheme with
@@ -101,16 +103,16 @@ theorem isFinite_divisorSubscheme (k : Type u) [Field k] {X : Scheme.{u}}
 proper scheme of dimension at most one over a field is finite locally free over that field, of
 degree the dimension of its ring of global sections. -/
 theorem isFiniteLocallyFreeOfRank_divisorSubscheme
-    (k : Type u) [Field k] {X : Scheme.{u}} (f : X ⟶ Spec (.of k)) [IsProper f]
+    (k : Type u) [Field k] {X : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ AlgebraicGeometry.Spec (.of k)) [AlgebraicGeometry.IsProper f]
     (hdim : topologicalKrullDim X ≤ 1) (D : X.IdealSheafData)
     [Stacks.Divisors.IsEffectiveCartierDivisor D] :
     letI : Algebra k Γ(D.subscheme, ⊤) :=
-      ((Scheme.ΓSpecIso (.of k)).inv ≫ (D.subschemeι ≫ f).appTop).hom.toAlgebra
+      ((AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).inv ≫ (D.subschemeι ≫ f).appTop).hom.toAlgebra
     Stacks.Morphisms.IsFiniteLocallyFreeOfRank (D.subschemeι ≫ f)
       (Module.finrank k Γ(D.subscheme, ⊤)) := by
   let : Algebra k Γ(D.subscheme, ⊤) :=
-    ((Scheme.ΓSpecIso (.of k)).inv ≫ (D.subschemeι ≫ f).appTop).hom.toAlgebra
-  let : IsFinite (D.subschemeι ≫ f) := isFinite_divisorSubscheme k f hdim D
+    ((AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).inv ≫ (D.subschemeι ≫ f).appTop).hom.toAlgebra
+  let : AlgebraicGeometry.IsFinite (D.subschemeι ≫ f) := isFinite_divisorSubscheme k f hdim D
   exact (Stacks.Morphisms.isFiniteLocallyFreeOfRank_iff_finrank_sections_eq (D.subschemeι ≫ f)
     (Module.finrank k Γ(D.subscheme, ⊤))).mpr
       ⟨inferInstance, finite_globalSections (D.subschemeι ≫ f), rfl⟩
@@ -118,3 +120,4 @@ theorem isFiniteLocallyFreeOfRank_divisorSubscheme
 end AlgebraicGeometry
 
 end
+end Stacks

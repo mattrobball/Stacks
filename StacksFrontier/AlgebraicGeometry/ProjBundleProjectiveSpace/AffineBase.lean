@@ -61,7 +61,7 @@ namespace Stacks.AlgebraicGeometry.RelativeProjAffineBase
 
 universe u
 
-variable {S : Scheme.{u}} (𝒜 : GradedAlgebra S)
+variable {S : Scheme.{u}} (𝒜 : RelativeProj.GradedAlgebra S)
 
 /-- The inclusion of the top open of a scheme is an isomorphism. -/
 public theorem isIso_ι_top : IsIso ((⊤ : S.Opens).ι) := by
@@ -78,7 +78,7 @@ public theorem isIso_chart_top (hS : IsAffineOpen (⊤ : S.Opens)) :
 /-- **Over an affine base the relative homogeneous spectrum is the absolute `Proj` of the graded
 ring of global sections.** -/
 public def topChartIso (hS : IsAffineOpen (⊤ : S.Opens)) :
-    𝒜.projOver (⟨(⊤ : S.Opens), hS⟩ : S.AffineZariskiSite) ≅ relativeProj 𝒜 :=
+    𝒜.projOver (⟨(⊤ : S.Opens), hS⟩ : S.AffineZariskiSite) ≅ RelativeProjGlue.relativeProj 𝒜 :=
   haveI := isIso_chart_top 𝒜 hS
   asIso (RelativeProjGlue.chart 𝒜 (⟨(⊤ : S.Opens), hS⟩ : S.AffineZariskiSite))
 

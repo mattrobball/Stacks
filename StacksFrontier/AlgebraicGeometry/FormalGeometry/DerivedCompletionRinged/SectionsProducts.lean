@@ -93,13 +93,15 @@ proved; the ingredients of the uniqueness argument are all in that file
 * [Stacks Project, Tag 0D6F](https://stacks.math.columbia.edu/tag/0D6F)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.RingedSite
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] HasDerivedCategory.standard
 
@@ -162,3 +164,4 @@ end Products
 end AlgebraicGeometry.RingedSite
 
 end
+end Stacks

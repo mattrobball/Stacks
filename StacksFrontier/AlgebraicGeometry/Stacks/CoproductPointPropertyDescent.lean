@@ -88,21 +88,23 @@ restriction, base changed by **Stacks 045C** and read through **Stacks 04XB**, g
 * [Stacks Project, Tag 0DF1](https://stacks.math.columbia.edu/tag/0DF1)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-! ### The base change of a summand inclusion along a scheme-valued point -/
 
 section Summand
 
-variable {𝒴 : CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS)}
+variable {𝒴 : CategoryTheory.CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS)}
   (W : BigFppfOver B S hS) (g : schemeFibredCategory B S hS W ⟶ 𝒴)
   (U : BigFppfOver B S hS) (y : BigFppfOver B U.left.obj U.left.property ⥤ 𝒴.val.obj)
   (hy : y ⋙ 𝒴.val.p = Over.map U.hom)
@@ -112,16 +114,16 @@ variable {𝒴 : CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS)
 projection `𝒬 ⟶ (Sch/W)_{fppf}` as a base change along the point `ŷ` of the restriction of `g`
 to the summand: **Stacks 02XD** in the 2-category of categories fibred in groupoids. -/
 private noncomputable def summandSquare :
-    Bicategory.TwoCommSq (schemeSliceMap B S hS U y hy)
+    CategoryTheory.Bicategory.TwoCommSq (schemeSliceMap B S hS U y hy)
       (schemeFibredCategoryMap B S hS j ≫ g) :=
-  CatFiberedInGroupoids.cancelSndSquare.{u, u, u + 1, u + 1}
+  CategoryTheory.CatFiberedInGroupoids.cancelSndSquare.{u, u, u + 1, u + 1}
     (schemeSliceMap B S hS U y hy) g (schemeFibredCategoryMap B S hS j)
     (schemeFibredCategoryMap B S hS j ≫ g) (Iso.refl _)
 
 /-- `AlgebraicGeometry.Stack.summandSquare` is a 2-fibre product square. -/
 private noncomputable def isTwoFibreProduct_summandSquare :
-    Bicategory.IsTwoFibreProduct (summandSquare B S hS W g U y hy Z j) :=
-  CatFiberedInGroupoids.isTwoFibreProduct_cancelSndSquare.{u, u, u + 1, u + 1}
+    CategoryTheory.Bicategory.IsTwoFibreProduct (summandSquare B S hS W g U y hy Z j) :=
+  CategoryTheory.CatFiberedInGroupoids.isTwoFibreProduct_cancelSndSquare.{u, u, u + 1, u + 1}
     (schemeSliceMap B S hS U y hy) g (schemeFibredCategoryMap B S hS j)
     (schemeFibredCategoryMap B S hS j ≫ g) (Iso.refl _)
 
@@ -131,7 +133,7 @@ private noncomputable abbrev pointProjection
     (Q : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u)
     (eQ : StacksRepresentableCFG.EquivalenceOver
       (twoFibreSquare (schemeSliceMap B S hS U y hy) g).pt.val.p
-      (presheafOfCategories (Q ⋙ typeToCat)).p) :
+      (CategoryTheory.presheafOfCategories (Q ⋙ typeToCat)).p) :
     Q ⟶ yoneda.obj U :=
   representingMap B S hS (twoFibreSquare (schemeSliceMap B S hS U y hy) g).pt
     (schemeSlice B S hS U) Q (yoneda.obj U) eQ (schemeSliceEquivalenceOver B S hS U)
@@ -143,11 +145,11 @@ private noncomputable abbrev coproductProjection
     (Q : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u)
     (eQ : StacksRepresentableCFG.EquivalenceOver
       (twoFibreSquare (schemeSliceMap B S hS U y hy) g).pt.val.p
-      (presheafOfCategories (Q ⋙ typeToCat)).p) :
+      (CategoryTheory.presheafOfCategories (Q ⋙ typeToCat)).p) :
     Q ⟶ yoneda.obj W :=
   representingMap B S hS (twoFibreSquare (schemeSliceMap B S hS U y hy) g).pt
     (schemeFibredCategory B S hS W) Q (yoneda.obj W) eQ
-    (PresheafOfCategories.sliceElementsEquivalenceOver W)
+    (CategoryTheory.PresheafOfCategories.sliceElementsEquivalenceOver W)
     (twoFibreSquare (schemeSliceMap B S hS U y hy) g).snd
 
 /-- The morphism of representing algebraic spaces induced by the base change of the summand
@@ -156,12 +158,12 @@ private noncomputable abbrev summandMap
     (Q : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u)
     (eQ : StacksRepresentableCFG.EquivalenceOver
       (twoFibreSquare (schemeSliceMap B S hS U y hy) g).pt.val.p
-      (presheafOfCategories (Q ⋙ typeToCat)).p)
+      (CategoryTheory.presheafOfCategories (Q ⋙ typeToCat)).p)
     (R : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u)
     (eR : StacksRepresentableCFG.EquivalenceOver
       (twoFibreSquare (twoFibreSquare (schemeSliceMap B S hS U y hy) g).snd
         (schemeFibredCategoryMap B S hS j)).pt.val.p
-      (presheafOfCategories (R ⋙ typeToCat)).p) :
+      (CategoryTheory.presheafOfCategories (R ⋙ typeToCat)).p) :
     R ⟶ Q :=
   representingMap B S hS
     (twoFibreSquare (twoFibreSquare (schemeSliceMap B S hS U y hy) g).snd
@@ -175,16 +177,16 @@ product square has `P` as soon as the base changed 1-morphism has the relative p
 private theorem prop_representingMap_fst_of_baseChange
     (P : MorphismProperty (AlgebraicSpaces B S hS)) [P.IsStableUnderBaseChange]
     [P.IsLocalAtTarget (Space.Topology.fppf.precoverage.{u, u} B S hS)]
-    {𝒳 𝒴 𝒵 : CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS)}
-    (f : 𝒳 ⟶ 𝒴) (g : 𝒵 ⟶ 𝒴) (R : Bicategory.TwoCommSq g f)
-    (hR : Bicategory.IsTwoFibreProduct R) (hf : IsRepresentableByAlgebraicSpaces B S hS f.hom)
+    {𝒳 𝒴 𝒵 : CategoryTheory.CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS)}
+    (f : 𝒳 ⟶ 𝒴) (g : 𝒵 ⟶ 𝒴) (R : CategoryTheory.Bicategory.TwoCommSq g f)
+    (hR : CategoryTheory.Bicategory.IsTwoFibreProduct R) (hf : IsRepresentableByAlgebraicSpaces B S hS f.hom)
     (hPf : HasRelativeProperty B S hS P f hf)
     (F G : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u)
     (hF : IsAlgebraicSpace B S hS F) (hG : IsAlgebraicSpace B S hS G)
     (eF : StacksRepresentableCFG.EquivalenceOver
-      R.pt.val.p (presheafOfCategories (F ⋙ typeToCat)).p)
+      R.pt.val.p (CategoryTheory.presheafOfCategories (F ⋙ typeToCat)).p)
     (eG : StacksRepresentableCFG.EquivalenceOver
-      𝒵.val.p (presheafOfCategories (G ⋙ typeToCat)).p) :
+      𝒵.val.p (CategoryTheory.presheafOfCategories (G ⋙ typeToCat)).p) :
     P (ObjectProperty.homMk (representingMap B S hS R.pt 𝒵 F G eF eG R.fst) :
       (⟨F, hF⟩ : AlgebraicSpaces B S hS) ⟶ ⟨G, hG⟩) :=
   (hasRelativeProperty_iff_prop_representingMap.{u, u} B S hS P R.fst _ F G hF hG eF eG).mp
@@ -198,12 +200,12 @@ private theorem isOpenImmersion_summandMap
     (Q : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u)
     (eQ : StacksRepresentableCFG.EquivalenceOver
       (twoFibreSquare (schemeSliceMap B S hS U y hy) g).pt.val.p
-      (presheafOfCategories (Q ⋙ typeToCat)).p)
+      (CategoryTheory.presheafOfCategories (Q ⋙ typeToCat)).p)
     (R : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u)
     (eR : StacksRepresentableCFG.EquivalenceOver
       (twoFibreSquare (twoFibreSquare (schemeSliceMap B S hS U y hy) g).snd
         (schemeFibredCategoryMap B S hS j)).pt.val.p
-      (presheafOfCategories (R ⋙ typeToCat)).p)
+      (CategoryTheory.presheafOfCategories (R ⋙ typeToCat)).p)
     (hj : AlgebraicGeometry.IsOpenImmersion ((BigFppfOver.toScheme B S hS).map j))
     (hQ : IsAlgebraicSpace B S hS Q) (hR : IsAlgebraicSpace B S hS R) :
     Space.IsOpenImmersion B S hS (summandMap B S hS W g U y hy Z j Q eQ R eR) := by
@@ -229,18 +231,18 @@ private theorem isPullback_summandMap
     (Q : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u)
     (eQ : StacksRepresentableCFG.EquivalenceOver
       (twoFibreSquare (schemeSliceMap B S hS U y hy) g).pt.val.p
-      (presheafOfCategories (Q ⋙ typeToCat)).p)
+      (CategoryTheory.presheafOfCategories (Q ⋙ typeToCat)).p)
     (R : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u)
     (eR : StacksRepresentableCFG.EquivalenceOver
       (twoFibreSquare (twoFibreSquare (schemeSliceMap B S hS U y hy) g).snd
         (schemeFibredCategoryMap B S hS j)).pt.val.p
-      (presheafOfCategories (R ⋙ typeToCat)).p) :
+      (CategoryTheory.presheafOfCategories (R ⋙ typeToCat)).p) :
     IsPullback (summandMap B S hS W g U y hy Z j Q eQ R eR)
       (representingMap B S hS
         (twoFibreSquare (twoFibreSquare (schemeSliceMap B S hS U y hy) g).snd
           (schemeFibredCategoryMap B S hS j)).pt
         (schemeFibredCategory B S hS Z) R (yoneda.obj Z) eR
-        (PresheafOfCategories.sliceElementsEquivalenceOver Z)
+        (CategoryTheory.PresheafOfCategories.sliceElementsEquivalenceOver Z)
         (twoFibreSquare (twoFibreSquare (schemeSliceMap B S hS U y hy) g).snd
           (schemeFibredCategoryMap B S hS j)).snd)
       (coproductProjection B S hS W g U y hy Q eQ) (yoneda.map j) := by
@@ -255,8 +257,8 @@ private theorem isPullback_summandMap
     (twoFibreSquare (schemeSliceMap B S hS U y hy) g).pt
     (schemeFibredCategory B S hS Z) (schemeFibredCategory B S hS W)
     Q (yoneda.obj Z) (yoneda.obj W) eQ
-    (PresheafOfCategories.sliceElementsEquivalenceOver Z)
-    (PresheafOfCategories.sliceElementsEquivalenceOver W)
+    (CategoryTheory.PresheafOfCategories.sliceElementsEquivalenceOver Z)
+    (CategoryTheory.PresheafOfCategories.sliceElementsEquivalenceOver W)
     (twoFibreSquare (schemeSliceMap B S hS U y hy) g).snd
     (schemeFibredCategoryMap B S hS j) R eR
   rwa [representingMap_schemeFibredCategoryMap B S hS j] at h
@@ -270,12 +272,12 @@ private theorem prop_summandMap_comp_pointProjection
     (Q : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u)
     (eQ : StacksRepresentableCFG.EquivalenceOver
       (twoFibreSquare (schemeSliceMap B S hS U y hy) g).pt.val.p
-      (presheafOfCategories (Q ⋙ typeToCat)).p)
+      (CategoryTheory.presheafOfCategories (Q ⋙ typeToCat)).p)
     (R : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u)
     (eR : StacksRepresentableCFG.EquivalenceOver
       (twoFibreSquare (twoFibreSquare (schemeSliceMap B S hS U y hy) g).snd
         (schemeFibredCategoryMap B S hS j)).pt.val.p
-      (presheafOfCategories (R ⋙ typeToCat)).p)
+      (CategoryTheory.presheafOfCategories (R ⋙ typeToCat)).p)
     (P : MorphismProperty (AlgebraicSpaces B S hS)) [P.IsStableUnderBaseChange]
     [P.IsLocalAtTarget (Space.Topology.fppf.precoverage.{u, u} B S hS)]
     (hg : IsRepresentableByAlgebraicSpaces B S hS g.hom)
@@ -312,7 +314,7 @@ end Summand
 
 section Descent
 
-variable {𝒴 : CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS)} {I : Type u}
+variable {𝒴 : CategoryTheory.CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS)} {I : Type u}
   (Z : I → BigFppfOver B S hS) (W : BigFppfOver B S hS) (jj : ∀ i, Z i ⟶ W)
   (g : schemeFibredCategory B S hS W ⟶ 𝒴)
 
@@ -333,7 +335,7 @@ private theorem prop_pointProjection_of_forall
     (Q : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u) (hQ : IsAlgebraicSpace B S hS Q)
     (eQ : StacksRepresentableCFG.EquivalenceOver
       (twoFibreSquare (schemeSliceMap B S hS U y hy) g).pt.val.p
-      (presheafOfCategories (Q ⋙ typeToCat)).p) :
+      (CategoryTheory.presheafOfCategories (Q ⋙ typeToCat)).p) :
     P (ObjectProperty.homMk (pointProjection B S hS W g U y hy Q eQ) :
       (⟨Q, hQ⟩ : AlgebraicSpaces B S hS) ⟶
         ⟨yoneda.obj U, isAlgebraicSpace_yoneda B S hS U⟩) := by
@@ -415,7 +417,7 @@ theorem relativeProperty_of_isColimit_of_forall
   refine (prop_algebraicSpaceMap_iff B S hS P U T hT).mpr ?_
   rw [← representingMap_relocalizeFibre B S hS U g y T e hy]
   exact prop_pointProjection_of_forall B S hS Z W jj g P hW hg hf U y hy
-    ((OverShriek.relocalizePresheafFunctor U.hom).obj T)
+    ((CategoryTheory.OverShriek.relocalizePresheafFunctor U.hom).obj T)
     (isAlgebraicSpace_viewOver B U.left.obj S U.left.property hS U.hom T hT)
     (relocalizeFibreEquivalence B S hS U g y T e)
 
@@ -424,3 +426,4 @@ end Descent
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

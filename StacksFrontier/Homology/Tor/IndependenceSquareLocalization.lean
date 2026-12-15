@@ -58,19 +58,21 @@ another, and the consumers of Tag 0DJ8 work at a locally small model.
 * [The Stacks Project, Tag 0DJ8](https://stacks.math.columbia.edu/tag/0DJ8)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Functor
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Functor
 open scoped TensorProduct ChangeOfRings
 
 universe u w
 
 namespace RingTheory.TorIndependence
+open scoped _root_.RingTheory
 
 section Localization
 
 variable {A A₂ : Type u} [CommRing A] [CommRing A₂] [Algebra A A₂]
-  (S : Submonoid A) [IsLocalization S A₂]
+  (S : Submonoid A) [_root_.IsLocalization S A₂]
 
 include S in
 /-- **Restriction of scalars along a localization is full.** An `A`-linear map between two
@@ -250,3 +252,4 @@ end Localization
 end RingTheory.TorIndependence
 
 end
+end Stacks

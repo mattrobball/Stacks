@@ -171,9 +171,9 @@ private lemma bot_mem_topology_obj_bot (X : Scheme.{u}) :
     (⊥ : Sieve ((MayerVietoris.opensToSite X).obj ⊥)) ∈
       MayerVietoris.topology X ((MayerVietoris.opensToSite X).obj ⊥) := by
   have hemp : IsEmpty ↥(⊥ : X.Opens).toScheme := ⟨fun x => x.property⟩
-  have hc : Sieve.ofArrows (fun _ : Empty => (opensToEtale X).obj (⊥ : X.Opens))
+  have hc : Sieve.ofArrows (fun _ : Empty => (AlgebraicGeometry.opensToEtale X).obj (⊥ : X.Opens))
       (fun i => i.elim) ∈
-        X.smallEtaleTopology ((opensToEtale X).obj (⊥ : X.Opens)) := by
+        X.smallEtaleTopology ((AlgebraicGeometry.opensToEtale X).obj (⊥ : X.Opens)) := by
     rw [Scheme.ofArrows_mem_smallEtaleTopology_iff, Set.eq_univ_iff_forall]
     exact fun y => hemp.elim y
   rw [Functor.mem_inducedTopology_iff_of_isCoverDense]
@@ -223,7 +223,7 @@ public theorem exists_restrict_eq_zero
     (freeSheafHomEquiv (MayerVietoris.topology X) (𝟙 _))
   rw [Functor.mem_inducedTopology_iff_of_isCoverDense] at hmem
   obtain ⟨V, i, hi, hpV⟩ := (Opens.mem_grothendieckTopology ↑X).1
-    ((isCocontinuous_opensToEtale X hlocal).cover_lift (U := U) hmem) p hp
+    ((AlgebraicGeometry.isCocontinuous_opensToEtale X hlocal).cover_lift (U := U) hmem) p hp
   obtain ⟨t, ht⟩ := mem_of_mem_functorPushforward (AsSmall.down (C := X.Etale)) _
     ((MayerVietoris.opensToSite X).map i) hi
   set g := (freeSheafHomEquiv (MayerVietoris.topology X)).symm t with hgdef

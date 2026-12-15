@@ -91,6 +91,7 @@ supplies canonical instances in
 * [Stacks Project, Tag 07MF](https://stacks.math.columbia.edu/tag/07MF)
 -/
 
+namespace Stacks
 attribute [local instance high]
   CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
   CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
@@ -103,7 +104,7 @@ attribute [local instance high]
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits AlgebraicGeometry Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.AlgebraicGeometry Opposite
 
 universe w w' u
 
@@ -180,7 +181,7 @@ This is the sharper of the proposition's two assertions — the source introduce
 about.  The proposition, with its leading assertion, is `...SmallSite.stacks07LM` of
 `SmallSite/Proposition07LM.lean`. -/
 theorem isZero_derivedZariskiDirectImage_tensorDifferentialFormsSheaf
-    (F : SheafOfModules.{u} (structureSheaf S)) (hF : F.IsQuasicoherentOnSite) (i : ℕ)
+    (F : SheafOfModules.{u} (structureSheaf S)) (hF : (Stacks.SheafOfModules.IsQuasicoherentOnSite F)) (i : ℕ)
     (hi : 0 < i) :
     IsZero ((derivedZariskiDirectImage S).obj (tensorDifferentialFormsSheaf F i)) :=
   isZero_derivedZariskiDirectImage_tensorDifferentialFormsSheaf_of_vanishing07LM S
@@ -209,3 +210,4 @@ end Crystalline.GlobalCrystallineSituation.SmallSite
 end
 
 end
+end Stacks

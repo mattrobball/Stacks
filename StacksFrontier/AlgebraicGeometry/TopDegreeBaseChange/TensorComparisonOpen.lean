@@ -110,35 +110,35 @@ theorem conjugateRestrict_restrictLEIso (H : X.Modules)
         (Scheme.Modules.restrictFunctor (X.homOfLE (preimage_mono f h))).map τ ≫
           (ModuleLimits.restrictLEIso (preimage_mono f h)).hom.app H = τ') :
     (ModuleLimits.restrictLEIso h).inv.app
-          (((Scheme.Modules.pushforward f).rightDerivedPlus (n : ℤ)).obj F) ≫
+          (((CategoryTheory.Functor.rightDerivedPlus (Scheme.Modules.pushforward f) (n : ℤ))).obj F) ≫
         (Scheme.Modules.restrictFunctor (Y.homOfLE h)).map
             ((rightDerivedPlusRestrictObjIso f V n F).inv ≫
-              ((Scheme.Modules.pushforward (f ∣_ V)).rightDerivedPlus (n : ℤ)).map τ ≫
+              ((CategoryTheory.Functor.rightDerivedPlus (Scheme.Modules.pushforward (f ∣_ V)) (n : ℤ))).map τ ≫
                 (rightDerivedPlusRestrictObjIso f V n H).hom) ≫
           (ModuleLimits.restrictLEIso h).hom.app
-            (((Scheme.Modules.pushforward f).rightDerivedPlus (n : ℤ)).obj H) =
+            (((CategoryTheory.Functor.rightDerivedPlus (Scheme.Modules.pushforward f) (n : ℤ))).obj H) =
       (rightDerivedPlusRestrictObjIso f W n F).inv ≫
-        ((Scheme.Modules.pushforward (f ∣_ W)).rightDerivedPlus (n : ℤ)).map τ' ≫
+        ((CategoryTheory.Functor.rightDerivedPlus (Scheme.Modules.pushforward (f ∣_ W)) (n : ℤ))).map τ' ≫
           (rightDerivedPlusRestrictObjIso f W n H).hom := by
   have hcoc : ∀ M : X.Modules,
       (Scheme.Modules.restrictFunctor (Y.homOfLE h)).map
             (rightDerivedPlusRestrictObjIso f V n M).hom ≫
           (ModuleLimits.restrictLEIso h).hom.app
-            (((Scheme.Modules.pushforward f).rightDerivedPlus (n : ℤ)).obj M) =
+            (((CategoryTheory.Functor.rightDerivedPlus (Scheme.Modules.pushforward f) (n : ℤ))).obj M) =
         (rightDerivedPlusRestrictionOfLEObjIso f h n
             ((Scheme.Modules.restrictFunctor (f ⁻¹ᵁ V).ι).obj M)).inv ≫
-          ((Scheme.Modules.pushforward (f ∣_ W)).rightDerivedPlus (n : ℤ)).map
+          ((CategoryTheory.Functor.rightDerivedPlus (Scheme.Modules.pushforward (f ∣_ W)) (n : ℤ))).map
               ((ModuleLimits.restrictLEIso (preimage_mono f h)).hom.app M) ≫
             (rightDerivedPlusRestrictObjIso f W n M).hom := fun M => by
     rw [SchemeRestrictionCocycle.rightDerivedPlusRestrictObjIso_ofLE f h n M,
       rightDerivedPlusRestrictObjIso_ofLE_eq f h n M, Category.assoc]
-  have h₄ : ((Scheme.Modules.pushforward (f ∣_ W)).rightDerivedPlus (n : ℤ)).map
+  have h₄ : ((CategoryTheory.Functor.rightDerivedPlus (Scheme.Modules.pushforward (f ∣_ W)) (n : ℤ))).map
           ((ModuleLimits.restrictLEIso (preimage_mono f h)).inv.app F) ≫
-        ((Scheme.Modules.pushforward (f ∣_ W)).rightDerivedPlus (n : ℤ)).map
+        ((CategoryTheory.Functor.rightDerivedPlus (Scheme.Modules.pushforward (f ∣_ W)) (n : ℤ))).map
             ((Scheme.Modules.restrictFunctor (X.homOfLE (preimage_mono f h))).map τ) ≫
-          ((Scheme.Modules.pushforward (f ∣_ W)).rightDerivedPlus (n : ℤ)).map
+          ((CategoryTheory.Functor.rightDerivedPlus (Scheme.Modules.pushforward (f ∣_ W)) (n : ℤ))).map
             ((ModuleLimits.restrictLEIso (preimage_mono f h)).hom.app H) =
-      ((Scheme.Modules.pushforward (f ∣_ W)).rightDerivedPlus (n : ℤ)).map τ' := by
+      ((CategoryTheory.Functor.rightDerivedPlus (Scheme.Modules.pushforward (f ∣_ W)) (n : ℤ))).map τ' := by
     rw [← Functor.map_comp, ← Functor.map_comp, hτ]
   rw [Functor.map_comp, Functor.map_comp]
   exact conj_eq_of_cocycle_of_naturality
@@ -151,12 +151,12 @@ theorem conjugateRestrict_restrictLEIso (H : X.Modules)
     ((Scheme.Modules.restrictFunctor (Y.homOfLE h)).mapIso
       (rightDerivedPlusRestrictObjIso f V n H))
     ((ModuleLimits.restrictLEIso h).app
-      (((Scheme.Modules.pushforward f).rightDerivedPlus (n : ℤ)).obj F))
+      (((CategoryTheory.Functor.rightDerivedPlus (Scheme.Modules.pushforward f) (n : ℤ))).obj F))
     ((ModuleLimits.restrictLEIso h).app
-      (((Scheme.Modules.pushforward f).rightDerivedPlus (n : ℤ)).obj H))
-    (((Scheme.Modules.pushforward (f ∣_ W)).rightDerivedPlus (n : ℤ)).mapIso
+      (((CategoryTheory.Functor.rightDerivedPlus (Scheme.Modules.pushforward f) (n : ℤ))).obj H))
+    (((CategoryTheory.Functor.rightDerivedPlus (Scheme.Modules.pushforward (f ∣_ W)) (n : ℤ))).mapIso
       ((ModuleLimits.restrictLEIso (preimage_mono f h)).app F))
-    (((Scheme.Modules.pushforward (f ∣_ W)).rightDerivedPlus (n : ℤ)).mapIso
+    (((CategoryTheory.Functor.rightDerivedPlus (Scheme.Modules.pushforward (f ∣_ W)) (n : ℤ))).mapIso
       ((ModuleLimits.restrictLEIso (preimage_mono f h)).app H))
     (rightDerivedPlusRestrictObjIso f W n F) (rightDerivedPlusRestrictObjIso f W n H)
     (hcoc F) (hcoc H) (rightDerivedPlusRestrictionOfLEObjIso_hom_naturality f h n τ) h₄
@@ -180,11 +180,11 @@ open.**  The comparison built over `V`, conjugated by the transitivity isomorphi
 along `W ≤ V`, is the comparison built over `W` for the restricted section. -/
 theorem higherDirectImageTensorSection_restrictLEIso (s : Γ(G, V)) :
     (ModuleLimits.restrictLEIso h).inv.app
-          (((Scheme.Modules.pushforward f).rightDerivedPlus (n : ℤ)).obj F) ≫
+          (((CategoryTheory.Functor.rightDerivedPlus (Scheme.Modules.pushforward f) (n : ℤ))).obj F) ≫
         (Scheme.Modules.restrictFunctor (Y.homOfLE h)).map
             (higherDirectImageTensorSection f F G n V s) ≫
           (ModuleLimits.restrictLEIso h).hom.app
-            (((Scheme.Modules.pushforward f).rightDerivedPlus (n : ℤ)).obj
+            (((CategoryTheory.Functor.rightDerivedPlus (Scheme.Modules.pushforward f) (n : ℤ))).obj
               ((((Stacks.SheafOfModules.Tensor.sheafTensor
                 ⟨X.toRingedSpace.presheaf, X.toRingedSpace.IsSheaf⟩).obj F).obj
                   ((Scheme.Modules.pullback f).obj G)))) =

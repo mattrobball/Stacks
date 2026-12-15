@@ -82,15 +82,17 @@ through the charts, where there is nothing to compare.
 * [Stacks Project, Tag 05VU](https://stacks.math.columbia.edu/tag/05VU)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory IsLocalRing Opposite TopologicalSpace
+open _root_.CategoryTheory _root_.IsLocalRing Opposite _root_.TopologicalSpace
 
 universe u m
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
   (X : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u) (hX : IsAlgebraicSpace B S hS X)
 
 /-! ### The Zariski stalk of the chart restriction at a point of the chart -/
@@ -151,8 +153,9 @@ def IsFibreFlatOnChartSquares {Y Z : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
 end AlgebraicGeometry.Space
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- At the point under a chosen lift of a geometric point, condition (3) of Stacks 05WY in the
 form of `AlgebraicGeometry.Space.IsFibreFlatOnChartSquares` is the chart condition of
@@ -210,7 +213,7 @@ states it rather than a lift of the geometric point; condition (3) read on the l
 the charts"]
 theorem exists_chartPoint_isFibreFlatOnChartSquares_iff_isFibreFlatOverAtGeometricPoint
     {X Y Z : AlgebraicSpaces B S hS} (f : X ⟶ Y) (h : Y ⟶ Z)
-    (F : Modules.{u, u} B S hS X.obj X.property) [F.IsQuasicoherentOnSite]
+    (F : Modules.{u, u} B S hS X.obj X.property) [(SheafOfModules.IsQuasicoherentOnSite F)]
     (xbar : GeometricPoint B S hS X.obj) :
     (∃ (U : SmallEtale B S hS X.obj) (Vc : SmallEtale B S hS Y.obj) (Wc : SmallEtale B S hS Z.obj)
         (g₁ : U.obj.left ⟶ Vc.obj.left)
@@ -241,7 +244,7 @@ condition (1) of Stacks 05WY holds at `x̄` exactly when it holds at `x̄'`. -/
 @[stacks 05WY "well-posedness of 'pick a geometric point xbar of X lying over x' in \
 condition (1): the condition at a geometric point depends only on its image in |X|"]
 theorem isFibreFlatOverAtGeometricPoint_congr_of_image_eq {X Y Z : AlgebraicSpaces B S hS}
-    (f : X ⟶ Y) (h : Y ⟶ Z) (F : Modules.{u, u} B S hS X.obj X.property) [F.IsQuasicoherentOnSite]
+    (f : X ⟶ Y) (h : Y ⟶ Z) (F : Modules.{u, u} B S hS X.obj X.property) [(SheafOfModules.IsQuasicoherentOnSite F)]
     (xbar xbar' : GeometricPoint B S hS X.obj) (himage : xbar.image = xbar'.image) :
     IsFibreFlatOverAtGeometricPoint B S hS f h F xbar ↔
       IsFibreFlatOverAtGeometricPoint B S hS f h F xbar' := by
@@ -253,3 +256,4 @@ theorem isFibreFlatOverAtGeometricPoint_congr_of_image_eq {X Y Z : AlgebraicSpac
 end AlgebraicGeometry.Space
 
 end
+end Stacks

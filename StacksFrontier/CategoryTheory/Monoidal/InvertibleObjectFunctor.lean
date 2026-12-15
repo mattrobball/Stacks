@@ -59,9 +59,10 @@ statement, with the comparison isomorphisms as data rather than as structure.
 * [Stacks Project, Tag 0FFN](https://stacks.math.columbia.edu/tag/0FFN)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.MonoidalCategory
+open _root_.CategoryTheory _root_.CategoryTheory.MonoidalCategory
 
 namespace CategoryTheory.MonoidalCategory
 
@@ -102,3 +103,4 @@ theorem IsInvertible.mapOfTensorIsos (F : C ⥤ D) {X : C} (h : IsInvertible X)
 end CategoryTheory.MonoidalCategory
 
 end
+end Stacks

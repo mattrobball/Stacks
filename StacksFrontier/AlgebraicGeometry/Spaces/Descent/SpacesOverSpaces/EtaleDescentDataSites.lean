@@ -45,15 +45,17 @@ and slices.
 
 @[expose] public section
 
+namespace Stacks
 noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space.Descent
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-- Discrete limits of presheaves on the big fppf site over `S` (instance search times out
 without this shortcut). -/
@@ -176,7 +178,7 @@ private lemma pullbackComp_inv_app_left_fst {C : Type*} [Category C] [HasPullbac
     {X Y Z : C} (f : X ⟶ Y) (g : Y ⟶ Z) (A : Over Z) :
     ((Over.pullbackComp f g).inv.app A).left ≫ pullback.fst A.hom (f ≫ g) =
       pullback.fst ((Over.pullback g).obj A).hom f ≫ pullback.fst A.hom g := by
-  rw [← Over.pullbackComp_left_fst_fst f g A, ← Over.comp_left_assoc, Iso.inv_hom_id_app,
+  rw [← CategoryTheory.Over.pullbackComp_left_fst_fst f g A, ← Over.comp_left_assoc, Iso.inv_hom_id_app,
     Over.id_left, Category.id_comp]
 
 variable (B S hS) in
@@ -205,7 +207,7 @@ lemma spacesEtaleSitePseudofunctor_mapComp'_hom_app_fst
       pullback.fst M.obj.hom χ.as.unop := by
   subst h
   rw [Pseudofunctor.mapComp'_eq_mapComp]
-  exact Over.pullbackComp_left_fst_fst _ _ _
+  exact CategoryTheory.Over.pullbackComp_left_fst_fst _ _ _
 
 variable {X Y : AlgebraicSpaces B S hS} {f : X ⟶ Y}
   (D : HomDescentData.{u, 0} f.hom Y.property X.property)
@@ -231,7 +233,7 @@ two maps `f₁, f₂` to `X` agreeing over `Y`, on underlying spaces: the point 
 to the point of `U` over its image under `f₂`. -/
 def etaleMove {Y' : AlgebraicSpaces B S hS} (q : Y' ⟶ Y) (f₁ f₂ : Y' ⟶ X) (h₁ : f₁ ≫ f = q)
     (h₂ : f₂ ≫ f = q) :
-    (pullback (etaleObj D hD).obj.hom f₁).obj ⟶ (D.obj PUnit.unit).left :=
+    (Limits.pullback (etaleObj D hD).obj.hom f₁).obj ⟶ (D.obj PUnit.unit).left :=
   D.pointMove ((pullback.snd (etaleObj D hD).obj.hom f₁).hom ≫ q.hom)
     (pullback.fst (etaleObj D hD).obj.hom f₁).hom
     ((pullback.snd (etaleObj D hD).obj.hom f₁).hom ≫ f₂.hom)
@@ -242,9 +244,9 @@ def etaleMove {Y' : AlgebraicSpaces B S hS} (q : Y' ⟶ Y) (f₁ f₂ : Y' ⟶ X
 the point of `f₁^* U` goes to the moved point of `U` and the same point of `Y'`. -/
 def etaleLift {Y' : AlgebraicSpaces B S hS} (q : Y' ⟶ Y) (f₁ f₂ : Y' ⟶ X) (h₁ : f₁ ≫ f = q)
     (h₂ : f₂ ≫ f = q) :
-    pullback (etaleObj D hD).obj.hom f₁ ⟶ pullback (etaleObj D hD).obj.hom f₂ :=
+    Limits.pullback (etaleObj D hD).obj.hom f₁ ⟶ Limits.pullback (etaleObj D hD).obj.hom f₂ :=
   pullback.lift (ObjectProperty.homMk (etaleMove D hD q f₁ f₂ h₁ h₂) :
-      pullback (etaleObj D hD).obj.hom f₁ ⟶ (etaleObj D hD).obj.left)
+      Limits.pullback (etaleObj D hD).obj.hom f₁ ⟶ (etaleObj D hD).obj.left)
     (pullback.snd (etaleObj D hD).obj.hom f₁)
     (ObjectProperty.hom_ext _ (by simp [etaleMove]))
 
@@ -303,13 +305,13 @@ fibre products along `g ≫ f₁` and `g ≫ f₂` that are compatible with the 
 gluing morphism at `(g ≫ f₁, g ≫ f₂)`. -/
 lemma etaleLift_pull {Y'' Y' : AlgebraicSpaces B S hS} (g : Y'' ⟶ Y') (q : Y' ⟶ Y)
     (f₁ f₂ : Y' ⟶ X) (h₁ : f₁ ≫ f = q) (h₂ : f₂ ≫ f = q)
-    (c₁ : pullback (etaleObj D hD).obj.hom (g ≫ f₁) ⟶
-      pullback (pullback.snd (etaleObj D hD).obj.hom f₁) g)
+    (c₁ : Limits.pullback (etaleObj D hD).obj.hom (g ≫ f₁) ⟶
+      Limits.pullback (pullback.snd (etaleObj D hD).obj.hom f₁) g)
     (hc₁ : c₁ ≫ pullback.fst _ g ≫ pullback.fst (etaleObj D hD).obj.hom f₁ =
       pullback.fst (etaleObj D hD).obj.hom (g ≫ f₁))
     (hc₁' : c₁ ≫ pullback.snd _ g = pullback.snd (etaleObj D hD).obj.hom (g ≫ f₁))
-    (c₂ : pullback (pullback.snd (etaleObj D hD).obj.hom f₂) g ⟶
-      pullback (etaleObj D hD).obj.hom (g ≫ f₂))
+    (c₂ : Limits.pullback (pullback.snd (etaleObj D hD).obj.hom f₂) g ⟶
+      Limits.pullback (etaleObj D hD).obj.hom (g ≫ f₂))
     (hc₂ : c₂ ≫ pullback.fst (etaleObj D hD).obj.hom (g ≫ f₂) =
       pullback.fst _ g ≫ pullback.fst (etaleObj D hD).obj.hom f₂)
     (hc₂' : c₂ ≫ pullback.snd (etaleObj D hD).obj.hom (g ≫ f₂) = pullback.snd _ g) :
@@ -390,3 +392,4 @@ end HomDescentData
 end AlgebraicGeometry.Space.Descent
 
 end
+end Stacks

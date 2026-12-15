@@ -30,25 +30,27 @@ Spaces, Lemma 0262, both being presented by the same étale equivalence relation
 * [Stacks Project, Tag 0262](https://stacks.math.columbia.edu/tag/0262)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite Cardinal
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite _root_.Cardinal
 
 universe u
 
 namespace AlgebraicGeometry.Space.GluedEtaleQuotient.System
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {hZ : B.Contains (⊤_ Scheme.{u})}
-  {X : (BigFppfOver B (⊤_ Scheme.{u}) hZ)ᵒᵖ ⥤ Type u} (hX : IsAlgebraicSpace B (⊤_ Scheme.{u}) hZ X)
-  {U : Subfunctor X} {Winf Vinf : BigFppfOver B (⊤_ Scheme.{u}) hZ} (f : yoneda.obj Vinf ⟶ X)
-  (h : IsElementaryDistinguishedSquare B (⊤_ Scheme.{u}) hZ hX U f)
+variable {B : BigFppfSite.{u}} {hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u})}
+  {X : (BigFppfOver B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ)ᵒᵖ ⥤ Type u} (hX : IsAlgebraicSpace B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ X)
+  {U : Subfunctor X} {Winf Vinf : BigFppfOver B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ} (f : yoneda.obj Vinf ⟶ X)
+  (h : IsElementaryDistinguishedSquare B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ hX U f)
   (hfs : (MorphismProperty.presheaf (MorphismProperty.inverseImage
-    (@Surjective.{u} : MorphismProperty Scheme.{u}) (BigFppfOver.toScheme B (⊤_ Scheme.{u}) hZ))) f)
+    (@AlgebraicGeometry.Surjective.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}) (BigFppfOver.toScheme B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ))) f)
   (winf : yoneda.obj Winf ⟶ U.toFunctor)
-  (hwinf : (MorphismProperty.inverseImage (@Etale.{u} : MorphismProperty Scheme.{u})
-    (BigFppfOver.toScheme B (⊤_ Scheme.{u}) hZ)).presheaf winf)
+  (hwinf : (MorphismProperty.inverseImage (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
+    (BigFppfOver.toScheme B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ)).presheaf winf)
   (ιinf : Winf ⟶ Vinf) [AlgebraicGeometry.IsOpenImmersion
-    ((BigFppfOver.toScheme B (⊤_ Scheme.{u}) hZ).map ιinf)]
+    ((BigFppfOver.toScheme B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ).map ιinf)]
   (hWVsq : IsPullback winf (yoneda.map ιinf) U.ι f)
   {J : Type u} [Category.{u} J] [IsCofiltered J] (hJ : #J < B.cutoff.ord.cof)
   (hJhom : ∀ i j : J, #(i ⟶ j) < B.cutoff.ord.cof) (D : System B hZ J)
@@ -57,10 +59,10 @@ variable {B : BigFppfSite.{u}} {hZ : B.Contains (⊤_ Scheme.{u})}
   (hwU : ∀ j, winf ≫ πU.app j = yoneda.map (πW.app j) ≫ D.toBase.app j)
   (hιV : ∀ j, ιinf ≫ πV.app j = πW.app j ≫ D.incl.app j)
   (hWU : ∀ j, IsPullback (yoneda.map (πW.app j)) winf (D.toBase.app j) (πU.app j))
-  (hWV : ∀ j, IsPullback ((BigFppfOver.toScheme B (⊤_ Scheme.{u}) hZ).map (πW.app j))
-    ((BigFppfOver.toScheme B (⊤_ Scheme.{u}) hZ).map ιinf)
-    ((BigFppfOver.toScheme B (⊤_ Scheme.{u}) hZ).map (D.incl.app j))
-    ((BigFppfOver.toScheme B (⊤_ Scheme.{u}) hZ).map (πV.app j)))
+  (hWV : ∀ j, IsPullback ((BigFppfOver.toScheme B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ).map (πW.app j))
+    ((BigFppfOver.toScheme B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ).map ιinf)
+    ((BigFppfOver.toScheme B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ).map (D.incl.app j))
+    ((BigFppfOver.toScheme B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ).map (πV.app j)))
   (hVinf : IsLimit (yoneda.mapCone (Cone.mk Vinf πV)))
 
 include h hfs hwinf hWVsq hJ hJhom hwU hιV hWU hWV hVinf in
@@ -72,16 +74,16 @@ theorem exists_iso_limit_quotients :
   obtain ⟨j₀⟩ := IsCofiltered.nonempty (C := J)
   have hR := isPullback_of_isElementaryDistinguishedSquare hX f h winf hwinf ιinf hWVsq
   have hR' := D.isPullback_limitChart_kernel winf hwinf ιinf πU πW πV hwU hιV hWU hWV hVinf
-  have hX' : IsAlgebraicSpace B (⊤_ Scheme.{u}) hZ (limit D.quotients) :=
-    isAlgebraicSpace_limit B (⊤_ Scheme.{u}) hZ D.quotients hJ hJhom D.isAlgebraicSpace_quotients
+  have hX' : IsAlgebraicSpace B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ (limit D.quotients) :=
+    isAlgebraicSpace_limit B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ D.quotients hJ hJhom D.isAlgebraicSpace_quotients
       D.isAffineHom_quotients
   have hfe : (MorphismProperty.presheaf (MorphismProperty.inverseImage
-      (@Etale.{u} : MorphismProperty Scheme.{u}) (BigFppfOver.toScheme B (⊤_ Scheme.{u}) hZ))) f :=
-    (isEtale_iff_presheaf_of_yoneda B (⊤_ Scheme.{u}) hZ f).mp h.isEtale
+      (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}) (BigFppfOver.toScheme B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ))) f :=
+    (isEtale_iff_presheaf_of_yoneda B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ f).mp h.isEtale
   have hsq := D.isPullback_limitChart (yoneda.mapCone (Cone.mk Vinf πV)) hVinf j₀
-  have hfs' := presheaf_of_isPullback B (⊤_ Scheme.{u}) hZ hsq (qmap_surjective _ _ _)
-  have hfe' := presheaf_of_isPullback B (⊤_ Scheme.{u}) hZ hsq (qmap_etale _ _ _)
-  exact exists_iso_of_isomorphic_presentations B (⊤_ Scheme.{u}) hZ hR hR' (Iso.refl _)
+  have hfs' := presheaf_of_isPullback B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ hsq (qmap_surjective _ _ _)
+  have hfe' := presheaf_of_isPullback B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ hsq (qmap_etale _ _ _)
+  exact exists_iso_of_isomorphic_presentations B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ hR hR' (Iso.refl _)
     (Category.id_comp _) (Category.id_comp _) hX hX' hfs hfe hfs' hfe'
 
 end AlgebraicGeometry.Space.GluedEtaleQuotient.System
@@ -90,81 +92,82 @@ end AlgebraicGeometry.Space.GluedEtaleQuotient.System
 /-! ### Finite type over `Spec ℤ` of a glued étale quotient -/
 
 namespace AlgebraicGeometry.Space.GluedEtaleQuotient
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {hZ : B.Contains (⊤_ Scheme.{u})}
-  {U : (BigFppfOver B (⊤_ Scheme.{u}) hZ)ᵒᵖ ⥤ Type u} {W V : BigFppfOver B (⊤_ Scheme.{u}) hZ}
+variable {B : BigFppfSite.{u}} {hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u})}
+  {U : (BigFppfOver B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ)ᵒᵖ ⥤ Type u} {W V : BigFppfOver B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ}
   (w : yoneda.obj W ⟶ U)
-  (hw : (MorphismProperty.inverseImage (@Etale.{u} : MorphismProperty Scheme.{u})
-    (BigFppfOver.toScheme B (⊤_ Scheme.{u}) hZ)).presheaf w)
+  (hw : (MorphismProperty.inverseImage (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
+    (BigFppfOver.toScheme B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ)).presheaf w)
   (ι : W ⟶ V)
-  [AlgebraicGeometry.IsOpenImmersion ((BigFppfOver.toScheme B (⊤_ Scheme.{u}) hZ).map ι)]
+  [AlgebraicGeometry.IsOpenImmersion ((BigFppfOver.toScheme B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ).map ι)]
 
 /-- The representable presheaf of the identity object is terminal. -/
 private def isTerminalYonedaObjMkId :
-    IsTerminal (yoneda.obj (Over.mk (𝟙 (B.obj hZ)) : BigFppfOver B (⊤_ Scheme.{u}) hZ)) :=
+    IsTerminal (yoneda.obj (Over.mk (𝟙 (B.obj hZ)) : BigFppfOver B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ)) :=
   (Over.mkIdTerminal (X := B.obj hZ)).isTerminalObj yoneda _
 
 /-- The terminal presheaf on the big fppf site of `Spec ℤ` is a quasi-separated algebraic space. -/
 theorem isAbsolutelyQuasiSeparated_terminal :
-    IsAbsolutelyQuasiSeparated B (⊤_ Scheme.{u}) hZ hZ
-      (⊤_ ((BigFppfOver B (⊤_ Scheme.{u}) hZ)ᵒᵖ ⥤ Type u)) := by
-  have hTaff : IsAffine (⊤_ Scheme.{u}) :=
-    IsAffine.of_isIso (specULiftZIsTerminal.{u}.uniqueUpToIso terminalIsTerminal).inv
-  refine isAbsolutelyQuasiSeparated_of_isQuasiSeparatedScheme B (⊤_ Scheme.{u}) hZ _ hZ
+    IsAbsolutelyQuasiSeparated B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ hZ
+      (⊤_ ((BigFppfOver B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ)ᵒᵖ ⥤ Type u)) := by
+  have hTaff : AlgebraicGeometry.IsAffine (⊤_ AlgebraicGeometry.Scheme.{u}) :=
+    AlgebraicGeometry.IsAffine.of_isIso (AlgebraicGeometry.specULiftZIsTerminal.{u}.uniqueUpToIso terminalIsTerminal).inv
+  refine isAbsolutelyQuasiSeparated_of_isQuasiSeparatedScheme B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ _ hZ
     ⟨Over.mk (𝟙 (B.obj hZ)), ?_, ⟨Functor.representableByEquiv.symm
       (isTerminalYonedaObjMkId.uniqueUpToIso terminalIsTerminal)⟩⟩
-  change QuasiSeparatedSpace (⊤_ Scheme.{u})
+  change QuasiSeparatedSpace (⊤_ AlgebraicGeometry.Scheme.{u})
   infer_instance
 
 /-- **An algebraic space over `Spec ℤ` with a surjective étale chart from a quasi-compact scheme
 locally of finite type over `Spec ℤ` is of finite type over `Spec ℤ`.** -/
-theorem isFiniteType_of_chart {Xs : (BigFppfOver B (⊤_ Scheme.{u}) hZ)ᵒᵖ ⥤ Type u}
-    (hX : IsAlgebraicSpace B (⊤_ Scheme.{u}) hZ Xs) (a : yoneda.obj V ⟶ Xs)
+theorem isFiniteType_of_chart {Xs : (BigFppfOver B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ)ᵒᵖ ⥤ Type u}
+    (hX : IsAlgebraicSpace B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ Xs) (a : yoneda.obj V ⟶ Xs)
     (ha : (MorphismProperty.presheaf (MorphismProperty.inverseImage
-      (@Etale.{u} : MorphismProperty Scheme.{u}) (BigFppfOver.toScheme B (⊤_ Scheme.{u}) hZ))) a)
+      (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}) (BigFppfOver.toScheme B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ))) a)
     (has : (MorphismProperty.presheaf (MorphismProperty.inverseImage
-      (@Surjective.{u} : MorphismProperty Scheme.{u})
-        (BigFppfOver.toScheme B (⊤_ Scheme.{u}) hZ))) a)
-    [hVc : CompactSpace ((BigFppfOver.toScheme B (⊤_ Scheme.{u}) hZ).obj V)]
-    (hV : LocallyOfFiniteType (terminal.from ((BigFppfOver.toScheme B (⊤_ Scheme.{u}) hZ).obj V))) :
-    IsFiniteType B (⊤_ Scheme.{u}) hZ
-      (terminal.from (viewOverIntegers B (⊤_ Scheme.{u}) hZ hZ Xs)) := by
-  let O : BigFppfOver B (⊤_ Scheme.{u}) hZ := Over.mk (𝟙 (B.obj hZ))
+      (@AlgebraicGeometry.Surjective.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
+        (BigFppfOver.toScheme B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ))) a)
+    [hVc : CompactSpace ((BigFppfOver.toScheme B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ).obj V)]
+    (hV : AlgebraicGeometry.LocallyOfFiniteType (terminal.from ((BigFppfOver.toScheme B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ).obj V))) :
+    IsFiniteType B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ
+      (terminal.from (viewOverIntegers B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ hZ Xs)) := by
+  let O : BigFppfOver B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ := Over.mk (𝟙 (B.obj hZ))
   let eT := (isTerminalYonedaObjMkId (B := B) (hZ := hZ)).uniqueUpToIso terminalIsTerminal
-  have hXqc : IsQuasiCompactSpace B (⊤_ Scheme.{u}) hZ Xs :=
-    isQuasiCompactSpace_of_isSurjective B (⊤_ Scheme.{u}) hZ
-      (isAlgebraicSpace_yoneda B (⊤_ Scheme.{u}) hZ V) hX _
-      (isSurjective_of_presheafSurjective B (⊤_ Scheme.{u}) hZ _ has)
-      (isQuasiCompactSpace_yoneda_obj B (⊤_ Scheme.{u}) hZ hVc)
-  have hlft : IsLocallyOfFiniteType B (⊤_ Scheme.{u}) hZ (terminal.from Xs) := by
-    refine isLocallyOfFiniteType_of_holdsOnSurjectiveEtaleChart B (⊤_ Scheme.{u}) hZ
+  have hXqc : IsQuasiCompactSpace B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ Xs :=
+    isQuasiCompactSpace_of_isSurjective B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ
+      (isAlgebraicSpace_yoneda B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ V) hX _
+      (isSurjective_of_presheafSurjective B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ _ has)
+      (isQuasiCompactSpace_yoneda_obj B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ hVc)
+  have hlft : IsLocallyOfFiniteType B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ (terminal.from Xs) := by
+    refine isLocallyOfFiniteType_of_holdsOnSurjectiveEtaleChart B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ
       ⟨V, O, a, eT.hom, homOfScheme (X := V) (Y := O) (terminal.from _),
         ha, ?_, has, terminal.hom_ext _ _, ?_⟩
-    · exact presheaf_of_isIso B (⊤_ Scheme.{u}) hZ
+    · exact presheaf_of_isIso B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ
         (MorphismProperty.RespectsIso.inverseImage _ _) (fun _ => by
-          change Etale ((BigFppfOver.toScheme B (⊤_ Scheme.{u}) hZ).map (𝟙 _))
+          change AlgebraicGeometry.Etale ((BigFppfOver.toScheme B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ).map (𝟙 _))
           rw [CategoryTheory.Functor.map_id]
           infer_instance)
         eT.hom
     · rw [toScheme_map_homOfScheme]
       exact hV
-  have hqc : IsQuasiCompact B (⊤_ Scheme.{u}) hZ (terminal.from Xs) :=
-    isQuasiCompact_of_isQuasiCompactSpace B (⊤_ Scheme.{u}) hZ hZ
-      (isAlgebraicSpace_terminal B (⊤_ Scheme.{u}) hZ) isAbsolutelyQuasiSeparated_terminal hXqc _
+  have hqc : IsQuasiCompact B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ (terminal.from Xs) :=
+    isQuasiCompact_of_isQuasiCompactSpace B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ hZ
+      (isAlgebraicSpace_terminal B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ) isAbsolutelyQuasiSeparated_terminal hXqc _
   let e := Space.selfIso_viewOverIntegers B hZ Xs
-  refine ⟨(isLocallyOfFiniteType_terminal_iff_of_iso B (⊤_ Scheme.{u}) hZ e).mp hlft, ?_⟩
-  have hsq : IsPullback e.inv (terminal.from (viewOverIntegers B (⊤_ Scheme.{u}) hZ hZ _))
+  refine ⟨(isLocallyOfFiniteType_terminal_iff_of_iso B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ e).mp hlft, ?_⟩
+  have hsq : IsPullback e.inv (terminal.from (viewOverIntegers B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ hZ _))
       (terminal.from Xs)
-      (𝟙 (⊤_ ((BigFppfOver B (⊤_ Scheme.{u}) hZ)ᵒᵖ ⥤ Type u))) :=
+      (𝟙 (⊤_ ((BigFppfOver B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ)ᵒᵖ ⥤ Type u))) :=
     IsPullback.of_horiz_isIso ⟨terminal.hom_ext _ _⟩
-  exact isQuasiCompact_of_isPullback B (⊤_ Scheme.{u}) hZ hsq hqc
+  exact isQuasiCompact_of_isPullback B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ hsq hqc
 
 /-- **A glued étale quotient of a quasi-compact scheme of finite type over `Spec ℤ` is of finite
 type over `Spec ℤ`.** -/
-theorem isFiniteType_quotient [CompactSpace ((BigFppfOver.toScheme B (⊤_ Scheme.{u}) hZ).obj V)]
-    (hV : LocallyOfFiniteType (terminal.from ((BigFppfOver.toScheme B (⊤_ Scheme.{u}) hZ).obj V))) :
-    IsFiniteType B (⊤_ Scheme.{u}) hZ
-      (terminal.from (viewOverIntegers B (⊤_ Scheme.{u}) hZ hZ (quotient w hw ι))) :=
+theorem isFiniteType_quotient [CompactSpace ((BigFppfOver.toScheme B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ).obj V)]
+    (hV : AlgebraicGeometry.LocallyOfFiniteType (terminal.from ((BigFppfOver.toScheme B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ).obj V))) :
+    IsFiniteType B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ
+      (terminal.from (viewOverIntegers B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ hZ (quotient w hw ι))) :=
   isFiniteType_of_chart (isAlgebraicSpace_quotient w hw ι) (qmap w hw ι) (qmap_etale w hw ι)
     (qmap_surjective w hw ι) hV
 
@@ -174,18 +177,19 @@ end AlgebraicGeometry.Space.GluedEtaleQuotient
 /-! ### The step, packaged as a small Noetherian approximation -/
 
 namespace AlgebraicGeometry.Space.GluedEtaleQuotient.System
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {hZ : B.Contains (⊤_ Scheme.{u})}
-  {X : (BigFppfOver B (⊤_ Scheme.{u}) hZ)ᵒᵖ ⥤ Type u} (hX : IsAlgebraicSpace B (⊤_ Scheme.{u}) hZ X)
-  {U : Subfunctor X} {Winf Vinf : BigFppfOver B (⊤_ Scheme.{u}) hZ} (f : yoneda.obj Vinf ⟶ X)
-  (h : IsElementaryDistinguishedSquare B (⊤_ Scheme.{u}) hZ hX U f)
+variable {B : BigFppfSite.{u}} {hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u})}
+  {X : (BigFppfOver B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ)ᵒᵖ ⥤ Type u} (hX : IsAlgebraicSpace B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ X)
+  {U : Subfunctor X} {Winf Vinf : BigFppfOver B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ} (f : yoneda.obj Vinf ⟶ X)
+  (h : IsElementaryDistinguishedSquare B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ hX U f)
   (hfs : (MorphismProperty.presheaf (MorphismProperty.inverseImage
-    (@Surjective.{u} : MorphismProperty Scheme.{u}) (BigFppfOver.toScheme B (⊤_ Scheme.{u}) hZ))) f)
+    (@AlgebraicGeometry.Surjective.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}) (BigFppfOver.toScheme B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ))) f)
   (winf : yoneda.obj Winf ⟶ U.toFunctor)
-  (hwinf : (MorphismProperty.inverseImage (@Etale.{u} : MorphismProperty Scheme.{u})
-    (BigFppfOver.toScheme B (⊤_ Scheme.{u}) hZ)).presheaf winf)
+  (hwinf : (MorphismProperty.inverseImage (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
+    (BigFppfOver.toScheme B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ)).presheaf winf)
   (ιinf : Winf ⟶ Vinf)
-  [AlgebraicGeometry.IsOpenImmersion ((BigFppfOver.toScheme B (⊤_ Scheme.{u}) hZ).map ιinf)]
+  [AlgebraicGeometry.IsOpenImmersion ((BigFppfOver.toScheme B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ).map ιinf)]
   (hWVsq : IsPullback winf (yoneda.map ιinf) U.ι f)
   {I : Type u} [Preorder I] [Nonempty I] [IsDirected I (· ≤ ·)] (hI : #I < B.cutoff.ord.cof)
   (D : System B hZ Iᵒᵖ)
@@ -194,24 +198,24 @@ variable {B : BigFppfSite.{u}} {hZ : B.Contains (⊤_ Scheme.{u})}
   (hwU : ∀ j, winf ≫ πU.app j = yoneda.map (πW.app j) ≫ D.toBase.app j)
   (hιV : ∀ j, ιinf ≫ πV.app j = πW.app j ≫ D.incl.app j)
   (hWU : ∀ j, IsPullback (yoneda.map (πW.app j)) winf (D.toBase.app j) (πU.app j))
-  (hWV : ∀ j, IsPullback ((BigFppfOver.toScheme B (⊤_ Scheme.{u}) hZ).map (πW.app j))
-    ((BigFppfOver.toScheme B (⊤_ Scheme.{u}) hZ).map ιinf)
-    ((BigFppfOver.toScheme B (⊤_ Scheme.{u}) hZ).map (D.incl.app j))
-    ((BigFppfOver.toScheme B (⊤_ Scheme.{u}) hZ).map (πV.app j)))
+  (hWV : ∀ j, IsPullback ((BigFppfOver.toScheme B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ).map (πW.app j))
+    ((BigFppfOver.toScheme B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ).map ιinf)
+    ((BigFppfOver.toScheme B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ).map (D.incl.app j))
+    ((BigFppfOver.toScheme B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ).map (πV.app j)))
   (hVinf : IsLimit (yoneda.mapCone (Cone.mk Vinf πV)))
-  (hbase : ∀ j, IsAlgebraicSpace B (⊤_ Scheme.{u}) hZ (D.base.obj j))
-  (hbaseqs : ∀ j, IsAbsolutelyQuasiSeparated B (⊤_ Scheme.{u}) hZ hZ (D.base.obj j))
-  (hchart : ∀ j, CompactSpace ((BigFppfOver.toScheme B (⊤_ Scheme.{u}) hZ).obj (D.chart.obj j)))
-  (hamb : ∀ j, CompactSpace ((BigFppfOver.toScheme B (⊤_ Scheme.{u}) hZ).obj (D.ambient.obj j)))
+  (hbase : ∀ j, IsAlgebraicSpace B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ (D.base.obj j))
+  (hbaseqs : ∀ j, IsAbsolutelyQuasiSeparated B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ hZ (D.base.obj j))
+  (hchart : ∀ j, CompactSpace ((BigFppfOver.toScheme B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ).obj (D.chart.obj j)))
+  (hamb : ∀ j, CompactSpace ((BigFppfOver.toScheme B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ).obj (D.ambient.obj j)))
   (hambqs : ∀ j,
-    QuasiSeparatedSpace ((BigFppfOver.toScheme B (⊤_ Scheme.{u}) hZ).obj (D.ambient.obj j)))
-  (hamblft : ∀ j, LocallyOfFiniteType
-    (terminal.from ((BigFppfOver.toScheme B (⊤_ Scheme.{u}) hZ).obj (D.ambient.obj j))))
+    QuasiSeparatedSpace ((BigFppfOver.toScheme B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ).obj (D.ambient.obj j)))
+  (hamblft : ∀ j, AlgebraicGeometry.LocallyOfFiniteType
+    (terminal.from ((BigFppfOver.toScheme B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ).obj (D.ambient.obj j))))
 
 include h hfs hwinf hWVsq hI hwU hιV hWU hWV hVinf hbase hbaseqs hchart hamb hambqs hamblft in
 /-- **The inductive step of Stacks 07SU**, as a small Noetherian approximation of `X`. -/
 theorem hasSmallNoetherianApproximation_of_system :
-    HasSmallNoetherianApproximation B (⊤_ Scheme.{u}) hZ hZ X := by
+    HasSmallNoetherianApproximation B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ hZ X := by
   have hJ : #(Iᵒᵖ) < B.cutoff.ord.cof := by
     rwa [Cardinal.mk_congr (Opposite.equivToOpposite (α := I)).symm]
   have hJhom : ∀ i j : Iᵒᵖ, #(i ⟶ j) < B.cutoff.ord.cof := fun _ _ =>
@@ -243,17 +247,18 @@ end AlgebraicGeometry.Space.GluedEtaleQuotient.System
 /-! ### The trivial approximation -/
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 /-- **A quasi-separated algebraic space of finite type over `Spec ℤ` is its own small Noetherian
 approximation**, over a one-point index set. This is the base case of the induction in Stacks
 07SU. -/
-theorem hasSmallNoetherianApproximation_self {B : BigFppfSite.{u}} {hZ : B.Contains (⊤_ Scheme.{u})}
-    {X : (BigFppfOver B (⊤_ Scheme.{u}) hZ)ᵒᵖ ⥤ Type u}
-    (hX : IsAlgebraicSpace B (⊤_ Scheme.{u}) hZ X)
-    (hqs : IsAbsolutelyQuasiSeparated B (⊤_ Scheme.{u}) hZ hZ X)
-    (hft : IsFiniteType B (⊤_ Scheme.{u}) hZ
-      (terminal.from (viewOverIntegers B (⊤_ Scheme.{u}) hZ hZ X))) :
-    HasSmallNoetherianApproximation B (⊤_ Scheme.{u}) hZ hZ X :=
+theorem hasSmallNoetherianApproximation_self {B : BigFppfSite.{u}} {hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u})}
+    {X : (BigFppfOver B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ)ᵒᵖ ⥤ Type u}
+    (hX : IsAlgebraicSpace B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ X)
+    (hqs : IsAbsolutelyQuasiSeparated B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ hZ X)
+    (hft : IsFiniteType B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ
+      (terminal.from (viewOverIntegers B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ hZ X))) :
+    HasSmallNoetherianApproximation B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ hZ X :=
   ⟨NoetherianApproximation.mk (I := PUnit.{u + 1})
     (diagram := (Functor.const PUnit.{u + 1}ᵒᵖ).obj X)
     (isAlgebraicSpace := fun _ => hX)
@@ -266,3 +271,4 @@ theorem hasSmallNoetherianApproximation_self {B : BigFppfSite.{u}} {hZ : B.Conta
 end AlgebraicGeometry.Space
 
 end
+end Stacks

@@ -39,19 +39,21 @@ rather than through a small model.
 
 @[expose] public section
 
-open CategoryTheory
+namespace Stacks
+open _root_.CategoryTheory
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- **Stacks 06VX, small affine Zariski case.** The small affine Zariski site of a scheme has
 enough points. -/
 @[stacks 06VX "small_affine_zariski"]
 public theorem smallAffineZariski_hasConservativeFamily
-    (B : BigZariskiSite.{u}) (S : Scheme.{u}) (hS : B.Contains S) :
-    (SmallAffineZariski.topology B S hS).HasConservativeFamily.{u + 1} :=
-  Precoverage.hasConservativeFamily_toGrothendieck_of_finite.{u + 1, u, u + 1} _
+    (B : BigZariskiSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S) :
+    (CategoryTheory.GrothendieckTopology.HasConservativeFamily.{u + 1} (SmallAffineZariski.topology B S hS)) :=
+  CategoryTheory.Precoverage.hasConservativeFamily_toGrothendieck_of_finite.{u + 1, u, u + 1} _
     fun _ _ hR ↦ by
       obtain ⟨E, hEq, hE⟩ := (SmallAffineZariski.mem_precoverage_iff B S hS).mp hR
       exact ⟨E, hE.2.choose_spec.1, hEq⟩
@@ -60,14 +62,15 @@ public theorem smallAffineZariski_hasConservativeFamily
 points. -/
 @[stacks 06VX "small_zariski"]
 public theorem smallZariski_hasConservativeFamily
-    (B : BigZariskiSite.{u}) (S : Scheme.{u}) (hS : B.Contains S) :
-    (SmallZariski.topology B S hS).HasConservativeFamily.{u + 1} := by
+    (B : BigZariskiSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S) :
+    (CategoryTheory.GrothendieckTopology.HasConservativeFamily.{u + 1} (SmallZariski.topology B S hS)) := by
   have hSpec := SmallAffineZariski.inclusion_isSpecialCocontinuous B S hS
   let : (SmallAffineZariski.inclusion B S hS).IsCocontinuous
       (SmallAffineZariski.topology B S hS) (SmallZariski.topology B S hS) := hSpec.1
   let : (SmallAffineZariski.inclusion B S hS).IsDenseSubsite
       (SmallAffineZariski.topology B S hS) (SmallZariski.topology B S hS) := hSpec.2
-  exact hasConservativeFamily_of_denseSubsite.{u + 1, u + 1, u + 1} _ _
+  exact CategoryTheory.hasConservativeFamily_of_denseSubsite.{u + 1, u + 1, u + 1} _ _
     (SmallAffineZariski.inclusion B S hS) (smallAffineZariski_hasConservativeFamily B S hS)
 
 end AlgebraicGeometry
+end Stacks

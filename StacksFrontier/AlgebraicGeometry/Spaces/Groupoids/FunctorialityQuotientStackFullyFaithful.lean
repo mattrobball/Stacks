@@ -89,17 +89,19 @@ a point of the presentation, which are not type-correct at `implicit` transparen
 * [Stacks Project, Tag 04Y4](https://stacks.math.columbia.edu/tag/04Y4)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory Opposite CategoryTheory.Pseudofunctor
+open _root_.CategoryTheory Opposite _root_.CategoryTheory.Pseudofunctor
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
 open AlgebraicGeometry.GroupoidInAlgebraicSpaces
 
-variable {C : BigFppfSite.{u}} {S : Scheme.{u}} {hS : C.Contains S}
+variable {C : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : C.Contains S}
   {B : AlgebraicSpaces C S hS} {G G' : GroupoidInAlgebraicSpaces C S hS B}
 
 /-! ### Cancellations over plain variables -/
@@ -204,7 +206,7 @@ private theorem iota_arrow (K : GroupoidInAlgebraicSpaces C S hS B) (T : BigFppf
   have h : ((auxIota K T).map arr).fiber =
       arr ≫ ((evaluationGroupoidFunctor K.toGroupoidInFunctors ⋙
         Grpd.forgetToCat).toPseudofunctor'.mapId ⟨op T⟩).inv.toNatTrans.app y := rfl
-  rw [h, Functor.toPseudofunctor'_mapId_inv_app]
+  rw [h, CategoryTheory.Functor.toPseudofunctor'_mapId_inv_app]
   exact evaluationArrow_comp_eqToHom K.toGroupoidInFunctors (op T) arr _
 
 end Iota
@@ -212,9 +214,9 @@ end Iota
 /- vertical morphisms of the pointwise fibration come from the evaluated groupoid -/
 private theorem exists_pointwiseArrow (K : GroupoidInAlgebraicSpaces C S hS B)
     (T : BigFppfOver C S hS) (x y : K.objects.obj.obj (op T))
-    (m : (⟨T, x⟩ : (presheafOfGroupoids
+    (m : (⟨T, x⟩ : (CategoryTheory.presheafOfGroupoids
         (evaluationGroupoidFunctor K.toGroupoidInFunctors)).obj) ⟶ ⟨T, y⟩)
-    (hm : (presheafOfGroupoids (evaluationGroupoidFunctor K.toGroupoidInFunctors)).p.IsHomLift
+    (hm : (CategoryTheory.presheafOfGroupoids (evaluationGroupoidFunctor K.toGroupoidInFunctors)).p.IsHomLift
       (𝟙 T) m) :
     ∃ arr : (show K.toGroupoidInFunctors.Evaluation (op T) from x) ⟶ y,
       (auxIota K T).map arr = m := by
@@ -222,12 +224,12 @@ private theorem exists_pointwiseArrow (K : GroupoidInAlgebraicSpaces C S hS B)
     (evaluationGroupoidFunctor K.toGroupoidInFunctors ⋙ Grpd.forgetToCat).toPseudofunctor' T
   have hK : (Functor.Fiber.inducedFunctor hc).Full := inferInstance
   have hKP : (Functor.Fiber.inducedFunctor
-      (p := (presheafOfGroupoids (evaluationGroupoidFunctor K.toGroupoidInFunctors)).p) hc).Full :=
+      (p := (CategoryTheory.presheafOfGroupoids (evaluationGroupoidFunctor K.toGroupoidInFunctors)).p) hc).Full :=
     hK
   have := hm
   obtain ⟨arr, harr⟩ := hKP.map_surjective
     (Functor.Fiber.homMk
-      (presheafOfGroupoids (evaluationGroupoidFunctor K.toGroupoidInFunctors)).p T m)
+      (CategoryTheory.presheafOfGroupoids (evaluationGroupoidFunctor K.toGroupoidInFunctors)).p T m)
   exact ⟨arr, congrArg (fun k => Functor.Fiber.fiberInclusion.map k) harr⟩
 
 /-! ### The composite of the presentation with the comparison 1-morphism -/
@@ -286,7 +288,7 @@ private theorem auxPresented_exists_arrow (φ : Hom G G') (T : BigFppfOver C S h
       rfl).trans (eqToHom_refl T rfl)
   exact exists_pointwiseArrow (auxGroupoid φ) T P Q
     ((quotientPrestackEquivalence (auxGroupoid φ)).inverse.map m)
-    (CoGrothendieck.isHomLift_of_base_eq_id T
+    (CategoryTheory.Pseudofunctor.CoGrothendieck.isHomLift_of_base_eq_id T
       ((quotientPrestackEquivalence (auxGroupoid φ)).inverse.map m) hmb)
 
 /- faithfulness on vertical morphisms -/
@@ -299,7 +301,7 @@ private theorem auxPresented_map_injective (φ : Hom G G') (T : BigFppfOver C S 
   have ha : (toQuotientStack (auxGroupoid φ) ⋙
         (quotientStackMap (auxHom φ)).toFunctor).map m =
       (toQuotientStack (auxGroupoid φ) ⋙ (quotientStackMap (auxHom φ)).toFunctor).map n :=
-    congrArg (fun k => TwoFibreProductOver.Hom.a k) h
+    congrArg (fun k => CategoryTheory.TwoFibreProductOver.Hom.a k) h
   have hu := map_eq_of_natIso (quotientMapExtensionUnit (auxHom φ)) ha
   obtain ⟨am, ham⟩ := auxPresented_exists_arrow φ T P Q m hm
   obtain ⟨an, han⟩ := auxPresented_exists_arrow φ T P Q n hn
@@ -312,18 +314,18 @@ private theorem auxPresented_map_injective (φ : Hom G G') (T : BigFppfOver C S 
             (auxGroupoid φ).toGroupoidInFunctors ⋙ Grpd.forgetToCat).toPseudofunctor' T).map
           an)) := by
     rwa [ham, han]
-  have h₁ := CoGrothendieck.isHomLift_of_base_eq_id T
+  have h₁ := CategoryTheory.Pseudofunctor.CoGrothendieck.isHomLift_of_base_eq_id T
     ((quotientPointwiseMap (auxHom φ)).map
       ((CoGrothendieck.ι (evaluationGroupoidFunctor
         (auxGroupoid φ).toGroupoidInFunctors ⋙ Grpd.forgetToCat).toPseudofunctor' T).map am)) rfl
-  have h₂ := CoGrothendieck.isHomLift_of_base_eq_id T
+  have h₂ := CategoryTheory.Pseudofunctor.CoGrothendieck.isHomLift_of_base_eq_id T
     ((quotientPointwiseMap (auxHom φ)).map
       ((CoGrothendieck.ι (evaluationGroupoidFunctor
         (auxGroupoid φ).toGroupoidInFunctors ⋙ Grpd.forgetToCat).toPseudofunctor' T).map an)) rfl
   have heq := pointwiseToQuotientStack_map_inj G T _ _ h₁ h₂ hkey
   rw [quotientPointwiseMap_map_ι (auxHom φ) T am,
     quotientPointwiseMap_map_ι (auxHom φ) T an] at heq
-  have hif := CoGrothendieck.ι_faithful
+  have hif := CategoryTheory.Pseudofunctor.CoGrothendieck.ι_faithful
     (F := (evaluationGroupoidFunctor G.toGroupoidInFunctors ⋙
       Grpd.forgetToCat).toPseudofunctor') T
   have harr := Functor.Faithful.map_injective heq
@@ -366,7 +368,7 @@ private noncomputable def auxUnitLIsoAt (φ : Hom G G')
 private noncomputable def auxCommutesIsoAt (φ : Hom G G')
     (X : (quotientPrestack (auxGroupoid φ)).obj) :=
   (((BasedNatTrans.forgetful
-      (presheafOfGroupoids (evaluationGroupoidFunctor G.toGroupoidInFunctors))
+      (CategoryTheory.presheafOfGroupoids (evaluationGroupoidFunctor G.toGroupoidInFunctors))
       (quotientStack G')).mapIso (quotientStackMap_commutes φ)).app
     ((quotientPointwiseMap (auxHom φ)).obj ((quotientPrestackDown (auxGroupoid φ)).obj X))).symm
 
@@ -488,7 +490,7 @@ private theorem auxDownComponent_base (φ : Hom G G') (T : BigFppfOver C S hS)
   have hβlift : (fibredCategory C S hS G'.objects.obj).val.p.IsHomLift (𝟙 T)
       (auxDownComponent φ T P Q Φ) := by
     have := hΦbc
-    exact Functor.isHomLift_map_of_comp_eq (liftedFibredCategoryDown G'.objects).w (𝟙 T)
+    exact CategoryTheory.Functor.isHomLift_map_of_comp_eq (liftedFibredCategoryDown G'.objects).w (𝟙 T)
       (auxLiftedComponent φ T P Q Φ)
   exact (map_eq_eqToHom_of_isHomLift (fibredCategory C S hS G'.objects.obj).val.p
     (auxDownComponent φ T P Q Φ) (𝟙 T) hβlift rfl rfl rfl).trans (eqToHom_refl T rfl)
@@ -574,11 +576,11 @@ private theorem auxPresented_cond (φ : Hom G G') (T : BigFppfOver C S hS)
       (hsq.trans ((congrArg (fun k => k ≫ (auxMiddleIsoAt φ (auxPresentedPoint φ T Q)).hom)
         hU.symm).trans
         ((pointwiseToQuotientStack G').map_comp _ _).symm))
-  have h₁ := CoGrothendieck.isHomLift_of_base_eq_id T
+  have h₁ := CategoryTheory.Pseudofunctor.CoGrothendieck.isHomLift_of_base_eq_id T
     (auxComparisonArrow φ (auxPresentedDown φ T P) ≫
       (quotientPointwiseMap φ).map ((auxIota G T).map arr))
     ((pointwiseComp_base _ _).trans (Category.id_comp (𝟙 T)))
-  have h₂ := CoGrothendieck.isHomLift_of_base_eq_id T ((auxPointwiseComponent φ T P Q Φ) ≫
+  have h₂ := CategoryTheory.Pseudofunctor.CoGrothendieck.isHomLift_of_base_eq_id T ((auxPointwiseComponent φ T P Q Φ) ≫
       auxComparisonArrow φ (auxPresentedDown φ T Q))
     ((pointwiseComp_base _ _).trans ((congrArg (fun k => k ≫ 𝟙 T)
       (auxDownComponent_base φ T P Q Φ hb)).trans (Category.id_comp (𝟙 T))))
@@ -601,12 +603,12 @@ private theorem auxPresentedFunctor_map_b_eq (φ : Hom G G') (T : BigFppfOver C 
   have h1 : (quotientStack (auxGroupoid φ)).p.IsHomLift (𝟙 T)
       ((toQuotientStack (auxGroupoid φ)).map χ) := by
     have := hχv
-    exact Functor.isHomLift_map_of_comp_eq
+    exact CategoryTheory.Functor.isHomLift_map_of_comp_eq
       (isFibredOneMorphism_toQuotientStack (auxGroupoid φ)).comp_eq (𝟙 T) χ
   have h2 : (liftedFibredCategory G'.objects).p.IsHomLift (𝟙 T)
       ((auxLiftedQuotientStackToObjects φ).map ((toQuotientStack (auxGroupoid φ)).map χ)) := by
     have := h1
-    exact Functor.isHomLift_map_of_comp_eq (auxLiftedQuotientStackToObjects φ).w (𝟙 T) _
+    exact CategoryTheory.Functor.isHomLift_map_of_comp_eq (auxLiftedQuotientStackToObjects φ).w (𝟙 T) _
   have := liftedFibredCategory_faithful G'.objects
   exact hom_eq_of_vertical (liftedFibredCategory G'.objects).p _ _ h2 hΦb
 
@@ -624,7 +626,7 @@ private theorem auxPresented_exists_hom (φ : Hom G G') (T : BigFppfOver C S hS)
       (quotientMapExtensionUnit (auxHom φ)).hom.app (auxPresentedPoint φ T Q))
     (auxPresented_isHomLift_conj φ T P Q Φ hb)
   have hcond := auxPresented_cond φ T P Q Φ hb arr harr
-  refine ⟨(auxPresentedArrow φ T P Q arr hcond), TwoFibreProductOver.Hom.ext' ?_ ?_⟩
+  refine ⟨(auxPresentedArrow φ T P Q arr hcond), CategoryTheory.TwoFibreProductOver.Hom.ext' ?_ ?_⟩
   · refine (auxPresentedFunctor_map_a φ (auxPresentedArrow φ T P Q arr hcond)).trans ?_
     refine map_eq_of_natIso_conj (quotientMapExtensionUnit (auxHom φ)) _ Φ.a ?_
     refine Eq.trans ?_ harr
@@ -643,7 +645,7 @@ private theorem auxPresented_exists_hom (φ : Hom G G') (T : BigFppfOver C S hS)
 
 /- Stacks 003Z (1) for fullness, on one fibre -/
 private theorem full_fibre_auxPresentedFunctor (φ : Hom G G') (T : BigFppfOver C S hS) :
-    (Functor.Fiber.mapOfComp (quotientPrestack (auxGroupoid φ)).p
+    (CategoryTheory.Functor.Fiber.mapOfComp (quotientPrestack (auxGroupoid φ)).p
       (functorialityTwoFibreProduct φ) (auxPresentedFunctor φ)
       (comp_toQuotientStack_auxQuotientComparison φ) T).Full := by
   constructor
@@ -662,12 +664,12 @@ private theorem full_fibre_auxPresentedFunctor (φ : Hom G G') (T : BigFppfOver 
       (eqToHom_refl b₂ rfl)
   obtain ⟨χ, hχ⟩ := auxPresented_exists_hom φ b₂ P Q (Functor.Fiber.fiberInclusion.map Ψ) hbase
   have hχlift : (quotientPrestack (auxGroupoid φ)).p.IsHomLift (𝟙 b₂) χ :=
-    (Functor.isHomLift_map_iff_of_comp_eq (quotientPrestack (auxGroupoid φ)).p
+    (CategoryTheory.Functor.isHomLift_map_iff_of_comp_eq (quotientPrestack (auxGroupoid φ)).p
       (functorialityTwoFibreProduct φ) (auxPresentedFunctor φ)
       (comp_toQuotientStack_auxQuotientComparison φ) (𝟙 b₂) χ).mp (by rwa [hχ])
   refine ⟨Functor.Fiber.homMk (quotientPrestack (auxGroupoid φ)).p b₂ χ,
     Functor.Fiber.hom_ext ?_⟩
-  exact (Functor.Fiber.fiberInclusion_map_mapOfComp_map (quotientPrestack (auxGroupoid φ)).p
+  exact (CategoryTheory.Functor.Fiber.fiberInclusion_map_mapOfComp_map (quotientPrestack (auxGroupoid φ)).p
     (functorialityTwoFibreProduct φ) (auxPresentedFunctor φ)
     (comp_toQuotientStack_auxQuotientComparison φ) b₂ _).trans
     ((congrArg (fun k => (auxPresentedFunctor φ).map k)
@@ -675,7 +677,7 @@ private theorem full_fibre_auxPresentedFunctor (φ : Hom G G') (T : BigFppfOver 
 
 /- Stacks 003Z (1) for faithfulness, on one fibre -/
 private theorem faithful_fibre_auxPresentedFunctor (φ : Hom G G') (T : BigFppfOver C S hS) :
-    (Functor.Fiber.mapOfComp (quotientPrestack (auxGroupoid φ)).p
+    (CategoryTheory.Functor.Fiber.mapOfComp (quotientPrestack (auxGroupoid φ)).p
       (functorialityTwoFibreProduct φ) (auxPresentedFunctor φ)
       (comp_toQuotientStack_auxQuotientComparison φ) T).Faithful := by
   constructor
@@ -686,11 +688,11 @@ private theorem faithful_fibre_auxPresentedFunctor (φ : Hom G G') (T : BigFppfO
   subst e₁
   have e₂ : b₂ = b₁ := h₂
   subst e₂
-  have hmn := (Functor.Fiber.fiberInclusion_map_mapOfComp_map
+  have hmn := (CategoryTheory.Functor.Fiber.fiberInclusion_map_mapOfComp_map
     (quotientPrestack (auxGroupoid φ)).p (functorialityTwoFibreProduct φ)
     (auxPresentedFunctor φ) (comp_toQuotientStack_auxQuotientComparison φ) b₂ m).symm.trans
     ((congrArg (fun k => Functor.Fiber.fiberInclusion.map k) h).trans
-      (Functor.Fiber.fiberInclusion_map_mapOfComp_map (quotientPrestack (auxGroupoid φ)).p
+      (CategoryTheory.Functor.Fiber.fiberInclusion_map_mapOfComp_map (quotientPrestack (auxGroupoid φ)).p
         (functorialityTwoFibreProduct φ) (auxPresentedFunctor φ)
         (comp_toQuotientStack_auxQuotientComparison φ) b₂ n))
   exact Functor.Fiber.hom_ext (auxPresented_map_injective φ b₂ P Q
@@ -705,7 +707,7 @@ faithful on every fibre, so Stacks 003Z (1) applies. -/
 private noncomputable def fullyFaithful_toQuotientStack_comp_auxQuotientComparison
     (φ : Hom G G') :
     (toQuotientStack (auxGroupoid φ) ⋙ auxQuotientComparison φ).FullyFaithful := by
-  have h := (Functor.IsFiberedInGroupoids.full_and_faithful_iff_forall_fiber
+  have h := (CategoryTheory.Functor.IsFiberedInGroupoids.full_and_faithful_iff_forall_fiber
     (quotientPrestack (auxGroupoid φ)).p (functorialityTwoFibreProduct φ)
     (isFiberedInGroupoids_quotientPrestack (auxGroupoid φ))
     (isFiberedInGroupoids_functorialityTwoFibreProduct φ)
@@ -728,7 +730,7 @@ sheaves, which is condition (2) of Stacks 026F. Those are exactly the hypotheses
 theorem fullyFaithful_auxQuotientComparison (φ : Hom G G') :
     Nonempty (auxQuotientComparison φ).FullyFaithful := by
   have := isFibered_functorialityTwoFibreProduct φ
-  exact Functor.fullyFaithful_of_locallyEssImage_of_isMorSheaf
+  exact CategoryTheory.Functor.fullyFaithful_of_locallyEssImage_of_isMorSheaf
     (toQuotientStack (auxGroupoid φ))
     (isFibredOneMorphism_toQuotientStack (auxGroupoid φ)).comp_eq
     (fullyFaithfulToQuotientStack (auxGroupoid φ))
@@ -754,3 +756,4 @@ theorem auxQuotientComparison_faithful (φ : Hom G G') : (auxQuotientComparison 
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

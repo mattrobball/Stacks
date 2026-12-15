@@ -42,15 +42,17 @@ open on which `AlgebraicGeometry.IdealSheafData.stalk_eq_map_germ` may be read.
 * [Stacks Project, Tag 0846](https://stacks.math.columbia.edu/tag/0846)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory Opposite
+open _root_.CategoryTheory Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **The local equation of a zero scheme in a local ring of an étale chart.**  Let `L` be an
 invertible `𝒪_X`-module, `s` a global section of `L`, and `U` an affine étale chart of `X` on
@@ -72,7 +74,7 @@ theorem stalk_chartKer_zeroScheme_eq_span_germ (X : AlgebraicSpaces B S hS)
     (L : Modules.{u, u} B S hS X.obj X.property)
     (hinv : AlgebraicGeometry.SheafOfModules.IsInvertible (structureCommRings B S hS X)
       (structureRingSheaf B S hS X).property L)
-    (s : L.sections) (U : SmallEtale B S hS X.obj) [IsAffine (chartScheme U)]
+    (s : L.sections) (U : SmallEtale B S hS X.obj) [AlgebraicGeometry.IsAffine (chartScheme U)]
     (t : ToType (L.val.obj (op U)))
     (l₀ : Module.Dual ((Stacks.SheafOfModules.Tensor.ringSheaf
         (smallEtaleRingedSite B S hS X.obj X.property).O).obj.obj (op U))
@@ -81,23 +83,23 @@ theorem stalk_chartKer_zeroScheme_eq_span_germ (X : AlgebraicSpaces B S hS)
     AlgebraicGeometry.IdealSheafData.stalk
         (chartKer B S hS X (zeroScheme B S hS X L s) U.obj.hom) v =
       Ideal.span {((chartScheme U).presheaf.germ ⊤ v trivial).hom (l₀ (s.eval (op U)))} := by
-  have hU : IsAffine ((SmallEtale.toOver B S hS X.obj ⋙ BigFppfOver.toScheme B S hS).obj U) :=
-    inferInstanceAs (IsAffine (chartScheme U))
+  have hU : AlgebraicGeometry.IsAffine ((SmallEtale.toOver B S hS X.obj ⋙ BigFppfOver.toScheme B S hS).obj U) :=
+    inferInstanceAs (AlgebraicGeometry.IsAffine (chartScheme U))
   have hker : chartKer B S hS X (zeroScheme B S hS X L s) U.obj.hom =
-      Scheme.IdealSheafData.ofIdealTop
+      AlgebraicGeometry.Scheme.IdealSheafData.ofIdealTop
         (definingIdealAt B S hS X (zeroScheme B S hS X L s) (op U)) :=
     ker_chartBaseChangeHom B S hS X (zeroScheme B S hS X L s) U hU
-  have htop : (Scheme.IdealSheafData.ofIdealTop
+  have htop : (AlgebraicGeometry.Scheme.IdealSheafData.ofIdealTop
         (definingIdealAt B S hS X (zeroScheme B S hS X L s) (op U))).ideal
-      ⟨⊤, isAffineOpen_top (chartScheme U)⟩ =
+      ⟨⊤, AlgebraicGeometry.isAffineOpen_top (chartScheme U)⟩ =
       definingIdealAt B S hS X (zeroScheme B S hS X L s) (op U) := by
     simp only [Functor.op_obj, Functor.comp_obj, ObjectProperty.ι_obj, CostructuredArrow.proj_obj,
-      Over.forget_obj, Scheme.IdealSheafData.ofIdealTop, homOfLE_leOfHom,
-      Scheme.IdealSheafData.mkOfMemSupportIff_ideal, homOfLE_refl, op_id,
+      Over.forget_obj, AlgebraicGeometry.Scheme.IdealSheafData.ofIdealTop, homOfLE_leOfHom,
+      AlgebraicGeometry.Scheme.IdealSheafData.mkOfMemSupportIff_ideal, homOfLE_refl, op_id,
       CategoryTheory.Functor.map_id, CommRingCat.hom_id]
     exact Ideal.map_id _
   rw [hker, AlgebraicGeometry.IdealSheafData.stalk_eq_map_germ _ _
-      ⟨⊤, isAffineOpen_top (chartScheme U)⟩ trivial, htop,
+      ⟨⊤, AlgebraicGeometry.isAffineOpen_top (chartScheme U)⟩ trivial, htop,
     definingIdealAt_zeroScheme_eq_span_generator_of_isInvertible B S hS X L hinv s U hU t l₀ hb]
   exact (Ideal.map_span ((chartScheme U).presheaf.germ ⊤ v trivial).hom
     {l₀ (s.eval (op U))}).trans (by rw [Set.image_singleton]; rfl)
@@ -105,3 +107,4 @@ theorem stalk_chartKer_zeroScheme_eq_span_germ (X : AlgebraicSpaces B S hS)
 end AlgebraicGeometry.Space
 
 end
+end Stacks

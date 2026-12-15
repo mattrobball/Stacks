@@ -52,7 +52,7 @@ associativity of degrees.
 @[expose] public noncomputable section
 
 open AlgebraicGeometry CategoryTheory
-open AlgebraicGeometry.ProjectiveSpectrum.Proj (twistMulLeftIntOf twistMulLeftIntOf_comp)
+open _root_.Stacks.AlgebraicGeometry.ProjectiveSpectrum.Proj (twistMulLeftIntOf twistMulLeftIntOf_comp)
 open Stacks.AlgebraicGeometry.ProjTwistTensorPow (twistOver)
 
 universe u

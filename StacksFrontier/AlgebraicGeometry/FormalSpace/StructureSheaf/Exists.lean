@@ -38,15 +38,17 @@ from the equivalence of Stacks 0DEH to the correspondence of reduction squares i
 * [Stacks Project, Tag 0DEB](https://stacks.math.columbia.edu/tag/0DEB)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.FormalSpace
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-- A formal algebraic space has a structure sheaf as soon as the functor `U ↦ U_red` of
 Stacks 0DEH is an equivalence. -/
@@ -71,3 +73,4 @@ theorem exists_isStructureSheaf {X : FppfSheaf B S hS} (hX : IsFormalAlgebraicSp
 end AlgebraicGeometry.FormalSpace
 
 end
+end Stacks

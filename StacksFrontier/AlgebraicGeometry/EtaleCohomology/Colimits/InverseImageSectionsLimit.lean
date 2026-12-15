@@ -65,7 +65,7 @@ section EqLocus
 
 variable {X : Scheme.{u}} {A : Type*} [Category* A] {FA : A → A → Type*} {CA : A → Type*}
   [∀ X Y, FunLike (FA X Y) (CA X) (CA Y)] [ConcreteCategory A FA]
-  [(smallEtaleTopology X).HasSheafCompose (forget A)] (G : Sheaf (smallEtaleTopology X) A)
+  [(smallEtaleTopology X).HasSheafCompose (CategoryTheory.forget A)] (G : Sheaf (smallEtaleTopology X) A)
 
 /-- **Two sections of a sheaf on the small étale site agreeing on a covering sieve are equal**,
 for coefficients in a concrete category whose forgetful functor preserves the sheaf
@@ -74,9 +74,9 @@ theorem smallEtale_section_ext {U : X.Etale} (S : Sieve U) (hS : S ∈ smallEtal
     (s t : ToType (G.obj.obj (op U)))
     (h : ∀ ⦃U' : X.Etale⦄ (g : U' ⟶ U), S g → G.obj.map g.op s = G.obj.map g.op t) :
     s = t := by
-  have hG : Presieve.IsSheaf (smallEtaleTopology X) (G.obj ⋙ forget A) :=
+  have hG : Presieve.IsSheaf (smallEtaleTopology X) (G.obj ⋙ CategoryTheory.forget A) :=
     (isSheaf_iff_isSheaf_of_type _ _).mp
-      ((sheafCompose (smallEtaleTopology X) (forget A)).obj G).property
+      ((sheafCompose (smallEtaleTopology X) (CategoryTheory.forget A)).obj G).property
   exact (hG S hS).isSeparatedFor.ext fun _ g hg => h g hg
 
 /-- The open subset of `V` over which two sections `s` and `t` agree étale locally: the union of
@@ -85,7 +85,7 @@ def smallEtaleEqLocus (V : X.Etale) (s t : ToType (G.obj.obj (op V))) : V.left.O
   ⨆ (p : { p : Σ U : X.Etale, U ⟶ V // G.obj.map p.2.op s = G.obj.map p.2.op t }),
     ⟨Set.range p.val.2.left, p.val.2.left.isOpenMap.isOpen_range⟩
 
-omit [(smallEtaleTopology X).HasSheafCompose (forget A)] in
+omit [(smallEtaleTopology X).HasSheafCompose (CategoryTheory.forget A)] in
 /-- The image of an object on which the two sections agree lies in the agreement locus. -/
 lemma range_subset_smallEtaleEqLocus {V U : X.Etale} (k : U ⟶ V) (s t : ToType (G.obj.obj (op V)))
     (h : G.obj.map k.op s = G.obj.map k.op t) :
@@ -96,7 +96,7 @@ lemma range_subset_smallEtaleEqLocus {V U : X.Etale} (k : U ⟶ V) (s t : ToType
     (⟨Set.range p.val.2.left, p.val.2.left.isOpenMap.isOpen_range⟩ : V.left.Opens)) ⟨⟨U, k⟩, h⟩
   exact hle hx
 
-omit [(smallEtaleTopology X).HasSheafCompose (forget A)] in
+omit [(smallEtaleTopology X).HasSheafCompose (CategoryTheory.forget A)] in
 /-- A point of the agreement locus lies in the image of an object on which the two sections
 agree. -/
 lemma exists_of_mem_smallEtaleEqLocus {V : X.Etale} (s t : ToType (G.obj.obj (op V)))
@@ -246,7 +246,7 @@ theorem exists_unitApp_eq_zero_of_isLimit {i : I} (H : Sheaf (smallEtaleTopology
           ((Category.assoc _ _ _).symm.trans e))
     exact congrArg (fun φ => φ u) e2
   -- Descend to a stage.
-  obtain ⟨j, f, hj⟩ := exists_range_pullback_snd_subset_of_isLimit D c hc
+  obtain ⟨j, f, hj⟩ := AlgebraicGeometry.exists_range_pullback_snd_subset_of_isLimit D c hc
     (Z := V₀.left) V₀.hom O hlim
   refine ⟨j, f, ?_⟩
   rw [Scheme.Pullback.range_snd, ← Scheme.Pullback.range_fst] at hj
@@ -282,7 +282,7 @@ section Glue
 
 variable {X : Scheme.{u}} {A : Type*} [Category* A] {FA : A → A → Type*} {CA : A → Type*}
   [∀ X Y, FunLike (FA X Y) (CA X) (CA Y)] [ConcreteCategory A FA]
-  [(smallEtaleTopology X).HasSheafCompose (forget A)] (G : Sheaf (smallEtaleTopology X) A)
+  [(smallEtaleTopology X).HasSheafCompose (CategoryTheory.forget A)] (G : Sheaf (smallEtaleTopology X) A)
 
 /-- **Gluing.** Sections of a sheaf on the small étale site over the members of a jointly
 surjective family, which agree on the fibre products of any two members, glue to a section over
@@ -293,13 +293,13 @@ theorem exists_glue_smallEtale {U : X.Etale} {α : Type*} (Y : α → X.Etale) (
     (hs : ∀ a b, G.obj.map (pullback.fst (p a) (p b)).op (s a) =
       G.obj.map (pullback.snd (p a) (p b)).op (s b)) :
     ∃ t : ToType (G.obj.obj (op U)), ∀ a, G.obj.map (p a).op t = s a := by
-  have hG : Presieve.IsSheaf (smallEtaleTopology X) (G.obj ⋙ forget A) :=
+  have hG : Presieve.IsSheaf (smallEtaleTopology X) (G.obj ⋙ CategoryTheory.forget A) :=
     (isSheaf_iff_isSheaf_of_type _ _).mp
-      ((sheafCompose (smallEtaleTopology X) (forget A)).obj G).property
-  have hsf : (Presieve.ofArrows Y p).IsSheafFor (G.obj ⋙ forget A) := by
+      ((sheafCompose (smallEtaleTopology X) (CategoryTheory.forget A)).obj G).property
+  have hsf : (Presieve.ofArrows Y p).IsSheafFor (G.obj ⋙ CategoryTheory.forget A) := by
     rw [Presieve.isSheafFor_iff_generate]
     exact hG _ ((Scheme.ofArrows_mem_smallEtaleTopology_iff p).mpr hp)
-  have hcomp : Presieve.Arrows.Compatible (G.obj ⋙ forget A) p s := by
+  have hcomp : Presieve.Arrows.Compatible (G.obj ⋙ CategoryTheory.forget A) p s := by
     rwa [Presieve.Arrows.pullbackCompatible_iff]
   exact ((Presieve.isSheafFor_arrows_iff _ _).mp hsf s hcomp).exists
 

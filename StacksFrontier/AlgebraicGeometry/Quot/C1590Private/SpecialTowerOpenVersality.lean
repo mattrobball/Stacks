@@ -41,38 +41,40 @@ checked where it is built.
 * [Stacks Project, Tag 0G2S](https://stacks.math.columbia.edu/tag/0G2S)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite Deformation.Artin
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite Deformation.Artin
 open Stacks.AlgebraicGeometry.ClosedImmersionTFAE
 
 universe u v w
 
 namespace AlgebraicGeometry.C1590Private
+open scoped _root_.AlgebraicGeometry
 
 /-! ### The step kernels of the tower of Stacks 0G2S -/
 
 /-- A global function vanishing at `y` restricts to `0` on the spectrum of `κ(y)`. -/
-theorem fromSpecResidueField_app_top_eq_zero {Y : Scheme.{u}} (y : Y) (r : Γ(Y, ⊤))
+theorem fromSpecResidueField_app_top_eq_zero {Y : AlgebraicGeometry.Scheme.{u}} (y : Y) (r : Γ(Y, ⊤))
     (hr : y ∉ Y.basicOpen r) : (Y.fromSpecResidueField y).app ⊤ r = 0 := by
-  apply (basicOpen_eq_bot_iff _).1
-  rw [← Scheme.preimage_basicOpen]
+  apply (AlgebraicGeometry.basicOpen_eq_bot_iff _).1
+  rw [← AlgebraicGeometry.Scheme.preimage_basicOpen]
   ext t
   simp only [TopologicalSpace.Opens.map_coe, Set.mem_preimage, SetLike.mem_coe,
     TopologicalSpace.Opens.coe_bot, Set.mem_empty_iff_false, iff_false]
-  rwa [Scheme.fromSpecResidueField_apply]
+  rwa [AlgebraicGeometry.Scheme.fromSpecResidueField_apply]
 
 /-- **Global functions vanishing at `y` kill the ideal `κ(y)`.** Let the kernel of the structure
 map `𝒪_{Y'} → i_* 𝒪_Y` of `i : Y ⟶ Y'` be isomorphic to the residue field sheaf at `y ∈ Y'`. If
 `r ∈ Γ(Y', 𝒪)` vanishes at `y` and `z ∈ Γ(Y', 𝒪)` restricts to `0` on `Y`, then `r z = 0`. -/
-theorem mul_eq_zero_of_kernel_iso_residueField {Y Y' : Scheme.{u}} (i : Y ⟶ Y') (y : Y')
+theorem mul_eq_zero_of_kernel_iso_residueField {Y Y' : AlgebraicGeometry.Scheme.{u}} (i : Y ⟶ Y') (y : Y')
     (e : kernel (SheafOfModules.unitToPushforwardObjUnit i.toRingCatSheafHom) ≅
-      (Scheme.Modules.pushforward (Y'.fromSpecResidueField y)).obj
-        (SheafOfModules.unit (Spec (Y'.residueField y)).ringCatSheaf))
+      (AlgebraicGeometry.Scheme.Modules.pushforward (Y'.fromSpecResidueField y)).obj
+        (SheafOfModules.unit (AlgebraicGeometry.Spec (Y'.residueField y)).ringCatSheaf))
     (r : Γ(Y', ⊤)) (hr : y ∉ Y'.basicOpen r) (z : Γ(Y', ⊤)) (hz : i.appTop z = 0) :
     r * z = 0 := by
   let φ := SheafOfModules.unitToPushforwardObjUnit i.toRingCatSheafHom
-  let ev := SheafOfModules.evaluation Y'.ringCatSheaf (op ⊤)
+  let ev := _root_.SheafOfModules.evaluation Y'.ringCatSheaf (op ⊤)
   have hex : (ShortComplex.mk (ev.map (kernel.ι φ)) (ev.map φ)
       (by rw [← ev.map_comp, kernel.condition, ev.map_zero])).Exact :=
     ShortComplex.exact_of_f_is_kernel _ (KernelFork.mapIsLimit _ (kernelIsKernel φ) ev)
@@ -95,11 +97,11 @@ theorem mul_eq_zero_of_kernel_iso_residueField {Y Y' : Scheme.{u}} (i : Y ⟶ Y'
 
 /-- **Closed immersions through a homeomorphism.** If `j.base` is a homeomorphism, `j ≫ i` is a
 closed immersion and `𝒪 → i_* 𝒪` is an epimorphism, then `i` is a closed immersion. -/
-theorem isClosedImmersion_of_isHomeomorph_comp {X Y Z : Scheme.{u}} (j : X ⟶ Y) (i : Y ⟶ Z)
-    (hj : IsHomeomorph j.base) [IsClosedImmersion (j ≫ i)]
+theorem isClosedImmersion_of_isHomeomorph_comp {X Y Z : AlgebraicGeometry.Scheme.{u}} (j : X ⟶ Y) (i : Y ⟶ Z)
+    (hj : IsHomeomorph j.base) [AlgebraicGeometry.IsClosedImmersion (j ≫ i)]
     (hepi : Epi (SheafOfModules.unitToPushforwardObjUnit
       (RingedSpaceModuleAdjunction.structureSheafHom i.toLRSHom.toShHom))) :
-    IsClosedImmersion i := by
+    AlgebraicGeometry.IsClosedImmersion i := by
   let e := hj.homeomorph
   have hie : (i.base : _ → _) = (j ≫ i).base ∘ e.symm := by
     funext y
@@ -110,7 +112,7 @@ theorem isClosedImmersion_of_isHomeomorph_comp {X Y Z : Scheme.{u}} (j : X ⟶ Y
     ⟨hie ▸ (j ≫ i).isClosedEmbedding.comp e.symm.isClosedEmbedding, hepi⟩
 
 /-- A morphism of `BigFppfOver B S hS` commutes with the structure maps in `Scheme`. -/
-private theorem toScheme_map_comp_inclusion_map_hom {B : BigFppfSite.{u}} {S : Scheme.{u}}
+private theorem toScheme_map_comp_inclusion_map_hom {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}}
     {hS : B.Contains S} {Y Z : BigFppfOver B S hS} (f : Y ⟶ Z) :
     (AlgebraicGeometry.BigFppfOver.toScheme B S hS).map f ≫ B.inclusion.map Z.hom =
       B.inclusion.map Y.hom := by
@@ -121,8 +123,8 @@ private theorem toScheme_map_comp_inclusion_map_hom {B : BigFppfSite.{u}} {S : S
 
 section Tower
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
-  {X : Type v} [Category.{w} X] {p : X ⥤ BigFppfOver B S hS} (hp : p.IsFiberedInGroupoids)
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
+  {X : Type v} [Category.{w} X] {p : X ⥤ BigFppfOver B S hS} (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p))
 
 /-- **A cocone over a special tower of first-order thickenings from lift classes.** Let
 `obj 0 ⟶ obj 1 ⟶ ⋯` be a tower in `𝒳` over closed immersions, with composites `c m` lying over
@@ -136,17 +138,17 @@ theorem exists_cocone_of_isSpecialSquareZeroTowerEffectiveOnClasses
     (hE : IsSpecialSquareZeroTowerEffectiveOnClasses B S hS p hp)
     (obj : ℕ → X) (a : ∀ m, obj m ⟶ obj (m + 1)) (c : ∀ m, obj 0 ⟶ obj m)
     (hc0 : c 0 = 𝟙 _) (hc : ∀ m, c (m + 1) = c m ≫ a m)
-    (haff : IsAffine ((AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj (p.obj (obj 0))))
-    (W : S.Opens) (hWaff : IsAffineOpen W)
+    (haff : AlgebraicGeometry.IsAffine ((AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj (p.obj (obj 0))))
+    (W : S.Opens) (hWaff : AlgebraicGeometry.IsAffineOpen W)
     (hW : Set.range (B.inclusion.map (p.obj (obj 0)).hom).base ⊆ (W : Set S))
     (hthick : ∀ m, Stacks.Thickenings.IsFirstOrderThickening
       ((AlgebraicGeometry.BigFppfOver.toScheme B S hS).map (p.map (c m))))
-    (hcl : ∀ m, IsClosedImmersion
+    (hcl : ∀ m, AlgebraicGeometry.IsClosedImmersion
       ((AlgebraicGeometry.BigFppfOver.toScheme B S hS).map (p.map (a m))))
     (hnoeth : IsNoetherianRing
       Γ((AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj (p.obj (obj 0)), ⊤))
     (𝔪 : ℕ → Ideal Γ((AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj (p.obj (obj 0)), ⊤))
-    (h𝔪 : ∀ n, (𝔪 n).IsMaximal) (h𝔪ne : Pairwise fun n m => 𝔪 n ≠ 𝔪 m)
+    (h𝔪 : ∀ n, (𝔪 n).IsMaximal) (h𝔪ne : _root_.Pairwise fun n m => 𝔪 n ≠ 𝔪 m)
     (hann : ∀ n
       (r : Γ((AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj (p.obj (obj (n + 1))), ⊤)),
       ((AlgebraicGeometry.BigFppfOver.toScheme B S hS).map (p.map (c (n + 1)))).appTop r ∈ 𝔪 n →
@@ -158,28 +160,28 @@ theorem exists_cocone_of_isSpecialSquareZeroTowerEffectiveOnClasses
   classical
   let VS := AlgebraicGeometry.BigFppfOver.toScheme B S hS
   let Y : ℕ → AlgebraicGeometry.BigFppfOver B S hS := fun m => p.obj (obj m)
-  have hYaff : ∀ m, IsAffine (VS.obj (Y m)) := fun m =>
+  have hYaff : ∀ m, AlgebraicGeometry.IsAffine (VS.obj (Y m)) := fun m =>
     Stacks.Thickenings.isAffine_of_isThickening (hthick m).isThickening
   let R : ℕ → Type u := fun m => Γ(VS.obj (Y m), ⊤)
   let fm : ∀ m, R (m + 1) →+* R m := fun m => (VS.map (p.map (a m))).appTop.hom
   have hf : ∀ m, Function.Surjective (fm m) := fun m => by
     have := hcl m
-    exact (IsClosedImmersion.isAffine_surjective_of_isAffine (VS.map (p.map (a m)))).2
+    exact (AlgebraicGeometry.IsClosedImmersion.isAffine_surjective_of_isAffine (VS.map (p.map (a m)))).2
   have htoBase : ∀ m, SquareZeroTower.toBase fm m = (VS.map (p.map (c m))).appTop.hom := by
     intro m
     induction m with
     | zero =>
       rw [hc0]
-      simp only [CategoryTheory.Functor.map_id, Scheme.Hom.id_appTop]
+      simp only [CategoryTheory.Functor.map_id, AlgebraicGeometry.Scheme.Hom.id_appTop]
       rfl
     | succ m ih =>
       rw [SquareZeroTower.toBase, ih, hc, Functor.map_comp, Functor.map_comp,
-        Scheme.Hom.comp_appTop]
+        AlgebraicGeometry.Scheme.Hom.comp_appTop]
       rfl
   have hsq : ∀ m, RingHom.ker (SquareZeroTower.toBase fm m) ^ 2 = ⊥ := fun m => by
     rw [htoBase]
     exact ker_appTop_sq_of_isFirstOrderThickening _ (hthick m)
-  have hR : ∀ m, B.Contains (Spec (.of (R m))) := fun m =>
+  have hR : ∀ m, B.Contains (AlgebraicGeometry.Spec (.of (R m))) := fun m =>
     lt_of_le_of_lt (Scheme.size_le_of_isOpenImmersion (VS.obj (Y m)).isoSpec.inv) (Y
         m).left.property
   -- the structure morphisms factor through `W`
@@ -187,44 +189,44 @@ theorem exists_cocone_of_isSpecialSquareZeroTowerEffectiveOnClasses
       B.inclusion.map (Y 0).hom := fun m => toScheme_map_comp_inclusion_map_hom (p.map (c m))
   have hYW : ∀ m, Set.range (B.inclusion.map (Y m).hom).base ⊆ Set.range W.ι.base := by
     intro m
-    rw [Scheme.Opens.range_ι]
+    rw [AlgebraicGeometry.Scheme.Opens.range_ι]
     rintro _ ⟨t, rfl⟩
     obtain ⟨t₀, rfl⟩ := (hthick m).isThickening.2 t
-    rw [← Scheme.Hom.comp_apply, hYS]
+    rw [← AlgebraicGeometry.Scheme.Hom.comp_apply, hYS]
     exact hW ⟨t₀, rfl⟩
   let τ : ∀ m, VS.obj (Y m) ⟶ W := fun m =>
-    IsOpenImmersion.lift W.ι (B.inclusion.map (Y m).hom) (hYW m)
-  have hτ : ∀ m, τ m ≫ W.ι = B.inclusion.map (Y m).hom := fun m => IsOpenImmersion.lift_fac _ _ _
+    AlgebraicGeometry.IsOpenImmersion.lift W.ι (B.inclusion.map (Y m).hom) (hYW m)
+  have hτ : ∀ m, τ m ≫ W.ι = B.inclusion.map (Y m).hom := fun m => AlgebraicGeometry.IsOpenImmersion.lift_fac _ _ _
   have hτa : ∀ m, VS.map (p.map (a m)) ≫ τ (m + 1) = τ m := fun m => by
     rw [← cancel_mono W.ι, Category.assoc, hτ, hτ]
     exact toScheme_map_comp_inclusion_map_hom (p.map (a m))
-  have : IsAffine W := hWaff
+  have : AlgebraicGeometry.IsAffine W := hWaff
   have hWc : B.Contains W := lt_of_le_of_lt (Scheme.size_le_of_isOpenImmersion W.ι) hS
-  have hΛc : B.Contains (Spec Γ(W, ⊤)) :=
-    lt_of_le_of_lt (Scheme.size_le_of_isOpenImmersion (W : Scheme.{u}).isoSpec.inv) hWc
-  let toS : Spec (.of (R 0)) ⟶ S := (VS.obj (Y 0)).isoSpec.inv ≫ B.inclusion.map (Y 0).hom
+  have hΛc : B.Contains (AlgebraicGeometry.Spec Γ(W, ⊤)) :=
+    lt_of_le_of_lt (Scheme.size_le_of_isOpenImmersion (W : AlgebraicGeometry.Scheme.{u}).isoSpec.inv) hWc
+  let toS : AlgebraicGeometry.Spec (.of (R 0)) ⟶ S := (VS.obj (Y 0)).isoSpec.inv ≫ B.inclusion.map (Y 0).hom
   let β : ∀ m, Γ(W, ⊤) →+* R m := fun m => (τ m).appTop.hom
-  have hspec : ∀ m, Spec.map (CommRingCat.ofHom (β m)) ≫ (W : Scheme.{u}).isoSpec.inv ≫ W.ι =
+  have hspec : ∀ m, AlgebraicGeometry.Spec.map (CommRingCat.ofHom (β m)) ≫ (W : AlgebraicGeometry.Scheme.{u}).isoSpec.inv ≫ W.ι =
       (VS.obj (Y m)).isoSpec.inv ≫ B.inclusion.map (Y m).hom := fun m => by
-    change Spec.map (τ m).appTop ≫ _ = _
-    rw [Scheme.isoSpec_inv_naturality_assoc, hτ]
+    change AlgebraicGeometry.Spec.map (τ m).appTop ≫ _ = _
+    rw [AlgebraicGeometry.Scheme.isoSpec_inv_naturality_assoc, hτ]
   let Λ : AugmentedSiteRing (R 0) B S hS toS (hR 0) :=
     { ring := Γ(W, ⊤)
       contains := hΛc
-      structureMap := ObjectProperty.homMk ((W : Scheme.{u}).isoSpec.inv ≫ W.ι)
+      structureMap := ObjectProperty.homMk ((W : AlgebraicGeometry.Scheme.{u}).isoSpec.inv ≫ W.ι)
       aug := β 0
-      arrow := Over.homMk (ObjectProperty.homMk (Spec.map (CommRingCat.ofHom (β 0)))) (by
+      arrow := Over.homMk (ObjectProperty.homMk (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (β 0)))) (by
         apply ObjectProperty.hom_ext
         exact hspec 0)
       arrow_eq := rfl }
   have hβ : ∀ m, (fm m).comp (β (m + 1)) = β m := fun m => by
     change ((VS.map (p.map (a m))).appTop.hom).comp ((τ (m + 1)).appTop.hom) = (τ m).appTop.hom
-    rw [← CommRingCat.hom_comp, ← Scheme.Hom.comp_appTop, hτa]
+    rw [← CommRingCat.hom_comp, ← AlgebraicGeometry.Scheme.Hom.comp_appTop, hτa]
   have hU : MapsIntoAffineOpen S toS := by
     refine ⟨W, hWaff, fun t => ?_⟩
     have h : (B.inclusion.map (Y 0).hom).base ((VS.obj (Y 0)).isoSpec.inv.base t) ∈
         Set.range W.ι.base := hYW 0 ⟨_, rfl⟩
-    rwa [Scheme.Opens.range_ι] at h
+    rwa [AlgebraicGeometry.Scheme.Opens.range_ι] at h
   let L := SquareZeroTower.level fm Λ β hβ rfl hR
   let A₀ := algebraOver (R 0) B S hS toS (hR 0)
   let isoA : A₀ ⟶ Y 0 := Over.homMk (ObjectProperty.homMk (VS.obj (Y 0)).isoSpec.inv) rfl
@@ -242,8 +244,8 @@ theorem exists_cocone_of_isSpecialSquareZeroTowerEffectiveOnClasses
     apply Over.OverMorphism.ext
     apply ObjectProperty.hom_ext
     change (VS.obj (Y 0)).isoSpec.inv ≫ VS.map (p.map (c m)) =
-      Spec.map (CommRingCat.ofHom (SquareZeroTower.toBase fm m)) ≫ (VS.obj (Y m)).isoSpec.inv
-    rw [htoBase, CommRingCat.ofHom_hom, Scheme.isoSpec_inv_naturality]
+      AlgebraicGeometry.Spec.map (CommRingCat.ofHom (SquareZeroTower.toBase fm m)) ≫ (VS.obj (Y m)).isoSpec.inv
+    rw [htoBase, CommRingCat.ofHom_hom, AlgebraicGeometry.Scheme.isoSpec_inv_naturality]
   obtain ⟨x', φx, hφx⟩ := hp.exists_lift isoA (obj 0) rfl
   have hx' : p.obj x' = A₀ := IsHomLift.domain_eq p isoA φx
   choose y ψ hψ using fun m => hp.exists_lift (isoL m) (obj m) rfl
@@ -277,8 +279,8 @@ theorem exists_cocone_of_isSpecialSquareZeroTowerEffectiveOnClasses
       apply Over.OverMorphism.ext
       apply ObjectProperty.hom_ext
       change (VS.obj (Y m)).isoSpec.inv ≫ VS.map (p.map (a m)) =
-        Spec.map (CommRingCat.ofHom (fm m)) ≫ (VS.obj (Y (m + 1))).isoSpec.inv
-      rw [CommRingCat.ofHom_hom, Scheme.isoSpec_inv_naturality]
+        AlgebraicGeometry.Spec.map (CommRingCat.ofHom (fm m)) ≫ (VS.obj (Y (m + 1))).isoSpec.inv
+      rw [CommRingCat.ofHom_hom, AlgebraicGeometry.Scheme.isoSpec_inv_naturality]
     have hθ : p.IsHomLift T.right θ := by
       refine IsHomLift.of_fac' p T.right θ (hy m) (hy (m + 1)) ?_
       simp only [θ, Functor.map_comp, Functor.map_inv, hψmap, IsIso.inv_comp, inv_eqToHom,
@@ -326,7 +328,7 @@ theorem exists_cocone_of_isSpecialSquareZeroTowerEffectiveOnClasses
     rw [hDhom]
     refine isFirstOrderThickening_map_eqToHom_comp _ _ _ ?_
     change Stacks.Thickenings.IsFirstOrderThickening
-      (Spec.map (CommRingCat.ofHom (SquareZeroTower.limitBase fm)))
+      (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (SquareZeroTower.limitBase fm)))
     exact Stacks.Smooth.isFirstOrderThickening_specMap
       (CommRingCat.ofHom (SquareZeroTower.limitBase fm))
       (SquareZeroTower.limitBase_surjective fm hf) (SquareZeroTower.ker_limitBase_sq fm hsq)
@@ -343,17 +345,17 @@ theorem exists_weakCocone_of_isSpecialSquareZeroTowerEffectiveOnClasses
     (step : ∀ n, xs n ⟶ xs (n + 1)) (fromX : ∀ n, x ⟶ xs n)
     (hzero : ∃ hzero : xs 0 = x, fromX 0 = eqToHom hzero.symm)
     (hfromS : ∀ n, fromX (n + 1) = fromX n ≫ step n)
-    (haff : IsAffine ((AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj (p.obj x)))
-    (hW : ∃ W : S.Opens, IsAffineOpen W ∧
+    (haff : AlgebraicGeometry.IsAffine ((AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj (p.obj x)))
+    (hW : ∃ W : S.Opens, AlgebraicGeometry.IsAffineOpen W ∧
       Set.range (B.inclusion.map (p.obj x).hom).base ⊆ (W : Set S))
     (hthick : ∀ n, Stacks.Thickenings.IsFirstOrderThickening
       ((AlgebraicGeometry.BigFppfOver.toScheme B S hS).map (p.map (fromX (n + 1)))))
-    (hstep : ∀ n, IsClosedImmersion
+    (hstep : ∀ n, AlgebraicGeometry.IsClosedImmersion
       ((AlgebraicGeometry.BigFppfOver.toScheme B S hS).map (p.map (step (n + 1)))))
     (hnoeth : IsNoetherianRing
       Γ((AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj (p.obj x), ⊤))
     (𝔪 : ℕ → Ideal Γ((AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj (p.obj x), ⊤))
-    (h𝔪 : ∀ n, (𝔪 n).IsMaximal) (h𝔪ne : Pairwise fun n m => 𝔪 n ≠ 𝔪 m)
+    (h𝔪 : ∀ n, (𝔪 n).IsMaximal) (h𝔪ne : _root_.Pairwise fun n m => 𝔪 n ≠ 𝔪 m)
     (hann : ∀ n
       (r : Γ((AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj (p.obj (xs (n + 1))), ⊤)),
       ((AlgebraicGeometry.BigFppfOver.toScheme B S hS).map (p.map (fromX (n + 1)))).appTop r ∈
@@ -373,7 +375,7 @@ theorem exists_weakCocone_of_isSpecialSquareZeroTowerEffectiveOnClasses
     · rw [hc0, CategoryTheory.Functor.map_id]
       exact isFirstOrderThickening_map_id _
     · exact hthick m
-  have hcl : ∀ m, IsClosedImmersion
+  have hcl : ∀ m, AlgebraicGeometry.IsClosedImmersion
       ((AlgebraicGeometry.BigFppfOver.toScheme B S hS).map (p.map (step m))) := by
     rintro (_ | m)
     · have h := (hthick 0).1
@@ -391,7 +393,7 @@ end Tower
 
 section Openness
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
   {F : Type v} [Category.{w} F] (p : F ⥤ BigFppfOver B S hS)
 
 /-- **Stacks 0CXU, the affine case, for special towers.** Let `S` be locally Noetherian and
@@ -402,13 +404,13 @@ finite type point `u₀`, then `x` is versal at every finite type point of an op
 `u₀`. The tower of Stacks 0G2S built in the proof is special: its points are closed, `U` being
 Jacobson. -/
 theorem exists_open_isVersalAt_of_isAffine_of_isSpecialSquareZeroTowerEffectiveOnClasses
-    (hp : p.IsFiberedInGroupoids) [IsLocallyNoetherian S] [JacobsonSpace S]
+    (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p)) [AlgebraicGeometry.IsLocallyNoetherian S] [JacobsonSpace S]
     (hRS : SatisfiesRSStar B S hS p hp)
     (hL : HasLocalRetractions B S hS p) (hD : HasThickeningDescent B S hS p)
     (hE : IsSpecialSquareZeroTowerEffectiveOnClasses B S hS p hp) (x : F)
-    [IsAffine ((AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj (p.obj x))]
-    [LocallyOfFiniteType (B.inclusion.map (p.obj x).hom)]
-    (G : S.Opens) (hGaff : IsAffineOpen G)
+    [AlgebraicGeometry.IsAffine ((AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj (p.obj x))]
+    [AlgebraicGeometry.LocallyOfFiniteType (B.inclusion.map (p.obj x).hom)]
+    (G : S.Opens) (hGaff : AlgebraicGeometry.IsAffineOpen G)
     (hxG : Set.range (B.inclusion.map (p.obj x).hom).base ⊆ (G : Set S))
     (u₀ : (AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj (p.obj x))
     (hu₀ : IsFiniteTypePoint u₀)
@@ -422,19 +424,19 @@ theorem exists_open_isVersalAt_of_isAffine_of_isSpecialSquareZeroTowerEffectiveO
   let V := AlgebraicGeometry.BigFppfOver.toScheme B S hS
   let q := p ⋙ Over.post B.inclusion
   let X := V.obj (p.obj x)
-  have : IsLocallyNoetherian (B.inclusion.obj (B.obj hS)) := ‹IsLocallyNoetherian S›
-  have : IsLocallyNoetherian X :=
-    LocallyOfFiniteType.isLocallyNoetherian (B.inclusion.map (p.obj x).hom)
-  have : IsNoetherian X := {}
-  have : LocallyOfFiniteType (q.obj x).hom :=
-    inferInstanceAs (LocallyOfFiniteType (B.inclusion.map (p.obj x).hom))
-  have : IsAffine (q.obj x).left :=
-    ‹IsAffine ((AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj (p.obj x))›
-  have : IsAffine (B.inclusion.obj (p.obj x).left) :=
-    ‹IsAffine ((AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj (p.obj x))›
-  have : QuasiCompact (q.obj x).hom :=
+  have : AlgebraicGeometry.IsLocallyNoetherian (B.inclusion.obj (B.obj hS)) := ‹AlgebraicGeometry.IsLocallyNoetherian S›
+  have : AlgebraicGeometry.IsLocallyNoetherian X :=
+    AlgebraicGeometry.LocallyOfFiniteType.isLocallyNoetherian (B.inclusion.map (p.obj x).hom)
+  have : AlgebraicGeometry.IsNoetherian X := {}
+  have : AlgebraicGeometry.LocallyOfFiniteType (q.obj x).hom :=
+    inferInstanceAs (AlgebraicGeometry.LocallyOfFiniteType (B.inclusion.map (p.obj x).hom))
+  have : AlgebraicGeometry.IsAffine (q.obj x).left :=
+    ‹AlgebraicGeometry.IsAffine ((AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj (p.obj x))›
+  have : AlgebraicGeometry.IsAffine (B.inclusion.obj (p.obj x).left) :=
+    ‹AlgebraicGeometry.IsAffine ((AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj (p.obj x))›
+  have : AlgebraicGeometry.QuasiCompact (q.obj x).hom :=
     quasiCompact_of_range_subset_isAffineOpen (B.inclusion.map (p.obj x).hom) hGaff hxG
-  have hW : ∃ W : S.Opens, IsAffineOpen W ∧
+  have hW : ∃ W : S.Opens, AlgebraicGeometry.IsAffineOpen W ∧
       Set.range (B.inclusion.map (p.obj x).hom).base ⊆ (W : Set S) := ⟨G, hGaff, hxG⟩
   by_contra hcon
   push Not at hcon
@@ -457,9 +459,9 @@ theorem exists_open_isVersalAt_of_isAffine_of_isSpecialSquareZeroTowerEffectiveO
     have h := (hprops n).1
     simp only [eqToHom_refl, Category.id_comp] at h
     exact h
-  have hstep : ∀ n, IsClosedImmersion (V.map (p.map (step (n + 1)))) := fun n => by
+  have hstep : ∀ n, AlgebraicGeometry.IsClosedImmersion (V.map (p.map (step (n + 1)))) := fun n => by
     have := (hthick n).1
-    have : IsClosedImmersion (V.map (p.map (fromX (n + 1))) ≫ V.map (p.map (step (n + 1)))) := by
+    have : AlgebraicGeometry.IsClosedImmersion (V.map (p.map (fromX (n + 1))) ≫ V.map (p.map (step (n + 1)))) := by
       have h := (hthick (n + 1)).1
       rwa [hfromS (n + 1), Functor.map_comp, Functor.map_comp] at h
     exact isClosedImmersion_of_isHomeomorph_comp _ _
@@ -469,15 +471,15 @@ theorem exists_open_isVersalAt_of_isAffine_of_isSpecialSquareZeroTowerEffectiveO
       (hprops (n + 1)).2.1.1
   -- the tower is special: its points are pairwise distinct closed points of the Jacobson `U`
   have : JacobsonSpace (B.inclusion.obj (B.obj hS)) := ‹JacobsonSpace S›
-  have : JacobsonSpace X := LocallyOfFiniteType.jacobsonSpace (B.inclusion.map (p.obj x).hom)
-  let 𝔪 : ℕ → Ideal Γ(X, ⊤) := fun n => ((isAffineOpen_top X).primeIdealOf ⟨v n, trivial⟩).asIdeal
+  have : JacobsonSpace X := AlgebraicGeometry.LocallyOfFiniteType.jacobsonSpace (B.inclusion.map (p.obj x).hom)
+  let 𝔪 : ℕ → Ideal Γ(X, ⊤) := fun n => ((AlgebraicGeometry.isAffineOpen_top X).primeIdealOf ⟨v n, trivial⟩).asIdeal
   have h𝔪 : ∀ n, (𝔪 n).IsMaximal := fun n =>
-    (isAffineOpen_top X).primeIdealOf_isMaximal_of_isClosed ⟨v n, trivial⟩
-      (isClosed_singleton_iff_locallyOfFiniteType.mpr (hvE n).1.1)
-  have h𝔪ne : Pairwise fun n m => 𝔪 n ≠ 𝔪 m := by
+    (AlgebraicGeometry.isAffineOpen_top X).primeIdealOf_isMaximal_of_isClosed ⟨v n, trivial⟩
+      (AlgebraicGeometry.isClosed_singleton_iff_locallyOfFiniteType.mpr (hvE n).1.1)
+  have h𝔪ne : _root_.Pairwise fun n m => 𝔪 n ≠ 𝔪 m := by
     intro n m hnm heq
-    have h₁ := (isAffineOpen_top X).fromSpec_primeIdealOf ⟨v n, trivial⟩
-    have h₂ := (isAffineOpen_top X).fromSpec_primeIdealOf ⟨v m, trivial⟩
+    have h₁ := (AlgebraicGeometry.isAffineOpen_top X).fromSpec_primeIdealOf ⟨v n, trivial⟩
+    have h₂ := (AlgebraicGeometry.isAffineOpen_top X).fromSpec_primeIdealOf ⟨v m, trivial⟩
     rw [PrimeSpectrum.ext heq, h₂] at h₁
     have h : v m = v n := h₁
     apply hinc n m hnm
@@ -490,11 +492,11 @@ theorem exists_open_isVersalAt_of_isAffine_of_isSpecialSquareZeroTowerEffectiveO
     refine mul_eq_zero_of_kernel_iso_residueField _ _ e r (fun hmem => ?_) z hz
     simp only [eqToHom_refl, Category.id_comp] at hmem
     have hv : v n ∈ X.basicOpen ((V.map (p.map (fromX (n + 1)))).appTop r) := by
-      rwa [← Scheme.preimage_basicOpen_top]
-    exact ((isAffineOpen_top X).mem_basicOpen_iff_notMem_primeIdealOf ⟨v n, trivial⟩ _).mp hv hr
+      rwa [← AlgebraicGeometry.Scheme.preimage_basicOpen_top]
+    exact ((AlgebraicGeometry.isAffineOpen_top X).mem_basicOpen_iff_notMem_primeIdealOf ⟨v n, trivial⟩ _).mp hv hr
   obtain ⟨ξ, ι, hcomp, hthick₁⟩ := exists_weakCocone_of_isSpecialSquareZeroTowerEffectiveOnClasses
     hp hE x xs step fromX ⟨hzero, hfrom0⟩ hfromS inferInstance ⟨G, hGaff, hxG⟩ hthick hstep
-    (IsLocallyNoetherian.component_noetherian ⟨⊤, isAffineOpen_top X⟩) 𝔪 h𝔪 h𝔪ne hann
+    (AlgebraicGeometry.IsLocallyNoetherian.component_noetherian ⟨⊤, AlgebraicGeometry.isAffineOpen_top X⟩) 𝔪 h𝔪 h𝔪ne hann
   -- descent and the local retraction
   obtain ⟨ξ', e, -, hlft', hthick'⟩ := hD ξ (p.obj x) (p.map (fromX 1 ≫ ι 0)) inferInstance
     inferInstance hthick₁ hW
@@ -509,12 +511,12 @@ theorem exists_open_isVersalAt_of_isAffine_of_isSpecialSquareZeroTowerEffectiveO
   have hmem : (V.map (p.map (fromX (n + 1)))).base (v n) ∈
       (V.map (p.map (ι n ≫ e))) ⁻¹ᵁ O' := by
     change (V.map (p.map (ι n ≫ e))).base ((V.map (p.map (fromX (n + 1)))).base (v n)) ∈ O'
-    rw [← Scheme.Hom.comp_apply, ← Functor.map_comp, ← Functor.map_comp, ← Category.assoc,
+    rw [← AlgebraicGeometry.Scheme.Hom.comp_apply, ← Functor.map_comp, ← Functor.map_comp, ← Category.assoc,
       hcomp n]
     exact hmO
   obtain ⟨β, hβ⟩ := hO' y (rW ≫ ι n) (by
     rintro _ ⟨a, rfl⟩
-    rw [Category.assoc, Functor.map_comp, Functor.map_comp, Scheme.Hom.comp_apply]
+    rw [Category.assoc, Functor.map_comp, Functor.map_comp, AlgebraicGeometry.Scheme.Hom.comp_apply]
     have ha : (V.map (p.map rW)).base a ∈ Set.range (V.map (p.map rW)).base := ⟨a, rfl⟩
     rwa [hrange] at ha)
   have hpt : ∃ z' : (q.obj y).left, (q.map rW).left z' =
@@ -534,11 +536,11 @@ and Jacobson, and let `𝒳` satisfy (RS*), have local retractions and descent a
 thickenings, with special towers effective on lift classes. Then `𝒳` satisfies openness of
 versality. -/
 theorem isOpenVersality_of_isSpecialSquareZeroTowerEffectiveOnClasses
-    (hp : p.IsFiberedInGroupoids) [IsLocallyNoetherian S] [JacobsonSpace S]
+    (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p)) [AlgebraicGeometry.IsLocallyNoetherian S] [JacobsonSpace S]
     (hRS : SatisfiesRSStar B S hS p hp)
     (hL : HasLocalRetractions B S hS p) (hD : HasThickeningDescent B S hS p)
     (hE : IsSpecialSquareZeroTowerEffectiveOnClasses B S hS p hp) :
-    ∀ (U : Over S), LocallyOfFiniteType U.hom →
+    ∀ (U : Over S), AlgebraicGeometry.LocallyOfFiniteType U.hom →
       ∀ (x : F) (hx : (p ⋙ Over.post B.inclusion).obj x = U) (u₀ : U.left),
         IsFiniteTypePoint u₀ →
         IsVersalAt U (p ⋙ Over.post B.inclusion) u₀ x hx →
@@ -553,7 +555,7 @@ theorem isOpenVersality_of_isSpecialSquareZeroTowerEffectiveOnClasses
   let fS := B.inclusion.map (p.obj x).hom
   obtain ⟨G, -, hGaff, hu₀G⟩ := exists_isAffineOpen_mem S (fS.base u₀)
   obtain ⟨U₁, hU₁aff, hu₀U₁, hU₁G⟩ :=
-    exists_isAffineOpen_mem_and_subset (X := V.obj (p.obj x)) (U := fS ⁻¹ᵁ G) (x := u₀) hu₀G
+    AlgebraicGeometry.exists_isAffineOpen_mem_and_subset (X := V.obj (p.obj x)) (U := fS ⁻¹ᵁ G) (x := u₀) hu₀G
   have hU₁c : B.Contains U₁ :=
     lt_of_le_of_lt (Scheme.size_le_of_isOpenImmersion U₁.ι) (p.obj x).left.property
   let T₁ := AlgebraicGeometry.BigFppfOver.siteObjectOver B S hS (p.obj x) hU₁c U₁.ι
@@ -565,27 +567,27 @@ theorem isOpenVersality_of_isSpecialSquareZeroTowerEffectiveOnClasses
     change V.map (p.map ρ) = _
     rw [IsHomLift.fac' p j₁ ρ]
     simp [eqToHom_map]
-  have : IsOpenImmersion (V.map j₁) := inferInstanceAs (IsOpenImmersion U₁.ι)
-  have : IsOpenImmersion jρ := by
+  have : AlgebraicGeometry.IsOpenImmersion (V.map j₁) := inferInstanceAs (AlgebraicGeometry.IsOpenImmersion U₁.ι)
+  have : AlgebraicGeometry.IsOpenImmersion jρ := by
     rw [hjρ]
     infer_instance
-  have : IsAffine (V.obj T₁) := hU₁aff
-  have : IsAffine (V.obj (p.obj x₁)) := IsAffine.of_isIso (eqToHom (congrArg V.obj hx₁))
+  have : AlgebraicGeometry.IsAffine (V.obj T₁) := hU₁aff
+  have : AlgebraicGeometry.IsAffine (V.obj (p.obj x₁)) := AlgebraicGeometry.IsAffine.of_isIso (eqToHom (congrArg V.obj hx₁))
   have hS₁ : B.inclusion.map (p.obj x₁).hom = jρ ≫ fS :=
     (toScheme_map_comp_inclusion_map_hom (p.map ρ)).symm
-  have : LocallyOfFiniteType fS := hU
-  have : LocallyOfFiniteType (B.inclusion.map (p.obj x₁).hom) := by
+  have : AlgebraicGeometry.LocallyOfFiniteType fS := hU
+  have : AlgebraicGeometry.LocallyOfFiniteType (B.inclusion.map (p.obj x₁).hom) := by
     rw [hS₁]
     infer_instance
   have hrange₁ : Set.range jρ.base = (U₁ : Set _) := by
-    rw [hjρ, Scheme.Hom.comp_base, TopCat.coe_comp, Set.range_comp,
+    rw [hjρ, AlgebraicGeometry.Scheme.Hom.comp_base, TopCat.coe_comp, Set.range_comp,
       (ConcreteCategory.bijective_of_isIso (eqToHom (congrArg V.obj hx₁)).base).2.range_eq,
       Set.image_univ]
     exact U₁.range_ι
   have hjρU : ∀ t, jρ.base t ∈ (U₁ : Set _) := fun t => hrange₁ ▸ ⟨t, rfl⟩
   have hx₁G : Set.range (B.inclusion.map (p.obj x₁).hom).base ⊆ (G : Set S) := by
     rintro _ ⟨t, rfl⟩
-    rw [hS₁, Scheme.Hom.comp_apply]
+    rw [hS₁, AlgebraicGeometry.Scheme.Hom.comp_apply]
     exact hU₁G (hjρU t)
   -- versality at a point of `U₁` is versality at its image in `U`
   have hiff : ∀ t : V.obj (p.obj x₁),
@@ -597,7 +599,7 @@ theorem isOpenVersality_of_isSpecialSquareZeroTowerEffectiveOnClasses
       rintro _ ⟨k, rfl⟩
       change fS.base (((q.obj x).left.fromSpecResidueField (jρ.base t)).base k) ∈ G
       have hk : ((q.obj x).left.fromSpecResidueField (jρ.base t)).base k = jρ.base t := by
-        have := Scheme.range_fromSpecResidueField (X := (q.obj x).left) (jρ.base t)
+        have := AlgebraicGeometry.Scheme.range_fromSpecResidueField (X := (q.obj x).left) (jρ.base t)
         exact (Set.ext_iff.mp this _).mp ⟨k, rfl⟩
       rw [hk]
       exact hU₁G (hjρU t)
@@ -633,3 +635,4 @@ theorem specialTowerOpenVersality : SpecialTowerOpenVersality.{u} := by
 end AlgebraicGeometry.C1590Private
 
 end
+end Stacks

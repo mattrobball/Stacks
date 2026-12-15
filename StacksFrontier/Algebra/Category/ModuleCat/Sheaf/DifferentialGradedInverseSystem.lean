@@ -106,13 +106,15 @@ independent universes, as in `DifferentialGradedQuasiCoherent`.
 * [Stacks Project, Example 4.22.6 (Tag 05PY)](https://stacks.math.columbia.edu/tag/05PY)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory Opposite
+open _root_.CategoryTheory Opposite
 
 universe s t a m d e a' m' d' e' w
 
 namespace SheafOfModules.DifferentialGradedModule
+open scoped _root_.SheafOfModules
 
 /-! ### Stages of an inverse system, and conservativity of their derived sections -/
 
@@ -363,3 +365,4 @@ end ProIsomorphism
 end SheafOfModules.DifferentialGradedModule
 
 end
+end Stacks

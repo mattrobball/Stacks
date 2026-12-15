@@ -49,6 +49,7 @@ sequence of the homology functor: `(homologyFunctor C 0).shiftIso n 0 n` is the 
 * [Stacks Project, Tag 08HE](https://stacks.math.columbia.edu/tag/08HE)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits CategoryTheory.Pretriangulated
@@ -56,6 +57,7 @@ open CategoryTheory CategoryTheory.Limits CategoryTheory.Pretriangulated
 universe w v u
 
 namespace DerivedCategory
+open scoped _root_.DerivedCategory
 
 variable {C : Type u} [Category.{v} C] [Abelian C] [HasDerivedCategory.{w} C]
 
@@ -67,12 +69,12 @@ truncation `τ^{≥n}τ^{<n+1}E`, which is
 `DerivedCategory.truncGELTIsoHomologyFunctorCompSingleFunctor`. -/
 @[sga "4 XVIII 2.14.2" "more general"]
 public def truncGEIsoSingleHomologyOfIsLE (E : DerivedCategory C) (n : ℤ)
-    [TStructure.t.IsLE E n] :
-    (TStructure.t.truncGE n).obj E ≅
-      (singleFunctor C n).obj ((homologyFunctor C n).obj E) :=
-  haveI : IsIso ((TStructure.t.truncLTι (n + 1)).app E) :=
-    (TStructure.t.isLE_iff_isIso_truncLTι_app n (n + 1) rfl E).1 inferInstance
-  ((TStructure.t.truncGE n).mapIso (asIso ((TStructure.t.truncLTι (n + 1)).app E))).symm ≪≫
+    [_root_.DerivedCategory.TStructure.t.IsLE E n] :
+    (_root_.DerivedCategory.TStructure.t.truncGE n).obj E ≅
+      (_root_.DerivedCategory.singleFunctor C n).obj ((_root_.DerivedCategory.homologyFunctor C n).obj E) :=
+  haveI : IsIso ((_root_.DerivedCategory.TStructure.t.truncLTι (n + 1)).app E) :=
+    (_root_.DerivedCategory.TStructure.t.isLE_iff_isIso_truncLTι_app n (n + 1) rfl E).1 inferInstance
+  ((_root_.DerivedCategory.TStructure.t.truncGE n).mapIso (asIso ((_root_.DerivedCategory.TStructure.t.truncLTι (n + 1)).app E))).symm ≪≫
     (truncGELTIsoHomologyFunctorCompSingleFunctor n).app E
 
 /-- **The identification `τ^{≥0}(E⟦n⟧) ≅ Hⁿ(E)[0]`**, for `E` in `D^{≤n}`.
@@ -82,14 +84,14 @@ surjection `𝒪^{⊕t} ⟶ Hⁿ(E)` of modules becomes, through the full faithf
 functor in degree zero, a morphism `𝒪^{⊕t} ⟶ τ^{≥0}(E⟦n⟧)` of the derived category, which is what
 the affine-chart lifting step lifts to a morphism `𝒪^{⊕t} ⟶ E⟦n⟧`. -/
 public def truncGEZeroShiftIsoSingleHomology (E : DerivedCategory C) (n : ℤ)
-    [TStructure.t.IsLE E n] :
-    (TStructure.t.truncGE 0).obj (E⟦n⟧) ≅
-      (singleFunctor C 0).obj ((homologyFunctor C n).obj E) :=
-  haveI : TStructure.t.IsLE (E⟦n⟧) 0 := TStructure.t.isLE_shift E n n 0 (by omega)
+    [_root_.DerivedCategory.TStructure.t.IsLE E n] :
+    (_root_.DerivedCategory.TStructure.t.truncGE 0).obj (E⟦n⟧) ≅
+      (_root_.DerivedCategory.singleFunctor C 0).obj ((_root_.DerivedCategory.homologyFunctor C n).obj E) :=
+  haveI : _root_.DerivedCategory.TStructure.t.IsLE (E⟦n⟧) 0 := _root_.DerivedCategory.TStructure.t.isLE_shift E n n 0 (by omega)
   truncGEIsoSingleHomologyOfIsLE (E⟦n⟧) 0 ≪≫
-    (singleFunctor C 0).mapIso
-      (((homologyFunctor C 0).shiftIso n 0 n (by omega)).app E :
-        (homologyFunctor C 0).obj (E⟦n⟧) ≅ (homologyFunctor C n).obj E)
+    (_root_.DerivedCategory.singleFunctor C 0).mapIso
+      (((_root_.DerivedCategory.homologyFunctor C 0).shiftIso n 0 n (by omega)).app E :
+        (_root_.DerivedCategory.homologyFunctor C 0).obj (E⟦n⟧) ≅ (_root_.DerivedCategory.homologyFunctor C n).obj E)
 
 /-- **A morphism that is epic on `Hⁿ` after composing with `E ⟶ τ^{≥n}E` is epic on `Hⁿ`.**
 The canonical map `E ⟶ τ^{≥n}E` is invertible on cohomology in degree `n`
@@ -99,13 +101,13 @@ In the induction of Stacks 08HE (2) ⇒ (1) this converts the lift of a surjecti
 `𝒪^{⊕t} ⟶ τ^{≥n}E` into the statement that the lifted morphism `𝒪^{⊕t} ⟶ E` is surjective on
 `Hⁿ`, which is what makes the cone of that morphism vanish in degrees `≥ n`. -/
 public theorem epi_homologyMap_of_comp_truncGEπ (n : ℤ) {K E : DerivedCategory C}
-    (f : K ⟶ E) (g : K ⟶ (TStructure.t.truncGE n).obj E)
-    (hfg : f ≫ (TStructure.t.truncGEπ n).app E = g)
-    (hg : Epi ((homologyFunctor C n).map g)) :
-    Epi ((homologyFunctor C n).map f) := by
-  have := isIso_homologyMap_truncGEπ_app (C := C) n n le_rfl E
-  have : Epi ((homologyFunctor C n).map f ≫
-      (homologyFunctor C n).map ((TStructure.t.truncGEπ n).app E)) := by
+    (f : K ⟶ E) (g : K ⟶ (_root_.DerivedCategory.TStructure.t.truncGE n).obj E)
+    (hfg : f ≫ (_root_.DerivedCategory.TStructure.t.truncGEπ n).app E = g)
+    (hg : Epi ((_root_.DerivedCategory.homologyFunctor C n).map g)) :
+    Epi ((_root_.DerivedCategory.homologyFunctor C n).map f) := by
+  have := Root.DerivedCategory.isIso_homologyMap_truncGEπ_app (C := C) n n le_rfl E
+  have : Epi ((_root_.DerivedCategory.homologyFunctor C n).map f ≫
+      (_root_.DerivedCategory.homologyFunctor C n).map ((_root_.DerivedCategory.TStructure.t.truncGEπ n).app E)) := by
     rw [← Functor.map_comp, hfg]
     exact hg
   exact (epi_comp_iff_of_isIso _ _).1 this
@@ -122,12 +124,12 @@ private theorem epi_of_comp_iso_eq_iso_comp {D : Type*} [Category D] {X Y Z W : 
 `Hᵇ'(f)` is an epimorphism and `a + b = b'`, then `Hᵇ(f⟦a⟧)` is one. -/
 public theorem epi_homologyMap_shift (a b b' : ℤ) (hb : a + b = b')
     {X Y : DerivedCategory C} (f : X ⟶ Y)
-    (hf : Epi ((homologyFunctor C b').map f)) :
-    Epi ((homologyFunctor C b).map (f⟦a⟧')) := by
-  have : Epi (((homologyFunctor C 0).shift b').map f) := hf
-  exact epi_of_comp_iso_eq_iso_comp (((homologyFunctor C 0).shiftIso a b b' hb).app Y)
-    (((homologyFunctor C 0).shiftIso a b b' hb).app X)
-    ((homologyFunctor C 0).shiftIso_hom_naturality a b b' hb f)
+    (hf : Epi ((_root_.DerivedCategory.homologyFunctor C b').map f)) :
+    Epi ((_root_.DerivedCategory.homologyFunctor C b).map (f⟦a⟧')) := by
+  have : Epi (((_root_.DerivedCategory.homologyFunctor C 0).shift b').map f) := hf
+  exact epi_of_comp_iso_eq_iso_comp (((_root_.DerivedCategory.homologyFunctor C 0).shiftIso a b b' hb).app Y)
+    (((_root_.DerivedCategory.homologyFunctor C 0).shiftIso a b b' hb).app X)
+    ((_root_.DerivedCategory.homologyFunctor C 0).shiftIso_hom_naturality a b b' hb f)
 
 /-- **A morphism onto `Hⁿ(E)` read as a morphism into `τ^{≥0}(E⟦n⟧)`.**  For `E` in `D^{≤n}` and a
 morphism `φ : P ⟶ Hⁿ(E)` of the abelian category, this is `φ` placed in degree zero and composed
@@ -135,22 +137,22 @@ with the inverse of `DerivedCategory.truncGEZeroShiftIsoSingleHomology`.
 
 This is the shape in which the local surjection `𝒪^{⊕t} ⟶ Hⁿ(E)` of Stacks 08HE (2) ⇒ (1) is
 handed to the affine-chart lifting step. -/
-public def singleMapTruncGEZeroShift (E : DerivedCategory C) (n : ℤ) [TStructure.t.IsLE E n]
-    {P : C} (φ : P ⟶ (homologyFunctor C n).obj E) :
-    (singleFunctor C 0).obj P ⟶ (TStructure.t.truncGE 0).obj (E⟦n⟧) :=
-  (singleFunctor C 0).map φ ≫ (truncGEZeroShiftIsoSingleHomology E n).inv
+public def singleMapTruncGEZeroShift (E : DerivedCategory C) (n : ℤ) [_root_.DerivedCategory.TStructure.t.IsLE E n]
+    {P : C} (φ : P ⟶ (_root_.DerivedCategory.homologyFunctor C n).obj E) :
+    (_root_.DerivedCategory.singleFunctor C 0).obj P ⟶ (_root_.DerivedCategory.TStructure.t.truncGE 0).obj (E⟦n⟧) :=
+  (_root_.DerivedCategory.singleFunctor C 0).map φ ≫ (truncGEZeroShiftIsoSingleHomology E n).inv
 
 /-- **The morphism into `τ^{≥0}(E⟦n⟧)` built from an epimorphism onto `Hⁿ(E)` is epic on `H⁰`.**
 The single functor in degree zero has `H⁰ ∘ single 0 ≅ 𝟭`
 (`DerivedCategory.singleFunctorCompHomologyFunctorIso`), so `H⁰` of `(single 0).map φ` is `φ` up
 to isomorphism, and the remaining factor is invertible. -/
 public theorem epi_homologyMap_singleMapTruncGEZeroShift (E : DerivedCategory C) (n : ℤ)
-    [TStructure.t.IsLE E n] {P : C} (φ : P ⟶ (homologyFunctor C n).obj E) [Epi φ] :
-    Epi ((homologyFunctor C 0).map (singleMapTruncGEZeroShift E n φ)) := by
-  have : Epi ((homologyFunctor C 0).map ((singleFunctor C 0).map φ)) :=
-    epi_of_comp_iso_eq_iso_comp ((singleFunctorCompHomologyFunctorIso C 0).app _)
-      ((singleFunctorCompHomologyFunctorIso C 0).app _)
-      ((singleFunctorCompHomologyFunctorIso C 0).hom.naturality φ)
+    [_root_.DerivedCategory.TStructure.t.IsLE E n] {P : C} (φ : P ⟶ (_root_.DerivedCategory.homologyFunctor C n).obj E) [Epi φ] :
+    Epi ((_root_.DerivedCategory.homologyFunctor C 0).map (singleMapTruncGEZeroShift E n φ)) := by
+  have : Epi ((_root_.DerivedCategory.homologyFunctor C 0).map ((_root_.DerivedCategory.singleFunctor C 0).map φ)) :=
+    epi_of_comp_iso_eq_iso_comp ((_root_.DerivedCategory.singleFunctorCompHomologyFunctorIso C 0).app _)
+      ((_root_.DerivedCategory.singleFunctorCompHomologyFunctorIso C 0).app _)
+      ((_root_.DerivedCategory.singleFunctorCompHomologyFunctorIso C 0).hom.naturality φ)
   rw [singleMapTruncGEZeroShift, Functor.map_comp]
   exact epi_comp _ _
 
@@ -170,11 +172,11 @@ triangle the recursion
 `AlgebraicGeometry.RingedSite.isPseudoCoherentFrom_of_descentStep` consumes. -/
 public theorem epi_homologyMap_shiftBack_of_lift (E : DerivedCategory C) (n : ℤ)
     {K : DerivedCategory C} (f : K ⟶ E⟦n⟧)
-    (g : K ⟶ (TStructure.t.truncGE 0).obj (E⟦n⟧))
-    (hf : f ≫ (TStructure.t.truncGEπ 0).app (E⟦n⟧) = g)
-    (hg : Epi ((homologyFunctor C 0).map g)) :
-    Epi ((homologyFunctor C n).map (f⟦(-n : ℤ)⟧' ≫ (shiftShiftNeg E n).hom)) := by
-  have : Epi ((homologyFunctor C n).map (f⟦(-n : ℤ)⟧')) :=
+    (g : K ⟶ (_root_.DerivedCategory.TStructure.t.truncGE 0).obj (E⟦n⟧))
+    (hf : f ≫ (_root_.DerivedCategory.TStructure.t.truncGEπ 0).app (E⟦n⟧) = g)
+    (hg : Epi ((_root_.DerivedCategory.homologyFunctor C 0).map g)) :
+    Epi ((_root_.DerivedCategory.homologyFunctor C n).map (f⟦(-n : ℤ)⟧' ≫ (shiftShiftNeg E n).hom)) := by
+  have : Epi ((_root_.DerivedCategory.homologyFunctor C n).map (f⟦(-n : ℤ)⟧')) :=
     epi_homologyMap_shift (-n) n 0 (by omega) f
       (epi_homologyMap_of_comp_truncGEπ 0 f g hf hg)
   rw [Functor.map_comp]
@@ -183,3 +185,4 @@ public theorem epi_homologyMap_shiftBack_of_lift (E : DerivedCategory C) (n : �
 end DerivedCategory
 
 end
+end Stacks

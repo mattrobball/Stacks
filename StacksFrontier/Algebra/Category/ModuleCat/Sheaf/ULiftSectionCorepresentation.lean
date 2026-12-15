@@ -107,7 +107,7 @@ def restrictionFamily (V : C) (N : PresheafOfModules.{v} R₀) (s : N.obj (op V)
 determined by a section `s` of the target over `V`: the basis element indexed by `h : X ⟶ V` is
 sent to the restriction of `s` along `h`. -/
 def uliftBaseDesc (V : C) (N : PresheafOfModules.{max t r} R₀) (s : N.obj (op V)) :
-    (extensionByZeroUnitPresheafBase R₀ V).uliftSections.{t} ⟶ N where
+    (Stacks.PresheafOfModules.uliftSections.{t} (extensionByZeroUnitPresheafBase R₀ V)) ⟶ N where
   app X := ModuleCat.ofHom
     { toFun := fun x => Finsupp.linearCombination (R₀.obj X)
         (restrictionFamily R₀ V N s X) x.down
@@ -147,14 +147,14 @@ abbrev baseGen (V : C) : (extensionByZeroUnitPresheafBase R₀ V).obj (op V) :=
 
 /-- The universe lift of the tautological section. -/
 abbrev uliftBaseGen (V : C) :
-    ((extensionByZeroUnitPresheafBase R₀ V).uliftSections.{t}).obj (op V) :=
+    ((Stacks.PresheafOfModules.uliftSections.{t} (extensionByZeroUnitPresheafBase R₀ V))).obj (op V) :=
   ULift.up (baseGen R₀ V)
 
 /-- **Morphisms out of the universe lift of the free presheaf of modules on the arrows into `V`,
 into a presheaf of modules with sections in any universe containing those of the rings, are the
 sections over `V`.** -/
 theorem bijective_uliftBase_eval (V : C) (N : PresheafOfModules.{max t r} R₀) :
-    Function.Bijective (fun ψ : (extensionByZeroUnitPresheafBase R₀ V).uliftSections.{t} ⟶ N =>
+    Function.Bijective (fun ψ : (Stacks.PresheafOfModules.uliftSections.{t} (extensionByZeroUnitPresheafBase R₀ V)) ⟶ N =>
       (ψ.app (op V)).hom (uliftBaseGen.{r, t} R₀ V)) := by
   refine Function.bijective_iff_has_inverse.2
     ⟨uliftBaseDesc.{r, t} R₀ V N, fun ψ => ?_, fun s => ?_⟩
@@ -170,8 +170,8 @@ theorem bijective_uliftBase_eval (V : C) (N : PresheafOfModules.{max t r} R₀) 
     | single a c =>
       rw [uliftBaseDesc_app_up_single]
       have h₁ : (ULift.up (Finsupp.single a c) :
-          ((extensionByZeroUnitPresheafBase R₀ V).uliftSections.{t}).obj X) =
-          c • ((extensionByZeroUnitPresheafBase R₀ V).uliftSections.{t}).restrictₛₗ a.op
+          ((Stacks.PresheafOfModules.uliftSections.{t} (extensionByZeroUnitPresheafBase R₀ V))).obj X) =
+          c • ((Stacks.PresheafOfModules.uliftSections.{t} (extensionByZeroUnitPresheafBase R₀ V))).restrictₛₗ a.op
             (uliftBaseGen.{r, t} R₀ V) := by
         refine congrArg ULift.up ?_
         change Finsupp.single a c =
@@ -211,7 +211,7 @@ sections over `V` at the raised universe.** The universe lift commutes with shea
 morphisms out of the universe lift of the free presheaf are the sections over `V`. -/
 theorem isCorepresentingSection_uliftForPresentation_freeSheafOfArrows (V : C) :
     IsCorepresentingSection
-      (T := _root_.SheafOfModules.uliftForPresentation.{u₁, r, r, r, t} (freeSheafOfArrows J R V))
+      (T := uliftForPresentation.{u₁, r, r, r, t} (freeSheafOfArrows J R V))
       V (ULift.up (freeSheafOfArrowsGen J R V)) := by
   intro N
   let P := extensionByZeroUnitPresheafBase R.obj V
@@ -224,7 +224,7 @@ theorem isCorepresentingSection_uliftForPresentation_freeSheafOfArrows (V : C) :
       rw [Adjunction.homEquiv_counit]
       simp [e, PresheafOfModules.sheafificationUliftObjIso, adj]
     rw [he, Equiv.apply_symm_apply]
-  have h : (fun ψ : _root_.SheafOfModules.uliftForPresentation.{u₁, r, r, r, t}
+  have h : (fun ψ : uliftForPresentation.{u₁, r, r, r, t}
         (freeSheafOfArrows J R V) ⟶ N =>
           (ψ.val.app (op V)).hom (ULift.up (freeSheafOfArrowsGen J R V))) =
       (fun φ => (φ.app (op V)).hom (uliftBaseGen.{r, t} R.obj V)) ∘ (adj.homEquiv _ _) ∘
@@ -244,17 +244,17 @@ theorem isCorepresentingSection_freeSheafOfArrows (V : C) :
   intro N
   have h : (fun ψ : freeSheafOfArrows J R V ⟶ N =>
         (ψ.val.app (op V)).hom (freeSheafOfArrowsGen J R V)) =
-      ULift.down ∘ (fun ψ' : _root_.SheafOfModules.uliftForPresentation.{u₁, r, r, r, t}
+      ULift.down ∘ (fun ψ' : uliftForPresentation.{u₁, r, r, r, t}
           (freeSheafOfArrows J R V) ⟶
-            _root_.SheafOfModules.uliftForPresentation.{u₁, r, r, r, t} N =>
+            uliftForPresentation.{u₁, r, r, r, t} N =>
           (ψ'.val.app (op V)).hom (ULift.up (freeSheafOfArrowsGen J R V))) ∘
-        (fun ψ => (_root_.SheafOfModules.uliftForPresentationFunctor.{u₁, r, r, r, t}).map ψ) :=
+        (fun ψ => (uliftForPresentationFunctor.{u₁, r, r, r, t}).map ψ) :=
     rfl
   rw [h]
   exact Equiv.ulift.bijective.comp
     ((isCorepresentingSection_uliftForPresentation_freeSheafOfArrows.{r, t} J R V _).comp
-      ⟨(_root_.SheafOfModules.uliftForPresentationFunctor.{u₁, r, r, r, t}).map_injective,
-        (_root_.SheafOfModules.uliftForPresentationFunctor.{u₁, r, r, r, t}).map_surjective⟩)
+      ⟨(uliftForPresentationFunctor.{u₁, r, r, r, t}).map_injective,
+        (uliftForPresentationFunctor.{u₁, r, r, r, t}).map_surjective⟩)
 
 /-- **The universe lift of a module corepresenting the sections over `V` through `t`
 corepresents them at the raised universe through `ULift.up t`.** Such a module is isomorphic to
@@ -263,17 +263,17 @@ section to `t`, and the universe lift of the latter corepresents the sections. -
 theorem isCorepresentingSection_uliftForPresentation {T : _root_.SheafOfModules.{r} R} {V : C}
     {s : T.val.obj (op V)} (hT : IsCorepresentingSection V s) :
     IsCorepresentingSection
-      (T := _root_.SheafOfModules.uliftForPresentation.{u₁, r, r, r, t} T) V (ULift.up s) := by
+      (T := uliftForPresentation.{u₁, r, r, r, t} T) V (ULift.up s) := by
   obtain ⟨σ, hσ⟩ := (isCorepresentingSection_freeSheafOfArrows.{r, t} J R V T).2 s
   have : IsIso σ := isIso_of_isCorepresentingSection
     (isCorepresentingSection_freeSheafOfArrows.{r, t} J R V) hT σ hσ
   have := (isCorepresentingSection_uliftForPresentation_freeSheafOfArrows.{r, t} J R V).of_isIso
-    ((_root_.SheafOfModules.uliftForPresentationFunctor.{u₁, r, r, r, t}).map σ)
+    ((uliftForPresentationFunctor.{u₁, r, r, r, t}).map σ)
     (Functor.map_isIso _ σ)
-  have hs : (((_root_.SheafOfModules.uliftForPresentationFunctor.{u₁, r, r, r, t}).map σ).val.app
+  have hs : (((uliftForPresentationFunctor.{u₁, r, r, r, t}).map σ).val.app
       (op V)).hom (ULift.up (freeSheafOfArrowsGen J R V)) = ULift.up s := congrArg ULift.up hσ
   exact (congrArg (fun x => IsCorepresentingSection
-    (T := (_root_.SheafOfModules.uliftForPresentationFunctor.{u₁, r, r, r, t}).obj T) V x) hs).mp
+    (T := (uliftForPresentationFunctor.{u₁, r, r, r, t}).obj T) V x) hs).mp
       this
 
 end Sheaf

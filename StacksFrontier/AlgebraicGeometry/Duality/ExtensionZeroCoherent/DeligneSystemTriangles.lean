@@ -51,9 +51,10 @@ that object and which satisfies Stacks 0G2H.
 * [Stacks Project, Tag 0G3A](https://stacks.math.columbia.edu/tag/0G3A)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Pretriangulated Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.Pretriangulated Opposite
 
 attribute [local instance] CategoryTheory.uliftCategory
 
@@ -619,3 +620,4 @@ end Main
 end CategoryTheory
 
 end
+end Stacks

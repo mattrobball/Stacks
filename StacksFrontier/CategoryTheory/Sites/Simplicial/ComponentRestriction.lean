@@ -31,9 +31,10 @@ with `CategoryTheory.SimplicialSiteSituation.componentFunctor`.
 * [Stacks Project, Tag 09WF](https://stacks.math.columbia.edu/tag/09WF)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Pseudofunctor CategoryTheory.Limits
+open _root_.CategoryTheory CategoryTheory.Pseudofunctor CategoryTheory.Limits
 
 universe u w
 
@@ -73,3 +74,4 @@ add_to_stacks 09WF "restriction to a simplicial degree"
   CategoryTheory.SimplicialSiteSituation.restrict
 
 end
+end Stacks

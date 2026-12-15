@@ -139,7 +139,7 @@ file needs no raised limits and no relaxed transparency.
 @[expose] public section
 
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits TopologicalSpace
-open RingedSpaceModuleAdjunction Stacks.RingedSpace Stacks.ProjectionFormula
+open _root_.Stacks.RingedSpaceModuleAdjunction Stacks.RingedSpace Stacks.ProjectionFormula
 open Stacks.SheafOfModules.Tensor (sheafTensor tensorComplex)
 open Stacks.Cohomology.ClosedEmbeddingPushforward
 open scoped CategoryTheory.Prod

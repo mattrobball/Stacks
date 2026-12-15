@@ -52,9 +52,11 @@ polynomial ring, fibre, residue field, regular ring, Cohen-Macaulay ring, equidi
 Krull dimension
 -/
 
+namespace Stacks
 @[expose] public section
 
 namespace Ideal
+open scoped _root_.Ideal
 
 variable {R : Type*} [CommRing R] (p : Ideal R) [p.IsPrime]
 
@@ -80,7 +82,7 @@ theorem isDomain_fiber_mvPolynomial (ι : Type*) : IsDomain (p.Fiber (MvPolynomi
 irreducible component. -/
 theorem equidimensional_primeSpectrum_fiber_mvPolynomial (ι : Type*) :
     TopologicalSpace.Equidimensional (PrimeSpectrum (p.Fiber (MvPolynomial ι R))) :=
-  have := p.isDomain_fiber_mvPolynomial ι
+  have := (Stacks.Ideal.isDomain_fiber_mvPolynomial p ι)
   .of_preirreducibleSpace _
 
 /-- **The fibres of a polynomial ring in `#ι` variables have dimension `#ι`.** The fibre
@@ -105,7 +107,7 @@ global dimension, and that is regularity ([StacksProject 00OC]). -/
 theorem isRegularLocalRing_localization_fiber_mvPolynomial (ι : Type*) [Finite ι]
     (Q : Ideal (p.Fiber (MvPolynomial ι R))) [Q.IsPrime] :
     IsRegularLocalRing (Localization.AtPrime Q) :=
-  have := p.isRegularRing_fiber_mvPolynomial ι
+  have := (Stacks.Ideal.isRegularRing_fiber_mvPolynomial p ι)
   IsRegularRing.isRegularLocalRing_localization Q
 
 /-- **The local rings of the fibres of a polynomial ring are Cohen-Macaulay.** Every local ring
@@ -115,7 +117,7 @@ itself, the fibre being regular and a regular local ring being Cohen-Macaulay
 theorem isMaximalCohenMacaulay_localization_fiber_mvPolynomial (ι : Type*) [Finite ι]
     (Q : Ideal (p.Fiber (MvPolynomial ι R))) [Q.IsPrime] :
     Module.IsMaximalCohenMacaulay (Localization.AtPrime Q) (Localization.AtPrime Q) :=
-  have := p.isRegularLocalRing_localization_fiber_mvPolynomial ι Q
+  have := (Stacks.Ideal.isRegularLocalRing_localization_fiber_mvPolynomial p ι Q)
   (IsRegularLocalRing.isRegular_and_isRegularLocalRing_quotient_and_isMaximalCohenMacaulay
     (Localization.AtPrime Q)).2
 
@@ -127,7 +129,7 @@ theorem ringKrullDim_localization_fiber_mvPolynomial_le {n : ℕ}
     ringKrullDim (Localization.AtPrime Q) ≤ (n : WithBot ℕ∞) := by
   rw [IsLocalization.AtPrime.ringKrullDim_eq_height Q (Localization.AtPrime Q)]
   refine le_trans Ideal.height_le_ringKrullDim_of_isPrime ?_
-  simpa using (p.ringKrullDim_fiber_mvPolynomial (Fin n)).le
+  simpa using ((Stacks.Ideal.ringKrullDim_fiber_mvPolynomial p (Fin n))).le
 
 /-- **The fibre hypothesis of Lemma 00RB for a polynomial ring.** For `S = R[x_1, …, x_n]` every
 fibre of `R → S` is Cohen-Macaulay and equidimensional of dimension `n`: it is the polynomial ring
@@ -144,10 +146,11 @@ theorem isMaximalCohenMacaulay_and_equidimensional_and_ringKrullDim_fiber_mvPoly
         Module.IsMaximalCohenMacaulay (Localization.AtPrime Q) (Localization.AtPrime Q)) ∧
       TopologicalSpace.Equidimensional (PrimeSpectrum (p.Fiber (MvPolynomial (Fin n) R))) ∧
       ringKrullDim (p.Fiber (MvPolynomial (Fin n) R)) = (n : WithBot ℕ∞) :=
-  ⟨fun Q _ => p.isMaximalCohenMacaulay_localization_fiber_mvPolynomial (Fin n) Q,
-    p.equidimensional_primeSpectrum_fiber_mvPolynomial (Fin n), by
-      simpa using p.ringKrullDim_fiber_mvPolynomial (Fin n)⟩
+  ⟨fun Q _ => (Stacks.Ideal.isMaximalCohenMacaulay_localization_fiber_mvPolynomial p (Fin n) Q),
+    (Stacks.Ideal.equidimensional_primeSpectrum_fiber_mvPolynomial p (Fin n)), by
+      simpa using (Stacks.Ideal.ringKrullDim_fiber_mvPolynomial p (Fin n))⟩
 
 end Ideal
 
 end
+end Stacks

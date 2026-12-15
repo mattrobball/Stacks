@@ -37,9 +37,10 @@ as the source's proof of [Stacks Project, Tag 0E3W] indicates: `Inf(Def_{X → Y
 * [Stacks Project, Tag 0E3W](https://stacks.math.columbia.edu/tag/0E3W)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
@@ -167,3 +168,4 @@ theorem isFiniteDimensionalDeformationCategory_schemeMorphism_of_endpoints [IsPr
 end Deformation.Examples
 
 end
+end Stacks

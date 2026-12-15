@@ -19,13 +19,15 @@ it is quasi-coherent: Stacks 0CKG (2).
 
 @[expose] public noncomputable section
 
-open CategoryTheory Opposite
+namespace Stacks
+open _root_.CategoryTheory Opposite
 
 namespace AlgebraicGeometry.Stack.EtaleSmoothLift
+open scoped _root_.AlgebraicGeometry
 
 universe u w
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
   {𝒳 𝒳' : AlgebraicStacks.{u, w} B S hS} {ι : 𝒳 ⟶ 𝒳'} {hι : IsThickening ι}
   {W : AlgebraicSpaces B S hS}
   {x : (algebraicSpaceStackFunctor B S hS).obj W ⟶ 𝒳}
@@ -115,7 +117,7 @@ theorem readEdgeX_add (θ₁ θ₂ : LiftsActingGroup hι₁ η) :
           (Space.subspaceInclusion B S hS ξ.selfIntersection.pt (liftsW₀ hι₁ ξ) ≫
             ξ.selfIntersection.fst))) (liftsZMap_comp_diagonalRestriction_liftsW₀ hι₁ ξ (m))))
                 (conormalRestrictionAlongFinal hι₁ (m))).symm (postcompParam hι₁ m θ₂) :=
-  (congrArg _ (postcompParam_add hι₁ m θ₁ θ₂)).trans (Iso.homCongr_symm_add _ _ _ _)
+  (congrArg _ (postcompParam_add hι₁ m θ₁ θ₂)).trans (CategoryTheory.Iso.homCongr_symm_add _ _ _ _)
 
 /-- The reading of the datum of Stacks 0CK6 over the edge is linear over the functions on the
 closed image `i(V)`. -/
@@ -419,15 +421,15 @@ attribute [local irreducible] Space.modulePullback Space.smallEtaleRingedToposHo
 
 variable (hι₁ : AlgebraicStacks.IsFirstOrderThickening B S hS ι)
   (ξ : EtaleSmoothLift B S hS ι hι W x hx)
-  (hne : (proj : EtaleSmoothLift B S hS ι hι W x hx ⥤ _).LocallyNonempty
-    (Space.SpacesEtale.topology B S hS W))
-  (hlc : (proj : EtaleSmoothLift B S hS ι hι W x hx ⥤ _).LocallyConnected
-    (Space.SpacesEtale.topology B S hS W))
+  (hne : (CategoryTheory.Functor.LocallyNonempty (proj : EtaleSmoothLift B S hS ι hι W x hx ⥤ _)
+    (Space.SpacesEtale.topology B S hS W)))
+  (hlc : (CategoryTheory.Functor.LocallyConnected (proj : EtaleSmoothLift B S hS ι hι W x hx ⥤ _)
+    (Space.SpacesEtale.topology B S hS W)))
   (𝒢 : Sheaf (Space.SpacesEtale.topology B S hS W) CommGrpCat.{u + 1})
   (θ : ∀ (U : Space.SpacesEtale B S hS W)
     (ξ : (proj : EtaleSmoothLift B S hS ι hι W x hx ⥤ _).Fiber U),
     (Over.forget U).op ⋙ 𝒢.obj ⋙ forget CommGrpCat.{u + 1} ≅
-      (proj : EtaleSmoothLift B S hS ι hι W x hx ⥤ _).morPresheaf ξ ξ ⋙
+      (CategoryTheory.Functor.morPresheaf (proj : EtaleSmoothLift B S hS ι hι W x hx ⥤ _) ξ ξ) ⋙
         uliftFunctor.{u + 1, u + 1})
   (h₁ : ∀ (U : Space.SpacesEtale B S hS W)
     (ξ : (proj : EtaleSmoothLift B S hS ι hι W x hx ⥤ _).Fiber U) (g : Over U)
@@ -440,17 +442,17 @@ variable (hι₁ : AlgebraicStacks.IsFirstOrderThickening B S hS ι)
       haveI : ∀ U, IsGroupoid ((proj : EtaleSmoothLift B S hS ι hι W x hx ⥤ _).Fiber U) :=
         isFiberedInGroupoids_proj.fiber_isGroupoid
       ((θ U ζ).hom.app (op g) a).down =
-        Functor.pullbackFiberHom (CategoryTheory.inv φ) g.hom ≫
-          ((θ U ξ).hom.app (op g) a).down ≫ Functor.pullbackFiberHom φ g.hom)
+        CategoryTheory.Functor.pullbackFiberHom (CategoryTheory.inv φ) g.hom ≫
+          ((θ U ξ).hom.app (op g) a).down ≫ CategoryTheory.Functor.pullbackFiberHom φ g.hom)
   (h₃ : ∀ (U : Space.SpacesEtale B S hS W)
     (ξ : (proj : EtaleSmoothLift B S hS ι hι W x hx ⥤ _).Fiber U) (g : Over U)
     (a : 𝒢.obj.obj (op g.left)),
       ((θ U ξ).hom.app (op g) a).down =
-        (Functor.pullbackFiberIdIso (Functor.pullbackFiber
+        (CategoryTheory.Functor.pullbackFiberIdIso (CategoryTheory.Functor.pullbackFiber
           (proj : EtaleSmoothLift B S hS ι hι W x hx ⥤ _) ξ g.hom)).inv ≫
-          ((θ g.left (Functor.pullbackFiber (proj : EtaleSmoothLift B S hS ι hι W x hx ⥤ _) ξ
+          ((θ g.left (CategoryTheory.Functor.pullbackFiber (proj : EtaleSmoothLift B S hS ι hι W x hx ⥤ _) ξ
             g.hom)).hom.app (op (Over.mk (𝟙 g.left))) a).down ≫
-          (Functor.pullbackFiberIdIso (Functor.pullbackFiber
+          (CategoryTheory.Functor.pullbackFiberIdIso (CategoryTheory.Functor.pullbackFiber
             (proj : EtaleSmoothLift B S hS ι hι W x hx ⥤ _) ξ g.hom)).hom)
   {U : Space.SpacesEtale B S hS W}
     (ζ : (proj : EtaleSmoothLift B S hS ι hι W x hx ⥤ _).Fiber U) (m : Hom ζ.val ξ)
@@ -492,7 +494,7 @@ theorem exists_readEquiv (d : (⟨(liftsZ hι₁ ζ.val).val.toFunctor, (liftsZ 
             ξ.selfIntersection.fst))) (liftsZMap_comp_diagonalRestriction_liftsW₀ hι₁ ξ (m))))
                 (conormalRestrictionAlongFinal hι₁ (m))).symm
                 (postcompParam hι₁ (m) (paramOf hι₁
-                (Functor.bandFrame θ U ζ (Additive.toMul a))))) :=
+                (CategoryTheory.Functor.bandFrame θ U ζ (Additive.toMul a))))) :=
   ⟨AddEquiv.ofBijective (AddMonoidHom.mk'
       (fun a => Space.QuasiCoherentDescent.restrictForm B S hS (zs) (liftsZMap hι₁ (m)) (φ) (hφ)
       ((Iso.homCongr (X := (Space.modulePullback B S hS (liftsZMap hι₁ (m))).obj
@@ -510,7 +512,7 @@ theorem exists_readEquiv (d : (⟨(liftsZ hι₁ ζ.val).val.toFunctor, (liftsZ 
           (Space.subspaceInclusion B S hS ξ.selfIntersection.pt (liftsW₀ hι₁ ξ) ≫
             ξ.selfIntersection.fst))) (liftsZMap_comp_diagonalRestriction_liftsW₀ hι₁ ξ (m))))
                 (conormalRestrictionAlongFinal hι₁ (m))).symm
-                (postcompParam hι₁ (m) (paramOf hι₁ (Functor.bandFrame θ U ζ (Additive.toMul a))))))
+                (postcompParam hι₁ (m) (paramOf hι₁ (CategoryTheory.Functor.bandFrame θ U ζ (Additive.toMul a))))))
     (fun a b => (congrArg (fun α => Space.QuasiCoherentDescent.restrictForm B S hS (zs)
         (liftsZMap hι₁ (m)) (φ) (hφ)
       ((Iso.homCongr (X := (Space.modulePullback B S hS (liftsZMap hι₁ (m))).obj
@@ -529,10 +531,10 @@ theorem exists_readEquiv (d : (⟨(liftsZ hι₁ ζ.val).val.toFunctor, (liftsZ 
             ξ.selfIntersection.fst))) (liftsZMap_comp_diagonalRestriction_liftsW₀ hι₁ ξ (m))))
                 (conormalRestrictionAlongFinal hι₁ (m))).symm
                 (postcompParam hι₁ (m) (paramOf hι₁ (α)))))
-      (Functor.bandFrame_mul θ h₁ U ζ (Additive.toMul a) (Additive.toMul b))).trans
+      (CategoryTheory.Functor.bandFrame_mul θ h₁ U ζ (Additive.toMul a) (Additive.toMul b))).trans
         (readG_comp hι₁ ξ ζ m zs φ hφ _ _)))
     ((readG_bijective hι₁ ξ ζ m zs φ hφ d hcd hdc).comp
-      ((Functor.bandFrame θ U ζ).bijective.comp Additive.toMul.bijective)), fun _ => rfl⟩
+      ((CategoryTheory.Functor.bandFrame θ U ζ).bijective.comp Additive.toMul.bijective)), fun _ => rfl⟩
 
 /-- **The reading of the band is linear**: the descended product by a function `c` on `U` is read
 as multiplication by `c` restricted along `zs` (an étale morphism). -/
@@ -555,7 +557,7 @@ theorem readG_bandSmul (hzs : Space.IsEtale B S hS zs.hom) (c : (bandRing B S hS
             ξ.selfIntersection.fst))) (liftsZMap_comp_diagonalRestriction_liftsW₀ hι₁ ξ (m))))
                 (conormalRestrictionAlongFinal hι₁ (m))).symm
                 (postcompParam hι₁ (m) (paramOf hι₁
-                (Functor.bandFrame θ U ζ (bandSmul hι₁ hne hlc 𝒢 θ h₁ h₂ h₃ U c a))))) =
+                (CategoryTheory.Functor.bandFrame θ U ζ (bandSmul hι₁ hne hlc 𝒢 θ h₁ h₂ h₃ U c a))))) =
       Space.QuasiCoherentDescent.restrictForm B S hS (zs) (liftsZMap hι₁ (m)) (φ) (hφ)
       ((Iso.homCongr (X := (Space.modulePullback B S hS (liftsZMap hι₁ (m))).obj
           ((Space.modulePullback B S hS
@@ -572,7 +574,7 @@ theorem readG_bandSmul (hzs : Space.IsEtale B S hS zs.hom) (c : (bandRing B S hS
           (Space.subspaceInclusion B S hS ξ.selfIntersection.pt (liftsW₀ hι₁ ξ) ≫
             ξ.selfIntersection.fst))) (liftsZMap_comp_diagonalRestriction_liftsW₀ hι₁ ξ (m))))
                 (conormalRestrictionAlongFinal hι₁ (m))).symm
-                (postcompParam hι₁ (m) (paramOf hι₁ (Functor.bandFrame θ U ζ a)))) ≫
+                (postcompParam hι₁ (m) (paramOf hι₁ (CategoryTheory.Functor.bandFrame θ U ζ a)))) ≫
                 Space.globalFunctionsSmul B S hS
         (Space.globalFunctionsMap B S hS zs (liftsScalar hι₁ ζ.val (frameScalar ζ c))) _ :=
   (congrArg (fun t => Space.QuasiCoherentDescent.restrictForm B S hS (zs) (liftsZMap hι₁ (m)) (φ)
@@ -633,8 +635,8 @@ theorem readEquiv_naturality (d : (⟨(liftsZ hι₁ ζ.val).val.toFunctor,
     (hzs : zs' ≫ liftsZRestriction hι₁ n = c ≫ zs) (a' : Additive (𝒢.obj.obj (op U')))
     (a : Additive (𝒢.obj.obj (op U)))
     (hcomm : (Functor.Fiber.fiberInclusion.map
-        (Functor.bandFrame θ U' ζ' (Additive.toMul a'))).comp n =
-      n.comp (Functor.Fiber.fiberInclusion.map (Functor.bandFrame θ U ζ (Additive.toMul a)))) :
+        (CategoryTheory.Functor.bandFrame θ U' ζ' (Additive.toMul a'))).comp n =
+      n.comp (Functor.Fiber.fiberInclusion.map (CategoryTheory.Functor.bandFrame θ U ζ (Additive.toMul a)))) :
     (exists_readEquiv hι₁ ξ 𝒢 θ h₁ ζ' m' zs' φ' hφ' d' hcd' hdc').choose a' =
       Space.QuasiCoherentDescent.restrictForm B S hS c φ φ' hc
         ((exists_readEquiv hι₁ ξ 𝒢 θ h₁ ζ m zs φ hφ d hcd hdc).choose a) :=
@@ -684,3 +686,4 @@ end Scalars
 
 
 end AlgebraicGeometry.Stack.EtaleSmoothLift
+end Stacks

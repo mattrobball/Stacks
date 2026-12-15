@@ -95,7 +95,7 @@ def extEquivModuleCohomology (M : SheafOfModules.{u} R) (n : ℕ) :
 The group of morphisms `O_X[0] ⟶ F[0]⟦n⟧` in the derived category of `O_X`-modules is
 canonically `H^n(X, F)`. -/
 def derivedHomEquivCohomology (M : SheafOfModules.{u} R) (n : ℕ) :
-    Abelian.zExt (SheafOfModules.unit R) M (n : ℤ) ≃+ Hgroup R ⊤ n M :=
+    CategoryTheory.Abelian.zExt (SheafOfModules.unit R) M (n : ℤ) ≃+ Hgroup R ⊤ n M :=
   Ext.homAddEquiv.symm.trans (extEquivCohomology R M n)
 
 /-- **Morphisms out of the structure sheaf in the derived category compute sheaf cohomology**,
@@ -103,7 +103,7 @@ in the module-valued presentation: the group of morphisms `O_X[0] ⟶ F[0]⟦n�
 category of `O_X`-modules is the underlying additive group of the `Γ(X, O_X)`-module
 `H^n(X, F)` obtained by deriving module-valued sections over the top open. -/
 def derivedHomEquivModuleCohomology (M : SheafOfModules.{u} R) (n : ℕ) :
-    Abelian.zExt (SheafOfModules.unit R) M (n : ℤ) ≃+
+    CategoryTheory.Abelian.zExt (SheafOfModules.unit R) M (n : ℤ) ≃+
       ((SheafOfModules.evaluation R (op (⊤ : Opens X))).rightDerived n).obj M :=
   Ext.homAddEquiv.symm.trans (extEquivModuleCohomology R M n)
 

@@ -301,7 +301,7 @@ def selfMapCohomologyRootsOfUnityAddEquiv (i : ℕ) :
       Sheaf.H.{u + 1} (Stacks.Kummer.rootsOfUnitySheaf.{u, 0} Y n) i :=
   (selfMapCohomologySingleIsoExt (ZMod n) g _ i).addCommGroupIsoToAddEquiv.trans
     ((extForgetSheafHAddEquiv (ZMod n) Y _ i).trans
-      (SmallEtale.extPostcompIsoAddEquiv (inverseImageConstantUnderlyingRootsOfUnityIso g hζ hn) i))
+      (AlgebraicGeometry.SmallEtale.extPostcompIsoAddEquiv (inverseImageConstantUnderlyingRootsOfUnityIso g hζ hn) i))
 
 /-- `selfMapCohomologyRootsOfUnityAddEquiv` sends a class `x` to the image of `x` in
 `Ext^i(ℤ/n_Y, U g^{-1} ℤ/n)` composed with the isomorphism `U g^{-1} ℤ/n ≅ μ_n`. -/

@@ -198,7 +198,7 @@ private lemma local_sections_bijective_of_stalk_bijective
 
 /-! ### Tensoring by a cyclic generator -/
 
-open TensorProduct in
+open _root_.TensorProduct in
 /-- If `g` generates `I` and kills no element of `M` through its annihilator, then tensoring
 with `g` is a bijection `M ≃ I ⊗ M`. -/
 private lemma tensor_mk_bijective_of_cyclic
@@ -229,7 +229,7 @@ private lemma tensor_mk_bijective_of_cyclic
     rw [hb, TensorProduct.smul_tmul, TensorProduct.tmul_smul]
   | add x y hx hy => simpa only [map_add] using congrArg₂ (· + ·) hx hy
 
-open TensorProduct in
+open _root_.TensorProduct in
 /-- The annihilator hypothesis of `tensor_mk_bijective_of_cyclic` holds on a tensor product
 with `I`, since there the annihilator of `g` acts through `I`. -/
 private lemma tensor_mk_bijective_tensor_of_cyclic
@@ -245,7 +245,7 @@ private lemma tensor_mk_bijective_tensor_of_cyclic
     rw [TensorProduct.smul_tmul', smul_comm r s g, hr, smul_zero, TensorProduct.zero_tmul]
   | add x y hx hy => rw [smul_add, hx, hy, zero_add]
 
-open TensorProduct in
+open _root_.TensorProduct in
 /-- Tensoring with a generator `g` of `I` is a bijection `M ≃ I ⊗ M` whenever `M` is itself a
 tensor product with `I`. -/
 private lemma tensor_mk_bijective_of_tensor_equiv
@@ -261,7 +261,7 @@ private lemma tensor_mk_bijective_of_tensor_equiv
   change TensorProduct.tmul R g (r • e m) = TensorProduct.tmul R g 0
   rw [← TensorProduct.smul_tmul, hr, TensorProduct.zero_tmul, TensorProduct.tmul_zero]
 
-open TensorProduct in
+open _root_.TensorProduct in
 /-- The right-handed form: tensoring on the right with a generator `g` of `I` is a bijection
 `M ≃ M ⊗ I` whenever `M` is itself a tensor product with `I`. -/
 private lemma tmul_right_bijective_of_tensor_equiv
@@ -300,7 +300,7 @@ private lemma generator_spans_stalk {I : SheafOfModules.{u} Oₓ}
 
 /-! ### Tensoring a section by a generator of the ideal -/
 
-open TensorProduct in
+open _root_.TensorProduct in
 /-- Tensoring with a section `g` of `I` over `V`, on the sections over `V`. -/
 private noncomputable def tensorGen (I M : SheafOfModules.{u} Oₓ) (V : Opens X)
     (g : I.val.obj (op V)) :
@@ -317,7 +317,7 @@ private noncomputable def tensorGen (I M : SheafOfModules.{u} Oₓ) (V : Opens X
   s.hom ∘ₗ (TensorProduct.mk (X.presheaf.obj (op V))
     (M.val.obj (op V)) (I.val.obj (op V))).flip g
 
-open TensorProduct in
+open _root_.TensorProduct in
 /-- Tensoring with a generator of `I` on `V` is bijective on the sections over `V`, provided the
 module is itself a tensor product with `I`. The map is bijective on every stalk over `V`, since
 there the generator spans the stalk of `I`, and a stalkwise bijection on the opens contained in

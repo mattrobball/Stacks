@@ -12,7 +12,9 @@ If `f : B →+* A` is flat then so is `B ⧸ J → A ⧸ JA`: the target is `(B 
 
 @[expose] public section
 
+namespace Stacks
 namespace RingHom
+open scoped _root_.RingHom
 
 /-- If `f : B →+* A` is flat, so is the induced map `B ⧸ J → A ⧸ JA`: indeed `A ⧸ JA` is
 `(B ⧸ J) ⊗[B] A`, and flatness is stable under base change. -/
@@ -24,3 +26,4 @@ theorem flat_quotientMap {B A : Type*} [CommRing B] [CommRing A] (f : B →+* A)
     (Algebra.TensorProduct.quotIdealMapEquivQuotTensor A J).toLinearEquiv
 
 end RingHom
+end Stacks

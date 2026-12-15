@@ -30,6 +30,7 @@ left exact, so
 * [Stacks Project, Tag 00X1](https://stacks.math.columbia.edu/tag/00X1)
 -/
 
+namespace Stacks
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits Opposite
@@ -37,6 +38,7 @@ open CategoryTheory CategoryTheory.Limits Opposite
 universe w t v₁ v₂ u₁ u₂
 
 namespace CategoryTheory.Functor
+open scoped _root_.CategoryTheory.Functor
 
 variable {C : Type u₁} [Category.{v₁} C] {D : Type u₂} [Category.{v₂} D]
   {J : GrothendieckTopology C} {K : GrothendieckTopology D}
@@ -96,3 +98,4 @@ theorem bijective_sectionsPrecomp_of_isMorphismOfSites_ulift (a : C ⥤ D)
 end CategoryTheory.Functor
 
 end
+end Stacks

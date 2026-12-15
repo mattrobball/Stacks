@@ -362,7 +362,7 @@ def coproductCoveringAdjunction :
 out of the coproduct of its members, which is Stacks 03FI (2). -/
 theorem coproductCoveringAdjunction_unit_app (E : Covering.{w} J U) :
     (coproductCoveringAdjunction.{w} J U).unit.app E =
-      PreZeroHypercover.homOverIdEquivHom E.toPreZeroHypercover
+      CategoryTheory.PreZeroHypercover.homOverIdEquivHom E.toPreZeroHypercover
         (PreZeroHypercover.singleton.{w} (Sigma.desc E.f))
         (coproductRefinement E.toPreZeroHypercover) := by
   refine PreZeroHypercover.Hom.ext' (funext fun i ↦ rfl) fun i ↦ ?_

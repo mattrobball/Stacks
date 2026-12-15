@@ -88,6 +88,7 @@ plain lemma rather than as instances, again to keep instance search cheap.
 * [Stacks Project, Tag 066D](https://stacks.math.columbia.edu/tag/066D)
 -/
 
+namespace Stacks
 open CategoryTheory CategoryTheory.Limits
 
 attribute [local instance] HasDerivedCategory.standard
@@ -387,7 +388,7 @@ lemma isPseudoCoherentFrom_of_localization_of_bound
         ((DerivedCategory.homologyFunctor (ModuleCat.{max v u} R) n).obj K) := by
       apply Module.Finite.of_localizationSpan_range f hf
       intro i
-      have := _root_.PseudoCoherence.finite_homology_of_isPseudoCoherentFrom _ n
+      have := PseudoCoherence.finite_homology_of_isPseudoCoherentFrom _ n
         (isPseudoCoherentFrom_mono (hlocal i) (by dsimp [n]; omega))
         (fun j hj ↦ localizationAway_homology_isZero (f i) K j (hvanish j hj))
       exact Module.Finite.equiv (localizationAwayHomologyIso (f i) K n).toLinearEquiv
@@ -409,12 +410,12 @@ lemma isPseudoCoherentFrom_of_localization_of_bound
       exact homology_isZero_of_epi_of_mono T hT j
     have hClocal (i : ι) :
         IsPseudoCoherentFrom ((localizationAwayFunctorAux.{u, v} (f i)).obj C) m :=
-      _root_.PseudoCoherence.isPseudoCoherent_of_distinguished_one m
+      PseudoCoherence.isPseudoCoherent_of_distinguished_one m
         ((localizationAwayFunctorAux.{u, v} (f i)).mapTriangle.obj T)
         ((localizationAwayFunctorAux.{u, v} (f i)).map_distinguished T hT)
         (localizationAway_isPseudoCoherentFrom_of_boundedFiniteFree (f i) E hE (m + 1))
         (hlocal i)
-    exact _root_.PseudoCoherence.isPseudoCoherent_of_distinguished_two m T hT
+    exact PseudoCoherence.isPseudoCoherent_of_distinguished_two m T hT
       (isPseudoCoherentFrom_of_boundedFiniteFree E hE (Iso.refl _) m)
       (ih C hC hClocal)
 
@@ -463,3 +464,4 @@ theorem isPseudoCoherentFrom_and_isPseudoCoherent_of_localizationAux
           ((localizationAwayFunctorAux.{u, v} (f i)).obj K)).1 (h i) n⟩
 
 end StacksDraft.PseudoCoherence
+end Stacks

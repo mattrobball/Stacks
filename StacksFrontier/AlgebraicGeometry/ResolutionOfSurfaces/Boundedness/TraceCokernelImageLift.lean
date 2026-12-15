@@ -139,19 +139,19 @@ namespace Dualizing
 
 This is `DerivedCategory.homologyFromSingle_comp` with the identification of `Hom_A(A, -)` with
 the identity folded in, as `Dualizing.homologyLinearEquiv` folds it in. -/
-theorem homologyLinearEquiv_symm_comp {A : Type u} [CommRing A]
+theorem _root_.Stacks.Dualizing.homologyLinearEquiv_symm_comp {A : Type u} [CommRing A]
     {W W' : DerivedCategory (ModuleCat.{u} A)} (j : ℤ)
     (s : (DerivedCategory.singleFunctor (ModuleCat.{u} A) j).obj (ModuleCat.of A A) ⟶ W)
     (g : W ⟶ W') :
-    (homologyLinearEquiv W' j).symm (s ≫ g) =
+    (Stacks.Dualizing.homologyLinearEquiv W' j).symm (s ≫ g) =
       ((DerivedCategory.homologyFunctor (ModuleCat.{u} A) j).map g).hom
-        ((homologyLinearEquiv W j).symm s) := by
+        ((Stacks.Dualizing.homologyLinearEquiv W j).symm s) := by
   have key : ∀ (V : DerivedCategory (ModuleCat.{u} A))
       (t : (DerivedCategory.singleFunctor (ModuleCat.{u} A) j).obj (ModuleCat.of A A) ⟶ V),
-      (homologyLinearEquiv V j).symm t =
-        (DerivedCategory.homologyFromSingle (ModuleCat.of A A) V j t).hom (1 : A) :=
+      (Stacks.Dualizing.homologyLinearEquiv V j).symm t =
+        (Stacks.DerivedCategory.homologyFromSingle (ModuleCat.of A A) V j t).hom (1 : A) :=
     fun _ _ => rfl
-  rw [key, key, DerivedCategory.homologyFromSingle_comp]
+  rw [key, key, Stacks.DerivedCategory.homologyFromSingle_comp]
   rfl
 
 end Dualizing
@@ -167,22 +167,22 @@ namespace Dualizing
 `Dualizing.localRingDimension` is the Krull dimension of a Noetherian local ring as a natural
 number, and `IsLocalRing.maximalIdeal_height_eq_ringKrullDim` is what reconciles it with
 `ringKrullDim`, which is where the hypothesis is stated. -/
-theorem dualizingModule_eq_homologyFunctor_negTwo_obj {A : Type u} [CommRing A]
+theorem _root_.Stacks.Dualizing.dualizingModule_eq_homologyFunctor_negTwo_obj {A : Type u} [CommRing A]
     [IsNoetherianRing A] [IsLocalRing A] (hdim : ringKrullDim A = 2)
     (K : DerivedCategory (ModuleCat.{u} A)) :
-    dualizingModule K = (DerivedCategory.homologyFunctor (ModuleCat.{u} A) (-2)).obj K := by
-  have hcast : ((localRingDimension A : ℕ∞) : WithBot ℕ∞) = ringKrullDim A := by
+    Stacks.Dualizing.dualizingModule K = (DerivedCategory.homologyFunctor (ModuleCat.{u} A) (-2)).obj K := by
+  have hcast : ((Stacks.Dualizing.localRingDimension A : ℕ∞) : WithBot ℕ∞) = ringKrullDim A := by
     let : (IsLocalRing.maximalIdeal A : Ideal A).FiniteHeight :=
       Ideal.finiteHeight_of_isNoetherianRing _
     have hh : (IsLocalRing.maximalIdeal A : Ideal A).height ≠ ⊤ :=
       Ideal.height_ne_top (IsLocalRing.maximalIdeal.isMaximal A).ne_top
-    rw [localRingDimension, ENat.natCast_toNat_eq_self.mpr hh]
+    rw [Stacks.Dualizing.localRingDimension, ENat.natCast_toNat_eq_self.mpr hh]
     exact IsLocalRing.maximalIdeal_height_eq_ringKrullDim
   rw [hdim, show ((2 : WithBot ℕ∞)) = (((2 : ℕ) : ℕ∞) : WithBot ℕ∞) by norm_num] at hcast
-  have h2 : localRingDimension A = 2 := Nat.cast_inj.mp (WithBot.coe_inj.mp hcast)
-  have h3 : -(localRingDimension A : ℤ) = (-2 : ℤ) := by omega
+  have h2 : Stacks.Dualizing.localRingDimension A = 2 := Nat.cast_inj.mp (WithBot.coe_inj.mp hcast)
+  have h3 : -(Stacks.Dualizing.localRingDimension A : ℤ) = (-2 : ℤ) := by omega
   change (DerivedCategory.homologyFunctor (ModuleCat.{u} A)
-      (-(localRingDimension A : ℤ))).obj K =
+      (-(Stacks.Dualizing.localRingDimension A : ℤ))).obj K =
     (DerivedCategory.homologyFunctor (ModuleCat.{u} A) (-2)).obj K
   rw [h3]
 
@@ -197,26 +197,26 @@ variable {A : Type u} [CommRing A] {X : Scheme.{u}} (f : X ⟶ Spec (.of A))
 /-- **`RΓ(X, ω_X^•) ≅ RΓ(X, ω_X)[2]`.** Derived global sections of the normalization
 `ω_X^• ≅ ω_X[2]` of [Stacks, Remark 0B4R], with the shift moved out of `RΓ(X, -)` by the
 commutation of a triangulated functor with the shift. -/
-def derivedGlobalSectionsIsoShiftSingle {K : DerivedCategory X.Modules} {ωX : X.Modules}
+def _root_.Stacks.AlgebraicGeometry.derivedGlobalSectionsIsoShiftSingle {K : DerivedCategory X.Modules} {ωX : X.Modules}
     (e : K ≅ ((DerivedCategory.singleFunctor X.Modules 0).obj ωX)⟦(2 : ℤ)⟧) :
-    (derivedGlobalSectionsOver f).obj K ≅
-      ((derivedGlobalSectionsOver f).obj
+    (Stacks.AlgebraicGeometry.derivedGlobalSectionsOver f).obj K ≅
+      ((Stacks.AlgebraicGeometry.derivedGlobalSectionsOver f).obj
         ((DerivedCategory.singleFunctor X.Modules 0).obj ωX))⟦(2 : ℤ)⟧ :=
-  (derivedGlobalSectionsOver f).mapIso e ≪≫
-    ((derivedGlobalSectionsOver f).commShiftIso (2 : ℤ)).app _
+  (Stacks.AlgebraicGeometry.derivedGlobalSectionsOver f).mapIso e ≪≫
+    ((Stacks.AlgebraicGeometry.derivedGlobalSectionsOver f).commShiftIso (2 : ℤ)).app _
 
 /-- **`H^{-2}(RΓ(X, ω_X^•)) ≅ Γ(X, ω_X)`.** The source of the trace of [Stacks, Tag 0AWG], read
 on degree `-2` cohomology, is the module of global sections of the dualizing module: this is
 `AlgebraicGeometry.derivedGlobalSectionsIsoShiftSingle` on `H^{-2}` followed by
 `AlgebraicGeometry.homologyShiftTwoSingleIso`. -/
-def homologyNegTwoDerivedGlobalSectionsIso {K : DerivedCategory X.Modules} {ωX : X.Modules}
+def _root_.Stacks.AlgebraicGeometry.homologyNegTwoDerivedGlobalSectionsIso {K : DerivedCategory X.Modules} {ωX : X.Modules}
     (e : K ≅ ((DerivedCategory.singleFunctor X.Modules 0).obj ωX)⟦(2 : ℤ)⟧) :
     (DerivedCategory.homologyFunctor (ModuleCat.{u} A) (-2)).obj
-        ((derivedGlobalSectionsOver f).obj K) ≅
-      (secsOver f).obj ωX :=
+        ((Stacks.AlgebraicGeometry.derivedGlobalSectionsOver f).obj K) ≅
+      (Stacks.AlgebraicGeometry.secsOver f).obj ωX :=
   (DerivedCategory.homologyFunctor (ModuleCat.{u} A) (-2)).mapIso
-      (derivedGlobalSectionsIsoShiftSingle f e) ≪≫
-    homologyShiftTwoSingleIso f ωX
+      (Stacks.AlgebraicGeometry.derivedGlobalSectionsIsoShiftSingle f e) ≪≫
+    Stacks.AlgebraicGeometry.homologyShiftTwoSingleIso f ωX
 
 /-- **`H^{-2}` is surjective on `Hom(RΓ(X, 𝒪_X)[2], RΓ(X, K))` for `K ≅ ω_X[2]`.** Let
 `f : X ⟶ Spec(A)` be a modification of the spectrum of a normal domain and let `K` be an object
@@ -232,31 +232,31 @@ image of the global section `1` and is therefore the global sections of a morphi
 `H^{-2}`, by `AlgebraicGeometry.homologyShiftTwoSingleIso_naturality`.
 
 The source is `AlgebraicGeometry.standardDerivedGlobalSectionsUnitShift f`, written out. -/
-theorem surjective_homologyMap_negTwo_derivedGlobalSections [IsNormalDomain A]
-    (hf : IsModification f) {K : DerivedCategory X.Modules} {ωX : X.Modules}
+theorem _root_.Stacks.AlgebraicGeometry.surjective_homologyMap_negTwo_derivedGlobalSections [Stacks.IsNormalDomain A]
+    (hf : Stacks.AlgebraicGeometry.IsModification f) {K : DerivedCategory X.Modules} {ωX : X.Modules}
     (e : K ≅ ((DerivedCategory.singleFunctor X.Modules 0).obj ωX)⟦(2 : ℤ)⟧) :
-    Function.Surjective fun w : ((derivedGlobalSectionsOver f).obj
+    Function.Surjective fun w : ((Stacks.AlgebraicGeometry.derivedGlobalSectionsOver f).obj
           ((DerivedCategory.singleFunctor X.Modules 0).obj
             (SheafOfModules.unit X.ringCatSheaf)))⟦(2 : ℤ)⟧ ⟶
-        (derivedGlobalSectionsOver f).obj K ↦
+        (Stacks.AlgebraicGeometry.derivedGlobalSectionsOver f).obj K ↦
       (DerivedCategory.homologyFunctor (ModuleCat.{u} A) (-2)).map w := by
   set H := DerivedCategory.homologyFunctor (ModuleCat.{u} A) (-2) with hH
   intro α
-  set eC := homologyShiftTwoSingleIso f (SheafOfModules.unit X.ringCatSheaf) with hEC
-  set eW := homologyShiftTwoSingleIso f ωX with hEW
-  set eK := derivedGlobalSectionsIsoShiftSingle f e with hEK
-  set ι := (modificationSecsOverUnitIso f hf).inv with hι
-  obtain ⟨φ, hφ⟩ := exists_comp_secsOver_map_eq f ωX ι
-    (secsOver_map_apply_modificationSecsOverUnitIso_inv_one f hf)
+  set eC := Stacks.AlgebraicGeometry.homologyShiftTwoSingleIso f (SheafOfModules.unit X.ringCatSheaf) with hEC
+  set eW := Stacks.AlgebraicGeometry.homologyShiftTwoSingleIso f ωX with hEW
+  set eK := Stacks.AlgebraicGeometry.derivedGlobalSectionsIsoShiftSingle f e with hEK
+  set ι := (Stacks.AlgebraicGeometry.modificationSecsOverUnitIso f hf).inv with hι
+  obtain ⟨φ, hφ⟩ := Stacks.AlgebraicGeometry.exists_comp_secsOver_map_eq f ωX ι
+    (Stacks.AlgebraicGeometry.secsOver_map_apply_modificationSecsOverUnitIso_inv_one f hf)
     (ι ≫ eC.inv ≫ α ≫ H.map eK.hom ≫ eW.hom)
-  have hφ' : (secsOver f).map φ = eC.inv ≫ α ≫ H.map eK.hom ≫ eW.hom := (cancel_epi ι).mp hφ
+  have hφ' : (Stacks.AlgebraicGeometry.secsOver f).map φ = eC.inv ≫ α ≫ H.map eK.hom ≫ eW.hom := (cancel_epi ι).mp hφ
   set t := (shiftFunctor (DerivedCategory (ModuleCat.{u} A)) (2 : ℤ)).map
-      ((derivedGlobalSectionsOver f).map ((DerivedCategory.singleFunctor X.Modules 0).map φ))
+      ((Stacks.AlgebraicGeometry.derivedGlobalSectionsOver f).map ((DerivedCategory.singleFunctor X.Modules 0).map φ))
     with ht
   have key : H.map t = α ≫ H.map eK.hom := by
     refine (cancel_mono eW.hom).mp ?_
     calc H.map t ≫ eW.hom
-        = eC.hom ≫ (secsOver f).map φ := homologyShiftTwoSingleIso_naturality f φ
+        = eC.hom ≫ (Stacks.AlgebraicGeometry.secsOver f).map φ := Stacks.AlgebraicGeometry.homologyShiftTwoSingleIso_naturality f φ
       _ = eC.hom ≫ eC.inv ≫ α ≫ H.map eK.hom ≫ eW.hom :=
           congrArg (fun r => eC.hom ≫ r) hφ'
       _ = α ≫ H.map eK.hom ≫ eW.hom := eC.hom_inv_id_assoc _
@@ -301,16 +301,16 @@ theorem isReductionToRationalSingularitiesPossible_of_exists_comp_baseTrace_eq
     [IsLocalRing A] [IsNormalDomain A] [IsNagataRing A] (hdim : ringKrullDim A = 2)
     (ωA : DerivedCategory (ModuleCat.{u} A))
     (hωA : Dualizing.IsNormalizedDualizingComplex.{u, u} ωA) (d : A) (hd : d ≠ 0)
-    (htrace : ∀ (X : Scheme.{u}) [IsNormal X] (f : X ⟶ Spec (.of A)) (hf : IsModification f),
+    (htrace : ∀ (X : Scheme.{u}) [AlgebraicGeometry.IsNormal X] (f : X ⟶ Spec (.of A)) (hf : AlgebraicGeometry.IsModification f),
       letI : IsProper f := hf.isProper
       letI : CompactSpace X := QuasiCompact.compactSpace_of_compactSpace f
       letI : QuasiSeparatedSpace X := quasiSeparatedSpace_of_quasiSeparated f
       ∀ q : (DerivedCategory.singleFunctor (ModuleCat.{u} A) (-2)).obj (ModuleCat.of A A) ⟶ ωA,
         ∃ s : (DerivedCategory.singleFunctor (ModuleCat.{u} A) (-2)).obj (ModuleCat.of A A) ⟶
-            (derivedGlobalSectionsOver f).obj
-              ((properRightAdjoint f).obj ((derivedTilde (CommRingCat.of A)).obj ωA)).obj,
+            (AlgebraicGeometry.derivedGlobalSectionsOver f).obj
+              ((properRightAdjoint f).obj ((AlgebraicGeometry.derivedTilde (CommRingCat.of A)).obj ωA)).obj,
           s ≫ baseTrace f ωA = q ≫ (d • 𝟙 ωA)) :
-    IsReductionToRationalSingularitiesPossible A := by
+    AlgebraicGeometry.IsReductionToRationalSingularitiesPossible A := by
   have : IsNoetherianRing A := ‹IsNagataRing A›.isNoetherianRing
   refine isReductionToRationalSingularitiesPossible_of_factorisation A hdim ωA hωA d hd ?_
   intro X _ f hf u hu q
@@ -322,7 +322,7 @@ theorem isReductionToRationalSingularitiesPossible_of_exists_comp_baseTrace_eq
     exists_isDualizingModule_isZero_firstCohomology f ‹IsNagataRing A› hdim hf ωA hωA
   obtain ⟨s, hs⟩ := htrace X f hf q
   obtain ⟨w, hw⟩ := DerivedCategory.exists_comp_eq_of_surjective_homologyMap u hu
-    (surjective_homologyMap_negTwo_derivedGlobalSections f hf eshift) s
+    (AlgebraicGeometry.surjective_homologyMap_negTwo_derivedGlobalSections f hf eshift) s
   refine ⟨w ≫ baseTrace f ωA, ?_⟩
   rwa [← Category.assoc, hw]
 
@@ -364,7 +364,7 @@ theorem isReductionToRationalSingularitiesPossible_of_smul_baseTraceCokernel_eq_
     [IsLocalRing A] [IsNormalDomain A] [IsNagataRing A] (hdim : ringKrullDim A = 2)
     (ωA : DerivedCategory (ModuleCat.{u} A))
     (hωA : Dualizing.IsNormalizedDualizingComplex.{u, u} ωA) (d : A) (hd : d ≠ 0)
-    (hcoker : ∀ (X : Scheme.{u}) [IsNormal X] (f : X ⟶ Spec (.of A)) (hf : IsModification f),
+    (hcoker : ∀ (X : Scheme.{u}) [AlgebraicGeometry.IsNormal X] (f : X ⟶ Spec (.of A)) (hf : AlgebraicGeometry.IsModification f),
       letI : IsProper f := hf.isProper
       letI : CompactSpace X := QuasiCompact.compactSpace_of_compactSpace f
       letI : QuasiSeparatedSpace X := quasiSeparatedSpace_of_quasiSeparated f
@@ -372,7 +372,7 @@ theorem isReductionToRationalSingularitiesPossible_of_smul_baseTraceCokernel_eq_
           LinearMap.range ((DerivedCategory.homologyFunctor (ModuleCat.{u} A) (-2)).map
             (baseTrace f ωA)).hom,
         d • z = 0) :
-    IsReductionToRationalSingularitiesPossible A := by
+    AlgebraicGeometry.IsReductionToRationalSingularitiesPossible A := by
   refine isReductionToRationalSingularitiesPossible_of_exists_comp_baseTrace_eq hdim ωA hωA d hd
     ?_
   intro X _ f hf

@@ -117,15 +117,17 @@ it, carrying hypotheses on `𝒢` that Tag 02P2's own clauses do not mention in 
 * [Stacks Project, Tag 01Y1](https://stacks.math.columbia.edu/tag/01Y1)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Topology TopologicalSpace
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.Topology _root_.TopologicalSpace
 open Stacks.SheafOfModules.TensorSheafification
 open Stacks.SheafOfModules.Invertible (tensorProduct)
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- `Stacks.SheafOfModules.Invertible.tensorProduct` at the declared type `X.Modules`. The
 unascribed term has declared type `SheafOfModules
@@ -133,7 +135,7 @@ unascribed term has declared type `SheafOfModules
 which is definitionally but not syntactically `X.Modules`, and instance search is syntactic;
 compare `AlgebraicGeometry.tensorModules` and the `tensorMod` of
 `StacksDraft.AlgebraicGeometry.F3b.Meromorphic.IdealTimesModule`. -/
-private noncomputable abbrev tensorModulesDecl (X : Scheme.{u}) (F L : X.Modules) : X.Modules :=
+private noncomputable abbrev tensorModulesDecl (X : AlgebraicGeometry.Scheme.{u}) (F L : X.Modules) : X.Modules :=
   tensorProduct X.sheaf.obj X.ringCatSheaf.property F L
 
 /-- **The two difference short exact sequences of [Stacks, Tag 0BEM], for a coherent sheaf of
@@ -155,35 +157,35 @@ dense exceptional subset together with
 that is the form stable under the finite unions its biproduct merge takes, so a statement
 returning only the strict drops cannot feed it. Nowhere density here is nowhere density **in the
 scheme**, which for a sheaf of full support is the relative nowhere density the step asks for. -/
-private theorem exists_differenceSequences_core (k : Type u) [Field k] {X : Scheme.{u}}
-    (f : X ⟶ Spec (.of k)) [IsProper f] (L : _root_.SheafOfModules.{u} X.ringCatSheaf)
+private theorem exists_differenceSequences_core (k : Type u) [Field k] {X : AlgebraicGeometry.Scheme.{u}}
+    (f : X ⟶ AlgebraicGeometry.Spec (.of k)) [AlgebraicGeometry.IsProper f] (L : _root_.SheafOfModules.{u} X.ringCatSheaf)
     (hLinv : AlgebraicGeometry.SheafOfModules.IsInvertible X.sheaf.obj
       X.ringCatSheaf.property L)
-    (G : _root_.SheafOfModules.{u} X.ringCatSheaf) (hG : SheafOfModules.IsCoherent G)
+    (G : _root_.SheafOfModules.{u} X.ringCatSheaf) (hG : Root.SheafOfModules.IsCoherent G)
     (hG0 : natDimSupp G ≠ 0)
     (hemb : HasNoEmbeddedAssociatedPoints G)
     (hsupp : SheafOfModules.supp G = Set.univ)
     (s : MeromorphicSection X.sheaf L) (hs : IsRegularMeromorphicSection X.sheaf L s) :
     ∃ S T : ShortComplex (_root_.SheafOfModules.{u} X.ringCatSheaf),
       S.ShortExact ∧ T.ShortExact ∧
-      SheafOfModules.IsCoherent S.X₁ ∧ SheafOfModules.IsCoherent S.X₂ ∧
-        SheafOfModules.IsCoherent S.X₃ ∧
-      SheafOfModules.IsCoherent T.X₁ ∧ SheafOfModules.IsCoherent T.X₂ ∧
-        SheafOfModules.IsCoherent T.X₃ ∧
+      Root.SheafOfModules.IsCoherent S.X₁ ∧ Root.SheafOfModules.IsCoherent S.X₂ ∧
+        Root.SheafOfModules.IsCoherent S.X₃ ∧
+      Root.SheafOfModules.IsCoherent T.X₁ ∧ Root.SheafOfModules.IsCoherent T.X₂ ∧
+        Root.SheafOfModules.IsCoherent T.X₃ ∧
       Nonempty (S.X₂ ≅ G) ∧
       Nonempty (T.X₂ ≅ tensorProduct X.sheaf.obj X.ringCatSheaf.property G L) ∧
       Nonempty (S.X₁ ≅ T.X₁) ∧
       IsNowhereDense (SheafOfModules.supp S.X₃) ∧
       IsNowhereDense (SheafOfModules.supp T.X₃) ∧
       natDimSupp S.X₃ < natDimSupp G ∧ natDimSupp T.X₃ < natDimSupp G := by
-  have : IsLocallyNoetherian X := LocallyOfFiniteType.isLocallyNoetherian f
+  have : AlgebraicGeometry.IsLocallyNoetherian X := AlgebraicGeometry.LocallyOfFiniteType.isLocallyNoetherian f
   have hsupp' : (AlgebraicGeometry.SheafOfModules.moduleSheafOfModules G).supp = Set.univ := hsupp
   -- quasi-coherence of the three sheaves the product is built from
   have : Stacks.SheafOfModules.IsInvertible X.sheaf.obj X.ringCatSheaf.property L :=
     (Stacks.SheafOfModules.isInvertible_iff_algebraicGeometry _ _ L).mpr hLinv
-  have hLcoh : L.IsCoherent :=
+  have hLcoh : (Root.SheafOfModules.IsCoherent L) :=
     Stacks.AlgebraicGeometry.CoherenceCriteria.isCoherent_of_isInvertible X L
-  have hq : ∀ N : _root_.SheafOfModules.{u} X.ringCatSheaf, N.IsCoherent → N.IsQuasicoherent :=
+  have hq : ∀ N : _root_.SheafOfModules.{u} X.ringCatSheaf, (Root.SheafOfModules.IsCoherent N) → N.IsQuasicoherent :=
     fun N hN => (((Stacks.AlgebraicGeometry.CoherenceCriteria.coherent_tfae X N).out 1 2 rfl
       rfl).mp hN).1
   have hGq : G.IsQuasicoherent := hq G hG
@@ -192,7 +194,7 @@ private theorem exists_differenceSequences_core (k : Type u) [Field k] {X : Sche
   have htq : (tensorModulesDecl X (denominatorIdeal X L s) G).IsQuasicoherent :=
     @AlgebraicGeometry.tensorSheaf_isQuasicoherent X.toRingedSpace _ _ hIq hGq
   have : AlgebraicGeometry.SheafOfModules.IsInvertible X.presheaf X.ringCatSheaf.property L := hLinv
-  have hGLcoh : (tensorModulesDecl X G L).IsCoherent :=
+  have hGLcoh : (Root.SheafOfModules.IsCoherent (tensorModulesDecl X G L)) :=
     AlgebraicGeometry.SheafOfModules.isCoherent_tensorSheaf_of_isInvertible X G L
   -- the product `ℐ𝒢`, as the image of the action, is a quasi-coherent submodule of `𝒢`
   have hPq : (denominatorIdealTimesModule X L G s).IsQuasicoherent := by
@@ -205,7 +207,7 @@ private theorem exists_differenceSequences_core (k : Type u) [Field k] {X : Sche
       (cokernel.π (denominatorIdealAction X L G s)) inferInstance hcoker
   have hιmono : Mono (denominatorIdealTimesModuleι X L G s) :=
     denominatorIdealTimesModuleι_mono X L G s
-  have hPcoh : (denominatorIdealTimesModule X L G s).IsCoherent :=
+  have hPcoh : (Root.SheafOfModules.IsCoherent (denominatorIdealTimesModule X L G s)) :=
     @Stacks.AlgebraicGeometry.CoherentSubquotients.isCoherent_of_mono X _ G
       (denominatorIdealTimesModule X L G s) hG hPq
       (denominatorIdealTimesModuleι X L G s) hιmono
@@ -213,7 +215,7 @@ private theorem exists_differenceSequences_core (k : Type u) [Field k] {X : Sche
     denominatorIdealTimesModuleMul_mono X L G s hLinv hs hemb hsupp'
   -- the cokernel of a map from `ℐ𝒢` to a coherent sheaf is coherent
   have hcok : ∀ {N : _root_.SheafOfModules.{u} X.ringCatSheaf}
-      (g : denominatorIdealTimesModule X L G s ⟶ N), N.IsCoherent → (cokernel g).IsCoherent := by
+      (g : denominatorIdealTimesModule X L G s ⟶ N), (Root.SheafOfModules.IsCoherent N) → (Root.SheafOfModules.IsCoherent (cokernel g)) := by
     intro N g hN
     have hNq := hq N hN
     exact @Stacks.AlgebraicGeometry.CoherentSubquotients.isCoherent_of_epi X _ N _ hN
@@ -237,7 +239,7 @@ private theorem exists_differenceSequences_core (k : Type u) [Field k] {X : Sche
     ShortComplex.mk (denominatorIdealTimesModuleMul X L G s hLinv hs hemb hsupp').val
       (cokernel.π (denominatorIdealTimesModuleMul X L G s hLinv hs hemb hsupp').val)
       (cokernel.condition _),
-    ShortComplex.shortExact_mk_cokernel_π _, ShortComplex.shortExact_mk_cokernel_π _,
+    CategoryTheory.ShortComplex.shortExact_mk_cokernel_π _, CategoryTheory.ShortComplex.shortExact_mk_cokernel_π _,
     hPcoh, hG, hCιcoh, hPcoh, hGLcoh, hCμcoh,
     ⟨Iso.refl _⟩, ⟨Iso.refl _⟩, ⟨Iso.refl _⟩, hndι, hndμ,
     natDimSupp_lt_natDimSupp_of_isNowhereDense_of_supp_eq_univ k f G _ hCιcoh hsupp hndι hG0,
@@ -250,19 +252,19 @@ private theorem exists_differenceSequences_core (k : Type u) [Field k] {X : Sche
 spelling of the category and the `Stacks.SheafOfModules.TensorSheafification.tensorSheaf` spelling
   of the tensor product, both of
 which are definitionally but not syntactically the ones [Stacks, Tag 02P2] is stated at. -/
-theorem exists_differenceSequences_of_supp_eq_univ (k : Type u) [Field k] {X : Scheme.{u}}
-    (f : X ⟶ Spec (.of k)) [IsProper f] (L : X.Modules)
+theorem exists_differenceSequences_of_supp_eq_univ (k : Type u) [Field k] {X : AlgebraicGeometry.Scheme.{u}}
+    (f : X ⟶ AlgebraicGeometry.Spec (.of k)) [AlgebraicGeometry.IsProper f] (L : X.Modules)
     [AlgebraicGeometry.SheafOfModules.IsInvertible X.presheaf X.ringCatSheaf.property L]
-    (G : X.Modules) (hG : SheafOfModules.IsCoherent G) (hG0 : natDimSupp G ≠ 0)
+    (G : X.Modules) (hG : Root.SheafOfModules.IsCoherent G) (hG0 : natDimSupp G ≠ 0)
     (hemb : HasNoEmbeddedAssociatedPoints G)
     (hsupp : SheafOfModules.supp G = Set.univ)
     (s : MeromorphicSection X.sheaf L) (hs : IsRegularMeromorphicSection X.sheaf L s) :
     ∃ S T : ShortComplex X.Modules,
       S.ShortExact ∧ T.ShortExact ∧
-      SheafOfModules.IsCoherent S.X₁ ∧ SheafOfModules.IsCoherent S.X₂ ∧
-        SheafOfModules.IsCoherent S.X₃ ∧
-      SheafOfModules.IsCoherent T.X₁ ∧ SheafOfModules.IsCoherent T.X₂ ∧
-        SheafOfModules.IsCoherent T.X₃ ∧
+      Root.SheafOfModules.IsCoherent S.X₁ ∧ Root.SheafOfModules.IsCoherent S.X₂ ∧
+        Root.SheafOfModules.IsCoherent S.X₃ ∧
+      Root.SheafOfModules.IsCoherent T.X₁ ∧ Root.SheafOfModules.IsCoherent T.X₂ ∧
+        Root.SheafOfModules.IsCoherent T.X₃ ∧
       Nonempty (S.X₂ ≅ G) ∧
       Nonempty (T.X₂ ≅ ((((Stacks.SheafOfModules.Tensor.sheafTensor ⟨X.presheaf,
         Presheaf.isSheaf_of_isSheaf_comp _ (X.presheaf) (forget₂ CommRingCat RingCat)
@@ -278,3 +280,4 @@ theorem exists_differenceSequences_of_supp_eq_univ (k : Type u) [Field k] {X : S
 end AlgebraicGeometry
 
 end
+end Stacks

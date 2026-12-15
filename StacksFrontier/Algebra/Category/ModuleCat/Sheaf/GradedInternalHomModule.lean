@@ -67,11 +67,13 @@ no transport.
 
 @[expose] public section
 
-open CategoryTheory Opposite
+namespace Stacks
+open _root_.CategoryTheory Opposite
 
 universe t a w z s v u
 
 namespace SheafOfModules
+open scoped _root_.SheafOfModules
 
 variable {C : Type u} [Category.{v} C] {J : GrothendieckTopology C} {R : Sheaf J RingCat.{t}}
 
@@ -87,9 +89,9 @@ followed by the transport to degree `j`. -/
 def ofHom (f : M ⟶ L) : GradedHomOfDegree M L 0 where
   app i j hij := f.app i ≫ degCastHom L.piece (by omega)
   map_mul i j hij p U x b := by
-    change homSections (degCastHom L.piece (by omega : i + p = j + p)) U
+    change Root.SheafOfModules.homSections (degCastHom L.piece (by omega : i + p = j + p)) U
         ((f.app (i + p)).val.app U (M.smul i p U x b)) =
-      L.smul j p U (homSections (degCastHom L.piece (by omega : i = j)) U
+      L.smul j p U (Root.SheafOfModules.homSections (degCastHom L.piece (by omega : i = j)) U
         ((f.app i).val.app U x)) b
     rw [homSections_degCastHom, homSections_degCastHom, f.map_smul i p U x b,
       Cofree.smul_castHom_left]
@@ -275,15 +277,15 @@ variable {A : GradedAlgebra.{t, a} R} {M : GradedModule.{t, a, w} A}
 
 /-- Postcomposition of a local homomorphism with a homomorphism of right graded modules. -/
 def postcompHom (φ : L ⟶ L') (f : GradedLocalHom M L n U) : GradedLocalHom M L' n U where
-  app i j hij V := (homSections (φ.app j) (op V.left)).comp (f.app i j hij V)
+  app i j hij V := (Root.SheafOfModules.homSections (φ.app j) (op V.left)).comp (f.app i j hij V)
   map_smul i j hij V r x :=
-    (congrArg (homSections (φ.app j) (op V.left)) (f.map_smul i j hij V r x)).trans
+    (congrArg (Root.SheafOfModules.homSections (φ.app j) (op V.left)) (f.map_smul i j hij V r x)).trans
       (homSections_smul _ _ _ _)
   naturality i j hij {_V _W} q x :=
     (homSections_naturality (φ.app j) q.left.op _).trans
-      (congrArg (homSections (φ.app j) _) (f.naturality i j hij q x))
+      (congrArg (Root.SheafOfModules.homSections (φ.app j) _) (f.naturality i j hij q x))
   map_mul i j hij p V x b :=
-    (congrArg (homSections (φ.app (j + p)) (op V.left)) (f.map_mul i j hij p V x b)).trans
+    (congrArg (Root.SheafOfModules.homSections (φ.app (j + p)) (op V.left)) (f.map_mul i j hij p V x b)).trans
       (φ.map_smul j p _ _ b)
 
 /-- The value of `f.postcompHom φ` is `φ` applied to the value of `f`. -/
@@ -307,17 +309,17 @@ degree `k`, a local homomorphism of degree `n'` for `n + k = n'`. -/
 def postcomp (g : GradedHomOfDegree L L' k) (f : GradedLocalHom M L n U) {n' : ℤ}
     (h : n + k = n') : GradedLocalHom M L' n' U where
   app i j hij V :=
-    (homSections (g.app (i + n) j (by omega)) (op V.left)).comp (f.app i (i + n) rfl V)
+    (Root.SheafOfModules.homSections (g.app (i + n) j (by omega)) (op V.left)).comp (f.app i (i + n) rfl V)
   map_smul i j hij V r x :=
-    (congrArg (homSections (g.app (i + n) j (by omega)) (op V.left))
+    (congrArg (Root.SheafOfModules.homSections (g.app (i + n) j (by omega)) (op V.left))
       (f.map_smul i (i + n) rfl V r x)).trans (homSections_smul _ _ _ _)
   naturality i j hij {_V _W} q x :=
     (homSections_naturality (g.app (i + n) j (by omega)) q.left.op _).trans
-      (congrArg (homSections (g.app (i + n) j (by omega)) _) (f.naturality i (i + n) rfl q x))
+      (congrArg (Root.SheafOfModules.homSections (g.app (i + n) j (by omega)) _) (f.naturality i (i + n) rfl q x))
   map_mul i j hij p V x b :=
     (homOfDegree_app_app_congr g f rfl (show i + p + n = i + n + p by omega) (by omega)
         (by omega) V _).trans
-      ((congrArg (homSections (g.app (i + n + p) (j + p) (by omega)) (op V.left))
+      ((congrArg (Root.SheafOfModules.homSections (g.app (i + n + p) (j + p) (by omega)) (op V.left))
           (f.map_mul i (i + n) rfl p V x b)).trans
         (g.map_mul (i + n) j (by omega) p (op V.left) _ b))
 
@@ -347,7 +349,7 @@ noncomputable def gradedSheafHomPostcompHom (φ : L ⟶ L') (n : ℤ) :
     { app := fun U => ModuleCat.ofHom
         { toFun := fun f => GradedLocalHom.postcompHom (U := U.unop) φ f
           map_add' := fun _ _ => GradedLocalHom.ext fun _ _ _ _ _ =>
-            AddMonoidHom.map_add (homSections _ _) _ _
+            AddMonoidHom.map_add (Root.SheafOfModules.homSections _ _) _ _
           map_smul' := fun _ _ => GradedLocalHom.ext fun _ _ _ _ _ => homSections_smul _ _ _ _ }
       naturality := fun {_U _V} _q => ModuleCat.hom_ext (LinearMap.ext fun _f => rfl) }
 
@@ -402,7 +404,7 @@ noncomputable def gradedSheafHomPostcomp (g : GradedHomOfDegree L L' k) (n n' : 
     { app := fun U => ModuleCat.ofHom
         { toFun := fun f => GradedLocalHom.postcomp (U := U.unop) g f h
           map_add' := fun _ _ => GradedLocalHom.ext fun _ _ _ _ _ =>
-            AddMonoidHom.map_add (homSections _ _) _ _
+            AddMonoidHom.map_add (Root.SheafOfModules.homSections _ _) _ _
           map_smul' := fun _ _ => GradedLocalHom.ext fun _ _ _ _ _ => homSections_smul _ _ _ _ }
       naturality := fun {_U _V} _q => ModuleCat.hom_ext (LinearMap.ext fun _f => rfl) }
 
@@ -519,3 +521,4 @@ theorem gradedSheafHomMapOfDegree_ofHom (φ : L ⟶ L') :
 end Functor
 
 end SheafOfModules
+end Stacks

@@ -77,12 +77,12 @@ variable (A : Type u) [CommRing A] [StrictlyHenselianLocalRing A] (Ω : Type u) 
 
 /-- **The closed fibre of `ℙ¹_A` over a local ring has dimension at most one**. -/
 theorem topologicalKrullDim_closedFibre_projectiveLine :
-    topologicalKrullDim (closedFibre A (ProjectiveSpace 1 (Spec (.of A)) ↘ Spec (.of A))) ≤ 1 := by
-  have e := ProjectiveSpace.baseChangeIso 1 (residueFieldPoint A)
-  change topologicalKrullDim (pullback (ProjectiveSpace 1 (Spec (.of A)) ↘ Spec (.of A))
+    topologicalKrullDim (closedFibre A (AlgebraicGeometry.ProjectiveSpace 1 (Spec (.of A)) ↘ Spec (.of A))) ≤ 1 := by
+  have e := AlgebraicGeometry.ProjectiveSpace.baseChangeIso 1 (residueFieldPoint A)
+  change topologicalKrullDim (Limits.pullback (AlgebraicGeometry.ProjectiveSpace 1 (Spec (.of A)) ↘ Spec (.of A))
     (residueFieldPoint A) : Scheme.{u}) ≤ 1
   rw [IsHomeomorph.topologicalKrullDim_eq _ (Scheme.homeoOfIso e).isHomeomorph]
-  exact (topologicalKrullDim_projectiveSpace_one (IsLocalRing.ResidueField A)).le
+  exact (AlgebraicGeometry.topologicalKrullDim_projectiveSpace_one (IsLocalRing.ResidueField A)).le
 
 variable [∀ Y : Scheme.{u}, HasExt.{u + 1} (Sheaf Y.smallEtaleTopology AddCommGrpCat.{u + 1})]
 
@@ -94,30 +94,30 @@ killed by a prime `ℓ`, `H^q(ℙ¹_A, c⁻¹M)` vanishes exactly when `H^q(Z, M
 [Stacks, Tag 0A5H] (`h0A5H`) and [Stacks, Tag 0A5E] (`h0A5E`). -/
 theorem subsingleton_H_projectiveLine_iff_geometricFibre
     (h0A5H : ∀ (J : SheafOfModules.{u + 1} (zmodRingSheaf.{u + 1}
-        (ProjectiveSpace 1 (Spec (.of A))).smallEtaleTopology ℓ)), Injective J →
+        (AlgebraicGeometry.ProjectiveSpace 1 (Spec (.of A))).smallEtaleTopology ℓ)), Injective J →
       ∀ q : ℕ, 0 < q → Subsingleton (Sheaf.H.{u + 1} ((etaleAbelianInverseImage.{u, 0}
-        (closedFibreInclusion A (ProjectiveSpace 1 (Spec (.of A)) ↘ Spec (.of A)))).obj
+        (closedFibreInclusion A (AlgebraicGeometry.ProjectiveSpace 1 (Spec (.of A)) ↘ Spec (.of A)))).obj
           ((SheafOfModules.toSheaf _).obj J)) q))
     (h0A5E : ∀ {X : Scheme.{u}} (f : X ⟶ Spec (.of (IsLocalRing.ResidueField A))) [IsProper f]
       (_ : topologicalKrullDim X ≤ 1) (F : Sheaf (smallEtaleTopology X) AddCommGrpCat.{u + 1})
       (_ : Stacks.Torsion.torsionSheafProperty.{u + 1} (smallEtaleTopology X) F) (q : ℕ),
       Function.Bijective (etaleCohomologyRestrictionMap.{u, 0, u + 1}
         (scalarExtensionFst (IsLocalRing.ResidueField A) Ω f) F q))
-    (hℓ : ℓ.Prime) {W : Scheme.{u}} (c : ProjectiveSpace 1 (Spec (.of A)) ⟶ W)
+    (hℓ : ℓ.Prime) {W : Scheme.{u}} (c : AlgebraicGeometry.ProjectiveSpace 1 (Spec (.of A)) ⟶ W)
     (M : Sheaf W.smallEtaleTopology AddCommGrpCat.{u + 1})
     (hM : (ℓ : ℤ) • 𝟙 ((etaleAbelianInverseImage.{u, 0} c).obj M) = 0) (q : ℕ) :
     Subsingleton (Sheaf.H.{u + 1} ((etaleAbelianInverseImage.{u, 0} c).obj M) q) ↔
       Subsingleton (Sheaf.H.{u + 1} ((etaleAbelianInverseImage.{u, 0}
         (scalarExtensionFst (IsLocalRing.ResidueField A) Ω
-            (closedFibreProjection A (ProjectiveSpace 1 (Spec (.of A)) ↘ Spec (.of A))) ≫
-          closedFibreInclusion A (ProjectiveSpace 1 (Spec (.of A)) ↘ Spec (.of A)) ≫ c)).obj
+            (closedFibreProjection A (AlgebraicGeometry.ProjectiveSpace 1 (Spec (.of A)) ↘ Spec (.of A))) ≫
+          closedFibreInclusion A (AlgebraicGeometry.ProjectiveSpace 1 (Spec (.of A)) ↘ Spec (.of A)) ≫ c)).obj
             M) q) := by
-  set π := ProjectiveSpace 1 (Spec (.of A)) ↘ Spec (.of A)
+  set π := AlgebraicGeometry.ProjectiveSpace 1 (Spec (.of A)) ↘ Spec (.of A)
   have h₁ := subsingleton_H_inverseImage_iff_of_bijective M q (closedFibreInclusion A π ≫ c) c
     (closedFibreInclusion A π) rfl
     (bijective_etaleCohomologyRestrictionMap_closedFibre_of_injective A π ℓ h0A5H q _ hM)
   have hpr : IsProper (closedFibreProjection A π) :=
-    isProper_closedFibreProjection (f := ProjectiveSpace 1 (Spec (.of A)) ↘ Spec (.of A)) A
+    isProper_closedFibreProjection (f := AlgebraicGeometry.ProjectiveSpace 1 (Spec (.of A)) ↘ Spec (.of A)) A
   have hM' := zsmul_id_inverseImage_eq_zero (closedFibreInclusion A π) (ℓ : ℤ) hM
   have hM'' := zsmul_id_eq_zero_of_iso
     ((etaleAbelianInverseImageCompIso'.{u, 0} (closedFibreInclusion A π) c _ rfl).app M).symm

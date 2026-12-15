@@ -28,13 +28,15 @@ is algebraic ([Stacks, Tag 05UM]). This is
 * [Stacks Project, Tag 09DS](https://stacks.math.columbia.edu/tag/09DS)
 -/
 
+namespace Stacks
 @[expose] public section
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 universe u w
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-- **Stacks 0D04: the Picard stack is algebraic.** Let `S` be a scheme and `f : X ⟶ Y` a
 morphism of algebraic spaces over `S` which is flat, of finite presentation (a field of the
@@ -50,3 +52,4 @@ theorem isAlgebraicStack_picardCFG (D : CoherentSituation B S hS) (hflat : IsFla
 end AlgebraicGeometry.Space
 
 end
+end Stacks

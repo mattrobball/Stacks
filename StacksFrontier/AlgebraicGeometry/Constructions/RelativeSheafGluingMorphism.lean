@@ -367,9 +367,9 @@ theorem exists_pullbackHom_of_transitionCompatible (hom : dX.functor ⟶ dY.func
 
 section Gluing
 
-open AlgebraicGeometry.Scheme.Cover.RelativeGluingData
+open _root_.AlgebraicGeometry.Scheme.Cover.RelativeGluingData
 
-variable {d : Scheme.Cover.RelativeGluingData 𝒰} (G : Gluing d)
+variable {d : Scheme.Cover.RelativeGluingData 𝒰} (G : AlgebraicGeometry.Scheme.Cover.RelativeGluingData.Gluing d)
 
 /-- A family of morphisms of the inverse images of two modules on the total space of a gluing `G`,
 one over each chart of `G`, compatible with the canonical comparisons along the transition maps.
@@ -457,9 +457,9 @@ end Gluing
 
 section Pair
 
-open AlgebraicGeometry.Scheme.Cover.RelativeGluingData
+open _root_.AlgebraicGeometry.Scheme.Cover.RelativeGluingData
 
-variable (hom : dX.functor ⟶ dY.functor) (G : Gluing dX) (G' : Gluing dY)
+variable (hom : dX.functor ⟶ dY.functor) (G : AlgebraicGeometry.Scheme.Cover.RelativeGluingData.Gluing dX) (G' : AlgebraicGeometry.Scheme.Cover.RelativeGluingData.Gluing dY)
 
 omit [Small.{u} 𝒰.I₀] [Quiver.IsThin 𝒰.I₀] in
 /-- The composites of the local morphisms with the charts of `G'` are compatible with the
@@ -675,8 +675,8 @@ end Pair
 
 section Basis
 
-open AlgebraicGeometry.Scheme.Cover.RelativeGluingData
-open TopologicalSpace
+open _root_.AlgebraicGeometry.Scheme.Cover.RelativeGluingData
+open _root_.TopologicalSpace
 
 variable {B : Set S.Opens}
 
@@ -718,7 +718,7 @@ topology as in Tags 01LH and 01LI"]
 theorem existsUnique_glueHom_and_pullbackHom_basis (hB : Opens.IsBasis B)
     {D D' : Scheme.BasisGluingData S B} {DX : RelativeSheafGluingData (D.relativeGluingData hB)}
     {DY : RelativeSheafGluingData (D'.relativeGluingData hB)}
-    (G : Gluing (D.relativeGluingData hB)) (G' : Gluing (D'.relativeGluingData hB))
+    (G : AlgebraicGeometry.Scheme.Cover.RelativeGluingData.Gluing (D.relativeGluingData hB)) (G' : AlgebraicGeometry.Scheme.Cover.RelativeGluingData.Gluing (D'.relativeGluingData hB))
     (R : DX.RealizationOn G) (R' : DY.RealizationOn G')
     (h : ∀ U : B, D.obj U ⟶ D'.obj U) (hover : ∀ U : B, h U ≫ D'.proj U = D.proj U)
     (hcompat : ∀ {V U : B} (hVU : V.val ≤ U.val), D.res hVU ≫ h U = h V ≫ D'.res hVU)

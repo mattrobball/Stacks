@@ -16,11 +16,12 @@ has `h ∈ N H` and `v_i ∈ N V_i`; these come from a pair of the glueing compl
 * `Rig.SquareZeroLift.ker_prS`: the kernel of `T → S` is `N T`.
 -/
 
+namespace Stacks
 @[expose] public section
 
 namespace Rig.SquareZeroLift
 
-open TensorProduct Cech FormalGlueing
+open TensorProduct Cech _root_.Stacks.Root.Cech FormalGlueing
 
 universe u
 
@@ -151,3 +152,4 @@ theorem ker_prS [IsNoetherianRing S] (hNS : N.map (algebraMap R S) = ⊥)
 end Rig.SquareZeroLift
 
 end
+end Stacks

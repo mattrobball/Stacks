@@ -36,16 +36,18 @@ comparison of its base change with the 2-fibre product (Stacks 044P, 044R, 046Q,
 * [Stacks Project, Tag 0CN4](https://stacks.math.columbia.edu/tag/0CN4)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 namespace AlgebraicGeometry.Stack.StackDescentSystem
+open scoped _root_.AlgebraicGeometry
 
 universe u w
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
-    {hZ : B.Contains (⊤_ Scheme.{u})} {I : Type u} [Preorder I] [IsDirected I (· ≤ ·)]
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
+    {hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u})} {I : Type u} [Preorder I] [IsDirected I (· ≤ ·)]
     [Nonempty I]
 
 /-- **The system of Stacks 0CN4 satisfies the chapter's convention of Section 70.2 (tag 07SD).**
@@ -91,3 +93,4 @@ theorem exists_stage_model_of_isFinitePresentation_unconditional
 end AlgebraicGeometry.Stack.StackDescentSystem
 
 end
+end Stacks

@@ -54,16 +54,18 @@ direct images `Rf_*𝓕` and `Rf'_*𝓕'`. It is the algebraic-space analogue of
 * [Stacks Project, Tag 03G8](https://stacks.math.columbia.edu/tag/03G8)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsLocallyBijective
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 attribute [local instance] HasDerivedCategory.standard
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 universe u v
 
@@ -74,7 +76,7 @@ section EssentiallySmallSite
 variable {C : Type v} [Category.{u} C] [EssentiallySmall.{u} C] {J : GrothendieckTopology C}
 
 private noncomputable instance moduleSiteHasSheafify : HasSheafify J AddCommGrpCat.{u} :=
-  GrothendieckTopology.hasSheafify_addCommGrpCat_of_essentiallySmall.{u, _, _} J
+  CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_of_essentiallySmall.{u, _, _} J
 
 private instance moduleSiteLocallyBijective : J.WEqualsLocallyBijective AddCommGrpCat.{u} :=
   GrothendieckTopology.WEqualsLocallyBijective.ofEssentiallySmall.{_, _, _, _, u} J
@@ -126,7 +128,7 @@ end EssentiallySmallSite
 
 /-! ### Modules on an algebraic space -/
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- The `𝒪_X`-modules of an algebraic space have enough injectives. -/
 theorem modules_enoughInjectives (X : AlgebraicSpaces B S hS) :
@@ -193,7 +195,7 @@ structure BaseChangeDiagram where
   isPullback : IsPullback g' f' f g
   /-- The coefficient `𝓕` on `X`. -/
   F : Modules.{u, u} B S hS X.obj X.property
-  [isQuasicoherent : F.IsQuasicoherentOnSite]
+  [isQuasicoherent : (SheafOfModules.IsQuasicoherentOnSite F)]
 
 namespace BaseChangeDiagram
 
@@ -226,3 +228,4 @@ end BaseChangeDiagram
 end AlgebraicGeometry.Space
 
 end
+end Stacks

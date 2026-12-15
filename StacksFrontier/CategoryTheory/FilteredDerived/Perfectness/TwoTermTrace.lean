@@ -28,9 +28,10 @@ projective modules, and the alternating trace of the map induced by a chain map 
 * [Stacks Project, Tag 03TI](https://stacks.math.columbia.edu/tag/03TI)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
@@ -163,3 +164,4 @@ public theorem alternatingTrace_extendMap
 end CategoryTheory.FilteredDerived
 
 end
+end Stacks

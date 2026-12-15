@@ -256,117 +256,117 @@ public theorem pointBlowupColengthDescent_of_local (hlocal : LocalColengthSplitt
   have hNy : IsNoetherianRing ↥(Y.presheaf.stalk y) := inferInstance
   have hJclosed : ∀ w ∈ (J.support : Set Y), IsClosed ({w} : Set Y) := fun w hw =>
     hWclosed w (hJW hw)
-  have hLm : IdealSheafData.stalk J y ≤ IsLocalRing.maximalIdeal ↥(Y.presheaf.stalk y) :=
+  have hLm : AlgebraicGeometry.IdealSheafData.stalk J y ≤ IsLocalRing.maximalIdeal ↥(Y.presheaf.stalk y) :=
     IsLocalRing.le_maximalIdeal fun h =>
-      (IdealSheafData.stalk_eq_top_iff_not_mem_support J y).mp h hyJ
+      (AlgebraicGeometry.IdealSheafData.stalk_eq_top_iff_not_mem_support J y).mp h hyJ
   obtain ⟨n, hn⟩ := exists_pow_maximalIdeal_le_stalk J hJclosed y hNy
   have hcentre : M.comap (Y.fromSpecStalk y) = centre ↥(Y.presheaf.stalk y) := by
     rw [hM]; exact comap_vanishingIdeal_fromSpecStalk_of y hy
   have hJloc : J.comap (Y.fromSpecStalk y) =
-      idealSheafOf ↥(Y.presheaf.stalk y) (IdealSheafData.stalk J y) :=
+      idealSheafOf ↥(Y.presheaf.stalk y) (AlgebraicGeometry.IdealSheafData.stalk J y) :=
     comap_fromSpecStalk_eq_ofIdealTop J y
   have hMsupp : (M.support : Set Y) = {y} := by
     rw [hM]; exact Scheme.IdealSheafData.coe_support_vanishingIdeal _
-  have key := hlocal ↥(Y.presheaf.stalk y) (hWdim y hyW) (IdealSheafData.stalk J y) n hn hLm
+  have key := hlocal ↥(Y.presheaf.stalk y) (hWdim y hyW) (AlgebraicGeometry.IdealSheafData.stalk J y) n hn hLm
   rw [← hcentre, ← hJloc] at key
   obtain ⟨d, T, J₀, hd, hsplit, hTsupp, hTclosed, hTreg, hTdim, hTsum⟩ := key
-  have hsplit' : exceptionalIdeal (M.comap (Y.fromSpecStalk y)) ^ d * J₀ =
+  have hsplit' : AlgebraicGeometry.exceptionalIdeal (M.comap (Y.fromSpecStalk y)) ^ d * J₀ =
       (J.comap (Y.fromSpecStalk y)).comap
-        (blowUpToBase (M.comap (Y.fromSpecStalk y))) := hsplit
+        (AlgebraicGeometry.blowUpToBase (M.comap (Y.fromSpecStalk y))) := hsplit
   obtain ⟨q, sq⟩ := exists_isPullback_blowUpToBase_comap_fromSpecStalk y M
   have hqiso : ∀ z, IsIso (q.stalkMap z) := isIso_stalkMap_of_isPullback y sq
   have hqemb : Topology.IsEmbedding q.base := by
     have := (flat_and_isPreimmersion_of_isPullback y sq).2
     exact q.isEmbedding
-  have hfib : (blowUpToBase M).base ⁻¹' {y} ⊆ Set.range q.base :=
+  have hfib : (AlgebraicGeometry.blowUpToBase M).base ⁻¹' {y} ⊆ Set.range q.base :=
     fibre_subset_range_of_isPullback y sq
   have hlocLe : (J.comap (Y.fromSpecStalk y)).comap
-      (blowUpToBase (M.comap (Y.fromSpecStalk y))) ≤
-      exceptionalIdeal (M.comap (Y.fromSpecStalk y)) ^ d := by
-    rw [← hsplit']; exact Scheme.IdealSheafData.mul_le_left _ _
+      (AlgebraicGeometry.blowUpToBase (M.comap (Y.fromSpecStalk y))) ≤
+      AlgebraicGeometry.exceptionalIdeal (M.comap (Y.fromSpecStalk y)) ^ d := by
+    rw [← hsplit']; exact AlgebraicGeometry.Scheme.IdealSheafData.mul_le_left _ _
   have hleE := le_exceptionalIdeal_pow_of_comap_le y M J hMsupp d sq hlocLe
-  obtain ⟨K, hK⟩ := exists_mul_eq_of_le_of_isEffectiveCartierDivisor (exceptionalIdeal M ^ d)
-    (J.comap (blowUpToBase M)) (Stacks.Divisors.isEffectiveCartierDivisor_pow inferInstance d)
+  obtain ⟨K, hK⟩ := AlgebraicGeometry.exists_mul_eq_of_le_of_isEffectiveCartierDivisor (AlgebraicGeometry.exceptionalIdeal M ^ d)
+    (J.comap (AlgebraicGeometry.blowUpToBase M)) (Stacks.Divisors.isEffectiveCartierDivisor_pow inferInstance d)
     hleE
-  have hEq : (exceptionalIdeal M ^ d).comap q =
-      exceptionalIdeal (M.comap (Y.fromSpecStalk y)) ^ d := by
+  have hEq : (AlgebraicGeometry.exceptionalIdeal M ^ d).comap q =
+      AlgebraicGeometry.exceptionalIdeal (M.comap (Y.fromSpecStalk y)) ^ d := by
     rw [Stacks.IdealSheaf.comap_pow, comap_exceptionalIdeal_of_isPullback y q sq]
-  have hpull : (J.comap (blowUpToBase M)).comap q =
-      (J.comap (Y.fromSpecStalk y)).comap (blowUpToBase (M.comap (Y.fromSpecStalk y))) := by
+  have hpull : (J.comap (AlgebraicGeometry.blowUpToBase M)).comap q =
+      (J.comap (Y.fromSpecStalk y)).comap (AlgebraicGeometry.blowUpToBase (M.comap (Y.fromSpecStalk y))) := by
     rw [← Scheme.IdealSheafData.comap_comp, ← Scheme.IdealSheafData.comap_comp, sq.w]
   have hKq : K.comap q = J₀ := by
     refine Stacks.Divisors.eq_of_mul_eq_mul_of_isEffectiveCartierDivisor
-      (K := exceptionalIdeal (M.comap (Y.fromSpecStalk y)) ^ d)
+      (K := AlgebraicGeometry.exceptionalIdeal (M.comap (Y.fromSpecStalk y)) ^ d)
       (Stacks.Divisors.isEffectiveCartierDivisor_pow inferInstance d) ?_
-    calc exceptionalIdeal (M.comap (Y.fromSpecStalk y)) ^ d * K.comap q
-        = (exceptionalIdeal M ^ d * K).comap q := by rw [Stacks.IdealSheaf.comap_mul, hEq]
-      _ = (J.comap (blowUpToBase M)).comap q := by rw [← hK]
+    calc AlgebraicGeometry.exceptionalIdeal (M.comap (Y.fromSpecStalk y)) ^ d * K.comap q
+        = (AlgebraicGeometry.exceptionalIdeal M ^ d * K).comap q := by rw [Stacks.IdealSheaf.comap_mul, hEq]
+      _ = (J.comap (AlgebraicGeometry.blowUpToBase M)).comap q := by rw [← hK]
       _ = (J.comap (Y.fromSpecStalk y)).comap
-            (blowUpToBase (M.comap (Y.fromSpecStalk y))) := hpull
-      _ = exceptionalIdeal (M.comap (Y.fromSpecStalk y)) ^ d * J₀ := hsplit'.symm
-  have hEsupp : ((exceptionalIdeal M ^ d).support : Set (blowUp M)) =
-      (blowUpToBase M).base ⁻¹' {y} := by
+            (AlgebraicGeometry.blowUpToBase (M.comap (Y.fromSpecStalk y))) := hpull
+      _ = AlgebraicGeometry.exceptionalIdeal (M.comap (Y.fromSpecStalk y)) ^ d * J₀ := hsplit'.symm
+  have hEsupp : ((AlgebraicGeometry.exceptionalIdeal M ^ d).support : Set (AlgebraicGeometry.blowUp M)) =
+      (AlgebraicGeometry.blowUpToBase M).base ⁻¹' {y} := by
     obtain ⟨m, hm⟩ : ∃ m, d = m + 1 := ⟨d - 1, by omega⟩
     rw [hm, Scheme.IdealSheafData.support_pow_succ]
-    simp only [exceptionalIdeal, Scheme.IdealSheafData.support_comap,
+    simp only [AlgebraicGeometry.exceptionalIdeal, Scheme.IdealSheafData.support_comap,
       TopologicalSpace.Closeds.coe_preimage, hMsupp]
-  have hEtop : ∀ z : blowUp M, (blowUpToBase M).base z ≠ y →
-      IdealSheafData.stalk (exceptionalIdeal M ^ d) z = ⊤ := by
+  have hEtop : ∀ z : AlgebraicGeometry.blowUp M, (AlgebraicGeometry.blowUpToBase M).base z ≠ y →
+      AlgebraicGeometry.IdealSheafData.stalk (AlgebraicGeometry.exceptionalIdeal M ^ d) z = ⊤ := by
     intro z hz
-    refine (IdealSheafData.stalk_eq_top_iff_not_mem_support _ z).mpr fun hmem => ?_
+    refine (AlgebraicGeometry.IdealSheafData.stalk_eq_top_iff_not_mem_support _ z).mpr fun hmem => ?_
     exact hz (hEsupp.subset hmem)
-  have hstalkK : ∀ z : blowUp M, (blowUpToBase M).base z ≠ y →
-      IdealSheafData.stalk (J.comap (blowUpToBase M)) z = IdealSheafData.stalk K z := by
+  have hstalkK : ∀ z : AlgebraicGeometry.blowUp M, (AlgebraicGeometry.blowUpToBase M).base z ≠ y →
+      AlgebraicGeometry.IdealSheafData.stalk (J.comap (AlgebraicGeometry.blowUpToBase M)) z = AlgebraicGeometry.IdealSheafData.stalk K z := by
     intro z hz
-    rw [hK, IdealSheafData.stalk_mul, hEtop z hz, Ideal.top_mul]
-  have hKsupp : ∀ z : blowUp M, z ∈ (K.support : Set (blowUp M)) →
-      (blowUpToBase M).base z ∈ (J.support : Set Y) := by
+    rw [hK, AlgebraicGeometry.IdealSheafData.stalk_mul, hEtop z hz, Ideal.top_mul]
+  have hKsupp : ∀ z : AlgebraicGeometry.blowUp M, z ∈ (K.support : Set (AlgebraicGeometry.blowUp M)) →
+      (AlgebraicGeometry.blowUpToBase M).base z ∈ (J.support : Set Y) := by
     intro z hz
-    have h2 := Scheme.IdealSheafData.support_antitone (Scheme.IdealSheafData.mul_le_right
-      (exceptionalIdeal M ^ d) K) hz
+    have h2 := Scheme.IdealSheafData.support_antitone (AlgebraicGeometry.Scheme.IdealSheafData.mul_le_right
+      (AlgebraicGeometry.exceptionalIdeal M ^ d) K) hz
     rwa [← hK, Scheme.IdealSheafData.support_comap] at h2
   have hclosedPt : ((J.comap (Y.fromSpecStalk y)).support :
       Set (Spec (Y.presheaf.stalk y))) ⊆ {IsLocalRing.closedPoint ↥(Y.presheaf.stalk y)} := by
     rw [coe_support_comap_fromSpecStalk]
     exact zeroLocus_stalk_subset_closedPoint J hJclosed y
-  have hJ₀fib : ∀ z₀ : blowUp (M.comap (Y.fromSpecStalk y)), z₀ ∈ (J₀.support : Set _) →
-      (blowUpToBase M).base (q.base z₀) = y := by
+  have hJ₀fib : ∀ z₀ : AlgebraicGeometry.blowUp (M.comap (Y.fromSpecStalk y)), z₀ ∈ (J₀.support : Set _) →
+      (AlgebraicGeometry.blowUpToBase M).base (q.base z₀) = y := by
     intro z₀ hz₀
     have h1 : (J.comap (Y.fromSpecStalk y)).comap
-        (blowUpToBase (M.comap (Y.fromSpecStalk y))) ≤ J₀ := by
+        (AlgebraicGeometry.blowUpToBase (M.comap (Y.fromSpecStalk y))) ≤ J₀ := by
       rw [← hsplit']
-      exact Scheme.IdealSheafData.mul_le_right _ _
+      exact AlgebraicGeometry.Scheme.IdealSheafData.mul_le_right _ _
     have h2 := Scheme.IdealSheafData.support_antitone h1 hz₀
     rw [Scheme.IdealSheafData.support_comap] at h2
-    have h3 : (blowUpToBase (M.comap (Y.fromSpecStalk y))).base z₀ =
+    have h3 : (AlgebraicGeometry.blowUpToBase (M.comap (Y.fromSpecStalk y))).base z₀ =
         IsLocalRing.closedPoint ↥(Y.presheaf.stalk y) := hclosedPt h2
     have h4 : (Y.fromSpecStalk y).base
-        ((blowUpToBase (M.comap (Y.fromSpecStalk y))).base z₀) =
-        (blowUpToBase M).base (q.base z₀) := by
+        ((AlgebraicGeometry.blowUpToBase (M.comap (Y.fromSpecStalk y))).base z₀) =
+        (AlgebraicGeometry.blowUpToBase M).base (q.base z₀) := by
       simpa using congrArg (fun g : _ ⟶ Y => g.base z₀) sq.w
     rw [← h4, h3]
     exact Scheme.fromSpecStalk_closedPoint
-  have hstalkAway : ∀ z : blowUp M, (blowUpToBase M).base z ∉ (M.support : Set Y) →
-      IsIso ((blowUpToBase M).stalkMap z) := fun z hz =>
-    isIso_stalkMap_of_isIso_morphismRestrict _ (isIso_blowUp_restrict_compl_support M) hz
-  have hinjAway : ∀ z₁ z₂ : blowUp M, (blowUpToBase M).base z₁ ∉ (M.support : Set Y) →
-      (blowUpToBase M).base z₁ = (blowUpToBase M).base z₂ → z₁ = z₂ :=
-    fun z₁ z₂ h1 h2 => blowUpToBase_injective_of_notMem_support M h1 h2
-  have hpreW : ∀ w ∈ W.erase y, ∃ z : blowUp M, (blowUpToBase M).base z = w := by
+  have hstalkAway : ∀ z : AlgebraicGeometry.blowUp M, (AlgebraicGeometry.blowUpToBase M).base z ∉ (M.support : Set Y) →
+      IsIso ((AlgebraicGeometry.blowUpToBase M).stalkMap z) := fun z hz =>
+    AlgebraicGeometry.isIso_stalkMap_of_isIso_morphismRestrict _ (AlgebraicGeometry.isIso_blowUp_restrict_compl_support M) hz
+  have hinjAway : ∀ z₁ z₂ : AlgebraicGeometry.blowUp M, (AlgebraicGeometry.blowUpToBase M).base z₁ ∉ (M.support : Set Y) →
+      (AlgebraicGeometry.blowUpToBase M).base z₁ = (AlgebraicGeometry.blowUpToBase M).base z₂ → z₁ = z₂ :=
+    fun z₁ z₂ h1 h2 => AlgebraicGeometry.blowUpToBase_injective_of_notMem_support M h1 h2
+  have hpreW : ∀ w ∈ W.erase y, ∃ z : AlgebraicGeometry.blowUp M, (AlgebraicGeometry.blowUpToBase M).base z = w := by
     intro w hw
-    refine exists_blowUpToBase_eq_of_notMem_support M ?_
+    refine AlgebraicGeometry.exists_blowUpToBase_eq_of_notMem_support M ?_
     rw [hMsupp, Set.mem_singleton_iff]
     exact Finset.ne_of_mem_erase hw
   choose σ hσ using hpreW
   have hσne : ∀ (w : Y) (hw : w ∈ W.erase y),
-      (blowUpToBase M).base (σ w hw) ∉ (M.support : Set Y) := by
+      (AlgebraicGeometry.blowUpToBase M).base (σ w hw) ∉ (M.support : Set Y) := by
     intro w hw
     rw [hσ w hw, hMsupp, Set.mem_singleton_iff]
     exact Finset.ne_of_mem_erase hw
-  set T' : Finset (blowUp (M.comap (Y.fromSpecStalk y))) :=
+  set T' : Finset (AlgebraicGeometry.blowUp (M.comap (Y.fromSpecStalk y))) :=
     T.filter (fun z => z ∈ (J₀.support : Set _)) with hT'
-  set P : Finset (blowUp M) := T'.image q.base with hPdef
-  set Q : Finset (blowUp M) := (W.erase y).attach.image (fun w => σ w.val w.property) with hQdef
+  set P : Finset (AlgebraicGeometry.blowUp M) := T'.image q.base with hPdef
+  set Q : Finset (AlgebraicGeometry.blowUp M) := (W.erase y).attach.image (fun w => σ w.val w.property) with hQdef
   have hmemP : ∀ z ∈ P, ∃ z₀ ∈ T', q.base z₀ = z := by
     intro z hz; rw [hPdef] at hz; exact Finset.mem_image.mp hz
   have hmemQ : ∀ z ∈ Q, ∃ w, ∃ hw : w ∈ W.erase y, σ w hw = z := by
@@ -378,11 +378,11 @@ public theorem pointBlowupColengthDescent_of_local (hlocal : LocalColengthSplitt
     intro w hw
     rw [hQdef]
     exact Finset.mem_image.mpr ⟨⟨w, hw⟩, Finset.mem_attach _ _, rfl⟩
-  have hPfib : ∀ z ∈ P, (blowUpToBase M).base z = y := by
+  have hPfib : ∀ z ∈ P, (AlgebraicGeometry.blowUpToBase M).base z = y := by
     intro z hz
     obtain ⟨z₀, hz₀, rfl⟩ := hmemP z hz
     exact hJ₀fib z₀ (Finset.mem_filter.mp hz₀).2
-  have hQfib : ∀ z ∈ Q, (blowUpToBase M).base z ≠ y := by
+  have hQfib : ∀ z ∈ Q, (AlgebraicGeometry.blowUpToBase M).base z ≠ y := by
     intro z hz
     obtain ⟨w, hw, rfl⟩ := hmemQ z hz
     rw [hσ w hw]
@@ -392,17 +392,17 @@ public theorem pointBlowupColengthDescent_of_local (hlocal : LocalColengthSplitt
     rcases Finset.mem_union.mp hz with hzP | hzQ
     · obtain ⟨z₀, hz₀, rfl⟩ := hmemP z hzP
       exact isClosed_singleton_image_of_fibre_subset_range hqemb
-        (blowUpToBase M).continuous hy hfib (hTclosed z₀ (Finset.mem_filter.mp hz₀).1)
+        (AlgebraicGeometry.blowUpToBase M).continuous hy hfib (hTclosed z₀ (Finset.mem_filter.mp hz₀).1)
         (hJ₀fib z₀ (Finset.mem_filter.mp hz₀).2)
     · obtain ⟨w, hw, rfl⟩ := hmemQ z hzQ
-      have hpre : (blowUpToBase M).base ⁻¹' {w} = {σ w hw} := by
+      have hpre : (AlgebraicGeometry.blowUpToBase M).base ⁻¹' {w} = {σ w hw} := by
         ext z'
         simp only [Set.mem_preimage, Set.mem_singleton_iff]
         refine ⟨fun hz' => (hinjAway (σ w hw) z' (hσne w hw) ?_).symm, fun hz' => ?_⟩
         · rw [hσ w hw, hz']
         · rw [hz', hσ w hw]
       rw [← hpre]
-      exact (hWclosed w (Finset.mem_of_mem_erase hw)).preimage (blowUpToBase M).continuous
+      exact (hWclosed w (Finset.mem_of_mem_erase hw)).preimage (AlgebraicGeometry.blowUpToBase M).continuous
   · intro z hz
     rcases Finset.mem_union.mp hz with hzP | hzQ
     · obtain ⟨z₀, hz₀, rfl⟩ := hmemP z hzP
@@ -411,7 +411,7 @@ public theorem pointBlowupColengthDescent_of_local (hlocal : LocalColengthSplitt
         (hTreg z₀ (Finset.mem_filter.mp hz₀).1)
     · obtain ⟨w, hw, rfl⟩ := hmemQ z hzQ
       have := hstalkAway _ (hσne w hw)
-      refine (isRegularLocalRing_stalk_iff_of_isIso_stalkMap (blowUpToBase M) (σ w hw)).mpr ?_
+      refine (isRegularLocalRing_stalk_iff_of_isIso_stalkMap (AlgebraicGeometry.blowUpToBase M) (σ w hw)).mpr ?_
       rw [hσ w hw]
       exact hWreg w (Finset.mem_of_mem_erase hw)
   · intro z hz
@@ -422,17 +422,17 @@ public theorem pointBlowupColengthDescent_of_local (hlocal : LocalColengthSplitt
         (hTdim z₀ (Finset.mem_filter.mp hz₀).1)
     · obtain ⟨w, hw, rfl⟩ := hmemQ z hzQ
       have := hstalkAway _ (hσne w hw)
-      rw [ringKrullDim_stalk_eq_of_isIso_stalkMap (blowUpToBase M) (σ w hw), hσ w hw]
+      rw [ringKrullDim_stalk_eq_of_isIso_stalkMap (AlgebraicGeometry.blowUpToBase M) (σ w hw), hσ w hw]
       exact hWdim w (Finset.mem_of_mem_erase hw)
   · intro z hz
-    by_cases hzy : (blowUpToBase M).base z = y
+    by_cases hzy : (AlgebraicGeometry.blowUpToBase M).base z = y
     · obtain ⟨z₀, rfl⟩ := hfib hzy
       have hz₀ : z₀ ∈ (J₀.support : Set _) := by
         rwa [← hKq, Scheme.IdealSheafData.support_comap]
       refine Finset.mem_coe.mpr (Finset.mem_union_left _ ?_)
       rw [hPdef]
       exact Finset.mem_image.mpr ⟨z₀, Finset.mem_filter.mpr ⟨hTsupp hz₀, hz₀⟩, rfl⟩
-    · have hwW : (blowUpToBase M).base z ∈ W.erase y :=
+    · have hwW : (AlgebraicGeometry.blowUpToBase M).base z ∈ W.erase y :=
         Finset.mem_erase.mpr ⟨hzy, Finset.mem_coe.mp (hJW (hKsupp z hz))⟩
       have heq := hinjAway (σ _ hwW) z (hσne _ hwW) (by rw [hσ _ hwW])
       rw [← heq]
@@ -446,30 +446,30 @@ public theorem pointBlowupColengthDescent_of_local (hlocal : LocalColengthSplitt
   · refine totalColength_lt_of_split W J K P Q y hyW ?_ ?_ ?_ ?_
     · refine Finset.disjoint_left.mpr fun z hzP hzQ => ?_
       exact hQfib z hzQ (hPfib z hzP)
-    · have e1 : ∑ z ∈ P, Module.length ↥((blowUp M).presheaf.stalk z)
-            (↥((blowUp M).presheaf.stalk z) ⧸ IdealSheafData.stalk K z) =
-          ∑ z₀ ∈ T', Module.length ↥((blowUp (M.comap (Y.fromSpecStalk y))).presheaf.stalk z₀)
-            (↥((blowUp (M.comap (Y.fromSpecStalk y))).presheaf.stalk z₀) ⧸
-              IdealSheafData.stalk J₀ z₀) := by
+    · have e1 : ∑ z ∈ P, Module.length ↥((AlgebraicGeometry.blowUp M).presheaf.stalk z)
+            (↥((AlgebraicGeometry.blowUp M).presheaf.stalk z) ⧸ AlgebraicGeometry.IdealSheafData.stalk K z) =
+          ∑ z₀ ∈ T', Module.length ↥((AlgebraicGeometry.blowUp (M.comap (Y.fromSpecStalk y))).presheaf.stalk z₀)
+            (↥((AlgebraicGeometry.blowUp (M.comap (Y.fromSpecStalk y))).presheaf.stalk z₀) ⧸
+              AlgebraicGeometry.IdealSheafData.stalk J₀ z₀) := by
         rw [hPdef, Finset.sum_image fun a _ b _ h => hqemb.injective h]
         refine Finset.sum_congr rfl fun z₀ _ => ?_
         rw [← hKq]
         exact (length_stalk_quotient_comap_of_isIso_stalkMap q K z₀ (hqiso z₀)).symm
       have e2 : ∑ z₀ ∈ T', Module.length
-            ↥((blowUp (M.comap (Y.fromSpecStalk y))).presheaf.stalk z₀)
-            (↥((blowUp (M.comap (Y.fromSpecStalk y))).presheaf.stalk z₀) ⧸
-              IdealSheafData.stalk J₀ z₀) =
+            ↥((AlgebraicGeometry.blowUp (M.comap (Y.fromSpecStalk y))).presheaf.stalk z₀)
+            (↥((AlgebraicGeometry.blowUp (M.comap (Y.fromSpecStalk y))).presheaf.stalk z₀) ⧸
+              AlgebraicGeometry.IdealSheafData.stalk J₀ z₀) =
           ∑ z₀ ∈ T, Module.length
-            ↥((blowUp (M.comap (Y.fromSpecStalk y))).presheaf.stalk z₀)
-            (↥((blowUp (M.comap (Y.fromSpecStalk y))).presheaf.stalk z₀) ⧸
-              IdealSheafData.stalk J₀ z₀) := by
+            ↥((AlgebraicGeometry.blowUp (M.comap (Y.fromSpecStalk y))).presheaf.stalk z₀)
+            (↥((AlgebraicGeometry.blowUp (M.comap (Y.fromSpecStalk y))).presheaf.stalk z₀) ⧸
+              AlgebraicGeometry.IdealSheafData.stalk J₀ z₀) := by
         refine Finset.sum_subset (by rw [hT']; exact Finset.filter_subset _ _) ?_
         intro z₀ hz₀T hz₀
         refine Stacks.ResolutionOfSurfaces.length_quotient_stalk_eq_zero_of_notMem_support J₀ ?_
         intro hmem
         exact hz₀ (by rw [hT']; exact Finset.mem_filter.mpr ⟨hz₀T, hmem⟩)
       rwa [e1, e2]
-    · refine Finset.sum_bij (fun z _ => (blowUpToBase M).base z) ?_ ?_ ?_ ?_
+    · refine Finset.sum_bij (fun z _ => (AlgebraicGeometry.blowUpToBase M).base z) ?_ ?_ ?_ ?_
       · intro z hz
         obtain ⟨w, hw, rfl⟩ := hmemQ z hz
         rw [hσ w hw]
@@ -482,7 +482,7 @@ public theorem pointBlowupColengthDescent_of_local (hlocal : LocalColengthSplitt
       · intro z hz
         have := hstalkAway z (by rw [hMsupp, Set.mem_singleton_iff]; exact hQfib z hz)
         rw [← hstalkK z (hQfib z hz)]
-        exact length_stalk_quotient_comap_of_isIso_stalkMap (blowUpToBase M) J z inferInstance
+        exact length_stalk_quotient_comap_of_isIso_stalkMap (AlgebraicGeometry.blowUpToBase M) J z inferInstance
     · intro w hw
       have := hWreg w (Finset.mem_of_mem_erase hw)
       have : IsNoetherianRing ↥(Y.presheaf.stalk w) := inferInstance

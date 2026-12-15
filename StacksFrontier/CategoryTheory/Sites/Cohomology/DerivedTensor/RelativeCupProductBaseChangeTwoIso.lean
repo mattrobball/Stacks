@@ -65,7 +65,7 @@ attribute [local instance] HasDerivedCategory.standard
 
 attribute [local instance] hasLeftDerivedFunctor_pullbackOnHomotopy
 
-variable {X' X Y' Y : RingedSite.{u, u, u}}
+variable {X' X Y' Y : AlgebraicGeometry.RingedSite.{u, u, u}}
   [X'.J.HasSheafCompose (forget RingCat.{u})] [X.J.HasSheafCompose (forget RingCat.{u})]
   [Y'.J.HasSheafCompose (forget RingCat.{u})] [Y.J.HasSheafCompose (forget RingCat.{u})]
   [X'.J.HasSheafCompose (forget₂ CommRingCat.{u} RingCat.{u})]
@@ -100,8 +100,8 @@ variable {X' X Y' Y : RingedSite.{u, u, u}}
   [∀ (A B : CochainComplex (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf Y.O)) ℤ),
     HomologicalComplex.HasMapBifunctor A B
       (Stacks.SheafOfModules.Tensor.sheafTensor.{u, u, u, u, u} Y.O) (ComplexShape.up ℤ)]
-  {f : RingedToposHom X Y} {g : RingedToposHom Y' Y} {f' : RingedToposHom X' Y'}
-  {g' : RingedToposHom X' X} (s : RingedToposHom.TwoIso (g.comp f') (f.comp g'))
+  {f : AlgebraicGeometry.RingedToposHom X Y} {g : AlgebraicGeometry.RingedToposHom Y' Y} {f' : AlgebraicGeometry.RingedToposHom X' Y'}
+  {g' : AlgebraicGeometry.RingedToposHom X' X} (s : AlgebraicGeometry.RingedToposHom.TwoIso (g.comp f') (f.comp g'))
 
 /-- **[Stacks, Tag 0H9A] for a 2-commutative square of ringed topoi.** For a square
 `s : g ∘ f' ≅ f ∘ g'` of morphisms of ringed topoi and arbitrary `K`, `L` in `D(𝒪_𝒞)`, the
@@ -124,7 +124,7 @@ theorem relativeCupProduct_baseChange_square_of_twoIso
               (K, L)) :=
   Stacks.Cohomology.RelativeCupProductOnRingedTopoi.adjunctionCupProduct_baseChange_square
     (derivedAdjunction f) (derivedAdjunction f')
-    (RingedToposHom.TwoIso.derivedPullbackSquareIso s) (Iso.refl _)
+    (AlgebraicGeometry.RingedToposHom.TwoIso.derivedPullbackSquareIso s) (Iso.refl _)
     (Functor.uncurry.obj (derivedTensorProductFunctor Y.O))
     (Functor.uncurry.obj (derivedTensorProductFunctor Y'.O))
     (Functor.uncurry.obj (derivedTensorProductFunctor X.O))
@@ -133,7 +133,7 @@ theorem relativeCupProduct_baseChange_square_of_twoIso
     (Stacks.Sheaves.DerivedPullback.OfToposHom.derivedPullbackTensorIso f').hom
     (Stacks.Sheaves.DerivedPullback.OfToposHom.derivedPullbackTensorIso g).hom
     (Stacks.Sheaves.DerivedPullback.OfToposHom.derivedPullbackTensorIso g').hom K L
-    (RingedToposHom.TwoIso.tensorComparisonCompatible s _ _)
+    (AlgebraicGeometry.RingedToposHom.TwoIso.tensorComparisonCompatible s _ _)
 
 /-- **The relative cup product is carried to the one of the base change, when the base change
 map is invertible.** If the base change map of the 2-commutative square `s` is invertible at

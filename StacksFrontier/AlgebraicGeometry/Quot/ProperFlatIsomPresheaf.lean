@@ -66,15 +66,17 @@ the quasi-inverse of the equivalence of Stacks 04SG.
 * [Stacks Project, Tag 02ZB](https://stacks.math.columbia.edu/tag/02ZB)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.Opposite
 
 universe u
 
 namespace AlgebraicGeometry.ProperFlatFibre
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 attribute [local instance] isFibered
 
@@ -141,14 +143,14 @@ abbrev isomProj : (isomSub x y).toFunctor ⟶ yoneda.obj U :=
 `(Sch/U)`: its sections over `b : V ⟶ U` are the relative isomorphisms whose first component is
 `h_b`. -/
 abbrev isomFibre : (Over U)ᵒᵖ ⥤ Type u :=
-  OverShriek.fiber (𝟙 (yoneda.obj U)) (isomProj x y)
+  CategoryTheory.OverShriek.fiber (𝟙 (yoneda.obj U)) (isomProj x y)
 
 /-- **The section of the fibre of `Isom_U(Z, X)` attached to a section of `Isom(x, y)`.** An
 isomorphism `b^* x ≅ b^* y` of the fibre over `b.left` gives the relative morphism
 `AlgebraicGeometry.ProperFlatFibre.relativeSection`, which is a relative isomorphism with first
 component `h_b`. -/
 def isomSection (b : Over U)
-    (m : ((cartesianProperFlatProjection B S hS).isomPresheaf x y).obj (op b)) :
+    (m : ((CategoryTheory.Functor.isomPresheaf (cartesianProperFlatProjection B S hS) x y)).obj (op b)) :
     (isomFibre x y).obj (op b) := by
   refine ⟨⟨(relHomSections x y b.left).symm (relativeSection x y b m.val), ?_⟩, ?_⟩
   · have : IsIso m.val := m.property
@@ -166,7 +168,7 @@ def isomSection (b : Over U)
 /-- The relative morphism underlying the section of the fibre of `Isom_U(Z, X)` attached to a
 section of `Isom(x, y)` is the one the latter was attached to. -/
 theorem relHomSections_isomSection (b : Over U)
-    (m : ((cartesianProperFlatProjection B S hS).isomPresheaf x y).obj (op b)) :
+    (m : ((CategoryTheory.Functor.isomPresheaf (cartesianProperFlatProjection B S hS) x y)).obj (op b)) :
     relHomSections x y b.left (isomSection x y b m).val.val =
       relativeSection x y b m.val :=
   Equiv.apply_symm_apply _ _
@@ -195,13 +197,13 @@ theorem isomSection_bijective (b : Over U) :
 /-- Attaching a section of the fibre of `Isom_U(Z, X)` to a section of `Isom(x, y)` commutes with
 restriction along a morphism of `(Sch/U)`. -/
 theorem isomSection_naturality {b c : Over U} (h : b ⟶ c)
-    (m : ((cartesianProperFlatProjection B S hS).isomPresheaf x y).obj (op c)) :
-    isomSection x y b (((cartesianProperFlatProjection B S hS).isomPresheaf x y).map h.op m) =
+    (m : ((CategoryTheory.Functor.isomPresheaf (cartesianProperFlatProjection B S hS) x y)).obj (op c)) :
+    isomSection x y b (((CategoryTheory.Functor.isomPresheaf (cartesianProperFlatProjection B S hS) x y)).map h.op m) =
       (isomFibre x y).map h.op (isomSection x y c m) := by
   refine Subtype.ext (Subtype.ext ((relHomSections x y b.left).injective ?_))
   rw [relHomSections_isomSection]
   change relativeSection x y b
-      (Functor.morRestrict (cartesianProperFlatProjection B S hS) x y h m.val) = _
+      (CategoryTheory.Functor.morRestrict (cartesianProperFlatProjection B S hS) x y h m.val) = _
   rw [relativeSection_restrict]
   change _ = relHomSections x y b.left ((relHom x y).map h.left.op (isomSection x y c m).val.val)
   rw [Space.relativeHomSections_map, relHomSections_isomSection]
@@ -212,7 +214,7 @@ isomorphism presheaf `Isom(x, y)` of two objects of the fibre over `U` is the fi
 criterion (2) of Stacks 045G is taken up to. -/
 def isomPresheafIso :
     isomFibre x y ⋙ uliftFunctor.{u + 1, u} ≅
-      (cartesianProperFlatProjection B S hS).isomPresheaf x y ⋙ uliftFunctor.{u, u + 1} :=
+      (CategoryTheory.Functor.isomPresheaf (cartesianProperFlatProjection B S hS) x y) ⋙ uliftFunctor.{u, u + 1} :=
   (NatIso.ofComponents
     (fun W => ((Equiv.ulift.trans (Equiv.ofBijective (isomSection x y W.unop)
       (isomSection_bijective x y W.unop))).trans Equiv.ulift.symm).toIso)
@@ -226,8 +228,9 @@ end Fibre
 end AlgebraicGeometry.ProperFlatFibre
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **Criterion (2) of Stacks 045G for `Spaces'_{fp, flat, proper}`, from Stacks 0D01.** For a
 scheme `U` of the site and two objects `x`, `y` of the fibre over `U`, the isomorphism presheaf
@@ -287,3 +290,4 @@ theorem hasRepresentableDiagonal_properFlatSpacesStack_of_hilb :
 end AlgebraicGeometry.Space
 
 end
+end Stacks

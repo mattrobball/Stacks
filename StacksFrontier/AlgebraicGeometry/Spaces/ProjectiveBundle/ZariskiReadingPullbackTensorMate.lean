@@ -39,7 +39,8 @@ that no square is stated by hand.
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite MonoidalCategory
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.Opposite _root_.CategoryTheory.MonoidalCategory
 
 universe u
 
@@ -264,7 +265,7 @@ theorem comp_comp_eq_of_eq {C : Type*} [Category C] {X Y Z W : C} {f : X ⟶ Y} 
 
 /-- Uniqueness of left adjoints through an intermediate adjunction, with the right adjoint of the
 outer two respelled. -/
-theorem _root_.CategoryTheory.Adjunction.leftAdjointUniq_hom_eq_comp_of_heq {C D : Type*}
+theorem _root_.Stacks.CategoryTheory.Adjunction.leftAdjointUniq_hom_eq_comp_of_heq {C D : Type*}
     [Category C] [Category D] {F F' F'' : C ⥤ D} {G G₁ : D ⥤ C} (adj1 : F ⊣ G) (adj2 : F' ⊣ G)
     (adj3 : F'' ⊣ G) (adj1' : F ⊣ G₁) (adj3' : F'' ⊣ G₁) (hG : G = G₁) (h1 : HEq adj1 adj1')
     (h3 : HEq adj3 adj3') :
@@ -275,12 +276,13 @@ theorem _root_.CategoryTheory.Adjunction.leftAdjointUniq_hom_eq_comp_of_heq {C D
 end CategoryTheory
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 open Stacks.AlgebraicGeometry.RelativeProjQcohSheaf (ringedSpaceHom)
 
 attribute [local implicit_reducible] AlgebraicGeometry.Space.smallEtaleRingedSite
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-- The hypothesis number 1 of a threefold implication, as a proposition. -/
 abbrev HypothesisOf₃_1 {α1 α2 α3 β : Prop} (_ : α1 → α2 → α3 → β) : Prop := α1
@@ -296,7 +298,7 @@ set_option maxHeartbeats 400000 in
 Stacks 04M0, as a term whose type fixes the spelling. -/
 theorem representedReindexPullbackIsoHomEqAux (U : BigFppfOver B S hS) :
     type_of% (fun hG h1 h3 =>
-    Adjunction.leftAdjointUniq_hom_eq_comp_of_heq
+    CategoryTheory.Adjunction.leftAdjointUniq_hom_eq_comp_of_heq
       ((Stacks.Sheaves.RingedToposModules.pullbackAdjPushforwardModules
         (Stacks.SheafOfModules.reindexRingedSiteHom (SmallEtale.topology B S hS (yoneda.obj U))
           (representedSmallEtaleEquivalence B S hS U)
@@ -317,7 +319,7 @@ theorem representedReindexPullbackIsoHomEqAux (U : BigFppfOver B S hS) :
         (representedReindexHom B S hS U)).ofNatIsoRight (representedReindexPushforwardIso B S hS U))
       (representedReindexEquivalence B S hS U).toAdjunction hG h1 h3) :=
   fun hG h1 h3 =>
-  Adjunction.leftAdjointUniq_hom_eq_comp_of_heq
+  CategoryTheory.Adjunction.leftAdjointUniq_hom_eq_comp_of_heq
     ((Stacks.Sheaves.RingedToposModules.pullbackAdjPushforwardModules
       (Stacks.SheafOfModules.reindexRingedSiteHom (SmallEtale.topology B S hS (yoneda.obj U))
         (representedSmallEtaleEquivalence B S hS U)
@@ -367,7 +369,7 @@ theorem representedReindexPullbackIso_hom_eq (U : BigFppfOver B S hS) :
 theorem pullbackTensorIsoTransportRepresentedReindexAux (U : BigFppfOver B S hS)
     (P Q : _root_.SheafOfModules.{u}
       (Stacks.SheafOfModules.Tensor.ringSheaf
-        (_root_.AlgebraicGeometry.smallEtaleRingedSite (associatedBigEtaleSite B) U.left.obj
+        (AlgebraicGeometry.smallEtaleRingedSite (associatedBigEtaleSite B) U.left.obj
           U.left.property).toRingedTopos.O)) :
     type_of% (fun (hα : (representedReindexPullbackIso B S hS U).hom =
         (Stacks.SheafOfModules.pullbackModulesReindexIso (SmallEtale.topology B S hS (yoneda.obj U))
@@ -387,7 +389,7 @@ theorem pullbackTensorIsoTransportRepresentedReindexAux (U : BigFppfOver B S hS)
 theorem pullbackTensorIsoTransport_representedReindex_hom_eq (U : BigFppfOver B S hS)
     (P Q : _root_.SheafOfModules.{u}
       (Stacks.SheafOfModules.Tensor.ringSheaf
-        (_root_.AlgebraicGeometry.smallEtaleRingedSite (associatedBigEtaleSite B) U.left.obj
+        (AlgebraicGeometry.smallEtaleRingedSite (associatedBigEtaleSite B) U.left.obj
           U.left.property).toRingedTopos.O)) :
     (Stacks.SheafOfModules.pullbackTensorIsoTransport (representedReindexHom B S hS U)
       (representedReindexPullbackIso B S hS U) P Q).hom =
@@ -513,44 +515,44 @@ abbrev ConclusionOf₂₀
       α17 → α18 → α19 → α20 → β) : Prop := β
 
 variable (N M : Modules.{u, u} B S hS (yoneda.obj T) (isAlgebraicSpace_yoneda B S hS T))
-    (hN : N.IsQuasicoherentOnSite) (hM : M.IsQuasicoherentOnSite)
+    (hN : (SheafOfModules.IsQuasicoherentOnSite N)) (hM : (SheafOfModules.IsQuasicoherentOnSite M))
 
 /-- `CategoryTheory.Functor.tensor_baseChange_of_restriction_mate` at the data of
 `AlgebraicGeometry.Space.zariskiReadingTensorSquareAux`, with the data of the mate still to be
 given: a term whose type fixes the spelling. -/
 theorem zariskiReadingTensorSquareMateDataAux :
     type_of% (fun F F' hF' εN εM εNM ε'N ε'M ε'NM ε'T hε'N hε'M θN θM θNM θT L L'₁ L'₂ hL'₂ cφ' =>
-    Functor.tensor_baseChange_of_restriction_mate
+    CategoryTheory.Functor.tensor_baseChange_of_restriction_mate
       (𝒵 := ((BigFppfOver.toScheme B S hS).obj T).Modules)
-      (𝒵' := ((BigFppfOver.toScheme B S hS).obj T').Modules) (i𝒵 := Scheme.Modules.instCategory)
-      (i𝒵' := Scheme.Modules.instCategory)
+      (𝒵' := ((BigFppfOver.toScheme B S hS).obj T').Modules) (i𝒵 := AlgebraicGeometry.Scheme.Modules.instCategory)
+      (i𝒵' := AlgebraicGeometry.Scheme.Modules.instCategory)
       (Stacks.SheafOfModules.Tensor.sheafTensor.{u + 1, u, u, u, u}
         (structureSheaf B S hS (yoneda.obj T) (isAlgebraicSpace_yoneda B S hS T)))
       (Stacks.SheafOfModules.Tensor.sheafTensor.{u + 1, u, u, u, u}
         (structureSheaf B S hS (yoneda.obj T') (isAlgebraicSpace_yoneda B S hS T')))
       (Stacks.SheafOfModules.Tensor.sheafTensor.{u + 1, u, u, u, u}
-        (_root_.AlgebraicGeometry.smallEtaleRingedSite (associatedBigEtaleSite B) T.left.obj
+        (AlgebraicGeometry.smallEtaleRingedSite (associatedBigEtaleSite B) T.left.obj
           T.left.property).toRingedTopos.O)
       (Stacks.SheafOfModules.Tensor.sheafTensor.{u + 1, u, u, u, u}
-        (_root_.AlgebraicGeometry.smallEtaleRingedSite (associatedBigEtaleSite B) T'.left.obj
+        (AlgebraicGeometry.smallEtaleRingedSite (associatedBigEtaleSite B) T'.left.obj
           T'.left.property).toRingedTopos.O)
       (Stacks.SheafOfModules.Tensor.sheafTensor.{u, u, u, u, u}
-        ((BigFppfOver.toScheme B S hS).obj T).zariskiRingedSite.toRingedTopos.O)
+        (AlgebraicGeometry.Scheme.zariskiRingedSite ((BigFppfOver.toScheme B S hS).obj T)).toRingedTopos.O)
       (Stacks.SheafOfModules.Tensor.sheafTensor.{u, u, u, u, u}
-        ((BigFppfOver.toScheme B S hS).obj T').zariskiRingedSite.toRingedTopos.O)
+        (AlgebraicGeometry.Scheme.zariskiRingedSite ((BigFppfOver.toScheme B S hS).obj T')).toRingedTopos.O)
       (representedReindexEquivalenceTopos T).inverse (representedReindexEquivalenceTopos T').inverse
-      (_root_.AlgebraicGeometry.SmallEtale.restrictModule (associatedBigEtaleSite B)
+      (SmallEtale.restrictModule (associatedBigEtaleSite B)
         ((BigFppfOver.toScheme B S hS).obj T) T.left.property)
-      (_root_.AlgebraicGeometry.SmallEtale.restrictModule (associatedBigEtaleSite B)
+      (SmallEtale.restrictModule (associatedBigEtaleSite B)
         ((BigFppfOver.toScheme B S hS).obj T') T'.left.property)
       (zariskiReadingFunctor T) (zariskiReadingFunctor T')
-      (Scheme.Modules.pullback ((BigFppfOver.toScheme B S hS).map h))
+      (AlgebraicGeometry.Scheme.Modules.pullback ((BigFppfOver.toScheme B S hS).map h))
       (smallEtaleRingedSiteHom (associatedBigEtaleSite B)
         h.left).toRingedToposSiteHom.pullbackToposGeneral
       (smallEtaleRingedToposModulesHom B S hS (representedSpaceMap B S hS h)).pullbackModules
       (fun X => (zariskiReadingIsoTopos T).app X) (fun X => (zariskiReadingIsoTopos T').app X)
       N M (fun X => (zariskiReadingPullbackHom h).app X)
-      (fun X => Adjunction.equivalenceMateApp (representedReindexEquivalenceTopos T)
+      (fun X => CategoryTheory.Adjunction.equivalenceMateApp (representedReindexEquivalenceTopos T)
         (representedReindexEquivalenceTopos T')
         (representedSquareFactorizationIso B S hS h
           (relativelyRepresentable_yoneda_map B S hS h)).hom X)
@@ -562,7 +564,7 @@ theorem zariskiReadingTensorSquareMateDataAux :
         (isQuasicoherentOnSite_representedReindexEquivalenceTopos_inverse T _
           (isQuasicoherentOnSite_sheafTensor_yoneda N M hN hM)))).hom
       ((zariskiReadingRestrictPullbackIso h _
-        (_root_.AlgebraicGeometry.SmallEtale.isQuasicoherentOnSite_sheafTensor
+        (SmallEtale.isQuasicoherentOnSite_sheafTensor
           (associatedBigEtaleSite B) T.left.obj T.left.property _ _
           (isQuasicoherentOnSite_representedReindexEquivalenceTopos_inverse T N hN)
           (isQuasicoherentOnSite_representedReindexEquivalenceTopos_inverse T M hM)))).hom
@@ -597,36 +599,36 @@ theorem zariskiReadingTensorSquareMateDataAux :
       (zariskiReadingEtaleBaseChangeTensorIso h _ _).hom
       F F' hF' εN εM εNM ε'N ε'M ε'NM ε'T hε'N hε'M θN θM θNM θT L L'₁ L'₂ hL'₂ cφ') :=
   fun F F' hF' εN εM εNM ε'N ε'M ε'NM ε'T hε'N hε'M θN θM θNM θT L L'₁ L'₂ hL'₂ cφ' =>
-  Functor.tensor_baseChange_of_restriction_mate (𝒵 := ((BigFppfOver.toScheme B S hS).obj T).Modules)
-    (𝒵' := ((BigFppfOver.toScheme B S hS).obj T').Modules) (i𝒵 := Scheme.Modules.instCategory)
-    (i𝒵' := Scheme.Modules.instCategory)
+  CategoryTheory.Functor.tensor_baseChange_of_restriction_mate (𝒵 := ((BigFppfOver.toScheme B S hS).obj T).Modules)
+    (𝒵' := ((BigFppfOver.toScheme B S hS).obj T').Modules) (i𝒵 := AlgebraicGeometry.Scheme.Modules.instCategory)
+    (i𝒵' := AlgebraicGeometry.Scheme.Modules.instCategory)
     (Stacks.SheafOfModules.Tensor.sheafTensor.{u + 1, u, u, u, u}
       (structureSheaf B S hS (yoneda.obj T) (isAlgebraicSpace_yoneda B S hS T)))
     (Stacks.SheafOfModules.Tensor.sheafTensor.{u + 1, u, u, u, u}
       (structureSheaf B S hS (yoneda.obj T') (isAlgebraicSpace_yoneda B S hS T')))
     (Stacks.SheafOfModules.Tensor.sheafTensor.{u + 1, u, u, u, u}
-      (_root_.AlgebraicGeometry.smallEtaleRingedSite (associatedBigEtaleSite B) T.left.obj
+      (AlgebraicGeometry.smallEtaleRingedSite (associatedBigEtaleSite B) T.left.obj
         T.left.property).toRingedTopos.O)
     (Stacks.SheafOfModules.Tensor.sheafTensor.{u + 1, u, u, u, u}
-      (_root_.AlgebraicGeometry.smallEtaleRingedSite (associatedBigEtaleSite B) T'.left.obj
+      (AlgebraicGeometry.smallEtaleRingedSite (associatedBigEtaleSite B) T'.left.obj
         T'.left.property).toRingedTopos.O)
     (Stacks.SheafOfModules.Tensor.sheafTensor.{u, u, u, u, u}
-      ((BigFppfOver.toScheme B S hS).obj T).zariskiRingedSite.toRingedTopos.O)
+      (AlgebraicGeometry.Scheme.zariskiRingedSite ((BigFppfOver.toScheme B S hS).obj T)).toRingedTopos.O)
     (Stacks.SheafOfModules.Tensor.sheafTensor.{u, u, u, u, u}
-      ((BigFppfOver.toScheme B S hS).obj T').zariskiRingedSite.toRingedTopos.O)
+      (AlgebraicGeometry.Scheme.zariskiRingedSite ((BigFppfOver.toScheme B S hS).obj T')).toRingedTopos.O)
     (representedReindexEquivalenceTopos T).inverse (representedReindexEquivalenceTopos T').inverse
-    (_root_.AlgebraicGeometry.SmallEtale.restrictModule (associatedBigEtaleSite B)
+    (SmallEtale.restrictModule (associatedBigEtaleSite B)
       ((BigFppfOver.toScheme B S hS).obj T) T.left.property)
-    (_root_.AlgebraicGeometry.SmallEtale.restrictModule (associatedBigEtaleSite B)
+    (SmallEtale.restrictModule (associatedBigEtaleSite B)
       ((BigFppfOver.toScheme B S hS).obj T') T'.left.property)
     (zariskiReadingFunctor T) (zariskiReadingFunctor T')
-    (Scheme.Modules.pullback ((BigFppfOver.toScheme B S hS).map h))
+    (AlgebraicGeometry.Scheme.Modules.pullback ((BigFppfOver.toScheme B S hS).map h))
     (smallEtaleRingedSiteHom (associatedBigEtaleSite B)
       h.left).toRingedToposSiteHom.pullbackToposGeneral
     (smallEtaleRingedToposModulesHom B S hS (representedSpaceMap B S hS h)).pullbackModules
     (fun X => (zariskiReadingIsoTopos T).app X) (fun X => (zariskiReadingIsoTopos T').app X)
     N M (fun X => (zariskiReadingPullbackHom h).app X)
-    (fun X => Adjunction.equivalenceMateApp (representedReindexEquivalenceTopos T)
+    (fun X => CategoryTheory.Adjunction.equivalenceMateApp (representedReindexEquivalenceTopos T)
       (representedReindexEquivalenceTopos T')
       (representedSquareFactorizationIso B S hS h
         (relativelyRepresentable_yoneda_map B S hS h)).hom X)
@@ -638,7 +640,7 @@ theorem zariskiReadingTensorSquareMateDataAux :
       (isQuasicoherentOnSite_representedReindexEquivalenceTopos_inverse T _
         (isQuasicoherentOnSite_sheafTensor_yoneda N M hN hM)))).hom
     ((zariskiReadingRestrictPullbackIso h _
-      (_root_.AlgebraicGeometry.SmallEtale.isQuasicoherentOnSite_sheafTensor
+      (SmallEtale.isQuasicoherentOnSite_sheafTensor
         (associatedBigEtaleSite B) T.left.obj T.left.property _ _
         (isQuasicoherentOnSite_representedReindexEquivalenceTopos_inverse T N hN)
         (isQuasicoherentOnSite_representedReindexEquivalenceTopos_inverse T M hM)))).hom
@@ -805,3 +807,4 @@ theorem zariskiReadingTensorSquareMate_20 :
 
 
 end AlgebraicGeometry.Space
+end Stacks

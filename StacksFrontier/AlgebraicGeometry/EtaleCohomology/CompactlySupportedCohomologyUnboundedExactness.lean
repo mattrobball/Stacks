@@ -183,7 +183,7 @@ end Stacks.Injectives.KInjectiveResolution
 
 namespace Stacks.EtaleCohomology
 
-open AlgebraicGeometry Stacks.Injectives.KInjectiveResolution
+open _root_.AlgebraicGeometry Stacks.Injectives.KInjectiveResolution
 
 attribute [local instance] HasDerivedCategory.standard
 

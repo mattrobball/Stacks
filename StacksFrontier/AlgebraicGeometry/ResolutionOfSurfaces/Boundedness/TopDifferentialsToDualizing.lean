@@ -150,26 +150,26 @@ and the duality isomorphism of that blowup. -/
 public structure BlowupDualizingData {S₀ S : Scheme.{u}} (p : S ⟶ S₀) (n : ℤ)
     (ω : (W : Scheme.{u}) → (W ⟶ S) → W.Modules) where
   /-- The source's `ω_A = Ω^r_{A/A₀}`. -/
-  baseIso : ω S (𝟙 S) ≅ Scheme.Hom.relativeDifferentialForms (𝟙 S ≫ p) n
+  baseIso : ω S (𝟙 S) ≅ AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms (𝟙 S ≫ p) n
   /-- `Ω^n_{S/S₀}` is reflexive. For `Ω_{A/A₀}` free of rank `n` the module `ω_A` is invertible,
   hence reflexive. -/
-  isReflexive_base : IsReflexive (Scheme.Hom.relativeDifferentialForms (𝟙 S ≫ p) n)
+  isReflexive_base : IsReflexive (AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms (𝟙 S ≫ p) n)
   /-- The direct image along a blowup in a closed point of the reflexive hull of the top forms is
   the reflexive hull of the top forms downstairs: [Stacks, Tags 0AGS, 0B4L, 0B3T]. -/
   pushforwardIso : ∀ (W : Scheme.{u}) (h : W ⟶ S) (w : W) (hw : IsClosed ({w} : Set W)),
       (Scheme.Modules.pushforward
-            (blowUpToBase (Scheme.IdealSheafData.vanishingIdeal ⟨{w}, hw⟩))).obj
-          (reflexiveHull (Scheme.Hom.relativeDifferentialForms
-            ((blowUpToBase (Scheme.IdealSheafData.vanishingIdeal ⟨{w}, hw⟩) ≫ h) ≫ p) n)) ≅
-        reflexiveHull (Scheme.Hom.relativeDifferentialForms (h ≫ p) n)
+            (AlgebraicGeometry.blowUpToBase (Scheme.IdealSheafData.vanishingIdeal ⟨{w}, hw⟩))).obj
+          (reflexiveHull (AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms
+            ((AlgebraicGeometry.blowUpToBase (Scheme.IdealSheafData.vanishingIdeal ⟨{w}, hw⟩) ≫ h) ≫ p) n)) ≅
+        reflexiveHull (AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms (h ≫ p) n)
   /-- Duality for a blowup in a closed point: `ω_{X'} = b^!ω_X`, in the form
   `Hom_{X'}(F, ω_{X'}) ≃ Hom_X(b_*F, ω_X)`. See [Stacks, Section 0AU3]. -/
   dualityEquiv : ∀ (W : Scheme.{u}) (h : W ⟶ S) (w : W) (hw : IsClosed ({w} : Set W))
-      (F : (blowUp (Scheme.IdealSheafData.vanishingIdeal ⟨{w}, hw⟩)).Modules),
-      (F ⟶ ω (blowUp (Scheme.IdealSheafData.vanishingIdeal ⟨{w}, hw⟩))
-            (blowUpToBase (Scheme.IdealSheafData.vanishingIdeal ⟨{w}, hw⟩) ≫ h)) ≃
+      (F : (AlgebraicGeometry.blowUp (Scheme.IdealSheafData.vanishingIdeal ⟨{w}, hw⟩)).Modules),
+      (F ⟶ ω (AlgebraicGeometry.blowUp (Scheme.IdealSheafData.vanishingIdeal ⟨{w}, hw⟩))
+            (AlgebraicGeometry.blowUpToBase (Scheme.IdealSheafData.vanishingIdeal ⟨{w}, hw⟩) ≫ h)) ≃
         ((Scheme.Modules.pushforward
-            (blowUpToBase (Scheme.IdealSheafData.vanishingIdeal ⟨{w}, hw⟩))).obj F ⟶ ω W h)
+            (AlgebraicGeometry.blowUpToBase (Scheme.IdealSheafData.vanishingIdeal ⟨{w}, hw⟩))).obj F ⟶ ω W h)
 
 namespace BlowupDualizingData
 
@@ -179,22 +179,22 @@ variable {S₀ S : Scheme.{u}} {p : S ⟶ S₀} {n : ℤ}
 /-- The identification of `(Ω^n_{S/S₀})^{**}` with `ω_S`, the base case of the construction: the
 canonical map to the reflexive hull is invertible, and `ω_S` is `Ω^n_{S/S₀}`. -/
 public def baseHom :
-    reflexiveHull (Scheme.Hom.relativeDifferentialForms (𝟙 S ≫ p) n) ⟶ ω S (𝟙 S) :=
-  haveI : IsIso (toReflexiveHull (Scheme.Hom.relativeDifferentialForms (𝟙 S ≫ p) n)).val :=
+    reflexiveHull (AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms (𝟙 S ≫ p) n) ⟶ ω S (𝟙 S) :=
+  haveI : IsIso (toReflexiveHull (AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms (𝟙 S ≫ p) n)).val :=
     (isReflexive_iff_isIso_toReflexiveHull
-      (Scheme.Hom.relativeDifferentialForms (𝟙 S ≫ p) n)).mp D.isReflexive_base
-  inv (toReflexiveHull (Scheme.Hom.relativeDifferentialForms (𝟙 S ≫ p) n)).val ≫ D.baseIso.inv
+      (AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms (𝟙 S ≫ p) n)).mp D.isReflexive_base
+  inv (toReflexiveHull (AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms (𝟙 S ≫ p) n)).val ≫ D.baseIso.inv
 
 /-- The canonical map to the reflexive hull of the top forms of `S` is invertible. -/
 private theorem isIso_toReflexiveHull (D : BlowupDualizingData p n ω) :
-    IsIso (toReflexiveHull (Scheme.Hom.relativeDifferentialForms (𝟙 S ≫ p) n)).val :=
+    IsIso (toReflexiveHull (AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms (𝟙 S ≫ p) n)).val :=
   (isReflexive_iff_isIso_toReflexiveHull _).mp D.isReflexive_base
 
 /-- The base map is the given identification: precomposing it with the canonical map to the
 reflexive hull recovers `ω_S = Ω^n_{S/S₀}`. In particular the induction is anchored at that
 identification and not at an arbitrary map. -/
 public theorem toReflexiveHull_comp_baseHom :
-    (toReflexiveHull (Scheme.Hom.relativeDifferentialForms (𝟙 S ≫ p) n)).val ≫ D.baseHom =
+    (toReflexiveHull (AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms (𝟙 S ≫ p) n)).val ≫ D.baseHom =
       D.baseIso.inv := by
   have := D.isIso_toReflexiveHull
   exact IsIso.hom_inv_id_assoc _ _
@@ -203,11 +203,11 @@ public theorem toReflexiveHull_comp_baseHom :
 module is carried along a blowup in a closed point by the duality isomorphism of that blowup,
 applied to the composite with the direct-image identification. -/
 public def step {W : Scheme.{u}} (h : W ⟶ S) (w : W) (hw : IsClosed ({w} : Set W))
-    (φ : reflexiveHull (Scheme.Hom.relativeDifferentialForms (h ≫ p) n) ⟶ ω W h) :
-    reflexiveHull (Scheme.Hom.relativeDifferentialForms
-        ((blowUpToBase (Scheme.IdealSheafData.vanishingIdeal ⟨{w}, hw⟩) ≫ h) ≫ p) n) ⟶
-      ω (blowUp (Scheme.IdealSheafData.vanishingIdeal ⟨{w}, hw⟩))
-        (blowUpToBase (Scheme.IdealSheafData.vanishingIdeal ⟨{w}, hw⟩) ≫ h) :=
+    (φ : reflexiveHull (AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms (h ≫ p) n) ⟶ ω W h) :
+    reflexiveHull (AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms
+        ((AlgebraicGeometry.blowUpToBase (Scheme.IdealSheafData.vanishingIdeal ⟨{w}, hw⟩) ≫ h) ≫ p) n) ⟶
+      ω (AlgebraicGeometry.blowUp (Scheme.IdealSheafData.vanishingIdeal ⟨{w}, hw⟩))
+        (AlgebraicGeometry.blowUpToBase (Scheme.IdealSheafData.vanishingIdeal ⟨{w}, hw⟩) ≫ h) :=
   (D.dualityEquiv W h w hw _).symm ((D.pushforwardIso W h w hw).hom ≫ φ)
 
 /-- The map produced by one step corresponds under the duality isomorphism of the blowup to the
@@ -216,7 +216,7 @@ blowups is coherent, and hence in which it extends the identification of `ω_S` 
 `(Ω^n_{S/S₀})^{**}` fixed by `baseHom`. -/
 public theorem dualityEquiv_step {W : Scheme.{u}} (h : W ⟶ S) (w : W)
     (hw : IsClosed ({w} : Set W))
-    (φ : reflexiveHull (Scheme.Hom.relativeDifferentialForms (h ≫ p) n) ⟶ ω W h) :
+    (φ : reflexiveHull (AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms (h ≫ p) n) ⟶ ω W h) :
     D.dualityEquiv W h w hw _ (D.step h w hw φ) = (D.pushforwardIso W h w hw).hom ≫ φ :=
   (D.dualityEquiv W h w hw _).apply_symm_apply _
 
@@ -242,23 +242,23 @@ particular the zero morphism satisfies it only if `baseIso.inv` is zero. -/
 public inductive BlowupDualizingData.ExtendsIdentification {S₀ S : Scheme.{u}} {p : S ⟶ S₀}
     {n : ℤ} {ω : (W : Scheme.{u}) → (W ⟶ S) → W.Modules} (D : BlowupDualizingData p n ω) :
     ∀ {X : Scheme.{u}} {f : X ⟶ S},
-      (reflexiveHull (Scheme.Hom.relativeDifferentialForms (f ≫ p) n) ⟶ ω X f) → Prop
+      (reflexiveHull (AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms (f ≫ p) n) ⟶ ω X f) → Prop
   /-- At the bottom stage the map restricts to the given identification of `ω_S` with
   `Ω^n_{S/S₀}` along the canonical map to the reflexive hull. -/
-  | base {φ : reflexiveHull (Scheme.Hom.relativeDifferentialForms (𝟙 S ≫ p) n) ⟶ ω S (𝟙 S)}
-      (hφ : (toReflexiveHull (Scheme.Hom.relativeDifferentialForms (𝟙 S ≫ p) n)).val ≫ φ =
+  | base {φ : reflexiveHull (AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms (𝟙 S ≫ p) n) ⟶ ω S (𝟙 S)}
+      (hφ : (toReflexiveHull (AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms (𝟙 S ≫ p) n)).val ≫ φ =
         D.baseIso.inv) :
       D.ExtendsIdentification φ
   /-- At a blowup in a closed point the map corresponds, under the duality isomorphism of that
   blowup, to a map of the previous stage with the same property composed with the direct-image
   identification of the top forms. -/
   | step {W : Scheme.{u}} {h : W ⟶ S}
-      {φ : reflexiveHull (Scheme.Hom.relativeDifferentialForms (h ≫ p) n) ⟶ ω W h}
+      {φ : reflexiveHull (AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms (h ≫ p) n) ⟶ ω W h}
       (hφ : D.ExtendsIdentification φ) (w : W) (hw : IsClosed ({w} : Set W))
-      {ψ : reflexiveHull (Scheme.Hom.relativeDifferentialForms
-            ((blowUpToBase (Scheme.IdealSheafData.vanishingIdeal ⟨{w}, hw⟩) ≫ h) ≫ p) n) ⟶
-          ω (blowUp (Scheme.IdealSheafData.vanishingIdeal ⟨{w}, hw⟩))
-            (blowUpToBase (Scheme.IdealSheafData.vanishingIdeal ⟨{w}, hw⟩) ≫ h)}
+      {ψ : reflexiveHull (AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms
+            ((AlgebraicGeometry.blowUpToBase (Scheme.IdealSheafData.vanishingIdeal ⟨{w}, hw⟩) ≫ h) ≫ p) n) ⟶
+          ω (AlgebraicGeometry.blowUp (Scheme.IdealSheafData.vanishingIdeal ⟨{w}, hw⟩))
+            (AlgebraicGeometry.blowUpToBase (Scheme.IdealSheafData.vanishingIdeal ⟨{w}, hw⟩) ≫ h)}
       (hψ : D.dualityEquiv W h w hw _ ψ = (D.pushforwardIso W h w hw).hom ≫ φ) :
       D.ExtendsIdentification ψ
 
@@ -268,8 +268,8 @@ canonical map to the reflexive hull, that map being invertible by `isReflexive_b
 public theorem BlowupDualizingData.eq_baseHom_of_toReflexiveHull_comp {S₀ S : Scheme.{u}}
     {p : S ⟶ S₀} {n : ℤ} {ω : (W : Scheme.{u}) → (W ⟶ S) → W.Modules}
     (D : BlowupDualizingData p n ω)
-    {φ : reflexiveHull (Scheme.Hom.relativeDifferentialForms (𝟙 S ≫ p) n) ⟶ ω S (𝟙 S)}
-    (hφ : (toReflexiveHull (Scheme.Hom.relativeDifferentialForms (𝟙 S ≫ p) n)).val ≫ φ =
+    {φ : reflexiveHull (AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms (𝟙 S ≫ p) n) ⟶ ω S (𝟙 S)}
+    (hφ : (toReflexiveHull (AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms (𝟙 S ≫ p) n)).val ≫ φ =
       D.baseIso.inv) :
     φ = D.baseHom := by
   have := D.isIso_toReflexiveHull
@@ -282,11 +282,11 @@ duality isomorphism, that isomorphism being a bijection. -/
 public theorem BlowupDualizingData.eq_step_of_dualityEquiv {S₀ S : Scheme.{u}} {p : S ⟶ S₀}
     {n : ℤ} {ω : (W : Scheme.{u}) → (W ⟶ S) → W.Modules} (D : BlowupDualizingData p n ω)
     {W : Scheme.{u}} (h : W ⟶ S) (w : W) (hw : IsClosed ({w} : Set W))
-    (φ : reflexiveHull (Scheme.Hom.relativeDifferentialForms (h ≫ p) n) ⟶ ω W h)
-    {ψ : reflexiveHull (Scheme.Hom.relativeDifferentialForms
-          ((blowUpToBase (Scheme.IdealSheafData.vanishingIdeal ⟨{w}, hw⟩) ≫ h) ≫ p) n) ⟶
-        ω (blowUp (Scheme.IdealSheafData.vanishingIdeal ⟨{w}, hw⟩))
-          (blowUpToBase (Scheme.IdealSheafData.vanishingIdeal ⟨{w}, hw⟩) ≫ h)}
+    (φ : reflexiveHull (AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms (h ≫ p) n) ⟶ ω W h)
+    {ψ : reflexiveHull (AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms
+          ((AlgebraicGeometry.blowUpToBase (Scheme.IdealSheafData.vanishingIdeal ⟨{w}, hw⟩) ≫ h) ≫ p) n) ⟶
+        ω (AlgebraicGeometry.blowUp (Scheme.IdealSheafData.vanishingIdeal ⟨{w}, hw⟩))
+          (AlgebraicGeometry.blowUpToBase (Scheme.IdealSheafData.vanishingIdeal ⟨{w}, hw⟩) ≫ h)}
     (hψ : D.dualityEquiv W h w hw _ ψ = (D.pushforwardIso W h w hw).hom ≫ φ) :
     ψ = D.step h w hw φ := by
   have hsymm := (D.dualityEquiv W h w hw _).symm_apply_apply ψ
@@ -324,7 +324,7 @@ public theorem exists_extendsIdentification_hom_reflexiveHull_dualizing {S₀ S 
     {p : S ⟶ S₀} {n : ℤ} {ω : (W : Scheme.{u}) → (W ⟶ S) → W.Modules}
     (D : BlowupDualizingData p n ω)
     {T : Set S} {X : Scheme.{u}} {f : X ⟶ S} (hf : PointBlowupChain S T X f) :
-    ∃ φ : reflexiveHull (Scheme.Hom.relativeDifferentialForms (f ≫ p) n) ⟶ ω X f,
+    ∃ φ : reflexiveHull (AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms (f ≫ p) n) ⟶ ω X f,
       D.ExtendsIdentification φ := by
   induction hf with
   | refl => exact ⟨D.baseHom, .base D.toReflexiveHull_comp_baseHom⟩
@@ -347,7 +347,7 @@ public theorem nonempty_hom_reflexiveHull_relativeDifferentialForms_dualizing
     {S₀ S : Scheme.{u}} {p : S ⟶ S₀} {n : ℤ}
     {ω : (W : Scheme.{u}) → (W ⟶ S) → W.Modules} (D : BlowupDualizingData p n ω)
     {T : Set S} {X : Scheme.{u}} {f : X ⟶ S} (hf : PointBlowupChain S T X f) :
-    Nonempty (reflexiveHull (Scheme.Hom.relativeDifferentialForms (f ≫ p) n) ⟶ ω X f) :=
+    Nonempty (reflexiveHull (AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms (f ≫ p) n) ⟶ ω X f) :=
   let ⟨φ, _⟩ := exists_extendsIdentification_hom_reflexiveHull_dualizing D hf
   ⟨φ⟩
 
@@ -367,13 +367,13 @@ public theorem isReflexive_relativeDifferentialForms_of_isFiniteLocallyFreeOfRan
     {S₀ S : Scheme.{u}} [AlgebraicGeometry.IsIntegral S] [IsLocallyNoetherian S]
     (q : S ⟶ S₀) (r : ℕ)
     (hfree : AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u}
-      (Scheme.Hom.relativeDifferentials q) r) :
-    IsReflexive (Scheme.Hom.relativeDifferentialForms q (r : ℤ)) :=
+      (AlgebraicGeometry.Scheme.Hom.relativeDifferentials q) r) :
+    IsReflexive (AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms q (r : ℤ)) :=
   have := hfree
   have : AlgebraicGeometry.SheafOfModules.IsInvertible S.sheaf.obj S.ringCatSheaf.property
-      (Scheme.Hom.relativeDifferentialForms q (r : ℤ)) :=
-    (Scheme.Modules.isInvertible_exteriorPower_self
-      (Scheme.Hom.relativeDifferentials q) r).toAlgebraicGeometry
+      (AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms q (r : ℤ)) :=
+    (AlgebraicGeometry.Scheme.Modules.isInvertible_exteriorPower_self
+      (AlgebraicGeometry.Scheme.Hom.relativeDifferentials q) r).toAlgebraicGeometry
   AlgebraicGeometry.isReflexive_of_isInvertible S _
 
 /-- **The inputs of the construction, assembled from the source's hypothesis on the
@@ -391,21 +391,21 @@ public def BlowupDualizingData.ofIsFiniteLocallyFreeOfRank {S₀ S : Scheme.{u}}
     [AlgebraicGeometry.IsIntegral S] [IsLocallyNoetherian S] {p : S ⟶ S₀} {r : ℕ}
     {ω : (W : Scheme.{u}) → (W ⟶ S) → W.Modules}
     (hfree : AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u}
-      (Scheme.Hom.relativeDifferentials p) r)
-    (baseIso : ω S (𝟙 S) ≅ Scheme.Hom.relativeDifferentialForms (𝟙 S ≫ p) (r : ℤ))
+      (AlgebraicGeometry.Scheme.Hom.relativeDifferentials p) r)
+    (baseIso : ω S (𝟙 S) ≅ AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms (𝟙 S ≫ p) (r : ℤ))
     (pushforwardIso : ∀ (W : Scheme.{u}) (h : W ⟶ S) (w : W) (hw : IsClosed ({w} : Set W)),
       (Scheme.Modules.pushforward
-            (blowUpToBase (Scheme.IdealSheafData.vanishingIdeal ⟨{w}, hw⟩))).obj
-          (reflexiveHull (Scheme.Hom.relativeDifferentialForms
-            ((blowUpToBase (Scheme.IdealSheafData.vanishingIdeal ⟨{w}, hw⟩) ≫ h) ≫ p)
+            (AlgebraicGeometry.blowUpToBase (Scheme.IdealSheafData.vanishingIdeal ⟨{w}, hw⟩))).obj
+          (reflexiveHull (AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms
+            ((AlgebraicGeometry.blowUpToBase (Scheme.IdealSheafData.vanishingIdeal ⟨{w}, hw⟩) ≫ h) ≫ p)
               (r : ℤ))) ≅
-        reflexiveHull (Scheme.Hom.relativeDifferentialForms (h ≫ p) (r : ℤ)))
+        reflexiveHull (AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms (h ≫ p) (r : ℤ)))
     (dualityEquiv : ∀ (W : Scheme.{u}) (h : W ⟶ S) (w : W) (hw : IsClosed ({w} : Set W))
-      (F : (blowUp (Scheme.IdealSheafData.vanishingIdeal ⟨{w}, hw⟩)).Modules),
-      (F ⟶ ω (blowUp (Scheme.IdealSheafData.vanishingIdeal ⟨{w}, hw⟩))
-            (blowUpToBase (Scheme.IdealSheafData.vanishingIdeal ⟨{w}, hw⟩) ≫ h)) ≃
+      (F : (AlgebraicGeometry.blowUp (Scheme.IdealSheafData.vanishingIdeal ⟨{w}, hw⟩)).Modules),
+      (F ⟶ ω (AlgebraicGeometry.blowUp (Scheme.IdealSheafData.vanishingIdeal ⟨{w}, hw⟩))
+            (AlgebraicGeometry.blowUpToBase (Scheme.IdealSheafData.vanishingIdeal ⟨{w}, hw⟩) ≫ h)) ≃
         ((Scheme.Modules.pushforward
-            (blowUpToBase (Scheme.IdealSheafData.vanishingIdeal ⟨{w}, hw⟩))).obj F ⟶ ω W h)) :
+            (AlgebraicGeometry.blowUpToBase (Scheme.IdealSheafData.vanishingIdeal ⟨{w}, hw⟩))).obj F ⟶ ω W h)) :
     BlowupDualizingData p (r : ℤ) ω where
   baseIso := baseIso
   isReflexive_base :=
@@ -427,23 +427,23 @@ public theorem exists_extendsIdentification_of_isFiniteLocallyFreeOfRank {S₀ S
     [AlgebraicGeometry.IsIntegral S] [IsLocallyNoetherian S] {p : S ⟶ S₀} {r : ℕ}
     {ω : (W : Scheme.{u}) → (W ⟶ S) → W.Modules}
     (hfree : AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u}
-      (Scheme.Hom.relativeDifferentials p) r)
-    (baseIso : ω S (𝟙 S) ≅ Scheme.Hom.relativeDifferentialForms (𝟙 S ≫ p) (r : ℤ))
+      (AlgebraicGeometry.Scheme.Hom.relativeDifferentials p) r)
+    (baseIso : ω S (𝟙 S) ≅ AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms (𝟙 S ≫ p) (r : ℤ))
     (pushforwardIso : ∀ (W : Scheme.{u}) (h : W ⟶ S) (w : W) (hw : IsClosed ({w} : Set W)),
       (Scheme.Modules.pushforward
-            (blowUpToBase (Scheme.IdealSheafData.vanishingIdeal ⟨{w}, hw⟩))).obj
-          (reflexiveHull (Scheme.Hom.relativeDifferentialForms
-            ((blowUpToBase (Scheme.IdealSheafData.vanishingIdeal ⟨{w}, hw⟩) ≫ h) ≫ p)
+            (AlgebraicGeometry.blowUpToBase (Scheme.IdealSheafData.vanishingIdeal ⟨{w}, hw⟩))).obj
+          (reflexiveHull (AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms
+            ((AlgebraicGeometry.blowUpToBase (Scheme.IdealSheafData.vanishingIdeal ⟨{w}, hw⟩) ≫ h) ≫ p)
               (r : ℤ))) ≅
-        reflexiveHull (Scheme.Hom.relativeDifferentialForms (h ≫ p) (r : ℤ)))
+        reflexiveHull (AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms (h ≫ p) (r : ℤ)))
     (dualityEquiv : ∀ (W : Scheme.{u}) (h : W ⟶ S) (w : W) (hw : IsClosed ({w} : Set W))
-      (F : (blowUp (Scheme.IdealSheafData.vanishingIdeal ⟨{w}, hw⟩)).Modules),
-      (F ⟶ ω (blowUp (Scheme.IdealSheafData.vanishingIdeal ⟨{w}, hw⟩))
-            (blowUpToBase (Scheme.IdealSheafData.vanishingIdeal ⟨{w}, hw⟩) ≫ h)) ≃
+      (F : (AlgebraicGeometry.blowUp (Scheme.IdealSheafData.vanishingIdeal ⟨{w}, hw⟩)).Modules),
+      (F ⟶ ω (AlgebraicGeometry.blowUp (Scheme.IdealSheafData.vanishingIdeal ⟨{w}, hw⟩))
+            (AlgebraicGeometry.blowUpToBase (Scheme.IdealSheafData.vanishingIdeal ⟨{w}, hw⟩) ≫ h)) ≃
         ((Scheme.Modules.pushforward
-            (blowUpToBase (Scheme.IdealSheafData.vanishingIdeal ⟨{w}, hw⟩))).obj F ⟶ ω W h))
+            (AlgebraicGeometry.blowUpToBase (Scheme.IdealSheafData.vanishingIdeal ⟨{w}, hw⟩))).obj F ⟶ ω W h))
     {T : Set S} {X : Scheme.{u}} {f : X ⟶ S} (hf : PointBlowupChain S T X f) :
-    ∃ φ : reflexiveHull (Scheme.Hom.relativeDifferentialForms (f ≫ p) (r : ℤ)) ⟶ ω X f,
+    ∃ φ : reflexiveHull (AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms (f ≫ p) (r : ℤ)) ⟶ ω X f,
       (BlowupDualizingData.ofIsFiniteLocallyFreeOfRank hfree baseIso pushforwardIso
         dualityEquiv).ExtendsIdentification φ :=
   exists_extendsIdentification_hom_reflexiveHull_dualizing _ hf

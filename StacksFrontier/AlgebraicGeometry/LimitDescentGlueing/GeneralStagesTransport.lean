@@ -36,40 +36,42 @@ quasi-separatedness that are preserved when such a model is moved along an affin
 
 @[expose] public section
 
+namespace Stacks
 universe v uI u
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.InitiallySmall TopologicalSpace
+open _root_.CategoryTheory _root_.CategoryTheory.Limits CategoryTheory.InitiallySmall _root_.TopologicalSpace
 
 namespace AlgebraicGeometry.LimitDescent
+open scoped _root_.AlgebraicGeometry
 
 /-! ### Quasi-compactness and quasi-separatedness along an affine base change -/
 
 /-- A base change of a quasi-compact, quasi-separated scheme along an affine morphism is
 quasi-compact and quasi-separated. -/
 @[sga "3 VIB 10.0" "more general", sga "4 VIII 5.1" "special case"]
-public lemma compactSpace_quasiSeparatedSpace_of_isPullback {Y' Y S' S : Scheme.{u}} {r : Y' ⟶ Y}
-    {p' : Y' ⟶ S'} {p : Y ⟶ S} {t : S' ⟶ S} (h : IsPullback r p' p t) (ht : IsAffineHom t)
+public lemma compactSpace_quasiSeparatedSpace_of_isPullback {Y' Y S' S : AlgebraicGeometry.Scheme.{u}} {r : Y' ⟶ Y}
+    {p' : Y' ⟶ S'} {p : Y ⟶ S} {t : S' ⟶ S} (h : IsPullback r p' p t) (ht : AlgebraicGeometry.IsAffineHom t)
     (h₁ : CompactSpace Y) (h₂ : QuasiSeparatedSpace Y) :
     CompactSpace Y' ∧ QuasiSeparatedSpace Y' := by
   have := ht
   have := h₁
   have := h₂
-  have : IsAffineHom r := MorphismProperty.of_isPullback h.flip ht
-  exact ⟨QuasiCompact.compactSpace_of_compactSpace r, quasiSeparatedSpace_of_quasiSeparated r⟩
+  have : AlgebraicGeometry.IsAffineHom r := MorphismProperty.of_isPullback h.flip ht
+  exact ⟨AlgebraicGeometry.QuasiCompact.compactSpace_of_compactSpace r, AlgebraicGeometry.quasiSeparatedSpace_of_quasiSeparated r⟩
 
 /-- A morphism locally of finite presentation restricted to a quasi-compact open of its source is
 again locally of finite presentation, and that open is quasi-compact and quasi-separated. -/
-public lemma compactSpace_quasiSeparatedSpace_locallyOfFinitePresentation_ι_comp {Z T : Scheme.{u}}
-    (q : Z ⟶ T) (hq : LocallyOfFinitePresentation q) [CompactSpace Z] [QuasiSeparatedSpace Z]
+public lemma compactSpace_quasiSeparatedSpace_locallyOfFinitePresentation_ι_comp {Z T : AlgebraicGeometry.Scheme.{u}}
+    (q : Z ⟶ T) (hq : AlgebraicGeometry.LocallyOfFinitePresentation q) [CompactSpace Z] [QuasiSeparatedSpace Z]
     (V : Z.Opens) (hV : IsCompact V.carrier) :
     CompactSpace V.toScheme ∧ QuasiSeparatedSpace V.toScheme ∧
-      LocallyOfFinitePresentation (V.ι ≫ q) := by
+      AlgebraicGeometry.LocallyOfFinitePresentation (V.ι ≫ q) := by
   have := hq
   exact ⟨isCompact_iff_compactSpace.1 hV,
     QuasiSeparatedSpace.of_isOpenEmbedding V.ι.isOpenEmbedding,
-    MorphismProperty.comp_mem @LocallyOfFinitePresentation _ _ inferInstance hq⟩
+    MorphismProperty.comp_mem @AlgebraicGeometry.LocallyOfFinitePresentation _ _ inferInstance hq⟩
 
-variable {I : Type uI} [Category.{v} I] (D : I ⥤ Scheme.{u}) (c : Cone D)
+variable {I : Type uI} [Category.{v} I] (D : I ⥤ AlgebraicGeometry.Scheme.{u}) (c : Cone D)
 
 /-! ### Having a quasi-compact quasi-separated model over a stage -/
 
@@ -79,14 +81,14 @@ quasi-compact and quasi-separated.
 
 This is the conclusion of Stacks Tag 0EY1; the index universes are independent of the scheme
 universe. -/
-public def HasQcqsModel' {X : Scheme.{u}} (f : X ⟶ c.pt) : Prop :=
-  ∃ (i : I) (Y : Scheme.{u}) (p : Y ⟶ D.obj i) (g : X ⟶ Y),
-    CompactSpace Y ∧ QuasiSeparatedSpace Y ∧ LocallyOfFinitePresentation p ∧
+public def HasQcqsModel' {X : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ c.pt) : Prop :=
+  ∃ (i : I) (Y : AlgebraicGeometry.Scheme.{u}) (p : Y ⟶ D.obj i) (g : X ⟶ Y),
+    CompactSpace Y ∧ QuasiSeparatedSpace Y ∧ AlgebraicGeometry.LocallyOfFinitePresentation p ∧
       IsPullback g f p (c.π.app i)
 
 /-- Having a quasi-compact quasi-separated model over a stage only depends on the isomorphism
 class of `f` in the category of schemes over the limit. -/
-public lemma HasQcqsModel'.of_iso {X X' : Scheme.{u}} {f : X ⟶ c.pt} {f' : X' ⟶ c.pt} (e : X' ≅ X)
+public lemma HasQcqsModel'.of_iso {X X' : AlgebraicGeometry.Scheme.{u}} {f : X ⟶ c.pt} {f' : X' ⟶ c.pt} (e : X' ≅ X)
     (he : e.hom ≫ f = f') (hm : HasQcqsModel' D c f) : HasQcqsModel' D c f' := by
   obtain ⟨i, Y, p, g, h₁, h₂, h₃, hpb⟩ := hm
   exact ⟨i, Y, p, e.hom ≫ g, h₁, h₂, h₃,
@@ -94,3 +96,4 @@ public lemma HasQcqsModel'.of_iso {X X' : Scheme.{u}} {f : X ⟶ c.pt} {f' : X' 
       (by rw [Iso.refl_hom, Category.comp_id]; exact he) (by simp) (by simp)⟩
 
 end AlgebraicGeometry.LimitDescent
+end Stacks

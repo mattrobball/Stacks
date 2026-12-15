@@ -58,6 +58,7 @@ Nothing here is registered.
 * [Stacks Project, Tag 08JL](https://stacks.math.columbia.edu/tag/08JL)
 -/
 
+namespace Stacks
 attribute [local instance 10000] AlgebraicGeometry.Space.modules_abelian
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
 attribute [local instance]
@@ -67,11 +68,12 @@ attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsL
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.Opposite
 
 universe u v
 
 namespace CategoryTheory.Functor
+open scoped _root_.CategoryTheory.Functor
 
 variable {C D₁ D₂ : Type*} [Category* C] [Category* D₁] [Category* D₂]
 
@@ -84,6 +86,7 @@ theorem conjHom_eq_symm_app_inv_comp {P₁ : C ⥤ D₁} {P₂ : C ⥤ D₂} {L 
 end CategoryTheory.Functor
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance 10000] HasDerivedCategory.standard
 
@@ -105,7 +108,7 @@ attribute [local instance] AlgebraicGeometry.Space.inverseImageRingedSite_hasWea
   Stacks.SheafOfModules.DerivedTensorProduct.sliceTensorObjAdditive
   Stacks.SheafOfModules.DerivedTensorProduct.sliceHasMapBifunctor
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-- The second half of `Y`-perfectness (Stacks 0DKN) along a flat morphism `f : X ⟶ Y` locally
 of finite presentation: `E`, read in `D(f⁻¹𝒪_Y)` through restriction of scalars, locally has
@@ -125,7 +128,7 @@ abbrev IsInQuasicoherentDerived (X : AlgebraicSpaces B S hS) (E : derivedModules
 
 namespace RelativeDescentSituation
 
-variable {hZ : B.Contains (⊤_ Scheme.{u})} {I : Type v} [Preorder I] [IsDirected I (· ≤ ·)]
+variable {hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u})} {I : Type v} [Preorder I] [IsDirected I (· ≤ ·)]
   (D : RelativeDescentSituation B S hS hZ I)
 
 /-- A `Yᵢ`-perfect object is pseudo-coherent, lies in `D_QCoh` (Stacks 08JL), and locally has
@@ -236,16 +239,16 @@ theorem factorHom_eq_conjHom (f : X ⟶ Y) (g : Y ⟶ Z) (k : X ⟶ Z) (h : f �
     (χ : ((smallEtaleDerivedPullbackData B S hS).pull g).obj K ⟶
       ((smallEtaleDerivedPullbackData B S hS).pull g).obj L) :
     P.factorHom f g k h K L χ =
-      Functor.conjHom ((smallEtaleDerivedPullbackData B S hS).triangle h) χ := by
+      CategoryTheory.Functor.conjHom ((smallEtaleDerivedPullbackData B S hS).triangle h) χ := by
   refine (P.factorHom_eq_comp f g k h K L χ).trans ?_
   rw [hP]
-  exact Functor.conjHom_eq_symm_app_inv_comp _ K L χ |>.symm
+  exact CategoryTheory.Functor.conjHom_eq_symm_app_inv_comp _ K L χ |>.symm
 
 end DerivedPullbackComposition
 
 namespace RelativeDescentSituation
 
-variable {hZ : B.Contains (⊤_ Scheme.{u})} {I : Type v} [Preorder I] [IsDirected I (· ≤ ·)]
+variable {hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u})} {I : Type v} [Preorder I] [IsDirected I (· ≤ ·)]
   (D : RelativeDescentSituation B S hS hZ I)
 
 /-- Stacks 0DKV at the stage `i` applies to two `Yᵢ`-perfect objects. -/
@@ -292,3 +295,4 @@ end RelativeDescentSituation
 end AlgebraicGeometry.Space
 
 end
+end Stacks

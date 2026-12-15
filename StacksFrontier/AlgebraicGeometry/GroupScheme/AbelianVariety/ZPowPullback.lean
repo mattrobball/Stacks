@@ -46,7 +46,7 @@ as invertible modules on `A`.
 @[expose] public section
 
 open AlgebraicGeometry CategoryTheory MonoidalCategory CartesianMonoidalCategory
-open RingedSpaceModuleAdjunction TopologicalSpace
+open _root_.Stacks.RingedSpaceModuleAdjunction TopologicalSpace
 open Stacks.SheafOfModules (schemeTensor schemeTensorPower picardClass pullbackPicardClass)
 open scoped CategoryTheory.MonObj
 
@@ -107,7 +107,7 @@ seven sums of `a`, `b`, `c` satisfy the alternating relation of the cube. -/
 theorem pullbackPicardClass_cubeRelation [AlgebraicGeometry.IsAbelianVariety k A]
     (hcube : HasTheoremOfTheCube A)
     (L : SheafOfModules.{u} (structureSheafRing A.left.toRingedSpace))
-    (hL : Stacks.SheafOfModules.IsInvertible A.left.presheaf A.left.ringCatIsSheaf L)
+    (hL : Stacks.SheafOfModules.IsInvertible A.left.presheaf (AlgebraicGeometry.Scheme.ringCatIsSheaf A.left) L)
     {B : Over (Spec (.of k))} (a b c : B ⟶ A) :
     pullbackPicardClass (a * b * c).left L hL + pullbackPicardClass a.left L hL +
           pullbackPicardClass b.left L hL + pullbackPicardClass c.left L hL =
@@ -161,18 +161,18 @@ theorem pullbackPicardClass_cubeRelation [AlgebraicGeometry.IsAbelianVariety k A
 /-- The class in `Pic(A)` of the pullback of `L` along multiplication by `n`. -/
 noncomputable def zpowIdPicardClass
     (L : SheafOfModules.{u} (structureSheafRing A.left.toRingedSpace))
-    (hL : Stacks.SheafOfModules.IsInvertible A.left.presheaf A.left.ringCatIsSheaf L) (n : ℤ) :
-    Stacks.SheafOfModules.PicardGroup A.left.presheaf A.left.ringCatIsSheaf :=
+    (hL : Stacks.SheafOfModules.IsInvertible A.left.presheaf (AlgebraicGeometry.Scheme.ringCatIsSheaf A.left) L) (n : ℤ) :
+    Stacks.SheafOfModules.PicardGroup A.left.presheaf (AlgebraicGeometry.Scheme.ringCatIsSheaf A.left) :=
   pullbackPicardClass ((𝟙 A : A ⟶ A) ^ n).left L hL
 
 /-- The class of `[n]^*L` is the Picard class of the pullback of `L` along `[n]`. -/
 theorem zpowIdPicardClass_def
     (L : SheafOfModules.{u} (structureSheafRing A.left.toRingedSpace))
-    (hL : Stacks.SheafOfModules.IsInvertible A.left.presheaf A.left.ringCatIsSheaf L) (n : ℤ) :
+    (hL : Stacks.SheafOfModules.IsInvertible A.left.presheaf (AlgebraicGeometry.Scheme.ringCatIsSheaf A.left) L) (n : ℤ) :
     zpowIdPicardClass A L hL n = pullbackPicardClass ((𝟙 A : A ⟶ A) ^ n).left L hL := rfl
 
 variable (L : SheafOfModules.{u} (structureSheafRing A.left.toRingedSpace))
-  (hL : Stacks.SheafOfModules.IsInvertible A.left.presheaf A.left.ringCatIsSheaf L)
+  (hL : Stacks.SheafOfModules.IsInvertible A.left.presheaf (AlgebraicGeometry.Scheme.ringCatIsSheaf A.left) L)
 
 /-- The class of `[0]^*L` vanishes. -/
 theorem zpowIdPicardClass_zero : zpowIdPicardClass A L hL 0 = 0 := by
@@ -181,7 +181,7 @@ theorem zpowIdPicardClass_zero : zpowIdPicardClass A L hL 0 = 0 := by
 
 /-- The class of `[1]^*L` is the class of `L`. -/
 theorem zpowIdPicardClass_one :
-    zpowIdPicardClass A L hL 1 = picardClass A.left.presheaf A.left.ringCatIsSheaf L hL := by
+    zpowIdPicardClass A L hL 1 = picardClass A.left.presheaf (AlgebraicGeometry.Scheme.ringCatIsSheaf A.left) L hL := by
   rw [zpowIdPicardClass_def, zpow_one, Over.id_left,
     Stacks.SheafOfModules.pullbackPicardClass_id]
 
@@ -219,20 +219,20 @@ with the classes of `L` and of `[-1]^*L`. -/
 theorem zpowIdPicardClass_step [AlgebraicGeometry.IsAbelianVariety k A]
     (hcube : HasTheoremOfTheCube A) (n : ℤ) :
     zpowIdPicardClass A L hL (n + 1) + zpowIdPicardClass A L hL (n - 1) =
-      picardClass A.left.presheaf A.left.ringCatIsSheaf L hL +
+      picardClass A.left.presheaf (AlgebraicGeometry.Scheme.ringCatIsSheaf A.left) L hL +
         pullbackPicardClass (ι : A ⟶ A).left L hL +
         zpowIdPicardClass A L hL n + zpowIdPicardClass A L hL n := by
   have h := zpowIdPicardClass_rec A L hL hcube (n - 1)
   rw [show (n - 1 + 2 : ℤ) = n + 1 from by ring, show (n - 1 + 1 : ℤ) = n from by ring,
     zpowIdPicardClass_two A L hL hcube, zpowIdPicardClass_one, zpowIdPicardClass_neg_one] at h
-  refine add_right_cancel (b := picardClass A.left.presheaf A.left.ringCatIsSheaf L hL +
-    picardClass A.left.presheaf A.left.ringCatIsSheaf L hL) ?_
+  refine add_right_cancel (b := picardClass A.left.presheaf (AlgebraicGeometry.Scheme.ringCatIsSheaf A.left) L hL +
+    picardClass A.left.presheaf (AlgebraicGeometry.Scheme.ringCatIsSheaf A.left) L hL) ?_
   rw [show zpowIdPicardClass A L hL (n + 1) + zpowIdPicardClass A L hL (n - 1) +
-        (picardClass A.left.presheaf A.left.ringCatIsSheaf L hL +
-          picardClass A.left.presheaf A.left.ringCatIsSheaf L hL) =
+        (picardClass A.left.presheaf (AlgebraicGeometry.Scheme.ringCatIsSheaf A.left) L hL +
+          picardClass A.left.presheaf (AlgebraicGeometry.Scheme.ringCatIsSheaf A.left) L hL) =
       zpowIdPicardClass A L hL (n + 1) +
-        picardClass A.left.presheaf A.left.ringCatIsSheaf L hL +
-        picardClass A.left.presheaf A.left.ringCatIsSheaf L hL +
+        picardClass A.left.presheaf (AlgebraicGeometry.Scheme.ringCatIsSheaf A.left) L hL +
+        picardClass A.left.presheaf (AlgebraicGeometry.Scheme.ringCatIsSheaf A.left) L hL +
         zpowIdPicardClass A L hL (n - 1) from by abel, h]
   abel
 
@@ -241,14 +241,14 @@ theorem zpowIdPicardClass_step [AlgebraicGeometry.IsAbelianVariety k A]
 /-- The `n(n+1)/2`-fold multiple of the class of `L` plus the `n(n-1)/2`-fold multiple of the
 class of `[-1]^*L`, in `Pic(A)`. -/
 noncomputable def zpowIdPicardFormula (n : ℤ) :
-    Stacks.SheafOfModules.PicardGroup A.left.presheaf A.left.ringCatIsSheaf :=
-  triangularNumber n • picardClass A.left.presheaf A.left.ringCatIsSheaf L hL +
+    Stacks.SheafOfModules.PicardGroup A.left.presheaf (AlgebraicGeometry.Scheme.ringCatIsSheaf A.left) :=
+  triangularNumber n • picardClass A.left.presheaf (AlgebraicGeometry.Scheme.ringCatIsSheaf A.left) L hL +
     triangularNumber (-n) • pullbackPicardClass (ι : A ⟶ A).left L hL
 
 /-- The defining formula of `zpowIdPicardFormula`. -/
 theorem zpowIdPicardFormula_def (n : ℤ) :
     zpowIdPicardFormula A L hL n =
-      triangularNumber n • picardClass A.left.presheaf A.left.ringCatIsSheaf L hL +
+      triangularNumber n • picardClass A.left.presheaf (AlgebraicGeometry.Scheme.ringCatIsSheaf A.left) L hL +
         triangularNumber (-n) • pullbackPicardClass (ι : A ⟶ A).left L hL := rfl
 
 /-- `zpowIdPicardFormula` vanishes at `0`. -/
@@ -257,14 +257,14 @@ theorem zpowIdPicardFormula_zero : zpowIdPicardFormula A L hL 0 = 0 := by
 
 /-- `zpowIdPicardFormula` at `1` is the class of `L`. -/
 theorem zpowIdPicardFormula_one :
-    zpowIdPicardFormula A L hL 1 = picardClass A.left.presheaf A.left.ringCatIsSheaf L hL := by
+    zpowIdPicardFormula A L hL 1 = picardClass A.left.presheaf (AlgebraicGeometry.Scheme.ringCatIsSheaf A.left) L hL := by
   rw [zpowIdPicardFormula_def, triangularNumber_one, one_smul, triangularNumber_neg_one,
     zero_smul, add_zero]
 
 /-- `zpowIdPicardFormula` satisfies the same recursion as the classes of `[n]^*L`. -/
 theorem zpowIdPicardFormula_step (n : ℤ) :
     zpowIdPicardFormula A L hL (n + 1) + zpowIdPicardFormula A L hL (n - 1) =
-      picardClass A.left.presheaf A.left.ringCatIsSheaf L hL +
+      picardClass A.left.presheaf (AlgebraicGeometry.Scheme.ringCatIsSheaf A.left) L hL +
         pullbackPicardClass (ι : A ⟶ A).left L hL +
         zpowIdPicardFormula A L hL n + zpowIdPicardFormula A L hL n := by
   simp only [zpowIdPicardFormula_def]
@@ -311,7 +311,7 @@ the `n(n-1)/2`-fold multiple of the class of `[-1]^*L`. -/
 theorem zpowIdPicardClass_eq [AlgebraicGeometry.IsAbelianVariety k A]
     (hcube : HasTheoremOfTheCube A) (n : ℤ) :
     zpowIdPicardClass A L hL n =
-      triangularNumber n • picardClass A.left.presheaf A.left.ringCatIsSheaf L hL +
+      triangularNumber n • picardClass A.left.presheaf (AlgebraicGeometry.Scheme.ringCatIsSheaf A.left) L hL +
         triangularNumber (-n) • pullbackPicardClass (ι : A ⟶ A).left L hL := by
   rw [zpowIdPicardClass_eq_formula A L hL hcube, zpowIdPicardFormula_def]
 
@@ -336,7 +336,7 @@ theorem nonempty_zpowId_pullback_iso_two_mul [AlgebraicGeometry.IsAbelianVariety
   have hb' : b = triangularNumber (-n) := by
     refine triangularNumber_eq_of_two_mul ?_
     rw [hb]; ring
-  refine (Stacks.SheafOfModules.picardClass_eq_iff A.left.presheaf A.left.ringCatIsSheaf _ _
+  refine (Stacks.SheafOfModules.picardClass_eq_iff A.left.presheaf (AlgebraicGeometry.Scheme.ringCatIsSheaf A.left) _ _
     (isInvertible_pullbackOver ((𝟙 A : A ⟶ A) ^ n) L hL)
     (Stacks.SheafOfModules.isInvertible_schemeTensor A.left _ _
       (Stacks.SheafOfModules.isInvertible_schemeTensorPower A.left L hL a)

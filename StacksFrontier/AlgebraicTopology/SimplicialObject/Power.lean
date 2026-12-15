@@ -76,17 +76,19 @@ applies, so it is generated without `@[simp]`.
 * [Stacks, Tag 019V](https://stacks.math.columbia.edu/tag/019V)
 -/
 
+namespace Stacks
 section
 
 @[expose] public section
 
 namespace CategoryTheory.SimplicialObject
+open scoped _root_.CategoryTheory _root_.CategoryTheory.SimplicialObject
 
-open Limits
+open _root_.CategoryTheory.Limits
 
 universe w v u
 
-variable {C : Type u} [Category.{v} C]
+variable {C : Type u} [CategoryTheory.Category.{v} C]
 
 /-- **Stacks 0B15.** `Hom(U, V)`, the simplicial object of maps from a cosimplicial set `U` into a
 simplicial object `V` of `C`. Its degree `n` part is the power `Hom(U, V)_n = ∏_{u ∈ U_n} V_n`, the
@@ -97,9 +99,9 @@ is `f ↦ V(φ) ∘ f ∘ U(φ)`. -/
 @[stacks 0B15 "the finiteness and nonemptiness of the `U_n` are replaced by the existence of \
   the products they index, which is all they are used for; dual to `CosimplicialObject.power` \
   of Tag 019V", simps obj, simps -isSimp map]
-noncomputable def power (V : SimplicialObject C) (U : CosimplicialObject (Type w))
+noncomputable def power (V : CategoryTheory.SimplicialObject C) (U : CategoryTheory.CosimplicialObject (Type w))
     [∀ n : SimplexCategoryᵒᵖ, HasProduct fun _ : U.obj n.unop => V.obj n] :
-    SimplicialObject C where
+    CategoryTheory.SimplicialObject C where
   obj n := ∏ᶜ fun _ : U.obj n.unop => V.obj n
   map φ := Pi.lift fun u => Pi.π _ (U.map φ.unop u) ≫ V.map φ
   map_id _ := Pi.hom_ext _ _ fun _ => by simp
@@ -109,10 +111,10 @@ noncomputable def power (V : SimplicialObject C) (U : CosimplicialObject (Type w
 element `u ∈ U_m`, the `u`-th component of the structure map `Hom(U, V)(φ)` is the projection of
 `Hom(U, V)_n = ∏_{u ∈ U_n} V_n` to the factor indexed by `U(φ)(u)`, followed by `V(φ)`. -/
 @[reassoc]
-lemma power_map_π (V : SimplicialObject C) (U : CosimplicialObject (Type w))
+lemma power_map_π (V : CategoryTheory.SimplicialObject C) (U : CategoryTheory.CosimplicialObject (Type w))
     [∀ n : SimplexCategoryᵒᵖ, HasProduct fun _ : U.obj n.unop => V.obj n]
     {m n : SimplexCategoryᵒᵖ} (φ : n ⟶ m) (u : U.obj m.unop) :
-    (V.power U).map φ ≫ Pi.π (fun _ : U.obj m.unop => V.obj m) u
+    ((CategoryTheory.SimplicialObject.power V U)).map φ ≫ Pi.π (fun _ : U.obj m.unop => V.obj m) u
       = Pi.π (fun _ : U.obj n.unop => V.obj n) (U.map φ.unop u) ≫ V.map φ :=
   Pi.lift_comp_π ..
 
@@ -204,20 +206,21 @@ private lemma Function.Bijective.comp_equiv {ι κ A B : Type*} {f : A → κ �
   (e.arrowCongr (Equiv.refl B)).symm.bijective.comp hf
 
 namespace CategoryTheory
+open scoped _root_.CategoryTheory
 
-variable {C : Type u} [Category.{v} C]
+variable {C : Type u} [CategoryTheory.Category.{v} C]
 
 /-- The structure map of `uliftCoyoneda.obj X` at `ψ` is `α ↦ α ≫ ψ`. For `X = op ⦋k⦌` in the
 simplex category this is the structure map of the standard cosimplicial set `C[k]`, the second
 conjunct of [Stacks, Tag 0B13]. -/
-private lemma uliftCoyoneda_obj_map_apply {J : Type u₂} [Category.{v₂} J] {X : Jᵒᵖ} {m l : J}
-    (ψ : m ⟶ l) (α : (uliftCoyoneda.{w}.obj X).obj m) :
-    (uliftCoyoneda.{w}.obj X).map ψ α = ULift.up (α.down ≫ ψ) :=
+private lemma uliftCoyoneda_obj_map_apply {J : Type u₂} [CategoryTheory.Category.{v₂} J] {X : Jᵒᵖ} {m l : J}
+    (ψ : m ⟶ l) (α : (CategoryTheory.uliftCoyoneda.{w}.obj X).obj m) :
+    (CategoryTheory.uliftCoyoneda.{w}.obj X).map ψ α = ULift.up (α.down ≫ ψ) :=
   rfl
 
 section Abstract
 
-variable {D : Type u₂} [Category.{v₂} D] {X : C} {G : D ⥤ C} {d₀ : D}
+variable {D : Type u₂} [CategoryTheory.Category.{v₂} D] {X : C} {G : D ⥤ C} {d₀ : D}
   (π : ∀ d : D, (d ⟶ d₀) → (G.obj d ⟶ X))
 
 /-- The coordinate of a morphism `γ : F ⟶ G` at `a : d ⟶ d₀` is determined by its coordinate at
@@ -227,7 +230,7 @@ private lemma app_comp_proj
     {F : D ⥤ C} (γ : F ⟶ G) {d : D} (a : d ⟶ d₀) :
     γ.app d ≫ π d a = F.map a ≫ (γ.app d₀ ≫ π d₀ (𝟙 d₀)) := by
   have h : π d a = G.map a ≫ π d₀ (𝟙 d₀) := by simpa using (hmap d d₀ a (𝟙 d₀)).symm
-  rw [h, ← Category.assoc, ← γ.naturality a, Category.assoc]
+  rw [h, ← CategoryTheory.Category.assoc, ← γ.naturality a, CategoryTheory.Category.assoc]
 
 /-- **A pointwise product of copies of `X` over the hom sets into `d₀` represents evaluation at
 `d₀`.** Let `G : D ⥤ C` be a functor with coordinates `π d : (d ⟶ d₀) → (G.obj d ⟶ X)` that
@@ -247,18 +250,19 @@ private theorem bijective_comp_proj_id
   · choose g hg using fun d : D => (hπ d (F.obj d)).surjective fun a : d ⟶ d₀ => F.map a ≫ f
     replace hg : ∀ (d : D) (a : d ⟶ d₀), g d ≫ π d a = F.map a ≫ f := fun d a => congrFun (hg d) a
     refine ⟨⟨g, fun d e φ => (hπ e (F.obj d)).injective (funext fun a => ?_)⟩, ?_⟩
-    · rw [Category.assoc, hg e a, Category.assoc, hmap d e φ a, hg d (φ ≫ a), F.map_comp,
-        Category.assoc]
+    · rw [CategoryTheory.Category.assoc, hg e a, CategoryTheory.Category.assoc, hmap d e φ a, hg d (φ ≫ a), F.map_comp,
+        CategoryTheory.Category.assoc]
     · simpa using hg d₀ (𝟙 d₀)
 
 end Abstract
 
 namespace SimplicialObject
+open scoped _root_.CategoryTheory.SimplicialObject
 
 section Simplicial
 
-variable {X : C} {k : ℕ} {U : SimplicialObject C}
-  {pr : ∀ n : ℕ, uliftCoyoneda.{w}.obj (op ⦋k⦌) ^⦋n⦌ → (U _⦋n⦌ ⟶ X)}
+variable {X : C} {k : ℕ} {U : CategoryTheory.SimplicialObject C}
+  {pr : ∀ n : ℕ, CategoryTheory.uliftCoyoneda.{w}.obj (op ⦋k⦌) ^⦋n⦌ → (U _⦋n⦌ ⟶ X)}
 
 /-- **A simplicial object of self products indexed by `C[k]` represents evaluation in degree `k`,
 along any index category over `Δᵒᵖ`.** Let the coordinates `pr` exhibit `U_n` as the product of
@@ -269,17 +273,17 @@ of the hom sets into `d₀` with the terms of `C[k]` compatible with composition
 `F : D ⥤ C`. -/
 private theorem bijective_comp_pr_id
     (hpr : ∀ (n : ℕ) (T : C), Function.Bijective fun (f : T ⟶ U _⦋n⦌)
-      (α : uliftCoyoneda.{w}.obj (op ⦋k⦌) ^⦋n⦌) => f ≫ pr n α)
-    (hmap : ∀ (n m : ℕ) (φ : ⦋m⦌ ⟶ ⦋n⦌) (α : uliftCoyoneda.{w}.obj (op ⦋k⦌) ^⦋m⦌),
-      U.map φ.op ≫ pr m α = pr n ((uliftCoyoneda.{w}.obj (op ⦋k⦌)).map φ α))
-    {D : Type u₂} [Category.{v₂} D] (R : D ⥤ SimplexCategoryᵒᵖ) {d₀ : D}
+      (α : CategoryTheory.uliftCoyoneda.{w}.obj (op ⦋k⦌) ^⦋n⦌) => f ≫ pr n α)
+    (hmap : ∀ (n m : ℕ) (φ : ⦋m⦌ ⟶ ⦋n⦌) (α : CategoryTheory.uliftCoyoneda.{w}.obj (op ⦋k⦌) ^⦋m⦌),
+      U.map φ.op ≫ pr m α = pr n ((CategoryTheory.uliftCoyoneda.{w}.obj (op ⦋k⦌)).map φ α))
+    {D : Type u₂} [CategoryTheory.Category.{v₂} D] (R : D ⥤ SimplexCategoryᵒᵖ) {d₀ : D}
     (ε : ∀ d : D, (d ⟶ d₀) ≃ (⦋k⦌ ⟶ (R.obj d).unop))
     (hε : ∀ (d e : D) (φ : d ⟶ e) (a : e ⟶ d₀), ε d (φ ≫ a) = ε e a ≫ (R.map φ).unop)
     (F : D ⥤ C) :
     Function.Bijective fun γ : F ⟶ R ⋙ U =>
       γ.app d₀ ≫ pr (R.obj d₀).unop.len (ULift.up (ε d₀ (𝟙 d₀))) :=
   bijective_comp_proj_id (G := R ⋙ U) (fun d a => pr (R.obj d).unop.len (ULift.up (ε d a)))
-    (fun d T => (hpr _ T).comp_equiv ((ε d).trans Equiv.ulift.symm))
+    (fun d T => (Function.Bijective.comp_equiv (hpr _ T) ((ε d).trans Equiv.ulift.symm)))
     (fun d e φ a => (hmap _ _ (R.map φ).unop (ULift.up (ε e a))).trans (congrArg (pr _)
       ((uliftCoyoneda_obj_map_apply _ _).trans (congrArg ULift.up (hε d e φ a).symm)))) F
 
@@ -301,24 +305,24 @@ bijection `Mor_{Simp(C)}(V, U) → Mor_C(V_k, X)`, and (2) for every `j ≥ k` a
   products indexed by C[k]_n of Tag 0B13, and its structure maps the reindexing, are the \
   hypotheses, which is part (3); the two conjuncts are parts (1) and (2), the latter for an \
   arbitrary truncation level j ≥ k"]
-public theorem bijective_comp_proj_id_of_prod_coyoneda (X : C) (k : ℕ) (U : SimplicialObject C)
-    (pr : ∀ n : ℕ, uliftCoyoneda.{w}.obj (op ⦋k⦌) ^⦋n⦌ → (U _⦋n⦌ ⟶ X))
+public theorem bijective_comp_proj_id_of_prod_coyoneda (X : C) (k : ℕ) (U : CategoryTheory.SimplicialObject C)
+    (pr : ∀ n : ℕ, CategoryTheory.uliftCoyoneda.{w}.obj (op ⦋k⦌) ^⦋n⦌ → (U _⦋n⦌ ⟶ X))
     (hpr : ∀ (n : ℕ) (T : C), Function.Bijective fun (f : T ⟶ U _⦋n⦌)
-      (α : uliftCoyoneda.{w}.obj (op ⦋k⦌) ^⦋n⦌) => f ≫ pr n α)
-    (hmap : ∀ (n m : ℕ) (φ : ⦋m⦌ ⟶ ⦋n⦌) (α : uliftCoyoneda.{w}.obj (op ⦋k⦌) ^⦋m⦌),
-      U.map φ.op ≫ pr m α = pr n ((uliftCoyoneda.{w}.obj (op ⦋k⦌)).map φ α)) :
-    (∀ V : SimplicialObject C, Function.Bijective fun γ : V ⟶ U =>
+      (α : CategoryTheory.uliftCoyoneda.{w}.obj (op ⦋k⦌) ^⦋n⦌) => f ≫ pr n α)
+    (hmap : ∀ (n m : ℕ) (φ : ⦋m⦌ ⟶ ⦋n⦌) (α : CategoryTheory.uliftCoyoneda.{w}.obj (op ⦋k⦌) ^⦋m⦌),
+      U.map φ.op ≫ pr m α = pr n ((CategoryTheory.uliftCoyoneda.{w}.obj (op ⦋k⦌)).map φ α)) :
+    (∀ V : CategoryTheory.SimplicialObject C, Function.Bijective fun γ : V ⟶ U =>
         (γ.app (op ⦋k⦌) ≫ pr k (ULift.up (𝟙 ⦋k⦌)) : V _⦋k⦌ ⟶ X)) ∧
-    (∀ (j : ℕ) (hkj : k ≤ j) (W : Truncated C j),
-      Function.Bijective fun γ : W ⟶ (truncation j).obj U =>
+    (∀ (j : ℕ) (hkj : k ≤ j) (W : CategoryTheory.SimplicialObject.Truncated C j),
+      Function.Bijective fun γ : W ⟶ (CategoryTheory.SimplicialObject.truncation j).obj U =>
         (γ.app (op ⟨⦋k⦌, hkj⟩) ≫ pr k (ULift.up (𝟙 ⦋k⦌)) :
           W.obj (op (⟨⦋k⦌, hkj⟩ : SimplexCategory.Truncated j)) ⟶ X)) :=
-  ⟨bijective_comp_pr_id hpr hmap (𝟭 _) (d₀ := op ⦋k⦌) (fun d => opEquiv d (op ⦋k⦌))
+  ⟨bijective_comp_pr_id hpr hmap (𝟭 _) (d₀ := op ⦋k⦌) (fun d => CategoryTheory.opEquiv d (op ⦋k⦌))
       fun _ _ _ _ => rfl,
    fun j hkj => bijective_comp_pr_id hpr hmap (SimplexCategory.Truncated.inclusion j).op
       (d₀ := op ⟨⦋k⦌, hkj⟩)
       (fun _ => (SimplexCategory.Truncated.inclusion.fullyFaithful j).homEquiv.trans
-        (opEquiv _ _)) fun _ _ _ _ => rfl⟩
+        (CategoryTheory.opEquiv _ _)) fun _ _ _ _ => rfl⟩
 
 end SimplicialObject
 
@@ -394,12 +398,13 @@ section
 @[expose] public section
 
 namespace CategoryTheory.CosimplicialObject
+open scoped _root_.CategoryTheory _root_.CategoryTheory.CosimplicialObject
 
-open Limits Opposite
+open _root_.CategoryTheory.Limits Opposite
 
 universe w v u
 
-variable {C : Type u} [Category.{v} C]
+variable {C : Type u} [CategoryTheory.Category.{v} C]
 
 /-- **Stacks 019V.** `Hom(U, V)`, the cosimplicial object of maps from a simplicial set `U` into a
 cosimplicial object `V` of `C`. Its degree `n` part is the power `Hom(U, V)_n = ∏_{u ∈ U_n} V_n`,
@@ -410,9 +415,9 @@ component, for `u ∈ U_n`, is the projection to the `U(φ)(u)`-th factor follow
 @[stacks 019V "the finiteness and nonemptiness of the `U_n` are replaced by the \
   existence of the products they index, which is all they are used for",
   simps obj, simps -isSimp map]
-noncomputable def power (V : CosimplicialObject C) (U : SSet.{w})
+noncomputable def power (V : CategoryTheory.CosimplicialObject C) (U : SSet.{w})
     [∀ n : SimplexCategory, HasProduct fun _ : U.obj (op n) => V.obj n] :
-    CosimplicialObject C where
+    CategoryTheory.CosimplicialObject C where
   obj n := ∏ᶜ fun _ : U.obj (op n) => V.obj n
   map φ := Pi.lift fun u => Pi.π _ (U.map φ.op u) ≫ V.map φ
   map_id _ := Pi.hom_ext _ _ fun _ => by simp
@@ -422,10 +427,10 @@ noncomputable def power (V : CosimplicialObject C) (U : SSet.{w})
 simplex `u ∈ U_n`, the `u`-th component of the structure map `Hom(U, V)(φ)` is the projection of
 `Hom(U, V)_m = ∏_{u ∈ U_m} V_m` to the factor indexed by `U(φ)(u)`, followed by `V(φ)`. -/
 @[reassoc]
-lemma power_map_π (V : CosimplicialObject C) (U : SSet.{w})
+lemma power_map_π (V : CategoryTheory.CosimplicialObject C) (U : SSet.{w})
     [∀ n : SimplexCategory, HasProduct fun _ : U.obj (op n) => V.obj n]
     {m n : SimplexCategory} (φ : m ⟶ n) (u : U.obj (op n)) :
-    (V.power U).map φ ≫ Pi.π (fun _ : U.obj (op n) => V.obj n) u
+    ((CategoryTheory.CosimplicialObject.power V U)).map φ ≫ Pi.π (fun _ : U.obj (op n) => V.obj n) u
       = Pi.π (fun _ : U.obj (op m) => V.obj m) (U.map φ.op u) ≫ V.map φ :=
   Pi.lift_comp_π ..
 
@@ -434,3 +439,4 @@ end CategoryTheory.CosimplicialObject
 end
 
 end
+end Stacks

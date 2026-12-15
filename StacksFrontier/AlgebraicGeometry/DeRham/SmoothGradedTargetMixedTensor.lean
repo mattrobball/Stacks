@@ -81,15 +81,15 @@ left, so each side is turned around by the symmetry of the tensor product.
 -/
 
 attribute [local instance high]
-  CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
-  CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
+  Stacks.CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
+  Stacks.CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
 
 @[expose] public noncomputable section
 
-open CategoryTheory AlgebraicGeometry TopologicalSpace RingedSpaceModuleAdjunction
+open CategoryTheory AlgebraicGeometry TopologicalSpace _root_.Stacks.RingedSpaceModuleAdjunction
 open Stacks.Cohomology.MixedDerivedTensor
 open Stacks.Cohomology.MixedDerivedTensorOnARingedSpace
-open StacksPullbackFactorization
+open _root_.Stacks.StacksPullbackFactorization
 
 universe u
 

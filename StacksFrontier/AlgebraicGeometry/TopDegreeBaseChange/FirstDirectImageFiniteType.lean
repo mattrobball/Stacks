@@ -113,7 +113,7 @@ theorem iSup_range_eq_top_of_isColimit_cofan {A : Type u} [Ring A] {I : Type u}
 private theorem surjective_rightDerived_one_map_of_epi {X : Scheme.{u}} {F G : X.Modules}
     [F.IsQuasicoherent] [G.IsQuasicoherent] (u : F ⟶ G) (hu : Epi u)
     (h₂ : ∀ K : X.Modules, K.IsQuasicoherent →
-      IsZero (((Stacks.Cohomology.AffineBase.moduleGlobalSections X).rightDerivedPlus 2).obj K)) :
+      IsZero (((CategoryTheory.Functor.rightDerivedPlus (Stacks.Cohomology.AffineBase.moduleGlobalSections X) 2)).obj K)) :
     Function.Surjective
       (((Stacks.Cohomology.AffineBase.moduleGlobalSections X).rightDerived 1).map u).hom := by
   have hS : (ShortComplex.mk (kernel.ι u) u (kernel.condition u)).ShortExact :=
@@ -121,8 +121,8 @@ private theorem surjective_rightDerived_one_map_of_epi {X : Scheme.{u}} {F G : X
       (mono_of_isLimit_fork (c := Fork.ofι _ _) (kernelIsKernel u)) hu
   have hker : (kernel u).IsQuasicoherent :=
     (SheafOfModules.isQuasicoherent X.ringCatSheaf).prop_kernel u ‹_› ‹_›
-  have h₁ : IsZero (((Stacks.Cohomology.AffineBase.moduleGlobalSections X).rightDerivedPlus
-      (((1 : ℕ) : ℤ) + 1)).obj (kernel u)) := by
+  have h₁ : IsZero (((CategoryTheory.Functor.rightDerivedPlus (Stacks.Cohomology.AffineBase.moduleGlobalSections X)
+      (((1 : ℕ) : ℤ) + 1))).obj (kernel u)) := by
     rw [show ((1 : ℕ) : ℤ) + 1 = 2 by norm_num]
     exact h₂ _ hker
   obtain ⟨-, hepi⟩ := exact_and_epi_map_rightDerived_of_isZero
@@ -141,7 +141,7 @@ theorem mem_iSup_range_rightDerived_one_of_generatingSections {X : Scheme.{u}}
     [CompactSpace (X : Type u)] [QuasiSeparatedSpace (X : Type u)] (F : X.Modules)
     [F.IsQuasicoherent] (σ : SheafOfModules.GeneratingSections F)
     (h₂ : ∀ G : X.Modules, G.IsQuasicoherent →
-      IsZero (((Stacks.Cohomology.AffineBase.moduleGlobalSections X).rightDerivedPlus 2).obj G))
+      IsZero (((CategoryTheory.Functor.rightDerivedPlus (Stacks.Cohomology.AffineBase.moduleGlobalSections X) 2)).obj G))
     (z : ((Stacks.Cohomology.AffineBase.moduleGlobalSections X).rightDerived 1).obj F) :
     z ∈ ⨆ i : σ.I, LinearMap.range
       (((Stacks.Cohomology.AffineBase.moduleGlobalSections X).rightDerived 1).map
@@ -449,7 +449,7 @@ theorem moduleFinite_cohomologyOne_baseChange_of_isAffine {Z P : Scheme.{u}}
     (sq : IsPullback g' h π (Spec.map (CommRingCat.ofHom φ)))
     [CompactSpace (Z : Type u)] [QuasiSeparatedSpace (Z : Type u)]
     (h₂ : ∀ G : Z.Modules, G.IsQuasicoherent →
-      IsZero (((Stacks.Cohomology.AffineBase.moduleGlobalSections Z).rightDerivedPlus 2).obj G))
+      IsZero (((CategoryTheory.Functor.rightDerivedPlus (Stacks.Cohomology.AffineBase.moduleGlobalSections Z) 2)).obj G))
     (hfin : Module.Finite R ((ModuleCat.restrictScalars
       ((Scheme.ΓSpecIso (.of R)).inv ≫ π.appTop).hom).obj
         (((Stacks.Cohomology.AffineBase.moduleGlobalSections Z).rightDerived 1).obj
@@ -570,7 +570,7 @@ quasi-coherent kernel, so it is surjective on `H¹`, and `H¹(P, k_* 𝒪_X) = H
 theorem moduleFinite_cohomologyOne_of_isClosedImmersion {X P Y : Scheme.{u}} (k : X ⟶ P)
     [IsClosedImmersion k] (p : P ⟶ Y)
     (h₂ : ∀ G : P.Modules, G.IsQuasicoherent →
-      IsZero (((Stacks.Cohomology.AffineBase.moduleGlobalSections P).rightDerivedPlus 2).obj G))
+      IsZero (((CategoryTheory.Functor.rightDerivedPlus (Stacks.Cohomology.AffineBase.moduleGlobalSections P) 2)).obj G))
     (hfin : Module.Finite Γ(Y, ⊤) ((ModuleCat.restrictScalars p.appTop.hom).obj
       (((Stacks.Cohomology.AffineBase.moduleGlobalSections P).rightDerived 1).obj
         (SheafOfModules.unit P.ringCatSheaf)))) :
@@ -635,11 +635,11 @@ theorem moduleFinite_cohomologyOne_of_finitePresentation {X Y : Scheme.{u}} (f :
     exists_isProper_finitePresentation_relativeDimensionLE_baseChange_of_isAffine Y (Over.mk f)
       hfp 1 hdim
   have _ : IsAffine T := hTaff
-  have _ : IsNoetherian T := hTN
+  have _ : AlgebraicGeometry.IsNoetherian T := hTN
   have _ : IsProper XT.hom := hXTprop
   have _ : CompactSpace (XT.left : Type u) := QuasiCompact.compactSpace_of_compactSpace XT.hom
   have _ : QuasiSeparatedSpace (XT.left : Type u) := quasiSeparatedSpace_of_quasiSeparated XT.hom
-  let k : X ⟶ pullback XT.hom q := e.hom.left
+  let k : X ⟶ Limits.pullback XT.hom q := e.hom.left
   have hk : k ≫ pullback.snd XT.hom q = f := Over.w e.hom
   have _ : IsIso k := inferInstanceAs (IsIso ((Over.forget _).map e.hom))
   -- the square of spectra
@@ -654,8 +654,8 @@ theorem moduleFinite_cohomologyOne_of_finitePresentation {X Y : Scheme.{u}} (f :
     (TopDegreeFiniteType.isFiniteType_rightDerived_of_isProper_of_isLocallyNoetherian
       XT.hom (SheafOfModules.unit XT.left.ringCatSheaf) 1)
   have h₂T : ∀ G : XT.left.Modules, G.IsQuasicoherent →
-      IsZero (((Stacks.Cohomology.AffineBase.moduleGlobalSections
-        XT.left).rightDerivedPlus 2).obj G) :=
+      IsZero (((CategoryTheory.Functor.rightDerivedPlus (Stacks.Cohomology.AffineBase.moduleGlobalSections
+        XT.left) 2)).obj G) :=
     fun G hG => cohomologyVanishesAboveOne XT.hom inferInstance inferInstance hXTdim 2
       (by norm_num) G hG
   have hP := moduleFinite_cohomologyOne_baseChange_of_isAffine q.appTop.hom sq h₂T
@@ -667,9 +667,9 @@ theorem moduleFinite_cohomologyOne_of_finitePresentation {X Y : Scheme.{u}} (f :
   have hdimP : ∀ y : Y, topologicalKrullDim ((pullback.snd XT.hom q).fiber y) ≤
       ((1 : ℕ) : WithBot ℕ∞) := fun y =>
     topologicalKrullDim_fiber_le_of_isPullback sq0 1 y (hXTdim _)
-  have h₂P : ∀ G : (pullback XT.hom q).Modules, G.IsQuasicoherent →
-      IsZero (((Stacks.Cohomology.AffineBase.moduleGlobalSections
-        (pullback XT.hom q)).rightDerivedPlus 2).obj G) :=
+  have h₂P : ∀ G : (Limits.pullback XT.hom q).Modules, G.IsQuasicoherent →
+      IsZero (((CategoryTheory.Functor.rightDerivedPlus (Stacks.Cohomology.AffineBase.moduleGlobalSections
+        (Limits.pullback XT.hom q)) 2)).obj G) :=
     fun G hG => cohomologyVanishesAboveOne (pullback.snd XT.hom q) inferInstance inferInstance
       hdimP 2 (by norm_num) G hG
   have := moduleFinite_cohomologyOne_of_isClosedImmersion k (pullback.snd XT.hom q) h₂P hP
@@ -696,7 +696,7 @@ theorem moduleFinite_cohomologyOne_of_isAffine {X Y : Scheme.{u}} (f : X ⟶ Y)
       (((Stacks.Cohomology.AffineBase.moduleGlobalSections X).rightDerived 1).obj
         (SheafOfModules.unit X.ringCatSheaf))) := by
   obtain ⟨W, h, ι, hιcl, hfac, hprop, hfpres⟩ :=
-    _root_.AlgebraicGeometry.exists_isClosedImmersion_isProper_finitePresentation f
+    exists_isClosedImmersion_isProper_finitePresentation f
   have _ : IsClosedImmersion ι := hιcl
   have _ : IsProper h := hprop
   have hdim' : ∀ s : Y, topologicalKrullDim ((ι ≫ h).fiber s) ≤ ((1 : ℕ) : WithBot ℕ∞) := by
@@ -716,7 +716,7 @@ theorem moduleFinite_cohomologyOne_of_isAffine {X Y : Scheme.{u}} (f : X ⟶ Y)
   have hcomp : FinitePresentation (j ≫ h) := ⟨inferInstance, inferInstance, inferInstance⟩
   have hZfin := moduleFinite_cohomologyOne_of_finitePresentation (j ≫ h) hcomp hZdim
   have h₂Z : ∀ G : Z.Modules, G.IsQuasicoherent →
-      IsZero (((Stacks.Cohomology.AffineBase.moduleGlobalSections Z).rightDerivedPlus 2).obj G) :=
+      IsZero (((CategoryTheory.Functor.rightDerivedPlus (Stacks.Cohomology.AffineBase.moduleGlobalSections Z) 2)).obj G) :=
     fun G hG => cohomologyVanishesAboveOne (j ≫ h) inferInstance inferInstance hZdim 2
       (by norm_num) G hG
   have := moduleFinite_cohomologyOne_of_isClosedImmersion k (j ≫ h) h₂Z hZfin
@@ -742,15 +742,15 @@ theorem firstDirectImageFiniteTypeOfFibreDimensionOne :
   have hft :=
     TopDegreeFiniteType.isFiniteType_rightDerived_of_moduleFinite_cohomology_of_isAffine
     (f ∣_ (V : Y.Opens)) (SheafOfModules.unit (f ⁻¹ᵁ (V : Y.Opens)).toScheme.ringCatSheaf) 1 hfin
-  have hft' : (((Scheme.Modules.pushforward (f ∣_ (V : Y.Opens))).rightDerivedPlus
-      ((1 : ℕ) : ℤ)).obj
+  have hft' : (((CategoryTheory.Functor.rightDerivedPlus (Scheme.Modules.pushforward (f ∣_ (V : Y.Opens)))
+      ((1 : ℕ) : ℤ))).obj
       (SheafOfModules.unit (f ⁻¹ᵁ (V : Y.Opens)).toScheme.ringCatSheaf)).IsFiniteType :=
     Stacks.SheafOfModules.isFiniteType_of_iso.{u}
       ((Stacks.DerivedIndexing.rightDerivedIso
         (Scheme.Modules.pushforward (f ∣_ (V : Y.Opens))) 1).app
           (SheafOfModules.unit (f ⁻¹ᵁ (V : Y.Opens)).toScheme.ringCatSheaf))
   exact Stacks.SheafOfModules.isFiniteType_of_iso.{u}
-    (((Scheme.Modules.pushforward (f ∣_ (V : Y.Opens))).rightDerivedPlus ((1 : ℕ) : ℤ)).mapIso
+    (((CategoryTheory.Functor.rightDerivedPlus (Scheme.Modules.pushforward (f ∣_ (V : Y.Opens))) ((1 : ℕ) : ℤ))).mapIso
       (Scheme.Modules.restrictUnitIso (f ⁻¹ᵁ (V : Y.Opens)).ι).symm)
 
 end Main

@@ -59,6 +59,7 @@ the assembly.
 
 @[expose] public section
 
+namespace Stacks
 variable {R S : Type*} [CommRing R] [CommRing S] [Algebra R S]
 variable {N : Type*} [AddCommGroup N] [Module S N] [Module R N] [IsScalarTower R S N]
 
@@ -385,3 +386,4 @@ theorem generalizingMap_suppMap [Module.Finite S N] [Module.Flat R N] :
   change (⟨q, hqsupp⟩ : SuppOfModule S N) ⤳ a
   rw [subtype_specializes_iff]
   exact (PrimeSpectrum.le_iff_specializes _ _).mp hqle
+end Stacks

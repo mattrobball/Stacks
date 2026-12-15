@@ -37,12 +37,13 @@ of `GroupoidInFunctors`.
 
 @[expose] public section
 
+namespace Stacks
 namespace Deformation
 
 /-! ### Prorepresentable groupoids in functors -/
 
 section
-open CategoryTheory IsLocalRing
+open _root_.CategoryTheory _root_.IsLocalRing
 universe u v w x y z
 
 
@@ -112,3 +113,4 @@ public abbrev GroupoidInFunctors.IsProrepresentable {Λ : Type u} {k : Type w} [
 end
 
 end Deformation
+end Stacks

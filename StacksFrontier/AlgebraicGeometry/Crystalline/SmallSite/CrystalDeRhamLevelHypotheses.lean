@@ -37,6 +37,7 @@ presentation for which the surjectivity of the level transitions is in the libra
 * [Stacks Project, Proposition 60.21.3, Tag 07LG](https://stacks.math.columbia.edu/tag/07LG)
 -/
 
+namespace Stacks
 attribute [local instance high]
   CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
   CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
@@ -49,7 +50,7 @@ attribute [local instance high]
 
 @[expose] public section
 
-open CategoryTheory AlgebraicGeometry Opposite Simplicial
+open _root_.CategoryTheory _root_.AlgebraicGeometry Opposite Simplicial
 
 universe u
 
@@ -59,7 +60,7 @@ namespace Crystalline.GlobalCrystallineSituation.SmallSite
 
 variable {S : GlobalCrystallineSituation.{u}} [IsAffine S.X] [IsAffine S.S.scheme]
   (hp : IsNilpotent (S.p : Γ(S.X, ⊤)))
-  {F : SheafOfModules.{u} (structureSheaf S)} (hF : F.IsQuasicoherentOnSite)
+  {F : SheafOfModules.{u} (structureSheaf S)} (hF : (Stacks.SheafOfModules.IsQuasicoherentOnSite F))
 
 /-- **The terms of the de Rham complex of a crystal have vanishing higher cohomology at the level
 objects** of the system of [Stacks, Tag 07JN]. -/
@@ -82,3 +83,5 @@ theorem hasSurjectiveLevelTransitions_crystalDeRhamSheafData (a : ℕ) :
 end Crystalline.GlobalCrystallineSituation.SmallSite
 
 end
+end
+end Stacks

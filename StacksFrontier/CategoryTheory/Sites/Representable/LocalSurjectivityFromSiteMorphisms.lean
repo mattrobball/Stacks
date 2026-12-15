@@ -65,13 +65,15 @@ for surjectivity out of a coproduct is therefore re-proved here in the direction
 uses nothing but the cancellation `Sigma.ι ≫ Sigma.desc`.
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory Limits Opposite
+open _root_.CategoryTheory Limits Opposite
 
 universe v u
 
 namespace CategoryTheory.Sheaf
+open scoped _root_.CategoryTheory.Sheaf
 
 variable {C : Type u} [Category.{v} C] {J : GrothendieckTopology C}
 
@@ -92,7 +94,7 @@ theorem isLocallySurjective_sigmaDesc_of_exists_section {ι : Type*}
       ∀ ⦃V : C⦄ (g : V ⟶ U), T.arrows g →
         ∃ (i : ι) (t : (G i).obj.obj (op V)),
           (f i).hom.app (op V) t = F.obj.map g.op s) :
-    IsLocallySurjective (Sigma.desc f) := by
+    CategoryTheory.Sheaf.IsLocallySurjective (Sigma.desc f) := by
   constructor
   intro U s
   obtain ⟨T, hT, hcov⟩ := h s
@@ -190,12 +192,12 @@ theorem isLocallySurjective_sigmaDesc_prodLift_of_exists_covering_anyIndex
     (h : ∀ (Y : C) (α : Y ⟶ X) (β : Y ⟶ X'), ∃ T : Sieve Y, T ∈ J Y ∧
       ∀ ⦃Z : C⦄ (g : Z ⟶ Y), T.arrows g →
         ∃ (i : ι) (r : Z ⟶ V i), r ≫ p i = g ≫ α ∧ r ≫ q i = g ≫ β) :
-    IsLocallySurjective (Sigma.desc fun i =>
+    CategoryTheory.Sheaf.IsLocallySurjective (Sigma.desc fun i =>
       prod.lift ((sheafifiedYoneda J).map (p i)) ((sheafifiedYoneda J).map (q i))) := by
   let Pr := (sheafifiedYoneda J).obj X ⨯ (sheafifiedYoneda J).obj X'
   let L : ∀ i, (sheafifiedYoneda J).obj (V i) ⟶ Pr := fun i =>
     prod.lift ((sheafifiedYoneda J).map (p i)) ((sheafifiedYoneda J).map (q i))
-  change IsLocallySurjective (Sigma.desc L)
+  change CategoryTheory.Sheaf.IsLocallySurjective (Sigma.desc L)
   refine isLocallySurjective_sigmaDesc_of_exists_section L ?_
   intro Y s
   obtain ⟨σ, rfl⟩ := (sectionEquiv J).surjective s
@@ -242,7 +244,7 @@ theorem isLocallySurjective_sigmaDesc_prodLift_of_exists_covering {X X' : C} {m 
     (h : ∀ (Y : C) (α : Y ⟶ X) (β : Y ⟶ X'), ∃ T : Sieve Y, T ∈ J Y ∧
       ∀ ⦃Z : C⦄ (g : Z ⟶ Y), T.arrows g →
         ∃ (i : Fin m) (r : Z ⟶ V i), r ≫ p i = g ≫ α ∧ r ≫ q i = g ≫ β) :
-    IsLocallySurjective (Sigma.desc fun i =>
+    CategoryTheory.Sheaf.IsLocallySurjective (Sigma.desc fun i =>
       prod.lift ((sheafifiedYoneda J).map (p i)) ((sheafifiedYoneda J).map (q i))) :=
   isLocallySurjective_sigmaDesc_prodLift_of_exists_covering_anyIndex V p q h
 
@@ -264,7 +266,7 @@ theorem isLocallySurjective_sigmaDesc_equalizerLift_of_exists_covering {X X' : C
     [HasCoproduct fun i => (sheafifiedYoneda J).obj (V i)]
     (h : ∀ (Y : C) (α : Y ⟶ X), α ≫ a = α ≫ b → ∃ T : Sieve Y, T ∈ J Y ∧
       ∀ ⦃Z : C⦄ (g : Z ⟶ Y), T.arrows g → ∃ (i : Fin m) (r : Z ⟶ V i), r ≫ p i = g ≫ α) :
-    IsLocallySurjective (Sigma.desc fun i =>
+    CategoryTheory.Sheaf.IsLocallySurjective (Sigma.desc fun i =>
       equalizer.lift (f := (sheafifiedYoneda J).map a) (g := (sheafifiedYoneda J).map b)
         ((sheafifiedYoneda J).map (p i)) (by
           simpa only [Functor.map_comp] using congrArg (sheafifiedYoneda J).map (hp i))) := by
@@ -277,7 +279,7 @@ theorem isLocallySurjective_sigmaDesc_equalizerLift_of_exists_covering {X X' : C
         simpa only [Functor.map_comp] using congrArg (sheafifiedYoneda J).map (hp i))
   have hLι : ∀ i, L i ≫ ι = (sheafifiedYoneda J).map (p i) := fun i => equalizer.lift_ι _ _
   have hιmono : Mono ι := equalizer.ι_mono
-  change IsLocallySurjective (Sigma.desc L)
+  change CategoryTheory.Sheaf.IsLocallySurjective (Sigma.desc L)
   refine isLocallySurjective_sigmaDesc_of_exists_section L ?_
   intro Y s
   obtain ⟨τ, rfl⟩ := (sectionEquiv J).surjective s
@@ -319,3 +321,4 @@ theorem isLocallySurjective_sigmaDesc_equalizerLift_of_exists_covering {X X' : C
 end CategoryTheory.Sheaf
 
 end
+end Stacks

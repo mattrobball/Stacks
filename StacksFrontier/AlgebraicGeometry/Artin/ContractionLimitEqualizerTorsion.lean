@@ -49,13 +49,15 @@ used, after it has been related to the other one by a morphism at a finite stage
 * [Stacks Project, Tag 0GI3](https://stacks.math.columbia.edu/tag/0GI3)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AdicCompletion
+open scoped _root_.AdicCompletion
 
 variable {A : Type u} [CommRing A] {I : Ideal A}
 
@@ -69,8 +71,8 @@ for all `n`, every element of `J n` is, modulo `Iⁿ`, the `n`-th component of a
 `I`-adic completion all of whose components lie in the images of the `J m`. -/
 theorem exists_forall_evalₐ_mem_of_eq_sup_pow {J : ℕ → Ideal A}
     (hJ : ∀ n, J n = J (n + 1) ⊔ I ^ n) {n : ℕ} {a : A} (ha : a ∈ J n) :
-    ∃ x : AdicCompletion I A, (∀ m, evalₐ I m x ∈ (J m).map (Ideal.Quotient.mk (I ^ m))) ∧
-      evalₐ I n x = Ideal.Quotient.mk (I ^ n) a := by
+    ∃ x : AdicCompletion I A, (∀ m, _root_.AdicCompletion.evalₐ I m x ∈ (J m).map (Ideal.Quotient.mk (I ^ m))) ∧
+      _root_.AdicCompletion.evalₐ I n x = Ideal.Quotient.mk (I ^ n) a := by
   have step : ∀ k (c : J (n + k)), ∃ c' : J (n + k + 1), (c : A) - c' ∈ I ^ (n + k) := by
     intro k c
     have hc : (c : A) ∈ J (n + k + 1) ⊔ I ^ (n + k) := hJ (n + k) ▸ c.property
@@ -81,13 +83,13 @@ theorem exists_forall_evalₐ_mem_of_eq_sup_pow {J : ℕ → Ideal A}
   let g : (k : ℕ) → J (n + k) := fun k =>
     Nat.rec (motive := fun k => ↥(J (n + k))) ⟨a, ha⟩ (fun k c => next k c) k
   have hg : ∀ k, (g k : A) - g (k + 1) ∈ I ^ (n + k) := fun k => hnext k (g k)
-  let f : AdicCauchySequence I A := AdicCauchySequence.mk I A (fun k => (g k : A)) (fun k => by
+  let f : _root_.AdicCompletion.AdicCauchySequence I A := _root_.AdicCompletion.AdicCauchySequence.mk I A (fun k => (g k : A)) (fun k => by
     rw [SModEq.sub_mem, smul_eq_mul, Ideal.mul_top]
     exact Ideal.pow_le_pow_right (by omega) (hg k))
-  refine ⟨mk I A f, fun m => ?_, ?_⟩
-  · rw [evalₐ_mk]
+  refine ⟨_root_.AdicCompletion.mk I A f, fun m => ?_, ?_⟩
+  · rw [_root_.AdicCompletion.evalₐ_mk]
     exact Ideal.mem_map_of_mem _ (antitone_of_eq_sup_pow hJ (by omega : m ≤ n + m) (g m).property)
-  · rw [evalₐ_mk, Ideal.Quotient.eq]
+  · rw [_root_.AdicCompletion.evalₐ_mk, Ideal.Quotient.eq]
     have h0 : ∀ d, (g 0 : A) - g d ∈ I ^ n := by
       intro d
       induction d with
@@ -104,26 +106,26 @@ theorem exists_forall_evalₐ_mem_of_eq_sup_pow {J : ℕ → Ideal A}
 theorem map_eq_zero_of_evalₐ_eq_zero [IsNoetherianRing A] {R : Type*} [CommRing R]
     (ψ : AdicCompletion I A →+* R)
     {n : ℕ} (hψ : ∀ a ∈ I ^ n, ψ (algebraMap A (AdicCompletion I A) a) = 0)
-    {x : AdicCompletion I A} (hx : evalₐ I n x = 0) : ψ x = 0 := by
+    {x : AdicCompletion I A} (hx : _root_.AdicCompletion.evalₐ I n x = 0) : ψ x = 0 := by
   have hle : I ^ n ≤ I ^ n • (⊤ : Ideal A) := by rw [smul_eq_mul, Ideal.mul_top]
-  have hx' : x ∈ LinearMap.ker (eval I A n) := by
-    rw [LinearMap.mem_ker, ← factor_evalₐ_eq_eval I x hle, hx, _root_.map_zero]
-  rw [← pow_smul_top_eq_ker_eval (Ideal.fg_of_isNoetherianRing I)] at hx'
+  have hx' : x ∈ LinearMap.ker (_root_.AdicCompletion.eval I A n) := by
+    rw [LinearMap.mem_ker, ← _root_.AdicCompletion.factor_evalₐ_eq_eval I x hle, hx, _root_.map_zero]
+  rw [← _root_.AdicCompletion.pow_smul_top_eq_ker_eval (Ideal.fg_of_isNoetherianRing I)] at hx'
   refine Submodule.smul_induction_on hx' (fun a ha y _ => ?_) (fun y z hy hz => ?_)
   · rw [Algebra.smul_def, _root_.map_mul, hψ a ha, zero_mul]
   · rw [_root_.map_add, hy, hz, add_zero]
 
 /-- The `n`-th component of the image of `c : A` in the `I`-adic completion is the class of `c`. -/
 private theorem evalₐ_algebraMap_eq_mk (n : ℕ) (c : A) :
-    evalₐ I n (algebraMap A (AdicCompletion I A) c) = Ideal.Quotient.mk (I ^ n) c := by
-  rw [algebraMap_apply, Algebra.algebraMap_self, RingHom.id_apply, evalₐ_of]
+    _root_.AdicCompletion.evalₐ I n (algebraMap A (AdicCompletion I A) c) = Ideal.Quotient.mk (I ^ n) c := by
+  rw [_root_.AdicCompletion.algebraMap_apply, Algebra.algebraMap_self, RingHom.id_apply, _root_.AdicCompletion.evalₐ_of]
 
 /-- A ring map out of the `I`-adic completion killing the image of `Iⁿ` takes the same value on
 two elements with the same `n`-th component. -/
 theorem map_eq_map_algebraMap_of_evalₐ_eq [IsNoetherianRing A] {R : Type*} [CommRing R]
     (ψ : AdicCompletion I A →+* R) {n : ℕ}
     (hψ : ∀ a ∈ I ^ n, ψ (algebraMap A (AdicCompletion I A) a) = 0)
-    {x : AdicCompletion I A} {c : A} (hx : evalₐ I n x = Ideal.Quotient.mk (I ^ n) c) :
+    {x : AdicCompletion I A} {c : A} (hx : _root_.AdicCompletion.evalₐ I n x = Ideal.Quotient.mk (I ^ n) c) :
     ψ x = ψ (algebraMap A (AdicCompletion I A) c) := by
   rw [← sub_eq_zero, ← _root_.map_sub]
   refine map_eq_zero_of_evalₐ_eq_zero ψ hψ ?_
@@ -132,19 +134,20 @@ theorem map_eq_map_algebraMap_of_evalₐ_eq [IsNoetherianRing A] {R : Type*} [Co
 end AdicCompletion
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] pointTopology
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-- A morphism from an affine scheme mapping into the zero locus of a finitely generated ideal
 kills a power of it on global sections. -/
-theorem _root_.AlgebraicGeometry.Scheme.exists_pow_le_ker_appTop {X Y : Scheme.{u}} [IsAffine X]
+theorem _root_.Stacks.AlgebraicGeometry.Scheme.exists_pow_le_ker_appTop {X Y : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsAffine X]
     (f : X ⟶ Y) (K : Ideal Γ(Y, ⊤)) (hK : K.FG)
     (h : ∀ x, f x ∈ Y.zeroLocus (K : Set Γ(Y, ⊤))) :
     ∃ n, K ^ n ≤ RingHom.ker f.appTop.hom := by
   have h1 : X.zeroLocus (f.appTop.hom '' (K : Set Γ(Y, ⊤))) = Set.univ :=
-    (Scheme.preimage_zeroLocus f _).symm.trans (Set.eq_univ_of_forall h)
+    (AlgebraicGeometry.Scheme.preimage_zeroLocus f _).symm.trans (Set.eq_univ_of_forall h)
   have h2 : PrimeSpectrum.zeroLocus (f.appTop.hom '' (K : Set Γ(Y, ⊤))) = Set.univ := by
     rw [← X.isoSpec_inv_preimage_zeroLocus, h1]
     rfl
@@ -155,50 +158,50 @@ theorem _root_.AlgebraicGeometry.Scheme.exists_pow_le_ker_appTop {X Y : Scheme.{
 
 section Quotient
 
-variable (V : BigFppfOver B S hS) [IsAffine ((BigFppfOver.toScheme B S hS).obj V)]
+variable (V : BigFppfOver B S hS) [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj V)]
   (K : Ideal Γ((BigFppfOver.toScheme B S hS).obj V, ⊤))
 
-omit [IsAffine ((BigFppfOver.toScheme B S hS).obj V)] in
+omit [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj V)] in
 /-- On global sections, `Spec (Γ(X) ⧸ K) ⟶ Spec Γ(X) ≅ X` sends `a` to the class of `a`. -/
-theorem _root_.AlgebraicGeometry.Scheme.appTop_specMap_mk_comp_isoSpec_inv_apply (X : Scheme.{u})
-    [IsAffine X] (K : Ideal Γ(X, ⊤)) (a : Γ(X, ⊤)) :
-    (Spec.map (CommRingCat.ofHom (Ideal.Quotient.mk K)) ≫ X.isoSpec.inv).appTop a =
-      (Scheme.ΓSpecIso (.of (Γ(X, ⊤) ⧸ K))).inv (Ideal.Quotient.mk K a) := by
-  rw [Scheme.Hom.comp_appTop, CommRingCat.comp_apply, Stacks.RelativeSpec.isoSpec_inv_appTop,
-    ← CommRingCat.comp_apply, ← Scheme.ΓSpecIso_inv_naturality]
+theorem _root_.Stacks.AlgebraicGeometry.Scheme.appTop_specMap_mk_comp_isoSpec_inv_apply (X : AlgebraicGeometry.Scheme.{u})
+    [AlgebraicGeometry.IsAffine X] (K : Ideal Γ(X, ⊤)) (a : Γ(X, ⊤)) :
+    (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (Ideal.Quotient.mk K)) ≫ X.isoSpec.inv).appTop a =
+      (AlgebraicGeometry.Scheme.ΓSpecIso (.of (Γ(X, ⊤) ⧸ K))).inv (Ideal.Quotient.mk K a) := by
+  rw [AlgebraicGeometry.Scheme.Hom.comp_appTop, CommRingCat.comp_apply, Stacks.RelativeSpec.isoSpec_inv_appTop,
+    ← CommRingCat.comp_apply, ← AlgebraicGeometry.Scheme.ΓSpecIso_inv_naturality]
   rfl
 
-omit [IsAffine ((BigFppfOver.toScheme B S hS).obj V)] in
+omit [_root_.AlgebraicGeometry.IsAffine ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj V)] in
 /-- On global sections, `Spec R ⟶ Spec Γ(X) ≅ X` induced by `f : Γ(X) →+* R` sends `a` to `f a`. -/
-theorem _root_.AlgebraicGeometry.Scheme.appTop_specMap_comp_isoSpec_inv_apply (X : Scheme.{u})
-    [IsAffine X] {R : Type u} [CommRing R] (f : Γ(X, ⊤) →+* R) (a : Γ(X, ⊤)) :
-    (Spec.map (CommRingCat.ofHom f) ≫ X.isoSpec.inv).appTop a =
-      (Scheme.ΓSpecIso (.of R)).inv (f a) := by
-  rw [Scheme.Hom.comp_appTop, CommRingCat.comp_apply, Stacks.RelativeSpec.isoSpec_inv_appTop,
-    ← CommRingCat.comp_apply, ← Scheme.ΓSpecIso_inv_naturality]
+theorem _root_.Stacks.AlgebraicGeometry.Scheme.appTop_specMap_comp_isoSpec_inv_apply (X : AlgebraicGeometry.Scheme.{u})
+    [AlgebraicGeometry.IsAffine X] {R : Type u} [CommRing R] (f : Γ(X, ⊤) →+* R) (a : Γ(X, ⊤)) :
+    (AlgebraicGeometry.Spec.map (CommRingCat.ofHom f) ≫ X.isoSpec.inv).appTop a =
+      (AlgebraicGeometry.Scheme.ΓSpecIso (.of R)).inv (f a) := by
+  rw [AlgebraicGeometry.Scheme.Hom.comp_appTop, CommRingCat.comp_apply, Stacks.RelativeSpec.isoSpec_inv_appTop,
+    ← CommRingCat.comp_apply, ← AlgebraicGeometry.Scheme.ΓSpecIso_inv_naturality]
   rfl
 
-omit [IsAffine ((BigFppfOver.toScheme B S hS).obj V)] in
+omit [_root_.AlgebraicGeometry.IsAffine ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj V)] in
 /-- The kernel of the map on global sections of `Spec (Γ(X) ⧸ K) ⟶ X` is `K`. -/
-theorem _root_.AlgebraicGeometry.Scheme.ker_appTop_specMap_mk_comp_isoSpec_inv (X : Scheme.{u})
-    [IsAffine X] (K : Ideal Γ(X, ⊤)) :
-    RingHom.ker (Spec.map (CommRingCat.ofHom (Ideal.Quotient.mk K)) ≫
+theorem _root_.Stacks.AlgebraicGeometry.Scheme.ker_appTop_specMap_mk_comp_isoSpec_inv (X : AlgebraicGeometry.Scheme.{u})
+    [AlgebraicGeometry.IsAffine X] (K : Ideal Γ(X, ⊤)) :
+    RingHom.ker (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (Ideal.Quotient.mk K)) ≫
       X.isoSpec.inv).appTop.hom = K := by
   ext a
   rw [RingHom.mem_ker, Scheme.appTop_specMap_mk_comp_isoSpec_inv_apply,
     ← Ideal.Quotient.eq_zero_iff_mem]
   refine ⟨fun h => ?_, fun h => by rw [h, map_zero]⟩
-  have := congrArg (Scheme.ΓSpecIso (.of (Γ(X, ⊤) ⧸ K))).hom.hom h
+  have := congrArg (AlgebraicGeometry.Scheme.ΓSpecIso (.of (Γ(X, ⊤) ⧸ K))).hom.hom h
   rwa [← CommRingCat.comp_apply, Iso.inv_hom_id, CommRingCat.id_apply, map_zero] at this
 
-omit [IsAffine ((BigFppfOver.toScheme B S hS).obj V)] in
+omit [_root_.AlgebraicGeometry.IsAffine ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj V)] in
 /-- The map on global sections of `Spec (Γ(X) ⧸ K) ⟶ X` is surjective. -/
-theorem _root_.AlgebraicGeometry.Scheme.surjective_appTop_specMap_mk_comp_isoSpec_inv
-    (X : Scheme.{u}) [IsAffine X] (K : Ideal Γ(X, ⊤)) :
-    Function.Surjective (Spec.map (CommRingCat.ofHom (Ideal.Quotient.mk K)) ≫
+theorem _root_.Stacks.AlgebraicGeometry.Scheme.surjective_appTop_specMap_mk_comp_isoSpec_inv
+    (X : AlgebraicGeometry.Scheme.{u}) [AlgebraicGeometry.IsAffine X] (K : Ideal Γ(X, ⊤)) :
+    Function.Surjective (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (Ideal.Quotient.mk K)) ≫
       X.isoSpec.inv).appTop.hom := by
   intro y
-  obtain ⟨a, ha⟩ := Ideal.Quotient.mk_surjective ((Scheme.ΓSpecIso (.of (Γ(X, ⊤) ⧸ K))).hom.hom y)
+  obtain ⟨a, ha⟩ := Ideal.Quotient.mk_surjective ((AlgebraicGeometry.Scheme.ΓSpecIso (.of (Γ(X, ⊤) ⧸ K))).hom.hom y)
   refine ⟨a, ?_⟩
   rw [Scheme.appTop_specMap_mk_comp_isoSpec_inv_apply, ha, ← CommRingCat.comp_apply,
     Iso.hom_inv_id, CommRingCat.id_apply]
@@ -220,7 +223,7 @@ instance isClosedImmersion_adicCompletionQuotientObjHom (n : ℕ) :
     AlgebraicGeometry.IsClosedImmersion ((BigFppfOver.toScheme B S hS).map
       (adicCompletionQuotientObjHom B S hS V K n)) := by
   change AlgebraicGeometry.IsClosedImmersion
-    (Spec.map (CommRingCat.ofHom (Ideal.Quotient.mk (K ^ n))) ≫
+    (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (Ideal.Quotient.mk (K ^ n))) ≫
       ((BigFppfOver.toScheme B S hS).obj V).isoSpec.inv)
   infer_instance
 
@@ -251,7 +254,7 @@ end Quotient
 
 section Criterion
 
-variable {V : BigFppfOver B S hS} [IsAffine ((BigFppfOver.toScheme B S hS).obj V)]
+variable {V : BigFppfOver B S hS} [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj V)]
   {I : Ideal Γ((BigFppfOver.toScheme B S hS).obj V, ⊤)}
   {Z : Set (points B S hS (yoneda.obj V))}
   (hTI : ∀ x, x ∈ Z ↔ pointsToScheme B S hS V x ∈
@@ -275,8 +278,8 @@ theorem exists_ideal_iff_of_isClosedImmersion_equalizer
   let Q := adicCompletionQuotientObj B S hS V I n
   let q := adicCompletionQuotientObjHom B S hS V I n
   have hq := hasImageIn_adicCompletionQuotientObjHom B S hS V I hTI n
-  have : IsAffine ((BigFppfOver.toScheme B S hS).obj Q) :=
-    inferInstanceAs (IsAffine (Spec _))
+  have : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj Q) :=
+    inferInstanceAs (AlgebraicGeometry.IsAffine (AlgebraicGeometry.Spec _))
   let ξ : uliftYoneda.{u + 1}.obj Q ⟶ (completionSheaf B S hS (yoneda.obj V) Z).obj :=
     uliftYonedaEquiv.symm (FormalSpace.presheafSection B S hS q hq)
   obtain ⟨R, r, hr, hrep⟩ :=
@@ -285,7 +288,7 @@ theorem exists_ideal_iff_of_isClosedImmersion_equalizer
       a ∈ RingHom.ker ((BigFppfOver.toScheme B S hS).map (u ≫ q)).appTop.hom ↔
         ((BigFppfOver.toScheme B S hS).map u).appTop.hom
           (((BigFppfOver.toScheme B S hS).map q).appTop.hom a) = 0 := fun u a => by
-    rw [RingHom.mem_ker, Functor.map_comp, Scheme.Hom.comp_appTop, CommRingCat.hom_comp,
+    rw [RingHom.mem_ker, Functor.map_comp, AlgebraicGeometry.Scheme.Hom.comp_appTop, CommRingCat.hom_comp,
       RingHom.comp_apply]
   refine ⟨RingHom.ker ((BigFppfOver.toScheme B S hS).map (r ≫ q)).appTop.hom, fun a ha => ?_, ?_⟩
   · have h0 : ((BigFppfOver.toScheme B S hS).map q).appTop.hom a = 0 := by
@@ -358,7 +361,7 @@ theorem exists_ideals_of_isClosedImmersion_equalizer
   · refine sup_le ?_ (hJ₀ n)
     exact (test _ (n + 1) (hle.trans (hJ₀ n))).mp ((test _ n (hJ₀ n)).mpr le_rfl)
 
-omit [IsAffine ((BigFppfOver.toScheme B S hS).obj V)] in
+omit [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj V)] in
 include hTI in
 /-- A morphism `T ⟶ V` with point-set image in `Z = V(I)` maps every point of `T` into the zero
 locus of `I`. -/
@@ -390,13 +393,13 @@ theorem appTop_eq_zero_of_forall_evalₐ_mem
           J n ≤ RingHom.ker ((BigFppfOver.toScheme B S hS).map t).appTop.hom))
     {x : AdicCompletion I Γ((BigFppfOver.toScheme B S hS).obj V, ⊤)}
     (hx : ∀ m, AdicCompletion.evalₐ I m x ∈ (J m).map (Ideal.Quotient.mk (I ^ m)))
-    {T : BigFppfOver B S hS} [IsAffine ((BigFppfOver.toScheme B S hS).obj T)]
+    {T : BigFppfOver B S hS} [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj T)]
     (g : T ⟶ adicCompletionObj B S hS V I)
     (hg : HasImageIn B S hS (yoneda.obj V) Z T (g ≫ adicCompletionObjHom B S hS V I))
     (heq : x₁.hom.app (op T) (FormalSpace.presheafSection B S hS _ hg) =
       x₂.hom.app (op T) (FormalSpace.presheafSection B S hS _ hg)) :
     ((BigFppfOver.toScheme B S hS).map g).appTop
-      ((Scheme.ΓSpecIso (.of (AdicCompletion I Γ((BigFppfOver.toScheme B S hS).obj V, ⊤)))).inv
+      ((AlgebraicGeometry.Scheme.ΓSpecIso (.of (AdicCompletion I Γ((BigFppfOver.toScheme B S hS).obj V, ⊤)))).inv
         x) = 0 := by
   let s := g ≫ adicCompletionObjHom B S hS V I
   obtain ⟨n, hn⟩ := Scheme.exists_pow_le_ker_appTop ((BigFppfOver.toScheme B S hS).map s) I
@@ -405,16 +408,16 @@ theorem appTop_eq_zero_of_forall_evalₐ_mem
   obtain ⟨c, hc, hcx⟩ := (Ideal.mem_map_iff_of_surjective _ Ideal.Quotient.mk_surjective).mp (hx n)
   let ψ : AdicCompletion I Γ((BigFppfOver.toScheme B S hS).obj V, ⊤) →+*
       Γ((BigFppfOver.toScheme B S hS).obj T, ⊤) :=
-    ((Scheme.ΓSpecIso (.of (AdicCompletion I Γ((BigFppfOver.toScheme B S hS).obj V, ⊤)))).inv ≫
+    ((AlgebraicGeometry.Scheme.ΓSpecIso (.of (AdicCompletion I Γ((BigFppfOver.toScheme B S hS).obj V, ⊤)))).inv ≫
       ((BigFppfOver.toScheme B S hS).map g).appTop).hom
   have hψ : ∀ a, ψ (algebraMap _ _ a) = ((BigFppfOver.toScheme B S hS).map s).appTop a := by
     intro a
     have e : ((BigFppfOver.toScheme B S hS).map (adicCompletionObjHom B S hS V I)).appTop a =
-        (Scheme.ΓSpecIso (.of (AdicCompletion I Γ((BigFppfOver.toScheme B S hS).obj V, ⊤)))).inv
+        (AlgebraicGeometry.Scheme.ΓSpecIso (.of (AdicCompletion I Γ((BigFppfOver.toScheme B S hS).obj V, ⊤)))).inv
           (algebraMap _ _ a) :=
       Scheme.appTop_specMap_comp_isoSpec_inv_apply _ _ a
     change _ = ((BigFppfOver.toScheme B S hS).map (g ≫ adicCompletionObjHom B S hS V I)).appTop a
-    rw [Functor.map_comp, Scheme.Hom.comp_appTop, CommRingCat.comp_apply, e]
+    rw [Functor.map_comp, AlgebraicGeometry.Scheme.Hom.comp_appTop, CommRingCat.comp_apply, e]
     rfl
   change ψ x = 0
   rw [AdicCompletion.map_eq_map_algebraMap_of_evalₐ_eq ψ (n := n)
@@ -426,62 +429,62 @@ end Criterion
 /-! ### Functions as morphisms to the affine line -/
 
 /-- The ring map on global sections of `Spec R ⟶ Spec Γ(X) ≅ X`. -/
-theorem _root_.AlgebraicGeometry.Scheme.appTop_specMap_comp_isoSpec_inv (X : Scheme.{u})
-    [IsAffine X] {R : CommRingCat.{u}} (f : Γ(X, ⊤) ⟶ R) :
-    (Spec.map f ≫ X.isoSpec.inv).appTop = f ≫ (Scheme.ΓSpecIso R).inv := by
-  rw [Scheme.Hom.comp_appTop, Stacks.RelativeSpec.isoSpec_inv_appTop,
-    Scheme.ΓSpecIso_inv_naturality]
+theorem _root_.Stacks.AlgebraicGeometry.Scheme.appTop_specMap_comp_isoSpec_inv (X : AlgebraicGeometry.Scheme.{u})
+    [AlgebraicGeometry.IsAffine X] {R : CommRingCat.{u}} (f : Γ(X, ⊤) ⟶ R) :
+    (AlgebraicGeometry.Spec.map f ≫ X.isoSpec.inv).appTop = f ≫ (AlgebraicGeometry.Scheme.ΓSpecIso R).inv := by
+  rw [AlgebraicGeometry.Scheme.Hom.comp_appTop, Stacks.RelativeSpec.isoSpec_inv_appTop,
+    AlgebraicGeometry.Scheme.ΓSpecIso_inv_naturality]
 
 /-- On global sections, `Spec.map φ` sends the function `x` on `Spec R` to the function `φ x` on
 `Spec R'`. -/
-theorem _root_.AlgebraicGeometry.Scheme.appTop_specMap_ΓSpecIso_inv_apply
+theorem _root_.Stacks.AlgebraicGeometry.Scheme.appTop_specMap_ΓSpecIso_inv_apply
     {R R' : CommRingCat.{u}} (φ : R ⟶ R') (x : R) :
-    (Spec.map φ).appTop ((Scheme.ΓSpecIso R).inv x) = (Scheme.ΓSpecIso R').inv (φ x) := by
-  rw [← CommRingCat.comp_apply, ← Scheme.ΓSpecIso_inv_naturality, CommRingCat.comp_apply]
+    (AlgebraicGeometry.Spec.map φ).appTop ((AlgebraicGeometry.Scheme.ΓSpecIso R).inv x) = (AlgebraicGeometry.Scheme.ΓSpecIso R').inv (φ x) := by
+  rw [← CommRingCat.comp_apply, ← AlgebraicGeometry.Scheme.ΓSpecIso_inv_naturality, CommRingCat.comp_apply]
 
 /-- Two evaluations `A[X] ⟶ R` at `c` and at `0`, composed with a morphism `h : Y ⟶ Spec R`,
 agree exactly when `h` kills `c` on global sections. -/
-theorem _root_.AlgebraicGeometry.Scheme.comp_specMap_eval₂_eq_iff {Y : Scheme.{u}}
-    {R : CommRingCat.{u}} {A : Type u} [CommRing A] (f : A →+* R) (h : Y ⟶ Spec R) (c : R) :
-    h ≫ Spec.map (CommRingCat.ofHom (Polynomial.eval₂RingHom f c)) =
-        h ≫ Spec.map (CommRingCat.ofHom (Polynomial.eval₂RingHom f 0)) ↔
-      h.appTop ((Scheme.ΓSpecIso R).inv c) = 0 := by
+theorem _root_.Stacks.AlgebraicGeometry.Scheme.comp_specMap_eval₂_eq_iff {Y : AlgebraicGeometry.Scheme.{u}}
+    {R : CommRingCat.{u}} {A : Type u} [CommRing A] (f : A →+* R) (h : Y ⟶ AlgebraicGeometry.Spec R) (c : R) :
+    h ≫ AlgebraicGeometry.Spec.map (CommRingCat.ofHom (Polynomial.eval₂RingHom f c)) =
+        h ≫ AlgebraicGeometry.Spec.map (CommRingCat.ofHom (Polynomial.eval₂RingHom f 0)) ↔
+      h.appTop ((AlgebraicGeometry.Scheme.ΓSpecIso R).inv c) = 0 := by
   have key : ∀ (d : R) (P : Polynomial A),
-      (h ≫ Spec.map (CommRingCat.ofHom (Polynomial.eval₂RingHom f d))).appTop
-        ((Scheme.ΓSpecIso (.of (Polynomial A))).inv P) =
-        h.appTop ((Scheme.ΓSpecIso R).inv (Polynomial.eval₂ f d P)) := by
+      (h ≫ AlgebraicGeometry.Spec.map (CommRingCat.ofHom (Polynomial.eval₂RingHom f d))).appTop
+        ((AlgebraicGeometry.Scheme.ΓSpecIso (.of (Polynomial A))).inv P) =
+        h.appTop ((AlgebraicGeometry.Scheme.ΓSpecIso R).inv (Polynomial.eval₂ f d P)) := by
     intro d P
-    rw [Scheme.Hom.comp_appTop, CommRingCat.comp_apply, Scheme.appTop_specMap_ΓSpecIso_inv_apply]
+    rw [AlgebraicGeometry.Scheme.Hom.comp_appTop, CommRingCat.comp_apply, Scheme.appTop_specMap_ΓSpecIso_inv_apply]
     rfl
   refine ⟨fun e => ?_, fun hc => ?_⟩
   · simpa only [key, Polynomial.eval₂_X, map_zero] using
-      congrArg (fun k => (Scheme.Hom.appTop k).hom
-        ((Scheme.ΓSpecIso (.of (Polynomial A))).inv Polynomial.X)) e
-  refine ext_of_isAffine ?_
-  rw [← cancel_epi (Scheme.ΓSpecIso (.of (Polynomial A))).inv]
+      congrArg (fun k => (AlgebraicGeometry.Scheme.Hom.appTop k).hom
+        ((AlgebraicGeometry.Scheme.ΓSpecIso (.of (Polynomial A))).inv Polynomial.X)) e
+  refine AlgebraicGeometry.ext_of_isAffine ?_
+  rw [← cancel_epi (AlgebraicGeometry.Scheme.ΓSpecIso (.of (Polynomial A))).inv]
   ext1
   refine Polynomial.ringHom_ext (fun a => ?_) ?_
   · simp only [RingHom.comp_apply, CommRingCat.hom_comp]
-    change (h ≫ _).appTop ((Scheme.ΓSpecIso (.of (Polynomial A))).inv _) =
-      (h ≫ _).appTop ((Scheme.ΓSpecIso (.of (Polynomial A))).inv _)
+    change (h ≫ _).appTop ((AlgebraicGeometry.Scheme.ΓSpecIso (.of (Polynomial A))).inv _) =
+      (h ≫ _).appTop ((AlgebraicGeometry.Scheme.ΓSpecIso (.of (Polynomial A))).inv _)
     rw [key, key, Polynomial.eval₂_C, Polynomial.eval₂_C]
   · simp only [RingHom.comp_apply, CommRingCat.hom_comp]
-    change (h ≫ _).appTop ((Scheme.ΓSpecIso (.of (Polynomial A))).inv _) =
-      (h ≫ _).appTop ((Scheme.ΓSpecIso (.of (Polynomial A))).inv _)
+    change (h ≫ _).appTop ((AlgebraicGeometry.Scheme.ΓSpecIso (.of (Polynomial A))).inv _) =
+      (h ≫ _).appTop ((AlgebraicGeometry.Scheme.ΓSpecIso (.of (Polynomial A))).inv _)
     rw [key, key, Polynomial.eval₂_X, Polynomial.eval₂_X, hc, map_zero, map_zero]
 
 /-- The evaluation at `c` of `A[X]` in an `A`-algebra `R` is a section of `Spec R ⟶ Spec A`
 over `Spec A`. -/
-theorem _root_.AlgebraicGeometry.specMap_eval₂RingHom_comp_specMap_C {A R : Type u}
+theorem _root_.Stacks.AlgebraicGeometry.specMap_eval₂RingHom_comp_specMap_C {A R : Type u}
     [CommRing A] [CommRing R] [Algebra A R] (c : R) :
-    Spec.map (CommRingCat.ofHom (Polynomial.eval₂RingHom (algebraMap A R) c)) ≫
-        Spec.map (CommRingCat.ofHom (Polynomial.C : A →+* Polynomial A)) =
-      Spec.map (CommRingCat.ofHom (algebraMap A R)) := by
-  rw [← Spec.map_comp, ← CommRingCat.ofHom_comp, Polynomial.eval₂RingHom_comp_C]
+    AlgebraicGeometry.Spec.map (CommRingCat.ofHom (Polynomial.eval₂RingHom (algebraMap A R) c)) ≫
+        AlgebraicGeometry.Spec.map (CommRingCat.ofHom (Polynomial.C : A →+* Polynomial A)) =
+      AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap A R)) := by
+  rw [← AlgebraicGeometry.Spec.map_comp, ← CommRingCat.ofHom_comp, Polynomial.eval₂RingHom_comp_C]
 
 section AffineLine
 
-variable (V : BigFppfOver B S hS) [IsAffine ((BigFppfOver.toScheme B S hS).obj V)]
+variable (V : BigFppfOver B S hS) [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj V)]
   (I : Ideal Γ((BigFppfOver.toScheme B S hS).obj V, ⊤))
 
 /-- The affine line `Spec A[X]` over an affine object `V` of the site with `A = Γ(V)`, structured
@@ -492,7 +495,7 @@ noncomputable def affineLineObj : BigFppfOver B S hS :=
       Γ((BigFppfOver.toScheme B S hS).obj V, ⊤)
       (Polynomial Γ((BigFppfOver.toScheme B S hS).obj V, ⊤))
       (contains_spec_globalSections B S hS V))
-    (Spec.map (CommRingCat.ofHom Polynomial.C) ≫
+    (AlgebraicGeometry.Spec.map (CommRingCat.ofHom Polynomial.C) ≫
       ((BigFppfOver.toScheme B S hS).obj V).isoSpec.inv ≫ B.inclusion.map V.hom)
 
 /-- The function `c` on `Spec Â`, as a morphism `Spec Â ⟶ Spec A[X]` over `V`. -/
@@ -500,15 +503,15 @@ noncomputable def adicCompletionObjToAffineLine
     (c : AdicCompletion I Γ((BigFppfOver.toScheme B S hS).obj V, ⊤)) :
     adicCompletionObj B S hS V I ⟶ affineLineObj V :=
   BigFppfOver.homMk B S hS _ _
-    (Spec.map (CommRingCat.ofHom (Polynomial.eval₂RingHom (algebraMap
+    (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (Polynomial.eval₂RingHom (algebraMap
       Γ((BigFppfOver.toScheme B S hS).obj V, ⊤)
       (AdicCompletion I Γ((BigFppfOver.toScheme B S hS).obj V, ⊤))) c))) (by
-    refine (?_ : Spec.map (CommRingCat.ofHom (Polynomial.eval₂RingHom (algebraMap
+    refine (?_ : AlgebraicGeometry.Spec.map (CommRingCat.ofHom (Polynomial.eval₂RingHom (algebraMap
         Γ((BigFppfOver.toScheme B S hS).obj V, ⊤)
         (AdicCompletion I Γ((BigFppfOver.toScheme B S hS).obj V, ⊤))) c)) ≫
-        ((Spec.map (CommRingCat.ofHom Polynomial.C) ≫
+        ((AlgebraicGeometry.Spec.map (CommRingCat.ofHom Polynomial.C) ≫
           ((BigFppfOver.toScheme B S hS).obj V).isoSpec.inv) ≫ B.inclusion.map V.hom) =
-      Spec.map (CommRingCat.ofHom (algebraMap Γ((BigFppfOver.toScheme B S hS).obj V, ⊤)
+      AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap Γ((BigFppfOver.toScheme B S hS).obj V, ⊤)
         (AdicCompletion I Γ((BigFppfOver.toScheme B S hS).obj V, ⊤)))) ≫
         ((BigFppfOver.toScheme B S hS).obj V).isoSpec.inv ≫ B.inclusion.map V.hom)
     rw [Category.assoc, ← Category.assoc, specMap_eval₂RingHom_comp_specMap_C])
@@ -518,7 +521,7 @@ noncomputable def adicCompletionObjToAffineLine
 theorem toScheme_map_adicCompletionObjToAffineLine
     (c : AdicCompletion I Γ((BigFppfOver.toScheme B S hS).obj V, ⊤)) :
     (BigFppfOver.toScheme B S hS).map (adicCompletionObjToAffineLine V I c) =
-      Spec.map (CommRingCat.ofHom (Polynomial.eval₂RingHom (algebraMap
+      AlgebraicGeometry.Spec.map (CommRingCat.ofHom (Polynomial.eval₂RingHom (algebraMap
         Γ((BigFppfOver.toScheme B S hS).obj V, ⊤)
         (AdicCompletion I Γ((BigFppfOver.toScheme B S hS).obj V, ⊤))) c)) := rfl
 
@@ -528,10 +531,10 @@ theorem comp_adicCompletionObjToAffineLine_eq_iff {T : BigFppfOver B S hS}
     (g : T ⟶ adicCompletionObj B S hS V I)
     (c : AdicCompletion I Γ((BigFppfOver.toScheme B S hS).obj V, ⊤)) :
     g ≫ adicCompletionObjToAffineLine V I c = g ≫ adicCompletionObjToAffineLine V I 0 ↔
-      (BigFppfOver.toScheme B S hS).map g ≫ Spec.map (CommRingCat.ofHom
+      (BigFppfOver.toScheme B S hS).map g ≫ AlgebraicGeometry.Spec.map (CommRingCat.ofHom
         (Polynomial.eval₂RingHom (algebraMap Γ((BigFppfOver.toScheme B S hS).obj V, ⊤)
           (AdicCompletion I Γ((BigFppfOver.toScheme B S hS).obj V, ⊤))) c)) =
-      (BigFppfOver.toScheme B S hS).map g ≫ Spec.map (CommRingCat.ofHom
+      (BigFppfOver.toScheme B S hS).map g ≫ AlgebraicGeometry.Spec.map (CommRingCat.ofHom
         (Polynomial.eval₂RingHom (algebraMap Γ((BigFppfOver.toScheme B S hS).obj V, ⊤)
           (AdicCompletion I Γ((BigFppfOver.toScheme B S hS).obj V, ⊤))) 0)) := by
   refine ⟨fun h => ?_, fun h => (BigFppfOver.toScheme B S hS).map_injective ?_⟩
@@ -556,7 +559,7 @@ local instance (priority := high) hasPullback_presheaf_ContractionLimitEqualizer
 
 section Torsion
 
-variable {V : BigFppfOver B S hS} [IsAffine ((BigFppfOver.toScheme B S hS).obj V)]
+variable {V : BigFppfOver B S hS} [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj V)]
   [IsNoetherianRing Γ((BigFppfOver.toScheme B S hS).obj V, ⊤)]
   {I : Ideal Γ((BigFppfOver.toScheme B S hS).obj V, ⊤)}
   {Z : Set (points B S hS (yoneda.obj V))}
@@ -594,23 +597,23 @@ theorem pullback_fst_comp_adicCompletionObjToAffineLine_eq
     isAlgebraicSpace_yoneda B S hS _
   have hV : IsAlgebraicSpace B S hS (yoneda.obj V) := isAlgebraicSpace_yoneda B S hS V
   have hŶ : IsAlgebraicSpace B S hS
-      (pullback (yoneda.map (adicCompletionObjHom B S hS V I)) p) :=
+      (Limits.pullback (yoneda.map (adicCompletionObjHom B S hS V I)) p) :=
     isAlgebraicSpace_pullback B S hS _ p hXh hY hV
   have hpr : IsProper B S hS (pullback.fst (yoneda.map (adicCompletionObjHom B S hS V I)) p) :=
     isProper_pullback_fst B S hS hY hV hXh p _ hp
   -- `Y` is locally Noetherian
   have hXhnoeth : HasEtaleLocalProperty B S hS (yoneda.obj (adicCompletionObj B S hS V I))
-      (fun V : Scheme.{u} => IsLocallyNoetherian V) :=
-    hasEtaleLocalProperty_of_representable B S hS _ (fun V : Scheme.{u} => IsLocallyNoetherian V)
+      (fun V : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsLocallyNoetherian V) :=
+    hasEtaleLocalProperty_of_representable B S hS _ (fun V : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsLocallyNoetherian V)
       (adicCompletionObj B S hS V I) (Iso.refl _)
-      (inferInstanceAs (IsLocallyNoetherian
-        (Spec (.of (AdicCompletion I Γ((BigFppfOver.toScheme B S hS).obj V, ⊤))))))
+      (inferInstanceAs (AlgebraicGeometry.IsLocallyNoetherian
+        (AlgebraicGeometry.Spec (.of (AdicCompletion I Γ((BigFppfOver.toScheme B S hS).obj V, ⊤))))))
   have hYnoeth := isLocallyNoetherian_of_isLocallyOfFiniteType B S hS hŶ hXh _
     (IsProper.isFiniteType B S hS hpr).1 hXhnoeth
   -- `Z` is closed
   have hTclosed : IsClosed Z := by
     rw [isClosed_pointTopology_yoneda_iff_isClosed_image]
-    convert Scheme.zeroLocus_isClosed ((BigFppfOver.toScheme B S hS).obj V)
+    convert AlgebraicGeometry.Scheme.zeroLocus_isClosed ((BigFppfOver.toScheme B S hS).obj V)
       (I : Set Γ((BigFppfOver.toScheme B S hS).obj V, ⊤)) using 1
     ext y
     obtain ⟨x, rfl⟩ := surjective_pointsToScheme B S hS V y
@@ -625,7 +628,7 @@ theorem pullback_fst_comp_adicCompletionObjToAffineLine_eq
       (pullback.fst (yoneda.map (adicCompletionObjHom B S hS V I)) p)) :=
     isClosedMap_pointsMap_of_pullback_fst_id B S hS _
       ((IsProper.universallyClosed B S hS hpr) _ hXh (𝟙 _))
-  have hmeets : ∀ C : Set (points B S hS (pullback (yoneda.map
+  have hmeets : ∀ C : Set (points B S hS (Limits.pullback (yoneda.map
       (adicCompletionObjHom B S hS V I)) p)), IsClosed C → C.Nonempty →
       (C ∩ pointsMap B S hS _ (pullback.snd (yoneda.map (adicCompletionObjHom B S hS V I)) p) ⁻¹'
         (pointsMap B S hS Y p ⁻¹' Z)).Nonempty := by
@@ -650,9 +653,9 @@ theorem pullback_fst_comp_adicCompletionObjToAffineLine_eq
     have hmem : (BigFppfOver.toScheme B S hS).map (adicCompletionObjHom B S hS V I) M ∈
         ((BigFppfOver.toScheme B S hS).obj V).zeroLocus
           (I : Set Γ((BigFppfOver.toScheme B S hS).obj V, ⊤)) :=
-      (Set.ext_iff.mp (Scheme.isoSpec_inv_preimage_zeroLocus _
+      (Set.ext_iff.mp (AlgebraicGeometry.Scheme.isoSpec_inv_preimage_zeroLocus _
         (I : Set Γ((BigFppfOver.toScheme B S hS).obj V, ⊤)))
-        (Spec.map (CommRingCat.ofHom (algebraMap Γ((BigFppfOver.toScheme B S hS).obj V, ⊤)
+        (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap Γ((BigFppfOver.toScheme B S hS).obj V, ⊤)
           (AdicCompletion I Γ((BigFppfOver.toScheme B S hS).obj V, ⊤)))) M)).mpr hIM
     change pointsMap B S hS Y p (pointsMap B S hS _ (pullback.snd _ p) c) ∈ Z
     rw [← Function.comp_apply (f := pointsMap B S hS Y p), ← pointsMap_comp,
@@ -687,7 +690,7 @@ theorem pullback_fst_comp_adicCompletionObjToAffineLine_eq
       congrArg (fun α => α.app (op Zo) y)
         (pullback.condition (f := yoneda.map (adicCompletionObjHom B S hS V I)) (g := p))
     rw [comp_adicCompletionObjToAffineLine_eq_iff]
-    refine Scheme.Cover.hom_ext ((BigFppfOver.toScheme B S hS).obj Zo).affineCover _ _
+    refine AlgebraicGeometry.Scheme.Cover.hom_ext ((BigFppfOver.toScheme B S hS).obj Zo).affineCover _ _
       fun i => ?_
     let Ui : BigFppfOver B S hS := BigFppfOver.mk B S hS
       (B.contains_of_mono (((BigFppfOver.toScheme B S hS).obj Zo).affineCover.f i) Zo.left.property)
@@ -695,10 +698,10 @@ theorem pullback_fst_comp_adicCompletionObjToAffineLine_eq
     let ui : Ui ⟶ Zo :=
       Over.homMk (ObjectProperty.homMk (((BigFppfOver.toScheme B S hS).obj Zo).affineCover.f i))
         (by apply ObjectProperty.hom_ext; rfl)
-    have : IsAffine ((BigFppfOver.toScheme B S hS).obj Ui) :=
-      inferInstanceAs (IsAffine (((BigFppfOver.toScheme B S hS).obj Zo).affineCover.X i))
+    have : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj Ui) :=
+      inferInstanceAs (AlgebraicGeometry.IsAffine (((BigFppfOver.toScheme B S hS).obj Zo).affineCover.X i))
     suffices hzero : (((BigFppfOver.toScheme B S hS).obj Zo).affineCover.f i ≫
-        (BigFppfOver.toScheme B S hS).map g).appTop ((Scheme.ΓSpecIso
+        (BigFppfOver.toScheme B S hS).map g).appTop ((AlgebraicGeometry.Scheme.ΓSpecIso
           (.of (AdicCompletion I Γ((BigFppfOver.toScheme B S hS).obj V, ⊤)))).inv x) = 0 by
       have key := (Scheme.comp_specMap_eval₂_eq_iff
         (R := .of (AdicCompletion I Γ((BigFppfOver.toScheme B S hS).obj V, ⊤)))
@@ -744,7 +747,7 @@ theorem pullback_fst_comp_adicCompletionObjToAffineLine_eq
   exact eq_of_completion_eq_of_closed_meets B S hS hŶ (isAlgebraicSpace_yoneda B S hS _) hYnoeth
     hTYclosed hmeets _ _ hcompletion
 
-omit [IsAffine ((BigFppfOver.toScheme B S hS).obj V)]
+omit [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj V)]
   [IsNoetherianRing Γ((BigFppfOver.toScheme B S hS).obj V, ⊤)] in
 include hTI in
 /-- A morphism into `V` avoiding `V(I)` pointwise is a section of `V ∖ Z`. -/
@@ -785,66 +788,66 @@ theorem exists_pow_smul_eq_zero_of_isProper
     let f := algebraMap Γ((BigFppfOver.toScheme B S hS).obj V, ⊤)
       (AdicCompletion I Γ((BigFppfOver.toScheme B S hS).obj V, ⊤)) a
     let Ra := Localization.Away f
-    have hRa : B.Contains (Spec (.of Ra)) :=
+    have hRa : B.Contains (AlgebraicGeometry.Spec (.of Ra)) :=
       Scheme.size_Spec_lt_of_isLocalization B.aleph0_lt_cutoff B.cutoff_isStrongPrelimit
         (Submonoid.powers f) Ra
         (B.contains_spec_adicCompletion (contains_spec_globalSections B S hS V) I)
     let Da : BigFppfOver B S hS := BigFppfOver.mk B S hS hRa
-      (Spec.map (CommRingCat.ofHom (algebraMap _ Ra)) ≫
+      (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap _ Ra)) ≫
         B.inclusion.map (adicCompletionObj B S hS V I).hom)
     let ιa : Da ⟶ adicCompletionObj B S hS V I :=
-      Over.homMk (ObjectProperty.homMk (Spec.map (CommRingCat.ofHom (algebraMap _ Ra))))
+      Over.homMk (ObjectProperty.homMk (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap _ Ra))))
         (by apply ObjectProperty.hom_ext; rfl)
     let κ := adicCompletionObjHom B S hS V I
     -- the ring map of `D(a) ⟶ Spec Â` on global sections
     have hιa : ∀ c, ((BigFppfOver.toScheme B S hS).map ιa).appTop
-        ((Scheme.ΓSpecIso (.of (AdicCompletion I Γ((BigFppfOver.toScheme B S hS).obj V, ⊤)))).inv
-          c) = (Scheme.ΓSpecIso (.of Ra)).inv (algebraMap _ Ra c) := fun c =>
+        ((AlgebraicGeometry.Scheme.ΓSpecIso (.of (AdicCompletion I Γ((BigFppfOver.toScheme B S hS).obj V, ⊤)))).inv
+          c) = (AlgebraicGeometry.Scheme.ΓSpecIso (.of Ra)).inv (algebraMap _ Ra c) := fun c =>
       Scheme.appTop_specMap_ΓSpecIso_inv_apply (CommRingCat.ofHom (algebraMap _ Ra)) c
     have hκ : ∀ b, ((BigFppfOver.toScheme B S hS).map κ).appTop b =
-        (Scheme.ΓSpecIso (.of (AdicCompletion I Γ((BigFppfOver.toScheme B S hS).obj V, ⊤)))).inv
+        (AlgebraicGeometry.Scheme.ΓSpecIso (.of (AdicCompletion I Γ((BigFppfOver.toScheme B S hS).obj V, ⊤)))).inv
           (algebraMap _ _ b) := fun b =>
       Scheme.appTop_specMap_comp_isoSpec_inv_apply _ _ b
     -- `D(a)` maps into `V ∖ Z`
     have hunit : IsUnit (((BigFppfOver.toScheme B S hS).map (ιa ≫ κ)).appTop a) := by
-      rw [Functor.map_comp, Scheme.Hom.comp_appTop, CommRingCat.comp_apply, hκ, hιa]
+      rw [Functor.map_comp, AlgebraicGeometry.Scheme.Hom.comp_appTop, CommRingCat.comp_apply, hκ, hιa]
       exact (IsLocalization.Away.algebraMap_isUnit f).map _
     have hDa : ∀ (U : BigFppfOver B S hS) (t : U ⟶ Da),
         t ≫ ιa ≫ κ ∈ (openSubspaceOfPoints B S hS (yoneda.obj V) Zᶜ).obj (op U) := by
       intro U t
       refine mem_openSubspaceOfPoints_compl_of_forall_not_mem hTI _ fun z hz => ?_
-      rw [Functor.map_comp, Scheme.Hom.comp_apply] at hz
-      have hz' := (Set.ext_iff.mp (Scheme.preimage_zeroLocus
+      rw [Functor.map_comp, AlgebraicGeometry.Scheme.Hom.comp_apply] at hz
+      have hz' := (Set.ext_iff.mp (AlgebraicGeometry.Scheme.preimage_zeroLocus
         ((BigFppfOver.toScheme B S hS).map (ιa ≫ κ))
           (I : Set Γ((BigFppfOver.toScheme B S hS).obj V, ⊤)))
         ((BigFppfOver.toScheme B S hS).map t z)).mp hz
-      rw [Scheme.mem_zeroLocus_iff] at hz'
+      rw [AlgebraicGeometry.Scheme.mem_zeroLocus_iff] at hz'
       have hb : ((BigFppfOver.toScheme B S hS).obj Da).basicOpen
           (((BigFppfOver.toScheme B S hS).map (ιa ≫ κ)).app ⊤ a) = ⊤ :=
-        Scheme.basicOpen_of_isUnit _ hunit
+        AlgebraicGeometry.Scheme.basicOpen_of_isUnit _ hunit
       exact hz' _ ⟨a, ha, rfl⟩ (by rw [hb]; trivial)
     let ℓ : yoneda.obj Da ⟶ (openSubspaceOfPoints B S hS (yoneda.obj V) Zᶜ).toFunctor :=
       Subfunctor.lift (yoneda.map (ιa ≫ κ)) (by
         rintro ⟨U⟩ _ ⟨t, rfl⟩
         exact hDa U t)
-    let sa : yoneda.obj Da ⟶ pullback (yoneda.map κ) p :=
+    let sa : yoneda.obj Da ⟶ Limits.pullback (yoneda.map κ) p :=
       pullback.lift (yoneda.map ιa) (ℓ ≫ j) (by
         rw [Category.assoc, hj, Subfunctor.lift_ι, Functor.map_comp])
     have h1 := congrArg (sa ≫ ·) key
     rw [← Category.assoc, ← Category.assoc, pullback.lift_fst, ← Functor.map_comp,
       ← Functor.map_comp] at h1
     have h2 := (comp_adicCompletionObjToAffineLine_eq_iff V I ιa x).mp (yoneda.map_injective h1)
-    have h2' : Spec.map (CommRingCat.ofHom (algebraMap _ Ra)) ≫
-        Spec.map (CommRingCat.ofHom (Polynomial.eval₂RingHom (algebraMap
+    have h2' : AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap _ Ra)) ≫
+        AlgebraicGeometry.Spec.map (CommRingCat.ofHom (Polynomial.eval₂RingHom (algebraMap
           Γ((BigFppfOver.toScheme B S hS).obj V, ⊤)
           (AdicCompletion I Γ((BigFppfOver.toScheme B S hS).obj V, ⊤))) x)) =
-      Spec.map (CommRingCat.ofHom (algebraMap _ Ra)) ≫
-        Spec.map (CommRingCat.ofHom (Polynomial.eval₂RingHom (algebraMap
+      AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap _ Ra)) ≫
+        AlgebraicGeometry.Spec.map (CommRingCat.ofHom (Polynomial.eval₂RingHom (algebraMap
           Γ((BigFppfOver.toScheme B S hS).obj V, ⊤)
           (AdicCompletion I Γ((BigFppfOver.toScheme B S hS).obj V, ⊤))) 0)) := h2
-    rw [← Spec.map_comp, ← Spec.map_comp] at h2'
+    rw [← AlgebraicGeometry.Spec.map_comp, ← AlgebraicGeometry.Spec.map_comp] at h2'
     have h4 : algebraMap _ Ra x = 0 := by
-      have := congrArg (fun φ => φ.hom Polynomial.X) (Spec.map_injective h2')
+      have := congrArg (fun φ => φ.hom Polynomial.X) (AlgebraicGeometry.Spec.map_injective h2')
       simp only [CommRingCat.hom_comp, CommRingCat.hom_ofHom, RingHom.comp_apply,
         Polynomial.coe_eval₂RingHom, Polynomial.eval₂_X, map_zero] at this
       exact this
@@ -865,7 +868,7 @@ end Torsion
 
 section Assembly
 
-variable {V : BigFppfOver B S hS} [IsAffine ((BigFppfOver.toScheme B S hS).obj V)]
+variable {V : BigFppfOver B S hS} [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj V)]
   [IsNoetherianRing Γ((BigFppfOver.toScheme B S hS).obj V, ⊤)]
   {I : Ideal Γ((BigFppfOver.toScheme B S hS).obj V, ⊤)}
   {Z : Set (points B S hS (yoneda.obj V))}
@@ -957,3 +960,4 @@ end Assembly
 end AlgebraicGeometry.Space
 
 end
+end Stacks

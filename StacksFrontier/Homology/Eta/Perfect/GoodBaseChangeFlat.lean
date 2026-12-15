@@ -48,7 +48,7 @@ arbitrary.  Neither statement implies the other.
 
 @[expose] public noncomputable section
 
-open CategoryTheory EtaPow Stacks.Eta.BaseChange
+open CategoryTheory _root_.Stacks.EtaPow Stacks.Eta.BaseChange
 
 open scoped TensorProduct
 

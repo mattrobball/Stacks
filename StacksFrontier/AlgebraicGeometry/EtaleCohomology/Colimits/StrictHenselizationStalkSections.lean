@@ -61,17 +61,17 @@ theorem sheafPullbackIso_unit_apply (W : S'.Etale) (x : M.obj.obj (op W)) :
           (op ((smallEtaleBaseChange q).obj W))
       (((smallEtaleAdjunctionAb q).unit.app M).hom.app (op W) x) =
     ((coefficientPullbackTwoSquare (smallEtaleBaseChange q) S'.smallEtaleTopology
-        T.smallEtaleTopology (forget Ab.{u + 1})).app M).hom.app
+        T.smallEtaleTopology (CategoryTheory.forget Ab.{u + 1})).app M).hom.app
           (op ((smallEtaleBaseChange q).obj W))
       (((smallEtaleInverseImageAdjunction.{u, 0} q).unit.app
-        ((sheafCompose S'.smallEtaleTopology (forget Ab.{u + 1})).obj M)).hom.app (op W) x) := by
+        ((sheafCompose S'.smallEtaleTopology (CategoryTheory.forget Ab.{u + 1})).obj M)).hom.app (op W) x) := by
   have h1 := ConcreteCategory.congr_hom (congrArg (fun φ => φ.hom.app (op W))
     (Adjunction.unit_leftAdjointUniq_hom_app (smallEtaleAdjunctionAb q)
       (Functor.sheafPullbackConstruction.sheafAdjunctionContinuous (smallEtaleBaseChange q)
         Ab.{u + 1} S'.smallEtaleTopology T.smallEtaleTopology) M)) x
   have h2 := congrFun (congrArg (fun φ => φ.hom.app (op W))
     (Stacks.Sites.coefficientPullbackTwoSquare_unit (smallEtaleBaseChange q)
-      S'.smallEtaleTopology T.smallEtaleTopology (forget Ab.{u + 1}) M)) x
+      S'.smallEtaleTopology T.smallEtaleTopology (CategoryTheory.forget Ab.{u + 1}) M)) x
   exact h1.trans h2.symm
 
 /-- The restricted units agree after the two comparisons, at the final object of `T`. -/
@@ -83,22 +83,22 @@ theorem sheafPullbackIso_restrictedUnit_apply (W : S'.Etale) (r : T ⟶ W.left)
       (((smallEtalePullbackAb q).obj M).obj.map (smallEtaleBaseChangeLift q W r hr).op
         (((smallEtaleAdjunctionAb q).unit.app M).hom.app (op W) x)) =
     ((coefficientPullbackTwoSquare (smallEtaleBaseChange q) S'.smallEtaleTopology
-        T.smallEtaleTopology (forget Ab.{u + 1})).app M).hom.app
+        T.smallEtaleTopology (CategoryTheory.forget Ab.{u + 1})).app M).hom.app
           (op (Scheme.Etale.mk (𝟙 T)))
       (((smallEtaleInverseImage.{u, 0} q).obj
-          ((sheafCompose S'.smallEtaleTopology (forget Ab.{u + 1})).obj M)).obj.map
+          ((sheafCompose S'.smallEtaleTopology (CategoryTheory.forget Ab.{u + 1})).obj M)).obj.map
           (smallEtaleBaseChangeLift q W r hr).op
         (((smallEtaleInverseImageAdjunction.{u, 0} q).unit.app
-          ((sheafCompose S'.smallEtaleTopology (forget Ab.{u + 1})).obj M)).hom.app (op W) x)) := by
+          ((sheafCompose S'.smallEtaleTopology (CategoryTheory.forget Ab.{u + 1})).obj M)).hom.app (op W) x)) := by
   have n1 := ConcreteCategory.congr_hom
     (((Functor.sheafPullbackConstruction.sheafPullbackIso (smallEtaleBaseChange q) Ab.{u + 1}
         S'.smallEtaleTopology T.smallEtaleTopology).hom.app M).hom.naturality
       (smallEtaleBaseChangeLift q W r hr).op)
     (((smallEtaleAdjunctionAb q).unit.app M).hom.app (op W) x)
   have n2 := congrArg (fun φ => φ (((smallEtaleInverseImageAdjunction.{u, 0} q).unit.app
-          ((sheafCompose S'.smallEtaleTopology (forget Ab.{u + 1})).obj M)).hom.app (op W) x))
+          ((sheafCompose S'.smallEtaleTopology (CategoryTheory.forget Ab.{u + 1})).obj M)).hom.app (op W) x))
     (((coefficientPullbackTwoSquare (smallEtaleBaseChange q) S'.smallEtaleTopology
-        T.smallEtaleTopology (forget Ab.{u + 1})).app M).hom.naturality
+        T.smallEtaleTopology (CategoryTheory.forget Ab.{u + 1})).app M).hom.naturality
       (smallEtaleBaseChangeLift q W r hr).op)
   exact n1.trans ((congrArg (ConcreteCategory.hom
     (((Functor.sheafPullbackConstruction.sheafPullback (smallEtaleBaseChange q) Ab.{u + 1}
@@ -167,9 +167,9 @@ theorem sheafPullbackIso_limitSectionsAb_apply (i : Iᵒᵖ) (x : M.obj.obj (op 
         S'.smallEtaleTopology c.pt.smallEtaleTopology).hom.app M).hom.app
           (op (Scheme.Etale.mk (𝟙 c.pt))) (limitSectionsAb W c hq M i x) =
     ((coefficientPullbackTwoSquare (smallEtaleBaseChange q) S'.smallEtaleTopology
-        c.pt.smallEtaleTopology (forget Ab.{u + 1})).app M).hom.app
+        c.pt.smallEtaleTopology (CategoryTheory.forget Ab.{u + 1})).app M).hom.app
           (op (Scheme.Etale.mk (𝟙 c.pt)))
-      (limitSections W c hq ((sheafCompose S'.smallEtaleTopology (forget Ab.{u + 1})).obj M) i x) :=
+      (limitSections W c hq ((sheafCompose S'.smallEtaleTopology (CategoryTheory.forget Ab.{u + 1})).obj M) i x) :=
   sheafPullbackIso_restrictedUnit_apply q M (W.obj i) (c.π.app i) (hq i) x
 
 /-- **Stacks 09YQ in degree zero, for abelian sheaves and étale neighbourhoods.** For an inverse
@@ -187,19 +187,19 @@ theorem limitSectionsAb_colimit [∀ {i j : Iᵒᵖ} (a : i ⟶ j), IsAffineHom 
         limitSectionsAb W c hq M (op i) x =
           limitSectionsAb W c hq M (op j) (M.obj.map (W.map (homOfLE d).op).op x)) := by
   obtain ⟨hls, hli⟩ := limitSections_colimit W c hc hq
-    ((sheafCompose S'.smallEtaleTopology (forget Ab.{u + 1})).obj M)
+    ((sheafCompose S'.smallEtaleTopology (CategoryTheory.forget Ab.{u + 1})).obj M)
   let a := ((Functor.sheafPullbackConstruction.sheafPullbackIso (smallEtaleBaseChange q) Ab.{u + 1}
     S'.smallEtaleTopology c.pt.smallEtaleTopology).hom.app M).hom.app
       (op (Scheme.Etale.mk (𝟙 c.pt)))
   let b := ((coefficientPullbackTwoSquare (smallEtaleBaseChange q) S'.smallEtaleTopology
-    c.pt.smallEtaleTopology (forget Ab.{u + 1})).app M).hom.app
+    c.pt.smallEtaleTopology (CategoryTheory.forget Ab.{u + 1})).app M).hom.app
       (op (Scheme.Etale.mk (𝟙 c.pt)))
   have ha : Function.Bijective a := ConcreteCategory.bijective_of_isIso a
   have hb : Function.Bijective b := by
     have := isIso_coefficientPullbackTwoSquare (smallEtaleBaseChange q) S'.smallEtaleTopology
-      c.pt.smallEtaleTopology (forget Ab.{u + 1})
+      c.pt.smallEtaleTopology (CategoryTheory.forget Ab.{u + 1})
     have : IsIso ((coefficientPullbackTwoSquare (smallEtaleBaseChange q) S'.smallEtaleTopology
-        c.pt.smallEtaleTopology (forget Ab.{u + 1})).app M) :=
+        c.pt.smallEtaleTopology (CategoryTheory.forget Ab.{u + 1})).app M) :=
       NatIso.isIso_app_of_isIso _ _
     rw [← isIso_iff_bijective]
     infer_instance
@@ -213,7 +213,7 @@ theorem limitSectionsAb_colimit [∀ {i j : Iᵒᵖ} (a : i ⟶ j), IsAffineHom 
       rw [hx, map_zero]
     have h1 := (key (op i) x).symm.trans ((congrArg a h0).trans (key (op i) 0))
     obtain ⟨j, d, hd⟩ := hli i x
-      (show ((sheafCompose S'.smallEtaleTopology (forget Ab.{u + 1})).obj M).obj.obj
+      (show ((sheafCompose S'.smallEtaleTopology (CategoryTheory.forget Ab.{u + 1})).obj M).obj.obj
         (op (W.obj (op i))) from (0 : M.obj.obj (op (W.obj (op i))))) (hb.1 h1)
     exact ⟨j, d, hd.trans (map_zero (M.obj.map (W.map (homOfLE d).op).op).hom)⟩
 
@@ -223,24 +223,24 @@ section DegreeZero
 
 open Stacks.EtaleCohomology.EtaleLimitSections
 
-variable (B : BigEtaleSite.{u}) {X Y : Scheme.{u}} (hY : B.Contains Y) (f : X ⟶ Y)
-  (s : GeometricPoint Y)
+variable (B : AlgebraicGeometry.BigEtaleSite.{u}) {X Y : Scheme.{u}} (hY : B.Contains Y) (f : X ⟶ Y)
+  (s : AlgebraicGeometry.GeometricPoint Y)
 
 /-- Each member of the directed system of affine étale neighbourhoods of `s` carries a lift of
 `s` for which the morphism from the strict henselization is the leg of the limit cone. -/
 theorem exists_strictHenselizationNeighborhoodLift_eq_nbhdCone {α : Type u} [PartialOrder α]
-    [IsDirected α (· ≤ ·)] (G : α ⥤ (etaleNeighborhoodAffineIndex B Y hY s)ᵒᵖ) [G.Final] (a₀ : α)
-    (i : (nbhdIndex a₀)ᵒᵖ) :
-    ∃ w : (Scheme.pointSmallEtale s.hom).fiber.obj ((nbhdSystem B Y hY s G a₀).obj i),
-      strictHenselizationNeighborhoodLift B Y hY s ((nbhdSystem B Y hY s G a₀).obj i) w =
-        (nbhdCone B Y hY s G a₀).π.app i := by
-  let e := (etaleNeighborhoodAffineInclusion B Y hY s).obj ((nbhdIndexFunctor B Y hY s G a₀).obj i)
+    [IsDirected α (· ≤ ·)] (G : α ⥤ (AlgebraicGeometry.etaleNeighborhoodAffineIndex B Y hY s)ᵒᵖ) [G.Final] (a₀ : α)
+    (i : (AlgebraicGeometry.nbhdIndex a₀)ᵒᵖ) :
+    ∃ w : (Scheme.pointSmallEtale s.hom).fiber.obj ((AlgebraicGeometry.nbhdSystem B Y hY s G a₀).obj i),
+      AlgebraicGeometry.strictHenselizationNeighborhoodLift B Y hY s ((AlgebraicGeometry.nbhdSystem B Y hY s G a₀).obj i) w =
+        (AlgebraicGeometry.nbhdCone B Y hY s G a₀).π.app i := by
+  let e := (AlgebraicGeometry.etaleNeighborhoodAffineInclusion B Y hY s).obj ((AlgebraicGeometry.nbhdIndexFunctor B Y hY s G a₀).obj i)
   exact ⟨Over.homMk e.val.val e.val.property,
-    (strictHenselizationNeighborhoodLift_eq B Y hY s ((nbhdSystem B Y hY s G a₀).obj i)
-      (Over.homMk e.val.val e.val.property) ((nbhdCone B Y hY s G a₀).π.app i)
-      (nbhdCone_π_comp_hom B Y hY s G a₀ i)
-      (geometricPointToStrictHenselization_comp_strictHenselizationAffineCone_π_app B Y hY s
-        ((nbhdIndexFunctor B Y hY s G a₀).obj i))).symm⟩
+    (AlgebraicGeometry.strictHenselizationNeighborhoodLift_eq B Y hY s ((AlgebraicGeometry.nbhdSystem B Y hY s G a₀).obj i)
+      (Over.homMk e.val.val e.val.property) ((AlgebraicGeometry.nbhdCone B Y hY s G a₀).π.app i)
+      (AlgebraicGeometry.nbhdCone_π_comp_hom B Y hY s G a₀ i)
+      (AlgebraicGeometry.geometricPointToStrictHenselization_comp_strictHenselizationAffineCone_π_app B Y hY s
+        ((AlgebraicGeometry.nbhdIndexFunctor B Y hY s G a₀).obj i))).symm⟩
 
 /-- **Stacks 03Q9 in degree zero, for abelian sheaves.** For `f : X ⟶ Y` quasi-compact and
 quasi-separated, `s` a geometric point of `Y` and `p : X ×_Y Spec 𝒪^{sh}_{Y,s} ⟶ X` the
@@ -256,20 +256,20 @@ and every germ is a germ at some `V_i` because the stalk is the sections over th
 henselization (`AlgebraicGeometry.isIso_etaleStalkToSectionsAb_id`). -/
 theorem isIso_pushforwardStalkToStrictHenselizationSectionsAb_app [QuasiCompact f]
     [QuasiSeparated f] (F : Sheaf (smallEtaleTopology X) Ab.{u + 1}) :
-    IsIso ((pushforwardStalkToStrictHenselizationSectionsAb B hY f s).app F) := by
-  obtain ⟨α, _, _, ⟨a₀⟩, G, _⟩ := exists_directed_nbhd B Y hY s
-  let W := nbhdSystem B Y hY s G a₀
-  let c := nbhdCone B Y hY s G a₀
-  have hc : IsLimit c := nbhdConeIsLimit B Y hY s G a₀
-  let π := strictHenselizationToBase B Y hY s
-  have hπ : ∀ i, c.π.app i ≫ (W.obj i).hom = π := nbhdCone_π_comp_hom B Y hY s G a₀
+    IsIso ((AlgebraicGeometry.pushforwardStalkToStrictHenselizationSectionsAb B hY f s).app F) := by
+  obtain ⟨α, _, _, ⟨a₀⟩, G, _⟩ := AlgebraicGeometry.exists_directed_nbhd B Y hY s
+  let W := AlgebraicGeometry.nbhdSystem B Y hY s G a₀
+  let c := AlgebraicGeometry.nbhdCone B Y hY s G a₀
+  have hc : IsLimit c := AlgebraicGeometry.nbhdConeIsLimit B Y hY s G a₀
+  let π := AlgebraicGeometry.strictHenselizationToBase B Y hY s
+  have hπ : ∀ i, c.π.app i ≫ (W.obj i).hom = π := AlgebraicGeometry.nbhdCone_π_comp_hom B Y hY s G a₀
   have hπ1 : ∀ i, c.π.app i ≫ (W.obj i).hom = 𝟙 _ ≫ π := fun i =>
     (hπ i).trans (Category.id_comp _).symm
   choose w hw using exists_strictHenselizationNeighborhoodLift_eq_nbhdCone B hY s G a₀
-  have : ∀ {i j : (nbhdIndex a₀)ᵒᵖ} (a : i ⟶ j), IsAffineHom (W.map a).left := fun {i j} a =>
+  have : ∀ {i j : (AlgebraicGeometry.nbhdIndex a₀)ᵒᵖ} (a : i ⟶ j), IsAffineHom (W.map a).left := fun {i j} a =>
     @isAffineHom_of_isAffine _ _ (W.map a).left (inferInstanceAs (IsAffine (W.obj i).left))
       (inferInstanceAs (IsAffine (W.obj j).left))
-  have : ∀ {i j : (nbhdIndex a₀)ᵒᵖ} (a : i ⟶ j), IsAffineHom ((baseChangeSystem W f).map a).left :=
+  have : ∀ {i j : (AlgebraicGeometry.nbhdIndex a₀)ᵒᵖ} (a : i ⟶ j), IsAffineHom ((baseChangeSystem W f).map a).left :=
     fun a => MorphismProperty.of_isPullback (P := @IsAffineHom)
       (isPullback_smallEtaleBaseChange_map_left f (W.map a)) inferInstance
   have hcpt : CompactSpace (W.obj (op ⊥)).left := inferInstance
@@ -285,26 +285,26 @@ theorem isIso_pushforwardStalkToStrictHenselizationSectionsAb_app [QuasiCompact 
   obtain ⟨hAs, -, hAt⟩ := limitSectionsAb_colimit W c hπ1 Fp hc
   obtain ⟨hBs, hBi, -⟩ := limitSectionsAb_colimit (baseChangeSystem W f) (baseChangeCone W c hπ f)
     (baseChangeCone_π_comp_hom W c hπ f) F (baseChangeConeIsLimit W c hπ f hc)
-  let ΓA := (Sheaf.ΓNatIsoSheafSections (strictHenselization B Y hY s).smallEtaleTopology
+  let ΓA := (Sheaf.ΓNatIsoSheafSections (AlgebraicGeometry.strictHenselization B Y hY s).smallEtaleTopology
     Ab.{u + 1} (isTerminalEtaleMkId _)).app ((smallEtalePullbackAb (𝟙 _ ≫ π)).obj Fp)
-  let ΓB := (Sheaf.ΓNatIsoSheafSections (strictHenselizationBaseChange B hY f s).smallEtaleTopology
+  let ΓB := (Sheaf.ΓNatIsoSheafSections (AlgebraicGeometry.strictHenselizationBaseChange B hY f s).smallEtaleTopology
     Ab.{u + 1} (isTerminalEtaleMkId _)).app
-      ((smallEtalePullbackAb (strictHenselizationBaseChangeToSource B hY f s)).obj F)
-  have := isIso_etaleStalkToSectionsAb_id B Y hY s
-  let E := (etaleStalkToSectionsAb B Y hY s (𝟙 (strictHenselization B Y hY s))).app Fp
+      ((smallEtalePullbackAb (AlgebraicGeometry.strictHenselizationBaseChangeToSource B hY f s)).obj F)
+  have := AlgebraicGeometry.isIso_etaleStalkToSectionsAb_id B Y hY s
+  let E := (AlgebraicGeometry.etaleStalkToSectionsAb B Y hY s (𝟙 (AlgebraicGeometry.strictHenselization B Y hY s))).app Fp
   have hE : Function.Bijective E := ConcreteCategory.bijective_of_isIso E
-  let φ := (pushforwardStalkToStrictHenselizationSectionsAb B hY f s).app F
+  let φ := (AlgebraicGeometry.pushforwardStalkToStrictHenselizationSectionsAb B hY f s).app F
   have gA : ∀ i (x : Fp.obj.obj (op (W.obj i))),
       E ((Scheme.pointSmallEtale s.hom).toPresheafFiber (W.obj i) (w i) Fp.obj x) =
         ΓA.inv (limitSectionsAb W c hπ1 Fp i x) := by
     intro i x
     refine (ConcreteCategory.congr_hom
-      (etaleStalkToSectionsAb_toPresheafFiber B Y hY s (𝟙 _) Fp (W.obj i) (w i)) x).trans ?_
+      (AlgebraicGeometry.etaleStalkToSectionsAb_toPresheafFiber B Y hY s (𝟙 _) Fp (W.obj i) (w i)) x).trans ?_
     exact ConcreteCategory.congr_hom (NatTrans.congr_app (smallEtaleSectionsPullbackAb_congr
-      (𝟙 _ ≫ π) (W.obj i) (𝟙 _ ≫ strictHenselizationNeighborhoodLift B Y hY s (W.obj i) (w i))
-      (by rw [Category.assoc, strictHenselizationNeighborhoodLift_comp]) (hπ1 i)
+      (𝟙 _ ≫ π) (W.obj i) (𝟙 _ ≫ AlgebraicGeometry.strictHenselizationNeighborhoodLift B Y hY s (W.obj i) (w i))
+      (by rw [Category.assoc, AlgebraicGeometry.strictHenselizationNeighborhoodLift_comp]) (hπ1 i)
       ((Category.id_comp _).trans (hw i))) Fp) x
-  have hlift : ∀ i, strictHenselizationBaseChangeEtaleLift B hY f s (W.obj i) (w i) =
+  have hlift : ∀ i, AlgebraicGeometry.strictHenselizationBaseChangeEtaleLift B hY f s (W.obj i) (w i) =
       (baseChangeCone W c hπ f).π.app i := by
     intro i
     apply pullback.hom_ext
@@ -319,11 +319,11 @@ theorem isIso_pushforwardStalkToStrictHenselizationSectionsAb_app [QuasiCompact 
           (baseChangeCone_π_comp_hom W c hπ f) F i x) := by
     intro i x
     refine (ConcreteCategory.congr_hom
-      (pushforwardStalkToStrictHenselizationSectionsAb_toPresheafFiber B hY f s (W.obj i) (w i) F)
+      (AlgebraicGeometry.pushforwardStalkToStrictHenselizationSectionsAb_toPresheafFiber B hY f s (W.obj i) (w i) F)
         x).trans ?_
     exact ConcreteCategory.congr_hom (NatTrans.congr_app (smallEtaleSectionsPullbackAb_congr
-      (strictHenselizationBaseChangeToSource B hY f s) ((baseChangeSystem W f).obj i)
-      (strictHenselizationBaseChangeEtaleLift B hY f s (W.obj i) (w i))
+      (AlgebraicGeometry.strictHenselizationBaseChangeToSource B hY f s) ((baseChangeSystem W f).obj i)
+      (AlgebraicGeometry.strictHenselizationBaseChangeEtaleLift B hY f s (W.obj i) (w i))
       (pullback.lift_snd _ _ _) (baseChangeCone_π_comp_hom W c hπ f i) (hlift i)) F) x
   rw [ConcreteCategory.isIso_iff_bijective]
   refine ⟨(injective_iff_map_eq_zero φ.hom).2 fun g hg => ?_, fun t => ?_⟩

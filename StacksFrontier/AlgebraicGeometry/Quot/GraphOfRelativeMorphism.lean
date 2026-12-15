@@ -95,15 +95,17 @@ identifies the two morphisms.
 * [Stacks Project, Tag 05Y1](https://stacks.math.columbia.edu/tag/05Y1)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {Z X Q : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (z : Z ⟶ Q) (x : X ⟶ Q)
     (hZ : IsAlgebraicSpace B S hS Z) (hX : IsAlgebraicSpace B S hS X)
     (hQ : IsAlgebraicSpace B S hS Q)
@@ -238,7 +240,7 @@ theorem isClosedSubspace_range_graphMap {T : BigFppfOver B S hS}
   refine ⟨isAlgebraicSpace_range_graphMap hZ hQ p, ?_⟩
   have hPci : MorphismProperty.RespectsIso
       (MorphismProperty.presheaf (MorphismProperty.inverseImage
-        (@AlgebraicGeometry.IsClosedImmersion.{u} : MorphismProperty Scheme.{u})
+        (@AlgebraicGeometry.IsClosedImmersion.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
         (BigFppfOver.toScheme B S hS))) := inferInstance
   have h := MorphismProperty.RespectsIso.precomp _
     (asIso (Subfunctor.toRange (graphMap p))).inv (graphMap p)
@@ -315,9 +317,9 @@ canonical comparison map of fibre products. -/
 theorem schemeBaseChangeMap_graphAmbientMap {T T' : BigFppfOver B S hS} (g : T' ⟶ T)
     (a : yoneda.obj T ⟶ Q) :
     schemeBaseChangeMap (graphAmbientMap B S hS z x hZ hX hQ) (HilbertFamilyOver.restrict g a) =
-      pullback.mapSnd (yoneda.map g) (pullback.fst z x ≫ z) a :=
-  pullback.hom_ext ((schemeBaseChangeMap_fst _ _).trans (pullback.mapSnd_fst _ _ _).symm)
-    ((schemeBaseChangeMap_snd _ _).trans (pullback.mapSnd_snd _ _ _).symm)
+      CategoryTheory.Limits.pullback.mapSnd (yoneda.map g) (pullback.fst z x ≫ z) a :=
+  pullback.hom_ext ((schemeBaseChangeMap_fst _ _).trans (CategoryTheory.Limits.pullback.mapSnd_fst _ _ _).symm)
+    ((schemeBaseChangeMap_snd _ _).trans (CategoryTheory.Limits.pullback.mapSnd_snd _ _ _).symm)
 
 /-- The graph of a relative morphism whose base is presented as a composite `T' ⟶ T ⟶ Q`, and
 whose morphism is the base change of the morphism of a pair over `T`, is the base change of the
@@ -329,24 +331,24 @@ theorem isPullback_graphMap_comp_base {T T' : BigFppfOver B S hS} (g : T' ⟶ T)
     (p : RelativeMorphism B S hS Z X Q z x (yoneda.obj T))
     (m : pullback (yoneda.map g ≫ p.base) z ⟶ X)
     (hm : m ≫ x = pullback.snd (yoneda.map g ≫ p.base) z ≫ z)
-    (hmor : m = pullback.mapFst (yoneda.map g) p.base z ≫ p.morphism) :
+    (hmor : m = CategoryTheory.Limits.pullback.mapFst (yoneda.map g) p.base z ≫ p.morphism) :
     IsPullback (graphMap (⟨yoneda.map g ≫ p.base, m, hm⟩ :
           RelativeMorphism B S hS Z X Q z x (yoneda.obj T')))
-      (pullback.mapFst (yoneda.map g) p.base z)
-      (pullback.mapSnd (yoneda.map g) (pullback.fst z x ≫ z) p.base)
+      (CategoryTheory.Limits.pullback.mapFst (yoneda.map g) p.base z)
+      (CategoryTheory.Limits.pullback.mapSnd (yoneda.map g) (pullback.fst z x ≫ z) p.base)
       (graphMap p) := by
   refine IsPullback.of_right ?_ ?_
-    (pullback.isPullback_mapSnd (yoneda.map g) (pullback.fst z x ≫ z) p.base)
+    (CategoryTheory.Limits.pullback.isPullback_mapSnd (yoneda.map g) (pullback.fst z x ≫ z) p.base)
   · rw [graphMap_snd, graphMap_snd]
-    exact pullback.isPullback_mapFst (yoneda.map g) p.base z
+    exact CategoryTheory.Limits.pullback.isPullback_mapFst (yoneda.map g) p.base z
   · apply pullback.hom_ext
     · apply pullback.hom_ext
-      · simp only [Category.assoc, pullback.mapSnd_fst, graphMap_fst_fst, pullback.mapFst_snd]
+      · simp only [Category.assoc, CategoryTheory.Limits.pullback.mapSnd_fst, graphMap_fst_fst, CategoryTheory.Limits.pullback.mapFst_snd]
         exact graphMap_fst_fst _
-      · simp only [Category.assoc, pullback.mapSnd_fst, graphMap_fst_snd]
+      · simp only [Category.assoc, CategoryTheory.Limits.pullback.mapSnd_fst, graphMap_fst_snd]
         rw [graphMap_fst_snd]
         exact hmor
-    · simp only [Category.assoc, pullback.mapSnd_snd, graphMap_snd, pullback.mapFst_fst]
+    · simp only [Category.assoc, CategoryTheory.Limits.pullback.mapSnd_snd, graphMap_snd, CategoryTheory.Limits.pullback.mapFst_fst]
       rw [← Category.assoc, graphMap_snd]
 
 /-- The square comparing the graph of a relative morphism with the graph of its restriction along
@@ -354,12 +356,12 @@ theorem isPullback_graphMap_comp_base {T T' : BigFppfOver B S hS} (g : T' ⟶ T)
 theorem isPullback_graphMap_restrict {T T' : BigFppfOver B S hS} (g : T' ⟶ T)
     (p : RelativeMorphism B S hS Z X Q z x (yoneda.obj T)) :
     IsPullback (graphMap (RelativeMorphism.restrict (yoneda.map g) p))
-      (pullback.mapFst (yoneda.map g) p.base z)
-      (pullback.mapSnd (yoneda.map g) (pullback.fst z x ≫ z) p.base)
+      (CategoryTheory.Limits.pullback.mapFst (yoneda.map g) p.base z)
+      (CategoryTheory.Limits.pullback.mapSnd (yoneda.map g) (pullback.fst z x ≫ z) p.base)
       (graphMap p) :=
   isPullback_graphMap_comp_base g p (RelativeMorphism.restrict (yoneda.map g) p).morphism
     (RelativeMorphism.restrict (yoneda.map g) p).commutes
-    (by simp [pullback.map_id_eq_mapFst])
+    (by simp [CategoryTheory.Limits.pullback.map_id_eq_mapFst])
 
 /-- **Stacks 0D1A.** The graph of the restriction of a relative morphism along `T' ⟶ T` is the
 inverse image of its graph along the comparison of the two base changes of `Z ×_Q X`. This is the
@@ -371,7 +373,7 @@ theorem range_graphMap_restrict {T T' : BigFppfOver B S hS} (g : T' ⟶ T)
         (schemeBaseChangeMap (graphAmbientMap B S hS z x hZ hX hQ)
           (HilbertFamilyOver.restrict g p.base)) := by
   rw [schemeBaseChangeMap_graphAmbientMap]
-  exact Subfunctor.range_eq_preimage_of_isPullback (isPullback_graphMap_restrict g p)
+  exact CategoryTheory.Subfunctor.range_eq_preimage_of_isPullback (isPullback_graphMap_restrict g p)
 
 /-- A relative morphism is determined by its base and its graph. The two graph maps are sections of
 one retraction of `(Z ×_Q X)_T` onto `Z_T` — the projection to `Z` of the ambient fibre product
@@ -398,7 +400,7 @@ theorem relativeMorphism_eq_of_range_graphMap_eq {T : BigFppfOver B S hS}
       exact graphMap_fst_fst _
   have hgraph : graphMap (⟨pb, pm, pc⟩ : RelativeMorphism B S hS Z X Q z x (yoneda.obj T)) =
       graphMap ⟨pb, qm, qc⟩ :=
-    Subfunctor.eq_of_range_eq_of_comp_eq_id _ (hsec pm pc) (hsec qm qc) (eq_of_heq hrange)
+    CategoryTheory.Subfunctor.eq_of_range_eq_of_comp_eq_id _ (hsec pm pc) (hsec qm qc) (eq_of_heq hrange)
   have hm : pm = qm := by
     have := congrArg (· ≫ pullback.fst (pullback.fst z x ≫ z) pb ≫ pullback.snd z x) hgraph
     rwa [graphMap_fst_snd, graphMap_fst_snd] at this
@@ -473,3 +475,4 @@ theorem graphTransformation_injective (hsep : IsSeparated B S hS x)
 end AlgebraicGeometry.Space
 
 end
+end Stacks

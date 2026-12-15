@@ -53,15 +53,15 @@ variable {k : Type u} [Field k] {X : Scheme.{u}} (f : X ⟶ Spec (CommRingCat.of
 /-- **A coherent module whose support has dimension at most zero admits no nonzero map to the
 dualizing sheaf `ω_X`.** -/
 theorem subsingleton_hom_dualizingSheafOverField_of_supp_dim_le_zero
-    (hdim : topologicalKrullDim X ≤ (1 : WithBot ℕ∞)) (M : X.Modules) (hM : M.IsCoherent)
-    (hsupp : topologicalKrullDim (_root_.SheafOfModules.supp M) ≤ 0) :
+    (hdim : topologicalKrullDim X ≤ (1 : WithBot ℕ∞)) (M : X.Modules) (hM : (Root.SheafOfModules.IsCoherent M))
+    (hsupp : topologicalKrullDim (SheafOfModules.supp M) ≤ 0) :
     Subsingleton (M ⟶ dualizingSheafOverField f) :=
   have := hM
   have hMq : M.IsQuasicoherent :=
     (Stacks.AlgebraicGeometry.CoherentTFAE.isQuasicoherent_isFiniteType_of_isCoherent M).1
   have hz := ModuleCat.subsingleton_of_isZero
-    (isZero_cohomologyOverField_of_topologicalKrullDim_supp_le_zero k f M hsupp 1 Nat.one_pos)
-  have hlin : Subsingleton (cohomologyOverField k f M 1 →ₗ[k] k) :=
+    (AlgebraicGeometry.isZero_cohomologyOverField_of_topologicalKrullDim_supp_le_zero k f M hsupp 1 Nat.one_pos)
+  have hlin : Subsingleton (AlgebraicGeometry.cohomologyOverField k f M 1 →ₗ[k] k) :=
     ⟨fun a b => LinearMap.ext fun z => by rw [Subsingleton.elim z 0, map_zero, map_zero]⟩
   (clauseFiveAddEquiv f hdim M hMq).injective.subsingleton
 
@@ -73,8 +73,8 @@ For a coherent module on a scheme of dimension at most one this is Cohen--Macaul
 with the absence of a zero-dimensional irreducible component from the support. -/
 theorem isZero_of_mono_dualizingSheafOverField_of_supp_dim_le_zero
     (hdim : topologicalKrullDim X ≤ (1 : WithBot ℕ∞)) (M : X.Modules)
-    (u : M ⟶ dualizingSheafOverField f) (hu : Mono u) (hM : M.IsCoherent)
-    (hsupp : topologicalKrullDim (_root_.SheafOfModules.supp M) ≤ 0) : IsZero M :=
+    (u : M ⟶ dualizingSheafOverField f) (hu : Mono u) (hM : (Root.SheafOfModules.IsCoherent M))
+    (hsupp : topologicalKrullDim (SheafOfModules.supp M) ≤ 0) : IsZero M :=
   have hsub := subsingleton_hom_dualizingSheafOverField_of_supp_dim_le_zero f hdim M hM hsupp
   (IsZero.iff_id_eq_zero M).mpr
     (hu.right_cancellation (𝟙 M) 0 (@Subsingleton.elim _ hsub _ _))
@@ -85,13 +85,13 @@ namespace AlgebraicGeometry.CohenMacaulayCurveSituation
 
 /-- **The dualizing sheaf of Situation [Stacks, Tag 0B5D] is nonzero**: the support of `ω_X` is
 nonempty, as clause (2) of [Stacks, Tag 0BS2] asserts. -/
-theorem not_isZero_dualizingSheafOverField (S : CohenMacaulayCurveSituation.{u}) :
+theorem _root_.Stacks.AlgebraicGeometry.CohenMacaulayCurveSituation.not_isZero_dualizingSheafOverField (S : Stacks.AlgebraicGeometry.CohenMacaulayCurveSituation.{u}) :
     ¬ IsZero (Stacks.Duality.dualizingSheafOverField S.f) := by
   intro hz
-  refine not_subsingleton_cohomologyOverField_one_dualizingSheaf S
-    (subsingleton_of_subsingleton_dual S ?_)
+  refine Stacks.AlgebraicGeometry.CohenMacaulayCurveSituation.not_subsingleton_cohomologyOverField_one_dualizingSheaf S
+    (Stacks.AlgebraicGeometry.CohenMacaulayCurveSituation.subsingleton_of_subsingleton_dual S ?_)
   refine (Equiv.subsingleton_congr
-    ((firstCohomologyDuality_dualizingSheafOverField S).dual
+    ((Stacks.AlgebraicGeometry.CohenMacaulayCurveSituation.firstCohomologyDuality_dualizingSheafOverField S).dual
       (Stacks.Duality.dualizingSheafOverField S.f)
       (Stacks.Duality.isQuasicoherent_dualizingSheafOverField S.f)).toEquiv).mp ?_
   exact ⟨fun a b => hz.eq_of_tgt a b⟩

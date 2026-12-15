@@ -237,7 +237,7 @@ namespace StacksDraft.TorAmplitude
 attribute [local instance] HasDerivedCategory.standard
 
 /-- Flatness is preserved by restriction of scalars along a ring isomorphism. -/
-public lemma flat_restrictScalars_of_ringEquiv {R : Type u} {S : Type v} [CommRing R]
+public lemma _root_.Stacks.StacksDraft.TorAmplitude.flat_restrictScalars_of_ringEquiv {R : Type u} {S : Type v} [CommRing R]
     [CommRing S] (e : R ≃+* S) (M : ModuleCat.{max u v w} S) [Module.Flat S M] :
     Module.Flat R ((ModuleCat.restrictScalars e.toRingHom).obj M) := by
   let := e.toRingHom.toAlgebra
@@ -248,16 +248,16 @@ public lemma flat_restrictScalars_of_ringEquiv {R : Type u} {S : Type v} [CommRi
 
 /-- Restriction of scalars along a ring isomorphism sends a complex of flat modules concentrated
 in `[a, b]` to one, which then represents its class in the derived category. -/
-private lemma hasFlatRepresentative_restrictScalars_complex {R : Type u} {S : Type v}
+private lemma _root_.Stacks.StacksDraft.TorAmplitude.hasFlatRepresentative_restrictScalars_complex {R : Type u} {S : Type v}
     [CommRing R] [CommRing S] (e : R ≃+* S) (E : CochainComplex (ModuleCat.{max u v w} S) ℤ)
     {a b : ℤ} (hflat : ∀ n, Module.Flat S (E.X n)) [E.IsStrictlyGE a] [E.IsStrictlyLE b] :
-    HasFlatRepresentative.{u, max v w} (DerivedCategory.Q.obj
+    Stacks.StacksDraft.TorAmplitude.HasFlatRepresentative.{u, max v w} (DerivedCategory.Q.obj
       (((ModuleCat.restrictScalars.{max u v w} e.toRingHom).mapHomologicalComplex
         (ComplexShape.up ℤ)).obj E)) a b := by
   set G := ModuleCat.restrictScalars.{max u v w} e.toRingHom with hG
   refine ⟨_, fun n => ?_, ?_, ?_, ⟨Iso.refl _⟩⟩
   · let := hflat n
-    exact flat_restrictScalars_of_ringEquiv.{u, v, w} e (E.X n)
+    exact Stacks.StacksDraft.TorAmplitude.flat_restrictScalars_of_ringEquiv.{u, v, w} e (E.X n)
   · rw [CochainComplex.isStrictlyGE_iff]
     exact fun n hn => G.map_isZero (E.isZero_of_isStrictlyGE a n hn)
   · rw [CochainComplex.isStrictlyLE_iff]
@@ -265,29 +265,29 @@ private lemma hasFlatRepresentative_restrictScalars_complex {R : Type u} {S : Ty
 
 /-- Restriction of scalars along a ring isomorphism preserves the existence of a flat
 representative concentrated in `[a, b]`. -/
-public lemma hasFlatRepresentative_restrictScalars_of_ringEquiv {R : Type u} {S : Type v}
+public lemma _root_.Stacks.StacksDraft.TorAmplitude.hasFlatRepresentative_restrictScalars_of_ringEquiv {R : Type u} {S : Type v}
     [CommRing R] [CommRing S] (e : R ≃+* S)
     (K : DerivedCategory (ModuleCat.{max u v w} S)) (a b : ℤ)
-    (h : HasFlatRepresentative.{v, max u w} K a b) :
-    HasFlatRepresentative.{u, max v w}
+    (h : Stacks.StacksDraft.TorAmplitude.HasFlatRepresentative.{v, max u w} K a b) :
+    Stacks.StacksDraft.TorAmplitude.HasFlatRepresentative.{u, max v w}
       ((ModuleCat.restrictScalars.{max u v w} e.toRingHom).mapDerivedCategory.obj K) a b := by
   obtain ⟨E, hflat, hGE, hLE, ⟨i⟩⟩ := h
   set G := ModuleCat.restrictScalars.{max u v w} e.toRingHom with hG
-  exact hasFlatRepresentative_of_iso
+  exact Stacks.StacksDraft.TorAmplitude.hasFlatRepresentative_of_iso
     (G.mapDerivedCategory.mapIso i ≪≫ G.mapDerivedCategoryFactors.app E).symm
-    (hasFlatRepresentative_restrictScalars_complex.{u, v, w} e E hflat)
+    (Stacks.StacksDraft.TorAmplitude.hasFlatRepresentative_restrictScalars_complex.{u, v, w} e E hflat)
 
 /-- Let `R` and `S` be two rings each identified with `Λ`, let `A` be an object of `D(R)` and
 `A'` one of `D(S)`, and suppose the two become isomorphic in `D(Λ)` after restriction of scalars
 along the two identifications. If `A'` has Tor amplitude in `[a, b]` over `S`, then `A` has Tor
 amplitude in `[a, b]` over `R`. -/
-public theorem hasTorAmplitudeCanonical_of_restrictScalars_iso {Λ : Type rr} [CommRing Λ]
+public theorem _root_.Stacks.StacksDraft.TorAmplitude.hasTorAmplitudeCanonical_of_restrictScalars_iso {Λ : Type rr} [CommRing Λ]
     {R S : Type ww} [CommRing R] [CommRing S] (eR : Λ ≃+* R) (eS : Λ ≃+* S)
     {A : DerivedCategory (ModuleCat.{ww} R)} {A' : DerivedCategory (ModuleCat.{ww} S)}
     (iso : (ModuleCat.restrictScalars.{ww} eR.toRingHom).mapDerivedCategory.obj A ≅
       (ModuleCat.restrictScalars.{ww} eS.toRingHom).mapDerivedCategory.obj A')
-    (a b : ℤ) (h : HasTorAmplitudeCanonical S A' a b) :
-    HasTorAmplitudeCanonical R A a b := by
+    (a b : ℤ) (h : Stacks.StacksDraft.TorAmplitude.HasTorAmplitudeCanonical S A' a b) :
+    Stacks.StacksDraft.TorAmplitude.HasTorAmplitudeCanonical R A a b := by
   set g : R ≃+* S := eR.symm.trans eS with hg
   have hgcomp : eS.toRingHom = g.toRingHom.comp eR.toRingHom := by
     ext x
@@ -301,33 +301,33 @@ public theorem hasTorAmplitudeCanonical_of_restrictScalars_iso {Λ : Type rr} [C
     iso ≪≫ (Stacks.DerivedCategoryComparisons.mapDerivedCategoryIsoOfNatIso _ _ e₁).app A' ≪≫
       (Stacks.DerivedCategoryComparisons.mapDerivedCategoryCompIso Fg FR).app A'
   let : FR.mapDerivedCategory.IsEquivalence :=
-    StacksDraft.DerivedRingIso.isEquivalence_mapDerivedCategory
+    Stacks.StacksDraft.DerivedRingIso.isEquivalence_mapDerivedCategory
       (ModuleCat.restrictScalarsEquivalenceOfRingEquiv.{rr, ww, ww} eR).functor
       (ModuleCat.restrictScalarsEquivalenceOfRingEquiv.{rr, ww, ww} eR).inverse
       (ModuleCat.restrictScalarsEquivalenceOfRingEquiv.{rr, ww, ww} eR).unitIso
       (ModuleCat.restrictScalarsEquivalenceOfRingEquiv.{rr, ww, ww} eR).counitIso
-  refine (hasTorAmplitudeCanonical_iff_hasFlatRepresentative R A a b).2
-    (hasFlatRepresentative_of_iso (FR.mapDerivedCategory.preimageIso iso₂).symm ?_)
-  exact hasFlatRepresentative_restrictScalars_of_ringEquiv.{ww, ww, ww} g A' a b
-    ((hasTorAmplitudeCanonical_iff_hasFlatRepresentative S A' a b).1 h)
+  refine (Stacks.StacksDraft.TorAmplitude.hasTorAmplitudeCanonical_iff_hasFlatRepresentative R A a b).2
+    (Stacks.StacksDraft.TorAmplitude.hasFlatRepresentative_of_iso (FR.mapDerivedCategory.preimageIso iso₂).symm ?_)
+  exact Stacks.StacksDraft.TorAmplitude.hasFlatRepresentative_restrictScalars_of_ringEquiv.{ww, ww, ww} g A' a b
+    ((Stacks.StacksDraft.TorAmplitude.hasTorAmplitudeCanonical_iff_hasFlatRepresentative S A' a b).1 h)
 
 /-- Let `R` be a ring identified with `Λ` by `eR`, and let `A` be an object of `D(R)` which,
 after restriction of scalars along `eR`, is represented by a complex of flat `Λ`-modules
 concentrated in `[a, b]`. Then `A` has Tor amplitude in `[a, b]` over `R`. -/
-public theorem hasTorAmplitudeCanonical_of_hasFlatRepresentative_restrictScalars
+public theorem _root_.Stacks.StacksDraft.TorAmplitude.hasTorAmplitudeCanonical_of_hasFlatRepresentative_restrictScalars
     {Λ : Type rr} [CommRing Λ] {R : Type (max rr ww)} [CommRing R] (eR : Λ ≃+* R)
     {A : DerivedCategory (ModuleCat.{max rr ww} R)} {a b : ℤ}
-    (h : HasFlatRepresentative.{rr, ww}
+    (h : Stacks.StacksDraft.TorAmplitude.HasFlatRepresentative.{rr, ww}
       ((ModuleCat.restrictScalars.{max rr ww} eR.toRingHom).mapDerivedCategory.obj A) a b) :
-    HasTorAmplitudeCanonical R A a b := by
+    Stacks.StacksDraft.TorAmplitude.HasTorAmplitudeCanonical R A a b := by
   obtain ⟨E, hflat, hGE, hLE, ⟨i⟩⟩ := h
   set FR := ModuleCat.restrictScalars.{max rr ww} eR.toRingHom with hFR
   set G := ModuleCat.restrictScalars.{max rr ww} eR.symm.toRingHom with hG
   set E' := (G.mapHomologicalComplex (ComplexShape.up ℤ)).obj E with hE'
-  have hA' : HasTorAmplitudeCanonical R (DerivedCategory.Q.obj E') a b :=
-    (hasTorAmplitudeCanonical_iff_hasFlatRepresentative R _ a b).2
-      (hasFlatRepresentative_restrictScalars_complex eR.symm E hflat)
-  refine hasTorAmplitudeCanonical_of_restrictScalars_iso eR eR (i ≪≫ ?_) a b hA'
+  have hA' : Stacks.StacksDraft.TorAmplitude.HasTorAmplitudeCanonical R (DerivedCategory.Q.obj E') a b :=
+    (Stacks.StacksDraft.TorAmplitude.hasTorAmplitudeCanonical_iff_hasFlatRepresentative R _ a b).2
+      (Stacks.StacksDraft.TorAmplitude.hasFlatRepresentative_restrictScalars_complex eR.symm E hflat)
+  refine Stacks.StacksDraft.TorAmplitude.hasTorAmplitudeCanonical_of_restrictScalars_iso eR eR (i ≪≫ ?_) a b hA'
   exact DerivedCategory.Q.mapIso
       (((ModuleCat.restrictScalarsEquivalenceOfRingEquiv.{rr, max rr ww, max rr ww}
         eR).mapHomologicalComplex (ComplexShape.up ℤ)).counitIso.app E).symm ≪≫
@@ -339,35 +339,35 @@ end StacksDraft.TorAmplitude
 
 namespace AlgebraicGeometry.SmallEtale
 
-variable (B : BigEtaleSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : Stacks.AlgebraicGeometry.BigEtaleSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
 
 /-- The small étale site has enough points relative to any universe above the universe of the
 scheme. -/
-public theorem hasEnoughPoints_ulift :
-    GrothendieckTopology.HasEnoughPoints.{max (u + 1) z} (SmallEtale.topology B S hS) :=
-  let : (SmallEtale.topology B S hS).WEqualsLocallyBijective (Type u) :=
+public theorem _root_.Stacks.AlgebraicGeometry.SmallEtale.hasEnoughPoints_ulift :
+    GrothendieckTopology.HasEnoughPoints.{max (u + 1) z} (Stacks.AlgebraicGeometry.SmallEtale.topology B S hS) :=
+  let : (Stacks.AlgebraicGeometry.SmallEtale.topology B S hS).WEqualsLocallyBijective (Type u) :=
     GrothendieckTopology.WEqualsLocallyBijective.ofEssentiallySmall _
-  let : HasSheafify (SmallEtale.topology B S hS) (Type (max (u + 1) z)) :=
+  let : HasSheafify (Stacks.AlgebraicGeometry.SmallEtale.topology B S hS) (Type (max (u + 1) z)) :=
     hasSheafifyEssentiallySmallSite _ _
-  GrothendieckTopology.hasEnoughPoints_ulift.{max (u + 1) z, u, u, u + 1} _
+  Stacks.CategoryTheory.GrothendieckTopology.hasEnoughPoints_ulift.{max (u + 1) z, u, u, u + 1} _
 
 /-- Each slice of the small étale site has a conservative family of points relative to any
 universe above the universe of the scheme. -/
-public theorem hasConservativeFamily_over (V : SmallEtale B S hS) :
-    ((SmallEtale.topology B S hS).over V).HasConservativeFamily.{max (u + 1) z} :=
-  let : (SmallEtale.topology B S hS).WEqualsLocallyBijective (Type u) :=
+public theorem _root_.Stacks.AlgebraicGeometry.SmallEtale.hasConservativeFamily_over (V : Stacks.AlgebraicGeometry.SmallEtale B S hS) :
+    (Stacks.CategoryTheory.GrothendieckTopology.HasConservativeFamily.{max (u + 1) z} ((Stacks.AlgebraicGeometry.SmallEtale.topology B S hS).over V)) :=
+  let : (Stacks.AlgebraicGeometry.SmallEtale.topology B S hS).WEqualsLocallyBijective (Type u) :=
     GrothendieckTopology.WEqualsLocallyBijective.ofEssentiallySmall _
-  let : HasSheafify (SmallEtale.topology B S hS) (Type (max (u + 1) z)) :=
+  let : HasSheafify (Stacks.AlgebraicGeometry.SmallEtale.topology B S hS) (Type (max (u + 1) z)) :=
     hasSheafifyEssentiallySmallSite _ _
-  let : EssentiallySmall.{max (u + 1) z} (SmallEtale B S hS) :=
-    essentiallySmall_lift.{max (u + 1) z, u, u + 1, u} _
-  let : (SmallEtale.topology B S hS).WEqualsLocallyBijective (Type (max (u + 1) z)) :=
-    GrothendieckTopology.wEqualsLocallyBijective_type.{max (u + 1) z, u + 1, u} _
-  let : HasSheafify ((SmallEtale.topology B S hS).over V) (Type (max (u + 1) z)) :=
+  let : EssentiallySmall.{max (u + 1) z} (Stacks.AlgebraicGeometry.SmallEtale B S hS) :=
+    Stacks.CategoryTheory.essentiallySmall_lift.{max (u + 1) z, u, u + 1, u} _
+  let : (Stacks.AlgebraicGeometry.SmallEtale.topology B S hS).WEqualsLocallyBijective (Type (max (u + 1) z)) :=
+    Stacks.CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_type.{max (u + 1) z, u + 1, u} _
+  let : HasSheafify ((Stacks.AlgebraicGeometry.SmallEtale.topology B S hS).over V) (Type (max (u + 1) z)) :=
     hasSheafifyEssentiallySmallSite _ _
-  let : GrothendieckTopology.HasEnoughPoints.{max (u + 1) z} (SmallEtale.topology B S hS) :=
-    hasEnoughPoints_ulift.{u, z} B S hS
-  GrothendieckTopology.HasConservativeFamily.of_hasEnoughPoints _
+  let : GrothendieckTopology.HasEnoughPoints.{max (u + 1) z} (Stacks.AlgebraicGeometry.SmallEtale.topology B S hS) :=
+    Stacks.AlgebraicGeometry.SmallEtale.hasEnoughPoints_ulift.{u, z} B S hS
+  Stacks.CategoryTheory.GrothendieckTopology.HasConservativeFamily.of_hasEnoughPoints _
 
 end AlgebraicGeometry.SmallEtale
 
@@ -385,18 +385,18 @@ variable {C : Type uC} [Category.{vC} C] {J : GrothendieckTopology C}
 
 /-- The fibre at the universe lift of a point is the uplift of the fibre, naturally in the
 presheaf. -/
-public def uliftPointPresheafFiberNatIso :
+public def _root_.Stacks.AlgebraicGeometry.uliftPointPresheafFiberNatIso :
     (Functor.whiskeringRight Cᵒᵖ (ModuleCat.{w} R) (ModuleCat.{max w wq} R)).obj
           (ModuleCat.uliftFunctor.{wq} R) ⋙
-        (p.ulift.{zq}).presheafFiber (A := ModuleCat.{max w wq} R) ≅
+        ((Stacks.CategoryTheory.GrothendieckTopology.Point.ulift.{zq} p)).presheafFiber (A := ModuleCat.{max w wq} R) ≅
       p.presheafFiber (A := ModuleCat.{w} R) ⋙ ModuleCat.uliftFunctor.{wq} R :=
-  NatIso.ofComponents (fun P => uliftPointPresheafFiberIso p P) (fun {P Q} τ => by
-    refine (p.ulift.{zq}).presheafFiber_hom_ext (fun X x => ?_)
+  NatIso.ofComponents (fun P => Stacks.AlgebraicGeometry.uliftPointPresheafFiberIso p P) (fun {P Q} τ => by
+    refine ((Stacks.CategoryTheory.GrothendieckTopology.Point.ulift.{zq} p)).presheafFiber_hom_ext (fun X x => ?_)
     obtain ⟨y⟩ := x
-    have h₁ := (p.ulift.{zq}).toPresheafFiber_naturality
+    have h₁ := ((Stacks.CategoryTheory.GrothendieckTopology.Point.ulift.{zq} p)).toPresheafFiber_naturality
       (Functor.whiskerRight τ (ModuleCat.uliftFunctor.{wq} R)) X (ULift.up y)
-    have h₂ := uliftPointPresheafFiberIso_hom_toPresheafFiber p Q X y
-    have h₃ := uliftPointPresheafFiberIso_hom_toPresheafFiber p P X y
+    have h₂ := Stacks.AlgebraicGeometry.uliftPointPresheafFiberIso_hom_toPresheafFiber p Q X y
+    have h₃ := Stacks.AlgebraicGeometry.uliftPointPresheafFiberIso_hom_toPresheafFiber p P X y
     have h₄ := p.toPresheafFiber_naturality τ X y
     have key := Eq.trans
       (Functor.map_comp (ModuleCat.uliftFunctor.{wq} R) (τ.app (Opposite.op X))
@@ -412,43 +412,43 @@ end UniverseLiftNatural
 
 section PullbackStalk
 
-variable (B : BigEtaleSite.{u}) (Λ : Type r) [CommRing Λ]
+variable (B : Stacks.AlgebraicGeometry.BigEtaleSite.{u}) (Λ : Type r) [CommRing Λ]
   [HasColimitsOfSize.{u, u} (ModuleCat.{w} Λ)]
 
 /-- At the universe lift of a point, the ulifted fibre functor is the uplift of the fibre
 functor on sheaves. -/
-public def upliftedEtaleFiberSheafFiberNatIso (X : B.Scheme)
-    (p : (SmallEtale.topology B X.obj X.property).Point.{u}) :
-    upliftedEtaleFiberFunctor.{u, w, r} B X Λ (p.ulift.{max (u + 1) w r}) ≅
+public def _root_.Stacks.AlgebraicGeometry.upliftedEtaleFiberSheafFiberNatIso (X : B.Scheme)
+    (p : (Stacks.AlgebraicGeometry.SmallEtale.topology B X.obj X.property).Point.{u}) :
+    Stacks.AlgebraicGeometry.upliftedEtaleFiberFunctor.{u, w, r} B X Λ ((Stacks.CategoryTheory.GrothendieckTopology.Point.ulift.{max (u + 1) w r} p)) ≅
       p.sheafFiber (A := ModuleCat.{w} Λ) ⋙ ModuleCat.uliftFunctor.{max (u + 1) r} Λ :=
   Functor.isoWhiskerLeft
-    (sheafToPresheaf (SmallEtale.topology B X.obj X.property) (ModuleCat.{w} Λ))
-    (uliftPointPresheafFiberNatIso.{w, u, r, _, _, max (u + 1) w r, max (u + 1) r} p)
+    (sheafToPresheaf (Stacks.AlgebraicGeometry.SmallEtale.topology B X.obj X.property) (ModuleCat.{w} Λ))
+    (Stacks.AlgebraicGeometry.uliftPointPresheafFiberNatIso.{w, u, r, _, _, max (u + 1) w r, max (u + 1) r} p)
 
 /-- The ulifted fibre, at the universe lift of a geometric point `s` of `X`, of the inverse image
 along `f : X ⟶ Y` of a sheaf of `Λ`-modules on the small étale site of `Y` is its ulifted fibre
 at the universe lift of the image geometric point `f ∘ s`, naturally in the sheaf. -/
 @[sga "4 VIII 3.4" "(F), special case", sga "4½ Arcata 2.3.3" "special case"]
-public def smallEtalePullbackUpliftedEtaleFiberNatIso {X Y : B.Scheme} (f : X ⟶ Y)
+public def _root_.Stacks.AlgebraicGeometry.smallEtalePullbackUpliftedEtaleFiberNatIso {X Y : B.Scheme} (f : X ⟶ Y)
     [HasProducts.{u} (ModuleCat.{w} Λ)]
-    [((smallEtaleBaseChange B f).sheafPushforwardContinuous (ModuleCat.{w} Λ)
-      (SmallEtale.topology B Y.obj Y.property)
-      (SmallEtale.topology B X.obj X.property)).IsRightAdjoint]
-    (s : GeometricPoint X.obj) :
-    (smallEtaleBaseChange B f).sheafPullback (ModuleCat.{w} Λ)
-          (SmallEtale.topology B Y.obj Y.property)
-          (SmallEtale.topology B X.obj X.property) ⋙
-        upliftedEtaleFiberFunctor.{u, w, r} B X Λ
-          ((geometricSitePoint B X s).ulift.{max (u + 1) w r}) ≅
-      upliftedEtaleFiberFunctor.{u, w, r} B Y Λ
-        ((geometricSitePoint B Y (s.map (B.inclusion.map f))).ulift.{max (u + 1) w r}) :=
+    [((Stacks.AlgebraicGeometry.smallEtaleBaseChange B f).sheafPushforwardContinuous (ModuleCat.{w} Λ)
+      (Stacks.AlgebraicGeometry.SmallEtale.topology B Y.obj Y.property)
+      (Stacks.AlgebraicGeometry.SmallEtale.topology B X.obj X.property)).IsRightAdjoint]
+    (s : Stacks.AlgebraicGeometry.GeometricPoint X.obj) :
+    (Stacks.AlgebraicGeometry.smallEtaleBaseChange B f).sheafPullback (ModuleCat.{w} Λ)
+          (Stacks.AlgebraicGeometry.SmallEtale.topology B Y.obj Y.property)
+          (Stacks.AlgebraicGeometry.SmallEtale.topology B X.obj X.property) ⋙
+        Stacks.AlgebraicGeometry.upliftedEtaleFiberFunctor.{u, w, r} B X Λ
+          ((Stacks.CategoryTheory.GrothendieckTopology.Point.ulift.{max (u + 1) w r} (Stacks.AlgebraicGeometry.geometricSitePoint B X s))) ≅
+      Stacks.AlgebraicGeometry.upliftedEtaleFiberFunctor.{u, w, r} B Y Λ
+        ((Stacks.CategoryTheory.GrothendieckTopology.Point.ulift.{max (u + 1) w r} (Stacks.AlgebraicGeometry.geometricSitePoint B Y (s.map (B.inclusion.map f))))) :=
   Functor.isoWhiskerLeft _
-      (upliftedEtaleFiberSheafFiberNatIso.{u, w, r} B Λ X (geometricSitePoint B X s)) ≪≫
+      (Stacks.AlgebraicGeometry.upliftedEtaleFiberSheafFiberNatIso.{u, w, r} B Λ X (Stacks.AlgebraicGeometry.geometricSitePoint B X s)) ≪≫
     (Functor.associator _ _ _).symm ≪≫
-    Functor.isoWhiskerRight (smallEtalePullbackSheafFiberIso B f s (ModuleCat.{w} Λ))
+    Functor.isoWhiskerRight (Stacks.AlgebraicGeometry.smallEtalePullbackSheafFiberIso B f s (ModuleCat.{w} Λ))
       (ModuleCat.uliftFunctor.{max (u + 1) r} Λ) ≪≫
-    (upliftedEtaleFiberSheafFiberNatIso.{u, w, r} B Λ Y
-      (geometricSitePoint B Y (s.map (B.inclusion.map f)))).symm
+    (Stacks.AlgebraicGeometry.upliftedEtaleFiberSheafFiberNatIso.{u, w, r} B Λ Y
+      (Stacks.AlgebraicGeometry.geometricSitePoint B Y (s.map (B.inclusion.map f)))).symm
 
 end PullbackStalk
 
@@ -461,24 +461,24 @@ namespace AlgebraicGeometry
 /-- Given a covering sieve `S` of the final object of the small étale site of `Y` and a morphism
 `f : X ⟶ Y`, every object `U'` of the small étale site of `X` has a covering sieve each of whose
 members factors through the base change along `f` of a member of `S`. -/
-public theorem exists_covering_factors_smallEtaleBaseChange (B : BigEtaleSite.{u})
+public theorem _root_.Stacks.AlgebraicGeometry.exists_covering_factors_smallEtaleBaseChange (B : Stacks.AlgebraicGeometry.BigEtaleSite.{u})
     {X Y : B.Scheme} (f : X ⟶ Y)
-    (S : Sieve (SmallEtale.final B Y.obj Y.property))
-    (hS : S ∈ SmallEtale.topology B Y.obj Y.property (SmallEtale.final B Y.obj Y.property))
-    (U' : SmallEtale B X.obj X.property) :
-    ∃ R : Sieve U', R ∈ SmallEtale.topology B X.obj X.property U' ∧
-      ∀ ⦃V' : SmallEtale B X.obj X.property⦄ (g : V' ⟶ U'), R.arrows g →
-        ∃ (V : SmallEtale B Y.obj Y.property)
-          (q : V ⟶ SmallEtale.final B Y.obj Y.property),
-          S.arrows q ∧ Nonempty (V' ⟶ (smallEtaleBaseChange B f).obj V) := by
-  set u := smallEtaleBaseChange B f with hu
-  have hcover : CoverPreserving (SmallEtale.topology B Y.obj Y.property)
-      (SmallEtale.topology B X.obj X.property) u :=
+    (S : Sieve (Stacks.AlgebraicGeometry.SmallEtale.final B Y.obj Y.property))
+    (hS : S ∈ Stacks.AlgebraicGeometry.SmallEtale.topology B Y.obj Y.property (Stacks.AlgebraicGeometry.SmallEtale.final B Y.obj Y.property))
+    (U' : Stacks.AlgebraicGeometry.SmallEtale B X.obj X.property) :
+    ∃ R : Sieve U', R ∈ Stacks.AlgebraicGeometry.SmallEtale.topology B X.obj X.property U' ∧
+      ∀ ⦃V' : Stacks.AlgebraicGeometry.SmallEtale B X.obj X.property⦄ (g : V' ⟶ U'), R.arrows g →
+        ∃ (V : Stacks.AlgebraicGeometry.SmallEtale B Y.obj Y.property)
+          (q : V ⟶ Stacks.AlgebraicGeometry.SmallEtale.final B Y.obj Y.property),
+          S.arrows q ∧ Nonempty (V' ⟶ (Stacks.AlgebraicGeometry.smallEtaleBaseChange B f).obj V) := by
+  set u := Stacks.AlgebraicGeometry.smallEtaleBaseChange B f with hu
+  have hcover : CoverPreserving (Stacks.AlgebraicGeometry.SmallEtale.topology B Y.obj Y.property)
+      (Stacks.AlgebraicGeometry.SmallEtale.topology B X.obj X.property) u :=
     CoverPreserving.of_isContinuous u _ _
-  have ht : IsTerminal (u.obj (SmallEtale.final B Y.obj Y.property)) :=
-    smallEtaleBaseChange_finalIsTerminal B f
+  have ht : IsTerminal (u.obj (Stacks.AlgebraicGeometry.SmallEtale.final B Y.obj Y.property)) :=
+    Stacks.AlgebraicGeometry.smallEtaleBaseChange_finalIsTerminal B f
   refine ⟨(Sieve.functorPushforward u S).pullback (ht.from U'), ?_, ?_⟩
-  · exact (SmallEtale.topology B X.obj X.property).pullback_stable _ (hcover.cover_preserve hS)
+  · exact (Stacks.AlgebraicGeometry.SmallEtale.topology B X.obj X.property).pullback_stable _ (hcover.cover_preserve hS)
   · intro V' g hg
     obtain ⟨V, p, q, hq, -⟩ := hg
     exact ⟨V, p, hq, ⟨q⟩⟩
@@ -493,26 +493,26 @@ namespace AlgebraicGeometry
 of `X`, along the elements `x` of their fibres over `V`, are a conservative family of points of
 that slice. -/
 @[sga "4 IV 6.7.4" "special case"]
-public theorem isConservativeFamilyOfPoints_uliftGeometricSitePoint_over
-    (B : BigEtaleSite.{u}) (X : B.Scheme) (V : SmallEtale B X.obj X.property) :
+public theorem _root_.Stacks.AlgebraicGeometry.isConservativeFamilyOfPoints_uliftGeometricSitePoint_over
+    (B : Stacks.AlgebraicGeometry.BigEtaleSite.{u}) (X : B.Scheme) (V : Stacks.AlgebraicGeometry.SmallEtale B X.obj X.property) :
     ObjectProperty.IsConservativeFamilyOfPoints
       (ObjectProperty.ofObj (fun ψ : Σ Φ : (ObjectProperty.ofObj (fun x : ↥X.obj =>
-            (geometricSitePoint B X (.ofPoint X.obj x)).ulift.{max (u + 1) w})).FullSubcategory,
+            (Stacks.CategoryTheory.GrothendieckTopology.Point.ulift.{max (u + 1) w} (Stacks.AlgebraicGeometry.geometricSitePoint B X (.ofPoint X.obj x))))).FullSubcategory,
           Φ.obj.fiber.obj V => ψ.1.obj.over ψ.2)) := by
-  let : (SmallEtale.topology B X.obj X.property).WEqualsLocallyBijective (Type u) :=
+  let : (Stacks.AlgebraicGeometry.SmallEtale.topology B X.obj X.property).WEqualsLocallyBijective (Type u) :=
     GrothendieckTopology.WEqualsLocallyBijective.ofEssentiallySmall _
-  let : HasSheafify (SmallEtale.topology B X.obj X.property)
+  let : HasSheafify (Stacks.AlgebraicGeometry.SmallEtale.topology B X.obj X.property)
       (Type (max (u + 1) w)) :=
     hasSheafifyEssentiallySmallSite _ _
-  let : EssentiallySmall.{max (u + 1) w} (SmallEtale B X.obj X.property) :=
-    essentiallySmall_lift.{max (u + 1) w, u, u + 1, u} _
-  let : (SmallEtale.topology B X.obj X.property).WEqualsLocallyBijective
+  let : EssentiallySmall.{max (u + 1) w} (Stacks.AlgebraicGeometry.SmallEtale B X.obj X.property) :=
+    Stacks.CategoryTheory.essentiallySmall_lift.{max (u + 1) w, u, u + 1, u} _
+  let : (Stacks.AlgebraicGeometry.SmallEtale.topology B X.obj X.property).WEqualsLocallyBijective
       (Type (max (u + 1) w)) :=
-    GrothendieckTopology.wEqualsLocallyBijective_type.{max (u + 1) w, u + 1, u} _
-  let : HasSheafify ((SmallEtale.topology B X.obj X.property).over V)
+    Stacks.CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_type.{max (u + 1) w, u + 1, u} _
+  let : HasSheafify ((Stacks.AlgebraicGeometry.SmallEtale.topology B X.obj X.property).over V)
       (Type (max (u + 1) w)) :=
     hasSheafifyEssentiallySmallSite _ _
-  exact (isConservativeFamilyOfPoints_uliftGeometricSitePoint.{u, w} B X).over V
+  exact (Stacks.AlgebraicGeometry.isConservativeFamilyOfPoints_uliftGeometricSitePoint.{u, w} B X).over V
 
 end AlgebraicGeometry
 
@@ -523,33 +523,33 @@ namespace Stacks.SheafOfModules.DerivedTensorProduct
 attribute [local instance] HasDerivedCategory.standard
 attribute [local instance] Stacks.hasSheafCompose_forget₂_commRingCat
 
-variable {Z : RingedSite.{u, v, w}} [LocallySmall.{w} Z.C]
+variable {Z : AlgebraicGeometry.RingedSite.{u, v, w}} [LocallySmall.{w} Z.C]
   [HasSheafify Z.J AddCommGrpCat.{w}]
   [Z.J.WEqualsLocallyBijective AddCommGrpCat.{w}]
   [∀ U : Z.C, HasSheafify (Z.J.over U) AddCommGrpCat.{w}]
   [∀ U : Z.C, (Z.J.over U).WEqualsLocallyBijective AddCommGrpCat.{w}]
 
-attribute [local instance] RingedSite.sliceHasSheafify RingedSite.sliceWEqualsLocallyBijective
-  RingedSite.sliceRestrictionPreservesFiniteLimits
-  RingedSite.sliceRestrictionPreservesFiniteColimits
+attribute [local instance] AlgebraicGeometry.RingedSite.sliceHasSheafify AlgebraicGeometry.RingedSite.sliceWEqualsLocallyBijective
+  AlgebraicGeometry.RingedSite.sliceRestrictionPreservesFiniteLimits
+  AlgebraicGeometry.RingedSite.sliceRestrictionPreservesFiniteColimits
 
 /-- A slice of a locally small site is locally small. -/
 local instance sliceLocallySmall (U : Z.C) : LocallySmall.{w} (Z.over U).C :=
   ⟨fun X Y => small_of_injective (f := fun g : X ⟶ Y => g.left)
     fun _ _ h => Over.OverMorphism.ext h⟩
 
-variable [HasDerivedCategory.{d} (RingedSite.Modules.{u, v, w} Z)]
+variable [HasDerivedCategory.{d} (AlgebraicGeometry.RingedSite.Modules.{u, v, w} Z)]
   [hSliceDerived : ∀ U : Z.C,
-    HasDerivedCategory.{d} (RingedSite.Modules.{max u v, v, w} (Z.over U))]
+    HasDerivedCategory.{d} (AlgebraicGeometry.RingedSite.Modules.{max u v, v, w} (Z.over U))]
 
-attribute [local instance] RingedSite.sliceHasDerivedCategory sliceDerived
+attribute [local instance] AlgebraicGeometry.RingedSite.sliceHasDerivedCategory sliceDerived
 
 variable
   [∀ U : Z.C,
     (Stacks.SheafOfModules.Tensor.sheafTensor.{max u v, v, w, w, w} (Z.over U).O).Additive]
   [∀ (U : Z.C) M,
     ((Stacks.SheafOfModules.Tensor.sheafTensor.{max u v, v, w, w, w} (Z.over U).O).obj M).Additive]
-  [∀ (U : Z.C) (K L : CochainComplex (RingedSite.Modules.{max u v, v, w} (Z.over U)) ℤ),
+  [∀ (U : Z.C) (K L : CochainComplex (AlgebraicGeometry.RingedSite.Modules.{max u v, v, w} (Z.over U)) ℤ),
     HomologicalComplex.HasMapBifunctor K L
       (Stacks.SheafOfModules.Tensor.sheafTensor (Z.over U).O) (ComplexShape.up ℤ)]
 
@@ -560,8 +560,8 @@ there is a single interval `[a, b]` containing the Tor amplitude of the derived 
 at every point of the slice over `V`. Then `E` locally has finite Tor dimension. -/
 theorem locallyHasFiniteTorDimension_of_stalkwise
     (T : ∀ U : Z.C, DerivedTensorProduct.{max u v, v, w, d} (Z.over U))
-    (E : RingedSite.DerivedModules.{u, v, w, d} Z)
-    (hcons : ∀ V : Z.C, (Z.over V).J.HasConservativeFamily.{w})
+    (E : AlgebraicGeometry.RingedSite.DerivedModules.{u, v, w, d} Z)
+    (hcons : ∀ V : Z.C, (CategoryTheory.GrothendieckTopology.HasConservativeFamily.{w} (Z.over V).J))
     (h : ∀ U : Z.C, ∃ S : Presieve U, Sieve.generate S ∈ Z.J U ∧
       ∀ ⦃V : Z.C⦄ (g : V ⟶ U), S g → ∃ a b : ℤ, ∀ Φ : (Z.over V).J.Point.{w},
         letI : HasDerivedCategory.{d}
@@ -570,7 +570,7 @@ theorem locallyHasFiniteTorDimension_of_stalkwise
         StacksDraft.TorAmplitude.HasTorAmplitudeCanonical
           ((Φ.presheafFiber (A := CommRingCat.{w})).obj (Z.over V).O.obj)
           ((Stacks.derivedModuleFiber Φ (Z.over V).O).obj
-            ((RingedSite.derivedRestriction.{u, v, w, d} Z V).obj E)) a b) :
+            ((AlgebraicGeometry.RingedSite.derivedRestriction.{u, v, w, d} Z V).obj E)) a b) :
     LocallyHasFiniteTorDimension T E := by
   intro U
   obtain ⟨S, hS, hbound⟩ := h U
@@ -585,7 +585,7 @@ at every member of a given conservative family `p V` of points of the slice over
 locally has finite Tor dimension. -/
 theorem locallyHasFiniteTorDimension_of_stalkwise_family
     (T : ∀ U : Z.C, DerivedTensorProduct.{max u v, v, w, d} (Z.over U))
-    (E : RingedSite.DerivedModules.{u, v, w, d} Z)
+    (E : AlgebraicGeometry.RingedSite.DerivedModules.{u, v, w, d} Z)
     {t : Z.C → Type tt} (p : ∀ V : Z.C, t V → (Z.over V).J.Point.{w})
     (hcons : ∀ V : Z.C, (ObjectProperty.ofObj (p V)).IsConservativeFamilyOfPoints)
     (h : ∀ U : Z.C, ∃ S : Presieve U, Sieve.generate S ∈ Z.J U ∧
@@ -596,7 +596,7 @@ theorem locallyHasFiniteTorDimension_of_stalkwise_family
         StacksDraft.TorAmplitude.HasTorAmplitudeCanonical
           (((p V k).presheafFiber (A := CommRingCat.{w})).obj (Z.over V).O.obj)
           ((Stacks.derivedModuleFiber (p V k) (Z.over V).O).obj
-            ((RingedSite.derivedRestriction.{u, v, w, d} Z V).obj E)) a b) :
+            ((AlgebraicGeometry.RingedSite.derivedRestriction.{u, v, w, d} Z V).obj E)) a b) :
     LocallyHasFiniteTorDimension T E := by
   intro U
   obtain ⟨S, hS, hbound⟩ := h U

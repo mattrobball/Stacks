@@ -81,9 +81,10 @@ introduced by `letI` inside the hypothesis. This is the shape in which Stacks 06
 * [Stacks Project, Tag 0DVZ](https://stacks.math.columbia.edu/tag/0DVZ)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 namespace Deformation.Examples.ProjectiveGradedAlgebra
 
@@ -239,3 +240,4 @@ public theorem exists_hull_isomorphismClasses_gradedAlgebra_of_finiteType
 end Deformation.Examples.ProjectiveGradedAlgebra
 
 end
+end Stacks

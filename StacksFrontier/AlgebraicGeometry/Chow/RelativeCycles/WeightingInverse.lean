@@ -94,26 +94,26 @@ namespace AlgebraicGeometry
 
 /-- The inseparable degree `[κ(x) : κ(f x)]_i` of the residue-field extension of a morphism of
 schemes at a point of its source. -/
-def residueFinInsepDegree {X Y : Scheme.{u}} (f : X ⟶ Y) (x : X) : ℕ :=
+def _root_.Stacks.AlgebraicGeometry.residueFinInsepDegree {X Y : Scheme.{u}} (f : X ⟶ Y) (x : X) : ℕ :=
   letI : Algebra (Y.residueField (f x)) (X.residueField x) := (f.residueFieldMap x).hom.toAlgebra
   Field.finInsepDegree (Y.residueField (f x)) (X.residueField x)
 
 /-- The degree `[κ(x) : κ(f x)]` of the residue-field extension of a morphism of schemes at a
 point of its source. -/
 @[ega "IV 21.10.10" "partial"]
-private def fiberResidueFinrank {X Y : Scheme.{u}} (f : X ⟶ Y) (x : X) : ℕ :=
+private def _root_.Stacks.AlgebraicGeometry.fiberResidueFinrank {X Y : Scheme.{u}} (f : X ⟶ Y) (x : X) : ℕ :=
   letI : Algebra (Y.residueField (f x)) (X.residueField x) := (f.residueFieldMap x).hom.toAlgebra
   Module.finrank (Y.residueField (f x)) (X.residueField x)
 
 /-- The inseparable degree of a finite residue-field extension is positive and at most the full
 degree, because the separable degree is positive and the two degrees multiply to the full
 degree. -/
-private lemma residueFinInsepDegree_pos_le {X Y : Scheme.{u}} (f : X ⟶ Y)
+private lemma _root_.Stacks.AlgebraicGeometry.residueFinInsepDegree_pos_le {X Y : Scheme.{u}} (f : X ⟶ Y)
     [LocallyQuasiFinite f] (x : X) :
-    0 < residueFinInsepDegree f x ∧ residueFinInsepDegree f x ≤ fiberResidueFinrank f x := by
+    0 < Stacks.AlgebraicGeometry.residueFinInsepDegree f x ∧ Stacks.AlgebraicGeometry.residueFinInsepDegree f x ≤ Stacks.AlgebraicGeometry.fiberResidueFinrank f x := by
   let : Algebra (Y.residueField (f x)) (X.residueField x) := (f.residueFieldMap x).hom.toAlgebra
   let : Module.Finite (Y.residueField (f x)) (X.residueField x) :=
-    module_finite_residueFieldMap f x
+    Stacks.AlgebraicGeometry.module_finite_residueFieldMap f x
   have hmul : Field.finSepDegree (Y.residueField (f x)) (X.residueField x) *
       Field.finInsepDegree (Y.residueField (f x)) (X.residueField x) =
       Module.finrank (Y.residueField (f x)) (X.residueField x) :=
@@ -135,7 +135,7 @@ private lemma residueFinInsepDegree_pos_le {X Y : Scheme.{u}} (f : X ⟶ Y)
 
 /-- Transport of a residue field along an isomorphism of schemes over the spectrum of a field:
 the two residue fields are isomorphic as algebras over that field. -/
-private def residueFieldAlgEquivOverSpecIso
+private def _root_.Stacks.AlgebraicGeometry.residueFieldAlgEquivOverSpecIso
     {K : Type u} [Field K] {Z W : Scheme.{u}}
     (p : Z ⟶ Spec (.of K)) (q : W ⟶ Spec (.of K)) (e : Z ≅ W)
     (h : e.hom ≫ q = p) (z : Z) :
@@ -178,14 +178,14 @@ private def residueFieldAlgEquivOverSpecIso
 
 /-- The isomorphism exchanging the two orders of the fibre product defining a fibre, read as an
 isomorphism over the spectrum of the residue field of the point. -/
-lemma pullbackSymmetry_hom_comp_fst_fiberToSpec {X Y : Scheme.{u}} (f : X ⟶ Y) (y : Y) :
+lemma _root_.Stacks.AlgebraicGeometry.pullbackSymmetry_hom_comp_fst_fiberToSpec {X Y : Scheme.{u}} (f : X ⟶ Y) (y : Y) :
     (pullbackSymmetry f (Y.fromSpecResidueField y)).hom ≫
         pullback.fst (Y.fromSpecResidueField y) f = f.fiberToSpecResidueField y :=
   pullbackSymmetry_hom_comp_fst f (Y.fromSpecResidueField y)
 
 /-- The residue degree of `f` at a point of the fibre over `y` is the dimension over `κ(y)` of
 the residue field of the base change of `f` to `Spec κ(y)` at the corresponding point. -/
-private lemma fiberResidueFinrank_fiberι_eq
+private lemma _root_.Stacks.AlgebraicGeometry.fiberResidueFinrank_fiberι_eq
     {X Y : Scheme.{u}} (f : X ⟶ Y) [LocallyOfFiniteType f] (y : Y) (z : f.fiber y) :
     letI : Algebra (Y.residueField y)
         ((pullback (Y.fromSpecResidueField y) f).residueField
@@ -194,13 +194,13 @@ private lemma fiberResidueFinrank_fiberι_eq
         (pullback.fst (Y.fromSpecResidueField y) f).appTop ≫
         (pullback (Y.fromSpecResidueField y) f).Γevaluation
           ((pullbackSymmetry f (Y.fromSpecResidueField y)).hom z)).hom.toAlgebra
-    fiberResidueFinrank f (f.fiberι y z) =
+    Stacks.AlgebraicGeometry.fiberResidueFinrank f (f.fiberι y z) =
       Module.finrank (Y.residueField y)
         ((pullback (Y.fromSpecResidueField y) f).residueField
           ((pullbackSymmetry f (Y.fromSpecResidueField y)).hom z)) := by
   have hz : f (f.fiberι y z) = y := (f.fiberHomeo y z).property
   -- First compare the residue field of the source with the one of the fibre.
-  have hfiber : fiberResidueFinrank f (f.fiberι y z) =
+  have hfiber : Stacks.AlgebraicGeometry.fiberResidueFinrank f (f.fiberι y z) =
       let : Algebra (Y.residueField y) ((f.fiber y).residueField z) :=
         ((Scheme.ΓSpecIso (Y.residueField y)).inv ≫
           (f.fiberToSpecResidueField y).appTop ≫ (f.fiber y).Γevaluation z).hom.toAlgebra
@@ -223,10 +223,10 @@ private lemma fiberResidueFinrank_fiberι_eq
     let a : (X.residueField x : Type u) ≃ₐ[Y.residueField (f x)]
         ((f.fiber (f x)).residueField (f.asFiber x) : Type u) :=
       AlgEquiv.ofCommutes
-        (RingEquiv.ofBijective (f.fiberResidueFieldHom x).hom
-          (f.bijective_fiberResidueFieldHom x)) fun b ↦ by
+        (RingEquiv.ofBijective ((Stacks.AlgebraicGeometry.Scheme.Hom.fiberResidueFieldHom f x)).hom
+          ((Stacks.AlgebraicGeometry.Scheme.Hom.bijective_fiberResidueFieldHom f x))) fun b ↦ by
         have hb := DFunLike.congr_fun
-          (congrArg CommRingCat.Hom.hom (f.fiberResidueFieldHom_algebraMap x)) b
+          (congrArg CommRingCat.Hom.hom ((Stacks.AlgebraicGeometry.Scheme.Hom.fiberResidueFieldHom_algebraMap f x))) b
         simp only [CommRingCat.hom_ofHom, CommRingCat.hom_comp, RingHom.coe_comp,
           Function.comp_apply] at hb
         exact hb.symm
@@ -243,21 +243,21 @@ private lemma fiberResidueFinrank_fiberι_eq
       (pullback.fst (Y.fromSpecResidueField y) f).appTop ≫
       (pullback (Y.fromSpecResidueField y) f).Γevaluation
         ((pullbackSymmetry f (Y.fromSpecResidueField y)).hom z)).hom.toAlgebra
-  exact ((residueFieldAlgEquivOverSpecIso (K := Y.residueField y)
+  exact ((Stacks.AlgebraicGeometry.residueFieldAlgEquivOverSpecIso (K := Y.residueField y)
     (f.fiberToSpecResidueField y) (pullback.fst (Y.fromSpecResidueField y) f)
     (pullbackSymmetry f (Y.fromSpecResidueField y))
-    (pullbackSymmetry_hom_comp_fst_fiberToSpec f y) z).toLinearEquiv.finrank_eq).symm
+    (Stacks.AlgebraicGeometry.pullbackSymmetry_hom_comp_fst_fiberToSpec f y) z).toLinearEquiv.finrank_eq).symm
 
 /-! ### A uniform bound on the residue degrees -/
 
 /-- A degree bound for all field-valued base changes of `f` bounds the number of points of every
 fibre. -/
-lemma finite_fiber_of_bounded_degree
+lemma _root_.Stacks.AlgebraicGeometry.finite_fiber_of_bounded_degree
     {X Y : Scheme.{u}} (f : X ⟶ Y) (N : ℕ)
     (hN : ∀ (k : Type u) [Field k] (g : Spec (.of k) ⟶ Y),
       ∃ r ≤ N, Stacks.Morphisms.IsFiniteLocallyFreeOfRank (pullback.fst g f) r)
     (y : Y) : Finite (f.fiber y) := by
-  have hcard := cardinalMk_pullback_le_of_degree_le f N hN (Y.residueField y)
+  have hcard := Stacks.AlgebraicGeometry.cardinalMk_pullback_le_of_degree_le f N hN (Y.residueField y)
     (Y.fromSpecResidueField y)
   have hlt : Cardinal.mk
       (pullback (C := Scheme.{u}) (Y.fromSpecResidueField y) f : Scheme.{u}) <
@@ -270,17 +270,17 @@ lemma finite_fiber_of_bounded_degree
 
 /-- A degree bound for all field-valued base changes of `f` bounds the degree of the
 residue-field extension at every point of the source. -/
-private lemma fiberResidueFinrank_le_of_bounded_degree
+private lemma _root_.Stacks.AlgebraicGeometry.fiberResidueFinrank_le_of_bounded_degree
     {X Y : Scheme.{u}} (f : X ⟶ Y) [LocallyOfFiniteType f] (N : ℕ)
     (hN : ∀ (k : Type u) [Field k] (g : Spec (.of k) ⟶ Y),
       ∃ r ≤ N, Stacks.Morphisms.IsFiniteLocallyFreeOfRank (pullback.fst g f) r)
-    (x : X) : fiberResidueFinrank f x ≤ N := by
-  have hsum := sum_finrank_residueField_le_of_degree_le f N hN (Y.residueField (f x))
+    (x : X) : Stacks.AlgebraicGeometry.fiberResidueFinrank f x ≤ N := by
+  have hsum := Stacks.AlgebraicGeometry.sum_finrank_residueField_le_of_degree_le f N hN (Y.residueField (f x))
     (Y.fromSpecResidueField (f x)) (t := 1)
     (fun _ ↦ (pullbackSymmetry f (Y.fromSpecResidueField (f x))).hom (f.asFiber x))
     (fun a b _ ↦ Subsingleton.elim a b)
   simp only [Fin.sum_univ_one] at hsum
-  have heq := fiberResidueFinrank_fiberι_eq f (f x) (f.asFiber x)
+  have heq := Stacks.AlgebraicGeometry.fiberResidueFinrank_fiberι_eq f (f x) (f.asFiber x)
   rw [Scheme.Hom.fiberι_asFiber] at heq
   rw [heq]
   exact hsum
@@ -288,63 +288,63 @@ private lemma fiberResidueFinrank_le_of_bounded_degree
 /-- For a locally quasi-finite morphism locally of finite type with quasi-compact source the
 inseparable degrees of the residue-field extensions are positive and uniformly bounded, and
 every fibre is finite. -/
-private lemma exists_bound_residueFinInsepDegree {X S : Scheme.{u}} (f : X ⟶ S)
+private lemma _root_.Stacks.AlgebraicGeometry.exists_bound_residueFinInsepDegree {X S : Scheme.{u}} (f : X ⟶ S)
     [LocallyOfFiniteType f] [LocallyQuasiFinite f] [CompactSpace X] :
     ∃ N : ℕ, (∀ s : S, Finite (f.fiber s)) ∧
-      ∀ x : X, 0 < residueFinInsepDegree f x ∧ residueFinInsepDegree f x ≤ N := by
-  obtain ⟨N, hN⟩ := hasUniversallyBoundedFibers_of_locallyQuasiFinite f
+      ∀ x : X, 0 < Stacks.AlgebraicGeometry.residueFinInsepDegree f x ∧ Stacks.AlgebraicGeometry.residueFinInsepDegree f x ≤ N := by
+  obtain ⟨N, hN⟩ := Stacks.AlgebraicGeometry.hasUniversallyBoundedFibers_of_locallyQuasiFinite f
   have hbase : ∀ (k : Type u) [Field k] (g : Spec (.of k) ⟶ S),
       ∃ r ≤ N.toNat, Stacks.Morphisms.IsFiniteLocallyFreeOfRank (pullback.fst g f) r := by
     intro k _ g
-    obtain ⟨r, hr, hrank⟩ := (boundsFiberDegrees_iff_field_baseChange f N).mp hN k g
+    obtain ⟨r, hr, hrank⟩ := (Stacks.AlgebraicGeometry.boundsFiberDegrees_iff_field_baseChange f N).mp hN k g
     exact ⟨r, by simpa using Int.toNat_le_toNat hr, hrank⟩
-  refine ⟨N.toNat, fun s ↦ finite_fiber_of_bounded_degree f N.toNat hbase s, fun x ↦
-    ⟨(residueFinInsepDegree_pos_le f x).1,
-      (residueFinInsepDegree_pos_le f x).2.trans
-        (fiberResidueFinrank_le_of_bounded_degree f N.toNat hbase x)⟩⟩
+  refine ⟨N.toNat, fun s ↦ Stacks.AlgebraicGeometry.finite_fiber_of_bounded_degree f N.toNat hbase s, fun x ↦
+    ⟨(Stacks.AlgebraicGeometry.residueFinInsepDegree_pos_le f x).1,
+      (Stacks.AlgebraicGeometry.residueFinInsepDegree_pos_le f x).2.trans
+        (Stacks.AlgebraicGeometry.fiberResidueFinrank_le_of_bounded_degree f N.toNat hbase x)⟩⟩
 
 /-! ### Sufficiently divisible multipliers -/
 
 /-- For a locally quasi-finite morphism locally of finite type with quasi-compact source, the
 inseparable degrees of the residue-field extensions are bounded, so there is a positive integer
 divisible by all of them, and every fibre is finite. -/
-theorem exists_pos_forall_finInsepDegree_dvd {X S : Scheme.{u}} (f : X ⟶ S)
+theorem _root_.Stacks.AlgebraicGeometry.exists_pos_forall_finInsepDegree_dvd {X S : Scheme.{u}} (f : X ⟶ S)
     [LocallyOfFiniteType f] [LocallyQuasiFinite f] [CompactSpace X] :
     ∃ n : ℕ, 0 < n ∧ (∀ s : S, Finite (f.fiber s)) ∧
       ∀ x : X, letI := (f.residueFieldMap x).hom.toAlgebra
         (Field.finInsepDegree (S.residueField (f x)) (X.residueField x)) ∣ n := by
-  obtain ⟨N, hfin, hbound⟩ := exists_bound_residueFinInsepDegree f
+  obtain ⟨N, hfin, hbound⟩ := Stacks.AlgebraicGeometry.exists_bound_residueFinInsepDegree f
   refine ⟨N.factorial, Nat.factorial_pos N, hfin, fun x ↦ ?_⟩
   exact Nat.dvd_factorial (hbound x).1 (hbound x).2
 
 /-- Over a scheme of characteristic `p`, the integer of
 `AlgebraicGeometry.exists_pos_forall_finInsepDegree_dvd` can be taken to be a power of `p`. -/
-theorem exists_primePow_forall_finInsepDegree_dvd {X S : Scheme.{u}}
+theorem _root_.Stacks.AlgebraicGeometry.exists_primePow_forall_finInsepDegree_dvd {X S : Scheme.{u}}
     (f : X ⟶ S) [LocallyOfFiniteType f] [LocallyQuasiFinite f] [CompactSpace X]
     (p : ℕ) [hp : Fact p.Prime]
     (hchar : ∀ s : S, ExpChar (S.residueField s) p) :
     ∃ e : ℕ, (∀ s : S, Finite (f.fiber s)) ∧
       ∀ x : X, letI := (f.residueFieldMap x).hom.toAlgebra
         (Field.finInsepDegree (S.residueField (f x)) (X.residueField x)) ∣ p ^ e := by
-  obtain ⟨N, hfin, hbound⟩ := exists_bound_residueFinInsepDegree f
+  obtain ⟨N, hfin, hbound⟩ := Stacks.AlgebraicGeometry.exists_bound_residueFinInsepDegree f
   refine ⟨N, hfin, fun x ↦ ?_⟩
   let : Algebra (S.residueField (f x)) (X.residueField x) := (f.residueFieldMap x).hom.toAlgebra
   let : Module.Finite (S.residueField (f x)) (X.residueField x) :=
-    module_finite_residueFieldMap f x
+    Stacks.AlgebraicGeometry.module_finite_residueFieldMap f x
   let : ExpChar (S.residueField (f x)) p := hchar (f x)
   obtain ⟨m, hm⟩ := finInsepDegree_eq_pow (S.residueField (f x) : Type u)
     (X.residueField x : Type u) p
-  have hmdeg : residueFinInsepDegree f x = p ^ m := hm
+  have hmdeg : Stacks.AlgebraicGeometry.residueFinInsepDegree f x = p ^ m := hm
   have hle : p ^ m ≤ N := hmdeg ▸ (hbound x).2
   have hmle : m ≤ N := le_of_lt (lt_of_lt_of_le (Nat.lt_pow_self hp.out.one_lt) hle)
-  change residueFinInsepDegree f x ∣ p ^ N
+  change Stacks.AlgebraicGeometry.residueFinInsepDegree f x ∣ p ^ N
   rw [hmdeg]
   exact pow_dvd_pow p hmle
 
 /-- The residue fields of a scheme over `Spec (ZMod p)` have exponential characteristic `p`: the
 structure morphism induces a ring map from `ZMod p` to every residue field, and a ring map out of
 a field is injective. -/
-theorem expChar_residueField_of_over_zmod {S : Scheme.{u}} (p : ℕ)
+theorem _root_.Stacks.AlgebraicGeometry.expChar_residueField_of_over_zmod {S : Scheme.{u}} (p : ℕ)
     [Fact p.Prime] (σ : S ⟶ Spec (CommRingCat.of (ULift.{u} (ZMod p)))) (s : S) :
     ExpChar (S.residueField s) p := by
   let : ExpChar (ZMod p) p := ExpChar.prime Fact.out
@@ -367,7 +367,7 @@ theorem residueTrdeg_eq_zero_of_locallyQuasiFinite {X S : Scheme.{u}} (f : X ⟶
     [LocallyQuasiFinite f] (x : X) : residueTrdeg f x = 0 := by
   let : Algebra (S.residueField (f x)) (X.residueField x) := (f.residueFieldMap x).hom.toAlgebra
   let : Module.Finite (S.residueField (f x)) (X.residueField x) :=
-    module_finite_residueFieldMap f x
+    AlgebraicGeometry.module_finite_residueFieldMap f x
   change Algebra.trdeg (S.residueField (f x)) (X.residueField x) = 0
   exact trdeg_eq_zero_iff.mpr (Algebra.IsAlgebraic.of_finite _ _)
 
@@ -412,7 +412,7 @@ theorem mem_cyclesOfDimension_zero_of_locallyQuasiFinite {X S : Scheme.{u}} (f :
 multiplier `n` and a point `x`. The division is integer division; it is exact as soon as the
 inseparable degree divides `n`. -/
 def weightingQuotient {X S : Scheme.{u}} (f : X ⟶ S) (w : X → ℤ) (n : ℕ) (x : X) : ℤ :=
-  (n : ℤ) * w x / (residueFinInsepDegree f x : ℤ)
+  (n : ℤ) * w x / (AlgebraicGeometry.residueFinInsepDegree f x : ℤ)
 
 /-- The family of `0`-cycles on the fibres of `f` with
 `α_s = ∑_{f x = s} (n · w x / [κ(x) : κ(f x)]_i) [x]`. -/
@@ -443,11 +443,11 @@ theorem relativeCycleWeight_cycleOfWeighting {X S : Scheme.{u}} (f : X ⟶ S)
     (hdvd : ∀ x : X, letI := (f.residueFieldMap x).hom.toAlgebra
       (Field.finInsepDegree (S.residueField (f x)) (X.residueField x)) ∣ n) (x : X) :
     relativeCycleWeight f (cycleOfWeighting f w n hfin) x = (n : ℤ) * w x := by
-  have hd : residueFinInsepDegree f x ∣ n := hdvd x
-  have hdZ : ((residueFinInsepDegree f x : ℤ)) ∣ (n : ℤ) * w x :=
+  have hd : AlgebraicGeometry.residueFinInsepDegree f x ∣ n := hdvd x
+  have hdZ : ((AlgebraicGeometry.residueFinInsepDegree f x : ℤ)) ∣ (n : ℤ) * w x :=
     Dvd.dvd.mul_right (Int.natCast_dvd_natCast.mpr hd) _
   rw [relativeCycleWeight_apply, coe_cycleOfWeighting_apply, Scheme.Hom.fiberι_asFiber]
-  change weightingQuotient f w n x * (residueFinInsepDegree f x : ℤ) = (n : ℤ) * w x
+  change weightingQuotient f w n x * (AlgebraicGeometry.residueFinInsepDegree f x : ℤ) = (n : ℤ) * w x
   exact Int.ediv_mul_cancel hdZ
 
 end Stacks.Chow

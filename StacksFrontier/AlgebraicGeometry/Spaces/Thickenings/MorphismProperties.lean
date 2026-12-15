@@ -83,17 +83,19 @@ site, as everywhere in this library.
 * [Stacks Project, Tag 0415](https://stacks.math.columbia.edu/tag/0415)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] pointTopology
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- Pullbacks of presheaves on the big fppf site over `S` (instance search times out without
 this shortcut). -/
@@ -161,22 +163,22 @@ theorem isAffineHom_iff_isAffineHom_of_isClosedImmersion_square_unconditional
     IsAffineHom B S hS a ↔ IsAffineHom B S hS b := by
   have : Mono j := mono_of_isClosedImmersion B S hS j hj
   refine ⟨fun ha Z g => ?_, fun hb => IsAffineHom.of_isPullback
-    (isPullback_id_of_comp_mono a j hw)
+    (CategoryTheory.Limits.isPullback_id_of_comp_mono a j hw)
     (isAffineHom_comp B S hS i b (isAffineHom_of_isClosedImmersion B S hS i hi) hb)⟩
   let T := BigFppfOver.toScheme B S hS
-  have : IsAffine (T.obj ((BigAffineFppf.inclusion B S hS).obj Z)) := Z.property
+  have : AlgebraicGeometry.IsAffine (T.obj ((BigAffineFppf.inclusion B S hS).obj Z)) := Z.property
   have hsq₀ : IsPullback (hj.rep.fst g) (yoneda.map (hj.rep.snd g)) j g := hj.rep.isPullback g
   have : AlgebraicGeometry.IsClosedImmersion (T.map (hj.rep.snd g)) :=
     hj.property g _ _ hsq₀
-  have hZ₀ : IsAffine (T.obj (hj.rep.pullback g)) :=
-    isAffine_of_isAffineHom (T.map (hj.rep.snd g))
+  have hZ₀ : AlgebraicGeometry.IsAffine (T.obj (hj.rep.pullback g)) :=
+    AlgebraicGeometry.isAffine_of_isAffineHom (T.map (hj.rep.snd g))
   obtain ⟨W₀, p₀, q₀, hsq₁⟩ := ha ⟨hj.rep.pullback g, hZ₀⟩ (hj.rep.fst g)
   have hsq₂ : IsPullback p₀ (yoneda.map q₀ ≫ yoneda.map (hj.rep.snd g)) (i ≫ b) g :=
     hw ▸ hsq₁.paste_vert hsq₀
-  have hP : IsAlgebraicSpace B S hS (pullback b g) :=
+  have hP : IsAlgebraicSpace B S hS (Limits.pullback b g) :=
     isAlgebraicSpace_pullback B S hS b g hX' (isAlgebraicSpace_yoneda B S hS _) hY'
   obtain ⟨ℓ, hℓ₁, hℓ₂⟩ : ∃ ℓ : yoneda.obj ((BigAffineFppf.inclusion B S hS).obj W₀) ⟶
-      pullback b g, ℓ ≫ pullback.fst b g = p₀ ≫ i ∧
+      Limits.pullback b g, ℓ ≫ pullback.fst b g = p₀ ≫ i ∧
         ℓ ≫ pullback.snd b g = yoneda.map q₀ ≫ yoneda.map (hj.rep.snd g) :=
     ⟨pullback.lift _ _ (by rw [Category.assoc, hsq₂.w]), pullback.lift_fst _ _ _,
       pullback.lift_snd _ _ _⟩
@@ -184,7 +186,7 @@ theorem isAffineHom_iff_isAffineHom_of_isClosedImmersion_square_unconditional
     IsPullback.of_bot (by rwa [hℓ₂]) hℓ₁.symm (IsPullback.of_hasPullback b g)
   have hℓc : IsClosedImmersion B S hS ℓ :=
     (isClosedImmersion_isStableUnderBaseChange B S hS).of_isPullback hℓ hi
-  have hW₀ : IsAffine (T.obj ((BigAffineFppf.inclusion B S hS).obj W₀)) := W₀.property
+  have hW₀ : AlgebraicGeometry.IsAffine (T.obj ((BigAffineFppf.inclusion B S hS).obj W₀)) := W₀.property
   obtain ⟨T₁, hT₁, ⟨e⟩⟩ := isAffineSpace_of_isClosedImmersion_of_isSurjective B S hS ℓ
     (isAlgebraicSpace_yoneda B S hS _) hP hℓc
     (surjective_pointsMap_of_isPullback B S hS hℓ hisurj)
@@ -228,7 +230,7 @@ theorem universallyInjective_iff_universallyInjective_of_isClosedImmersion_squar
   exact universallyInjective_of_isPullback B S hS hX hY hY' (i ≫ b) j
     (universallyInjective_comp B S hS hX' hY' i b
       (universallyInjective_of_mono B S hS i (mono_of_isClosedImmersion B S hS i hi)) hb)
-    (isPullback_id_of_comp_mono a j hw).flip
+    (CategoryTheory.Limits.isPullback_id_of_comp_mono a j hw).flip
 
 /-- **Stacks 09ZY, part (8), in the form it is proved.** In a commutative square
 `a ≫ j = i ≫ b` of morphisms of algebraic spaces over `S` whose vertical arrows are surjective
@@ -244,7 +246,7 @@ theorem universallyOpen_iff_universallyOpen_of_isClosedImmersion_square
   exact ⟨fun ha => universallyOpen_of_universallyOpen_comp B S hS i b hw.symm hisurj
       (universallyOpen_comp B S hS hX hY hY' a j ha
         (universallyOpen_of_isClosedImmersion_of_isSurjective_of_presheaves B S hS j hj hjsurj)),
-    fun hb => universallyOpen_of_isPullback B S hS (isPullback_id_of_comp_mono a j hw)
+    fun hb => universallyOpen_of_isPullback B S hS (CategoryTheory.Limits.isPullback_id_of_comp_mono a j hw)
       (universallyOpen_comp B S hS hX hX' hY' i b
         (universallyOpen_of_isClosedImmersion_of_isSurjective_of_presheaves B S hS i hi
           hisurj) hb)⟩
@@ -269,22 +271,22 @@ theorem
     yoneda.relativelyRepresentable a ↔ yoneda.relativelyRepresentable b := by
   have : Mono j := mono_of_isClosedImmersion B S hS j hj
   refine ⟨fun ha => ?_, fun hb => MorphismProperty.of_isPullback
-    (isPullback_id_of_comp_mono a j hw) (MorphismProperty.comp_mem _ _ _ hi.rep hb)⟩
-  refine (yoneda_relativelyRepresentable_iff_pullback_representable b).2 fun U ξ => ?_
+    (CategoryTheory.Limits.isPullback_id_of_comp_mono a j hw) (MorphismProperty.comp_mem _ _ _ hi.rep hb)⟩
+  refine (CategoryTheory.yoneda_relativelyRepresentable_iff_pullback_representable b).2 fun U ξ => ?_
   set g : yoneda.obj U ⟶ Y' := yonedaEquiv.symm ξ
-  have hP : IsAlgebraicSpace B S hS (pullback g b) :=
+  have hP : IsAlgebraicSpace B S hS (Limits.pullback g b) :=
     isAlgebraicSpace_pullback B S hS g b (isAlgebraicSpace_yoneda B S hS U) hX' hY'
-  have hQ : IsAlgebraicSpace B S hS (pullback (pullback.snd g b) i) :=
+  have hQ : IsAlgebraicSpace B S hS (Limits.pullback (pullback.snd g b) i) :=
     isAlgebraicSpace_pullback B S hS (pullback.snd g b) i hP hX hX'
   have hc := isClosedImmersion_pullback_fst B S hS (pullback.snd g b) hi
   have : Mono (pullback.fst (pullback.snd g b) i) := mono_of_isClosedImmersion B S hS _ hc
-  have : (pullback g j).IsRepresentable :=
-    (yoneda_relativelyRepresentable_iff_pullback_representable j).1 hj.rep U ξ
-  have : (pullback (pullback.snd g j) a).IsRepresentable :=
-    Functor.isRepresentable_of_relativelyRepresentable_of_target_isRepresentable
+  have : (Limits.pullback g j).IsRepresentable :=
+    (CategoryTheory.yoneda_relativelyRepresentable_iff_pullback_representable j).1 hj.rep U ξ
+  have : (Limits.pullback (pullback.snd g j) a).IsRepresentable :=
+    CategoryTheory.Functor.isRepresentable_of_relativelyRepresentable_of_target_isRepresentable
       (pullback.fst (pullback.snd g j) a)
       (MorphismProperty.of_isPullback (IsPullback.of_hasPullback (pullback.snd g j) a).flip ha)
-  have hQrep : (pullback (pullback.snd g b) i).IsRepresentable :=
+  have hQrep : (Limits.pullback (pullback.snd g b) i).IsRepresentable :=
     isRepresentable_of_natIso _ ((pullbackLeftPullbackSndIso g j a).trans
       ((pullback.congrHom rfl hw).trans (pullbackLeftPullbackSndIso g b i).symm))
   exact isRepresentable_of_isClosedImmersion_of_bijective B S hS hQ hP _ hc
@@ -375,3 +377,4 @@ end Thickening
 end AlgebraicGeometry.Space
 
 end
+end Stacks

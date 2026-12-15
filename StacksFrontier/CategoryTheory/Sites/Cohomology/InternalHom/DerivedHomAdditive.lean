@@ -77,14 +77,16 @@ uses: `CategoryTheory.Linear.ofRingMorphism` along the identity of the centre.
 * [Stacks Project, Tag 079P](https://stacks.math.columbia.edu/tag/079P)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite CochainComplex.HomComplex
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite _root_.CochainComplex.HomComplex
 open scoped IsMulCommutative
 
 universe u
 
 namespace AlgebraicGeometry.RingedSite
+open scoped _root_.AlgebraicGeometry
 
 /-- **A functor is additive as soon as it is additive on the morphisms between a chosen family of
 representatives.** Given a choice `R M ≅ M` of representative for every object, every morphism is
@@ -450,3 +452,4 @@ end Derived
 end AlgebraicGeometry.RingedSite
 
 end
+end Stacks

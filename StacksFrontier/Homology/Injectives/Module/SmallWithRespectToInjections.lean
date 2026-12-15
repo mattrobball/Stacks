@@ -67,7 +67,7 @@ namespace Ordinal
 `α.cof`-filtered: a family of indices of cardinality `< α.cof` is bounded above by its
 supremum, which is still `< α` precisely because the cofinality of `α` exceeds the size of
 the family. -/
-theorem isCardinalFiltered_toType_cof (α : Ordinal.{u}) [Fact α.cof.IsRegular] :
+theorem _root_.Stacks.Ordinal.isCardinalFiltered_toType_cof (α : Ordinal.{u}) [Fact α.cof.IsRegular] :
     IsCardinalFiltered α.ToType α.cof := by
   apply isCardinalFiltered_preorder
   intro K s hs

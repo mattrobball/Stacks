@@ -62,9 +62,9 @@ open Stacks.Perfect.CechDerivedSupportImmersion
 open Stacks.Perfect.ExtendedAlternatingCech
 open Stacks.Perfect.PushforwardRestrict (restrictFunctor_map_fractionHom restrictProdTermIso)
 open Stacks.Perfect.SupportedFraction
-open StacksDraft.DerivedCategoryHomology
+open _root_.Stacks.StacksDraft.DerivedCategoryHomology
 open scoped AlgebraicGeometry
-open ComplexShape (embeddingUpNat_f)
+open _root_.ComplexShape (embeddingUpNat_f)
 
 universe u
 
@@ -107,7 +107,7 @@ theorem map_shortComplexClass (S : ShortComplex C) (P : C ⥤ D) [P.Additive]
     (hk : k ≫ S.g = 0) (hk' : P.map k ≫ (S.map P).g = 0) :
     (S.map P).liftCycles (P.map k) hk' ≫ (S.map P).homologyπ ≫ (S.mapHomologyIso P).hom =
       P.map (S.liftCycles k hk ≫ S.homologyπ) := by
-  rw [ShortComplex.homologyπ_comp_mapHomologyIso_hom, ← Category.assoc, map_liftCycles,
+  rw [CategoryTheory.ShortComplex.homologyπ_comp_mapHomologyIso_hom, ← Category.assoc, map_liftCycles,
     P.map_comp]
 
 /-- **`map_shortComplexClass` on a complex**: the comparison of an exact functor with the

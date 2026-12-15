@@ -75,13 +75,15 @@ Nothing here raises a compiler limit or disables a linter.
 * [Stacks Project, Tag 03LU](https://stacks.math.columbia.edu/tag/03LU)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 /-- A composite of two equal factors is equal to the composite of the two targets. -/
 private theorem comp_congr {C : Type*} [Category C] {A A' A'' : C} {a a' : A ⟶ A'}
@@ -92,7 +94,7 @@ one is a first-order match. -/
 private theorem map_comp' {C D : Type*} [Category C] [Category D] (Φ : C ⥤ D) {A A' A'' : C}
     (a : A ⟶ A') (b : A' ⟶ A'') : Φ.map (a ≫ b) = Φ.map a ≫ Φ.map b := Φ.map_comp a b
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {X Y Z : AlgebraicSpaces B S hS}
 
 /-! ### The module chart correspondence on underlying sheaves of sets -/
@@ -105,7 +107,7 @@ Stacks 03G4 being mutually inverse. -/
 theorem moduleSheafFunctor_map_moduleFMapHom (f : X ⟶ Y)
     (F : Modules.{u, u} B S hS X.obj X.property) (G : Modules.{u, u} B S hS Y.obj Y.property)
     (ξ : ModuleFMap B S hS f F G) :
-    (Sheaf.moduleSheafFunctor (structureRingSheaf B S hS Y)).map
+    (CategoryTheory.Sheaf.moduleSheafFunctor (structureRingSheaf B S hS Y)).map
         (moduleFMapHom B S hS f F G ξ) =
       moduleFMapSetHom B S hS f F G ξ :=
   (moduleFMapSetHom_modulePushforwardHomFMap B S hS f F G
@@ -167,18 +169,18 @@ theorem moduleFMapCompHom_eq : moduleFMapCompHom B S hS f g F G H ξ η ι =
 `AlgebraicGeometry.Space.moduleFMapCompHom`. -/
 theorem moduleFMapSetHom_compOfIso_eq :
     moduleFMapSetHom B S hS (f ≫ g) F H (ModuleFMap.compOfIso B S hS f g F G H ξ η ι) =
-      (Sheaf.moduleSheafFunctor (structureRingSheaf B S hS Z)).map
+      (CategoryTheory.Sheaf.moduleSheafFunctor (structureRingSheaf B S hS Z)).map
         (moduleFMapHom B S hS g G H ξ ≫
           ((modulePushforward B S hS g).map (moduleFMapHom B S hS f F G η) ≫ ι.hom.app F)) :=
   (moduleFMapSetHom_modulePushforwardHomFMap B S hS (f ≫ g) F H
       (moduleFMapCompHom B S hS f g F G H ξ η ι)).trans
-    (congrArg (Sheaf.moduleSheafFunctor (structureRingSheaf B S hS Z)).map
+    (congrArg (CategoryTheory.Sheaf.moduleSheafFunctor (structureRingSheaf B S hS Z)).map
       (moduleFMapCompHom_eq B S hS f g F G H ξ η ι))
 
 /-- The middle factor on underlying sheaves of sets: the direct image of a morphism of modules is
 the direct image of its underlying map of sheaves of sets. -/
 theorem moduleSheafFunctor_map_middle :
-    (Sheaf.moduleSheafFunctor (structureRingSheaf B S hS Z)).map
+    (CategoryTheory.Sheaf.moduleSheafFunctor (structureRingSheaf B S hS Z)).map
         ((modulePushforward B S hS g).map (moduleFMapHom B S hS f F G η)) =
       (smallEtaleDirectImage B S hS g).map (moduleFMapSetHom B S hS f F G η) :=
   (moduleSheafFunctor_map_modulePushforward_map B S hS g
@@ -191,21 +193,21 @@ theorem moduleSheafFunctor_map_middle :
 direct image of the homomorphism of the inner one, and the geometric comparison of Stacks 03G2,
 part (3). -/
 theorem moduleFMapSetHom_compOfIso
-    (hι : (Sheaf.moduleSheafFunctor (structureRingSheaf B S hS Z)).map (ι.hom.app F) =
+    (hι : (CategoryTheory.Sheaf.moduleSheafFunctor (structureRingSheaf B S hS Z)).map (ι.hom.app F) =
       (smallToposMorphismTypeU_comp B S hS f g).hom.app
-        ((Sheaf.moduleSheafFunctor (structureRingSheaf B S hS X)).obj F)) :
+        ((CategoryTheory.Sheaf.moduleSheafFunctor (structureRingSheaf B S hS X)).obj F)) :
     moduleFMapSetHom B S hS (f ≫ g) F H (ModuleFMap.compOfIso B S hS f g F G H ξ η ι) =
       moduleFMapSetHom B S hS g G H ξ ≫
         (smallEtaleDirectImage B S hS g).map (moduleFMapSetHom B S hS f F G η) ≫
         (smallToposMorphismTypeU_comp B S hS f g).hom.app
-          ((Sheaf.moduleSheafFunctor (structureRingSheaf B S hS X)).obj F) :=
+          ((CategoryTheory.Sheaf.moduleSheafFunctor (structureRingSheaf B S hS X)).obj F) :=
   (moduleFMapSetHom_compOfIso_eq B S hS f g F G H ξ η ι).trans
-    ((map_comp' (Sheaf.moduleSheafFunctor (structureRingSheaf B S hS Z))
+    ((map_comp' (CategoryTheory.Sheaf.moduleSheafFunctor (structureRingSheaf B S hS Z))
         (moduleFMapHom B S hS g G H ξ)
         ((modulePushforward B S hS g).map (moduleFMapHom B S hS f F G η) ≫
           ι.hom.app F)).trans
       (comp_congr (moduleSheafFunctor_map_moduleFMapHom B S hS g G H ξ)
-        ((map_comp' (Sheaf.moduleSheafFunctor (structureRingSheaf B S hS Z))
+        ((map_comp' (CategoryTheory.Sheaf.moduleSheafFunctor (structureRingSheaf B S hS Z))
             ((modulePushforward B S hS g).map (moduleFMapHom B S hS f F G η))
             (ι.hom.app F)).trans
           (comp_congr (moduleSheafFunctor_map_middle B S hS f g F G η) hι))))
@@ -214,9 +216,9 @@ theorem moduleFMapSetHom_compOfIso
 `AlgebraicGeometry.Space.FMap.comp`.**  Both have the same homomorphism into the direct image,
 and the chart correspondence of Stacks 03G4 is a bijection. -/
 theorem toFMap_compOfIso
-    (hι : (Sheaf.moduleSheafFunctor (structureRingSheaf B S hS Z)).map (ι.hom.app F) =
+    (hι : (CategoryTheory.Sheaf.moduleSheafFunctor (structureRingSheaf B S hS Z)).map (ι.hom.app F) =
       (smallToposMorphismTypeU_comp B S hS f g).hom.app
-        ((Sheaf.moduleSheafFunctor (structureRingSheaf B S hS X)).obj F)) :
+        ((CategoryTheory.Sheaf.moduleSheafFunctor (structureRingSheaf B S hS X)).obj F)) :
     ModuleFMap.toFMap B S hS (ModuleFMap.compOfIso B S hS f g F G H ξ η ι) =
       FMap.comp B S hS f g (moduleSetSheaf B S hS X F) (moduleSetSheaf B S hS Y G)
         (moduleSetSheaf B S hS Z H) (ModuleFMap.toFMap B S hS ξ)
@@ -254,9 +256,9 @@ This is `AlgebraicGeometry.Space.FMap.comp_app` read through
 `AlgebraicGeometry.Space.toFMap_compOfIso`; the components of a linear map of sections and of
 the `f`-map underlying it are the same. -/
 theorem ModuleFMap.compOfIso_app
-    (hι : (Sheaf.moduleSheafFunctor (structureRingSheaf B S hS Z)).map (ι.hom.app F) =
+    (hι : (CategoryTheory.Sheaf.moduleSheafFunctor (structureRingSheaf B S hS Z)).map (ι.hom.app F) =
       (smallToposMorphismTypeU_comp B S hS f g).hom.app
-        ((Sheaf.moduleSheafFunctor (structureRingSheaf B S hS X)).obj F))
+        ((CategoryTheory.Sheaf.moduleSheafFunctor (structureRingSheaf B S hS X)).obj F))
     (s : H.val.obj (op W)) :
     (ModuleFMap.compOfIso B S hS f g F G H ξ η ι).app
         (ChartDiagram.comp B S hS f g a b ha hb) s =
@@ -273,3 +275,4 @@ end Factor
 end AlgebraicGeometry.Space
 
 end
+end Stacks

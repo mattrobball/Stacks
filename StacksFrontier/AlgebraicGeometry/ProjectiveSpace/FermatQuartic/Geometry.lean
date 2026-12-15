@@ -29,14 +29,16 @@ its structure morphism has relative dimension two in the sense of [Stacks, Tag 0
 * [Stacks Project, Tag 02NJ](https://stacks.math.columbia.edu/tag/02NJ)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 open Stacks.AlgebraicGeometry.ProjPolyChart (polyGrading projToSpecCoeff)
 
 universe u
 
 namespace AlgebraicGeometry.FermatQuartic
+open scoped _root_.AlgebraicGeometry
 
 variable (k : Type u) [Field k]
 
@@ -46,15 +48,15 @@ theorem isProjective_toSpec : IsProjective (toSpec k) :=
 
 /-- **The Fermat quartic is proper over `k`**, being projective. (The instance is
 `AlgebraicGeometry.FermatQuartic.isProper_toSpec`, in the file on its cohomology.) -/
-theorem isProper_toSpec_of_isProjective : IsProper (toSpec k) :=
+theorem isProper_toSpec_of_isProjective : AlgebraicGeometry.IsProper (toSpec k) :=
   (isProjective_toSpec k).isProper
 
 /-- The Fermat quartic is locally of finite type over `k`. -/
-instance locallyOfFiniteType_toSpec : LocallyOfFiniteType (toSpec k) :=
-  inferInstanceAs (LocallyOfFiniteType (toProjectiveSpace k ≫ projToSpecCoeff k 3))
+instance locallyOfFiniteType_toSpec : AlgebraicGeometry.LocallyOfFiniteType (toSpec k) :=
+  inferInstanceAs (AlgebraicGeometry.LocallyOfFiniteType (toProjectiveSpace k ≫ projToSpecCoeff k 3))
 
 /-- The Fermat quartic is flat over `k`, as is every scheme over a field. -/
-instance flat_toSpec : Flat (toSpec k) :=
+instance flat_toSpec : AlgebraicGeometry.Flat (toSpec k) :=
   Stacks.ProjectiveSpace.flat_of_to_spec_field k _
 
 /-- **The Fermat quartic is nonempty.** Its global functions form a one-dimensional `k`-vector
@@ -82,3 +84,4 @@ theorem topologicalKrullDim_fermatQuartic : topologicalKrullDim (fermatQuartic k
 end AlgebraicGeometry.FermatQuartic
 
 end
+end Stacks

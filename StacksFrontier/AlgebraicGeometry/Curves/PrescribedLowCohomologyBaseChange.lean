@@ -55,33 +55,35 @@ its step.
 * [Stacks Project, Tag 056U](https://stacks.math.columbia.edu/tag/056U)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-! ### The twist of a module on the base change by one coming from the base -/
 
 /-- The twist `M ⊗_{𝒪_{X'}} p^*L₀` of a module on `X'` by the inverse image along `p : X' ⟶ X`
 of a module on `X`. For `p` the projection of a base change `X' = X_K` this is the sheaf
 `𝓛 ⊗_{𝒪_{X_K}} 𝓛₀|_{X_K}`. -/
-public def baseChangeTwist {X X' : Scheme.{u}} (p : X' ⟶ X) (M : X'.Modules)
+public def baseChangeTwist {X X' : AlgebraicGeometry.Scheme.{u}} (p : X' ⟶ X) (M : X'.Modules)
     (L₀ : X.Modules) : X'.Modules :=
   ((Stacks.SheafOfModules.Tensor.sheafTensor ⟨X'.presheaf,
       Presheaf.isSheaf_of_isSheaf_comp _ X'.presheaf (forget₂ CommRingCat RingCat)
         (Stacks.SheafInternalHom.isSheaf_structureRingPresheaf X')⟩).obj M).obj
-    ((Scheme.Modules.pullback p).obj L₀)
+    ((AlgebraicGeometry.Scheme.Modules.pullback p).obj L₀)
 
 /-! ### The invariant carried by the descending induction -/
 
 /-- `M` has *prescribed low cohomology of dimension `t`* over `K` when `H¹(M)` vanishes and
 `H⁰(M)` is finite dimensional of dimension `t`, vanishing being
 `CategoryTheory.Limits.IsZero`. -/
-public structure HasPrescribedLowCohomology (K : Type u) [Field K] {X' : Scheme.{u}}
-    (f' : X' ⟶ Spec (.of K)) (M : X'.Modules) (t : ℕ) : Prop where
+public structure HasPrescribedLowCohomology (K : Type u) [Field K] {X' : AlgebraicGeometry.Scheme.{u}}
+    (f' : X' ⟶ AlgebraicGeometry.Spec (.of K)) (M : X'.Modules) (t : ℕ) : Prop where
   /-- The first cohomology vanishes. -/
   isZero_one : IsZero (cohomologyOverField K f' M 1)
   /-- The space of global sections is finite dimensional. -/
@@ -90,8 +92,8 @@ public structure HasPrescribedLowCohomology (K : Type u) [Field K] {X' : Scheme.
   finrank_zero : Module.finrank K (cohomologyOverField K f' M 0) = t
 
 /-- Under `AlgebraicGeometry.HasPrescribedLowCohomology`, `dim_K H¹ = 0`. -/
-public theorem HasPrescribedLowCohomology.finrank_one {K : Type u} [Field K] {X' : Scheme.{u}}
-    {f' : X' ⟶ Spec (.of K)} {M : X'.Modules} {t : ℕ}
+public theorem HasPrescribedLowCohomology.finrank_one {K : Type u} [Field K] {X' : AlgebraicGeometry.Scheme.{u}}
+    {f' : X' ⟶ AlgebraicGeometry.Spec (.of K)} {M : X'.Modules} {t : ℕ}
     (h : HasPrescribedLowCohomology K f' M t) :
     Module.finrank K (cohomologyOverField K f' M 1) = 0 :=
   have := ModuleCat.subsingleton_of_isZero h.isZero_one
@@ -102,8 +104,8 @@ public theorem HasPrescribedLowCohomology.finrank_one {K : Type u} [Field K] {X'
 /-- Let `0 ⟶ ℱ₁ ⟶ ℱ₂ ⟶ ℱ₃ ⟶ 0` be short exact with `H¹(ℱ₂) = 0` and `H⁰(ℱ₂)` finite dimensional of
 dimension `t + 1`, let `dim_K H⁰(ℱ₃) = 1`, and let some class of `H⁰(ℱ₂)` have nonzero image in
 `H⁰(ℱ₃)`. Then `H¹(ℱ₁) = 0` and `H⁰(ℱ₁)` is finite dimensional of dimension `t`. -/
-public theorem hasPrescribedLowCohomology_of_shortExact (K : Type u) [Field K] {X' : Scheme.{u}}
-    (f' : X' ⟶ Spec (.of K)) {S : ShortComplex X'.Modules} (hS : S.ShortExact) (t : ℕ)
+public theorem hasPrescribedLowCohomology_of_shortExact (K : Type u) [Field K] {X' : AlgebraicGeometry.Scheme.{u}}
+    (f' : X' ⟶ AlgebraicGeometry.Spec (.of K)) {S : ShortComplex X'.Modules} (hS : S.ShortExact) (t : ℕ)
     (hmid : HasPrescribedLowCohomology K f' S.X₂ (t + 1))
     (hright : Module.finrank K (cohomologyOverField K f' S.X₃ 0) = 1)
     {a : cohomologyOverField K f' S.X₂ 0}
@@ -119,7 +121,7 @@ public theorem hasPrescribedLowCohomology_of_shortExact (K : Type u) [Field K] {
 
 section Hypotheses
 
-variable (K : Type u) [Field K] {X X' : Scheme.{u}} (f' : X' ⟶ Spec (.of K)) (p : X' ⟶ X)
+variable (K : Type u) [Field K] {X X' : AlgebraicGeometry.Scheme.{u}} (f' : X' ⟶ AlgebraicGeometry.Spec (.of K)) (p : X' ⟶ X)
   (L : X'.Modules)
 
 /-- Whenever a twist of `L` by an invertible sheaf `L₀` on `X` has vanishing `H¹` and `H⁰` of
@@ -133,15 +135,15 @@ image in `H⁰(X', i_*i^*(L ⊗ p^*L₀))`. -/
 public def PointIdealTwistStep : Prop :=
   ∀ (L₀ : X.Modules) (t : ℕ), Stacks.Ample.IsInvertibleModule X L₀ →
     HasPrescribedLowCohomology K f' (baseChangeTwist p L L₀) (t + 2) →
-    ∃ (Z : Scheme.{u}) (i : Z ⟶ X') (_ : IsClosedImmersion i) (L₁ : X.Modules)
+    ∃ (Z : AlgebraicGeometry.Scheme.{u}) (i : Z ⟶ X') (_ : AlgebraicGeometry.IsClosedImmersion i) (L₁ : X.Modules)
       (α : baseChangeTwist p L L₁ ⟶ baseChangeTwist p L L₀)
-      (β : baseChangeTwist p L L₀ ⟶ (Scheme.Modules.pushforward i).obj
-        ((Scheme.Modules.pullback i).obj (baseChangeTwist p L L₀)))
+      (β : baseChangeTwist p L L₀ ⟶ (AlgebraicGeometry.Scheme.Modules.pushforward i).obj
+        ((AlgebraicGeometry.Scheme.Modules.pullback i).obj (baseChangeTwist p L L₀)))
       (w : α ≫ β = 0),
       (ShortComplex.mk α β w).ShortExact ∧
         Stacks.Ample.IsInvertibleModule X L₁ ∧
         Module.finrank K (cohomologyOverField K (i ≫ f')
-            ((Scheme.Modules.pullback i).obj (baseChangeTwist p L L₀)) 0) = 1 ∧
+            ((AlgebraicGeometry.Scheme.Modules.pullback i).obj (baseChangeTwist p L L₀)) 0) = 1 ∧
         ∃ a, cohomologyOverFieldMap K f' β 0 a ≠ 0
 
 /-- There is an invertible sheaf `L₀` on `X` whose inverse image twists `L` to a sheaf with
@@ -158,7 +160,7 @@ end Hypotheses
 `L₀` on `X` has vanishing `H¹` and `H⁰` of dimension `t + 2`, then the twist by some invertible
 sheaf `L₁` on `X` has vanishing `H¹` and `H⁰` of dimension `t + 1`. -/
 public theorem hasPrescribedLowCohomology_of_pointIdealStep (K : Type u) [Field K]
-    {X X' : Scheme.{u}} (f' : X' ⟶ Spec (.of K)) (p : X' ⟶ X) (L : X'.Modules)
+    {X X' : AlgebraicGeometry.Scheme.{u}} (f' : X' ⟶ AlgebraicGeometry.Spec (.of K)) (p : X' ⟶ X) (L : X'.Modules)
     (hstep : PointIdealTwistStep K f' p L) (L₀ : X.Modules) (t : ℕ)
     (hL₀ : Stacks.Ample.IsInvertibleModule X L₀)
     (h : HasPrescribedLowCohomology K f' (baseChangeTwist p L L₀) (t + 2)) :
@@ -166,7 +168,7 @@ public theorem hasPrescribedLowCohomology_of_pointIdealStep (K : Type u) [Field 
       HasPrescribedLowCohomology K f' (baseChangeTwist p L L₁) (t + 1) := by
   obtain ⟨Z, i, hi, L₁, α, β, w, hSE, hL₁, hone, a, ha⟩ := hstep L₀ t hL₀ h
   have e := cohomologyOverFieldPushforwardIsoOfIsClosedImmersion K i f'
-    ((Scheme.Modules.pullback i).obj (baseChangeTwist p L L₀)) 0
+    ((AlgebraicGeometry.Scheme.Modules.pullback i).obj (baseChangeTwist p L L₀)) 0
   exact ⟨L₁, hL₁, hasPrescribedLowCohomology_of_shortExact K f' hSE (t + 1) h
     (e.toLinearEquiv.finrank_eq.symm.trans hone) ha⟩
 
@@ -174,7 +176,7 @@ public theorem hasPrescribedLowCohomology_of_pointIdealStep (K : Type u) [Field 
 of `L` has vanishing `H¹` and `H⁰` of dimension `t + 1`, there is an invertible sheaf on `X` whose
 twist of `L` has vanishing `H¹` and exactly one independent global section. -/
 public theorem exists_hasPrescribedLowCohomology_one (K : Type u) [Field K]
-    {X X' : Scheme.{u}} (f' : X' ⟶ Spec (.of K)) (p : X' ⟶ X) (L : X'.Modules)
+    {X X' : AlgebraicGeometry.Scheme.{u}} (f' : X' ⟶ AlgebraicGeometry.Spec (.of K)) (p : X' ⟶ X) (L : X'.Modules)
     (hstep : PointIdealTwistStep K f' p L) (t : ℕ) (L₀ : X.Modules)
     (hL₀ : Stacks.Ample.IsInvertibleModule X L₀)
     (h : HasPrescribedLowCohomology K f' (baseChangeTwist p L L₀) (t + 1)) :
@@ -190,3 +192,4 @@ public theorem exists_hasPrescribedLowCohomology_one (K : Type u) [Field K]
 end AlgebraicGeometry
 
 end
+end Stacks

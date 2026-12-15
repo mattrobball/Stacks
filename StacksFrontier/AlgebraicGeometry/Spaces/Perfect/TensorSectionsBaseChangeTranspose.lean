@@ -53,13 +53,13 @@ isomorphism.
   `AlgebraicGeometry.Space.SingleCounitCompatible`.
 -/
 
-attribute [local instance] AlgebraicGeometry.Space.modulePullback_additive
-attribute [local instance] AlgebraicGeometry.Space.pullbackModules_smallEtaleRingedToposHom_additive
-attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
-attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify_over
-attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasWeakSheafify_over
-attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsLocallyBijective
-attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsLocallyBijective_over
+attribute [local instance] Stacks.AlgebraicGeometry.Space.modulePullback_additive
+attribute [local instance] Stacks.AlgebraicGeometry.Space.pullbackModules_smallEtaleRingedToposHom_additive
+attribute [local instance] Stacks.AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
+attribute [local instance] Stacks.AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify_over
+attribute [local instance] Stacks.AlgebraicGeometry.Space.smallEtaleRingedSite_hasWeakSheafify_over
+attribute [local instance] Stacks.AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsLocallyBijective
+attribute [local instance] Stacks.AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsLocallyBijective_over
 
 @[expose] public noncomputable section
 
@@ -122,69 +122,69 @@ attribute [local instance] HasDerivedCategory.standard
 
 section ProjectionFormula
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S} {X X' : AlgebraicSpaces B S hS}
+variable {B : Stacks.AlgebraicGeometry.BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S} {X X' : Stacks.AlgebraicGeometry.AlgebraicSpaces B S hS}
 
 /-- **`E ⊗^𝐋 u` followed by the projection formula map**, for `u : K ⟶ Rg'_* K'`:
 `E ⊗^𝐋 K ⟶ E ⊗^𝐋 Rg'_* K' ⟶ Rg'_*(L(g')^*E ⊗^𝐋 K')`. -/
-def smallEtaleProjectionFormulaComp (g' : X' ⟶ X)
-    (E : DerivedCategory (SheafOfModules.{u} (ringedToposStructureRingSheaf B S hS X)))
-    {K : DerivedCategory (SheafOfModules.{u} (ringedToposStructureRingSheaf B S hS X))}
-    {K' : DerivedCategory (SheafOfModules.{u} (ringedToposStructureRingSheaf B S hS X'))}
-    (u : K ⟶ (derivedModulePushforward B S hS g').obj K') :
-    ((smallEtaleDerivedTensor B S hS X).obj E).obj K ⟶
-      (derivedModulePushforward B S hS g').obj
-        (((smallEtaleDerivedTensor B S hS X').obj
-          ((smallEtaleDerivedModulePullback B S hS g').obj E)).obj K') :=
-  ((smallEtaleDerivedTensor B S hS X).obj E).map u ≫
-    (smallEtaleProjectionFormulaSndNatTrans g' K').app E
+def _root_.Stacks.AlgebraicGeometry.Space.smallEtaleProjectionFormulaComp (g' : X' ⟶ X)
+    (E : DerivedCategory (SheafOfModules.{u} (Stacks.AlgebraicGeometry.Space.ringedToposStructureRingSheaf B S hS X)))
+    {K : DerivedCategory (SheafOfModules.{u} (Stacks.AlgebraicGeometry.Space.ringedToposStructureRingSheaf B S hS X))}
+    {K' : DerivedCategory (SheafOfModules.{u} (Stacks.AlgebraicGeometry.Space.ringedToposStructureRingSheaf B S hS X'))}
+    (u : K ⟶ (Stacks.AlgebraicGeometry.Space.derivedModulePushforward B S hS g').obj K') :
+    ((Stacks.AlgebraicGeometry.Space.smallEtaleDerivedTensor B S hS X).obj E).obj K ⟶
+      (Stacks.AlgebraicGeometry.Space.derivedModulePushforward B S hS g').obj
+        (((Stacks.AlgebraicGeometry.Space.smallEtaleDerivedTensor B S hS X').obj
+          ((Stacks.AlgebraicGeometry.Space.smallEtaleDerivedModulePullback B S hS g').obj E)).obj K') :=
+  ((Stacks.AlgebraicGeometry.Space.smallEtaleDerivedTensor B S hS X).obj E).map u ≫
+    (Stacks.AlgebraicGeometry.Space.smallEtaleProjectionFormulaSndNatTrans g' K').app E
 
 /-- **The transpose of `E ⊗^𝐋 u` followed by the projection formula map** under
 `L(g')^* ⊣ Rg'_*` is the comparison `L(g')^*(E ⊗^𝐋 K) ≅ L(g')^*E ⊗^𝐋 L(g')^*K` followed by
 `L(g')^*E ⊗^𝐋 -` of the transpose of `u`. -/
-theorem homEquiv_symm_smallEtaleProjectionFormulaComp (g' : X' ⟶ X)
-    (E : DerivedCategory (SheafOfModules.{u} (ringedToposStructureRingSheaf B S hS X)))
-    {K : DerivedCategory (SheafOfModules.{u} (ringedToposStructureRingSheaf B S hS X))}
-    {K' : DerivedCategory (SheafOfModules.{u} (ringedToposStructureRingSheaf B S hS X'))}
-    (u : K ⟶ (derivedModulePushforward B S hS g').obj K') :
-    ((smallEtaleDerivedModuleAdjunction B S hS g').homEquiv _ _).symm
-        (smallEtaleProjectionFormulaComp g' E u) =
-      (smallEtaleDerivedPullbackTensorIso g').hom.app (E, K) ≫
-        ((smallEtaleDerivedTensor B S hS X').obj
-          ((smallEtaleDerivedModulePullback B S hS g').obj E)).map
-          (((smallEtaleDerivedModuleAdjunction B S hS g').homEquiv _ _).symm u) :=
+theorem _root_.Stacks.AlgebraicGeometry.Space.homEquiv_symm_smallEtaleProjectionFormulaComp (g' : X' ⟶ X)
+    (E : DerivedCategory (SheafOfModules.{u} (Stacks.AlgebraicGeometry.Space.ringedToposStructureRingSheaf B S hS X)))
+    {K : DerivedCategory (SheafOfModules.{u} (Stacks.AlgebraicGeometry.Space.ringedToposStructureRingSheaf B S hS X))}
+    {K' : DerivedCategory (SheafOfModules.{u} (Stacks.AlgebraicGeometry.Space.ringedToposStructureRingSheaf B S hS X'))}
+    (u : K ⟶ (Stacks.AlgebraicGeometry.Space.derivedModulePushforward B S hS g').obj K') :
+    ((Stacks.AlgebraicGeometry.Space.smallEtaleDerivedModuleAdjunction B S hS g').homEquiv _ _).symm
+        (Stacks.AlgebraicGeometry.Space.smallEtaleProjectionFormulaComp g' E u) =
+      (Stacks.AlgebraicGeometry.Space.smallEtaleDerivedPullbackTensorIso g').hom.app (E, K) ≫
+        ((Stacks.AlgebraicGeometry.Space.smallEtaleDerivedTensor B S hS X').obj
+          ((Stacks.AlgebraicGeometry.Space.smallEtaleDerivedModulePullback B S hS g').obj E)).map
+          (((Stacks.AlgebraicGeometry.Space.smallEtaleDerivedModuleAdjunction B S hS g').homEquiv _ _).symm u) :=
   Stacks.ProjectionFormula.homEquiv_symm_map_comp_adjunctionTensorMapSnd
-    (smallEtaleDerivedModuleAdjunction B S hS g') (smallEtaleDerivedTensor B S hS X)
-    (smallEtaleDerivedTensor B S hS X') (smallEtaleDerivedPullbackTensorIso g').hom E K K' u
+    (Stacks.AlgebraicGeometry.Space.smallEtaleDerivedModuleAdjunction B S hS g') (Stacks.AlgebraicGeometry.Space.smallEtaleDerivedTensor B S hS X)
+    (Stacks.AlgebraicGeometry.Space.smallEtaleDerivedTensor B S hS X') (Stacks.AlgebraicGeometry.Space.smallEtaleDerivedPullbackTensorIso g').hom E K K' u
 
 end ProjectionFormula
 
 section BaseChange
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : Stacks.AlgebraicGeometry.BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
 
 /-- **The comparison `L(g')^*(E ⊗ K) ≅ L(g')^*E ⊗ L(g')^*K` is natural in `K`**: for
 `k : K₀ ⟶ K` the pullback of `E ⊗ k` followed by the comparison at `(E, K)` is the comparison at
 `(E, K₀)` followed by `L(g')^*E ⊗ L(g')^*k`. -/
-theorem smallEtaleDerivedPullbackTensorIso_hom_app_naturality_snd {X X' : AlgebraicSpaces B S hS}
+theorem _root_.Stacks.AlgebraicGeometry.Space.smallEtaleDerivedPullbackTensorIso_hom_app_naturality_snd {X X' : Stacks.AlgebraicGeometry.AlgebraicSpaces B S hS}
     (g' : X' ⟶ X)
-    (E : DerivedCategory (SheafOfModules.{u} (ringedToposStructureRingSheaf B S hS X)))
-    {K₀ K : DerivedCategory (SheafOfModules.{u} (ringedToposStructureRingSheaf B S hS X))}
+    (E : DerivedCategory (SheafOfModules.{u} (Stacks.AlgebraicGeometry.Space.ringedToposStructureRingSheaf B S hS X)))
+    {K₀ K : DerivedCategory (SheafOfModules.{u} (Stacks.AlgebraicGeometry.Space.ringedToposStructureRingSheaf B S hS X))}
     (k : K₀ ⟶ K) :
-    (smallEtaleDerivedModulePullback B S hS g').map
-      (((smallEtaleDerivedTensor B S hS X).obj E).map k) ≫
-        (smallEtaleDerivedPullbackTensorIso g').hom.app (E, K) =
-      (smallEtaleDerivedPullbackTensorIso g').hom.app (E, K₀) ≫
-        ((smallEtaleDerivedTensor B S hS X').obj
-          ((smallEtaleDerivedModulePullback B S hS g').obj E)).map
-          ((smallEtaleDerivedModulePullback B S hS g').map k) :=
-  Stacks.ProjectionFormula.map_obj_map_comp_app (smallEtaleDerivedTensor B S hS X)
-    (smallEtaleDerivedTensor B S hS X') (smallEtaleDerivedPullbackTensorIso g').hom E k
+    (Stacks.AlgebraicGeometry.Space.smallEtaleDerivedModulePullback B S hS g').map
+      (((Stacks.AlgebraicGeometry.Space.smallEtaleDerivedTensor B S hS X).obj E).map k) ≫
+        (Stacks.AlgebraicGeometry.Space.smallEtaleDerivedPullbackTensorIso g').hom.app (E, K) =
+      (Stacks.AlgebraicGeometry.Space.smallEtaleDerivedPullbackTensorIso g').hom.app (E, K₀) ≫
+        ((Stacks.AlgebraicGeometry.Space.smallEtaleDerivedTensor B S hS X').obj
+          ((Stacks.AlgebraicGeometry.Space.smallEtaleDerivedModulePullback B S hS g').obj E)).map
+          ((Stacks.AlgebraicGeometry.Space.smallEtaleDerivedModulePullback B S hS g').map k) :=
+  Stacks.ProjectionFormula.map_obj_map_comp_app (Stacks.AlgebraicGeometry.Space.smallEtaleDerivedTensor B S hS X)
+    (Stacks.AlgebraicGeometry.Space.smallEtaleDerivedTensor B S hS X') (Stacks.AlgebraicGeometry.Space.smallEtaleDerivedPullbackTensorIso g').hom E k
 
-variable {U' U : BigFppfOver B S hS}
-  [IsAffine ((BigFppfOver.toScheme B S hS).obj U)] [IsAffine ((BigFppfOver.toScheme B S hS).obj U')]
-  {X X' : AlgebraicSpaces B S hS} (g : U' ⟶ U)
-  (f : X ⟶ ⟨yoneda.obj U, isAlgebraicSpace_yoneda B S hS U⟩)
-  (f' : X' ⟶ ⟨yoneda.obj U', isAlgebraicSpace_yoneda B S hS U'⟩) (g' : X' ⟶ X)
+variable {U' U : Stacks.AlgebraicGeometry.BigFppfOver B S hS}
+  [IsAffine ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj U)] [IsAffine ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj U')]
+  {X X' : Stacks.AlgebraicGeometry.AlgebraicSpaces B S hS} (g : U' ⟶ U)
+  (f : X ⟶ ⟨yoneda.obj U, Stacks.AlgebraicGeometry.isAlgebraicSpace_yoneda B S hS U⟩)
+  (f' : X' ⟶ ⟨yoneda.obj U', Stacks.AlgebraicGeometry.isAlgebraicSpace_yoneda B S hS U'⟩) (g' : X' ⟶ X)
 
 /-- **The base change map of `RΓ(X, E ⊗^𝐋 K)` is invertible** when `K = 𝒢^•` is a bounded
 complex of `𝒪_X`-modules of finite presentation, flat over `U`, with support proper over `U`, `f`
@@ -193,75 +193,75 @@ is of finite presentation and `E` is perfect: for a cartesian square, `K ≅ �
 isomorphisms, the map `RΓ(X, E ⊗^𝐋 K) ⊗^𝐋_R R' ⟶ RΓ(X', L(g')^*E ⊗^𝐋 K')` (the base change map
 followed by the comparison `L(g')^*(E ⊗^𝐋 K) ≅ L(g')^*E ⊗^𝐋 L(g')^*K` and `L(g')^*E ⊗^𝐋 τ`) is an
 isomorphism. -/
-theorem isIso_affineBaseDerivedSectionsBaseChangeMap_comp_tensor
-    (sq : IsPullback g' f' f (representedSpaceMap B S hS g))
-    (hf : IsFinitePresentation B S hS f.hom)
-    (E : DerivedCategory (SheafOfModules.{u} (ringedToposStructureRingSheaf B S hS X)))
-    (hE : RingedSite.IsPerfect (smallEtaleRingedSite B S hS X.obj X.property) E)
-    (G : CochainComplex (SheafOfModules.{u} (ringedToposStructureRingSheaf B S hS X)) ℤ)
+theorem _root_.Stacks.AlgebraicGeometry.Space.isIso_affineBaseDerivedSectionsBaseChangeMap_comp_tensor
+    (sq : IsPullback g' f' f (Stacks.AlgebraicGeometry.Space.representedSpaceMap B S hS g))
+    (hf : Stacks.AlgebraicGeometry.Space.IsFinitePresentation B S hS f.hom)
+    (E : DerivedCategory (SheafOfModules.{u} (Stacks.AlgebraicGeometry.Space.ringedToposStructureRingSheaf B S hS X)))
+    (hE : Stacks.AlgebraicGeometry.RingedSite.IsPerfect (Stacks.AlgebraicGeometry.Space.smallEtaleRingedSite B S hS X.obj X.property) E)
+    (G : CochainComplex (SheafOfModules.{u} (Stacks.AlgebraicGeometry.Space.ringedToposStructureRingSheaf B S hS X)) ℤ)
     (hGb : {i : ℤ | ¬ IsZero (G.X i)}.Finite) (hGfp : ∀ n, (G.X n).IsFinitePresentation)
-    (hGflat : ∀ n, IsFlatOver B S hS X.property f.hom (G.X n))
-    (hGsupp : ∀ n, HasProperSupport B S hS X.property (isAlgebraicSpace_yoneda B S hS U) f.hom
-      (isLocallyOfFiniteType_of_isLocallyOfFinitePresentation B S hS hf.1)
+    (hGflat : ∀ n, Stacks.AlgebraicGeometry.Space.IsFlatOver B S hS X.property f.hom (G.X n))
+    (hGsupp : ∀ n, Stacks.AlgebraicGeometry.Space.HasProperSupport B S hS X.property (Stacks.AlgebraicGeometry.isAlgebraicSpace_yoneda B S hS U) f.hom
+      (Stacks.AlgebraicGeometry.Space.isLocallyOfFiniteType_of_isLocallyOfFinitePresentation B S hS hf.1)
       ((SheafOfModules.toSheaf _).obj (G.X n)))
-    {K : DerivedCategory (SheafOfModules.{u} (ringedToposStructureRingSheaf B S hS X))}
+    {K : DerivedCategory (SheafOfModules.{u} (Stacks.AlgebraicGeometry.Space.ringedToposStructureRingSheaf B S hS X))}
     (eK : DerivedCategory.Q.obj G ≅ K)
-    {K' : DerivedCategory (SheafOfModules.{u} (ringedToposStructureRingSheaf B S hS X'))}
-    (v : (Arrow.mk (smallEtaleDerivedPullbackQComparison g' G)).right ≅ K')
-    (hK : QcohDerived B S hS X K) (τ : (smallEtaleDerivedModulePullback B S hS g').obj K ⟶ K')
-    (hτ : τ = (smallEtaleDerivedModulePullback B S hS g').map eK.inv ≫
-      smallEtaleDerivedPullbackQComparison g' G ≫ v.hom) :
-    IsIso (affineBaseDerivedSectionsBaseChangeMap B S hS g f f' g' sq.w
-        (((smallEtaleDerivedTensor B S hS X).obj E).obj K) ≫
-      (derivedModulePushforward B S hS f' ⋙ representedAffineDerivedSections B S hS U').map
-        ((smallEtaleDerivedPullbackTensorIso g').hom.app (E, K) ≫
-          ((smallEtaleDerivedTensor B S hS X').obj
-            ((smallEtaleDerivedModulePullback B S hS g').obj E)).map τ)) := by
-  have hEK : QcohDerived B S hS X (((smallEtaleDerivedTensor B S hS X).obj E).obj K) :=
-    qcohDerived_smallEtaleDerivedTensor X E K (qcohDerived_of_isPerfect B S hS X E hE) hK
-  have h₁ := isIso_representedAffineDerivedSectionsBaseChangeMap B S hS g
-    ((derivedModulePushforward B S hS f).obj (((smallEtaleDerivedTensor B S hS X).obj E).obj K))
-    (qcohDerived_derivedModulePushforward_obj B S hS f hf.2.1 hf.2.2 _ hEK)
-  obtain ⟨m, hm, hQ⟩ : ∃ m, IsIso m ∧ smallEtaleDerivedModulePullbackQComparison g' G =
-      smallEtaleDerivedPullbackQComparison g' G ≫ m := by
+    {K' : DerivedCategory (SheafOfModules.{u} (Stacks.AlgebraicGeometry.Space.ringedToposStructureRingSheaf B S hS X'))}
+    (v : (Arrow.mk (Stacks.AlgebraicGeometry.Space.smallEtaleDerivedPullbackQComparison g' G)).right ≅ K')
+    (hK : Stacks.AlgebraicGeometry.Space.QcohDerived B S hS X K) (τ : (Stacks.AlgebraicGeometry.Space.smallEtaleDerivedModulePullback B S hS g').obj K ⟶ K')
+    (hτ : τ = (Stacks.AlgebraicGeometry.Space.smallEtaleDerivedModulePullback B S hS g').map eK.inv ≫
+      Stacks.AlgebraicGeometry.Space.smallEtaleDerivedPullbackQComparison g' G ≫ v.hom) :
+    IsIso (Stacks.AlgebraicGeometry.Space.affineBaseDerivedSectionsBaseChangeMap B S hS g f f' g' sq.w
+        (((Stacks.AlgebraicGeometry.Space.smallEtaleDerivedTensor B S hS X).obj E).obj K) ≫
+      (Stacks.AlgebraicGeometry.Space.derivedModulePushforward B S hS f' ⋙ Stacks.AlgebraicGeometry.Space.representedAffineDerivedSections B S hS U').map
+        ((Stacks.AlgebraicGeometry.Space.smallEtaleDerivedPullbackTensorIso g').hom.app (E, K) ≫
+          ((Stacks.AlgebraicGeometry.Space.smallEtaleDerivedTensor B S hS X').obj
+            ((Stacks.AlgebraicGeometry.Space.smallEtaleDerivedModulePullback B S hS g').obj E)).map τ)) := by
+  have hEK : Stacks.AlgebraicGeometry.Space.QcohDerived B S hS X (((Stacks.AlgebraicGeometry.Space.smallEtaleDerivedTensor B S hS X).obj E).obj K) :=
+    Stacks.AlgebraicGeometry.Space.qcohDerived_smallEtaleDerivedTensor X E K (Stacks.AlgebraicGeometry.Space.qcohDerived_of_isPerfect B S hS X E hE) hK
+  have h₁ := Stacks.AlgebraicGeometry.Space.isIso_representedAffineDerivedSectionsBaseChangeMap B S hS g
+    ((Stacks.AlgebraicGeometry.Space.derivedModulePushforward B S hS f).obj (((Stacks.AlgebraicGeometry.Space.smallEtaleDerivedTensor B S hS X).obj E).obj K))
+    (Stacks.AlgebraicGeometry.Space.qcohDerived_derivedModulePushforward_obj B S hS f hf.2.1 hf.2.2 _ hEK)
+  obtain ⟨m, hm, hQ⟩ : ∃ m, IsIso m ∧ Stacks.AlgebraicGeometry.Space.smallEtaleDerivedModulePullbackQComparison g' G =
+      Stacks.AlgebraicGeometry.Space.smallEtaleDerivedPullbackQComparison g' G ≫ m := by
     refine ⟨_, ?_, rfl⟩
     refine @Functor.map_isIso _ ?_ _ _ _ ?_ _ _ ?_
     exact NatIso.isIso_app_of_isIso _ G
   let w := (asIso m).symm ≪≫ v
-  have h₂ := (isIso_smallEtaleDerivedBaseChangeComp_iff_of_iso B S hS f
-    (representedSpaceMap B S hS g) f' g' sq.w _ _ _ _ _
-    ((smallEtaleDerivedPullbackTensorIso g').hom.app (E, K) ≫
-      ((smallEtaleDerivedTensor B S hS X').obj
-        ((smallEtaleDerivedModulePullback B S hS g').obj E)).map τ)
-    (((smallEtaleDerivedTensor B S hS X).obj E).mapIso eK)
-    (((smallEtaleDerivedTensor B S hS X').obj
-      ((smallEtaleDerivedModulePullback B S hS g').obj E)).mapIso w) ?_).1
-    ((isPerfect_derivedModulePushforward_derivedTensor_and_isIso_baseChange f hf E hE G hGb
-      hGfp hGflat hGsupp).2 (representedSpaceMap B S hS g) f' g' sq)
-  · let bc := smallEtaleDerivedModuleBaseChangeMap B S hS f (representedSpaceMap B S hS g)
-        f' g' sq.w (((smallEtaleDerivedTensor B S hS X).obj E).obj K)
-    let φ₁ := (derivedModulePushforward B S hS f').map
-      ((smallEtaleDerivedPullbackTensorIso g').hom.app (E, K) ≫
-        ((smallEtaleDerivedTensor B S hS X').obj
-          ((smallEtaleDerivedModulePullback B S hS g').obj E)).map τ)
+  have h₂ := (Stacks.AlgebraicGeometry.Space.isIso_smallEtaleDerivedBaseChangeComp_iff_of_iso B S hS f
+    (Stacks.AlgebraicGeometry.Space.representedSpaceMap B S hS g) f' g' sq.w _ _ _ _ _
+    ((Stacks.AlgebraicGeometry.Space.smallEtaleDerivedPullbackTensorIso g').hom.app (E, K) ≫
+      ((Stacks.AlgebraicGeometry.Space.smallEtaleDerivedTensor B S hS X').obj
+        ((Stacks.AlgebraicGeometry.Space.smallEtaleDerivedModulePullback B S hS g').obj E)).map τ)
+    (((Stacks.AlgebraicGeometry.Space.smallEtaleDerivedTensor B S hS X).obj E).mapIso eK)
+    (((Stacks.AlgebraicGeometry.Space.smallEtaleDerivedTensor B S hS X').obj
+      ((Stacks.AlgebraicGeometry.Space.smallEtaleDerivedModulePullback B S hS g').obj E)).mapIso w) ?_).1
+    ((Stacks.AlgebraicGeometry.Space.isPerfect_derivedModulePushforward_derivedTensor_and_isIso_baseChange f hf E hE G hGb
+      hGfp hGflat hGsupp).2 (Stacks.AlgebraicGeometry.Space.representedSpaceMap B S hS g) f' g' sq)
+  · let bc := Stacks.AlgebraicGeometry.Space.smallEtaleDerivedModuleBaseChangeMap B S hS f (Stacks.AlgebraicGeometry.Space.representedSpaceMap B S hS g)
+        f' g' sq.w (((Stacks.AlgebraicGeometry.Space.smallEtaleDerivedTensor B S hS X).obj E).obj K)
+    let φ₁ := (Stacks.AlgebraicGeometry.Space.derivedModulePushforward B S hS f').map
+      ((Stacks.AlgebraicGeometry.Space.smallEtaleDerivedPullbackTensorIso g').hom.app (E, K) ≫
+        ((Stacks.AlgebraicGeometry.Space.smallEtaleDerivedTensor B S hS X').obj
+          ((Stacks.AlgebraicGeometry.Space.smallEtaleDerivedModulePullback B S hS g').obj E)).map τ)
     have h₃ : IsIso (bc ≫ φ₁) := h₂
-    have h₄ : IsIso ((representedAffineDerivedSections B S hS U').map (bc ≫ φ₁)) :=
-      ((representedAffineDerivedSections B S hS U').mapIso (@asIso _ _ _ _ (bc ≫ φ₁) h₃)).isIso_hom
-    have h₅ : IsIso ((representedAffineDerivedSections B S hS U').map bc ≫
-        (representedAffineDerivedSections B S hS U').map φ₁) :=
-      (congrArg IsIso ((representedAffineDerivedSections B S hS U').map_comp bc φ₁)).mp h₄
-    rw [affineBaseDerivedSectionsBaseChangeMap_eq, Category.assoc]
+    have h₄ : IsIso ((Stacks.AlgebraicGeometry.Space.representedAffineDerivedSections B S hS U').map (bc ≫ φ₁)) :=
+      ((Stacks.AlgebraicGeometry.Space.representedAffineDerivedSections B S hS U').mapIso (@asIso _ _ _ _ (bc ≫ φ₁) h₃)).isIso_hom
+    have h₅ : IsIso ((Stacks.AlgebraicGeometry.Space.representedAffineDerivedSections B S hS U').map bc ≫
+        (Stacks.AlgebraicGeometry.Space.representedAffineDerivedSections B S hS U').map φ₁) :=
+      (congrArg IsIso ((Stacks.AlgebraicGeometry.Space.representedAffineDerivedSections B S hS U').map_comp bc φ₁)).mp h₄
+    rw [Stacks.AlgebraicGeometry.Space.affineBaseDerivedSectionsBaseChangeMap_eq, Category.assoc]
     exact IsIso.comp_isIso' h₁ h₅
-  · have hc : smallEtaleDerivedModulePullbackQComparison g' G ≫ w.hom =
-        (smallEtaleDerivedModulePullback B S hS g').map eK.hom ≫ τ := by
+  · have hc : Stacks.AlgebraicGeometry.Space.smallEtaleDerivedModulePullbackQComparison g' G ≫ w.hom =
+        (Stacks.AlgebraicGeometry.Space.smallEtaleDerivedModulePullback B S hS g').map eK.hom ≫ τ := by
       rw [hτ, ← Functor.map_comp_assoc, eK.hom_inv_id, CategoryTheory.Functor.map_id,
         Category.id_comp, hQ]
-      change (smallEtaleDerivedPullbackQComparison g' G ≫ m) ≫ (inv m ≫ v.hom) = _
+      change (Stacks.AlgebraicGeometry.Space.smallEtaleDerivedPullbackQComparison g' G ≫ m) ≫ (inv m ≫ v.hom) = _
       rw [Category.assoc, IsIso.hom_inv_id_assoc]
     exact Stacks.ProjectionFormula.map_obj_map_comp_app_comp_map_eq
-      (smallEtaleDerivedTensor B S hS X) (smallEtaleDerivedTensor B S hS X')
-      (smallEtaleDerivedPullbackTensorIso g').hom E eK w
-      (smallEtaleDerivedModulePullbackQComparison g' G) τ hc
+      (Stacks.AlgebraicGeometry.Space.smallEtaleDerivedTensor B S hS X) (Stacks.AlgebraicGeometry.Space.smallEtaleDerivedTensor B S hS X')
+      (Stacks.AlgebraicGeometry.Space.smallEtaleDerivedPullbackTensorIso g').hom E eK w
+      (Stacks.AlgebraicGeometry.Space.smallEtaleDerivedModulePullbackQComparison g' G) τ hc
 
 /-- **The base change map of `RΓ(X, E ⊗^𝐋 M[0])` along the transpose of an affine direct image is
 invertible**: for a cartesian square with `f` of finite presentation and `g'` affine, `E` perfect,
@@ -270,35 +270,35 @@ invertible**: for a cartesian square with `f` of finite presentation and `g'` af
 `RΓ(X, E ⊗^𝐋 M[0]) ⊗^𝐋_R R' ⟶ RΓ(X', L(g')^*E ⊗^𝐋 M'[0])` (the base change map, then the
 pullback–tensor comparison and `L(g')^*E ⊗^𝐋 -` of the transpose of
 `M[0] ⟶ (g'_*M')[0] ≅ Rg'_*(M'[0])`) is an isomorphism. -/
-theorem isIso_affineBaseDerivedSectionsBaseChangeMap_comp_single
-    (sq : IsPullback g' f' f (representedSpaceMap B S hS g))
-    (hf : IsFinitePresentation B S hS f.hom)
-    (E : DerivedCategory (SheafOfModules.{u} (ringedToposStructureRingSheaf B S hS X)))
-    (hE : RingedSite.IsPerfect (smallEtaleRingedSite B S hS X.obj X.property) E)
-    (M : Modules.{u, u} B S hS X.obj X.property) (hMfp : M.IsFinitePresentation)
-    (hMflat : IsFlatOver B S hS X.property f.hom M)
-    (hMsupp : HasProperSupport B S hS X.property (isAlgebraicSpace_yoneda B S hS U) f.hom
-      (isLocallyOfFiniteType_of_isLocallyOfFinitePresentation B S hS hf.1)
+theorem _root_.Stacks.AlgebraicGeometry.Space.isIso_affineBaseDerivedSectionsBaseChangeMap_comp_single
+    (sq : IsPullback g' f' f (Stacks.AlgebraicGeometry.Space.representedSpaceMap B S hS g))
+    (hf : Stacks.AlgebraicGeometry.Space.IsFinitePresentation B S hS f.hom)
+    (E : DerivedCategory (SheafOfModules.{u} (Stacks.AlgebraicGeometry.Space.ringedToposStructureRingSheaf B S hS X)))
+    (hE : Stacks.AlgebraicGeometry.RingedSite.IsPerfect (Stacks.AlgebraicGeometry.Space.smallEtaleRingedSite B S hS X.obj X.property) E)
+    (M : Stacks.AlgebraicGeometry.Space.Modules.{u, u} B S hS X.obj X.property) (hMfp : M.IsFinitePresentation)
+    (hMflat : Stacks.AlgebraicGeometry.Space.IsFlatOver B S hS X.property f.hom M)
+    (hMsupp : Stacks.AlgebraicGeometry.Space.HasProperSupport B S hS X.property (Stacks.AlgebraicGeometry.isAlgebraicSpace_yoneda B S hS U) f.hom
+      (Stacks.AlgebraicGeometry.Space.isLocallyOfFiniteType_of_isLocallyOfFinitePresentation B S hS hf.1)
       ((SheafOfModules.toSheaf _).obj M))
-    (hg' : IsAffineHom B S hS g'.hom) (M' : Modules.{u, u} B S hS X'.obj X'.property)
-    (hM' : M'.IsQuasicoherentOnSite) (a : M ⟶ (modulePushforward B S hS g').obj M')
-    (hM : QcohDerived B S hS X ((spaceDerivedSingle B S hS X 0).obj M))
-    (h : SingleCounitCompatible g' hg' M' hM' a) :
-    IsIso (affineBaseDerivedSectionsBaseChangeMap B S hS g f f' g' sq.w
-        (((smallEtaleDerivedTensor B S hS X).obj E).obj ((spaceDerivedSingle B S hS X 0).obj M)) ≫
-      (derivedModulePushforward B S hS f' ⋙ representedAffineDerivedSections B S hS U').map
-        ((smallEtaleDerivedPullbackTensorIso g').hom.app
-          (E, (spaceDerivedSingle B S hS X 0).obj M) ≫
-          ((smallEtaleDerivedTensor B S hS X').obj
-            ((smallEtaleDerivedModulePullback B S hS g').obj E)).map
-            (((smallEtaleDerivedModuleAdjunction B S hS g').homEquiv _ _).symm
-              ((spaceDerivedSingle B S hS X 0).map a ≫
-                (derivedModulePushforwardSingleIsoOfIsAffineHom B S hS g' hg' M' hM').inv :
-                _ ⟶ (derivedModulePushforward B S hS g').obj
-                  ((spaceDerivedSingle B S hS X' 0).obj M'))))) := by
+    (hg' : Stacks.AlgebraicGeometry.Space.IsAffineHom B S hS g'.hom) (M' : Stacks.AlgebraicGeometry.Space.Modules.{u, u} B S hS X'.obj X'.property)
+    (hM' : (Stacks.SheafOfModules.IsQuasicoherentOnSite M')) (a : M ⟶ (Stacks.AlgebraicGeometry.Space.modulePushforward B S hS g').obj M')
+    (hM : Stacks.AlgebraicGeometry.Space.QcohDerived B S hS X ((Stacks.AlgebraicGeometry.Space.spaceDerivedSingle B S hS X 0).obj M))
+    (h : Stacks.AlgebraicGeometry.Space.SingleCounitCompatible g' hg' M' hM' a) :
+    IsIso (Stacks.AlgebraicGeometry.Space.affineBaseDerivedSectionsBaseChangeMap B S hS g f f' g' sq.w
+        (((Stacks.AlgebraicGeometry.Space.smallEtaleDerivedTensor B S hS X).obj E).obj ((Stacks.AlgebraicGeometry.Space.spaceDerivedSingle B S hS X 0).obj M)) ≫
+      (Stacks.AlgebraicGeometry.Space.derivedModulePushforward B S hS f' ⋙ Stacks.AlgebraicGeometry.Space.representedAffineDerivedSections B S hS U').map
+        ((Stacks.AlgebraicGeometry.Space.smallEtaleDerivedPullbackTensorIso g').hom.app
+          (E, (Stacks.AlgebraicGeometry.Space.spaceDerivedSingle B S hS X 0).obj M) ≫
+          ((Stacks.AlgebraicGeometry.Space.smallEtaleDerivedTensor B S hS X').obj
+            ((Stacks.AlgebraicGeometry.Space.smallEtaleDerivedModulePullback B S hS g').obj E)).map
+            (((Stacks.AlgebraicGeometry.Space.smallEtaleDerivedModuleAdjunction B S hS g').homEquiv _ _).symm
+              ((Stacks.AlgebraicGeometry.Space.spaceDerivedSingle B S hS X 0).map a ≫
+                (Stacks.AlgebraicGeometry.Space.derivedModulePushforwardSingleIsoOfIsAffineHom B S hS g' hg' M' hM').inv :
+                _ ⟶ (Stacks.AlgebraicGeometry.Space.derivedModulePushforward B S hS g').obj
+                  ((Stacks.AlgebraicGeometry.Space.spaceDerivedSingle B S hS X' 0).obj M'))))) := by
   obtain ⟨v, hv⟩ := h
-  let G := (HomologicalComplex.single (SheafOfModules.{u} (ringedToposStructureRingSheaf B S hS X))
-    (ComplexShape.up ℤ) 0).obj ((spaceToToposModules X).obj M)
+  let G := (HomologicalComplex.single (SheafOfModules.{u} (Stacks.AlgebraicGeometry.Space.ringedToposStructureRingSheaf B S hS X))
+    (ComplexShape.up ℤ) 0).obj ((Stacks.AlgebraicGeometry.Space.spaceToToposModules X).obj M)
   have hGz : ∀ i : ℤ, i ≠ 0 → IsZero (G.X i) := fun i hi =>
     HomologicalComplex.isZero_single_obj_X _ _ _ _ hi
   have hX : G.X 0 = M := by
@@ -310,87 +310,87 @@ theorem isIso_affineBaseDerivedSectionsBaseChangeMap_comp_single
       exact hi (hGz i h)
   let eK :=
     ((DerivedCategory.singleFunctorIsoCompQ
-      (SheafOfModules.{u} (ringedToposStructureRingSheaf B S hS X)) 0).app
-        ((spaceToToposModules X).obj M)).symm ≪≫ ((singleSpaceToToposIso X).app M).symm
-  refine isIso_affineBaseDerivedSectionsBaseChangeMap_comp_tensor g f f' g' sq hf E hE G hGb
+      (SheafOfModules.{u} (Stacks.AlgebraicGeometry.Space.ringedToposStructureRingSheaf B S hS X)) 0).app
+        ((Stacks.AlgebraicGeometry.Space.spaceToToposModules X).obj M)).symm ≪≫ ((Stacks.AlgebraicGeometry.Space.singleSpaceToToposIso X).app M).symm
+  refine Stacks.AlgebraicGeometry.Space.isIso_affineBaseDerivedSectionsBaseChangeMap_comp_tensor g f f' g' sq hf E hE G hGb
     (fun n => by
       obtain rfl | hn := eq_or_ne n 0
       · exact hX ▸ hMfp
-      · exact isFinitePresentation_of_isZero B S hS (hGz n hn))
+      · exact Stacks.AlgebraicGeometry.Space.isFinitePresentation_of_isZero B S hS (hGz n hn))
     (fun n => by
       obtain rfl | hn := eq_or_ne n 0
-      · exact IsFlatOver.of_iso B S hS X.property
+      · exact Stacks.AlgebraicGeometry.Space.IsFlatOver.of_iso B S hS X.property
           (HomologicalComplex.singleObjXSelf _ _ _).symm hMflat
-      · exact isFlatOver_of_isZero B S hS f (hGz n hn))
+      · exact Stacks.AlgebraicGeometry.Space.isFlatOver_of_isZero B S hS f (hGz n hn))
     (fun n => by
       obtain rfl | hn := eq_or_ne n 0
       · exact hX ▸ hMsupp
-      · exact hasProperSupport_of_isZero B S hS X.property _ f.hom _ (hGz n hn))
-    (K := (spaceDerivedSingle B S hS X 0).obj M) eK (K' := (spaceDerivedSingle B S hS X' 0).obj M')
+      · exact Stacks.AlgebraicGeometry.Space.hasProperSupport_of_isZero B S hS X.property _ f.hom _ (hGz n hn))
+    (K := (Stacks.AlgebraicGeometry.Space.spaceDerivedSingle B S hS X 0).obj M) eK (K' := (Stacks.AlgebraicGeometry.Space.spaceDerivedSingle B S hS X' 0).obj M')
     v hM _ ?_
   refine (Adjunction.homEquiv_counit _ _ _ _).trans ?_
-  have hu : (singleSpaceToToposIso X).inv.app M ≫
-      (spaceToToposDerived X).map ((spaceDerivedSingle B S hS X 0).map a ≫
-        (derivedModulePushforwardSingleIsoOfIsAffineHom B S hS g' hg' M' hM').inv :
-        _ ⟶ (derivedModulePushforward B S hS g').obj ((spaceDerivedSingle B S hS X' 0).obj M')) ≫
-      (derivedPushforwardSpaceToToposIso g').hom.app ((spaceDerivedSingle B S hS X' 0).obj M') =
-      (spaceDerivedSingle B S hS X 0).map a ≫
-        (derivedModulePushforwardSingleIsoOfIsAffineHom B S hS g' hg' M' hM').inv :=
+  have hu : (Stacks.AlgebraicGeometry.Space.singleSpaceToToposIso X).inv.app M ≫
+      (Stacks.AlgebraicGeometry.Space.spaceToToposDerived X).map ((Stacks.AlgebraicGeometry.Space.spaceDerivedSingle B S hS X 0).map a ≫
+        (Stacks.AlgebraicGeometry.Space.derivedModulePushforwardSingleIsoOfIsAffineHom B S hS g' hg' M' hM').inv :
+        _ ⟶ (Stacks.AlgebraicGeometry.Space.derivedModulePushforward B S hS g').obj ((Stacks.AlgebraicGeometry.Space.spaceDerivedSingle B S hS X' 0).obj M')) ≫
+      (Stacks.AlgebraicGeometry.Space.derivedPushforwardSpaceToToposIso g').hom.app ((Stacks.AlgebraicGeometry.Space.spaceDerivedSingle B S hS X' 0).obj M') =
+      (Stacks.AlgebraicGeometry.Space.spaceDerivedSingle B S hS X 0).map a ≫
+        (Stacks.AlgebraicGeometry.Space.derivedModulePushforwardSingleIsoOfIsAffineHom B S hS g' hg' M' hM').inv :=
     (Category.id_comp _).trans (Category.comp_id _)
   have heK : eK.inv = (DerivedCategory.singleFunctorIsoCompQ
-      (SheafOfModules.{u} (ringedToposStructureRingSheaf B S hS X)) 0).hom.app
-        ((spaceToToposModules X).obj M) :=
+      (SheafOfModules.{u} (Stacks.AlgebraicGeometry.Space.ringedToposStructureRingSheaf B S hS X)) 0).hom.app
+        ((Stacks.AlgebraicGeometry.Space.spaceToToposModules X).obj M) :=
     Category.id_comp _
   rw [heK]
   refine Eq.trans ?_ hv
-  exact congrArg (fun x => (smallEtaleDerivedModulePullback B S hS g').map x ≫ _) hu.symm
+  exact congrArg (fun x => (Stacks.AlgebraicGeometry.Space.smallEtaleDerivedModulePullback B S hS g').map x ≫ _) hu.symm
 
 /-- The base change map followed by `RΓ(X', -)` of the transpose of `E ⊗^𝐋 u` followed by the
 projection formula map, `u : M[0] ⟶ (g'_*M')[0] ≅ Rg'_*(M'[0])`, is an isomorphism. -/
-theorem isIso_affineBaseDerivedSectionsBaseChangeMap_comp_projectionFormula
-    (sq : IsPullback g' f' f (representedSpaceMap B S hS g))
-    (hf : IsFinitePresentation B S hS f.hom)
-    (E : DerivedCategory (SheafOfModules.{u} (ringedToposStructureRingSheaf B S hS X)))
-    (hE : RingedSite.IsPerfect (smallEtaleRingedSite B S hS X.obj X.property) E)
-    (M : Modules.{u, u} B S hS X.obj X.property) (hMfp : M.IsFinitePresentation)
-    (hMflat : IsFlatOver B S hS X.property f.hom M)
-    (hMsupp : HasProperSupport B S hS X.property (isAlgebraicSpace_yoneda B S hS U) f.hom
-      (isLocallyOfFiniteType_of_isLocallyOfFinitePresentation B S hS hf.1)
+theorem _root_.Stacks.AlgebraicGeometry.Space.isIso_affineBaseDerivedSectionsBaseChangeMap_comp_projectionFormula
+    (sq : IsPullback g' f' f (Stacks.AlgebraicGeometry.Space.representedSpaceMap B S hS g))
+    (hf : Stacks.AlgebraicGeometry.Space.IsFinitePresentation B S hS f.hom)
+    (E : DerivedCategory (SheafOfModules.{u} (Stacks.AlgebraicGeometry.Space.ringedToposStructureRingSheaf B S hS X)))
+    (hE : Stacks.AlgebraicGeometry.RingedSite.IsPerfect (Stacks.AlgebraicGeometry.Space.smallEtaleRingedSite B S hS X.obj X.property) E)
+    (M : Stacks.AlgebraicGeometry.Space.Modules.{u, u} B S hS X.obj X.property) (hMfp : M.IsFinitePresentation)
+    (hMflat : Stacks.AlgebraicGeometry.Space.IsFlatOver B S hS X.property f.hom M)
+    (hMsupp : Stacks.AlgebraicGeometry.Space.HasProperSupport B S hS X.property (Stacks.AlgebraicGeometry.isAlgebraicSpace_yoneda B S hS U) f.hom
+      (Stacks.AlgebraicGeometry.Space.isLocallyOfFiniteType_of_isLocallyOfFinitePresentation B S hS hf.1)
       ((SheafOfModules.toSheaf _).obj M))
-    (hg' : IsAffineHom B S hS g'.hom) (M' : Modules.{u, u} B S hS X'.obj X'.property)
-    (hM' : M'.IsQuasicoherentOnSite) (a : M ⟶ (modulePushforward B S hS g').obj M')
-    (hM : QcohDerived B S hS X ((spaceDerivedSingle B S hS X 0).obj M))
-    (h : SingleCounitCompatible g' hg' M' hM' a) :
-    IsIso (affineBaseDerivedSectionsBaseChangeMap B S hS g f f' g' sq.w
-        (((smallEtaleDerivedTensor B S hS X).obj E).obj ((spaceDerivedSingle B S hS X 0).obj M)) ≫
-      (derivedModulePushforward B S hS f' ⋙ representedAffineDerivedSections B S hS U').map
-        (((smallEtaleDerivedModuleAdjunction B S hS g').homEquiv _ _).symm
-          (smallEtaleProjectionFormulaComp g' E
-            ((spaceDerivedSingle B S hS X 0).map a ≫
-              (derivedModulePushforwardSingleIsoOfIsAffineHom B S hS g' hg' M' hM').inv :
-              _ ⟶ (derivedModulePushforward B S hS g').obj
-                ((spaceDerivedSingle B S hS X' 0).obj M'))))) :=
-  (congrArg (fun x => IsIso (affineBaseDerivedSectionsBaseChangeMap B S hS g f f' g' sq.w
-        (((smallEtaleDerivedTensor B S hS X).obj E).obj ((spaceDerivedSingle B S hS X 0).obj M)) ≫
-      (derivedModulePushforward B S hS f' ⋙ representedAffineDerivedSections B S hS U').map x))
-    (homEquiv_symm_smallEtaleProjectionFormulaComp g' E
-      ((spaceDerivedSingle B S hS X 0).map a ≫
-        (derivedModulePushforwardSingleIsoOfIsAffineHom B S hS g' hg' M' hM').inv :
-        _ ⟶ (derivedModulePushforward B S hS g').obj
-          ((spaceDerivedSingle B S hS X' 0).obj M')))).mpr
-    (isIso_affineBaseDerivedSectionsBaseChangeMap_comp_single g f f' g' sq hf E hE M hMfp hMflat
+    (hg' : Stacks.AlgebraicGeometry.Space.IsAffineHom B S hS g'.hom) (M' : Stacks.AlgebraicGeometry.Space.Modules.{u, u} B S hS X'.obj X'.property)
+    (hM' : (Stacks.SheafOfModules.IsQuasicoherentOnSite M')) (a : M ⟶ (Stacks.AlgebraicGeometry.Space.modulePushforward B S hS g').obj M')
+    (hM : Stacks.AlgebraicGeometry.Space.QcohDerived B S hS X ((Stacks.AlgebraicGeometry.Space.spaceDerivedSingle B S hS X 0).obj M))
+    (h : Stacks.AlgebraicGeometry.Space.SingleCounitCompatible g' hg' M' hM' a) :
+    IsIso (Stacks.AlgebraicGeometry.Space.affineBaseDerivedSectionsBaseChangeMap B S hS g f f' g' sq.w
+        (((Stacks.AlgebraicGeometry.Space.smallEtaleDerivedTensor B S hS X).obj E).obj ((Stacks.AlgebraicGeometry.Space.spaceDerivedSingle B S hS X 0).obj M)) ≫
+      (Stacks.AlgebraicGeometry.Space.derivedModulePushforward B S hS f' ⋙ Stacks.AlgebraicGeometry.Space.representedAffineDerivedSections B S hS U').map
+        (((Stacks.AlgebraicGeometry.Space.smallEtaleDerivedModuleAdjunction B S hS g').homEquiv _ _).symm
+          (Stacks.AlgebraicGeometry.Space.smallEtaleProjectionFormulaComp g' E
+            ((Stacks.AlgebraicGeometry.Space.spaceDerivedSingle B S hS X 0).map a ≫
+              (Stacks.AlgebraicGeometry.Space.derivedModulePushforwardSingleIsoOfIsAffineHom B S hS g' hg' M' hM').inv :
+              _ ⟶ (Stacks.AlgebraicGeometry.Space.derivedModulePushforward B S hS g').obj
+                ((Stacks.AlgebraicGeometry.Space.spaceDerivedSingle B S hS X' 0).obj M'))))) :=
+  (congrArg (fun x => IsIso (Stacks.AlgebraicGeometry.Space.affineBaseDerivedSectionsBaseChangeMap B S hS g f f' g' sq.w
+        (((Stacks.AlgebraicGeometry.Space.smallEtaleDerivedTensor B S hS X).obj E).obj ((Stacks.AlgebraicGeometry.Space.spaceDerivedSingle B S hS X 0).obj M)) ≫
+      (Stacks.AlgebraicGeometry.Space.derivedModulePushforward B S hS f' ⋙ Stacks.AlgebraicGeometry.Space.representedAffineDerivedSections B S hS U').map x))
+    (Stacks.AlgebraicGeometry.Space.homEquiv_symm_smallEtaleProjectionFormulaComp g' E
+      ((Stacks.AlgebraicGeometry.Space.spaceDerivedSingle B S hS X 0).map a ≫
+        (Stacks.AlgebraicGeometry.Space.derivedModulePushforwardSingleIsoOfIsAffineHom B S hS g' hg' M' hM').inv :
+        _ ⟶ (Stacks.AlgebraicGeometry.Space.derivedModulePushforward B S hS g').obj
+          ((Stacks.AlgebraicGeometry.Space.spaceDerivedSingle B S hS X' 0).obj M')))).mpr
+    (Stacks.AlgebraicGeometry.Space.isIso_affineBaseDerivedSectionsBaseChangeMap_comp_single g f f' g' sq hf E hE M hMfp hMflat
       hMsupp hg' M' hM' a hM h)
 
-omit [IsAffine ((BigFppfOver.toScheme B S hS).obj U)] in
+omit [IsAffine ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj U)] in
 /-- `RΓ(X', - ⊗^𝐋 K)` of an isomorphism is an isomorphism. -/
-theorem isIso_map_map_flip_smallEtaleDerivedTensor (K : DerivedCategory (SheafOfModules.{u}
-      (ringedToposStructureRingSheaf B S hS X')))
-    {E₁ E₂ : DerivedCategory (SheafOfModules.{u} (ringedToposStructureRingSheaf B S hS X'))}
+theorem _root_.Stacks.AlgebraicGeometry.Space.isIso_map_map_flip_smallEtaleDerivedTensor (K : DerivedCategory (SheafOfModules.{u}
+      (Stacks.AlgebraicGeometry.Space.ringedToposStructureRingSheaf B S hS X')))
+    {E₁ E₂ : DerivedCategory (SheafOfModules.{u} (Stacks.AlgebraicGeometry.Space.ringedToposStructureRingSheaf B S hS X'))}
     (c : E₁ ≅ E₂) :
-    IsIso ((derivedModulePushforward B S hS f' ⋙ representedAffineDerivedSections B S hS U').map
-      (((smallEtaleDerivedTensor B S hS X').flip.obj K).map c.hom)) :=
-  ((derivedModulePushforward B S hS f' ⋙ representedAffineDerivedSections B S hS U').mapIso
-    (((smallEtaleDerivedTensor B S hS X').flip.obj K).mapIso c)).isIso_hom
+    IsIso ((Stacks.AlgebraicGeometry.Space.derivedModulePushforward B S hS f' ⋙ Stacks.AlgebraicGeometry.Space.representedAffineDerivedSections B S hS U').map
+      (((Stacks.AlgebraicGeometry.Space.smallEtaleDerivedTensor B S hS X').flip.obj K).map c.hom)) :=
+  ((Stacks.AlgebraicGeometry.Space.derivedModulePushforward B S hS f' ⋙ Stacks.AlgebraicGeometry.Space.representedAffineDerivedSections B S hS U').mapIso
+    (((Stacks.AlgebraicGeometry.Space.smallEtaleDerivedTensor B S hS X').flip.obj K).mapIso c)).isIso_hom
 
 end BaseChange
 

@@ -40,55 +40,57 @@ numerical core of the proof of [Stacks, Tag 0E3J].
 * [Stacks Project, Tag 0C6P](https://stacks.math.columbia.edu/tag/0C6P)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
-variable {k : Type u} [Field k] {X : Scheme.{u}} [X.Over (Spec (.of k))]
+variable {k : Type u} [Field k] {X : AlgebraicGeometry.Scheme.{u}} [X.Over (AlgebraicGeometry.Spec (.of k))]
 
 /-- **`deg(C ∩ X')` is a multiple of `[k' : k]`.** If `C ⟶ Spec k` factors through `Spec k'`, the
 global functions of `C ∩ X'` are a `k'`-algebra and the `k`-structure is restricted from it. -/
 theorem finrank_globalSections_intersection_eq_mul (C : X.IdealSheafData)
-    (k' : Type u) [Field k'] [Algebra k k'] (f' : C.subscheme ⟶ Spec (.of k'))
-    (hf : f' ≫ Spec.map (CommRingCat.ofHom (algebraMap k k')) =
-      C.subschemeι ≫ (X ↘ Spec (.of k))) :
+    (k' : Type u) [Field k'] [Algebra k k'] (f' : C.subscheme ⟶ AlgebraicGeometry.Spec (.of k'))
+    (hf : f' ≫ AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k k')) =
+      C.subschemeι ≫ (X ↘ AlgebraicGeometry.Spec (.of k))) :
     letI : Algebra k Γ((intersectionWithComplementaryCurveIdeal C).subscheme, ⊤) :=
-      ((Scheme.ΓSpecIso (.of k)).inv ≫
+      ((AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).inv ≫
         ((intersectionWithComplementaryCurveIdeal C).subschemeι ≫
-          (X ↘ Spec (.of k))).appTop).hom.toAlgebra
+          (X ↘ AlgebraicGeometry.Spec (.of k))).appTop).hom.toAlgebra
     letI : Algebra k' Γ((intersectionWithComplementaryCurveIdeal C).subscheme, ⊤) :=
-      ((Scheme.ΓSpecIso (.of k')).inv ≫ (Scheme.IdealSheafData.inclusion
+      ((AlgebraicGeometry.Scheme.ΓSpecIso (.of k')).inv ≫ (AlgebraicGeometry.Scheme.IdealSheafData.inclusion
         (le_sup_left : C ≤ intersectionWithComplementaryCurveIdeal C) ≫ f').appTop).hom.toAlgebra
     Module.finrank k Γ((intersectionWithComplementaryCurveIdeal C).subscheme, ⊤) =
       Module.finrank k k' *
         Module.finrank k' Γ((intersectionWithComplementaryCurveIdeal C).subscheme, ⊤) := by
   let I := intersectionWithComplementaryCurveIdeal C
-  let iC := Scheme.IdealSheafData.inclusion (le_sup_left : C ≤ I)
+  let iC := AlgebraicGeometry.Scheme.IdealSheafData.inclusion (le_sup_left : C ≤ I)
   let : Algebra k Γ(I.subscheme, ⊤) :=
-    ((Scheme.ΓSpecIso (.of k)).inv ≫ (I.subschemeι ≫ (X ↘ Spec (.of k))).appTop).hom.toAlgebra
+    ((AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).inv ≫ (I.subschemeι ≫ (X ↘ AlgebraicGeometry.Spec (.of k))).appTop).hom.toAlgebra
   let : Algebra k' Γ(I.subscheme, ⊤) :=
-    ((Scheme.ΓSpecIso (.of k')).inv ≫ (iC ≫ f').appTop).hom.toAlgebra
-  have hI : I.subschemeι ≫ (X ↘ Spec (.of k)) =
-      iC ≫ f' ≫ Spec.map (CommRingCat.ofHom (algebraMap k k')) := by
-    rw [hf, ← Category.assoc, Scheme.IdealSheafData.inclusion_subschemeι]
+    ((AlgebraicGeometry.Scheme.ΓSpecIso (.of k')).inv ≫ (iC ≫ f').appTop).hom.toAlgebra
+  have hI : I.subschemeι ≫ (X ↘ AlgebraicGeometry.Spec (.of k)) =
+      iC ≫ f' ≫ AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k k')) := by
+    rw [hf, ← Category.assoc, AlgebraicGeometry.Scheme.IdealSheafData.inclusion_subschemeι]
   have : IsScalarTower k k' Γ(I.subscheme, ⊤) := by
     refine IsScalarTower.of_algebraMap_eq fun r => ?_
-    change ((Scheme.ΓSpecIso (.of k)).inv ≫ (I.subschemeι ≫ (X ↘ Spec (.of k))).appTop).hom r =
-      ((Scheme.ΓSpecIso (.of k')).inv ≫ (iC ≫ f').appTop).hom (algebraMap k k' r)
-    rw [hI, ← Category.assoc iC, Scheme.Hom.comp_appTop (iC ≫ f'), ← Category.assoc,
-      ← Scheme.ΓSpecIso_inv_naturality]
+    change ((AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).inv ≫ (I.subschemeι ≫ (X ↘ AlgebraicGeometry.Spec (.of k))).appTop).hom r =
+      ((AlgebraicGeometry.Scheme.ΓSpecIso (.of k')).inv ≫ (iC ≫ f').appTop).hom (algebraMap k k' r)
+    rw [hI, ← Category.assoc iC, AlgebraicGeometry.Scheme.Hom.comp_appTop (iC ≫ f'), ← Category.assoc,
+      ← AlgebraicGeometry.Scheme.ΓSpecIso_inv_naturality]
     rfl
   exact (Module.finrank_mul_finrank k k' Γ(I.subscheme, ⊤)).symm
 
 /-- **`dim_k H¹(C, 𝒪_C) = [k' : k] g'`** for `C ⟶ Spec k` factoring through `Spec k'`, with `g'`
 the genus of `C` over `k'`. -/
 theorem finrank_cohomologyOverField_one_unit_eq_mul_genus (k' : Type u) [Field k'] [Algebra k k']
-    {Y : Scheme.{u}} (g : Y ⟶ Spec (.of k)) (f' : Y ⟶ Spec (.of k'))
-    (hf : f' ≫ Spec.map (CommRingCat.ofHom (algebraMap k k')) = g) :
+    {Y : AlgebraicGeometry.Scheme.{u}} (g : Y ⟶ AlgebraicGeometry.Spec (.of k)) (f' : Y ⟶ AlgebraicGeometry.Spec (.of k'))
+    (hf : f' ≫ AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k k')) = g) :
     Module.finrank k (cohomologyOverField k g (SheafOfModules.unit Y.ringCatSheaf) 1) =
       Module.finrank k k' * genus f' := by
   subst hf
@@ -98,9 +100,9 @@ theorem finrank_cohomologyOverField_one_unit_eq_mul_genus (k' : Type u) [Field k
 /-- **`χ(C, 𝒪_C) = [k' : k](1 - g')`** for `C` proper of dimension at most one over `k` with
 `C ⟶ Spec k` factoring through `Spec k'` and inducing `k' ≅ Γ(C, 𝒪_C)`. -/
 theorem finsum_finrank_unit_eq_mul_one_sub_genus (k' : Type u) [Field k'] [Algebra k k']
-    {Y : Scheme.{u}} (g : Y ⟶ Spec (.of k)) [IsProper g] (hdim : topologicalKrullDim Y ≤ 1)
-    (f' : Y ⟶ Spec (.of k')) (hf : f' ≫ Spec.map (CommRingCat.ofHom (algebraMap k k')) = g)
-    [IsIso ((Scheme.ΓSpecIso (.of k')).inv ≫ f'.appTop)] :
+    {Y : AlgebraicGeometry.Scheme.{u}} (g : Y ⟶ AlgebraicGeometry.Spec (.of k)) [AlgebraicGeometry.IsProper g] (hdim : topologicalKrullDim Y ≤ 1)
+    (f' : Y ⟶ AlgebraicGeometry.Spec (.of k')) (hf : f' ≫ AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k k')) = g)
+    [IsIso ((AlgebraicGeometry.Scheme.ΓSpecIso (.of k')).inv ≫ f'.appTop)] :
     (∑ᶠ n : ℕ, (-1 : ℤ) ^ n *
         (Module.finrank k (cohomologyOverField k g (SheafOfModules.unit Y.ringCatSheaf) n) : ℤ)) =
       (Module.finrank k k' : ℤ) * (1 - genus f') := by
@@ -120,41 +122,41 @@ subscheme `C` of a proper curve over `k`, where `C ⟶ Spec k` factors through `
 `d a - 2 d (1 - g')` and `dim_k H¹(C, 𝒪_C) = d g'`, so the inequality forces `a + g' < 2`, while
 `a ≥ 1` as `C ∩ X'` is nonempty. This is the numerical step of [Stacks, Tag 0E3J]. -/
 theorem finrank_globalSections_intersection_eq_one_of_invertibleCurveDegree_lt
-    [IsProper (X ↘ Spec (.of k))]
+    [AlgebraicGeometry.IsProper (X ↘ AlgebraicGeometry.Spec (.of k))]
     (C : X.IdealSheafData) (hCdim : topologicalKrullDim C.subscheme ≤ 1)
-    (k' : Type u) [Field k'] [Algebra k k'] (f' : C.subscheme ⟶ Spec (.of k'))
-    (hf : f' ≫ Spec.map (CommRingCat.ofHom (algebraMap k k')) = C.subschemeι ≫ (X ↘ Spec (.of k)))
-    [IsProper f'] [IsIso ((Scheme.ΓSpecIso (.of k')).inv ≫ f'.appTop)]
+    (k' : Type u) [Field k'] [Algebra k k'] (f' : C.subscheme ⟶ AlgebraicGeometry.Spec (.of k'))
+    (hf : f' ≫ AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k k')) = C.subschemeι ≫ (X ↘ AlgebraicGeometry.Spec (.of k)))
+    [AlgebraicGeometry.IsProper f'] [IsIso ((AlgebraicGeometry.Scheme.ΓSpecIso (.of k')).inv ≫ f'.appTop)]
     [SheafOfModules.IsInvertible C.subscheme.presheaf C.subscheme.ringCatSheaf.property
       (Stacks.Duality.dualizingSheafOverField f')]
     {S : ShortComplex C.subscheme.Modules} (hS : S.ShortExact)
     [SheafOfModules.IsInvertible C.subscheme.presheaf C.subscheme.ringCatSheaf.property S.X₂]
-    (e₁ : S.X₁ ≅ Stacks.Duality.dualizingSheafOverField (C.subschemeι ≫ (X ↘ Spec (.of k))))
-    (e₃ : S.X₃ ≅ (Scheme.Modules.pushforward (Scheme.IdealSheafData.inclusion
+    (e₁ : S.X₁ ≅ Stacks.Duality.dualizingSheafOverField (C.subschemeι ≫ (X ↘ AlgebraicGeometry.Spec (.of k))))
+    (e₃ : S.X₃ ≅ (AlgebraicGeometry.Scheme.Modules.pushforward (AlgebraicGeometry.Scheme.IdealSheafData.inclusion
       (le_sup_left : C ≤ intersectionWithComplementaryCurveIdeal C))).obj
         (SheafOfModules.unit _))
     (hX : topologicalKrullDim X ≤ 1)
     (hne : Nonempty (intersectionWithComplementaryCurveIdeal C).subscheme)
-    (hlt : invertibleCurveDegree k (C.subschemeι ≫ (X ↘ Spec (.of k))) hCdim S.X₂ <
-      Module.finrank k (cohomologyOverField k (C.subschemeι ≫ (X ↘ Spec (.of k)))
+    (hlt : invertibleCurveDegree k (C.subschemeι ≫ (X ↘ AlgebraicGeometry.Spec (.of k))) hCdim S.X₂ <
+      Module.finrank k (cohomologyOverField k (C.subschemeι ≫ (X ↘ AlgebraicGeometry.Spec (.of k)))
         (SheafOfModules.unit C.subscheme.ringCatSheaf) 1)) :
     letI : Algebra k' Γ((intersectionWithComplementaryCurveIdeal C).subscheme, ⊤) :=
-      ((Scheme.ΓSpecIso (.of k')).inv ≫ (Scheme.IdealSheafData.inclusion
+      ((AlgebraicGeometry.Scheme.ΓSpecIso (.of k')).inv ≫ (AlgebraicGeometry.Scheme.IdealSheafData.inclusion
         (le_sup_left : C ≤ intersectionWithComplementaryCurveIdeal C) ≫ f').appTop).hom.toAlgebra
     Module.finrank k' Γ((intersectionWithComplementaryCurveIdeal C).subscheme, ⊤) = 1 ∧
       genus f' = 0 := by
   let I := intersectionWithComplementaryCurveIdeal C
   let : Algebra k Γ(I.subscheme, ⊤) :=
-    ((Scheme.ΓSpecIso (.of k)).inv ≫ (I.subschemeι ≫ (X ↘ Spec (.of k))).appTop).hom.toAlgebra
+    ((AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).inv ≫ (I.subschemeι ≫ (X ↘ AlgebraicGeometry.Spec (.of k))).appTop).hom.toAlgebra
   let : Algebra k' Γ(I.subscheme, ⊤) :=
-    ((Scheme.ΓSpecIso (.of k')).inv ≫ (Scheme.IdealSheafData.inclusion
+    ((AlgebraicGeometry.Scheme.ΓSpecIso (.of k')).inv ≫ (AlgebraicGeometry.Scheme.IdealSheafData.inclusion
       (le_sup_left : C ≤ I) ≫ f').appTop).hom.toAlgebra
-  have : IsNoetherian X :=
+  have : AlgebraicGeometry.IsNoetherian X :=
     Stacks.AlgebraicGeometry.ComponentDegrees.isNoetherian_of_isProper_over_field k
-      (X ↘ Spec (.of k))
+      (X ↘ AlgebraicGeometry.Spec (.of k))
   have hdeg := invertibleCurveDegree_eq_sub_two_mul_of_shortExact C hCdim k' f' hf hS e₁ e₃
   have hP := finsum_alternating_finrank_unit_eq_finrank_of_topologicalKrullDim_le_zero
-    (I.subschemeι ≫ (X ↘ Spec (.of k)))
+    (I.subschemeι ≫ (X ↘ AlgebraicGeometry.Spec (.of k)))
     (topologicalKrullDim_intersectionWithComplementaryCurve_le_zero hX C)
   have hO := finsum_finrank_unit_eq_mul_one_sub_genus k' _ hCdim f' hf
   have hh1 := finrank_cohomologyOverField_one_unit_eq_mul_genus k' _ f' hf
@@ -164,9 +166,9 @@ theorem finrank_globalSections_intersection_eq_one_of_invertibleCurveDegree_lt
     Stacks.EmptyLimitCounterexample.nontrivial_Γ_of_nonempty I.subscheme pt
   have : FiniteDimensional k Γ(I.subscheme, ⊤) := by
     have := forall_finiteDimensional_cohomologyOverField_unit k
-      (I.subschemeι ≫ (X ↘ Spec (.of k))) 0
+      (I.subschemeι ≫ (X ↘ AlgebraicGeometry.Spec (.of k))) 0
     exact Module.Finite.equiv (cohomologyOverFieldZeroIsoSections k
-      (I.subschemeι ≫ (X ↘ Spec (.of k)))
+      (I.subschemeι ≫ (X ↘ AlgebraicGeometry.Spec (.of k)))
       (SheafOfModules.unit I.subscheme.ringCatSheaf)).toLinearEquiv
   have hpos : 0 < Module.finrank k Γ(I.subscheme, ⊤) := Module.finrank_pos
   rw [hmul] at hpos
@@ -190,25 +192,25 @@ so it is `Spec k'`, which is the reduced attaching point of
 `AlgebraicGeometry.exists_isIso_Γevaluation_of_isIso_inclusion_comp`. This is the last step of
 the proof of [Stacks, Tag 0E3J]. -/
 theorem isRationalTail_of_finrank_globalSections_intersection_eq_one
-    [IsProper (X ↘ Spec (.of k))] (hX : topologicalKrullDim X ≤ 1)
-    (C : X.IdealSheafData) [IsIntegral C.subscheme] (hCdim : topologicalKrullDim C.subscheme = 1)
+    [AlgebraicGeometry.IsProper (X ↘ AlgebraicGeometry.Spec (.of k))] (hX : topologicalKrullDim X ≤ 1)
+    (C : X.IdealSheafData) [AlgebraicGeometry.IsIntegral C.subscheme] (hCdim : topologicalKrullDim C.subscheme = 1)
     (hne : Nonempty (complementaryCurve C))
-    (k' : Type u) [Field k'] [Algebra k k'] (f' : C.subscheme ⟶ Spec (.of k'))
-    [IsProper f'] [IsIso ((Scheme.ΓSpecIso (.of k')).inv ≫ f'.appTop)]
+    (k' : Type u) [Field k'] [Algebra k k'] (f' : C.subscheme ⟶ AlgebraicGeometry.Spec (.of k'))
+    [AlgebraicGeometry.IsProper f'] [IsIso ((AlgebraicGeometry.Scheme.ΓSpecIso (.of k')).inv ≫ f'.appTop)]
     (h1 :
       letI : Algebra k' Γ((intersectionWithComplementaryCurveIdeal C).subscheme, ⊤) :=
-        ((Scheme.ΓSpecIso (.of k')).inv ≫ (Scheme.IdealSheafData.inclusion
+        ((AlgebraicGeometry.Scheme.ΓSpecIso (.of k')).inv ≫ (AlgebraicGeometry.Scheme.IdealSheafData.inclusion
           (le_sup_left : C ≤ intersectionWithComplementaryCurveIdeal C) ≫ f').appTop).hom.toAlgebra
       Module.finrank k' Γ((intersectionWithComplementaryCurveIdeal C).subscheme, ⊤) = 1)
     (hg : genus f' = 0) :
     IsRationalTail k X C := by
   let I := intersectionWithComplementaryCurveIdeal C
-  let iC := Scheme.IdealSheafData.inclusion (le_sup_left : C ≤ I)
+  let iC := AlgebraicGeometry.Scheme.IdealSheafData.inclusion (le_sup_left : C ≤ I)
   let : Algebra k' Γ(I.subscheme, ⊤) :=
-    ((Scheme.ΓSpecIso (.of k')).inv ≫ (iC ≫ f').appTop).hom.toAlgebra
-  have : IsNoetherian X :=
+    ((AlgebraicGeometry.Scheme.ΓSpecIso (.of k')).inv ≫ (iC ≫ f').appTop).hom.toAlgebra
+  have : AlgebraicGeometry.IsNoetherian X :=
     Stacks.AlgebraicGeometry.ComponentDegrees.isNoetherian_of_isProper_over_field k
-      (X ↘ Spec (.of k))
+      (X ↘ AlgebraicGeometry.Spec (.of k))
   have : Nontrivial Γ(I.subscheme, ⊤) := Module.nontrivial_of_finrank_eq_succ h1
   have hbij : Function.Bijective (algebraMap k' Γ(I.subscheme, ⊤)) := by
     refine ⟨(algebraMap k' Γ(I.subscheme, ⊤)).injective, ?_⟩
@@ -216,18 +218,18 @@ theorem isRationalTail_of_finrank_globalSections_intersection_eq_one
     have : FiniteDimensional k' Γ(I.subscheme, ⊤) := Module.finite_of_finrank_eq_succ h1
     exact (LinearMap.injective_iff_surjective_of_finrank_eq_finrank
       (by rw [h1, Module.finrank_self])).mp (algebraMap k' Γ(I.subscheme, ⊤)).injective
-  have : IsIso ((Scheme.ΓSpecIso (.of k')).inv ≫ (iC ≫ f').appTop) :=
+  have : IsIso ((AlgebraicGeometry.Scheme.ΓSpecIso (.of k')).inv ≫ (iC ≫ f').appTop) :=
     (ConcreteCategory.isIso_iff_bijective _).mpr hbij
   have : IsIso (iC ≫ f').appTop :=
-    IsIso.of_isIso_comp_left (Scheme.ΓSpecIso (.of k')).inv (iC ≫ f').appTop
-  have : IsFinite (I.subschemeι ≫ (X ↘ Spec (.of k))) :=
+    IsIso.of_isIso_comp_left (AlgebraicGeometry.Scheme.ΓSpecIso (.of k')).inv (iC ≫ f').appTop
+  have : AlgebraicGeometry.IsFinite (I.subschemeι ≫ (X ↘ AlgebraicGeometry.Spec (.of k))) :=
     isFinite_of_isProper_of_topologicalKrullDim_le_zero _
       (topologicalKrullDim_intersectionWithComplementaryCurve_le_zero hX C)
-  have : IsAffine I.subscheme := isAffine_of_isAffineHom (I.subschemeι ≫ (X ↘ Spec (.of k)))
+  have : AlgebraicGeometry.IsAffine I.subscheme := AlgebraicGeometry.isAffine_of_isAffineHom (I.subschemeι ≫ (X ↘ AlgebraicGeometry.Spec (.of k)))
   have : IsIso (iC ≫ f') :=
-    (MorphismProperty.arrow_mk_iso_iff (MorphismProperty.isomorphisms Scheme.{u})
-      (arrowIsoSpecΓOfIsAffine (iC ≫ f'))).mpr
-        (inferInstanceAs (IsIso (Spec.map (iC ≫ f').appTop)))
+    (MorphismProperty.arrow_mk_iso_iff (MorphismProperty.isomorphisms AlgebraicGeometry.Scheme.{u})
+      (AlgebraicGeometry.arrowIsoSpecΓOfIsAffine (iC ≫ f'))).mpr
+        (inferInstanceAs (IsIso (AlgebraicGeometry.Spec.map (iC ≫ f').appTop)))
   obtain ⟨x, hx, hI, hΓ⟩ := exists_isIso_Γevaluation_of_isIso_inclusion_comp C k' f'
   exact ⟨inferInstance, support_mem_irreducibleComponents_of_dimension_one C hX hCdim, hne, x, hx,
     hI, hΓ, genus_eq_zero_of_genus_eq_zero f' _ hg⟩
@@ -235,8 +237,8 @@ theorem isRationalTail_of_finrank_globalSections_intersection_eq_one
 /-- **An invertible module of negative degree on a curve has negative degree on some reduced
 component.** By [Stacks, Tag 0AYW] the degree is the multiplicity-weighted sum of the degrees on
 the reduced one-dimensional components, and multiplicities are nonnegative. -/
-theorem exists_componentDegree_neg_of_invertibleCurveDegree_neg {Y : Scheme.{u}}
-    (g : Y ⟶ Spec (.of k)) [IsProper g] (hdim : topologicalKrullDim Y ≤ 1) (L : Y.Modules)
+theorem exists_componentDegree_neg_of_invertibleCurveDegree_neg {Y : AlgebraicGeometry.Scheme.{u}}
+    (g : Y ⟶ AlgebraicGeometry.Spec (.of k)) [AlgebraicGeometry.IsProper g] (hdim : topologicalKrullDim Y ≤ 1) (L : Y.Modules)
     [SheafOfModules.IsInvertible Y.presheaf Y.ringCatSheaf.property L]
     (hneg : invertibleCurveDegree k g hdim L < 0) :
     ∃ ξ : Stacks.AlgebraicGeometry.ComponentDegrees.genericPointsOne Y,
@@ -247,7 +249,7 @@ theorem exists_componentDegree_neg_of_invertibleCurveDegree_neg {Y : Scheme.{u}}
     at hneg
   by_contra hcon
   push Not at hcon
-  have : IsNoetherian Y :=
+  have : AlgebraicGeometry.IsNoetherian Y :=
     Stacks.AlgebraicGeometry.ComponentDegrees.isNoetherian_of_isProper_over_field k g
   have : Finite (Stacks.AlgebraicGeometry.ComponentDegrees.genericPointsOne Y) :=
     (Stacks.AlgebraicGeometry.ComponentDegrees.finite_genericPointsOne Y).to_subtype
@@ -256,14 +258,14 @@ theorem exists_componentDegree_neg_of_invertibleCurveDegree_neg {Y : Scheme.{u}}
 /-- **The degree of an invertible module is unchanged by an isomorphism of curves over `k`.**
 This is [Stacks, Tag 0B59] for the trivial extension `k = k`, the isomorphism being a base change
 along the identity of `Spec k`. -/
-theorem invertibleCurveDegree_pullback_of_isIso {A B : Scheme.{u}} (e : A ⟶ B) [IsIso e]
-    (g : B ⟶ Spec (.of k)) [IsProper g] (hA : topologicalKrullDim A ≤ 1)
+theorem invertibleCurveDegree_pullback_of_isIso {A B : AlgebraicGeometry.Scheme.{u}} (e : A ⟶ B) [IsIso e]
+    (g : B ⟶ AlgebraicGeometry.Spec (.of k)) [AlgebraicGeometry.IsProper g] (hA : topologicalKrullDim A ≤ 1)
     (hB : topologicalKrullDim B ≤ 1) (L : B.Modules)
     [SheafOfModules.IsInvertible B.presheaf B.ringCatSheaf.property L] :
-    invertibleCurveDegree k (e ≫ g) hA ((Scheme.Modules.pullback e).obj L) =
+    invertibleCurveDegree k (e ≫ g) hA ((AlgebraicGeometry.Scheme.Modules.pullback e).obj L) =
       invertibleCurveDegree k g hB L := by
-  have hsq : IsPullback e (e ≫ g) g (Spec.map (CommRingCat.ofHom (algebraMap k k))) := by
-    rw [show Spec.map (CommRingCat.ofHom (algebraMap k k)) = 𝟙 (Spec (.of k)) by simp]
+  have hsq : IsPullback e (e ≫ g) g (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k k))) := by
+    rw [show AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k k)) = 𝟙 (AlgebraicGeometry.Spec (.of k)) by simp]
     exact IsPullback.of_horiz_isIso ⟨by simp⟩
   rw [invertibleCurveDegree_eq_curveDegree, invertibleCurveDegree_eq_curveDegree]
   exact curveDegree_baseChange_field k k e (e ≫ g) g hsq hB L 1
@@ -273,18 +275,18 @@ For a closed subscheme `Y` of `X` and a one-dimensional component `ξ` of `Y`, t
 the composite closed immersion is an integral one-dimensional closed subscheme of `X` contained
 in `Y`, and the degree over `k` of an invertible `ℳ` restricted to `C` is its component degree on
 `Y`. -/
-theorem exists_idealSheafData_componentDegree [IsProper (X ↘ Spec (.of k))]
+theorem exists_idealSheafData_componentDegree [AlgebraicGeometry.IsProper (X ↘ AlgebraicGeometry.Spec (.of k))]
     (Y : X.IdealSheafData) (hYdim : topologicalKrullDim Y.subscheme ≤ 1) (M : X.Modules)
     [SheafOfModules.IsInvertible X.presheaf X.ringCatSheaf.property M]
     (ξ : Stacks.AlgebraicGeometry.ComponentDegrees.genericPointsOne Y.subscheme) :
-    ∃ (C : X.IdealSheafData) (_ : IsIntegral C.subscheme)
+    ∃ (C : X.IdealSheafData) (_ : AlgebraicGeometry.IsIntegral C.subscheme)
       (hCdim : topologicalKrullDim C.subscheme = 1),
       (C.support : Set X) ⊆ Y.support ∧
-        invertibleCurveDegree k (C.subschemeι ≫ (X ↘ Spec (.of k))) hCdim.le
-            ((Scheme.Modules.pullback C.subschemeι).obj M) =
+        invertibleCurveDegree k (C.subschemeι ≫ (X ↘ AlgebraicGeometry.Spec (.of k))) hCdim.le
+            ((AlgebraicGeometry.Scheme.Modules.pullback C.subschemeι).obj M) =
           Stacks.AlgebraicGeometry.ComponentDegrees.componentDegree k
-            (Y.subschemeι ≫ (X ↘ Spec (.of k))) hYdim
-            ((Scheme.Modules.pullback Y.subschemeι).obj M) 1 ξ := by
+            (Y.subschemeι ≫ (X ↘ AlgebraicGeometry.Spec (.of k))) hYdim
+            ((AlgebraicGeometry.Scheme.Modules.pullback Y.subschemeι).obj M) 1 ξ := by
   let ρ := Stacks.AlgebraicGeometry.ComponentDegrees.reducedComponentι Y.subscheme ξ
   let j := ρ ≫ Y.subschemeι
   let C := j.ker
@@ -292,7 +294,7 @@ theorem exists_idealSheafData_componentDegree [IsProper (X ↘ Spec (.of k))]
     asIso j.toImage
   have he : e.hom ≫ C.subschemeι = j := j.toImage_imageι
   have := Stacks.AlgebraicGeometry.ComponentDegrees.isIntegral_reducedComponent Y.subscheme ξ
-  have : IsIntegral C.subscheme := IsIntegral.of_isIso e.hom
+  have : AlgebraicGeometry.IsIntegral C.subscheme := AlgebraicGeometry.IsIntegral.of_isIso e.hom
   have hdimρ := Stacks.AlgebraicGeometry.ComponentDegrees.topologicalKrullDim_reducedComponent
     Y.subscheme ξ
   have hCdim : topologicalKrullDim C.subscheme = 1 := by
@@ -307,17 +309,17 @@ theorem exists_idealSheafData_componentDegree [IsProper (X ↘ Spec (.of k))]
     rw [hc]
     rfl
   refine ⟨C, inferInstance, hCdim, hsub, ?_⟩
-  rw [← invertibleCurveDegree_pullback_of_isIso e.hom (C.subschemeι ≫ (X ↘ Spec (.of k)))
-    hdimρ.le hCdim.le ((Scheme.Modules.pullback C.subschemeι).obj M)]
-  have hg : e.hom ≫ C.subschemeι ≫ (X ↘ Spec (.of k)) =
-      ρ ≫ Y.subschemeι ≫ (X ↘ Spec (.of k)) := by
+  rw [← invertibleCurveDegree_pullback_of_isIso e.hom (C.subschemeι ≫ (X ↘ AlgebraicGeometry.Spec (.of k)))
+    hdimρ.le hCdim.le ((AlgebraicGeometry.Scheme.Modules.pullback C.subschemeι).obj M)]
+  have hg : e.hom ≫ C.subschemeι ≫ (X ↘ AlgebraicGeometry.Spec (.of k)) =
+      ρ ≫ Y.subschemeι ≫ (X ↘ AlgebraicGeometry.Spec (.of k)) := by
     rw [← Category.assoc, he]
     rfl
-  have iso : (Scheme.Modules.pullback e.hom).obj ((Scheme.Modules.pullback C.subschemeι).obj M) ≅
-      (Scheme.Modules.pullback ρ).obj ((Scheme.Modules.pullback Y.subschemeι).obj M) :=
-    (Scheme.Modules.pullbackComp e.hom C.subschemeι).app M ≪≫
-      (Scheme.Modules.pullbackCongr he).app M ≪≫
-      ((Scheme.Modules.pullbackComp ρ Y.subschemeι).app M).symm
+  have iso : (AlgebraicGeometry.Scheme.Modules.pullback e.hom).obj ((AlgebraicGeometry.Scheme.Modules.pullback C.subschemeι).obj M) ≅
+      (AlgebraicGeometry.Scheme.Modules.pullback ρ).obj ((AlgebraicGeometry.Scheme.Modules.pullback Y.subschemeι).obj M) :=
+    (AlgebraicGeometry.Scheme.Modules.pullbackComp e.hom C.subschemeι).app M ≪≫
+      (AlgebraicGeometry.Scheme.Modules.pullbackCongr he).app M ≪≫
+      ((AlgebraicGeometry.Scheme.Modules.pullbackComp ρ Y.subschemeι).app M).symm
   unfold Stacks.AlgebraicGeometry.ComponentDegrees.componentDegree
   rw [← invertibleCurveDegree_eq_curveDegree, invertibleCurveDegree_eq_of_iso k _ _ iso]
   congr 1
@@ -325,3 +327,4 @@ theorem exists_idealSheafData_componentDegree [IsProper (X ↘ Spec (.of k))]
 end AlgebraicGeometry
 
 end
+end Stacks

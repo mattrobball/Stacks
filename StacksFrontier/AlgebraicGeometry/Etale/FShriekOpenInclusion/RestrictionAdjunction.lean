@@ -38,45 +38,47 @@ This is the first part of the construction of the extension-by-zero monomorphism
 * [Stacks Project, Tag 0F53](https://stacks.math.columbia.edu/tag/0F53)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite TopologicalSpace
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite TopologicalSpace
 
 universe u v
 
 namespace AlgebraicGeometry.SmallEtale
+open scoped _root_.AlgebraicGeometry
 
 /-- An open immersion of a big étale site, viewed as an object of the small étale site of its
 target. -/
 public abbrev openSiteObject (B : BigEtaleSite.{u}) {X' X : B.Scheme} (j : X' ⟶ X)
-    [IsOpenImmersion (B.inclusion.map j)] : SmallEtale B X.obj X.property :=
-  ⟨Over.mk j, inferInstanceAs (Etale (B.inclusion.map j))⟩
+    [AlgebraicGeometry.IsOpenImmersion (B.inclusion.map j)] : SmallEtale B X.obj X.property :=
+  ⟨Over.mk j, inferInstanceAs (AlgebraicGeometry.Etale (B.inclusion.map j))⟩
 
 /-- Post-composition with an open immersion `j : X' ⟶ X`, as a functor from the small étale
 site of `X'` to the small étale site of `X`. -/
 private noncomputable def postcompose (B : BigEtaleSite.{u}) {X' X : B.Scheme} (j : X' ⟶ X)
-    [IsOpenImmersion (B.inclusion.map j)] :
+    [AlgebraicGeometry.IsOpenImmersion (B.inclusion.map j)] :
     SmallEtale B X'.obj X'.property ⥤ SmallEtale B X.obj X.property :=
   smallEtalePostcompose B X.obj X.property (openSiteObject B j)
 
 private theorem postcompose_incl (B : BigEtaleSite.{u}) {X' X : B.Scheme} (j : X' ⟶ X)
-    [IsOpenImmersion (B.inclusion.map j)] :
+    [AlgebraicGeometry.IsOpenImmersion (B.inclusion.map j)] :
     postcompose B j ⋙ SmallEtale.inclusion B X.obj X.property =
       SmallEtale.inclusion B X'.obj X'.property ⋙ Over.map j := rfl
 
 private instance postcompose_preservesPullbacks (B : BigEtaleSite.{u}) {X' X : B.Scheme}
-    (j : X' ⟶ X) [IsOpenImmersion (B.inclusion.map j)] :
+    (j : X' ⟶ X) [AlgebraicGeometry.IsOpenImmersion (B.inclusion.map j)] :
     PreservesLimitsOfShape WalkingCospan (postcompose B j) :=
   preservesPullbacks_smallEtalePostcompose B X.obj X.property (openSiteObject B j)
 
 private instance postcompose_isContinuous (B : BigEtaleSite.{u}) {X' X : B.Scheme} (j : X' ⟶ X)
-    [IsOpenImmersion (B.inclusion.map j)] :
+    [AlgebraicGeometry.IsOpenImmersion (B.inclusion.map j)] :
     (postcompose B j).IsContinuous
       (SmallEtale.topology B X'.obj X'.property) (SmallEtale.topology B X.obj X.property) :=
   smallEtalePostcompose_isContinuous B X.obj X.property (openSiteObject B j)
 
 private def openBaseChangeMap (B : BigEtaleSite.{u}) {X' X : B.Scheme}
-    (j : X' ⟶ X) [IsOpenImmersion (B.inclusion.map j)]
+    (j : X' ⟶ X) [AlgebraicGeometry.IsOpenImmersion (B.inclusion.map j)]
     (W : SmallEtale B X.obj X.property) :
     (postcompose B j).obj ((smallEtaleBaseChange B j).obj W) ⟶ W :=
   letI := hasPullbacks_bigEtaleSite B
@@ -87,20 +89,20 @@ private def openBaseChangeMap (B : BigEtaleSite.{u}) {X' X : B.Scheme}
       exact pullback.condition))
 
 private theorem openBaseChangeMap_isOpenImmersion (B : BigEtaleSite.{u})
-    {X' X : B.Scheme} (j : X' ⟶ X) [IsOpenImmersion (B.inclusion.map j)]
+    {X' X : B.Scheme} (j : X' ⟶ X) [AlgebraicGeometry.IsOpenImmersion (B.inclusion.map j)]
     (W : SmallEtale B X.obj X.property) :
-    IsOpenImmersion ((SmallEtale.toScheme B X.obj X.property).map
+    AlgebraicGeometry.IsOpenImmersion ((SmallEtale.toScheme B X.obj X.property).map
       (openBaseChangeMap B j W)) := by
   let := hasPullbacks_bigEtaleSite B
   let : PreservesLimitsOfShape WalkingCospan B.inclusion :=
     preservesPullbacks_bigEtaleSiteInclusion B
-  change IsOpenImmersion (B.inclusion.map (pullback.fst W.obj.hom j))
+  change AlgebraicGeometry.IsOpenImmersion (B.inclusion.map (pullback.fst W.obj.hom j))
   exact MorphismProperty.of_isPullback
     (IsPullback.map B.inclusion (IsPullback.of_hasPullback W.obj.hom j).flip)
-    (show IsOpenImmersion (B.inclusion.map j) from inferInstance)
+    (show AlgebraicGeometry.IsOpenImmersion (B.inclusion.map j) from inferInstance)
 
 private theorem openBaseChangeMap_range (B : BigEtaleSite.{u})
-    {X' X : B.Scheme} (j : X' ⟶ X) [IsOpenImmersion (B.inclusion.map j)]
+    {X' X : B.Scheme} (j : X' ⟶ X) [AlgebraicGeometry.IsOpenImmersion (B.inclusion.map j)]
     (W : SmallEtale B X.obj X.property) :
     Set.range ((SmallEtale.toScheme B X.obj X.property).map
       (openBaseChangeMap B j W)).base =
@@ -122,16 +124,16 @@ private theorem openBaseChangeMap_range (B : BigEtaleSite.{u})
   constructor
   · rintro ⟨z, rfl⟩
     refine ⟨(B.inclusion.map (pullback.snd W.obj.hom j)).base z, ?_⟩
-    have h := congrArg (fun q : Scheme.Hom _ _ => q.base z) hp.w
-    simpa [Scheme.Hom.comp_base, TopCat.coe_comp] using h.symm
+    have h := congrArg (fun q : AlgebraicGeometry.Scheme.Hom _ _ => q.base z) hp.w
+    simpa [AlgebraicGeometry.Scheme.Hom.comp_base, TopCat.coe_comp] using h.symm
   · rintro ⟨y, hy⟩
-    obtain ⟨z, hz₁, hz₂⟩ := Scheme.exists_preimage_of_isPullback hp x y hy.symm
+    obtain ⟨z, hz₁, hz₂⟩ := AlgebraicGeometry.Scheme.exists_preimage_of_isPullback hp x y hy.symm
     exact ⟨z, hz₁⟩
 
 /-- Post-composition with an open immersion `j : X' ⟶ X` of a big étale site is left adjoint
 to base change along it, as functors between the corresponding small étale sites. -/
 public noncomputable def smallEtalePostcomposeAdjunction (B : BigEtaleSite.{u})
-    {X' X : B.Scheme} (j : X' ⟶ X) [IsOpenImmersion (B.inclusion.map j)] :
+    {X' X : B.Scheme} (j : X' ⟶ X) [AlgebraicGeometry.IsOpenImmersion (B.inclusion.map j)] :
     smallEtalePostcompose B X.obj X.property (openSiteObject B j) ⊣
       smallEtaleBaseChange B j :=
   (Over.mapPullbackAdj j).restrictFullyFaithful
@@ -141,12 +143,12 @@ public noncomputable def smallEtalePostcomposeAdjunction (B : BigEtaleSite.{u})
     (eqToIso (smallEtaleBaseChange_comp_inclusion B j).symm)
 
 private noncomputable abbrev adj (B : BigEtaleSite.{u}) {X' X : B.Scheme} (j : X' ⟶ X)
-    [IsOpenImmersion (B.inclusion.map j)] :
+    [AlgebraicGeometry.IsOpenImmersion (B.inclusion.map j)] :
     postcompose B j ⊣ smallEtaleBaseChange B j :=
   smallEtalePostcomposeAdjunction B j
 
 private theorem openBaseChangeMap_naturality (B : BigEtaleSite.{u})
-    {X' X : B.Scheme} (j : X' ⟶ X) [IsOpenImmersion (B.inclusion.map j)]
+    {X' X : B.Scheme} (j : X' ⟶ X) [AlgebraicGeometry.IsOpenImmersion (B.inclusion.map j)]
     (W₁ W₂ : SmallEtale B X.obj X.property) (g : W₁ ⟶ W₂) :
     (postcompose B j).map ((smallEtaleBaseChange B j).map g) ≫
         openBaseChangeMap B j W₂ = openBaseChangeMap B j W₁ ≫ g := by
@@ -156,7 +158,7 @@ private theorem openBaseChangeMap_naturality (B : BigEtaleSite.{u})
 of its small-étale site morphism, at every coefficient universe. -/
 public instance openInclusionSheafPushforward_isRightAdjoint
     (B : BigEtaleSite.{u}) {X' X : B.Scheme} (j : X' ⟶ X)
-    [IsOpenImmersion (B.inclusion.map j)] :
+    [AlgebraicGeometry.IsOpenImmersion (B.inclusion.map j)] :
     ((smallEtaleBaseChange B j).sheafPushforwardContinuous AddCommGrpCat.{v}
       (SmallEtale.topology B X.obj X.property)
       (SmallEtale.topology B X'.obj X'.property)).IsRightAdjoint := by
@@ -169,7 +171,7 @@ public instance openInclusionSheafPushforward_isRightAdjoint
     (SmallEtale.topology B X.obj X.property)).isRightAdjoint
 
 private noncomputable def openRestrictionIso (B : BigEtaleSite.{u})
-    {X' X : B.Scheme} (j : X' ⟶ X) [IsOpenImmersion (B.inclusion.map j)] :
+    {X' X : B.Scheme} (j : X' ⟶ X) [AlgebraicGeometry.IsOpenImmersion (B.inclusion.map j)] :
     (postcompose B j).sheafPushforwardContinuous AddCommGrpCat.{v}
         (SmallEtale.topology B X'.obj X'.property)
         (SmallEtale.topology B X.obj X.property) ≅
@@ -196,7 +198,7 @@ private noncomputable def openRestrictionIso (B : BigEtaleSite.{u})
   exact Adjunction.leftAdjointUniq adj₁ adj₂
 
 private theorem openRestrictionIso_unit_app (B : BigEtaleSite.{u})
-    {X' X : B.Scheme} (j : X' ⟶ X) [IsOpenImmersion (B.inclusion.map j)]
+    {X' X : B.Scheme} (j : X' ⟶ X) [AlgebraicGeometry.IsOpenImmersion (B.inclusion.map j)]
     (F : Sheaf (SmallEtale.topology B X.obj X.property) AddCommGrpCat.{v})
     (W : SmallEtale B X.obj X.property) (s : F.obj.obj (op W)) :
     ((openRestrictionIso B j).hom.app F).hom.app
@@ -233,7 +235,7 @@ private theorem openRestrictionIso_unit_app (B : BigEtaleSite.{u})
     (Adjunction.unit_leftAdjointUniq_hom_app adj₁ adj₂ F)
 
 private theorem supportSection_iso_app_eq
-    (B : BigEtaleSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+    (B : BigEtaleSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     (F G : Sheaf (SmallEtale.topology B S hS) AddCommGrpCat.{v})
     (e : F ≅ G) (U : SmallEtale B S hS) (s : F.obj.obj (op U)) :
     SmallEtale.supportSection B S hS G U
@@ -250,7 +252,7 @@ private theorem supportSection_iso_app_eq
     rwa [hs] at h
 
 private theorem supportSection_postcompose_eq (B : BigEtaleSite.{u})
-    {X' X : B.Scheme} (j : X' ⟶ X) [IsOpenImmersion (B.inclusion.map j)]
+    {X' X : B.Scheme} (j : X' ⟶ X) [AlgebraicGeometry.IsOpenImmersion (B.inclusion.map j)]
     (F : Sheaf (SmallEtale.topology B X.obj X.property) AddCommGrpCat.{v})
     (U : SmallEtale B X'.obj X'.property)
     (s : F.obj.obj (op ((postcompose B j).obj U))) :
@@ -284,8 +286,8 @@ private theorem supportSection_postcompose_eq (B : BigEtaleSite.{u})
     · rintro ⟨V, g, hg, hW, hz⟩
       let V' : SmallEtale B X'.obj X'.property :=
         ⟨Over.mk (g.hom.left ≫ U.obj.hom), by
-          change IsOpenImmersion (B.inclusion.map g.hom.left) at hg
-          have : IsOpenImmersion (B.inclusion.map g.hom.left) := hg
+          change AlgebraicGeometry.IsOpenImmersion (B.inclusion.map g.hom.left) at hg
+          have : AlgebraicGeometry.IsOpenImmersion (B.inclusion.map g.hom.left) := hg
           exact B.etale_map_comp g.hom.left U.obj.hom inferInstance U.property⟩
       let g' : V' ⟶ U := CategoryTheory.ObjectProperty.homMk
         (Over.homMk g.hom.left (by rfl))
@@ -299,8 +301,8 @@ private theorem supportSection_postcompose_eq (B : BigEtaleSite.{u})
         apply Over.OverMorphism.ext
         rfl
       refine ⟨V', g', ?_, ?_, ?_⟩
-      · change IsOpenImmersion (B.inclusion.map g.hom.left) at hg
-        change IsOpenImmersion (B.inclusion.map g.hom.left)
+      · change AlgebraicGeometry.IsOpenImmersion (B.inclusion.map g.hom.left) at hg
+        change AlgebraicGeometry.IsOpenImmersion (B.inclusion.map g.hom.left)
         simpa [g'] using hg
       · exact hW
       · have hinj : Function.Injective (F.obj.map eV.hom.op) :=
@@ -322,7 +324,7 @@ private theorem supportSection_postcompose_eq (B : BigEtaleSite.{u})
 
 /-- A point whose image lies in the zero-open of `s` lies in the zero-open of its restriction. -/
 private theorem mem_zeroOpen_restrict_of_map_mem (B : BigEtaleSite.{u})
-    (S : Scheme.{u}) (hS : B.Contains S)
+    (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     (F : Sheaf (SmallEtale.topology B S hS) AddCommGrpCat.{v})
     (U U' : SmallEtale B S hS) (φ : U' ⟶ U) (s : F.obj.obj (op U))
     (x : (SmallEtale.toScheme B S hS).obj U')
@@ -341,8 +343,8 @@ private theorem mem_zeroOpen_restrict_of_map_mem (B : BigEtaleSite.{u})
     let : PreservesLimitsOfShape WalkingCospan T :=
       preservesPullbacks_smallEtaleToScheme B S hS
     exact IsPullback.map T (IsPullback.of_hasPullback g φ)
-  let : IsOpenImmersion (T.map p₂) := by
-    let : IsOpenImmersion (T.map g) := hg
+  let : AlgebraicGeometry.IsOpenImmersion (T.map p₂) := by
+    let : AlgebraicGeometry.IsOpenImmersion (T.map g) := hg
     exact MorphismProperty.of_isPullback hpb hg
   have hzero' : F.obj.map p₂.op (F.obj.map φ.op s) = 0 := by
     calc
@@ -359,11 +361,11 @@ private theorem mem_zeroOpen_restrict_of_map_mem (B : BigEtaleSite.{u})
   have himage := (SmallEtale.map_eq_zero_iff_le_zeroOpen
     B S hS F U' (F.obj.map φ.op s) (pullback g φ) p₂).mp hzero'
   obtain ⟨y, hy⟩ : (T.map φ).base x ∈ Set.range (T.map g).base := hWr ▸ hxW
-  obtain ⟨z, hz₁, hz₂⟩ := Scheme.exists_preimage_of_isPullback hpb y x hy
+  obtain ⟨z, hz₁, hz₂⟩ := AlgebraicGeometry.Scheme.exists_preimage_of_isPullback hpb y x hy
   exact himage ⟨z, hz₂⟩
 
 private theorem supportSection_restrict_subset (B : BigEtaleSite.{u})
-    (S : Scheme.{u}) (hS : B.Contains S)
+    (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     (F : Sheaf (SmallEtale.topology B S hS) AddCommGrpCat.{v})
     (U U' : SmallEtale B S hS) (φ : U' ⟶ U)
     (s : F.obj.obj (op U)) :
@@ -383,10 +385,10 @@ private theorem supportSection_restrict_subset (B : BigEtaleSite.{u})
   exact hx (mem_zeroOpen_restrict_of_map_mem B S hS F U U' φ s x hxZ)
 
 private theorem supportSection_restrict_eq (B : BigEtaleSite.{u})
-    (S : Scheme.{u}) (hS : B.Contains S)
+    (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     (F : Sheaf (SmallEtale.topology B S hS) AddCommGrpCat.{v})
     (U U' : SmallEtale B S hS) (φ : U' ⟶ U)
-    [IsOpenImmersion ((SmallEtale.toScheme B S hS).map φ)]
+    [AlgebraicGeometry.IsOpenImmersion ((SmallEtale.toScheme B S hS).map φ)]
     (s : F.obj.obj (op U)) :
     SmallEtale.supportSection B S hS F U'
         (F.obj.map φ.op s) =
@@ -405,17 +407,17 @@ private theorem supportSection_restrict_eq (B : BigEtaleSite.{u})
       rcases hW with ⟨V, g, hg, hWr, hzero⟩
       have hzeroComp : F.obj.map (g ≫ φ).op s = 0 := by
         simpa only [op_comp, F.obj.map_comp, ConcreteCategory.comp_apply] using hzero
-      have hcompOpen : IsOpenImmersion (T.map (g ≫ φ)) := by
-        change IsOpenImmersion (T.map g ≫ T.map φ)
+      have hcompOpen : AlgebraicGeometry.IsOpenImmersion (T.map (g ≫ φ)) := by
+        change AlgebraicGeometry.IsOpenImmersion (T.map g ≫ T.map φ)
         infer_instance
-      let : IsOpenImmersion (T.map (g ≫ φ)) := hcompOpen
+      let : AlgebraicGeometry.IsOpenImmersion (T.map (g ≫ φ)) := hcompOpen
       have himage := (SmallEtale.map_eq_zero_iff_le_zeroOpen
         B S hS F U s V (g ≫ φ)).mp hzeroComp
       intro x hx
       have hxg : x ∈ Set.range (T.map g).base := hWr ▸ hx
       change φs.base x ∈ (Z : Set (T.obj U))
       have hxcomp : φs.base x ∈ Set.range (T.map (g ≫ φ)).base := by
-        rw [T.map_comp, Scheme.Hom.comp_base, TopCat.coe_comp, Set.range_comp]
+        rw [T.map_comp, AlgebraicGeometry.Scheme.Hom.comp_base, TopCat.coe_comp, Set.range_comp]
         exact ⟨x, hxg, rfl⟩
       exact himage hxcomp
     · intro x hx
@@ -426,12 +428,12 @@ private theorem supportSection_restrict_eq (B : BigEtaleSite.{u})
   simp [Q, Set.preimage_compl]
 
 private noncomputable def extendSupportedSection
-    (B : BigEtaleSite.{u}) (X : Scheme.{u}) (hX : B.Contains X)
+    (B : BigEtaleSite.{u}) (X : AlgebraicGeometry.Scheme.{u}) (hX : B.Contains X)
     (F : Sheaf (SmallEtale.topology B X hX) AddCommGrpCat.{v})
-    (U U' : SmallEtale B X hX) (φ : U' ⟶ U) (Z' : Scheme.{u})
+    (U U' : SmallEtale B X hX) (φ : U' ⟶ U) (Z' : AlgebraicGeometry.Scheme.{u})
     (i : Z' ⟶ (SmallEtale.toScheme B X hX).obj U')
-    [IsClosedImmersion i]
-    [IsClosedImmersion (i ≫ (SmallEtale.toScheme B X hX).map φ)]
+    [AlgebraicGeometry.IsClosedImmersion i]
+    [AlgebraicGeometry.IsClosedImmersion (i ≫ (SmallEtale.toScheme B X hX).map φ)]
     (s' : {s : F.obj.obj (op U') //
       SmallEtale.supportSection B X hX F U' s ⊆ Set.range i.base}) :
     {s : F.obj.obj (op U) //
@@ -440,13 +442,13 @@ private noncomputable def extendSupportedSection
   (SmallEtale.supportedSectionsEquiv B X hX F U U' φ Z' i).symm s'
 
 private theorem extendSupportedSection_restrict
-    (B : BigEtaleSite.{u}) (X : Scheme.{u}) (hX : B.Contains X)
+    (B : BigEtaleSite.{u}) (X : AlgebraicGeometry.Scheme.{u}) (hX : B.Contains X)
     (F : Sheaf (SmallEtale.topology B X hX) AddCommGrpCat.{v})
-    (U U' : SmallEtale B X hX) (φ : U' ⟶ U) [IsOpenImmersion
-      ((SmallEtale.toScheme B X hX).map φ)] (Z' : Scheme.{u})
+    (U U' : SmallEtale B X hX) (φ : U' ⟶ U) [AlgebraicGeometry.IsOpenImmersion
+      ((SmallEtale.toScheme B X hX).map φ)] (Z' : AlgebraicGeometry.Scheme.{u})
     (i : Z' ⟶ (SmallEtale.toScheme B X hX).obj U')
-    [IsClosedImmersion i]
-    [IsClosedImmersion (i ≫ (SmallEtale.toScheme B X hX).map φ)]
+    [AlgebraicGeometry.IsClosedImmersion i]
+    [AlgebraicGeometry.IsClosedImmersion (i ≫ (SmallEtale.toScheme B X hX).map φ)]
     (s' : {s : F.obj.obj (op U') //
       SmallEtale.supportSection B X hX F U' s ⊆ Set.range i.base}) :
     F.obj.map φ.op (extendSupportedSection B X hX F U U' φ Z' i s').val = s'.val := by
@@ -480,13 +482,13 @@ private theorem extendSupportedSection_restrict
     _ = s'.val := hEval
 
 private theorem supportSection_extendSupportedSection_eq
-    (B : BigEtaleSite.{u}) (X : Scheme.{u}) (hX : B.Contains X)
+    (B : BigEtaleSite.{u}) (X : AlgebraicGeometry.Scheme.{u}) (hX : B.Contains X)
     (F : Sheaf (SmallEtale.topology B X hX) AddCommGrpCat.{v})
-    (U U' : SmallEtale B X hX) (φ : U' ⟶ U) [IsOpenImmersion
-      ((SmallEtale.toScheme B X hX).map φ)] (Z' : Scheme.{u})
+    (U U' : SmallEtale B X hX) (φ : U' ⟶ U) [AlgebraicGeometry.IsOpenImmersion
+      ((SmallEtale.toScheme B X hX).map φ)] (Z' : AlgebraicGeometry.Scheme.{u})
     (i : Z' ⟶ (SmallEtale.toScheme B X hX).obj U')
-    [IsClosedImmersion i]
-    [IsClosedImmersion (i ≫ (SmallEtale.toScheme B X hX).map φ)]
+    [AlgebraicGeometry.IsClosedImmersion i]
+    [AlgebraicGeometry.IsClosedImmersion (i ≫ (SmallEtale.toScheme B X hX).map φ)]
     (s' : {s : F.obj.obj (op U') //
       SmallEtale.supportSection B X hX F U' s ⊆ Set.range i.base}) :
     SmallEtale.supportSection B X hX F U
@@ -526,3 +528,4 @@ private theorem supportSection_extendSupportedSection_eq
 end AlgebraicGeometry.SmallEtale
 
 end
+end Stacks

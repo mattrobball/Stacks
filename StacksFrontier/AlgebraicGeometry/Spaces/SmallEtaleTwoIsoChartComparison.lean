@@ -73,13 +73,15 @@ direct images.
 * [Stacks Project, Tag 03ED](https://stacks.math.columbia.edu/tag/03ED)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 section Corepresentability
 
@@ -204,7 +206,7 @@ end Corepresentability
 
 section ChartComparison
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **The small étale topology of an algebraic space is subcanonical.** Every presheaf on the
 site of étale scheme charts of an algebraic space represented by a chart is a sheaf. -/
@@ -216,7 +218,7 @@ theorem smallEtaleTopology_subcanonical (X : AlgebraicSpaces B S hS) :
   let J := BigFppfOver.topology B S hS
   let π := CostructuredArrow.proj yoneda X.obj
   let K := π.restrictedTopology J
-  have hloc := Presheaf.IsSheaf.exists_sheafEquivalence_costructuredArrow_yoneda
+  have hloc := CategoryTheory.Presheaf.IsSheaf.exists_sheafEquivalence_costructuredArrow_yoneda
     X.property.isSheaf
   let : K.Subcanonical := by
     apply GrothendieckTopology.Subcanonical.of_isSheaf_yoneda_obj
@@ -230,14 +232,14 @@ theorem smallEtaleTopology_subcanonical (X : AlgebraicSpaces B S hS) :
     refine ⟨?_⟩
     rintro U ⟨d, hd⟩
     have hp := IsPullback.of_isLimit_cone (isLimitOfPreserves π d.isLimit)
-    have he : Etale ((BigFppfOver.toScheme B S hS).map
+    have he : AlgebraicGeometry.Etale ((BigFppfOver.toScheme B S hS).map
         (d.diag.map WalkingCospan.Hom.inr).left) :=
       etale_of_etale_charts B S hS _ _ (hd .right) (hd .one) _ (CostructuredArrow.w _)
-    have hep : Etale ((BigFppfOver.toScheme B S hS).map
+    have hep : AlgebraicGeometry.Etale ((BigFppfOver.toScheme B S hS).map
         (d.π.app WalkingCospan.left).left) :=
       MorphismProperty.of_isPullback (hp.flip.map (BigFppfOver.toScheme B S hS)) he
     change (IsEtaleChart B S hS X.obj) U
-    change (MorphismProperty.inverseImage (@Etale.{u})
+    change (MorphismProperty.inverseImage (@AlgebraicGeometry.Etale.{u})
       (BigFppfOver.toScheme B S hS)).presheaf
       (((Functor.const WalkingCospan).obj U).obj WalkingCospan.left).hom
     rw [← CostructuredArrow.w (d.π.app WalkingCospan.left)]
@@ -316,3 +318,4 @@ end ChartComparison
 end AlgebraicGeometry.Space
 
 end
+end Stacks

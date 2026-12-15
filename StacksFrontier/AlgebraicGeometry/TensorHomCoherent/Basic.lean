@@ -104,9 +104,9 @@ statement. -/
 theorem isCoherent_sheafInternalHom_of_isCoherent {Y : Type u} [TopologicalSpace Y]
     (O : Sheaf (Opens.grothendieckTopology Y) CommRingCat.{u})
     (F G : SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf (spaceRingedSite O).O))
-    [_root_.SheafOfModules.IsCoherent F] [_root_.SheafOfModules.IsCoherent G] :
-    _root_.SheafOfModules.IsCoherent (sheafInternalHom (spaceRingedSite O) F G) :=
-  have := _root_.isFinitePresentation_of_isCoherent F
+    [Root.SheafOfModules.IsCoherent F] [Root.SheafOfModules.IsCoherent G] :
+    Root.SheafOfModules.IsCoherent (sheafInternalHom (spaceRingedSite O) F G) :=
+  have := isFinitePresentation_of_isCoherent F
   isCoherent_sheafInternalHom' O F G
 
 /-- `isCoherent_sheafInternalHom_of_isCoherent` for the coherence predicate of
@@ -135,8 +135,8 @@ This is `isCoherent_sheafInternalHom_of_isCoherent` at the site of opens of `X` 
 structure sheaf; the Noetherian condition is the source's and is not used. -/
 @[stacks 01Y2 "sheaf-hom, as the source states it: locally Noetherian scheme"]
 theorem isCoherent_sheafHom (X : Scheme.{u}) [IsLocallyNoetherian X] (F G : X.Modules)
-    [hF : _root_.SheafOfModules.IsCoherent F] [hG : _root_.SheafOfModules.IsCoherent G] :
-    _root_.SheafOfModules.IsCoherent (sheafInternalHom (spaceRingedSite X.sheaf) F G) :=
+    [hF : Root.SheafOfModules.IsCoherent F] [hG : Root.SheafOfModules.IsCoherent G] :
+    Root.SheafOfModules.IsCoherent (sheafInternalHom (spaceRingedSite X.sheaf) F G) :=
   @isCoherent_sheafInternalHom_of_isCoherent _ _ X.sheaf F G hF hG
 
 attribute [local instance] Stacks.AlgebraicGeometry.TensorHomCoherent.isCoherent_sheafHom
@@ -149,8 +149,8 @@ the `AlgebraicGeometry.Scheme.Modules.tensorObj` spelling of the tensor product;
 condition is the source's and is not used. -/
 @[stacks 01Y2 "tensor product, as the source states it: locally Noetherian scheme"]
 instance isCoherent_tensorObj (X : Scheme.{u}) [IsLocallyNoetherian X] (F G : X.Modules)
-    [hF : _root_.SheafOfModules.IsCoherent F] [hG : _root_.SheafOfModules.IsCoherent G] :
-    _root_.SheafOfModules.IsCoherent (Scheme.Modules.tensorObj F G) :=
+    [hF : Root.SheafOfModules.IsCoherent F] [hG : Root.SheafOfModules.IsCoherent G] :
+    Root.SheafOfModules.IsCoherent (Scheme.Modules.tensorObj F G) :=
   @AlgebraicGeometry.SheafOfModules.tensorSheaf_isCoherent X.toRingedSpace F G hF hG
 
 /-! ### A non-degenerate witness for both clauses -/
@@ -166,7 +166,7 @@ abbrev witnessModule : witnessScheme.Modules := SheafOfModules.unit witnessSchem
 
 /-- The witness module is coherent, with nothing assumed: `Spec ℤ` is locally Noetherian and the
 structure sheaf of a locally Noetherian scheme is coherent ([Stacks, Tag 01XZ]). -/
-theorem isCoherent_witnessModule : _root_.SheafOfModules.IsCoherent witnessModule :=
+theorem isCoherent_witnessModule : Root.SheafOfModules.IsCoherent witnessModule :=
   Stacks.AlgebraicGeometry.CoherentOfFiniteType.isCoherent_unit (X := witnessScheme)
 
 /-- **The sheaf-hom clause of [Stacks, Tag 01Y2] is not vacuous**: every binder of
@@ -176,14 +176,14 @@ available without the two coherence hypotheses — dropping either one leaves
 `SheafOfModules.IsCoherent (sheafInternalHom (spaceRingedSite O) F G)` unsynthesizable, as it
 must, since `SheafHom(𝒪_X, 𝒢) ≅ 𝒢` and `SheafHom(⊕_ℕ 𝒪_X, 𝒪_X) ≅ ∏_ℕ 𝒪_X`. -/
 theorem isCoherent_sheafHom_witness :
-    _root_.SheafOfModules.IsCoherent
+    Root.SheafOfModules.IsCoherent
       (sheafInternalHom (spaceRingedSite witnessScheme.sheaf) witnessModule witnessModule) :=
   have := isCoherent_witnessModule
   isCoherent_sheafHom witnessScheme witnessModule witnessModule
 
 /-- **The tensor clause of [Stacks, Tag 01Y2] is not vacuous**, by the same witness. -/
 theorem isCoherent_tensorObj_witness :
-    _root_.SheafOfModules.IsCoherent
+    Root.SheafOfModules.IsCoherent
       (Scheme.Modules.tensorObj witnessModule witnessModule) :=
   have := isCoherent_witnessModule
   isCoherent_tensorObj witnessScheme witnessModule witnessModule

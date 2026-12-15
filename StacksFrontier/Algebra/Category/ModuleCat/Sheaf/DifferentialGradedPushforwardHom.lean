@@ -119,13 +119,15 @@ source share the universe `a` because `𝒩` is a bimodule between them.
 * [Stacks Project, Tag 0FS1](https://stacks.math.columbia.edu/tag/0FS1)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe t a a' m m' s z v u v' u'
 
 namespace SheafOfModules
+open scoped _root_.SheafOfModules
 
 section SheafHom
 
@@ -487,3 +489,4 @@ end PushforwardHom
 end SheafOfModules
 
 end
+end Stacks

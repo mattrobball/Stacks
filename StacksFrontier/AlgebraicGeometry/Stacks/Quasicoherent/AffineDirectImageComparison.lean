@@ -62,13 +62,15 @@ monoidal for the strict structure (II), and to `g_{QCoh,*}` of Stacks 077A.
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u w
 
 namespace AlgebraicGeometry.Stack.AlgebraicStacks
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 section Modules
 
@@ -224,8 +226,8 @@ This is the base's
 `AlgebraicGeometry.Stack.AlgebraicStacks.quasicoherentDirectImageIsoAffineQuasicoherentPushforward`
 and the comparison of the two monoidal structures. -/
 theorem exists_ringHom_tensorFunctor_comp_quasicoherentDirectImage
-    (hΔ : Stack.IsAffineHom B (⊤_ Scheme.{u}) (contains_terminalScheme B)
-      (Stack.diagonal.{u, u, u + 1} B (⊤_ Scheme.{u}) (contains_terminalScheme B)
+    (hΔ : Stack.IsAffineHom B (⊤_ AlgebraicGeometry.Scheme.{u}) (contains_terminalScheme B)
+      (Stack.diagonal.{u, u, u + 1} B (⊤_ AlgebraicGeometry.Scheme.{u}) (contains_terminalScheme B)
         (viewOverIntegers B S hS (contains_terminalScheme B) 𝒳).val))
     (hU : IsAffineOver B S hS U) :
     ∃ hg : IsAffineHom B S hS g,
@@ -240,3 +242,4 @@ theorem exists_ringHom_tensorFunctor_comp_quasicoherentDirectImage
 end TensorFunctor
 
 end AlgebraicGeometry.Stack.AlgebraicStacks
+end Stacks

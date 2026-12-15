@@ -63,7 +63,7 @@ theorem firstChernComponentClass_eq_of_moduleIso (C : ChowSituation.{u}) {X : Sc
     (φ : M ≅ N) :
     firstChernComponentClass C p k M = firstChernComponentClass C p k N := by
   funext W hW hDim
-  let : IsIntegral W.subscheme := hW
+  let : AlgebraicGeometry.IsIntegral W.subscheme := hW
   let : IsLocallyNoetherian W.subscheme :=
     LocallyOfFiniteType.isLocallyNoetherian (W.subschemeι ≫ p)
   have hT (L : X.Modules)
@@ -222,7 +222,7 @@ theorem gysinSystemOfInvertible_onChow_eq_of_moduleIso (C : ChowSituation.{u})
 
 section Restriction
 
-open CategoryTheory.Limits
+open _root_.CategoryTheory.Limits
 
 variable (C : ChowSituation.{u}) {X Y Y' : Scheme.{u}}
   (sX : X ⟶ C.S) [LocallyOfFiniteType sX] (sY : Y ⟶ C.S) [LocallyOfFiniteType sY]

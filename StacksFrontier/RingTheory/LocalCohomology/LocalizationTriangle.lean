@@ -274,7 +274,7 @@ theorem cechLocalizationTriangle_distinguished (M : ModuleCat.{max u v} R) :
         ((DerivedCategory.singleFunctor (ModuleCat.{max u v} R) 0).obj M))
       ((cechRestriction.{v} f).app M)
       ((cechBoundary.{v} f I hI hIf).app M) ∈ distTriang _ := by
-  refine isomorphic_distinguished _
+  refine Pretriangulated.isomorphic_distinguished _
     (DerivedCategory.mappingCone_triangle_distinguished (extendedCechAugmentation f M)) _ ?_
   refine Triangle.isoMk _ _ (cechComparisonIso.{v} f I hI hIf M) (singleIsoQ.{v} (R := R) M)
     (Iso.refl _) ?_ ?_ ?_

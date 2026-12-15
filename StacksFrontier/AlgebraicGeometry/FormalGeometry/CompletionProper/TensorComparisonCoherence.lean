@@ -28,9 +28,10 @@ For a morphism of schemes `g : X ⟶ Y` and `𝒪_Y`-modules `A` and `B`, the co
 * [Stacks Project, Tag 01CD](https://stacks.math.columbia.edu/tag/01CD)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory MonoidalCategory
+open _root_.CategoryTheory _root_.CategoryTheory.MonoidalCategory
 open Stacks.SheafOfModules.TensorPresentations (tensorSheafSwap
   tensorSheafSwap_app_toTensorSheafSection)
 open Stacks.Tag01VSPullbackTensor (schemePullbackTensorIso)
@@ -39,6 +40,7 @@ open Stacks.RingedSpace (structureRingSheaf)
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] Stacks.PullbackGradedAlgebra.monoidalCategory
   Stacks.PullbackTensorCoherence.braidedCategory
@@ -49,7 +51,7 @@ attribute [local instance] Stacks.PullbackGradedAlgebra.monoidalCategory
 spellings: `Stacks.SheafOfModules.TensorPresentations.tensorSheafSwap`, the sheafification of the
 braiding of the underlying presheaves of modules, equals the braiding `β_` of
 `Stacks.PullbackTensorCoherence.braidedCategory`. -/
-public theorem tensorSheafSwap_hom_eq_braiding (Z : RingedSpace.{u, u})
+public theorem tensorSheafSwap_hom_eq_braiding (Z : AlgebraicGeometry.RingedSpace.{u, u})
     (A B : SheafOfModules.{u} (structureRingSheaf Z)) :
     (tensorSheafSwap Z A B).hom = (β_ A B).hom :=
   Stacks.PullbackTensorCoherence.tensor_hom_ext fun U a b =>
@@ -63,21 +65,22 @@ public theorem tensorSheafSwap_hom_eq_braiding (Z : RingedSpace.{u, u})
 factors is exchanging them first and then splitting,
 
   `g^*(A ⊗ B) ⟶ g^*(B ⊗ A) ⟶ g^*B ⊗ g^*A`  equals  `g^*(A ⊗ B) ⟶ g^*A ⊗ g^*B ⟶ g^*B ⊗ g^*A`. -/
-public theorem schemePullbackTensorIso_tensorSheafSwap {X Y : Scheme.{u}} (g : X ⟶ Y)
+public theorem schemePullbackTensorIso_tensorSheafSwap {X Y : AlgebraicGeometry.Scheme.{u}} (g : X ⟶ Y)
     (A B : Y.Modules) :
-    (Scheme.Modules.pullback g).map (tensorSheafSwap Y.toRingedSpace A B).hom ≫
+    (AlgebraicGeometry.Scheme.Modules.pullback g).map (tensorSheafSwap Y.toRingedSpace A B).hom ≫
         (schemePullbackTensorIso g B A).hom =
       (schemePullbackTensorIso g A B).hom ≫
-        (tensorSheafSwap X.toRingedSpace ((Scheme.Modules.pullback g).obj A)
-          ((Scheme.Modules.pullback g).obj B)).hom :=
-  (congrArg (fun z => (Scheme.Modules.pullback g).map z ≫ (schemePullbackTensorIso g B A).hom)
+        (tensorSheafSwap X.toRingedSpace ((AlgebraicGeometry.Scheme.Modules.pullback g).obj A)
+          ((AlgebraicGeometry.Scheme.Modules.pullback g).obj B)).hom :=
+  (congrArg (fun z => (AlgebraicGeometry.Scheme.Modules.pullback g).map z ≫ (schemePullbackTensorIso g B A).hom)
         (tensorSheafSwap_hom_eq_braiding Y.toRingedSpace A B)).trans
     ((Stacks.PullbackTensorCoherence.pullbackTensorComparison_braiding
           g.toLRSHom.toShHom A B).trans
       (congrArg (fun z => (schemePullbackTensorIso g A B).hom ≫ z)
-        (tensorSheafSwap_hom_eq_braiding X.toRingedSpace ((Scheme.Modules.pullback g).obj A)
-          ((Scheme.Modules.pullback g).obj B)).symm))
+        (tensorSheafSwap_hom_eq_braiding X.toRingedSpace ((AlgebraicGeometry.Scheme.Modules.pullback g).obj A)
+          ((AlgebraicGeometry.Scheme.Modules.pullback g).obj B)).symm))
 
 end AlgebraicGeometry
 
 end
+end Stacks

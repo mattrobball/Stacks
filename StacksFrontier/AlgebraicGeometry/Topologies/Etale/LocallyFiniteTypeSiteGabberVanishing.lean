@@ -64,14 +64,16 @@ invertible on `S`) is Gabber's theorem, proved in
   Astérisque 363–364 (2014)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits AlgebraicGeometry Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.AlgebraicGeometry _root_.Opposite
 open Stacks.Cohomology.CohomologicalDescent
 
 universe u
 
 namespace AlgebraicGeometry.Scheme.LocallyFiniteTypeEtale
+open scoped _root_.AlgebraicGeometry.Scheme
 
 attribute [local instance high]
   Stacks.EtaleCohomology.ConstantTransport.hasExt_sheaf_smallEtaleTopology
@@ -88,7 +90,7 @@ def GabberVanishing (n : ℕ) : Prop :=
   ∀ (V : LocallyFiniteTypeEtale S), IsQuasiCompact V →
     ∀ G : Sheaf V.obj.left.smallEtaleTopology AddCommGrpCat.{u + 1},
       (∀ (T : V.obj.left.Etale) (x : G.obj.obj (op T)), n • x = 0) →
-        ∀ p : ℕ, V.obj.hom.etaleCohomologyBound < p → Subsingleton (Sheaf.H.{u + 1} G p)
+        ∀ p : ℕ, (Hom.etaleCohomologyBound V.obj.hom) < p → Subsingleton (Sheaf.H.{u + 1} G p)
 
 variable {S}
 
@@ -104,7 +106,7 @@ theorem etaleVanishingAboveBound_of_gabberVanishing [IsLocallyNoetherian S] {n :
   let φ : W.obj.left ⟶ V.obj.left := (forget S).map g
   have : Etale φ := hg
   have hφ : φ ≫ V.obj.hom = W.obj.hom := Over.w g.hom
-  have hle : W.obj.hom.etaleCohomologyBound ≤ V.obj.hom.etaleCohomologyBound := by
+  have hle : (Hom.etaleCohomologyBound W.obj.hom) ≤ (Hom.etaleCohomologyBound V.obj.hom) := by
     rw [← hφ]
     exact Scheme.Hom.etaleCohomologyBound_comp_le φ V.obj.hom
   exact h W hW G hG p (hle.trans_lt hp)
@@ -119,13 +121,13 @@ is proved for every base of the example
 and Stacks 0DC6 is `localSerre`. -/
 theorem localSerre_of_gabberVanishing (Λ : Type u) [CommRing Λ] [Finite Λ]
     (hS : IsUnboundedDescentEtaleBase S) (h : GabberVanishing S (Nat.card Λ)) :
-    (∀ U, (allModules S Λ U).IsWeakSerreClass) ∧
+    (∀ U, (CategoryTheory.ObjectProperty.IsWeakSerreClass (allModules S Λ U))) ∧
       IsStableUnderRestriction (ringedSite S Λ) (allModules S Λ) ∧
       IsLocalOnCoverings (ringedSite S Λ) (allModules S Λ) ∧
       ∃ b : LocalCohomologicalBound (ringedSite S Λ) (allModules S Λ),
         b.B = {V | IsQuasiCompact ((liftedEquiv S).inverse.obj V)} ∧
         (∀ V hV, ∃ d : ℕ, b.degreeBound V hV = d ∧
-          ((liftedEquiv S).inverse.obj V).obj.hom.etaleCohomologyBound = d) ∧
+          (Hom.etaleCohomologyBound ((liftedEquiv S).inverse.obj V).obj.hom) = d) ∧
         ∀ V hV (𝒰 : PreZeroHypercover.{u + 1} V),
           𝒰 ∈ (b.coverings V hV).cov ↔ IsQuasiCompactEtaleCovering 𝒰 :=
   have : IsLocallyNoetherian S := hS.isLocallyNoetherian_and_nonempty_and_ne_top.1
@@ -165,13 +167,13 @@ theorem localSerre_of_ringKrullDim_eq_zero (A : Type u) [CommRing A] [HenselianL
     (hk : IsSepClosed (IsLocalRing.ResidueField A) ∨ Finite (IsLocalRing.ResidueField A))
     (e : S ≅ Spec (.of A)) :
     ∀ (Λ : Type u) [CommRing Λ] [Finite Λ], IsUnit (Nat.card Λ : Γ(S, ⊤)) →
-      (∀ U, (allModules S Λ U).IsWeakSerreClass) ∧
+      (∀ U, (CategoryTheory.ObjectProperty.IsWeakSerreClass (allModules S Λ U))) ∧
         IsStableUnderRestriction (ringedSite S Λ) (allModules S Λ) ∧
         IsLocalOnCoverings (ringedSite S Λ) (allModules S Λ) ∧
         ∃ b : LocalCohomologicalBound (ringedSite S Λ) (allModules S Λ),
           b.B = {V | IsQuasiCompact ((liftedEquiv S).inverse.obj V)} ∧
           (∀ V hV, ∃ d : ℕ, b.degreeBound V hV = d ∧
-            ((liftedEquiv S).inverse.obj V).obj.hom.etaleCohomologyBound = d) ∧
+            (Hom.etaleCohomologyBound ((liftedEquiv S).inverse.obj V).obj.hom) = d) ∧
           ∀ V hV (𝒰 : PreZeroHypercover.{u + 1} V),
             𝒰 ∈ (b.coverings V hV).cov ↔ IsQuasiCompactEtaleCovering 𝒰 := by
   intro Λ _ _ _
@@ -185,3 +187,4 @@ theorem localSerre_of_ringKrullDim_eq_zero (A : Type u) [CommRing A] [HenselianL
 end AlgebraicGeometry.Scheme.LocallyFiniteTypeEtale
 
 end
+end Stacks

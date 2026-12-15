@@ -64,9 +64,11 @@ Tags covered: 03A0.
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+namespace Stacks
+open _root_.CategoryTheory CategoryTheory.Limits
 
 namespace CategoryTheory.Functor
+open scoped _root_.CategoryTheory.Functor
 
 universe v₁ v₂ u₁ u₂
 
@@ -148,7 +150,7 @@ omit [u.IsCocontinuous J K] in
 /-- The pullback `g^{-1}` of the morphism of topoi of Stacks 00XO is the sheaf pullback
 `G ↦ (u^p G)^#` of `Functor.sheafPullbackCocontinuous`. -/
 theorem gInv_eq_sheafPullbackCocontinuous :
-    gInv C D J K u = u.sheafPullbackCocontinuous (Type u) J K := rfl
+    gInv C D J K u = (CategoryTheory.Functor.sheafPullbackCocontinuous u (Type u) J K) := rfl
 
 /-- The direct image `g_*` of the morphism of topoi of Stacks 00XO is Mathlib's
 `Functor.sheafPushforwardCocontinuous`. -/
@@ -158,7 +160,7 @@ theorem gStar_eq_sheafPushforwardCocontinuous :
 /-- The adjunction `g^{-1} ⊣ g_*` of Stacks 00XO, as data rather than as the `Nonempty`
 statement `main_adjunction00XO`. -/
 noncomputable def gAdjunction : gInv C D J K u ⊣ gStar C D J K u :=
-  u.sheafAdjunctionPullbackCocontinuous (Type u) J K
+  (CategoryTheory.Functor.sheafAdjunctionPullbackCocontinuous u (Type u) J K)
 
 section IsDenseSubsite
 
@@ -172,7 +174,7 @@ dense subsite. -/
 theorem gInv_isEquivalence_of_isDenseSubsite : (gInv C D J K u).IsEquivalence := by
   rw [gInv_eq_sheafPullbackCocontinuous]
   exact Functor.isEquivalence_of_iso
-    (u.sheafPullbackCocontinuousIsoSheafPushforwardContinuous (Type u) J K).symm
+    ((CategoryTheory.Functor.sheafPullbackCocontinuousIsoSheafPushforwardContinuous u (Type u) J K)).symm
 
 /-- The equivalence of topoi `Sh(D) ≌ Sh(C)` attached to a dense subsite, realized by the
 morphism of topoi of Stacks 00XO: its functor is `g^{-1}` and its inverse is `g_*`.
@@ -221,7 +223,7 @@ Stacks 00XO is an equivalence: its pullback `g^{-1}` is an equivalence of catego
 equivalence `Sh(D) ≌ Sh(C)`. -/
 @[stacks 03A0]
 theorem gInv_isEquivalence : (gInv C D J K u).IsEquivalence :=
-  have := Functor.isDenseSubsite_of_isCocontinuous u J K hcover hfaithful hfull
+  have := CategoryTheory.Functor.isDenseSubsite_of_isCocontinuous u J K hcover hfaithful hfull
   gInv_isEquivalence_of_isDenseSubsite C D J K u
 
 /-- **Stacks 03A0**, the direct-image half. In the situation of `gInv_isEquivalence`, the
@@ -230,7 +232,8 @@ well; together with `gInv_isEquivalence` this says that the morphism of topoi `g
 equivalence. -/
 @[stacks 03A0]
 theorem gStar_isEquivalence : (gStar C D J K u).IsEquivalence :=
-  have := Functor.isDenseSubsite_of_isCocontinuous u J K hcover hfaithful hfull
+  have := CategoryTheory.Functor.isDenseSubsite_of_isCocontinuous u J K hcover hfaithful hfull
   gStar_isEquivalence_of_isDenseSubsite C D J K u
 
 end MorphismOfTopoi
+end Stacks

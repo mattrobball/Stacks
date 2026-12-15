@@ -100,7 +100,7 @@ end Stacks.SheafOfModules.ModelFinitePresentation
 
 namespace AlgebraicGeometry.RingedSite
 
-variable {X Y : RingedSite.{u, u, u}}
+variable {X Y : Stacks.AlgebraicGeometry.RingedSite.{u, u, u}}
   [HasSheafify X.J AddCommGrpCat.{u}]
   [X.J.WEqualsLocallyBijective AddCommGrpCat.{u}]
   [(Stacks.SheafOfModules.Tensor.sheafTensor.{u, u, u, u, u} X.O).Additive]
@@ -125,7 +125,7 @@ variable {X Y : RingedSite.{u, u, u}}
 /-- The equivalence `Mod(O_X) ≌ Mod(O_Y)` of an equivalence of ringed sites with invertible
 structure map: the pushforward along `φ`, with inverse the pushforward along the inverse
 structure map. -/
-def siteEquivModulesEquiv :
+def _root_.Stacks.AlgebraicGeometry.RingedSite.siteEquivModulesEquiv :
     SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf X.O) ≌
       SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf Y.O) :=
   SheafOfModules.pushforwardPushforwardEquivalence eqv φ
@@ -150,14 +150,14 @@ omit [HasSheafify X.J AddCommGrpCat.{u}]
     HomologicalComplex.HasMapBifunctor K₁ K₂ (Stacks.SheafOfModules.Tensor.sheafTensor Y.O)
       (ComplexShape.up ℤ)] in
 /-- The functor of `siteEquivModulesEquiv eqv φ` is the pushforward along `φ`. -/
-theorem siteEquivModulesEquiv_functor :
-    (siteEquivModulesEquiv eqv φ).functor = SheafOfModules.pushforward.{u} φ := rfl
+theorem _root_.Stacks.AlgebraicGeometry.RingedSite.siteEquivModulesEquiv_functor :
+    (Stacks.AlgebraicGeometry.RingedSite.siteEquivModulesEquiv eqv φ).functor = SheafOfModules.pushforward.{u} φ := rfl
 
 attribute [local implicit_reducible] CategoryTheory.Functor.sheafPushforwardContinuous
 
 /-- The inverse structure map of an equivalence of ringed sites with invertible structure map is
 invertible. -/
-instance isIso_psiOfIso : IsIso (Stacks.SheafOfModules.InternalHom.psiOfIso eqv φ) := by
+instance _root_.Stacks.AlgebraicGeometry.RingedSite.isIso_psiOfIso : IsIso (Stacks.SheafOfModules.InternalHom.psiOfIso eqv φ) := by
   have : IsIso (Stacks.SheafOfModules.InternalHom.psiOfIso eqv φ).hom := by
     change IsIso ((Functor.isoWhiskerRight (NatIso.op eqv.counitIso)
         (Stacks.SheafOfModules.Tensor.ringSheaf X.O).obj).hom ≫
@@ -183,7 +183,7 @@ omit [HasSheafify X.J AddCommGrpCat.{u}] [X.J.WEqualsLocallyBijective AddCommGrp
       (ComplexShape.up ℤ)] in
 /-- **Finite presentation is invariant under an equivalence of ringed sites** (Stacks 03DM for
 the clause 03DL (7)). -/
-theorem isFinitePresentation_pushforward_iff
+theorem _root_.Stacks.AlgebraicGeometry.RingedSite.isFinitePresentation_pushforward_iff
     [∀ W : X.C, HasSheafify (X.J.over W) AddCommGrpCat.{u}]
     [∀ W : X.C, (X.J.over W).WEqualsLocallyBijective AddCommGrpCat.{u}]
     [∀ W : Y.C, HasSheafify (Y.J.over W) AddCommGrpCat.{u}]
@@ -201,44 +201,44 @@ theorem isFinitePresentation_pushforward_iff
 
 /-- **The derived equivalence `D(O_X) ≌ D(O_Y)`** of an equivalence of ringed sites with
 invertible structure map, whose functor is the derived pushforward along `φ`. -/
-def siteEquivDerivedEquivalence : StdDerived X ≌ StdDerived Y :=
+def _root_.Stacks.AlgebraicGeometry.RingedSite.siteEquivDerivedEquivalence : Stacks.AlgebraicGeometry.RingedSite.StdDerived X ≌ Stacks.AlgebraicGeometry.RingedSite.StdDerived Y :=
   letI := HasDerivedCategory.standard
     (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf.{u, u, u} X.O))
   letI := HasDerivedCategory.standard
     (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf.{u, u, u} Y.O))
-  letI : (siteEquivModulesEquiv eqv φ).functor.Additive :=
+  letI : (Stacks.AlgebraicGeometry.RingedSite.siteEquivModulesEquiv eqv φ).functor.Additive :=
     inferInstanceAs (SheafOfModules.pushforward.{u} φ).Additive
-  Stacks.DerivedQCoh.Equivalence.mapDerivedCategory (siteEquivModulesEquiv eqv φ)
+  Stacks.DerivedQCoh.Equivalence.mapDerivedCategory (Stacks.AlgebraicGeometry.RingedSite.siteEquivModulesEquiv eqv φ)
 
 /-- The cohomology sheaves of the derived pushforward are the pushforwards of the cohomology
 sheaves. -/
-def siteEquivDerivedHomologyIso (n : ℤ) (L : StdDerived X) :
-    (stdHomology Y n).obj ((siteEquivDerivedEquivalence eqv φ).functor.obj L) ≅
-      (SheafOfModules.pushforward.{u} φ).obj ((stdHomology X n).obj L) :=
+def _root_.Stacks.AlgebraicGeometry.RingedSite.siteEquivDerivedHomologyIso (n : ℤ) (L : Stacks.AlgebraicGeometry.RingedSite.StdDerived X) :
+    (Stacks.AlgebraicGeometry.RingedSite.stdHomology Y n).obj ((Stacks.AlgebraicGeometry.RingedSite.siteEquivDerivedEquivalence eqv φ).functor.obj L) ≅
+      (SheafOfModules.pushforward.{u} φ).obj ((Stacks.AlgebraicGeometry.RingedSite.stdHomology X n).obj L) :=
   letI := HasDerivedCategory.standard
     (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf.{u, u, u} X.O))
   letI := HasDerivedCategory.standard
     (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf.{u, u, u} Y.O))
-  letI : (siteEquivModulesEquiv eqv φ).functor.Additive :=
+  letI : (Stacks.AlgebraicGeometry.RingedSite.siteEquivModulesEquiv eqv φ).functor.Additive :=
     inferInstanceAs (SheafOfModules.pushforward.{u} φ).Additive
-  ((siteEquivModulesEquiv eqv φ).functor.mapDerivedCategoryHomologyIso n).app L
+  ((Stacks.CategoryTheory.Functor.mapDerivedCategoryHomologyIso (Stacks.AlgebraicGeometry.RingedSite.siteEquivModulesEquiv eqv φ).functor n)).app L
 
 /-- The derived pushforward carries the derived internal Hom of `X` to that of `Y`
 (`AlgebraicGeometry.RingedSite.siteEquivDerivedSheafHomIsoOfIso`, at the standard models). -/
-def stdSiteEquivDerivedSheafHomIso (K L : StdDerived X) :
-    (siteEquivDerivedEquivalence eqv φ).functor.obj (((stdSheafHom X).obj (op K)).obj L) ≅
-      ((stdSheafHom Y).obj (op ((siteEquivDerivedEquivalence eqv φ).functor.obj K))).obj
-        ((siteEquivDerivedEquivalence eqv φ).functor.obj L) :=
-  haveI := pushforward_preservesFiniteLimitsOfIso eqv φ
-  haveI := pushforward_preservesFiniteColimitsOfIso eqv φ
-  siteEquivDerivedSheafHomIsoOfIso eqv φ (hφ := hφ) K L
+def _root_.Stacks.AlgebraicGeometry.RingedSite.stdSiteEquivDerivedSheafHomIso (K L : Stacks.AlgebraicGeometry.RingedSite.StdDerived X) :
+    (Stacks.AlgebraicGeometry.RingedSite.siteEquivDerivedEquivalence eqv φ).functor.obj (((Stacks.AlgebraicGeometry.RingedSite.stdSheafHom X).obj (op K)).obj L) ≅
+      ((Stacks.AlgebraicGeometry.RingedSite.stdSheafHom Y).obj (op ((Stacks.AlgebraicGeometry.RingedSite.siteEquivDerivedEquivalence eqv φ).functor.obj K))).obj
+        ((Stacks.AlgebraicGeometry.RingedSite.siteEquivDerivedEquivalence eqv φ).functor.obj L) :=
+  haveI := Stacks.AlgebraicGeometry.RingedSite.pushforward_preservesFiniteLimitsOfIso eqv φ
+  haveI := Stacks.AlgebraicGeometry.RingedSite.pushforward_preservesFiniteColimitsOfIso eqv φ
+  Stacks.AlgebraicGeometry.RingedSite.siteEquivDerivedSheafHomIsoOfIso eqv φ (hφ := hφ) K L
 
 /-! ### Transport of a duality chart -/
 
 variable {eqv φ}
 
 /-- The chart functor `Φ` followed by the pushforward along `φ`. -/
-def ChartFunctor.transport (c : ChartFunctor X) : ChartFunctor Y where
+def _root_.Stacks.AlgebraicGeometry.RingedSite.ChartFunctor.transport (c : Stacks.AlgebraicGeometry.RingedSite.ChartFunctor X) : Stacks.AlgebraicGeometry.RingedSite.ChartFunctor Y where
   T := c.T
   isAffine := c.isAffine
   isNoetherian := c.isNoetherian
@@ -246,24 +246,24 @@ def ChartFunctor.transport (c : ChartFunctor X) : ChartFunctor Y where
   additive := letI := c.additive; inferInstance
   preservesFiniteLimits :=
     letI := c.preservesFiniteLimits
-    letI := pushforward_preservesFiniteLimitsOfIso eqv φ
+    letI := Stacks.AlgebraicGeometry.RingedSite.pushforward_preservesFiniteLimitsOfIso eqv φ
     comp_preservesFiniteLimits _ _
   preservesFiniteColimits :=
     letI := c.preservesFiniteColimits
-    letI := pushforward_preservesFiniteColimitsOfIso eqv φ
+    letI := Stacks.AlgebraicGeometry.RingedSite.pushforward_preservesFiniteColimitsOfIso eqv φ
     comp_preservesFiniteColimits _ _
 
 variable (eqv φ) in
 /-- The derived functor of the transported chart is the derived functor of the chart followed by
 the derived pushforward. -/
-def ChartFunctor.transportDerivedIso (c : ChartFunctor X) :
+def _root_.Stacks.AlgebraicGeometry.RingedSite.ChartFunctor.transportDerivedIso (c : Stacks.AlgebraicGeometry.RingedSite.ChartFunctor X) :
     (c.transport (eqv := eqv) (φ := φ)).derived ≅
-      c.derived ⋙ (siteEquivDerivedEquivalence eqv φ).functor :=
+      c.derived ⋙ (Stacks.AlgebraicGeometry.RingedSite.siteEquivDerivedEquivalence eqv φ).functor :=
   letI := c.additive
   letI := c.preservesFiniteLimits
   letI := c.preservesFiniteColimits
-  letI := pushforward_preservesFiniteLimitsOfIso eqv φ
-  letI := pushforward_preservesFiniteColimitsOfIso eqv φ
+  letI := Stacks.AlgebraicGeometry.RingedSite.pushforward_preservesFiniteLimitsOfIso eqv φ
+  letI := Stacks.AlgebraicGeometry.RingedSite.pushforward_preservesFiniteColimitsOfIso eqv φ
   letI : HasDerivedCategory c.T.Modules := HasDerivedCategory.standard _
   letI := HasDerivedCategory.standard
     (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf.{u, u, u} X.O))
@@ -281,29 +281,29 @@ variable [∀ W : X.C, HasSheafify (X.J.over W) AddCommGrpCat.{u}]
 /-- **A duality chart is carried along an equivalence of ringed sites** with invertible
 structure map: the chart functor is followed by the pushforward along `φ`, and the complex is
 carried by the derived pushforward. -/
-def DualityChart.transport {K : StdDerived X} {P : ChartClass.{u}} (c : DualityChart X K P) :
-    DualityChart Y ((siteEquivDerivedEquivalence eqv φ).functor.obj K) P where
+def _root_.Stacks.AlgebraicGeometry.RingedSite.DualityChart.transport {K : Stacks.AlgebraicGeometry.RingedSite.StdDerived X} {P : Stacks.AlgebraicGeometry.RingedSite.ChartClass.{u}} (c : Stacks.AlgebraicGeometry.RingedSite.DualityChart X K P) :
+    Stacks.AlgebraicGeometry.RingedSite.DualityChart Y ((Stacks.AlgebraicGeometry.RingedSite.siteEquivDerivedEquivalence eqv φ).functor.obj K) P where
   toChartFunctor := c.toChartFunctor.transport (eqv := eqv) (φ := φ)
   ω := c.ω
   isDualizing := c.isDualizing
   isCoherent_iff M hM :=
-    (c.isCoherent_iff M hM).trans (isFinitePresentation_pushforward_iff eqv φ _).symm
+    (c.isCoherent_iff M hM).trans (Stacks.AlgebraicGeometry.RingedSite.isFinitePresentation_pushforward_iff eqv φ _).symm
   isZero_of_isZero M hM h :=
-    c.isZero_of_isZero M hM <| (Functor.map_isZero (siteEquivModulesEquiv eqv φ).inverse h).of_iso
-      ((siteEquivModulesEquiv eqv φ).unitIso.app (c.Φ.obj M))
+    c.isZero_of_isZero M hM <| (Functor.map_isZero (Stacks.AlgebraicGeometry.RingedSite.siteEquivModulesEquiv eqv φ).inverse h).of_iso
+      ((Stacks.AlgebraicGeometry.RingedSite.siteEquivModulesEquiv eqv φ).unitIso.app (c.Φ.obj M))
   exists_iso L hL := by
-    let E := siteEquivDerivedEquivalence eqv φ
-    have hL₀ : ∀ n : ℤ, ((stdHomology X n).obj (E.inverse.obj L)).IsFinitePresentation := by
+    let E := Stacks.AlgebraicGeometry.RingedSite.siteEquivDerivedEquivalence eqv φ
+    have hL₀ : ∀ n : ℤ, ((Stacks.AlgebraicGeometry.RingedSite.stdHomology X n).obj (E.inverse.obj L)).IsFinitePresentation := by
       intro n
-      rw [← isFinitePresentation_pushforward_iff eqv φ]
+      rw [← Stacks.AlgebraicGeometry.RingedSite.isFinitePresentation_pushforward_iff eqv φ]
       exact Stacks.SheafOfModules.Intrinsic.isFinitePresentation_of_iso
-        ((stdHomology Y n).mapIso (E.counitIso.app L).symm ≪≫
-          siteEquivDerivedHomologyIso eqv φ n _) (hL n)
+        ((Stacks.AlgebraicGeometry.RingedSite.stdHomology Y n).mapIso (E.counitIso.app L).symm ≪≫
+          Stacks.AlgebraicGeometry.RingedSite.siteEquivDerivedHomologyIso eqv φ n _) (hL n)
     obtain ⟨L', hL', ⟨e'⟩⟩ := c.exists_iso _ hL₀
     exact ⟨L', hL', ⟨(c.toChartFunctor.transportDerivedIso eqv φ).app L' ≪≫
       E.functor.mapIso e' ≪≫ E.counitIso.app L⟩⟩
   map_bijective A B hA hB := by
-    let E := siteEquivDerivedEquivalence eqv φ
+    let E := Stacks.AlgebraicGeometry.RingedSite.siteEquivDerivedEquivalence eqv φ
     let e := c.toChartFunctor.transportDerivedIso eqv φ
     have hfun :
         (fun f : A ⟶ B => (c.toChartFunctor.transport (eqv := eqv) (φ := φ)).derived.map f) =
@@ -318,13 +318,13 @@ def DualityChart.transport {K : StdDerived X} {P : ChartClass.{u}} (c : DualityC
   isoDualizing := by
     obtain ⟨i⟩ := c.isoDualizing
     exact ⟨(c.toChartFunctor.transportDerivedIso eqv φ).app c.ω ≪≫
-      (siteEquivDerivedEquivalence eqv φ).functor.mapIso i⟩
+      (Stacks.AlgebraicGeometry.RingedSite.siteEquivDerivedEquivalence eqv φ).functor.mapIso i⟩
   dualIso Z hZ hPZ := by
-    let E := siteEquivDerivedEquivalence eqv φ
+    let E := Stacks.AlgebraicGeometry.RingedSite.siteEquivDerivedEquivalence eqv φ
     let e := c.toChartFunctor.transportDerivedIso eqv φ
     obtain ⟨d⟩ := c.dualIso Z hZ hPZ
-    exact ⟨((stdSheafHom Y).mapIso (e.app Z).symm.op).app (E.functor.obj K) ≪≫
-      (stdSiteEquivDerivedSheafHomIso eqv φ _ _).symm ≪≫ E.functor.mapIso d ≪≫ (e.app _).symm⟩
+    exact ⟨((Stacks.AlgebraicGeometry.RingedSite.stdSheafHom Y).mapIso (e.app Z).symm.op).app (E.functor.obj K) ≪≫
+      (Stacks.AlgebraicGeometry.RingedSite.stdSiteEquivDerivedSheafHomIso eqv φ _ _).symm ≪≫ E.functor.mapIso d ≪≫ (e.app _).symm⟩
 
 omit [(Stacks.SheafOfModules.Tensor.sheafTensor.{u, u, u, u, u} X.O).Additive]
   [∀ A, ((Stacks.SheafOfModules.Tensor.sheafTensor.{u, u, u, u, u} X.O).obj A).Additive]
@@ -339,13 +339,13 @@ omit [(Stacks.SheafOfModules.Tensor.sheafTensor.{u, u, u, u, u} X.O).Additive]
     HomologicalComplex.HasMapBifunctor K₁ K₂ (Stacks.SheafOfModules.Tensor.sheafTensor Y.O)
       (ComplexShape.up ℤ)] in
 /-- **An object modelled by a chart is carried to an object modelled by the transported chart.** -/
-theorem DualityChart.models_transport {K : StdDerived X} {P : ChartClass.{u}}
-    (c : DualityChart X K P) {M' : StdDerived X} (h : c.Models M') {M : StdDerived Y}
-    (e : (siteEquivDerivedEquivalence eqv φ).functor.obj M' ≅ M) :
+theorem _root_.Stacks.AlgebraicGeometry.RingedSite.DualityChart.models_transport {K : Stacks.AlgebraicGeometry.RingedSite.StdDerived X} {P : Stacks.AlgebraicGeometry.RingedSite.ChartClass.{u}}
+    (c : Stacks.AlgebraicGeometry.RingedSite.DualityChart X K P) {M' : Stacks.AlgebraicGeometry.RingedSite.StdDerived X} (h : c.Models M') {M : Stacks.AlgebraicGeometry.RingedSite.StdDerived Y}
+    (e : (Stacks.AlgebraicGeometry.RingedSite.siteEquivDerivedEquivalence eqv φ).functor.obj M' ≅ M) :
     (c.transport (eqv := eqv) (φ := φ)).Models M := by
   obtain ⟨L', h₁, h₂, h₃, ⟨d⟩⟩ := h
   exact ⟨L', h₁, h₂, h₃, ⟨(c.toChartFunctor.transportDerivedIso eqv φ).app L' ≪≫
-    (siteEquivDerivedEquivalence eqv φ).functor.mapIso d ≪≫ e⟩⟩
+    (Stacks.AlgebraicGeometry.RingedSite.siteEquivDerivedEquivalence eqv φ).functor.mapIso d ≪≫ e⟩⟩
 
 end AlgebraicGeometry.RingedSite
 

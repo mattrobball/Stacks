@@ -44,6 +44,7 @@ category, so that the first map of its distinguished triangle is an isomorphism 
 
 @[expose] public noncomputable section
 
+namespace Stacks
 open CategoryTheory Limits Pretriangulated
 
 universe u v
@@ -51,8 +52,9 @@ universe u v
 attribute [local instance] HasDerivedCategory.standard
 
 namespace CochainComplex.mappingCocone
+open scoped _root_.CochainComplex _root_.CochainComplex.mappingCocone
 
-open HomComplex
+open _root_.CochainComplex.HomComplex
 
 section General
 
@@ -60,40 +62,40 @@ variable {V : Type*} [Category V] [Preadditive V] [HasBinaryBiproducts V]
   {B C : CochainComplex V ℤ} (g : B ⟶ C)
 
 /-- The differential of the second projection of a mapping cocone. -/
-theorem δ_snd : δ (-1) 0 (snd g) = -Cochain.ofHom (fst g ≫ g) := by
-  have h₁ : liftCochain g (Cochain.ofHom (fst g)) (snd g) (neg_add_cancel 1) =
+theorem δ_snd : δ (-1) 0 (_root_.CochainComplex.mappingCocone.snd g) = -Cochain.ofHom (_root_.CochainComplex.mappingCocone.fst g ≫ g) := by
+  have h₁ : _root_.CochainComplex.mappingCocone.liftCochain g (Cochain.ofHom (_root_.CochainComplex.mappingCocone.fst g)) (_root_.CochainComplex.mappingCocone.snd g) (neg_add_cancel 1) =
       Cochain.ofHom (𝟙 _) := by
     ext p
-    rw [Cochain.ofHom_v, HomologicalComplex.id_f, ← id_X g p (p + -1) rfl,
-      ← Category.comp_id ((liftCochain g _ _ _).v p p (add_zero p)), ← id_X g p (p + -1) rfl]
-    simp only [Preadditive.comp_add, liftCochain_v_fst_f_assoc, liftCochain_v_snd_v_assoc,
+    rw [Cochain.ofHom_v, HomologicalComplex.id_f, ← _root_.CochainComplex.mappingCocone.id_X g p (p + -1) rfl,
+      ← Category.comp_id ((_root_.CochainComplex.mappingCocone.liftCochain g _ _ _).v p p (add_zero p)), ← _root_.CochainComplex.mappingCocone.id_X g p (p + -1) rfl]
+    simp only [Preadditive.comp_add, _root_.CochainComplex.mappingCocone.liftCochain_v_fst_f_assoc, _root_.CochainComplex.mappingCocone.liftCochain_v_snd_v_assoc,
       Cochain.ofHom_v]
-  have h₂ := δ_liftCochain g (Cochain.ofHom (fst g)) (snd g) (neg_add_cancel 1) 1 (zero_add 1)
+  have h₂ := _root_.CochainComplex.mappingCocone.δ_liftCochain g (Cochain.ofHom (_root_.CochainComplex.mappingCocone.fst g)) (_root_.CochainComplex.mappingCocone.snd g) (neg_add_cancel 1) 1 (zero_add 1)
   rw [h₁, δ_ofHom, δ_ofHom, Cochain.zero_comp, zero_sub, eq_comm,
     neg_eq_zero] at h₂
   ext p
-  have h₃ := congrArg (fun z => z.v p (p + 1) rfl ≫ (snd g).v (p + 1) p (by omega)) h₂
+  have h₃ := congrArg (fun z => z.v p (p + 1) rfl ≫ (_root_.CochainComplex.mappingCocone.snd g).v (p + 1) p (by omega)) h₂
   simp only [Cochain.comp_v _ _ (zero_add 1) p p (p + 1) (add_zero p) rfl, Category.assoc,
-    inr_v_snd_v, Category.comp_id, Cochain.zero_v, zero_comp, Cochain.add_v,
+    _root_.CochainComplex.mappingCocone.inr_v_snd_v, Category.comp_id, Cochain.zero_v, zero_comp, Cochain.add_v,
     Cochain.comp_zero_cochain_v, Cochain.ofHom_v] at h₃
   rw [Cochain.neg_v, Cochain.ofHom_v, HomologicalComplex.comp_f]
   exact eq_neg_of_add_eq_zero_left h₃
 
 /-- The map from the mapping cocone of `g : B ⟶ C` to the mapping cocone of `𝟙 C` induced by the
 commutative square `(g, 𝟙 C)`. -/
-def toMappingCoconeId : mappingCocone g ⟶ mappingCocone (𝟙 C) :=
-  lift (𝟙 C) (fst g ≫ g) (snd g) (by simp [δ_snd])
+def toMappingCoconeId : _root_.CochainComplex.mappingCocone g ⟶ _root_.CochainComplex.mappingCocone (𝟙 C) :=
+  _root_.CochainComplex.mappingCocone.lift (𝟙 C) (_root_.CochainComplex.mappingCocone.fst g ≫ g) (_root_.CochainComplex.mappingCocone.snd g) (by simp [δ_snd])
 
 /-- The first component of `toMappingCoconeId`. -/
 @[reassoc (attr := simp)]
 theorem toMappingCoconeId_f_fst_f (p : ℤ) :
-    (toMappingCoconeId g).f p ≫ (fst (𝟙 C)).f p = (fst g).f p ≫ g.f p := by
+    (toMappingCoconeId g).f p ≫ (_root_.CochainComplex.mappingCocone.fst (𝟙 C)).f p = (_root_.CochainComplex.mappingCocone.fst g).f p ≫ g.f p := by
   simp [toMappingCoconeId]
 
 /-- The second component of `toMappingCoconeId`. -/
 @[reassoc (attr := simp)]
 theorem toMappingCoconeId_f_snd_v (p q : ℤ) (hpq : p + -1 = q) :
-    (toMappingCoconeId g).f p ≫ (snd (𝟙 C)).v p q hpq = (snd g).v p q hpq := by
+    (toMappingCoconeId g).f p ≫ (_root_.CochainComplex.mappingCocone.snd (𝟙 C)).v p q hpq = (_root_.CochainComplex.mappingCocone.snd g).v p q hpq := by
   simp [toMappingCoconeId]
 
 end General
@@ -105,9 +107,9 @@ variable {A : Type u} [Ring A]
 /-- An element of a degree of the mapping cocone of a map of complexes of modules is determined
 by its two components. -/
 theorem ext_apply {K L : CochainComplex (ModuleCat.{v} A) ℤ} (φ : K ⟶ L) (p : ℤ)
-    {x y : (mappingCocone φ).X p} (h₁ : (fst φ).f p x = (fst φ).f p y)
-    (h₂ : (snd φ).v p (p + -1) rfl x = (snd φ).v p (p + -1) rfl y) : x = y := by
-  have e := id_X φ p (p + -1) rfl
+    {x y : (_root_.CochainComplex.mappingCocone φ).X p} (h₁ : (_root_.CochainComplex.mappingCocone.fst φ).f p x = (_root_.CochainComplex.mappingCocone.fst φ).f p y)
+    (h₂ : (_root_.CochainComplex.mappingCocone.snd φ).v p (p + -1) rfl x = (_root_.CochainComplex.mappingCocone.snd φ).v p (p + -1) rfl y) : x = y := by
+  have e := _root_.CochainComplex.mappingCocone.id_X φ p (p + -1) rfl
   have hx := congrArg (fun f => f x) e
   have hy := congrArg (fun f => f y) e
   simp only [ModuleCat.hom_add, ModuleCat.hom_comp, LinearMap.add_apply, LinearMap.comp_apply,
@@ -118,32 +120,32 @@ variable (S : ShortComplex (CochainComplex (ModuleCat.{v} A) ℤ))
 
 /-- The canonical map from the first term of a short complex of complexes to the mapping cocone
 of its second map: the first map, with vanishing second component. -/
-abbrev liftShortComplex : S.X₁ ⟶ mappingCocone S.g :=
-  lift S.g S.f 0 (by simp)
+abbrev liftShortComplex : S.X₁ ⟶ _root_.CochainComplex.mappingCocone S.g :=
+  _root_.CochainComplex.mappingCocone.lift S.g S.f 0 (by simp)
 
 /-- The first component of `liftShortComplex`, elementwise. -/
 theorem liftShortComplex_fst_apply (p : ℤ) (x : S.X₁.X p) :
-    (fst S.g).f p ((liftShortComplex S).f p x) = S.f.f p x :=
-  (elementwise_of% (lift_f_fst_f S.g S.f 0 (by simp) p)) x
+    (_root_.CochainComplex.mappingCocone.fst S.g).f p ((liftShortComplex S).f p x) = S.f.f p x :=
+  (elementwise_of% (_root_.CochainComplex.mappingCocone.lift_f_fst_f S.g S.f 0 (by simp) p)) x
 
 /-- The second component of `liftShortComplex` vanishes, elementwise. -/
 theorem liftShortComplex_snd_apply (p : ℤ) (x : S.X₁.X p) :
-    (snd S.g).v p (p + -1) rfl ((liftShortComplex S).f p x) = 0 := by
-  have := (elementwise_of% (lift_f_snd_v S.g S.f 0 (by simp)
+    (_root_.CochainComplex.mappingCocone.snd S.g).v p (p + -1) rfl ((liftShortComplex S).f p x) = 0 := by
+  have := (elementwise_of% (_root_.CochainComplex.mappingCocone.lift_f_snd_v S.g S.f 0 (by simp)
     p (p + -1) rfl)) x
   rw [this, Cochain.zero_v]
   rfl
 
 /-- The first component of `toMappingCoconeId`, elementwise. -/
 theorem toMappingCoconeId_fst_apply {K L : CochainComplex (ModuleCat.{v} A) ℤ} (φ : K ⟶ L)
-    (p : ℤ) (x : (mappingCocone φ).X p) :
-    (fst (𝟙 L)).f p ((toMappingCoconeId φ).f p x) = φ.f p ((fst φ).f p x) :=
+    (p : ℤ) (x : (_root_.CochainComplex.mappingCocone φ).X p) :
+    (_root_.CochainComplex.mappingCocone.fst (𝟙 L)).f p ((toMappingCoconeId φ).f p x) = φ.f p ((_root_.CochainComplex.mappingCocone.fst φ).f p x) :=
   (elementwise_of% (toMappingCoconeId_f_fst_f φ p)) x
 
 /-- The second component of `toMappingCoconeId`, elementwise. -/
 theorem toMappingCoconeId_snd_apply {K L : CochainComplex (ModuleCat.{v} A) ℤ} (φ : K ⟶ L)
-    (p : ℤ) (x : (mappingCocone φ).X p) :
-    (snd (𝟙 L)).v p (p + -1) rfl ((toMappingCoconeId φ).f p x) = (snd φ).v p (p + -1) rfl x :=
+    (p : ℤ) (x : (_root_.CochainComplex.mappingCocone φ).X p) :
+    (_root_.CochainComplex.mappingCocone.snd (𝟙 L)).v p (p + -1) rfl ((toMappingCoconeId φ).f p x) = (_root_.CochainComplex.mappingCocone.snd φ).v p (p + -1) rfl x :=
   (elementwise_of% (toMappingCoconeId_f_snd_v φ p (p + -1) rfl)) x
 
 /-- The short complex `S.X₁ ⟶ mappingCocone S.g ⟶ mappingCocone (𝟙 S.X₃)`. -/
@@ -172,9 +174,9 @@ theorem shortExact_coconeShortComplex (hS : S.ShortExact) :
   · rw [ShortComplex.moduleCat_exact_iff]
     intro x hx
     change (toMappingCoconeId S.g).f p x = 0 at hx
-    have h₁ : S.g.f p ((fst S.g).f p x) = 0 :=
+    have h₁ : S.g.f p ((_root_.CochainComplex.mappingCocone.fst S.g).f p x) = 0 :=
       (toMappingCoconeId_fst_apply S.g p x).symm.trans (by rw [hx, map_zero])
-    have h₂ : (snd S.g).v p (p + -1) rfl x = 0 :=
+    have h₂ : (_root_.CochainComplex.mappingCocone.snd S.g).v p (p + -1) rfl x = 0 :=
       (toMappingCoconeId_snd_apply S.g p x).symm.trans (by rw [hx, map_zero])
     obtain ⟨a, ha⟩ := hex _ h₁
     refine ⟨a, ?_⟩
@@ -186,23 +188,23 @@ theorem shortExact_coconeShortComplex (hS : S.ShortExact) :
     intro a b h
     change (liftShortComplex S).f p a = (liftShortComplex S).f p b at h
     exact hinj ((liftShortComplex_fst_apply S p a).symm.trans
-      ((congrArg (fun z => (fst S.g).f p z) h).trans (liftShortComplex_fst_apply S p b)))
+      ((congrArg (fun z => (_root_.CochainComplex.mappingCocone.fst S.g).f p z) h).trans (liftShortComplex_fst_apply S p b)))
   · rw [ModuleCat.epi_iff_surjective]
     intro y
-    obtain ⟨b, hb⟩ := hsurj ((fst (𝟙 S.X₃)).f p y)
+    obtain ⟨b, hb⟩ := hsurj ((_root_.CochainComplex.mappingCocone.fst (𝟙 S.X₃)).f p y)
     change S.g.f p b = _ at hb
-    refine ⟨(inl S.g).v p p (add_zero p) b +
-      (inr S.g).val.v (p + -1) p (by omega) ((snd (𝟙 S.X₃)).v p (p + -1) rfl y), ?_⟩
+    refine ⟨(_root_.CochainComplex.mappingCocone.inl S.g).v p p (add_zero p) b +
+      (_root_.CochainComplex.mappingCocone.inr S.g).val.v (p + -1) p (by omega) ((_root_.CochainComplex.mappingCocone.snd (𝟙 S.X₃)).v p (p + -1) rfl y), ?_⟩
     change (toMappingCoconeId S.g).f p _ = y
-    set z := (snd (𝟙 S.X₃)).v p (p + -1) rfl y
-    have e₁ : (fst S.g).f p ((inl S.g).v p p (add_zero p) b) = b :=
-      (elementwise_of% (inl_v_fst_f S.g p)) b
-    have e₂ : (fst S.g).f p ((inr S.g).val.v (p + -1) p (by omega) z) = 0 := by
-      simpa using (elementwise_of% (inr_v_fst_f S.g (p + -1) p (by omega))) z
-    have e₃ : (snd S.g).v p (p + -1) rfl ((inl S.g).v p p (add_zero p) b) = 0 := by
-      simpa using (elementwise_of% (inl_v_snd_v S.g p (p + -1) rfl)) b
-    have e₄ : (snd S.g).v p (p + -1) rfl ((inr S.g).val.v (p + -1) p (by omega) z) = z :=
-      (elementwise_of% (inr_v_snd_v S.g (p + -1) p (by omega))) z
+    set z := (_root_.CochainComplex.mappingCocone.snd (𝟙 S.X₃)).v p (p + -1) rfl y
+    have e₁ : (_root_.CochainComplex.mappingCocone.fst S.g).f p ((_root_.CochainComplex.mappingCocone.inl S.g).v p p (add_zero p) b) = b :=
+      (elementwise_of% (_root_.CochainComplex.mappingCocone.inl_v_fst_f S.g p)) b
+    have e₂ : (_root_.CochainComplex.mappingCocone.fst S.g).f p ((_root_.CochainComplex.mappingCocone.inr S.g).val.v (p + -1) p (by omega) z) = 0 := by
+      simpa using (elementwise_of% (_root_.CochainComplex.mappingCocone.inr_v_fst_f S.g (p + -1) p (by omega))) z
+    have e₃ : (_root_.CochainComplex.mappingCocone.snd S.g).v p (p + -1) rfl ((_root_.CochainComplex.mappingCocone.inl S.g).v p p (add_zero p) b) = 0 := by
+      simpa using (elementwise_of% (_root_.CochainComplex.mappingCocone.inl_v_snd_v S.g p (p + -1) rfl)) b
+    have e₄ : (_root_.CochainComplex.mappingCocone.snd S.g).v p (p + -1) rfl ((_root_.CochainComplex.mappingCocone.inr S.g).val.v (p + -1) p (by omega) z) = z :=
+      (elementwise_of% (_root_.CochainComplex.mappingCocone.inr_v_snd_v S.g (p + -1) p (by omega))) z
     apply ext_apply
     · rw [toMappingCoconeId_fst_apply, map_add, e₁, e₂, map_add, map_zero, add_zero, hb]
     · rw [toMappingCoconeId_snd_apply, map_add, e₃, e₄, zero_add]
@@ -211,7 +213,7 @@ theorem shortExact_coconeShortComplex (hS : S.ShortExact) :
 `A ⟶ mappingCocone (B ⟶ C)` is a quasi-isomorphism.** -/
 theorem quasiIso_lift_of_shortExact (hS : S.ShortExact) : QuasiIso (liftShortComplex S) := by
   have hT := DerivedCategory.triangleOfSES_distinguished (shortExact_coconeShortComplex hS)
-  have hZ : IsZero (DerivedCategory.Q.obj (mappingCocone (𝟙 S.X₃))) := by
+  have hZ : IsZero (DerivedCategory.Q.obj (_root_.CochainComplex.mappingCocone (𝟙 S.X₃))) := by
     have h := DerivedCategory.mappingCocone_triangle_distinguished (𝟙 S.X₃)
     refine (Triangle.isZero₁_iff_isIso₂ _ h).2 ?_
     change IsIso (DerivedCategory.Q.map (𝟙 S.X₃))
@@ -351,3 +353,4 @@ theorem quasiIso_augmentationMap_ofCone {F : Tower.{u, v} (A := A)}
   exact h
 
 end CountableMilnorTower
+end Stacks

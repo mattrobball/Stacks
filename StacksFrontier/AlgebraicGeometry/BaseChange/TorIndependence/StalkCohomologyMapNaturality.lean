@@ -42,9 +42,10 @@ approximation argument in a single degree consumes.
 * [Stacks Project, Tag 0DJ8](https://stacks.math.columbia.edu/tag/0DJ8)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits TopologicalSpace
+open _root_.CategoryTheory _root_.CategoryTheory.Limits TopologicalSpace
 open RingTheory.TorIndependence
 open scoped TensorProduct
 open scoped ChangeOfRings
@@ -52,6 +53,7 @@ open scoped ChangeOfRings
 universe u w w'
 
 namespace RingTheory.TorIndependence
+open scoped _root_.RingTheory
 
 variable {R A R' : Type u} [CommRing R] [CommRing A] [CommRing R']
   [Algebra R A] [Algebra R R']
@@ -75,6 +77,7 @@ theorem isIso_baseChangeCohomologyMapHom_of_isIso {K₁ K₂ : DerivedCategory (
 end RingTheory.TorIndependence
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 open Stacks.Cohomology.DerivedAdjunctionOnRingedSpaces (derivedPullback)
 
@@ -86,7 +89,7 @@ attribute [local implicit_reducible] structureSheafRing
 morphism `θ : K₁ ⟶ K₂` in `D(𝒪_X)`, the map at `(K₁, K', L(g')^*θ ≫ φ)` is the extension of
 scalars of `RingTheory.TorIndependence.baseChangeCohomologyMapHom` at the stalk of `θ`, followed
 by the map at `(K₂, K', φ)`. Nothing is assumed of the square beyond commutativity. -/
-theorem baseChangeCohomologyMap_map_comp {X X' S S' : Scheme.{u}}
+theorem baseChangeCohomologyMap_map_comp {X X' S S' : AlgebraicGeometry.Scheme.{u}}
     (f : X ⟶ S) (g : S' ⟶ S) (f' : X' ⟶ S') (g' : X' ⟶ X) (w : g' ≫ f = f' ≫ g)
     [HasDerivedCategory.{w'} X.Modules] [HasDerivedCategory.{w'} X'.Modules]
     (K₁ K₂ : DerivedCategory X.Modules) (K' : DerivedCategory X'.Modules)
@@ -197,9 +200,10 @@ theorem baseChangeCohomologyMap_map_comp {X X' S S' : Scheme.{u}}
           (IsScalarTower.toAlgHom R R' A')
           (fun _ _ ↦ Commute.all _ _)).toRingHom] m₁)
   rw [h₁ m₀, h₂ m₁]
-  exact congrArg (fun z => (((ModuleCat.restrictScalars iR).mapDerivedCategoryHomologyIso
-    n).app Kx').hom.hom z) (congrArg (fun l => l.hom m) hnat)
+  exact congrArg (fun z => (((CategoryTheory.Functor.mapDerivedCategoryHomologyIso (ModuleCat.restrictScalars iR)
+    n)).app Kx').hom.hom z) (congrArg (fun l => l.hom m) hnat)
 
 end AlgebraicGeometry
 
 end
+end Stacks

@@ -76,17 +76,19 @@ proof: the count of the two points of each fibre over `x` replaces the degree co
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits IsLocalRing
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.IsLocalRing
 
 universe u
 
 namespace AlgebraicGeometry.EtaleNotZariskiFiniteEtale
+open scoped _root_.AlgebraicGeometry
 
 /-- A formally unramified morphism locally of finite type induces a bijection on residue fields
 at every point whose image has an algebraically closed residue field: the residue field
 extension is separable, hence algebraic, hence trivial. -/
-theorem residueFieldMap_bijective_of_isAlgClosed {T S : Scheme.{u}} (φ : T ⟶ S)
-    [FormallyUnramified φ] [LocallyOfFiniteType φ] (t : T)
+theorem residueFieldMap_bijective_of_isAlgClosed {T S : AlgebraicGeometry.Scheme.{u}} (φ : T ⟶ S)
+    [AlgebraicGeometry.FormallyUnramified φ] [AlgebraicGeometry.LocallyOfFiniteType φ] (t : T)
     [IsAlgClosed (S.residueField (φ t))] :
     Function.Bijective (φ.residueFieldMap t).hom := by
   let : Algebra (S.residueField (φ t)) (T.residueField t) := (φ.residueFieldMap t).hom.toAlgebra
@@ -106,18 +108,18 @@ maximal ideal of `𝒪_{X, g (h t)}` generates an ideal contained in `𝔪_{h t}
 `𝒪_{X, g (h t)}` is not a field, there is a contradiction: the composite stalk map is
 unramified, so `𝔪_t = 𝔪_X 𝒪_{T,t} ⊆ 𝔪_t ^ 2`, whence `𝒪_{T,t}` is a field by Nakayama, and the
 flat local map `𝒪_{X, g (h t)} → 𝒪_{T,t}` is injective. -/
-theorem false_of_etale_comp_of_le_sq {T Y X : Scheme.{u}} (g : Y ⟶ X) (h : T ⟶ Y)
-    [Etale (h ≫ g)] [IsLocallyNoetherian T] (t : T)
+theorem false_of_etale_comp_of_le_sq {T Y X : AlgebraicGeometry.Scheme.{u}} (g : Y ⟶ X) (h : T ⟶ Y)
+    [AlgebraicGeometry.Etale (h ≫ g)] [AlgebraicGeometry.IsLocallyNoetherian T] (t : T)
     (hram : Ideal.map (g.stalkMap (h t)).hom (maximalIdeal (X.presheaf.stalk (g (h t)))) ≤
       maximalIdeal (Y.presheaf.stalk (h t)) ^ 2)
     (hnf : ¬ IsField (X.presheaf.stalk (g (h t)))) : False := by
   set φ := (g.stalkMap (h t)).hom
   set ψ := (h.stalkMap t).hom
   have hcomp : ((h ≫ g).stalkMap t).hom = ψ.comp φ := by
-    rw [Scheme.Hom.stalkMap_comp]; rfl
-  have hfu : ((h ≫ g).stalkMap t).hom.FormallyUnramified := FormallyUnramified.stalkMap _ t
-  have hft : ((h ≫ g).stalkMap t).hom.EssFiniteType := LocallyOfFiniteType.stalkMap _ t
-  have hfl : ((h ≫ g).stalkMap t).hom.Flat := Flat.stalkMap _ t
+    rw [AlgebraicGeometry.Scheme.Hom.stalkMap_comp]; rfl
+  have hfu : ((h ≫ g).stalkMap t).hom.FormallyUnramified := AlgebraicGeometry.FormallyUnramified.stalkMap _ t
+  have hft : ((h ≫ g).stalkMap t).hom.EssFiniteType := AlgebraicGeometry.LocallyOfFiniteType.stalkMap _ t
+  have hfl : ((h ≫ g).stalkMap t).hom.Flat := AlgebraicGeometry.Flat.stalkMap _ t
   rw [hcomp] at hfu hft hfl
   let : Algebra (X.presheaf.stalk (g (h t))) (T.presheaf.stalk t) := (ψ.comp φ).toAlgebra
   have : IsLocalHom (algebraMap (X.presheaf.stalk (g (h t))) (T.presheaf.stalk t)) :=
@@ -153,31 +155,31 @@ theorem false_of_etale_comp_of_le_sq {T Y X : Scheme.{u}} (g : Y ⟶ X) (h : T �
 
 /-- If the residue field map at the first point of a triplet is bijective, the fibre of the
 pullback over that triplet is a single point. -/
-theorem subsingleton_spec_tensor {X Y S : Scheme.{u}} {f : X ⟶ S} {g : Y ⟶ S}
-    (T : Scheme.Pullback.Triplet f g) (hbij : Function.Bijective (f.residueFieldMap T.x).hom) :
-    Subsingleton (Spec T.tensor) := by
+theorem subsingleton_spec_tensor {X Y S : AlgebraicGeometry.Scheme.{u}} {f : X ⟶ S} {g : Y ⟶ S}
+    (T : AlgebraicGeometry.Scheme.Pullback.Triplet f g) (hbij : Function.Bijective (f.residueFieldMap T.x).hom) :
+    Subsingleton (AlgebraicGeometry.Spec T.tensor) := by
   have : IsIso (f.residueFieldMap T.x) := (ConcreteCategory.isIso_iff_bijective _).mpr hbij
   have : IsIso (pushout.inr ((S.residueFieldCongr T.hx).inv ≫ f.residueFieldMap T.x)
       ((S.residueFieldCongr T.hy).inv ≫ g.residueFieldMap T.y)) := inferInstance
-  have hinj : Function.Injective (Spec.map (pushout.inr
+  have hinj : Function.Injective (AlgebraicGeometry.Spec.map (pushout.inr
       ((S.residueFieldCongr T.hx).inv ≫ f.residueFieldMap T.x)
       ((S.residueFieldCongr T.hy).inv ≫ g.residueFieldMap T.y))).base :=
-    (Scheme.homeoOfIso (asIso (Spec.map _))).injective
+    (AlgebraicGeometry.Scheme.homeoOfIso (asIso (AlgebraicGeometry.Spec.map _))).injective
   exact ⟨fun a b => hinj (Subsingleton.elim _ _)⟩
 
 /-- Two points of a fibre product with the same images in both factors coincide, provided the
 residue field extension at the first image is trivial. -/
-theorem pullback_point_eq {X Y S : Scheme.{u}} {f : X ⟶ S} {g : Y ⟶ S}
-    (t₁ t₂ : ↑(pullback f g)) (h₁ : pullback.fst f g t₁ = pullback.fst f g t₂)
+theorem pullback_point_eq {X Y S : AlgebraicGeometry.Scheme.{u}} {f : X ⟶ S} {g : Y ⟶ S}
+    (t₁ t₂ : ↑(Limits.pullback f g)) (h₁ : pullback.fst f g t₁ = pullback.fst f g t₂)
     (h₂ : pullback.snd f g t₁ = pullback.snd f g t₂)
     (hbij : Function.Bijective (f.residueFieldMap (pullback.fst f g t₂)).hom) : t₁ = t₂ := by
-  apply Scheme.Pullback.carrierEquiv.injective
-  rw [Scheme.Pullback.carrierEquiv_eq_iff]
-  have e : Scheme.Pullback.Triplet.ofPoint t₁ = Scheme.Pullback.Triplet.ofPoint t₂ :=
-    Scheme.Pullback.Triplet.ext h₁ h₂
+  apply AlgebraicGeometry.Scheme.Pullback.carrierEquiv.injective
+  rw [AlgebraicGeometry.Scheme.Pullback.carrierEquiv_eq_iff]
+  have e : AlgebraicGeometry.Scheme.Pullback.Triplet.ofPoint t₁ = AlgebraicGeometry.Scheme.Pullback.Triplet.ofPoint t₂ :=
+    AlgebraicGeometry.Scheme.Pullback.Triplet.ext h₁ h₂
   refine ⟨e, ?_⟩
-  have : Subsingleton (Spec (Scheme.Pullback.carrierEquiv t₂).1.tensor) :=
-    subsingleton_spec_tensor (Scheme.Pullback.carrierEquiv t₂).1 hbij
+  have : Subsingleton (AlgebraicGeometry.Spec (AlgebraicGeometry.Scheme.Pullback.carrierEquiv t₂).1.tensor) :=
+    subsingleton_spec_tensor (AlgebraicGeometry.Scheme.Pullback.carrierEquiv t₂).1 hbij
   exact Subsingleton.elim _ _
 
 section ClosedPoints
@@ -186,11 +188,11 @@ variable {k : Type u} [Field k] [IsAlgClosed k]
 
 /-- The residue field of a closed point of a scheme locally of finite type over an algebraically
 closed field `k` is algebraically closed: it is a finite extension of `k`, hence `k` itself. -/
-theorem isAlgClosed_residueField_of_isClosed {S : Scheme.{u}} (π : S ⟶ Spec (.of k))
-    [LocallyOfFiniteType π] (s : S) (hs : IsClosed ({s} : Set S)) :
+theorem isAlgClosed_residueField_of_isClosed {S : AlgebraicGeometry.Scheme.{u}} (π : S ⟶ AlgebraicGeometry.Spec (.of k))
+    [AlgebraicGeometry.LocallyOfFiniteType π] (s : S) (hs : IsClosed ({s} : Set S)) :
     IsAlgClosed (S.residueField s) := by
   let : Algebra k (S.residueField s) :=
-    ((Scheme.ΓSpecIso (.of k)).inv ≫ π.appTop ≫ S.Γevaluation s).hom.toAlgebra
+    ((AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).inv ≫ π.appTop ≫ S.Γevaluation s).hom.toAlgebra
   have : Module.Finite k (S.residueField s) := residueField_finite_of_closed_point k π s hs
   exact IsAlgClosed.of_ringEquiv k _
     (RingEquiv.ofBijective _ (IsAlgClosed.algebraMap_bijective_of_isIntegral (k := k)))
@@ -198,14 +200,14 @@ theorem isAlgClosed_residueField_of_isClosed {S : Scheme.{u}} (π : S ⟶ Spec (
 /-- A morphism over an algebraically closed field `k` between schemes locally of finite type
 over `k` induces a bijection on the residue fields of a closed point and of its closed image:
 both are `k`. -/
-theorem residueFieldMap_bijective_of_isClosed {S T : Scheme.{u}} (πS : S ⟶ Spec (.of k))
-    (πT : T ⟶ Spec (.of k)) [LocallyOfFiniteType πS] [LocallyOfFiniteType πT] (φ : T ⟶ S)
+theorem residueFieldMap_bijective_of_isClosed {S T : AlgebraicGeometry.Scheme.{u}} (πS : S ⟶ AlgebraicGeometry.Spec (.of k))
+    (πT : T ⟶ AlgebraicGeometry.Spec (.of k)) [AlgebraicGeometry.LocallyOfFiniteType πS] [AlgebraicGeometry.LocallyOfFiniteType πT] (φ : T ⟶ S)
     (hφ : φ ≫ πS = πT) (t : T) (ht : IsClosed ({t} : Set T)) (hs : IsClosed ({φ t} : Set S)) :
     Function.Bijective (φ.residueFieldMap t).hom := by
   let : Algebra k (S.residueField (φ t)) :=
-    ((Scheme.ΓSpecIso (.of k)).inv ≫ πS.appTop ≫ S.Γevaluation (φ t)).hom.toAlgebra
+    ((AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).inv ≫ πS.appTop ≫ S.Γevaluation (φ t)).hom.toAlgebra
   let : Algebra k (T.residueField t) :=
-    ((Scheme.ΓSpecIso (.of k)).inv ≫ πT.appTop ≫ T.Γevaluation t).hom.toAlgebra
+    ((AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).inv ≫ πT.appTop ≫ T.Γevaluation t).hom.toAlgebra
   have : Module.Finite k (S.residueField (φ t)) := residueField_finite_of_closed_point k πS _ hs
   have : Module.Finite k (T.residueField t) := residueField_finite_of_closed_point k πT t ht
   have hS : Function.Bijective (algebraMap k (S.residueField (φ t))) :=
@@ -214,10 +216,10 @@ theorem residueFieldMap_bijective_of_isClosed {S T : Scheme.{u}} (πS : S ⟶ Sp
     IsAlgClosed.algebraMap_bijective_of_isIntegral
   have hfac : algebraMap k (T.residueField t) =
       (φ.residueFieldMap t).hom.comp (algebraMap k (S.residueField (φ t))) := by
-    change ((Scheme.ΓSpecIso (.of k)).inv ≫ πT.appTop ≫ T.Γevaluation t).hom =
-      ((Scheme.ΓSpecIso (.of k)).inv ≫ πS.appTop ≫ S.Γevaluation (φ t) ≫
+    change ((AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).inv ≫ πT.appTop ≫ T.Γevaluation t).hom =
+      ((AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).inv ≫ πS.appTop ≫ S.Γevaluation (φ t) ≫
         φ.residueFieldMap t).hom
-    rw [Scheme.Γevaluation_naturality, ← hφ, Scheme.Hom.comp_appTop]
+    rw [AlgebraicGeometry.Scheme.Γevaluation_naturality, ← hφ, AlgebraicGeometry.Scheme.Hom.comp_appTop]
     simp only [Category.assoc]
   rw [hfac, RingHom.coe_comp] at hT
   exact (Function.Bijective.of_comp_iff _ hS).mp hT
@@ -227,54 +229,54 @@ end ClosedPoints
 section Tower
 
 /-- The class of finite compositions of open immersions and finite étale morphisms. -/
-abbrev zariskiFiniteEtaleTower : MorphismProperty Scheme.{u} :=
-  (@IsOpenImmersion ⊔ (@IsFinite ⊓ @Etale) : MorphismProperty Scheme.{u}).multiplicativeClosure
+abbrev zariskiFiniteEtaleTower : MorphismProperty AlgebraicGeometry.Scheme.{u} :=
+  (@AlgebraicGeometry.IsOpenImmersion ⊔ (@AlgebraicGeometry.IsFinite ⊓ @AlgebraicGeometry.Etale) : MorphismProperty AlgebraicGeometry.Scheme.{u}).multiplicativeClosure
 
 /-- A finite composition of open immersions and finite étale morphisms is étale. -/
-theorem etale_of_zariskiFiniteEtaleTower {W X : Scheme.{u}} {p : W ⟶ X}
-    (hp : zariskiFiniteEtaleTower p) : Etale p := by
+theorem etale_of_zariskiFiniteEtaleTower {W X : AlgebraicGeometry.Scheme.{u}} {p : W ⟶ X}
+    (hp : zariskiFiniteEtaleTower p) : AlgebraicGeometry.Etale p := by
   induction hp with
   | of f hf =>
     rcases hf with hf | hf
-    · have : IsOpenImmersion f := hf
+    · have : AlgebraicGeometry.IsOpenImmersion f := hf
       infer_instance
     · exact hf.2
   | id x => infer_instance
   | comp_of f g _ hg ih =>
-    have : Etale g := by
+    have : AlgebraicGeometry.Etale g := by
       rcases hg with hg | hg
-      · have : IsOpenImmersion g := hg
+      · have : AlgebraicGeometry.IsOpenImmersion g := hg
         infer_instance
       · exact hg.2
     infer_instance
 
 /-- The source of an open immersion or of a finite morphism into a Noetherian scheme is
 Noetherian. -/
-theorem isNoetherian_of_step {W W' : Scheme.{u}} (q : W' ⟶ W) [IsNoetherian W]
-    (hq : (@IsOpenImmersion ⊔ (@IsFinite ⊓ @Etale) : MorphismProperty Scheme.{u}) q) :
-    IsNoetherian W' := by
+theorem isNoetherian_of_step {W W' : AlgebraicGeometry.Scheme.{u}} (q : W' ⟶ W) [AlgebraicGeometry.IsNoetherian W]
+    (hq : (@AlgebraicGeometry.IsOpenImmersion ⊔ (@AlgebraicGeometry.IsFinite ⊓ @AlgebraicGeometry.Etale) : MorphismProperty AlgebraicGeometry.Scheme.{u}) q) :
+    AlgebraicGeometry.IsNoetherian W' := by
   rcases hq with hq | hq
-  · have : IsOpenImmersion q := hq
-    have : IsLocallyNoetherian W' := LocallyOfFiniteType.isLocallyNoetherian q
+  · have : AlgebraicGeometry.IsOpenImmersion q := hq
+    have : AlgebraicGeometry.IsLocallyNoetherian W' := AlgebraicGeometry.LocallyOfFiniteType.isLocallyNoetherian q
     have hc : IsCompact (Set.range q) :=
       TopologicalSpace.NoetherianSpace.isCompact _
     have : CompactSpace W' := by
       rw [← isCompact_univ_iff, q.isOpenEmbedding.isInducing.isCompact_iff, Set.image_univ]
       exact hc
     exact { }
-  · have : IsFinite q := hq.1
-    have : IsLocallyNoetherian W' := LocallyOfFiniteType.isLocallyNoetherian q
-    have : CompactSpace W' := QuasiCompact.compactSpace_of_compactSpace q
+  · have : AlgebraicGeometry.IsFinite q := hq.1
+    have : AlgebraicGeometry.IsLocallyNoetherian W' := AlgebraicGeometry.LocallyOfFiniteType.isLocallyNoetherian q
+    have : CompactSpace W' := AlgebraicGeometry.QuasiCompact.compactSpace_of_compactSpace q
     exact { }
 
 end Tower
 
 section Avoid
 
-variable {X Y : Scheme.{u}} (g : Y ⟶ X) (U : Y.Opens)
+variable {X Y : AlgebraicGeometry.Scheme.{u}} (g : Y ⟶ X) (U : Y.Opens)
 
 /-- The part of `Y ×_X W` lying over `U ⊆ Y` is the base change of `U ⟶ X` along `W ⟶ X`. -/
-theorem isPullback_restrict_fst {W : Scheme.{u}} (p : W ⟶ X) :
+theorem isPullback_restrict_fst {W : AlgebraicGeometry.Scheme.{u}} (p : W ⟶ X) :
     IsPullback (pullback.fst U.ι (pullback.fst g p))
       (pullback.snd U.ι (pullback.fst g p) ≫ pullback.snd g p) (U.ι ≫ g) p :=
   (IsPullback.of_hasPullback _ _).paste_vert (IsPullback.of_hasPullback g p)
@@ -283,30 +285,30 @@ theorem isPullback_restrict_fst {W : Scheme.{u}} (p : W ⟶ X) :
 `p : W ⟶ X`, let `t : T ⟶ W` be étale and let `σ : T ⟶ Y ×_X W` lie over `t`. If `σ` lands
 over the open `U ⊆ Y` on which `g` is unramified, then `σ` has open image: it factors through
 `U ×_X W`, which is unramified over `W`, so it is étale. -/
-theorem isOpen_range_of_mem {W T : Scheme.{u}} (p : W ⟶ X) [FormallyUnramified (U.ι ≫ g)]
-    [LocallyOfFiniteType (U.ι ≫ g)] (t : T ⟶ W) [Etale t] (σ : T ⟶ pullback g p)
+theorem isOpen_range_of_mem {W T : AlgebraicGeometry.Scheme.{u}} (p : W ⟶ X) [AlgebraicGeometry.FormallyUnramified (U.ι ≫ g)]
+    [AlgebraicGeometry.LocallyOfFiniteType (U.ι ≫ g)] (t : T ⟶ W) [AlgebraicGeometry.Etale t] (σ : T ⟶ Limits.pullback g p)
     (hσ : σ ≫ pullback.snd g p = t) (hmem : ∀ c, pullback.fst g p (σ c) ∈ U) :
     IsOpen (Set.range σ) := by
   set a := pullback.snd U.ι (pullback.fst g p)
   have hsub : Set.range σ ⊆ Set.range a := by
     rintro _ ⟨c, rfl⟩
-    rw [Scheme.Pullback.range_snd, Scheme.Opens.range_ι]
+    rw [AlgebraicGeometry.Scheme.Pullback.range_snd, AlgebraicGeometry.Scheme.Opens.range_ι]
     exact hmem c
-  set σ₀ := IsOpenImmersion.lift a σ hsub
-  have hfac : σ₀ ≫ a = σ := IsOpenImmersion.lift_fac a σ hsub
+  set σ₀ := AlgebraicGeometry.IsOpenImmersion.lift a σ hsub
+  have hfac : σ₀ ≫ a = σ := AlgebraicGeometry.IsOpenImmersion.lift_fac a σ hsub
   have hpb := isPullback_restrict_fst g U p
-  have : FormallyUnramified (a ≫ pullback.snd g p) :=
-    MorphismProperty.of_isPullback (P := @FormallyUnramified) hpb ‹_›
-  have : LocallyOfFiniteType (a ≫ pullback.snd g p) :=
-    MorphismProperty.of_isPullback (P := @LocallyOfFiniteType) hpb ‹_›
-  have : Etale (σ₀ ≫ a ≫ pullback.snd g p) := by
+  have : AlgebraicGeometry.FormallyUnramified (a ≫ pullback.snd g p) :=
+    MorphismProperty.of_isPullback (P := @AlgebraicGeometry.FormallyUnramified) hpb ‹_›
+  have : AlgebraicGeometry.LocallyOfFiniteType (a ≫ pullback.snd g p) :=
+    MorphismProperty.of_isPullback (P := @AlgebraicGeometry.LocallyOfFiniteType) hpb ‹_›
+  have : AlgebraicGeometry.Etale (σ₀ ≫ a ≫ pullback.snd g p) := by
     rw [← Category.assoc, hfac, hσ]; infer_instance
-  have : Etale σ₀ := Etale.of_comp σ₀ (a ≫ pullback.snd g p)
+  have : AlgebraicGeometry.Etale σ₀ := AlgebraicGeometry.Etale.of_comp σ₀ (a ≫ pullback.snd g p)
   have hrange : Set.range σ = a '' Set.range σ₀ := by
     rw [← Set.range_comp]
     congr 1
     funext c
-    rw [Function.comp_apply, ← Scheme.Hom.comp_apply, hfac]
+    rw [Function.comp_apply, ← AlgebraicGeometry.Scheme.Hom.comp_apply, hfac]
   rw [hrange]
   exact a.isOpenEmbedding.isOpenMap _ σ₀.isOpenMap.isOpen_range
 
@@ -314,21 +316,21 @@ end Avoid
 
 section Core
 
-variable {X Y : Scheme.{u}} (g : Y ⟶ X) (U : Y.Opens) (x : X)
+variable {X Y : AlgebraicGeometry.Scheme.{u}} (g : Y ⟶ X) (U : Y.Opens) (x : X)
 
 /-- For `p : W ⟶ X`, the property that over the connected component of every point `w` of `W`
 lying over `x`, the fibre product `Y ×_X W` is preconnected. This is the condition `n = 1` of the
 source's proof, read on the connected component of the point. -/
-def PreconnectedOverComponent {W : Scheme.{u}} (p : W ⟶ X) : Prop :=
+def PreconnectedOverComponent {W : AlgebraicGeometry.Scheme.{u}} (p : W ⟶ X) : Prop :=
   ∀ w : W, p w = x → _root_.IsPreconnected ((pullback.snd g p) ⁻¹' connectedComponent w)
 
 /-- The images of a point of `Y ×_X W` in `X` agree. -/
-theorem pullback_condition_apply {W : Scheme.{u}} (p : W ⟶ X) (z : ↥(pullback g p)) :
+theorem pullback_condition_apply {W : AlgebraicGeometry.Scheme.{u}} (p : W ⟶ X) (z : ↥(Limits.pullback g p)) :
     g (pullback.fst g p z) = p (pullback.snd g p z) := by
-  rw [← Scheme.Hom.comp_apply, pullback.condition, Scheme.Hom.comp_apply]
+  rw [← AlgebraicGeometry.Scheme.Hom.comp_apply, pullback.condition, AlgebraicGeometry.Scheme.Hom.comp_apply]
 
 /-- The base change of `Y ×_X W ⟶ W` along `q : W' ⟶ W` is `Y ×_X W' ⟶ W'`. -/
-theorem isPullback_map_snd {W W' : Scheme.{u}} (p : W ⟶ X) (q : W' ⟶ W) :
+theorem isPullback_map_snd {W W' : AlgebraicGeometry.Scheme.{u}} (p : W ⟶ X) (q : W' ⟶ W) :
     IsPullback (pullback.map g (q ≫ p) g p (𝟙 Y) q (𝟙 X) (by simp) (by simp))
       (pullback.snd g (q ≫ p)) (pullback.snd g p) q := by
   have e₁ : pullback.map g (q ≫ p) g p (𝟙 Y) q (𝟙 X) (by simp) (by simp) ≫ pullback.fst g p =
@@ -343,19 +345,19 @@ theorem isPullback_map_snd {W W' : Scheme.{u}} (p : W ⟶ X) (q : W' ⟶ W) :
 
 /-- A morphism `j : T ⟶ Y ×_X W` which is étale and lands over `U`, on which `g` is étale, is
 étale over `W`. -/
-theorem etale_comp_snd_of_mem {W T : Scheme.{u}} (p : W ⟶ X) [Etale (U.ι ≫ g)]
-    (j : T ⟶ pullback g p) [Etale j] (hmem : ∀ c, pullback.fst g p (j c) ∈ U) :
-    Etale (j ≫ pullback.snd g p) := by
+theorem etale_comp_snd_of_mem {W T : AlgebraicGeometry.Scheme.{u}} (p : W ⟶ X) [AlgebraicGeometry.Etale (U.ι ≫ g)]
+    (j : T ⟶ Limits.pullback g p) [AlgebraicGeometry.Etale j] (hmem : ∀ c, pullback.fst g p (j c) ∈ U) :
+    AlgebraicGeometry.Etale (j ≫ pullback.snd g p) := by
   set a := pullback.snd U.ι (pullback.fst g p)
   have hsub : Set.range j ⊆ Set.range a := by
     rintro _ ⟨c, rfl⟩
-    rw [Scheme.Pullback.range_snd, Scheme.Opens.range_ι]
+    rw [AlgebraicGeometry.Scheme.Pullback.range_snd, AlgebraicGeometry.Scheme.Opens.range_ι]
     exact hmem c
-  have hfac : IsOpenImmersion.lift a j hsub ≫ a = j := IsOpenImmersion.lift_fac a j hsub
-  have : Etale (a ≫ pullback.snd g p) :=
-    MorphismProperty.of_isPullback (P := @Etale) (isPullback_restrict_fst g U p) ‹_›
-  have : Etale (IsOpenImmersion.lift a j hsub ≫ a) := by rw [hfac]; infer_instance
-  have : Etale (IsOpenImmersion.lift a j hsub) := Etale.of_comp _ a
+  have hfac : AlgebraicGeometry.IsOpenImmersion.lift a j hsub ≫ a = j := AlgebraicGeometry.IsOpenImmersion.lift_fac a j hsub
+  have : AlgebraicGeometry.Etale (a ≫ pullback.snd g p) :=
+    MorphismProperty.of_isPullback (P := @AlgebraicGeometry.Etale) (isPullback_restrict_fst g U p) ‹_›
+  have : AlgebraicGeometry.Etale (AlgebraicGeometry.IsOpenImmersion.lift a j hsub ≫ a) := by rw [hfac]; infer_instance
+  have : AlgebraicGeometry.Etale (AlgebraicGeometry.IsOpenImmersion.lift a j hsub) := AlgebraicGeometry.Etale.of_comp _ a
   rw [← hfac, Category.assoc]
   infer_instance
 
@@ -365,51 +367,51 @@ theorem preconnectedOverComponent_id [PreconnectedSpace X] [PreconnectedSpace Y]
   intro w _
   rw [PreconnectedSpace.connectedComponent_eq_univ, Set.preimage_univ]
   have hs : Function.Surjective (inv (pullback.fst g (𝟙 X))) :=
-    (Scheme.homeoOfIso (asIso (inv (pullback.fst g (𝟙 X))))).surjective
+    (AlgebraicGeometry.Scheme.homeoOfIso (asIso (inv (pullback.fst g (𝟙 X))))).surjective
   rw [← hs.range_eq]
   exact isPreconnected_range (inv (pullback.fst g (𝟙 X))).continuous
 
 /-- In a Noetherian scheme smooth over a field, an open preconnected subset is preirreducible:
 as an open subscheme it is connected, normal and Noetherian, hence irreducible. -/
-theorem isPreirreducible_of_isPreconnected {k : Type u} [Field k] {Z : Scheme.{u}}
-    (π : Z ⟶ Spec (.of k)) [Smooth π] [IsNoetherian Z] {E : Set Z} (hE : IsOpen E)
+theorem isPreirreducible_of_isPreconnected {k : Type u} [Field k] {Z : AlgebraicGeometry.Scheme.{u}}
+    (π : Z ⟶ AlgebraicGeometry.Spec (.of k)) [AlgebraicGeometry.Smooth π] [AlgebraicGeometry.IsNoetherian Z] {E : Set Z} (hE : IsOpen E)
     (hc : _root_.IsPreconnected E) : IsPreirreducible E := by
   rcases E.eq_empty_or_nonempty with rfl | hne
   · exact isPreirreducible_empty
   let O : Z.Opens := ⟨E, hE⟩
   have : ConnectedSpace O := isConnected_iff_connectedSpace.mp ⟨hne, hc⟩
-  have : IsLocallyNoetherian O := LocallyOfFiniteType.isLocallyNoetherian (O.ι ≫ π)
+  have : AlgebraicGeometry.IsLocallyNoetherian O := AlgebraicGeometry.LocallyOfFiniteType.isLocallyNoetherian (O.ι ≫ π)
   have : CompactSpace O :=
     isCompact_iff_compactSpace.mp (TopologicalSpace.NoetherianSpace.isCompact E)
-  have : IsNoetherian O := { }
+  have : AlgebraicGeometry.IsNoetherian O := { }
   have : IrreducibleSpace O :=
     irreducibleSpace_of_isNormal_of_connectedSpace O (isNormal_of_smooth_over_field (O.ι ≫ π))
   have := (IrreducibleSpace.isIrreducible_univ O).image O.ι O.ι.continuous.continuousOn
-  rw [Set.image_univ, Scheme.Opens.range_ι] at this
+  rw [Set.image_univ, AlgebraicGeometry.Scheme.Opens.range_ι] at this
   exact this.isPreirreducible
 
 /-- **The invariant passes to an open subscheme.** The part of `Y ×_X W` over a connected
 component of `W` is open and preconnected, hence irreducible as `Y ×_X W` is smooth over `k`;
 the part over a connected component of an open of `W` is a nonempty open subset of it. -/
 theorem preconnectedOverComponent_comp_isOpenImmersion {k : Type u} [Field k]
-    (πY : Y ⟶ Spec (.of k)) [Smooth πY] [IsFinite g] {W W' : Scheme.{u}} (p : W ⟶ X) [Etale p]
-    [IsNoetherian W] (i : W' ⟶ W) [IsOpenImmersion i] (h : PreconnectedOverComponent g x p) :
+    (πY : Y ⟶ AlgebraicGeometry.Spec (.of k)) [AlgebraicGeometry.Smooth πY] [AlgebraicGeometry.IsFinite g] {W W' : AlgebraicGeometry.Scheme.{u}} (p : W ⟶ X) [AlgebraicGeometry.Etale p]
+    [AlgebraicGeometry.IsNoetherian W] (i : W' ⟶ W) [AlgebraicGeometry.IsOpenImmersion i] (h : PreconnectedOverComponent g x p) :
     PreconnectedOverComponent g x (i ≫ p) := by
   intro w' hw'
-  have : IsLocallyNoetherian W' := LocallyOfFiniteType.isLocallyNoetherian i
+  have : AlgebraicGeometry.IsLocallyNoetherian W' := AlgebraicGeometry.LocallyOfFiniteType.isLocallyNoetherian i
   have hpb := isPullback_map_snd g p i
-  have : IsOpenImmersion (pullback.map g (i ≫ p) g p (𝟙 Y) i (𝟙 X) (by simp) (by simp)) :=
-    MorphismProperty.of_isPullback (P := @IsOpenImmersion) hpb.flip ‹_›
+  have : AlgebraicGeometry.IsOpenImmersion (pullback.map g (i ≫ p) g p (𝟙 Y) i (𝟙 X) (by simp) (by simp)) :=
+    MorphismProperty.of_isPullback (P := @AlgebraicGeometry.IsOpenImmersion) hpb.flip ‹_›
   have hE := h (i w') hw'
   have hEopen : IsOpen ((pullback.snd g p) ⁻¹' connectedComponent (i w')) :=
     isOpen_connectedComponent.preimage (pullback.snd g p).continuous
-  have : IsLocallyNoetherian (pullback g p) :=
-    LocallyOfFiniteType.isLocallyNoetherian (pullback.snd g p)
-  have : CompactSpace ↥(pullback g p) :=
-    QuasiCompact.compactSpace_of_compactSpace (pullback.snd g p)
-  have : IsNoetherian (pullback g p) := { }
+  have : AlgebraicGeometry.IsLocallyNoetherian (Limits.pullback g p) :=
+    AlgebraicGeometry.LocallyOfFiniteType.isLocallyNoetherian (pullback.snd g p)
+  have : CompactSpace ↥(Limits.pullback g p) :=
+    AlgebraicGeometry.QuasiCompact.compactSpace_of_compactSpace (pullback.snd g p)
+  have : AlgebraicGeometry.IsNoetherian (Limits.pullback g p) := { }
   have hirr := isPreirreducible_of_isPreconnected (pullback.fst g p ≫ πY) hEopen hE
-  have himg := Scheme.image_preimage_eq_of_isPullback hpb.flip (connectedComponent w')
+  have himg := AlgebraicGeometry.Scheme.image_preimage_eq_of_isPullback hpb.flip (connectedComponent w')
   have hsub : (pullback.snd g p) ⁻¹' (i '' connectedComponent w') ⊆
       (pullback.snd g p) ⁻¹' connectedComponent (i w') :=
     Set.preimage_mono ((isPreconnected_connectedComponent.image _
@@ -419,24 +421,24 @@ theorem preconnectedOverComponent_comp_isOpenImmersion {k : Type u} [Field k]
     (i.isOpenEmbedding.isOpenMap _ isOpen_connectedComponent).preimage (pullback.snd g p).continuous
   have := (hirr.open_subset hopen hsub).isPreconnected
   rw [← himg] at this
-  exact (Scheme.Hom.isOpenEmbedding _).isInducing.isPreconnected_image.mp this
+  exact (AlgebraicGeometry.Scheme.Hom.isOpenEmbedding _).isInducing.isPreconnected_image.mp this
 
 end Core
 
 section FiniteEtaleStep
 
-variable {X Y : Scheme.{u}} (g : Y ⟶ X) (U : Y.Opens) (x : X) (u y : Y)
+variable {X Y : AlgebraicGeometry.Scheme.{u}} (g : Y ⟶ X) (U : Y.Opens) (x : X) (u y : Y)
 
 /-- A point whose residue field maps bijectively onto that of an algebraically closed point has
 an algebraically closed residue field. -/
-theorem isAlgClosed_residueField_of_bijective {T S : Scheme.{u}} (φ : T ⟶ S) (t : T)
+theorem isAlgClosed_residueField_of_bijective {T S : AlgebraicGeometry.Scheme.{u}} (φ : T ⟶ S) (t : T)
     [IsAlgClosed (S.residueField (φ t))] (hb : Function.Bijective (φ.residueFieldMap t).hom) :
     IsAlgClosed (T.residueField t) :=
   IsAlgClosed.of_ringEquiv _ _ (RingEquiv.ofBijective _ hb)
 
 /-- The étale-over-the-base version of `false_of_etale_comp_of_le_sq`, at a named point. -/
-theorem false_of_etale_comp_of_eq {T : Scheme.{u}} (h : T ⟶ Y) [Etale (h ≫ g)]
-    [IsLocallyNoetherian T] (t : T) (y' : Y) (hy' : h t = y')
+theorem false_of_etale_comp_of_eq {T : AlgebraicGeometry.Scheme.{u}} (h : T ⟶ Y) [AlgebraicGeometry.Etale (h ≫ g)]
+    [AlgebraicGeometry.IsLocallyNoetherian T] (t : T) (y' : Y) (hy' : h t = y')
     (hram : Ideal.map (g.stalkMap y').hom (maximalIdeal (X.presheaf.stalk (g y'))) ≤
       maximalIdeal (Y.presheaf.stalk y') ^ 2)
     (hnf : ¬ IsField (X.presheaf.stalk (g y'))) : False := by
@@ -451,27 +453,27 @@ lies over the unramified point. Then `P` has degree `1` over that component, so 
 maps to `Y ×_X W` with open and closed image over a point of `U`; that image then contains the
 whole part of `Y ×_X W` over the component of `q w'`, including a point over `y`, which an étale
 `X`-scheme cannot reach. -/
-theorem false_of_isClopen_piece (hU : (U : Set Y) = {y}ᶜ) (hgy : g y = x) [Etale (U.ι ≫ g)]
-    [Flat g] [IsFinite g] [IsLocallyNoetherian X]
+theorem false_of_isClopen_piece (hU : (U : Set Y) = {y}ᶜ) (hgy : g y = x) [AlgebraicGeometry.Etale (U.ι ≫ g)]
+    [AlgebraicGeometry.Flat g] [AlgebraicGeometry.IsFinite g] [AlgebraicGeometry.IsLocallyNoetherian X]
     (hram : Ideal.map (g.stalkMap y).hom (maximalIdeal (X.presheaf.stalk (g y))) ≤
       maximalIdeal (Y.presheaf.stalk y) ^ 2)
     (hnf : ¬ IsField (X.presheaf.stalk (g y))) [IsAlgClosed (X.residueField x)]
-    {W W' : Scheme.{u}} (p : W ⟶ X) [Etale p] (q : W' ⟶ W) [IsFinite q] [Etale q]
+    {W W' : AlgebraicGeometry.Scheme.{u}} (p : W ⟶ X) [AlgebraicGeometry.Etale p] (q : W' ⟶ W) [AlgebraicGeometry.IsFinite q] [AlgebraicGeometry.Etale q]
     (h : PreconnectedOverComponent g x p) (w' : W') (hw' : p (q w') = x)
-    (P : Set ↥(pullback g (q ≫ p))) (hP : IsClopen P)
+    (P : Set ↥(Limits.pullback g (q ≫ p))) (hP : IsClopen P)
     (hPE : P ⊆ (pullback.snd g (q ≫ p)) ⁻¹' connectedComponent w')
-    (v' : ↥(pullback g (q ≫ p))) (hv'P : v' ∈ P) (hv' : pullback.snd g (q ≫ p) v' = w')
+    (v' : ↥(Limits.pullback g (q ≫ p))) (hv'P : v' ∈ P) (hv' : pullback.snd g (q ≫ p) v' = w')
     (hv'y : pullback.fst g (q ≫ p) v' ≠ y)
     (huniq : ∀ c ∈ P, pullback.snd g (q ≫ p) c = w' → c = v') : False := by
-  have : IsLocallyNoetherian W := LocallyOfFiniteType.isLocallyNoetherian p
-  have : IsLocallyNoetherian W' := LocallyOfFiniteType.isLocallyNoetherian (q ≫ p)
+  have : AlgebraicGeometry.IsLocallyNoetherian W := AlgebraicGeometry.LocallyOfFiniteType.isLocallyNoetherian p
+  have : AlgebraicGeometry.IsLocallyNoetherian W' := AlgebraicGeometry.LocallyOfFiniteType.isLocallyNoetherian (q ≫ p)
   have hyc : IsClosed ({y} : Set Y) := by
     rw [← compl_compl ({y} : Set Y), ← hU]
     exact U.isOpen.isClosed_compl
   -- `P` as an open subscheme, and its projection `φ` to `W'`
-  let PO : (pullback g (q ≫ p)).Opens := ⟨P, hP.isOpen⟩
-  have : IsClosedImmersion PO.ι :=
-    IsClosedImmersion.of_isPreimmersion _ (by rw [Scheme.Opens.range_ι]; exact hP.isClosed)
+  let PO : (Limits.pullback g (q ≫ p)).Opens := ⟨P, hP.isOpen⟩
+  have : AlgebraicGeometry.IsClosedImmersion PO.ι :=
+    AlgebraicGeometry.IsClosedImmersion.of_isPreimmersion _ (by rw [AlgebraicGeometry.Scheme.Opens.range_ι]; exact hP.isClosed)
   set φ := PO.ι ≫ pullback.snd g (q ≫ p) with hφ
   -- the branch part of `P` and its image
   set N := P ∩ pullback.fst g (q ≫ p) ⁻¹' {y}
@@ -492,12 +494,12 @@ theorem false_of_isClopen_piece (hU : (U : Set Y) = {y}ᶜ) (hgy : g y = x) [Eta
     rw [hU]
     intro hcy
     exact hc ⟨_, ⟨((φ ⁻¹ᵁ V).ι c).property, hcy⟩, rfl⟩
-  have : Etale (((φ ⁻¹ᵁ V).ι ≫ PO.ι) ≫ pullback.snd g (q ≫ p)) :=
+  have : AlgebraicGeometry.Etale (((φ ⁻¹ᵁ V).ι ≫ PO.ι) ≫ pullback.snd g (q ≫ p)) :=
     etale_comp_snd_of_mem g U (q ≫ p) _ hjmem
-  have : Etale ((φ ∣_ V) ≫ V.ι) := by
-    rw [morphismRestrict_ι]
+  have : AlgebraicGeometry.Etale ((φ ∣_ V) ≫ V.ι) := by
+    rw [AlgebraicGeometry.morphismRestrict_ι]
     simpa only [φ, Category.assoc] using this
-  have : Etale (φ ∣_ V) := Etale.of_comp (φ ∣_ V) V.ι
+  have : AlgebraicGeometry.Etale (φ ∣_ V) := AlgebraicGeometry.Etale.of_comp (φ ∣_ V) V.ι
   -- the unique point over `w'`
   have hv'V : φ ⟨v', hv'P⟩ ∈ V := by
     change pullback.snd g (q ≫ p) v' ∈ V
@@ -506,7 +508,7 @@ theorem false_of_isClopen_piece (hU : (U : Set Y) = {y}ᶜ) (hgy : g y = x) [Eta
   let xV : (φ ⁻¹ᵁ V).toScheme := ⟨⟨v', hv'P⟩, hv'V⟩
   have hφVx : V.ι ((φ ∣_ V) xV) = w' := by
     change ((φ ∣_ V) xV).val = w'
-    rw [morphismRestrict_base_coe]
+    rw [AlgebraicGeometry.morphismRestrict_base_coe]
     exact hv'
   have hfiber : (φ ∣_ V) ⁻¹' {(φ ∣_ V) xV} = {xV} := by
     ext c
@@ -516,13 +518,13 @@ theorem false_of_isClopen_piece (hU : (U : Set Y) = {y}ᶜ) (hgy : g y = x) [Eta
       have := congrArg V.ι hc
       rw [hφVx] at this
       change ((φ ∣_ V) c).val = w' at this
-      rw [morphismRestrict_base_coe] at this
+      rw [AlgebraicGeometry.morphismRestrict_base_coe] at this
       exact this
     have h2 := huniq _ c.val.property h1
     exact Subtype.ext (Subtype.ext h2)
   -- the residue field extension at that point is trivial
   have hxV : (V.ι ≫ q ≫ p) ((φ ∣_ V) xV) = x := by
-    rw [Scheme.Hom.comp_apply, Scheme.Hom.comp_apply, hφVx]
+    rw [AlgebraicGeometry.Scheme.Hom.comp_apply, AlgebraicGeometry.Scheme.Hom.comp_apply, hφVx]
     exact hw'
   have : IsAlgClosed (X.residueField ((V.ι ≫ q ≫ p) ((φ ∣_ V) xV))) := by
     rw [hxV]; infer_instance
@@ -534,15 +536,15 @@ theorem false_of_isClopen_piece (hU : (U : Set Y) = {y}ᶜ) (hgy : g y = x) [Eta
   have hiso := isIso_fiberToSpecResidueField_of_preimage_singleton (φ ∣_ V) xV hfiber hsurj
   have hrankV : (φ ∣_ V).finrank ((φ ∣_ V) xV) = 1 := by
     have key : ((φ ∣_ V).fiberToSpecResidueField ((φ ∣_ V) xV)).finrank = 1 :=
-      Scheme.Hom.finrank_eq_one_of_isIso _
-    have hpb := Scheme.Hom.finrank_pullback_snd (φ ∣_ V)
+      AlgebraicGeometry.Scheme.Hom.finrank_eq_one_of_isIso _
+    have hpb := AlgebraicGeometry.Scheme.Hom.finrank_pullback_snd (φ ∣_ V)
       (V.toScheme.fromSpecResidueField ((φ ∣_ V) xV))
-      (default : Spec (V.toScheme.residueField ((φ ∣_ V) xV)))
-    rw [Scheme.fromSpecResidueField_apply] at hpb
+      (default : AlgebraicGeometry.Spec (V.toScheme.residueField ((φ ∣_ V) xV)))
+    rw [AlgebraicGeometry.Scheme.fromSpecResidueField_apply] at hpb
     rw [← hpb]
     exact congrFun key default
   have hrank : φ.finrank w' = 1 := by
-    rw [Scheme.Hom.finrank_of_isPullback _ _ _ _ (isPullback_morphismRestrict φ V).flip,
+    rw [AlgebraicGeometry.Scheme.Hom.finrank_of_isPullback _ _ _ _ (AlgebraicGeometry.isPullback_morphismRestrict φ V).flip,
       hφVx] at hrankV
     exact hrankV
   -- hence on the connected component of `w'` the projection of `P` is an isomorphism
@@ -551,18 +553,18 @@ theorem false_of_isClopen_piece (hU : (U : Set Y) = {y}ᶜ) (hgy : g y = x) [Eta
     (φ.isLocallyConstant_finrank.apply_eq_of_isPreconnected isPreconnected_connectedComponent hc
       mem_connectedComponent).trans hrank
   have : IsIso (φ ∣_ C) := by
-    rw [Scheme.Hom.isIso_iff_finrank_eq]
+    rw [AlgebraicGeometry.Scheme.Hom.isIso_iff_finrank_eq]
     funext c
-    rw [Scheme.Hom.finrank_of_isPullback _ _ _ _ (isPullback_morphismRestrict φ C).flip]
+    rw [AlgebraicGeometry.Scheme.Hom.finrank_of_isPullback _ _ _ _ (AlgebraicGeometry.isPullback_morphismRestrict φ C).flip]
     exact hC1 _ c.property
   -- the induced map from the component to `Y ×_X W`
   have hpb := isPullback_map_snd g p q
   set Φ := pullback.map g (q ≫ p) g p (𝟙 Y) q (𝟙 X) (by simp) (by simp)
-  have : IsFinite Φ := MorphismProperty.of_isPullback (P := @IsFinite) hpb.flip ‹_›
+  have : AlgebraicGeometry.IsFinite Φ := MorphismProperty.of_isPullback (P := @AlgebraicGeometry.IsFinite) hpb.flip ‹_›
   set σ := inv (φ ∣_ C) ≫ (φ ⁻¹ᵁ C).ι ≫ PO.ι ≫ Φ with hσdef
   have hσ : σ ≫ pullback.snd g p = C.ι ≫ q := by
     have : (φ ⁻¹ᵁ C).ι ≫ PO.ι ≫ Φ ≫ pullback.snd g p = (φ ∣_ C) ≫ C.ι ≫ q := by
-      rw [hpb.w, ← Category.assoc (φ ∣_ C), morphismRestrict_ι]
+      rw [hpb.w, ← Category.assoc (φ ∣_ C), AlgebraicGeometry.morphismRestrict_ι]
       simp only [φ, Category.assoc]
     simp only [σ, Category.assoc, this, IsIso.inv_hom_id_assoc]
   -- it never meets the branch locus
@@ -573,10 +575,10 @@ theorem false_of_isClopen_piece (hU : (U : Set Y) = {y}ᶜ) (hgy : g y = x) [Eta
       have h' : pullback.fst g p (σ c) ∉ (U : Set Y) := hc
       rw [hU] at h'
       simpa using h'
-    have : Etale ((σ ≫ pullback.fst g p) ≫ g) := by
+    have : AlgebraicGeometry.Etale ((σ ≫ pullback.fst g p) ≫ g) := by
       rw [Category.assoc, pullback.condition, ← Category.assoc, hσ]
       infer_instance
-    have : IsLocallyNoetherian C.toScheme := LocallyOfFiniteType.isLocallyNoetherian C.ι
+    have : AlgebraicGeometry.IsLocallyNoetherian C.toScheme := AlgebraicGeometry.LocallyOfFiniteType.isLocallyNoetherian C.ι
     exact false_of_etale_comp_of_eq g (σ ≫ pullback.fst g p) c y hcy hram hnf
   -- its image is the image of `P`, hence closed, and it is open
   have hrange : Set.range σ = Φ '' P := by
@@ -584,14 +586,14 @@ theorem false_of_isClopen_piece (hU : (U : Set Y) = {y}ᶜ) (hgy : g y = x) [Eta
     constructor
     · rintro ⟨c, rfl⟩
       refine ⟨PO.ι ((φ ⁻¹ᵁ C).ι (inv (φ ∣_ C) c)), (((φ ⁻¹ᵁ C).ι (inv (φ ∣_ C) c))).property, ?_⟩
-      simp only [hσdef, Scheme.Hom.comp_apply]
+      simp only [hσdef, AlgebraicGeometry.Scheme.Hom.comp_apply]
     · rintro ⟨c, hcP, rfl⟩
       let c' : (φ ⁻¹ᵁ C).toScheme := ⟨⟨c, hcP⟩, hPE hcP⟩
       have hc' : inv (φ ∣_ C) ((φ ∣_ C) c') = c' := by
-        rw [← Scheme.Hom.comp_apply, IsIso.hom_inv_id]
+        rw [← AlgebraicGeometry.Scheme.Hom.comp_apply, IsIso.hom_inv_id]
         rfl
       refine ⟨(φ ∣_ C) c', ?_⟩
-      simp only [hσdef, Scheme.Hom.comp_apply, hc']
+      simp only [hσdef, AlgebraicGeometry.Scheme.Hom.comp_apply, hc']
       rfl
   have hclosed : IsClosed (Set.range σ) := hrange ▸ Φ.isClosedMap _ hP.isClosed
   have hopen : IsOpen (Set.range σ) := isOpen_range_of_mem g U p (C.ι ≫ q) σ hσ hmem
@@ -599,12 +601,12 @@ theorem false_of_isClopen_piece (hU : (U : Set Y) = {y}ᶜ) (hgy : g y = x) [Eta
   have hE := h (q w') hw'
   let w'C : C.toScheme := ⟨w', mem_connectedComponent⟩
   have hσw : pullback.snd g p (σ w'C) = q w' := by
-    rw [← Scheme.Hom.comp_apply, hσ]
+    rw [← AlgebraicGeometry.Scheme.Hom.comp_apply, hσ]
     rfl
   have hsubset := hE.subset_isClopen ⟨hclosed, hopen⟩
     ⟨σ w'C, by simp only [Set.mem_preimage, hσw, mem_connectedComponent], Set.mem_range_self _⟩
   obtain ⟨zy, hzy1, hzy2⟩ :=
-    Scheme.Pullback.exists_preimage_pullback (f := g) (g := p) y (q w') (hgy.trans hw'.symm)
+    AlgebraicGeometry.Scheme.Pullback.exists_preimage_pullback (f := g) (g := p) y (q w') (hgy.trans hw'.symm)
   obtain ⟨c, hc⟩ := hsubset (show zy ∈ (pullback.snd g p) ⁻¹' connectedComponent (q w') by
     simp only [Set.mem_preimage, hzy2, mem_connectedComponent])
   have := hmem c
@@ -617,14 +619,14 @@ end FiniteEtaleStep
 
 section Assembly
 
-variable {X Y : Scheme.{u}} (g : Y ⟶ X) (U : Y.Opens) {x : X} {u y : Y}
+variable {X Y : AlgebraicGeometry.Scheme.{u}} (g : Y ⟶ X) (U : Y.Opens) {x : X} {u y : Y}
 
 /-- A single open immersion or finite étale morphism is étale. -/
-theorem etale_of_step {W W' : Scheme.{u}} (q : W' ⟶ W)
-    (hq : (@IsOpenImmersion ⊔ (@IsFinite ⊓ @Etale) : MorphismProperty Scheme.{u}) q) :
-    Etale q := by
+theorem etale_of_step {W W' : AlgebraicGeometry.Scheme.{u}} (q : W' ⟶ W)
+    (hq : (@AlgebraicGeometry.IsOpenImmersion ⊔ (@AlgebraicGeometry.IsFinite ⊓ @AlgebraicGeometry.Etale) : MorphismProperty AlgebraicGeometry.Scheme.{u}) q) :
+    AlgebraicGeometry.Etale q := by
   rcases hq with hq | hq
-  · have : IsOpenImmersion q := hq
+  · have : AlgebraicGeometry.IsOpenImmersion q := hq
     infer_instance
   · exact hq.2
 
@@ -636,14 +638,14 @@ the point over `u` contradicts `false_of_isClopen_piece`. -/
 theorem preconnectedOverComponent_comp_finite_etale (hU : (U : Set Y) = {y}ᶜ) (hgy : g y = x)
     (hfib : g ⁻¹' {x} = {u, y}) (hbiju : Function.Bijective (g.residueFieldMap u).hom)
     (hbijy : Function.Bijective (g.residueFieldMap y).hom) (huy : u ≠ y)
-    [Etale (U.ι ≫ g)] [Flat g] [IsFinite g] [IsLocallyNoetherian X]
+    [AlgebraicGeometry.Etale (U.ι ≫ g)] [AlgebraicGeometry.Flat g] [AlgebraicGeometry.IsFinite g] [AlgebraicGeometry.IsLocallyNoetherian X]
     (hram : Ideal.map (g.stalkMap y).hom (maximalIdeal (X.presheaf.stalk (g y))) ≤
       maximalIdeal (Y.presheaf.stalk y) ^ 2)
     (hnf : ¬ IsField (X.presheaf.stalk (g y))) [IsAlgClosed (X.residueField x)]
-    {W W' : Scheme.{u}} (p : W ⟶ X) [Etale p] (q : W' ⟶ W) [IsFinite q] [Etale q]
+    {W W' : AlgebraicGeometry.Scheme.{u}} (p : W ⟶ X) [AlgebraicGeometry.Etale p] (q : W' ⟶ W) [AlgebraicGeometry.IsFinite q] [AlgebraicGeometry.Etale q]
     (h : PreconnectedOverComponent g x p) : PreconnectedOverComponent g x (q ≫ p) := by
   intro w' hw'
-  have : IsLocallyNoetherian W' := LocallyOfFiniteType.isLocallyNoetherian (q ≫ p)
+  have : AlgebraicGeometry.IsLocallyNoetherian W' := AlgebraicGeometry.LocallyOfFiniteType.isLocallyNoetherian (q ≫ p)
   set E' := (pullback.snd g (q ≫ p)) ⁻¹' connectedComponent w' with hE'
   have hE'c : IsClopen E' :=
     isClopen_connectedComponent.preimage (pullback.snd g (q ≫ p)).continuous
@@ -669,7 +671,7 @@ theorem preconnectedOverComponent_comp_finite_etale (hU : (U : Set Y) = {y}ᶜ) 
     have hsub := hcl.connectedComponent_subset (Set.mem_image_of_mem _ hc₀)
     rw [← connectedComponent_eq (hPE hc₀)] at hsub
     exact hsub mem_connectedComponent
-  have hsplit : ∀ (Q : Set ↥(pullback g (q ≫ p))) (d e : ↥(pullback g (q ≫ p))), d ∈ Q → e ∉ Q →
+  have hsplit : ∀ (Q : Set ↥(Limits.pullback g (q ≫ p))) (d e : ↥(Limits.pullback g (q ≫ p))), d ∈ Q → e ∉ Q →
       pullback.snd g (q ≫ p) d = w' → pullback.snd g (q ≫ p) e = w' →
       pullback.fst g (q ≫ p) d ≠ pullback.fst g (q ≫ p) e →
       ∀ c ∈ Q, pullback.snd g (q ≫ p) c = w' → c = d := by
@@ -726,36 +728,36 @@ theorem preconnectedOverComponent_comp_finite_etale (hU : (U : Set Y) = {y}ᶜ) 
       (hsplit _ b a ⟨hbE, hbt⟩ haB hbw haw (Ne.symm hab))
 
 /-- **One step of the tower.** -/
-theorem preconnectedOverComponent_comp_of_step {k : Type u} [Field k] (πY : Y ⟶ Spec (.of k))
-    [Smooth πY] (hU : (U : Set Y) = {y}ᶜ) (hgy : g y = x)
+theorem preconnectedOverComponent_comp_of_step {k : Type u} [Field k] (πY : Y ⟶ AlgebraicGeometry.Spec (.of k))
+    [AlgebraicGeometry.Smooth πY] (hU : (U : Set Y) = {y}ᶜ) (hgy : g y = x)
     (hfib : g ⁻¹' {x} = {u, y}) (hbiju : Function.Bijective (g.residueFieldMap u).hom)
     (hbijy : Function.Bijective (g.residueFieldMap y).hom) (huy : u ≠ y)
-    [Etale (U.ι ≫ g)] [Flat g] [IsFinite g] [IsLocallyNoetherian X]
+    [AlgebraicGeometry.Etale (U.ι ≫ g)] [AlgebraicGeometry.Flat g] [AlgebraicGeometry.IsFinite g] [AlgebraicGeometry.IsLocallyNoetherian X]
     (hram : Ideal.map (g.stalkMap y).hom (maximalIdeal (X.presheaf.stalk (g y))) ≤
       maximalIdeal (Y.presheaf.stalk y) ^ 2)
     (hnf : ¬ IsField (X.presheaf.stalk (g y))) [IsAlgClosed (X.residueField x)]
-    {W W' : Scheme.{u}} (p : W ⟶ X) [Etale p] [IsNoetherian W] (q : W' ⟶ W)
-    (hq : (@IsOpenImmersion ⊔ (@IsFinite ⊓ @Etale) : MorphismProperty Scheme.{u}) q)
+    {W W' : AlgebraicGeometry.Scheme.{u}} (p : W ⟶ X) [AlgebraicGeometry.Etale p] [AlgebraicGeometry.IsNoetherian W] (q : W' ⟶ W)
+    (hq : (@AlgebraicGeometry.IsOpenImmersion ⊔ (@AlgebraicGeometry.IsFinite ⊓ @AlgebraicGeometry.Etale) : MorphismProperty AlgebraicGeometry.Scheme.{u}) q)
     (h : PreconnectedOverComponent g x p) : PreconnectedOverComponent g x (q ≫ p) := by
   rcases hq with hq | hq
-  · have : IsOpenImmersion q := hq
+  · have : AlgebraicGeometry.IsOpenImmersion q := hq
     exact preconnectedOverComponent_comp_isOpenImmersion g x πY p q h
-  · have : IsFinite q := hq.1
-    have : Etale q := hq.2
+  · have : AlgebraicGeometry.IsFinite q := hq.1
+    have : AlgebraicGeometry.Etale q := hq.2
     exact preconnectedOverComponent_comp_finite_etale g U hU hgy hfib hbiju hbijy huy hram hnf
       p q h
 
 /-- **The invariant holds along the tower.** -/
 theorem preconnectedOverComponent_of_zariskiFiniteEtaleTower {k : Type u} [Field k]
-    (πY : Y ⟶ Spec (.of k)) [Smooth πY] (hU : (U : Set Y) = {y}ᶜ) (hgy : g y = x)
+    (πY : Y ⟶ AlgebraicGeometry.Spec (.of k)) [AlgebraicGeometry.Smooth πY] (hU : (U : Set Y) = {y}ᶜ) (hgy : g y = x)
     (hfib : g ⁻¹' {x} = {u, y}) (hbiju : Function.Bijective (g.residueFieldMap u).hom)
     (hbijy : Function.Bijective (g.residueFieldMap y).hom) (huy : u ≠ y)
-    [Etale (U.ι ≫ g)] [Flat g] [IsFinite g] [IsLocallyNoetherian X]
+    [AlgebraicGeometry.Etale (U.ι ≫ g)] [AlgebraicGeometry.Flat g] [AlgebraicGeometry.IsFinite g] [AlgebraicGeometry.IsLocallyNoetherian X]
     (hram : Ideal.map (g.stalkMap y).hom (maximalIdeal (X.presheaf.stalk (g y))) ≤
       maximalIdeal (Y.presheaf.stalk y) ^ 2)
     (hnf : ¬ IsField (X.presheaf.stalk (g y))) [IsAlgClosed (X.residueField x)]
-    {A B : Scheme.{u}} {f : A ⟶ B} (hf : zariskiFiniteEtaleTower f) :
-    ∀ (b : B ⟶ X) [Etale b] [IsNoetherian B], PreconnectedOverComponent g x b →
+    {A B : AlgebraicGeometry.Scheme.{u}} {f : A ⟶ B} (hf : zariskiFiniteEtaleTower f) :
+    ∀ (b : B ⟶ X) [AlgebraicGeometry.Etale b] [AlgebraicGeometry.IsNoetherian B], PreconnectedOverComponent g x b →
       PreconnectedOverComponent g x (f ≫ b) := by
   induction hf with
   | of f₀ hf₀ =>
@@ -767,7 +769,7 @@ theorem preconnectedOverComponent_of_zariskiFiniteEtaleTower {k : Type u} [Field
     simpa using hb
   | comp_of f₀ g₀ _ hg₀ ih =>
     intro b _ _ hb
-    have : Etale g₀ := etale_of_step g₀ hg₀
+    have : AlgebraicGeometry.Etale g₀ := etale_of_step g₀ hg₀
     have := isNoetherian_of_step g₀ hg₀
     rw [Category.assoc]
     exact ih (g₀ ≫ b) (preconnectedOverComponent_comp_of_step g U πY hU hgy hfib hbiju hbijy huy
@@ -777,28 +779,28 @@ theorem preconnectedOverComponent_of_zariskiFiniteEtaleTower {k : Type u} [Field
 no point of `W` lies over `x`: the lift is a section of `Y ×_X W ⟶ W` whose image is open and
 closed and misses every point over `y`, while the part of `Y ×_X W` over the component of a point
 over `x` is preconnected and contains such a point. -/
-theorem false_of_lift (hU : (U : Set Y) = {y}ᶜ) (hgy : g y = x) [FormallyUnramified (U.ι ≫ g)]
-    [LocallyOfFiniteType (U.ι ≫ g)] [IsFinite g] {W : Scheme.{u}} (p : W ⟶ X)
+theorem false_of_lift (hU : (U : Set Y) = {y}ᶜ) (hgy : g y = x) [AlgebraicGeometry.FormallyUnramified (U.ι ≫ g)]
+    [AlgebraicGeometry.LocallyOfFiniteType (U.ι ≫ g)] [AlgebraicGeometry.IsFinite g] {W : AlgebraicGeometry.Scheme.{u}} (p : W ⟶ X)
     (h : PreconnectedOverComponent g x p) (s : W ⟶ U) (hs : s ≫ U.ι ≫ g = p) (w : W)
     (hw : p w = x) : False := by
   have hcond : (s ≫ U.ι) ≫ g = 𝟙 W ≫ p := by simpa using hs
   set σ := pullback.lift (s ≫ U.ι) (𝟙 W) hcond
   have hσ : σ ≫ pullback.snd g p = 𝟙 W := pullback.lift_snd _ _ _
   have hσf : σ ≫ pullback.fst g p = s ≫ U.ι := pullback.lift_fst _ _ _
-  have : IsClosedImmersion σ :=
+  have : AlgebraicGeometry.IsClosedImmersion σ :=
     isClosedImmersion_of_isSection_of_isSeparated (pullback.snd g p) σ hσ
   have hclosed : IsClosed (Set.range σ) := σ.isClosedEmbedding.isClosed_range
   have hmem : ∀ c, pullback.fst g p (σ c) ∈ U := fun c => by
-    rw [← Scheme.Hom.comp_apply, hσf, Scheme.Hom.comp_apply]
+    rw [← AlgebraicGeometry.Scheme.Hom.comp_apply, hσf, AlgebraicGeometry.Scheme.Hom.comp_apply]
     exact (s c).property
   have hopen := isOpen_range_of_mem g U p (𝟙 W) σ hσ hmem
   have hσw : pullback.snd g p (σ w) = w := by
-    rw [← Scheme.Hom.comp_apply, hσ]
+    rw [← AlgebraicGeometry.Scheme.Hom.comp_apply, hσ]
     rfl
   have hsubset := (h w hw).subset_isClopen ⟨hclosed, hopen⟩
     ⟨σ w, by simp only [Set.mem_preimage, hσw, mem_connectedComponent], Set.mem_range_self _⟩
   obtain ⟨zy, hzy1, hzy2⟩ :=
-    Scheme.Pullback.exists_preimage_pullback (f := g) (g := p) y w (hgy.trans hw.symm)
+    AlgebraicGeometry.Scheme.Pullback.exists_preimage_pullback (f := g) (g := p) y w (hgy.trans hw.symm)
   obtain ⟨c, hc⟩ := hsubset (show zy ∈ (pullback.snd g p) ⁻¹' connectedComponent w by
     simp only [Set.mem_preimage, hzy2, mem_connectedComponent])
   have := hmem c
@@ -811,11 +813,11 @@ end Assembly
 
 section Curve
 
-variable {X Y : Scheme.{0}} {πX : X ⟶ Spec (.of ℂ)} {πY : Y ⟶ Spec (.of ℂ)}
-  [IsCurve ℂ πX] [Smooth πX] [IsCurve ℂ πY] [Smooth πY]
-  {g : Y ⟶ X} [IsFinite g] [IsDominant g] {x : X} {u y : Y}
+variable {X Y : AlgebraicGeometry.Scheme.{0}} {πX : X ⟶ AlgebraicGeometry.Spec (.of ℂ)} {πY : Y ⟶ AlgebraicGeometry.Spec (.of ℂ)}
+  [IsCurve ℂ πX] [AlgebraicGeometry.Smooth πX] [IsCurve ℂ πY] [AlgebraicGeometry.Smooth πY]
+  {g : Y ⟶ X} [AlgebraicGeometry.IsFinite g] [AlgebraicGeometry.IsDominant g] {x : X} {u y : Y}
 
-omit [Smooth πX] [Smooth πY] in
+omit [AlgebraicGeometry.Smooth πX] [AlgebraicGeometry.Smooth πY] in
 include πX πY in
 /-- In the source's setup, `x` is not the generic point of `X`: the generic fibre of the finite
 dominant morphism `g` is the single generic point of `Y`, whereas `g⁻¹(x)` has two points. -/
@@ -828,7 +830,7 @@ theorem ne_genericPoint_of_fiber (huy : u ≠ y) (hfib : g ⁻¹' {x} = {u, y}) 
   have hy : y ∈ ({genericPoint Y} : Set Y) := h ▸ Set.mem_insert_of_mem u rfl
   exact huy ((Set.mem_singleton_iff.mp hu).trans (Set.mem_singleton_iff.mp hy).symm)
 
-omit [Smooth πX] [Smooth πY] in
+omit [AlgebraicGeometry.Smooth πX] [AlgebraicGeometry.Smooth πY] in
 include πX πY in
 /-- A point of `Y` over `x` is not the generic point of `Y`. -/
 theorem ne_genericPoint_of_map (huy : u ≠ y) (hfib : g ⁻¹' {x} = {u, y}) {z : Y} (hz : g z = x) :
@@ -845,15 +847,15 @@ finite étale morphisms that lifts to `U` has a point over `x`.
 Here `X` is a smooth affine curve over `ℂ`, `g : Y ⟶ X` a finite morphism of degree `3` from a
 smooth curve with `g⁻¹(x) = {u, y}`, `u` unramified and `y` ramified of index `2`, `g`
 unramified away from `y`, and `U = Y ∖ {y}`. -/
-theorem not_mem_range_of_zariskiFiniteEtaleTower {X Y : Scheme.{0}} (πX : X ⟶ Spec (.of ℂ))
-    (πY : Y ⟶ Spec (.of ℂ)) [IsCurve ℂ πX] [Smooth πX] [IsAffine X] [IsCurve ℂ πY] [Smooth πY]
-    (g : Y ⟶ X) (hg : g ≫ πX = πY) [IsFinite g] [IsDominant g]
+theorem not_mem_range_of_zariskiFiniteEtaleTower {X Y : AlgebraicGeometry.Scheme.{0}} (πX : X ⟶ AlgebraicGeometry.Spec (.of ℂ))
+    (πY : Y ⟶ AlgebraicGeometry.Spec (.of ℂ)) [IsCurve ℂ πX] [AlgebraicGeometry.Smooth πX] [AlgebraicGeometry.IsAffine X] [IsCurve ℂ πY] [AlgebraicGeometry.Smooth πY]
+    (g : Y ⟶ X) (hg : g ≫ πX = πY) [AlgebraicGeometry.IsFinite g] [AlgebraicGeometry.IsDominant g]
     (x : X) (u y : Y) (huy : u ≠ y) (hfib : g ⁻¹' {x} = {u, y})
     (hy2 : letI := (g.stalkMap y).hom.toAlgebra
       Stacks.DiscreteValuationRing.Ramification.ramificationIdx (X.presheaf.stalk (g y))
         (Y.presheaf.stalk y) = 2)
-    (U : Y.Opens) (hU : (U : Set Y) = {y}ᶜ) (hunr : FormallyUnramified (U.ι ≫ g))
-    {W : Scheme.{0}} (p : W ⟶ X) (hp : zariskiFiniteEtaleTower p) (s : W ⟶ U)
+    (U : Y.Opens) (hU : (U : Set Y) = {y}ᶜ) (hunr : AlgebraicGeometry.FormallyUnramified (U.ι ≫ g))
+    {W : AlgebraicGeometry.Scheme.{0}} (p : W ⟶ X) (hp : zariskiFiniteEtaleTower p) (s : W ⟶ U)
     (hs : s ≫ U.ι ≫ g = p) : x ∉ Set.range p := by
   rintro ⟨w, hw⟩
   have hgu : g u = x := by
@@ -882,15 +884,15 @@ theorem not_mem_range_of_zariskiFiniteEtaleTower {X Y : Scheme.{0}} (πX : X ⟶
   have hbijy : Function.Bijective (g.residueFieldMap y).hom :=
     residueFieldMap_bijective_of_isClosed πX πY g hg y hyc (by rw [hgy]; exact hxc)
   -- flatness and étaleness away from `y`
-  have : IsLocallyNoetherian X := LocallyOfFiniteType.isLocallyNoetherian πX
-  have : IsNoetherian X := { }
+  have : AlgebraicGeometry.IsLocallyNoetherian X := AlgebraicGeometry.LocallyOfFiniteType.isLocallyNoetherian πX
+  have : AlgebraicGeometry.IsNoetherian X := { }
   have : IsNormal X := isNormal_of_smooth_over_field πX
   have hrange : (Set.range g).Nontrivial :=
     ⟨x, ⟨u, hgu⟩, genericPoint X, ⟨genericPoint Y, map_genericPoint_of_isDominant g⟩, hxη⟩
-  have : Flat g :=
-    (Flat.iff_flat_stalkMap g).2 (isFlat_of_nonconstant_of_isNormal πY πX g hg hrange)
-  have : FormallyUnramified (U.ι ≫ g) := hunr
-  have : Etale (U.ι ≫ g) := Etale.of_formallyUnramified_of_flat (U.ι ≫ g)
+  have : AlgebraicGeometry.Flat g :=
+    (AlgebraicGeometry.Flat.iff_flat_stalkMap g).2 (isFlat_of_nonconstant_of_isNormal πY πX g hg hrange)
+  have : AlgebraicGeometry.FormallyUnramified (U.ι ≫ g) := hunr
+  have : AlgebraicGeometry.Etale (U.ι ≫ g) := AlgebraicGeometry.Etale.of_formallyUnramified_of_flat (U.ι ≫ g)
   -- the ramification at `y`
   have hgyη : g y ≠ genericPoint X := hgy ▸ hxη
   have : IsDiscreteValuationRing (X.presheaf.stalk (g y)) :=
@@ -902,7 +904,7 @@ theorem not_mem_range_of_zariskiFiniteEtaleTower {X Y : Scheme.{0}} (πX : X ⟶
       maximalIdeal (Y.presheaf.stalk y) ^ 2 := by
     let : Algebra (X.presheaf.stalk (g y)) (Y.presheaf.stalk y) := (g.stalkMap y).hom.toAlgebra
     have hinj : ∀ z : Y, Function.Injective (g.stalkMap z) :=
-      ((tfae_isDominant_of_isIntegral g).out 1 6).mp ‹IsDominant g›
+      ((tfae_isDominant_of_isIntegral g).out 1 6).mp ‹AlgebraicGeometry.IsDominant g›
     have : FaithfulSMul (X.presheaf.stalk (g y)) (Y.presheaf.stalk y) :=
       (faithfulSMul_iff_algebraMap_injective (X.presheaf.stalk (g y)) (Y.presheaf.stalk y)).mpr
         (hinj y)
@@ -921,6 +923,7 @@ theorem not_mem_range_of_zariskiFiniteEtaleTower {X Y : Scheme.{0}} (πX : X ⟶
 end AlgebraicGeometry.EtaleNotZariskiFiniteEtale
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 open EtaleNotZariskiFiniteEtale
 
@@ -939,9 +942,9 @@ ramification indices are those of the local rings
 formal unramifiedness of the restriction of `g` to `U`. The finite compositions are the
 multiplicative closure of the class of open immersions and finite étale morphisms. -/
 @[stacks 0HAR]
-theorem not_exists_cover_zariskiFiniteEtale_lift {X Y : Scheme.{0}} (πX : X ⟶ Spec (.of ℂ))
-    (πY : Y ⟶ Spec (.of ℂ)) [IsCurve ℂ πX] [Smooth πX] [IsAffine X] [IsCurve ℂ πY] [Smooth πY]
-    (g : Y ⟶ X) (hg : g ≫ πX = πY) [IsFinite g] [IsDominant g] (_hdeg : degreeOver g = 3)
+theorem not_exists_cover_zariskiFiniteEtale_lift {X Y : AlgebraicGeometry.Scheme.{0}} (πX : X ⟶ AlgebraicGeometry.Spec (.of ℂ))
+    (πY : Y ⟶ AlgebraicGeometry.Spec (.of ℂ)) [IsCurve ℂ πX] [AlgebraicGeometry.Smooth πX] [AlgebraicGeometry.IsAffine X] [IsCurve ℂ πY] [AlgebraicGeometry.Smooth πY]
+    (g : Y ⟶ X) (hg : g ≫ πX = πY) [AlgebraicGeometry.IsFinite g] [AlgebraicGeometry.IsDominant g] (_hdeg : degreeOver g = 3)
     (x : X) (u y : Y) (huy : u ≠ y) (hfib : g ⁻¹' {x} = {u, y})
     (_hu1 : letI := (g.stalkMap u).hom.toAlgebra
       Stacks.DiscreteValuationRing.Ramification.ramificationIdx (X.presheaf.stalk (g u))
@@ -949,10 +952,10 @@ theorem not_exists_cover_zariskiFiniteEtale_lift {X Y : Scheme.{0}} (πX : X ⟶
     (hy2 : letI := (g.stalkMap y).hom.toAlgebra
       Stacks.DiscreteValuationRing.Ramification.ramificationIdx (X.presheaf.stalk (g y))
         (Y.presheaf.stalk y) = 2)
-    (U : Y.Opens) (hU : (U : Set Y) = {y}ᶜ) (hunr : FormallyUnramified (U.ι ≫ g)) :
-    ¬ ∃ (ι : Type) (W : ι → Scheme.{0}) (p : ∀ i, W i ⟶ X),
-      (∀ i, (@IsOpenImmersion ⊔ (@IsFinite ⊓ @Etale) :
-        MorphismProperty Scheme.{0}).multiplicativeClosure (p i)) ∧
+    (U : Y.Opens) (hU : (U : Set Y) = {y}ᶜ) (hunr : AlgebraicGeometry.FormallyUnramified (U.ι ≫ g)) :
+    ¬ ∃ (ι : Type) (W : ι → AlgebraicGeometry.Scheme.{0}) (p : ∀ i, W i ⟶ X),
+      (∀ i, (@AlgebraicGeometry.IsOpenImmersion ⊔ (@AlgebraicGeometry.IsFinite ⊓ @AlgebraicGeometry.Etale) :
+        MorphismProperty AlgebraicGeometry.Scheme.{0}).multiplicativeClosure (p i)) ∧
       (∀ i, ∃ s : W i ⟶ U, s ≫ U.ι ≫ g = p i) ∧ ⋃ i, Set.range (p i) = Set.univ := by
   rintro ⟨ι, W, p, hp, hlift, hcov⟩
   obtain ⟨i, hi⟩ := Set.mem_iUnion.mp (hcov ▸ Set.mem_univ x : x ∈ ⋃ i, Set.range (p i))
@@ -961,3 +964,4 @@ theorem not_exists_cover_zariskiFiniteEtale_lift {X Y : Scheme.{0}} (πX : X ⟶
     (hp i) s hs hi
 
 end AlgebraicGeometry
+end Stacks

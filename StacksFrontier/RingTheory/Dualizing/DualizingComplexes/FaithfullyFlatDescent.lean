@@ -46,8 +46,9 @@ over the target descends to one over the source.
 
 @[expose] public section
 
-open CategoryTheory DerivedCategory
-open CategoryTheory.Limits
+namespace Stacks
+open _root_.CategoryTheory _root_.DerivedCategory _root_.CategoryTheory.DerivedCategory
+open _root_.CategoryTheory.Limits
 
 attribute [local instance] HasDerivedCategory.standard
 
@@ -485,7 +486,7 @@ private theorem derivedHom_isLE_reflects
         f D.functor D.comparison D.isLeftDerived X Y))))
 
 section
-open CochainComplex CochainComplex.HomComplex
+open _root_.CochainComplex _root_.CochainComplex.HomComplex
 open StacksDraft.RelativelyPerfect
 open scoped ModuleCat.Algebra ChangeOfRings TensorProduct
 noncomputable section
@@ -504,14 +505,14 @@ attribute [local instance] CochainComplex.HomComplex.Cochain.isScalarTower
 
 private lemma homComplexMap_δ {R : Type u} [CommRing R]
     {K L K' L' : CochainComplex (ModuleCat.{v} R) ℤ}
-    (f : HomComplexR R K L ⟶ HomComplexR R K' L') (n m : ℤ)
+    (f : Stacks.CochainComplex.HomComplexR R K L ⟶ Stacks.CochainComplex.HomComplexR R K' L') (n m : ℤ)
     (z : Cochain K L n) :
     δ n m ((f.f n).hom z) = (f.f m).hom (δ n m z) :=
   ConcreteCategory.congr_hom (f.comm n m) z
 
 private def homCocyclesMap {R : Type u} [CommRing R]
     {K L K' L' : CochainComplex (ModuleCat.{v} R) ℤ}
-    (f : HomComplexR R K L ⟶ HomComplexR R K' L') (n : ℤ) :
+    (f : Stacks.CochainComplex.HomComplexR R K L ⟶ Stacks.CochainComplex.HomComplexR R K' L') (n : ℤ) :
     Cocycle K L n →+ Cocycle K' L' n where
   toFun z := ⟨(f.f n).hom (z : Cochain K L n), by
     change δ n (n + 1) ((f.f n).hom (z : Cochain K L n)) = 0
@@ -521,7 +522,7 @@ private def homCocyclesMap {R : Type u} [CommRing R]
   map_add' x y := Subtype.ext ((f.f n).hom.map_add (x : Cochain K L n) (y : Cochain K L n))
 
 private def homClassesMap {R : Type u} [CommRing R] {K L K' L' : CochainComplex (ModuleCat.{v} R) ℤ}
-    (f : HomComplexR R K L ⟶ HomComplexR R K' L') (n : ℤ) :
+    (f : Stacks.CochainComplex.HomComplexR R K L ⟶ Stacks.CochainComplex.HomComplexR R K' L') (n : ℤ) :
     CohomologyClass K L n →+ CohomologyClass K' L' n :=
   CohomologyClass.descAddMonoidHom
     ((CohomologyClass.mkAddMonoidHom K' L' n).comp (homCocyclesMap f n)) (by
@@ -534,7 +535,7 @@ private def homClassesMap {R : Type u} [CommRing R] {K L K' L' : CochainComplex 
 
 private def homLeftHomologyMapData {R : Type u} [CommRing R]
     {K L K' L' : CochainComplex (ModuleCat.{v} R) ℤ}
-    (f : HomComplexR R K L ⟶ HomComplexR R K' L') (n : ℤ) :
+    (f : Stacks.CochainComplex.HomComplexR R K L ⟶ Stacks.CochainComplex.HomComplexR R K' L') (n : ℤ) :
     ShortComplex.LeftHomologyMapData
       ((HomologicalComplex.shortComplexFunctor AddCommGrpCat (.up ℤ) n).map
         (((forget₂ (ModuleCat.{v} R) AddCommGrpCat).mapHomologicalComplex (.up ℤ)).map f))
@@ -599,7 +600,7 @@ private lemma homClassesMap_postcomp_toHom {R : Type u} [CommRing R]
 
 private lemma homComplex_quasiIso_iff {R : Type u} [CommRing R]
     {K L K' L' : CochainComplex (ModuleCat.{v} R) ℤ}
-    (f : HomComplexR R K L ⟶ HomComplexR R K' L') :
+    (f : Stacks.CochainComplex.HomComplexR R K L ⟶ Stacks.CochainComplex.HomComplexR R K' L') :
     QuasiIso f ↔ ∀ n, Function.Bijective (homClassesMap f n) := by
   rw [← HomologicalComplex.quasiIso_map_iff_of_preservesHomology f
     (forget₂ (ModuleCat.{v} R) AddCommGrpCat), quasiIso_iff]
@@ -657,7 +658,7 @@ private lemma postcomp_quasiIso_of_isKProjective
 private def scalarHomMap {A : Type u} [CommRing A]
     {P I : CochainComplex (ModuleCat.{max u v} A) ℤ} (p : P ⟶ I) :
     (CochainComplex.singleFunctor (ModuleCat.{max u v} A) 0).obj
-      (ModuleCat.of A (ULift.{max u v} A)) ⟶ HomComplexR A P I :=
+      (ModuleCat.of A (ULift.{max u v} A)) ⟶ Stacks.CochainComplex.HomComplexR A P I :=
   HomologicalComplex.mkHomFromSingle
     (ModuleCat.ofHom ((LinearMap.toSpanSingleton A (Cochain P I 0) (Cochain.ofHom p)).comp
       ULift.moduleEquiv.toLinearMap))
@@ -1005,9 +1006,10 @@ public theorem isDualizingComplex_of_faithfullyFlat
       hHomA
     have hExt := hom_ext_subsingleton_of_derivedHom_isLE.{u, max v u w} Q_A Y_A (aB - i)
       (bB - i) hYgeA hHomA' (by omega)
-    change Subsingleton (DerivedCategory.Ext Q_A K i)
+    change Subsingleton (CategoryTheory.DerivedCategory.Ext Q_A K i)
     exact hExt
   exact ⟨hFID, hcohA, homothetyQuasiIso_of_faithfullyFlat f hf K
     (pseudoCoherent_of_bounded_finite_cohomology.{u, max v w} K bB hcohA hLE_A) hK⟩
 
 end Dualizing
+end Stacks

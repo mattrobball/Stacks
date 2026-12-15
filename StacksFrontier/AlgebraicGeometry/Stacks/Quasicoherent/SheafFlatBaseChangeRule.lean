@@ -35,14 +35,16 @@ sheaves (`AlgebraicGeometry.Stack.HasSheafFlatBaseChangeProperty`).
 
 @[expose] public noncomputable section
 
-open CategoryTheory
+namespace Stacks
+open _root_.CategoryTheory
 
 universe u t
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 variable (B : BigFppfSite.{u}) (E : BigEtaleSite.{u}) (h : E.cutoff = B.cutoff)
-  (S : Scheme.{u}) (hS : B.Contains S)
+  (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **The rule `LQCoh^fbc`** in the sense of **Stacks 076Z**, at the universe of the schemes: to an
 algebraic stack `𝒳` it assigns the étale sheaves of `𝒪_𝒳`-modules which are locally
@@ -59,7 +61,7 @@ theorem lqcohSheafFbcModuleRule_le_locallyQuasicoherentModuleRule
 
 /-- A zero module has the flat base change property of **Stacks 0762**. -/
 theorem hasSheafFlatBaseChangeProperty_of_isZero {𝒳 : Type (u + 1)} [Category.{u} 𝒳]
-    (p : 𝒳 ⥤ BigFppfOver B S hS) (hp : p.IsFiberedInGroupoids)
+    (p : 𝒳 ⥤ BigFppfOver B S hS) (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p))
     {F : PresheafOfModules.{u}
       (ringStructureSheafCore B S hS p hp (etaleTopology B) (etaleTopology_le_topology B)).obj}
     (hF : Limits.IsZero F) :
@@ -84,3 +86,4 @@ theorem lqcohSheafFbcModuleRule_of_isZero (𝒳 : AlgebraicStacks.{u, t} B S hS)
       (Functor.map_isZero (SheafOfModules.forget _) hF)⟩
 
 end AlgebraicGeometry.Stack
+end Stacks

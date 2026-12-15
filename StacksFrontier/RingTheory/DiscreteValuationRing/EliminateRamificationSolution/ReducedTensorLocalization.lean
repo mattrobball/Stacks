@@ -18,8 +18,8 @@ universe uA uB uK uL v uK₁ uL₁ uA₁ uB₁
 
 namespace Stacks.EliminateRamification
 
-open IsLocalRing
-open scoped TensorProduct
+open _root_.IsLocalRing
+open scoped _root_.TensorProduct
 
 /-- A ring map sends the nilradical into the nilradical. -/
 theorem nilradical_le_comap {R S : Type*} [CommRing R] [CommRing S] (f : R →+* S) :
@@ -193,7 +193,7 @@ private theorem reducedTensorProductBaseChangeEquiv_includeRight
     simp only [Algebra.TensorProduct.map_tmul, AlgHom.id_apply, IsScalarTower.toAlgHom_apply,
       Algebra.smul_def, mul_one]
 
-open IsDiscreteValuationRing in
+open _root_.IsDiscreteValuationRing in
 /-- Localization commutes with normalization for the canonical comparison map. -/
 theorem isLocalization_integralClosureMapOfScalarTower
     (R S Rf Sf : Type*) [CommRing R] [CommRing S] [CommRing Rf] [CommRing Sf]
@@ -201,10 +201,10 @@ theorem isLocalization_integralClosureMapOfScalarTower
     [IsScalarTower R S Sf] [IsScalarTower R Rf Sf]
     (M : Submonoid R) [IsLocalization M Rf]
     [IsLocalization (Algebra.algebraMapSubmonoid S M) Sf] :
-    letI := (integralClosureMapOfScalarTower (S := Rf) (IsScalarTower.toAlgHom R S Sf)).toAlgebra
+    letI := (IsDiscreteValuationRing.integralClosureMapOfScalarTower (S := Rf) (IsScalarTower.toAlgHom R S Sf)).toAlgebra
     IsLocalization (Algebra.algebraMapSubmonoid (integralClosure R S) M)
       (integralClosure Rf Sf) := by
-  let g := integralClosureMapOfScalarTower (S := Rf) (IsScalarTower.toAlgHom R S Sf)
+  let g := IsDiscreteValuationRing.integralClosureMapOfScalarTower (S := Rf) (IsScalarTower.toAlgHom R S Sf)
   let := g.toAlgebra
   have : IsScalarTower R (integralClosure R S) (integralClosure Rf Sf) :=
     IsScalarTower.of_algebraMap_eq fun r => (g.commutes r).symm
@@ -212,7 +212,7 @@ theorem isLocalization_integralClosureMapOfScalarTower
     IsScalarTower.of_algebraMap_eq fun x => rfl
   exact IsLocalization.integralClosure M
 
-open IsDiscreteValuationRing in
+open _root_.IsDiscreteValuationRing in
 /-- A prime localization of the localized normalization is a prime localization of the original
 normalization. -/
 private theorem isLocalization_atPrime_integralClosureMapOfScalarTower
@@ -222,16 +222,16 @@ private theorem isLocalization_atPrime_integralClosureMapOfScalarTower
     (M : Submonoid R) [IsLocalization M Rf]
     [IsLocalization (Algebra.algebraMapSubmonoid S M) Sf]
     (q : Ideal (integralClosure Rf Sf)) [q.IsPrime] :
-    letI := (integralClosureMapOfScalarTower (S := Rf) (IsScalarTower.toAlgHom R S Sf)).toAlgebra
+    letI := (IsDiscreteValuationRing.integralClosureMapOfScalarTower (S := Rf) (IsScalarTower.toAlgHom R S Sf)).toAlgebra
     IsLocalization.AtPrime (Localization.AtPrime q)
-      (q.comap (integralClosureMapOfScalarTower (S := Rf)
+      (q.comap (IsDiscreteValuationRing.integralClosureMapOfScalarTower (S := Rf)
         (IsScalarTower.toAlgHom R S Sf)).toRingHom) := by
-  let := (integralClosureMapOfScalarTower (S := Rf) (IsScalarTower.toAlgHom R S Sf)).toAlgebra
+  let := (IsDiscreteValuationRing.integralClosureMapOfScalarTower (S := Rf) (IsScalarTower.toAlgHom R S Sf)).toAlgebra
   have := isLocalization_integralClosureMapOfScalarTower R S Rf Sf M
   exact IsLocalization.isLocalization_isLocalization_atPrime_isLocalization
     (Algebra.algebraMapSubmonoid (integralClosure R S) M) (Localization.AtPrime q) q
 
-open IsDiscreteValuationRing in
+open _root_.IsDiscreteValuationRing in
 /-- Normalizing after localization gives the same prime localization of the normalization. -/
 private noncomputable def integralClosureLocalizationAtPrimeEquiv
     (R S Rf Sf : Type*) [CommRing R] [CommRing S] [CommRing Rf] [CommRing Sf]
@@ -240,13 +240,13 @@ private noncomputable def integralClosureLocalizationAtPrimeEquiv
     (M : Submonoid R) [IsLocalization M Rf]
     [IsLocalization (Algebra.algebraMapSubmonoid S M) Sf]
     (q : Ideal (integralClosure Rf Sf)) [q.IsPrime] :
-    letI := (integralClosureMapOfScalarTower (S := Rf) (IsScalarTower.toAlgHom R S Sf)).toAlgebra
-    Localization.AtPrime (q.comap (integralClosureMapOfScalarTower (S := Rf)
+    letI := (IsDiscreteValuationRing.integralClosureMapOfScalarTower (S := Rf) (IsScalarTower.toAlgHom R S Sf)).toAlgebra
+    Localization.AtPrime (q.comap (IsDiscreteValuationRing.integralClosureMapOfScalarTower (S := Rf)
       (IsScalarTower.toAlgHom R S Sf)).toRingHom) ≃ₐ[
       integralClosure R S] Localization.AtPrime q := by
-  letI := (integralClosureMapOfScalarTower (S := Rf) (IsScalarTower.toAlgHom R S Sf)).toAlgebra
+  letI := (IsDiscreteValuationRing.integralClosureMapOfScalarTower (S := Rf) (IsScalarTower.toAlgHom R S Sf)).toAlgebra
   have := isLocalization_atPrime_integralClosureMapOfScalarTower R S Rf Sf M q
-  let g := integralClosureMapOfScalarTower (S := Rf) (IsScalarTower.toAlgHom R S Sf)
+  let g := IsDiscreteValuationRing.integralClosureMapOfScalarTower (S := Rf) (IsScalarTower.toAlgHom R S Sf)
   exact IsLocalization.algEquiv (q.comap g.toRingHom).primeCompl
     (Localization.AtPrime (q.comap g.toRingHom)) (Localization.AtPrime q)
 
@@ -276,7 +276,7 @@ theorem integralClosureEquivOfIntegralBase_apply
   have : IsIntegralClosure (integralClosure R T) C T := IsIntegralClosure.tower_top (R := R)
   exact IsIntegralClosure.algebraMap_equiv C (integralClosure R T) T (integralClosure C T) x
 
-open IsDiscreteValuationRing in
+open _root_.IsDiscreteValuationRing in
 noncomputable def integralClosureMapOfIntegralBase
     (R C T Cf Tf : Type*) [CommRing R] [CommRing C] [CommRing T] [CommRing Cf] [CommRing Tf]
     [Algebra R C] [Algebra R T] [Algebra C T] [IsScalarTower R C T]
@@ -287,7 +287,7 @@ noncomputable def integralClosureMapOfIntegralBase
       C →ₐ[R] integralClosure R T).toAlgebra
     integralClosure R T →ₐ[C] integralClosure Cf Tf := by
   letI := (IsIntegralClosure.lift R (integralClosure R T) T : C →ₐ[R] integralClosure R T).toAlgebra
-  exact (integralClosureMapOfScalarTower (S := Cf) (IsScalarTower.toAlgHom C T Tf)).comp
+  exact (IsDiscreteValuationRing.integralClosureMapOfScalarTower (S := Cf) (IsScalarTower.toAlgHom C T Tf)).comp
     (integralClosureEquivOfIntegralBase R C T).toAlgHom
 
 theorem integralClosureMapOfIntegralBase_apply
@@ -300,7 +300,7 @@ theorem integralClosureMapOfIntegralBase_apply
   change algebraMap T Tf (integralClosureEquivOfIntegralBase R C T x).val = _
   rw [integralClosureEquivOfIntegralBase_apply]
 
-open IsDiscreteValuationRing in
+open _root_.IsDiscreteValuationRing in
 theorem isLocalization_integralClosureMapOfIntegralBase
     (R C T Cf Tf : Type*) [CommRing R] [CommRing C] [CommRing T] [CommRing Cf] [CommRing Tf]
     [Algebra R C] [Algebra R T] [Algebra C T] [IsScalarTower R C T]
@@ -316,7 +316,7 @@ theorem isLocalization_integralClosureMapOfIntegralBase
       (integralClosure Cf Tf) := by
   let := (IsIntegralClosure.lift R (integralClosure R T) T : C →ₐ[R] integralClosure R T).toAlgebra
   let e := integralClosureEquivOfIntegralBase R C T
-  let g := integralClosureMapOfScalarTower (S := Cf) (IsScalarTower.toAlgHom C T Tf)
+  let g := IsDiscreteValuationRing.integralClosureMapOfScalarTower (S := Cf) (IsScalarTower.toAlgHom C T Tf)
   let := g.toAlgebra
   have : IsLocalization (Algebra.algebraMapSubmonoid (integralClosure C T) M)
       (integralClosure Cf Tf) := isLocalization_integralClosureMapOfScalarTower C T Cf Tf M
@@ -332,7 +332,7 @@ theorem isLocalization_integralClosureMapOfIntegralBase
   · intro x
     rfl
 
-open IsDiscreteValuationRing in
+open _root_.IsDiscreteValuationRing in
 private theorem isLocalization_reducedTensorProduct
     (R S A B : Type*) [CommRing R] [CommRing S] [CommRing A] [CommRing B]
     [Algebra R S] [Algebra R A] [Algebra R B] [Algebra A B] [IsScalarTower R A B]
@@ -357,7 +357,7 @@ private theorem isLocalization_reducedTensorProduct
   have := IsLocalization.tensorProduct_tensorProduct_right R S M B hcomp
   let : Algebra (ReducedTensorTower.Reduction (S ⊗[R] A))
       (ReducedTensorTower.Reduction (S ⊗[R] B)) := (ReducedTensorTower.reductionMap f).toAlgebra
-  exact isLocalization_reduction (S ⊗[R] A) (S ⊗[R] B)
+  exact IsDiscreteValuationRing.isLocalization_reduction (S ⊗[R] A) (S ⊗[R] B)
     (M.map (Algebra.TensorProduct.includeRight : A →ₐ[R] S ⊗[R] A)) (fun _ => rfl)
 
 attribute [local instance] Algebra.TensorProduct.rightAlgebra in

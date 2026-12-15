@@ -42,18 +42,20 @@ computes the local dimension on an affine chart whose ring is of finite type ove
 * [Stacks Project, Tag 0A21](https://stacks.math.columbia.edu/tag/0A21)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- **A closed subscheme cut out in the local ring by a regular sequence of length `n` has local
 dimension `n` less than the ambient scheme.** -/
-theorem topologicalKrullDimAt_subscheme_add_length (k : Type u) [Field k] {X : Scheme.{u}}
-    [IsLocallyNoetherian X] (p : X ⟶ Spec (.of k)) [LocallyOfFiniteType p]
+theorem topologicalKrullDimAt_subscheme_add_length (k : Type u) [Field k] {X : AlgebraicGeometry.Scheme.{u}}
+    [AlgebraicGeometry.IsLocallyNoetherian X] (p : X ⟶ AlgebraicGeometry.Spec (.of k)) [AlgebraicGeometry.LocallyOfFiniteType p]
     (D : X.IdealSheafData) (z : D.subscheme)
     (rs : List (X.presheaf.stalk (D.subschemeι z)))
     (hreg : RingTheory.Sequence.IsRegular (X.presheaf.stalk (D.subschemeι z)) rs)
@@ -61,10 +63,10 @@ theorem topologicalKrullDimAt_subscheme_add_length (k : Type u) [Field k] {X : S
     topologicalKrullDimAt D.subscheme z + (rs.length : WithBot ℕ∞)
       = topologicalKrullDimAt X (D.subschemeι z) := by
   let : Algebra k (X.residueField (D.subschemeι z)) :=
-    ((Scheme.ΓSpecIso (.of k)).inv ≫ p.appTop ≫
+    ((AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).inv ≫ p.appTop ≫
       X.Γevaluation (D.subschemeι z)).hom.toAlgebra
   let : Algebra k (D.subscheme.residueField z) :=
-    ((Scheme.ΓSpecIso (.of k)).inv ≫ (D.subschemeι ≫ p).appTop ≫
+    ((AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).inv ≫ (D.subschemeι ≫ p).appTop ≫
       D.subscheme.Γevaluation z).hom.toAlgebra
   rw [topologicalKrullDimAt_eq_trdeg_add_krullDim_stalk k X p (D.subschemeι z),
     topologicalKrullDimAt_eq_trdeg_add_krullDim_stalk k D.subscheme (D.subschemeι ≫ p) z,
@@ -73,17 +75,17 @@ theorem topologicalKrullDimAt_subscheme_add_length (k : Type u) [Field k] {X : S
 
 /-- The local dimension of a scheme locally of finite type over a field is finite at every
 point:  it is read on an affine chart, whose ring is of finite type over the field. -/
-theorem topologicalKrullDimAt_lt_top (k : Type u) [Field k] {X : Scheme.{u}}
-    (p : X ⟶ Spec (.of k)) [LocallyOfFiniteType p] (x : X) :
+theorem topologicalKrullDimAt_lt_top (k : Type u) [Field k] {X : AlgebraicGeometry.Scheme.{u}}
+    (p : X ⟶ AlgebraicGeometry.Spec (.of k)) [AlgebraicGeometry.LocallyOfFiniteType p] (x : X) :
     topologicalKrullDimAt X x < ⊤ := by
   obtain ⟨U, hU, hxU, -⟩ :=
-    exists_isAffineOpen_mem_and_subset (show x ∈ (⊤ : X.Opens) from trivial)
+    AlgebraicGeometry.exists_isAffineOpen_mem_and_subset (show x ∈ (⊤ : X.Opens) from trivial)
   let : Algebra k Γ(X, U) :=
-    ((Scheme.ΓSpecIso (.of k)).inv ≫ p.appLE ⊤ U (by simp)).hom.toAlgebra
-  have hft := p.finiteType_appLE (isAffineOpen_top _) hU (show U ≤ p ⁻¹ᵁ ⊤ by simp)
+    ((AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).inv ≫ p.appLE ⊤ U (by simp)).hom.toAlgebra
+  have hft := p.finiteType_appLE (AlgebraicGeometry.isAffineOpen_top _) hU (show U ≤ p ⁻¹ᵁ ⊤ by simp)
   let : Algebra.FiniteType k Γ(X, U) :=
     hft.comp (RingHom.FiniteType.of_surjective _
-      (Scheme.ΓSpecIso (.of k)).symm.commRingCatIsoToRingEquiv.surjective)
+      (AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).symm.commRingCatIsoToRingEquiv.surjective)
   have hfin : ringKrullDim Γ(X, U) < ⊤ :=
     lt_top_iff_ne_top.mpr (ringKrullDim_ne_top_of_finiteType (κ := k))
   refine ((topologicalKrullDimAt_isLeast X x).2 ⟨U, hxU, U.is_open', rfl⟩).trans_lt ?_
@@ -93,8 +95,8 @@ theorem topologicalKrullDimAt_lt_top (k : Type u) [Field k] {X : Scheme.{u}}
 /-- **The number of equations cutting out a closed subscheme is the drop in local dimension.**
 If the ideal sheaf of `D` is generated in the local ring at a point by a regular sequence, then
 any natural number realising the dimension drop there is the length of that sequence. -/
-theorem length_eq_of_topologicalKrullDimAt_add (k : Type u) [Field k] {X : Scheme.{u}}
-    [IsLocallyNoetherian X] (p : X ⟶ Spec (.of k)) [LocallyOfFiniteType p]
+theorem length_eq_of_topologicalKrullDimAt_add (k : Type u) [Field k] {X : AlgebraicGeometry.Scheme.{u}}
+    [AlgebraicGeometry.IsLocallyNoetherian X] (p : X ⟶ AlgebraicGeometry.Spec (.of k)) [AlgebraicGeometry.LocallyOfFiniteType p]
     (D : X.IdealSheafData) (z : D.subscheme)
     (rs : List (X.presheaf.stalk (D.subschemeι z)))
     (hreg : RingTheory.Sequence.IsRegular (X.presheaf.stalk (D.subschemeι z)) rs)
@@ -123,3 +125,4 @@ theorem length_eq_of_topologicalKrullDimAt_add (k : Type u) [Field k] {X : Schem
 end AlgebraicGeometry
 
 end
+end Stacks

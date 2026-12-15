@@ -22,6 +22,7 @@ ring, hence injective, between `k`-vector spaces of the same dimension one. A pr
 * [Stacks Project, Tag 0BUG](https://stacks.math.columbia.edu/tag/0BUG)
 -/
 
+namespace Stacks
 @[expose] public section
 
 open CategoryTheory Opposite
@@ -29,18 +30,19 @@ open CategoryTheory Opposite
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
-variable {k : Type u} [Field k] {X : Scheme.{u}}
+variable {k : Type u} [Field k] {X : AlgebraicGeometry.Scheme.{u}}
 
 /-- **A scheme over a field with one-dimensional `H⁰(X, 𝒪_X)` has only constant global
 functions.** If `dim_k H⁰(X, 𝒪_X) = 1`, the structure map `k → Γ(X, 𝒪_X)` is an isomorphism. -/
 theorem isIso_globalSections_of_finrank_cohomologyOverField_unit_zero_eq_one
-    (f : X ⟶ Spec (.of k))
+    (f : X ⟶ AlgebraicGeometry.Spec (.of k))
     (h : Module.finrank k (cohomologyOverField k f (SheafOfModules.unit X.ringCatSheaf) 0) = 1) :
-    IsIso ((Scheme.ΓSpecIso (.of k)).inv ≫ f.appTop) := by
+    IsIso ((AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).inv ≫ f.appTop) := by
   have happ : f.appLE ⊤ ⊤ (by simp) = f.appTop := by
-    simpa [Scheme.Hom.appTop] using f.appLE_eq_app (U := ⊤)
-  set ρ := ((Scheme.ΓSpecIso (.of k)).inv ≫ f.appLE ⊤ ⊤ (by simp)).hom with hρ
+    simpa [AlgebraicGeometry.Scheme.Hom.appTop] using f.appLE_eq_app (U := ⊤)
+  set ρ := ((AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).inv ≫ f.appLE ⊤ ⊤ (by simp)).hom with hρ
   let e := (ModuleCat.restrictScalars ρ).mapIso
     ((SheafOfModules.evaluation X.ringCatSheaf (op (⊤ : X.Opens))).rightDerivedZeroIsoSelf.app
       (SheafOfModules.unit X.ringCatSheaf))
@@ -65,3 +67,4 @@ theorem isIso_globalSections_of_finrank_cohomologyOverField_unit_zero_eq_one
 end AlgebraicGeometry
 
 end
+end Stacks

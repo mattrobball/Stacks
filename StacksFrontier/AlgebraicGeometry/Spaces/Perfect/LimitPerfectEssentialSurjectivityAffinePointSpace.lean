@@ -94,6 +94,7 @@ for what that step needs.
 * [Stacks Project, Lemma 20.42.? (Tag 0D6D)](https://stacks.math.columbia.edu/tag/0D6D)
 -/
 
+namespace Stacks
 attribute [local instance 10000] AlgebraicGeometry.Space.modules_abelian
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify_over
@@ -103,19 +104,20 @@ attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsL
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite Cardinal
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite _root_.Cardinal
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 namespace DescentSituation
 
-variable {hZ : B.Contains (⊤_ Scheme.{u})} {I : Type u} [Preorder I] [IsDirected I (· ≤ ·)]
+variable {hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u})} {I : Type u} [Preorder I] [IsDirected I (· ≤ ·)]
   {D : DescentSituation B S hS hZ I} {U : BigFppfOver B S hS}
-  (hU : IsAffine ((BigFppfOver.toScheme B S hS).obj U))
+  (hU : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj U))
   (u : yoneda.obj U ⟶ (stagesSystem D).obj (op (baseStage D)))
   (hI : #I < B.cutoff.ord.cof)
 
@@ -173,3 +175,4 @@ end DescentSituation
 end AlgebraicGeometry.Space
 
 end
+end Stacks

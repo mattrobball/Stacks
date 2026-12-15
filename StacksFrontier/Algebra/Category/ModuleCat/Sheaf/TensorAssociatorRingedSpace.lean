@@ -72,7 +72,7 @@ noncomputable def tensorSheaf05NA (A B : SheafOfModules.{u} (structureSheafRing 
     SheafOfModules.{u} (structureSheafRing X) :=
   ((Stacks.SheafOfModules.Tensor.sheafTensor
     ⟨X.presheaf, Presheaf.isSheaf_of_isSheaf_comp _ X.presheaf (forget₂ CommRingCat RingCat)
-      (_root_.structureSheafRing X).property⟩).obj A).obj B
+      (Stacks.structureSheafRing X).property⟩).obj A).obj B
 
 /-- `Stacks.TensorSheafDedup.tensorSheaf_eq`, read at the retyped Tag 05NA tensor product. This
 is the only comparison of the two constructions that is ever asked of the elaborator here. -/
@@ -87,7 +87,7 @@ noncomputable def assoc05NA (A B C : SheafOfModules.{u} (structureSheafRing X)) 
     tensorSheaf05NA X (tensorSheaf05NA X A B) C ≅
       tensorSheaf05NA X A (tensorSheaf05NA X B C) :=
   Stacks.SheafOfModules.tensorSheafAssociator X.presheaf
-    (_root_.structureSheafRing X).property A B C
+    (Stacks.structureSheafRing X).property A B C
 
 /-- The left-bracketed triple tensor products of the two constructions agree. Assembled from the
 single proved equality `tensorSheaf_eq'` by `congrArg`, so that the nested comparison is never

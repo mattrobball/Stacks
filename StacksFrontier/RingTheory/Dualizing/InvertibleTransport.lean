@@ -20,9 +20,10 @@ tensor inverse of any object isomorphic to `X`.
 * [Stacks Project, Tag 0FFN](https://stacks.math.columbia.edu/tag/0FFN)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.MonoidalCategory
+open _root_.CategoryTheory _root_.CategoryTheory.MonoidalCategory
 
 namespace Dualizing
 
@@ -30,8 +31,8 @@ namespace Dualizing
 inverse of `X` is an inverse of `Y` for `e : X ≅ Y`, its two trivializations being those of `X`
 tensored with `e.symm`. -/
 theorem isInvertible_of_iso {C : Type*} [Category C] [MonoidalCategory C] {X Y : C}
-    (e : X ≅ Y) (hX : MonoidalCategory.IsInvertible X) :
-    MonoidalCategory.IsInvertible Y :=
+    (e : X ≅ Y) (hX : CategoryTheory.MonoidalCategory.IsInvertible X) :
+    CategoryTheory.MonoidalCategory.IsInvertible Y :=
   let ⟨h⟩ := hX
   ⟨{ inv := h.inv
      isoLeft := tensorIso e.symm (Iso.refl h.inv) ≪≫ h.isoLeft
@@ -40,10 +41,11 @@ theorem isInvertible_of_iso {C : Type*} [Category C] [MonoidalCategory C] {X Y :
 /-- Invertibility transports backwards along an isomorphism as well: for `e : X ≅ Y` an inverse of
 `Y` is an inverse of `X`. -/
 theorem isInvertible_of_iso_symm {C : Type*} [Category C] [MonoidalCategory C] {X Y : C}
-    (e : X ≅ Y) (hY : MonoidalCategory.IsInvertible Y) :
-    MonoidalCategory.IsInvertible X :=
+    (e : X ≅ Y) (hY : CategoryTheory.MonoidalCategory.IsInvertible Y) :
+    CategoryTheory.MonoidalCategory.IsInvertible X :=
   isInvertible_of_iso e.symm hY
 
 end Dualizing
 
 end
+end Stacks

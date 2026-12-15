@@ -30,6 +30,7 @@ public import StacksFrontier.RingTheory.DiscreteValuationRing.EppAlgClosedResidu
 public import StacksFrontier.RingTheory.DiscreteValuationRing.EppAlgClosedResidue.IteratedPackages
 public import StacksFrontier.RingTheory.DiscreteValuationRing.EppAlgClosedResidue.FiniteLevelCyclotomic
 
+namespace Stacks
 open Stacks.DegreePExtensionLevel
 open Stacks.DiscreteValuationRing.EppLevelInduction
 
@@ -48,8 +49,9 @@ see there for the overview and references.
 universe uA uB uC uK uL uM
 
 namespace IsDiscreteValuationRing
+open scoped _root_.IsDiscreteValuationRing
 
-open scoped TensorProduct
+open scoped _root_.TensorProduct
 
 universe uK₁
 
@@ -814,3 +816,5 @@ theorem exists_finite_extension_isWeakSolution
   exact ⟨F, hF, hKF, hAF, htowerF, hfinF, DF, hDF⟩
 
 end IsDiscreteValuationRing
+end
+end Stacks

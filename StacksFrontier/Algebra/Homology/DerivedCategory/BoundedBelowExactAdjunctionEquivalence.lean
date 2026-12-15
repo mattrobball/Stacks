@@ -74,9 +74,10 @@ statements do not mention it.
 * [Stacks Project, Tag 015C](https://stacks.math.columbia.edu/tag/015C)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Pretriangulated
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.Pretriangulated
 
 universe v₁ u₁ v₂ u₂
 
@@ -84,19 +85,21 @@ attribute [local instance 2000]
   HomotopyCategory.Plus.instHasPointwiseRightDerivedFunctorQuasiIso
 
 namespace DerivedCategory.Plus
+open scoped _root_.DerivedCategory _root_.DerivedCategory.Plus
 
 variable {B : Type u₂} [Category.{v₂} B] [Abelian B] [HasDerivedCategory B]
 
 /-- `D⁺_P(B)`: the objects of the bounded below derived category of `B` all of whose cohomology
 objects lie in the class `P`. -/
 def homologyIn (P : ObjectProperty B) : ObjectProperty (DerivedCategory.Plus B) :=
-  fun K ↦ ∀ q : ℤ, P ((homologyFunctor B q).obj K)
+  fun K ↦ ∀ q : ℤ, P ((DerivedCategory.Plus.homologyFunctor B q).obj K)
 
 end DerivedCategory.Plus
 
 namespace CategoryTheory.Adjunction
+open scoped _root_.CategoryTheory.Adjunction
 
-open DerivedCategory.Plus Stacks.ComparingTopologies
+open DerivedCategory.Plus _root_.DerivedCategory.Plus Stacks.ComparingTopologies
 
 variable {A : Type u₁} [Category.{v₁} A] [Abelian A] [HasDerivedCategory A]
   {B : Type u₂} [Category.{v₂} B] [Abelian B] [HasDerivedCategory B] [EnoughInjectives B]
@@ -109,12 +112,12 @@ omit [EnoughInjectives B] in
 cohomology objects of `LK` are `L` of those of `K`. -/
 theorem homologyIn_mapDerivedCategoryPlus_obj [P.IsClosedUnderIsomorphisms]
     (hP : ∀ M, P (L.obj M)) (K : DerivedCategory.Plus A) :
-    homologyIn P (L.mapDerivedCategoryPlus.obj K) := fun q ↦
-  P.prop_of_iso ((L.mapDerivedCategoryHomologyIso q).app K.obj).symm (hP _)
+    homologyIn P ((Functor.mapDerivedCategoryPlus L).obj K) := fun q ↦
+  P.prop_of_iso (((Functor.mapDerivedCategoryHomologyIso L q)).app K.obj).symm (hP _)
 
 /-- `L` of an object placed in degree zero is its image placed in degree zero, in `D⁺`. -/
 def mapDerivedCategoryPlusSingleObjIso (N : A) :
-    L.mapDerivedCategoryPlus.obj ((singleFunctor A 0).obj N) ≅
+    (Functor.mapDerivedCategoryPlus L).obj ((singleFunctor A 0).obj N) ≅
       (singleFunctor B 0).obj (L.obj N) :=
   DerivedCategory.Plus.ι.preimageIso ((L.mapDerivedCategorySingleFunctor 0).app N)
 
@@ -128,7 +131,7 @@ theorem isIso_derivedPlusAdjunction_counit_app_singleFunctor_obj
   obtain ⟨N, ⟨e⟩⟩ := hsurj M hM
   exact (NatTrans.isIso_app_iff_of_iso (derivedPlusAdjunction adj).counit
     (mapDerivedCategoryPlusSingleObjIso N ≪≫ (singleFunctor B 0).mapIso e)).mp
-      ((derivedPlusAdjunction adj).isIso_counit_app_obj_of_isIso_unit_app _ (hunit _))
+      ((isIso_counit_app_obj_of_isIso_unit_app (derivedPlusAdjunction adj) _ (hunit _)))
 
 include adj in
 /-- **The derived counit is invertible on `D⁺_P(B)`**, granted that the derived unit is
@@ -148,8 +151,8 @@ theorem isIso_derivedPlusAdjunction_counit_app_of_homologyIn
   exact DerivedCategory.Plus.isIso_app_of_bounded_below adjP.counit
     (fun Y m h ↦ by
       have := h
-      exact L.isGE_mapDerivedCategoryPlus_obj _ m
-        (Functor.isGE_rightDerivedFunctorPlus_obj R Y m))
+      exact (Functor.isGE_mapDerivedCategoryPlus_obj L _ m
+        (Functor.isGE_rightDerivedFunctorPlus_obj R Y m)))
     (fun _ _ h ↦ h) K a ((DerivedCategory.Plus.isGE_ι_obj_iff K a).1 ha)
     (fun q ↦ isIso_derivedPlusAdjunction_counit_app_singleFunctor_obj adj P hunit hsurj _ (hK q))
 
@@ -162,38 +165,38 @@ complex; the derived unit is then the degreewise unit followed by the canonical 
 `R(LK) ⟶ RR(LK)`, which is invertible by Leray's acyclicity lemma (Stacks 015E), all terms of
 `LK` being right acyclic. -/
 theorem isIso_derivedPlusAdjunction_unit_app_of_rightAcyclic
-    (hunit : ∀ M, IsIso (adj.unit.app M)) (hac : ∀ M, R.rightAcyclic (L.obj M))
+    (hunit : ∀ M, IsIso (adj.unit.app M)) (hac : ∀ M, (Functor.rightAcyclic R (L.obj M)))
     (K : DerivedCategory.Plus A) :
     IsIso ((derivedPlusAdjunction adj).unit.app K) := by
-  have : L.mapDerivedCategoryPlus.IsLeftDerivedFunctor
-      L.mapDerivedCategoryPlusFactorsh.hom (HomotopyCategory.Plus.quasiIso A) :=
+  have : (Functor.mapDerivedCategoryPlus L).IsLeftDerivedFunctor
+      (Functor.mapDerivedCategoryPlusFactorsh L).hom (HomotopyCategory.Plus.quasiIso A) :=
     Functor.isLeftDerivedFunctor_of_inverts (HomotopyCategory.Plus.quasiIso A) _
-      L.mapDerivedCategoryPlusFactorsh
-  have : (L.mapDerivedCategoryPlus ⋙ R.rightDerivedFunctorPlus).IsLeftDerivedFunctor
+      (Functor.mapDerivedCategoryPlusFactorsh L)
+  have : ((Functor.mapDerivedCategoryPlus L) ⋙ R.rightDerivedFunctorPlus).IsLeftDerivedFunctor
       ((Functor.associator _ _ _).inv ≫ Functor.whiskerRight
-        L.mapDerivedCategoryPlusFactorsh.hom R.rightDerivedFunctorPlus)
+        (Functor.mapDerivedCategoryPlusFactorsh L).hom R.rightDerivedFunctorPlus)
       (HomotopyCategory.Plus.quasiIso A) :=
     Functor.isLeftDerivedFunctor_of_inverts (HomotopyCategory.Plus.quasiIso A) _
       ((Functor.associator _ _ _).symm ≪≫ Functor.isoWhiskerRight
-        L.mapDerivedCategoryPlusFactorsh R.rightDerivedFunctorPlus)
+        (Functor.mapDerivedCategoryPlusFactorsh L) R.rightDerivedFunctorPlus)
   let K' := DerivedCategory.Plus.Qh.objPreimage K
   suffices IsIso ((derivedPlusAdjunction adj).unit.app (DerivedCategory.Plus.Qh.obj K')) from
     (NatTrans.isIso_app_iff_of_iso _ (DerivedCategory.Plus.Qh.objObjPreimageIso K)).1 this
-  have hη := adj.mapHomotopyCategoryPlus.derivedη_fac_app
-    (HomotopyCategory.Plus.quasiIso A) L.mapDerivedCategoryPlusFactorsh.hom
+  have hη := (mapHomotopyCategoryPlus adj).derivedη_fac_app
+    (HomotopyCategory.Plus.quasiIso A) (Functor.mapDerivedCategoryPlusFactorsh L).hom
     R.rightDerivedFunctorPlusUnith K'
   change (derivedPlusAdjunction adj).unit.app (DerivedCategory.Plus.Qh.obj K') ≫
-      R.rightDerivedFunctorPlus.map (L.mapDerivedCategoryPlusFactorsh.hom.app K') = _ at hη
+      R.rightDerivedFunctorPlus.map ((Functor.mapDerivedCategoryPlusFactorsh L).hom.app K') = _ at hη
   have : IsIso adj.unit := NatIso.isIso_of_isIso_app _
   have := Adjunction.isIso_mapHomotopyCategoryPlus_unit_app adj K'
   have : IsIso (R.rightDerivedFunctorPlusUnith.app (L.mapHomotopyCategoryPlus.obj K')) :=
     Functor.isIso_rightDerivedFunctorPlusUnit_app_of_rightAcyclic R _ fun n ↦ hac _
   have : IsIso ((derivedPlusAdjunction adj).unit.app (DerivedCategory.Plus.Qh.obj K') ≫
-      R.rightDerivedFunctorPlus.map (L.mapDerivedCategoryPlusFactorsh.hom.app K')) := by
+      R.rightDerivedFunctorPlus.map ((Functor.mapDerivedCategoryPlusFactorsh L).hom.app K')) := by
     rw [hη]
     infer_instance
   exact IsIso.of_isIso_comp_right _
-    (R.rightDerivedFunctorPlus.map (L.mapDerivedCategoryPlusFactorsh.hom.app K'))
+    (R.rightDerivedFunctorPlus.map ((Functor.mapDerivedCategoryPlusFactorsh L).hom.app K'))
 
 include adj in
 /-- **The derived unit `K ⟶ RR(LK)` is invertible on `D⁺(A)`** as soon as the unit `M ⟶ R(LM)`
@@ -212,7 +215,7 @@ theorem isIso_derivedPlusAdjunction_unit_app_of_isZero_rightDerived
 /-- **`L : D⁺(A) ⥤ D⁺_P(B)`**, the forward functor of the equivalence. -/
 abbrev derivedPlusHomologyInFunctor [P.IsClosedUnderIsomorphisms] (hP : ∀ M, P (L.obj M)) :
     DerivedCategory.Plus A ⥤ (homologyIn P).FullSubcategory :=
-  (homologyIn P).lift L.mapDerivedCategoryPlus (homologyIn_mapDerivedCategoryPlus_obj P hP)
+  (homologyIn P).lift (Functor.mapDerivedCategoryPlus L) (homologyIn_mapDerivedCategoryPlus_obj P hP)
 
 /-- The derived adjunction `L ⊣ RR`, restricted to `D⁺(A)` and `D⁺_P(B)`. -/
 def derivedPlusHomologyInAdjunction [P.IsClosedUnderIsomorphisms] (hP : ∀ M, P (L.obj M)) :
@@ -266,7 +269,7 @@ theorem derivedPlusEquivalenceOfHomologyIn_functor [P.IsClosedUnderIsomorphisms]
     (hP : ∀ M, P (L.obj M)) (hunit : ∀ K, IsIso ((derivedPlusAdjunction adj).unit.app K))
     (hsurj : ∀ M, P M → L.essImage M) :
     (derivedPlusEquivalenceOfHomologyIn adj P hP hunit hsurj).functor =
-      (homologyIn P).lift L.mapDerivedCategoryPlus (homologyIn_mapDerivedCategoryPlus_obj P hP) :=
+      (homologyIn P).lift (Functor.mapDerivedCategoryPlus L) (homologyIn_mapDerivedCategoryPlus_obj P hP) :=
   rfl
 
 /-- **The quasi-inverse of the equivalence is `RR`**, restricted to `D⁺_P(B) ⥤ D⁺(A)`. -/
@@ -280,3 +283,4 @@ theorem derivedPlusEquivalenceOfHomologyIn_inverse [P.IsClosedUnderIsomorphisms]
 end CategoryTheory.Adjunction
 
 end
+end Stacks

@@ -35,6 +35,7 @@ ring — conclude surjectivity from surjectivity modulo `𝔪`. Bijectivity is t
 `surjective_endomorphism_noetherian_bijective`.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
 open IsLocalRing
@@ -106,3 +107,4 @@ theorem bijective_of_sub_id_mem_maximalIdeal_sq
     (surjective_of_sub_id_mem_maximalIdeal_sq P f hf)
 
 end
+end Stacks

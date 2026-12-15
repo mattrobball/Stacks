@@ -55,7 +55,7 @@ variable (C : ChowSituation.{u}) {X Y : Scheme.{u}} (p : X ⟶ C.S) [LocallyOfFi
 supported over that subscheme. -/
 theorem GradedIntegralComponentRule.support_zsmul_cycle_subset
     (R : GradedIntegralComponentRule C p q g d e) (W : X.IdealSheafData)
-    (hW : IsIntegral W.subscheme)
+    (hW : AlgebraicGeometry.IsIntegral W.subscheme)
     (hDim : schemeDeltaDimension C (W.subschemeι ≫ p) = (d : EInt)) (n : ℤ) :
     Function.support (n • R.cycle W hW hDim).val ⊆ g.base ⁻¹' (W.support : Set X) := by
   refine fun y hy ↦ R.support_subset W hW hDim fun h ↦ hy ?_
@@ -97,7 +97,7 @@ subscheme `W ⊆ X` of delta-dimension `d`, then for every `d`-cycle the two ext
 `Y` are rationally equivalent. -/
 theorem GradedIntegralComponentRule.extendCycleGroup_rationallyEquivalent
     (R R' : GradedIntegralComponentRule C p q g d e)
-    (h : ∀ (W : X.IdealSheafData) (hW : IsIntegral W.subscheme)
+    (h : ∀ (W : X.IdealSheafData) (hW : AlgebraicGeometry.IsIntegral W.subscheme)
       (hDim : schemeDeltaDimension C (W.subschemeι ≫ p) = (d : EInt)),
       IsRationallyEquivalentToZeroWithin C q e
         (R.cycle W hW hDim - R'.cycle W hW hDim) (g.base ⁻¹' (W.support : Set X)))
@@ -138,7 +138,7 @@ within `g^{-1} W` on every integral closed subscheme `W ⊆ X` of delta-dimensio
 same homomorphism `Z_d(X) → A_e(Y)`. -/
 theorem GradedIntegralComponentRule.extendChow_congr
     (R R' : GradedIntegralComponentRule C p q g d e)
-    (h : ∀ (W : X.IdealSheafData) (hW : IsIntegral W.subscheme)
+    (h : ∀ (W : X.IdealSheafData) (hW : AlgebraicGeometry.IsIntegral W.subscheme)
       (hDim : schemeDeltaDimension C (W.subschemeι ≫ p) = (d : EInt)),
       IsRationallyEquivalentToZeroWithin C q e
         (R.cycle W hW hDim - R'.cycle W hW hDim) (g.base ⁻¹' (W.support : Set X)))

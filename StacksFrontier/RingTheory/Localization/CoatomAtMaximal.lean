@@ -38,9 +38,11 @@ ideal suffices here because the hypothesis `𝔪 • X ≤ N` already pins down 
 to a comparison of two submodules rather than only to a comparison with `⊤`.
 -/
 
+namespace Stacks
 @[expose] public section
 
 namespace Submodule
+open scoped _root_.Submodule
 
 section Submonoid
 
@@ -73,11 +75,11 @@ theorem eq_of_localized₀_le_of_smul_top_le {N P : Submodule A X}
     (h : P.localized₀ 𝔪.primeCompl f ≤ N.localized₀ 𝔪.primeCompl f) : N = P := by
   refine le_antisymm hNP fun x hx => ?_
   obtain ⟨t, ht⟩ := exists_smul_mem_of_mem_localized₀ 𝔪.primeCompl f
-    (h (map_le_localized₀ 𝔪.primeCompl f P (mem_map_of_mem hx)))
+    (h (_root_.Submodule.map_le_localized₀ 𝔪.primeCompl f P (_root_.Submodule.mem_map_of_mem hx)))
   obtain ⟨y, i, hi, hyi⟩ := (‹𝔪.IsMaximal›).exists_inv t.property
   have hsplit : x = y • ((t : A) • x) + i • x := by
     rw [smul_smul, ← add_smul, hyi, one_smul]
-  exact hsplit ▸ N.add_mem (N.smul_mem _ ht) (hsmul (smul_mem_smul hi mem_top))
+  exact hsplit ▸ N.add_mem (N.smul_mem _ ht) (hsmul (_root_.Submodule.smul_mem_smul hi _root_.Submodule.mem_top))
 
 variable (R : Type*) [CommRing R] [Algebra A R] [IsLocalization 𝔪.primeCompl R] [Module R Y]
   [IsScalarTower A R Y]
@@ -87,8 +89,8 @@ theorem eq_of_localized'_le_of_smul_top_le {N P : Submodule A X}
     (hsmul : 𝔪 • (⊤ : Submodule A X) ≤ N) (hNP : N ≤ P)
     (h : P.localized' R 𝔪.primeCompl f ≤ N.localized' R 𝔪.primeCompl f) : N = P :=
   eq_of_localized₀_le_of_smul_top_le 𝔪 f hsmul hNP <| by
-    rw [← restrictScalars_localized' R 𝔪.primeCompl f N,
-      ← restrictScalars_localized' R 𝔪.primeCompl f P]
+    rw [← _root_.Submodule.restrictScalars_localized' R 𝔪.primeCompl f N,
+      ← _root_.Submodule.restrictScalars_localized' R 𝔪.primeCompl f P]
     exact fun _ hy => h hy
 
 /-- **Coatom-ness descends from the localization at a maximal ideal**, for a submodule containing
@@ -100,16 +102,17 @@ submodule of the form `(image of A) ⊔ 𝔪 • X` contains `𝔪 • X` by con
 theorem isCoatom_of_isCoatom_localized' {N : Submodule A X}
     (hsmul : 𝔪 • (⊤ : Submodule A X) ≤ N)
     (h : IsCoatom (N.localized' R 𝔪.primeCompl f)) : IsCoatom N := by
-  refine ⟨fun hNtop => h.1 (by rw [hNtop, localized'_top]), fun P hNP => ?_⟩
+  refine ⟨fun hNtop => h.1 (by rw [hNtop, _root_.Submodule.localized'_top]), fun P hNP => ?_⟩
   have hle : N.localized' R 𝔪.primeCompl f ≤ P.localized' R 𝔪.primeCompl f :=
-    (localized'gi R 𝔪.primeCompl f).gc.monotone_l hNP.le
+    (_root_.Submodule.localized'gi R 𝔪.primeCompl f).gc.monotone_l hNP.le
   exact (eq_or_lt_of_le hle).elim
     (fun heq => absurd (eq_of_localized'_le_of_smul_top_le 𝔪 f R hsmul hNP.le heq.ge) hNP.ne)
     (fun hlt => eq_of_localized'_le_of_smul_top_le 𝔪 f R (hsmul.trans hNP.le) le_top
-      (le_of_eq (by rw [localized'_top, h.2 _ hlt])))
+      (le_of_eq (by rw [_root_.Submodule.localized'_top, h.2 _ hlt])))
 
 end Maximal
 
 end Submodule
 
 end
+end Stacks

@@ -82,6 +82,7 @@ for `𝒪_X`-modules; these are hypotheses of the statement.
 * [Stacks Project, Tag 05RB](https://stacks.math.columbia.edu/tag/05RB)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.derivedScalarRestriction_commShift
 attribute [local instance] AlgebraicGeometry.Space.derivedScalarRestriction_isTriangulated
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
@@ -91,11 +92,12 @@ attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsL
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Pretriangulated
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.Pretriangulated
 open Stacks.Sheaves.ToposPushforward
 open scoped ZeroObject
 
 namespace CategoryTheory.ObjectProperty
+open scoped _root_.CategoryTheory.ObjectProperty
 
 /-- An object property of a pretriangulated category which contains the zero object, is closed
 under isomorphisms, and satisfies the first and third two-out-of-three rules *for triangles
@@ -125,10 +127,11 @@ private theorem isStableUnderShift_of_twoOutOfThree_isZero_obj₂ {C : Type*} [C
 end CategoryTheory.ObjectProperty
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 universe u d e
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {X Y : AlgebraicSpaces B S hS}
 
 variable (f : X ⟶ Y)
@@ -302,7 +305,7 @@ theorem isSaturated_isPerfectRelativeTo
     (T : ∀ U : (inverseImageRingedSite B S hS f).C,
       Stacks.SheafOfModules.DerivedTensorProduct.{u + 1, u, u, e}
         ((inverseImageRingedSite B S hS f).over U)) :
-    (isPerfectRelativeTo B S hS f hflat hlfp T).IsSaturated := by
+    (CategoryTheory.ObjectProperty.IsSaturated (isPerfectRelativeTo B S hS f hflat hlfp T)) := by
   let _ := isClosedUnderIsomorphisms_isPerfectRelativeTo B S hS f hflat hlfp T
   have key (K L : DerivedCategory (Modules.{u, u} B S hS X.obj X.property)) [HasBinaryBiproduct K L]
       (h : IsPerfectRelativeTo B S hS f hflat hlfp T (K ⊞ L)) :
@@ -361,7 +364,7 @@ theorem isStableUnderShift_isPerfectRelativeTo
             (((derivedScalarRestriction B S hS f).mapTriangle.obj tri).obj₂)) :=
     Stacks.SheafOfModules.DerivedTensorProduct.forall_hasFiniteTorDimension_of_isZero T
       ((derivedScalarRestriction B S hS f).map_isZero hzero) V
-  refine ObjectProperty.isStableUnderShift_of_twoOutOfThree_isZero_obj₂ _ ?_ ?_
+  refine CategoryTheory.ObjectProperty.isStableUnderShift_of_twoOutOfThree_isZero_obj₂ _ ?_ ?_
   · intro tri htri hzero h₂ h₃
     refine ⟨(RingedSite.isPseudoCoherent_of_distinguished_general _ tri htri).2.2 h₂.1 h₃.1, ?_⟩
     exact (locallyHasFiniteTorDimension_of_distinguished_obj₂_forall T _
@@ -486,7 +489,7 @@ presentation, the `Y`-perfect objects of `D(𝒪_X)` form a *saturated* (thick) 
 theorem isSaturated_isPerfectRelativeToCanonical
     (hflat : IsFlat B S hS f.hom)
     (hlfp : IsLocallyOfFinitePresentation B S hS f.hom) :
-    (isPerfectRelativeToCanonical B S hS f hflat hlfp).IsSaturated :=
+    (CategoryTheory.ObjectProperty.IsSaturated (isPerfectRelativeToCanonical B S hS f hflat hlfp)) :=
   isSaturated_isPerfectRelativeTo B S hS f hflat hlfp _
 
 omit hDerX [(Stacks.SheafOfModules.Tensor.sheafTensor.{u + 1, u, u, u, u}
@@ -542,3 +545,4 @@ theorem isTriangulated_isPerfectRelativeToCanonical
 end AlgebraicGeometry.Space
 
 end
+end Stacks

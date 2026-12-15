@@ -97,15 +97,17 @@ system of overlaps.
 * [Stacks Project, Tag 0E91](https://stacks.math.columbia.edu/tag/0E91)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.FinitePresentationSpacesOver
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
   {I : Type u} [Category.{u} I] [IsCofiltered I] {Dsite : I ⥤ BigFppfOver B S hS}
 
 /-- **Two morphisms of algebraic spaces of finite presentation over a stage whose base changes to
@@ -119,7 +121,7 @@ algebraic spaces of finite presentation instead of in the slice of presheaves. T
 assumed affine, only quasi-compact. -/
 theorem faithful_of_isLimitMapCone
     (hAffine : ∀ {i j : I} (f : i ⟶ j),
-      IsAffineHom ((BigFppfOver.toScheme B S hS).map (Dsite.map f)))
+      AlgebraicGeometry.IsAffineHom ((BigFppfOver.toScheme B S hS).map (Dsite.map f)))
     {cS : Cone Dsite}
     (hcS : IsLimit ((BigFppfOver.toScheme B S hS).mapCone cS))
     (hQc : ∀ i, Space.IsQuasiCompactSpace B S hS (yoneda.obj (Dsite.obj i)))
@@ -141,7 +143,7 @@ theorem faithful_of_isLimitMapCone
 /-- The transition morphisms of the affine open neighbourhood diagram are affine. -/
 private theorem isAffineHom_toScheme_map_affineOpenNhdsSiteDiagram_map (s : S)
     {i j : AffineOpenNhds S s} (e : i ⟶ j) :
-    IsAffineHom ((BigFppfOver.toScheme B S hS).map
+    AlgebraicGeometry.IsAffineHom ((BigFppfOver.toScheme B S hS).map
       ((affineOpenNhdsSiteDiagram B S hS s).map e)) := by
   rw [toScheme_map_affineOpenNhdsSiteDiagram_map]
   exact isAffineHom_affineOpenNhdsDiagram_map S s e
@@ -251,7 +253,7 @@ identification of existential witnesses happens here. The stages are not assumed
 quasi-compact. -/
 theorem full_of_isLimitMapCone
     (hAffine : ∀ {i j : I} (f : i ⟶ j),
-      IsAffineHom ((BigFppfOver.toScheme B S hS).map (Dsite.map f)))
+      AlgebraicGeometry.IsAffineHom ((BigFppfOver.toScheme B S hS).map (Dsite.map f)))
     {cS : Cone Dsite}
     (hcS : IsLimit ((BigFppfOver.toScheme B S hS).mapCone cS))
     (hQc : ∀ i, Space.IsQuasiCompactSpace B S hS (yoneda.obj (Dsite.obj i)))
@@ -334,7 +336,7 @@ subcategory. No transport is needed: that clause is already stated for an object
 representable presheaf of the vertex of the given cone. -/
 theorem essSurj_of_isLimitMapCone
     (hAffine : ∀ {i j : I} (f : i ⟶ j),
-      IsAffineHom ((BigFppfOver.toScheme B S hS).map (Dsite.map f)))
+      AlgebraicGeometry.IsAffineHom ((BigFppfOver.toScheme B S hS).map (Dsite.map f)))
     {cS : Cone Dsite}
     (hcS : IsLimit ((BigFppfOver.toScheme B S hS).mapCone cS))
     (hQc : ∀ i, Space.IsQuasiCompactSpace B S hS (yoneda.obj (Dsite.obj i)))
@@ -363,7 +365,7 @@ nothing about the site beyond the stages being quasi-compact and quasi-separated
 transition morphisms affine. -/
 theorem isFinitePresentationColimit_of_isLimitMapCone
     (hAffine : ∀ {i j : I} (f : i ⟶ j),
-      IsAffineHom ((BigFppfOver.toScheme B S hS).map (Dsite.map f)))
+      AlgebraicGeometry.IsAffineHom ((BigFppfOver.toScheme B S hS).map (Dsite.map f)))
     {cS : Cone Dsite}
     (hcS : IsLimit ((BigFppfOver.toScheme B S hS).mapCone cS))
     (hQc : ∀ i, Space.IsQuasiCompactSpace B S hS (yoneda.obj (Dsite.obj i)))
@@ -422,3 +424,4 @@ theorem isFinitePresentationColimit_opensSpecStalkSiteCone (s : S) (W₀ : Affin
 end AlgebraicGeometry.FinitePresentationSpacesOver
 
 end
+end Stacks

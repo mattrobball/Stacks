@@ -50,40 +50,42 @@ some quasi-compact algebraic stack.
 * [Stacks Project, Tag 04YC](https://stacks.math.columbia.edu/tag/04YC)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory Opposite
+open _root_.CategoryTheory Opposite
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 universe u w
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-! ### Comparing the two models of a scheme as an algebraic stack -/
 
 /-- The slice of the big fppf site over `U` and the category of elements of the presheaf `U`
 represents are equivalent over the site. -/
 noncomputable def schemeFibredCategoryEquivalence (U : BigFppfOver B S hS) :
-    BasedCategory.Equivalence (schemeFibredCategory B S hS U).val
+    CategoryTheory.BasedCategory.Equivalence (schemeFibredCategory B S hS U).val
       (fibredCategory B S hS (yoneda.obj U)).val :=
-  ((PresheafOfCategories.sliceElementsEquivalenceOver U).trans
-    (spaceEquivalenceOver B S hS (yoneda.obj U)).symm).toBasedEquivalence
+  (CategoryTheory.StacksRepresentableCFG.EquivalenceOver.toBasedEquivalence ((CategoryTheory.PresheafOfCategories.sliceElementsEquivalenceOver U).trans
+    (spaceEquivalenceOver B S hS (yoneda.obj U)).symm))
 
 /-! ### Smoothness of a morphism of represented objects -/
 
 /-- A smooth morphism of the big fppf site of `S` is a smooth morphism of the represented
 algebraic spaces. -/
 private theorem isSmooth_yonedaMap_of_smooth {U V : BigFppfOver B S hS} (j : U ⟶ V)
-    (hj : Smooth ((BigFppfOver.toScheme B S hS).map j)) :
+    (hj : AlgebraicGeometry.Smooth ((BigFppfOver.toScheme B S hS).map j)) :
     Space.IsSmooth B S hS (yoneda.map j) :=
-  let _ : MorphismProperty.IsLocalAtTarget (@Smooth.{u}) Scheme.fppfPrecoverage :=
-    MorphismProperty.IsLocalAtTarget.of_le Scheme.fppfPrecoverage_le_fpqcPrecoverage
+  let _ : MorphismProperty.IsLocalAtTarget (@AlgebraicGeometry.Smooth.{u}) AlgebraicGeometry.Scheme.fppfPrecoverage :=
+    MorphismProperty.IsLocalAtTarget.of_le AlgebraicGeometry.Scheme.fppfPrecoverage_le_fpqcPrecoverage
   (Space.holdsOnEveryEtaleChart_iff_relative B S hS _
     smooth_isEtaleLocalOnSourceAndTarget
     (isAlgebraicSpace_yoneda B S hS U) (isAlgebraicSpace_yoneda B S hS V)
     (yoneda.map j) (Functor.relativelyRepresentable.map yoneda j)).2
-    ((Space.presheaf_yoneda_map_iff B S hS smooth_isStableUnderBaseChange j).2 hj)
+    ((Space.presheaf_yoneda_map_iff B S hS AlgebraicGeometry.smooth_isStableUnderBaseChange j).2 hj)
 
 /-- A smooth morphism of algebraic spaces induces a smooth 1-morphism of the attached categories
 of elements. -/
@@ -121,7 +123,7 @@ private theorem representedPointsCompact (U : BigFppfOver B S hS)
 points by the map on points of that morphism. -/
 private theorem spacePointMap_associatedMap_comp
     {F G : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (h : F ⟶ G)
-    (𝒳 : CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS))
+    (𝒳 : CategoryTheory.CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS))
     (b : (fibredCategory B S hS G).val ⥤ᵇ 𝒳.val) :
     spacePointMap B S hS F 𝒳 (((associatedMap B S hS h).val.hom).comp b) =
       spacePointMap B S hS G 𝒳 b ∘ Space.pointsMap B S hS F h := by
@@ -131,9 +133,9 @@ private theorem spacePointMap_associatedMap_comp
     let assoc := associatedMap B S hS h
     let src := spaceFieldValuedPoint B S hS F p
     let mid := spaceFieldValuedPoint B S hS G (Space.FieldValuedPoint.map B S hS F h p)
-    have hbase : ((CatFiberedInGroupoids.homFunctor assoc.val).obj src.obj).base = mid.obj.base :=
+    have hbase : ((CategoryTheory.CatFiberedInGroupoids.homFunctor assoc.val).obj src.obj).base = mid.obj.base :=
       BasedFunctor.w_obj assoc.val.hom src.obj
-    have hobj : (CatFiberedInGroupoids.homFunctor assoc.val).obj src.obj = mid.obj :=
+    have hobj : (CategoryTheory.CatFiberedInGroupoids.homFunctor assoc.val).obj src.obj = mid.obj :=
       Pseudofunctor.CoGrothendieck.ext hbase (assoc.property src.obj)
     have hobj' : (fieldValuedPointMap B S hS (fibredCategory B S hS F).val
           ((assoc.val.hom).comp b) src).obj =
@@ -166,8 +168,8 @@ private theorem exists_affine_refinement_of_open_surjective
     (hmOpen : @IsOpenMap _ _ (Space.pointTopology B S hS (yoneda.obj U)) _ m)
     (hmSurj : Function.Surjective m) :
     ∃ (A : BigFppfOver B S hS) (k : A ⟶ U),
-      IsAffine ((BigFppfOver.toScheme B S hS).obj A) ∧
-        Smooth ((BigFppfOver.toScheme B S hS).map k) ∧
+      AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj A) ∧
+        AlgebraicGeometry.Smooth ((BigFppfOver.toScheme B S hS).map k) ∧
           Function.Surjective
             (m ∘ Space.pointsMap B S hS (yoneda.obj A) (yoneda.map k)) := by
   classical
@@ -186,7 +188,7 @@ private theorem exists_affine_refinement_of_open_surjective
   have hW (i : X.affineOpens) : IsOpen (W i) := by
     let _ : TopologicalSpace (Space.points B S hS (yoneda.obj (V i))) :=
       Space.pointTopology B S hS (yoneda.obj (V i))
-    have hEt : Etale (T.map (j i)) := by rw [hj]; infer_instance
+    have hEt : AlgebraicGeometry.Etale (T.map (j i)) := by rw [hj]; infer_instance
     have h := Space.isOpenMap_pointsMap_of_etale B S hS
       (isAlgebraicSpace_yoneda B S hS U) (V i) (yoneda.map (j i))
       ((Space.presheaf_yoneda_map_etale_iff B S hS (j i)).2 hEt)
@@ -211,12 +213,12 @@ private theorem exists_affine_refinement_of_open_surjective
   obtain ⟨s, hs⟩ := isCompact_univ.elim_finite_subcover (fun i => m '' W i)
     (fun i => hmOpen _ (hW i)) hcover
   let _ : Finite { i : X.affineOpens // i ∈ s } := s.finite_toSet
-  let Y (i : s) : Scheme.{u} := i.val.val.toScheme
+  let Y (i : s) : AlgebraicGeometry.Scheme.{u} := i.val.val.toScheme
   let d : (∐ Y) ⟶ X := Limits.Sigma.desc (fun i : s => i.val.val.ι)
-  let _ : IsZariskiLocalAtSource (@Smooth.{u}) :=
-    HasRingHomProperty.instIsZariskiLocalAtSource (Q := RingHom.Smooth)
-  have hd : Smooth d := IsZariskiLocalAtSource.sigmaDesc (fun i : s => by
-    change Smooth i.val.val.ι; infer_instance)
+  let _ : AlgebraicGeometry.IsZariskiLocalAtSource (@AlgebraicGeometry.Smooth.{u}) :=
+    AlgebraicGeometry.HasRingHomProperty.instIsZariskiLocalAtSource (Q := RingHom.Smooth)
+  have hd : AlgebraicGeometry.Smooth d := AlgebraicGeometry.IsZariskiLocalAtSource.sigmaDesc (fun i : s => by
+    change AlgebraicGeometry.Smooth i.val.val.ι; infer_instance)
   have hY : B.Contains (∐ Y) := Scheme.size_sigmaObj_lt B.aleph0_lt_cutoff
     B.aleph0_lt_cutoff_cof Cardinal.mk_le_aleph0 Y (fun i => hv i.val)
   let A : BigFppfOver B S hS :=
@@ -230,8 +232,8 @@ private theorem exists_affine_refinement_of_open_surjective
   have hl (i : s) : l i ≫ k = j i.val :=
     Over.OverMorphism.ext (ObjectProperty.hom_ext _ (Limits.Sigma.ι_comp_desc _ i))
   refine ⟨A, k, ?_, (show T.map k = d from rfl) ▸ hd, ?_⟩
-  · change IsAffine (∐ Y)
-    let instAff (i : s) : IsAffine (Y i) := i.val.property
+  · change AlgebraicGeometry.IsAffine (∐ Y)
+    let instAff (i : s) : AlgebraicGeometry.IsAffine (Y i) := i.val.property
     infer_instance
   · intro x
     obtain ⟨i, hi, q, hq, hx⟩ := Set.mem_iUnion₂.mp (hs (Set.mem_univ x))
@@ -253,7 +255,7 @@ variable (𝒳 : AlgebraicStacks.{u, w} B S hS)
 /-- A surjective smooth presentation of an algebraic stack by an affine scheme. -/
 abbrev HasAffineSmoothPresentation : Prop :=
   ∃ U : BigFppfOver B S hS,
-    IsAffine ((BigFppfOver.toScheme B S hS).obj U) ∧
+    AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj U) ∧
       let 𝒰 : AlgebraicStacks.{u, w} B S hS :=
         ⟨schemeFibredCategory B S hS U,
           (isDeligneMumfordStack_schemeFibredCategory.{u, w} B S hS U).1⟩
@@ -423,7 +425,7 @@ private theorem isQuasiCompactStack_of_hasAffineSmoothPresentation
     (h : HasAffineSmoothPresentation.{u, w} B S hS 𝒳) :
     IsQuasiCompactStack.{u, w} B S hS 𝒳.val 𝒳.property := by
   obtain ⟨U, hU, f, hsurj, hsmooth⟩ := h
-  let _ : IsAffine ((BigFppfOver.toScheme B S hS).obj U) := hU
+  let _ : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj U) := hU
   exact isQuasiCompactStack_of_hasQuasiCompactSpaceSmoothPresentation B S hS 𝒳
     (hasQuasiCompactSpaceSmoothPresentation_of_scheme B S hS 𝒳 U inferInstance f.hom hsurj hsmooth)
 
@@ -441,7 +443,7 @@ private theorem hasQuasiCompactSchemeSmoothPresentation_of_hasAffineSmoothPresen
     (h : HasAffineSmoothPresentation.{u, w} B S hS 𝒳) :
     HasQuasiCompactSchemeSmoothPresentation.{u, w} B S hS 𝒳 := by
   obtain ⟨U, hU, f, hsurj, hsmooth⟩ := h
-  let _ : IsAffine ((BigFppfOver.toScheme B S hS).obj U) := hU
+  let _ : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj U) := hU
   exact ⟨U, inferInstance, f, hsurj, hsmooth⟩
 
 /-- An algebraic stack has a surjective smooth presentation by an affine scheme if and only if it
@@ -488,3 +490,4 @@ theorem hasQuasiCompactSpaceSmoothPresentation_iff_hasQuasiCompactStackSurjectio
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

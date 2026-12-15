@@ -17,6 +17,7 @@ public import StacksFrontier.Homology.KFlat.Resolution
 public import StacksFrontier.Homology.TensorComplex.Monoidal
 public import StacksCore.Tactic.StacksAttribute
 
+namespace Stacks
 @[expose] public noncomputable section
 
 /-!
@@ -67,11 +68,12 @@ expensive without changing what they say.
 * [The Stacks Project, Tag 064M](https://stacks.math.columbia.edu/tag/064M)
 -/
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u v w
 
 namespace CochainComplex.DerivedTensor
+open scoped _root_.CochainComplex
 
 -- Mathlib's monoidal structure on `ModuleCat` requires the module universe to equal the ring's.
 -- Instance search reaches it first and then fails trying to unify `max u v =?= u`, which Lean does
@@ -86,7 +88,7 @@ attribute [local instance] ModuleCat.liftedModuleMonoidalStruct
 
 section TensorQuasiIso
 
-open MonoidalCategory HomologicalComplex
+open MonoidalCategory _root_.HomologicalComplex
 
 /-- Flipping the two factors of the tensor-product double complex, degreewise by the symmetry of
 the tensor product of modules. This is the bicomplex-level ingredient of `tensorFlipIso`; it is
@@ -159,7 +161,7 @@ public lemma tensorFlipIso_naturality {R : Type u} [CommRing R]
 cochain-level form of `CochainComplex.KFlat.kFlat_tright_preserves_quasiIso`, obtained by
 transporting that statement across the quotient to the homotopy category. -/
 public theorem quasiIso_tright_map {R : Type u} [CommRing R]
-    (K : CochainComplex (ModuleCat.{max u v} R) ℤ) (hK : K.KFlat)
+    (K : CochainComplex (ModuleCat.{max u v} R) ℤ) (hK : (KFlat K))
     {A B : CochainComplex (ModuleCat.{max u v} R) ℤ} (f : A ⟶ B) [QuasiIso f] :
     QuasiIso ((TrightCochain K).map f) := by
   have hf : HomotopyCategory.quasiIso (ModuleCat.{max u v} R) (ComplexShape.up ℤ)
@@ -178,7 +180,7 @@ public theorem quasiIso_tright_map {R : Type u} [CommRing R]
 chapter need; it differs from `quasiIso_tleftCochain_map` below in requiring the fixed factor to be
 K-flat rather than the two varying ones. -/
 public theorem quasiIso_tleft_map_of_kFlat {R : Type u} [CommRing R]
-    (K : CochainComplex (ModuleCat.{max u v} R) ℤ) (hK : K.KFlat)
+    (K : CochainComplex (ModuleCat.{max u v} R) ℤ) (hK : (KFlat K))
     {A B : CochainComplex (ModuleCat.{max u v} R) ℤ} (f : A ⟶ B) [QuasiIso f] :
     QuasiIso ((TleftCochain K).map f) := by
   have hr : QuasiIso ((TrightCochain K).map f) := quasiIso_tright_map K hK f
@@ -197,7 +199,7 @@ the left with any complex and taking the total complex. -/
 @[stacks 064L]
 public theorem quasiIso_tleftCochain_map {R : Type u} [CommRing R]
     {P Q : CochainComplex (ModuleCat.{max u v} R) ℤ} (α : P ⟶ Q) [QuasiIso α]
-    (hP : P.KFlat) (hQ : Q.KFlat) (L : CochainComplex (ModuleCat.{max u v} R) ℤ) :
+    (hP : (KFlat P)) (hQ : (KFlat Q)) (L : CochainComplex (ModuleCat.{max u v} R) ℤ) :
     QuasiIso ((TleftCochain L).map α) := by
   obtain ⟨K, r, hK, _, hr, _⟩ := CochainComplex.KFlat.exists_kFlat_resolution L
   have : QuasiIso r := hr
@@ -215,3 +217,4 @@ end TensorQuasiIso
 end CochainComplex.DerivedTensor
 
 end
+end Stacks

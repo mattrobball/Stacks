@@ -32,9 +32,10 @@ cohomology sheaves is zero. Then for every perfect object `E` of `D(𝒪_X)`
 * [Stacks Project, Tag 08E5](https://stacks.math.columbia.edu/tag/08E5)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 open Stacks.SheafOfModules Stacks.Cohomology.ModuleSections
 
 universe u
@@ -43,8 +44,9 @@ attribute [local instance] HasDerivedCategory.standard
 
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
-variable {A : Type u} [CommRing A] {X : Scheme.{u}}
+variable {A : Type u} [CommRing A] {X : AlgebraicGeometry.Scheme.{u}}
 
 /-- **Perfect twists of an object right orthogonal to `D_QCoh(𝒪_X)` have no cohomology**, on the
 ringed site of opens. Let `E` be a perfect object of `D(𝒪_X)` and let `C` be an object of `D(𝒪_X)`
@@ -76,7 +78,7 @@ theorem isZero_derivedModuleGlobalSections_derivedTensor_of_forall_hom_eq_zero
 `isZero_derivedModuleGlobalSections_derivedTensor_of_forall_hom_eq_zero`, for `f : X ⟶ Spec A`
 the `A`-linear `RΓ(X, C ⊗^𝐋 E)` vanishes. -/
 theorem isZero_derivedGlobalSectionsOver_sheafDerivedTensor_of_forall_hom_eq_zero
-    (f : X ⟶ Spec (CommRingCat.of A)) (C E : DerivedCategory (StructureSheafModules X.sheaf))
+    (f : X ⟶ AlgebraicGeometry.Spec (CommRingCat.of A)) (C E : DerivedCategory (StructureSheafModules X.sheaf))
     (hE : (ringedSite X.sheaf).IsPerfect E)
     (hC : ∀ Q : DerivedCategory (StructureSheafModules X.sheaf),
       (∀ i : ℤ, ((DerivedCategory.homologyFunctor
@@ -95,7 +97,7 @@ object of `D(𝒪_X)` such that every morphism `Q ⟶ C` from an object `Q` with
 cohomology sheaves is zero. Then `RΓ(X, C ⊗^𝐋 E) = 0` in `D(A)`, the derived tensor product being
 the one of the projection formula. -/
 theorem isZero_derivedGlobalSectionsOver_derivedTensor_of_forall_hom_eq_zero
-    (f : X ⟶ Spec (CommRingCat.of A))
+    (f : X ⟶ AlgebraicGeometry.Spec (CommRingCat.of A))
     (E C : DerivedCategory (SheafOfModules.{u} (structureSheafRing X.toRingedSpace)))
     (hE : RingedSpace.IsPerfect (X := X.toRingedSpace) E)
     (hC : ∀ Q : DerivedCategory (SheafOfModules.{u} (structureSheafRing X.toRingedSpace)),
@@ -113,3 +115,4 @@ theorem isZero_derivedGlobalSectionsOver_derivedTensor_of_forall_hom_eq_zero
 end AlgebraicGeometry
 
 end
+end Stacks

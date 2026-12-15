@@ -65,13 +65,15 @@ shows in passing that the value at every point is finite.
 * [Stacks Project, Tag 042S](https://stacks.math.columbia.edu/tag/042S)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.Opposite
 
 universe u v
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 /-! ### Counting connected components through clopen partitions -/
 
@@ -79,10 +81,10 @@ namespace AlgebraicGeometry.Space
 connected components. -/
 theorem natCast_le_toENat_cardinalMk_connectedComponents {X : Type v} [TopologicalSpace X] {m : ℕ}
     (Q : Fin m → Set X) (hQ : ∀ i, IsClopen (Q i))
-    (hdisj : Pairwise fun i j => Disjoint (Q i) (Q j)) (hne : ∀ i, (Q i).Nonempty) :
-    (m : ℕ∞) ≤ Cardinal.toENat (Cardinal.mk (ConnectedComponents X)) := by
+    (hdisj : _root_.Pairwise fun i j => Disjoint (Q i) (Q j)) (hne : ∀ i, (Q i).Nonempty) :
+    (m : ℕ∞) ≤ Cardinal.toENat (Cardinal.mk (_root_.ConnectedComponents X)) := by
   choose x hx using hne
-  have hinj : Function.Injective fun i => (x i : ConnectedComponents X) := by
+  have hinj : Function.Injective fun i => (x i : _root_.ConnectedComponents X) := by
     intro i j hij
     by_contra hne
     have hxj : x j ∈ connectedComponent (x i) :=
@@ -95,11 +97,11 @@ theorem natCast_le_toENat_cardinalMk_connectedComponents {X : Type v} [Topologic
 components. -/
 theorem toENat_cardinalMk_connectedComponents_le_natCast {X : Type v} [TopologicalSpace X] {m : ℕ}
     (Q : Fin m → Set X) (hcov : ∀ x, ∃ i, x ∈ Q i)
-    (hconn : ∀ i, IsPreconnected (Q i)) :
-    Cardinal.toENat (Cardinal.mk (ConnectedComponents X)) ≤ m := by
+    (hconn : ∀ i, _root_.IsPreconnected (Q i)) :
+    Cardinal.toENat (Cardinal.mk (_root_.ConnectedComponents X)) ≤ m := by
   classical
   choose ι hι using hcov
-  let φ : ConnectedComponents X → Fin m := fun c => ι c.out
+  let φ : _root_.ConnectedComponents X → Fin m := fun c => ι c.out
   have hinj : Function.Injective φ := by
     intro c c' hcc'
     have h1 : c'.out ∈ Q (ι c.out) := by
@@ -114,7 +116,7 @@ theorem toENat_cardinalMk_connectedComponents_le_natCast {X : Type v} [Topologic
 
 attribute [local instance] pointTopology
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-! ### Fibres of a base change of a morphism with connected geometric fibres -/
 
@@ -144,7 +146,7 @@ private theorem pointsMap_eq_image_iff_mem_range_pullback_fst
 private theorem exists_isPullback_factorization
     {X Y Y' G T : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} {f : X ⟶ Y} {f' : X ⟶ Y'} {π : Y' ⟶ Y}
     (hfac : f' ≫ π = f) {t : G ⟶ Y} {q : T ⟶ Y'} {p : T ⟶ G} (hpb : IsPullback q p π t) :
-    ∃ φ : pullback f t ⟶ T, IsPullback (pullback.fst f t) φ f' q ∧ φ ≫ p = pullback.snd f t := by
+    ∃ φ : Limits.pullback f t ⟶ T, IsPullback (pullback.fst f t) φ f' q ∧ φ ≫ p = pullback.snd f t := by
   have hfac' : (pullback.fst f t ≫ f') ≫ π = pullback.snd f t ≫ t := by
     rw [Category.assoc, hfac]; exact pullback.condition
   have hsnd : hpb.lift _ _ hfac' ≫ p = pullback.snd f t := hpb.lift_snd _ _ _
@@ -163,7 +165,7 @@ theorem isPreconnected_setOf_pointsMap_eq_of_isPullback
     (hconn : ∀ y : GeometricPoint B S hS Y',
       ConnectedPullback B S hS f' (yonedaEquiv.symm y.val.value))
     (z : points B S hS G) :
-    IsPreconnected {x : points B S hS P | pointsMap B S hS P b x = z} := by
+    _root_.IsPreconnected {x : points B S hS P | pointsMap B S hS P b x = z} := by
   obtain ⟨ζ, rfl⟩ := exists_geometricRepresentative B S hS G z
   let ζ' : GeometricPoint B S hS Y' := ⟨FieldValuedPoint.map B S hS G c ζ.val, ζ.property⟩
   let k : yoneda.obj ζ.val.siteObject ⟶ G := yonedaEquiv.symm ζ.val.value
@@ -171,7 +173,7 @@ theorem isPreconnected_setOf_pointsMap_eq_of_isPullback
     (yonedaEquiv_symm_naturality_right _ c ζ.val.value).symm
   have hsq : IsPullback (pullback.fst b k ≫ a) (pullback.snd b k) f' (k ≫ c) :=
     (IsPullback.of_hasPullback b k).paste_horiz sq
-  have h1 : ConnectedPoints B S hS (pullback b k) := by
+  have h1 : ConnectedPoints B S hS (Limits.pullback b k) := by
     have h := hconn ζ'
     rw [ConnectedPullback, hk] at h
     exact connectedSpace_of_presheafIso B S hS hsq.isoPullback.symm h
@@ -189,7 +191,7 @@ components. -/
 theorem natCast_le_numberGeometricConnectedComponents
     {X G : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (hX : IsAlgebraicSpace B S hS X)
     (hG : IsAlgebraicSpace B S hS G) (g : X ⟶ G) {m : ℕ} (Pc : Fin m → Set (points B S hS X))
-    (hclopen : ∀ i, IsClopen (Pc i)) (hdisj : Pairwise fun i j => Disjoint (Pc i) (Pc j))
+    (hclopen : ∀ i, IsClopen (Pc i)) (hdisj : _root_.Pairwise fun i j => Disjoint (Pc i) (Pc j))
     (z : points B S hS G) (hz : ∀ i, z ∈ pointsMap B S hS X g '' Pc i) :
     (m : ℕ∞) ≤ numberGeometricConnectedComponents B S hS g z := by
   obtain ⟨ζ, rfl⟩ := exists_geometricRepresentative B S hS G z
@@ -210,7 +212,7 @@ theorem numberGeometricConnectedComponents_le_natCast
     (hG : IsAlgebraicSpace B S hS G) (g : X ⟶ G) {m : ℕ} (Pc : Fin m → Set (points B S hS X))
     (hcov : ∀ x, ∃ i, x ∈ Pc i)
     (ζ : GeometricPoint B S hS G)
-    (hpre : ∀ i, IsPreconnected (pointsMap B S hS _
+    (hpre : ∀ i, _root_.IsPreconnected (pointsMap B S hS _
       (pullback.fst g (yonedaEquiv.symm ζ.val.value)) ⁻¹' Pc i)) :
     numberGeometricConnectedComponents B S hS g ζ.image ≤ m := by
   rw [numberGeometricConnectedComponents_eq B S hS hX hG g ζ]
@@ -233,11 +235,11 @@ theorem isPreconnected_preimage_of_subsingleton_pullback
     (snd₂ : T₂ ⟶ W₂) (E : Set ((BigFppfOver.toScheme B S hS).obj T₂))
     (ζ : GeometricPoint B S hS (yoneda.obj W₂))
     (huniq : ∀ v v' : (BigFppfOver.toScheme B S hS).obj
-        (pullback snd₂ (ζ.val.value : ζ.val.siteObject ⟶ W₂)),
+        (Limits.pullback snd₂ (ζ.val.value : ζ.val.siteObject ⟶ W₂)),
       (BigFppfOver.toScheme B S hS).map (pullback.fst snd₂ (ζ.val.value : _ ⟶ W₂)) v ∈ E →
       (BigFppfOver.toScheme B S hS).map (pullback.fst snd₂ (ζ.val.value : _ ⟶ W₂)) v' ∈ E →
         v = v') :
-    IsPreconnected (pointsMap B S hS _
+    _root_.IsPreconnected (pointsMap B S hS _
       (pullback.fst (φ ≫ yoneda.map snd₂) (yonedaEquiv.symm ζ.val.value)) ⁻¹'
         {x | pointsToScheme B S hS T₂ (pointsMap B S hS X₂ φ x) ∈ E}) := by
   set ωs : ζ.val.siteObject ⟶ W₂ := ζ.val.value
@@ -245,7 +247,7 @@ theorem isPreconnected_preimage_of_subsingleton_pullback
   have hk : k = yoneda.map ωs :=
     yonedaEquiv.symm_apply_eq.mpr (yonedaEquiv_yoneda_map ωs).symm
   set g₂ := φ ≫ yoneda.map snd₂
-  set V := pullback snd₂ ωs
+  set V := Limits.pullback snd₂ ωs
   have hVy : IsPullback (yoneda.map (pullback.fst snd₂ ωs)) (yoneda.map (pullback.snd snd₂ ωs))
       (yoneda.map snd₂) k := by
     rw [hk]
@@ -292,7 +294,7 @@ theorem exists_compact_surjective_chart {Z : (BigFppfOver B S hS)ᵒᵖ ⥤ Type
     ∃ (U : BigFppfOver B S hS) (g : U ⟶ T),
       CompactSpace ((BigFppfOver.toScheme B S hS).obj U) ∧
       Function.Surjective ((BigFppfOver.toScheme B S hS).map g) ∧
-      LocallyOfFiniteType ((BigFppfOver.toScheme B S hS).map g ≫
+      AlgebraicGeometry.LocallyOfFiniteType ((BigFppfOver.toScheme B S hS).map g ≫
         (BigFppfOver.toScheme B S hS).map p) := by
   obtain ⟨U, a, hUcpt, hasurj, haetale⟩ := hqc
   have hgmap : yoneda.map (Yoneda.fullyFaithful.preimage (a ≫ φ)) = a ≫ φ :=
@@ -347,9 +349,9 @@ theorem exists_etale_isOpen_le_numberGeometricConnectedComponents
       ConnectedPullback B S hS f' (yonedaEquiv.symm y.val.value))
     (hπ : IsIntegralHom B S hS π) (hflat : IsFlat B S hS f)
     (hfp : IsFinitePresentation B S hS f)
-    (W : BigFppfOver B S hS) (hWaff : IsAffine ((BigFppfOver.toScheme B S hS).obj W))
+    (W : BigFppfOver B S hS) (hWaff : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj W))
     (t : yoneda.obj W ⟶ Y) (w : points B S hS (yoneda.obj W)) :
-    ∃ (W₂ : BigFppfOver B S hS) (τ : W₂ ⟶ W), Etale ((BigFppfOver.toScheme B S hS).map τ) ∧
+    ∃ (W₂ : BigFppfOver B S hS) (τ : W₂ ⟶ W), AlgebraicGeometry.Etale ((BigFppfOver.toScheme B S hS).map τ) ∧
       ∃ w₂ : points B S hS (yoneda.obj W₂), pointsMap B S hS _ (yoneda.map τ) w₂ = w ∧
         ∃ O : Set (points B S hS (yoneda.obj W₂)), IsOpen O ∧ w₂ ∈ O ∧ ∀ z ∈ O,
           numberGeometricConnectedComponents B S hS (pullback.snd f (yoneda.map τ ≫ t)) w₂ ≤
@@ -363,14 +365,14 @@ theorem exists_etale_isOpen_le_numberGeometricConnectedComponents
   have hφWsurj : Function.Surjective (pointsMap B S hS _ φW) :=
     surjective_pointsMap_of_isPullback B S hS sqW hsurj
   obtain ⟨hflatW, hfpW⟩ := isFlat_and_isFinitePresentation_pullback_snd hX hY f hflat hfp t
-  have hqcW : IsQuasiCompactSpace B S hS (pullback f t) :=
+  have hqcW : IsQuasiCompactSpace B S hS (Limits.pullback f t) :=
     isQuasiCompactSpace_of_iso B S hS (pullbackSymmetry t f)
       (hfp.2.1 (yoneda.obj W) hWalg (isQuasiCompactSpace_yoneda_obj B S hS inferInstance) t)
   obtain ⟨U, gU, hUcpt, hgUsurj, hgUlft⟩ := exists_compact_surjective_chart φW p hφWsurj hqcW
     (by rw [hφWsnd]; exact isLocallyOfFiniteType_of_isLocallyOfFinitePresentation B S hS hfpW.1)
   -- the étale-local splitting of `T ⟶ W`
-  have : IsAffine ((BigFppfOver.toScheme B S hS).obj T) := hTaff
-  have : IsAffine ((BigFppfOver.toScheme B S hS).obj W) := hWaff
+  have : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj T) := hTaff
+  have : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj W) := hWaff
   have : _root_.AlgebraicGeometry.IsIntegralHom ((BigFppfOver.toScheme B S hS).map p) := hpint
   have := hUcpt
   have := hgUlft
@@ -378,14 +380,14 @@ theorem exists_etale_isOpen_le_numberGeometricConnectedComponents
     ((BigFppfOver.toScheme B S hS).map gU) ((BigFppfOver.toScheme B S hS).map p) hgUsurj
     (pointsToScheme B S hS W w)
   -- the étale neighbourhood as an object of the site
-  have hW₂ : B.Contains (Spec R') :=
+  have hW₂ : B.Contains (AlgebraicGeometry.Spec R') :=
     (Scheme.size_le_of_locallyOfFiniteType τ).trans_lt W.left.property
   let W₂ : BigFppfOver B S hS := BigFppfOver.mk B S hS hW₂ (τ ≫ B.inclusion.map W.hom)
   let τ' : W₂ ⟶ W := Over.homMk (ObjectProperty.homMk τ) rfl
   have hτ' : (BigFppfOver.toScheme B S hS).map τ' = τ := rfl
   have hW₂alg := isAlgebraicSpace_yoneda B S hS W₂
   -- the fibre product `T₂ = T ×_W W₂` and its pieces
-  let T₂ := pullback p τ'
+  let T₂ := Limits.pullback p τ'
   let fst₂ : T₂ ⟶ T := pullback.fst p τ'
   let snd₂ : T₂ ⟶ W₂ := pullback.snd p τ'
   have hPs : IsPullback ((BigFppfOver.toScheme B S hS).map fst₂)
@@ -400,19 +402,19 @@ theorem exists_etale_isOpen_le_numberGeometricConnectedComponents
   obtain ⟨φ, sq₂, hφsnd⟩ := exists_isPullback_factorization hfac hpb₂
   have hφsurj : Function.Surjective (pointsMap B S hS _ φ) :=
     surjective_pointsMap_of_isPullback B S hS sq₂ hsurj
-  have hX₂ : IsAlgebraicSpace B S hS (pullback f t₂) :=
+  have hX₂ : IsAlgebraicSpace B S hS (Limits.pullback f t₂) :=
     isAlgebraicSpace_pullback B S hS f t₂ hX hW₂alg hY
   obtain ⟨hflat₂, hfp₂⟩ := isFlat_and_isFinitePresentation_pullback_snd hX hY f hflat hfp t₂
   have hopen : IsOpenMap (pointsMap B S hS _ (pullback.snd f t₂)) :=
     isOpen_of_universallyOpen B S hS hW₂alg _
       (universallyOpen_of_isFlat_of_isLocallyOfFinitePresentation B S hS hX₂ hW₂alg _
         hflat₂ hfp₂.1)
-  let Pc : Fin m → Set (points B S hS (pullback f t₂)) := fun i =>
+  let Pc : Fin m → Set (points B S hS (Limits.pullback f t₂)) := fun i =>
     {x | pointsToScheme B S hS T₂ (pointsMap B S hS _ φ x) ∈ E i}
   have hPccl : ∀ i, IsClopen (Pc i) := fun i =>
     (hEcl i).preimage ((schemePointsHomeomorph B S hS T₂).continuous.comp
       (continuous_pointsMap B S hS φ))
-  have hPcdisj : Pairwise fun i j => Disjoint (Pc i) (Pc j) := fun i j hij =>
+  have hPcdisj : _root_.Pairwise fun i j => Disjoint (Pc i) (Pc j) := fun i j hij =>
     (hEdisj hij).preimage _
   have hPccov : ∀ x, ∃ i, x ∈ Pc i := fun x => hEcov _
   -- the open neighbourhood
@@ -452,7 +454,7 @@ theorem exists_etale_isOpen_le_numberGeometricConnectedComponents
         (ζ.val.value : ζ.val.siteObject ⟶ W₂) x = w₂ := by
       intro x
       have hx : x = IsLocalRing.closedPoint ζ.val.carrier :=
-        @Subsingleton.elim _ (inferInstanceAs (Subsingleton (Spec (CommRingCat.of ζ.val.carrier))))
+        @Subsingleton.elim _ (inferInstanceAs (Subsingleton (AlgebraicGeometry.Spec (CommRingCat.of ζ.val.carrier))))
           x _
       rw [hx, ← hw₂', ← hζ]
       rfl
@@ -503,7 +505,7 @@ theorem lowerSemicontinuous_numberGeometricConnectedComponents
     exists_etale_isOpen_le_numberGeometricConnectedComponents hX hY f _ _ hfac hsurj hconn hint
       hflat hfp W hWaff t w
   -- transport along the étale morphism `h_{W₂} ⟶ Y`
-  have ht₂ : (MorphismProperty.inverseImage (@Etale.{u} : MorphismProperty Scheme.{u})
+  have ht₂ : (MorphismProperty.inverseImage (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf (yoneda.map τ ≫ t) :=
     presheaf_etale_of_isEtale B S hS
       (isEtale_comp B S hS (etale_yoneda B S hS τ hτ) (isEtale_of_presheaf_etale B S hS ht))
@@ -521,3 +523,4 @@ theorem lowerSemicontinuous_numberGeometricConnectedComponents
 end AlgebraicGeometry.Space
 
 end
+end Stacks

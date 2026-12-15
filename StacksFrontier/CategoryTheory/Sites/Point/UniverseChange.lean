@@ -72,80 +72,83 @@ it.
 
 @[expose] public section
 
+namespace Stacks
 universe w' w v u t
 
 namespace CategoryTheory
+open scoped _root_.CategoryTheory
 
-open Limits
+open _root_.CategoryTheory.Limits
 
-variable {C : Type u} [Category.{v} C]
+variable {C : Type u} [CategoryTheory.Category.{v} C]
 
 namespace Functor.Elements
+open scoped _root_.CategoryTheory.Functor _root_.CategoryTheory.Functor.Elements
 
 variable (F : C ⥤ Type w)
 
 /-- The comparison functor of `CategoryTheory.Functor.Elements.uliftEquiv`: an element of `F` is an
 element of the universe-lifted functor `F ⋙ uliftFunctor`. -/
-def ulift : F.Elements ⥤ (F ⋙ uliftFunctor.{w'}).Elements where
-  obj x := .mk (F := F ⋙ uliftFunctor.{w'}) (obj := x.obj) (ULift.up x.val)
-  map f := Functor.Elements.homMk f.hom (congrArg ULift.up f.map_val)
+def ulift : F.Elements ⥤ (F ⋙ CategoryTheory.uliftFunctor.{w'}).Elements where
+  obj x := .mk (F := F ⋙ CategoryTheory.uliftFunctor.{w'}) (obj := x.obj) (ULift.up x.val)
+  map f := CategoryTheory.Functor.Elements.homMk f.hom (congrArg ULift.up f.map_val)
 
 /-- The inverse comparison functor of `CategoryTheory.Functor.Elements.uliftEquiv`. -/
-def uliftInv : (F ⋙ uliftFunctor.{w'}).Elements ⥤ F.Elements where
+def uliftInv : (F ⋙ CategoryTheory.uliftFunctor.{w'}).Elements ⥤ F.Elements where
   obj x := .mk (F := F) (obj := x.obj) x.val.down
-  map f := Functor.Elements.homMk f.hom (congrArg ULift.down f.map_val)
+  map f := CategoryTheory.Functor.Elements.homMk f.hom (congrArg ULift.down f.map_val)
 
 /-- Raising the universe of a functor to types does not change its category of elements: an element
 of `(F ⋙ uliftFunctor).obj X` is a `ULift` of an element of `F.obj X`, and a morphism of elements
 is its underlying morphism of `C` either way, so the two categories are isomorphic, both round
 trips being the identity functor on the nose. -/
-def uliftEquiv : F.Elements ≌ (F ⋙ uliftFunctor.{w'}).Elements :=
-  CategoryTheory.Equivalence.mk (ulift.{w'} F) (uliftInv.{w'} F) (eqToIso rfl) (eqToIso rfl)
+def uliftEquiv : F.Elements ≌ (F ⋙ CategoryTheory.uliftFunctor.{w'}).Elements :=
+  CategoryTheory.Equivalence.mk (ulift.{w'} F) (uliftInv.{w'} F) (CategoryTheory.eqToIso rfl) (CategoryTheory.eqToIso rfl)
 
 /-- The category of elements of `F ⋙ uliftFunctor` is cofiltered when that of `F` is. -/
-instance [IsCofiltered F.Elements] : IsCofiltered (F ⋙ uliftFunctor.{w'}).Elements :=
-  IsCofiltered.of_equivalence (uliftEquiv.{w'} F)
+instance [CategoryTheory.IsCofiltered F.Elements] : CategoryTheory.IsCofiltered (F ⋙ CategoryTheory.uliftFunctor.{w'}).Elements :=
+  CategoryTheory.IsCofiltered.of_equivalence (uliftEquiv.{w'} F)
 
 /-- The category of elements of `F ⋙ uliftFunctor.{w'}` is `max w w'`-initially small when that
 of `F` is `w`-initially small. -/
-instance [InitiallySmall.{w} F.Elements] :
-    InitiallySmall.{max w w'} (F ⋙ uliftFunctor.{w'}).Elements :=
-  have : InitiallySmall.{max w w'} F.Elements :=
-    initiallySmall_of_initial_of_essentiallySmall (fromInitialModel.{w} F.Elements)
-  initiallySmall_of_initial_of_initiallySmall (uliftEquiv.{w'} F).functor
+instance [CategoryTheory.InitiallySmall.{w} F.Elements] :
+    CategoryTheory.InitiallySmall.{max w w'} (F ⋙ CategoryTheory.uliftFunctor.{w'}).Elements :=
+  have : CategoryTheory.InitiallySmall.{max w w'} F.Elements :=
+    CategoryTheory.initiallySmall_of_initial_of_essentiallySmall (CategoryTheory.fromInitialModel.{w} F.Elements)
+  CategoryTheory.initiallySmall_of_initial_of_initiallySmall (uliftEquiv.{w'} F).functor
 
 end Functor.Elements
 
-variable {J : GrothendieckTopology C}
+variable {J : CategoryTheory.GrothendieckTopology C}
 
 /-- A point of a site relative to a universe `w`, read as a point relative to the larger universe
 `max w w'`: the fibre functor is composed with `uliftFunctor`, so the fibre of the new point over
 `X : C` is `ULift (Φ.fiber.obj X)`. -/
 @[simps fiber]
-def GrothendieckTopology.Point.ulift (Φ : GrothendieckTopology.Point.{w} J) :
-    GrothendieckTopology.Point.{max w w'} J where
-  fiber := Φ.fiber ⋙ uliftFunctor.{w'}
+def GrothendieckTopology.Point.ulift (Φ : CategoryTheory.GrothendieckTopology.Point.{w} J) :
+    CategoryTheory.GrothendieckTopology.Point.{max w w'} J where
+  fiber := Φ.fiber ⋙ CategoryTheory.uliftFunctor.{w'}
   jointly_surjective R hR x := by
     obtain ⟨Y, f, hf, y, hy⟩ := Φ.jointly_surjective R hR x.down
     exact ⟨Y, f, hf, ULift.up y, congrArg ULift.up hy⟩
 
-open GrothendieckTopology in
+open _root_.CategoryTheory.GrothendieckTopology in
 /-- Conservativity of a family of points survives raising the universe: if `P` is a `w`-small
 conservative family of points relative to `w`, then any family `Q` of points relative to
 `max w w'` which contains the universe lift of every point of `P` is conservative. -/
 theorem ObjectProperty.IsConservativeFamilyOfPoints.ulift
-    {P : ObjectProperty (Point.{w} J)} [ObjectProperty.Small.{w} P]
-    [LocallySmall.{w} C] [HasSheafify J (Type w)] [J.WEqualsLocallyBijective (Type w)]
-    [LocallySmall.{max w w'} C] [HasSheafify J (Type (max w w'))]
+    {P : CategoryTheory.ObjectProperty (Point.{w} J)} [CategoryTheory.ObjectProperty.Small.{w} P]
+    [CategoryTheory.LocallySmall.{w} C] [CategoryTheory.HasSheafify J (Type w)] [J.WEqualsLocallyBijective (Type w)]
+    [CategoryTheory.LocallySmall.{max w w'} C] [CategoryTheory.HasSheafify J (Type (max w w'))]
     (hP : P.IsConservativeFamilyOfPoints)
-    {Q : ObjectProperty (Point.{max w w'} J)} (hQ : ∀ Φ : Subtype P, Q (Φ.val.ulift.{w'})) :
+    {Q : CategoryTheory.ObjectProperty (Point.{max w w'} J)} (hQ : ∀ Φ : Subtype P, Q ((GrothendieckTopology.Point.ulift.{w'} Φ.val))) :
     Q.IsConservativeFamilyOfPoints := by
-  apply ObjectProperty.IsConservativeFamilyOfPoints.mk'
+  apply CategoryTheory.ObjectProperty.IsConservativeFamilyOfPoints.mk'
   intro X S hS
   refine J.superset_covering
-    (S := Sieve.ofArrows (fun j : Σ Z : C, { g : Z ⟶ X // S.arrows g } ↦ j.1)
+    (S := CategoryTheory.Sieve.ofArrows (fun j : Σ Z : C, { g : Z ⟶ X // S.arrows g } ↦ j.1)
       (fun j ↦ j.2.val)) ?_ ?_
-  · rw [Sieve.generate_le_iff, Presieve.ofArrows_le_iff]
+  · rw [CategoryTheory.Sieve.generate_le_iff, CategoryTheory.Presieve.ofArrows_le_iff]
     exact fun j ↦ j.2.property
   · rw [hP.jointly_reflect_ofArrows_mem_of_small]
     intro Φ x
@@ -153,32 +156,34 @@ theorem ObjectProperty.IsConservativeFamilyOfPoints.ulift
     exact ⟨⟨Z, g, hg⟩, y.down, congrArg ULift.down hy⟩
 
 namespace GrothendieckTopology
+open scoped _root_.CategoryTheory.GrothendieckTopology
 
 /-- The universe lift of a conservative family of points indexed by a `w`-small type is a
 conservative family of points relative to the larger universe. -/
-theorem _root_.CategoryTheory.ObjectProperty.IsConservativeFamilyOfPoints.ofObj_ulift
-    {ι : Type t} [Small.{w} ι] {p : ι → Point.{w} J}
-    [LocallySmall.{w} C] [HasSheafify J (Type w)] [J.WEqualsLocallyBijective (Type w)]
-    [LocallySmall.{max w w'} C] [HasSheafify J (Type (max w w'))]
-    (hp : (ObjectProperty.ofObj p).IsConservativeFamilyOfPoints) :
-    (ObjectProperty.ofObj (fun i ↦ (p i).ulift.{w'})).IsConservativeFamilyOfPoints := by
-  refine hp.ulift.{w'} (fun Φ ↦ ?_)
-  obtain ⟨i, hi⟩ := (ObjectProperty.ofObj_iff p _).1 Φ.property
+theorem _root_.Stacks.CategoryTheory.ObjectProperty.IsConservativeFamilyOfPoints.ofObj_ulift
+    {ι : Type t} [Small.{w} ι] {p : ι → CategoryTheory.GrothendieckTopology.Point.{w} J}
+    [CategoryTheory.LocallySmall.{w} C] [CategoryTheory.HasSheafify J (Type w)] [J.WEqualsLocallyBijective (Type w)]
+    [CategoryTheory.LocallySmall.{max w w'} C] [CategoryTheory.HasSheafify J (Type (max w w'))]
+    (hp : (CategoryTheory.ObjectProperty.ofObj p).IsConservativeFamilyOfPoints) :
+    (CategoryTheory.ObjectProperty.ofObj (fun i ↦ (GrothendieckTopology.Point.ulift.{w'} (p i)))).IsConservativeFamilyOfPoints := by
+  refine (CategoryTheory.ObjectProperty.IsConservativeFamilyOfPoints.ulift.{w'} hp (fun Φ ↦ ?_))
+  obtain ⟨i, hi⟩ := (CategoryTheory.ObjectProperty.ofObj_iff p _).1 Φ.property
   rw [← hi]
-  exact ObjectProperty.ofObj_apply _ i
+  exact CategoryTheory.ObjectProperty.ofObj_apply _ i
 
 /-- A site with enough points relative to a universe `w` has enough points relative to any larger
 universe `max w w'`, provided that sheaves of `Type (max w w')` can be sheafified. -/
-theorem hasEnoughPoints_ulift (J : GrothendieckTopology C) [HasEnoughPoints.{w} J]
-    [LocallySmall.{w} C] [HasSheafify J (Type w)] [J.WEqualsLocallyBijective (Type w)]
-    [LocallySmall.{max w w'} C] [HasSheafify J (Type (max w w'))] :
-    HasEnoughPoints.{max w w'} J where
+theorem hasEnoughPoints_ulift (J : CategoryTheory.GrothendieckTopology C) [CategoryTheory.GrothendieckTopology.HasEnoughPoints.{w} J]
+    [CategoryTheory.LocallySmall.{w} C] [CategoryTheory.HasSheafify J (Type w)] [J.WEqualsLocallyBijective (Type w)]
+    [CategoryTheory.LocallySmall.{max w w'} C] [CategoryTheory.HasSheafify J (Type (max w w'))] :
+    CategoryTheory.GrothendieckTopology.HasEnoughPoints.{max w w'} J where
   exists_objectProperty := by
-    obtain ⟨P, hP₁, hP₂⟩ := HasEnoughPoints.exists_objectProperty.{w} J
+    obtain ⟨P, hP₁, hP₂⟩ := CategoryTheory.GrothendieckTopology.HasEnoughPoints.exists_objectProperty.{w} J
     have : Small.{max w w'} (Subtype P) := Small.trans_univLE.{w, max w w'} _
-    exact ⟨ObjectProperty.ofObj (fun Φ : Subtype P ↦ Φ.val.ulift.{w'}), inferInstance,
-      hP₂.ulift.{w'} (fun Φ ↦ ObjectProperty.ofObj_apply _ Φ)⟩
+    exact ⟨CategoryTheory.ObjectProperty.ofObj (fun Φ : Subtype P ↦ (GrothendieckTopology.Point.ulift.{w'} Φ.val)), inferInstance,
+      (CategoryTheory.ObjectProperty.IsConservativeFamilyOfPoints.ulift.{w'} hP₂ (fun Φ ↦ CategoryTheory.ObjectProperty.ofObj_apply _ Φ))⟩
 
 end GrothendieckTopology
 
 end CategoryTheory
+end Stacks

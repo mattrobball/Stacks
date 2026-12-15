@@ -38,7 +38,7 @@ descends to a module over each finite quotient `G ⧸ U`. Then
 
 open CategoryTheory CategoryTheory.Limits Stacks.GroupCohomology
 
-open scoped CharacterModule.MulOppositeAction
+open scoped _root_.Stacks.CharacterModule.MulOppositeAction
 
 universe w
 

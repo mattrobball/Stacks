@@ -153,7 +153,7 @@ def gysinComponentCycleAt (x : X) :
 /-- At the generic point of an integral closed subscheme of delta-dimension `k + 1`, the
 point-indexed Gysin component cycle is the Gysin component cycle of that subscheme. -/
 theorem gysinComponentCycleAt_genericPointOf (W : X.IdealSheafData)
-    (hW : IsIntegral W.subscheme)
+    (hW : AlgebraicGeometry.IsIntegral W.subscheme)
     (hDim : schemeDeltaDimension C (W.subschemeι ≫ p) = ((k + 1 : ℤ) : EInt)) :
     gysinComponentCycleAt C p k L s chern (genericPointOf W hW) =
       gysinComponentCycle C p k L s chern W hW hDim :=
@@ -207,7 +207,7 @@ omit [IsProper f] in
 subschemes of `X'` instead of on points: the two are the same datum, by
 `Stacks.Chow.integralComponentAt_genericPointOf`. -/
 theorem gysinCompatibleWithPushforward_of_components
-    (h : ∀ (W : X'.IdealSheafData) (hW : IsIntegral W.subscheme)
+    (h : ∀ (W : X'.IdealSheafData) (hW : AlgebraicGeometry.IsIntegral W.subscheme)
       (hDim : schemeDeltaDimension C (W.subschemeι ≫ p') = ((k + 1 : ℤ) : EInt))
       (y : (Stacks.Divisors.zeroScheme X L s).subscheme),
       (properPushforward C ((pullbackZeroScheme f L s).subschemeι ≫ p')
@@ -218,7 +218,7 @@ theorem gysinCompatibleWithPushforward_of_components
           (gysinComponentCycleAt C p k L s chern (f.base (genericPointOf W hW))).val y) :
     GysinCompatibleWithPushforward C p k L s chern p' f chern' g hg := by
   intro x' hdim y
-  have hW : IsIntegral (integralComponentAt x').subscheme := isIntegral_integralComponentAt x'
+  have hW : AlgebraicGeometry.IsIntegral (integralComponentAt x').subscheme := isIntegral_integralComponentAt x'
   have hDim : schemeDeltaDimension C ((integralComponentAt x').subschemeι ≫ p') =
       ((k + 1 : ℤ) : EInt) := by
     rw [schemeDeltaDimension_integralComponentAt C p' x', hdim]

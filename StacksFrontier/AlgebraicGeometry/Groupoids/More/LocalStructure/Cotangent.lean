@@ -251,102 +251,102 @@ variable (x : G.objects.left)
 /-- The map on local rings induced by the source, at an identity. -/
 noncomputable def stalkSource :
     G.objects.left.presheaf.stalk x →+* G.arrows.left.presheaf.stalk (G.identity.left x) :=
-  G.source.left.stalkMapAt (G.identity.left x) x (G.source_apply_identity x)
+  (AlgebraicGeometry.Scheme.Hom.stalkMapAt G.source.left (G.identity.left x) x (G.source_apply_identity x))
 
 /-- The map on local rings induced by the target, at an identity. -/
 noncomputable def stalkTarget :
     G.objects.left.presheaf.stalk x →+* G.arrows.left.presheaf.stalk (G.identity.left x) :=
-  G.target.left.stalkMapAt (G.identity.left x) x (G.target_apply_identity x)
+  (AlgebraicGeometry.Scheme.Hom.stalkMapAt G.target.left (G.identity.left x) x (G.target_apply_identity x))
 
 /-- The map on local rings induced by the identity section, at an identity. -/
 noncomputable def stalkIdentity :
     G.arrows.left.presheaf.stalk (G.identity.left x) →+* G.objects.left.presheaf.stalk x :=
-  G.identity.left.stalkMapAt x (G.identity.left x) rfl
+  (AlgebraicGeometry.Scheme.Hom.stalkMapAt G.identity.left x (G.identity.left x) rfl)
 
 /-- The map on local rings induced by the first projection, at the pair of identities. -/
 noncomputable def stalkFirst :
     G.arrows.left.presheaf.stalk (G.identity.left x) →+*
       (pullback G.source G.target).left.presheaf.stalk (G.identityPair.left x) :=
-  (pullback.fst G.source G.target).left.stalkMapAt (G.identityPair.left x) (G.identity.left x)
-    (G.fst_apply_identityPair x)
+  (AlgebraicGeometry.Scheme.Hom.stalkMapAt (pullback.fst G.source G.target).left (G.identityPair.left x) (G.identity.left x)
+    (G.fst_apply_identityPair x))
 
 /-- The map on local rings induced by the second projection, at the pair of identities. -/
 noncomputable def stalkSecond :
     G.arrows.left.presheaf.stalk (G.identity.left x) →+*
       (pullback G.source G.target).left.presheaf.stalk (G.identityPair.left x) :=
-  (pullback.snd G.source G.target).left.stalkMapAt (G.identityPair.left x) (G.identity.left x)
-    (G.snd_apply_identityPair x)
+  (AlgebraicGeometry.Scheme.Hom.stalkMapAt (pullback.snd G.source G.target).left (G.identityPair.left x) (G.identity.left x)
+    (G.snd_apply_identityPair x))
 
 /-- The map on local rings induced by composition, at the pair of identities. -/
 noncomputable def stalkComposition :
     G.arrows.left.presheaf.stalk (G.identity.left x) →+*
       (pullback G.source G.target).left.presheaf.stalk (G.identityPair.left x) :=
-  G.comp.left.stalkMapAt (G.identityPair.left x) (G.identity.left x)
-    (G.comp_apply_identityPair x)
+  (AlgebraicGeometry.Scheme.Hom.stalkMapAt G.comp.left (G.identityPair.left x) (G.identity.left x)
+    (G.comp_apply_identityPair x))
 
 /-- The map on local rings induced by the right unit section, at an identity. -/
 noncomputable def stalkRightUnit :
     (pullback G.source G.target).left.presheaf.stalk (G.identityPair.left x) →+*
       G.arrows.left.presheaf.stalk (G.identity.left x) :=
-  G.rightUnitPair.left.stalkMapAt (G.identity.left x) (G.identityPair.left x)
-    (G.rightUnitPair_apply_identity x)
+  (AlgebraicGeometry.Scheme.Hom.stalkMapAt G.rightUnitPair.left (G.identity.left x) (G.identityPair.left x)
+    (G.rightUnitPair_apply_identity x))
 
 /-- The map on local rings induced by the left unit section, at an identity. -/
 noncomputable def stalkLeftUnit :
     (pullback G.source G.target).left.presheaf.stalk (G.identityPair.left x) →+*
       G.arrows.left.presheaf.stalk (G.identity.left x) :=
-  G.leftUnitPair.left.stalkMapAt (G.identity.left x) (G.identityPair.left x)
-    (G.leftUnitPair_apply_identity x)
+  (AlgebraicGeometry.Scheme.Hom.stalkMapAt G.leftUnitPair.left (G.identity.left x) (G.identityPair.left x)
+    (G.leftUnitPair_apply_identity x))
 
 /-- The map on local rings induced by the inverse-pair section, at an identity. -/
 noncomputable def stalkInversePair :
     (pullback G.source G.target).left.presheaf.stalk (G.identityPair.left x) →+*
       G.arrows.left.presheaf.stalk (G.identity.left x) :=
-  G.inversePair.left.stalkMapAt (G.identity.left x) (G.identityPair.left x)
-    (G.inversePair_apply_identity x)
+  (AlgebraicGeometry.Scheme.Hom.stalkMapAt G.inversePair.left (G.identity.left x) (G.identityPair.left x)
+    (G.inversePair_apply_identity x))
 
 /-- The map on local rings induced by inversion, at an identity. -/
 noncomputable def stalkInverse :
     G.arrows.left.presheaf.stalk (G.identity.left x) →+*
       G.arrows.left.presheaf.stalk (G.identity.left x) :=
-  G.inverse.left.stalkMapAt (G.identity.left x) (G.identity.left x)
-    (G.inverse_apply_identity x)
+  (AlgebraicGeometry.Scheme.Hom.stalkMapAt G.inverse.left (G.identity.left x) (G.identity.left x)
+    (G.inverse_apply_identity x))
 
 /-! ### The conormal modules and the maps between them -/
 
 /-- The ideal `I` of the identity: the kernel of the stalk map of the identity section at
 `x`. -/
 noncomputable abbrev identityIdeal : Ideal (G.arrows.left.presheaf.stalk (G.identity.left x)) :=
-  G.identity.left.conormalIdeal x
+  (AlgebraicGeometry.Scheme.Hom.conormalIdeal G.identity.left x)
 
 /-- The ideal `J` of the pair of identities: the kernel of the stalk map of the section
 `(e, e)` at `x`. -/
 noncomputable abbrev pairIdeal :
     Ideal ((pullback G.source G.target).left.presheaf.stalk (G.identityPair.left x)) :=
-  G.identityPair.left.conormalIdeal x
+  (AlgebraicGeometry.Scheme.Hom.conormalIdeal G.identityPair.left x)
 
 /-- The map `I/I² → J/J²` induced by composition. -/
 noncomputable def compositionCotangent :
     (G.identityIdeal x).Cotangent →ₗ[ℤ] (G.pairIdeal x).Cotangent :=
-  Scheme.Hom.conormalMap G.identity.left G.identityPair.left G.comp.left
+  AlgebraicGeometry.Scheme.Hom.conormalMap G.identity.left G.identityPair.left G.comp.left
     (congrArg Over.Hom.left G.identityPair_comp) x
 
 /-- The map `I/I² → J/J²` induced by the first projection. -/
 noncomputable def firstCotangent :
     (G.identityIdeal x).Cotangent →ₗ[ℤ] (G.pairIdeal x).Cotangent :=
-  Scheme.Hom.conormalMap G.identity.left G.identityPair.left
+  AlgebraicGeometry.Scheme.Hom.conormalMap G.identity.left G.identityPair.left
     (pullback.fst G.source G.target).left (congrArg Over.Hom.left G.identityPair_fst) x
 
 /-- The map `I/I² → J/J²` induced by the second projection. -/
 noncomputable def secondCotangent :
     (G.identityIdeal x).Cotangent →ₗ[ℤ] (G.pairIdeal x).Cotangent :=
-  Scheme.Hom.conormalMap G.identity.left G.identityPair.left
+  AlgebraicGeometry.Scheme.Hom.conormalMap G.identity.left G.identityPair.left
     (pullback.snd G.source G.target).left (congrArg Over.Hom.left G.identityPair_snd) x
 
 /-- The endomorphism of `I/I²` induced by inversion. -/
 noncomputable def inverseCotangent :
     (G.identityIdeal x).Cotangent →ₗ[ℤ] (G.identityIdeal x).Cotangent :=
-  Scheme.Hom.conormalMap G.identity.left G.identity.left G.inverse.left
+  AlgebraicGeometry.Scheme.Hom.conormalMap G.identity.left G.identity.left G.inverse.left
     (congrArg Over.Hom.left G.identity_comp_inverse) x
 
 /-! ### Comparison with the fibre product of the underlying schemes -/
@@ -355,21 +355,21 @@ noncomputable def inverseCotangent :
 product of the underlying schemes. -/
 noncomputable def pairSchemeIso :
     (pullback G.source G.target).left ≅ pullback G.source.left G.target.left :=
-  (overFibreProduct_isPullback G.source G.target).isoPullback
+  (AlgebraicGeometry.overFibreProduct_isPullback G.source G.target).isoPullback
 
 /-- The comparison isomorphism `pairSchemeIso` is compatible with the first projections. -/
 @[simp]
 theorem pairSchemeIso_hom_fst :
     G.pairSchemeIso.hom ≫ pullback.fst G.source.left G.target.left =
       (pullback.fst G.source G.target).left :=
-  (overFibreProduct_isPullback G.source G.target).isoPullback_hom_fst
+  (AlgebraicGeometry.overFibreProduct_isPullback G.source G.target).isoPullback_hom_fst
 
 /-- The comparison isomorphism `pairSchemeIso` is compatible with the second projections. -/
 @[simp]
 theorem pairSchemeIso_hom_snd :
     G.pairSchemeIso.hom ≫ pullback.snd G.source.left G.target.left =
       (pullback.snd G.source G.target).left :=
-  (overFibreProduct_isPullback G.source G.target).isoPullback_hom_snd
+  (AlgebraicGeometry.overFibreProduct_isPullback G.source G.target).isoPullback_hom_snd
 
 /-- The pair of identities at `x`, read in the fibre product of the underlying schemes. -/
 noncomputable def schemePairIdentityPoint : (pullback G.source.left G.target.left).carrier :=
@@ -402,12 +402,12 @@ theorem schemePairIdentity_source :
 the identity. -/
 theorem pairIdeal_eq_ker :
     G.pairIdeal x = RingHom.ker ((G.stalkIdentity x).comp (G.stalkRightUnit x)) := by
-  unfold pairIdeal Scheme.Hom.conormalIdeal
+  unfold pairIdeal AlgebraicGeometry.Scheme.Hom.conormalIdeal
   have hpt : G.identityPair.left x = G.identityPair.left.base x := rfl
-  change RingHom.ker (G.identityPair.left.stalkMapAt x (G.identityPair.left x) hpt) = _
+  change RingHom.ker ((AlgebraicGeometry.Scheme.Hom.stalkMapAt G.identityPair.left x (G.identityPair.left x) hpt)) = _
   congr 1
-  rw [stalkIdentity, stalkRightUnit, Scheme.Hom.stalkMapAt_comp_left,
-    Scheme.Hom.stalkMapAt_congr _ _ (congrArg Over.Hom.left G.identity_comp_rightUnitPair)]
+  rw [stalkIdentity, stalkRightUnit, AlgebraicGeometry.Scheme.Hom.stalkMapAt_comp_left,
+    AlgebraicGeometry.Scheme.Hom.stalkMapAt_congr _ _ (congrArg Over.Hom.left G.identity_comp_rightUnitPair)]
 
 /-- **The identification `J = I·C + C·I`.**  The ideal of the pair of identities is generated
 by the two images of the ideal of the identity. -/
@@ -425,38 +425,38 @@ theorem pairIdeal_eq_sup :
     G.schemePairIdentity_source x
   let e := (G.identityPair.left.stalkMap x).hom
   let k := (t.stalkMap p).hom
-  let a := (pullback.fst G.source.left G.target.left).stalkMapAt q (G.identity.left x) ha
-  let b := (pullback.snd G.source.left G.target.left).stalkMapAt q (G.identity.left x) hb
+  let a := (AlgebraicGeometry.Scheme.Hom.stalkMapAt (pullback.fst G.source.left G.target.left) q (G.identity.left x) ha)
+  let b := (AlgebraicGeometry.Scheme.Hom.stalkMapAt (pullback.snd G.source.left G.target.left) q (G.identity.left x) hb)
   have hka : k.comp a = G.stalkFirst x := by
-    change (t.stalkMapAt p q rfl).comp a = _
+    change ((AlgebraicGeometry.Scheme.Hom.stalkMapAt t p q rfl)).comp a = _
     dsimp only [a]
-    rw [Scheme.Hom.stalkMapAt_comp]
-    exact Scheme.Hom.stalkMapAt_congr _ _ (G.pairSchemeIso_hom_fst) _ _ _ _
+    rw [AlgebraicGeometry.Scheme.Hom.stalkMapAt_comp]
+    exact AlgebraicGeometry.Scheme.Hom.stalkMapAt_congr _ _ (G.pairSchemeIso_hom_fst) _ _ _ _
   have hkb : k.comp b = G.stalkSecond x := by
-    change (t.stalkMapAt p q rfl).comp b = _
+    change ((AlgebraicGeometry.Scheme.Hom.stalkMapAt t p q rfl)).comp b = _
     dsimp only [b]
-    rw [Scheme.Hom.stalkMapAt_comp]
-    exact Scheme.Hom.stalkMapAt_congr _ _ (G.pairSchemeIso_hom_snd) _ _ _ _
+    rw [AlgebraicGeometry.Scheme.Hom.stalkMapAt_comp]
+    exact AlgebraicGeometry.Scheme.Hom.stalkMapAt_congr _ _ (G.pairSchemeIso_hom_snd) _ _ _ _
   have hea : e.comp (G.stalkFirst x) = G.stalkIdentity x :=
-    Scheme.Hom.stalkMapAt_triangle G.identity.left G.identityPair.left
+    AlgebraicGeometry.Scheme.Hom.stalkMapAt_triangle G.identity.left G.identityPair.left
       (pullback.fst G.source G.target).left (congrArg Over.Hom.left G.identityPair_fst) x
   have heb : e.comp (G.stalkSecond x) = G.stalkIdentity x :=
-    Scheme.Hom.stalkMapAt_triangle G.identity.left G.identityPair.left
+    AlgebraicGeometry.Scheme.Hom.stalkMapAt_triangle G.identity.left G.identityPair.left
       (pullback.snd G.source G.target).left (congrArg Over.Hom.left G.identityPair_snd) x
   have he : (e.comp k).comp
-      ((pullback.fst G.source.left G.target.left ≫ G.source.left).stalkMapAt q x hz) =
+      ((AlgebraicGeometry.Scheme.Hom.stalkMapAt (pullback.fst G.source.left G.target.left ≫ G.source.left) q x hz)) =
         RingHom.id _ := by
-    change ((G.identityPair.left.stalkMapAt x p rfl).comp (t.stalkMapAt p q rfl)).comp _ = _
-    rw [Scheme.Hom.stalkMapAt_comp, Scheme.Hom.stalkMapAt_comp]
+    change (((AlgebraicGeometry.Scheme.Hom.stalkMapAt G.identityPair.left x p rfl)).comp ((AlgebraicGeometry.Scheme.Hom.stalkMapAt t p q rfl))).comp _ = _
+    rw [AlgebraicGeometry.Scheme.Hom.stalkMapAt_comp, AlgebraicGeometry.Scheme.Hom.stalkMapAt_comp]
     have ht : (G.identityPair.left ≫ t) ≫
         (pullback.fst G.source.left G.target.left ≫ G.source.left) = 𝟙 G.objects.left := by
       rw [Category.assoc, ← Category.assoc t, G.pairSchemeIso_hom_fst, ← Category.assoc]
       change ((G.identityPair ≫ pullback.fst G.source G.target) ≫ G.source).left = _
       rw [identityPair_fst, G.source_identity]
       rfl
-    rw [Scheme.Hom.stalkMapAt_congr _ _ ht x x _ rfl]
-    exact Scheme.Hom.stalkMapAt_id _ _
-  have h := ker_eq_sup_map_stalkMapAt_of_isPullback G.source.left G.target.left q
+    rw [AlgebraicGeometry.Scheme.Hom.stalkMapAt_congr _ _ ht x x _ rfl]
+    exact AlgebraicGeometry.Scheme.Hom.stalkMapAt_id _ _
+  have h := AlgebraicGeometry.ker_eq_sup_map_stalkMapAt_of_isPullback G.source.left G.target.left q
     (G.identity.left x) (G.identity.left x) x ha hb hz (e.comp k) he
   change RingHom.ker (e.comp k) =
     (RingHom.ker ((e.comp k).comp a)).map a ⊔ (RingHom.ker ((e.comp k).comp b)).map b at h
@@ -484,51 +484,51 @@ noncomputable def stalkLocalGroupoidAlgebra :
   leftUnit := G.stalkLeftUnit x
   inversePair := G.stalkInversePair x
   identity_source := by
-    rw [stalkIdentity, stalkSource, Scheme.Hom.stalkMapAt_comp_left,
-      Scheme.Hom.stalkMapAt_congr _ _ (congrArg Over.Hom.left G.source_identity)]
-    exact Scheme.Hom.stalkMapAt_id' _ _ (by simp)
+    rw [stalkIdentity, stalkSource, AlgebraicGeometry.Scheme.Hom.stalkMapAt_comp_left,
+      AlgebraicGeometry.Scheme.Hom.stalkMapAt_congr _ _ (congrArg Over.Hom.left G.source_identity)]
+    exact AlgebraicGeometry.Scheme.Hom.stalkMapAt_id' _ _ (by simp)
   identity_target := by
-    rw [stalkIdentity, stalkTarget, Scheme.Hom.stalkMapAt_comp_left,
-      Scheme.Hom.stalkMapAt_congr _ _ (congrArg Over.Hom.left G.target_identity)]
-    exact Scheme.Hom.stalkMapAt_id' _ _ (by simp)
+    rw [stalkIdentity, stalkTarget, AlgebraicGeometry.Scheme.Hom.stalkMapAt_comp_left,
+      AlgebraicGeometry.Scheme.Hom.stalkMapAt_congr _ _ (congrArg Over.Hom.left G.target_identity)]
+    exact AlgebraicGeometry.Scheme.Hom.stalkMapAt_id' _ _ (by simp)
   rightUnit_first := by
-    rw [stalkRightUnit, stalkFirst, Scheme.Hom.stalkMapAt_comp_left,
-      Scheme.Hom.stalkMapAt_congr _ _ (congrArg Over.Hom.left G.rightUnitPair_fst)]
-    exact Scheme.Hom.stalkMapAt_id' _ _ (by simp)
+    rw [stalkRightUnit, stalkFirst, AlgebraicGeometry.Scheme.Hom.stalkMapAt_comp_left,
+      AlgebraicGeometry.Scheme.Hom.stalkMapAt_congr _ _ (congrArg Over.Hom.left G.rightUnitPair_fst)]
+    exact AlgebraicGeometry.Scheme.Hom.stalkMapAt_id' _ _ (by simp)
   rightUnit_second := by
     rw [stalkRightUnit, stalkSecond, stalkSource, stalkIdentity,
-      Scheme.Hom.stalkMapAt_comp_left, Scheme.Hom.stalkMapAt_comp_left,
-      Scheme.Hom.stalkMapAt_congr _ _ (congrArg Over.Hom.left G.rightUnitPair_snd)]
+      AlgebraicGeometry.Scheme.Hom.stalkMapAt_comp_left, AlgebraicGeometry.Scheme.Hom.stalkMapAt_comp_left,
+      AlgebraicGeometry.Scheme.Hom.stalkMapAt_congr _ _ (congrArg Over.Hom.left G.rightUnitPair_snd)]
   leftUnit_first := by
     rw [stalkLeftUnit, stalkFirst, stalkTarget, stalkIdentity,
-      Scheme.Hom.stalkMapAt_comp_left, Scheme.Hom.stalkMapAt_comp_left,
-      Scheme.Hom.stalkMapAt_congr _ _ (congrArg Over.Hom.left G.leftUnitPair_fst)]
+      AlgebraicGeometry.Scheme.Hom.stalkMapAt_comp_left, AlgebraicGeometry.Scheme.Hom.stalkMapAt_comp_left,
+      AlgebraicGeometry.Scheme.Hom.stalkMapAt_congr _ _ (congrArg Over.Hom.left G.leftUnitPair_fst)]
   leftUnit_second := by
-    rw [stalkLeftUnit, stalkSecond, Scheme.Hom.stalkMapAt_comp_left,
-      Scheme.Hom.stalkMapAt_congr _ _ (congrArg Over.Hom.left G.leftUnitPair_snd)]
-    exact Scheme.Hom.stalkMapAt_id' _ _ (by simp)
+    rw [stalkLeftUnit, stalkSecond, AlgebraicGeometry.Scheme.Hom.stalkMapAt_comp_left,
+      AlgebraicGeometry.Scheme.Hom.stalkMapAt_congr _ _ (congrArg Over.Hom.left G.leftUnitPair_snd)]
+    exact AlgebraicGeometry.Scheme.Hom.stalkMapAt_id' _ _ (by simp)
   rightUnit_comp := by
-    rw [stalkRightUnit, stalkComposition, Scheme.Hom.stalkMapAt_comp_left,
-      Scheme.Hom.stalkMapAt_congr _ _ (congrArg Over.Hom.left G.rightUnitPair_comp)]
-    exact Scheme.Hom.stalkMapAt_id' _ _ (by simp)
+    rw [stalkRightUnit, stalkComposition, AlgebraicGeometry.Scheme.Hom.stalkMapAt_comp_left,
+      AlgebraicGeometry.Scheme.Hom.stalkMapAt_congr _ _ (congrArg Over.Hom.left G.rightUnitPair_comp)]
+    exact AlgebraicGeometry.Scheme.Hom.stalkMapAt_id' _ _ (by simp)
   leftUnit_comp := by
-    rw [stalkLeftUnit, stalkComposition, Scheme.Hom.stalkMapAt_comp_left,
-      Scheme.Hom.stalkMapAt_congr _ _ (congrArg Over.Hom.left G.leftUnitPair_comp)]
-    exact Scheme.Hom.stalkMapAt_id' _ _ (by simp)
+    rw [stalkLeftUnit, stalkComposition, AlgebraicGeometry.Scheme.Hom.stalkMapAt_comp_left,
+      AlgebraicGeometry.Scheme.Hom.stalkMapAt_congr _ _ (congrArg Over.Hom.left G.leftUnitPair_comp)]
+    exact AlgebraicGeometry.Scheme.Hom.stalkMapAt_id' _ _ (by simp)
   inversePair_first := by
-    rw [stalkInversePair, stalkFirst, Scheme.Hom.stalkMapAt_comp_left,
-      Scheme.Hom.stalkMapAt_congr _ _ (congrArg Over.Hom.left G.inversePair_fst)]
-    exact Scheme.Hom.stalkMapAt_id' _ _ (by simp)
+    rw [stalkInversePair, stalkFirst, AlgebraicGeometry.Scheme.Hom.stalkMapAt_comp_left,
+      AlgebraicGeometry.Scheme.Hom.stalkMapAt_congr _ _ (congrArg Over.Hom.left G.inversePair_fst)]
+    exact AlgebraicGeometry.Scheme.Hom.stalkMapAt_id' _ _ (by simp)
   inversePair_second := by
-    rw [stalkInversePair, stalkSecond, stalkInverse, Scheme.Hom.stalkMapAt_comp_left,
-      Scheme.Hom.stalkMapAt_congr _ _ (congrArg Over.Hom.left G.inversePair_snd)]
+    rw [stalkInversePair, stalkSecond, stalkInverse, AlgebraicGeometry.Scheme.Hom.stalkMapAt_comp_left,
+      AlgebraicGeometry.Scheme.Hom.stalkMapAt_congr _ _ (congrArg Over.Hom.left G.inversePair_snd)]
   inversePair_comp := by
     rw [stalkInversePair, stalkComposition, stalkTarget, stalkIdentity,
-      Scheme.Hom.stalkMapAt_comp_left, Scheme.Hom.stalkMapAt_comp_left,
-      Scheme.Hom.stalkMapAt_congr _ _ (congrArg Over.Hom.left G.inversePair_comp)]
+      AlgebraicGeometry.Scheme.Hom.stalkMapAt_comp_left, AlgebraicGeometry.Scheme.Hom.stalkMapAt_comp_left,
+      AlgebraicGeometry.Scheme.Hom.stalkMapAt_congr _ _ (congrArg Over.Hom.left G.inversePair_comp)]
   identity_inverse := by
-    rw [stalkIdentity, stalkInverse, Scheme.Hom.stalkMapAt_comp_left,
-      Scheme.Hom.stalkMapAt_congr _ _ (congrArg Over.Hom.left G.identity_comp_inverse)]
+    rw [stalkIdentity, stalkInverse, AlgebraicGeometry.Scheme.Hom.stalkMapAt_comp_left,
+      AlgebraicGeometry.Scheme.Hom.stalkMapAt_congr _ _ (congrArg Over.Hom.left G.identity_comp_inverse)]
   ideal_pairs := by
     rw [← G.pairIdeal_eq_ker x]
     exact G.pairIdeal_eq_sup x
@@ -546,7 +546,7 @@ theorem cotangent_composition :
   have hcomp := K.mapCotangent_comp b
   simp only [LinearMap.comp_apply, LinearMap.prod_apply, LinearMap.coprod_apply] at *
   simp only [compositionCotangent, firstCotangent, secondCotangent,
-    Scheme.Hom.conormalMap_toCotangent] at *
+    AlgebraicGeometry.Scheme.Hom.conormalMap_toCotangent] at *
   change (G.pairIdeal x).toCotangent _ =
     (G.pairIdeal x).toCotangent _ + (G.pairIdeal x).toCotangent _
   refine (G.pairIdeal x).cotangentToQuotientSquare_injective ?_

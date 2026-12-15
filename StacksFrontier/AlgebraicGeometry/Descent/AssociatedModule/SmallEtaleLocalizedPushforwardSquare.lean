@@ -47,19 +47,21 @@ holds as an equality of functors, and its derived form is the isomorphism
 * [Stacks Project, Tag 071N](https://stacks.math.columbia.edu/tag/071N)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.smallEtaleRingedSite_wEqualsLocallyBijective_over
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.SmallEtale
+open scoped _root_.AlgebraicGeometry
 
 section Injectives
 
-variable (B : BigEtaleSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigEtaleSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **Modules on a slice of the small étale site form a Grothendieck abelian category at module
 universe `u`.** -/
@@ -169,12 +171,12 @@ public def rightDerivedPushforwardOverFunctorObjIso
   haveI hacyc : Stacks.RightDerivedComp.acyclic
       (SheafOfModules.overFunctor.{u} (structureSheaf B X.obj X.property)
         ((smallEtaleBaseChange B a).obj V)) 𝓕 := fun q hq ↦
-    Functor.isZero_rightDerived_of_exactFunctor _
+    CategoryTheory.Functor.isZero_rightDerived_of_exactFunctor _
       (Stacks.Cohomology.Localization.OfEssentiallySmall.restriction_exact
         (topology B X.obj X.property) (structureSheaf B X.obj X.property) _) 𝓕 q hq
-  ((Functor.rightDerivedCompIso (SheafOfModules.pushforward.{u} (smallEtaleStructureMapRing B a))
+  ((CategoryTheory.Functor.rightDerivedCompIso (SheafOfModules.pushforward.{u} (smallEtaleStructureMapRing B a))
       (SheafOfModules.overFunctor.{u} (structureSheaf B Y.obj Y.property) V) n).app 𝓕).symm ≪≫
-    (Functor.rightDerivedIsoOfNatIso (pushforwardOverFunctorSquareIso B a V) n).app 𝓕 ≪≫
+    (CategoryTheory.Functor.rightDerivedIsoOfNatIso (pushforwardOverFunctorSquareIso B a V) n).app 𝓕 ≪≫
     Stacks.RightDerivedComp.objIso
       (SheafOfModules.overFunctor.{u} (structureSheaf B X.obj X.property)
         ((smallEtaleBaseChange B a).obj V))
@@ -183,3 +185,4 @@ public def rightDerivedPushforwardOverFunctorObjIso
 end AlgebraicGeometry.SmallEtale
 
 end
+end Stacks

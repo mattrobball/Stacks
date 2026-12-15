@@ -20,9 +20,10 @@ global sections of the localized ringed site `(C/W, O|_W)`, carried back to the 
 * [Stacks Project, Tag 0FPY](https://stacks.math.columbia.edu/tag/0FPY)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.MonoidalCategory AlgebraicGeometry
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.MonoidalCategory _root_.AlgebraicGeometry
 open Opposite Stacks.SheafOfModules.DerivedMonoidal Stacks.Cohomology.SiteModules
 
 universe u d
@@ -55,7 +56,7 @@ omit [HasSheafify Z.J AddCommGrpCat.{u}] [Z.J.WEqualsLocallyBijective AddCommGrp
   [∀ W : Z.C, (Z.J.over W).WEqualsLocallyBijective AddCommGrpCat.{u}] in
 /-- Multiplication by a global section of the localized site is, on sections of a restricted
 module, multiplication by its value. -/
-theorem smul_of_smulHom_eq {W : Z.C} {G : Mod (Z.over W).O} {r : GammaRing (Z.over W)}
+theorem smul_of_smulHom_eq {W : Z.C} {G : SheafOfModules.DerivedMonoidal.Mod (Z.over W).O} {r : GammaRing (Z.over W)}
     {p : Prop} [Decidable p] (h : smulHom (toGS r) G = if p then 𝟙 _ else 0) {W' : Z.C}
     (g : W' ⟶ W) (m : G.val.obj (op (Over.mk g))) :
     ringSec (r.val (op (Over.mk g))) • m = if p then m else 0 := by
@@ -84,7 +85,7 @@ attribute [local instance]
 variable (Z) in
 /-- Restriction of `O`-modules to the localized ringed site `(C/W, O|_W)`, written with the
 structure sheaf of the localized site. -/
-abbrev ovF (W : Z.C) : Mod Z.O ⥤ Mod (Z.over W).O :=
+abbrev ovF (W : Z.C) : SheafOfModules.DerivedMonoidal.Mod Z.O ⥤ SheafOfModules.DerivedMonoidal.Mod (Z.over W).O :=
   SheafOfModules.overFunctor (Stacks.SheafOfModules.Tensor.ringSheaf Z.O) W
 
 omit [HasSheafify Z.J AddCommGrpCat.{u}] [Z.J.WEqualsLocallyBijective AddCommGrpCat.{u}]
@@ -105,17 +106,17 @@ theorem ovF_preservesHomology (W : Z.C) : (ovF Z W).PreservesHomology :=
 attribute [local instance] AlgebraicGeometry.RingedSite.InvertibleDerived.ovF_preservesHomology
 
 /-- The restriction of a complex of `O`-modules to the localized ringed site. -/
-abbrev restrictMod (E : CochainComplex (Mod Z.O) ℤ) (W : Z.C) :
-    CochainComplex (Mod (Z.over W).O) ℤ :=
+abbrev restrictMod (E : CochainComplex (SheafOfModules.DerivedMonoidal.Mod Z.O) ℤ) (W : Z.C) :
+    CochainComplex (SheafOfModules.DerivedMonoidal.Mod (Z.over W).O) ℤ :=
   ((ovF Z W).mapHomologicalComplex (ComplexShape.up ℤ)).obj E
 
 /-- The cohomology of the restriction is the restriction of the cohomology. -/
-def restrictModHomologyIso (E : CochainComplex (Mod Z.O) ℤ) (W : Z.C) (k : ℤ) :
+def restrictModHomologyIso (E : CochainComplex (SheafOfModules.DerivedMonoidal.Mod Z.O) ℤ) (W : Z.C) (k : ℤ) :
     (restrictMod E W).homology k ≅ (ovF Z W).obj (E.homology k) :=
   (E.sc k).mapHomologyIso (ovF Z W)
 
 /-- An isomorphism of sheaves of modules followed by its inverse is the identity on sections. -/
-private theorem inv_val_app_hom_val_app {Y : RingedSite.{u, u, u}} {G H : Mod Y.O} (e : G ≅ H)
+private theorem inv_val_app_hom_val_app {Y : RingedSite.{u, u, u}} {G H : SheafOfModules.DerivedMonoidal.Mod Y.O} (e : G ≅ H)
     (U : Y.Cᵒᵖ) (x : G.val.obj U) : e.inv.val.app U (e.hom.val.app U x) = x := by
   change (e.hom ≫ e.inv).val.app U x = x
   rw [Iso.hom_inv_id]
@@ -123,7 +124,7 @@ private theorem inv_val_app_hom_val_app {Y : RingedSite.{u, u, u}} {G H : Mod Y.
 
 /-- The inverse of an isomorphism of sheaves of modules followed by it is the identity on
 sections. -/
-private theorem hom_val_app_inv_val_app {Y : RingedSite.{u, u, u}} {G H : Mod Y.O} (e : G ≅ H)
+private theorem hom_val_app_inv_val_app {Y : RingedSite.{u, u, u}} {G H : SheafOfModules.DerivedMonoidal.Mod Y.O} (e : G ≅ H)
     (U : Y.Cᵒᵖ) (x : H.val.obj U) : e.hom.val.app U (e.inv.val.app U x) = x := by
   change (e.inv ≫ e.hom).val.app U x = x
   rw [Iso.inv_hom_id]
@@ -131,14 +132,14 @@ private theorem hom_val_app_inv_val_app {Y : RingedSite.{u, u, u}} {G H : Mod Y.
 
 
 /-- An isomorphism of sheaves of modules is bijective on sections. -/
-private theorem bijective_val_app_hom {Y : RingedSite.{u, u, u}} {G H : Mod Y.O} (e : G ≅ H)
+private theorem bijective_val_app_hom {Y : RingedSite.{u, u, u}} {G H : SheafOfModules.DerivedMonoidal.Mod Y.O} (e : G ≅ H)
     (U : Y.Cᵒᵖ) : Function.Bijective (e.hom.val.app U) :=
   ConcreteCategory.bijective_of_isIso
     ((SheafOfModules.forget _ ⋙ PresheafOfModules.evaluation _ U).map e.hom)
 
 /-- A global section acting on a module by `1` or `0` acts the same way on an isomorphic one. -/
 private theorem smulHom_eq_ite_of_iso {Y : RingedSite.{u, u, u}} (s : GlobalSection Y)
-    {G H : Mod Y.O} (e : G ≅ H) {p : Prop} [Decidable p] (h : smulHom s G = if p then 𝟙 _ else 0) :
+    {G H : SheafOfModules.DerivedMonoidal.Mod Y.O} (e : G ≅ H) {p : Prop} [Decidable p] (h : smulHom s G = if p then 𝟙 _ else 0) :
     smulHom s H = if p then 𝟙 _ else 0 := by
   have h1 := smulHom_naturality s e.hom
   rw [h] at h1
@@ -146,9 +147,9 @@ private theorem smulHom_eq_ite_of_iso {Y : RingedSite.{u, u, u}} (s : GlobalSect
   split_ifs <;> simp
 
 /-- **A chain-level tensor pairing over `W` gives a paired splitting over `W`.** -/
-theorem nonempty_pairedSplitting_of_homotopyEquiv (E F : CochainComplex (Mod Z.O) ℤ) (W : Z.C)
-    (hE : ∀ i, _root_.IsDirectSummandOfFiniteFree _ ((restrictMod E W).X i))
-    (hF : ∀ i, _root_.IsDirectSummandOfFiniteFree _ ((restrictMod F W).X i))
+theorem nonempty_pairedSplitting_of_homotopyEquiv (E F : CochainComplex (SheafOfModules.DerivedMonoidal.Mod Z.O) ℤ) (W : Z.C)
+    (hE : ∀ i, IsDirectSummandOfFiniteFree _ ((restrictMod E W).X i))
+    (hF : ∀ i, IsDirectSummandOfFiniteFree _ ((restrictMod F W).X i))
     (a b a' b' : ℤ) (hEz : ∀ i, (i < a ∨ b < i) → IsZero ((restrictMod E W).X i))
     (hFz : ∀ i, (i < a' ∨ b' < i) → IsZero ((restrictMod F W).X i))
     (h : HomotopyEquiv (HomologicalComplex.mapBifunctor (restrictMod E W) (restrictMod F W)
@@ -213,16 +214,16 @@ theorem nonempty_pairedSplitting_of_homotopyEquiv (E F : CochainComplex (Mod Z.O
 every object.** Let `P`, `P'` be strictly perfect complexes of `O`-modules with `Tot(P ⊗ P')`
 isomorphic to `O[0]` in `D(O)`. Then every object of the site has a covering by objects carrying
 paired splittings of `P` and `P'`. -/
-theorem pairedPresieve_mem (P P' : CochainComplex (Mod Z.O) ℤ)
+theorem pairedPresieve_mem (P P' : CochainComplex (SheafOfModules.DerivedMonoidal.Mod Z.O) ℤ)
     (hP : IsStrictlyPerfect (Stacks.SheafOfModules.Tensor.ringSheaf Z.O) P)
     (hP' : IsStrictlyPerfect (Stacks.SheafOfModules.Tensor.ringSheaf Z.O) P')
-    [HasDerivedCategory.{d} (Mod Z.O)]
+    [HasDerivedCategory.{d} (SheafOfModules.DerivedMonoidal.Mod Z.O)]
     (γ : DerivedCategory.Q.obj (((Stacks.SheafOfModules.Tensor.tensorComplex Z.O).obj P).obj P') ≅
       DerivedCategory.Q.obj ((HomologicalComplex.single _ (ComplexShape.up ℤ) 0).obj
         (SheafOfModules.unit (Stacks.SheafOfModules.Tensor.ringSheaf Z.O))))
     (U : Z.C) : Sieve.generate (pairedPresieve P P' U) ∈ Z.J U := by
   let T := ((Stacks.SheafOfModules.Tensor.tensorComplex Z.O).obj P).obj P'
-  let O0 := (HomologicalComplex.single (Mod Z.O) (ComplexShape.up ℤ) 0).obj
+  let O0 := (HomologicalComplex.single (SheafOfModules.DerivedMonoidal.Mod Z.O) (ComplexShape.up ℤ) 0).obj
     (SheafOfModules.unit (Stacks.SheafOfModules.Tensor.ringSheaf Z.O))
   let Fo := SheafOfModules.overFunctor.{u} (Stacks.SheafOfModules.Tensor.ringSheaf Z.O) U
   have hT := Stacks.SheafOfModules.Tensor.isStrictlyPerfect_tensorComplex Z.O P P' hP hP'
@@ -273,13 +274,13 @@ theorem bijective_of_comp_eq {α β γ : Type*} {f : α → γ} {g : α → β} 
   exact he.comp hg
 
 /-- An isomorphism of sheaves of modules is bijective on sections. -/
-theorem bijective_app_of_iso {Y : RingedSite.{u, u, u}} {G H : Mod Y.O} (e : G ≅ H) (U : Y.Cᵒᵖ) :
+theorem bijective_app_of_iso {Y : RingedSite.{u, u, u}} {G H : SheafOfModules.DerivedMonoidal.Mod Y.O} (e : G ≅ H) (U : Y.Cᵒᵖ) :
     Function.Bijective (e.hom.val.app U) :=
   bijective_val_app_hom e U
 
 /-- **Paired splittings transport along isomorphisms of the cohomology sheaves.** -/
 def PairedSplitting.transport {Y : RingedSite.{u, u, u}} [HasSheafify Y.J AddCommGrpCat.{u}]
-    [Y.J.WEqualsLocallyBijective AddCommGrpCat.{u}] {E F E₂ F₂ : CochainComplex (Mod Y.O) ℤ}
+    [Y.J.WEqualsLocallyBijective AddCommGrpCat.{u}] {E F E₂ F₂ : CochainComplex (SheafOfModules.DerivedMonoidal.Mod Y.O) ℤ}
     (α : ∀ k, E.homology k ≅ E₂.homology k) (β : ∀ k, F.homology k ≅ F₂.homology k) {W : Y.C}
     (A : PairedSplitting E F W) : PairedSplitting E₂ F₂ W where
   T := A.T
@@ -314,8 +315,8 @@ def PairedSplitting.transport {Y : RingedSite.{u, u, u}} [HasSheafify Y.J AddCom
 /-- **A paired splitting on the localized site descends.** A paired splitting over an object `W`
 of `C/V` of two complexes on `(C/V, O|_V)` whose cohomology sheaves are those of `K` and `K'`
 restricted to `C/V` is a paired splitting of `K` and `K'` over `W.left`. -/
-def PairedSplitting.descend {K K' : CochainComplex (Mod Z.O) ℤ} {V : Z.C} {W : Over V}
-    {E E' : CochainComplex (Mod (Z.over V).O) ℤ}
+def PairedSplitting.descend {K K' : CochainComplex (SheafOfModules.DerivedMonoidal.Mod Z.O) ℤ} {V : Z.C} {W : Over V}
+    {E E' : CochainComplex (SheafOfModules.DerivedMonoidal.Mod (Z.over V).O) ℤ}
     (Θ : ∀ k, E.homology k ≅ (ovF Z V).obj (K.homology k))
     (Θ' : ∀ k, E'.homology k ≅ (ovF Z V).obj (K'.homology k))
     (A : PairedSplitting (X := Z.over V) E E' W) :
@@ -381,3 +382,4 @@ def PairedSplitting.descend {K K' : CochainComplex (Mod Z.O) ℤ} {V : Z.C} {W :
 end AlgebraicGeometry.RingedSite.InvertibleDerived
 
 end
+end Stacks

@@ -120,15 +120,17 @@ even though being good for `g` is not inherited by a further étale chart.
 * [Stacks Project, Tag 083Q](https://stacks.math.columbia.edu/tag/083Q)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {X Y : AlgebraicSpaces B S hS}
 
 /-! ### Restriction of global regular functions along an arbitrary morphism -/
@@ -210,9 +212,9 @@ theorem definingIdealAt_preimage_vanishingSubspace_eq_of_factor (g : X ⟶ Y) {r
     (f : Fin r → (SheafOfModules.unit (structureRingSheaf B S hS Y)).sections)
     (U : SmallEtale B S hS Y.obj) (V : SmallEtale B S hS X.obj) (p : V.obj.left ⟶ U.obj.left)
     (hp : yoneda.map p ≫ U.obj.hom = V.obj.hom ≫ g.hom)
-    (hU : IsAffine ((SmallEtale.toSchemes B S hS Y.obj).obj U).obj)
-    [IsAffine ((BigFppfOver.toScheme B S hS).obj U.obj.left)]
-    [IsAffine ((BigFppfOver.toScheme B S hS).obj V.obj.left)] :
+    (hU : AlgebraicGeometry.IsAffine ((SmallEtale.toSchemes B S hS Y.obj).obj U).obj)
+    [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj U.obj.left)]
+    [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj V.obj.left)] :
     definingIdealAt B S hS X
         (⟨(vanishingSubfunctor B S hS Y f).preimage g.hom,
           isClosedSubspace_preimage B S hS g.hom (vanishingSubfunctor B S hS Y f) Y.property
@@ -249,8 +251,8 @@ theorem definingIdealAt_preimage_vanishingSubspace_eq_of_hasAffineChartDiagram (
           ClosedSubspaces B S hS X.obj) (op W) =
       vanishingIdealAt B S hS X (fun i => globalFunctionsMap B S hS g (f i)) W := by
   obtain ⟨hWaff, U, q, hq, hUaff⟩ := hW
-  have : IsAffine ((BigFppfOver.toScheme B S hS).obj W.obj.left) := hWaff
-  have : IsAffine ((BigFppfOver.toScheme B S hS).obj U.obj.left) := hUaff
+  have : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj W.obj.left) := hWaff
+  have : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj U.obj.left) := hUaff
   exact definingIdealAt_preimage_vanishingSubspace_eq_of_factor B S hS g f U W q hq hUaff
 
 /-- **The base change of `V(f₁, …, f_r)` along an arbitrary morphism, on every affine chart.**
@@ -277,7 +279,7 @@ This is the globalisation of
 theorem definingIdealAt_preimage_vanishingSubspace_eq (g : X ⟶ Y) {r : ℕ}
     (f : Fin r → (SheafOfModules.unit (structureRingSheaf B S hS Y)).sections)
     (V : SmallEtale B S hS X.obj)
-    (hV : IsAffine ((SmallEtale.toSchemes B S hS X.obj).obj V).obj) :
+    (hV : AlgebraicGeometry.IsAffine ((SmallEtale.toSchemes B S hS X.obj).obj V).obj) :
     definingIdealAt B S hS X
         (⟨(vanishingSubfunctor B S hS Y f).preimage g.hom,
           isClosedSubspace_preimage B S hS g.hom (vanishingSubfunctor B S hS Y f) Y.property
@@ -342,3 +344,4 @@ theorem vanishingSubfunctor_globalFunctionsMap_eq_preimage (g : X ⟶ Y) {r : �
 end AlgebraicGeometry.Space
 
 end
+end Stacks

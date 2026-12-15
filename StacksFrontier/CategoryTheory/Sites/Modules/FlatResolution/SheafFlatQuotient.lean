@@ -47,7 +47,6 @@ universe v u w z
 
 namespace Stacks.SheafOfModules.FlatResolution
 
-open AlgebraicGeometry.SheafOfModules (ringPresheaf)
 
 variable {C : Type u} [Category.{v} C] (J : GrothendieckTopology C)
   [J.HasSheafCompose (forget₂ CommRingCat.{w} RingCat.{w})]

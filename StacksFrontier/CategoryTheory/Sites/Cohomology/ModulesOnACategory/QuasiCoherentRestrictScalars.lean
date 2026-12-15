@@ -59,11 +59,11 @@ variable {D : Type*} [Category D] {E : Type*} [Category E] {D' : Type*} [Categor
 both directions.** If `β : G ⋙ P ≅ Q ⋙ G'` with `P` fully faithful and `Q` an equivalence, then
 `g : X ⟶ G.obj Y` is a universal arrow for `G` exactly when `P.map g ≫ β.hom.app Y` is one for
 `G'`. -/
-theorem isUniversalArrow_iff_of_iso {G : E ⥤ D} {G' : E' ⥤ D'} {P : D ⥤ D'} {Q : E ⥤ E'}
+theorem _root_.Stacks.CategoryTheory.Functor.isUniversalArrow_iff_of_iso {G : E ⥤ D} {G' : E' ⥤ D'} {P : D ⥤ D'} {Q : E ⥤ E'}
     [P.Full] [P.Faithful] [Q.Full] [Q.Faithful] [Q.EssSurj] (β : G ⋙ P ≅ Q ⋙ G')
     {X : D} {Y : E} (g : X ⟶ G.obj Y) :
-    G.IsUniversalArrow g ↔ G'.IsUniversalArrow (P.map g ≫ β.hom.app Y) := by
-  refine ⟨IsUniversalArrow.of_equivalence β.symm (Iso.refl _) (Iso.refl _) (by simp),
+    (Stacks.CategoryTheory.Functor.IsUniversalArrow G g) ↔ (Stacks.CategoryTheory.Functor.IsUniversalArrow G' (P.map g ≫ β.hom.app Y)) := by
+  refine ⟨Stacks.CategoryTheory.Functor.IsUniversalArrow.of_equivalence β.symm (Iso.refl _) (Iso.refl _) (by simp),
     fun hg Z ↦ ?_⟩
   have hP := FullyFaithful.ofFullyFaithful P
   have hQ := FullyFaithful.ofFullyFaithful Q
@@ -81,10 +81,10 @@ theorem isUniversalArrow_iff_of_iso {G : E ⥤ D} {G' : E' ⥤ D'} {P : D ⥤ D'
 
 /-- Universality is invariant under isomorphisms of the source and of the target, compatibly with
 the two arrows. -/
-theorem IsUniversalArrow.iff_of_iso {G : E ⥤ D} {X X' : D} {Y Y' : E} {g : X ⟶ G.obj Y}
+theorem _root_.Stacks.CategoryTheory.Functor.IsUniversalArrow.iff_of_iso {G : E ⥤ D} {X X' : D} {Y Y' : E} {g : X ⟶ G.obj Y}
     {g' : X' ⟶ G.obj Y'} (eX : X ≅ X') (eY : Y ≅ Y') (he : g ≫ G.map eY.hom = eX.hom ≫ g') :
-    G.IsUniversalArrow g ↔ G.IsUniversalArrow g' :=
-  ⟨IsUniversalArrow.of_iso eX eY he, IsUniversalArrow.of_iso eX.symm eY.symm (by
+    (Stacks.CategoryTheory.Functor.IsUniversalArrow G g) ↔ (Stacks.CategoryTheory.Functor.IsUniversalArrow G g') :=
+  ⟨Stacks.CategoryTheory.Functor.IsUniversalArrow.of_iso eX eY he, Stacks.CategoryTheory.Functor.IsUniversalArrow.of_iso eX.symm eY.symm (by
     rw [Iso.symm_hom, Iso.symm_hom, Iso.eq_inv_comp, ← Category.assoc, ← he, Category.assoc,
       ← G.map_comp, Iso.hom_inv_id, G.map_id, Category.comp_id])⟩
 
@@ -103,8 +103,8 @@ datum. -/
 theorem isIso_comparison_iff_isUniversalArrow {O : Cᵒᵖ ⥤ RingCat.{r}}
     (bc : BaseChangeData.{w} O) {U V : Cᵒᵖ} (a : V ⟶ U) (K : DMod.{w} O) :
     IsIso (comparison.{w} bc a K) ↔
-      (DRestrict.{w} O a).IsUniversalArrow (restrictionMap.{w} O a K) :=
-  (Functor.isUniversalArrow_iff_isIso (bc.baseChangeAdj a) _).symm
+      (CategoryTheory.Functor.IsUniversalArrow (DRestrict.{w} O a) (restrictionMap.{w} O a K)) :=
+  (CategoryTheory.Functor.isUniversalArrow_iff_isIso (bc.baseChangeAdj a) _).symm
 
 variable {O O' : Cᵒᵖ ⥤ RingCat.{r}} (φ : O ⟶ O')
 
@@ -146,14 +146,14 @@ arrow for derived restriction of scalars along `O(a)`. -/
 theorem isIso_comparison_Q_iff {O : Cᵒᵖ ⥤ RingCat.{r}} (bc : BaseChangeData.{w} O)
     {U V : Cᵒᵖ} (a : V ⟶ U) (P : CochainComplex (PresheafOfModules.{max u v r w} O) ℤ) :
     IsIso (comparison.{w} bc a (DerivedCategory.Q.obj P)) ↔
-      (DRestrict.{w} O a).IsUniversalArrow
+      (CategoryTheory.Functor.IsUniversalArrow (DRestrict.{w} O a)
         (DerivedCategory.Q.map ((NatTrans.mapHomologicalComplex
             (PresheafOfModules.restriction O a) (ComplexShape.up ℤ)).app P) ≫
           (ModuleCat.restrictScalars.{max u v r w} (O.map a).hom).mapDerivedCategoryFactors.inv.app
             (((PresheafOfModules.evaluation.{max u v r w} O U).mapHomologicalComplex
-              (ComplexShape.up ℤ)).obj P)) := by
+              (ComplexShape.up ℤ)).obj P))) := by
   rw [isIso_comparison_iff_isUniversalArrow, restrictionMap_Q]
-  refine (Functor.IsUniversalArrow.iff_of_iso
+  refine (CategoryTheory.Functor.IsUniversalArrow.iff_of_iso
     ((PresheafOfModules.evaluation.{max u v r w} O V).mapDerivedCategoryFactors.app P)
     ((PresheafOfModules.evaluation.{max u v r w} O U).mapDerivedCategoryFactors.app P) ?_)
   simp only [Category.assoc, Iso.app_hom, ← Functor.map_comp, Iso.inv_hom_id_app,
@@ -215,8 +215,8 @@ theorem isIso_comparison_restrictScalars_iff [IsIso φ] (bc : BaseChangeData.{w}
     ModuleCat.restrictScalars_isEquivalence_of_ringEquiv (asIso (φ.app W)).ringCatIsoToRingEquiv
   have (W : Cᵒᵖ) : (dRestrictScalars.{r, max u v r w} (φ.app W)).IsEquivalence :=
     Stacks.Cohomology.isEquivalence_mapDerivedCategory _
-  let β := Functor.mapDerivedCategorySquareIso (restrictScalarsSquare.{w} φ a)
-  rw [Functor.isUniversalArrow_iff_of_iso (P := dRestrictScalars.{r, max u v r w} (φ.app V))
+  let β := CategoryTheory.Functor.mapDerivedCategorySquareIso (restrictScalarsSquare.{w} φ a)
+  rw [CategoryTheory.Functor.isUniversalArrow_iff_of_iso (P := dRestrictScalars.{r, max u v r w} (φ.app V))
     (Q := dRestrictScalars.{r, max u v r w} (φ.app U)) β]
   let BV := ModuleCat.restrictScalars.{max u v r w} (φ.app V).hom
   let BU := ModuleCat.restrictScalars.{max u v r w} (φ.app U).hom
@@ -239,8 +239,8 @@ theorem isIso_comparison_restrictScalars_iff [IsIso φ] (bc : BaseChangeData.{w}
           (ComplexShape.up ℤ)).hom.app PU := by
     ext n x
     rfl
-  refine Functor.IsUniversalArrow.iff_of_iso eX eY ?_
-  simp only [β, eX, eY, Iso.symm_hom, Iso.app_inv, Functor.mapDerivedCategorySquareIso_hom_app_Q,
+  refine CategoryTheory.Functor.IsUniversalArrow.iff_of_iso eX eY ?_
+  simp only [β, eX, eY, Iso.symm_hom, Iso.app_inv, CategoryTheory.Functor.mapDerivedCategorySquareIso_hom_app_Q,
     Category.assoc]
   let ρ' := (NatTrans.mapHomologicalComplex (PresheafOfModules.restriction O' a)
     (ComplexShape.up ℤ)).app P

@@ -45,7 +45,7 @@ private theorem preimage_mem_irreducibleComponents_of_range_eq_union {A Y : Type
     (hQc : IsClosed Q) (hr : Set.range f = P ∪ Q) (hPQ : ¬ P ⊆ Q) :
     f ⁻¹' P ∈ irreducibleComponents A := by
   have hPr : P ⊆ Set.range f := hr ▸ Set.subset_union_left
-  refine ⟨isIrreducible_preimage_of_isEmbedding hf hP hPc hPr, fun T hT hPT => ?_⟩
+  refine ⟨AlgebraicGeometry.isIrreducible_preimage_of_isEmbedding hf hP hPc hPr, fun T hT hPT => ?_⟩
   rcases image_subset_or_of_range_eq_union hf.continuous hPc hQc hr hT with h | h
   · exact Set.image_subset_iff.mp h
   · refine absurd ?_ hPQ
@@ -62,10 +62,10 @@ private theorem eq_or_eq_of_range_eq_union {A Y : Type*}
     (hZ : Z ∈ irreducibleComponents A) : Z = f ⁻¹' P ∨ Z = f ⁻¹' Q := by
   rcases image_subset_or_of_range_eq_union hf.continuous hPc hQc hr hZ.1 with h | h
   · refine Or.inl (Set.Subset.antisymm (Set.image_subset_iff.mp h) ?_)
-    exact hZ.2 (isIrreducible_preimage_of_isEmbedding hf hP hPc
+    exact hZ.2 (AlgebraicGeometry.isIrreducible_preimage_of_isEmbedding hf hP hPc
       (hr ▸ Set.subset_union_left)) (Set.image_subset_iff.mp h)
   · refine Or.inr (Set.Subset.antisymm (Set.image_subset_iff.mp h) ?_)
-    exact hZ.2 (isIrreducible_preimage_of_isEmbedding hf hQ hQc
+    exact hZ.2 (AlgebraicGeometry.isIrreducible_preimage_of_isEmbedding hf hQ hQc
       (hr ▸ Set.subset_union_right)) (Set.image_subset_iff.mp h)
 
 /-! ### The special fibre as a subset of the model -/
@@ -114,7 +114,7 @@ private theorem isIrreducible_range {Y Z : Scheme} [IrreducibleSpace Y] (j : Y �
 kernel of `j`, for a closed immersion `j` of a reduced scheme into the model whose range lies in
 the special fibre: both are the reduced ideal of the closed set `range j`. -/
 private theorem specialFiberComponentIdeal_eq_ker (S : RegularProperModelSituation.{0})
-    {Y : Scheme.{0}} [IsReduced Y] (j : Y ⟶ S.X) [IsClosedImmersion j]
+    {Y : Scheme.{0}} [AlgebraicGeometry.IsReduced Y] (j : Y ⟶ S.X) [IsClosedImmersion j]
     (hj : Set.range j.base ⊆ Set.range S.specialFiberι.base)
     (Z : irreducibleComponents S.specialFiber)
     (hZ : (Z : Set S.specialFiber) = S.specialFiberι.base ⁻¹' Set.range j.base) :
@@ -125,7 +125,7 @@ private theorem specialFiberComponentIdeal_eq_ker (S : RegularProperModelSituati
     apply TopologicalSpace.Closeds.ext
     rw [TopologicalSpace.Closeds.coe_closure, hZ, Set.image_preimage_eq_of_subset hj,
       Scheme.Hom.support_ker]
-  rw [ker_eq_vanishingIdeal_of_reduced_closed_immersion j, ← hC]
+  rw [AlgebraicGeometry.ker_eq_vanishingIdeal_of_reduced_closed_immersion j, ← hC]
 
 /-- **The two components of the special fibre.** -/
 theorem specialFiber_components :

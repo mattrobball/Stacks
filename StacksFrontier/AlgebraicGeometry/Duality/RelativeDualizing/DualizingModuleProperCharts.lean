@@ -32,8 +32,8 @@ cohomology. This is [Stacks, Tag 0AWI].
 -- global instances (see `StacksFrontier.Homology.DerivedCategory.LocallySmall`):
 -- `D(R)` for `R`-modules.
 -- `D(𝒪_X)` for a scheme.
-attribute [local instance] ModuleCat.hasDerivedCategory
-attribute [local instance] AlgebraicGeometry.Scheme.Modules.hasDerivedCategory
+attribute [local instance] Stacks.ModuleCat.hasDerivedCategory
+attribute [local instance] Stacks.AlgebraicGeometry.Scheme.Modules.hasDerivedCategory
 
 @[expose] public noncomputable section
 
@@ -47,7 +47,7 @@ namespace Stacks.Duality
 description `Stacks.Duality.HasNormalizedStalks` on a nonempty Noetherian scheme of dimension `n`,
 then `H^{-n}(K) ≠ 0`: a point `ξ` whose closure has dimension `n` has `dim 𝒪_{X,ξ} = 0`, so it lies
 in the support of `H^{-n}(K)`. -/
-theorem not_isZero_homology_neg_of_hasNormalizedStalks {X : Scheme.{u}} [IsNoetherian X]
+theorem not_isZero_homology_neg_of_hasNormalizedStalks {X : Scheme.{u}} [AlgebraicGeometry.IsNoetherian X]
     [Nonempty X] [HasDerivedCategory.{w} X.Modules] {K : DerivedCategory X.Modules} {n : ℕ}
     (hloc : HasNormalizedStalks K n) :
     ¬ IsZero ((DerivedCategory.homologyFunctor X.Modules (-(n : ℤ))).obj K) := by
@@ -65,7 +65,7 @@ theorem not_isZero_homology_neg_of_hasNormalizedStalks {X : Scheme.{u}} [IsNoeth
   have hen : e = n := by
     rw [hcl] at he
     exact_mod_cast he.symm
-  have hmem : ξ ∈ _root_.SheafOfModules.supp
+  have hmem : ξ ∈ SheafOfModules.supp
       ((DerivedCategory.homologyFunctor X.Modules (-(n : ℤ))).obj K) := by
     rw [supp_homology_neg_eq_setOf hloc]
     change topologicalKrullDim (closure ({ξ} : Set X)) + ringKrullDim (X.presheaf.stalk ξ) = _
@@ -73,7 +73,7 @@ theorem not_isZero_homology_neg_of_hasNormalizedStalks {X : Scheme.{u}} [IsNoeth
     rw [hcl, hh, h0]
     simp
   intro hz
-  have hnt := (_root_.SheafOfModules.mem_supp_iff_nontrivial_stalk _ ξ).mp hmem
+  have hnt := (SheafOfModules.mem_supp_iff_nontrivial_stalk _ ξ).mp hmem
   have hsub : Subsingleton (moduleStalkAtPoint
       ((DerivedCategory.homologyFunctor X.Modules (-(n : ℤ))).obj K) ξ) :=
     (stalkLinearEquivSchemeStalk _ ξ).toEquiv.subsingleton_congr.mpr
@@ -99,15 +99,15 @@ theorem isDualizingModuleOf_relativeDualizingModule
     (hω : Dualizing.IsNormalizedDualizingComplex.{u, u} ω)
     (hmodel : IsTildeModelOnAnyModel ωS.obj ⊤ (isAffineOpen_top S) ω) :
     letI : IsLocallyNoetherian X := LocallyOfFiniteType.isLocallyNoetherian f
-    (relativeDualizingModule f (isQuasicoherent_homology_derivedPushforward_of_qcqs f)
-        ωS).IsCoherent ∧
+    (Root.SheafOfModules.IsCoherent (relativeDualizingModule f (isQuasicoherent_homology_derivedPushforward_of_qcqs f)
+        ωS)) ∧
       (Nonempty X → IsDualizingModuleOf
         (relativeDualizingModule f (isQuasicoherent_homology_derivedPushforward_of_qcqs f) ωS)
         (relativeDualizingComplex f (isQuasicoherent_homology_derivedPushforward_of_qcqs f)
           ωS).obj (-(natDim X : ℤ))) := by
   have := isNoetherian_of_isAffine_of_isNoetherianRing (S := S)
   have : IsLocallyNoetherian X := LocallyOfFiniteType.isLocallyNoetherian f
-  have : AlgebraicGeometry.IsNoetherian X := isNoetherian_of_locallyOfFiniteType f
+  have : AlgebraicGeometry.IsNoetherian X := AlgebraicGeometry.isNoetherian_of_locallyOfFiniteType f
   have : IsProper (ftsHomToBase f).left := ‹IsProper f›
   have hdual : IsDualizingComplex ωS.obj := isDualizingComplex_of_isTildeModelOn_top hω.1 hmodel
   have hcharts := UpperShriekCharts.hasTopCharts f

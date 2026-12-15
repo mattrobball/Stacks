@@ -26,9 +26,10 @@ containing the image of `P`.
 * [Stacks Project, Tag 0794](https://stacks.math.columbia.edu/tag/0794)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 namespace StacksDraft.UnboundedLeftDerivedFunctor
 
@@ -85,3 +86,4 @@ theorem IsPCellular.map (G : A ⥤ B) [G.Additive] [PreservesFiniteLimits G]
 end StacksDraft.UnboundedLeftDerivedFunctor
 
 end
+end Stacks

@@ -69,9 +69,10 @@ client can use the spelling of the degree that its own indices produce.
 
 @[expose] public section
 
+namespace Stacks
 namespace DGCategory
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe v u r
 
@@ -436,3 +437,4 @@ theorem isTriangulated_yonedaOnK_of_commShiftKIso (CC : ConeSituationIso C)
     (rightModuleConeSituation.{v} C).shift.roundTripCoherent
 
 end DGCategory
+end Stacks

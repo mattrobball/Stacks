@@ -32,7 +32,7 @@ The twisted traces of Frobenius on the rational cohomology of the two sheaves ag
 
 @[expose] public noncomputable section
 
-open CategoryTheory AlgebraicGeometry AlgebraicGeometry.SmallEtale Module Matrix
+open CategoryTheory AlgebraicGeometry _root_.Stacks.AlgebraicGeometry.SmallEtale Module Matrix
 
 universe u
 
@@ -237,30 +237,30 @@ attribute [local instance] padicIntAlgebraOfRat
 
 local notation "𝒪" => integralClosure ℤ_[ℓ] E
 
-variable (B : BigEtaleSite.{u}) (X : B.Scheme) [ConnectedSpace X.obj] (x : GeometricPoint X.obj)
+variable (B : AlgebraicGeometry.BigEtaleSite.{u}) (X : B.Scheme) [ConnectedSpace X.obj] (x : AlgebraicGeometry.GeometricPoint X.obj)
   [∀ (n : ℕ) (S T : B.Scheme) (f : T ⟶ S),
     ((AlgebraicGeometry.smallEtaleBaseChange B f).sheafPushforwardContinuous
       (ModuleCat.{u + 1} (ZMod (ℓ ^ (n + 1))))
-      (SmallEtale.topology B S.obj S.property)
-      (SmallEtale.topology B T.obj T.property)).IsRightAdjoint]
-  [∀ (n : ℕ) (T : B.Scheme) (V : SmallEtale B T.obj T.property),
-    HasWeakSheafify ((SmallEtale.topology B T.obj T.property).over V)
+      (topology B S.obj S.property)
+      (topology B T.obj T.property)).IsRightAdjoint]
+  [∀ (n : ℕ) (T : B.Scheme) (V : AlgebraicGeometry.SmallEtale B T.obj T.property),
+    HasWeakSheafify ((topology B T.obj T.property).over V)
       (ModuleCat.{u + 1} (ZMod (ℓ ^ (n + 1))))]
-  [∀ n : ℕ, HasWeakSheafify (SmallEtale.topology B X.obj X.property)
+  [∀ n : ℕ, HasWeakSheafify (topology B X.obj X.property)
     (ModuleCat.{u + 1} (ZMod (ℓ ^ (n + 1))))]
-  [IsNoetherian X.obj]
+  [AlgebraicGeometry.IsNoetherian X.obj]
 
 local notation "e₀" => canonicalFiniteLocallyConstantAbelianSheafEquivalence B X x
 
-omit [∀ (n : ℕ) (T : B.Scheme) (V : SmallEtale B T.obj T.property),
-    HasWeakSheafify ((SmallEtale.topology B T.obj T.property).over V)
+omit [∀ (n : ℕ) (T : B.Scheme) (V : AlgebraicGeometry.SmallEtale B T.obj T.property),
+    HasWeakSheafify ((topology B T.obj T.property).over V)
       (ModuleCat.{u + 1} (ZMod (ℓ ^ (n + 1))))]
-  [∀ n : ℕ, HasWeakSheafify (SmallEtale.topology B X.obj X.property)
+  [∀ n : ℕ, HasWeakSheafify (topology B X.obj X.property)
     (ModuleCat.{u + 1} (ZMod (ℓ ^ (n + 1))))] in
 /-- Morphisms of the sheaves of representations along equal intertwiners agree. -/
 theorem representationLAdicSheafMap_congr' {r r' : ℕ}
-    {ρ : EtaleFundamentalGroup X.obj x →* GL (Fin r) ℤ_[ℓ]} (hρ : Continuous ρ)
-    {ρ' : EtaleFundamentalGroup X.obj x →* GL (Fin r') ℤ_[ℓ]} (hρ' : Continuous ρ')
+    {ρ : AlgebraicGeometry.EtaleFundamentalGroup X.obj x →* GL (Fin r) ℤ_[ℓ]} (hρ : Continuous ρ)
+    {ρ' : AlgebraicGeometry.EtaleFundamentalGroup X.obj x →* GL (Fin r') ℤ_[ℓ]} (hρ' : Continuous ρ')
     {A A' : Matrix (Fin r') (Fin r) ℤ_[ℓ]} (h : A = A')
     (hA : ∀ g, A * (ρ g).val = (ρ' g).val * A) (hA' : ∀ g, A' * (ρ g).val = (ρ' g).val * A') :
     representationLAdicSheafMap B X x e₀ hρ hρ' A hA =
@@ -269,10 +269,10 @@ theorem representationLAdicSheafMap_congr' {r r' : ℕ}
   rfl
 
 variable {d : ℕ} (b : Basis (Fin d) ℚ_[ℓ] E) {m : ℕ}
-  (σ : EtaleFundamentalGroup X.obj x →* GL (Fin m) E)
+  (σ : AlgebraicGeometry.EtaleFundamentalGroup X.obj x →* GL (Fin m) E)
   (hσ : Continuous (restrictScalarsRep b σ))
   {k : Type u} [Field k] [Fintype k] (f : X.obj ⟶ Spec (.of k))
-  (j : CompactificationOf (Over.mk f)) (kbar : Type u) [Field kbar] [Algebra k kbar]
+  (j : AlgebraicGeometry.CompactificationOf (Over.mk f)) (kbar : Type u) [Field kbar] [Algebra k kbar]
   (p q : ℕ) [Fact p.Prime] [CharP k p] (hcard : Fintype.card k = p ^ q)
 
 /-- **The twisted traces of Frobenius on `ℱ_{Res_b σ}` and on the sheaf of the model of `σ` over
@@ -280,7 +280,7 @@ variable {d : ℕ} (b : Basis (Fin d) ℚ_[ℓ] E) {m : ℕ}
 public theorem trace_rationalIntegralRingHom_restrictScalarsRep_eq_model
     (c : conjIntegralSubring (representationSheafConj B X x (restrictScalarsRep b σ) hσ)
       (restrictScalarsScalarAlgHom b m)) (c' : 𝒪) (hc : (c : E) = (c' : E)) (i : ℤ) (N : ℕ) :
-    haveI := compactSpace_etaleFundamentalGroup X.obj x
+    haveI := AlgebraicGeometry.compactSpace_etaleFundamentalGroup X.obj x
     LinearMap.trace ℚ_[ℓ] _
         ((restrictScalarsRepCoefficientSheaf B X x b σ hσ).rationalIntegralRingHom f j kbar i c ∘ₗ
           (LAdicSheaf.rationalGeometricCompactlySupportedFrobenius B X ℓ f j kbar p q hcard
@@ -295,7 +295,7 @@ public theorem trace_rationalIntegralRingHom_restrictScalarsRep_eq_model
           (LAdicSheaf.rationalGeometricCompactlySupportedFrobenius B X ℓ f j kbar p q hcard
             (representationLAdicSheaf B X x e₀ (modelRestrictScalarsRep b σ hσ)
               (continuous_modelRestrictScalarsRep b σ hσ)) i).hom ^ N) := by
-  have := compactSpace_etaleFundamentalGroup X.obj x
+  have := AlgebraicGeometry.compactSpace_etaleFundamentalGroup X.obj x
   have h1 := continuous_integralModel (restrictScalarsRep b σ) hσ
   have h2 := continuous_modelRestrictScalarsRep b σ hσ
   have hm1 := representationLAdicSheafMap_mul B X x e₀ h1 h2 h1 (latticeChangeMatrix b σ hσ)

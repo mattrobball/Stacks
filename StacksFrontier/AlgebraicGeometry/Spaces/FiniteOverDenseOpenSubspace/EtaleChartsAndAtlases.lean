@@ -13,15 +13,17 @@ representable presheaves on the big fppf site, open subschemes of an object of t
 seen as objects of the site again. These are auxiliary results for **Stacks 0BBC**.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits TopologicalSpace
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.TopologicalSpace
 
 universe u v w
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 attribute [local instance] pointTopology
 attribute [local instance] CategoryTheory.MorphismProperty.relative_isStableUnderBaseChange
@@ -71,7 +73,7 @@ theorem exists_dense_open_isFinite_etale_chart
       localRingDimension B S hS (pointsMap B S hS X f x) = 0 →
         localRingDimension B S hS x = 0)
     (U : BigFppfOver B S hS)
-    (hU : IsAffine ((BigFppfOver.toScheme B S hS).obj U))
+    (hU : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj U))
     (a : yoneda.obj U ⟶ X) (ha : IsEtale B S hS a) :
     letI := pointTopology B S hS Y
     ∃ V : Subfunctor Y, IsOpenSubspace B S hS V ∧
@@ -126,37 +128,37 @@ private theorem finite_of_finite_surjective_affine_atlas
     {X : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
     (hX : IsAlgebraicSpace B S hS X)
     (U V : BigFppfOver B S hS)
-    (hU : IsAffine ((BigFppfOver.toScheme B S hS).obj U))
-    (hV : IsAffine ((BigFppfOver.toScheme B S hS).obj V))
+    (hU : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj U))
+    (hV : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj V))
     (g : yoneda.obj U ⟶ X) (f : X ⟶ yoneda.obj V)
     (hgfin : IsFinite B S hS g)
-    (hgsurj : (MorphismProperty.inverseImage (@Surjective.{u})
+    (hgsurj : (MorphismProperty.inverseImage (@AlgebraicGeometry.Surjective.{u})
       (BigFppfOver.toScheme B S hS)).presheaf g)
-    (hget : (MorphismProperty.inverseImage (@Etale.{u})
+    (hget : (MorphismProperty.inverseImage (@AlgebraicGeometry.Etale.{u})
       (BigFppfOver.toScheme B S hS)).presheaf g)
     (hft : IsLocallyOfFiniteType B S hS f)
     (hcomp : _root_.AlgebraicGeometry.IsFinite ((BigFppfOver.toScheme B S hS).map
       (yoneda.preimage (g ≫ f)))) :
     IsFinite B S hS f := by
-  let : (MorphismProperty.inverseImage (@Surjective.{u})
+  let : (MorphismProperty.inverseImage (@AlgebraicGeometry.Surjective.{u})
       (BigFppfOver.toScheme B S hS)).IsStableUnderBaseChange :=
     inverseImage_stableUnderBaseChange B S hS _
   let : (MorphismProperty.inverseImage (@_root_.AlgebraicGeometry.IsFinite.{u})
       (BigFppfOver.toScheme B S hS)).IsStableUnderBaseChange :=
     inverseImage_stableUnderBaseChange B S hS _
-  let : (MorphismProperty.inverseImage (@Etale.{u})
+  let : (MorphismProperty.inverseImage (@AlgebraicGeometry.Etale.{u})
       (BigFppfOver.toScheme B S hS)).IsStableUnderBaseChange :=
     inverseImage_stableUnderBaseChange B S hS _
   let T := BigFppfOver.toScheme B S hS
-  let : IsAffine (T.obj U) := hU
+  let : AlgebraicGeometry.IsAffine (T.obj U) := hU
   have hgrel := (isFinite_iff_representable B S hS g
     (isAlgebraicSpace_yoneda B S hS U) hX).mp hgfin
   have hflf : (MorphismProperty.inverseImage
-      (@Stacks.Morphisms.IsFiniteLocallyFree.{u} : MorphismProperty Scheme.{u})
+      (@Stacks.Morphisms.IsFiniteLocallyFree.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       T).presheaf g := by
     refine ⟨hget.1, fun a b ξ fst snd hpb ↦ ?_⟩
     have h1 : _root_.AlgebraicGeometry.IsFinite (T.map snd) := hgrel.2.2 ξ fst snd hpb
-    have h2 : Etale (T.map snd) := hget.2 ξ fst snd hpb
+    have h2 : AlgebraicGeometry.Etale (T.map snd) := hget.2 ξ fst snd hpb
     exact (Stacks.Morphisms.isFiniteLocallyFree_iff_isFinite_flat_locallyOfFinitePresentation
       (T.map snd)).mpr ⟨h1, inferInstance, inferInstance⟩
   have hrepX : X.IsRepresentable :=
@@ -172,9 +174,9 @@ private theorem finite_of_finite_surjective_affine_atlas
   have hkl : k ≫ l = yoneda.preimage (g ≫ f) := by
     apply yoneda.map_injective
     simp [Functor.map_comp, hk, hl]
-  have hksurj : Surjective (T.map k) := by
+  have hksurj : AlgebraicGeometry.Surjective (T.map k) := by
     apply (MorphismProperty.relative_map_iff (F := yoneda)
-      (P := MorphismProperty.inverseImage (@Surjective.{u}) T)).mp
+      (P := MorphismProperty.inverseImage (@AlgebraicGeometry.Surjective.{u}) T)).mp
     rw [hk]
     exact MorphismProperty.RespectsIso.postcomp _ e.hom g hgsurj
   have hkfin : _root_.AlgebraicGeometry.IsFinite (T.map k) := by
@@ -184,22 +186,22 @@ private theorem finite_of_finite_surjective_affine_atlas
     rw [hk]
     exact MorphismProperty.RespectsIso.postcomp _ e.hom g hgrel.2
   have : _root_.AlgebraicGeometry.IsFinite (T.map k) := hkfin
-  have : Surjective (T.map k) := hksurj
-  have hW : IsAffine (T.obj W) :=
+  have : AlgebraicGeometry.Surjective (T.map k) := hksurj
+  have hW : AlgebraicGeometry.IsAffine (T.obj W) :=
     Stacks.AffineFromFiniteSurjective.isAffine_of_finite_surjective (T.map k)
-  have hle : (MorphismProperty.inverseImage (@Etale.{u}) T).presheaf e.inv := by
+  have hle : (MorphismProperty.inverseImage (@AlgebraicGeometry.Etale.{u}) T).presheaf e.inv := by
     simpa using MorphismProperty.RespectsIso.postcomp _ e.inv (𝟙 _)
       (presheaf_etale_id B S hS W)
-  have hlft : LocallyOfFiniteType (T.map l) := by
+  have hlft : AlgebraicGeometry.LocallyOfFiniteType (T.map l) := by
     apply hft W V e.inv (𝟙 _) l hle (presheaf_etale_id B S hS V)
     simpa using hl
   have hklfin : _root_.AlgebraicGeometry.IsFinite (T.map k ≫ T.map l) := by
     rw [← Functor.map_comp, hkl]
     exact hcomp
-  let : IsAffine (T.obj W) := hW
-  let : IsAffine (T.obj V) := hV
-  let : Surjective (T.map k) := hksurj
-  let : LocallyOfFiniteType (T.map l) := hlft
+  let : AlgebraicGeometry.IsAffine (T.obj W) := hW
+  let : AlgebraicGeometry.IsAffine (T.obj V) := hV
+  let : AlgebraicGeometry.Surjective (T.map k) := hksurj
+  let : AlgebraicGeometry.LocallyOfFiniteType (T.map l) := hlft
   let : _root_.AlgebraicGeometry.IsFinite (T.map k ≫ T.map l) := hklfin
   let : _root_.AlgebraicGeometry.UniversallyClosed (T.map l) :=
     _root_.AlgebraicGeometry.UniversallyClosed.of_comp_surjective (T.map k) (T.map l)
@@ -214,12 +216,12 @@ theorem finite_of_finite_atlas_and_relation
     {X : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
     (hX : IsAlgebraicSpace B S hS X)
     (U T : BigFppfOver B S hS)
-    (hU : IsAffine ((BigFppfOver.toScheme B S hS).obj U))
-    (hT : IsAffine ((BigFppfOver.toScheme B S hS).obj T))
+    (hU : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj U))
+    (hT : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj T))
     (a : yoneda.obj U ⟶ X) (b : X ⟶ yoneda.obj T)
-    (hasurj : (MorphismProperty.inverseImage (@Surjective.{u})
+    (hasurj : (MorphismProperty.inverseImage (@AlgebraicGeometry.Surjective.{u})
       (BigFppfOver.toScheme B S hS)).presheaf a)
-    (haet : (MorphismProperty.inverseImage (@Etale.{u})
+    (haet : (MorphismProperty.inverseImage (@AlgebraicGeometry.Etale.{u})
       (BigFppfOver.toScheme B S hS)).presheaf a)
     (hb : IsLocallyOfFiniteType B S hS b)
     (hcomp : _root_.AlgebraicGeometry.IsFinite ((BigFppfOver.toScheme B S hS).map
@@ -251,18 +253,18 @@ theorem finite_of_finite_atlas_and_relation
     hasurj haet hb hcomp
 
 lemma finite_selfPullback_fiber_of_isFinite_restrict
-    {U T : Scheme.{u}} (k : U ⟶ T) (V : T.Opens) (η : T)
+    {U T : AlgebraicGeometry.Scheme.{u}} (k : U ⟶ T) (V : T.Opens) (η : T)
     (hηV : η ∈ V) (hfin : _root_.AlgebraicGeometry.IsFinite (k ∣_ V)) :
     ((pullback.snd k k ≫ k) ⁻¹' {η}).Finite := by
   let A := k ⁻¹ᵁ V
-  let O : (pullback k k).Opens :=
+  let O : (Limits.pullback k k).Opens :=
     (pullback.fst k k ⁻¹ᵁ A) ⊓ (pullback.snd k k ⁻¹ᵁ A)
-  have sq := Scheme.Hom.isPullback_resLE (IsPullback.of_hasPullback k k)
+  have sq := AlgebraicGeometry.Scheme.Hom.isPullback_resLE (IsPullback.of_hasPullback k k)
     (US := V) (UT := A) (UX := A) le_rfl le_rfl (UY := O) rfl
   let b := (pullback.snd k k).resLE A O (by intro x hx; exact hx.2)
   have hb : _root_.AlgebraicGeometry.IsFinite b := by
     apply MorphismProperty.of_isPullback (P := @_root_.AlgebraicGeometry.IsFinite) sq
-    simpa only [A, Scheme.Hom.resLE_eq_morphismRestrict] using hfin
+    simpa only [A, AlgebraicGeometry.Scheme.Hom.resLE_eq_morphismRestrict] using hfin
   let := hb
   let : _root_.AlgebraicGeometry.IsFinite (k ∣_ V) := hfin
   have hf := (b ≫ (k ∣_ V)).finite_preimage_singleton ⟨η, hηV⟩
@@ -270,16 +272,16 @@ lemma finite_selfPullback_fiber_of_isFinite_restrict
   intro x hx
   have hx' : k (pullback.snd k k x) = η := hx
   have hfst : k (pullback.fst k k x) = η := by
-    rw [← Scheme.Hom.comp_apply, pullback.condition, Scheme.Hom.comp_apply]
+    rw [← AlgebraicGeometry.Scheme.Hom.comp_apply, pullback.condition, AlgebraicGeometry.Scheme.Hom.comp_apply]
     exact hx'
   have hxO : x ∈ O := ⟨by change k (pullback.fst k k x) ∈ V; rwa [hfst],
     by change k (pullback.snd k k x) ∈ V; rwa [hx']⟩
   refine ⟨⟨x, hxO⟩, ?_, rfl⟩
   apply Subtype.ext
   change ((b ≫ (k ∣_ V)) ≫ V.ι) ⟨x, hxO⟩ = η
-  rw [Category.assoc, morphismRestrict_ι, ← Category.assoc]
+  rw [Category.assoc, AlgebraicGeometry.morphismRestrict_ι, ← Category.assoc]
   change (((pullback.snd k k).resLE A O _ ≫ A.ι) ≫ k) ⟨x, hxO⟩ = η
-  rw [Scheme.Hom.resLE_comp_ι]
+  rw [AlgebraicGeometry.Scheme.Hom.resLE_comp_ι]
   exact hx'
 
 lemma kernelPair_baseChange {C : Type*} [Category C] [HasPullbacks C]
@@ -298,14 +300,14 @@ lemma kernelPair_baseChange {C : Type*} [Category C] [HasPullbacks C]
   exact hs'.of_right hw.symm (IsPullback.of_hasPullback a a)
 
 lemma finite_pullback_of_range_subset_open
-    {R T A : Scheme.{u}} (l : R ⟶ T) (c : A ⟶ T) (D : T.Opens)
+    {R T A : AlgebraicGeometry.Scheme.{u}} (l : R ⟶ T) (c : A ⟶ T) (D : T.Opens)
     (hfin : _root_.AlgebraicGeometry.IsFinite (l ∣_ D))
     (hc : Set.range c.base ⊆ Set.range D.ι.base) :
     _root_.AlgebraicGeometry.IsFinite (pullback.snd l c) := by
   let b := AlgebraicGeometry.IsOpenImmersion.lift D.ι c hc
   have hb : b ≫ D.ι = c := AlgebraicGeometry.IsOpenImmersion.lift_fac D.ι c hc
   have sq := (IsPullback.of_hasPullback (l ∣_ D) b).paste_horiz
-    (isPullback_morphismRestrict l D).flip
+    (AlgebraicGeometry.isPullback_morphismRestrict l D).flip
   have sq' : IsPullback (pullback.fst (l ∣_ D) b ≫ (l ⁻¹ᵁ D).ι)
       (pullback.snd (l ∣_ D) b) l c := by simpa only [hb] using sq
   let := hfin
@@ -359,3 +361,4 @@ theorem finite_pullback_yoneda_of_scheme
 end AlgebraicGeometry.Space
 
 end
+end Stacks

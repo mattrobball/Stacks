@@ -30,13 +30,15 @@ substacks of `Curves^{DM}` and are Deligne–Mumford stacks.
 * [Stacks Project, Tag 0E7A](https://stacks.math.columbia.edu/tag/0E7A)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe w u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 variable {B : BigFppfSite.{u}} {hZ : B.Contains integerBase}
 
@@ -83,6 +85,7 @@ theorem isOpenCurvesLocus_isStableCurveFamilyOfFibreGenus_of_hasStableFibres (g 
 end AlgebraicGeometry
 
 namespace AlgebraicGeometry.curvesSmall
+open scoped _root_.AlgebraicGeometry
 
 variable {B : BigFppfSite.{u}} {hZ : B.Contains integerBase}
   (h : Stack.IsAlgebraicStack.{u, w} B integerBase hZ (curvesFiberedCategory B hZ).val)
@@ -133,3 +136,4 @@ theorem exists_curvesDM_moduliStableCurves_le_and_isDeligneMumfordStack_of_hasSt
 end AlgebraicGeometry.curvesSmall
 
 end
+end Stacks

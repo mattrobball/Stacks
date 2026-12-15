@@ -200,6 +200,7 @@ and `X'_Z` as `X_Z ×_X X'`, as the source's proof presents them.
 * [Stacks Project, Tag 03XH](https://stacks.math.columbia.edu/tag/03XH)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.modulePushforward_additive
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify_over
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasWeakSheafify_over
@@ -207,13 +208,14 @@ attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsL
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- The abelian structure of the `𝒪_X`-modules with sections in the universe of the schemes,
 written out instead of being found by instance search.
@@ -270,10 +272,10 @@ applies with no hypothesis beyond the ones Stacks 0CVL itself carries. -/
 theorem exists_iso_weaklyAssociatedPoints_subset_relativeWeaklyAssociatedPoints
     {X Y : AlgebraicSpaces B S hS} (f : X ⟶ Y)
     (hf : IsLocallyOfFiniteType B S hS f.hom) (F : Modules.{u, u} B S hS X.obj X.property)
-    [F.IsQuasicoherentOnSite] [F.IsFiniteType] (hF : IsFlatOver B S hS X.property f.hom F) :
+    [(SheafOfModules.IsQuasicoherentOnSite F)] [F.IsFiniteType] (hF : IsFlatOver B S hS X.property f.hom F) :
     ∃ G : Modules.{u, u} B S hS X.obj X.property, Nonempty (F ≅ G) ∧
       weaklyAssociatedPoints B S hS X G ⊆ relativeWeaklyAssociatedPoints B S hS f F := by
-  have : (𝟙_ (Modules.{u, u} B S hS Y.obj Y.property)).IsQuasicoherentOnSite := by
+  have : (SheafOfModules.IsQuasicoherentOnSite (𝟙_ (Modules.{u, u} B S hS Y.obj Y.property))) := by
     rw [modulesTensorUnit_eq]; infer_instance
   refine ⟨F ⊗ (modulePullback B S hS f).obj (𝟙_ (Modules.{u, u} B S hS Y.obj Y.property)),
     ⟨(tensorModulePullbackUnitIso B S hS f F).symm⟩, ?_⟩
@@ -292,7 +294,7 @@ Stacks 0CTZ in both directions. -/
 theorem weaklyAssociatedPoints_subset_relativeWeaklyAssociatedPoints
     {X Y : AlgebraicSpaces B S hS} (f : X ⟶ Y)
     (hf : IsLocallyOfFiniteType B S hS f.hom) (F : Modules.{u, u} B S hS X.obj X.property)
-    [F.IsQuasicoherentOnSite] [F.IsFiniteType] (hF : IsFlatOver B S hS X.property f.hom F) :
+    [(SheafOfModules.IsQuasicoherentOnSite F)] [F.IsFiniteType] (hF : IsFlatOver B S hS X.property f.hom F) :
     weaklyAssociatedPoints B S hS X F ⊆ relativeWeaklyAssociatedPoints B S hS f F := by
   obtain ⟨G, ⟨e⟩, hG⟩ :=
     exists_iso_weaklyAssociatedPoints_subset_relativeWeaklyAssociatedPoints B S hS f hf F hF
@@ -309,8 +311,8 @@ variable {F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
 
 /-- The field extension from the field of a field-valued point to its algebraic closure. -/
 noncomputable abbrev algClosureSpecMapOfFieldValuedPoint (q : FieldValuedPoint B S hS F) :
-    Spec (.of (AlgebraicClosure q.carrier)) ⟶ Spec (.of q.carrier) :=
-  Spec.map (CommRingCat.ofHom (algebraMap q.carrier (AlgebraicClosure q.carrier)))
+    AlgebraicGeometry.Spec (.of (AlgebraicClosure q.carrier)) ⟶ AlgebraicGeometry.Spec (.of q.carrier) :=
+  AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap q.carrier (AlgebraicClosure q.carrier)))
 
 /-- The object of the site given by the algebraic closure of the field of a field-valued
 point, over the base through the point's own structure morphism. -/
@@ -436,7 +438,7 @@ point of `X'` over a point of `|X'|` above it. -/
 theorem isZero_of_comp_unit_eq_zero
     {X' X Y : AlgebraicSpaces B S hS} (f : X ⟶ Y) (g : X' ⟶ X)
     (hf : IsLocallyOfFiniteType B S hS f.hom) (hg : IsFlat B S hS g.hom)
-    (F : Modules.{u, u} B S hS X.obj X.property) [F.IsQuasicoherentOnSite] [F.IsFiniteType]
+    (F : Modules.{u, u} B S hS X.obj X.property) [(SheafOfModules.IsQuasicoherentOnSite F)] [F.IsFiniteType]
     (hF : IsFlatOver B S hS X.property f.hom F)
     (hass : relativeWeaklyAssociatedPoints B S hS f F ⊆
       Set.range (pointsMap B S hS X'.obj g.hom))
@@ -475,7 +477,7 @@ hypotheses are the tag's own. -/
 theorem mono_unit_of_relativeWeaklyAssociatedPoints_subset_range
     {X' X Y : AlgebraicSpaces B S hS} (f : X ⟶ Y) (g : X' ⟶ X)
     (hf : IsLocallyOfFiniteType B S hS f.hom) (hg : IsFlat B S hS g.hom)
-    (F : Modules.{u, u} B S hS X.obj X.property) [F.IsQuasicoherentOnSite] [F.IsFiniteType]
+    (F : Modules.{u, u} B S hS X.obj X.property) [(SheafOfModules.IsQuasicoherentOnSite F)] [F.IsFiniteType]
     (hF : IsFlatOver B S hS X.property f.hom F)
     (hass : relativeWeaklyAssociatedPoints B S hS f F ⊆
       Set.range (pointsMap B S hS X'.obj g.hom)) :
@@ -509,13 +511,13 @@ theorem mono_unit_baseChange_of_relativeWeaklyAssociatedPoints_subset_range
     (p : XZ ⟶ X) (fZ : XZ ⟶ Z) (q : X'Z ⟶ X') (gZ : X'Z ⟶ XZ)
     (hp : IsPullback p fZ f h) (hq : IsPullback q gZ g p)
     (hf : IsLocallyOfFiniteType B S hS f.hom) (hg : IsFlat B S hS g.hom)
-    (F : Modules.{u, u} B S hS X.obj X.property) [F.IsQuasicoherentOnSite] [F.IsFiniteType]
+    (F : Modules.{u, u} B S hS X.obj X.property) [(SheafOfModules.IsQuasicoherentOnSite F)] [F.IsFiniteType]
     (hF : IsFlatOver B S hS X.property f.hom F)
     (hass : relativeWeaklyAssociatedPoints B S hS f F ⊆
       Set.range (pointsMap B S hS X'.obj g.hom)) :
     Mono ((modulePullbackAdjunction B S hS gZ).unit.app
       ((modulePullback B S hS p).obj F)) := by
-  have : ((modulePullback B S hS p).obj F).IsQuasicoherentOnSite :=
+  have : (SheafOfModules.IsQuasicoherentOnSite ((modulePullback B S hS p).obj F)) :=
     isQuasicoherentOnSite_modulePullback_of_isQuasicoherentOnSite B S hS p F inferInstance
   have : ((modulePullback B S hS p).obj F).IsFiniteType :=
     Stacks.SheafOfModules.isFiniteType_of_isFiniteTypeOnSite _
@@ -535,3 +537,4 @@ theorem mono_unit_baseChange_of_relativeWeaklyAssociatedPoints_subset_range
 end AlgebraicGeometry.Space
 
 end
+end Stacks

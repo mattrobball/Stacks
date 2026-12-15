@@ -126,17 +126,19 @@ instance does not match the goal and the search diverges.
 * [Stacks Project, Tag 01U8](https://stacks.math.columbia.edu/tag/01U8)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- The inverse image of a sheaf of modules along an isomorphism of schemes over a common
 target is flat over that target exactly when the module is. -/
-theorem isFlatOver_pullbackIso_iff {A A' Z : Scheme.{u}} (ε : A ≅ A') (s : A' ⟶ Z)
+theorem isFlatOver_pullbackIso_iff {A A' Z : AlgebraicGeometry.Scheme.{u}} (ε : A ≅ A') (s : A' ⟶ Z)
     (N : SheafOfModules.{u} (structureSheafRing A'.toRingedSpace))
     (hN : N.IsQuasicoherent) :
     AlgebraicGeometry.IsFlatOver (ε.hom ≫ s).toLRSHom.toShHom
@@ -151,14 +153,14 @@ theorem isFlatOver_pullbackIso_iff {A A' Z : Scheme.{u}} (ε : A ≅ A') (s : A'
       (modulePullback_isFlatOver (f := ε.hom ≫ s) (g := 𝟙 Z) (g' := ε.inv) (f' := s)
         (IsPullback.of_horiz_isIso ⟨by simp⟩) _ h)
     exact (schemeModulePullbackCompIso ε.inv ε.hom).app N ≪≫
-      (Scheme.Modules.pullbackCongr ε.inv_hom_id).app N ≪≫
-      (Scheme.Modules.pullbackId A').app N
+      (AlgebraicGeometry.Scheme.Modules.pullbackCongr ε.inv_hom_id).app N ≪≫
+      (AlgebraicGeometry.Scheme.Modules.pullbackId A').app N
   · exact modulePullback_isFlatOver (f := s) (g := 𝟙 Z) (g' := ε.hom) (f' := ε.hom ≫ s)
       (IsPullback.of_horiz_isIso ⟨by simp⟩) N h
 
 /-- `isFlatOver_pullbackIso_iff` with the structure morphism of the source presented through the
 isomorphism. -/
-theorem isFlatOver_pullbackIso_iff' {A A' Z : Scheme.{u}} (ε : A ≅ A') (s : A ⟶ Z) (s' : A' ⟶ Z)
+theorem isFlatOver_pullbackIso_iff' {A A' Z : AlgebraicGeometry.Scheme.{u}} (ε : A ≅ A') (s : A ⟶ Z) (s' : A' ⟶ Z)
     (hs : ε.hom ≫ s' = s)
     (N : SheafOfModules.{u} (structureSheafRing A'.toRingedSpace))
     (hN : N.IsQuasicoherent) :
@@ -171,14 +173,15 @@ theorem isFlatOver_pullbackIso_iff' {A A' Z : Scheme.{u}} (ε : A ≅ A') (s : A
 end AlgebraicGeometry
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 namespace FlatnessSituation
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-- The module `F_T` is quasi-coherent on the site. -/
 private theorem isQuasicoherentOnSite_baseChangeModule (D : FlatnessSituation.{u} B S hS)
-    (T : SchemesOver D.Y) : (D.baseChangeModule T).IsQuasicoherentOnSite :=
+    (T : SchemesOver D.Y) : (SheafOfModules.IsQuasicoherentOnSite (D.baseChangeModule T)) :=
   isQuasicoherentOnSite_modulePullback_of_isQuasicoherentOnSite B S hS
     (baseChangeProjection D.f T) D.F D.quasicoherent
 
@@ -228,7 +231,7 @@ def chartDiagram (C : TestChart D T) :
 
 /-- The chart of a test chart is surjective in the sense of presheaves. -/
 private theorem presheafSurjective_chart (C : TestChart D T) :
-    (MorphismProperty.inverseImage (@AlgebraicGeometry.Surjective.{u} : MorphismProperty Scheme.{u})
+    (MorphismProperty.inverseImage (@AlgebraicGeometry.Surjective.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf C.chart :=
   (presheafSurjective_iff_isSurjective_yoneda B S hS _ (baseChangeSpace D.f T).property C.obj
     C.chart).mpr C.surjective
@@ -264,7 +267,7 @@ instance : HasPullbacks (BigFppfOver B S hS) := inferInstance
 /-- The chart of `X_{T'}` obtained by base changing a test chart of `X_T` along a morphism
 `T' ⟶ T` of test schemes. -/
 def bcChart (C : TestChart D T) (g : T' ⟶ T) :
-    yoneda.obj (pullback C.down g.left) ⟶ (baseChangeSpace D.f T').obj :=
+    yoneda.obj (Limits.pullback C.down g.left) ⟶ (baseChangeSpace D.f T').obj :=
   (AlgebraicSpaces.isPullback_hom B S hS (isPullback_baseChangeMap D.f g)).lift
     (yoneda.map (pullback.fst C.down g.left) ≫ C.chart)
     (yoneda.map (pullback.snd C.down g.left))
@@ -303,7 +306,7 @@ theorem isPullback_bcChart (C : TestChart D T) (g : T' ⟶ T) :
 /-- The base-changed chart is étale. -/
 theorem bcChart_etale (C : TestChart D T) (g : T' ⟶ T) : IsEtale B S hS (C.bcChart g) := by
   have : (MorphismProperty.presheaf (MorphismProperty.inverseImage
-      (@AlgebraicGeometry.Etale.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS))).IsStableUnderBaseChange :=
     MorphismProperty.relative_isStableUnderBaseChange _
   exact (isEtale_iff_presheaf_of_yoneda B S hS _).mpr
@@ -314,7 +317,7 @@ theorem bcChart_etale (C : TestChart D T) (g : T' ⟶ T) : IsEtale B S hS (C.bcC
 theorem bcChart_surjective (C : TestChart D T) (g : T' ⟶ T) :
     IsSurjective B S hS (C.bcChart g) := by
   have : (MorphismProperty.presheaf (MorphismProperty.inverseImage
-      (@AlgebraicGeometry.Surjective.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.Surjective.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS))).IsStableUnderBaseChange :=
     MorphismProperty.relative_isStableUnderBaseChange _
   exact (presheafSurjective_iff_isSurjective_yoneda B S hS _ (baseChangeSpace D.f T').property _
@@ -323,7 +326,7 @@ theorem bcChart_surjective (C : TestChart D T) (g : T' ⟶ T) :
 
 /-- The base change of a test chart along a morphism of test schemes. -/
 def baseChange (C : TestChart D T) (g : T' ⟶ T) : TestChart D T' where
-  obj := pullback C.down g.left
+  obj := Limits.pullback C.down g.left
   chart := C.bcChart g
   down := pullback.snd C.down g.left
   etale := C.bcChart_etale g
@@ -333,7 +336,7 @@ def baseChange (C : TestChart D T) (g : T' ⟶ T) : TestChart D T' where
 /-- The chart restriction of `F_{T'}` to the base-changed chart is the Zariski inverse image of
 the chart restriction of `F_T`. -/
 def restrictToChartBaseChange (C : TestChart D T) (g : T' ⟶ T) :
-    (Scheme.Modules.pullback ((BigFppfOver.toScheme B S hS).map
+    (AlgebraicGeometry.Scheme.Modules.pullback ((BigFppfOver.toScheme B S hS).map
         (pullback.fst C.down g.left))).obj
         (restrictToChart B S hS (baseChangeSpace D.f T).property (D.baseChangeModule T)
           (etaleChartOfIsEtale B S hS C.chart C.etale)) ≅
@@ -375,8 +378,8 @@ pullback-preserving functor to schemes. -/
 /-- The comparison isomorphism between the scheme of the fibre product of a test chart with a
 test scheme, formed in the site, and the fibre product of their schemes, formed in schemes. -/
 def bcSchemeIso (C : TestChart D T) (g : T' ⟶ T) :
-    (BigFppfOver.toScheme B S hS).obj (pullback C.down g.left) ≅
-      pullback ((BigFppfOver.toScheme B S hS).map C.down)
+    (BigFppfOver.toScheme B S hS).obj (Limits.pullback C.down g.left) ≅
+      Limits.pullback ((BigFppfOver.toScheme B S hS).map C.down)
         ((BigFppfOver.toScheme B S hS).map g.left) :=
   PreservesPullback.iso (BigFppfOver.toScheme B S hS) C.down g.left
 
@@ -400,13 +403,13 @@ theorem bcSchemeIso_hom_snd (C : TestChart D T) (g : T' ⟶ T) :
 the comparison isomorphism is pulling it back along the first projection of the fibre product
 formed in the site. -/
 def bcPullbackCompIso (C : TestChart D T) (g : T' ⟶ T) :
-    (Scheme.Modules.pullback (C.bcSchemeIso g).hom).obj
-        ((Scheme.Modules.pullback (pullback.fst
+    (AlgebraicGeometry.Scheme.Modules.pullback (C.bcSchemeIso g).hom).obj
+        ((AlgebraicGeometry.Scheme.Modules.pullback (pullback.fst
             ((BigFppfOver.toScheme B S hS).map C.down)
             ((BigFppfOver.toScheme B S hS).map g.left))).obj
           (restrictToChart B S hS (baseChangeSpace D.f T).property (D.baseChangeModule T)
             (etaleChartOfIsEtale B S hS C.chart C.etale))) ≅
-      (Scheme.Modules.pullback ((BigFppfOver.toScheme B S hS).map
+      (AlgebraicGeometry.Scheme.Modules.pullback ((BigFppfOver.toScheme B S hS).map
           (pullback.fst C.down g.left))).obj
         (restrictToChart B S hS (baseChangeSpace D.f T).property (D.baseChangeModule T)
           (etaleChartOfIsEtale B S hS C.chart C.etale)) := by
@@ -420,8 +423,8 @@ def bcPullbackCompIso (C : TestChart D T) (g : T' ⟶ T) :
 along the comparison isomorphism and the first projection of the fibre product formed in
 schemes, of the chart restriction of `F_T`. -/
 def bcModuleIso (C : TestChart D T) (g : T' ⟶ T) :
-    (Scheme.Modules.pullback (C.bcSchemeIso g).hom).obj
-        ((Scheme.Modules.pullback (pullback.fst
+    (AlgebraicGeometry.Scheme.Modules.pullback (C.bcSchemeIso g).hom).obj
+        ((AlgebraicGeometry.Scheme.Modules.pullback (pullback.fst
             ((BigFppfOver.toScheme B S hS).map C.down)
             ((BigFppfOver.toScheme B S hS).map g.left))).obj
           (restrictToChart B S hS (baseChangeSpace D.f T).property (D.baseChangeModule T)
@@ -434,13 +437,13 @@ def bcModuleIso (C : TestChart D T) (g : T' ⟶ T) :
 schemes is quasi-coherent. -/
 theorem isQuasicoherent_bcPullbackModule (C : TestChart D T) (g : T' ⟶ T) :
     SheafOfModules.IsQuasicoherent
-      ((Scheme.Modules.pullback (pullback.fst
+      ((AlgebraicGeometry.Scheme.Modules.pullback (pullback.fst
           ((BigFppfOver.toScheme B S hS).map C.down)
           ((BigFppfOver.toScheme B S hS).map g.left))).obj
         (restrictToChart B S hS (baseChangeSpace D.f T).property (D.baseChangeModule T)
           (etaleChartOfIsEtale B S hS C.chart C.etale))) := by
   have : SheafOfModules.IsQuasicoherent
-      (R := _root_.structureSheafRing
+      (R := structureSheafRing
         ((BigFppfOver.toScheme B S hS).obj C.obj).toRingedSpace)
       (restrictToChart B S hS (baseChangeSpace D.f T).property (D.baseChangeModule T)
         (etaleChartOfIsEtale B S hS C.chart C.etale)) :=
@@ -464,7 +467,7 @@ theorem isFlatAfterBaseChange_baseChange_iff (C : TestChart D T) (g : T' ⟶ T) 
       AlgebraicGeometry.IsFlatOver
         (pullback.snd ((BigFppfOver.toScheme B S hS).map C.down)
           ((BigFppfOver.toScheme B S hS).map g.left)).toLRSHom.toShHom
-        ((Scheme.Modules.pullback (pullback.fst
+        ((AlgebraicGeometry.Scheme.Modules.pullback (pullback.fst
             ((BigFppfOver.toScheme B S hS).map C.down)
             ((BigFppfOver.toScheme B S hS).map g.left))).obj
           (restrictToChart B S hS (baseChangeSpace D.f T).property (D.baseChangeModule T)
@@ -483,3 +486,4 @@ end FlatnessSituation
 end AlgebraicGeometry.Space
 
 end
+end Stacks

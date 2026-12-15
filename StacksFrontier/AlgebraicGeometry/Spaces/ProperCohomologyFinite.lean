@@ -58,18 +58,20 @@ injective resolution is involved; the transport holds in every degree at once.
 * [Stacks Project, Tag 02O5](https://stacks.math.columbia.edu/tag/02O5)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u w
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 variable (A : Type u) [CommRing A] (B : BigFppfSite.{u})
-    (hA : B.Contains (Spec (.of A)))
-    (X : (BigFppfOver B (Spec (.of A)) hA)ᵒᵖ ⥤ Type u)
-    (hX : IsAlgebraicSpace B (Spec (.of A)) hA X)
+    (hA : B.Contains (AlgebraicGeometry.Spec (.of A)))
+    (X : (BigFppfOver B (AlgebraicGeometry.Spec (.of A)) hA)ᵒᵖ ⥤ Type u)
+    (hX : IsAlgebraicSpace B (AlgebraicGeometry.Spec (.of A)) hA X)
 
 /-- For a Noetherian ring `A`, a proper algebraic space `X` over `Spec A` and a coherent
 `𝒪_X`-module `F`, if `Hⁱ(X, F)` vanishes for `i ≥ N` and is a finite `A`-module for `i < N`,
@@ -78,9 +80,9 @@ proof.  Without the hypotheses `hvan` and `hlt` this is [Stacks, Tag 08AS],
 `AlgebraicGeometry.Space.moduleFinite_cohomologyOverBase_of_isProper_of_isCoherent`. -/
 theorem moduleFinite_cohomologyOverBase_of_isProper [IsNoetherianRing A]
     (f : X ⟶ CategoryTheory.yoneda.obj (baseObject A B hA))
-    (_hf : IsProper B (Spec (.of A)) hA f)
-    (F : Modules.{u, max (u + 1) w} B (Spec (.of A)) hA X hX)
-    [IsCoherent B (Spec (.of A)) hA X hX F] (N : ℕ)
+    (_hf : IsProper B (AlgebraicGeometry.Spec (.of A)) hA f)
+    (F : Modules.{u, max (u + 1) w} B (AlgebraicGeometry.Spec (.of A)) hA X hX)
+    [IsCoherent B (AlgebraicGeometry.Spec (.of A)) hA X hX F] (N : ℕ)
     (hvan : ∀ i, N ≤ i → Limits.IsZero (cohomologyOverBase.{u, w} A B hA X hX F i))
     (hlt : ∀ i < N, Module.Finite A (cohomologyOverBase.{u, w} A B hA X hX F i)) (i : ℕ) :
     Module.Finite A (cohomologyOverBase.{u, w} A B hA X hX F i) := by
@@ -97,12 +99,12 @@ Both constituents of `AlgebraicGeometry.Space.cohomologyOverBase` are functors �
 global sections of the small étale ringed site, and restriction of scalars along
 `AlgebraicGeometry.Space.baseRingHom` — so this is `CategoryTheory.Functor.mapIso` applied
 twice. -/
-def cohomologyOverBaseIso {M N : Modules.{u, max (u + 1) w} B (Spec (.of A)) hA X hX}
+def cohomologyOverBaseIso {M N : Modules.{u, max (u + 1) w} B (AlgebraicGeometry.Spec (.of A)) hA X hX}
     (e : M ≅ N) (i : ℕ) :
     cohomologyOverBase.{u, w} A B hA X hX M i ≅ cohomologyOverBase.{u, w} A B hA X hX N i :=
   (ModuleCat.restrictScalars (baseRingHom A B hA X hX)).mapIso
     ((Stacks.Cohomology.SiteModules.globalModuleCohomology.{u + 1, u, u, max (u + 1) w}
-      ((Stacks.SheafOfModules.Tensor.ringSheaf (smallEtaleRingedSite B (Spec (.of A)) hA X hX).O))
+      ((Stacks.SheafOfModules.Tensor.ringSheaf (smallEtaleRingedSite B (AlgebraicGeometry.Spec (.of A)) hA X hX).O))
           i).mapIso e)
 
 /-- **Finiteness of cohomology over the base ring is invariant under isomorphism of the
@@ -114,7 +116,7 @@ is unconditional: no Noetherian hypothesis on `A`, no morphism `X ⟶ Spec A`, n
 no coherence enter.  The isomorphism of `A`-modules is
 `AlgebraicGeometry.Space.cohomologyOverBaseIso`, read as a linear equivalence. -/
 theorem moduleFinite_cohomologyOverBase_of_iso
-    {M N : Modules.{u, max (u + 1) w} B (Spec (.of A)) hA X hX} (e : M ≅ N) (i : ℕ)
+    {M N : Modules.{u, max (u + 1) w} B (AlgebraicGeometry.Spec (.of A)) hA X hX} (e : M ≅ N) (i : ℕ)
     [Module.Finite A (cohomologyOverBase.{u, w} A B hA X hX M i)] :
     Module.Finite A (cohomologyOverBase.{u, w} A B hA X hX N i) :=
   Module.Finite.equiv (cohomologyOverBaseIso.{u, w} A B hA X hX e i).toLinearEquiv
@@ -122,3 +124,4 @@ theorem moduleFinite_cohomologyOverBase_of_iso
 end AlgebraicGeometry.Space
 
 end
+end Stacks

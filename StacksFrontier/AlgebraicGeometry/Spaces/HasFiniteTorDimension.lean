@@ -27,20 +27,22 @@ Stacks 0DKI holds, and the ring-level hypothesis of Stacks 0E4S (2).
   dimension (Tor dimension `0`).
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 /- The standard model of the derived category: the derived functors this file uses (derived
 pullback, pushforward, tensor product and internal Hom on ringed sites and topoi) are stated
 on it, so the statements here must be too. -/
 attribute [local instance 10000] HasDerivedCategory.standard
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-- **A morphism of algebraic spaces of finite Tor dimension**, in étale-local form: for every
 commutative square `V' ⟶ V` over `g : Y' ⟶ Y` of affine étale charts `V' ⟶ Y'`, `V ⟶ Y`, the
@@ -48,8 +50,8 @@ ring map `Γ(V, 𝒪) ⟶ Γ(V', 𝒪)` has finite Tor dimension. -/
 structure HasFiniteTorDimension {Y Y' : AlgebraicSpaces B S hS} (g : Y' ⟶ Y) : Prop where
   /-- The ring maps of the affine étale chart squares over `g` have finite Tor dimension. -/
   hasFiniteTorDimensionRingHom :
-    ∀ (V V' : BigFppfOver B S hS) [IsAffine ((BigFppfOver.toScheme B S hS).obj V)]
-      [IsAffine ((BigFppfOver.toScheme B S hS).obj V')]
+    ∀ (V V' : BigFppfOver B S hS) [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj V)]
+      [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj V')]
       (b : (⟨yoneda.obj V, isAlgebraicSpace_yoneda B S hS V⟩ : AlgebraicSpaces B S hS) ⟶ Y)
       (c : (⟨yoneda.obj V', isAlgebraicSpace_yoneda B S hS V'⟩ : AlgebraicSpaces B S hS) ⟶ Y')
       (g₀ : V' ⟶ V), IsEtale B S hS b.hom → IsEtale B S hS c.hom →
@@ -71,12 +73,13 @@ theorem hasFiniteTorDimensionRingHom_of_flat {R R' : Type u} [CommRing R] [CommR
 theorem HasFiniteTorDimension.of_isFlat {Y Y' : AlgebraicSpaces B S hS} {g : Y' ⟶ Y}
     (hg : IsFlat B S hS g.hom) : HasFiniteTorDimension g where
   hasFiniteTorDimensionRingHom V V' _ _ b c g₀ hb hc h := by
-    have hfl : Flat ((BigFppfOver.toScheme B S hS).map g₀) :=
+    have hfl : AlgebraicGeometry.Flat ((BigFppfOver.toScheme B S hS).map g₀) :=
       hg V' V c.hom b.hom g₀ ((isEtale_iff_presheaf_of_yoneda B S hS c.hom).1 hc)
         ((isEtale_iff_presheaf_of_yoneda B S hS b.hom).1 hb) (congrArg (fun k => k.hom) h)
     exact hasFiniteTorDimensionRingHom_of_flat _
-      (HasRingHomProperty.appTop (P := @Flat) _ hfl)
+      (AlgebraicGeometry.HasRingHomProperty.appTop (P := @AlgebraicGeometry.Flat) _ hfl)
 
 end AlgebraicGeometry.Space
 
 end
+end Stacks

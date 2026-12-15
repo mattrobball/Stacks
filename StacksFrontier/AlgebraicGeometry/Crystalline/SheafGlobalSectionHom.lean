@@ -45,10 +45,11 @@ are morphisms of sheaves applied to `x`.
 * [Stacks Project, Tag 07J5](https://stacks.math.columbia.edu/tag/07J5)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory AlgebraicGeometry Opposite TopologicalSpace MonoidalCategory
-open scoped TensorProduct
+open _root_.CategoryTheory _root_.AlgebraicGeometry Opposite _root_.TopologicalSpace MonoidalCategory
+open scoped _root_.TensorProduct
 
 universe u
 
@@ -199,3 +200,4 @@ end Crystalline
 end
 
 end
+end Stacks

@@ -26,6 +26,7 @@ every perfect `E`, with [Stacks, Tag 0CWH] (`K` being bounded above by [Stacks, 
   [Stacks, Tag 0CX6] (1) holds.
 -/
 
+namespace Stacks
 attribute [local instance]
   AlgebraicGeometry.Space.FlatSheafExistenceSituation.hasProduct_derivedSystem
 attribute [local instance] AlgebraicGeometry.Space.additive_shiftFunctor_spaceDerivedCategory
@@ -42,11 +43,12 @@ attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsL
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Pretriangulated Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.Pretriangulated _root_.Opposite _root_.CategoryTheory.Pretriangulated.Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [-instance] Stacks.ModulesOnACategory.ChaoticComparison.sheafOfModules_hasDerivedCategory
 
@@ -71,13 +73,13 @@ theorem isRelativelyPseudoCoherent_coheratorObj_of_ringIsPerfect
       (spaceQuasicoherentProp D.B D.S D.containsLimitBase D.X.left).FullSubcategory}
     (adj : (spaceQuasicoherentProp D.B D.S D.containsLimitBase D.X.left).ι ⊣ DQ)
     (L : spaceDerivedCategory D.B D.S D.containsLimitBase D.X.left)
-    (hL : IsDerivedLimit D.derivedSystem L)
+    (hL : CategoryTheory.Pretriangulated.IsDerivedLimit D.derivedSystem L)
     (h : ∀ E : spaceDerivedCategory D.B D.S D.containsLimitBase D.X.left,
       spaceIsPerfect D.B D.S D.containsLimitBase D.X.left E →
         StacksDraft.ringIsPerfect (D.limitTensorSections DQ L E)) :
     IsRelativelyPseudoCoherent D.B D.S D.containsLimitBase D.X.left.obj D.X.left.property
       D.X.hom.hom D.isLocallyOfFiniteType_structureMorphism (D.coheratorObj DQ L) := by
-  have : IsAffine ((BigFppfOver.toScheme D.B D.S D.containsLimitBase).obj
+  have : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme D.B D.S D.containsLimitBase).obj
       (baseSiteObj D.B D.S D.containsLimitBase)) := D.isAffine_limitBaseObject
   obtain ⟨-, -, h0CX5, -⟩ := D.derivedLimit_bounded
   obtain ⟨-, -, c, hc⟩ := h0CX5 DQ adj L hL
@@ -108,9 +110,9 @@ theorem isRelativelyPseudoCoherent_coheratorObj_of_ringIsPerfect
     (DerivedChow.toBase D.B D.S D.containsLimitBase D.X.left) D.isQuasiCompactSpace
     D.isAbsolutelyQuasiSeparated (D.coheratorObj DQ L).obj (D.coheratorObj DQ L).property hKb
     hperf E hE
-  have h0CTT' : ∀ (R : CommRingCat.{u}) (hR : D.B.Contains (Spec R))
-      [IsAffine ((BigFppfOver.toScheme D.B (Spec R) hR).obj (baseSiteObj D.B (Spec R) hR))]
-      (X : AlgebraicSpaces D.B (Spec R) hR)
+  have h0CTT' : ∀ (R : CommRingCat.{u}) (hR : D.B.Contains (AlgebraicGeometry.Spec R))
+      [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme D.B (AlgebraicGeometry.Spec R) hR).obj (baseSiteObj D.B (AlgebraicGeometry.Spec R) hR))]
+      (X : AlgebraicSpaces D.B (AlgebraicGeometry.Spec R) hR)
       (_ : IsSeparated D.B _ hR (DerivedChow.toBase D.B _ hR X).hom)
       (hfp : IsFinitePresentation D.B _ hR (DerivedChow.toBase D.B _ hR X).hom)
       (K : DerivedCategory (Modules.{u, u} D.B _ hR X.obj X.property)) (hK : QcohDerived D.B
@@ -148,7 +150,7 @@ theorem isRelativelyPseudoCoherent_coheratorObj_of_transitionCompatible
       (spaceQuasicoherentProp D.B D.S D.containsLimitBase D.X.left).FullSubcategory}
     (adj : (spaceQuasicoherentProp D.B D.S D.containsLimitBase D.X.left).ι ⊣ DQ)
     (L : spaceDerivedCategory D.B D.S D.containsLimitBase D.X.left)
-    (hL : IsDerivedLimit D.derivedSystem L)
+    (hL : CategoryTheory.Pretriangulated.IsDerivedLimit D.derivedSystem L)
     (hcc : ∀ n : ℕ, D.StageTransitionCounitCompatible n)
     (htr : ∀ (E : spaceDerivedCategory D.B D.S D.containsLimitBase D.X.left) (n : ℕ),
       D.StageTensorSectionsTransitionCompatible E n) :
@@ -162,3 +164,4 @@ end FlatSheafExistenceSituation
 end AlgebraicGeometry.Space
 
 end
+end Stacks

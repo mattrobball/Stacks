@@ -60,13 +60,13 @@ namespace Stacks.Duality.Lichtenbaum
 so its composite with any morphism `f` is proper exactly when that of the reduced induced
 closed subscheme on `Set.range i` is. -/
 theorem isProper_subschemeι_vanishingIdeal_range_comp_iff {Z X Y : Scheme.{u}} (i : Z ⟶ X)
-    [IsClosedImmersion i] [IsReduced Z] (f : X ⟶ Y) :
+    [IsClosedImmersion i] [AlgebraicGeometry.IsReduced Z] (f : X ⟶ Y) :
     IsProper ((Scheme.IdealSheafData.vanishingIdeal
         ⟨Set.range i, i.isClosedEmbedding.isClosed_range⟩).subschemeι ≫ f) ↔
       IsProper (i ≫ f) := by
   have hker : i.ker = Scheme.IdealSheafData.vanishingIdeal
       ⟨Set.range i, i.isClosedEmbedding.isClosed_range⟩ := by
-    rw [Scheme.Hom.ker_eq_vanishingIdeal_closure_range]
+    rw [AlgebraicGeometry.Scheme.Hom.ker_eq_vanishingIdeal_closure_range]
     congr 1
     exact Closeds.ext i.isClosedEmbedding.isClosed_range.closure_eq
   have hi : i ≫ f = i.toImage ≫ i.ker.subschemeι ≫ f := by
@@ -82,8 +82,8 @@ theorem range_mem_irreducibleComponents_of_topologicalKrullDim_eq {Z X : Scheme.
     (hX : topologicalKrullDim X = d) (hZ : topologicalKrullDim Z = d) :
     Set.range i ∈ irreducibleComponents X := by
   have hrange : topologicalKrullDim (Set.range i) = d :=
-    (topologicalKrullDim_range_eq i).trans hZ
-  refine mem_irreducibleComponents_of_topologicalKrullDim_eq ?_
+    (AlgebraicGeometry.topologicalKrullDim_range_eq i).trans hZ
+  refine AlgebraicGeometry.mem_irreducibleComponents_of_topologicalKrullDim_eq ?_
     i.isClosedEmbedding.isClosed_range ?_ (hrange.trans hX.symm)
   · simpa [Set.image_univ] using
       (IrreducibleSpace.isIrreducible_univ Z).image i i.continuous.continuousOn
@@ -96,17 +96,17 @@ theorem topologicalKrullDim_subscheme_vanishingIdeal_range {Z X : Scheme.{u}} (i
     [IsClosedImmersion i] :
     topologicalKrullDim (Scheme.IdealSheafData.vanishingIdeal
       ⟨Set.range i, i.isClosedEmbedding.isClosed_range⟩).subscheme = topologicalKrullDim Z := by
-  rw [← topologicalKrullDim_range_eq (Scheme.IdealSheafData.vanishingIdeal
+  rw [← AlgebraicGeometry.topologicalKrullDim_range_eq (Scheme.IdealSheafData.vanishingIdeal
       ⟨Set.range i, i.isClosedEmbedding.isClosed_range⟩).subschemeι,
-    Scheme.IdealSheafData.range_subschemeι_vanishingIdeal]
-  exact topologicalKrullDim_range_eq i
+    AlgebraicGeometry.Scheme.IdealSheafData.range_subschemeι_vanishingIdeal]
+  exact AlgebraicGeometry.topologicalKrullDim_range_eq i
 
 /-- **The dimension of a nonempty scheme of finite type over a field is a natural number.** -/
 theorem exists_topologicalKrullDim_eq_natCast (k : Type u) [Field k] {X : Scheme.{u}}
     [Nonempty X] (f : X ⟶ Spec (.of k)) [LocallyOfFiniteType f] [QuasiCompact f] :
     ∃ d : ℕ, topologicalKrullDim X = d := by
   have : CompactSpace X := QuasiCompact.compactSpace_of_compactSpace f
-  have htop := topologicalKrullDim_ne_top_of_locallyOfFiniteType k f
+  have htop := AlgebraicGeometry.topologicalKrullDim_ne_top_of_locallyOfFiniteType k f
   obtain ⟨x⟩ := ‹Nonempty X›
   have : Nonempty (IrreducibleCloseds X) :=
     ⟨⟨closure {x}, isIrreducible_singleton.closure, isClosed_closure⟩⟩
@@ -127,20 +127,20 @@ nonzero `H^d(Z, G)` for a coherent `G` forces `dim Z ≥ d`, and properness when
 theorem isZero_rightDerived_of_forall_not_isProper_of_lichtenbaum (k : Type u) [Field k]
     {X : Scheme.{u}} (f : X ⟶ Spec (.of k)) [IsSeparated f] [LocallyOfFiniteType f]
     [QuasiCompact f] (d : ℕ) (hd : topologicalKrullDim X = d)
-    (lichtenbaum : ∀ (Z : Scheme.{u}) (g : Z ⟶ Spec (.of k)) [IsVariety k g] (G : Z.Modules)
-      [G.IsCoherent], ¬ IsZero (((moduleGlobalSections Z).rightDerived d).obj G) →
+    (lichtenbaum : ∀ (Z : Scheme.{u}) (g : Z ⟶ Spec (.of k)) [AlgebraicGeometry.IsVariety k g] (G : Z.Modules)
+      [(Root.SheafOfModules.IsCoherent G)], ¬ IsZero (((AlgebraicGeometry.moduleGlobalSections Z).rightDerived d).obj G) →
         (d : WithBot ℕ∞) ≤ topologicalKrullDim Z ∧ (topologicalKrullDim Z = d → IsProper g))
     (h : ∀ Z : irreducibleComponents X,
       let C := Scheme.IdealSheafData.vanishingIdeal (X := X)
         ⟨Z.val, isClosed_of_mem_irreducibleComponents Z.val Z.property⟩
       topologicalKrullDim C.subscheme = d → ¬ IsProper (C.subschemeι ≫ f))
-    (F : X.Modules) [F.IsCoherent] :
-    IsZero (((moduleGlobalSections X).rightDerived d).obj F) := by
-  have : IsNoetherian X := isNoetherian_of_locallyOfFiniteType f
+    (F : X.Modules) [(Root.SheafOfModules.IsCoherent F)] :
+    IsZero (((AlgebraicGeometry.moduleGlobalSections X).rightDerived d).obj F) := by
+  have : AlgebraicGeometry.IsNoetherian X := AlgebraicGeometry.isNoetherian_of_locallyOfFiniteType f
   refine isZero_rightDerived_of_forall_integral_ideal X d ?_ F
   intro Z i _ _ I hI _
   by_contra hne
-  have : IsVariety k (i ≫ f) := {}
+  have : AlgebraicGeometry.IsVariety k (i ≫ f) := {}
   obtain ⟨hle, hproper⟩ := lichtenbaum Z (i ≫ f) I.toSheafOfModules hne
   have hZ : topologicalKrullDim Z = d :=
     le_antisymm (hd ▸ i.isClosedEmbedding.isInducing.topologicalKrullDim_le) hle

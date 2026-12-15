@@ -40,13 +40,14 @@ submodule.
 * [Stacks Project, Tag 06XZ](https://stacks.math.columbia.edu/tag/06XZ)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
 namespace Koszul
 
 universe u
 
-open CategoryTheory DifferentialGradedModule
+open _root_.CategoryTheory DifferentialGradedModule
 
 variable {R : Type u} [CommRing R] {r : ℕ}
 
@@ -88,3 +89,4 @@ theorem powAlgebra_kFlat (f : Fin r → R) (n : ℕ) :
 end Koszul
 
 end
+end Stacks

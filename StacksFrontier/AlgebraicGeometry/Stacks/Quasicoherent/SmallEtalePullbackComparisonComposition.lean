@@ -32,9 +32,10 @@ is used; in particular `c_φ` is not assumed invertible.
 * [Stacks Project, Tag 06W2](https://stacks.math.columbia.edu/tag/06W2)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open AlgebraicGeometry CategoryTheory Opposite
+open _root_.AlgebraicGeometry _root_.CategoryTheory Opposite
 
 universe u v v₁
 
@@ -42,7 +43,7 @@ namespace AlgebraicGeometry.Stack
 
 variable (B : BigFppfSite.{u}) (E : BigEtaleSite.{u}) (h : E.cutoff = B.cutoff)
   (S : Scheme.{u}) (hS : B.Contains S)
-  {𝒳 : Type v} [Category.{v₁} 𝒳] (p : 𝒳 ⥤ BigFppfOver B S hS) (hp : p.IsFiberedInGroupoids)
+  {𝒳 : Type v} [Category.{v₁} 𝒳] (p : 𝒳 ⥤ BigFppfOver B S hS) (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p))
   (τ : GrothendieckTopology B.Schemes) (hτ : τ ≤ B.topology)
   {x y z : 𝒳} (φ : x ⟶ y) (ψ : y ⟶ z)
   (F : PresheafOfModules.{u} (ringStructureSheafCore B S hS p hp τ hτ).obj)
@@ -155,3 +156,4 @@ public theorem restrictModulePullbackComparison_comp :
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

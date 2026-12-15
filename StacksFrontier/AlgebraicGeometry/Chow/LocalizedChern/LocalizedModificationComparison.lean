@@ -100,7 +100,7 @@ theorem BivariantClass.cap_comp_eq_of_bivariantRestriction_eq {G : GysinSystem C
 `g : V ⟶ X`, the morphism `(W ×_X Z) ×_W Y ⟶ Z ×_X V` induced by the projections. -/
 def restrictionComparisonMap {W X Z Y V : Scheme.{u}} (q : W ⟶ X) (z : Z ⟶ X) (m : Y ⟶ W)
     (v : Y ⟶ V) (g : V ⟶ X) (h : m ≫ q = v ≫ g) :
-    pullback (pullback.fst q z) m ⟶ pullback z g :=
+    Limits.pullback (pullback.fst q z) m ⟶ Limits.pullback z g :=
   pullback.lift (pullback.fst _ m ≫ pullback.snd q z) (pullback.snd _ m ≫ v) (by
     rw [Category.assoc, ← pullback.condition, ← Category.assoc, pullback.condition,
       Category.assoc, h, Category.assoc])
@@ -392,7 +392,7 @@ variable {C : ChowSituation.{u}} {X W Z T : Scheme.{u}} {f : X ⟶ C.S} [Locally
   {p : ℤ}
 
 /-- The section at zero `i_0 : X ⟶ W` as a morphism into the chart `b^{-1}(𝐀¹_X)`. -/
-def modificationSectionAtZeroToChart : X ⟶ pullback b (projectiveLineAffineChart f) :=
+def modificationSectionAtZeroToChart : X ⟶ Limits.pullback b (projectiveLineAffineChart f) :=
   pullback.lift (modificationSectionAtZero f b (isIso_modificationFibreAtZeroProjection f b hA))
     (affineLineZeroSection X) (by
       rw [modificationSectionAtZero_comp f b hA,
@@ -429,7 +429,7 @@ theorem localizedModificationClass_eq_of_isModificationInfinityRestriction
       (pullback.fst (modificationProjection f b) z ≫ modificationProjection f b ≫ f)
       (modificationProjection f b ≫ f) (pullback.fst (modificationProjection f b) z) rfl p)
     (hext : IsModificationInfinityRestriction C f b z R (modificationExtension z t hT hq))
-    (hres : ∀ {Y : Scheme.{u}} (v : Y ⟶ pullback b (projectiveLineAffineChart f))
+    (hres : ∀ {Y : Scheme.{u}} (v : Y ⟶ Limits.pullback b (projectiveLineAffineChart f))
       [LocallyOfFiniteType v] (k : ℤ)
       (β : chowGroup C ((v ≫ pullback.fst b (projectiveLineAffineChart f)) ≫
         (modificationProjection f b ≫ f)) k),

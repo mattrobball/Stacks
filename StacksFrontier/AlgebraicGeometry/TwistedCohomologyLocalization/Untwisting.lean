@@ -93,7 +93,7 @@ trivialization clause of [Stacks, Tag 01CY] is stated. Instance search does not 
 spellings, so the bridge is applied by hand. -/
 local instance isInvertibleSheafObj :
     IsInvertible (SheafedSpace.sheaf X.toRingedSpace).obj
-      (_root_.structureSheaf X.toRingedSpace.sheaf).property L := ‹_›
+      (structureSheaf X.toRingedSpace.sheaf).property L := ‹_›
 
 /-- The same hypothesis for the parallel `AlgebraicGeometry.SheafOfModules.IsInvertible`, the
 class by which `Stacks.NonvanishingTrivialize.nonvanishingOpen` is indexed. The two classes have
@@ -101,7 +101,7 @@ the same content, by `Stacks.SheafOfModules.isInvertible_iff_algebraicGeometry`.
 local instance isInvertibleAlgebraicGeometry :
     AlgebraicGeometry.SheafOfModules.IsInvertible
       (SheafedSpace.sheaf X.toRingedSpace).obj
-      (_root_.structureSheaf X.toRingedSpace.sheaf).property L :=
+      (structureSheaf X.toRingedSpace.sheaf).property L :=
   IsInvertible.toAlgebraicGeometry _ _ L ‹_›
 
 attribute [local instance] Stacks.SheafOfModules.tensorRightEquiv
@@ -112,9 +112,9 @@ local instance tensorRightEquivalenceSheafObj :
       ⟨(SheafedSpace.sheaf X.toRingedSpace).obj,
         Presheaf.isSheaf_of_isSheaf_comp _ ((SheafedSpace.sheaf X.toRingedSpace).obj)
           (forget₂ CommRingCat RingCat)
-          ((_root_.structureSheaf X.toRingedSpace.sheaf).property)⟩).flip.obj (L))).IsEquivalence :=
+          ((structureSheaf X.toRingedSpace.sheaf).property)⟩).flip.obj (L))).IsEquivalence :=
   TensorPower.isEquivalence_tensorRightFunctor (SheafedSpace.sheaf X.toRingedSpace).obj
-    (_root_.structureSheaf X.toRingedSpace.sheaf).property L
+    (structureSheaf X.toRingedSpace.sheaf).property L
 
 /-- **The two spellings of the nonvanishing open `X_s` of [Stacks, Tag 01CY] agree.** The left
 side forms `𝔪_x · ℒ_x` in the stalk module of [Stacks, Tag 01CB], the right side in Mathlib's;

@@ -49,19 +49,21 @@ morphism locally of finite type, hence lies below the cutoff by
 * [Stacks Project, Tag 0DFH](https://stacks.math.columbia.edu/tag/0DFH)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 universe u v
 
 /-- Every member of a standard ph covering is locally of finite type: it is an open immersion
 followed by a proper morphism. -/
-theorem StandardPHCovering.locallyOfFiniteType {ι : Type v} {T : Scheme.{u}} [IsAffine T]
-    {X : ι → Scheme.{u}} {f : ∀ i, X i ⟶ T} (hf : StandardPHCovering f) (i : ι) :
-    LocallyOfFiniteType (f i) := by
+theorem StandardPHCovering.locallyOfFiniteType {ι : Type v} {T : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsAffine T]
+    {X : ι → AlgebraicGeometry.Scheme.{u}} {f : ∀ i, X i ⟶ T} (hf : StandardPHCovering f) (i : ι) :
+    AlgebraicGeometry.LocallyOfFiniteType (f i) := by
   obtain ⟨U, g, j, hg, -, hj, -, hc⟩ := hf.exists_presentation
   have := hj i
   rw [← hc i]
@@ -69,8 +71,8 @@ theorem StandardPHCovering.locallyOfFiniteType {ι : Type v} {T : Scheme.{u}} [I
 
 /-- A standard ph covering of an affine scheme stays standard after post-composition with an
 isomorphism onto another affine scheme. -/
-theorem StandardPHCovering.pushforward_iso {X Y : Scheme.{u}} [IsAffine X] [IsAffine Y]
-    {ι : Type v} {Z : ι → Scheme.{u}} {f : ∀ i, Z i ⟶ X} (hf : StandardPHCovering f)
+theorem StandardPHCovering.pushforward_iso {X Y : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsAffine X] [AlgebraicGeometry.IsAffine Y]
+    {ι : Type v} {Z : ι → AlgebraicGeometry.Scheme.{u}} {f : ∀ i, Z i ⟶ X} (hf : StandardPHCovering f)
     (e : X ≅ Y) : StandardPHCovering (fun i ↦ f i ≫ e.hom) := by
   have : Finite ι := hf.finite
   obtain ⟨U, g, j, hg, hs, hj, hc, hw⟩ := hf.exists_presentation
@@ -83,12 +85,12 @@ ph covering of `T`.
 
 The defining condition of a ph covering gives a standard ph covering of the affine open `⊤` of
 `T`; composing with the isomorphism `⊤ ≅ T` moves it onto `T`. -/
-theorem exists_standardPHCovering_homOver_of_isAffine {T : Scheme.{u}} [IsAffine T]
-    {I : Type v} {X : I → Scheme.{u}} {f : ∀ i, X i ⟶ T} (hf : IsPHCovering X f) :
+theorem exists_standardPHCovering_homOver_of_isAffine {T : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsAffine T]
+    {I : Type v} {X : I → AlgebraicGeometry.Scheme.{u}} {f : ∀ i, X i ⟶ T} (hf : IsPHCovering X f) :
     ∃ A : PreZeroHypercover.{u} T, StandardPHCovering A.f ∧
-      Nonempty (A.HomOver ({ I₀ := I, X := X, f := f } : PreZeroHypercover.{v} T) (𝟙 T)) := by
-  obtain ⟨A₀, hA₀, ⟨H⟩⟩ := hf.2 ⊤ (isAffineOpen_top T)
-  have : IsAffine (⊤ : T.Opens).toScheme := isAffineOpen_top T
+      Nonempty ((CategoryTheory.PreZeroHypercover.HomOver A ({ I₀ := I, X := X, f := f } : PreZeroHypercover.{v} T) (𝟙 T))) := by
+  obtain ⟨A₀, hA₀, ⟨H⟩⟩ := hf.2 ⊤ (AlgebraicGeometry.isAffineOpen_top T)
+  have : AlgebraicGeometry.IsAffine (⊤ : T.Opens).toScheme := AlgebraicGeometry.isAffineOpen_top T
   refine ⟨A₀.pushforward T.topIso.hom, hA₀.pushforward_iso T.topIso,
     ⟨H.s₀, fun j ↦ H.h₀ j ≫ pullback.fst (f (H.s₀ j)) (⊤ : T.Opens).ι, fun j ↦ ?_⟩⟩
   have key : H.h₀ j ≫ pullback.snd (f (H.s₀ j)) (⊤ : T.Opens).ι = A₀.f j := H.w₀ j
@@ -100,7 +102,7 @@ theorem exists_standardPHCovering_homOver_of_isAffine {T : Scheme.{u}} [IsAffine
 
 namespace Space
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **A jointly surjective family of étale morphisms of the site is an étale covering of
 algebraic spaces after Yoneda.** Étaleness of each member transfers by
@@ -136,7 +138,7 @@ argument along étale coverings of algebraic spaces consumes: the covering condi
 the fppf topology. -/
 theorem exists_affine_isEtaleCovering_yoneda (U : BigFppfOver B S hS) :
     ∃ (I : Type u) (V : I → BigFppfOver B S hS) (π : ∀ i, V i ⟶ U),
-      (∀ i, IsAffine ((BigFppfOver.toScheme B S hS).obj (V i))) ∧
+      (∀ i, AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj (V i))) ∧
       IsEtaleCovering B S hS (fun i ↦ yoneda.obj (V i)) (fun i ↦ yoneda.map (π i)) := by
   let c := ((BigFppfOver.toScheme B S hS).obj U).affineCover
   have hc (i : c.I₀) : B.Contains (c.X i) :=
@@ -144,7 +146,7 @@ theorem exists_affine_isEtaleCovering_yoneda (U : BigFppfOver B S hS) :
   let V (i : c.I₀) : BigFppfOver B S hS :=
     Over.mk (ObjectProperty.homMk (c.f i ≫ B.inclusion.map U.hom) : B.obj (hc i) ⟶ B.obj hS)
   let π (i : c.I₀) : V i ⟶ U := Over.homMk (ObjectProperty.homMk (c.f i)) rfl
-  refine ⟨c.I₀, V, π, fun i ↦ inferInstanceAs (IsAffine (c.X i)),
+  refine ⟨c.I₀, V, π, fun i ↦ inferInstanceAs (AlgebraicGeometry.IsAffine (c.X i)),
     isEtaleCovering_yoneda_of_etale B S hS V π
       (fun i ↦ inferInstanceAs (AlgebraicGeometry.Etale (c.f i))) fun x ↦ ?_⟩
   have hx : x ∈ ⋃ i, Set.range (c.f i) := c.iUnion_range ▸ Set.mem_univ x
@@ -157,10 +159,10 @@ of it. -/
 theorem exists_isPHCovering_of_isEtaleCovering_pullback {I : Type v}
     {F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} {X : I → (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
     {f : ∀ i, X i ⟶ F} (hf : IsEtaleCovering B S hS X f) (U : BigFppfOver B S hS)
-    [IsAffine ((BigFppfOver.toScheme B S hS).obj U)] (a : yoneda.obj U ⟶ F) :
+    [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj U)] (a : yoneda.obj U ⟶ F) :
     ∃ (V : I → BigFppfOver B S hS) (β : ∀ i, yoneda.obj (V i) ⟶ pullback a (f i))
       (v : ∀ i, V i ⟶ U), (∀ i, yoneda.map (v i) = β i ≫ pullback.fst a (f i)) ∧
-      _root_.AlgebraicGeometry.IsPHCovering (fun i ↦ (BigFppfOver.toScheme B S hS).obj (V i))
+      AlgebraicGeometry.IsPHCovering (fun i ↦ (BigFppfOver.toScheme B S hS).obj (V i))
         (fun i ↦ (BigFppfOver.toScheme B S hS).map (v i)) := by
   set toSch := BigFppfOver.toScheme B S hS
   have hbc := isEtaleCovering_pullback B S hS a (isAlgebraicSpace_yoneda B S hS U) X f hf
@@ -187,7 +189,7 @@ theorem exists_isPHCovering_of_isEtaleCovering_pullback {I : Type v}
       ((isEtale_iff_presheaf_of_yoneda B S hS (yoneda.map (v i))).1 (hcov'.etale i))
   have hsurj (x : toSch.obj U) : ∃ i, x ∈ Set.range (toSch.map (v i)).base :=
     exists_preimage_of_jointlySurjective_yoneda B S hS V U v hcov'.jointly_surjective x
-  have hph : _root_.AlgebraicGeometry.IsPHCovering
+  have hph : AlgebraicGeometry.IsPHCovering
       (fun i ↦ toSch.obj (V i)) (fun i ↦ toSch.map (v i)) :=
     isPHCovering_of_etale _ _ hsurj hetale
   exact ⟨V, β, v, hvmap, hph⟩
@@ -251,3 +253,4 @@ end Space
 end AlgebraicGeometry
 
 end
+end Stacks

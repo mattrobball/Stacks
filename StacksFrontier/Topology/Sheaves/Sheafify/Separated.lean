@@ -55,6 +55,7 @@ direction, and a covering is turned into agreement of germs in the other.
 
 @[expose] public section
 
+namespace Stacks
 open CategoryTheory TopologicalSpace Opposite
 
 universe v
@@ -120,3 +121,4 @@ theorem separated_iff_toSheafify_injective (F : TopCat.Presheaf (Type v) X) :
     have h := TopCat.Presheaf.germ_res_apply F (homOfLE (hle i)) x hxUi
     rw [← h s, ← h t, hrest i]
 
+end Stacks

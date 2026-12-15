@@ -59,9 +59,10 @@ underlying `G`.
 * [Stacks Project, Tag 02VH](https://stacks.math.columbia.edu/tag/02VH)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits
+open _root_.AlgebraicGeometry CategoryTheory CategoryTheory.Limits
 
 universe u v w
 
@@ -187,3 +188,4 @@ theorem restrictionQuotientMap_factor (J : GrothendieckTopology C)
 end AlgebraicGeometry
 
 end
+end Stacks

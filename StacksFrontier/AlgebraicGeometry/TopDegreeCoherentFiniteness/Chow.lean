@@ -98,21 +98,23 @@ ideal-sum dévissage avoids having to produce a global section.
 * [Stacks Project, Tag 02O1](https://stacks.math.columbia.edu/tag/02O1)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 open Stacks.Ample Stacks.RelativeVeryAmple Stacks.AmpleProjectiveImmersion
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- A scheme quasi-compact and locally of finite type over a field is Noetherian. -/
 private theorem isNoetherian_of_quasiCompact_of_locallyOfFiniteType (k : Type u) [Field k]
-    {X : Scheme.{u}} (f : X ⟶ Spec (.of k)) [QuasiCompact f] [LocallyOfFiniteType f] :
-    IsNoetherian X := by
-  have := LocallyOfFiniteType.isLocallyNoetherian f
-  have := (quasiCompact_iff_compactSpace f).mp inferInstance
+    {X : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ AlgebraicGeometry.Spec (.of k)) [AlgebraicGeometry.QuasiCompact f] [AlgebraicGeometry.LocallyOfFiniteType f] :
+    AlgebraicGeometry.IsNoetherian X := by
+  have := AlgebraicGeometry.LocallyOfFiniteType.isLocallyNoetherian f
+  have := (AlgebraicGeometry.quasiCompact_iff_compactSpace f).mp inferInstance
   exact ⟨⟩
 
 /-- The cokernel sequence of a monomorphism is short exact. -/
@@ -125,8 +127,8 @@ private theorem shortExact_cokernelSequence {C : Type*} [Category C] [Abelian C]
 /-- If `ρ : Y ⟶ Z` is an isomorphism above an open `U` whose preimage is scheme-theoretically
 dense in `Y`, then `dim Y ≤ dim Z`. -/
 private theorem topologicalKrullDim_le_of_isIso_morphismRestrict (k : Type u) [Field k]
-    {Y Z : Scheme.{u}} (ρ : Y ⟶ Z) (g : Z ⟶ Spec (.of k)) [LocallyOfFiniteType ρ]
-    [LocallyOfFiniteType g] [TopologicalSpace.NoetherianSpace Y] (U : Z.Opens)
+    {Y Z : AlgebraicGeometry.Scheme.{u}} (ρ : Y ⟶ Z) (g : Z ⟶ AlgebraicGeometry.Spec (.of k)) [AlgebraicGeometry.LocallyOfFiniteType ρ]
+    [AlgebraicGeometry.LocallyOfFiniteType g] [TopologicalSpace.NoetherianSpace Y] (U : Z.Opens)
     [IsIso (ρ ∣_ U)] (hU : Scheme.Opens.IsSchemeTheoreticallyDense (ρ ⁻¹ᵁ U)) :
     topologicalKrullDim Y ≤ topologicalKrullDim Z := by
   have hden : Dense ((ρ ⁻¹ᵁ U : Y.Opens) : Set Y) := dense_of_isSchemeTheoreticallyDense _ hU
@@ -134,55 +136,55 @@ private theorem topologicalKrullDim_le_of_isIso_morphismRestrict (k : Type u) [F
     (ρ ⁻¹ᵁ U).ι.isOpenEmbedding.isInducing.noetherianSpace
   have hcl := topologicalKrullDim_closure_range_le k (ρ ⁻¹ᵁ U).ι
     ((ρ ⁻¹ᵁ U).ι ≫ ρ ≫ g) (ρ ≫ g) rfl
-  rw [Scheme.Opens.range_ι, hden.closure_eq, topologicalKrullDim_univ] at hcl
+  rw [AlgebraicGeometry.Scheme.Opens.range_ι, hden.closure_eq, topologicalKrullDim_univ] at hcl
   refine hcl.trans ?_
-  have : IsOpenImmersion ((ρ ⁻¹ᵁ U).ι ≫ ρ) := by
-    rw [← morphismRestrict_ι]
+  have : AlgebraicGeometry.IsOpenImmersion ((ρ ⁻¹ᵁ U).ι ≫ ρ) := by
+    rw [← AlgebraicGeometry.morphismRestrict_ι]
     infer_instance
   exact ((ρ ⁻¹ᵁ U).ι ≫ ρ).isOpenEmbedding.isInducing.topologicalKrullDim_le
 
 /-- For `Y` of finite type over `k` with `dim Y ≤ n + 1` and an immersion `j : Y ⟶ ℙᴺ_k` over `k`,
 every twist `𝒪_Y ⊗ ℒ^{⊗ n₀}` of `ℒ ≅ j^* 𝒪(1)` has finite-dimensional `H^{n+1}`. -/
 private theorem finiteDimensional_cohomologyOverField_tensorPowModule_of_isImmersion (k : Type u)
-    [Field k] {Y : Scheme.{u}} (f : Y ⟶ Spec (.of k)) [QuasiCompact f] [LocallyOfFiniteType f]
-    (N : ℕ) (j : Y ⟶ ProjectiveSpace N (Spec (.of k))) [IsImmersion j]
-    (hj : j ≫ (ProjectiveSpace N (Spec (.of k)) ↘ Spec (.of k)) = f) (L : Y.Modules)
+    [Field k] {Y : AlgebraicGeometry.Scheme.{u}} (f : Y ⟶ AlgebraicGeometry.Spec (.of k)) [AlgebraicGeometry.QuasiCompact f] [AlgebraicGeometry.LocallyOfFiniteType f]
+    (N : ℕ) (j : Y ⟶ ProjectiveSpace N (AlgebraicGeometry.Spec (.of k))) [AlgebraicGeometry.IsImmersion j]
+    (hj : j ≫ (ProjectiveSpace N (AlgebraicGeometry.Spec (.of k)) ↘ AlgebraicGeometry.Spec (.of k)) = f) (L : Y.Modules)
     [IsInvertibleModule Y L]
-    (hL : (Scheme.Modules.pullback (Y := projectiveSpaceOver N (Spec (.of k))) j).obj
-      (projectiveSpaceTwistingSheaf N (Spec (.of k))) ≅ L) (n n₀ : ℕ)
+    (hL : (AlgebraicGeometry.Scheme.Modules.pullback (Y := projectiveSpaceOver N (AlgebraicGeometry.Spec (.of k))) j).obj
+      (projectiveSpaceTwistingSheaf N (AlgebraicGeometry.Spec (.of k))) ≅ L) (n n₀ : ℕ)
     (hdim : topologicalKrullDim Y ≤ ((n + 1 : ℕ) : WithBot ℕ∞)) :
     FiniteDimensional k (cohomologyOverField k f (Stacks.RelativeVeryAmple.tensorModules Y
       (unitModule Y) (tensorPowModule Y L (n₀ : ℤ))) (n + 1)) := by
-  let P := ProjectiveSpace N (Spec (.of k))
-  have : IsProper (P ↘ Spec (.of k)) := isProper_projectiveSpaceOver N _
-  have : IsNoetherian Y := isNoetherian_of_quasiCompact_of_locallyOfFiniteType k f
+  let P := ProjectiveSpace N (AlgebraicGeometry.Spec (.of k))
+  have : AlgebraicGeometry.IsProper (P ↘ AlgebraicGeometry.Spec (.of k)) := isProper_projectiveSpaceOver N _
+  have : AlgebraicGeometry.IsNoetherian Y := isNoetherian_of_quasiCompact_of_locallyOfFiniteType k f
   let Zb := j.image
   let ι : Zb ⟶ P := j.imageι
   let j₀ : Y ⟶ Zb := j.toImage
-  have hj₀ι : j₀ ≫ ι = j := Scheme.Hom.toImage_imageι j
-  let gb : Zb ⟶ Spec (.of k) := ι ≫ (P ↘ Spec (.of k))
-  have : IsProper gb := inferInstance
-  have : IsNoetherian Zb := isNoetherian_of_quasiCompact_of_locallyOfFiniteType k gb
+  have hj₀ι : j₀ ≫ ι = j := AlgebraicGeometry.Scheme.Hom.toImage_imageι j
+  let gb : Zb ⟶ AlgebraicGeometry.Spec (.of k) := ι ≫ (P ↘ AlgebraicGeometry.Spec (.of k))
+  have : AlgebraicGeometry.IsProper gb := inferInstance
+  have : AlgebraicGeometry.IsNoetherian Zb := isNoetherian_of_quasiCompact_of_locallyOfFiniteType k gb
   have hdimZb : topologicalKrullDim Zb ≤ ((n + 1 : ℕ) : WithBot ℕ∞) := by
-    have h := topologicalKrullDim_closure_range_le k j f (P ↘ Spec (.of k)) hj
+    have h := topologicalKrullDim_closure_range_le k j f (P ↘ AlgebraicGeometry.Spec (.of k)) hj
     have hrange : (closure (Set.range j.base) : Set P) = Set.range ι.base := by
-      rw [Scheme.IdealSheafData.range_subschemeι, Scheme.Hom.support_ker]
+      rw [AlgebraicGeometry.Scheme.IdealSheafData.range_subschemeι, AlgebraicGeometry.Scheme.Hom.support_ker]
     rw [hrange, topologicalKrullDim_range_eq] at h
     exact h.trans hdim
   have hj₀gb : j₀ ≫ gb = f := by
-    change j₀ ≫ ι ≫ (P ↘ Spec (.of k)) = f
+    change j₀ ≫ ι ≫ (P ↘ AlgebraicGeometry.Spec (.of k)) = f
     rw [← Category.assoc, hj₀ι, hj]
-  let j' : Y ⟶ projectiveSpaceOver N (Spec (.of k)) := j
-  let ι' : Zb ⟶ projectiveSpaceOver N (Spec (.of k)) := ι
+  let j' : Y ⟶ projectiveSpaceOver N (AlgebraicGeometry.Spec (.of k)) := j
+  let ι' : Zb ⟶ projectiveSpaceOver N (AlgebraicGeometry.Spec (.of k)) := ι
   let M : Y.Modules :=
     Stacks.RelativeVeryAmple.tensorModules Y (unitModule Y) (tensorPowModule Y L (n₀ : ℤ))
   let Lb : Zb.Modules :=
-    (Scheme.Modules.pullback ι').obj (projectiveSpaceTwistingSheaf N (Spec (.of k)))
+    (AlgebraicGeometry.Scheme.Modules.pullback ι').obj (projectiveSpaceTwistingSheaf N (AlgebraicGeometry.Spec (.of k)))
   let Mb : Zb.Modules :=
     Stacks.RelativeVeryAmple.tensorModules Zb (unitModule Zb) (tensorPowModule Zb Lb (n₀ : ℤ))
-  have : (unitModule Zb).IsCoherent :=
+  have : (Root.SheafOfModules.IsCoherent (unitModule Zb)) :=
     Stacks.AlgebraicGeometry.CoherenceCriteria.structureSheaf_isCoherent Zb
-  have : Mb.IsCoherent :=
+  have : (Root.SheafOfModules.IsCoherent Mb) :=
     AlgebraicGeometry.SheafOfModules.isCoherent_tensorSheaf_of_isInvertible Zb
       (unitModule Zb) (tensorPowModule Zb Lb (n₀ : ℤ))
   have hres := finiteDimensional_cohomologyOverField_pullback_of_isOpenImmersion k gb j₀ Mb n
@@ -191,8 +193,8 @@ private theorem finiteDimensional_cohomologyOverField_tensorPowModule_of_isImmer
   have hres' : FiniteDimensional k (cohomologyOverField k f
       ((RingedSpaceModuleAdjunction.modulePullback j₀.toLRSHom.toShHom).obj Mb) (n + 1)) := hres
   have hj₀ι' : j₀ ≫ ι' = j' := hj₀ι
-  have eL' : (Scheme.Modules.pullback j₀).obj Lb ≅ L :=
-    (Scheme.Modules.pullbackComp j₀ ι').app _ ≪≫ eqToIso (by rw [hj₀ι']) ≪≫ hL
+  have eL' : (AlgebraicGeometry.Scheme.Modules.pullback j₀).obj Lb ≅ L :=
+    (AlgebraicGeometry.Scheme.Modules.pullbackComp j₀ ι').app _ ≪≫ eqToIso (by rw [hj₀ι']) ≪≫ hL
   have eL : (RingedSpaceModuleAdjunction.modulePullback j₀.toLRSHom.toShHom).obj Lb ≅ L := eL'
   have e : (RingedSpaceModuleAdjunction.modulePullback j₀.toLRSHom.toShHom).obj Mb ≅ M :=
     pullbackTensorModulesIso j₀ (unitModule Zb) (tensorPowModule Zb Lb (n₀ : ℤ)) ≪≫
@@ -203,24 +205,24 @@ private theorem finiteDimensional_cohomologyOverField_tensorPowModule_of_isImmer
 /-- On an integral `Z` of finite type over `k` with `dim Z ≤ n + 1`, a coherent module whose
 support misses the generic point has support of dimension at most `n`. -/
 private theorem topologicalKrullDim_supp_le_of_genericPoint_notMem (k : Type u) [Field k]
-    {Z : Scheme.{u}} (g : Z ⟶ Spec (.of k)) [LocallyOfFiniteType g] [IsIntegral Z] (n : ℕ)
+    {Z : AlgebraicGeometry.Scheme.{u}} (g : Z ⟶ AlgebraicGeometry.Spec (.of k)) [AlgebraicGeometry.LocallyOfFiniteType g] [AlgebraicGeometry.IsIntegral Z] (n : ℕ)
     (hdim : topologicalKrullDim Z ≤ ((n + 1 : ℕ) : WithBot ℕ∞)) (Q : Z.Modules)
-    (hQ : Q.IsCoherent) (hξQ : genericPoint Z ∉ _root_.SheafOfModules.supp Q) :
-    topologicalKrullDim (_root_.SheafOfModules.supp Q) ≤ (n : WithBot ℕ∞) := by
-  have : IrreducibleSpace Z := irreducibleSpace_of_isIntegral Z
+    (hQ : (Root.SheafOfModules.IsCoherent Q)) (hξQ : genericPoint Z ∉ SheafOfModules.supp Q) :
+    topologicalKrullDim (SheafOfModules.supp Q) ≤ (n : WithBot ℕ∞) := by
+  have : IrreducibleSpace Z := AlgebraicGeometry.irreducibleSpace_of_isIntegral Z
   have hclosed := Stacks.AlgebraicGeometry.DevissageNoetherian.isClosed_supp_of_isCoherent Q hQ
-  have hne : _root_.SheafOfModules.supp Q ≠ Set.univ :=
+  have hne : SheafOfModules.supp Q ≠ Set.univ :=
     fun h => hξQ (h ▸ Set.mem_univ (genericPoint Z))
-  have hlt : topologicalKrullDim (_root_.SheafOfModules.supp Q) < (n : WithBot ℕ∞) + 1 := by
+  have hlt : topologicalKrullDim (SheafOfModules.supp Q) < (n : WithBot ℕ∞) + 1 := by
     exact_mod_cast (topologicalKrullDim_lt_of_isClosed_ne_univ hclosed hne
       (topologicalKrullDim_lt_top_of_isIntegral k g (𝟙 Z))).trans_le hdim
-  exact (ENat.WithBot.lt_add_one_iff (n := topologicalKrullDim (_root_.SheafOfModules.supp Q))
+  exact (ENat.WithBot.lt_add_one_iff (n := topologicalKrullDim (SheafOfModules.supp Q))
     (m := n)).1 hlt
 
 /-- A retract of a module whose cohomology over `k` is finite-dimensional in degree `n` has
 finite-dimensional cohomology over `k` in degree `n`. -/
 private theorem finiteDimensional_cohomologyOverField_of_retraction (k : Type u) [Field k]
-    {X : Scheme.{u}} (f : X ⟶ Spec (.of k)) {F G : X.Modules} (i : F ⟶ G) (p : G ⟶ F)
+    {X : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ AlgebraicGeometry.Spec (.of k)) {F G : X.Modules} (i : F ⟶ G) (p : G ⟶ F)
     (hip : i ≫ p = 𝟙 F) (n : ℕ) (h : FiniteDimensional k (cohomologyOverField k f G n)) :
     FiniteDimensional k (cohomologyOverField k f F n) := by
   have hcomp : cohomologyOverFieldMap k f i n ≫ cohomologyOverFieldMap k f p n = 𝟙 _ := by
@@ -233,37 +235,37 @@ private theorem finiteDimensional_cohomologyOverField_of_retraction (k : Type u)
 the induction hypothesis in dimension `n`. If a coherent `𝒢` with the generic point in its
 support has finite-dimensional `H^{n+1}`, then so does `𝒪_Z`. -/
 private theorem finiteDimensional_cohomologyOverField_unit_of_genericPoint_mem_supp (k : Type u)
-    [Field k] {Z : Scheme.{u}} (g : Z ⟶ Spec (.of k)) [QuasiCompact g] [LocallyOfFiniteType g]
-    [IsSeparated g] [IsIntegral Z] (n : ℕ)
+    [Field k] {Z : AlgebraicGeometry.Scheme.{u}} (g : Z ⟶ AlgebraicGeometry.Spec (.of k)) [AlgebraicGeometry.QuasiCompact g] [AlgebraicGeometry.LocallyOfFiniteType g]
+    [AlgebraicGeometry.IsSeparated g] [AlgebraicGeometry.IsIntegral Z] (n : ℕ)
     (hdim : topologicalKrullDim Z ≤ ((n + 1 : ℕ) : WithBot ℕ∞))
-    (IH : ∀ {W : Scheme.{u}} (h : W ⟶ Spec (.of k)), QuasiCompact h → LocallyOfFiniteType h →
-      IsSeparated h → topologicalKrullDim W ≤ (n : WithBot ℕ∞) →
-      ∀ G : W.Modules, G.IsCoherent → FiniteDimensional k (cohomologyOverField k h G n))
-    (G : Z.Modules) [G.IsCoherent] (hξG : genericPoint Z ∈ _root_.SheafOfModules.supp G)
+    (IH : ∀ {W : AlgebraicGeometry.Scheme.{u}} (h : W ⟶ AlgebraicGeometry.Spec (.of k)), AlgebraicGeometry.QuasiCompact h → AlgebraicGeometry.LocallyOfFiniteType h →
+      AlgebraicGeometry.IsSeparated h → topologicalKrullDim W ≤ (n : WithBot ℕ∞) →
+      ∀ G : W.Modules, (Root.SheafOfModules.IsCoherent G) → FiniteDimensional k (cohomologyOverField k h G n))
+    (G : Z.Modules) [(Root.SheafOfModules.IsCoherent G)] (hξG : genericPoint Z ∈ SheafOfModules.supp G)
     (hFG : FiniteDimensional k (cohomologyOverField k g G (n + 1))) :
     FiniteDimensional k (cohomologyOverField k g (SheafOfModules.unit Z.ringCatSheaf) (n + 1)) := by
   classical
-  have : IsNoetherian Z := isNoetherian_of_quasiCompact_of_locallyOfFiniteType k g
+  have : AlgebraicGeometry.IsNoetherian Z := isNoetherian_of_quasiCompact_of_locallyOfFiniteType k g
   obtain ⟨r, I, hI, β, hβ, V, hξV, hβV⟩ :=
     Stacks.AlgebraicGeometry.IrreducibleDevissage.exists_idealCoproduct_mono_isIso_near_genericPoint
       G (genericPoint Z) (genericPoint_spec Z)
   have := hI
   let S₁ := ShortComplex.cokernelSequence β
   have hS₁ : S₁.ShortExact := shortExact_cokernelSequence β
-  have hξQ₁ : genericPoint Z ∉ _root_.SheafOfModules.supp S₁.X₃ :=
+  have hξQ₁ : genericPoint Z ∉ SheafOfModules.supp S₁.X₃ :=
     Stacks.AlgebraicGeometry.ConfinedDevissage.notMem_supp_cokernel_of_isIso_restrict β V hβV _
       hξV
-  have : (∐ fun _ : Fin r => I.toSheafOfModules).IsCoherent :=
-    (_root_.SheafOfModules.isCoherent_iff _).2
+  have : (Root.SheafOfModules.IsCoherent (∐ fun _ : Fin r => I.toSheafOfModules)) :=
+    (SheafOfModules.isCoherent_iff _).2
       (Stacks.SheafOfModules.isCoherent_sigma _ fun _ =>
-        (_root_.SheafOfModules.isCoherent_iff _).1 hI)
-  have hQ₁ : S₁.X₃.IsCoherent := _root_.SheafOfModules.cokernel_isCoherent β
+        (SheafOfModules.isCoherent_iff _).1 hI)
+  have hQ₁ : (Root.SheafOfModules.IsCoherent S₁.X₃) := SheafOfModules.cokernel_isCoherent β
   have hfinSum : FiniteDimensional k (cohomologyOverField k g S₁.X₁ (n + 1)) :=
     finiteDimensional_cohomologyOverField_one_of_shortExact_succ k g hS₁ n
       (finiteDimensional_cohomologyOverField_of_topologicalKrullDim_supp_le k g S₁.X₃ n
         (topologicalKrullDim_supp_le_of_genericPoint_notMem k g n hdim _ hQ₁ hξQ₁) IH) hFG
   obtain ⟨j₁, hj₁⟩ :
-      ∃ j₁ : Fin r, genericPoint Z ∈ _root_.SheafOfModules.supp I.toSheafOfModules :=
+      ∃ j₁ : Fin r, genericPoint Z ∈ SheafOfModules.supp I.toSheafOfModules :=
     (AlgebraicGeometry.SheafOfModules.mem_supp_coproduct_iff
       (fun _ : Fin r => I.toSheafOfModules) _).1
       (((Set.mem_union _ _ _).1 (supp_subset_union_of_shortExact S₁ hS₁ hξG)).resolve_right hξQ₁)
@@ -272,11 +274,11 @@ private theorem finiteDimensional_cohomologyOverField_unit_of_genericPoint_mem_s
   rw [Pi.single_eq_same] at hret
   let S₂ := ShortComplex.cokernelSequence I.ι
   have hS₂ : S₂.ShortExact := shortExact_cokernelSequence I.ι
-  have : (SheafOfModules.unit Z.ringCatSheaf).IsCoherent :=
+  have : (Root.SheafOfModules.IsCoherent (SheafOfModules.unit Z.ringCatSheaf)) :=
     Stacks.AlgebraicGeometry.CoherenceCriteria.structureSheaf_isCoherent Z
-  have hQ₂ : S₂.X₃.IsCoherent := _root_.SheafOfModules.cokernel_isCoherent I.ι
-  have hξQ₂ : genericPoint Z ∉ _root_.SheafOfModules.supp S₂.X₃ :=
-    _root_.AlgebraicGeometry.notMem_supp_cokernel_genericPoint I.ι inferInstance hj₁
+  have hQ₂ : (Root.SheafOfModules.IsCoherent S₂.X₃) := SheafOfModules.cokernel_isCoherent I.ι
+  have hξQ₂ : genericPoint Z ∉ SheafOfModules.supp S₂.X₃ :=
+    notMem_supp_cokernel_genericPoint I.ι inferInstance hj₁
   have := finiteDimensional_of_isZero k
     (isZero_cohomologyOverField_of_topologicalKrullDim_supp_le k g S₂.X₃
       (topologicalKrullDim_supp_le_of_genericPoint_notMem k g n hdim _ hQ₂ hξQ₂)
@@ -289,10 +291,10 @@ private theorem finiteDimensional_cohomologyOverField_unit_of_genericPoint_mem_s
 
 /-- If `ρ : Y ⟶ Z` is an isomorphism above a dense open of the integral scheme `Z` and `ℳ` is
 invertible on `Y`, then the generic point of `Z` lies in the support of `ρ_* ℳ`. -/
-private theorem genericPoint_mem_supp_pushforward {Y Z : Scheme.{u}} [IsIntegral Z] (ρ : Y ⟶ Z)
+private theorem genericPoint_mem_supp_pushforward {Y Z : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsIntegral Z] (ρ : Y ⟶ Z)
     (U : Z.Opens) (hU : Dense (U : Set Z)) [IsIso (ρ ∣_ U)] (M : Y.Modules)
-    [IsInvertibleModule Y M] [((Scheme.Modules.pushforward ρ).obj M).IsQuasicoherent] :
-    genericPoint Z ∈ _root_.SheafOfModules.supp ((Scheme.Modules.pushforward ρ).obj M) := by
+    [IsInvertibleModule Y M] [((AlgebraicGeometry.Scheme.Modules.pushforward ρ).obj M).IsQuasicoherent] :
+    genericPoint Z ∈ SheafOfModules.supp ((AlgebraicGeometry.Scheme.Modules.pushforward ρ).obj M) := by
   have hgen : IsGenericPoint (genericPoint Z) (Set.range (𝟙 Z : Z ⟶ Z).base) := by
     simpa using genericPoint_spec Z
   have h := ProperCoherenceWitness.supp_pushforward_chowTwist (𝟙 Z) ρ U hU M hgen
@@ -305,15 +307,15 @@ finite type over a field `k`, with `dim Z ≤ n + 1`, and suppose (the induction
 `H^n(W, 𝒢)` is finite-dimensional for every coherent `𝒢` on every separated scheme `W` of finite
 type over `k` with `dim W ≤ n`. Then `H^{n+1}(Z, 𝒪_Z)` is finite-dimensional. -/
 theorem finiteDimensional_cohomologyOverField_unit_of_isIntegral (k : Type u) [Field k]
-    {Z : Scheme.{u}} (g : Z ⟶ Spec (.of k)) [QuasiCompact g] [LocallyOfFiniteType g]
-    [IsSeparated g] [IsIntegral Z] (n : ℕ)
+    {Z : AlgebraicGeometry.Scheme.{u}} (g : Z ⟶ AlgebraicGeometry.Spec (.of k)) [AlgebraicGeometry.QuasiCompact g] [AlgebraicGeometry.LocallyOfFiniteType g]
+    [AlgebraicGeometry.IsSeparated g] [AlgebraicGeometry.IsIntegral Z] (n : ℕ)
     (hdim : topologicalKrullDim Z ≤ ((n + 1 : ℕ) : WithBot ℕ∞))
-    (IH : ∀ {W : Scheme.{u}} (h : W ⟶ Spec (.of k)), QuasiCompact h → LocallyOfFiniteType h →
-      IsSeparated h → topologicalKrullDim W ≤ (n : WithBot ℕ∞) →
-      ∀ G : W.Modules, G.IsCoherent → FiniteDimensional k (cohomologyOverField k h G n)) :
+    (IH : ∀ {W : AlgebraicGeometry.Scheme.{u}} (h : W ⟶ AlgebraicGeometry.Spec (.of k)), AlgebraicGeometry.QuasiCompact h → AlgebraicGeometry.LocallyOfFiniteType h →
+      AlgebraicGeometry.IsSeparated h → topologicalKrullDim W ≤ (n : WithBot ℕ∞) →
+      ∀ G : W.Modules, (Root.SheafOfModules.IsCoherent G) → FiniteDimensional k (cohomologyOverField k h G n)) :
     FiniteDimensional k (cohomologyOverField k g (SheafOfModules.unit Z.ringCatSheaf) (n + 1)) := by
   -- `Z` is Noetherian
-  have : IsNoetherian Z := isNoetherian_of_quasiCompact_of_locallyOfFiniteType k g
+  have : AlgebraicGeometry.IsNoetherian Z := isNoetherian_of_quasiCompact_of_locallyOfFiniteType k g
   /- Step 1: Chow's lemma, with `ρ⁻¹(U)` scheme-theoretically dense. -/
   obtain ⟨N, X', π, i, U, hπ, -, hi, hcomm, hU, hiso⟩ := hasDenseChowModification g
   have := hπ
@@ -323,11 +325,11 @@ theorem finiteDimensional_cohomologyOverField_unit_of_isIntegral (k : Type u) [F
   have := hρ
   have := hj
   have : IsIso (ρ ∣_ U) := hρU
-  have : IsNoetherian Y := isNoetherian_of_quasiCompact_of_locallyOfFiniteType k (ρ ≫ g)
+  have : AlgebraicGeometry.IsNoetherian Y := isNoetherian_of_quasiCompact_of_locallyOfFiniteType k (ρ ≫ g)
   /- Step 4: `ℒ = j^* 𝒪(1)`, ample relative to `ρ`. -/
-  let j' : Y ⟶ projectiveSpaceOver N (Spec (.of k)) := j
+  let j' : Y ⟶ projectiveSpaceOver N (AlgebraicGeometry.Spec (.of k)) := j
   let L : Y.Modules :=
-    (Scheme.Modules.pullback j').obj (projectiveSpaceTwistingSheaf N (Spec (.of k)))
+    (AlgebraicGeometry.Scheme.Modules.pullback j').obj (projectiveSpaceTwistingSheaf N (AlgebraicGeometry.Spec (.of k)))
   have hLamp : Stacks.RelativeAmple.IsRelativelyAmple (ρ ≫ g) L :=
     Stacks.ProjectiveSpace.isRelativelyAmple_of_exists_hasImmersionTwistOver (ρ ≫ g) L
       inferInstance ⟨1, le_rfl, N, j', hj, hcomm'.symm, ⟨tensorPowModuleOneIso Y L⟩⟩
@@ -335,14 +337,14 @@ theorem finiteDimensional_cohomologyOverField_unit_of_isIntegral (k : Type u) [F
     Stacks.RelativeAmpleCompositionPermanence.isRelativelyAmple_of_comp ρ g L hLamp
       inferInstance
   /- Step 5: [Stacks, Tag 02O1] — a twist `ℳ` with no higher direct images along `ρ`. -/
-  have : (unitModule Y).IsCoherent :=
+  have : (Root.SheafOfModules.IsCoherent (unitModule Y)) :=
     Stacks.AlgebraicGeometry.CoherenceCriteria.structureSheaf_isCoherent Y
   open Stacks.AlgebraicGeometry.AmpleTwistAcyclicity in
   obtain ⟨n₀, hn₀⟩ :=
     exists_isZero_rightDerivedPlus_pushforward_tensorPowModule ρ (unitModule Y) L hLρ
   let M : Y.Modules :=
     Stacks.RelativeVeryAmple.tensorModules Y (unitModule Y) (tensorPowModule Y L (n₀ : ℤ))
-  have : M.IsCoherent :=
+  have : (Root.SheafOfModules.IsCoherent M) :=
     AlgebraicGeometry.SheafOfModules.isCoherent_tensorSheaf_of_isInvertible Y
       (unitModule Y) (tensorPowModule Y L (n₀ : ℤ))
   have : IsInvertibleModule Y M :=
@@ -350,8 +352,8 @@ theorem finiteDimensional_cohomologyOverField_unit_of_isIntegral (k : Type u) [F
       (tensorPowModule Y L (n₀ : ℤ))
   /- Steps 6-8: `𝒢 = ρ_* ℳ` is coherent ([Stacks, Tag 02O5]); the Leray collapse along `ρ` and
   the finiteness of `H^{n+1}(Y, ℳ)` give that of `H^{n+1}(Z, 𝒢)`, which passes to `𝒪_Z`. -/
-  let G : Z.Modules := (Scheme.Modules.pushforward ρ).obj M
-  have : G.IsCoherent := ProperCoherenceWitness.isCoherent_pushforward ρ M
+  let G : Z.Modules := (AlgebraicGeometry.Scheme.Modules.pushforward ρ).obj M
+  have : (Root.SheafOfModules.IsCoherent G) := ProperCoherenceWitness.isCoherent_pushforward ρ M
   have : G.IsQuasicoherent :=
     (Stacks.AlgebraicGeometry.CoherentTFAE.isQuasicoherent_isFiniteType_of_isCoherent G).1
   exact finiteDimensional_cohomologyOverField_unit_of_genericPoint_mem_supp k g n hdim IH G
@@ -365,3 +367,4 @@ theorem finiteDimensional_cohomologyOverField_unit_of_isIntegral (k : Type u) [F
 end AlgebraicGeometry
 
 end
+end Stacks

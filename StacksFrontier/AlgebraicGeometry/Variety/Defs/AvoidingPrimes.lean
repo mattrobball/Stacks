@@ -21,11 +21,13 @@ family.
 * [Stacks Project, Tag 09NK](https://stacks.math.columbia.edu/tag/09NK)
 -/
 
+namespace Stacks
 @[expose] public section
 
 universe u
 
 namespace Ideal
+open scoped _root_.Ideal
 
 /-- If an ideal is contained in none of a finite family of prime ideals, every
 class modulo that ideal has a representative outside all of the primes. -/
@@ -34,7 +36,7 @@ public theorem exists_lift_avoiding_primes
     {A : Type u} [CommRing A] (I : Ideal A) {r : ℕ} (p : Fin r → Ideal A)
     (hp : ∀ i, (p i).IsPrime) (hI : ∀ i, ¬ I ≤ p i) (fbar : A ⧸ I) :
     ∃ f : A, (∀ i, f ∉ p i) ∧ Ideal.Quotient.mk I f = fbar := by
-  obtain ⟨f, rfl⟩ := Quotient.mk_surjective fbar
+  obtain ⟨f, rfl⟩ := _root_.Ideal.Quotient.mk_surjective fbar
   classical
   let M := Finset.univ.filter (fun i : Fin r => MaximalFor (fun _ => True) p i)
   have hmax : ∀ i : Fin r, ∃ j ∈ M, p i ≤ p j := by
@@ -81,3 +83,4 @@ public theorem exists_lift_avoiding_primes
 end Ideal
 
 end
+end Stacks

@@ -198,7 +198,7 @@ theorem restrictFunctorIsoPullback_hom_app {X' X : Scheme.{u}} (ι : X' ⟶ X) [
     (M : X.Modules) (O' : X'.Opens) (c : Γ(M.restrict ι, O')) :
     Scheme.Modules.Hom.app ((Scheme.Modules.restrictFunctorIsoPullback ι).hom.app M) O' c =
       pbS ι M (ι ''ᵁ O') O' (ι.preimage_image_eq O').ge c := by
-  have h := Scheme.Modules.restrictFunctorIsoPullback_inv_pullbackSection ι M (ι ''ᵁ O') O'
+  have h := AlgebraicGeometry.Scheme.Modules.restrictFunctorIsoPullback_inv_pullbackSection ι M (ι ''ᵁ O') O'
     (ι.preimage_image_eq O').ge le_rfl c
   have h' : M.val.map (homOfLE (le_refl (ι ''ᵁ O'))).op c = c := by
     change M.presheaf.map (𝟙 _) c = c
@@ -223,7 +223,7 @@ theorem pbS_restrict {Y X' X : Scheme.{u}} (f : Y ⟶ X') (ι : X' ⟶ X) [IsOpe
       (pbS f (M.restrict ι) O' W h c) =
       pbS f ((Scheme.Modules.pullback ι).obj M) O' W h
         (Scheme.Modules.Hom.app ((Scheme.Modules.restrictFunctorIsoPullback ι).hom.app M) O' c) :=
-    Scheme.Modules.pullbackSection_naturality f
+    AlgebraicGeometry.Scheme.Modules.pullbackSection_naturality f
       ((Scheme.Modules.restrictFunctorIsoPullback ι).hom.app M) O' W h c
   have h2 : Scheme.Modules.Hom.app ((Scheme.Modules.restrictFunctorIsoPullback ι).hom.app M) O' c =
       pbS ι M (ι ''ᵁ O') O' (ι.preimage_image_eq O').ge c' :=

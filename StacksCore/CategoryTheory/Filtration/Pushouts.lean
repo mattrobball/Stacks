@@ -37,43 +37,46 @@ The proof of the strictness statement is the mirror image of that of 05SN in
 
 @[expose] public section
 
+namespace Stacks
 namespace CategoryTheory
+open scoped _root_.CategoryTheory
 
-open Limits
+open _root_.CategoryTheory.Limits
 
 variable {C : Type*} [Category* C] {I : Type*} [Category* I]
 
 namespace FilteredObject
+open scoped _root_.CategoryTheory.FilteredObject
 
-open Filtration
+open _root_.CategoryTheory.Filtration
 
 section Abelian
 
-variable [Abelian C] {A B D : FilteredObject C I} (f : A ⟶ B) (g : A ⟶ D)
+variable [CategoryTheory.Abelian C] {A B D : CategoryTheory.FilteredObject C I} (f : A ⟶ B) (g : A ⟶ D)
 
 /-- The cobase change of a morphism which is a monomorphism on the quotient by the step `i` is
 a monomorphism on that quotient: the quotients of the pushout are computed level-wise, and
 pushouts of monomorphisms are monomorphisms in the abelian category `𝒜`. -/
-theorem mono_quot_map_pushout_inr (i : I) [Mono ((quot i).map f)] :
-    Mono ((quot i).map (pushout.inr f g)) :=
-  Abelian.mono_inr_of_isColimit _ _ (isPushout_quot_map f g i).isColimit
+theorem mono_quot_map_pushout_inr (i : I) [CategoryTheory.Mono ((quot i).map f)] :
+    CategoryTheory.Mono ((quot i).map (pushout.inr f g)) :=
+  CategoryTheory.Abelian.mono_inr_of_isColimit _ _ (isPushout_quot_map f g i).isColimit
 
 /-- The symmetric version of `mono_quot_map_pushout_inr`, for the first coprojection. -/
-theorem mono_quot_map_pushout_inl (i : I) [Mono ((quot i).map g)] :
-    Mono ((quot i).map (pushout.inl f g)) :=
-  Abelian.mono_inl_of_isColimit _ _ (isPushout_quot_map f g i).isColimit
+theorem mono_quot_map_pushout_inl (i : I) [CategoryTheory.Mono ((quot i).map g)] :
+    CategoryTheory.Mono ((quot i).map (pushout.inl f g)) :=
+  CategoryTheory.Abelian.mono_inl_of_isColimit _ _ (isPushout_quot_map f g i).isColimit
 
 /-- Cartesian morphisms are stable under cobase change in `Fil(𝒜)`: `pushout.inr f g` is
 cartesian when `f` is, being a monomorphism on every quotient `D/F^iD ⟶ (B ⊔_A D)/F^i`
 (`isStrictHom_iff_forall_mono_quot_map`). -/
-instance isStrictHom_pushout_inr [IsStrictHom f] : IsStrictHom (pushout.inr f g) :=
+instance isStrictHom_pushout_inr [CategoryTheory.FilteredObject.IsStrictHom f] : CategoryTheory.FilteredObject.IsStrictHom (pushout.inr f g) :=
   isStrictHom_of_forall_mono_quot_map _ fun i =>
     have := mono_quot_map_of_isStrictHom f i
     mono_quot_map_pushout_inr f g i
 
 /-- Cartesian morphisms are stable under cobase change in `Fil(𝒜)`: `pushout.inl f g` is
 cartesian when `g` is. -/
-instance isStrictHom_pushout_inl [IsStrictHom g] : IsStrictHom (pushout.inl f g) :=
+instance isStrictHom_pushout_inl [CategoryTheory.FilteredObject.IsStrictHom g] : CategoryTheory.FilteredObject.IsStrictHom (pushout.inl f g) :=
   isStrictHom_of_forall_mono_quot_map _ fun i =>
     have := mono_quot_map_of_isStrictHom g i
     mono_quot_map_pushout_inl f g i
@@ -87,9 +90,9 @@ the image in `D/F^iD` of `g(Ker f) = Ker f'`, which is the strictness of `f'`. -
 instance isStrict_pushout_inr [IsStrict f] : IsStrict (pushout.inr f g) := by
   refine (isStrict_iff_kernelSubobject_quot_map_eq _).2 fun i => ?_
   -- `Ker(D/F^iD ⟶ (B ⊔_A D)/F^i) = g_i(Ker f_i)`, the quotients being computed level-wise
-  rw [(isPushout_quot_map f g i).kernelSubobject_inr,
-    (isStrict_iff_kernelSubobject_quot_map_eq f).1 ‹_› i, ← Subobject.exists_comp, quotπ_map,
-    Subobject.exists_comp, (isPushout_hom f g).kernelSubobject_inr]
+  rw [(IsPushout.kernelSubobject_inr (isPushout_quot_map f g i)),
+    (isStrict_iff_kernelSubobject_quot_map_eq f).1 ‹_› i, ← CategoryTheory.Subobject.exists_comp, quotπ_map,
+    CategoryTheory.Subobject.exists_comp, (IsPushout.kernelSubobject_inr (isPushout_hom f g))]
 
 /-- Stacks 05SM, symmetrically: if `g : A ⟶ D` is strict, so is its cobase change
 `g' : B ⟶ B ⊔_A D` along any `f : A ⟶ B`. -/
@@ -103,3 +106,4 @@ end Abelian
 end FilteredObject
 
 end CategoryTheory
+end Stacks

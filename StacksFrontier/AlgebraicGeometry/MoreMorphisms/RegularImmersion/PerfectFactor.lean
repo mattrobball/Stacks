@@ -134,12 +134,12 @@ categorical one. -/
 private theorem exists_isRegular_ker_comp_ringEquiv_iff {R R' S : Type u}
     [CommRing R] [CommRing R'] [CommRing S] (f : R' →+* R) (f' : R →+* R')
     (hff' : ∀ x : R', f' (f x) = x) (hf'f : ∀ y : R, f (f' y) = y) (g : R →+* S) :
-    (∃ rs : List R', IsRegular R' rs ∧ Ideal.ofList rs = RingHom.ker (g.comp f)) ↔
-      ∃ rs : List R, IsRegular R rs ∧ Ideal.ofList rs = RingHom.ker g := by
+    (∃ rs : List R', RingTheory.Sequence.IsRegular R' rs ∧ Ideal.ofList rs = RingHom.ker (g.comp f)) ↔
+      ∃ rs : List R, RingTheory.Sequence.IsRegular R rs ∧ Ideal.ofList rs = RingHom.ker g := by
   have key : ∀ {T T' : Type u} [CommRing T] [CommRing T'] (p : T' →+* T) (p' : T →+* T'),
       (∀ x : T', p' (p x) = x) → (∀ y : T, p (p' y) = y) → ∀ (q : T →+* S),
-      (∃ rs : List T, IsRegular T rs ∧ Ideal.ofList rs = RingHom.ker q) →
-        ∃ rs : List T', IsRegular T' rs ∧ Ideal.ofList rs = RingHom.ker (q.comp p) := by
+      (∃ rs : List T, RingTheory.Sequence.IsRegular T rs ∧ Ideal.ofList rs = RingHom.ker q) →
+        ∃ rs : List T', RingTheory.Sequence.IsRegular T' rs ∧ Ideal.ofList rs = RingHom.ker (q.comp p) := by
     intro T T' _ _ p p' hpp' hp'p q h
     obtain ⟨rs, hreg, hspan⟩ := h
     let e : T ≃+ T' :=
@@ -183,10 +183,10 @@ one induced by `k` is. -/
 private theorem exists_isRegular_ker_stalkMap_comp_isOpenImmersion_iff {Z W X : Scheme.{u}}
     (k : Z ⟶ W) (b : W ⟶ X) [IsOpenImmersion b] (z : Z) :
     (∃ rs : List (X.presheaf.stalk ((k ≫ b).base z)),
-        IsRegular (X.presheaf.stalk ((k ≫ b).base z)) rs ∧
+        RingTheory.Sequence.IsRegular (X.presheaf.stalk ((k ≫ b).base z)) rs ∧
           Ideal.ofList rs = RingHom.ker ((k ≫ b).stalkMap z).hom) ↔
       ∃ rs : List (W.presheaf.stalk (k.base z)),
-        IsRegular (W.presheaf.stalk (k.base z)) rs ∧
+        RingTheory.Sequence.IsRegular (W.presheaf.stalk (k.base z)) rs ∧
           Ideal.ofList rs = RingHom.ker (k.stalkMap z).hom := by
   rw [hom_stalkMap_comp]
   let e := asIso (b.stalkMap (k.base z))
@@ -213,10 +213,10 @@ An immersion `f` factors as the closed immersion `f.liftCoborder` followed by th
 sequence exactly when the kernel of the corresponding map for `f.liftCoborder` is. -/
 private theorem exists_isRegular_ker_stalkMap_liftCoborder_iff {Z X : Scheme.{u}} (f : Z ⟶ X)
     [IsImmersion f] (z : Z) :
-    (∃ rs : List (X.presheaf.stalk (f.base z)), IsRegular (X.presheaf.stalk (f.base z)) rs ∧
+    (∃ rs : List (X.presheaf.stalk (f.base z)), RingTheory.Sequence.IsRegular (X.presheaf.stalk (f.base z)) rs ∧
         Ideal.ofList rs = RingHom.ker (f.stalkMap z).hom) ↔
       ∃ rs : List (f.coborderRange.toScheme.presheaf.stalk (f.liftCoborder.base z)),
-        IsRegular (f.coborderRange.toScheme.presheaf.stalk (f.liftCoborder.base z)) rs ∧
+        RingTheory.Sequence.IsRegular (f.coborderRange.toScheme.presheaf.stalk (f.liftCoborder.base z)) rs ∧
           Ideal.ofList rs = RingHom.ker (f.liftCoborder.stalkMap z).hom := by
   have h := exists_isRegular_ker_stalkMap_comp_isOpenImmersion_iff f.liftCoborder
     f.coborderRange.ι z
@@ -258,18 +258,18 @@ This is the spreading out `(1) ⇒ (5)` of Stacks tag 063I applied to the kernel
 `m.app`. -/
 private theorem exists_affineOpen_isGeneratedByOn_isRegular {Z W : Scheme.{u}} (m : Z ⟶ W)
     [IsClosedImmersion m] [IsLocallyNoetherian W] (z : Z)
-    (h : ∃ rs : List (W.presheaf.stalk (m.base z)), IsRegular (W.presheaf.stalk (m.base z)) rs ∧
+    (h : ∃ rs : List (W.presheaf.stalk (m.base z)), RingTheory.Sequence.IsRegular (W.presheaf.stalk (m.base z)) rs ∧
       Ideal.ofList rs = RingHom.ker (m.stalkMap z).hom) :
     ∃ (U : W.affineOpens) (_ : m.base z ∈ (U.val : Set W)) (r : ℕ) (g : Fin r → Γ(W, U.val)),
       IsGeneratedByOn W.toRingedSpace
           (_root_.Stacks.AlgebraicGeometry.RegularIdealSheaf.definingIdealOfHom m) U.val g ∧
-        IsRegular Γ(W, U.val) (List.ofFn g) := by
+        RingTheory.Sequence.IsRegular Γ(W, U.val) (List.ofFn g) := by
   obtain ⟨rs, hreg, hspan⟩ := h
   have hz : m.base z ∈ m.ker.support := m.range_subset_ker_support ⟨z, rfl⟩
   have hget : List.ofFn rs.get = rs := List.ofFn_get rs
   have hstalk : stalkIdeal m.ker (m.base z) hz = Ideal.span (Set.range rs.get) := by
     rw [stalkIdeal_ker_eq_ker_stalkMap m z hz, ← hspan, ← ofList_ofFn_eq_span_range, hget]
-  have hregFn : IsRegular (W.presheaf.stalk (m.base z)) (List.ofFn rs.get) := by
+  have hregFn : RingTheory.Sequence.IsRegular (W.presheaf.stalk (m.base z)) (List.ofFn rs.get) := by
     rw [hget]; exact hreg
   obtain ⟨U, hzU, r, g, hgen, hregU⟩ := exists_affineOpen_span_eq_ideal_isRegular
     m.ker (m.base z) hz rs.get hstalk hregFn
@@ -288,7 +288,7 @@ Stacks tag 063G has to be checked only at the points of that image, where
 private theorem isRegularIdealSheaf_definingIdealOfHom_of_exists_isRegular_ker_stalkMap
     {Z W : Scheme.{u}} (m : Z ⟶ W) [IsClosedImmersion m] [IsLocallyNoetherian W]
     (h : ∀ z : Z, ∃ rs : List (W.presheaf.stalk (m.base z)),
-      IsRegular (W.presheaf.stalk (m.base z)) rs ∧
+      RingTheory.Sequence.IsRegular (W.presheaf.stalk (m.base z)) rs ∧
         Ideal.ofList rs = RingHom.ker (m.stalkMap z).hom) :
     IsRegularIdealSheaf W.toRingedSpace
       (_root_.Stacks.AlgebraicGeometry.RegularIdealSheaf.definingIdealOfHom m) := by
@@ -307,7 +307,7 @@ section StalkCriterion
 is generated by a regular sequence of `O_{X, f z}`. -/
 theorem exists_isRegular_ker_stalkMap_of_isRegularImmersion {Z X : Scheme.{u}} (f : Z ⟶ X)
     [IsImmersion f] (hf : IsRegularImmersion f) (z : Z) :
-    ∃ rs : List (X.presheaf.stalk (f.base z)), IsRegular (X.presheaf.stalk (f.base z)) rs ∧
+    ∃ rs : List (X.presheaf.stalk (f.base z)), RingTheory.Sequence.IsRegular (X.presheaf.stalk (f.base z)) rs ∧
       Ideal.ofList rs = RingHom.ker (f.stalkMap z).hom := by
   refine (exists_isRegular_ker_stalkMap_liftCoborder_iff f z).mpr ?_
   have hz : f.liftCoborder.base z ∈ idealQuotientSupport
@@ -324,7 +324,7 @@ sequence in a local ring be spread out to an affine neighbourhood. -/
 theorem isRegularImmersion_of_exists_isRegular_ker_stalkMap {Z X : Scheme.{u}} (f : Z ⟶ X)
     [IsImmersion f] [IsLocallyNoetherian X]
     (h : ∀ z : Z, ∃ rs : List (X.presheaf.stalk (f.base z)),
-      IsRegular (X.presheaf.stalk (f.base z)) rs ∧
+      RingTheory.Sequence.IsRegular (X.presheaf.stalk (f.base z)) rs ∧
         Ideal.ofList rs = RingHom.ker (f.stalkMap z).hom) :
     IsRegularImmersion f := by
   change IsRegularIdealSheaf _
@@ -336,13 +336,13 @@ theorem isRegularImmersion_of_exists_isRegular_ker_stalkMap {Z X : Scheme.{u}} (
 /-- **The regular locus of an immersion.**  The set of points of the source at which the kernel
 of the induced map of local rings is generated by a regular sequence. -/
 def regularStalkLocus {Z X : Scheme.{u}} (f : Z ⟶ X) : Set Z :=
-  {z | ∃ rs : List (X.presheaf.stalk (f.base z)), IsRegular (X.presheaf.stalk (f.base z)) rs ∧
+  {z | ∃ rs : List (X.presheaf.stalk (f.base z)), RingTheory.Sequence.IsRegular (X.presheaf.stalk (f.base z)) rs ∧
     Ideal.ofList rs = RingHom.ker (f.stalkMap z).hom}
 
 /-- Membership in the regular locus is the condition on the kernel of the map of local rings. -/
 theorem mem_regularStalkLocus {Z X : Scheme.{u}} (f : Z ⟶ X) (z : Z) :
     z ∈ regularStalkLocus f ↔ ∃ rs : List (X.presheaf.stalk (f.base z)),
-      IsRegular (X.presheaf.stalk (f.base z)) rs ∧
+      RingTheory.Sequence.IsRegular (X.presheaf.stalk (f.base z)) rs ∧
         Ideal.ofList rs = RingHom.ker (f.stalkMap z).hom :=
   Iff.rfl
 
@@ -470,10 +470,10 @@ of `O_{Y, i z} ⟶ O_{Z, z}` are generated by regular sequences. -/
 private theorem exists_isRegular_ker_stalkMap_factors_of_perfect
     (hji : IsRegularImmersion (i ≫ j)) (z : Z) :
     (∃ rs : List (X.presheaf.stalk (j.base (i.base z))),
-        IsRegular (X.presheaf.stalk (j.base (i.base z))) rs ∧
+        RingTheory.Sequence.IsRegular (X.presheaf.stalk (j.base (i.base z))) rs ∧
           Ideal.ofList rs = RingHom.ker (j.stalkMap (i.base z)).hom) ∧
       ∃ rs : List (Y.presheaf.stalk (i.base z)),
-        IsRegular (Y.presheaf.stalk (i.base z)) rs ∧
+        RingTheory.Sequence.IsRegular (Y.presheaf.stalk (i.base z)) rs ∧
           Ideal.ofList rs = RingHom.ker (i.stalkMap z).hom :=
   exists_isRegular_generating_ker_stalkMap_factors i j z
     (injective_mapQ_ker_stalkMap_of_perfect i j z)
@@ -519,7 +519,7 @@ theorem exists_opens_isRegularImmersion_comp_of_perfect (hji : IsRegularImmersio
   refine (isRegularImmersion_iff_of_open (V.ι ≫ j) W j' hj').mpr ?_
   refine isRegularIdealSheaf_definingIdealOfHom_of_exists_isRegular_ker_stalkMap j' fun v => ?_
   have h1 : ∃ rs : List (X.presheaf.stalk ((V.ι ≫ j).base v)),
-      IsRegular (X.presheaf.stalk ((V.ι ≫ j).base v)) rs ∧
+      RingTheory.Sequence.IsRegular (X.presheaf.stalk ((V.ι ≫ j).base v)) rs ∧
         Ideal.ofList rs = RingHom.ker ((V.ι ≫ j).stalkMap v).hom := by
     rw [ker_stalkMap_isOpenImmersion_comp V.ι j v]
     exact v.property

@@ -151,14 +151,14 @@ variable {Z X S : Scheme.{u}}
 defined on an open `W` of `X`, as a section of `Ω^c_{X/S}` over an open `V ≤ W`. For `W = ⊤`
 this is the global section `AlgebraicGeometry.Scheme.Hom.equationsWedge` evaluated at `V`. -/
 def equationsWedgeOn (π : X ⟶ S) {W : X.Opens} {c : ℕ} (f : Fin c → Γ(X, W))
-    {V : X.Opens} (hV : V ≤ W) : Γ(relativeDifferentialForms π (c : ℤ), V) :=
-  (relativeDifferentialFormsAlgebra π).prodDegOne (op V) c fun j =>
-    exactOneForm π (op V) (X.presheaf.map (homOfLE hV).op (f j))
+    {V : X.Opens} (hV : V ≤ W) : Γ(AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms π (c : ℤ), V) :=
+  (AlgebraicGeometry.Scheme.Hom.relativeDifferentialFormsAlgebra π).prodDegOne (op V) c fun j =>
+    AlgebraicGeometry.Scheme.Hom.exactOneForm π (op V) (X.presheaf.map (homOfLE hV).op (f j))
 
 /-- Over the whole scheme the equation wedge of a chart is the global section
 `AlgebraicGeometry.Scheme.Hom.equationsWedge`. -/
 theorem equationsWedgeOn_top (π : X ⟶ S) {c : ℕ} (f : Fin c → Γ(X, ⊤)) (V : X.Opens) :
-    equationsWedgeOn π f (le_top : V ≤ ⊤) = (equationsWedge π f).eval (op V) :=
+    equationsWedgeOn π f (le_top : V ≤ ⊤) = (AlgebraicGeometry.Scheme.Hom.equationsWedge π f).eval (op V) :=
   rfl
 
 /-- Restricting along `V' ≤ V` and then `V ≤ W` is restricting along `V' ≤ W`. -/
@@ -172,12 +172,12 @@ private theorem presheaf_map_homOfLE_map_homOfLE {W V V' : X.Opens} (h : V' ≤ 
 /-- The equation wedge of a chart commutes with restriction. -/
 theorem equationsWedgeOn_map (π : X ⟶ S) {W : X.Opens} {c : ℕ} (f : Fin c → Γ(X, W))
     {V V' : X.Opens} (hV : V ≤ W) (hV' : V' ≤ V) :
-    (relativeDifferentialForms π (c : ℤ)).presheaf.map (homOfLE hV').op
+    (AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms π (c : ℤ)).presheaf.map (homOfLE hV').op
         (equationsWedgeOn π f hV) =
       equationsWedgeOn π f (hV'.trans hV) := by
-  refine ((relativeDifferentialFormsAlgebra π).prodDegOne_map (homOfLE hV').op c _).trans ?_
-  refine congrArg ((relativeDifferentialFormsAlgebra π).prodDegOne (op V') c) (funext fun j => ?_)
-  refine (exactOneForm_map π (homOfLE hV').op _).trans (congrArg (exactOneForm π (op V')) ?_)
+  refine ((AlgebraicGeometry.Scheme.Hom.relativeDifferentialFormsAlgebra π).prodDegOne_map (homOfLE hV').op c _).trans ?_
+  refine congrArg ((AlgebraicGeometry.Scheme.Hom.relativeDifferentialFormsAlgebra π).prodDegOne (op V') c) (funext fun j => ?_)
+  refine (AlgebraicGeometry.Scheme.Hom.exactOneForm_map π (homOfLE hV').op _).trans (congrArg (AlgebraicGeometry.Scheme.Hom.exactOneForm π (op V')) ?_)
   exact presheaf_map_homOfLE_map_homOfLE hV' hV _ _
 
 /-- The equation wedge of a chart depends only on the restrictions of the functions. -/
@@ -185,58 +185,58 @@ theorem equationsWedgeOn_restrict (π : X ⟶ S) {W : X.Opens} {c : ℕ} (f : Fi
     {V : X.Opens} (hV : V ≤ W) :
     equationsWedgeOn π (fun j => X.presheaf.map (homOfLE hV).op (f j)) (le_refl V) =
       equationsWedgeOn π f hV := by
-  refine congrArg ((relativeDifferentialFormsAlgebra π).prodDegOne (op V) c) (funext fun j => ?_)
-  exact congrArg (exactOneForm π (op V)) (presheaf_map_homOfLE_map_homOfLE le_rfl hV _ _)
+  refine congrArg ((AlgebraicGeometry.Scheme.Hom.relativeDifferentialFormsAlgebra π).prodDegOne (op V) c) (funext fun j => ?_)
+  exact congrArg (AlgebraicGeometry.Scheme.Hom.exactOneForm π (op V)) (presheaf_map_homOfLE_map_homOfLE le_rfl hV _ _)
 
 /-- Right multiplication by the equation wedge `d f₁ ∧ ⋯ ∧ d f_c` of functions defined on an open
 `W` of `X`, on the sections over an open `V ≤ W`. For `W = ⊤` this is
 `AlgebraicGeometry.Scheme.Hom.gysinWedgeHom` on sections. -/
 def gysinWedgeOn (π : X ⟶ S) {W : X.Opens} {c : ℕ} (f : Fin c → Γ(X, W)) (p : ℤ)
-    {V : X.Opens} (hV : V ≤ W) (ω : Γ(relativeDifferentialForms π p, V)) :
-    Γ(relativeDifferentialForms π (p + (c : ℤ)), V) :=
-  ((relativeDifferentialFormsAlgebra π).mul p (c : ℤ)).app (op V) ω (equationsWedgeOn π f hV)
+    {V : X.Opens} (hV : V ≤ W) (ω : Γ(AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms π p, V)) :
+    Γ(AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms π (p + (c : ℤ)), V) :=
+  ((AlgebraicGeometry.Scheme.Hom.relativeDifferentialFormsAlgebra π).mul p (c : ℤ)).app (op V) ω (equationsWedgeOn π f hV)
 
 /-- Over the whole scheme the local wedge map of a chart is
 `AlgebraicGeometry.Scheme.Hom.gysinWedgeHom` on sections. -/
 theorem gysinWedgeOn_top (π : X ⟶ S) {c : ℕ} (f : Fin c → Γ(X, ⊤)) (p : ℤ) (V : X.Opens)
-    (ω : Γ(relativeDifferentialForms π p, V)) :
-    gysinWedgeOn π f p (le_top : V ≤ ⊤) ω = (gysinWedgeHom π f p).val.app (op V) ω :=
+    (ω : Γ(AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms π p, V)) :
+    gysinWedgeOn π f p (le_top : V ≤ ⊤) ω = (AlgebraicGeometry.Scheme.Hom.gysinWedgeHom π f p).val.app (op V) ω :=
   rfl
 
 /-- The local wedge map of a chart is additive. -/
 theorem gysinWedgeOn_add (π : X ⟶ S) {W : X.Opens} {c : ℕ} (f : Fin c → Γ(X, W)) (p : ℤ)
-    {V : X.Opens} (hV : V ≤ W) (ω ω' : Γ(relativeDifferentialForms π p, V)) :
+    {V : X.Opens} (hV : V ≤ W) (ω ω' : Γ(AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms π p, V)) :
     gysinWedgeOn π f p hV (ω + ω') = gysinWedgeOn π f p hV ω + gysinWedgeOn π f p hV ω' :=
-  ((relativeDifferentialFormsAlgebra π).mul p (c : ℤ)).map_add_left (op V) ω ω'
+  ((AlgebraicGeometry.Scheme.Hom.relativeDifferentialFormsAlgebra π).mul p (c : ℤ)).map_add_left (op V) ω ω'
     (equationsWedgeOn π f hV)
 
 /-- The local wedge map of a chart is homogeneous. -/
 theorem gysinWedgeOn_smul (π : X ⟶ S) {W : X.Opens} {c : ℕ} (f : Fin c → Γ(X, W)) (p : ℤ)
-    {V : X.Opens} (hV : V ≤ W) (r : Γ(X, V)) (ω : Γ(relativeDifferentialForms π p, V)) :
+    {V : X.Opens} (hV : V ≤ W) (r : Γ(X, V)) (ω : Γ(AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms π p, V)) :
     gysinWedgeOn π f p hV (r • ω) = r • gysinWedgeOn π f p hV ω :=
-  ((relativeDifferentialFormsAlgebra π).mul p (c : ℤ)).map_smul_left (op V) r ω
+  ((AlgebraicGeometry.Scheme.Hom.relativeDifferentialFormsAlgebra π).mul p (c : ℤ)).map_smul_left (op V) r ω
     (equationsWedgeOn π f hV)
 
 /-- The local wedge map of a chart commutes with restriction. -/
 theorem gysinWedgeOn_map (π : X ⟶ S) {W : X.Opens} {c : ℕ} (f : Fin c → Γ(X, W)) (p : ℤ)
-    {V V' : X.Opens} (hV : V ≤ W) (hV' : V' ≤ V) (ω : Γ(relativeDifferentialForms π p, V)) :
-    (relativeDifferentialForms π (p + (c : ℤ))).presheaf.map (homOfLE hV').op
+    {V V' : X.Opens} (hV : V ≤ W) (hV' : V' ≤ V) (ω : Γ(AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms π p, V)) :
+    (AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms π (p + (c : ℤ))).presheaf.map (homOfLE hV').op
         (gysinWedgeOn π f p hV ω) =
       gysinWedgeOn π f p (hV'.trans hV)
-        ((relativeDifferentialForms π p).presheaf.map (homOfLE hV').op ω) :=
-  (((relativeDifferentialFormsAlgebra π).mul p (c : ℤ)).naturality (homOfLE hV').op ω
+        ((AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms π p).presheaf.map (homOfLE hV').op ω) :=
+  (((AlgebraicGeometry.Scheme.Hom.relativeDifferentialFormsAlgebra π).mul p (c : ℤ)).naturality (homOfLE hV').op ω
       (equationsWedgeOn π f hV)).trans
     (congrArg
-      (((relativeDifferentialFormsAlgebra π).mul p (c : ℤ)).app (op V')
-        ((relativeDifferentialForms π p).presheaf.map (homOfLE hV').op ω))
+      (((AlgebraicGeometry.Scheme.Hom.relativeDifferentialFormsAlgebra π).mul p (c : ℤ)).app (op V')
+        ((AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms π p).presheaf.map (homOfLE hV').op ω))
       (equationsWedgeOn_map π f hV hV'))
 
 /-- The local wedge map of a chart depends only on the restrictions of the functions. -/
 theorem gysinWedgeOn_restrict (π : X ⟶ S) {W : X.Opens} {c : ℕ} (f : Fin c → Γ(X, W)) (p : ℤ)
-    {V : X.Opens} (hV : V ≤ W) (ω : Γ(relativeDifferentialForms π p, V)) :
+    {V : X.Opens} (hV : V ≤ W) (ω : Γ(AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms π p, V)) :
     gysinWedgeOn π (fun j => X.presheaf.map (homOfLE hV).op (f j)) p (le_refl V) ω =
       gysinWedgeOn π f p hV ω :=
-  congrArg (((relativeDifferentialFormsAlgebra π).mul p (c : ℤ)).app (op V) ω)
+  congrArg (((AlgebraicGeometry.Scheme.Hom.relativeDifferentialFormsAlgebra π).mul p (c : ℤ)).app (op V) ω)
     (equationsWedgeOn_restrict π f hV)
 
 /-! ### Restriction of relative differential forms to the closed subscheme -/
@@ -244,15 +244,15 @@ theorem gysinWedgeOn_restrict (π : X ⟶ S) {W : X.Opens} {c : ℕ} (f : Fin c 
 /-- The direct image `i_*Ω^n_{Z/S}` of the relative differential forms of the closed subscheme:
 the source of the Gysin map, read on the ambient scheme. -/
 abbrev pushforwardRelativeForms (i : Z ⟶ X) (π : X ⟶ S) (n : ℤ) : X.Modules :=
-  (Scheme.Modules.pushforward i).obj (relativeDifferentialForms (i ≫ π) n)
+  (Scheme.Modules.pushforward i).obj (AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms (i ≫ π) n)
 
 /-- Restriction `ω̃ ↦ ω̃|_Z` of an ambient relative differential form to the closed subscheme, on
 the sections over an open `V` of `X`. This is
 `AlgebraicGeometry.Scheme.Hom.relativeDifferentialFormsPullback` at the square with `𝟙 S` on the
 base, whose target `Γ(Ω^n_{Z/S}, i⁻¹V)` is the sections of `i_*Ω^n_{Z/S}` over `V`. -/
 def subschemeFormPullback (i : Z ⟶ X) (π : X ⟶ S) (n : ℤ) (V : X.Opens)
-    (ω : Γ(relativeDifferentialForms π n, V)) : Γ(pushforwardRelativeForms i π n, V) :=
-  relativeDifferentialFormsPullback i π (i ≫ π) (𝟙 S) (Category.comp_id (i ≫ π)).symm n V ω
+    (ω : Γ(AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms π n, V)) : Γ(pushforwardRelativeForms i π n, V) :=
+  AlgebraicGeometry.Scheme.Hom.relativeDifferentialFormsPullback i π (i ≫ π) (𝟙 S) (Category.comp_id (i ≫ π)).symm n V ω
 
 /-! ### Comparison of two equation charts -/
 
@@ -265,7 +265,7 @@ wedges, and the liftability of relative `p`-forms on `Z` to the ambient scheme o
 `clsa` and `clsb` are the class maps of the two families over `V`, and `f` and `g` are the two
 families. -/
 structure ChartComparison (i : Z ⟶ X) (π : X ⟶ S) (c p : ℕ) {V : X.Opens} {T : X.Modules}
-    (clsa clsb : Γ(relativeDifferentialForms π ((p : ℤ) + (c : ℤ)), V) →+ Γ(T, V))
+    (clsa clsb : Γ(AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms π ((p : ℤ) + (c : ℤ)), V) →+ Γ(T, V))
     (f g : Fin c → Γ(X, V)) where
   /-- The change-of-equations matrix `(a_{jl})`. -/
   matrix : Matrix (Fin c) (Fin c) Γ(X, V)
@@ -277,8 +277,8 @@ structure ChartComparison (i : Z ⟶ X) (π : X ⟶ S) (c p : ℕ) {V : X.Opens}
   cls_det : ∀ y, clsa y = clsb (matrix.det • y)
   /-- The two equation wedges differ by the determinant of the matrix modulo the equations:
   `ω ∧ d g₁ ∧ ⋯ ∧ d g_c = det(a_{jl}) (ω ∧ d f₁ ∧ ⋯ ∧ d f_c) + ∑_l f_l η_l`. -/
-  wedge_det : ∀ ω : Γ(relativeDifferentialForms π (p : ℤ), V),
-    ∃ η : Fin c → Γ(relativeDifferentialForms π ((p : ℤ) + (c : ℤ)), V),
+  wedge_det : ∀ ω : Γ(AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms π (p : ℤ), V),
+    ∃ η : Fin c → Γ(AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms π ((p : ℤ) + (c : ℤ)), V),
       gysinWedgeOn π g (p : ℤ) (le_refl V) ω =
         matrix.det • gysinWedgeOn π f (p : ℤ) (le_refl V) ω + ∑ l, f l • η l
   /-- Every relative `p`-form on `Z` over the preimage of `V` is the restriction of an ambient
@@ -308,11 +308,11 @@ structure GysinChartData (i : Z ⟶ X) (π : X ⟶ S) (c p : ℕ) where
   ambient_cover : ∀ x : X, ∃ a, x ∈ ambient a
   /-- The class map `c_{f₁, …, f_c}` of [Stacks, Tag 0G7Q] of a chart, on sections. -/
   cls : (a : Chart) → (V : X.Opens) → V ≤ ambient a →
-    Γ(relativeDifferentialForms π ((p : ℤ) + (c : ℤ)), V) →+ Γ(target, V)
+    Γ(AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms π ((p : ℤ) + (c : ℤ)), V) →+ Γ(target, V)
   /-- The class map kills a form with a coefficient vanishing on `Z`, because it factors through
   the restriction `i^*Ω^{p+c}_{X/S}` of the forms to the closed subscheme. -/
   cls_vanish : ∀ (a : Chart) (V : X.Opens) (hV : V ≤ ambient a) (r : Γ(X, V))
-    (ω : Γ(relativeDifferentialForms π ((p : ℤ) + (c : ℤ)), V)),
+    (ω : Γ(AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms π ((p : ℤ) + (c : ℤ)), V)),
     (i.app V).hom r = 0 → cls a V hV (r • ω) = 0
   /-- The Gysin map `γ^p_{f₁, …, f_c}` of [Stacks, Tag 0G83] of a chart, on sections. -/
   loc : (a : Chart) → (V : X.Opens) → V ≤ ambient a →
@@ -333,7 +333,7 @@ structure GysinChartData (i : Z ⟶ X) (π : X ⟶ S) (c p : ℕ) where
   /-- **The Gysin formula of [Stacks, Tag 0G83].** On the restriction `ω̃|_Z` of an ambient
   `p`-form, the local Gysin map takes the value `c_{f₁, …, f_c}(ω̃|_Z) ∧ d f₁ ∧ ⋯ ∧ d f_c`. -/
   loc_subschemeFormPullback : ∀ (a : Chart) (V : X.Opens) (hV : V ≤ ambient a)
-    (ω : Γ(relativeDifferentialForms π (p : ℤ), V)),
+    (ω : Γ(AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms π (p : ℤ), V)),
     loc a V hV (subschemeFormPullback i π (p : ℤ) V ω) =
       cls a V hV (gysinWedgeOn π (equations a) (p : ℤ) hV ω)
   /-- **The chart comparisons.** Every open contained in two charts is covered by opens over
@@ -420,7 +420,7 @@ theorem gysinHom_app (a : D.Chart) (V : X.Opens) (hV : V ≤ D.ambient a)
 over an open of a chart, the canonical Gysin map takes the value
 `c_{f₁, …, f_c}(ω̃|_Z) ∧ d f₁ ∧ ⋯ ∧ d f_c`. -/
 theorem gysinHom_app_subschemeFormPullback (a : D.Chart) (V : X.Opens) (hV : V ≤ D.ambient a)
-    (ω : Γ(relativeDifferentialForms π (p : ℤ), V)) :
+    (ω : Γ(AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms π (p : ℤ), V)) :
     D.gysinHom.app V (subschemeFormPullback i π (p : ℤ) V ω) =
       D.cls a V hV (gysinWedgeOn π (D.equations a) (p : ℤ) hV ω) :=
   (D.gysinHom_app a V hV _).trans (D.loc_subschemeFormPullback a V hV ω)

@@ -104,17 +104,19 @@ small étale site into the small pro-étale site.
 * [Stacks Project, Tag 09AY](https://stacks.math.columbia.edu/tag/09AY)
 -/
 
+namespace Stacks
 attribute [local instance high]
   CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
   CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u v w
 
 namespace AlgebraicGeometry.ProEtale
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] enoughInjectives_sheaf_proetale isGrothendieckAbelian_sheaf_proetale
   IsGrothendieckAbelian.hasExt
@@ -122,7 +124,7 @@ attribute [local instance] enoughInjectives_sheaf_proetale isGrothendieckAbelian
 /-! ### Residue fields of weakly étale morphisms and spectra with closed points -/
 
 private theorem weaklyEtale_residueFieldMap_bijective
-    {X Y : Scheme.{u}} (f : X ⟶ Y) [WeaklyEtale f] (x : X)
+    {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y) [AlgebraicGeometry.WeaklyEtale f] (x : X)
     [IsSepClosed (Y.residueField (f x))] :
     Function.Bijective (f.residueFieldMap x).hom := by
   let A := Y.presheaf.stalk (f x)
@@ -166,7 +168,7 @@ private theorem weaklyEtale_residueFieldMap_bijective
   exact (eX.bijective.of_comp_iff' _).mp h
 
 private theorem primeSpectrum_isMaximal_of_affine_closed_points
-    (S : Scheme.{u}) [IsAffine S]
+    (S : AlgebraicGeometry.Scheme.{u}) [AlgebraicGeometry.IsAffine S]
     (hclosed : ∀ x : S, IsClosed ({x} : Set S)) :
     ∀ q : PrimeSpectrum Γ(S, ⊤), q.asIdeal.IsMaximal := by
   let R := Γ(S, ⊤)
@@ -182,7 +184,7 @@ private theorem primeSpectrum_isMaximal_of_affine_closed_points
   exact (PrimeSpectrum.isClosed_singleton_iff_isMaximal q).mp himage
 
 private theorem primeSpectrum_isProfinite_of_affine_closed_points
-    (S : Scheme.{u}) [IsAffine S]
+    (S : AlgebraicGeometry.Scheme.{u}) [AlgebraicGeometry.IsAffine S]
     (hclosed : ∀ x : S, IsClosed ({x} : Set S)) :
     CompactSpace (PrimeSpectrum Γ(S, ⊤)) ∧ T2Space (PrimeSpectrum Γ(S, ⊤)) ∧
       TotallyDisconnectedSpace (PrimeSpectrum Γ(S, ⊤)) :=
@@ -199,7 +201,7 @@ abbrev pointFunctionsCoeff (A : Type v) [AddCommGroup A] : AddCommGrpCat.{max (u
 /-- The presheaf `fun(-, A)` on the small pro-étale site of `X`: it sends a weakly étale
 `X`-scheme `U` to the group of all maps from the set of points of `U` to `A`, and a morphism to
 precomposition with the induced map of points. -/
-def pointFunctions (X : Scheme.{u}) (A : Type v) [AddCommGroup A] :
+def pointFunctions (X : AlgebraicGeometry.Scheme.{u}) (A : Type v) [AddCommGroup A] :
     (X.ProEt)ᵒᵖ ⥤ AddCommGrpCat.{max (u + 1) v} where
   obj U := AddCommGrpCat.of (U.unop.left → ULift.{max (u + 1) v} A)
   map g := AddCommGrpCat.ofHom
@@ -211,11 +213,11 @@ def pointFunctions (X : Scheme.{u}) (A : Type v) [AddCommGroup A] :
 
 /-- With the indiscrete topology on the coefficients, all maps of points are continuous, so the
 point-function presheaf is the presheaf of continuous maps restricted to the small site. -/
-private def pointFunctionsForgetIso (X : Scheme.{u}) (A : Type v) [AddCommGroup A]
+private def pointFunctionsForgetIso (X : AlgebraicGeometry.Scheme.{u}) (A : Type v) [AddCommGroup A]
     [TopologicalSpace (ULift.{max (u + 1) v} A)]
     [IndiscreteTopology (ULift.{max (u + 1) v} A)] :
     pointFunctions X A ⋙ CategoryTheory.forget AddCommGrpCat ≅
-      (Scheme.ProEt.forget X ⋙ Over.forget X).op ⋙
+      (AlgebraicGeometry.Scheme.ProEt.forget X ⋙ Over.forget X).op ⋙
         AlgebraicGeometry.continuousMapPresheaf (ULift.{max (u + 1) v} A) := by
   refine NatIso.ofComponents (fun U => Equiv.toIso {
     toFun := fun f => ⟨f, continuous_of_indiscreteTopology⟩
@@ -236,30 +238,30 @@ private def pointFunctionsForgetIso (X : Scheme.{u}) (A : Type v) [AddCommGroup 
 topology: it is the sheaf of continuous maps to `A` with the indiscrete topology, which is an
 fpqc sheaf. -/
 @[stacks 0F6D "`fun(-, A)` is a sheaf on the pro-étale site"]
-theorem pointFunctions_isSheaf (X : Scheme.{u}) (A : Type v) [AddCommGroup A] :
-    Presheaf.IsSheaf (Scheme.ProEt.topology X) (pointFunctions.{u, v} X A) := by
+theorem pointFunctions_isSheaf (X : AlgebraicGeometry.Scheme.{u}) (A : Type v) [AddCommGroup A] :
+    Presheaf.IsSheaf (AlgebraicGeometry.Scheme.ProEt.topology X) (pointFunctions.{u, v} X A) := by
   let : TopologicalSpace (ULift.{max (u + 1) v} A) := ⊤
-  refine (Presheaf.isSheaf_iff_isSheaf_comp (Scheme.ProEt.topology X)
+  refine (Presheaf.isSheaf_iff_isSheaf_comp (AlgebraicGeometry.Scheme.ProEt.topology X)
     (pointFunctions X A) (CategoryTheory.forget AddCommGrpCat)).2 ?_
   rw [Presheaf.isSheaf_of_iso_iff (pointFunctionsForgetIso X A)]
-  have hpro : Presheaf.IsSheaf Scheme.proetaleTopology
+  have hpro : Presheaf.IsSheaf AlgebraicGeometry.Scheme.proetaleTopology
       (AlgebraicGeometry.continuousMapPresheaf (ULift.{max (u + 1) v} A)) :=
-    Presheaf.IsSheaf.of_le Scheme.proetaleTopology_le_fpqcTopology
+    Presheaf.IsSheaf.of_le AlgebraicGeometry.Scheme.proetaleTopology_le_fpqcTopology
       (AlgebraicGeometry.isSheaf_fpqcTopology_continuousMapPresheaf _)
-  exact (Scheme.ProEt.forget X ⋙ Over.forget X).op_comp_isSheaf_of_isSheaf
-    (Scheme.ProEt.topology X) Scheme.proetaleTopology
+  exact (AlgebraicGeometry.Scheme.ProEt.forget X ⋙ Over.forget X).op_comp_isSheaf_of_isSheaf
+    (AlgebraicGeometry.Scheme.ProEt.topology X) AlgebraicGeometry.Scheme.proetaleTopology
     (AlgebraicGeometry.continuousMapPresheaf _)
     hpro
 
 /-- The sheaf `fun(-, A)` on the small pro-étale site of `X`. Its sections over `U` are all maps
 from the points of `U` to `A`, with the restriction maps of `pointFunctions`. -/
-def pointFunctionsSheaf (X : Scheme.{u}) (A : Type v) [AddCommGroup A] :
-    Sheaf (Scheme.ProEt.topology X) AddCommGrpCat.{max (u + 1) v} :=
+def pointFunctionsSheaf (X : AlgebraicGeometry.Scheme.{u}) (A : Type v) [AddCommGroup A] :
+    Sheaf (AlgebraicGeometry.Scheme.ProEt.topology X) AddCommGrpCat.{max (u + 1) v} :=
   ⟨pointFunctions X A, pointFunctions_isSheaf X A⟩
 
 /-- The inclusion of the constant presheaf with value `A` into `fun(-, A)` as the constant
 functions. -/
-def constantToPointFunctionsPresheaf (X : Scheme.{u}) (A : Type v) [AddCommGroup A] :
+def constantToPointFunctionsPresheaf (X : AlgebraicGeometry.Scheme.{u}) (A : Type v) [AddCommGroup A] :
     (Functor.const (X.ProEt)ᵒᵖ).obj (pointFunctionsCoeff.{u} A) ⟶ pointFunctions X A where
   app U := AddCommGrpCat.ofHom {
     toFun a := fun _ => a
@@ -272,20 +274,20 @@ def constantToPointFunctionsPresheaf (X : Scheme.{u}) (A : Type v) [AddCommGroup
 /-- The map `A ⟶ fun(-, A)` of the sequence `0 → A → fun(-, A) → F → 0`: the map from the
 constant sheaf with value `A` induced, through sheafification, by the inclusion of the constant
 functions `constantToPointFunctionsPresheaf`. -/
-def constantToPointFunctions (X : Scheme.{u}) (A : Type v) [AddCommGroup A] :
+def constantToPointFunctions (X : AlgebraicGeometry.Scheme.{u}) (A : Type v) [AddCommGroup A] :
     haveI := hasSheafify_proetale.{u, v} X
-    (constantSheaf (Scheme.ProEt.topology X) AddCommGrpCat.{max (u + 1) v}).obj
+    (constantSheaf (AlgebraicGeometry.Scheme.ProEt.topology X) AddCommGrpCat.{max (u + 1) v}).obj
         (pointFunctionsCoeff.{u} A) ⟶ pointFunctionsSheaf X A :=
   haveI := hasSheafify_proetale.{u, v} X
-  ⟨sheafifyLift (Scheme.ProEt.topology X) (constantToPointFunctionsPresheaf X A)
+  ⟨sheafifyLift (AlgebraicGeometry.Scheme.ProEt.topology X) (constantToPointFunctionsPresheaf X A)
     (pointFunctions_isSheaf X A)⟩
 
 /-- `constantToPointFunctions` restricts, along the sheafification map of the constant presheaf,
 to the inclusion of the constant functions. -/
-theorem toSheafify_comp_constantToPointFunctions (X : Scheme.{u}) (A : Type v)
+theorem toSheafify_comp_constantToPointFunctions (X : AlgebraicGeometry.Scheme.{u}) (A : Type v)
     [AddCommGroup A] :
     haveI := hasSheafify_proetale.{u, v} X
-    toSheafify (Scheme.ProEt.topology X) ((Functor.const (X.ProEt)ᵒᵖ).obj
+    toSheafify (AlgebraicGeometry.Scheme.ProEt.topology X) ((Functor.const (X.ProEt)ᵒᵖ).obj
         (pointFunctionsCoeff.{u} A)) ≫ (constantToPointFunctions X A).hom =
       constantToPointFunctionsPresheaf X A :=
   haveI := hasSheafify_proetale.{u, v} X
@@ -294,12 +296,12 @@ theorem toSheafify_comp_constantToPointFunctions (X : Scheme.{u}) (A : Type v)
 /-- **The constant sheaf is a subsheaf of `fun(-, A)`**: the map `A ⟶ fun(-, A)` is a
 monomorphism, which is exactness on the left of `0 → A → fun(-, A) → F → 0`. -/
 @[stacks 0F6D "exactness on the left of `0 → A → fun(-, A) → F → 0`"]
-theorem mono_constantToPointFunctions (X : Scheme.{u}) (A : Type v) [AddCommGroup A] :
+theorem mono_constantToPointFunctions (X : AlgebraicGeometry.Scheme.{u}) (A : Type v) [AddCommGroup A] :
     haveI := hasSheafify_proetale.{u, v} X
     Mono (constantToPointFunctions.{u, v} X A) :=
   haveI := hasSheafify_proetale.{u, v} X
   by
-  let J := Scheme.ProEt.topology X
+  let J := AlgebraicGeometry.Scheme.ProEt.topology X
   let P := (Functor.const (X.ProEt)ᵒᵖ).obj (pointFunctionsCoeff.{u} A)
   let η := toSheafify J P
   let φ := constantToPointFunctionsPresheaf X A
@@ -307,7 +309,7 @@ theorem mono_constantToPointFunctions (X : Scheme.{u}) (A : Type v) [AddCommGrou
     constructor
     intro U a b hab
     by_cases hEmpty : IsEmpty U.unop.left
-    · exact J.superset_covering bot_le (Scheme.ProEt.bot_mem_topology U.unop)
+    · exact J.superset_covering bot_le (AlgebraicGeometry.Scheme.ProEt.bot_mem_topology U.unop)
     · obtain ⟨x⟩ := not_isEmpty_iff.mp hEmpty
       obtain rfl : a = b := congrFun (show (fun _ : U.unop.left => a) = fun _ => b from hab) x
       rw [Presheaf.equalizerSieve_self_eq_top]
@@ -324,24 +326,24 @@ theorem mono_constantToPointFunctions (X : Scheme.{u}) (A : Type v) [AddCommGrou
 
 /-- The quotient sheaf `F` of the sequence `0 → A → fun(-, A) → F → 0`: the cokernel of
 `constantToPointFunctions`. -/
-def pointFunctionsQuotient (X : Scheme.{u}) (A : Type v) [AddCommGroup A] :
-    Sheaf (Scheme.ProEt.topology X) AddCommGrpCat.{max (u + 1) v} :=
+def pointFunctionsQuotient (X : AlgebraicGeometry.Scheme.{u}) (A : Type v) [AddCommGroup A] :
+    Sheaf (AlgebraicGeometry.Scheme.ProEt.topology X) AddCommGrpCat.{max (u + 1) v} :=
   cokernel (constantToPointFunctions X A)
 
 /-- The projection `fun(-, A) ⟶ F` of the sequence `0 → A → fun(-, A) → F → 0`. -/
-abbrev pointFunctionsQuotientProj (X : Scheme.{u}) (A : Type v) [AddCommGroup A] :
+abbrev pointFunctionsQuotientProj (X : AlgebraicGeometry.Scheme.{u}) (A : Type v) [AddCommGroup A] :
     pointFunctionsSheaf X A ⟶ pointFunctionsQuotient X A :=
   cokernel.π (constantToPointFunctions X A)
 
 /-- The sequence `0 → A → fun(-, A) → F → 0` of abelian sheaves on the small pro-étale site. -/
-abbrev pointFunctionsShortComplex (X : Scheme.{u}) (A : Type v) [AddCommGroup A] :
-    ShortComplex (Sheaf (Scheme.ProEt.topology X) AddCommGrpCat.{max (u + 1) v}) :=
+abbrev pointFunctionsShortComplex (X : AlgebraicGeometry.Scheme.{u}) (A : Type v) [AddCommGroup A] :
+    ShortComplex (Sheaf (AlgebraicGeometry.Scheme.ProEt.topology X) AddCommGrpCat.{max (u + 1) v}) :=
   ShortComplex.mk (constantToPointFunctions X A) (pointFunctionsQuotientProj X A)
     (cokernel.condition _)
 
 /-- **The sequence `0 → A → fun(-, A) → F → 0` is short exact.** -/
 @[stacks 0F6D "the sequence `0 → A → fun(-, A) → F → 0` is exact"]
-theorem pointFunctionsShortComplex_shortExact (X : Scheme.{u}) (A : Type v) [AddCommGroup A] :
+theorem pointFunctionsShortComplex_shortExact (X : AlgebraicGeometry.Scheme.{u}) (A : Type v) [AddCommGroup A] :
     haveI := hasSheafify_proetale.{u, v} X
     (pointFunctionsShortComplex X A).ShortExact :=
   haveI := hasSheafify_proetale.{u, v} X
@@ -350,25 +352,25 @@ theorem pointFunctionsShortComplex_shortExact (X : Scheme.{u}) (A : Type v) [Add
     epi_g := inferInstanceAs (Epi (cokernel.π _)) }
 
 /-- The inclusion `A(U) ⟶ fun(U, A)` of the constant sections at `U`. -/
-abbrev constantToPointFunctionsApp (X : Scheme.{u}) (A : Type v) [AddCommGroup A]
+abbrev constantToPointFunctionsApp (X : AlgebraicGeometry.Scheme.{u}) (A : Type v) [AddCommGroup A]
     (U : X.ProEt) :=
   ((constantToPointFunctions.{u, v} X A).hom.app (op U)).hom
 
 /-- The projection `fun(U, A) ⟶ F(U)` at `U`. -/
-abbrev pointFunctionsQuotientProjApp (X : Scheme.{u}) (A : Type v) [AddCommGroup A]
+abbrev pointFunctionsQuotientProjApp (X : AlgebraicGeometry.Scheme.{u}) (A : Type v) [AddCommGroup A]
     (U : X.ProEt) :=
   ((pointFunctionsQuotientProj.{u, v} X A).hom.app (op U)).hom
 
 /-- **The kernel of `fun(U, A) ⟶ F(U)` is `A(U)`**, for every object `U` of the small pro-étale
 site: sections are left exact. -/
 @[stacks 0F6D "the kernel of `fun(U, A) → F(U)` is `A(U)`"]
-theorem ker_pointFunctionsQuotientProjApp (X : Scheme.{u}) (A : Type v) [AddCommGroup A]
+theorem ker_pointFunctionsQuotientProjApp (X : AlgebraicGeometry.Scheme.{u}) (A : Type v) [AddCommGroup A]
     (U : X.ProEt) :
     haveI := hasSheafify_proetale.{u, v} X
     (pointFunctionsQuotientProjApp X A U).ker = (constantToPointFunctionsApp X A U).range :=
   haveI := hasSheafify_proetale.{u, v} X
   by
-  let J := Scheme.ProEt.topology X
+  let J := AlgebraicGeometry.Scheme.ProEt.topology X
   let D := AddCommGrpCat.{max (u + 1) v}
   let ev : Sheaf J D ⥤ D := sheafToPresheaf J D ⋙ (evaluation (X.ProEt)ᵒᵖ D).obj (op U)
   have hS : ((pointFunctionsShortComplex X A).map ev).Exact :=
@@ -387,48 +389,48 @@ followed by `ε⁻¹` are left adjoint to taking sections over the final object 
 both are the pullback from the final topos; the isomorphism is the comparison of these two left
 adjoints, natural in the coefficient group. -/
 @[stacks 0F6D "`A = ε⁻¹A`: the constant sheaf is pulled back from the étale site"]
-def constantSheafCompEpsilonInverseImageIsoConstantSheaf (X : Scheme.{u}) :
+def constantSheafCompEpsilonInverseImageIsoConstantSheaf (X : AlgebraicGeometry.Scheme.{u}) :
     haveI := Scheme.hasSheafify_smallEtaleTopology.{u, max (u + 1) v} X
     haveI := hasSheafify_proetale.{u, v} X
     constantSheaf X.smallEtaleTopology AddCommGrpCat.{max (u + 1) v} ⋙
         epsilonInverseImage.{u, v} X ≅
-      constantSheaf (Scheme.ProEt.topology X) AddCommGrpCat.{max (u + 1) v} :=
+      constantSheaf (AlgebraicGeometry.Scheme.ProEt.topology X) AddCommGrpCat.{max (u + 1) v} :=
   haveI := Scheme.hasSheafify_smallEtaleTopology.{u, max (u + 1) v} X
   haveI := hasSheafify_proetale.{u, v} X
-  letI : MorphismProperty.ContainsIdentities (@Etale : MorphismProperty Scheme.{u}) :=
+  letI : MorphismProperty.ContainsIdentities (@AlgebraicGeometry.Etale : MorphismProperty AlgebraicGeometry.Scheme.{u}) :=
     ⟨fun _ ↦ inferInstance⟩
-  letI : MorphismProperty.ContainsIdentities (@WeaklyEtale : MorphismProperty Scheme.{u}) :=
+  letI : MorphismProperty.ContainsIdentities (@AlgebraicGeometry.WeaklyEtale : MorphismProperty AlgebraicGeometry.Scheme.{u}) :=
     ⟨fun _ ↦ inferInstance⟩
   let T : X.Etale := MorphismProperty.Over.mk ⊤ (𝟙 X) inferInstance
   let hT : IsTerminal T := MorphismProperty.Over.mkIdTerminal _ X
-  let hT' : IsTerminal (X.etaleToProetale.obj T) := MorphismProperty.Over.mkIdTerminal _ X
+  let hT' : IsTerminal ((AlgebraicGeometry.Scheme.etaleToProetale X).obj T) := MorphismProperty.Over.mkIdTerminal _ X
   ((constantSheafAdj X.smallEtaleTopology AddCommGrpCat.{max (u + 1) v} hT).comp
       (epsilonAdjunction.{u, v} X)).leftAdjointUniq
-    (constantSheafAdj (Scheme.ProEt.topology X) AddCommGrpCat.{max (u + 1) v} hT')
+    (constantSheafAdj (AlgebraicGeometry.Scheme.ProEt.topology X) AddCommGrpCat.{max (u + 1) v} hT')
 
 /-! ### `fun(-, A)` is not pulled back from the étale site -/
 
-private def fiberFunctor (X : Scheme.{u}) (x : X) : X.ProEt ⥤ Scheme.{u} :=
-  Scheme.ProEt.forget X ⋙ Over.pullback (X.fromSpecResidueField x) ⋙ Over.forget _
+private def fiberFunctor (X : AlgebraicGeometry.Scheme.{u}) (x : X) : X.ProEt ⥤ AlgebraicGeometry.Scheme.{u} :=
+  AlgebraicGeometry.Scheme.ProEt.forget X ⋙ Over.pullback (X.fromSpecResidueField x) ⋙ Over.forget _
 
-private local instance fiberFunctor_continuous (X : Scheme.{u}) (x : X) :
-    (fiberFunctor X x).IsContinuous (Scheme.ProEt.topology X) Scheme.proetaleTopology := by
+private local instance fiberFunctor_continuous (X : AlgebraicGeometry.Scheme.{u}) (x : X) :
+    (fiberFunctor X x).IsContinuous (AlgebraicGeometry.Scheme.ProEt.topology X) AlgebraicGeometry.Scheme.proetaleTopology := by
   dsimp [fiberFunctor]
   have : (Over.pullback (X.fromSpecResidueField x) ⋙ Over.forget _).IsContinuous
-      (Scheme.proetaleTopology.over X) Scheme.proetaleTopology :=
-    Functor.isContinuous_comp _ _ _ (Scheme.proetaleTopology.over _) _
-  exact Functor.isContinuous_comp _ _ _ (Scheme.proetaleTopology.over X) _
+      (AlgebraicGeometry.Scheme.proetaleTopology.over X) AlgebraicGeometry.Scheme.proetaleTopology :=
+    Functor.isContinuous_comp _ _ _ (AlgebraicGeometry.Scheme.proetaleTopology.over _) _
+  exact Functor.isContinuous_comp _ _ _ (AlgebraicGeometry.Scheme.proetaleTopology.over X) _
 
-private def fiberContinuousSheaf (X : Scheme.{u}) (x : X)
+private def fiberContinuousSheaf (X : AlgebraicGeometry.Scheme.{u}) (x : X)
     (A : Type (max (u + 1) v)) [AddCommGroup A] [TopologicalSpace A]
     [IsTopologicalAddGroup A] :
-    Sheaf (Scheme.ProEt.topology X) AddCommGrpCat.{max (u + 1) v} :=
-  ⟨(fiberFunctor X x).op ⋙ continuousMapPresheafAb A,
-    (fiberFunctor X x).op_comp_isSheaf_of_isSheaf _ Scheme.proetaleTopology _
-      (Presheaf.IsSheaf.of_le Scheme.proetaleTopology_le_fpqcTopology
-        (isSheaf_fpqcTopology_continuousMapPresheafAb A))⟩
+    Sheaf (AlgebraicGeometry.Scheme.ProEt.topology X) AddCommGrpCat.{max (u + 1) v} :=
+  ⟨(fiberFunctor X x).op ⋙ AlgebraicGeometry.continuousMapPresheafAb A,
+    (fiberFunctor X x).op_comp_isSheaf_of_isSheaf _ AlgebraicGeometry.Scheme.proetaleTopology _
+      (Presheaf.IsSheaf.of_le AlgebraicGeometry.Scheme.proetaleTopology_le_fpqcTopology
+        (AlgebraicGeometry.isSheaf_fpqcTopology_continuousMapPresheafAb A))⟩
 
-private def fiberContinuousInclusion (X : Scheme.{u}) (x : X)
+private def fiberContinuousInclusion (X : AlgebraicGeometry.Scheme.{u}) (x : X)
     (A : Type (max (u + 1) v)) [AddCommGroup A]
     [TopologicalSpace A] [IsTopologicalAddGroup A] :
     fiberContinuousSheaf X x A ⟶
@@ -440,7 +442,7 @@ private def fiberContinuousInclusion (X : Scheme.{u}) (x : X)
     map_add' _ _ := rfl }
   hom.naturality _ _ _ := rfl
 
-private theorem isIso_push_fiberContinuousInclusion (X : Scheme.{u}) (x : X)
+private theorem isIso_push_fiberContinuousInclusion (X : AlgebraicGeometry.Scheme.{u}) (x : X)
     (A : Type (max (u + 1) v)) [AddCommGroup A]
     [TopologicalSpace A] [IsTopologicalAddGroup A] :
     IsIso ((epsilonDirectImage.{u, v} X).map
@@ -477,7 +479,7 @@ private theorem factors_of_essImage_of_isIso_rightAdjoint
     simp [g]
   rw [Category.assoc, hg, Iso.inv_hom_id_assoc]
 
-private def pointFunctionsToFiber (X : Scheme.{u}) (x : X) (A : Type v)
+private def pointFunctionsToFiber (X : AlgebraicGeometry.Scheme.{u}) (x : X) (A : Type v)
     [AddCommGroup A] : pointFunctionsSheaf X A ⟶
       @fiberContinuousSheaf X x (ULift.{max (u + 1) v} A) _ ⊤ inferInstance where
   hom.app U := AddCommGrpCat.ofHom {
@@ -505,7 +507,7 @@ private def pointFunctionsToFiber (X : Scheme.{u}) (x : X) (A : Type v)
     exact (congrArg (fun h : V.unop.hom.fiber x ⟶ U.unop.left => h t) heq).symm
 
 /-- Point-functions coming from the étale site are continuous on every fibre. -/
-private theorem continuous_on_fiber_of_essImage (X : Scheme.{u}) (A : Type v)
+private theorem continuous_on_fiber_of_essImage (X : AlgebraicGeometry.Scheme.{u}) (A : Type v)
     [AddCommGroup A]
     (h : (epsilonInverseImage.{u, v} X).essImage (pointFunctionsSheaf X A))
     (U : X.ProEt) (x : X) (s : U.left → ULift.{max (u + 1) v} A) :
@@ -559,23 +561,23 @@ private theorem exists_spec_profinite_section (R : Type u) [CommRing R]
     exact congrArg (fun f : TopCat.of T ⟶ TopCat.of (ULift.{u} T) =>
       (f t).down) (hpb.lift_snd a b hw)
 
-private theorem exists_proetale_profinite_section (X : Scheme.{u}) (hX : Nonempty X)
+private theorem exists_proetale_profinite_section (X : AlgebraicGeometry.Scheme.{u}) (hX : Nonempty X)
     (T : Type u) [TopologicalSpace T] [CompactSpace T] [T2Space T]
     [TotallyDisconnectedSpace T] :
     ∃ (U : X.ProEt) (x : X) (g : C(U.left, T)) (s : C(T, U.left)),
       (∀ t, U.hom (s t) = x) ∧ (∀ t, g (s t) = t) := by
   let x₀ := Classical.choice hX
   let V := (X.affineCover.f (X.affineCover.idx x₀)).opensRange
-  have hV : IsAffineOpen V := isAffineOpen_opensRange _
+  have hV : AlgebraicGeometry.IsAffineOpen V := AlgebraicGeometry.isAffineOpen_opensRange _
   have hx : x₀ ∈ V := X.affineCover.covers x₀
   let p := hV.primeIdealOf ⟨x₀, hx⟩
   obtain ⟨S, hS, hRS, hweak, g, s, hs, hgs⟩ :=
     exists_spec_profinite_section Γ(X, V) p T
-  let f := Spec.map (CommRingCat.ofHom (algebraMap Γ(X, V) S))
-  have : WeaklyEtale f := (weaklyEtale_specMap_iff _).2
+  let f := AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap Γ(X, V) S))
+  have : AlgebraicGeometry.WeaklyEtale f := (weaklyEtale_specMap_iff _).2
     (by rw [CommRingCat.hom_ofHom, toAlgebra_algebraMap]; exact hweak)
-  have : WeaklyEtale hV.fromSpec := inferInstance
-  let U : X.ProEt := Scheme.ProEt.mk (f ≫ hV.fromSpec)
+  have : AlgebraicGeometry.WeaklyEtale hV.fromSpec := inferInstance
+  let U : X.ProEt := AlgebraicGeometry.Scheme.ProEt.mk (f ≫ hV.fromSpec)
   refine ⟨U, hV.fromSpec p, g, s, ?_, hgs⟩
   intro t
   change hV.fromSpec (PrimeSpectrum.comap (algebraMap Γ(X, V) S) (s t)) = _
@@ -598,7 +600,7 @@ private theorem finite_of_continuous_functions (T A : Type*) [TopologicalSpace T
 
 /-- Over the empty scheme `fun(-, A)` is zero, hence pulled back from the étale site, so the
 hypothesis that `X` is nonempty in `not_etalePullback_pointFunctionsSheaf` cannot be dropped. -/
-theorem mem_essImage_pointFunctionsSheaf_of_isEmpty (X : Scheme.{u}) [IsEmpty X] (A : Type v)
+theorem mem_essImage_pointFunctionsSheaf_of_isEmpty (X : AlgebraicGeometry.Scheme.{u}) [IsEmpty X] (A : Type v)
     [AddCommGroup A] : (epsilonInverseImage.{u, v} X).essImage (pointFunctionsSheaf X A) :=
   haveI := Scheme.hasSheafify_smallEtaleTopology.{u, max (u + 1) v} X
   haveI := hasSheafify_proetale.{u, v} X
@@ -623,7 +625,7 @@ fibres of its sections' domains with the discrete topology on `A`, since the fib
 contains a Cantor set, on which not every function is continuous. -/
 @[stacks 0F6D "if `A` has more than one element, `fun(-, A)` is not pulled back from the étale \
 site (for `X` nonempty)"]
-theorem not_etalePullback_pointFunctionsSheaf (X : Scheme.{u}) (A : Type v)
+theorem not_etalePullback_pointFunctionsSheaf (X : AlgebraicGeometry.Scheme.{u}) (A : Type v)
     [AddCommGroup A] (hX : Nonempty X) (hA : Nontrivial A) :
     ¬ (epsilonInverseImage.{u, v} X).essImage (pointFunctionsSheaf X A) := by
   classical
@@ -642,7 +644,7 @@ theorem not_etalePullback_pointFunctionsSheaf (X : Scheme.{u}) (A : Type v)
     convert hc using 1
     funext t
     change f t = f (g (U.hom.fiberι x ((U.hom.fiberHomeo x).symm ⟨s t, hs t⟩)))
-    rw [Scheme.Hom.fiberι_fiberHomeo_symm, hgs]
+    rw [AlgebraicGeometry.Scheme.Hom.fiberι_fiberHomeo_symm, hgs]
   have : Finite T := finite_of_continuous_functions T (ULift.{max (u + 1) v} A) hall
   exact not_finite T
 
@@ -652,11 +654,11 @@ theorem not_etalePullback_pointFunctionsSheaf (X : Scheme.{u}) (A : Type v)
 points of every object `U` of the small pro-étale site of `X` are closed: over an affine open of
 `X`, whose spectrum is then profinite, an affine open of `U` has profinite spectrum too. -/
 @[stacks 0F6D "if all points of `X` are closed, then all points of `U` are closed"]
-theorem isClosed_singleton_of_proetale (X : Scheme.{u})
+theorem isClosed_singleton_of_proetale (X : AlgebraicGeometry.Scheme.{u})
     (hclosed : ∀ x : X, IsClosed ({x} : Set X))
     (U : X.ProEt) (y : U.left) : IsClosed ({y} : Set U.left) := by
   let f := U.hom
-  let : WeaklyEtale f := U.prop
+  let : AlgebraicGeometry.WeaklyEtale f := U.prop
   apply closure_subset_iff_isClosed.mp
   intro z hz
   have hyz : y ⤳ z := specializes_iff_mem_closure.2 hz
@@ -667,7 +669,7 @@ theorem isClosed_singleton_of_proetale (X : Scheme.{u})
     simpa using hmem.symm
   let C := X.affineCover.f (X.affineCover.idx (f z))
   let W := C.opensRange
-  let hW : IsAffineOpen W := isAffineOpen_opensRange C
+  let hW : AlgebraicGeometry.IsAffineOpen W := AlgebraicGeometry.isAffineOpen_opensRange C
   have hzW : f z ∈ W := X.affineCover.covers (f z)
   have hyW : f y ∈ W := by simpa [hbase]
   let P : U.left.Opens := f ⁻¹ᵁ W
@@ -680,23 +682,23 @@ theorem isClosed_singleton_of_proetale (X : Scheme.{u})
     intro x
     rw [← W.ι.isOpenEmbedding.injective.preimage_image {x}, Set.image_singleton]
     exact (hclosed (W.ι x)).preimage W.ι.continuous
-  let : IsAffine S := hW
-  let : IsAffine V.toScheme := hV
+  let : AlgebraicGeometry.IsAffine S := hW
+  let : AlgebraicGeometry.IsAffine V.toScheme := hV
   let g := f.resLE W V hVP
-  have hgcomp : g ≫ W.ι = V.ι ≫ f := Scheme.Hom.resLE_comp_ι f hVP
-  have : WeaklyEtale (g ≫ W.ι) := by
+  have hgcomp : g ≫ W.ι = V.ι ≫ f := AlgebraicGeometry.Scheme.Hom.resLE_comp_ι f hVP
+  have : AlgebraicGeometry.WeaklyEtale (g ≫ W.ι) := by
     rw [hgcomp]
     infer_instance
-  have : WeaklyEtale W.ι := inferInstance
-  have : WeaklyEtale g := WeaklyEtale.of_comp g W.ι
+  have : AlgebraicGeometry.WeaklyEtale W.ι := inferInstance
+  have : AlgebraicGeometry.WeaklyEtale g := AlgebraicGeometry.WeaklyEtale.of_comp g W.ι
   let R := Γ(S, ⊤)
   let T := Γ(V.toScheme, ⊤)
   let φ : R →+* T := g.appTop.hom
   let : Algebra R T := φ.toAlgebra
-  have hweakSpec : WeaklyEtale (Spec.map (CommRingCat.ofHom φ)) := by
-    have heq : Spec.map (CommRingCat.ofHom φ) =
+  have hweakSpec : AlgebraicGeometry.WeaklyEtale (AlgebraicGeometry.Spec.map (CommRingCat.ofHom φ)) := by
+    have heq : AlgebraicGeometry.Spec.map (CommRingCat.ofHom φ) =
         V.toScheme.isoSpec.inv ≫ g ≫ S.isoSpec.hom := by
-      rw [← Scheme.isoSpec_hom_naturality g]
+      rw [← AlgebraicGeometry.Scheme.isoSpec_hom_naturality g]
       simp [φ]
     rw [heq]
     infer_instance
@@ -718,11 +720,11 @@ of `X` are separably closed, then so are all residue fields of every object `U` 
 pro-étale site of `X`: the residue field extensions of a weakly étale morphism are separable
 algebraic. -/
 @[stacks 0F6D "if all residue fields of `X` are separably closed, then so are those of `U`"]
-theorem isSepClosed_residueField_of_proetale (X : Scheme.{u})
+theorem isSepClosed_residueField_of_proetale (X : AlgebraicGeometry.Scheme.{u})
     (hsep : ∀ x : X, IsSepClosed (X.residueField x))
     (U : X.ProEt) (y : U.left) : IsSepClosed (U.left.residueField y) := by
   let : IsSepClosed (X.residueField (U.hom y)) := hsep (U.hom y)
-  let : WeaklyEtale U.hom := U.prop
+  let : AlgebraicGeometry.WeaklyEtale U.hom := U.prop
   have hbij := weaklyEtale_residueFieldMap_bijective
     (X := U.left) (Y := X) (f := U.hom) y
   let e : X.residueField (U.hom y) ≃+* U.left.residueField y :=
@@ -737,10 +739,10 @@ closed with separably closed residue fields, and étale cohomology in positive d
 such an affine scheme. -/
 @[stacks 0F6D "`H¹_étale(U, A) = 0` for affine `U`, when all points of `X` are closed with \
 separably closed residue fields"]
-theorem subsingleton_etaleH_one_constantSheaf (X : Scheme.{u}) (A : Type v) [AddCommGroup A]
+theorem subsingleton_etaleH_one_constantSheaf (X : AlgebraicGeometry.Scheme.{u}) (A : Type v) [AddCommGroup A]
     (hclosed : ∀ x : X, IsClosed ({x} : Set X))
     (hsep : ∀ x : X, IsSepClosed (X.residueField x))
-    (U : X.ProEt) [IsAffine U.left]
+    (U : X.ProEt) [AlgebraicGeometry.IsAffine U.left]
     [haveI := Scheme.hasSheafify_smallEtaleTopology.{u, max (u + 1) v} U.left;
       HasExt.{w} (Sheaf U.left.smallEtaleTopology AddCommGrpCat.{max (u + 1) v})] :
     haveI := Scheme.hasSheafify_smallEtaleTopology.{u, max (u + 1) v} U.left
@@ -764,16 +766,16 @@ theorem subsingleton_etaleH_one_constantSheaf (X : Scheme.{u}) (A : Type v) [Add
 to `H¹_étale(U, A) = 0`. -/
 @[stacks 0F6D "`H¹_proétale(U, A) = 0` for affine `U`, when all points of `X` are closed with \
 separably closed residue fields"]
-theorem subsingleton_proetaleH_one_constantSheaf (X : Scheme.{u})
+theorem subsingleton_proetaleH_one_constantSheaf (X : AlgebraicGeometry.Scheme.{u})
     (A : Type v) [AddCommGroup A]
     (hclosed : ∀ x : X, IsClosed ({x} : Set X))
     (hsep : ∀ x : X, IsSepClosed (X.residueField x))
-    (U : X.ProEt) [IsAffine U.left]
+    (U : X.ProEt) [AlgebraicGeometry.IsAffine U.left]
     [haveI := hasSheafify_proetale.{u, v} U.left;
-      HasExt.{w} (Sheaf (Scheme.ProEt.topology U.left) AddCommGrpCat.{max (u + 1) v})] :
+      HasExt.{w} (Sheaf (AlgebraicGeometry.Scheme.ProEt.topology U.left) AddCommGrpCat.{max (u + 1) v})] :
     haveI := hasSheafify_proetale.{u, v} U.left
     Subsingleton (Sheaf.H.{w}
-      ((constantSheaf (Scheme.ProEt.topology U.left) AddCommGrpCat.{max (u + 1) v}).obj
+      ((constantSheaf (AlgebraicGeometry.Scheme.ProEt.topology U.left) AddCommGrpCat.{max (u + 1) v}).obj
         (pointFunctionsCoeff.{u} A)) 1) :=
   haveI := hasSheafify_proetale.{u, v} U.left
   haveI := Scheme.hasSheafify_smallEtaleTopology.{u, max (u + 1) v} U.left
@@ -786,35 +788,35 @@ theorem subsingleton_proetaleH_one_constantSheaf (X : Scheme.{u})
       Sheaf.H.{max (u + 1) v} ((epsilonInverseImage.{u, v} U.left).obj F) 1 :=
     ((epsilonInverseImageCompFunctorHIso.{max (u + 1) v, v, u} U.left 1).app
       F).addCommGroupIsoToAddEquiv.symm
-  let e' := (Sheaf.functorH.{max (u + 1) v} (Scheme.ProEt.topology U.left) 1).mapIso
+  let e' := (Sheaf.functorH.{max (u + 1) v} (AlgebraicGeometry.Scheme.ProEt.topology U.left) 1).mapIso
     ((constantSheafCompEpsilonInverseImageIsoConstantSheaf.{u, v} U.left).app
       (pointFunctionsCoeff.{u} A))
-  let : Subsingleton ((Sheaf.functorH.{max (u + 1) v} (Scheme.ProEt.topology U.left) 1).obj
+  let : Subsingleton ((Sheaf.functorH.{max (u + 1) v} (AlgebraicGeometry.Scheme.ProEt.topology U.left) 1).obj
       ((constantSheaf U.left.smallEtaleTopology D ⋙ epsilonInverseImage.{u, v} U.left).obj
         (pointFunctionsCoeff.{u} A))) :=
     e.symm.injective.subsingleton
   have : Subsingleton (Sheaf.H.{max (u + 1) v}
-      ((constantSheaf (Scheme.ProEt.topology U.left) D).obj (pointFunctionsCoeff.{u} A)) 1) :=
+      ((constantSheaf (AlgebraicGeometry.Scheme.ProEt.topology U.left) D).obj (pointFunctionsCoeff.{u} A)) 1) :=
     e'.symm.addCommGroupIsoToAddEquiv.toEquiv.subsingleton
   exact Abelian.Ext.chgUniv.{max (u + 1) v, w}.injective.subsingleton
 
 /-- Postcomposition with a weakly étale `U ⟶ X` is cocontinuous for the small pro-étale
 topologies: it is the localization equivalence onto the slice over `U` followed by the forgetful
 functor of the slice. -/
-private theorem isCocontinuous_proetalePostcompose {S X : Scheme.{u}}
-    (j : S ⟶ X) [WeaklyEtale j] :
+private theorem isCocontinuous_proetalePostcompose {S X : AlgebraicGeometry.Scheme.{u}}
+    (j : S ⟶ X) [AlgebraicGeometry.WeaklyEtale j] :
     (proetalePostcompose j).IsCocontinuous
-      (Scheme.ProEt.topology S) (Scheme.ProEt.topology X) := by
-  let e := localizationEquivalence (Scheme.ProEt.mk j)
-  let : e.functor.IsCocontinuous (Scheme.ProEt.topology S)
-      ((Scheme.ProEt.topology X).over (Scheme.ProEt.mk j)) := by
-    change (localizationEquivalence (Scheme.ProEt.mk j)).functor.IsCocontinuous
-      (Scheme.ProEt.topology (Scheme.ProEt.mk j).left) _
+      (AlgebraicGeometry.Scheme.ProEt.topology S) (AlgebraicGeometry.Scheme.ProEt.topology X) := by
+  let e := localizationEquivalence (AlgebraicGeometry.Scheme.ProEt.mk j)
+  let : e.functor.IsCocontinuous (AlgebraicGeometry.Scheme.ProEt.topology S)
+      ((AlgebraicGeometry.Scheme.ProEt.topology X).over (AlgebraicGeometry.Scheme.ProEt.mk j)) := by
+    change (localizationEquivalence (AlgebraicGeometry.Scheme.ProEt.mk j)).functor.IsCocontinuous
+      (AlgebraicGeometry.Scheme.ProEt.topology (AlgebraicGeometry.Scheme.ProEt.mk j).left) _
     rw [localizationEquivalence_inducedTopology]
     infer_instance
-  have h := isCocontinuous_comp (L := Scheme.ProEt.topology X) e.functor
-    (Over.forget (Scheme.ProEt.mk j))
-    (Scheme.ProEt.topology S) ((Scheme.ProEt.topology X).over (Scheme.ProEt.mk j))
+  have h := isCocontinuous_comp (L := AlgebraicGeometry.Scheme.ProEt.topology X) e.functor
+    (Over.forget (AlgebraicGeometry.Scheme.ProEt.mk j))
+    (AlgebraicGeometry.Scheme.ProEt.topology S) ((AlgebraicGeometry.Scheme.ProEt.topology X).over (AlgebraicGeometry.Scheme.ProEt.mk j))
   rw [localizationEquivalence_forget] at h
   exact h
 
@@ -841,19 +843,19 @@ a scheme `X` all of whose points are closed with separably closed residue fields
 lies in `H¹_proétale(U, A)`, which vanishes. -/
 @[stacks 0F6D "`F(U) = fun(U, A)/A(U)` for affine `U`: every section of `F` over `U` lifts to \
 `fun(U, A)`"]
-theorem surjective_pointFunctionsQuotientProjApp (X : Scheme.{u})
+theorem surjective_pointFunctionsQuotientProjApp (X : AlgebraicGeometry.Scheme.{u})
     (A : Type v) [AddCommGroup A]
     (hclosed : ∀ x : X, IsClosed ({x} : Set X))
     (hsep : ∀ x : X, IsSepClosed (X.residueField x))
-    (U : X.ProEt) [IsAffine U.left] :
+    (U : X.ProEt) [AlgebraicGeometry.IsAffine U.left] :
     Function.Surjective (pointFunctionsQuotientProjApp.{u, v} X A U) :=
   haveI := hasSheafify_proetale.{u, v} X
   haveI := hasSheafify_proetale.{u, v} U.left
   by
-  let : WeaklyEtale U.hom := U.prop
+  let : AlgebraicGeometry.WeaklyEtale U.hom := U.prop
   let D := AddCommGrpCat.{max (u + 1) v}
-  let J := Scheme.ProEt.topology U.left
-  let K := Scheme.ProEt.topology X
+  let J := AlgebraicGeometry.Scheme.ProEt.topology U.left
+  let K := AlgebraicGeometry.Scheme.ProEt.topology X
   let g := proetalePostcompose U.hom
   let : g.IsContinuous J K := proetalePostcompose_isContinuous U.hom
   let : g.IsCocontinuous J K := isCocontinuous_proetalePostcompose U.hom
@@ -876,11 +878,11 @@ theorem surjective_pointFunctionsQuotientProjApp (X : Scheme.{u})
   have : Subsingleton (Sheaf.H.{max (u + 1) v} T.X₁ 1) :=
     ((Sheaf.functorH.{max (u + 1) v} J 1).mapIso e).symm.addCommGroupIsoToAddEquiv.toEquiv
       |>.subsingleton
-  let : MorphismProperty.ContainsIdentities (@WeaklyEtale : MorphismProperty Scheme.{u}) :=
+  let : MorphismProperty.ContainsIdentities (@AlgebraicGeometry.WeaklyEtale : MorphismProperty AlgebraicGeometry.Scheme.{u}) :=
     ⟨fun _ ↦ inferInstance⟩
-  let V : U.left.ProEt := Scheme.ProEt.mk (𝟙 U.left)
+  let V : U.left.ProEt := AlgebraicGeometry.Scheme.ProEt.mk (𝟙 U.left)
   have hV : IsTerminal V :=
-    MorphismProperty.Over.mkIdTerminal (@WeaklyEtale : MorphismProperty Scheme.{u}) U.left
+    MorphismProperty.Over.mkIdTerminal (@AlgebraicGeometry.WeaklyEtale : MorphismProperty AlgebraicGeometry.Scheme.{u}) U.left
   let i : g.obj V ≅ U := MorphismProperty.Over.isoMk (Iso.refl _) (by
     change U.hom = 𝟙 U.left ≫ U.hom
     exact (Category.id_comp _).symm)
@@ -906,11 +908,11 @@ theorem surjective_pointFunctionsQuotientProjApp (X : Scheme.{u})
 `fun(U, A) ⟶ F(U)` is surjective with kernel the constant sections `A(U)`. -/
 @[stacks 0F6D "`F(U) = fun(U, A)/A(U)` for affine `U`, when all points of `X` are closed with \
 separably closed residue fields"]
-def pointFunctionsQuotientAppEquiv (X : Scheme.{u})
+def pointFunctionsQuotientAppEquiv (X : AlgebraicGeometry.Scheme.{u})
     (A : Type v) [AddCommGroup A]
     (hclosed : ∀ x : X, IsClosed ({x} : Set X))
     (hsep : ∀ x : X, IsSepClosed (X.residueField x))
-    (U : X.ProEt) [IsAffine U.left] :
+    (U : X.ProEt) [AlgebraicGeometry.IsAffine U.left] :
     (U.left → ULift.{max (u + 1) v} A) ⧸ (constantToPointFunctionsApp.{u, v} X A U).range ≃+
       (pointFunctionsQuotient.{u, v} X A).obj.obj (op U) :=
   (QuotientAddGroup.quotientAddEquivOfEq (ker_pointFunctionsQuotientProjApp X A U).symm).trans
@@ -924,7 +926,7 @@ element, the quotient `F = fun(-, A)/A` is not in the essential image of `ε⁻�
 essential image of `ε⁻¹` is closed under extensions, `A = ε⁻¹A`, and `fun(-, A)` is not in it. -/
 @[stacks 0F6D "if `A` has more than one element, the quotient `F` is not pulled back from the \
 étale site (for `X` nonempty)"]
-theorem not_etalePullback_pointFunctionsQuotient (X : Scheme.{u}) (A : Type v)
+theorem not_etalePullback_pointFunctionsQuotient (X : AlgebraicGeometry.Scheme.{u}) (A : Type v)
     [AddCommGroup A] (hX : Nonempty X) (hA : Nontrivial A) :
     ¬ (epsilonInverseImage.{u, v} X).essImage (pointFunctionsQuotient X A) :=
   haveI := Scheme.hasSheafify_smallEtaleTopology.{u, max (u + 1) v} X
@@ -983,3 +985,4 @@ theorem not_etalePullback_pointFunctionsQuotient (X : Scheme.{u}) (A : Type v)
 end AlgebraicGeometry.ProEtale
 
 end
+end Stacks

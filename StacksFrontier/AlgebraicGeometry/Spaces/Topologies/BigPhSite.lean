@@ -73,20 +73,22 @@ spaces, as `AlgebraicGeometry.Space.IsEtaleCoveringFamily` is for the étale cas
 * [Stacks Project, Tag 0DFL](https://stacks.math.columbia.edu/tag/0DFL)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory Cardinal
+open _root_.CategoryTheory _root_.Cardinal
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 namespace Space
 
 /-- A covering family in the category of algebraic spaces over `S` is a *ph covering family*
 when the corresponding family of natural transformations is a ph covering in the sense of
 Stacks 0DFG. -/
-abbrev IsPHCoveringFamily (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+abbrev IsPHCoveringFamily (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     (E : Covering (AlgebraicSpaces B S hS)) : Prop :=
   IsPHCovering B S hS (fun i => (E.2.X i).obj) (fun i => (E.2.f i).hom)
 
@@ -96,7 +98,7 @@ end Space
 schemes containing `S`, the category of algebraic spaces over `S`, and the set-sized system of
 ph covering families supplied by Stacks 000X. -/
 @[stacks 0DFK]
-structure BigPHSpaceSite (S : Scheme.{u}) where
+structure BigPHSpaceSite (S : AlgebraicGeometry.Scheme.{u}) where
   /-- The chosen big ph site of schemes. -/
   schemeSite : BigPHSite.{u}
   /-- The base scheme belongs to the chosen big ph scheme site. -/
@@ -136,7 +138,7 @@ structure BigPHSpaceSite (S : Scheme.{u}) where
 
 namespace BigPHSpaceSite
 
-variable {S : Scheme.{u}}
+variable {S : AlgebraicGeometry.Scheme.{u}}
 
 /-- The chosen big ph category of schemes over the base scheme. -/
 abbrev Schemes (T : BigPHSpaceSite S) :=
@@ -212,7 +214,7 @@ theorem isSite (T : BigPHSpaceSite S) : IsSite T.IsCovering :=
 
 end BigPHSpaceSite
 
-variable {S : Scheme.{u}} (T : BigPHSpaceSite S) (X : T.Spaces)
+variable {S : AlgebraicGeometry.Scheme.{u}} (T : BigPHSpaceSite S) (X : T.Spaces)
 
 /-- **Stacks 0DFL.** The category underlying the big ph site of an algebraic space `X` of the
 site is the slice of the big ph category of algebraic spaces at `X`. -/
@@ -234,3 +236,4 @@ abbrev BigPHSpaceOver.topology : GrothendieckTopology (BigPHSpaceOver T X) :=
 end AlgebraicGeometry
 
 end
+end Stacks

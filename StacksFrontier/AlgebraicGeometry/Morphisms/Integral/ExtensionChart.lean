@@ -56,20 +56,22 @@ That morphism is an isomorphism, which is obtained from the two `Over`-level ide
 * [Stacks Project, Tag 0CNZ](https://stacks.math.columbia.edu/tag/0CNZ)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits TopologicalSpace
+open _root_.CategoryTheory CategoryTheory.Limits TopologicalSpace
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- On a quasi-separated scheme every point of an open subscheme has an affine open
 neighbourhood contained in it whose inclusion is a quasi-compact morphism, so that
 `AlgebraicGeometry.exists_integral_surjective_extension` applies to it. -/
-theorem exists_isAffineOpen_quasiCompact_ι_mem_le {S : Scheme.{u}} [QuasiSeparatedSpace S]
+theorem exists_isAffineOpen_quasiCompact_ι_mem_le {S : AlgebraicGeometry.Scheme.{u}} [QuasiSeparatedSpace S]
     (U : S.Opens) {x : S} (hx : x ∈ U) :
-    ∃ W : S.Opens, IsAffineOpen W ∧ x ∈ W ∧ W ≤ U ∧ QuasiCompact W.ι := by
+    ∃ W : S.Opens, AlgebraicGeometry.IsAffineOpen W ∧ x ∈ W ∧ W ≤ U ∧ AlgebraicGeometry.QuasiCompact W.ι := by
   obtain ⟨_, ⟨W, hW, rfl⟩, hxW, hWU⟩ :=
     S.isBasis_affineOpens.exists_subset_of_mem_open hx U.is_open'
   exact ⟨W, hW, hxW, hWU, quasiCompact_ι_of_isCompact W hW.isCompact⟩
@@ -83,10 +85,10 @@ This is the form in which the proof of [Stacks, Tag 0CNZ] uses Tag 0CNX: the ext
 member of a Zariski covering is glued to the rest of the construction along that open
 immersion, and the computation of its image is what makes the resulting family of opens cover
 the total space. -/
-theorem exists_integral_surjective_extension_isOpenImmersion {S : Scheme.{u}} (U : S.Opens)
-    [QuasiCompact U.ι] {V : Scheme.{u}} (f : V ⟶ U.toScheme) [IsIntegralHom f] [Surjective f] :
-    ∃ (A : Scheme.{u}) (a : A ⟶ S), IsIntegralHom a ∧ Surjective a ∧
-      ∃ d : V ⟶ A, IsOpenImmersion d ∧ d ≫ a = f ≫ U.ι ∧
+theorem exists_integral_surjective_extension_isOpenImmersion {S : AlgebraicGeometry.Scheme.{u}} (U : S.Opens)
+    [AlgebraicGeometry.QuasiCompact U.ι] {V : AlgebraicGeometry.Scheme.{u}} (f : V ⟶ U.toScheme) [AlgebraicGeometry.IsIntegralHom f] [AlgebraicGeometry.Surjective f] :
+    ∃ (A : AlgebraicGeometry.Scheme.{u}) (a : A ⟶ S), AlgebraicGeometry.IsIntegralHom a ∧ AlgebraicGeometry.Surjective a ∧
+      ∃ d : V ⟶ A, AlgebraicGeometry.IsOpenImmersion d ∧ d ≫ a = f ≫ U.ι ∧
         Set.range d.base = (a ⁻¹ᵁ U : Set A) := by
   obtain ⟨A, a, ha, hasurj, ⟨e⟩⟩ := exists_integral_surjective_extension U f
   have he : IsIso e.hom.left :=
@@ -100,11 +102,12 @@ theorem exists_integral_surjective_extension_isOpenImmersion {S : Scheme.{u}} (U
         = e.hom.left ≫ pullback.snd a U.ι ≫ U.ι := by
           rw [Category.assoc, pullback.condition]
       _ = f ≫ U.ι := by rw [← Category.assoc, hw]
-  · rw [Scheme.Hom.comp_base]
+  · rw [AlgebraicGeometry.Scheme.Hom.comp_base]
     change Set.range ((pullback.fst a U.ι).base ∘ e.hom.left.base) = _
     rw [Set.range_comp, Set.range_eq_univ.mpr hsurj, Set.image_univ,
-      IsOpenImmersion.range_pullbackFst, Scheme.Opens.opensRange_ι]
+      AlgebraicGeometry.IsOpenImmersion.range_pullbackFst, AlgebraicGeometry.Scheme.Opens.opensRange_ι]
 
 end AlgebraicGeometry
 
 end
+end Stacks

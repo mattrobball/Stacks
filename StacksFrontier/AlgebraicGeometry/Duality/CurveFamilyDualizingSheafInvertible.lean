@@ -36,7 +36,7 @@ stalks flat, hence free, over the local rings of `X`, and the rank is read on th
 -- This file uses the locally small derived-category models below, which are not
 -- global instances (see `StacksFrontier.Homology.DerivedCategory.LocallySmall`):
 -- `D(𝒪_X)` for a scheme.
-attribute [local instance] AlgebraicGeometry.Scheme.Modules.hasDerivedCategory
+attribute [local instance] Stacks.AlgebraicGeometry.Scheme.Modules.hasDerivedCategory
 
 @[expose] public noncomputable section
 
@@ -59,7 +59,7 @@ theorem nonempty_linearEquiv_of_tensor_linearEquiv {A B M : Type u} [CommRing A]
 
 open DerivedPushforward
 
-variable {X S : Scheme.{u}} [IsNoetherian S] (f : X ⟶ S) [IsProper f] [Flat f]
+variable {X S : Scheme.{u}} [AlgebraicGeometry.IsNoetherian S] (f : X ⟶ S) [IsProper f] [Flat f]
 
 /-- The underlying morphism `f` of `ftsHomToBase f` is flat. -/
 instance flat_ftsHomToBase_left : Flat (ftsHomToBase f).left := inferInstanceAs (Flat f)
@@ -76,8 +76,8 @@ private theorem nonempty_linearEquiv_of_moduleEq {R M N : Type*} [Semiring R] [A
 /-- The relative dualizing sheaf `ω_{X/S}` of a proper morphism to a Noetherian scheme is
 coherent. -/
 private theorem isCoherent_relativeDualizingSheaf :
-    (relativeDualizingSheaf (ftsHomToBase f) (properCompactification (ftsHomToBase f)) 1 :
-      X.Modules).IsCoherent := by
+    (Root.SheafOfModules.IsCoherent (relativeDualizingSheaf (ftsHomToBase f) (properCompactification (ftsHomToBase f)) 1 :
+      X.Modules)) := by
   have : IsLocallyNoetherian X := LocallyOfFiniteType.isLocallyNoetherian f
   have := locallyOfFinitePresentation_left (ftsHomToBase f)
   exact (derivedCategoryBBounded_upperShriek_derivedStructureSheaf_of_charts (ftsHomToBase f)
@@ -95,7 +95,7 @@ private theorem isCoherent_relativeDualizingSheaf :
 /-- Under the hypotheses of `isInvertibleModule_relativeDualizingSheaf`, the restriction of
 `ω_{X/S}` to the fibre `X_s` is invertible. -/
 private theorem isInvertible_pullback_relativeDualizingSheaf
-    (hCM : f.IsCohenMacaulay (isLocallyNoetherian_fiber_left (ftsHomToBase f)))
+    (hCM : (AlgebraicGeometry.Scheme.Hom.IsCohenMacaulay f (isLocallyNoetherian_fiber_left (ftsHomToBase f))))
     (hd : ∀ x : X, topologicalKrullDimAt (f.fiber (f x)) (f.asFiber x) = ((1 : ℕ) : WithBot ℕ∞))
     (hfib : ∀ (K : Type u) [Field K] (X' : Scheme.{u}) (y : Spec (CommRingCat.of K) ⟶ S)
       (g' : X' ⟶ X) (f' : X' ⟶ Spec (CommRingCat.of K)) [IsProper f'], IsPullback g' f' f y →
@@ -118,7 +118,7 @@ private theorem isInvertible_pullback_relativeDualizingSheaf
 /-- Under the hypotheses of `isInvertibleModule_relativeDualizingSheaf`, every stalk of
 `ω_{X/S}` is free of rank one. -/
 private theorem nonempty_stalk_linearEquiv_relativeDualizingSheaf
-    (hCM : f.IsCohenMacaulay (isLocallyNoetherian_fiber_left (ftsHomToBase f)))
+    (hCM : (AlgebraicGeometry.Scheme.Hom.IsCohenMacaulay f (isLocallyNoetherian_fiber_left (ftsHomToBase f))))
     (hd : ∀ x : X, topologicalKrullDimAt (f.fiber (f x)) (f.asFiber x) = ((1 : ℕ) : WithBot ℕ∞))
     (hfib : ∀ (K : Type u) [Field K] (X' : Scheme.{u}) (y : Spec (CommRingCat.of K) ⟶ S)
       (g' : X' ⟶ X) (f' : X' ⟶ Spec (CommRingCat.of K)) [IsProper f'], IsPullback g' f' f y →
@@ -135,8 +135,8 @@ private theorem nonempty_stalk_linearEquiv_relativeDualizingSheaf
         X.presheaf.stalk x) := by
   set ω : X.Modules :=
     relativeDualizingSheaf (ftsHomToBase f) (properCompactification (ftsHomToBase f)) 1
-  have : ω.IsCoherent := isCoherent_relativeDualizingSheaf f
-  have hflat : IsFlatOver f.toLRSHom.toShHom ω :=
+  have : (Root.SheafOfModules.IsCoherent ω) := isCoherent_relativeDualizingSheaf f
+  have hflat : AlgebraicGeometry.IsFlatOver f.toLRSHom.toShHom ω :=
     isFlatOver_homology_of_isCohenMacaulay (upperShriekStructureSheafCharts (ftsHomToBase f)
       (properCompactification (ftsHomToBase f))) hCM (-1)
   have : ω.IsFinitePresentation := isFinitePresentation_of_isCoherent ω
@@ -163,14 +163,14 @@ private theorem nonempty_stalk_linearEquiv_relativeDualizingSheaf
       ⟨fun a b => by rw [hn a, hn b]⟩
     exact not_subsingleton (ToType ((f.fiber s).presheaf.stalk (f.asFiber x)))
       e₂.symm.toEquiv.subsingleton
-  have := Scheme.Modules.flat_stalk_of_isFlatOverAt_of_flat_fiber_stalk f ω x hx (hflat x)
+  have := AlgebraicGeometry.Scheme.Modules.flat_stalk_of_isFlatOverAt_of_flat_fiber_stalk f ω x hx (hflat x)
     hfibflat
   have : _root_.SheafOfModules.IsFinitePresentation.{u, u, u} ω := ‹_›
   have : _root_.SheafOfModules.IsFiniteType.{u, u, u} ω :=
     _root_.SheafOfModules.instIsFiniteTypeOfIsFinitePresentation ω
   have : Module.Finite (ToType (X.presheaf.stalk x))
       (ToType (TopCat.Presheaf.stalk (C := AddCommGrpCat.{u}) ω.val.presheaf x)) :=
-    _root_.SheafOfModules.finite_stalk X.sheaf ω x
+    SheafOfModules.finite_stalk X.sheaf ω x
   let : Algebra (X.presheaf.stalk x) ((f.fiber s).presheaf.stalk (f.asFiber x)) :=
     (((f.fiberι s).stalkMap (f.asFiber x)).hom.comp
       (X.presheaf.stalkCongr (.of_eq (f.fiberι_asFiber x).symm)).hom.hom).toAlgebra
@@ -181,7 +181,7 @@ is invertible.** Let `f : X ⟶ S` be proper, flat and Cohen–Macaulay with one
 over a Noetherian scheme, and suppose the dualizing sheaf of every fibre `X_s` is invertible. Then
 `ω_{X/S} = H^{-1}(f^!𝒪_S)` is an invertible `𝒪_X`-module. -/
 theorem isInvertibleModule_relativeDualizingSheaf
-    (hCM : f.IsCohenMacaulay (isLocallyNoetherian_fiber_left (ftsHomToBase f)))
+    (hCM : (AlgebraicGeometry.Scheme.Hom.IsCohenMacaulay f (isLocallyNoetherian_fiber_left (ftsHomToBase f))))
     (hd : ∀ x : X, topologicalKrullDimAt (f.fiber (f x)) (f.asFiber x) = ((1 : ℕ) : WithBot ℕ∞))
     (hfib : ∀ (K : Type u) [Field K] (X' : Scheme.{u}) (y : Spec (CommRingCat.of K) ⟶ S)
       (g' : X' ⟶ X) (f' : X' ⟶ Spec (CommRingCat.of K)) [IsProper f'], IsPullback g' f' f y →
@@ -190,7 +190,7 @@ theorem isInvertibleModule_relativeDualizingSheaf
     Stacks.Ample.IsInvertibleModule X
       (relativeDualizingSheaf (ftsHomToBase f) (properCompactification (ftsHomToBase f)) 1) := by
   have : IsLocallyNoetherian X := LocallyOfFiniteType.isLocallyNoetherian f
-  exact Scheme.Modules.isInvertibleModule_of_forall_stalk_linearEquiv _
+  exact AlgebraicGeometry.Scheme.Modules.isInvertibleModule_of_forall_stalk_linearEquiv _
     (isCoherent_relativeDualizingSheaf f)
     (nonempty_stalk_linearEquiv_relativeDualizingSheaf f hCM hd hfib)
 

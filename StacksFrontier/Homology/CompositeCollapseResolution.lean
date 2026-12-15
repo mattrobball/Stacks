@@ -43,11 +43,11 @@ theorem isoRightDerivedObjOfQuasiIso_hom_comp {F : D ⥤ E} [F.Additive] (P : Ob
     {X : D} (J : InjectiveResolution X) {K : CochainComplex D ℕ}
     (ε : (CochainComplex.single₀ D).obj X ⟶ K) [QuasiIso ε] (β : K ⟶ J.cocomplex)
     (hβ : ε ≫ β = J.ι) (hIK : ∀ n, P (K.X n)) (hIJ : ∀ n, P (J.cocomplex.X n)) (n : ℕ) :
-    (InjectiveResolution.isoRightDerivedObjOfQuasiIso F P hI₁ hI₂ J ε β hβ hIK hIJ n).hom ≫
+    (CategoryTheory.InjectiveResolution.isoRightDerivedObjOfQuasiIso F P hI₁ hI₂ J ε β hβ hIK hIJ n).hom ≫
         (HomologicalComplex.homologyFunctor E (ComplexShape.up ℕ) n).map
           ((F.mapHomologicalComplex _).map β) =
       (J.isoRightDerivedObj F n).hom := by
-  have hi := InjectiveResolution.isIso_homologyMap_map_of_desc F P hI₁ hI₂ J ε β hβ hIK hIJ n
+  have hi := CategoryTheory.InjectiveResolution.isIso_homologyMap_map_of_desc F P hI₁ hI₂ J ε β hβ hIK hIJ n
   exact (Category.assoc _ _ _).trans <|
     (congrArg _ (@IsIso.inv_hom_id _ _ _ _ _ hi)).trans (Category.comp_id _)
 
@@ -118,7 +118,7 @@ injective resolution `J` of `X`, pulling the exact functor `G` out of the right 
 the comparison `Hⁿ(G(F(J))) ≅ G(Hⁿ(F(J)))` of the exact `G` with cohomology. -/
 theorem isoRightDerivedObj_inv_comp_rightDerivedCompIso_hom_app (n : ℕ) (X : C) :
     ((injectiveResolution X).isoRightDerivedObj (F ⋙ G) n).inv ≫
-        (F.rightDerivedCompIso G n).hom.app X =
+        ((CategoryTheory.Functor.rightDerivedCompIso F G n)).hom.app X =
       (Stacks.DerivedIndexing.mapExactHomologyIso G
           ((F.mapHomologicalComplex _).obj (injectiveResolution X).cocomplex) n).hom ≫
         G.map ((injectiveResolution X).isoRightDerivedObj F n).inv := by

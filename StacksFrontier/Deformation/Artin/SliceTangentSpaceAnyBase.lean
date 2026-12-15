@@ -28,9 +28,10 @@ which gives the natural injection of `𝓕(k[W])` into `W^n` that
 * `Deformation.Artin.SliceTangent.finiteDimensional_artinianTangentSpace_sliceBased_anyBase`.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open AlgebraicGeometry CategoryTheory Limits IsLocalRing
+open _root_.AlgebraicGeometry _root_.CategoryTheory Limits _root_.IsLocalRing
 
 namespace Deformation.Artin.SliceTangent
 
@@ -40,7 +41,7 @@ attribute [local implicit_reducible]
   CategoryTheory.Functor.Fiber CategoryTheory.Functor.Fiber.mk
   CategoryTheory.Functor.Fiber.fiberInclusion
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S} {V : BigFppfOver B S hS}
+variable {B : AlgebraicGeometry.BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S} {V : AlgebraicGeometry.BigFppfOver B S hS}
 variable {Λ k : Type u} [CommRing Λ] [Field k] [Algebra Λ k] {iΛ : Spec (.of Λ) ⟶ S}
 variable {v₀ : Over V}
 variable {hv₀ : (Over.forget V ⋙ Over.post B.inclusion).obj v₀ =
@@ -313,3 +314,4 @@ theorem finiteDimensional_artinianTangentSpace_sliceBased_anyBase {iΛ : Spec (.
 end Deformation.Artin.SliceTangent
 
 end
+end Stacks

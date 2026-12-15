@@ -50,13 +50,15 @@ group this says that `D(U)_n` consists exactly of the sums of degenerate `n`-sim
 * [Stacks, Tag 0FKI](https://stacks.math.columbia.edu/tag/0FKI)
 -/
 
+namespace Stacks
 section
 
-open CategoryTheory Limits Simplicial Opposite
+open _root_.CategoryTheory Limits Simplicial Opposite
 
 universe v u v₁ u₁
 
 namespace AlgebraicTopology
+open scoped _root_.AlgebraicTopology
 
 section Helpers
 
@@ -168,24 +170,24 @@ variable (A : Type u) [Category.{v} A] [Abelian A]
 complex, as a morphism of functors: at a simplicial object `X` it is
 `PInftyToNormalizedMooreComplex X`. -/
 private noncomputable def natTransPInftyToNormalizedMooreComplex :
-    alternatingFaceMapComplex A ⟶ normalizedMooreComplex A where
+    AlgebraicTopology.alternatingFaceMapComplex A ⟶ AlgebraicTopology.normalizedMooreComplex A where
   app X := PInftyToNormalizedMooreComplex X
   naturality _ _ f := PInftyToNormalizedMooreComplex_naturality f
 
 /-- `natTransPInftyToNormalizedMooreComplex A` is a retraction of the canonical inclusion
 `N ⟶ s`. -/
 private lemma inclusionOfMooreComplex_comp_natTrans :
-    inclusionOfMooreComplex A ≫ natTransPInftyToNormalizedMooreComplex A = 𝟙 _ := by
+    AlgebraicTopology.inclusionOfMooreComplex A ≫ natTransPInftyToNormalizedMooreComplex A = 𝟙 _ := by
   ext X : 2
   exact (splitMonoInclusionOfMooreComplexMap X).id
 
 /-- The complementary idempotent of the natural retraction is `QInfty` in every degree. -/
 private lemma natTrans_sub_app_f (U : SimplicialObject A) (n : ℕ) :
-    ((𝟙 (alternatingFaceMapComplex A) - natTransPInftyToNormalizedMooreComplex A ≫
-      inclusionOfMooreComplex A).app U).f n = (QInfty (X := U)).f n := by
-  have h : (natTransPInftyToNormalizedMooreComplex A ≫ inclusionOfMooreComplex A).app U
+    ((𝟙 (AlgebraicTopology.alternatingFaceMapComplex A) - natTransPInftyToNormalizedMooreComplex A ≫
+      AlgebraicTopology.inclusionOfMooreComplex A).app U).f n = (QInfty (X := U)).f n := by
+  have h : (natTransPInftyToNormalizedMooreComplex A ≫ AlgebraicTopology.inclusionOfMooreComplex A).app U
       = PInfty := by
-    rw [NatTrans.comp_app, inclusionOfMooreComplex_app]
+    rw [NatTrans.comp_app, AlgebraicTopology.inclusionOfMooreComplex_app]
     exact PInftyToNormalizedMooreComplex_comp_inclusionOfMooreComplexMap U
   simp only [QInfty, NatTrans.app_sub, NatTrans.id_app, HomologicalComplex.sub_f_apply,
     HomologicalComplex.id_f, h]
@@ -197,14 +199,14 @@ private lemma kernel_ι_app_f_comp_QInfty_f (U : SimplicialObject A) (n : ℕ) :
     ((kernel.ι (natTransPInftyToNormalizedMooreComplex A)).app U).f n ≫ (QInfty (X := U)).f n
       = ((kernel.ι (natTransPInftyToNormalizedMooreComplex A)).app U).f n := by
   rw [← natTrans_sub_app_f A U n, ← HomologicalComplex.comp_f, ← NatTrans.comp_app,
-    kernel_ι_comp_sub (inclusionOfMooreComplex A)]
+    kernel_ι_comp_sub (AlgebraicTopology.inclusionOfMooreComplex A)]
 
 /-- Degreewise, the complement of `N` in the Moore complex is the image of `QInfty`. -/
 private lemma imageSubobject_kernel_ι_app_f (U : SimplicialObject A) (n : ℕ) :
     imageSubobject (((kernel.ι (natTransPInftyToNormalizedMooreComplex A)).app U).f n)
       = imageSubobject ((QInfty (X := U)).f n) :=
   imageSubobject_eq_of_comp_eq _
-    (((kernelProjOfRetraction (inclusionOfMooreComplex A)
+    (((kernelProjOfRetraction (AlgebraicTopology.inclusionOfMooreComplex A)
       (natTransPInftyToNormalizedMooreComplex A)
       (inclusionOfMooreComplex_comp_natTrans A)).app U).f n)
     (kernel_ι_app_f_comp_QInfty_f A U n)
@@ -218,7 +220,7 @@ private lemma isZero_kernel_obj_X_zero (U : SimplicialObject A) :
   have h0 : ((kernel.ι (natTransPInftyToNormalizedMooreComplex A)).app U).f 0 = 0 := by
     rw [← kernel_ι_app_f_comp_QInfty_f A U 0, QInfty_f_0, comp_zero]
   rw [← HomologicalComplex.id_f, ← NatTrans.id_app,
-    ← kernel_ι_comp_kernelProjOfRetraction (inclusionOfMooreComplex A) _
+    ← kernel_ι_comp_kernelProjOfRetraction (AlgebraicTopology.inclusionOfMooreComplex A) _
       (inclusionOfMooreComplex_comp_natTrans A),
     NatTrans.comp_app, HomologicalComplex.comp_f, h0, zero_comp]
 
@@ -252,16 +254,16 @@ says that the elements of `D(U)_n` are exactly the sums of degenerate `n`-simpli
 @[stacks 0FKI]
 public theorem exists_degenerateComplex_eq_sup_imageSubobject_σ :
     ∃ (D : SimplicialObject A ⥤ ChainComplex A ℕ)
-      (e : normalizedMooreComplex A ⊞ D ≅ alternatingFaceMapComplex A),
-      biprod.inl ≫ e.hom = inclusionOfMooreComplex A ∧
+      (e : AlgebraicTopology.normalizedMooreComplex A ⊞ D ≅ AlgebraicTopology.alternatingFaceMapComplex A),
+      biprod.inl ≫ e.hom = AlgebraicTopology.inclusionOfMooreComplex A ∧
         ∀ U : SimplicialObject A,
           IsZero ((D.obj U).X 0) ∧
             ∀ n : ℕ, imageSubobject (((biprod.inr ≫ e.hom).app U).f (n + 1)) =
               Finset.univ.sup fun i : Fin (n + 1) => imageSubobject (U.σ i) := by
-  have := isIso_biprod_desc_kernel_ι (inclusionOfMooreComplex A)
+  have := isIso_biprod_desc_kernel_ι (AlgebraicTopology.inclusionOfMooreComplex A)
     (natTransPInftyToNormalizedMooreComplex A) (inclusionOfMooreComplex_comp_natTrans A)
   refine ⟨kernel (natTransPInftyToNormalizedMooreComplex A),
-    asIso (biprod.desc (inclusionOfMooreComplex A)
+    asIso (biprod.desc (AlgebraicTopology.inclusionOfMooreComplex A)
       (kernel.ι (natTransPInftyToNormalizedMooreComplex A))), by simp,
     fun U => ⟨isZero_kernel_obj_X_zero A U, fun n => ?_⟩⟩
   simp only [asIso_hom, biprod.inr_desc]
@@ -341,15 +343,16 @@ section
 universe v u v' u' v₁ u₁
 
 namespace AlgebraicTopology
+open scoped _root_.AlgebraicTopology
 
 section MooreComplexExact
 
-open CategoryTheory Limits Opposite
+open _root_.CategoryTheory Limits Opposite
 
 /-- The Moore complex functor preserves the kernel of a morphism of simplicial objects. -/
 private lemma alternatingFaceMapComplex_preservesLimit_parallelPair {C : Type u}
     [Category.{v} C] [Preadditive C] [HasKernels C] {U V : SimplicialObject C} (f : U ⟶ V) :
-    PreservesLimit (parallelPair f 0) (alternatingFaceMapComplex C) where
+    PreservesLimit (parallelPair f 0) (AlgebraicTopology.alternatingFaceMapComplex C) where
   preserves {_} hc := ⟨HomologicalComplex.isLimitOfEval _ _ fun n =>
     ((evaluation_preservesLimit_of_hasKernel_app f
       (op (SimplexCategory.mk n))).preserves hc).some⟩
@@ -357,7 +360,7 @@ private lemma alternatingFaceMapComplex_preservesLimit_parallelPair {C : Type u}
 /-- The Moore complex functor preserves the cokernel of a morphism of simplicial objects. -/
 private lemma alternatingFaceMapComplex_preservesColimit_parallelPair {C : Type u}
     [Category.{v} C] [Preadditive C] [HasCokernels C] {U V : SimplicialObject C} (f : U ⟶ V) :
-    PreservesColimit (parallelPair f 0) (alternatingFaceMapComplex C) where
+    PreservesColimit (parallelPair f 0) (AlgebraicTopology.alternatingFaceMapComplex C) where
   preserves {_} hc := ⟨HomologicalComplex.isColimitOfEval _ _ fun n =>
     ((evaluation_preservesColimit_of_hasCokernel_app f
       (op (SimplexCategory.mk n))).preserves hc).some⟩
@@ -372,7 +375,7 @@ preadditive category `C` to the chain complex `U₀ ← U₁ ← U₂ ← …` w
 sums of the face maps, is exact: it preserves kernels and cokernels. -/
 @[stacks 0195]
 public instance alternatingFaceMapComplex_preservesHomology :
-    (alternatingFaceMapComplex C).PreservesHomology :=
+    (AlgebraicTopology.alternatingFaceMapComplex C).PreservesHomology :=
   { preservesKernels := fun {_ _} f => alternatingFaceMapComplex_preservesLimit_parallelPair f
     preservesCokernels := fun {_ _} f =>
       alternatingFaceMapComplex_preservesColimit_parallelPair f }
@@ -384,10 +387,11 @@ end MooreComplexExact
 end AlgebraicTopology
 
 namespace AlgebraicTopology.DoldKan
+open scoped _root_.AlgebraicTopology _root_.AlgebraicTopology.DoldKan
 
 section EilenbergMacLaneHomology
 
-open CategoryTheory Limits HomologicalComplex _root_.AlgebraicTopology
+open _root_.CategoryTheory Limits HomologicalComplex _root_.AlgebraicTopology _root_.Stacks.AlgebraicTopology
 
 open scoped _root_.DoldKan
 
@@ -448,13 +452,13 @@ variable {C : Type u} [Category.{v} C] [Preadditive C] [HasFiniteCoproducts C]
 /-- The Moore complex of `Γ₀ L`, for `Γ₀` the inverse of the Dold-Kan equivalence, is homotopy
 equivalent to `L`. -/
 private noncomputable def homotopyEquivAlternatingFaceMapComplexΓ₀ (L : ChainComplex C ℕ) :
-    HomotopyEquiv K[Γ₀.obj L] L :=
-  (Γ₀.splitting L).homotopyEquivNondegComplex.trans (.ofIso (Γ₀NondegComplexIso L))
+    HomotopyEquiv K[DoldKan.Γ₀.obj L] L :=
+  (DoldKan.Γ₀.splitting L).homotopyEquivNondegComplex.trans (.ofIso (DoldKan.Γ₀NondegComplexIso L))
 
 /-- If a chain complex `L` is acyclic, then so is the Moore complex of the split simplicial object
 `Γ₀ L` it corresponds to under the inverse of the Dold-Kan equivalence. -/
 private lemma acyclic_alternatingFaceMapComplex_Γ₀ [CategoryWithHomology C]
-    {L : ChainComplex C ℕ} (hL : L.Acyclic) : K[Γ₀.obj L].Acyclic := fun i =>
+    {L : ChainComplex C ℕ} (hL : L.Acyclic) : K[DoldKan.Γ₀.obj L].Acyclic := fun i =>
   (exactAt_iff_of_quasiIsoAt (homotopyEquivAlternatingFaceMapComplexΓ₀ L).hom i).mpr (hL i)
 
 end Gamma
@@ -469,7 +473,7 @@ two-term chain complex `A --𝟙--> A` in degrees `k + 1` and `k`, is acyclic. T
 counterpart of [Stacks, Tag 0196]; the statement of that tag, about the explicit simplicial object
 `E` of [Stacks, Tag 0192], is `AlgebraicTopology.acyclic_alternatingFaceMapComplex_emEobj`. -/
 public theorem acyclic_alternatingFaceMapComplex_Γ₀_double (A : C) (k : ℕ) :
-    K[Γ₀.obj (HomologicalComplex.double (𝟙 A)
+    K[DoldKan.Γ₀.obj (HomologicalComplex.double (𝟙 A)
       (show (ComplexShape.down ℕ).Rel (k + 1) k by simp))].Acyclic :=
   acyclic_alternatingFaceMapComplex_Γ₀ (acyclic_double (𝟙 A) _ (Nat.succ_ne_self k))
 
@@ -482,16 +486,16 @@ category, `Γ₀.obj L` is isomorphic to the Eilenberg-MacLane object `K(A, k) =
 `StacksFrontier.AlgebraicTopology.MooreComplexEilenbergMacLane`. -/
 public theorem homology_alternatingFaceMapComplex_Γ₀_single (A : C) (k : ℕ) :
     IsIsomorphic
-        (K[Γ₀.obj ((HomologicalComplex.single C (ComplexShape.down ℕ) k).obj A)].homology k) A ∧
+        (K[DoldKan.Γ₀.obj ((HomologicalComplex.single C (ComplexShape.down ℕ) k).obj A)].homology k) A ∧
       ∀ i ≠ k, IsZero
-        (K[Γ₀.obj ((HomologicalComplex.single C (ComplexShape.down ℕ) k).obj A)].homology i) := by
+        (K[DoldKan.Γ₀.obj ((HomologicalComplex.single C (ComplexShape.down ℕ) k).obj A)].homology i) := by
   rw [IsIsomorphic]
-  refine ⟨⟨((Γ₀.splitting _).homotopyEquivNondegComplex.toHomologyIso k).trans
-      ((HomologicalComplex.homologyMapIso (Γ₀NondegComplexIso _) k).trans
+  refine ⟨⟨((DoldKan.Γ₀.splitting _).homotopyEquivNondegComplex.toHomologyIso k).trans
+      ((HomologicalComplex.homologyMapIso (DoldKan.Γ₀NondegComplexIso _) k).trans
         (HomologicalComplex.singleObjHomologySelfIso _ k A))⟩, fun i hi => ?_⟩
   exact ((HomologicalComplex.isZero_single_obj_homology _ _ _ _ hi).of_iso
-    (HomologicalComplex.homologyMapIso (Γ₀NondegComplexIso _) i)).of_iso
-    ((Γ₀.splitting _).homotopyEquivNondegComplex.toHomologyIso i)
+    (HomologicalComplex.homologyMapIso (DoldKan.Γ₀NondegComplexIso _) i)).of_iso
+    ((DoldKan.Γ₀.splitting _).homotopyEquivNondegComplex.toHomologyIso i)
 
 end Statements
 
@@ -500,10 +504,11 @@ end EilenbergMacLaneHomology
 end AlgebraicTopology.DoldKan
 
 namespace AlgebraicTopology
+open scoped _root_.AlgebraicTopology
 
 section EilenbergMacLaneAcyclic
 
-open CategoryTheory Limits Opposite Simplicial CategoryTheory.SimplicialObject.EilenbergMacLane
+open _root_.CategoryTheory Limits Opposite Simplicial CategoryTheory.SimplicialObject.EilenbergMacLane
 
 /-- The map `α' : ⦋n + 1⦌ ⟶ ⦋k + 1⦌` extending `α : ⦋n⦌ ⟶ ⦋k + 1⦌` by `α'(n + 1) = k + 1`. -/
 private def extendTop {n k : ℕ} (α : ⦋n⦌ ⟶ ⦋k + 1⦌) : ⦋n + 1⦌ ⟶ ⦋k + 1⦌ :=
@@ -648,20 +653,20 @@ private lemma summandι_extendTopHom {n : ℕ} (β : ⦋n⦌ ⟶ ⦋k + 1⦌) :
 
 /-- The differential of `s(E)` on the summand of `β` is `∑ᵢ (-1)ⁱ` (summand of `β ∘ δᵢ`). -/
 private lemma summandι_d {m : ℕ} (β : ⦋m + 1⦌ ⟶ ⦋k + 1⦌) :
-    summandι A k β ≫ ((alternatingFaceMapComplex 𝒜).obj (emEobj A k)).d (m + 1) m =
+    summandι A k β ≫ ((AlgebraicTopology.alternatingFaceMapComplex 𝒜).obj (emEobj A k)).d (m + 1) m =
       ∑ i : Fin (m + 2), (-1 : ℤ) ^ (i : ℕ) • summandι A k (SimplexCategory.δ i ≫ β) := by
-  change summandι A k β ≫ (AlternatingFaceMapComplex.obj (emEobj A k)).d (m + 1) m = _
-  rw [AlternatingFaceMapComplex.obj_d_eq, Preadditive.comp_sum]
+  change summandι A k β ≫ (AlgebraicTopology.AlternatingFaceMapComplex.obj (emEobj A k)).d (m + 1) m = _
+  rw [AlgebraicTopology.AlternatingFaceMapComplex.obj_d_eq, Preadditive.comp_sum]
   refine Finset.sum_congr rfl fun i _ => ?_
   rw [Preadditive.comp_zsmul]
   exact congrArg _ (summandι_map A k β _)
 
 /-- The null-homotopy `(-1)^(n + 1) h_n`. -/
 private noncomputable def homotopyHom : ∀ i j, (ComplexShape.down ℕ).Rel j i →
-    (((alternatingFaceMapComplex 𝒜).obj (emEobj A k)).X i ⟶
-      ((alternatingFaceMapComplex 𝒜).obj (emEobj A k)).X j) :=
+    (((AlgebraicTopology.alternatingFaceMapComplex 𝒜).obj (emEobj A k)).X i ⟶
+      ((AlgebraicTopology.alternatingFaceMapComplex 𝒜).obj (emEobj A k)).X j) :=
   fun i _ hij => ((-1 : ℤ) ^ (i + 1)) • (extendTopHom A k i ≫
-    eqToHom (congrArg ((alternatingFaceMapComplex 𝒜).obj (emEobj A k)).X hij))
+    eqToHom (congrArg ((AlgebraicTopology.alternatingFaceMapComplex 𝒜).obj (emEobj A k)).X hij))
 
 /-- The null-homotopic map built from `(-1)^(n + 1) h_n` is the identity of `s(E)`. -/
 private lemma nullHomotopicMap'_homotopyHom :
@@ -699,7 +704,7 @@ summand of its extension `α'` by `α'(n + 1) = k + 1` satisfy `d h_n - h_{n - 1
 so `(-1)^(n + 1) h_n` is a null-homotopy of the identity of `s(E)`. -/
 @[stacks 0196]
 public theorem acyclic_alternatingFaceMapComplex_emEobj :
-    ((alternatingFaceMapComplex 𝒜).obj (emEobj A k)).Acyclic := by
+    ((AlgebraicTopology.alternatingFaceMapComplex 𝒜).obj (emEobj A k)).Acyclic := by
   have ho : Homotopy (𝟙 _) 0 :=
     (Homotopy.ofEq (nullHomotopicMap'_homotopyHom A k).symm).trans (Homotopy.nullHomotopy' _)
   intro i
@@ -713,11 +718,12 @@ end EilenbergMacLaneAcyclic
 end AlgebraicTopology
 
 namespace AlgebraicTopology
+open scoped _root_.AlgebraicTopology
 
 section NormalizedEilenbergMacLane
 
-open CategoryTheory CategoryTheory.Limits Opposite
-open CategoryTheory.SimplicialObject AlgebraicTopology.NormalizedMooreComplex
+open _root_.CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory.SimplicialObject _root_.AlgebraicTopology.NormalizedMooreComplex
 
 open scoped Simplicial
 
@@ -751,7 +757,7 @@ private noncomputable def skObjIso {m : ℕ} (U : SimplicialObject.Truncated C m
 
 /-- The Eilenberg-MacLane object `K(A, k)` vanishes in degrees below `k`. -/
 private lemma isZero_eilenbergMacLane_obj (A : C) {k i : ℕ} (h : i < k) :
-    IsZero ((SimplicialObject.eilenbergMacLane A k).obj (op ⦋i⦌)) := by
+    IsZero ((CategoryTheory.SimplicialObject.eilenbergMacLane A k).obj (op ⦋i⦌)) := by
   refine IsZero.of_iso ?_ (skObjIso _ (op (⟨⦋i⦌, h.le⟩ : SimplexCategory.Truncated k))).symm
   dsimp only
   rw [ite_eq_right (show ¬ (⦋i⦌ : SimplexCategory).len = k from h.ne)]
@@ -759,9 +765,9 @@ private lemma isZero_eilenbergMacLane_obj (A : C) {k i : ℕ} (h : i < k) :
 
 /-- The degree `k` term of the Eilenberg-MacLane object `K(A, k)` is `A`. -/
 private noncomputable def eilenbergMacLaneObjIso (A : C) (k : ℕ) :
-    (SimplicialObject.eilenbergMacLane A k).obj (op ⦋k⦌) ≅ A :=
+    (CategoryTheory.SimplicialObject.eilenbergMacLane A k).obj (op ⦋k⦌) ≅ A :=
   (skObjIso _ (op (⟨⦋k⦌, le_rfl⟩ : SimplexCategory.Truncated k))).symm.trans
-    (eqToIso (by dsimp only; rw [ite_eq_left (rfl : (⦋k⦌ : SimplexCategory).len = k)]))
+    (CategoryTheory.eqToIso (by dsimp only; rw [ite_eq_left (rfl : (⦋k⦌ : SimplexCategory).len = k)]))
 
 /-- If `X_n` is a zero object, then the degree `n + 1` normalized Moore subobject of `X` is all of
 `X_{n + 1}`. -/
@@ -777,33 +783,33 @@ object `A` of an abelian category is isomorphic to the chain complex `A` concent
 `k`; in particular `N(K(A, k))ᵢ` is `A` for `i = k` and `0` otherwise. -/
 @[stacks 0199]
 public theorem isIsomorphic_normalizedMooreComplex_eilenbergMacLane_single (A : C) (k : ℕ) :
-    IsIsomorphic ((normalizedMooreComplex C).obj (SimplicialObject.eilenbergMacLane A k))
+    IsIsomorphic ((AlgebraicTopology.normalizedMooreComplex C).obj (CategoryTheory.SimplicialObject.eilenbergMacLane A k))
       ((HomologicalComplex.single C (ComplexShape.down ℕ) k).obj A) := by
-  have htop : objX (SimplicialObject.eilenbergMacLane A k) k = ⊤ := by
+  have htop : objX (CategoryTheory.SimplicialObject.eilenbergMacLane A k) k = ⊤ := by
     cases k with
     | zero => exact objX_zero _
     | succ m =>
       exact objX_succ_eq_top_of_isZero _ (isZero_eilenbergMacLane_obj A (Nat.lt_succ_self m))
-  have hk : ((normalizedMooreComplex C).obj (SimplicialObject.eilenbergMacLane A k)).X k
-      = ((⊤ : Subobject ((SimplicialObject.eilenbergMacLane A k).obj (op ⦋k⦌))) : C) :=
-    congrArg (fun S : Subobject ((SimplicialObject.eilenbergMacLane A k).obj (op ⦋k⦌)) =>
+  have hk : ((AlgebraicTopology.normalizedMooreComplex C).obj (CategoryTheory.SimplicialObject.eilenbergMacLane A k)).X k
+      = ((⊤ : Subobject ((CategoryTheory.SimplicialObject.eilenbergMacLane A k).obj (op ⦋k⦌))) : C) :=
+    congrArg (fun S : Subobject ((CategoryTheory.SimplicialObject.eilenbergMacLane A k).obj (op ⦋k⦌)) =>
       (S : C)) htop
   rw [IsIsomorphic]
-  refine ⟨isoSingle _ (eqToIso hk ≪≫ asIso (⊤ : Subobject _).arrow ≪≫
+  refine ⟨isoSingle _ (CategoryTheory.eqToIso hk ≪≫ asIso (⊤ : Subobject _).arrow ≪≫
     eilenbergMacLaneObjIso A k) (by simp) fun i hi => ?_⟩
-  rw [normalizedMooreComplex_obj, NormalizedMooreComplex.obj_X]
+  rw [AlgebraicTopology.normalizedMooreComplex_obj, obj_X]
   rcases lt_or_gt_of_ne hi with h | h
-  · exact IsZero.of_mono (objX (SimplicialObject.eilenbergMacLane A k) i).arrow
+  · exact IsZero.of_mono (objX (CategoryTheory.SimplicialObject.eilenbergMacLane A k) i).arrow
       (isZero_eilenbergMacLane_obj A h)
-  · rw [show objX (SimplicialObject.eilenbergMacLane A k) i = ⊥ from
-      objX_sk_obj_eq_bot _ h]
+  · rw [show objX (CategoryTheory.SimplicialObject.eilenbergMacLane A k) i = ⊥ from
+      NormalizedMooreComplex.objX_sk_obj_eq_bot _ h]
     exact IsZero.of_iso (isZero_zero C) Subobject.botCoeIsoZero
 
 end NormalizedEilenbergMacLane
 
 section NormalizedIsSummand
 
-open CategoryTheory CategoryTheory.Limits AlgebraicTopology.DoldKan Simplicial
+open _root_.CategoryTheory CategoryTheory.Limits AlgebraicTopology.DoldKan _root_.AlgebraicTopology.DoldKan Simplicial
 
 /-- A retraction `r` of a morphism `f : X ⟶ Y` in a preadditive category presents `Y` as the
 biproduct of `X` and the kernel of `r`, in such a way that `f` becomes the inclusion of the first
@@ -828,8 +834,8 @@ In other words `s(U) = N(U) ⊕ D(U)`, naturally in `U`. -/
 @[stacks 019A]
 public theorem exists_degenerateComplex :
     ∃ (D : SimplicialObject A ⥤ ChainComplex A ℕ)
-      (e : normalizedMooreComplex A ⊞ D ≅ alternatingFaceMapComplex A),
-      biprod.inl ≫ e.hom = inclusionOfMooreComplex A :=
+      (e : AlgebraicTopology.normalizedMooreComplex A ⊞ D ≅ AlgebraicTopology.alternatingFaceMapComplex A),
+      biprod.inl ≫ e.hom = AlgebraicTopology.inclusionOfMooreComplex A :=
   exists_iso_biprod_of_retraction _ (natTransPInftyToNormalizedMooreComplex A)
     (inclusionOfMooreComplex_comp_natTrans A)
 
@@ -839,7 +845,7 @@ end NormalizedIsSummand
 
 section NormalizedExact
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory CategoryTheory.Limits
 
 section
 
@@ -850,15 +856,15 @@ The normalized complex functor `N : Simp(C) ⥤ Ch_{≥0}(C)` of an abelian cate
 it preserves finite limits and finite colimits. -/
 @[stacks 019B]
 public theorem exactFunctor_normalizedMooreComplex :
-    exactFunctor (SimplicialObject C) (ChainComplex C ℕ) (normalizedMooreComplex C) := by
+    exactFunctor (SimplicialObject C) (ChainComplex C ℕ) (AlgebraicTopology.normalizedMooreComplex C) := by
   obtain ⟨D, e, -⟩ := exists_degenerateComplex C
-  have hr : Retract (normalizedMooreComplex C) (alternatingFaceMapComplex C) :=
+  have hr : Retract (AlgebraicTopology.normalizedMooreComplex C) (AlgebraicTopology.alternatingFaceMapComplex C) :=
     { i := biprod.inl ≫ e.hom
       r := e.inv ≫ biprod.fst
       retract := by simp }
-  have : PreservesFiniteLimits (alternatingFaceMapComplex C) :=
+  have : PreservesFiniteLimits (AlgebraicTopology.alternatingFaceMapComplex C) :=
     Functor.preservesFiniteLimits_of_preservesHomology _
-  have : PreservesFiniteColimits (alternatingFaceMapComplex C) :=
+  have : PreservesFiniteColimits (AlgebraicTopology.alternatingFaceMapComplex C) :=
     Functor.preservesFiniteColimits_of_preservesHomology _
   exact (exactFunctor_iff _).mpr
     ⟨ObjectProperty.preservesFiniteLimits.prop_of_retract hr ‹_›,
@@ -871,3 +877,4 @@ end NormalizedExact
 end AlgebraicTopology
 
 end
+end Stacks

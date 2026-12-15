@@ -85,7 +85,7 @@ attribute [local instance] Stacks.sheafCommRingObj
 /-- The sections over `X` of the underlying sheaf of sets of a sheaf of commutative rings are the
 sections of the sheaf of commutative rings itself, hence a commutative ring. -/
 instance sectionsCommRing (O : Sheaf J CommRingCat.{w}) (X : Cᵒᵖ) :
-    CommRing ((Sheaf.sectionsFunctor J X).obj (Stacks.underlyingRingSheaf J O)) :=
+    CommRing ((CategoryTheory.Sheaf.sectionsFunctor J X).obj (Stacks.underlyingRingSheaf J O)) :=
   inferInstanceAs (CommRing (ToType (O.obj.obj X)))
 
 variable {O : Sheaf J CommRingCat.{w}} {Z : Sheaf J (Type w)}
@@ -101,34 +101,34 @@ omit [J.HasSheafCompose (forget₂ CommRingCat.{w} RingCat.{w})] in
 sheaf of rings underlying `𝒪`. -/
 theorem hom_add_eq (a b : Z ⟶ Stacks.underlyingRingSheaf J O) :
     a + b = Limits.prod.lift a b ≫
-      Sheaf.ringAddHom (Stacks.SheafOfModules.Tensor.ringSheaf O) := rfl
+      CategoryTheory.Sheaf.ringAddHom (Stacks.SheafOfModules.Tensor.ringSheaf O) := rfl
 
 omit [J.HasSheafCompose (forget₂ CommRingCat.{w} RingCat.{w})] in
 /-- The product of two generalized elements of `𝒪` is their pairing followed by the
 multiplication of the sheaf of rings underlying `𝒪`. -/
 theorem hom_mul_eq (a b : Z ⟶ Stacks.underlyingRingSheaf J O) :
     a * b = Limits.prod.lift a b ≫
-      Sheaf.ringMulHom (Stacks.SheafOfModules.Tensor.ringSheaf O) := rfl
+      CategoryTheory.Sheaf.ringMulHom (Stacks.SheafOfModules.Tensor.ringSheaf O) := rfl
 
 omit [J.HasSheafCompose (forget₂ CommRingCat.{w} RingCat.{w})] in
 /-- The negative of a generalized element of `𝒪` is its composite with the negation of the sheaf
 of rings underlying `𝒪`. -/
 theorem hom_neg_eq (a : Z ⟶ Stacks.underlyingRingSheaf J O) :
-    -a = a ≫ Sheaf.ringNegHom (Stacks.SheafOfModules.Tensor.ringSheaf O) := rfl
+    -a = a ≫ CategoryTheory.Sheaf.ringNegHom (Stacks.SheafOfModules.Tensor.ringSheaf O) := rfl
 
 omit [J.HasSheafCompose (forget₂ CommRingCat.{w} RingCat.{w})] in
 /-- The zero generalized element of `𝒪` factors through the terminal sheaf via the zero of the
 sheaf of rings underlying `𝒪`. -/
 theorem hom_zero_eq :
     (0 : Z ⟶ Stacks.underlyingRingSheaf J O) =
-      Limits.terminal.from Z ≫ Sheaf.ringZeroHom (Stacks.SheafOfModules.Tensor.ringSheaf O) := rfl
+      Limits.terminal.from Z ≫ CategoryTheory.Sheaf.ringZeroHom (Stacks.SheafOfModules.Tensor.ringSheaf O) := rfl
 
 omit [J.HasSheafCompose (forget₂ CommRingCat.{w} RingCat.{w})] in
 /-- The unit generalized element of `𝒪` factors through the terminal sheaf via the unit of the
 sheaf of rings underlying `𝒪`. -/
 theorem hom_one_eq :
     (1 : Z ⟶ Stacks.underlyingRingSheaf J O) =
-      Limits.terminal.from Z ≫ Sheaf.ringOneHom (Stacks.SheafOfModules.Tensor.ringSheaf O) := rfl
+      Limits.terminal.from Z ≫ CategoryTheory.Sheaf.ringOneHom (Stacks.SheafOfModules.Tensor.ringSheaf O) := rfl
 
 
 /-! ### Evaluating a generalized element on sections
@@ -147,41 +147,41 @@ omit [J.HasSheafCompose (forget₂ CommRingCat.{w} RingCat.{w})] in
 /-- Evaluating a sum of generalized elements of `𝒪` at a section of `Z` over `X` gives the sum
 of their values. -/
 theorem sections_map_add (a b : Z ⟶ Stacks.underlyingRingSheaf J O)
-    (z : (Sheaf.sectionsFunctor J X).obj Z) :
-    (Sheaf.sectionsFunctor J X).map (a + b) z =
-      (Sheaf.sectionsFunctor J X).map a z + (Sheaf.sectionsFunctor J X).map b z :=
-  (congrArg (fun m => (Sheaf.sectionsFunctor J X).map m z)
+    (z : (CategoryTheory.Sheaf.sectionsFunctor J X).obj Z) :
+    (CategoryTheory.Sheaf.sectionsFunctor J X).map (a + b) z =
+      (CategoryTheory.Sheaf.sectionsFunctor J X).map a z + (CategoryTheory.Sheaf.sectionsFunctor J X).map b z :=
+  (congrArg (fun m => (CategoryTheory.Sheaf.sectionsFunctor J X).map m z)
       ((hom_add_eq a b).trans
-        (Sheaf.hom_add_eq (R := Stacks.SheafOfModules.Tensor.ringSheaf O) a b).symm)).trans
-    (Sheaf.sectionsFunctor_map_hom_add (R := Stacks.SheafOfModules.Tensor.ringSheaf O) X a b z)
+        (CategoryTheory.Sheaf.hom_add_eq (R := Stacks.SheafOfModules.Tensor.ringSheaf O) a b).symm)).trans
+    (CategoryTheory.Sheaf.sectionsFunctor_map_hom_add (R := Stacks.SheafOfModules.Tensor.ringSheaf O) X a b z)
 
 omit [J.HasSheafCompose (forget₂ CommRingCat.{w} RingCat.{w})] in
 /-- Evaluating a product of generalized elements of `𝒪` at a section of `Z` over `X` gives the
 product of their values. -/
 theorem sections_map_mul (a b : Z ⟶ Stacks.underlyingRingSheaf J O)
-    (z : (Sheaf.sectionsFunctor J X).obj Z) :
-    (Sheaf.sectionsFunctor J X).map (a * b) z =
-      (Sheaf.sectionsFunctor J X).map a z * (Sheaf.sectionsFunctor J X).map b z :=
-  (congrArg (fun m => (Sheaf.sectionsFunctor J X).map m z)
+    (z : (CategoryTheory.Sheaf.sectionsFunctor J X).obj Z) :
+    (CategoryTheory.Sheaf.sectionsFunctor J X).map (a * b) z =
+      (CategoryTheory.Sheaf.sectionsFunctor J X).map a z * (CategoryTheory.Sheaf.sectionsFunctor J X).map b z :=
+  (congrArg (fun m => (CategoryTheory.Sheaf.sectionsFunctor J X).map m z)
       ((hom_mul_eq a b).trans
-        (Sheaf.hom_mul_eq (R := Stacks.SheafOfModules.Tensor.ringSheaf O) a b).symm)).trans
-    (Sheaf.sectionsFunctor_map_hom_mul (R := Stacks.SheafOfModules.Tensor.ringSheaf O) X a b z)
+        (CategoryTheory.Sheaf.hom_mul_eq (R := Stacks.SheafOfModules.Tensor.ringSheaf O) a b).symm)).trans
+    (CategoryTheory.Sheaf.sectionsFunctor_map_hom_mul (R := Stacks.SheafOfModules.Tensor.ringSheaf O) X a b z)
 
 omit [J.HasSheafCompose (forget₂ CommRingCat.{w} RingCat.{w})] in
 /-- The zero generalized element of `𝒪` takes the value `0` at every section of `Z`. -/
-theorem sections_map_zero (z : (Sheaf.sectionsFunctor J X).obj Z) :
-    (Sheaf.sectionsFunctor J X).map (0 : Z ⟶ Stacks.underlyingRingSheaf J O) z = 0 :=
-  (congrArg (fun m => (Sheaf.sectionsFunctor J X).map m z)
+theorem sections_map_zero (z : (CategoryTheory.Sheaf.sectionsFunctor J X).obj Z) :
+    (CategoryTheory.Sheaf.sectionsFunctor J X).map (0 : Z ⟶ Stacks.underlyingRingSheaf J O) z = 0 :=
+  (congrArg (fun m => (CategoryTheory.Sheaf.sectionsFunctor J X).map m z)
       ((hom_zero_eq (O := O) (Z := Z)).trans
-        (Sheaf.hom_ringZero_eq
+        (CategoryTheory.Sheaf.hom_ringZero_eq
           (R := Stacks.SheafOfModules.Tensor.ringSheaf O) (Z := Z)).symm)).trans
-    (Sheaf.sectionsFunctor_map_hom_ringZero (R := Stacks.SheafOfModules.Tensor.ringSheaf O) X z)
+    (CategoryTheory.Sheaf.sectionsFunctor_map_hom_ringZero (R := Stacks.SheafOfModules.Tensor.ringSheaf O) X z)
 
 omit [J.HasSheafCompose (forget₂ CommRingCat.{w} RingCat.{w})]
   [J.HasSheafCompose (forget RingCat.{w})] in
 /-- The unit generalized element of `𝒪` takes the value `1` at every section of `Z`. -/
-theorem sections_map_one (z : (Sheaf.sectionsFunctor J X).obj Z) :
-    (Sheaf.sectionsFunctor J X).map (1 : Z ⟶ Stacks.underlyingRingSheaf J O) z = 1 := rfl
+theorem sections_map_one (z : (CategoryTheory.Sheaf.sectionsFunctor J X).obj Z) :
+    (CategoryTheory.Sheaf.sectionsFunctor J X).map (1 : Z ⟶ Stacks.underlyingRingSheaf J O) z = 1 := rfl
 
 variable (O Z)
 
@@ -189,10 +189,10 @@ variable (O Z)
 generalized element `Z ⟶ 𝒪` of shape `Z`, evaluated at a fixed section of `Z` over `X`, gives a
 section of `𝒪` over `X`, and taking that value is a ring homomorphism: the operations of the
 internal ring structure on the generalized elements are the sectionwise operations of `𝒪`. -/
-def sectionsEvalRingHom (z : (Sheaf.sectionsFunctor J X).obj Z) :
+def sectionsEvalRingHom (z : (CategoryTheory.Sheaf.sectionsFunctor J X).obj Z) :
     (Z ⟶ Stacks.underlyingRingSheaf J O) →+*
-      (Sheaf.sectionsFunctor J X).obj (Stacks.underlyingRingSheaf J O) where
-  toFun m := (Sheaf.sectionsFunctor J X).map m z
+      (CategoryTheory.Sheaf.sectionsFunctor J X).obj (Stacks.underlyingRingSheaf J O) where
+  toFun m := (CategoryTheory.Sheaf.sectionsFunctor J X).map m z
   map_one' := sections_map_one X z
   map_mul' a b := sections_map_mul X a b z
   map_zero' := sections_map_zero X z
@@ -200,9 +200,9 @@ def sectionsEvalRingHom (z : (Sheaf.sectionsFunctor J X).obj Z) :
 
 omit [J.HasSheafCompose (forget₂ CommRingCat.{w} RingCat.{w})] in
 /-- `sectionsEvalRingHom O Z X z` sends a generalized element `m` to its value at `z`. -/
-theorem sectionsEvalRingHom_apply (z : (Sheaf.sectionsFunctor J X).obj Z)
+theorem sectionsEvalRingHom_apply (z : (CategoryTheory.Sheaf.sectionsFunctor J X).obj Z)
     (m : Z ⟶ Stacks.underlyingRingSheaf J O) :
-    sectionsEvalRingHom O Z X z m = (Sheaf.sectionsFunctor J X).map m z :=
+    sectionsEvalRingHom O Z X z m = (CategoryTheory.Sheaf.sectionsFunctor J X).map m z :=
   rfl
 
 /-- **The restriction of a global section of a sheaf of commutative rings to an object of the
@@ -211,20 +211,20 @@ site.**  A global generalized element `𝟙 ⟶ 𝒪` is a global section of `�
 sheaf. -/
 def globalSectionRingHom :
     (𝟙_ (Sheaf J (Type w)) ⟶ Stacks.underlyingRingSheaf J O) →+*
-      (Sheaf.sectionsFunctor J X).obj (Stacks.underlyingRingSheaf J O) :=
+      (CategoryTheory.Sheaf.sectionsFunctor J X).obj (Stacks.underlyingRingSheaf J O) :=
   sectionsEvalRingHom O (𝟙_ (Sheaf J (Type w))) X
-    (default : (Sheaf.sectionsFunctor J X).obj (⊤_ (Sheaf J (Type w))))
+    (default : (CategoryTheory.Sheaf.sectionsFunctor J X).obj (⊤_ (Sheaf J (Type w))))
 
 variable {O Z}
 
 omit [J.HasSheafCompose (forget₂ CommRingCat.{w} RingCat.{w})] in
 /-- A constant generalized element is the global section it is constant at, read over `X`. -/
-theorem sectionsEvalRingHom_comp_toUnit (z : (Sheaf.sectionsFunctor J X).obj Z)
+theorem sectionsEvalRingHom_comp_toUnit (z : (CategoryTheory.Sheaf.sectionsFunctor J X).obj Z)
     (g : 𝟙_ (Sheaf J (Type w)) ⟶ Stacks.underlyingRingSheaf J O) :
     sectionsEvalRingHom O Z X z (toUnit Z ≫ g) = globalSectionRingHom O X g :=
-  ((Sheaf.sectionsFunctor J X).map_comp_apply (toUnit Z) g z).trans
-    (congrArg ((Sheaf.sectionsFunctor J X).map g)
-      (Subsingleton.elim (α := (Sheaf.sectionsFunctor J X).obj (⊤_ (Sheaf J (Type w)))) _ default))
+  ((CategoryTheory.Sheaf.sectionsFunctor J X).map_comp_apply (toUnit Z) g z).trans
+    (congrArg ((CategoryTheory.Sheaf.sectionsFunctor J X).map g)
+      (Subsingleton.elim (α := (CategoryTheory.Sheaf.sectionsFunctor J X).obj (⊤_ (Sheaf J (Type w)))) _ default))
 
 end Eval
 
@@ -242,21 +242,21 @@ along `Stacks.Sheaves.PolynomialSystem.globalSectionRingHom`, and the variables 
 of the coordinates at the section `z`. -/
 theorem sectionsEvalRingHom_evalRingHom {κ : Type*}
     (x : κ → (Z ⟶ Stacks.underlyingRingSheaf J O))
-    (z : (Sheaf.sectionsFunctor J X).obj Z) (Q : MvPolynomial κ Γ) :
-    sectionsEvalRingHom O Z X z (CommRingObj.evalRingHom _ c x Q) =
+    (z : (CategoryTheory.Sheaf.sectionsFunctor J X).obj Z) (Q : MvPolynomial κ Γ) :
+    sectionsEvalRingHom O Z X z (CategoryTheory.CommRingObj.evalRingHom _ c x Q) =
       MvPolynomial.eval₂Hom ((globalSectionRingHom O X).comp c)
         (fun i => sectionsEvalRingHom O Z X z (x i)) Q := by
-  have key : (sectionsEvalRingHom O Z X z).comp (CommRingObj.evalRingHom _ c x) =
+  have key : (sectionsEvalRingHom O Z X z).comp (CategoryTheory.CommRingObj.evalRingHom _ c x) =
       MvPolynomial.eval₂Hom ((globalSectionRingHom O X).comp c)
         (fun i => sectionsEvalRingHom O Z X z (x i)) := by
     refine MvPolynomial.ringHom_ext (fun r => ?_) (fun i => ?_)
-    · change sectionsEvalRingHom O Z X z (CommRingObj.evalRingHom _ c x (MvPolynomial.C r)) =
+    · change sectionsEvalRingHom O Z X z (CategoryTheory.CommRingObj.evalRingHom _ c x (MvPolynomial.C r)) =
         MvPolynomial.eval₂Hom _ _ (MvPolynomial.C r)
-      rw [CommRingObj.evalRingHom_C, MvPolynomial.eval₂Hom_C, RingHom.comp_apply,
+      rw [CategoryTheory.CommRingObj.evalRingHom_C, MvPolynomial.eval₂Hom_C, RingHom.comp_apply,
         sectionsEvalRingHom_comp_toUnit]
-    · change sectionsEvalRingHom O Z X z (CommRingObj.evalRingHom _ c x (MvPolynomial.X i)) =
+    · change sectionsEvalRingHom O Z X z (CategoryTheory.CommRingObj.evalRingHom _ c x (MvPolynomial.X i)) =
         MvPolynomial.eval₂Hom _ _ (MvPolynomial.X i)
-      rw [CommRingObj.evalRingHom_X, MvPolynomial.eval₂Hom_X']
+      rw [CategoryTheory.CommRingObj.evalRingHom_X, MvPolynomial.eval₂Hom_X']
   exact RingHom.congr_fun key Q
 
 omit [J.HasSheafCompose (forget₂ CommRingCat.{w} RingCat.{w})] in
@@ -265,11 +265,11 @@ a `κ`-tuple of sections of `𝒪`, and the value of `Q` at it is the honest val
 tuple. -/
 theorem sections_map_evalPowRingHom (κ : Type*)
     [HasProduct fun _ : κ => Stacks.underlyingRingSheaf J O]
-    (l : (Sheaf.sectionsFunctor J X).obj (∏ᶜ fun _ : κ => Stacks.underlyingRingSheaf J O))
+    (l : (CategoryTheory.Sheaf.sectionsFunctor J X).obj (∏ᶜ fun _ : κ => Stacks.underlyingRingSheaf J O))
     (Q : MvPolynomial κ Γ) :
-    (Sheaf.sectionsFunctor J X).map (CommRingObj.evalPowRingHom _ c κ Q) l =
+    (CategoryTheory.Sheaf.sectionsFunctor J X).map (CategoryTheory.CommRingObj.evalPowRingHom _ c κ Q) l =
       MvPolynomial.eval₂Hom ((globalSectionRingHom O X).comp c)
-        (fun i => (Sheaf.sectionsFunctor J X).map (Pi.π _ i) l) Q :=
+        (fun i => (CategoryTheory.Sheaf.sectionsFunctor J X).map (Pi.π _ i) l) Q :=
   sectionsEvalRingHom_evalRingHom O X c (Pi.π (fun _ : κ => Stacks.underlyingRingSheaf J O)) l Q
 
 omit [J.HasSheafCompose (forget₂ CommRingCat.{w} RingCat.{w})] in
@@ -278,26 +278,26 @@ system.**  This is the vanishing condition that the equalizer of the row cuts ou
 single object of the site. -/
 theorem sections_evalSystemHom_eq_zeroSystemHom_iff (κ : Type) [Finite κ] (ν : Type) [Finite ν]
     (P : ν → MvPolynomial κ Γ)
-    (l : (Sheaf.sectionsFunctor.{w} J X).obj (∏ᶜ fun _ : κ => Stacks.underlyingRingSheaf J O)) :
-    (Sheaf.sectionsFunctor.{w} J X).map (CommRingObj.evalSystemHom _ c κ P) l =
-        (Sheaf.sectionsFunctor.{w} J X).map (CommRingObj.zeroSystemHom _ κ ν) l ↔
+    (l : (CategoryTheory.Sheaf.sectionsFunctor.{w} J X).obj (∏ᶜ fun _ : κ => Stacks.underlyingRingSheaf J O)) :
+    (CategoryTheory.Sheaf.sectionsFunctor.{w} J X).map (CategoryTheory.CommRingObj.evalSystemHom _ c κ P) l =
+        (CategoryTheory.Sheaf.sectionsFunctor.{w} J X).map (CategoryTheory.CommRingObj.zeroSystemHom _ κ ν) l ↔
       ∀ j, MvPolynomial.eval₂Hom ((globalSectionRingHom O X).comp c)
-        (fun i => (Sheaf.sectionsFunctor.{w} J X).map (Pi.π _ i) l) (P j) = 0 := by
+        (fun i => (CategoryTheory.Sheaf.sectionsFunctor.{w} J X).map (Pi.π _ i) l) (P j) = 0 := by
   have hcomp : ∀ j : ν,
-      (Sheaf.sectionsFunctor.{w} J X).map
+      (CategoryTheory.Sheaf.sectionsFunctor.{w} J X).map
           (Pi.π (fun _ : ν => Stacks.underlyingRingSheaf J O) j)
-          ((Sheaf.sectionsFunctor.{w} J X).map (CommRingObj.evalSystemHom _ c κ P) l) =
+          ((CategoryTheory.Sheaf.sectionsFunctor.{w} J X).map (CategoryTheory.CommRingObj.evalSystemHom _ c κ P) l) =
         MvPolynomial.eval₂Hom ((globalSectionRingHom O X).comp c)
-          (fun i => (Sheaf.sectionsFunctor.{w} J X).map (Pi.π _ i) l) (P j) := fun j => by
-    rw [← Functor.map_comp_apply, CommRingObj.evalSystemHom_comp_π,
+          (fun i => (CategoryTheory.Sheaf.sectionsFunctor.{w} J X).map (Pi.π _ i) l) (P j) := fun j => by
+    rw [← Functor.map_comp_apply, CategoryTheory.CommRingObj.evalSystemHom_comp_π,
       sections_map_evalPowRingHom]
   have hzero : ∀ j : ν,
-      (Sheaf.sectionsFunctor.{w} J X).map
+      (CategoryTheory.Sheaf.sectionsFunctor.{w} J X).map
           (Pi.π (fun _ : ν => Stacks.underlyingRingSheaf J O) j)
-          ((Sheaf.sectionsFunctor.{w} J X).map (CommRingObj.zeroSystemHom _ κ ν) l) = 0 :=
+          ((CategoryTheory.Sheaf.sectionsFunctor.{w} J X).map (CategoryTheory.CommRingObj.zeroSystemHom _ κ ν) l) = 0 :=
       fun j => by
-    rw [← Functor.map_comp_apply, CommRingObj.zeroSystemHom_comp_π, sections_map_zero]
-  refine ⟨fun h j => ?_, fun h => Functor.piObjMk_ext (fun j => ?_)⟩
+    rw [← Functor.map_comp_apply, CategoryTheory.CommRingObj.zeroSystemHom_comp_π, sections_map_zero]
+  refine ⟨fun h j => ?_, fun h => CategoryTheory.Functor.piObjMk_ext (fun j => ?_)⟩
   · rw [← hcomp j, h, hzero j]
   · rw [hcomp j, hzero j, h j]
 
@@ -305,11 +305,11 @@ omit [J.HasSheafCompose (forget₂ CommRingCat.{w} RingCat.{w})] in
 /-- The same for a square system indexed by `Fin n`, in the spelling `MvPolynomial.IsSolution`
 that [Stacks Project, Tag 04GX] uses for its two solution sets. -/
 theorem sections_row_eq_iff_isSolution {n : ℕ} (P : Fin n → MvPolynomial (Fin n) Γ)
-    (l : (Sheaf.sectionsFunctor.{w} J X).obj (∏ᶜ fun _ : Fin n => Stacks.underlyingRingSheaf J O)) :
-    (Sheaf.sectionsFunctor.{w} J X).map (CommRingObj.evalSystemHom _ c (Fin n) P) l =
-        (Sheaf.sectionsFunctor.{w} J X).map (CommRingObj.zeroSystemHom _ (Fin n) (Fin n)) l ↔
+    (l : (CategoryTheory.Sheaf.sectionsFunctor.{w} J X).obj (∏ᶜ fun _ : Fin n => Stacks.underlyingRingSheaf J O)) :
+    (CategoryTheory.Sheaf.sectionsFunctor.{w} J X).map (CategoryTheory.CommRingObj.evalSystemHom _ c (Fin n) P) l =
+        (CategoryTheory.Sheaf.sectionsFunctor.{w} J X).map (CategoryTheory.CommRingObj.zeroSystemHom _ (Fin n) (Fin n)) l ↔
       MvPolynomial.IsSolution P ((globalSectionRingHom O X).comp c)
-        (fun i => (Sheaf.sectionsFunctor.{w} J X).map (Pi.π _ i) l) := by
+        (fun i => (CategoryTheory.Sheaf.sectionsFunctor.{w} J X).map (Pi.π _ i) l) := by
   rw [sections_evalSystemHom_eq_zeroSystemHom_iff]
   exact ⟨fun h j => (MvPolynomial.eval_map _ _ _).trans (h j),
     fun h j => (MvPolynomial.eval_map _ _ _).symm.trans (h j)⟩
@@ -330,18 +330,18 @@ omit [J.HasSheafCompose (forget₂ CommRingCat.{w} RingCat.{w})] in
 every object of the site the coordinates of a section of `H`, read through `ι`, solve the system,
 then `ι` equalizes the two legs of the row. -/
 theorem comp_evalSystemHom_eq_comp_zeroSystemHom
-    (h : ∀ (X : Cᵒᵖ) (t : (Sheaf.sectionsFunctor J X).obj H),
+    (h : ∀ (X : Cᵒᵖ) (t : (CategoryTheory.Sheaf.sectionsFunctor J X).obj H),
       MvPolynomial.IsSolution P ((globalSectionRingHom O X).comp c)
-        (fun i => (Sheaf.sectionsFunctor J X).map (ι ≫ Pi.π _ i) t)) :
-    ι ≫ CommRingObj.evalSystemHom _ c (Fin n) P =
-      ι ≫ CommRingObj.zeroSystemHom _ (Fin n) (Fin n) := by
-  refine Sheaf.hom_ext_sections (fun X t => ?_)
-  have hfun : (fun i => (Sheaf.sectionsFunctor J X).map
+        (fun i => (CategoryTheory.Sheaf.sectionsFunctor J X).map (ι ≫ Pi.π _ i) t)) :
+    ι ≫ CategoryTheory.CommRingObj.evalSystemHom _ c (Fin n) P =
+      ι ≫ CategoryTheory.CommRingObj.zeroSystemHom _ (Fin n) (Fin n) := by
+  refine CategoryTheory.Sheaf.hom_ext_sections (fun X t => ?_)
+  have hfun : (fun i => (CategoryTheory.Sheaf.sectionsFunctor J X).map
         (ι ≫ Pi.π (fun _ : Fin n => Stacks.underlyingRingSheaf J O) i) t) =
-      fun i => (Sheaf.sectionsFunctor J X).map
+      fun i => (CategoryTheory.Sheaf.sectionsFunctor J X).map
         (Pi.π (fun _ : Fin n => Stacks.underlyingRingSheaf J O) i)
-        ((Sheaf.sectionsFunctor J X).map ι t) :=
-    funext fun i => (Sheaf.sectionsFunctor J X).map_comp_apply ι (Pi.π _ i) t
+        ((CategoryTheory.Sheaf.sectionsFunctor J X).map ι t) :=
+    funext fun i => (CategoryTheory.Sheaf.sectionsFunctor J X).map_comp_apply ι (Pi.π _ i) t
   rw [Functor.map_comp_apply, Functor.map_comp_apply]
   exact (sections_row_eq_iff_isSolution O X c P _).2 (hfun ▸ h X t)
 
@@ -360,15 +360,15 @@ topology, to schemes, or to a square system; it is the transfer
 def isLimitForkOfSections
     (hinj : ∀ X : Cᵒᵖ, Function.Injective (ι.hom.app X))
     (hsurj : ∀ (X : Cᵒᵖ)
-      (l : (Sheaf.sectionsFunctor.{w} J X).obj
+      (l : (CategoryTheory.Sheaf.sectionsFunctor.{w} J X).obj
         (∏ᶜ fun _ : Fin n => Stacks.underlyingRingSheaf J O)),
       MvPolynomial.IsSolution P ((globalSectionRingHom O X).comp c)
-          (fun i => (Sheaf.sectionsFunctor.{w} J X).map (Pi.π _ i) l) →
+          (fun i => (CategoryTheory.Sheaf.sectionsFunctor.{w} J X).map (Pi.π _ i) l) →
         ∃ t, ι.hom.app X t = l)
-    (hcond : ι ≫ CommRingObj.evalSystemHom _ c (Fin n) P =
-      ι ≫ CommRingObj.zeroSystemHom _ (Fin n) (Fin n)) :
+    (hcond : ι ≫ CategoryTheory.CommRingObj.evalSystemHom _ c (Fin n) P =
+      ι ≫ CategoryTheory.CommRingObj.zeroSystemHom _ (Fin n) (Fin n)) :
     IsLimit (Fork.ofι ι hcond) :=
-  Sheaf.isLimitForkOfForallApp hinj
+  CategoryTheory.Sheaf.isLimitForkOfForallApp hinj
     (fun X l hl => hsurj X l ((sections_row_eq_iff_isSolution O X c P l).1 hl)) hcond
 
 end Fork

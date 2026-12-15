@@ -368,7 +368,7 @@ generated projective submodule `C` disjoint from `p` with `x ∈ p ⊔ C`, and t
 private lemma exists_projective_disjoint_of_baseChange_eq_iSup [Module.FaithfullyFlat R S]
     [Module.Projective S (S ⊗[R] M)] {I : Type*} [DecidableEq I]
     {Q : I → Submodule S (S ⊗[R] M)} [DirectSum.Decomposition Q] (hQ : DirectSum.IsInternal Q)
-    (hQtop : (⨆ i, Q i) = ⊤) (hQcg : ∀ i, (Q i).IsCountablyGenerated) {p : Submodule R M}
+    (hQtop : (⨆ i, Q i) = ⊤) (hQcg : ∀ i, (Stacks.Submodule.IsCountablyGenerated (Q i))) {p : Submodule R M}
     {J : Set I} (hJ : p.baseChange S = ⨆ i ∈ J, Q i) (x : M) :
     ∃ C : Submodule R M, Disjoint p C ∧ x ∈ p ⊔ C ∧
       (Module.CountablyGenerated R ↥C ∧ Module.Projective R ↥C) ∧
@@ -545,7 +545,7 @@ the `S`-module `S ⊗_R M` is projective, then `M` is projective. This is the pr
   generated case is 05A6; neither hypothesis appears here.",
   sga "3 VIB 11.8.2",
   sga "3 VIB 11.8.1" "(ii)"]
-public theorem Projective.of_projective_tensorProduct {R : Type*} [CommRing R] {M : Type*}
+public theorem _root_.Stacks.Module.Projective.of_projective_tensorProduct {R : Type*} [CommRing R] {M : Type*}
     [AddCommGroup M] [Module R M] (S : Type*) [CommRing S] [Algebra R S]
     [Module.FaithfullyFlat R S] [Module.Projective S (S ⊗[R] M)] :
     Module.Projective R M := Stacks.Projective.FaithfullyFlatDescent.solution S

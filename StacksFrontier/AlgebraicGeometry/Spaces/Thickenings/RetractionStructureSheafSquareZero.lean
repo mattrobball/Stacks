@@ -30,41 +30,43 @@ depend on `τ` beyond the restriction maps.
 * [Stacks Project, Tag 0DLL](https://stacks.math.columbia.edu/tag/0DLL)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite Deformation.Artin Deformation.ComplexLift
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.Opposite Deformation.Artin Deformation.ComplexLift
   Stacks.TensorByBaseModule
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (k : Type u) [CommRing k] (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
-  (toS : Spec (.of k) ⟶ S) (hk : B.Contains (Spec (.of k))) (V : SiteModule k B)
+variable (k : Type u) [CommRing k] (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
+  (toS : AlgebraicGeometry.Spec (.of k) ⟶ S) (hk : B.Contains (AlgebraicGeometry.Spec (.of k))) (V : SiteModule k B)
 
 /-- The scheme underlying `Spec k` as an object over `S` is affine. -/
-instance : IsAffine ((BigFppfOver.toScheme B S hS).obj (algebraOver k B S hS toS hk)) :=
-  inferInstanceAs (IsAffine (Spec (.of k)))
+instance : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj (algebraOver k B S hS toS hk)) :=
+  inferInstanceAs (AlgebraicGeometry.IsAffine (AlgebraicGeometry.Spec (.of k)))
 
 /-- The scheme underlying `Spec k[V]` as an object over `S` is affine. -/
-instance : IsAffine ((BigFppfOver.toScheme B S hS).obj (squareZeroOver k B S hS toS V)) :=
-  inferInstanceAs (IsAffine (Spec (squareZeroRing k V.obj)))
+instance : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj (squareZeroOver k B S hS toS V)) :=
+  inferInstanceAs (AlgebraicGeometry.IsAffine (AlgebraicGeometry.Spec (squareZeroRing k V.obj)))
 
 /-- The functions on `Spec k[V]` are `k[V]`. -/
 def squareZeroSectionsEquiv : TrivSqZeroExt k V.obj ≃+*
-    Scheme.Γ.obj (op ((BigFppfOver.toScheme B S hS).obj (squareZeroOver k B S hS toS V))) :=
-  (Scheme.ΓSpecIso (squareZeroRing k V.obj)).commRingCatIsoToRingEquiv.symm
+    AlgebraicGeometry.Scheme.Γ.obj (op ((BigFppfOver.toScheme B S hS).obj (squareZeroOver k B S hS toS V))) :=
+  (AlgebraicGeometry.Scheme.ΓSpecIso (squareZeroRing k V.obj)).commRingCatIsoToRingEquiv.symm
 
 /-- The functions on `Spec k` are `k`. -/
 def squareZeroBaseSectionsEquiv : k ≃+*
-    Scheme.Γ.obj (op ((BigFppfOver.toScheme B S hS).obj (algebraOver k B S hS toS hk))) :=
-  (Scheme.ΓSpecIso (.of k)).commRingCatIsoToRingEquiv.symm
+    AlgebraicGeometry.Scheme.Γ.obj (op ((BigFppfOver.toScheme B S hS).obj (algebraOver k B S hS toS hk))) :=
+  (AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).commRingCatIsoToRingEquiv.symm
 
 /-- The isomorphism `k ≅ Γ(Spec k)` of commutative rings. -/
 abbrev squareZeroBaseIso :
     CommRingCat.of k ≅
-      Scheme.Γ.obj (op ((BigFppfOver.toScheme B S hS).obj (algebraOver k B S hS toS hk))) :=
-  (Scheme.ΓSpecIso (.of k)).symm
+      AlgebraicGeometry.Scheme.Γ.obj (op ((BigFppfOver.toScheme B S hS).obj (algebraOver k B S hS toS hk))) :=
+  (AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).symm
 
 /-- The isomorphism `k ≅ Γ(Spec k)` agrees with
 `AlgebraicGeometry.Space.squareZeroBaseSectionsEquiv`. -/
@@ -74,7 +76,7 @@ theorem squareZeroBaseIso_hom_apply (c : k) :
 /-- The inclusion `V ⟶ Γ(Spec k[V])`, `v ↦ (0, v)`. -/
 def dualNumbersIdealInclusion :
     V.obj →+
-      Scheme.Γ.obj (op ((BigFppfOver.toScheme B S hS).obj (squareZeroOver k B S hS toS V))) :=
+      AlgebraicGeometry.Scheme.Γ.obj (op ((BigFppfOver.toScheme B S hS).obj (squareZeroOver k B S hS toS V))) :=
   (squareZeroSectionsEquiv k B S hS toS V).toAddMonoidHom.comp
     (TrivSqZeroExt.inrHom k V.obj).toAddMonoidHom
 
@@ -85,16 +87,16 @@ theorem dualNumbersIdealInclusion_apply (v : V.obj) :
 
 /-- Functions on `Spec k[V]` restricted to `Spec k`: the projection `k[V] ⟶ k`. -/
 theorem Γ_map_squareZeroArrow_apply (x : TrivSqZeroExt k V.obj) :
-    Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map (squareZeroArrow k B S hS toS hk V)).op
+    AlgebraicGeometry.Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map (squareZeroArrow k B S hS toS hk V)).op
         (squareZeroSectionsEquiv k B S hS toS V x) =
       squareZeroBaseSectionsEquiv k B S hS toS hk x.fst := by
-  exact (congrArg (fun φ => CommRingCat.Hom.hom φ x) (Scheme.ΓSpecIso_inv_naturality
+  exact (congrArg (fun φ => CommRingCat.Hom.hom φ x) (AlgebraicGeometry.Scheme.ΓSpecIso_inv_naturality
     (CommRingCat.ofHom (TrivSqZeroExt.fstHom k k V.obj).toRingHom))).symm
 
 /-- Functions on `Spec k[V]` restricted to `Spec k` are the first component. -/
 private theorem Γ_map_squareZeroArrow_eq_fst
-    (t : Scheme.Γ.obj (op ((BigFppfOver.toScheme B S hS).obj (squareZeroOver k B S hS toS V)))) :
-    Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map (squareZeroArrow k B S hS toS hk V)).op t =
+    (t : AlgebraicGeometry.Scheme.Γ.obj (op ((BigFppfOver.toScheme B S hS).obj (squareZeroOver k B S hS toS V)))) :
+    AlgebraicGeometry.Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map (squareZeroArrow k B S hS toS hk V)).op t =
       squareZeroBaseSectionsEquiv k B S hS toS hk
         ((squareZeroSectionsEquiv k B S hS toS V).symm t).fst := by
   rw [← Γ_map_squareZeroArrow_apply, RingEquiv.apply_symm_apply]
@@ -106,7 +108,7 @@ with first component `c`. -/
 theorem fst_Γ_map_retraction {τ : squareZeroOver k B S hS toS V ⟶ algebraOver k B S hS toS hk}
     (hβτ : squareZeroArrow k B S hS toS hk V ≫ τ = 𝟙 _) (c : k) :
     ((squareZeroSectionsEquiv k B S hS toS V).symm
-      (Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map τ).op
+      (AlgebraicGeometry.Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map τ).op
         (squareZeroBaseSectionsEquiv k B S hS toS hk c))).fst = c := by
   exact (squareZeroBaseSectionsEquiv k B S hS toS hk).injective
     ((Γ_map_squareZeroArrow_eq_fst k B S hS toS hk V _).symm.trans
@@ -114,7 +116,7 @@ theorem fst_Γ_map_retraction {τ : squareZeroOver k B S hS toS V ⟶ algebraOve
 
 /-- The image of `V` in `Γ(Spec k[V])` restricts to zero on `Spec k`. -/
 theorem dualNumbersIdealInclusion_retraction (v : V.obj) :
-    Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map (squareZeroArrow k B S hS toS hk V)).op
+    AlgebraicGeometry.Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map (squareZeroArrow k B S hS toS hk V)).op
       (dualNumbersIdealInclusion k B S hS toS V v) = 0 := by
   rw [dualNumbersIdealInclusion_apply, Γ_map_squareZeroArrow_apply, TrivSqZeroExt.fst_inr,
     map_zero]
@@ -126,12 +128,12 @@ theorem dualNumbersIdealInclusion_smul
     {τ : squareZeroOver k B S hS toS V ⟶ algebraOver k B S hS toS hk}
     (hβτ : squareZeroArrow k B S hS toS hk V ≫ τ = 𝟙 _) (c : k) (v : V.obj) :
     dualNumbersIdealInclusion k B S hS toS V (c • v) =
-      Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map τ).op
+      AlgebraicGeometry.Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map τ).op
         ((squareZeroBaseIso k B S hS toS hk).hom c) *
           dualNumbersIdealInclusion k B S hS toS V v := by
   rw [squareZeroBaseIso_hom_apply, dualNumbersIdealInclusion_apply, dualNumbersIdealInclusion_apply,
     ← RingEquiv.apply_symm_apply (squareZeroSectionsEquiv k B S hS toS V)
-      (Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map τ).op
+      (AlgebraicGeometry.Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map τ).op
         (squareZeroBaseSectionsEquiv k B S hS toS hk c)),
     ← map_mul]
   congr 1
@@ -147,8 +149,8 @@ theorem dualNumbersIdealInclusion_injective :
 
 /-- Every function on `Spec k[V]` restricting to zero on `Spec k` lies in the image of `V`. -/
 theorem dualNumbersIdealInclusion_surjective_ker
-    (t : Scheme.Γ.obj (op ((BigFppfOver.toScheme B S hS).obj (squareZeroOver k B S hS toS V))))
-    (ht : Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map (squareZeroArrow k B S hS toS hk V)).op
+    (t : AlgebraicGeometry.Scheme.Γ.obj (op ((BigFppfOver.toScheme B S hS).obj (squareZeroOver k B S hS toS V))))
+    (ht : AlgebraicGeometry.Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map (squareZeroArrow k B S hS toS hk V)).op
       t = 0) :
     ∃ v, dualNumbersIdealInclusion k B S hS toS V v = t := by
   have h2 := Γ_map_squareZeroArrow_eq_fst k B S hS toS hk V t
@@ -284,3 +286,4 @@ end Retraction
 end AlgebraicGeometry.Space
 
 end
+end Stacks

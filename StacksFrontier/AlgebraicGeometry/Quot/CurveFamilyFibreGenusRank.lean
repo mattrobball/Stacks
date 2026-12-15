@@ -43,6 +43,7 @@ declaration here carries a Stacks attribute.
 * [Stacks Project, Tag 071N](https://stacks.math.columbia.edu/tag/071N)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.modulePushforward_additive
 attribute [local instance 10000] AlgebraicGeometry.Space.modules_abelian
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
@@ -50,7 +51,7 @@ attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsL
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
@@ -61,6 +62,7 @@ attribute [-instance] AlgebraicGeometry.RingedSpace.hasDerivedCategoryOXMod
   Stacks.DerivedQCoh.hasDerivedCategoryQuasicoherent
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] HasDerivedCategory.standard
 attribute [local instance] Space.pointTopology
@@ -76,8 +78,8 @@ free of rank `dim_k H¹(T, 𝒪_T)` (Stacks 0BY7). By Stacks 071N it is the modu
 Zariski `R¹φ_*𝒪_T`, which is free of rank the genus on the one-point space `Spec k`. -/
 theorem isFiniteLocallyFreeOfRank_rightDerived_modulePushforward_schemeSpaceMap_genus
     (k : Type u) [Field k] {T W : BigFppfOver B integerBase hZ} (g : T ⟶ W)
-    (hproper : IsProper ((BigFppfOver.toScheme B integerBase hZ).map g))
-    (hW : (BigFppfOver.toScheme B integerBase hZ).obj W = Spec (.of k)) :
+    (hproper : AlgebraicGeometry.IsProper ((BigFppfOver.toScheme B integerBase hZ).map g))
+    (hW : (BigFppfOver.toScheme B integerBase hZ).obj W = AlgebraicGeometry.Spec (.of k)) :
     have := Space.hasInjectiveResolutions_modules B integerBase hZ (schemeSpace T).obj
       (schemeSpace T).property
     RingedSite.IsFiniteLocallyFreeOfRank
@@ -110,9 +112,9 @@ theorem isFiniteLocallyFreeOfRank_rightDerived_modulePushforward_schemeSpaceMap_
 
 /-- **The rank loci of the inverse image of a finite locally free module are the inverse images of
 its rank loci.** -/
-theorem Space.preimage_rankLocus_modulePullback {S : Scheme.{u}} {hS : B.Contains S}
+theorem Space.preimage_rankLocus_modulePullback {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
     {X Y : AlgebraicSpaces B S hS} (f : X ⟶ Y) {M : Space.Modules.{u, u} B S hS Y.obj Y.property}
-    (hM : SheafOfModules.IsFiniteLocallyFreeOnSite M) (hMq : M.IsQuasicoherentOnSite) (n : ℕ) :
+    (hM : SheafOfModules.IsFiniteLocallyFreeOnSite M) (hMq : (SheafOfModules.IsQuasicoherentOnSite M)) (n : ℕ) :
     Space.pointsMap B S hS X.obj f.hom ⁻¹' Space.rankLocus M n =
       Space.rankLocus ((Space.modulePullback B S hS f).obj M) n := by
   have hfM := Space.isFiniteLocallyFreeOnSite_modulePullback B S hS f M hMq hM
@@ -131,7 +133,7 @@ theorem Space.preimage_rankLocus_modulePullback {S : Scheme.{u}} {hS : B.Contain
   · exact key y n
 
 /-- **The rank loci depend only on the isomorphism class of the module.** -/
-theorem Space.rankLocus_congr {S : Scheme.{u}} {hS : B.Contains S} {Y : AlgebraicSpaces B S hS}
+theorem Space.rankLocus_congr {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S} {Y : AlgebraicSpaces B S hS}
     {M N : Space.Modules.{u, u} B S hS Y.obj Y.property} (e : M ≅ N) (n : ℕ) :
     Space.rankLocus M n = Space.rankLocus N n := by
   have key : ∀ {M N : Space.Modules.{u, u} B S hS Y.obj Y.property} (e : M ≅ N)
@@ -149,7 +151,7 @@ namespace CurveFamily
 
 variable (X : CurveFamily B hZ)
   (h : ∀ p : Space.FieldValuedPoint B integerBase hZ (schemeSpace X.base).obj,
-    Function.Bijective (algebraMap p.carrier (Space.globalFunctions B (Spec (.of p.carrier))
+    Function.Bijective (algebraMap p.carrier (Space.globalFunctions B (AlgebraicGeometry.Spec (.of p.carrier))
       p.contained (Space.fibreOverFieldValuedPoint B integerBase hZ X.toBase.hom p))))
 
 omit h in
@@ -241,11 +243,11 @@ theorem exists_isPullback_yoneda_fieldValuedPoint
       IsPullback q (yoneda.map v) X.toBase.hom (yonedaEquiv.symm p.value) := by
   let Y := X.baseChange p.value
   have : Subsingleton ((BigFppfOver.toScheme B integerBase hZ).obj Y.base) :=
-    inferInstanceAs (Subsingleton (Spec (CommRingCat.of p.carrier)))
-  have : IsAffine ((BigFppfOver.toScheme B integerBase hZ).obj Y.base) :=
-    inferInstanceAs (IsAffine (Spec (CommRingCat.of p.carrier)))
-  have : IsLocallyNoetherian ((BigFppfOver.toScheme B integerBase hZ).obj Y.base) :=
-    inferInstanceAs (IsLocallyNoetherian (Spec (CommRingCat.of p.carrier)))
+    inferInstanceAs (Subsingleton (AlgebraicGeometry.Spec (CommRingCat.of p.carrier)))
+  have : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B integerBase hZ).obj Y.base) :=
+    inferInstanceAs (AlgebraicGeometry.IsAffine (AlgebraicGeometry.Spec (CommRingCat.of p.carrier)))
+  have : AlgebraicGeometry.IsLocallyNoetherian ((BigFppfOver.toScheme B integerBase hZ).obj Y.base) :=
+    inferInstanceAs (AlgebraicGeometry.IsLocallyNoetherian (AlgebraicGeometry.Spec (CommRingCat.of p.carrier)))
   have := Y.isRepresentable_total_of_subsingleton
   let e : yoneda.obj Y.total.obj.reprX ≅ Y.total.obj := Y.total.obj.reprW
   have hyon : yonedaEquiv.symm p.value = yoneda.map p.value :=
@@ -322,11 +324,11 @@ include h in
 /-- **The fibre genus loci are open and closed, pairwise disjoint, and cover the base.** -/
 theorem isClopen_fibreGenusLocus_and_pairwise_disjoint_and_iUnion_eq_univ :
     (∀ g, IsClopen (fibreGenusLocus B hZ X g)) ∧
-      Pairwise (fun g g' => Disjoint (fibreGenusLocus B hZ X g) (fibreGenusLocus B hZ X g')) ∧
+      _root_.Pairwise (fun g g' => Disjoint (fibreGenusLocus B hZ X g) (fibreGenusLocus B hZ X g')) ∧
         (⋃ g, fibreGenusLocus B hZ X g) = Set.univ := by
   have hR := X.isFiniteLocallyFreeOnSite_firstDirectImage_of_bijective_algebraMap_fibre h
   simp only [X.fibreGenusLocus_eq_rankLocus h]
-  have hdisj : Pairwise (fun g g' => Disjoint (Space.rankLocus (X.firstDirectImage B hZ) g)
+  have hdisj : _root_.Pairwise (fun g g' => Disjoint (Space.rankLocus (X.firstDirectImage B hZ) g)
       (Space.rankLocus (X.firstDirectImage B hZ) g')) := fun g g' hne =>
     Set.disjoint_left.mpr fun s hs hs' => hne (Space.eq_of_mem_rankLocus_of_mem_rankLocus hs hs')
   have hcov : (⋃ g, Space.rankLocus (X.firstDirectImage B hZ) g) = Set.univ :=
@@ -367,7 +369,7 @@ the fibre genus locus of `g` of `F` is the inverse image of that of `X`, the fam
 `k = H⁰(X_k, 𝒪_{X_k})` on the fibres over fields. -/
 theorem preimage_fibreGenusLocus {F : CurveFamily B hZ} (a : F ⟶ X)
     (hF : ∀ p : Space.FieldValuedPoint B integerBase hZ (schemeSpace F.base).obj,
-      Function.Bijective (algebraMap p.carrier (Space.globalFunctions B (Spec (.of p.carrier))
+      Function.Bijective (algebraMap p.carrier (Space.globalFunctions B (AlgebraicGeometry.Spec (.of p.carrier))
         p.contained (Space.fibreOverFieldValuedPoint B integerBase hZ F.toBase.hom p))))
     (g : ℕ) :
     Space.pointsMap B integerBase hZ (schemeSpace F.base).obj (schemeSpaceMap a.baseMap).hom ⁻¹'
@@ -398,3 +400,4 @@ theorem isStableCurveFamilyOfFibreGenus_iff_isStableCurveFamilyOfGenus (g : ℕ)
 end AlgebraicGeometry
 
 end
+end Stacks

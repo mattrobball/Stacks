@@ -60,7 +60,7 @@ theorem toInverseImageBase_comp_fstProjection :
 theorem toInverseImageBase_comp_relativeInverseImageProjectionOfFactors {W X' S' : Scheme.{u}}
     (p : W ⟶ X') (c : X' ⟶ S') (g : W ⟶ S') (hg : p ≫ c = g) :
     toInverseImageBase g ≫
-        FiniteOrderDifferentialOperatorCategory.relativeInverseImageProjectionOfFactors p c g hg =
+        AlgebraicGeometry.FiniteOrderDifferentialOperatorCategory.relativeInverseImageProjectionOfFactors p c g hg =
       p.toLRSHom.toShHom ≫ toInverseImageBase c := by
   subst hg
   exact toInverseImageBase_comp_relativeInverseImageProjection p c

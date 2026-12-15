@@ -108,10 +108,11 @@ constancy.
   [Tag 05PU](https://stacks.math.columbia.edu/tag/05PU) for essential constancy.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Pretriangulated
-open CategoryTheory.ObjectProperty
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.Pretriangulated
+open _root_.CategoryTheory.ObjectProperty
 
 namespace DGCategory
 
@@ -245,6 +246,7 @@ instance endDerivedForget_reflectsIsomorphisms :
 end DGCategory
 
 namespace CategoryTheory.Functor
+open scoped _root_.CategoryTheory.Functor
 
 universe v₁ v₂ v₃ u₁ u₂ u₃
 
@@ -276,9 +278,9 @@ not follow from conservativity alone. -/
 theorem isRightDerivedValueAt_of_mapCocone (F : D ⥤ D') (W : MorphismProperty D) (U : D' ⥤ D'')
     [U.ReflectsIsomorphisms] (X : D)
     {c : Limits.Cocone (MorphismProperty.Under.forget W ⊤ X ⋙ Under.forget X ⋙ F)}
-    (hdef : ∃ c', F.IsRightDerivedValueAt W X c')
-    (hc : (F ⋙ U).IsRightDerivedValueAt W X (U.mapCocone c)) :
-    F.IsRightDerivedValueAt W X c := by
+    (hdef : ∃ c', (Functor.IsRightDerivedValueAt F W X c'))
+    (hc : (Functor.IsRightDerivedValueAt (F ⋙ U) W X (U.mapCocone c))) :
+    (Functor.IsRightDerivedValueAt F W X c) := by
   obtain ⟨c', hc'⟩ := hdef
   refine isRightDerivedValueAt_of_isColimit F W X ⟨c', hc'⟩ ?_
   have hφ : ∀ j, c'.ι.app j ≫ hc'.isColimit.desc c = c.ι.app j := hc'.isColimit.fac c
@@ -299,15 +301,16 @@ shape in which the proof of [Stacks, Tag 09LK] uses it: `U` reflects isomorphism
 right derivable, and the conclusion is the reflection of values at every object and every
 cocone. -/
 theorem reflects_isRightDerivedValueAt (F : D ⥤ D') (W : MorphismProperty D) (U : D' ⥤ D'')
-    [U.ReflectsIsomorphisms] (hdef : F.IsRightDerivable W) (X : D)
+    [U.ReflectsIsomorphisms] (hdef : (IsRightDerivable F W)) (X : D)
     (c : Limits.Cocone (MorphismProperty.Under.forget W ⊤ X ⋙ Under.forget X ⋙ F))
-    (hc : (F ⋙ U).IsRightDerivedValueAt W X (U.mapCocone c)) :
-    F.IsRightDerivedValueAt W X c :=
+    (hc : (Functor.IsRightDerivedValueAt (F ⋙ U) W X (U.mapCocone c))) :
+    (Functor.IsRightDerivedValueAt F W X c) :=
   isRightDerivedValueAt_of_mapCocone F W U X (hdef X) hc
 
 end CategoryTheory.Functor
 
 namespace CochainComplex
+open scoped _root_.CochainComplex
 
 universe w' v'
 
@@ -333,17 +336,17 @@ module docstring records why conservativity cannot supply it. -/
 theorem isRightDerivedFunctor_derivedHomReflectorFunctor_of_isRightDerivable
     (β : derivedHomReflectorSource A K ⟶
       DerivedCategory.Qh ⋙ derivedHomReflectorFunctor A K)
-    (h : (derivedHomReflectorSource A K ⋙ derivedHomReflectorForget A K).IsRightDerivable
-      (HomotopyCategory.quasiIso A (ComplexShape.up ℤ)))
+    (h : (CategoryTheory.Functor.IsRightDerivable (derivedHomReflectorSource A K ⋙ derivedHomReflectorForget A K)
+      (HomotopyCategory.quasiIso A (ComplexShape.up ℤ))))
     (hstep3 : (derivedHomReflectorFunctor A K ⋙ derivedHomReflectorForget A K).IsRightDerivedFunctor
       (derivedHomReflectorForgetUnit A K β)
       (HomotopyCategory.quasiIso A (ComplexShape.up ℤ)))
-    (hdef : (derivedHomReflectorSource A K).IsRightDerivable
-      (HomotopyCategory.quasiIso A (ComplexShape.up ℤ))) :
+    (hdef : (CategoryTheory.Functor.IsRightDerivable (derivedHomReflectorSource A K)
+      (HomotopyCategory.quasiIso A (ComplexShape.up ℤ)))) :
     (derivedHomReflectorFunctor A K).IsRightDerivedFunctor β
       (HomotopyCategory.quasiIso A (ComplexShape.up ℤ)) :=
   isRightDerivedFunctor_derivedHomReflectorFunctor A K β h hstep3 fun X _ hc =>
-    Functor.isRightDerivedValueAt_of_mapCocone (derivedHomReflectorSource A K)
+    CategoryTheory.Functor.isRightDerivedValueAt_of_mapCocone (derivedHomReflectorSource A K)
       (HomotopyCategory.quasiIso A (ComplexShape.up ℤ)) (derivedHomReflectorForget A K) X
       (hdef X) hc
 
@@ -360,8 +363,8 @@ restatement of it rather than a further assumption. -/
 theorem isRightDerivable_derivedHomReflectorSource_of_reflects
     (β : derivedHomReflectorSource A K ⟶
       DerivedCategory.Qh ⋙ derivedHomReflectorFunctor A K)
-    (h : (derivedHomReflectorSource A K ⋙ derivedHomReflectorForget A K).IsRightDerivable
-      (HomotopyCategory.quasiIso A (ComplexShape.up ℤ)))
+    (h : (CategoryTheory.Functor.IsRightDerivable (derivedHomReflectorSource A K ⋙ derivedHomReflectorForget A K)
+      (HomotopyCategory.quasiIso A (ComplexShape.up ℤ))))
     (hstep3 : (derivedHomReflectorFunctor A K ⋙ derivedHomReflectorForget A K).IsRightDerivedFunctor
       (derivedHomReflectorForgetUnit A K β)
       (HomotopyCategory.quasiIso A (ComplexShape.up ℤ)))
@@ -369,29 +372,30 @@ theorem isRightDerivable_derivedHomReflectorSource_of_reflects
       (c : Limits.Cocone (MorphismProperty.Under.forget
           (HomotopyCategory.quasiIso A (ComplexShape.up ℤ)) ⊤ X ⋙
         Under.forget X ⋙ derivedHomReflectorSource A K)),
-      (derivedHomReflectorSource A K ⋙ derivedHomReflectorForget A K).IsRightDerivedValueAt
+      (CategoryTheory.Functor.IsRightDerivedValueAt (derivedHomReflectorSource A K ⋙ derivedHomReflectorForget A K)
           (HomotopyCategory.quasiIso A (ComplexShape.up ℤ)) X
-          ((derivedHomReflectorForget A K).mapCocone c) →
-        (derivedHomReflectorSource A K).IsRightDerivedValueAt
-          (HomotopyCategory.quasiIso A (ComplexShape.up ℤ)) X c) :
-    (derivedHomReflectorSource A K).IsRightDerivable
-      (HomotopyCategory.quasiIso A (ComplexShape.up ℤ)) := by
+          ((derivedHomReflectorForget A K).mapCocone c)) →
+        (CategoryTheory.Functor.IsRightDerivedValueAt (derivedHomReflectorSource A K)
+          (HomotopyCategory.quasiIso A (ComplexShape.up ℤ)) X c)) :
+    (CategoryTheory.Functor.IsRightDerivable (derivedHomReflectorSource A K)
+      (HomotopyCategory.quasiIso A (ComplexShape.up ℤ))) := by
   have := hstep3
   intro X
-  refine ⟨_, hU X (Functor.derivedUnitCocone (derivedHomReflectorSource A K)
+  refine ⟨_, hU X (CategoryTheory.Functor.derivedUnitCocone (derivedHomReflectorSource A K)
     (HomotopyCategory.quasiIso A (ComplexShape.up ℤ)) DerivedCategory.Qh
     (derivedHomReflectorFunctor A K) β X) ?_⟩
-  refine Functor.isRightDerivedValueAt_of_isColimit
+  refine CategoryTheory.Functor.isRightDerivedValueAt_of_isColimit
     (derivedHomReflectorSource A K ⋙ derivedHomReflectorForget A K)
     (HomotopyCategory.quasiIso A (ComplexShape.up ℤ)) X (h X) ?_
-  refine Limits.IsColimit.ofIsoColimit (Functor.isRightDerivedValueAt_derivedUnitCocone
+  refine Limits.IsColimit.ofIsoColimit (CategoryTheory.Functor.isRightDerivedValueAt_derivedUnitCocone
     (derivedHomReflectorSource A K ⋙ derivedHomReflectorForget A K)
     (HomotopyCategory.quasiIso A (ComplexShape.up ℤ)) DerivedCategory.Qh
     (derivedHomReflectorFunctor A K ⋙ derivedHomReflectorForget A K)
     (derivedHomReflectorForgetUnit A K β) h X).isColimit
     (Limits.Cocone.ext (Iso.refl _) fun s => ?_)
-  simp [Functor.derivedUnitCocone_ι_app, derivedHomReflectorForgetUnit]
+  simp [CategoryTheory.Functor.derivedUnitCocone_ι_app, derivedHomReflectorForgetUnit]
 
 end CochainComplex
 
 end
+end Stacks

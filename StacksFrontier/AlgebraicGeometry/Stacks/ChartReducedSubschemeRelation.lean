@@ -39,15 +39,17 @@ pair of morphisms to `U` whose images in `𝒳` are joined by a morphism over th
 * [Stacks Project, Tag 0509](https://stacks.math.columbia.edu/tag/0509)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 universe u w
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- A section of a presheaf with a surjective étale scheme atlas lifts to the atlas after a
 surjective étale morphism, compatibly with the preimages of any two morphisms to a
@@ -55,14 +57,14 @@ representable. -/
 private theorem exists_lift_atlas {F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} {R U W : BigFppfOver B S hS}
     {atl : yoneda.obj R ⟶ F}
     (hatls : MorphismProperty.presheaf (MorphismProperty.inverseImage
-      (@Surjective.{u} : MorphismProperty Scheme.{u}) (BigFppfOver.toScheme B S hS)) atl)
+      (@AlgebraicGeometry.Surjective.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}) (BigFppfOver.toScheme B S hS)) atl)
     (hatle : MorphismProperty.presheaf (MorphismProperty.inverseImage
-      (@Etale.{u} : MorphismProperty Scheme.{u}) (BigFppfOver.toScheme B S hS)) atl)
+      (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}) (BigFppfOver.toScheme B S hS)) atl)
     (ρ : F.obj (op W)) (τ σ : F ⟶ yoneda.obj U) {h h' : W ⟶ U} (hτ : τ.app (op W) ρ = h)
     (hσ : σ.app (op W) ρ = h') :
     ∃ (W' : BigFppfOver B S hS) (m : W' ⟶ W) (c : W' ⟶ R),
-      Surjective ((BigFppfOver.toScheme B S hS).map m) ∧
-      Etale ((BigFppfOver.toScheme B S hS).map m) ∧
+      AlgebraicGeometry.Surjective ((BigFppfOver.toScheme B S hS).map m) ∧
+      AlgebraicGeometry.Etale ((BigFppfOver.toScheme B S hS).map m) ∧
       c ≫ yoneda.preimage (atl ≫ τ) = m ≫ h ∧ c ≫ yoneda.preimage (atl ≫ σ) = m ≫ h' := by
   set k₀ : yoneda.obj W ⟶ F := yonedaEquiv.symm ρ with hk₀
   have hsq := hatls.rep.isPullback k₀
@@ -84,9 +86,9 @@ morphism to a representable is smooth. -/
 private theorem smooth_preimage_atlas_comp {F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
     (hF : IsAlgebraicSpace B S hS F) {R U : BigFppfOver B S hS} {atl : yoneda.obj R ⟶ F}
     (hatle : MorphismProperty.presheaf (MorphismProperty.inverseImage
-      (@Etale.{u} : MorphismProperty Scheme.{u}) (BigFppfOver.toScheme B S hS)) atl)
+      (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}) (BigFppfOver.toScheme B S hS)) atl)
     {σ : F ⟶ yoneda.obj U} (hσ : Space.IsSmooth B S hS σ) :
-    Smooth ((BigFppfOver.toScheme B S hS).map (yoneda.preimage (atl ≫ σ))) := by
+    AlgebraicGeometry.Smooth ((BigFppfOver.toScheme B S hS).map (yoneda.preimage (atl ≫ σ))) := by
   refine Space.smooth_of_isSmooth_yonedaMap B S hS _ ?_
   rw [Functor.map_preimage]
   exact Space.isSmooth_comp B S hS (isAlgebraicSpace_yoneda B S hS R) hF
@@ -110,38 +112,38 @@ private theorem nonempty_hom_relationSourceMap_relationTargetMap
     {Rp : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (hRp : IsAlgebraicSpace B S hS Rp)
     (eR : StacksRepresentableCFG.EquivalenceOver
       (SelfIntersection.relation B S hS (schemeFibredCategory B S hS U) 𝒳.val a.hom.hom).val.p
-      (presheafOfCategories (Rp ⋙ typeToCat)).p)
+      (CategoryTheory.presheafOfCategories (Rp ⋙ typeToCat)).p)
     {W : BigFppfOver B S hS} (ρ : Rp.obj (op W)) :
     Nonempty (a.hom.hom.toFunctor.obj (Over.mk ((SelfIntersection.relationSourceMap
         (U := ⟨yoneda.obj U, isAlgebraicSpace_yoneda B S hS U⟩) (R := ⟨Rp, hRp⟩)
-        (PresheafOfCategories.sliceElementsEquivalenceOver U) eR).app (op W) ρ)) ⟶
+        (CategoryTheory.PresheafOfCategories.sliceElementsEquivalenceOver U) eR).app (op W) ρ)) ⟶
       a.hom.hom.toFunctor.obj (Over.mk ((SelfIntersection.relationTargetMap
         (U := ⟨yoneda.obj U, isAlgebraicSpace_yoneda B S hS U⟩) (R := ⟨Rp, hRp⟩)
-        (PresheafOfCategories.sliceElementsEquivalenceOver U) eR).app (op W) ρ))) := by
+        (CategoryTheory.PresheafOfCategories.sliceElementsEquivalenceOver U) eR).app (op W) ρ))) := by
   let eU : StacksRepresentableCFG.EquivalenceOver (schemeFibredCategory B S hS U).val.p
-      (presheafOfCategories (yoneda.obj U ⋙ typeToCat)).p :=
-    PresheafOfCategories.sliceElementsEquivalenceOver U
+      (CategoryTheory.presheafOfCategories (yoneda.obj U ⋙ typeToCat)).p :=
+    CategoryTheory.PresheafOfCategories.sliceElementsEquivalenceOver U
   set src := SelfIntersection.relationSourceMap
     (U := ⟨yoneda.obj U, isAlgebraicSpace_yoneda B S hS U⟩) (R := ⟨Rp, hRp⟩) eU eR
   set tgt := SelfIntersection.relationTargetMap
     (U := ⟨yoneda.obj U, isAlgebraicSpace_yoneda B S hS U⟩) (R := ⟨Rp, hRp⟩) eU eR
-  obtain ⟨r, hr, hρ⟩ := PresheafOfCategories.exists_sectionOfObj eR ρ
-  have hy : PresheafOfCategories.sectionOfObj eU r.y (SelfIntersection.relation_obj_y hr) =
-      PresheafOfCategories.sectionOfObj eU (Over.mk (src.app (op W) ρ))
+  obtain ⟨r, hr, hρ⟩ := CategoryTheory.PresheafOfCategories.exists_sectionOfObj eR ρ
+  have hy : CategoryTheory.PresheafOfCategories.sectionOfObj eU r.y (SelfIntersection.relation_obj_y hr) =
+      CategoryTheory.PresheafOfCategories.sectionOfObj eU (Over.mk (src.app (op W) ρ))
         (rfl : (Over.forget U).obj (Over.mk (src.app (op W) ρ)) = W) := by
     rw [← hρ]
     exact (SelfIntersection.relationSourceMap_sectionOfObj
       (U := ⟨yoneda.obj U, isAlgebraicSpace_yoneda B S hS U⟩) (R := ⟨Rp, hRp⟩) eU eR r hr).symm
-  have hx : PresheafOfCategories.sectionOfObj eU r.x (SelfIntersection.relation_obj_x hr) =
-      PresheafOfCategories.sectionOfObj eU (Over.mk (tgt.app (op W) ρ))
+  have hx : CategoryTheory.PresheafOfCategories.sectionOfObj eU r.x (SelfIntersection.relation_obj_x hr) =
+      CategoryTheory.PresheafOfCategories.sectionOfObj eU (Over.mk (tgt.app (op W) ρ))
         (rfl : (Over.forget U).obj (Over.mk (tgt.app (op W) ρ)) = W) := by
     rw [← hρ]
     exact (SelfIntersection.relationTargetMap_sectionOfObj
       (U := ⟨yoneda.obj U, isAlgebraicSpace_yoneda B S hS U⟩) (R := ⟨Rp, hRp⟩) eU eR r hr).symm
   exact ⟨a.hom.hom.toFunctor.map (Functor.Fiber.fiberInclusion.map
-      (PresheafOfCategories.fiberIsoOfSectionOfObj_eq eU _ _ hy).inv) ≫ r.iso.inv ≫
+      (CategoryTheory.PresheafOfCategories.fiberIsoOfSectionOfObj_eq eU _ _ hy).inv) ≫ r.iso.inv ≫
     a.hom.hom.toFunctor.map (Functor.Fiber.fiberInclusion.map
-      (PresheafOfCategories.fiberIsoOfSectionOfObj_eq eU _ _ hx).hom)⟩
+      (CategoryTheory.PresheafOfCategories.fiberIsoOfSectionOfObj_eq eU _ _ hx).hom)⟩
 
 include hrep hsmooth in
 /-- **A scheme chart of the relation `U ×_𝒳 U` of a smooth chart.** Let `a : U ⟶ 𝒳` be a smooth
@@ -158,8 +160,8 @@ There is an object `R` of the site with two smooth morphisms `s, t : R ⟶ U` su
 (**Stacks 04T4 (1)**), and the two legs are smooth by **Stacks 04T5 (1)**. -/
 theorem exists_relationChart :
     ∃ (R : BigFppfOver B S hS) (s t : R ⟶ U),
-      Smooth ((BigFppfOver.toScheme B S hS).map s) ∧
-      Smooth ((BigFppfOver.toScheme B S hS).map t) ∧
+      AlgebraicGeometry.Smooth ((BigFppfOver.toScheme B S hS).map s) ∧
+      AlgebraicGeometry.Smooth ((BigFppfOver.toScheme B S hS).map t) ∧
       (∀ x : (schemeFibredCategory B S hS R).val.obj,
         Nonempty (a.hom.hom.toFunctor.obj ((Over.map s).obj x) ⟶
           a.hom.hom.toFunctor.obj ((Over.map t).obj x))) ∧
@@ -167,12 +169,12 @@ theorem exists_relationChart :
         (θ : a.hom.hom.toFunctor.obj (Over.mk h) ⟶ a.hom.hom.toFunctor.obj (Over.mk h')),
         𝒳.val.val.p.IsHomLift (𝟙 W) θ →
         ∃ (W' : BigFppfOver B S hS) (m : W' ⟶ W) (c : W' ⟶ R),
-          Surjective ((BigFppfOver.toScheme B S hS).map m) ∧
-          Etale ((BigFppfOver.toScheme B S hS).map m) ∧
+          AlgebraicGeometry.Surjective ((BigFppfOver.toScheme B S hS).map m) ∧
+          AlgebraicGeometry.Etale ((BigFppfOver.toScheme B S hS).map m) ∧
           c ≫ t = m ≫ h ∧ c ≫ s = m ≫ h' := by
   let eU : StacksRepresentableCFG.EquivalenceOver (schemeFibredCategory B S hS U).val.p
-      (presheafOfCategories (yoneda.obj U ⋙ typeToCat)).p :=
-    PresheafOfCategories.sliceElementsEquivalenceOver U
+      (CategoryTheory.presheafOfCategories (yoneda.obj U ⋙ typeToCat)).p :=
+    CategoryTheory.PresheafOfCategories.sliceElementsEquivalenceOver U
   obtain ⟨Rp, hRp, ⟨eR⟩⟩ :=
     SelfIntersection.isRepresentableByAlgebraicSpace_relation_of_isAlgebraicStack B S hS
       (schemeFibredCategory B S hS U) 𝒳.val a.hom.hom 𝒳.property
@@ -210,7 +212,7 @@ theorem exists_relationChart :
         a.hom.hom).val.obj :=
       { base := W, x := Over.mk h, y := Over.mk h', hx := rfl, hy := rfl, iso := asIso θ
         vertical := hθ }
-    exact exists_lift_atlas B S hS hatls hatle (PresheafOfCategories.sectionOfObj eR r₀ rfl) tgt src
+    exact exists_lift_atlas B S hS hatls hatle (CategoryTheory.PresheafOfCategories.sectionOfObj eR r₀ rfl) tgt src
       (SelfIntersection.relationTargetMap_sectionOfObj
         (U := ⟨yoneda.obj U, isAlgebraicSpace_yoneda B S hS U⟩) (R := ⟨Rp, hRp⟩) eU eR r₀ rfl)
       (SelfIntersection.relationSourceMap_sectionOfObj
@@ -285,7 +287,7 @@ end Relation
 /-- Two morphisms of a category fibred in groupoids into one object, lying over one morphism of
 the base, differ by a morphism over the identity. -/
 theorem exists_isHomLift_id_comp_eq {X : Type*} [Category X] {p : X ⥤ BigFppfOver B S hS}
-    (hp : p.IsFiberedInGroupoids) {x₁ x₂ y : X} {R R' : BigFppfOver B S hS} (f : R ⟶ R')
+    (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p)) {x₁ x₂ y : X} {R R' : BigFppfOver B S hS} (f : R ⟶ R')
     (ψ₁ : x₁ ⟶ y) (ψ₂ : x₂ ⟶ y) (h₁ : p.IsHomLift f ψ₁) (h₂ : p.IsHomLift f ψ₂) :
     ∃ θ : x₁ ⟶ x₂, p.IsHomLift (𝟙 R) θ ∧ θ ≫ ψ₂ = ψ₁ := by
   have := h₁
@@ -297,3 +299,4 @@ theorem exists_isHomLift_id_comp_eq {X : Type*} [Category X] {p : X ⥤ BigFppfO
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

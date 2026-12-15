@@ -81,7 +81,7 @@ namespace Stacks.PullbackSheafTensor
 it and not to `Stacks.PullbackGradedAlgebra.monoidalCategory`. -/
 @[instance_reducible] local instance monoidalSheafTensor (Z : RingedSpace.{u, u}) :
     MonoidalCategory (_root_.SheafOfModules.{u} (structureRingSheaf Z)) :=
-  _root_.SheafOfModules.monoidalCategorySheafTensor Z.sheaf
+  SheafOfModules.monoidalCategorySheafTensor Z.sheaf
 
 variable {X Y : RingedSpace.{u, u}} (f : X ⟶ Y)
 

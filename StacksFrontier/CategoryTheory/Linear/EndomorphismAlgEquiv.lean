@@ -38,6 +38,7 @@ Conjugation by an isomorphism exchanges the order of the two factors, because th
 conjugates.
 -/
 
+namespace Stacks
 @[expose] public section
 
 open CategoryTheory
@@ -49,6 +50,7 @@ variable {R : Type w} [CommRing R] {C : Type u} {D : Type u'} [Category.{v} C] [
   {F : C ⥤ D} [F.Additive] [F.Linear R]
 
 namespace CategoryTheory.Functor.FullyFaithful
+open scoped _root_.CategoryTheory.Functor _root_.CategoryTheory.Functor.FullyFaithful
 
 /-- **A fully faithful additive `R`-linear functor identifies endomorphism `R`-algebras.** For
 such a functor `F` and an object `X`, the map `f ↦ F f` is an isomorphism of `R`-algebras from
@@ -73,6 +75,7 @@ noncomputable def algEquivEndOfFullyFaithful (hF : F.FullyFaithful) (X : C) :
 end CategoryTheory.Functor.FullyFaithful
 
 namespace CategoryTheory.Iso
+open scoped _root_.CategoryTheory.Iso
 
 variable {X Y : C}
 
@@ -104,3 +107,4 @@ noncomputable def endAlgEquiv (e : X ≅ Y) : End X ≃ₐ[R] End Y where
 end CategoryTheory.Iso
 
 end
+end Stacks

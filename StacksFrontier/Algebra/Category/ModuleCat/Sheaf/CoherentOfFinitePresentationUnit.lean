@@ -73,9 +73,9 @@ theorem isCoherentOnSite_of_isFinitePresentation_of_unit
     [∀ U : X.C, (X.J.over U).WEqualsLocallyBijective AddCommGrpCat.{w}]
     (M : _root_.SheafOfModules.{w} (Stacks.SheafOfModules.Tensor.ringSheaf X.O))
       [M.IsFinitePresentation]
-    (hO : _root_.SheafOfModules.IsCoherentOnSite
+    (hO : IsCoherentOnSite
       (_root_.SheafOfModules.unit (Stacks.SheafOfModules.Tensor.ringSheaf X.O))) :
-    _root_.SheafOfModules.IsCoherentOnSite M :=
+    IsCoherentOnSite M :=
   isCoherentOnSite_of_iso
     (tensorLeftFunctorObjUnitIso X.O.obj (Stacks.SheafOfModules.Tensor.ringSheaf X.O).property M)
     (TensorLocalProperties.tensorSheaf_isCoherent_of_isFinitePresentation X M

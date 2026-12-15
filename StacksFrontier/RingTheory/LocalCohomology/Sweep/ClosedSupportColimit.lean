@@ -473,7 +473,7 @@ instance isIso_derivedSectionsWithSupportInUnit_app (S : Set (PrimeSpectrum A))
     (K : CochainComplex (ModuleCat.{max u v} A) ℤ) [K.IsKInjective] :
     IsIso ((derivedSectionsWithSupportInUnit.{u, v} A S).app
       ((HomotopyCategory.quotient (ModuleCat.{max u v} A) (ComplexShape.up ℤ)).obj K)) :=
-  (Functor.hasPointwiseRightDerivedFunctor_and_isIso_app_of_exists_quasiIso_isKInjective
+  (CategoryTheory.Functor.hasPointwiseRightDerivedFunctor_and_isIso_app_of_exists_quasiIso_isKInjective
     ((sectionsWithSupportInFunctor.{u, v} A S).mapHomotopyCategory (ComplexShape.up ℤ) ⋙
       DerivedCategory.Qh) exists_quasiIso_isKInjective_moduleCat).2
     DerivedCategory.Qh (derivedSectionsWithSupportIn.{u, v} A S)

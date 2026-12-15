@@ -50,6 +50,7 @@ a morphism of chain complexes is the content of `Koszul.relComparison` below.
 * [Stacks Project, Tag 0BWC](https://stacks.math.columbia.edu/tag/0BWC)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
 open CategoryTheory Matrix
@@ -132,3 +133,4 @@ theorem relComparison_f_top_apply (f g : Fin n → R) (gij : Matrix (Fin n) (Fin
 end Koszul
 
 end
+end Stacks

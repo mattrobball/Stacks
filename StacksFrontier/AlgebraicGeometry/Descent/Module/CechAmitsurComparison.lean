@@ -432,7 +432,7 @@ over the lifted base ring to `R`-modules. -/
 noncomputable abbrev amitsurCoefficients (R : Type uR) (M : Type uM) [CommRing R]
     [AddCommGroup M] [Module R M] :
     CommAlgCat.{max uR uA} (ULift.{uA} R) ⥤ ModuleCat.{max uR uA uM} R :=
-  tensorModuleFunctor (ULift.{uA} R) M ⋙
+  AlgebraicTopology.tensorModuleFunctor (ULift.{uA} R) M ⋙
     ModuleCat.restrictScalars (algebraMap R (ULift.{uA} R))
 
 variable {R : Type uR} {A : Type uA} {M : Type uM} [CommRing R] [CommRing A] [Algebra R A]
@@ -441,8 +441,8 @@ variable {R : Type uR} {A : Type uA} {M : Type uM} [CommRing R] [CommRing A] [Al
 /-- The cosimplicial module `(A/R)_• ⊗_R M` underlying the Amitsur complex is the Čech conerve
 of the algebra map composed with the coefficient functor. -/
 lemma amitsurAugmentation_right :
-    (amitsurAugmentation R A M).right =
-      (algebraMapArrow R A).cechConerve ⋙ amitsurCoefficients.{uR, uA, uM} R M := rfl
+    (AlgebraicTopology.amitsurAugmentation R A M).right =
+      (AlgebraicTopology.algebraMapArrow R A).cechConerve ⋙ amitsurCoefficients.{uR, uA, uM} R M := rfl
 
 variable {C : Type u} [Category.{v} C] [HasFiniteLimits C] {T V : C} (h : V ⟶ T)
   (F : Cᵒᵖ ⥤ ModuleCat.{max uR uA uM} R)
@@ -454,10 +454,10 @@ the arrow `Γ(T, 𝒪) ⟶ Γ(V, 𝒪)` is the algebra map `R → A` (`harrow`),
 comparison maps are isomorphisms (`hiso`). -/
 noncomputable def cechCosimplicialObjectIsoAmitsur
     (hcoeff : (Over.forget T).op ⋙ F ≅ Γ ⋙ amitsurCoefficients.{uR, uA, uM} R M)
-    (harrow : sectionsTerminalArrow (Over.mk h) Γ ≅ algebraMapArrow R A)
+    (harrow : sectionsTerminalArrow (Over.mk h) Γ ≅ AlgebraicTopology.algebraMapArrow R A)
     (hiso : ∀ n : SimplexCategory, IsIso (conerveSectionsMap (Over.mk h) Γ n)) :
     cechCosimplicialObject (PreZeroHypercover.singleton.{max uR uA uM} h) F ≅
-      (amitsurAugmentation R A M).right :=
+      (AlgebraicTopology.amitsurAugmentation R A M).right :=
   singletonCechCosimplicialIso.{max uR uA uM} h F ≪≫
     Functor.isoWhiskerLeft (cechNerveTerminalFrom (Over.mk h)).rightOp hcoeff ≪≫
       Functor.isoWhiskerRight (conerveSectionsIso (Over.mk h) Γ hiso).symm
@@ -469,7 +469,7 @@ noncomputable def cechCosimplicialObjectIsoAmitsur
 differentialwise, under the hypotheses of `Stacks.Descent.cechCosimplicialObjectIsoAmitsur`. -/
 noncomputable def cechComplexSingletonIsoAmitsur
     (hcoeff : (Over.forget T).op ⋙ F ≅ Γ ⋙ amitsurCoefficients.{uR, uA, uM} R M)
-    (harrow : sectionsTerminalArrow (Over.mk h) Γ ≅ algebraMapArrow R A)
+    (harrow : sectionsTerminalArrow (Over.mk h) Γ ≅ AlgebraicTopology.algebraMapArrow R A)
     (hiso : ∀ n : SimplexCategory, IsIso (conerveSectionsMap (Over.mk h) Γ n)) :
     cechComplex (PreZeroHypercover.singleton.{max uR uA uM} h) F ≅
       amitsurCochainComplex R A M :=
@@ -481,7 +481,7 @@ presheaf whose sections are the base change `Γ(-, 𝒪) ⊗_R M` vanishes in ev
 under the hypotheses of `Stacks.Descent.cechCosimplicialObjectIsoAmitsur`. -/
 theorem isZero_cechCohomology_singleton_succ_of_conerveSectionsIso [Module.FaithfullyFlat R A]
     (hcoeff : (Over.forget T).op ⋙ F ≅ Γ ⋙ amitsurCoefficients.{uR, uA, uM} R M)
-    (harrow : sectionsTerminalArrow (Over.mk h) Γ ≅ algebraMapArrow R A)
+    (harrow : sectionsTerminalArrow (Over.mk h) Γ ≅ AlgebraicTopology.algebraMapArrow R A)
     (hiso : ∀ n : SimplexCategory, IsIso (conerveSectionsMap (Over.mk h) Γ n)) (p : ℕ) :
     IsZero (cechCohomology (PreZeroHypercover.singleton.{max uR uA uM} h) F (p + 1)) :=
   isZero_cechCohomology_singleton_succ h F
@@ -497,7 +497,7 @@ theorem isZero_cechCohomology_succ_of_conerveSectionsIso [FinitaryExtensive C]
     (F : Cᵒᵖ ⥤ ModuleCat.{max uR uA uM} R) [PreservesFiniteProducts F]
     (Γ : (Over T)ᵒᵖ ⥤ CommAlgCat.{max uR uA} (ULift.{uA} R)) [Module.FaithfullyFlat R A]
     (hcoeff : (Over.forget T).op ⋙ F ≅ Γ ⋙ amitsurCoefficients.{uR, uA, uM} R M)
-    (harrow : sectionsTerminalArrow (Over.mk (Sigma.desc E.f)) Γ ≅ algebraMapArrow R A)
+    (harrow : sectionsTerminalArrow (Over.mk (Sigma.desc E.f)) Γ ≅ AlgebraicTopology.algebraMapArrow R A)
     (hiso : ∀ n : SimplexCategory,
       IsIso (conerveSectionsMap (Over.mk (Sigma.desc E.f)) Γ n)) (p : ℕ) :
     IsZero (cechCohomology E F (p + 1)) :=
@@ -511,7 +511,7 @@ hypothesis is stated as a colimit: in every degree, the sections of the power
 sections of `T`. -/
 theorem isZero_cechCohomology_singleton_succ_of_isColimit [Module.FaithfullyFlat R A]
     (hcoeff : (Over.forget T).op ⋙ F ≅ Γ ⋙ amitsurCoefficients.{uR, uA, uM} R M)
-    (harrow : sectionsTerminalArrow (Over.mk h) Γ ≅ algebraMapArrow R A)
+    (harrow : sectionsTerminalArrow (Over.mk h) Γ ≅ AlgebraicTopology.algebraMapArrow R A)
     (hcolim : ∀ n : SimplexCategory, IsColimit (powerSectionsCocone (Over.mk h) Γ n))
     (p : ℕ) :
     IsZero (cechCohomology (PreZeroHypercover.singleton.{max uR uA uM} h) F (p + 1)) :=
@@ -524,10 +524,10 @@ powers `V ×_T ⋯ ×_T V`. -/
 noncomputable def cechCosimplicialObjectIsoAmitsurOfPowerSections
     (hpow : powerSections (Over.mk h) ((Over.forget T).op ⋙ F) ≅
       powerSections (Over.mk h) Γ ⋙ amitsurCoefficients.{uR, uA, uM} R M)
-    (harrow : sectionsTerminalArrow (Over.mk h) Γ ≅ algebraMapArrow R A)
+    (harrow : sectionsTerminalArrow (Over.mk h) Γ ≅ AlgebraicTopology.algebraMapArrow R A)
     (hiso : ∀ n : SimplexCategory, IsIso (conerveSectionsMap (Over.mk h) Γ n)) :
     cechCosimplicialObject (PreZeroHypercover.singleton.{max uR uA uM} h) F ≅
-      (amitsurAugmentation R A M).right :=
+      (AlgebraicTopology.amitsurAugmentation R A M).right :=
   singletonCechCosimplicialIso.{max uR uA uM} h F ≪≫ hpow ≪≫
     Functor.isoWhiskerRight (conerveSectionsIso (Over.mk h) Γ hiso).symm
         (amitsurCoefficients.{uR, uA, uM} R M) ≪≫
@@ -548,7 +548,7 @@ theorem isZero_cechCohomology_singleton_succ_of_adjunction_of_powerSections
     [PreservesLimitsOfSize.{0, 0} G] (a : CommAlgCat.{max uR uA} (ULift.{uA} R))
     (hpow : powerSections (G.obj (op a)) ((Over.forget T).op ⋙ F) ≅
       powerSections (G.obj (op a)) L.leftOp ⋙ amitsurCoefficients.{uR, uA, uM} R M)
-    (harrow : sectionsTerminalArrow (G.obj (op a)) L.leftOp ≅ algebraMapArrow R A) (p : ℕ) :
+    (harrow : sectionsTerminalArrow (G.obj (op a)) L.leftOp ≅ AlgebraicTopology.algebraMapArrow R A) (p : ℕ) :
     IsZero (cechCohomology
       (PreZeroHypercover.singleton.{max uR uA uM} (G.obj (op a)).hom) F (p + 1)) :=
   isZero_cechCohomology_singleton_succ (G.obj (op a)).hom F

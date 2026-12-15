@@ -84,11 +84,13 @@ scheme.
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite PresheafOfModules TopologicalSpace
+namespace Stacks
+open _root_.CategoryTheory CategoryTheory.Limits Opposite _root_.PresheafOfModules TopologicalSpace
 
 universe u
 
 namespace SheafOfModules.GradedAlgebra
+open scoped _root_.SheafOfModules
 
 variable {C : Type u} [Category.{u} C] {J : GrothendieckTopology C} {R : Sheaf J RingCat.{u}}
   {M N : SheafOfModules.{u} R} {A : GradedAlgebra.{u, u} R}
@@ -116,8 +118,9 @@ theorem isSymmetricAlgebra_of_iso_source (e : M ≅ N) {ι : M ⟶ A.piece 1}
 end SheafOfModules.GradedAlgebra
 
 namespace AlgebraicGeometry.Scheme.Modules
+open scoped _root_.AlgebraicGeometry _root_.AlgebraicGeometry.Scheme
 
-variable (X : Scheme.{u}) (F : SheafOfModules.{u} X.ringCatSheaf)
+variable (X : AlgebraicGeometry.Scheme.{u}) (F : SheafOfModules.{u} X.ringCatSheaf)
 
 /-! ### The two instance arguments on the ring map -/
 
@@ -173,7 +176,7 @@ theorem isSymmetricAlgebra_symmetricAlgebra :
 
 /-- **Homogeneous multiplication in `Sym(F)` is commutative**, in every pair of degrees. This is
 the `mul_comm` field of `Stacks.ProjectiveBundle.Situation`. -/
-theorem symmetricAlgebra_mul_comm (i j : ℤ) (W : (Opens X)ᵒᵖ)
+theorem symmetricAlgebra_mul_comm (i j : ℤ) (W : (AlgebraicGeometry.Scheme.Opens X)ᵒᵖ)
     (a : ((symmetricAlgebra X F).piece i).val.obj W)
     (b : ((symmetricAlgebra X F).piece j).val.obj W) :
     HEq (((symmetricAlgebra X F).mul i j).app W a b)
@@ -191,10 +194,11 @@ theorem isZero_symmetricAlgebra_piece (n : ℤ) (hn : n < 0) :
     (isLocallySurjective_id_ringCatSheaf X) inferInstance inferInstance F.val n hn
 
 /-- A local section of `Sym(F)` in a negative degree vanishes. -/
-theorem symmetricAlgebra_piece_eq_zero (n : ℤ) (hn : n < 0) (W : (Opens X)ᵒᵖ)
+theorem symmetricAlgebra_piece_eq_zero (n : ℤ) (hn : n < 0) (W : (AlgebraicGeometry.Scheme.Opens X)ᵒᵖ)
     (x : ((symmetricAlgebra X F).piece n).val.obj W) : x = 0 :=
   @PresheafOfModules.symmetricAlgebraSheafify_piece_eq_zero.{u, u, u, u} _ _ _ X.sheaf.obj
     X.ringCatSheaf (𝟙 X.ringCatSheaf.obj) (isLocallyInjective_id_ringCatSheaf X)
     (isLocallySurjective_id_ringCatSheaf X) inferInstance inferInstance F.val n hn W x
 
 end AlgebraicGeometry.Scheme.Modules
+end Stacks

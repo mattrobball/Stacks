@@ -43,7 +43,8 @@ No `@[stacks]` attribute is attached: Tag 0BBV is not proved here.
 
 @[expose] public noncomputable section
 
-open CategoryTheory AlgebraicGeometry
+namespace Stacks
+open _root_.CategoryTheory _root_.AlgebraicGeometry
 
 universe u
 
@@ -94,3 +95,4 @@ theorem exists_normalizedPointBlowupChain_isGorensteinLocalRing_stalk :
     isDualizingRingModule_map_stalk_normalizedBlowUp
 
 end AlgebraicGeometry
+end Stacks

@@ -41,17 +41,19 @@ tensor product of `AlgebraicGeometry.Space.Modules` exists; see
 * [Stacks Project, Tag 03LU](https://stacks.math.columbia.edu/tag/03LU)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory MonoidalCategory
+open _root_.CategoryTheory MonoidalCategory
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] modulesMonoidalCategory
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
   {X X' Y : AlgebraicSpaces B S hS}
 
 /-- **Stacks 03EL for a morphism of algebraic spaces.** The inverse image of a tensor product of
@@ -89,3 +91,4 @@ noncomputable def modulePullbackTensorCompIso (φ : X' ⟶ X) (f : X ⟶ Y)
 end AlgebraicGeometry.Space
 
 end
+end Stacks

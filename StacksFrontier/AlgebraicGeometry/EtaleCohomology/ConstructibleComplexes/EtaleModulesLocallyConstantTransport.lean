@@ -121,10 +121,10 @@ end Stacks.ConstantSheaf
 namespace Stacks.EtaleCohomology
 
 attribute [local instance] HasDerivedCategory.standard moduleCat_hasLimitsOfSize
-  SmallEtale.hasWeakSheafify_over_moduleCat_ring
-  SmallEtale.isRightAdjoint_smallEtalePushforward_moduleCat_ring
+  AlgebraicGeometry.SmallEtale.hasWeakSheafify_over_moduleCat_ring
+  AlgebraicGeometry.SmallEtale.isRightAdjoint_smallEtalePushforward_moduleCat_ring
 
-variable (B : BigEtaleSite.{u})
+variable (B : AlgebraicGeometry.BigEtaleSite.{u})
 
 /-- **Local constancy with finite projective values is the same on the two small étale sites.** A
 sheaf of `Λ`-modules on Mathlib's small étale site of `X` is locally constant with finite
@@ -133,10 +133,10 @@ hypothesis on `X` is needed. -/
 public theorem isFiniteProjectiveLocallyConstant_etaleModulesToSmallEtale_iff (X : B.Scheme)
     (Λ : Type r) [Ring Λ] (F : EtaleModules.{u, r} Λ X.obj) :
     Stacks.ConstantSheaf.IsFiniteProjectiveLocallyConstant Λ
-        (SmallEtale.topology B X.obj X.property) ((etaleModulesToSmallEtale B X Λ).obj F) ↔
+        (AlgebraicGeometry.SmallEtale.topology B X.obj X.property) ((etaleModulesToSmallEtale B X Λ).obj F) ↔
       Stacks.ConstantSheaf.IsFiniteProjectiveLocallyConstant Λ X.obj.smallEtaleTopology F :=
   (Stacks.ConstantSheaf.isFiniteProjectiveLocallyConstant_iff_sheafPushforwardContinuous
-    (SmallEtale.toEtaleSite B X.obj X.property) Λ F).symm
+    (AlgebraicGeometry.SmallEtale.toEtaleSite B X.obj X.property) Λ F).symm
 
 /-- **A locally constant sheaf with finite projective values in degree zero lies in
 `D_ctf(X_étale, Λ)`**, for an arbitrary, possibly noncommutative, ring `Λ`. -/

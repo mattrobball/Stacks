@@ -21,15 +21,17 @@ member `W` of a covering of `V` on which `F` is constant with a finite projectiv
 * `AlgebraicGeometry.EtaleGaloisCovering.finite_projective_of_isFiniteProjectiveLocallyConstant`
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u r
 
 namespace AlgebraicGeometry.EtaleGaloisCovering
+open scoped _root_.AlgebraicGeometry
 
-variable {X : Scheme.{u}} [IrreducibleSpace X] (hX : IsGeometricallyUnibranch X)
+variable {X : AlgebraicGeometry.Scheme.{u}} [IrreducibleSpace X] (hX : IsGeometricallyUnibranch X)
   {H : Type*} [Group H] (G : EtaleGaloisCovering X H) {Λ : Type r} [Ring Λ]
   (N : Type (max (u + 1) r)) [AddCommGroup N] [Module Λ N] (ρ : H →* Module.End Λ N)
 
@@ -48,7 +50,7 @@ theorem exists_linearEquiv_of_isFiniteProjectiveLocallyConstant
     Stacks.EtaleCohomology.exists_mem_range_of_mem_smallEtaleTopology (Sieve.ofArrows V f) hcov x
   obtain ⟨Y, h, g', ⟨i⟩, rfl⟩ := hg
   let vi : (V i).left ⟶ X := (V i).hom
-  have : Etale vi := (V i).prop
+  have : AlgebraicGeometry.Etale vi := (V i).prop
   obtain ⟨O, hO, hvO, hirr⟩ :=
     exists_isOpen_isPreirreducible_of_etale_of_isGeometricallyUnibranch vi hX (h.left.base y)
   let Oo : (V i).left.Opens := ⟨O, hO⟩
@@ -86,3 +88,4 @@ theorem finite_projective_of_isFiniteProjectiveLocallyConstant
 end AlgebraicGeometry.EtaleGaloisCovering
 
 end
+end Stacks

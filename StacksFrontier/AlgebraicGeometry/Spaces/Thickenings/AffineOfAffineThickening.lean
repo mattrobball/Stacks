@@ -38,13 +38,15 @@ modulo `0` presents `W` as an affine scheme
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **The defining ideal of the image of a closed immersion on a chart.** For a closed immersion
 `j : P ⟶ W` from an algebraic space and a chart `T` of `W` with structure map `f`, if
@@ -73,13 +75,13 @@ theorem definingIdealAt_range_eq_ker {P : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
   have hiso : IsIso ((BigFppfOver.toScheme B S hS).map e'.hom).appTop := by
     have : IsIso ((BigFppfOver.toScheme B S hS).map e'.hom) :=
       ((BigFppfOver.toScheme B S hS).mapIso e').isIso_hom
-    rw [← Scheme.Γ_map_op]
-    exact Functor.map_isIso Scheme.Γ _
+    rw [← AlgebraicGeometry.Scheme.Γ_map_op]
+    exact Functor.map_isIso AlgebraicGeometry.Scheme.Γ _
   have hinj := (ConcreteCategory.bijective_of_isIso
     ((BigFppfOver.toScheme B S hS).map e'.hom).appTop).injective
   ext a
   simp only [RingHom.mem_ker]
-  rw [← he, Functor.map_comp, Scheme.Hom.comp_appTop]
+  rw [← he, Functor.map_comp, AlgebraicGeometry.Scheme.Hom.comp_appTop]
   change _ ↔ ((BigFppfOver.toScheme B S hS).map e'.hom).appTop.hom
     (((BigFppfOver.toScheme B S hS).map (Z.property.2.rep.snd T.obj.hom)).appTop.hom a) = 0
   rw [← map_zero ((BigFppfOver.toScheme B S hS).map e'.hom).appTop.hom, hinj.eq_iff]
@@ -119,9 +121,9 @@ theorem isAffineSpace_of_isClosedImmersion_of_isSurjective_of_isAffineSpace
     exists_directed_fg_invariant_ideals B S hS ⟨W, hW⟩ Z hqc hqs (T := T) (T₂ := T₂) hU hRa g₁ g₂
   have hdef := definingIdealAt_range_eq_ker B S hS ⟨W, hW⟩ j hP hj T i k hk
   -- the rings of functions, as algebras over `ℤ` (lifted to the universe `u`)
-  let : ∀ X : Scheme.{u}, Algebra (ULift.{u} ℤ) Γ(X, ⊤) := fun _ =>
+  let : ∀ X : AlgebraicGeometry.Scheme.{u}, Algebra (ULift.{u} ℤ) Γ(X, ⊤) := fun _ =>
     ((Int.castRingHom _).comp ULift.ringEquiv.toRingHom).toAlgebra
-  let mk : ∀ {X Y : Scheme.{u}} (g : X ⟶ Y), Γ(Y, ⊤) →ₐ[ULift.{u} ℤ] Γ(X, ⊤) := fun g =>
+  let mk : ∀ {X Y : AlgebraicGeometry.Scheme.{u}} (g : X ⟶ Y), Γ(Y, ⊤) →ₐ[ULift.{u} ℤ] Γ(X, ⊤) := fun g =>
     { toRingHom := g.appTop.hom, commutes' := fun r => map_intCast g.appTop.hom r.down }
   let p₁ := mk (G.map t)
   let p₂ := mk (G.map s)
@@ -141,3 +143,4 @@ theorem isAffineSpace_of_isClosedImmersion_of_isSurjective_of_isAffineSpace
     (fun _ => rfl) (fun _ => rfl) hbot
 
 end AlgebraicGeometry.Space
+end Stacks

@@ -90,13 +90,15 @@ the two factors' choices instead.
 * [Stacks Project, Tag 01XT](https://stacks.math.columbia.edu/tag/01XT)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory Stacks.Divisors Stacks.ProjectiveSpace.Cohomology
+open _root_.CategoryTheory Stacks.Divisors Stacks.ProjectiveSpace.Cohomology
 
 universe u
 
 namespace AlgebraicGeometry.Scheme.IdealSheafData
+open scoped _root_.AlgebraicGeometry _root_.AlgebraicGeometry.Scheme _root_.AlgebraicGeometry.Scheme.IdealSheafData
 
 attribute [local instance] MvPolynomial.gradedAlgebra
 
@@ -105,11 +107,11 @@ attribute [local instance] MvPolynomial.gradedAlgebra
 /-- **The sections of a direct image over the whole target are the sections of the source.**
 This is `Stacks.Cohomology.AffineBase.pushforwardSectionsIso` read on underlying groups: the
 sections of `f_*M` over `⊤` are by definition the sections of `M` over `f⁻¹⊤ = ⊤`. -/
-public theorem sections_pushforward_top_eq {X Y : Scheme.{u}} (f : Y ⟶ X) (M : Y.Modules) :
-    Γ((Scheme.Modules.pushforward f).obj M, (⊤ : X.Opens)) = Γ(M, (⊤ : Y.Opens)) :=
+public theorem sections_pushforward_top_eq {X Y : AlgebraicGeometry.Scheme.{u}} (f : Y ⟶ X) (M : Y.Modules) :
+    Γ((AlgebraicGeometry.Scheme.Modules.pushforward f).obj M, (⊤ : X.Opens)) = Γ(M, (⊤ : Y.Opens)) :=
   rfl
 
-variable {X : Scheme.{u}}
+variable {X : AlgebraicGeometry.Scheme.{u}}
 
 /-- **The sections of `𝒪_X(-D ^ m)|_D` are the sections over the subscheme of the pullback of
 the ideal sheaf.** By `Stacks.Divisors.restrictedNegativeTwist_eq` the module is the direct
@@ -118,7 +120,7 @@ image along `D.subschemeι` of that pullback, and
 a direct image. -/
 public theorem sections_restrictedNegativeTwist_eq (D : X.IdealSheafData) (m : ℕ) :
     Γ(restrictedNegativeTwist (D ^ m) D, (⊤ : X.Opens)) =
-      Γ((Scheme.Modules.pullback D.subschemeι).obj (negativeTwist (D ^ m)),
+      Γ((AlgebraicGeometry.Scheme.Modules.pullback D.subschemeι).obj (negativeTwist (D ^ m)),
         (⊤ : D.subscheme.Opens)) := by
   rw [restrictedNegativeTwist_eq]
   exact sections_pushforward_top_eq _ _
@@ -135,7 +137,7 @@ public def restrictedNegativeTwistSections (D : X.IdealSheafData) (k : Type u) [
     (e : projectiveLineProj k ≅ D.subscheme) (m : ℕ) : ModuleCat.{u} k :=
   (ModuleCat.restrictScalars (sectionsSubschemeRingEquivOfIso D k e).symm.toRingHom).obj
     ((Stacks.Cohomology.sectionsFunctor D.subscheme ⊤).obj
-      ((Scheme.Modules.pullback D.subschemeι).obj (negativeTwist (D ^ m))))
+      ((AlgebraicGeometry.Scheme.Modules.pullback D.subschemeι).obj (negativeTwist (D ^ m))))
 
 variable {D : X.IdealSheafData} {k : Type u} [Field k]
   {e : projectiveLineProj k ≅ D.subscheme}
@@ -179,13 +181,13 @@ public def restrictedNegativeTwistSectionsEquivTwist
           (ProjectiveSpectrum.Proj.twistingSheaf
             (MvPolynomial.homogeneousSubmodule (Fin 2) k) (m : ℤ))) :=
   let g : (Stacks.Cohomology.sectionsFunctor D.subscheme ⊤).obj
-        ((Scheme.Modules.pullback D.subschemeι).obj (negativeTwist (D ^ m))) ≅
+        ((AlgebraicGeometry.Scheme.Modules.pullback D.subschemeι).obj (negativeTwist (D ^ m))) ≅
       (ModuleCat.restrictScalars (e.hom.appTop).hom).obj
         ((Stacks.Cohomology.sectionsFunctor (projectiveLineProj k) ⊤).obj
           (ProjectiveSpectrum.Proj.twistingSheaf
             (MvPolynomial.homogeneousSubmodule (Fin 2) k) (m : ℤ))) :=
     Stacks.ClosedImmersion.sectionsIsoPullbackOfIsIso e.hom
-        ((Scheme.Modules.pullback D.subschemeι).obj (negativeTwist (D ^ m))) ≪≫
+        ((AlgebraicGeometry.Scheme.Modules.pullback D.subschemeι).obj (negativeTwist (D ^ m))) ≪≫
       (ModuleCat.restrictScalars (e.hom.appTop).hom).mapIso
         ((Stacks.Cohomology.sectionsFunctor (projectiveLineProj k) ⊤).mapIso
           (hE.nonempty_pullback_negativeTwist_pow_iso_twistingSheaf m).some)
@@ -214,3 +216,4 @@ end IsExceptionalCurveOfFirstKind
 end AlgebraicGeometry.Scheme.IdealSheafData
 
 end
+end Stacks

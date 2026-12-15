@@ -93,8 +93,8 @@ attribute [local instance 3000] Abelian.hasFiniteBiproducts
 /-- The base change of a finite morphism of finite presentation is again finite and of finite
 presentation. -/
 private theorem isFinite_and_finitePresentation_pullback_snd {X Y Z : Scheme.{u}} (f : Y ⟶ X)
-    (π : Z ⟶ X) (hf : IsFinite f) (hfp : FinitePresentation f) :
-    IsFinite (pullback.snd f π) ∧ FinitePresentation (pullback.snd f π) :=
+    (π : Z ⟶ X) (hf : IsFinite f) (hfp : AlgebraicGeometry.FinitePresentation f) :
+    IsFinite (pullback.snd f π) ∧ AlgebraicGeometry.FinitePresentation (pullback.snd f π) :=
   have sq := IsPullback.of_hasPullback f π
   ⟨MorphismProperty.of_isPullback (P := @IsFinite) sq hf,
     MorphismProperty.of_isPullback (P := @LocallyOfFinitePresentation) sq hfp.1,
@@ -119,13 +119,13 @@ theorem exists_mono_biproduct_etaleAbelianDirectImage_constantSheaf_of_qcqs (X :
     (F : Sheaf X.smallEtaleTopology AddCommGrpCat.{u + 1})
     (hF : IsConstructibleSmallEtaleAbelianSheaf.{u, 0} F) :
     ∃ (J : Type) (_ : Finite J) (Y : J → Scheme.{u}) (f : ∀ j, Y j ⟶ X)
-      (_ : ∀ j, IsFinite (f j)) (_ : ∀ j, FinitePresentation (f j))
+      (_ : ∀ j, IsFinite (f j)) (_ : ∀ j, AlgebraicGeometry.FinitePresentation (f j))
       (M : J → AddCommGrpCat.{u + 1}) (_ : ∀ j, Finite (M j))
       (m : F ⟶ ⨁ fun j => (etaleAbelianDirectImage.{u, 0} (f j)).obj
         ((constantSheaf (Y j).smallEtaleTopology AddCommGrpCat.{u + 1}).obj (M j))),
       Mono m := by
   obtain ⟨I, _, _, _, D, c, _, -, -, hnoeth, _, _, ⟨hc⟩, hpt⟩ :=
-    exists_isLimit_finiteType_isNoetherian X
+    AlgebraicGeometry.exists_isLimit_finiteType_isNoetherian X
   subst hpt
   -- descend `F` to a Noetherian stage and embed it there
   obtain ⟨i, F₀, hF₀, ⟨e⟩⟩ :=
@@ -140,19 +140,19 @@ theorem exists_mono_biproduct_etaleAbelianDirectImage_constantSheaf_of_qcqs (X :
     fun j => IsPullback.of_hasPullback (f j) π
   have hg : ∀ j, IsFinite (pullback.snd (f j) π) := fun j =>
     (isFinite_and_finitePresentation_pullback_snd (f j) π (hf j) (hfp j)).1
-  have hgp : ∀ j, FinitePresentation (pullback.snd (f j) π) := fun j =>
+  have hgp : ∀ j, AlgebraicGeometry.FinitePresentation (pullback.snd (f j) π) := fun j =>
     (isFinite_and_finitePresentation_pullback_snd (f j) π (hf j) (hfp j)).2
   -- the inverse image of `fⱼ_* Mⱼ` is `gⱼ_* Mⱼ` (Stacks 0959)
   let β : ∀ j, L.obj ((etaleAbelianDirectImage.{u, 0} (f j)).obj
       ((constantSheaf (Y j).smallEtaleTopology AddCommGrpCat.{u + 1}).obj (M j))) ≅
       (etaleAbelianDirectImage.{u, 0} (pullback.snd (f j) π)).obj
-        ((constantSheaf (pullback (f j) π).smallEtaleTopology AddCommGrpCat.{u + 1}).obj (M j)) :=
+        ((constantSheaf (Limits.pullback (f j) π).smallEtaleTopology AddCommGrpCat.{u + 1}).obj (M j)) :=
     fun j =>
       have := isIso_etaleAbelianBaseChange_of_isFinite_unconditional.{u, 0} (f j) π _ _ (sq j)
       asIso ((etaleAbelianBaseChange.{u, 0} (f j) π _ _ (sq j).w).app _) ≪≫
         (etaleAbelianDirectImage.{u, 0} (pullback.snd (f j) π)).mapIso
           ((etaleAbelianInverseImageConstantIso.{u, 0} (pullback.fst (f j) π)).app (M j))
-  refine ⟨J, hJ, fun j => pullback (f j) π, fun j => pullback.snd (f j) π, hg, hgp, M, hM,
+  refine ⟨J, hJ, fun j => Limits.pullback (f j) π, fun j => pullback.snd (f j) π, hg, hgp, M, hM,
     e.inv ≫ L.map m ≫ (L.mapBiproduct _).hom ≫ (biproduct.mapIso β).hom, ?_⟩
   infer_instance
 
@@ -172,13 +172,13 @@ theorem exists_mono_biproduct_etaleModuleDirectImage_constantSheaf_of_qcqs
     [CompactSpace X] [QuasiSeparatedSpace X] (F : EtaleModules.{u, u + 1} Λ X)
     (hF : IsConstructibleEtaleModule Λ F) :
     ∃ (n : ℕ) (Y : Fin n → Scheme.{u}) (f : ∀ k, Y k ⟶ X) (_ : ∀ k, IsFinite (f k))
-      (_ : ∀ k, FinitePresentation (f k)) (M : Fin n → ModuleCat.{u + 1} Λ)
+      (_ : ∀ k, AlgebraicGeometry.FinitePresentation (f k)) (M : Fin n → ModuleCat.{u + 1} Λ)
       (_ : ∀ k, Module.Finite Λ (M k))
       (φ : F ⟶ ⨁ fun k => (etaleModuleDirectImage.{u, u + 1} Λ (f k)).obj
         ((constantSheaf (Y k).smallEtaleTopology (ModuleCat.{u + 1} Λ)).obj (M k))),
       Mono φ := by
   obtain ⟨I, _, _, _, D, c, _, -, -, hnoeth, _, _, ⟨hc⟩, hpt⟩ :=
-    exists_isLimit_finiteType_isNoetherian X
+    AlgebraicGeometry.exists_isLimit_finiteType_isNoetherian X
   subst hpt
   -- descend `F` to a Noetherian stage and embed it there
   obtain ⟨i, F₀, hF₀, ⟨e⟩⟩ :=
@@ -195,13 +195,13 @@ theorem exists_mono_biproduct_etaleModuleDirectImage_constantSheaf_of_qcqs
     fun k => IsPullback.of_hasPullback (f k) π
   have hg : ∀ k, IsFinite (pullback.snd (f k) π) := fun k =>
     (isFinite_and_finitePresentation_pullback_snd (f k) π (hf k) (hfp k)).1
-  have hgp : ∀ k, FinitePresentation (pullback.snd (f k) π) := fun k =>
+  have hgp : ∀ k, AlgebraicGeometry.FinitePresentation (pullback.snd (f k) π) := fun k =>
     (isFinite_and_finitePresentation_pullback_snd (f k) π (hf k) (hfp k)).2
   -- the inverse image of `fₖ_* Mₖ` is `gₖ_* Mₖ` (Stacks 0959)
   let β : ∀ k, L.obj ((etaleModuleDirectImage.{u, u + 1} Λ (f k)).obj
       ((constantSheaf (Y k).smallEtaleTopology (ModuleCat.{u + 1} Λ)).obj (M k))) ≅
       (etaleModuleDirectImage.{u, u + 1} Λ (pullback.snd (f k) π)).obj
-        ((constantSheaf (pullback (f k) π).smallEtaleTopology (ModuleCat.{u + 1} Λ)).obj (M k)) :=
+        ((constantSheaf (Limits.pullback (f k) π).smallEtaleTopology (ModuleCat.{u + 1} Λ)).obj (M k)) :=
     fun k =>
       have := hf k
       have := isIso_etaleModuleBaseChange_app_of_isFinite Λ (f k) π _ _ (sq k)
@@ -210,7 +210,7 @@ theorem exists_mono_biproduct_etaleModuleDirectImage_constantSheaf_of_qcqs
         (etaleModuleDirectImage.{u, u + 1} Λ (pullback.snd (f k) π)).mapIso
           ((TorsionModules.etaleModuleInverseImageConstantIso Λ
             (pullback.fst (f k) π)).app (M k))
-  refine ⟨n, fun k => pullback (f k) π, fun k => pullback.snd (f k) π, hg, hgp, M, hM,
+  refine ⟨n, fun k => Limits.pullback (f k) π, fun k => pullback.snd (f k) π, hg, hgp, M, hM,
     e.inv ≫ L.map m ≫ (L.mapBiproduct _).hom ≫ (biproduct.mapIso β).hom, ?_⟩
   infer_instance
 
@@ -231,7 +231,7 @@ theorem exists_mono_pi_smallEtalePushforward_constantSheaf_of_qcqs (X : Scheme.{
     [CompactSpace X] [QuasiSeparatedSpace X]
     (F : Sheaf X.smallEtaleTopology (Type (u + 1))) (hF : IsConstructibleEtaleSetSheaf F) :
     ∃ (n : ℕ) (Y : Fin n → Scheme.{u}) (f : ∀ k, Y k ⟶ X) (_ : ∀ k, IsFinite (f k))
-      (_ : ∀ k, FinitePresentation (f k)) (E : Fin n → Type (u + 1)) (_ : ∀ k, Finite (E k))
+      (_ : ∀ k, AlgebraicGeometry.FinitePresentation (f k)) (E : Fin n → Type (u + 1)) (_ : ∀ k, Finite (E k))
       (φ : F ⟶ ∏ᶜ fun k => (smallEtalePushforward (f k) (Type (u + 1))).obj
         ((constantSheaf (Y k).smallEtaleTopology (Type (u + 1))).obj (E k))),
       Mono φ := by
@@ -263,7 +263,7 @@ theorem exists_mono_pi_smallEtalePushforward_constantSheaf_of_qcqs (X : Scheme.{
           (forget (ModuleCat.{u + 1} Λ))).app (M k))
   have hu : Mono ((Sheaf.adjunction J (ModuleCat.adj Λ)).unit.app F) :=
     have := hpres X
-    Sheaf.mono_adjunction_free_unit J Λ F
+    CategoryTheory.Sheaf.mono_adjunction_free_unit J Λ F
   have hφ' : Mono ((Fo X).map φ) := Functor.map_mono _ _
   refine ⟨n, Y, f, hf, hfp, fun k => M k, fun k => ?_,
     (Sheaf.adjunction J (ModuleCat.adj Λ)).unit.app F ≫ (Fo X).map φ ≫ e₁.hom ≫

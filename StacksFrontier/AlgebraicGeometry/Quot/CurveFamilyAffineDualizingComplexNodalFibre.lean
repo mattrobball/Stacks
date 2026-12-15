@@ -28,17 +28,19 @@ Unregistered helper towards Stacks 0E6P for at-worst-nodal families.
 * [Stacks Project, Tag 0BS3](https://stacks.math.columbia.edu/tag/0BS3)
 -/
 
+namespace Stacks
 attribute [local instance 10000] AlgebraicGeometry.Space.modules_abelian
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsLocallyBijective
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.CurveFamily
+open scoped _root_.AlgebraicGeometry
 
 -- The same choice of models as `AlgebraicGeometry.CurveFamily.affineDualizingComplex`.
 attribute [local instance low] HasDerivedCategory.standard
@@ -51,11 +53,11 @@ affine base, a field-valued point `Spec K → S` and a scheme `V` presenting the
 `q : V → X`, the restriction to the Zariski site of `V` of `H^n(Lq^* ω^•_{X/S})` vanishes for
 `n ≠ -1`. -/
 theorem isZero_homology_derivedPullback_affineDualizingComplex (G : CurveFamily B hZ)
-    (hA : IsAffine ((BigFppfOver.toScheme B integerBase hZ).obj G.base))
+    (hA : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B integerBase hZ).obj G.base))
     (hG : Space.IsAtWorstNodalOfRelativeDimensionOne B integerBase hZ G.toBase.hom)
     (p : Space.FieldValuedPoint B integerBase hZ (schemeSpace G.base).obj)
     (V : BigFppfOver B integerBase hZ) (v : V ⟶ p.siteObject) (q : yoneda.obj V ⟶ G.total.obj)
-    [IsProper ((BigFppfOver.toScheme B integerBase hZ).map v)]
+    [AlgebraicGeometry.IsProper ((BigFppfOver.toScheme B integerBase hZ).map v)]
     (h : IsPullback q (yoneda.map v) G.toBase.hom (yonedaEquiv.symm p.value)) (n : ℤ)
     (hn : n ≠ -1) :
     IsZero (Space.restrictToChartScheme B integerBase hZ (yoneda.obj V)
@@ -73,3 +75,4 @@ theorem isZero_homology_derivedPullback_affineDualizingComplex (G : CurveFamily 
 end AlgebraicGeometry.CurveFamily
 
 end
+end Stacks

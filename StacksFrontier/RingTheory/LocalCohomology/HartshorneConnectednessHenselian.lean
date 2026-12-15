@@ -86,7 +86,7 @@ a Noetherian local ring of depth at least two is connected. -/
 theorem isConnected_puncturedSpectrum_henselization_of_two_le_depth
     (A Ah : Type u) [CommRing A] [IsLocalRing A] [IsNoetherianRing A]
     [CommRing Ah] [IsLocalRing Ah] [Algebra A Ah]
-    [IsHenselization A (ResidueField A) Ah]
+    [IsLocalRing.IsHenselization A (ResidueField A) Ah]
     (hdepth : (2 : ℕ∞) ≤ Module.depth A (maximalIdeal A) A) :
     IsConnected ({closedPoint Ah}ᶜ : Set (PrimeSpectrum Ah)) := by
   obtain ⟨Ash, _, _, _, _⟩ := IsLocalRing.exists_isHenselization_separableClosure A
@@ -104,7 +104,7 @@ theorem isConnected_puncturedSpectrum_strictHenselization_of_two_le_depth
     (A Ash : Type u) [CommRing A] [IsLocalRing A] [IsNoetherianRing A]
     [CommRing Ash] [IsLocalRing Ash] [Algebra A Ash]
     (κsep : Type v) [Field κsep] [Algebra (ResidueField A) κsep]
-    [IsSepClosure (ResidueField A) κsep] [IsHenselization A κsep Ash]
+    [IsSepClosure (ResidueField A) κsep] [IsLocalRing.IsHenselization A κsep Ash]
     (hdepth : (2 : ℕ∞) ≤ Module.depth A (maximalIdeal A) A) :
     IsConnected ({closedPoint Ash}ᶜ : Set (PrimeSpectrum Ash)) := by
   obtain ⟨Ah, _, _, _, _⟩ := IsLocalRing.exists_isHenselization_residueField A

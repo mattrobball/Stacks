@@ -41,11 +41,13 @@ rather than definitionally equal.
 * [Stacks Project, Tag 08PP](https://stacks.math.columbia.edu/tag/08PP)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory Opposite Simplicial
+open _root_.CategoryTheory Opposite Simplicial
 
 namespace CommAlgCat
+open scoped _root_.CommAlgCat
 
 
 /-- A family of equalities between the terms of two simplicial objects which is compatible with
@@ -61,7 +63,7 @@ private noncomputable def simplicialIsoOfFaces
         eqToHom (hObj (⦋n⦌)) ≫ G.map (SimplexCategory.σ i).op) : F ≅ G := by
   refine NatIso.ofComponents (fun n => eqToIso (hObj n.unop)) ?_
   intro i j f
-  have h := SimplicialObject.naturality_of_δ_σ (U := F) (U' := G)
+  have h := CategoryTheory.SimplicialObject.naturality_of_δ_σ (U := F) (U' := G)
     (fun n => eqToHom (hObj (⦋n⦌))) hδ hσ f.unop
   have hi : (⦋i.unop.len⦌ : SimplexCategory) = i.unop := SimplexCategory.mk_len i.unop
   have hj : (⦋j.unop.len⦌ : SimplexCategory) = j.unop := SimplexCategory.mk_len j.unop
@@ -81,16 +83,16 @@ noncomputable def slicePolynomialComonad : Comonad (Over B) :=
     (adj.{u, v} A)).toComonad
 
 private theorem sliceIterate_forget (n : ℕ) (Y : Over B) :
-    (Over.forget B).obj (((slicePolynomialComonad A B).toFunctor.iterate n).obj Y) =
-      ((polynomialComonad A).toFunctor.iterate n).obj Y.left := by
+    (Over.forget B).obj (((CategoryTheory.Functor.iterate (slicePolynomialComonad A B).toFunctor n)).obj Y) =
+      ((CategoryTheory.Functor.iterate (polynomialComonad A).toFunctor n)).obj Y.left := by
   induction n with
-  | zero => simp [Functor.iterate]
+  | zero => simp [CategoryTheory.Functor.iterate]
   | succ n ih =>
-      simp only [Functor.iterate]
+      simp only [CategoryTheory.Functor.iterate]
       change (Over.forget B).obj ((slicePolynomialComonad A B).toFunctor.obj
-        (((slicePolynomialComonad A B).toFunctor.iterate n).obj Y)) =
+        (((CategoryTheory.Functor.iterate (slicePolynomialComonad A B).toFunctor n)).obj Y)) =
         (polynomialComonad A).toFunctor.obj
-          (((polynomialComonad A).toFunctor.iterate n).obj Y.left)
+          (((CategoryTheory.Functor.iterate (polynomialComonad A).toFunctor n)).obj Y.left)
       exact congrArg (polynomialComonad A).toFunctor.obj ih
 
 private abbrev sliceForget_square :
@@ -106,7 +108,7 @@ private theorem sliceForget_obj_cast (Y : Over B) :
 private theorem sliceIterate_succ_forget (n : ℕ) (Y : Over B) :
     sliceIterate_forget A B (n + 1) Y =
       (congrArg (fun K : Over B ⥤ CommAlgCat A =>
-          K.obj (((slicePolynomialComonad A B).toFunctor.iterate n).obj Y))
+          K.obj (((CategoryTheory.Functor.iterate (slicePolynomialComonad A B).toFunctor n)).obj Y))
         (sliceForget_square A B)).trans
         (congrArg (fun Z : CommAlgCat A => (polynomialComonad A).toFunctor.obj Z)
           (sliceIterate_forget A B n Y)) := Subsingleton.elim _ _
@@ -114,7 +116,7 @@ private theorem sliceIterate_succ_forget (n : ℕ) (Y : Over B) :
 private theorem sliceIterate_succ_cast (n : ℕ) (Y : Over B) :
     eqToHom (sliceIterate_forget A B (n + 1) Y) =
       eqToHom (congrArg (fun K : Over B ⥤ CommAlgCat A =>
-        K.obj (((slicePolynomialComonad A B).toFunctor.iterate n).obj Y))
+        K.obj (((CategoryTheory.Functor.iterate (slicePolynomialComonad A B).toFunctor n)).obj Y))
         (sliceForget_square A B)) ≫
       (polynomialComonad A).toFunctor.map
         (eqToHom (sliceIterate_forget A B n Y)) := by
@@ -132,12 +134,12 @@ private theorem forget_map_sliceFunctor_map {X Z : Over B} (f : X ⟶ Z) :
 
 private theorem sliceFace_forget_zero (n : ℕ) (Y : Over B) :
     (Over.forget B).map
-        ((Godement.face (slicePolynomialComonad A B).ε (n + 1) 0).app Y) ≫
+        ((CategoryTheory.Godement.face (slicePolynomialComonad A B).ε (n + 1) 0).app Y) ≫
       eqToHom (sliceIterate_forget A B (n + 1) Y) =
     eqToHom (sliceIterate_forget A B (n + 2) Y) ≫
-      (Godement.face (polynomialComonad A).ε (n + 1) 0).app Y.left := by
-  simp only [Godement.face, Fin.cases_zero, Functor.whiskerLeft_app]
-  let Z := (((slicePolynomialComonad A B).toFunctor.iterate (n + 1)).obj Y)
+      (CategoryTheory.Godement.face (polynomialComonad A).ε (n + 1) 0).app Y.left := by
+  simp only [CategoryTheory.Godement.face, Fin.cases_zero, Functor.whiskerLeft_app]
+  let Z := (((CategoryTheory.Functor.iterate (slicePolynomialComonad A B).toFunctor (n + 1))).obj Y)
   let hsquare : (slicePolynomialComonad A B).toFunctor ⋙ Over.forget B =
       Over.forget B ⋙ (polynomialComonad A).toFunctor := rfl
   let hbase := congrArg (fun K : Over B ⥤ CommAlgCat A => K.obj Z) hsquare
@@ -152,12 +154,12 @@ private theorem sliceFace_forget_zero (n : ℕ) (Y : Over B) :
     rfl
   have hR : eqToHom (sliceIterate_forget A B (n + 2) Y) ≫
       (polynomialComonad A).ε.app
-        (((polynomialComonad A).toFunctor.iterate (n + 1)).obj Y.left) =
+        (((CategoryTheory.Functor.iterate (polynomialComonad A).toFunctor (n + 1))).obj Y.left) =
       eqToHom hbase ≫
         (polynomialComonad A).toFunctor.map
           (eqToHom (sliceIterate_forget A B (n + 1) Y)) ≫
         (polynomialComonad A).ε.app
-          (((polynomialComonad A).toFunctor.iterate (n + 1)).obj Y.left) := by
+          (((CategoryTheory.Functor.iterate (polynomialComonad A).toFunctor (n + 1))).obj Y.left) := by
     rw [sliceIterate_succ_cast A B (n + 1) Y, Category.assoc]
   rw [hc, hR]
   have hn := (polynomialComonad A).ε.naturality
@@ -165,10 +167,10 @@ private theorem sliceFace_forget_zero (n : ℕ) (Y : Over B) :
   cat_disch
 
 private theorem sliceFace_forget (n : ℕ) (i : Fin (n + 1)) (Y : Over B) :
-    (Over.forget B).map ((Godement.face (slicePolynomialComonad A B).ε n i).app Y) ≫
+    (Over.forget B).map ((CategoryTheory.Godement.face (slicePolynomialComonad A B).ε n i).app Y) ≫
       eqToHom (sliceIterate_forget A B n Y) =
     eqToHom (sliceIterate_forget A B (n + 1) Y) ≫
-      (Godement.face (polynomialComonad A).ε n i).app Y.left := by
+      (CategoryTheory.Godement.face (polynomialComonad A).ε n i).app Y.left := by
   induction n generalizing Y with
   | zero =>
       fin_cases i
@@ -179,7 +181,7 @@ private theorem sliceFace_forget (n : ℕ) (i : Fin (n + 1)) (Y : Over B) :
       cases i using Fin.cases with
       | zero => exact sliceFace_forget_zero A B n Y
       | succ i =>
-          simp only [Godement.face, Fin.cases_succ, Functor.whiskerRight_app]
+          simp only [CategoryTheory.Godement.face, Fin.cases_succ, Functor.whiskerRight_app]
           have hi := congrArg ((polynomialComonad A).toFunctor.map) (ih i Y)
           rw [forget_map_sliceFunctor_map, sliceIterate_succ_eqToHom A B n,
             sliceIterate_succ_eqToHom A B (n + 1)]
@@ -188,24 +190,24 @@ private theorem sliceFace_forget (n : ℕ) (i : Fin (n + 1)) (Y : Over B) :
 
 private theorem sliceDegeneracy_forget_zero (n : ℕ) (Y : Over B) :
     (Over.forget B).map
-      ((Godement.degeneracy (slicePolynomialComonad A B).δ n 0).app Y) ≫
+      ((CategoryTheory.Godement.degeneracy (slicePolynomialComonad A B).δ n 0).app Y) ≫
       eqToHom (sliceIterate_forget A B (n + 2) Y) =
     eqToHom (sliceIterate_forget A B (n + 1) Y) ≫
-      (Godement.degeneracy (polynomialComonad A).δ n 0).app Y.left := by
-  simp only [Godement.Prep.degeneracy_zero, Functor.whiskerLeft_app]
+      (CategoryTheory.Godement.degeneracy (polynomialComonad A).δ n 0).app Y.left := by
+  simp only [CategoryTheory.Godement.Prep.degeneracy_zero, Functor.whiskerLeft_app]
   have hδ : (Over.forget B).map ((slicePolynomialComonad A B).δ.app
-      (((slicePolynomialComonad A B).toFunctor.iterate n).obj Y)) =
+      (((CategoryTheory.Functor.iterate (slicePolynomialComonad A B).toFunctor n)).obj Y)) =
       (polynomialComonad A).δ.app
-        ((Over.forget B).obj (((slicePolynomialComonad A B).toFunctor.iterate n).obj Y)) := rfl
+        ((Over.forget B).obj (((CategoryTheory.Functor.iterate (slicePolynomialComonad A B).toFunctor n)).obj Y)) := rfl
   rw [hδ, sliceIterate_succ_eqToHom A B (n + 1), sliceIterate_succ_eqToHom A B n]
   exact ((polynomialComonad A).δ.naturality (eqToHom (sliceIterate_forget A B n Y))).symm
 
 private theorem sliceDegeneracy_forget (n : ℕ) (i : Fin (n + 1)) (Y : Over B) :
     (Over.forget B).map
-      ((Godement.degeneracy (slicePolynomialComonad A B).δ n i).app Y) ≫
+      ((CategoryTheory.Godement.degeneracy (slicePolynomialComonad A B).δ n i).app Y) ≫
       eqToHom (sliceIterate_forget A B (n + 2) Y) =
     eqToHom (sliceIterate_forget A B (n + 1) Y) ≫
-      (Godement.degeneracy (polynomialComonad A).δ n i).app Y.left := by
+      (CategoryTheory.Godement.degeneracy (polynomialComonad A).δ n i).app Y.left := by
   induction n generalizing Y with
   | zero =>
       fin_cases i
@@ -214,7 +216,7 @@ private theorem sliceDegeneracy_forget (n : ℕ) (i : Fin (n + 1)) (Y : Over B) 
       cases i using Fin.cases with
       | zero => exact sliceDegeneracy_forget_zero A B (n + 1) Y
       | succ i =>
-          simp only [Godement.degeneracy, Fin.cases_succ, Functor.whiskerRight_app]
+          simp only [CategoryTheory.Godement.degeneracy, Fin.cases_succ, Functor.whiskerRight_app]
           have hi := congrArg ((polynomialComonad A).toFunctor.map) (ih i Y)
           rw [forget_map_sliceFunctor_map, sliceIterate_succ_eqToHom A B (n + 1),
             sliceIterate_succ_eqToHom A B (n + 2)]
@@ -226,18 +228,18 @@ polynomial comonad on algebras over `B`. -/
 def IsSliceStandardEndofunctor
     (X : SimplicialObject.Augmented (Over B ⥤ Over B)) : Prop :=
   ∃ (h : ∀ n : ℕ, X.left.obj (op ⦋n⦌) =
-      ((slicePolynomialComonad A B).toFunctor.iterate (n + 1)))
+      ((CategoryTheory.Functor.iterate (slicePolynomialComonad A B).toFunctor (n + 1))))
     (hX : X.right = (𝟭 (Over B) : Over B ⥤ Over B)),
     (∀ (n : ℕ) (j : Fin (n + 2)),
       X.left.δ j = eqToHom (h (n + 1)) ≫
-        Godement.face (slicePolynomialComonad A B).ε (n + 1) j ≫
+        CategoryTheory.Godement.face (slicePolynomialComonad A B).ε (n + 1) j ≫
           eqToHom (h n).symm) ∧
     (∀ (n : ℕ) (j : Fin (n + 1)),
       X.left.σ j = eqToHom (h n) ≫
-        Godement.degeneracy (slicePolynomialComonad A B).δ n j ≫
+        CategoryTheory.Godement.degeneracy (slicePolynomialComonad A B).δ n j ≫
           eqToHom (h (n + 1)).symm) ∧
     X.hom.app (op ⦋0⦌) = eqToHom (h 0) ≫
-      Godement.face (slicePolynomialComonad A B).ε 0 0 ≫ eqToHom hX.symm
+      CategoryTheory.Godement.face (slicePolynomialComonad A B).ε 0 0 ≫ eqToHom hX.symm
 
 /-- The comonad of the lifted adjunction has a standard augmented simplicial
 endofunctor in the category of algebras over `B`. -/
@@ -305,7 +307,7 @@ private theorem sliceStandardResolution_augmentation_comm
   rw [comp_eqToHom_iff] at hb
   have hp : eqToHom (rfl : CommAlgCat.of A (MvPolynomial B A) = _) ≫
       CommAlgCat.ofHom (MvPolynomial.aeval (id : B → B)) =
-        (Godement.face (polynomialComonad A).ε 0 0).app (Over.mk (𝟙 B)).left := by
+        (CategoryTheory.Godement.face (polynomialComonad A).ε 0 0).app (Over.mk (𝟙 B)).left := by
     apply CommAlgCat.hom_ext
     with_unfolding_all rfl
   rw [hAug, standardResolution_augmentation]
@@ -363,3 +365,4 @@ theorem sliceStandardResolution_iso
 end CommAlgCat
 
 end
+end Stacks

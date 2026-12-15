@@ -58,11 +58,12 @@ morphism is exact and preserves injectives ([Stacks, Tag 03F3]) and `Γ(W, j_{Y,
 * [Stacks Project, Tag 03F3](https://stacks.math.columbia.edu/tag/03F3)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.modulePushforward_additive
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe v₁ v₂ u₁ u₂ u w
 
@@ -259,6 +260,7 @@ end PushforwardMayerVietoris
 end CategoryTheory
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 open CategoryTheory.PushforwardMayerVietoris
 
@@ -270,7 +272,7 @@ attribute [local instance] etaleModulePullback_additive
 
 attribute [local instance] hasInjectiveResolutions_modules enoughInjectives_modules
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-! ### Cohomology of a restriction, read on the ambient space -/
 
@@ -288,12 +290,12 @@ def rightDerivedGlobalSectionsAbRestrictPushIso (F : Modules.{u, u} B S hS W.obj
       ((globalSectionsAb B S hS Y).rightDerived n).obj
         ((etaleModulePullback.{u, u} B S hS j hj).obj F) :=
   have := preservesInjectiveObjects_etaleModulePullback B S hS j hj
-  (Functor.rightDerivedIsoOfNatIso
+  (CategoryTheory.Functor.rightDerivedIsoOfNatIso
       (Functor.associator _ _ _ ≪≫ Functor.isoWhiskerLeft _
         (globalSectionsModulePushforwardIso B S hS j)) n).app F ≪≫
     Stacks.RightDerivedComp.objIso (etaleModulePullback.{u, u} B S hS j hj)
       (injectiveResolution F)
-      (fun m hm => Functor.isZero_rightDerived_of_exact _ F m hm) (globalSectionsAb B S hS Y) n
+      (fun m hm => CategoryTheory.Functor.isZero_rightDerived_of_exact _ F m hm) (globalSectionsAb B S hS Y) n
 
 end Restriction
 
@@ -337,3 +339,5 @@ end Square
 
 end AlgebraicGeometry.Space
 
+end
+end Stacks

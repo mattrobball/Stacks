@@ -87,8 +87,8 @@ with `-n - 1 < d`,
 `Rⁿ f_* 𝒪(d) ≅ Hom_{𝒪_S}((𝒪_S[T₀, …, Tₙ])_{-n-1-d}, 𝒪_S)`. -/
 def rightDerivedPlusTopIsoDualBaseDegreeSheaf_of_lt (m : ℕ) (S : Scheme.{u}) {d : ℤ}
     (hd : -((m + 1 : ℕ) : ℤ) - 1 < d) :
-    (((Scheme.Modules.pushforward (projectiveSpaceOver (m + 1) S ↘ S)).rightDerivedPlus
-        ((m + 1 : ℕ) : ℤ)).obj (twistOver (m + 1) S d)) ≅
+    (((CategoryTheory.Functor.rightDerivedPlus (Scheme.Modules.pushforward (projectiveSpaceOver (m + 1) S ↘ S))
+        ((m + 1 : ℕ) : ℤ))).obj (twistOver (m + 1) S d)) ≅
       dualSheaf (baseDegreeSheaf (m + 1) S (-((m + 1 : ℕ) : ℤ) - 1 - d)) :=
   (isZero_rightDerivedPlus_pushforward_twistOver_top_of_lt m S hd).isoZero ≪≫
     (isZero_dualSheaf_baseDegreeSheaf_of_neg (m + 1) S
@@ -100,8 +100,8 @@ twists: for `W` affine, for `n = m + 1 ≥ 1` and for every integer `d`,
 `Rⁿ f_* 𝒪(d) ≅ Hom_{𝒪_W}((𝒪_W[T₀, …, Tₙ])_{-n-1-d}, 𝒪_W)`. -/
 def rightDerivedPlusTopIsoDualBaseDegreeSheaf_of_isAffine (m : ℕ) (W : Scheme.{u}) [IsAffine W]
     (d : ℤ) :
-    (((Scheme.Modules.pushforward (projectiveSpaceOver (m + 1) W ↘ W)).rightDerivedPlus
-        ((m + 1 : ℕ) : ℤ)).obj (twistOver (m + 1) W d)) ≅
+    (((CategoryTheory.Functor.rightDerivedPlus (Scheme.Modules.pushforward (projectiveSpaceOver (m + 1) W ↘ W))
+        ((m + 1 : ℕ) : ℤ))).obj (twistOver (m + 1) W d)) ≅
       dualSheaf (baseDegreeSheaf (m + 1) W (-((m + 1 : ℕ) : ℤ) - 1 - d)) :=
   rightDerivedPlusPushforwardTwistOverTopIso m W d ≪≫
     (dualBaseDegreeSheafIso (m + 1) W (-((m + 1 : ℕ) : ℤ) - 1 - d)).symm

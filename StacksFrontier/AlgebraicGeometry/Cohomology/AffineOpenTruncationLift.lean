@@ -43,17 +43,19 @@ for `a ≤ 1`; the statement is therefore given at `a ≤ 1` and specialised to 
 * [Stacks Project, Tag 08HE](https://stacks.math.columbia.edu/tag/08HE)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Pretriangulated Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.Pretriangulated Opposite
 
 universe u
 
 attribute [local instance] HasDerivedCategory.standard
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
-variable (X : Scheme.{u}) (F : DerivedCategory X.Modules)
+variable (X : AlgebraicGeometry.Scheme.{u}) (F : DerivedCategory X.Modules)
 
 /-- **The cohomology of a truncation from above is quasi-coherent**, in the `τ^{<a}` spelling.
 This is `AlgebraicGeometry.isQuasicoherent_homology_truncLE` read through
@@ -84,10 +86,10 @@ theorem exists_lift_truncGEπ_cofan_of_isAffineOpen
     (hF : ∀ q : ℤ, ((DerivedCategory.homologyFunctor X.Modules q).obj F).IsQuasicoherent)
     (U : X.Opens) (hU : U ∈ X.affineOpens) (a : ℤ) (ha : a ≤ 1) {ι : Type*}
     (c : Cofan (fun _ : ι =>
-      Stacks.Sites.ExtensionByZero.singleExtensionByZeroUnit X.zariskiRingedSite U))
+      Stacks.Sites.ExtensionByZero.singleExtensionByZeroUnit (AlgebraicGeometry.Scheme.zariskiRingedSite X) U))
     (hc : IsColimit c) (g : c.pt ⟶ (DerivedCategory.TStructure.t.truncGE a).obj F) :
     ∃ f : c.pt ⟶ F, f ≫ (DerivedCategory.TStructure.t.truncGEπ a).app F = g :=
-  Triangulated.TStructure.exists_lift_truncGEπ_of_subsingleton
+  CategoryTheory.Triangulated.TStructure.exists_lift_truncGEπ_of_subsingleton
     (DerivedCategory.TStructure.t (C := X.Modules)) a F c.pt g
     (subsingleton_hom_cofan_singleExtensionByZeroUnit_of_isAffineOpen X
       ((DerivedCategory.TStructure.t.truncLT a).obj F)
@@ -108,7 +110,7 @@ theorem exists_lift_truncGEπ_zero_cofan_of_isAffineOpen
     (hF : ∀ q : ℤ, ((DerivedCategory.homologyFunctor X.Modules q).obj F).IsQuasicoherent)
     (U : X.Opens) (hU : U ∈ X.affineOpens) {ι : Type*}
     (c : Cofan (fun _ : ι =>
-      Stacks.Sites.ExtensionByZero.singleExtensionByZeroUnit X.zariskiRingedSite U))
+      Stacks.Sites.ExtensionByZero.singleExtensionByZeroUnit (AlgebraicGeometry.Scheme.zariskiRingedSite X) U))
     (hc : IsColimit c) (g : c.pt ⟶ (DerivedCategory.TStructure.t.truncGE 0).obj F) :
     ∃ f : c.pt ⟶ F, f ≫ (DerivedCategory.TStructure.t.truncGEπ 0).app F = g :=
   exists_lift_truncGEπ_cofan_of_isAffineOpen X F hF U hU 0 (by omega) c hc g
@@ -116,3 +118,4 @@ theorem exists_lift_truncGEπ_zero_cofan_of_isAffineOpen
 end AlgebraicGeometry
 
 end
+end Stacks

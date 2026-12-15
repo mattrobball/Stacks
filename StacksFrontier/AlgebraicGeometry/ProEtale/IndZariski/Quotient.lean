@@ -30,6 +30,7 @@ isomorphism. The algebra structure of `B ⧸ I·B` over `A ⧸ I` is Mathlib's i
 * [Stacks Project, Tag 096P](https://stacks.math.columbia.edu/tag/096P)
 -/
 
+namespace Stacks
 @[expose] public section
 
 namespace AlgebraicGeometry.ProEtale
@@ -49,3 +50,4 @@ theorem isIndZariski_quotient (A : Type u) (B : Type v) [CommRing A] [CommRing B
 end AlgebraicGeometry.ProEtale
 
 end
+end Stacks

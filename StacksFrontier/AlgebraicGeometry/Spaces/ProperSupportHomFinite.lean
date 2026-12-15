@@ -46,19 +46,21 @@ multiplication by the functions pulled back from `V`.
 * [Stacks Project, Tag 0CZI](https://stacks.math.columbia.edu/tag/0CZI)
 -/
 
+namespace Stacks
 attribute [local instance 10000] AlgebraicGeometry.Space.modules_abelian
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsLocallyBijective
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite Stacks.Cohomology.SiteModules
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.Opposite Stacks.Cohomology.SiteModules
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-- **The inverse image of modules commutes with multiplication by pulled-back functions.** For
 `f : X ⟶ Y`, `h : Y ⟶ T` with `T` an object of the site, an `𝒪_Y`-module `M` and a function `x`
@@ -94,7 +96,7 @@ theorem modulePullback_linear_objectRingHom (V : BigFppfOver B S hS)
     (fun a M => modulePullback_map_globalSmul_pullbackToGlobalFunctions f h M a)
 
 /-- An object placed in degree zero is cohomologically bounded above. -/
-theorem _root_.DerivedCategoryB.isBoundedAbove_singleFunctor_obj {A : Type*} [Category A]
+theorem _root_.Stacks.DerivedCategoryB.isBoundedAbove_singleFunctor_obj {A : Type*} [Category A]
     [Abelian A] [HasDerivedCategory A] (M : A) :
     DerivedCategoryB.IsBoundedAbove ((DerivedCategory.singleFunctor A 0).obj M) :=
   ⟨0, fun _ hn => DerivedCategory.isZero_of_isLE _ 0 _ hn⟩
@@ -105,8 +107,8 @@ algebraic spaces locally of finite type, and `M`, `N` coherent `𝒪_X`-modules 
 `N` proper over `V`. Then `Hom_{𝒪_X}(M, N)` is a finite `Γ(V, 𝒪_V)`-module, the functions on `V`
 acting through `f`. -/
 theorem moduleFinite_hom_of_hasProperSupport_toAffineObject (V : BigFppfOver B S hS)
-    (hV : IsAffine ((BigFppfOver.toScheme B S hS).obj V))
-    [IsLocallyNoetherian ((BigFppfOver.toScheme B S hS).obj V)] {X : AlgebraicSpaces B S hS}
+    (hV : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj V))
+    [AlgebraicGeometry.IsLocallyNoetherian ((BigFppfOver.toScheme B S hS).obj V)] {X : AlgebraicSpaces B S hS}
     (f : X ⟶ schemeSpace V) (hf : IsLocallyOfFiniteType B S hS f.hom)
     (M N : Modules.{u, u} B S hS X.obj X.property) (hM : IsCoherent B S hS X.obj X.property M)
     (hN : IsCoherent B S hS X.obj X.property N)
@@ -118,11 +120,11 @@ theorem moduleFinite_hom_of_hasProperSupport_toAffineObject (V : BigFppfOver B S
     Module.Finite Γ((BigFppfOver.toScheme B S hS).obj V, ⊤) (M ⟶ N) := by
   have : IsNoetherianRing Γ((BigFppfOver.toScheme B S hS).obj V, ⊤) :=
     have := hV
-    IsLocallyNoetherian.component_noetherian ⟨⊤, isAffineOpen_top _⟩
+    AlgebraicGeometry.IsLocallyNoetherian.component_noetherian ⟨⊤, AlgebraicGeometry.isAffineOpen_top _⟩
   have hVN : HasEtaleLocalProperty B S hS (yoneda.obj V)
-      (fun T : Scheme.{u} => IsLocallyNoetherian T) :=
+      (fun T : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsLocallyNoetherian T) :=
     hasEtaleLocalProperty_of_representable B S hS _ _ V (Iso.refl _) inferInstance
-  have hXN : HasEtaleLocalProperty B S hS X.obj (fun T : Scheme.{u} => IsLocallyNoetherian T) :=
+  have hXN : HasEtaleLocalProperty B S hS X.obj (fun T : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsLocallyNoetherian T) :=
     isLocallyNoetherian_of_isLocallyOfFiniteType B S hS X.property (schemeSpace
         V).property f.hom hf hVN
   have hNft : SheafOfModules.IsFiniteTypeOnSite N :=
@@ -134,7 +136,7 @@ theorem moduleFinite_hom_of_hasProperSupport_toAffineObject (V : BigFppfOver B S
     (Stacks.SheafOfModules.presheaf_isFiniteType_of_isFiniteTypeOnSite N hNft)
   let G : Modules.{u, u} B S hS (closedSubspaceToSpace B S hS X Z).obj
       (closedSubspaceToSpace B S hS X Z).property := hex.choose_spec.choose
-  have hGqc : G.IsQuasicoherentOnSite := hex.choose_spec.choose_spec.1
+  have hGqc : (SheafOfModules.IsQuasicoherentOnSite G) := hex.choose_spec.choose_spec.1
   let e : (modulePushforward B S hS i).obj G ≅ N := hex.choose_spec.choose_spec.2.some
   have hG : IsCoherent B S hS (closedSubspaceToSpace B S hS X Z).obj
       (closedSubspaceToSpace B S hS X Z).property G :=
@@ -145,11 +147,11 @@ theorem moduleFinite_hom_of_hasProperSupport_toAffineObject (V : BigFppfOver B S
     (isProper_schemeTheoreticSupport_iff_isProperOver B S hS X (schemeSpace V) f.hom hf N
       hN.toIsQuasicoherentOnSite hNft hsupp.1).2 hsupp.2
   have hZN : HasEtaleLocalProperty B S hS (closedSubspaceToSpace B S hS X Z).obj
-      (fun T : Scheme.{u} => IsLocallyNoetherian T) :=
+      (fun T : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsLocallyNoetherian T) :=
     isLocallyNoetherian_of_isLocallyOfFiniteType B S hS (closedSubspaceToSpace B S hS X Z).property
       (schemeSpace V).property g.hom hg.2.1.1 hVN
   have : Fact (HasEtaleLocalProperty B S hS (closedSubspaceToSpace B S hS X Z).obj
-      (fun T : Scheme.{u} => IsLocallyNoetherian T)) := ⟨hZN⟩
+      (fun T : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsLocallyNoetherian T)) := ⟨hZN⟩
   have hiM : IsCoherent B S hS (closedSubspaceToSpace B S hS X Z).obj
       (closedSubspaceToSpace B S hS X Z).property ((modulePullback B S hS i).obj M) :=
     isCoherent_modulePullback B S hS i M hM
@@ -202,3 +204,4 @@ theorem moduleFinite_hom_of_hasProperSupport_toAffineObject (V : BigFppfOver B S
 end AlgebraicGeometry.Space
 
 end
+end Stacks

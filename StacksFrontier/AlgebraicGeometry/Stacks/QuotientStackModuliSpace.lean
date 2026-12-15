@@ -49,15 +49,17 @@ and the same holds in a full subcategory of the algebraic spaces (Stacks 0DUI, n
 * [Stacks Project, Tag 0DUI](https://stacks.math.columbia.edu/tag/0DUI)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 universe v w v' w' u
 
-variable {C : BigFppfSite.{u}} {S : Scheme.{u}} {hS : C.Contains S}
+variable {C : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : C.Contains S}
   {B : AlgebraicSpaces C S hS}
 
 /-! ### The terminal algebraic space -/
@@ -79,14 +81,14 @@ category attached to a presheaf of sets which are joined by a 2-morphism are equ
 theorem basedFunctor_eq_of_basedNatTrans {𝒳 : BasedCategory.{v, w} (BigFppfOver C S hS)}
     {F : (BigFppfOver C S hS)ᵒᵖ ⥤ Type u}
     {a b : 𝒳 ⥤ᵇ (fibredCategory C S hS F).val} (η : BasedNatTrans a b) : a = b := by
-  have : (fibredCategory C S hS F).val.p.IsFiberedInSets :=
-    inferInstanceAs (PresheafOfCategories.discreteProjection F).IsFiberedInSets
-  refine BasedCategory.BasedFunctor.ext' (Functor.IsFiberedInSets.eq_of_obj_eq
+  have : (CategoryTheory.Functor.IsFiberedInSets (fibredCategory C S hS F).val.p) :=
+    inferInstanceAs (CategoryTheory.Functor.IsFiberedInSets (CategoryTheory.PresheafOfCategories.discreteProjection F))
+  refine CategoryTheory.BasedCategory.BasedFunctor.ext' (CategoryTheory.Functor.IsFiberedInSets.eq_of_obj_eq
     𝒳.p (fibredCategory C S hS F).val.p _ _ a.w b.w fun x => ?_)
   have := η.isHomLift' x
   have : (fibredCategory C S hS F).val.p.IsHomLift (𝟙 (𝒳.p.obj x)) (𝟙 (b.obj x)) :=
     IsHomLift.id (BasedFunctor.w_obj b x)
-  exact (Functor.IsFiberedInSets.eq_of_isHomLift (fibredCategory C S hS F).val.p
+  exact (CategoryTheory.Functor.IsFiberedInSets.eq_of_isHomLift (fibredCategory C S hS F).val.p
     (𝟙 (𝒳.p.obj x)) (η.toNatTrans.app x) (𝟙 (b.obj x))).choose
 
 /-- If two 1-morphisms `a b : 𝒳 ⟶ 𝒴` are joined by a 2-morphism, then their composites with a
@@ -123,7 +125,7 @@ abbrev IsBasedCategoricalModuliSpaceIn {𝒵 : BasedCategory.{v, w} (BigFppfOver
 there is a unique `h : Y ⟶ W` with `f ∘ h ≅ g` if and only if there is a unique `h : Y ⟶ W` with
 `f ∘ h = g` as 1-morphisms of based categories. -/
 theorem existsUnique_factorization_iff
-    {𝒳 : CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver C S hS)}
+    {𝒳 : CategoryTheory.CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver C S hS)}
     {Y W : AlgebraicSpaces C S hS} (f : 𝒳 ⟶ fibredCategory C S hS Y.obj)
     (g : 𝒳 ⟶ fibredCategory C S hS W.obj) :
     (∃! h : Y ⟶ W, Nonempty (f ≫ (associatedMap C S hS h.hom).val ≅ g)) ↔
@@ -136,7 +138,7 @@ theorem existsUnique_factorization_iff
 `AlgebraicGeometry.Stack.IsBasedCategoricalModuliSpace` of the underlying 1-morphism of based
 categories. -/
 theorem isCategoricalModuliSpace_iff_forall_basedFunctor
-    {𝒳 : CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver C S hS)}
+    {𝒳 : CategoryTheory.CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver C S hS)}
     (Y : AlgebraicSpaces C S hS) (f : 𝒳 ⟶ fibredCategory C S hS Y.obj) :
     IsCategoricalModuliSpace C S hS Y f ↔ IsBasedCategoricalModuliSpace Y f.hom :=
   ⟨fun hf W g =>
@@ -147,7 +149,7 @@ theorem isCategoricalModuliSpace_iff_forall_basedFunctor
 `AlgebraicGeometry.Stack.IsBasedCategoricalModuliSpaceIn` of the underlying 1-morphism of based
 categories. -/
 theorem isCategoricalModuliSpaceIn_iff_forall_basedFunctor
-    {𝒳 : CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver C S hS)}
+    {𝒳 : CategoryTheory.CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver C S hS)}
     (P : AlgebraicSpaces C S hS → Prop) (Y : AlgebraicSpaces C S hS)
     (f : 𝒳 ⟶ fibredCategory C S hS Y.obj) :
     IsCategoricalModuliSpaceIn C S hS P Y f ↔ IsBasedCategoricalModuliSpaceIn P Y f.hom :=
@@ -176,7 +178,7 @@ theorem restrictedMorphism_comp_associatedMap (G : GroupoidInAlgebraicSpaces C S
     rfl
   have he := congrArg
     (fun θ : (fibredCategory C S hS G.objects.obj).val ⥤ᵇ (fibredCategory C S hS W.obj).val =>
-      PresheafOfCategories.natTransOfBasedFunctor θ.toFunctor θ.w) e
+      CategoryTheory.PresheafOfCategories.natTransOfBasedFunctor θ.toFunctor θ.w) e
   rwa [natTransOfBasedFunctor_associatedMap, natTransOfBasedFunctor_associatedMap] at he
 
 /-! ### Categorical moduli spaces and categorical quotients -/
@@ -324,3 +326,4 @@ end Comparison
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

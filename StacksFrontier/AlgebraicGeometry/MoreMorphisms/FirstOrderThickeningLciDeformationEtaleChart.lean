@@ -58,7 +58,7 @@ with `X = U` and `X' = U'`.
 @[expose] public noncomputable section
 
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits
-open RingedSpaceModuleAdjunction
+open _root_.Stacks.RingedSpaceModuleAdjunction
 open Stacks.Immersion
 
 universe u
@@ -70,15 +70,15 @@ variable {Z ZV : Scheme.{u}} (a : ZV ⟶ Z)
 /-- **Monomorphy of a map of modules descends along a flat surjective morphism.** Monomorphy is
 stalkwise, the stalk of the pullback at `z'` is injective exactly when the stalk of the map at
 `a z'` is, and every point of `Z` is such an image. -/
-theorem mono_of_mono_pullback_of_surjective [Flat a] [Surjective a] {M N : Z.Modules}
+theorem _root_.Stacks.AlgebraicGeometry.Scheme.Modules.mono_of_mono_pullback_of_surjective [Flat a] [Surjective a] {M N : Z.Modules}
     (φ : M ⟶ N) (h : Mono ((Scheme.Modules.pullback a).map φ)) : Mono φ := by
-  refine (SheafOfModules.mono_iff_injective_stalkMap _).2 fun z ↦ ?_
+  refine (Stacks.AlgebraicGeometry.SheafOfModules.mono_iff_injective_stalkMap _).2 fun z ↦ ?_
   obtain ⟨z', rfl⟩ := a.surjective z
-  exact (injective_stalkMap_modulePullback_iff a φ z').1
-    ((SheafOfModules.mono_iff_injective_stalkMap _).1 h z')
+  exact (Stacks.AlgebraicGeometry.injective_stalkMap_modulePullback_iff a φ z').1
+    ((Stacks.AlgebraicGeometry.SheafOfModules.mono_iff_injective_stalkMap _).1 h z')
 
 /-- A surjective étale morphism is, on its own, an fpqc covering of its target. -/
-theorem singleton_mem_fpqcPrecoverage [Etale a] [Surjective a] :
+theorem _root_.Stacks.AlgebraicGeometry.Scheme.Modules.singleton_mem_fpqcPrecoverage [Etale a] [Surjective a] :
     Presieve.singleton a ∈ Scheme.fpqcPrecoverage Z := by
   have hE : Presieve.singleton a ∈ Scheme.precoverage @Etale Z :=
     (Scheme.singleton_mem_precoverage_iff (P := @Etale) a).2 ⟨a.surjective, inferInstance⟩
@@ -90,24 +90,24 @@ theorem singleton_mem_fpqcPrecoverage [Etale a] [Surjective a] :
 is a left adjoint, so it carries the cokernel of `φ` to the cokernel of the pullback of `φ`, and
 [Stacks Project, Tag 05B2] descends finite local freeness along the one-member fpqc covering
 `{a}`. -/
-theorem isFiniteLocallyFree_cokernel_of_pullback [Etale a] [Surjective a] {M N : Z.Modules}
+theorem _root_.Stacks.AlgebraicGeometry.Scheme.Modules.isFiniteLocallyFree_cokernel_of_pullback [Etale a] [Surjective a] {M N : Z.Modules}
     [M.IsQuasicoherent] [N.IsQuasicoherent] (φ : M ⟶ N)
-    (h : SheafOfModules.IsFiniteLocallyFree.{u, u, u}
+    (h : Stacks.AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFree.{u, u, u}
       (cokernel ((Scheme.Modules.pullback a).map φ))) :
-    SheafOfModules.IsFiniteLocallyFree.{u, u, u} (cokernel φ) := by
+    Stacks.AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFree.{u, u, u} (cokernel φ) := by
   let 𝒰 : Z.Cover.{u} Scheme.fpqcPrecoverage :=
-    Precoverage.ZeroHypercover.singleton a (singleton_mem_fpqcPrecoverage a)
-  exact isFiniteLocallyFree_of_pullback_fpqcCover (cokernel φ) 𝒰 fun _ ↦
-    @SheafOfModules.IsFiniteLocallyFree.of_iso _ _ _
+    Precoverage.ZeroHypercover.singleton a (Stacks.AlgebraicGeometry.Scheme.Modules.singleton_mem_fpqcPrecoverage a)
+  exact Stacks.AlgebraicGeometry.isFiniteLocallyFree_of_pullback_fpqcCover (cokernel φ) 𝒰 fun _ ↦
+    @Stacks.AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFree.of_iso _ _ _
       (PreservesCokernel.iso (Scheme.Modules.pullback a) φ).symm h
 
 /-- **A monomorphism of quasi-coherent modules on an affine scheme with finite locally free
 cokernel is split.** -/
-theorem nonempty_splitting_of_mono_of_isFiniteLocallyFree_cokernel [IsAffine Z] {M N : Z.Modules}
+theorem _root_.Stacks.AlgebraicGeometry.Scheme.Modules.nonempty_splitting_of_mono_of_isFiniteLocallyFree_cokernel [IsAffine Z] {M N : Z.Modules}
     [M.IsQuasicoherent] [N.IsQuasicoherent] (φ : M ⟶ N) [Mono φ]
-    (h : SheafOfModules.IsFiniteLocallyFree.{u, u, u} (cokernel φ)) :
+    (h : Stacks.AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFree.{u, u, u} (cokernel φ)) :
     Nonempty (ShortComplex.mk φ (cokernel.π φ) (cokernel.condition φ)).Splitting :=
-  @nonempty_splitting_of_shortExact_of_isFiniteLocallyFree Z _ _
+  @Stacks.AlgebraicGeometry.Scheme.Modules.nonempty_splitting_of_shortExact_of_isFiniteLocallyFree Z _ _
     { exact := ShortComplex.exact_of_g_is_cokernel _ (cokernelIsCokernel φ)
       mono_f := ‹Mono φ›
       epi_g := inferInstanceAs (Epi (cokernel.π φ)) }
@@ -124,9 +124,9 @@ first-order thickening `i : X ⟶ X'`, the third term `𝒞_{Z/X}` of the conorm
 first-order thickening, which agrees with `Stacks.Thickenings.universalConormalSheaf` by
 [Stacks Project, Tag 0473]. That sheaf is finite locally free by [Stacks Project, Tag 06B9]. -/
 theorem isFiniteLocallyFree_transitivityConormalShortComplex_X₃_self {Z X X' : Scheme.{u}}
-    (f : Z ⟶ X) [FormallyUnramified f] (hlci : IsLocalCompleteIntersectionMorphism f)
+    (f : Z ⟶ X) [FormallyUnramified f] (hlci : AlgebraicGeometry.IsLocalCompleteIntersectionMorphism f)
     (i : X ⟶ X') (hi : IsFirstOrderThickening i) (tZ : UniversalFirstOrderThickening (f ≫ i)) :
-    SheafOfModules.IsFiniteLocallyFree.{u, u, u}
+    AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFree.{u, u, u}
       (transitivityConormalShortComplex f i tZ (selfUniversalFirstOrderThickening i hi)).X₃ := by
   have hcan : IsIso (UniversalFirstOrderThickening.canonicalMap
       (relativeThickening f i tZ (selfUniversalFirstOrderThickening i hi))
@@ -152,7 +152,7 @@ theorem isFiniteLocallyFree_transitivityConormalShortComplex_X₃_self {Z X X' :
         (UniversalFirstOrderThickening.canonicalMap
           (relativeThickening f i tZ (selfUniversalFirstOrderThickening i hi))
           (universalFirstOrderThickening f)) hsqrel)
-  exact @SheafOfModules.IsFiniteLocallyFree.of_iso Z _ _ e
+  exact @AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFree.of_iso Z _ _ e
     (AlgebraicGeometry.isFiniteLocallyFree_universalConormalSheaf_of_isLocalCompleteIntersection
       f hlci)
 
@@ -199,7 +199,7 @@ theorem exists_finiteLocallyFreeOfRank_deformation_of_etaleChart
     (a : ZV ⟶ Z) [Etale a] [Surjective a] (b : WV ⟶ W) [Etale b] (jV : ZV ⟶ WV)
     (hsq : IsPullback jV a b j)
     (pV : V' ⟶ U') [Flat pV] (iV : XV ⟶ V') (qV : XV ⟶ U) (hX : IsPullback iV qV pV iU)
-    (fV : ZV ⟶ XV) [FormallyUnramified fV] (hlci : IsLocalCompleteIntersectionMorphism fV)
+    (fV : ZV ⟶ XV) [FormallyUnramified fV] (hlci : AlgebraicGeometry.IsLocalCompleteIntersectionMorphism fV)
     (hfV : fV ≫ qV = a ≫ q) (gV : WV ⟶ V')
     (hUniv : IsUniversalFirstOrderThickening (fV ≫ iV) jV gV) (hgV : gV ≫ pV = b ≫ g) :
     ∃ (Z' : Scheme.{u}) (iZ : Z ⟶ Z') (k : Z' ⟶ W), IsFirstOrderThickening iZ ∧
@@ -222,9 +222,9 @@ theorem exists_finiteLocallyFreeOfRank_deformation_of_etaleChart
       (transitivityMap_self fV iV hiV tZ).symm (toShHom_square hcommV)
       (toShHom_square (inclusion_comp_transitivityMap fV iV tZ tY).symm)).trans rfl
   have hSE := transitivityConormalShortComplex_shortExact fV iV tZ tY hlci
-  have hcokT : SheafOfModules.IsFiniteLocallyFree.{u, u, u}
+  have hcokT : AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFree.{u, u, u}
       (cokernel (transitivityConormalLeftMap fV iV tZ tY)) :=
-    @SheafOfModules.IsFiniteLocallyFree.of_iso _ _ _
+    @AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFree.of_iso _ _ _
       (hSE.gIsCokernel.coconePointUniqueUpToIso (colimit.isColimit _))
       (isFiniteLocallyFree_transitivityConormalShortComplex_X₃_self fV hlci iV hiV tZ)
   -- The two factorizations of the conormal map of the composite square.
@@ -246,13 +246,13 @@ theorem exists_finiteLocallyFreeOfRank_deformation_of_etaleChart
     AlgebraicGeometry.SheafOfModules.modulePullback_isQuasicoherent _ _
   have hqc₂ : (immersionConormalSheaf j).IsQuasicoherent :=
     Stacks.Conormal.conormalSheaf_isQuasicoherent j
-  have hφcok : SheafOfModules.IsFiniteLocallyFree.{u, u, u} (cokernel φ) :=
-    @Scheme.Modules.isFiniteLocallyFree_cokernel_of_pullback _ _ a _ _ _ _ hqc₁ hqc₂ φ
-      (@SheafOfModules.IsFiniteLocallyFree.of_iso _ _ _ e.symm hcokT)
+  have hφcok : AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFree.{u, u, u} (cokernel φ) :=
+    @AlgebraicGeometry.Scheme.Modules.isFiniteLocallyFree_cokernel_of_pullback _ _ a _ _ _ _ hqc₁ hqc₂ φ
+      (@AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFree.of_iso _ _ _ e.symm hcokT)
   -- The sequence `0 → q^*𝒞_{U/U'} → 𝒞_{Z/W} → coker φ → 0` splits on the affine `Z`.
   obtain ⟨σ⟩ :=
-    @Scheme.Modules.nonempty_splitting_of_mono_of_isFiniteLocallyFree_cokernel _ _ _ _ hqc₁ hqc₂
-      φ (Scheme.Modules.mono_of_mono_pullback_of_surjective a φ hmono) hφcok
+    @AlgebraicGeometry.Scheme.Modules.nonempty_splitting_of_mono_of_isFiniteLocallyFree_cokernel _ _ _ _ hqc₁ hqc₂
+      φ (AlgebraicGeometry.Scheme.Modules.mono_of_mono_pullback_of_surjective a φ hmono) hφcok
   obtain ⟨Z', iZ, k, hiZ, hk, hik, hfl, hpb⟩ :=
     exists_isFirstOrderThickening_isFiniteLocallyFreeOfRank_of_splitting j hj.2 iU hiU.2 iU
       hiU.2 q g hjg (𝟙 U) (𝟙 U') (IsPullback.of_vert_isIso ⟨by simp⟩) d (by rwa [Category.comp_id])

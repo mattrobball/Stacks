@@ -33,21 +33,23 @@ of `p` with itself, playing the role of `𝒰 ×_𝒳 𝒰`. Then:
 * [Stacks Project, Tag 04ZS](https://stacks.math.columbia.edu/tag/04ZS)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u w t
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- The two legs of a 2-commutative square over the cospan `p, p` induce maps on points which
 agree after composing with the map on points of `p`. -/
 theorem pointsMap_fst_comp_eq_pointsMap_snd_comp
     {𝒰 𝒳 : AlgebraicStacks.{u, w} B S hS} (p : 𝒰 ⟶ 𝒳)
-    (P : Bicategory.TwoCommSq p p)
+    (P : CategoryTheory.Bicategory.TwoCommSq p p)
     (r : points B S hS P.pt.val.val (Classical.choose P.pt.property)) :
     pointsMap B S hS 𝒰.val.val (Classical.choose 𝒰.property)
         (Classical.choose 𝒳.property) p.hom.hom
@@ -67,7 +69,7 @@ image of `|R| ⟶ |𝒰| × |𝒰|` is exactly the set of pairs of points of `�
 is an equivalence relation. -/
 theorem range_pointsMap_prod_eq
     {𝒰 𝒳 : AlgebraicStacks.{u, w} B S hS} (p : 𝒰 ⟶ 𝒳)
-    (P : Bicategory.TwoCommSq p p) (hP : Bicategory.IsTwoFibreProduct P) :
+    (P : CategoryTheory.Bicategory.TwoCommSq p p) (hP : CategoryTheory.Bicategory.IsTwoFibreProduct P) :
     Set.range (fun r : points B S hS P.pt.val.val (Classical.choose P.pt.property) =>
         (pointsMap B S hS P.pt.val.val (Classical.choose P.pt.property)
             (Classical.choose 𝒰.property) P.fst.hom.hom r,
@@ -92,7 +94,7 @@ theorem range_pointsMap_prod_eq
 noncomputable def pointsQuotientEquiv
     {𝒰 𝒳 : AlgebraicStacks.{u, w} B S hS} (p : 𝒰 ⟶ 𝒳)
     (hsurj : IsSurjective B S hS p) :
-    Quotient (Setoid.ker (pointsMap B S hS 𝒰.val.val (Classical.choose 𝒰.property)
+    _root_.Quotient (Setoid.ker (pointsMap B S hS 𝒰.val.val (Classical.choose 𝒰.property)
         (Classical.choose 𝒳.property) p.hom.hom)) ≃
       points B S hS 𝒳.val.val (Classical.choose 𝒳.property) :=
   Setoid.quotientKerEquivOfSurjective _ hsurj
@@ -104,7 +106,7 @@ noncomputable def pointsQuotientEquivOfRelativelySurjective
     (hp : IsRepresentableByAlgebraicSpaces B S hS p.hom.hom)
     (hsurj : HasRelativeProperty.{u, u, u + 1, t} B S hS
       (Space.surjectiveMorphismProperty B S hS) p.hom hp) :
-    Quotient (Setoid.ker (pointsMap B S hS 𝒰.val.val (Classical.choose 𝒰.property)
+    _root_.Quotient (Setoid.ker (pointsMap B S hS 𝒰.val.val (Classical.choose 𝒰.property)
         (Classical.choose 𝒳.property) p.hom.hom)) ≃
       points B S hS 𝒳.val.val (Classical.choose 𝒳.property) :=
   pointsQuotientEquiv B S hS p
@@ -113,3 +115,4 @@ noncomputable def pointsQuotientEquivOfRelativelySurjective
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

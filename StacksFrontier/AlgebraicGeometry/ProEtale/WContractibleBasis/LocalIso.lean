@@ -46,15 +46,17 @@ is a localization away from the complementary idempotent, hence a standard open 
 * [Stacks Project, Tag 096I](https://stacks.math.columbia.edu/tag/096I)
 -/
 
+namespace Stacks
 @[expose] public section
 
 add_to_stacks 096I "(1)" Algebra.IsLocalIso.etale
 
-open TensorProduct
+open _root_.TensorProduct
 
 universe u
 
 namespace Algebra.IsLocalIso
+open scoped _root_.Algebra _root_.Algebra.IsLocalIso
 
 variable (A B C : Type u) [CommRing A] [CommRing B] [CommRing C] [Algebra A B] [Algebra A C]
 
@@ -141,3 +143,4 @@ public theorem of_restrictScalars_of_formallyUnramified [Algebra.FormallyUnramif
 end Algebra.IsLocalIso
 
 end
+end Stacks

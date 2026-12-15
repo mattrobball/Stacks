@@ -69,13 +69,15 @@ These are unregistered helpers (Stacks 0E70 is not registered here). The inputs:
 * [Stacks Project, Tag 0E3L](https://stacks.math.columbia.edu/tag/0E3L)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.C1590Private
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] Space.pointTopology
 
@@ -108,7 +110,7 @@ def PrestableSemistableFibresOpen : Prop :=
 /-- `Curves^{semistable}`: the strictly full subcategory of semistable families of curves, as a
 category fibred in groupoids over the big fppf site of `Spec(ℤ)`. -/
 def curvesSemistable :
-    CatFiberedInGroupoids.{u, u + 1, u + 1, u + 1} (BigFppfOver B integerBase hZ) :=
+    CategoryTheory.CatFiberedInGroupoids.{u, u + 1, u + 1, u + 1} (BigFppfOver B integerBase hZ) :=
   curvesSubstack B hZ (IsSemistableCurveFamily B hZ)
     (CurveFamily.isSemistableCurveFamily_of_hom B hZ)
 
@@ -181,3 +183,4 @@ theorem curvesSemistable_isOpenSubstack_of :
 end AlgebraicGeometry.C1590Private
 
 end
+end Stacks

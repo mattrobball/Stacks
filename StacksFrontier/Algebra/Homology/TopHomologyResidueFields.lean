@@ -31,9 +31,10 @@ the pointwise form of the derived Nakayama lemma (Stacks 068V).
 * [Stacks Project, Tag 068V](https://stacks.math.columbia.edu/tag/068V)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 open scoped TensorProduct
 
@@ -163,3 +164,4 @@ theorem isZero_homology_of_forall_isZero_homology_extendScalars_residueField_of_
 end StacksDraft.PseudoCoherence
 
 end
+end Stacks

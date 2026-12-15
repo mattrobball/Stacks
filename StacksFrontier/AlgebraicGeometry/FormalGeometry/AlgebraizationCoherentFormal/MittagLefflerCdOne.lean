@@ -87,7 +87,7 @@ open scoped AlgebraicGeometry
 
 universe u
 
-attribute [local instance] AlgebraicGeometry.Scheme.Modules.submoduleCompleteLattice
+attribute [local instance] Stacks.AlgebraicGeometry.Scheme.Modules.submoduleCompleteLattice
 
 attribute [local instance] HasDerivedCategory.standard
 
@@ -99,7 +99,7 @@ variable (S : AlgebraizationSituation.{u})
 /-! ### Generalities -/
 
 /-- The ideal sheaf `I 𝒪_U` is of finite type. -/
-theorem isFiniteType_idealOnOpen : Scheme.IdealSheafData.IsFiniteType (idealOnOpen S) := by
+theorem isFiniteType_idealOnOpen : AlgebraicGeometry.Scheme.IdealSheafData.IsFiniteType (idealOnOpen S) := by
   have h := Stacks.PuncturedSpectrumPicard.baseIdealSheaf_eq_comap S.A S.I S.U.ι
   intro V
   have hV : (idealOnOpen S).ideal V =
@@ -110,18 +110,18 @@ theorem isFiniteType_idealOnOpen : Scheme.IdealSheafData.IsFiniteType (idealOnOp
 
 /-- Multiplication by a global function, in the two spellings of the library. -/
 theorem sectionSmul_eq_globalSmul (b : Γ(S.U.toScheme, ⊤)) (M : S.U.toScheme.Modules) :
-    sectionSmul b M = globalSmul b M := by
+    sectionSmul b M = AlgebraicGeometry.globalSmul b M := by
   refine Scheme.Modules.hom_ext _ _ fun V => ?_
   ext x
-  rw [sectionSmul_app, globalSmul_app]
+  rw [sectionSmul_app, AlgebraicGeometry.globalSmul_app]
   rfl
 
 /-- **`H^p(U, -)` carries multiplication by a global function to the scalar action.** -/
 theorem rightDerived_map_sectionSmul_apply (p : ℕ) (b : Γ(S.U.toScheme, ⊤))
-    (M : S.U.toScheme.Modules) (x : ((moduleGlobalSections S.U.toScheme).rightDerived p).obj M) :
-    (((moduleGlobalSections S.U.toScheme).rightDerived p).map (sectionSmul b M)).hom x =
+    (M : S.U.toScheme.Modules) (x : ((AlgebraicGeometry.moduleGlobalSections S.U.toScheme).rightDerived p).obj M) :
+    (((AlgebraicGeometry.moduleGlobalSections S.U.toScheme).rightDerived p).map (sectionSmul b M)).hom x =
       b • x := by
-  rw [sectionSmul_eq_globalSmul, globalSmul_eq_smul_id, Functor.map_smul,
+  rw [sectionSmul_eq_globalSmul, AlgebraicGeometry.globalSmul_eq_smul_id, Functor.map_smul,
     CategoryTheory.Functor.map_id]
   rfl
 
@@ -315,7 +315,7 @@ theorem isNoetherian_complement : AlgebraicGeometry.IsNoetherian S.U.toScheme :=
   have : IsLocallyNoetherian S.U.toScheme := isLocallyNoetherian_of_isOpenImmersion S.U.ι
   have : CompactSpace S.U :=
     isCompact_iff_compactSpace.mp (TopologicalSpace.NoetherianSpace.isCompact (S.U : Set S.X))
-  exact (isNoetherian_iff S.U.toScheme).2 ⟨inferInstance, inferInstance⟩
+  exact (AlgebraicGeometry.isNoetherian_iff S.U.toScheme).2 ⟨inferInstance, inferInstance⟩
 
 include hfI in
 /-- A monomial of degree `k` in elements of `I` lies in `I ^ k`. -/
@@ -402,7 +402,7 @@ theorem exists_kernel_lift_ιModules {N k d : ℕ} (hN : N + 1 = k * d) :
 
 /-- The long exact cohomology sequence of `𝒪_U`-modules, in `Γ(U, 𝒪_U)`-modules. -/
 abbrev cohDelta := Stacks.DerivedIndexing.rightDerivedDeltaFunctorOfEnoughInjectives
-  (moduleGlobalSections S.U.toScheme)
+  (AlgebraicGeometry.moduleGlobalSections S.U.toScheme)
 
 /-! ### Lifting along an obstruction divisible by a power of `I` -/
 

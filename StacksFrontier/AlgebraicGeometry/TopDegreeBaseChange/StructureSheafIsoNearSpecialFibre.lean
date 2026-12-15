@@ -59,7 +59,7 @@ theorem conclusions_of_isOpen (f : X ⟶ Y) (q : Y ⟶ S) [IsProper f] (V : Y.Op
       ∀ ⦃S' : Scheme.{u}⦄ (h : S' ⟶ S),
         Flat (pullback.snd (V.ι ≫ q) h) ∧
         Flat (pullback.snd (f ∣_ V) (pullback.fst (V.ι ≫ q) h) ≫ pullback.snd (V.ι ≫ q) h) ∧
-        (∀ y' : (pullback (V.ι ≫ q) h : Scheme.{u}), topologicalKrullDim
+        (∀ y' : (Limits.pullback (V.ι ≫ q) h : Scheme.{u}), topologicalKrullDim
           ((pullback.snd (f ∣_ V) (pullback.fst (V.ι ≫ q) h)).fiber y') ≤
             ((1 : ℕ) : WithBot ℕ∞)) ∧
         IsZero (firstDirectImageStructureSheaf

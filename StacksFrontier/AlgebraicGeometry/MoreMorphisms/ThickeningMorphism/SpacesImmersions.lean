@@ -107,9 +107,10 @@ finite-order hypothesis of the file they live in.
 * [Stacks Project, Tag 0BPJ](https://stacks.math.columbia.edu/tag/0BPJ)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
@@ -198,9 +199,9 @@ theorem isImmersion_right_of_isClosedImmersion_into_openSubspace
   have hWthick : IsThickening B S hS V'sp W :=
     isThickening_preimage B S hS T.Y (ObjectProperty.homMk V'.ι : V'sp ⟶ T.Y') T.targetThickening
   have hA : IsPullback (V'.fromPreimage T.Y.ι) (V'.preimage T.Y.ι).ι V'.ι T.Y.ι :=
-    Subfunctor.isPullback_preimage T.Y.ι V'
+    CategoryTheory.Subfunctor.isPullback_preimage T.Y.ι V'
   have hB : IsPullback (T.Y.fromPreimage V'.ι) W.ι T.Y.ι V'.ι :=
-    Subfunctor.isPullback_preimage V'.ι T.Y
+    CategoryTheory.Subfunctor.isPullback_preimage V'.ι T.Y
   -- The two descriptions of `V ∩ V'` as a fibre product agree.
   let e : (V'.preimage T.Y.ι).toFunctor ≅ W.toFunctor := hA.flip.isoIsPullback _ _ hB
   have he_fst : e.hom ≫ T.Y.fromPreimage V'.ι = (V'.preimage T.Y.ι).ι :=
@@ -406,3 +407,4 @@ theorem mono_iff_of_cartesianSquareOfThickeningHoms
 end AlgebraicGeometry.Space
 
 end
+end Stacks

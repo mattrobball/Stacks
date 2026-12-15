@@ -100,7 +100,7 @@ theorem cycleAssociatedToClosedSubscheme_eq_sum_of_isOpenImmersion {C : ChowSitu
   · obtain ⟨ξ, rfl, hk⟩ := hx
     obtain ⟨i₀, hi₀, ζ, hζ⟩ := hcover ξ.val
     have hζgen : ζ ∈ genericPoints (F i₀) :=
-      mem_genericPoints_source_of_isOpenImmersion (j i₀) (by rw [hζ]; exact ξ.property)
+      AlgebraicGeometry.mem_genericPoints_source_of_isOpenImmersion (j i₀) (by rw [hζ]; exact ξ.property)
     rw [Finset.sum_eq_single_of_mem i₀ hi₀]
     · have h₁ := cycleAssociatedToClosedSubscheme_apply C p (j i₀ ≫ c) k ⟨ζ, hζgen⟩
         (by rwa [Scheme.Hom.comp_apply, hζ])
@@ -116,7 +116,7 @@ theorem cycleAssociatedToClosedSubscheme_eq_sum_of_isOpenImmersion {C : ChowSitu
   · rw [cycleAssociatedToClosedSubscheme_apply_eq_zero C p c k x hx]
     refine Finset.sum_eq_zero fun i _ ↦ cycleAssociatedToClosedSubscheme_apply_eq_zero C p _ k x ?_
     rintro ⟨η, hη, hk⟩
-    exact hx ⟨⟨j i η.val, mem_genericPoints_target_of_isOpenImmersion (j i) η.property⟩,
+    exact hx ⟨⟨j i η.val, AlgebraicGeometry.mem_genericPoints_target_of_isOpenImmersion (j i) η.property⟩,
       by rwa [← Scheme.Hom.comp_apply], hk⟩
 
 end Stacks.Chow
@@ -191,7 +191,7 @@ theorem deltaDimension_graphPiece (f : Y ⟶ X) (hf : f ≫ sX = sY) (d e : ℕ)
       ⟨T, T.property.1, isClosed_of_mem_irreducibleComponents _ T.property⟩ = (e : ℤ) - 0 := by
   rw [deltaDimension_congr (graphPiece_prodBase k sX sY f hf d e), sub_zero]
   exact deltaDimension_irreducibleComponent_of_relativeDimension k _ e
-    (RelativeDimension.comp_isOpenImmersion _ _ (relativeDimension_partBase sY e)) T
+    (AlgebraicGeometry.RelativeDimension.comp_isOpenImmersion _ _ (relativeDimension_partBase sY e)) T
 
 /-- **The `(d, e)` block of the graph correspondence**: the class of `Γ_f ∩ (X_d × Y_e)` in
 `CH_e(X_d × Y_e) ⊗ ℚ`, the summand of `Corr⁰(X, Y)` indexed by `(d, e)`. -/
@@ -512,7 +512,7 @@ theorem DiagonalClassFamily.ProperIntersectionFormula.composition_graphBlock
         rw [schemeDeltaDimension_congr _ hF, add_zero, sub_zero]
         exact schemeDeltaDimension_le_of_forall_irreducibleComponent _
           (deltaDimension_irreducibleComponent_of_relativeDimension k _ n
-            (RelativeDimension.comp_isOpenImmersion _ _ (relativeDimension_partBase sZ n))))
+            (AlgebraicGeometry.RelativeDimension.comp_isOpenImmersion _ _ (relativeDimension_partBase sZ n))))
       (fun _ _ ↦ ⟨isCohenMacaulayLocalRing_stalk_of_smooth k
           ((((dimPart sY e).ι ≫ f) ⁻¹ᵁ dimPart sX d).ι ≫ partBase sY e) _,
         isCohenMacaulayLocalRing_stalk_of_smooth k

@@ -98,12 +98,12 @@ theorem divGen_app_iso {G G' : X.Modules} {g : Γ(G, ⊤)} (hg : IsGen G g) (e :
 /-- A generator determines an isomorphism `𝒪_X ≅ G` sending `1` to it. -/
 theorem exists_iso_of_isGen {G : X.Modules} {g : Γ(G, ⊤)} (hg : IsGen G g) :
     ∃ e : unitMod X ≅ G, Scheme.Modules.Hom.app e.hom ⊤ (oneSec X ⊤) = g := by
-  let φ : unitMod X ⟶ G := Scheme.Modules.unitHomEquivTop G g
+  let φ : unitMod X ⟶ G := AlgebraicGeometry.Scheme.Modules.unitHomEquivTop G g
   have h1 : ∀ O : X.Opens, Scheme.Modules.Hom.app φ O (oneSec X O) = resTop G g O := by
     intro O
     have := congrArg (fun t : G.sections => t.val (op O))
-      (Scheme.Modules.unitHomEquiv_unitHomEquivTop G g)
-    rwa [Scheme.Modules.sectionsTopEquiv_val] at this
+      (AlgebraicGeometry.Scheme.Modules.unitHomEquiv_unitHomEquivTop G g)
+    rwa [AlgebraicGeometry.Scheme.Modules.sectionsTopEquiv_val] at this
   have happ : ∀ (O : X.Opens) (f : Γ(X, O)),
       Scheme.Modules.Hom.app φ O (show Γ(unitMod X, O) from f) = f • resTop G g O := by
     intro O f
@@ -165,7 +165,7 @@ variable (f : T ⟶ X)
 
 /-- `f^*𝒪_X ≅ 𝒪_T`. -/
 noncomputable def pullbackUnitIso' : (Scheme.Modules.pullback f).obj (unitMod X) ≅ unitMod T :=
-  Scheme.Modules.pullbackUnitIso f
+  AlgebraicGeometry.Scheme.Modules.pullbackUnitIso f
 
 /-- The unit of the adjunction `f^* ⊣ f_*` at `𝒪_X`, followed by `f_*` of `pullbackUnitIso' f`,
 is the canonical morphism `𝒪_X ⟶ f_*𝒪_T`. -/
@@ -173,7 +173,7 @@ theorem pullbackUnitIso'_homEquiv :
     (Scheme.Modules.pullbackPushforwardAdjunction f).unit.app (unitMod X) ≫
         (Scheme.Modules.pushforward f).map (pullbackUnitIso' f).hom =
       SheafOfModules.unitToPushforwardObjUnit f.toRingCatSheafHom := by
-  have h := Scheme.Modules.pullbackUnitIso_homEquiv f
+  have h := AlgebraicGeometry.Scheme.Modules.pullbackUnitIso_homEquiv f
   rwa [Adjunction.homEquiv_unit] at h
 
 /-- The pullback of the section `1` of `𝒪_X` is `1` under `f^*𝒪_X ≅ 𝒪_T`. -/
@@ -211,7 +211,7 @@ theorem isGen_pbS {G : X.Modules} {g : Γ(G, ⊤)} (hg : IsGen G g) :
   change _ = Scheme.Modules.Hom.app ((Scheme.Modules.pullback f).map e.hom) ⊤
     (Scheme.Modules.Hom.app u.hom ⊤ (oneSec T ⊤))
   rw [hu, ← he]
-  exact (Scheme.Modules.pullbackSection_naturality f e.hom ⊤ ⊤
+  exact (AlgebraicGeometry.Scheme.Modules.pullbackSection_naturality f e.hom ⊤ ⊤
     (Stacks.AffineProduct.le_preimage_top f ⊤) (oneSec X ⊤)).symm
 
 end Pullback
@@ -227,14 +227,14 @@ theorem pbS_comp (f : T ⟶ Y) (g : Y ⟶ X) (M : X.Modules) (U : X.Opens) (W : 
     Scheme.Modules.Hom.app ((Scheme.Modules.pullbackComp f g).hom.app M) V
         (pbS f ((Scheme.Modules.pullback g).obj M) W V hf (pbS g M U W hg a)) =
       pbS (f ≫ g) M U V h a :=
-  Scheme.Modules.pullbackSection_comp f g M U W V hg hf h a
+  AlgebraicGeometry.Scheme.Modules.pullbackSection_comp f g M U W V hg hf h a
 
 /-- `pbS` along equal morphisms, through `pullbackCongr`. -/
 theorem pbS_congr {f f' : T ⟶ X} (hff : f = f') (M : X.Modules) (U : X.Opens) (V : T.Opens)
     (hf : V ≤ f ⁻¹ᵁ U) (hf' : V ≤ f' ⁻¹ᵁ U) (a : Γ(M, U)) :
     Scheme.Modules.Hom.app ((Scheme.Modules.pullbackCongr hff).hom.app M) V
       (pbS f M U V hf a) = pbS f' M U V hf' a :=
-  Scheme.Modules.pullbackSection_congr hff M U V hf hf' a
+  AlgebraicGeometry.Scheme.Modules.pullbackSection_congr hff M U V hf hf' a
 
 end Comp
 

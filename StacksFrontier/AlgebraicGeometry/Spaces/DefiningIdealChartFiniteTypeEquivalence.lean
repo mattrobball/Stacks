@@ -40,15 +40,17 @@ All declarations below are in the namespace `AlgebraicGeometry.Space`.
 * [Stacks Project, Tag 084Q](https://stacks.math.columbia.edu/tag/084Q)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory Opposite
+open _root_.CategoryTheory Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
   (X : AlgebraicSpaces B S hS) (Z : ClosedSubspaces B S hS X.obj)
 
 /-- **Finite generation of the chart ideals makes the sections of the chart restriction of the
@@ -177,3 +179,4 @@ theorem isFiniteTypeOnSite_definingIdealSheaf_iff_fg_ideal_ker_rep_snd_of_isSurj
 end AlgebraicGeometry.Space
 
 end
+end Stacks

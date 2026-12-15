@@ -30,25 +30,27 @@ composition law of derived restriction of scalars.
   `AlgebraicGeometry.Space.affineBaseDerivedSectionsPushforwardIso_hom_comp_of_eq` along equations.
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsLocallyBijective
 
 @[expose] public noncomputable section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] HasDerivedCategory.standard
 
 section PushforwardIsoComp
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
-  {U U' U'' : BigFppfOver B S hS} [IsAffine ((BigFppfOver.toScheme B S hS).obj U)]
-  [IsAffine ((BigFppfOver.toScheme B S hS).obj U')]
-  [IsAffine ((BigFppfOver.toScheme B S hS).obj U'')] (g : U' ⟶ U) (g₂ : U'' ⟶ U')
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
+  {U U' U'' : BigFppfOver B S hS} [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj U)]
+  [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj U')]
+  [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj U'')] (g : U' ⟶ U) (g₂ : U'' ⟶ U')
   {X X' X'' : AlgebraicSpaces B S hS} (f : X ⟶ ⟨yoneda.obj U, isAlgebraicSpace_yoneda B S hS U⟩)
   (f' : X' ⟶ ⟨yoneda.obj U', isAlgebraicSpace_yoneda B S hS U'⟩)
   (f'' : X'' ⟶ ⟨yoneda.obj U'', isAlgebraicSpace_yoneda B S hS U''⟩) (g' : X' ⟶ X)
@@ -77,7 +79,7 @@ theorem affineBaseDerivedSectionsSquareIso_hom_app_comp
         (smallEtaleDerivedModulePullbackCompIso B S hS g₂' g').hom.app
           ((representedAffineDerivedAssociated B S hS U ⋙
             smallEtaleDerivedModulePullback B S hS f).obj M) :=
-  squareIso_hom_app_eq_of_baseChangeMap (aF := affineBaseDerivedSectionsAdjunction B S hS f)
+  CategoryTheory.squareIso_hom_app_eq_of_baseChangeMap (aF := affineBaseDerivedSectionsAdjunction B S hS f)
     (aF₁ := affineBaseDerivedSectionsAdjunction B S hS f')
     (aF₂ := affineBaseDerivedSectionsAdjunction B S hS f'')
     (s₁ := affineBaseDerivedSectionsSquareIso B S hS g f f' g' w)
@@ -116,7 +118,7 @@ theorem affineBaseDerivedSectionsPushforwardIso_hom_comp :
           (representedAffineCommRingCatHom B S hS g₂).hom
           (representedAffineCommRingCatHom B S hS (g₂ ≫ g)).hom
           (representedAffineRingHom_comp B S hS g₂ g).symm).inv) :=
-  conjugateIsoEquiv_pasting_of_baseChangeMap_natTrans (affineBaseDerivedSectionsAdjunction B S hS f)
+  CategoryTheory.conjugateIsoEquiv_pasting_of_baseChangeMap_natTrans (affineBaseDerivedSectionsAdjunction B S hS f)
     (affineBaseDerivedSectionsAdjunction B S hS f') (affineBaseDerivedSectionsAdjunction B S hS f'')
     (RingTheory.TorIndependence.totalDerivedExtensionScalarsAdjunction
       (representedAffineCommRingCatHom B S hS g).hom)
@@ -179,3 +181,4 @@ end PushforwardIsoComp
 end AlgebraicGeometry.Space
 
 end
+end Stacks

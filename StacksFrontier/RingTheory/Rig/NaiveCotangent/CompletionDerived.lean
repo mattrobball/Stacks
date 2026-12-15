@@ -56,11 +56,12 @@ derived category of `B` is taken over here.
 * [Stacks Project, Lemma 10.134.2 (Tag 00S1)](https://stacks.math.columbia.edu/tag/00S1)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory NaiveCotangent
+open _root_.CategoryTheory NaiveCotangent
 
-open scoped TensorProduct
+open scoped _root_.TensorProduct
 
 universe u v
 
@@ -212,7 +213,7 @@ public def completedNaiveCotangentDerivedIso
     {N : CochainComplex (ModuleCat.{max u v} (adicCompletionObj I (B := B)).carrier) ℤ}
     (T : CochainComplex.DerivedTensor.DerivedTensorChangeOfRings
       (algebraMap B (adicCompletionObj I (B := B)).carrier) N)
-    (hN : N.tensorRightLarge ≅
+    (hN : (Stacks.CochainComplex.tensorRightLarge N) ≅
       𝟭 (CochainComplex (ModuleCat.{max u v} (adicCompletionObj I (B := B)).carrier) ℤ)) :
     T.F.obj (DerivedCategory.Q.obj (naiveCotangentCochain A B)) ≅
       DerivedCategory.Q.obj (completedComplex I G).cochainComplex := by
@@ -249,3 +250,4 @@ end Derived
 end Rig
 
 end
+end Stacks

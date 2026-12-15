@@ -71,7 +71,7 @@ decomposition of the Veronese subring into the pieces `𝒮 (nd)` needs `n ↦ n
 
 open CategoryTheory MonoidalCategory Opposite TopologicalSpace
 open AlgebraicGeometry
-open AlgebraicGeometry.Proj (degreeOpen)
+open _root_.Stacks.AlgebraicGeometry.Proj (degreeOpen)
 open Stacks.AlgebraicGeometry.ProjChartFromRatios
 open Stacks.AlgebraicGeometry.ProjDegreeOpenRepresents (universalTwist)
 open Stacks.AlgebraicGeometry.ProjDegreeOpenUniversalTriple (universalVeroneseSections

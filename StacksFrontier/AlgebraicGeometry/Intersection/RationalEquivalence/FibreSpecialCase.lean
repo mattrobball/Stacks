@@ -83,7 +83,7 @@ dimension `r + s - dim X` is an integer.
 @[expose] public noncomputable section
 
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits TopologicalSpace
-open Stacks.Chow AlgebraicGeometry.TorFormula Stacks.Intersection.ReductionToDiagonal
+open Stacks.Chow _root_.Stacks.AlgebraicGeometry.TorFormula Stacks.Intersection.ReductionToDiagonal
 open Stacks.Intersection.ExteriorProductProjections
 
 universe u
@@ -93,13 +93,13 @@ attribute [local instance 100000] HasDerivedCategory.standard
 namespace Stacks.Intersection.RationalEquivalence
 
 variable (k : Type u) [Field k] [IsAlgClosed k] {X : Scheme.{u}} (f : X ⟶ Spec (.of k))
-  [IsVariety k f]
+  [AlgebraicGeometry.IsVariety k f]
 
 /-! ### The left-hand side at a point -/
 
 section LeftSide
 
-variable [DecidableEq X] (hX : IsRegular X) (r s n : ℤ) (dX : ℕ)
+variable [DecidableEq X] (hX : AlgebraicGeometry.IsRegular X) (r s n : ℤ) (dX : ℕ)
   (hdX : topologicalKrullDim X = (dX : WithBot ℕ∞)) (hrs : r + s = (dX : ℤ) + n) (v : X)
   (hv : relativeDimension (fieldChowSituation k).dimensionFunction f v = r)
   (Z : X.IdealSheafData)
@@ -120,7 +120,7 @@ theorem relativeDimension_le_of_mem_supp_structureSheafAt :
   exact relativeDimension_le_of_specializes (fieldChowSituation k) f
     (specializes_iff_mem_closure.mpr hw)
 
-omit [IsAlgClosed k] [IsVariety k f] [DecidableEq X] in
+omit [IsAlgClosed k] [AlgebraicGeometry.IsVariety k f] [DecidableEq X] in
 include hn in
 /-- The bound on `V ∩ Z`, read on the supports of the two structure sheaves. -/
 theorem relativeDimension_le_of_mem_supp_inter :
@@ -131,7 +131,7 @@ theorem relativeDimension_le_of_mem_supp_inter :
   rw [supp_structureSheafAt, supp_subschemeStructureSheaf] at hw
   exact hn w hw
 
-omit [IsAlgClosed k] [IsVariety k f] [DecidableEq X] in
+omit [IsAlgClosed k] [AlgebraicGeometry.IsVariety k f] [DecidableEq X] in
 include hZ in
 /-- The bound on `Z`, read on the support of its structure sheaf. -/
 theorem relativeDimension_le_of_mem_supp_subschemeStructureSheaf :
@@ -145,7 +145,7 @@ include hdX hrs hv hZ hn in
 /-- **`[V] · [Z]_s` is the alternating sum of the cycles of the `Tor` sheaves**, by the Tor formula
 of Tag 0B0W. -/
 theorem torFormulaCycleIntersectionProduct_single_eq :
-    letI : IsLocallyNoetherian X := isLocallyNoetherian_of_isRegular hX
+    letI : IsLocallyNoetherian X := AlgebraicGeometry.isLocallyNoetherian_of_isRegular hX
     torFormulaCycleIntersectionProduct (fieldChowSituation k) f hX n
         (Function.locallyFinsuppWithin.single v 1)
         (cycleAssociatedToClosedSubscheme (fieldChowSituation k) f Z.subschemeι s).val =
@@ -156,7 +156,7 @@ theorem torFormulaCycleIntersectionProduct_single_eq :
           (structureSheafAt v) (subschemeStructureSheaf Z) (isCoherent_structureSheafAt v)
           (isCoherent_subschemeStructureSheaf Z) n
           (relativeDimension_le_of_mem_supp_inter k f n v Z hn)) := by
-  let : IsLocallyNoetherian X := isLocallyNoetherian_of_isRegular hX
+  let : IsLocallyNoetherian X := AlgebraicGeometry.isLocallyNoetherian_of_isRegular hX
   have hr := relativeDimension_le_of_mem_supp_structureSheafAt k f r v hv
   have hs := relativeDimension_le_of_mem_supp_subschemeStructureSheaf k f s Z hZ
   have hTF := Stacks.Intersection.ReductionToDiagonal.torFormula_coherent k f hX r s n dX hdX hrs
@@ -187,20 +187,20 @@ theorem torFormulaCycleIntersectionProduct_single_apply (d : ℕ)
     (hd : topologicalKrullDim X ≤ (d : WithBot ℕ∞)) {x : X}
     (hx : relativeDimension (fieldChowSituation k).dimensionFunction f x = n)
     (hxv : x ∈ closure ({v} : Set X)) (hxZ : x ∈ (Z.support : Set X)) :
-    letI : IsLocallyNoetherian X := isLocallyNoetherian_of_isRegular hX
+    letI : IsLocallyNoetherian X := AlgebraicGeometry.isLocallyNoetherian_of_isRegular hX
     torFormulaCycleIntersectionProduct (fieldChowSituation k) f hX n
         (Function.locallyFinsuppWithin.single v 1)
         (cycleAssociatedToClosedSubscheme (fieldChowSituation k) f Z.subschemeι s).val x =
       ∑ i ∈ Finset.range (d + 2), (-1 : ℤ) ^ i * ((Module.length (X.presheaf.stalk x)
         (((Tor (ModuleCat.{u} (X.presheaf.stalk x)) i).obj
           (ModuleCat.of (X.presheaf.stalk x)
-            (X.presheaf.stalk x ⧸ IdealSheafData.stalk (integralComponentAt v) x))).obj
+            (X.presheaf.stalk x ⧸ AlgebraicGeometry.IdealSheafData.stalk (integralComponentAt v) x))).obj
           (ModuleCat.of (X.presheaf.stalk x)
-            (X.presheaf.stalk x ⧸ IdealSheafData.stalk Z x)))).toNat : ℤ) := by
-  let : IsLocallyNoetherian X := isLocallyNoetherian_of_isRegular hX
+            (X.presheaf.stalk x ⧸ AlgebraicGeometry.IdealSheafData.stalk Z x)))).toNat : ℤ) := by
+  let : IsLocallyNoetherian X := AlgebraicGeometry.isLocallyNoetherian_of_isRegular hX
   rw [torFormulaCycleIntersectionProduct_single_eq k f hX r s n dX hdX hrs v hv Z hZ hn]
   have hreg : ∀ y : X, IsRegularLocalRing (X.presheaf.stalk y) :=
-    ((isRegular_iff_regular_stalks X).1 hX).2
+    ((AlgebraicGeometry.isRegular_iff_regular_stalks X).1 hX).2
   rw [intersectionProductCycle_apply (fieldChowSituation k) f hX _ _ _ _ n _ hreg d hd x]
   refine Finset.sum_congr rfl fun i _ => ?_
   congr 1
@@ -218,14 +218,14 @@ include hdX hrs hv hZ hn in
 /-- **Off `V ∩ Z` the coefficient of `[V] · [Z]_s` vanishes.** -/
 theorem torFormulaCycleIntersectionProduct_single_apply_eq_zero {x : X}
     (hx : x ∉ closure ({v} : Set X) ∩ (Z.support : Set X)) :
-    letI : IsLocallyNoetherian X := isLocallyNoetherian_of_isRegular hX
+    letI : IsLocallyNoetherian X := AlgebraicGeometry.isLocallyNoetherian_of_isRegular hX
     torFormulaCycleIntersectionProduct (fieldChowSituation k) f hX n
         (Function.locallyFinsuppWithin.single v 1)
         (cycleAssociatedToClosedSubscheme (fieldChowSituation k) f Z.subschemeι s).val x = 0 := by
-  let : IsLocallyNoetherian X := isLocallyNoetherian_of_isRegular hX
+  let : IsLocallyNoetherian X := AlgebraicGeometry.isLocallyNoetherian_of_isRegular hX
   rw [torFormulaCycleIntersectionProduct_single_eq k f hX r s n dX hdX hrs v hv Z hZ hn]
   have hreg : ∀ y : X, IsRegularLocalRing (X.presheaf.stalk y) :=
-    ((isRegular_iff_regular_stalks X).1 hX).2
+    ((AlgebraicGeometry.isRegular_iff_regular_stalks X).1 hX).2
   rw [intersectionProductCycle_apply (fieldChowSituation k) f hX _ _ _ _ n _ hreg dX hdX.le x]
   refine Finset.sum_eq_zero fun i _ => ?_
   have := isCoherent_torSheaf_of_isRegular X hX (structureSheafAt v) (subschemeStructureSheaf Z)
@@ -254,8 +254,8 @@ theorem retraction_apply_section : pr.base (σ.base x) = x := by
 
 /-- The stalk of an ideal sheaf is transported along an equality of points. -/
 theorem idealStalk_eq_map_stalkCongr (I : Y.IdealSheafData) {a b : Y} (h : a = b) :
-    IdealSheafData.stalk I b =
-      Ideal.map (Y.presheaf.stalkCongr (.of_eq h)).hom.hom (IdealSheafData.stalk I a) := by
+    AlgebraicGeometry.IdealSheafData.stalk I b =
+      Ideal.map (Y.presheaf.stalkCongr (.of_eq h)).hom.hom (AlgebraicGeometry.IdealSheafData.stalk I a) := by
   subst h
   rw [TopCat.Presheaf.stalkCongr_hom, TopCat.Presheaf.stalkSpecializes_refl]
   exact (Ideal.map_id _).symm
@@ -289,9 +289,9 @@ theorem retractionStalkMap_comp_stalkMap :
 /-- The stalk of the inverse image of an ideal sheaf along the retraction, at a point of the
 section, is the extension of the stalk of the ideal sheaf. -/
 theorem idealStalk_comap_retraction (I : Y.IdealSheafData) :
-    IdealSheafData.stalk (I.comap pr) (σ.base x) =
-      Ideal.map (retractionStalkMap σ pr hσ x).hom (IdealSheafData.stalk I x) := by
-  rw [IdealSheafData.stalk_comap, idealStalk_eq_map_stalkCongr I
+    AlgebraicGeometry.IdealSheafData.stalk (I.comap pr) (σ.base x) =
+      Ideal.map (retractionStalkMap σ pr hσ x).hom (AlgebraicGeometry.IdealSheafData.stalk I x) := by
+  rw [AlgebraicGeometry.IdealSheafData.stalk_comap, idealStalk_eq_map_stalkCongr I
     (retraction_apply_section σ pr hσ x).symm, Ideal.map_map, retractionStalkMap,
     CommRingCat.hom_comp]
 
@@ -344,9 +344,9 @@ def componentWeight (v : X) (W : (projectiveLineProduct f).IdealSheafData) (d : 
     sheafMultiplicity (torSheaf (projectiveLineProduct f)
       (subschemeStructureSheaf (cylinderIdeal k f v)) (subschemeStructureSheaf W) j) z
 
-omit [IsAlgClosed k] [IsVariety k f] in
+omit [IsAlgClosed k] [AlgebraicGeometry.IsVariety k f] in
 /-- The weight at a generalization of a point `y`, read in the local ring at `y`. -/
-theorem componentWeight_fromSpecStalk (hP : IsRegular (projectiveLineProduct f)) (v : X)
+theorem componentWeight_fromSpecStalk (hP : AlgebraicGeometry.IsRegular (projectiveLineProduct f)) (v : X)
     (W : (projectiveLineProduct f).IdealSheafData) (d : ℕ) {y : projectiveLineProduct f}
     (hyV : y ∈ (cylinderIdeal k f v).support) (hyW : y ∈ W.support)
     (Q : PrimeSpectrum ((projectiveLineProduct f).presheaf.stalk y)) :
@@ -357,11 +357,11 @@ theorem componentWeight_fromSpecStalk (hP : IsRegular (projectiveLineProduct f))
             (((Tor (ModuleCat.{u} ((projectiveLineProduct f).presheaf.stalk y)) j).obj
               (ModuleCat.of ((projectiveLineProduct f).presheaf.stalk y)
                 ((projectiveLineProduct f).presheaf.stalk y ⧸
-                  IdealSheafData.stalk (cylinderIdeal k f v) y))).obj
+                  AlgebraicGeometry.IdealSheafData.stalk (cylinderIdeal k f v) y))).obj
               (ModuleCat.of ((projectiveLineProduct f).presheaf.stalk y)
                 ((projectiveLineProduct f).presheaf.stalk y ⧸
-                  IdealSheafData.stalk W y))))).toNat : ℤ) := by
-  have : IsLocallyNoetherian (projectiveLineProduct f) := isLocallyNoetherian_of_isRegular hP
+                  AlgebraicGeometry.IdealSheafData.stalk W y))))).toNat : ℤ) := by
+  have : IsLocallyNoetherian (projectiveLineProduct f) := AlgebraicGeometry.isLocallyNoetherian_of_isRegular hP
   refine Finset.sum_congr rfl fun j _ => ?_
   congr 1
   have := isCoherent_torSheaf_of_isRegular _ hP (subschemeStructureSheaf (cylinderIdeal k f v))
@@ -386,7 +386,7 @@ variable {P : Scheme.{u}} (y : P)
 it defines lies on the support. -/
 theorem mem_support_quotient_idealStalk_iff (J : P.IdealSheafData)
     (Q : PrimeSpectrum (P.presheaf.stalk y)) :
-    Q ∈ Module.support (P.presheaf.stalk y) (P.presheaf.stalk y ⧸ IdealSheafData.stalk J y) ↔
+    Q ∈ Module.support (P.presheaf.stalk y) (P.presheaf.stalk y ⧸ AlgebraicGeometry.IdealSheafData.stalk J y) ↔
       P.fromSpecStalk y Q ∈ (J.support : Set P) := by
   rw [Module.support_eq_zeroLocus, Ideal.annihilator_quotient, PrimeSpectrum.mem_zeroLocus,
     SetLike.coe_subset_coe]
@@ -427,7 +427,7 @@ theorem mem_support_quotient_iff_le {R : Type u} [CommRing R] (I : Ideal R)
 theorem eq_of_specializes_of_minimal_support_quotient_sup (J₁ J₂ : P.IdealSheafData)
     {Q : PrimeSpectrum (P.presheaf.stalk y)}
     (hQ : Minimal (· ∈ Module.support (P.presheaf.stalk y)
-      (P.presheaf.stalk y ⧸ (IdealSheafData.stalk J₁ y ⊔ IdealSheafData.stalk J₂ y))) Q)
+      (P.presheaf.stalk y ⧸ (AlgebraicGeometry.IdealSheafData.stalk J₁ y ⊔ AlgebraicGeometry.IdealSheafData.stalk J₂ y))) Q)
     {z : P} (hz : z ∈ ((J₁ ⊔ J₂).support : Set P)) (hzQ : z ⤳ P.fromSpecStalk y Q) :
     z = P.fromSpecStalk y Q := by
   obtain ⟨Q', rfl⟩ := exists_fromSpecStalk_eq_of_specializes y
@@ -438,7 +438,7 @@ theorem eq_of_specializes_of_minimal_support_quotient_sup (J₁ J₂ : P.IdealSh
     rw [Scheme.IdealSheafData.support_sup] at hz
     exact hz
   have hQ' : Q' ∈ Module.support (P.presheaf.stalk y)
-      (P.presheaf.stalk y ⧸ (IdealSheafData.stalk J₁ y ⊔ IdealSheafData.stalk J₂ y)) := by
+      (P.presheaf.stalk y ⧸ (AlgebraicGeometry.IdealSheafData.stalk J₁ y ⊔ AlgebraicGeometry.IdealSheafData.stalk J₂ y)) := by
     rw [mem_support_quotient_iff_le, sup_le_iff]
     exact ⟨(le_iff_fromSpecStalk_mem_support _ y Q').mpr hz'.1,
       (le_iff_fromSpecStalk_mem_support _ y Q').mpr hz'.2⟩
@@ -477,10 +477,10 @@ theorem ringKrullDim_quotient_eq_one_of_sup_le {B : Type u} [CommRing B] [IsLoca
 
 /-- For an integral closed subscheme `W`, the prime of `𝒪_{P,y}` given by the stalk of its ideal
 sheaf defines the generic point of `W`. -/
-theorem isGenericPoint_fromSpecStalk_idealStalk (W : P.IdealSheafData) [IsIntegral W.subscheme]
-    (hprime : (IdealSheafData.stalk W y).IsPrime) :
-    IsGenericPoint (P.fromSpecStalk y ⟨IdealSheafData.stalk W y, hprime⟩) (W.support : Set P) := by
-  let Qw : PrimeSpectrum (P.presheaf.stalk y) := ⟨IdealSheafData.stalk W y, hprime⟩
+theorem isGenericPoint_fromSpecStalk_idealStalk (W : P.IdealSheafData) [AlgebraicGeometry.IsIntegral W.subscheme]
+    (hprime : (AlgebraicGeometry.IdealSheafData.stalk W y).IsPrime) :
+    IsGenericPoint (P.fromSpecStalk y ⟨AlgebraicGeometry.IdealSheafData.stalk W y, hprime⟩) (W.support : Set P) := by
+  let Qw : PrimeSpectrum (P.presheaf.stalk y) := ⟨AlgebraicGeometry.IdealSheafData.stalk W y, hprime⟩
   have hirr : IsIrreducible (W.support : Set P) := by
     rw [← Scheme.IdealSheafData.range_subschemeι, ← Set.image_univ]
     exact (IrreducibleSpace.isIrreducible_univ W.subscheme).image _
@@ -491,7 +491,7 @@ theorem isGenericPoint_fromSpecStalk_idealStalk (W : P.IdealSheafData) [IsIntegr
     hη.specializes ((le_iff_fromSpecStalk_mem_support W y Qw).mp le_rfl)
   obtain ⟨Qη, hQη⟩ := exists_fromSpecStalk_eq_of_specializes y
     (hηz.trans (fromSpecStalk_specializes y Qw))
-  have h1 : IdealSheafData.stalk W y ≤ Qη.asIdeal :=
+  have h1 : AlgebraicGeometry.IdealSheafData.stalk W y ≤ Qη.asIdeal :=
     (le_iff_fromSpecStalk_mem_support W y Qη).mpr (hQη ▸ hη.mem)
   have h2 : Qη.asIdeal ≤ Qw.asIdeal := by
     rw [← fromSpecStalk_specializes_iff, hQη]
@@ -502,14 +502,14 @@ theorem isGenericPoint_fromSpecStalk_idealStalk (W : P.IdealSheafData) [IsIntegr
 /-- If an integral `W` through `y` is not contained in the closed set `T` and `t` lies only in
 primes of `𝒪_{P,y}` over `T`, then `t` is a nonzerodivisor on `𝒪_{P,y} ⧸ I_W`. -/
 theorem isSMulRegular_quotient_idealStalk_of_not_range_subset (W : P.IdealSheafData)
-    [IsIntegral W.subscheme] (hyW : y ∈ (W.support : Set P)) {T : Set P} (hT : IsClosed T)
+    [AlgebraicGeometry.IsIntegral W.subscheme] (hyW : y ∈ (W.support : Set P)) {T : Set P} (hT : IsClosed T)
     (hWT : ¬ Set.range W.subschemeι ⊆ T) {t : P.presheaf.stalk y}
     (htT : ∀ Q : PrimeSpectrum (P.presheaf.stalk y), t ∈ Q.asIdeal → P.fromSpecStalk y Q ∈ T) :
-    IsSMulRegular (P.presheaf.stalk y ⧸ IdealSheafData.stalk W y) t := by
+    IsSMulRegular (P.presheaf.stalk y ⧸ AlgebraicGeometry.IdealSheafData.stalk W y) t := by
   have := isDomain_quotient_idealStalk W hyW
-  have hprime : (IdealSheafData.stalk W y).IsPrime :=
+  have hprime : (AlgebraicGeometry.IdealSheafData.stalk W y).IsPrime :=
     (Ideal.Quotient.isDomain_iff_prime _).mp inferInstance
-  have hne : Ideal.Quotient.mk (IdealSheafData.stalk W y) t ≠ 0 := by
+  have hne : Ideal.Quotient.mk (AlgebraicGeometry.IdealSheafData.stalk W y) t ≠ 0 := by
     intro h0
     rw [Ideal.Quotient.eq_zero_iff_mem] at h0
     apply hWT
@@ -532,7 +532,7 @@ private theorem mem_support_comap_iff {Y P : Scheme.{u}} (σ : Y ⟶ P) (W : P.I
 /-- Along a section of the projection, the relative dimension over the base of a point of the
 section is that of the point below. -/
 private theorem relativeDimension_section_eq (k : Type u) [Field k] {X : Scheme.{u}}
-    (f : X ⟶ Spec (.of k)) [IsVariety k f] (σ : X ⟶ projectiveLineProduct f) [IsClosedImmersion σ]
+    (f : X ⟶ Spec (.of k)) [AlgebraicGeometry.IsVariety k f] (σ : X ⟶ projectiveLineProduct f) [IsClosedImmersion σ]
     (hσ : σ ≫ pullback.fst f (relativeProjectiveLine (Spec (.of k)) ↘ Spec (.of k)) = 𝟙 X)
     (x : X) :
     relativeDimension (fieldChowSituation k).dimensionFunction
@@ -545,7 +545,7 @@ private theorem relativeDimension_section_eq (k : Type u) [Field k] {X : Scheme.
 closed immersion `σ` exactly when the point it defines lies in the image of `σ`. -/
 private theorem mem_asIdeal_iff_fromSpecStalk_mem_range {Y P : Scheme.{u}} (σ : Y ⟶ P)
     [IsClosedImmersion σ] (y : P) {t : P.presheaf.stalk y}
-    (ht : IdealSheafData.stalk σ.ker y = Ideal.span {t}) (Q : PrimeSpectrum (P.presheaf.stalk y)) :
+    (ht : AlgebraicGeometry.IdealSheafData.stalk σ.ker y = Ideal.span {t}) (Q : PrimeSpectrum (P.presheaf.stalk y)) :
     t ∈ Q.asIdeal ↔ P.fromSpecStalk y Q ∈ Set.range σ := by
   have hrange : (σ.ker.support : Set P) = Set.range σ := by
     rw [Scheme.Hom.support_ker, σ.isClosedEmbedding.isClosed_range.closure_eq]
@@ -556,7 +556,7 @@ private theorem mem_asIdeal_iff_fromSpecStalk_mem_range {Y P : Scheme.{u}} (σ :
 maximal ideal. -/
 private theorem mem_maximalIdeal_of_stalk_ker_eq_span {Y P : Scheme.{u}} (σ : Y ⟶ P)
     [IsClosedImmersion σ] (x : Y) {t : P.presheaf.stalk (σ.base x)}
-    (ht : IdealSheafData.stalk σ.ker (σ.base x) = Ideal.span {t}) :
+    (ht : AlgebraicGeometry.IdealSheafData.stalk σ.ker (σ.base x) = Ideal.span {t}) :
     t ∈ IsLocalRing.maximalIdeal (P.presheaf.stalk (σ.base x)) :=
   (mem_asIdeal_iff_fromSpecStalk_mem_range σ _ ht (IsLocalRing.closedPoint _)).mpr
     ⟨x, Scheme.fromSpecStalk_closedPoint.symm⟩
@@ -577,14 +577,14 @@ private theorem eq_closedPoint_of_section_eq {Y P : Scheme.{u}} (σ : Y ⟶ P) (
 
 section Key
 
-variable [DecidableEq X] (hX : IsRegular X)
+variable [DecidableEq X] (hX : AlgebraicGeometry.IsRegular X)
   (σ : X ⟶ projectiveLineProduct f) [IsClosedImmersion σ]
   (hσ : σ ≫ pullback.fst f (relativeProjectiveLine (Spec (.of k)) ↘ Spec (.of k)) = 𝟙 X)
   (hD : Stacks.Divisors.IsEffectiveCartierDivisor σ.ker)
   (r s n : ℤ) (dX : ℕ) (hdX : topologicalKrullDim X = (dX : WithBot ℕ∞))
   (hrs : r + s = (dX : ℤ) + n) (v : X)
   (hv : relativeDimension (fieldChowSituation k).dimensionFunction f v = r)
-  (W : (projectiveLineProduct f).IdealSheafData) [IsIntegral W.subscheme]
+  (W : (projectiveLineProduct f).IdealSheafData) [AlgebraicGeometry.IsIntegral W.subscheme]
   (hWσ : ¬ Set.range W.subschemeι ⊆ Set.range σ)
   (hWs : ∀ w ∈ ((W.comap σ).support : Set X),
     relativeDimension (fieldChowSituation k).dimensionFunction f w ≤ s)
@@ -609,18 +609,18 @@ the coefficient of `[V] · [W_σ]_s` is the sum over the components `Z` of `(V �
 `e_Z` times the coefficient of `[Z_σ]_n`. -/
 theorem torFormulaCycleIntersectionProduct_fibre_apply (x : X)
     (hx : relativeDimension (fieldChowSituation k).dimensionFunction f x = n) :
-    letI : IsLocallyNoetherian X := isLocallyNoetherian_of_isRegular hX
+    letI : IsLocallyNoetherian X := AlgebraicGeometry.isLocallyNoetherian_of_isRegular hX
     torFormulaCycleIntersectionProduct (fieldChowSituation k) f hX n
         (Function.locallyFinsuppWithin.single v 1)
         (cycleAssociatedToClosedSubscheme (fieldChowSituation k) f (W.comap σ).subschemeι s).val x =
       ∑ z ∈ Zf, componentWeight k f v W d z *
         (cycleAssociatedToClosedSubscheme (fieldChowSituation k) f
           ((integralComponentAt z).comap σ).subschemeι n).val x := by
-  let : IsLocallyNoetherian X := isLocallyNoetherian_of_isRegular hX
+  let : IsLocallyNoetherian X := AlgebraicGeometry.isLocallyNoetherian_of_isRegular hX
   classical
   set pr := pullback.fst f (relativeProjectiveLine (Spec (.of k)) ↘ Spec (.of k)) with hpr
-  have hP : IsRegular (projectiveLineProduct f) := isRegular_projectiveLineProduct_of_eq f rfl hX
-  have : IsLocallyNoetherian (projectiveLineProduct f) := isLocallyNoetherian_of_isRegular hP
+  have hP : AlgebraicGeometry.IsRegular (projectiveLineProduct f) := isRegular_projectiveLineProduct_of_eq f rfl hX
+  have : IsLocallyNoetherian (projectiveLineProduct f) := AlgebraicGeometry.isLocallyNoetherian_of_isRegular hP
   have hprσ : ∀ x' : X, pr.base (σ.base x') = x' := retraction_apply_section σ pr hσ
   have hcyl : ∀ z : projectiveLineProduct f, z ∈ ((cylinderIdeal k f v).support :
       Set (projectiveLineProduct f)) ↔ pr.base z ∈ closure ({v} : Set X) := by
@@ -674,7 +674,7 @@ theorem torFormulaCycleIntersectionProduct_fibre_apply (x : X)
       ((projectiveLineProduct f).presheaf.stalk y)) :=
     isLocalHom_retractionStalkMap σ pr hσ x
   have : IsRegularLocalRing ((projectiveLineProduct f).presheaf.stalk y) :=
-    ((isRegular_iff_regular_stalks _).1 hP).2 y
+    ((AlgebraicGeometry.isRegular_iff_regular_stalks _).1 hP).2 y
   have hflat : (algebraMap (X.presheaf.stalk x)
       ((projectiveLineProduct f).presheaf.stalk y)).Flat :=
     flat_retractionStalkMap σ pr hσ x
@@ -688,22 +688,22 @@ theorem torFormulaCycleIntersectionProduct_fibre_apply (x : X)
     (ker_stalkMap_eq_idealStalk_ker σ x).trans ht
   have htB : IsSMulRegular ((projectiveLineProduct f).presheaf.stalk y) t := htreg.left
   have hdimB : ringKrullDim ((projectiveLineProduct f).presheaf.stalk y) ≤ (d : WithBot ℕ∞) :=
-    (ringKrullDim_stalk_le_topologicalKrullDim y).trans hd
-  have hIB : (IdealSheafData.stalk (integralComponentAt v) x).map
+    (AlgebraicGeometry.ringKrullDim_stalk_le_topologicalKrullDim y).trans hd
+  have hIB : (AlgebraicGeometry.IdealSheafData.stalk (integralComponentAt v) x).map
       (algebraMap (X.presheaf.stalk x) ((projectiveLineProduct f).presheaf.stalk y)) =
-      IdealSheafData.stalk (cylinderIdeal k f v) y :=
+      AlgebraicGeometry.IdealSheafData.stalk (cylinderIdeal k f v) y :=
     (idealStalk_comap_retraction σ pr hσ x _).symm
-  have hJA : (IdealSheafData.stalk W y).map (σ.stalkMap x).hom =
-      IdealSheafData.stalk (W.comap σ) x :=
-    (IdealSheafData.stalk_comap W σ x).symm
+  have hJA : (AlgebraicGeometry.IdealSheafData.stalk W y).map (σ.stalkMap x).hom =
+      AlgebraicGeometry.IdealSheafData.stalk (W.comap σ) x :=
+    (AlgebraicGeometry.IdealSheafData.stalk_comap W σ x).symm
   have htQ := mem_asIdeal_iff_fromSpecStalk_mem_range σ y ht
   -- `V × ℙ¹`, `W` and the section meet near `y` only at `y`
   have hsupp : Module.support ((projectiveLineProduct f).presheaf.stalk y)
         ((projectiveLineProduct f).presheaf.stalk y ⧸
-          (IdealSheafData.stalk (integralComponentAt v) x).map
+          (AlgebraicGeometry.IdealSheafData.stalk (integralComponentAt v) x).map
             (algebraMap (X.presheaf.stalk x) ((projectiveLineProduct f).presheaf.stalk y))) ∩
       Module.support ((projectiveLineProduct f).presheaf.stalk y)
-        ((projectiveLineProduct f).presheaf.stalk y ⧸ IdealSheafData.stalk W y) ∩
+        ((projectiveLineProduct f).presheaf.stalk y ⧸ AlgebraicGeometry.IdealSheafData.stalk W y) ∩
       PrimeSpectrum.zeroLocus {t} ⊆
         {IsLocalRing.closedPoint ((projectiveLineProduct f).presheaf.stalk y)} := by
     rintro Q ⟨⟨h1, h2⟩, h3⟩
@@ -733,21 +733,21 @@ theorem torFormulaCycleIntersectionProduct_fibre_apply (x : X)
   set Iset := {Q : PrimeSpectrum ((projectiveLineProduct f).presheaf.stalk y) |
     Q ∈ Module.support ((projectiveLineProduct f).presheaf.stalk y)
         ((projectiveLineProduct f).presheaf.stalk y ⧸
-          IdealSheafData.stalk (cylinderIdeal k f v) y) ∩
+          AlgebraicGeometry.IdealSheafData.stalk (cylinderIdeal k f v) y) ∩
       Module.support ((projectiveLineProduct f).presheaf.stalk y)
-        ((projectiveLineProduct f).presheaf.stalk y ⧸ IdealSheafData.stalk W y) ∧
+        ((projectiveLineProduct f).presheaf.stalk y ⧸ AlgebraicGeometry.IdealSheafData.stalk W y) ∧
     Q ≠ IsLocalRing.closedPoint _} with hIset
   have hsupp' : Module.support ((projectiveLineProduct f).presheaf.stalk y)
         ((projectiveLineProduct f).presheaf.stalk y ⧸
-          IdealSheafData.stalk (cylinderIdeal k f v) y) ∩
+          AlgebraicGeometry.IdealSheafData.stalk (cylinderIdeal k f v) y) ∩
       Module.support ((projectiveLineProduct f).presheaf.stalk y)
-        ((projectiveLineProduct f).presheaf.stalk y ⧸ IdealSheafData.stalk W y) ∩
+        ((projectiveLineProduct f).presheaf.stalk y ⧸ AlgebraicGeometry.IdealSheafData.stalk W y) ∩
       PrimeSpectrum.zeroLocus {t} ⊆
         {IsLocalRing.closedPoint ((projectiveLineProduct f).presheaf.stalk y)} := by
     rw [← hIB]; exact hsupp
   have hX0 : Module.supportDim ((projectiveLineProduct f).presheaf.stalk y)
       ((projectiveLineProduct f).presheaf.stalk y ⧸
-        (IdealSheafData.stalk (cylinderIdeal k f v) y ⊔ IdealSheafData.stalk W y)) ≤ 1 :=
+        (AlgebraicGeometry.IdealSheafData.stalk (cylinderIdeal k f v) y ⊔ AlgebraicGeometry.IdealSheafData.stalk W y)) ≤ 1 :=
     supportDim_quotient_le_one_of_sup_le t htm hsupp' le_rfl
   -- for `Q ∈ Iset` the corresponding point is a component of `(V × ℙ¹) ∩ W` in `Zf`
   have hIZ : ∀ Q ∈ Iset, (projectiveLineProduct f).fromSpecStalk y Q ∈ Zf := by
@@ -761,7 +761,7 @@ theorem torFormulaCycleIntersectionProduct_fibre_apply (x : X)
         (le_iff_fromSpecStalk_mem_support _ y Q).mp hQ2⟩
     have hQX0 : Q ∈ Module.support ((projectiveLineProduct f).presheaf.stalk y)
         ((projectiveLineProduct f).presheaf.stalk y ⧸
-          (IdealSheafData.stalk (cylinderIdeal k f v) y ⊔ IdealSheafData.stalk W y)) := by
+          (AlgebraicGeometry.IdealSheafData.stalk (cylinderIdeal k f v) y ⊔ AlgebraicGeometry.IdealSheafData.stalk W y)) := by
       rw [mem_support_quotient_iff_le, sup_le_iff]; exact ⟨hQ1, hQ2⟩
     have hQmin := Stacks.Intersection.PrincipalQuotientTor.minimal_support_of_supportDim_le_one
       hX0 hQX0 hQ.2
@@ -796,10 +796,10 @@ theorem torFormulaCycleIntersectionProduct_fibre_apply (x : X)
               (((Tor (ModuleCat.{u} ((projectiveLineProduct f).presheaf.stalk y)) j).obj
                 (ModuleCat.of ((projectiveLineProduct f).presheaf.stalk y)
                   ((projectiveLineProduct f).presheaf.stalk y ⧸
-                    IdealSheafData.stalk (cylinderIdeal k f v) y))).obj
+                    AlgebraicGeometry.IdealSheafData.stalk (cylinderIdeal k f v) y))).obj
                 (ModuleCat.of ((projectiveLineProduct f).presheaf.stalk y)
                   ((projectiveLineProduct f).presheaf.stalk y ⧸
-                    IdealSheafData.stalk W y))))).toNat : ℤ) := by
+                    AlgebraicGeometry.IdealSheafData.stalk W y))))).toNat : ℤ) := by
     intro Q hQ
     have hzJ := hZ₁ _ (hIZ Q hQ)
     have hWz : schemeDeltaDimension (fieldChowSituation k)
@@ -856,14 +856,14 @@ theorem torFormulaCycleIntersectionProduct_fibre_apply (x : X)
 include hσ hD hdX hrs hv hWσ hWs hn hd hdX' hZ₁ hZ₂ hZ₃ in
 /-- **The identity behind Tag 0B60, as cycles.** `[V] · [W_σ]_s = ∑_Z e_Z [Z_σ]_n`. -/
 theorem torFormulaCycleIntersectionProduct_fibre_eq :
-    letI : IsLocallyNoetherian X := isLocallyNoetherian_of_isRegular hX
+    letI : IsLocallyNoetherian X := AlgebraicGeometry.isLocallyNoetherian_of_isRegular hX
     torFormulaCycleIntersectionProduct (fieldChowSituation k) f hX n
         (Function.locallyFinsuppWithin.single v 1)
         (cycleAssociatedToClosedSubscheme (fieldChowSituation k) f (W.comap σ).subschemeι s).val =
       ∑ z ∈ Zf, componentWeight k f v W d z •
         (cycleAssociatedToClosedSubscheme (fieldChowSituation k) f
           ((integralComponentAt z).comap σ).subschemeι n).val := by
-  let : IsLocallyNoetherian X := isLocallyNoetherian_of_isRegular hX
+  let : IsLocallyNoetherian X := AlgebraicGeometry.isLocallyNoetherian_of_isRegular hX
   apply Function.locallyFinsuppWithin.ext
   intro x
   rw [Function.locallyFinsuppWithin.coe_sum, Finset.sum_apply]
@@ -887,21 +887,21 @@ section ClosedPointSection
 
 variable (c : relativeProjectiveLine (Spec (.of k))) (hc : IsClosed {c})
 
-omit [IsVariety k f] in
+omit [AlgebraicGeometry.IsVariety k f] in
 /-- The section at a closed point is presented as a point of the affine chart or as the point at
 infinity. -/
 theorem isPresentedSection_closedPointSection :
     IsPresentedSection (fieldChowSituation k) f (closedPointSection k rfl c hc f) :=
   exists_closedPointSection_eq_pointSection_or_eq_infinitySection k rfl c hc f
 
-omit [IsVariety k f] in
+omit [AlgebraicGeometry.IsVariety k f] in
 /-- The section at a closed point is a closed immersion. -/
 theorem isClosedImmersion_closedPointSection :
     IsClosedImmersion (closedPointSection k rfl c hc f) := by
   rcases isPresentedSection_closedPointSection k f c hc with ⟨t, ht⟩ | ht <;> rw [ht] <;>
     infer_instance
 
-omit [IsVariety k f] in
+omit [AlgebraicGeometry.IsVariety k f] in
 /-- The image of the section at a closed point is an effective Cartier divisor. -/
 theorem isEffectiveCartierDivisor_ker_closedPointSection :
     Stacks.Divisors.IsEffectiveCartierDivisor (closedPointSection k rfl c hc f).ker := by
@@ -909,7 +909,7 @@ theorem isEffectiveCartierDivisor_ker_closedPointSection :
   · exact isEffectiveCartierDivisor_ker_pointSection f t
   · exact isEffectiveCartierDivisor_ker_infinitySection f
 
-omit [IsVariety k f] in
+omit [AlgebraicGeometry.IsVariety k f] in
 /-- The section at `c` lies over `c`. -/
 theorem snd_closedPointSection_apply (x : X) :
     (pullback.snd f (relativeProjectiveLine (Spec (.of k)) ↘ Spec (.of k))).base
@@ -926,7 +926,7 @@ section Purity
 variable (σ : X ⟶ projectiveLineProduct f) [IsClosedImmersion σ]
   (hσ : σ ≫ pullback.fst f (relativeProjectiveLine (Spec (.of k)) ↘ Spec (.of k)) = 𝟙 X)
   (hD : Stacks.Divisors.IsEffectiveCartierDivisor σ.ker)
-  (W : (projectiveLineProduct f).IdealSheafData) [IsIntegral W.subscheme] (s : ℤ)
+  (W : (projectiveLineProduct f).IdealSheafData) [AlgebraicGeometry.IsIntegral W.subscheme] (s : ℤ)
   (hηδ : relativeDimension (fieldChowSituation k).dimensionFunction
     (pullback.fst f (relativeProjectiveLine (Spec (.of k)) ↘ Spec (.of k)) ≫ f)
     (W.subschemeι.base (genericPoint W.subscheme)) = s + 1)
@@ -971,7 +971,7 @@ theorem relativeDimension_genericPoints_comap_eq
   have htm := mem_maximalIdeal_of_stalk_ker_eq_span σ x ht
   -- near `y`, the section meets `W` only at `y`
   have hsuppJ : Module.support ((projectiveLineProduct f).presheaf.stalk y)
-      ((projectiveLineProduct f).presheaf.stalk y ⧸ IdealSheafData.stalk W y) ∩
+      ((projectiveLineProduct f).presheaf.stalk y ⧸ AlgebraicGeometry.IdealSheafData.stalk W y) ∩
         PrimeSpectrum.zeroLocus {t} ⊆
       {IsLocalRing.closedPoint ((projectiveLineProduct f).presheaf.stalk y)} := by
     rintro Q ⟨h1, h2⟩
@@ -1018,7 +1018,7 @@ end Purity
 
 /-! ### The fibres of `W` over closed points -/
 
-omit [IsVariety k f] in
+omit [AlgebraicGeometry.IsVariety k f] in
 /-- If `W` dominates `ℙ¹` and `ℙ¹` has two distinct points, then `W` is not contained in the
 image of the section at a closed point. -/
 theorem not_range_subschemeι_subset_range_closedPointSection
@@ -1043,7 +1043,7 @@ theorem not_range_subschemeι_subset_range_closedPointSection
 /-- If the generic point of `W` has relative dimension `s + 1` and `W` is not contained in the
 section at `c`, every point of the fibre `W_c` has relative dimension at most `s`. -/
 theorem relativeDimension_le_of_mem_support_comap_closedPointSection
-    (W : (projectiveLineProduct f).IdealSheafData) [IsIntegral W.subscheme] (s : ℤ)
+    (W : (projectiveLineProduct f).IdealSheafData) [AlgebraicGeometry.IsIntegral W.subscheme] (s : ℤ)
     (hηδ : relativeDimension (fieldChowSituation k).dimensionFunction
       (pullback.fst f (relativeProjectiveLine (Spec (.of k)) ↘ Spec (.of k)) ≫ f)
       (W.subschemeι.base (genericPoint W.subscheme)) = s + 1)
@@ -1074,7 +1074,7 @@ theorem relativeDimension_le_of_mem_support_comap_closedPointSection
     relativeDimension_apply_of_section (fieldChowSituation k) f _ hσf w
   omega
 
-omit [IsVariety k f] in
+omit [AlgebraicGeometry.IsVariety k f] in
 /-- A point specializing into the fibre over `c` does not lie on the section over `c' ≠ c`. -/
 theorem notMem_range_closedPointSection_of_specializes
     {c c' : relativeProjectiveLine (Spec (.of k))} (hc : IsClosed {c}) (hc' : IsClosed {c'})
@@ -1090,7 +1090,7 @@ theorem notMem_range_closedPointSection_of_specializes
 omit [IsAlgClosed k] in
 /-- If `W` has dimension `s + 1`, its generic point has relative dimension `s + 1`. -/
 theorem relativeDimension_genericPoint_eq_of_topologicalKrullDim
-    (W : (projectiveLineProduct f).IdealSheafData) [IsIntegral W.subscheme] (s : ℕ)
+    (W : (projectiveLineProduct f).IdealSheafData) [AlgebraicGeometry.IsIntegral W.subscheme] (s : ℕ)
     (hW : topologicalKrullDim (W.support : Set (projectiveLineProduct f)) =
       ((s + 1 : ℕ) : WithBot ℕ∞)) :
     relativeDimension (fieldChowSituation k).dimensionFunction
@@ -1126,7 +1126,7 @@ theorem finite_setOf_generic_mem_support (J : (projectiveLineProduct f).IdealShe
     {z | z ∈ (J.support : Set (projectiveLineProduct f)) ∧
       ∀ z' ∈ (J.support : Set (projectiveLineProduct f)), z' ⤳ z → z' = z}.Finite := by
   set pr := pullback.fst f (relativeProjectiveLine (Spec (.of k)) ↘ Spec (.of k))
-  have : IsVariety k (f ≫ eqToHom (rfl : (fieldChowSituation k).S = Spec (.of k))) := by
+  have : AlgebraicGeometry.IsVariety k (f ≫ eqToHom (rfl : (fieldChowSituation k).S = Spec (.of k))) := by
     rw [eqToHom_refl, Category.comp_id]
     infer_instance
   have : CompactSpace (projectiveLineProduct f) :=
@@ -1135,7 +1135,7 @@ theorem finite_setOf_generic_mem_support (J : (projectiveLineProduct f).IdealShe
   have : IsLocallyNoetherian J.subscheme :=
     LocallyOfFiniteType.isLocallyNoetherian (J.subschemeι ≫ pr ≫ f)
   have : CompactSpace J.subscheme := J.subschemeι.isClosedEmbedding.compactSpace
-  have : IsNoetherian J.subscheme := ⟨⟩
+  have : AlgebraicGeometry.IsNoetherian J.subscheme := ⟨⟩
   have hgen : (genericPoints J.subscheme).Finite :=
     genericPoints.finite (TopologicalSpace.NoetherianSpace.finite_irreducibleComponents)
   refine (hgen.image J.subschemeι.base).subset fun z hz => ?_
@@ -1161,9 +1161,9 @@ intersection of Tag 0AZQ written additively. The conclusion is that `[V] · [W_a
 integer expected dimension `r + s - dX`. The source prints `[W_a]_r`; the fibre has dimension \
 `s`, and the statement as printed is \
 `rationallyEquivalent_intersectionProduct_fibreCycle_dimension_r`."]
-theorem rationallyEquivalent_intersectionProduct_fibreCycle [DecidableEq X] (hX : IsRegular X)
+theorem rationallyEquivalent_intersectionProduct_fibreCycle [DecidableEq X] (hX : AlgebraicGeometry.IsRegular X)
     (dX r s : ℕ) (hdX : topologicalKrullDim X = (dX : WithBot ℕ∞))
-    (W : (projectiveLineProduct f).IdealSheafData) [IsIntegral W.subscheme]
+    (W : (projectiveLineProduct f).IdealSheafData) [AlgebraicGeometry.IsIntegral W.subscheme]
     (hW : topologicalKrullDim (W.support : Set (projectiveLineProduct f)) =
       ((s + 1 : ℕ) : WithBot ℕ∞))
     [IsDominant (W.subschemeι ≫
@@ -1176,7 +1176,7 @@ theorem rationallyEquivalent_intersectionProduct_fibreCycle [DecidableEq X] (hX 
     (hVb : topologicalKrullDim (↥(closure ({v} : Set X) ∩
         Set.range (W.comap (closedPointSection k rfl b hb f)).subschemeι)) +
         (dX : WithBot ℕ∞) ≤ ((r + s : ℕ) : WithBot ℕ∞)) :
-    letI : IsLocallyNoetherian X := isLocallyNoetherian_of_isRegular hX
+    letI : IsLocallyNoetherian X := AlgebraicGeometry.isLocallyNoetherian_of_isRegular hX
     RationallyEquivalent (fieldChowSituation k) f ((r : ℤ) + s - dX)
       ⟨torFormulaCycleIntersectionProduct (fieldChowSituation k) f hX ((r : ℤ) + s - dX)
           (Function.locallyFinsuppWithin.single v 1)
@@ -1190,7 +1190,7 @@ theorem rationallyEquivalent_intersectionProduct_fibreCycle [DecidableEq X] (hX 
             (W.comap (closedPointSection k rfl b hb f)).subschemeι s).val,
         torFormulaCycleIntersectionProduct_mem_cyclesOfDimension
           (fieldChowSituation k) f hX _ _ _⟩ := by
-  let : IsLocallyNoetherian X := isLocallyNoetherian_of_isRegular hX
+  let : IsLocallyNoetherian X := AlgebraicGeometry.isLocallyNoetherian_of_isRegular hX
   classical
   -- the two sections
   set σa := closedPointSection k rfl a ha f with hσa
@@ -1204,9 +1204,9 @@ theorem rationallyEquivalent_intersectionProduct_fibreCycle [DecidableEq X] (hX 
   have : IsClosedImmersion σb := isClosedImmersion_closedPointSection k f b hb
   have hσaf : σa ≫ pr = 𝟙 X := closedPointSection_comp_fst k rfl a ha f
   have hσbf : σb ≫ pr = 𝟙 X := closedPointSection_comp_fst k rfl b hb f
-  have hP : IsRegular (projectiveLineProduct f) := isRegular_projectiveLineProduct_of_eq f rfl hX
-  have : IsLocallyNoetherian (projectiveLineProduct f) := isLocallyNoetherian_of_isRegular hP
-  have : IsVariety k (f ≫ eqToHom (rfl : (fieldChowSituation k).S = Spec (.of k))) := by
+  have hP : AlgebraicGeometry.IsRegular (projectiveLineProduct f) := isRegular_projectiveLineProduct_of_eq f rfl hX
+  have : IsLocallyNoetherian (projectiveLineProduct f) := AlgebraicGeometry.isLocallyNoetherian_of_isRegular hP
+  have : AlgebraicGeometry.IsVariety k (f ≫ eqToHom (rfl : (fieldChowSituation k).S = Spec (.of k))) := by
     rw [eqToHom_refl, Category.comp_id]
     infer_instance
   -- the expected dimension
@@ -1309,7 +1309,7 @@ theorem rationallyEquivalent_intersectionProduct_fibreCycle [DecidableEq X] (hX 
     rw [AddSubgroup.coe_zsmul, AddSubgroup.coe_sub, smul_sub]
   rw [hdiff]
   refine AddSubgroup.sum_mem _ fun z hz => AddSubgroup.zsmul_mem _ ?_ _
-  have : IsIntegral (integralComponentAt z).subscheme := isIntegral_integralComponentAt z
+  have : AlgebraicGeometry.IsIntegral (integralComponentAt z).subscheme := isIntegral_integralComponentAt z
   have hzr : z ∈ Set.range (integralComponentAt z).subschemeι := by
     rw [Scheme.IdealSheafData.range_subschemeι, coe_support_integralComponentAt]
     exact subset_closure rfl
@@ -1329,9 +1329,9 @@ of `V`, the products being those of Tag 0B08 in the integer expected dimension `
 the data are those of `rationallyEquivalent_intersectionProduct_fibreCycle`, the fibres \
 being pure of dimension `s` by Tag 02RK."]
 theorem rationallyEquivalent_intersectionProduct_fibreCycle_dimension_r [DecidableEq X]
-    (hX : IsRegular X)
+    (hX : AlgebraicGeometry.IsRegular X)
     (dX r s : ℕ) (hdX : topologicalKrullDim X = (dX : WithBot ℕ∞))
-    (W : (projectiveLineProduct f).IdealSheafData) [IsIntegral W.subscheme]
+    (W : (projectiveLineProduct f).IdealSheafData) [AlgebraicGeometry.IsIntegral W.subscheme]
     (hW : topologicalKrullDim (W.support : Set (projectiveLineProduct f)) =
       ((s + 1 : ℕ) : WithBot ℕ∞))
     [IsDominant (W.subschemeι ≫
@@ -1344,7 +1344,7 @@ theorem rationallyEquivalent_intersectionProduct_fibreCycle_dimension_r [Decidab
     (hVb : topologicalKrullDim (↥(closure ({v} : Set X) ∩
         Set.range (W.comap (closedPointSection k rfl b hb f)).subschemeι)) +
         (dX : WithBot ℕ∞) ≤ ((r + s : ℕ) : WithBot ℕ∞)) :
-    letI : IsLocallyNoetherian X := isLocallyNoetherian_of_isRegular hX
+    letI : IsLocallyNoetherian X := AlgebraicGeometry.isLocallyNoetherian_of_isRegular hX
     RationallyEquivalent (fieldChowSituation k) f ((r : ℤ) + r - dX)
       ⟨torFormulaCycleIntersectionProduct (fieldChowSituation k) f hX ((r : ℤ) + r - dX)
           (Function.locallyFinsuppWithin.single v 1)
@@ -1358,7 +1358,7 @@ theorem rationallyEquivalent_intersectionProduct_fibreCycle_dimension_r [Decidab
             (W.comap (closedPointSection k rfl b hb f)).subschemeι r).val,
         torFormulaCycleIntersectionProduct_mem_cyclesOfDimension
           (fieldChowSituation k) f hX _ _ _⟩ := by
-  let : IsLocallyNoetherian X := isLocallyNoetherian_of_isRegular hX
+  let : IsLocallyNoetherian X := AlgebraicGeometry.isLocallyNoetherian_of_isRegular hX
   by_cases hrs : r = s
   · subst hrs
     exact rationallyEquivalent_intersectionProduct_fibreCycle k f hX dX r r hdX W hW a b ha hb v

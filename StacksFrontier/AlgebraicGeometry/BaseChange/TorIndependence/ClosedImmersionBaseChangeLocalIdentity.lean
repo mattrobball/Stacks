@@ -56,9 +56,9 @@ characterizing equations are quoted at the unfolded spelling of the degreewise m
 @[expose] public section
 
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits
-open RingedSpaceModuleAdjunction
-open CochainComplex.DerivedExtensionScalars
-open RingTheory.TorIndependence
+open _root_.Stacks.RingedSpaceModuleAdjunction
+open _root_.Stacks.CochainComplex.DerivedExtensionScalars
+open _root_.Stacks.RingTheory.TorIndependence
 open Stacks.Cohomology.DerivedAdjunctionOnRingedSpaces
 
 noncomputable section
@@ -71,7 +71,7 @@ variable {A : Type*} [Category A]
 
 /-- If `A₀ ≫ B₁ ≫ B₂ ≫ B₃ = pi ≫ RR`, `SI ≫ L = A₀ ≫ B₁ ≫ (B₂ ≫ B₃) ≫ u₁ ≫ u₂` and
 `pi' ≫ pi = 𝟙`, then `RR ≫ u₁ ≫ u₂ ≫ z = pi' ≫ SI ≫ L ≫ z`. -/
-theorem rhsReduce {a₀ aT c₀ c₁ c₂ c₃ cE cE' cL cF : A}
+theorem _root_.Stacks.StacksDraft.DerivedStalkLocalIdentityChase.rhsReduce {a₀ aT c₀ c₁ c₂ c₃ cE cE' cL cF : A}
     (pi : a₀ ⟶ aT) (pi' : aT ⟶ a₀) (A₀ : a₀ ⟶ c₀) (B₁ : c₀ ⟶ c₁) (B₂ : c₁ ⟶ c₂) (B₃ : c₂ ⟶ c₃)
     (RR : aT ⟶ c₃) (u₁ : c₃ ⟶ cE) (u₂ : cE ⟶ cE') (SI : a₀ ⟶ cL) (L : cL ⟶ cE') (z : cE' ⟶ cF)
     (hA : A₀ ≫ B₁ ≫ B₂ ≫ B₃ = pi ≫ RR)
@@ -86,7 +86,7 @@ variable {B : Type*} [Category B]
 `Ta = Td.map (p1 ≫ p2 ≫ p3)` implies `adj.unit.app Y ≫ Rd.map BIG ≫ Fh3 = p1 ≫ p2 ≫ p3 ≫ z`,
 given the factorization `z = zU ≫ zR`, the unit equation `hu`, the retraction `Fi ≫ Fh1 = 𝟙`
 and the square `hF`. -/
-theorem unitReduce (Rd : B ⥤ A) (Td : A ⥤ B) (adj : Td ⊣ Rd)
+theorem _root_.Stacks.StacksDraft.DerivedStalkLocalIdentityChase.unitReduce (Rd : B ⥤ A) (Td : A ⥤ B) (adj : Td ⊣ Rd)
     {Y y1 y2 xc q₁ tgt : A} {b₁ b₃ : B}
     (BIG : Td.obj Y ⟶ b₃) (Ta : Td.obj Y ⟶ Td.obj xc)
     (p1 : Y ⟶ y1) (p2 : y1 ⟶ y2) (p3 : y2 ⟶ xc)
@@ -107,7 +107,7 @@ variable {I J K : Type*} [Category I] [Category J] [Category K]
 /-- Given the factorizations `hth` of `theta`, `heps` of `eps` and `hsplit` of `zz`, and the
 squares `hnat` and `hcmp`, the identity `hres` implies
 `m1 ≫ e ≫ m2 ≫ Th.map (Ta.map k1 ≫ k2) ≫ Th.map k3 ≫ cmpC = A ≫ Bm ≫ zz`. -/
-theorem counitReduce (Th : J ⥤ K) (Ta : I ⥤ J) (Ra : J ⥤ I)
+theorem _root_.Stacks.StacksDraft.DerivedStalkLocalIdentityChase.counitReduce (Th : J ⥤ K) (Ta : I ⥤ J) (Ra : J ⥤ I)
     {x0 x1 x2 a1 a2 c1 c2 : K} {p q r : J} {s t : I}
     (m1 : x0 ⟶ x1) (e : x1 ⟶ x2) (m2 : x2 ⟶ Th.obj (Ta.obj s))
     (k1 : s ⟶ Ra.obj p) (k2 : Ta.obj (Ra.obj p) ⟶ p) (k3 : p ⟶ q)
@@ -132,7 +132,7 @@ variable {L M N : Type*} [Category L] [Category M] [Category N]
 /-- If `k₄ ≫ k₃ = 𝟙`, the equations `hbrL`, `hnat`, `hev`, `hbrR` and `htr` and the identity
 `hres` imply `n₁ ≫ n₂ ≫ n₃ ≫ uS ≫ A₁ ≫ A₂ = G.map (s₁ ≫ s₂ ≫ s₃ ≫ s₄) ≫ B₁ ≫ F.map (k₁ ≫ k₂ ≫ k₃)`.
 -/
-theorem mergeReduce (F : M ⥤ L) (G : N ⥤ L)
+theorem _root_.Stacks.StacksDraft.DerivedStalkLocalIdentityChase.mergeReduce (F : M ⥤ L) (G : N ⥤ L)
     {d₁ d₂ d₃ d₄ : M} (k₁ : d₁ ⟶ d₂) (k₂ : d₂ ⟶ d₃) (k₃ : d₃ ⟶ d₄) (k₄ : d₄ ⟶ d₃)
     {e₁ e₂ e₃ e₄ e₅ : N} (s₁ : e₁ ⟶ e₂) (s₂ : e₂ ⟶ e₃) (s₃ : e₃ ⟶ e₄) (s₄ : e₄ ⟶ e₅)
     {p₁ p₂ p₃ p₄ p₅ v₁ v₂ v₂' : L}
@@ -262,19 +262,19 @@ abbrev MergeCounitIdentityAt (sq : IsPullback i' g f i)
                       (g w)).mapHomologicalComplex (ComplexShape.up ℤ)).obj P))) ≫
             ((ModuleCat.extendScalars.{u, u, u} (g.stalkMap w).hom).mapHomologicalComplex
                   (ComplexShape.up ℤ)).map
-              (((ModuleCat.extendRestrictScalarsAdj.{u, u, u}
-                      (i.stalkMap (g w)).hom).mapHomologicalComplex (ComplexShape.up ℤ)).counit.app
+              (((CategoryTheory.Adjunction.mapHomologicalComplex (ModuleCat.extendRestrictScalarsAdj.{u, u, u}
+                      (i.stalkMap (g w)).hom) (ComplexShape.up ℤ))).counit.app
                 (((Stacks.ModuleSkyscraper.modulesStalkFunctor Z
                   (g w)).mapHomologicalComplex (ComplexShape.up ℤ)).obj P)))
 
-open Stacks.Cohomology.DerivedBaseChange StacksDraft.DerivedStalkLocalIdentityChase in
+open Stacks.Cohomology.DerivedBaseChange _root_.StacksDraft.DerivedStalkLocalIdentityChase in
 /-- The merge–counit identity implies the residual local identity
 `LocalBaseChangeIdentityAt`. -/
 theorem localBaseChangeIdentityAt_of_mergeCounit (sq : IsPullback i' g f i)
     [AlgebraicGeometry.IsClosedImmersion i] (w : Z')
     (P : CochainComplex Z.Modules ℤ) (hmc : MergeCounitIdentityAt sq w P) :
     LocalBaseChangeIdentityAt sq w P := by
-  refine Eq.trans ?_ (rhsReduce _
+  refine Eq.trans ?_ (StacksDraft.DerivedStalkLocalIdentityChase.rhsReduce _
     ((AlgebraicGeometry.derivedPullbackStalkIso f (i' w)).inv.app
       ((derivedPushforward i.toLRSHom.toShHom).obj (DerivedCategory.Q.obj P)))
     _ _ _ _ _ _ _ _ _ _
@@ -298,7 +298,7 @@ theorem localBaseChangeIdentityAt_of_mergeCounit (sq : IsPullback i' g f i)
           (ComplexShape.up ℤ)).obj
         (((Stacks.ModuleSkyscraper.modulesStalkFunctor Z (g w)).mapHomologicalComplex
           (ComplexShape.up ℤ)).obj P)))
-  exact unitReduce _ _ (AlgebraicGeometry.derivedStalkGermAdjunction i' w)
+  exact StacksDraft.DerivedStalkLocalIdentityChase.unitReduce _ _ (AlgebraicGeometry.derivedStalkGermAdjunction i' w)
     _ _ _ _ _ _ _ _ _ _ _ _ _ hz hu (Iso.inv_hom_id_app _ _)
     ((ModuleCat.restrictScalars.{u, u, u}
       (i'.stalkMap w).hom).mapDerivedCategoryFactors.hom.naturality _) rfl hmc
@@ -407,14 +407,14 @@ abbrev MergeIdentityAt (sq : IsPullback i' g f i)
                     (((Stacks.ModuleSkyscraper.modulesStalkFunctor Z
                       (g w)).mapHomologicalComplex (ComplexShape.up ℤ)).obj P)))
 
-open Stacks.Cohomology.DerivedBaseChange StacksDraft.DerivedStalkLocalIdentityChase in
+open Stacks.Cohomology.DerivedBaseChange _root_.StacksDraft.DerivedStalkLocalIdentityChase in
 /-- The merge identity implies the merge–counit identity. -/
 theorem mergeCounitIdentityAt_of_merge (sq : IsPullback i' g f i)
     [AlgebraicGeometry.IsClosedImmersion i] (w : Z')
     (P : CochainComplex Z.Modules ℤ) (hm : MergeIdentityAt sq w P) :
     MergeCounitIdentityAt sq w P := by
   have := isClosedImmersion_of_isPullback sq
-  exact counitReduce _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ rfl
+  exact StacksDraft.DerivedStalkLocalIdentityChase.counitReduce _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ rfl
     (Adjunction.counit_naturality (AlgebraicGeometry.derivedStalkGermAdjunction i (g w))
       ((Stacks.ModuleSkyscraper.modulesStalkFunctor Z (g w)).mapDerivedCategoryFactors.hom.app P))
     (derivedExtensionScalarsAdjunction_counit_app_eq.{u, u, u} (i.stalkMap (g w)).hom
@@ -501,7 +501,7 @@ abbrev MergeCoherenceAt (sq : IsPullback i' g f i)
                     (g w)).mapHomologicalComplex (ComplexShape.up ℤ)).obj P))))
           (stalkMap_ringHom_square sq w (ptEq sq w)).symm)
 
-open Stacks.Cohomology.DerivedBaseChange StacksDraft.DerivedStalkLocalIdentityChase in
+open Stacks.Cohomology.DerivedBaseChange _root_.StacksDraft.DerivedStalkLocalIdentityChase in
 /-- The merge coherence implies the merge identity. -/
 theorem mergeIdentityAt_of_coherence (sq : IsPullback i' g f i)
     [AlgebraicGeometry.IsClosedImmersion i] (w : Z')
@@ -509,7 +509,7 @@ theorem mergeIdentityAt_of_coherence (sq : IsPullback i' g f i)
     MergeIdentityAt sq w P := by
   have := isClosedImmersion_of_isPullback sq
   open StacksDraft.DerivedExtensionScalarsComp in
-  exact mergeReduce (F := DerivedCategory.Q)
+  exact StacksDraft.DerivedStalkLocalIdentityChase.mergeReduce (F := DerivedCategory.Q)
     (G := (totalDerivedExtensionScalars.{u, u, u} (i'.stalkMap w).hom).functor)
     (hk := Iso.hom_inv_id_app
       (Functor.mapHomologicalComplexCompIso

@@ -38,15 +38,17 @@ file proves that the two transpositions agree under that identification.
   localization whose first bijection this compares.
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {U X Y : AlgebraicSpaces B S hS}
 
 /-- **The two transpositions along `a^* ⊣ a_*` agree.**  Transposing a morphism
@@ -78,3 +80,4 @@ theorem homEquiv_eq_etaleSourceAdjEquiv_comp (a : U ⟶ X) (f : X ⟶ Y)
 end AlgebraicGeometry.Space
 
 end
+end Stacks

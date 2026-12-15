@@ -81,10 +81,10 @@ and the inverse construction are not here.
 
 open CategoryTheory MonoidalCategory CategoryTheory.Sheaf AlgebraicGeometry Opposite
 open TopologicalSpace
-open RingedSpaceModuleAdjunction Stacks.RingedSpace Stacks.PullbackMonoidalSheaf
+open _root_.Stacks.RingedSpaceModuleAdjunction Stacks.RingedSpace Stacks.PullbackMonoidalSheaf
 open Stacks.AlgebraicGeometry.RelativeProjQcohSheaf
 open Stacks.AlgebraicGeometry.RelativeProjBridge
-open SheafOfModules.GradedAlgebra Stacks.PullbackTensorCoherence
+open _root_.Stacks.SheafOfModules.GradedAlgebra Stacks.PullbackTensorCoherence
 
 universe u
 
@@ -191,11 +191,11 @@ theorem laurentApp_eq (P : F1Pair A TA f) (n : ℤ) :
     P.laurentApp A TA f n =
       eqToHom (congrArg
         (fun k : ℤ => (pullbackFunctor (ringedSpaceHom f)).obj ((situationAlgebra A).piece k))
-        (mul_one n)) ≫ (laurentHom A TA f P).app n := by
+        (_root_.mul_one n)) ≫ (laurentHom A TA f P).app n := by
   let := P.invertible
   exact congrArg (fun z => eqToHom (congrArg
     (fun k : ℤ => (pullbackFunctor (ringedSpaceHom f)).obj ((situationAlgebra A).piece k))
-    (mul_one n)) ≫ z) (laurentHom_app A TA f P n).symm
+    (_root_.mul_one n)) ≫ z) (laurentHom_app A TA f P n).symm
 
 /-! ### The two clauses, at aligned degrees -/
 
@@ -319,8 +319,8 @@ theorem laurentApp_app_mul (P : F1Pair A TA f) (i j : ℤ) :
           P.laurentApp A TA f (i + j) := by
   let := P.invertible
   rw [laurentApp_eq A TA f P i, laurentApp_eq A TA f P j, laurentApp_eq A TA f P (i + j)]
-  exact laurentApp_app_mul_of_eq A TA f P i j (i * 1) (j * 1) ((i + j) * 1) (mul_one i)
-    (mul_one j) (mul_one (i + j)) (by ring)
+  exact laurentApp_app_mul_of_eq A TA f P i j (i * 1) (j * 1) ((i + j) * 1) (_root_.mul_one i)
+    (_root_.mul_one j) (_root_.mul_one (i + j)) (by ring)
 
 /-- **The unit clause of `Twisting` for the family a pair of Tag 01O4 determines.** -/
 theorem laurentApp_app_one (P : F1Pair A TA f) :
@@ -332,7 +332,7 @@ theorem laurentApp_app_one (P : F1Pair A TA f) :
       oneHom (laurent P.L) := by
   let := P.invertible
   rw [laurentApp_eq A TA f P 0]
-  exact laurentApp_app_one_of_eq A TA f P (0 * 1) (mul_one 0) (by ring)
+  exact laurentApp_app_one_of_eq A TA f P (0 * 1) (_root_.mul_one 0) (by ring)
 
 /-! ### The twisting and the quadruple -/
 

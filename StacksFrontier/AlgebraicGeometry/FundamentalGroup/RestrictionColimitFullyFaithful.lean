@@ -80,7 +80,7 @@ of conditions (1), (2), (3) imply that colim_V FEt_V -> FEt_Y is fully faithful;
 faithfulness spelled through the directed-colimit description of the hom sets of colim_V FEt_V \
 (as in Stacks 04AX)"]
 public theorem finiteEtaleColimitFullyFaithful_of_neighbourhoodSectionsComplete
-    {X : Scheme.{u}} [IsNoetherian X] (Y : X.IdealSheafData)
+    {X : Scheme.{u}} [AlgebraicGeometry.IsNoetherian X] (Y : X.IdealSheafData)
     (h : NeighbourhoodSectionsCompleteQuasiAffine Y ∨
       NeighbourhoodSectionsCompleteAmplePowers Y ∨
       FiniteLocallyFreeComplete Y.subschemeι) :

@@ -49,15 +49,15 @@ theorem conormalRank_of_formallyUnramified (d : ℕ) [SmoothOfRelativeDimension 
     [Smooth (i ≫ π)] [FormallyUnramified (i ≫ π)] : ConormalRank i d := by
   have hSE := Stacks.ConormalSequenceRight.conormalShortComplex_shortExact i π inferInstance
   have hZ : IsZero (Stacks.ConormalSequenceRight.conormalShortComplex i π).X₃ :=
-    Scheme.Hom.isZero_relativeDifferentials_of_formallyUnramified (i ≫ π)
+    AlgebraicGeometry.Scheme.Hom.isZero_relativeDifferentials_of_formallyUnramified (i ≫ π)
   have : IsIso (Stacks.ConormalSequenceRight.conormalShortComplex i π).f :=
     hSE.isIso_f_iff.2 hZ
   have := Stacks.Discriminant.isFiniteLocallyFreeOfRank_relativeDifferentials π d
-  have hP : SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u}
+  have hP : AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u}
       (R := structureSheafRing Z.toRingedSpace)
-      ((Scheme.Modules.pullback i).obj (Scheme.Hom.relativeDifferentials π)) d :=
-    isFiniteLocallyFreeOfRank_pullback i (Scheme.Hom.relativeDifferentials π) d
-  let e : ((Scheme.Modules.pullback i).obj (Scheme.Hom.relativeDifferentials π) :
+      ((Scheme.Modules.pullback i).obj (AlgebraicGeometry.Scheme.Hom.relativeDifferentials π)) d :=
+    AlgebraicGeometry.isFiniteLocallyFreeOfRank_pullback i (AlgebraicGeometry.Scheme.Hom.relativeDifferentials π) d
+  let e : ((Scheme.Modules.pullback i).obj (AlgebraicGeometry.Scheme.Hom.relativeDifferentials π) :
       _root_.SheafOfModules.{u} (structureSheafRing Z.toRingedSpace)) ≅
         Stacks.Conormal.conormalSheaf i :=
     (asIso (Stacks.ConormalSequenceRight.conormalShortComplex i π).f).symm ≪≫
@@ -82,7 +82,7 @@ unramified `S`-scheme into a scheme smooth of relative dimension `d` over `S`:
 theorem supportVanishing_of_formallyUnramified [LocallyOfFinitePresentation i] (d : ℕ)
     [SmoothOfRelativeDimension d π] [Smooth (i ≫ π)] [FormallyUnramified (i ≫ π)] (m : ℕ) :
     Stacks.DeRham.GysinCohomologyDeRham.SupportVanishing X.toRingedSpace (Set.range i.base)
-      (isClosed_range_base i) d (Scheme.Hom.relativeDifferentialForms π ((m : ℤ) + (d : ℤ))) :=
+      (isClosed_range_base i) d (AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms π ((m : ℤ) + (d : ℤ))) :=
   have : Smooth π := SmoothOfRelativeDimension.smooth d π
   Stacks.DeRham.GysinCohomologyDeRhamKoszul.supportVanishing_relativeDifferentialForms i π
     (isKoszulRegularImmersion_of_smooth_of_smooth i π) d

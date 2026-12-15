@@ -57,6 +57,7 @@ to a unique section over `U`.
 
 @[expose] public section
 
+namespace Stacks
 open CategoryTheory TopologicalSpace Opposite
 
 universe v u
@@ -136,3 +137,4 @@ structure SheafOnBasisStruct (B : Basis X) (C : Type u) [Category.{v} C]
 
 end SheafOnBasis
 
+end Stacks

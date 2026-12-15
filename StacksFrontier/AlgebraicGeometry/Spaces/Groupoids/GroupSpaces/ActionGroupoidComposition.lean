@@ -41,9 +41,10 @@ Stacks 05YP.
 * [Stacks Project, Tag 05YP](https://stacks.math.columbia.edu/tag/05YP)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits CategoryTheory.MonoidalCategory
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.CategoryTheory.Limits CategoryTheory.MonoidalCategory
 open CartesianMonoidalCategory
 open scoped CategoryTheory.MonObj
 
@@ -270,3 +271,4 @@ end Terminal
 end AlgebraicGeometry.Space
 
 end
+end Stacks

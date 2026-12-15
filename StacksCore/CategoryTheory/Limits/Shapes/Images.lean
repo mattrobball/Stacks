@@ -13,7 +13,9 @@ filtered objects (`StacksCore.CategoryTheory.Filtration.Basic`). -/
 
 @[expose] public section
 
+namespace Stacks
 namespace CategoryTheory.Limits
+open scoped _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 variable {C : Type*} [Category* C]
 
@@ -21,9 +23,10 @@ variable {C : Type*} [Category* C]
 `factorThruImage`s: `factorThruImage k ≫ image.map (Arrow.homMk' m n w) = m ≫ factorThruImage l`.
 The `factorThruImage` analogue of Mathlib's `image.map_homMk'_ι`. -/
 @[reassoc (attr := simp)]
-lemma factorThruImage_comp_image_map_homMk' {X Y P Q : C} {k : X ⟶ Y} [HasImage k] {l : P ⟶ Q}
-    [HasImage l] {m : X ⟶ P} {n : Y ⟶ Q} (w : m ≫ l = k ≫ n) [HasImageMap (Arrow.homMk' _ _ w)] :
-    factorThruImage k ≫ image.map (Arrow.homMk' _ _ w) = m ≫ factorThruImage l :=
-  image.factor_map (Arrow.homMk' (f := k) (g := l) m n w)
+lemma factorThruImage_comp_image_map_homMk' {X Y P Q : C} {k : X ⟶ Y} [CategoryTheory.Limits.HasImage k] {l : P ⟶ Q}
+    [CategoryTheory.Limits.HasImage l] {m : X ⟶ P} {n : Y ⟶ Q} (w : m ≫ l = k ≫ n) [CategoryTheory.Limits.HasImageMap (CategoryTheory.Arrow.homMk' _ _ w)] :
+    CategoryTheory.Limits.factorThruImage k ≫ CategoryTheory.Limits.image.map (CategoryTheory.Arrow.homMk' _ _ w) = m ≫ CategoryTheory.Limits.factorThruImage l :=
+  CategoryTheory.Limits.image.factor_map (CategoryTheory.Arrow.homMk' (f := k) (g := l) m n w)
 
 end CategoryTheory.Limits
+end Stacks

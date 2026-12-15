@@ -32,13 +32,15 @@ The components of `CategoryTheory.presheafIsoOfSubsingleton` are given by
 argument.
 -/
 
+namespace Stacks
 @[expose] public section
 
 universe v u t t'
 
 namespace CategoryTheory
+open scoped _root_.CategoryTheory
 
-variable {𝒯 : Type u} [Category.{v} 𝒯]
+variable {𝒯 : Type u} [CategoryTheory.Category.{v} 𝒯]
 
 /-- The unique map from a universe-lifted subsingleton to a universe-lifted type that is nonempty
 whenever the source is: it sends everything to a chosen element. -/
@@ -52,7 +54,7 @@ in different universes. -/
 noncomputable def presheafIsoOfSubsingleton {P : 𝒯ᵒᵖ ⥤ Type t} {Q : 𝒯ᵒᵖ ⥤ Type t'}
     (hP : ∀ a, Subsingleton (P.obj a)) (hQ : ∀ a, Subsingleton (Q.obj a))
     (h : ∀ a, Nonempty (P.obj a) ↔ Nonempty (Q.obj a)) :
-    P ⋙ uliftFunctor.{t', t} ≅ Q ⋙ uliftFunctor.{t, t'} where
+    P ⋙ CategoryTheory.uliftFunctor.{t', t} ≅ Q ⋙ CategoryTheory.uliftFunctor.{t, t'} where
   hom :=
     { app := fun a => ↾(pickUlift (h a))
       naturality := fun _ b _ => by
@@ -78,21 +80,21 @@ noncomputable def presheafIsoOfSubsingleton {P : 𝒯ᵒᵖ ⥤ Type t} {Q : �
 isomorphism `P ⋙ uliftFunctor ≅ Q ⋙ uliftFunctor` has, over each object, an isomorphism of types
 between the two lifted values; stripping the lifts gives a bijection `P.obj a ≃ Q.obj a`. -/
 noncomputable def equivOfIsoCompUliftFunctor {P : 𝒯ᵒᵖ ⥤ Type t} {Q : 𝒯ᵒᵖ ⥤ Type t'}
-    (e : P ⋙ uliftFunctor.{t', t} ≅ Q ⋙ uliftFunctor.{t, t'}) (a : 𝒯ᵒᵖ) :
+    (e : P ⋙ CategoryTheory.uliftFunctor.{t', t} ≅ Q ⋙ CategoryTheory.uliftFunctor.{t, t'}) (a : 𝒯ᵒᵖ) :
     P.obj a ≃ Q.obj a :=
   Equiv.ulift.symm.trans ((e.app a).toEquiv.trans Equiv.ulift)
 
 /-- A presheaf isomorphic, after the universe lifts, to a presheaf of subsingletons is itself a
 presheaf of subsingletons. -/
 lemma subsingleton_of_iso_comp_uliftFunctor {P : 𝒯ᵒᵖ ⥤ Type t} {Q : 𝒯ᵒᵖ ⥤ Type t'}
-    (e : P ⋙ uliftFunctor.{t', t} ≅ Q ⋙ uliftFunctor.{t, t'})
+    (e : P ⋙ CategoryTheory.uliftFunctor.{t', t} ≅ Q ⋙ CategoryTheory.uliftFunctor.{t, t'})
     (hP : ∀ a, Subsingleton (P.obj a)) (a : 𝒯ᵒᵖ) : Subsingleton (Q.obj a) :=
   have := hP a
   (equivOfIsoCompUliftFunctor e a).symm.injective.subsingleton
 
 /-- Two presheaves isomorphic after the universe lifts have the same support. -/
 lemma nonempty_iff_of_iso_comp_uliftFunctor {P : 𝒯ᵒᵖ ⥤ Type t} {Q : 𝒯ᵒᵖ ⥤ Type t'}
-    (e : P ⋙ uliftFunctor.{t', t} ≅ Q ⋙ uliftFunctor.{t, t'}) (a : 𝒯ᵒᵖ) :
+    (e : P ⋙ CategoryTheory.uliftFunctor.{t', t} ≅ Q ⋙ CategoryTheory.uliftFunctor.{t, t'}) (a : 𝒯ᵒᵖ) :
     Nonempty (P.obj a) ↔ Nonempty (Q.obj a) :=
   (equivOfIsoCompUliftFunctor e a).nonempty_congr
 
@@ -100,9 +102,10 @@ lemma nonempty_iff_of_iso_comp_uliftFunctor {P : 𝒯ᵒᵖ ⥤ Type t} {Q : �
 lemma nonempty_iso_comp_uliftFunctor_of_subsingleton {P : 𝒯ᵒᵖ ⥤ Type t} {Q : 𝒯ᵒᵖ ⥤ Type t'}
     (hP : ∀ a, Subsingleton (P.obj a)) (hQ : ∀ a, Subsingleton (Q.obj a))
     (h : ∀ a, Nonempty (P.obj a) ↔ Nonempty (Q.obj a)) :
-    Nonempty (P ⋙ uliftFunctor.{t', t} ≅ Q ⋙ uliftFunctor.{t, t'}) :=
+    Nonempty (P ⋙ CategoryTheory.uliftFunctor.{t', t} ≅ Q ⋙ CategoryTheory.uliftFunctor.{t, t'}) :=
   ⟨presheafIsoOfSubsingleton hP hQ h⟩
 
 end CategoryTheory
 
 end
+end Stacks

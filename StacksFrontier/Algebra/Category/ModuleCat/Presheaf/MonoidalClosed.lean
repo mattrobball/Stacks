@@ -50,12 +50,14 @@ adjunction, as `Mathlib/CategoryTheory/Sites/Monoidal.lean` does for `Sheaf J A`
 * `PresheafOfModules.isMonoidal_W_inverseImage_toPresheaf`: this class is monoidal.
 -/
 
+namespace Stacks
 @[expose] public section
 
 universe v u w
 open CategoryTheory Opposite MonoidalCategory Limits
 
 namespace PresheafOfModules
+open scoped _root_.PresheafOfModules
 
 variable {C : Type u} [Category.{v} C] {R : Cᵒᵖ ⥤ RingCat.{max u v w}}
 
@@ -70,20 +72,20 @@ noncomputable def smulPresheaf {X : Cᵒᵖ} (r : R.obj X) :
 
 /-- `M.smulPresheaf r` sends `m` to `r • m`. -/
 @[simp] lemma smulPresheaf_apply {X : Cᵒᵖ} (r : R.obj X) (m : M.obj X) :
-    M.smulPresheaf r m = r • m := rfl
+    (Stacks.PresheafOfModules.smulPresheaf M r m) = r • m := rfl
 
 /-- Multiplication by `0` is the zero morphism. -/
-@[simp] lemma smulPresheaf_zero (X : Cᵒᵖ) : M.smulPresheaf (0 : R.obj X) = 0 :=
+@[simp] lemma smulPresheaf_zero (X : Cᵒᵖ) : (Stacks.PresheafOfModules.smulPresheaf M (0 : R.obj X)) = 0 :=
   congrArg End.asHom (map_zero (M.obj X).smul)
 
 /-- Multiplication by `r + s` is the sum of the multiplications by `r` and by `s`. -/
 lemma smulPresheaf_add {X : Cᵒᵖ} (r s : R.obj X) :
-    M.smulPresheaf (r + s) = M.smulPresheaf r + M.smulPresheaf s :=
+    (Stacks.PresheafOfModules.smulPresheaf M (r + s)) = (Stacks.PresheafOfModules.smulPresheaf M r) + (Stacks.PresheafOfModules.smulPresheaf M s) :=
   congrArg End.asHom (map_add (M.obj X).smul r s)
 
 /-- Multiplication by `r` followed by multiplication by `s` is multiplication by `s * r`. -/
 lemma smulPresheaf_comm' {X : Cᵒᵖ} (r s : R.obj X) :
-    M.smulPresheaf r ≫ M.smulPresheaf s = M.smulPresheaf (s * r) :=
+    (Stacks.PresheafOfModules.smulPresheaf M r) ≫ (Stacks.PresheafOfModules.smulPresheaf M s) = (Stacks.PresheafOfModules.smulPresheaf M (s * r)) :=
   (congrArg End.asHom (map_mul (M.obj X).smul s r)).symm
 
 end SmulPresheaf
@@ -103,7 +105,7 @@ abbrev coindSections (X : Cᵒᵖ) : Type (max u v w) :=
 component of `θ` with multiplication by the restriction of `r`. -/
 noncomputable def coindSMul {X : Cᵒᵖ} (r : R₀.obj X) (θ : coindSections M H X) :
     coindSections M H X where
-  app Y := M.smulPresheaf (R₀.map Y.unop.hom.op r) ≫ θ.app Y
+  app Y := (Stacks.PresheafOfModules.smulPresheaf M (R₀.map Y.unop.hom.op r)) ≫ θ.app Y
   naturality {Y Z} φ := by
     have hw : (R₀.map Z.unop.hom.op) r
         = (R₀.map φ.unop.left.op) ((R₀.map Y.unop.hom.op) r) := by
@@ -120,7 +122,7 @@ the component of `θ` at `Y`. -/
 @[simp]
 lemma coindSMul_app {X : Cᵒᵖ} (r : R₀.obj X) (θ : coindSections M H X)
     (Y : (Over X.unop)ᵒᵖ) :
-    (r • θ).app Y = M.smulPresheaf (R₀.map Y.unop.hom.op r) ≫ θ.app Y := rfl
+    (r • θ).app Y = (Stacks.PresheafOfModules.smulPresheaf M (R₀.map Y.unop.hom.op r)) ≫ θ.app Y := rfl
 
 /-- The sections of `coind M H` over `X` form an `R₀.obj X`-module. -/
 noncomputable instance (X : Cᵒᵖ) : Module (R₀.obj X) (coindSections M H X) where
@@ -142,11 +144,11 @@ noncomputable instance (X : Cᵒᵖ) : Module (R₀.obj X) (coindSections M H X)
       coindSMul_app, coindSMul_app]
   add_smul r s θ := by
     ext Y : 2
-    rw [coindSMul_app, NatTrans.app_add, map_add, M.smulPresheaf_add, Preadditive.add_comp,
+    rw [coindSMul_app, NatTrans.app_add, map_add, (Stacks.PresheafOfModules.smulPresheaf_add M), Preadditive.add_comp,
       coindSMul_app, coindSMul_app]
   zero_smul θ := by
     ext Y : 2
-    rw [coindSMul_app, map_zero, M.smulPresheaf_zero, zero_comp, NatTrans.app_zero]
+    rw [coindSMul_app, map_zero, (Stacks.PresheafOfModules.smulPresheaf_zero M), zero_comp, NatTrans.app_zero]
 
 /-- Restriction of a section of `coind` along `f`. -/
 noncomputable def coindRestrict {X Y : Cᵒᵖ} (f : X ⟶ Y) (θ : coindSections M H X) :
@@ -206,7 +208,7 @@ noncomputable instance (X : Cᵒᵖ) :
 
 /-- The presheaf of modules of additive maps from `M` to `H`, the right adjoint of `toPresheaf`. -/
 noncomputable def coind : PresheafOfModules.{max u v w} (R₀ ⋙ forget₂ CommRingCat RingCat) :=
-  ofPresheaf (coindPresheaf M H) (fun {_ _} f r θ ↦ coindRestrict_smul M H f r θ)
+  _root_.PresheafOfModules.ofPresheaf (coindPresheaf M H) (fun {_ _} f r θ ↦ coindRestrict_smul M H f r θ)
 
 /-- The underlying presheaf of abelian groups of `coind M H` is `coindPresheaf M H`. -/
 @[simp] lemma coind_presheaf : (coind M H).presheaf = coindPresheaf M H := rfl
@@ -241,14 +243,14 @@ variable {R₀ : Cᵒᵖ ⥤ CommRingCat.{max u v w}}
 /-- Over a presheaf of commutative rings, multiplications by two sections commute. -/
 lemma smulPresheaf_comm (M : PresheafOfModules.{max u v w} (R₀ ⋙ forget₂ CommRingCat RingCat))
     {X : Cᵒᵖ} (r s : (R₀ ⋙ forget₂ CommRingCat RingCat).obj X) :
-    M.smulPresheaf r ≫ M.smulPresheaf s = M.smulPresheaf s ≫ M.smulPresheaf r := by
-  rw [M.smulPresheaf_comm', M.smulPresheaf_comm', mul_comm]
+    (Stacks.PresheafOfModules.smulPresheaf M r) ≫ (Stacks.PresheafOfModules.smulPresheaf M s) = (Stacks.PresheafOfModules.smulPresheaf M s) ≫ (Stacks.PresheafOfModules.smulPresheaf M r) := by
+  rw [(Stacks.PresheafOfModules.smulPresheaf_comm' M), (Stacks.PresheafOfModules.smulPresheaf_comm' M), mul_comm]
 
 /-- A section of `coind M N.presheaf` is *linear* when its components commute with the
 multiplication by sections of the structure presheaf of rings. -/
 def IsLinearSection {X : Cᵒᵖ} (θ : coindSections M N.presheaf X) : Prop :=
   ∀ (Y : (Over X.unop)ᵒᵖ) (r : (R₀ ⋙ forget₂ CommRingCat RingCat).obj (op Y.unop.left)),
-    M.smulPresheaf r ≫ θ.app Y = θ.app Y ≫ N.smulPresheaf r
+    (Stacks.PresheafOfModules.smulPresheaf M r) ≫ θ.app Y = θ.app Y ≫ (Stacks.PresheafOfModules.smulPresheaf N r)
 
 /-- The sum of two linear sections is linear. -/
 lemma isLinearSection_add {X : Cᵒᵖ} {θ₁ θ₂ : coindSections M N.presheaf X}
@@ -264,7 +266,7 @@ lemma isLinearSection_zero (X : Cᵒᵖ) :
 /-- A scalar multiple of a linear section is linear. -/
 lemma isLinearSection_smul {X : Cᵒᵖ} (s : R₀.obj X) {θ : coindSections M N.presheaf X}
     (h : IsLinearSection M N θ) : IsLinearSection M N (s • θ) := fun Y r ↦ by
-  rw [coindSMul_app, ← Category.assoc, M.smulPresheaf_comm, Category.assoc, h Y r,
+  rw [coindSMul_app, ← Category.assoc, (Stacks.PresheafOfModules.smulPresheaf_comm M), Category.assoc, h Y r,
     Category.assoc]
 
 /-- The restriction of a linear section is linear. -/
@@ -310,7 +312,7 @@ lemma isLinearSection_of_sieveOfSection_mem (hN : Presheaf.IsSheaf J N.presheaf)
       = θ.app Y ≫ N.presheaf.map I.f.op :=
     θ.naturality (Over.homMk I.f (by simp) : Over.mk (I.f ≫ Y.unop.hom) ⟶ Y.unop).op
   rw [Category.assoc, Category.assoc,
-    show N.smulPresheaf _ ≫ _ = _ ≫ N.smulPresheaf _ from N.smul_map _ _,
+    show (Stacks.PresheafOfModules.smulPresheaf N) _ ≫ _ = _ ≫ (Stacks.PresheafOfModules.smulPresheaf N _) from N.smul_map _ _,
     ← Category.assoc (θ.app Y), ← hnat, Category.assoc, ← h1]
   exact M.smul_map_assoc _ _ _
 
@@ -361,11 +363,11 @@ noncomputable def curryApp (α : M ⊗ L ⟶ N) {X : Cᵒᵖ} (l : L.obj X) :
     ext (m : M.obj (op Y.unop.left))
     have hz : Z.unop.hom.op = Y.unop.hom.op ≫ φ.unop.left.op := by
       rw [← op_comp, Over.w φ.unop]
-    refine Eq.trans ?_ (naturality_apply α φ.unop.left.op
+    refine Eq.trans ?_ (_root_.PresheafOfModules.naturality_apply α φ.unop.left.op
       (m ⊗ₜ (L.restrictₛₗ Y.unop.hom.op l)))
     have hl : (L.restrictₛₗ Z.unop.hom.op) l
         = (L.restrictₛₗ φ.unop.left.op) ((L.restrictₛₗ Y.unop.hom.op) l) := by
-      rw [restrictₛₗ_apply, restrictₛₗ_apply, restrictₛₗ_apply, hz, L.map_comp_apply]
+      rw [_root_.PresheafOfModules.restrictₛₗ_apply, _root_.PresheafOfModules.restrictₛₗ_apply, _root_.PresheafOfModules.restrictₛₗ_apply, hz, L.map_comp_apply]
     change α.app (op Z.unop.left) ((M.restrictₛₗ φ.unop.left.op m) ⊗ₜ
         (L.restrictₛₗ Z.unop.hom.op l)) = _
     exact congrArg _ ((congrArg (fun x ↦ (M.restrictₛₗ φ.unop.left.op m) ⊗ₜ x) hl).trans
@@ -430,7 +432,7 @@ lemma curryApp_restrict (α : M ⊗ L ⟶ N) {X Y : Cᵒᵖ} (f : X ⟶ Y) (l : 
   ext Z (m : M.obj (op Z.unop.left))
   have hl : (L.restrictₛₗ Z.unop.hom.op) ((L.restrictₛₗ f) l)
       = (L.restrictₛₗ ((Over.map f.unop).obj Z.unop).hom.op) l := by
-    rw [restrictₛₗ_apply, restrictₛₗ_apply, restrictₛₗ_apply, ← L.map_comp_apply]
+    rw [_root_.PresheafOfModules.restrictₛₗ_apply, _root_.PresheafOfModules.restrictₛₗ_apply, _root_.PresheafOfModules.restrictₛₗ_apply, ← L.map_comp_apply]
     exact L.congr_map_apply (by simp) l
   change α.app (op Z.unop.left) (m ⊗ₜ (L.restrictₛₗ Z.unop.hom.op ((L.restrictₛₗ f) l))) = _
   exact congrArg _ (congrArg (fun x ↦ m ⊗ₜ x) hl)
@@ -504,7 +506,7 @@ noncomputable def uncurry (β : L ⟶ ihom M N) : M ⊗ L ⟶ N where
   naturality {X Y} f := ModuleCat.MonoidalCategory.tensor_ext (fun m l ↦ by
     have hβ : ihomVal (β.app Y (L.restrictₛₗ f l))
         = coindRestrict M N.presheaf f (ihomVal (β.app X l)) :=
-      (congrArg _ (naturality_apply β f l)).trans (ihomVal_map f (β.app X l))
+      (congrArg _ (_root_.PresheafOfModules.naturality_apply β f l)).trans (ihomVal_map f (β.app X l))
     have hnat : M.presheaf.map f ≫ (ihomVal (β.app X l)).app (op (Over.mk f.unop))
         = (ihomVal (β.app X l)).app (op (Over.mk (𝟙 X.unop))) ≫ N.presheaf.map f :=
       (ihomVal (β.app X l)).naturality
@@ -526,7 +528,7 @@ lemma uncurry_curry (α : M ⊗ L ⟶ N) : uncurry (curry α) = α := by
   refine ModuleCat.MonoidalCategory.tensor_ext (fun m l ↦ ?_)
   change α.app X (m ⊗ₜ (L.restrictₛₗ (𝟙 X.unop).op l)) = α.app X (m ⊗ₜ l)
   exact congrArg _ (congrArg (fun x ↦ m ⊗ₜ x)
-    ((restrictₛₗ_apply L (𝟙 X) l).trans (ConcreteCategory.congr_hom (L.map_id X) l)))
+    ((_root_.PresheafOfModules.restrictₛₗ_apply L (𝟙 X) l).trans (ConcreteCategory.congr_hom (L.map_id X) l)))
 
 /-- `uncurry` is a right inverse of `curry`. -/
 lemma curry_uncurry (β : L ⟶ ihom M N) : curry (uncurry β) = β := by
@@ -536,7 +538,7 @@ lemma curry_uncurry (β : L ⟶ ihom M N) : curry (uncurry β) = β := by
   ext Y (m : M.obj (op Y.unop.left))
   have hβ : ihomVal (β.app (op Y.unop.left) (L.restrictₛₗ Y.unop.hom.op l))
       = coindRestrict M N.presheaf Y.unop.hom.op (ihomVal (β.app X l)) :=
-    (congrArg _ (naturality_apply β Y.unop.hom.op l)).trans
+    (congrArg _ (_root_.PresheafOfModules.naturality_apply β Y.unop.hom.op l)).trans
       (ihomVal_map Y.unop.hom.op (β.app X l))
   change ihomEval (β.app (op Y.unop.left) (L.restrictₛₗ Y.unop.hom.op l)) m
     = (ihomVal (β.app X l)).app Y m
@@ -562,7 +564,7 @@ lemma curry_naturality_left
     = α.app (op Y.unop.left) (m ⊗ₜ (L.restrictₛₗ Y.unop.hom.op (g.app X l)))
   exact congrArg _ ((whiskerLeft_app_tmul g (op Y.unop.left) m
     (L'.restrictₛₗ Y.unop.hom.op l)).trans
-      (congrArg (fun x ↦ m ⊗ₜ x) (naturality_apply g Y.unop.hom.op l)))
+      (congrArg (fun x ↦ m ⊗ₜ x) (_root_.PresheafOfModules.naturality_apply g Y.unop.hom.op l)))
 
 /-- The internal-hom adjunction bijection `(M ⊗ L ⟶ N) ≃ (L ⟶ ihom M N)`. -/
 noncomputable def ihomHomEquiv : (M ⊗ L ⟶ N) ≃ (L ⟶ ihom M N) where
@@ -584,11 +586,11 @@ variable {C : Type u} [Category.{v} C] {J : GrothendieckTopology C}
 abelian groups is in `J.W` is exactly the class of morphisms which are left-orthogonal to the
 presheaves of modules whose underlying presheaf is a sheaf. -/
 lemma W_inverseImage_toPresheaf_eq_isLocal :
-    J.W.inverseImage (toPresheaf.{max u v w} R.obj) =
+    J.W.inverseImage (_root_.PresheafOfModules.toPresheaf.{max u v w} R.obj) =
       ObjectProperty.isLocal (fun N : PresheafOfModules.{max u v w} R.obj =>
         Presheaf.IsSheaf J N.presheaf) := by
   rw [PresheafOfModules.inverseImage_W_toPresheaf_eq_inverseImage_isomorphisms (𝟙 R.obj),
-    ← ObjectProperty.isLocal_eq_inverseImage_isomorphisms (sheafificationAdjunction (𝟙 R.obj))]
+    ← ObjectProperty.isLocal_eq_inverseImage_isomorphisms (_root_.PresheafOfModules.sheafificationAdjunction (𝟙 R.obj))]
   congr 1
   ext N
   exact ⟨fun ⟨F, hF⟩ ↦ hF ▸ F.isSheaf, fun h ↦ ⟨⟨N, h⟩, rfl⟩⟩
@@ -597,7 +599,7 @@ lemma W_inverseImage_toPresheaf_eq_isLocal :
 only if precomposition with `f` is bijective on morphisms into every presheaf of modules whose
 underlying presheaf is a sheaf. -/
 lemma W_inverseImage_toPresheaf_iff {M₁ M₂ : PresheafOfModules.{max u v w} R.obj} (f : M₁ ⟶ M₂) :
-    J.W.inverseImage (toPresheaf.{max u v w} R.obj) f ↔
+    J.W.inverseImage (_root_.PresheafOfModules.toPresheaf.{max u v w} R.obj) f ↔
       ∀ (N : PresheafOfModules.{max u v w} R.obj), Presheaf.IsSheaf J N.presheaf →
         Function.Bijective (fun (g : M₂ ⟶ N) ↦ f ≫ g) := by
   rw [W_inverseImage_toPresheaf_eq_isLocal R]
@@ -610,7 +612,7 @@ of commutative rings. -/
 lemma W_inverseImage_toPresheaf_iff'
     [J.HasSheafCompose (forget₂ CommRingCat RingCat.{max u v w})]
     {M₁ M₂ : PresheafOfModules.{max u v w} (S.obj ⋙ forget₂ CommRingCat RingCat)} (f : M₁ ⟶ M₂) :
-    J.W.inverseImage (toPresheaf.{max u v w} (S.obj ⋙ forget₂ CommRingCat RingCat)) f ↔
+    J.W.inverseImage (_root_.PresheafOfModules.toPresheaf.{max u v w} (S.obj ⋙ forget₂ CommRingCat RingCat)) f ↔
       ∀ (N : PresheafOfModules.{max u v w} (S.obj ⋙ forget₂ CommRingCat RingCat)),
         Presheaf.IsSheaf J N.presheaf → Function.Bijective (fun (g : M₂ ⟶ N) ↦ f ≫ g) :=
   W_inverseImage_toPresheaf_iff (Stacks.SheafOfModules.Tensor.ringSheaf S) f
@@ -622,8 +624,8 @@ lemma W_inverseImage_toPresheaf_whiskerLeft
     [J.HasSheafCompose (forget₂ CommRingCat RingCat.{max u v w})]
     (M : PresheafOfModules.{max u v w} (S.obj ⋙ forget₂ CommRingCat RingCat))
     {L₁ L₂ : PresheafOfModules.{max u v w} (S.obj ⋙ forget₂ CommRingCat RingCat)} {g : L₁ ⟶ L₂}
-    (hg : J.W.inverseImage (toPresheaf.{max u v w} (S.obj ⋙ forget₂ CommRingCat RingCat)) g) :
-    J.W.inverseImage (toPresheaf.{max u v w} (S.obj ⋙ forget₂ CommRingCat RingCat)) (M ◁ g) := by
+    (hg : J.W.inverseImage (_root_.PresheafOfModules.toPresheaf.{max u v w} (S.obj ⋙ forget₂ CommRingCat RingCat)) g) :
+    J.W.inverseImage (_root_.PresheafOfModules.toPresheaf.{max u v w} (S.obj ⋙ forget₂ CommRingCat RingCat)) (M ◁ g) := by
   refine (W_inverseImage_toPresheaf_iff' S (M ◁ g)).2 (fun N hN ↦ ?_)
   have key : (fun (h : M ⊗ L₂ ⟶ N) ↦ (M ◁ g) ≫ h)
       = (ihomHomEquiv (M := M) (N := N) (L := L₁)).symm ∘
@@ -641,11 +643,11 @@ sheafification. -/
 instance isMonoidal_W_inverseImage_toPresheaf
     [J.HasSheafCompose (forget₂ CommRingCat RingCat.{max u v w})] :
     (J.W.inverseImage
-      (toPresheaf.{max u v w} (S.obj ⋙ forget₂ CommRingCat RingCat))).IsMonoidal where
+      (_root_.PresheafOfModules.toPresheaf.{max u v w} (S.obj ⋙ forget₂ CommRingCat RingCat))).IsMonoidal where
   whiskerLeft M _ _ _ hg := W_inverseImage_toPresheaf_whiskerLeft S M hg
   whiskerRight {L₁ L₂} f hf M :=
     ((J.W.inverseImage
-      (toPresheaf.{max u v w} (S.obj ⋙ forget₂ CommRingCat RingCat))).arrow_mk_iso_iff
+      (_root_.PresheafOfModules.toPresheaf.{max u v w} (S.obj ⋙ forget₂ CommRingCat RingCat))).arrow_mk_iso_iff
         (Arrow.isoMk (β_ L₁ M) (β_ L₂ M))).2 (W_inverseImage_toPresheaf_whiskerLeft S M hf)
 
 end Crux
@@ -653,3 +655,4 @@ end Crux
 end PresheafOfModules
 
 end
+end Stacks

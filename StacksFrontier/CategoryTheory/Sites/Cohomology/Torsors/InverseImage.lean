@@ -58,7 +58,8 @@ triviality is known.
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite MonoidalCategory CartesianMonoidalCategory
+namespace Stacks
+open _root_.CategoryTheory CategoryTheory.Limits Opposite MonoidalCategory CartesianMonoidalCategory
   MonObj
 
 universe w v u v' u'
@@ -254,7 +255,7 @@ def mapModObj (F : PseudoTorsor.{w} G) :
     letI : GrpObj (L.obj G.sheaf) := Functor.grpObjObj
     ModObj (L.obj G.sheaf) (L.obj F.sheaf) :=
   letI : GrpObj (L.obj G.sheaf) := Functor.grpObjObj
-  Functor.LaxMonoidal.modObj L _ rfl rfl
+  CategoryTheory.Functor.LaxMonoidal.modObj L _ rfl rfl
 
 /-- The shear map of the image of the module object of a pseudo-torsor is an isomorphism. -/
 theorem isIso_leftSMul_map (F : PseudoTorsor.{w} G) :
@@ -266,7 +267,7 @@ theorem isIso_leftSMul_map (F : PseudoTorsor.{w} G) :
   have key : ModObj.leftSMul (L.obj G.sheaf) (L.obj F.sheaf) =
       (prodComparisonIso L G.sheaf F.sheaf).inv ≫
         L.map (ModObj.leftSMul G.sheaf F.sheaf) ≫ (prodComparisonIso L F.sheaf F.sheaf).hom :=
-    Functor.LaxMonoidal.mapModObj_leftSMul L (M := G.sheaf) (X := F.sheaf) _ rfl rfl
+    CategoryTheory.Functor.LaxMonoidal.mapModObj_leftSMul L (M := G.sheaf) (X := F.sheaf) _ rfl rfl
   rw [key]
   infer_instance
 
@@ -581,3 +582,4 @@ theorem TorsorClasses.map_bijective_of_adjunction [HasSheafify K (Type w)]
 end SheafOfGroups
 
 end Adjunction
+end Stacks

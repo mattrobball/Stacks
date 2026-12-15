@@ -27,7 +27,8 @@ with determinant `δ`; its classifying map `ψ : R → S` is a section of `S →
 
 @[expose] public noncomputable section
 
-open IsLocalRing Stacks.GroupCohomology groupCohomology
+namespace Stacks
+open _root_.IsLocalRing Stacks.GroupCohomology groupCohomology
 
 universe u v
 
@@ -63,12 +64,12 @@ lemma Matrix.GeneralLinearGroup.continuous_adic_of_forall_isLocallyConstant {X S
   rw [Units.continuous_iff]
   constructor
   · refine continuous_pi fun i => continuous_pi fun j => ?_
-    refine _root_.continuous_adic_of_forall_isLocallyConstant I
+    refine Stacks.continuous_adic_of_forall_isLocallyConstant I
       (fun x => ((f x : Matrix (Fin n) (Fin n) S)) i j) fun k => ?_
     exact (hf k).comp fun A : Matrix.GeneralLinearGroup (Fin n) (S ⧸ I ^ k) =>
       (A : Matrix (Fin n) (Fin n) (S ⧸ I ^ k)) i j
   · refine continuous_pi fun i => continuous_pi fun j => ?_
-    refine _root_.continuous_adic_of_forall_isLocallyConstant I
+    refine Stacks.continuous_adic_of_forall_isLocallyConstant I
       (fun x => (((f x)⁻¹ : Matrix.GeneralLinearGroup _ _) : Matrix (Fin n) (Fin n) S) i j)
       fun k => ?_
     have e : (fun x => Ideal.Quotient.mk (I ^ k)
@@ -526,7 +527,7 @@ lemma isLocallyConstant_obstruction (a : Fin r → ZMod ℓ) (htr : ∀ g h,
     (hρtlc.comp_continuous continuous_fst).prodMk
       ((hρtlc.comp_continuous continuous_snd).prodMk
         (hρtlc.comp_continuous (continuous_fst.mul continuous_snd)))
-  refine hT.of_determined (obstruction (ρ₀ := ρ₀) F f ρt a htr) fun p p' hpp' => ?_
+  refine (Stacks.IsLocallyConstant.of_determined hT (obstruction (ρ₀ := ρ₀) F f ρt a htr)) fun p p' hpp' => ?_
   simp only [Prod.mk.injEq] at hpp'
   obtain ⟨e1, e2, e3⟩ := hpp'
   apply AdZero.ext
@@ -586,7 +587,7 @@ private lemma isLocallyConstant_map_mk_sup_pow (I Q₀ : Ideal P) (k₀ : ℕ)
     (hmJI : maximalIdeal P * RingHom.ker F ≤ I) (K : ℕ) :
     IsLocallyConstant fun g =>
       Matrix.GeneralLinearGroup.map (Ideal.Quotient.mk (I ⊔ maximalIdeal P ^ K)) (ρt g) := by
-  refine ((isLocallyConstant_map_mk_pow h (K + k₀)).prodMk hρtlc).of_determined _
+  refine (Stacks.IsLocallyConstant.of_determined ((isLocallyConstant_map_mk_pow h (K + k₀)).prodMk hρtlc) _)
     fun g g' hgg' => ?_
   simp only [Prod.mk.injEq] at hgg'
   obtain ⟨e1, e2⟩ := hgg'
@@ -974,3 +975,4 @@ theorem eq_zero_of_obstruction_eq_dOne
 end Cocycles
 
 end Deformation.IsUniversalFixedDeterminantDeformation
+end Stacks

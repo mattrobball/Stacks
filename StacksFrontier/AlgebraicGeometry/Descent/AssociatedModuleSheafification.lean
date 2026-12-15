@@ -40,15 +40,17 @@ which elaborates at default transparency, rather than `simp`.
 -/
 
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u
 
 namespace AlgebraicGeometry.BigFppfOver
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- The identity of the underlying presheaf of rings of the structure sheaf of the big fppf site
 is locally injective, being injective in each component. -/
@@ -86,3 +88,4 @@ public noncomputable def associatedModuleIsoOfPresheafIso
 end AlgebraicGeometry.BigFppfOver
 
 end
+end Stacks

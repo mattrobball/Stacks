@@ -38,6 +38,7 @@ preimmersion with closed range is a closed immersion.
 * [Stacks Project, Tag 09MQ](https://stacks.math.columbia.edu/tag/09MQ)
 -/
 
+namespace Stacks
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits
@@ -45,10 +46,11 @@ open CategoryTheory CategoryTheory.Limits
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- The diagonal of `p = f ≫ q` followed by the induced morphism of self-fibre products is `f`
 followed by the diagonal of `q`. -/
-private lemma diagonal_comp_map_self_pullback {S X Y : Scheme.{u}}
+private lemma diagonal_comp_map_self_pullback {S X Y : AlgebraicGeometry.Scheme.{u}}
     (p : X ⟶ S) (q : Y ⟶ S) (f : X ⟶ Y) (h : p = f ≫ q) :
     pullback.diagonal p ≫ pullback.map p p q q f f (𝟙 S)
       ((Category.comp_id p).trans h) ((Category.comp_id p).trans h) =
@@ -60,8 +62,8 @@ private lemma diagonal_comp_map_self_pullback {S X Y : Scheme.{u}}
 /-- For `f` surjective, the diagonal of `q` has the same range as the diagonal of `p = f ≫ q`
 followed by the induced morphism of self-fibre products. -/
 private lemma range_diagonal_eq_range_diagonal_comp_map_self_pullback
-    {S X Y : Scheme.{u}} (p : X ⟶ S) (q : Y ⟶ S) (f : X ⟶ Y)
-    (h : p = f ≫ q) [Surjective f] :
+    {S X Y : AlgebraicGeometry.Scheme.{u}} (p : X ⟶ S) (q : Y ⟶ S) (f : X ⟶ Y)
+    (h : p = f ≫ q) [AlgebraicGeometry.Surjective f] :
     Set.range (pullback.diagonal q) =
       Set.range (pullback.diagonal p ≫ pullback.map p p q q f f (𝟙 S)
         ((Category.comp_id p).trans h) ((Category.comp_id p).trans h)) := by
@@ -70,7 +72,7 @@ private lemma range_diagonal_eq_range_diagonal_comp_map_self_pullback
   rw [heq]
   apply Set.Subset.antisymm
   · rintro z ⟨y, rfl⟩
-    obtain ⟨x, rfl⟩ := Scheme.Hom.surjective f y
+    obtain ⟨x, rfl⟩ := AlgebraicGeometry.Scheme.Hom.surjective f y
     exact ⟨x, by simp⟩
   · rintro z ⟨x, rfl⟩
     exact ⟨f x, by simp⟩
@@ -78,10 +80,10 @@ private lemma range_diagonal_eq_range_diagonal_comp_map_self_pullback
 /-- **Stacks Project, Tag 09MQ (separated over the base).** Separatedness over a base descends
 along a surjective universally closed morphism of schemes. -/
 @[stacks 09MQ "separated_over_s", sga "3 V 7.4"]
-theorem isSeparated_of_surjective_universallyClosed {S : Scheme.{u}} {X Y : Over S}
-    (f : X ⟶ Y) [Surjective f.left] [UniversallyClosed f.left] [IsSeparated X.hom] :
-    IsSeparated Y.hom := by
-  have hg : UniversallyClosed
+theorem isSeparated_of_surjective_universallyClosed {S : AlgebraicGeometry.Scheme.{u}} {X Y : Over S}
+    (f : X ⟶ Y) [AlgebraicGeometry.Surjective f.left] [AlgebraicGeometry.UniversallyClosed f.left] [AlgebraicGeometry.IsSeparated X.hom] :
+    AlgebraicGeometry.IsSeparated Y.hom := by
+  have hg : AlgebraicGeometry.UniversallyClosed
       (pullback.map X.hom X.hom Y.hom Y.hom f.left f.left (𝟙 S)
         ((Category.comp_id X.hom).trans f.w.symm)
         ((Category.comp_id X.hom).trans f.w.symm)) :=
@@ -89,8 +91,8 @@ theorem isSeparated_of_surjective_universallyClosed {S : Scheme.{u}} {X Y : Over
   have hclosed : IsClosed (Set.range (pullback.diagonal Y.hom)) := by
     rw [range_diagonal_eq_range_diagonal_comp_map_self_pullback X.hom Y.hom f.left f.w.symm]
     simpa using
-      (Scheme.Hom.isClosedMap (pullback.diagonal X.hom ≫ _)) Set.univ isClosed_univ
-  exact ⟨IsClosedImmersion.of_isPreimmersion _ hclosed⟩
+      (AlgebraicGeometry.Scheme.Hom.isClosedMap (pullback.diagonal X.hom ≫ _)) Set.univ isClosed_univ
+  exact ⟨AlgebraicGeometry.IsClosedImmersion.of_isPreimmersion _ hclosed⟩
 
 /-- **Stacks Project, Tag 09MQ (separated scheme).** A scheme receiving a surjective
 universally closed morphism from a separated scheme is itself separated.
@@ -98,16 +100,17 @@ universally closed morphism from a separated scheme is itself separated.
 This is the absolute form of `AlgebraicGeometry.isSeparated_of_surjective_universallyClosed`,
 obtained by taking the base to be the terminal scheme. -/
 @[stacks 09MQ "separated_scheme", sga "3 V 7.4" "special case"]
-theorem Scheme.isSeparated_of_surjective_universallyClosed {X Y : Scheme.{u}} (f : X ⟶ Y)
-    [Surjective f] [UniversallyClosed f] [X.IsSeparated] : Y.IsSeparated := by
-  let g : (Over.mk (terminal.from X) : Over (⊤_ Scheme)) ⟶ Over.mk (terminal.from Y) :=
+theorem Scheme.isSeparated_of_surjective_universallyClosed {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y)
+    [AlgebraicGeometry.Surjective f] [AlgebraicGeometry.UniversallyClosed f] [X.IsSeparated] : Y.IsSeparated := by
+  let g : (Over.mk (terminal.from X) : Over (⊤_ AlgebraicGeometry.Scheme)) ⟶ Over.mk (terminal.from Y) :=
     Over.homMk f (terminal.comp_from f)
-  have : Surjective g.left := show Surjective f from inferInstance
-  have : UniversallyClosed g.left := show UniversallyClosed f from inferInstance
-  have : IsSeparated (Over.mk (terminal.from X) : Over (⊤_ Scheme)).hom :=
-    show IsSeparated (terminal.from X) from inferInstance
-  exact ⟨_root_.AlgebraicGeometry.isSeparated_of_surjective_universallyClosed g⟩
+  have : AlgebraicGeometry.Surjective g.left := show AlgebraicGeometry.Surjective f from inferInstance
+  have : AlgebraicGeometry.UniversallyClosed g.left := show AlgebraicGeometry.UniversallyClosed f from inferInstance
+  have : AlgebraicGeometry.IsSeparated (Over.mk (terminal.from X) : Over (⊤_ AlgebraicGeometry.Scheme)).hom :=
+    show AlgebraicGeometry.IsSeparated (terminal.from X) from inferInstance
+  exact ⟨AlgebraicGeometry.isSeparated_of_surjective_universallyClosed g⟩
 
 end AlgebraicGeometry
 
 end
+end Stacks

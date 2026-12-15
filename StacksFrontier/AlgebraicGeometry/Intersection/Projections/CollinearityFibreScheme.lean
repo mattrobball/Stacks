@@ -107,11 +107,13 @@ two projections to differ, and the projection of the collinearity locus is not f
 * [Stacks Project, Tag 05F7](https://stacks.math.columbia.edu/tag/05F7)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory Limits TopologicalSpace
+open _root_.CategoryTheory Limits _root_.TopologicalSpace
 
 namespace AlgebraicGeometry.ProjectiveSpaceOfModule
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
@@ -136,9 +138,9 @@ public theorem pr₂_eq_prFst_comp : pr₂ k V = prFst k V ≫ prodTwoSnd k V :=
 variable {k} in
 /-- **`Spec k` is a single point**, so a morphism out of it has a singleton image. This is what
 produces the identification of the image of a rational point that the results below ask for. -/
-public theorem range_base_eq_singleton {W : Scheme.{u}} (ptm : Spec (CommRingCat.of k) ⟶ W)
-    (x₀ : Spec (CommRingCat.of k)) : Set.range ptm.base = {ptm.base x₀} := by
-  have : Subsingleton ↥(Spec (CommRingCat.of k)) :=
+public theorem range_base_eq_singleton {W : AlgebraicGeometry.Scheme.{u}} (ptm : AlgebraicGeometry.Spec (CommRingCat.of k) ⟶ W)
+    (x₀ : AlgebraicGeometry.Spec (CommRingCat.of k)) : Set.range ptm.base = {ptm.base x₀} := by
+  have : Subsingleton ↥(AlgebraicGeometry.Spec (CommRingCat.of k)) :=
     ⟨fun a b => Subsingleton.elim (α := PrimeSpectrum k) a b⟩
   ext y
   refine ⟨?_, ?_⟩
@@ -153,7 +155,7 @@ public theorem range_base_eq_singleton {W : Scheme.{u}} (ptm : Spec (CommRingCat
 the morphism `x ↦ (q, x)` built from a morphism `pt : Spec k ⟶ 𝐏(V) ×_k 𝐏(V)` over `Spec k`.
 It is a section of the third projection, and the square it forms with `prFst` and `pt` is a
 pullback. -/
-public def rationalFibreSection (pt : Spec (.of k) ⟶ prodTwo k V)
+public def rationalFibreSection (pt : AlgebraicGeometry.Spec (.of k) ⟶ prodTwo k V)
     (hpt : pt ≫ prodTwoToSpec k V = 𝟙 _) :
     projectiveSpaceOfModule k V ⟶ prodThree k V :=
   pullback.lift (projectiveSpaceOfModuleToSpec k V ≫ pt) (𝟙 _) (by
@@ -161,7 +163,7 @@ public def rationalFibreSection (pt : Spec (.of k) ⟶ prodTwo k V)
 
 variable {k V} in
 /-- The first two components of the section are the rational point. -/
-public theorem rationalFibreSection_comp_prFst (pt : Spec (.of k) ⟶ prodTwo k V)
+public theorem rationalFibreSection_comp_prFst (pt : AlgebraicGeometry.Spec (.of k) ⟶ prodTwo k V)
     (hpt : pt ≫ prodTwoToSpec k V = 𝟙 _) :
     rationalFibreSection k V pt hpt ≫ prFst k V =
       projectiveSpaceOfModuleToSpec k V ≫ pt :=
@@ -169,17 +171,17 @@ public theorem rationalFibreSection_comp_prFst (pt : Spec (.of k) ⟶ prodTwo k 
 
 variable {k V} in
 /-- **The section is a section of the third projection** of the triple product. -/
-public theorem rationalFibreSection_comp_pr₃ (pt : Spec (.of k) ⟶ prodTwo k V)
+public theorem rationalFibreSection_comp_pr₃ (pt : AlgebraicGeometry.Spec (.of k) ⟶ prodTwo k V)
     (hpt : pt ≫ prodTwoToSpec k V = 𝟙 _) :
     rationalFibreSection k V pt hpt ≫ pr₃ k V = 𝟙 _ :=
   pullback.lift_snd _ _ _
 
 variable {k V} in
 /-- The third projection of a point of the section's image is the point it came from. -/
-public theorem pr₃_base_rationalFibreSection (pt : Spec (.of k) ⟶ prodTwo k V)
+public theorem pr₃_base_rationalFibreSection (pt : AlgebraicGeometry.Spec (.of k) ⟶ prodTwo k V)
     (hpt : pt ≫ prodTwoToSpec k V = 𝟙 _) (x : projectiveSpaceOfModule k V) :
     (pr₃ k V).base ((rationalFibreSection k V pt hpt).base x) = x := by
-  rw [← Scheme.Hom.comp_apply, rationalFibreSection_comp_pr₃]
+  rw [← AlgebraicGeometry.Scheme.Hom.comp_apply, rationalFibreSection_comp_pr₃]
   rfl
 
 variable {k V} in
@@ -187,7 +189,7 @@ variable {k V} in
 square is the defining pullback square of the triple product with the square whose horizontal
 arrows are the identities cancelled off it: the latter is a pullback because `pt` is a morphism
 over `Spec k` and the section's third component is the identity. -/
-public theorem isPullback_rationalFibreSection (pt : Spec (.of k) ⟶ prodTwo k V)
+public theorem isPullback_rationalFibreSection (pt : AlgebraicGeometry.Spec (.of k) ⟶ prodTwo k V)
     (hpt : pt ≫ prodTwoToSpec k V = 𝟙 _) :
     IsPullback (rationalFibreSection k V pt hpt) (projectiveSpaceOfModuleToSpec k V)
       (prFst k V) pt := by
@@ -201,7 +203,7 @@ variable {k V} in
 /-- **The image of the section is the set-theoretic fibre of `prFst`** over the rational point.
 This is `AlgebraicGeometry.Scheme.Pullback.range_fst` read through the pullback square, the
 comparison isomorphism being a homeomorphism. -/
-public theorem range_rationalFibreSection (pt : Spec (.of k) ⟶ prodTwo k V)
+public theorem range_rationalFibreSection (pt : AlgebraicGeometry.Spec (.of k) ⟶ prodTwo k V)
     (hpt : pt ≫ prodTwoToSpec k V = 𝟙 _) :
     Set.range (rationalFibreSection k V pt hpt).base =
       (prFst k V).base ⁻¹' Set.range pt.base := by
@@ -210,15 +212,15 @@ public theorem range_rationalFibreSection (pt : Spec (.of k) ⟶ prodTwo k V)
       h.isoPullback.hom ≫ pullback.fst (prFst k V) pt := h.isoPullback_hom_fst.symm
   have hsurj : Function.Surjective (h.isoPullback.hom).base := fun y =>
     ⟨(h.isoPullback.inv).base y, by
-      rw [← Scheme.Hom.comp_apply, h.isoPullback.inv_hom_id]; rfl⟩
-  rw [← Scheme.Pullback.range_fst (prFst k V) pt, hcomp]
+      rw [← AlgebraicGeometry.Scheme.Hom.comp_apply, h.isoPullback.inv_hom_id]; rfl⟩
+  rw [← AlgebraicGeometry.Scheme.Pullback.range_fst (prFst k V) pt, hcomp]
   change Set.range ((pullback.fst (prFst k V) pt).base ∘ (h.isoPullback.hom).base) = _
   rw [Set.range_comp, hsurj.range_eq, Set.image_univ]
 
 variable {k V} in
 /-- **The section is a topological embedding**: it is a section of the third projection, so its
 base map has a continuous left inverse. -/
-public theorem isEmbedding_rationalFibreSection (pt : Spec (.of k) ⟶ prodTwo k V)
+public theorem isEmbedding_rationalFibreSection (pt : AlgebraicGeometry.Spec (.of k) ⟶ prodTwo k V)
     (hpt : pt ≫ prodTwoToSpec k V = 𝟙 _) :
     Topology.IsEmbedding (rationalFibreSection k V pt hpt).base :=
   Topology.IsEmbedding.of_leftInverse (pr₃_base_rationalFibreSection pt hpt)
@@ -227,7 +229,7 @@ public theorem isEmbedding_rationalFibreSection (pt : Spec (.of k) ⟶ prodTwo k
 variable {k V} in
 /-- Every point of the triple product lying over the rational point is in the image of the
 section, and is recovered from its third projection. -/
-public theorem rationalFibreSection_base_pr₃_base (pt : Spec (.of k) ⟶ prodTwo k V)
+public theorem rationalFibreSection_base_pr₃_base (pt : AlgebraicGeometry.Spec (.of k) ⟶ prodTwo k V)
     (hpt : pt ≫ prodTwoToSpec k V = 𝟙 _) {t : prodThree k V}
     (ht : (prFst k V).base t ∈ Set.range pt.base) :
     (rationalFibreSection k V pt hpt).base ((pr₃ k V).base t) = t := by
@@ -240,7 +242,7 @@ variable {k V} in
 /-- **The fibre of `prFst` over a `k`-rational point of `𝐏(V) ×_k 𝐏(V)` is `𝐏(V)`.** The section
 attached to the point is an embedding whose image is the set-theoretic fibre, and
 `AlgebraicGeometry.Scheme.Hom.fiberHomeo` identifies that set with the scheme-theoretic fibre. -/
-public def prFstFiberHomeomorph (pt : Spec (.of k) ⟶ prodTwo k V)
+public def prFstFiberHomeomorph (pt : AlgebraicGeometry.Spec (.of k) ⟶ prodTwo k V)
     (hpt : pt ≫ prodTwoToSpec k V = 𝟙 _) {q : prodTwo k V}
     (hq : Set.range pt.base = {q}) :
     projectiveSpaceOfModule k V ≃ₜ (prFst k V).fiber q :=
@@ -250,7 +252,7 @@ public def prFstFiberHomeomorph (pt : Spec (.of k) ⟶ prodTwo k V)
 
 variable {k V} in
 /-- **The fibre of `prFst` over a `k`-rational point has the dimension of `𝐏(V)`.** -/
-public theorem topologicalKrullDim_fiber_prFst (pt : Spec (.of k) ⟶ prodTwo k V)
+public theorem topologicalKrullDim_fiber_prFst (pt : AlgebraicGeometry.Spec (.of k) ⟶ prodTwo k V)
     (hpt : pt ≫ prodTwoToSpec k V = 𝟙 _) {q : prodTwo k V}
     (hq : Set.range pt.base = {q}) :
     topologicalKrullDim ((prFst k V).fiber q) =
@@ -321,7 +323,7 @@ through the section of
 `AlgebraicGeometry.ProjectiveSpaceOfModule.rationalFibreSection`, which identifies the points of
 the triple product over the rational point with the points of `𝐏(V)`. -/
 public theorem range_collinearFibreToProj [IsAlgClosed k] [Module.Finite k V]
-    (pt : Spec (.of k) ⟶ prodTwo k V) (hpt : pt ≫ prodTwoToSpec k V = 𝟙 _)
+    (pt : AlgebraicGeometry.Spec (.of k) ⟶ prodTwo k V) (hpt : pt ≫ prodTwoToSpec k V = 𝟙 _)
     {q : prodTwo k V} (hq : Set.range pt.base = {q})
     (hcl₁ : IsClosed ({(prodTwoFst k V).base q} : Set (projectiveSpaceOfModule k V)))
     (hcl₂ : IsClosed ({(prodTwoSnd k V).base q} : Set (projectiveSpaceOfModule k V)))
@@ -337,9 +339,9 @@ public theorem range_collinearFibreToProj [IsAlgClosed k] [Module.Finite k V]
     intro t ht
     -- the two first projections of `t`
     have e₁ : (pr₁ k V).base t = (prodTwoFst k V).base q := by
-      rw [pr₁_eq_prFst_comp, Scheme.Hom.comp_apply, ht]
+      rw [pr₁_eq_prFst_comp, AlgebraicGeometry.Scheme.Hom.comp_apply, ht]
     have e₂ : (pr₂ k V).base t = (prodTwoSnd k V).base q := by
-      rw [pr₂_eq_prFst_comp, Scheme.Hom.comp_apply, ht]
+      rw [pr₂_eq_prFst_comp, AlgebraicGeometry.Scheme.Hom.comp_apply, ht]
     have h := mem_collinearLocus_iff_mem_linearSubspace_lineSubmodule k V
       (x := t) (e₁ ▸ hcl₁) (e₂ ▸ hcl₂) (by rw [e₁, e₂]; exact hne)
     rw [e₁, e₂] at h
@@ -353,8 +355,8 @@ public theorem range_collinearFibreToProj [IsAlgClosed k] [Module.Finite k V]
     exact (hiff _ ht).mp hcol
   · intro hx
     have htq : (prFst k V).base ((rationalFibreSection k V pt hpt).base x) = q := by
-      rw [← Scheme.Hom.comp_apply, rationalFibreSection_comp_prFst pt hpt,
-        Scheme.Hom.comp_apply]
+      rw [← AlgebraicGeometry.Scheme.Hom.comp_apply, rationalFibreSection_comp_prFst pt hpt,
+        AlgebraicGeometry.Scheme.Hom.comp_apply]
       exact hq.le (Set.mem_range_self _)
     have ht₃ : (pr₃ k V).base ((rationalFibreSection k V pt hpt).base x) = x :=
       pr₃_base_rationalFibreSection pt hpt x
@@ -374,7 +376,7 @@ variable {k V} in
 /-- **The fibre of `collinearProj` over a `k`-rational point whose two projections are distinct
 closed points is the line joining them.** -/
 public def collinearProjFiberHomeomorph [IsAlgClosed k] [Module.Finite k V]
-    (pt : Spec (.of k) ⟶ prodTwo k V) (hpt : pt ≫ prodTwoToSpec k V = 𝟙 _)
+    (pt : AlgebraicGeometry.Spec (.of k) ⟶ prodTwo k V) (hpt : pt ≫ prodTwoToSpec k V = 𝟙 _)
     {q : prodTwo k V} (hq : Set.range pt.base = {q})
     (hcl₁ : IsClosed ({(prodTwoFst k V).base q} : Set (projectiveSpaceOfModule k V)))
     (hcl₂ : IsClosed ({(prodTwoSnd k V).base q} : Set (projectiveSpaceOfModule k V)))
@@ -402,7 +404,7 @@ projections are distinct closed points has dimension one.** This is the fibre di
 count of [Stacks, Tag 0B1R] runs on, in the
 `AlgebraicGeometry.Scheme.Hom.fiber` spelling that the dimension theorems consume. -/
 public theorem topologicalKrullDim_fiber_collinearProj [IsAlgClosed k] [Module.Finite k V]
-    (pt : Spec (.of k) ⟶ prodTwo k V) (hpt : pt ≫ prodTwoToSpec k V = 𝟙 _)
+    (pt : AlgebraicGeometry.Spec (.of k) ⟶ prodTwo k V) (hpt : pt ≫ prodTwoToSpec k V = 𝟙 _)
     {q : prodTwo k V} (hq : Set.range pt.base = {q})
     (hcl₁ : IsClosed ({(prodTwoFst k V).base q} : Set (projectiveSpaceOfModule k V)))
     (hcl₂ : IsClosed ({(prodTwoSnd k V).base q} : Set (projectiveSpaceOfModule k V)))
@@ -415,3 +417,4 @@ public theorem topologicalKrullDim_fiber_collinearProj [IsAlgClosed k] [Module.F
 end AlgebraicGeometry.ProjectiveSpaceOfModule
 
 end
+end Stacks

@@ -39,26 +39,28 @@ The base-change isomorphism of Stacks 0F5J is available for abelian sheaves with
 * [Stacks Project, Tag 0F5J](https://stacks.math.columbia.edu/tag/0F5J)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
-open scoped DirectSum
+open scoped _root_.DirectSum
 
 universe u
 
 namespace AlgebraicGeometry.SmallEtale
+open scoped _root_.AlgebraicGeometry
 
 variable (B : BigEtaleSite.{u}) {X Y Z X' Y' Z' : B.Scheme}
   (c : X' ⟶ X) (f' : X' ⟶ Y') (f : X ⟶ Y) (b : Y' ⟶ Y) (g' : Y' ⟶ Z') (g : Y ⟶ Z) (a : Z' ⟶ Z)
   (sq₁ : IsPullback c f' f b) (sq₂ : IsPullback b g' g a)
-  [LocallyOfFiniteType (B.inclusion.map f)] [LocallyQuasiFinite (B.inclusion.map f)]
-  [LocallyOfFiniteType (B.inclusion.map g)] [LocallyQuasiFinite (B.inclusion.map g)]
-  [LocallyOfFiniteType (B.inclusion.map f')] [LocallyQuasiFinite (B.inclusion.map f')]
-  [LocallyOfFiniteType (B.inclusion.map g')] [LocallyQuasiFinite (B.inclusion.map g')]
+  [AlgebraicGeometry.LocallyOfFiniteType (B.inclusion.map f)] [AlgebraicGeometry.LocallyQuasiFinite (B.inclusion.map f)]
+  [AlgebraicGeometry.LocallyOfFiniteType (B.inclusion.map g)] [AlgebraicGeometry.LocallyQuasiFinite (B.inclusion.map g)]
+  [AlgebraicGeometry.LocallyOfFiniteType (B.inclusion.map f')] [AlgebraicGeometry.LocallyQuasiFinite (B.inclusion.map f')]
+  [AlgebraicGeometry.LocallyOfFiniteType (B.inclusion.map g')] [AlgebraicGeometry.LocallyQuasiFinite (B.inclusion.map g')]
 
-omit [LocallyOfFiniteType (B.inclusion.map g)] [LocallyQuasiFinite (B.inclusion.map g)]
-  [LocallyOfFiniteType (B.inclusion.map g')] [LocallyQuasiFinite (B.inclusion.map g')] in
+omit [AlgebraicGeometry.LocallyOfFiniteType (B.inclusion.map g)] [AlgebraicGeometry.LocallyQuasiFinite (B.inclusion.map g)]
+  [AlgebraicGeometry.LocallyOfFiniteType (B.inclusion.map g')] [AlgebraicGeometry.LocallyQuasiFinite (B.inclusion.map g')] in
 /-- The regrouping of the geometric fibres commutes with the identifications of geometric fibres
 along the two cartesian squares and along the outer rectangle. -/
 public theorem compFiberStalksMap_baseChange (t : GeometricPoint Z'.obj)
@@ -142,8 +144,8 @@ public theorem fShriekCompIso_baseChange_app
     (t.map (B.inclusion.map a)) F).hom ≫ k) (ConcreteCategory.hom_ext _ _ fun ξ => ?_))
   exact compFiberStalksMap_baseChange B c f' f b g' g a sq₁ sq₂ t F ξ
 
-omit [LocallyOfFiniteType (B.inclusion.map f')] [LocallyQuasiFinite (B.inclusion.map f')]
-  [LocallyOfFiniteType (B.inclusion.map g')] [LocallyQuasiFinite (B.inclusion.map g')] in
+omit [AlgebraicGeometry.LocallyOfFiniteType (B.inclusion.map f')] [AlgebraicGeometry.LocallyQuasiFinite (B.inclusion.map f')]
+  [AlgebraicGeometry.LocallyOfFiniteType (B.inclusion.map g')] [AlgebraicGeometry.LocallyQuasiFinite (B.inclusion.map g')] in
 /-- **Stacks 0F6T, part (5).** For a diagram with both squares cartesian
 ```
 X' --c--> X
@@ -183,3 +185,4 @@ public theorem fShriekCompIso_baseChange :
 end AlgebraicGeometry.SmallEtale
 
 end
+end Stacks

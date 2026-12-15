@@ -30,17 +30,19 @@ the two base changes have the same étale effectivity.
 
 @[expose] public section
 
+namespace Stacks
 noncomputable section
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
-open CategoryTheory Limits
+open _root_.CategoryTheory Limits
 
 namespace DescentDatum
 
-variable {S X T T' : Scheme.{u}} (f : X ⟶ S) (g : T ⟶ S) (g' : T' ⟶ T)
+variable {S X T T' : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S) (g : T ⟶ S) (g' : T' ⟶ T)
 
 /-- **The iterated base change `(X ×_S T) ×_T T'` compared with the direct base change
 `X ×_S T'`.** -/
@@ -114,12 +116,12 @@ def changeCompDatumIso (D : DescentDatum f) :
 variable {f g g'} in
 /-- **The iterated base change of a descent datum is étale effective exactly when the direct
 base change is.** -/
-theorem isEtaleEffective_changeDatum_comp_iff (D : DescentDatum f) [Etale D.over.hom] :
+theorem isEtaleEffective_changeDatum_comp_iff (D : DescentDatum f) [AlgebraicGeometry.Etale D.over.hom] :
     ((D.changeDatum g).changeDatum g').IsEtaleEffective ↔
       (D.changeDatum (g' ≫ g)).IsEtaleEffective := by
-  have hEt : Etale (pullbackSquareDatum (changeCompFunctor f g g')
+  have hEt : AlgebraicGeometry.Etale (pullbackSquareDatum (changeCompFunctor f g g')
       (D.changeDatum (g' ≫ g))).over.hom :=
-    property_pullbackSquare_over_hom (changeCompFunctor f g g') @Etale _ inferInstance
+    property_pullbackSquare_over_hom (changeCompFunctor f g g') @AlgebraicGeometry.Etale _ inferInstance
   refine ⟨fun h ↦ isEtaleEffective_of_isEtaleEffective_pullbackSquare
       (pullback.snd (pullback.snd f g) g') (pullback.snd f (g' ≫ g))
       (changeCompIso f g g').inv (changeCompIso f g g').hom
@@ -130,7 +132,7 @@ theorem isEtaleEffective_changeDatum_comp_iff (D : DescentDatum f) [Etale D.over
 
 variable {f g g'} in
 /-- Base change along two equal morphisms of the base has the same étale effectivity. -/
-theorem isEtaleEffective_changeDatum_of_eq (D : DescentDatum f) [Etale D.over.hom]
+theorem isEtaleEffective_changeDatum_of_eq (D : DescentDatum f) [AlgebraicGeometry.Etale D.over.hom]
     {g₁ g₂ : T ⟶ S} (h : g₁ = g₂) :
     (D.changeDatum g₁).IsEtaleEffective ↔ (D.changeDatum g₂).IsEtaleEffective := by
   subst h
@@ -139,7 +141,7 @@ theorem isEtaleEffective_changeDatum_of_eq (D : DescentDatum f) [Etale D.over.ho
 variable {f g g'} in
 /-- **Base change along the identity has the same étale effectivity as no base change at
 all.** -/
-theorem isEtaleEffective_changeDatum_id_iff (D : DescentDatum f) [Etale D.over.hom] :
+theorem isEtaleEffective_changeDatum_id_iff (D : DescentDatum f) [AlgebraicGeometry.Etale D.over.hom] :
     (D.changeDatum (𝟙 S)).IsEtaleEffective ↔ D.IsEtaleEffective :=
   ⟨fun h ↦ isEtaleEffective_of_isEtaleEffective_pullbackSquare (pullback.snd f (𝟙 S)) f
       (pullback.lift (𝟙 X) f (by simp)) (pullback.fst f (𝟙 S))
@@ -149,7 +151,7 @@ theorem isEtaleEffective_changeDatum_id_iff (D : DescentDatum f) [Etale D.over.h
 variable {f g g'} in
 /-- **Base change along an isomorphism of the base has the same étale effectivity as no base
 change at all.** -/
-theorem isEtaleEffective_changeDatum_iso_iff (D : DescentDatum f) [Etale D.over.hom]
+theorem isEtaleEffective_changeDatum_iso_iff (D : DescentDatum f) [AlgebraicGeometry.Etale D.over.hom]
     (e : T ≅ S) : (D.changeDatum e.hom).IsEtaleEffective ↔ D.IsEtaleEffective := by
   refine ⟨fun h ↦ ?_, isEtaleEffective_pullbackSquare (changePullbackFunctor f e.hom)⟩
   have h₁ : ((D.changeDatum e.hom).changeDatum e.inv).IsEtaleEffective :=
@@ -161,7 +163,7 @@ theorem isEtaleEffective_changeDatum_iso_iff (D : DescentDatum f) [Etale D.over.
 variable {f g g'} in
 /-- **Base change along a morphism of the base precomposed with an isomorphism has the same
 étale effectivity as base change along the morphism itself.** -/
-theorem isEtaleEffective_changeDatum_iso_comp_iff (D : DescentDatum f) [Etale D.over.hom]
+theorem isEtaleEffective_changeDatum_iso_comp_iff (D : DescentDatum f) [AlgebraicGeometry.Etale D.over.hom]
     (g : T ⟶ S) (e : T' ≅ T) :
     (D.changeDatum (e.hom ≫ g)).IsEtaleEffective ↔ (D.changeDatum g).IsEtaleEffective :=
   (isEtaleEffective_changeDatum_comp_iff D).symm.trans
@@ -172,16 +174,17 @@ variable {f} in
 reached directly or through a larger open.** For `U ≤ W` opens of `S`, the datum restricted to
 `U` is étale effective exactly when the datum restricted to `W` is étale effective over the
 preimage of `U` in `W`. -/
-theorem isEtaleEffective_baseDatum_of_le_iff (D : DescentDatum f) [Etale D.over.hom]
+theorem isEtaleEffective_baseDatum_of_le_iff (D : DescentDatum f) [AlgebraicGeometry.Etale D.over.hom]
     {U W : S.Opens} (hUW : U ≤ W) :
     ((D.baseDatum W).baseDatum (W.ι ⁻¹ᵁ U)).IsEtaleEffective ↔
       (D.baseDatum U).IsEtaleEffective :=
   (isEtaleEffective_changeDatum_comp_iff D).trans
-    ((isEtaleEffective_changeDatum_of_eq D (Scheme.Opens.isoOfLE_hom_ι hUW).symm).trans
-      (isEtaleEffective_changeDatum_iso_comp_iff D U.ι (Scheme.Opens.isoOfLE hUW)))
+    ((isEtaleEffective_changeDatum_of_eq D (AlgebraicGeometry.Scheme.Opens.isoOfLE_hom_ι hUW).symm).trans
+      (isEtaleEffective_changeDatum_iso_comp_iff D U.ι (AlgebraicGeometry.Scheme.Opens.isoOfLE hUW)))
 
 end DescentDatum
 
 end AlgebraicGeometry
 
 end
+end Stacks

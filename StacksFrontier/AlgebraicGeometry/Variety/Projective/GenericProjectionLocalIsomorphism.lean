@@ -73,9 +73,10 @@ open neighbourhood of the image, so it passes from the specialization back to `x
 * [Stacks Project, Tag 0475](https://stacks.math.columbia.edu/tag/0475)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open AlgebraicGeometry CategoryTheory TopologicalSpace
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.TopologicalSpace
 open Stacks.AlgebraicGeometry.ProjShared
 
 namespace AlgebraicGeometry.ProjectiveSpaceOfModule
@@ -193,7 +194,7 @@ private theorem isClosedImmersion_of_comp_eq {Z X Y : Scheme.{u}} (e : Z ⟶ X) 
 /-- A closed immersion which is not an isomorphism into an irreducible reduced Noetherian scheme
 of dimension `n` lowers the dimension below `n`. -/
 private theorem topologicalKrullDim_lt_natCast_of_isClosedImmersion {Y W : Scheme.{u}}
-    (f : Y ⟶ W) [IsClosedImmersion f] [IsReduced W] [IrreducibleSpace W] [NoetherianSpace W]
+    (f : Y ⟶ W) [IsClosedImmersion f] [AlgebraicGeometry.IsReduced W] [IrreducibleSpace W] [NoetherianSpace W]
     (hf : ¬ IsIso f) {n : ℕ} (hn : topologicalKrullDim W = n) :
     topologicalKrullDim Y < (n : WithBot ℕ∞) := by
   rw [← hn]
@@ -397,12 +398,12 @@ private theorem exists_isOpen_forall_closedPoint_projection_restrict_of_isClosed
   have hnt : Nontrivial V := Module.nontrivial_of_finrank_pos (R := k) (by omega)
   obtain ⟨n, hn⟩ : ∃ n, Module.finrank k V = n + 1 := ⟨_, (Nat.sub_add_cancel hV1).symm⟩
   -- The dimensions: `dim Z < dim X < dim 𝐏(V) = n`.
-  have : IsReduced (projectiveSpaceOfModule k V) := isReduced_projectiveSpaceOfModule k V
+  have : AlgebraicGeometry.IsReduced (projectiveSpaceOfModule k V) := isReduced_projectiveSpaceOfModule k V
   have : IsLocallyNoetherian (projectiveSpaceOfModule k V) :=
     LocallyOfFiniteType.isLocallyNoetherian (projectiveSpaceOfModuleToSpec k V)
   have : CompactSpace (projectiveSpaceOfModule k V) :=
     QuasiCompact.compactSpace_of_compactSpace (projectiveSpaceOfModuleToSpec k V)
-  have : IsNoetherian (projectiveSpaceOfModule k V) := {}
+  have : AlgebraicGeometry.IsNoetherian (projectiveSpaceOfModule k V) := {}
   have : NoetherianSpace X := iX.isClosedEmbedding.isInducing.noetherianSpace
   have hPdim := topologicalKrullDim_projectiveSpaceOfModule_of_finrank_eq hn
   have hXlt := topologicalKrullDim_lt_natCast_of_isClosedImmersion iX hX hPdim
@@ -476,3 +477,4 @@ end
 end AlgebraicGeometry.ProjectiveSpaceOfModule
 
 end
+end Stacks

@@ -37,7 +37,8 @@ This is the last step of the perfectness criterion over a quasi-Frobenius ring u
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u v w
 
@@ -143,3 +144,4 @@ theorem isPerfect_of_projective_of_finite_homology [IsNoetherianRing R] [Small.{
   exact (P.isZero_of_isStrictlyLE d i (by omega)).of_iso (P.truncGEXIso a i (by omega))
 
 end StacksDraft.Perfect
+end Stacks

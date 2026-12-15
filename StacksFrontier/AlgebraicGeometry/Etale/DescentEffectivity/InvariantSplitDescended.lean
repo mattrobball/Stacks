@@ -32,32 +32,34 @@ piecewise on the two opens.
 * [Stacks Project, Tag 0BTP](https://stacks.math.columbia.edu/tag/0BTP)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 /-- **A morphism out of a binary coproduct of schemes is étale when it is étale on each
 summand.** -/
-theorem etale_coprod_desc {X Y Z : Scheme.{u}} (a : X ⟶ Z) (b : Y ⟶ Z) [Etale a] [Etale b] :
-    Etale (coprod.desc a b) := by
-  have _ : IsZariskiLocalAtSource @Etale :=
-    HasRingHomProperty.instIsZariskiLocalAtSource (P := @Etale) (Q := RingHom.Etale)
-  refine IsZariskiLocalAtSource.of_openCover (P := @Etale.{u}) (coprodOpenCover.{u, 0} X Y) ?_
+theorem etale_coprod_desc {X Y Z : AlgebraicGeometry.Scheme.{u}} (a : X ⟶ Z) (b : Y ⟶ Z) [AlgebraicGeometry.Etale a] [AlgebraicGeometry.Etale b] :
+    AlgebraicGeometry.Etale (coprod.desc a b) := by
+  have _ : AlgebraicGeometry.IsZariskiLocalAtSource @AlgebraicGeometry.Etale :=
+    AlgebraicGeometry.HasRingHomProperty.instIsZariskiLocalAtSource (P := @AlgebraicGeometry.Etale) (Q := RingHom.Etale)
+  refine AlgebraicGeometry.IsZariskiLocalAtSource.of_openCover (P := @AlgebraicGeometry.Etale.{u}) (AlgebraicGeometry.coprodOpenCover.{u, 0} X Y) ?_
   rintro (⟨⟨⟩⟩ | ⟨⟨⟩⟩)
-  · change Etale (coprod.inl ≫ coprod.desc a b)
+  · change AlgebraicGeometry.Etale (coprod.inl ≫ coprod.desc a b)
     rw [coprod.inl_desc]
     infer_instance
-  · change Etale (coprod.inr ≫ coprod.desc a b)
+  · change AlgebraicGeometry.Etale (coprod.inr ≫ coprod.desc a b)
     rw [coprod.inr_desc]
     infer_instance
 
 namespace DescentDatum
 
-variable {S X : Scheme.{u}} {f : X ⟶ S} (D : DescentDatum f)
+variable {S X : AlgebraicGeometry.Scheme.{u}} {f : X ⟶ S} (D : DescentDatum f)
 
 attribute [instance] etale_restrictOpen_over_hom
 
@@ -97,11 +99,11 @@ descended schemes with `X` over `S`.** -/
 theorem isPullback_projOfIsCompl :
     IsPullback D.over.hom (D.projOfIsCompl W W' hWW' Q Q') f
       (coprod.desc Q.base.hom Q'.base.hom) := by
-  let Ub : WalkingPair → Scheme.{u} := fun j ↦ WalkingPair.casesOn j Q.base.left Q'.base.left
+  let Ub : WalkingPair → AlgebraicGeometry.Scheme.{u} := fun j ↦ WalkingPair.casesOn j Q.base.left Q'.base.left
   let a : Cofan Ub := BinaryCofan.mk coprod.inl coprod.inr
   have hau : IsUniversalColimit a :=
     (FinitaryExtensive.vanKampen _ (coprodIsCoprod Q.base.left Q'.base.left)).isUniversal
-  let P : WalkingPair → Scheme.{u} := fun j ↦ WalkingPair.casesOn j W.toScheme W'.toScheme
+  let P : WalkingPair → AlgebraicGeometry.Scheme.{u} := fun j ↦ WalkingPair.casesOn j W.toScheme W'.toScheme
   let d : Cofan P := BinaryCofan.mk W.ι W'.ι
   let hd : IsColimit d := D.isColimitBinaryCofanOpens W W' hWW'
   let fb : ∀ j, Ub j ⟶ S := fun j ↦ match j with
@@ -173,7 +175,7 @@ end Split
 
 /-- **A descent datum whose restrictions to two complementary invariant opens are étale effective
 is étale effective.** -/
-theorem isEtaleEffective_of_isCompl [Etale D.over.hom] (W W' : D.over.left.Opens)
+theorem isEtaleEffective_of_isCompl [AlgebraicGeometry.Etale D.over.hom] (W W' : D.over.left.Opens)
     (hWW' : IsCompl W W') (hW : D.IsTransitionInvariant W) (hW' : D.IsTransitionInvariant W')
     (h : IsEtaleEffective (D.restrictOpen W hW)) (h' : IsEtaleEffective (D.restrictOpen W' hW')) :
     IsEtaleEffective D := by
@@ -181,9 +183,9 @@ theorem isEtaleEffective_of_isCompl [Etale D.over.hom] (W W' : D.over.left.Opens
     Descended.ofIso ((IsEtaleDescentData f).ι.mapIso h.getIso)
   let Q' : (D.restrictOpen W' hW').Descended :=
     Descended.ofIso ((IsEtaleDescentData f).ι.mapIso h'.getIso)
-  have _ : Etale Q.base.hom := h.witness.prop
-  have _ : Etale Q'.base.hom := h'.witness.prop
-  have _ : Etale (D.descendedOfIsCompl W W' hWW' Q Q').base.hom :=
+  have _ : AlgebraicGeometry.Etale Q.base.hom := h.witness.prop
+  have _ : AlgebraicGeometry.Etale Q'.base.hom := h'.witness.prop
+  have _ : AlgebraicGeometry.Etale (D.descendedOfIsCompl W W' hWW' Q Q').base.hom :=
     etale_coprod_desc Q.base.hom Q'.base.hom
   exact (D.descendedOfIsCompl W W' hWW' Q Q').isEtaleEffective
 
@@ -192,3 +194,4 @@ end DescentDatum
 end AlgebraicGeometry
 
 end
+end Stacks

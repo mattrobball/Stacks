@@ -32,12 +32,13 @@ acyclic modules. The argument is that of
 * [Stacks Project, Tag 0CS6](https://stacks.math.columbia.edu/tag/0CS6)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.RingedSite.tensorWEqualsLocallyBijective
 attribute [local instance] Stacks.Sites.FibredCategory.hasSheafify_addCommGrpCat
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 open DifferentialGradedModule
 
 namespace AlgebraicGeometry.RingedSite
@@ -133,7 +134,7 @@ instance tensorWithComplexDerived_linear :
   have : IsIso ((quasiIsomorphisms (Rep.{u, u, u, u, u, u} X R K).algebra).Q.map f) :=
     Localization.inverts (quasiIsomorphisms (Rep.{u, u, u, u, u, u} X R K).algebra).Q
       (quasiIsomorphisms (Rep.{u, u, u, u, u, u} X R K).algebra) f hf
-  exact Functor.map_smul_id_of_iso _
+  exact CategoryTheory.Functor.map_smul_id_of_iso _
     ((asIso ((quasiIsomorphisms (Rep.{u, u, u, u, u, u} X R K).algebra).Q.map f) ≪≫
       (quasiIsomorphisms (Rep.{u, u, u, u, u, u} X R K).algebra).Q.objObjPreimageIso M).symm) r
     (tensorWithComplexDerived_map_smul_id_q X R K P hP r)
@@ -141,3 +142,4 @@ instance tensorWithComplexDerived_linear :
 end AlgebraicGeometry.RingedSite
 
 end
+end Stacks

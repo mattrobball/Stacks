@@ -60,10 +60,12 @@ In the namespace `DerivedCategory.KernelColocalization`:
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Pretriangulated
-open CategoryTheory.ObjectProperty
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.Pretriangulated
+open _root_.CategoryTheory.ObjectProperty
 
 namespace DerivedCategory.KernelColocalization
+open scoped _root_.DerivedCategory
 
 variable {A : Type*} [Category A] [Abelian A] [HasDerivedCategory A] (𝓟 𝓛 : ObjectProperty A)
 
@@ -123,7 +125,7 @@ theorem interLeftOrthogonalIn_eq_inverseImage :
 
 section WeakSerre
 
-variable [𝓟.IsWeakSerreClass] [𝓛.IsWeakSerreClass]
+variable [(CategoryTheory.ObjectProperty.IsWeakSerreClass 𝓟)] [(CategoryTheory.ObjectProperty.IsWeakSerreClass 𝓛)]
 
 /-- The quotient is the Verdier quotient by `interIn 𝓟 𝓛`. -/
 theorem quotientW_eq_trW : quotientW 𝓟 𝓛 = (interIn 𝓟 𝓛).trW := by
@@ -137,20 +139,20 @@ variable {D' : Type*} [Category D'] [HasZeroObject D'] [HasShift D' ℤ] [Preadd
   {G : DerivedCategory A ⥤ D'} [G.CommShift ℤ] [G.IsTriangulated]
   {Lsh : D' ⥤ DerivedCategory A} (adj : Lsh ⊣ G)
 
-omit [𝓟.IsWeakSerreClass] [𝓛.IsWeakSerreClass] [HasZeroObject D'] [HasShift D' ℤ]
+omit [(CategoryTheory.ObjectProperty.IsWeakSerreClass 𝓟)] [(CategoryTheory.ObjectProperty.IsWeakSerreClass 𝓛)] [HasZeroObject D'] [HasShift D' ℤ]
   [Preadditive D'] [∀ (n : ℤ), (shiftFunctor D' n).Additive] [Pretriangulated D']
   [G.CommShift ℤ] [G.IsTriangulated] in
 include 𝓛 adj in
 /-- The first term `L G K` of the canonical triangle is left orthogonal to `D_{𝓟 ∩ 𝓛}(A)`:
 `Hom(L G K, P') = Hom(G K, G P') = 0`, as `G` kills `D_{𝓟 ∩ 𝓛}(A)`. -/
 theorem leftOrthogonal_obj_counit
-    (hG : ∀ K, IsZero (G.obj K) ↔ ∀ n : ℤ, 𝓟 ((homologyFunctor A n).obj K))
+    (hG : ∀ K, IsZero (G.obj K) ↔ ∀ n : ℤ, 𝓟 ((_root_.DerivedCategory.homologyFunctor A n).obj K))
     (K : DerivedCategory A) : (derivedInter 𝓟 𝓛).leftOrthogonal (Lsh.obj (G.obj K)) := by
   intro P' f hP'
   have hz : IsZero (G.obj P') := (hG P').2 (fun n => (hP' n).1)
   exact (adj.homEquiv _ P').injective (hz.eq_of_tgt _ _)
 
-omit [𝓟.IsWeakSerreClass] [𝓛.IsWeakSerreClass] [HasZeroObject D'] [HasShift D' ℤ]
+omit [(CategoryTheory.ObjectProperty.IsWeakSerreClass 𝓟)] [(CategoryTheory.ObjectProperty.IsWeakSerreClass 𝓛)] [HasZeroObject D'] [HasShift D' ℤ]
   [Preadditive D'] [∀ (n : ℤ), (shiftFunctor D' n).Additive] [Pretriangulated D']
   [G.CommShift ℤ] [G.IsTriangulated] in
 /-- `G` inverts the counit `L G K ⟶ K` when the unit is invertible, by a triangle identity. -/
@@ -163,11 +165,11 @@ theorem isIso_map_counit_app (hunit : IsIso adj.unit) (K : DerivedCategory A) :
     exact IsIso.id _
   exact IsIso.of_isIso_comp_left (adj.unit.app (G.obj K)) _
 
-omit [𝓟.IsWeakSerreClass] in
+omit [(CategoryTheory.ObjectProperty.IsWeakSerreClass 𝓟)] in
 /-- The third term of the canonical triangle: if `K` and `L G K` lie in `D_𝓛(A)`, every cone on
 the counit `L G K ⟶ K` lies in `D_{𝓟 ∩ 𝓛}(A)`. -/
 theorem derivedInter_obj₃_of_distTriang
-    (hG : ∀ K, IsZero (G.obj K) ↔ ∀ n : ℤ, 𝓟 ((homologyFunctor A n).obj K))
+    (hG : ∀ K, IsZero (G.obj K) ↔ ∀ n : ℤ, 𝓟 ((_root_.DerivedCategory.homologyFunctor A n).obj K))
     (hunit : IsIso adj.unit)
     (K : DerivedCategory A) (hK : DerivedCategoryB.derivedCategoryB 𝓛 K)
     (hK' : DerivedCategoryB.derivedCategoryB 𝓛 (Lsh.obj (G.obj K)))
@@ -181,12 +183,12 @@ theorem derivedInter_obj₃_of_distTriang
     exact isIso_map_counit_app adj hunit K
   exact fun n => ⟨(hG P).1 hz n, hP n⟩
 
-omit [𝓟.IsWeakSerreClass] in
+omit [(CategoryTheory.ObjectProperty.IsWeakSerreClass 𝓟)] in
 /-- **The semiorthogonal decomposition** `D_𝓛(A) = ⟨D_{𝓟 ∩ 𝓛}(A), 𝒜⟩`: every object of
 `D_𝓛(A)` is an extension of an object of `D_{𝓟 ∩ 𝓛}(A)` by an object of `𝒜`, namely the
 canonical one on the counit, provided `L G` preserves `D_𝓛(A)`. -/
 theorem extensionProduct_eq_top
-    (hG : ∀ K, IsZero (G.obj K) ↔ ∀ n : ℤ, 𝓟 ((homologyFunctor A n).obj K))
+    (hG : ∀ K, IsZero (G.obj K) ↔ ∀ n : ℤ, 𝓟 ((_root_.DerivedCategory.homologyFunctor A n).obj K))
     (hunit : IsIso adj.unit)
     (hshriek : ∀ K, DerivedCategoryB.derivedCategoryB 𝓛 K →
       DerivedCategoryB.derivedCategoryB 𝓛 (Lsh.obj (G.obj K))) :
@@ -211,12 +213,12 @@ theorem extensionProduct_eq_top
 
 /-- [Stacks, Tag 0H0P] applied to `extensionProduct_eq_top`. -/
 private lemma admissibility
-    (hG : ∀ K, IsZero (G.obj K) ↔ ∀ n : ℤ, 𝓟 ((homologyFunctor A n).obj K))
+    (hG : ∀ K, IsZero (G.obj K) ↔ ∀ n : ℤ, 𝓟 ((_root_.DerivedCategory.homologyFunctor A n).obj K))
     (hunit : IsIso adj.unit)
     (hshriek : ∀ K, DerivedCategoryB.derivedCategoryB 𝓛 K →
       DerivedCategoryB.derivedCategoryB 𝓛 (Lsh.obj (G.obj K))) :
-    (interIn 𝓟 𝓛).IsLeftAdmissible ∧
-      ((interLeftOrthogonalIn 𝓟 𝓛).IsRightAdmissible ∧
+    (CategoryTheory.ObjectProperty.IsLeftAdmissible (interIn 𝓟 𝓛)) ∧
+      ((CategoryTheory.ObjectProperty.IsRightAdmissible (interLeftOrthogonalIn 𝓟 𝓛)) ∧
         interIn 𝓟 𝓛 = (interLeftOrthogonalIn 𝓟 𝓛).rightOrthogonal) ∧
       ((interLeftOrthogonalIn 𝓟 𝓛).ι ⋙ toQuotient 𝓟 𝓛).IsEquivalence := by
   have hloc : (toQuotient 𝓟 𝓛).IsLocalization (interIn 𝓟 𝓛).trW := by
@@ -225,39 +227,39 @@ private lemma admissibility
   have hsemi : interLeftOrthogonalIn 𝓟 𝓛 ≤ (interIn 𝓟 𝓛).leftOrthogonal ∧
       (interLeftOrthogonalIn 𝓟 𝓛).extensionProduct (interIn 𝓟 𝓛) = ⊤ :=
     ⟨le_rfl, extensionProduct_eq_top 𝓟 𝓛 adj hG hunit hshriek⟩
-  have hmain := tfae_isRightAdmissible_isLeftAdmissible_extensionProduct_and_isEquivalence_ι_comp
+  have hmain := CategoryTheory.ObjectProperty.tfae_isRightAdmissible_isLeftAdmissible_extensionProduct_and_isEquivalence_ι_comp
     (interLeftOrthogonalIn 𝓟 𝓛) (interIn 𝓟 𝓛)
-  have h₂ : (interIn 𝓟 𝓛).IsLeftAdmissible ∧
+  have h₂ : (CategoryTheory.ObjectProperty.IsLeftAdmissible (interIn 𝓟 𝓛)) ∧
       interLeftOrthogonalIn 𝓟 𝓛 = (interIn 𝓟 𝓛).leftOrthogonal :=
     (hmain.1.out 3 2).mp hsemi
-  have h₁ : (interLeftOrthogonalIn 𝓟 𝓛).IsRightAdmissible ∧
+  have h₁ : (CategoryTheory.ObjectProperty.IsRightAdmissible (interLeftOrthogonalIn 𝓟 𝓛)) ∧
       interIn 𝓟 𝓛 = (interLeftOrthogonalIn 𝓟 𝓛).rightOrthogonal :=
     (hmain.1.out 3 1).mp hsemi
   exact ⟨h₂.1, h₁, ((hmain.2 hsemi.1 hsemi.2).1 (toQuotient 𝓟 𝓛)).1⟩
 
 /-- `D_{𝓟 ∩ 𝓛}(A) ⊂ D_𝓛(A)` is left admissible. -/
 theorem isLeftAdmissible_interIn
-    (hG : ∀ K, IsZero (G.obj K) ↔ ∀ n : ℤ, 𝓟 ((homologyFunctor A n).obj K))
+    (hG : ∀ K, IsZero (G.obj K) ↔ ∀ n : ℤ, 𝓟 ((_root_.DerivedCategory.homologyFunctor A n).obj K))
     (hunit : IsIso adj.unit)
     (hshriek : ∀ K, DerivedCategoryB.derivedCategoryB 𝓛 K →
       DerivedCategoryB.derivedCategoryB 𝓛 (Lsh.obj (G.obj K))) :
-    (interIn 𝓟 𝓛).IsLeftAdmissible :=
+    (CategoryTheory.ObjectProperty.IsLeftAdmissible (interIn 𝓟 𝓛)) :=
   (admissibility 𝓟 𝓛 adj hG hunit hshriek).1
 
 /-- The left orthogonal `𝒜` of `D_{𝓟 ∩ 𝓛}(A)` is right admissible in `D_𝓛(A)`, and
 `D_{𝓟 ∩ 𝓛}(A)` is the right orthogonal of `𝒜`. -/
 theorem isRightAdmissible_interLeftOrthogonalIn
-    (hG : ∀ K, IsZero (G.obj K) ↔ ∀ n : ℤ, 𝓟 ((homologyFunctor A n).obj K))
+    (hG : ∀ K, IsZero (G.obj K) ↔ ∀ n : ℤ, 𝓟 ((_root_.DerivedCategory.homologyFunctor A n).obj K))
     (hunit : IsIso adj.unit)
     (hshriek : ∀ K, DerivedCategoryB.derivedCategoryB 𝓛 K →
       DerivedCategoryB.derivedCategoryB 𝓛 (Lsh.obj (G.obj K))) :
-    (interLeftOrthogonalIn 𝓟 𝓛).IsRightAdmissible ∧
+    (CategoryTheory.ObjectProperty.IsRightAdmissible (interLeftOrthogonalIn 𝓟 𝓛)) ∧
       interIn 𝓟 𝓛 = (interLeftOrthogonalIn 𝓟 𝓛).rightOrthogonal :=
   (admissibility 𝓟 𝓛 adj hG hunit hshriek).2.1
 
 /-- `𝒜 ⟶ D_𝓛(A) ⟶ D_𝓛(A) / D_{𝓟 ∩ 𝓛}(A)` is an equivalence. -/
 theorem isEquivalence_interLeftOrthogonalIn_ι_comp
-    (hG : ∀ K, IsZero (G.obj K) ↔ ∀ n : ℤ, 𝓟 ((homologyFunctor A n).obj K))
+    (hG : ∀ K, IsZero (G.obj K) ↔ ∀ n : ℤ, 𝓟 ((_root_.DerivedCategory.homologyFunctor A n).obj K))
     (hunit : IsIso adj.unit)
     (hshriek : ∀ K, DerivedCategoryB.derivedCategoryB 𝓛 K →
       DerivedCategoryB.derivedCategoryB 𝓛 (Lsh.obj (G.obj K))) :
@@ -266,14 +268,14 @@ theorem isEquivalence_interLeftOrthogonalIn_ι_comp
 
 /-- `𝒜` is a strictly full saturated triangulated subcategory of `D_𝓛(A)`. -/
 theorem isSaturated_interLeftOrthogonalIn
-    (hG : ∀ K, IsZero (G.obj K) ↔ ∀ n : ℤ, 𝓟 ((homologyFunctor A n).obj K))
+    (hG : ∀ K, IsZero (G.obj K) ↔ ∀ n : ℤ, 𝓟 ((_root_.DerivedCategory.homologyFunctor A n).obj K))
     (hunit : IsIso adj.unit)
     (hshriek : ∀ K, DerivedCategoryB.derivedCategoryB 𝓛 K →
       DerivedCategoryB.derivedCategoryB 𝓛 (Lsh.obj (G.obj K))) :
     (interLeftOrthogonalIn 𝓟 𝓛).IsClosedUnderIsomorphisms ∧
-      (interLeftOrthogonalIn 𝓟 𝓛).IsSaturated ∧ (interLeftOrthogonalIn 𝓟 𝓛).IsTriangulated := by
+      (CategoryTheory.ObjectProperty.IsSaturated (interLeftOrthogonalIn 𝓟 𝓛)) ∧ (interLeftOrthogonalIn 𝓟 𝓛).IsTriangulated := by
   have hadm := (isRightAdmissible_interLeftOrthogonalIn 𝓟 𝓛 adj hG hunit hshriek).1
-  have key := isLeftAdjoint_ι_iff_extensionProduct_rightOrthogonal_eq_top_and_isSaturated
+  have key := CategoryTheory.ObjectProperty.isLeftAdjoint_ι_iff_extensionProduct_rightOrthogonal_eq_top_and_isSaturated
     (interLeftOrthogonalIn 𝓟 𝓛)
   exact ⟨inferInstance, (key.2 (key.1.1 inferInstance)).1, inferInstance⟩
 
@@ -282,8 +284,8 @@ it is a left orthogonal, which is stable under retracts, intersected with `D_�
 stable under retracts because `𝓛` is weak Serre. -/
 theorem isSaturated_interLeftOrthogonal :
     (interLeftOrthogonal 𝓟 𝓛).IsClosedUnderIsomorphisms ∧
-      (interLeftOrthogonal 𝓟 𝓛).IsSaturated ∧ (interLeftOrthogonal 𝓟 𝓛).IsTriangulated := by
-  have hortho := (isStableUnderRetracts_rightOrthogonal_and_leftOrthogonal
+      (CategoryTheory.ObjectProperty.IsSaturated (interLeftOrthogonal 𝓟 𝓛)) ∧ (interLeftOrthogonal 𝓟 𝓛).IsTriangulated := by
+  have hortho := (CategoryTheory.ObjectProperty.isStableUnderRetracts_rightOrthogonal_and_leftOrthogonal
     (derivedInter 𝓟 𝓛)).2
   have hL : (DerivedCategoryB.derivedCategoryB 𝓛).IsStableUnderRetracts :=
     DerivedCategoryB.derivedCategoryB_isStableUnderRetracts 𝓛
@@ -292,12 +294,12 @@ theorem isSaturated_interLeftOrthogonal :
     ⟨fun e hX => ⟨prop_of_iso _ e hX.1, prop_of_iso _ e hX.2⟩⟩
   have hretract : (interLeftOrthogonal 𝓟 𝓛).IsStableUnderRetracts :=
     ⟨fun r hY => ⟨hortho.of_retract r hY.1, hL.of_retract r hY.2⟩⟩
-  exact ⟨hiso, IsSaturated.of_isStableUnderRetracts _, inferInstance⟩
+  exact ⟨hiso, CategoryTheory.ObjectProperty.IsSaturated.of_isStableUnderRetracts _, inferInstance⟩
 
 /-- With `𝒜` presented inside `D(A)`, its composition with the quotient functor is still an
 equivalence. -/
 theorem isEquivalence_interLeftOrthogonalToClass_comp
-    (hG : ∀ K, IsZero (G.obj K) ↔ ∀ n : ℤ, 𝓟 ((homologyFunctor A n).obj K))
+    (hG : ∀ K, IsZero (G.obj K) ↔ ∀ n : ℤ, 𝓟 ((_root_.DerivedCategory.homologyFunctor A n).obj K))
     (hunit : IsIso adj.unit)
     (hshriek : ∀ K, DerivedCategoryB.derivedCategoryB 𝓛 K →
       DerivedCategoryB.derivedCategoryB 𝓛 (Lsh.obj (G.obj K))) :
@@ -322,3 +324,4 @@ theorem isEquivalence_interLeftOrthogonalToClass_comp
 end WeakSerre
 
 end DerivedCategory.KernelColocalization
+end Stacks

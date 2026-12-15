@@ -29,9 +29,11 @@ subsets — is the order-theoretic Krull dimension of `X` itself, which for `Fin
 
 @[expose] public section
 
+namespace Stacks
 open TopologicalSpace
 
 namespace TopologicalSpace.IrreducibleCloseds
+open scoped _root_.TopologicalSpace.IrreducibleCloseds
 
 variable {X : Type*} [TopologicalSpace X] [LinearOrder X] [Topology.IsUpperSet X]
 
@@ -81,7 +83,7 @@ theorem topologicalKrullDim_eq_krullDim_of_isUpperSet (X : Type*) [TopologicalSp
     [LinearOrder X] [Finite X] [Topology.IsUpperSet X] :
     topologicalKrullDim X = Order.krullDim X := by
   rw [topologicalKrullDim]
-  exact (Order.krullDim_eq_of_orderIso (IrreducibleCloseds.iicOrderIso X)).symm
+  exact (Order.krullDim_eq_of_orderIso (Stacks.TopologicalSpace.IrreducibleCloseds.iicOrderIso X)).symm
 
 /-- The Krull dimension of the linear order `Fin (n + 1)` is `n`: the identity is a strictly
 increasing series of length `n`, and no series can be longer than the cardinality allows. -/
@@ -129,3 +131,4 @@ theorem exists_finite_space_of_krullDim (n : ℕ) :
       Fintype.card X = n + 1 ∧ topologicalKrullDim X = (n : WithBot ℕ∞) :=
   ⟨Fin (n + 1), Topology.upperSet (Fin (n + 1)), inferInstance, Fintype.card_fin _, by
     rw [topologicalKrullDim_eq_krullDim_of_isUpperSet, Order.krullDim_fin]⟩
+end Stacks

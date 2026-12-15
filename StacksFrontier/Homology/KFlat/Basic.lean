@@ -17,6 +17,7 @@ import StacksCore.Tactic.EgaSgaAttribute
 
 @[expose] public section
 
+namespace Stacks
 set_option backward.isDefEq.respectTransparency false
 /-
 # Problem Description
@@ -296,7 +297,7 @@ theorem tensor_g_epi (hse : S.ShortExact) (n : ℤ) :
     (inj_comp_whiskerLeft L S.g n)
 
 /-- A family of exact sequences of modules induces an exact sequence of their direct sums. -/
-theorem _root_.DirectSum.lmap_exact {R : Type*} [Ring R] {ι : Type*} {A B C : ι → Type*}
+theorem _root_.Stacks.DirectSum.lmap_exact {R : Type*} [Ring R] {ι : Type*} {A B C : ι → Type*}
     [∀ i, AddCommGroup (A i)] [∀ i, AddCommGroup (B i)] [∀ i, AddCommGroup (C i)]
     [∀ i, Module R (A i)] [∀ i, Module R (B i)] [∀ i, Module R (C i)]
     (f : ∀ i, A i →ₗ[R] B i) (g : ∀ i, B i →ₗ[R] C i)
@@ -624,6 +625,7 @@ makes `(M ⊗ K) ⊗ L` acyclic, and acyclicity transfers to `M ⊗ (K ⊗ L)` a
 associator. -/
 @[stacks 0795]
 theorem CochainComplex.KFlat.tensor (K L : CochainComplex (ModuleCat R) ℤ)
-    (hK : K.KFlat) (hL : L.KFlat) : (K ⊗ L).KFlat := by
+    (hK : (KFlat K)) (hL : (KFlat L)) : (KFlat (K ⊗ L)) := by
   intro M hM
   exact HomologicalComplex.Acyclic.of_iso (α_ M K L) (hL (M ⊗ K) (hK M hM))
+end Stacks

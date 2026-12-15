@@ -105,11 +105,12 @@ the automorphism is the value of the difference of the two legs on the pair
 * [Stacks Project, Tag 06L5](https://stacks.math.columbia.edu/tag/06L5)
 -/
 
+namespace Stacks
 @[expose] public section
 
 namespace Deformation
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 /-! ### Exactness is unchanged by a surjective reparametrization -/
 
@@ -135,7 +136,7 @@ end Algebra
 /-! ### The three diagram chases of exactness at `Inf(ℱ)` -/
 
 section Chase
-open CategoryTheory.Functor
+open _root_.CategoryTheory.Functor
 universe v₁ u₁ v₂ u₂
 
 variable {F : Type u₁} [Category.{v₁} F] {C : Type u₂} [Category.{v₂} C]
@@ -266,7 +267,7 @@ end Bridge
 /-! ### The comparison isomorphism of a fibre-product object -/
 
 section Vertical
-open CategoryTheory.Functor
+open _root_.CategoryTheory.Functor
 universe u v w u₁ v₁ u₂ v₂ u₃ v₃
 
 variable {Λ : Type u} {k : Type w} [CommRing Λ] [Field k] [Algebra Λ k]
@@ -278,7 +279,7 @@ variable (pF : F ⥤ ArtinianLocalAlgCat.{u, max v w, w} Λ k) (f : H ⥤ F) (g 
 /-- The comparison isomorphism carried by an object of the `2`-fibre product is vertical over
 the base of its first component, which is the form the boundary map asks for. -/
 public theorem isHomLift_fibreProduct_iso_hom
-    (w₀ : TwoFibreProductOver (f ⋙ pF) (g ⋙ pF) pF f g) :
+    (w₀ : CategoryTheory.TwoFibreProductOver (f ⋙ pF) (g ⋙ pF) pF f g) :
     pF.IsHomLift (𝟙 ((f ⋙ pF).obj w₀.x)) w₀.iso.hom := by
   rw [w₀.hx]
   exact w₀.vertical
@@ -288,7 +289,7 @@ end Vertical
 /-! ### The two normalizations of the square-zero extension, compared -/
 
 section Cross
-open CategoryTheory.Functor
+open _root_.CategoryTheory.Functor
 universe u v w u₁ v₁ u₂ v₂ u₃ v₃
 
 variable {Λ : Type u} {k : Type w} [CommRing Λ] [Field k] [Algebra Λ k]
@@ -361,16 +362,16 @@ public theorem map_cross_comp_boundaryCompareFst
 end Cross
 
 section Fibre
-open CategoryTheory.Functor
+open _root_.CategoryTheory.Functor
 universe u v w u₁ v₁ u₂ v₂ u₃ v₃
 
 variable {Λ : Type u} {k : Type w} [CommRing Λ] [Field k] [Algebra Λ k]
   {H : Type u₁} [Category.{v₁} H] {G : Type u₂} [Category.{v₂} G]
   {F : Type u₃} [Category.{v₃} F]
   {pF : F ⥤ ArtinianLocalAlgCat.{u, max v w, w} Λ k} (f : H ⥤ F) (g : G ⥤ F)
-  {w₀ : TwoFibreProductOver (f ⋙ pF) (g ⋙ pF) pF f g}
+  {w₀ : CategoryTheory.TwoFibreProductOver (f ⋙ pF) (g ⋙ pF) pF f g}
   (PW : ChosenPushforwardsAt
-    (TwoFibreProductOver.structureFunctor (f ⋙ pF) (g ⋙ pF) pF f g) w₀)
+    (CategoryTheory.TwoFibreProductOver.structureFunctor (f ⋙ pF) (g ⋙ pF) pF f g) w₀)
   (M : FGModuleCat.{max v w} k)
 
 attribute [local implicit_reducible] squareZeroCrossUnder
@@ -392,7 +393,7 @@ public theorem isHomLift_inclusion_a :
       (PW.inclusion
         (squareZeroCrossUnder.{u, v, w} w₀.base M)).a :=
   isHomLift_of_eqToHom_comp w₀.hx (eqToHom_comp_squareZeroCrossUnder_hom.{u, v, w} w₀.hx M)
-    (TwoFibreProductOver.isHomLift_a
+    (CategoryTheory.TwoFibreProductOver.isHomLift_a
       (PW.inclusion (squareZeroCrossUnder.{u, v, w} w₀.base M))
       (squareZeroCrossUnder.{u, v, w} w₀.base M).hom
       (PW.inclusion_cocartesian
@@ -405,7 +406,7 @@ public theorem isHomLift_inclusion_b :
       (PW.inclusion
         (squareZeroCrossUnder.{u, v, w} w₀.base M)).b :=
   isHomLift_of_eqToHom_comp w₀.hy (eqToHom_comp_squareZeroCrossUnder_hom.{u, v, w} w₀.hy M)
-    (TwoFibreProductOver.isHomLift_b
+    (CategoryTheory.TwoFibreProductOver.isHomLift_b
       (PW.inclusion (squareZeroCrossUnder.{u, v, w} w₀.base M))
       (squareZeroCrossUnder.{u, v, w} w₀.base M).hom
       (PW.inclusion_cocartesian
@@ -510,16 +511,16 @@ end Fibre
 /-! ### The keystone at the re-based square-zero extension -/
 
 section Keystone2
-open CategoryTheory.Functor
+open _root_.CategoryTheory.Functor
 universe u v w u₁ v₁ u₂ v₂ u₃ v₃
 
 variable {Λ : Type u} {k : Type w} [CommRing Λ] [Field k] [Algebra Λ k]
   {H : Type u₁} [Category.{v₁} H] {G : Type u₂} [Category.{v₂} G]
   {F : Type u₃} [Category.{v₃} F]
   {pF : F ⥤ ArtinianLocalAlgCat.{u, max v w, w} Λ k} (f : H ⥤ F) (g : G ⥤ F)
-  {w₀ : TwoFibreProductOver (f ⋙ pF) (g ⋙ pF) pF f g}
+  {w₀ : CategoryTheory.TwoFibreProductOver (f ⋙ pF) (g ⋙ pF) pF f g}
   (PW : ChosenPushforwardsAt
-    (TwoFibreProductOver.structureFunctor (f ⋙ pF) (g ⋙ pF) pF f g) w₀)
+    (CategoryTheory.TwoFibreProductOver.structureFunctor (f ⋙ pF) (g ⋙ pF) pF f g) w₀)
   (QH : ChosenPushforwardsAt (f ⋙ pF) w₀.x) (QG : ChosenPushforwardsAt (g ⋙ pF) w₀.y)
   (PF : ChosenPushforwardsAt pF (f.obj w₀.x)) (M : FGModuleCat.{max v w} k)
 
@@ -541,7 +542,7 @@ public theorem boundaryCompare_comp_crossCompare_eq
           (isHomLift_fibreProduct_iso_hom.{u, v, w} pF f g w₀) QG PF hcofF
           M).hom ≫
         g.map (crossCompareSnd.{u, v, w} f g PW M QG hcofG).hom := by
-  have hWb : (TwoFibreProductOver.structureFunctor (f ⋙ pF) (g ⋙ pF) pF f g).obj
+  have hWb : (CategoryTheory.TwoFibreProductOver.structureFunctor (f ⋙ pF) (g ⋙ pF) pF f g).obj
       (PW.obj (squareZeroCrossUnder.{u, v, w} w₀.base M)).val =
       (squareZeroExtensionArtinian.{u, w, max v w} Λ k).obj M :=
     (PW.obj (squareZeroCrossUnder.{u, v, w} w₀.base M)).property
@@ -607,3 +608,4 @@ end Keystone2
 end Deformation
 
 end
+end Stacks

@@ -23,13 +23,15 @@ The comparison `E_∞^{p, q} ≅ gr^p H^n(K^•)` and the subquotient of [Stacks
 and the convergence theorems [Stacks, Tag 012W], [Stacks, Tag 0BK5] and [Stacks, Tag 012M].
 -/
 
+namespace Stacks
 @[expose] public section
 
 universe v u
 
-open CategoryTheory Limits Preadditive Opposite
+open _root_.CategoryTheory Limits Preadditive Opposite
 
 namespace CochainComplex
+open scoped _root_.CochainComplex
 
 section StableComparison
 
@@ -186,7 +188,7 @@ public lemma comp_comp_cokernel_π_preComp_eq_zero
     (g := K.filtration.diagram.map (homOfLE (Int.le_add_one le_rfl) : (p : ℤ) ⟶ p + 1).op)
     (f := K.filtration.ι.app (op p)) (h := K.filtration.ι.app (op (p + 1))) (X := K.X)
     (D := imageSubobject (K.X.d (n - 1) n) ⊓ F p n) (y := u ≫ A.arrow) (β := u ≫ b)
-    (K.filtration.diagram_map_comp_ι_app _) inf_le_left ?_
+    ((CategoryTheory.Filtration.diagram_map_comp_ι_app K.filtration _)) inf_le_left ?_
     (by rw [Category.assoc, Category.assoc, hb])
   rw [← hF, Category.assoc, ← ha, ← Category.assoc]
   exact Subobject.factors_of_le _ (inf_le_left.trans hBD)
@@ -378,7 +380,7 @@ so that its page at `(r, p, q)` is `Z_r^{p,q}/D_r^{p,q}` for `n = p + q`, where
 public theorem isBounded_and_converges_of_isDegreewiseFinite
     {A : Type u} [Category.{v} A] [Abelian A]
     (K : FilteredObject (CochainComplex A ℤ) ℤᵒᵖ)
-    (hK : K.filtration.IsDegreewiseFinite)
+    (hK : (CategoryTheory.Filtration.IsDegreewiseFinite K.filtration))
     (F : ∀ (_p n : ℤ), Subobject (K.X.X n))
     (hF : ∀ p n : ℤ, F p n = Subobject.mk ((K.filtration.ι.app (op p)).f n))
     (Z : ∀ (_r _p n : ℤ), Subobject (K.X.X n))
@@ -404,7 +406,7 @@ public theorem isBounded_and_converges_of_isDegreewiseFinite
       IsLUB (Set.range fun r : ℕ =>
           F p n ⊓ (Subobject.«exists» (K.X.d (n - 1) n)).obj (F (p - r) (n - 1)) ⊔ F (p + 1) n)
         (imageSubobject (K.X.d (n - 1) n) ⊓ F p n ⊔ F (p + 1) n)) ∧
-    (∀ (P : ObjectProperty A) [P.IsWeakSerreClass] (r : ℤ) (hr : 0 ≤ r),
+    (∀ (P : ObjectProperty A) [(CategoryTheory.ObjectProperty.IsWeakSerreClass P)] (r : ℤ) (hr : 0 ≤ r),
       (∀ p q : ℤ, P ((E.page r hr).X (p, q))) → ∀ n : ℤ, P (K.X.homology n)) := by
   have himKer : ∀ n : ℤ, imageSubobject (K.X.d (n - 1) n) ≤ kernelSubobject (K.X.d n (n + 1)) :=
     fun n => image_le_kernel _ _ (by simp)
@@ -435,7 +437,7 @@ public theorem isBounded_and_converges_of_isDegreewiseFinite
         ((F_eq_top_iff K F hF a n).mp (ha₂ a (by omega)))
         ((F_eq_top_iff K F hF a (n + 1)).mp (ha₃ a (by omega)))
       rw [hFH n a]
-      exact Subobject.imageSubobject_eq_top_of_epi _
+      exact CategoryTheory.Subobject.imageSubobject_eq_top_of_epi _
     · have hzero : IsZero ((K.filtration.diagram.obj (op (max a b₀))).X n) := by
         refine IsZero.of_mono_eq_zero ((K.filtration.ι.app (op (max a b₀))).f n) ?_
         rw [← Subobject.mk_eq_bot_iff_zero, ← hF]
@@ -458,15 +460,15 @@ public theorem isBounded_and_converges_of_isDegreewiseFinite
     constructor
     · refine IsLeast.isGLB ⟨Set.mem_range.2 ⟨(b - p).toNat, ?_⟩,
         mem_lowerBounds.2 (Set.forall_mem_range.2 fun r => ?_)⟩
-      · rw [hb _ (by omega : b ≤ p + ((b - p).toNat : ℤ)), Subobject.pullback_bot, inf_comm]
+      · rw [hb _ (by omega : b ≤ p + ((b - p).toNat : ℤ)), CategoryTheory.Subobject.pullback_bot, inf_comm]
       · refine sup_le_sup_right (le_inf inf_le_right (inf_le_left.trans ?_)) _
-        rw [← Subobject.pullback_bot]
+        rw [← CategoryTheory.Subobject.pullback_bot]
         exact (Subobject.pullback _).monotone bot_le
     · refine IsGreatest.isLUB ⟨Set.mem_range.2 ⟨(p - a).toNat, ?_⟩,
         mem_upperBounds.2 (Set.forall_mem_range.2 fun r => ?_)⟩
-      · rw [ha _ (by omega : p - ((p - a).toNat : ℤ) ≤ a), Subobject.exists_obj_top, inf_comm]
+      · rw [ha _ (by omega : p - ((p - a).toNat : ℤ) ≤ a), CategoryTheory.Subobject.exists_obj_top, inf_comm]
       · refine sup_le_sup_right (le_inf (inf_le_right.trans ?_) inf_le_left) _
-        rw [← Subobject.exists_obj_top]
+        rw [← CategoryTheory.Subobject.exists_obj_top]
         exact (Subobject.exists _).monotone le_top
   · -- (4) of the source: a weak Serre subcategory containing one whole page contains every
     -- `H^n(K^•)`. The filtration used on `H^n(K^•)` is by the images of `Ker(d^n) ⊓ F^p K^n`,
@@ -529,7 +531,7 @@ private lemma inducedFiltration_isFinite
   refine ⟨a, max a b, le_max_left _ _, ?_, ?_⟩
   · have := ha a le_rfl
     rw [hFH]
-    exact Subobject.imageSubobject_eq_top_of_epi _
+    exact CategoryTheory.Subobject.imageSubobject_eq_top_of_epi _
   · rw [hFH]
     exact image_homologyMap_eq_bot_of_isZero _ _ (hb _ (le_max_right _ _))
 
@@ -548,7 +550,7 @@ private lemma isIso_homologyMap_filtration_map
       HomologicalComplex.homologyMap (K.filtration.ι.app (op p')) n := by
     rw [← HomologicalComplex.homologyMap_comp]
     congr 1
-    exact K.filtration.diagram_map_comp_ι_app _
+    exact (CategoryTheory.Filtration.diagram_map_comp_ι_app K.filtration _)
   exact IsIso.of_isIso_fac_right hcomp
 
 /-- Adjacent filtration steps have the same homology outside a finite interval. -/
@@ -598,7 +600,7 @@ private lemma differential_eq_zero_of_finite_diagonal
       simpa only [Set.mem_ofPred_eq, show p + q + 1 - (p + r) = q - r + 1 by omega] using h
     have := hb hmem
     omega
-  exact (SpectralSequence.isZero_page_of_le E hs _ hz r (by omega) hr).eq_of_tgt _ _
+  exact (CategoryTheory.SpectralSequence.isZero_page_of_le E hs _ hz r (by omega) hr).eq_of_tgt _ _
 
 /-- The stable-cycle and stable-boundary equalities give the canonical comparison isomorphism. -/
 private lemma exists_iso_of_stable_cycles_boundaries
@@ -785,28 +787,28 @@ public theorem exists_cohomologicalSpectralSequence
       (Subobject.«exists» (K.X.d (n - 1) n)).obj (Z (r - 1) (p - r + 1) (n - 1))) :
     ∃ (E : CohomologicalSpectralSequence A 0)
       (e : ∀ (r p q n : ℤ) (hr : 0 ≤ r) (_ : n = p + q), (E.page r hr).X (p, q) ≅
-        cokernel (Subobject.ofLE _ _ (inf_le_right : D r p n ⊓ Z r p n ≤ Z r p n)))
+        cokernel (Subobject.ofLE _ _ (_root_.inf_le_right : D r p n ⊓ Z r p n ≤ Z r p n)))
       (α : ∀ (p q n : ℤ), n = p + q → ((E.page 0 le_rfl).X (p, q) ≅
-        ((FilteredObject.gr p).obj K).X n)),
+        ((CategoryTheory.FilteredObject.gr p).obj K).X n)),
       (∀ (r p q n : ℤ) (hr : 0 ≤ r) (hn : n = p + q),
         ∃ δ : (Z r p n : A) ⟶ (Z r (p + r) (n + 1) : A),
           δ ≫ (Z r (p + r) (n + 1)).arrow = (Z r p n).arrow ≫ K.X.d n (n + 1) ∧
-          cokernel.π (Subobject.ofLE _ _ (inf_le_right : D r p n ⊓ Z r p n ≤ Z r p n)) ≫
+          cokernel.π (Subobject.ofLE _ _ (_root_.inf_le_right : D r p n ⊓ Z r p n ≤ Z r p n)) ≫
               (e r p q n hr hn).inv ≫ (E.page r hr).d (p, q) (p + r, q - r + 1) =
-            δ ≫ cokernel.π (Subobject.ofLE _ _ (inf_le_right :
+            δ ≫ cokernel.π (Subobject.ofLE _ _ (_root_.inf_le_right :
                 D r (p + r) (n + 1) ⊓ Z r (p + r) (n + 1) ≤ Z r (p + r) (n + 1))) ≫
               (e r (p + r) (q - r + 1) (n + 1) hr (by omega)).inv) ∧
       (∀ (p q n : ℤ) (hn : n = p + q) (u : (Z 0 p n : A) ⟶ (K.filtration.obj (op p)).X n),
         u ≫ (K.filtration.ι.app (op p)).f n = (Z 0 p n).arrow →
-        cokernel.π (Subobject.ofLE _ _ (inf_le_right : D 0 p n ⊓ Z 0 p n ≤ Z 0 p n)) ≫
+        cokernel.π (Subobject.ofLE _ _ (_root_.inf_le_right : D 0 p n ⊓ Z 0 p n ≤ Z 0 p n)) ≫
             (e 0 p q n le_rfl hn).inv ≫ (α p q n hn).hom =
-          u ≫ (FilteredObject.grMapπ (FilteredObject.succHom p) K).f n) ∧
+          u ≫ (CategoryTheory.FilteredObject.grMapπ (CategoryTheory.FilteredObject.succHom p) K).f n) ∧
       (∀ (p q n : ℤ) (hn : n = p + q),
         (E.page 0 le_rfl).d (p, q) (p, q + 1) ≫ (α p (q + 1) (n + 1) (by omega)).hom =
           (α p q n hn).hom ≫
-            ((FilteredObject.gr p).obj K).d n (n + 1)) ∧
+            ((CategoryTheory.FilteredObject.gr p).obj K).d n (n + 1)) ∧
       (∀ p q n : ℤ, n = p + q → Nonempty ((E.page 1).X (p, q) ≅
-        ((FilteredObject.gr p).obj K).homology n)) := by
+        ((CategoryTheory.FilteredObject.gr p).obj K).homology n)) := by
   obtain ⟨rfl, rfl⟩ := eq_cycles_and_boundaries K F Z hZ D hD
   have hanti : ∀ p p' n : ℤ, p ≤ p' → F p' n ≤ F p n := fun _ _ n hp => F_antitone K F hF hp n
   obtain ⟨α, h2, h3, h4⟩ := exists_iso_gradedPiece_zeroPage K F hF hanti
@@ -837,13 +839,13 @@ public theorem exists_iso_homology_page_of_mem_cycles
       (Subobject.«exists» (K.X.d (n - 1) n)).obj (Z (r - 1) (p - r + 1) (n - 1)))
     (E : CohomologicalSpectralSequence A 0)
     (e : ∀ (r p q n : ℤ) (hr : 0 ≤ r) (_ : n = p + q), (E.page r hr).X (p, q) ≅
-      cokernel (Subobject.ofLE _ _ (inf_le_right : D r p n ⊓ Z r p n ≤ Z r p n)))
+      cokernel (Subobject.ofLE _ _ (_root_.inf_le_right : D r p n ⊓ Z r p n ≤ Z r p n)))
     (hδ : ∀ (r p q n : ℤ) (hr : 0 ≤ r) (hn : n = p + q),
       ∃ δ : (Z r p n : A) ⟶ (Z r (p + r) (n + 1) : A),
         δ ≫ (Z r (p + r) (n + 1)).arrow = (Z r p n).arrow ≫ K.X.d n (n + 1) ∧
-        cokernel.π (Subobject.ofLE _ _ (inf_le_right : D r p n ⊓ Z r p n ≤ Z r p n)) ≫
+        cokernel.π (Subobject.ofLE _ _ (_root_.inf_le_right : D r p n ⊓ Z r p n ≤ Z r p n)) ≫
             (e r p q n hr hn).inv ≫ (E.page r hr).d (p, q) (p + r, q - r + 1) =
-          δ ≫ cokernel.π (Subobject.ofLE _ _ (inf_le_right :
+          δ ≫ cokernel.π (Subobject.ofLE _ _ (_root_.inf_le_right :
               D r (p + r) (n + 1) ⊓ Z r (p + r) (n + 1) ≤ Z r (p + r) (n + 1))) ≫
             (e r (p + r) (q - r + 1) (n + 1) hr (by omega)).inv)
     (r r' p q n : ℤ) (hr : 0 ≤ r) (hr' : r' = r + 1) (hn : n = p + q) :
@@ -851,11 +853,11 @@ public theorem exists_iso_homology_page_of_mem_cycles
       ∀ {T : A} (y : T ⟶ (E.page r hr).cycles (p, q)) (x : T ⟶ (Z r' p n : A))
         (x' : T ⟶ (Z r p n : A)), x' ≫ (Z r p n).arrow = x ≫ (Z r' p n).arrow →
         y ≫ (E.page r hr).iCycles (p, q) = x' ≫
-          cokernel.π (Subobject.ofLE _ _ (inf_le_right : D r p n ⊓ Z r p n ≤ Z r p n)) ≫
+          cokernel.π (Subobject.ofLE _ _ (_root_.inf_le_right : D r p n ⊓ Z r p n ≤ Z r p n)) ≫
             (e r p q n hr hn).inv →
         y ≫ (E.page r hr).homologyπ (p, q) ≫ ψ.hom = x ≫
           cokernel.π (Subobject.ofLE _ _
-            (inf_le_right : D r' p n ⊓ Z r' p n ≤ Z r' p n)) ≫
+            (_root_.inf_le_right : D r' p n ⊓ Z r' p n ≤ Z r' p n)) ≫
             (e r' p q n (by omega) hn).inv := by
   obtain ⟨rfl, rfl⟩ := eq_cycles_and_boundaries K F Z hZ D hD
   subst hn hr'
@@ -901,3 +903,4 @@ public theorem exists_iso_homology_page_of_mem_cycles
 end CochainComplex
 
 end
+end Stacks

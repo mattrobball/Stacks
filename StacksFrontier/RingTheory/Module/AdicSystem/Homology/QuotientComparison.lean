@@ -24,7 +24,7 @@ reduced modulo `I ^ n` is pro-isomorphic to `H ⧸ I ^ n H` with a uniform Artin
 
 section
 
-open CategoryTheory CategoryTheory.Limits Opposite InverseSequence
+open CategoryTheory CategoryTheory.Limits Opposite _root_.Stacks.InverseSequence
 
 namespace Stacks.AdicSystem.ArtinReesHomology
 

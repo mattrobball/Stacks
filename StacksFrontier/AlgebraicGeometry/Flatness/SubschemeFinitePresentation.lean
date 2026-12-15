@@ -106,22 +106,22 @@ presentation exactly when `I` is finitely generated over every affine open: a cl
 is always quasi-compact and quasi-separated, so finite presentation asks nothing beyond local
 finite presentation. -/
 theorem finitePresentation_subschemeι_iff {X : Scheme.{u}} (I : X.IdealSheafData) :
-    FinitePresentation I.subschemeι ↔ ∀ U : X.affineOpens, (I.ideal U).FG := by
-  rw [show FinitePresentation I.subschemeι ↔ LocallyOfFinitePresentation I.subschemeι from
+    AlgebraicGeometry.FinitePresentation I.subschemeι ↔ ∀ U : X.affineOpens, (I.ideal U).FG := by
+  rw [show AlgebraicGeometry.FinitePresentation I.subschemeι ↔ LocallyOfFinitePresentation I.subschemeι from
     ⟨fun h ↦ h.1, fun h ↦ ⟨h, inferInstance, inferInstance⟩⟩,
     locallyOfFinitePresentation_subschemeι_iff]
 
 /-- The closed subscheme cut out by the zero ideal sheaf — all of `X` — is of finite
 presentation. -/
 theorem finitePresentation_subschemeι_bot {X : Scheme.{u}} :
-    FinitePresentation (⊥ : X.IdealSheafData).subschemeι :=
+    AlgebraicGeometry.FinitePresentation (⊥ : X.IdealSheafData).subschemeι :=
   (finitePresentation_subschemeι_iff _).mpr fun _ ↦ Submodule.fg_bot
 
 /-- The scheme-theoretic intersection of two finite-presentation closed subschemes, cut out by
 the sum of their ideal sheaves, is again of finite presentation. -/
 theorem finitePresentation_subschemeι_sup {X : Scheme.{u}} {I J : X.IdealSheafData}
-    (hI : FinitePresentation I.subschemeι) (hJ : FinitePresentation J.subschemeι) :
-    FinitePresentation (I ⊔ J).subschemeι :=
+    (hI : AlgebraicGeometry.FinitePresentation I.subschemeι) (hJ : AlgebraicGeometry.FinitePresentation J.subschemeι) :
+    AlgebraicGeometry.FinitePresentation (I ⊔ J).subschemeι :=
   (finitePresentation_subschemeι_iff _).mpr fun U ↦
     Submodule.FG.sup ((finitePresentation_subschemeι_iff _).mp hI U)
       ((finitePresentation_subschemeι_iff _).mp hJ U)

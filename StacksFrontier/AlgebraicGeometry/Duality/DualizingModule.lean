@@ -50,7 +50,7 @@ namespace Stacks.Duality
 coherent and becomes a dualizing complex once placed in some cohomological degree. -/
 @[stacks 0B4R "dualizing_module_terminology"]
 abbrev IsDualizingModule {X : Scheme.{u}} [IsLocallyNoetherian X] (ω : X.Modules) : Prop :=
-  ω.IsCoherent ∧
+  (Root.SheafOfModules.IsCoherent ω) ∧
     ∃ n : ℤ, IsDualizingComplex ((DerivedCategory.singleFunctor X.Modules n).obj ω)
 
 /-- A module over a Noetherian ring is a **dualizing module** when it is finite and becomes a

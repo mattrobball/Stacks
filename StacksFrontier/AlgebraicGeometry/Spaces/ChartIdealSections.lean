@@ -37,15 +37,17 @@ definitions rather than abbreviations, so that their signatures mention only `ch
 every goal built from them stays type-correct at `implicit` transparency.
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory Opposite
+open _root_.CategoryTheory Opposite
 
 universe u m
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     (F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u) (hF : IsAlgebraicSpace B S hS F)
 
 /-- The structure sheaf of the small étale ringed site of an algebraic space, as a sheaf of
@@ -199,3 +201,4 @@ theorem exists_sieve_of_mem_idealPowSmul (I : IdealSheaves B S hS F hF) (n : ℕ
 end AlgebraicGeometry.Space
 
 end
+end Stacks

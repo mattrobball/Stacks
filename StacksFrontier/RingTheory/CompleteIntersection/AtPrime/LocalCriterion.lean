@@ -29,11 +29,12 @@ the criterion (`Algebra.Generators.spanFinrank_ker_map_le_iff_exists_isRegular`)
 See `StacksFrontier.RingTheory.CompleteIntersection.AtPrime` for the overview and references.
 -/
 
+namespace Stacks
 @[expose] public section
 
 universe u v w
 
-open IsLocalRing RingTheory.Sequence
+open IsLocalRing _root_.RingTheory.Sequence
 
 /-! ### Relations among a weakly regular sequence -/
 
@@ -352,7 +353,7 @@ theorem Module.IsMaximalCohenMacaulay.isRegular_of_ofList_eq
     {A : Type*} [CommRing A] [IsNoetherianRing A] [IsLocalRing A]
     (hA : Module.IsMaximalCohenMacaulay A A) {I : Ideal A} (hI : I ≠ ⊤) {c : ℕ}
     (hc : ringKrullDim (A ⧸ I) + (c : WithBot ℕ∞) = ringKrullDim A)
-    {rs : List A} (hrs : Ideal.ofList rs = I) (hlen : rs.length = c) : IsRegular A rs := by
+    {rs : List A} (hrs : Ideal.ofList rs = I) (hlen : rs.length = c) : RingTheory.Sequence.IsRegular A rs := by
   refine ((hA.isRegular_iff_ringKrullDim_add_length_eq_ringKrullDim rs ?_).1).mpr ?_
   · intro x hx
     exact IsLocalRing.le_maximalIdeal hI (hrs ▸ Ideal.subset_span hx)
@@ -364,7 +365,7 @@ theorem RingTheory.Sequence.IsRegular.length_eq_of_ofList_eq
     {A : Type*} [CommRing A] [IsNoetherianRing A] [IsLocalRing A]
     {I : Ideal A} {c : ℕ}
     (hc : ringKrullDim (A ⧸ I) + (c : WithBot ℕ∞) = ringKrullDim A)
-    {rs : List A} (hrs : IsRegular A rs) (hrsI : Ideal.ofList rs = I) : rs.length = c := by
+    {rs : List A} (hrs : RingTheory.Sequence.IsRegular A rs) (hrsI : Ideal.ofList rs = I) : rs.length = c := by
   have hne : Ideal.ofList rs ≠ ⊤ := by
     intro h
     refine hrs.top_ne_smul ?_
@@ -395,7 +396,7 @@ theorem Module.IsMaximalCohenMacaulay.tfae_spanFinrank_cotangent
       [I.spanFinrank ≤ c,
         (⊤ : Submodule (A ⧸ I) I.Cotangent).spanFinrank ≤ c,
         Module.Free (A ⧸ I) I.Cotangent ∧ Module.finrank (A ⧸ I) I.Cotangent = c,
-        ∃ rs : List A, IsRegular A rs ∧ Ideal.ofList rs = I] := by
+        ∃ rs : List A, RingTheory.Sequence.IsRegular A rs ∧ Ideal.ofList rs = I] := by
   classical
   have hIm : I ≤ maximalIdeal A := IsLocalRing.le_maximalIdeal hI
   have hnt : Nontrivial (A ⧸ I) := Ideal.Quotient.nontrivial_iff.mpr hI
@@ -425,7 +426,7 @@ theorem Module.IsMaximalCohenMacaulay.tfae_spanFinrank_cotangent
     have hne : Ideal.ofList rs ≠ ⊤ := by rw [hrsI]; exact hI
     have hfree := Ideal.free_and_finrank_cotangent_of_isWeaklyRegular rs hrs.toIsWeaklyRegular hne
     rw [hrsI] at hfree
-    exact ⟨hfree.1, hfree.2.trans (hrs.length_eq_of_ofList_eq hc hrsI)⟩
+    exact ⟨hfree.1, hfree.2.trans ((RingTheory.Sequence.IsRegular.length_eq_of_ofList_eq (hrs := hrs) hc hrsI))⟩
   tfae_have 3 → 2 := by
     rintro ⟨hfree, hrank⟩
     have := hfree
@@ -444,7 +445,7 @@ theorem Module.IsMaximalCohenMacaulay.isRegular_of_sup_mul_eq
     (hA : Module.IsMaximalCohenMacaulay A A) {I : Ideal A} (hI : I ≠ ⊤) {c : ℕ}
     (hc : ringKrullDim (A ⧸ I) + (c : WithBot ℕ∞) = ringKrullDim A)
     {rs : List A} (hlen : rs.length = c)
-    (hsup : Ideal.ofList rs ⊔ maximalIdeal A * I = I) : IsRegular A rs := by
+    (hsup : Ideal.ofList rs ⊔ maximalIdeal A * I = I) : RingTheory.Sequence.IsRegular A rs := by
   have hjac : maximalIdeal A ≤ Ring.jacobson A := (IsLocalRing.ringJacobson_eq_maximalIdeal A).ge
   have hle : I ≤ Ideal.ofList rs := by
     refine Submodule.le_of_le_smul_of_le_jacobson (IsNoetherian.noetherian I) hjac ?_
@@ -514,12 +515,12 @@ theorem Algebra.Generators.spanFinrank_ker_map_le_iff_exists_isRegular
     (A : Type*) [CommRing A] [Algebra P.Ring A]
     [IsLocalization.AtPrime A (q.comap (algebraMap P.Ring S))] :
     (Submodule.spanFinrank (P.ker.map (algebraMap P.Ring A)) ≤ c ↔
-        ∃ rs : List A, IsRegular A rs ∧
+        ∃ rs : List A, RingTheory.Sequence.IsRegular A rs ∧
           Ideal.ofList rs = P.ker.map (algebraMap P.Ring A)) ∧
       ∀ rs : List A, rs.length = c →
         Ideal.ofList rs ⊔ (q.comap (algebraMap P.Ring S)).map (algebraMap P.Ring A) *
             P.ker.map (algebraMap P.Ring A) = P.ker.map (algebraMap P.Ring A) →
-          IsRegular A rs := by
+          RingTheory.Sequence.IsRegular A rs := by
   have hrl : IsRegularLocalRing A :=
     IsRegularRing.isRegularLocalRing_of_isLocalization
       (q.comap (algebraMap P.Ring S)) A
@@ -551,3 +552,4 @@ theorem Algebra.Generators.spanFinrank_ker_map_le_iff_exists_isRegular
     exact hA.isRegular_of_sup_mul_eq hI hcA hlen hsup
 
 end
+end Stacks

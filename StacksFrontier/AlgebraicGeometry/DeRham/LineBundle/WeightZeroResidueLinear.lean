@@ -33,7 +33,7 @@ for a weight-zero form `x` of positive degree and a form `α` of `X`, and `Res(x
 open CategoryTheory Opposite TopologicalSpace AlgebraicGeometry
 open AlgebraicGeometry.SheafOfModules
 
-attribute [local instance] gradedFormsGOne gradedFormsGMul gradedFormsGRing
+attribute [local instance] Stacks.AlgebraicGeometry.SheafOfModules.gradedFormsGOne Stacks.AlgebraicGeometry.SheafOfModules.gradedFormsGMul Stacks.AlgebraicGeometry.SheafOfModules.gradedFormsGRing
 
 universe u
 
@@ -65,7 +65,7 @@ theorem Situation.ambientWedge_gradedWedge (p q : ℕ) (U : D.X.Opens) (η : Γ(
     D.ambientTot_ambientWedge, D.ambientTot_ambientWedge]
   have hc : D.ambientTot 1 U θ * D.ambientTot q U ζ =
       (-1 : ℤ) ^ (1 * q) • (D.ambientTot q U ζ * D.ambientTot 1 U θ) :=
-    ofGradedForm_mul_comm (Scheme.Hom.deRhamAlgebras D.laurentToBase) 1 q _ θ ζ
+    AlgebraicGeometry.SheafOfModules.ofGradedForm_mul_comm (AlgebraicGeometry.Scheme.Hom.deRhamAlgebras D.laurentToBase) 1 q _ θ ζ
   rw [one_mul] at hc
   rw [mul_assoc, hc, mul_smul_comm, mul_assoc]
 
@@ -80,14 +80,14 @@ theorem Situation.ambientCast_add {m n : ℕ} (h : m = n) {U : D.X.Opens}
 
 /-- Pullback of forms along `π` commutes with transport along an equality of degrees. -/
 theorem Situation.pullbackG_formCast {m n : ℕ} (h : m = n) (U : D.X.Opens)
-    (α : Γ(Scheme.Hom.relativeDifferentialForms D.f (m : ℤ), U)) :
-    D.ambientCast h (D.pullbackG m U α) = D.pullbackG n U (Scheme.Hom.formCast h α) := by
+    (α : Γ(AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms D.f (m : ℤ), U)) :
+    D.ambientCast h (D.pullbackG m U α) = D.pullbackG n U (AlgebraicGeometry.Scheme.Hom.formCast h α) := by
   subst h
   rfl
 
 /-- Pullback of forms along `π` commutes with multiplication by an integer. -/
 theorem Situation.pullbackG_zsmul (p : ℕ) (U : D.X.Opens) (k : ℤ)
-    (α : Γ(Scheme.Hom.relativeDifferentialForms D.f (p : ℤ), U)) :
+    (α : Γ(AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms D.f (p : ℤ), U)) :
     D.pullbackG p U (k • α) = k • D.pullbackG p U α :=
   map_zsmul (AddMonoidHom.mk' (D.pullbackG p U) (fun a b => by
     rw [Situation.pullbackG, Situation.pullbackG, Situation.pullbackG, D.pullbackForms_add,
@@ -104,17 +104,17 @@ theorem Situation.gradedWedge_zsmul_left (p : ℕ) (U : D.X.Opens) (k : ℤ)
 /-- The wedge of relative forms of `X` commutes with integer multiplication in the left factor:
 `(k • ω) ∧ η = k • (ω ∧ η)`. -/
 theorem Situation.formWedge_zsmul_left (p q : ℕ) (U : D.X.Opens) (k : ℤ)
-    (ω : Γ(Scheme.Hom.relativeDifferentialForms D.f (p : ℤ), U))
-    (η : Γ(Scheme.Hom.relativeDifferentialForms D.f (q : ℤ), U)) :
-    Scheme.Hom.formWedge D.f p q U (k • ω) η = k • Scheme.Hom.formWedge D.f p q U ω η :=
-  DFunLike.congr_fun (map_zsmul (((Scheme.Hom.deRhamAlgebras D.f).exterior.mul (p : ℤ)
+    (ω : Γ(AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms D.f (p : ℤ), U))
+    (η : Γ(AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms D.f (q : ℤ), U)) :
+    AlgebraicGeometry.Scheme.Hom.formWedge D.f p q U (k • ω) η = k • AlgebraicGeometry.Scheme.Hom.formWedge D.f p q U ω η :=
+  DFunLike.congr_fun (map_zsmul (((AlgebraicGeometry.Scheme.Hom.deRhamAlgebras D.f).exterior.mul (p : ℤ)
     (q : ℤ)).app (op U)) k ω) η
 
 /-- The ambient form of `x ∧ π^*α`, transported along `p + q = n`, is the ambient wedge of the
 ambient form of `x` with `π^*α`. -/
 private theorem weightZeroVal_cast_wedge_pullbackHom {D : Situation.{u}} {p q n : ℕ} (h : p + q = n)
     (U : D.X.Opens) (x : Γ(D.weightZero p, U))
-    (α : Γ(Scheme.Hom.relativeDifferentialForms D.f (q : ℤ), U)) :
+    (α : Γ(AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms D.f (q : ℤ), U)) :
     D.weightZeroVal n (D.weightZeroCast h
         ((D.weightZeroWedge p q).app (op U) x ((D.pullbackHom q).app U α))) =
       D.ambientCast h (D.ambientWedge p q U (D.weightZeroVal p x) (D.pullbackG q U α)) :=
@@ -127,10 +127,10 @@ with `b` its residue against a right wedge; then
 `x ∧ π^*α = π^*(a ∧ α) + (-1)^q π^*(b ∧ α) ∧ d log s`. -/
 theorem Situation.BaseChart.residueHom_weightZeroWedge {D : Situation.{u}} (c : D.BaseChart)
     (p q : ℕ) (x : Γ(D.weightZero (p + 1), c.U.val))
-    (α : Γ(Scheme.Hom.relativeDifferentialForms D.f (q : ℤ), c.U.val)) :
+    (α : Γ(AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms D.f (q : ℤ), c.U.val)) :
     (D.residueHom (p + q)).app c.U.val (D.weightZeroCast (Nat.add_right_comm p 1 q)
         ((D.weightZeroWedge (p + 1) q).app (op c.U.val) x ((D.pullbackHom q).app c.U.val α))) =
-      Scheme.Hom.formWedge D.f p q c.U.val ((D.residueHom p).app c.U.val x) α := by
+      AlgebraicGeometry.Scheme.Hom.formWedge D.f p q c.U.val ((D.residueHom p).app c.U.val x) α := by
   rw [D.residueHom_app, D.residueHom_app, weightZeroVal_cast_wedge_pullbackHom]
   set b := c.model.res p (D.weightZeroVal (p + 1) x) with hb
   obtain ⟨a, ha⟩ := c.model.exists_decomposition (D.weightZeroVal_mem (p + 1) x)
@@ -139,19 +139,19 @@ theorem Situation.BaseChart.residueHom_weightZeroWedge {D : Situation.{u}} (c : 
       D.gradedWedge p c.U.val (D.pullbackG p c.U.val b) (D.laurentDlog c.U.val c.unit) := ha
   have key : D.ambientCast (Nat.add_right_comm p 1 q) (D.ambientWedge (p + 1) q c.U.val
       (D.weightZeroVal (p + 1) x) (D.pullbackG q c.U.val α)) =
-      D.pullbackG (p + q + 1) c.U.val (Scheme.Hom.formCast (Nat.add_right_comm p 1 q)
-          (Scheme.Hom.formWedge D.f (p + 1) q c.U.val a α)) +
+      D.pullbackG (p + q + 1) c.U.val (AlgebraicGeometry.Scheme.Hom.formCast (Nat.add_right_comm p 1 q)
+          (AlgebraicGeometry.Scheme.Hom.formWedge D.f (p + 1) q c.U.val a α)) +
         D.gradedWedge (p + q) c.U.val
-          (D.pullbackG (p + q) c.U.val ((-1 : ℤ) ^ q • Scheme.Hom.formWedge D.f p q c.U.val b α))
+          (D.pullbackG (p + q) c.U.val ((-1 : ℤ) ^ q • AlgebraicGeometry.Scheme.Hom.formWedge D.f p q c.U.val b α))
           (D.laurentDlog c.U.val c.unit) := by
     rw [ha', D.ambientWedge_add_left, D.ambientCast_add, ← D.pullbackG_formWedge,
       D.pullbackG_formCast, D.ambientWedge_gradedWedge, ← D.pullbackG_formWedge,
       D.pullbackG_zsmul, D.gradedWedge_zsmul_left]
   rw [key]
-  have hres := c.model.res_decomposition (p + q) (Scheme.Hom.formCast (Nat.add_right_comm p 1 q)
-    (Scheme.Hom.formWedge D.f (p + 1) q c.U.val a α))
+  have hres := c.model.res_decomposition (p + q) (AlgebraicGeometry.Scheme.Hom.formCast (Nat.add_right_comm p 1 q)
+    (AlgebraicGeometry.Scheme.Hom.formWedge D.f (p + 1) q c.U.val a α))
     ((-1 : ℤ) ^ q •
-        Scheme.Hom.formWedge D.f p q c.U.val b α) (c.isDlog_laurentDlog c.unit) c.unit_mem
+        AlgebraicGeometry.Scheme.Hom.formWedge D.f p q c.U.val b α) (c.isDlog_laurentDlog c.unit) c.unit_mem
   refine (congrArg (fun z => ((-1 : ℤ) ^ (p + q)) • z) hres).trans ?_
   rw [D.formWedge_zsmul_left, smul_smul, ← pow_add, show p + q + q = p + 2 * q by ring, pow_add,
     pow_mul, neg_one_sq, one_pow, mul_one]
@@ -160,7 +160,7 @@ theorem Situation.BaseChart.residueHom_weightZeroWedge {D : Situation.{u}} (c : 
 from `X`. -/
 theorem Situation.BaseChart.residueHom_weightZeroWedge_zero {D : Situation.{u}} (c : D.BaseChart)
     (q : ℕ) (x : Γ(D.weightZero 0, c.U.val))
-    (α : Γ(Scheme.Hom.relativeDifferentialForms D.f ((q + 1 : ℕ) : ℤ), c.U.val)) :
+    (α : Γ(AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms D.f ((q + 1 : ℕ) : ℤ), c.U.val)) :
     (D.residueHom q).app c.U.val (D.weightZeroCast (Nat.zero_add (q + 1))
         ((D.weightZeroWedge 0 (q + 1)).app (op c.U.val) x
             ((D.pullbackHom (q + 1)).app c.U.val α))) =
@@ -192,16 +192,16 @@ theorem Situation.weightZeroWedge_map (p q : ℕ) {U W : D.X.Opens} (hWU : W ≤
 
 /-- The pullback `π^*` of relative forms of `X` to weight-zero forms commutes with restriction. -/
 theorem Situation.pullbackHom_map (p : ℕ) {U W : D.X.Opens} (hWU : W ≤ U)
-    (α : Γ(Scheme.Hom.relativeDifferentialForms D.f (p : ℤ), U)) :
+    (α : Γ(AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms D.f (p : ℤ), U)) :
     (D.weightZero p).presheaf.map (homOfLE hWU).op ((D.pullbackHom p).app U α) =
       (D.pullbackHom p).app W
-        ((Scheme.Hom.relativeDifferentialForms D.f (p : ℤ)).presheaf.map (homOfLE hWU).op α) :=
+        ((AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms D.f (p : ℤ)).presheaf.map (homOfLE hWU).op α) :=
   (PresheafOfModules.naturality_apply (D.pullbackHom p).val (homOfLE hWU).op α).symm
 
 /-- The residue `Res` commutes with restriction. -/
 theorem Situation.residueHom_map (p : ℕ) {U W : D.X.Opens} (hWU : W ≤ U)
     (x : Γ(D.weightZero (p + 1), U)) :
-    (Scheme.Hom.relativeDifferentialForms D.f (p : ℤ)).presheaf.map (homOfLE hWU).op
+    (AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms D.f (p : ℤ)).presheaf.map (homOfLE hWU).op
         ((D.residueHom p).app U x) =
       (D.residueHom p).app W ((D.weightZero (p + 1)).presheaf.map (homOfLE hWU).op x) :=
   (PresheafOfModules.naturality_apply (D.residueHom p).val (homOfLE hWU).op x).symm
@@ -211,28 +211,28 @@ theorem Situation.residueHom_map (p : ℕ) {U W : D.X.Opens} (hWU : W ≤ U)
 proof of Stacks Tag 0FUG. -/
 theorem Situation.residueHom_weightZeroWedge (p q : ℕ) (U : D.X.Opens)
     (x : Γ(D.weightZero (p + 1), U))
-    (α : Γ(Scheme.Hom.relativeDifferentialForms D.f (q : ℤ), U)) :
+    (α : Γ(AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms D.f (q : ℤ), U)) :
     (D.residueHom (p + q)).app U (D.weightZeroCast (Nat.add_right_comm p 1 q)
         ((D.weightZeroWedge (p + 1) q).app (op U) x ((D.pullbackHom q).app U α))) =
-      Scheme.Hom.formWedge D.f p q U ((D.residueHom p).app U x) α := by
+      AlgebraicGeometry.Scheme.Hom.formWedge D.f p q U ((D.residueHom p).app U x) α := by
   refine Stacks.Coherent.modulesSections_eq_of_locally_eq
-    (Scheme.Hom.relativeDifferentialForms D.f ((p + q : ℕ) : ℤ)) U _ _ fun z hz => ?_
+    (AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms D.f ((p + q : ℕ) : ℤ)) U _ _ fun z hz => ?_
   obtain ⟨c, hzc, hcU⟩ := D.exists_baseChart hz
   refine ⟨c.U.val, hcU, hzc, ?_⟩
   rw [D.residueHom_map _ hcU, D.weightZeroCast_map (Nat.add_right_comm p 1 q) hcU
       ((D.weightZeroWedge (p + 1) q).app (op U) x ((D.pullbackHom q).app U α)),
     D.weightZeroWedge_map _ _ hcU x ((D.pullbackHom q).app U α),
-    D.pullbackHom_map _ hcU, c.residueHom_weightZeroWedge, Scheme.Hom.formWedge_res,
+    D.pullbackHom_map _ hcU, c.residueHom_weightZeroWedge, AlgebraicGeometry.Scheme.Hom.formWedge_res,
     D.residueHom_map _ hcU]
 
 /-- **`Res(x ∧ π^*α) = 0` for a section `x` of `Ω^0_{L^⋆/S,0}`** over an arbitrary open. -/
 theorem Situation.residueHom_weightZeroWedge_zero (q : ℕ) (U : D.X.Opens)
     (x : Γ(D.weightZero 0, U))
-    (α : Γ(Scheme.Hom.relativeDifferentialForms D.f ((q + 1 : ℕ) : ℤ), U)) :
+    (α : Γ(AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms D.f ((q + 1 : ℕ) : ℤ), U)) :
     (D.residueHom q).app U (D.weightZeroCast (Nat.zero_add (q + 1))
         ((D.weightZeroWedge 0 (q + 1)).app (op U) x ((D.pullbackHom (q + 1)).app U α))) = 0 := by
   refine Stacks.Coherent.modulesSections_eq_of_locally_eq
-    (Scheme.Hom.relativeDifferentialForms D.f (q : ℤ)) U _ _ fun z hz => ?_
+    (AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms D.f (q : ℤ)) U _ _ fun z hz => ?_
   obtain ⟨c, hzc, hcU⟩ := D.exists_baseChart hz
   refine ⟨c.U.val, hcU, hzc, ?_⟩
   rw [D.residueHom_map _ hcU, D.weightZeroCast_map (Nat.zero_add (q + 1)) hcU

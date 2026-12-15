@@ -46,15 +46,17 @@ its statement, so the reduction cannot be phrased against a specific bottom map.
 * [Stacks Project, Tag 0C0K](https://stacks.math.columbia.edu/tag/0C0K)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
-variable {Y X T S : Scheme.{u}}
+variable {Y X T S : AlgebraicGeometry.Scheme.{u}}
 
 /-- **The morphism of geometric fibres determined by a cartesian square is an isomorphism.** For
 a cartesian square with `a : Y ⟶ X` on top, `g : Y ⟶ T` and `f : X ⟶ S` vertical and `b : T ⟶ S`
@@ -100,8 +102,8 @@ morphism is an isomorphism because the square is cartesian
 (`AlgebraicGeometry.isIso_fiberOverGeometricPointSquareMap`), so the left vertical map is
 injective, and the commuting square turns injectivity of `sp'` into injectivity of `sp`. -/
 theorem injective_isSpecializationMap_of_isPullback (a : Y ⟶ X) (g : Y ⟶ T) (f : X ⟶ S)
-    (b : T ⟶ S) (hsq : IsPullback a g f b) [IsProper f] [GeometricallyConnected f] [IsProper g]
-    [GeometricallyConnected g] (t' t : GeometricPoint T)
+    (b : T ⟶ S) (hsq : IsPullback a g f b) [AlgebraicGeometry.IsProper f] [AlgebraicGeometry.GeometricallyConnected f] [AlgebraicGeometry.IsProper g]
+    [AlgebraicGeometry.GeometricallyConnected g] (t' t : GeometricPoint T)
     (y' : GeometricPoint (fiberOverGeometricPoint g t'))
     (y : GeometricPoint (fiberOverGeometricPoint g t))
     (sp : EtaleFundamentalGroup (fiberOverGeometricPoint g t') y' →ₜ*
@@ -129,3 +131,4 @@ theorem injective_isSpecializationMap_of_isPullback (a : Y ⟶ X) (g : Y ⟶ T) 
 end AlgebraicGeometry
 
 end
+end Stacks

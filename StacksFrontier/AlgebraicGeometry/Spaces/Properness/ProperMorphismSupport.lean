@@ -35,17 +35,19 @@ proper over `Y`.
 * [Stacks Project, Tag 04XY](https://stacks.math.columbia.edu/tag/04XY)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u v m
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] pointTopology
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 section Presheaves
 
@@ -84,7 +86,7 @@ end Presheaves
 quasi-coherent `𝒪_X`-module `F` is proper over `Y`. -/
 theorem isProper_schemeTheoreticSupport_of_isProper (X Y : AlgebraicSpaces B S hS)
     (f : X.obj ⟶ Y.obj) (hproper : IsProper B S hS f) (F : Modules.{u, u} B S hS X.obj X.property)
-    (hF : F.IsQuasicoherentOnSite) (hFft : SheafOfModules.IsFiniteTypeOnSite F) :
+    (hF : (SheafOfModules.IsQuasicoherentOnSite F)) (hFft : SheafOfModules.IsFiniteTypeOnSite F) :
     IsProper B S hS ((schemeTheoreticSupport B S hS X F).ι ≫ f) :=
   isProper_ι_comp_of_isProper B S hS X.property Y.property f hproper _
     (exists_isClosedSubspace_schemeTheoreticSupport B S hS X F hF
@@ -93,3 +95,4 @@ theorem isProper_schemeTheoreticSupport_of_isProper (X Y : AlgebraicSpaces B S h
 end AlgebraicGeometry.Space
 
 end
+end Stacks

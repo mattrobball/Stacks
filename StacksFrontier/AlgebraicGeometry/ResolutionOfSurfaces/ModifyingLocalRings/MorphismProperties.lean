@@ -75,15 +75,17 @@ an open `V` then gives back `pullback.snd f V.ι`. The retrocompactness of `U` a
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits TopologicalSpace
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.TopologicalSpace
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- A finitely presented morphism `f : X ⟶ S` viewed as a scheme of finite presentation over
 the open neighbourhood `⊤` of `S`, which is the shape in which [Stacks, Tag 0EY3] is stated. -/
-private noncomputable def topNeighborhoodModel {X S : Scheme.{u}} (f : X ⟶ S)
+private noncomputable def topNeighborhoodModel {X S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S)
     (hf : FinitePresentation f) (U : S.Opens) (s : S) :
     GlueingNearPoint.FinitePresentationNeighborhoodModel S U s where
   neighborhood := ⟨⊤, le_top, trivial⟩
@@ -99,8 +101,8 @@ private noncomputable def topNeighborhoodModel {X S : Scheme.{u}} (f : X ⟶ S)
 (as in [Stacks, Tag 0EY3]), specialised to the neighbourhood `⊤`: a property holding for the base
 change of `f : X ⟶ S` to a quasi-compact open `U` and to `Spec 𝒪_{S, s}`, with `s ∉ U`, holds for
 its base change to an open neighbourhood of `s` containing `U`. -/
-private theorem exists_open_pullback_snd_of_spread (P : MorphismProperty Scheme.{u})
-    (hspread : ∀ (S : Scheme.{u}) (U : S.Opens) (s : S), s ∉ U → IsRetrocompact (U : Set S) →
+private theorem exists_open_pullback_snd_of_spread (P : MorphismProperty AlgebraicGeometry.Scheme.{u})
+    (hspread : ∀ (S : AlgebraicGeometry.Scheme.{u}) (U : S.Opens) (s : S), s ∉ U → IsRetrocompact (U : Set S) →
       ∀ M : GlueingNearPoint.FinitePresentationNeighborhoodModel S U s,
       P ((Over.pullback U.ι).obj
           ((GlueingNearPoint.neighborhoodModelToAmbient S U s).obj M)).hom →
@@ -109,26 +111,26 @@ private theorem exists_open_pullback_snd_of_spread (P : MorphismProperty Scheme.
       ∃ V : S.Opens, U ≤ V ∧ V ≤ M.neighborhood.V ∧ s ∈ V ∧
         P ((Over.pullback V.ι).obj
           ((GlueingNearPoint.neighborhoodModelToAmbient S U s).obj M)).hom)
-    {X S : Scheme.{u}} (f : X ⟶ S) (hf : FinitePresentation f) (U : S.Opens)
-    (hU : QuasiCompact U.ι) (s : S) (hs : s ∉ U)
+    {X S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S) (hf : FinitePresentation f) (U : S.Opens)
+    (hU : AlgebraicGeometry.QuasiCompact U.ι) (s : S) (hs : s ∉ U)
     (hopen : P (pullback.snd f U.ι)) (hlocal : P (pullback.snd f (S.fromSpecStalk s))) :
     ∃ V : S.Opens, U ≤ V ∧ s ∈ V ∧ P (pullback.snd f V.ι) := by
   have he : (GlueingNearPoint.neighborhoodModelToAmbient S U s).obj
       (topNeighborhoodModel f hf U s) = Over.mk f := by
     change Over.mk ((f ≫ S.topIso.inv) ≫ (⊤ : S.Opens).ι) = Over.mk f
-    rw [Category.assoc, Scheme.toIso_inv_ι, Category.comp_id]
+    rw [Category.assoc, AlgebraicGeometry.Scheme.toIso_inv_ι, Category.comp_id]
   obtain ⟨V, hUV, -, hsV, hPV⟩ := hspread S U s hs
-    (IsRetrocompact_iff_isSpectralMap_subtypeVal.mpr (quasiCompact_iff_isSpectralMap.mp hU))
+    (IsRetrocompact_iff_isSpectralMap_subtypeVal.mpr (AlgebraicGeometry.quasiCompact_iff_isSpectralMap.mp hU))
     (topNeighborhoodModel f hf U s) (by rwa [he]) (by rwa [he])
   exact ⟨V, hUV, hsV, by rwa [he] at hPV⟩
 
 /-- A property of morphisms holding after base change to an open subscheme holds for the
 corresponding restriction. -/
-private theorem prop_morphismRestrict_of_pullback_snd (P : MorphismProperty Scheme.{u})
-    [P.RespectsIso] {X S : Scheme.{u}} (f : X ⟶ S) (U : S.Opens)
+private theorem prop_morphismRestrict_of_pullback_snd (P : MorphismProperty AlgebraicGeometry.Scheme.{u})
+    [P.RespectsIso] {X S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S) (U : S.Opens)
     (h : P (pullback.snd f U.ι)) : P (f ∣_ U) := by
-  rw [← pullbackRestrictIsoRestrict_hom_morphismRestrict f U] at h
-  exact (P.cancel_left_of_respectsIso (pullbackRestrictIsoRestrict f U).hom (f ∣_ U)).1 h
+  rw [← AlgebraicGeometry.pullbackRestrictIsoRestrict_hom_morphismRestrict f U] at h
+  exact (P.cancel_left_of_respectsIso (AlgebraicGeometry.pullbackRestrictIsoRestrict f U).hom (f ∣_ U)).1 h
 
 /-- The structure morphism of the object of the `i`th local category corresponding to `X` is,
 as an arrow, the base change of the structure morphism of `X` along
@@ -145,7 +147,7 @@ noncomputable def baseChangeLocalArrowIso (D : FinitePresentationAwayPointsSitua
 
 /-- A property of morphisms holds for the object of the `i`th local category corresponding to
 `X` exactly when it holds for the base change of `X` along `Spec 𝒪_{S, s i} ⟶ S`. -/
-theorem prop_baseChangeLocal_iff (P : MorphismProperty Scheme.{u}) [P.RespectsIso]
+theorem prop_baseChangeLocal_iff (P : MorphismProperty AlgebraicGeometry.Scheme.{u}) [P.RespectsIso]
     {D : FinitePresentationAwayPointsSituation.{u}} (BC : BaseChangeFunctor D)
     (X : D.globalCategory) (i : Fin D.n) :
     P (BC.functor.obj X i).obj.hom ↔
@@ -154,7 +156,7 @@ theorem prop_baseChangeLocal_iff (P : MorphismProperty Scheme.{u}) [P.RespectsIs
 
 /-- A property of morphisms stable under base change passes from `f : X ⟶ S` to each of the
 corresponding morphisms `g i : Y i ⟶ Spec 𝒪_{S, s i}`. -/
-theorem prop_baseChangeLocal (P : MorphismProperty Scheme.{u}) [P.IsStableUnderBaseChange]
+theorem prop_baseChangeLocal (P : MorphismProperty AlgebraicGeometry.Scheme.{u}) [P.IsStableUnderBaseChange]
     {D : FinitePresentationAwayPointsSituation.{u}} (BC : BaseChangeFunctor D)
     (X : D.globalCategory) (hX : P X.obj.hom) (i : Fin D.n) :
     P (BC.functor.obj X i).obj.hom :=
@@ -166,10 +168,10 @@ theorem prop_baseChangeLocal (P : MorphismProperty Scheme.{u}) [P.IsStableUnderB
 Zariski local on the target and spreads out from local rings holds for a finitely presented
 morphism `f : X ⟶ S` which is an isomorphism away from the distinguished closed points if and
 only if it holds for each of the corresponding morphisms `g i : Y i ⟶ Spec 𝒪_{S, s i}`. -/
-theorem prop_iff_forall_baseChangeLocal (P : MorphismProperty Scheme.{u})
-    [P.IsStableUnderBaseChange] [P.ContainsIdentities] [IsZariskiLocalAtTarget P]
-    (hP : ∀ {Y Z : Scheme.{u}} (g : Y ⟶ Z), FinitePresentation g → ∀ W : Z.Opens,
-      QuasiCompact W.ι → ∀ t : Z, t ∉ W → P (pullback.snd g W.ι) →
+theorem prop_iff_forall_baseChangeLocal (P : MorphismProperty AlgebraicGeometry.Scheme.{u})
+    [P.IsStableUnderBaseChange] [P.ContainsIdentities] [AlgebraicGeometry.IsZariskiLocalAtTarget P]
+    (hP : ∀ {Y Z : AlgebraicGeometry.Scheme.{u}} (g : Y ⟶ Z), FinitePresentation g → ∀ W : Z.Opens,
+      AlgebraicGeometry.QuasiCompact W.ι → ∀ t : Z, t ∉ W → P (pullback.snd g W.ι) →
         P (pullback.snd g (Z.fromSpecStalk t)) →
           ∃ V : Z.Opens, W ≤ V ∧ t ∈ V ∧ P (pullback.snd g V.ι))
     {D : FinitePresentationAwayPointsSituation.{u}}
@@ -192,7 +194,7 @@ theorem prop_iff_forall_baseChangeLocal (P : MorphismProperty Scheme.{u})
         simpa [FinitePresentationAwayPointsSituation.complement,
           rangeComplementOfClosedPoints] using hx
       exact Opens.mem_iSup.mpr ⟨some i, hmem i⟩
-  rw [IsZariskiLocalAtTarget.iff_of_iSup_eq_top (P := P)
+  rw [AlgebraicGeometry.IsZariskiLocalAtTarget.iff_of_iSup_eq_top (P := P)
     (fun j : Option (Fin D.n) ↦ j.elim D.complement V) hcover]
   rintro (_ | i)
   · exact prop_morphismRestrict_of_pullback_snd P _ _ hU
@@ -205,8 +207,8 @@ if and only if every `g i` is separated. -/
 theorem isSeparated_iff_forall_baseChangeLocal
     {D : FinitePresentationAwayPointsSituation.{u}} (BC : BaseChangeFunctor D)
     (X : D.globalCategory) :
-    IsSeparated X.obj.hom ↔ ∀ i, IsSeparated (BC.functor.obj X i).obj.hom :=
-  have : MorphismProperty.ContainsIdentities (@IsSeparated : MorphismProperty Scheme.{u}) :=
+    AlgebraicGeometry.IsSeparated X.obj.hom ↔ ∀ i, AlgebraicGeometry.IsSeparated (BC.functor.obj X i).obj.hom :=
+  have : MorphismProperty.ContainsIdentities (@AlgebraicGeometry.IsSeparated : MorphismProperty AlgebraicGeometry.Scheme.{u}) :=
     MorphismProperty.IsMultiplicative.toContainsIdentities
   prop_iff_forall_baseChangeLocal _
     (exists_open_pullback_snd_of_spread _ GlueingNearPoint.exists_open_isSeparated) BC X
@@ -218,8 +220,8 @@ and only if every `g i` is proper. -/
 theorem isProper_iff_forall_baseChangeLocal
     {D : FinitePresentationAwayPointsSituation.{u}} (BC : BaseChangeFunctor D)
     (X : D.globalCategory) :
-    IsProper X.obj.hom ↔ ∀ i, IsProper (BC.functor.obj X i).obj.hom :=
-  have : MorphismProperty.ContainsIdentities (@IsProper : MorphismProperty Scheme.{u}) :=
+    AlgebraicGeometry.IsProper X.obj.hom ↔ ∀ i, AlgebraicGeometry.IsProper (BC.functor.obj X i).obj.hom :=
+  have : MorphismProperty.ContainsIdentities (@AlgebraicGeometry.IsProper : MorphismProperty AlgebraicGeometry.Scheme.{u}) :=
     MorphismProperty.IsMultiplicative.toContainsIdentities
   prop_iff_forall_baseChangeLocal _
     (exists_open_pullback_snd_of_spread _ GlueingNearPoint.exists_open_isProper) BC X
@@ -231,10 +233,11 @@ and only if every `g i` is finite. -/
 theorem isFinite_iff_forall_baseChangeLocal
     {D : FinitePresentationAwayPointsSituation.{u}} (BC : BaseChangeFunctor D)
     (X : D.globalCategory) :
-    IsFinite X.obj.hom ↔ ∀ i, IsFinite (BC.functor.obj X i).obj.hom :=
-  have : IsZariskiLocalAtTarget (@IsFinite : MorphismProperty Scheme.{u}) :=
+    AlgebraicGeometry.IsFinite X.obj.hom ↔ ∀ i, AlgebraicGeometry.IsFinite (BC.functor.obj X i).obj.hom :=
+  have : AlgebraicGeometry.IsZariskiLocalAtTarget (@AlgebraicGeometry.IsFinite : MorphismProperty AlgebraicGeometry.Scheme.{u}) :=
     Stacks.Morphisms.isFinite_isZariskiLocalAtTarget
   prop_iff_forall_baseChangeLocal _
     (exists_open_pullback_snd_of_spread _ GlueingNearPoint.exists_open_isFinite) BC X
 
 end AlgebraicGeometry
+end Stacks

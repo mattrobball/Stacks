@@ -50,15 +50,17 @@ is defined by an open subspace — but it is equivalent to it, which is all the 
 * [Stacks Project, Tag 04RE](https://stacks.math.columbia.edu/tag/04RE)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
   {X Y : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
 
 /-- **Unramifiedness at a point, read on a commuting square of étale charts.** Let `f : X ⟶ Y`
@@ -78,21 +80,21 @@ condition with Stacks 02G4 for the morphism of charts. -/
 theorem isUnramifiedAt_chart_iff (hX : IsAlgebraicSpace B S hS X)
     (hY : IsAlgebraicSpace B S hS Y) (f : X ⟶ Y)
     (U V : BigFppfOver B S hS) (a : yoneda.obj U ⟶ X) (b : yoneda.obj V ⟶ Y) (h : U ⟶ V)
-    (ha : (MorphismProperty.inverseImage (@Etale.{u} : MorphismProperty Scheme.{u})
+    (ha : (MorphismProperty.inverseImage (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf a)
-    (hb : (MorphismProperty.inverseImage (@Etale.{u} : MorphismProperty Scheme.{u})
+    (hb : (MorphismProperty.inverseImage (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf b)
     (comm : a ≫ f = yoneda.map h ≫ b)
     (p : FieldValuedPoint B S hS (yoneda.obj U)) :
     IsUnramifiedAt B S hS f
         (pointsMap B S hS (yoneda.obj U) a (p.class B S hS (yoneda.obj U))) ↔
-      _root_.AlgebraicGeometry.UnramifiedAt ((BigFppfOver.toScheme B S hS).map h)
+      UnramifiedAt ((BigFppfOver.toScheme B S hS).map h)
         (schemePoint B S hS U p) := by
   have hQ : MorphismOfGerms.IsEtaleLocalOnSourceAndTarget
       (MorphismOfGerms.HasRepresentativeWithProperty
-        (@_root_.AlgebraicGeometry.Unramified.{u} : MorphismProperty Scheme.{u})) :=
+        (@Unramified.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})) :=
     MorphismOfGerms.hasRepresentativeWithProperty_isEtaleLocalOnSourceAndTarget _
-      _root_.AlgebraicGeometry.unramified_isEtaleLocalOnSourceAndTarget
+      unramified_isEtaleLocalOnSourceAndTarget
   let c : EtaleChartAtPoint B S hS f
       (pointsMap B S hS (yoneda.obj U) a (p.class B S hS (yoneda.obj U))) :=
     { U := U, V := V, a := a, b := b, h := h, a_etale := ha, b_etale := hb
@@ -100,7 +102,7 @@ theorem isUnramifiedAt_chart_iff (hX : IsAlgebraicSpace B S hS X)
       point := IsLocalRing.closedPoint p.carrier, maps_to := rfl }
   rw [isUnramifiedAt_iff_holdsOnEveryEtaleChartAtPoint B S hS hX hY f _,
     holdsOnEveryEtaleChartAtPoint_iff_of_chart B S hS _ hQ f _ c,
-    ← _root_.AlgebraicGeometry.unramifiedAt_iff_hasRepresentativeWithProperty']
+    ← unramifiedAt_iff_hasRepresentativeWithProperty']
   exact Iff.rfl
 
 /-- **Unramifiedness at a point, read on a commuting square of étale charts, at an arbitrary
@@ -112,13 +114,13 @@ Every point of a represented presheaf is the class of a field-valued point, wher
 theorem isUnramifiedAt_pointsMap_chart_iff (hX : IsAlgebraicSpace B S hS X)
     (hY : IsAlgebraicSpace B S hS Y) (f : X ⟶ Y)
     (U V : BigFppfOver B S hS) (a : yoneda.obj U ⟶ X) (b : yoneda.obj V ⟶ Y) (h : U ⟶ V)
-    (ha : (MorphismProperty.inverseImage (@Etale.{u} : MorphismProperty Scheme.{u})
+    (ha : (MorphismProperty.inverseImage (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf a)
-    (hb : (MorphismProperty.inverseImage (@Etale.{u} : MorphismProperty Scheme.{u})
+    (hb : (MorphismProperty.inverseImage (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf b)
     (comm : a ≫ f = yoneda.map h ≫ b) (x : points B S hS (yoneda.obj U)) :
     IsUnramifiedAt B S hS f (pointsMap B S hS (yoneda.obj U) a x) ↔
-      _root_.AlgebraicGeometry.UnramifiedAt ((BigFppfOver.toScheme B S hS).map h)
+      UnramifiedAt ((BigFppfOver.toScheme B S hS).map h)
         (pointsToScheme B S hS U x) := by
   obtain ⟨p, rfl⟩ := Quot.exists_rep x
   exact isUnramifiedAt_chart_iff B S hS hX hY f U V a b h ha hb comm p
@@ -132,14 +134,14 @@ consume, their point being a point of a chart scheme.
 theorem isUnramifiedAt_chartPoint_iff (hX : IsAlgebraicSpace B S hS X)
     (hY : IsAlgebraicSpace B S hS Y) (f : X ⟶ Y)
     (U V : BigFppfOver B S hS) (a : yoneda.obj U ⟶ X) (b : yoneda.obj V ⟶ Y) (h : U ⟶ V)
-    (ha : (MorphismProperty.inverseImage (@Etale.{u} : MorphismProperty Scheme.{u})
+    (ha : (MorphismProperty.inverseImage (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf a)
-    (hb : (MorphismProperty.inverseImage (@Etale.{u} : MorphismProperty Scheme.{u})
+    (hb : (MorphismProperty.inverseImage (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf b)
     (comm : a ≫ f = yoneda.map h ≫ b) (v : (BigFppfOver.toScheme B S hS).obj U) :
     IsUnramifiedAt B S hS f
         (pointsMap B S hS (yoneda.obj U) a ((pointsEquivScheme B S hS U).symm v)) ↔
-      _root_.AlgebraicGeometry.UnramifiedAt ((BigFppfOver.toScheme B S hS).map h) v := by
+      UnramifiedAt ((BigFppfOver.toScheme B S hS).map h) v := by
   rw [isUnramifiedAt_pointsMap_chart_iff B S hS hX hY f U V a b h ha hb comm]
   exact iff_of_eq (congrArg _
     ((pointsEquivScheme B S hS U).apply_symm_apply v))
@@ -147,3 +149,4 @@ theorem isUnramifiedAt_chartPoint_iff (hX : IsAlgebraicSpace B S hS X)
 end AlgebraicGeometry.Space
 
 end
+end Stacks

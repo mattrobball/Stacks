@@ -42,13 +42,15 @@ compatibility and not a strengthening of it.
   of a Hom complex with a morphism of the homotopy category.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Category CategoryTheory.Limits
+open _root_.CategoryTheory CategoryTheory.Category _root_.CategoryTheory.Limits
 
 universe v w u u' v'
 
 namespace CochainComplex
+open scoped _root_.CochainComplex
 
 variable (A : Type u) [Category.{0} A] [Abelian A] [HasDerivedCategory.{v} A]
   (K : CochainComplex A ℤ) [HasDerivedCategory.{w} (ModuleCat.{0} ℤ)]
@@ -80,8 +82,8 @@ def derivedHomLiftIdentificationOfNaturality
       (y : ↥((DerivedCategory.homologyFunctor (ModuleCat.{0} ℤ) n).obj
         ((Rt ⋙ U).obj (DerivedCategory.Qh.obj S.right)))),
       φ X n ((DerivedCategory.homologyFunctor (ModuleCat.{0} ℤ) n).map
-          ((Rt ⋙ U).map ((HomotopyCategory.quasiIso A (ComplexShape.up ℤ)).underIso
-            DerivedCategory.Qh X S).inv) y) =
+          ((Rt ⋙ U).map ((CategoryTheory.MorphismProperty.underIso (HomotopyCategory.quasiIso A (ComplexShape.up ℤ))
+            DerivedCategory.Qh X S)).inv) y) =
         φ S.right n y ≫ CategoryTheory.inv ((DerivedCategory.Qh.map S.hom)⟦n⟧'))
     (unit_app_id : ∀ (Y : HomotopyCategory A (ComplexShape.up ℤ)) (n : ℤ)
       (x : ↥((homToDerivedCategoryForget A K ⋙
@@ -94,15 +96,15 @@ def derivedHomLiftIdentificationOfNaturality
   injective := injective
   unit_app X n S x := by
     have hleg : (DerivedCategory.homologyFunctor (ModuleCat.{0} ℤ) n).map
-          ((Functor.derivedUnitCocone (homToDerivedCategoryForget A K)
+          ((CategoryTheory.Functor.derivedUnitCocone (homToDerivedCategoryForget A K)
             (HomotopyCategory.quasiIso A (ComplexShape.up ℤ)) DerivedCategory.Qh (Rt ⋙ U) β
             X).ι.app S) =
         (DerivedCategory.homologyFunctor (ModuleCat.{0} ℤ) n).map (β.app S.right) ≫
           (DerivedCategory.homologyFunctor (ModuleCat.{0} ℤ) n).map
-            ((Rt ⋙ U).map ((HomotopyCategory.quasiIso A (ComplexShape.up ℤ)).underIso
-              DerivedCategory.Qh X S).inv) :=
+            ((Rt ⋙ U).map ((CategoryTheory.MorphismProperty.underIso (HomotopyCategory.quasiIso A (ComplexShape.up ℤ))
+              DerivedCategory.Qh X S)).inv) :=
       (congrArg (DerivedCategory.homologyFunctor (ModuleCat.{0} ℤ) n).map
-        (Functor.derivedUnitCocone_ι_app (homToDerivedCategoryForget A K)
+        (CategoryTheory.Functor.derivedUnitCocone_ι_app (homToDerivedCategoryForget A K)
           (HomotopyCategory.quasiIso A (ComplexShape.up ℤ)) DerivedCategory.Qh (Rt ⋙ U) β
           X S)).trans ((DerivedCategory.homologyFunctor (ModuleCat.{0} ℤ) n).map_comp _ _)
     have hx := (ConcreteCategory.congr_hom hleg x).trans (ModuleCat.comp_apply _ _ x)
@@ -143,23 +145,23 @@ def derivedHomLiftIdentificationOfCovariantNaturality
   derivedHomLiftIdentificationOfNaturality A K U Rt β φ injective
     (fun X n S y => by
       have hiso : IsIso (DerivedCategory.Qh.map S.hom) := by
-        rw [← MorphismProperty.underIso_hom (HomotopyCategory.quasiIso A (ComplexShape.up ℤ))
+        rw [← CategoryTheory.MorphismProperty.underIso_hom (HomotopyCategory.quasiIso A (ComplexShape.up ℤ))
           DerivedCategory.Qh X S]
         infer_instance
       have hy : (DerivedCategory.homologyFunctor (ModuleCat.{0} ℤ) n).map
             ((Rt ⋙ U).map (DerivedCategory.Qh.map S.hom))
             ((DerivedCategory.homologyFunctor (ModuleCat.{0} ℤ) n).map
-              ((Rt ⋙ U).map ((HomotopyCategory.quasiIso A (ComplexShape.up ℤ)).underIso
-                DerivedCategory.Qh X S).inv) y) = y := by
+              ((Rt ⋙ U).map ((CategoryTheory.MorphismProperty.underIso (HomotopyCategory.quasiIso A (ComplexShape.up ℤ))
+                DerivedCategory.Qh X S)).inv) y) = y := by
         rw [← ModuleCat.comp_apply, ← Functor.map_comp, ← Functor.map_comp,
-          ← MorphismProperty.underIso_hom (HomotopyCategory.quasiIso A (ComplexShape.up ℤ))
+          ← CategoryTheory.MorphismProperty.underIso_hom (HomotopyCategory.quasiIso A (ComplexShape.up ℤ))
             DerivedCategory.Qh X S, Iso.inv_hom_id, CategoryTheory.Functor.map_id,
           CategoryTheory.Functor.map_id]
         rfl
       have hcov := covariant X S.right n S.hom
         ((DerivedCategory.homologyFunctor (ModuleCat.{0} ℤ) n).map
-          ((Rt ⋙ U).map ((HomotopyCategory.quasiIso A (ComplexShape.up ℤ)).underIso
-            DerivedCategory.Qh X S).inv) y)
+          ((Rt ⋙ U).map ((CategoryTheory.MorphismProperty.underIso (HomotopyCategory.quasiIso A (ComplexShape.up ℤ))
+            DerivedCategory.Qh X S)).inv) y)
       rw [hy] at hcov
       rw [hcov, assoc, IsIso.hom_inv_id, comp_id])
     unit_app_id
@@ -167,3 +169,4 @@ def derivedHomLiftIdentificationOfCovariantNaturality
 end CochainComplex
 
 end
+end Stacks

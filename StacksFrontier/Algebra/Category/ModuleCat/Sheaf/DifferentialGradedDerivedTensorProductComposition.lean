@@ -43,13 +43,15 @@ as functors `D(𝒜, d) ⟶ D(𝒜'', d)`
 * [Stacks Project, Tag 0FSH](https://stacks.math.columbia.edu/tag/0FSH)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Sheaf
+open _root_.CategoryTheory _root_.CategoryTheory.Sheaf
 
 universe u
 
 namespace SheafOfModules
+open scoped _root_.SheafOfModules
 
 namespace DifferentialGradedModule
 
@@ -59,7 +61,7 @@ variable {C : Type u} [Category.{u} C] {J : GrothendieckTopology C}
   [J.HasSheafCompose (forget₂ CommRingCat.{u} RingCat.{u})] [HasWeakSheafify J (Type u)]
   [J.WEqualsLocallyBijective AddCommGrpCat.{u}] [HasSheafify J AddCommGrpCat.{u}]
   {Osharp : Sheaf J CommRingCat.{u}}
-  {A A' : DifferentialGradedAlgebra.{u, u} (toRingCat J Osharp)}
+  {A A' : DifferentialGradedAlgebra.{u, u} (CategoryTheory.Sheaf.toRingCat J Osharp)}
 
 omit [HasWeakSheafify J (Type u)] in
 /-- If `𝒩 ⊗_{𝒜'} ℒ` is acyclic, so is `(𝒫 ⊗_𝒜 𝒩) ⊗_{𝒜'} ℒ` for every K-flat `𝒫`. -/
@@ -89,14 +91,14 @@ theorem isIso_derivedTensorProductCounit_app_tensor
     {P : DifferentialGradedModule.{u, u, u} A}
     (hP : RelativeTensor.IsGradedFlat
         (GradedModule.ofDifferentialGraded
-          (A := (A : DifferentialGradedAlgebra.{u, u} (toRingCat X.J X.O))) P) ∧
-      RelativeTensor.IsKFlat (A := (A : DifferentialGradedAlgebra.{u, u} (toRingCat X.J X.O))) P) :
+          (A := (A : DifferentialGradedAlgebra.{u, u} (CategoryTheory.Sheaf.toRingCat X.J X.O))) P) ∧
+      RelativeTensor.IsKFlat (A := (A : DifferentialGradedAlgebra.{u, u} (CategoryTheory.Sheaf.toRingCat X.J X.O))) P) :
     IsIso ((derivedTensorProductCounit N').app
       ((HomotopyCategory.quotient A').obj ((tensorData N).functor.obj P))) := by
   have : HasSheafify X.J AddCommGrpCat.{u} := inferInstance
   have : X.J.WEqualsLocallyBijective AddCommGrpCat.{u} := inferInstance
   obtain ⟨R', r', hr', -, hR'⟩ := exists_flat_quasiIso
-    (A := (A' : DifferentialGradedAlgebra.{u, u} (toRingCat X.J X.O)).op)
+    (A := (A' : DifferentialGradedAlgebra.{u, u} (CategoryTheory.Sheaf.toRingCat X.J X.O)).op)
     N'.toLeftDifferentialGradedModule.opRight
   have hc : (cone r').complex.Acyclic := (acyclic_cone_iff_quasiIso _ r').2 hr'
   rw [isIso_derivedTensorProductCounit_app_iff N' r' hR' hc] at hN ⊢
@@ -176,8 +178,8 @@ theorem isIso_derivedTensorProductCompCounit_app
     {P : DifferentialGradedModule.{u, u, u} A}
     (hP : RelativeTensor.IsGradedFlat
         (GradedModule.ofDifferentialGraded
-          (A := (A : DifferentialGradedAlgebra.{u, u} (toRingCat X.J X.O))) P) ∧
-      RelativeTensor.IsKFlat (A := (A : DifferentialGradedAlgebra.{u, u} (toRingCat X.J X.O))) P) :
+          (A := (A : DifferentialGradedAlgebra.{u, u} (CategoryTheory.Sheaf.toRingCat X.J X.O))) P) ∧
+      RelativeTensor.IsKFlat (A := (A : DifferentialGradedAlgebra.{u, u} (CategoryTheory.Sheaf.toRingCat X.J X.O))) P) :
     IsIso ((derivedTensorProductCompCounit N N').app ((HomotopyCategory.quotient A).obj P)) := by
   have := isIso_derivedTensorProductCounit_app N hP
   have : IsIso ((derivedTensorProductCounit N').app
@@ -220,3 +222,4 @@ end DifferentialGradedModule
 end SheafOfModules
 
 end
+end Stacks

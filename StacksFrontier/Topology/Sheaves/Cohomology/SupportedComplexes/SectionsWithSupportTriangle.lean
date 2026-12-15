@@ -35,7 +35,7 @@ triangle, naturally in the object of the *unbounded* derived category of modules
 
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits Opposite TopologicalSpace
 open CategoryTheory.Pretriangulated
-open RingedSpaceModuleAdjunction
+open _root_.Stacks.RingedSpaceModuleAdjunction
 
 universe u
 
@@ -476,7 +476,7 @@ private lemma canonicalRightDerivedUnit_isIso
     (I : CochainComplex (ModuleSheaves X) ℤ) (hI : I.IsKInjective) :
     IsIso ((canonicalRightDerivedUnit X F).app
       ((HomotopyCategory.quotient (ModuleSheaves X) (ComplexShape.up ℤ)).obj I)) :=
-  (Functor.hasPointwiseRightDerivedFunctor_and_isIso_app_of_exists_quasiIso_isKInjective
+  (CategoryTheory.Functor.hasPointwiseRightDerivedFunctor_and_isIso_app_of_exists_quasiIso_isKInjective
     F (exists_quasiIso_isKInjective X)).2 DerivedCategory.Qh (canonicalRightDerived X F)
       (canonicalRightDerivedUnit X F) I hI
 

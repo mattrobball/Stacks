@@ -117,21 +117,23 @@ priority of Mathlib's applicable instances sends search the right way.  Both att
 * [Stacks Project, Tag 015Z](https://stacks.math.columbia.edu/tag/015Z)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.modulePushforward_additive
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsLocallyBijective
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 attribute [local instance 5000] CategoryTheory.IsGrothendieckAbelian.enoughInjectives
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 variable {X X' Y Y' : AlgebraicSpaces B S hS} (i : X' ⟶ X) (f' : X' ⟶ Y') (f : X ⟶ Y) (g : Y' ⟶ Y)
 
@@ -210,7 +212,7 @@ noncomputable def moduleHigherPushforwardEtaleBaseChangeComparison (sq : IsPullb
   have := h03F3
   have : (etaleModulePullback B S hS g hg).PreservesHomology :=
     Functor.preservesHomologyOfExact _
-  exact (Functor.rightDerivedCompIso (modulePushforward B S hS f)
+  exact (CategoryTheory.Functor.rightDerivedCompIso (modulePushforward B S hS f)
         (etaleModulePullback B S hS g hg) n).inv ≫
       NatTrans.rightDerived (moduleEtaleBaseChangeComparison B S hS i f' f g sq hg) n ≫
       (Stacks.Cohomology.CompositeRightDerived.compRightDerivedNatIso
@@ -252,10 +254,11 @@ theorem isIso_moduleHigherPushforwardEtaleBaseChangeComparison (sq : IsPullback 
     Functor.preservesHomologyOfExact _
   have hmid : IsIso (NatTrans.rightDerived
       (moduleEtaleBaseChangeComparison B S hS i f' f g sq hg) n) :=
-    inferInstanceAs (IsIso (Functor.rightDerivedIsoOfNatIso
+    inferInstanceAs (IsIso (CategoryTheory.Functor.rightDerivedIsoOfNatIso
       (asIso (moduleEtaleBaseChangeComparison B S hS i f' f g sq hg)) n).hom)
   exact inferInstanceAs (IsIso (_ ≫ _ ≫ _))
 
 end AlgebraicGeometry.Space
 
 end
+end Stacks

@@ -25,11 +25,13 @@ the fibres of `X ×_S Wᵢ` and `Yᵢ` over its lift.
 * [Stacks Project, Tag 0E8A](https://stacks.math.columbia.edu/tag/0E8A)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 universe u v
 
@@ -114,3 +116,4 @@ end CurveFamily
 end AlgebraicGeometry
 
 end
+end Stacks

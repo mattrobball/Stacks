@@ -32,9 +32,10 @@ induced map of sheafifications, the condition in the source.
 * [Stacks Project, Tag 03KD](https://stacks.math.columbia.edu/tag/03KD)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits
+open _root_.AlgebraicGeometry _root_.CategoryTheory CategoryTheory.Limits
 
 universe u
 
@@ -112,3 +113,4 @@ theorem presheaf_of_isLocallySurjective_pullback (B : BigFppfSite.{u}) (S : Sche
 end AlgebraicGeometry.Space
 
 end
+end Stacks

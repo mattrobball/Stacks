@@ -106,7 +106,7 @@ the opposite of a nonempty directed preorder `I`, with affine and finite transit
 structure morphisms `q_i` locally of finite type, and let `f : c.pt ⟶ S` be integral and
 compatible with the `q_i`. If the `q_i` are affine for all sufficiently large `i`, then they are
 finite for all sufficiently large `i`. -/
-theorem eventually_isFinite_of_isLimit_of_isIntegral_of_eventually_isAffineHom
+theorem _root_.Stacks.AlgebraicGeometry.eventually_isFinite_of_isLimit_of_isIntegral_of_eventually_isAffineHom
     {I : Type w} [Preorder I] [Nonempty I] [IsDirected I (· ≤ ·)]
     {S : Scheme.{u}} [CompactSpace S] [QuasiSeparatedSpace S]
     (F : Iᵒᵖ ⥤ Scheme.{u}) (q : F ⟶ (Functor.const Iᵒᵖ).obj S)
@@ -140,7 +140,7 @@ of `AlgebraicGeometry.eventually_isFinite_of_isLimit_of_isIntegral_of_eventually
 without eventual affineness, if `IsAffineHom f` implies that the structure morphisms are affine at
 every stage `j` admitting a morphism `j ⟶ i` in `Iᵒᵖ`, for some stage `i`, then the structure
 morphisms are finite at all sufficiently large stages. -/
-theorem eventually_isFinite_of_isLimit_of_isIntegral_of_card09ZM
+theorem _root_.Stacks.AlgebraicGeometry.eventually_isFinite_of_isLimit_of_isIntegral_of_card09ZM
     {I : Type w} [Preorder I] [Nonempty I] [IsDirected I (· ≤ ·)]
     {S : Scheme.{u}} [CompactSpace S] [QuasiSeparatedSpace S]
     (F : Iᵒᵖ ⥤ Scheme.{u}) (q : F ⟶ (Functor.const Iᵒᵖ).obj S)
@@ -154,7 +154,7 @@ theorem eventually_isFinite_of_isLimit_of_isIntegral_of_card09ZM
     [∀ i, LocallyOfFiniteType (q.app (op i))]
     (h09ZM : IsAffineHom f → ∃ i : Iᵒᵖ, ∀ {j : Iᵒᵖ} (_ : j ⟶ i), IsAffineHom (q.app j)) :
     ∀ᶠ i in Filter.atTop, IsFinite (q.app (op i)) :=
-  eventually_isFinite_of_isLimit_of_isIntegral_of_eventually_isAffineHom F q c hc f hf
+  Stacks.AlgebraicGeometry.eventually_isFinite_of_isLimit_of_isIntegral_of_eventually_isAffineHom F q c hc f hf
     (fun h ↦ haffine h) (fun h ↦ hfinite h)
     (eventually_isAffineHom_of_exists F q (h09ZM inferInstance))
 

@@ -27,7 +27,7 @@ universe v u
 
 namespace Stacks.AlgebraicGeometry.ModuleLimits
 
-open _root_.AlgebraicGeometry
+open _root_.AlgebraicGeometry _root_.Stacks.AlgebraicGeometry
 
 variable {I : Type u} [Category.{v} I] [IsCofiltered I] (D : I ⥤ Scheme.{u})
   [∀ {i j : I} (f : i ⟶ j), IsAffineHom (D.map f)] (c : Cone D)
@@ -44,7 +44,7 @@ theorem exists_descendsAlong_pullbackQcoh_of_isLimit (hc : IsLimit c) (i : I) [I
     ∃ (j : I) (e : j ⟶ i),
       ∀ κ : Stacks.Modules.pullbackQcoh (D.map e) ⋙ Stacks.Modules.pullbackQcoh (c.π.app j) ≅
           Stacks.Modules.pullbackQcoh (c.π.app i),
-        Functor.DescendsAlong κ φ := by
+        CategoryTheory.Functor.DescendsAlong κ φ := by
   obtain ⟨j, e, φj, hφj⟩ := exists_map_of_pullback_of_isLimit D c hc i M.obj N.obj φ.hom
   refine ⟨j, e, fun κ => ?_⟩
   let κ₀ : Stacks.Modules.pullbackQcoh (D.map e) ⋙ Stacks.Modules.pullbackQcoh (c.π.app j) ≅
@@ -55,9 +55,9 @@ theorem exists_descendsAlong_pullbackQcoh_of_isLimit (hc : IsLimit c) (i : I) [I
       (fun f => ObjectProperty.hom_ext _
         ((Scheme.Modules.pullbackComp (c.π.app j) (D.map e) ≪≫
           Scheme.Modules.pullbackCongr (c.w e)).hom.naturality f.hom))
-  have h₀ : Functor.DescendsAlong κ₀ φ :=
+  have h₀ : CategoryTheory.Functor.DescendsAlong κ₀ φ :=
     ⟨ObjectProperty.homMk φj, ObjectProperty.hom_ext _ hφj⟩
-  exact h₀.of_natEndCentral (Functor.NatEndCentral.of_comp_faithful (d := ObjectProperty.ι _)
+  exact h₀.of_natEndCentral (CategoryTheory.Functor.NatEndCentral.of_comp_faithful (d := ObjectProperty.ι _)
     (Scheme.Modules.natEndCentral_pullback_of_isAffine (X := c.pt) (Y := D.obj i) (c.π.app i))) κ
 
 /-- **Stacks 01ZR (1)**, on quasi-coherent full subcategories: a quasi-coherent module of finite

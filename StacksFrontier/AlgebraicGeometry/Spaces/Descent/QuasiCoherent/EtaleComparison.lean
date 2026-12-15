@@ -44,15 +44,17 @@ chart, the transport along the equality of the two composite charts.
 * [Stacks Project, Tag 04W5](https://stacks.math.columbia.edu/tag/04W5)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space.QuasiCoherentDescent
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 variable {A C D P Q R : AlgebraicSpaces B S hS}
 
 /-- Postcomposition of charts composes: postcomposing along `h` and then along `g` is
@@ -99,7 +101,7 @@ theorem etaleSect_eqToHom {k l : D ⟶ C} (hk : IsEtale B S hS k.hom)
 restriction: for étale `h` and `g`, a section of the iterated inverse image, read through the
 comparison of Stacks 03LU as a section of the inverse image along the composite and then as a
 section over the composite chart, is that section read over the two charts in turn. -/
-structure ModulePullbackCompIsoEtaleRestriction (B : BigFppfSite.{u}) (S : Scheme.{u})
+structure ModulePullbackCompIsoEtaleRestriction (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u})
     (hS : B.Contains S) : Prop where
   /-- Reading a section of an iterated inverse image through the comparison of Stacks 03LU is
   reading it over the two charts in turn. -/
@@ -117,7 +119,7 @@ structure ModulePullbackCompIsoEtaleRestriction (B : BigFppfSite.{u}) (S : Schem
 composable pair `h`, `g` of étale morphisms: a section of the iterated inverse image along `h`
 and `g`, read through the comparison as a section of the inverse image along `h ≫ g` and then as
 a section over the composite chart, is that section read over the two charts in turn. -/
-structure EtaleRestrictionComp (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+structure EtaleRestrictionComp (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {C' A' D' : AlgebraicSpaces B S hS} (h : D' ⟶ A') (g : A' ⟶ C')
     (hh : IsEtale B S hS h.hom) (hg : IsEtale B S hS g.hom)
     (hhg : IsEtale B S hS (h ≫ g).hom) : Prop where
@@ -194,3 +196,4 @@ theorem etaleSect_comparisonComposite
 end AlgebraicGeometry.Space.QuasiCoherentDescent
 
 end
+end Stacks

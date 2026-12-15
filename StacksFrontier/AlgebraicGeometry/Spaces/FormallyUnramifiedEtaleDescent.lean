@@ -119,15 +119,17 @@ thickening that formal unramifiedness of `p ≫ q` is tested against. Both are
 * [Stacks Project, Tag 09ZU](https://stacks.math.columbia.edu/tag/09ZU)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-- **A morphism of the site factors through an open immersion containing its image.** If
 `f : Y ⟶ X` is a morphism of the big fppf site over `S` whose underlying morphism of schemes is
@@ -170,13 +172,13 @@ This is the whole geometric content of part (5) of the tag; see the implementati
 file for the construction. -/
 theorem eq_of_formallyUnramified_comp {F G H : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
     (p : F ⟶ G) (q : G ⟶ H) (hG : IsAlgebraicSpace B S hS G)
-    (hps : (MorphismProperty.inverseImage (@Surjective.{u} : MorphismProperty Scheme.{u})
+    (hps : (MorphismProperty.inverseImage (@AlgebraicGeometry.Surjective.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf p)
-    (hpe : (MorphismProperty.inverseImage (@Etale.{u} : MorphismProperty Scheme.{u})
+    (hpe : (MorphismProperty.inverseImage (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf p)
     (hpq : FormallyUnramified (p ≫ q))
-    {T T' : BigFppfOver B S hS} (hT : IsAffine ((BigFppfOver.toScheme B S hS).obj T))
-    (hT' : IsAffine ((BigFppfOver.toScheme B S hS).obj T'))
+    {T T' : BigFppfOver B S hS} (hT : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj T))
+    (hT' : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj T'))
     (i : T ⟶ T') (hi : IsSquareZeroClosedImmersion B S hS i)
     (ζ₁ ζ₂ : yoneda.obj T' ⟶ G)
     (h1 : yoneda.map i ≫ ζ₁ = yoneda.map i ≫ ζ₂) (h2 : ζ₁ ≫ q = ζ₂ ≫ q) :
@@ -191,9 +193,9 @@ theorem eq_of_formallyUnramified_comp {F G H : (BigFppfOver B S hS)ᵒᵖ ⥤ Ty
   set α' : yoneda.obj Q ⟶ F := hrep.fst (yoneda.map a ≫ ζ₂) with hα'
   have hQpb : IsPullback α' (yoneda.map r) p (yoneda.map a ≫ ζ₂) :=
     hrep.isPullback (yoneda.map a ≫ ζ₂)
-  have haS : Surjective ((BigFppfOver.toScheme B S hS).map a) := hps.2 ζ₁ α a hPpb
-  have haE : Etale ((BigFppfOver.toScheme B S hS).map a) := hpe.2 ζ₁ α a hPpb
-  have hrE : Etale ((BigFppfOver.toScheme B S hS).map r) :=
+  have haS : AlgebraicGeometry.Surjective ((BigFppfOver.toScheme B S hS).map a) := hps.2 ζ₁ α a hPpb
+  have haE : AlgebraicGeometry.Etale ((BigFppfOver.toScheme B S hS).map a) := hpe.2 ζ₁ α a hPpb
+  have hrE : AlgebraicGeometry.Etale ((BigFppfOver.toScheme B S hS).map r) :=
     hpe.2 (yoneda.map a ≫ ζ₂) α' r hQpb
   -- the closed fibres
   set V : BigFppfOver B S hS := pullback a i with hV
@@ -226,16 +228,16 @@ theorem eq_of_formallyUnramified_comp {F G H : (BigFppfOver B S hS)ᵒᵖ ⥤ Ty
     refine IsPullback.of_bot ?_ hρfst.symm (IsPullback.of_hasPullback a i)
     rw [hρsnd]
     exact IsPullback.of_hasPullback (r ≫ a) i
-  have hρE : Etale ((BigFppfOver.toScheme B S hS).map ρ) :=
-    MorphismProperty.of_isPullback (P := @Etale.{u})
+  have hρE : AlgebraicGeometry.Etale ((BigFppfOver.toScheme B S hS).map ρ) :=
+    MorphismProperty.of_isPullback (P := @AlgebraicGeometry.Etale.{u})
       (hρpb.map (BigFppfOver.toScheme B S hS)) hrE
   have hσρ : (BigFppfOver.toScheme B S hS).map σ ≫ (BigFppfOver.toScheme B S hS).map ρ =
       𝟙 _ := by
     rw [← Functor.map_comp, hsection, CategoryTheory.Functor.map_id]
-  have hσE : Etale ((BigFppfOver.toScheme B S hS).map σ) := by
-    refine MorphismProperty.of_postcomp (W := @Etale.{u}) (W' := @Etale.{u}) _ _ hρE ?_
+  have hσE : AlgebraicGeometry.Etale ((BigFppfOver.toScheme B S hS).map σ) := by
+    refine MorphismProperty.of_postcomp (W := @AlgebraicGeometry.Etale.{u}) (W' := @AlgebraicGeometry.Etale.{u}) _ _ hρE ?_
     rw [hσρ]
-    exact (inferInstance : Etale (𝟙 ((BigFppfOver.toScheme B S hS).obj V)))
+    exact (inferInstance : AlgebraicGeometry.Etale (𝟙 ((BigFppfOver.toScheme B S hS).obj V)))
   have hσsplit : IsSplitMono ((BigFppfOver.toScheme B S hS).map σ) :=
     IsSplitMono.mk' ⟨(BigFppfOver.toScheme B S hS).map ρ, hσρ⟩
   have hσmono : Mono ((BigFppfOver.toScheme B S hS).map σ) := inferInstance
@@ -265,28 +267,28 @@ theorem eq_of_formallyUnramified_comp {F G H : (BigFppfOver B S hS)ᵒᵖ ⥤ Ty
     ⟨((BigFppfOver.toScheme B S hS).map (pullback.fst (r ≫ a) i)).base '' (Ω : Set _),
       hjhomeo.isOpenMap _ Ω.isOpen⟩ with hQ₀
   -- on an affine open of `Q` inside `Q₀` the two sections agree
-  have hkey : ∀ A : ((BigFppfOver.toScheme B S hS).obj Q).Opens, IsAffineOpen A → A ≤ Q₀ →
+  have hkey : ∀ A : ((BigFppfOver.toScheme B S hS).obj Q).Opens, AlgebraicGeometry.IsAffineOpen A → A ≤ Q₀ →
       ∃ (A' : BigFppfOver B S hS) (kA : A' ⟶ Q),
         _root_.AlgebraicGeometry.IsOpenImmersion ((BigFppfOver.toScheme B S hS).map kA) ∧
         Set.range ((BigFppfOver.toScheme B S hS).map kA) = (A : Set _) ∧
-        IsAffine ((BigFppfOver.toScheme B S hS).obj A') ∧
+        AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj A') ∧
         yoneda.map (kA ≫ r ≫ a) ≫ ζ₁ = yoneda.map (kA ≫ r ≫ a) ≫ ζ₂ := by
     intro A hA hAQ₀
     obtain ⟨A', kA, hkAoi, hkArange, -⟩ := exists_restrict_bigFppfOver Q A
-    have hAs : IsAffine ((A : Scheme.{u})) := hA
+    have hAs : AlgebraicGeometry.IsAffine ((A : AlgebraicGeometry.Scheme.{u})) := hA
     have hor : ((BigFppfOver.toScheme B S hS).map kA).opensRange = A :=
       TopologicalSpace.Opens.ext hkArange
-    have hranA : IsAffine
-        (((BigFppfOver.toScheme B S hS).map kA).opensRange : Scheme.{u}) := by
+    have hranA : AlgebraicGeometry.IsAffine
+        (((BigFppfOver.toScheme B S hS).map kA).opensRange : AlgebraicGeometry.Scheme.{u}) := by
       rw [hor]; exact hAs
-    have hA'aff : IsAffine ((BigFppfOver.toScheme B S hS).obj A') :=
+    have hA'aff : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj A') :=
       have := hkAoi
       _root_.AlgebraicGeometry.IsAffine.of_isIso
         ((BigFppfOver.toScheme B S hS).map kA).isoOpensRange.hom
     refine ⟨A', kA, hkAoi, hkArange, hA'aff, ?_⟩
     -- the base change of the thickening to `A'`
     have hjApb := hpb (kA ≫ r ≫ a)
-    have hATaff : IsAffine
+    have hATaff : AlgebraicGeometry.IsAffine
         ((BigFppfOver.toScheme B S hS).obj (pullback (kA ≫ r ≫ a) i)) :=
       have := hT
       have := hT'
@@ -312,7 +314,7 @@ theorem eq_of_formallyUnramified_comp {F G H : (BigFppfOver B S hS)ᵒᵖ ⥤ Ty
             (((BigFppfOver.toScheme B S hS).map m).base w) =
             ((BigFppfOver.toScheme B S hS).map kA).base
               (((BigFppfOver.toScheme B S hS).map (pullback.fst (kA ≫ r ≫ a) i)).base w) := by
-          rw [← Scheme.Hom.comp_apply, ← Scheme.Hom.comp_apply, ← Functor.map_comp,
+          rw [← AlgebraicGeometry.Scheme.Hom.comp_apply, ← AlgebraicGeometry.Scheme.Hom.comp_apply, ← Functor.map_comp,
             ← Functor.map_comp, hmj]
         rw [hcomp]
         have hmem : ((BigFppfOver.toScheme B S hS).map kA).base
@@ -373,19 +375,19 @@ theorem eq_of_formallyUnramified_comp {F G H : (BigFppfOver B S hS)ᵒᵖ ⥤ Ty
   -- every point of `T'` is hit by an affine open of `Q` inside `Q₀`
   have hifo : Stacks.Thickenings.IsFirstOrderThickening
     ((BigFppfOver.toScheme B S hS).map i) := hi
-  have hraE : Etale ((BigFppfOver.toScheme B S hS).map (r ≫ a)) := by
+  have hraE : AlgebraicGeometry.Etale ((BigFppfOver.toScheme B S hS).map (r ≫ a)) := by
     rw [Functor.map_comp]
     have := hrE
     have := haE
     infer_instance
-  have hdS : Surjective ((BigFppfOver.toScheme B S hS).map (pullback.snd a i)) :=
-    MorphismProperty.of_isPullback (P := @Surjective.{u}) (hpb a) haS
+  have hdS : AlgebraicGeometry.Surjective ((BigFppfOver.toScheme B S hS).map (pullback.snd a i)) :=
+    MorphismProperty.of_isPullback (P := @AlgebraicGeometry.Surjective.{u}) (hpb a) haS
   have hestep : σ ≫ pullback.fst (r ≫ a) i ≫ (r ≫ a) = pullback.snd a i ≫ i := by
     rw [pullback.condition, ← Category.assoc, hσc]
   have hcover : ∀ t' : (BigFppfOver.toScheme B S hS).obj T',
       ∃ (A' : BigFppfOver B S hS) (w : A' ⟶ T'),
-        IsAffine ((BigFppfOver.toScheme B S hS).obj A') ∧
-        Etale ((BigFppfOver.toScheme B S hS).map w) ∧
+        AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj A') ∧
+        AlgebraicGeometry.Etale ((BigFppfOver.toScheme B S hS).map w) ∧
         t' ∈ Set.range ((BigFppfOver.toScheme B S hS).map w) ∧
         yoneda.map w ≫ ζ₁ = yoneda.map w ≫ ζ₂ := by
     intro t'
@@ -400,7 +402,7 @@ theorem eq_of_formallyUnramified_comp {F G H : (BigFppfOver B S hS)ᵒᵖ ⥤ Ty
     obtain ⟨A', kA, hkAoi, hkArange, hA'aff, heq⟩ := hkey A hA hAQ₀
     refine ⟨A', kA ≫ r ≫ a, hA'aff, ?_, ?_, heq⟩
     · have := hkAoi
-      have : Etale ((BigFppfOver.toScheme B S hS).map kA) := inferInstance
+      have : AlgebraicGeometry.Etale ((BigFppfOver.toScheme B S hS).map kA) := inferInstance
       rw [Functor.map_comp]
       have := hraE
       infer_instance
@@ -410,17 +412,17 @@ theorem eq_of_formallyUnramified_comp {F G H : (BigFppfOver B S hS)ᵒᵖ ⥤ Ty
         rw [← Set.mem_range, hkArange]
         exact hxA
       refine ⟨z, ?_⟩
-      rw [Functor.map_comp, Scheme.Hom.comp_apply, hz, ← Scheme.Hom.comp_apply,
-        ← Functor.map_comp, ← Scheme.Hom.comp_apply, ← Functor.map_comp, hestep,
-        Functor.map_comp, Scheme.Hom.comp_apply, hv, ht]
+      rw [Functor.map_comp, AlgebraicGeometry.Scheme.Hom.comp_apply, hz, ← AlgebraicGeometry.Scheme.Hom.comp_apply,
+        ← Functor.map_comp, ← AlgebraicGeometry.Scheme.Hom.comp_apply, ← Functor.map_comp, hestep,
+        Functor.map_comp, AlgebraicGeometry.Scheme.Hom.comp_apply, hv, ht]
   classical
   choose A' w hA'aff hwE hwmem hweq using hcover
   have hwopen : ∀ t' : (BigFppfOver.toScheme B S hS).obj T',
       IsOpen (Set.range ((BigFppfOver.toScheme B S hS).map (w t'))) := by
     intro t'
     have := hwE t'
-    have : UniversallyOpen ((BigFppfOver.toScheme B S hS).map (w t')) :=
-      UniversallyOpen.of_flat _
+    have : AlgebraicGeometry.UniversallyOpen ((BigFppfOver.toScheme B S hS).map (w t')) :=
+      AlgebraicGeometry.UniversallyOpen.of_flat _
     exact ((BigFppfOver.toScheme B S hS).map (w t')).isOpenMap.isOpen_range
   have hcompact : CompactSpace ((BigFppfOver.toScheme B S hS).obj T') :=
     have := hT'
@@ -438,7 +440,7 @@ theorem eq_of_formallyUnramified_comp {F G H : (BigFppfOver B S hS)ᵒᵖ ⥤ Ty
     exact hxz
   have hRmem : Presieve.ofArrows (fun k : Fin tt.card => A' (tt.equivFin.symm k).val)
       (fun k => w (tt.equivFin.symm k).val) ∈
-      Scheme.fpqcPrecoverage.comap (BigFppfOver.toScheme B S hS) T' := by
+      AlgebraicGeometry.Scheme.fpqcPrecoverage.comap (BigFppfOver.toScheme B S hS) T' := by
     rw [Precoverage.mem_comap_iff, Presieve.map_ofArrows]
     refine Scheme.ofArrows_mem_fpqcPrecoverage_of_finite hT' _ _
       (fun k => hA'aff _) (fun k => ?_) hidxcov
@@ -459,12 +461,12 @@ corrected part (5). This proof uses a hypothesis of a different kind — separat
 fpqc topology, which follows from the representable diagonal alone. The composition direction
 is `AlgebraicGeometry.Space.formallyUnramified_comp_of_etale`. -/
 @[stacks 04CY "part (5), for a middle functor which is an algebraic space"]
-theorem formallyUnramified_of_formallyUnramified_comp (B : BigFppfSite.{u}) (S : Scheme.{u})
+theorem formallyUnramified_of_formallyUnramified_comp (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u})
     (hS : B.Contains S) {F G H : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (p : F ⟶ G) (q : G ⟶ H)
     (hG : IsAlgebraicSpace B S hS G)
-    (hps : (MorphismProperty.inverseImage (@Surjective.{u} : MorphismProperty Scheme.{u})
+    (hps : (MorphismProperty.inverseImage (@AlgebraicGeometry.Surjective.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf p)
-    (hpe : (MorphismProperty.inverseImage (@Etale.{u} : MorphismProperty Scheme.{u})
+    (hpe : (MorphismProperty.inverseImage (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf p)
     (hpq : FormallyUnramified (p ≫ q)) :
     FormallyUnramified q := by
@@ -488,18 +490,18 @@ chart. Together with `AlgebraicGeometry.Space.holdsOnEveryEtaleChart_of_formally
 `AlgebraicGeometry.Space.exists_surjectiveEtaleChart_of_holdsOnEveryEtaleChart` it makes all
 three conditions of the tag equivalent. -/
 @[stacks 04G8 "condition (3) implies condition (1)"]
-theorem formallyUnramified_of_surjectiveEtaleChart (B : BigFppfSite.{u}) (S : Scheme.{u})
+theorem formallyUnramified_of_surjectiveEtaleChart (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u})
     (hS : B.Contains S) {X Y : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
     (hX : IsAlgebraicSpace B S hS X) (f : X ⟶ Y)
     (hex : ∃ (U V : BigFppfOver B S hS) (a : yoneda.obj U ⟶ X) (b : yoneda.obj V ⟶ Y)
       (h : U ⟶ V),
-      (MorphismProperty.inverseImage (@Etale.{u} : MorphismProperty Scheme.{u})
+      (MorphismProperty.inverseImage (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
         (BigFppfOver.toScheme B S hS)).presheaf a ∧
-      (MorphismProperty.inverseImage (@Etale.{u} : MorphismProperty Scheme.{u})
+      (MorphismProperty.inverseImage (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
         (BigFppfOver.toScheme B S hS)).presheaf b ∧
-      (MorphismProperty.inverseImage (@Surjective.{u} : MorphismProperty Scheme.{u})
+      (MorphismProperty.inverseImage (@AlgebraicGeometry.Surjective.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
         (BigFppfOver.toScheme B S hS)).presheaf a ∧
-      (MorphismProperty.inverseImage (@Surjective.{u} : MorphismProperty Scheme.{u})
+      (MorphismProperty.inverseImage (@AlgebraicGeometry.Surjective.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
         (BigFppfOver.toScheme B S hS)).presheaf b ∧
       yoneda.map h ≫ b = a ≫ f ∧
       _root_.AlgebraicGeometry.FormallyUnramified
@@ -525,7 +527,7 @@ tag, with condition (2), is `AlgebraicGeometry.Space.isUnramified_tfae_sheafOfDi
 module. -/
 @[ega "IV 17.4.2" "a) ⇔ e)"]
 theorem isUnramified_iff_isLocallyOfFiniteType_and_formallyUnramified (B : BigFppfSite.{u})
-    (S : Scheme.{u}) (hS : B.Contains S) {X Y : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
+    (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S) {X Y : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
     (hX : IsAlgebraicSpace B S hS X) (hY : IsAlgebraicSpace B S hS Y) (f : X ⟶ Y) :
     IsUnramified B S hS f ↔ (IsLocallyOfFiniteType B S hS f ∧ FormallyUnramified f) := by
   rw [isUnramified_iff_isLocallyOfFiniteType_and_formallyUnramifiedCharts B S hS f]
@@ -537,3 +539,4 @@ theorem isUnramified_iff_isLocallyOfFiniteType_and_formallyUnramified (B : BigFp
 end AlgebraicGeometry.Space
 
 end
+end Stacks

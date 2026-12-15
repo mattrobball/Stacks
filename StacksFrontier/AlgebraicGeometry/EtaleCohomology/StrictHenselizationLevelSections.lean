@@ -31,17 +31,19 @@ lifts `AlgebraicGeometry.sectionsLift` along which
   limit cone are the lifts of the cocone of restrictions.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite IsLocalRing
-open AlgebraicGeometry.Scheme Stacks.EtaleCohomology
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite _root_.IsLocalRing
+open _root_.AlgebraicGeometry.Scheme Stacks.EtaleCohomology
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigEtaleSite.{u}) (S : Scheme.{u}) (hS : B.Contains S) (s : GeometricPoint S)
-  (U : S.Opens) (hU : s.hom (closedPoint s.residueField) ∈ U) {X : Scheme.{u}} (f : X ⟶ S)
+variable (B : BigEtaleSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S) (s : GeometricPoint S)
+  (U : S.Opens) (hU : s.hom (closedPoint s.residueField) ∈ U) {X : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S)
   (a : (etaleNeighborhoodDirectedIndex B S hS s U hU)ᵒᵖ)
 
 /-- The étale neighbourhood of `s` in the small étale site of `S` at a member of the directed
@@ -61,7 +63,7 @@ abbrev levelToSource : (etaleNeighborhoodDirectedBaseChange B S hS s U hU f).obj
       (sourceOverOpen S U f).hom ≫ pullback.fst f U.ι
 
 /-- The projection `Y_a ⟶ X` of a level is étale. -/
-instance : Etale (levelToSource B S hS s U hU f a) := inferInstance
+instance : AlgebraicGeometry.Etale (levelToSource B S hS s U hU f a) := inferInstance
 
 /-- The identification `Y_a ⟶ X ×_S N_a` of the level with the base change of `f` to the
 neighbourhood, over `X`. -/
@@ -169,3 +171,4 @@ instance isIso_levelSections (F : Sheaf (smallEtaleTopology X) Ab.{u + 1}) :
 end AlgebraicGeometry
 
 end
+end Stacks

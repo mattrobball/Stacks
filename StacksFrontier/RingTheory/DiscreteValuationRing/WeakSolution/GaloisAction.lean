@@ -23,11 +23,13 @@ reduced base change and on the integral closures, transitively on maximal ideals
 
 @[expose] public section
 
+namespace Stacks
 open scoped Pointwise TensorProduct
 
 universe uk uA uB uK uL uK₁ uL₁ uA₁ uB₁ v u
 
 namespace IsDiscreteValuationRing
+open scoped _root_.IsDiscreteValuationRing
 
 /-! ### Galois action after extending fraction fields -/
 
@@ -532,3 +534,4 @@ theorem normal_extension_acts_transitively_on_maximalSpectrum_integralClosure
     rfl
 
 end IsDiscreteValuationRing
+end Stacks

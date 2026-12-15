@@ -23,9 +23,11 @@ residue field extensions, of degree prime to that characteristic, are separable.
 
 @[expose] public section
 
-open IsLocalRing Module Field
+namespace Stacks
+open _root_.IsLocalRing Module Field
 
 namespace IsDiscreteValuationRing
+open scoped _root_.IsDiscreteValuationRing
 
 variable (A : Type*) [CommRing A] [IsDomain A] [IsDiscreteValuationRing A]
   (K : Type*) [Field K] [Algebra A K] [IsFractionRing A K]
@@ -93,3 +95,4 @@ theorem isTamelyRamified_of_isGalois_of_isUnit_finrank
     · exact Or.inl hp
 
 end IsDiscreteValuationRing
+end Stacks

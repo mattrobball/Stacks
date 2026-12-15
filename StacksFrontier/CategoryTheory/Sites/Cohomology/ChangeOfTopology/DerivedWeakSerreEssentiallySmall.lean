@@ -128,7 +128,7 @@ theorem isZero_moduleCohomology_of_isZero_rightDerived_sections
   let Fg := forget₂ (ModuleCat.{u} (R.obj.obj (op X))) AddCommGrpCat.{u}
   have h₃ : IsZero (Fg.obj ((E.rightDerived p).obj N)) :=
     (hN.of_iso ((ModuleSheafCohomology.sectionsComparisonIso K R X p).app N)).of_iso
-      ((Functor.rightDerivedCompIso E Fg p).app N).symm
+      ((CategoryTheory.Functor.rightDerivedCompIso E Fg p).app N).symm
   change IsZero ((E.rightDerived p).obj N)
   rw [IsZero.iff_id_eq_zero]
   exact Fg.zero_of_map_zero _ ((Fg.map_id _).trans (h₃.eq_of_src _ _))
@@ -160,7 +160,7 @@ variable {J : GrothendieckTopology C} (O : Sheaf J CommRingCat.{u})
 
 /-- The small model of `C` as a ringed site: the inherited topology and the restriction of `𝒪`.
 All three of its universes are the morphism universe of `C`. -/
-abbrev ringedSite : RingedSite.{u, u, u} where
+abbrev ringedSite : AlgebraicGeometry.RingedSite.{u, u, u} where
   C := SmallModel.{u} C
   J := topology J
   O := ((ι (C := C)).sheafPushforwardContinuous CommRingCat.{u} (topology J) J).obj O
@@ -239,7 +239,7 @@ def rightDerivedSectionsSmallIso [EnoughInjectives (Sheaf J AddCommGrpCat.{u})]
 
 variable [J.WEqualsLocallyBijective AddCommGrpCat.{u}]
   (A : ObjectProperty (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf O)))
-  [A.IsWeakSerreClass]
+  [(CategoryTheory.ObjectProperty.IsWeakSerreClass A)]
 
 /-- The class `A` read on the small model: the sheaves of modules on the small model which are
 restrictions of members of `A`. -/
@@ -250,8 +250,8 @@ abbrev smallClass :
 
 /-- The class `A` read on the small model is a weak Serre subcategory, being the inverse image of
 one under an exact functor. -/
-theorem isWeakSerreClass_smallClass : (smallClass O A).IsWeakSerreClass :=
-  (ObjectProperty.isWeakSerreClass_inverseImage
+theorem isWeakSerreClass_smallClass : (CategoryTheory.ObjectProperty.IsWeakSerreClass (smallClass O A)) :=
+  (CategoryTheory.ObjectProperty.isWeakSerreClass_inverseImage
     (C := SheafOfModules.{u} (Stacks.DenseSubsiteModules.ringRestriction (topology J) J ι
       (Stacks.SheafOfModules.Tensor.ringSheaf O))) A
     (modulesEquivalence J (Stacks.SheafOfModules.Tensor.ringSheaf O)).inverse :)
@@ -269,7 +269,7 @@ theorem smallClass_functor_obj_iff
   (A.prop_iff_of_iso
     ((modulesEquivalence J (Stacks.SheafOfModules.Tensor.ringSheaf O)).unitIso.app M)).symm
 
-omit [J.WEqualsLocallyBijective AddCommGrpCat] [A.IsWeakSerreClass] in
+omit [J.WEqualsLocallyBijective AddCommGrpCat] [(CategoryTheory.ObjectProperty.IsWeakSerreClass A)] in
 /-- **The vanishing hypothesis passes to the small model.** If `H^p_J(U, F) = 0` for `U` in `B`,
 `p > 0` and `F` in `A`, then the module cohomology of the small model vanishes in positive
 degrees over every object whose image is isomorphic to a member of `B`, on every sheaf of the
@@ -307,14 +307,14 @@ sheaves of modules to the small model commutes with the change of topology on th
 sheaf of `𝒪_{J'}`-modules lies in the image class `A'` exactly when its restriction lies in the
 image class of `A` read on the small model. -/
 theorem imageOfLE_functor_obj_iff
-    (N' : SheafOfModules.{u} ((Stacks.SheafOfModules.Tensor.ringSheaf O).ofLE h)) :
+    (N' : SheafOfModules.{u} ((CategoryTheory.Sheaf.ofLE (F := (Stacks.SheafOfModules.Tensor.ringSheaf O)) h))) :
     imageOfLE (topology_mono h) (Stacks.SheafOfModules.Tensor.ringSheaf (ringedSite O).O)
         (smallClass O A)
         ((modulesEquivalence J'
-          ((Stacks.SheafOfModules.Tensor.ringSheaf O).ofLE h)).functor.obj N') ↔
+          ((CategoryTheory.Sheaf.ofLE (F := (Stacks.SheafOfModules.Tensor.ringSheaf O)) h))).functor.obj N') ↔
       imageOfLE h (Stacks.SheafOfModules.Tensor.ringSheaf O) A N' := by
   let Φ := modulesEquivalence J (Stacks.SheafOfModules.Tensor.ringSheaf O)
-  let Φ' := modulesEquivalence J' ((Stacks.SheafOfModules.Tensor.ringSheaf O).ofLE h)
+  let Φ' := modulesEquivalence J' ((CategoryTheory.Sheaf.ofLE (F := (Stacks.SheafOfModules.Tensor.ringSheaf O)) h))
   constructor
   · rintro ⟨N, hN, ⟨e⟩⟩
     refine ⟨Φ.inverse.obj N, hN, ⟨Φ'.fullyFaithfulFunctor.preimageIso ?_⟩⟩
@@ -341,10 +341,10 @@ variable {C : Type u₁} [Category.{u} C] [EssentiallySmall.{u} C]
   [HasSheafify J' AddCommGrpCat.{u}] [J'.WEqualsLocallyBijective AddCommGrpCat.{u}]
   [EnoughInjectives (Sheaf J AddCommGrpCat.{u})]
   (A : ObjectProperty (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf O)))
-  [A.IsWeakSerreClass] (B : Set C)
+  [(CategoryTheory.ObjectProperty.IsWeakSerreClass A)] (B : Set C)
   [HasDerivedCategory.{d} (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf O))]
   [HasDerivedCategory.{d'}
-    (SheafOfModules.{u} ((Stacks.SheafOfModules.Tensor.ringSheaf O).ofLE h))]
+    (SheafOfModules.{u} ((CategoryTheory.Sheaf.ofLE (F := (Stacks.SheafOfModules.Tensor.ringSheaf O)) h)))]
 
 /-- **The second conclusion of [Stacks, Tag 07A8], on an essentially small site.** Let `C` be an
 essentially small category with two topologies `J' ≤ J`, let `𝒪` be a sheaf of commutative rings
@@ -381,18 +381,18 @@ def derivedEquivalenceImageOfLEOfEssentiallySmall
   letI : HasDerivedCategory (SheafOfModules.{u}
       (Stacks.SheafOfModules.Tensor.ringSheaf (ringedSite O).O)) := HasDerivedCategory.standard _
   letI : HasDerivedCategory (SheafOfModules.{u}
-      ((Stacks.SheafOfModules.Tensor.ringSheaf (ringedSite O).O).ofLE (topology_mono h))) :=
+      ((CategoryTheory.Sheaf.ofLE (F := (Stacks.SheafOfModules.Tensor.ringSheaf (ringedSite O).O)) (topology_mono h)))) :=
     HasDerivedCategory.standard _
   letI : HasDerivedCategory (SheafOfModules.{u} (Stacks.DenseSubsiteModules.ringRestriction
       (topology J) J ι (Stacks.SheafOfModules.Tensor.ringSheaf O))) :=
     HasDerivedCategory.standard _
   letI : HasDerivedCategory (SheafOfModules.{u} (Stacks.DenseSubsiteModules.ringRestriction
-      (topology J') J' ι ((Stacks.SheafOfModules.Tensor.ringSheaf O).ofLE h))) :=
+      (topology J') J' ι ((CategoryTheory.Sheaf.ofLE (F := (Stacks.SheafOfModules.Tensor.ringSheaf O)) h)))) :=
     HasDerivedCategory.standard _
   haveI : (modulesEquivalence J (Stacks.SheafOfModules.Tensor.ringSheaf O)).inverse.Additive :=
     Equivalence.inverse_additive _
   haveI : (modulesEquivalence J'
-      ((Stacks.SheafOfModules.Tensor.ringSheaf O).ofLE h)).inverse.Additive :=
+      ((CategoryTheory.Sheaf.ofLE (F := (Stacks.SheafOfModules.Tensor.ringSheaf O)) h))).inverse.Additive :=
     Equivalence.inverse_additive _
   haveI : @ObjectProperty.IsClosedUnderIsomorphisms (SheafOfModules.{u}
       (Stacks.DenseSubsiteModules.ringRestriction (topology J) J ι
@@ -401,7 +401,7 @@ def derivedEquivalenceImageOfLEOfEssentiallySmall
       ((modulesEquivalence J (Stacks.SheafOfModules.Tensor.ringSheaf O)).inverse.mapIso e) hN⟩
   haveI : @ObjectProperty.IsClosedUnderIsomorphisms (SheafOfModules.{u}
       (Stacks.DenseSubsiteModules.ringRestriction (topology J') J' ι
-        ((Stacks.SheafOfModules.Tensor.ringSheaf O).ofLE h))) _
+        ((CategoryTheory.Sheaf.ofLE (F := (Stacks.SheafOfModules.Tensor.ringSheaf O)) h)))) _
       (imageOfLE (topology_mono h) (Stacks.SheafOfModules.Tensor.ringSheaf (ringedSite O).O)
         (smallClass O A)) :=
     ⟨fun e ⟨M, hM, ⟨e'⟩⟩ => ⟨M, hM, ⟨e'.trans e⟩⟩⟩
@@ -412,7 +412,7 @@ def derivedEquivalenceImageOfLEOfEssentiallySmall
       (exists_covering_smallSet B hB)
       (isZero_moduleCohomology_smallClass O A B hvan)).trans
     (Stacks.UniverseLift.derivedCategoryBEquivalence
-      (modulesEquivalence J' ((Stacks.SheafOfModules.Tensor.ringSheaf O).ofLE h))
+      (modulesEquivalence J' ((CategoryTheory.Sheaf.ofLE (F := (Stacks.SheafOfModules.Tensor.ringSheaf O)) h)))
       (imageOfLE h (Stacks.SheafOfModules.Tensor.ringSheaf O) A)
       (imageOfLE (topology_mono h) (Stacks.SheafOfModules.Tensor.ringSheaf (ringedSite O).O)
         (smallClass O A))

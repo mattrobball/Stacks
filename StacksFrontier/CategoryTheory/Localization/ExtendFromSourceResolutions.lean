@@ -44,14 +44,16 @@ rather than as an existential statement, so that a caller which has made the cho
 pass it; `Classical.choice` turns the existential into this shape.
 -/
 
+namespace Stacks
 @[expose] public section
 
 namespace CategoryTheory
+open scoped _root_.CategoryTheory
 
 universe v₁ v₂ v₃ u₁ u₂ u₃
 
 variable {C : Type u₁} {D : Type u₂} {E : Type u₃}
-  [Category.{v₁} C] [Category.{v₂} D] [Category.{v₃} E]
+  [CategoryTheory.Category.{v₁} C] [CategoryTheory.Category.{v₂} D] [CategoryTheory.Category.{v₃} E]
 
 /-- **Naturality on a resolving class upgrades to naturality for every localized morphism.**
 A family of isomorphisms given at the objects satisfying `P` and natural for the morphisms of
@@ -65,27 +67,27 @@ theorem naturality_of_isoOnSourceResolutions
     (Q : C ⥤ D) (P : C → Prop) (F G : D ⥤ E)
     (e : ∀ c, P c → (F.obj (Q.obj c) ≅ G.obj (Q.obj c)))
     (hfrac : ∀ {c c' : C}, P c → P c' → ∀ f : Q.obj c ⟶ Q.obj c',
-      ∃ (z : C) (_ : P z) (a : z ⟶ c) (_ : IsIso (Q.map a)) (b : z ⟶ c'),
-        f = inv (Q.map a) ≫ Q.map b)
+      ∃ (z : C) (_ : P z) (a : z ⟶ c) (_ : CategoryTheory.IsIso (Q.map a)) (b : z ⟶ c'),
+        f = CategoryTheory.inv (Q.map a) ≫ Q.map b)
     (he : ∀ {c c' : C} (hc : P c) (hc' : P c') (f : c ⟶ c'),
       F.map (Q.map f) ≫ (e c' hc').hom = (e c hc).hom ≫ G.map (Q.map f)) :
     ∀ ⦃c c' : C⦄ (hc : P c) (hc' : P c') (f : Q.obj c ⟶ Q.obj c'),
       F.map f ≫ (e c' hc').hom = (e c hc).hom ≫ G.map f := by
   intro c c' hc hc' f
   obtain ⟨z, hz, a, ha, b, rfl⟩ := hfrac hc hc' f
-  have ha' : IsIso (Q.map a) := ha
+  have ha' : CategoryTheory.IsIso (Q.map a) := ha
   have h1 : F.map (Q.map a) ≫ (e c hc).hom = (e z hz).hom ≫ G.map (Q.map a) := he hz hc a
   have h2 : F.map (Q.map b) ≫ (e c' hc').hom = (e z hz).hom ≫ G.map (Q.map b) := he hz hc' b
-  have hL : F.map (Q.map a) ≫ F.map (inv (Q.map a) ≫ Q.map b) ≫ (e c' hc').hom =
+  have hL : F.map (Q.map a) ≫ F.map (CategoryTheory.inv (Q.map a) ≫ Q.map b) ≫ (e c' hc').hom =
       (e z hz).hom ≫ G.map (Q.map b) := by
-    simp only [Functor.map_comp, Functor.map_inv, Category.assoc, IsIso.hom_inv_id_assoc]
+    simp only [CategoryTheory.Functor.map_comp, CategoryTheory.Functor.map_inv, CategoryTheory.Category.assoc, CategoryTheory.IsIso.hom_inv_id_assoc]
     exact h2
-  have hR : F.map (Q.map a) ≫ (e c hc).hom ≫ G.map (inv (Q.map a) ≫ Q.map b) =
+  have hR : F.map (Q.map a) ≫ (e c hc).hom ≫ G.map (CategoryTheory.inv (Q.map a) ≫ Q.map b) =
       (e z hz).hom ≫ G.map (Q.map b) := by
-    simp only [Functor.map_comp, Functor.map_inv]
-    rw [← Category.assoc, h1]
+    simp only [CategoryTheory.Functor.map_comp, CategoryTheory.Functor.map_inv]
+    rw [← CategoryTheory.Category.assoc, h1]
     simp
-  exact (cancel_epi (F.map (Q.map a))).mp (hL.trans hR.symm)
+  exact (CategoryTheory.cancel_epi (F.map (Q.map a))).mp (hL.trans hR.symm)
 
 /-- **An isomorphism of functors on a localized category, extended from a family of
 isomorphisms at a resolving class of objects.** The resolution is not required to be
@@ -95,38 +97,39 @@ objects of the class is a fraction through an object of the class.
 The components at the objects of the class are the given ones, which determines the
 isomorphism. -/
 theorem exists_natIso_of_isoOnSourceResolutions
-    (Q : C ⥤ D) (W : MorphismProperty C) [Q.IsLocalization W] (P : C → Prop)
-    (r : C → C) (ρ : ∀ c, r c ⟶ c) (hrP : ∀ c, P (r c)) (hρ : ∀ c, IsIso (Q.map (ρ c)))
+    (Q : C ⥤ D) (W : CategoryTheory.MorphismProperty C) [Q.IsLocalization W] (P : C → Prop)
+    (r : C → C) (ρ : ∀ c, r c ⟶ c) (hrP : ∀ c, P (r c)) (hρ : ∀ c, CategoryTheory.IsIso (Q.map (ρ c)))
     (hfrac : ∀ {c c' : C}, P c → P c' → ∀ f : Q.obj c ⟶ Q.obj c',
-      ∃ (z : C) (_ : P z) (a : z ⟶ c) (_ : IsIso (Q.map a)) (b : z ⟶ c'),
-        f = inv (Q.map a) ≫ Q.map b)
+      ∃ (z : C) (_ : P z) (a : z ⟶ c) (_ : CategoryTheory.IsIso (Q.map a)) (b : z ⟶ c'),
+        f = CategoryTheory.inv (Q.map a) ≫ Q.map b)
     (F G : D ⥤ E) (e : ∀ c, P c → (F.obj (Q.obj c) ≅ G.obj (Q.obj c)))
     (he : ∀ {c c' : C} (hc : P c) (hc' : P c') (f : c ⟶ c'),
       F.map (Q.map f) ≫ (e c' hc').hom = (e c hc).hom ≫ G.map (Q.map f)) :
     ∃ e' : F ≅ G, ∀ c (hc : P c), e'.hom.app (Q.obj c) = (e c hc).hom := by
   have heD := naturality_of_isoOnSourceResolutions Q P F G e hfrac he
-  let t : Q ⋙ F ≅ Q ⋙ G := NatIso.ofComponents
-    (fun c => (asIso (F.map (Q.map (ρ c)))).symm ≪≫ e (r c) (hrP c) ≪≫
-      asIso (G.map (Q.map (ρ c))))
+  let t : Q ⋙ F ≅ Q ⋙ G := CategoryTheory.NatIso.ofComponents
+    (fun c => (CategoryTheory.asIso (F.map (Q.map (ρ c)))).symm ≪≫ e (r c) (hrP c) ≪≫
+      CategoryTheory.asIso (G.map (Q.map (ρ c))))
     (by
       intro c c' f
-      have hkey := heD (hrP c) (hrP c') (Q.map (ρ c) ≫ Q.map f ≫ inv (Q.map (ρ c')))
-      simp only [Functor.map_comp, Functor.map_inv] at hkey
-      refine (cancel_epi (F.map (Q.map (ρ c)))).mp ?_
-      simp only [Functor.comp_map, Iso.trans_hom, Iso.symm_hom, asIso_hom, asIso_inv,
-        Category.assoc, IsIso.hom_inv_id_assoc]
+      have hkey := heD (hrP c) (hrP c') (Q.map (ρ c) ≫ Q.map f ≫ CategoryTheory.inv (Q.map (ρ c')))
+      simp only [CategoryTheory.Functor.map_comp, CategoryTheory.Functor.map_inv] at hkey
+      refine (CategoryTheory.cancel_epi (F.map (Q.map (ρ c)))).mp ?_
+      simp only [CategoryTheory.Functor.comp_map, CategoryTheory.Iso.trans_hom, CategoryTheory.Iso.symm_hom, CategoryTheory.asIso_hom, CategoryTheory.asIso_inv,
+        CategoryTheory.Category.assoc, CategoryTheory.IsIso.hom_inv_id_assoc]
       rw [reassoc_of% hkey]
       simp)
-  let ff := Localization.fullyFaithfulWhiskeringLeft Q W E
+  let ff := CategoryTheory.Localization.fullyFaithfulWhiskeringLeft Q W E
   refine ⟨ff.preimageIso t, fun c hc => ?_⟩
   have ht := congrArg (fun k => k.app c) (ff.map_preimage t.hom)
   change (ff.preimageIso t).hom.app (Q.obj c) = _ at ht
   rw [ht]
   have hc' := he (hrP c) hc (ρ c)
-  change inv (F.map (Q.map (ρ c))) ≫ (e (r c) (hrP c)).hom ≫ G.map (Q.map (ρ c)) = (e c hc).hom
+  change CategoryTheory.inv (F.map (Q.map (ρ c))) ≫ (e (r c) (hrP c)).hom ≫ G.map (Q.map (ρ c)) = (e c hc).hom
   rw [← hc']
   simp
 
 end CategoryTheory
 
 end
+end Stacks

@@ -14,6 +14,7 @@ public import StacksFrontier.RingTheory.Idempotents.Lifting
 public import StacksFrontier.RingTheory.Jacobson.Criteria
 public import StacksFrontier.RingTheory.Spectrum.Prime.DimensionTwoOpens
 
+namespace Stacks
 @[expose] public section
 
 /-!
@@ -184,7 +185,7 @@ theorem exists_monic_isRoot_map_eq_X_sub_one_mul_X_pow
         Submodule.span A ((I • (⊤ : Submodule A B)).mkQ '' Set.range v)
             = Submodule.span A (E.symm '' Set.range t) := by
                 rw [← Set.range_comp, ← Set.range_comp]
-                exact congrArg (Submodule.span A ∘ Set.range) (funext fun j => (hEv j).symm)
+                exact congrArg (Submodule.span A ∘ Set.range) (_root_.funext fun j => (hEv j).symm)
         _ = Submodule.map E.symm.toLinearMap (Submodule.span A (Set.range t)) := by
               rw [Submodule.map_span]
               rfl
@@ -391,3 +392,4 @@ theorem isJacobsonRing_of_isContainedInJacobson_of_isLocalization_away
   exact or_iff_not_imp_left.mpr (infinite_primes_over_of_not_isMaximal I hI f hf Af p hp)
 
 end
+end Stacks

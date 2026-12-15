@@ -32,13 +32,15 @@ coproducts are disjoint and van Kampen, hence universal.
 * [Stacks Project, Tag 021U](https://stacks.math.columbia.edu/tag/021U)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Cardinal
+open _root_.CategoryTheory CategoryTheory.Limits _root_.Cardinal
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- **The size cutoff of a big fppf site is closed under finite coproducts of schemes**, in
 the form Mathlib uses to equip a full subcategory with finite coproducts. -/
@@ -55,7 +57,7 @@ public instance hasFiniteCoproducts_bigFppfSite (B : BigFppfSite.{u}) :
     HasFiniteCoproducts B.Schemes :=
   inferInstance
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- The big fppf category over `S` admits finite coproducts, and in particular an initial
 object: the empty scheme over `S`. -/
@@ -72,3 +74,4 @@ public instance finitaryExtensive_bigFppfOver :
 end AlgebraicGeometry
 
 end
+end Stacks

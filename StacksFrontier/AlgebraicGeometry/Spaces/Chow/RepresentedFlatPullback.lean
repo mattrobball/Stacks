@@ -74,19 +74,21 @@ of the reduced closure of a point, and the pullback formulas agree: in the sum
 * [Stacks Project, Tag 0EPB](https://stacks.math.columbia.edu/tag/0EPB)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory TopologicalSpace Topology
+open _root_.CategoryTheory _root_.TopologicalSpace _root_.Topology
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] pointTopology
 
 section Length
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-- **The multiplicity of a represented algebraic space at a point is the length of the local
 ring of the scheme.** If `F ≅ h_Z`, the length of `𝒪_F` at a geometric point `ȳ` of `F` lying
@@ -106,7 +108,7 @@ theorem geometricLength_unit_eq_length_stalk_of_iso {F : (BigFppfOver B S hS)ᵒ
 end Length
 
 /-- A point of `h_R` pushed along `h_R ≅ Y ⊆ h_U` lies over its image under `R → U`. -/
-private theorem pointsToScheme_pointsMap_pointsMap_eq (B : BigFppfSite.{u}) (S : Scheme.{u})
+private theorem pointsToScheme_pointsMap_pointsMap_eq (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u})
     (hS : B.Contains S) {R U : BigFppfOver B S hS} (i : R ⟶ U) (Y : Subfunctor (yoneda.obj U))
     (e : yoneda.obj R ≅ Y.toFunctor) (he : e.hom ≫ Y.ι = yoneda.map i)
     (z : (BigFppfOver.toScheme B S hS).obj R) :
@@ -120,7 +122,7 @@ section ClosedSubspaceCycle
 
 variable {D : BaseSpaceDimensionSituation.{u}} {U : BigFppfOver D.site D.base D.base_mem}
     {sX : yoneda.obj U ⟶ D.space} (hX : D.IsGood sX) {C : Stacks.Chow.ChowSituation.{u}}
-    {s₀ : (BigFppfOver.toScheme D.site D.base D.base_mem).obj U ⟶ C.S} [LocallyOfFiniteType s₀]
+    {s₀ : (BigFppfOver.toScheme D.site D.base D.base_mem).obj U ⟶ C.S} [AlgebraicGeometry.LocallyOfFiniteType s₀]
 
 /-- **The cycle of a closed subspace of a represented space is the cycle of the closed
 subscheme.** Let `Y ⊆ h_U` be the closed subspace cut out by a closed immersion of schemes
@@ -217,7 +219,7 @@ end ClosedSubspaceCycle
 
 section Morphisms
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **The inverse image of a closed subscheme.** Let `j : R → U` be a closed immersion of schemes
 of the site and `f : U' → U` a morphism of the site. The inverse image along `h_f` of the closed
@@ -241,10 +243,10 @@ theorem preimage_range_yoneda_map_eq_range {R U U' R' : BigFppfOver B S hS} (j :
   have hk : ((BigFppfOver.toScheme B S hS).map (k ≫ f)).ker =
       ((BigFppfOver.toScheme B S hS).map k).ker.map ((BigFppfOver.toScheme B S hS).map f) := by
     rw [CategoryTheory.Functor.map_comp,
-      ← Scheme.IdealSheafData.map_bot ((BigFppfOver.toScheme B S hS).map k ≫ _),
-      ← Scheme.IdealSheafData.map_bot ((BigFppfOver.toScheme B S hS).map k),
-      Scheme.IdealSheafData.map_comp]
-  rw [hk, Scheme.IdealSheafData.le_map_iff_comap_le]
+      ← AlgebraicGeometry.Scheme.IdealSheafData.map_bot ((BigFppfOver.toScheme B S hS).map k ≫ _),
+      ← AlgebraicGeometry.Scheme.IdealSheafData.map_bot ((BigFppfOver.toScheme B S hS).map k),
+      AlgebraicGeometry.Scheme.IdealSheafData.map_comp]
+  rw [hk, AlgebraicGeometry.Scheme.IdealSheafData.le_map_iff_comap_le]
 
 /-- The inverse image along `h_f` of the range of `h_j` is the range of `h_{j'}` for a closed
 immersion `j'` whose ideal sheaf is the inverse image of that of `j`. -/
@@ -265,7 +267,7 @@ locally of finite type, has relative dimension `r` in the sense of Stacks 02NJ e
 `h_k` has relative dimension `r` in the sense of Stacks 04NM and 06LR: the latter is read on the
 identity charts, where it is the local dimension of the fibres of `k`. -/
 theorem hasRelativeDimension_yoneda_map_iff {V U : BigFppfOver B S hS} (k : V ⟶ U)
-    [LocallyOfFiniteType ((BigFppfOver.toScheme B S hS).map k)] (r : ℕ) :
+    [AlgebraicGeometry.LocallyOfFiniteType ((BigFppfOver.toScheme B S hS).map k)] (r : ℕ) :
     HasRelativeDimension r B S hS (yoneda.map k) ↔
       AlgebraicGeometry.RelativeDimension ((BigFppfOver.toScheme B S hS).map k) r := by
   have hpt : ∀ v, HasRelativeDimensionAt (r : ℕ∞) B S hS (yoneda.map k)
@@ -293,14 +295,14 @@ section FlatPullback
 variable {D : BaseSpaceDimensionSituation.{u}} {U V : BigFppfOver D.site D.base D.base_mem}
     {sX : yoneda.obj U ⟶ D.space} (hX : D.IsGood sX) {sY : yoneda.obj V ⟶ D.space}
     (hY : D.IsGood sY) {C : Stacks.Chow.ChowSituation.{u}}
-    {t₀ : (BigFppfOver.toScheme D.site D.base D.base_mem).obj V ⟶ C.S} [LocallyOfFiniteType t₀]
+    {t₀ : (BigFppfOver.toScheme D.site D.base D.base_mem).obj V ⟶ C.S} [AlgebraicGeometry.LocallyOfFiniteType t₀]
     (f : U ⟶ V)
-    [LocallyOfFiniteType ((BigFppfOver.toScheme D.site D.base D.base_mem).map f ≫ t₀)]
+    [AlgebraicGeometry.LocallyOfFiniteType ((BigFppfOver.toScheme D.site D.base D.base_mem).map f ≫ t₀)]
     (hbase : yoneda.map f ≫ sY = sX) (r : ℕ)
     (hflat : IsFlat D.site D.base D.base_mem (yoneda.map f))
     (hr : HasRelativeDimension r D.site D.base D.base_mem (yoneda.map f))
 
-omit [LocallyOfFiniteType t₀] in
+omit [AlgebraicGeometry.LocallyOfFiniteType t₀] in
 /-- **The multiplicity of Stacks 0EP8 on a represented space.** For an integral closed subspace
 `W ⊆ h_V` with generic point `w ∈ V`, the multiplicity of the integral closed subspace of `h_U`
 corresponding to a point `x ∈ U` in `f^*[W] = [f^{-1}(W)]` is the coefficient at `x` of the
@@ -319,7 +321,7 @@ theorem flatPullbackMult_equivSchemePoints_symm
         (deltaDimension D sY W + (r : ℤ)) x := by
   obtain ⟨R, j, e, hj, hW, he⟩ := W.exists_iso_yoneda D.site D.base D.base_mem
   have := hj
-  have : IsIntegral ((BigFppfOver.toScheme D.site D.base D.base_mem).obj R) :=
+  have : AlgebraicGeometry.IsIntegral ((BigFppfOver.toScheme D.site D.base D.base_mem).obj R) :=
     isIntegral_of_iso_integralClosedSubspace W e
   have hkerj : ((BigFppfOver.toScheme D.site D.base D.base_mem).map j).ker =
       Stacks.Chow.integralComponentAt (W.schemeGenericPoint D.site D.base D.base_mem V) := by
@@ -343,15 +345,15 @@ theorem flatPullbackMult_equivSchemePoints_symm
     ((BigFppfOver.toScheme D.site D.base D.base_mem).map j')
     ((Stacks.Chow.integralComponentAt (W.schemeGenericPoint D.site D.base D.base_mem V)).comap
       ((BigFppfOver.toScheme D.site D.base D.base_mem).map f)).subschemeι
-    (by rw [hker', Scheme.IdealSheafData.ker_subschemeι])
+    (by rw [hker', AlgebraicGeometry.Scheme.IdealSheafData.ker_subschemeι])
   exact Stacks.Chow.closedSubschemeCycleCoeff_eq_of_iso C _ _ _ ε hε _ x
 
 /-- Over a point `x ∈ U` the inverse image of the reduced closure of a point `w ≠ f(x)` of `V`
 contributes nothing to the cycle of Stacks 02QU at `x`, `f` being flat: every generic point of
 `f⁻¹(closure {w})` lies over `w`. -/
 theorem closedSubschemeCycleCoeff_comap_integralComponentAt_eq_zero
-    [Flat ((BigFppfOver.toScheme D.site D.base D.base_mem).map f)]
-    [LocallyOfFiniteType ((BigFppfOver.toScheme D.site D.base D.base_mem).map f)]
+    [AlgebraicGeometry.Flat ((BigFppfOver.toScheme D.site D.base D.base_mem).map f)]
+    [AlgebraicGeometry.LocallyOfFiniteType ((BigFppfOver.toScheme D.site D.base D.base_mem).map f)]
     (w : (BigFppfOver.toScheme D.site D.base D.base_mem).obj V)
     (x : (BigFppfOver.toScheme D.site D.base D.base_mem).obj U)
     (hw : (BigFppfOver.toScheme D.site D.base D.base_mem).map f x ≠ w) (k : ℤ) :
@@ -364,8 +366,8 @@ theorem closedSubschemeCycleCoeff_comap_integralComponentAt_eq_zero
   set i := (Stacks.Chow.integralComponentAt w).subschemeι
   obtain ⟨ε, hε⟩ := Stacks.Chow.exists_iso_of_ker_eq
     ((Stacks.Chow.integralComponentAt w).comap f₀).subschemeι (Limits.pullback.fst f₀ i) (by
-      rw [Scheme.IdealSheafData.ker_subschemeι, Scheme.IdealSheafData.ker_fst_of_isClosedImmersion,
-        Scheme.IdealSheafData.ker_subschemeι])
+      rw [AlgebraicGeometry.Scheme.IdealSheafData.ker_subschemeι, AlgebraicGeometry.Scheme.IdealSheafData.ker_fst_of_isClosedImmersion,
+        AlgebraicGeometry.Scheme.IdealSheafData.ker_subschemeι])
   rw [Stacks.Chow.closedSubschemeCycleCoeff_eq_of_iso C _ _ _ ε hε]
   refine Stacks.Chow.closedSubschemeCycleCoeff_pullbackFst_eq_zero C _ t₀ f₀ i k x ?_
   have hgen : i (_root_.genericPoint (Stacks.Chow.integralComponentAt w).subscheme) = w :=
@@ -382,9 +384,9 @@ theorem cycleGroupEquivScheme_flatPullbackMap
     (hδY : IsDeltaCompatible D V sY C t₀)
     (hδX : IsDeltaCompatible D U sX C ((BigFppfOver.toScheme D.site D.base D.base_mem).map f ≫ t₀))
     (m : ℤ) (α : CycleGroup D sY m) :
-    haveI : LocallyOfFiniteType ((BigFppfOver.toScheme D.site D.base D.base_mem).map f) :=
-      locallyOfFiniteType_of_comp _ t₀
-    haveI : Flat ((BigFppfOver.toScheme D.site D.base D.base_mem).map f) :=
+    haveI : AlgebraicGeometry.LocallyOfFiniteType ((BigFppfOver.toScheme D.site D.base D.base_mem).map f) :=
+      AlgebraicGeometry.locallyOfFiniteType_of_comp _ t₀
+    haveI : AlgebraicGeometry.Flat ((BigFppfOver.toScheme D.site D.base D.base_mem).map f) :=
       (holdsOnEveryEtaleChart_yoneda_map_iff D.site D.base D.base_mem
         isEtaleLocalOnSourceAndTarget_flat f).1 hflat
     cycleGroupEquivScheme sX ((BigFppfOver.toScheme D.site D.base D.base_mem).map f ≫ t₀) hδX
@@ -394,9 +396,9 @@ theorem cycleGroupEquivScheme_flatPullbackMap
         ((BigFppfOver.toScheme D.site D.base D.base_mem).map f) rfl r
         ((hasRelativeDimension_yoneda_map_iff D.site D.base D.base_mem f r).1 hr) m
         (cycleGroupEquivScheme sY t₀ hδY m α) := by
-  have : LocallyOfFiniteType ((BigFppfOver.toScheme D.site D.base D.base_mem).map f) :=
-    locallyOfFiniteType_of_comp _ t₀
-  have : Flat ((BigFppfOver.toScheme D.site D.base D.base_mem).map f) :=
+  have : AlgebraicGeometry.LocallyOfFiniteType ((BigFppfOver.toScheme D.site D.base D.base_mem).map f) :=
+    AlgebraicGeometry.locallyOfFiniteType_of_comp _ t₀
+  have : AlgebraicGeometry.Flat ((BigFppfOver.toScheme D.site D.base D.base_mem).map f) :=
     (holdsOnEveryEtaleChart_yoneda_map_iff D.site D.base D.base_mem
       isEtaleLocalOnSourceAndTarget_flat f).1 hflat
   set f₀ := (BigFppfOver.toScheme D.site D.base D.base_mem).map f
@@ -434,9 +436,9 @@ theorem flatPullbackMap_closedSubspaceCycle_of_yoneda (hδY : IsDeltaCompatible 
         (m + (r : ℤ))
         (deltaDimensionSubspace_preimage_le D sX hX sY hY (yoneda.map f) hbase r hflat hr m Y hYc
           hm) := by
-  have : LocallyOfFiniteType ((BigFppfOver.toScheme D.site D.base D.base_mem).map f) :=
-    locallyOfFiniteType_of_comp _ t₀
-  have : Flat ((BigFppfOver.toScheme D.site D.base D.base_mem).map f) :=
+  have : AlgebraicGeometry.LocallyOfFiniteType ((BigFppfOver.toScheme D.site D.base D.base_mem).map f) :=
+    AlgebraicGeometry.locallyOfFiniteType_of_comp _ t₀
+  have : AlgebraicGeometry.Flat ((BigFppfOver.toScheme D.site D.base D.base_mem).map f) :=
     (holdsOnEveryEtaleChart_yoneda_map_iff D.site D.base D.base_mem
       isEtaleLocalOnSourceAndTarget_flat f).1 hflat
   set f₀ := (BigFppfOver.toScheme D.site D.base D.base_mem).map f
@@ -466,7 +468,7 @@ theorem flatPullbackMap_closedSubspaceCycle_of_yoneda (hδY : IsDeltaCompatible 
   rw [Stacks.Chow.flatPullback_cycleAssociatedToClosedSubscheme_of_le C _ t₀ f₀ rfl r _ i₀ m hZ]
   obtain ⟨ε, hε⟩ := Stacks.Chow.exists_iso_of_ker_eq (Limits.pullback.fst f₀ i₀)
     ((BigFppfOver.toScheme D.site D.base D.base_mem).map i')
-    (by rw [Scheme.IdealSheafData.ker_fst_of_isClosedImmersion, hker'])
+    (by rw [AlgebraicGeometry.Scheme.IdealSheafData.ker_fst_of_isClosedImmersion, hker'])
   exact Stacks.Chow.cycleAssociatedToClosedSubscheme_eq_of_iso C _ _ _ ε hε _
 
 end FlatPullback
@@ -474,3 +476,4 @@ end FlatPullback
 end AlgebraicGeometry.Space
 
 end
+end Stacks

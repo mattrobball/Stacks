@@ -6,6 +6,7 @@ public import Mathlib.FieldTheory.IntermediateField.Adjoin.Defs
 
 @[expose] public section
 
+namespace Stacks
 /-- The image of the top intermediate field under a surjective `k`-algebra homomorphism
 of fields is the top intermediate field. -/
 theorem IntermediateField.map_top_of_surjective
@@ -24,13 +25,14 @@ theorem IntermediateField.fieldRange_comp
     [Algebra F E] [Algebra F K] [Algebra F L]
     (e : E →ₐ[F] K) (φ : K →ₐ[F] L) :
     (φ.comp e).fieldRange = e.fieldRange.map φ := by
-  simp [AlgHom.fieldRange_eq_map, map_map]
+  simp [AlgHom.fieldRange_eq_map, IntermediateField.map_map]
 
 theorem IntermediateField.restrictScalars_adjoin'
     {K M N : Type*} [Field K] [Field M] [Field N]
     [Algebra K M] [Algebra K N] [Algebra M N] [IsScalarTower K M N]
-    (s : Set N) : (adjoin M s).restrictScalars K = adjoin K (Set.range (algebraMap M N) ∪ s) := by
+    (s : Set N) : (IntermediateField.adjoin M s).restrictScalars K = IntermediateField.adjoin K (Set.range (algebraMap M N) ∪ s) := by
   let M' : IntermediateField K N := (Algebra.algHom K M N).fieldRange
-  let e : M ≃ₐ[K] M' := (botEquiv M N).symm.restrictScalars K
-  rw [restrictScalars_adjoin_of_algEquiv e rfl, restrictScalars_adjoin]
+  let e : M ≃ₐ[K] M' := (IntermediateField.botEquiv M N).symm.restrictScalars K
+  rw [IntermediateField.restrictScalars_adjoin_of_algEquiv e rfl, IntermediateField.restrictScalars_adjoin]
   rfl
+end Stacks

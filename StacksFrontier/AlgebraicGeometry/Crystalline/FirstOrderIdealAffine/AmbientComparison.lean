@@ -12,10 +12,11 @@ together with the additive equivalence
 and the tensor product of `AlgebraicGeometry.affinePullbackSectionsBaseChangeIso`.
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory AlgebraicGeometry Opposite TopologicalSpace PresheafOfModules
-open scoped AlgebraicGeometry TensorProduct ChangeOfRings
+open _root_.CategoryTheory _root_.AlgebraicGeometry Opposite _root_.TopologicalSpace _root_.PresheafOfModules
+open scoped _root_.AlgebraicGeometry _root_.TensorProduct ChangeOfRings
 
 universe v₁ u₁ u
 
@@ -192,7 +193,7 @@ theorem affineFirstOrderComparison_pullbackSection (A : Thickening S)
     (a : (Thickening.ambientModuleRestriction M A).val.obj (op ⊤)) :
     (affineFirstOrderComparison M A).val.app
         (op ((firstOrderThickeningSiteP₀ S A).targetHom.hom ⁻¹ᵁ ⊤))
-        (Scheme.Modules.pullbackSection (firstOrderThickeningSiteP₀ S A).targetHom.hom
+        (AlgebraicGeometry.Scheme.Modules.pullbackSection (firstOrderThickeningSiteP₀ S A).targetHom.hom
           (Thickening.ambientModuleRestriction M A) ⊤ ⊤ h a) =
       M.val.map (Thickening.restrictOpenMap (firstOrderThickeningSiteP₀ S A) ⊤).op a := by
   have hθ : (firstOrderAmbientPullbackAdjunction A).unit.app
@@ -210,7 +211,7 @@ theorem affineFirstOrderComparison_pullbackSection (A : Thickening S)
   refine (congrArg (fun y ↦ (affineFirstOrderComparison M A).val.app
       (op ((firstOrderThickeningSiteP₀ S A).targetHom.hom ⁻¹ᵁ ⊤)) y) ?_).trans
     (congrArg (fun k ↦ k.val.app (op ⊤) a) hθ)
-  exact (Scheme.Modules.pullbackSection_top _ _ h a).trans
+  exact (AlgebraicGeometry.Scheme.Modules.pullbackSection_top _ _ h a).trans
     (firstOrderAmbientPullbackAdjunction_unit_app_val_app A
       (Thickening.ambientModuleRestriction M A) (op ⊤) a).symm
 
@@ -304,7 +305,7 @@ theorem isIso_affineFirstOrderComparison (hM : IsSheafCrystal M) (A : Thickening
     ((Adjunction.leftAdjointUniq (firstOrderCrysPullbackAdjunction A)
       (firstOrderAmbientPullbackAdjunction A)).app
       (Thickening.ambientModuleRestriction M A)).hom]
-  erw [(Adjunction.leftAdjointUniq_hom_app_homEquiv_symm (firstOrderCrysPullbackAdjunction A)
+  erw [(CategoryTheory.Adjunction.leftAdjointUniq_hom_app_homEquiv_symm (firstOrderCrysPullbackAdjunction A)
     (firstOrderAmbientPullbackAdjunction A) _).trans
     (crysPullbackAdjunction_homEquiv_symm_moduleFMapSheaf M A)]
   exact IsIso.comp_isIso' (Functor.map_isIso _ _) inferInstance
@@ -636,3 +637,4 @@ end Crystalline.GlobalCrystallineSituation
 end
 
 end
+end Stacks

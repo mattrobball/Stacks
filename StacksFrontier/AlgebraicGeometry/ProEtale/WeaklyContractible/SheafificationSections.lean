@@ -108,6 +108,7 @@ there for an affine weakly contractible object. Three declarations are missing f
 * [Stacks Project, Tag 0F63](https://stacks.math.columbia.edu/tag/0F63)
 -/
 
+namespace Stacks
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits Opposite
@@ -115,6 +116,7 @@ open CategoryTheory CategoryTheory.Limits Opposite
 universe t v w u
 
 namespace CategoryTheory.GrothendieckTopology
+open scoped _root_.CategoryTheory.GrothendieckTopology
 
 variable {C : Type w} [Category.{v} C]
 
@@ -277,3 +279,4 @@ theorem bijective_toSheafify_app_of_clopenRefinements
 end CategoryTheory.GrothendieckTopology
 
 end
+end Stacks

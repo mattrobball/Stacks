@@ -66,11 +66,12 @@ determined by its image in the site.
 * [Stacks Project, Tag 07X7](https://stacks.math.columbia.edu/tag/07X7)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
 namespace Deformation.Artin
 
-open AlgebraicGeometry CategoryTheory IsLocalRing
+open _root_.AlgebraicGeometry _root_.CategoryTheory IsLocalRing
 
 universe u v w
 
@@ -155,21 +156,21 @@ public theorem adicTruncationEquiv_symm_comp_mk (e : R ≃+* R') (n : ℕ) :
 spectrum of the ring. -/
 public theorem specMap_adicTruncationEquiv_comp_ι (e : R ≃+* R') (n : ℕ) :
     Spec.map (CommRingCat.ofHom (adicTruncationEquiv e n).toRingHom) ≫
-        adicThickeningι R (maximalIdeal R) n =
-      adicThickeningι R' (maximalIdeal R') n ≫
+        AlgebraicGeometry.adicThickeningι R (maximalIdeal R) n =
+      AlgebraicGeometry.adicThickeningι R' (maximalIdeal R') n ≫
         Spec.map (CommRingCat.ofHom e.toRingHom) := by
-  rw [adicThickeningι, adicThickeningι, ← Spec.map_comp, ← Spec.map_comp,
+  rw [AlgebraicGeometry.adicThickeningι, AlgebraicGeometry.adicThickeningι, ← Spec.map_comp, ← Spec.map_comp,
     ← CommRingCat.ofHom_comp, ← CommRingCat.ofHom_comp]
   exact congrArg (fun f => Spec.map (CommRingCat.ofHom f)) (adicTruncationEquiv_comp_mk e n)
 
 /-- The induced isomorphisms of adic truncations are compatible with the inclusion of one
 thickening in the next. -/
 public theorem specMap_adicTruncationEquiv_comp_succ (e : R ≃+* R') (n : ℕ) :
-    adicThickeningSucc R' (maximalIdeal R') n ≫
+    AlgebraicGeometry.adicThickeningSucc R' (maximalIdeal R') n ≫
         Spec.map (CommRingCat.ofHom (adicTruncationEquiv e (n + 1)).toRingHom) =
       Spec.map (CommRingCat.ofHom (adicTruncationEquiv e n).toRingHom) ≫
-        adicThickeningSucc R (maximalIdeal R) n := by
-  rw [adicThickeningSucc, adicThickeningSucc, ← Spec.map_comp, ← Spec.map_comp,
+        AlgebraicGeometry.adicThickeningSucc R (maximalIdeal R) n := by
+  rw [AlgebraicGeometry.adicThickeningSucc, AlgebraicGeometry.adicThickeningSucc, ← Spec.map_comp, ← Spec.map_comp,
     ← CommRingCat.ofHom_comp, ← CommRingCat.ofHom_comp]
   exact congrArg (fun f => Spec.map (CommRingCat.ofHom f))
     (adicTruncationEquiv_comp_factorPow e n).symm
@@ -180,7 +181,7 @@ end LocalRings
 
 section Bases
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : AlgebraicGeometry.BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
   {A A' : FormalBase S} {hA : B.Contains (Spec (.of A.R))}
   {hA' : B.Contains (Spec (.of A'.R))}
 
@@ -312,8 +313,8 @@ end Bases
 
 section Effectivity
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
-  {F : Type v} [Category.{w} F] (p : F ⥤ BigFppfOver B S hS) (hp : p.IsFiberedInGroupoids)
+variable (B : AlgebraicGeometry.BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+  {F : Type v} [Category.{w} F] (p : F ⥤ AlgebraicGeometry.BigFppfOver B S hS) (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p))
 
 /-- **A formal object of a thin category over the site is effective as soon as some object of
 the category lies over the spectrum of its complete local base.**
@@ -394,3 +395,4 @@ end Effectivity
 end Deformation.Artin
 
 end
+end Stacks

@@ -268,7 +268,7 @@ Chow homology of `X` in degree `-p`. The hypotheses are those of
 spectrum of a field; hEPK is Stacks 0EPK, hgen is Stacks 02R4, hS1 is Stacks 02S1, hpp is \
 Stacks 02S2, hRG is Stacks 02RG, h71 is Stacks 0B71 and hfund is Stacks 02NK with Stacks 02R4"]
 theorem bivariantToBaseEval_bijective
-    [Subsingleton C.S] [IsIntegral C.S] (hS1 : FlatPullbackDescends C)
+    [Subsingleton C.S] [AlgebraicGeometry.IsIntegral C.S] (hS1 : FlatPullbackDescends C)
     (hfund : IntegralFundamentalClassIsFlatPullback C hS1)
     (hRG : ProperPushforwardFlatPullbackBaseChange C) (hpp : ProperPushforwardDescends C)
     (h71 : ∀ r : ℕ, G.FlatPullbackNaturality r)
@@ -281,7 +281,7 @@ theorem bivariantToBaseEval_bijective
 /-- The identification `A^p(X ⟶ Spec k) ≃+ CH_{-p}(X)` of abelian groups given by cap product with
 the fundamental class of the point, when the base is the spectrum of a field. -/
 def bivariantToBaseEquiv
-    [Subsingleton C.S] [IsIntegral C.S] (hS1 : FlatPullbackDescends C)
+    [Subsingleton C.S] [AlgebraicGeometry.IsIntegral C.S] (hS1 : FlatPullbackDescends C)
     (hfund : IntegralFundamentalClassIsFlatPullback C hS1)
     (hRG : ProperPushforwardFlatPullbackBaseChange C) (hpp : ProperPushforwardDescends C)
     (h71 : ∀ r : ℕ, G.FlatPullbackNaturality r)

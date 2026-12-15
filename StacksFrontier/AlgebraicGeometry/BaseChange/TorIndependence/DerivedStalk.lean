@@ -78,10 +78,11 @@ between left derived functors is determined by its restriction to the resolving 
 * [Stacks Project, Tag 0DJ7](https://stacks.math.columbia.edu/tag/0DJ7)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits TopologicalSpace Opposite
-open AlgebraicGeometry RingedSpaceModuleAdjunction
+open _root_.CategoryTheory _root_.CategoryTheory.Limits TopologicalSpace Opposite
+open _root_.AlgebraicGeometry RingedSpaceModuleAdjunction
 
 universe u w
 
@@ -180,11 +181,11 @@ instance modulesStalkFunctor_additive :
 
 /-! ### K-flatness of the stalk complex -/
 
-open CategoryTheory.MonoidalCategory in
+open _root_.CategoryTheory.MonoidalCategory in
 /-- **Restriction of scalars along a ring isomorphism preserves K-flatness.** It agrees with
 extension of scalars along the inverse, which preserves K-flatness by Stacks 06Y1. -/
 lemma kFlat_restrictScalars_ringEquiv {R S : Type u} [CommRing R] [CommRing S] (e : S ≃+* R)
-    (K : CochainComplex (ModuleCat.{u} R) ℤ) (hK : K.KFlat) :
+    (K : CochainComplex (ModuleCat.{u} R) ℤ) (hK : (Stacks.CochainComplex.KFlat K)) :
     CochainComplex.KFlat
       (((ModuleCat.restrictScalars e.toRingHom).mapHomologicalComplex
         (ComplexShape.up ℤ)).obj K) := by
@@ -267,9 +268,9 @@ private lemma exists_unique_iso_of_resolutions
     infer_instance
   have hP' : ∀ Z, ∃ (Y : C) (_ : P Y) (s : Y ⟶ Z), W s := fun Z =>
     (hP Z).imp fun _ ⟨hY, h⟩ => ⟨hY, h⟩
-  have := LeftDerivedByResolutions.isLeftDerivedFunctor_of_isIso_on_resolutions
+  have := CategoryTheory.LeftDerivedByResolutions.isLeftDerivedFunctor_of_isIso_on_resolutions
     W P hP' U hU L F α hα
-  have := LeftDerivedByResolutions.isLeftDerivedFunctor_of_isIso_on_resolutions
+  have := CategoryTheory.LeftDerivedByResolutions.isLeftDerivedFunctor_of_isIso_on_resolutions
     W P hP' U hU L G β hβ
   refine ⟨Functor.leftDerivedNatIso F G α β W (Iso.refl U), fun Z => ?_, ?_⟩
   · exact (Functor.leftDerivedNatTrans_app F G α β W (𝟙 U) Z).trans (Category.comp_id _)
@@ -337,7 +338,7 @@ public lemma isIso_pullbackComparisonOnComplex_of_kFlat {X Y : Scheme.{u}} (f : 
     (P : CochainComplex Y.Modules ℤ)
     (hP : Stacks.Cohomology.KFlatDerivedPullback.KFlatComplex Y.toSheafedSpace P) :
     IsIso (pullbackComparisonOnComplex f P) := by
-  have hcmp := LeftDerivedByResolutions.isIso_app_of_resolutions
+  have hcmp := CategoryTheory.LeftDerivedByResolutions.isIso_app_of_resolutions
     (HomotopyCategory.quasiIso (SheafOfModules.{u} (structureSheafRing Y.toSheafedSpace))
       (ComplexShape.up ℤ))
     (Stacks.Cohomology.KFlatDerivedPullback.IsKFlat Y.toSheafedSpace)
@@ -509,3 +510,4 @@ theorem derivedPullbackStalkIso_comp_comparison {X Y : Scheme.{u}} (f : X ⟶ Y)
 end AlgebraicGeometry
 
 end
+end Stacks

@@ -183,7 +183,7 @@ theorem moduleMap_map_equalizerAlgebraι_comp :
 def isLimitForkModulePullback [Flat g] :
     IsLimit (Fork.ofι (moduleMap ((algebraPullback g).map (equalizerAlgebraι φ ψ)))
       (moduleMap_map_equalizerAlgebraι_comp g φ ψ)) := by
-  have := preservesFiniteLimits_modulesPullback_of_flat g
+  have := AlgebraicGeometry.preservesFiniteLimits_modulesPullback_of_flat g
   have := isIso_comparison g A
   have := isIso_comparison g B
   have := isIso_comparison g (equalizerAlgebra φ ψ)

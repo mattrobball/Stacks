@@ -66,6 +66,7 @@ Nothing about the differentials is needed, which is the point of the admissible 
 * [Stacks Project, Tag 09KN](https://stacks.math.columbia.edu/tag/09KN)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
 open CategoryTheory
@@ -370,3 +371,4 @@ theorem exists_dual_injection (A : DifferentialGradedAlgebra R)
 end DifferentialGradedModule
 
 end
+end Stacks

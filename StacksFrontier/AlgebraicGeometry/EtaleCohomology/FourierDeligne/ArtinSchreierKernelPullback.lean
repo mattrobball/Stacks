@@ -32,16 +32,16 @@ namespace Stacks.ArtinSchreier
 variable (k : Type u) [Field k] [Fintype k] {A : Type u} [CommRing A] [Algebra k A] (g : A)
   {A' : Type u} [CommRing A'] [Algebra k A'] (φ : A →ₐ[k] A')
   [ConnectedSpace (Spec (.of A))] [ConnectedSpace (Spec (.of A'))]
-  (Λ : Type) [CommRing Λ] [Finite Λ] (ψ : AddChar k Λ) (B : BigEtaleSite.{u})
-  (hX : schemeSizeBelow B.cutoff (Spec (.of A))) (hX' : schemeSizeBelow B.cutoff (Spec (.of A')))
+  (Λ : Type) [CommRing Λ] [Finite Λ] (ψ : AddChar k Λ) (B : AlgebraicGeometry.BigEtaleSite.{u})
+  (hX : AlgebraicGeometry.schemeSizeBelow B.cutoff (Spec (.of A))) (hX' : AlgebraicGeometry.schemeSizeBelow B.cutoff (Spec (.of A')))
 
 /-- The inverse image of `L_ψ(g)` along `Spec φ` is isomorphic to `L_ψ(φ g)`, for any points of the
 fibres of the two Artin–Schreier covers. -/
 theorem nonempty_etaleModuleInverseImage_artinSchreierLevelSheaf_iso
-    (y : GeometricPoint (Spec (.of A')))
-    (p₀ : (finiteEtaleFiberFunctor (y.map (Spec.map (CommRingCat.ofHom φ.toRingHom)))).obj
+    (y : AlgebraicGeometry.GeometricPoint (Spec (.of A')))
+    (p₀ : (AlgebraicGeometry.finiteEtaleFiberFunctor (y.map (Spec.map (CommRingCat.ofHom φ.toRingHom)))).obj
       (cover k A g))
-    (p₀' : (finiteEtaleFiberFunctor y).obj (cover k A' (φ g))) :
+    (p₀' : (AlgebraicGeometry.finiteEtaleFiberFunctor y).obj (cover k A' (φ g))) :
     Nonempty ((etaleModuleInverseImage.{u, 0} Λ (Spec.map (CommRingCat.ofHom φ.toRingHom))).obj
         (artinSchreierLevelSheaf k A g Λ ψ B hX
           (y.map (Spec.map (CommRingCat.ofHom φ.toRingHom))) p₀) ≅
@@ -59,10 +59,10 @@ theorem nonempty_etaleModuleInverseImage_artinSchreierLevelSheaf_iso
     (finiteTypeContinuousModuleIsoOfLinearEquiv Λ (LinearEquiv.refl Λ (ULift.{u + 1} Λ))
       fun σ v => ?_)⟩
   have h1 : artinSchreierCharacter k A' (φ g) ψ y p₀' σ =
-      artinSchreierCharacter k A g ψ (y.map f.hom) p₀ (etaleFundamentalGroupMap f.hom y σ) :=
+      artinSchreierCharacter k A g ψ (y.map f.hom) p₀ (AlgebraicGeometry.etaleFundamentalGroupMap f.hom y σ) :=
     congrArg (fun χ => χ σ) hχ
   change ((artinSchreierCharacter k A g ψ (y.map f.hom) p₀
-      (etaleFundamentalGroupMap f.hom y σ) : Λˣ) : Λ) • v =
+      (AlgebraicGeometry.etaleFundamentalGroupMap f.hom y σ) : Λˣ) : Λ) • v =
     ((artinSchreierCharacter k A' (φ g) ψ y p₀' σ : Λˣ) : Λ) • v
   rw [h1]
 

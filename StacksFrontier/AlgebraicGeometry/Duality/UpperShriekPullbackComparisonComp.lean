@@ -37,7 +37,7 @@ independence of `μ` of the compactification.
 -- This file uses the locally small derived-category models below, which are not
 -- global instances (see `StacksFrontier.Homology.DerivedCategory.LocallySmall`):
 -- `D(𝒪_X)` for a scheme.
-attribute [local instance] AlgebraicGeometry.Scheme.Modules.hasDerivedCategory
+attribute [local instance] Stacks.AlgebraicGeometry.Scheme.Modules.hasDerivedCategory
 
 @[expose] public noncomputable section
 
@@ -163,9 +163,9 @@ end Stacks.Duality
 
 namespace Stacks.Duality.CompCompactification
 
-variable {S : Scheme.{u}} [CompactSpace S] [QuasiSeparatedSpace S] {X Y Z : FTS S}
-  (f : X ⟶ Y) (g : Y ⟶ Z) (cg : CompactificationOf (Over.mk g.left))
-  (cfg : CompactificationOf (Over.mk (f ≫ g).left))
+variable {S : Scheme.{u}} [CompactSpace S] [QuasiSeparatedSpace S] {X Y Z : AlgebraicGeometry.FTS S}
+  (f : X ⟶ Y) (g : Y ⟶ Z) (cg : AlgebraicGeometry.CompactificationOf (Over.mk g.left))
+  (cfg : AlgebraicGeometry.CompactificationOf (Over.mk (f ≫ g).left))
 
 /-- The base change map `a_{P/Ȳ} ⋙ L(Q ⟶ P)^* ⟶ L(Y ⟶ Ȳ)^* ⋙ a_{Q/Y}` of the right adjoints for
 the cartesian square `Q ⊆ P` over `Y ⊆ Ȳ`, built with derived pullback. -/
@@ -426,7 +426,7 @@ theorem upperShriekCompareWithPullback_comp_upperShriekCompHom
       (isQuasicoherent_homology_derivedPushforward_of_qcqs _)
       (isQuasicoherent_homology_derivedPushforward_of_qcqs _))
     (jP := (twistedInverseImageCompIso (proj f g cg cfg) cg.toBase _ _ _).symm)
-    (heP := NatTrans.IsMonoidal.δ_comp_tensorHom
+    (heP := CategoryTheory.NatTrans.IsMonoidal.δ_comp_tensorHom
       (quasiCoherentDerivedPullbackCompIso (proj f g cg cfg) cg.toBase).hom)
     (hiP := map_quasiCoherentDerivedPushforwardCompIso_comp_counit (proj f g cg cfg) cg.toBase)
     (hjP := map_twistedInverseImageCompIso_inv_comp_counit (proj f g cg cfg) cg.toBase)
@@ -443,13 +443,13 @@ theorem upperShriekCompareWithPullback_comp_upperShriekCompHom
       (isQuasicoherent_homology_derivedPushforward_of_qcqs _))
     (eg := restrictSquareLeft f g cg cfg) (ef := restrictSquareTop f g cg cfg)
     (hsq := squareComposite_δ_compat _ _
-      (NatTrans.IsMonoidal.δ_comp_tensorHom (restrictSquareLeft f g cg cfg).hom)
-      (NatTrans.IsMonoidal.δ_comp_tensorHom (restrictSquareTop f g cg cfg).hom))
+      (CategoryTheory.NatTrans.IsMonoidal.δ_comp_tensorHom (restrictSquareLeft f g cg cfg).hom)
+      (CategoryTheory.NatTrans.IsMonoidal.δ_comp_tensorHom (restrictSquareTop f g cg cfg).hom))
     (JX := pullRes f g cg cfg) (ν := restrictPullbackIso f g cg cfg)
-    (hν := NatTrans.IsMonoidal.δ_comp_tensorHom (restrictPullbackIso f g cg cfg).hom)
+    (hν := CategoryTheory.NatTrans.IsMonoidal.δ_comp_tensorHom (restrictPullbackIso f g cg cfg).hom)
     (κf := quasiCoherentDerivedPullbackCompactificationIsoOfComp f
       (restrictCompactification f g cg cfg))
-    (hκf := NatTrans.IsMonoidal.δ_comp_tensorHom
+    (hκf := CategoryTheory.NatTrans.IsMonoidal.δ_comp_tensorHom
       (quasiCoherentDerivedPullbackCompactificationIsoOfComp f
         (restrictCompactification f g cg cfg)).hom)
     (κg := quasiCoherentDerivedPullbackCompactificationIsoOfComp g cg)
@@ -530,7 +530,7 @@ private lemma inv_comp_eq_of_hom_comp {C : Type*} [Category C] {O₁ O₂ O₃ O
   simpa [reassoc_of% hc'] using congrArg (ci ≫ ·) h
 
 variable {S : Scheme.{u}} [CompactSpace S] [QuasiSeparatedSpace S]
-  [AlgebraicGeometry.IsNoetherian S] {X Y Z : FTS S} (f : X ⟶ Y) (g : Y ⟶ Z)
+  [AlgebraicGeometry.IsNoetherian S] {X Y Z : AlgebraicGeometry.FTS S} (f : X ⟶ Y) (g : Y ⟶ Z)
 
 open CompCompactification DominatingCompactification in
 /-- **Stacks Project, Tag 0B6T (Lemma 48.16.5), compatibility with composition.** Let
@@ -546,8 +546,8 @@ tensor products are `Stacks.Duality.quasiCoherentDerivedTensor`, read through
 `Stacks.Duality.quasiCoherentDerivedTensorIsoCurriedTensor` where the monoidal structure of
 `D_QCoh` is used. -/
 @[stacks 0B6T "compatibility with composition"]
-theorem upperShriekCompareWithPullback_comp (cf : CompactificationOf (Over.mk f.left))
-    (cg : CompactificationOf (Over.mk g.left)) (cfg : CompactificationOf (Over.mk (f ≫ g).left))
+theorem upperShriekCompareWithPullback_comp (cf : AlgebraicGeometry.CompactificationOf (Over.mk f.left))
+    (cg : AlgebraicGeometry.CompactificationOf (Over.mk g.left)) (cfg : AlgebraicGeometry.CompactificationOf (Over.mk (f ≫ g).left))
     (K : quasiCoherentDerivedCategoryPlusOfModel Z.left) :
     upperShriekCompareWithPullbackCanonical f cf
         (((quasiCoherentDerivedTensor Y.left).obj
@@ -584,7 +584,7 @@ theorem upperShriekCompareWithPullback_comp (cf : CompactificationOf (Over.mk f.
         upperShriekCompareWithPullbackCanonical (f ≫ g) cfg K.obj ≫
         ((upperShriekCompIso f g cf cg cfg).hom.app K).hom := by
   set Q := restrictCompactification f g cg cfg
-  set P := compactification f g cg cfg
+  set P := CompCompactification.compactification f g cg cfg
   set dQ := upperShriekPlusIso f Q cf
   set dP := upperShriekPlusIso (f ≫ g) cfg P
   set e := ((quasiCoherentDerivedTensor X.left).obj ((quasiCoherentDerivedPullback' f.left).obj

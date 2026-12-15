@@ -38,13 +38,15 @@ converse of `Deformation.Artin.hasUniqueSquareCocones_of_fullyFaithful`).
 -/
 
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Functor CategoryTheory.Limits Deformation.Artin
+open _root_.CategoryTheory _root_.CategoryTheory.Functor _root_.CategoryTheory.Limits Deformation.Artin
 
 universe v₁ v₂ u₁ u₂ u
 
 namespace AlgebraicGeometry.C1590Private
+open scoped _root_.AlgebraicGeometry
 
 /-! ### Full faithfulness of the comparison from unique cocones -/
 
@@ -58,13 +60,13 @@ attribute [local implicit_reducible] CategoryTheory.Functor.Fiber
   CategoryTheory.Limits.CategoricalPullback.π₂
 
 variable {C : Type u₁} [Category.{v₁} C] {𝒳 : Type u₂} [Category.{v₂} 𝒳]
-variable {q : 𝒳 ⥤ C} (hq : q.IsFiberedInGroupoids) (c : q.ChoiceOfPullbacks)
+variable {q : 𝒳 ⥤ C} (hq : (CategoryTheory.Functor.IsFiberedInGroupoids q)) (c : (CategoryTheory.Functor.ChoiceOfPullbacks q))
 variable {U V W Z : C} (f : U ⟶ V) (g : U ⟶ W) (i : V ⟶ Z) (j : W ⟶ Z)
 variable (h : f ≫ i = g ≫ j)
 
 /-- The span over `(f, g)` of the two chosen restrictions of an object `x` of the fibre over `Z`,
 identified over `U` by the structure isomorphism of the comparison. -/
-def restrictionSpan (x : q.Fiber Z) : SquareSpan q f g where
+def restrictionSpan (x : q.Fiber Z) : CategoryTheory.Functor.SquareSpan q f g where
   u := (c.obj f (c.obj i x)).val
   x := (c.obj i x).val
   y := (c.obj j x).val
@@ -112,7 +114,7 @@ def transportedCocone {x y : q.Fiber Z}
         Fiber.fiberInclusion.map ((fiberSquareComparison q c f g i j h).obj y).iso.hom =
         Fiber.fiberInclusion.map ((fiberSquareComparison q c f g i j h).obj x).iso.hom ≫
           Fiber.fiberInclusion.map (c.homMap g m.snd) := by
-      simpa only [Functor.map_comp, ChoiceOfPullbacks.pullbackFunctor_map] using
+      simpa only [Functor.map_comp, CategoryTheory.Functor.ChoiceOfPullbacks.pullbackFunctor_map] using
         congrArg (fun φ => Fiber.fiberInclusion.map φ) m.w
     have e₁ : Fiber.fiberInclusion.map (c.homMap f m.fst) ≫ c.map f (c.obj i y) =
         c.map f (c.obj i x) ≫ Fiber.fiberInclusion.map m.fst := c.homMap_fac f m.fst
@@ -135,7 +137,7 @@ def transportedCocone {x y : q.Fiber Z}
 
 /-- **The comparison is full when cocones are unique.** -/
 theorem full_fiberSquareComparison_of_hasUniqueSquareCocones
-    (hu : HasUniqueSquareCocones q f g i j) :
+    (hu : CategoryTheory.Functor.HasUniqueSquareCocones q f g i j) :
     (fiberSquareComparison q c f g i j h).Full where
   map_surjective {x y} m := by
     obtain ⟨⟨θ⟩, -⟩ := hu _ (restrictionCocone c f g i j h x) (transportedCocone c f g i j h m)
@@ -145,7 +147,7 @@ theorem full_fiberSquareComparison_of_hasUniqueSquareCocones
 
 /-- **The comparison is faithful when cocones are unique.** -/
 theorem faithful_fiberSquareComparison_of_hasUniqueSquareCocones
-    (hu : HasUniqueSquareCocones q f g i j) :
+    (hu : CategoryTheory.Functor.HasUniqueSquareCocones q f g i j) :
     (fiberSquareComparison q c f g i j h).Faithful where
   map_injective {x y γ₁ γ₂} e := by
     have h₁ : c.homMap i γ₁ = c.homMap i γ₂ := congrArg CategoricalPullback.Hom.fst e
@@ -197,7 +199,7 @@ variable {U V W Z : BigFppfOver B integerBase hZ} {f : U ⟶ V} {g : U ⟶ W} {i
 
 /-- A square of the shape of condition (RS*), read on the bases of a span of families of curves
 and of a family over `Z` with morphisms lying over `i` and `j`. -/
-theorem rsSquare_of_span (hsq : RSSquare g f j i) (s : SquareSpan (curvesP B hZ) f g)
+theorem rsSquare_of_span (hsq : RSSquare g f j i) (s : CategoryTheory.Functor.SquareSpan (curvesP B hZ) f g)
     (K : s.Cocone i j) : RSSquare s.β.baseMap s.α.baseMap K.η.baseMap K.ξ.baseMap :=
   hsq.of_eqToHom (show s.u.base = U from IsHomLift.domain_eq (curvesP B hZ) f s.α)
     (show s.y.base = W from IsHomLift.codomain_eq (curvesP B hZ) g s.β)
@@ -211,7 +213,7 @@ theorem rsSquare_of_span (hsq : RSSquare g f j i) (s : SquareSpan (curvesP B hZ)
 surjectivity half of Stacks 0D56): the glued family of
 `AlgebraicGeometry.C1590Private.exists_glue`. -/
 theorem nonempty_cocone (w : f ≫ i = g ≫ j) (hsq : RSSquare g f j i)
-    (s : SquareSpan (curvesP B hZ) f g) :
+    (s : CategoryTheory.Functor.SquareSpan (curvesP B hZ) f g) :
     Nonempty (s.Cocone i j) := by
   have hu : s.u.base = U := IsHomLift.domain_eq (curvesP B hZ) f s.α
   have hx : s.x.base = V := IsHomLift.codomain_eq (curvesP B hZ) f s.α
@@ -234,8 +236,8 @@ theorem nonempty_cocone (w : f ≫ i = g ≫ j) (hsq : RSSquare g f j i)
   let ξ : s.x ⟶ K := ⟨b', c₁, hc₁⟩
   let η : s.y ⟶ K := ⟨a', c₂, hc₂⟩
   refine ⟨{ z := K, ξ := ξ, η := η, isHomLift_ξ := ?_, isHomLift_η := ?_, w := ?_ }⟩
-  · exact (IsHomLift.lift_eqToHom_comp_iff (p := curvesP B hZ) i ξ hx).1 (IsHomLift.map _ ξ)
-  · exact (IsHomLift.lift_eqToHom_comp_iff (p := curvesP B hZ) j η hy).1 (IsHomLift.map _ η)
+  · exact (IsHomLift.lift_eqToHom_comp_iff (p := curvesP B hZ) i ξ hx).1 (CategoryTheory.IsHomLift.map _ ξ)
+  · exact (IsHomLift.lift_eqToHom_comp_iff (p := curvesP B hZ) j η hy).1 (CategoryTheory.IsHomLift.map _ η)
   · refine CurveFamily.Hom.ext ?_ hcomm
     change s.α.baseMap ≫ b' = s.β.baseMap ≫ a'
     rw [baseMap_eq_of_isHomLift f s.α, baseMap_eq_of_isHomLift g s.β]
@@ -243,14 +245,14 @@ theorem nonempty_cocone (w : f ≫ i = g ≫ j) (hsq : RSSquare g f j i)
       using congrArg (fun φ => eqToHom hu ≫ φ) w
 
 /-- The base maps of the first legs of two cocones differ by the identification of their bases. -/
-theorem cocone_ξ_baseMap_eq {s : SquareSpan (curvesP B hZ) f g} (K K' : s.Cocone i j)
+theorem cocone_ξ_baseMap_eq {s : CategoryTheory.Functor.SquareSpan (curvesP B hZ) f g} (K K' : s.Cocone i j)
     (e : K.z.base = K'.z.base) : K'.ξ.baseMap = K.ξ.baseMap ≫ eqToHom e := by
   rw [baseMap_eq_of_isHomLift i K.ξ, baseMap_eq_of_isHomLift i K'.ξ]
   simp only [Category.assoc, eqToHom_trans]
 
 /-- The base maps of the second legs of two cocones differ by the identification of their
 bases. -/
-theorem cocone_η_baseMap_eq {s : SquareSpan (curvesP B hZ) f g} (K K' : s.Cocone i j)
+theorem cocone_η_baseMap_eq {s : CategoryTheory.Functor.SquareSpan (curvesP B hZ) f g} (K K' : s.Cocone i j)
     (e : K.z.base = K'.z.base) : K'.η.baseMap = K.η.baseMap ≫ eqToHom e := by
   rw [baseMap_eq_of_isHomLift j K.η, baseMap_eq_of_isHomLift j K'.η]
   simp only [Category.assoc, eqToHom_trans]
@@ -260,7 +262,7 @@ theorem cocone_η_baseMap_eq {s : SquareSpan (curvesP B hZ) f g} (K K' : s.Cocon
 total spaces of the span (`AlgebraicGeometry.C1590Private.isPushout_totalMap`), so a cocone maps
 to another one by the morphism the pushout induces, and by no other. -/
 theorem hasUniqueSquareCocones (hsq : RSSquare g f j i) :
-    HasUniqueSquareCocones (curvesP B hZ) f g i j := by
+    CategoryTheory.Functor.HasUniqueSquareCocones (curvesP B hZ) f g i j := by
   intro s K₁ K₂
   have hpo : ∀ K : s.Cocone i j, IsPushout s.β.totalMap s.α.totalMap K.η.totalMap K.ξ.totalMap :=
     fun K => isPushout_totalMap s.α s.β K.ξ K.η K.w (rsSquare_of_span hsq s K)
@@ -329,3 +331,4 @@ theorem satisfiesRSStar_curves (B : BigFppfSite.{u}) (hZ : B.Contains integerBas
 end AlgebraicGeometry.C1590Private
 
 end
+end Stacks

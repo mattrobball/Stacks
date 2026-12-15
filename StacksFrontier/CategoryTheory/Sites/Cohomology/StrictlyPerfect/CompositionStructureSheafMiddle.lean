@@ -70,13 +70,15 @@ does not import.
 * [Stacks Project, Tag 08JD](https://stacks.math.columbia.edu/tag/08JD)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits MonoidalCategory Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits MonoidalCategory Opposite
 
 universe u
 
 namespace AlgebraicGeometry.RingedSite
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] ringSheafSectionsCommRing presheafOfModulesMonoidalCategory
   curriedTensorPreservesZeroMorphisms curriedTensorObjPreservesZeroMorphisms
@@ -158,3 +160,4 @@ theorem compositionMap_structureSheafMiddle_quasiIso_of_isFiniteFreeSummand
 end AlgebraicGeometry.RingedSite
 
 end
+end Stacks

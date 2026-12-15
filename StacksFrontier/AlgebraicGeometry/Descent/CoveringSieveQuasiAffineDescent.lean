@@ -77,19 +77,21 @@ property below the monomorphisms — and step 1 forms only finite index types.
 * [Stacks Project, Tag 03I2](https://stacks.math.columbia.edu/tag/03I2)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] pointTopology
 
 section StepsThreeFour
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-- **The third and fourth steps of Stacks 02W8 at one piece of the covering, for a flat chart.**
 Let `G` be a sheaf on the big fppf site of `S` carrying a morphism `π : G ⟶ yoneda.obj a`, and let
@@ -116,19 +118,19 @@ onto the presentation of the chart exhibits `yoneda.obj b` as a base change of
 morphism representable, and its target is representable. -/
 theorem isRepresentable_openSubspaceOfPoints_of_flatChart
     (h0247 : IsEffectiveDescentAlongCoveringSieve B S hS
-      (@_root_.AlgebraicGeometry.IsQuasiAffineHom.{u} : MorphismProperty Scheme.{u}))
+      (@AlgebraicGeometry.IsQuasiAffineHom.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}))
     {G : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
     (hG : Presheaf.IsSheaf (BigFppfOver.topology B S hS) G)
     {a c : BigFppfOver B S hS} (π : G ⟶ yoneda.obj a) (p : c ⟶ a)
-    (hc : IsAffine ((BigFppfOver.toScheme B S hS).obj c))
-    (hps : Surjective ((BigFppfOver.toScheme B S hS).map p))
-    (hpf : Flat ((BigFppfOver.toScheme B S hS).map p))
-    (hpp : LocallyOfFinitePresentation ((BigFppfOver.toScheme B S hS).map p))
+    (hc : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj c))
+    (hps : AlgebraicGeometry.Surjective ((BigFppfOver.toScheme B S hS).map p))
+    (hpf : AlgebraicGeometry.Flat ((BigFppfOver.toScheme B S hS).map p))
+    (hpp : AlgebraicGeometry.LocallyOfFinitePresentation ((BigFppfOver.toScheme B S hS).map p))
     {U : BigFppfOver B S hS} {g : yoneda.obj U ⟶ G} {ρ : yoneda.obj U ⟶ yoneda.obj c}
     (sqg : IsPullback g ρ π (yoneda.map p))
     (hρ : (MorphismProperty.inverseImage
-      (@_root_.AlgebraicGeometry.IsSeparated.{u} ⊓ @LocallyQuasiFinite ⊓ @LocallyOfFiniteType :
-        MorphismProperty Scheme.{u})
+      (@_root_.AlgebraicGeometry.IsSeparated.{u} ⊓ @AlgebraicGeometry.LocallyQuasiFinite ⊓ @AlgebraicGeometry.LocallyOfFiniteType :
+        MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf ρ)
     {W : Set (points B S hS G)} {b : BigFppfOver B S hS} {i : b ⟶ U}
     (hi : _root_.AlgebraicGeometry.IsOpenImmersion ((BigFppfOver.toScheme B S hS).map i))
@@ -145,8 +147,8 @@ theorem isRepresentable_openSubspaceOfPoints_of_flatChart
   set ρ₀ : U ⟶ c := yoneda.preimage ρ
   have hρmap : yoneda.map ρ₀ = ρ := Functor.map_preimage _ _
   obtain ⟨⟨hsep, hqf⟩, hft⟩ :
-      (@_root_.AlgebraicGeometry.IsSeparated.{u} ⊓ @LocallyQuasiFinite ⊓ @LocallyOfFiniteType :
-        MorphismProperty Scheme.{u}) ((BigFppfOver.toScheme B S hS).map ρ₀) :=
+      (@_root_.AlgebraicGeometry.IsSeparated.{u} ⊓ @AlgebraicGeometry.LocallyQuasiFinite ⊓ @AlgebraicGeometry.LocallyOfFiniteType :
+        MorphismProperty AlgebraicGeometry.Scheme.{u}) ((BigFppfOver.toScheme B S hS).map ρ₀) :=
     (BigFppfOver.presheaf_inverseImage_yoneda_map_iff B S hS _ ρ₀).1 (hρmap ▸ hρ)
   have _hsep := hsep
   have _hqf := hqf
@@ -155,15 +157,15 @@ theorem isRepresentable_openSubspaceOfPoints_of_flatChart
   have _hcs : CompactSpace ((BigFppfOver.toScheme B S hS).obj b) :=
     ⟨hi.base_open.isEmbedding.isCompact_iff.2 (by rwa [Set.image_univ])⟩
   have _hqsp : QuasiSeparatedSpace ((BigFppfOver.toScheme B S hS).obj c) :=
-    quasiSeparatedSpace_of_isAffine _
+    AlgebraicGeometry.quasiSeparatedSpace_of_isAffine _
   -- the third step: Stacks 02LR applied to `i ≫ ρ₀`
-  have hQA : _root_.AlgebraicGeometry.IsQuasiAffineHom
+  have hQA : AlgebraicGeometry.IsQuasiAffineHom
       ((BigFppfOver.toScheme B S hS).map (i ≫ ρ₀)) := by
     rw [Functor.map_comp]
     exact isSeparated_inf_quasiFinite_le_isQuasiAffineHom _
       ⟨⟨⟨inferInstance, inferInstance⟩, inferInstance⟩, inferInstance⟩
   have hQAp : (MorphismProperty.inverseImage
-      (@_root_.AlgebraicGeometry.IsQuasiAffineHom.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.IsQuasiAffineHom.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf (yoneda.map i ≫ ρ) := by
     rw [← hρmap, ← Functor.map_comp]
     exact (BigFppfOver.presheaf_inverseImage_yoneda_map_iff B S hS _ (i ≫ ρ₀)).2 hQA
@@ -173,12 +175,12 @@ theorem isRepresentable_openSubspaceOfPoints_of_flatChart
   have hpb := IsPullback.of_hasPullback
     ((openSubspaceOfPoints B S hS G W).ι ≫ π) (yoneda.map p)
   have hV : (MorphismProperty.inverseImage
-      (@_root_.AlgebraicGeometry.IsQuasiAffineHom.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.IsQuasiAffineHom.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf
         (pullback.snd ((openSubspaceOfPoints B S hS G W).ι ≫ π) (yoneda.map p)) := by
     rw [← hpb.isoIsPullback_hom_snd _ _ sqF]
     exact MorphismProperty.RespectsIso.precomp _ _ _ hQAp
-  exact Functor.isRepresentable_of_relativelyRepresentable_of_target_isRepresentable _
+  exact CategoryTheory.Functor.isRepresentable_of_relativelyRepresentable_of_target_isRepresentable _
     (presheaf_of_surjectiveFlatChart_of_coveringSieveDescent h0247
       (isSheaf_openSubspaceOfPoints B S hS hG W)
       (BigFppfOver.isSheaf_yoneda_obj B S hS a)
@@ -201,17 +203,17 @@ property of Stacks 02W8 by
 third step needs of it. -/
 theorem coveringSieveBody_affineBase_monomorphisms_inf_locallyOfFiniteType
     (h0247 : IsEffectiveDescentAlongCoveringSieve B S hS
-      (@_root_.AlgebraicGeometry.IsQuasiAffineHom.{u} : MorphismProperty Scheme.{u})) :
+      (@AlgebraicGeometry.IsQuasiAffineHom.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})) :
     ∀ ⦃X Y : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u⦄ (f : X ⟶ Y),
       Presheaf.IsSheaf (BigFppfOver.topology B S hS) X →
       Presheaf.IsSheaf (BigFppfOver.topology B S hS) Y →
       ∀ ⦃a : BigFppfOver B S hS⦄ (h : yoneda.obj a ⟶ Y) (T : Sieve a),
-        IsAffine ((BigFppfOver.toScheme B S hS).obj a) →
+        AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj a) →
         T ∈ BigFppfOver.topology B S hS a →
         (∀ ⦃b : BigFppfOver B S hS⦄ (q : b ⟶ a), T q →
-          ((MorphismProperty.monomorphisms Scheme.{u} ⊓ @LocallyOfFiniteType).inverseImage
+          ((MorphismProperty.monomorphisms AlgebraicGeometry.Scheme.{u} ⊓ @AlgebraicGeometry.LocallyOfFiniteType).inverseImage
             (BigFppfOver.toScheme B S hS)).presheaf (pullback.snd f (yoneda.map q ≫ h))) →
-        ((MorphismProperty.monomorphisms Scheme.{u} ⊓ @LocallyOfFiniteType).inverseImage
+        ((MorphismProperty.monomorphisms AlgebraicGeometry.Scheme.{u} ⊓ @AlgebraicGeometry.LocallyOfFiniteType).inverseImage
           (BigFppfOver.toScheme B S hS)).presheaf (pullback.snd f h) := by
   have _h1 := monomorphisms_inf_locallyOfFiniteType_isZariskiLocalAtTarget.{u}
   have _h2 := monomorphisms_inf_locallyOfFiniteType_descendsAlong_fppf.{u}
@@ -229,17 +231,17 @@ end StepsThreeFour
 
 open Stacks.Groupoids
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
   (U : BigFppfOver B S hS)
   [HasSheafify (BigFppfOver.topology B S hS) (Type u)]
-  [IsAffine ((BigFppfOver.toScheme B S hS).obj U)]
+  [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj U)]
   {R : Over S}
   (j : PreRelation R ((Over.post B.inclusion).obj U))
   [IsEtaleEquivalenceRelation j]
   (h0247 : IsEffectiveDescentAlongCoveringSieve B S hS
-    (@_root_.AlgebraicGeometry.IsQuasiAffineHom.{u} : MorphismProperty Scheme.{u}))
+    (@AlgebraicGeometry.IsQuasiAffineHom.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}))
 
-omit [IsAffine ((BigFppfOver.toScheme B S hS).obj U)]
+omit [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj U)]
   [HasSheafify (BigFppfOver.topology B S hS) (Type u)] in
 include h0247 in
 /-- **Effective descent along the covering sieves of the big fppf site of `S` at the
@@ -249,11 +251,11 @@ base objects is paid for by `AlgebraicGeometry.Scheme.size_le_of_mono`, which is
 because the property lies below the monomorphisms. -/
 theorem isEffectiveDescentAlongCoveringSieve_monomorphisms_inf_lft_of_isQuasiAffineHom :
     IsEffectiveDescentAlongCoveringSieve B S hS
-      (MorphismProperty.monomorphisms Scheme.{u} ⊓ @LocallyOfFiniteType) :=
+      (MorphismProperty.monomorphisms AlgebraicGeometry.Scheme.{u} ⊓ @AlgebraicGeometry.LocallyOfFiniteType) :=
   isEffectiveDescentAlongCoveringSieve_monomorphisms_inf_locallyOfFiniteType_of_affineBase
     B S hS (coveringSieveBody_affineBase_monomorphisms_inf_locallyOfFiniteType h0247)
 
-omit [IsAffine ((BigFppfOver.toScheme B S hS).obj U)] in
+omit [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj U)] in
 include h0247 in
 /-- **Stacks 0265, the algebraic-space property, from Stacks 0247 in covering-sieve form alone.**
 The quotient sheaf of an étale equivalence relation on an object of the big fppf site of `S` is
@@ -272,13 +274,13 @@ theorem isAlgebraicSpace_quotientSheaf_of_quasiAffineDescent :
     (isEffectiveDescentAlongCoveringSieve_monomorphisms_inf_lft_of_isQuasiAffineHom
     B S hS h0247)
 
-omit [IsAffine ((BigFppfOver.toScheme B S hS).obj U)] in
+omit [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj U)] in
 include h0247 in
 /-- **Stacks 0265, surjectivity of the quotient map, from Stacks 0247 in covering-sieve form
 alone.** It does **not** carry `@[stacks 0265]`: the hypothesis `h0247` is undischarged. -/
 theorem surjective_toQuotientSheaf_of_quasiAffineDescent :
     (MorphismProperty.presheaf (MorphismProperty.inverseImage
-      (@Surjective.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.Surjective.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)))
       (yonedaEquiv.symm
         ((toQuotientSheaf (BigFppfOver.topology B S hS)
@@ -288,13 +290,13 @@ theorem surjective_toQuotientSheaf_of_quasiAffineDescent :
     (isEffectiveDescentAlongCoveringSieve_monomorphisms_inf_lft_of_isQuasiAffineHom
     B S hS h0247)
 
-omit [IsAffine ((BigFppfOver.toScheme B S hS).obj U)] in
+omit [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj U)] in
 include h0247 in
 /-- **Stacks 0265, étaleness of the quotient map, from Stacks 0247 in covering-sieve form
 alone.** It does **not** carry `@[stacks 0265]`: the hypothesis `h0247` is undischarged. -/
 theorem etale_toQuotientSheaf_of_quasiAffineDescent :
     (MorphismProperty.presheaf (MorphismProperty.inverseImage
-      (@Etale.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)))
       (yonedaEquiv.symm
         ((toQuotientSheaf (BigFppfOver.topology B S hS)
@@ -307,3 +309,4 @@ theorem etale_toQuotientSheaf_of_quasiAffineDescent :
 end AlgebraicGeometry.Space
 
 end
+end Stacks

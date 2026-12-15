@@ -30,6 +30,7 @@ the target (`CategoryTheory.Limits.isBilimitBinaryBiconeOfIsSplitEpiOfKernel`), 
 complexes are computed degreewise.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits
@@ -37,6 +38,7 @@ open CategoryTheory CategoryTheory.Limits
 universe u
 
 namespace CochainComplex
+open scoped _root_.CochainComplex
 
 variable {R : Type u} [Ring R]
 
@@ -86,6 +88,7 @@ theorem exists_iso_single_biprod_of_d_zero (K : CochainComplex (ModuleCat.{u} R)
 end CochainComplex
 
 namespace RingHom
+open scoped _root_.RingHom
 
 /-- **A ring map making the target free of rank one is bijective.** If `R`, viewed as a
 `B`-module through `ρ : B →+* R`, is isomorphic to `B`, then `ρ` is bijective. -/
@@ -119,3 +122,4 @@ theorem bijective_of_linearEquiv_self {B R : Type*} [CommRing B] [CommRing R] (�
 end RingHom
 
 end
+end Stacks

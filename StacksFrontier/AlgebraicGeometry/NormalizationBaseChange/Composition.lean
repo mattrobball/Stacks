@@ -71,11 +71,13 @@ dense, which needs both projections to be open.
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits TopologicalSpace
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.TopologicalSpace
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-! The comparison morphism of this file is called `baseChangeMap` in the
 `NormalizedBaseChange` namespace; the shorter `AlgebraicGeometry.baseChangeMap` names the
@@ -84,7 +86,7 @@ namespace NormalizedBaseChange
 
 section BaseChangeMap
 
-variable {X Y T T₁ V W : Scheme.{u}} {q : X ⟶ T₁} {j : T ⟶ T₁} {ν : Y ⟶ X}
+variable {X Y T T₁ V W : AlgebraicGeometry.Scheme.{u}} {q : X ⟶ T₁} {j : T ⟶ T₁} {ν : Y ⟶ X}
   {a : V ⟶ Y} {b : V ⟶ T} {c : W ⟶ X} {d : W ⟶ T}
 
 /-- The base change of a morphism `ν : Y ⟶ X` of schemes over `T₁` along a morphism `T ⟶ T₁`,
@@ -121,12 +123,12 @@ preimage of `ν ⁻¹ᵁ U`. -/
 private theorem baseChangeMap_preimage_preimage (hV : IsPullback a b (ν ≫ q) j)
     (hW : IsPullback c d q j) (U : X.Opens) :
     baseChangeMap hV hW ⁻¹ᵁ (c ⁻¹ᵁ U) = a ⁻¹ᵁ (ν ⁻¹ᵁ U) := by
-  rw [← Scheme.Hom.comp_preimage, (isPullback_baseChangeMap hV hW).w, Scheme.Hom.comp_preimage]
+  rw [← AlgebraicGeometry.Scheme.Hom.comp_preimage, (isPullback_baseChangeMap hV hW).w, AlgebraicGeometry.Scheme.Hom.comp_preimage]
 
 /-- The base change of an integral morphism is integral. -/
 instance isIntegralHom_baseChangeMap (hV : IsPullback a b (ν ≫ q) j)
-    (hW : IsPullback c d q j) [IsIntegralHom ν] : IsIntegralHom (baseChangeMap hV hW) :=
-  MorphismProperty.of_isPullback (P := @IsIntegralHom)
+    (hW : IsPullback c d q j) [AlgebraicGeometry.IsIntegralHom ν] : AlgebraicGeometry.IsIntegralHom (baseChangeMap hV hW) :=
+  MorphismProperty.of_isPullback (P := @AlgebraicGeometry.IsIntegralHom)
     (isPullback_baseChangeMap hV hW).flip ‹_›
 
 /-- The base change of a morphism which is an isomorphism over an open of its target is an
@@ -134,12 +136,12 @@ isomorphism over the base change of that open. -/
 theorem isIso_baseChangeMap_morphismRestrict (hV : IsPullback a b (ν ≫ q) j)
     (hW : IsPullback c d q j) (U : X.Opens) [IsIso (ν ∣_ U)] :
     IsIso (baseChangeMap hV hW ∣_ (c ⁻¹ᵁ U)) := by
-  have HR := Scheme.Hom.isPullback_resLE (isPullback_baseChangeMap hV hW) (US := U)
+  have HR := AlgebraicGeometry.Scheme.Hom.isPullback_resLE (isPullback_baseChangeMap hV hW) (US := U)
     (UT := ν ⁻¹ᵁ U) (UX := c ⁻¹ᵁ U) le_rfl le_rfl
     (UY := baseChangeMap hV hW ⁻¹ᵁ (c ⁻¹ᵁ U)) (by rw [baseChangeMap_preimage_preimage, inf_idem])
-  simpa only [Scheme.Hom.resLE_eq_morphismRestrict] using
-    MorphismProperty.of_isPullback (P := .isomorphisms Scheme) HR.flip
-      (by simpa only [Scheme.Hom.resLE_eq_morphismRestrict] using
+  simpa only [AlgebraicGeometry.Scheme.Hom.resLE_eq_morphismRestrict] using
+    MorphismProperty.of_isPullback (P := .isomorphisms AlgebraicGeometry.Scheme) HR.flip
+      (by simpa only [AlgebraicGeometry.Scheme.Hom.resLE_eq_morphismRestrict] using
         (inferInstance : IsIso (ν ∣_ U)))
 
 /-- A generic point of an irreducible component of a Noetherian space lies in every dense
@@ -153,26 +155,26 @@ private theorem mem_of_mem_genericPoints_of_dense {Z : Type u} [TopologicalSpace
   exact ((genericPoints.isGenericPoint ⟨x, hx⟩).specializes (hOC hyO)).mem_open U.isOpen hyU
 
 /-- An isomorphism of schemes bijects the generic points of irreducible components. -/
-private theorem bijOn_genericPoints_of_iso {A B : Scheme.{u}} (e : A ≅ B) :
+private theorem bijOn_genericPoints_of_iso {A B : AlgebraicGeometry.Scheme.{u}} (e : A ≅ B) :
     Set.BijOn e.hom (genericPoints A) (genericPoints B) :=
-  ⟨fun _ hx ↦ e.hom.isOpenEmbedding.mem_genericPoints hx,
+  ⟨fun _ hx ↦ (Topology.IsOpenEmbedding.mem_genericPoints e.hom.isOpenEmbedding hx),
     fun _ _ _ _ hxy ↦ e.hom.homeomorph.injective hxy,
-    fun y hy ↦ ⟨e.inv y, e.inv.isOpenEmbedding.mem_genericPoints hy, by simp⟩⟩
+    fun y hy ↦ ⟨e.inv y, (Topology.IsOpenEmbedding.mem_genericPoints e.inv.isOpenEmbedding hy), by simp⟩⟩
 
 /-- A morphism of Noetherian schemes which is an isomorphism over a dense open of its target,
 and whose preimage of that open is dense, is birational. -/
-private theorem isBirational_of_dense_isIso_morphismRestrict {A B : Scheme.{u}}
+private theorem isBirational_of_dense_isIso_morphismRestrict {A B : AlgebraicGeometry.Scheme.{u}}
     [NoetherianSpace A] [NoetherianSpace B] (f : A ⟶ B) (U : B.Opens)
     (hU : Dense (U : Set B)) (hpre : Dense (f ⁻¹' (U : Set B))) [IsIso (f ∣_ U)] :
     IsBirational f := by
   have hval (z : A) (hz : z ∈ f ⁻¹ᵁ U) : ((f ∣_ U) ⟨z, hz⟩).val = f z :=
-    congrArg (fun g : (f ⁻¹ᵁ U).toScheme ⟶ B ↦ g ⟨z, hz⟩) (morphismRestrict_ι f U)
+    congrArg (fun g : (f ⁻¹ᵁ U).toScheme ⟶ B ↦ g ⟨z, hz⟩) (AlgebraicGeometry.morphismRestrict_ι f U)
   have hmem {x : A} (hx : x ∈ genericPoints A) : x ∈ f ⁻¹ᵁ U :=
     mem_of_mem_genericPoints_of_dense (f ⁻¹ᵁ U) hpre hx
   have hgen {x : A} (hx : x ∈ genericPoints A) : f x ∈ genericPoints B := by
-    have H := U.ι.isOpenEmbedding.mem_genericPoints
+    have H := (Topology.IsOpenEmbedding.mem_genericPoints U.ι.isOpenEmbedding
       ((bijOn_genericPoints_of_iso (asIso (f ∣_ U))).mapsTo
-        ((f ⁻¹ᵁ U).ι.isOpenEmbedding.mem_genericPoints_of_image (x := ⟨x, hmem hx⟩) hx))
+        ((Topology.IsOpenEmbedding.mem_genericPoints_of_image (f ⁻¹ᵁ U).ι.isOpenEmbedding (x := ⟨x, hmem hx⟩) hx))))
     change ((f ∣_ U) ⟨x, hmem hx⟩).val ∈ genericPoints B at H
     rwa [← hval x (hmem hx)]
   refine isBirational_of_bijOn_of_isIso_stalkMap _ ⟨fun _ ↦ hgen, fun x hx y hy hxy ↦ ?_,
@@ -182,12 +184,12 @@ private theorem isBirational_of_dense_isIso_morphismRestrict {A B : Scheme.{u}}
     exact congrArg Subtype.val ((f ∣_ U).homeomorph.injective he)
   · have hyU := mem_of_mem_genericPoints_of_dense U hU hy
     obtain ⟨x, hx, he⟩ := (bijOn_genericPoints_of_iso (asIso (f ∣_ U))).surjOn
-      (U.ι.isOpenEmbedding.mem_genericPoints_of_image (x := (⟨y, hyU⟩ : U.toScheme)) hy)
-    exact ⟨x.val, (f ⁻¹ᵁ U).ι.isOpenEmbedding.mem_genericPoints hx,
+      ((Topology.IsOpenEmbedding.mem_genericPoints_of_image U.ι.isOpenEmbedding (x := (⟨y, hyU⟩ : U.toScheme)) hy))
+    exact ⟨x.val, (Topology.IsOpenEmbedding.mem_genericPoints (f ⁻¹ᵁ U).ι.isOpenEmbedding hx),
       (hval x.val x.property).symm.trans (congrArg Subtype.val he)⟩
   · exact (MorphismProperty.arrow_mk_iso_iff (P := .isomorphisms _)
-      (morphismRestrictStalkMap f U ⟨x, hmem hx⟩)).mp
-        (((isIso_iff_isIso_stalkMap (f ∣_ U)).mp inferInstance).2 _)
+      (AlgebraicGeometry.morphismRestrictStalkMap f U ⟨x, hmem hx⟩)).mp
+        (((AlgebraicGeometry.isIso_iff_isIso_stalkMap (f ∣_ U)).mp inferInstance).2 _)
 
 /-- The base change of a morphism which is an isomorphism over a dense open of its target, with
 dense preimage, is birational, provided both base-change projections are open. -/
@@ -207,28 +209,28 @@ end BaseChangeMap
 
 section Composition
 
-variable {X T T₁ V W : Scheme.{u}} {q : X ⟶ T₁} {j : T ⟶ T₁}
+variable {X T T₁ V W : AlgebraicGeometry.Scheme.{u}} {q : X ⟶ T₁} {j : T ⟶ T₁}
 
 /-- The base change of the normalization of a reduced scheme along a morphism whose two
 projections are open is birational, provided the normalization is locally of finite type. -/
-theorem isBirational_baseChangeMap_normalization [IsReduced X] [NoetherianSpace X]
+theorem isBirational_baseChangeMap_normalization [AlgebraicGeometry.IsReduced X] [NoetherianSpace X]
     (hX : ∀ U : X.Opens, IsCompact (U : Set X) → (irreducibleComponents U).Finite)
-    [NoetherianSpace (X.normalizationScheme hX)] [LocallyOfFiniteType (X.normalization hX)]
-    {a : V ⟶ X.normalizationScheme hX} {b : V ⟶ T}
-    (hV : IsPullback a b (X.normalization hX ≫ q) j)
+    [NoetherianSpace ((AlgebraicGeometry.Scheme.normalizationScheme X hX))] [AlgebraicGeometry.LocallyOfFiniteType ((AlgebraicGeometry.Scheme.normalization X hX))]
+    {a : V ⟶ (AlgebraicGeometry.Scheme.normalizationScheme X hX)} {b : V ⟶ T}
+    (hV : IsPullback a b ((AlgebraicGeometry.Scheme.normalization X hX) ≫ q) j)
     {c : W ⟶ X} {d : W ⟶ T} (hW : IsPullback c d q j)
     [NoetherianSpace V] [NoetherianSpace W] (hc : IsOpenMap c) (ha : IsOpenMap a) :
     IsBirational (baseChangeMap hV hW) := by
   have : Finite (irreducibleComponents X) :=
     NoetherianSpace.finite_irreducibleComponents.to_subtype
-  have : Finite (irreducibleComponents (X.normalizationScheme hX)) :=
+  have : Finite (irreducibleComponents ((AlgebraicGeometry.Scheme.normalizationScheme X hX))) :=
     NoetherianSpace.finite_irreducibleComponents.to_subtype
-  have hnu : IsBirational (X.normalization hX) := X.isBirational_normalization hX
+  have hnu : IsBirational ((AlgebraicGeometry.Scheme.normalization X hX)) := (AlgebraicGeometry.Scheme.isBirational_normalization X hX)
   obtain ⟨U, hU, hiso⟩ := exists_dense_open_isIso_morphismRestrict_of_isIntegralHom
-    (X.normalization hX) hnu (Or.inl ⟨inferInstance, inferInstance⟩)
+    ((AlgebraicGeometry.Scheme.normalization X hX)) hnu (Or.inl ⟨inferInstance, inferInstance⟩)
   refine isBirational_baseChangeMap hV hW hc ha U hU
     ((dense_iff_closure_eq.mpr
-      (genericPoints.closure (α := X.normalizationScheme hX))).mono fun z hz ↦ ?_)
+      (genericPoints.closure (α := (AlgebraicGeometry.Scheme.normalizationScheme X hX)))).mono fun z hz ↦ ?_)
   exact mem_of_mem_genericPoints_of_dense U hU (hnu.bijOn.mapsTo hz)
 
 /-- **Taking the normalized base change commutes with composition.** Let `X` be a scheme over
@@ -238,8 +240,8 @@ If the induced morphism `V ⟶ W` is birational over every quasi-compact open of
 normalization of `W` is a normalization of `V`. -/
 theorem exists_normalizationScheme_iso_baseChangeMap_normalization
     (hX : ∀ U : X.Opens, IsCompact (U : Set X) → (irreducibleComponents U).Finite)
-    {a : V ⟶ X.normalizationScheme hX} {b : V ⟶ T}
-    (hV : IsPullback a b (X.normalization hX ≫ q) j)
+    {a : V ⟶ (AlgebraicGeometry.Scheme.normalizationScheme X hX)} {b : V ⟶ T}
+    (hV : IsPullback a b ((AlgebraicGeometry.Scheme.normalization X hX) ≫ q) j)
     {c : W ⟶ X} {d : W ⟶ T} (hW : IsPullback c d q j)
     (hWfin : ∀ U : W.Opens, IsCompact (U : Set W) → (irreducibleComponents U).Finite)
     (hcomponents : ∀ U : W.Opens, IsCompact (U : Set W) →
@@ -247,10 +249,10 @@ theorem exists_normalizationScheme_iso_baseChangeMap_normalization
     (hbirational : ∀ U : W.Opens, IsCompact (U : Set W) →
       IsBirational (baseChangeMap hV hW ∣_ U)) :
     ∃ (hVfin : ∀ U : V.Opens, IsCompact (U : Set V) → (irreducibleComponents U).Finite)
-      (g : W.normalizationScheme hWfin ⟶ V)
-      (e : W.normalizationScheme hWfin ≅ V.normalizationScheme hVfin),
-      g ≫ baseChangeMap hV hW = W.normalization hWfin ∧
-        e.hom ≫ V.normalization hVfin = g :=
+      (g : (AlgebraicGeometry.Scheme.normalizationScheme W hWfin) ⟶ V)
+      (e : (AlgebraicGeometry.Scheme.normalizationScheme W hWfin) ≅ (AlgebraicGeometry.Scheme.normalizationScheme V hVfin)),
+      g ≫ baseChangeMap hV hW = (AlgebraicGeometry.Scheme.normalization W hWfin) ∧
+        e.hom ≫ (AlgebraicGeometry.Scheme.normalization V hVfin) = g :=
   exists_normalizationFactorization_of_integral_of_birational hWfin _ hcomponents hbirational
 
 /-- **Taking the normalized base change commutes with composition**, for locally Noetherian
@@ -258,42 +260,42 @@ base changes. The finiteness conditions on irreducible components are automatic,
 birationality over every quasi-compact open follows from birationality. -/
 theorem exists_normalizationScheme_iso_baseChangeMap_normalization_of_isBirational
     (hX : ∀ U : X.Opens, IsCompact (U : Set X) → (irreducibleComponents U).Finite)
-    {a : V ⟶ X.normalizationScheme hX} {b : V ⟶ T}
-    (hV : IsPullback a b (X.normalization hX ≫ q) j)
+    {a : V ⟶ (AlgebraicGeometry.Scheme.normalizationScheme X hX)} {b : V ⟶ T}
+    (hV : IsPullback a b ((AlgebraicGeometry.Scheme.normalization X hX) ≫ q) j)
     {c : W ⟶ X} {d : W ⟶ T} (hW : IsPullback c d q j)
-    [IsLocallyNoetherian V] [IsLocallyNoetherian W]
+    [AlgebraicGeometry.IsLocallyNoetherian V] [AlgebraicGeometry.IsLocallyNoetherian W]
     (hbirational : IsBirational (baseChangeMap hV hW)) :
-    ∃ (g : W.normalizationScheme (finite_irreducibleComponents_of_isCompact W) ⟶ V)
-      (e : W.normalizationScheme (finite_irreducibleComponents_of_isCompact W) ≅
-        V.normalizationScheme (finite_irreducibleComponents_of_isCompact V)),
+    ∃ (g : (AlgebraicGeometry.Scheme.normalizationScheme W (finite_irreducibleComponents_of_isCompact W)) ⟶ V)
+      (e : (AlgebraicGeometry.Scheme.normalizationScheme W (finite_irreducibleComponents_of_isCompact W)) ≅
+        (AlgebraicGeometry.Scheme.normalizationScheme V (finite_irreducibleComponents_of_isCompact V))),
       g ≫ baseChangeMap hV hW =
-          W.normalization (finite_irreducibleComponents_of_isCompact W) ∧
-        e.hom ≫ V.normalization (finite_irreducibleComponents_of_isCompact V) = g := by
+          (AlgebraicGeometry.Scheme.normalization W (finite_irreducibleComponents_of_isCompact W)) ∧
+        e.hom ≫ (AlgebraicGeometry.Scheme.normalization V (finite_irreducibleComponents_of_isCompact V)) = g := by
   obtain ⟨_, g, e, hg, he⟩ :=
     exists_normalizationScheme_iso_baseChangeMap_normalization hX hV hW
       (finite_irreducibleComponents_of_isCompact W)
       (fun U hU ↦ finite_irreducibleComponents_of_isCompact V _
-        (QuasiCompact.isCompact_preimage _ U.is_open' hU))
+        (AlgebraicGeometry.QuasiCompact.isCompact_preimage _ U.is_open' hU))
       fun U _ ↦ hbirational.morphismRestrict U
   exact ⟨g, e, hg, he⟩
 
 /-- **Taking the normalized base change commutes with composition**, for the normalization of a
 reduced Noetherian scheme base-changed along a morphism whose two projections are open. -/
 theorem exists_normalizationScheme_iso_baseChangeMap_normalization_of_isOpenMap
-    [IsReduced X] [NoetherianSpace X]
+    [AlgebraicGeometry.IsReduced X] [NoetherianSpace X]
     (hX : ∀ U : X.Opens, IsCompact (U : Set X) → (irreducibleComponents U).Finite)
-    [NoetherianSpace (X.normalizationScheme hX)] [LocallyOfFiniteType (X.normalization hX)]
-    {a : V ⟶ X.normalizationScheme hX} {b : V ⟶ T}
-    (hV : IsPullback a b (X.normalization hX ≫ q) j)
+    [NoetherianSpace ((AlgebraicGeometry.Scheme.normalizationScheme X hX))] [AlgebraicGeometry.LocallyOfFiniteType ((AlgebraicGeometry.Scheme.normalization X hX))]
+    {a : V ⟶ (AlgebraicGeometry.Scheme.normalizationScheme X hX)} {b : V ⟶ T}
+    (hV : IsPullback a b ((AlgebraicGeometry.Scheme.normalization X hX) ≫ q) j)
     {c : W ⟶ X} {d : W ⟶ T} (hW : IsPullback c d q j)
-    [NoetherianSpace V] [NoetherianSpace W] [IsLocallyNoetherian V] [IsLocallyNoetherian W]
+    [NoetherianSpace V] [NoetherianSpace W] [AlgebraicGeometry.IsLocallyNoetherian V] [AlgebraicGeometry.IsLocallyNoetherian W]
     (hc : IsOpenMap c) (ha : IsOpenMap a) :
-    ∃ (g : W.normalizationScheme (finite_irreducibleComponents_of_isCompact W) ⟶ V)
-      (e : W.normalizationScheme (finite_irreducibleComponents_of_isCompact W) ≅
-        V.normalizationScheme (finite_irreducibleComponents_of_isCompact V)),
+    ∃ (g : (AlgebraicGeometry.Scheme.normalizationScheme W (finite_irreducibleComponents_of_isCompact W)) ⟶ V)
+      (e : (AlgebraicGeometry.Scheme.normalizationScheme W (finite_irreducibleComponents_of_isCompact W)) ≅
+        (AlgebraicGeometry.Scheme.normalizationScheme V (finite_irreducibleComponents_of_isCompact V))),
       g ≫ baseChangeMap hV hW =
-          W.normalization (finite_irreducibleComponents_of_isCompact W) ∧
-        e.hom ≫ V.normalization (finite_irreducibleComponents_of_isCompact V) = g :=
+          (AlgebraicGeometry.Scheme.normalization W (finite_irreducibleComponents_of_isCompact W)) ∧
+        e.hom ≫ (AlgebraicGeometry.Scheme.normalization V (finite_irreducibleComponents_of_isCompact V)) = g :=
   exists_normalizationScheme_iso_baseChangeMap_normalization_of_isBirational hX hV hW
     (isBirational_baseChangeMap_normalization hX hV hW hc ha)
 
@@ -306,11 +308,11 @@ end NormalizedBaseChange
 /-- **A quasi-compact scheme locally of finite type over a Noetherian ring is a Noetherian
 space.** It is locally Noetherian and compact, hence Noetherian. -/
 theorem noetherianSpace_of_locallyOfFiniteType {R : Type u} [CommRing R] [IsNoetherianRing R]
-    {X : Scheme.{u}} (f : X ⟶ Spec (.of R)) [LocallyOfFiniteType f] [QuasiCompact f] :
+    {X : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ AlgebraicGeometry.Spec (.of R)) [AlgebraicGeometry.LocallyOfFiniteType f] [AlgebraicGeometry.QuasiCompact f] :
     NoetherianSpace X :=
-  have : IsLocallyNoetherian X := LocallyOfFiniteType.isLocallyNoetherian f
-  have : CompactSpace X := QuasiCompact.compactSpace_of_compactSpace f
-  have : IsNoetherian X := IsNoetherian.mk
+  have : AlgebraicGeometry.IsLocallyNoetherian X := AlgebraicGeometry.LocallyOfFiniteType.isLocallyNoetherian f
+  have : CompactSpace X := AlgebraicGeometry.QuasiCompact.compactSpace_of_compactSpace f
+  have : AlgebraicGeometry.IsNoetherian X := AlgebraicGeometry.IsNoetherian.mk
   inferInstance
 
 namespace NormalizedBaseChange
@@ -318,13 +320,13 @@ namespace NormalizedBaseChange
 /-- A base change of a quasi-compact scheme locally of finite type over a Noetherian ring, along a
 morphism of Noetherian rings, is a Noetherian space and locally Noetherian. -/
 private theorem noetherianSpace_isLocallyNoetherian_of_isPullback {A B : Type u} [CommRing A]
-    [IsNoetherianRing A] [CommRing B] [IsNoetherianRing B] {P Q : Scheme.{u}}
-    (p : P ⟶ Spec (.of A)) [LocallyOfFiniteType p] [QuasiCompact p] {x : Q ⟶ P}
-    {y : Q ⟶ Spec (.of B)} {j : Spec (.of B) ⟶ Spec (.of A)} (h : IsPullback x y p j) :
-    NoetherianSpace Q ∧ IsLocallyNoetherian Q :=
-  have _ : LocallyOfFiniteType y := MorphismProperty.IsStableUnderBaseChange.of_isPullback h ‹_›
-  have _ : QuasiCompact y := MorphismProperty.IsStableUnderBaseChange.of_isPullback h ‹_›
-  ⟨noetherianSpace_of_locallyOfFiniteType y, LocallyOfFiniteType.isLocallyNoetherian y⟩
+    [IsNoetherianRing A] [CommRing B] [IsNoetherianRing B] {P Q : AlgebraicGeometry.Scheme.{u}}
+    (p : P ⟶ AlgebraicGeometry.Spec (.of A)) [AlgebraicGeometry.LocallyOfFiniteType p] [AlgebraicGeometry.QuasiCompact p] {x : Q ⟶ P}
+    {y : Q ⟶ AlgebraicGeometry.Spec (.of B)} {j : AlgebraicGeometry.Spec (.of B) ⟶ AlgebraicGeometry.Spec (.of A)} (h : IsPullback x y p j) :
+    NoetherianSpace Q ∧ AlgebraicGeometry.IsLocallyNoetherian Q :=
+  have _ : AlgebraicGeometry.LocallyOfFiniteType y := MorphismProperty.IsStableUnderBaseChange.of_isPullback h ‹_›
+  have _ : AlgebraicGeometry.QuasiCompact y := MorphismProperty.IsStableUnderBaseChange.of_isPullback h ‹_›
+  ⟨noetherianSpace_of_locallyOfFiniteType y, AlgebraicGeometry.LocallyOfFiniteType.isLocallyNoetherian y⟩
 
 /-- **Taking the normalized base change commutes with composition**, for a reduced scheme
 quasi-compact and locally of finite type over a Noetherian ring whose normalization is finite,
@@ -337,35 +339,36 @@ quasi-compact and locally of finite type over `Spec B`, and the normalization is
 `Spec A` because it is finite. -/
 theorem exists_normalizationScheme_iso_baseChangeMap_normalization_of_isNoetherianRing
     {A B : Type u} [CommRing A] [IsNoetherianRing A] [CommRing B] [IsNoetherianRing B]
-    [Algebra A B] {X V W : Scheme.{u}} (q : X ⟶ Spec (.of A)) [IsReduced X]
-    [LocallyOfFiniteType q] [QuasiCompact q]
+    [Algebra A B] {X V W : AlgebraicGeometry.Scheme.{u}} (q : X ⟶ AlgebraicGeometry.Spec (.of A)) [AlgebraicGeometry.IsReduced X]
+    [AlgebraicGeometry.LocallyOfFiniteType q] [AlgebraicGeometry.QuasiCompact q]
     (hX : ∀ U : X.Opens, IsCompact (U : Set X) → (irreducibleComponents U).Finite)
-    (hfin : IsFinite (X.normalization hX))
-    {a : V ⟶ X.normalizationScheme hX} {b : V ⟶ Spec (.of B)}
-    (hV : IsPullback a b (X.normalization hX ≫ q)
-      (Spec.map (CommRingCat.ofHom (algebraMap A B))))
-    {c : W ⟶ X} {d : W ⟶ Spec (.of B)}
-    (hW : IsPullback c d q (Spec.map (CommRingCat.ofHom (algebraMap A B))))
+    (hfin : AlgebraicGeometry.IsFinite ((AlgebraicGeometry.Scheme.normalization X hX)))
+    {a : V ⟶ (AlgebraicGeometry.Scheme.normalizationScheme X hX)} {b : V ⟶ AlgebraicGeometry.Spec (.of B)}
+    (hV : IsPullback a b ((AlgebraicGeometry.Scheme.normalization X hX) ≫ q)
+      (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap A B))))
+    {c : W ⟶ X} {d : W ⟶ AlgebraicGeometry.Spec (.of B)}
+    (hW : IsPullback c d q (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap A B))))
     (hc : IsOpenMap c.base) (ha : IsOpenMap a.base) :
-    letI : LocallyOfFiniteType d :=
+    letI : AlgebraicGeometry.LocallyOfFiniteType d :=
       MorphismProperty.IsStableUnderBaseChange.of_isPullback hW inferInstance
-    letI : IsLocallyNoetherian W := LocallyOfFiniteType.isLocallyNoetherian d
-    letI : LocallyOfFiniteType b :=
+    letI : AlgebraicGeometry.IsLocallyNoetherian W := AlgebraicGeometry.LocallyOfFiniteType.isLocallyNoetherian d
+    letI : AlgebraicGeometry.LocallyOfFiniteType b :=
       MorphismProperty.IsStableUnderBaseChange.of_isPullback hV inferInstance
-    letI : IsLocallyNoetherian V := LocallyOfFiniteType.isLocallyNoetherian b
-    ∃ (g : W.normalizationScheme (finite_irreducibleComponents_of_isCompact W) ⟶ V)
-      (e : W.normalizationScheme (finite_irreducibleComponents_of_isCompact W) ≅
-        V.normalizationScheme (finite_irreducibleComponents_of_isCompact V)),
+    letI : AlgebraicGeometry.IsLocallyNoetherian V := AlgebraicGeometry.LocallyOfFiniteType.isLocallyNoetherian b
+    ∃ (g : (AlgebraicGeometry.Scheme.normalizationScheme W (finite_irreducibleComponents_of_isCompact W)) ⟶ V)
+      (e : (AlgebraicGeometry.Scheme.normalizationScheme W (finite_irreducibleComponents_of_isCompact W)) ≅
+        (AlgebraicGeometry.Scheme.normalizationScheme V (finite_irreducibleComponents_of_isCompact V))),
       g ≫ baseChangeMap hV hW =
-          W.normalization (finite_irreducibleComponents_of_isCompact W) ∧
-        e.hom ≫ V.normalization (finite_irreducibleComponents_of_isCompact V) = g := by
+          (AlgebraicGeometry.Scheme.normalization W (finite_irreducibleComponents_of_isCompact W)) ∧
+        e.hom ≫ (AlgebraicGeometry.Scheme.normalization V (finite_irreducibleComponents_of_isCompact V)) = g := by
   obtain ⟨_, _⟩ := noetherianSpace_isLocallyNoetherian_of_isPullback q hW
-  obtain ⟨_, _⟩ := noetherianSpace_isLocallyNoetherian_of_isPullback (X.normalization hX ≫ q) hV
+  obtain ⟨_, _⟩ := noetherianSpace_isLocallyNoetherian_of_isPullback ((AlgebraicGeometry.Scheme.normalization X hX) ≫ q) hV
   have _ : NoetherianSpace X := noetherianSpace_of_locallyOfFiniteType q
-  have _ : NoetherianSpace (X.normalizationScheme hX) :=
-    noetherianSpace_of_locallyOfFiniteType (X.normalization hX ≫ q)
+  have _ : NoetherianSpace ((AlgebraicGeometry.Scheme.normalizationScheme X hX)) :=
+    noetherianSpace_of_locallyOfFiniteType ((AlgebraicGeometry.Scheme.normalization X hX) ≫ q)
   exact exists_normalizationScheme_iso_baseChangeMap_normalization_of_isOpenMap hX hV hW hc ha
 
 end NormalizedBaseChange
 
 end AlgebraicGeometry
+end Stacks

@@ -34,11 +34,12 @@ constant functor at `L(Z)`. Mathlib has no zero object on `FilteredObject C I` e
 `zeroFiltered` is the zero object of `C` with the constant filtration by itself.
 -/
 
+namespace Stacks
 @[expose] public section
 
 universe w v u
 
-open CategoryTheory Limits Opposite HomologicalComplex
+open _root_.CategoryTheory Limits Opposite _root_.HomologicalComplex
 
 variable {𝒜 : Type u} [Category.{v} 𝒜] [Abelian 𝒜]
 
@@ -48,6 +49,7 @@ section FilteredAcyclicKernel
 universe v' v'' u' u''
 
 namespace CochainComplex
+open scoped _root_.CochainComplex
 
 namespace filteredAcyclicKernel
 
@@ -135,9 +137,9 @@ private noncomputable def zeroFiltered : FilteredObject C I where
 
 private theorem isZero_zeroFiltered : IsZero (zeroFiltered C I) :=
   ⟨fun _ => ⟨⟨⟨FilteredObject.homMk 0 (fun _ => 0) (by simp)⟩,
-      fun _ => by ext; exact (isZero_zero C).eq_of_src _ _⟩⟩,
+      fun _ => by ext; exact (Limits.isZero_zero C).eq_of_src _ _⟩⟩,
     fun _ => ⟨⟨⟨FilteredObject.homMk 0 (fun _ => 0) (by simp)⟩,
-      fun _ => by ext; exact (isZero_zero C).eq_of_tgt _ _⟩⟩⟩
+      fun _ => by ext; exact (Limits.isZero_zero C).eq_of_tgt _ _⟩⟩⟩
 
 end ZeroFiltered
 
@@ -148,21 +150,21 @@ section GradedPiece
 variable {A : Type u} [Category.{v} A] [Abelian A]
 
 private theorem isZero_gradedPiece_zeroFiltered (p : ℤ) :
-    IsZero ((FilteredObject.gr p).obj
+    IsZero ((CategoryTheory.FilteredObject.gr p).obj
       (zeroFiltered (CochainComplex A ℤ) ℤᵒᵖ)) :=
-  FilteredObject.isZero_gr_obj_of_isZero _ le_rfl (isZero_zero _)
+  CategoryTheory.FilteredObject.isZero_gr_obj_of_isZero _ le_rfl (Limits.isZero_zero _)
 
 /-- A filtered complex is filtered acyclic exactly when every `H^n(gr^p K)` vanishes. -/
 private theorem filteredAcyclic_iff (K : FilteredObject (CochainComplex A ℤ) ℤᵒᵖ) :
     filteredAcyclic A K ↔ ∀ p n : ℤ,
-      IsZero (((FilteredObject.gr p).obj K).homology n) := by
+      IsZero (((CategoryTheory.FilteredObject.gr p).obj K).homology n) := by
   simp [filteredAcyclic, HomologicalComplex.acyclic_iff,
     HomologicalComplex.exactAt_iff_isZero_homology]
 
 /-- The family of functors `H^n ∘ gr^p` on filtered cochain complexes. -/
 private noncomputable abbrev grHomology (p n : ℤ) :
     FilteredObject (CochainComplex A ℤ) ℤᵒᵖ ⥤ A :=
-  FilteredObject.gr p ⋙
+  CategoryTheory.FilteredObject.gr p ⋙
     HomologicalComplex.homologyFunctor A (ComplexShape.up ℤ) n
 
 /-- A morphism of filtered complexes is a filtered quasi-isomorphism exactly when `H^n ∘ gr^p`
@@ -222,7 +224,7 @@ public theorem kernel_eq_filteredAcyclic_and_filteredQuasiIso_eq_inverseImage_is
         L.kernel = filteredAcyclic A ∧
           filteredQuasiIso A = (MorphismProperty.isomorphisms D).inverseImage L) ∧
       (∀ p n : ℤ, (filteredQuasiIso A).IsInvertedBy
-        (FilteredObject.gr p ⋙
+        (CategoryTheory.FilteredObject.gr p ⋙
           HomologicalComplex.homologyFunctor A (ComplexShape.up ℤ) n)) := by
   have hretract : (filteredAcyclic A).IsStableUnderRetracts := by
     refine ⟨fun {X Y} r hY => (filteredAcyclic_iff' X).mpr fun p n => ?_⟩
@@ -263,3 +265,4 @@ end CochainComplex
 end FilteredAcyclicKernel
 
 end
+end Stacks

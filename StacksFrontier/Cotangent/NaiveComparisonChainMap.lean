@@ -137,13 +137,15 @@ resolution at a simplex.
 * [Stacks Project, Tag 08R9](https://stacks.math.columbia.edu/tag/08R9)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory Opposite Simplicial TensorProduct AlgebraicTopology
+open _root_.CategoryTheory Opposite Simplicial TensorProduct _root_.AlgebraicTopology
 
 universe u v
 
 namespace CommAlgCat
+open scoped _root_.CommAlgCat
 
 variable (A : Type u) [CommRing A] (B : CommAlgCat.{max u v} A)
 
@@ -374,3 +376,4 @@ theorem isIso_comparisonDegreeZero : IsIso (comparisonDegreeZero A B) := by
 end CommAlgCat
 
 end
+end Stacks

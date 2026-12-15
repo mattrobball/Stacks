@@ -50,7 +50,7 @@ namespace AlgebraicGeometry.Scheme.Modules
 
 /-- The free sheaf of modules on an open `U` of a scheme, compared across the equivalence
 between sheaves of modules over the localized site and sheaves of modules on `U`. -/
-private def freeOverIso (X : Scheme.{u}) (U : X.Opens) (I : Type u) :
+private def _root_.Stacks.AlgebraicGeometry.Scheme.Modules.freeOverIso (X : Scheme.{u}) (U : X.Opens) (I : Type u) :
     SheafOfModules.free (R := ((U : Scheme).ringCatSheaf)) I ≅
       (Scheme.Modules.overEquiv U).functor.obj
         (SheafOfModules.free (R := X.ringCatSheaf.over U) I) := by
@@ -62,9 +62,9 @@ private def freeOverIso (X : Scheme.{u}) (U : X.Opens) (I : Type u) :
 /-- Finite local freeness of rank `r` for a sheaf of modules on a scheme, stated through local
 generators over a covering of the terminal object, implies it stated through a trivializing
 open around each point. -/
-theorem isFiniteLocallyFreeOfRank_of_sheafOfModules {X : Scheme.{u}} (F : X.Modules) (r : ℕ)
-    (h : SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} F r) :
-    Scheme.Modules.IsFiniteLocallyFreeOfRank F r := by
+theorem _root_.Stacks.AlgebraicGeometry.Scheme.Modules.isFiniteLocallyFreeOfRank_of_sheafOfModules {X : Scheme.{u}} (F : X.Modules) (r : ℕ)
+    (h : Stacks.AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} F r) :
+    Stacks.AlgebraicGeometry.Scheme.Modules.IsFiniteLocallyFreeOfRank F r := by
   classical
   obtain ⟨q, hfree, hrank⟩ := h.exists_isFiniteLocallyFreeOfRankData
   intro x
@@ -75,7 +75,7 @@ theorem isFiniteLocallyFreeOfRank_of_sheafOfModules {X : Scheme.{u}} (F : X.Modu
       SheafOfModules.free (q.generators i).I :=
     ((Scheme.Modules.overFunctorEquiv (q.X i)).app F).symm ≪≫
       (Scheme.Modules.overEquiv (q.X i)).functor.mapIso (asIso (q.generators i).π).symm ≪≫
-      (freeOverIso X (q.X i) (q.generators i).I).symm
+      (Stacks.AlgebraicGeometry.Scheme.Modules.freeOverIso X (q.X i) (q.generators i).I).symm
   exact ⟨q.X i, hi, ⟨eLocal ≪≫ (SheafOfModules.freeFunctor
     (R := (Scheme.Opens.toScheme (q.X i)).ringCatSheaf)).mapIso
       ((hrank i).some.trans Equiv.ulift.symm).toIso⟩⟩
@@ -111,11 +111,11 @@ theorem isTrivial_of_isInvertible_spec (R : Type u) [CommRing R]
       (ModuleCat.of R (moduleSpecΓFunctor.obj L)) ≅ L := @asIso _ _ _ _ L.fromTildeΓ hiso
   have hL := (Stacks.SheafOfModules.Scheme.isInvertible_iff_isFiniteLocallyFreeOfRank_one
     _ L).1 ‹_›
-  have hpt : Scheme.Modules.IsFiniteLocallyFreeOfRank
+  have hpt : AlgebraicGeometry.Scheme.Modules.IsFiniteLocallyFreeOfRank
       (tilde (R := CommRingCat.of R) (ModuleCat.of R (moduleSpecΓFunctor.obj L))) 1 := by
     intro x
     obtain ⟨U, hxU, ⟨φ⟩⟩ :=
-      Scheme.Modules.isFiniteLocallyFreeOfRank_of_sheafOfModules L 1 hL x
+      AlgebraicGeometry.Scheme.Modules.isFiniteLocallyFreeOfRank_of_sheafOfModules L 1 hL x
     exact ⟨U, hxU, ⟨(Scheme.Modules.restrictFunctor (Scheme.Opens.ι U)).mapIso e ≪≫ φ⟩⟩
   have : Module.Invertible R (moduleSpecΓFunctor.obj L) :=
     invertible_of_isFiniteLocallyFreeOfRank_one

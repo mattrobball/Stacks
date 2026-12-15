@@ -71,16 +71,18 @@ development of two readings of [Stacks Project, Tag 03G8].
   identification is an input of.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 open Stacks.Sheaves.ToposPullback Stacks.Sheaves.ToposPushforward
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-! ### Extensionality of the sections of an iterated direct image -/
 
@@ -179,12 +181,12 @@ theorem app_structureSharpThroughThickeningAt_eq_of_thickeningLiftChartHom
         (structureSharpThroughThickening B S hS Z c).hom.app (op V)
           ((structureSharpRingInverseImage B S hS r).hom.app (op V) s))
     (Q : SmallEtale B S hS W.obj)
-    (hQaff : IsAffine ((BigFppfOver.toScheme B S hS).obj
+    (hQaff : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj
       ((SmallEtale.toOver B S hS W.obj).obj Q)))
     (V' : SmallEtale B S hS W''.obj)
     (qq : (SmallEtale.toOver B S hS W.obj).obj Q ⟶ (SmallEtale.toOver B S hS W''.obj).obj V')
     (hqq : yoneda.map qq ≫ V'.obj.hom = Q.obj.hom ≫ r.hom)
-    (hV'aff : IsAffine ((BigFppfOver.toScheme B S hS).obj
+    (hV'aff : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj
       ((SmallEtale.toOver B S hS W''.obj).obj V')))
     (hchart : ∀ (j : StructuredArrow (op (chartBaseChange B S hS c Q))
           (comparisonFunctor B S hS X).op)
@@ -229,7 +231,7 @@ theorem structureSharpThroughThickeningAt_eq_of_thickeningLiftChartHom
         (structureSharpThroughThickening B S hS Z c).hom.app (op V)
           ((structureSharpRingInverseImage B S hS r).hom.app (op V) s))
     (hchart : ∀ (Q : SmallEtale B S hS W.obj)
-        (_hQaff : IsAffine ((BigFppfOver.toScheme B S hS).obj
+        (_hQaff : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj
           ((SmallEtale.toOver B S hS W.obj).obj Q)))
         (j : StructuredArrow (op (chartBaseChange B S hS c Q))
           (comparisonFunctor B S hS X).op)
@@ -273,3 +275,4 @@ end Identify
 end AlgebraicGeometry.Space
 
 end
+end Stacks

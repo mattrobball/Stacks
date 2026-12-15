@@ -60,9 +60,10 @@ its registration sits on `AlgebraicGeometry.Stack.hasFlatBaseChangePropertySheaf
 * [Stacks Project, Tag 076Z](https://stacks.math.columbia.edu/tag/076Z)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open AlgebraicGeometry CategoryTheory
+open _root_.AlgebraicGeometry _root_.CategoryTheory
 
 universe u t s
 
@@ -99,10 +100,11 @@ theorem isStableUnderSmoothPullback_flatBaseChangePropertyRule :
       (flatBaseChangePropertyRule B E h S hS) :=
   fun {_ 𝒳} g _ F hF =>
     hasFlatBaseChangePropertyUnivLE_modulePresheafPullback.{u, u + 1, u, u + 1, u, u + 1}
-      B E h S hS 𝒳.val.val.p 𝒳.val.isFiberedInGroupoids (CatFiberedInGroupoids.homFunctor g.hom)
+      B E h S hS 𝒳.val.val.p 𝒳.val.isFiberedInGroupoids (CategoryTheory.CatFiberedInGroupoids.homFunctor g.hom)
       (isFiberedInGroupoids_homFunctor_comp B S hS g.hom)
       (isFibredOneMorphism_homFunctor_comp B S hS g.hom) F.val F.isSheaf hF
 
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

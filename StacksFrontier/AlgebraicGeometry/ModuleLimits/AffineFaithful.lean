@@ -103,9 +103,9 @@ theorem exists_isFinitePresentation_pullback_iso_of_map
       ∃ (j : I) (e : j ⟶ i) (φj : (Scheme.Modules.pullback (D.map e)).obj F ⟶
         (Scheme.Modules.pullback (D.map e)).obj G),
         (Scheme.Modules.pullback (c.π.app j)).map φj ≫
-            (pullbackComp (c.π.app j) (D.map e)).hom.app G ≫
+            (AlgebraicGeometry.Scheme.Modules.pullbackComp (c.π.app j) (D.map e)).hom.app G ≫
             (pullbackCongr (c.w e)).hom.app G =
-          (pullbackComp (c.π.app j) (D.map e)).hom.app F ≫
+          (AlgebraicGeometry.Scheme.Modules.pullbackComp (c.π.app j) (D.map e)).hom.app F ≫
             (pullbackCongr (c.w e)).hom.app F ≫ φ)
     (F : c.pt.Modules) [F.IsFinitePresentation] :
     ∃ (i : I) (Fᵢ : (D.obj i).Modules),

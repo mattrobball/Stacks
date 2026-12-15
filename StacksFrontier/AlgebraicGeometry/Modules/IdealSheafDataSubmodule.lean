@@ -51,6 +51,7 @@ affine opens.
 * [Stacks Project, Tag 01PQ](https://stacks.math.columbia.edu/tag/01PQ)
 -/
 
+namespace Stacks
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits Opposite TopologicalSpace
@@ -58,8 +59,9 @@ open CategoryTheory CategoryTheory.Limits Opposite TopologicalSpace
 universe u
 
 namespace AlgebraicGeometry.Scheme.IdealSheafData
+open scoped _root_.AlgebraicGeometry _root_.AlgebraicGeometry.Scheme _root_.AlgebraicGeometry.Scheme.IdealSheafData
 
-variable {X : Scheme.{u}}
+variable {X : AlgebraicGeometry.Scheme.{u}}
 
 /-- A quasi-coherent sheaf of ideals, given by its affine-local ideal data, read as a submodule
 of the structure sheaf viewed as a sheaf of modules.
@@ -75,7 +77,7 @@ public noncomputable def unitSubmodule (I : X.IdealSheafData) :
 is killed by the map to the structure sheaf of the subscheme cut out by `I` exactly when it lies
 in that ideal. -/
 public lemma unitSubmodule_obj_affine (I : X.IdealSheafData) (U : X.affineOpens) :
-    I.unitSubmodule.toSubmodule.obj (op U.val) = I.ideal U := by
+    (IdealSheafData.unitSubmodule I).toSubmodule.obj (op U.val) = I.ideal U := by
   ext x
   have h : ((I.subschemeι.app U.val).hom (show Γ(X, U.val) from x) = 0) ↔
       (show Γ(X, U.val) from x) ∈ I.ideal U := by
@@ -87,7 +89,7 @@ public lemma unitSubmodule_obj_affine (I : X.IdealSheafData) (U : X.affineOpens)
 This is [Stacks, Tag 01R8] for the quasi-compact morphism `I.subschemeι`, transported from the
 categorical kernel to the embedded one. -/
 instance unitSubmodule_isQuasicoherent (I : X.IdealSheafData) :
-    I.unitSubmodule.toSheafOfModules.IsQuasicoherent :=
+    (IdealSheafData.unitSubmodule I).toSheafOfModules.IsQuasicoherent :=
   (SheafOfModules.isQuasicoherent X.ringCatSheaf).prop_of_iso
     (SheafOfModules.Submodule.kernelIso
       (SheafOfModules.unitToPushforwardObjUnit I.subschemeι.toRingCatSheafHom)).symm
@@ -96,3 +98,4 @@ instance unitSubmodule_isQuasicoherent (I : X.IdealSheafData) :
 end AlgebraicGeometry.Scheme.IdealSheafData
 
 end
+end Stacks

@@ -86,15 +86,17 @@ assertion of any tag.
 * [Stacks Project, Tag 03LP](https://stacks.math.columbia.edu/tag/03LP)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory Opposite
+open _root_.CategoryTheory Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     (X : AlgebraicSpaces B S hS) (I : IdealSheaves B S hS X.obj X.property)
     (G F : Modules.{u, u} B S hS X.obj X.property)
 
@@ -209,3 +211,4 @@ theorem complementHomOnChart_naturality (A : SmallEtale B S hS X.obj)
 end AlgebraicGeometry.Space
 
 end
+end Stacks

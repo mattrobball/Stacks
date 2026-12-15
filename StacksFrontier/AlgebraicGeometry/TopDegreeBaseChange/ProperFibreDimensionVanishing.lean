@@ -109,14 +109,14 @@ theorem isZero_cohomology_of_isLocallyNoetherian_affine_base {d : ℕ}
     {X Y : Scheme.{u}} (g : X ⟶ Y) [IsProper g] [IsAffine Y] [IsLocallyNoetherian Y]
     (hdim : ∀ y : Y, topologicalKrullDim (g.fiber y) ≤ (d : WithBot ℕ∞))
     (F : X.Modules) [F.IsQuasicoherent] (i : ℤ) (hi : (d : ℤ) < i) :
-    IsZero (((Stacks.Cohomology.AffineBase.moduleGlobalSections X).rightDerivedPlus i).obj F) := by
+    IsZero (((CategoryTheory.Functor.rightDerivedPlus (Stacks.Cohomology.AffineBase.moduleGlobalSections X) i)).obj F) := by
   have _ : IsLocallyNoetherian X := LocallyOfFiniteType.isLocallyNoetherian g
   have _ : CompactSpace (X : Type u) := QuasiCompact.compactSpace_of_compactSpace g
   have _ : QuasiSeparatedSpace (X : Type u) := quasiSeparatedSpace_of_quasiSeparated g
   refine isZero_rightDerivedPlus_moduleGlobalSections_of_forall_isCoherent X i (by omega) F
     fun G hG => ?_
-  have _ : G.IsCoherent := hG
-  have _ : G.IsQuasicoherent := _root_.isQuasicoherent_of_isCoherent G
+  have _ : (Root.SheafOfModules.IsCoherent G) := hG
+  have _ : G.IsQuasicoherent := isQuasicoherent_of_isCoherent G
   exact isZero_cohomology_of_forall_isZero_stalk_rightDerivedPlus g i G fun y =>
     Stacks.AlgebraicGeometry.FibreDimension.isZero_stalk_rightDerivedPlus_of_fiber_dimension_le
       g y d (hdim y) G i hi
@@ -141,11 +141,11 @@ theorem cohomology_vanishing_of_forall_isLocallyNoetherian_base {d : ℕ}
     (hN : ∀ {X₀ Y₀ : Scheme.{u}} (g₀ : X₀ ⟶ Y₀), IsProper g₀ → IsAffine Y₀ →
       IsLocallyNoetherian Y₀ → (∀ s : Y₀, topologicalKrullDim (g₀.fiber s) ≤ (d : WithBot ℕ∞)) →
       ∀ i : ℤ, (d : ℤ) < i → ∀ G : X₀.Modules, G.IsQuasicoherent →
-        IsZero (((Stacks.Cohomology.AffineBase.moduleGlobalSections X₀).rightDerivedPlus i).obj G))
+        IsZero (((CategoryTheory.Functor.rightDerivedPlus (Stacks.Cohomology.AffineBase.moduleGlobalSections X₀) i)).obj G))
     {X Y : Scheme.{u}} (g : X ⟶ Y) [IsProper g] [IsAffine Y]
     (hdim : ∀ s : Y, topologicalKrullDim (g.fiber s) ≤ (d : WithBot ℕ∞))
     (i : ℤ) (hi : (d : ℤ) < i) (F : X.Modules) [F.IsQuasicoherent] :
-    IsZero (((Stacks.Cohomology.AffineBase.moduleGlobalSections X).rightDerivedPlus i).obj F) := by
+    IsZero (((CategoryTheory.Functor.rightDerivedPlus (Stacks.Cohomology.AffineBase.moduleGlobalSections X) i)).obj F) := by
   refine cohomology_vanishing_of_forall_finitePresentation
     (fun {X₀ Y₀} g₀ hprop hfp haff hdim₀ n hn G hG => ?_) g hdim i hi F
   have _ : IsProper g₀ := hprop
@@ -155,7 +155,7 @@ theorem cohomology_vanishing_of_forall_isLocallyNoetherian_base {d : ℕ}
     exists_isProper_finitePresentation_relativeDimensionLE_baseChange_of_isAffine
       Y₀ (Over.mk g₀) hfp d hdim₀
   have _ : IsAffine T := hT
-  have _ : IsNoetherian T := hTN
+  have _ : AlgebraicGeometry.IsNoetherian T := hTN
   have _ : IsIso e.hom.left := (Over.forget Y₀).map_isIso e.hom
   have _ : IsAffineHom (pullback.fst XT.hom q) :=
     MorphismProperty.of_isPullback (P := @IsAffineHom)
@@ -178,7 +178,7 @@ Noetherian case `isZero_cohomology_of_isLocallyNoetherian_affine_base`. -/
 theorem isZero_cohomology_of_affine_base {d : ℕ} {X Y : Scheme.{u}} (g : X ⟶ Y) [IsProper g]
     [IsAffine Y] (hdim : ∀ s : Y, topologicalKrullDim (g.fiber s) ≤ (d : WithBot ℕ∞))
     (F : X.Modules) [F.IsQuasicoherent] (i : ℤ) (hi : (d : ℤ) < i) :
-    IsZero (((Stacks.Cohomology.AffineBase.moduleGlobalSections X).rightDerivedPlus i).obj F) :=
+    IsZero (((CategoryTheory.Functor.rightDerivedPlus (Stacks.Cohomology.AffineBase.moduleGlobalSections X) i)).obj F) :=
   cohomology_vanishing_of_forall_isLocallyNoetherian_base
     (fun g₀ hprop haff hnoe hdim₀ n hn G hG =>
       @isZero_cohomology_of_isLocallyNoetherian_affine_base d _ _ g₀ hprop haff hnoe hdim₀ G hG n
@@ -202,7 +202,7 @@ theorem isZero_rightDerivedPlus_pushforward_of_forall_fiber_dim_le {d : ℕ}
     {X Y : Scheme.{u}} (f : X ⟶ Y) [IsProper f]
     (hdim : ∀ y : Y, topologicalKrullDim (f.fiber y) ≤ (d : WithBot ℕ∞))
     (F : X.Modules) [F.IsQuasicoherent] (i : ℤ) (hi : (d : ℤ) < i) :
-    IsZero (((Scheme.Modules.pushforward f).rightDerivedPlus i).obj F) :=
+    IsZero (((CategoryTheory.Functor.rightDerivedPlus (Scheme.Modules.pushforward f) i)).obj F) :=
   AlgebraicGeometry.isZero_of_forall_isZero_stalk _ fun y =>
     isZero_stalk_rightDerivedPlus_of_cohomology_vanishing f y d (hdim y)
       (cohomology_vanishing_of_forall_topologicalKrullDim_fiber_le d) F i hi

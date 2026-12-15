@@ -66,7 +66,7 @@ theorem firstChernClassCapChow_tensorObj {X : Scheme.{u}} (p : X ⟶ C.S) [Local
     [AlgebraicGeometry.SheafOfModules.IsInvertible X.sheaf.obj X.ringCatSheaf.property N]
     (x : chowGroup C p (k + 1)) :
     firstChernClassCapChow C k p L x + firstChernClassCapChow C k p N x =
-      firstChernClassCapChow C k p (Scheme.Modules.tensorObj L N) x := by
+      firstChernClassCapChow C k p (AlgebraicGeometry.Scheme.Modules.tensorObj L N) x := by
   induction x using QuotientAddGroup.induction_on with
   | H α => exact firstChernClassCapOfInvertible_tensorObj C p k L N α
 

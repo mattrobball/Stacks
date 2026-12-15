@@ -112,19 +112,21 @@ quasi-compact object, is already tagged in
 * [Stacks Project, Tag 0935](https://stacks.math.columbia.edu/tag/0935)
 -/
 
+namespace Stacks
 attribute [local instance]
   AlgebraicGeometry.Space.smallEtaleRingedSite_hasWeakSheafify_addCommGrpCat
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsLocallyBijective
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite SheafOfModules
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite _root_.SheafOfModules
 
 universe u m
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
     {F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} {hF : IsAlgebraicSpace B S hS F}
 
 /-! ### The structure sheaf is cartesian -/
@@ -257,8 +259,8 @@ coefficientwise (`AlgebraicGeometry.Space.freeSectionsMap_restrict`).  So the co
 `AlgebraicGeometry.Space.bijective_sectionsBaseChange_of_finsuppEquiv`, applied to the two
 isomorphisms of `Stacks.Sites.freeSectionsMap` and to the coefficientwise restriction. -/
 theorem bijective_sectionsBaseChange_free (I : Type u) {U V : SmallEtale B S hS F} (f : V ⟶ U)
-    (hU : IsAffine ((SmallEtale.toOver B S hS F ⋙ BigFppfOver.toScheme B S hS).obj U))
-    (hV : IsAffine ((SmallEtale.toOver B S hS F ⋙ BigFppfOver.toScheme B S hS).obj V)) :
+    (hU : AlgebraicGeometry.IsAffine ((SmallEtale.toOver B S hS F ⋙ BigFppfOver.toScheme B S hS).obj U))
+    (hV : AlgebraicGeometry.IsAffine ((SmallEtale.toOver B S hS F ⋙ BigFppfOver.toScheme B S hS).obj V)) :
     Function.Bijective (sectionsBaseChange (SheafOfModules.free
       (R := (Stacks.SheafOfModules.Tensor.ringSheaf (smallEtaleRingedSite B S hS F hF).O))
       I) f) := by
@@ -331,10 +333,10 @@ theorem isCartesianOnAffineCharts_of_presentation {I K : Type u}
       ((Stacks.SheafOfModules.Tensor.ringSheaf (smallEtaleRingedSite B S hS F hF).O)) ⟶ Q)
     (hQ : IsColimit (Cofan.mk Q ιQ)) (a : Q ⟶ P) (b : P ⟶ G)
     (hb : ∀ U : SmallEtale B S hS F,
-      IsAffine ((SmallEtale.toOver B S hS F ⋙ BigFppfOver.toScheme B S hS).obj U) →
+      AlgebraicGeometry.IsAffine ((SmallEtale.toOver B S hS F ⋙ BigFppfOver.toScheme B S hS).obj U) →
         Function.Surjective (b.val.app (op U)))
     (hex : ∀ U : SmallEtale B S hS F,
-      IsAffine ((SmallEtale.toOver B S hS F ⋙ BigFppfOver.toScheme B S hS).obj U) →
+      AlgebraicGeometry.IsAffine ((SmallEtale.toOver B S hS F ⋙ BigFppfOver.toScheme B S hS).obj U) →
         Function.Exact (a.val.app (op U)) (b.val.app (op U))) :
     IsCartesianOnAffineCharts G :=
   isCartesianOnAffineCharts_cokernel a b hb hex
@@ -344,3 +346,4 @@ theorem isCartesianOnAffineCharts_of_presentation {I K : Type u}
 end AlgebraicGeometry.Space
 
 end
+end Stacks

@@ -71,7 +71,7 @@ multiplicativity on homogeneous sections.
 @[expose] public noncomputable section
 
 open CategoryTheory AlgebraicGeometry Opposite TopologicalSpace
-open RingedSpaceModuleAdjunction Stacks.RingedSpace
+open _root_.Stacks.RingedSpaceModuleAdjunction Stacks.RingedSpace
 
 universe u
 

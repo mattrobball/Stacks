@@ -45,11 +45,11 @@ over every point of a dense subset of the base, then `n` bounds the degrees of a
 fibres. -/
 public theorem boundsFiberDegrees_of_dense_of_forall_mem {W T : Scheme.{u}} (g : W ⟶ T)
     [Flat g] [LocallyOfFinitePresentation g] [IsSeparated g]
-    (hb : HasUniversallyBoundedFibers g) (n : ℕ) {D : Set T} (hD : Dense D)
+    (hb : AlgebraicGeometry.HasUniversallyBoundedFibers g) (n : ℕ) {D : Set T} (hD : Dense D)
     (hon : ∀ t ∈ D, ∃ r : ℕ, r ≤ n ∧
       Stacks.Morphisms.IsFiniteLocallyFreeOfRank (g.fiberToSpecResidueField t) r) :
-    BoundsFiberDegrees g (n : ℤ) := by
-  have hcl := (isClosed_fiber_rank_lt g hb (n + 1)).closure_subset_iff (s := D)
+    AlgebraicGeometry.BoundsFiberDegrees g (n : ℤ) := by
+  have hcl := (AlgebraicGeometry.isClosed_fiber_rank_lt g hb (n + 1)).closure_subset_iff (s := D)
   rw [hD.closure_eq] at hcl
   intro t
   obtain ⟨r, hr, hrank⟩ := hcl.mpr (fun t ht => let ⟨r, hr, h⟩ := hon t ht; ⟨r, by omega, h⟩)
@@ -60,13 +60,13 @@ public theorem boundsFiberDegrees_of_dense_of_forall_mem {W T : Scheme.{u}} (g :
 public theorem hasUniversallyBoundedFibers_openImmersionGraphCompl_ι_snd {T : Scheme.{u}}
     (j : U ⟶ T) (ν : T ⟶ X) [IsOpenImmersion j] [IsAffine U] [IsIntegralHom ν]
     [Etale (j ≫ ν)] :
-    HasUniversallyBoundedFibers
+    AlgebraicGeometry.HasUniversallyBoundedFibers
       ((openImmersionGraphCompl j ν).ι ≫ pullback.snd (j ≫ ν) ν) := by
   have : IsAffine (openImmersionGraphCompl j ν).toScheme :=
     isAffine_openImmersionGraphCompl j ν
   have : CompactSpace (openImmersionGraphCompl j ν).toScheme :=
     Scheme.compactSpace_of_isAffine _
-  obtain ⟨n, hn⟩ := exists_nat_boundsFiberDegrees_of_etale_of_compactSpace
+  obtain ⟨n, hn⟩ := AlgebraicGeometry.exists_nat_boundsFiberDegrees_of_etale_of_compactSpace
     ((openImmersionGraphCompl j ν).ι ≫ pullback.snd (j ≫ ν) ν)
   exact ⟨(n : ℤ), hn⟩
 
@@ -80,7 +80,7 @@ public theorem boundsFiberDegrees_openImmersionGraphCompl_of_denseRange {T : Sch
       Stacks.Morphisms.IsFiniteLocallyFreeOfRank
         (((openImmersionGraphCompl j ν).ι ≫
           pullback.snd (j ≫ ν) ν).fiberToSpecResidueField t) r) :
-    BoundsFiberDegrees ((openImmersionGraphCompl j ν).ι ≫ pullback.snd (j ≫ ν) ν) (n : ℤ) := by
+    AlgebraicGeometry.BoundsFiberDegrees ((openImmersionGraphCompl j ν).ι ≫ pullback.snd (j ≫ ν) ν) (n : ℤ) := by
   have : IsAffine (openImmersionGraphCompl j ν).toScheme :=
     isAffine_openImmersionGraphCompl j ν
   have : Etale ((openImmersionGraphCompl j ν).ι ≫ pullback.snd (j ≫ ν) ν) := inferInstance

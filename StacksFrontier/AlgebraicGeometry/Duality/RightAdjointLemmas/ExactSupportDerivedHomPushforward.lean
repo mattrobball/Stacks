@@ -78,9 +78,10 @@ bifunctors, which is the form of the source statement.
 * [Stacks Project, Tag 08KS](https://stacks.math.columbia.edu/tag/08KS)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits Opposite
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 open RingedSpaceModuleAdjunction
 
 attribute [local instance] HasDerivedCategory.standard
@@ -95,10 +96,10 @@ variable (S : ClosedQuotientMorphismOfRingedSpaces.{u})
 
 /-- The ambient ringed space `X`, read as a ringed site: the site of its opens with the
 open-cover topology, together with its structure sheaf. -/
-abbrev ambientSite : RingedSite.{u, u, u} := Stacks.SheafOfModules.ringedSite S.X.sheaf
+abbrev ambientSite : AlgebraicGeometry.RingedSite.{u, u, u} := Stacks.SheafOfModules.ringedSite S.X.sheaf
 
 /-- The closed ringed subspace `Z`, read as a ringed site. -/
-abbrev closedSite : RingedSite.{u, u, u} := Stacks.SheafOfModules.ringedSite S.Z.sheaf
+abbrev closedSite : AlgebraicGeometry.RingedSite.{u, u, u} := Stacks.SheafOfModules.ringedSite S.Z.sheaf
 
 /-- Pushforward `i_* : Mod(𝒪_Z) ⥤ Mod(𝒪_X)`, with its type written over the ring sheaves of the
 two ringed sites. -/
@@ -234,9 +235,9 @@ def derivedSheafHomDerivedModulePushforwardIsoOfModels
       (I : CochainComplex
           (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf S.ambientSite.O)) ℤ),
       (S.siteModulePushforward.mapHomologicalComplex (ComplexShape.up ℤ)).obj
-          (RingedSite.sheafHomComplex S.closedSite N
+          (AlgebraicGeometry.RingedSite.sheafHomComplex S.closedSite N
             ((S.siteSheafHomExactSupport.mapHomologicalComplex (ComplexShape.up ℤ)).obj I)).obj ≅
-        (RingedSite.sheafHomComplex S.ambientSite
+        (AlgebraicGeometry.RingedSite.sheafHomComplex S.ambientSite
           ((S.siteModulePushforward.mapHomologicalComplex (ComplexShape.up ℤ)).obj N) I).obj)
     {M : DerivedCategory
         (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf S.closedSite.O))}
@@ -248,10 +249,10 @@ def derivedSheafHomDerivedModulePushforwardIsoOfModels
         (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf S.ambientSite.O)) ℤ)
     [hI : I.IsKInjective]
     (eM : M ≅ DerivedCategory.Q.obj N) (eK : K ≅ DerivedCategory.Q.obj I) :
-    ((RingedSite.derivedSheafHomBifunctor S.ambientSite).obj
+    ((AlgebraicGeometry.RingedSite.derivedSheafHomBifunctor S.ambientSite).obj
           (op (S.siteModulePushforward.mapDerivedCategory.obj M))).obj K ≅
       S.siteModulePushforward.mapDerivedCategory.obj
-        (((RingedSite.derivedSheafHomBifunctor S.closedSite).obj (op M)).obj
+        (((AlgebraicGeometry.RingedSite.derivedSheafHomBifunctor S.closedSite).obj (op M)).obj
           (S.siteDerivedSheafHomExactSupport.obj K)) :=
   have ePush : S.siteModulePushforward.mapDerivedCategory.obj M ≅ DerivedCategory.Q.obj
       ((S.siteModulePushforward.mapHomologicalComplex (ComplexShape.up ℤ)).obj N) :=
@@ -261,21 +262,21 @@ def derivedSheafHomDerivedModulePushforwardIsoOfModels
       ((S.siteSheafHomExactSupport.mapHomologicalComplex (ComplexShape.up ℤ)).obj I) :=
     S.siteDerivedSheafHomExactSupport.mapIso eK ≪≫
       (S.derivedSheafHomExactSupportIsoOfIsKInjective I).symm
-  ((RingedSite.derivedSheafHomBifunctor S.ambientSite).mapIso ePush.symm.op).app K ≪≫
-    ((RingedSite.derivedSheafHomBifunctor S.ambientSite).obj (op (DerivedCategory.Q.obj
+  ((AlgebraicGeometry.RingedSite.derivedSheafHomBifunctor S.ambientSite).mapIso ePush.symm.op).app K ≪≫
+    ((AlgebraicGeometry.RingedSite.derivedSheafHomBifunctor S.ambientSite).obj (op (DerivedCategory.Q.obj
       ((S.siteModulePushforward.mapHomologicalComplex (ComplexShape.up ℤ)).obj N)))).mapIso eK ≪≫
-    RingedSite.derivedSheafHomComparison S.ambientSite
+    AlgebraicGeometry.RingedSite.derivedSheafHomComparison S.ambientSite
       ((S.siteModulePushforward.mapHomologicalComplex (ComplexShape.up ℤ)).obj N) I ≪≫
     (DerivedCategory.Q.mapIso (hom N I)).symm ≪≫
     (S.siteModulePushforward.mapDerivedCategoryFactors.app
-      (RingedSite.sheafHomComplex S.closedSite N
+      (AlgebraicGeometry.RingedSite.sheafHomComplex S.closedSite N
         ((S.siteSheafHomExactSupport.mapHomologicalComplex (ComplexShape.up ℤ)).obj I)).obj).symm ≪≫
     S.siteModulePushforward.mapDerivedCategory.mapIso
-      ((RingedSite.derivedSheafHomComparison S.closedSite N
+      ((AlgebraicGeometry.RingedSite.derivedSheafHomComparison S.closedSite N
           ((S.siteSheafHomExactSupport.mapHomologicalComplex (ComplexShape.up ℤ)).obj I)).symm ≪≫
-        ((RingedSite.derivedSheafHomBifunctor S.closedSite).obj
+        ((AlgebraicGeometry.RingedSite.derivedSheafHomBifunctor S.closedSite).obj
             (op (DerivedCategory.Q.obj N))).mapIso eEss.symm ≪≫
-        ((RingedSite.derivedSheafHomBifunctor S.closedSite).mapIso eM.op).app
+        ((AlgebraicGeometry.RingedSite.derivedSheafHomBifunctor S.closedSite).mapIso eM.op).app
           (S.siteDerivedSheafHomExactSupport.obj K))
 
 /-- **The isomorphism of [Stacks, Tag 0E2I] at a pair of objects.** For `M` in `D(𝒪_Z)` and
@@ -292,25 +293,26 @@ def derivedSheafHomDerivedModulePushforwardIso
       (I : CochainComplex
           (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf S.ambientSite.O)) ℤ),
       (S.siteModulePushforward.mapHomologicalComplex (ComplexShape.up ℤ)).obj
-          (RingedSite.sheafHomComplex S.closedSite N
+          (AlgebraicGeometry.RingedSite.sheafHomComplex S.closedSite N
             ((S.siteSheafHomExactSupport.mapHomologicalComplex (ComplexShape.up ℤ)).obj I)).obj ≅
-        (RingedSite.sheafHomComplex S.ambientSite
+        (AlgebraicGeometry.RingedSite.sheafHomComplex S.ambientSite
           ((S.siteModulePushforward.mapHomologicalComplex (ComplexShape.up ℤ)).obj N) I).obj)
     (M : DerivedCategory
         (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf S.closedSite.O)))
     (K : DerivedCategory
         (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf S.ambientSite.O))) :
-    ((RingedSite.derivedSheafHomBifunctor S.ambientSite).obj
+    ((AlgebraicGeometry.RingedSite.derivedSheafHomBifunctor S.ambientSite).obj
           (op (S.siteModulePushforward.mapDerivedCategory.obj M))).obj K ≅
       S.siteModulePushforward.mapDerivedCategory.obj
-        (((RingedSite.derivedSheafHomBifunctor S.closedSite).obj (op M)).obj
+        (((AlgebraicGeometry.RingedSite.derivedSheafHomBifunctor S.closedSite).obj (op M)).obj
           (S.siteDerivedSheafHomExactSupport.obj K)) :=
   S.derivedSheafHomDerivedModulePushforwardIsoOfModels hom
-    (RingedSite.kInjectiveModel S.closedSite M) (RingedSite.kInjectiveModel S.ambientSite K)
-    (hI := RingedSite.isKInjective_kInjectiveModel S.ambientSite K)
-    (RingedSite.kInjectiveModelIso S.closedSite M).symm
-    (RingedSite.kInjectiveModelIso S.ambientSite K).symm
+    (AlgebraicGeometry.RingedSite.kInjectiveModel S.closedSite M) (AlgebraicGeometry.RingedSite.kInjectiveModel S.ambientSite K)
+    (hI := AlgebraicGeometry.RingedSite.isKInjective_kInjectiveModel S.ambientSite K)
+    (AlgebraicGeometry.RingedSite.kInjectiveModelIso S.closedSite M).symm
+    (AlgebraicGeometry.RingedSite.kInjectiveModelIso S.ambientSite K).symm
 
 end RingedSpaceModuleAdjunction.ClosedQuotientMorphismOfRingedSpaces
 
 end
+end Stacks

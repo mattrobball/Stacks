@@ -42,13 +42,15 @@ The second is read off the sectionwise characterisation
 unchanged, and only the index of the member containing a given section is transported.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory CategoryTheory.Limits Opposite
 
 universe v u
 
 namespace CategoryTheory.Sheaf
+open scoped _root_.CategoryTheory.Sheaf
 
 variable {C : Type u} [Category.{v} C] {J : GrothendieckTopology C}
 
@@ -62,10 +64,10 @@ fixed `φ : F ⟶ G`, with `n i : P i ⟶ F` the projection parallel to `ψ i`, 
 pullbacks; this reduces to it along `CategoryTheory.IsPullback.isoPullback`. -/
 theorem isLocallySurjective_sigmaDesc_of_isPullback {F G : Sheaf J (Type max u v)} (φ : F ⟶ G)
     {I : Type max u v} {H : I → Sheaf J (Type max u v)} (ψ : ∀ i, H i ⟶ G)
-    (hψ : IsLocallySurjective (Sigma.desc ψ))
+    (hψ : CategoryTheory.Sheaf.IsLocallySurjective (Sigma.desc ψ))
     {P : I → Sheaf J (Type max u v)} {πH : ∀ i, P i ⟶ H i} (n : ∀ i, P i ⟶ F)
     (hP : ∀ i, IsPullback (πH i) (n i) (ψ i) φ) :
-    IsLocallySurjective (Sigma.desc n) := by
+    CategoryTheory.Sheaf.IsLocallySurjective (Sigma.desc n) := by
   have hbase := isLocallySurjective_sigmaDesc_pullback_snd φ ψ hψ
   have key : (Limits.Sigma.map fun i ↦ (hP i).isoPullback.inv) ≫ Sigma.desc n =
       Sigma.desc fun i ↦ pullback.snd (ψ i) φ := by
@@ -82,8 +84,8 @@ Read off the sectionwise characterisation of joint surjectivity: the covering si
 and the index of the member containing a given section is transported by `e`. -/
 theorem isLocallySurjective_sigmaDesc_reindex {I₁ I₂ : Type max u v} (e : I₁ ≃ I₂)
     {F : Sheaf J (Type max u v)} {G : I₂ → Sheaf J (Type max u v)} (f : ∀ i, G i ⟶ F)
-    (h : IsLocallySurjective (Sigma.desc fun i : I₁ ↦ f (e i))) :
-    IsLocallySurjective (Sigma.desc f) := by
+    (h : CategoryTheory.Sheaf.IsLocallySurjective (Sigma.desc fun i : I₁ ↦ f (e i))) :
+    CategoryTheory.Sheaf.IsLocallySurjective (Sigma.desc f) := by
   refine (isLocallySurjective_sigmaDesc_iff f).2 fun {U} s ↦ ?_
   obtain ⟨T, hT, hcov⟩ := (isLocallySurjective_sigmaDesc_iff _).1 h s
   refine ⟨T, hT, fun {V} g hg ↦ ?_⟩
@@ -93,3 +95,4 @@ theorem isLocallySurjective_sigmaDesc_reindex {I₁ I₂ : Type max u v} (e : I�
 end CategoryTheory.Sheaf
 
 end
+end Stacks

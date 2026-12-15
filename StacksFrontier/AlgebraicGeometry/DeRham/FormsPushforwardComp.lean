@@ -23,16 +23,18 @@ determined by their values on the multiples of the exact wedges.
 * [Stacks Project, Section 07HX](https://stacks.math.columbia.edu/tag/07HX)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory TopologicalSpace SheafOfModules.GradedAlgebra
+open _root_.CategoryTheory _root_.TopologicalSpace SheafOfModules.GradedAlgebra
 open RingedSpaceModuleAdjunction
 
 universe u
 
 namespace AlgebraicGeometry.Scheme.Hom
+open scoped _root_.AlgebraicGeometry _root_.AlgebraicGeometry.Scheme _root_.AlgebraicGeometry.Scheme.Hom
 
-variable {X'' X' X S'' S' S : Scheme.{u}} (a : X'' ⟶ X') (b : X' ⟶ X) (s : X ⟶ S) (s' : X' ⟶ S')
+variable {X'' X' X S'' S' S : AlgebraicGeometry.Scheme.{u}} (a : X'' ⟶ X') (b : X' ⟶ X) (s : X ⟶ S) (s' : X' ⟶ S')
   (s'' : X'' ⟶ S'') (g₁ : S' ⟶ S) (g₂ : S'' ⟶ S')
 
 /-- **The canonical homomorphisms of Section 07HX compose**: along `X'' ⟶ X' ⟶ X`, the canonical
@@ -118,3 +120,4 @@ theorem deRhamFormsPushforwardHom_apply_heq {f₁ f₂ : X' ⟶ X} {s'₁ s'₂ 
 end AlgebraicGeometry.Scheme.Hom
 
 end
+end Stacks

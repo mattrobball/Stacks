@@ -133,15 +133,17 @@ than the tags.
 * [Stacks Project, Tag 0ANG](https://stacks.math.columbia.edu/tag/0ANG)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Stacks.Thickenings
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Stacks.Thickenings
 
 namespace AlgebraicGeometry.FormalSpace
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- A morphism `f : X ⟶ Y` to a directed colimit `Y` of fppf sheaves exhibits `X` as the colimit
 of the fibre products of `f` with the stages, along an equifibered transformation to the stages. -/
@@ -155,7 +157,7 @@ theorem exists_isColimit_pullback_of_isDirected {Λ : Type (u + 1)} [Preorder Λ
   have hgi {i j : Λ} (g : i ⟶ j) : G.map g ≫ gi j = gi i := by
     simp [gi]
   let E : Λ ⥤ FppfSheaf B S hS :=
-    { obj := fun i ↦ pullback (gi i) f
+    { obj := fun i ↦ Limits.pullback (gi i) f
       map := fun {i j} g ↦ pullback.lift (pullback.fst (gi i) f ≫ G.map g)
         (pullback.snd (gi i) f) (by rw [Category.assoc, hgi g, pullback.condition])
       map_id := fun _ ↦ pullback.hom_ext (by simp) (by simp)
@@ -182,7 +184,7 @@ theorem exists_isColimit_pullback_of_isDirected {Λ : Type (u + 1)} [Preorder Λ
     refine IsPullback.of_right ?_ (hEfst g) (hpb j)
     rw [hEsnd g, hgi g]
     exact hpb i
-  exact ⟨E, α, ι, (sheaf_filteredColimit_isUniversalColimit _ G).of_iso
+  exact ⟨E, α, ι, (CategoryTheory.Limits.sheaf_filteredColimit_isUniversalColimit _ G).of_iso
     (Cocone.ext (c' := cY) eY.symm fun _ ↦ rfl) (Cocone.mk X ι) α f
     (NatTrans.ext (funext fun _ ↦ pullback.condition)) hα hpb, hα, hpb⟩
 
@@ -213,15 +215,15 @@ strictly weaker, so this is a special case of that tag and not the tag. -/
 theorem isFormalAlgebraicSpace_of_relativelyRepresentable_over_affineFormal
     {X Y : FppfSheaf B S hS} (f : X ⟶ Y)
     (hY : IsAffineFormalAlgebraicSpace B S hS Y)
-    (hf : (Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).relativelyRepresentable f) :
+    (hf : (CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).relativelyRepresentable f) :
     IsFormalAlgebraicSpace B S hS X := by
   classical
   have : HasColimitsOfSize.{u + 1, u + 1} (FppfSheaf B S hS) := Sheaf.instHasColimitsOfSize
   let J := BigFppfOver.topology B S hS
   have : J.Subcanonical := bigFppfOver_subcanonical B S hS
-  let F := Sheaf.sheafifiedYoneda J
-  have : F.Full := (Sheaf.fullyFaithfulSheafifiedYoneda J).full
-  have : F.Faithful := (Sheaf.fullyFaithfulSheafifiedYoneda J).faithful
+  let F := CategoryTheory.Sheaf.sheafifiedYoneda J
+  have : F.Full := (CategoryTheory.Sheaf.fullyFaithfulSheafifiedYoneda J).full
+  have : F.Faithful := (CategoryTheory.Sheaf.fullyFaithfulSheafifiedYoneda J).faithful
   have : PreservesLimitsOfShape WalkingCospan F :=
     preservesLimitsOfShape_walkingCospan_sheafifiedYoneda B S hS
   obtain ⟨hYset, Λ, pre, hne, hdir, D, hthickD, ⟨eY⟩⟩ := hY
@@ -236,7 +238,7 @@ theorem isFormalAlgebraicSpace_of_relativelyRepresentable_over_affineFormal
   let Dsite := Functor.essImage.liftFunctor E F hess
   have eD : Dsite ⋙ F ≅ E := Functor.essImage.liftFunctorCompIso E F hess
   let PT : MorphismProperty (BigFppfOver B S hS) :=
-    MorphismProperty.inverseImage (@IsThickening : MorphismProperty Scheme.{u})
+    MorphismProperty.inverseImage (@IsThickening : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)
   have : PT.IsStableUnderBaseChange := inverseImage_isThickening_isStableUnderBaseChange B S hS
   have : (PT.relative F).IsStableUnderBaseChange :=
@@ -283,8 +285,8 @@ theorem isFormalAlgebraicSpace_pullback_of_isEtale_of_isAffineFormal
     (het : Space.HasPropertyULift.{u + 1} B S hS
       (fun _ _ k ↦ Space.IsEtaleULift.{u + 1} B S hS k.hom) p.hom hrep)
     (hV : IsAffineFormalAlgebraicSpace B S hS V) :
-    IsFormalAlgebraicSpace B S hS (pullback p q) := by
-  have hp : (Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).relativelyRepresentable p := by
+    IsFormalAlgebraicSpace B S hS (Limits.pullback p q) := by
+  have hp : (CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).relativelyRepresentable p := by
     intro _ c
     obtain ⟨W, pr, s, hsq, -, -⟩ :=
       exists_isPullback_etale_isSeparated_of_chart B S hS p hU hrep het c
@@ -318,7 +320,7 @@ theorem isFormalAlgebraicSpace_pullback_pullback_of_isAffineFormal
     (hU₀ : IsAffineFormalAlgebraicSpace B S hS U₀)
     (hV : IsAffineFormalAlgebraicSpace B S hS V)
     (hZ : IsAffineFormalAlgebraicSpace B S hS Z) :
-    IsFormalAlgebraicSpace B S hS (pullback r (pullback.fst u a ≫ t)) :=
+    IsFormalAlgebraicSpace B S hS (Limits.pullback r (pullback.fst u a ≫ t)) :=
   isFormalAlgebraicSpace_pullback_of_isFormalAlgebraicSpace B S hS r (pullback.fst u a ≫ t)
     (isFormalAlgebraicSpace_of_isAffineFormalAlgebraicSpace B S hS hV)
     (isFormalAlgebraicSpace_of_isAffineFormalAlgebraicSpace B S hS hZ)
@@ -327,3 +329,4 @@ theorem isFormalAlgebraicSpace_pullback_pullback_of_isAffineFormal
 end AlgebraicGeometry.FormalSpace
 
 end
+end Stacks

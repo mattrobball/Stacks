@@ -68,6 +68,7 @@ homomorphisms is (strictly) henselian.
   residue field; we therefore supply it via `letI` in the later statements.
 -/
 
+namespace Stacks
 open IsLocalRing
 
 -- Main Definition(s): the directed system of local rings along local homs.
@@ -638,3 +639,4 @@ theorem part3_strictlyHenselian
     _ = eval₂ (e' : _ →+* ResidueField (colimitRing G f)) (e' r) q := by rw [eval_map]
     _ = (e' : _ →+* ResidueField (colimitRing G f)) (eval r q) := eval₂_at_apply _ r
     _ = 0 := by rw [hr, map_zero]
+end Stacks

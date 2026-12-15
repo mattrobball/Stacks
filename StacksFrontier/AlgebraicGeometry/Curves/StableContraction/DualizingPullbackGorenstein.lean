@@ -55,35 +55,35 @@ theorem nonempty_pullback_dualizingSheafOverField_iso
     (hO : IsIso (SheafOfModules.unitToPushforwardObjUnit c.toRingCatSheafHom))
     (hR1 : IsZero (((Scheme.Modules.pushforward c).rightDerived 1).obj
       (SheafOfModules.unit X.ringCatSheaf)))
-    [IsReduced X] [IsReduced Y] [IsGorenstein X] [IsGorenstein Y]
+    [AlgebraicGeometry.IsReduced X] [AlgebraicGeometry.IsReduced Y] [AlgebraicGeometry.IsGorenstein X] [AlgebraicGeometry.IsGorenstein Y]
     (hdimX : topologicalKrullDim X = 1) (hdimY : topologicalKrullDim Y = 1)
     (m : ℕ) (hm : 1 ≤ m)
-    (hH1 : IsZero (cohomologyOverField k (c ≫ g)
-      (tensorSheafNPow X.toRingedSpace (dualizingSheafOverField (c ≫ g)) m) 1))
+    (hH1 : IsZero (AlgebraicGeometry.cohomologyOverField k (c ≫ g)
+      (AlgebraicGeometry.tensorSheafNPow X.toRingedSpace (dualizingSheafOverField (c ≫ g)) m) 1))
     (hgen : SheafOfModules.IsGeneratedByGlobalSections
-      (tensorSheafNPow X.toRingedSpace (dualizingSheafOverField (c ≫ g)) m : X.Modules)) :
+      (AlgebraicGeometry.tensorSheafNPow X.toRingedSpace (dualizingSheafOverField (c ≫ g)) m : X.Modules)) :
     Nonempty ((Scheme.Modules.pullback c).obj (dualizingSheafOverField g) ≅
       dualizingSheafOverField (c ≫ g)) := by
   obtain ⟨n, rfl⟩ : ∃ n, m = n + 1 := ⟨m - 1, by omega⟩
   have : IsProper c := IsProper.of_comp c g
-  have : IsNoetherian X := isNoetherian_of_locallyOfFiniteType (c ≫ g)
-  have : IsNoetherian Y := isNoetherian_of_locallyOfFiniteType g
+  have : AlgebraicGeometry.IsNoetherian X := AlgebraicGeometry.isNoetherian_of_locallyOfFiniteType (c ≫ g)
+  have : AlgebraicGeometry.IsNoetherian Y := AlgebraicGeometry.isNoetherian_of_locallyOfFiniteType g
   obtain ⟨UX, ZX, hdisjX, hcovX, hZX⟩ : ∃ U Z : X.Opens, U ⊓ Z = ⊥ ∧ U ⊔ Z = ⊤ ∧
       (Z : Set X) = isolatedPoints X := exists_isolatedPoints_decomposition
   obtain ⟨VY, ZY, hdisjY, hcovY, hZY⟩ : ∃ U Z : Y.Opens, U ⊓ Z = ⊥ ∧ U ⊔ Z = ⊤ ∧
       (Z : Set Y) = isolatedPoints Y := exists_isolatedPoints_decomposition
   have : IsClosedImmersion UX.ι := isClosedImmersion_ι_of_inf_eq_bot hdisjX hcovX
   have : IsClosedImmersion VY.ι := isClosedImmersion_ι_of_inf_eq_bot hdisjY hcovY
-  have : IsGorenstein UX.toScheme := isGorenstein_of_isOpenImmersion UX.ι
-  have : IsGorenstein VY.toScheme := isGorenstein_of_isOpenImmersion VY.ι
+  have : AlgebraicGeometry.IsGorenstein UX.toScheme := AlgebraicGeometry.isGorenstein_of_isOpenImmersion UX.ι
+  have : AlgebraicGeometry.IsGorenstein VY.toScheme := AlgebraicGeometry.isGorenstein_of_isOpenImmersion VY.ι
   have hdimU : topologicalKrullDim UX.toScheme ≤ 1 :=
     (Topology.IsEmbedding.subtypeVal.isInducing.topologicalKrullDim_le).trans hdimX.le
   have hdimV : topologicalKrullDim VY.toScheme ≤ 1 :=
     (Topology.IsEmbedding.subtypeVal.isInducing.topologicalKrullDim_le).trans hdimY.le
-  have hωU := isInvertible_dualizingSheafOverField k (UX.ι ≫ c ≫ g) hdimU
+  have hωU := AlgebraicGeometry.isInvertible_dualizingSheafOverField k (UX.ι ≫ c ≫ g) hdimU
     (ringKrullDim_stalk_eq_one_of_forall_not_isClopen (UX.ι ≫ c ≫ g) hdimU
       (not_isClopen_singleton_of_isolatedPoints hdisjX hcovX hZX))
-  have hωV := isInvertible_dualizingSheafOverField k (VY.ι ≫ g) hdimV
+  have hωV := AlgebraicGeometry.isInvertible_dualizingSheafOverField k (VY.ι ≫ g) hdimV
     (ringKrullDim_stalk_eq_one_of_forall_not_isClopen (VY.ι ≫ g) hdimV
       (not_isClopen_singleton_of_isolatedPoints hdisjY hcovY hZY))
   have := (Stacks.SheafOfModules.isInvertible_iff_isFiniteLocallyFreeOfRank_one_algebraicGeometry

@@ -134,7 +134,7 @@ theorem support_extendCycleGroup_subset_of_support_subset
 cycle of an integral closed subscheme is that multiple of the cycle the rule attaches to it. -/
 theorem extendCycleGroup_zsmul_cycleAssociatedToClosedSubscheme
     (R : IntegralComponentRule C p p (𝟙 X) m) (W : X.IdealSheafData)
-    (hW : IsIntegral W.subscheme)
+    (hW : AlgebraicGeometry.IsIntegral W.subscheme)
     (hDim : schemeDeltaDimension C (W.subschemeι ≫ p) = ((m + 1 : ℤ) : EInt)) (n : ℤ) :
     R.extendCycleGroup (n • cycleAssociatedToClosedSubscheme C p W.subschemeι (m + 1)) =
       n • R.cycle W hW hDim := by
@@ -258,7 +258,7 @@ finite family and each extension keeps them as carriers, so the difference is a 
 of pushforwards of rational equivalences; see the implementation notes of
 `StacksFrontier.AlgebraicGeometry.Chow.ChernCapCommutativityInvertible`. -/
 theorem isRationallyEquivalentToZero_sub_extendCycleGroup_of_components
-    (hstep : ∀ (W : X.IdealSheafData) (hW : IsIntegral W.subscheme)
+    (hstep : ∀ (W : X.IdealSheafData) (hW : AlgebraicGeometry.IsIntegral W.subscheme)
       (hDim : schemeDeltaDimension C (W.subschemeι ≫ p) = ((k + 1 + 1 : ℤ) : EInt)),
       ∃ a : CycleGroup C (W.subschemeι ≫ p) k,
         IsRationallyEquivalentToZero C (W.subschemeι ≫ p) k a ∧
@@ -307,7 +307,7 @@ and `t` are the meromorphic sections the component rules of `ℒ` and `𝒩` cho
 
 This is an equality of *classes*, as the tag asserts. -/
 def FirstChernCapCommutesOnIntegralComponents : Prop :=
-  ∀ (W : X.IdealSheafData) (hW : IsIntegral W.subscheme)
+  ∀ (W : X.IdealSheafData) (hW : AlgebraicGeometry.IsIntegral W.subscheme)
     (hDim : schemeDeltaDimension C (W.subschemeι ≫ p) = ((k + 1 + 1 : ℤ) : EInt)),
     haveI := isInvertible_presheaf_modulePullback L W.subschemeι
     haveI := isInvertible_presheaf_modulePullback N W.subschemeι
@@ -361,7 +361,7 @@ implementation notes of
 `StacksFrontier.AlgebraicGeometry.Chow.ChernCapCommutativityInvertible`. -/
 theorem exists_isRationallyEquivalentToZero_comm_component
     (h : FirstChernCapCommutesOnIntegralComponents C p k L N) (W : X.IdealSheafData)
-    (hW : IsIntegral W.subscheme)
+    (hW : AlgebraicGeometry.IsIntegral W.subscheme)
     (hDim : schemeDeltaDimension C (W.subschemeι ≫ p) = ((k + 1 + 1 : ℤ) : EInt)) :
     ∃ a : CycleGroup C (W.subschemeι ≫ p) k,
       IsRationallyEquivalentToZero C (W.subschemeι ≫ p) k a ∧

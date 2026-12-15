@@ -76,11 +76,11 @@ variable (C : Type*) [Category* C] [Abelian C] [HasDerivedCategory C]
 
 /-- The canonical functor `K⁺(Inj C) ⥤ D⁺(C)` from the bounded below homotopy category of
 complexes of injective objects to the bounded below derived category. -/
-abbrev injectiveObjectQh : HomotopyCategory.Plus (InjectiveObject C) ⥤ DerivedCategory.Plus C :=
+abbrev _root_.Stacks.DerivedCategory.Plus.injectiveObjectQh : HomotopyCategory.Plus (InjectiveObject C) ⥤ DerivedCategory.Plus C :=
   (InjectiveObject.ι C).mapHomotopyCategoryPlus ⋙ DerivedCategory.Plus.Qh
 
 /-- A bounded below complex of injective objects stays bounded below in the ambient category. -/
-private lemma exists_isStrictlyGE_injectiveObject {D : Type*} [Category* D] [Abelian D]
+private lemma _root_.Stacks.DerivedCategory.Plus.exists_isStrictlyGE_injectiveObject {D : Type*} [Category* D] [Abelian D]
     (X : HomotopyCategory.Plus (InjectiveObject D)) :
     ∃ n, CochainComplex.IsStrictlyGE
       ((InjectiveObject.ι D).mapHomotopyCategoryPlus.obj X).obj.as n := by
@@ -92,31 +92,31 @@ private lemma exists_isStrictlyGE_injectiveObject {D : Type*} [Category* D] [Abe
 
 omit [HasDerivedCategory C] in
 /-- A bounded below complex of injective objects is K-injective. -/
-lemma isKInjective_injectiveObject (X : HomotopyCategory.Plus (InjectiveObject C)) :
+lemma _root_.Stacks.DerivedCategory.Plus.isKInjective_injectiveObject (X : HomotopyCategory.Plus (InjectiveObject C)) :
     CochainComplex.IsKInjective ((InjectiveObject.ι C).mapHomotopyCategoryPlus.obj X).obj.as := by
-  obtain ⟨n, _⟩ := exists_isStrictlyGE_injectiveObject X
+  obtain ⟨n, _⟩ := Stacks.DerivedCategory.Plus.exists_isStrictlyGE_injectiveObject X
   exact CochainComplex.isKInjective_of_injective _ n
 
 /-- **`K⁺(Inj C) ⥤ D⁺(C)` is an equivalence** when `C` has enough injectives (Stacks 05TG,
 Stacks 013K). -/
-instance isEquivalence_injectiveObjectQh [EnoughInjectives C] :
-    (injectiveObjectQh C).IsEquivalence := by
-  have hbij : ∀ X Y, Function.Bijective ((injectiveObjectQh C).map : (X ⟶ Y) → _) :=
+instance _root_.Stacks.DerivedCategory.Plus.isEquivalence_injectiveObjectQh [EnoughInjectives C] :
+    (Stacks.DerivedCategory.Plus.injectiveObjectQh C).IsEquivalence := by
+  have hbij : ∀ X Y, Function.Bijective ((Stacks.DerivedCategory.Plus.injectiveObjectQh C).map : (X ⟶ Y) → _) :=
     fun X Y => (DerivedCategory.Plus.Qh_map_bijective_of_isKInjective _ _
-      (isKInjective_injectiveObject C Y)).comp
+      (Stacks.DerivedCategory.Plus.isKInjective_injectiveObject C Y)).comp
       ⟨(InjectiveObject.ι C).mapHomotopyCategoryPlus.map_injective,
         (InjectiveObject.ι C).mapHomotopyCategoryPlus.map_surjective⟩
-  have : (injectiveObjectQh C).Full := ⟨fun f => (hbij _ _).surjective f⟩
-  have : (injectiveObjectQh C).Faithful := ⟨fun h => (hbij _ _).injective h⟩
+  have : (Stacks.DerivedCategory.Plus.injectiveObjectQh C).Full := ⟨fun f => (hbij _ _).surjective f⟩
+  have : (Stacks.DerivedCategory.Plus.injectiveObjectQh C).Faithful := ⟨fun h => (hbij _ _).injective h⟩
   exact {}
 
 /-- The equivalence `K⁺(Inj C) ≌ D⁺(C)`, whose functor is `injectiveObjectQh`. -/
-def injectiveObjectEquivalence [EnoughInjectives C] :
+def _root_.Stacks.DerivedCategory.Plus.injectiveObjectEquivalence [EnoughInjectives C] :
     HomotopyCategory.Plus (InjectiveObject C) ≌ DerivedCategory.Plus C :=
-  (injectiveObjectQh C).asEquivalence
+  (Stacks.DerivedCategory.Plus.injectiveObjectQh C).asEquivalence
 
 /-- The homology of the image in `D⁺(C)` of a bounded below homotopy class is its homology. -/
-def QhHomologyIso (n : ℤ) :
+def _root_.Stacks.DerivedCategory.Plus.QhHomologyIso (n : ℤ) :
     DerivedCategory.Plus.Qh ⋙ DerivedCategory.Plus.homologyFunctor C n ≅
       HomotopyCategory.Plus.ι C ⋙ HomotopyCategory.homologyFunctor C (ComplexShape.up ℤ) n :=
   Functor.isoWhiskerLeft (HomotopyCategory.Plus.ι C)
@@ -234,11 +234,11 @@ variable {A' : Type*} [Category* A'] [Abelian A'] [EnoughInjectives A'] [HasDeri
 /-- On bounded below complexes of injectives, `H^q` of `R ⋙ P` applied degreewise is the
 cohomology of the right derived functor of `P` at `R` of the object of `D⁺(A)`, provided `R`
 carries injective objects to objects right acyclic for `P`. -/
-def injectivePageOneIso (hR : ∀ X : A, Injective X → P.rightAcyclic (R.obj X)) :
+def injectivePageOneIso (hR : ∀ X : A, Injective X → (CategoryTheory.Functor.rightAcyclic P (R.obj X))) :
     (InjectiveObject.ι A).mapHomotopyCategoryPlus ⋙ HomotopyCategory.Plus.ι A ⋙
         (R ⋙ P).mapHomotopyCategory (ComplexShape.up ℤ) ⋙
           HomotopyCategory.homologyFunctor B (ComplexShape.up ℤ) q ≅
-      DerivedCategory.Plus.injectiveObjectQh A ⋙ R.mapDerivedCategoryPlus ⋙
+      DerivedCategory.Plus.injectiveObjectQh A ⋙ (CategoryTheory.Functor.mapDerivedCategoryPlus R) ⋙
         P.rightDerivedFunctorPlus ⋙ DerivedCategory.Plus.homologyFunctor B q := by
   let J := (InjectiveObject.ι A).mapHomotopyCategoryPlus
   let H := HomotopyCategory.homologyFunctor B (ComplexShape.up ℤ) q
@@ -250,9 +250,9 @@ def injectivePageOneIso (hR : ∀ X : A, Injective X → P.rightAcyclic (R.obj X
     let α := (P.mapHomotopyCategoryPlus ⋙ DerivedCategory.Plus.Qh).totalRightDerivedUnit
       DerivedCategory.Plus.Qh (HomotopyCategory.Plus.quasiIso _)
     have h₁ : IsIso (α.app Y) :=
-      P.isIso_totalRightDerivedUnit_app_of_rightAcyclic Y.obj.as
+      (CategoryTheory.Functor.isIso_totalRightDerivedUnit_app_of_rightAcyclic P Y.obj.as
         ((HomotopyCategory.plus_quotient_obj_iff Y.obj.as).1 Y.property)
-        (fun n => hR _ (X.obj.as.X n).property)
+        (fun n => hR _ (X.obj.as.X n).property))
     let e := Functor.rightDerivedNatIso _ P.rightDerivedFunctorPlus α
       P.rightDerivedFunctorPlusUnith (HomotopyCategory.Plus.quasiIso _) (Iso.refl _)
     have h₂ : P.rightDerivedFunctorPlusUnith.app Y =
@@ -288,8 +288,8 @@ def injectivePageOneIso (hR : ∀ X : A, Injective X → P.rightAcyclic (R.obj X
     Functor.isoWhiskerRight e₂ H' ≪≫
     (Iso.refl _ : _ ≅ (J ⋙ R.mapHomotopyCategoryPlus ⋙ DerivedCategory.Plus.Qh) ⋙
       P.rightDerivedFunctorPlus ⋙ H') ≪≫
-    Functor.isoWhiskerRight (Functor.isoWhiskerLeft J R.mapDerivedCategoryPlusFactorsh.symm) _ ≪≫
-    (Iso.refl _ : _ ≅ DerivedCategory.Plus.injectiveObjectQh A ⋙ R.mapDerivedCategoryPlus ⋙
+    Functor.isoWhiskerRight (Functor.isoWhiskerLeft J (CategoryTheory.Functor.mapDerivedCategoryPlusFactorsh R).symm) _ ≪≫
+    (Iso.refl _ : _ ≅ DerivedCategory.Plus.injectiveObjectQh A ⋙ (CategoryTheory.Functor.mapDerivedCategoryPlus R) ⋙
       P.rightDerivedFunctorPlus ⋙ H')
 
 /-- The page-one identification on the homotopy category, read through the quasi-inverse of
@@ -323,10 +323,10 @@ def injectiveObjectCounit :
 exact functor `R` carrying injective objects to objects right acyclic for `P`. -/
 def derivedPageOneIsoOfRightAcyclic
     (e : F ⋙ HomologicalComplex.eval B (ComplexShape.up ℤ) p ≅ R ⋙ P)
-    (hR : ∀ X : A, Injective X → P.rightAcyclic (R.obj X)) :
+    (hR : ∀ X : A, Injective X → (CategoryTheory.Functor.rightAcyclic P (R.obj X))) :
     derivedFunctor F ⋙ CategoryTheory.SpectralSequence.pageFunctor B _ 1 1 le_rfl ⋙
         HomologicalComplex.eval B _ (p, q) ≅
-      R.mapDerivedCategoryPlus ⋙ P.rightDerivedFunctorPlus ⋙
+      (CategoryTheory.Functor.mapDerivedCategoryPlus R) ⋙ P.rightDerivedFunctorPlus ⋙
         DerivedCategory.Plus.homologyFunctor B q :=
   derivedPageOneIsoAux F p q R P e ≪≫
     Functor.isoWhiskerLeft (DerivedCategory.Plus.injectiveObjectEquivalence A).inverse
@@ -340,11 +340,11 @@ def derivedPageOneIso [R.PreservesInjectiveObjects]
     (e : F ⋙ HomologicalComplex.eval B (ComplexShape.up ℤ) p ≅ R ⋙ P) :
     derivedFunctor F ⋙ CategoryTheory.SpectralSequence.pageFunctor B _ 1 1 le_rfl ⋙
         HomologicalComplex.eval B _ (p, q) ≅
-      R.mapDerivedCategoryPlus ⋙ P.rightDerivedFunctorPlus ⋙
+      (CategoryTheory.Functor.mapDerivedCategoryPlus R) ⋙ P.rightDerivedFunctorPlus ⋙
         DerivedCategory.Plus.homologyFunctor B q :=
   derivedPageOneIsoOfRightAcyclic F p q R P e fun X hX =>
     have : Injective (R.obj X) := Functor.PreservesInjectiveObjects.injective_obj (F := R) hX
-    Functor.rightAcyclic_of_injective P (R.obj X)
+    CategoryTheory.Functor.rightAcyclic_of_injective P (R.obj X)
 
 omit [HasDerivedCategory B] in
 /-- **The first page vanishes in the columns where `F(-)^p` vanishes.** -/
@@ -384,8 +384,8 @@ theorem abutsTo_complexFunctor (Z : CochainComplex A ℤ)
     subst hq
     exact ⟨p, hz, rfl⟩
   have habuts := CochainComplex.Filtered.abutsTo_of_isDegreewiseFinite
-    (doubleComplex F Z).totalFiltration₂
-    (fun p n => (doubleComplex F Z).stepSubobject (fun (_ : ℤ) j => j) p n)
+    (HomologicalComplex₂.totalFiltration₂ (doubleComplex F Z))
+    (fun p n => (HomologicalComplex₂.stepSubobject (doubleComplex F Z) (fun (_ : ℤ) j => j) p n))
     (fun _ _ => (Subobject.mk_arrow _).symm) _ (fun _ _ _ => rfl) _ (fun _ _ _ => rfl) _
     (HomologicalComplex₂.pageIso₂ _)
     (HomologicalComplex₂.isDegreewiseFinite_totalFiltration₂ _ hfin)

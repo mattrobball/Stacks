@@ -39,11 +39,12 @@ module categories, so no separate compatibility datum is needed.
 * [Stacks Project, Tag 08KR](https://stacks.math.columbia.edu/tag/08KR)
 -/
 
+namespace Stacks
 section
 
 section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory CategoryTheory.Limits
 open scoped ChangeOfRings
 
 universe u
@@ -96,7 +97,7 @@ end MilnorPatching
 end
 section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory CategoryTheory.Limits
 open scoped ChangeOfRings TensorProduct
 
 universe u v w
@@ -435,3 +436,4 @@ end MilnorPatching
 end
 
 end
+end Stacks

@@ -53,15 +53,17 @@ declaration.
 * [Stacks Project, Tag 0D5W](https://stacks.math.columbia.edu/tag/0D5W)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
 open Stacks.AlgebraicGeometry.CoherentTFAE (isQuasicoherent_isFiniteType_of_isFinitePresentation)
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 open Stacks.Cohomology.DerivedAdjunctionOnRingedSpaces
 
 universe u
 
 namespace AlgebraicGeometry.GrothendieckExistence.ExistenceSituation
+open scoped _root_.AlgebraicGeometry
 
 variable (S : ExistenceSituation.{u})
 
@@ -80,7 +82,7 @@ attribute [local instance 10000] HasDerivedCategory.standard in
 sections of `U`. Stated at the standard model. -/
 abbrev sectionsOver (U : S.X.left.Opens) :
     DerivedCategory S.X.left.Modules ⥤ DerivedCategory (ModuleCat.{u} ↑(limit S.system)) :=
-  (Scheme.Modules.restrictFunctor U.ι).mapDerivedCategory ⋙
+  (AlgebraicGeometry.Scheme.Modules.restrictFunctor U.ι).mapDerivedCategory ⋙
     derivedGlobalSectionsOver (U.ι ≫ S.X.hom)
 
 attribute [local instance 10000] HasDerivedCategory.standard in
@@ -91,15 +93,15 @@ abbrev levelSectionsOver (U : S.X.left.Opens) (n : ℕ) :
   (derivedGlobalSectionsOver ((S.levelOpen U n).ι ≫
       pullback.snd S.X.hom (baseProjection S.system n))).obj
     ((DerivedCategory.singleFunctor _ 0).obj
-      ((Scheme.Modules.pullback (S.levelOpen U n).ι).obj (S.F n)))
+      ((AlgebraicGeometry.Scheme.Modules.pullback (S.levelOpen U n).ι).obj (S.F n)))
 
 attribute [local instance 10000] HasDerivedCategory.standard in
 /-- The derived pullback along a flat morphism of a module placed in degree zero is its pullback
 placed in degree zero. Stated at the standard model, at which
 `Stacks.Cohomology.DerivedPullbackTensor.derivedPullbackIsoOfIsFlat` is available. -/
-def derivedPullbackSingleIsoOfFlat {X Y : Scheme.{u}} (f : X ⟶ Y) [Flat f] (M : Y.Modules) :
+def derivedPullbackSingleIsoOfFlat {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y) [AlgebraicGeometry.Flat f] (M : Y.Modules) :
     (derivedPullback f.toLRSHom.toShHom).obj ((DerivedCategory.singleFunctor Y.Modules 0).obj M) ≅
-      (DerivedCategory.singleFunctor X.Modules 0).obj ((Scheme.Modules.pullback f).obj M) :=
+      (DerivedCategory.singleFunctor X.Modules 0).obj ((AlgebraicGeometry.Scheme.Modules.pullback f).obj M) :=
   (derivedPullback f.toLRSHom.toShHom).mapIso
       ((DerivedCategory.singleFunctorIsoCompQ Y.Modules 0).app M) ≪≫
     Stacks.Cohomology.DerivedPullbackTensor.derivedPullbackIsoOfIsFlat f.toLRSHom.toShHom
@@ -112,50 +114,50 @@ def derivedPullbackSingleIsoOfFlat {X Y : Scheme.{u}} (f : X ⟶ Y) [Flat f] (M 
     (DerivedCategory.singleFunctor X.Modules 0).mapIso
       ((Adjunction.leftAdjointUniq
         (RingedSpaceModuleAdjunction.modulePullbackPushforwardAdjunction f.toLRSHom.toShHom)
-        (Scheme.Modules.pullbackPushforwardAdjunction f)).app M)
+        (AlgebraicGeometry.Scheme.Modules.pullbackPushforwardAdjunction f)).app M)
 
 /-- `Uₙ ⟶ U` is a closed immersion, as a restriction of the closed immersion `iₙ`. -/
 instance isClosedImmersion_levelOpenImmersion (U : S.X.left.Opens) (n : ℕ) :
-    IsClosedImmersion (S.levelOpenImmersion U n) := by
+    AlgebraicGeometry.IsClosedImmersion (S.levelOpenImmersion U n) := by
   have := S.closedSchemeProjection n
   infer_instance
 
 /-- Pushforward along `Uₙ ⟶ U` is exact. -/
 instance preservesFiniteColimits_pushforward_levelOpenImmersion (U : S.X.left.Opens) (n : ℕ) :
-    PreservesFiniteColimits (Scheme.Modules.pushforward (S.levelOpenImmersion U n)) :=
+    PreservesFiniteColimits (AlgebraicGeometry.Scheme.Modules.pushforward (S.levelOpenImmersion U n)) :=
   inferInstanceAs (PreservesFiniteColimits
     (RingedSpaceModuleAdjunction.modulePushforward (S.levelOpenImmersion U n).toLRSHom.toShHom))
 
 /-- The level open immersion as the restriction `resLE` of the closed immersion `Xₙ ⟶ X`. -/
 theorem resLE_eq_levelOpenImmersion (U : S.X.left.Opens) (n : ℕ) :
     (S.closedImmersion n).resLE U (S.levelOpen U n) le_rfl = S.levelOpenImmersion U n := by
-  simp [Scheme.Hom.resLE]
+  simp [AlgebraicGeometry.Scheme.Hom.resLE]
 
 /-- `(iₙ,* ℱₙ)|_U = (Uₙ ⟶ U)_* (ℱₙ|_{Uₙ})`. -/
 def restrictLevelPushforwardIso (U : S.X.left.Opens) (n : ℕ) :
-    (Scheme.Modules.pullback U.ι).obj ((Scheme.Modules.pushforward (S.closedImmersion n)).obj
+    (AlgebraicGeometry.Scheme.Modules.pullback U.ι).obj ((AlgebraicGeometry.Scheme.Modules.pushforward (S.closedImmersion n)).obj
         (S.F n)) ≅
-      (Scheme.Modules.pushforward (S.levelOpenImmersion U n)).obj
-        ((Scheme.Modules.pullback (S.levelOpen U n).ι).obj (S.F n)) :=
+      (AlgebraicGeometry.Scheme.Modules.pushforward (S.levelOpenImmersion U n)).obj
+        ((AlgebraicGeometry.Scheme.Modules.pullback (S.levelOpen U n).ι).obj (S.F n)) :=
   haveI := S.closedSchemeProjection n
   haveI := S.finitelyPresented n
   haveI : (S.F n).IsQuasicoherent :=
     (isQuasicoherent_isFiniteType_of_isFinitePresentation
       _ (S.finitelyPresented n)).1
   restrictPushforwardIso (S.closedImmersion n) (S.F n) U (S.levelOpen U n) rfl ≪≫
-    (Scheme.Modules.pushforwardCongr (S.resLE_eq_levelOpenImmersion U n)).app _ ≪≫
-    (Scheme.Modules.pushforward (S.levelOpenImmersion U n)).mapIso
-      ((Scheme.Modules.restrictFunctorIsoPullback (S.levelOpen U n).ι).app (S.F n))
+    (AlgebraicGeometry.Scheme.Modules.pushforwardCongr (S.resLE_eq_levelOpenImmersion U n)).app _ ≪≫
+    (AlgebraicGeometry.Scheme.Modules.pushforward (S.levelOpenImmersion U n)).mapIso
+      ((AlgebraicGeometry.Scheme.Modules.restrictFunctorIsoPullback (S.levelOpen U n).ι).app (S.F n))
 
 /-- The square of the level open immersion over the ring map `A ⟶ Aₙ`. -/
 theorem levelOpenImmersion_comp (U : S.X.left.Opens) (n : ℕ) :
     S.levelOpenImmersion U n ≫ (U.ι ≫ S.X.hom) =
       ((S.levelOpen U n).ι ≫ pullback.snd S.X.hom (baseProjection S.system n)) ≫
-        Spec.map (CommRingCat.ofHom (limit.π S.system (op n)).hom) := by
+        AlgebraicGeometry.Spec.map (CommRingCat.ofHom (limit.π S.system (op n)).hom) := by
   have hc : S.closedImmersion n ≫ S.X.hom =
       pullback.snd S.X.hom (baseProjection S.system n) ≫ baseProjection S.system n :=
     pullback.condition
-  rw [← Category.assoc, morphismRestrict_ι, Category.assoc, hc, Category.assoc]
+  rw [← Category.assoc, AlgebraicGeometry.morphismRestrict_ι, Category.assoc, hc, Category.assoc]
   rfl
 
 attribute [local instance 10000] HasDerivedCategory.standard in
@@ -164,34 +166,34 @@ attribute [local instance 10000] HasDerivedCategory.standard in
 the exact functor `M ↦ M|_V`. Both lift `K(ι^*) ⋙ Qh` through `Qh`: the derived pullback because
 `ι` is flat, the induced functor by construction, and the degreewise pullback is restriction.
 Stated at the standard model, at which the derived pullback is available. -/
-def derivedPullbackOpenRestrictIso {Y : Scheme.{u}} (V : Y.Opens) :
+def derivedPullbackOpenRestrictIso {Y : AlgebraicGeometry.Scheme.{u}} (V : Y.Opens) :
     (derivedPullback V.ι.toLRSHom.toShHom :
         DerivedCategory Y.Modules ⥤ DerivedCategory V.toScheme.Modules) ≅
-      (Scheme.Modules.restrictFunctor V.ι).mapDerivedCategory :=
-  have hadd : (Scheme.Modules.restrictFunctor V.ι).Additive := inferInstance
-  have hlim : PreservesFiniteLimits (Scheme.Modules.restrictFunctor V.ι) := inferInstance
-  have hcolim : PreservesFiniteColimits (Scheme.Modules.restrictFunctor V.ι) := inferInstance
+      (AlgebraicGeometry.Scheme.Modules.restrictFunctor V.ι).mapDerivedCategory :=
+  have hadd : (AlgebraicGeometry.Scheme.Modules.restrictFunctor V.ι).Additive := inferInstance
+  have hlim : PreservesFiniteLimits (AlgebraicGeometry.Scheme.Modules.restrictFunctor V.ι) := inferInstance
+  have hcolim : PreservesFiniteColimits (AlgebraicGeometry.Scheme.Modules.restrictFunctor V.ι) := inferInstance
   @Stacks.Homology.leftDerivedIsoMapDerivedCategoryOfIso _ _ _ _ _ _ _ _
     (RingedSpaceModuleAdjunction.modulePullback V.ι.toLRSHom.toShHom)
-    (Scheme.Modules.restrictFunctor V.ι) inferInstance hadd hlim hcolim
+    (AlgebraicGeometry.Scheme.Modules.restrictFunctor V.ι) inferInstance hadd hlim hcolim
     (derivedPullback V.ι.toLRSHom.toShHom) (derivedPullbackComparison V.ι.toLRSHom.toShHom)
     inferInstance
     (Adjunction.leftAdjointUniq
         (RingedSpaceModuleAdjunction.modulePullbackPushforwardAdjunction V.ι.toLRSHom.toShHom)
-        (Scheme.Modules.pullbackPushforwardAdjunction V.ι) ≪≫
-      (Scheme.Modules.restrictFunctorIsoPullback V.ι).symm)
+        (AlgebraicGeometry.Scheme.Modules.pullbackPushforwardAdjunction V.ι) ≪≫
+      (AlgebraicGeometry.Scheme.Modules.restrictFunctorIsoPullback V.ι).symm)
 
 /-- The square `Uₙ ⟶ Xₙ ⟶ X` equals `Uₙ ⟶ U ⟶ X`, as morphisms of ringed spaces. -/
 theorem levelOpen_square (U : S.X.left.Opens) (n : ℕ) :
     (S.levelOpen U n).ι.toLRSHom.toShHom ≫ (S.closedImmersion n).toLRSHom.toShHom =
       (S.levelOpenImmersion U n).toLRSHom.toShHom ≫ U.ι.toLRSHom.toShHom := by
-  simpa only [Scheme.Hom.comp_toLRSHom, LocallyRingedSpace.comp_toShHom] using
-    congrArg (fun k => k.toLRSHom.toShHom) (morphismRestrict_ι (S.closedImmersion n) U).symm
+  simpa only [AlgebraicGeometry.Scheme.Hom.comp_toLRSHom, AlgebraicGeometry.LocallyRingedSpace.comp_toShHom] using
+    congrArg (fun k => k.toLRSHom.toShHom) (AlgebraicGeometry.morphismRestrict_ι (S.closedImmersion n) U).symm
 
 /-- The square `Uₙ ⟶ Xₙ ⟶ X`, `Uₙ ⟶ U ⟶ X` is cartesian. -/
 theorem isPullback_levelOpen (U : S.X.left.Opens) (n : ℕ) :
     IsPullback (S.levelOpen U n).ι (S.levelOpenImmersion U n) (S.closedImmersion n) U.ι :=
-  (isPullback_morphismRestrict (S.closedImmersion n) U).flip
+  (AlgebraicGeometry.isPullback_morphismRestrict (S.closedImmersion n) U).flip
 
 attribute [local instance 10000] HasDerivedCategory.standard in
 /-- **Flat base change along `U ⟶ X` for the closed immersion `Xₙ ⟶ X`** ([Stacks, Tag 08IB]):
@@ -331,3 +333,4 @@ def sectionsOverComparison (d : S.DerivedLimitQCoh)
 end AlgebraicGeometry.GrothendieckExistence.ExistenceSituation
 
 end
+end Stacks

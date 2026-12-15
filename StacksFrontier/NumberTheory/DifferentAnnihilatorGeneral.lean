@@ -41,9 +41,10 @@ of `p' \ p` for `p'` the prime of `𝒪_K` below it.
 * [Stacks Project, Tag 024Z](https://stacks.math.columbia.edu/tag/024Z)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open NumberField Polynomial
+open _root_.NumberField _root_.Polynomial
 
 universe u
 
@@ -269,3 +270,4 @@ end NumberField
 end
 
 end
+end Stacks

@@ -39,15 +39,17 @@ No `@[stacks]` attribute appears here: an open subobject of the small étale sit
 construction, not a numbered statement of the source.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory TopologicalSpace
+open _root_.CategoryTheory TopologicalSpace
 
 universe u
 
 namespace AlgebraicGeometry.SmallEtale
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigEtaleSite.{u}) (Y : Scheme.{u}) (hY : B.Contains Y)
+variable (B : BigEtaleSite.{u}) (Y : AlgebraicGeometry.Scheme.{u}) (hY : B.Contains Y)
 
 section Shrink
 
@@ -58,7 +60,7 @@ def openObj (U : SmallEtale B Y hY) (W : ((SmallEtale.toScheme B Y hY).obj U).Op
     (hW : B.Contains W.toScheme) : SmallEtale B Y hY :=
   ⟨Over.mk (ObjectProperty.homMk (W.ι ≫ B.inclusion.map U.obj.hom) :
       B.obj W.toScheme hW ⟶ B.obj Y hY),
-    show Etale (W.ι ≫ B.inclusion.map U.obj.hom) from inferInstance⟩
+    show AlgebraicGeometry.Etale (W.ι ≫ B.inclusion.map U.obj.hom) from inferInstance⟩
 
 /-- The inclusion of an open subscheme of an object of the small étale site. -/
 def openObjHom (U : SmallEtale B Y hY) (W : ((SmallEtale.toScheme B Y hY).obj U).Opens)
@@ -80,13 +82,13 @@ end Shrink
 
 /-- A nonempty object of the small étale site of an irreducible locally Noetherian scheme has a
 nonempty irreducible open subobject. -/
-theorem exists_irreducibleSpace_openObj [IrreducibleSpace Y] [IsLocallyNoetherian Y]
+theorem exists_irreducibleSpace_openObj [IrreducibleSpace Y] [AlgebraicGeometry.IsLocallyNoetherian Y]
     (U : SmallEtale B Y hY) (u : (SmallEtale.toScheme B Y hY).obj U) :
     ∃ (W : ((SmallEtale.toScheme B Y hY).obj U).Opens) (_ : B.Contains W.toScheme),
       IrreducibleSpace W.toScheme := by
   have _ : Nonempty (B.inclusion.obj (Over.left U.obj)) := ⟨u⟩
   have _ : IrreducibleSpace (B.inclusion.obj (B.obj Y hY)) := ‹IrreducibleSpace Y›
-  have _ : IsLocallyNoetherian (B.inclusion.obj (B.obj Y hY)) := ‹IsLocallyNoetherian Y›
+  have _ : AlgebraicGeometry.IsLocallyNoetherian (B.inclusion.obj (B.obj Y hY)) := ‹AlgebraicGeometry.IsLocallyNoetherian Y›
   obtain ⟨w, hw⟩ :=
     AlgebraicGeometry.genericPoint_mem_range_of_universallyOpen (B.inclusion.map U.obj.hom)
   obtain ⟨W, hwW, hWc, hWirr, -⟩ :=
@@ -97,3 +99,4 @@ theorem exists_irreducibleSpace_openObj [IrreducibleSpace Y] [IsLocallyNoetheria
 end AlgebraicGeometry.SmallEtale
 
 end
+end Stacks

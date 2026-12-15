@@ -52,25 +52,27 @@ the family of its values at the pairs `(Z, κ : f(Z) ⟶ T)`, which is what
 * [Stacks Project, Tag 073M](https://stacks.math.columbia.edu/tag/073M)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 universe u v w v' w'
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
   (F G : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u)
   {𝒳 : Type v} [Category.{w} 𝒳] {𝒴 : Type v'} [Category.{w'} 𝒴]
   (p : 𝒳 ⥤ BigFppfOver B S hS) (q : 𝒴 ⥤ BigFppfOver B S hS)
-  (hp : p.IsFiberedInGroupoids) (hq : q.IsFiberedInGroupoids)
+  (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p)) (hq : (CategoryTheory.Functor.IsFiberedInGroupoids q))
   (hF : IsAlgebraicSpace B S hS F) (hG : IsAlgebraicSpace B S hS G)
   (eF : StacksRepresentableCFG.EquivalenceOver p
-    (presheafOfCategories (F ⋙ typeToCat)).p)
+    (CategoryTheory.presheafOfCategories (F ⋙ typeToCat)).p)
   (eG : StacksRepresentableCFG.EquivalenceOver q
-    (presheafOfCategories (G ⋙ typeToCat)).p)
-  (f : 𝒳 ⥤ 𝒴) (hf : p.IsFibredOneMorphism q f)
+    (CategoryTheory.presheafOfCategories (G ⋙ typeToCat)).p)
+  (f : 𝒳 ⥤ 𝒴) (hf : (CategoryTheory.Functor.IsFibredOneMorphism p q f))
   (fSpace : (⟨F, hF⟩ : AlgebraicSpaces B S hS) ⟶ ⟨G, hG⟩)
   (ha : schemeChartFunctor B S hS F p eF ⋙ f ≅
     CostructuredArrow.map fSpace.hom ⋙ schemeChartFunctor B S hS G q eG)
@@ -174,18 +176,18 @@ bijection carries a section of `f_*ℱ` to a global section over the 2-fibre pro
 of that 2-fibre product, and by
 `CategoryTheory.Presheaf.pushforwardSectionsEquiv_apply` the component at an object is one of
 these values. -/
-theorem ran_ext (c : q.ChoiceOfPullbacks)
+theorem ran_ext (c : (CategoryTheory.Functor.ChoiceOfPullbacks q))
     (ℱ : Sheaf (BigFppfOver.associatedTopology B S hS p .etale) (Type u))
     (T : 𝒴) (s t : (f.op.ran.obj ℱ.obj).obj (op T))
     (h : ∀ (Z : 𝒳) (κ : f.obj Z ⟶ T),
       ranSection B S hS p f ℱ κ s = ranSection B S hS p f ℱ κ t) :
     s = t := by
-  refine (Presheaf.pushforwardSectionsEquiv p q f hq hf.comp_eq c
+  refine (CategoryTheory.Presheaf.pushforwardSectionsEquiv p q f hq hf.comp_eq c
     (CategoryTheory.Functor.Fiber.mk (rfl : q.obj T = q.obj T)) ℱ.obj).injective ?_
-  refine (Presheaf.globalSectionsEquivSections _).injective (Subtype.ext ?_)
+  refine (CategoryTheory.Presheaf.globalSectionsEquivSections _).injective (Subtype.ext ?_)
   funext P
   obtain ⟨P⟩ := P
-  have e := fun u ↦ Presheaf.pushforwardSectionsEquiv_apply p q f hq hf.comp_eq c
+  have e := fun u ↦ CategoryTheory.Presheaf.pushforwardSectionsEquiv_apply p q f hq hf.comp_eq c
     (CategoryTheory.Functor.Fiber.mk (rfl : q.obj T = q.obj T)) ℱ.obj u P
   exact (e s).trans ((h _ _).trans (e t).symm)
 
@@ -269,7 +271,7 @@ morphism `f(u_F W) ⟶ u_G V` by the chart correspondence of Stacks 03G8
 `f(Z) ⟶ u_G V` by the factorization lemma and the sheaf condition
 (`AlgebraicGeometry.Space.ranSection_congr_of_forall_chart`), hence are equal by the pushforward
 formula of Stacks 06W6 (`AlgebraicGeometry.Space.ran_ext`). -/
-theorem injective_restrictedDirectImageComparisonHom_app (c : q.ChoiceOfPullbacks)
+theorem injective_restrictedDirectImageComparisonHom_app (c : (CategoryTheory.Functor.ChoiceOfPullbacks q))
     (ℱ : Sheaf (BigFppfOver.associatedTopology B S hS p .etale) (Type u))
     (V : SmallEtale B S hS G) :
     Function.Injective
@@ -285,3 +287,4 @@ theorem injective_restrictedDirectImageComparisonHom_app (c : q.ChoiceOfPullback
 end AlgebraicGeometry.Space
 
 end
+end Stacks

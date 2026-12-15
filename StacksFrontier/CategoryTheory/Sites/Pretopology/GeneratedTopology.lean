@@ -19,18 +19,20 @@ the proof one rewrite: `w₀` *is* the factorisation the argument needs.
 
 @[expose] public section
 
+namespace Stacks
 namespace CategoryTheory.PreZeroHypercover
+open scoped _root_.CategoryTheory _root_.CategoryTheory.PreZeroHypercover
 
 universe w w' t v u
 
-variable {C : Type u} [Category.{v} C] {U : C}
+variable {C : Type u} [CategoryTheory.Category.{v} C] {U : C}
 
 /-- **Stacks 0G1K.** Let `𝒰 = {U_i ⟶ U}` and `𝒱 = {V_j ⟶ U}` be families of morphisms with
 fixed target `U`, and let `φ` exhibit `𝒱` as a refinement of `𝒰`. If `F(U) ⟶ ∏_j F(V_j)` is
 injective, then so is `F(U) ⟶ ∏_i F(U_i)`: each `U_i` is reached from some `V_j` through `φ`,
 so agreeing on all the `V_j` already forces agreement on all the `U_i`. -/
 @[stacks 0G1K]
-theorem injective_of_hom (𝒰 : PreZeroHypercover.{w} U) (𝒱 : PreZeroHypercover.{w'} U)
+theorem injective_of_hom (𝒰 : CategoryTheory.PreZeroHypercover.{w} U) (𝒱 : CategoryTheory.PreZeroHypercover.{w'} U)
     (φ : 𝒱.Hom 𝒰) (F : Cᵒᵖ ⥤ Type t)
     (hinj : Function.Injective
       fun (x : F.obj (Opposite.op U)) (j : 𝒱.I₀) => F.map (𝒱.f j).op x) :
@@ -39,7 +41,8 @@ theorem injective_of_hom (𝒰 : PreZeroHypercover.{w} U) (𝒱 : PreZeroHyperco
   intro x y hxy
   refine hinj (funext fun j => ?_)
   -- Rewrite `F.map (𝒱.f j).op` using the factorisation `𝒱.f j = φ.h₀ j ≫ 𝒰.f (φ.s₀ j)`.
-  simp only [← φ.w₀, op_comp, F.map_comp, types_comp_apply]
+  simp only [← φ.w₀, CategoryTheory.op_comp, F.map_comp, CategoryTheory.types_comp_apply]
   exact congrArg (F.map (φ.h₀ j).op) (congrFun hxy (φ.s₀ j))
 
 end CategoryTheory.PreZeroHypercover
+end Stacks

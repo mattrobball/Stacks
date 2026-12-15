@@ -66,22 +66,24 @@ morphism to the quotient stack
 * [Stacks Project, Tag 0458](https://stacks.math.columbia.edu/tag/0458)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
-variable {C : BigFppfSite.{u}} {S : Scheme.{u}}
+variable {C : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}}
   {hS : C.Contains S} {B : AlgebraicSpaces C S hS}
 
 universe u₀ v₀ w₀ v₁ w₁
 
 private theorem elementsOpp_isFiberedInSets
     {D : Type u₀} [Category.{v₀} D] (F : Dᵒᵖ ⥤ Type w₀) :
-    (Functor.Elements.π F).leftOp.IsFiberedInSets := by
+    (CategoryTheory.Functor.IsFiberedInSets (Functor.Elements.π F).leftOp) := by
   refine ⟨fun {U V} f x hx => ?_⟩
   cases x with
   | op a =>
@@ -137,41 +139,41 @@ private theorem elementsFiberEquiv_natural {D : Type u₀} [Category.{v₀} D]
     (F : Dᵒᵖ ⥤ Type w₀) {U V : D} (f : V ⟶ U)
     (x : (Functor.Elements.π F).leftOp.Fiber U) :
     letI := elementsOpp_isFiberedInSets F
-    elementsFiberEquiv F V ((Functor.objPresheaf (Functor.Elements.π F).leftOp).map f.op x) =
+    elementsFiberEquiv F V ((CategoryTheory.Functor.objPresheaf (Functor.Elements.π F).leftOp).map f.op x) =
       F.map f.op (elementsFiberEquiv F U x) := by
   let := elementsOpp_isFiberedInSets F
   let p := (Functor.Elements.π F).leftOp
-  let := (Functor.IsFiberedInSets.isFiberedInGroupoids p).isFibered
+  let := (CategoryTheory.Functor.IsFiberedInSets.isFiberedInGroupoids p).isFibered
   rcases x with ⟨⟨@⟨⟨U⟩, s⟩⟩, rfl⟩
   let x : p.Fiber U := ⟨Opposite.op (F.elementsMk (Opposite.op U) s), rfl⟩
   let y : p.Fiber V := ⟨Opposite.op (F.elementsMk (Opposite.op V) (F.map f.op s)), rfl⟩
   let φ : y.val ⟶ x.val := (Functor.Elements.homMk (x := x.val.unop) (y := y.val.unop) f.op rfl).op
   have : p.IsHomLift f φ := IsHomLift.of_fac' p f φ rfl rfl (by simp [p, φ])
-  have hy : Functor.pullbackFiber p x f = y := Subtype.ext
-    (Functor.IsFiberedInSets.eq_of_isHomLift p f
+  have hy : CategoryTheory.Functor.pullbackFiber p x f = y := Subtype.ext
+    (CategoryTheory.Functor.IsFiberedInSets.eq_of_isHomLift p f
       (Functor.IsPreFibered.pullbackMap x.property f) φ).choose
-  change elementsFiberEquiv F V (Functor.pullbackFiber p x f) = F.map f.op s
+  change elementsFiberEquiv F V (CategoryTheory.Functor.pullbackFiber p x f) = F.map f.op s
   rw [hy]
   rfl
 
 /-- A category fibred in sets whose presheaf of objects is naturally equivalent to a sheaf is a
 stack. -/
 private theorem isStack_of_natEquiv_isSheaf {D : Type u₀} [Category.{v₀} D]
-    {E : Type w₁} [Category.{v₁} E] (p : E ⥤ D) [p.IsFiberedInSets]
+    {E : Type w₁} [Category.{v₁} E] (p : E ⥤ D) [(CategoryTheory.Functor.IsFiberedInSets p)]
     (J : GrothendieckTopology D) (P : Dᵒᵖ ⥤ Type w₀) (hP : Presheaf.IsSheaf J P)
     (e : ∀ {U : D}, p.Fiber U ≃ P.obj (Opposite.op U))
     (he : ∀ {U V : D} (f : V ⟶ U) (x : p.Fiber U),
-      e ((Functor.objPresheaf p).map f.op x) = P.map f.op (e x)) : p.IsStack J := by
-  let := (Functor.IsFiberedInSets.isFiberedInGroupoids p).isFibered
-  apply Functor.IsStackInSets.isStack
-  apply (Functor.isStackInSets_iff_isSheaf_objPresheaf p J).mpr
+      e ((CategoryTheory.Functor.objPresheaf p).map f.op x) = P.map f.op (e x)) : (CategoryTheory.Functor.IsStack p J) := by
+  let := (CategoryTheory.Functor.IsFiberedInSets.isFiberedInGroupoids p).isFibered
+  apply CategoryTheory.Functor.IsStackInSets.isStack
+  apply (CategoryTheory.Functor.isStackInSets_iff_isSheaf_objPresheaf p J).mpr
   rw [isSheaf_iff_isSheaf_of_type] at hP ⊢
-  exact (Presieve.isSheaf_iff_of_nat_equiv (P₁ := Functor.objPresheaf p) (P₂ := P)
+  exact (Presieve.isSheaf_iff_of_nat_equiv (P₁ := CategoryTheory.Functor.objPresheaf p) (P₂ := P)
     (fun {U} => e) fun {U V} f x => he f x).mpr hP
 
 private theorem elementsOpp_isStack {D : Type u₀} [Category.{v₀} D]
     (J : GrothendieckTopology D) (F : Dᵒᵖ ⥤ Type w₀)
-    (hF : Presheaf.IsSheaf J F) : (Functor.Elements.π F).leftOp.IsStack J := by
+    (hF : Presheaf.IsSheaf J F) : (CategoryTheory.Functor.IsStack (Functor.Elements.π F).leftOp J) := by
   let := elementsOpp_isFiberedInSets F
   exact isStack_of_natEquiv_isSheaf _ J F hF (fun {U} => elementsFiberEquiv F U)
     fun f x => elementsFiberEquiv_natural F f x
@@ -179,11 +181,11 @@ private theorem elementsOpp_isStack {D : Type u₀} [Category.{v₀} D]
 /-- Raising the universe of the morphisms of a category fibred in sets leaves it fibred in
 sets. -/
 theorem isFiberedInSets_uliftHom {D : Type u₀} [Category.{v₀} D]
-    {E : Type w₀} [Category.{v₁} E] (p : E ⥤ D) [p.IsFiberedInSets] :
-    ((ULiftHom.down : ULiftHom.{w₁} E ⥤ E) ⋙ p).IsFiberedInSets := by
+    {E : Type w₀} [Category.{v₁} E] (p : E ⥤ D) [(CategoryTheory.Functor.IsFiberedInSets p)] :
+    (CategoryTheory.Functor.IsFiberedInSets ((ULiftHom.down : ULiftHom.{w₁} E ⥤ E) ⋙ p)) := by
   refine ⟨fun f x hx => ?_⟩
   obtain ⟨⟨y, φ⟩, ⟨hy, hφ⟩, huniq⟩ :=
-    Functor.IsFiberedInSets.existsUnique_lift (p := p) f x.objDown hx
+    CategoryTheory.Functor.IsFiberedInSets.existsUnique_lift (p := p) f x.objDown hx
   refine ⟨⟨ULiftHom.objUp y, ⟨φ⟩⟩, ⟨hy, hφ⟩, ?_⟩
   rintro ⟨z, ψ⟩ ⟨hz, hψ⟩
   have he := huniq ⟨z.objDown, ψ.down⟩ ⟨hz, hψ⟩
@@ -203,25 +205,25 @@ private theorem faithful_categoryOfElements_π_leftOp {D : Type u₀} [Category.
   exact congrArg Quiver.Hom.op h
 
 private theorem isStack_uliftHom {D : Type u₀} [Category.{v₀} D]
-    {E : Type w₀} [Category.{v₁} E] (p : E ⥤ D) [p.IsFiberedInSets]
-    (J : GrothendieckTopology D) (hp : p.IsStack J) :
-    ((ULiftHom.down : ULiftHom.{w₁} E ⥤ E) ⋙ p).IsStack J := by
+    {E : Type w₀} [Category.{v₁} E] (p : E ⥤ D) [(CategoryTheory.Functor.IsFiberedInSets p)]
+    (J : GrothendieckTopology D) (hp : (CategoryTheory.Functor.IsStack p J)) :
+    (CategoryTheory.Functor.IsStack ((ULiftHom.down : ULiftHom.{w₁} E ⥤ E) ⋙ p) J) := by
   let q := (ULiftHom.down : ULiftHom.{w₁} E ⥤ E) ⋙ p
-  let : q.IsFiberedInSets := isFiberedInSets_uliftHom p
-  let : p.IsFibered := (Functor.IsFiberedInSets.isFiberedInGroupoids p).isFibered
-  let : q.IsFibered := (Functor.IsFiberedInSets.isFiberedInGroupoids q).isFibered
-  have hsheaf := (Functor.isStackInSets_iff_isSheaf_objPresheaf p J).mp
+  let : (CategoryTheory.Functor.IsFiberedInSets q) := isFiberedInSets_uliftHom p
+  let : p.IsFibered := (CategoryTheory.Functor.IsFiberedInSets.isFiberedInGroupoids p).isFibered
+  let : q.IsFibered := (CategoryTheory.Functor.IsFiberedInSets.isFiberedInGroupoids q).isFibered
+  have hsheaf := (CategoryTheory.Functor.isStackInSets_iff_isSheaf_objPresheaf p J).mp
     ⟨hp, fun U => inferInstance⟩
-  refine isStack_of_natEquiv_isSheaf q J (Functor.objPresheaf p) hsheaf
+  refine isStack_of_natEquiv_isSheaf q J (CategoryTheory.Functor.objPresheaf p) hsheaf
     (fun {U} => Equiv.refl _) ?_
   intro V U f x
   have hxp : p.obj ((ULiftHom.down : ULiftHom.{w₁} E ⥤ E).obj x.val) = V := x.property
   have hdown : p.IsHomLift f
       ((ULiftHom.down : ULiftHom.{w₁} E ⥤ E).map
         (Functor.IsPreFibered.pullbackMap (p := q) x.property f)) :=
-    Functor.isHomLift_map_of_comp_eq
+    CategoryTheory.Functor.isHomLift_map_of_comp_eq
       (show (ULiftHom.down : ULiftHom.{w₁} E ⥤ E) ⋙ p = q from rfl) f _
-  exact Subtype.ext (Functor.IsFiberedInSets.eq_of_isHomLift p f
+  exact Subtype.ext (CategoryTheory.Functor.IsFiberedInSets.eq_of_isHomLift p f
     ((ULiftHom.down : ULiftHom.{w₁} E ⥤ E).map
       (Functor.IsPreFibered.pullbackMap (p := q) x.property f))
     (Functor.IsPreFibered.pullbackMap (p := p) hxp f)).choose
@@ -325,7 +327,7 @@ private noncomputable def liftedPointsEquivalenceOverElements
 
 private noncomputable def liftedPointsEquivalenceOfElements
     (F : (BigFppfOver C S hS)ᵒᵖ ⥤ Type u) :
-    BasedCategory.Equivalence (liftedPointsBasedCategory F)
+    CategoryTheory.BasedCategory.Equivalence (liftedPointsBasedCategory F)
       (liftedElementsBasedCategory F) := by
   let e := liftedPointsEquivalenceOverElements F
   exact ⟨BasedFunctor.mk e.hom.functor e.hom.w,
@@ -336,8 +338,8 @@ private noncomputable def liftedPointsEquivalenceOfElements
 private theorem liftedElements_isStack
     (F : (BigFppfOver C S hS)ᵒᵖ ⥤ Type u)
     (hF : Presheaf.IsSheaf (BigFppfOver.topology C S hS) F) :
-    (liftedElementsBasedCategory F).p.IsStack
-      (BigFppfOver.topology C S hS) := by
+    (CategoryTheory.Functor.IsStack (liftedElementsBasedCategory F).p
+      (BigFppfOver.topology C S hS)) := by
   let := elementsOpp_isFiberedInSets F
   exact isStack_uliftHom _ _ (elementsOpp_isStack _ F hF)
 
@@ -363,11 +365,11 @@ stackification consumes the sieve-indexed condition `CategoryTheory.Functor.IsSt
 and the implication 02ZI ⟹ 026F is not available. -/
 theorem liftedFibredCategory_isStack
     (X : AlgebraicSpaces C S hS) :
-    (liftedFibredCategory X).p.IsStack
-      (BigFppfOver.topology C S hS) := by
+    (CategoryTheory.Functor.IsStack (liftedFibredCategory X).p
+      (BigFppfOver.topology C S hS)) := by
   let := elementsOpp_isFiberedInSets X.obj
-  let : ((ULiftHom.down : ULiftHom.{u + 1} X.obj.Elementsᵒᵖ ⥤ X.obj.Elementsᵒᵖ) ⋙
-      (Functor.Elements.π X.obj).leftOp).IsFiberedInSets :=
+  let : (CategoryTheory.Functor.IsFiberedInSets ((ULiftHom.down : ULiftHom.{u + 1} X.obj.Elementsᵒᵖ ⥤ X.obj.Elementsᵒᵖ) ⋙
+      (Functor.Elements.π X.obj).leftOp)) :=
     isFiberedInSets_uliftHom _
   exact (liftedPointsEquivalenceOfElements X.obj).symm.isStack _
     (liftedElements_isStack X.obj X.property.isSheaf)
@@ -376,8 +378,8 @@ theorem liftedFibredCategory_isStack
 universe of the ambient bicategory, is a stack in groupoids on the big fppf site. -/
 theorem isStackInGroupoids_liftedFibredCategory
     (X : AlgebraicSpaces C S hS) :
-    (liftedFibredCategory X).p.IsStackInGroupoids
-      (BigFppfOver.topology C S hS) :=
+    (CategoryTheory.Functor.IsStackInGroupoids (liftedFibredCategory X).p
+      (BigFppfOver.topology C S hS)) :=
   (liftedFibredCategory_isStack X).isStackInGroupoids
     (isFiberedInGroupoids_uliftHom _ (fibredCategory C S hS X.obj).property)
 
@@ -402,3 +404,4 @@ def liftedFibredCategoryUp
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

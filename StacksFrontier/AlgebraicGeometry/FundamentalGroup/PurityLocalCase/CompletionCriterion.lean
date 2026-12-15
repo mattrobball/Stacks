@@ -34,14 +34,16 @@ square.
 * [Stacks Project, Tag 0BLL](https://stacks.math.columbia.edu/tag/0BLL)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
-open IsLocalRing
+open _root_.CategoryTheory CategoryTheory.Limits
+open _root_.IsLocalRing
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- **Stacks Project, Tag 0BLL.** A finite étale cover of the punctured spectrum of a
 Noetherian local ring extends over the spectrum exactly when its base change to the adic
@@ -49,22 +51,22 @@ completion extends over the completed spectrum. -/
 @[stacks 0BLL]
 lemma exists_finiteEtale_extension_iff_completion
     (A : Type u) [CommRing A] [IsLocalRing A] [IsNoetherianRing A]
-    (V : Scheme.{u}) (pi : V ⟶ (Stacks.Divisors.puncturedSpectrum A).toScheme)
-    [IsFinite pi] [Etale pi] :
+    (V : AlgebraicGeometry.Scheme.{u}) (pi : V ⟶ (Stacks.Divisors.puncturedSpectrum A).toScheme)
+    [AlgebraicGeometry.IsFinite pi] [AlgebraicGeometry.Etale pi] :
     let Ahat := AdicCompletion (maximalIdeal A) A
-    let Xhat := Spec (.of Ahat)
-    let completionMap : Xhat ⟶ Spec (.of A) :=
-      Spec.map (CommRingCat.ofHom (algebraMap A Ahat))
+    let Xhat := AlgebraicGeometry.Spec (.of Ahat)
+    let completionMap : Xhat ⟶ AlgebraicGeometry.Spec (.of A) :=
+      AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap A Ahat))
     let Uhat := pullback (Stacks.Divisors.puncturedSpectrum A).ι completionMap
     let UhatToU : Uhat ⟶ (Stacks.Divisors.puncturedSpectrum A).toScheme :=
       pullback.fst _ _
     let Vhat := pullback pi UhatToU
     let pihat : Vhat ⟶ Uhat := pullback.snd _ _
-    (∃ (Y : Scheme.{u}) (f : Y ⟶ Spec (.of A)) (g : V ⟶ Y),
-      IsFinite f ∧ Etale f ∧
+    (∃ (Y : AlgebraicGeometry.Scheme.{u}) (f : Y ⟶ AlgebraicGeometry.Spec (.of A)) (g : V ⟶ Y),
+      AlgebraicGeometry.IsFinite f ∧ AlgebraicGeometry.Etale f ∧
         IsPullback pi g (Stacks.Divisors.puncturedSpectrum A).ι f) ↔
-      ∃ (Yhat : Scheme.{u}) (fhat : Yhat ⟶ Xhat) (ghat : Vhat ⟶ Yhat),
-        IsFinite fhat ∧ Etale fhat ∧
+      ∃ (Yhat : AlgebraicGeometry.Scheme.{u}) (fhat : Yhat ⟶ Xhat) (ghat : Vhat ⟶ Yhat),
+        AlgebraicGeometry.IsFinite fhat ∧ AlgebraicGeometry.Etale fhat ∧
           IsPullback pihat ghat (pullback.snd (Stacks.Divisors.puncturedSpectrum A).ι completionMap)
             fhat := by
   intro Ahat Xhat completionMap Uhat UhatToU Vhat pihat
@@ -90,15 +92,16 @@ lemma exists_finiteEtale_extension_iff_completion
   · rintro ⟨Yhat, fhat, ghat, _, hehat, hp⟩
     obtain ⟨Y, f, g, _, hf, hpV, hpCompletion, _⟩ :=
       exists_finite_extension_of_completion A V pi Yhat fhat ghat hp
-    obtain ⟨hflat, hsurj⟩ : Flat completionMap ∧ Surjective completionMap := by
-      rw [flat_and_surjective_SpecMap_iff]
+    obtain ⟨hflat, hsurj⟩ : AlgebraicGeometry.Flat completionMap ∧ AlgebraicGeometry.Surjective completionMap := by
+      rw [AlgebraicGeometry.flat_and_surjective_SpecMap_iff]
       exact RingHom.faithfullyFlat_algebraMap_iff.mpr
         (AdicCompletion.faithfullyFlat_of_le_ringJacobson _
           (ringJacobson_eq_maximalIdeal (R := A)).ge)
     exact ⟨Y, f, g, hf, MorphismProperty.of_isPullback_of_descendsAlong
-      (P := @Etale) (Q := @Surjective.{u} ⊓ @Flat ⊓ @QuasiCompact)
+      (P := @AlgebraicGeometry.Etale) (Q := @AlgebraicGeometry.Surjective.{u} ⊓ @AlgebraicGeometry.Flat ⊓ @AlgebraicGeometry.QuasiCompact)
       hpCompletion ⟨⟨hsurj, hflat⟩, inferInstance⟩ hehat, hpV⟩
 
 end AlgebraicGeometry
 
 end
+end Stacks

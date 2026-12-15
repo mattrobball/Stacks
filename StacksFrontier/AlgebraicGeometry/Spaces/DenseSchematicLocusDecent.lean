@@ -76,9 +76,10 @@ be chosen before decency is invoked.
 * [Stacks Project, Tag 06NF](https://stacks.math.columbia.edu/tag/06NF)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.CategoryTheory.Limits
 open Stacks.Morphisms
 
 universe u
@@ -330,3 +331,4 @@ theorem exists_denseRange_isRepresentable_isOpenSubspace_of_isDecentSpace
 end AlgebraicGeometry.Space
 
 end
+end Stacks

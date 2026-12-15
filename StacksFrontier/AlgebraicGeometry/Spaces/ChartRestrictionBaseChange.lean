@@ -177,15 +177,17 @@ both live.
 * [Stacks Project, Tag 03GA](https://stacks.math.columbia.edu/tag/03GA)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-! ### Base change of the chart restriction -/
 
@@ -255,14 +257,14 @@ cheap in exactly one direction.  Neither isomorphism is a choice, both going
 through `AlgebraicGeometry.Space.restrictToChartSchemeBaseChangeIso`, so whichever survives will
 have the same description to make. -/
 def restrictToChartBaseChangeIso (a : X ⟶ Z)
-    (G : Modules.{u, u} B S hS Z.obj Z.property) (hG : G.IsQuasicoherentOnSite)
+    (G : Modules.{u, u} B S hS Z.obj Z.property) (hG : (SheafOfModules.IsQuasicoherentOnSite G))
     (V : SmallEtale B S hS Z.obj) (W : SmallEtale B S hS X.obj)
     (g : W.obj.left ⟶ V.obj.left)
     (hg : yoneda.map g ≫ V.obj.hom = W.obj.hom ≫ a.hom) :
-    (Scheme.Modules.pullback ((BigFppfOver.toScheme B S hS).map g)).obj
+    (AlgebraicGeometry.Scheme.Modules.pullback ((BigFppfOver.toScheme B S hS).map g)).obj
         (restrictToChart B S hS Z.property G V) ≅
       restrictToChart B S hS X.property ((modulePullback B S hS a).obj G) W :=
-  (Scheme.Modules.pullback ((BigFppfOver.toScheme B S hS).map g)).mapIso
+  (AlgebraicGeometry.Scheme.Modules.pullback ((BigFppfOver.toScheme B S hS).map g)).mapIso
       (restrictToChartIsoRestrictToChartScheme B S hS Z.property G V ≪≫
         restrictToChartSchemeIsoIdEtaleChart B S hS Z G hG V) ≪≫
     (restrictToChartSchemeBaseChangeIso g
@@ -280,3 +282,4 @@ def restrictToChartBaseChangeIso (a : X ⟶ Z)
 end AlgebraicGeometry.Space
 
 end
+end Stacks

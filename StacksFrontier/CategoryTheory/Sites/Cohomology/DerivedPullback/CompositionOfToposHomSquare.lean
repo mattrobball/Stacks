@@ -33,8 +33,8 @@ attribute [local instance] HasDerivedCategory.standard
 
 noncomputable section
 
-variable {X : RingedSite.{u, v, w}} {Y : RingedSite.{u', v', w'}}
-  {Y' : RingedSite.{u₁, v₁, w₁}} {Z : RingedSite.{u'', v'', w''}}
+variable {X : AlgebraicGeometry.RingedSite.{u, v, w}} {Y : AlgebraicGeometry.RingedSite.{u', v', w'}}
+  {Y' : AlgebraicGeometry.RingedSite.{u₁, v₁, w₁}} {Z : AlgebraicGeometry.RingedSite.{u'', v'', w''}}
   [X.J.HasSheafCompose (forget RingCat.{w})] [Y.J.HasSheafCompose (forget RingCat.{w'})]
   [Y'.J.HasSheafCompose (forget RingCat.{w₁})] [Z.J.HasSheafCompose (forget RingCat.{w''})]
   [X.J.HasSheafCompose (forget₂ CommRingCat.{w} RingCat.{w})]
@@ -51,8 +51,8 @@ variable {X : RingedSite.{u, v, w}} {Y : RingedSite.{u', v', w'}}
   [HasSheafify Z.J AddCommGrpCat.{w''}] [Z.J.WEqualsLocallyBijective AddCommGrpCat.{w''}]
   [HasSheafify X.J (Type w)] [HasSheafify Y.J (Type w')] [HasSheafify Y'.J (Type w₁)]
   [HasSheafify Z.J (Type w'')]
-  (f : RingedToposHom X Y) (g : RingedToposHom Y Z) (f' : RingedToposHom X Y')
-  (g' : RingedToposHom Y' Z)
+  (f : AlgebraicGeometry.RingedToposHom X Y) (g : AlgebraicGeometry.RingedToposHom Y Z) (f' : AlgebraicGeometry.RingedToposHom X Y')
+  (g' : AlgebraicGeometry.RingedToposHom Y' Z)
 
 attribute [local instance]
   Stacks.Cohomology.DerivedPullbackOfToposHom.hasLeftDerivedFunctor_pullbackOnHomotopy

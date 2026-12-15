@@ -45,9 +45,10 @@ in a universe of its own, as it does in Stacks 0AK7 and unlike in Stacks 0GAQ.
 * [Stacks Project, Tag 0AK7](https://stacks.math.columbia.edu/tag/0AK7)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 namespace Rig
 
@@ -140,7 +141,7 @@ public theorem exists_algHom_lift_of_isPrincipal
     (P : CompletedPolynomialPresentation I B)
     (c : ℕ)
     (hExt : ∀ (N : ModuleCat.{max u v} B.carrier)
-      (ξ : DerivedCategory.Ext
+      (ξ : CategoryTheory.DerivedCategory.Ext
         (DerivedCategory.Q.obj (completedNaiveCotangentComplex B P).cochainComplex)
         ((DerivedCategory.singleFunctor (ModuleCat.{max u v} B.carrier) 0).obj N) 1),
       (algebraMap A B.carrier a) ^ c • ξ = 0)
@@ -161,3 +162,4 @@ end Lift
 end Rig
 
 end
+end Stacks

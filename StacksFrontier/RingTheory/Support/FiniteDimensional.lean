@@ -51,11 +51,13 @@ A set of primes consisting of finitely many closed points is expressed as the co
 of closed points.
 -/
 
+namespace Stacks
 @[expose] public section
 
 universe u v w
 
 namespace Module
+open scoped _root_.Module
 
 /-- A prime lies in the support of `P ⧸ I` if and only if it contains `I`. -/
 private theorem mem_support_quotient_iff (P : Type v) [CommRing P] (I : Ideal P)
@@ -186,3 +188,4 @@ theorem finiteDimensional_iff_support_finite_subset_closedPoints
 end Module
 
 end
+end Stacks

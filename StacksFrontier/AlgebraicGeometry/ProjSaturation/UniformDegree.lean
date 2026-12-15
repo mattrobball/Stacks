@@ -66,14 +66,16 @@ the chart function of index `k * d`.
 * [Stacks Project, Tag 0BXK](https://stacks.math.columbia.edu/tag/0BXK)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory TopologicalSpace Opposite
+open _root_.CategoryTheory TopologicalSpace Opposite
 open Stacks.AlgebraicGeometry.ProjInvertibleLocus (isInvertible_twistingSheaf_of_ratioLocus_eq_top)
 
 namespace AlgebraicGeometry.ProjectiveSpectrum.Proj
+open scoped _root_.AlgebraicGeometry _root_.AlgebraicGeometry.ProjectiveSpectrum _root_.AlgebraicGeometry.ProjectiveSpectrum.Proj
 
-open AlgebraicGeometry
+open AlgebraicGeometry _root_.AlgebraicGeometry
 
 universe u w
 
@@ -105,8 +107,8 @@ with the degree written as a natural-number multiple `m • d`, which is the ind
 functions use. -/
 theorem algebraicGeometry_isInvertible_twistingSheaf_smul
     (hd : Stacks.AlgebraicGeometry.ProjShared.ratioLocus 𝒮 d = ⊤) (m : ℕ) :
-    AlgebraicGeometry.SheafOfModules.IsInvertible (Proj 𝒮).sheaf.obj
-      (Proj 𝒮).ringCatSheaf.property (twistingSheaf 𝒮 ((m • d : ℕ) : ℤ)) := by
+    AlgebraicGeometry.SheafOfModules.IsInvertible (AlgebraicGeometry.Proj 𝒮).sheaf.obj
+      (AlgebraicGeometry.Proj 𝒮).ringCatSheaf.property (twistingSheaf 𝒮 ((m • d : ℕ) : ℤ)) := by
   have hc : ((d : ℤ) * (m : ℤ)) = ((m • d : ℕ) : ℤ) := by
     push_cast [smul_eq_mul]
     ring
@@ -143,7 +145,7 @@ and a degree-`d` cover supplies exactly the twists in the multiples of `d`. -/
 theorem mem_idealOfClosedSubscheme_of_forall_chartFraction_mem_ker_uniform (hd : 0 < d)
     {ι : Type*} (fam : ι → S) (hfam : ∀ j, fam j ∈ 𝒮 d)
     (hcov : ⨆ j, Proj.basicOpen 𝒮 (fam j) = ⊤)
-    {Z : Scheme.{u}} (i : Z ⟶ Proj 𝒮) [IsClosedImmersion i] {m : ℕ} (z : 𝒮 (m • d))
+    {Z : Scheme.{u}} (i : Z ⟶ AlgebraicGeometry.Proj 𝒮) [IsClosedImmersion i] {m : ℕ} (z : 𝒮 (m • d))
     (hz : ∀ (j : ι) (c : 𝒮 (m • d)), (c : S) = (z : S) →
       chartFraction 𝒮 (hfam j) m c ∈ RingHom.ker (i.app (Proj.basicOpen 𝒮 (fam j))).hom) :
     (z : S) ∈ idealOfClosedSubscheme 𝒮 i := by
@@ -163,3 +165,4 @@ theorem mem_idealOfClosedSubscheme_of_forall_chartFraction_mem_ker_uniform (hd :
 end AlgebraicGeometry.ProjectiveSpectrum.Proj
 
 end
+end Stacks

@@ -42,15 +42,17 @@ needed, because the limit is computed on points.
 * [Stacks Project, Tag 0GUM](https://stacks.math.columbia.edu/tag/0GUM)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 variable {X : AlgebraicSpaces B S hS}
 
@@ -263,7 +265,7 @@ presheaves**, evaluated at one object `T` of the site: a compatible family of po
 `(xⱼ, αⱼ : 𝒜ⱼ ⟶ (xⱼ)_* 𝒪_T)` has one underlying point `x` of `X`, since the index is connected and
 the transition maps keep the point, and then the `αⱼ` form a cocone, whose descent along the
 colimit is the unique point of the relative spectrum of the colimit lying over the family. -/
-theorem nonempty_isLimit_evaluation_mapCone_relativeSpecPointsFunctor [IsConnected J]
+theorem nonempty_isLimit_evaluation_mapCone_relativeSpecPointsFunctor [CategoryTheory.IsConnected J]
     {c : Cocone D} (hc : IsColimit c) (T : BigFppfOver B S hS) :
     Nonempty (IsLimit (((evaluation _ (Type u)).obj (op T)).mapCone
       ((relativeSpecPointsFunctor B S hS X).mapCone c.op))) := by
@@ -317,7 +319,7 @@ theorem nonempty_isLimit_evaluation_mapCone_relativeSpecPointsFunctor [IsConnect
 connected index to a limit of presheaves on the big fppf site.**  Limits of presheaves are
 computed objectwise, and objectwise this is
 `AlgebraicGeometry.Space.nonempty_isLimit_evaluation_mapCone_relativeSpecPointsFunctor`. -/
-def isLimitMapConeRelativeSpecPointsFunctor [IsConnected J] {c : Cocone D} (hc : IsColimit c) :
+def isLimitMapConeRelativeSpecPointsFunctor [CategoryTheory.IsConnected J] {c : Cocone D} (hc : IsColimit c) :
     IsLimit ((relativeSpecPointsFunctor B S hS X).mapCone c.op) :=
   evaluationJointlyReflectsLimits _ fun T =>
     (nonempty_isLimit_evaluation_mapCone_relativeSpecPointsFunctor B S hS hc T.unop).some
@@ -327,3 +329,4 @@ end Limit
 end AlgebraicGeometry.Space
 
 end
+end Stacks

@@ -67,7 +67,7 @@ equality is crossed by `isSMulRegular_congr_module` at each end.
 
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits TopologicalSpace Opposite
 
-open RingedSpaceModuleAdjunction (opensMap)
+open _root_.Stacks.RingedSpaceModuleAdjunction (opensMap)
 
 open Stacks.RingedSpace (pullbackFunctor pullbackUnit)
 

@@ -70,7 +70,7 @@ open scoped AlgebraicGeometry
 
 universe u
 
-attribute [local instance] AlgebraicGeometry.Scheme.Modules.submoduleCompleteLattice
+attribute [local instance] Stacks.AlgebraicGeometry.Scheme.Modules.submoduleCompleteLattice
 
 namespace Stacks.Algebraization
 
@@ -199,7 +199,7 @@ a quasi-coherent sheaf of ideals `𝓚`, the following are equivalent:
 A morphism satisfying these conditions is the source's *map whose kernel and cokernel are
 annihilated by a power of `𝓚`*. -/
 @[stacks 0888 "the equivalence of (1), (2) and (3)"]
-public theorem isKernelCokernelAnnihilatedByPower_tfae {X : Scheme.{u}} [IsNoetherian X]
+public theorem isKernelCokernelAnnihilatedByPower_tfae {X : Scheme.{u}} [AlgebraicGeometry.IsNoetherian X]
     (ℐ 𝒦 : X.IdealSheafData) {F G : Stacks.Coherent.CoherentAdicSystems ℐ} (α : F ⟶ G) :
     List.TFAE
       [IsKernelCokernelAnnihilatedByPower 𝒦 α.hom,

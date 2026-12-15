@@ -35,7 +35,7 @@ canonical map `c_{h'} : (h')^* Ω_{X/S} ⟶ Ω_{Z'/S}` restricts along `Z ⟶ Z'
 open AlgebraicGeometry CategoryTheory TopologicalSpace Opposite
 open Stacks.AlgebraicGeometry
 open scoped TensorProduct ChangeOfRings
-open AlgebraicGeometry.Scheme.Modules (sectionsLinearMap)
+open _root_.Stacks.AlgebraicGeometry.Scheme.Modules (sectionsLinearMap)
 
 universe u
 
@@ -134,7 +134,7 @@ private theorem isUniversalFirstOrderThickening_extension
       (Spec.map (CommRingCat.ofHom (algebraMap R A)))
       (Spec.map (CommRingCat.ofHom q.toRingHom))
       (Spec.map (CommRingCat.ofHom (algebraMap R B)))) :
-    (Algebra.Extension.ofSurjective q hq).IsUniversalFirstOrderThickening := by
+    (Stacks.Algebra.Extension.IsUniversalFirstOrderThickening (Algebra.Extension.ofSurjective q hq)) := by
   have hkerSq : RingHom.ker q.toRingHom ^ 2 = ⊥ := by
     set j := Spec.map (CommRingCat.ofHom q.toRingHom) with hj
     have htop : (j.ker.ideal ⟨⊤, isAffineOpen_top (Spec (CommRingCat.of B))⟩) ^ 2 = ⊥ :=
@@ -600,8 +600,8 @@ public theorem isUniversalFirstOrderThickening_ofSurjective_appTop {Z X Z' : Sch
     (hh : algebraMap Γ(X, ⊤) Γ(Z, ⊤) = h.appTop.hom)
     (hii : algebraMap Γ(Z', ⊤) Γ(Z, ⊤) = i.appTop.hom)
     (hsurj : Function.Surjective (algebraMap Γ(Z', ⊤) Γ(Z, ⊤))) :
-    (Algebra.Extension.ofSurjective (IsScalarTower.toAlgHom Γ(X, ⊤) Γ(Z', ⊤) Γ(Z, ⊤))
-      hsurj).IsUniversalFirstOrderThickening := by
+    (Stacks.Algebra.Extension.IsUniversalFirstOrderThickening (Algebra.Extension.ofSurjective (IsScalarTower.toAlgHom Γ(X, ⊤) Γ(Z', ⊤) Γ(Z, ⊤))
+      hsurj)) := by
   have hspec := isUniversalFirstOrderThickening_specMap_appLE hi ⟨⊤, isAffineOpen_top Z⟩
     ⟨⊤, isAffineOpen_top X⟩ (isAffineOpen_top Z') (Scheme.Hom.preimage_top i) le_top le_top
   have e : ∀ {A C : Scheme.{u}} (f : A ⟶ C) (hle : (⊤ : A.Opens) ≤ f ⁻¹ᵁ ⊤),

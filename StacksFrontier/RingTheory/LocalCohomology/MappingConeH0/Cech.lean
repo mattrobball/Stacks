@@ -99,27 +99,27 @@ def cechComplementHomologyZeroIsoCycles :
 /-- Passing between the natural-number and the integer indexing of the Čech complex does not
 change its degree-one cycles. -/
 def extendedCechCyclesOneIso :
-    (extendedCechComplex f M).cycles 1 ≅ (Cech.cechComplex f (M : Type _)).cycles 1 :=
-  HomologicalComplex.extendCyclesIso (Cech.cechComplex f (M : Type _))
+    (extendedCechComplex f M).cycles 1 ≅ (Root.Cech.cechComplex f (M : Type _)).cycles 1 :=
+  HomologicalComplex.extendCyclesIso (Root.Cech.cechComplex f (M : Type _))
     ComplexShape.embeddingUpNat (j := 1) (j' := 1) (by simp)
 
 /-- The degree-one differential of the Čech complex is the alternating sum of the transition maps
 `Cech.cechD f M 1`. -/
 theorem cechComplex_d_one_two :
-    (Cech.cechComplex f (M : Type _)).d 1 2 = ModuleCat.ofHom (Cech.cechD f (M : Type _) 1) :=
-  CochainComplex.of_d (fun p => ModuleCat.of R (Cech.cechTerm f (M : Type _) p))
+    (Root.Cech.cechComplex f (M : Type _)).d 1 2 = ModuleCat.ofHom (Cech.cechD f (M : Type _) 1) :=
+  CochainComplex.of_d (fun p => ModuleCat.of R (Root.Cech.cechTerm f (M : Type _) p))
     (fun p => ModuleCat.ofHom (Cech.cechD f (M : Type _) p)) 1
 
 /-- The degree-one cycles of the Čech complex, spelled out as the kernel of the linear map
 `⨁_{i} M_{f_i} ⟶ ⨁_{i < j} M_{f_i f_j}`. -/
 def cechCyclesOneIsoKer :
-    (Cech.cechComplex f (M : Type _)).cycles 1 ≅
+    (Root.Cech.cechComplex f (M : Type _)).cycles 1 ≅
       ModuleCat.of R (LinearMap.ker (Cech.cechD f (M : Type _) 1)) :=
-  (Cech.cechComplex f (M : Type _)).cyclesIsoSc' 0 1 2 (by simp) (by simp) ≪≫
-    ((Cech.cechComplex f (M : Type _)).sc' 0 1 2).moduleCatCyclesIso ≪≫
+  (Root.Cech.cechComplex f (M : Type _)).cyclesIsoSc' 0 1 2 (by simp) (by simp) ≪≫
+    ((Root.Cech.cechComplex f (M : Type _)).sc' 0 1 2).moduleCatCyclesIso ≪≫
     eqToIso (by
       rw [ShortComplex.moduleCatLeftHomologyData_K,
-        show ((Cech.cechComplex f (M : Type _)).sc' 0 1 2).g =
+        show ((Root.Cech.cechComplex f (M : Type _)).sc' 0 1 2).g =
           ModuleCat.ofHom (Cech.cechD f (M : Type _) 1) from cechComplex_d_one_two f M]
       rfl)
 

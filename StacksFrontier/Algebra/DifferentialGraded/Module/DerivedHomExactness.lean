@@ -72,9 +72,10 @@ unfolds definitions fully.
   triangles of `K(E, d)`.
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
@@ -83,8 +84,9 @@ which is not an instance; it is activated here explicitly. -/
 attribute [local instance 10000] DifferentialGradedModule.instPretriangulatedHomotopyCategory'
 
 namespace CochainComplex
+open scoped _root_.CochainComplex
 
-open CochainComplex.HomComplex HomologicalComplex DifferentialGradedModule
+open CochainComplex.HomComplex _root_.HomologicalComplex DifferentialGradedModule
 
 variable (B : Type u) [Category.{0} B] [Preadditive B] (K : CochainComplex B ℤ)
 
@@ -125,7 +127,7 @@ the latter against the comparison of the descent, leaving the shift comparison
 `Hom(K, S.X₁[1]) ≅ Hom(K, S.X₁)[1]` of Tag 09LE followed by the shift comparison of the homotopy
 quotient of differential graded modules, which is the `eqToHom` written here. -/
 theorem homHomotopyFunctorLift_mapTriangle_mor₃ :
-    ((homHomotopyFunctorLift B K).mapTriangle.obj (trianglehOfDegreewiseSplit S σ)).mor₃ =
+    ((homHomotopyFunctorLift B K).mapTriangle.obj (_root_.CochainComplex.trianglehOfDegreewiseSplit S σ)).mor₃ =
       (toHomotopyCategory (endAlgebra B K)).map (homComplexesConnecting B K S σ) ≫
         eqToHom (CategoryTheory.Quotient.functor_obj_shift
           (homotopyRel (DGCategory.endAlgebra (dgCategory B) K)) ℤ
@@ -147,11 +149,11 @@ theorem homHomotopyFunctorLift_mapTriangle_mor₃ :
     ((homHomotopyFunctorLift B K).commShiftIso (1 : ℤ)).hom.app
       ((HomotopyCategory.quotient B (ComplexShape.up ℤ)).obj S.X₁))
       ((homHomotopyFunctorLift B K).map_comp
-        ((HomotopyCategory.quotient B (ComplexShape.up ℤ)).map (homOfDegreewiseSplit S σ))
+        ((HomotopyCategory.quotient B (ComplexShape.up ℤ)).map (_root_.CochainComplex.homOfDegreewiseSplit S σ))
         (((HomotopyCategory.quotient B (ComplexShape.up ℤ)).commShiftIso
           (1 : ℤ)).hom.app S.X₁))) ((Category.assoc _ _ _).trans ?_)
   refine Eq.trans (congrArg (fun w => (homHomotopyFunctorLift B K).map
-    ((HomotopyCategory.quotient B (ComplexShape.up ℤ)).map (homOfDegreewiseSplit S σ)) ≫ w)
+    ((HomotopyCategory.quotient B (ComplexShape.up ℤ)).map (_root_.CochainComplex.homOfDegreewiseSplit S σ)) ≫ w)
       ((map_homotopyQuotient_commShiftIso_hom_app_comp B K S.X₁ 1).trans hsplit)) ?_
   exact (Category.assoc _ _ _).symm
 
@@ -162,7 +164,7 @@ three vertices agree on the nose, because the descent commutes strictly with the
 quotient; only the third arrow needs an argument, and that is
 `CochainComplex.homHomotopyFunctorLift_mapTriangle_mor₃`. -/
 noncomputable def homHomotopyFunctorLiftMapTriangleIso :
-    (homHomotopyFunctorLift B K).mapTriangle.obj (trianglehOfDegreewiseSplit S σ) ≅
+    (homHomotopyFunctorLift B K).mapTriangle.obj (_root_.CochainComplex.trianglehOfDegreewiseSplit S σ) ≅
       Pretriangulated.Triangle.mk
         ((toHomotopyCategory _).map ((homComplexesFunctor B K).map S.f))
         ((toHomotopyCategory _).map ((homComplexesFunctor B K).map S.g))
@@ -176,13 +178,13 @@ noncomputable def homHomotopyFunctorLiftMapTriangleIso :
   have hid : (CategoryTheory.shiftFunctor
         (DifferentialGradedModule.HomotopyCategory (endAlgebra B K)) (1 : ℤ)).map
       (𝟙 ((homHomotopyFunctorLift B K).mapTriangle.obj
-        (trianglehOfDegreewiseSplit S σ)).obj₁) = 𝟙 _ :=
+        (_root_.CochainComplex.trianglehOfDegreewiseSplit S σ)).obj₁) = 𝟙 _ :=
     (CategoryTheory.shiftFunctor
       (DifferentialGradedModule.HomotopyCategory (endAlgebra B K)) (1 : ℤ)).map_id _
   simp only [Iso.refl_hom]
   refine Eq.trans (congrArg (fun u =>
     ((homHomotopyFunctorLift B K).mapTriangle.obj
-      (trianglehOfDegreewiseSplit S σ)).mor₃ ≫ u) hid) ?_
+      (_root_.CochainComplex.trianglehOfDegreewiseSplit S σ)).mor₃ ≫ u) hid) ?_
   exact (Category.comp_id _).trans
     ((homHomotopyFunctorLift_mapTriangle_mor₃ B K S σ).trans (Category.id_comp _).symm)
 
@@ -236,3 +238,4 @@ noncomputable instance homToDerivedCategory_isTriangulated :
 end CochainComplex
 
 end
+end Stacks

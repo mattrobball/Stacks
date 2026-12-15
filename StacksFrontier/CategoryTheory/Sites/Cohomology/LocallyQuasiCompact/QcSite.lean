@@ -111,7 +111,7 @@ private lemma isQcCovering_of_image_reindex
     (f : ∀ i, A i → Y) (g : ∀ j, B j → Y) (β : I → J) (T : ∀ i, Set (A i) → Set (B (β i)))
     (hT : ∀ i K, IsCompact K → IsCompact (T i K))
     (himage : ∀ i K, g (β i) '' T i K = f i '' K)
-    (hE : _root_.IsQcCovering f) : _root_.IsQcCovering g := by
+    (hE : Stacks.IsQcCovering f) : Stacks.IsQcCovering g := by
   classical
   intro y
   obtain ⟨s, K, hK, hnhds⟩ := hE y
@@ -139,8 +139,8 @@ lemma qcCovering_of_arrow_reindex
     (E : PreZeroHypercover.{t} X) (F : PreZeroHypercover.{w} X)
     (β : F.I₀ → E.I₀) (hX : ∀ j, F.X j = E.X (β j))
     (hf : ∀ j, F.f j = eqToHom (hX j) ≫ E.f (β j))
-    (hF : _root_.IsQcCovering (fun j => (F.f j : (F.X j).obj → X.obj))) :
-    _root_.IsQcCovering (fun i => (E.f i : (E.X i).obj → X.obj)) := by
+    (hF : Stacks.IsQcCovering (fun j => (F.f j : (F.X j).obj → X.obj))) :
+    Stacks.IsQcCovering (fun i => (E.f i : (E.X i).obj → X.obj)) := by
   exact isQcCovering_of_image_reindex _ _ β (fun j K => hX j ▸ K)
     (fun j _ hK => isCompact_cast (hX j) _ hK)
     (fun j K => image_cast (hX j) (F.f j) (E.f (β j)) (hf j) K) hF
@@ -151,8 +151,8 @@ lemma qcCovering_of_presieve_eq
     {P : LocallyQuasiCompactHausdorff.{u} → Prop}
     {X : ObjectProperty.FullSubcategory P}
     {E F : PreZeroHypercover.{w} X} (h : E.presieve₀ = F.presieve₀)
-    (hE : _root_.IsQcCovering (fun i => (E.f i : (E.X i).obj → X.obj))) :
-    _root_.IsQcCovering (fun i => (F.f i : (F.X i).obj → X.obj)) := by
+    (hE : Stacks.IsQcCovering (fun i => (E.f i : (E.X i).obj → X.obj))) :
+    Stacks.IsQcCovering (fun i => (F.f i : (F.X i).obj → X.obj)) := by
   choose β hEq hf using fun i : E.I₀ =>
     Presieve.ofArrows_surj F.f (E.f i) (by
       change F.presieve₀ (E.f i)
@@ -165,7 +165,7 @@ arrows, up to repeated indices, so they are combinatorially equivalent. -/
 lemma combinatoriallyEquivalent_canonical
     {P : LocallyQuasiCompactHausdorff.{u} → Prop}
     {X : ObjectProperty.FullSubcategory P} (E : PreZeroHypercover.{t} X) :
-    E.CombinatoriallyEquivalent E.presieve₀.preZeroHypercover := by
+    (CategoryTheory.PreZeroHypercover.CombinatoriallyEquivalent E E.presieve₀.preZeroHypercover) := by
   let α (i : E.I₀) : E.presieve₀.preZeroHypercover.I₀ :=
     ⟨⟨E.X i, E.f i⟩, E.presieve₀_f i⟩
   let β (j : E.presieve₀.preZeroHypercover.I₀) : E.I₀ :=
@@ -185,7 +185,7 @@ lemma qcCovering_of_homeomorphic_reindex
     (f : ∀ i, A i → Y) (g : ∀ j, B j → Y) (β : I → J)
     (e : ∀ i, A i ≃ₜ B (β i))
     (hmap : ∀ i x, g (β i) (e i x) = f i x)
-    (hE : _root_.IsQcCovering f) : _root_.IsQcCovering g := by
+    (hE : Stacks.IsQcCovering f) : Stacks.IsQcCovering g := by
   exact isQcCovering_of_image_reindex f g β (fun i K => e i '' K)
     (fun i _ hK => hK.image (e i).continuous)
     (fun i K => by rw [Set.image_image]; simp only [hmap]) hE
@@ -229,7 +229,7 @@ structure LocallyQuasiCompactQcSite
         ((R.preZeroHypercover.f i : (R.preZeroHypercover.X i).obj → X.obj))) →
         ∃ F : PreZeroHypercover.{w} X,
           F.presieve₀ ∈ pretopology X ∧
-            R.preZeroHypercover.CombinatoriallyEquivalent F
+            (CategoryTheory.PreZeroHypercover.CombinatoriallyEquivalent R.preZeroHypercover F)
 
 namespace LocallyQuasiCompactQcSite
 
@@ -272,7 +272,7 @@ abbrev Contains (S : LocallyQuasiCompactQcSite.{u, w} S₀ Bound)
 universe. -/
 abbrev IsQcCovering (S : LocallyQuasiCompactQcSite.{u, w} S₀ Bound)
     {X : S.category} (E : PreZeroHypercover.{t} X) : Prop :=
-  _root_.IsQcCovering (fun i => (E.f i : (E.X i).obj → X.obj))
+  Stacks.IsQcCovering (fun i => (E.f i : (E.X i).obj → X.obj))
 
 /-- A family belongs to the selected pretopology of `LC_qc`. -/
 abbrev IsCovering (S : LocallyQuasiCompactQcSite.{u, w} S₀ Bound)
@@ -294,7 +294,7 @@ theorem isCovering_iff_isQcCovering (S : LocallyQuasiCompactQcSite.{u, w} S₀ B
       (qcCovering_of_arrow_reindex E.presieve₀.preZeroHypercover E α hX hf hE)
     change E.presieve₀ ∈ S.pretopology X
     rw [← Presieve.presieve₀_preZeroHypercover E.presieve₀,
-      PreZeroHypercover.presieve₀_eq_of_combinatoriallyEquivalent hEF]
+      CategoryTheory.PreZeroHypercover.presieve₀_eq_of_combinatoriallyEquivalent hEF]
     exact hF
 
 /-- Every quasi-compact family, with any index universe, has a selected combinatorially
@@ -304,11 +304,11 @@ theorem exists_coveringRepresentative_family
     {X : S.category} (E : PreZeroHypercover.{t} X)
     (hE : S.IsQcCovering E) :
     ∃ F : PreZeroHypercover.{w} X,
-      F.presieve₀ ∈ S.pretopology X ∧ E.CombinatoriallyEquivalent F := by
+      F.presieve₀ ∈ S.pretopology X ∧ (CategoryTheory.PreZeroHypercover.CombinatoriallyEquivalent E F) := by
   obtain ⟨⟨α, hX, hf⟩, hback⟩ := combinatoriallyEquivalent_canonical E
   obtain ⟨F, hF, hEF⟩ := S.exists_coveringRepresentative E.presieve₀
     (qcCovering_of_arrow_reindex E.presieve₀.preZeroHypercover E α hX hf hE)
-  exact ⟨F, hF, PreZeroHypercover.combinatoriallyEquivalent_trans E
+  exact ⟨F, hF, CategoryTheory.PreZeroHypercover.combinatoriallyEquivalent_trans E
     E.presieve₀.preZeroHypercover F ⟨⟨α, hX, hf⟩, hback⟩ hEF⟩
 
 /-- The Grothendieck topology generated by the quasi-compact pretopology. -/
@@ -325,10 +325,10 @@ transported from families of maps to pre-`0`-hypercovers. -/
 lemma isQcCovering_bind {P : LocallyQuasiCompactHausdorff.{u} → Prop}
     {X : ObjectProperty.FullSubcategory P}
     (E : PreZeroHypercover.{w} X) (F : ∀ i, PreZeroHypercover.{w} (E.X i))
-    (hE : _root_.IsQcCovering (fun i => (E.f i : (E.X i).obj → X.obj)))
-    (hF : ∀ i, _root_.IsQcCovering
+    (hE : Stacks.IsQcCovering (fun i => (E.f i : (E.X i).obj → X.obj)))
+    (hF : ∀ i, Stacks.IsQcCovering
       (fun j => ((F i).f j : ((F i).X j).obj → (E.X i).obj))) :
-    _root_.IsQcCovering (fun ij => ((E.bind F).f ij : ((E.bind F).X ij).obj → X.obj)) :=
+    Stacks.IsQcCovering (fun ij => ((E.bind F).f ij : ((E.bind F).X ij).obj → X.obj)) :=
   isQcCovering_comp _ _ hE hF
 
 /-- **Stacks 09X1 (1)** inside a full subcategory of `LC`: an isomorphism is a homeomorphism,
@@ -336,7 +336,7 @@ so the constant family it spans is a quasi-compact covering. -/
 lemma isQcCovering_const_of_isIso {Q : LocallyQuasiCompactHausdorff.{u} → Prop}
     {X Y : ObjectProperty.FullSubcategory Q} (f : X ⟶ Y) [IsIso f]
     {I : Type t} [Inhabited I] :
-    _root_.IsQcCovering (fun _ : I => (f : X.obj → Y.obj)) := by
+    Stacks.IsQcCovering (fun _ : I => (f : X.obj → Y.obj)) := by
   let U : ObjectProperty.FullSubcategory Q ⥤ TopCat.{u} :=
     ObjectProperty.ι _ ⋙ locallyQuasiCompactHausdorffToTop
   let _ : T2Space (U.obj X) := inferInstanceAs (T2Space X.obj)
@@ -346,7 +346,7 @@ lemma isQcCovering_const_of_isIso {Q : LocallyQuasiCompactHausdorff.{u} → Prop
   let _ : WeaklyLocallyCompactSpace (U.obj Y) :=
     inferInstanceAs (WeaklyLocallyCompactSpace Y.obj)
   let e : U.obj X ≅ U.obj Y := asIso (U.map f)
-  have hE : _root_.IsQcCovering (fun _ : Unit => (f : X.obj → Y.obj)) :=
+  have hE : Stacks.IsQcCovering (fun _ : Unit => (f : X.obj → Y.obj)) :=
     isQcCovering_of_homeomorph (TopCat.homeoOfIso e)
   exact qcCovering_of_homeomorphic_reindex
     (fun _ => (f : X.obj → Y.obj)) (fun _ => (f : X.obj → Y.obj))
@@ -357,8 +357,8 @@ isomorphism of pre-`0`-hypercovers identifies their sources by homeomorphisms co
 the arrows to the base. -/
 lemma qcCovering_of_iso {Q : LocallyQuasiCompactHausdorff.{u} → Prop}
     {X : ObjectProperty.FullSubcategory Q} {E F : PreZeroHypercover.{t} X} (e : E ≅ F)
-    (hE : _root_.IsQcCovering (fun i => (E.f i : (E.X i).obj → X.obj))) :
-    _root_.IsQcCovering (fun i => (F.f i : (F.X i).obj → X.obj)) := by
+    (hE : Stacks.IsQcCovering (fun i => (E.f i : (E.X i).obj → X.obj))) :
+    Stacks.IsQcCovering (fun i => (F.f i : (F.X i).obj → X.obj)) := by
   let U : ObjectProperty.FullSubcategory Q ⥤ TopCat.{u} :=
     ObjectProperty.ι _ ⋙ locallyQuasiCompactHausdorffToTop
   let β := e.hom.s₀
@@ -382,8 +382,8 @@ lemma isQcCovering_pullback₁ {Q : LocallyQuasiCompactHausdorff.{u} → Prop}
     [PreservesLimitsOfShape WalkingCospan
       (ObjectProperty.ι Q ⋙ locallyQuasiCompactHausdorffToTop)]
     {X Y : ObjectProperty.FullSubcategory Q} (f : X ⟶ Y) (E : PreZeroHypercover.{t} Y)
-    (hQc : _root_.IsQcCovering (fun i => (E.f i : (E.X i).obj → Y.obj))) :
-    _root_.IsQcCovering
+    (hQc : Stacks.IsQcCovering (fun i => (E.f i : (E.X i).obj → Y.obj))) :
+    Stacks.IsQcCovering
       (fun i => ((E.pullback₁ f).f i : ((E.pullback₁ f).X i).obj → X.obj)) := by
   let U : ObjectProperty.FullSubcategory Q ⥤ TopCat.{u} :=
     ObjectProperty.ι _ ⋙ locallyQuasiCompactHausdorffToTop
@@ -440,7 +440,7 @@ theorem exists_locallyQuasiCompactQcSite
   let C := LCSizeCutoff B.cutoff
   let P : PreZeroHypercoverFamily C :=
     { property := fun {X} E =>
-        _root_.IsQcCovering (fun i => (E.f i : (E.X i).obj → X.obj))
+        Stacks.IsQcCovering (fun i => (E.f i : (E.X i).obj → X.obj))
       iff_shrink := by
         intro X E
         exact ⟨fun hE => qcCovering_of_presieve_eq (h := E.presieve₀_shrink.symm) hE,
@@ -485,7 +485,7 @@ theorem exists_locallyQuasiCompactQcSite
     exact qcCovering_of_presieve_eq
       (h := heq.symm.trans (Presieve.presieve₀_preZeroHypercover R).symm) hE
   · intro X R hR
-    refine ⟨R.preZeroHypercover, ?_, PreZeroHypercover.combinatoriallyEquivalent_refl _⟩
+    refine ⟨R.preZeroHypercover, ?_, CategoryTheory.PreZeroHypercover.combinatoriallyEquivalent_refl _⟩
     change R.preZeroHypercover.presieve₀ ∈ P.precoverage X
     exact PreZeroHypercover.presieve₀_mem_precoverage_iff.mpr hR
 

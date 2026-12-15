@@ -35,15 +35,17 @@ comparison isomorphisms satisfy the pentagon, both on direct images and on inver
 * [Stacks Project, Tag 03G1](https://stacks.math.columbia.edu/tag/03G1)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- The category of sheaves of sets on the small étale site of an algebraic space, as an object
 of `Cat`. -/
@@ -100,7 +102,7 @@ theorem smallToposMorphism_pushforward_comp_assoc {X Y Z W : AlgebraicSpaces B S
               (smallEtaleSheafPushforwardComp B S hS f (g ≫ h)).inv =
       eqToHom (congrArg (fun k : X ⟶ W => smallEtaleSheafPushforward B S hS k)
         (Category.assoc f g h)) := by
-  have key := pentagon_of_conjugateComp
+  have key := CategoryTheory.pentagon_of_conjugateComp
     (fun X : AlgebraicSpaces B S hS =>
       Sheaf (SpacesEtale.topology B S hS X) (Type (u + 1)))
     (fun X : AlgebraicSpaces B S hS =>
@@ -126,15 +128,15 @@ the direct-image one, i.e. it is `CategoryTheory.LocallyDiscrete.lComp` for the 
 étale direct images. -/
 theorem smallToposMorphism_comp_inverseImage_eq_lComp {X Y Z : AlgebraicSpaces B S hS}
     (f : X ⟶ Y) (g : Y ⟶ Z) :
-    LocallyDiscrete.lComp (smallEtaleSheafCat B S hS)
+    CategoryTheory.LocallyDiscrete.lComp (smallEtaleSheafCat B S hS)
         (fun {_ _} f => smallEtaleSheafInverseImage B S hS f)
         (fun {_ _} f => smallEtaleSheafPushforward B S hS f)
         (fun {_ _} f => smallEtaleSheafAdjunction B S hS f)
         (fun {_ _ _} f g => smallEtaleSheafPushforwardComp B S hS f g) f g =
       smallToposMorphism_comp_inverseImage B S hS f g := by
   refine Iso.ext ?_
-  rw [LocallyDiscrete.lComp_hom]
-  exact (leftAdjointUniq_ofNatIsoRight_eq
+  rw [CategoryTheory.LocallyDiscrete.lComp_hom]
+  exact (CategoryTheory.leftAdjointUniq_ofNatIsoRight_eq
     ((smallToposMorphism B S hS g).comp (smallToposMorphism B S hS f)).adj
     (smallToposMorphism B S hS (f ≫ g)).adj
     (smallToposMorphism_comp B S hS f g)).symm
@@ -159,7 +161,7 @@ theorem smallToposMorphism_comp_inverseImage_assoc {X Y Z W : AlgebraicSpaces B 
     ← smallToposMorphism_comp_inverseImage_eq_lComp B S hS g h,
     ← smallToposMorphism_comp_inverseImage_eq_lComp B S hS f g,
     ← smallToposMorphism_comp_inverseImage_eq_lComp B S hS (f ≫ g) h]
-  exact LocallyDiscrete.lComp_assoc (smallEtaleSheafCat B S hS)
+  exact CategoryTheory.LocallyDiscrete.lComp_assoc (smallEtaleSheafCat B S hS)
     (fun {_ _} f => smallEtaleSheafInverseImage B S hS f)
     (fun {_ _} f => smallEtaleSheafPushforward B S hS f)
     (fun {_ _} f => smallEtaleSheafAdjunction B S hS f)
@@ -169,3 +171,4 @@ theorem smallToposMorphism_comp_inverseImage_assoc {X Y Z W : AlgebraicSpaces B 
 end AlgebraicGeometry.Space
 
 end
+end Stacks

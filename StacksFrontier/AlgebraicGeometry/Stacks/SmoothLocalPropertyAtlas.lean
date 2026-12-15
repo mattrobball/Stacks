@@ -62,28 +62,30 @@ no underlying scheme. That predicate wants `P` to be local for the étale precov
 * [Stacks Project, Tag 04YG](https://stacks.math.columbia.edu/tag/04YG)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 universe u w
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
-variable (P : ObjectProperty Scheme.{u})
-  [P.IsLocal (Scheme.precoverage (@Smooth : MorphismProperty Scheme.{u}))]
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
+variable (P : ObjectProperty AlgebraicGeometry.Scheme.{u})
+  [P.IsLocal (AlgebraicGeometry.Scheme.precoverage (@AlgebraicGeometry.Smooth : MorphismProperty AlgebraicGeometry.Scheme.{u}))]
 
 /-- A property of schemes local in the smooth topology is local in the étale topology, because
 an étale morphism of schemes is smooth and so the étale precoverage is contained in the smooth
 one. This is what lets a smooth-local property be asked of an algebraic space through
 `AlgebraicGeometry.Space.HasEtaleLocalProperty` (**Stacks 03E6**). -/
-instance isLocal_etale : P.IsLocal Scheme.etalePrecoverage :=
+instance isLocal_etale : P.IsLocal AlgebraicGeometry.Scheme.etalePrecoverage :=
   ObjectProperty.IsLocal.of_le
-    (Scheme.precoverage_mono (P := (@Etale : MorphismProperty Scheme.{u}))
-      (Q := (@Smooth : MorphismProperty Scheme.{u}))
+    (AlgebraicGeometry.Scheme.precoverage_mono (P := (@AlgebraicGeometry.Etale : MorphismProperty AlgebraicGeometry.Scheme.{u}))
+      (Q := (@AlgebraicGeometry.Smooth : MorphismProperty AlgebraicGeometry.Scheme.{u}))
       (fun _ _ f hf => by
-        let _ : Etale f := hf
+        let _ : AlgebraicGeometry.Etale f := hf
         infer_instance))
 
 /-- **The existential scheme criterion of Stacks 04YF**, and **Stacks 04YG**: the algebraic
@@ -129,3 +131,4 @@ abbrev HasPropertyOnEverySpaceChart (𝒳 : AlgebraicStacks.{u, w} B S hS) : Pro
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

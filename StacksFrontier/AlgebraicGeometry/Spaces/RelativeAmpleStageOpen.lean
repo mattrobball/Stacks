@@ -27,15 +27,17 @@ inverse image of `Vᵢ` finishes the proof").
 * [Stacks Project, Tag 0D3D](https://stacks.math.columbia.edu/tag/0D3D)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-- **Ampleness over the preimage of an open of a stage.** -/
 theorem isRelativelyAmple_preimage_open_of_stage {U T : BigFppfOver B S hS}
@@ -98,7 +100,7 @@ theorem schemePoint_residueFieldPointAlong {U T : BigFppfOver B S hS} (a : U ⟶
     schemePoint B S hS T (residueFieldPointAlong a u) = (BigFppfOver.toScheme B S hS).map a u := by
   change (BigFppfOver.toScheme B S hS).map (residueFieldMap B S hS U u _ ≫ a) _ = _
   rw [Functor.map_comp]
-  exact congrArg _ (Scheme.fromSpecResidueField_apply _ _)
+  exact congrArg _ (AlgebraicGeometry.Scheme.fromSpecResidueField_apply _ _)
 
 /-- **Claim (A) of Stacks 0D3D over `U`, from a stage.** Let `b ≫ fᵢ = f' ≫ h_a` with `a : U ⟶ T`
 and `b : X' ⟶ Xᵢ` affine and `L' ≅ b^* Lᵢ`, `Lᵢ` invertible. Suppose that `Lᵢ` is ample on the
@@ -177,3 +179,4 @@ theorem exists_open_isRelativelyAmple_of_stage (hdesc : RelativeAmpleFpqcDescend
 end AlgebraicGeometry.Space
 
 end
+end Stacks

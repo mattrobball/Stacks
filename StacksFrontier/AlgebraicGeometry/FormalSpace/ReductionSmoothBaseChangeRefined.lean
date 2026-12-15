@@ -22,15 +22,17 @@ reduction of the source, without assuming that the spaces involved are formal al
   `X ×_Y Yred ⟶ X` is a reduction of `X`.
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe w u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-! ### Smoothness in a larger value universe -/
 
@@ -41,8 +43,9 @@ variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
 end AlgebraicGeometry.Space
 
 namespace AlgebraicGeometry.FormalSpace
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-! ### Two reductions of one sheaf -/
 
@@ -71,7 +74,7 @@ theorem IsReduction.pullback_of_smooth {X Y Yred P : FppfSheaf B S hS}
   have hsndProp := Space.hasPropertyULift_of_isPullback B S hS sqh hf hsmooth
   have hsndSmooth : Space.IsSmoothULift.{u + 1} B S hS snd.hom :=
     Space.holdsOnEveryEtaleChartULift_of_forall_pullback_fst B S hS
-      (@AlgebraicGeometry.Smooth.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.Smooth.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       AlgebraicGeometry.Smooth.isEtaleLocalOnSourceAndTarget hPalg hiY.algebraic snd.hom
       (fun U ξ => hsndProp U ξ)
   refine { algebraic := hPalg
@@ -89,3 +92,4 @@ theorem IsReduction.pullback_of_smooth {X Y Yred P : FppfSheaf B S hS}
 end AlgebraicGeometry.FormalSpace
 
 end
+end Stacks

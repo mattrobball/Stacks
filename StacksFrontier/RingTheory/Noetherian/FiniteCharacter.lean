@@ -30,6 +30,7 @@ ideal not containing `a` both are the unit ideal), hence equals `J`.
 
 @[expose] public section
 
+namespace Stacks
 /-- If the extension of an ideal `J` to a localization `S` of `R` is finitely generated, then `J`
 contains a finitely generated ideal `J₀` whose extension contains that of `J`. -/
 theorem IsLocalization.exists_fg_le_map_le {R : Type*} [CommRing R] (M : Submonoid R)
@@ -96,3 +97,4 @@ theorem isNoetherianRing_of_localization_maximal_of_finite {A : Type*} [CommRing
           (le_sup_left (a := Ideal.span {a}) (Ideal.mem_span_singleton_self a)))
         hu
     exact le_top.trans_eq htop.symm
+end Stacks

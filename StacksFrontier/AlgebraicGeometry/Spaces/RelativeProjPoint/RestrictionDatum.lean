@@ -47,59 +47,59 @@ namespace AlgebraicGeometry.Space
 
 namespace RelativeProjSituation
 
-variable (s : RelativeProjSituation.{u, u})
+variable (s : Stacks.AlgebraicGeometry.Space.RelativeProjSituation.{u, u})
 
 /-- **The restrictions `f^*𝒜` of the graded algebra of Situation 0849 to the scheme points of the
 algebraic space**, as the datum of Stacks 084A. -/
-def gradedAlgebraPoints : GradedAlgebraPoints s.site s.base s.containsBase s.space.obj where
-  algebra T f := zariskiReading T (etalePointAlgebra s.algebra T f)
+def _root_.Stacks.AlgebraicGeometry.Space.RelativeProjSituation.gradedAlgebraPoints : Stacks.AlgebraicGeometry.Space.GradedAlgebraPoints s.site s.base s.containsBase s.space.obj where
+  algebra T f := Stacks.AlgebraicGeometry.Space.zariskiReading T (Stacks.AlgebraicGeometry.Space.etalePointAlgebra s.algebra T f)
 
 variable {s}
 
 /-- The comparison of the restricted algebras along a morphism of test objects, as a unital
 homomorphism. -/
-def pointComparisonUnital {T T' : BigFppfOver s.site s.base s.containsBase} (τ : T' ⟶ T)
+def _root_.Stacks.AlgebraicGeometry.Space.RelativeProjSituation.pointComparisonUnital {T T' : Stacks.AlgebraicGeometry.BigFppfOver s.site s.base s.containsBase} (τ : T' ⟶ T)
     (f : yoneda.obj T ⟶ s.space.obj) (f' : yoneda.obj T' ⟶ s.space.obj) (hf : yoneda.map τ ≫
         f = f') :
-    SheafOfModules.GradedAlgebra.UnitalHom
-      (baseAlgebra ((BigFppfOver.toScheme s.site s.base s.containsBase).map τ)
+    Stacks.SheafOfModules.GradedAlgebra.UnitalHom
+      (baseAlgebra ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme s.site s.base s.containsBase).map τ)
         (s.gradedAlgebraPoints.algebra T f))
       (s.gradedAlgebraPoints.algebra T' f') :=
-  @SheafOfModules.GradedAlgebra.UnitalHom.ofHomOfIsIso _ _ _ _ _ _
-    (pointComparison s.algebra τ f f' hf)
-    (isIso_pointComparison_app s.algebra s.isQuasicoherent τ f f' hf 0)
+  @Stacks.SheafOfModules.GradedAlgebra.UnitalHom.ofHomOfIsIso _ _ _ _ _ _
+    (Stacks.AlgebraicGeometry.Space.pointComparison s.algebra τ f f' hf)
+    (Stacks.AlgebraicGeometry.Space.isIso_pointComparison_app s.algebra s.isQuasicoherent τ f f' hf 0)
 
 /-- The comparison `pointComparisonUnital` is an isomorphism in every degree. -/
-instance isIso_pointComparisonUnital_app {T T' : BigFppfOver s.site s.base s.containsBase}
+instance _root_.Stacks.AlgebraicGeometry.Space.RelativeProjSituation.isIso_pointComparisonUnital_app {T T' : Stacks.AlgebraicGeometry.BigFppfOver s.site s.base s.containsBase}
     (τ : T' ⟶ T) (f : yoneda.obj T ⟶ s.space.obj) (f' : yoneda.obj T' ⟶ s.space.obj)
-    (hf : yoneda.map τ ≫ f = f') (n : ℤ) : IsIso ((pointComparisonUnital τ f f' hf).app n) :=
-  isIso_pointComparison_app s.algebra s.isQuasicoherent τ f f' hf n
+    (hf : yoneda.map τ ≫ f = f') (n : ℤ) : IsIso ((Stacks.AlgebraicGeometry.Space.RelativeProjSituation.pointComparisonUnital τ f f' hf).app n) :=
+  Stacks.AlgebraicGeometry.Space.isIso_pointComparison_app s.algebra s.isQuasicoherent τ f f' hf n
 
 /-- **The restriction map of the restriction datum** `(f ∘ τ)^*𝒜 ⟶ τ^*(f^*𝒜)`: the inverse of the
 comparison `pointComparisonUnital`. -/
-def pointRestrict {T T' : BigFppfOver s.site s.base s.containsBase} (τ : T' ⟶ T)
+def _root_.Stacks.AlgebraicGeometry.Space.RelativeProjSituation.pointRestrict {T T' : Stacks.AlgebraicGeometry.BigFppfOver s.site s.base s.containsBase} (τ : T' ⟶ T)
     (f : yoneda.obj T ⟶ s.space.obj) (f' : yoneda.obj T' ⟶ s.space.obj) (hf : yoneda.map τ ≫
         f = f') :
-    SheafOfModules.GradedAlgebra.UnitalHom (s.gradedAlgebraPoints.algebra T' f')
-      (baseAlgebra ((BigFppfOver.toScheme s.site s.base s.containsBase).map τ)
+    Stacks.SheafOfModules.GradedAlgebra.UnitalHom (s.gradedAlgebraPoints.algebra T' f')
+      (baseAlgebra ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme s.site s.base s.containsBase).map τ)
         (s.gradedAlgebraPoints.algebra T f)) :=
-  (pointComparisonUnital τ f f' hf).inverse
+  (Stacks.AlgebraicGeometry.Space.RelativeProjSituation.pointComparisonUnital τ f f' hf).inverse
 
 /-- **The cocycle law of the comparisons**, degreewise. -/
-theorem pointComparisonUnital_comp_app {T T' T'' : BigFppfOver s.site s.base s.containsBase}
+theorem _root_.Stacks.AlgebraicGeometry.Space.RelativeProjSituation.pointComparisonUnital_comp_app {T T' T'' : Stacks.AlgebraicGeometry.BigFppfOver s.site s.base s.containsBase}
     (τ : T' ⟶ T) (τ' : T'' ⟶ T') (f : yoneda.obj T ⟶ s.space.obj)
     (f' : yoneda.obj T' ⟶ s.space.obj) (f'' : yoneda.obj T'' ⟶
         s.space.obj) (hf : yoneda.map τ ≫ f = f')
     (hf' : yoneda.map τ' ≫ f' = f'') (hf'' : yoneda.map (τ' ≫ τ) ≫ f = f'') (n : ℤ) :
-    (pointComparisonUnital (τ' ≫ τ) f f'' hf'').app n =
-      (Scheme.Modules.pullbackComp ((BigFppfOver.toScheme s.site s.base s.containsBase).map τ')
-          ((BigFppfOver.toScheme s.site s.base s.containsBase).map τ)).inv.app _ ≫
-        (Scheme.Modules.pullback ((BigFppfOver.toScheme s.site s.base s.containsBase).map τ')).map
-          ((pointComparisonUnital τ f f' hf).app n) ≫ (pointComparisonUnital τ' f' f'' hf').app n :=
-  pointComparison_comp_app s.algebra τ τ' f f' f'' hf hf' hf'' n
+    (Stacks.AlgebraicGeometry.Space.RelativeProjSituation.pointComparisonUnital (τ' ≫ τ) f f'' hf'').app n =
+      (Scheme.Modules.pullbackComp ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme s.site s.base s.containsBase).map τ')
+          ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme s.site s.base s.containsBase).map τ)).inv.app _ ≫
+        (Scheme.Modules.pullback ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme s.site s.base s.containsBase).map τ')).map
+          ((Stacks.AlgebraicGeometry.Space.RelativeProjSituation.pointComparisonUnital τ f f' hf).app n) ≫ (Stacks.AlgebraicGeometry.Space.RelativeProjSituation.pointComparisonUnital τ' f' f'' hf').app n :=
+  Stacks.AlgebraicGeometry.Space.pointComparison_comp_app s.algebra τ τ' f f' f'' hf hf' hf'' n
 
 /-- Cancellation of the two inverted comparisons in the cocycle law. -/
-private theorem cancel_aux {X Y Z : Scheme.{u}} (g : X ⟶ Y) (g' : Y ⟶ Z) {M : Z.Modules}
+private theorem _root_.Stacks.AlgebraicGeometry.Space.RelativeProjSituation.cancel_aux {X Y Z : Scheme.{u}} (g : X ⟶ Y) (g' : Y ⟶ Z) {M : Z.Modules}
     {N : Y.Modules} {P : X.Modules} (c : (Scheme.Modules.pullback g').obj M ⟶ N)
     (d : N ⟶ (Scheme.Modules.pullback g').obj M) (hcd : c ≫ d = 𝟙 _)
     (c' : (Scheme.Modules.pullback g).obj N ⟶ P) (d' : P ⟶ (Scheme.Modules.pullback g).obj N)
@@ -112,45 +112,45 @@ private theorem cancel_aux {X Y Z : Scheme.{u}} (g : X ⟶ Y) (g' : Y ⟶ Z) {M 
   simp
 
 /-- **The cocycle law of the restriction maps.** -/
-theorem pointRestrict_comp {T T' T'' : BigFppfOver s.site s.base s.containsBase}
+theorem _root_.Stacks.AlgebraicGeometry.Space.RelativeProjSituation.pointRestrict_comp {T T' T'' : Stacks.AlgebraicGeometry.BigFppfOver s.site s.base s.containsBase}
     (τ : T' ⟶ T) (τ' : T'' ⟶ T') (f : yoneda.obj T ⟶ s.space.obj)
     (f' : yoneda.obj T' ⟶ s.space.obj) (f'' : yoneda.obj T'' ⟶
         s.space.obj) (hf : yoneda.map τ ≫ f = f')
     (hf' : yoneda.map τ' ≫ f' = f'') (hf'' : yoneda.map (τ' ≫ τ) ≫ f = f'') :
-    pointRestrict (τ' ≫ τ) f f'' hf'' =
-      (pointRestrict τ' f' f'' hf').comp
-        ((baseAlgebraMapHom ((BigFppfOver.toScheme s.site s.base s.containsBase).map τ')
-            (pointRestrict τ f f' hf)).comp
+    Stacks.AlgebraicGeometry.Space.RelativeProjSituation.pointRestrict (τ' ≫ τ) f f'' hf'' =
+      (Stacks.AlgebraicGeometry.Space.RelativeProjSituation.pointRestrict τ' f' f'' hf').comp
+        ((baseAlgebraMapHom ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme s.site s.base s.containsBase).map τ')
+            (Stacks.AlgebraicGeometry.Space.RelativeProjSituation.pointRestrict τ f f' hf)).comp
           (baseAlgebraCompHomOf (s.gradedAlgebraPoints.algebra T f)
-            ((BigFppfOver.toScheme s.site s.base s.containsBase).map τ')
-            ((BigFppfOver.toScheme s.site s.base s.containsBase).map τ)
-            ((BigFppfOver.toScheme s.site s.base s.containsBase).map (τ' ≫ τ))
-            ((BigFppfOver.toScheme s.site s.base s.containsBase).map_comp τ' τ).symm)) := by
-  refine SheafOfModules.GradedAlgebra.UnitalHom.ext fun n => ?_
-  have h := pointComparisonUnital_comp_app τ τ' f f' f'' hf hf' hf'' n
+            ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme s.site s.base s.containsBase).map τ')
+            ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme s.site s.base s.containsBase).map τ)
+            ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme s.site s.base s.containsBase).map (τ' ≫ τ))
+            ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme s.site s.base s.containsBase).map_comp τ' τ).symm)) := by
+  refine Stacks.SheafOfModules.GradedAlgebra.UnitalHom.ext fun n => ?_
+  have h := Stacks.AlgebraicGeometry.Space.RelativeProjSituation.pointComparisonUnital_comp_app τ τ' f f' f'' hf hf' hf'' n
   have hcan : Stacks.AlgebraicGeometry.ModuleLimits.canHom
-      ((BigFppfOver.toScheme s.site s.base s.containsBase).map τ')
-      ((BigFppfOver.toScheme s.site s.base s.containsBase).map τ)
-      ((BigFppfOver.toScheme s.site s.base s.containsBase).map (τ' ≫ τ))
-      ((BigFppfOver.toScheme s.site s.base s.containsBase).map_comp τ' τ).symm
+      ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme s.site s.base s.containsBase).map τ')
+      ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme s.site s.base s.containsBase).map τ)
+      ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme s.site s.base s.containsBase).map (τ' ≫ τ))
+      ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme s.site s.base s.containsBase).map_comp τ' τ).symm
       ((s.gradedAlgebraPoints.algebra T f).piece n) =
-      (Scheme.Modules.pullbackComp ((BigFppfOver.toScheme s.site s.base s.containsBase).map τ')
-          ((BigFppfOver.toScheme s.site s.base s.containsBase).map τ)).hom.app _ :=
+      (Scheme.Modules.pullbackComp ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme s.site s.base s.containsBase).map τ')
+          ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme s.site s.base s.containsBase).map τ)).hom.app _ :=
     Stacks.AlgebraicGeometry.ModuleLimits.canHom_rfl _ _ _
   refine IsIso.inv_eq_of_hom_inv_id ?_
-  simp only [SheafOfModules.GradedAlgebra.UnitalHom.comp_app,
-    SheafOfModules.GradedAlgebra.UnitalHom.inverse_app, baseAlgebraMapHom_app,
-    baseAlgebraCompHomOf_app, pointRestrict]
+  simp only [Stacks.SheafOfModules.GradedAlgebra.UnitalHom.comp_app,
+    Stacks.SheafOfModules.GradedAlgebra.UnitalHom.inverse_app, baseAlgebraMapHom_app,
+    baseAlgebraCompHomOf_app, Stacks.AlgebraicGeometry.Space.RelativeProjSituation.pointRestrict]
   rw [hcan, h]
-  exact cancel_aux _ _ _ _
-    (@IsIso.hom_inv_id _ _ _ _ _ (isIso_pointComparisonUnital_app τ f f' hf n)) _ _
-    (@IsIso.hom_inv_id _ _ _ _ _ (isIso_pointComparisonUnital_app τ' f' f'' hf' n))
+  exact Stacks.AlgebraicGeometry.Space.RelativeProjSituation.cancel_aux _ _ _ _
+    (@IsIso.hom_inv_id _ _ _ _ _ (Stacks.AlgebraicGeometry.Space.RelativeProjSituation.isIso_pointComparisonUnital_app τ f f' hf n)) _ _
+    (@IsIso.hom_inv_id _ _ _ _ _ (Stacks.AlgebraicGeometry.Space.RelativeProjSituation.isIso_pointComparisonUnital_app τ' f' f'' hf' n))
 
 /-- A degreewise isomorphism `c : g^*M ⟶ M` along `g = 𝟙` which satisfies the cocycle law
 `c ∘ g^*c ∘ (pullbackComp g g)⁻¹ = c` is the canonical identification of the inverse image along
 the identity with the identity: the cocycle law at the identity forces `g^*c ≫ c = g^*c ≫ ε`, and
 `g^*c` is invertible. -/
-private theorem idem_aux {X : Scheme.{u}} (g : X ⟶ X) (hg : g = 𝟙 X) (hgg : g ≫ g = g)
+private theorem _root_.Stacks.AlgebraicGeometry.Space.RelativeProjSituation.idem_aux {X : Scheme.{u}} (g : X ⟶ X) (hg : g = 𝟙 X) (hgg : g ≫ g = g)
     (M : X.Modules)
     (c : (Scheme.Modules.pullback g).obj M ⟶ M) [hc : IsIso c]
     (c₂ : (Scheme.Modules.pullback (g ≫ g)).obj M ⟶ M)
@@ -167,7 +167,7 @@ private theorem idem_aux {X : Scheme.{u}} (g : X ⟶ X) (hg : g = 𝟙 X) (hgg :
   replace h₁ := key _ hgg c₂ h₁
   have hcan : (Scheme.Modules.pullbackComp (𝟙 X) (𝟙 X)).hom.app M ≫ c₂ =
       (Scheme.Modules.pullbackId X).hom.app ((Scheme.Modules.pullback (𝟙 X)).obj M) ≫ c := by
-    rw [h₁, ← Category.assoc, AlgebraicGeometry.pullbackComp_hom_app_comp_pullbackCongr_hom_app]
+    rw [h₁, ← Category.assoc, Stacks.AlgebraicGeometry.pullbackComp_hom_app_comp_pullbackCongr_hom_app]
   have hc : (Scheme.Modules.pullback (𝟙 X)).map c ≫ c =
       (Scheme.Modules.pullback (𝟙 X)).map c ≫ (Scheme.Modules.pullbackId X).hom.app M := by
     have nat : (Scheme.Modules.pullback (𝟙 X)).map c ≫ (Scheme.Modules.pullbackId X).hom.app M =
@@ -179,48 +179,48 @@ private theorem idem_aux {X : Scheme.{u}} (g : X ⟶ X) (hg : g = 𝟙 X) (hgg :
   simp [Scheme.Modules.pullbackCongr]
 
 /-- **The comparison along the identity is the canonical identification**, degreewise. -/
-theorem pointComparisonUnital_id_app (T : BigFppfOver s.site s.base s.containsBase)
+theorem _root_.Stacks.AlgebraicGeometry.Space.RelativeProjSituation.pointComparisonUnital_id_app (T : Stacks.AlgebraicGeometry.BigFppfOver s.site s.base s.containsBase)
     (f : yoneda.obj T ⟶ s.space.obj) (n : ℤ) :
-    (pointComparisonUnital (𝟙 T) f f (by simp)).app n =
+    (Stacks.AlgebraicGeometry.Space.RelativeProjSituation.pointComparisonUnital (𝟙 T) f f (by simp)).app n =
       (Scheme.Modules.pullbackCongr
-          ((BigFppfOver.toScheme s.site s.base s.containsBase).map_id T)).hom.app _ ≫
+          ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme s.site s.base s.containsBase).map_id T)).hom.app _ ≫
         (Scheme.Modules.pullbackId _).hom.app ((s.gradedAlgebraPoints.algebra T f).piece n) := by
-  have hgg : (BigFppfOver.toScheme s.site s.base s.containsBase).map (𝟙 T) ≫
-      (BigFppfOver.toScheme s.site s.base s.containsBase).map (𝟙 T) =
-      (BigFppfOver.toScheme s.site s.base s.containsBase).map (𝟙 T) := rfl
-  refine idem_aux (hc := isIso_pointComparisonUnital_app (𝟙 T) f f (by simp) n) _ _ hgg _ _
-    ((pointComparisonUnital (𝟙 T ≫ 𝟙 T) f f (by simp)).app n) ?_
-    (pointComparisonUnital_comp_app (𝟙 T) (𝟙 T) f f f (by simp) (by simp) (by simp) n)
+  have hgg : (Stacks.AlgebraicGeometry.BigFppfOver.toScheme s.site s.base s.containsBase).map (𝟙 T) ≫
+      (Stacks.AlgebraicGeometry.BigFppfOver.toScheme s.site s.base s.containsBase).map (𝟙 T) =
+      (Stacks.AlgebraicGeometry.BigFppfOver.toScheme s.site s.base s.containsBase).map (𝟙 T) := rfl
+  refine Stacks.AlgebraicGeometry.Space.RelativeProjSituation.idem_aux (hc := Stacks.AlgebraicGeometry.Space.RelativeProjSituation.isIso_pointComparisonUnital_app (𝟙 T) f f (by simp) n) _ _ hgg _ _
+    ((Stacks.AlgebraicGeometry.Space.RelativeProjSituation.pointComparisonUnital (𝟙 T ≫ 𝟙 T) f f (by simp)).app n) ?_
+    (Stacks.AlgebraicGeometry.Space.RelativeProjSituation.pointComparisonUnital_comp_app (𝟙 T) (𝟙 T) f f f (by simp) (by simp) (by simp) n)
   exact HEq.rfl
 
-private theorem inv_comp_aux {X : Scheme.{u}} {M N P : X.Modules} (d : N ⟶ M) (c : M ⟶ N)
+private theorem _root_.Stacks.AlgebraicGeometry.Space.RelativeProjSituation.inv_comp_aux {X : Scheme.{u}} {M N P : X.Modules} (d : N ⟶ M) (c : M ⟶ N)
     (hdc : d ≫ c = 𝟙 _) (a : M ⟶ P) (b : P ⟶ N) (h : c = a ≫ b) : d ≫ a ≫ b = 𝟙 _ := by
   rw [← h, hdc]
 
 /-- **The identity law of the restriction maps.** -/
-theorem pointRestrict_id (T : BigFppfOver s.site s.base s.containsBase)
+theorem _root_.Stacks.AlgebraicGeometry.Space.RelativeProjSituation.pointRestrict_id (T : Stacks.AlgebraicGeometry.BigFppfOver s.site s.base s.containsBase)
     (f : yoneda.obj T ⟶ s.space.obj) :
-    (pointRestrict (𝟙 T) f f (by simp)).comp
+    (Stacks.AlgebraicGeometry.Space.RelativeProjSituation.pointRestrict (𝟙 T) f f (by simp)).comp
         ((baseAlgebraCongrHom (s.gradedAlgebraPoints.algebra T f)
-            ((BigFppfOver.toScheme s.site s.base s.containsBase).map_id T)).comp
+            ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme s.site s.base s.containsBase).map_id T)).comp
           (Stacks.Conormal.gradedPullbackId (s.gradedAlgebraPoints.algebra T f))) =
-      SheafOfModules.GradedAlgebra.UnitalHom.id (s.gradedAlgebraPoints.algebra T f) := by
-  refine SheafOfModules.GradedAlgebra.UnitalHom.ext fun n => ?_
-  simp only [SheafOfModules.GradedAlgebra.UnitalHom.comp_app,
-    SheafOfModules.GradedAlgebra.UnitalHom.inverse_app, pointRestrict]
-  exact inv_comp_aux _ _
-    (@IsIso.inv_hom_id _ _ _ _ _ (isIso_pointComparisonUnital_app (𝟙 T) f f (by simp) n)) _ _
-    (pointComparisonUnital_id_app T f n)
+      Stacks.SheafOfModules.GradedAlgebra.UnitalHom.id (s.gradedAlgebraPoints.algebra T f) := by
+  refine Stacks.SheafOfModules.GradedAlgebra.UnitalHom.ext fun n => ?_
+  simp only [Stacks.SheafOfModules.GradedAlgebra.UnitalHom.comp_app,
+    Stacks.SheafOfModules.GradedAlgebra.UnitalHom.inverse_app, Stacks.AlgebraicGeometry.Space.RelativeProjSituation.pointRestrict]
+  exact Stacks.AlgebraicGeometry.Space.RelativeProjSituation.inv_comp_aux _ _
+    (@IsIso.inv_hom_id _ _ _ _ _ (Stacks.AlgebraicGeometry.Space.RelativeProjSituation.isIso_pointComparisonUnital_app (𝟙 T) f f (by simp) n)) _ _
+    (Stacks.AlgebraicGeometry.Space.RelativeProjSituation.pointComparisonUnital_id_app T f n)
 
 variable (s) in
 /-- **The restriction datum of Situation 0849**: the restrictions `f^*𝒜` of the graded algebra to
 the scheme points of the algebraic space, with the restriction maps `pointRestrict`. -/
-def gradedAlgebraRestriction : GradedAlgebraRestriction s.gradedAlgebraPoints where
-  restrict τ f f' hf := pointRestrict τ f f' hf
+def _root_.Stacks.AlgebraicGeometry.Space.RelativeProjSituation.gradedAlgebraRestriction : Stacks.AlgebraicGeometry.Space.GradedAlgebraRestriction s.gradedAlgebraPoints where
+  restrict τ f f' hf := Stacks.AlgebraicGeometry.Space.RelativeProjSituation.pointRestrict τ f f' hf
   isIso_restrict_app τ f f' hf n :=
-    @IsIso.inv_isIso _ _ _ _ _ (isIso_pointComparisonUnital_app τ f f' hf n)
-  restrict_id T f := pointRestrict_id T f
-  restrict_comp τ τ' f f' f'' hf hf' hf'' := pointRestrict_comp τ τ' f f' f'' hf hf' hf''
+    @IsIso.inv_isIso _ _ _ _ _ (Stacks.AlgebraicGeometry.Space.RelativeProjSituation.isIso_pointComparisonUnital_app τ f f' hf n)
+  restrict_id T f := Stacks.AlgebraicGeometry.Space.RelativeProjSituation.pointRestrict_id T f
+  restrict_comp τ τ' f f' f'' hf hf' hf'' := Stacks.AlgebraicGeometry.Space.RelativeProjSituation.pointRestrict_comp τ τ' f f' f'' hf hf' hf''
 
 end RelativeProjSituation
 

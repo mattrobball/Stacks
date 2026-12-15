@@ -55,11 +55,13 @@ predicate `Functor.rightAcyclic` of [Stacks, Tag 0157] and the functor `RF` are 
 * [Stacks, Tag 05SV], [Stacks, Tag 05S9]
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory Limits
+open _root_.CategoryTheory Limits
 
 namespace CategoryTheory.Functor
+open scoped _root_.CategoryTheory.Functor
 
 open _root_.DerivedCategory
 
@@ -205,7 +207,7 @@ variable {C D : Type*} [Category* C] [Category* D] [Abelian C] [Abelian D]
 private noncomputable def unitLeg (X : HomotopyCategory.Plus C)
     (s : (HomotopyCategory.Plus.quasiIso C).Under ⊤ X) :
     (F.mapHomotopyCategoryPlus ⋙ Plus.Qh).obj s.right ⟶ RF.obj (Plus.Qh.obj X) :=
-  α.app s.right ≫ RF.map ((HomotopyCategory.Plus.quasiIso C).underIso Plus.Qh X s).inv
+  α.app s.right ≫ RF.map ((MorphismProperty.underIso (HomotopyCategory.Plus.quasiIso C) Plus.Qh X s)).inv
 
 omit [RF.IsRightDerivedFunctor α (HomotopyCategory.Plus.quasiIso C)] in
 /-- The coprojections `unitLeg` are compatible with the transition morphisms. -/
@@ -230,8 +232,8 @@ private lemma map_hom_comp_unitLeg (X : HomotopyCategory.Plus C)
 /-- When `RF` is everywhere defined, `RF(X)` is the value of the essentially constant ind-object
 `(s : X ⟶ X') ↦ F(X')` with coprojections `unitLeg`, in the sense of [Stacks, Tag 05S9]. -/
 private lemma exists_unitLeg_retraction
-    (hF : (F.mapHomotopyCategoryPlus ⋙ Plus.Qh).IsRightDerivable
-      (HomotopyCategory.Plus.quasiIso C)) (X : HomotopyCategory.Plus C) :
+    (hF : (IsRightDerivable (F.mapHomotopyCategoryPlus ⋙ Plus.Qh)
+      (HomotopyCategory.Plus.quasiIso C))) (X : HomotopyCategory.Plus C) :
     ∃ (s₀ : (HomotopyCategory.Plus.quasiIso C).Under ⊤ X)
       (r : RF.obj (Plus.Qh.obj X) ⟶ (F.mapHomotopyCategoryPlus ⋙ Plus.Qh).obj s₀.right),
       r ≫ unitLeg F RF α X s₀ = 𝟙 _ ∧
@@ -250,8 +252,8 @@ include α in
 The value `RF(A[0])` is a retract of `F(L)` for a quasi-isomorphism `A[0] ⟶ L` which may be taken
 with `L` concentrated in degrees `≥ 0`. -/
 public lemma isZero_homologyFunctor_obj_of_isRightDerivable
-    (hF : (F.mapHomotopyCategoryPlus ⋙ Plus.Qh).IsRightDerivable
-      (HomotopyCategory.Plus.quasiIso C)) (A : C) (i : ℤ) (hi : i < 0) :
+    (hF : (IsRightDerivable (F.mapHomotopyCategoryPlus ⋙ Plus.Qh)
+      (HomotopyCategory.Plus.quasiIso C))) (A : C) (i : ℤ) (hi : i < 0) :
     IsZero ((Plus.homologyFunctor D i).obj
       (RF.obj (Plus.Qh.obj ((HomotopyCategory.Plus.singleFunctor C 0).obj A)))) := by
   obtain ⟨s₀, r, hr, -⟩ := exists_unitLeg_retraction F RF α hF
@@ -264,7 +266,7 @@ public lemma isZero_homologyFunctor_obj_of_isRightDerivable
       (r ≫ (F.mapHomotopyCategoryPlus ⋙ Plus.Qh).map v.right))
     ((Plus.homologyFunctor D i).map (unitLeg F RF α _ t)) ?_
     (isZero_homologyFunctor_obj_map F t.right i hi)
-  rw [← Functor.map_comp, hret, Functor.map_id]
+  rw [← Functor.map_comp, hret, CategoryTheory.Functor.map_id]
 
 /-- **Part (3), `⇐`, of [Stacks, Tag 05TD] for an everywhere defined `RF`**: for a left exact `F`,
 the canonical map `F(A) ⟶ R ⁰ F(A)`, that is `H ⁰(α)` at `A[0]`, is an isomorphism.
@@ -273,8 +275,8 @@ the canonical map `F(A) ⟶ R ⁰ F(A)`, that is `H ⁰(α)` at `A[0]`, is an is
 concentrated in degrees `≥ 0`. Essential constancy factors one such map through `H ⁰(α)`, which is
 therefore a monomorphism, and writes `H ⁰(α)` as such a map followed by a split epimorphism. -/
 public lemma isIso_homologyFunctor_map_app_of_isRightDerivable [PreservesFiniteLimits F]
-    (hF : (F.mapHomotopyCategoryPlus ⋙ Plus.Qh).IsRightDerivable
-      (HomotopyCategory.Plus.quasiIso C)) (A : C) :
+    (hF : (IsRightDerivable (F.mapHomotopyCategoryPlus ⋙ Plus.Qh)
+      (HomotopyCategory.Plus.quasiIso C))) (A : C) :
     IsIso ((Plus.homologyFunctor D 0).map
       (α.app ((HomotopyCategory.Plus.singleFunctor C 0).obj A))) := by
   obtain ⟨s₀, r, hr, hfac⟩ := exists_unitLeg_retraction F RF α hF
@@ -288,7 +290,7 @@ public lemma isIso_homologyFunctor_map_app_of_isRightDerivable [PreservesFiniteL
       rw [Category.assoc, map_right_comp_unitLeg, hr]
     have hsplit : IsSplitEpi ((Plus.homologyFunctor D 0).map (unitLeg F RF α _ t)) :=
       ⟨⟨(Plus.homologyFunctor D 0).map (r ≫ (F.mapHomotopyCategoryPlus ⋙ Plus.Qh).map v.right),
-        by rw [← Functor.map_comp, hret, Functor.map_id]⟩⟩
+        by rw [← Functor.map_comp, hret, CategoryTheory.Functor.map_id]⟩⟩
     have hiso := isIso_homologyFunctor_map_map F A t.right t.hom t.prop
     have e : (Plus.homologyFunctor D 0).map
         (α.app ((HomotopyCategory.Plus.singleFunctor C 0).obj A)) =
@@ -359,7 +361,7 @@ public noncomputable def totalRightDerivedPlusHomology (i : ℤ) : C ⥤ D :=
 
 /-- `R ⁱ F(A)` is the `i`-th homology of the target of the unit of `RF` at `A[0]`. -/
 private noncomputable def totalRightDerivedPlusHomologyObjIso (A : C) (i : ℤ) :
-    (F.totalRightDerivedPlusHomology i).obj A ≅ (Plus.homologyFunctor D i).obj
+    ((Functor.totalRightDerivedPlusHomology F i)).obj A ≅ (Plus.homologyFunctor D i).obj
       (((F.mapHomotopyCategoryPlus ⋙ Plus.Qh).totalRightDerived Plus.Qh
         (HomotopyCategory.Plus.quasiIso C)).obj
           (Plus.Qh.obj ((HomotopyCategory.Plus.singleFunctor C 0).obj A))) :=
@@ -385,16 +387,16 @@ The instance `HasRightDerivedFunctor` follows from `hF`
 `R ⁱ F` is `Functor.totalRightDerivedPlusHomology`, and `F(A) ⟶ R ⁰ F(A)` is `H ⁰` of the unit \
 of `RF` at `A[0]`"]
 public theorem rightAcyclic_iff_isIso_and_isZero_totalRightDerivedPlusHomology
-    (hF : (F.mapHomotopyCategoryPlus ⋙ Plus.Qh).IsRightDerivable
-      (HomotopyCategory.Plus.quasiIso C)) (A : C) :
-    (F.rightAcyclic A ↔
+    (hF : (IsRightDerivable (F.mapHomotopyCategoryPlus ⋙ Plus.Qh)
+      (HomotopyCategory.Plus.quasiIso C))) (A : C) :
+    ((rightAcyclic F A) ↔
         (IsIso ((Plus.homologyFunctor D 0).map
             (((F.mapHomotopyCategoryPlus ⋙ Plus.Qh).totalRightDerivedUnit Plus.Qh
               (HomotopyCategory.Plus.quasiIso C)).app
                 ((HomotopyCategory.Plus.singleFunctor C 0).obj A))) ∧
-          ∀ i > 0, IsZero ((F.totalRightDerivedPlusHomology i).obj A))) ∧
+          ∀ i > 0, IsZero (((Functor.totalRightDerivedPlusHomology F i)).obj A))) ∧
       (PreservesFiniteLimits F →
-        (F.rightAcyclic A ↔ ∀ i > 0, IsZero ((F.totalRightDerivedPlusHomology i).obj A))) := by
+        ((rightAcyclic F A) ↔ ∀ i > 0, IsZero (((Functor.totalRightDerivedPlusHomology F i)).obj A))) := by
   set RF := (F.mapHomotopyCategoryPlus ⋙ Plus.Qh).totalRightDerived Plus.Qh
     (HomotopyCategory.Plus.quasiIso C)
   set α := (F.mapHomotopyCategoryPlus ⋙ Plus.Qh).totalRightDerivedUnit Plus.Qh
@@ -402,8 +404,8 @@ public theorem rightAcyclic_iff_isIso_and_isZero_totalRightDerivedPlusHomology
   set X := (HomotopyCategory.Plus.singleFunctor C 0).obj A
   have hsrc := isZero_homologyFunctor_obj_map_singleFunctor_obj F A
   have hneg := isZero_homologyFunctor_obj_of_isRightDerivable F RF α hF A
-  have h₁ : F.rightAcyclic A ↔ (IsIso ((Plus.homologyFunctor D 0).map (α.app X)) ∧
-      ∀ i > 0, IsZero ((F.totalRightDerivedPlusHomology i).obj A)) := by
+  have h₁ : (rightAcyclic F A) ↔ (IsIso ((Plus.homologyFunctor D 0).map (α.app X)) ∧
+      ∀ i > 0, IsZero (((Functor.totalRightDerivedPlusHomology F i)).obj A)) := by
     constructor
     · intro h
       have h' : IsIso (α.app X) := h
@@ -429,3 +431,4 @@ end HigherRightDerived
 end CategoryTheory.Functor
 
 end
+end Stacks

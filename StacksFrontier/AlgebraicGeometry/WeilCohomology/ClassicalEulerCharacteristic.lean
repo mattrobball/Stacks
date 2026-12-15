@@ -53,7 +53,7 @@ characteristic zero.
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits AlgebraicGeometry DifferentialGraded Stacks.Chow
+open CategoryTheory CategoryTheory.Limits AlgebraicGeometry _root_.Stacks.DifferentialGraded Stacks.Chow
 open scoped DirectSum TensorProduct
 
 universe u v w
@@ -222,7 +222,7 @@ theorem integration_cycleClass_eq_codimensionDegree (Z : (SmoothProjective k).Fu
     (β : (chowCycleData k).group Z (T.dimension Z)) :
     T.integration Z (T.cycleClass Z (T.dimension Z) β) =
       (codimensionDegree ((SmoothProjective.toSchemeCat k).obj Z) (T.dimension Z) β : F) := by
-  have hZ : RelativeDimension ((SmoothProjective.toSchemeCat k).obj Z).obj.hom (T.dimension Z) :=
+  have hZ : AlgebraicGeometry.RelativeDimension ((SmoothProjective.toSchemeCat k).obj Z).obj.hom (T.dimension Z) :=
     SmoothProjective.relativeDimension_hom Z (T.dimension_eq Z)
   have := (isClopenDecomposition_dimPart
     ((SmoothProjective.toSchemeCat k).obj Z).obj.hom).isProper_ι (T.dimension Z)

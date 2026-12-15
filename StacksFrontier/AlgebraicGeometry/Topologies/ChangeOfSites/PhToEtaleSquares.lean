@@ -67,13 +67,15 @@ intermediate identification of Stacks 0DBR with restriction along `CategoryTheor
 * [Stacks Project, Tag 0DDX](https://stacks.math.columbia.edu/tag/0DDX)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Cardinal
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.Cardinal
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- An étale covering family in a size-bounded category of schemes is a ph covering family
 there, since both conditions are read off the image of the family in all schemes. -/
@@ -81,7 +83,7 @@ there, since both conditions are read off the image of the family in all schemes
 public theorem isPHCoveringInCutoff_of_isEtaleCovering {κ : Cardinal.{u}}
     (𝒰 : Covering.{u + 1, u, u + 1} (SchemeBelow κ)) (h𝒰 : IsEtaleCovering 𝒰) :
     IsPHCoveringInCutoff 𝒰 :=
-  have h := (Scheme.presieve₀_mem_precoverage_iff (P := @Etale)
+  have h := (AlgebraicGeometry.Scheme.presieve₀_mem_precoverage_iff (P := @AlgebraicGeometry.Etale)
     (𝒰.2.map (schemeBelowInclusion κ))).mp h𝒰
   isPHCovering_of_etale _ _ h.1 h.2
 
@@ -98,18 +100,18 @@ axioms. -/
 public theorem phEtaleCovering_isSite (B : BigPHSite.{u}) :
     IsSite (fun E : Covering B.Schemes ↦ B.IsCovering E ∧ IsEtaleCovering E) := by
   have : MorphismProperty.IsStableUnderComposition
-      (@Etale : MorphismProperty Scheme.{u}) :=
+      (@AlgebraicGeometry.Etale : MorphismProperty AlgebraicGeometry.Scheme.{u}) :=
     (inferInstance : MorphismProperty.IsMultiplicative
-      (@Etale : MorphismProperty Scheme.{u})).toIsStableUnderComposition
-  have : Precoverage.HasIsos Scheme.etalePrecoverage.{u} :=
+      (@AlgebraicGeometry.Etale : MorphismProperty AlgebraicGeometry.Scheme.{u})).toIsStableUnderComposition
+  have : Precoverage.HasIsos AlgebraicGeometry.Scheme.etalePrecoverage.{u} :=
     ⟨by
       intro S T f _
-      exact Scheme.etalePretopology.has_isos f⟩
-  have : Scheme.etalePrecoverage.{u}.IsStableUnderComposition :=
-    schemePrecoverage_stableUnderComposition (@Etale)
-  have : Scheme.etalePrecoverage.{u}.IsStableUnderBaseChange :=
-    schemePrecoverage_stableUnderBaseChange (@Etale)
-  exact isSite_and_precoverage B.inclusion B.IsCovering Scheme.etalePrecoverage B.isSite
+      exact AlgebraicGeometry.Scheme.etalePretopology.has_isos f⟩
+  have : AlgebraicGeometry.Scheme.etalePrecoverage.{u}.IsStableUnderComposition :=
+    schemePrecoverage_stableUnderComposition (@AlgebraicGeometry.Etale)
+  have : AlgebraicGeometry.Scheme.etalePrecoverage.{u}.IsStableUnderBaseChange :=
+    schemePrecoverage_stableUnderBaseChange (@AlgebraicGeometry.Etale)
+  exact isSite_and_precoverage B.inclusion B.IsCovering AlgebraicGeometry.Scheme.etalePrecoverage B.isSite
 
 /-- Every étale covering of the underlying category of a big ph site is combinatorially
 equivalent to one of the site's chosen coverings, which is then again étale. -/
@@ -119,7 +121,7 @@ public theorem phEtaleCovering_has_representative (B : BigPHSite.{u}) (E : Cover
       (B.IsCovering E' ∧ IsEtaleCovering E') ∧ Covering.CombEquiv E E' := by
   obtain ⟨E', hB, hCE⟩ :=
     B.covering_representative E (isPHCoveringInCutoff_of_isEtaleCovering E hE)
-  exact ⟨E', ⟨hB, (map_mem_iff_of_combEquiv B.inclusion Scheme.etalePrecoverage hCE).mp hE⟩,
+  exact ⟨E', ⟨hB, (map_mem_iff_of_combEquiv B.inclusion AlgebraicGeometry.Scheme.etalePrecoverage hCE).mp hE⟩,
     hCE⟩
 
 /-- The étale site on the underlying category of a chosen big ph site. -/
@@ -142,7 +144,7 @@ public abbrev phAssociatedBigEtaleSite (B : BigPHSite.{u}) : BigEtaleSite.{u} :=
     obtain ⟨E', hE', hEq⟩ := phEtaleCovering_has_representative B E hE
     exact ⟨E', (etaleBounded_eq_phEtaleBounded B E').mp hE', hEq⟩
   letI : Small.{u + 1} Cov₀ := inferInstance
-  letI : Small.{u} (∅ : Set Scheme.{u}) := inferInstance
+  letI : Small.{u} (∅ : Set AlgebraicGeometry.Scheme.{u}) := inferInstance
   exact {
     S₀ := ∅
     small_S₀ := inferInstance
@@ -300,7 +302,7 @@ public def bigPHBigEtale_pushforwardCommIso (B : BigPHSite.{u}) {X Y : B.Schemes
   let hPH :
       (Over.map f).sheafPushforwardCocontinuous (Type (u + 1)) JpX JpY ≅
         (Over.pullback f).sheafPushforwardContinuous (Type (u + 1)) JpY JpX :=
-    (Over.mapPullbackAdj f).sheafPushforwardCocontinuousIso (Type (u + 1))
+    (CategoryTheory.Adjunction.sheafPushforwardCocontinuousIso (adj := (Over.mapPullbackAdj f)) (Type (u + 1)))
   let hEpsX := phToBigEtale_pushforwardIso B X
   let hEpsY := phToBigEtale_pushforwardIso B Y
   let hCompL := Functor.sheafPushforwardContinuousComp bp eX (Type (u + 1)) JeY JeX JpX
@@ -343,3 +345,4 @@ public def bigPHSmallEtale_pushforwardCommIso
 end AlgebraicGeometry
 
 end
+end Stacks

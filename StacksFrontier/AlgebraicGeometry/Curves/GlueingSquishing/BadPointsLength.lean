@@ -96,7 +96,7 @@ specializes to it, because such a point is closed too; so
 `Stacks.GlueSquishFactor.isFiniteLength_stalk_of_isClosed_of_forall_specializes_eq` applies. Off
 the support the stalk is a subsingleton and the length is `0`. -/
 theorem isFiniteLength_stalk_of_supp_subset_compl {k : Type u} [Field k] {X : Scheme.{u}}
-    (p : X ⟶ Spec (.of k)) [LocallyOfFiniteType p] (F : X.Modules) [F.IsCoherent]
+    (p : X ⟶ Spec (.of k)) [LocallyOfFiniteType p] (F : X.Modules) [(Root.SheafOfModules.IsCoherent F)]
     {U : X.Opens} (hUfin : Set.Finite ((U : Set X)ᶜ))
     (hsupp : SheafOfModules.supp F ⊆ ((U : Set X)ᶜ)) (x : X) :
     IsFiniteLength (X.presheaf.stalk x) (F.presheaf.stalk x) := by
@@ -147,12 +147,12 @@ This is the finiteness that the measure of [Stacks, Tag 0C1L] needs before it ca
 natural number: see the implementation notes of this file for what remains. -/
 theorem isFiniteLength_stalk_cokernel_structureUnitHom {k : Type u} [Field k]
     {X' X : Scheme.{u}} (f : X' ⟶ X) (p : X ⟶ Spec (.of k)) [LocallyOfFiniteType p]
-    (hcoh : (cokernel (structureUnitHom f)).IsCoherent) (U : X.Opens) [IsIso (f ∣_ U)]
+    (hcoh : (Root.SheafOfModules.IsCoherent (cokernel (structureUnitHom f)))) (U : X.Opens) [IsIso (f ∣_ U)]
     (hUfin : Set.Finite ((U : Set X)ᶜ)) (x : X) :
     IsFiniteLength (X.presheaf.stalk x)
       ((cokernel (structureUnitHom f)).presheaf.stalk x) := by
-  have := hcoh
-  exact isFiniteLength_stalk_of_supp_subset_compl p (cokernel (structureUnitHom f)) hUfin
+  exact @isFiniteLength_stalk_of_supp_subset_compl k _ X p _
+    (cokernel (structureUnitHom f)) hcoh U hUfin
     (supp_subset_compl_cokernel_structureUnitHom f U) x
 
 end Stacks.GlueSquishFactor

@@ -114,8 +114,8 @@ theorem etale_natCast_zpow_id_left_of_isUnit (n : ℕ) (hn : IsUnit (n : k)) :
   have : Smooth A.hom := smooth_hom A
   have := locallyOfFinitePresentation_zpow_id_left A (n : ℤ)
   set F := ((𝟙 A : A ⟶ A) ^ (n : ℤ)).left with hFdef
-  have hunr : ∀ x, UnramifiedAt F x := fun x =>
-    unramifiedAt_zpow_id_left_of_isUnit A n x
+  have hunr : ∀ x, AlgebraicGeometry.UnramifiedAt F x := fun x =>
+    AlgebraicGeometry.unramifiedAt_zpow_id_left_of_isUnit A n x
       (isUnit_natCast_residueField_of_isUnit_natCast A n hn x)
   -- étale at the unit
   let p : (Spec (.of k) : Scheme) := IsLocalRing.closedPoint k
@@ -123,17 +123,17 @@ theorem etale_natCast_zpow_id_left_of_isUnit (n : ℕ) (hn : IsUnit (n : k)) :
   have hFe : F e = e := by
     change ((η[A]).left ≫ F) p = _
     rw [← Over.comp_left, unit_comp_zpow]
-  have hEe : EtaleAt F e := by
+  have hEe : AlgebraicGeometry.EtaleAt F e := by
     have hu := hunr e
-    obtain ⟨hmap, -⟩ := ((unramifiedAt_tfae F e).out 1 7).mp hu
-    have h14 := (etaleAt_tfae F e).out 1 4
-    refine h14.mpr ⟨?_, ((unramifiedAt_tfae F e).out 1 3).mp hu⟩
+    obtain ⟨hmap, -⟩ := ((AlgebraicGeometry.unramifiedAt_tfae F e).out 1 7).mp hu
+    have h14 := (AlgebraicGeometry.etaleAt_tfae F e).out 1 4
+    refine h14.mpr ⟨?_, ((AlgebraicGeometry.unramifiedAt_tfae F e).out 1 3).mp hu⟩
     let : Algebra (A.left.presheaf.stalk (F e)) (A.left.presheaf.stalk e) :=
       (F.stalkMap e).hom.toAlgebra
     have : IsRegularLocalRing (A.left.presheaf.stalk (F e)) :=
-      isRegularLocalRing_stalk_of_smooth_over_field A.hom (F e)
+      Root.AlgebraicGeometry.isRegularLocalRing_stalk_of_smooth_over_field A.hom (F e)
     have hRe : IsRegularLocalRing (A.left.presheaf.stalk e) :=
-      isRegularLocalRing_stalk_of_smooth_over_field A.hom e
+      Root.AlgebraicGeometry.isRegularLocalRing_stalk_of_smooth_over_field A.hom e
     have : IsLocalHom (algebraMap (A.left.presheaf.stalk (F e)) (A.left.presheaf.stalk e)) :=
       inferInstanceAs (IsLocalHom (F.stalkMap e).hom)
     have hCM :=
@@ -149,7 +149,7 @@ theorem etale_natCast_zpow_id_left_of_isUnit (n : ℕ) (hn : IsUnit (n : k)) :
       add_zero]
     exact congrArg (fun y => ringKrullDim (A.left.presheaf.stalk y)) hFe.symm
   -- étale at every closed point
-  have hclosed : ∀ x ∈ closedPoints A.left, EtaleAt F x := by
+  have hclosed : ∀ x ∈ closedPoints A.left, AlgebraicGeometry.EtaleAt F x := by
     intro x hx
     let a : 𝟙_ (Over (Spec (.of k))) ⟶ A :=
       Over.homMk (pointOfClosedPoint A.hom x hx) (pointOfClosedPoint_comp A.hom x hx)
@@ -163,14 +163,14 @@ theorem etale_natCast_zpow_id_left_of_isUnit (n : ℕ) (hn : IsUnit (n : k)) :
       change ((η[A]).left ≫ t.hom.left) p = x
       rw [← Over.comp_left, unit_comp_mulRight_hom]
       exact pointOfClosedPoint_apply A.hom x hx p
-    exact hte ▸ etaleAt_of_isIso_square t.hom.left t'.hom.left hcomm hEe
+    exact hte ▸ AlgebraicGeometry.etaleAt_of_isIso_square t.hom.left t'.hom.left hcomm hEe
   -- étale everywhere
-  rw [etale_iff_forall_etaleAt]
+  rw [AlgebraicGeometry.etale_iff_forall_etaleAt]
   by_contra hne
   obtain ⟨y, hy⟩ := not_forall.mp hne
   have hjac : JacobsonSpace A.left := LocallyOfFiniteType.jacobsonSpace A.hom
-  have hC : IsClosed {x | ¬ EtaleAt F x} := (isOpen_setOf_etaleAt F).isClosed_compl
-  obtain ⟨z, hz, hzc⟩ := nonempty_inter_closedPoints (Z := {x | ¬ EtaleAt F x}) ⟨y, hy⟩
+  have hC : IsClosed {x | ¬ AlgebraicGeometry.EtaleAt F x} := (AlgebraicGeometry.isOpen_setOf_etaleAt F).isClosed_compl
+  obtain ⟨z, hz, hzc⟩ := nonempty_inter_closedPoints (Z := {x | ¬ AlgebraicGeometry.EtaleAt F x}) ⟨y, hy⟩
     hC.isLocallyClosed
   exact hz (hclosed z hzc)
 

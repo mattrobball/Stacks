@@ -99,7 +99,7 @@ theorem isZero_rightDerived_succ_of_preservesHomology {C D : Type*} [Category* C
     infer_instance
   refine IsZero.of_iso ?_ ((injectiveResolution A).isoRightDerivedObj G (n + 1))
   refine IsZero.of_iso ?_
-    ((G.mapHomologicalComplexHomologyIso (ComplexShape.up ℕ) (n + 1)).app
+    (((CategoryTheory.Functor.mapHomologicalComplexHomologyIso G (ComplexShape.up ℕ) (n + 1))).app
       (injectiveResolution A).cocomplex)
   exact G.map_isZero ((HomologicalComplex.exactAt_iff_isZero_homology _ _).mp hex)
 
@@ -129,32 +129,32 @@ namespace AlgebraicGeometry
 
 /-- The map on global sections of a morphism of schemes is its `Scheme.Hom.appLE` from the top
 open to the top open. -/
-theorem Scheme.Hom.appLE_top_top {X Y : Scheme.{u}} (f : X ⟶ Y)
+theorem _root_.Stacks.AlgebraicGeometry.Scheme.Hom.appLE_top_top {X Y : Scheme.{u}} (f : X ⟶ Y)
     (h : (⊤ : X.Opens) ≤ f ⁻¹ᵁ ⊤) : f.appLE ⊤ ⊤ h = f.app ⊤ :=
   (Scheme.Hom.app_eq_appLE (U := (⊤ : Y.Opens)) f).symm
 
 /-- On global sections a composite of morphisms of schemes acts by the two maps in turn. -/
-theorem Scheme.Hom.appLE_comp_top {X Y Z : Scheme.{u}} (f : X ⟶ Y) (g : Y ⟶ Z)
+theorem _root_.Stacks.AlgebraicGeometry.Scheme.Hom.appLE_comp_top {X Y Z : Scheme.{u}} (f : X ⟶ Y) (g : Y ⟶ Z)
     (h : (⊤ : X.Opens) ≤ (f ≫ g) ⁻¹ᵁ ⊤) (h' : (⊤ : Y.Opens) ≤ g ⁻¹ᵁ ⊤) :
     (f ≫ g).appLE ⊤ ⊤ h = g.appLE ⊤ ⊤ h' ≫ f.app ⊤ := by
-  rw [Scheme.Hom.appLE_top_top, Scheme.Hom.appLE_top_top, Scheme.Hom.comp_app]
+  rw [Stacks.AlgebraicGeometry.Scheme.Hom.appLE_top_top, Stacks.AlgebraicGeometry.Scheme.Hom.appLE_top_top, Scheme.Hom.comp_app]
   rfl
 
 namespace Scheme.Modules
 
 /-- Direct image of sheaves of modules along an isomorphism of schemes is an equivalence of
 categories. -/
-instance isEquivalence_pushforward_of_isIso {X Y : Scheme.{u}} (f : X ⟶ Y) [IsIso f] :
+instance _root_.Stacks.AlgebraicGeometry.Scheme.Modules.isEquivalence_pushforward_of_isIso {X Y : Scheme.{u}} (f : X ⟶ Y) [IsIso f] :
     (Scheme.Modules.pushforward f).IsEquivalence := by
-  have h : (pushforwardEquivOfIso (asIso f)).functor = Scheme.Modules.pushforward f := rfl
-  exact h ▸ (pushforwardEquivOfIso (asIso f)).isEquivalence_functor
+  have h : (Stacks.AlgebraicGeometry.Scheme.Modules.pushforwardEquivOfIso (asIso f)).functor = Scheme.Modules.pushforward f := rfl
+  exact h ▸ (Stacks.AlgebraicGeometry.Scheme.Modules.pushforwardEquivOfIso (asIso f)).isEquivalence_functor
 
 end Scheme.Modules
 
 /-- Evaluation on the whole space of a direct image, with its `Γ(Y, ⊤)`-module structure, is
 evaluation on the whole space of the source followed by restriction of scalars along the map on
 global sections. The two functors are equal. -/
-theorem pushforward_comp_evaluation_top {X Y : Scheme.{u}} (f : X ⟶ Y) :
+theorem _root_.Stacks.AlgebraicGeometry.pushforward_comp_evaluation_top {X Y : Scheme.{u}} (f : X ⟶ Y) :
     Scheme.Modules.pushforward f ⋙
         SheafOfModules.evaluation Y.ringCatSheaf (op (⊤ : Y.Opens)) =
       SheafOfModules.evaluation X.ringCatSheaf (op (⊤ : X.Opens)) ⋙
@@ -164,7 +164,7 @@ theorem pushforward_comp_evaluation_top {X Y : Scheme.{u}} (f : X ⟶ Y) :
 /-- **Cohomology on the whole space transported along an isomorphism of schemes**, before the
 scalars are restricted to the base field: `Hⁿ(X, M)`, regarded over `Γ(Y, ⊤)`, is `Hⁿ(Y, f_* M)`.
 -/
-def rightDerivedEvaluationTopPushforwardIso {X Y : Scheme.{u}} (f : X ⟶ Y) [IsIso f]
+def _root_.Stacks.AlgebraicGeometry.rightDerivedEvaluationTopPushforwardIso {X Y : Scheme.{u}} (f : X ⟶ Y) [IsIso f]
     (M : X.Modules) (n : ℕ) :
     (ModuleCat.restrictScalars (f.app (⊤ : Y.Opens)).hom).obj
         (((SheafOfModules.evaluation X.ringCatSheaf (op (⊤ : X.Opens))).rightDerived n).obj M) ≅
@@ -180,10 +180,10 @@ def rightDerivedEvaluationTopPushforwardIso {X Y : Scheme.{u}} (f : X ⟶ Y) [Is
 /-- **Cohomology is invariant under an isomorphism of schemes over the base**: the isomorphism
 `Hⁿ(X, M) ≅ Hⁿ(Y, f_* M)` of `k`-vector spaces attached to an isomorphism `f : X ⟶ Y` and a
 structure morphism `g : Y ⟶ Spec k`. -/
-def cohomologyOverFieldPushforwardIso (k : Type u) [Field k] {X Y : Scheme.{u}} (f : X ⟶ Y)
+def _root_.Stacks.AlgebraicGeometry.cohomologyOverFieldPushforwardIso (k : Type u) [Field k] {X Y : Scheme.{u}} (f : X ⟶ Y)
     [IsIso f] (g : Y ⟶ Spec (.of k)) (M : X.Modules) (n : ℕ) :
-    cohomologyOverField k (f ≫ g) M n ≅
-      cohomologyOverField k g ((Scheme.Modules.pushforward f).obj M) n :=
+    Stacks.AlgebraicGeometry.cohomologyOverField k (f ≫ g) M n ≅
+      Stacks.AlgebraicGeometry.cohomologyOverField k g ((Scheme.Modules.pushforward f).obj M) n :=
   ModuleCat.restrictScalarsComp'App
       ((Scheme.ΓSpecIso (.of k)).inv ≫ g.appLE ⊤ ⊤ (by simp)).hom
       (f.app (⊤ : Y.Opens)).hom
@@ -191,19 +191,19 @@ def cohomologyOverFieldPushforwardIso (k : Type u) [Field k] {X Y : Scheme.{u}} 
       (by
         rw [← CommRingCat.hom_comp]
         refine congrArg CommRingCat.Hom.hom ?_
-        rw [Category.assoc, Scheme.Hom.appLE_comp_top f g (by simp) (by simp)]
+        rw [Category.assoc, Stacks.AlgebraicGeometry.Scheme.Hom.appLE_comp_top f g (by simp) (by simp)]
         rfl) _ ≪≫
     (ModuleCat.restrictScalars
       ((Scheme.ΓSpecIso (.of k)).inv ≫ g.appLE ⊤ ⊤ (by simp)).hom).mapIso
-      (rightDerivedEvaluationTopPushforwardIso f M n)
+      (Stacks.AlgebraicGeometry.rightDerivedEvaluationTopPushforwardIso f M n)
 
 /-- **Cohomology on a scheme over a field has the same dimension as the cohomology of the direct
 image along an isomorphism.** -/
-theorem finrank_cohomologyOverField_pushforward (k : Type u) [Field k] {X Y : Scheme.{u}}
+theorem _root_.Stacks.AlgebraicGeometry.finrank_cohomologyOverField_pushforward (k : Type u) [Field k] {X Y : Scheme.{u}}
     (f : X ⟶ Y) [IsIso f] (g : Y ⟶ Spec (.of k)) (M : X.Modules) (n : ℕ) :
-    Module.finrank k (cohomologyOverField k (f ≫ g) M n) =
-      Module.finrank k (cohomologyOverField k g ((Scheme.Modules.pushforward f).obj M) n) :=
-  (cohomologyOverFieldPushforwardIso k f g M n).toLinearEquiv.finrank_eq
+    Module.finrank k (Stacks.AlgebraicGeometry.cohomologyOverField k (f ≫ g) M n) =
+      Module.finrank k (Stacks.AlgebraicGeometry.cohomologyOverField k g ((Scheme.Modules.pushforward f).obj M) n) :=
+  (Stacks.AlgebraicGeometry.cohomologyOverFieldPushforwardIso k f g M n).toLinearEquiv.finrank_eq
 
 end AlgebraicGeometry
 

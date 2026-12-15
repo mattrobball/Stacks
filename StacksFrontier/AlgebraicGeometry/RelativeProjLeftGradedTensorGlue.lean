@@ -173,9 +173,9 @@ at the point; so the square is the fibre identity
 `Stacks.RelativeProj.Situation.fibreMap_sectionTensorMap`. -/
 public theorem modulePushforwardMap_moduleChartTensorMap
     {W W' : s.base.affineOpens} (h : W ≤ W') {V : (relativeProj s).Opens}
-    (a : ProjectiveSpectrum.Proj.moduleSections (s.sectionRingGrading W'.val)
+    (a : AlgebraicGeometry.ProjectiveSpectrum.Proj.moduleSections (s.sectionRingGrading W'.val)
       (sectionModuleGrading ℳ W'.val) (relativeProjChart s W' ⁻¹ᵁ V))
-    (b : ProjectiveSpectrum.Proj.moduleSections (s.sectionRingGrading W'.val)
+    (b : AlgebraicGeometry.ProjectiveSpectrum.Proj.moduleSections (s.sectionRingGrading W'.val)
       (sectionModuleGrading 𝒩 W'.val) (relativeProjChart s W' ⁻¹ᵁ V))
     (x : relativeProjChart s W ⁻¹ᵁ V) :
     letI := tensorGrading_decomposition (S := s.sectionRing W'.val) (s.sectionRingGrading W'.val)

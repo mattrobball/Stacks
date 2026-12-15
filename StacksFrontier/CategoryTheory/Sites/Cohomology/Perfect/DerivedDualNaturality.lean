@@ -73,14 +73,16 @@ statement of its naturality.
 * [Stacks Project, Tag 08JD](https://stacks.math.columbia.edu/tag/08JD)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.MonoidalCategory AlgebraicGeometry
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.MonoidalCategory _root_.AlgebraicGeometry
   Opposite CategoryTheory.Functor.LaxMonoidal CategoryTheory.Functor.OplaxMonoidal
 
 universe v₁ v₂ u₁ u₂
 
 namespace CategoryTheory.ExactPairing
+open scoped _root_.CategoryTheory.ExactPairing
 
 variable {C : Type u₁} {D : Type u₂} [Category.{v₁} C] [Category.{v₂} D]
   [MonoidalCategory C] [MonoidalCategory D]
@@ -222,19 +224,19 @@ into the defining identity of the mate. -/
 theorem derivedDualMap_comp_derivedDualToLeftDual (u : M ⟶ M') :
     derivedDualMap X u ≫ derivedDualToLeftDual M N =
       derivedDualToLeftDual M' N' ≫
-        ExactPairing.mate (inferInstance : ExactPairing M N)
+        CategoryTheory.ExactPairing.mate (inferInstance : ExactPairing M N)
           (inferInstance : ExactPairing M' N') u := by
-  refine ExactPairing.eq_of_whiskerRight_comp_evaluation (inferInstance : ExactPairing M N) _ _ ?_
+  refine CategoryTheory.ExactPairing.eq_of_whiskerRight_comp_evaluation (inferInstance : ExactPairing M N) _ _ ?_
   change (derivedDualMap X u ≫ derivedDualToLeftDual M N) ▷ M ≫ ε_ M N =
     (derivedDualToLeftDual M' N' ≫
-      ExactPairing.mate (inferInstance : ExactPairing M N)
+      CategoryTheory.ExactPairing.mate (inferInstance : ExactPairing M N)
         (inferInstance : ExactPairing M' N') u) ▷ M ≫ ε_ M N
   rw [MonoidalCategory.comp_whiskerRight_assoc, MonoidalCategory.comp_whiskerRight_assoc,
     whiskerRight_derivedDualToLeftDual M N,
     whiskerRight_derivedDualMap_comp_derivedDualEvaluationMonoidal X u,
-    show ExactPairing.mate (inferInstance : ExactPairing M N)
+    show CategoryTheory.ExactPairing.mate (inferInstance : ExactPairing M N)
         (inferInstance : ExactPairing M' N') u ▷ M ≫ ε_ M N = N' ◁ u ≫ ε_ M' N' from
-      ExactPairing.mate_comp_evaluation _ _ u,
+      CategoryTheory.ExactPairing.mate_comp_evaluation _ _ u,
     ← MonoidalCategory.whisker_exchange_assoc, whiskerRight_derivedDualToLeftDual M' N']
 
 /-- **The identification `M^∨ ≅ N` of [Stacks, Tag 0FPV] is natural in `M`**: the square of the
@@ -242,7 +244,7 @@ two isomorphisms, the derived dual of `u` and the mate of `u`, commutes. -/
 theorem derivedDualMap_comp_derivedDualIsoLeftDual (u : M ⟶ M') :
     derivedDualMap X u ≫ (derivedDualIsoLeftDual M N).hom =
       (derivedDualIsoLeftDual M' N').hom ≫
-        ExactPairing.mate (inferInstance : ExactPairing M N)
+        CategoryTheory.ExactPairing.mate (inferInstance : ExactPairing M N)
           (inferInstance : ExactPairing M' N') u :=
   derivedDualMap_comp_derivedDualToLeftDual X M N M' N' u
 
@@ -253,3 +255,4 @@ end Monoidal
 end AlgebraicGeometry.RingedSite
 
 end
+end Stacks

@@ -55,14 +55,14 @@ theorem isField_specialFibre_of_isNode
     (k K : Type u) [Field k] [Field K] [Algebra k K]
     (X : Scheme.{u}) (f : X ⟶ AlgebraicGeometry.Spec (.of k)) [LocallyOfFiniteType f]
     (hX : topologicalKrullDim X = 1)
-    (y : (pullback f (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k K))) :
+    (y : (Limits.pullback f (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k K))) :
       Scheme.{u}))
     (hnode :
       letI : X.Over (AlgebraicGeometry.Spec (.of k)) := ⟨f⟩
       IsNode k X ((pullback.fst f
         (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k K)))).base y)) :
     IsField
-      ((pullback f (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k K))) :
+      ((Limits.pullback f (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k K))) :
           Scheme.{u}).presheaf.stalk y ⧸
         Ideal.map
           ((pullback.fst f
@@ -76,7 +76,7 @@ theorem isField_specialFibre_of_isNode
     inferInstanceAs (LocallyOfFiniteType f)
   let g : AlgebraicGeometry.Spec (.of K) ⟶ AlgebraicGeometry.Spec (.of k) :=
     AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k K))
-  let Y := (pullback f g : Scheme.{u})
+  let Y := (Limits.pullback f g : Scheme.{u})
   let p : Y ⟶ X := pullback.fst f g
   let q : Y ⟶ AlgebraicGeometry.Spec (.of K) := pullback.snd f g
   let : Y.Over (AlgebraicGeometry.Spec (.of K)) := ⟨q⟩
@@ -158,15 +158,15 @@ theorem isTranscendentalSeparable_residueField_of_isNode
   let eResid :
       (X.residueField ((pullback.fst f g).base y) ⊗[k] AdjoinPthRoots k) ≃+*
         (Scheme.Pullback.Triplet.ofPoint y).tensor :=
-    (residuePushoutTensorIso f ((pullback.fst f g).base y) ≪≫
-      residueBaseChangeTensorIso f y).commRingCatIsoToRingEquiv
+    (AlgebraicGeometry.residuePushoutTensorIso f ((pullback.fst f g).base y) ≪≫
+      AlgebraicGeometry.residueBaseChangeTensorIso f y).commRingCatIsoToRingEquiv
   let q := p₀.comap eResid.toRingHom
   have : q.IsPrime := Ideal.comap_isPrime _ _
   let eLoc : Localization.AtPrime q ≃+* Localization.AtPrime p₀ :=
     Localization.localRingEquiv q p₀ eResid rfl
-  have : IsReduced (Localization.AtPrime q) :=
+  have : _root_.IsReduced (Localization.AtPrime q) :=
     isReduced_of_ringEquiv
-      (eLoc.trans (specialFibreRingEquiv k (AdjoinPthRoots k) f y).symm) inferInstance
+      (eLoc.trans (AlgebraicGeometry.specialFibreRingEquiv k (AdjoinPthRoots k) f y).symm) inferInstance
   exact Algebra.isTranscendentalSeparable_of_flat_isReduced k
     (X.residueField ((pullback.fst f g).base y)) (Localization.AtPrime q)
 
@@ -217,7 +217,7 @@ theorem isNode_tfae
       (let K := AlgebraicClosure k
        let g : AlgebraicGeometry.Spec (.of K) ⟶ AlgebraicGeometry.Spec (.of k) :=
          AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k K))
-       let Y := (pullback f g : Scheme.{u})
+       let Y := (Limits.pullback f g : Scheme.{u})
        let p : Y ⟶ X := pullback.fst f g
        let q : Y ⟶ AlgebraicGeometry.Spec (.of K) := pullback.snd f g
        letI : Y.Over (AlgebraicGeometry.Spec (.of K)) := ⟨q⟩
@@ -271,7 +271,7 @@ theorem isNode_tfae_of_fittingIdeal_equivalence
       ((Scheme.ΓSpecIso (.of k)).inv ≫ f.appTop ≫ X.presheaf.germ ⊤ x (by simp)).hom
     letI : Algebra k (X.presheaf.stalk x) := kToStalk.toAlgebra
     letI : Algebra k (X.residueField x) := ((X.residue x).hom.comp kToStalk).toAlgebra
-    let omega := f.relativeDifferentials
+    let omega := (AlgebraicGeometry.Scheme.Hom.relativeDifferentials f)
     let fittingCondition : Prop :=
       AlgebraicGeometry.IdealSheafData.stalk (AlgebraicGeometry.fittingIdeal omega 1) x =
         maximalIdeal (X.presheaf.stalk x)
@@ -281,7 +281,7 @@ theorem isNode_tfae_of_fittingIdeal_equivalence
       (let K := AlgebraicClosure k
        let g : AlgebraicGeometry.Spec (.of K) ⟶ AlgebraicGeometry.Spec (.of k) :=
          AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k K))
-       let Y := (pullback f g : Scheme.{u})
+       let Y := (Limits.pullback f g : Scheme.{u})
        let p : Y ⟶ X := pullback.fst f g
        let q : Y ⟶ AlgebraicGeometry.Spec (.of K) := pullback.snd f g
        letI : Y.Over (AlgebraicGeometry.Spec (.of K)) := ⟨q⟩
@@ -322,12 +322,12 @@ package uses. -/
 theorem fieldToResidue_eq (k : Type u) [Field k] (X : Scheme.{u})
     (f : X ⟶ Spec (.of k)) (x : X) :
     letI : (f.base x).asIdeal.IsPrime := (f.base x).isPrime
-    fieldToResidue f x =
+    AlgebraicGeometry.fieldToResidue f x =
       (CommRingCat.ofHom (algebraMap k (f.base x).asIdeal.ResidueField)) ≫
         (Scheme.Spec.residueFieldIso (.of k) (f.base x)).inv ≫ f.residueFieldMap x := by
   let : (f.base x).asIdeal.IsPrime := (f.base x).isPrime
-  rw [fieldToResidue_eq_residueFieldMap]
-  rw [show (specFieldResidueIso k (f.base x)).inv =
+  rw [AlgebraicGeometry.fieldToResidue_eq_residueFieldMap]
+  rw [show (AlgebraicGeometry.specFieldResidueIso k (f.base x)).inv =
     (CommRingCat.ofHom (algebraMap k (f.base x).asIdeal.ResidueField)) ≫
       (Scheme.Spec.residueFieldIso (.of k) (f.base x)).inv from rfl]
   simp

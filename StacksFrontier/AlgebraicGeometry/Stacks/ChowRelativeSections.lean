@@ -40,15 +40,17 @@ two members.
 * [Stacks Project, Tag 0CQ7](https://stacks.math.columbia.edu/tag/0CQ7)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Bicategory Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.Bicategory Opposite
 
 universe u w
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-- **The intersection of two quasi-compact open subspaces of a quasi-separated algebraic space
 is quasi-compact.** Its point set is the image, under the inclusion of `U₀`, of the point set of
@@ -97,7 +99,7 @@ theorem isQuasiCompactSpace_inf {X : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
 of a larger one is an isomorphism. -/
 theorem isIso_fromPreimage_ι_of_le {X : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} {U Z : Subfunctor X}
     (hUZ : U ≤ Z) : IsIso (U.fromPreimage Z.ι) :=
-  Subfunctor.isIso_fromPreimage_of_le_range U Z.ι fun _ x hx => ⟨⟨x, hUZ _ hx⟩, rfl⟩
+  CategoryTheory.Subfunctor.isIso_fromPreimage_of_le_range U Z.ι fun _ x hx => ⟨⟨x, hUZ _ hx⟩, rfl⟩
 
 /-- **A `V`-admissible blowup is surjective over `V`**: every point of `V` is the image of a
 point of `b⁻¹(V)`. The centre misses `V`, so `V` lies in the complement of the centre, over which
@@ -132,8 +134,9 @@ end AlgebraicGeometry.Space
 
 
 namespace AlgebraicGeometry.Stack.AlgebraicStacks
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-- **A section over the inverse image of an open containing the values of `f` is a proper
 compactifiable cover.** Let `f : 𝒳 ⟶ Y` be separated with all its values in an open `W ⊆ Y`, let
@@ -185,7 +188,7 @@ def CompactifiableCover.ofSection {Y Y' : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
       exact Bicategory.InducedBicategory.hom_ext (hom_eq_of_hom₂ B S hS e.hom.hom)
     have hpW : Space.IsProper B S hS (W.fromPreimage p) :=
       Space.isProper_of_isPullback B S hS hW'.1 hY' hW.1 hY
-        (Subfunctor.isPullback_fromPreimage W p).flip hp
+        (CategoryTheory.Subfunctor.isPullback_fromPreimage W p).flip hp
     exact isProper_of_comp_of_isSeparated B S hS x fW
       (by rw [hcomp]; exact (isProper_algebraicSpaceStackMap_iff.{u, w} B S hS _ _ _).2 hpW)
       hfWsep
@@ -301,3 +304,4 @@ end Gluing
 end AlgebraicGeometry.Stack.AlgebraicStacks
 
 end
+end Stacks

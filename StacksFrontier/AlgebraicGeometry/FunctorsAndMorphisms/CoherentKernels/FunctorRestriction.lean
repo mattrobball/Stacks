@@ -44,21 +44,23 @@ between two such functors. This file records the consequences used for [Stacks, 
   `AlgebraicGeometry.CoherentKernels.coherentRestrictionFunctor_essSurj`.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
-open AlgebraicGeometry.SheafOfModules (CoherentModules)
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
+open _root_.Stacks.AlgebraicGeometry.SheafOfModules (CoherentModules)
 open AlgebraicGeometry.CoherentModuleFunctors
 
 universe u
 
 namespace AlgebraicGeometry.CoherentKernels
+open scoped _root_.AlgebraicGeometry
 
 /-! ### Natural transformations are determined on the coherent modules -/
 
 section NatTrans
 
-variable {X : Scheme.{u}} [IsNoetherian X] {D : Type*} [Category D]
+variable {X : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsNoetherian X] {D : Type*} [Category D]
 
 /-- **Natural transformations between filtered-colimit-preserving functors out of `QCoh(𝒪_X)`
 are those between their restrictions to `Coh(𝒪_X)`.** For `X` Noetherian every quasi-coherent
@@ -77,7 +79,7 @@ theorem existsUnique_natTrans_of_whiskerLeft
   let β' : (coherentProperty X).ι ⋙ G₁ ⟶ (coherentProperty X).ι ⋙ G₂ :=
     { app := fun A => β.app ((coherentSubcategoryEquivalence X).functor.obj A)
       naturality := fun A B f => β.naturality ((coherentSubcategoryEquivalence X).functor.map f) }
-  obtain ⟨φ, hφ, hu⟩ := ObjectProperty.existsUnique_natTrans_of_preservesFilteredColimits
+  obtain ⟨φ, hφ, hu⟩ := CategoryTheory.ObjectProperty.existsUnique_natTrans_of_preservesFilteredColimits
     (coherentProperty X) hcompact (coherentProperty_ind X) G₁ G₂ β'
   refine ⟨φ, ?_, fun ψ hψ => hu ψ ?_⟩
   · ext M
@@ -100,7 +102,7 @@ end NatTrans
 
 section Linear
 
-variable {R : Type u} [CommRing R] {X Y : Over (Spec (.of R))} [IsNoetherian X.left]
+variable {R : Type u} [CommRing R] {X Y : Over (AlgebraicGeometry.Spec (.of R))} [AlgebraicGeometry.IsNoetherian X.left]
 
 /-- In a linear category, `r • 𝟙` commutes with every morphism. -/
 private theorem smul_id_comm {C : Type*} [Category C] [Preadditive C] [Linear R C] {N N' : C}
@@ -110,7 +112,7 @@ private theorem smul_id_comm {C : Type*} [Category C] [Preadditive C] [Linear R 
 /-- **The extension of a linear functor is linear.** For `r : R` the two natural endomorphisms
 `M ↦ E(r • 𝟙_M)` and `M ↦ r • 𝟙_{E M}` of the extension `E` agree on the coherent modules, where
 `E` is `F` and `F` is linear, so they agree. -/
-theorem _root_.AlgebraicGeometry.CoherentModuleFunctors.FilteredColimitExtension.linear
+theorem _root_.Stacks.AlgebraicGeometry.CoherentModuleFunctors.FilteredColimitExtension.linear
     {F : CoherentModules X.left.ringCatSheaf ⥤ CoherentModules Y.left.ringCatSheaf}
     (E : FilteredColimitExtension X.left Y.left F)
     (hF : letI := coherentModulesLinear R X
@@ -163,7 +165,7 @@ end Linear
 with all colimits**, in particular with filtered colimits: colimits are built from coequalizers
 and coproducts. -/
 theorem preservesColimitsOfSize_of_exactLinearCoproductFunctor
-    {R : Type u} [CommRing R] {X Y : Over (Spec (.of R))}
+    {R : Type u} [CommRing R] {X Y : Over (AlgebraicGeometry.Spec (.of R))}
     {G : (SheafOfModules.isQuasicoherent X.left.ringCatSheaf).FullSubcategory ⥤
       (SheafOfModules.isQuasicoherent Y.left.ringCatSheaf).FullSubcategory}
     (hG : exactLinearCoproductFunctor R X Y G) : PreservesColimitsOfSize.{u, u} G := by
@@ -175,7 +177,7 @@ theorem preservesColimitsOfSize_of_exactLinearCoproductFunctor
 /-- An exact functor of quasi-coherent modules commuting with arbitrary direct sums commutes
 with filtered colimits. -/
 theorem preservesFilteredColimits_of_exactLinearCoproductFunctor
-    {R : Type u} [CommRing R] {X Y : Over (Spec (.of R))}
+    {R : Type u} [CommRing R] {X Y : Over (AlgebraicGeometry.Spec (.of R))}
     {G : (SheafOfModules.isQuasicoherent X.left.ringCatSheaf).FullSubcategory ⥤
       (SheafOfModules.isQuasicoherent Y.left.ringCatSheaf).FullSubcategory}
     (hG : exactLinearCoproductFunctor R X Y G) : PreservesFilteredColimitsOfSize.{u, u} G :=
@@ -186,7 +188,7 @@ theorem preservesFilteredColimits_of_exactLinearCoproductFunctor
 
 section Restriction
 
-variable {X Y : Scheme.{u}}
+variable {X Y : AlgebraicGeometry.Scheme.{u}}
 
 /-- A functor of quasi-coherent modules **preserves coherence** when it sends coherent modules
 to coherent modules. -/
@@ -194,7 +196,7 @@ def PreservesCoherent :
     ObjectProperty ((SheafOfModules.isQuasicoherent X.ringCatSheaf).FullSubcategory ⥤
       (SheafOfModules.isQuasicoherent Y.ringCatSheaf).FullSubcategory) :=
   fun G => ∀ M : CoherentModules X.ringCatSheaf,
-    (G.obj ((coherentToQuasicoherent X).obj M)).obj.IsCoherent
+    (Root.SheafOfModules.IsCoherent (G.obj ((coherentToQuasicoherent X).obj M)).obj)
 
 /-- The restriction to the coherent modules of a functor of quasi-coherent modules which
 preserves coherence. -/
@@ -221,7 +223,7 @@ end Restriction
 
 section RestrictionFunctor
 
-variable (k : Type u) [Field k] (X Y : Over (Spec (.of k)))
+variable (k : Type u) [Field k] (X Y : Over (AlgebraicGeometry.Spec (.of k)))
 
 /-- A functor is exact if its composite with a functor reflecting finite limits and colimits is. -/
 private theorem exactFunctor_of_comp {C D E : Type*} [Category C] [Category D] [Category E]
@@ -233,10 +235,10 @@ private theorem exactFunctor_of_comp {C D E : Type*} [Category C] [Category D] [
       preservesFiniteColimits_of_reflects_of_preserves F G⟩
 
 /-- The inclusion `Coh(𝒪_X) ⥤ QCoh(𝒪_X)` preserves finite limits and finite colimits. -/
-theorem exactFunctor_coherentToQuasicoherent (Z : Scheme.{u}) :
+theorem exactFunctor_coherentToQuasicoherent (Z : AlgebraicGeometry.Scheme.{u}) :
     exactFunctor _ _ (coherentToQuasicoherent Z) := by
   have hι : exactFunctor _ _
-      (ObjectProperty.ι (fun M : SheafOfModules.{u} Z.ringCatSheaf => M.IsCoherent)) :=
+      (ObjectProperty.ι (fun M : SheafOfModules.{u} Z.ringCatSheaf => (Root.SheafOfModules.IsCoherent M))) :=
     (exactFunctor_iff _).mpr ⟨inferInstance, inferInstance⟩
   exact exactFunctor_of_comp _ (SheafOfModules.isQuasicoherent Z.ringCatSheaf).ι hι
 
@@ -303,7 +305,7 @@ theorem coherentRestrictionFunctor_map_app
       φ.hom.app ((coherentToQuasicoherent X.left).obj M) :=
   rfl
 
-variable [IsNoetherian X.left]
+variable [AlgebraicGeometry.IsNoetherian X.left]
 
 /-- **Restriction to the coherent modules is fully faithful.** The functors commute with
 filtered colimits, so natural transformations are determined by, and extend from, their values
@@ -329,7 +331,7 @@ def fullyFaithfulCoherentRestrictionFunctor :
         (coherentToQuasicoherent Y.left))).unique
       (existsUnique_natTrans_of_whiskerLeft G.obj G'.obj _).choose_spec.1 rfl)
 
-variable [IsNoetherian Y.left]
+variable [AlgebraicGeometry.IsNoetherian Y.left]
 
 /-- The extension of [Stacks, Tag 0FZL] of a `k`-linear exact functor of coherent modules is a
 `k`-linear exact functor of quasi-coherent modules commuting with direct sums and preserving
@@ -343,7 +345,7 @@ theorem exactLinearCoproductCoherentFunctor_filteredColimitExtension
   refine ⟨⟨⟨E.additive, E.linear F.property.1⟩, E.exactFunctor F.property.2,
     E.preservesCoproducts⟩, fun M => ?_⟩
   exact ObjectProperty.prop_of_iso (P := fun N : SheafOfModules.{u} Y.left.ringCatSheaf =>
-      N.IsCoherent)
+      (Root.SheafOfModules.IsCoherent N))
     ((SheafOfModules.isQuasicoherent Y.left.ringCatSheaf).ι.mapIso (E.iso.app M)).symm
     (F.obj.obj M).property
 
@@ -380,3 +382,4 @@ end RestrictionFunctor
 end AlgebraicGeometry.CoherentKernels
 
 end
+end Stacks

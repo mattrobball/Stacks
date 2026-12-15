@@ -28,20 +28,22 @@ modules is cartesian on affine objects: this is Stacks 03DX on the affine slices
 
 @[expose] public section
 
-open CategoryTheory Opposite TensorProduct
+namespace Stacks
+open _root_.CategoryTheory Opposite _root_.TensorProduct
 
 universe u v w
 
 namespace AlgebraicGeometry.FibredSite
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
-  {𝒳 : Type v} [Category.{w} 𝒳] {p : 𝒳 ⥤ BigFppfOver B S hS} (hp : p.IsFiberedInGroupoids)
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
+  {𝒳 : Type v} [Category.{w} 𝒳] {p : 𝒳 ⥤ BigFppfOver B S hS} (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p))
 
 omit hp in
 /-- The commutative ring of sections of the structure sheaf over an object: the global functions on
 the scheme it lies over.  (The fibred-in-groupoids hypothesis is carried only so that the
 structure sheaf can be named.) -/
-noncomputable abbrev sectionRing (_hp : p.IsFiberedInGroupoids) (x : 𝒳) : CommRingCat.{u} :=
+noncomputable abbrev sectionRing (_hp : (CategoryTheory.Functor.IsFiberedInGroupoids p)) (x : 𝒳) : CommRingCat.{u} :=
   Γ((BigFppfOver.toScheme B S hS).obj (p.obj x), ⊤)
 
 variable (M : PresheafOfModules.{u} (ringStructureSheafCore B S hS p hp .fppf).obj)
@@ -113,7 +115,7 @@ def IsCartesianOnAffines : Prop :=
 affine slices). -/
 theorem isCartesianOnAffines_of_isQuasicoherentOnSite
     (M : SheafOfModules.{u} (ringStructureSheafCore B S hS p hp .fppf))
-    (hM : M.IsQuasicoherentOnSite) : IsCartesianOnAffines hp M.val := by
+    (hM : (SheafOfModules.IsQuasicoherentOnSite M)) : IsCartesianOnAffines hp M.val := by
   intro x y f hx hy
   have hpres := hasGlobalPresentation_over_of_isQuasicoherentOnSite B S hS p hp M hM ⟨x, hx⟩
   let : Module (sectionRing hp x)
@@ -137,3 +139,4 @@ theorem isCartesianOnAffines_of_isQuasicoherentOnSite
     r fun _ => rfl
 
 end AlgebraicGeometry.FibredSite
+end Stacks

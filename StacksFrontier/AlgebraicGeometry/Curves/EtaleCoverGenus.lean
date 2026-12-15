@@ -52,18 +52,20 @@ proper curve.
 * `AlgebraicGeometry.genus_sub_one_eq_of_isGalois`: the Riemann–Hurwitz formula.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory Limits PreGaloisCategory
+open _root_.CategoryTheory _root_.CategoryTheory.Limits PreGaloisCategory
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
-variable {X : Scheme.{u}} [ConnectedSpace X] (Z : FiniteEtaleOver X)
+variable {X : AlgebraicGeometry.Scheme.{u}} [ConnectedSpace X] (Z : FiniteEtaleOver X)
 
 /-- The graph `(𝟙, τ) : Z ⟶ Z ×_X Z` of an automorphism `τ` of a finite étale cover. -/
-def finiteEtaleAutGraph (τ : Aut Z) : Z.left ⟶ pullback Z.hom Z.hom :=
+def finiteEtaleAutGraph (τ : Aut Z) : Z.left ⟶ Limits.pullback Z.hom Z.hom :=
   pullback.lift (𝟙 _) τ.asIso.hom.left (by rw [Category.id_comp, MorphismProperty.Over.w])
 
 omit [ConnectedSpace X] in
@@ -81,25 +83,25 @@ theorem finiteEtaleAutGraph_snd (τ : Aut Z) :
   pullback.lift_snd _ _ _
 
 /-- The graph of an automorphism of a finite étale cover is a finite morphism. -/
-instance (τ : Aut Z) : IsFinite (finiteEtaleAutGraph Z τ) := by
-  have : IsFinite Z.hom := Z.prop.1
-  exact MorphismProperty.of_postcomp (W := @IsFinite) (W' := @IsSeparated) _
+instance (τ : Aut Z) : AlgebraicGeometry.IsFinite (finiteEtaleAutGraph Z τ) := by
+  have : AlgebraicGeometry.IsFinite Z.hom := Z.prop.1
+  exact MorphismProperty.of_postcomp (W := @AlgebraicGeometry.IsFinite) (W' := @AlgebraicGeometry.IsSeparated) _
     (pullback.fst Z.hom Z.hom) inferInstance (by rw [finiteEtaleAutGraph_fst]; infer_instance)
 
 /-- The graph of an automorphism of a finite étale cover is an open immersion. -/
-instance (τ : Aut Z) : IsOpenImmersion (finiteEtaleAutGraph Z τ) := by
-  have : Etale Z.hom := Z.prop.2
+instance (τ : Aut Z) : AlgebraicGeometry.IsOpenImmersion (finiteEtaleAutGraph Z τ) := by
+  have : AlgebraicGeometry.Etale Z.hom := Z.prop.2
   have h : finiteEtaleAutGraph Z τ ≫ pullback.fst Z.hom Z.hom = 𝟙 _ := finiteEtaleAutGraph_fst Z τ
-  have : Etale (finiteEtaleAutGraph Z τ) :=
-    MorphismProperty.of_postcomp (W := @Etale) (W' := @Etale) _ (pullback.fst Z.hom Z.hom)
+  have : AlgebraicGeometry.Etale (finiteEtaleAutGraph Z τ) :=
+    MorphismProperty.of_postcomp (W := @AlgebraicGeometry.Etale) (W' := @AlgebraicGeometry.Etale) _ (pullback.fst Z.hom Z.hom)
       inferInstance (by rw [h]; infer_instance)
   have : Mono (finiteEtaleAutGraph Z τ) := mono_of_mono_fac h
   exact isOpenImmersion_of_etale_universallyInjective _
 
-variable [IsGalois Z]
+variable [PreGaloisCategory.IsGalois Z]
 
 /-- The graphs of the automorphisms of a Galois cover cover `Z ×_X Z`. -/
-theorem exists_finiteEtaleAutGraph_apply (w : ↥(pullback Z.hom Z.hom)) :
+theorem exists_finiteEtaleAutGraph_apply (w : ↥(Limits.pullback Z.hom Z.hom)) :
     ∃ (τ : Aut Z) (z : Z.left), (finiteEtaleAutGraph Z τ).base z = w := by
   obtain ⟨τ, h, hw⟩ := exists_aut_mem_agreeLocus (pullback.fst Z.hom Z.hom)
     (pullback.snd Z.hom Z.hom) pullback.condition w
@@ -115,12 +117,12 @@ theorem exists_finiteEtaleAutGraph_apply (w : ↥(pullback Z.hom Z.hom)) :
       exact hL.symm
   refine ⟨τ, (pullback.fst Z.hom Z.hom).base w, ?_⟩
   have := congrArg (fun φ : L.toScheme ⟶ _ => φ.base ⟨w, hw⟩) hfac
-  simp only [Scheme.Hom.comp_base, Scheme.Opens.ι_apply] at this
+  simp only [AlgebraicGeometry.Scheme.Hom.comp_base, AlgebraicGeometry.Scheme.Opens.ι_apply] at this
   exact this.symm
 
 /-- The graphs of distinct automorphisms of a Galois cover are disjoint. -/
 theorem disjoint_range_finiteEtaleAutGraph :
-    Pairwise fun τ τ' : Aut Z =>
+    _root_.Pairwise fun τ τ' : Aut Z =>
       Disjoint (Set.range (finiteEtaleAutGraph Z τ).base)
         (Set.range (finiteEtaleAutGraph Z τ').base) := by
   intro τ τ' hne
@@ -140,12 +142,12 @@ theorem disjoint_range_finiteEtaleAutGraph :
     (pullback.snd Z.hom Z.hom) (h1 τ')
   have hwτ' : (finiteEtaleAutGraph Z τ).base z ∈ Lτ' := by rw [← hz']; exact hmem τ' z'
   have : Nonempty (Lτ ⊓ Lτ').toScheme := ⟨⟨_, hmem τ z, hwτ'⟩⟩
-  have hc : ∀ (σ : Aut Z) (U : (pullback Z.hom Z.hom).Opens),
+  have hc : ∀ (σ : Aut Z) (U : (Limits.pullback Z.hom Z.hom).Opens),
       U ≤ Scheme.Hom.agreeLocus Z.hom (pullback.fst Z.hom Z.hom ≫ σ.asIso.hom.left)
         (pullback.snd Z.hom Z.hom) (h1 σ) →
       U.ι ≫ pullback.fst Z.hom Z.hom ≫ σ.asIso.hom.left = U.ι ≫ pullback.snd Z.hom Z.hom :=
     fun σ U hU => by
-      rw [← Scheme.homOfLE_ι _ hU, Category.assoc, Category.assoc,
+      rw [← AlgebraicGeometry.Scheme.homOfLE_ι _ hU, Category.assoc, Category.assoc,
         Scheme.Hom.agreeLocus_ι_comp]
   have hc1 := hc τ (Lτ ⊓ Lτ') inf_le_left
   have hc2 := hc τ' (Lτ ⊓ Lτ') inf_le_right
@@ -155,21 +157,21 @@ theorem disjoint_range_finiteEtaleAutGraph :
 /-- **The cohomology of `Z ×_X Z`.** For a Galois cover `Z ⟶ X` and a proper `Z ⟶ Spec k`,
 `h^n(Z ×_X Z, 𝒪) = #Aut(Z) · h^n(Z, 𝒪)`. -/
 theorem finrank_cohomologyOverField_pullback_self (k : Type u) [Field k]
-    (fZ : Z.left ⟶ Spec (.of k)) [IsProper fZ] (n : ℕ) :
-    haveI : IsFinite Z.hom := Z.prop.1
+    (fZ : Z.left ⟶ AlgebraicGeometry.Spec (.of k)) [AlgebraicGeometry.IsProper fZ] (n : ℕ) :
+    haveI : AlgebraicGeometry.IsFinite Z.hom := Z.prop.1
     Module.finrank k (cohomologyOverField k (pullback.fst Z.hom Z.hom ≫ fZ)
-        (SheafOfModules.unit (pullback Z.hom Z.hom).ringCatSheaf) n) =
+        (SheafOfModules.unit (Limits.pullback Z.hom Z.hom).ringCatSheaf) n) =
       Nat.card (Aut Z) * Module.finrank k (cohomologyOverField k fZ
         (SheafOfModules.unit Z.left.ringCatSheaf) n) := by
   classical
-  have : IsFinite Z.hom := Z.prop.1
-  have : IsConnected Z := inferInstance
+  have : AlgebraicGeometry.IsFinite Z.hom := Z.prop.1
+  have : PreGaloisCategory.IsConnected Z := inferInstance
   let : Fintype (Aut Z) := Fintype.ofFinite _
   set fW := pullback.fst Z.hom Z.hom ≫ fZ
-  let A : Aut Z → (pullback Z.hom Z.hom).Modules := fun τ =>
-    (Scheme.Modules.pushforward (finiteEtaleAutGraph Z τ)).obj
+  let A : Aut Z → (Limits.pullback Z.hom Z.hom).Modules := fun τ =>
+    (AlgebraicGeometry.Scheme.Modules.pushforward (finiteEtaleAutGraph Z τ)).obj
       (SheafOfModules.unit Z.left.ringCatSheaf)
-  have ecov : SheafOfModules.unit (pullback Z.hom Z.hom).ringCatSheaf ≅ ∏ᶜ A :=
+  have ecov : SheafOfModules.unit (Limits.pullback Z.hom Z.hom).ringCatSheaf ≅ ∏ᶜ A :=
     structureSheafDisjointCoverIso (fun _ => Z.left) (finiteEtaleAutGraph Z)
       (exists_finiteEtaleAutGraph_apply Z) (disjoint_range_finiteEtaleAutGraph Z)
   have hcomp : ∀ τ : Aut Z, finiteEtaleAutGraph Z τ ≫ fW = fZ := fun τ => by
@@ -191,7 +193,7 @@ theorem finrank_cohomologyOverField_pullback_self (k : Type u) [Field k]
     rw [hcomp] at e
     exact Module.Finite.equiv e.toLinearEquiv
   calc Module.finrank k (cohomologyOverField k fW
-        (SheafOfModules.unit (pullback Z.hom Z.hom).ringCatSheaf) n)
+        (SheafOfModules.unit (Limits.pullback Z.hom Z.hom).ringCatSheaf) n)
       = Module.finrank k (cohomologyOverField k fW (∏ᶜ A) n) :=
         (cohomologyOverFieldIso k fW ecov n).toLinearEquiv.finrank_eq
     _ = ∑ τ, Module.finrank k (cohomologyOverField k fW (A τ) n) :=
@@ -208,18 +210,18 @@ smooth, proper, geometrically irreducible curve over `k` and `Z ⟶ X` a Galois 
 with fibres of cardinality `d`, `Z` being again a smooth, proper, geometrically irreducible curve
 over `k`. Then `g_Z - 1 = d (g_X - 1)`. -/
 theorem genus_sub_one_eq_of_isGalois (k : Type u) [Field k]
-    (f : X ⟶ Spec (.of k)) [IsProper f] [IsCurve k f] [GeometricallyIrreducible f] [Smooth f]
-    [IsProper (Z.hom ≫ f)] [IsCurve k (Z.hom ≫ f)] [GeometricallyIrreducible (Z.hom ≫ f)]
-    [Smooth (Z.hom ≫ f)] (base : GeometricPoint X) :
+    (f : X ⟶ AlgebraicGeometry.Spec (.of k)) [AlgebraicGeometry.IsProper f] [IsCurve k f] [AlgebraicGeometry.GeometricallyIrreducible f] [AlgebraicGeometry.Smooth f]
+    [AlgebraicGeometry.IsProper (Z.hom ≫ f)] [IsCurve k (Z.hom ≫ f)] [AlgebraicGeometry.GeometricallyIrreducible (Z.hom ≫ f)]
+    [AlgebraicGeometry.Smooth (Z.hom ≫ f)] (base : GeometricPoint X) :
     (genus (Z.hom ≫ f) : ℤ) - 1 =
       Nat.card ((finiteEtaleFiberFunctor base).obj Z) * ((genus f : ℤ) - 1) := by
   classical
-  have : IsFinite Z.hom := Z.prop.1
-  have : Etale Z.hom := Z.prop.2
-  have : IsConnected Z := inferInstance
+  have : AlgebraicGeometry.IsFinite Z.hom := Z.prop.1
+  have : AlgebraicGeometry.Etale Z.hom := Z.prop.2
+  have : PreGaloisCategory.IsConnected Z := inferInstance
   set d := Nat.card ((finiteEtaleFiberFunctor base).obj Z)
   set fZ := Z.hom ≫ f
-  set E := (Scheme.Modules.pushforward Z.hom).obj (SheafOfModules.unit Z.left.ringCatSheaf)
+  set E := (AlgebraicGeometry.Scheme.Modules.pushforward Z.hom).obj (SheafOfModules.unit Z.left.ringCatSheaf)
   have hE : Stacks.Morphisms.IsFiniteLocallyFreeOfRank Z.hom d :=
     isFiniteLocallyFreeOfRank_natCard_finiteEtaleFiber base Z
   have : SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} E d := hE.toIsFiniteLocallyFreeOfRank
@@ -246,15 +248,15 @@ theorem genus_sub_one_eq_of_isGalois (k : Type u) [Field k]
     exact Nat.card_congr (Equiv.ofBijective _
       (evaluation_aut_bijective_of_isGalois (finiteEtaleFiberFintypeFunctor X base) Z z))
   have h1 : ∀ n : ℕ, Module.finrank k (cohomologyOverField k fZ
-      ((Scheme.Modules.pullback Z.hom).obj E) n) =
+      ((AlgebraicGeometry.Scheme.Modules.pullback Z.hom).obj E) n) =
       d * Module.finrank k (cohomologyOverField k fZ
         (SheafOfModules.unit Z.left.ringCatSheaf) n) := by
     intro n
     have := Stacks.AlgebraicGeometry.AffineQcohPushforward.isQuasicoherent_unit
-      (pullback Z.hom Z.hom)
+      (Limits.pullback Z.hom Z.hom)
     refine ((cohomologyOverFieldIso k fZ hpb n).toLinearEquiv.finrank_eq).trans ?_
     refine (finrank_cohomologyOverField_pushforward_of_isAffineHom k (pullback.fst Z.hom Z.hom) fZ
-      (SheafOfModules.unit (pullback Z.hom Z.hom).ringCatSheaf) n).symm.trans ?_
+      (SheafOfModules.unit (Limits.pullback Z.hom Z.hom).ringCatSheaf) n).symm.trans ?_
     rw [finrank_cohomologyOverField_pullback_self Z k fZ n, haut]
   have h2 : ∀ n : ℕ, Module.finrank k (cohomologyOverField k f E n) =
       Module.finrank k (cohomologyOverField k fZ (SheafOfModules.unit Z.left.ringCatSheaf) n) := by
@@ -281,14 +283,14 @@ theorem genus_sub_one_eq_of_isGalois (k : Type u) [Field k]
     rcases mul_eq_zero.1 this with h | h
     · exact absurd h hdpos.ne'
     · linarith
-  have hg : ∀ (Y : Scheme.{u}) (g : Y ⟶ Spec (.of k)) [IsProper g] [Smooth g]
-      [GeometricallyIrreducible g] (hY : topologicalKrullDim Y ≤ 1),
+  have hg : ∀ (Y : AlgebraicGeometry.Scheme.{u}) (g : Y ⟶ AlgebraicGeometry.Spec (.of k)) [AlgebraicGeometry.IsProper g] [AlgebraicGeometry.Smooth g]
+      [AlgebraicGeometry.GeometricallyIrreducible g] (hY : topologicalKrullDim Y ≤ 1),
       1 - (genus g : ℤ) = ∑ᶠ n : ℕ, (-1 : ℤ) ^ n * (Module.finrank k (cohomologyOverField k g
         (SheafOfModules.unit Y.ringCatSheaf) n) : ℤ) := by
     intro Y g _ _ _ hY
-    have : GeometricallyIntegral g := Stacks.AbelMap.geometricallyIntegral_of_smooth g
+    have : AlgebraicGeometry.GeometricallyIntegral g := Stacks.AbelMap.geometricallyIntegral_of_smooth g
     have hiso := isIso_globalSections_of_geometricallyIntegral k g
-    let : Algebra k Γ(Y, ⊤) := ((Scheme.ΓSpecIso (.of k)).inv ≫ g.appTop).hom.toAlgebra
+    let : Algebra k Γ(Y, ⊤) := ((AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).inv ≫ g.appTop).hom.toAlgebra
     have h1 : Module.finrank k Γ(Y, ⊤) = 1 := by
       have hb : Function.Bijective (algebraMap k Γ(Y, ⊤)) :=
         (ConcreteCategory.isIso_iff_bijective _).1 hiso
@@ -303,3 +305,4 @@ theorem genus_sub_one_eq_of_isGalois (k : Type u) [Field k]
 end AlgebraicGeometry
 
 end
+end Stacks

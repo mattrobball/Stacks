@@ -66,38 +66,41 @@ identifies `ε₀ q ^* ξ` with `q^* x`, and the gluing system identifies it wit
 * [Stacks Project, Tag 026F](https://stacks.math.columbia.edu/tag/026F)
 -/
 
+namespace Stacks
 @[expose] public section
 
 namespace CategoryTheory
+open scoped _root_.CategoryTheory
 
-open Limits Opposite
+open _root_.CategoryTheory.Limits Opposite
 
 universe v₁ v₂ u₁ u₂
 
 namespace Functor
+open scoped _root_.CategoryTheory.Functor
 
-variable {𝒮 : Type u₁} [Category.{v₁} 𝒮] {𝒳 : Type u₂} [Category.{v₂} 𝒳]
+variable {𝒮 : Type u₁} [CategoryTheory.Category.{v₁} 𝒮] {𝒳 : Type u₂} [CategoryTheory.Category.{v₂} 𝒳]
 
 /-- One half of a commuting square of isomorphisms, solved for the inverse of its left edge.
 
 Stated for an abstract category because the terms it is used on have base morphisms of the
 ambient site as indices: a rewrite by associativity in the composite proof below would try to
 re-bracket one of those indices, on which the type of a gluing isomorphism depends. -/
-private lemma inv_comp_eq_hom_comp_inv {𝒞 : Type u₁} [Category.{v₁} 𝒞] {W X Y V : 𝒞}
+private lemma inv_comp_eq_hom_comp_inv {𝒞 : Type u₁} [CategoryTheory.Category.{v₁} 𝒞] {W X Y V : 𝒞}
     (d : W ≅ X) (c : W ⟶ Y) (e : Y ≅ V) (f : X ≅ V) (h : c ≫ e.hom = d.hom ≫ f.hom) :
     d.inv ≫ c = f.hom ≫ e.inv := by
-  rw [Iso.inv_comp_eq, ← Category.assoc, ← h, Category.assoc, Iso.hom_inv_id,
-    Category.comp_id]
+  rw [CategoryTheory.Iso.inv_comp_eq, ← CategoryTheory.Category.assoc, ← h, CategoryTheory.Category.assoc, CategoryTheory.Iso.hom_inv_id,
+    CategoryTheory.Category.comp_id]
 
 /-- The other half of the same square, solved for the left edge's inverse composed with the
 square's upper edge; `hc` is the retraction of `c` that base change along a morphism supplies for
 the inverse of an isomorphism of a fibre. -/
-private lemma comp_hom_eq_hom_comp_inv {𝒞 : Type u₁} [Category.{v₁} 𝒞] {W X Y V : 𝒞}
+private lemma comp_hom_eq_hom_comp_inv {𝒞 : Type u₁} [CategoryTheory.Category.{v₁} 𝒞] {W X Y V : 𝒞}
     (d : W ≅ X) (c : W ⟶ Y) (c' : Y ⟶ W) (e : Y ≅ V) (f : X ≅ V)
     (h : c ≫ e.hom = d.hom ≫ f.hom) (hc : c' ≫ c = 𝟙 Y) :
     c' ≫ d.hom = e.hom ≫ f.inv := by
-  rw [show d.hom = (c ≫ e.hom) ≫ f.inv by rw [h, Category.assoc, Iso.hom_inv_id,
-      Category.comp_id], Category.assoc, ← Category.assoc c' c, hc, Category.id_comp]
+  rw [show d.hom = (c ≫ e.hom) ≫ f.inv by rw [h, CategoryTheory.Category.assoc, CategoryTheory.Iso.hom_inv_id,
+      CategoryTheory.Category.comp_id], CategoryTheory.Category.assoc, ← CategoryTheory.Category.assoc c' c, hc, CategoryTheory.Category.id_comp]
 
 /-- The base-change condition on a gluing system, with the two composites of base morphisms given
 names rather than written out.
@@ -112,7 +115,7 @@ theorem gluingSystem_pullback' {p : 𝒳 ⥤ 𝒮} [p.IsFibered] {U U₀ : 𝒮}
     (hθpull : ∀ ⦃Z Z' : 𝒮⦄ (ε ε' : Z ⟶ U₀) (h : ε ≫ q = ε' ≫ q) (γ : Z' ⟶ Z),
       (pullbackFiberCompIso ξ ε γ).inv ≫ pullbackFiberHom (θ ε ε' h).hom γ ≫
           (pullbackFiberCompIso ξ ε' γ).hom =
-        (θ (γ ≫ ε) (γ ≫ ε') (by rw [Category.assoc, Category.assoc, h])).hom)
+        (θ (γ ≫ ε) (γ ≫ ε') (by rw [CategoryTheory.Category.assoc, CategoryTheory.Category.assoc, h])).hom)
     ⦃Z Z' : 𝒮⦄ (ε ε' : Z ⟶ U₀) (h : ε ≫ q = ε' ≫ q) (γ : Z' ⟶ Z) (δ δ' : Z' ⟶ U₀)
     (hδ : γ ≫ ε = δ) (hδ' : γ ≫ ε' = δ') (h' : δ ≫ q = δ' ≫ q) :
     (pullbackFiberCompIso' ξ ε γ δ hδ).inv ≫ pullbackFiberHom (θ ε ε' h).hom γ ≫
@@ -132,7 +135,7 @@ pullbacks, form a descent datum relative to `R`.
 For `U₀ = U`, `q = 𝟙 U` and `θ` the canonical comparisons this is
 `CategoryTheory.Functor.SieveDescentDatum.ofFiber`. -/
 noncomputable def ofSingletonGluing {p : 𝒳 ⥤ 𝒮} [p.IsFibered] {U U₀ : 𝒮} (q : U₀ ⟶ U)
-    (R : Sieve U) (ε₀ : ∀ ⦃V : 𝒮⦄ (f : V ⟶ U), R f → (V ⟶ U₀))
+    (R : CategoryTheory.Sieve U) (ε₀ : ∀ ⦃V : 𝒮⦄ (f : V ⟶ U), R f → (V ⟶ U₀))
     (hε₀ : ∀ ⦃V : 𝒮⦄ (f : V ⟶ U) (hf : R f), ε₀ f hf ≫ q = f)
     (ξ : p.Fiber U₀)
     (θ : ∀ ⦃Z : 𝒮⦄ (ε ε' : Z ⟶ U₀), ε ≫ q = ε' ≫ q →
@@ -143,20 +146,20 @@ noncomputable def ofSingletonGluing {p : 𝒳 ⥤ 𝒮} [p.IsFibered] {U U₀ : 
     (hθpull : ∀ ⦃Z Z' : 𝒮⦄ (ε ε' : Z ⟶ U₀) (h : ε ≫ q = ε' ≫ q) (γ : Z' ⟶ Z),
       (pullbackFiberCompIso ξ ε γ).inv ≫ pullbackFiberHom (θ ε ε' h).hom γ ≫
           (pullbackFiberCompIso ξ ε' γ).hom =
-        (θ (γ ≫ ε) (γ ≫ ε') (by rw [Category.assoc, Category.assoc, h])).hom) :
+        (θ (γ ≫ ε) (γ ≫ ε') (by rw [CategoryTheory.Category.assoc, CategoryTheory.Category.assoc, h])).hom) :
     SieveDescentDatum p R where
   obj _ f hf := pullbackFiber p ξ (ε₀ f hf)
   iso {_ _ _} {f} hf {g} hg ε ε' heq :=
     pullbackFiberCompIso ξ (ε₀ f hf) ε ≪≫
       θ (ε ≫ ε₀ f hf) (ε' ≫ ε₀ g hg)
-        (by rw [Category.assoc, Category.assoc, hε₀ f hf, hε₀ g hg, heq]) ≪≫
+        (by rw [CategoryTheory.Category.assoc, CategoryTheory.Category.assoc, hε₀ f hf, hε₀ g hg, heq]) ≪≫
       (pullbackFiberCompIso ξ (ε₀ g hg) ε').symm
   cocycle {_ _ _ _} {f} hf {g} hg {h} hh ε₁ ε₂ ε₃ h₁₂ h₂₃ h₁₃ := by
     have key := hθtrans (ε₁ ≫ ε₀ f hf) (ε₂ ≫ ε₀ g hg) (ε₃ ≫ ε₀ h hh)
-      (by rw [Category.assoc, Category.assoc, hε₀ f hf, hε₀ g hg, h₁₂])
-      (by rw [Category.assoc, Category.assoc, hε₀ g hg, hε₀ h hh, h₂₃])
-      (by rw [Category.assoc, Category.assoc, hε₀ f hf, hε₀ h hh, h₁₃])
-    simp only [Iso.trans_hom, Iso.symm_hom, Category.assoc, Iso.inv_hom_id_assoc]
+      (by rw [CategoryTheory.Category.assoc, CategoryTheory.Category.assoc, hε₀ f hf, hε₀ g hg, h₁₂])
+      (by rw [CategoryTheory.Category.assoc, CategoryTheory.Category.assoc, hε₀ g hg, hε₀ h hh, h₂₃])
+      (by rw [CategoryTheory.Category.assoc, CategoryTheory.Category.assoc, hε₀ f hf, hε₀ h hh, h₁₃])
+    simp only [CategoryTheory.Iso.trans_hom, CategoryTheory.Iso.symm_hom, CategoryTheory.Category.assoc, CategoryTheory.Iso.inv_hom_id_assoc]
     rw [reassoc_of% key]
   iso_pullback {_ _ _ _} {f} hf {g} hg ε ε' heq γ := by
     have hpa := pullbackFiberCompIso_pentagon ξ (ε₀ f hf) ε γ
@@ -165,22 +168,22 @@ noncomputable def ofSingletonGluing {p : 𝒳 ⥤ 𝒮} [p.IsFibered] {U U₀ : 
       (pullbackFiberCompIso (pullbackFiber p ξ (ε₀ f hf)) ε γ)
       (pullbackFiberHom (pullbackFiberCompIso ξ (ε₀ f hf) ε).hom γ)
       (pullbackFiberCompIso' ξ (ε ≫ ε₀ f hf) γ ((γ ≫ ε) ≫ ε₀ f hf)
-        (Category.assoc _ _ _).symm)
+        (CategoryTheory.Category.assoc _ _ _).symm)
       (pullbackFiberCompIso ξ (ε₀ f hf) (γ ≫ ε)) hpa
     have hright := comp_hom_eq_hom_comp_inv
       (pullbackFiberCompIso (pullbackFiber p ξ (ε₀ g hg)) ε' γ)
       (pullbackFiberHom (pullbackFiberCompIso ξ (ε₀ g hg) ε').hom γ)
       (pullbackFiberHom (pullbackFiberCompIso ξ (ε₀ g hg) ε').inv γ)
       (pullbackFiberCompIso' ξ (ε' ≫ ε₀ g hg) γ ((γ ≫ ε') ≫ ε₀ g hg)
-        (Category.assoc _ _ _).symm)
+        (CategoryTheory.Category.assoc _ _ _).symm)
       (pullbackFiberCompIso ξ (ε₀ g hg) (γ ≫ ε')) hpb
       (pullbackFiberHom_inv_hom_id (pullbackFiberCompIso ξ (ε₀ g hg) ε') γ)
     have hmid := gluingSystem_pullback' q ξ θ hθpull (ε ≫ ε₀ f hf) (ε' ≫ ε₀ g hg)
-      (by rw [Category.assoc, Category.assoc, hε₀ f hf, hε₀ g hg, heq]) γ
-      ((γ ≫ ε) ≫ ε₀ f hf) ((γ ≫ ε') ≫ ε₀ g hg) (Category.assoc _ _ _).symm
-      (Category.assoc _ _ _).symm
-      (by simp only [Category.assoc, hε₀ f hf, hε₀ g hg, heq])
-    simp only [Iso.trans_hom, Iso.symm_hom, pullbackFiberIso_hom, Category.assoc,
+      (by rw [CategoryTheory.Category.assoc, CategoryTheory.Category.assoc, hε₀ f hf, hε₀ g hg, heq]) γ
+      ((γ ≫ ε) ≫ ε₀ f hf) ((γ ≫ ε') ≫ ε₀ g hg) (CategoryTheory.Category.assoc _ _ _).symm
+      (CategoryTheory.Category.assoc _ _ _).symm
+      (by simp only [CategoryTheory.Category.assoc, hε₀ f hf, hε₀ g hg, heq])
+    simp only [CategoryTheory.Iso.trans_hom, CategoryTheory.Iso.symm_hom, pullbackFiberIso_hom, CategoryTheory.Category.assoc,
       pullbackFiberHom_comp]
     rw [reassoc_of% hleft, hright, reassoc_of% hmid]
 
@@ -190,8 +193,8 @@ end SieveDescentDatum
 over `(𝒮, J)`, let `q : U₀ ⟶ U`, let `R` be a covering sieve of `U` each of whose arrows is given a
 factorization through `q`, and let `θ` be a gluing system for the object `ξ` of the fibre over `U₀`
 along `q`. Then `ξ` is the pullback along `q` of an object of the fibre over `U`. -/
-theorem exists_iso_pullbackFiber_of_gluing {p : 𝒳 ⥤ 𝒮} {J : GrothendieckTopology 𝒮}
-    (hp : p.IsStack J) {U U₀ : 𝒮} (q : U₀ ⟶ U) (R : Sieve U) (hRJ : R ∈ J U) (hRq : R q)
+theorem exists_iso_pullbackFiber_of_gluing {p : 𝒳 ⥤ 𝒮} {J : CategoryTheory.GrothendieckTopology 𝒮}
+    (hp : (IsStack p J)) {U U₀ : 𝒮} (q : U₀ ⟶ U) (R : CategoryTheory.Sieve U) (hRJ : R ∈ J U) (hRq : R q)
     (ε₀ : ∀ ⦃V : 𝒮⦄ (f : V ⟶ U), R f → (V ⟶ U₀))
     (hε₀ : ∀ ⦃V : 𝒮⦄ (f : V ⟶ U) (hf : R f), ε₀ f hf ≫ q = f)
     (ξ : p.Fiber U₀)
@@ -206,20 +209,20 @@ theorem exists_iso_pullbackFiber_of_gluing {p : 𝒳 ⥤ 𝒮} {J : Grothendieck
       ∀ ⦃Z Z' : 𝒮⦄ (ε ε' : Z ⟶ U₀) (h : ε ≫ q = ε' ≫ q) (γ : Z' ⟶ Z),
         (pullbackFiberCompIso ξ ε γ).inv ≫ pullbackFiberHom (θ ε ε' h).hom γ ≫
             (pullbackFiberCompIso ξ ε' γ).hom =
-          (θ (γ ≫ ε) (γ ≫ ε') (by rw [Category.assoc, Category.assoc, h])).hom) :
+          (θ (γ ≫ ε) (γ ≫ ε') (by rw [CategoryTheory.Category.assoc, CategoryTheory.Category.assoc, h])).hom) :
     haveI := hp.isFibered
     ∃ x : p.Fiber U, Nonempty (ξ ≅ pullbackFiber p x q) := by
   have := hp.isFibered
   obtain ⟨x, ζ, hζ, -⟩ := hp.hasEffectiveDescent R hRJ
     (SieveDescentDatum.ofSingletonGluing q R ε₀ hε₀ ξ θ hθtrans hθpull)
   refine ⟨x, ⟨(pullbackFiberIdIso ξ).symm ≪≫
-    θ (𝟙 U₀) (ε₀ q hRq) (by rw [Category.id_comp, hε₀ q hRq]) ≪≫
-    fiberIsoOfCartesian q (ζ q hRq) (IsPreFibered.pullbackMap x.property q) (hζ q hRq)
-      (IsPreFibered.pullbackMap.IsCartesian x.property q)⟩⟩
+    θ (𝟙 U₀) (ε₀ q hRq) (by rw [CategoryTheory.Category.id_comp, hε₀ q hRq]) ≪≫
+    fiberIsoOfCartesian q (ζ q hRq) (CategoryTheory.Functor.IsPreFibered.pullbackMap x.property q) (hζ q hRq)
+      (CategoryTheory.Functor.IsPreFibered.pullbackMap.IsCartesian x.property q)⟩⟩
 
 /-- Every arrow of the sieve generated by a single arrow `q` factors through `q`. -/
 theorem exists_fac_of_generate_singleton {U U₀ V : 𝒮} (q : U₀ ⟶ U) (f : V ⟶ U)
-    (hf : Sieve.generate (Presieve.singleton q) f) : ∃ ε : V ⟶ U₀, ε ≫ q = f := by
+    (hf : CategoryTheory.Sieve.generate (CategoryTheory.Presieve.singleton q) f) : ∃ ε : V ⟶ U₀, ε ≫ q = f := by
   obtain ⟨_, h, g, hg, hcomp⟩ := hf
   cases hg
   exact ⟨h, hcomp⟩
@@ -227,9 +230,9 @@ theorem exists_fac_of_generate_singleton {U U₀ V : 𝒮} (q : U₀ ⟶ U) (f :
 /-- **`CategoryTheory.Functor.exists_iso_pullbackFiber_of_gluing` for the sieve generated by `q`
 alone.** The factorization of an arbitrary arrow of that sieve through `q` is not unique, and is
 produced by choice; nothing in the conclusion depends on it. -/
-theorem exists_iso_pullbackFiber_of_gluing_generate {p : 𝒳 ⥤ 𝒮} {J : GrothendieckTopology 𝒮}
-    (hp : p.IsStack J) {U U₀ : 𝒮} (q : U₀ ⟶ U)
-    (hq : Sieve.generate (Presieve.singleton q) ∈ J U) (ξ : p.Fiber U₀)
+theorem exists_iso_pullbackFiber_of_gluing_generate {p : 𝒳 ⥤ 𝒮} {J : CategoryTheory.GrothendieckTopology 𝒮}
+    (hp : (IsStack p J)) {U U₀ : 𝒮} (q : U₀ ⟶ U)
+    (hq : CategoryTheory.Sieve.generate (CategoryTheory.Presieve.singleton q) ∈ J U) (ξ : p.Fiber U₀)
     (θ : ∀ ⦃Z : 𝒮⦄ (ε ε' : Z ⟶ U₀), ε ≫ q = ε' ≫ q →
       haveI := hp.isFibered
       (pullbackFiber p ξ ε ≅ pullbackFiber p ξ ε'))
@@ -241,13 +244,13 @@ theorem exists_iso_pullbackFiber_of_gluing_generate {p : 𝒳 ⥤ 𝒮} {J : Gro
       ∀ ⦃Z Z' : 𝒮⦄ (ε ε' : Z ⟶ U₀) (h : ε ≫ q = ε' ≫ q) (γ : Z' ⟶ Z),
         (pullbackFiberCompIso ξ ε γ).inv ≫ pullbackFiberHom (θ ε ε' h).hom γ ≫
             (pullbackFiberCompIso ξ ε' γ).hom =
-          (θ (γ ≫ ε) (γ ≫ ε') (by rw [Category.assoc, Category.assoc, h])).hom) :
+          (θ (γ ≫ ε) (γ ≫ ε') (by rw [CategoryTheory.Category.assoc, CategoryTheory.Category.assoc, h])).hom) :
     haveI := hp.isFibered
     ∃ x : p.Fiber U, Nonempty (ξ ≅ pullbackFiber p x q) := by
   classical
   have := hp.isFibered
-  exact exists_iso_pullbackFiber_of_gluing hp q (Sieve.generate (Presieve.singleton q)) hq
-    ⟨U₀, 𝟙 U₀, q, Presieve.singleton.mk, Category.id_comp q⟩
+  exact exists_iso_pullbackFiber_of_gluing hp q (CategoryTheory.Sieve.generate (CategoryTheory.Presieve.singleton q)) hq
+    ⟨U₀, 𝟙 U₀, q, CategoryTheory.Presieve.singleton.mk, CategoryTheory.Category.id_comp q⟩
     (fun _ f hf => Classical.choose (exists_fac_of_generate_singleton q f hf))
     (fun _ f hf => Classical.choose_spec (exists_fac_of_generate_singleton q f hf))
     ξ θ hθtrans hθpull
@@ -257,3 +260,4 @@ end Functor
 end CategoryTheory
 
 end
+end Stacks

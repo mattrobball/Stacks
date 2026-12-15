@@ -60,6 +60,7 @@ is the standard meaning of the stalk `S_p`, consistent with `S_p ≅ S ⊗_R R_p
 
 @[expose] public section
 
+namespace Stacks
 /-- `R_p`, the localization of `R` at the prime `p`, i.e. at the multiplicative set
 `R \ p = p.primeCompl`. It carries the canonical `R`-algebra structure given by the
 localization map. -/
@@ -175,3 +176,4 @@ theorem isIntegral_iff_forall_isPrime (R S : Type*) [CommRing R] [CommRing S] [A
       (algebraMap S (Localization (Algebra.algebraMapSubmonoid S p.primeCompl)) x) :=
   ⟨fun hx _ _ ↦ hx.algebraMap.tower_top,
     fun h ↦ (isIntegral_iff_isIntegral_localization_atPrime R S x).2 fun P _ ↦ h P⟩
+end Stacks

@@ -134,7 +134,7 @@ explicit types and passed with `@`.
 @[expose] public noncomputable section
 
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits
-open RingedSpaceModuleAdjunction
+open _root_.Stacks.RingedSpaceModuleAdjunction
 open Stacks.Ample
 open Stacks.Cohomology.DerivedAdjunctionOnRingedSpaces (derivedPullback derivedPushforward)
 open Stacks.Cohomology.DerivedBaseChange (derivedBaseChangeMap)
@@ -161,7 +161,7 @@ theorem isZero_of_isZero_pullback_of_surjective {T T' : Scheme.{u}} (j : T ⟶ T
     (hj : Function.Surjective j) (F : T'.Modules) (hft : F.IsFiniteType)
     (h : IsZero ((Scheme.Modules.pullback j).obj F)) :
     IsZero F := by
-  refine _root_.AlgebraicGeometry.isZero_of_forall_isZero_stalk F fun y => ?_
+  refine isZero_of_forall_isZero_stalk F fun y => ?_
   obtain ⟨x, rfl⟩ := hj y
   exact (notMem_supp_iff_isZero_stalk F (j x)).mp
     (notMem_supp_of_isZero_pullback F hft j x h)
@@ -238,10 +238,10 @@ theorem isZero_rightDerivedPlus_pushforward_of_isZero_pullback_of_compactSpace
     [IsProper g'] [Flat g'] [LocallyOfFinitePresentation g'] [CompactSpace T']
     (M' : Y'.Modules) [IsInvertibleModule Y' M']
     (hvan : ∀ q : ℤ, 0 < q →
-      IsZero (((Scheme.Modules.pushforward g).rightDerivedPlus q).obj
+      IsZero (((CategoryTheory.Functor.rightDerivedPlus (Scheme.Modules.pushforward g) q)).obj
         ((Scheme.Modules.pullback j').obj M')))
     (p : ℤ) (hp : 0 < p) :
-    IsZero (((Scheme.Modules.pushforward g').rightDerivedPlus p).obj M') := by
+    IsZero (((CategoryTheory.Functor.rightDerivedPlus (Scheme.Modules.pushforward g') p)).obj M') := by
   have hM'qc : M'.IsQuasicoherent :=
     Stacks.AmpleGlobalGeneration.isQuasicoherent_of_isInvertibleModule M'
   set E := (DerivedCategory.singleFunctor Y'.Modules 0).obj M' with hEdef
@@ -249,19 +249,19 @@ theorem isZero_rightDerivedPlus_pushforward_of_isZero_pullback_of_compactSpace
   -- `E` has quasi-coherent cohomology and is pseudo-coherent, being perfect.
   have hEqc : ∀ n : ℤ,
       ((DerivedCategory.homologyFunctor Y'.Modules n).obj E).IsQuasicoherent :=
-    _root_.AlgebraicGeometry.isQuasicoherent_homology_singleFunctor_obj Y' M' hM'qc
-  have hinvS : _root_.AlgebraicGeometry.SheafOfModules.IsInvertible Y'.sheaf.obj
+    isQuasicoherent_homology_singleFunctor_obj Y' M' hM'qc
+  have hinvS : SheafOfModules.IsInvertible Y'.sheaf.obj
       Y'.ringCatSheaf.property M' := ‹IsInvertibleModule Y' M'›
   have hEpc : RingedSpace.IsPseudoCoherent (X := Y'.toRingedSpace) E :=
     Stacks.Cohomology.TorAmplitude.isPseudoCoherent_of_isPerfect E
-      (_root_.AlgebraicGeometry.isPerfect_singleFunctor_of_isFiniteLocallyFree Y' M'
+      (isPerfect_singleFunctor_of_isFiniteLocallyFree Y' M'
         (Stacks.Divisors.isFiniteLocallyFree_of_isInvertible Y' M'))
   -- [Stacks, Tag 0CSD]: `K = Rg'_* E` is pseudo-coherent.
   have hKpc : RingedSpace.IsPseudoCoherent (X := T'.toRingedSpace) K :=
-    _root_.AlgebraicGeometry.isPseudoCoherent_derivedPushforward_of_flat_of_isProper g' E hEpc
+    isPseudoCoherent_derivedPushforward_of_flat_of_isProper g' E hEpc
   -- [Stacks, Tag 08IB]: the square is Tor independent because `g'` is flat.
-  have hbc := _root_.AlgebraicGeometry.isIso_derivedBaseChangeMap_of_torIndependent hsq
-    (_root_.AlgebraicGeometry.torIndependent_of_flat_left g' j) E hEqc
+  have hbc := isIso_derivedBaseChangeMap_of_torIndependent hsq
+    (torIndependent_of_flat_left g' j) E hEqc
   -- Downstairs, `Rg_*(((j')^* M')[0])` lies in `D^{≤0}`.
   have h1 : DerivedCategory.TStructure.t.IsLE
       ((derivedPushforward g.toLRSHom.toShHom).obj
@@ -351,10 +351,10 @@ theorem isZero_rightDerivedPlus_pushforward_of_isZero_pullback
     [IsProper g'] [Flat g'] [LocallyOfFinitePresentation g']
     (M' : Y'.Modules) [IsInvertibleModule Y' M']
     (hvan : ∀ q : ℤ, 0 < q →
-      IsZero (((Scheme.Modules.pushforward g).rightDerivedPlus q).obj
+      IsZero (((CategoryTheory.Functor.rightDerivedPlus (Scheme.Modules.pushforward g) q)).obj
         ((Scheme.Modules.pullback j').obj M')))
     (p : ℤ) (hp : 0 < p) :
-    IsZero (((Scheme.Modules.pushforward g').rightDerivedPlus p).obj M') := by
+    IsZero (((CategoryTheory.Functor.rightDerivedPlus (Scheme.Modules.pushforward g') p)).obj M') := by
   obtain ⟨pn, rfl⟩ : ∃ n : ℕ, p = (n : ℤ) := ⟨p.toNat, by omega⟩
   refine isZero_of_isZero_restrict_cover (fun V : T'.affineOpens => V.val)
     (_root_.AlgebraicGeometry.iSup_affineOpens_eq_top T') _ fun V => ?_
@@ -368,18 +368,18 @@ theorem isZero_rightDerivedPlus_pushforward_of_isZero_pullback
     _hjV.surj (isPullback_restrict hsq V.val hUeq.le)
     ((modulePullback (g' ⁻¹ᵁ V.val).ι.toLRSHom.toShHom).obj M') ?hyp pn hp
   · exact hres.of_iso
-      ((_root_.AlgebraicGeometry.ProjectiveCoherentImage.higherDirectImageRestrictObjIso g' V.val M'
+      ((ProjectiveCoherentImage.higherDirectImageRestrictObjIso g' V.val M'
           pn).symm ≪≫
-        ((Scheme.Modules.pushforward (g' ∣_ V.val)).rightDerivedPlus (pn : ℤ)).mapIso
+        ((CategoryTheory.Functor.rightDerivedPlus (Scheme.Modules.pushforward (g' ∣_ V.val)) (pn : ℤ))).mapIso
           ((Scheme.Modules.restrictFunctorIsoPullback (g' ⁻¹ᵁ V.val).ι).app M'))
   · -- The hypothesis, restricted over `V`.
     intro q hq
     obtain ⟨qn, rfl⟩ : ∃ n : ℕ, q = (n : ℤ) := ⟨q.toNat, by omega⟩
     refine ((Functor.map_isZero (Scheme.Modules.restrictFunctor (j ⁻¹ᵁ V.val).ι)
       (hvan (qn : ℤ) hq)).of_iso
-      (_root_.AlgebraicGeometry.ProjectiveCoherentImage.higherDirectImageRestrictObjIso g
+      (ProjectiveCoherentImage.higherDirectImageRestrictObjIso g
         (j ⁻¹ᵁ V.val) ((Scheme.Modules.pullback j').obj M') qn)).of_iso ?_
-    exact ((Scheme.Modules.pushforward (g ∣_ (j ⁻¹ᵁ V.val))).rightDerivedPlus (qn : ℤ)).mapIso
+    exact ((CategoryTheory.Functor.rightDerivedPlus (Scheme.Modules.pushforward (g ∣_ (j ⁻¹ᵁ V.val))) (qn : ℤ))).mapIso
       (restrictPullbackResLEIso j' (g' ⁻¹ᵁ V.val) (g ⁻¹ᵁ (j ⁻¹ᵁ V.val)) hUeq.le M')
 
 end Stacks.AlgebraicGeometry.ThickeningVanishingAscent

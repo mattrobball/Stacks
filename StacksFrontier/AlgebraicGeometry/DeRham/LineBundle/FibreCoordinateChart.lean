@@ -153,18 +153,18 @@ def symGen (x : Γ(E, V)) : SymPow.symmetricPower 1 Γ(X, V) Γ(E, V) :=
 omit [E.IsQuasicoherent] in
 /-- The inverse of the sheafification isomorphism is the sheafification unit. -/
 theorem sheafificationIso_inv_apply (x : Γ(E, V)) :
-    (Scheme.Modules.sheafificationIso X E).inv.val.app (op V) x =
-      Hom.app (sheafifyUnit (𝟙 X.ringCatSheaf.obj) E.val) (op V) x :=
+    (AlgebraicGeometry.Scheme.Modules.sheafificationIso X E).inv.val.app (op V) x =
+      Hom.app (PresheafOfModules.sheafifyUnit (𝟙 X.ringCatSheaf.obj) E.val) (op V) x :=
   PresheafOfModules.sheafifyCounitIso_inv_apply (𝟙 X.ringCatSheaf.obj) E (op V) x
 
 /-- **The degree-one sheafification unit is the degree-one generator of `Sym(ℰ)`.** -/
 theorem pieceUnit_one_symGen (x : Γ(E, V)) :
     pieceUnit E hV 1 (symGen E x) =
-      (Scheme.Modules.symmetricAlgebraGen X E).val.app (op V) x :=
-  Eq.trans ((symPowIntGradedAlgebra E.val).sheafifyGen_unit
-      (𝟙 X.ringCatSheaf.obj) (symPowIntGen E.val) (op V) x).symm
-    (congrArg (fun t => ((symPowIntGradedAlgebra E.val).sheafifyGen
-        (𝟙 X.ringCatSheaf.obj) (symPowIntGen E.val)).val.app (op V) t)
+      (AlgebraicGeometry.Scheme.Modules.symmetricAlgebraGen X E).val.app (op V) x :=
+  Eq.trans ((PresheafOfModules.symPowIntGradedAlgebra E.val).sheafifyGen_unit
+      (𝟙 X.ringCatSheaf.obj) (PresheafOfModules.symPowIntGen E.val) (op V) x).symm
+    (congrArg (fun t => ((PresheafOfModules.symPowIntGradedAlgebra E.val).sheafifyGen
+        (𝟙 X.ringCatSheaf.obj) (PresheafOfModules.symPowIntGen E.val)).val.app (op V) t)
       (sheafificationIso_inv_apply E x).symm)
 
 omit [E.IsQuasicoherent] in
@@ -181,30 +181,30 @@ theorem decompose_ι (x : Γ(E, V)) :
 `SymmetricAlgebra.ι` to the degree-one generator of the algebra sheaf.** -/
 theorem ungradedSymSectionsRingEquiv_ι (x : Γ(E, V)) :
     ungradedSymSectionsRingEquiv E hV (SymmetricAlgebra.ι Γ(X, V) Γ(E, V) x) =
-      Stacks.RelativeSpec.ungradedAlgebraSheafIncl X (Scheme.Modules.symmetricAlgebra X E)
-        (Scheme.Modules.symmetricAlgebra_mul_comm X E) 1 V
-        ((Scheme.Modules.symmetricAlgebraGen X E).val.app (op V) x) := by
+      Stacks.RelativeSpec.ungradedAlgebraSheafIncl X (AlgebraicGeometry.Scheme.Modules.symmetricAlgebra X E)
+        (AlgebraicGeometry.Scheme.Modules.symmetricAlgebra_mul_comm X E) 1 V
+        ((AlgebraicGeometry.Scheme.Modules.symmetricAlgebraGen X E).val.app (op V) x) := by
   have h : symPowersRingEquiv E hV (DirectSum.decomposeRingEquiv
         (fun n : ℕ => SymPow.symmetricPower n Γ(X, V) Γ(E, V))
         (SymmetricAlgebra.ι Γ(X, V) Γ(E, V) x)) =
       (symPresheafAlgebra E).incl 1
-        ((Scheme.Modules.symmetricAlgebraGen X E).val.app (op V) x) := by
+        ((AlgebraicGeometry.Scheme.Modules.symmetricAlgebraGen X E).val.app (op V) x) := by
     refine Eq.trans (congrArg (symPowersRingEquiv E hV) (decompose_ι E x)) ?_
     refine Eq.trans (ofSymPowers_of E hV 1 (symGen E x)) ?_
     exact congrArg (DirectSum.of (fun m : ℤ => ((symPiece E m).obj (op V) : Type u)) 1)
       (pieceUnit_one_symGen E hV x)
   exact congrArg
-    (Stacks.RelativeSpec.ungradedCommUnit X (Scheme.Modules.symmetricAlgebra X E)
-      (Scheme.Modules.symmetricAlgebra_mul_comm X E) V).hom h
+    (Stacks.RelativeSpec.ungradedCommUnit X (AlgebraicGeometry.Scheme.Modules.symmetricAlgebra X E)
+      (AlgebraicGeometry.Scheme.Modules.symmetricAlgebra_mul_comm X E) V).hom h
 
 /-- **The polynomial presentation carries the degree-one generator of a basis vector to the
 corresponding variable.** -/
 theorem ungradedSymSectionsMvPolynomialEquiv_incl_gen {r : ℕ}
     (b : Module.Basis (Fin r) Γ(X, V) Γ(E, V)) (i : Fin r) :
     ungradedSymSectionsMvPolynomialEquiv E hV b
-        (Stacks.RelativeSpec.ungradedAlgebraSheafIncl X (Scheme.Modules.symmetricAlgebra X E)
-          (Scheme.Modules.symmetricAlgebra_mul_comm X E) 1 V
-          ((Scheme.Modules.symmetricAlgebraGen X E).val.app (op V) (b i))) =
+        (Stacks.RelativeSpec.ungradedAlgebraSheafIncl X (AlgebraicGeometry.Scheme.Modules.symmetricAlgebra X E)
+          (AlgebraicGeometry.Scheme.Modules.symmetricAlgebra_mul_comm X E) 1 V
+          ((AlgebraicGeometry.Scheme.Modules.symmetricAlgebraGen X E).val.app (op V) (b i))) =
       MvPolynomial.X i := by
   rw [← ungradedSymSectionsRingEquiv_ι E hV (b i)]
   change (SymmetricAlgebra.equivMvPolynomial b)
@@ -238,7 +238,7 @@ theorem nonempty_linearEquiv_sections_pullback {X Y : Scheme.{u}} (f : X ⟶ Y)
   let : Algebra Γ(Y, V) Γ(X, f ⁻¹ᵁ V) := (f.appLE V (f ⁻¹ᵁ V) le_rfl).hom.toAlgebra
   have e : TensorProduct Γ(Y, V) Γ(X, f ⁻¹ᵁ V) Γ(M, V) ≃ₗ[Γ(X, f ⁻¹ᵁ V)]
       Γ((Scheme.Modules.pullback f).obj M, f ⁻¹ᵁ V) :=
-    (affinePullbackSectionsBaseChangeIso f M hV hW le_rfl).toLinearEquiv
+    (AlgebraicGeometry.affinePullbackSectionsBaseChangeIso f M hV hW le_rfl).toLinearEquiv
   exact (Stacks.SheafOfModules.Invertible.nonempty_basis_iff_nonempty_linearEquiv
     Γ(X, f ⁻¹ᵁ V) Γ((Scheme.Modules.pullback f).obj M, f ⁻¹ᵁ V)).mp
       ⟨(b.baseChange Γ(X, f ⁻¹ᵁ V)).map e⟩

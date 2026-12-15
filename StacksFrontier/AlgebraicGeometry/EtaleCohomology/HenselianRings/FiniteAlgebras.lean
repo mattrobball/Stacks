@@ -31,6 +31,7 @@ universes, the idempotent lifting is performed after transporting the algebra th
 
 @[expose] public section
 
+namespace Stacks
 universe u v
 
 
@@ -73,3 +74,4 @@ theorem exists_algEquiv_pi_henselianLocalRing_of_module_finite
     AlgHom.pi (fun i => Ideal.Quotient.mkₐ R (Ideal.span {1 - e i}))
   exact ⟨AlgEquiv.ofBijective φ (by convert hco.bijective_pi using 1; rfl)⟩
 
+end Stacks

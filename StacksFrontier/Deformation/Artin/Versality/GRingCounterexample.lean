@@ -70,9 +70,10 @@ finite presentation, so `F` descends along inverse limits of affine objects.
 
 @[expose] public noncomputable section
 
+namespace Stacks
 namespace Deformation.Artin.GRingCounterexample
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits TopologicalSpace
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.TopologicalSpace
 
 universe u v w
 
@@ -114,44 +115,44 @@ public theorem auxInr_auxMap :
 
 /-- The open complement has size at most that of the ambient scheme. -/
 private theorem size_openComplement_le :
-    (openComplement m : Scheme.{u}).size ≤ (Spec (.of Λ) : Scheme.{u}).size :=
-  Scheme.size_coe_opens_le (Spec (.of Λ)) (openComplement m)
+    (AlgebraicGeometry.Scheme.size (openComplement m : Scheme.{u})) ≤ (AlgebraicGeometry.Scheme.size (Spec (.of Λ) : Scheme.{u})) :=
+  AlgebraicGeometry.Scheme.size_coe_opens_le (Spec (.of Λ)) (openComplement m)
 
 /-- **The auxiliary scheme is inside the site, provided `Spec(Λ)` and `Spec(C)` are.** -/
 public theorem contains_auxScheme (B : AlgebraicGeometry.BigFppfSite.{u})
-    (hS : (Spec (.of Λ) : Scheme.{u}).size < B.cutoff)
-    (hC : (Spec (.of C) : Scheme.{u}).size < B.cutoff) :
-    (auxScheme m C : Scheme.{u}).size < B.cutoff := by
+    (hS : (AlgebraicGeometry.Scheme.size (Spec (.of Λ) : Scheme.{u})) < B.cutoff)
+    (hC : (AlgebraicGeometry.Scheme.size (Spec (.of C) : Scheme.{u})) < B.cutoff) :
+    (AlgebraicGeometry.Scheme.size (auxScheme m C : Scheme.{u})) < B.cutoff := by
   let A : ULift.{u} WalkingPair → Scheme.{u} :=
     fun i => i.down.casesOn (openComplement m).toScheme (Spec (.of C))
   let Wsum : Scheme.{u} := ∐ A
-  have hWsum : Wsum.size < B.cutoff := by
-    apply Scheme.size_sigmaObj_lt B.aleph0_lt_cutoff B.aleph0_lt_cutoff_cof
+  have hWsum : (AlgebraicGeometry.Scheme.size Wsum) < B.cutoff := by
+    apply AlgebraicGeometry.Scheme.size_sigmaObj_lt B.aleph0_lt_cutoff B.aleph0_lt_cutoff_cof
       (ι := ULift.{u} WalkingPair) (Y := A) (by simp)
     intro b
     rcases b with ⟨b⟩
     cases b with
     | left => simpa [A] using (size_openComplement_le m).trans_lt hS
     | right => simpa [A] using hC
-  change ((openComplement m).toScheme ⨿ Spec (.of C)).size < B.cutoff
-  rw [Scheme.size_congr (coprodIsoSigma (openComplement m).toScheme (Spec (.of C)))]
+  change (AlgebraicGeometry.Scheme.size ((openComplement m).toScheme ⨿ Spec (.of C))) < B.cutoff
+  rw [AlgebraicGeometry.Scheme.size_congr (coprodIsoSigma (openComplement m).toScheme (Spec (.of C)))]
   exact hWsum
 
 variable (B : AlgebraicGeometry.BigFppfSite.{u}) (hS : B.Contains (Spec (.of Λ)))
 
 /-- **The structure morphism to `S` of an object `T` of the big fppf category over `S`.** -/
-public def structureMap (T : BigFppfOver B (Spec (.of Λ)) hS) :
-    (BigFppfOver.toScheme B (Spec (.of Λ)) hS).obj T ⟶ Spec (.of Λ) :=
+public def structureMap (T : AlgebraicGeometry.BigFppfOver B (Spec (.of Λ)) hS) :
+    (AlgebraicGeometry.BigFppfOver.toScheme B (Spec (.of Λ)) hS).obj T ⟶ Spec (.of Λ) :=
   B.inclusion.map T.hom
 
 /-- Restriction along a morphism of the site commutes with taking the structure map to `S`:
 both compute the image, in `B.Schemes`, of the underlying triangle identity of the slice
 category `Over (B.obj hS)`. -/
 public theorem toScheme_map_comp_structureMap
-    {T T' : BigFppfOver B (Spec (.of Λ)) hS} (α : T' ⟶ T) :
-    (BigFppfOver.toScheme B (Spec (.of Λ)) hS).map α ≫ structureMap B hS T =
+    {T T' : AlgebraicGeometry.BigFppfOver B (Spec (.of Λ)) hS} (α : T' ⟶ T) :
+    (AlgebraicGeometry.BigFppfOver.toScheme B (Spec (.of Λ)) hS).map α ≫ structureMap B hS T =
       structureMap B hS T' := by
-  change B.inclusion.map ((BigFppfOver.forget B (Spec (.of Λ)) hS).map α) ≫
+  change B.inclusion.map ((AlgebraicGeometry.BigFppfOver.forget B (Spec (.of Λ)) hS).map α) ≫
       B.inclusion.map T.hom = B.inclusion.map T'.hom
   rw [← B.inclusion.map_comp]
   exact congrArg B.inclusion.map (Over.w α)
@@ -159,23 +160,23 @@ public theorem toScheme_map_comp_structureMap
 /-- **The proposition that the structure morphism of `T` factors through `g : S' ⟶ S`.** -/
 public def Factors (m : Ideal Λ) [m.IsMaximal] (C : Type u) [CommRing C] (φ : Λ →+* C)
     (B : AlgebraicGeometry.BigFppfSite.{u}) (hS : B.Contains (Spec (.of Λ)))
-    (T : BigFppfOver B (Spec (.of Λ)) hS) : Prop :=
-  ∃ h : (BigFppfOver.toScheme B (Spec (.of Λ)) hS).obj T ⟶ auxScheme m C,
+    (T : AlgebraicGeometry.BigFppfOver B (Spec (.of Λ)) hS) : Prop :=
+  ∃ h : (AlgebraicGeometry.BigFppfOver.toScheme B (Spec (.of Λ)) hS).obj T ⟶ auxScheme m C,
     h ≫ auxMap m C φ = structureMap B hS T
 
 /-- Transporting a factorization through the big fppf site along a restriction map. -/
 public theorem factors_map (m : Ideal Λ) [m.IsMaximal] (C : Type u) [CommRing C] (φ : Λ →+* C)
     (B : AlgebraicGeometry.BigFppfSite.{u}) (hS : B.Contains (Spec (.of Λ)))
-    {T T' : BigFppfOver B (Spec (.of Λ)) hS} (α : T' ⟶ T) (h : Factors m C φ B hS T) :
+    {T T' : AlgebraicGeometry.BigFppfOver B (Spec (.of Λ)) hS} (α : T' ⟶ T) (h : Factors m C φ B hS T) :
     Factors m C φ B hS T' :=
-  ⟨(BigFppfOver.toScheme B (Spec (.of Λ)) hS).map α ≫ h.choose,
+  ⟨(AlgebraicGeometry.BigFppfOver.toScheme B (Spec (.of Λ)) hS).map α ≫ h.choose,
     by rw [Category.assoc, h.choose_spec, toScheme_map_comp_structureMap]⟩
 
 /-- Restriction of a one-point witness of `Factors` along a morphism of the big fppf category
 over `S`, as a morphism of `Type u`. -/
 public def restrictFactors (m : Ideal Λ) [m.IsMaximal] (C : Type u) [CommRing C] (φ : Λ →+* C)
     (B : AlgebraicGeometry.BigFppfSite.{u}) (hS : B.Contains (Spec (.of Λ)))
-    {T T' : (BigFppfOver B (Spec (.of Λ)) hS)ᵒᵖ} (α : T ⟶ T') :
+    {T T' : (AlgebraicGeometry.BigFppfOver B (Spec (.of Λ)) hS)ᵒᵖ} (α : T ⟶ T') :
     ULift.{u} (PLift (Factors m C φ B hS T.unop)) ⟶
       ULift.{u} (PLift (Factors m C φ B hS T'.unop)) :=
   ↾ fun x => ULift.up (PLift.up (factors_map m C φ B hS α.unop x.down.down))
@@ -188,7 +189,7 @@ proposition wrapped in `PLift`, it is a subsingleton, and the functor laws hold 
 irrelevance. -/
 public def functor (m : Ideal Λ) [m.IsMaximal] (C : Type u) [CommRing C] (φ : Λ →+* C)
     (B : AlgebraicGeometry.BigFppfSite.{u}) (hS : B.Contains (Spec (.of Λ))) :
-    (BigFppfOver B (Spec (.of Λ)) hS)ᵒᵖ ⥤ Type u where
+    (AlgebraicGeometry.BigFppfOver B (Spec (.of Λ)) hS)ᵒᵖ ⥤ Type u where
   obj T := ULift.{u} (PLift (Factors m C φ B hS T.unop))
   map {T T'} α := restrictFactors m C φ B hS α
   map_id T := by ext x; exact Subsingleton.elim _ _
@@ -209,13 +210,13 @@ together with the Example's conditional conclusion, which assumes the conclusion
 `Deformation.Artin.GRingCounterexample.exists_algHom_henselian`."]
 public def stack (m : Ideal Λ) [m.IsMaximal] (C : Type u) [CommRing C] (φ : Λ →+* C)
     (B : AlgebraicGeometry.BigFppfSite.{u}) (hS : B.Contains (Spec (.of Λ))) :
-    CategoryTheory.CatFiberedInGroupoids (BigFppfOver B (Spec (.of Λ)) hS) :=
+    CategoryTheory.CatFiberedInGroupoids (AlgebraicGeometry.BigFppfOver B (Spec (.of Λ)) hS) :=
   AlgebraicGeometry.Stack.fibredCategory B (Spec (.of Λ)) hS (functor m C φ B hS)
 
 /-- The values of `F` are subsingletons: each is a proposition wrapped in `PLift` and
 `ULift`. -/
 public instance subsingleton_functor_obj
-    (T : (BigFppfOver B (Spec (.of Λ)) hS)ᵒᵖ) :
+    (T : (AlgebraicGeometry.BigFppfOver B (Spec (.of Λ)) hS)ᵒᵖ) :
     Subsingleton ((functor m C φ B hS).obj T) :=
   inferInstanceAs (Subsingleton (ULift.{u} (PLift (Factors m C φ B hS T.unop))))
 
@@ -243,13 +244,13 @@ public theorem verticalHom_base {z w : (stack m C φ B hS).val.obj}
 
 /-! ### The formal object over `R = Λ_𝔪^∧` -/
 
-open IsLocalRing in
+open _root_.IsLocalRing in
 /-- **The ring `R = Λ_𝔪^∧`** of the Example: the completion of the local ring of `Λ` at `𝔪`
 in its maximal-ideal-adic topology. -/
 public abbrev completion : Type u :=
   AdicCompletion (maximalIdeal (Localization.AtPrime m)) (Localization.AtPrime m)
 
-open IsLocalRing in
+open _root_.IsLocalRing in
 /-- `Λ → R/𝔪_R` is surjective: the residue field of `R = Λ_𝔪^∧` is that of `Λ_𝔪`, which is
 `κ(𝔪) = Λ/𝔪` because `𝔪` is maximal. -/
 private theorem surjective_residue_comp_algebraMap [IsNoetherianRing Λ] :
@@ -278,7 +279,7 @@ private theorem surjective_residue_comp_algebraMap [IsNoetherianRing Λ] :
   rw [← IsScalarTower.algebraMap_apply]
   rfl
 
-open IsLocalRing in
+open _root_.IsLocalRing in
 /-- **`R = Λ_𝔪^∧` as a complete local base over `S = Spec(Λ)`.** It is Noetherian and
 `𝔪_R`-adically complete because `Λ` is Noetherian, and its residue field is of finite type
 over `S` because `Λ → R/𝔪_R` is surjective, so that `Spec(R/𝔪_R) → S` is a closed
@@ -306,7 +307,7 @@ public def completionBase [IsNoetherianRing Λ] :
 
 section FormalObject
 
-open IsLocalRing
+open _root_.IsLocalRing
 
 variable [IsNoetherianRing Λ]
 
@@ -495,7 +496,7 @@ end LimitPreserving
 
 section Points
 
-open IsLocalRing
+open _root_.IsLocalRing
 
 variable [IsNoetherianRing Λ]
 
@@ -566,7 +567,7 @@ end Points
 
 section Versal
 
-open IsLocalRing
+open _root_.IsLocalRing
 
 variable [IsNoetherianRing Λ] (ψ : C →+* completion m)
   (hψ : ψ.comp φ = algebraMap Λ (completion m))
@@ -636,3 +637,4 @@ end Versal
 end Deformation.Artin.GRingCounterexample
 
 
+end Stacks

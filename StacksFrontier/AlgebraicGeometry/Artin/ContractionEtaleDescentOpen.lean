@@ -42,17 +42,19 @@ covering.
 * [Stacks Project, Tag 0GHG](https://stacks.math.columbia.edu/tag/0GHG)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 namespace LocallyNoetherianOver
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- A covering family of the locally Noetherian site over `S` generates a covering sieve of
 the big fppf site over `S`. -/
@@ -68,7 +70,7 @@ end LocallyNoetherianOver
 
 namespace Space
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- A section `b` of `X` lies in the open subspace cut out by the inverse image of `W` under
 `f : X ⟶ Y` as soon as `b ≫ f` lies in the open subspace of `Y` cut out by `W`. -/
@@ -217,3 +219,4 @@ end Space
 end AlgebraicGeometry
 
 end
+end Stacks

@@ -44,14 +44,16 @@ the sections universe to dominate the site.
 * [Stacks Project, Tag 03EW](https://stacks.math.columbia.edu/tag/03EW)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.toposPullbackModules_additive
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Pretriangulated
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.Pretriangulated
 open scoped ZeroObject
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
@@ -60,7 +62,7 @@ attribute [local instance 10000] HasDerivedCategory.standard
 attribute [local instance] Stacks.hasSheafCompose_forget₂_commRingCat
   Stacks.SheafOfModules.KFlatResolution.hasTotal_ofSize
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-- **A bounded above object of `D(𝒪_Y)` has a bounded above flat representative.** -/
 theorem exists_flat_isStrictlyLE_iso {Y : AlgebraicSpaces B S hS}
@@ -129,7 +131,7 @@ theorem isLE_smallEtaleDerivedModulePullback_obj_of_isLE {X Y : AlgebraicSpaces 
 the shifts. -/
 theorem commShift_smallEtaleDerivedModulePullbackComparison {X Y : AlgebraicSpaces B S hS}
     (f : X ⟶ Y) : NatTrans.CommShift (smallEtaleDerivedModulePullbackComparison B S hS f) ℤ :=
-  Functor.IsLeftDerivedFunctor.natTrans_commShift (smallEtaleDerivedModulePullback B S hS f)
+  CategoryTheory.Functor.IsLeftDerivedFunctor.natTrans_commShift (smallEtaleDerivedModulePullback B S hS f)
     (smallEtaleDerivedModulePullbackComparison B S hS f) (smallEtaleModuleQuasiIso B S hS Y) ℤ
 
 attribute [local instance]
@@ -154,3 +156,4 @@ theorem smallEtaleDerivedModulePullback_map_approximation {X Y : AlgebraicSpaces
 end AlgebraicGeometry.Space
 
 end
+end Stacks

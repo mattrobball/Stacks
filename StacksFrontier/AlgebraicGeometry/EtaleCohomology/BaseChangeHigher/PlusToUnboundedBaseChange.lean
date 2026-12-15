@@ -63,7 +63,7 @@ below complex of abelian sheaves on `X_étale` with `f_*`-acyclic terms. If the 
 one of the unbounded derived categories, with coefficients in `AddCommGrpCat.{max (u + 1) 0}`. -/
 theorem isIso_etaleAbelianDerivedBaseChange_app_of_isIso_smallEtaleDerivedBaseChangeAb
     (K : CochainComplex.Plus (Sheaf (smallEtaleTopology X) Ab.{u + 1}))
-    (hK : ∀ n : ℤ, (smallEtalePushforwardAb f).rightAcyclic (K.obj.X n))
+    (hK : ∀ n : ℤ, (CategoryTheory.Functor.rightAcyclic (smallEtalePushforwardAb f) (K.obj.X n)))
     (hbc : IsIso ((smallEtaleDerivedBaseChangeAb g f f' g' w.symm).app
       (DerivedCategory.Plus.Qh.obj ((HomotopyCategory.Plus.quotient _).obj K)))) :
     IsIso ((etaleAbelianDerivedBaseChange.{u, 0} f g g' f' w).app
@@ -77,9 +77,9 @@ theorem isIso_etaleAbelianDerivedBaseChange_app_of_isIso_smallEtaleDerivedBaseCh
       (i' : (smallEtalePullbackAb g').mapCochainComplexPlus.obj K ⟶ L), QuasiIso i'.hom :=
     ⟨(InjectiveObject.ι (Sheaf (smallEtaleTopology X') Ab.{u + 1})).mapCochainComplexPlus.obj L₁,
       fun m => (L₁.obj.X m).property, i, hi⟩
-  have hL' : ∀ n : ℤ, (smallEtalePushforwardAb f').rightAcyclic (L.obj.X n) := fun n => by
+  have hL' : ∀ n : ℤ, (CategoryTheory.Functor.rightAcyclic (smallEtalePushforwardAb f') (L.obj.X n)) := fun n => by
     have := hL n
-    exact Functor.rightAcyclic_of_injective _ _
+    exact CategoryTheory.Functor.rightAcyclic_of_injective _ _
   have hys := Stacks.Cohomology.BaseChange.isIso_Q_map_comp_of_isIso_derived
     (smallEtalePushforwardAb f) (smallEtalePushforwardAb f') (smallEtalePullbackAb g)
     (smallEtalePullbackAb g') (smallEtaleBaseChangeAb g f f' g' w.symm)

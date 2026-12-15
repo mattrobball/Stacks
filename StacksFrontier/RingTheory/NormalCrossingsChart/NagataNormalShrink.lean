@@ -170,8 +170,8 @@ there is `t ∉ 𝔭`, divisible by `u`, such that `R_𝔮` is a normal domain f
 
 Normality of a local ring is spelled as `IsDomain` together with `IsIntegrallyClosed`, Mathlib
 having no predicate for a normal ring. -/
-public theorem exists_notMem_forall_isDomain_and_isIntegrallyClosed_of_isNagataRing_away
-    {R : Type u} [CommRing R] (hR : IsNagataRing R)
+public theorem _root_.Stacks.exists_notMem_forall_isDomain_and_isIntegrallyClosed_of_isNagataRing_away
+    {R : Type u} [CommRing R] (hR : Stacks.IsNagataRing R)
     {𝔭 : Ideal R} [𝔭.IsPrime] (u : R) (hu : u ∉ 𝔭)
     (hred : ∀ (𝔮 : Ideal R) [𝔮.IsPrime], u ∉ 𝔮 → IsReduced (Localization.AtPrime 𝔮))
     (hdom : IsDomain (Localization.AtPrime 𝔭))
@@ -215,11 +215,11 @@ public theorem exists_notMem_forall_isDomain_and_isIntegrallyClosed_of_isNagataR
     obtain ⟨p, hp, hple⟩ := Ideal.exists_minimalPrimes_le (I := (⊥ : Ideal R)) (J := 𝔮) bot_le
     exact ⟨huniq p hp hple ▸ hple, huniq⟩
   -- The quotient `R ⧸ p₀` is a Noetherian Japanese domain, hence N-1.
-  have : IsJapaneseRing (R ⧸ p₀) := hR.isJapaneseRing_quotient p₀
-  have hN1 : IsN1 (R ⧸ p₀) := IsJapaneseRing.finite (FractionRing (R ⧸ p₀))
+  have : Stacks.IsJapaneseRing (R ⧸ p₀) := hR.isJapaneseRing_quotient p₀
+  have hN1 : Stacks.IsN1 (R ⧸ p₀) := Stacks.IsJapaneseRing.finite (FractionRing (R ⧸ p₀))
   obtain ⟨⟨f, hf0, hfic⟩, -⟩ :=
-    (isN1_iff_exists_isIntegrallyClosed_away_and_forall_isN1_atPrime (R ⧸ p₀)).mp hN1
-  have hopen := PrimeSpectrum.isOpen_setOf_isIntegrallyClosed_atPrime (R := R ⧸ p₀) hf0 hfic
+    (Stacks.isN1_iff_exists_isIntegrallyClosed_away_and_forall_isN1_atPrime (R ⧸ p₀)).mp hN1
+  have hopen := Stacks.PrimeSpectrum.isOpen_setOf_isIntegrallyClosed_atPrime (R := R ⧸ p₀) hf0 hfic
   -- Every prime `𝔮 ⊇ p₀` with `p₀` the only minimal prime below it comes from a point of `R ⧸ p₀`.
   have hlift : ∀ (𝔮 : Ideal R) [𝔮.IsPrime], p₀ ≤ 𝔮 → IsReduced (Localization.AtPrime 𝔮) →
       (∀ p ∈ minimalPrimes R, p ≤ 𝔮 → p = p₀) → ∃ q : PrimeSpectrum (R ⧸ p₀),
@@ -262,15 +262,15 @@ that `R_𝔮` is a normal domain for every prime `𝔮` with `t ∉ 𝔮`.
 
 This is the case `u = 1` of
 `exists_notMem_forall_isDomain_and_isIntegrallyClosed_of_isNagataRing_away`. -/
-public theorem exists_notMem_forall_isDomain_and_isIntegrallyClosed_of_isNagataRing
-    {R : Type u} [CommRing R] (hR : IsNagataRing R)
+public theorem _root_.Stacks.exists_notMem_forall_isDomain_and_isIntegrallyClosed_of_isNagataRing
+    {R : Type u} [CommRing R] (hR : Stacks.IsNagataRing R)
     (hred : ∀ (𝔮 : Ideal R) [𝔮.IsPrime], IsReduced (Localization.AtPrime 𝔮))
     {𝔭 : Ideal R} [𝔭.IsPrime]
     (hdom : IsDomain (Localization.AtPrime 𝔭))
     (hic : IsIntegrallyClosed (Localization.AtPrime 𝔭)) :
     ∃ t ∉ 𝔭, ∀ (𝔮 : Ideal R) [𝔮.IsPrime], t ∉ 𝔮 →
       IsDomain (Localization.AtPrime 𝔮) ∧ IsIntegrallyClosed (Localization.AtPrime 𝔮) :=
-  exists_notMem_forall_isDomain_and_isIntegrallyClosed_of_isNagataRing_away hR 1
+  Stacks.exists_notMem_forall_isDomain_and_isIntegrallyClosed_of_isNagataRing_away hR 1
     ((Ideal.ne_top_iff_one 𝔭).mp ‹𝔭.IsPrime›.ne_top) (fun 𝔮 _ _ => hred 𝔮) hdom hic
 
 end

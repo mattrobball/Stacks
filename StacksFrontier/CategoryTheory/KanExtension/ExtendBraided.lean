@@ -47,21 +47,23 @@ This is the form in which the proof of Stacks 0GRR uses Stacks 0GRJ: a right exa
 
 @[expose] public noncomputable section
 
-open CategoryTheory Category Limits MonoidalCategory Functor.LaxMonoidal
+namespace Stacks
+open _root_.CategoryTheory Category Limits MonoidalCategory Functor.LaxMonoidal
 
 universe w v v' v'' u u' u''
 
 namespace CategoryTheory.ObjectProperty
+open scoped _root_.CategoryTheory.ObjectProperty
 
 section Upgrade
 
 variable {C : Type u} [Category.{v} C] {D : Type u'} [Category.{v'} D] (P : ObjectProperty C)
   [MonoidalCategory C] [MonoidalCategory D] [P.IsMonoidal]
   [LocallySmall.{w} P.FullSubcategory]
-  (hP : P ≤ isFinitelyPresentable.{w} C) (hgen : ∀ X : C, P.ind.{w} X)
+  (hP : P ≤ ObjectProperty.isFinitelyPresentable.{w} C) (hgen : ∀ X : C, P.ind.{w} X)
   [∀ X : D, PreservesFilteredColimitsOfSize.{w, w} (tensorLeft X)]
   [∀ X : D, PreservesFilteredColimitsOfSize.{w, w} (tensorRight X)]
-  (G : C ⥤ D) [PreservesFilteredColimitsOfSize.{w, w} G] (hG : G.TensorStructure)
+  (G : C ⥤ D) [PreservesFilteredColimitsOfSize.{w, w} G] (hG : (Functor.TensorStructure G))
 
 section Monoidal
 
@@ -170,10 +172,10 @@ theorem isMonoidal_of_isCompatible :
   let := (coreMonoidalOfIsCompatible P hP hgen G hG e he).toMonoidal
   refine ⟨?_, fun X Y ↦ ?_⟩
   · have hε : ε G = ε F' ≫ e.inv.app (𝟙_ P.FullSubcategory) := rfl
-    rw [Functor.LaxMonoidal.comp_ε, ι_ε, G.map_id, comp_id, hε, assoc, Iso.inv_hom_id_app,
+    rw [Functor.LaxMonoidal.comp_ε, ObjectProperty.ι_ε, G.map_id, comp_id, hε, assoc, Iso.inv_hom_id_app,
       comp_id]
   · have hμ : μ G (P.ι.obj X) (P.ι.obj Y) = (hG.μIso X.obj Y.obj).hom := rfl
-    rw [Functor.LaxMonoidal.comp_μ, ι_μ, G.map_id, comp_id, hμ,
+    rw [Functor.LaxMonoidal.comp_μ, ObjectProperty.ι_μ, G.map_id, comp_id, hμ,
       μIso_hom_eq_of_isCompatible P G hG e he, assoc, assoc, Iso.inv_hom_id_app, comp_id]
 
 end Monoidal
@@ -244,7 +246,7 @@ variable {C : Type u} [Category.{v} C] {D : Type u'} [Category.{v'} D] (P : Obje
   [∀ X : D, PreservesFilteredColimitsOfSize.{w, w} (tensorLeft X)]
   [∀ X : D, PreservesFilteredColimitsOfSize.{w, w} (tensorRight X)]
   [LocallySmall.{w} P.FullSubcategory]
-  (hP : P ≤ isFinitelyPresentable.{w} C) (hgen : ∀ X : C, P.ind.{w} X)
+  (hP : P ≤ ObjectProperty.isFinitelyPresentable.{w} C) (hgen : ∀ X : C, P.ind.{w} X)
   {A : Type u''} [Category.{v''} A] [MonoidalCategory A] [BraidedCategory A] [Preadditive A]
   (E : A ≌ P.FullSubcategory) [E.functor.Braided] [E.functor.Additive]
 
@@ -287,3 +289,4 @@ theorem exists_braided_extension_of_equivalence (F : A ⥤ D) [F.Additive] [F.Br
 end Extension
 
 end CategoryTheory.ObjectProperty
+end Stacks

@@ -51,6 +51,7 @@ proved here directly from the definitions of the two properties instead.
 * [Stacks Project, Tag 0GCE](https://stacks.math.columbia.edu/tag/0GCE)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
 universe u
@@ -90,6 +91,7 @@ theorem TopologicalRing.IsTopologicallyOfFiniteType.comp_ringEquiv {A R R' : Typ
   hψ.comp_surjective e.toRingHom e.surjective he
 
 namespace AlgebraicGeometry.FormalSpace
+open scoped _root_.AlgebraicGeometry
 
 /-- **Flatness is invariant under isomorphism of targets**, for every class of topological
 rings: an isomorphism of rings is flat, and flatness is stable under composition. This
@@ -118,3 +120,4 @@ theorem propertyIsInvariantUnderTargetIso_isFlatAdicOfFiniteTypeHom
 end AlgebraicGeometry.FormalSpace
 
 end
+end Stacks

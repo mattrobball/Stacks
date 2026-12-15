@@ -44,14 +44,16 @@ This is the step "`π^* π_* 𝒦(m) ⟶ 𝒦(m)` is surjective" in the proof of
 * [Stacks Project, Tag 01BP](https://stacks.math.columbia.edu/tag/01BP)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 open Stacks.AlgebraicGeometry.AffinePushforward (baseChangeNatTrans)
 
 universe u
 
 namespace AlgebraicGeometry.ProjectiveQuot
+open scoped _root_.AlgebraicGeometry
 
 /-- Two kernels, of `g` and of `f = e.hom ≫ g` with `e` an isomorphism, have isomorphic sources. -/
 def isoOfIsKernelComp {C : Type*} [Category* C] [HasZeroMorphisms C] {A B B' Z K : C}
@@ -90,7 +92,7 @@ variable {n r : ℕ}
 
 section Twist
 
-variable {T : Scheme.{u}} (d : ℤ) (K : Subobject (freeModule n r T))
+variable {T : AlgebraicGeometry.Scheme.{u}} (d : ℤ) (K : Subobject (freeModule n r T))
 
 /-- The twist preserves monomorphisms. -/
 theorem mono_twistMap {F G : (projectiveSpaceOver n T).Modules} (φ : F ⟶ G) [Mono φ] :
@@ -140,30 +142,30 @@ theorem twistShortComplex_exact : (twistShortComplex d K).Exact := by
       (Category.comp_id _).symm))) h
 
 /-- Pullback of modules preserves colimits, being a left adjoint. -/
-private instance preservesColimits_modules_pullback {X Y : Scheme.{u}} (f : X ⟶ Y) :
-    PreservesColimitsOfSize.{0, 0} (Scheme.Modules.pullback f) :=
-  (Scheme.Modules.pullbackPushforwardAdjunction _).leftAdjoint_preservesColimits
+private instance preservesColimits_modules_pullback {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y) :
+    PreservesColimitsOfSize.{0, 0} (AlgebraicGeometry.Scheme.Modules.pullback f) :=
+  (AlgebraicGeometry.Scheme.Modules.pullbackPushforwardAdjunction _).leftAdjoint_preservesColimits
 
 /-- Pushforward of modules preserves limits, being a right adjoint. -/
-private instance preservesLimits_modules_pushforward {X Y : Scheme.{u}} (f : X ⟶ Y) :
-    PreservesLimitsOfSize.{u, u} (Scheme.Modules.pushforward f) :=
-  (Scheme.Modules.pullbackPushforwardAdjunction _).rightAdjoint_preservesLimits
+private instance preservesLimits_modules_pushforward {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y) :
+    PreservesLimitsOfSize.{u, u} (AlgebraicGeometry.Scheme.Modules.pushforward f) :=
+  (AlgebraicGeometry.Scheme.Modules.pullbackPushforwardAdjunction _).rightAdjoint_preservesLimits
 
 /-- **`0 ⟶ π_*𝒦(d) ⟶ π_*𝒪^{⊕ r}(d) ⟶ π_*𝒬(d)` is exact**: `π_*` is a right adjoint. -/
 theorem twistShortComplex_map_pushforward_exact :
     ((twistShortComplex d K).map
-      (Scheme.Modules.pushforward (projectiveSpaceOver n T ↘ T))).Exact :=
+      (AlgebraicGeometry.Scheme.Modules.pushforward (projectiveSpaceOver n T ↘ T))).Exact :=
   (twistShortComplex_exact d K).map_of_mono_of_preservesKernel _ inferInstance inferInstance
 
 
 /-- The map `π_*𝒦(d) ⟶ π_*𝒪^{⊕ r}(d)` is a monomorphism. -/
 instance : Mono ((twistShortComplex d K).map
-    (Scheme.Modules.pushforward (projectiveSpaceOver n T ↘ T))).f := by
+    (AlgebraicGeometry.Scheme.Modules.pushforward (projectiveSpaceOver n T ↘ T))).f := by
   let : PreservesLimitsOfSize.{0, 0}
-      (Scheme.Modules.pushforward (projectiveSpaceOver n T ↘ T)) :=
-    (Scheme.Modules.pullbackPushforwardAdjunction _).rightAdjoint_preservesLimits
+      (AlgebraicGeometry.Scheme.Modules.pushforward (projectiveSpaceOver n T ↘ T)) :=
+    (AlgebraicGeometry.Scheme.Modules.pullbackPushforwardAdjunction _).rightAdjoint_preservesLimits
   have := mono_twistMap d K.arrow
-  exact inferInstanceAs (Mono ((Scheme.Modules.pushforward (projectiveSpaceOver n T ↘ T)).map
+  exact inferInstanceAs (Mono ((AlgebraicGeometry.Scheme.Modules.pushforward (projectiveSpaceOver n T ↘ T)).map
     (twistMap d K.arrow)))
 
 end Twist
@@ -174,21 +176,21 @@ variable {P : Polynomial ℚ}
   (hp : quotRank.{u} n r P ≤ freeRank.{u} n r (regularityIndex.{u} n r P))
 
 /-- The map of the Grassmannian presentation of `K`. -/
-theorem grassmannianPresentation_map {T : Scheme.{u}} {K : Subobject (freeModule n r T)}
+theorem grassmannianPresentation_map {T : AlgebraicGeometry.Scheme.{u}} {K : Subobject (freeModule n r T)}
     (hK : K ∈ hilbertFamilies n r P T) :
     (grassmannianPresentation hp hK).map =
       (pushforwardTwistFreeModuleIso (n := n) (r := r) T
           (regularityIndex.{u} n r P)).symm.hom ≫
-        (Scheme.Modules.pushforward (projectiveSpaceOver n T ↘ T)).map
+        (AlgebraicGeometry.Scheme.Modules.pushforward (projectiveSpaceOver n T ↘ T)).map
           (twistMap (regularityIndex.{u} n r P : ℤ) (quotientπ K)) :=
   rfl
 
 /-- **`ker(q) ≅ π_*𝒦(m)`** for the Grassmannian presentation
 `q : 𝒪_T^{⊕ N} ≅ π_*𝒪^{⊕ r}(m) ⟶ π_*𝒬(m)` of `K ∈ Quot^P(T)`: both are kernels of `π_*(q(m))`. -/
-def kernelGrassmannianPresentationIso {T : Scheme.{u}} {K : Subobject (freeModule n r T)}
+def kernelGrassmannianPresentationIso {T : AlgebraicGeometry.Scheme.{u}} {K : Subobject (freeModule n r T)}
     (hK : K ∈ hilbertFamilies n r P T) :
     kernel (grassmannianPresentation hp hK).map ≅
-      (Scheme.Modules.pushforward (projectiveSpaceOver n T ↘ T)).obj
+      (AlgebraicGeometry.Scheme.Modules.pushforward (projectiveSpaceOver n T ↘ T)).obj
         (twist (regularityIndex.{u} n r P : ℤ) (K : (projectiveSpaceOver n T).Modules)) :=
   isoOfIsKernelComp (pushforwardTwistFreeModuleIso (n := n) (r := r) T
       (regularityIndex.{u} n r P)).symm (grassmannianPresentation_map hp hK)
@@ -197,10 +199,10 @@ def kernelGrassmannianPresentationIso {T : Scheme.{u}} {K : Subobject (freeModul
 
 /-- The isomorphism `ker(q) ≅ π_*𝒦(m)` followed by `π_*𝒦(m) ⟶ π_*𝒪^{⊕ r}(m)` is the inclusion
 `ker(q) ⟶ 𝒪_T^{⊕ N}` followed by `𝒪_T^{⊕ N} ≅ π_*𝒪^{⊕ r}(m)`. -/
-theorem kernelGrassmannianPresentationIso_hom_comp {T : Scheme.{u}}
+theorem kernelGrassmannianPresentationIso_hom_comp {T : AlgebraicGeometry.Scheme.{u}}
     {K : Subobject (freeModule n r T)} (hK : K ∈ hilbertFamilies n r P T) :
     (kernelGrassmannianPresentationIso hp hK).hom ≫
-        (Scheme.Modules.pushforward (projectiveSpaceOver n T ↘ T)).map
+        (AlgebraicGeometry.Scheme.Modules.pushforward (projectiveSpaceOver n T ↘ T)).map
           (twistMap (regularityIndex.{u} n r P : ℤ) K.arrow) =
       kernel.ι (grassmannianPresentation hp hK).map ≫
         (pushforwardTwistFreeModuleIso (n := n) (r := r) T (regularityIndex.{u} n r P)).inv :=
@@ -210,45 +212,45 @@ theorem kernelGrassmannianPresentationIso_hom_comp {T : Scheme.{u}}
     (wk := kernel.condition _) (kernelIsKernel (grassmannianPresentation hp hK).map)
 
 /-- The adjoint `π^* ker(q) ⟶ 𝒦(m)` of `ker(q) ≅ π_*𝒦(m)`. -/
-def presentationKernelCounit {T : Scheme.{u}} {K : Subobject (freeModule n r T)}
+def presentationKernelCounit {T : AlgebraicGeometry.Scheme.{u}} {K : Subobject (freeModule n r T)}
     (hK : K ∈ hilbertFamilies n r P T) :
-    (Scheme.Modules.pullback (projectiveSpaceOver n T ↘ T)).obj
+    (AlgebraicGeometry.Scheme.Modules.pullback (projectiveSpaceOver n T ↘ T)).obj
         (kernel (grassmannianPresentation hp hK).map) ⟶
       twist (regularityIndex.{u} n r P : ℤ) (K : (projectiveSpaceOver n T).Modules) :=
-  ((Scheme.Modules.pullbackPushforwardAdjunction (projectiveSpaceOver n T ↘ T)).homEquiv _ _).symm
+  ((AlgebraicGeometry.Scheme.Modules.pullbackPushforwardAdjunction (projectiveSpaceOver n T ↘ T)).homEquiv _ _).symm
     (kernelGrassmannianPresentationIso hp hK).hom
 
 /-- **`u_m` factors through `𝒦(m)`**: `u_m = (π^* ker(q) ⟶ 𝒦(m)) ≫ (𝒦(m) ⟶ 𝒪^{⊕ r}(m))`. -/
-theorem presentationKernelCounit_comp_twistMap {T : Scheme.{u}}
+theorem presentationKernelCounit_comp_twistMap {T : AlgebraicGeometry.Scheme.{u}}
     {K : Subobject (freeModule n r T)} (hK : K ∈ hilbertFamilies n r P T) :
     presentationKernelCounit hp hK ≫ twistMap (regularityIndex.{u} n r P : ℤ) K.arrow =
       presentationTwistMap (regularityIndex.{u} n r P) (grassmannianPresentation hp hK) :=
-  ((Scheme.Modules.pullbackPushforwardAdjunction
+  ((AlgebraicGeometry.Scheme.Modules.pullbackPushforwardAdjunction
       (projectiveSpaceOver n T ↘ T)).homEquiv_naturality_right_symm _ _).symm.trans
-    (congrArg ((Scheme.Modules.pullbackPushforwardAdjunction
+    (congrArg ((AlgebraicGeometry.Scheme.Modules.pullbackPushforwardAdjunction
       (projectiveSpaceOver n T ↘ T)).homEquiv _ _).symm
       (kernelGrassmannianPresentationIso_hom_comp hp hK))
 
 /-- `π^* ker(q) ⟶ 𝒦(m)` is `π^*` of the isomorphism `ker(q) ≅ π_*𝒦(m)` followed by the counit. -/
-theorem presentationKernelCounit_eq {T : Scheme.{u}}
+theorem presentationKernelCounit_eq {T : AlgebraicGeometry.Scheme.{u}}
     {K : Subobject (freeModule n r T)} (hK : K ∈ hilbertFamilies n r P T) :
     presentationKernelCounit hp hK =
-      (Scheme.Modules.pullback (projectiveSpaceOver n T ↘ T)).map
+      (AlgebraicGeometry.Scheme.Modules.pullback (projectiveSpaceOver n T ↘ T)).map
           (kernelGrassmannianPresentationIso hp hK).hom ≫
-        (Scheme.Modules.pullbackPushforwardAdjunction (projectiveSpaceOver n T ↘ T)).counit.app
+        (AlgebraicGeometry.Scheme.Modules.pullbackPushforwardAdjunction (projectiveSpaceOver n T ↘ T)).counit.app
           (twist (regularityIndex.{u} n r P : ℤ) (K : (projectiveSpaceOver n T).Modules)) :=
   Adjunction.homEquiv_counit _ _ _ _
 
 /-- `π^* ker(q) ⟶ 𝒦(m)` is an epimorphism once the counit `π^*π_*𝒦(m) ⟶ 𝒦(m)` is. -/
-theorem epi_presentationKernelCounit_of_epi {T : Scheme.{u}}
+theorem epi_presentationKernelCounit_of_epi {T : AlgebraicGeometry.Scheme.{u}}
     {K : Subobject (freeModule n r T)} (hK : K ∈ hilbertFamilies n r P T)
-    (h : Epi ((Scheme.Modules.pullbackPushforwardAdjunction
+    (h : Epi ((AlgebraicGeometry.Scheme.Modules.pullbackPushforwardAdjunction
         (projectiveSpaceOver n T ↘ T)).counit.app
       (twist (regularityIndex.{u} n r P : ℤ) (K : (projectiveSpaceOver n T).Modules)))) :
     Epi (presentationKernelCounit hp hK) := by
   rw [presentationKernelCounit_eq]
   exact @epi_comp _ _ _ _ _ _ (@IsIso.epi_of_iso _ _ _ _ _ (Iso.isIso_hom
-    ((Scheme.Modules.pullback (projectiveSpaceOver n T ↘ T)).mapIso
+    ((AlgebraicGeometry.Scheme.Modules.pullback (projectiveSpaceOver n T ↘ T)).mapIso
       (kernelGrassmannianPresentationIso hp hK)))) _ h
 
 end Presentation
@@ -257,19 +259,19 @@ section Fibre
 
 /-- If the inverse image of `K ⊆ 𝒪^{⊕ r}` along `ℙⁿ_{T'} ⟶ ℙⁿ_T` is a monomorphism, so is that of
 its twist `𝒦(d) ⟶ 𝒪^{⊕ r}(d)`. -/
-theorem mono_pullback_map_twistMap_arrow {T' T : Scheme.{u}} (g : T' ⟶ T) (d : ℤ)
+theorem mono_pullback_map_twistMap_arrow {T' T : AlgebraicGeometry.Scheme.{u}} (g : T' ⟶ T) (d : ℤ)
     (K : Subobject (freeModule n r T))
-    (h : Mono ((Scheme.Modules.pullback (projectiveSpaceOverMap n g)).map K.arrow)) :
-    Mono ((Scheme.Modules.pullback (projectiveSpaceOverMap n g)).map (twistMap d K.arrow)) := by
+    (h : Mono ((AlgebraicGeometry.Scheme.Modules.pullback (projectiveSpaceOverMap n g)).map K.arrow)) :
+    Mono ((AlgebraicGeometry.Scheme.Modules.pullback (projectiveSpaceOverMap n g)).map (twistMap d K.arrow)) := by
   have hnat := twistPullbackIso_hom_naturality g d K.arrow
-  have := mono_twistMap d ((Scheme.Modules.pullback (projectiveSpaceOverMap n g)).map K.arrow)
+  have := mono_twistMap d ((AlgebraicGeometry.Scheme.Modules.pullback (projectiveSpaceOverMap n g)).map K.arrow)
   have h₁ : Mono ((twistPullbackIso g d (K : (projectiveSpaceOver n T).Modules)).hom ≫
-      (Scheme.Modules.pullback (projectiveSpaceOverMap n g)).map (twistMap d K.arrow)) := by
+      (AlgebraicGeometry.Scheme.Modules.pullback (projectiveSpaceOverMap n g)).map (twistMap d K.arrow)) := by
     rw [← hnat]
     exact @mono_comp _ _ _ _ _ _ inferInstance _
       (@IsIso.mono_of_iso _ _ _ _ _ (Iso.isIso_hom (twistPullbackIso g d (freeModule n r T))))
   rw [← Iso.inv_hom_id_assoc (twistPullbackIso g d (K : (projectiveSpaceOver n T).Modules))
-    ((Scheme.Modules.pullback (projectiveSpaceOverMap n g)).map (twistMap d K.arrow))]
+    ((AlgebraicGeometry.Scheme.Modules.pullback (projectiveSpaceOverMap n g)).map (twistMap d K.arrow))]
   exact @mono_comp _ _ _ _ _ _ (@IsIso.mono_of_iso _ _ _ _ _
     (Iso.isIso_inv (twistPullbackIso g d (K : (projectiveSpaceOver n T).Modules)))) _ h₁
 
@@ -280,7 +282,7 @@ the base change of `0 ⟶ π_*𝒦(m) ⟶ π_*𝒪^{⊕ r}(m) ⟶ π_*𝒬(m) �
 the base-change morphisms of `𝒪^{⊕ r}(m)` and `𝒬(m)` are isomorphisms and
 `0 ⟶ 𝒦_t(m) ⟶ 𝒪^{⊕ r}(m) ⟶ 𝒬_t(m)` stays exact (Tor vanishing for the flat `𝒬`). -/
 theorem epi_baseChangeNatTrans_twist_subobject
-    {T : Scheme.{u}} {K : Subobject (freeModule n r T)} (hK : K ∈ hilbertFamilies n r P T)
+    {T : AlgebraicGeometry.Scheme.{u}} {K : Subobject (freeModule n r T)} (hK : K ∈ hilbertFamilies n r P T)
     (t : T) :
     Epi ((baseChangeNatTrans
       (isPullback_projectiveSpaceOverMap n (T.fromSpecResidueField t)).w).app
@@ -288,32 +290,32 @@ theorem epi_baseChangeNatTrans_twist_subobject
   have hsq := isPullback_projectiveSpaceOverMap n (T.fromSpecResidueField t)
   let β := baseChangeNatTrans hsq.w
   let S := twistShortComplex (regularityIndex.{u} n r P : ℤ) K
-  have h₁ : ((S.map (Scheme.Modules.pushforward (projectiveSpaceOver n T ↘ T))).map
-      (Scheme.Modules.pullback (T.fromSpecResidueField t))).Exact :=
+  have h₁ : ((S.map (AlgebraicGeometry.Scheme.Modules.pushforward (projectiveSpaceOver n T ↘ T))).map
+      (AlgebraicGeometry.Scheme.Modules.pullback (T.fromSpecResidueField t))).Exact :=
     (twistShortComplex_map_pushforward_exact _ K).map_of_epi_of_preservesCokernel _
       (epi_pushforward_twistMap_quotientπ hK) inferInstance
-  have hS₂ : (S.map (Scheme.Modules.pullback
+  have hS₂ : (S.map (AlgebraicGeometry.Scheme.Modules.pullback
       (projectiveSpaceOverMap n (T.fromSpecResidueField t)))).Exact :=
     (twistShortComplex_exact _ K).map_of_epi_of_preservesCokernel _ inferInstance inferInstance
-  have hm : Mono (S.map (Scheme.Modules.pullback
+  have hm : Mono (S.map (AlgebraicGeometry.Scheme.Modules.pullback
       (projectiveSpaceOverMap n (T.fromSpecResidueField t)))).f :=
     mono_pullback_map_twistMap_arrow _ _ K (mono_pullback_map_arrow_of_mem_families _ hK.1)
-  have h₂ : ((S.map (Scheme.Modules.pullback
-      (projectiveSpaceOverMap n (T.fromSpecResidueField t)))).map (Scheme.Modules.pushforward
-        (projectiveSpaceOver n (Spec (T.residueField t)) ↘ Spec (T.residueField t)))).Exact :=
+  have h₂ : ((S.map (AlgebraicGeometry.Scheme.Modules.pullback
+      (projectiveSpaceOverMap n (T.fromSpecResidueField t)))).map (AlgebraicGeometry.Scheme.Modules.pushforward
+        (projectiveSpaceOver n (AlgebraicGeometry.Spec (T.residueField t)) ↘ AlgebraicGeometry.Spec (T.residueField t)))).Exact :=
     hS₂.map_of_mono_of_preservesKernel _ hm inferInstance
-  have : Mono ((S.map (Scheme.Modules.pullback
-      (projectiveSpaceOverMap n (T.fromSpecResidueField t)))).map (Scheme.Modules.pushforward
-        (projectiveSpaceOver n (Spec (T.residueField t)) ↘ Spec (T.residueField t)))).f :=
-    inferInstanceAs (Mono ((Scheme.Modules.pushforward
-      (projectiveSpaceOver n (Spec (T.residueField t)) ↘ Spec (T.residueField t))).map
-        (S.map (Scheme.Modules.pullback
+  have : Mono ((S.map (AlgebraicGeometry.Scheme.Modules.pullback
+      (projectiveSpaceOverMap n (T.fromSpecResidueField t)))).map (AlgebraicGeometry.Scheme.Modules.pushforward
+        (projectiveSpaceOver n (AlgebraicGeometry.Spec (T.residueField t)) ↘ AlgebraicGeometry.Spec (T.residueField t)))).f :=
+    inferInstanceAs (Mono ((AlgebraicGeometry.Scheme.Modules.pushforward
+      (projectiveSpaceOver n (AlgebraicGeometry.Spec (T.residueField t)) ↘ AlgebraicGeometry.Spec (T.residueField t))).map
+        (S.map (AlgebraicGeometry.Scheme.Modules.pullback
           (projectiveSpaceOverMap n (T.fromSpecResidueField t)))).f))
-  let φ : (S.map (Scheme.Modules.pushforward (projectiveSpaceOver n T ↘ T))).map
-        (Scheme.Modules.pullback (T.fromSpecResidueField t)) ⟶
-      (S.map (Scheme.Modules.pullback
-        (projectiveSpaceOverMap n (T.fromSpecResidueField t)))).map (Scheme.Modules.pushforward
-          (projectiveSpaceOver n (Spec (T.residueField t)) ↘ Spec (T.residueField t))) :=
+  let φ : (S.map (AlgebraicGeometry.Scheme.Modules.pushforward (projectiveSpaceOver n T ↘ T))).map
+        (AlgebraicGeometry.Scheme.Modules.pullback (T.fromSpecResidueField t)) ⟶
+      (S.map (AlgebraicGeometry.Scheme.Modules.pullback
+        (projectiveSpaceOverMap n (T.fromSpecResidueField t)))).map (AlgebraicGeometry.Scheme.Modules.pushforward
+          (projectiveSpaceOver n (AlgebraicGeometry.Spec (T.residueField t)) ↘ AlgebraicGeometry.Spec (T.residueField t))) :=
     { τ₁ := β.app S.X₁
       τ₂ := β.app S.X₂
       τ₃ := β.app S.X₃
@@ -326,7 +328,7 @@ theorem epi_baseChangeNatTrans_twist_subobject
 
 /-- **`𝒦(d)` is of finite type** for `K ∈ Quot(T)`: it is the kernel of the surjection
 `𝒪^{⊕ r}(d) ⟶ 𝒬(d)` of a module of finite type onto one of finite presentation (Stacks 01BP). -/
-theorem isFiniteType_twist_subobject {T : Scheme.{u}} {K : Subobject (freeModule n r T)}
+theorem isFiniteType_twist_subobject {T : AlgebraicGeometry.Scheme.{u}} {K : Subobject (freeModule n r T)}
     (hK : K ∈ families n r T) (d : ℤ) :
     (twist d (K : (projectiveSpaceOver n T).Modules)).IsFiniteType := by
   have : (twist d (quotient K)).IsFinitePresentation := isFinitePresentation_twist _ _ hK.1
@@ -343,11 +345,11 @@ theorem isFiniteType_twist_subobject {T : Scheme.{u}} {K : Subobject (freeModule
 of the fibre quotient `𝒪^{⊕ r} ⟶ 𝒬_t` (Tor vanishing for the flat `𝒬`), which is generated by
 global sections by the choice of `m` (`AlgebraicGeometry.ProjectiveQuot.regularityIndex_spec`). -/
 theorem epi_counit_app_pullback_fibreMap_twist_subobject
-    {T : Scheme.{u}} {K : Subobject (freeModule n r T)} (hK : K ∈ hilbertFamilies n r P T)
+    {T : AlgebraicGeometry.Scheme.{u}} {K : Subobject (freeModule n r T)} (hK : K ∈ hilbertFamilies n r P T)
     (t : T) :
-    Epi ((Scheme.Modules.pullbackPushforwardAdjunction
-      (projectiveSpaceOver n (Spec (T.residueField t)) ↘ Spec (T.residueField t))).counit.app
-        ((Scheme.Modules.pullback (fibreMap n t)).obj
+    Epi ((AlgebraicGeometry.Scheme.Modules.pullbackPushforwardAdjunction
+      (projectiveSpaceOver n (AlgebraicGeometry.Spec (T.residueField t)) ↘ AlgebraicGeometry.Spec (T.residueField t))).counit.app
+        ((AlgebraicGeometry.Scheme.Modules.pullback (fibreMap n t)).obj
           (twist (regularityIndex.{u} n r P : ℤ) (K : (projectiveSpaceOver n T).Modules)))) := by
   obtain ⟨hcoh, hval⟩ := hK.2 t
   let q : freeModules (T.residueField t) n r ⟶ fibre t (quotient K) :=
@@ -356,29 +358,29 @@ theorem epi_counit_app_pullback_fibreMap_twist_subobject
   obtain ⟨-, -, -, -, hgen⟩ := regularityIndex_spec n r P (T.residueField t)
     (fibre t (quotient K)) q hval
   have hS := (baseShortComplex_exact K).map_of_epi_of_preservesCokernel
-    (Scheme.Modules.pullback (fibreMap n t)) (inferInstanceAs (Epi (cokernel.π K.arrow)))
+    (AlgebraicGeometry.Scheme.Modules.pullback (fibreMap n t)) (inferInstanceAs (Epi (cokernel.π K.arrow)))
     inferInstance
-  have : Mono ((baseShortComplex K).map (Scheme.Modules.pullback (fibreMap n t))).f :=
+  have : Mono ((baseShortComplex K).map (AlgebraicGeometry.Scheme.Modules.pullback (fibreMap n t))).f :=
     mono_pullback_map_arrow_of_mem_families (T.fromSpecResidueField t) hK.1
-  let eK : kernel q ≅ (Scheme.Modules.pullback (fibreMap n t)).obj
+  let eK : kernel q ≅ (AlgebraicGeometry.Scheme.Modules.pullback (fibreMap n t)).obj
       (K : (projectiveSpaceOver n T).Modules) :=
     isoOfIsKernelComp (freeModulePullbackIso n r (T.fromSpecResidueField t)).symm
-      (f := q) (g := (Scheme.Modules.pullback (fibreMap n t)).map (quotientπ K)) rfl
+      (f := q) (g := (AlgebraicGeometry.Scheme.Modules.pullback (fibreMap n t)).map (quotientπ K)) rfl
       hS.fIsKernel (wk := kernel.condition q) (kernelIsKernel q)
   let e : projectiveTwist n (kernel q) (regularityIndex.{u} n r P) ≅
-      (Scheme.Modules.pullback (fibreMap n t)).obj
+      (AlgebraicGeometry.Scheme.Modules.pullback (fibreMap n t)).obj
         (twist (regularityIndex.{u} n r P : ℤ) (K : (projectiveSpaceOver n T).Modules)) :=
-    (twistFunctor n (Spec (T.residueField t)) (regularityIndex.{u} n r P : ℤ)).mapIso eK ≪≫
+    (twistFunctor n (AlgebraicGeometry.Spec (T.residueField t)) (regularityIndex.{u} n r P : ℤ)).mapIso eK ≪≫
       twistPullbackIso (T.fromSpecResidueField t) (regularityIndex.{u} n r P : ℤ)
         (K : (projectiveSpaceOver n T).Modules)
   let σ := hgen.some
   have := σ.epi
-  let f' := projectiveSpaceOver n (Spec (T.residueField t)) ↘ Spec (T.residueField t)
+  let f' := projectiveSpaceOver n (AlgebraicGeometry.Spec (T.residueField t)) ↘ AlgebraicGeometry.Spec (T.residueField t)
   have : (TopologicalSpace.Opens.map f'.base).Final := CategoryTheory.final_of_representablyFlat _
-  have : (SheafOfModules.pushforward (Scheme.Hom.toRingCatSheafHom f')).IsRightAdjoint :=
-    ⟨_, ⟨Scheme.Modules.pullbackPushforwardAdjunction f'⟩⟩
+  have : (SheafOfModules.pushforward (AlgebraicGeometry.Scheme.Hom.toRingCatSheafHom f')).IsRightAdjoint :=
+    ⟨_, ⟨AlgebraicGeometry.Scheme.Modules.pullbackPushforwardAdjunction f'⟩⟩
   let eF := SheafOfModules.pullbackObjFreeIso f'.toRingCatSheafHom σ.I
-  exact @epi_counit_app_of_epi _ _ _ _ _ _ (Scheme.Modules.pullbackPushforwardAdjunction f') _ _
+  exact @epi_counit_app_of_epi _ _ _ _ _ _ (AlgebraicGeometry.Scheme.Modules.pullbackPushforwardAdjunction f') _ _
     (eF.hom ≫ (projectiveTwist n (kernel q) (regularityIndex.{u} n r P)).freeHomEquiv.symm σ.s ≫
       e.hom)
     (@epi_comp _ _ _ _ _ _ (@IsIso.epi_of_iso _ _ _ _ _ (Iso.isIso_hom eF)) _
@@ -388,20 +390,20 @@ theorem epi_counit_app_pullback_fibreMap_twist_subobject
 every fibre (base change of `π_*𝒦(m)` onto the fibre sections, which generate), and `𝒦(m)` is of
 finite type, so Nakayama's lemma applies. -/
 theorem epi_counit_app_twist_subobject
-    {T : Scheme.{u}} {K : Subobject (freeModule n r T)} (hK : K ∈ hilbertFamilies n r P T) :
-    Epi ((Scheme.Modules.pullbackPushforwardAdjunction (projectiveSpaceOver n T ↘ T)).counit.app
+    {T : AlgebraicGeometry.Scheme.{u}} {K : Subobject (freeModule n r T)} (hK : K ∈ hilbertFamilies n r P T) :
+    Epi ((AlgebraicGeometry.Scheme.Modules.pullbackPushforwardAdjunction (projectiveSpaceOver n T ↘ T)).counit.app
       (twist (regularityIndex.{u} n r P : ℤ) (K : (projectiveSpaceOver n T).Modules))) := by
   refine epi_of_forall_epi_pullback_fibre (projectiveSpaceOver n T ↘ T) _
     (isFiniteType_twist_subobject hK.1 _)
-    (fun t => projectiveSpaceOver n (Spec (T.residueField t))) (fun t => fibreMap n t)
-    (fun t => projectiveSpaceOver n (Spec (T.residueField t)) ↘ Spec (T.residueField t))
+    (fun t => projectiveSpaceOver n (AlgebraicGeometry.Spec (T.residueField t))) (fun t => fibreMap n t)
+    (fun t => projectiveSpaceOver n (AlgebraicGeometry.Spec (T.residueField t)) ↘ AlgebraicGeometry.Spec (T.residueField t))
     (fun t => isPullback_projectiveSpaceOverMap n (T.fromSpecResidueField t)) fun t => ?_
   have hsq := isPullback_projectiveSpaceOverMap n (T.fromSpecResidueField t)
   have key := Stacks.Modules.pullback_map_baseChangeNatTrans_app_comp_counit hsq.w
     (twist (regularityIndex.{u} n r P : ℤ) (K : (projectiveSpaceOver n T).Modules))
   have := epi_baseChangeNatTrans_twist_subobject hK t
-  have h₂ := @epi_comp _ _ _ _ _ _ (Functor.map_epi (Scheme.Modules.pullback
-      (projectiveSpaceOver n (Spec (T.residueField t)) ↘ Spec (T.residueField t)))
+  have h₂ := @epi_comp _ _ _ _ _ _ (Functor.map_epi (AlgebraicGeometry.Scheme.Modules.pullback
+      (projectiveSpaceOver n (AlgebraicGeometry.Spec (T.residueField t)) ↘ AlgebraicGeometry.Spec (T.residueField t)))
       ((baseChangeNatTrans hsq.w).app
         (twist (regularityIndex.{u} n r P : ℤ) (K : (projectiveSpaceOver n T).Modules)))) _
     (epi_counit_app_pullback_fibreMap_twist_subobject hK t)
@@ -412,3 +414,4 @@ end Fibre
 end AlgebraicGeometry.ProjectiveQuot
 
 end
+end Stacks

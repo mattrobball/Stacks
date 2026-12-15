@@ -38,15 +38,17 @@ object `U` of the small étale site with affine underlying scheme.
 * [Stacks Project, Tag 03F8](https://stacks.math.columbia.edu/tag/03F8)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
   {X Y : AlgebraicSpaces B S hS} {f : X ⟶ Y} (E : SquareZeroExtension B S hS f)
 
 /-! ### The three terms of the sequence -/
@@ -181,7 +183,7 @@ theorem SquareZeroExtension.shortComplex_shortExact :
 /-- Over an object of the small étale site with affine underlying scheme, the reduction
 `𝒜 ⟶ 𝒪_X` of a square-zero extension of the structure sheaf is surjective on sections. -/
 theorem SquareZeroExtension.surjective_π_app_of_isAffine (W : SmallEtale B S hS X.obj)
-    (hW : IsAffine ((SmallEtale.toOver B S hS X.obj ⋙ BigFppfOver.toScheme B S hS).obj W)) :
+    (hW : AlgebraicGeometry.IsAffine ((SmallEtale.toOver B S hS X.obj ⋙ BigFppfOver.toScheme B S hS).obj W)) :
     Function.Surjective (E.π.hom.app (op W)).hom :=
   surjective_app_of_shortExact_of_isQuasicoherentOnSite (hF := X.property) E.quasicoherent
     (SquareZeroExtension.shortComplex B S hS E)
@@ -190,3 +192,4 @@ theorem SquareZeroExtension.surjective_π_app_of_isAffine (W : SmallEtale B S hS
 end AlgebraicGeometry.Space
 
 end
+end Stacks

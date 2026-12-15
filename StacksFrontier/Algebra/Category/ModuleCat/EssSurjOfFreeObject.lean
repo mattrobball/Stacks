@@ -20,6 +20,7 @@ cokernel of a map `⨁_K A ⟶ ⨁_N A` of free modules, that map is `Φ` of a m
 * `ModuleCat.essSurj_of_full_of_preservesColimits`: the statement above.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits
@@ -27,6 +28,7 @@ open CategoryTheory CategoryTheory.Limits
 universe u v w
 
 namespace ModuleCat
+open scoped _root_.ModuleCat
 
 variable {A : Type u} [Ring A]
 
@@ -68,3 +70,4 @@ theorem essSurj_of_full_of_preservesColimits [HasCokernels C] [HasCoproducts.{u}
 end ModuleCat
 
 end
+end Stacks

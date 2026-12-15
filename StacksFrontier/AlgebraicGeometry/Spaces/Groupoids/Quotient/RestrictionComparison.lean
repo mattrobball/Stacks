@@ -91,9 +91,10 @@ determine each isomorphism uniquely.
 * [Stacks Project, Tag 044D](https://stacks.math.columbia.edu/tag/044D)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe v u
 
@@ -152,10 +153,11 @@ theorem isPullback_prodLift_of_isPullback {C : Type u} [Category.{v} C] [HasBina
 end CategoryTheory.Limits
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 /-- A morphism `g : U' ⟶ U` of algebraic spaces, `U` lying over `B` through `q`, read as a
 morphism of the slice of presheaves over `B`, `U'` lying over `B` through `g ≫ q`. -/
-def overHomOfComp {C : BigFppfSite.{u}} {S : Scheme.{u}} {hS : C.Contains S}
+def overHomOfComp {C : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : C.Contains S}
     {B U U' : AlgebraicSpaces C S hS} (q : U ⟶ B) (g : U' ⟶ U) :
     (Over.mk (g ≫ q).hom : Over B.obj) ⟶ Over.mk q.hom :=
   Over.homMk g.hom rfl
@@ -163,8 +165,9 @@ def overHomOfComp {C : BigFppfSite.{u}} {S : Scheme.{u}} {hS : C.Contains S}
 end AlgebraicGeometry.Space
 
 namespace AlgebraicGeometry.GroupoidInAlgebraicSpaces
+open scoped _root_.AlgebraicGeometry
 
-variable {C : BigFppfSite.{u}} {S : Scheme.{u}} {hS : C.Contains S}
+variable {C : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : C.Contains S}
   {B : AlgebraicSpaces C S hS}
 
 /-- **Stacks 044B.** The target of an arrow of the restriction and its underlying arrow have the
@@ -293,7 +296,7 @@ theorem isPullback_restrictionArrowsOver (G : GroupoidInAlgebraicSpaces C S hS B
     IsPullback.of_map_of_faithful (Over.forget B.obj)
       (IsPullback.of_hasPullback (pullback.snd g.hom G.target.hom)
         (pullback.fst G.source.hom g.hom))
-  exact isPullback_prodLift_of_isPullback ha hd hp
+  exact CategoryTheory.Limits.isPullback_prodLift_of_isPullback ha hd hp
 
 /-- The arrow space of the restriction of a groupoid in algebraic spaces along
 `g` is canonically isomorphic to the restriction along `g` of the pre-relation of the groupoid:
@@ -511,10 +514,11 @@ end AlgebraicGeometry.GroupoidInAlgebraicSpaces
 /-! ### Restricting an equivalence relation, then taking its groupoid -/
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 open GroupoidInAlgebraicSpaces
 
-variable {C : BigFppfSite.{u}} {S : Scheme.{u}} {hS : C.Contains S}
+variable {C : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : C.Contains S}
   {B U R U' : AlgebraicSpaces C S hS} {qU : U ⟶ B} {qR : R ⟶ B}
 
 /-- The restriction along a morphism of algebraic spaces `g : U' ⟶ U` of a pre-relation
@@ -642,3 +646,4 @@ theorem existsUnique_isomorphism_restrict_groupoidOfIsEquivalenceRelation
 end AlgebraicGeometry.Space
 
 end
+end Stacks

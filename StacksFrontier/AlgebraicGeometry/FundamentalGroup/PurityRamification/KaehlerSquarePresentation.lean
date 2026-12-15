@@ -33,9 +33,10 @@ prime other than the maximal ideal.  This is the differential step of the case o
 * [Stacks Project, Tag 0EA3](https://stacks.math.columbia.edu/tag/0EA3)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open TensorProduct
+open _root_.TensorProduct
 
 universe u v w
 
@@ -62,6 +63,7 @@ theorem Ideal.exists_span_range_fin_eq_of_spanFinrank_le {R : Type*} [CommSemiri
     simp only [g, (e ⟨r, hr⟩).isLt, dite_true, Fin.eta, Equiv.symm_apply_apply]
 
 namespace IsLocalRing
+open scoped _root_.IsLocalRing
 
 /-- **The module of differentials of a local ring cut out by `n` equations in a smooth
 `n`-dimensional chart.** Let `B` be a Noetherian local `R`-algebra of dimension at least two and
@@ -78,7 +80,7 @@ theorem subsingleton_kaehlerDifferential_of_extension {R : Type u} {B : Type v} 
     [CommRing B] [Algebra R B] [IsNoetherianRing B] [IsLocalRing B] (hdim : 2 ≤ ringKrullDim B)
     (P : Algebra.Extension.{w} R B) {n : ℕ} (b : Module.Basis (Fin n) P.Ring Ω[P.Ring⁄R])
     (g : Fin n → P.Ring) (hg : Ideal.span (Set.range g) = P.ker)
-    (hloc : ∀ p : Ideal B, p.IsPrime → p ≠ maximalIdeal B →
+    (hloc : ∀ p : Ideal B, p.IsPrime → p ≠ _root_.IsLocalRing.maximalIdeal B →
       ∃ s ∉ p, ∀ m : Ω[B⁄R], s • m = 0) :
     Subsingleton Ω[B⁄R] := by
   let bB : Module.Basis (Fin n) B P.CotangentSpace := Algebra.TensorProduct.basis B b
@@ -117,7 +119,7 @@ theorem formallyUnramified_of_extension {R : Type u} {B : Type v} [CommRing R]
     [CommRing B] [Algebra R B] [IsNoetherianRing B] [IsLocalRing B] (hdim : 2 ≤ ringKrullDim B)
     (P : Algebra.Extension.{w} R B) {n : ℕ} (b : Module.Basis (Fin n) P.Ring Ω[P.Ring⁄R])
     (g : Fin n → P.Ring) (hg : Ideal.span (Set.range g) = P.ker)
-    (hloc : ∀ (q : Ideal B) [q.IsPrime], q ≠ maximalIdeal B →
+    (hloc : ∀ (q : Ideal B) [q.IsPrime], q ≠ _root_.IsLocalRing.maximalIdeal B →
       Algebra.FormallyUnramified R (Localization.AtPrime q)) :
     Algebra.FormallyUnramified R B := by
   have : Module.Finite B P.CotangentSpace :=
@@ -138,3 +140,4 @@ theorem formallyUnramified_of_extension {R : Type u} {B : Type v} [CommRing R]
 end IsLocalRing
 
 end
+end Stacks

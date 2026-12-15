@@ -74,18 +74,18 @@ variable {A : Type u} {σ : Type u} [CommRing A] [SetLike σ A] [AddSubgroupClas
 
 /-- The algebra of all integral twists read as a graded algebra of presheaves of modules. -/
 abbrev integerTwistPresheafAlgebra :
-    Stacks.GradedAlgebra fun m : ℤ => (twistingSheaf 𝒜 m).val :=
+    Stacks.GradedAlgebra fun m : ℤ => (ProjectiveSpectrum.Proj.twistingSheaf 𝒜 m).val :=
   (integerTwistAlgebra 𝒜).toPresheafGradedAlgebra
 
 /-- **The comparison out of the objectwise direct sum sends the `m`-th summand to the degreewise
 inclusion**, over every open of `P`. -/
 theorem puncturedTwistDirectSumHom_app_incl (m : ℤ) (V : Opens (ProjectiveSpectrum.top 𝒜))
-    (x : (twistingSheaf 𝒜 m).val.obj (op V)) :
+    (x : (ProjectiveSpectrum.Proj.twistingSheaf 𝒜 m).val.obj (op V)) :
     (puncturedTwistDirectSumHom 𝒜).app (op V) (DirectSum.of _ m x) =
       (puncturedTwistHom 𝒜 m).val.app (op V) x :=
-  congrArg (fun q : (twistingSheaf 𝒜 m).val ⟶
-      (Stacks.Morphisms.pushforwardStructureSheaf ((openUInL 𝒜).ι ≫ pi 𝒜)).val => q.app (op V) x)
-    (Stacks.inclHom_directSumDesc (fun k : ℤ => (twistingSheaf 𝒜 k).val)
+  congrArg (fun q : (ProjectiveSpectrum.Proj.twistingSheaf 𝒜 m).val ⟶
+      (Stacks.Morphisms.pushforwardStructureSheaf ((openUInL 𝒜).ι ≫ ProjAndSpecTruncation.pi 𝒜)).val => q.app (op V) x)
+    (Stacks.inclHom_directSumDesc (fun k : ℤ => (ProjectiveSpectrum.Proj.twistingSheaf 𝒜 k).val)
       (fun k => (puncturedTwistHom 𝒜 k).val) m)
 
 /-- **The degreewise inclusions on the sections over an open**, as a map from the sections of the
@@ -97,7 +97,7 @@ def puncturedTotalMap (V : Opens (ProjectiveSpectrum.top 𝒜))
 
 /-- The map is the degreewise inclusion on each homogeneous summand. -/
 theorem puncturedTotalMap_incl (V : Opens (ProjectiveSpectrum.top 𝒜)) (m : ℤ)
-    (x : (twistingSheaf 𝒜 m).val.obj (op V)) :
+    (x : (ProjectiveSpectrum.Proj.twistingSheaf 𝒜 m).val.obj (op V)) :
     puncturedTotalMap 𝒜 V ((integerTwistPresheafAlgebra 𝒜).incl m x) =
       (puncturedTwistHom 𝒜 m).val.app (op V) x :=
   puncturedTwistDirectSumHom_app_incl 𝒜 m V x
@@ -122,7 +122,7 @@ theorem puncturedTotalMap_one (V : Opens (ProjectiveSpectrum.top 𝒜)) :
 
 /-- **The map is multiplicative on two homogeneous summands.** -/
 theorem puncturedTotalMap_incl_mul_incl (V : Opens (ProjectiveSpectrum.top 𝒜)) (i j : ℤ)
-    (x : (twistingSheaf 𝒜 i).val.obj (op V)) (y : (twistingSheaf 𝒜 j).val.obj (op V)) :
+    (x : (ProjectiveSpectrum.Proj.twistingSheaf 𝒜 i).val.obj (op V)) (y : (ProjectiveSpectrum.Proj.twistingSheaf 𝒜 j).val.obj (op V)) :
     puncturedTotalMap 𝒜 V ((integerTwistPresheafAlgebra 𝒜).incl i x *
         (integerTwistPresheafAlgebra 𝒜).incl j y) =
       puncturedTotalMap 𝒜 V ((integerTwistPresheafAlgebra 𝒜).incl i x) *
@@ -138,7 +138,7 @@ theorem puncturedTotalMap_incl_mul_incl (V : Opens (ProjectiveSpectrum.top 𝒜)
 
 /-- The map is multiplicative when the left factor is homogeneous. -/
 theorem puncturedTotalMap_incl_mul (V : Opens (ProjectiveSpectrum.top 𝒜)) (i : ℤ)
-    (x : (twistingSheaf 𝒜 i).val.obj (op V))
+    (x : (ProjectiveSpectrum.Proj.twistingSheaf 𝒜 i).val.obj (op V))
     (w : (integerTwistPresheafAlgebra 𝒜).Total (op V)) :
     puncturedTotalMap 𝒜 V ((integerTwistPresheafAlgebra 𝒜).incl i x * w) =
       puncturedTotalMap 𝒜 V ((integerTwistPresheafAlgebra 𝒜).incl i x) *
@@ -178,7 +178,7 @@ def puncturedTotalRingHom (V : Opens (ProjectiveSpectrum.top 𝒜)) :
 
 /-- The ring homomorphism is the degreewise inclusion on each homogeneous summand. -/
 theorem puncturedTotalRingHom_incl (V : Opens (ProjectiveSpectrum.top 𝒜)) (m : ℤ)
-    (x : (twistingSheaf 𝒜 m).val.obj (op V)) :
+    (x : (ProjectiveSpectrum.Proj.twistingSheaf 𝒜 m).val.obj (op V)) :
     puncturedTotalRingHom 𝒜 V ((integerTwistPresheafAlgebra 𝒜).incl m x) =
       (puncturedTwistHom 𝒜 m).val.app (op V) x :=
   puncturedTotalMap_incl 𝒜 V m x

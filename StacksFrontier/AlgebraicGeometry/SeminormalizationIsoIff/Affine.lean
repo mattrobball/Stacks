@@ -41,6 +41,7 @@ Transport along an isomorphism is likewise `Stacks.RingTheory.Seminormal.IsSemin
 * [Stacks Project, Tag 0EUP](https://stacks.math.columbia.edu/tag/0EUP)
 -/
 
+namespace Stacks
 @[expose] public section
 
 open CategoryTheory
@@ -48,23 +49,24 @@ open CategoryTheory
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- **Stacks Project, Tag 0EUP.** A scheme is seminormal if and only if the ring of sections
 of every affine open is seminormal.
 
 This is `Stacks.AlgebraicGeometry.Seminormal.isSeminormal_iff_forall_affineOpens` restated at
 the spelling of seminormality that the `WeakNormalization` development uses. -/
-theorem isSeminormal_iff_forall_affineOpens (X : Scheme.{u}) :
+theorem isSeminormal_iff_forall_affineOpens (X : AlgebraicGeometry.Scheme.{u}) :
     IsSeminormal X ↔ ∀ U : X.affineOpens, IsSeminormalRing Γ(X, U.val) :=
   Stacks.AlgebraicGeometry.Seminormal.isSeminormal_iff_forall_affineOpens
 
 /-- Seminormality of a scheme transports along an isomorphism. -/
-theorem isSeminormal_of_isIso {P Q : Scheme.{u}} (f : P ⟶ Q) [IsIso f]
+theorem isSeminormal_of_isIso {P Q : AlgebraicGeometry.Scheme.{u}} (f : P ⟶ Q) [IsIso f]
     (hP : IsSeminormal P) : IsSeminormal Q := by
   rw [isSeminormal_iff_forall_affineOpens]
   intro U
   have hV : IsSeminormalRing Γ(P, (f ⁻¹ᵁ U.val : P.Opens)) :=
-    (isSeminormal_iff_forall_affineOpens P).mp hP ⟨f ⁻¹ᵁ U.val, IsAffineOpen.preimage U.property f⟩
+    (isSeminormal_iff_forall_affineOpens P).mp hP ⟨f ⁻¹ᵁ U.val, AlgebraicGeometry.IsAffineOpen.preimage U.property f⟩
   exact Stacks.RingTheory.Seminormal.IsSeminormalRing.of_ringEquiv
     (RingEquiv.ofBijective (f.app U.val).hom
       ((ConcreteCategory.isIso_iff_bijective (f.app U.val)).mp inferInstance)).symm hV
@@ -72,3 +74,4 @@ theorem isSeminormal_of_isIso {P Q : Scheme.{u}} (f : P ⟶ Q) [IsIso f]
 end AlgebraicGeometry
 
 end
+end Stacks

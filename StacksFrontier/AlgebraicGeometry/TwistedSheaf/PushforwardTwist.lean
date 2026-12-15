@@ -167,9 +167,10 @@ statement of a tag.
 * [Stacks Project, Tag 02OM](https://stacks.math.columbia.edu/tag/02OM)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory Topology TopologicalSpace
+open _root_.CategoryTheory _root_.Topology _root_.TopologicalSpace
 
 universe u
 
@@ -182,6 +183,7 @@ theorem Homeomorph.isNowhereDense_image_iff {A B : Type*} [TopologicalSpace A]
   rw [← e.image_closure, ← e.image_interior, Set.image_eq_empty]
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 open Stacks.SheafOfModules.Invertible
 
@@ -191,7 +193,7 @@ open Stacks.SheafOfModules.Invertible
 tensoring by an invertible sheaf is an equivalence
 (`Stacks.SheafOfModules.Invertible.tensorRightFunctor_isEquivalence`), hence full and faithful,
 and a full and faithful functor reflects isomorphisms of objects. -/
-def SheafOfModules.cancelTensorRightIso {X : Scheme.{u}} (A : X.Modules)
+def SheafOfModules.cancelTensorRightIso {X : AlgebraicGeometry.Scheme.{u}} (A : X.Modules)
     [hA : SheafOfModules.IsInvertible X.presheaf X.ringCatSheaf.property A] {M N : X.Modules}
     (e : ((Stacks.SheafOfModules.Tensor.sheafTensor
           ⟨X.presheaf, Presheaf.isSheaf_of_isSheaf_comp _ X.presheaf
@@ -212,28 +214,29 @@ def SheafOfModules.cancelTensorRightIso {X : Scheme.{u}} (A : X.Modules)
 `AlgebraicGeometry.SheafOfModules.IsInvertible` spelling that `AlgebraicGeometry.tensorPower` and
 `AlgebraicGeometry.twistedSheaf` ask for. This is `Stacks.Modules.isInvertible_pullback`
 conjugated by `Stacks.SheafOfModules.isInvertible_iff_algebraicGeometry`. -/
-theorem SheafOfModules.isInvertible_pullback {X Y : Scheme.{u}} (f : X ⟶ Y) (L : Y.Modules)
+theorem SheafOfModules.isInvertible_pullback {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y) (L : Y.Modules)
     [hL : SheafOfModules.IsInvertible Y.presheaf Y.ringCatSheaf.property L] :
     SheafOfModules.IsInvertible X.presheaf X.ringCatSheaf.property
-      ((Scheme.Modules.pullback f).obj L) :=
+      ((AlgebraicGeometry.Scheme.Modules.pullback f).obj L) :=
   have _ : Stacks.SheafOfModules.IsInvertible Y.presheaf Y.ringCatSheaf.property L :=
     (Stacks.SheafOfModules.isInvertible_iff_algebraicGeometry _ _ L).mpr hL
   (Stacks.SheafOfModules.isInvertible_iff_algebraicGeometry _ _ _).mp
     (Stacks.Modules.isInvertible_pullback f L)
 
 namespace Scheme.Modules
+open scoped _root_.AlgebraicGeometry.Scheme _root_.AlgebraicGeometry.Scheme.Modules
 
-variable {X Y : Scheme.{u}} (f : X ⟶ Y) (L : Y.Modules)
+variable {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y) (L : Y.Modules)
   [SheafOfModules.IsInvertible Y.presheaf Y.ringCatSheaf.property L]
   [SheafOfModules.IsInvertible X.presheaf X.ringCatSheaf.property
-    ((Scheme.Modules.pullback f).obj L)]
+    ((AlgebraicGeometry.Scheme.Modules.pullback f).obj L)]
 
 /-- The comparison `f^*(𝓛^{⊗ n}) ≅ (f^*𝓛)^{⊗ n}` at `n = 0`: both tensor powers are the
 structure sheaf by `Stacks.SheafOfModules.Invertible.tensorPower_zero`, so this is
 `f^*𝒪_Y ≅ 𝒪_X`. -/
 def pullbackTensorPowerZeroIso :
-    (Scheme.Modules.pullback f).obj (tensorPower Y.presheaf Y.ringCatSheaf.property L 0) ≅
-      tensorPower X.presheaf X.ringCatSheaf.property ((Scheme.Modules.pullback f).obj L) 0 :=
+    (AlgebraicGeometry.Scheme.Modules.pullback f).obj (tensorPower Y.presheaf Y.ringCatSheaf.property L 0) ≅
+      tensorPower X.presheaf X.ringCatSheaf.property ((AlgebraicGeometry.Scheme.Modules.pullback f).obj L) 0 :=
   AlgebraicGeometry.Scheme.Modules.pullbackUnitIso f
 
 /-- The step of `AlgebraicGeometry.Scheme.Modules.pullbackTensorPowerIntIso` upwards, at an
@@ -245,16 +248,16 @@ This is the successor step of
 `AlgebraicGeometry.Scheme.Modules.pullbackTensorPowerIso` with its exponent an integer rather
 than a natural number; nothing in it used nonnegativity. -/
 def pullbackTensorPowerSuccStep (n : ℤ)
-    (φ : (Scheme.Modules.pullback f).obj (tensorPower Y.presheaf Y.ringCatSheaf.property L n) ≅
-      tensorPower X.presheaf X.ringCatSheaf.property ((Scheme.Modules.pullback f).obj L) n) :
-    (Scheme.Modules.pullback f).obj (tensorPower Y.presheaf Y.ringCatSheaf.property L (n + 1)) ≅
-      tensorPower X.presheaf X.ringCatSheaf.property ((Scheme.Modules.pullback f).obj L) (n + 1) :=
-  (Scheme.Modules.pullback f).mapIso
+    (φ : (AlgebraicGeometry.Scheme.Modules.pullback f).obj (tensorPower Y.presheaf Y.ringCatSheaf.property L n) ≅
+      tensorPower X.presheaf X.ringCatSheaf.property ((AlgebraicGeometry.Scheme.Modules.pullback f).obj L) n) :
+    (AlgebraicGeometry.Scheme.Modules.pullback f).obj (tensorPower Y.presheaf Y.ringCatSheaf.property L (n + 1)) ≅
+      tensorPower X.presheaf X.ringCatSheaf.property ((AlgebraicGeometry.Scheme.Modules.pullback f).obj L) (n + 1) :=
+  (AlgebraicGeometry.Scheme.Modules.pullback f).mapIso
       (tensorPowerSuccIso Y.presheaf Y.ringCatSheaf.property L n).symm ≪≫
     Stacks.AlgebraicGeometry.ModuleLimits.pullbackTensorIso f _ L ≪≫
     ((Stacks.SheafOfModules.Tensor.sheafTensor.{u, u, u, u, u} X.sheaf).flip.obj
-      ((Scheme.Modules.pullback f).obj L)).mapIso φ ≪≫
-    tensorPowerSuccIso X.presheaf X.ringCatSheaf.property ((Scheme.Modules.pullback f).obj L) n
+      ((AlgebraicGeometry.Scheme.Modules.pullback f).obj L)).mapIso φ ≪≫
+    tensorPowerSuccIso X.presheaf X.ringCatSheaf.property ((AlgebraicGeometry.Scheme.Modules.pullback f).obj L) n
 
 /-- The step of `AlgebraicGeometry.Scheme.Modules.pullbackTensorPowerIntIso` downwards. There is
 no recursion available here — the negative tensor powers are iterates of the *quasi-inverse* of
@@ -264,44 +267,44 @@ cancellation instead: both sides tensored by `f^*𝓛` become the two sides of t
 `Stacks.SheafOfModules.Invertible.tensorPowerSuccIso`, and
 `AlgebraicGeometry.SheafOfModules.cancelTensorRightIso` removes the factor. -/
 def pullbackTensorPowerPredStep (n : ℤ)
-    (φ : (Scheme.Modules.pullback f).obj
+    (φ : (AlgebraicGeometry.Scheme.Modules.pullback f).obj
         (tensorPower Y.presheaf Y.ringCatSheaf.property L (n + 1)) ≅
-      tensorPower X.presheaf X.ringCatSheaf.property ((Scheme.Modules.pullback f).obj L) (n + 1)) :
-    (Scheme.Modules.pullback f).obj (tensorPower Y.presheaf Y.ringCatSheaf.property L n) ≅
-      tensorPower X.presheaf X.ringCatSheaf.property ((Scheme.Modules.pullback f).obj L) n :=
-  SheafOfModules.cancelTensorRightIso ((Scheme.Modules.pullback f).obj L)
+      tensorPower X.presheaf X.ringCatSheaf.property ((AlgebraicGeometry.Scheme.Modules.pullback f).obj L) (n + 1)) :
+    (AlgebraicGeometry.Scheme.Modules.pullback f).obj (tensorPower Y.presheaf Y.ringCatSheaf.property L n) ≅
+      tensorPower X.presheaf X.ringCatSheaf.property ((AlgebraicGeometry.Scheme.Modules.pullback f).obj L) n :=
+  SheafOfModules.cancelTensorRightIso ((AlgebraicGeometry.Scheme.Modules.pullback f).obj L)
     ((Stacks.AlgebraicGeometry.ModuleLimits.pullbackTensorIso f
           (tensorPower Y.presheaf Y.ringCatSheaf.property L n) L).symm ≪≫
-      (Scheme.Modules.pullback f).mapIso
+      (AlgebraicGeometry.Scheme.Modules.pullback f).mapIso
         (tensorPowerSuccIso Y.presheaf Y.ringCatSheaf.property L n) ≪≫ φ ≪≫
       (tensorPowerSuccIso X.presheaf X.ringCatSheaf.property
-        ((Scheme.Modules.pullback f).obj L) n).symm)
+        ((AlgebraicGeometry.Scheme.Modules.pullback f).obj L) n).symm)
 
 /-- **The pullback of an integer tensor power of an invertible sheaf of modules is that tensor
 power of its pullback**, in the existential form `Int.induction_on` produces. The two steps are
 `pullbackTensorPowerSuccStep` and `pullbackTensorPowerPredStep`, and the base point is the
 exponent `0`. -/
 theorem nonempty_pullbackTensorPowerIntIso (n : ℤ) :
-    Nonempty ((Scheme.Modules.pullback f).obj
+    Nonempty ((AlgebraicGeometry.Scheme.Modules.pullback f).obj
         (tensorPower Y.presheaf Y.ringCatSheaf.property L n) ≅
-      tensorPower X.presheaf X.ringCatSheaf.property ((Scheme.Modules.pullback f).obj L) n) := by
+      tensorPower X.presheaf X.ringCatSheaf.property ((AlgebraicGeometry.Scheme.Modules.pullback f).obj L) n) := by
   induction n using Int.induction_on with
   | zero => exact ⟨pullbackTensorPowerZeroIso f L⟩
   | succ k ih => exact ⟨pullbackTensorPowerSuccStep f L (k : ℤ) ih.some⟩
   | pred k ih =>
       have h : (-(k : ℤ) - 1) + 1 = -(k : ℤ) := by ring
       exact ⟨pullbackTensorPowerPredStep f L (-(k : ℤ) - 1)
-        ((Scheme.Modules.pullback f).mapIso
+        ((AlgebraicGeometry.Scheme.Modules.pullback f).mapIso
             (tensorPowerReindex Y.presheaf Y.ringCatSheaf.property L h) ≪≫ ih.some ≪≫
           tensorPowerReindex X.presheaf X.ringCatSheaf.property
-            ((Scheme.Modules.pullback f).obj L) h.symm)⟩
+            ((AlgebraicGeometry.Scheme.Modules.pullback f).obj L) h.symm)⟩
 
 /-- **`f^*(𝓛^{⊗ n}) ≅ (f^*𝓛)^{⊗ n}` for an arbitrary integer exponent.** This is
 `AlgebraicGeometry.Scheme.Modules.pullbackTensorPowerIso` with its exponent in `ℤ` rather than
 `ℕ`; see the module docstring for why it is obtained from the `Nonempty` form. -/
 def pullbackTensorPowerIntIso (n : ℤ) :
-    (Scheme.Modules.pullback f).obj (tensorPower Y.presheaf Y.ringCatSheaf.property L n) ≅
-      tensorPower X.presheaf X.ringCatSheaf.property ((Scheme.Modules.pullback f).obj L) n :=
+    (AlgebraicGeometry.Scheme.Modules.pullback f).obj (tensorPower Y.presheaf Y.ringCatSheaf.property L n) ≅
+      tensorPower X.presheaf X.ringCatSheaf.property ((AlgebraicGeometry.Scheme.Modules.pullback f).obj L) n :=
   (nonempty_pullbackTensorPowerIntIso f L n).some
 
 end Scheme.Modules
@@ -310,11 +313,11 @@ end Scheme.Modules
 
 section Fold
 
-variable {Z X : Scheme.{u}} {r : ℕ} (i : Z ⟶ X) [IsClosedImmersion i]
+variable {Z X : AlgebraicGeometry.Scheme.{u}} {r : ℕ} (i : Z ⟶ X) [AlgebraicGeometry.IsClosedImmersion i]
   (M : Fin r → X.Modules)
   [∀ j, SheafOfModules.IsInvertible X.presheaf X.ringCatSheaf.property (M j)]
   [∀ j, SheafOfModules.IsInvertible Z.presheaf Z.ringCatSheaf.property
-    ((Scheme.Modules.pullback i).obj (M j))]
+    ((AlgebraicGeometry.Scheme.Modules.pullback i).obj (M j))]
 
 /-- **The projection formula for a closed immersion, folded over a list of twisting indices.**
 At the head of the list
@@ -325,9 +328,9 @@ and `AlgebraicGeometry.twistListIso` carries the resulting isomorphism through t
 factors, where the inductive hypothesis applies. -/
 def pushforwardTwistListIso (e : Fin r → ℤ) :
     ∀ (l : List (Fin r)) (N : Z.Modules),
-      twistList M e l ((Scheme.Modules.pushforward i).obj N) ≅
-        (Scheme.Modules.pushforward i).obj
-          (twistList (fun j => (Scheme.Modules.pullback i).obj (M j)) e l N) := by
+      twistList M e l ((AlgebraicGeometry.Scheme.Modules.pushforward i).obj N) ≅
+        (AlgebraicGeometry.Scheme.Modules.pushforward i).obj
+          (twistList (fun j => (AlgebraicGeometry.Scheme.Modules.pullback i).obj (M j)) e l N) := by
   intro l
   induction l with
   | nil => exact fun _ => Iso.refl _
@@ -336,7 +339,7 @@ def pushforwardTwistListIso (e : Fin r → ℤ) :
       twistListIso M e t
           (Stacks.AffineProjectionFormula.closedImmersionProjectionFormulaIso i N
               (tensorPower X.presheaf X.ringCatSheaf.property (M j) (e j)) ≪≫
-            (Scheme.Modules.pushforward i).mapIso
+            (AlgebraicGeometry.Scheme.Modules.pushforward i).mapIso
               (tensorProductIso Z.presheaf Z.ringCatSheaf.property (Iso.refl N)
                 (Scheme.Modules.pullbackTensorPowerIntIso i (M j) (e j)))) ≪≫
         ih _
@@ -348,9 +351,9 @@ def pushforwardTwistListIso (e : Fin r → ℤ) :
 This is `AlgebraicGeometry.pushforwardTwistListIso` at `List.finRange r`, which is the list
 `AlgebraicGeometry.twistedSheaf` folds over. -/
 def pushforwardTwistedSheafIso (N : Z.Modules) (n : Fin r → ℤ) :
-    twistedSheaf ((Scheme.Modules.pushforward i).obj N) M n ≅
-      (Scheme.Modules.pushforward i).obj
-        (twistedSheaf N (fun j => (Scheme.Modules.pullback i).obj (M j)) n) :=
+    twistedSheaf ((AlgebraicGeometry.Scheme.Modules.pushforward i).obj N) M n ≅
+      (AlgebraicGeometry.Scheme.Modules.pushforward i).obj
+        (twistedSheaf N (fun j => (AlgebraicGeometry.Scheme.Modules.pullback i).obj (M j)) n) :=
   pushforwardTwistListIso i M n (List.finRange r) N
 
 end Fold
@@ -370,20 +373,20 @@ Coherence of the two twists is passed explicitly, as everywhere in this part of 
 a caller holds it as a term produced by
 `AlgebraicGeometry.twistedSheaf_isCoherent_of_tensorSheaf_isCoherent`, not as an instance. -/
 theorem eulerCharacteristic_twistedSheaf_pushforward_of_isClosedImmersion (k : Type u) [Field k]
-    {Z X : Scheme.{u}} (i : Z ⟶ X) (f : X ⟶ Spec (.of k)) [IsClosedImmersion i] [IsProper f]
-    [IsLocallyNoetherian X] {r : ℕ} (M : Fin r → X.Modules)
+    {Z X : AlgebraicGeometry.Scheme.{u}} (i : Z ⟶ X) (f : X ⟶ AlgebraicGeometry.Spec (.of k)) [AlgebraicGeometry.IsClosedImmersion i] [AlgebraicGeometry.IsProper f]
+    [AlgebraicGeometry.IsLocallyNoetherian X] {r : ℕ} (M : Fin r → X.Modules)
     [∀ j, SheafOfModules.IsInvertible X.presheaf X.ringCatSheaf.property (M j)]
     [∀ j, SheafOfModules.IsInvertible Z.presheaf Z.ringCatSheaf.property
-      ((Scheme.Modules.pullback i).obj (M j))]
+      ((AlgebraicGeometry.Scheme.Modules.pullback i).obj (M j))]
     (N : Z.Modules) (n : Fin r → ℤ)
-    (hup : (twistedSheaf ((Scheme.Modules.pushforward i).obj N) M n).IsCoherent)
-    (hdown : (twistedSheaf N (fun j => (Scheme.Modules.pullback i).obj (M j)) n).IsCoherent) :
+    (hup : (Root.SheafOfModules.IsCoherent (twistedSheaf ((AlgebraicGeometry.Scheme.Modules.pushforward i).obj N) M n)))
+    (hdown : (Root.SheafOfModules.IsCoherent (twistedSheaf N (fun j => (AlgebraicGeometry.Scheme.Modules.pullback i).obj (M j)) n))) :
     @eulerCharacteristic k _ X f _
-        (twistedSheaf ((Scheme.Modules.pushforward i).obj N) M n) hup =
+        (twistedSheaf ((AlgebraicGeometry.Scheme.Modules.pushforward i).obj N) M n) hup =
       @eulerCharacteristic k _ Z (i ≫ f) _
-        (twistedSheaf N (fun j => (Scheme.Modules.pullback i).obj (M j)) n) hdown := by
-  have hpush : ((Scheme.Modules.pushforward i).obj
-      (twistedSheaf N (fun j => (Scheme.Modules.pullback i).obj (M j)) n)).IsCoherent :=
+        (twistedSheaf N (fun j => (AlgebraicGeometry.Scheme.Modules.pullback i).obj (M j)) n) hdown := by
+  have hpush : (Root.SheafOfModules.IsCoherent ((AlgebraicGeometry.Scheme.Modules.pushforward i).obj
+      (twistedSheaf N (fun j => (AlgebraicGeometry.Scheme.Modules.pullback i).obj (M j)) n))) :=
     @isCoherent_pushforward_of_isClosedImmersion Z X i _ _ _ hdown
   refine Eq.trans ?_
     (eulerCharacteristic_pushforward_of_isClosedImmersion k i f _ hdown hpush)
@@ -408,18 +411,18 @@ No attribute is attached: Tag 02OZ's three cases are already placed, on
 `...of_isReduced` and `...of_hasNoEmbeddedPoints`, and this is case (3) at a particular scheme
 and a particular sheaf rather than a clause of the tag. -/
 theorem exists_isRegularMeromorphicSection_pullback_subscheme_annihilatorIdeal
-    {X : Scheme.{u}} [IsLocallyNoetherian X] (F : X.Modules) [F.IsCoherent]
+    {X : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsLocallyNoetherian X] (F : X.Modules) [(Root.SheafOfModules.IsCoherent F)]
     (hF : HasNoEmbeddedAssociatedPoints F) (L : X.Modules)
     [SheafOfModules.IsInvertible X.presheaf X.ringCatSheaf.property L] :
     ∃ s : MeromorphicSection (annihilatorIdeal F).subscheme.sheaf
-        ((Scheme.Modules.pullback (annihilatorIdeal F).subschemeι).obj L),
+        ((AlgebraicGeometry.Scheme.Modules.pullback (annihilatorIdeal F).subschemeι).obj L),
       IsRegularMeromorphicSection (annihilatorIdeal F).subscheme.sheaf
-        ((Scheme.Modules.pullback (annihilatorIdeal F).subschemeι).obj L) s :=
-  have _hZ : IsLocallyNoetherian (annihilatorIdeal F).subscheme :=
+        ((AlgebraicGeometry.Scheme.Modules.pullback (annihilatorIdeal F).subschemeι).obj L) s :=
+  have _hZ : AlgebraicGeometry.IsLocallyNoetherian (annihilatorIdeal F).subscheme :=
     isLocallyNoetherian_of_isClosedImmersion (annihilatorIdeal F).subschemeι
   have _hinv : SheafOfModules.IsInvertible
       (annihilatorIdeal F).subscheme.presheaf (annihilatorIdeal F).subscheme.ringCatSheaf.property
-      ((Scheme.Modules.pullback (annihilatorIdeal F).subschemeι).obj L) :=
+      ((AlgebraicGeometry.Scheme.Modules.pullback (annihilatorIdeal F).subschemeι).obj L) :=
     SheafOfModules.isInvertible_pullback (annihilatorIdeal F).subschemeι L
   exists_isRegularMeromorphicSection_of_hasNoEmbeddedPoints _
     (hasNoEmbeddedPoints_subscheme_annihilatorIdeal F hF) _
@@ -428,14 +431,14 @@ theorem exists_isRegularMeromorphicSection_pullback_subscheme_annihilatorIdeal
 
 section Support
 
-variable {Z X : Scheme.{u}} (i : Z ⟶ X) [IsClosedImmersion i] (G : Z.Modules)
+variable {Z X : AlgebraicGeometry.Scheme.{u}} (i : Z ⟶ X) [AlgebraicGeometry.IsClosedImmersion i] (G : Z.Modules)
 
 /-- **The stalk of a direct image along a closed immersion, read on the image.** The underlying
 presheaf of abelian groups of `i_*𝒢` is the topological pushforward of that of `𝒢`, and the
 canonical map on stalks of a pushforward along an inducing map is an isomorphism. -/
 theorem nontrivial_stalk_pushforward_iff (z : Z) :
     Nontrivial ((show TopCat.Presheaf Ab.{u} (TopCat.of X) from
-        ((Scheme.Modules.pushforward i).obj G).val.presheaf).stalk (i.base z)) ↔
+        ((AlgebraicGeometry.Scheme.Modules.pushforward i).obj G).val.presheaf).stalk (i.base z)) ↔
       Nontrivial ((show TopCat.Presheaf Ab.{u} (TopCat.of Z) from
         G.val.presheaf).stalk z) :=
   have _ : IsIso (TopCat.Presheaf.stalkPushforward AddCommGrpCat.{u} i.base
@@ -450,32 +453,32 @@ theorem nontrivial_stalk_pushforward_iff (z : Z) :
 /-- **A point of the closed subscheme is in the support of the direct image exactly when it is in
 the support.** -/
 theorem mem_supp_pushforward_iff (z : Z) :
-    i.base z ∈ SheafOfModules.supp ((Scheme.Modules.pushforward i).obj G) ↔
+    i.base z ∈ SheafOfModules.supp ((AlgebraicGeometry.Scheme.Modules.pushforward i).obj G) ↔
       z ∈ SheafOfModules.supp G :=
   (SheafOfModules.mem_supp_iff_nontrivial_stalk
-      ((Scheme.Modules.pushforward i).obj G) (i.base z)).trans
+      ((AlgebraicGeometry.Scheme.Modules.pushforward i).obj G) (i.base z)).trans
     ((nontrivial_stalk_pushforward_iff i G z).trans
       (SheafOfModules.mem_supp_iff_nontrivial_stalk G z).symm)
 
 /-- **A direct image along a closed immersion is supported on the image**: off the image its
 stalks vanish. -/
 theorem notMem_supp_pushforward_of_notMemRange (x : X) (hx : x ∉ Set.range i.base) :
-    x ∉ SheafOfModules.supp ((Scheme.Modules.pushforward i).obj G) :=
+    x ∉ SheafOfModules.supp ((AlgebraicGeometry.Scheme.Modules.pushforward i).obj G) :=
   have hzero : CategoryTheory.Limits.IsZero
       ((show TopCat.Presheaf Ab.{u} (TopCat.of X) from
-        ((Scheme.Modules.pushforward i).obj G).val.presheaf).stalk x) :=
+        ((AlgebraicGeometry.Scheme.Modules.pushforward i).obj G).val.presheaf).stalk x) :=
     closedInclusion_pushforward_stalk_isZero_of_not_mem_range
       (TopCat.of Z) (TopCat.of X) i.base i.isClosedEmbedding
-      ⟨(Scheme.Modules.toPresheaf Z).obj G, Scheme.Modules.isSheaf G⟩ x hx
+      ⟨(AlgebraicGeometry.Scheme.Modules.toPresheaf Z).obj G, AlgebraicGeometry.Scheme.Modules.isSheaf G⟩ x hx
   fun hmem => (not_nontrivial_iff_subsingleton.mpr
       (AddCommGrpCat.subsingleton_of_isZero hzero))
     ((SheafOfModules.mem_supp_iff_nontrivial_stalk
-      ((Scheme.Modules.pushforward i).obj G) x).mp hmem)
+      ((AlgebraicGeometry.Scheme.Modules.pushforward i).obj G) x).mp hmem)
 
 /-- **The support of a direct image along a closed immersion is the image of the support**:
 `Supp (i_*𝒢) = i(Supp 𝒢)`. -/
 theorem supp_pushforward_of_isClosedImmersion :
-    SheafOfModules.supp ((Scheme.Modules.pushforward i).obj G) =
+    SheafOfModules.supp ((AlgebraicGeometry.Scheme.Modules.pushforward i).obj G) =
       i.base '' SheafOfModules.supp G := by
   ext x
   refine ⟨fun hx => ?_, ?_⟩
@@ -490,25 +493,25 @@ theorem supp_pushforward_of_isClosedImmersion :
 closed embedding `i` to the support. -/
 def suppPushforwardHomeomorph :
     ↥(SheafOfModules.supp G) ≃ₜ
-      ↥(SheafOfModules.supp ((Scheme.Modules.pushforward i).obj G)) :=
+      ↥(SheafOfModules.supp ((AlgebraicGeometry.Scheme.Modules.pushforward i).obj G)) :=
   (IsEmbedding.homeomorphImage i.isClosedEmbedding.isEmbedding (SheafOfModules.supp G)).trans
     (Homeomorph.setCongr (supp_pushforward_of_isClosedImmersion i G).symm)
 
 /-- `AlgebraicGeometry.suppPushforwardHomeomorph` is the restriction of `i` on points. -/
 theorem coe_suppPushforwardHomeomorph (a : ↥(SheafOfModules.supp G)) :
     ((suppPushforwardHomeomorph i G a : ↥(SheafOfModules.supp
-      ((Scheme.Modules.pushforward i).obj G))) : X) = i.base (a : Z) := rfl
+      ((AlgebraicGeometry.Scheme.Modules.pushforward i).obj G))) : X) = i.base (a : Z) := rfl
 
 /-- **The dimension of the support is unchanged by a direct image along a closed immersion.** -/
 theorem topologicalKrullDim_supp_pushforward_of_isClosedImmersion :
-    topologicalKrullDim (SheafOfModules.supp ((Scheme.Modules.pushforward i).obj G)) =
+    topologicalKrullDim (SheafOfModules.supp ((AlgebraicGeometry.Scheme.Modules.pushforward i).obj G)) =
       topologicalKrullDim (SheafOfModules.supp G) :=
   (IsHomeomorph.topologicalKrullDim_eq _ (suppPushforwardHomeomorph i G).isHomeomorph).symm
 
 /-- **The descent measure of [Stacks, Tag 0BEM] is unchanged by a direct image along a closed
 immersion**: `natDimSupp (i_*𝒢) = natDimSupp 𝒢`. -/
 theorem natDimSupp_pushforward_of_isClosedImmersion :
-    natDimSupp ((Scheme.Modules.pushforward i).obj G) = natDimSupp G :=
+    natDimSupp ((AlgebraicGeometry.Scheme.Modules.pushforward i).obj G) = natDimSupp G :=
   congrArg (fun d : WithBot ENat => (d.unbotD 0).toNat)
     (topologicalKrullDim_supp_pushforward_of_isClosedImmersion i G)
 
@@ -518,8 +521,8 @@ point of `Supp (i_*𝒢)` over `Supp (i_*𝒢₁)` has one preimage, and it lies
 theorem image_preimage_val_supp_pushforward (G₁ : Z.Modules) :
     suppPushforwardHomeomorph i G ''
         ((Subtype.val : ↥(SheafOfModules.supp G) → Z) ⁻¹' SheafOfModules.supp G₁) =
-      (Subtype.val : ↥(SheafOfModules.supp ((Scheme.Modules.pushforward i).obj G)) → X) ⁻¹'
-        SheafOfModules.supp ((Scheme.Modules.pushforward i).obj G₁) := by
+      (Subtype.val : ↥(SheafOfModules.supp ((AlgebraicGeometry.Scheme.Modules.pushforward i).obj G)) → X) ⁻¹'
+        SheafOfModules.supp ((AlgebraicGeometry.Scheme.Modules.pushforward i).obj G₁) := by
   ext b
   constructor
   · rintro ⟨a, ha, rfl⟩
@@ -534,8 +537,8 @@ support-dimension drops (`AlgebraicGeometry.IsTwistDifferenceStep`), so it is th
 passage to the scheme-theoretic support of [Stacks, Tag 02OM] has to preserve. -/
 theorem isNowhereDense_preimage_val_supp_pushforward_iff (G₁ : Z.Modules) :
     IsNowhereDense ((Subtype.val :
-          ↥(SheafOfModules.supp ((Scheme.Modules.pushforward i).obj G)) → X) ⁻¹'
-        SheafOfModules.supp ((Scheme.Modules.pushforward i).obj G₁)) ↔
+          ↥(SheafOfModules.supp ((AlgebraicGeometry.Scheme.Modules.pushforward i).obj G)) → X) ⁻¹'
+        SheafOfModules.supp ((AlgebraicGeometry.Scheme.Modules.pushforward i).obj G₁)) ↔
       IsNowhereDense ((Subtype.val : ↥(SheafOfModules.supp G) → Z) ⁻¹'
         SheafOfModules.supp G₁) := by
   rw [← image_preimage_val_supp_pushforward i G G₁]
@@ -546,3 +549,4 @@ end Support
 end AlgebraicGeometry
 
 end
+end Stacks

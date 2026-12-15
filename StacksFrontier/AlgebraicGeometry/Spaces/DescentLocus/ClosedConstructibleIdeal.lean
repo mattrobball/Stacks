@@ -24,11 +24,13 @@ scheme then misses `C` exactly when `J` generates the unit ideal of `Γ(T, ⊤)`
 
 @[expose] public section
 
+namespace Stacks
 open CategoryTheory PrimeSpectrum Topology
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 /-- A closed constructible subset of the spectrum of a ring is the zero locus of a finitely
 generated ideal. -/
@@ -53,23 +55,23 @@ theorem range_comap_subset_compl_zeroLocus_iff {R A : Type*} [CommRing R] [CommR
 ideals.** For a closed constructible subset `C` of an affine scheme `U` there is a finitely
 generated ideal `J` of `Γ(U, ⊤)` such that a morphism `t : T ⟶ U` from an affine scheme has
 image disjoint from `C` exactly when `J` generates the unit ideal of `Γ(T, ⊤)`. -/
-theorem exists_fg_ideal_range_subset_compl_iff {U : Scheme.{u}} [IsAffine U] {C : Set U}
+theorem exists_fg_ideal_range_subset_compl_iff {U : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsAffine U] {C : Set U}
     (hC : IsClosed C) (hC' : IsConstructible C) :
-    ∃ J : Ideal Γ(U, ⊤), J.FG ∧ ∀ (T : Scheme.{u}) [IsAffine T] (t : T ⟶ U),
+    ∃ J : Ideal Γ(U, ⊤), J.FG ∧ ∀ (T : AlgebraicGeometry.Scheme.{u}) [AlgebraicGeometry.IsAffine T] (t : T ⟶ U),
       (Set.range t.base ⊆ Cᶜ ↔ J.map t.appTop.hom = ⊤) := by
-  let h : U ≃ₜ Spec Γ(U, ⊤) := Scheme.homeoOfIso U.isoSpec
+  let h : U ≃ₜ AlgebraicGeometry.Spec Γ(U, ⊤) := AlgebraicGeometry.Scheme.homeoOfIso U.isoSpec
   have hC₁ : IsClosed (h.symm ⁻¹' C) := hC.preimage h.symm.continuous
   have hC₂ : IsConstructible (h.symm ⁻¹' C) :=
-    (h.symm.isConstructible_preimage_iff C).2 hC'
+    ((Homeomorph.isConstructible_preimage_iff h.symm C)).2 hC'
   obtain ⟨J, hJ, hJC⟩ := exists_fg_zeroLocus_eq_of_isClosed_of_isConstructible hC₁ hC₂
   refine ⟨J, hJ, fun T _ t => ?_⟩
   rw [← range_comap_subset_compl_zeroLocus_iff, hJC]
-  have hrange : Set.range t.base = Set.range (Spec.map t.appTop ≫ U.isoSpec.inv).base := by
+  have hrange : Set.range t.base = Set.range (AlgebraicGeometry.Spec.map t.appTop ≫ U.isoSpec.inv).base := by
     have hs : Function.Surjective T.isoSpec.inv.base :=
-      (Scheme.homeoOfIso T.isoSpec.symm).surjective
-    rw [Scheme.isoSpec_inv_naturality, Scheme.Hom.comp_base, TopCat.coe_comp, Set.range_comp,
+      (AlgebraicGeometry.Scheme.homeoOfIso T.isoSpec.symm).surjective
+    rw [AlgebraicGeometry.Scheme.isoSpec_inv_naturality, AlgebraicGeometry.Scheme.Hom.comp_base, TopCat.coe_comp, Set.range_comp,
       hs.range_eq, Set.image_univ]
-  rw [hrange, Scheme.Hom.comp_base, TopCat.coe_comp, Set.range_comp]
+  rw [hrange, AlgebraicGeometry.Scheme.Hom.comp_base, TopCat.coe_comp, Set.range_comp]
   constructor
   · rintro hsub _ ⟨p, rfl⟩ hp
     exact hsub ⟨_, ⟨p, rfl⟩, rfl⟩ hp
@@ -77,3 +79,4 @@ theorem exists_fg_ideal_range_subset_compl_iff {U : Scheme.{u}} [IsAffine U] {C 
     exact hsub ⟨p, rfl⟩ hp
 
 end AlgebraicGeometry.Space
+end Stacks

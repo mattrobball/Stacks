@@ -51,20 +51,22 @@ internal Hom out of a free sheaf of modules with a product.
 * [Stacks Project, Tag 03EN](https://stacks.math.columbia.edu/tag/03EN)
 -/
 
+namespace Stacks
 attribute [local instance high]
   CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
   CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.RingedSite
+open scoped _root_.AlgebraicGeometry
 
 variable (X : RingedSite.{u, u, u}) [HasWeakSheafify X.J CommRingCat.{u}]
-  (h : Presheaf.globalSections (X.O.obj ⋙ forget CommRingCat.{u}))
+  (h : CategoryTheory.Presheaf.globalSections (X.O.obj ⋙ forget CommRingCat.{u}))
 
 /-- The ringed site with the same underlying site and with structure sheaf `𝒪_f`. -/
 abbrev awayRingedSite : RingedSite.{u, u, u} := { C := X.C, J := X.J, O := awaySheaf h }
@@ -427,3 +429,4 @@ end FreeSource
 end AlgebraicGeometry.RingedSite
 
 end
+end Stacks

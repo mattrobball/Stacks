@@ -44,7 +44,7 @@ namespace Stacks.AlgebraicGeometry.ReflexiveModules
 variable {X : Scheme.{u}}
 
 /-- The local ring of an integral scheme is a domain, in the `ringStalk` spelling. -/
-public instance isDomain_ringStalk [IsIntegral X] (x : X) : IsDomain (ringStalk X.sheaf x) :=
+public instance isDomain_ringStalk [AlgebraicGeometry.IsIntegral X] (x : X) : IsDomain (ringStalk X.sheaf x) :=
   inferInstanceAs (IsDomain (X.presheaf.stalk x))
 
 /-- The local ring of a scheme is a local ring, in the `ringStalk` spelling. -/
@@ -64,37 +64,37 @@ end Stacks.AlgebraicGeometry.ReflexiveModules
 namespace AlgebraicGeometry.Scheme.Modules
 
 variable {X : Scheme.{u}} {F F' : X.Modules} (f : F ⟶ F') (r : ℕ) (x : X)
-  [(exteriorPower F (r : ℤ)).IsFinitePresentation]
-  [(dualSheaf (exteriorPower F (r : ℤ))).IsFinitePresentation]
-  [(exteriorPower F' (r : ℤ)).IsFinitePresentation]
-  [(dualSheaf (exteriorPower F' (r : ℤ))).IsFinitePresentation]
+  [(Stacks.AlgebraicGeometry.Scheme.Modules.exteriorPower F (r : ℤ)).IsFinitePresentation]
+  [(dualSheaf (Stacks.AlgebraicGeometry.Scheme.Modules.exteriorPower F (r : ℤ))).IsFinitePresentation]
+  [(Stacks.AlgebraicGeometry.Scheme.Modules.exteriorPower F' (r : ℤ)).IsFinitePresentation]
+  [(dualSheaf (Stacks.AlgebraicGeometry.Scheme.Modules.exteriorPower F' (r : ℤ))).IsFinitePresentation]
 
 /-- The stalk of the determinant of `F` is nontrivial as soon as the double dual of
 `⋀^r (F_x)` is. -/
-public theorem nontrivial_modStalk_det
+public theorem _root_.Stacks.AlgebraicGeometry.Scheme.Modules.nontrivial_modStalk_det
     [Nontrivial (Module.Dual (ringStalk X.sheaf x) (Module.Dual (ringStalk X.sheaf x)
       (⋀[ringStalk X.sheaf x]^r (modStalk F x))))] :
-    Nontrivial (modStalk (reflexiveHull (exteriorPower F (r : ℤ))) x) :=
-  (detStalkEquiv F r x).toEquiv.nontrivial
+    Nontrivial (modStalk (reflexiveHull (Stacks.AlgebraicGeometry.Scheme.Modules.exteriorPower F (r : ℤ))) x) :=
+  (Stacks.AlgebraicGeometry.Scheme.Modules.detStalkEquiv F r x).toEquiv.nontrivial
 
 /-- The determinant comparison map is nonzero, given one point where the stalk of the
 determinant of `F` is nontrivial and the stalk map of `f` is onto with torsion kernel. -/
-public theorem detMap_ne_zero_of_surjective_of_ker_le_torsion
+public theorem _root_.Stacks.AlgebraicGeometry.Scheme.Modules.detMap_ne_zero_of_surjective_of_ker_le_torsion
     [IsDomain (ringStalk X.sheaf x)]
-    [Nontrivial (modStalk (reflexiveHull (exteriorPower F (r : ℤ))) x)]
+    [Nontrivial (modStalk (reflexiveHull (Stacks.AlgebraicGeometry.Scheme.Modules.exteriorPower F (r : ℤ))) x)]
     (h : Function.Surjective (stalkHom f x))
     (hker : LinearMap.ker (stalkHom f x) ≤
       Submodule.torsion (ringStalk X.sheaf x) (modStalk F x)) :
-    detMap f (r : ℤ) ≠ 0 :=
-  ne_zero_of_injective_stalkHom (detMap f (r : ℤ)) x
-    (bijective_stalkHom_detMap_of_surjective_of_ker_le_torsion f r x h hker).1
+    Stacks.AlgebraicGeometry.Scheme.Modules.detMap f (r : ℤ) ≠ 0 :=
+  ne_zero_of_injective_stalkHom (Stacks.AlgebraicGeometry.Scheme.Modules.detMap f (r : ℤ)) x
+    (Stacks.AlgebraicGeometry.Scheme.Modules.bijective_stalkHom_detMap_of_surjective_of_ker_le_torsion f r x h hker).1
 
 /-- The determinant comparison map is nonzero, given one point where the stalk of the
 determinant of `F` is nontrivial and the stalk map of `f` is bijective. -/
-public theorem detMap_ne_zero_of_bijective_stalkHom
-    [Nontrivial (modStalk (reflexiveHull (exteriorPower F (r : ℤ))) x)]
-    (h : Function.Bijective (stalkHom f x)) : detMap f (r : ℤ) ≠ 0 :=
-  ne_zero_of_injective_stalkHom (detMap f (r : ℤ)) x (bijective_stalkHom_detMap f r x h).1
+public theorem _root_.Stacks.AlgebraicGeometry.Scheme.Modules.detMap_ne_zero_of_bijective_stalkHom
+    [Nontrivial (modStalk (reflexiveHull (Stacks.AlgebraicGeometry.Scheme.Modules.exteriorPower F (r : ℤ))) x)]
+    (h : Function.Bijective (stalkHom f x)) : Stacks.AlgebraicGeometry.Scheme.Modules.detMap f (r : ℤ) ≠ 0 :=
+  ne_zero_of_injective_stalkHom (Stacks.AlgebraicGeometry.Scheme.Modules.detMap f (r : ℤ)) x (Stacks.AlgebraicGeometry.Scheme.Modules.bijective_stalkHom_detMap f r x h).1
 
 end AlgebraicGeometry.Scheme.Modules
 

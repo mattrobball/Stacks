@@ -43,8 +43,8 @@ sheaves with coefficients in `AddCommGrpCat.{max (u + 1) r}`.
 -/
 
 attribute [local instance high]
-  AlgebraicGeometry.Scheme.hasSheafify_smallEtaleTopology
-  AlgebraicGeometry.Scheme.wEqualsLocallyBijective_smallEtaleTopology
+  Stacks.AlgebraicGeometry.Scheme.hasSheafify_smallEtaleTopology
+  Stacks.AlgebraicGeometry.Scheme.wEqualsLocallyBijective_smallEtaleTopology
 
 @[expose] public noncomputable section
 
@@ -122,7 +122,7 @@ attribute [local instance] HasDerivedCategory.standard in
 /-- Forgetting the module structure commutes with placing a sheaf in degree zero, on bounded
 below derived categories. -/
 def etaleModuleForgetUnivPlusSingleIso (Z : Scheme.{u}) (G : EtaleModules.{u, r} Λ Z) :
-    (etaleModuleForgetAb.{u, r} Λ Z).mapDerivedCategoryPlus.obj
+    (CategoryTheory.Functor.mapDerivedCategoryPlus (etaleModuleForgetAb.{u, r} Λ Z)).obj
         ((DerivedCategory.Plus.singleFunctor (EtaleModules.{u, r} Λ Z) 0).obj G) ≅
       (DerivedCategory.Plus.singleFunctor
         (Sheaf Z.smallEtaleTopology AddCommGrpCat.{max (u + 1) r}) 0).obj
@@ -143,7 +143,7 @@ def etaleModuleForgetUnivRightDerivedDirectImageIso (f : X ⟶ Y) (G : EtaleModu
   let e : etaleModuleDirectImage.{u, r} Λ f ⋙ U ≅
       etaleModuleForgetAb.{u, r} Λ X ⋙ etaleAbelianDirectImage.{u, r} f :=
     NatIso.ofComponents (fun _ => Iso.refl _) (fun _ => rfl)
-  let D := Functor.rightDerivedRestrictionIso _ _ _ _ e
+  let D := CategoryTheory.Functor.rightDerivedRestrictionIso _ _ _ _ e
     (fun I _ => rightAcyclic_etaleAbelianDirectImage_etaleModuleForgetUniv_obj Λ f I)
   U.mapIso ((Stacks.DerivedIndexing.rightDerivedIso (etaleModuleDirectImage.{u, r} Λ f) q).app G) ≪≫
     ((StacksDraft.PseudoCoherence.mapDerivedCategoryCompHomologyFunctorIso U (q : ℤ)).app
@@ -224,7 +224,7 @@ universe. -/
 theorem isTorsionEtaleModule_etaleModuleExtensionByZero_obj_univ {U X : Scheme.{u}} (j : U ⟶ X)
     [Etale j] (F : EtaleModules.{u, r} Λ U) (hF : IsTorsionEtaleModule.{u, r} Λ U F) :
     IsTorsionEtaleModule.{u, r} Λ X ((etaleModuleExtensionByZero.{u, r} Λ j).obj F) := by
-  let G := Scheme.Etale.smallEtaleCompose j
+  let G := AlgebraicGeometry.Scheme.Etale.smallEtaleCompose j
   have hL : IsLocallyTorsionModulePresheaf X.smallEtaleTopology (G.op.leftKanExtension F.obj) :=
     isLocallyTorsionModulePresheaf_leftKanExtension X.smallEtaleTopology G
       (CoverPreserving.of_isContinuous _ _ _) F.obj hF

@@ -58,15 +58,17 @@ chart and for `AlgebraicGeometry.Space.modulePullback` of Tag 03LU to exist.
 * [Stacks Project, Tag 03BZ](https://stacks.math.columbia.edu/tag/03BZ)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
   {Xs' Xs Ys : AlgebraicSpaces B S hS} {a : Xs' ⟶ Xs}
 
 /-- An étale scheme chart of `X'`, read as an étale scheme chart of `X` along an étale morphism
@@ -92,7 +94,7 @@ chart of `X`.
 Both are chart restrictions on one and the same scheme, and the comparison is the base change of
 the chart restriction along the identity of that scheme. -/
 def restrictToChartEtaleSourceIso (ha : IsEtale B S hS a.hom)
-    (F : Modules.{u, u} B S hS Xs.obj Xs.property) (hF : F.IsQuasicoherentOnSite)
+    (F : Modules.{u, u} B S hS Xs.obj Xs.property) (hF : (SheafOfModules.IsQuasicoherentOnSite F))
     (W : SmallEtale B S hS Xs'.obj) :
     restrictToChart B S hS Xs.property F (chartOfEtaleSource B S hS ha W) ≅
       restrictToChart B S hS Xs'.property ((modulePullback B S hS a).obj F) W :=
@@ -118,3 +120,4 @@ def chartDiagramOfEtaleSource (ha : IsEtale B S hS a.hom) (f : Xs ⟶ Ys)
 end AlgebraicGeometry.Space
 
 end
+end Stacks

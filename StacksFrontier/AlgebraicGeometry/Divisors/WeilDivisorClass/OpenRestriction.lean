@@ -35,6 +35,7 @@ This is the exact sequence `⊕_{Z ∩ X = ∅} 𝐙[Z] ⟶ Cl(Y) ⟶ Cl(X) ⟶ 
   classes of the prime divisors outside `X`.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
 open Order
@@ -42,13 +43,14 @@ open Order
 universe u
 
 namespace AlgebraicGeometry.OpenWeilRestriction
+open scoped _root_.AlgebraicGeometry
 
-variable {X Y : Scheme.{u}} (j : X ⟶ Y) [IsOpenImmersion j]
+variable {X Y : AlgebraicGeometry.Scheme.{u}} (j : X ⟶ Y) [AlgebraicGeometry.IsOpenImmersion j]
 
 /-- The prime divisor of `Y` whose generic point is the image of the generic point of `W`. -/
 def primeDivisorMap (W : PrimeDivisor X) : PrimeDivisor Y :=
   PrimeDivisor.ofCoheightOne (j.base W.genericPoint)
-    ((coheight_eq_of_isOpenImmersion j).trans W.coheight_genericPoint)
+    ((AlgebraicGeometry.coheight_eq_of_isOpenImmersion j).trans W.coheight_genericPoint)
 
 /-- The generic point of `primeDivisorMap j W` is the image under `j` of the generic point of
 `W`. -/
@@ -70,25 +72,25 @@ theorem mem_range_primeDivisorMap_iff (Z : PrimeDivisor Y) :
     exact ⟨_, (genericPoint_primeDivisorMap j W).symm⟩
   · rintro ⟨x, hx⟩
     have hc : coheight x = 1 := by
-      rw [← coheight_eq_of_isOpenImmersion j, hx]
+      rw [← AlgebraicGeometry.coheight_eq_of_isOpenImmersion j, hx]
       exact Z.coheight_genericPoint
     refine ⟨PrimeDivisor.ofCoheightOne x hc, PrimeDivisor.genericPoint_injective ?_⟩
     rw [genericPoint_primeDivisorMap, PrimeDivisor.genericPoint_ofCoheightOne, hx]
 
 /-- The Weil divisor `1 · [Z]` on a Noetherian scheme. -/
-def primeWeil [IsNoetherian Y] (Z : PrimeDivisor Y) : WeilDivisor Y := by
+def primeWeil [AlgebraicGeometry.IsNoetherian Y] (Z : PrimeDivisor Y) : WeilDivisor Y := by
   classical
   exact ⟨Pi.single Z 1, (mem_weilDivisor_iff_finite_support _).2
     ((Set.finite_singleton Z).subset (Pi.support_single_subset))⟩
 
 open Classical in
 /-- The coefficient of `primeWeil Z` at `Z'` is `1` if `Z' = Z` and `0` otherwise. -/
-theorem primeWeil_apply [IsNoetherian Y] (Z Z' : PrimeDivisor Y) :
+theorem primeWeil_apply [AlgebraicGeometry.IsNoetherian Y] (Z Z' : PrimeDivisor Y) :
     (primeWeil Z).val Z' = if Z' = Z then 1 else 0 := by
   classical
   simp only [primeWeil, Pi.single_apply]
 
-variable [IsNoetherian X] [IsNoetherian Y]
+variable [AlgebraicGeometry.IsNoetherian X] [AlgebraicGeometry.IsNoetherian Y]
 
 /-- **Restriction of Weil divisors** along an open immersion: the coefficient at a prime divisor
 `W` of `X` is the coefficient at the prime divisor of `Y` with the same generic point. -/
@@ -131,7 +133,7 @@ theorem restrictWeil_extendWeil (D : WeilDivisor X) : restrictWeil j (extendWeil
 theorem surjective_restrictWeil : Function.Surjective (restrictWeil j) := fun D =>
   ⟨extendWeil j D, restrictWeil_extendWeil j D⟩
 
-variable [IsIntegral X] [IsIntegral Y] [IsDominant j]
+variable [AlgebraicGeometry.IsIntegral X] [AlgebraicGeometry.IsIntegral Y] [AlgebraicGeometry.IsDominant j]
 
 /-- **Restriction carries `div_Y(f)` to the divisor of the restriction of `f`.** -/
 theorem restrictWeil_principalDivisor (f : (Stacks.Chow.rationalFunctions Y)ˣ) :
@@ -231,3 +233,4 @@ theorem ker_restrictClass {ι : Type*} [Finite ι] (Z : ι → PrimeDivisor Y)
 end AlgebraicGeometry.OpenWeilRestriction
 
 end
+end Stacks

@@ -68,15 +68,17 @@ statement.
 * [Stacks Project, Tag 0489](https://stacks.math.columbia.edu/tag/0489)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **Stacks 04S6, condition (5).** Let `F` be a sheaf on the big fppf site of a scheme `S`
 whose absolute diagonal is representable by algebraic spaces, and suppose there is an algebraic
@@ -169,3 +171,4 @@ theorem isRepresentableByAlgebraicSpaces_of_comp_of_flat_surjective_unconditiona
 end AlgebraicGeometry.Space
 
 end
+end Stacks

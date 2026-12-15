@@ -19,7 +19,8 @@ class `CovBounded IsCov κ` is not shown to be a set; Stacks 000X with the `V_α
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Cardinal
+namespace Stacks
+open _root_.CategoryTheory CategoryTheory.Limits Cardinal
 
 universe u v w
 
@@ -136,3 +137,4 @@ theorem exists_covBounded_isSite_of_univ
     ⟨covBounded_isoCond_univ hIso hκ, covBounded_compositionCond_univ hComp hκ,
       covBounded_baseChangeCond_univ hBC⟩,
     exists_bounded_combequiv_rep_univ le_sup_right hκ_rep⟩
+end Stacks

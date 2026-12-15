@@ -36,7 +36,7 @@ universe v u
 
 namespace Stacks.ExtCup
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Abelian MonoidalCategory Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits CategoryTheory.Abelian MonoidalCategory Opposite
   ModuleSheafCohomology Stacks.Cohomology.ModuleComparison Stacks.Cohomology.RightDerivedEdge
 
 variable {C : Type u} [Category.{v} C] [Abelian C] [MonoidalCategory C] [HasExt.{v} C]

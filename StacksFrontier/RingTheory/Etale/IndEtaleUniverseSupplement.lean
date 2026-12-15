@@ -13,6 +13,7 @@ If `B` is ind-étale over `A`, every `A`-algebra map into `B` from a finitely pr
 * `StacksDraft.IndEtale.exists_etale_factorization`.
 -/
 
+namespace Stacks
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits
@@ -49,3 +50,4 @@ theorem IndEtale.exists_etale_factorization {A B : Type u} [CommRing A] [CommRin
 end StacksDraft
 
 end
+end Stacks

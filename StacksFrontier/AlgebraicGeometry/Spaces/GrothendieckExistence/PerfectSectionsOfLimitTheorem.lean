@@ -29,6 +29,7 @@ the statement for every coherator and every derived limit triangle.
 * [Stacks Project, Tag 0CX6](https://stacks.math.columbia.edu/tag/0CX6)
 -/
 
+namespace Stacks
 attribute [local instance]
   AlgebraicGeometry.Space.FlatSheafExistenceSituation.hasProduct_derivedSystem
 attribute [local instance] AlgebraicGeometry.Space.additive_shiftFunctor_spaceDerivedCategory
@@ -37,11 +38,12 @@ attribute [local instance] AlgebraicGeometry.Space.pretriangulated_spaceDerivedC
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Pretriangulated Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.Pretriangulated _root_.Opposite _root_.CategoryTheory.Pretriangulated.Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 namespace FlatSheafExistenceSituation
 
@@ -120,3 +122,5 @@ theorem ringIsPerfect_limitSections_and_isIso_baseChangeMap
 end FlatSheafExistenceSituation
 
 end AlgebraicGeometry.Space
+end
+end Stacks

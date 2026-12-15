@@ -91,16 +91,18 @@ which for the presenting groupoid of **Stacks 04T3** come from its smoothness.
 * [Stacks Project, Tag 06QJ](https://stacks.math.columbia.edu/tag/06QJ)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 open CartesianMonoidalCategory MonoidalCategory MonObj
 
 universe u
 
 namespace AlgebraicGeometry.GroupoidInAlgebraicSpaces
+open scoped _root_.AlgebraicGeometry
 
-variable {C : BigFppfSite.{u}} {S : Scheme.{u}} {hS : C.Contains S}
+variable {C : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : C.Contains S}
   {B : AlgebraicSpaces C S hS}
 
 /-- The action morphism of **Stacks 0449**, read on underlying arrows: it is the groupoid
@@ -468,3 +470,4 @@ end Quotient
 end AlgebraicGeometry.GroupoidInAlgebraicSpaces
 
 end
+end Stacks

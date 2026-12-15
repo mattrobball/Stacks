@@ -43,15 +43,17 @@ definition — as a Noetherian adic ring has — is adic (Stacks 0GBS).
 * [Stacks Project, Tag 0AQ2](https://stacks.math.columbia.edu/tag/0AQ2)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 namespace AlgebraicGeometry.FormalSpace
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **Stacks 0GCR.** Let `f : X ⟶ Y` and `g : Z ⟶ Y` be morphisms of locally Noetherian formal
 algebraic spaces over `S`. If `f` is rig-smooth and `g` is adic, then the base change
@@ -72,3 +74,4 @@ theorem isRigSmooth_pullback_snd {X Y Z : FppfSheaf B S hS} (f : X ⟶ Y) (g : Z
 end AlgebraicGeometry.FormalSpace
 
 end
+end Stacks

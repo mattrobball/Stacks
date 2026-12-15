@@ -133,11 +133,11 @@ vanishing shadow is `Stacks.ProjectiveCohomology.isZero_Hgroup_twistingSheaf_iff
 public noncomputable def cechHomologyIsoRightDerivedTwistingSheaf (n : ℕ) (d : ℤ) (q : ℕ) :
     ((Stacks.Cohomology.sectionsFunctor
           (AlgebraicGeometry.Proj (polyGrading R n)) ⊤).rightDerived q).obj
-        (ProjectiveSpectrum.Proj.twistingSheaf (polyGrading R n) d) ≅
+        (AlgebraicGeometry.ProjectiveSpectrum.Proj.twistingSheaf (polyGrading R n) d) ≅
       (cechComplex.{u, u, u, u}
         (⊤ : (AlgebraicGeometry.Proj (polyGrading R n)).Opens)
         (basicOpenXAtUniverse R n) (iSup_basicOpenXAtUniverse_eq_top R n).symm
-        (ProjectiveSpectrum.Proj.twistingSheaf (polyGrading R n) d)).homology q :=
+        (AlgebraicGeometry.ProjectiveSpectrum.Proj.twistingSheaf (polyGrading R n) d)).homology q :=
   @Stacks.Cohomology.CechIso.cechHomologyIsoRightDerived
     (AlgebraicGeometry.Proj (polyGrading R n)) _ ⊤ (basicOpenXAtUniverse R n)
     (iSup_basicOpenXAtUniverse_eq_top R n).symm

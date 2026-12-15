@@ -57,21 +57,23 @@ quasi-compactness and flatness have base-change lemmas about the first projectio
 * [Stacks Project, Tag 06PY](https://stacks.math.columbia.edu/tag/06PY)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 namespace AlgebraicGeometry.Stack.AlgebraicStacks
+open scoped _root_.AlgebraicGeometry
 
 universe u w
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
   {𝒳 𝒴 𝒵 : Stack.AlgebraicStacks.{u, w} B S hS}
 
 /-- The morphism `𝒴 ×_𝒳 𝒵 ⟶ 𝒳` of a 2-fibre product of a cospan of quasi-compact 1-morphisms
 of algebraic stacks over `S` is quasi-compact. -/
 theorem isQuasiCompactMorphism_fst_comp (a : 𝒴 ⟶ 𝒳) (b : 𝒵 ⟶ 𝒳)
-    (P : Bicategory.TwoCommSq a b) (hP : Bicategory.IsTwoFibreProduct P)
+    (P : CategoryTheory.Bicategory.TwoCommSq a b) (hP : CategoryTheory.Bicategory.IsTwoFibreProduct P)
     (ha : IsQuasiCompactMorphism B S hS a) (hb : IsQuasiCompactMorphism B S hS b) :
     IsQuasiCompactMorphism B S hS (P.fst ≫ a) :=
   isQuasiCompactMorphism_comp B S hS P.fst a
@@ -80,17 +82,17 @@ theorem isQuasiCompactMorphism_fst_comp (a : 𝒴 ⟶ 𝒳) (b : 𝒵 ⟶ 𝒳)
 /-- The morphism `𝒴 ×_𝒳 𝒵 ⟶ 𝒳` of a 2-fibre product of a cospan of quasi-separated 1-morphisms
 of algebraic stacks over `S` is quasi-separated. -/
 theorem isQuasiSeparated_fst_comp (a : 𝒴 ⟶ 𝒳) (b : 𝒵 ⟶ 𝒳)
-    (P : Bicategory.TwoCommSq a b) (hP : Bicategory.IsTwoFibreProduct P)
+    (P : CategoryTheory.Bicategory.TwoCommSq a b) (hP : CategoryTheory.Bicategory.IsTwoFibreProduct P)
     (ha : IsQuasiSeparated B S hS a) (hb : IsQuasiSeparated B S hS b) :
     IsQuasiSeparated B S hS (P.fst ≫ a) :=
   isQuasiSeparated_comp B S hS P.fst a
     (isQuasiSeparated_baseChange_of_isTwoFibreProduct B S hS b a P.swap
-      (Bicategory.isTwoFibreProduct_swap hP) hb) ha
+      (CategoryTheory.Bicategory.isTwoFibreProduct_swap hP) hb) ha
 
 /-- The morphism `𝒴 ×_𝒳 𝒵 ⟶ 𝒳` of a 2-fibre product of a cospan of flat 1-morphisms of
 algebraic stacks over `S` is flat. -/
 theorem isFlat_fst_comp (a : 𝒴 ⟶ 𝒳) (b : 𝒵 ⟶ 𝒳)
-    (P : Bicategory.TwoCommSq a b) (hP : Bicategory.IsTwoFibreProduct P)
+    (P : CategoryTheory.Bicategory.TwoCommSq a b) (hP : CategoryTheory.Bicategory.IsTwoFibreProduct P)
     (ha : IsFlat B S hS a) (hb : IsFlat B S hS b) :
     IsFlat B S hS (P.fst ≫ a) :=
   isFlat_comp B S hS P.fst a (isFlat_baseChange B S hS b a P hP hb) ha
@@ -98,3 +100,4 @@ theorem isFlat_fst_comp (a : 𝒴 ⟶ 𝒳) (b : 𝒵 ⟶ 𝒳)
 end AlgebraicGeometry.Stack.AlgebraicStacks
 
 end
+end Stacks

@@ -197,7 +197,7 @@ at all, by `Stacks.Algebraization.mono_comparisonMap`. -/
 theorem isIso_comparisonMap_first_of_middle
     [IsNoetherianRing A]
     (S : ShortComplex (complementZeroLocus A a : Scheme).Modules) (hS : S.ShortExact)
-    [S.X₁.IsCoherent] [S.X₂.IsCoherent] [S.X₃.IsCoherent]
+    [(Root.SheafOfModules.IsCoherent S.X₁)] [(Root.SheafOfModules.IsCoherent S.X₂)] [(Root.SheafOfModules.IsCoherent S.X₃)]
     (h₂ : IsIso (comparisonMap A I a S.X₂)) :
     IsIso (comparisonMap A I a S.X₁) := by
   have hBf := injective_limMap_formalSectionsMap A I a S.f hS.mono_f
@@ -229,16 +229,16 @@ sequence `0 → E → P → P/E → 0`, so this is
 `Stacks.Algebraization.isIso_comparisonMap_first_of_middle` applied to that sequence. Nothing is
 required of the quotient. -/
 theorem isIso_comparisonMap_of_mono [IsNoetherianRing A]
-    {E P : (complementZeroLocus A a : Scheme).Modules} [E.IsCoherent] [P.IsCoherent]
+    {E P : (complementZeroLocus A a : Scheme).Modules} [(Root.SheafOfModules.IsCoherent E)] [(Root.SheafOfModules.IsCoherent P)]
     (i : E ⟶ P) (hi : Mono (C := (complementZeroLocus A a : Scheme).Modules) i)
     (hP : IsIso (comparisonMap A I a P)) :
     IsIso (comparisonMap A I a E) := by
-  have : (ShortComplex.cokernelSequence
-      (C := (complementZeroLocus A a : Scheme).Modules) i).X₁.IsCoherent := ‹E.IsCoherent›
-  have : (ShortComplex.cokernelSequence
-      (C := (complementZeroLocus A a : Scheme).Modules) i).X₂.IsCoherent := ‹P.IsCoherent›
-  have : (ShortComplex.cokernelSequence
-      (C := (complementZeroLocus A a : Scheme).Modules) i).X₃.IsCoherent :=
+  have : (Root.SheafOfModules.IsCoherent (ShortComplex.cokernelSequence
+      (C := (complementZeroLocus A a : Scheme).Modules) i).X₁) := ‹(Root.SheafOfModules.IsCoherent E)›
+  have : (Root.SheafOfModules.IsCoherent (ShortComplex.cokernelSequence
+      (C := (complementZeroLocus A a : Scheme).Modules) i).X₂) := ‹(Root.SheafOfModules.IsCoherent P)›
+  have : (Root.SheafOfModules.IsCoherent (ShortComplex.cokernelSequence
+      (C := (complementZeroLocus A a : Scheme).Modules) i).X₃) :=
     AlgebraicGeometry.CoherentAbelian.isCoherent_cokernel
       (R := (complementZeroLocus A a : Scheme).ringCatSheaf) i
   exact isIso_comparisonMap_first_of_middle A I a _
@@ -255,8 +255,8 @@ the comparison of a section near the formal locus; the two are recombined along 
 and `CategoryTheory.Limits.biprod.total` identifies the result with the original. -/
 theorem isIso_comparisonMap_biprod [IsNoetherianRing A]
     (F G : (complementZeroLocus A a : Scheme).Modules)
-    [F.IsCoherent] [G.IsCoherent]
-    [(F ⊞ G : (complementZeroLocus A a : Scheme).Modules).IsCoherent]
+    [(Root.SheafOfModules.IsCoherent F)] [(Root.SheafOfModules.IsCoherent G)]
+    [(Root.SheafOfModules.IsCoherent (F ⊞ G : (complementZeroLocus A a : Scheme).Modules))]
     (hF : IsIso (comparisonMap A I a F)) (hG : IsIso (comparisonMap A I a G)) :
     IsIso (comparisonMap A I a (F ⊞ G)) := by
   have hcF := (ConcreteCategory.isIso_iff_bijective (comparisonMap A I a F)).1 hF
@@ -299,8 +299,8 @@ morphism, which is the identity of a zero object.
 The family is indexed by a `Finite` type; the proof chooses a `Fintype` structure on it, which is
 the hypothesis of `CategoryTheory.Limits.IsBilimit.total`. -/
 theorem isIso_comparisonMap_bicone [IsNoetherianRing A] {ι : Type*} [Finite ι]
-    {P : ι → (complementZeroLocus A a : Scheme).Modules} [∀ i, (P i).IsCoherent]
-    (b : Bicone P) [b.pt.IsCoherent] (hb : b.IsBilimit)
+    {P : ι → (complementZeroLocus A a : Scheme).Modules} [∀ i, (Root.SheafOfModules.IsCoherent (P i))]
+    (b : Limits.Bicone P) [(Root.SheafOfModules.IsCoherent b.pt)] (hb : b.IsBilimit)
     (hP : ∀ i, IsIso (comparisonMap A I a (P i))) :
     IsIso (comparisonMap A I a b.pt) := by
   classical

@@ -168,67 +168,67 @@ end Stacks.SheafOfModules
 
 namespace Crystalline
 
-attribute [local instance] monoidalCategorySchemeModules
+attribute [local instance] Stacks.Crystalline.monoidalCategorySchemeModules
 
 namespace GlobalCrystallineSituation
 
-variable {S : GlobalCrystallineSituation.{u}}
-  (M : SheafOfModules.{u} (crystallineStructureSheaf S)) (A : Thickening S)
+variable {S : Stacks.Crystalline.GlobalCrystallineSituation.{u}}
+  (M : SheafOfModules.{u} (Stacks.Crystalline.GlobalCrystallineSituation.crystallineStructureSheaf S)) (A : Stacks.Crystalline.GlobalCrystallineSituation.Thickening S)
 
 /-! ### The canonical morphism `F_T ⊗ Ω ⟶ p₀_* F_{T'}` -/
 
 /-- `p₀_* F_{T'}`, the direct image along the first projection of [Stacks, Tag 07J2] of the
 restriction of `F` to the ambient scheme of the first-order universal thickening. -/
-abbrev firstOrderAmbientPushforward : A.thickening.target.scheme.Modules :=
-  (Scheme.Modules.pushforward (firstOrderThickeningSiteP₀ S A).targetHom.hom).obj
-    (Thickening.ambientSchemeModule M (firstOrderThickeningObject S A))
+abbrev _root_.Stacks.Crystalline.GlobalCrystallineSituation.firstOrderAmbientPushforward : A.thickening.target.scheme.Modules :=
+  (Scheme.Modules.pushforward (Stacks.Crystalline.GlobalCrystallineSituation.firstOrderThickeningSiteP₀ S A).targetHom.hom).obj
+    (Stacks.Crystalline.GlobalCrystallineSituation.Thickening.ambientSchemeModule M (Stacks.Crystalline.GlobalCrystallineSituation.firstOrderThickeningObject S A))
 
 /-- `q₀_* F_{T''}`, the direct image along the first projection of [Stacks, Tag 07J3]. -/
-abbrev secondOrderAmbientPushforward : A.thickening.target.scheme.Modules :=
-  (Scheme.Modules.pushforward (secondOrderThickeningSiteQ₀ S A).targetHom.hom).obj
-    (Thickening.ambientSchemeModule M (secondOrderThickeningObject S A))
+abbrev _root_.Stacks.Crystalline.GlobalCrystallineSituation.secondOrderAmbientPushforward : A.thickening.target.scheme.Modules :=
+  (Scheme.Modules.pushforward (Stacks.Crystalline.GlobalCrystallineSituation.secondOrderThickeningSiteQ₀ S A).targetHom.hom).obj
+    (Stacks.Crystalline.GlobalCrystallineSituation.Thickening.ambientSchemeModule M (Stacks.Crystalline.GlobalCrystallineSituation.secondOrderThickeningObject S A))
 
 /-- **The canonical morphism `F_T ⊗_{𝒪_T} Ω_{T/S,δ} ⟶ p₀_* F_{T'}`**: the identification
 `Crystalline.GlobalCrystallineSituation.firstOrderKernelComparison` of [Stacks, Tag 07J6]
 followed by the inclusion of the kernel of restriction along the diagonal.  No hypothesis. -/
-def firstOrderTensorInclusion :
-    firstOrderThickeningTensorDifferentials A.thickening.target S.S.scheme A.toBase.hom
-        (Thickening.ambientSchemeModule M A) ⟶
-      firstOrderAmbientPushforward M A :=
-  firstOrderKernelComparison M A ≫ kernel.ι (firstOrderAmbientProjMap₀ M A)
+def _root_.Stacks.Crystalline.GlobalCrystallineSituation.firstOrderTensorInclusion :
+    Stacks.Crystalline.firstOrderThickeningTensorDifferentials A.thickening.target S.S.scheme A.toBase.hom
+        (Stacks.Crystalline.GlobalCrystallineSituation.Thickening.ambientSchemeModule M A) ⟶
+      Stacks.Crystalline.GlobalCrystallineSituation.firstOrderAmbientPushforward M A :=
+  Stacks.Crystalline.GlobalCrystallineSituation.firstOrderKernelComparison M A ≫ kernel.ι (Stacks.Crystalline.GlobalCrystallineSituation.firstOrderAmbientProjMap₀ M A)
 
 /-- **The canonical morphism is injective on the sections over every open** as soon as the
 identification of [Stacks, Tag 07J6] is an isomorphism: the inclusion of the kernel is split by
 `Crystalline.GlobalCrystallineSituation.firstOrderAmbientRetraction`, so it is injective on
 sections, and an isomorphism is. -/
-theorem injective_firstOrderTensorInclusion (hM : IsSheafCrystal M)
+theorem _root_.Stacks.Crystalline.GlobalCrystallineSituation.injective_firstOrderTensorInclusion (hM : Stacks.Crystalline.GlobalCrystallineSituation.IsSheafCrystal M)
     (W : A.thickening.target.scheme.Opens) :
     Function.Injective
-      (Stacks.SheafOfModules.valAppHom (firstOrderTensorInclusion M A) (op W)) := by
-  have := isIso_firstOrderKernelComparison_of_isSheafCrystal M A hM
+      (Stacks.SheafOfModules.valAppHom (Stacks.Crystalline.GlobalCrystallineSituation.firstOrderTensorInclusion M A) (op W)) := by
+  have := Stacks.Crystalline.GlobalCrystallineSituation.isIso_firstOrderKernelComparison_of_isSheafCrystal M A hM
   intro z z' hz
-  have hsplit : ∀ y : (firstOrderAmbientKernel M A).val.obj (op W),
-      (firstOrderAmbientRetraction M A).val.app (op W)
-        ((kernel.ι (firstOrderAmbientProjMap₀ M A)).val.app (op W) y) = y := fun y ↦
-    Stacks.SheafOfModules.val_app_comp_apply (firstOrderAmbientSplitting M A).f_r (op W) y
-  have h1 : ∀ w : (firstOrderThickeningTensorDifferentials A.thickening.target S.S.scheme
-        A.toBase.hom (Thickening.ambientSchemeModule M A)).val.obj (op W),
-      (inv (firstOrderKernelComparison M A)).val.app (op W)
-        ((firstOrderKernelComparison M A).val.app (op W) w) = w := fun w ↦
-    Stacks.SheafOfModules.val_app_comp_apply (IsIso.hom_inv_id (firstOrderKernelComparison M A))
+  have hsplit : ∀ y : (Stacks.Crystalline.GlobalCrystallineSituation.firstOrderAmbientKernel M A).val.obj (op W),
+      (Stacks.Crystalline.GlobalCrystallineSituation.firstOrderAmbientRetraction M A).val.app (op W)
+        ((kernel.ι (Stacks.Crystalline.GlobalCrystallineSituation.firstOrderAmbientProjMap₀ M A)).val.app (op W) y) = y := fun y ↦
+    Stacks.SheafOfModules.val_app_comp_apply (Stacks.Crystalline.GlobalCrystallineSituation.firstOrderAmbientSplitting M A).f_r (op W) y
+  have h1 : ∀ w : (Stacks.Crystalline.firstOrderThickeningTensorDifferentials A.thickening.target S.S.scheme
+        A.toBase.hom (Stacks.Crystalline.GlobalCrystallineSituation.Thickening.ambientSchemeModule M A)).val.obj (op W),
+      (inv (Stacks.Crystalline.GlobalCrystallineSituation.firstOrderKernelComparison M A)).val.app (op W)
+        ((Stacks.Crystalline.GlobalCrystallineSituation.firstOrderKernelComparison M A).val.app (op W) w) = w := fun w ↦
+    Stacks.SheafOfModules.val_app_comp_apply (IsIso.hom_inv_id (Stacks.Crystalline.GlobalCrystallineSituation.firstOrderKernelComparison M A))
       (op W) w
-  have e : ∀ x : (firstOrderThickeningTensorDifferentials A.thickening.target S.S.scheme
-        A.toBase.hom (Thickening.ambientSchemeModule M A)).val.obj (op W),
-      (firstOrderAmbientRetraction M A).val.app (op W)
-          ((firstOrderTensorInclusion M A).val.app (op W) x) =
-        (firstOrderKernelComparison M A).val.app (op W) x := fun x ↦
-    hsplit ((firstOrderKernelComparison M A).val.app (op W) x)
-  have hcomp : (firstOrderKernelComparison M A).val.app (op W) z =
-      (firstOrderKernelComparison M A).val.app (op W) z' :=
+  have e : ∀ x : (Stacks.Crystalline.firstOrderThickeningTensorDifferentials A.thickening.target S.S.scheme
+        A.toBase.hom (Stacks.Crystalline.GlobalCrystallineSituation.Thickening.ambientSchemeModule M A)).val.obj (op W),
+      (Stacks.Crystalline.GlobalCrystallineSituation.firstOrderAmbientRetraction M A).val.app (op W)
+          ((Stacks.Crystalline.GlobalCrystallineSituation.firstOrderTensorInclusion M A).val.app (op W) x) =
+        (Stacks.Crystalline.GlobalCrystallineSituation.firstOrderKernelComparison M A).val.app (op W) x := fun x ↦
+    hsplit ((Stacks.Crystalline.GlobalCrystallineSituation.firstOrderKernelComparison M A).val.app (op W) x)
+  have hcomp : (Stacks.Crystalline.GlobalCrystallineSituation.firstOrderKernelComparison M A).val.app (op W) z =
+      (Stacks.Crystalline.GlobalCrystallineSituation.firstOrderKernelComparison M A).val.app (op W) z' :=
     ((e z).symm.trans
-      (congrArg (fun y ↦ (firstOrderAmbientRetraction M A).val.app (op W) y) hz)).trans (e z')
+      (congrArg (fun y ↦ (Stacks.Crystalline.GlobalCrystallineSituation.firstOrderAmbientRetraction M A).val.app (op W) y) hz)).trans (e z')
   exact ((h1 z).symm.trans
-    (congrArg (fun y ↦ (inv (firstOrderKernelComparison M A)).val.app (op W) y) hcomp)).trans
+    (congrArg (fun y ↦ (inv (Stacks.Crystalline.GlobalCrystallineSituation.firstOrderKernelComparison M A)).val.app (op W) y) hcomp)).trans
       (h1 z')
 
 /-! ### The connection on the sections over an open, read inside `F_T ⊗ Ω` -/
@@ -245,25 +245,25 @@ characterised by
 `Crystalline.GlobalCrystallineSituation.firstOrderTensorInclusion_crystalConnectionSheaf`
 together with
 `Crystalline.GlobalCrystallineSituation.injective_firstOrderTensorInclusion`. -/
-def crystalConnectionSheaf (hM : IsSheafCrystal M)
+def _root_.Stacks.Crystalline.GlobalCrystallineSituation.crystalConnectionSheaf (hM : Stacks.Crystalline.GlobalCrystallineSituation.IsSheafCrystal M)
     (W : A.thickening.target.scheme.Opens) :
     M.val.obj (op (A.restrictOpen W)) →+
-      (firstOrderThickeningTensorDifferentials A.thickening.target S.S.scheme A.toBase.hom
-        (Thickening.ambientSchemeModule M A)).val.obj (op W) :=
+      (Stacks.Crystalline.firstOrderThickeningTensorDifferentials A.thickening.target S.S.scheme A.toBase.hom
+        (Stacks.Crystalline.GlobalCrystallineSituation.Thickening.ambientSchemeModule M A)).val.obj (op W) :=
   (Stacks.SheafOfModules.valAppHom
-      (firstOrderKernelIsoOfIsSheafCrystal M A hM).inv (op W)).comp
-    ((Stacks.SheafOfModules.valAppHom (firstOrderAmbientRetraction M A) (op W)).comp
-      (crystalConnectionOpen A W M))
+      (Stacks.Crystalline.GlobalCrystallineSituation.firstOrderKernelIsoOfIsSheafCrystal M A hM).inv (op W)).comp
+    ((Stacks.SheafOfModules.valAppHom (Stacks.Crystalline.GlobalCrystallineSituation.firstOrderAmbientRetraction M A) (op W)).comp
+      (Stacks.Crystalline.GlobalCrystallineSituation.crystalConnectionOpen A W M))
 
 /-- The connection `crystalConnectionSheaf M A hM W` sends `s` to the image of
 `crystalConnectionOpen A W M s` under the retraction onto the kernel of restriction along the
 diagonal, followed by the inverse of the identification of that kernel with
 `F_T ⊗_{𝒪_T} Ω_{T/S,δ}`. -/
-theorem crystalConnectionSheaf_apply (hM : IsSheafCrystal M)
+theorem _root_.Stacks.Crystalline.GlobalCrystallineSituation.crystalConnectionSheaf_apply (hM : Stacks.Crystalline.GlobalCrystallineSituation.IsSheafCrystal M)
     (W : A.thickening.target.scheme.Opens) (s : M.val.obj (op (A.restrictOpen W))) :
-    crystalConnectionSheaf M A hM W s =
-      (firstOrderKernelIsoOfIsSheafCrystal M A hM).inv.val.app (op W)
-        ((firstOrderAmbientRetraction M A).val.app (op W) (crystalConnectionOpen A W M s)) := rfl
+    Stacks.Crystalline.GlobalCrystallineSituation.crystalConnectionSheaf M A hM W s =
+      (Stacks.Crystalline.GlobalCrystallineSituation.firstOrderKernelIsoOfIsSheafCrystal M A hM).inv.val.app (op W)
+        ((Stacks.Crystalline.GlobalCrystallineSituation.firstOrderAmbientRetraction M A).val.app (op W) (Stacks.Crystalline.GlobalCrystallineSituation.crystalConnectionOpen A W M s)) := rfl
 
 /-- **The canonical morphism carries the connection back to `p₁^* s - p₀^* s`.**  So the section
 of `F_T ⊗_{𝒪_T} Ω_{T/S,δ}` built by
@@ -274,47 +274,47 @@ the tag's own `∇(s)`.
 The proof is the splitting of `p₀_* F_{T'} = ker(i^*) ⊞ F_T`: the retraction onto the kernel is
 `1 - p₀^* ∘ i^*`, and `i^* ∇(s) = 0` by
 `Crystalline.GlobalCrystallineSituation.crystalConnectionOpen_restrict_ι`. -/
-theorem firstOrderTensorInclusion_crystalConnectionSheaf (hM : IsSheafCrystal M)
+theorem _root_.Stacks.Crystalline.GlobalCrystallineSituation.firstOrderTensorInclusion_crystalConnectionSheaf (hM : Stacks.Crystalline.GlobalCrystallineSituation.IsSheafCrystal M)
     (W : A.thickening.target.scheme.Opens)
     (s : M.val.obj (op (A.restrictOpen W))) :
-    (firstOrderTensorInclusion M A).val.app (op W)
-        (crystalConnectionSheaf M A hM W s) =
-      crystalConnectionOpen A W M s := by
-  have hhom : ∀ y : (firstOrderAmbientKernel M A).val.obj (op W),
-      (firstOrderKernelComparison M A).val.app (op W)
-        ((firstOrderKernelIsoOfIsSheafCrystal M A hM).inv.val.app (op W) y) = y := fun y ↦
+    (Stacks.Crystalline.GlobalCrystallineSituation.firstOrderTensorInclusion M A).val.app (op W)
+        (Stacks.Crystalline.GlobalCrystallineSituation.crystalConnectionSheaf M A hM W s) =
+      Stacks.Crystalline.GlobalCrystallineSituation.crystalConnectionOpen A W M s := by
+  have hhom : ∀ y : (Stacks.Crystalline.GlobalCrystallineSituation.firstOrderAmbientKernel M A).val.obj (op W),
+      (Stacks.Crystalline.GlobalCrystallineSituation.firstOrderKernelComparison M A).val.app (op W)
+        ((Stacks.Crystalline.GlobalCrystallineSituation.firstOrderKernelIsoOfIsSheafCrystal M A hM).inv.val.app (op W) y) = y := fun y ↦
     Stacks.SheafOfModules.val_app_comp_apply
-      (firstOrderKernelIsoOfIsSheafCrystal M A hM).inv_hom_id (op W) y
-  have hsub : ∀ y : (firstOrderAmbientPushforward M A).val.obj (op W),
-      (𝟙 (firstOrderAmbientPushforward M A) -
-          firstOrderAmbientProjMap₀ M A ≫ firstOrderAmbientInclMap M A).val.app (op W) y =
-        y - (firstOrderAmbientInclMap M A).val.app (op W)
-          ((firstOrderAmbientProjMap₀ M A).val.app (op W) y) := fun _ ↦ rfl
-  have hret : ∀ y : (firstOrderAmbientPushforward M A).val.obj (op W),
-      (kernel.ι (firstOrderAmbientProjMap₀ M A)).val.app (op W)
-          ((firstOrderAmbientRetraction M A).val.app (op W) y) =
-        (𝟙 (firstOrderAmbientPushforward M A) -
-          firstOrderAmbientProjMap₀ M A ≫ firstOrderAmbientInclMap M A).val.app (op W) y := fun y ↦
-    Stacks.SheafOfModules.val_app_comp_apply (firstOrderAmbientRetraction_ι M A) (op W) y
-  have hι : (firstOrderAmbientProjMap₀ M A).val.app (op W) (crystalConnectionOpen A W M s) = 0 :=
-    crystalConnectionOpen_restrict_ι A W M s
-  have h3 : (firstOrderAmbientInclMap M A).val.app (op W)
-      ((firstOrderAmbientProjMap₀ M A).val.app (op W) (crystalConnectionOpen A W M s)) = 0 :=
-    (congrArg (fun y ↦ (firstOrderAmbientInclMap M A).val.app (op W) y) hι).trans
-      (Stacks.SheafOfModules.val_app_zero (firstOrderAmbientInclMap M A) (op W))
-  have e1 : (firstOrderTensorInclusion M A).val.app (op W)
-        (crystalConnectionSheaf M A hM W s) =
-      (kernel.ι (firstOrderAmbientProjMap₀ M A)).val.app (op W)
-        ((firstOrderKernelComparison M A).val.app (op W)
-          ((firstOrderKernelIsoOfIsSheafCrystal M A hM).inv.val.app (op W)
-            ((firstOrderAmbientRetraction M A).val.app (op W)
-              (crystalConnectionOpen A W M s)))) := rfl
+      (Stacks.Crystalline.GlobalCrystallineSituation.firstOrderKernelIsoOfIsSheafCrystal M A hM).inv_hom_id (op W) y
+  have hsub : ∀ y : (Stacks.Crystalline.GlobalCrystallineSituation.firstOrderAmbientPushforward M A).val.obj (op W),
+      (𝟙 (Stacks.Crystalline.GlobalCrystallineSituation.firstOrderAmbientPushforward M A) -
+          Stacks.Crystalline.GlobalCrystallineSituation.firstOrderAmbientProjMap₀ M A ≫ Stacks.Crystalline.GlobalCrystallineSituation.firstOrderAmbientInclMap M A).val.app (op W) y =
+        y - (Stacks.Crystalline.GlobalCrystallineSituation.firstOrderAmbientInclMap M A).val.app (op W)
+          ((Stacks.Crystalline.GlobalCrystallineSituation.firstOrderAmbientProjMap₀ M A).val.app (op W) y) := fun _ ↦ rfl
+  have hret : ∀ y : (Stacks.Crystalline.GlobalCrystallineSituation.firstOrderAmbientPushforward M A).val.obj (op W),
+      (kernel.ι (Stacks.Crystalline.GlobalCrystallineSituation.firstOrderAmbientProjMap₀ M A)).val.app (op W)
+          ((Stacks.Crystalline.GlobalCrystallineSituation.firstOrderAmbientRetraction M A).val.app (op W) y) =
+        (𝟙 (Stacks.Crystalline.GlobalCrystallineSituation.firstOrderAmbientPushforward M A) -
+          Stacks.Crystalline.GlobalCrystallineSituation.firstOrderAmbientProjMap₀ M A ≫ Stacks.Crystalline.GlobalCrystallineSituation.firstOrderAmbientInclMap M A).val.app (op W) y := fun y ↦
+    Stacks.SheafOfModules.val_app_comp_apply (Stacks.Crystalline.GlobalCrystallineSituation.firstOrderAmbientRetraction_ι M A) (op W) y
+  have hι : (Stacks.Crystalline.GlobalCrystallineSituation.firstOrderAmbientProjMap₀ M A).val.app (op W) (Stacks.Crystalline.GlobalCrystallineSituation.crystalConnectionOpen A W M s) = 0 :=
+    Stacks.Crystalline.GlobalCrystallineSituation.crystalConnectionOpen_restrict_ι A W M s
+  have h3 : (Stacks.Crystalline.GlobalCrystallineSituation.firstOrderAmbientInclMap M A).val.app (op W)
+      ((Stacks.Crystalline.GlobalCrystallineSituation.firstOrderAmbientProjMap₀ M A).val.app (op W) (Stacks.Crystalline.GlobalCrystallineSituation.crystalConnectionOpen A W M s)) = 0 :=
+    (congrArg (fun y ↦ (Stacks.Crystalline.GlobalCrystallineSituation.firstOrderAmbientInclMap M A).val.app (op W) y) hι).trans
+      (Stacks.SheafOfModules.val_app_zero (Stacks.Crystalline.GlobalCrystallineSituation.firstOrderAmbientInclMap M A) (op W))
+  have e1 : (Stacks.Crystalline.GlobalCrystallineSituation.firstOrderTensorInclusion M A).val.app (op W)
+        (Stacks.Crystalline.GlobalCrystallineSituation.crystalConnectionSheaf M A hM W s) =
+      (kernel.ι (Stacks.Crystalline.GlobalCrystallineSituation.firstOrderAmbientProjMap₀ M A)).val.app (op W)
+        ((Stacks.Crystalline.GlobalCrystallineSituation.firstOrderKernelComparison M A).val.app (op W)
+          ((Stacks.Crystalline.GlobalCrystallineSituation.firstOrderKernelIsoOfIsSheafCrystal M A hM).inv.val.app (op W)
+            ((Stacks.Crystalline.GlobalCrystallineSituation.firstOrderAmbientRetraction M A).val.app (op W)
+              (Stacks.Crystalline.GlobalCrystallineSituation.crystalConnectionOpen A W M s)))) := rfl
   refine e1.trans ?_
-  refine (congrArg (fun y ↦ (kernel.ι (firstOrderAmbientProjMap₀ M A)).val.app (op W) y)
-    (hhom ((firstOrderAmbientRetraction M A).val.app (op W)
-      (crystalConnectionOpen A W M s)))).trans ?_
-  exact ((hret (crystalConnectionOpen A W M s)).trans
-    (hsub (crystalConnectionOpen A W M s))).trans (sub_eq_self.mpr h3)
+  refine (congrArg (fun y ↦ (kernel.ι (Stacks.Crystalline.GlobalCrystallineSituation.firstOrderAmbientProjMap₀ M A)).val.app (op W) y)
+    (hhom ((Stacks.Crystalline.GlobalCrystallineSituation.firstOrderAmbientRetraction M A).val.app (op W)
+      (Stacks.Crystalline.GlobalCrystallineSituation.crystalConnectionOpen A W M s)))).trans ?_
+  exact ((hret (Stacks.Crystalline.GlobalCrystallineSituation.crystalConnectionOpen A W M s)).trans
+    (hsub (Stacks.Crystalline.GlobalCrystallineSituation.crystalConnectionOpen A W M s))).trans (sub_eq_self.mpr h3)
 
 /-- **The connection commutes with restriction to a smaller open.**  Both the retraction onto the
 kernel and the identification of [Stacks, Tag 07J6] are morphisms of sheaves of `𝒪_T`-modules,
@@ -326,23 +326,23 @@ So the maps over the opens of `T` are the components of one morphism of sheaves 
 `∇ : F_T ⟶ F_T ⊗_{𝒪_T} Ω_{T/S,δ}`,
 
 which is the connection of [Stacks, Lemma 60.15.1, Tag 07J6]. -/
-theorem crystalConnectionSheaf_naturality (hM : IsSheafCrystal M)
+theorem _root_.Stacks.Crystalline.GlobalCrystallineSituation.crystalConnectionSheaf_naturality (hM : Stacks.Crystalline.GlobalCrystallineSituation.IsSheafCrystal M)
     {W W' : A.thickening.target.scheme.Opens} (h : W' ≤ W)
     (s : M.val.obj (op (A.restrictOpen W))) :
-    (firstOrderThickeningTensorDifferentials A.thickening.target S.S.scheme A.toBase.hom
-          (Thickening.ambientSchemeModule M A)).val.map (homOfLE h).op
-        (crystalConnectionSheaf M A hM W s) =
-      crystalConnectionSheaf M A hM W' (moduleSiteRestrict M (A.restrictOpenLE h) s) := by
-  have hr := PresheafOfModules.naturality_apply (firstOrderAmbientRetraction M A).val
-    (homOfLE h).op (crystalConnectionOpen A W M s)
+    (Stacks.Crystalline.firstOrderThickeningTensorDifferentials A.thickening.target S.S.scheme A.toBase.hom
+          (Stacks.Crystalline.GlobalCrystallineSituation.Thickening.ambientSchemeModule M A)).val.map (homOfLE h).op
+        (Stacks.Crystalline.GlobalCrystallineSituation.crystalConnectionSheaf M A hM W s) =
+      Stacks.Crystalline.GlobalCrystallineSituation.crystalConnectionSheaf M A hM W' (Stacks.Crystalline.GlobalCrystallineSituation.moduleSiteRestrict M (A.restrictOpenLE h) s) := by
+  have hr := PresheafOfModules.naturality_apply (Stacks.Crystalline.GlobalCrystallineSituation.firstOrderAmbientRetraction M A).val
+    (homOfLE h).op (Stacks.Crystalline.GlobalCrystallineSituation.crystalConnectionOpen A W M s)
   have hi := PresheafOfModules.naturality_apply
-    (firstOrderKernelIsoOfIsSheafCrystal M A hM).inv.val (homOfLE h).op
-    ((firstOrderAmbientRetraction M A).val.app (op W) (crystalConnectionOpen A W M s))
-  have hn := crystalConnectionOpen_naturality A M h s
+    (Stacks.Crystalline.GlobalCrystallineSituation.firstOrderKernelIsoOfIsSheafCrystal M A hM).inv.val (homOfLE h).op
+    ((Stacks.Crystalline.GlobalCrystallineSituation.firstOrderAmbientRetraction M A).val.app (op W) (Stacks.Crystalline.GlobalCrystallineSituation.crystalConnectionOpen A W M s))
+  have hn := Stacks.Crystalline.GlobalCrystallineSituation.crystalConnectionOpen_naturality A M h s
   exact hi.symm.trans (congrArg
-    (fun z ↦ (firstOrderKernelIsoOfIsSheafCrystal M A hM).inv.val.app (op W') z)
+    (fun z ↦ (Stacks.Crystalline.GlobalCrystallineSituation.firstOrderKernelIsoOfIsSheafCrystal M A hM).inv.val.app (op W') z)
     (hr.symm.trans (congrArg
-      (fun z ↦ (firstOrderAmbientRetraction M A).val.app (op W') z) hn)))
+      (fun z ↦ (Stacks.Crystalline.GlobalCrystallineSituation.firstOrderAmbientRetraction M A).val.app (op W') z) hn)))
 
 /-! ### The source's alternating sum on the second-order thickening -/
 
@@ -356,101 +356,101 @@ of its three restrictions to the second-order universal thickening of [Stacks, T
 source's two displayed expressions `q₁₂^* c ∘ q₀₁^* c (q₀^* s)` and `q₀₂^* c (q₀^* s)` differ by
 this combination at `z = ∇(s)`, and the source identifies it with `∇²(s)` read inside
 `F_T ⊗ Ω²_{T/S,δ}`.  No hypothesis. -/
-def secondOrderCurvatureSheaf (W : A.thickening.target.scheme.Opens) :
-    (firstOrderThickeningTensorDifferentials A.thickening.target S.S.scheme A.toBase.hom
-        (Thickening.ambientSchemeModule M A)).val.obj (op W) →+
-      M.val.obj (op ((secondOrderThickeningObject S A).restrictOpen W)) :=
-  ((moduleSiteRestrict M (secondOrderRestrictQ₀₁ A W)).toAddMonoidHom.comp
-        (Stacks.SheafOfModules.valAppHom (firstOrderTensorInclusion M A) (op W)) +
-      (moduleSiteRestrict M (secondOrderRestrictQ₁₂ A W)).toAddMonoidHom.comp
-        (Stacks.SheafOfModules.valAppHom (firstOrderTensorInclusion M A) (op W))) -
-    (moduleSiteRestrict M (secondOrderRestrictQ₀₂ A W)).toAddMonoidHom.comp
-      (Stacks.SheafOfModules.valAppHom (firstOrderTensorInclusion M A) (op W))
+def _root_.Stacks.Crystalline.GlobalCrystallineSituation.secondOrderCurvatureSheaf (W : A.thickening.target.scheme.Opens) :
+    (Stacks.Crystalline.firstOrderThickeningTensorDifferentials A.thickening.target S.S.scheme A.toBase.hom
+        (Stacks.Crystalline.GlobalCrystallineSituation.Thickening.ambientSchemeModule M A)).val.obj (op W) →+
+      M.val.obj (op ((Stacks.Crystalline.GlobalCrystallineSituation.secondOrderThickeningObject S A).restrictOpen W)) :=
+  ((Stacks.Crystalline.GlobalCrystallineSituation.moduleSiteRestrict M (Stacks.Crystalline.GlobalCrystallineSituation.secondOrderRestrictQ₀₁ A W)).toAddMonoidHom.comp
+        (Stacks.SheafOfModules.valAppHom (Stacks.Crystalline.GlobalCrystallineSituation.firstOrderTensorInclusion M A) (op W)) +
+      (Stacks.Crystalline.GlobalCrystallineSituation.moduleSiteRestrict M (Stacks.Crystalline.GlobalCrystallineSituation.secondOrderRestrictQ₁₂ A W)).toAddMonoidHom.comp
+        (Stacks.SheafOfModules.valAppHom (Stacks.Crystalline.GlobalCrystallineSituation.firstOrderTensorInclusion M A) (op W))) -
+    (Stacks.Crystalline.GlobalCrystallineSituation.moduleSiteRestrict M (Stacks.Crystalline.GlobalCrystallineSituation.secondOrderRestrictQ₀₂ A W)).toAddMonoidHom.comp
+      (Stacks.SheafOfModules.valAppHom (Stacks.Crystalline.GlobalCrystallineSituation.firstOrderTensorInclusion M A) (op W))
 
 /-- The value of `secondOrderCurvatureSheaf M A W` at `z` is `q₀₁^* z + q₁₂^* z - q₀₂^* z`,
 with `z` read inside `p₀_* F_{T'}` by `firstOrderTensorInclusion M A`. -/
-theorem secondOrderCurvatureSheaf_apply (W : A.thickening.target.scheme.Opens)
-    (z : (firstOrderThickeningTensorDifferentials A.thickening.target S.S.scheme A.toBase.hom
-      (Thickening.ambientSchemeModule M A)).val.obj (op W)) :
-    secondOrderCurvatureSheaf M A W z =
-      (moduleSiteRestrict M (secondOrderRestrictQ₀₁ A W)
-            ((firstOrderTensorInclusion M A).val.app (op W) z) :
-          M.val.obj (op ((secondOrderThickeningObject S A).restrictOpen W))) +
-        moduleSiteRestrict M (secondOrderRestrictQ₁₂ A W)
-          ((firstOrderTensorInclusion M A).val.app (op W) z) -
-        moduleSiteRestrict M (secondOrderRestrictQ₀₂ A W)
-          ((firstOrderTensorInclusion M A).val.app (op W) z) := rfl
+theorem _root_.Stacks.Crystalline.GlobalCrystallineSituation.secondOrderCurvatureSheaf_apply (W : A.thickening.target.scheme.Opens)
+    (z : (Stacks.Crystalline.firstOrderThickeningTensorDifferentials A.thickening.target S.S.scheme A.toBase.hom
+      (Stacks.Crystalline.GlobalCrystallineSituation.Thickening.ambientSchemeModule M A)).val.obj (op W)) :
+    Stacks.Crystalline.GlobalCrystallineSituation.secondOrderCurvatureSheaf M A W z =
+      (Stacks.Crystalline.GlobalCrystallineSituation.moduleSiteRestrict M (Stacks.Crystalline.GlobalCrystallineSituation.secondOrderRestrictQ₀₁ A W)
+            ((Stacks.Crystalline.GlobalCrystallineSituation.firstOrderTensorInclusion M A).val.app (op W) z) :
+          M.val.obj (op ((Stacks.Crystalline.GlobalCrystallineSituation.secondOrderThickeningObject S A).restrictOpen W))) +
+        Stacks.Crystalline.GlobalCrystallineSituation.moduleSiteRestrict M (Stacks.Crystalline.GlobalCrystallineSituation.secondOrderRestrictQ₁₂ A W)
+          ((Stacks.Crystalline.GlobalCrystallineSituation.firstOrderTensorInclusion M A).val.app (op W) z) -
+        Stacks.Crystalline.GlobalCrystallineSituation.moduleSiteRestrict M (Stacks.Crystalline.GlobalCrystallineSituation.secondOrderRestrictQ₀₂ A W)
+          ((Stacks.Crystalline.GlobalCrystallineSituation.firstOrderTensorInclusion M A).val.app (op W) z) := rfl
 
 /-- **The alternating sum commutes with restriction to a smaller open.**  The canonical morphism
 is a morphism of sheaves of `𝒪_T`-modules and the restrictions of the three morphisms of
 [Stacks, Tag 07J3] over `W` and over `W'` are compatible, by
 `Crystalline.GlobalCrystallineSituation.Thickening.restrictOpenLE_restrictOpenMap`. -/
-theorem secondOrderCurvatureSheaf_naturality {W W' : A.thickening.target.scheme.Opens}
+theorem _root_.Stacks.Crystalline.GlobalCrystallineSituation.secondOrderCurvatureSheaf_naturality {W W' : A.thickening.target.scheme.Opens}
     (h : W' ≤ W)
-    (z : (firstOrderThickeningTensorDifferentials A.thickening.target S.S.scheme A.toBase.hom
-      (Thickening.ambientSchemeModule M A)).val.obj (op W)) :
-    moduleSiteRestrict M ((secondOrderThickeningObject S A).restrictOpenLE h)
-        (secondOrderCurvatureSheaf M A W z) =
-      secondOrderCurvatureSheaf M A W'
-        ((firstOrderThickeningTensorDifferentials A.thickening.target S.S.scheme A.toBase.hom
-          (Thickening.ambientSchemeModule M A)).val.map (homOfLE h).op z) := by
-  have eδ : moduleSiteRestrict M ((firstOrderThickeningObject S A).restrictOpenLE h)
-        ((firstOrderTensorInclusion M A).val.app (op W) z) =
-      (firstOrderTensorInclusion M A).val.app (op W')
-        ((firstOrderThickeningTensorDifferentials A.thickening.target S.S.scheme A.toBase.hom
-          (Thickening.ambientSchemeModule M A)).val.map (homOfLE h).op z) :=
-    (PresheafOfModules.naturality_apply (firstOrderTensorInclusion M A).val
+    (z : (Stacks.Crystalline.firstOrderThickeningTensorDifferentials A.thickening.target S.S.scheme A.toBase.hom
+      (Stacks.Crystalline.GlobalCrystallineSituation.Thickening.ambientSchemeModule M A)).val.obj (op W)) :
+    Stacks.Crystalline.GlobalCrystallineSituation.moduleSiteRestrict M ((Stacks.Crystalline.GlobalCrystallineSituation.secondOrderThickeningObject S A).restrictOpenLE h)
+        (Stacks.Crystalline.GlobalCrystallineSituation.secondOrderCurvatureSheaf M A W z) =
+      Stacks.Crystalline.GlobalCrystallineSituation.secondOrderCurvatureSheaf M A W'
+        ((Stacks.Crystalline.firstOrderThickeningTensorDifferentials A.thickening.target S.S.scheme A.toBase.hom
+          (Stacks.Crystalline.GlobalCrystallineSituation.Thickening.ambientSchemeModule M A)).val.map (homOfLE h).op z) := by
+  have eδ : Stacks.Crystalline.GlobalCrystallineSituation.moduleSiteRestrict M ((Stacks.Crystalline.GlobalCrystallineSituation.firstOrderThickeningObject S A).restrictOpenLE h)
+        ((Stacks.Crystalline.GlobalCrystallineSituation.firstOrderTensorInclusion M A).val.app (op W) z) =
+      (Stacks.Crystalline.GlobalCrystallineSituation.firstOrderTensorInclusion M A).val.app (op W')
+        ((Stacks.Crystalline.firstOrderThickeningTensorDifferentials A.thickening.target S.S.scheme A.toBase.hom
+          (Stacks.Crystalline.GlobalCrystallineSituation.Thickening.ambientSchemeModule M A)).val.map (homOfLE h).op z) :=
+    (PresheafOfModules.naturality_apply (Stacks.Crystalline.GlobalCrystallineSituation.firstOrderTensorInclusion M A).val
       (homOfLE h).op z).symm
-  have e₀₁ : (secondOrderThickeningObject S A).restrictOpenLE h ≫ secondOrderRestrictQ₀₁ A W =
-      secondOrderRestrictQ₀₁ A W' ≫ (firstOrderThickeningObject S A).restrictOpenLE h :=
-    Thickening.restrictOpenLE_restrictOpenMap (secondOrderThickeningSiteQ₀₁ S A) h
-  have e₁₂ : (secondOrderThickeningObject S A).restrictOpenLE h ≫ secondOrderRestrictQ₁₂ A W =
-      secondOrderRestrictQ₁₂ A W' ≫ (firstOrderThickeningObject S A).restrictOpenLE h :=
-    Thickening.restrictOpenLE_restrictOpenMap (secondOrderThickeningSiteQ₁₂ S A) h
-  have e₀₂ : (secondOrderThickeningObject S A).restrictOpenLE h ≫ secondOrderRestrictQ₀₂ A W =
-      secondOrderRestrictQ₀₂ A W' ≫ (firstOrderThickeningObject S A).restrictOpenLE h :=
-    Thickening.restrictOpenLE_restrictOpenMap (secondOrderThickeningSiteQ₀₂ S A) h
-  have hL := secondOrderCurvatureSheaf_apply M A W z
-  have hR := secondOrderCurvatureSheaf_apply M A W'
-    ((firstOrderThickeningTensorDifferentials A.thickening.target S.S.scheme A.toBase.hom
-      (Thickening.ambientSchemeModule M A)).val.map (homOfLE h).op z)
-  have key : ∀ (q : (secondOrderThickeningObject S A).restrictOpen W ⟶
-        (firstOrderThickeningObject S A).restrictOpen W)
-      (q' : (secondOrderThickeningObject S A).restrictOpen W' ⟶
-        (firstOrderThickeningObject S A).restrictOpen W'),
-      (secondOrderThickeningObject S A).restrictOpenLE h ≫ q =
-          q' ≫ (firstOrderThickeningObject S A).restrictOpenLE h →
-        ∀ x : M.val.obj (op ((firstOrderThickeningObject S A).restrictOpen W)),
-          moduleSiteRestrict M ((secondOrderThickeningObject S A).restrictOpenLE h)
-              (moduleSiteRestrict M q x) =
-            moduleSiteRestrict M q'
-              (moduleSiteRestrict M
-                ((firstOrderThickeningObject S A).restrictOpenLE h) x) := by
+  have e₀₁ : (Stacks.Crystalline.GlobalCrystallineSituation.secondOrderThickeningObject S A).restrictOpenLE h ≫ Stacks.Crystalline.GlobalCrystallineSituation.secondOrderRestrictQ₀₁ A W =
+      Stacks.Crystalline.GlobalCrystallineSituation.secondOrderRestrictQ₀₁ A W' ≫ (Stacks.Crystalline.GlobalCrystallineSituation.firstOrderThickeningObject S A).restrictOpenLE h :=
+    Stacks.Crystalline.GlobalCrystallineSituation.Thickening.restrictOpenLE_restrictOpenMap (Stacks.Crystalline.GlobalCrystallineSituation.secondOrderThickeningSiteQ₀₁ S A) h
+  have e₁₂ : (Stacks.Crystalline.GlobalCrystallineSituation.secondOrderThickeningObject S A).restrictOpenLE h ≫ Stacks.Crystalline.GlobalCrystallineSituation.secondOrderRestrictQ₁₂ A W =
+      Stacks.Crystalline.GlobalCrystallineSituation.secondOrderRestrictQ₁₂ A W' ≫ (Stacks.Crystalline.GlobalCrystallineSituation.firstOrderThickeningObject S A).restrictOpenLE h :=
+    Stacks.Crystalline.GlobalCrystallineSituation.Thickening.restrictOpenLE_restrictOpenMap (Stacks.Crystalline.GlobalCrystallineSituation.secondOrderThickeningSiteQ₁₂ S A) h
+  have e₀₂ : (Stacks.Crystalline.GlobalCrystallineSituation.secondOrderThickeningObject S A).restrictOpenLE h ≫ Stacks.Crystalline.GlobalCrystallineSituation.secondOrderRestrictQ₀₂ A W =
+      Stacks.Crystalline.GlobalCrystallineSituation.secondOrderRestrictQ₀₂ A W' ≫ (Stacks.Crystalline.GlobalCrystallineSituation.firstOrderThickeningObject S A).restrictOpenLE h :=
+    Stacks.Crystalline.GlobalCrystallineSituation.Thickening.restrictOpenLE_restrictOpenMap (Stacks.Crystalline.GlobalCrystallineSituation.secondOrderThickeningSiteQ₀₂ S A) h
+  have hL := Stacks.Crystalline.GlobalCrystallineSituation.secondOrderCurvatureSheaf_apply M A W z
+  have hR := Stacks.Crystalline.GlobalCrystallineSituation.secondOrderCurvatureSheaf_apply M A W'
+    ((Stacks.Crystalline.firstOrderThickeningTensorDifferentials A.thickening.target S.S.scheme A.toBase.hom
+      (Stacks.Crystalline.GlobalCrystallineSituation.Thickening.ambientSchemeModule M A)).val.map (homOfLE h).op z)
+  have key : ∀ (q : (Stacks.Crystalline.GlobalCrystallineSituation.secondOrderThickeningObject S A).restrictOpen W ⟶
+        (Stacks.Crystalline.GlobalCrystallineSituation.firstOrderThickeningObject S A).restrictOpen W)
+      (q' : (Stacks.Crystalline.GlobalCrystallineSituation.secondOrderThickeningObject S A).restrictOpen W' ⟶
+        (Stacks.Crystalline.GlobalCrystallineSituation.firstOrderThickeningObject S A).restrictOpen W'),
+      (Stacks.Crystalline.GlobalCrystallineSituation.secondOrderThickeningObject S A).restrictOpenLE h ≫ q =
+          q' ≫ (Stacks.Crystalline.GlobalCrystallineSituation.firstOrderThickeningObject S A).restrictOpenLE h →
+        ∀ x : M.val.obj (op ((Stacks.Crystalline.GlobalCrystallineSituation.firstOrderThickeningObject S A).restrictOpen W)),
+          Stacks.Crystalline.GlobalCrystallineSituation.moduleSiteRestrict M ((Stacks.Crystalline.GlobalCrystallineSituation.secondOrderThickeningObject S A).restrictOpenLE h)
+              (Stacks.Crystalline.GlobalCrystallineSituation.moduleSiteRestrict M q x) =
+            Stacks.Crystalline.GlobalCrystallineSituation.moduleSiteRestrict M q'
+              (Stacks.Crystalline.GlobalCrystallineSituation.moduleSiteRestrict M
+                ((Stacks.Crystalline.GlobalCrystallineSituation.firstOrderThickeningObject S A).restrictOpenLE h) x) := by
     intro q q' e x
-    rw [moduleSiteRestrict_comp, moduleSiteRestrict_comp, e]
-  have main : ∀ y : M.val.obj (op ((firstOrderThickeningObject S A).restrictOpen W)),
-      moduleSiteRestrict M ((secondOrderThickeningObject S A).restrictOpenLE h)
-          ((moduleSiteRestrict M (secondOrderRestrictQ₀₁ A W) y :
-                M.val.obj (op ((secondOrderThickeningObject S A).restrictOpen W))) +
-              moduleSiteRestrict M (secondOrderRestrictQ₁₂ A W) y -
-            moduleSiteRestrict M (secondOrderRestrictQ₀₂ A W) y) =
-        (moduleSiteRestrict M (secondOrderRestrictQ₀₁ A W')
-              (moduleSiteRestrict M ((firstOrderThickeningObject S A).restrictOpenLE h) y) :
-              M.val.obj (op ((secondOrderThickeningObject S A).restrictOpen W'))) +
-            moduleSiteRestrict M (secondOrderRestrictQ₁₂ A W')
-              (moduleSiteRestrict M ((firstOrderThickeningObject S A).restrictOpenLE h) y) -
-          moduleSiteRestrict M (secondOrderRestrictQ₀₂ A W')
-            (moduleSiteRestrict M ((firstOrderThickeningObject S A).restrictOpenLE h) y) := by
+    rw [Stacks.Crystalline.GlobalCrystallineSituation.moduleSiteRestrict_comp, Stacks.Crystalline.GlobalCrystallineSituation.moduleSiteRestrict_comp, e]
+  have main : ∀ y : M.val.obj (op ((Stacks.Crystalline.GlobalCrystallineSituation.firstOrderThickeningObject S A).restrictOpen W)),
+      Stacks.Crystalline.GlobalCrystallineSituation.moduleSiteRestrict M ((Stacks.Crystalline.GlobalCrystallineSituation.secondOrderThickeningObject S A).restrictOpenLE h)
+          ((Stacks.Crystalline.GlobalCrystallineSituation.moduleSiteRestrict M (Stacks.Crystalline.GlobalCrystallineSituation.secondOrderRestrictQ₀₁ A W) y :
+                M.val.obj (op ((Stacks.Crystalline.GlobalCrystallineSituation.secondOrderThickeningObject S A).restrictOpen W))) +
+              Stacks.Crystalline.GlobalCrystallineSituation.moduleSiteRestrict M (Stacks.Crystalline.GlobalCrystallineSituation.secondOrderRestrictQ₁₂ A W) y -
+            Stacks.Crystalline.GlobalCrystallineSituation.moduleSiteRestrict M (Stacks.Crystalline.GlobalCrystallineSituation.secondOrderRestrictQ₀₂ A W) y) =
+        (Stacks.Crystalline.GlobalCrystallineSituation.moduleSiteRestrict M (Stacks.Crystalline.GlobalCrystallineSituation.secondOrderRestrictQ₀₁ A W')
+              (Stacks.Crystalline.GlobalCrystallineSituation.moduleSiteRestrict M ((Stacks.Crystalline.GlobalCrystallineSituation.firstOrderThickeningObject S A).restrictOpenLE h) y) :
+              M.val.obj (op ((Stacks.Crystalline.GlobalCrystallineSituation.secondOrderThickeningObject S A).restrictOpen W'))) +
+            Stacks.Crystalline.GlobalCrystallineSituation.moduleSiteRestrict M (Stacks.Crystalline.GlobalCrystallineSituation.secondOrderRestrictQ₁₂ A W')
+              (Stacks.Crystalline.GlobalCrystallineSituation.moduleSiteRestrict M ((Stacks.Crystalline.GlobalCrystallineSituation.firstOrderThickeningObject S A).restrictOpenLE h) y) -
+          Stacks.Crystalline.GlobalCrystallineSituation.moduleSiteRestrict M (Stacks.Crystalline.GlobalCrystallineSituation.secondOrderRestrictQ₀₂ A W')
+            (Stacks.Crystalline.GlobalCrystallineSituation.moduleSiteRestrict M ((Stacks.Crystalline.GlobalCrystallineSituation.firstOrderThickeningObject S A).restrictOpenLE h) y) := by
     intro y
     rw [map_sub, map_add, key _ _ e₀₁ y, key _ _ e₁₂ y, key _ _ e₀₂ y]
-  refine (congrArg (fun w ↦ moduleSiteRestrict M
-    ((secondOrderThickeningObject S A).restrictOpenLE h) w) hL).trans ?_
-  refine (main ((firstOrderTensorInclusion M A).val.app (op W) z)).trans ?_
+  refine (congrArg (fun w ↦ Stacks.Crystalline.GlobalCrystallineSituation.moduleSiteRestrict M
+    ((Stacks.Crystalline.GlobalCrystallineSituation.secondOrderThickeningObject S A).restrictOpenLE h) w) hL).trans ?_
+  refine (main ((Stacks.Crystalline.GlobalCrystallineSituation.firstOrderTensorInclusion M A).val.app (op W) z)).trans ?_
   refine Eq.trans (congrArg (fun v ↦
-    (moduleSiteRestrict M (secondOrderRestrictQ₀₁ A W') v :
-          M.val.obj (op ((secondOrderThickeningObject S A).restrictOpen W'))) +
-        moduleSiteRestrict M (secondOrderRestrictQ₁₂ A W') v -
-      moduleSiteRestrict M (secondOrderRestrictQ₀₂ A W') v) eδ) ?_
+    (Stacks.Crystalline.GlobalCrystallineSituation.moduleSiteRestrict M (Stacks.Crystalline.GlobalCrystallineSituation.secondOrderRestrictQ₀₁ A W') v :
+          M.val.obj (op ((Stacks.Crystalline.GlobalCrystallineSituation.secondOrderThickeningObject S A).restrictOpen W'))) +
+        Stacks.Crystalline.GlobalCrystallineSituation.moduleSiteRestrict M (Stacks.Crystalline.GlobalCrystallineSituation.secondOrderRestrictQ₁₂ A W') v -
+      Stacks.Crystalline.GlobalCrystallineSituation.moduleSiteRestrict M (Stacks.Crystalline.GlobalCrystallineSituation.secondOrderRestrictQ₀₂ A W') v) eδ) ?_
   exact hR.symm
 
 /-- **The alternating sum vanishes on the values of the connection.**  This is the curvature
@@ -462,13 +462,13 @@ In the source this is the commutativity of the triangle
 `q₁₂^* c ∘ q₀₁^* c = q₀₂^* c`, which holds "because `F` is a sheaf"; here it holds for every
 sheaf of `𝒪_{X/S}`-modules, the crystal hypothesis entering only through the identification that
 gives the connection its target. -/
-theorem secondOrderCurvatureSheaf_crystalConnectionSheaf (hM : IsSheafCrystal M)
+theorem _root_.Stacks.Crystalline.GlobalCrystallineSituation.secondOrderCurvatureSheaf_crystalConnectionSheaf (hM : Stacks.Crystalline.GlobalCrystallineSituation.IsSheafCrystal M)
     (W : A.thickening.target.scheme.Opens)
     (s : M.val.obj (op (A.restrictOpen W))) :
-    secondOrderCurvatureSheaf M A W (crystalConnectionSheaf M A hM W s) = 0 := by
-  rw [secondOrderCurvatureSheaf_apply,
-    firstOrderTensorInclusion_crystalConnectionSheaf M A hM W s, sub_eq_zero]
-  exact crystalConnectionOpen_cocycle A W M s
+    Stacks.Crystalline.GlobalCrystallineSituation.secondOrderCurvatureSheaf M A W (Stacks.Crystalline.GlobalCrystallineSituation.crystalConnectionSheaf M A hM W s) = 0 := by
+  rw [Stacks.Crystalline.GlobalCrystallineSituation.secondOrderCurvatureSheaf_apply,
+    Stacks.Crystalline.GlobalCrystallineSituation.firstOrderTensorInclusion_crystalConnectionSheaf M A hM W s, sub_eq_zero]
+  exact Stacks.Crystalline.GlobalCrystallineSituation.crystalConnectionOpen_cocycle A W M s
 
 /-! ### The degree-one extension of the connection -/
 
@@ -481,20 +481,20 @@ coordinate, and the two remaining steps of the chain are isomorphisms.
 
 This is the morphism through which [Stacks, Tag 07J6] reads the outcome of its integrability
 computation "as a section of the subsheaf `F_T ⊗ Ω²_{T/S,δ}` of `q₂^* F`". -/
-def secondOrderTensorRetraction (hM : IsSheafCrystal M) :
-    secondOrderAmbientPushforward M A ⟶
-      secondOrderThickeningTensorSecondExterior A.thickening.target S.S.scheme A.toBase.hom
-        (Thickening.ambientSchemeModule M A) :=
-  haveI := isSplitMono_secondOrderTensorComparison M A hM
-  retraction (secondOrderTensorComparison M A)
+def _root_.Stacks.Crystalline.GlobalCrystallineSituation.secondOrderTensorRetraction (hM : Stacks.Crystalline.GlobalCrystallineSituation.IsSheafCrystal M) :
+    Stacks.Crystalline.GlobalCrystallineSituation.secondOrderAmbientPushforward M A ⟶
+      Stacks.Crystalline.secondOrderThickeningTensorSecondExterior A.thickening.target S.S.scheme A.toBase.hom
+        (Stacks.Crystalline.GlobalCrystallineSituation.Thickening.ambientSchemeModule M A) :=
+  haveI := Stacks.Crystalline.GlobalCrystallineSituation.isSplitMono_secondOrderTensorComparison M A hM
+  retraction (Stacks.Crystalline.GlobalCrystallineSituation.secondOrderTensorComparison M A)
 
 /-- **The degree-two canonical morphism followed by its retraction is the identity.** -/
-theorem secondOrderTensorComparison_comp_retraction (hM : IsSheafCrystal M) :
-    secondOrderTensorComparison M A ≫ secondOrderTensorRetraction M A hM =
-      𝟙 (secondOrderThickeningTensorSecondExterior A.thickening.target S.S.scheme A.toBase.hom
-        (Thickening.ambientSchemeModule M A)) :=
-  have := isSplitMono_secondOrderTensorComparison M A hM
-  IsSplitMono.id (secondOrderTensorComparison M A)
+theorem _root_.Stacks.Crystalline.GlobalCrystallineSituation.secondOrderTensorComparison_comp_retraction (hM : Stacks.Crystalline.GlobalCrystallineSituation.IsSheafCrystal M) :
+    Stacks.Crystalline.GlobalCrystallineSituation.secondOrderTensorComparison M A ≫ Stacks.Crystalline.GlobalCrystallineSituation.secondOrderTensorRetraction M A hM =
+      𝟙 (Stacks.Crystalline.secondOrderThickeningTensorSecondExterior A.thickening.target S.S.scheme A.toBase.hom
+        (Stacks.Crystalline.GlobalCrystallineSituation.Thickening.ambientSchemeModule M A)) :=
+  have := Stacks.Crystalline.GlobalCrystallineSituation.isSplitMono_secondOrderTensorComparison M A hM
+  IsSplitMono.id (Stacks.Crystalline.GlobalCrystallineSituation.secondOrderTensorComparison M A)
 
 /-- **The degree-one extension of the connection, of [Stacks, Section 60.15, Tag 07J5]**, on the
 sections over an open:
@@ -510,14 +510,14 @@ alternating sum is `∑ q₂^* s_i · d ω_i - ∑ q₁₂^* ∇(s_i) · q₀₁
 through the top summand.
 
 Like the connection itself it is additive and not `𝒪_T`-linear. -/
-def extendedConnectionSheaf (hM : IsSheafCrystal M)
+def _root_.Stacks.Crystalline.GlobalCrystallineSituation.extendedConnectionSheaf (hM : Stacks.Crystalline.GlobalCrystallineSituation.IsSheafCrystal M)
     (W : A.thickening.target.scheme.Opens) :
-    (firstOrderThickeningTensorDifferentials A.thickening.target S.S.scheme A.toBase.hom
-        (Thickening.ambientSchemeModule M A)).val.obj (op W) →+
-      (secondOrderThickeningTensorSecondExterior A.thickening.target S.S.scheme A.toBase.hom
-        (Thickening.ambientSchemeModule M A)).val.obj (op W) :=
-  (Stacks.SheafOfModules.valAppHom (secondOrderTensorRetraction M A hM) (op W)).comp
-    (secondOrderCurvatureSheaf M A W)
+    (Stacks.Crystalline.firstOrderThickeningTensorDifferentials A.thickening.target S.S.scheme A.toBase.hom
+        (Stacks.Crystalline.GlobalCrystallineSituation.Thickening.ambientSchemeModule M A)).val.obj (op W) →+
+      (Stacks.Crystalline.secondOrderThickeningTensorSecondExterior A.thickening.target S.S.scheme A.toBase.hom
+        (Stacks.Crystalline.GlobalCrystallineSituation.Thickening.ambientSchemeModule M A)).val.obj (op W) :=
+  (Stacks.SheafOfModules.valAppHom (Stacks.Crystalline.GlobalCrystallineSituation.secondOrderTensorRetraction M A hM) (op W)).comp
+    (Stacks.Crystalline.GlobalCrystallineSituation.secondOrderCurvatureSheaf M A W)
 
 /-- **The degree-one extension is the source's alternating sum read inside `F_T ⊗ Ω²`.**  If a
 section `w` of `F_T ⊗_{𝒪_T} Ω²_{T/S,δ}` over an open has the alternating sum of `z` as its image
@@ -528,43 +528,43 @@ found the difference of its two displayed expressions, it reads that difference 
 the subsheaf `F_T ⊗ Ω²_{T/S,δ}` of `q₂^* F`", and this says that
 `Crystalline.GlobalCrystallineSituation.extendedConnectionSheaf` is that reading — the retraction
 inverts the degree-two canonical morphism wherever the morphism reaches. -/
-theorem extendedConnectionSheaf_eq_of_comparison (hM : IsSheafCrystal M)
+theorem _root_.Stacks.Crystalline.GlobalCrystallineSituation.extendedConnectionSheaf_eq_of_comparison (hM : Stacks.Crystalline.GlobalCrystallineSituation.IsSheafCrystal M)
     (W : A.thickening.target.scheme.Opens)
-    (z : (firstOrderThickeningTensorDifferentials A.thickening.target S.S.scheme A.toBase.hom
-      (Thickening.ambientSchemeModule M A)).val.obj (op W))
-    (w : (secondOrderThickeningTensorSecondExterior A.thickening.target S.S.scheme A.toBase.hom
-      (Thickening.ambientSchemeModule M A)).val.obj (op W))
-    (h : (secondOrderTensorComparison M A).val.app (op W) w = secondOrderCurvatureSheaf M A W z) :
-    extendedConnectionSheaf M A hM W z = w := by
-  have hid : ∀ y : (secondOrderThickeningTensorSecondExterior A.thickening.target S.S.scheme
-        A.toBase.hom (Thickening.ambientSchemeModule M A)).val.obj (op W),
-      (secondOrderTensorRetraction M A hM).val.app (op W)
-        ((secondOrderTensorComparison M A).val.app (op W) y) = y := fun y ↦
+    (z : (Stacks.Crystalline.firstOrderThickeningTensorDifferentials A.thickening.target S.S.scheme A.toBase.hom
+      (Stacks.Crystalline.GlobalCrystallineSituation.Thickening.ambientSchemeModule M A)).val.obj (op W))
+    (w : (Stacks.Crystalline.secondOrderThickeningTensorSecondExterior A.thickening.target S.S.scheme A.toBase.hom
+      (Stacks.Crystalline.GlobalCrystallineSituation.Thickening.ambientSchemeModule M A)).val.obj (op W))
+    (h : (Stacks.Crystalline.GlobalCrystallineSituation.secondOrderTensorComparison M A).val.app (op W) w = Stacks.Crystalline.GlobalCrystallineSituation.secondOrderCurvatureSheaf M A W z) :
+    Stacks.Crystalline.GlobalCrystallineSituation.extendedConnectionSheaf M A hM W z = w := by
+  have hid : ∀ y : (Stacks.Crystalline.secondOrderThickeningTensorSecondExterior A.thickening.target S.S.scheme
+        A.toBase.hom (Stacks.Crystalline.GlobalCrystallineSituation.Thickening.ambientSchemeModule M A)).val.obj (op W),
+      (Stacks.Crystalline.GlobalCrystallineSituation.secondOrderTensorRetraction M A hM).val.app (op W)
+        ((Stacks.Crystalline.GlobalCrystallineSituation.secondOrderTensorComparison M A).val.app (op W) y) = y := fun y ↦
     Stacks.SheafOfModules.val_app_comp_apply
-      (secondOrderTensorComparison_comp_retraction M A hM) (op W) y
-  have e : extendedConnectionSheaf M A hM W z =
-      (secondOrderTensorRetraction M A hM).val.app (op W)
-        (secondOrderCurvatureSheaf M A W z) := rfl
+      (Stacks.Crystalline.GlobalCrystallineSituation.secondOrderTensorComparison_comp_retraction M A hM) (op W) y
+  have e : Stacks.Crystalline.GlobalCrystallineSituation.extendedConnectionSheaf M A hM W z =
+      (Stacks.Crystalline.GlobalCrystallineSituation.secondOrderTensorRetraction M A hM).val.app (op W)
+        (Stacks.Crystalline.GlobalCrystallineSituation.secondOrderCurvatureSheaf M A W z) := rfl
   exact (e.trans (congrArg
-    (fun y ↦ (secondOrderTensorRetraction M A hM).val.app (op W) y) h.symm)).trans (hid w)
+    (fun y ↦ (Stacks.Crystalline.GlobalCrystallineSituation.secondOrderTensorRetraction M A hM).val.app (op W) y) h.symm)).trans (hid w)
 
 /-- **The degree-one extension commutes with restriction to a smaller open**, so it too is one
 morphism of sheaves of abelian groups `F_T ⊗_{𝒪_T} Ω ⟶ F_T ⊗_{𝒪_T} Ω²`. -/
-theorem extendedConnectionSheaf_naturality (hM : IsSheafCrystal M)
+theorem _root_.Stacks.Crystalline.GlobalCrystallineSituation.extendedConnectionSheaf_naturality (hM : Stacks.Crystalline.GlobalCrystallineSituation.IsSheafCrystal M)
     {W W' : A.thickening.target.scheme.Opens} (h : W' ≤ W)
-    (z : (firstOrderThickeningTensorDifferentials A.thickening.target S.S.scheme A.toBase.hom
-      (Thickening.ambientSchemeModule M A)).val.obj (op W)) :
-    (secondOrderThickeningTensorSecondExterior A.thickening.target S.S.scheme A.toBase.hom
-          (Thickening.ambientSchemeModule M A)).val.map (homOfLE h).op
-        (extendedConnectionSheaf M A hM W z) =
-      extendedConnectionSheaf M A hM W'
-        ((firstOrderThickeningTensorDifferentials A.thickening.target S.S.scheme A.toBase.hom
-          (Thickening.ambientSchemeModule M A)).val.map (homOfLE h).op z) := by
-  have hρ := PresheafOfModules.naturality_apply (secondOrderTensorRetraction M A hM).val
-    (homOfLE h).op (secondOrderCurvatureSheaf M A W z)
+    (z : (Stacks.Crystalline.firstOrderThickeningTensorDifferentials A.thickening.target S.S.scheme A.toBase.hom
+      (Stacks.Crystalline.GlobalCrystallineSituation.Thickening.ambientSchemeModule M A)).val.obj (op W)) :
+    (Stacks.Crystalline.secondOrderThickeningTensorSecondExterior A.thickening.target S.S.scheme A.toBase.hom
+          (Stacks.Crystalline.GlobalCrystallineSituation.Thickening.ambientSchemeModule M A)).val.map (homOfLE h).op
+        (Stacks.Crystalline.GlobalCrystallineSituation.extendedConnectionSheaf M A hM W z) =
+      Stacks.Crystalline.GlobalCrystallineSituation.extendedConnectionSheaf M A hM W'
+        ((Stacks.Crystalline.firstOrderThickeningTensorDifferentials A.thickening.target S.S.scheme A.toBase.hom
+          (Stacks.Crystalline.GlobalCrystallineSituation.Thickening.ambientSchemeModule M A)).val.map (homOfLE h).op z) := by
+  have hρ := PresheafOfModules.naturality_apply (Stacks.Crystalline.GlobalCrystallineSituation.secondOrderTensorRetraction M A hM).val
+    (homOfLE h).op (Stacks.Crystalline.GlobalCrystallineSituation.secondOrderCurvatureSheaf M A W z)
   exact hρ.symm.trans (congrArg
-    (fun y ↦ (secondOrderTensorRetraction M A hM).val.app (op W') y)
-    (secondOrderCurvatureSheaf_naturality M A h z))
+    (fun y ↦ (Stacks.Crystalline.GlobalCrystallineSituation.secondOrderTensorRetraction M A hM).val.app (op W') y)
+    (Stacks.Crystalline.GlobalCrystallineSituation.secondOrderCurvatureSheaf_naturality M A h z))
 
 /-- **Stacks Project, Lemma 60.15.1, Tag 07J6: the canonical connection of a crystal in
 `𝒪_{X/S}`-modules is integrable.**  For a sheaf crystal `F` on the big
@@ -582,17 +582,17 @@ zero by the curvature identity
 `Crystalline.GlobalCrystallineSituation.secondOrderCurvatureSheaf_crystalConnectionSheaf`.  That
 is the source's argument: the two displayed expressions of its proof agree, and their difference
 is `∇²(s)` read in the subsheaf `F_T ⊗ Ω²_{T/S,δ}` of `q₂^* F`. -/
-theorem crystalConnectionSheaf_isIntegrable (hM : IsSheafCrystal M)
+theorem _root_.Stacks.Crystalline.GlobalCrystallineSituation.crystalConnectionSheaf_isIntegrable (hM : Stacks.Crystalline.GlobalCrystallineSituation.IsSheafCrystal M)
     (W : A.thickening.target.scheme.Opens)
     (s : M.val.obj (op (A.restrictOpen W))) :
-    extendedConnectionSheaf M A hM W (crystalConnectionSheaf M A hM W s) = 0 := by
-  have h : secondOrderCurvatureSheaf M A W (crystalConnectionSheaf M A hM W s) = 0 :=
-    secondOrderCurvatureSheaf_crystalConnectionSheaf M A hM W s
-  have e : extendedConnectionSheaf M A hM W (crystalConnectionSheaf M A hM W s) =
-      Stacks.SheafOfModules.valAppHom (secondOrderTensorRetraction M A hM) (op W)
-        (secondOrderCurvatureSheaf M A W (crystalConnectionSheaf M A hM W s)) := rfl
+    Stacks.Crystalline.GlobalCrystallineSituation.extendedConnectionSheaf M A hM W (Stacks.Crystalline.GlobalCrystallineSituation.crystalConnectionSheaf M A hM W s) = 0 := by
+  have h : Stacks.Crystalline.GlobalCrystallineSituation.secondOrderCurvatureSheaf M A W (Stacks.Crystalline.GlobalCrystallineSituation.crystalConnectionSheaf M A hM W s) = 0 :=
+    Stacks.Crystalline.GlobalCrystallineSituation.secondOrderCurvatureSheaf_crystalConnectionSheaf M A hM W s
+  have e : Stacks.Crystalline.GlobalCrystallineSituation.extendedConnectionSheaf M A hM W (Stacks.Crystalline.GlobalCrystallineSituation.crystalConnectionSheaf M A hM W s) =
+      Stacks.SheafOfModules.valAppHom (Stacks.Crystalline.GlobalCrystallineSituation.secondOrderTensorRetraction M A hM) (op W)
+        (Stacks.Crystalline.GlobalCrystallineSituation.secondOrderCurvatureSheaf M A W (Stacks.Crystalline.GlobalCrystallineSituation.crystalConnectionSheaf M A hM W s)) := rfl
   exact (e.trans (congrArg
-    (fun y ↦ Stacks.SheafOfModules.valAppHom (secondOrderTensorRetraction M A hM) (op W) y)
+    (fun y ↦ Stacks.SheafOfModules.valAppHom (Stacks.Crystalline.GlobalCrystallineSituation.secondOrderTensorRetraction M A hM) (op W) y)
     h)).trans (map_zero _)
 
 end GlobalCrystallineSituation

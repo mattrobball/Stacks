@@ -53,9 +53,10 @@ the direct image it is the one a right derived functor carries,
 * [Stacks Project, Tag 0FZ6](https://stacks.math.columbia.edu/tag/0FZ6)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 open RingedSpaceModuleAdjunction
 open Stacks.Cohomology.DerivedAdjunctionOnRingedSpaces
 open Stacks.DerivedTensor.RingedSite
@@ -63,32 +64,33 @@ open Stacks.DerivedTensor.RingedSite
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance 100000] HasDerivedCategory.standard
 
-variable {S X Y : Scheme.{u}} (f : X ⟶ S) (g : Y ⟶ S)
+variable {S X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S) (g : Y ⟶ S)
 
 /-- **The Fourier-Mukai construction as a functor of the kernel.** For a fixed `M ∈ D(𝒪_X)`,
 the functor `Ψ_M : D(𝒪_{X ×_S Y}) ⟶ D(𝒪_Y)`, `K ⟼ R pr_{2,*}(L pr_1^* M ⊗^𝐋 K)`. -/
 def fourierMukaiKernelFunctor (M : DerivedCategory X.Modules) :
-    DerivedCategory (pullback f g).Modules ⥤ DerivedCategory Y.Modules :=
-  dtenLeft (pullback f g) ((dpull (pullback.fst f g)).obj M) ⋙ dpush (pullback.snd f g)
+    DerivedCategory (Limits.pullback f g).Modules ⥤ DerivedCategory Y.Modules :=
+  dtenLeft (Limits.pullback f g) ((dpull (pullback.fst f g)).obj M) ⋙ dpush (pullback.snd f g)
 
 /-- `Ψ_M(K)` is the value `Φ_K(M)` of the Fourier-Mukai functor with kernel `K` at `M`. -/
 theorem fourierMukaiKernelFunctor_obj (M : DerivedCategory X.Modules)
-    (K : DerivedCategory (pullback f g).Modules) :
+    (K : DerivedCategory (Limits.pullback f g).Modules) :
     (fourierMukaiKernelFunctor f g M).obj K = (fourierMukai f g K).obj M :=
   rfl
 
 /-- The derived tensor product with a fixed object on the left commutes with the shift: the
 field `commShift_right` of the derived tensor product of [Stacks, Tag 06YU]. -/
-local instance commShift_kernelFunctorTensor (W : Scheme.{u}) (A : DerivedCategory W.Modules) :
+local instance commShift_kernelFunctorTensor (W : AlgebraicGeometry.Scheme.{u}) (A : DerivedCategory W.Modules) :
     (dtenLeft W A).CommShift ℤ :=
   (canonicalDerivedTensorProduct W.toRingedSpace.sheaf).commShift_right A
 
 /-- The derived tensor product with a fixed object on the left is exact: the field
 `exact_right` of the derived tensor product of [Stacks, Tag 06YU]. -/
-local instance isTriangulated_kernelFunctorTensor (W : Scheme.{u})
+local instance isTriangulated_kernelFunctorTensor (W : AlgebraicGeometry.Scheme.{u})
     (A : DerivedCategory W.Modules) : (dtenLeft W A).IsTriangulated :=
   (canonicalDerivedTensorProduct W.toRingedSpace.sheaf).exact_right A
 
@@ -98,26 +100,26 @@ local instance isTriangulated_kernelFunctorTensor (W : Scheme.{u})
 attribute [local instance] commShift_derivedPushforward isTriangulated_derivedPushforward
 
 /-- `R p_*` commutes with the shift, read in the scheme spelling. -/
-local instance commShift_kernelFunctorDpush {V W : Scheme.{u}} (p : V ⟶ W) :
+local instance commShift_kernelFunctorDpush {V W : AlgebraicGeometry.Scheme.{u}} (p : V ⟶ W) :
     (dpush p).CommShift ℤ :=
   commShift_derivedPushforward p.toLRSHom.toShHom
 
 /-- `R p_*` is exact, read in the scheme spelling. -/
-local instance isTriangulated_kernelFunctorDpush {V W : Scheme.{u}} (p : V ⟶ W) :
+local instance isTriangulated_kernelFunctorDpush {V W : AlgebraicGeometry.Scheme.{u}} (p : V ⟶ W) :
     (dpush p).IsTriangulated :=
   isTriangulated_derivedPushforward p.toLRSHom.toShHom
 
 /-- `Ψ_M` commutes with the shift, each of its two factors doing so. -/
 instance commShift_fourierMukaiKernelFunctor (M : DerivedCategory X.Modules) :
     (fourierMukaiKernelFunctor f g M).CommShift ℤ :=
-  Functor.CommShift.comp (F := dtenLeft (pullback f g) ((dpull (pullback.fst f g)).obj M))
+  Functor.CommShift.comp (F := dtenLeft (Limits.pullback f g) ((dpull (pullback.fst f g)).obj M))
     (G := dpush (pullback.snd f g))
 
 /-- **`Ψ_M` is an exact functor of triangulated categories**: the derived tensor product with a
 fixed object is exact by [Stacks, Tag 06YU], and the derived direct image is exact. -/
 instance isTriangulated_fourierMukaiKernelFunctor (M : DerivedCategory X.Modules) :
     (fourierMukaiKernelFunctor f g M).IsTriangulated :=
-  Functor.IsTriangulated.instComp (F := dtenLeft (pullback f g) ((dpull (pullback.fst f g)).obj M))
+  Functor.IsTriangulated.instComp (F := dtenLeft (Limits.pullback f g) ((dpull (pullback.fst f g)).obj M))
     (G := dpush (pullback.snd f g))
 
 /-- **`Ψ_M(𝒪_Δ) ≅ M`** for a separated `f : X ⟶ S` and every `M ∈ D(𝒪_X)`, where
@@ -127,10 +129,10 @@ degree zero — the object of [Stacks, Tag 0FZ5]. This is the identity
 attributes to Example [Stacks, Tag 0FYV]: `Ψ_M(RΔ_*𝒪_X) = Φ_{𝒪_Δ}(M)`, and `Φ_{𝒪_Δ} ≅ 𝟭` is
 `AlgebraicGeometry.fourierMukaiDiagonalKernelIso`; the ordinary and the derived direct image of
 `𝒪_X` agree by `AlgebraicGeometry.diagonalKernelIsoDiagonalModule`. -/
-def fourierMukaiKernelFunctorDiagonalIso [IsSeparated f] (M : DerivedCategory X.Modules) :
+def fourierMukaiKernelFunctorDiagonalIso [AlgebraicGeometry.IsSeparated f] (M : DerivedCategory X.Modules) :
     (fourierMukaiKernelFunctor f f M).obj
-        ((DerivedCategory.singleFunctor (pullback f f).Modules 0).obj
-          ((Scheme.Modules.pushforward (pullback.diagonal f)).obj
+        ((DerivedCategory.singleFunctor (Limits.pullback f f).Modules 0).obj
+          ((AlgebraicGeometry.Scheme.Modules.pushforward (pullback.diagonal f)).obj
             (SheafOfModules.unit X.ringCatSheaf))) ≅ M :=
   (fourierMukaiKernelFunctor f f M).mapIso (diagonalKernelIsoDiagonalModule f).symm ≪≫
     (fourierMukaiDiagonalKernelIso f).app M
@@ -138,3 +140,4 @@ def fourierMukaiKernelFunctorDiagonalIso [IsSeparated f] (M : DerivedCategory X.
 end AlgebraicGeometry
 
 end
+end Stacks

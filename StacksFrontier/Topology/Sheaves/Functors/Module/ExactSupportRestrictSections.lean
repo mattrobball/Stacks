@@ -78,9 +78,10 @@ is the shape the gluing axiom is available in.
 * [Stacks Project, Tag 0E2N](https://stacks.math.columbia.edu/tag/0E2N)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open AlgebraicGeometry CategoryTheory Opposite Topology TopologicalSpace
+open _root_.AlgebraicGeometry _root_.CategoryTheory Opposite Topology TopologicalSpace
 
 universe v u
 
@@ -223,3 +224,4 @@ lemma bijective_presheaf_map_opensFunctor_restrict
 end RingedSpaceModuleAdjunction.ClosedQuotientMorphismOfRingedSpaces
 
 end
+end Stacks

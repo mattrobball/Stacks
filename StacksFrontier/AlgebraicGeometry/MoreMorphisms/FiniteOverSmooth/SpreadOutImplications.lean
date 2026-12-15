@@ -33,13 +33,15 @@ them is that they are type-checked, so the chain is known to compose.
 * [Stacks Project, Tag 055W](https://stacks.math.columbia.edu/tag/055W)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- **Stacks Project, Tag 057J** follows from Tag 055W. -/
 theorem statement057J_of_statement055W (h055W : Statement055W.{u}) : Statement057J.{u} :=
@@ -49,23 +51,24 @@ theorem statement057J_of_statement055W (h055W : Statement055W.{u}) : Statement05
 
 /-- **Stacks Project, Tag 057K**, conditional on Tag 055W alone. -/
 theorem exists_finite_over_smooth_geometricallyIntegral_of_statement055W
-    (h055W : Statement055W.{u}) {X S : Scheme.{u}} (f : X ⟶ S) [LocallyOfFiniteType f] (x : X) :
+    (h055W : Statement055W.{u}) {X S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S) [AlgebraicGeometry.LocallyOfFiniteType f] (x : X) :
     ∃ (n : ℕ) (_ : topologicalKrullDimAt (f.fiber (f x)) (f.asFiber x) = n)
       (U : EtaleNeighborhood X x) (V : EtaleNeighborhood S (f x))
-      (Y : Scheme.{u}) (h : Y ⟶ V.scheme) (π : U.scheme ⟶ Y),
+      (Y : AlgebraicGeometry.Scheme.{u}) (h : Y ⟶ V.scheme) (π : U.scheme ⟶ Y),
       U.IsElementary ∧ V.IsElementary ∧ (U.toBase ≫ f = π ≫ h ≫ V.toBase) ∧
-        SmoothOfRelativeDimension n h ∧
-        (∀ s' : V.scheme, GeometricallyIntegral (h.fiberToSpecResidueField s')) ∧
-        IsFinite π ∧ (∀ z : U.scheme, π z = π U.point ↔ z = U.point) ∧
+        AlgebraicGeometry.SmoothOfRelativeDimension n h ∧
+        (∀ s' : V.scheme, AlgebraicGeometry.GeometricallyIntegral (h.fiberToSpecResidueField s')) ∧
+        AlgebraicGeometry.IsFinite π ∧ (∀ z : U.scheme, π z = π U.point ↔ z = U.point) ∧
         (∃ heq : h (π U.point) = V.point,
           letI : Algebra (V.scheme.residueField V.point) (Y.residueField (π U.point)) :=
             ((V.scheme.residueFieldCongr heq).inv ≫ h.residueFieldMap (π U.point)).hom.toAlgebra
           PurelyTranscendental (V.scheme.residueField V.point)
             (Y.residueField (π U.point))) ∧
-        (LocallyOfFinitePresentation f → FinitePresentation π) :=
+        (AlgebraicGeometry.LocallyOfFinitePresentation f → FinitePresentation π) :=
   exists_finite_over_smooth_geometricallyIntegral_of_statement057J
     (statement057J_of_statement055W h055W) f x
 
 end AlgebraicGeometry
 
 end
+end Stacks

@@ -40,11 +40,12 @@ in the degrees not yet constructed, and satisfies the homotopy identity below `n
 boundedness below of `I^•` starts the recursion, since `α^i = 0` for `i < n₀`.
 -/
 
+namespace Stacks
 @[expose] public section
 
 universe w v u
 
-open CategoryTheory Limits Opposite HomologicalComplex
+open _root_.CategoryTheory Limits Opposite _root_.HomologicalComplex
 
 variable {𝒜 : Type u} [Category.{v} 𝒜] [Abelian 𝒜]
 
@@ -52,8 +53,9 @@ variable {𝒜 : Type u} [Category.{v} 𝒜] [Abelian 𝒜]
 section FilteredComplexDegreewise
 
 namespace CochainComplex.FilteredInjective.Degreewise
+open scoped _root_.CochainComplex
 
-open CategoryTheory Limits Opposite CategoryTheory.FilteredObject
+open _root_.CategoryTheory Limits Opposite _root_.CategoryTheory.FilteredObject
 
 /-- The inclusion of a step of the filtration of a filtered cochain complex is a morphism of
 complexes: `F^p K^• ⟶ K^•` commutes with the differentials. This is
@@ -73,7 +75,7 @@ attribute [local simp] evalFil_ι_app
 /-- Membership of `Fil^f(𝒜)`, degree by degree. -/
 public lemma isFinite_eval {K : FilteredObject (CochainComplex 𝒜 ℤ) ℤᵒᵖ}
     (hK : ∀ n : ℤ, ∃ p q : ℤ, IsIso ((K.filtration.ι.app (op p)).f n) ∧
-      IsZero ((K.filtration.obj (op q)).X n)) (n : ℤ) : (evalFil K n).filtration.IsFinite := by
+      IsZero ((K.filtration.obj (op q)).X n)) (n : ℤ) : (CategoryTheory.Filtration.IsFinite (evalFil K n).filtration) := by
   obtain ⟨p, q, h1, h2⟩ := hK n
   exact .of_exists ⟨p, h1⟩ ⟨q, h2⟩
 
@@ -183,9 +185,10 @@ end FilteredComplexDegreewise
 
 section FilteredAcyclicHomotopy
 
-open CategoryTheory Limits Opposite CategoryTheory.FilteredObject
+open _root_.CategoryTheory Limits Opposite _root_.CategoryTheory.FilteredObject
 
 namespace CochainComplex.FilteredInjective.Acyclic
+open scoped _root_.CochainComplex
 
 open CochainComplex.FilteredInjective.Degreewise
 
@@ -356,15 +359,15 @@ private lemma diagram_map_f_comp_ι_f (K : FilteredObject (CochainComplex 𝒜 �
     (f : i ⟶ j) (n : ℤ) :
     (K.filtration.diagram.map f).f n ≫ ((K.filtration.ι.app j).f n :
         (K.filtration.obj j).X n ⟶ K.X.X n) = (K.filtration.ι.app i).f n :=
-  HomologicalComplex.congr_hom (Filtration.diagram_map_comp_ι_app K.filtration f) n
+  HomologicalComplex.congr_hom (CategoryTheory.Filtration.diagram_map_comp_ι_app K.filtration f) n
 
 /-- Filtered injectivity of `I^n`, in the form Lemma 05TR consumes: the graded pieces of the
 filtered object `(I^n, F^• I^n)` are the terms in degree `n` of the graded pieces of `I^•`, because
 cokernels of complexes are computed termwise. -/
 private lemma injective_gradedPiece_eval {I : FilteredObject (CochainComplex 𝒜 ℤ) ℤᵒᵖ}
     (hI : ∀ p n : ℤ,
-      Injective (((FilteredObject.gr p).obj I).X n)) (n p : ℤ) :
-    Injective ((FilteredObject.gr p).obj (evalFil I n)) :=
+      Injective (((CategoryTheory.FilteredObject.gr p).obj I).X n)) (n p : ℤ) :
+    Injective ((CategoryTheory.FilteredObject.gr p).obj (evalFil I n)) :=
   Injective.of_iso (PreservesCokernel.iso (HomologicalComplex.eval 𝒜 (ComplexShape.up ℤ) n)
     (I.filtration.diagram.map (homOfLE (Int.le_add_one le_rfl) : (p : ℤ) ⟶ p + 1).op)) (hI p n)
 
@@ -485,7 +488,7 @@ private lemma refinesInto_filtration {K : FilteredObject (CochainComplex 𝒜 �
   | zero =>
       intro q hq W x y _
       have : IsIso ((K.filtration.ι.app (op q)).f n) :=
-        Filtration.isIso_ι_app_of_le (evalFil K n).filtration (by simpa using hq) hr
+        CategoryTheory.Filtration.isIso_ι_app_of_le (evalFil K n).filtration (by simpa using hq) hr
       exact refinesInto_of_isIso _ n x
   | succ k ih =>
       intro q hq W x y hxy
@@ -494,7 +497,7 @@ private lemma refinesInto_filtration {K : FilteredObject (CochainComplex 𝒜 �
       · obtain rfl : q = r + k + 1 := by push_cast at hq ⊢; omega
         exact refinesInto_of_exactAt (K.filtration.ι.app (op (r + k)))
           (K.filtration.ι.app (op (r + k + 1))) _
-          (Filtration.diagram_map_comp_ι_app K.filtration _) (mono_ι_app_f K (op (r + k)))
+          (CategoryTheory.Filtration.diagram_map_comp_ι_app K.filtration _) (mono_ι_app_f K (op (r + k)))
           (mono_ι_app_f K (op (r + k + 1))) n (hK (r + k) n) x y hxy
           (ih (r + k) le_rfl x (y ≫ (K.filtration.diagram.map
             (homOfLE (Int.le_add_one le_rfl) : ((r + k : ℤ)) ⟶ r + k + 1).op).f (n + 1))
@@ -584,6 +587,7 @@ private lemma hasSteps (K I : FilteredObject (CochainComplex 𝒜 ℤ) ℤᵒᵖ
 end CochainComplex.FilteredInjective.Acyclic
 
 namespace CochainComplex
+open scoped _root_.CochainComplex
 
 open FilteredInjective.Acyclic in
 /-- **Stacks 05TX.** Let `𝒜` be an abelian category and let `K^•`, `I^•` be filtered cochain
@@ -602,7 +606,7 @@ public theorem exists_homotopy_zero_of_filteredAcyclic_of_injective_gradedPiece
     (hK : filteredAcyclic 𝒜 K)
     (hKfin : ∀ n : ℤ, ∃ p q : ℤ, IsIso ((K.filtration.ι.app (op p)).f n) ∧
       IsZero ((K.filtration.obj (op q)).X n))
-    (hI : ∀ n : ℤ, (evalFil I n).IsFilteredInjective) :
+    (hI : ∀ n : ℤ, (CategoryTheory.FilteredObject.IsFilteredInjective (evalFil I n))) :
     ∃ h : Homotopy α.hom 0, ∀ i j p : ℤ,
       ∃ hp : (K.filtration.obj (op p)).X i ⟶ (I.filtration.obj (op p)).X j,
         hp ≫ (I.filtration.ι.app (op p)).f j
@@ -616,3 +620,4 @@ end CochainComplex
 end FilteredAcyclicHomotopy
 
 end
+end Stacks

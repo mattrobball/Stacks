@@ -59,13 +59,15 @@ between neighbourhoods, which is what the conclusion of the source allows.
 * [Stacks Project, Tag 080Y](https://stacks.math.columbia.edu/tag/080Y)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits TopologicalSpace
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.TopologicalSpace
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- **Hypothesis (4) of [Stacks, Tag 0811] upgraded by [Stacks, Tag 080Q].** For `f` of finite
 presentation with geometrically integral fibres and `F` of finite presentation over the open `U`,
@@ -75,8 +77,8 @@ some finite rank on a neighbourhood of that point.
 [Stacks, Tag 080Q] is applied to the base change of `f` over `U`, where the module is of finite
 presentation; its fibre-wise hypothesis is automatic at a generic point of a geometrically
 integral fibre. -/
-theorem exists_freeAtPointOfRank_of_isFlatOverAt_over_open {S X : Scheme.{u}} (f : X ⟶ S)
-    [GeometricallyIntegral f] (hf : AlgebraicGeometry.FinitePresentation f)
+theorem exists_freeAtPointOfRank_of_isFlatOverAt_over_open {S X : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S)
+    [AlgebraicGeometry.GeometricallyIntegral f] (hf : AlgebraicGeometry.FinitePresentation f)
     (F : X.Modules) [F.IsQuasicoherent] (U : S.Opens)
     (hFU : (F.restrict (f ⁻¹ᵁ U).ι).IsFinitePresentation)
     (x : X) (hxU : f.base x ∈ U) (hgen : f.base ⁻¹' {f.base x} ⊆ closure {x})
@@ -86,28 +88,28 @@ theorem exists_freeAtPointOfRank_of_isFlatOverAt_over_open {S X : Scheme.{u}} (f
   have := hf.quasiCompact
   have := hf.quasiSeparated
   have hpb := IsPullback.of_hasPullback f U.ι
-  have : GeometricallyIntegral (pullback.snd f U.ι) :=
-    MorphismProperty.IsStableUnderBaseChange.of_isPullback hpb ‹GeometricallyIntegral f›
+  have : AlgebraicGeometry.GeometricallyIntegral (pullback.snd f U.ι) :=
+    MorphismProperty.IsStableUnderBaseChange.of_isPullback hpb ‹AlgebraicGeometry.GeometricallyIntegral f›
   have hFPg : AlgebraicGeometry.FinitePresentation (pullback.snd f U.ι) :=
-    ⟨locallyOfFinitePresentation_isStableUnderBaseChange.of_isPullback hpb
+    ⟨AlgebraicGeometry.locallyOfFinitePresentation_isStableUnderBaseChange.of_isPullback hpb
         hf.locallyOfFinitePresentation,
-      quasiCompact_isStableUnderBaseChange.of_isPullback hpb hf.quasiCompact,
-      quasiSeparated_isStableUnderBaseChange.of_isPullback hpb hf.quasiSeparated⟩
-  have hGfp : ((Scheme.Modules.pullback (pullback.fst f U.ι)).obj F).IsFinitePresentation := by
-    have hp : ((Scheme.Modules.pullback (pullbackRestrictIsoRestrict f U).hom).obj
+      AlgebraicGeometry.quasiCompact_isStableUnderBaseChange.of_isPullback hpb hf.quasiCompact,
+      AlgebraicGeometry.quasiSeparated_isStableUnderBaseChange.of_isPullback hpb hf.quasiSeparated⟩
+  have hGfp : ((AlgebraicGeometry.Scheme.Modules.pullback (pullback.fst f U.ι)).obj F).IsFinitePresentation := by
+    have hp : ((AlgebraicGeometry.Scheme.Modules.pullback (AlgebraicGeometry.pullbackRestrictIsoRestrict f U).hom).obj
         (F.restrict (f ⁻¹ᵁ U).ι)).IsFinitePresentation :=
       Stacks.AlgebraicGeometry.ModuleLimits.isFinitePresentation_pullback _ _
     exact (SheafOfModules.isFinitePresentation.{u, u, u} _).prop_of_iso
-      ((Scheme.Modules.pullback (pullbackRestrictIsoRestrict f U).hom).mapIso
-          ((Scheme.Modules.restrictFunctorIsoPullback (f ⁻¹ᵁ U).ι).app F) ≪≫
-        (Scheme.Modules.pullbackComp (pullbackRestrictIsoRestrict f U).hom (f ⁻¹ᵁ U).ι).app F ≪≫
-        (Scheme.Modules.pullbackCongr (pullbackRestrictIsoRestrict_hom_ι f U)).app F) hp
-  set z : ↑(Limits.pullback f U.ι) := (pullbackRestrictIsoRestrict f U).inv.base ⟨x, hxU⟩
+      ((AlgebraicGeometry.Scheme.Modules.pullback (AlgebraicGeometry.pullbackRestrictIsoRestrict f U).hom).mapIso
+          ((AlgebraicGeometry.Scheme.Modules.restrictFunctorIsoPullback (f ⁻¹ᵁ U).ι).app F) ≪≫
+        (AlgebraicGeometry.Scheme.Modules.pullbackComp (AlgebraicGeometry.pullbackRestrictIsoRestrict f U).hom (f ⁻¹ᵁ U).ι).app F ≪≫
+        (AlgebraicGeometry.Scheme.Modules.pullbackCongr (AlgebraicGeometry.pullbackRestrictIsoRestrict_hom_ι f U)).app F) hp
+  set z : ↑(Limits.pullback f U.ι) := (AlgebraicGeometry.pullbackRestrictIsoRestrict f U).inv.base ⟨x, hxU⟩
   have hzx : (pullback.fst f U.ι).base z = x :=
     congrArg (fun k : (f ⁻¹ᵁ U).toScheme ⟶ X ↦ k.base ⟨x, hxU⟩)
-      (pullbackRestrictIsoRestrict_inv_fst f U)
+      (AlgebraicGeometry.pullbackRestrictIsoRestrict_inv_fst f U)
   have hflatz : IsFlatOverAt (pullback.snd f U.ι).toLRSHom.toShHom
-      ((Scheme.Modules.pullback (pullback.fst f U.ι)).obj F) z := by
+      ((AlgebraicGeometry.Scheme.Modules.pullback (pullback.fst f U.ι)).obj F) z := by
     let G : SheafOfModules.{u} (structureSheafRing X.toRingedSpace) := F
     have hG : G.IsQuasicoherent := ‹F.IsQuasicoherent›
     exact modulePullback_isFlatOverAt hpb G z (by rwa [hzx])
@@ -115,7 +117,7 @@ theorem exists_freeAtPointOfRank_of_isFlatOverAt_over_open {S X : Scheme.{u}} (f
     fibre_subset_closure_pullback_of_isOpenImmersion f U.ι z (by rwa [hzx])
   obtain ⟨V, hzV, n, ⟨iso⟩⟩ :=
     Scheme.Modules.exists_iso_free_over_of_flat_over_at_of_flat_fiber_stalk
-      (pullback.snd f U.ι) hFPg ((Scheme.Modules.pullback (pullback.fst f U.ι)).obj F) z hflatz
+      (pullback.snd f U.ι) hFPg ((AlgebraicGeometry.Scheme.Modules.pullback (pullback.fst f U.ι)).obj F) z hflatz
       (flat_fibre_stalk_of_fibre_subset_closure (pullback.snd f U.ι) _ z hgenz)
   refine ⟨n, ?_⟩
   simpa only [hzx] using freeAtPointOfRank_of_isOpenImmersion (pullback.fst f U.ι) F z n
@@ -145,8 +147,8 @@ is [Stacks, Tag 0810]. -/
 and an open of the base change on which the strict transform is finitely locally free and which \
 surjects onto the blowup"]
 theorem exists_isAdmissibleBlowup_opens_finitelyLocallyFree_surjective
-    {S X : Scheme.{u}} [CompactSpace S] [QuasiSeparatedSpace S] (f : X ⟶ S)
-    [IsAffineHom f] [Flat f] [GeometricallyIntegral f]
+    {S X : AlgebraicGeometry.Scheme.{u}} [CompactSpace S] [QuasiSeparatedSpace S] (f : X ⟶ S)
+    [AlgebraicGeometry.IsAffineHom f] [AlgebraicGeometry.Flat f] [AlgebraicGeometry.GeometricallyIntegral f]
     (hf : AlgebraicGeometry.FinitePresentation f)
     (F : X.Modules) [F.IsQuasicoherent] [F.IsFiniteType] (U : S.Opens)
     (hU : IsCompact (U : Set S))
@@ -200,3 +202,4 @@ theorem exists_isAdmissibleBlowup_opens_finitelyLocallyFree_surjective
 end AlgebraicGeometry
 
 end
+end Stacks

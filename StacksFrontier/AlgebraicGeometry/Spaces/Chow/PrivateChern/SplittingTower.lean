@@ -67,13 +67,15 @@ rationally equivalent to zero is rationally equivalent to zero, and that is the 
 * [Stacks Project, Tag 0EPY](https://stacks.math.columbia.edu/tag/0EPY)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe v u
 
 namespace AlgebraicGeometry.Space.PrivateChern
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] pointTopology
 
@@ -522,3 +524,4 @@ end BaseChange
 end AlgebraicGeometry.Space.PrivateChern
 
 end
+end Stacks

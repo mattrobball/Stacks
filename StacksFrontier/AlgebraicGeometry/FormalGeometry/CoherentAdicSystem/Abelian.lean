@@ -85,11 +85,11 @@ The kernel is not levelwise, so this does not follow from exactness of termwise 
 instead `Stacks.Coherent.coherentAdicKernel_restrict` identifies the restriction of the kernel
 with the kernel of the restricted morphism over the inclusions into the source, and that
 identification carries the limiting kernel fork to the limiting kernel fork. -/
-public instance restrictFunctor_preservesLimitParallelPair {X : Scheme.{u}} [IsNoetherian X]
+public instance restrictFunctor_preservesLimitParallelPair {X : Scheme.{u}} [AlgebraicGeometry.IsNoetherian X]
     (I : X.IdealSheafData) {Y : Scheme.{u}} (f : Y ⟶ X) [IsOpenImmersion f]
     {F G : CoherentAdicSystems I} (α : F ⟶ G) :
     PreservesLimit (parallelPair α 0) (restrictFunctor I f) := by
-  have hY : IsNoetherian Y := isNoetherian_of_isOpenImmersion f
+  have hY : AlgebraicGeometry.IsNoetherian Y := isNoetherian_of_isOpenImmersion f
   obtain ⟨e, he⟩ := coherentAdicKernel_restrict I f α
   refine preservesLimit_of_preserves_limit_cone (coherentAdicKernelIsLimit I α) ?_
   refine (isLimitMapConeForkEquiv' (restrictFunctor I f)
@@ -106,7 +106,7 @@ public instance restrictFunctor_preservesLimitParallelPair {X : Scheme.{u}} [IsN
 `Coh(X, ℐ)` is preadditive with finite products, cokernels and kernels, so it has equalizers and a
 zero object; a functor between such categories which preserves kernels preserves every finite
 limit. -/
-public instance restrictFunctor_preservesFiniteLimits {X : Scheme.{u}} [IsNoetherian X]
+public instance restrictFunctor_preservesFiniteLimits {X : Scheme.{u}} [AlgebraicGeometry.IsNoetherian X]
     (I : X.IdealSheafData) {Y : Scheme.{u}} (f : Y ⟶ X) [IsOpenImmersion f] :
     PreservesFiniteLimits (restrictFunctor I f) :=
   have _h₁ : HasFiniteBiproducts (CoherentAdicSystems I) :=
@@ -135,7 +135,7 @@ category, so there the comparison is invertible. The inverse of the equivalence 
 and cokernels, hence carries that comparison to the comparison of the original morphism up to an
 isomorphism of arrows. -/
 public theorem isIso_coimageImageComparison_of_isAffine {Y : Scheme.{u}} [IsAffine Y]
-    [IsNoetherian Y] (J : Y.IdealSheafData) {H K : CoherentAdicSystems J} (α : H ⟶ K) :
+    [AlgebraicGeometry.IsNoetherian Y] (J : Y.IdealSheafData) {H K : CoherentAdicSystems J} (α : H ⟶ K) :
     IsIso (Abelian.coimageImageComparison α) := by
   have hring : IsNoetherianRing Γ(Y, ⊤) :=
     IsLocallyNoetherian.component_noetherian ⟨⊤, isAffineOpen_top Y⟩
@@ -163,12 +163,12 @@ open immersion preserves kernels and cokernels, hence carries the comparison of 
 comparison of the restricted morphism up to isomorphisms of its source and target, and on an
 affine Noetherian open the comparison is invertible by
 `Stacks.Coherent.isIso_coimageImageComparison_of_isAffine`. -/
-public instance isIso_coimageImageComparison {X : Scheme.{u}} [IsNoetherian X]
+public instance isIso_coimageImageComparison {X : Scheme.{u}} [AlgebraicGeometry.IsNoetherian X]
     (I : X.IdealSheafData) {F G : CoherentAdicSystems I} (α : F ⟶ G) :
     IsIso (Abelian.coimageImageComparison α) := by
   refine isIso_of_isIso_restrictFunctor_map_system I (Abelian.coimageImageComparison α)
     (fun U : X.affineOpens => U.val) (iSup_affineOpens_eq_top X) fun U => ?_
-  have hY : IsNoetherian U.val.toScheme := isNoetherian_of_isOpenImmersion U.val.ι
+  have hY : AlgebraicGeometry.IsNoetherian U.val.toScheme := isNoetherian_of_isOpenImmersion U.val.ι
   have hAff : IsAffine U.val.toScheme := U.property
   have hcomp := Abelian.PreservesCoimage.hom_coimageImageComparison
     (restrictFunctor I U.val.ι) α
@@ -197,7 +197,7 @@ public instance isIso_coimageImageComparison {X : Scheme.{u}} [IsNoetherian X]
 abelian.** It is preadditive, has kernels, cokernels and finite products, and its coimage-image
 comparisons are invertible. -/
 @[stacks 087X "the category is abelian"]
-public instance abelian_coherentAdicSystems {X : Scheme.{u}} [IsNoetherian X]
+public instance abelian_coherentAdicSystems {X : Scheme.{u}} [AlgebraicGeometry.IsNoetherian X]
     (I : X.IdealSheafData) : Abelian (CoherentAdicSystems I) :=
   Abelian.ofCoimageImageComparisonIsIso
 
@@ -205,7 +205,7 @@ public instance abelian_coherentAdicSystems {X : Scheme.{u}} [IsNoetherian X]
 Restriction preserves finite limits, being compatible with the kernel construction, and finite
 colimits, being a left adjoint computed termwise. -/
 @[stacks 087X "restriction to an open is exact"]
-public theorem restrictFunctor_exact {X : Scheme.{u}} [IsNoetherian X] (I : X.IdealSheafData)
+public theorem restrictFunctor_exact {X : Scheme.{u}} [AlgebraicGeometry.IsNoetherian X] (I : X.IdealSheafData)
     {Y : Scheme.{u}} (f : Y ⟶ X) [IsOpenImmersion f] :
     PreservesFiniteLimits (restrictFunctor I f) ∧
       PreservesFiniteColimits (restrictFunctor I f) :=

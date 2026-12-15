@@ -59,9 +59,10 @@ theorem.
 * [Stacks Project, Tag 05YP](https://stacks.math.columbia.edu/tag/05YP)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory AlgebraicGeometry
+open _root_.CategoryTheory _root_.AlgebraicGeometry
 
 universe u
 
@@ -175,7 +176,7 @@ public structure ActionGroupoidPresheaf (B : BigFppfSite.{u})
   groupoid (T : B.Schemesᵒᵖ) : Groupoid (T.unop.obj ⟶ scheme.{u} d)
   /-- The base-change functors. -/
   pullback {T U : B.Schemesᵒᵖ} (f : T ⟶ U) :
-    @Functor (T.unop.obj ⟶ scheme.{u} d) (groupoid T).toCategory
+    @CategoryTheory.Functor (T.unop.obj ⟶ scheme.{u} d) (groupoid T).toCategory
       (U.unop.obj ⟶ scheme.{u} d) (groupoid U).toCategory
   /-- Pullback of points is precomposition. -/
   pullback_obj {T U : B.Schemesᵒᵖ} (f : T ⟶ U)
@@ -801,7 +802,7 @@ entries along the induced map on global sections on arrows. -/
 private def actionPullback {B : BigFppfSite.{u}} {d : ℕ} [NeZero d]
     (rep : Representation.{u} d) (laws : ConjugationPreservesAlgebraLaws.{u} d)
     {T U : B.Schemesᵒᵖ} (f : T ⟶ U) :
-    @Functor (T.unop.obj ⟶ scheme.{u} d) (actionPointGroupoid rep laws T.unop.obj).toCategory
+    @CategoryTheory.Functor (T.unop.obj ⟶ scheme.{u} d) (actionPointGroupoid rep laws T.unop.obj).toCategory
       (U.unop.obj ⟶ scheme.{u} d) (actionPointGroupoid rep laws U.unop.obj).toCategory := by
   let φ := (B.inclusion.map f.unop).appTop.hom
   letI : Groupoid (T.unop.obj ⟶ scheme.{u} d) :=
@@ -1148,3 +1149,4 @@ public theorem conjugationOnPoints_naturality {d : ℕ} [NeZero d]
 end AlgebraicGeometry.FiniteFreeAlgebra
 
 end
+end Stacks

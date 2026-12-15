@@ -43,11 +43,11 @@ attribute [local instance] HasDerivedCategory.standard
 /-- The geometric points `AlgebraicGeometry.GeometricPoint.ofPoint`, at the points of a scheme,
 cover it. -/
 theorem iUnion_range_geometricPoint_ofPoint (Y : Scheme.{u}) :
-    ⋃ y : Y, Set.range (GeometricPoint.ofPoint Y y).hom.base = Set.univ :=
+    ⋃ y : Y, Set.range (AlgebraicGeometry.GeometricPoint.ofPoint Y y).hom.base = Set.univ :=
   Set.eq_univ_of_forall fun y =>
-    Set.mem_iUnion.2 ⟨y, default, GeometricPoint.ofPoint_liesOver Y y⟩
+    Set.mem_iUnion.2 ⟨y, default, AlgebraicGeometry.GeometricPoint.ofPoint_liesOver Y y⟩
 
-variable (Λ : Type) [Ring Λ] {X Y : Scheme.{u}} (f : X ⟶ Y) (j : CompactificationOf (Over.mk f))
+variable (Λ : Type) [Ring Λ] {X Y : Scheme.{u}} (f : X ⟶ Y) (j : AlgebraicGeometry.CompactificationOf (Over.mk f))
 
 /-- **`H^q(Rf_! K) = 0` as soon as it vanishes on every geometric fibre** at the algebraic
 closures of the residue fields, for `K` killed by a positive integer: proper base change for
@@ -56,16 +56,16 @@ theorem isZero_homology_derivedLowerShriek_of_geometricFibres
     (K : DerivedCategory.Plus (EtaleModules.{u, 0} Λ X)) (m : ℕ) (hm : 0 < m) (hK : m • 𝟙 K = 0)
     (q : ℤ)
     (h : ∀ y : Y, IsZero ((DerivedCategory.Plus.homologyFunctor _ q).obj
-      ((derivedLowerShriek.{u, 0} (pullback.snd f (GeometricPoint.ofPoint Y y).hom)
-        (j.baseChange (IsPullback.of_hasPullback f (GeometricPoint.ofPoint Y y).hom)) Λ).obj
+      ((derivedLowerShriek.{u, 0} (pullback.snd f (AlgebraicGeometry.GeometricPoint.ofPoint Y y).hom)
+        (j.baseChange (IsPullback.of_hasPullback f (AlgebraicGeometry.GeometricPoint.ofPoint Y y).hom)) Λ).obj
         ((etaleModuleDerivedInverseImagePlus.{u, 0} Λ
-          (pullback.fst f (GeometricPoint.ofPoint Y y).hom)).obj K)))) :
+          (pullback.fst f (AlgebraicGeometry.GeometricPoint.ofPoint Y y).hom)).obj K)))) :
     IsZero ((DerivedCategory.Plus.homologyFunctor _ q).obj
       ((derivedLowerShriek.{u, 0} f j Λ).obj K)) := by
   refine isZero_of_forall_isZero_etaleModuleInverseImage Λ
-    (fun y : Y => (GeometricPoint.ofPoint Y y).hom) (iUnion_range_geometricPoint_ofPoint Y) _
+    (fun y : Y => (AlgebraicGeometry.GeometricPoint.ofPoint Y y).hom) (iUnion_range_geometricPoint_ofPoint Y) _
     fun y => ?_
-  let s := (GeometricPoint.ofPoint Y y).hom
+  let s := (AlgebraicGeometry.GeometricPoint.ofPoint Y y).hom
   let sq := IsPullback.of_hasPullback f s
   have := isIso_derivedLowerShriekBaseChange_app Λ sq j K
     (isTorsionPlus_of_nsmul_id_eq_zero K m hm hK)

@@ -25,11 +25,12 @@ description of the morphisms of a localisation as paths in the quiver of the cat
 formal inverses.
 -/
 
+namespace Stacks
 @[expose] public section
 
 universe w v u
 
-open CategoryTheory Limits Opposite HomologicalComplex
+open _root_.CategoryTheory Limits Opposite _root_.HomologicalComplex
 
 variable {𝒜 : Type u} [Category.{v} 𝒜] [Abelian 𝒜]
 
@@ -38,12 +39,12 @@ section FilteredInjectiveHom
 
 universe v' u'
 
-open CategoryTheory Limits Opposite CategoryTheory.FilteredObject CochainComplex
+open _root_.CategoryTheory Limits Opposite _root_.CategoryTheory.FilteredObject _root_.CochainComplex
 
 namespace CochainComplex.FilteredInjective.Hom
 
 open CochainComplex.FilteredInjective.Degreewise
-open CochainComplex.FilteredInjective.TermwiseSplit (biprod_map_comp_map)
+open _root_.Stacks.CochainComplex.FilteredInjective.TermwiseSplit (biprod_map_comp_map)
 
 /-! ### Filtered components and filtered homotopies -/
 
@@ -270,15 +271,15 @@ variable {K L : FilteredObject (CochainComplex 𝒜 ℤ) ℤᵒᵖ}
 private noncomputable def coneDiagram (α : K ⟶ L) : ℤᵒᵖ ⥤ CochainComplex 𝒜 ℤ where
   obj p := mappingCone (α.natTrans.app p)
   map {p q} f := mappingCone.map (α.natTrans.app p) (α.natTrans.app q)
-    (K.filtration.step f) (L.filtration.step f) (step_natTrans_app α f).symm
+    ((CategoryTheory.Filtration.step K.filtration f)) ((CategoryTheory.Filtration.step L.filtration f)) (CategoryTheory.FilteredObject.step_natTrans_app α f).symm
   map_id p := by
     refine Eq.trans ?_ (mappingCone.map_id (α.natTrans.app p))
     congr 1 <;> simp
   map_comp {p q r} f g := by
     refine Eq.trans ?_ (mappingCone.map_comp (α.natTrans.app p) (α.natTrans.app q)
-      (α.natTrans.app r) (K.filtration.step f) (L.filtration.step f)
-      (step_natTrans_app α f).symm (K.filtration.step g) (L.filtration.step g)
-      (step_natTrans_app α g).symm)
+      (α.natTrans.app r) ((CategoryTheory.Filtration.step K.filtration f)) ((CategoryTheory.Filtration.step L.filtration f))
+      (CategoryTheory.FilteredObject.step_natTrans_app α f).symm ((CategoryTheory.Filtration.step K.filtration g)) ((CategoryTheory.Filtration.step L.filtration g))
+      (CategoryTheory.FilteredObject.step_natTrans_app α g).symm)
     congr 1 <;> simp
 
 /-- The transformation `C(F^p α)^• ⟶ C(α)^•`. -/
@@ -369,14 +370,14 @@ private lemma gradedPiece_comm (α : K ⟶ L) (p : ℤ) :
         (homOfLE (Int.le_add_one le_rfl) : (p : ℤ) ⟶ p + 1).op)
       = cokernel.π (K.filtration.diagram.map
           (homOfLE (Int.le_add_one le_rfl) : (p : ℤ) ⟶ p + 1).op) ≫
-        (gr p).map α :=
-  (grMapπ_map _ α).symm
+        (CategoryTheory.FilteredObject.gr p).map α :=
+  (CategoryTheory.FilteredObject.grMapπ_map _ α).symm
 
 /-- The comparison morphism `C(F^p α)^• ⟶ C(gr^p α)^•`, induced by the quotient maps of the
 `p`-th graded pieces of `K^•` and `L^•`. -/
 private noncomputable def coneGr (α : K ⟶ L) (p : ℤ) :
     mappingCone (α.natTrans.app (op p)) ⟶
-      mappingCone ((gr p).map α) :=
+      mappingCone ((CategoryTheory.FilteredObject.gr p).map α) :=
   mappingCone.map _ _ (cokernel.π _) (cokernel.π _) (gradedPiece_comm α p)
 
 private lemma coneDiagram_map_comp_coneGr (α : K ⟶ L) (p : ℤ) :
@@ -409,22 +410,22 @@ private lemma shortExact_coneGr (α : K ⟶ L) (p : ℤ) :
   refine exact_of_id_eq_add hK.exact hL.exact
     { τ₁ := (mappingCone.inl (α.natTrans.app (op (p + 1)))).v (n + 1) n (by omega)
       τ₂ := (mappingCone.inl (α.natTrans.app (op p))).v (n + 1) n (by omega)
-      τ₃ := (mappingCone.inl ((gr p).map α)).v (n + 1) n (by omega)
+      τ₃ := (mappingCone.inl ((CategoryTheory.FilteredObject.gr p).map α)).v (n + 1) n (by omega)
       comm₁₂ := mappingCone.inl_v_map_f _ _ _ _ ((α.natTrans.naturality _).symm) n
       comm₂₃ := mappingCone.inl_v_map_f _ _ _ _ (gradedPiece_comm α p) n }
     { τ₁ := (mappingCone.fst (α.natTrans.app (op (p + 1)))).val.v n (n + 1) rfl
       τ₂ := (mappingCone.fst (α.natTrans.app (op p))).val.v n (n + 1) rfl
-      τ₃ := (mappingCone.fst ((gr p).map α)).val.v n (n + 1) rfl
+      τ₃ := (mappingCone.fst ((CategoryTheory.FilteredObject.gr p).map α)).val.v n (n + 1) rfl
       comm₁₂ := (mappingCone.map_f_fst_v _ _ _ _ ((α.natTrans.naturality _).symm) n).symm
       comm₂₃ := (mappingCone.map_f_fst_v _ _ _ _ (gradedPiece_comm α p) n).symm }
     { τ₁ := (mappingCone.inr (α.natTrans.app (op (p + 1)))).f n
       τ₂ := (mappingCone.inr (α.natTrans.app (op p))).f n
-      τ₃ := (mappingCone.inr ((gr p).map α)).f n
+      τ₃ := (mappingCone.inr ((CategoryTheory.FilteredObject.gr p).map α)).f n
       comm₁₂ := mappingCone.inr_f_map_f _ _ _ _ ((α.natTrans.naturality _).symm) n
       comm₂₃ := mappingCone.inr_f_map_f _ _ _ _ (gradedPiece_comm α p) n }
     { τ₁ := (mappingCone.snd (α.natTrans.app (op (p + 1)))).v n n (add_zero n)
       τ₂ := (mappingCone.snd (α.natTrans.app (op p))).v n n (add_zero n)
-      τ₃ := (mappingCone.snd ((gr p).map α)).v n n (add_zero n)
+      τ₃ := (mappingCone.snd ((CategoryTheory.FilteredObject.gr p).map α)).v n n (add_zero n)
       comm₁₂ := (mappingCone.map_f_snd_v _ _ _ _ ((α.natTrans.naturality _).symm) n).symm
       comm₂₃ := (mappingCone.map_f_snd_v _ _ _ _ (gradedPiece_comm α p) n).symm }
     ?_
@@ -439,8 +440,8 @@ private lemma filteredAcyclic_coneFiltered (α : K ⟶ L)
     (hα : CochainComplex.filteredQuasiIso 𝒜 α) :
     CochainComplex.filteredAcyclic 𝒜 (coneFiltered α) := by
   intro p
-  have e : ((gr p).obj (coneFiltered α)) ≅
-      mappingCone ((gr p).map α) :=
+  have e : ((CategoryTheory.FilteredObject.gr p).obj (coneFiltered α)) ≅
+      mappingCone ((CategoryTheory.FilteredObject.gr p).map α) :=
     IsColimit.coconePointUniqueUpToIso (cokernelIsCokernel _) (shortExact_coneGr α p).gIsCokernel
   have hac := acyclic_mappingCone _ (hα p)
   intro n
@@ -548,7 +549,7 @@ private lemma exists_filtered_homotopy {I : FilteredObject (CochainComplex 𝒜 
       IsZero ((L.filtration.obj (op q)).X n))
     (hIfin : ∀ n : ℤ, ∃ p q : ℤ, IsIso ((I.filtration.ι.app (op p)).f n) ∧
       IsZero ((I.filtration.obj (op q)).X n))
-    (hI : ∀ p n : ℤ, Injective (((gr p).obj I).X n))
+    (hI : ∀ p n : ℤ, Injective (((CategoryTheory.FilteredObject.gr p).obj I).X n))
     (β β' : L ⟶ I) (h : Homotopy (α.hom ≫ β.hom) (α.hom ≫ β'.hom)) (hh : IsFilteredHomotopy h) :
     ∃ H : Homotopy β.hom β'.hom, IsFilteredHomotopy H := by
   obtain ⟨φ, hφ⟩ := exists_hom_coneFiltered α β β' h hh
@@ -613,8 +614,8 @@ private lemma fin_shiftFiltered (X : FilteredObject (CochainComplex 𝒜 ℤ) �
 complexes being computed degreewise. -/
 private noncomputable def gradedPieceShiftXIso (X : FilteredObject (CochainComplex 𝒜 ℤ) ℤᵒᵖ)
     (m p n : ℤ) :
-    ((gr p).obj (shiftFiltered X m)).X n ≅
-      ((gr p).obj X).X (n + m) :=
+    ((CategoryTheory.FilteredObject.gr p).obj (shiftFiltered X m)).X n ≅
+      ((CategoryTheory.FilteredObject.gr p).obj X).X (n + m) :=
   (PreservesCokernel.iso (HomologicalComplex.eval 𝒜 (ComplexShape.up ℤ) n)
       ((shiftFiltered X m).filtration.diagram.map
         (homOfLE (Int.le_add_one le_rfl) : (p : ℤ) ⟶ p + 1).op)).trans
@@ -624,9 +625,9 @@ private noncomputable def gradedPieceShiftXIso (X : FilteredObject (CochainCompl
 
 /-- A shifted filtered complex is filtered injective as soon as the original is. -/
 private lemma injective_gradedPiece_shiftFiltered (X : FilteredObject (CochainComplex 𝒜 ℤ) ℤᵒᵖ)
-    (m : ℤ) (hX : ∀ p n : ℤ, Injective (((gr p).obj X).X n))
+    (m : ℤ) (hX : ∀ p n : ℤ, Injective (((CategoryTheory.FilteredObject.gr p).obj X).X n))
     (p n : ℤ) :
-    Injective (((gr p).obj (shiftFiltered X m)).X n) :=
+    Injective (((CategoryTheory.FilteredObject.gr p).obj (shiftFiltered X m)).X n) :=
   Injective.of_iso (gradedPieceShiftXIso X m p n).symm (hX p (n + m))
 
 /-- The steps of the morphism `C(α)^• ⟶ I^•[1]` are compatible with it, i.e. it is a morphism of
@@ -698,7 +699,7 @@ private lemma exists_filtered_factorization {I : FilteredObject (CochainComplex 
       IsZero ((L.filtration.obj (op q)).X n))
     (hIfin : ∀ n : ℤ, ∃ p q : ℤ, IsIso ((I.filtration.ι.app (op p)).f n) ∧
       IsZero ((I.filtration.obj (op q)).X n))
-    (hI : ∀ p n : ℤ, Injective (((gr p).obj I).X n))
+    (hI : ∀ p n : ℤ, Injective (((CategoryTheory.FilteredObject.gr p).obj I).X n))
     (γ : K ⟶ I) :
     ∃ (β : L ⟶ I) (H : Homotopy (α.hom ≫ β.hom) γ.hom), IsFilteredHomotopy H := by
   have : (shiftFiltered I 1).X.IsStrictlyGE (n₀ - 1) := isStrictlyGE_shiftFiltered I n₀
@@ -913,7 +914,7 @@ private noncomputable def biprodι :
   app p := biprod.map (M.filtration.ι.app p) (M.filtration.ι.app p)
   naturality {p q} f := by
     have hnat : M.filtration.diagram.map f ≫ M.filtration.ι.app q = M.filtration.ι.app p :=
-      M.filtration.diagram_map_comp_ι_app f
+      (CategoryTheory.Filtration.diagram_map_comp_ι_app M.filtration f)
     change biprod.map (M.filtration.diagram.map f) (M.filtration.diagram.map f) ≫
         biprod.map (M.filtration.ι.app q) (M.filtration.ι.app q)
       = biprod.map (M.filtration.ι.app p) (M.filtration.ι.app p) ≫ 𝟙 _
@@ -1113,7 +1114,7 @@ with precomposition. -/
 private def relPresheaf (I : C) (r : ∀ X : C, Setoid (X ⟶ I))
     (hcomp : ∀ {X Y : C} (u : X ⟶ Y) {f g : Y ⟶ I}, (r Y).r f g → (r X).r (u ≫ f) (u ≫ g)) :
     Cᵒᵖ ⥤ Type _ where
-  obj X := Quotient (r X.unop)
+  obj X := _root_.Quotient (r X.unop)
   map {X Y} u :=
     TypeCat.ofHom (Quotient.map (fun f => u.unop ≫ f) (fun _ _ h => hcomp u.unop h))
   map_id X := by
@@ -1196,7 +1197,7 @@ variable (Filf : ObjectProperty (FilteredObject (CochainComplex 𝒜 ℤ) ℤᵒ
   {D : Type u'} [Category.{v'} D] (Q : Filf.FullSubcategory ⥤ D)
   [Q.IsLocalization ((filteredQuasiIso 𝒜).inverseImage Filf.ι)]
   (I : Filf.FullSubcategory) (n₀ : ℤ) [I.obj.X.IsStrictlyGE n₀]
-  (hI : ∀ p n : ℤ, Injective (((gr p).obj I.obj).X n))
+  (hI : ∀ p n : ℤ, Injective (((CategoryTheory.FilteredObject.gr p).obj I.obj).X n))
 
 /-- **Filtered homotopy is an equivalence relation** on the morphisms into a fixed filtered
 complex: the zero homotopy, the negative of a filtered homotopy and the sum of two filtered
@@ -1323,7 +1324,7 @@ private lemma bijective_precomp_of_injective_gradedPiece
       IsZero ((L.filtration.obj (op q)).X n))
     (hIfin : ∀ n : ℤ, ∃ p q : ℤ, IsIso ((I.filtration.ι.app (op p)).f n) ∧
       IsZero ((I.filtration.obj (op q)).X n))
-    (hI : ∀ p n : ℤ, Injective (((gr p).obj I).X n)) :
+    (hI : ∀ p n : ℤ, Injective (((CategoryTheory.FilteredObject.gr p).obj I).X n)) :
     (∀ γ : K ⟶ I, ∃ (β : L ⟶ I) (h : Homotopy (α.hom ≫ β.hom) γ.hom), ∀ i j p : ℤ,
         ∃ hp : (K.filtration.obj (op p)).X i ⟶ (I.filtration.obj (op p)).X j,
           hp ≫ (I.filtration.ι.app (op p)).f j
@@ -1391,7 +1392,7 @@ public theorem bijective_precomp_full_and_map_eq_iff_filteredHomotopy_of_injecti
     (Q : Filf.FullSubcategory ⥤ D)
     [Q.IsLocalization ((filteredQuasiIso 𝒜).inverseImage Filf.ι)]
     (I : Filf.FullSubcategory) (n₀ : ℤ) [I.obj.X.IsStrictlyGE n₀]
-    (hI : ∀ p n : ℤ, Injective (((gr p).obj I.obj).X n)) :
+    (hI : ∀ p n : ℤ, Injective (((CategoryTheory.FilteredObject.gr p).obj I.obj).X n)) :
     (∀ (K L : Filf.FullSubcategory) (α : K ⟶ L),
         (filteredQuasiIso 𝒜).inverseImage Filf.ι α →
         (∀ γ : K ⟶ I, ∃ β : L ⟶ I,
@@ -1448,7 +1449,7 @@ public theorem exists_hom_comp_eq_of_filteredQuasiIso_of_injective_gradedPiece
       IsZero ((A.filtration.obj (op q)).X n))
     (hIfin : ∀ n : ℤ, ∃ p q : ℤ, IsIso ((I.filtration.ι.app (op p)).f n) ∧
       IsZero ((I.filtration.obj (op q)).X n))
-    (hJ : ∀ n : ℤ, (evalFil J n).IsFilteredInjective) :
+    (hJ : ∀ n : ℤ, (CategoryTheory.FilteredObject.IsFilteredInjective (evalFil J n))) :
     ∃ g : I ⟶ J, a ≫ g = f ≫ b := by
   obtain ⟨g, H, -⟩ := exists_filtered_factorization a ha 0 hAfin hIfin
     (fun n => ((isFilteredInjective_evalFil_iff J n).1 (hJ n)).1)
@@ -1460,3 +1461,4 @@ end CochainComplex
 end FilteredInjectiveHom
 
 end
+end Stacks

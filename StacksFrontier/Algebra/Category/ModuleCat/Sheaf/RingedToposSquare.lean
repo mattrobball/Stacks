@@ -133,7 +133,7 @@ universe v₁ u₁ v₂ u₂ v₃ u₃
 
 /-- An equation whose left-hand side ends in the adjoint mate of an isomorphism `e : L ≅ L'` of
 left adjoints is equivalent to an equation between the adjuncts, with `e` inserted on the left. -/
-theorem comp_rightAdjointUniq_hom_app_eq_iff {C : Type u₁} [Category.{v₁} C] {D : Type u₂}
+theorem _root_.Stacks.CategoryTheory.Adjunction.comp_rightAdjointUniq_hom_app_eq_iff {C : Type u₁} [Category.{v₁} C] {D : Type u₂}
     [Category.{v₂} D] {L L' : C ⥤ D} {R R' : D ⥤ C} (a : L ⊣ R) (a' : L' ⊣ R') (e : L ≅ L')
     {X : C} {Y : D} (f : X ⟶ R.obj Y) (g : X ⟶ R'.obj Y) :
     f ≫ ((a.ofNatIsoLeft e).rightAdjointUniq a').hom.app Y = g ↔
@@ -149,7 +149,7 @@ theorem comp_rightAdjointUniq_hom_app_eq_iff {C : Type u₁} [Category.{v₁} C]
 
 /-- The adjunct of `a ≫ b ≫ G.map c`, a morphism factored with a pre- and a post-composition,
 is `F.map a ≫ (adjunct of b) ≫ c`. -/
-theorem homEquiv_symm_comp_comp_map {C : Type u₁} [Category.{v₁} C] {D : Type u₂}
+theorem _root_.Stacks.CategoryTheory.Adjunction.homEquiv_symm_comp_comp_map {C : Type u₁} [Category.{v₁} C] {D : Type u₂}
     [Category.{v₂} D] {F : C ⥤ D} {G : D ⥤ C} (adj : F ⊣ G) {X X' : C} {Y Y' : D}
     (a : X' ⟶ X) (b : X ⟶ G.obj Y) (c : Y ⟶ Y') :
     (adj.homEquiv X' Y').symm (a ≫ b ≫ G.map c) = F.map a ≫ (adj.homEquiv X Y).symm b ≫ c := by
@@ -165,7 +165,7 @@ universe w₀ v₀ u₀ v₁ u₁ v₂ u₂
 along the composite is a transport, when the isomorphism it is built from is `eqToIso` of an
 equality of the two composites: restriction along `f` and then along `g` *is* restriction along
 `f ⋙ g`, and the comparison is the identity on sections. -/
-theorem isTransport_sheafPushforwardContinuousComp'_hom
+theorem _root_.Stacks.CategoryTheory.Functor.isTransport_sheafPushforwardContinuousComp'_hom
     {C : Type u₀} [Category.{v₀} C] {D : Type u₁} [Category.{v₁} D] {E : Type u₂}
     [Category.{v₂} E] {f : C ⥤ D} {g : D ⥤ E} {fg : C ⥤ E} (h : f ⋙ g = fg)
     (A : Type*) [Category* A] (J : GrothendieckTopology C) (K : GrothendieckTopology D)
@@ -194,7 +194,7 @@ universe v u w v' u' w' v'' u'' w''
 
 section Forget
 
-variable {X : RingedSite.{u, v, w}} {Y : RingedSite.{u', v', w}}
+variable {X : Stacks.AlgebraicGeometry.RingedSite.{u, v, w}} {Y : Stacks.AlgebraicGeometry.RingedSite.{u', v', w}}
   [X.J.HasSheafCompose (forget RingCat.{w})]
   [Y.J.HasSheafCompose (forget RingCat.{w})]
   [X.J.HasSheafCompose (forget₂ CommRingCat.{w} RingCat.{w})]
@@ -202,7 +202,7 @@ variable {X : RingedSite.{u, v, w}} {Y : RingedSite.{u', v', w}}
 
 /-- The structure map of a morphism of ringed topoi in inverse-image form, read on underlying
 sheaves of sets: the adjunct of `f♯ : O_Y ⟶ f_*O_X` under `f⁻¹ ⊣ f_*`. -/
-noncomputable def fSharpInverseImageForget (f : RingedToposHom X Y) :
+noncomputable def _root_.Stacks.AlgebraicGeometry.RingedToposHom.fSharpInverseImageForget (f : Stacks.AlgebraicGeometry.RingedToposHom X Y) :
     f.toToposHom.inverseImage.obj (Y.forgetRing.obj Y.O) ⟶ X.forgetRing.obj X.O :=
   (f.toToposHom.adj.homEquiv _ _).symm (Y.forgetRing.map f.fSharp)
 
@@ -213,24 +213,24 @@ Not to be confused with
 `AlgebraicGeometry.RingedToposHom.forgetRing_map_fSharpInverseImage` in
 `RingedToposPullbackLowerShriek`, which compares the same left-hand side against the `RingCat`
 form `fSharpInverseImageRing` rather than against `fSharpInverseImageForget`. -/
-lemma forgetRing_map_fSharpInverseImage_eq_fSharpInverseImageForget (f : RingedToposHom X Y)
+lemma _root_.Stacks.AlgebraicGeometry.RingedToposHom.forgetRing_map_fSharpInverseImage_eq_fSharpInverseImageForget (f : Stacks.AlgebraicGeometry.RingedToposHom X Y)
     [X.J.HasSheafCompose (forget CommRingCat.{w})]
     [Y.J.HasSheafCompose (forget CommRingCat.{w})] :
     X.forgetRing.map f.fSharpInverseImage = f.fSharpInverseImageForget :=
-  MorphismOfTopoi.ringAdjunction_homEquiv_symm_forget f.toToposHom Y.O X.O f.fSharp
+  Stacks.MorphismOfTopoi.ringAdjunction_homEquiv_symm_forget f.toToposHom Y.O X.O f.fSharp
 
 /-- A morphism of ringed topoi with its two structure sheaves replaced by isomorphic ones: the
 underlying geometric morphism is unchanged and the structure map is conjugated by the two
 isomorphisms. -/
-noncomputable def ofStructureIso (f : RingedToposHom X Y) {OX : Sheaf X.J CommRingCat.{w}}
+noncomputable def _root_.Stacks.AlgebraicGeometry.RingedToposHom.ofStructureIso (f : Stacks.AlgebraicGeometry.RingedToposHom X Y) {OX : Sheaf X.J CommRingCat.{w}}
     {OY : Sheaf Y.J CommRingCat.{w}} (eX : X.O ≅ OX) (eY : Y.O ≅ OY) :
-    RingedToposHom (X := { X with O := OX }) (Y := { Y with O := OY }) where
+    Stacks.AlgebraicGeometry.RingedToposHom (X := { X with O := OX }) (Y := { Y with O := OY }) where
   toToposHom := f.toToposHom
   fSharp := eY.inv ≫ f.fSharp ≫ f.toToposHom.pushforwardRing.map eX.hom
 
 /-- Changing the structure sheaves conjugates the inverse-image structure map by the two
 isomorphisms. In particular it keeps it a transport when the two isomorphisms are. -/
-lemma ofStructureIso_fSharpInverseImageForget (f : RingedToposHom X Y)
+lemma _root_.Stacks.AlgebraicGeometry.RingedToposHom.ofStructureIso_fSharpInverseImageForget (f : Stacks.AlgebraicGeometry.RingedToposHom X Y)
     {OX : Sheaf X.J CommRingCat.{w}} {OY : Sheaf Y.J CommRingCat.{w}}
     (eX : X.O ≅ OX) (eY : Y.O ≅ OY) :
     (f.ofStructureIso eX eY).fSharpInverseImageForget =
@@ -243,20 +243,20 @@ lemma ofStructureIso_fSharpInverseImageForget (f : RingedToposHom X Y)
       (((sheafCompose Y.J (forget CommRingCat.{w})).map_comp f.fSharp
             (f.toToposHom.pushforwardRing.map eX.hom)).trans
         (congrArg (fun m ↦ (sheafCompose Y.J (forget CommRingCat.{w})).map f.fSharp ≫ m)
-          (MorphismOfTopoi.pushforwardRing_map_forget f.toToposHom eX.hom))))
+          (Stacks.MorphismOfTopoi.pushforwardRing_map_forget f.toToposHom eX.hom))))
   (congrArg (f.toToposHom.adj.homEquiv _ _).symm h).trans
-    (Adjunction.homEquiv_symm_comp_comp_map f.toToposHom.adj _ _ _)
+    (Stacks.CategoryTheory.Adjunction.homEquiv_symm_comp_comp_map f.toToposHom.adj _ _ _)
 
 /-- A morphism of ringed topoi read on isomorphic structure sheaves has a transport for its
 inverse-image structure map as soon as the original does and the two comparisons do. -/
-lemma isTransport_ofStructureIso_fSharpInverseImageForget (f : RingedToposHom X Y)
+lemma _root_.Stacks.AlgebraicGeometry.RingedToposHom.isTransport_ofStructureIso_fSharpInverseImageForget (f : Stacks.AlgebraicGeometry.RingedToposHom X Y)
     {OX : Sheaf X.J CommRingCat.{w}} {OY : Sheaf Y.J CommRingCat.{w}}
     (eX : X.O ≅ OX) (eY : Y.O ≅ OY)
     (hf : Stacks.IsTransport f.fSharpInverseImageForget)
     (hX : Stacks.IsTransport ((sheafCompose X.J (forget CommRingCat.{w})).map eX.hom))
     (hY : Stacks.IsTransport ((sheafCompose Y.J (forget CommRingCat.{w})).map eY.hom)) :
     Stacks.IsTransport (f.ofStructureIso eX eY).fSharpInverseImageForget := by
-  rw [ofStructureIso_fSharpInverseImageForget]
+  rw [Stacks.AlgebraicGeometry.RingedToposHom.ofStructureIso_fSharpInverseImageForget]
   exact ((Stacks.IsTransport.inv
     ((sheafCompose Y.J (forget CommRingCat.{w})).mapIso eY) hY).map _).comp (hf.comp hX)
 
@@ -264,8 +264,8 @@ end Forget
 
 section Comp
 
-variable {X : RingedSite.{u, v, w}} {Y : RingedSite.{u', v', w}}
-  {Z : RingedSite.{u'', v'', w}}
+variable {X : Stacks.AlgebraicGeometry.RingedSite.{u, v, w}} {Y : Stacks.AlgebraicGeometry.RingedSite.{u', v', w}}
+  {Z : Stacks.AlgebraicGeometry.RingedSite.{u'', v'', w}}
   [X.J.HasSheafCompose (forget RingCat.{w})]
   [Y.J.HasSheafCompose (forget RingCat.{w})]
   [Z.J.HasSheafCompose (forget RingCat.{w})]
@@ -275,26 +275,26 @@ variable {X : RingedSite.{u, v, w}} {Y : RingedSite.{u', v', w}}
 
 /-- The inverse-image structure map of a composite of morphisms of ringed topoi is the composite
 `f⁻¹g⁻¹O_Z ⟶ f⁻¹O_Y ⟶ O_X` of the inverse-image structure maps. -/
-lemma fSharpInverseImageForget_comp (g : RingedToposHom Y Z) (f : RingedToposHom X Y) :
+lemma _root_.Stacks.AlgebraicGeometry.RingedToposHom.fSharpInverseImageForget_comp (g : Stacks.AlgebraicGeometry.RingedToposHom Y Z) (f : Stacks.AlgebraicGeometry.RingedToposHom X Y) :
     (g.comp f).fSharpInverseImageForget =
       f.toToposHom.inverseImage.map g.fSharpInverseImageForget ≫ f.fSharpInverseImageForget :=
-  (congrArg ((g.comp f).toToposHom.adj.homEquiv _ _).symm (comp_fSharp_forget g f)).trans
-    (Adjunction.comp_homEquiv_symm_comp g.toToposHom.adj f.toToposHom.adj _ _)
+  (congrArg ((g.comp f).toToposHom.adj.homEquiv _ _).symm (Stacks.AlgebraicGeometry.RingedToposHom.comp_fSharp_forget g f)).trans
+    (Stacks.CategoryTheory.Adjunction.comp_homEquiv_symm_comp g.toToposHom.adj f.toToposHom.adj _ _)
 
 /-- The inverse-image structure map of a composite of morphisms of ringed topoi is a transport as
 soon as those of the two factors are. -/
-theorem isTransport_fSharpInverseImageForget_comp (g : RingedToposHom Y Z)
-    (f : RingedToposHom X Y) (hg : Stacks.IsTransport g.fSharpInverseImageForget)
+theorem _root_.Stacks.AlgebraicGeometry.RingedToposHom.isTransport_fSharpInverseImageForget_comp (g : Stacks.AlgebraicGeometry.RingedToposHom Y Z)
+    (f : Stacks.AlgebraicGeometry.RingedToposHom X Y) (hg : Stacks.IsTransport g.fSharpInverseImageForget)
     (hf : Stacks.IsTransport f.fSharpInverseImageForget) :
     Stacks.IsTransport (g.comp f).fSharpInverseImageForget := by
-  rw [fSharpInverseImageForget_comp]
+  rw [Stacks.AlgebraicGeometry.RingedToposHom.fSharpInverseImageForget_comp]
   exact (hg.map _).comp hf
 
 end Comp
 
 section Square
 
-variable {X : RingedSite.{u, v, w}} {Y : RingedSite.{u', v', w}}
+variable {X : Stacks.AlgebraicGeometry.RingedSite.{u, v, w}} {Y : Stacks.AlgebraicGeometry.RingedSite.{u', v', w}}
   [X.J.HasSheafCompose (forget RingCat.{w})]
   [Y.J.HasSheafCompose (forget RingCat.{w})]
   [X.J.HasSheafCompose (forget₂ CommRingCat.{w} RingCat.{w})]
@@ -304,7 +304,7 @@ variable {X : RingedSite.{u, v, w}} {Y : RingedSite.{u', v', w}}
 ringed topoi `F, G : X ⟶ Y` have inverse-image structure maps that are transports, and an
 isomorphism `e : F⁻¹ ≅ G⁻¹` whose forward direction is a transport, then the structure map of `F`
 transported along the adjoint mate of `e` is the structure map of `G`. -/
-theorem ringedSquare_of_isTransport (F G : RingedToposHom X Y)
+theorem _root_.Stacks.AlgebraicGeometry.RingedToposHom.ringedSquare_of_isTransport (F G : Stacks.AlgebraicGeometry.RingedToposHom X Y)
     (e : F.toToposHom.inverseImage ≅ G.toToposHom.inverseImage)
     (hF : Stacks.IsTransport F.fSharpInverseImageForget)
     (hG : Stacks.IsTransport G.fSharpInverseImageForget)
@@ -312,7 +312,7 @@ theorem ringedSquare_of_isTransport (F G : RingedToposHom X Y)
     Y.forgetRing.map F.fSharp ≫
       ((F.toToposHom.adj.ofNatIsoLeft e).rightAdjointUniq G.toToposHom.adj).hom.app
         (X.forgetRing.obj X.O) = Y.forgetRing.map G.fSharp :=
-  (Adjunction.comp_rightAdjointUniq_hom_app_eq_iff
+  (Stacks.CategoryTheory.Adjunction.comp_rightAdjointUniq_hom_app_eq_iff
     F.toToposHom.adj G.toToposHom.adj e _ _).mpr (hF.eq ((he.app _).comp hG))
 
 /-- **The same square, read on sheaves of commutative rings.** Under the hypotheses of
@@ -322,17 +322,17 @@ inverse-image form of the square, and it is an equation between morphisms of she
 *commutative rings*: the comparison of the two inverse images of the structure sheaf of the
 target is `Stacks.Sheaves.ToposPullback.pullbackCommRingSheafIsoOfNatIso` of `e`, the transport
 of the ring operations along `e`. -/
-theorem fSharpInverseImage_eq_of_isTransport [X.J.HasSheafCompose (forget CommRingCat.{w})]
-    [Y.J.HasSheafCompose (forget CommRingCat.{w})] (F G : RingedToposHom X Y)
+theorem _root_.Stacks.AlgebraicGeometry.RingedToposHom.fSharpInverseImage_eq_of_isTransport [X.J.HasSheafCompose (forget CommRingCat.{w})]
+    [Y.J.HasSheafCompose (forget CommRingCat.{w})] (F G : Stacks.AlgebraicGeometry.RingedToposHom X Y)
     (e : F.toToposHom.inverseImage ≅ G.toToposHom.inverseImage)
     (hF : Stacks.IsTransport F.fSharpInverseImageForget)
     (hG : Stacks.IsTransport G.fSharpInverseImageForget)
     (he : Stacks.IsTransport e.hom) :
     F.fSharpInverseImage =
       (pullbackCommRingSheafIsoOfNatIso X.J e Y.O).hom ≫ G.fSharpInverseImage := by
-  have hT : ∀ H : RingedToposHom X Y, Stacks.IsTransport H.fSharpInverseImageForget →
+  have hT : ∀ H : Stacks.AlgebraicGeometry.RingedToposHom X Y, Stacks.IsTransport H.fSharpInverseImageForget →
       Stacks.IsTransport (X.forgetRing.map H.fSharpInverseImage) := fun H hH => by
-    rwa [forgetRing_map_fSharpInverseImage_eq_fSharpInverseImageForget]
+    rwa [Stacks.AlgebraicGeometry.RingedToposHom.forgetRing_map_fSharpInverseImage_eq_fSharpInverseImageForget]
   refine X.forgetRing.map_injective (Stacks.IsTransport.eq (hT F hF) ?_)
   exact Eq.mp (congrArg Stacks.IsTransport (X.forgetRing.map_comp _ _).symm)
     ((he.app _).comp (hT G hG))
@@ -350,13 +350,13 @@ variable {C : Type u} [Category.{v} C] (J : GrothendieckTopology C)
 /-- The inverse-image structure map of a change of coefficient rings is the given map of
 structure sheaves: on underlying sheaves of sets the identification of the inverse image along
 the identity with the identity contributes nothing. -/
-lemma coefficientMorphism_fSharpInverseImageForget (α : O ⟶ O') :
-    (coefficientMorphism J α).fSharpInverseImageForget =
+lemma _root_.Stacks.AlgebraicGeometry.RingedToposHom.coefficientMorphism_fSharpInverseImageForget (α : O ⟶ O') :
+    (Stacks.AlgebraicGeometry.RingedToposHom.coefficientMorphism J α).fSharpInverseImageForget =
       (sheafCompose J (forget CommRingCat.{w})).map α := by
-  refine (forgetRing_map_fSharpInverseImage_eq_fSharpInverseImageForget
-      (coefficientMorphism J α)).symm.trans
+  refine (Stacks.AlgebraicGeometry.RingedToposHom.forgetRing_map_fSharpInverseImage_eq_fSharpInverseImageForget
+      (Stacks.AlgebraicGeometry.RingedToposHom.coefficientMorphism J α)).symm.trans
     ((congrArg (sheafCompose J (forget CommRingCat.{w})).map
-      (coefficientMorphism_fSharpInverseImage J α)).trans ?_)
+      (Stacks.AlgebraicGeometry.RingedToposHom.coefficientMorphism_fSharpInverseImage J α)).trans ?_)
   erw [Functor.map_comp, forget_map_pullbackCommRingSheafFunctorId_hom_app, Category.id_comp]
 
 end Coefficient

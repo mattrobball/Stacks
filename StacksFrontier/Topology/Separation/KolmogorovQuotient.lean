@@ -37,9 +37,11 @@ so the two points of `X` share a lift and coincide.
 
 @[expose] public section
 
+namespace Stacks
 open Set
 
 namespace Function
+open scoped _root_.Function
 
 /-- A map `f` *has finite fibres* if every fibre `f ⁻¹' {u}` is a finite set. -/
 def HasFiniteFibres {R U : Type*} (f : R → U) : Prop :=
@@ -54,6 +56,7 @@ def SourceTargetRel {R U : Type*} (s t : R → U) (u u' : U) : Prop :=
 end Function
 
 namespace Topology
+open scoped _root_.Topology
 
 /-- If `t` has finite fibres and `π` identifies exactly the pairs related by `(t, s)`, then every
 fibre of `π` is finite: the fibre through `u` is contained in `s '' (t ⁻¹' {u})`. -/
@@ -229,3 +232,4 @@ theorem t0Space_of_isOpenMap_of_finite_fibres {R U X : Type*} [TopologicalSpace 
     _ = y := hv₀
 
 end Topology
+end Stacks

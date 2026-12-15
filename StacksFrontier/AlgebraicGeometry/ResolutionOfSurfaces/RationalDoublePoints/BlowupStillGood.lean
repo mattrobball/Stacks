@@ -24,13 +24,15 @@ normal domain.
 * [Stacks Project, Tag 0BG7](https://stacks.math.columbia.edu/tag/0BG7)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory IsLocalRing
+open _root_.CategoryTheory _root_.IsLocalRing
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- Let `(A, 𝔪, κ)` be a Nagata local normal domain of dimension two which defines a rational
 singularity and whose completion `A^` is normal. Then
@@ -60,3 +62,4 @@ theorem definesRationalSingularity_adicCompletion_and_isNormalDomain_stalk_blowU
 end AlgebraicGeometry
 
 end
+end Stacks

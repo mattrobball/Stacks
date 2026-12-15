@@ -148,7 +148,7 @@ theorem heq_of_forall_chowGroupRestrict_heq {C : ChowSituation.{u}} {Y : Scheme.
 namespace TotalChowClass
 
 variable (F : X.Modules) [AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFree.{u, u, u} F]
-  (F' : (pullback sX B.g : Scheme.{u}).Modules)
+  (F' : (Limits.pullback sX B.g : Scheme.{u}).Modules)
   [AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFree.{u, u, u} F']
   (eF : F' ≅ (Scheme.Modules.pullback (pullback.fst sX B.g)).obj F)
 
@@ -172,7 +172,7 @@ theorem baseChangeCompatible_powerSumOfFiniteLocallyFree (p : ℕ) :
       (powerSumOfFiniteLocallyFree B.baseChange (pullback.snd sX B.g) F' p) := by
   have hU := isClopenDecomposition_rankLociFamily F
   set U := rankLociFamily F with hUdef
-  let m : ∀ r, (pullback ((U r).ι ≫ sX) B.g : Scheme.{u}) ⟶ pullback sX B.g :=
+  let m : ∀ r, (Limits.pullback ((U r).ι ≫ sX) B.g : Scheme.{u}) ⟶ Limits.pullback sX B.g :=
     fun r => baseChangeMorphism B sX (U r).ι
   have hm : ∀ r, m r ≫ pullback.snd sX B.g = pullback.snd ((U r).ι ≫ sX) B.g :=
     fun r => baseChangeMorphism_comp_snd B sX (U r).ι

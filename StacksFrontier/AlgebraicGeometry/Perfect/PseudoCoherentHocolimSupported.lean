@@ -56,12 +56,12 @@ theorem isPseudoCoherent_iff_exists_supported_perfect_hocolim (X : Scheme.{u})
     [CompactSpace X] [QuasiSeparatedSpace X] [h : HasDerivedCategory.{w} X.Modules]
     (T : Set X) (hT : IsClosed T) (hTc : IsCompact Tᶜ) (K : DerivedCategory X.Modules)
     (hK : @Stacks.Cohomology.PushforwardRestriction.CohomologySupportedOn _ X.ringCatSheaf h T K) :
-    @RingedSpace.IsPseudoCoherent X.toRingedSpace h K ↔
+    @AlgebraicGeometry.RingedSpace.IsPseudoCoherent X.toRingedSpace h K ↔
       ∃ (F : ℕ ⥤ DerivedCategory X.Modules) (_ : HasCoproduct F.obj) (c : ∀ n, F.obj n ⟶ K),
         (∀ n, @Stacks.Cohomology.PerfectComplexes.IsPerfect X.toRingedSpace h (F.obj n)) ∧
         (∀ n, @Stacks.Cohomology.PushforwardRestriction.CohomologySupportedOn _ X.ringCatSheaf h
           T (F.obj n)) ∧
-        IsHomotopyColimitWith F K c ∧
+        CategoryTheory.Pretriangulated.IsHomotopyColimitWith F K c ∧
         ∀ n : ℕ, IsIso ((DerivedCategory.TStructure.t.truncGE (-(n : ℤ))).map (c n)) := by
   refine ⟨exists_perfect_hocolim_of_isPseudoCoherent_of_supportedOn T hT hTc K hK, ?_⟩
   rintro ⟨F, hF, c, hP, -, hc, htr⟩

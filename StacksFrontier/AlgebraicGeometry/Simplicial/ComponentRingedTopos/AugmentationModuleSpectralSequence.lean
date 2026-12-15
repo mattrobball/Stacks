@@ -83,6 +83,7 @@ is transported along it.
 * [Stacks Project, Section 85.11 (Tag 0D9D)](https://stacks.math.columbia.edu/tag/0D9D)
 -/
 
+namespace Stacks
 attribute [local instance]
   CategoryTheory.SimplicialSiteSituation.componentModulesRestriction_additive
 attribute [local instance]
@@ -92,7 +93,7 @@ attribute [local instance]
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits AlgebraicGeometry
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.AlgebraicGeometry
 open scoped Simplicial
 
 universe w u
@@ -122,7 +123,7 @@ structure HigherDirectImageSpectralSequence where
   pageOneIso (p : ℕ) (q : ℤ) :
     sequence ⋙ CategoryTheory.SpectralSequence.pageFunctor A.augmentationRingedTopos.Modules _
         1 1 le_rfl ⋙ HomologicalComplex.eval A.augmentationRingedTopos.Modules _ ((p : ℤ), q) ≅
-      (S.componentModulesRestriction A.O ⦋p⦌).mapDerivedCategoryPlus ⋙
+      (Functor.mapDerivedCategoryPlus (S.componentModulesRestriction A.O ⦋p⦌)) ⋙
         (A.componentRingedHom ⦋p⦌).pushforwardModules.rightDerivedFunctorPlus ⋙
           DerivedCategory.Plus.homologyFunctor A.augmentationRingedTopos.Modules q
   /-- The first page vanishes in the negative columns. -/
@@ -145,13 +146,16 @@ theorem rightAcyclic_componentModulesRestriction (n : SimplexCategory)
     (I : (S.totalRingedTopos A.O).Modules) [Injective I] :
     haveI := HomotopyCategory.Plus.instHasPointwiseRightDerivedFunctorQuasiIso
       ((Stacks.Sheaves.RingedToposModules.pushforwardModules
+        (X := S.componentRingedTopos A.O n) (Y := A.augmentationRingedTopos)
         (A.componentRingedHom n).toModulesHom).mapHomotopyCategoryPlus ⋙
           DerivedCategory.Plus.Qh)
-    (Stacks.Sheaves.RingedToposModules.pushforwardModules
-      (A.componentRingedHom n).toModulesHom).rightAcyclic
+    (Functor.rightAcyclic (Stacks.Sheaves.RingedToposModules.pushforwardModules
+      (X := S.componentRingedTopos A.O n) (Y := A.augmentationRingedTopos)
+      (A.componentRingedHom n).toModulesHom))
         ((S.componentModulesRestriction A.O n).obj I) := by
   have h := @isTotallyAcyclic_componentModule_of_injective S n _ _ (S.totalRingSheaf A.O) I ‹_›
   exact Stacks.Cohomology.rightAcyclic_pushforwardModules_of_isTotallyAcyclic
+    (X := S.componentRingedTopos A.O n) (Y := A.augmentationRingedTopos)
     (f := (A.componentRingedHom n).toModulesHom) ((S.componentModulesRestriction A.O n).obj I) h
 
 /-! ### The spectral sequence of an augmented functorial complex -/
@@ -199,7 +203,7 @@ def pageOneIsoOfAugmentedComplexAux (p : ℕ) (q : ℤ) :
         (Stacks.DegreewiseSpectralSequence.natExtend C) ⋙
         CategoryTheory.SpectralSequence.pageFunctor A.augmentationRingedTopos.Modules _
           1 1 le_rfl ⋙ HomologicalComplex.eval A.augmentationRingedTopos.Modules _ ((p : ℤ), q) ≅
-      (S.componentModulesRestriction A.O ⦋p⦌).mapDerivedCategoryPlus ⋙
+      (Functor.mapDerivedCategoryPlus (S.componentModulesRestriction A.O ⦋p⦌)) ⋙
         (A.componentModulesDirectImage ⦋p⦌).rightDerivedFunctorPlus ⋙
           DerivedCategory.Plus.homologyFunctor A.augmentationRingedTopos.Modules q := by
   let P := A.componentModulesDirectImage ⦋p⦌
@@ -219,11 +223,11 @@ def pageOneIsoOfAugmentedComplex (p : ℕ) (q : ℤ) :
         (Stacks.DegreewiseSpectralSequence.natExtend C) ⋙
         CategoryTheory.SpectralSequence.pageFunctor A.augmentationRingedTopos.Modules _
           1 1 le_rfl ⋙ HomologicalComplex.eval A.augmentationRingedTopos.Modules _ ((p : ℤ), q) ≅
-      (S.componentModulesRestriction A.O ⦋p⦌).mapDerivedCategoryPlus ⋙
+      (Functor.mapDerivedCategoryPlus (S.componentModulesRestriction A.O ⦋p⦌)) ⋙
         (A.componentRingedHom ⦋p⦌).pushforwardModules.rightDerivedFunctorPlus ⋙
           DerivedCategory.Plus.homologyFunctor A.augmentationRingedTopos.Modules q :=
   A.pageOneIsoOfAugmentedComplexAux C eC p q ≪≫
-    Functor.isoWhiskerLeft (S.componentModulesRestriction A.O ⦋p⦌).mapDerivedCategoryPlus
+    Functor.isoWhiskerLeft (Functor.mapDerivedCategoryPlus (S.componentModulesRestriction A.O ⦋p⦌))
       (Functor.isoWhiskerRight (A.componentPushforwardModulesRightDerivedIso ⦋p⦌)
         (DerivedCategory.Plus.homologyFunctor A.augmentationRingedTopos.Modules q))
 
@@ -376,3 +380,4 @@ def higherDirectImageSpectralSequence : A.HigherDirectImageSpectralSequence :=
 end CategoryTheory.SimplicialSiteSituation.RingedAugmentation
 
 end
+end Stacks

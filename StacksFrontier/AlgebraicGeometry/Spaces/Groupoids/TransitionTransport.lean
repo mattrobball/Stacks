@@ -49,9 +49,10 @@ them.
 * [Stacks Project, Tag 043T](https://stacks.math.columbia.edu/tag/043T)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
@@ -83,8 +84,9 @@ theorem comp₃_eq {C : Type u₁} [Category.{v₁} C] {X₁ X₂ X₃ X₄ : C}
 end CategoryTheory
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-- The canonical identification of the inverse images of a module along two equal morphisms of
 algebraic spaces. -/
@@ -136,7 +138,7 @@ def transitionPair (F : Modules.{u, u} B S hS U.obj U.property) {a b : V ⟶ U}
     (α : (modulePullback B S hS a).obj F ⟶ (modulePullback B S hS b).obj F) (p q : W ⟶ V)
     (hm : p ≫ b = q ≫ a) :
     (modulePullback B S hS (p ≫ a)).obj F ⟶ (modulePullback B S hS (q ≫ b)).obj F :=
-  comp₃ (transitionReindex B S hS F α p) (pullbackTransport F hm)
+  CategoryTheory.comp₃ (transitionReindex B S hS F α p) (pullbackTransport F hm)
     (transitionReindex B S hS F α q)
 
 /-- The composite of the two reindexings of a transition morphism `α : a^*ℱ ⟶ b^*ℱ` along a pair
@@ -151,7 +153,7 @@ def transitionComposite (F : Modules.{u, u} B S hS U.obj U.property) {a b : V �
     (α : (modulePullback B S hS a).obj F ⟶ (modulePullback B S hS b).obj F) (p q r : W ⟶ V)
     (ht : r ≫ a = p ≫ a) (hm : p ≫ b = q ≫ a) (hs : r ≫ b = q ≫ b) :
     (modulePullback B S hS (r ≫ a)).obj F ⟶ (modulePullback B S hS (r ≫ b)).obj F :=
-  comp₃ (pullbackTransport F ht) (transitionPair B S hS F α p q hm)
+  CategoryTheory.comp₃ (pullbackTransport F ht) (transitionPair B S hS F α p q hm)
     (pullbackTransport F hs.symm)
 
 /-- The cocycle law for a transition morphism `α : a^*ℱ ⟶ b^*ℱ`, at a triple of morphisms `p`,
@@ -182,3 +184,4 @@ end Reindex
 end AlgebraicGeometry.Space
 
 end
+end Stacks

@@ -151,7 +151,7 @@ open Stacks.Blowup
 variable {X S : Scheme.{u}}
 
 /-- The inclusion of the preimage of the whole base is an isomorphism. -/
-private theorem isIso_ι_preimage_top (f : X ⟶ S) : IsIso (f ⁻¹ᵁ (⊤ : S.Opens)).ι :=
+private theorem _root_.Stacks.AlgebraicGeometry.isIso_ι_preimage_top (f : X ⟶ S) : IsIso (f ⁻¹ᵁ (⊤ : S.Opens)).ι :=
   Stacks.Modules.isIso_ι_of_eq_top (by simp)
 
 /-- **The region of Stacks 0815 where no blowup is needed, in full.** If the module `ℱ` is of
@@ -163,9 +163,9 @@ presentation and flat over `S'`.
 This is the upgrade of `AlgebraicGeometry.HasModuleFlatteningBlowupFlat.of_isFlatOver` from the
 flatness conjunct to both conjuncts; see the implementation notes above for the gap that made the
 upgrade possible. -/
-theorem HasModuleFlatteningBlowup.of_isFlatOver (f : X ⟶ S) (U : S.Opens) (ℱ : X.Modules)
-    [ℱ.IsFinitePresentation] (hℱ : IsFlatOver f.toLRSHom.toShHom ℱ) :
-    HasModuleFlatteningBlowup f U ℱ :=
+theorem _root_.Stacks.AlgebraicGeometry.HasModuleFlatteningBlowup.of_isFlatOver (f : X ⟶ S) (U : S.Opens) (ℱ : X.Modules)
+    [ℱ.IsFinitePresentation] (hℱ : Stacks.AlgebraicGeometry.IsFlatOver f.toLRSHom.toShHom ℱ) :
+    Stacks.AlgebraicGeometry.HasModuleFlatteningBlowup f U ℱ :=
   have _ : ℱ.IsQuasicoherent := Stacks.Modules.isQuasicoherent_of_isFinitePresentation ℱ
   ⟨⊤, finitePresentation_subschemeι_top, by simp,
     isFinitePresentation_strictTransformModule_top f ℱ,
@@ -174,18 +174,18 @@ theorem HasModuleFlatteningBlowup.of_isFlatOver (f : X ⟶ S) (U : S.Opens) (ℱ
 /-- Flatness of a module over the base is unchanged by restricting to the preimage of the whole
 base: the one-element covers `fun _ ↦ ⊤` of `S` and `fun _ ↦ f ⁻¹ᵁ ⊤` of that preimage turn the
 third clause of `AlgebraicGeometry.isFlatOver_tfae` into the right-hand side. -/
-theorem isFlatOver_resLE_top_iff (f : X ⟶ S) (ℱ : X.Modules) [ℱ.IsQuasicoherent] :
-    IsFlatOver (f.resLE (⊤ : S.Opens) (f ⁻¹ᵁ (⊤ : S.Opens)) le_rfl).toLRSHom.toShHom
+theorem _root_.Stacks.AlgebraicGeometry.isFlatOver_resLE_top_iff (f : X ⟶ S) (ℱ : X.Modules) [ℱ.IsQuasicoherent] :
+    Stacks.AlgebraicGeometry.IsFlatOver (f.resLE (⊤ : S.Opens) (f ⁻¹ᵁ (⊤ : S.Opens)) le_rfl).toLRSHom.toShHom
         (ℱ.restrict (f ⁻¹ᵁ (⊤ : S.Opens)).ι) ↔
-      IsFlatOver f.toLRSHom.toShHom ℱ := by
-  refine ⟨fun h ↦ ((isFlatOver_tfae f ℱ).out 3 1).mp ?_, fun h ↦ isFlatOver_resLE ℱ h _ _ le_rfl⟩
+      Stacks.AlgebraicGeometry.IsFlatOver f.toLRSHom.toShHom ℱ := by
+  refine ⟨fun h ↦ ((Stacks.AlgebraicGeometry.isFlatOver_tfae f ℱ).out 3 1).mp ?_, fun h ↦ Stacks.AlgebraicGeometry.isFlatOver_resLE ℱ h _ _ le_rfl⟩
   refine ⟨PUnit.{u + 1}, fun _ ↦ (⊤ : S.Opens), ?_, fun _ ↦ ?_⟩
   · simp [IsOpenCover]
   · exact ⟨PUnit.{u + 1}, fun _ ↦ f ⁻¹ᵁ (⊤ : S.Opens), by simp, fun _ ↦ h⟩
 
 /-- Finite presentation of a module is unchanged by restricting to the preimage of the whole
 base, because `f ⁻¹ᵁ ⊤` is the whole source. -/
-theorem isFinitePresentation_restrict_preimage_top_iff (f : X ⟶ S) (ℱ : X.Modules) :
+theorem _root_.Stacks.AlgebraicGeometry.isFinitePresentation_restrict_preimage_top_iff (f : X ⟶ S) (ℱ : X.Modules) :
     (ℱ.restrict (f ⁻¹ᵁ (⊤ : S.Opens)).ι).IsFinitePresentation ↔ ℱ.IsFinitePresentation := by
   have htop : f ⁻¹ᵁ (⊤ : S.Opens) = (⊤ : X.Opens) := by simp
   refine ⟨Stacks.Modules.isFinitePresentation_of_restrict_eq_top htop ℱ, fun h ↦ ?_⟩
@@ -198,16 +198,16 @@ on `X` or on `S` beyond those two.
 
 By `Stacks.Blowup.eq_top_of_disjoint_univ_support` the unit ideal sheaf is the only
 `⊤`-admissible centre, so this is the whole of the `U = ⊤` case and not a region inside it. -/
-theorem hasModuleFlatteningBlowup_top (f : X ⟶ S) (ℱ : X.Modules)
+theorem _root_.Stacks.AlgebraicGeometry.hasModuleFlatteningBlowup_top (f : X ⟶ S) (ℱ : X.Modules)
     (hfp : (ℱ.restrict (f ⁻¹ᵁ (⊤ : S.Opens)).ι).IsFinitePresentation)
-    (hflat : IsFlatOver (f.resLE (⊤ : S.Opens) (f ⁻¹ᵁ (⊤ : S.Opens)) le_rfl).toLRSHom.toShHom
+    (hflat : Stacks.AlgebraicGeometry.IsFlatOver (f.resLE (⊤ : S.Opens) (f ⁻¹ᵁ (⊤ : S.Opens)) le_rfl).toLRSHom.toShHom
       (ℱ.restrict (f ⁻¹ᵁ (⊤ : S.Opens)).ι)) :
-    HasModuleFlatteningBlowup f (⊤ : S.Opens) ℱ := by
+    Stacks.AlgebraicGeometry.HasModuleFlatteningBlowup f (⊤ : S.Opens) ℱ := by
   have _ : ℱ.IsFinitePresentation :=
-    (isFinitePresentation_restrict_preimage_top_iff f ℱ).mp hfp
+    (Stacks.AlgebraicGeometry.isFinitePresentation_restrict_preimage_top_iff f ℱ).mp hfp
   have _ : ℱ.IsQuasicoherent := Stacks.Modules.isQuasicoherent_of_isFinitePresentation ℱ
-  exact HasModuleFlatteningBlowup.of_isFlatOver f ⊤ ℱ
-    ((isFlatOver_resLE_top_iff f ℱ).mp hflat)
+  exact Stacks.AlgebraicGeometry.HasModuleFlatteningBlowup.of_isFlatOver f ⊤ ℱ
+    ((Stacks.AlgebraicGeometry.isFlatOver_resLE_top_iff f ℱ).mp hflat)
 
 /-- **The statement of Stacks 0815 reduces to the range `U ≠ ⊤`.** Granted the tag for every
 open other than the whole base, the tag holds; the case `U = ⊤` is discharged by
@@ -222,24 +222,24 @@ no blowup is available at all
 (`Stacks.Blowup.eq_top_of_disjoint_univ_support`), and every instance of the tag with a
 non-flat `ℱ` falls in the remaining range. See the module documentation for the cuspidal-curve
 instance that the hypothesis `U = ⊤` excludes. -/
-theorem finitePresentationHasModuleFlatteningBlowup_of_ne_top
+theorem _root_.Stacks.AlgebraicGeometry.finitePresentationHasModuleFlatteningBlowup_of_ne_top
     (H : ∀ {X S : Scheme.{u}} (f : X ⟶ S) (U : S.Opens) (ℱ : X.Modules) [CompactSpace X]
       [CompactSpace S] [QuasiSeparatedSpace S] [LocallyOfFinitePresentation f]
       [ℱ.IsQuasicoherent] [ℱ.IsFiniteType], U ≠ ⊤ → IsCompact (U : Set S) →
       (ℱ.restrict (f ⁻¹ᵁ U).ι).IsFinitePresentation →
-      IsFlatOver (f.resLE U (f ⁻¹ᵁ U) le_rfl).toLRSHom.toShHom (ℱ.restrict (f ⁻¹ᵁ U).ι) →
-      HasModuleFlatteningBlowup f U ℱ) :
-    FinitePresentationHasModuleFlatteningBlowup.{u} := by
+      Stacks.AlgebraicGeometry.IsFlatOver (f.resLE U (f ⁻¹ᵁ U) le_rfl).toLRSHom.toShHom (ℱ.restrict (f ⁻¹ᵁ U).ι) →
+      Stacks.AlgebraicGeometry.HasModuleFlatteningBlowup f U ℱ) :
+    Stacks.AlgebraicGeometry.FinitePresentationHasModuleFlatteningBlowup.{u} := by
   intro X S f U ℱ hX hS hqsS hlfp hqc hft hcpt hfp hflat
   rcases eq_or_ne U ⊤ with rfl | hUtop
-  · exact hasModuleFlatteningBlowup_top f ℱ hfp hflat
+  · exact Stacks.AlgebraicGeometry.hasModuleFlatteningBlowup_top f ℱ hfp hflat
   · exact @H X S f U ℱ hX hS hqsS hlfp hqc hft hUtop hcpt hfp hflat
 
 /-- Flatness of a morphism is unchanged by restricting to the whole base and its preimage: the
 restriction is conjugate to `f` by the two isomorphisms `Scheme.topIso`. -/
-theorem flat_resLE_top_iff (f : X ⟶ S) :
+theorem _root_.Stacks.AlgebraicGeometry.flat_resLE_top_iff (f : X ⟶ S) :
     Flat (f.resLE (⊤ : S.Opens) (f ⁻¹ᵁ (⊤ : S.Opens)) le_rfl) ↔ Flat f := by
-  have _ := isIso_ι_preimage_top f
+  have _ := Stacks.AlgebraicGeometry.isIso_ι_preimage_top f
   have _ : IsIso (⊤ : S.Opens).ι := Stacks.Modules.isIso_ι_of_eq_top rfl
   have hcomp : (f ⁻¹ᵁ (⊤ : S.Opens)).ι ≫ f =
       f.resLE (⊤ : S.Opens) (f ⁻¹ᵁ (⊤ : S.Opens)) le_rfl ≫ (⊤ : S.Opens).ι :=
@@ -258,24 +258,24 @@ theorem flat_resLE_top_iff (f : X ⟶ S) :
 /-- **The case `U = ⊤` of the morphism form of Stacks 0815.** A morphism that is already flat
 over the whole base needs no blowup, and the unit ideal sheaf is the only `⊤`-admissible
 centre. -/
-theorem hasFlatteningBlowup_top (f : X ⟶ S)
+theorem _root_.Stacks.AlgebraicGeometry.hasFlatteningBlowup_top (f : X ⟶ S)
     (hflat : Flat (f.resLE (⊤ : S.Opens) (f ⁻¹ᵁ (⊤ : S.Opens)) le_rfl)) :
-    HasFlatteningBlowup f (⊤ : S.Opens) :=
-  have _ : Flat f := (flat_resLE_top_iff f).mp hflat
-  HasFlatteningBlowup.of_flat f ⊤
+    Stacks.AlgebraicGeometry.HasFlatteningBlowup f (⊤ : S.Opens) :=
+  have _ : Flat f := (Stacks.AlgebraicGeometry.flat_resLE_top_iff f).mp hflat
+  Stacks.AlgebraicGeometry.HasFlatteningBlowup.of_flat f ⊤
 
 /-- **The morphism form of Stacks 0815 reduces to the range `U ≠ ⊤`**, by
 `AlgebraicGeometry.hasFlatteningBlowup_top`. The same assessment as for
 `AlgebraicGeometry.finitePresentationHasModuleFlatteningBlowup_of_ne_top` applies: the hypothesis
 is logically equivalent to the conclusion and the case closed is the degenerate one. -/
-theorem finitePresentationHasFlatteningBlowup_of_ne_top
+theorem _root_.Stacks.AlgebraicGeometry.finitePresentationHasFlatteningBlowup_of_ne_top
     (H : ∀ {X S : Scheme.{u}} (f : X ⟶ S) (U : S.Opens) [CompactSpace X] [CompactSpace S]
       [QuasiSeparatedSpace S] [LocallyOfFinitePresentation f], U ≠ ⊤ → IsCompact (U : Set S) →
-      Flat (f.resLE U (f ⁻¹ᵁ U) le_rfl) → HasFlatteningBlowup f U) :
-    FinitePresentationHasFlatteningBlowup.{u} := by
+      Flat (f.resLE U (f ⁻¹ᵁ U) le_rfl) → Stacks.AlgebraicGeometry.HasFlatteningBlowup f U) :
+    Stacks.AlgebraicGeometry.FinitePresentationHasFlatteningBlowup.{u} := by
   intro X S f U hX hS hqsS hlfp hcpt hflat
   rcases eq_or_ne U ⊤ with rfl | hUtop
-  · exact hasFlatteningBlowup_top f hflat
+  · exact Stacks.AlgebraicGeometry.hasFlatteningBlowup_top f hflat
   · exact @H X S f U hX hS hqsS hlfp hUtop hcpt hflat
 
 end AlgebraicGeometry

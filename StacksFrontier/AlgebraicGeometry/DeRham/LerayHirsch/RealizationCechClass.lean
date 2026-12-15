@@ -159,19 +159,19 @@ theorem abelianGlobalClass_naturality {Y : TopCat.{u}} {L L' : CochainComplex.Pl
         (abelianGlobalClass L n s) =
       abelianGlobalClass L' n (HomologicalComplex.cyclesMap
         ((sectionsFunctor Y ⊤).mapCochainComplexPlus.map φ).hom n s) := by
-  have hu := (Functor.mapCochainComplexPlusDerivedUnit (sectionsFunctor Y ⊤)).naturality φ
+  have hu := (CategoryTheory.Functor.mapCochainComplexPlusDerivedUnit (sectionsFunctor Y ⊤)).naturality φ
   have hf := (DerivedCategory.homologyFunctorFactors AddCommGrpCat.{u} n).inv.naturality
     ((sectionsFunctor Y ⊤).mapCochainComplexPlus.map φ).hom
   have hπ := HomologicalComplex.homologyπ_naturality
     ((sectionsFunctor Y ⊤).mapCochainComplexPlus.map φ).hom n
   have h1 : (DerivedCategory.Plus.homologyFunctor _ n).map
-        ((Functor.mapCochainComplexPlusDerivedUnit (sectionsFunctor Y ⊤)).app L) ≫
+        ((CategoryTheory.Functor.mapCochainComplexPlusDerivedUnit (sectionsFunctor Y ⊤)).app L) ≫
       (DerivedCategory.Plus.homologyFunctor _ n).map
         ((sectionsFunctor Y ⊤).rightDerivedFunctorPlus.map (DerivedCategory.Plus.Q.map φ)) =
       (DerivedCategory.Plus.homologyFunctor _ n).map
         (DerivedCategory.Plus.Q.map ((sectionsFunctor Y ⊤).mapCochainComplexPlus.map φ)) ≫
       (DerivedCategory.Plus.homologyFunctor _ n).map
-        ((Functor.mapCochainComplexPlusDerivedUnit (sectionsFunctor Y ⊤)).app L') := by
+        ((CategoryTheory.Functor.mapCochainComplexPlusDerivedUnit (sectionsFunctor Y ⊤)).app L') := by
     rw [← Functor.map_comp, ← Functor.map_comp]
     exact congrArg _ hu.symm
   have h2 : (DerivedCategory.homologyFunctorFactors AddCommGrpCat.{u} n).inv.app
@@ -184,7 +184,7 @@ theorem abelianGlobalClass_naturality {Y : TopCat.{u}} {L L' : CochainComplex.Pl
     hf.symm
   refine (ConcreteCategory.congr_hom h1 _).trans ?_
   refine congrArg ((DerivedCategory.Plus.homologyFunctor _ n).map
-    ((Functor.mapCochainComplexPlusDerivedUnit (sectionsFunctor Y ⊤)).app L')).hom ?_
+    ((CategoryTheory.Functor.mapCochainComplexPlusDerivedUnit (sectionsFunctor Y ⊤)).app L')).hom ?_
   refine (ConcreteCategory.congr_hom h2 _).trans ?_
   exact congrArg ((DerivedCategory.homologyFunctorFactors AddCommGrpCat.{u} n).inv.app
     ((sectionsFunctor Y ⊤).mapCochainComplexPlus.obj L').obj).hom

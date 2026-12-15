@@ -62,6 +62,7 @@ checked by hand.
 
 @[expose] public section
 
+namespace Stacks
 open CategoryTheory TopologicalSpace Opposite CategoryTheory.Limits
 open scoped Topology
 
@@ -90,6 +91,7 @@ theorem exists_isCompact_opens_subset {X : Type u} [TopologicalSpace X] [Prespec
     exact Opens.mem_iSup.2 ⟨V, Opens.mem_iSup.2 ⟨hmem, hpointV⟩⟩
 
 namespace Ideal
+open scoped _root_.Ideal
 
 /-- Factoring through a larger ideal before mapping to a quotient of the target is the same as
 mapping to that quotient directly. -/
@@ -124,15 +126,17 @@ theorem isIdealOfDefinition_inf_comap {A : Type u} [CommRing A] [TopologicalSpac
 end TopologicalRing
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 namespace StructureSheaf
+open scoped _root_.AlgebraicGeometry.StructureSheaf
 
 /-- The comparison map of the structure sheaves attached to a ring homomorphism depends on the
 homomorphism only through its value, the containment of opens being a proposition. -/
 theorem comap_congr {R S : Type u} [CommRing R] [CommRing S] {f g : R →+* S} (hfg : f = g)
-    (U : Opens (PrimeSpectrum.Top R)) (V : Opens (PrimeSpectrum.Top S))
+    (U : Opens (AlgebraicGeometry.PrimeSpectrum.Top R)) (V : Opens (AlgebraicGeometry.PrimeSpectrum.Top S))
     (hf : ∀ p ∈ V, PrimeSpectrum.comap f p ∈ U) (hg : ∀ p ∈ V, PrimeSpectrum.comap g p ∈ U) :
-    comap f U V hf = comap g U V hg := by
+    AlgebraicGeometry.StructureSheaf.comap f U V hf = AlgebraicGeometry.StructureSheaf.comap g U V hg := by
   subst hfg
   rfl
 
@@ -144,13 +148,13 @@ open TopologicalRing
 of the comparison maps. -/
 private theorem comap_eq_comp_comap {R S P : Type u} [CommRing R] [CommRing S] [CommRing P]
     {f : R →+* S} {g : S →+* P} {h : R →+* P} (e : g.comp f = h)
-    (U : Opens (PrimeSpectrum.Top R)) (V : Opens (PrimeSpectrum.Top S))
-    (W : Opens (PrimeSpectrum.Top P)) (hUV : ∀ p ∈ V, PrimeSpectrum.comap f p ∈ U)
+    (U : Opens (AlgebraicGeometry.PrimeSpectrum.Top R)) (V : Opens (AlgebraicGeometry.PrimeSpectrum.Top S))
+    (W : Opens (AlgebraicGeometry.PrimeSpectrum.Top P)) (hUV : ∀ p ∈ V, PrimeSpectrum.comap f p ∈ U)
     (hVW : ∀ p ∈ W, PrimeSpectrum.comap g p ∈ V) (hUW : ∀ p ∈ W, PrimeSpectrum.comap h p ∈ U) :
-    StructureSheaf.comap h U W hUW = (StructureSheaf.comap g V W hVW).comp
-      (StructureSheaf.comap f U V hUV) := by
+    AlgebraicGeometry.StructureSheaf.comap h U W hUW = (AlgebraicGeometry.StructureSheaf.comap g V W hVW).comp
+      (AlgebraicGeometry.StructureSheaf.comap f U V hUV) := by
   subst e
-  exact StructureSheaf.comap_comp ..
+  exact AlgebraicGeometry.StructureSheaf.comap_comp ..
 
 /-! ### Pseudo-discrete presheaves and pushforward -/
 
@@ -227,7 +231,7 @@ map of the structure sheaves of `Spec (A/I)` and `Spec (A/J)`. -/
 theorem spfTransition_app {I J : IdealsOfDefinition A} (h : I.val ≤ J.val)
     (V : Opens (spfSpace A)) :
     ((spfTransition A h).app (op V)).hom
-      = StructureSheaf.comap (Ideal.Quotient.factor h)
+      = AlgebraicGeometry.StructureSheaf.comap (Ideal.Quotient.factor h)
           ((Opens.map (spfOfQuotient A I)).obj V) ((Opens.map (spfOfQuotient A J)).obj V)
           (fun _ hx => hx) := rfl
 
@@ -240,14 +244,14 @@ square of spectra over `Spf A` commuting definitionally. -/
 noncomputable def spfComponentMap (J : IdealsOfDefinition B) (I : IdealsOfDefinition A)
     (hI : I.val ≤ Ideal.comap φ J.val) :
     spfComponent A I ⟶ (spfMapBase A B hφ) _* spfComponent B J :=
-  Functor.whiskerLeft _ (Spec.map (CommRingCat.ofHom (Ideal.quotientMap J.val φ hI))).c
+  Functor.whiskerLeft _ (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (Ideal.quotientMap J.val φ hI))).c
 
 /-- On sections the induced map `𝒪^A_I → (Spf φ)_* 𝒪^B_J` is the comparison map of the structure
 sheaves of `Spec (A/I)` and `Spec (B/J)`. -/
 theorem spfComponentMap_app (J : IdealsOfDefinition B) (I : IdealsOfDefinition A)
     (hI : I.val ≤ Ideal.comap φ J.val) (V : Opens (spfSpace A)) :
     ((spfComponentMap A B hφ J I hI).app (op V)).hom
-      = StructureSheaf.comap (Ideal.quotientMap J.val φ hI)
+      = AlgebraicGeometry.StructureSheaf.comap (Ideal.quotientMap J.val φ hI)
           ((Opens.map (spfOfQuotient A I)).obj V)
           ((Opens.map (spfOfQuotient B J)).obj ((Opens.map (spfMapBase A B hφ)).obj V))
           (fun _ hx => hx) := rfl
@@ -413,3 +417,4 @@ theorem spfMap_c : (spfMap A B hφ I₀ hA).c = spfMapC A B hφ I₀ hA := rfl
 end
 
 end AlgebraicGeometry
+end Stacks

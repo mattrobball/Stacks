@@ -7,6 +7,7 @@ public import Mathlib.Tactic.LinearCombination
 
 @[expose] public section
 
+namespace Stacks
 universe u v
 
 /-
@@ -327,7 +328,7 @@ theorem IsLocalization.Away.ker_algebraMap_eq_span_one_sub_of_isIdempotentElem {
 idempotent `e ∈ B` such that `φ` is surjective with kernel `(1 - e)B`. -/
 theorem RingHom.isLocalizationAtIdempotent_iff {B D : Type*} [CommRing B] [CommRing D]
     (φ : B →+* D) :
-    φ.IsLocalizationAtIdempotent ↔
+    (RingHom.IsLocalizationAtIdempotent φ) ↔
       ∃ e : B, IsIdempotentElem e ∧ Function.Surjective φ ∧
         RingHom.ker φ = Ideal.span {1 - e} := by
   let := φ.toAlgebra
@@ -444,7 +445,7 @@ theorem RingHom.IsLocalizationAtIdempotent.exists_ideal_map_eq_annihilator_map_k
       linear_combination (algebraMap A (Localization.Away g)) f ^ j * hbase
     · -- lift: `map ℓ_f (span{f^Mf·a₀}) = span{e_f} = (map ℓ_f K).annihilator`.
       rw [Ideal.map_span, Set.image_singleton]
-      rw [hkerg f hf, ← (hegidem f hf).span_singleton_eq_annihilator_one_sub]
+      rw [hkerg f hf, ← (Stacks.IsIdempotentElem.span_singleton_eq_annihilator_one_sub (hegidem f hf))]
       have hval : lf (f ^ Mf * a0) = egfun f * lf f ^ (Mf + n) := by
         rw [map_mul, map_pow, ← ha0, pow_add]
         ring
@@ -483,7 +484,7 @@ theorem RingHom.IsLocalizationAtIdempotent.exists_ideal_map_eq_span_singleton_id
   refine ⟨J, fun f hf e he_idem he_loc => ?_⟩
   rw [hJ f hf,
     IsLocalization.Away.map_ker_eq_span_one_sub_of_isIdempotentElem f he_idem he_loc,
-    ← he_idem.span_singleton_eq_annihilator_one_sub]
+    ← (Stacks.IsIdempotentElem.span_singleton_eq_annihilator_one_sub he_idem)]
 
 /-- **Idempotent CRT splitting.** For an idempotent `e` of a commutative ring `S`, with
 `Se`, `Se'` the localizations of `S` away from `e` and `1 - e` respectively, the canonical
@@ -577,7 +578,7 @@ theorem RingHom.IsLocalizationAtIdempotent.bijective_awayMap_prod_quotient_of_ma
   -- the idempotent CRT splitting `A_f → C_f × (A⧸J)_f` is bijective.
   have hcrt : Function.Bijective (algebraMap (Localization.Away f)
       ((Localization.Away (algebraMap A C f)) × (Localization.Away (algebraMap A (A ⧸ J) f)))) :=
-    he_idem.bijective_algebraMap_prod _ _
+    (Stacks.IsIdempotentElem.bijective_algebraMap_prod he_idem _ _)
   set P := C × (A ⧸ J)
   set T := Localization.Away (algebraMap A P f)
   set Cf := Localization.Away (algebraMap A C f)
@@ -863,3 +864,4 @@ theorem exists_surjective_bijective_away_prod {A : Type u} {C : Type v} [CommRin
   -- Step D: glue from the generators to all `f ∈ I`. Since `I = span s`, any
   -- `f ∈ I` lies in `span s`, so Zariski gluing applies.
   exact fun f hf => IsLocalization.Away.map_bijective_of_bijective_at_generators s f (hs ▸ hf) hgen
+end Stacks

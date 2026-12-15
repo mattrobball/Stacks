@@ -69,8 +69,8 @@ variable (k : Type u) [Field k] {X : Scheme.{u}} (f : X ⟶ Spec (.of k))
 def pullbackSectionsLinear {Y : Scheme.{u}} (g : Y ⟶ X) (M : X.Modules) :
     Stacks.Bertini.globalSections k f M →ₗ[k]
       Stacks.Bertini.globalSections k (g ≫ f) ((Scheme.Modules.pullback g).obj M) where
-  toFun s := pullbackGlobalSections g M s
-  map_add' s t := map_add (ConcreteCategory.hom (pullbackGlobalSections g M)) s t
+  toFun s := AlgebraicGeometry.pullbackGlobalSections g M s
+  map_add' s t := map_add (ConcreteCategory.hom (AlgebraicGeometry.pullbackGlobalSections g M)) s t
   map_smul' c s := by
     refine (AlgebraicGeometry.SectionsEqualizer.pullbackGlobalSections_smul g M
       (Stacks.Bertini.baseRingHom k f c) s).trans ?_
@@ -87,7 +87,7 @@ def pullbackSectionsLinear {Y : Scheme.{u}} (g : Y ⟶ X) (M : X.Modules) :
 @[simp]
 theorem pullbackSectionsLinear_apply {Y : Scheme.{u}} (g : Y ⟶ X) (M : X.Modules)
     (s : Stacks.Bertini.globalSections k f M) :
-    pullbackSectionsLinear k f g M s = pullbackGlobalSections g M s :=
+    pullbackSectionsLinear k f g M s = AlgebraicGeometry.pullbackGlobalSections g M s :=
   rfl
 
 end Linear
@@ -123,7 +123,7 @@ of the restriction of `v` to `X ∖ Z`. -/
 theorem cutFamily_sectionOf {Y : Scheme.{u}} (g : Y ⟶ (openComplement I).toScheme)
     (v : vanishingSections k f I L m) :
     (cutFamily k f I L m g).sectionOf v =
-      pullbackGlobalSections g (restrictedPow I (L := L) (m := m))
+      AlgebraicGeometry.pullbackGlobalSections g (restrictedPow I (L := L) (m := m))
         (restrictSection I (v : Stacks.Bertini.globalSections k f (tensorPowModule X L m))) :=
   rfl
 
@@ -139,7 +139,7 @@ theorem generates_cutFamily {Y : Scheme.{u}} (g : Y ⟶ (openComplement I).toSch
     ((openComplement I).ι (g y)) (h _ (g y).property)
   refine ⟨v, ?_⟩
   have hy : y ∈ nvOpen ((Scheme.Modules.pullback g).obj (restrictedPow I (L := L) (m := m)))
-      (pullbackGlobalSections g _ (pullbackGlobalSections (openComplement I).ι _
+      (AlgebraicGeometry.pullbackGlobalSections g _ (AlgebraicGeometry.pullbackGlobalSections (openComplement I).ι _
         (v : Stacks.Bertini.globalSections k f (tensorPowModule X L m)))) := by
     rw [Stacks.RatioPullback.nvOpen_pullbackGlobalSections]
     exact (congrArg (g y ∈ ·) (Stacks.RatioPullback.nvOpen_pullbackGlobalSections
@@ -157,10 +157,10 @@ theorem isImmersive_cutFamily {Y : Scheme.{u}} (g : Y ⟶ (openComplement I).toS
       ((cutFamily k f I L m g).generatesBy_basis (generates_cutFamily g h) b) := by
   have h1 := himm N b
   rw [toProjectiveSpaceOfVanishingSections_eq] at h1
-  have h2 : IsImmersion (g ≫ toProjectiveSpaceOfModule b (restrictedBasisSection k f I b)
+  have h2 : IsImmersion (g ≫ AlgebraicGeometry.toProjectiveSpaceOfModule b (restrictedBasisSection k f I b)
       (generatesStalks_restrictedBasisSection k f I b h) ((openComplement I).ι ≫ f)) :=
     inferInstance
-  rw [toProjectiveSpaceOfModule, ← Category.assoc,
+  rw [AlgebraicGeometry.toProjectiveSpaceOfModule, ← Category.assoc,
     comp_toProjectiveSpaceOver_self g (restrictedBasisSection k f I b)
       (generatesStalks_restrictedBasisSection k f I b h) ((openComplement I).ι ≫ f)
       (by exact (cutFamily k f I L m g).generatesBy_basis (generates_cutFamily g h) b)] at h2
@@ -210,7 +210,7 @@ theorem exists_smoothOffSupport_sup_zeroScheme [Infinite k] (T : X.IdealSheafDat
   set E := Stacks.Divisors.zeroScheme X (tensorPowModule X L m) s
   have hdiv : Stacks.Divisors.zeroScheme D.X D.L (D.sectionOf v) = (E.comap U.ι).comap g := by
     change Stacks.Divisors.zeroScheme _ _
-      (pullbackGlobalSections g _ (pullbackGlobalSections U.ι _ s)) = _
+      (AlgebraicGeometry.pullbackGlobalSections g _ (AlgebraicGeometry.pullbackGlobalSections U.ι _ s)) = _
     rw [Stacks.Divisors.zeroScheme_pullback, Stacks.Divisors.zeroScheme_pullback]
   rw [hdiv] at hv
   obtain ⟨e', he'⟩ := Stacks.ChernCap42.exists_iso_comap_sup T' (E.comap U.ι) g (Iso.refl _)

@@ -74,6 +74,7 @@ perfectness; see the References for where those enter.
 * [Stacks Project, Lemma 29.21.2 (01T8)](https://stacks.math.columbia.edu/tag/01T8)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
 open CategoryTheory TopologicalSpace
@@ -81,39 +82,40 @@ open CategoryTheory TopologicalSpace
 universe u
 
 namespace AlgebraicGeometry.Scheme.Hom
+open scoped _root_.AlgebraicGeometry _root_.AlgebraicGeometry.Scheme _root_.AlgebraicGeometry.Scheme.Hom
 
-variable {R : Type u} [CommRing R] {X : Scheme.{u}} (f : X ⟶ Spec (CommRingCat.of R))
+variable {R : Type u} [CommRing R] {X : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ AlgebraicGeometry.Spec (CommRingCat.of R))
 
 /-- **The structure map of a chart.** For `f : X ⟶ Spec R` and an open `U` of `X`, the ring
 homomorphism `R ⟶ Γ(X, U)` obtained by composing the comparison `R ≅ Γ(Spec R, ⊤)` with the map
 `Γ(Spec R, ⊤) ⟶ Γ(X, U)` that `f` induces. -/
 public def chartHom (U : X.Opens) : R →+* Γ(X, U) :=
-  (f.appLE ⊤ U le_top).hom.comp (Scheme.ΓSpecIso (CommRingCat.of R)).inv.hom
+  (f.appLE ⊤ U le_top).hom.comp (AlgebraicGeometry.Scheme.ΓSpecIso (CommRingCat.of R)).inv.hom
 
 /-- A property of ring homomorphisms respecting isomorphisms holds for `chartHom f U` as soon as it
 holds for `f.appLE ⊤ U`. -/
 private theorem chartHom_of_respectsIso {P : ∀ {A B : Type u} [CommRing A] [CommRing B],
     (A →+* B) → Prop} (hP : RingHom.RespectsIso P) {U : X.Opens}
     (h : P (f.appLE ⊤ U le_top).hom) : P (chartHom f U) :=
-  (hP.cancel_left_isIso (Scheme.ΓSpecIso (CommRingCat.of R)).inv (f.appLE ⊤ U le_top)).mpr h
+  (hP.cancel_left_isIso (AlgebraicGeometry.Scheme.ΓSpecIso (CommRingCat.of R)).inv (f.appLE ⊤ U le_top)).mpr h
 
 /-- **An affine chart of a morphism locally of finite type is of finite type over the base.** -/
-public theorem finiteType_chartHom [LocallyOfFiniteType f] {U : X.Opens} (hU : IsAffineOpen U) :
+public theorem finiteType_chartHom [AlgebraicGeometry.LocallyOfFiniteType f] {U : X.Opens} (hU : AlgebraicGeometry.IsAffineOpen U) :
     (chartHom f U).FiniteType :=
   chartHom_of_respectsIso f RingHom.finiteType_respectsIso
-    (f.finiteType_appLE (isAffineOpen_top _) hU le_top)
+    (f.finiteType_appLE (AlgebraicGeometry.isAffineOpen_top _) hU le_top)
 
 /-- **An affine chart of a morphism locally of finite presentation is of finite presentation over
 the base.** -/
-public theorem finitePresentation_chartHom [LocallyOfFinitePresentation f] {U : X.Opens}
-    (hU : IsAffineOpen U) : (chartHom f U).FinitePresentation :=
+public theorem finitePresentation_chartHom [AlgebraicGeometry.LocallyOfFinitePresentation f] {U : X.Opens}
+    (hU : AlgebraicGeometry.IsAffineOpen U) : (chartHom f U).FinitePresentation :=
   chartHom_of_respectsIso f RingHom.finitePresentation_respectsIso
-    (f.finitePresentation_appLE (isAffineOpen_top _) hU le_top)
+    (f.finitePresentation_appLE (AlgebraicGeometry.isAffineOpen_top _) hU le_top)
 
 /-- **An affine chart of a flat morphism is flat over the base.** -/
-public theorem flat_chartHom [Flat f] {U : X.Opens} (hU : IsAffineOpen U) :
+public theorem flat_chartHom [AlgebraicGeometry.Flat f] {U : X.Opens} (hU : AlgebraicGeometry.IsAffineOpen U) :
     (chartHom f U).Flat :=
-  chartHom_of_respectsIso f RingHom.Flat.respectsIso (f.flat_appLE (isAffineOpen_top _) hU le_top)
+  chartHom_of_respectsIso f RingHom.Flat.respectsIso (f.flat_appLE (AlgebraicGeometry.isAffineOpen_top _) hU le_top)
 
 /-- **An affine chart of a morphism locally of finite type is a quotient of a polynomial algebra.**
 For `f : X ⟶ Spec R` locally of finite type and `U` an affine open of `X`, there are a number `d`
@@ -123,8 +125,8 @@ structure map `chartHom f U`.
 This is the `(d, presentation, hpresentation)` triple that the fibrewise criterion of Stacks 0DJH,
 `StacksDraft.PseudoCoherence.hasTorAmplitude_localization_of_isZero_homology_fibre`, consumes. -/
 @[ega "IV 1.5.7" "more general"]
-public theorem exists_mvPolynomial_surjective_chartHom [LocallyOfFiniteType f] {U : X.Opens}
-    (hU : IsAffineOpen U) :
+public theorem exists_mvPolynomial_surjective_chartHom [AlgebraicGeometry.LocallyOfFiniteType f] {U : X.Opens}
+    (hU : AlgebraicGeometry.IsAffineOpen U) :
     ∃ (d : ℕ) (ψ : MvPolynomial (Fin d) R →+* Γ(X, U)),
       Function.Surjective ψ ∧ ψ.comp MvPolynomial.C = chartHom f U := by
   let : Algebra R Γ(X, U) := (chartHom f U).toAlgebra
@@ -136,8 +138,8 @@ public theorem exists_mvPolynomial_surjective_chartHom [LocallyOfFiniteType f] {
 /-- **The polynomial presentation of an affine chart, as an algebra homomorphism.** The previous
 statement for a consumer that has already chosen the `R`-algebra structure on `Γ(X, U)`, and knows
 it to be the one `f` induces. -/
-public theorem exists_mvPolynomial_surjective_chartHom_algHom [LocallyOfFiniteType f]
-    {U : X.Opens} (hU : IsAffineOpen U) [Algebra R Γ(X, U)]
+public theorem exists_mvPolynomial_surjective_chartHom_algHom [AlgebraicGeometry.LocallyOfFiniteType f]
+    {U : X.Opens} (hU : AlgebraicGeometry.IsAffineOpen U) [Algebra R Γ(X, U)]
     (halg : algebraMap R Γ(X, U) = chartHom f U) :
     ∃ (d : ℕ) (ψ : MvPolynomial (Fin d) R →ₐ[R] Γ(X, U)), Function.Surjective ψ := by
   obtain ⟨d, ψ, hsurj, hcomp⟩ := exists_mvPolynomial_surjective_chartHom f hU
@@ -150,7 +152,7 @@ ring and let `f : X ⟶ Spec R` be locally of finite type with `X` quasi-compact
 affine opens cover `X`, and over each the sections are a quotient of a polynomial algebra
 `R[x_1, …, x_d]` in finitely many variables, compatibly with the structure map that `f` induces. -/
 public theorem exists_finset_affineOpens_mvPolynomial_surjective_chartHom
-    [LocallyOfFiniteType f] [CompactSpace X] :
+    [AlgebraicGeometry.LocallyOfFiniteType f] [CompactSpace X] :
     ∃ s : Finset X.affineOpens, (⨆ V ∈ s, (V : X.Opens)) = ⊤ ∧
       ∀ V ∈ s, ∃ (d : ℕ) (ψ : MvPolynomial (Fin d) R →+* Γ(X, V.val)),
         Function.Surjective ψ ∧ ψ.comp MvPolynomial.C = chartHom f V.val := by
@@ -182,13 +184,14 @@ sections over each are a quotient of a polynomial algebra over `R` in finitely m
   ega "I 6.6.3" "special case",
   ega "IV 1.5.1" "(a) ⇒ (c), special case"]
 public theorem exists_finset_affineOpens_mvPolynomial_surjective_chartHom_of_universallyClosed
-    [LocallyOfFiniteType f] [UniversallyClosed f] :
+    [AlgebraicGeometry.LocallyOfFiniteType f] [AlgebraicGeometry.UniversallyClosed f] :
     ∃ s : Finset X.affineOpens, (⨆ V ∈ s, (V : X.Opens)) = ⊤ ∧
       ∀ V ∈ s, ∃ (d : ℕ) (ψ : MvPolynomial (Fin d) R →+* Γ(X, V.val)),
         Function.Surjective ψ ∧ ψ.comp MvPolynomial.C = chartHom f V.val := by
-  have : CompactSpace X := QuasiCompact.compactSpace_of_compactSpace f
+  have : CompactSpace X := AlgebraicGeometry.QuasiCompact.compactSpace_of_compactSpace f
   exact exists_finset_affineOpens_mvPolynomial_surjective_chartHom f
 
 end AlgebraicGeometry.Scheme.Hom
 
 end
+end Stacks

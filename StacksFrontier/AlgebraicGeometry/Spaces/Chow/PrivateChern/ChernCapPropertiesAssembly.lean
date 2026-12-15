@@ -30,11 +30,13 @@ invariant under isomorphism, and the first Chern classes of modules of rank one 
 * [Stacks Project, Tag 0ESC](https://stacks.math.columbia.edu/tag/0ESC)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
 universe u
 
 namespace AlgebraicGeometry.Space.PrivateChern
+open scoped _root_.AlgebraicGeometry
 
 variable (D : BaseSpaceDimensionSituation.{u})
 
@@ -59,3 +61,4 @@ theorem chernCapProperties : ChernCapProperties.{u, u + 1} D where
 end AlgebraicGeometry.Space.PrivateChern
 
 end
+end Stacks

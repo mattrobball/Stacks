@@ -28,15 +28,17 @@ of the two sheaves: for a morphism `k : V' ⟶ U'` of the spaces-étale site of 
 * [Stacks Project, Tag 04G2](https://stacks.math.columbia.edu/tag/04G2)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (C : BigFppfSite.{u}) (S : Scheme.{u}) (hS : C.Contains S)
+variable (C : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : C.Contains S)
 
 -- Unfolding the inverse image to its construction does not terminate, and is never needed here.
 attribute [local irreducible] modulePullback
@@ -546,3 +548,4 @@ end Sheaf
 end AlgebraicGeometry.Space
 
 end
+end Stacks

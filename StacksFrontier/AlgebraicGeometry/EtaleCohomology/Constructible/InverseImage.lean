@@ -51,13 +51,15 @@ open, rather than one of the whole source, since the source is not assumed quasi
 * [Stacks Project, Tag 03RW](https://stacks.math.columbia.edu/tag/03RW)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Topology
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Topology
 
 universe u w v t r
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 variable (B : BigEtaleSite.{u})
 
@@ -75,8 +77,8 @@ private theorem map_openHom (X : B.Scheme) (U : X.obj.Opens) :
     B.inclusion.map (openHom B X U) = U.ι := rfl
 
 private instance isOpenImmersion_map_openHom (X : B.Scheme) (U : X.obj.Opens) :
-    IsOpenImmersion (B.inclusion.map (openHom B X U)) :=
-  inferInstanceAs (IsOpenImmersion U.ι)
+    AlgebraicGeometry.IsOpenImmersion (B.inclusion.map (openHom B X U)) :=
+  inferInstanceAs (AlgebraicGeometry.IsOpenImmersion U.ι)
 
 private theorem range_map_openHom (X : B.Scheme) (U : X.obj.Opens) :
     Set.range (B.inclusion.map (openHom B X U)).base = (U : Set X.obj) :=
@@ -87,7 +89,7 @@ private theorem iUnion_range_map_openHom (X : B.Scheme) :
     (⋃ U : X.obj.affineOpens, Set.range (B.inclusion.map (openHom B X U.val)).base) = Set.univ := by
   simp only [range_map_openHom]
   simpa only [TopologicalSpace.Opens.coe_iSup, TopologicalSpace.Opens.coe_top] using
-    congrArg (fun U : X.obj.Opens => (U : Set X.obj)) (iSup_affineOpens_eq_top X.obj)
+    congrArg (fun U : X.obj.Opens => (U : Set X.obj)) (AlgebraicGeometry.iSup_affineOpens_eq_top X.obj)
 
 /-- The image of the second projection of a fibre product in the big étale site is the preimage of
 the image of the first morphism. -/
@@ -96,12 +98,12 @@ private theorem range_map_pullback_snd {X Y S : B.Scheme} (f : X ⟶ S) (g : Y �
     Set.range (B.inclusion.map (pullback.snd f g)).base =
       (B.inclusion.map g).base ⁻¹' Set.range (B.inclusion.map f).base := by
   simpa only [Set.preimage_univ, Set.image_univ] using
-    Scheme.image_preimage_eq_of_isPullback
+    AlgebraicGeometry.Scheme.image_preimage_eq_of_isPullback
       ((IsPullback.of_hasPullback f g).map B.inclusion) Set.univ
 
 /-- A property of morphisms of schemes stable under base change passes to the second projection of a
 fibre product in the big étale site. -/
-private theorem property_map_pullback_snd (Q : MorphismProperty Scheme)
+private theorem property_map_pullback_snd (Q : MorphismProperty AlgebraicGeometry.Scheme)
     [Q.IsStableUnderBaseChange] {X Y S : B.Scheme} (f : X ⟶ S) (g : Y ⟶ S)
     (hf : Q (B.inclusion.map f)) : Q (B.inclusion.map (pullback.snd f g)) :=
   MorphismProperty.of_isPullback ((IsPullback.of_hasPullback f g).map B.inclusion) hf
@@ -143,11 +145,11 @@ private def pullbackStratification {X Y : B.Scheme} (f : X ⟶ Y)
   piece i := pullback (s.inclusion i) (openHom B X U ≫ f)
   inclusion i := pullback.snd (s.inclusion i) (openHom B X U ≫ f) ≫ openHom B X U
   isImmersion i := by
-    have h₁ : IsImmersion (B.inclusion.map (pullback.snd (s.inclusion i)
+    have h₁ : AlgebraicGeometry.IsImmersion (B.inclusion.map (pullback.snd (s.inclusion i)
         (openHom B X U ≫ f))) :=
-      property_map_pullback_snd B (@IsImmersion) _ _ (s.isImmersion i)
+      property_map_pullback_snd B (@AlgebraicGeometry.IsImmersion) _ _ (s.isImmersion i)
     simpa only [Functor.map_comp] using
-      (inferInstance : IsImmersion
+      (inferInstance : AlgebraicGeometry.IsImmersion
         (B.inclusion.map (pullback.snd (s.inclusion i) (openHom B X U ≫ f)) ≫
           B.inclusion.map (openHom B X U)))
   contained i := by
@@ -213,7 +215,7 @@ public theorem isStratifiedSheaf_pullback {X Y : B.Scheme} (f : X ⟶ Y)
     (F : Sheaf (SmallEtale.topology B Y.obj Y.property) D)
     (hF : IsStratifiedSheaf B Y P F) :
     IsStratifiedSheaf B X P (smallEtalePullObj B f F) := by
-  have hPImmersion : ∀ (T T' : B.Scheme) (g : T' ⟶ T), IsImmersion (B.inclusion.map g) →
+  have hPImmersion : ∀ (T T' : B.Scheme) (g : T' ⟶ T), AlgebraicGeometry.IsImmersion (B.inclusion.map g) →
       ∀ G : Sheaf (SmallEtale.topology B T.obj T.property) D, P T G →
         P T' (smallEtalePullObj B g G) := fun T T' g _ G h => hPPull T' T g G h
   refine isStratifiedSheaf_of_openCover B X P hPIso
@@ -222,11 +224,11 @@ public theorem isStratifiedSheaf_pullback {X Y : B.Scheme} (f : X ⟶ Y)
     (smallEtalePullObj B f F) (I := Y.obj.affineOpens)
     (fun U => pullback (openHom B Y U.val) f)
     (fun U => pullback.snd (openHom B Y U.val) f) (fun U => ?_) ?_ (fun U => ?_)
-  · exact property_map_pullback_snd B (@IsOpenImmersion) _ _ inferInstance
+  · exact property_map_pullback_snd B (@AlgebraicGeometry.IsOpenImmersion) _ _ inferInstance
   · simp_rw [range_map_pullback_snd]
     rw [← Set.preimage_iUnion, iUnion_range_map_openHom, Set.preimage_univ]
-  · have hUaff : IsAffine (openObj B Y U.val).obj := U.property
-    have hUcpt : CompactSpace (openObj B Y U.val).obj := Scheme.compactSpace_of_isAffine _
+  · have hUaff : AlgebraicGeometry.IsAffine (openObj B Y U.val).obj := U.property
+    have hUcpt : CompactSpace (openObj B Y U.val).obj := AlgebraicGeometry.Scheme.compactSpace_of_isAffine _
     have hUqs : QuasiSeparatedSpace (openObj B Y U.val).obj := inferInstance
     have hrestrict : IsStratifiedSheaf B (openObj B Y U.val) P
         (smallEtalePullObj B (openHom B Y U.val) F) :=
@@ -330,3 +332,4 @@ end Modules
 end AlgebraicGeometry
 
 end
+end Stacks

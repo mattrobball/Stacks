@@ -27,21 +27,23 @@ equivalence of categories.
 * [Stacks Project, Tag 023T](https://stacks.math.columbia.edu/tag/023T)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe v u
 
 namespace AlgebraicGeometry.QuasicoherentDescentData
+open scoped _root_.AlgebraicGeometry
 
 /-- Every quasi-coherent descent datum for an fpqc covering family of an arbitrary scheme is
 effective, at an arbitrary index universe. -/
 @[stacks 023T "effectivity, arbitrary fpqc covering family",
   stacks 03O8 "effectivity of all quasi-coherent descent data for an fpqc covering",
   sga "1 VIII 1.1" "effectivity", sga "4½ Arcata 1.4" "fpqc qcoh case"]
-theorem isEffective_fpqcPrecoverage {S : Scheme.{u}} (𝒰 : PreZeroHypercover.{v} S)
-    (h𝒰 : 𝒰.presieve₀ ∈ Scheme.fpqcPrecoverage.{u} S) (D : QuasicoherentDescentData 𝒰.f) :
+theorem isEffective_fpqcPrecoverage {S : AlgebraicGeometry.Scheme.{u}} (𝒰 : PreZeroHypercover.{v} S)
+    (h𝒰 : 𝒰.presieve₀ ∈ AlgebraicGeometry.Scheme.fpqcPrecoverage.{u} S) (D : QuasicoherentDescentData 𝒰.f) :
     D.IsEffective :=
   isEffective_fpqcPrecoverage_of_zariskiDatum zariskiDescentDatumOverAffineCover 𝒰 h𝒰 D
 
@@ -52,9 +54,9 @@ equivalence of categories. -/
 equivalence.  The index universe is u + 1, fixed by the full-faithfulness half \
 nonempty_fullyFaithful_canonicalDescentFunctor'; effectivity on its own is \
 isEffective_fpqcPrecoverage above, at an arbitrary index universe"]
-theorem isEquivalence_canonicalDescentFunctor_fpqc {S : Scheme.{u}} {I : Type (u + 1)}
-    {X : I → Scheme.{u}} (f : ∀ i, X i ⟶ S)
-    (hfpqc : Presieve.ofArrows X f ∈ Scheme.fpqcPrecoverage.{u} S) :
+theorem isEquivalence_canonicalDescentFunctor_fpqc {S : AlgebraicGeometry.Scheme.{u}} {I : Type (u + 1)}
+    {X : I → AlgebraicGeometry.Scheme.{u}} (f : ∀ i, X i ⟶ S)
+    (hfpqc : Presieve.ofArrows X f ∈ AlgebraicGeometry.Scheme.fpqcPrecoverage.{u} S) :
     (canonicalDescentFunctor f).IsEquivalence :=
   have hff := (nonempty_fullyFaithful_canonicalDescentFunctor' f hfpqc).some
   have : (canonicalDescentFunctor f).Full := hff.full
@@ -77,3 +79,4 @@ theorem effectiveSigmaFamilyOverAnyBase : EffectiveSigmaFamilyOverAnyBase.{u} :=
 end AlgebraicGeometry.QuasicoherentDescentData
 
 end
+end Stacks

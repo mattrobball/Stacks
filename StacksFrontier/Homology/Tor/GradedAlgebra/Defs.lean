@@ -18,11 +18,12 @@ degrees, and the structures `GradedTor.Algebra` and `GradedTor.AlgebraHom` of gr
 algebras and their homomorphisms.
 -/
 
+namespace Stacks
 universe u uR uA v
 
 @[expose] public noncomputable section
 
-open CategoryTheory
+open _root_.CategoryTheory
 open scoped MonoidalCategory
 
 namespace GradedTor
@@ -144,3 +145,4 @@ public structure AlgebraHom {B C : AlgCat.{v, uR} R} (X : Algebra.{uR, uA, v} R 
 end GradedTor
 
 end
+end Stacks

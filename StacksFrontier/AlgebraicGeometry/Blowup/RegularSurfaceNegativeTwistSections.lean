@@ -156,8 +156,8 @@ section CanonicalMaps
 degree `0` of [Stacks, Tag 0AG2] followed by the `d`-fold inclusion `𝒪_X(0) ⊆ 𝒪_X(-d)`, with `A`
 identified with `I⁰ = ⊤`. -/
 def negSections {n : ℤ} (d : ℕ) (h : n = ((0 : ℕ) : ℤ) - (d : ℤ)) :
-    R →ₗ[R] ((globalSectionsOver (toSpec I)).obj (blowUpTwist I n) : Type u) :=
-  (((globalSectionsOver (toSpec I)).map (twistShift I d h)).hom.comp
+    R →ₗ[R] ((AlgebraicGeometry.globalSectionsOver (toSpec I)).obj (blowUpTwist I n) : Type u) :=
+  (((AlgebraicGeometry.globalSectionsOver (toSpec I)).map (twistShift I d h)).hom.comp
       (ambientSectionsLinear I 0)).comp
     (((LinearEquiv.ofEq (I ^ 0) ⊤ (by rw [pow_zero, Ideal.one_eq_top])).trans
       Submodule.topEquiv).symm.toLinearMap)
@@ -170,8 +170,8 @@ exponent is `0` and `Stacks.Blowup.negSections` is this map precomposed with the
 `A ≅ I⁰`. -/
 def maxSections (n : ℤ) :
     (I ^ (max 0 n).toNat : Ideal R) →ₗ[R]
-      ((globalSectionsOver (toSpec I)).obj (blowUpTwist I n) : Type u) :=
-  ((globalSectionsOver (toSpec I)).map
+      ((AlgebraicGeometry.globalSectionsOver (toSpec I)).obj (blowUpTwist I n) : Type u) :=
+  ((AlgebraicGeometry.globalSectionsOver (toSpec I)).map
       (twistShift I (max 0 n - n).toNat
         (show n = (((max 0 n).toNat : ℕ) : ℤ) - (((max 0 n - n).toNat : ℕ) : ℤ) by
           omega))).hom.comp
@@ -183,7 +183,7 @@ end CanonicalMaps
 
 section Descent
 
-open IsLocalRing
+open _root_.IsLocalRing
 
 variable (x : Fin 2 → R) (hx : ∀ i, x i ∈ I) (hspan : I = Ideal.span (Set.range x))
   (ρ : (exceptionalIdealData I).subscheme ≅
@@ -198,7 +198,7 @@ include hcomp in
 /-- For `n ≤ 0` the inclusion `𝒪_X(n) ⊆ 𝒪_X(n-1)` is an isomorphism on global sections,
 `Γ(X, 𝒪_X(n)) ≅ Γ(X, 𝒪_X(n-1))`. -/
 theorem isIso_globalSections_map_twistStepHom {n : ℤ} (hn : n ≤ 0) :
-    IsIso ((globalSectionsOver (toSpec I)).map (twistStepHom I n)) := by
+    IsIso ((AlgebraicGeometry.globalSectionsOver (toSpec I)).map (twistStepHom I n)) := by
   have hSE := shortExact_twistExceptionalComplex I n
   have h0 : IsZero (((AlgebraicGeometry.moduleGlobalSections (blowUpSpec I)).rightDerived 0).obj
       (twistExceptionalComplex I n).X₃) :=
@@ -228,8 +228,8 @@ include hcomp in
 soon as every degree it passes through is nonpositive. -/
 theorem isIso_globalSections_map_twistShift {m n : ℤ} (d : ℕ) (h : n = m - (d : ℤ))
     (hstep : ∀ k : ℕ, k < d → m - (k : ℤ) ≤ 0) :
-    IsIso ((globalSectionsOver (toSpec I)).map (twistShift I d h)) :=
-  isIso_map_compShift (globalSectionsOver (toSpec I)) (blowUpTwist I) (twistStepHom I) d h
+    IsIso ((AlgebraicGeometry.globalSectionsOver (toSpec I)).map (twistShift I d h)) :=
+  isIso_map_compShift (AlgebraicGeometry.globalSectionsOver (toSpec I)) (blowUpTwist I) (twistStepHom I) d h
     fun k hk => isIso_globalSections_map_twistStepHom I x hx hspan ρ hcomp (hstep k hk)
 
 include hcomp in
@@ -238,12 +238,12 @@ bijective in degree `e` and every degree the inclusion passes through is nonposi
 theorem bijective_globalSections_map_twistShift_comp_ambientSectionsLinear (e d : ℕ) {n : ℤ}
     (h : n = ((e : ℕ) : ℤ) - (d : ℤ)) (hstep : ∀ k : ℕ, k < d → ((e : ℕ) : ℤ) - (k : ℤ) ≤ 0)
     (hbij : Function.Bijective (ambientSections I e)) :
-    Function.Bijective (((globalSectionsOver (toSpec I)).map (twistShift I d h)).hom.comp
+    Function.Bijective (((AlgebraicGeometry.globalSectionsOver (toSpec I)).map (twistShift I d h)).hom.comp
       (ambientSectionsLinear I e)) := by
   have := isIso_globalSections_map_twistShift I x hx hspan ρ hcomp d h hstep
   rw [LinearMap.coe_comp]
   refine Function.Bijective.comp ?_ hbij
-  exact (asIso ((globalSectionsOver (toSpec I)).map (twistShift I d h))).toLinearEquiv.bijective
+  exact (asIso ((AlgebraicGeometry.globalSectionsOver (toSpec I)).map (twistShift I d h))).toLinearEquiv.bijective
 
 include hcomp in
 /-- The canonical map `A = I⁰ ⟶ Γ(X, 𝒪_X(n))` is bijective for `n ≤ 0`, given the bijectivity of
@@ -271,14 +271,14 @@ end Descent
 
 section MaximalIdeal
 
-open IsLocalRing
+open _root_.IsLocalRing
 
 /-- Over a regular local ring of dimension two, the canonical map `𝔪ᵉ ⟶ Γ(X, 𝒪_X(e - d))` is
 bijective when every degree the inclusion passes through is nonpositive. -/
 private theorem bijective_globalSections_map_twistShift_comp_ambientSectionsLinear_maximalIdeal
     (A : Type u) [CommRing A] [IsRegularLocalRing A] (hdim : ringKrullDim A = 2) (e d : ℕ) {n : ℤ}
     (h : n = ((e : ℕ) : ℤ) - (d : ℤ)) (hstep : ∀ k : ℕ, k < d → ((e : ℕ) : ℤ) - (k : ℤ) ≤ 0) :
-    Function.Bijective (((globalSectionsOver (toSpec (maximalIdeal A))).map
+    Function.Bijective (((AlgebraicGeometry.globalSectionsOver (toSpec (maximalIdeal A))).map
       (twistShift (maximalIdeal A) d h)).hom.comp (ambientSectionsLinear (maximalIdeal A) e)) := by
   obtain ⟨x, hspan⟩ := exists_range_eq_maximalIdeal A hdim
   have hx : ∀ i, x i ∈ maximalIdeal A := fun i ↦ by

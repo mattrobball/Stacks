@@ -34,6 +34,7 @@ The structure map of an arbitrary cocone is read off its leg at the index `1`, w
 bottom of the order.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits
@@ -41,6 +42,7 @@ open CategoryTheory CategoryTheory.Limits
 universe u
 
 namespace Localization
+open scoped _root_.Localization
 
 variable {R : Type u} [CommRing R] (M : Submonoid R)
 
@@ -251,3 +253,4 @@ instance preservesColimit_awayDiagram_forget (M : Submonoid R) :
 end Localization
 
 end
+end Stacks

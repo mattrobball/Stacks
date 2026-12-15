@@ -49,7 +49,7 @@ of Stacks 0FHM recovering the data from the functor:
 
 @[expose] public noncomputable section
 
-open CategoryTheory MonoidalCategory AlgebraicGeometry Stacks.Chow CategoryTheory.GradedCategory
+open CategoryTheory MonoidalCategory AlgebraicGeometry Stacks.Chow _root_.Stacks.CategoryTheory.GradedCategory
 
 universe u w
 
@@ -148,13 +148,13 @@ theorem corrFunctorIso_hom_corrFunctorμIso (X Y : DegreeZero ℚ (Correspondenc
     (NatTrans.IsMonoidal.tensor (τ := θ.hom) X Y)
   simp only [GradedObject.categoryOfGradedObjects_comp, ModuleCat.hom_comp,
     LinearMap.comp_apply] at h'
-  rwa [tensorHom_apply_ιTensorObj] at h'
+  rwa [CategoryTheory.GradedObject.Monoidal.tensorHom_apply_ιTensorObj] at h'
 
 /-- `θ` commutes with the units `F ≅ H^*(Spec k)`, on elements. -/
 theorem corrFunctorIso_hom_corrFunctorεIso :
-    (θ.hom.app (𝟙_ _) 0).hom (((corrFunctorεIso hA hB hC).hom 0).hom unitOne) =
-      ((corrFunctorεIso hA' hB' hC').hom 0).hom unitOne := by
-  have h' := congrArg (fun φ ↦ (φ 0).hom unitOne) (NatTrans.IsMonoidal.unit (τ := θ.hom))
+    (θ.hom.app (𝟙_ _) 0).hom (((corrFunctorεIso hA hB hC).hom 0).hom CategoryTheory.GradedObject.Monoidal.unitOne) =
+      ((corrFunctorεIso hA' hB' hC').hom 0).hom CategoryTheory.GradedObject.Monoidal.unitOne := by
+  have h' := congrArg (fun φ ↦ (φ 0).hom CategoryTheory.GradedObject.Monoidal.unitOne) (NatTrans.IsMonoidal.unit (τ := θ.hom))
   simp only [GradedObject.categoryOfGradedObjects_comp, ModuleCat.hom_comp,
     LinearMap.comp_apply] at h'
   exact h'
@@ -163,7 +163,7 @@ theorem corrFunctorIso_hom_corrFunctorεIso :
 theorem coe_corrFunctorIsoEquiv_point_one :
     (corrFunctorIsoEquiv θ (point k) 0 ⟨1, SetLike.GradedOne.one_mem⟩ : W'.H (point k)) = 1 := by
   have h := corrFunctorIso_hom_corrFunctorεIso θ
-  have e : ((corrFunctorεIso hA hB hC).hom 0).hom unitOne = ⟨1, SetLike.GradedOne.one_mem⟩ :=
+  have e : ((corrFunctorεIso hA hB hC).hom 0).hom CategoryTheory.GradedObject.Monoidal.unitOne = ⟨1, SetLike.GradedOne.one_mem⟩ :=
     Subtype.ext (corrFunctorεIso_hom_unitOne hA hB hC)
   rw [e] at h
   exact (congrArg Subtype.val h).trans (corrFunctorεIso_hom_unitOne hA' hB' hC')

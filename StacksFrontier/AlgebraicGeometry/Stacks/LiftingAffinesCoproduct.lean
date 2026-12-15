@@ -25,13 +25,15 @@ algebraic space represented by `V`, étale over `W`.
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space.SpacesEtale
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S} {W : AlgebraicSpaces B S hS}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S} {W : AlgebraicSpaces B S hS}
   {L : Type u} (N : L → SpacesEtale B S hS W) (nN : L → BigFppfOver B S hS)
   (iN : ∀ l, yoneda.obj (nN l) ≅ (N l).obj.left.obj) {V : BigFppfOver B S hS}
   (c : ∀ l, nN l ⟶ V) (hV : IsColimit (Cofan.mk V c))
@@ -110,7 +112,7 @@ omit iN in
 /-- The inclusions of the summands are injective on points. -/
 theorem mono_cofan_inj (l : L) : Mono (c l) := by
   have := isOpenImmersion_toScheme_map_cofan hV l
-  exact (BigFppfOver.toScheme B S hS).mono_of_mono_map (IsOpenImmersion.mono _)
+  exact (BigFppfOver.toScheme B S hS).mono_of_mono_map (AlgebraicGeometry.IsOpenImmersion.mono _)
 
 omit iN in
 /-- Points of two distinct summands with the same image lie over an empty scheme. -/
@@ -119,8 +121,8 @@ theorem isEmpty_of_comp_eq_cofan {k l : L} (hkl : k ≠ l) {T : BigFppfOver B S 
     IsEmpty ((BigFppfOver.toScheme B S hS).obj T) :=
   ⟨fun t => ne_toScheme_map_cofan hV hkl ((BigFppfOver.toScheme B S hS).map a t)
     ((BigFppfOver.toScheme B S hS).map b t) (by
-      rw [← Scheme.Hom.comp_apply, ← Functor.map_comp, h, Functor.map_comp,
-        Scheme.Hom.comp_apply])⟩
+      rw [← AlgebraicGeometry.Scheme.Hom.comp_apply, ← Functor.map_comp, h, Functor.map_comp,
+        AlgebraicGeometry.Scheme.Hom.comp_apply])⟩
 
 omit iN in
 /-- **Morphisms out of the represented coproduct are determined by their restrictions** to the
@@ -163,8 +165,9 @@ theorem exists_sigmaRep_desc (T : SpacesEtale B S hS W) (g : ∀ l, N l ⟶ T) :
 end AlgebraicGeometry.Space.SpacesEtale
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-- **Coproducts of the site are disjoint and stable under base change along a coproduct of
 morphisms**: for coproducts `VN = ∐ nN l`, `VA = ∐ nA l` and morphisms `il l : nN l ⟶ nA l`
@@ -192,19 +195,19 @@ theorem BigFppfOver.isPullback_cofan_desc {L : Type u} {nN nA : L → BigFppfOve
           ((BigFppfOver.toScheme B S hS).map a x) ?_
         have e₁ := congrArg (fun f => (BigFppfOver.toScheme B S hS).map f y) (hinc m)
         have e₂ := congrArg (fun f => (BigFppfOver.toScheme B S hS).map f x) hab
-        simp only [Functor.map_comp, Scheme.Hom.comp_apply] at e₁ e₂
+        simp only [Functor.map_comp, AlgebraicGeometry.Scheme.Hom.comp_apply] at e₁ e₂
         rw [← e₁, hy, e₂]
     obtain ⟨ψ, hψ⟩ := BigFppfOver.exists_hom_of_comp_eq B S hS
-      (IsOpenImmersion.lift ((BigFppfOver.toScheme B S hS).map (cN l))
+      (AlgebraicGeometry.IsOpenImmersion.lift ((BigFppfOver.toScheme B S hS).map (cN l))
         ((BigFppfOver.toScheme B S hS).map b) hrange) (by
         have hw : B.inclusion.map (nN l).hom = (BigFppfOver.toScheme B S hS).map (cN l) ≫
             B.inclusion.map VN.hom := by
           rw [← Over.w (cN l), Functor.map_comp]; rfl
-        rw [hw, ← Category.assoc, IsOpenImmersion.lift_fac]
+        rw [hw, ← Category.assoc, AlgebraicGeometry.IsOpenImmersion.lift_fac]
         change B.inclusion.map b.left ≫ B.inclusion.map VN.hom = _
         rw [← Functor.map_comp, Over.w b])
     exact ⟨ψ, (BigFppfOver.toScheme B S hS).map_injective (by
-      rw [Functor.map_comp, hψ, IsOpenImmersion.lift_fac])⟩
+      rw [Functor.map_comp, hψ, AlgebraicGeometry.IsOpenImmersion.lift_fac])⟩
   choose lift hlift' using hlift
   refine IsPullback.of_isLimit' ⟨(hinc l).symm⟩ (PullbackCone.IsLimit.mk (hinc l).symm
     (fun s => lift _ s.fst s.snd s.condition) (fun s => ?_) (fun s => hlift' _ _ _ _)
@@ -213,3 +216,4 @@ theorem BigFppfOver.isPullback_cofan_desc {L : Type u} {nN nA : L → BigFppfOve
   · rw [← cancel_mono (cN l), h₂, hlift']
 
 end AlgebraicGeometry
+end Stacks

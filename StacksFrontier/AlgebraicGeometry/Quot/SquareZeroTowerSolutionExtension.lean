@@ -43,26 +43,28 @@ thickening `X₁ ⊂ X` over `Spec(R₁) ⊂ Spec(lim Rₙ)` by Lemma 05ZT".
 * [Stacks Project, Tag 03G8](https://stacks.math.columbia.edu/tag/03G8)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.Opposite
 open Deformation.ToposThickening
 
 universe u
 
 namespace AlgebraicGeometry.ProperFlatFibre
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
   (ξ : ℕ ⥤ CartesianProperFlatSpaces B S hS)
   {Λ : Type u} [CommRing Λ] {R : ℕᵒᵖ ⥤ CommAlgCat.{u} Λ}
   (hsurj : ∀ {i j : ℕᵒᵖ} (f : i ⟶ j), Function.Surjective (R.map f).hom)
   (hsq : ∀ {i j : ℕᵒᵖ} (f : i ⟶ j), RingHom.ker (R.map f).hom.toRingHom ^ 2 = ⊥)
   (e : ∀ n : ℕ, (BigFppfOver.toScheme B S hS).obj (towerBase ξ n) ≅
-    Spec (.of (R.obj (.op n))))
+    AlgebraicGeometry.Spec (.of (R.obj (.op n))))
   (cR : Cone R) (hcR : IsLimit cR) (c : Cocone (ξ ⋙ cartesianProperFlatProjection B S hS))
-  (eLimit : (BigFppfOver.toScheme B S hS).obj c.pt ≅ Spec (.of cR.pt))
+  (eLimit : (BigFppfOver.toScheme B S hS).obj c.pt ≅ AlgebraicGeometry.Spec (.of cR.pt))
   (hc : ∀ n : ℕ, (BigFppfOver.toScheme B S hS).map (c.ι.app n) ≫ eLimit.hom =
-    (e n).hom ≫ Scheme.Spec.map (CommRingCat.ofHom (cR.π.app (.op n)).hom.toRingHom).op)
+    (e n).hom ≫ AlgebraicGeometry.Scheme.Spec.map (CommRingCat.ofHom (cR.π.app (.op n)).hom.toRingHom).op)
 
 /-- **`(f ≫ i)⁻¹𝒪_Y ≅ f⁻¹(i⁻¹𝒪_Y)`**, the second factor being the thickened base of the tower
 problem: the composition law of Stacks 03G8 followed by `f⁻¹` of
@@ -109,7 +111,7 @@ theorem towerSolutionBaseIso_hom_comp :
 /-- **The ideal `f^*𝒞_{Y₀/Y}` of the tower problem is quasi-coherent**: the conormal module of a
 closed subspace is quasi-coherent, and so is its pullback. -/
 theorem isQuasicoherentOnSite_towerProblem_G :
-    (towerProblem ξ hsurj hsq e cR hcR c eLimit hc).G.IsQuasicoherentOnSite :=
+    (SheafOfModules.IsQuasicoherentOnSite (towerProblem ξ hsurj hsq e cR hcR c eLimit hc).G) :=
   Space.isQuasicoherentOnSite_modulePullback_of_isQuasicoherentOnSite B S hS
     (towerStructureMap ξ 0) _
     (SheafOfModules.IsQuasicoherentOnSite.of_iso
@@ -142,3 +144,4 @@ def towerSolutionSquareZeroExtension
 end AlgebraicGeometry.ProperFlatFibre
 
 end
+end Stacks

@@ -48,16 +48,16 @@ universe u
 
 namespace Stacks.AbelMap
 
-variable {k : Type u} [Field k] [IsSepClosed k] (B : BigFppfSite.{u}) {X : Scheme.{u}}
+variable {k : Type u} [Field k] [IsSepClosed k] (B : AlgebraicGeometry.BigFppfSite.{u}) {X : Scheme.{u}}
   (hX : B.Contains X) (hk : B.Contains (Spec (.of k))) (f : B.obj hX ⟶ B.obj hk)
-  [IsCurve k (B.inclusion.map f)] [Smooth (B.inclusion.map f)]
+  [AlgebraicGeometry.IsCurve k (B.inclusion.map f)] [Smooth (B.inclusion.map f)]
 
 include hX hk in
 omit [Smooth (B.inclusion.map f)] in
 /-- A smooth curve over a separably closed field is geometrically irreducible
 ([Stacks, Tag 020J]). -/
-theorem geometricallyIrreducible_of_isSepClosed : GeometricallyIrreducible (B.inclusion.map f) :=
-  geometricallyIrreducible_of_irreducibleSpace_of_isSepClosed k _ _
+theorem geometricallyIrreducible_of_isSepClosed : AlgebraicGeometry.GeometricallyIrreducible (B.inclusion.map f) :=
+  AlgebraicGeometry.geometricallyIrreducible_of_irreducibleSpace_of_isSepClosed k _ _
 
 /-- **A rational point of the curve** ([Stacks, Tag 056U]). -/
 def curveSection : Spec (.of k) ⟶ X :=
@@ -70,14 +70,14 @@ theorem curveSection_comp : curveSection B hX hk f ≫ B.inclusion.map f = 𝟙 
 include hX hk in
 omit [IsSepClosed k] [Smooth (B.inclusion.map f)] in
 /-- A projective curve is a projective variety. -/
-theorem isProjectiveVariety_of_isProjective (hproj : IsProjective (B.inclusion.map f)) :
-    IsProjectiveVariety k (B.inclusion.map f) :=
+theorem isProjectiveVariety_of_isProjective (hproj : AlgebraicGeometry.IsProjective (B.inclusion.map f)) :
+    AlgebraicGeometry.IsProjectiveVariety k (B.inclusion.map f) :=
   have : IsProper (B.inclusion.map f) := hproj.isProper
-  (isProjectiveVariety_iff k _).2 ⟨inferInstance, isProjectiveMorphism_of_isProper_of_isCurve k _⟩
+  (AlgebraicGeometry.isProjectiveVariety_iff k _).2 ⟨inferInstance, AlgebraicGeometry.isProjectiveMorphism_of_isProper_of_isCurve k _⟩
 
 section Clauses
 
-variable [GeometricallyIrreducible (B.inclusion.map f)] [IsProjectiveVariety k (B.inclusion.map f)]
+variable [AlgebraicGeometry.GeometricallyIrreducible (B.inclusion.map f)] [AlgebraicGeometry.IsProjectiveVariety k (B.inclusion.map f)]
   (σ : Spec (.of k) ⟶ X) (hσ : σ ≫ B.inclusion.map f = 𝟙 (Spec (.of k)))
   [(picardFunctor B hX hk f).IsRepresentable]
 
@@ -85,11 +85,11 @@ omit [IsSepClosed k] in
 /-- **Clause (4) of [Stacks, Tag 0BA0] at a rational point**: for `d ≥ 0` there is exactly one
 morphism `γ_d : Hilb^d_{X/k} ⟶ Pic^d_{X/k}` sending the `T`-point of `Hilb^d_{X/k}` given by a
 degree-`d` family `D` on `X_T` to the class of `𝒪(D)`. -/
-theorem existsUnique_abelMap (d : ℕ) (H : BigFppfOver B (Spec (.of k)) hk)
+theorem existsUnique_abelMap (d : ℕ) (H : AlgebraicGeometry.BigFppfOver B (Spec (.of k)) hk)
     (hH : Stacks.Hilbert.RepresentsHilbertFunctorOfRank (Over.mk (B.inclusion.map f))
       (Over.mk (B.inclusion.map H.hom)) d) :
     ∃! γ : H ⟶ picardSchemeDegreeComponent B hX hk f σ hσ d,
-      ∀ {T : BigFppfOver B (Spec (.of k)) hk} (t : T ⟶ H),
+      ∀ {T : AlgebraicGeometry.BigFppfOver B (Spec (.of k)) hk} (t : T ⟶ H),
         picardHomEquiv B hX hk f (t ≫ γ ≫ picardSchemeDegreeComponentι B hX hk f σ hσ d) =
           (toPicardFunctor B hX hk f).app (op T) (hH.family (testMap B hk t)).picardClass := by
   have : IsProper (B.inclusion.map f) := inferInstance
@@ -110,17 +110,17 @@ smooth for `d ≥ 2g - 1`. The vanishing of [Stacks, Tag 0B90] on curves over al
 fields is `hvan1`, and the conclusion of [Stacks, Tag 0B9Y] is `htw`. -/
 theorem surjective_smooth_curveAbelMap (htw : TwistToNormalized B hX hk f)
     (hvan1 : ∀ (K : Type u) [Field K] [IsAlgClosed K] {Z : Scheme.{u}} (fZ : Z ⟶ Spec (.of K))
-      [IsProper fZ] [IsCurve K fZ] (M : Z.Modules)
+      [IsProper fZ] [AlgebraicGeometry.IsCurve K fZ] (M : Z.Modules)
       (hM : SheafOfModules.IsInvertible Z.sheaf.obj Z.ringCatSheaf.property M),
-      2 * (genus fZ : ℤ) - 1 ≤ @invertibleCurveDegree K _ Z fZ _
-        (IsCurve.topologicalKrullDim_eq_one (k := K) (f := fZ)).le M hM →
-      IsZero (cohomologyOverField K fZ M 1))
-    (d : ℕ) (H : BigFppfOver B (Spec (.of k)) hk)
+      2 * (AlgebraicGeometry.genus fZ : ℤ) - 1 ≤ @AlgebraicGeometry.invertibleCurveDegree K _ Z fZ _
+        (AlgebraicGeometry.IsCurve.topologicalKrullDim_eq_one (k := K) (f := fZ)).le M hM →
+      IsZero (AlgebraicGeometry.cohomologyOverField K fZ M 1))
+    (d : ℕ) (H : AlgebraicGeometry.BigFppfOver B (Spec (.of k)) hk)
     (hH : Stacks.Hilbert.RepresentsHilbertFunctorOfRank (Over.mk (B.inclusion.map f))
       (Over.mk (B.inclusion.map H.hom)) d) :
-    (genus (B.inclusion.map f) ≤ d →
+    (AlgebraicGeometry.genus (B.inclusion.map f) ≤ d →
       Surjective (B.inclusion.map (curveAbelMap B hX hk f σ hσ H hH).left)) ∧
-    (2 * (genus (B.inclusion.map f) : ℤ) - 1 ≤ d →
+    (2 * (AlgebraicGeometry.genus (B.inclusion.map f) : ℤ) - 1 ≤ d →
       AlgebraicGeometry.Smooth (B.inclusion.map (curveAbelMap B hX hk f σ hσ H hH).left)) := by
   have : IsProper (B.inclusion.map f) := inferInstance
   refine ⟨surjective_curveAbelMap B hX hk f σ hσ H hH, fun hd => ?_⟩
@@ -133,10 +133,10 @@ include σ hσ in
 omit [IsSepClosed k] in
 /-- **Clause (6) of [Stacks, Tag 0BA0] at a rational point**: `γ_g` is birational. -/
 theorem isBirational_curveAbelMap (htw : TwistToNormalized B hX hk f)
-    (H : BigFppfOver B (Spec (.of k)) hk)
+    (H : AlgebraicGeometry.BigFppfOver B (Spec (.of k)) hk)
     (hH : Stacks.Hilbert.RepresentsHilbertFunctorOfRank (Over.mk (B.inclusion.map f))
-      (Over.mk (B.inclusion.map H.hom)) (genus (B.inclusion.map f))) :
-    IsBirational (B.inclusion.map (curveAbelMap B hX hk f σ hσ H hH).left) :=
+      (Over.mk (B.inclusion.map H.hom)) (AlgebraicGeometry.genus (B.inclusion.map f))) :
+    AlgebraicGeometry.IsBirational (B.inclusion.map (curveAbelMap B hX hk f σ hσ H hH).left) :=
   isBirational_curveAbelMap_of_twistToNormalized B hX hk f σ hσ H hH htw
 
 end Clauses

@@ -29,9 +29,10 @@ isomorphism of a left adjoint with an isomorphism of the right adjoints.
   `CategoryTheory.Adjunction.leftAdjointUniq` against `Adjunction.ofNatIsoRight`.
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe w z
 
@@ -148,3 +149,4 @@ lemma leftAdjointUniq_ofNatIsoRight_homEquiv_inv
 end CategoryTheory
 
 end
+end Stacks

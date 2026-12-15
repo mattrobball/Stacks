@@ -149,13 +149,15 @@ functor of `CommRingCat` factored through `RingCat`, which is how the structure 
   algebraic spaces.
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe v u w v' u' w'
 
 namespace AlgebraicGeometry.RingedToposHom
+open scoped _root_.AlgebraicGeometry
 
 variable {X : RingedSite.{u, v, w}} {Y : RingedSite.{u', v', w'}}
   [X.J.HasSheafCompose (forget RingCat.{w})]
@@ -200,8 +202,9 @@ theorem isLocallySurjective_fSharpInverseImage [HasSheafify X.J (Type w)]
 end AlgebraicGeometry.RingedToposHom
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
   {X Y : AlgebraicSpaces B S hS}
 
 /-! ### Local surjectivity of the structure map of an immersion -/
@@ -385,3 +388,4 @@ theorem isZero_sheafOfDifferentials_of_isImmersion_unconditional (f : X ⟶ Y)
 end AlgebraicGeometry.Space
 
 end
+end Stacks

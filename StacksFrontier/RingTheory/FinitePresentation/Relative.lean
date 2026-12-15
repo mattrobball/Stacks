@@ -31,6 +31,7 @@ scalars of an `A`-module `M` along a ring map `f` is `Module.compHom M f`.
 
 @[expose] public section
 
+namespace Stacks
 universe u
 
 /-- `M` is *finitely presented relative to `R`*: for some surjective `R`-algebra map
@@ -157,3 +158,4 @@ theorem Module.FinitePresentationRel.of_finite {σ : Type*} [Finite σ]
     exact Submodule.fg_bot
   exact Module.finitePresentation_compHom_comp α.toRingHom φ.symm.toAlgHom.toRingHom
     φ.symm.surjective hker hfp
+end Stacks

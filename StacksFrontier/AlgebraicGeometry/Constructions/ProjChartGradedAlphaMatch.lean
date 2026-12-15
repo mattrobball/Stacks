@@ -82,7 +82,7 @@ than applied to its value, so the statement of the agreement mentions only one i
 
 open CategoryTheory TopologicalSpace
 open AlgebraicGeometry
-open AlgebraicGeometry.ProjectiveSpectrum.Proj (integerGrading twistingSheaf)
+open _root_.Stacks.AlgebraicGeometry.ProjectiveSpectrum.Proj (integerGrading twistingSheaf)
 open Stacks.AlgebraicGeometry.MorphismsIntoProj (pullbackTwist)
 open Stacks.AlgebraicGeometry.ProjChartAlphaInstance (pullbackDegreeSection)
 open Stacks.AlgebraicGeometry.ProjChartCocycleMatch (alphaGlued alphaGlued_hom_app_top)
@@ -93,7 +93,7 @@ open Stacks.AlgebraicGeometry.ProjChartGradedVeronese (veroneseAt veroneseAt_pow
   le_nonvanishingOpen_veroneseAt powCongr_app_toFun)
 open Stacks.AlgebraicGeometry.ProjTwistAwayPiece (sectionsTwistEquivGradedPiece
   coe_sectionsTwistEquivGradedPiece_degreeSection)
-open AlgebraicGeometry.ProjectiveSpectrum.Proj (degreeSection)
+open _root_.Stacks.AlgebraicGeometry.ProjectiveSpectrum.Proj (degreeSection)
 open Stacks.AlgebraicGeometry.ProjVeroneseRestrict (powVeroneseIso hom_app_inv_app)
 open Stacks.GradedLocalization (gradedPiece)
 open Stacks.NonvanishingOpen (nonvanishingOpen)

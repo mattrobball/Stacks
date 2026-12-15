@@ -60,15 +60,17 @@ neighborhood witnesses that.
 * [Stacks Project, Tag 0EMZ](https://stacks.math.columbia.edu/tag/0EMZ)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory IsLocalRing
+open _root_.CategoryTheory _root_.IsLocalRing
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
   (X : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u) (hX : IsAlgebraicSpace B S hS X)
   (x : points B S hS X)
 
@@ -97,9 +99,9 @@ theorem exists_isHenselization_etaleLocalRing (hDecent : IsDecentSpace B S hS X)
           (stalkToHenselianLocalRing B S hS X hX x hDecent U) =
         @algebraMap (U.scheme.left.obj.presheaf.stalk U.point : Type u)
           (etaleLocalRing B S hS X xbar : Type (u + 1)) _ _ algU ∧
-      @IsHenselization (U.scheme.left.obj.presheaf.stalk U.point : Type u) _ _ κsep _ _
+      @IsLocalRing.IsHenselization (U.scheme.left.obj.presheaf.stalk U.point : Type u) _ _ κsep _ _
         (etaleLocalRing B S hS X xbar : Type (u + 1)) _ _ algU ∧
-      @IsHenselization (henselianLocalRing B S hS X hX x hDecent : Type (u + 1)) _ _
+      @IsLocalRing.IsHenselization (henselianLocalRing B S hS X hX x hDecent : Type (u + 1)) _ _
         κsep _ algRes (etaleLocalRing B S hS X xbar : Type (u + 1)) _ _ alg := by
   let := henselianLocalRing_isLocalRing B S hS X hX x hDecent
   let := isLocalRing_etaleLocalRing B S hS X hX xbar
@@ -108,28 +110,28 @@ theorem exists_isHenselization_etaleLocalRing (hDecent : IsDecentSpace B S hS X)
     B S hS X hX U xbar hxbar κsep
   let := algU
   let := hSH
-  have hH : IsHenselization (U.scheme.left.obj.presheaf.stalk U.point : Type u)
+  have hH : IsLocalRing.IsHenselization (U.scheme.left.obj.presheaf.stalk U.point : Type u)
       (ResidueField (U.scheme.left.obj.presheaf.stalk U.point : Type u))
       (henselianLocalRing B S hS X hX x hDecent : Type (u + 1)) :=
     henselianLocalRing_isHenselization B S hS X hX x hDecent U
   let := hH
-  have hindH := IsHenselization.ind_etale
+  have hindH := IsLocalRing.IsHenselization.ind_etale
     (R := (U.scheme.left.obj.presheaf.stalk U.point : Type u))
     (L := ResidueField (U.scheme.left.obj.presheaf.stalk U.point : Type u))
     (Rh := (henselianLocalRing B S hS X hX x hDecent : Type (u + 1)))
-  have hindS := IsHenselization.ind_etale
+  have hindS := IsLocalRing.IsHenselization.ind_etale
     (R := (U.scheme.left.obj.presheaf.stalk U.point : Type u)) (L := κsep)
     (Rh := (etaleLocalRing B S hS X xbar : Type (u + 1)))
-  have hHen := IsHenselization.henselian
+  have hHen := IsLocalRing.IsHenselization.henselian
     (R := (U.scheme.left.obj.presheaf.stalk U.point : Type u)) (L := κsep)
     (Rh := (etaleLocalRing B S hS X xbar : Type (u + 1)))
   let := hHen
-  obtain ⟨e₀, he₀⟩ := IsHenselization.exists_residueFieldEquiv
+  obtain ⟨e₀, he₀⟩ := IsLocalRing.IsHenselization.exists_residueFieldEquiv
     (R := (U.scheme.left.obj.presheaf.stalk U.point : Type u))
     (L := ResidueField (U.scheme.left.obj.presheaf.stalk U.point : Type u))
     (Rh := (henselianLocalRing B S hS X hX x hDecent : Type (u + 1)))
   simp only [Algebra.algebraMap_self, RingHom.id_apply] at he₀
-  obtain ⟨e₁, he₁⟩ := IsHenselization.exists_residueFieldEquiv
+  obtain ⟨e₁, he₁⟩ := IsLocalRing.IsHenselization.exists_residueFieldEquiv
     (R := (U.scheme.left.obj.presheaf.stalk U.point : Type u)) (L := κsep)
     (Rh := (etaleLocalRing B S hS X xbar : Type (u + 1)))
   let algRes : Algebra (ResidueField
@@ -182,3 +184,4 @@ theorem exists_isHenselization_etaleLocalRing (hDecent : IsDecentSpace B S hS X)
 end AlgebraicGeometry.Space
 
 end
+end Stacks

@@ -58,8 +58,8 @@ being cocontinuous.
 -/
 
 attribute [local instance high]
-  AlgebraicGeometry.Scheme.hasSheafify_smallEtaleTopology
-  AlgebraicGeometry.Scheme.wEqualsLocallyBijective_smallEtaleTopology
+  Stacks.AlgebraicGeometry.Scheme.hasSheafify_smallEtaleTopology
+  Stacks.AlgebraicGeometry.Scheme.wEqualsLocallyBijective_smallEtaleTopology
 
 @[expose] public section
 
@@ -89,18 +89,18 @@ cocontinuous functor of sites given by composition with `W.left ↘ X`, evaluate
 object `𝟙 W.left` of the small étale site of `W.left`, whose image under that functor is `W`. -/
 def rightDerivedSectionsOverObjectIso (W : X.Etale) (n : ℕ) :
     (sheafToPresheaf X.smallEtaleTopology AddCommGrpCat.{max (u + 1) v} ⋙
-          (evaluation (X.Etale)ᵒᵖ AddCommGrpCat.{max (u + 1) v}).obj (op W)).rightDerived n ≅
+          (CategoryTheory.evaluation (X.Etale)ᵒᵖ AddCommGrpCat.{max (u + 1) v}).obj (op W)).rightDerived n ≅
       etaleRestriction.{u, v} (W.left ↘ X) ⋙
         (Sheaf.Γ W.left.smallEtaleTopology AddCommGrpCat.{max (u + 1) v}).rightDerived n :=
   letI T : W.left.Etale := Scheme.Etale.mk (𝟙 W.left)
   letI hT : IsTerminal T := MorphismProperty.Over.mkIdTerminal _ _
-  letI e : (smallEtaleCompose (W.left ↘ X)).obj T ≅ W :=
+  letI e : (AlgebraicGeometry.Scheme.Etale.smallEtaleCompose (W.left ↘ X)).obj T ≅ W :=
     MorphismProperty.Over.isoMk (Iso.refl _) rfl
   Stacks.Cohomology.CompositeRightDerived.rightDerivedNatIso
       (Functor.isoWhiskerLeft (sheafToPresheaf X.smallEtaleTopology AddCommGrpCat.{max (u + 1) v})
-        ((evaluation (X.Etale)ᵒᵖ AddCommGrpCat.{max (u + 1) v}).mapIso e.op)) n ≪≫
+        ((CategoryTheory.evaluation (X.Etale)ᵒᵖ AddCommGrpCat.{max (u + 1) v}).mapIso e.op)) n ≪≫
     (pushforwardRightDerivedSectionsIso AddCommGrpCat.{max (u + 1) v}
-        (smallEtaleCompose (W.left ↘ X)) n T).symm ≪≫
+        (AlgebraicGeometry.Scheme.Etale.smallEtaleCompose (W.left ↘ X)) n T).symm ≪≫
       Functor.isoWhiskerLeft (etaleRestriction.{u, v} (W.left ↘ X))
         (Stacks.Cohomology.CompositeRightDerived.rightDerivedNatIso
           ((sheafSectionsNatIsoEvaluation W.left.smallEtaleTopology
@@ -123,7 +123,7 @@ theorem exists_nsmul_eq_zero_rightDerived_sectionsOverObject (W : X.Etale)
     (F : Sheaf X.smallEtaleTopology AddCommGrpCat.{max (u + 1) v})
     (hF : Stacks.Torsion.torsionSheafProperty X.smallEtaleTopology F) (n : ℕ)
     (y : ((sheafToPresheaf X.smallEtaleTopology AddCommGrpCat.{max (u + 1) v} ⋙
-        (evaluation (X.Etale)ᵒᵖ AddCommGrpCat.{max (u + 1) v}).obj
+        (CategoryTheory.evaluation (X.Etale)ᵒᵖ AddCommGrpCat.{max (u + 1) v}).obj
           (op W)).rightDerived n).obj F) :
     ∃ k : ℕ, 0 < k ∧ k • y = 0 := by
   have := hc
@@ -131,7 +131,7 @@ theorem exists_nsmul_eq_zero_rightDerived_sectionsOverObject (W : X.Etale)
   have hres : Stacks.Torsion.torsionSheafProperty W.left.smallEtaleTopology
       ((etaleRestriction.{u, v} (W.left ↘ X)).obj F) :=
     Stacks.Torsion.torsionSheafProperty_sheafPushforwardContinuous
-      (smallEtaleCompose (W.left ↘ X)) F hF
+      (AlgebraicGeometry.Scheme.Etale.smallEtaleCompose (W.left ↘ X)) F hF
   have htor := etaleCohomology_isAddTorsion.{v} W.left
     ((etaleRestriction.{u, v} (W.left ↘ X)).obj F) hres n
   let ι := (rightDerivedSectionsOverObjectIso.{v} W n).app F

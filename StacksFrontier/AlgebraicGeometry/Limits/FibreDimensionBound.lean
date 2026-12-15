@@ -53,14 +53,16 @@ with the natural transformation, to the target limit cone.
 
 @[expose] public section
 
+namespace Stacks
 open CategoryTheory CategoryTheory.Limits
 
 universe u v w
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
-open Set Topology
-open Scheme.IdealSheafData
+open Set _root_.Topology
+open _root_.AlgebraicGeometry.Scheme.IdealSheafData
 
 private lemma exists_pointwise_dimension_gt_of_topologicalKrullDim_gt
     {Y : Type*} [TopologicalSpace Y] {d : ℕ}
@@ -126,14 +128,14 @@ private lemma topologicalKrullDimAt_le_of_isClosedEmbedding
   exact (Set.restrictPreimage_isClosedEmbedding V.val he).isInducing.topologicalKrullDim_le
 
 private lemma fiberDimensionAt_le_of_closedImmersion_over
-    {A B T : Scheme} (e : A ⟶ B) (u : A ⟶ T) (v : B ⟶ T)
-    [IsClosedImmersion e] (he : e ≫ v = u) (a : A) :
+    {A B T : AlgebraicGeometry.Scheme} (e : A ⟶ B) (u : A ⟶ T) (v : B ⟶ T)
+    [AlgebraicGeometry.IsClosedImmersion e] (he : e ≫ v = u) (a : A) :
     topologicalKrullDimAt (u.fiber (u a)) (u.asFiber a) ≤
       topologicalKrullDimAt (v.fiber (v (e a))) (v.asFiber (e a)) := by
   classical
   let Z : Set B := v ⁻¹' {v (e a)}
   have hcomm (b : A) : u b = v (e b) := by
-    simpa only [Scheme.Hom.comp_apply] using congrArg (fun q : A ⟶ T => q b) he.symm
+    simpa only [AlgebraicGeometry.Scheme.Hom.comp_apply] using congrArg (fun q : A ⟶ T => q b) he.symm
   have hset : u ⁻¹' {u a} = e ⁻¹' Z := by
     ext b
     change (u b = u a) ↔ (v (e b) = v (e a))
@@ -150,13 +152,13 @@ private lemma fiberDimensionAt_le_of_closedImmersion_over
     apply Subtype.ext
     change e (((Homeomorph.setCongr hset) ⟨a, rfl⟩).val) = _
     rw [hx]
-    simp [Z, Scheme.Hom.fiberHomeo_apply, Scheme.Hom.fiberι_asFiber]
+    simp [Z, AlgebraicGeometry.Scheme.Hom.fiberHomeo_apply, AlgebraicGeometry.Scheme.Hom.fiberι_asFiber]
   have hsourcept : (u.fiberHomeo (u a)) (u.asFiber a) = ⟨a, rfl⟩ := by
     apply Subtype.ext
-    simp [Scheme.Hom.asFiber]
+    simp [AlgebraicGeometry.Scheme.Hom.asFiber]
   have htargetpt : (v.fiberHomeo (v (e a))) (v.asFiber (e a)) = ⟨e a, rfl⟩ := by
     apply Subtype.ext
-    simp [Scheme.Hom.asFiber]
+    simp [AlgebraicGeometry.Scheme.Hom.asFiber]
   have hs : topologicalKrullDimAt (u.fiber (u a)) (u.asFiber a) =
       topologicalKrullDimAt (u ⁻¹' {u a}) ⟨a, rfl⟩ := by
     rw [← hsourcept]
@@ -171,35 +173,35 @@ private lemma fiberDimensionAt_le_of_closedImmersion_over
   exact topologicalKrullDimAt_le_of_isClosedEmbedding hE ⟨a, rfl⟩
 
 private lemma exists_max_idealSheafData_of_isNoetherian
-    {Y : Scheme.{u}} [IsNoetherian Y] (A : Set Y.IdealSheafData) (hA : A.Nonempty)
+    {Y : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsNoetherian Y] (A : Set Y.IdealSheafData) (hA : A.Nonempty)
     (hdir : ∀ I ∈ A, ∀ J ∈ A, ∃ K ∈ A, I ≤ K ∧ J ≤ K) :
     ∃ I ∈ A, ∀ J ∈ A, J ≤ I := by
   classical
   let 𝒰 := Y.affineCover.finiteSubcover
   let V : 𝒰.I₀ → Y.affineOpens := fun i =>
-    ⟨(𝒰.f i).opensRange, isAffineOpen_opensRange _⟩
+    ⟨(𝒰.f i).opensRange, AlgebraicGeometry.isAffineOpen_opensRange _⟩
   have hV : ⨆ i, (V i).val = ⊤ := by
-    simpa [V] using Scheme.OpenCover.iSup_opensRange 𝒰
+    simpa [V] using AlgebraicGeometry.Scheme.OpenCover.iSup_opensRange 𝒰
   let R : 𝒰.I₀ → Type u := fun i =>
-    ↑((PresheafedSpace.presheaf (SheafedSpace.toPresheafedSpace
-      (LocallyRingedSpace.toSheafedSpace (Scheme.toLocallyRingedSpace Y)))).obj
+    ↑((AlgebraicGeometry.PresheafedSpace.presheaf (AlgebraicGeometry.SheafedSpace.toPresheafedSpace
+      (AlgebraicGeometry.LocallyRingedSpace.toSheafedSpace (AlgebraicGeometry.Scheme.toLocallyRingedSpace Y)))).obj
         (Opposite.op (V i).val))
   let e : Y.IdealSheafData ↪o (∀ i, Ideal (R i)) := {
     toFun := fun I i => I.ideal (V i)
     inj' := by
       intro I J h
-      exact Scheme.IdealSheafData.ext_of_iSup_eq_top V hV (fun i => congrFun h i)
+      exact ext_of_iSup_eq_top V hV (fun i => congrFun h i)
     map_rel_iff' := by
       intro I J
       constructor
       · intro h
-        exact Scheme.IdealSheafData.le_of_iSup_eq_top V hV h
+        exact le_of_iSup_eq_top V hV h
       · intro h i
         exact h (V i)
   }
   have hR (i : 𝒰.I₀) : IsNoetherianRing (R i) := by
-    let : IsLocallyNoetherian Y := inferInstance
-    exact IsLocallyNoetherian.component_noetherian (V i)
+    let : AlgebraicGeometry.IsLocallyNoetherian Y := inferInstance
+    exact AlgebraicGeometry.IsLocallyNoetherian.component_noetherian (V i)
   let : ∀ i, IsNoetherianRing (R i) := hR
   have : Finite 𝒰.I₀ := inferInstance
   let : Fintype 𝒰.I₀ := Fintype.ofFinite 𝒰.I₀
@@ -228,9 +230,9 @@ private lemma exists_max_idealSheafData_of_isNoetherian
 
 private lemma isIso_projection_of_noetherian_closed_diagram
     {I : Type u} [Category.{u} I] [IsCofiltered I]
-    (D : I ⥤ Scheme.{u})
-    [∀ {i j : I} (f : i ⟶ j), IsClosedImmersion (D.map f)]
-    (c : Cone D) (hc : IsLimit c) (i : I) [IsNoetherian (D.obj i)] :
+    (D : I ⥤ AlgebraicGeometry.Scheme.{u})
+    [∀ {i j : I} (f : i ⟶ j), AlgebraicGeometry.IsClosedImmersion (D.map f)]
+    (c : Cone D) (hc : IsLimit c) (i : I) [AlgebraicGeometry.IsNoetherian (D.obj i)] :
     ∃ j : I, IsIso (c.π.app j) := by
   classical
   let A : Set (D.obj i).IdealSheafData :=
@@ -258,13 +260,13 @@ private lemma isIso_projection_of_noetherian_closed_diagram
     have hge : (D.map (g ≫ f)).ker ≤ (D.map f).ker := by
       rw [← hKf]
       exact hmax _ ⟨k, g ≫ f, rfl⟩
-    exact IsClosedImmersion.isIso_of_ker_eq
+    exact AlgebraicGeometry.IsClosedImmersion.isIso_of_ker_eq
       (D.map (g ≫ f)) (D.map f) (D.map g)
       (D.map_comp g f).symm (le_antisymm hge hle)
   exact ⟨j, hconst.isIso_π_of_isLimit hc⟩
 
 /-- If the target of a morphism is a single point, each fibre is homeomorphic to the source. -/
-private lemma exists_homeomorph_fiber_of_subsingleton {A B : Scheme.{u}} (h : A ⟶ B)
+private lemma exists_homeomorph_fiber_of_subsingleton {A B : AlgebraicGeometry.Scheme.{u}} (h : A ⟶ B)
     [Subsingleton B] (b : B) : ∃ e : h.fiber b ≃ₜ A, ∀ x, e x = h.fiberι b x := by
   have heq : h ⁻¹' {b} = Set.univ := by
     ext x
@@ -274,7 +276,7 @@ private lemma exists_homeomorph_fiber_of_subsingleton {A B : Scheme.{u}} (h : A 
     fun x => rfl⟩
 
 private lemma topologicalKrullDimAt_eq_fiber_of_subsingleton
-    {A B : Scheme.{u}} (h : A ⟶ B) [Subsingleton B] (a : A) :
+    {A B : AlgebraicGeometry.Scheme.{u}} (h : A ⟶ B) [Subsingleton B] (a : A) :
     topologicalKrullDimAt A a =
       topologicalKrullDimAt (h.fiber (h a)) (h.asFiber a) := by
   obtain ⟨e, he⟩ := exists_homeomorph_fiber_of_subsingleton h (h a)
@@ -283,8 +285,8 @@ private lemma topologicalKrullDimAt_eq_fiber_of_subsingleton
     (topologicalKrullDimAt_eq_of_homeomorph e (h.asFiber a)).symm
 
 private noncomputable def pullbackDiagramAlongLimitMap
-    {I : Type u} [Category.{u} I] {F S : I ⥤ Scheme.{u}} (g : F ⟶ S)
-    (cS : Cone S) (T : Scheme.{u}) (t : T ⟶ cS.pt)
+    {I : Type u} [Category.{u} I] {F S : I ⥤ AlgebraicGeometry.Scheme.{u}} (g : F ⟶ S)
+    (cS : Cone S) (T : AlgebraicGeometry.Scheme.{u}) (t : T ⟶ cS.pt)
     [∀ i, HasPullback (g.app i) (t ≫ cS.π.app i)]
     {i j : I} (h : i ⟶ j) :
     pullback (g.app i) (t ≫ cS.π.app i) ⟶ pullback (g.app j) (t ≫ cS.π.app j) :=
@@ -306,8 +308,8 @@ private noncomputable def pullbackDiagramAlongLimitMap
             (t ≫ cS.π.app j) := by simp [Category.assoc, cS.w h])
 
 private lemma pullbackDiagramAlongLimitMap_fst
-    {I : Type u} [Category.{u} I] {F S : I ⥤ Scheme.{u}} (g : F ⟶ S)
-    (cS : Cone S) (T : Scheme.{u}) (t : T ⟶ cS.pt)
+    {I : Type u} [Category.{u} I] {F S : I ⥤ AlgebraicGeometry.Scheme.{u}} (g : F ⟶ S)
+    (cS : Cone S) (T : AlgebraicGeometry.Scheme.{u}) (t : T ⟶ cS.pt)
     [∀ i, HasPullback (g.app i) (t ≫ cS.π.app i)]
     {i j : I} (h : i ⟶ j) :
     pullbackDiagramAlongLimitMap g cS T t h ≫
@@ -316,8 +318,8 @@ private lemma pullbackDiagramAlongLimitMap_fst
   pullback.lift_fst _ _ _
 
 private lemma pullbackDiagramAlongLimitMap_snd
-    {I : Type u} [Category.{u} I] {F S : I ⥤ Scheme.{u}} (g : F ⟶ S)
-    (cS : Cone S) (T : Scheme.{u}) (t : T ⟶ cS.pt)
+    {I : Type u} [Category.{u} I] {F S : I ⥤ AlgebraicGeometry.Scheme.{u}} (g : F ⟶ S)
+    (cS : Cone S) (T : AlgebraicGeometry.Scheme.{u}) (t : T ⟶ cS.pt)
     [∀ i, HasPullback (g.app i) (t ≫ cS.π.app i)]
     {i j : I} (h : i ⟶ j) :
     pullbackDiagramAlongLimitMap g cS T t h ≫
@@ -326,9 +328,9 @@ private lemma pullbackDiagramAlongLimitMap_snd
   pullback.lift_snd _ _ _
 
 private noncomputable def pullbackDiagramAlongLimit
-    {I : Type u} [Category.{u} I] {F S : I ⥤ Scheme.{u}} (g : F ⟶ S)
-    (cS : Cone S) (T : Scheme.{u}) (t : T ⟶ cS.pt)
-    [∀ i, HasPullback (g.app i) (t ≫ cS.π.app i)] : I ⥤ Scheme.{u} where
+    {I : Type u} [Category.{u} I] {F S : I ⥤ AlgebraicGeometry.Scheme.{u}} (g : F ⟶ S)
+    (cS : Cone S) (T : AlgebraicGeometry.Scheme.{u}) (t : T ⟶ cS.pt)
+    [∀ i, HasPullback (g.app i) (t ≫ cS.π.app i)] : I ⥤ AlgebraicGeometry.Scheme.{u} where
   obj i := pullback (g.app i) (t ≫ cS.π.app i)
   map h := pullbackDiagramAlongLimitMap g cS T t h
   map_id i := by
@@ -375,8 +377,8 @@ private noncomputable def pullbackDiagramAlongLimit
         _ = _ := by simp [Category.assoc]
 
 private lemma pullbackDiagramAlongLimit_fst
-    {I : Type u} [Category.{u} I] {F S : I ⥤ Scheme.{u}} (g : F ⟶ S)
-    (cS : Cone S) (T : Scheme.{u}) (t : T ⟶ cS.pt)
+    {I : Type u} [Category.{u} I] {F S : I ⥤ AlgebraicGeometry.Scheme.{u}} (g : F ⟶ S)
+    (cS : Cone S) (T : AlgebraicGeometry.Scheme.{u}) (t : T ⟶ cS.pt)
     [∀ i, HasPullback (g.app i) (t ≫ cS.π.app i)]
     {i j : I} (h : i ⟶ j) :
     (pullbackDiagramAlongLimit g cS T t).map h ≫
@@ -385,8 +387,8 @@ private lemma pullbackDiagramAlongLimit_fst
   pullbackDiagramAlongLimitMap_fst g cS T t h
 
 private lemma pullbackDiagramAlongLimit_snd
-    {I : Type u} [Category.{u} I] {F S : I ⥤ Scheme.{u}} (g : F ⟶ S)
-    (cS : Cone S) (T : Scheme.{u}) (t : T ⟶ cS.pt)
+    {I : Type u} [Category.{u} I] {F S : I ⥤ AlgebraicGeometry.Scheme.{u}} (g : F ⟶ S)
+    (cS : Cone S) (T : AlgebraicGeometry.Scheme.{u}) (t : T ⟶ cS.pt)
     [∀ i, HasPullback (g.app i) (t ≫ cS.π.app i)]
     {i j : I} (h : i ⟶ j) :
     (pullbackDiagramAlongLimit g cS T t).map h ≫
@@ -395,9 +397,9 @@ private lemma pullbackDiagramAlongLimit_snd
   pullbackDiagramAlongLimitMap_snd g cS T t h
 
 private noncomputable def pullbackConeAlongLimit
-    {I : Type u} [Category.{u} I] {F S : I ⥤ Scheme.{u}} (g : F ⟶ S)
+    {I : Type u} [Category.{u} I] {F S : I ⥤ AlgebraicGeometry.Scheme.{u}} (g : F ⟶ S)
     (cF : Cone F) (_hcF : IsLimit cF) (cS : Cone S) (hcS : IsLimit cS)
-    (T : Scheme.{u}) (t : T ⟶ cS.pt)
+    (T : AlgebraicGeometry.Scheme.{u}) (t : T ⟶ cS.pt)
     [∀ i, HasPullback (g.app i) (t ≫ cS.π.app i)] :
     Cone (pullbackDiagramAlongLimit g cS T t) := by
   let f₀ := hcS.lift ((Cone.postcompose g).obj cF)
@@ -442,9 +444,9 @@ private noncomputable def pullbackConeAlongLimit
 
 private noncomputable def isLimit_pullbackConeAlongLimit
     {I : Type u} [Category.{u} I] [IsCofiltered I]
-    {F S : I ⥤ Scheme.{u}} (g : F ⟶ S)
+    {F S : I ⥤ AlgebraicGeometry.Scheme.{u}} (g : F ⟶ S)
     (cF : Cone F) (hcF : IsLimit cF) (cS : Cone S) (hcS : IsLimit cS)
-    (T : Scheme.{u}) (t : T ⟶ cS.pt)
+    (T : AlgebraicGeometry.Scheme.{u}) (t : T ⟶ cS.pt)
     [∀ i, HasPullback (g.app i) (t ≫ cS.π.app i)] :
     IsLimit (pullbackConeAlongLimit g cF hcF cS hcS T t) := by
   classical
@@ -586,13 +588,13 @@ private noncomputable def isLimit_pullbackConeAlongLimit
         _ = _ := (pullback.lift_snd _ _ _).symm
 
 private lemma isClosedImmersion_pullbackDiagramAlongLimit_map
-    {I : Type u} [Category.{u} I] {X S : I ⥤ Scheme.{u}} (f : X ⟶ S)
-    (cS : Cone S) (T : Scheme.{u}) (t : T ⟶ cS.pt)
+    {I : Type u} [Category.{u} I] {X S : I ⥤ AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S)
+    (cS : Cone S) (T : AlgebraicGeometry.Scheme.{u}) (t : T ⟶ cS.pt)
     [∀ i, HasPullback (f.app i) (t ≫ cS.π.app i)]
     [∀ {i j : I} (g : i ⟶ j),
-      IsClosedImmersion (pullback.lift (X.map g) (f.app i) (f.naturality g))]
+      AlgebraicGeometry.IsClosedImmersion (pullback.lift (X.map g) (f.app i) (f.naturality g))]
     {i j : I} (g : i ⟶ j) :
-    IsClosedImmersion ((pullbackDiagramAlongLimit f cS T t).map g) := by
+    AlgebraicGeometry.IsClosedImmersion ((pullbackDiagramAlongLimit f cS T t).map g) := by
   classical
   let ti := t ≫ cS.π.app i
   let tj := t ≫ cS.π.app j
@@ -642,18 +644,18 @@ private lemma isClosedImmersion_pullbackDiagramAlongLimit_map
           (pullbackDiagramAlongLimitMap_snd f cS T t g)
     exact hs.of_right hp hright.flip
   exact MorphismProperty.IsStableUnderBaseChange.of_isPullback
-    (P := @IsClosedImmersion) hleft.flip inferInstance
+    (P := @AlgebraicGeometry.IsClosedImmersion) hleft.flip inferInstance
 
 /-- The case of `exists_forall_topologicalKrullDim_fiber_le_of_isLimit_of_essentiallySmall`
 where the index category is literally small: `I : Type u` with morphisms in `Type u`. -/
 private lemma exists_forall_topologicalKrullDim_fiber_le_of_isLimit_small
     {I : Type u} [Category.{u} I] [IsCofiltered I]
-    (X S : I ⥤ Scheme.{u}) (f : X ⟶ S)
-    [∀ {i j : I} (g : i ⟶ j), IsAffineHom (S.map g)]
+    (X S : I ⥤ AlgebraicGeometry.Scheme.{u}) (f : X ⟶ S)
+    [∀ {i j : I} (g : i ⟶ j), AlgebraicGeometry.IsAffineHom (S.map g)]
     [∀ i : I, CompactSpace (S.obj i)] [∀ i : I, QuasiSeparatedSpace (S.obj i)]
-    [∀ i : I, LocallyOfFiniteType (f.app i)] [∀ i : I, QuasiCompact (f.app i)]
+    [∀ i : I, AlgebraicGeometry.LocallyOfFiniteType (f.app i)] [∀ i : I, AlgebraicGeometry.QuasiCompact (f.app i)]
     [∀ {i j : I} (g : i ⟶ j),
-      IsClosedImmersion (pullback.lift (X.map g) (f.app i) (f.naturality g))]
+      AlgebraicGeometry.IsClosedImmersion (pullback.lift (X.map g) (f.app i) (f.naturality g))]
     (cX : Cone X) (hcX : IsLimit cX) (cS : Cone S) (hcS : IsLimit cS) (d : ℕ)
     (hdim : ∀ s : cS.pt,
       topologicalKrullDim
@@ -664,23 +666,23 @@ private lemma exists_forall_topologicalKrullDim_fiber_le_of_isLimit_small
   by_contra hresult
   push Not at hresult
   let fLimit := hcS.lift ((Cone.postcompose f).obj cX)
-  have htrans {i j : I} (g : i ⟶ j) : IsAffineHom (X.map g) := by
-    let : MorphismProperty.IsStableUnderBaseChange (P := @IsAffineHom) := inferInstance
-    let : MorphismProperty.IsStableUnderBaseChangeAlong (P := @IsAffineHom) (f.app j) :=
+  have htrans {i j : I} (g : i ⟶ j) : AlgebraicGeometry.IsAffineHom (X.map g) := by
+    let : MorphismProperty.IsStableUnderBaseChange (P := @AlgebraicGeometry.IsAffineHom) := inferInstance
+    let : MorphismProperty.IsStableUnderBaseChangeAlong (P := @AlgebraicGeometry.IsAffineHom) (f.app j) :=
       ⟨fun pb h =>
-        (inferInstance : MorphismProperty.IsStableUnderBaseChange (P := @IsAffineHom))
+        (inferInstance : MorphismProperty.IsStableUnderBaseChange (P := @AlgebraicGeometry.IsAffineHom))
           |>.of_isPullback pb h⟩
     let e := pullback.lift (X.map g) (f.app i) (f.naturality g)
-    have : IsAffineHom e := inferInstance
-    have hp : IsAffineHom (pullback.fst (f.app j) (S.map g)) :=
-      MorphismProperty.pullback_fst (P := @IsAffineHom) (f.app j) (S.map g)
-        (inferInstance : IsAffineHom (S.map g))
+    have : AlgebraicGeometry.IsAffineHom e := inferInstance
+    have hp : AlgebraicGeometry.IsAffineHom (pullback.fst (f.app j) (S.map g)) :=
+      MorphismProperty.pullback_fst (P := @AlgebraicGeometry.IsAffineHom) (f.app j) (S.map g)
+        (inferInstance : AlgebraicGeometry.IsAffineHom (S.map g))
     have he : e ≫ pullback.fst (f.app j) (S.map g) = X.map g :=
       pullback.lift_fst _ _ _
     rw [← he]
     infer_instance
   have hcompact (i : I) : CompactSpace (X.obj i) :=
-    QuasiCompact.compactSpace_of_compactSpace (f.app i)
+    AlgebraicGeometry.QuasiCompact.compactSpace_of_compactSpace (f.app i)
   have hbad_closed (i : I) : IsClosed
       {x : X.obj i | ¬ topologicalKrullDimAt ((f.app i).fiber (f.app i x))
           ((f.app i).asFiber x) ≤ (d : WithBot ℕ∞)} := by
@@ -708,7 +710,7 @@ private lemma exists_forall_topologicalKrullDim_fiber_le_of_isLimit_small
         dsimp [e]
         exact pullback.lift_fst _ _ _
       have h := congrArg (fun q : X.obj i ⟶ X.obj j => q x) hcomp
-      simpa only [Scheme.Hom.comp_apply] using h
+      simpa only [AlgebraicGeometry.Scheme.Hom.comp_apply] using h
     have heq' : topologicalKrullDimAt ((f.app j).fiber ((f.app j) (X.map g x)))
         ((f.app j).asFiber (X.map g x)) =
         topologicalKrullDimAt (p.fiber (p (e x))) (p.asFiber (e x)) := by
@@ -738,46 +740,46 @@ private lemma exists_forall_topologicalKrullDim_fiber_le_of_isLimit_small
       cases hfy
       have hpoint : (f.app i).asFiber y = x := by
         apply (f.app i).fiberι ((f.app i) y) |>.isEmbedding.injective
-        rw [Scheme.Hom.fiberι_asFiber]
+        rw [AlgebraicGeometry.Scheme.Hom.fiberι_asFiber]
         exact hydef.symm
       rw [hpoint]
       exact not_le_of_gt hx
     exact hybad
-  let : ∀ {i j : I} (g : i ⟶ j), IsAffineHom (X.map g) :=
+  let : ∀ {i j : I} (g : i ⟶ j), AlgebraicGeometry.IsAffineHom (X.map g) :=
     fun {_ _} g => htrans g
-  obtain ⟨z, hz⟩ := exists_mem_of_isClosed_of_nonempty X cX hcX
+  obtain ⟨z, hz⟩ := AlgebraicGeometry.exists_mem_of_isClosed_of_nonempty X cX hcX
     (fun i => {x : X.obj i | ¬ topologicalKrullDimAt
       ((f.app i).fiber (f.app i x)) ((f.app i).asFiber x) ≤ (d : WithBot ℕ∞)})
     hbad_closed hbad_ne (fun i => (hbad_closed i).isCompact) (fun g => hbad_maps _ _ g)
   let s : cS.pt := fLimit z
-  let T : Scheme.{u} := Spec (cS.pt.residueField s)
+  let T : AlgebraicGeometry.Scheme.{u} := AlgebraicGeometry.Spec (cS.pt.residueField s)
   let t : T ⟶ cS.pt := cS.pt.fromSpecResidueField s
   let D := pullbackDiagramAlongLimit f cS T t
   let c := pullbackConeAlongLimit f cX hcX cS hcS T t
   have hc : IsLimit c := isLimit_pullbackConeAlongLimit f cX hcX cS hcS T t
-  have hclosed : ∀ {i j : I} (g : i ⟶ j), IsClosedImmersion (D.map g) := by
+  have hclosed : ∀ {i j : I} (g : i ⟶ j), AlgebraicGeometry.IsClosedImmersion (D.map g) := by
     intro i j g
     exact isClosedImmersion_pullbackDiagramAlongLimit_map f cS T t g
-  let : ∀ {i j : I} (g : i ⟶ j), IsClosedImmersion (D.map g) :=
+  let : ∀ {i j : I} (g : i ⟶ j), AlgebraicGeometry.IsClosedImmersion (D.map g) :=
     fun {_ _} g => hclosed g
   let i : I := Classical.choice (IsCofiltered.nonempty : Nonempty I)
-  have hnoeth : IsNoetherian (D.obj i) := by
+  have hnoeth : AlgebraicGeometry.IsNoetherian (D.obj i) := by
     let q : D.obj i ⟶ T := pullback.snd (f.app i) (t ≫ cS.π.app i)
-    have : IsLocallyNoetherian (D.obj i) := by
-      change IsLocallyNoetherian (pullback (f.app i) (t ≫ cS.π.app i))
+    have : AlgebraicGeometry.IsLocallyNoetherian (D.obj i) := by
+      change AlgebraicGeometry.IsLocallyNoetherian (pullback (f.app i) (t ≫ cS.π.app i))
       infer_instance
-    have : QuasiCompact q := by
+    have : AlgebraicGeometry.QuasiCompact q := by
       dsimp [q]
       let : MorphismProperty.IsStableUnderBaseChangeAlong
-          (P := @QuasiCompact) (t ≫ cS.π.app i) :=
+          (P := @AlgebraicGeometry.QuasiCompact) (t ≫ cS.π.app i) :=
         ⟨fun pb h =>
-          (inferInstance : MorphismProperty.IsStableUnderBaseChange (P := @QuasiCompact))
+          (inferInstance : MorphismProperty.IsStableUnderBaseChange (P := @AlgebraicGeometry.QuasiCompact))
             |>.of_isPullback pb h⟩
-      exact MorphismProperty.pullback_snd (P := @QuasiCompact)
+      exact MorphismProperty.pullback_snd (P := @AlgebraicGeometry.QuasiCompact)
         (f.app i) (t ≫ cS.π.app i) inferInstance
-    have : CompactSpace (D.obj i) := QuasiCompact.compactSpace_of_compactSpace q
+    have : CompactSpace (D.obj i) := AlgebraicGeometry.QuasiCompact.compactSpace_of_compactSpace q
     exact ⟨⟩
-  let : IsNoetherian (D.obj i) := hnoeth
+  let : AlgebraicGeometry.IsNoetherian (D.obj i) := hnoeth
   obtain ⟨j, hj⟩ := isIso_projection_of_noetherian_closed_diagram D c hc i
   let p : c.pt := (fLimit.asFiber z)
   have hproj (k : I) :
@@ -790,7 +792,7 @@ private lemma exists_forall_topologicalKrullDim_fiber_le_of_isLimit_small
     have hp := congrArg (fun q : c.pt ⟶ X.obj k => q p) hh
     change (pullback.fst (f.app k) (t ≫ cS.π.app k)) (c.π.app k p) =
       (cX.π.app k) ((fLimit.fiberι s) p) at hp
-    simpa [p, s, Scheme.Hom.fiberι_asFiber] using hp
+    simpa [p, s, AlgebraicGeometry.Scheme.Hom.fiberι_asFiber] using hp
   have hgt : (d : WithBot ℕ∞) <
       topologicalKrullDimAt (D.obj j) (c.π.app j p) := by
     have heq := (topologicalKrullDimAt_fiber_eq_of_isPullback
@@ -823,12 +825,12 @@ between inverse limits already holds at some stage. -/
 @[stacks 05M5]
 public lemma exists_forall_topologicalKrullDim_fiber_le_of_isLimit_of_essentiallySmall
     {I : Type v} [Category.{w} I] [IsCofiltered I] [EssentiallySmall.{u} I]
-    (X S : I ⥤ Scheme.{u}) (f : X ⟶ S)
-    [∀ {i j : I} (g : i ⟶ j), IsAffineHom (S.map g)]
+    (X S : I ⥤ AlgebraicGeometry.Scheme.{u}) (f : X ⟶ S)
+    [∀ {i j : I} (g : i ⟶ j), AlgebraicGeometry.IsAffineHom (S.map g)]
     [∀ i : I, CompactSpace (S.obj i)] [∀ i : I, QuasiSeparatedSpace (S.obj i)]
-    [∀ i : I, LocallyOfFiniteType (f.app i)] [∀ i : I, QuasiCompact (f.app i)]
+    [∀ i : I, AlgebraicGeometry.LocallyOfFiniteType (f.app i)] [∀ i : I, AlgebraicGeometry.QuasiCompact (f.app i)]
     [∀ {i j : I} (g : i ⟶ j),
-      IsClosedImmersion (pullback.lift (X.map g) (f.app i) (f.naturality g))]
+      AlgebraicGeometry.IsClosedImmersion (pullback.lift (X.map g) (f.app i) (f.naturality g))]
     (cX : Cone X) (hcX : IsLimit cX) (cS : Cone S) (hcS : IsLimit cS) (d : ℕ)
     (hdim : ∀ s : cS.pt,
       topologicalKrullDim
@@ -838,26 +840,26 @@ public lemma exists_forall_topologicalKrullDim_fiber_le_of_isLimit_of_essentiall
   classical
   let : IsCofiltered (SmallModel.{u} I) := .of_equivalence (equivSmallModel.{u} I)
   let e : SmallModel.{u} I ≌ I := (equivSmallModel.{u} I).symm
-  let X' : SmallModel.{u} I ⥤ Scheme.{u} := e.functor ⋙ X
-  let S' : SmallModel.{u} I ⥤ Scheme.{u} := e.functor ⋙ S
+  let X' : SmallModel.{u} I ⥤ AlgebraicGeometry.Scheme.{u} := e.functor ⋙ X
+  let S' : SmallModel.{u} I ⥤ AlgebraicGeometry.Scheme.{u} := e.functor ⋙ S
   let f' : X' ⟶ S' := Functor.whiskerLeft e.functor f
   let cX' : Cone X' := cX.whisker e.functor
   let cS' : Cone S' := cS.whisker e.functor
   have hcX' : IsLimit cX' := hcX.whiskerEquivalence e
   have hcS' : IsLimit cS' := hcS.whiskerEquivalence e
-  let : ∀ {i j : SmallModel.{u} I} (g : i ⟶ j), IsAffineHom (S'.map g) :=
-    fun {_ _} g => inferInstanceAs (IsAffineHom (S.map (e.functor.map g)))
+  let : ∀ {i j : SmallModel.{u} I} (g : i ⟶ j), AlgebraicGeometry.IsAffineHom (S'.map g) :=
+    fun {_ _} g => inferInstanceAs (AlgebraicGeometry.IsAffineHom (S.map (e.functor.map g)))
   let : ∀ i : SmallModel.{u} I, CompactSpace (S'.obj i) :=
     fun i => inferInstanceAs (CompactSpace (S.obj (e.functor.obj i)))
   let : ∀ i : SmallModel.{u} I, QuasiSeparatedSpace (S'.obj i) :=
     fun i => inferInstanceAs (QuasiSeparatedSpace (S.obj (e.functor.obj i)))
-  let : ∀ i : SmallModel.{u} I, LocallyOfFiniteType (f'.app i) :=
-    fun i => inferInstanceAs (LocallyOfFiniteType (f.app (e.functor.obj i)))
-  let : ∀ i : SmallModel.{u} I, QuasiCompact (f'.app i) :=
-    fun i => inferInstanceAs (QuasiCompact (f.app (e.functor.obj i)))
+  let : ∀ i : SmallModel.{u} I, AlgebraicGeometry.LocallyOfFiniteType (f'.app i) :=
+    fun i => inferInstanceAs (AlgebraicGeometry.LocallyOfFiniteType (f.app (e.functor.obj i)))
+  let : ∀ i : SmallModel.{u} I, AlgebraicGeometry.QuasiCompact (f'.app i) :=
+    fun i => inferInstanceAs (AlgebraicGeometry.QuasiCompact (f.app (e.functor.obj i)))
   let : ∀ {i j : SmallModel.{u} I} (g : i ⟶ j),
-      IsClosedImmersion (pullback.lift (X'.map g) (f'.app i) (f'.naturality g)) :=
-    fun {_ _} g => inferInstanceAs (IsClosedImmersion
+      AlgebraicGeometry.IsClosedImmersion (pullback.lift (X'.map g) (f'.app i) (f'.naturality g)) :=
+    fun {_ _} g => inferInstanceAs (AlgebraicGeometry.IsClosedImmersion
       (pullback.lift (X.map (e.functor.map g)) (f.app _) (f.naturality (e.functor.map g))))
   have hlift : hcS'.lift ((Cone.postcompose f').obj cX') =
       hcS.lift ((Cone.postcompose f).obj cX) := by
@@ -1014,16 +1016,16 @@ private noncomputable def stageStructure :
     exact (Polynomial.map_C _).symm
 
 /-- The inverse system of the spectra of the stage fields. -/
-private noncomputable def baseSystem : (Finset BigIndex.{u})ᵒᵖ ⥤ Scheme.{u} :=
-  stageFieldFunctor.op ⋙ Scheme.Spec
+private noncomputable def baseSystem : (Finset BigIndex.{u})ᵒᵖ ⥤ AlgebraicGeometry.Scheme.{u} :=
+  stageFieldFunctor.op ⋙ AlgebraicGeometry.Scheme.Spec
 
 /-- The inverse system of the affine lines over the stage fields. -/
-private noncomputable def sourceSystem : (Finset BigIndex.{u})ᵒᵖ ⥤ Scheme.{u} :=
-  (stageFieldFunctor ⋙ polynomialFunctor).op ⋙ Scheme.Spec
+private noncomputable def sourceSystem : (Finset BigIndex.{u})ᵒᵖ ⥤ AlgebraicGeometry.Scheme.{u} :=
+  (stageFieldFunctor ⋙ polynomialFunctor).op ⋙ AlgebraicGeometry.Scheme.Spec
 
 /-- The morphism of inverse systems: at each stage the affine line over the stage field. -/
 private noncomputable def systemMap : sourceSystem.{u} ⟶ baseSystem.{u} :=
-  Functor.whiskerRight (NatTrans.op stageStructure) Scheme.Spec
+  Functor.whiskerRight (NatTrans.op stageStructure) AlgebraicGeometry.Scheme.Spec
 
 /-- The variable `x_a` of the `T`-th stage field attached to a member `a` of `T`. -/
 private noncomputable def stageGen {T : Finset BigIndex.{u}} {a : BigIndex.{u}} (ha : a ∈ T) :
@@ -1049,21 +1051,21 @@ private lemma stageGen_injective {T : Finset BigIndex.{u}} {a b : BigIndex.{u}}
 /-- A compatible family of morphisms into the spectra of the stage fields forces the source to
 be empty: the images of the variables would give an injection of `Cardinal.{u}` into a
 `Type u`. -/
-private lemma isEmpty_of_compatible_family (W : Scheme.{u})
-    (π : ∀ T : Finset BigIndex.{u}, W ⟶ Spec (CommRingCat.of (StageField T)))
+private lemma isEmpty_of_compatible_family (W : AlgebraicGeometry.Scheme.{u})
+    (π : ∀ T : Finset BigIndex.{u}, W ⟶ AlgebraicGeometry.Spec (CommRingCat.of (StageField T)))
     (hπ : ∀ {T T' : Finset BigIndex.{u}} (h : T ≤ T'),
-      π T = π T' ≫ Spec.map (CommRingCat.ofHom (stageFieldMap h))) : IsEmpty W := by
+      π T = π T' ≫ AlgebraicGeometry.Spec.map (CommRingCat.ofHom (stageFieldMap h))) : IsEmpty W := by
   by_contra hne
   rw [not_isEmpty_iff] at hne
   have : Nonempty (⊤ : W.Opens) := ⟨⟨hne.some, trivial⟩⟩
-  have : Nontrivial Γ(W, ⊤) := Scheme.component_nontrivial W ⊤
+  have : Nontrivial Γ(W, ⊤) := AlgebraicGeometry.Scheme.component_nontrivial W ⊤
   let ψ : ∀ T : Finset BigIndex.{u}, CommRingCat.of (StageField T) ⟶ Γ(W, ⊤) := fun T =>
-    (Scheme.ΓSpecIso (CommRingCat.of (StageField T))).inv ≫ (π T).appTop
+    (AlgebraicGeometry.Scheme.ΓSpecIso (CommRingCat.of (StageField T))).inv ≫ (π T).appTop
   have hψ : ∀ {T T' : Finset BigIndex.{u}} (h : T ≤ T'),
       ψ T = CommRingCat.ofHom (stageFieldMap h) ≫ ψ T' := by
     intro T T' h
     dsimp only [ψ]
-    rw [hπ h, Scheme.Hom.comp_appTop, ← Category.assoc, ← Scheme.ΓSpecIso_inv_naturality,
+    rw [hπ h, AlgebraicGeometry.Scheme.Hom.comp_appTop, ← Category.assoc, ← AlgebraicGeometry.Scheme.ΓSpecIso_inv_naturality,
       Category.assoc]
   have hψinj : ∀ T : Finset BigIndex.{u}, Function.Injective (ψ T).hom :=
     fun T => RingHom.injective _
@@ -1096,39 +1098,39 @@ private lemma isEmpty_of_cone_baseSystem (c : Cone baseSystem.{u}) : IsEmpty c.p
 private noncomputable def baseCone : Cone baseSystem.{u} where
   pt := ∅
   π :=
-    { app := fun _ => IsInitial.to emptyIsInitial _
-      naturality := fun _ _ _ => IsInitial.hom_ext emptyIsInitial _ _ }
+    { app := fun _ => IsInitial.to AlgebraicGeometry.emptyIsInitial _
+      naturality := fun _ _ _ => IsInitial.hom_ext AlgebraicGeometry.emptyIsInitial _ _ }
 
 /-- The empty scheme is the limit of the system of stage fields. -/
 private noncomputable def isLimitBaseCone : IsLimit baseCone.{u} where
   lift s := by
     letI := isEmpty_of_cone_baseSystem s
-    exact IsInitial.to isInitialOfIsEmpty _
+    exact IsInitial.to AlgebraicGeometry.isInitialOfIsEmpty _
   fac s j := by
     let _ : IsEmpty s.pt := isEmpty_of_cone_baseSystem s
-    exact IsInitial.hom_ext isInitialOfIsEmpty _ _
+    exact IsInitial.hom_ext AlgebraicGeometry.isInitialOfIsEmpty _ _
   uniq s m _ := by
     let _ : IsEmpty s.pt := isEmpty_of_cone_baseSystem s
-    exact IsInitial.hom_ext isInitialOfIsEmpty _ _
+    exact IsInitial.hom_ext AlgebraicGeometry.isInitialOfIsEmpty _ _
 
 /-- The cone with empty vertex over the system of affine lines. -/
 private noncomputable def sourceCone : Cone sourceSystem.{u} where
   pt := ∅
   π :=
-    { app := fun _ => IsInitial.to emptyIsInitial _
-      naturality := fun _ _ _ => IsInitial.hom_ext emptyIsInitial _ _ }
+    { app := fun _ => IsInitial.to AlgebraicGeometry.emptyIsInitial _
+      naturality := fun _ _ _ => IsInitial.hom_ext AlgebraicGeometry.emptyIsInitial _ _ }
 
 /-- The empty scheme is the limit of the system of affine lines. -/
 private noncomputable def isLimitSourceCone : IsLimit sourceCone.{u} where
   lift s := by
     letI : IsEmpty s.pt := isEmpty_of_cone_baseSystem ((Cone.postcompose systemMap).obj s)
-    exact IsInitial.to isInitialOfIsEmpty _
+    exact IsInitial.to AlgebraicGeometry.isInitialOfIsEmpty _
   fac s j := by
     let _ : IsEmpty s.pt := isEmpty_of_cone_baseSystem ((Cone.postcompose systemMap).obj s)
-    exact IsInitial.hom_ext isInitialOfIsEmpty _ _
+    exact IsInitial.hom_ext AlgebraicGeometry.isInitialOfIsEmpty _ _
   uniq s m _ := by
     let _ : IsEmpty s.pt := isEmpty_of_cone_baseSystem ((Cone.postcompose systemMap).obj s)
-    exact IsInitial.hom_ext isInitialOfIsEmpty _ _
+    exact IsInitial.hom_ext AlgebraicGeometry.isInitialOfIsEmpty _ _
 
 /-- Adjoining a variable is a pushout square of commutative rings:
 `B[X] = A[X] ⊗[A] B` for any ring map `A → B`. -/
@@ -1191,33 +1193,33 @@ private lemma isPushout_stageStructure {T T' : Finset BigIndex.{u}} (h : T ≤ T
   isPushout_polynomial (stageFieldMap h)
 
 private instance isAffine_baseSystem_obj (i : (Finset BigIndex.{u})ᵒᵖ) :
-    IsAffine (baseSystem.obj i) :=
-  inferInstanceAs (IsAffine (Spec (CommRingCat.of (StageField i.unop))))
+    AlgebraicGeometry.IsAffine (baseSystem.obj i) :=
+  inferInstanceAs (AlgebraicGeometry.IsAffine (AlgebraicGeometry.Spec (CommRingCat.of (StageField i.unop))))
 
 private instance isAffine_sourceSystem_obj (i : (Finset BigIndex.{u})ᵒᵖ) :
-    IsAffine (sourceSystem.obj i) :=
-  inferInstanceAs (IsAffine (Spec (CommRingCat.of (Polynomial (StageField i.unop)))))
+    AlgebraicGeometry.IsAffine (sourceSystem.obj i) :=
+  inferInstanceAs (AlgebraicGeometry.IsAffine (AlgebraicGeometry.Spec (CommRingCat.of (Polynomial (StageField i.unop)))))
 
 private instance compactSpace_baseSystem_obj (i : (Finset BigIndex.{u})ᵒᵖ) :
     CompactSpace (baseSystem.obj i) :=
-  inferInstanceAs (CompactSpace ↥(Spec (CommRingCat.of (StageField i.unop))))
+  inferInstanceAs (CompactSpace ↥(AlgebraicGeometry.Spec (CommRingCat.of (StageField i.unop))))
 
 private instance quasiSeparatedSpace_baseSystem_obj (i : (Finset BigIndex.{u})ᵒᵖ) :
     QuasiSeparatedSpace (baseSystem.obj i) :=
-  inferInstanceAs (QuasiSeparatedSpace ↥(Spec (CommRingCat.of (StageField i.unop))))
+  inferInstanceAs (QuasiSeparatedSpace ↥(AlgebraicGeometry.Spec (CommRingCat.of (StageField i.unop))))
 
 private instance subsingleton_baseSystem_obj (i : (Finset BigIndex.{u})ᵒᵖ) :
     Subsingleton (baseSystem.obj i) :=
-  inferInstanceAs (Subsingleton ↥(Spec (CommRingCat.of (StageField i.unop))))
+  inferInstanceAs (Subsingleton ↥(AlgebraicGeometry.Spec (CommRingCat.of (StageField i.unop))))
 
 private instance nonempty_baseSystem_obj (i : (Finset BigIndex.{u})ᵒᵖ) :
     Nonempty (baseSystem.obj i) :=
-  inferInstanceAs (Nonempty ↥(Spec (CommRingCat.of (StageField i.unop))))
+  inferInstanceAs (Nonempty ↥(AlgebraicGeometry.Spec (CommRingCat.of (StageField i.unop))))
 
 private instance locallyOfFiniteType_systemMap_app (i : (Finset BigIndex.{u})ᵒᵖ) :
-    LocallyOfFiniteType (systemMap.app i) := by
-  change LocallyOfFiniteType (Spec.map (CommRingCat.ofHom (Polynomial.C (R := StageField i.unop))))
-  rw [HasRingHomProperty.Spec_iff (P := @LocallyOfFiniteType)]
+    AlgebraicGeometry.LocallyOfFiniteType (systemMap.app i) := by
+  change AlgebraicGeometry.LocallyOfFiniteType (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (Polynomial.C (R := StageField i.unop))))
+  rw [AlgebraicGeometry.HasRingHomProperty.Spec_iff (P := @AlgebraicGeometry.LocallyOfFiniteType)]
   change RingHom.FiniteType (Polynomial.C (R := StageField i.unop))
   rw [show (Polynomial.C (R := StageField i.unop)) =
       algebraMap (StageField i.unop) (Polynomial (StageField i.unop)) from rfl,
@@ -1225,17 +1227,17 @@ private instance locallyOfFiniteType_systemMap_app (i : (Finset BigIndex.{u})ᵒ
   infer_instance
 
 private instance quasiCompact_systemMap_app (i : (Finset BigIndex.{u})ᵒᵖ) :
-    QuasiCompact (systemMap.app i) := by
-  change QuasiCompact (Spec.map (CommRingCat.ofHom (Polynomial.C (R := StageField i.unop))))
+    AlgebraicGeometry.QuasiCompact (systemMap.app i) := by
+  change AlgebraicGeometry.QuasiCompact (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (Polynomial.C (R := StageField i.unop))))
   infer_instance
 
 /-- The transitions of the system of affine lines are cartesian over the base system. -/
 private lemma isPullback_systemMap {i j : (Finset BigIndex.{u})ᵒᵖ} (g : i ⟶ j) :
     IsPullback (sourceSystem.map g) (systemMap.app i) (systemMap.app j) (baseSystem.map g) :=
-  isPullback_SpecMap_of_isPushout _ _ _ _ (isPushout_stageStructure (leOfHom g.unop))
+  AlgebraicGeometry.isPullback_SpecMap_of_isPushout _ _ _ _ (isPushout_stageStructure (leOfHom g.unop))
 
 private instance isClosedImmersion_lift_systemMap {i j : (Finset BigIndex.{u})ᵒᵖ} (g : i ⟶ j) :
-    IsClosedImmersion
+    AlgebraicGeometry.IsClosedImmersion
       (pullback.lift (sourceSystem.map g) (systemMap.app i) (systemMap.naturality g)) := by
   have hp := isPullback_systemMap g
   have hlift : pullback.lift (sourceSystem.map g) (systemMap.app i) (systemMap.naturality g) =
@@ -1247,7 +1249,7 @@ private instance isClosedImmersion_lift_systemMap {i j : (Finset BigIndex.{u})�
   infer_instance
 
 /-- If the target of a morphism is a single point, each fibre is the whole source. -/
-private lemma topologicalKrullDim_fiber_of_subsingleton {X Y : Scheme.{u}} (f : X ⟶ Y)
+private lemma topologicalKrullDim_fiber_of_subsingleton {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y)
     [Subsingleton Y] (y : Y) :
     topologicalKrullDim (f.fiber y) = topologicalKrullDim X := by
   obtain ⟨e, -⟩ := exists_homeomorph_fiber_of_subsingleton f y
@@ -1257,10 +1259,10 @@ private lemma topologicalKrullDim_fiber_of_subsingleton {X Y : Scheme.{u}} (f : 
 private lemma topologicalKrullDim_fiber_fMor (i : (Finset BigIndex.{u})ᵒᵖ) (s : baseSystem.obj i) :
     topologicalKrullDim ((systemMap.app i).fiber s) = 1 := by
   rw [topologicalKrullDim_fiber_of_subsingleton]
-  have h1 : topologicalKrullDim ↥(Spec (CommRingCat.of (Polynomial (StageField i.unop)))) =
+  have h1 : topologicalKrullDim ↥(AlgebraicGeometry.Spec (CommRingCat.of (Polynomial (StageField i.unop)))) =
       ringKrullDim (Polynomial (StageField i.unop)) :=
     PrimeSpectrum.topologicalKrullDim_eq_ringKrullDim _
-  change topologicalKrullDim ↥(Spec (CommRingCat.of (Polynomial (StageField i.unop)))) = 1
+  change topologicalKrullDim ↥(AlgebraicGeometry.Spec (CommRingCat.of (Polynomial (StageField i.unop)))) = 1
   rw [h1, Polynomial.ringKrullDim_of_isNoetherianRing, ringKrullDim_eq_zero_of_field]
   rfl
 
@@ -1268,12 +1270,12 @@ private lemma topologicalKrullDim_fiber_fMor (i : (Finset BigIndex.{u})ᵒᵖ) (
 unrestricted.** -/
 public theorem not_exists_forall_topologicalKrullDim_fiber_le_of_isLimit :
     ¬ ∀ {I : Type (u + 1)} [Category.{u + 1} I] [IsCofiltered I]
-      (X S : I ⥤ Scheme.{u}) (f : X ⟶ S)
-      [∀ {i j : I} (g : i ⟶ j), IsAffineHom (S.map g)]
+      (X S : I ⥤ AlgebraicGeometry.Scheme.{u}) (f : X ⟶ S)
+      [∀ {i j : I} (g : i ⟶ j), AlgebraicGeometry.IsAffineHom (S.map g)]
       [∀ i : I, CompactSpace (S.obj i)] [∀ i : I, QuasiSeparatedSpace (S.obj i)]
-      [∀ i : I, LocallyOfFiniteType (f.app i)] [∀ i : I, QuasiCompact (f.app i)]
+      [∀ i : I, AlgebraicGeometry.LocallyOfFiniteType (f.app i)] [∀ i : I, AlgebraicGeometry.QuasiCompact (f.app i)]
       [∀ {i j : I} (g : i ⟶ j),
-        IsClosedImmersion (pullback.lift (X.map g) (f.app i) (f.naturality g))]
+        AlgebraicGeometry.IsClosedImmersion (pullback.lift (X.map g) (f.app i) (f.naturality g))]
       (cX : Cone X) (_ : IsLimit cX) (cS : Cone S) (hcS : IsLimit cS) (d : ℕ),
       (∀ s : cS.pt, topologicalKrullDim
           ((hcS.lift ((Cone.postcompose f).obj cX)).fiber s) ≤ (d : WithBot ℕ∞)) →
@@ -1289,3 +1291,4 @@ public theorem not_exists_forall_topologicalKrullDim_fiber_le_of_isLimit :
   norm_num at h1
 
 end AlgebraicGeometry
+end Stacks

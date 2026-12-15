@@ -68,7 +68,7 @@ open Stacks.RelativeSpec.AlgebraSheaf (multiplication unitModuleMap)
 
 attribute [local instance] AlgebraicGeometry.monoidalOfScheme
 
-variable {X Z : Scheme.{u}} {i : Z ⟶ X} [IsClosedImmersion i] {A : FiniteEtaleOver Z}
+variable {X Z : Scheme.{u}} {i : Z ⟶ X} [IsClosedImmersion i] {A : AlgebraicGeometry.FiniteEtaleOver Z}
   {V : X.Opens} {hV : Set.range i.base ⊆ V} {G : V.toScheme.Modules} [G.IsQuasicoherent]
   (D : FormalDatum i A V hV G)
 
@@ -170,7 +170,7 @@ transitions. -/
 theorem mulFamily_step (n : ℕ) :
     D.mulFamily (n + 1) ≫ openModuleStep i A V hV n = D.mulFamily n := by
   have h1' := multiplication_comp_underlyingModuleMap_tensorHom
-    (AdicFiniteAlgebra.pushforwardAlgebraHomOfEq (toOpen i A V hV n) (toOpen i A V hV (n + 1))
+    (AlgebraicGeometry.AdicFiniteAlgebra.pushforwardAlgebraHomOfEq (toOpen i A V hV n) (toOpen i A V hV (n + 1))
       (step i A n) (step_toOpen i A V hV n))
   have h2 : (D.p (n + 1) ⊗ₘ D.p (n + 1)) ≫ (openModuleStep i A V hV n ⊗ₘ openModuleStep i A V hV n)
       = (D.p n ⊗ₘ D.p n) :=
@@ -490,9 +490,9 @@ condition (4) of [Stacks, Tag 0EK2] for all pairs of finite locally free modules
 an open `W` of `V` containing the closed subscheme and a commutative unital algebra structure on
 `𝒢|_W` for which `nearMap` at `n = 0` is unital and multiplicative. -/
 public theorem exists_algebraData
-    (hFF : ∀ E F : V.toScheme.Modules, SheafOfModules.IsFiniteLocallyFree.{u, u, u} E →
-      SheafOfModules.IsFiniteLocallyFree.{u, u, u} F → (nbhdTower i V hV).IsHomsComplete E F)
-    (hG : SheafOfModules.IsFiniteLocallyFree.{u, u, u} G) :
+    (hFF : ∀ E F : V.toScheme.Modules, AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFree.{u, u, u} E →
+      AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFree.{u, u, u} F → (nbhdTower i V hV).IsHomsComplete E F)
+    (hG : AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFree.{u, u, u} G) :
     ∃ (W : V.toScheme.Opens) (hW : (nbhdTower i V hV).support ⊆ W)
       (d : ModuleAlgebraData ((Scheme.Modules.pullback W.ι).obj G)),
       (∀ U : W.toScheme.Opensᵒᵖ, (D.nearMap hW 0).val.app U (d.unit.val.app U

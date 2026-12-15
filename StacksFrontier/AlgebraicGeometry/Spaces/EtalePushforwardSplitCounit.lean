@@ -52,15 +52,17 @@ fibre square of `f` with itself and `Δ : X ⟶ X ×_Y X` its relative diagonal.
 * [Stacks Project, Tag 03HL](https://stacks.math.columbia.edu/tag/03HL)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
   {X Y : AlgebraicSpaces B S hS}
 
 /-! ### The fibre square of a morphism with itself -/
@@ -234,10 +236,11 @@ noncomputable def counitSplitEpiOfDiagonalShriekIso (f : X ⟶ Y)
   have : shriek.Full := Functor.Full.of_iso θ.symm
   have : shriek.Faithful := Functor.Faithful.of_iso θ.symm
   counitSplitEpiOfSplitEpiDiagonalUnit B S hS f het F
-    (Adjunction.Triple.splitEpiUnitOfIso
+    (CategoryTheory.Adjunction.Triple.splitEpiUnitOfIso
       { adj₁ := adjShriek
         adj₂ := modulePullbackAdjunction B S hS (selfFibreDiagonal B S hS f) } θ _)
 
 end AlgebraicGeometry.Space
 
 end
+end Stacks

@@ -58,9 +58,10 @@ of the site.
 * [Stacks Project, Tag 043K](https://stacks.math.columbia.edu/tag/043K)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.CategoryTheory.Limits
 open scoped CategoryTheory.MonObj
 
 universe u
@@ -236,3 +237,4 @@ theorem rootsOfUnitySpacePoints_naturality [Fact (0 < n)]
 end AlgebraicGeometry.Space
 
 end
+end Stacks

@@ -58,9 +58,10 @@ universe.
 * [Stacks Project, Tag 00OP](https://stacks.math.columbia.edu/tag/00OP)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 attribute [local instance] HasDerivedCategory.standard
 
@@ -157,7 +158,7 @@ theorem isZero_homology_of_lt_neg_ringKrullDim
     rw [Module.supportDim_eq_of_equiv (ULift.moduleEquiv (R := A) (M := A)),
       Module.supportDim_self_eq_ringKrullDim, hd]
   by_contra hcon
-  have hExt : Nontrivial (DerivedCategory.Ext
+  have hExt : Nontrivial (CategoryTheory.DerivedCategory.Ext
       ((DerivedCategory.singleFunctor (ModuleCat.{u} A) 0).obj
         (ModuleCat.of A (ULift.{u} A))) K i) :=
     (extFromUliftRing.{u, u} K i).toEquiv.nontrivial_congr.mpr
@@ -459,3 +460,4 @@ theorem PolynomialPresentation.upperShriekFunctor_localization_isNormalizedDuali
 end Dualizing
 
 end
+end Stacks

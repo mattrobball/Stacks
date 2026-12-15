@@ -169,7 +169,7 @@ theorem baseChangeIsSheaf (hsheaf : BaseChangeIsSheaf.{max t r₂} R hO) :
     BaseChangeIsSheaf.{max t r₁} R' hO' := by
   intro U' N'
   let : (Over.post (X := U') e.inverse).IsContinuous (K.over U') (J.over (e.inverse.obj U')) :=
-    Functor.isContinuous_overPost K J e.inverse U'
+    CategoryTheory.Functor.isContinuous_overPost K J e.inverse U'
   let : (Over.postEquiv U' e.symm).symm.inverse.IsContinuous (K.over U')
       (J.over (e.inverse.obj U')) := inferInstanceAs
     ((Over.post (X := U') e.inverse).IsContinuous (K.over U') (J.over (e.inverse.obj U')))
@@ -196,10 +196,10 @@ theorem baseChangeAcyclic (hsheaf : BaseChangeIsSheaf.{max t r₂} R hO)
   let : e.symm.inverse.IsContinuous J K := inferInstanceAs (e.functor.IsContinuous J K)
   let : (Over.postEquiv U' e.symm).symm.inverse.IsContinuous (K.over U')
       (J.over (e.inverse.obj U')) :=
-    Over.postEquivFunctorIsContinuous (J := K) (K := J) e.symm U'
+    CategoryTheory.Over.postEquivFunctorIsContinuous (J := K) (K := J) e.symm U'
   let : (Over.postEquiv U' e.symm).symm.functor.IsContinuous (J.over (e.inverse.obj U'))
       (K.over U') :=
-    Over.postEquivInverseIsContinuous (J := K) (K := J) e.symm U'
+    CategoryTheory.Over.postEquivInverseIsContinuous (J := K) (K := J) e.symm U'
   let := commSections_of_comm (overRingPresheaf R.obj (e.inverse.obj U'))
     (comm_overRingPresheaf R.obj (e.inverse.obj U') hO)
   let := commSections_of_comm (overRingPresheaf R'.obj U') (comm_overRingPresheaf R'.obj U' hO')

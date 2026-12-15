@@ -52,9 +52,10 @@ unconstrained. For the differential graded category of complexes in a category w
   `Hom(x, -)`; [Tag 09LK](https://stacks.math.columbia.edu/tag/09LK), which right derives it.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory DifferentialGradedModule
+open _root_.CategoryTheory DifferentialGradedModule
 
 namespace DGCategory.HomRepresentation
 
@@ -89,3 +90,4 @@ def forgetSquareIso :
 end DGCategory.HomRepresentation
 
 end
+end Stacks

@@ -57,11 +57,12 @@ comparison — each factor shift-compatible for a reason of its own — and the 
 identified by `CategoryTheory.NatTrans.commShift_of_eq`.
 -/
 
+namespace Stacks
 @[expose] public section
 
 universe v u v' u' v'' u''
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory CategoryTheory.Limits
 
 namespace CategoryTheory
 
@@ -246,3 +247,4 @@ instance commShift_mapHomotopyCategoryPlusIdComparison :
 end CategoryTheory
 
 end
+end Stacks

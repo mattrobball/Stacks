@@ -50,16 +50,16 @@ private theorem toDoubleDual_comp_reflexiveHullHomEquiv_symm {Y : Scheme.{u}} (A
 
 variable {X : Scheme.{u}} [AlgebraicGeometry.IsIntegral X] [IsLocallyNoetherian X]
   (V : X.Opens) [AlgebraicGeometry.IsIntegral V.toScheme] [IsLocallyNoetherian V.toScheme]
-  (F : X.Modules) [F.IsCoherent]
+  (F : X.Modules) [(Root.SheafOfModules.IsCoherent F)]
 
 /-! ### Coherence and reflexivity of restrictions -/
 
 /-- The restriction of a coherent module to an open subscheme is coherent. -/
-instance isCoherent_restrict_opens : (F.restrict V.ι).IsCoherent :=
+instance isCoherent_restrict_opens : (Root.SheafOfModules.IsCoherent (F.restrict V.ι)) :=
   isCoherent_restrict_of_isOpenImmersion V.ι F inferInstance
 
 /-- The restriction of the reflexive hull is coherent. -/
-instance isCoherent_restrict_reflexiveHull : ((reflexiveHull F).restrict V.ι).IsCoherent :=
+instance isCoherent_restrict_reflexiveHull : (Root.SheafOfModules.IsCoherent ((reflexiveHull F).restrict V.ι)) :=
   isCoherent_restrict_of_isOpenImmersion V.ι (reflexiveHull F) inferInstance
 
 /-- The restriction of the reflexive hull to an open subscheme is reflexive. -/
@@ -75,7 +75,7 @@ theorem isIso_toDoubleDual_pushforward
     (hdepth : ∀ x : X, x ∉ (V : Set X) →
       (2 : ℕ∞) ≤ Module.depth (X.presheaf.stalk x)
         (IsLocalRing.maximalIdeal (X.presheaf.stalk x)) (X.presheaf.stalk x))
-    (G : V.toScheme.Modules) [G.IsCoherent] (hG : IsReflexive G) :
+    (G : V.toScheme.Modules) [(Root.SheafOfModules.IsCoherent G)] (hG : IsReflexive G) :
     IsIso (toDoubleDual ((Scheme.Modules.pushforward V.ι).obj G)) :=
   (isCoherent_and_isReflexive_pushforward X V hdepth G inferInstance hG).2
 
@@ -129,7 +129,7 @@ theorem restrictFunctor_map_toDoubleDual_hullRestrictToRestrictHull :
 omit [AlgebraicGeometry.IsIntegral V.toScheme] [IsLocallyNoetherian V.toScheme] in
 /-- Precomposition with the restriction of `ℱ ⟶ ℱ^∨∨` is injective on morphisms from
 `(ℱ^∨∨)|_V` into a coherent reflexive module on `V`. -/
-theorem injective_comp_restrictFunctor_map_toDoubleDual (G : V.toScheme.Modules) [G.IsCoherent]
+theorem injective_comp_restrictFunctor_map_toDoubleDual (G : V.toScheme.Modules) [(Root.SheafOfModules.IsCoherent G)]
     (hG : IsReflexive G) :
     Function.Injective fun g : (reflexiveHull F).restrict V.ι ⟶ G =>
       (Scheme.Modules.restrictFunctor V.ι).map (toDoubleDual F) ≫ g := by

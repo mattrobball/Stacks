@@ -13,9 +13,10 @@ finite sequence of elements of `I` into derived complete complexes, derived comp
 images and shifts, and the comparison of the derived unit on Hom-sets with the degreewise unit.
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Pretriangulated
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.Pretriangulated
 
 attribute [local instance] HasDerivedCategory.standard
 
@@ -28,7 +29,7 @@ open scoped ZeroObject
 
 universe u₁ u₂ u₃ u₄ v₁ v₂ v₃ v₄
 
-open scoped DirectSum
+open scoped _root_.DirectSum
 
 private theorem subsingleton_hom_cechTerm
     (A : Type u) [CommRing A] (I : Ideal A) {r : ℕ} (f : Fin r → A)
@@ -38,7 +39,7 @@ private theorem subsingleton_hom_cechTerm
     (q : ℕ) (hq : q ≠ 0) (p n : ℤ) :
     Subsingleton (DerivedCategory.Q.obj
       ((HomologicalComplex.single (ModuleCat.{max u v} A) (ComplexShape.up ℤ) p).obj
-        (ModuleCat.of A (Cech.cechTerm f M q))) ⟶ K⟦n⟧) := by
+        (ModuleCat.of A (Root.Cech.cechTerm f M q))) ⟶ K⟦n⟧) := by
   classical
   apply subsingleton_hom_map_directSum
     (fun s : {s : Finset (Fin r) // s.card = q} => Cech.cechMod f M s.val)
@@ -56,13 +57,13 @@ private theorem subsingleton_hom_cechTerm
 private theorem isZero_cechTerm_of_gt
     (A : Type u) [CommRing A] {r : ℕ} (f : Fin r → A)
     (M : Type v) [AddCommGroup M] [Module A M] (p : ℕ) (hp : r < p) :
-    IsZero ((Cech.cechComplex f M).X p) := by
+    IsZero ((Root.Cech.cechComplex f M).X p) := by
   let : IsEmpty {s : Finset (Fin r) // s.card = p} := ⟨fun s => by
     have := s.val.card_le_univ
     simp only [Fintype.card_fin, s.property] at this
     omega⟩
   exact ModuleCat.isZero_iff_subsingleton.mpr
-    (inferInstanceAs (Subsingleton (Cech.cechTerm f M p)))
+    (inferInstanceAs (Subsingleton (Root.Cech.cechTerm f M p)))
 
 /-- The extension by zero of an `ℕ`-indexed complex vanishes in negative degrees. -/
 private theorem isZero_extend_X_embeddingUpNat_of_neg
@@ -109,7 +110,7 @@ private theorem subsingleton_hom_single_extend_X
 private theorem cech_column_bounds
     (A : Type u) [CommRing A] {r : ℕ} (f : Fin r → A)
     (M : Type v) [AddCommGroup M] [Module A M] (p : ℤ) (hp : p < 0 ∨ (r : ℤ) < p) :
-    IsZero (((Cech.cechComplex f M).extend ComplexShape.embeddingUpNat).X p) :=
+    IsZero (((Root.Cech.cechComplex f M).extend ComplexShape.embeddingUpNat).X p) :=
   isZero_extend_X_embeddingUpNat _ (isZero_cechTerm_of_gt A f M) p hp
 
 private theorem bijective_precomp_cech_bottomProjection
@@ -117,7 +118,7 @@ private theorem bijective_precomp_cech_bottomProjection
     (hf : ∀ i, f i ∈ I) (M : Type (max u v)) [AddCommGroup M] [Module A M]
     [HasProductsOfShape ℕ (DerivedCategory (ModuleCat.{max u v} A))]
     (K : DerivedCategory (ModuleCat.{max u v} A)) (hK : IsDerivedComplete I K) :
-    let C := (Cech.cechComplex f M).extend ComplexShape.embeddingUpNat
+    let C := (Root.Cech.cechComplex f M).extend ComplexShape.embeddingUpNat
     let ha : IsZero (C.X (0 - 1)) := cech_column_bounds A f M _ (Or.inl (by norm_num))
     Function.Bijective (fun g : DerivedCategory.Q.obj
         ((HomologicalComplex.single (ModuleCat.{max u v} A) (ComplexShape.up ℤ) 0).obj (C.X 0)) ⟶ K
@@ -143,7 +144,7 @@ private theorem subsingleton_hom_map_cechTerm
     (K : DerivedCategory (ModuleCat.{v} A)) (hK : IsDerivedComplete I K)
     (q : ℕ) (hq : q ≠ 0) (n : ℤ) :
     Subsingleton (F.obj (ModuleCat.of B
-      (Cech.cechTerm (fun i => algebraMap A B (f i)) M q)) ⟶ K⟦n⟧) := by
+      (Root.Cech.cechTerm (fun i => algebraMap A B (f i)) M q)) ⟶ K⟦n⟧) := by
   classical
   let g := fun i => algebraMap A B (f i)
   apply subsingleton_hom_map_directSum
@@ -178,7 +179,7 @@ private theorem mapped_cech_column_bounds
     (F : ModuleCat.{max uB w} B ⥤ ModuleCat.{v} A) [F.Additive]
     (p : ℤ) (hp : p < 0 ∨ (r : ℤ) < p) :
     IsZero ((((F.mapHomologicalComplex (ComplexShape.up ℕ)).obj
-      (Cech.cechComplex f M)).extend ComplexShape.embeddingUpNat).X p) :=
+      (Root.Cech.cechComplex f M)).extend ComplexShape.embeddingUpNat).X p) :=
   isZero_extend_X_embeddingUpNat _
     (fun n hn => F.map_isZero (isZero_cechTerm_of_gt B f M n hn)) p hp
 
@@ -193,7 +194,7 @@ private theorem subsingleton_hom_mapped_cech_column
     Subsingleton (DerivedCategory.Q.obj
       ((HomologicalComplex.single (ModuleCat.{v} A) (ComplexShape.up ℤ) p).obj
         ((((F.mapHomologicalComplex (ComplexShape.up ℕ)).obj
-          (Cech.cechComplex (fun i => algebraMap A B (f i)) M)).extend
+          (Root.Cech.cechComplex (fun i => algebraMap A B (f i)) M)).extend
             ComplexShape.embeddingUpNat).X p)) ⟶ K⟦n⟧) := by
   refine subsingleton_hom_single_extend_X _ K p n fun hnonneg => ?_
   exact subsingleton_hom_map_cechTerm A B I f hf M
@@ -209,7 +210,7 @@ private theorem bijective_precomp_mapped_cech_bottomProjection
     (F : ModuleCat.{max uB w} B ⥤ ModuleCat.{v} A) [F.Additive] [F.Linear A]
     (K : DerivedCategory (ModuleCat.{v} A)) (hK : IsDerivedComplete I K) :
     let C := ((F.mapHomologicalComplex (ComplexShape.up ℕ)).obj
-      (Cech.cechComplex (fun i => algebraMap A B (f i)) M)).extend
+      (Root.Cech.cechComplex (fun i => algebraMap A B (f i)) M)).extend
         ComplexShape.embeddingUpNat
     let ha : IsZero (C.X (0 - 1)) := mapped_cech_column_bounds A B _ M F _
       (Or.inl (by norm_num))
@@ -224,7 +225,7 @@ private theorem bijective_precomp_mapped_cech_bottomProjection
 
 private noncomputable def cechTermZeroMap
     {R : Type u} [CommRing R] {r : ℕ} (f : Fin r → R)
-    (M : Type v) [AddCommGroup M] [Module R M] : M →ₗ[R] Cech.cechTerm f M 0 :=
+    (M : Type v) [AddCommGroup M] [Module R M] : M →ₗ[R] Root.Cech.cechTerm f M 0 :=
   (DirectSum.lof R {s : Finset (Fin r) // s.card = 0}
     (fun s => Cech.cechMod f M s.val) ⟨∅, Finset.card_empty⟩).comp
       (LocalizedModule.mkLinearMap (Cech.cechSub f ∅) M)
@@ -269,7 +270,7 @@ private theorem bijective_cechTermZeroMap
         rw [hu y]
         exact ⟨x, rfl⟩
 
-open HomologicalComplex
+open _root_.HomologicalComplex
 
 private theorem isDerivedComplete_map
     (A : Type u) [CommRing A] (I : Ideal A)
@@ -331,10 +332,10 @@ private theorem bijective_precomp_cechMap_zero
     (A : Type uA) (B : Type uB) [CommRing A] [CommRing B] [Algebra A B]
     (I : Ideal A) {r : ℕ} (f : Fin r → A) (hf : ∀ i, f i ∈ I)
     (c : ((ModuleCat.uliftFunctor.{uB} A).mapHomologicalComplex (ComplexShape.up ℕ)).obj
-        (Cech.cechComplex f A) ⟶
+        (Root.Cech.cechComplex f A) ⟶
       ((ModuleCat.uliftFunctor.{uA} B ⋙ ModuleCat.restrictScalars (algebraMap A
         B)).mapHomologicalComplex
-        (ComplexShape.up ℕ)).obj (Cech.cechComplex (fun i => algebraMap A B (f i)) B))
+        (ComplexShape.up ℕ)).obj (Root.Cech.cechComplex (fun i => algebraMap A B (f i)) B))
     [QuasiIso c]
     (H : ModuleCat.{max uA uB} A ⥤ ModuleCat.{v} A)
     [H.Additive] [H.Linear A] [H.PreservesHomology]
@@ -380,10 +381,10 @@ private theorem bijective_precomp_algebraMap_of_cechMap
     (A : Type uA) (B : Type uB) [CommRing A] [CommRing B] [Algebra A B]
     (I : Ideal A) {r : ℕ} (f : Fin r → A) (hf : ∀ i, f i ∈ I)
     (c : ((ModuleCat.uliftFunctor.{uB} A).mapHomologicalComplex (ComplexShape.up ℕ)).obj
-        (Cech.cechComplex f A) ⟶
+        (Root.Cech.cechComplex f A) ⟶
       ((ModuleCat.uliftFunctor.{uA} B ⋙ ModuleCat.restrictScalars (algebraMap A
         B)).mapHomologicalComplex
-        (ComplexShape.up ℕ)).obj (Cech.cechComplex (fun i => algebraMap A B (f i)) B))
+        (ComplexShape.up ℕ)).obj (Root.Cech.cechComplex (fun i => algebraMap A B (f i)) B))
     [QuasiIso c]
     (hc : ∀ x : A, c.f 0 (ULift.up (cechTermZeroMap f A x)) =
       ULift.up (cechTermZeroMap (fun i => algebraMap A B (f i)) B (algebraMap A B x)))
@@ -568,11 +569,11 @@ theorem bijective_precomp_derivedUnit
     (h : Function.Bijective (fun g : DerivedCategory.Q.obj
       ((G.mapHomologicalComplex (ComplexShape.up ℤ)).obj
         ((F.mapHomologicalComplex (ComplexShape.up ℤ)).obj X)) ⟶ Y =>
-      DerivedCategory.Q.map ((adj.mapHomologicalComplex (ComplexShape.up ℤ)).unit.app X) ≫ g)) :
+      DerivedCategory.Q.map (((CategoryTheory.Adjunction.mapHomologicalComplex adj (ComplexShape.up ℤ))).unit.app X) ≫ g)) :
     Function.Bijective (fun g : G.mapDerivedCategory.obj
       (F.mapDerivedCategory.obj (DerivedCategory.Q.obj X)) ⟶ Y =>
-      adj.mapDerivedCategory.unit.app (DerivedCategory.Q.obj X) ≫ g) := by
-  simp only [Adjunction.mapDerivedCategory, Adjunction.localization_unit_app]
+      (CategoryTheory.Adjunction.mapDerivedCategory adj).unit.app (DerivedCategory.Q.obj X) ≫ g) := by
+  simp only [CategoryTheory.Adjunction.mapDerivedCategory, Adjunction.localization_unit_app]
   simpa only [Function.comp_def, Iso.homFromEquiv_apply, Iso.symm_inv, Iso.trans_hom,
     Functor.mapIso_hom, Iso.app_hom, Iso.symm_hom, Iso.app_inv, Category.assoc, Functor.comp_obj,
       Functor.id_obj] using
@@ -593,7 +594,7 @@ private theorem bijective_precomp_singleUnit
       ((G.mapHomologicalComplex (ComplexShape.up ℤ)).obj
         ((F.mapHomologicalComplex (ComplexShape.up ℤ)).obj
           ((CochainComplex.singleFunctor C n).obj P))) ⟶ Y =>
-      DerivedCategory.Q.map ((adj.mapHomologicalComplex (ComplexShape.up ℤ)).unit.app
+      DerivedCategory.Q.map (((CategoryTheory.Adjunction.mapHomologicalComplex adj (ComplexShape.up ℤ))).unit.app
         ((CochainComplex.singleFunctor C n).obj P)) ≫ g) := by
   let e := (G.mapHomologicalComplex (ComplexShape.up ℤ)).mapIso
     ((HomologicalComplex.singleMapHomologicalComplex F (ComplexShape.up ℤ) n).app P) ≪≫
@@ -644,3 +645,4 @@ private theorem bijective_precomp_single_shift
 end CompleteRestrictScalarsEquivalence
 
 end
+end Stacks

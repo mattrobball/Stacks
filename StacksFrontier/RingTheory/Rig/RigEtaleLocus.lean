@@ -107,9 +107,10 @@ the algebraization Lemma 0AKA, which this library does not carry.
 * [Stacks Project, Tag 0GB2](https://stacks.math.columbia.edu/tag/0GB2)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open scoped TensorProduct
+open scoped _root_.TensorProduct
 
 universe u v
 
@@ -138,7 +139,7 @@ itself the boundary of any lift of the witness. -/
 public theorem bijective_onH₀ (f : ChainMap X Y)
     (h₁ : Function.Surjective f.f₁) (h₀ : Function.Bijective f.f₀) :
     Function.Bijective f.onH₀ := by
-  refine ⟨?_, _root_.NaiveCotangent.surjective_onH₀ f h₀.2⟩
+  refine ⟨?_, surjective_onH₀ f h₀.2⟩
   rw [injective_iff_map_eq_zero]
   intro xbar hxbar
   obtain ⟨x, rfl⟩ := Submodule.mkQ_surjective (LinearMap.range X.d) xbar
@@ -599,3 +600,4 @@ end Algebraization
 end Rig
 
 end
+end Stacks

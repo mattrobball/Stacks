@@ -163,7 +163,7 @@ private lemma algebraMap_locDeriv_eq (D : Derivation k A A) (T : Submonoid A)
     [IsScalarTower C B Lp] [IsScalarTower k B Lp]
     [IsLocalization (Algebra.algebraMapSubmonoid B (nonZeroDivisors C)) Lp]
     (E : Derivation k B B)
-    (hE : ∀ c : C, E (algebraMap C B c) = algebraMap C B (D.localization P.primeCompl C c))
+    (hE : ∀ c : C, E (algebraMap C B c) = algebraMap C B ((Stacks.Derivation.localization D P.primeCompl C c)))
     (x : L) (w : B) (hw : algebraMap B Lp w = algebraMap L Lp x) :
     algebraMap L Lp (locDeriv (D.restrictScalars ℤ) (nonZeroDivisors A) L x)
       = algebraMap B Lp (E w) := by
@@ -171,14 +171,14 @@ private lemma algebraMap_locDeriv_eq (D : Derivation k A A) (T : Submonoid A)
       algebraMap A Lp a = algebraMap B Lp (algebraMap C B (algebraMap A C a)) := fun a => by
     rw [← IsScalarTower.algebraMap_apply C B Lp, ← IsScalarTower.algebraMap_apply A C Lp]
   have hagree : ∀ a : A,
-      E.localization (Algebra.algebraMapSubmonoid B (nonZeroDivisors C)) Lp (algebraMap A Lp a)
+      (Stacks.Derivation.localization E (Algebra.algebraMapSubmonoid B (nonZeroDivisors C)) Lp (algebraMap A Lp a))
         = algebraMap A Lp (D a) := fun a => by
     rw [h1 a, Derivation.localization_algebraMap, hE, Derivation.localization_algebraMap,
       ← h1]
-  have heq : E.localization (Algebra.algebraMapSubmonoid B (nonZeroDivisors C)) Lp
-      = D.localization T Lp :=
+  have heq : (Stacks.Derivation.localization E (Algebra.algebraMapSubmonoid B (nonZeroDivisors C)) Lp)
+      = (Stacks.Derivation.localization D T Lp) :=
     Derivation.eq_localization D T Lp _ hagree
-  have hval : D.localization T Lp (algebraMap L Lp x)
+  have hval : (Stacks.Derivation.localization D T Lp (algebraMap L Lp x))
       = locDeriv (D.restrictScalars ℤ) T Lp (algebraMap L Lp x) :=
     congrFun (Derivation.coe_localization D T Lp) (algebraMap L Lp x)
   have hnat : algebraMap L Lp (locDeriv (D.restrictScalars ℤ) (nonZeroDivisors A) L x)
@@ -204,7 +204,7 @@ private lemma exists_smul_mem_integralClosure (D : Derivation k A A) (T : Submon
       ↥(integralClosure C (FractionRing C)))
     (hE : ∀ c : C, E (algebraMap C ↥(integralClosure C (FractionRing C)) c)
       = algebraMap C ↥(integralClosure C (FractionRing C))
-        (D.localization P.primeCompl C c))
+        ((Stacks.Derivation.localization D P.primeCompl C c)))
     (x : L) (hx : IsIntegral A x) :
     ∃ a ∈ (P : Set A)ᶜ, a • locDeriv (D.restrictScalars ℤ) (nonZeroDivisors A) L x
       ∈ Subalgebra.toSubmodule (integralClosure A L) := by
@@ -212,7 +212,7 @@ private lemma exists_smul_mem_integralClosure (D : Derivation k A A) (T : Submon
     rw [IsScalarTower.algebraMap_apply k A C r, ← IsScalarTower.algebraMap_apply A C Lp]
     exact IsScalarTower.algebraMap_apply k A Lp r
   have := isLocalization_of_subalgebra (nonZeroDivisors C) (integralClosure C Lp)
-  obtain ⟨E', hE'⟩ := exists_derivation_integralClosure (D.localization P.primeCompl C) Lp E hE
+  obtain ⟨E', hE'⟩ := exists_derivation_integralClosure ((Stacks.Derivation.localization D P.primeCompl C)) Lp E hE
   have hxA : IsIntegral A (algebraMap L Lp x) := by
     simpa using hx.map (IsScalarTower.toAlgHom A L Lp)
   have hxB : algebraMap L Lp x ∈ integralClosure C Lp := hxA.tower_top (R := A)
@@ -274,7 +274,7 @@ public theorem existsUnique_extend_integralClosure_of_forall_maximal
       (Algebra.algebraMapSubmonoid (FractionRing A) P.primeCompl))
       (Localization (Algebra.algebraMapSubmonoid (FractionRing A) P.primeCompl)) :=
     IsLocalization.localization_localization_isLocalization _ _ _
-  obtain ⟨E, hE⟩ := hloc P hP (D.localization P.primeCompl (Localization.AtPrime P))
+  obtain ⟨E, hE⟩ := hloc P hP ((Stacks.Derivation.localization D P.primeCompl (Localization.AtPrime P)))
   exact exists_smul_mem_integralClosure P (Localization.AtPrime P)
     (Localization (Algebra.algebraMapSubmonoid (FractionRing A) P.primeCompl)) D
     (IsLocalization.localizationLocalizationSubmodule (nonZeroDivisors A)

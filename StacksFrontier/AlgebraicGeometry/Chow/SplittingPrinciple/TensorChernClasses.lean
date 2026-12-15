@@ -470,7 +470,7 @@ No hypothesis is needed for `A ⊗ B` itself: additivity
 (`Stacks.Chow.firstChernClassCapOfInvertible_tensorObj`) and isomorphism invariance
 (`Stacks.Chow.firstChernClassCapOfInvertible_congr`) are both available at the level of cycles,
 where Stacks 02TI does not enter. -/
-theorem firstChernClassCapOnChow_eq_add_of_iso_tensorObj (e : D ≅ Scheme.Modules.tensorObj A B)
+theorem firstChernClassCapOnChow_eq_add_of_iso_tensorObj (e : D ≅ AlgebraicGeometry.Scheme.Modules.tensorObj A B)
     (hA : FirstChernClassCapFactorsThroughRationalEquivalence C p k
       (firstChernComponentCycleRule C p k A))
     (hB : FirstChernClassCapFactorsThroughRationalEquivalence C p k
@@ -483,7 +483,7 @@ theorem firstChernClassCapOnChow_eq_add_of_iso_tensorObj (e : D ≅ Scheme.Modul
   refine QuotientAddGroup.addMonoidHom_ext _ (AddMonoidHom.ext fun α ↦ ?_)
   simp only [AddMonoidHom.coe_comp, Function.comp_apply, AddMonoidHom.add_apply,
     firstChernClassCapOnChow_mk]
-  rw [firstChernClassCapOfInvertible_congr C p k D (Scheme.Modules.tensorObj A B) e α]
+  rw [firstChernClassCapOfInvertible_congr C p k D (AlgebraicGeometry.Scheme.Modules.tensorObj A B) e α]
   exact (firstChernClassCapOfInvertible_tensorObj C p k A B α).symm
 
 variable (n : ℤ)
@@ -500,7 +500,7 @@ theorem firstChernCapStep_congr (e : A ≅ B) (hA : InvertibleChernCapDescends C
 degree-raising operation of `D` is the sum of those of `A` and `B`. This is the one place Stacks
 02SP enters the proof of Stacks 0FA6, and it is what turns the quotients `ℒ_i ⊗ 𝒩_j` of the
 tensor filtration into the sums `x_i + y_j` of the source's computation. -/
-theorem firstChernCapStep_eq_add_of_iso_tensorObj (e : D ≅ Scheme.Modules.tensorObj A B)
+theorem firstChernCapStep_eq_add_of_iso_tensorObj (e : D ≅ AlgebraicGeometry.Scheme.Modules.tensorObj A B)
     (hA : InvertibleChernCapDescends C p A) (hB : InvertibleChernCapDescends C p B)
     (hD : InvertibleChernCapDescends C p D) (i : ℕ) :
     firstChernCapStep C p n D hD i =
@@ -561,7 +561,7 @@ theorem firstChernShift_congr (e : A ≅ B) (hA : InvertibleChernCapDescends C p
 
 /-- **Stacks 02SP for the shift operators.** The shift of a module isomorphic to `A ⊗ B` is the
 sum of the shifts of `A` and `B`. -/
-theorem firstChernShift_eq_add_of_iso_tensorObj (e : D ≅ Scheme.Modules.tensorObj A B)
+theorem firstChernShift_eq_add_of_iso_tensorObj (e : D ≅ AlgebraicGeometry.Scheme.Modules.tensorObj A B)
     (hA : InvertibleChernCapDescends C p A) (hB : InvertibleChernCapDescends C p B)
     (hD : InvertibleChernCapDescends C p D) :
     firstChernShift C p n D hD = firstChernShift C p n A hA + firstChernShift C p n B hB := by
@@ -822,7 +822,7 @@ the tensor filtration is `ℒ_i ⊗ 𝒩_j`, its shift operator is the sum of th
 `𝒩_j`; this is Stacks 02SP. -/
 theorem firstChernShiftSeq_tensor
     (hquot : ∀ (i : Fin r) (j : Fin s),
-      M (finLexIndex i j) ≅ Scheme.Modules.tensorObj (L i) (N j))
+      M (finLexIndex i j) ≅ AlgebraicGeometry.Scheme.Modules.tensorObj (L i) (N j))
     (i : ℕ) (hi : i < r) (j : ℕ) (hj : j < s) :
     firstChernShiftSeq C p n M hfacM (i * s + j)
       = firstChernShiftSeq C p n L hfacL i + firstChernShiftSeq C p n N hfacN j := by
@@ -836,7 +836,7 @@ theorem firstChernShiftSeq_tensor
 operators of the two factors' filtrations. -/
 theorem firstChernShiftSeq_tensor_mem
     (hquot : ∀ (i : Fin r) (j : Fin s),
-      M (finLexIndex i j) ≅ Scheme.Modules.tensorObj (L i) (N j)) (k : ℕ) :
+      M (finLexIndex i j) ≅ AlgebraicGeometry.Scheme.Modules.tensorObj (L i) (N j)) (k : ℕ) :
     firstChernShiftSeq C p n M hfacM k
       ∈ Subring.closure (firstChernShiftGenerators C p n L hfacL N hfacN) := by
   by_cases hk : k < r * s
@@ -874,7 +874,7 @@ theorem firstChernShiftGenerators_comm
 /-- The lexicographic family satisfies the block hypothesis of the formal computation. -/
 theorem firstChernShiftSeq_lexFamily
     (hquot : ∀ (i : Fin r) (j : Fin s),
-      M (finLexIndex i j) ≅ Scheme.Modules.tensorObj (L i) (N j)) :
+      M (finLexIndex i j) ≅ AlgebraicGeometry.Scheme.Modules.tensorObj (L i) (N j)) :
     ∀ i, i < r → ∀ j, j < s →
       firstChernShiftSeq C p n M hfacM (i * s + j)
         = firstChernShiftSeq C p n L hfacL i + firstChernShiftSeq C p n N hfacN j :=
@@ -974,10 +974,10 @@ theorem chernClassCapExt_tensorObj_one
           (chernCapFamily C p n (T (k : ℕ)) (k : ℕ) (hrankT (k : ℕ) k.isLt.le)
             (chernT (k : ℕ)) α) t)
     (hquot : ∀ (i : Fin r) (j : Fin s),
-      M (finLexIndex i j) ≅ Scheme.Modules.tensorObj (L i) (N j))
-    (hTop : T (r * s) = Scheme.Modules.tensorObj (E r) (F s))
-    (hrankTensor : PullbackPreservesRank (Scheme.Modules.tensorObj (E r) (F s)) (r * s)) :
-    chernClassCapExt C p n (Scheme.Modules.tensorObj (E r) (F s)) (r * s) hrankTensor
+      M (finLexIndex i j) ≅ AlgebraicGeometry.Scheme.Modules.tensorObj (L i) (N j))
+    (hTop : T (r * s) = AlgebraicGeometry.Scheme.Modules.tensorObj (E r) (F s))
+    (hrankTensor : PullbackPreservesRank (AlgebraicGeometry.Scheme.Modules.tensorObj (E r) (F s)) (r * s)) :
+    chernClassCapExt C p n (AlgebraicGeometry.Scheme.Modules.tensorObj (E r) (F s)) (r * s) hrankTensor
         (chernT (r * s)) 1 α
       = (s : ℤ) • chernClassCapExt C p n (E r) r (hrankE r le_rfl) (chernE r) 1 α
         + (r : ℤ) • chernClassCapExt C p n (F s) s (hrankF s le_rfl) (chernF s) 1 α := by
@@ -1045,14 +1045,14 @@ theorem chernClassCapExt_tensorObj_two
           (chernCapFamily C p n (T (k : ℕ)) (k : ℕ) (hrankT (k : ℕ) k.isLt.le)
             (chernT (k : ℕ)) α) t)
     (hquot : ∀ (i : Fin r) (j : Fin s),
-      M (finLexIndex i j) ≅ Scheme.Modules.tensorObj (L i) (N j))
+      M (finLexIndex i j) ≅ AlgebraicGeometry.Scheme.Modules.tensorObj (L i) (N j))
     (hcommLL : ∀ a b : Fin r, FirstChernCapStepsCommute C p n (L a) (L b) (hfacL a) (hfacL b))
     (hcommNN : ∀ a b : Fin s, FirstChernCapStepsCommute C p n (N a) (N b) (hfacN a) (hfacN b))
     (hcommLN : ∀ (a : Fin r) (b : Fin s),
       FirstChernCapStepsCommute C p n (L a) (N b) (hfacL a) (hfacN b))
-    (hTop : T (r * s) = Scheme.Modules.tensorObj (E r) (F s))
-    (hrankTensor : PullbackPreservesRank (Scheme.Modules.tensorObj (E r) (F s)) (r * s)) :
-    chernClassCapExt C p n (Scheme.Modules.tensorObj (E r) (F s)) (r * s) hrankTensor
+    (hTop : T (r * s) = AlgebraicGeometry.Scheme.Modules.tensorObj (E r) (F s))
+    (hrankTensor : PullbackPreservesRank (AlgebraicGeometry.Scheme.Modules.tensorObj (E r) (F s)) (r * s)) :
+    chernClassCapExt C p n (AlgebraicGeometry.Scheme.Modules.tensorObj (E r) (F s)) (r * s) hrankTensor
         (chernT (r * s)) 2 α
       = (s : ℤ) • chernClassCapExt C p n (E r) r (hrankE r le_rfl) (chernE r) 2 α
         + (r : ℤ) • chernClassCapExt C p n (F s) s (hrankF s le_rfl) (chernF s) 2 α

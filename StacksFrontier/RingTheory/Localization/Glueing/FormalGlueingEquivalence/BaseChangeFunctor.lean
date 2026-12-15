@@ -21,6 +21,7 @@ presenting compatible sections and of the components of canonical glueing data, 
 the base-change functor between the categories of module glueing data.
 -/
 
+namespace Stacks
 section
 
 namespace FormalGlueing
@@ -798,3 +799,4 @@ private noncomputable def baseChangeFunctor
 end FormalGlueing
 
 end
+end Stacks

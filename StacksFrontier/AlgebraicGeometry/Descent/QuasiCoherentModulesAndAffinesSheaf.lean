@@ -52,13 +52,15 @@ slice, and the cartesian condition descends along a flat covering.
 * [Stacks Project, Tag 03DL](https://stacks.math.columbia.edu/tag/03DL)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u m
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-! ### The sheaf conjunct of condition (2), from condition (1) -/
 
@@ -66,7 +68,7 @@ namespace AlgebraicGeometry
 base-change maps `𝓕(U') ⊗_{𝒪(U')} 𝒪(U) ⟶ 𝓕(U)` are isomorphisms is a sheaf. -/
 @[stacks 0GZX "(1) ⇒ (2) at τ = Zariski, sheaf conjunct of (2)"]
 theorem smallAffineZariski_isSheaf_of_baseChange_isIso
-    (B : BigZariskiSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+    (B : BigZariskiSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     (F : PresheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf
       (smallAffineZariskiRingedSite B S hS).O).obj)
     (h : ∀ ⦃X Y : (SmallAffineZariski B S hS)ᵒᵖ⦄ (f : X ⟶ Y),
@@ -78,7 +80,7 @@ theorem smallAffineZariski_isSheaf_of_baseChange_isIso
 maps `𝓕(U') ⊗_{𝒪(U')} 𝒪(U) ⟶ 𝓕(U)` are isomorphisms is a sheaf. -/
 @[stacks 0GZX "(1) ⇒ (2) at τ = étale, sheaf conjunct of (2)"]
 theorem smallAffineEtale_isSheaf_of_baseChange_isIso
-    (B : BigEtaleSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+    (B : BigEtaleSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     (F : PresheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf
       (smallAffineEtaleRingedSite B S hS).O).obj)
     (h : ∀ ⦃X Y : (SmallAffineEtale B S hS)ᵒᵖ⦄ (f : X ⟶ Y),
@@ -89,16 +91,16 @@ theorem smallAffineEtale_isSheaf_of_baseChange_isIso
     (fun f => h f)
     (SmallAffineEtale.precoverage B S hS) ?_
   · intro U E _ hE
-    obtain ⟨hcov, hfl⟩ := (Scheme.presieve₀_mem_precoverage_iff
+    obtain ⟨hcov, hfl⟩ := (AlgebraicGeometry.Scheme.presieve₀_mem_precoverage_iff
       (E.map (SmallAffineEtale.toScheme B S hS))).mp hE
     exact SmallEtale.faithfullyFlat_pi_affineChartRings B S hS E.X E.f hcov hfl
   · intro _ _ _ _ _ _ _ _ hsq
     exact SmallEtale.isPushout_affineChartRings B S hS hsq
   · rintro U _ ⟨E, rfl, hE⟩
     refine ⟨E, rfl, hE.2, ?_⟩
-    obtain ⟨hs, het⟩ := (Scheme.presieve₀_mem_precoverage_iff
+    obtain ⟨hs, het⟩ := (AlgebraicGeometry.Scheme.presieve₀_mem_precoverage_iff
       (E.map (SmallAffineEtale.toScheme B S hS))).mp (BigEtaleSite.IsCovering.etale hE.1)
-    exact (Scheme.presieve₀_mem_precoverage_iff _).mpr
+    exact (AlgebraicGeometry.Scheme.presieve₀_mem_precoverage_iff _).mpr
       ⟨hs, fun i => by have := het i; infer_instance⟩
 
 /-! ### Condition (2) in full, from condition (1) -/
@@ -108,15 +110,15 @@ base-change maps `𝓕(U') ⊗_{𝒪(U')} 𝒪(U) ⟶ 𝓕(U)` are isomorphisms 
 of modules is quasi-coherent on the ringed site `(S_{affine, Zar}, 𝒪_affine)`. -/
 @[stacks 0GZX "(1) ⇒ (2) at τ = Zariski, for a presheaf of modules"]
 theorem smallAffineZariski_isSheaf_and_isQuasicoherentOnSite_of_baseChange_isIso
-    (B : BigZariskiSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+    (B : BigZariskiSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     (F : PresheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf
       (smallAffineZariskiRingedSite B S hS).O).obj)
     (h : ∀ ⦃X Y : (SmallAffineZariski B S hS)ᵒᵖ⦄ (f : X ⟶ Y),
       IsIso (Stacks.PresheafOfModules.restrictionBaseChange.{u + 1, u, u, u} F f)) :
     ∃ hs : Presheaf.IsSheaf (smallAffineZariskiRingedSite B S hS).J F.presheaf,
-      (⟨F, hs⟩ : SheafOfModules.{u}
+      (SheafOfModules.IsQuasicoherentOnSite (⟨F, hs⟩ : SheafOfModules.{u}
         (Stacks.SheafOfModules.Tensor.ringSheaf
-          (smallAffineZariskiRingedSite B S hS).O)).IsQuasicoherentOnSite :=
+          (smallAffineZariskiRingedSite B S hS).O))) :=
   ⟨smallAffineZariski_isSheaf_of_baseChange_isIso B S hS F h,
     smallAffineZariski_isQuasicoherentOnSite_of_canonicalMap_isIso B S hS _ fun _ _ f => h f.op⟩
 
@@ -125,15 +127,15 @@ maps `𝓕(U') ⊗_{𝒪(U')} 𝒪(U) ⟶ 𝓕(U)` are isomorphisms is a sheaf, 
 is quasi-coherent on the ringed site `(S_{affine, étale}, 𝒪_affine)`. -/
 @[stacks 0GZX "(1) ⇒ (2) at τ = étale, for a presheaf of modules"]
 theorem smallAffineEtale_isSheaf_and_isQuasicoherentOnSite_of_baseChange_isIso
-    (B : BigEtaleSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+    (B : BigEtaleSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     (F : PresheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf
       (smallAffineEtaleRingedSite B S hS).O).obj)
     (h : ∀ ⦃X Y : (SmallAffineEtale B S hS)ᵒᵖ⦄ (f : X ⟶ Y),
       IsIso (Stacks.PresheafOfModules.restrictionBaseChange.{u + 1, u, u, u} F f)) :
     ∃ hs : Presheaf.IsSheaf (smallAffineEtaleRingedSite B S hS).J F.presheaf,
-      (⟨F, hs⟩ : SheafOfModules.{u}
+      (SheafOfModules.IsQuasicoherentOnSite (⟨F, hs⟩ : SheafOfModules.{u}
         (Stacks.SheafOfModules.Tensor.ringSheaf
-          (smallAffineEtaleRingedSite B S hS).O)).IsQuasicoherentOnSite :=
+          (smallAffineEtaleRingedSite B S hS).O))) :=
   ⟨smallAffineEtale_isSheaf_of_baseChange_isIso B S hS F h,
     smallAffineEtale_isQuasicoherentOnSite_of_canonicalMap_isIso B S hS _ fun _ _ f => h f.op⟩
 
@@ -144,10 +146,10 @@ site `(S_{affine, Zar}, 𝒪_affine)`, then its base-change map `𝓕(U') ⊗_{�
 every morphism is an isomorphism. -/
 @[stacks 0GZX "(2) ⇒ (1) at τ = Zariski"]
 theorem smallAffineZariski_canonicalMap_isIso_of_isQuasicoherentOnSite
-    (B : BigZariskiSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+    (B : BigZariskiSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     (F : SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf
       (smallAffineZariskiRingedSite B S hS).O))
-    (hF : F.IsQuasicoherentOnSite)
+    (hF : (SheafOfModules.IsQuasicoherentOnSite F))
     {U V : SmallAffineZariski B S hS} (f : U ⟶ V) :
     IsIso (Stacks.SheafOfModules.canonicalMap (smallAffineZariskiRingedSite B S hS) F f) := by
   have h₂ := SheafOfModules.isQuasicoherentOnSite_uliftForPresentation hF
@@ -163,10 +165,10 @@ site `(S_{affine, étale}, 𝒪_affine)`, then its base-change map `𝓕(U') ⊗
 every morphism is an isomorphism. -/
 @[stacks 0GZX "(2) ⇒ (1) at τ = étale"]
 theorem smallAffineEtale_canonicalMap_isIso_of_isQuasicoherentOnSite
-    (B : BigEtaleSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+    (B : BigEtaleSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     (F : SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf
       (smallAffineEtaleRingedSite B S hS).O))
-    (hF : F.IsQuasicoherentOnSite)
+    (hF : (SheafOfModules.IsQuasicoherentOnSite F))
     {U V : SmallAffineEtale B S hS} (f : U ⟶ V) :
     IsIso (Stacks.SheafOfModules.canonicalMap (smallAffineEtaleRingedSite B S hS) F f) := by
   have h₂ := SheafOfModules.isQuasicoherentOnSite_uliftForPresentation hF
@@ -184,10 +186,10 @@ theorem smallAffineEtale_canonicalMap_isIso_of_isQuasicoherentOnSite
 `𝓕(U') ⊗_{𝒪(U')} 𝒪(U) ⟶ 𝓕(U)` are isomorphisms. -/
 @[stacks 0GZX "(1) ⇔ (2) at τ = Zariski, for a sheaf of modules"]
 theorem smallAffineZariski_isQuasicoherentOnSite_iff_canonicalMap_isIso
-    (B : BigZariskiSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+    (B : BigZariskiSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     (F : SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf
       (smallAffineZariskiRingedSite B S hS).O)) :
-    F.IsQuasicoherentOnSite ↔
+    (SheafOfModules.IsQuasicoherentOnSite F) ↔
       ∀ ⦃U V : SmallAffineZariski B S hS⦄ (f : U ⟶ V),
         IsIso (Stacks.SheafOfModules.canonicalMap (smallAffineZariskiRingedSite B S hS) F f) :=
   ⟨fun hF _ _ f =>
@@ -199,10 +201,10 @@ theorem smallAffineZariski_isQuasicoherentOnSite_iff_canonicalMap_isIso
 `𝓕(U') ⊗_{𝒪(U')} 𝒪(U) ⟶ 𝓕(U)` are isomorphisms. -/
 @[stacks 0GZX "(1) ⇔ (2) at τ = étale, for a sheaf of modules"]
 theorem smallAffineEtale_isQuasicoherentOnSite_iff_canonicalMap_isIso
-    (B : BigEtaleSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+    (B : BigEtaleSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     (F : SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf
       (smallAffineEtaleRingedSite B S hS).O)) :
-    F.IsQuasicoherentOnSite ↔
+    (SheafOfModules.IsQuasicoherentOnSite F) ↔
       ∀ ⦃U V : SmallAffineEtale B S hS⦄ (f : U ⟶ V),
         IsIso (Stacks.SheafOfModules.canonicalMap (smallAffineEtaleRingedSite B S hS) F f) :=
   ⟨fun hF _ _ f => smallAffineEtale_canonicalMap_isIso_of_isQuasicoherentOnSite B S hS F hF f,
@@ -211,3 +213,4 @@ theorem smallAffineEtale_isQuasicoherentOnSite_iff_canonicalMap_isIso
 end AlgebraicGeometry
 
 end
+end Stacks

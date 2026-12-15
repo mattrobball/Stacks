@@ -66,13 +66,15 @@ hypothesis.
 * [Stacks Project, Tag 0EQY](https://stacks.math.columbia.edu/tag/0EQY)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u v
 
 namespace AlgebraicGeometry.Space.PrivateChern
+open scoped _root_.AlgebraicGeometry
 
 variable (D : BaseSpaceDimensionSituation.{u}) {X Y : D.Ambient}
 
@@ -188,3 +190,4 @@ def firstChernCapChow (sX : X ⟶ D.space) (hX : D.IsGood sX)
 end AlgebraicGeometry.Space.PrivateChern
 
 end
+end Stacks

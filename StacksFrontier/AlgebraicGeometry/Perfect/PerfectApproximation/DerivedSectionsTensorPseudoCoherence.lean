@@ -81,9 +81,9 @@ model (`Stacks.Duality.isQuasicoherent_homology_totalTensorComplex`).
 -- `D(R)` for `R`-modules.
 -- `D(R)` for sheaves of modules on a small site.
 -- `D(𝒪_X)` for a scheme.
-attribute [local instance] ModuleCat.hasDerivedCategory
-attribute [local instance] SheafOfModules.hasDerivedCategory
-attribute [local instance] AlgebraicGeometry.Scheme.Modules.hasDerivedCategory
+attribute [local instance] Stacks.ModuleCat.hasDerivedCategory
+attribute [local instance] Stacks.SheafOfModules.hasDerivedCategory
+attribute [local instance] Stacks.AlgebraicGeometry.Scheme.Modules.hasDerivedCategory
 
 @[expose] public noncomputable section
 
@@ -159,28 +159,28 @@ variable (X : Scheme.{u})
 /-- The derived tensor product `Stacks.SheafOfModules.derivedTensor X.sheaf` of the ringed site of
 opens of `X`, read as a derived tensor product indexed by the structure sheaf: same bifunctor,
 same comparisons with the total tensor complex. -/
-abbrev siteDerivedTensorDatum :
+abbrev _root_.Stacks.AlgebraicGeometry.siteDerivedTensorDatum :
     Stacks.DerivedTensor.RingedSite.DerivedTensorProduct X.sheaf :=
-  RingedSite.derivedTensorProductDatumOfSite (Stacks.SheafOfModules.ringedSite X.sheaf)
+  Stacks.AlgebraicGeometry.RingedSite.derivedTensorProductDatumOfSite (Stacks.SheafOfModules.ringedSite X.sheaf)
     (Stacks.SheafOfModules.canonicalDerivedTensorProduct (Stacks.SheafOfModules.ringedSite X.sheaf))
 
 /-- **The derived tensor product adds upper bounds of cohomology**: `K ⊗^𝐋 L` lies in
 `D^{≤ a + b}` when `K` lies in `D^{≤ a}` and `L` in `D^{≤ b}`. -/
 @[sga "6 I 2.16" "special case", sga "6 III 1.11" "(a), special case"]
-theorem isLE_derivedTensor_obj_obj (K L : DerivedCategory (StructureSheafModules X.sheaf))
+theorem _root_.Stacks.AlgebraicGeometry.isLE_derivedTensor_obj_obj (K L : DerivedCategory (StructureSheafModules X.sheaf))
     (a b : ℤ) (hK : K.IsLE a) (hL : L.IsLE b) :
     (((derivedTensor X.sheaf).obj K).obj L).IsLE (a + b) := by
   have h : ∀ K' L' : Stacks.DerivedTensor.RingedSite.DerivedModules X.sheaf,
       K'.IsLE a → L'.IsLE b →
-      (((siteDerivedTensorDatum X).tensor.obj K').obj L').IsLE (a + b) :=
+      (((Stacks.AlgebraicGeometry.siteDerivedTensorDatum X).tensor.obj K').obj L').IsLE (a + b) :=
     fun K' L' _ _ => Stacks.DerivedTensor.RingedSite.isLE_derivedTensorProduct X.sheaf
-      (siteDerivedTensorDatum X) K' L' a b
+      (Stacks.AlgebraicGeometry.siteDerivedTensorDatum X) K' L' a b
   exact h K L hK hL
 
 /-- **A K-flat representative with quasi-coherent cohomology.** Every object `K` of `D(𝒪_X)` is
 the class of a K-flat complex ([Stacks, Tag 06YS]), and if the cohomology sheaves of `K` are
 quasi-coherent, so are those of the complex. -/
-theorem exists_kFlatComplex_iso_of_isQuasicoherent
+theorem _root_.Stacks.AlgebraicGeometry.exists_kFlatComplex_iso_of_isQuasicoherent
     (K : DerivedCategory (StructureSheafModules X.sheaf))
     (hK : ∀ i : ℤ, ((DerivedCategory.homologyFunctor (StructureSheafModules X.sheaf) i).obj
       K).IsQuasicoherent) :
@@ -202,7 +202,7 @@ theorem exists_kFlatComplex_iso_of_isQuasicoherent
 /-- **On K-flat representatives the derived tensor product of the ringed site of opens is the
 total tensor complex**, at the standard model: if `P` and `R` are K-flat complexes whose classes
 are `K` and `L`, then `K ⊗^𝐋 L ≅ Q(Tot(P ⊗ R))`. -/
-def derivedTensorObjObjIsoQTotal (K L : DerivedCategory (StructureSheafModules X.sheaf))
+def _root_.Stacks.AlgebraicGeometry.derivedTensorObjObjIsoQTotal (K L : DerivedCategory (StructureSheafModules X.sheaf))
     (P R : CochainComplex (StructureSheafModules X.sheaf) ℤ)
     (hP : IsKFlat (Stacks.SheafOfModules.ringedSite X.sheaf).O P)
     (hR : IsKFlat (Stacks.SheafOfModules.ringedSite X.sheaf).O R)
@@ -218,7 +218,7 @@ the standard model of `D(𝒪_X)`.** If `K` and `L` have quasi-coherent cohomolo
 `K ⊗^𝐋 L`. Both factors are replaced by K-flat representatives ([Stacks, Tag 06YS]), on which the
 derived tensor product is the total tensor complex, and
 `Stacks.Duality.isQuasicoherent_homology_totalTensorComplex` applies. -/
-theorem isQuasicoherent_homology_derivedTensor_obj_obj
+theorem _root_.Stacks.AlgebraicGeometry.isQuasicoherent_homology_derivedTensor_obj_obj
     (K L : DerivedCategory (StructureSheafModules X.sheaf))
     (hK : ∀ i : ℤ, ((DerivedCategory.homologyFunctor (StructureSheafModules X.sheaf) i).obj
       K).IsQuasicoherent)
@@ -227,10 +227,10 @@ theorem isQuasicoherent_homology_derivedTensor_obj_obj
     (i : ℤ) :
     ((DerivedCategory.homologyFunctor (StructureSheafModules X.sheaf) i).obj
       (((derivedTensor X.sheaf).obj K).obj L)).IsQuasicoherent := by
-  obtain ⟨P, hP, hPqc, ⟨eP⟩⟩ := exists_kFlatComplex_iso_of_isQuasicoherent X K hK
-  obtain ⟨R, hR, hRqc, ⟨eR⟩⟩ := exists_kFlatComplex_iso_of_isQuasicoherent X L hL
+  obtain ⟨P, hP, hPqc, ⟨eP⟩⟩ := Stacks.AlgebraicGeometry.exists_kFlatComplex_iso_of_isQuasicoherent X K hK
+  obtain ⟨R, hR, hRqc, ⟨eR⟩⟩ := Stacks.AlgebraicGeometry.exists_kFlatComplex_iso_of_isQuasicoherent X L hL
   exact (Stacks.Duality.prop_homology_iff_of_iso (SheafOfModules.isQuasicoherent.{u, u, u} _) _
-    (derivedTensorObjObjIsoQTotal X K L P R hP hR eP eR).symm i).2
+    (Stacks.AlgebraicGeometry.derivedTensorObjObjIsoQTotal X K L P R hP hR eP eR).symm i).2
     (Stacks.Duality.isQuasicoherent_homology_totalTensorComplex X P R hP hR hPqc hRqc i)
 
 end Tensor
@@ -252,34 +252,34 @@ derived global sections to the abelian-group-valued ones
 bound is [Stacks, Tag 08D4] part (3) at the uniform vanishing degree of
 `AlgebraicGeometry.exists_isZero_rightDerivedPlus_globalSectionsGroup`. -/
 @[ega "III 3.2.3" "more general"]
-theorem exists_isLE_derivedGlobalSectionsOver_obj [CompactSpace X] [QuasiSeparatedSpace X] :
+theorem _root_.Stacks.AlgebraicGeometry.exists_isLE_derivedGlobalSectionsOver_obj [CompactSpace X] [QuasiSeparatedSpace X] :
     ∃ N : ℤ, ∀ (E : DerivedCategory X.Modules) (d : ℤ),
       (∀ i : ℤ, ((DerivedCategory.homologyFunctor X.Modules i).obj E).IsQuasicoherent) →
-      E.IsLE d → ((derivedGlobalSectionsOver f).obj E).IsLE (d + N) := by
-  obtain ⟨N, hN⟩ := exists_isZero_rightDerivedPlus_globalSectionsGroup X
+      E.IsLE d → ((Stacks.AlgebraicGeometry.derivedGlobalSectionsOver f).obj E).IsLE (d + N) := by
+  obtain ⟨N, hN⟩ := Stacks.AlgebraicGeometry.exists_isZero_rightDerivedPlus_globalSectionsGroup X
   refine ⟨(N : ℤ), fun E d hcoh hE => ?_⟩
   let T := forget₂ (ModuleCat.{u} A) AddCommGrpCat.{u}
   let W := HomotopyCategory.quasiIso X.Modules (ComplexShape.up ℤ)
-  let RGrp := ((globalSectionsGroup X).mapHomotopyCategory (ComplexShape.up ℤ) ⋙
+  let RGrp := ((Stacks.AlgebraicGeometry.globalSectionsGroup X).mapHomotopyCategory (ComplexShape.up ℤ) ⋙
     DerivedCategory.Qh).totalRightDerived DerivedCategory.Qh W
-  let αGrp := ((globalSectionsGroup X).mapHomotopyCategory (ComplexShape.up ℤ) ⋙
+  let αGrp := ((Stacks.AlgebraicGeometry.globalSectionsGroup X).mapHomotopyCategory (ComplexShape.up ℤ) ⋙
     DerivedCategory.Qh).totalRightDerivedUnit DerivedCategory.Qh W
   have hbound : (RGrp.obj E).IsLE (d + (N : ℤ) - 1) :=
-    isLE_rightDerivedFunctor_obj_addCommGrpCat X (globalSectionsGroup X) RGrp αGrp N hN E hcoh
+    Stacks.AlgebraicGeometry.isLE_rightDerivedFunctor_obj_addCommGrpCat X (Stacks.AlgebraicGeometry.globalSectionsGroup X) RGrp αGrp N hN E hcoh
       d hE
-  let eT : derivedGlobalSectionsOver f ⋙ T.mapDerivedCategory ≅ RGrp :=
+  let eT : Stacks.AlgebraicGeometry.derivedGlobalSectionsOver f ⋙ T.mapDerivedCategory ≅ RGrp :=
     Stacks.Cohomology.SiteCohomologyPresheaf.totalRightDerivedMapDerivedCategoryIso
-      (globalSectionsOver f) T
+      (Stacks.AlgebraicGeometry.globalSectionsOver f) T
   rw [DerivedCategory.isLE_iff]
   intro m hm
   have hz : IsZero ((DerivedCategory.homologyFunctor AddCommGrpCat.{u} m).obj (RGrp.obj E)) :=
     DerivedCategory.isZero_of_isLE _ (d + (N : ℤ) - 1) m (by omega)
   have hz' : IsZero ((DerivedCategory.homologyFunctor AddCommGrpCat.{u} m).obj
-      (T.mapDerivedCategory.obj ((derivedGlobalSectionsOver f).obj E))) :=
+      (T.mapDerivedCategory.obj ((Stacks.AlgebraicGeometry.derivedGlobalSectionsOver f).obj E))) :=
     hz.of_iso ((DerivedCategory.homologyFunctor AddCommGrpCat.{u} m).mapIso (eT.app E))
   have hz'' : IsZero (T.obj ((DerivedCategory.homologyFunctor (ModuleCat.{u} A) m).obj
-      ((derivedGlobalSectionsOver f).obj E))) :=
-    hz'.of_iso ((T.mapDerivedCategoryHomologyIso m).app _).symm
+      ((Stacks.AlgebraicGeometry.derivedGlobalSectionsOver f).obj E))) :=
+    hz'.of_iso (((Stacks.CategoryTheory.Functor.mapDerivedCategoryHomologyIso T m)).app _).symm
   exact ModuleCat.isZero_iff_subsingleton.mpr (AddCommGrpCat.subsingleton_of_isZero hz'')
 
 end GlobalSections
@@ -314,7 +314,7 @@ pseudo-coherent `E`. This is
 `G = F ⋙ RΓ(X, -)`, whose two inputs are [Stacks, Tag 08ES]
 (`AlgebraicGeometry.PerfectApproximation.hasApproximationByPerfectComplexes`) and the bound
 `exists_isLE_derivedGlobalSectionsOver_obj` on the cohomological dimension of `RΓ(X, -)`. -/
-theorem isPseudoCoherent_derivedGlobalSectionsOver_obj_of_isPseudoCoherent
+theorem _root_.Stacks.AlgebraicGeometry.isPseudoCoherent_derivedGlobalSectionsOver_obj_of_isPseudoCoherent
     [CompactSpace X] [QuasiSeparatedSpace X]
     (F : DerivedCategory (StructureSheafModules X.sheaf) ⥤
       DerivedCategory (StructureSheafModules X.sheaf))
@@ -329,25 +329,25 @@ theorem isPseudoCoherent_derivedGlobalSectionsOver_obj_of_isPseudoCoherent
       (F.obj C).IsLE (c + b))
     (hpc : ∀ E : DerivedCategory (StructureSheafModules X.sheaf),
       Stacks.Cohomology.PerfectComplexes.IsPerfect (X := X.toRingedSpace) E →
-        StacksDraft.PseudoCoherence.IsPseudoCoherent ((derivedGlobalSectionsOver f).obj (F.obj E)))
+        Stacks.PseudoCoherence.IsPseudoCoherent ((Stacks.AlgebraicGeometry.derivedGlobalSectionsOver f).obj (F.obj E)))
     (E : DerivedCategory (StructureSheafModules X.sheaf))
-    (hE : RingedSpace.IsPseudoCoherent (X := X.toRingedSpace) E) :
-    StacksDraft.PseudoCoherence.IsPseudoCoherent ((derivedGlobalSectionsOver f).obj (F.obj E)) := by
-  obtain ⟨N, hN⟩ := exists_isLE_derivedGlobalSectionsOver_obj f
+    (hE : Stacks.AlgebraicGeometry.RingedSpace.IsPseudoCoherent (X := X.toRingedSpace) E) :
+    Stacks.PseudoCoherence.IsPseudoCoherent ((Stacks.AlgebraicGeometry.derivedGlobalSectionsOver f).obj (F.obj E)) := by
+  obtain ⟨N, hN⟩ := Stacks.AlgebraicGeometry.exists_isLE_derivedGlobalSectionsOver_obj f
   let H : DerivedCategory X.Modules ⥤ DerivedCategory (ModuleCat.{u} A) :=
-    derivedGlobalSectionsOver f
-  let : H.CommShift ℤ := derivedGlobalSectionsOver_commShift f
-  have : H.IsTriangulated := derivedGlobalSectionsOver_isTriangulated f
-  refine PerfectApproximation.isPseudoCoherent_obj_of_hasApproximationByPerfect X
+    Stacks.AlgebraicGeometry.derivedGlobalSectionsOver f
+  let : H.CommShift ℤ := Stacks.AlgebraicGeometry.derivedGlobalSectionsOver_commShift f
+  have : H.IsTriangulated := Stacks.AlgebraicGeometry.derivedGlobalSectionsOver_isTriangulated f
+  refine Stacks.AlgebraicGeometry.PerfectApproximation.isPseudoCoherent_obj_of_hasApproximationByPerfect X
     (F ⋙ H) (b + N)
     (fun _ _ _ _ _ _ h => ⟨_, _, _, H.map_distinguished _ (F.map_distinguished _ h)⟩) ?_
-    (PerfectApproximation.hasApproximationByPerfectComplexes X) hpc E hE
+    (Stacks.AlgebraicGeometry.PerfectApproximation.hasApproximationByPerfectComplexes X) hpc E hE
   intro C hCqc c hCvan i hi
   have hCle : C.IsLE (c - 1) := by
     rw [DerivedCategory.isLE_iff]
     exact fun j hj => hCvan j (by omega)
   have := hN (F.obj C) (c - 1 + b) (hFqc C hCqc) (hFle C (c - 1) hCle)
-  exact DerivedCategory.isZero_of_isLE ((derivedGlobalSectionsOver f).obj (F.obj C))
+  exact DerivedCategory.isZero_of_isLE ((Stacks.AlgebraicGeometry.derivedGlobalSectionsOver f).obj (F.obj C))
     (c - 1 + b + N) i (by omega)
 
 /-- **[Stacks, Tag 0CSH].** Let `A` be a ring, let `X` be a quasi-compact and quasi-separated
@@ -363,7 +363,7 @@ with `K` raises the vanishing bound by an upper bound `b` of the cohomology of `
 ([Stacks, Tag 08D5]); so `RΓ(X, P ⊗^𝐋 K) ⟶ RΓ(X, E ⊗^𝐋 K)` is an isomorphism in high degrees and
 the pseudo-coherence of its source passes to its target degree by degree. -/
 @[stacks 0CSH]
-theorem isPseudoCoherent_derivedGlobalSectionsOver_tensor_of_isPseudoCoherent
+theorem _root_.Stacks.AlgebraicGeometry.isPseudoCoherent_derivedGlobalSectionsOver_tensor_of_isPseudoCoherent
     [CompactSpace X] [QuasiSeparatedSpace X]
     (K : DerivedCategory (StructureSheafModules X.sheaf))
     (hK : ∀ i : ℤ, ((DerivedCategory.homologyFunctor (StructureSheafModules X.sheaf) i).obj
@@ -372,22 +372,22 @@ theorem isPseudoCoherent_derivedGlobalSectionsOver_tensor_of_isPseudoCoherent
       IsZero ((DerivedCategory.homologyFunctor (StructureSheafModules X.sheaf) i).obj K))
     (hpc : ∀ E : DerivedCategory (StructureSheafModules X.sheaf),
       Stacks.Cohomology.PerfectComplexes.IsPerfect (X := X.toRingedSpace) E →
-        StacksDraft.PseudoCoherence.IsPseudoCoherent
-          ((derivedGlobalSectionsOver f).obj (((derivedTensor X.sheaf).obj E).obj K)))
+        Stacks.PseudoCoherence.IsPseudoCoherent
+          ((Stacks.AlgebraicGeometry.derivedGlobalSectionsOver f).obj (((derivedTensor X.sheaf).obj E).obj K)))
     (E : DerivedCategory (StructureSheafModules X.sheaf))
-    (hE : RingedSpace.IsPseudoCoherent (X := X.toRingedSpace) E) :
-    StacksDraft.PseudoCoherence.IsPseudoCoherent
-      ((derivedGlobalSectionsOver f).obj (((derivedTensor X.sheaf).obj E).obj K)) := by
+    (hE : Stacks.AlgebraicGeometry.RingedSpace.IsPseudoCoherent (X := X.toRingedSpace) E) :
+    Stacks.PseudoCoherence.IsPseudoCoherent
+      ((Stacks.AlgebraicGeometry.derivedGlobalSectionsOver f).obj (((derivedTensor X.sheaf).obj E).obj K)) := by
   obtain ⟨b, hb⟩ := hKb
   have hKle : K.IsLE b := by rwa [DerivedCategory.isLE_iff]
-  exact isPseudoCoherent_derivedGlobalSectionsOver_obj_of_isPseudoCoherent f
+  exact Stacks.AlgebraicGeometry.isPseudoCoherent_derivedGlobalSectionsOver_obj_of_isPseudoCoherent f
     ((derivedTensor X.sheaf).flip.obj K)
     (hFs := (canonicalDerivedTensorProduct
       (Stacks.SheafOfModules.ringedSite X.sheaf)).commShift_left K)
     (hFt := (canonicalDerivedTensorProduct (Stacks.SheafOfModules.ringedSite X.sheaf)).exact_left K)
     b
-    (fun C hC i => isQuasicoherent_homology_derivedTensor_obj_obj X C K hC hK i)
-    (fun C c hC => isLE_derivedTensor_obj_obj X C K c b hC hKle) hpc E hE
+    (fun C hC i => Stacks.AlgebraicGeometry.isQuasicoherent_homology_derivedTensor_obj_obj X C K hC hK i)
+    (fun C c hC => Stacks.AlgebraicGeometry.isLE_derivedTensor_obj_obj X C K c b hC hKle) hpc E hE
 
 /-- **[Stacks, Tag 0CSH], with the factors of the tensor product in the other order.** The same
 statement for `RΓ(X, K ⊗^𝐋 E)`, the derived tensor product being symmetric: if
@@ -395,7 +395,7 @@ statement for `RΓ(X, K ⊗^𝐋 E)`, the derived tensor product being symmetric
 pseudo-coherent `E`. The proof is that of
 `AlgebraicGeometry.isPseudoCoherent_derivedGlobalSectionsOver_tensor_of_isPseudoCoherent` with
 the partial functor `K ⊗^𝐋 -` in place of `- ⊗^𝐋 K`. -/
-theorem isPseudoCoherent_derivedGlobalSectionsOver_tensor_of_isPseudoCoherent'
+theorem _root_.Stacks.AlgebraicGeometry.isPseudoCoherent_derivedGlobalSectionsOver_tensor_of_isPseudoCoherent'
     [CompactSpace X] [QuasiSeparatedSpace X]
     (K : DerivedCategory (StructureSheafModules X.sheaf))
     (hK : ∀ i : ℤ, ((DerivedCategory.homologyFunctor (StructureSheafModules X.sheaf) i).obj
@@ -404,25 +404,25 @@ theorem isPseudoCoherent_derivedGlobalSectionsOver_tensor_of_isPseudoCoherent'
       IsZero ((DerivedCategory.homologyFunctor (StructureSheafModules X.sheaf) i).obj K))
     (hpc : ∀ E : DerivedCategory (StructureSheafModules X.sheaf),
       Stacks.Cohomology.PerfectComplexes.IsPerfect (X := X.toRingedSpace) E →
-        StacksDraft.PseudoCoherence.IsPseudoCoherent
-          ((derivedGlobalSectionsOver f).obj (((derivedTensor X.sheaf).obj K).obj E)))
+        Stacks.PseudoCoherence.IsPseudoCoherent
+          ((Stacks.AlgebraicGeometry.derivedGlobalSectionsOver f).obj (((derivedTensor X.sheaf).obj K).obj E)))
     (E : DerivedCategory (StructureSheafModules X.sheaf))
-    (hE : RingedSpace.IsPseudoCoherent (X := X.toRingedSpace) E) :
-    StacksDraft.PseudoCoherence.IsPseudoCoherent
-      ((derivedGlobalSectionsOver f).obj (((derivedTensor X.sheaf).obj K).obj E)) := by
+    (hE : Stacks.AlgebraicGeometry.RingedSpace.IsPseudoCoherent (X := X.toRingedSpace) E) :
+    Stacks.PseudoCoherence.IsPseudoCoherent
+      ((Stacks.AlgebraicGeometry.derivedGlobalSectionsOver f).obj (((derivedTensor X.sheaf).obj K).obj E)) := by
   obtain ⟨b, hb⟩ := hKb
   have hKle : K.IsLE b := by rwa [DerivedCategory.isLE_iff]
-  exact isPseudoCoherent_derivedGlobalSectionsOver_obj_of_isPseudoCoherent f
+  exact Stacks.AlgebraicGeometry.isPseudoCoherent_derivedGlobalSectionsOver_obj_of_isPseudoCoherent f
     ((derivedTensor X.sheaf).obj K)
     (hFs := (canonicalDerivedTensorProduct
       (Stacks.SheafOfModules.ringedSite X.sheaf)).commShift_right K)
     (hFt := (canonicalDerivedTensorProduct
       (Stacks.SheafOfModules.ringedSite X.sheaf)).exact_right K)
     b
-    (fun C hC i => isQuasicoherent_homology_derivedTensor_obj_obj X K C hK hC i)
+    (fun C hC i => Stacks.AlgebraicGeometry.isQuasicoherent_homology_derivedTensor_obj_obj X K C hK hC i)
     (fun C c hC => by
       rw [add_comm c b]
-      exact isLE_derivedTensor_obj_obj X K C b c hKle hC) hpc E hE
+      exact Stacks.AlgebraicGeometry.isLE_derivedTensor_obj_obj X K C b c hKle hC) hpc E hE
 
 section Site
 
@@ -443,7 +443,7 @@ opens of `X` ([Stacks, Tag 08G5]) rather than for the ringed space ([Stacks, Tag
 notions agree: a perfect object of the ringed space is perfect for the site
 (`Stacks.Cohomology.PerfectComplexes.isPerfect_ringedSite_of_isPerfect`), which is the direction
 needed to feed the hypothesis here to the ringed-space form. -/
-theorem isPseudoCoherent_derivedGlobalSectionsOver_tensor_of_isPseudoCoherent_of_ringedSite
+theorem _root_.Stacks.AlgebraicGeometry.isPseudoCoherent_derivedGlobalSectionsOver_tensor_of_isPseudoCoherent_of_ringedSite
     [CompactSpace X] [QuasiSeparatedSpace X]
     (K : DerivedCategory (StructureSheafModules X.sheaf))
     (hK : ∀ i : ℤ, ((DerivedCategory.homologyFunctor (StructureSheafModules X.sheaf) i).obj
@@ -452,13 +452,13 @@ theorem isPseudoCoherent_derivedGlobalSectionsOver_tensor_of_isPseudoCoherent_of
       IsZero ((DerivedCategory.homologyFunctor (StructureSheafModules X.sheaf) i).obj K))
     (hpc : ∀ E : DerivedCategory (StructureSheafModules X.sheaf),
       (Stacks.SheafOfModules.ringedSite X.sheaf).IsPerfect E →
-        StacksDraft.PseudoCoherence.IsPseudoCoherent
-          ((derivedGlobalSectionsOver f).obj (((derivedTensor X.sheaf).obj K).obj E)))
+        Stacks.PseudoCoherence.IsPseudoCoherent
+          ((Stacks.AlgebraicGeometry.derivedGlobalSectionsOver f).obj (((derivedTensor X.sheaf).obj K).obj E)))
     (E : DerivedCategory (StructureSheafModules X.sheaf))
-    (hE : RingedSpace.IsPseudoCoherent (X := X.toRingedSpace) E) :
-    StacksDraft.PseudoCoherence.IsPseudoCoherent
-      ((derivedGlobalSectionsOver f).obj (((derivedTensor X.sheaf).obj K).obj E)) :=
-  isPseudoCoherent_derivedGlobalSectionsOver_tensor_of_isPseudoCoherent' f K hK hKb
+    (hE : Stacks.AlgebraicGeometry.RingedSpace.IsPseudoCoherent (X := X.toRingedSpace) E) :
+    Stacks.PseudoCoherence.IsPseudoCoherent
+      ((Stacks.AlgebraicGeometry.derivedGlobalSectionsOver f).obj (((derivedTensor X.sheaf).obj K).obj E)) :=
+  Stacks.AlgebraicGeometry.isPseudoCoherent_derivedGlobalSectionsOver_tensor_of_isPseudoCoherent' f K hK hKb
     (fun E' hE' => hpc E'
       (Stacks.Cohomology.PerfectComplexes.isPerfect_ringedSite_of_isPerfect X.toRingedSpace E' hE'))
     E hE

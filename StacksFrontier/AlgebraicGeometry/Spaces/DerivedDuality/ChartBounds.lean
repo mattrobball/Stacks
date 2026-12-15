@@ -23,18 +23,20 @@ covering makes the bounds uniform. This is the quasi-compact clause of Stacks 0E
 * [Stacks Project, Tag 0A89](https://stacks.math.columbia.edu/tag/0A89)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.RingedSite
+open scoped _root_.AlgebraicGeometry
 
 /-- **A lower bound for the dual of a bounded-above object** on an affine Noetherian scheme with a
 dualizing complex `ω`: `ω` is bounded below, say in degrees `≥ a`, and then
 `R𝓗om(X, ω)` lies in degrees `≥ a - m` for `X` in degrees `≤ m`. -/
-theorem exists_lower_bound_schemeDual (T : Scheme.{u}) [IsAffine T] [IsNoetherian T]
+theorem exists_lower_bound_schemeDual (T : AlgebraicGeometry.Scheme.{u}) [AlgebraicGeometry.IsAffine T] [AlgebraicGeometry.IsNoetherian T]
     (ω : SchemeStdDerived T)
     (hω : letI : HasDerivedCategory T.Modules := HasDerivedCategory.standard _
       Stacks.Duality.IsDualizingComplex ω) :
@@ -140,3 +142,4 @@ theorem exists_lower_bound_dual_of_charts {ι : Type*} [Finite ι] {V : ι → Y
 end AlgebraicGeometry.RingedSite
 
 end
+end Stacks

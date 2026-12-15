@@ -33,16 +33,18 @@ is `AlgebraicGeometry.SmallEtale.fShriekStalkIso_natural` and
 * [Stacks Project, Tag 0F6P](https://stacks.math.columbia.edu/tag/0F6P)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u v
 
 namespace AlgebraicGeometry.SmallEtale
+open scoped _root_.AlgebraicGeometry
 
 variable (B : BigEtaleSite.{u}) {X Y : B.Scheme} (f : X ⟶ Y)
-  [LocallyOfFiniteType (B.inclusion.map f)] [LocallyQuasiFinite (B.inclusion.map f)]
+  [AlgebraicGeometry.LocallyOfFiniteType (B.inclusion.map f)] [AlgebraicGeometry.LocallyQuasiFinite (B.inclusion.map f)]
 
 /-- **Stacks 0F5F, part (1), as an isomorphism of functors.** The composite of the direct image
 with compact support `f_!` with the stalk functor at a geometric point `ȳ` of `Y` is the
@@ -51,7 +53,7 @@ coproduct of the stalk functors of `X` at the geometric points lying over `ȳ`. 
 public def fShriekStalkFunctorIso (s : GeometricPoint Y.obj) :
     fShriekFunctor.{u, v} B f ⋙ (geometricPointSitePoint B Y.obj Y.property s).sheafFiber
         (A := AddCommGrpCat.{max (u + 1) v}) ≅
-      Adjunction.sigmaFamily (fun x : GeometricFiberPoint B f s =>
+      CategoryTheory.Adjunction.sigmaFamily (fun x : GeometricFiberPoint B f s =>
         (geometricPointSitePoint B X.obj X.property (x.toGeometricPoint B f s)).sheafFiber
           (A := AddCommGrpCat.{max (u + 1) v})) :=
   NatIso.ofComponents
@@ -80,3 +82,4 @@ public def fShriekStalkFunctorIso (s : GeometricPoint Y.obj) :
 end AlgebraicGeometry.SmallEtale
 
 end
+end Stacks

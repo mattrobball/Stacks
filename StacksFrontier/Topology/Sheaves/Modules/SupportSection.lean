@@ -36,6 +36,7 @@ import StacksCore.Tactic.EgaSgaAttribute
 
 @[expose] public section
 
+namespace Stacks
 universe u
 
 set_option backward.isDefEq.respectTransparency false
@@ -77,6 +78,7 @@ and those of `O_X` on the `RingCat`-valued presheaf `X.presheafRing`.
 open TopCat CategoryTheory TopologicalSpace
 
 namespace AlgebraicGeometry.RingedSpace.ModuleSheaf
+open scoped _root_.AlgebraicGeometry _root_.AlgebraicGeometry.RingedSpace
 
 variable {X : AlgebraicGeometry.RingedSpace.{u, u}}
 
@@ -103,24 +105,26 @@ noncomputable def supp (F : ModuleSheaf X) : Set X.carrier :=
 end AlgebraicGeometry.RingedSpace.ModuleSheaf
 
 namespace AlgebraicGeometry.RingedSpace
+open scoped _root_.AlgebraicGeometry _root_.AlgebraicGeometry.RingedSpace
 
 variable (X : AlgebraicGeometry.RingedSpace.{u, u})
 
 /-- The germ at `x ∈ U` of a section `f : O_X(U)` of the sheaf of rings, as an element of
 the ring stalk `O_{X,x}`. -/
 noncomputable def ringSectionGerm (U : Opens X.carrier) (x : X.carrier) (hx : x ∈ U)
-    (f : (X.presheafRing).obj (Opposite.op U)) : (X.presheafRing).stalk x :=
-  ((X.presheafRing).germ U x hx) f
+    (f : ((presheafRing X)).obj (Opposite.op U)) : ((presheafRing X)).stalk x :=
+  (((presheafRing X)).germ U x hx) f
 
 /-- The support of a section `f : O_X(U)` of the sheaf of rings, the set of points `x ∈ U`
 at which the germ `f_x` is nonzero in `O_{X,x}`. -/
 noncomputable def suppRingSection (U : Opens X.carrier)
-    (f : (X.presheafRing).obj (Opposite.op U)) : Set X.carrier :=
-  {x | ∃ hx : x ∈ U, X.ringSectionGerm U x hx f ≠ 0}
+    (f : ((presheafRing X)).obj (Opposite.op U)) : Set X.carrier :=
+  {x | ∃ hx : x ∈ U, (RingedSpace.ringSectionGerm X U x hx f) ≠ 0}
 
 end AlgebraicGeometry.RingedSpace
 
 namespace AlgebraicGeometry.RingedSpace.ModuleSheaf
+open scoped _root_.AlgebraicGeometry _root_.AlgebraicGeometry.RingedSpace
 
 variable {X : AlgebraicGeometry.RingedSpace.{u, u}}
 
@@ -152,8 +156,8 @@ theorem isClosed_suppSection (F : ModuleSheaf X) (U : Opens X.carrier)
 /-- For `f : O_X(U)` and `s : F(U)`, `Supp(f • s) ⊆ Supp(f) ∩ Supp(s)`. -/
 @[stacks 01AU "(2)"]
 theorem suppSection_smul_subset (F : ModuleSheaf X) (U : Opens X.carrier)
-    (f : (X.presheafRing).obj (Opposite.op U)) (s : F.toPresheaf.obj (Opposite.op U)) :
-    F.suppSection U (f • s) ⊆ X.suppRingSection U f ∩ F.suppSection U s := by
+    (f : ((presheafRing X)).obj (Opposite.op U)) (s : F.toPresheaf.obj (Opposite.op U)) :
+    F.suppSection U (f • s) ⊆ (RingedSpace.suppRingSection X U f) ∩ F.suppSection U s := by
   intro x ⟨hxU, hne⟩
   simp only [sectionGerm, PresheafOfModules.germ_ringCat_smul] at hne
   refine ⟨⟨hxU, ?_⟩, ⟨hxU, ?_⟩⟩
@@ -206,13 +210,14 @@ theorem suppSection_map_subset (F G : ModuleSheaf X)
   apply hne
   rw [sectionGerm] at hs ⊢
   have key := TopCat.Presheaf.stalkFunctor_map_germ_apply (C := Ab) U x hxU
-    ((PresheafOfModules.toPresheaf X.presheafRing).map φ) s
+    ((PresheafOfModules.toPresheaf (presheafRing X)).map φ) s
   have hz : (TopCat.Presheaf.stalkFunctor Ab x).map
-        ((PresheafOfModules.toPresheaf X.presheafRing).map φ)
-        ((TopCat.Presheaf.germ ((PresheafOfModules.toPresheaf X.presheafRing).obj F.toPresheaf)
+        ((PresheafOfModules.toPresheaf (presheafRing X)).map φ)
+        ((TopCat.Presheaf.germ ((PresheafOfModules.toPresheaf (presheafRing X)).obj F.toPresheaf)
           U x hxU) s) = 0 := by
-    rw [show (TopCat.Presheaf.germ ((PresheafOfModules.toPresheaf X.presheafRing).obj F.toPresheaf)
+    rw [show (TopCat.Presheaf.germ ((PresheafOfModules.toPresheaf (presheafRing X)).obj F.toPresheaf)
         U x hxU) s = (F.abPresheaf.germ U x hxU) s from rfl, hs, map_zero]
   exact key.symm.trans hz
 
 end AlgebraicGeometry.RingedSpace.ModuleSheaf
+end Stacks

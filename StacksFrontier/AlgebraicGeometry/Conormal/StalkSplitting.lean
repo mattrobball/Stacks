@@ -46,7 +46,7 @@ of cotangent fibres.
 
 open CategoryTheory Opposite TopologicalSpace
 open AlgebraicGeometry
-open RingedSpaceModuleAdjunction
+open _root_.Stacks.RingedSpaceModuleAdjunction
 
 universe u
 

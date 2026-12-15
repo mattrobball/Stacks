@@ -61,17 +61,19 @@ preimage of it back; the transport is
 * [Stacks Project, Tag 03JH](https://stacks.math.columbia.edu/tag/03JH)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] pointTopology
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-! ### Points and isomorphisms -/
 
@@ -101,13 +103,13 @@ noncomputable def openSubspaceOfRepr
 theorem isOpenImmersion_openSubspaceOfReprHom
     (U : ((BigFppfOver.toScheme B S hS).obj F.reprX).Opens) :
     IsOpenImmersion B S hS (openSubspaceOfReprHom B S hS F U) := by
-  have hUι : _root_.AlgebraicGeometry.IsOpenImmersion (Scheme.Opens.ι U) := inferInstance
+  have hUι : _root_.AlgebraicGeometry.IsOpenImmersion (AlgebraicGeometry.Scheme.Opens.ι U) := inferInstance
   have hj : IsOpenImmersion B S hS (yoneda.map (openSiteObjectHom B S hS F.reprX U)) :=
     isOpenImmersion_yoneda_map B S hS (openSiteObjectHom B S hS F.reprX U)
       (by rw [map_openSiteObjectHom]; exact hUι)
   exact MorphismProperty.RespectsIso.postcomp
     (MorphismProperty.presheaf (MorphismProperty.inverseImage
-      (@_root_.AlgebraicGeometry.IsOpenImmersion.{u} : MorphismProperty Scheme.{u})
+      (@_root_.AlgebraicGeometry.IsOpenImmersion.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)))
     F.reprW.hom _ hj
 
@@ -128,7 +130,7 @@ theorem isRepresentable_openSubspaceOfRepr
 /-- The site object cut out by an affine open of the representing scheme is affine. -/
 private theorem isAffine_toScheme_openSiteObject
     (U : ((BigFppfOver.toScheme B S hS).obj F.reprX).affineOpens) :
-    IsAffine ((BigFppfOver.toScheme B S hS).obj (openSiteObject B S hS F.reprX U.val)) := U.property
+    AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj (openSiteObject B S hS F.reprX U.val)) := U.property
 
 /-- The subspace cut out by an *affine* open of the representing scheme is an affine
 algebraic space. -/
@@ -167,14 +169,14 @@ theorem exists_affineOpen_mem_openSubspaceOfRepr (x : points B S hS F) :
   -- Choose an affine open containing it.
   have hmem : z ∈ (⨆ U : ((BigFppfOver.toScheme B S hS).obj F.reprX).affineOpens,
       (U : ((BigFppfOver.toScheme B S hS).obj F.reprX).Opens)) := by
-    rw [iSup_affineOpens_eq_top]; trivial
+    rw [AlgebraicGeometry.iSup_affineOpens_eq_top]; trivial
   obtain ⟨U, hU⟩ := TopologicalSpace.Opens.mem_iSup.mp hmem
   refine ⟨U, ?_⟩
   -- A preimage of `z` on the open, as a point of the site object it cuts out.
   have hrange : z ∈ Set.range ((BigFppfOver.toScheme B S hS).map
       (openSiteObjectHom B S hS F.reprX U.val)) := by
-    change z ∈ Set.range (Scheme.Opens.ι U.val).base
-    rw [Scheme.Opens.range_ι]
+    change z ∈ Set.range (AlgebraicGeometry.Scheme.Opens.ι U.val).base
+    rw [AlgebraicGeometry.Scheme.Opens.range_ι]
     exact hU
   obtain ⟨y, hy⟩ := hrange
   have _ : Mono (openSubspaceOfReprHom B S hS F U.val) :=
@@ -204,3 +206,4 @@ theorem exists_affineOpen_mem_openSubspaceOfRepr (x : points B S hS F) :
 end AlgebraicGeometry.Space
 
 end
+end Stacks

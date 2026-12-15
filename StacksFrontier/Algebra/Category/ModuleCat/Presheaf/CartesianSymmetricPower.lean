@@ -81,41 +81,41 @@ variable {R A : Type*} [CommRing R] [CommRing A] [Algebra R A]
   {M : Type*} [AddCommGroup M] [Module R M] {N : Type*} [AddCommGroup N] [Module A N]
 
 /-- `Sym` of a left inverse after `Sym` of a linear map is the identity. -/
-private theorem mapₛₗ_comp_eq_self {A P Q : Type*} [CommRing A] [AddCommGroup P] [Module A P]
+private theorem _root_.Stacks.SymPow.mapₛₗ_comp_eq_self {A P Q : Type*} [CommRing A] [AddCommGroup P] [Module A P]
     [AddCommGroup Q] [Module A Q] (a : P →ₗ[A] Q) (b : Q →ₗ[A] P) (h : ∀ m, b (a m) = m)
     (x : SymmetricAlgebra A P) :
-    SymmetricAlgebra.mapₛₗ (RingHom.id A) b (SymmetricAlgebra.mapₛₗ (RingHom.id A) a x) = x := by
-  rw [← SymmetricAlgebra.mapₛₗ_eq_comp (φ := RingHom.id A) (ψ := RingHom.id A)
+    Stacks.SymmetricAlgebra.mapₛₗ (RingHom.id A) b (Stacks.SymmetricAlgebra.mapₛₗ (RingHom.id A) a x) = x := by
+  rw [← Stacks.SymmetricAlgebra.mapₛₗ_eq_comp (φ := RingHom.id A) (ψ := RingHom.id A)
     (χ := RingHom.id A) a b LinearMap.id (fun _ => rfl) (fun m => (h m).symm)]
-  exact SymmetricAlgebra.mapₛₗ_eq_self _ (fun _ => rfl) (fun _ => rfl) _
+  exact Stacks.SymmetricAlgebra.mapₛₗ_eq_self _ (fun _ => rfl) (fun _ => rfl) _
 
 /-- `Symⁿ` of an equivalence of modules is bijective. -/
-theorem bijective_symMapₛₗ_of_linearEquiv (n : ℕ) {M' : Type*} [AddCommGroup M'] [Module A M']
+theorem _root_.Stacks.SymPow.bijective_symMapₛₗ_of_linearEquiv (n : ℕ) {M' : Type*} [AddCommGroup M'] [Module A M']
     (e : M' ≃ₗ[A] N) :
-    Function.Bijective (symMapₛₗ n (RingHom.id A) (e : M' →ₗ[A] N)) := by
+    Function.Bijective (Stacks.SymPow.symMapₛₗ n (RingHom.id A) (e : M' →ₗ[A] N)) := by
   refine Function.bijective_iff_has_inverse.2
-    ⟨symMapₛₗ n (RingHom.id A) (e.symm : N →ₗ[A] M'), fun x => Subtype.ext ?_,
+    ⟨Stacks.SymPow.symMapₛₗ n (RingHom.id A) (e.symm : N →ₗ[A] M'), fun x => Subtype.ext ?_,
       fun y => Subtype.ext ?_⟩
-  · exact mapₛₗ_comp_eq_self (e : M' →ₗ[A] N) (e.symm : N →ₗ[A] M') e.symm_apply_apply _
-  · exact mapₛₗ_comp_eq_self (e.symm : N →ₗ[A] M') (e : M' →ₗ[A] N) e.apply_symm_apply _
+  · exact Stacks.SymPow.mapₛₗ_comp_eq_self (e : M' →ₗ[A] N) (e.symm : N →ₗ[A] M') e.symm_apply_apply _
+  · exact Stacks.SymPow.mapₛₗ_comp_eq_self (e.symm : N →ₗ[A] M') (e : M' →ₗ[A] N) e.apply_symm_apply _
 
 /-- The ring homomorphism `x ↦ Sym(e)(β⁻¹(1 ⊗ x))` from `Sym_R(M)` to `Sym_A(N)`, for `β` the
 base-change isomorphism of the symmetric algebra. -/
-noncomputable def symBaseChangeRingHom (e : A ⊗[R] M →ₗ[A] N) :
+noncomputable def _root_.Stacks.SymPow.symBaseChangeRingHom (e : A ⊗[R] M →ₗ[A] N) :
     SymmetricAlgebra R M →+* SymmetricAlgebra A N :=
-  ((SymmetricAlgebra.mapₛₗ (RingHom.id A) e).comp
-    (SymmetricAlgebra.symmetricAlgebraBaseChange R A M).symm.toRingEquiv.toRingHom).comp
+  ((Stacks.SymmetricAlgebra.mapₛₗ (RingHom.id A) e).comp
+    (Stacks.SymmetricAlgebra.symmetricAlgebraBaseChange R A M).symm.toRingEquiv.toRingHom).comp
     (Algebra.TensorProduct.includeRight (R := R) (A := A)
       (B := SymmetricAlgebra R M)).toRingHom
 
 /-- When `e (1 ⊗ m) = u m`, the ring homomorphism through the base change is `Sym` of `u`. -/
-theorem symBaseChangeRingHom_eq_mapₛₗ (e : A ⊗[R] M →ₗ[A] N) (u : M →ₛₗ[algebraMap R A] N)
+theorem _root_.Stacks.SymPow.symBaseChangeRingHom_eq_mapₛₗ (e : A ⊗[R] M →ₗ[A] N) (u : M →ₛₗ[algebraMap R A] N)
     (he : ∀ m, e (1 ⊗ₜ m) = u m) :
-    symBaseChangeRingHom e = SymmetricAlgebra.mapₛₗ (algebraMap R A) u := by
-  refine SymmetricAlgebra.ringHom_ext (fun r => ?_) (fun m => ?_)
-  · rw [SymmetricAlgebra.mapₛₗ_algebraMap]
-    change SymmetricAlgebra.mapₛₗ (RingHom.id A) e
-        ((SymmetricAlgebra.symmetricAlgebraBaseChange R A M).symm
+    Stacks.SymPow.symBaseChangeRingHom e = Stacks.SymmetricAlgebra.mapₛₗ (algebraMap R A) u := by
+  refine Stacks.SymmetricAlgebra.ringHom_ext (fun r => ?_) (fun m => ?_)
+  · rw [Stacks.SymmetricAlgebra.mapₛₗ_algebraMap]
+    change Stacks.SymmetricAlgebra.mapₛₗ (RingHom.id A) e
+        ((Stacks.SymmetricAlgebra.symmetricAlgebraBaseChange R A M).symm
           ((1 : A) ⊗ₜ algebraMap R (SymmetricAlgebra R M) r)) = _
     have h : (1 : A) ⊗ₜ[R] algebraMap R (SymmetricAlgebra R M) r =
         algebraMap A (A ⊗[R] SymmetricAlgebra R M) (algebraMap R A r) := by
@@ -124,41 +124,41 @@ theorem symBaseChangeRingHom_eq_mapₛₗ (e : A ⊗[R] M →ₗ[A] N) (u : M �
         Algebra.algebraMap_eq_smul_one (A := A) r,
         TensorProduct.tmul_smul, TensorProduct.smul_tmul']
       rfl
-    rw [h, AlgEquiv.commutes, SymmetricAlgebra.mapₛₗ_algebraMap]
+    rw [h, AlgEquiv.commutes, Stacks.SymmetricAlgebra.mapₛₗ_algebraMap]
     rfl
-  · change SymmetricAlgebra.mapₛₗ (RingHom.id A) e
-        ((SymmetricAlgebra.symmetricAlgebraBaseChange R A M).symm
+  · change Stacks.SymmetricAlgebra.mapₛₗ (RingHom.id A) e
+        ((Stacks.SymmetricAlgebra.symmetricAlgebraBaseChange R A M).symm
           ((1 : A) ⊗ₜ SymmetricAlgebra.ι R M m)) = _
-    rw [SymmetricAlgebra.symmetricAlgebraBaseChange_symm_tmul_ι, SymmetricAlgebra.mapₛₗ_ι,
-      SymmetricAlgebra.mapₛₗ_ι, he]
+    rw [Stacks.SymmetricAlgebra.symmetricAlgebraBaseChange_symm_tmul_ι, Stacks.SymmetricAlgebra.mapₛₗ_ι,
+      Stacks.SymmetricAlgebra.mapₛₗ_ι, he]
 
 /-- **The base-change comparison of the `n`-th symmetric power**, `A ⊗_R Symⁿ_R(M) ⟶ Symⁿ_A(N)`,
 built from a comparison `e : A ⊗_R M ⟶ N`: the base-change isomorphism of symmetric powers
 followed by `Symⁿ(e)`. -/
-noncomputable def symPowBaseChangeHom (n : ℕ) (e : A ⊗[R] M →ₗ[A] N) :
-    A ⊗[R] symmetricPower n R M →ₗ[A] symmetricPower n A N :=
-  (symMapₛₗ n (RingHom.id A) e).comp
-    (SymmetricAlgebra.symmetricPowerBaseChange R A M n).toLinearMap
+noncomputable def _root_.Stacks.SymPow.symPowBaseChangeHom (n : ℕ) (e : A ⊗[R] M →ₗ[A] N) :
+    A ⊗[R] Stacks.SymPow.symmetricPower n R M →ₗ[A] Stacks.SymPow.symmetricPower n A N :=
+  (Stacks.SymPow.symMapₛₗ n (RingHom.id A) e).comp
+    (Stacks.SymmetricAlgebra.symmetricPowerBaseChange R A M n).toLinearMap
 
 /-- The comparison of the `n`-th symmetric power on a pure tensor, read in `Sym_A(N)`. -/
-theorem coe_symPowBaseChangeHom_tmul (n : ℕ) (e : A ⊗[R] M →ₗ[A] N)
+theorem _root_.Stacks.SymPow.coe_symPowBaseChangeHom_tmul (n : ℕ) (e : A ⊗[R] M →ₗ[A] N)
     (u : M →ₛₗ[algebraMap R A] N) (he : ∀ m, e (1 ⊗ₜ m) = u m) (a : A)
-    (x : symmetricPower n R M) :
-    (symPowBaseChangeHom n e (a ⊗ₜ x) : SymmetricAlgebra A N) =
-      a • SymmetricAlgebra.mapₛₗ (algebraMap R A) u (x : SymmetricAlgebra R M) := by
-  have h1 : (symPowBaseChangeHom n e (a ⊗ₜ x) : SymmetricAlgebra A N) =
-      SymmetricAlgebra.mapₛₗ (RingHom.id A) e
-        ((SymmetricAlgebra.symmetricAlgebraBaseChange R A M).symm
+    (x : Stacks.SymPow.symmetricPower n R M) :
+    (Stacks.SymPow.symPowBaseChangeHom n e (a ⊗ₜ x) : SymmetricAlgebra A N) =
+      a • Stacks.SymmetricAlgebra.mapₛₗ (algebraMap R A) u (x : SymmetricAlgebra R M) := by
+  have h1 : (Stacks.SymPow.symPowBaseChangeHom n e (a ⊗ₜ x) : SymmetricAlgebra A N) =
+      Stacks.SymmetricAlgebra.mapₛₗ (RingHom.id A) e
+        ((Stacks.SymmetricAlgebra.symmetricAlgebraBaseChange R A M).symm
           (a ⊗ₜ (x : SymmetricAlgebra R M))) := rfl
   rw [h1, TensorProduct.tmul_eq_smul_one_tmul, map_smul, Algebra.smul_def, map_mul,
-    SymmetricAlgebra.mapₛₗ_algebraMap, RingHom.id_apply, ← Algebra.smul_def]
-  exact congrArg (a • ·) (RingHom.congr_fun (symBaseChangeRingHom_eq_mapₛₗ e u he) _)
+    Stacks.SymmetricAlgebra.mapₛₗ_algebraMap, RingHom.id_apply, ← Algebra.smul_def]
+  exact congrArg (a • ·) (RingHom.congr_fun (Stacks.SymPow.symBaseChangeRingHom_eq_mapₛₗ e u he) _)
 
 /-- The comparison of the `n`-th symmetric power is bijective when `e` is. -/
-theorem bijective_symPowBaseChangeHom (n : ℕ) (e : A ⊗[R] M →ₗ[A] N)
-    (he : Function.Bijective e) : Function.Bijective (symPowBaseChangeHom n e) :=
-  (bijective_symMapₛₗ_of_linearEquiv n (LinearEquiv.ofBijective e he)).comp
-    (SymmetricAlgebra.symmetricPowerBaseChange R A M n).bijective
+theorem _root_.Stacks.SymPow.bijective_symPowBaseChangeHom (n : ℕ) (e : A ⊗[R] M →ₗ[A] N)
+    (he : Function.Bijective e) : Function.Bijective (Stacks.SymPow.symPowBaseChangeHom n e) :=
+  (Stacks.SymPow.bijective_symMapₛₗ_of_linearEquiv n (LinearEquiv.ofBijective e he)).comp
+    (Stacks.SymmetricAlgebra.symmetricPowerBaseChange R A M n).bijective
 
 end BaseChangeComparison
 

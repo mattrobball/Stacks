@@ -58,30 +58,32 @@ functors let equivalences, pullback functors and their faithfulness be stated di
 
 noncomputable section
 
+namespace Stacks
 universe u v
 
 namespace CategoryTheory.Limits
+open scoped _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 section Products
 
-variable {C : Type*} [Category C] [HasBinaryProducts C]
+variable {C : Type*} [CategoryTheory.Category C] [CategoryTheory.Limits.HasBinaryProducts C]
 
 /-- Apply a map to the last two factors of a left-associated triple product. -/
 abbrev prodMapLastTwo {A B C' D E : C} (φ : B ⨯ C' ⟶ D ⨯ E) :
     (A ⨯ B) ⨯ C' ⟶ (A ⨯ D) ⨯ E :=
-  (prod.associator A B C').hom ≫ prod.map (𝟙 A) φ ≫ (prod.associator A D E).inv
+  (CategoryTheory.Limits.prod.associator A B C').hom ≫ CategoryTheory.Limits.prod.map (𝟙 A) φ ≫ (CategoryTheory.Limits.prod.associator A D E).inv
 
 /-- Apply a map to the first and third factors, leaving the middle factor unchanged. -/
 abbrev prodMapFirstThird {A B C' D E : C} (φ : A ⨯ C' ⟶ D ⨯ E) :
     (A ⨯ B) ⨯ C' ⟶ (D ⨯ B) ⨯ E :=
-  prodMapLastTwo (prod.braiding B C').hom ≫ prod.map φ (𝟙 B) ≫
-    prodMapLastTwo (prod.braiding E B).hom
+  prodMapLastTwo (CategoryTheory.Limits.prod.braiding B C').hom ≫ CategoryTheory.Limits.prod.map φ (𝟙 B) ≫
+    prodMapLastTwo (CategoryTheory.Limits.prod.braiding E B).hom
 
 end Products
 
 section ProductNaturality
 
-variable {C : Type*} [Category C] [HasBinaryProducts C]
+variable {C : Type*} [CategoryTheory.Category C] [CategoryTheory.Limits.HasBinaryProducts C]
 variable {A B C₀ D E A' B' C' D' E' : C}
 
 /-- Naturality of `prodMapLastTwo` in all five factors. -/
@@ -89,22 +91,22 @@ lemma prodMapLastTwo_naturality
     (a : A ⟶ A') (b : B ⟶ B') (c : C₀ ⟶ C')
     (d : D ⟶ D') (e : E ⟶ E') (φ : B ⨯ C₀ ⟶ D ⨯ E)
     (ψ : B' ⨯ C' ⟶ D' ⨯ E')
-    (h : prod.map b c ≫ ψ = φ ≫ prod.map d e) :
-    prod.map (prod.map a b) c ≫ prodMapLastTwo ψ =
-      prodMapLastTwo φ ≫ prod.map (prod.map a d) e := by
-  have hn : prod.map a (prod.map d e) ≫ (prod.associator A' D' E').inv =
-      (prod.associator A D E).inv ≫ prod.map (prod.map a d) e := by
-    apply prod.hom_ext
-    · apply prod.hom_ext <;> simp
+    (h : CategoryTheory.Limits.prod.map b c ≫ ψ = φ ≫ CategoryTheory.Limits.prod.map d e) :
+    CategoryTheory.Limits.prod.map (CategoryTheory.Limits.prod.map a b) c ≫ prodMapLastTwo ψ =
+      prodMapLastTwo φ ≫ CategoryTheory.Limits.prod.map (CategoryTheory.Limits.prod.map a d) e := by
+  have hn : CategoryTheory.Limits.prod.map a (CategoryTheory.Limits.prod.map d e) ≫ (CategoryTheory.Limits.prod.associator A' D' E').inv =
+      (CategoryTheory.Limits.prod.associator A D E).inv ≫ CategoryTheory.Limits.prod.map (CategoryTheory.Limits.prod.map a d) e := by
+    apply CategoryTheory.Limits.prod.hom_ext
+    · apply CategoryTheory.Limits.prod.hom_ext <;> simp
     · simp
   dsimp only [prodMapLastTwo]
-  rw [prod.associator_naturality_assoc]
-  rw [← Category.assoc (prod.map a _) (prod.map (𝟙 A') ψ), prod.map_map]
-  simp only [Category.comp_id]
+  rw [CategoryTheory.Limits.prod.associator_naturality_assoc]
+  rw [← CategoryTheory.Category.assoc (CategoryTheory.Limits.prod.map a _) (CategoryTheory.Limits.prod.map (𝟙 A') ψ), CategoryTheory.Limits.prod.map_map]
+  simp only [CategoryTheory.Category.comp_id]
   rw [h]
-  rw [show prod.map a (φ ≫ prod.map d e) =
-    prod.map (𝟙 A) φ ≫ prod.map a (prod.map d e) by simp]
-  simp only [Category.assoc]
+  rw [show CategoryTheory.Limits.prod.map a (φ ≫ CategoryTheory.Limits.prod.map d e) =
+    CategoryTheory.Limits.prod.map (𝟙 A) φ ≫ CategoryTheory.Limits.prod.map a (CategoryTheory.Limits.prod.map d e) by simp]
+  simp only [CategoryTheory.Category.assoc]
   rw [hn]
 
 /-- Naturality of `prodMapFirstThird` in all five factors. -/
@@ -112,32 +114,33 @@ lemma prodMapFirstThird_naturality
     (a : A ⟶ A') (b : B ⟶ B') (c : C₀ ⟶ C')
     (d : D ⟶ D') (e : E ⟶ E') (φ : A ⨯ C₀ ⟶ D ⨯ E)
     (ψ : A' ⨯ C' ⟶ D' ⨯ E')
-    (h : prod.map a c ≫ ψ = φ ≫ prod.map d e) :
-    prod.map (prod.map a b) c ≫ prodMapFirstThird ψ =
-      prodMapFirstThird φ ≫ prod.map (prod.map d b) e := by
-  have h' := congrArg (fun t ↦ (prod.lift (prod.fst ≫ prod.fst) prod.snd :
+    (h : CategoryTheory.Limits.prod.map a c ≫ ψ = φ ≫ CategoryTheory.Limits.prod.map d e) :
+    CategoryTheory.Limits.prod.map (CategoryTheory.Limits.prod.map a b) c ≫ prodMapFirstThird ψ =
+      prodMapFirstThird φ ≫ CategoryTheory.Limits.prod.map (CategoryTheory.Limits.prod.map d b) e := by
+  have h' := congrArg (fun t ↦ (CategoryTheory.Limits.prod.lift (CategoryTheory.Limits.prod.fst ≫ CategoryTheory.Limits.prod.fst) CategoryTheory.Limits.prod.snd :
     (A ⨯ B) ⨯ C₀ ⟶ A ⨯ C₀) ≫ t) h
-  apply prod.hom_ext
-  · apply prod.hom_ext
-    · simpa [prodMapFirstThird, prodMapLastTwo, prod.comp_lift, prod.comp_lift_assoc,
-        ← prod.lift_fst_comp_snd_comp] using congrArg (· ≫ prod.fst) h'
-    · simp [prodMapFirstThird, prodMapLastTwo, prod.comp_lift, prod.comp_lift_assoc,
-        ← prod.lift_fst_comp_snd_comp]
-  · simpa [prodMapFirstThird, prodMapLastTwo, prod.comp_lift, prod.comp_lift_assoc,
-      ← prod.lift_fst_comp_snd_comp] using congrArg (· ≫ prod.snd) h'
+  apply CategoryTheory.Limits.prod.hom_ext
+  · apply CategoryTheory.Limits.prod.hom_ext
+    · simpa [prodMapFirstThird, prodMapLastTwo, CategoryTheory.Limits.prod.comp_lift, CategoryTheory.Limits.prod.comp_lift_assoc,
+        ← CategoryTheory.Limits.prod.lift_fst_comp_snd_comp] using congrArg (· ≫ CategoryTheory.Limits.prod.fst) h'
+    · simp [prodMapFirstThird, prodMapLastTwo, CategoryTheory.Limits.prod.comp_lift, CategoryTheory.Limits.prod.comp_lift_assoc,
+        ← CategoryTheory.Limits.prod.lift_fst_comp_snd_comp]
+  · simpa [prodMapFirstThird, prodMapLastTwo, CategoryTheory.Limits.prod.comp_lift, CategoryTheory.Limits.prod.comp_lift_assoc,
+      ← CategoryTheory.Limits.prod.lift_fst_comp_snd_comp] using congrArg (· ≫ CategoryTheory.Limits.prod.snd) h'
 
 end ProductNaturality
 
 end CategoryTheory.Limits
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
-open CategoryTheory Limits
+open CategoryTheory _root_.CategoryTheory Limits
 
-variable {ι : Type v} {S : Scheme.{u}} {X : ι → Scheme.{u}} (f : ∀ i, X i ⟶ S)
+variable {ι : Type v} {S : AlgebraicGeometry.Scheme.{u}} {X : ι → AlgebraicGeometry.Scheme.{u}} (f : ∀ i, X i ⟶ S)
 
 /-- The structure map of an `X`-scheme, viewed as a map of `S`-schemes. -/
-abbrev structureMap {X S : Scheme.{u}} (f : X ⟶ S) (V : Over X) :
+abbrev structureMap {X S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S) (V : Over X) :
     (Over.map f).obj V ⟶ Over.mk f :=
   Over.homMk V.hom
 
@@ -256,3 +259,4 @@ lemma prodMap_left {A B C D : Over S} (a : A ⟶ C) (b : B ⟶ D) :
 end DescentData
 
 end AlgebraicGeometry
+end Stacks

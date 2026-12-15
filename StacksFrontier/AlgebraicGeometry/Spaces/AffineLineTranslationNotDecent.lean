@@ -72,7 +72,7 @@ namespace Polynomial
 /-- A monic irreducible polynomial over a field of characteristic zero has no two roots
 differing by one: shifting the variable by one fixes the polynomial, so all the integer
 translates of a root are roots, and there are infinitely many of them. -/
-theorem Monic.aeval_add_one_ne_zero_of_irreducible {L : Type u} [Field L] [CharZero L]
+theorem _root_.Stacks.Polynomial.Monic.aeval_add_one_ne_zero_of_irreducible {L : Type u} [Field L] [CharZero L]
     {N : Type v} [Field N] [Algebra L N] {p : L[X]} (hmonic : p.Monic) (hirr : Irreducible p)
     (y : N) (h0 : aeval y p = 0) : aeval (y + 1) p ≠ 0 := by
   classical
@@ -116,33 +116,33 @@ end Polynomial
 
 /-- Over a field of characteristic zero, two algebra maps out of an algebraic extension never
 differ by one at an element. -/
-theorem AlgHom.add_one_ne_of_isAlgebraic {L M P : Type*} [Field L] [CharZero L] [Field M]
+theorem _root_.Stacks.AlgHom.add_one_ne_of_isAlgebraic {L M P : Type*} [Field L] [CharZero L] [Field M]
     [Field P] [Algebra L M] [Algebra L P] [Algebra.IsAlgebraic L M] (ξa ξb : M →ₐ[L] P)
     (z : M) : ξb z + 1 ≠ ξa z := by
   have hz : IsIntegral L z := (Algebra.IsAlgebraic.isAlgebraic z).isIntegral
   intro h
-  refine (minpoly.monic hz).aeval_add_one_ne_zero_of_irreducible (minpoly.irreducible hz)
-    (ξb z) ?_ ?_
+  refine (Stacks.Polynomial.Monic.aeval_add_one_ne_zero_of_irreducible (minpoly.monic hz) (minpoly.irreducible hz)
+    (ξb z)) ?_ ?_
   · rw [Polynomial.aeval_algHom_apply, minpoly.aeval, map_zero]
   · rw [h, Polynomial.aeval_algHom_apply, minpoly.aeval, map_zero]
 
 /-- Over a field of characteristic zero, two ring maps out of a field extension of finite type
 which agree on the base field never differ by one at an element. -/
-theorem RingHom.FiniteType.add_one_ne {L M P : Type*} [Field L] [CharZero L] [Field M]
+theorem _root_.Stacks.RingHom.FiniteType.add_one_ne {L M P : Type*} [Field L] [CharZero L] [Field M]
     [Field P] {φ : L →+* M} (hφ : φ.FiniteType) (ξa ξb : M →+* P)
     (h : ∀ x, ξa (φ x) = ξb (φ x)) (z : M) : ξb z + 1 ≠ ξa z := by
   let := φ.toAlgebra
   let := (ξb.comp φ).toAlgebra
   have : Algebra.FiniteType L M := hφ
-  have : Algebra.IsAlgebraic L M := .of_finiteType
-  exact AlgHom.add_one_ne_of_isAlgebraic { ξa with commutes' := h }
+  have : Algebra.IsAlgebraic L M := Stacks.Algebra.IsAlgebraic.of_finiteType
+  exact Stacks.AlgHom.add_one_ne_of_isAlgebraic { ξa with commutes' := h }
     { ξb with commutes' := fun _ ↦ rfl } z
 
 namespace AlgebraicGeometry
 
 /-- A morphism from a one-point scheme into a disjoint union of schemes factors through one
 of the summands. -/
-theorem Scheme.exists_sigmaι_factor {A : Scheme.{u}} [Unique A] {ι : Type u}
+theorem _root_.Stacks.AlgebraicGeometry.Scheme.exists_sigmaι_factor {A : Scheme.{u}} [Unique A] {ι : Type u}
     (Y : ι → Scheme.{u}) (f : A ⟶ ∐ Y) :
     ∃ (i : ι) (g : A ⟶ Y i), g ≫ Sigma.ι Y i = f := by
   set w := (AlgebraicGeometry.sigmaMk Y).symm (f.base default) with hw
@@ -155,15 +155,15 @@ theorem Scheme.exists_sigmaι_factor {A : Scheme.{u}} [Unique A] {ι : Type u}
 
 /-- The ring map underlying `Spec` of a ring map computes the pullback of global sections,
 read through the canonical isomorphisms with the rings. -/
-theorem Scheme.ΓSpecIso_hom_specMap_appTop_apply {A C : CommRingCat.{u}} (g : A ⟶ C) (x : A) :
+theorem _root_.Stacks.AlgebraicGeometry.Scheme.ΓSpecIso_hom_specMap_appTop_apply {A C : CommRingCat.{u}} (g : A ⟶ C) (x : A) :
     (Scheme.ΓSpecIso C).hom ((Spec.map g).appTop ((Scheme.ΓSpecIso A).inv x)) = g.hom x := by
-  rw [Scheme.specMap_appTop_ΓSpecIso_inv]
+  rw [Stacks.AlgebraicGeometry.Scheme.specMap_appTop_ΓSpecIso_inv]
   simp
 
 /-- A scheme locally of finite presentation over the spectrum of a field, with a point,
 receives a morphism from the spectrum of a field of finite type over the base field: the
 residue field of a maximal ideal of an affine open neighbourhood of the point. -/
-theorem exists_fieldSpec_finiteType_of_locallyOfFinitePresentation {L : Type u} [Field L]
+theorem _root_.Stacks.AlgebraicGeometry.exists_fieldSpec_finiteType_of_locallyOfFinitePresentation {L : Type u} [Field L]
     {Y : Scheme.{u}} (g : Y ⟶ Spec (.of L)) [LocallyOfFinitePresentation g] (y : Y) :
     ∃ (M : Type u) (_ : Field M) (φ : L →+* M) (w : Spec (.of M) ⟶ Y),
       φ.FiniteType ∧ w ≫ g = Spec.map (CommRingCat.ofHom φ) := by
@@ -190,9 +190,9 @@ theorem exists_fieldSpec_finiteType_of_locallyOfFinitePresentation {L : Type u} 
 
 /-- Morphisms of the big fppf site over `S` are determined by the morphisms of schemes
 underlying them. -/
-theorem BigFppfOver.hom_ext {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
-    {T T' : BigFppfOver B S hS} {f g : T ⟶ T'}
-    (h : (BigFppfOver.toScheme B S hS).map f = (BigFppfOver.toScheme B S hS).map g) : f = g :=
+theorem _root_.Stacks.AlgebraicGeometry.BigFppfOver.hom_ext {B : Stacks.AlgebraicGeometry.BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+    {T T' : Stacks.AlgebraicGeometry.BigFppfOver B S hS} {f g : T ⟶ T'}
+    (h : (Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).map f = (Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).map g) : f = g :=
   Over.OverMorphism.ext (B.inclusion.map_injective h)
 
 namespace Space
@@ -201,15 +201,15 @@ variable {S : Scheme.{u}}
 
 /-- Two points of a scheme over `S` differing by the action of a group element are related by
 the graph relation of the action. -/
-theorem actionRelation_rel_of_smul (U : Over S) (G : Type) [Group G] (a : G →* Aut U)
+theorem _root_.Stacks.AlgebraicGeometry.Space.actionRelation_rel_of_smul (U : Over S) (G : Type) [Group G] (a : G →* Aut U)
     {T : Over S} (y : T ⟶ U) (g : G) :
-    (actionRelation U G a).Rel (y ≫ (a g).asIso.hom) y := by
+    (Stacks.AlgebraicGeometry.Space.actionRelation U G a).Rel (y ≫ (a g).asIso.hom) y := by
   refine ⟨y ≫ Sigma.ι (fun _ : G ↦ U) g, ?_, ?_⟩
-  · rw [Category.assoc, show (actionRelation U G a).target = actionRelationTarget U G a from
+  · rw [Category.assoc, show (Stacks.AlgebraicGeometry.Space.actionRelation U G a).target = Stacks.AlgebraicGeometry.Space.actionRelationTarget U G a from
       prod.lift_fst _ _]
     change y ≫ Sigma.ι (fun _ : G ↦ U) g ≫ Sigma.desc (fun h : G ↦ (a h).asIso.hom) = _
     rw [Sigma.ι_comp_desc]
-  · rw [Category.assoc, show (actionRelation U G a).source = actionRelationSource U G from
+  · rw [Category.assoc, show (Stacks.AlgebraicGeometry.Space.actionRelation U G a).source = Stacks.AlgebraicGeometry.Space.actionRelationSource U G from
       prod.lift_snd _ _]
     change y ≫ Sigma.ι (fun _ : G ↦ U) g ≫ Sigma.desc (fun _ : G ↦ 𝟙 U) = _
     rw [Sigma.ι_comp_desc, Category.comp_id]
@@ -217,38 +217,38 @@ theorem actionRelation_rel_of_smul (U : Over S) (G : Type) [Group G] (a : G →*
 /-- Two points of a scheme over `S` with a one-point source which are related by the graph
 relation of a group action differ by the action of a group element: the morphism into the
 relation scheme witnessing the relation factors through one of its summands. -/
-theorem exists_smul_eq_of_actionRelation_rel (U : Over S) (G : Type) [Group G]
+theorem _root_.Stacks.AlgebraicGeometry.Space.exists_smul_eq_of_actionRelation_rel (U : Over S) (G : Type) [Group G]
     (a : G →* Aut U) {T : Over S} [Unique T.left] {x y : T ⟶ U}
-    (h : (actionRelation U G a).Rel x y) :
+    (h : (Stacks.AlgebraicGeometry.Space.actionRelation U G a).Rel x y) :
     ∃ g : G, x = y ≫ (a g).asIso.hom := by
   obtain ⟨r, hrt, hrs⟩ := h
-  have htgt : (actionRelation U G a).target = actionRelationTarget U G a := prod.lift_fst _ _
-  have hsrc : (actionRelation U G a).source = actionRelationSource U G := prod.lift_snd _ _
+  have htgt : (Stacks.AlgebraicGeometry.Space.actionRelation U G a).target = Stacks.AlgebraicGeometry.Space.actionRelationTarget U G a := prod.lift_fst _ _
+  have hsrc : (Stacks.AlgebraicGeometry.Space.actionRelation U G a).source = Stacks.AlgebraicGeometry.Space.actionRelationSource U G := prod.lift_snd _ _
   rw [htgt] at hrt
   rw [hsrc] at hrs
   -- Factor the underlying morphism of schemes through a summand.
   let e : Shrink.{u} G ≃ G := (equivShrink.{u} G).symm
   let eSigma : (∐ fun i : Shrink.{u} G ↦ U.left) ≅ ∐ fun _ : G ↦ U.left :=
     Sigma.reindex e fun _ : G ↦ U.left
-  obtain ⟨i, c₀, hc₀⟩ := Scheme.exists_sigmaι_factor (fun _ : Shrink.{u} G ↦ U.left)
-    (r.left ≫ (actionRelationUnderlyingIso U G).hom ≫ eSigma.inv)
+  obtain ⟨i, c₀, hc₀⟩ := Stacks.AlgebraicGeometry.Scheme.exists_sigmaι_factor (fun _ : Shrink.{u} G ↦ U.left)
+    (r.left ≫ (Stacks.AlgebraicGeometry.Space.actionRelationUnderlyingIso U G).hom ≫ eSigma.inv)
   set g : G := e i with hg
   have hι : Sigma.ι (fun _ : Shrink.{u} G ↦ U.left) i ≫ eSigma.hom =
       Sigma.ι (fun _ : G ↦ U.left) g :=
     Sigma.ι_reindex_hom e (fun _ : G ↦ U.left) i
   have hc : c₀ ≫ (Over.forget S).map (Sigma.ι (fun _ : G ↦ U) g) = r.left := by
     have h1 : c₀ ≫ (Sigma.ι (fun _ : Shrink.{u} G ↦ U.left) i ≫ eSigma.hom) ≫
-        (actionRelationUnderlyingIso U G).inv = r.left := by
+        (Stacks.AlgebraicGeometry.Space.actionRelationUnderlyingIso U G).inv = r.left := by
       rw [← Category.assoc, ← Category.assoc, hc₀]
       simp
-    rw [hι, actionRelationUnderlyingIso_inv_ι] at h1
+    rw [hι, Stacks.AlgebraicGeometry.Space.actionRelationUnderlyingIso_inv_ι] at h1
     exact h1
   -- Lift the factorisation back to the category over `S`.
   have hw : c₀ ≫ U.hom = T.hom := by
     have hιw : (Over.forget S).map (Sigma.ι (fun _ : G ↦ U) g) ≫
-        (actionRelationScheme U G).hom = U.hom := Over.w (Sigma.ι (fun _ : G ↦ U) g)
+        (Stacks.AlgebraicGeometry.Space.actionRelationScheme U G).hom = U.hom := Over.w (Sigma.ι (fun _ : G ↦ U) g)
     calc c₀ ≫ U.hom = (c₀ ≫ (Over.forget S).map (Sigma.ι (fun _ : G ↦ U) g)) ≫
-          (actionRelationScheme U G).hom := by rw [Category.assoc, hιw]
+          (Stacks.AlgebraicGeometry.Space.actionRelationScheme U G).hom := by rw [Category.assoc, hιw]
       _ = T.hom := by rw [hc]; exact Over.w r
   let c : T ⟶ U := Over.homMk c₀ hw
   have hcr : c ≫ Sigma.ι (fun _ : G ↦ U) g = r := Over.OverMorphism.ext hc
@@ -263,15 +263,15 @@ theorem exists_smul_eq_of_actionRelation_rel (U : Over S) (G : Type) [Group G]
 
 /-- A monomorphic field-valued representative separates the morphisms into the object of the
 site it is defined on: two of them restricting its section to the same section agree. -/
-theorem eq_of_mono_fieldMorphism {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
-    {F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (p : FieldValuedPoint B S hS F)
-    [Mono (fieldMorphism B S hS F p)] {T : BigFppfOver B S hS}
+theorem _root_.Stacks.AlgebraicGeometry.Space.eq_of_mono_fieldMorphism {B : Stacks.AlgebraicGeometry.BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+    {F : (Stacks.AlgebraicGeometry.BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (p : Stacks.AlgebraicGeometry.Space.FieldValuedPoint B S hS F)
+    [Mono (Stacks.AlgebraicGeometry.Space.fieldMorphism B S hS F p)] {T : Stacks.AlgebraicGeometry.BigFppfOver B S hS}
     {f g : T ⟶ p.siteObject B S hS F}
     (h : F.map f.op p.value = F.map g.op p.value) : f = g := by
   have key : ∀ u : T ⟶ p.siteObject B S hS F,
-      yoneda.map u ≫ fieldMorphism B S hS F p = yonedaEquiv.symm (F.map u.op p.value) :=
+      yoneda.map u ≫ Stacks.AlgebraicGeometry.Space.fieldMorphism B S hS F p = yonedaEquiv.symm (F.map u.op p.value) :=
     fun u ↦ by simpa using yonedaEquiv_symm_naturality_left u F p.value
-  refine yoneda.map_injective ((cancel_mono (fieldMorphism B S hS F p)).mp ?_)
+  refine yoneda.map_injective ((cancel_mono (Stacks.AlgebraicGeometry.Space.fieldMorphism B S hS F p)).mp ?_)
   rw [key f, key g, h]
 
 end Space
@@ -280,7 +280,7 @@ end AlgebraicGeometry
 
 namespace Stacks.Groupoids
 
-open AlgebraicGeometry
+open _root_.AlgebraicGeometry
 
 /-- A morphism out of a represented presheaf commutes with restriction along morphisms. -/
 private theorem app_comp_eq_map_app {C : Type*} [Category.{v} C] {V : C}
@@ -290,9 +290,9 @@ private theorem app_comp_eq_map_app {C : Type*} [Category.{v} C] {V : C}
 
 /-- A morphism of the big fppf site, seen as a morphism of schemes, lies over the structure
 morphisms of its source and target. -/
-private theorem toScheme_map_comp_hom {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
-    {c T : BigFppfOver B S hS} (q : c ⟶ T) :
-    (BigFppfOver.toScheme B S hS).map q ≫ B.inclusion.map T.hom = B.inclusion.map c.hom := by
+private theorem toScheme_map_comp_hom {B : AlgebraicGeometry.BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+    {c T : AlgebraicGeometry.BigFppfOver B S hS} (q : c ⟶ T) :
+    (AlgebraicGeometry.BigFppfOver.toScheme B S hS).map q ≫ B.inclusion.map T.hom = B.inclusion.map c.hom := by
   have h := congrArg B.inclusion.map (Over.w q)
   rwa [Functor.map_comp] at h
 
@@ -301,66 +301,66 @@ arrow along which it lifts can be taken locally of finite presentation and with 
 point of the base in its image: the chart is locally surjective, and through every point of
 the base of a covering sieve of the big fppf site there passes a flat arrow of the sieve
 locally of finite presentation. -/
-theorem exists_lift_quotientChart (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
-    [HasSheafify (BigFppfOver.topology B S hS) (Type u)]
-    (V : BigFppfOver B S hS) {R : Over S} (j : PreRelation R ((Over.post B.inclusion).obj V))
-    (T : BigFppfOver B S hS)
-    (s : ToType ((quotientSheaf (BigFppfOver.topology B S hS)
+theorem exists_lift_quotientChart (B : AlgebraicGeometry.BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+    [HasSheafify (AlgebraicGeometry.BigFppfOver.topology B S hS) (Type u)]
+    (V : AlgebraicGeometry.BigFppfOver B S hS) {R : Over S} (j : PreRelation R ((Over.post B.inclusion).obj V))
+    (T : AlgebraicGeometry.BigFppfOver B S hS)
+    (s : ToType ((quotientSheaf (AlgebraicGeometry.BigFppfOver.topology B S hS)
       (Over.post B.inclusion) j).obj.obj (op T)))
-    (x : (BigFppfOver.toScheme B S hS).obj T) :
-    ∃ (c : BigFppfOver B S hS) (q : c ⟶ T) (ℓ : c ⟶ V),
-      LocallyOfFinitePresentation ((BigFppfOver.toScheme B S hS).map q) ∧
-      x ∈ Set.range ((BigFppfOver.toScheme B S hS).map q).base ∧
-      (quotientChart (BigFppfOver.topology B S hS) (Over.post B.inclusion) V j).app (op c) ℓ =
-        (quotientSheaf (BigFppfOver.topology B S hS)
+    (x : (AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj T) :
+    ∃ (c : AlgebraicGeometry.BigFppfOver B S hS) (q : c ⟶ T) (ℓ : c ⟶ V),
+      LocallyOfFinitePresentation ((AlgebraicGeometry.BigFppfOver.toScheme B S hS).map q) ∧
+      x ∈ Set.range ((AlgebraicGeometry.BigFppfOver.toScheme B S hS).map q).base ∧
+      (quotientChart (AlgebraicGeometry.BigFppfOver.topology B S hS) (Over.post B.inclusion) V j).app (op c) ℓ =
+        (quotientSheaf (AlgebraicGeometry.BigFppfOver.topology B S hS)
           (Over.post B.inclusion) j).obj.map q.op s := by
-  have := isLocallySurjective_quotientChart (BigFppfOver.topology B S hS)
+  have := isLocallySurjective_quotientChart (AlgebraicGeometry.BigFppfOver.topology B S hS)
     (Over.post B.inclusion) V j
-  obtain ⟨c, q, ⟨ℓ, hℓ⟩, -, hlfp, hrange⟩ := BigFppfOver.exists_mem_of_mem_topology B S hS
-    (Presheaf.IsLocallySurjective.imageSieve_mem (J := BigFppfOver.topology B S hS)
-      (f := quotientChart (BigFppfOver.topology B S hS) (Over.post B.inclusion) V j) s) x
+  obtain ⟨c, q, ⟨ℓ, hℓ⟩, -, hlfp, hrange⟩ := AlgebraicGeometry.BigFppfOver.exists_mem_of_mem_topology B S hS
+    (Presheaf.IsLocallySurjective.imageSieve_mem (J := AlgebraicGeometry.BigFppfOver.topology B S hS)
+      (f := quotientChart (AlgebraicGeometry.BigFppfOver.topology B S hS) (Over.post B.inclusion) V j) s) x
   exact ⟨c, q, ℓ, hlfp, hrange, hℓ⟩
 
 /-- A field-valued point of a quotient sheaf lifts to the chart over the spectrum of a field
 extension of finite type of its field. -/
-theorem exists_finiteType_lift_quotientChart (B : BigFppfSite.{u}) (S : Scheme.{u})
-    (hS : B.Contains S) [HasSheafify (BigFppfOver.topology B S hS) (Type u)]
-    (V : BigFppfOver B S hS) {R : Over S} (j : PreRelation R ((Over.post B.inclusion).obj V))
-    (p : Space.FieldValuedPoint B S hS
-      (quotientSheaf (BigFppfOver.topology B S hS) (Over.post B.inclusion) j).obj) :
+theorem exists_finiteType_lift_quotientChart (B : AlgebraicGeometry.BigFppfSite.{u}) (S : Scheme.{u})
+    (hS : B.Contains S) [HasSheafify (AlgebraicGeometry.BigFppfOver.topology B S hS) (Type u)]
+    (V : AlgebraicGeometry.BigFppfOver B S hS) {R : Over S} (j : PreRelation R ((Over.post B.inclusion).obj V))
+    (p : AlgebraicGeometry.Space.FieldValuedPoint B S hS
+      (quotientSheaf (AlgebraicGeometry.BigFppfOver.topology B S hS) (Over.post B.inclusion) j).obj) :
     ∃ (M : Type u) (_ : Field M) (φ : p.carrier →+* M) (hM : B.Contains (Spec (.of M)))
       (s : (Over.mk (⟨Spec.map (CommRingCat.ofHom φ) ≫ p.toBase⟩ : B.obj hM ⟶ B.obj hS) :
-        BigFppfOver B S hS) ⟶ p.siteObject B S hS _)
+        AlgebraicGeometry.BigFppfOver B S hS) ⟶ p.siteObject B S hS _)
       (ℓ : (Over.mk (⟨Spec.map (CommRingCat.ofHom φ) ≫ p.toBase⟩ : B.obj hM ⟶ B.obj hS) :
-        BigFppfOver B S hS) ⟶ V),
-      φ.FiniteType ∧ (BigFppfOver.toScheme B S hS).map s = Spec.map (CommRingCat.ofHom φ) ∧
-      (quotientChart (BigFppfOver.topology B S hS) (Over.post B.inclusion) V j).app _ ℓ =
-        (quotientSheaf (BigFppfOver.topology B S hS) (Over.post B.inclusion) j).obj.map s.op
+        AlgebraicGeometry.BigFppfOver B S hS) ⟶ V),
+      φ.FiniteType ∧ (AlgebraicGeometry.BigFppfOver.toScheme B S hS).map s = Spec.map (CommRingCat.ofHom φ) ∧
+      (quotientChart (AlgebraicGeometry.BigFppfOver.topology B S hS) (Over.post B.inclusion) V j).app _ ℓ =
+        (quotientSheaf (AlgebraicGeometry.BigFppfOver.topology B S hS) (Over.post B.inclusion) j).obj.map s.op
           p.value := by
-  have : Unique ((BigFppfOver.toScheme B S hS).obj (p.siteObject B S hS _)) := by
+  have : Unique ((AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj (p.siteObject B S hS _)) := by
     change Unique (Spec (.of p.carrier))
     infer_instance
   obtain ⟨c, q, ℓ, hlfp, ⟨y₀, -⟩, hℓ⟩ :=
     exists_lift_quotientChart B S hS V j (p.siteObject B S hS _) p.value default
   have := hlfp
   obtain ⟨M, hMf, φ, w, hφft, hwcomm⟩ :=
-    exists_fieldSpec_finiteType_of_locallyOfFinitePresentation (L := p.carrier)
-      ((BigFppfOver.toScheme B S hS).map q) y₀
+    AlgebraicGeometry.exists_fieldSpec_finiteType_of_locallyOfFinitePresentation (L := p.carrier)
+      ((AlgebraicGeometry.BigFppfOver.toScheme B S hS).map q) y₀
   let : Algebra p.carrier M := φ.toAlgebra
   have : Algebra.FiniteType p.carrier M := hφft
   have hM : B.Contains (Spec (.of M)) :=
-    Scheme.size_Spec_lt_of_finiteType B.aleph0_lt_cutoff B.cutoff_isStrongPrelimit
+    AlgebraicGeometry.Scheme.size_Spec_lt_of_finiteType B.aleph0_lt_cutoff B.cutoff_isStrongPrelimit
       p.carrier M p.contained
-  have hqw : (BigFppfOver.toScheme B S hS).map q ≫ p.toBase = B.inclusion.map c.hom :=
+  have hqw : (AlgebraicGeometry.BigFppfOver.toScheme B S hS).map q ≫ p.toBase = B.inclusion.map c.hom :=
     toScheme_map_comp_hom q
   let wM : (Over.mk (⟨Spec.map (CommRingCat.ofHom φ) ≫ p.toBase⟩ : B.obj hM ⟶ B.obj hS) :
-      BigFppfOver B S hS) ⟶ c := Over.homMk (⟨w⟩ : B.obj hM ⟶ c.left) (by
+      AlgebraicGeometry.BigFppfOver B S hS) ⟶ c := Over.homMk (⟨w⟩ : B.obj hM ⟶ c.left) (by
     apply ObjectProperty.hom_ext
     change w ≫ B.inclusion.map c.hom = Spec.map (CommRingCat.ofHom φ) ≫ p.toBase
     rw [← hqw, ← Category.assoc, hwcomm])
   refine ⟨M, hMf, φ, hM, wM ≫ q, wM ≫ ℓ, hφft, hwcomm, ?_⟩
-  let X := (quotientSheaf (BigFppfOver.topology B S hS) (Over.post B.inclusion) j).obj
-  change (quotientChart (BigFppfOver.topology B S hS) (Over.post B.inclusion) V j).app _
+  let X := (quotientSheaf (AlgebraicGeometry.BigFppfOver.topology B S hS) (Over.post B.inclusion) j).obj
+  change (quotientChart (AlgebraicGeometry.BigFppfOver.topology B S hS) (Over.post B.inclusion) V j).app _
     (wM ≫ ℓ) = X.map (wM ≫ q).op p.value
   rw [app_comp_eq_map_app, hℓ, op_comp, Functor.map_comp_apply]
 
@@ -368,26 +368,26 @@ end Stacks.Groupoids
 
 namespace AlgebraicGeometry.AffineLineTranslation
 
-open AffineLineInvolution Stacks.Groupoids
+open _root_.Stacks.AlgebraicGeometry.AffineLineInvolution Stacks.Groupoids
 
 section Coordinates
 
 variable (k : Type u) [Field k]
 
 /-- The standard coordinate of a point of the affine line over `k`. -/
-def lineCoord {T : Over (Spec (.of k))} (x : T ⟶ affineLine k) : Γ(T.left, ⊤) :=
+def _root_.Stacks.AlgebraicGeometry.AffineLineTranslation.lineCoord {T : Over (Spec (.of k))} (x : T ⟶ affineLine k) : Γ(T.left, ⊤) :=
   x.left.appTop (AffineSpace.coord (Spec (.of k)) PUnit.unit)
 
 /-- The coordinate of a point of the affine line restricted along a morphism is the
 restriction of its coordinate. -/
-theorem lineCoord_comp {T T' : Over (Spec (.of k))} (f : T' ⟶ T) (x : T ⟶ affineLine k) :
-    lineCoord k (f ≫ x) = f.left.appTop (lineCoord k x) := by
-  rw [lineCoord, lineCoord, Over.comp_left, Scheme.Hom.comp_appTop, CommRingCat.comp_apply]
+theorem _root_.Stacks.AlgebraicGeometry.AffineLineTranslation.lineCoord_comp {T T' : Over (Spec (.of k))} (f : T' ⟶ T) (x : T ⟶ affineLine k) :
+    Stacks.AlgebraicGeometry.AffineLineTranslation.lineCoord k (f ≫ x) = f.left.appTop (Stacks.AlgebraicGeometry.AffineLineTranslation.lineCoord k x) := by
+  rw [Stacks.AlgebraicGeometry.AffineLineTranslation.lineCoord, Stacks.AlgebraicGeometry.AffineLineTranslation.lineCoord, Over.comp_left, Scheme.Hom.comp_appTop, CommRingCat.comp_apply]
 
 /-- The coordinate of the generic point of the affine line over `k` is the indeterminate. -/
-theorem lineCoord_genericPointMap :
-    lineCoord k (genericPointMap k) = (Scheme.ΓSpecIso (.of (RatFunc k))).inv RatFunc.X := by
-  rw [lineCoord, genericPointMap]
+theorem _root_.Stacks.AlgebraicGeometry.AffineLineTranslation.lineCoord_genericPointMap :
+    Stacks.AlgebraicGeometry.AffineLineTranslation.lineCoord k (Stacks.AlgebraicGeometry.AffineLineTranslation.genericPointMap k) = (Scheme.ΓSpecIso (.of (RatFunc k))).inv RatFunc.X := by
+  rw [Stacks.AlgebraicGeometry.AffineLineTranslation.lineCoord, Stacks.AlgebraicGeometry.AffineLineTranslation.genericPointMap]
   exact AffineSpace.homOfVector_appTop_coord _ _ _
 
 end Coordinates
@@ -395,192 +395,192 @@ end Coordinates
 /-- **Stacks 02Z7.** The generic point of the affine line over `k`, as a field-valued point of
 the quotient `X = 𝔸¹_k/ℤ` with values in the field `k(x)` of rational functions. This is the
 morphism `γ` of the example, presented by a section of the quotient sheaf. -/
-def genericQuotientPoint (k : Type u) [Field k] (B : BigFppfSite.{u})
+def _root_.Stacks.AlgebraicGeometry.AffineLineTranslation.genericQuotientPoint (k : Type u) [Field k] (B : Stacks.AlgebraicGeometry.BigFppfSite.{u})
     (hS : B.Contains (Spec (.of k))) (hG : B.Contains (Spec (.of (RatFunc k))))
-    [HasSheafify (BigFppfOver.topology B (Spec (.of k)) hS) (Type u)] :
-    Space.FieldValuedPoint B (Spec (.of k)) hS
-      (translationQuotient k B hS (contains_affineLine k B hS)) :=
-  let F : BigFppfOver B (Spec (.of k)) hS ⥤ Over (Spec (.of k)) := Over.post B.inclusion
+    [HasSheafify (Stacks.AlgebraicGeometry.BigFppfOver.topology B (Spec (.of k)) hS) (Type u)] :
+    Stacks.AlgebraicGeometry.Space.FieldValuedPoint B (Spec (.of k)) hS
+      (Stacks.AlgebraicGeometry.AffineLineTranslation.translationQuotient k B hS (Stacks.AlgebraicGeometry.AffineLineTranslation.contains_affineLine k B hS)) :=
+  let F : Stacks.AlgebraicGeometry.BigFppfOver B (Spec (.of k)) hS ⥤ Over (Spec (.of k)) := Over.post B.inclusion
   haveI : F.Full := inferInstanceAs (Over.post (X := B.obj hS) B.inclusion).Full
-  let V : BigFppfOver B (Spec (.of k)) hS :=
-    siteAffineLine k B hS (contains_affineLine k B hS)
-  let jr : PreRelation (Space.actionRelationScheme (affineLine k) (Multiplicative ℤ))
-      (F.obj V) := Space.actionRelation (affineLine k) (Multiplicative ℤ) (translationAction k)
-  let GP : BigFppfOver B (Spec (.of k)) hS :=
-    Over.mk (⟨(genericPointOver k).hom⟩ : B.obj hG ⟶ B.obj hS)
+  let V : Stacks.AlgebraicGeometry.BigFppfOver B (Spec (.of k)) hS :=
+    Stacks.AlgebraicGeometry.AffineLineTranslation.siteAffineLine k B hS (Stacks.AlgebraicGeometry.AffineLineTranslation.contains_affineLine k B hS)
+  let jr : PreRelation (Stacks.AlgebraicGeometry.Space.actionRelationScheme (affineLine k) (Multiplicative ℤ))
+      (F.obj V) := Stacks.AlgebraicGeometry.Space.actionRelation (affineLine k) (Multiplicative ℤ) (Stacks.AlgebraicGeometry.AffineLineTranslation.translationAction k)
+  let GP : Stacks.AlgebraicGeometry.BigFppfOver B (Spec (.of k)) hS :=
+    Over.mk (⟨(Stacks.AlgebraicGeometry.AffineLineTranslation.genericPointOver k).hom⟩ : B.obj hG ⟶ B.obj hS)
   { carrier := RatFunc k
     contained := hG
-    toBase := (genericPointOver k).hom
-    value := (quotientChart (BigFppfOver.topology B (Spec (.of k)) hS) F V jr).app (op GP)
-      (F.preimage (genericPointMap k)) }
+    toBase := (Stacks.AlgebraicGeometry.AffineLineTranslation.genericPointOver k).hom
+    value := (quotientChart (Stacks.AlgebraicGeometry.BigFppfOver.topology B (Spec (.of k)) hS) F V jr).app (op GP)
+      (F.preimage (Stacks.AlgebraicGeometry.AffineLineTranslation.genericPointMap k)) }
 
 /-- Two arrows into the source of a lift to the line of a monomorphic field-valued point of
 `𝔸¹_k/ℤ`, along which the lift differs by an integer translation, restrict the point in the
 same way. -/
-theorem comp_eq_comp_of_translationAction (k : Type u) [Field k] (B : BigFppfSite.{u})
+theorem _root_.Stacks.AlgebraicGeometry.AffineLineTranslation.comp_eq_comp_of_translationAction (k : Type u) [Field k] (B : Stacks.AlgebraicGeometry.BigFppfSite.{u})
     (hS : B.Contains (Spec (.of k))) (hU : B.Contains (affineLine k).left)
-    [HasSheafify (BigFppfOver.topology B (Spec (.of k)) hS) (Type u)]
-    (p : Space.FieldValuedPoint B (Spec (.of k)) hS (translationQuotient k B hS hU))
-    [Mono (Space.fieldMorphism B (Spec (.of k)) hS _ p)]
-    {T T' : BigFppfOver B (Spec (.of k)) hS}
-    (s : T ⟶ p.siteObject B (Spec (.of k)) hS _) (ℓ : T ⟶ siteAffineLine k B hS hU)
-    (hℓ : (quotientChart (BigFppfOver.topology B (Spec (.of k)) hS) (Over.post B.inclusion)
-      (siteAffineLine k B hS hU)
-      (Space.actionRelation (affineLine k) (Multiplicative ℤ) (translationAction k))).app
-        (op T) ℓ = (translationQuotient k B hS hU).map s.op p.value)
+    [HasSheafify (Stacks.AlgebraicGeometry.BigFppfOver.topology B (Spec (.of k)) hS) (Type u)]
+    (p : Stacks.AlgebraicGeometry.Space.FieldValuedPoint B (Spec (.of k)) hS (Stacks.AlgebraicGeometry.AffineLineTranslation.translationQuotient k B hS hU))
+    [Mono (Stacks.AlgebraicGeometry.Space.fieldMorphism B (Spec (.of k)) hS _ p)]
+    {T T' : Stacks.AlgebraicGeometry.BigFppfOver B (Spec (.of k)) hS}
+    (s : T ⟶ p.siteObject B (Spec (.of k)) hS _) (ℓ : T ⟶ Stacks.AlgebraicGeometry.AffineLineTranslation.siteAffineLine k B hS hU)
+    (hℓ : (quotientChart (Stacks.AlgebraicGeometry.BigFppfOver.topology B (Spec (.of k)) hS) (Over.post B.inclusion)
+      (Stacks.AlgebraicGeometry.AffineLineTranslation.siteAffineLine k B hS hU)
+      (Stacks.AlgebraicGeometry.Space.actionRelation (affineLine k) (Multiplicative ℤ) (Stacks.AlgebraicGeometry.AffineLineTranslation.translationAction k))).app
+        (op T) ℓ = (Stacks.AlgebraicGeometry.AffineLineTranslation.translationQuotient k B hS hU).map s.op p.value)
     (e e' : T' ⟶ T) (g : Multiplicative ℤ)
     (h : (Over.post B.inclusion).map (e ≫ ℓ) =
-      (Over.post B.inclusion).map (e' ≫ ℓ) ≫ (translationAction k g).asIso.hom) :
+      (Over.post B.inclusion).map (e' ≫ ℓ) ≫ (Stacks.AlgebraicGeometry.AffineLineTranslation.translationAction k g).asIso.hom) :
     e ≫ s = e' ≫ s := by
-  refine Space.eq_of_mono_fieldMorphism p ?_
-  have key : ∀ f : T' ⟶ T, (translationQuotient k B hS hU).map (f ≫ s).op p.value =
-      (quotientChart (BigFppfOver.topology B (Spec (.of k)) hS) (Over.post B.inclusion)
-        (siteAffineLine k B hS hU)
-        (Space.actionRelation (affineLine k) (Multiplicative ℤ) (translationAction k))).app
+  refine Stacks.AlgebraicGeometry.Space.eq_of_mono_fieldMorphism p ?_
+  have key : ∀ f : T' ⟶ T, (Stacks.AlgebraicGeometry.AffineLineTranslation.translationQuotient k B hS hU).map (f ≫ s).op p.value =
+      (quotientChart (Stacks.AlgebraicGeometry.BigFppfOver.topology B (Spec (.of k)) hS) (Over.post B.inclusion)
+        (Stacks.AlgebraicGeometry.AffineLineTranslation.siteAffineLine k B hS hU)
+        (Stacks.AlgebraicGeometry.Space.actionRelation (affineLine k) (Multiplicative ℤ) (Stacks.AlgebraicGeometry.AffineLineTranslation.translationAction k))).app
           (op T') (f ≫ ℓ) := fun f ↦ by
     rw [op_comp, Functor.map_comp_apply, ← hℓ]
     exact (app_comp_eq_map_app _ f ℓ).symm
   rw [key e, key e']
-  refine quotientChart_app_eq_of_rel (BigFppfOver.topology B (Spec (.of k)) hS) _ _ _ ?_
+  refine quotientChart_app_eq_of_rel (Stacks.AlgebraicGeometry.BigFppfOver.topology B (Spec (.of k)) hS) _ _ _ ?_
   rw [h]
-  exact Space.actionRelation_rel_of_smul (affineLine k) (Multiplicative ℤ) (translationAction k)
+  exact Stacks.AlgebraicGeometry.Space.actionRelation_rel_of_smul (affineLine k) (Multiplicative ℤ) (Stacks.AlgebraicGeometry.AffineLineTranslation.translationAction k)
     _ g
 
 /-- A lift to the line of a section of `𝔸¹_k/ℤ` over a one-point scheme, presenting the same
 section as a lift through the generic point, itself factors through the generic point. -/
-theorem exists_comp_genericPointMap_of_quotientChart_eq (k : Type u) [Field k] [CharZero k]
-    (B : BigFppfSite.{u}) (hS : B.Contains (Spec (.of k))) (hU : B.Contains (affineLine k).left)
-    [HasSheafify (BigFppfOver.topology B (Spec (.of k)) hS) (Type u)]
-    {T : BigFppfOver B (Spec (.of k)) hS} [Unique ((Over.post B.inclusion).obj T).left]
-    (ℓ ℓ' : T ⟶ siteAffineLine k B hS hU)
-    (μ : (Over.post B.inclusion).obj T ⟶ genericPointOver k)
-    (hℓ' : (Over.post B.inclusion).map ℓ' = μ ≫ genericPointMap k)
-    (h : (quotientChart (BigFppfOver.topology B (Spec (.of k)) hS) (Over.post B.inclusion)
-      (siteAffineLine k B hS hU)
-      (Space.actionRelation (affineLine k) (Multiplicative ℤ) (translationAction k))).app
+theorem _root_.Stacks.AlgebraicGeometry.AffineLineTranslation.exists_comp_genericPointMap_of_quotientChart_eq (k : Type u) [Field k] [CharZero k]
+    (B : Stacks.AlgebraicGeometry.BigFppfSite.{u}) (hS : B.Contains (Spec (.of k))) (hU : B.Contains (affineLine k).left)
+    [HasSheafify (Stacks.AlgebraicGeometry.BigFppfOver.topology B (Spec (.of k)) hS) (Type u)]
+    {T : Stacks.AlgebraicGeometry.BigFppfOver B (Spec (.of k)) hS} [Unique ((Over.post B.inclusion).obj T).left]
+    (ℓ ℓ' : T ⟶ Stacks.AlgebraicGeometry.AffineLineTranslation.siteAffineLine k B hS hU)
+    (μ : (Over.post B.inclusion).obj T ⟶ Stacks.AlgebraicGeometry.AffineLineTranslation.genericPointOver k)
+    (hℓ' : (Over.post B.inclusion).map ℓ' = μ ≫ Stacks.AlgebraicGeometry.AffineLineTranslation.genericPointMap k)
+    (h : (quotientChart (Stacks.AlgebraicGeometry.BigFppfOver.topology B (Spec (.of k)) hS) (Over.post B.inclusion)
+      (Stacks.AlgebraicGeometry.AffineLineTranslation.siteAffineLine k B hS hU)
+      (Stacks.AlgebraicGeometry.Space.actionRelation (affineLine k) (Multiplicative ℤ) (Stacks.AlgebraicGeometry.AffineLineTranslation.translationAction k))).app
         (op T) ℓ =
-      (quotientChart (BigFppfOver.topology B (Spec (.of k)) hS) (Over.post B.inclusion)
-        (siteAffineLine k B hS hU)
-        (Space.actionRelation (affineLine k) (Multiplicative ℤ) (translationAction k))).app
+      (quotientChart (Stacks.AlgebraicGeometry.BigFppfOver.topology B (Spec (.of k)) hS) (Over.post B.inclusion)
+        (Stacks.AlgebraicGeometry.AffineLineTranslation.siteAffineLine k B hS hU)
+        (Stacks.AlgebraicGeometry.Space.actionRelation (affineLine k) (Multiplicative ℤ) (Stacks.AlgebraicGeometry.AffineLineTranslation.translationAction k))).app
           (op T) ℓ') :
-    ∃ ν : (Over.post B.inclusion).obj T ⟶ genericPointOver k,
-      (Over.post B.inclusion).map ℓ = ν ≫ genericPointMap k := by
-  let F : BigFppfOver B (Spec (.of k)) hS ⥤ Over (Spec (.of k)) := Over.post B.inclusion
-  let jr : PreRelation (Space.actionRelationScheme (affineLine k) (Multiplicative ℤ))
-      (F.obj (siteAffineLine k B hS hU)) :=
-    Space.actionRelation (affineLine k) (Multiplicative ℤ) (translationAction k)
+    ∃ ν : (Over.post B.inclusion).obj T ⟶ Stacks.AlgebraicGeometry.AffineLineTranslation.genericPointOver k,
+      (Over.post B.inclusion).map ℓ = ν ≫ Stacks.AlgebraicGeometry.AffineLineTranslation.genericPointMap k := by
+  let F : Stacks.AlgebraicGeometry.BigFppfOver B (Spec (.of k)) hS ⥤ Over (Spec (.of k)) := Over.post B.inclusion
+  let jr : PreRelation (Stacks.AlgebraicGeometry.Space.actionRelationScheme (affineLine k) (Multiplicative ℤ))
+      (F.obj (Stacks.AlgebraicGeometry.AffineLineTranslation.siteAffineLine k B hS hU)) :=
+    Stacks.AlgebraicGeometry.Space.actionRelation (affineLine k) (Multiplicative ℤ) (Stacks.AlgebraicGeometry.AffineLineTranslation.translationAction k)
   have hjEER : Stacks.Groupoids.IsEtaleEquivalenceRelation jr :=
-    isEtaleEquivalenceRelation_translationActionRelation k
+    Stacks.AlgebraicGeometry.AffineLineTranslation.isEtaleEquivalenceRelation_translationActionRelation k
   have : Mono jr := @mono_of_isEtaleEquivalenceRelation _ _ _ jr hjEER
   have hrel : jr.Rel (F.map ℓ) (F.map ℓ') :=
-    (quotientChart_app_eq_iff_rel (BigFppfOver.topology B (Spec (.of k)) hS) F
-      (siteAffineLine k B hS hU) jr (isPreEquivalenceRelation_of_isEtaleEquivalenceRelation jr)
+    (quotientChart_app_eq_iff_rel (Stacks.AlgebraicGeometry.BigFppfOver.topology B (Spec (.of k)) hS) F
+      (Stacks.AlgebraicGeometry.AffineLineTranslation.siteAffineLine k B hS hU) jr (isPreEquivalenceRelation_of_isEtaleEquivalenceRelation jr)
       (isSheaf_points B (Spec (.of k)) hS _) (isSheaf_points B (Spec (.of k)) hS _) ℓ ℓ').1 h
-  obtain ⟨g, hg⟩ := Space.exists_smul_eq_of_actionRelation_rel (affineLine k)
-    (Multiplicative ℤ) (translationAction k) hrel
+  obtain ⟨g, hg⟩ := Stacks.AlgebraicGeometry.Space.exists_smul_eq_of_actionRelation_rel (affineLine k)
+    (Multiplicative ℤ) (Stacks.AlgebraicGeometry.AffineLineTranslation.translationAction k) hrel
   have hg' : (F.map ℓ : F.obj T ⟶ affineLine k) =
-      F.map ℓ' ≫ (translationAction k (Multiplicative.ofAdd g.toAdd)).asIso.hom := hg
-  have hℓ'' : (F.map ℓ' : F.obj T ⟶ affineLine k) = μ ≫ genericPointMap k := hℓ'
-  refine ⟨μ ≫ (genericPointTranslationIso k g.toAdd).hom, hg'.trans ?_⟩
+      F.map ℓ' ≫ (Stacks.AlgebraicGeometry.AffineLineTranslation.translationAction k (Multiplicative.ofAdd g.toAdd)).asIso.hom := hg
+  have hℓ'' : (F.map ℓ' : F.obj T ⟶ affineLine k) = μ ≫ Stacks.AlgebraicGeometry.AffineLineTranslation.genericPointMap k := hℓ'
+  refine ⟨μ ≫ (Stacks.AlgebraicGeometry.AffineLineTranslation.genericPointTranslationIso k g.toAdd).hom, hg'.trans ?_⟩
   rw [hℓ'']
   refine (Category.assoc _ _ _).trans ?_
-  refine (congrArg (fun f ↦ μ ≫ f) (genericPointMap_translation k g.toAdd).symm).trans ?_
+  refine (congrArg (fun f ↦ μ ≫ f) (Stacks.AlgebraicGeometry.AffineLineTranslation.genericPointMap_translation k g.toAdd).symm).trans ?_
   exact (Category.assoc _ _ _).symm
 
 /-- Two arrows into the source of a lift through the generic point of a monomorphic
 field-valued point of `𝔸¹_k/ℤ`, along which the generic point differs by the unit
 translation, restrict the point in the same way. -/
-theorem comp_toScheme_map_eq_of_genericPointTranslation (k : Type u) [Field k]
-    (B : BigFppfSite.{u}) (hS : B.Contains (Spec (.of k))) (hU : B.Contains (affineLine k).left)
-    [HasSheafify (BigFppfOver.topology B (Spec (.of k)) hS) (Type u)]
-    (p : Space.FieldValuedPoint B (Spec (.of k)) hS (translationQuotient k B hS hU))
-    [Mono (Space.fieldMorphism B (Spec (.of k)) hS _ p)]
-    {T : BigFppfOver B (Spec (.of k)) hS}
-    (s : T ⟶ p.siteObject B (Spec (.of k)) hS _) (ℓ : T ⟶ siteAffineLine k B hS hU)
-    (hℓ : (quotientChart (BigFppfOver.topology B (Spec (.of k)) hS) (Over.post B.inclusion)
-      (siteAffineLine k B hS hU)
-      (Space.actionRelation (affineLine k) (Multiplicative ℤ) (translationAction k))).app
-        (op T) ℓ = (translationQuotient k B hS hU).map s.op p.value)
-    (ν : (Over.post B.inclusion).obj T ⟶ genericPointOver k)
-    (hν : (Over.post B.inclusion).map ℓ = ν ≫ genericPointMap k)
+theorem _root_.Stacks.AlgebraicGeometry.AffineLineTranslation.comp_toScheme_map_eq_of_genericPointTranslation (k : Type u) [Field k]
+    (B : Stacks.AlgebraicGeometry.BigFppfSite.{u}) (hS : B.Contains (Spec (.of k))) (hU : B.Contains (affineLine k).left)
+    [HasSheafify (Stacks.AlgebraicGeometry.BigFppfOver.topology B (Spec (.of k)) hS) (Type u)]
+    (p : Stacks.AlgebraicGeometry.Space.FieldValuedPoint B (Spec (.of k)) hS (Stacks.AlgebraicGeometry.AffineLineTranslation.translationQuotient k B hS hU))
+    [Mono (Stacks.AlgebraicGeometry.Space.fieldMorphism B (Spec (.of k)) hS _ p)]
+    {T : Stacks.AlgebraicGeometry.BigFppfOver B (Spec (.of k)) hS}
+    (s : T ⟶ p.siteObject B (Spec (.of k)) hS _) (ℓ : T ⟶ Stacks.AlgebraicGeometry.AffineLineTranslation.siteAffineLine k B hS hU)
+    (hℓ : (quotientChart (Stacks.AlgebraicGeometry.BigFppfOver.topology B (Spec (.of k)) hS) (Over.post B.inclusion)
+      (Stacks.AlgebraicGeometry.AffineLineTranslation.siteAffineLine k B hS hU)
+      (Stacks.AlgebraicGeometry.Space.actionRelation (affineLine k) (Multiplicative ℤ) (Stacks.AlgebraicGeometry.AffineLineTranslation.translationAction k))).app
+        (op T) ℓ = (Stacks.AlgebraicGeometry.AffineLineTranslation.translationQuotient k B hS hU).map s.op p.value)
+    (ν : (Over.post B.inclusion).obj T ⟶ Stacks.AlgebraicGeometry.AffineLineTranslation.genericPointOver k)
+    (hν : (Over.post B.inclusion).map ℓ = ν ≫ Stacks.AlgebraicGeometry.AffineLineTranslation.genericPointMap k)
     {P : Scheme.{u}} (hP : B.Contains P) (ea eb : P ⟶ ((Over.post B.inclusion).obj T).left)
-    (h : ea ≫ ν.left = eb ≫ ν.left ≫ (genericPointTranslationIso k (1 : ℤ)).hom.left) :
-    ea ≫ (BigFppfOver.toScheme B (Spec (.of k)) hS).map s =
-      eb ≫ (BigFppfOver.toScheme B (Spec (.of k)) hS).map s := by
-  let F : BigFppfOver B (Spec (.of k)) hS ⥤ Over (Spec (.of k)) := Over.post B.inclusion
-  have hν1 : ν.left ≫ (genericPointOver k).hom = (F.obj T).hom := Over.w ν
-  have hlt : (genericPointTranslationIso k (1 : ℤ)).hom.left ≫ (genericPointOver k).hom =
-      (genericPointOver k).hom := Over.w (genericPointTranslationIso k (1 : ℤ)).hom
+    (h : ea ≫ ν.left = eb ≫ ν.left ≫ (Stacks.AlgebraicGeometry.AffineLineTranslation.genericPointTranslationIso k (1 : ℤ)).hom.left) :
+    ea ≫ (Stacks.AlgebraicGeometry.BigFppfOver.toScheme B (Spec (.of k)) hS).map s =
+      eb ≫ (Stacks.AlgebraicGeometry.BigFppfOver.toScheme B (Spec (.of k)) hS).map s := by
+  let F : Stacks.AlgebraicGeometry.BigFppfOver B (Spec (.of k)) hS ⥤ Over (Spec (.of k)) := Over.post B.inclusion
+  have hν1 : ν.left ≫ (Stacks.AlgebraicGeometry.AffineLineTranslation.genericPointOver k).hom = (F.obj T).hom := Over.w ν
+  have hlt : (Stacks.AlgebraicGeometry.AffineLineTranslation.genericPointTranslationIso k (1 : ℤ)).hom.left ≫ (Stacks.AlgebraicGeometry.AffineLineTranslation.genericPointOver k).hom =
+      (Stacks.AlgebraicGeometry.AffineLineTranslation.genericPointOver k).hom := Over.w (Stacks.AlgebraicGeometry.AffineLineTranslation.genericPointTranslationIso k (1 : ℤ)).hom
   have hbase : ea ≫ (F.obj T).hom = eb ≫ (F.obj T).hom := by
     rw [← hν1, ← Category.assoc, h, Category.assoc, Category.assoc, hlt]
-  let Pobj : BigFppfOver B (Spec (.of k)) hS :=
+  let Pobj : Stacks.AlgebraicGeometry.BigFppfOver B (Spec (.of k)) hS :=
     Over.mk (⟨ea ≫ (F.obj T).hom⟩ : B.obj hP ⟶ B.obj hS)
   let eaP : Pobj ⟶ T := Over.homMk (⟨ea⟩ : B.obj hP ⟶ T.left)
     (by apply ObjectProperty.hom_ext; rfl)
   let ebP : Pobj ⟶ T := Over.homMk (⟨eb⟩ : B.obj hP ⟶ T.left)
     (by apply ObjectProperty.hom_ext; exact hbase.symm)
-  have hea_eb : F.map eaP ≫ ν = F.map ebP ≫ ν ≫ (genericPointTranslationIso k (1 : ℤ)).hom :=
+  have hea_eb : F.map eaP ≫ ν = F.map ebP ≫ ν ≫ (Stacks.AlgebraicGeometry.AffineLineTranslation.genericPointTranslationIso k (1 : ℤ)).hom :=
     Over.OverMorphism.ext h
-  have hν' : (F.map ℓ : F.obj T ⟶ affineLine k) = ν ≫ genericPointMap k := hν
+  have hν' : (F.map ℓ : F.obj T ⟶ affineLine k) = ν ≫ Stacks.AlgebraicGeometry.AffineLineTranslation.genericPointMap k := hν
   have hA : ∀ e : Pobj ⟶ T,
-      (F.map (e ≫ ℓ) : F.obj Pobj ⟶ affineLine k) = (F.map e ≫ ν) ≫ genericPointMap k := by
+      (F.map (e ≫ ℓ) : F.obj Pobj ⟶ affineLine k) = (F.map e ≫ ν) ≫ Stacks.AlgebraicGeometry.AffineLineTranslation.genericPointMap k := by
     intro e
     rw [Functor.map_comp, hν']
     exact (Category.assoc _ _ _).symm
   have hshift : (F.map (eaP ≫ ℓ) : F.obj Pobj ⟶ affineLine k) =
-      F.map (ebP ≫ ℓ) ≫ (translationAction k (Multiplicative.ofAdd (1 : ℤ))).asIso.hom := by
+      F.map (ebP ≫ ℓ) ≫ (Stacks.AlgebraicGeometry.AffineLineTranslation.translationAction k (Multiplicative.ofAdd (1 : ℤ))).asIso.hom := by
     rw [hA eaP, hA ebP, hea_eb]
     refine (Category.assoc _ _ _).trans ?_
     refine (congrArg (fun f ↦ F.map ebP ≫ f) ((Category.assoc _ _ _).trans
-      (congrArg (fun g ↦ ν ≫ g) (genericPointMap_translation k (1 : ℤ))))).trans ?_
+      (congrArg (fun g ↦ ν ≫ g) (Stacks.AlgebraicGeometry.AffineLineTranslation.genericPointMap_translation k (1 : ℤ))))).trans ?_
     exact ((Category.assoc _ _ _).trans (Category.assoc _ _ _)).symm
-  have := congrArg (BigFppfOver.toScheme B (Spec (.of k)) hS).map
-    (comp_eq_comp_of_translationAction k B hS hU p s ℓ hℓ eaP ebP
+  have := congrArg (Stacks.AlgebraicGeometry.BigFppfOver.toScheme B (Spec (.of k)) hS).map
+    (Stacks.AlgebraicGeometry.AffineLineTranslation.comp_eq_comp_of_translationAction k B hS hU p s ℓ hℓ eaP ebP
       (Multiplicative.ofAdd (1 : ℤ)) hshift)
   rwa [Functor.map_comp, Functor.map_comp] at this
 
 /-- A lift to the line of a monomorphic field-valued point of `𝔸¹_k/ℤ`, over a field receiving
 an extension of finite type of the field of the point, never factors through the generic point
 with its coordinate coming from that extension. -/
-theorem false_of_lift_eq_comp_genericPointMap (k : Type u) [Field k] [CharZero k]
-    (B : BigFppfSite.{u}) (hS : B.Contains (Spec (.of k))) (hU : B.Contains (affineLine k).left)
-    [HasSheafify (BigFppfOver.topology B (Spec (.of k)) hS) (Type u)]
-    (p : Space.FieldValuedPoint B (Spec (.of k)) hS (translationQuotient k B hS hU))
-    [Mono (Space.fieldMorphism B (Spec (.of k)) hS _ p)]
+theorem _root_.Stacks.AlgebraicGeometry.AffineLineTranslation.false_of_lift_eq_comp_genericPointMap (k : Type u) [Field k] [CharZero k]
+    (B : Stacks.AlgebraicGeometry.BigFppfSite.{u}) (hS : B.Contains (Spec (.of k))) (hU : B.Contains (affineLine k).left)
+    [HasSheafify (Stacks.AlgebraicGeometry.BigFppfOver.topology B (Spec (.of k)) hS) (Type u)]
+    (p : Stacks.AlgebraicGeometry.Space.FieldValuedPoint B (Spec (.of k)) hS (Stacks.AlgebraicGeometry.AffineLineTranslation.translationQuotient k B hS hU))
+    [Mono (Stacks.AlgebraicGeometry.Space.fieldMorphism B (Spec (.of k)) hS _ p)]
     {M N : Type u} [Field M] [Field N] {φ : p.carrier →+* M} (hφ : φ.FiniteType)
     (ι : CommRingCat.of M ⟶ CommRingCat.of N) (hN : B.Contains (Spec (.of N)))
     {f : Spec (.of N) ⟶ Spec (.of k)}
-    (s : (Over.mk (⟨f⟩ : B.obj hN ⟶ B.obj hS) : BigFppfOver B (Spec (.of k)) hS) ⟶
+    (s : (Over.mk (⟨f⟩ : B.obj hN ⟶ B.obj hS) : Stacks.AlgebraicGeometry.BigFppfOver B (Spec (.of k)) hS) ⟶
       p.siteObject B (Spec (.of k)) hS _)
-    (ℓ : (Over.mk (⟨f⟩ : B.obj hN ⟶ B.obj hS) : BigFppfOver B (Spec (.of k)) hS) ⟶
-      siteAffineLine k B hS hU)
-    (hs : (BigFppfOver.toScheme B (Spec (.of k)) hS).map s =
+    (ℓ : (Over.mk (⟨f⟩ : B.obj hN ⟶ B.obj hS) : Stacks.AlgebraicGeometry.BigFppfOver B (Spec (.of k)) hS) ⟶
+      Stacks.AlgebraicGeometry.AffineLineTranslation.siteAffineLine k B hS hU)
+    (hs : (Stacks.AlgebraicGeometry.BigFppfOver.toScheme B (Spec (.of k)) hS).map s =
       Spec.map ι ≫ Spec.map (CommRingCat.ofHom φ))
-    (hℓ : (quotientChart (BigFppfOver.topology B (Spec (.of k)) hS) (Over.post B.inclusion)
-      (siteAffineLine k B hS hU)
-      (Space.actionRelation (affineLine k) (Multiplicative ℤ) (translationAction k))).app
-        (op _) ℓ = (translationQuotient k B hS hU).map s.op p.value)
+    (hℓ : (quotientChart (Stacks.AlgebraicGeometry.BigFppfOver.topology B (Spec (.of k)) hS) (Over.post B.inclusion)
+      (Stacks.AlgebraicGeometry.AffineLineTranslation.siteAffineLine k B hS hU)
+      (Stacks.AlgebraicGeometry.Space.actionRelation (affineLine k) (Multiplicative ℤ) (Stacks.AlgebraicGeometry.AffineLineTranslation.translationAction k))).app
+        (op _) ℓ = (Stacks.AlgebraicGeometry.AffineLineTranslation.translationQuotient k B hS hU).map s.op p.value)
     (ν : (Over.post B.inclusion).obj
-      (Over.mk (⟨f⟩ : B.obj hN ⟶ B.obj hS) : BigFppfOver B (Spec (.of k)) hS) ⟶
-        genericPointOver k)
-    (hν : (Over.post B.inclusion).map ℓ = ν ≫ genericPointMap k) (z : M)
-    (hz : lineCoord k ((Over.post B.inclusion).map ℓ) =
+      (Over.mk (⟨f⟩ : B.obj hN ⟶ B.obj hS) : Stacks.AlgebraicGeometry.BigFppfOver B (Spec (.of k)) hS) ⟶
+        Stacks.AlgebraicGeometry.AffineLineTranslation.genericPointOver k)
+    (hν : (Over.post B.inclusion).map ℓ = ν ≫ Stacks.AlgebraicGeometry.AffineLineTranslation.genericPointMap k) (z : M)
+    (hz : Stacks.AlgebraicGeometry.AffineLineTranslation.lineCoord k ((Over.post B.inclusion).map ℓ) =
       (Spec.map ι).appTop ((Scheme.ΓSpecIso (.of M)).inv z)) : False := by
   let ρc : CommRingCat.of (RatFunc k) ⟶ CommRingCat.of N := Spec.preimage ν.left
   have hρ : Spec.map ρc = ν.left := Spec.homEquiv.symm_apply_apply _
   have hcoord : ι.hom z = ρc.hom RatFunc.X := by
-    have e2 : lineCoord k ((Over.post B.inclusion).map ℓ) =
+    have e2 : Stacks.AlgebraicGeometry.AffineLineTranslation.lineCoord k ((Over.post B.inclusion).map ℓ) =
         (Spec.map ρc).appTop ((Scheme.ΓSpecIso (.of (RatFunc k))).inv RatFunc.X) := by
-      rw [hν, hρ, ← lineCoord_genericPointMap k]
-      exact lineCoord_comp k ν (genericPointMap k)
+      rw [hν, hρ, ← Stacks.AlgebraicGeometry.AffineLineTranslation.lineCoord_genericPointMap k]
+      exact Stacks.AlgebraicGeometry.AffineLineTranslation.lineCoord_comp k ν (Stacks.AlgebraicGeometry.AffineLineTranslation.genericPointMap k)
     have e := congrArg (fun t ↦ (Scheme.ΓSpecIso (.of N)).hom t) (hz.symm.trans e2)
-    rwa [Scheme.ΓSpecIso_hom_specMap_appTop_apply,
-      Scheme.ΓSpecIso_hom_specMap_appTop_apply] at e
+    rwa [Stacks.AlgebraicGeometry.Scheme.ΓSpecIso_hom_specMap_appTop_apply,
+      Stacks.AlgebraicGeometry.Scheme.ΓSpecIso_hom_specMap_appTop_apply] at e
   -- Two embeddings of `N` differing by one on the generic coordinate.
-  obtain ⟨P, hPf, hP, ea, eb, heab⟩ := Space.exists_fieldSpec_common B hN hN
-    ν.left (ν.left ≫ (genericPointTranslationIso k (1 : ℤ)).hom.left)
+  obtain ⟨P, hPf, hP, ea, eb, heab⟩ := Stacks.AlgebraicGeometry.Space.exists_fieldSpec_common B hN hN
+    ν.left (ν.left ≫ (Stacks.AlgebraicGeometry.AffineLineTranslation.genericPointTranslationIso k (1 : ℤ)).hom.left)
   let := hPf
-  have hsch := comp_toScheme_map_eq_of_genericPointTranslation k B hS hU p s ℓ hℓ ν hν hP
+  have hsch := Stacks.AlgebraicGeometry.AffineLineTranslation.comp_toScheme_map_eq_of_genericPointTranslation k B hS hU p s ℓ hℓ ν hν hP
     ea eb heab
   rw [hs] at hsch
   let eaC : CommRingCat.of N ⟶ CommRingCat.of P := Spec.preimage ea
@@ -600,7 +600,7 @@ theorem false_of_lift_eq_comp_genericPointMap (k : Type u) [Field k] [CharZero k
     have h : Spec.map (ρc ≫ eaC) = Spec.map
         ((CommRingCat.ofHom (RatFunc.laurent (((1 : ℤ) : k))).toRingHom ≫ ρc) ≫ ebC) := by
       rw [Spec.map_comp, Spec.map_comp, Spec.map_comp, hea, heb, hρ,
-        ← genericPointTranslationIso_left k (1 : ℤ)]
+        ← Stacks.AlgebraicGeometry.AffineLineTranslation.genericPointTranslationIso_left k (1 : ℤ)]
       exact heab
     have h3 := congrArg (fun ψ : CommRingCat.of (RatFunc k) ⟶ CommRingCat.of P ↦ ψ.hom RatFunc.X)
       (Spec.homEquiv.symm.injective h)
@@ -614,9 +614,9 @@ theorem false_of_lift_eq_comp_genericPointMap (k : Type u) [Field k] [CharZero k
   have : CharZero p.carrier :=
     charZero_of_injective_algebraMap (R := k) (A := p.carrier)
       (algebraMap k p.carrier).injective
-  exact hφ.add_one_ne (ι ≫ eaC).hom (ι ≫ ebC).hom hcommutes z (by
+  exact (Stacks.RingHom.FiniteType.add_one_ne hφ (ι ≫ eaC).hom (ι ≫ ebC).hom hcommutes z (by
     change ebC.hom (ι.hom z) + 1 = eaC.hom (ι.hom z)
-    rw [hcoord, hlaurent])
+    rw [hcoord, hlaurent]))
 
 /-- **Stacks 02Z7, part 3.** The generic point of the quotient `X = 𝔸¹_k/ℤ` has *no*
 monomorphic field-valued representative: no monomorphism `Spec L ⟶ X` from the spectrum of a
@@ -629,55 +629,55 @@ two embeddings into a single field differing by one on `z`. Monomorphy of `p` fo
 embeddings to agree on `L`, which makes the minimal polynomial of `z` over `L` invariant under
 translating the variable by one. In characteristic zero no nonconstant polynomial is. -/
 @[stacks 02Z7 "no monomorphic field-valued representative of the generic point"]
-theorem not_hasMonomorphicFieldRepresentative_genericQuotientPoint (k : Type u) [Field k]
-    [CharZero k] (B : BigFppfSite.{u}) (hS : B.Contains (Spec (.of k)))
+theorem _root_.Stacks.AlgebraicGeometry.AffineLineTranslation.not_hasMonomorphicFieldRepresentative_genericQuotientPoint (k : Type u) [Field k]
+    [CharZero k] (B : Stacks.AlgebraicGeometry.BigFppfSite.{u}) (hS : B.Contains (Spec (.of k)))
     (hG : B.Contains (Spec (.of (RatFunc k))))
-    [HasSheafify (BigFppfOver.topology B (Spec (.of k)) hS) (Type u)] :
-    ¬ Space.HasMonomorphicFieldRepresentative B (Spec (.of k)) hS
-      (translationQuotient k B hS (contains_affineLine k B hS))
-      ((genericQuotientPoint k B hS hG).class B (Spec (.of k)) hS
-        (translationQuotient k B hS (contains_affineLine k B hS))) := by
+    [HasSheafify (Stacks.AlgebraicGeometry.BigFppfOver.topology B (Spec (.of k)) hS) (Type u)] :
+    ¬ Stacks.AlgebraicGeometry.Space.HasMonomorphicFieldRepresentative B (Spec (.of k)) hS
+      (Stacks.AlgebraicGeometry.AffineLineTranslation.translationQuotient k B hS (Stacks.AlgebraicGeometry.AffineLineTranslation.contains_affineLine k B hS))
+      ((Stacks.AlgebraicGeometry.AffineLineTranslation.genericQuotientPoint k B hS hG).class B (Spec (.of k)) hS
+        (Stacks.AlgebraicGeometry.AffineLineTranslation.translationQuotient k B hS (Stacks.AlgebraicGeometry.AffineLineTranslation.contains_affineLine k B hS))) := by
   classical
   intro hrep
-  have hU : B.Contains (affineLine k).left := contains_affineLine k B hS
-  let F : BigFppfOver B (Spec (.of k)) hS ⥤ Over (Spec (.of k)) := Over.post B.inclusion
+  have hU : B.Contains (affineLine k).left := Stacks.AlgebraicGeometry.AffineLineTranslation.contains_affineLine k B hS
+  let F : Stacks.AlgebraicGeometry.BigFppfOver B (Spec (.of k)) hS ⥤ Over (Spec (.of k)) := Over.post B.inclusion
   have : F.Full := inferInstanceAs (Over.post (X := B.obj hS) B.inclusion).Full
-  let V : BigFppfOver B (Spec (.of k)) hS := siteAffineLine k B hS hU
-  let jr : PreRelation (Space.actionRelationScheme (affineLine k) (Multiplicative ℤ))
-      (F.obj V) := Space.actionRelation (affineLine k) (Multiplicative ℤ) (translationAction k)
-  let X : (BigFppfOver B (Spec (.of k)) hS)ᵒᵖ ⥤ Type u := translationQuotient k B hS hU
+  let V : Stacks.AlgebraicGeometry.BigFppfOver B (Spec (.of k)) hS := Stacks.AlgebraicGeometry.AffineLineTranslation.siteAffineLine k B hS hU
+  let jr : PreRelation (Stacks.AlgebraicGeometry.Space.actionRelationScheme (affineLine k) (Multiplicative ℤ))
+      (F.obj V) := Stacks.AlgebraicGeometry.Space.actionRelation (affineLine k) (Multiplicative ℤ) (Stacks.AlgebraicGeometry.AffineLineTranslation.translationAction k)
+  let X : (Stacks.AlgebraicGeometry.BigFppfOver B (Spec (.of k)) hS)ᵒᵖ ⥤ Type u := Stacks.AlgebraicGeometry.AffineLineTranslation.translationQuotient k B hS hU
   let chart : yoneda.obj V ⟶ X :=
-    quotientChart (BigFppfOver.topology B (Spec (.of k)) hS) F V jr
+    quotientChart (Stacks.AlgebraicGeometry.BigFppfOver.topology B (Spec (.of k)) hS) F V jr
   -- The generic point of the line, as a field-valued point of the quotient.
-  let GP : BigFppfOver B (Spec (.of k)) hS :=
-    Over.mk (⟨(genericPointOver k).hom⟩ : B.obj hG ⟶ B.obj hS)
-  let gpm : GP ⟶ V := F.preimage (genericPointMap k)
-  have hgpm : (F.map gpm : F.obj GP ⟶ affineLine k) = genericPointMap k := F.map_preimage _
-  let generic : Space.FieldValuedPoint B (Spec (.of k)) hS X :=
+  let GP : Stacks.AlgebraicGeometry.BigFppfOver B (Spec (.of k)) hS :=
+    Over.mk (⟨(Stacks.AlgebraicGeometry.AffineLineTranslation.genericPointOver k).hom⟩ : B.obj hG ⟶ B.obj hS)
+  let gpm : GP ⟶ V := F.preimage (Stacks.AlgebraicGeometry.AffineLineTranslation.genericPointMap k)
+  have hgpm : (F.map gpm : F.obj GP ⟶ affineLine k) = Stacks.AlgebraicGeometry.AffineLineTranslation.genericPointMap k := F.map_preimage _
+  let generic : Stacks.AlgebraicGeometry.Space.FieldValuedPoint B (Spec (.of k)) hS X :=
     { carrier := RatFunc k
       contained := hG
-      toBase := (genericPointOver k).hom
+      toBase := (Stacks.AlgebraicGeometry.AffineLineTranslation.genericPointOver k).hom
       value := chart.app (op GP) gpm }
   obtain ⟨p, hpclass, hmono⟩ := hrep
   have := hmono
   -- A common field-valued extension of `p` and the generic point.
   obtain ⟨rr, ⟨σ, hσ⟩, ⟨τ, hτ⟩⟩ :=
-    (Space.FieldValuedPoint.class_eq_class_iff B (Spec (.of k)) hS X p generic).1 hpclass
+    (Stacks.AlgebraicGeometry.Space.FieldValuedPoint.class_eq_class_iff B (Spec (.of k)) hS X p generic).1 hpclass
   -- `p` lifts to the line over an extension of its field of finite type.
   obtain ⟨M, hMf, φ, hM, sM, ℓM, hφft, hsMscheme, hliftM0⟩ :=
     exists_finiteType_lift_quotientChart B (Spec (.of k)) hS V jr p
   let := hMf
-  let Mobj : BigFppfOver B (Spec (.of k)) hS :=
+  let Mobj : Stacks.AlgebraicGeometry.BigFppfOver B (Spec (.of k)) hS :=
     Over.mk (⟨Spec.map (CommRingCat.ofHom φ) ≫ p.toBase⟩ : B.obj hM ⟶ B.obj hS)
   have hliftM : chart.app (op Mobj) ℓM = X.map sM.op p.value := hliftM0
-  have hσbase : (BigFppfOver.toScheme B (Spec (.of k)) hS).map σ ≫ p.toBase = rr.toBase :=
+  have hσbase : (Stacks.AlgebraicGeometry.BigFppfOver.toScheme B (Spec (.of k)) hS).map σ ≫ p.toBase = rr.toBase :=
     toScheme_map_comp_hom σ
   -- A common field-valued extension of that lift and of the common extension `rr`.
-  obtain ⟨N, hNf, hN, ca, cb, hcab⟩ := Space.exists_fieldSpec_common B rr.contained hM
-    ((BigFppfOver.toScheme B (Spec (.of k)) hS).map σ)
-    ((BigFppfOver.toScheme B (Spec (.of k)) hS).map sM)
+  obtain ⟨N, hNf, hN, ca, cb, hcab⟩ := Stacks.AlgebraicGeometry.Space.exists_fieldSpec_common B rr.contained hM
+    ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B (Spec (.of k)) hS).map σ)
+    ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B (Spec (.of k)) hS).map sM)
   let := hNf
-  let Nobj : BigFppfOver B (Spec (.of k)) hS :=
+  let Nobj : Stacks.AlgebraicGeometry.BigFppfOver B (Spec (.of k)) hS :=
     Over.mk (⟨ca ≫ rr.toBase⟩ : B.obj hN ⟶ B.obj hS)
   let caN : Nobj ⟶ rr.siteObject B (Spec (.of k)) hS X :=
     Over.homMk (⟨ca⟩ : B.obj hN ⟶ B.obj rr.contained) (by apply ObjectProperty.hom_ext; rfl)
@@ -686,7 +686,7 @@ theorem not_hasMonomorphicFieldRepresentative_genericQuotientPoint (k : Type u) 
     change cb ≫ Spec.map (CommRingCat.ofHom φ) ≫ p.toBase = ca ≫ rr.toBase
     rw [← hσbase, ← hsMscheme, ← Category.assoc, ← hcab, Category.assoc])
   have hcbsM : cbN ≫ sM = caN ≫ σ := by
-    refine BigFppfOver.hom_ext ?_
+    refine Stacks.AlgebraicGeometry.BigFppfOver.hom_ext ?_
     rw [Functor.map_comp, Functor.map_comp]
     exact hcab.symm
   have hliftN : chart.app (op Nobj) (cbN ≫ ℓM) = X.map (cbN ≫ sM).op p.value := by
@@ -701,20 +701,20 @@ theorem not_hasMonomorphicFieldRepresentative_genericQuotientPoint (k : Type u) 
   have : Unique ((Over.post B.inclusion).obj Nobj).left := by
     change Unique (Spec (.of N))
     infer_instance
-  obtain ⟨ν, hν⟩ := exists_comp_genericPointMap_of_quotientChart_eq k B hS hU (cbN ≫ ℓM)
+  obtain ⟨ν, hν⟩ := Stacks.AlgebraicGeometry.AffineLineTranslation.exists_comp_genericPointMap_of_quotientChart_eq k B hS hU (cbN ≫ ℓM)
     ((caN ≫ τ) ≫ gpm) (F.map (caN ≫ τ)) (by
       rw [← hgpm]
       exact Functor.map_comp F (caN ≫ τ) gpm) hNeq
   let ιMc : CommRingCat.of M ⟶ CommRingCat.of N := Spec.preimage (F.map cbN).left
   have hιM : Spec.map ιMc = (F.map cbN).left := Spec.homEquiv.symm_apply_apply _
-  set z : M := (Scheme.ΓSpecIso (.of M)).hom (lineCoord k (F.map ℓM))
-  have hzinv : lineCoord k (F.map ℓM) = (Scheme.ΓSpecIso (.of M)).inv z :=
-    (congrArg (fun g ↦ g (lineCoord k (F.map ℓM))) (Scheme.ΓSpecIso (.of M)).hom_inv_id).symm
-  have hz : lineCoord k (F.map (cbN ≫ ℓM)) =
+  set z : M := (Scheme.ΓSpecIso (.of M)).hom (Stacks.AlgebraicGeometry.AffineLineTranslation.lineCoord k (F.map ℓM))
+  have hzinv : Stacks.AlgebraicGeometry.AffineLineTranslation.lineCoord k (F.map ℓM) = (Scheme.ΓSpecIso (.of M)).inv z :=
+    (congrArg (fun g ↦ g (Stacks.AlgebraicGeometry.AffineLineTranslation.lineCoord k (F.map ℓM))) (Scheme.ΓSpecIso (.of M)).hom_inv_id).symm
+  have hz : Stacks.AlgebraicGeometry.AffineLineTranslation.lineCoord k (F.map (cbN ≫ ℓM)) =
       (Spec.map ιMc).appTop ((Scheme.ΓSpecIso (.of M)).inv z) := by
     rw [hιM, Functor.map_comp, ← hzinv]
-    exact lineCoord_comp k (F.map cbN) (F.map ℓM)
-  refine false_of_lift_eq_comp_genericPointMap k B hS hU p hφft ιMc hN (cbN ≫ sM) (cbN ≫ ℓM)
+    exact Stacks.AlgebraicGeometry.AffineLineTranslation.lineCoord_comp k (F.map cbN) (F.map ℓM)
+  refine Stacks.AlgebraicGeometry.AffineLineTranslation.false_of_lift_eq_comp_genericPointMap k B hS hU p hφft ιMc hN (cbN ≫ sM) (cbN ≫ ℓM)
     ?_ hliftN ν hν z hz
   rw [Functor.map_comp, hsMscheme, hιM]
   rfl
@@ -723,48 +723,48 @@ theorem not_hasMonomorphicFieldRepresentative_genericQuotientPoint (k : Type u) 
 spectrum of a field: there is no field-valued point `p` of `X` whose presenting morphism
 `Spec L ⟶ X` is a monomorphism and through which `γ` factors. -/
 @[stacks 02Z7 "gamma factors through no monomorphism from a field spectrum"]
-theorem not_exists_mono_factorisation_genericQuotientPoint (k : Type u) [Field k] [CharZero k]
-    (B : BigFppfSite.{u}) (hS : B.Contains (Spec (.of k)))
+theorem _root_.Stacks.AlgebraicGeometry.AffineLineTranslation.not_exists_mono_factorisation_genericQuotientPoint (k : Type u) [Field k] [CharZero k]
+    (B : Stacks.AlgebraicGeometry.BigFppfSite.{u}) (hS : B.Contains (Spec (.of k)))
     (hG : B.Contains (Spec (.of (RatFunc k))))
-    [HasSheafify (BigFppfOver.topology B (Spec (.of k)) hS) (Type u)] :
-    ¬ ∃ (p : Space.FieldValuedPoint B (Spec (.of k)) hS
-          (translationQuotient k B hS (contains_affineLine k B hS)))
-        (f : (genericQuotientPoint k B hS hG).siteObject B (Spec (.of k)) hS
-          (translationQuotient k B hS (contains_affineLine k B hS)) ⟶
+    [HasSheafify (Stacks.AlgebraicGeometry.BigFppfOver.topology B (Spec (.of k)) hS) (Type u)] :
+    ¬ ∃ (p : Stacks.AlgebraicGeometry.Space.FieldValuedPoint B (Spec (.of k)) hS
+          (Stacks.AlgebraicGeometry.AffineLineTranslation.translationQuotient k B hS (Stacks.AlgebraicGeometry.AffineLineTranslation.contains_affineLine k B hS)))
+        (f : (Stacks.AlgebraicGeometry.AffineLineTranslation.genericQuotientPoint k B hS hG).siteObject B (Spec (.of k)) hS
+          (Stacks.AlgebraicGeometry.AffineLineTranslation.translationQuotient k B hS (Stacks.AlgebraicGeometry.AffineLineTranslation.contains_affineLine k B hS)) ⟶
             p.siteObject B (Spec (.of k)) hS
-              (translationQuotient k B hS (contains_affineLine k B hS))),
-        Mono (Space.fieldMorphism B (Spec (.of k)) hS
-            (translationQuotient k B hS (contains_affineLine k B hS)) p) ∧
-          yoneda.map f ≫ Space.fieldMorphism B (Spec (.of k)) hS
-              (translationQuotient k B hS (contains_affineLine k B hS)) p =
-            Space.fieldMorphism B (Spec (.of k)) hS
-              (translationQuotient k B hS (contains_affineLine k B hS))
-              (genericQuotientPoint k B hS hG) := by
+              (Stacks.AlgebraicGeometry.AffineLineTranslation.translationQuotient k B hS (Stacks.AlgebraicGeometry.AffineLineTranslation.contains_affineLine k B hS))),
+        Mono (Stacks.AlgebraicGeometry.Space.fieldMorphism B (Spec (.of k)) hS
+            (Stacks.AlgebraicGeometry.AffineLineTranslation.translationQuotient k B hS (Stacks.AlgebraicGeometry.AffineLineTranslation.contains_affineLine k B hS)) p) ∧
+          yoneda.map f ≫ Stacks.AlgebraicGeometry.Space.fieldMorphism B (Spec (.of k)) hS
+              (Stacks.AlgebraicGeometry.AffineLineTranslation.translationQuotient k B hS (Stacks.AlgebraicGeometry.AffineLineTranslation.contains_affineLine k B hS)) p =
+            Stacks.AlgebraicGeometry.Space.fieldMorphism B (Spec (.of k)) hS
+              (Stacks.AlgebraicGeometry.AffineLineTranslation.translationQuotient k B hS (Stacks.AlgebraicGeometry.AffineLineTranslation.contains_affineLine k B hS))
+              (Stacks.AlgebraicGeometry.AffineLineTranslation.genericQuotientPoint k B hS hG) := by
   rintro ⟨p, f, hmono, hfac⟩
   -- The factorisation says that `γ` is the restriction of `p` along `f`.
-  have hvalue : (translationQuotient k B hS (contains_affineLine k B hS)).map f.op p.value =
-      (genericQuotientPoint k B hS hG).value := by
+  have hvalue : (Stacks.AlgebraicGeometry.AffineLineTranslation.translationQuotient k B hS (Stacks.AlgebraicGeometry.AffineLineTranslation.contains_affineLine k B hS)).map f.op p.value =
+      (Stacks.AlgebraicGeometry.AffineLineTranslation.genericQuotientPoint k B hS hG).value := by
     refine yonedaEquiv.symm.injective ?_
     rw [← yonedaEquiv_symm_naturality_left]
     exact hfac
-  refine not_hasMonomorphicFieldRepresentative_genericQuotientPoint k B hS hG ⟨p, ?_, hmono⟩
-  exact (Space.FieldValuedPoint.class_eq_class_of_hasCommonExtension B (Spec (.of k)) hS _
-    ⟨genericQuotientPoint k B hS hG,
-      Space.FieldValuedPoint.dominates_refl B (Spec (.of k)) hS _ _, ⟨f, hvalue⟩⟩).symm
+  refine Stacks.AlgebraicGeometry.AffineLineTranslation.not_hasMonomorphicFieldRepresentative_genericQuotientPoint k B hS hG ⟨p, ?_, hmono⟩
+  exact (Stacks.AlgebraicGeometry.Space.FieldValuedPoint.class_eq_class_of_hasCommonExtension B (Spec (.of k)) hS _
+    ⟨Stacks.AlgebraicGeometry.AffineLineTranslation.genericQuotientPoint k B hS hG,
+      Stacks.AlgebraicGeometry.Space.FieldValuedPoint.dominates_refl B (Spec (.of k)) hS _ _, ⟨f, hvalue⟩⟩).symm
 
 /-- **Stacks 03ID.** The quotient of the affine line over a field of characteristic zero by
 the integer translations is not a decent algebraic space: the point of the quotient
 represented by the generic point of the line has no monomorphic field-valued
 representative. -/
 @[stacks 03ID]
-theorem not_isDecentSpace_translationQuotient (k : Type u) [Field k] [CharZero k]
-    (B : BigFppfSite.{u}) (hS : B.Contains (Spec (.of k)))
+theorem _root_.Stacks.AlgebraicGeometry.AffineLineTranslation.not_isDecentSpace_translationQuotient (k : Type u) [Field k] [CharZero k]
+    (B : Stacks.AlgebraicGeometry.BigFppfSite.{u}) (hS : B.Contains (Spec (.of k)))
     (hG : B.Contains (Spec (.of (RatFunc k))))
-    [HasSheafify (BigFppfOver.topology B (Spec (.of k)) hS) (Type u)] :
-    ¬ Space.IsDecentSpace B (Spec (.of k)) hS
-      (translationQuotient k B hS (contains_affineLine k B hS)) := fun hdec ↦
-  not_hasMonomorphicFieldRepresentative_genericQuotientPoint k B hS hG
-    (Space.IsDecentSpace.hasMonomorphicFieldRepresentative B (Spec (.of k)) hS _ hdec _)
+    [HasSheafify (Stacks.AlgebraicGeometry.BigFppfOver.topology B (Spec (.of k)) hS) (Type u)] :
+    ¬ Stacks.AlgebraicGeometry.Space.IsDecentSpace B (Spec (.of k)) hS
+      (Stacks.AlgebraicGeometry.AffineLineTranslation.translationQuotient k B hS (Stacks.AlgebraicGeometry.AffineLineTranslation.contains_affineLine k B hS)) := fun hdec ↦
+  Stacks.AlgebraicGeometry.AffineLineTranslation.not_hasMonomorphicFieldRepresentative_genericQuotientPoint k B hS hG
+    (Stacks.AlgebraicGeometry.Space.IsDecentSpace.hasMonomorphicFieldRepresentative B (Spec (.of k)) hS _ hdec _)
 
 end AlgebraicGeometry.AffineLineTranslation
 

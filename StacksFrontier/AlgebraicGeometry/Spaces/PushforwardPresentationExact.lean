@@ -57,9 +57,10 @@ along `f` is a right adjoint and an additive functor.
 * [Stacks Project, Tag 03LU](https://stacks.math.columbia.edu/tag/03LU)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 /-! ### Products and fibre products -/
 
@@ -92,10 +93,11 @@ theorem isPullback_lift_of_isTerminal {T W U Z Z₂ : C} (hT : IsTerminal T)
 end CategoryTheory.Limits
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 universe w w' u
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-! ### Surjective one-element coverings of the spaces-étale site -/
 
@@ -146,7 +148,7 @@ noncomputable def isLimitForkOfSurjectiveSingleton (P : (SpacesEtale B S hS X)�
     (hpb : IsPullback p q g g)
     (w : P.map g.op ≫ P.map p.op = P.map g.op ≫ P.map q.op) :
     IsLimit (Fork.ofι (P.map g.op) w) :=
-  Presheaf.isLimitForkOfSingletonCovering (SpacesEtale.topology B S hS X) P hP hpb
+  CategoryTheory.Presheaf.isLimitForkOfSingletonCovering (SpacesEtale.topology B S hS X) P hP hpb
     (SpacesEtale.generate_singleton_mem_topology B S hS g
       (SpacesEtale.isCovering_singleton_of_isSurjective B S hS g hg)) w
 
@@ -219,7 +221,7 @@ noncomputable def isLimitForkOfEtalePresentation (P : (SpacesEtale B S hS X)ᵒ�
   subst hq
   exact isLimitForkOfSurjectiveSingleton B S hS P hP
     (isSurjective_of_isPullback_isTerminal B S hS hU hZ)
-    (isPullback_lift_of_isTerminal (SpacesEtale.isTerminal_idObj B S hS X) hZ hprod) w
+    (CategoryTheory.Limits.isPullback_lift_of_isTerminal (SpacesEtale.isTerminal_idObj B S hS X) hZ hprod) w
 
 /-- The equalizer diagram of `AlgebraicGeometry.Space.isLimitForkOfEtalePresentation`, with the
 morphism `q : Z₂ ⟶ Z` satisfying `q ≫ π = p ≫ π` and `q ≫ ρ = c ≫ s`, and the commutation of
@@ -434,10 +436,10 @@ theorem chartBaseChangeFunctor_op_comp_eq (f : X ⟶ Y)
 /-- The sheaf of sets underlying the direct image of modules along `f` is the direct image of
 the sheaf of sets underlying the module. -/
 theorem moduleSheaf_modulePushforward (f : X ⟶ Y) (F : Modules.{u, u} B S hS X.obj X.property) :
-    Sheaf.moduleSheaf.{u, u, u + 1} (structureRingSheaf B S hS Y)
+    CategoryTheory.Sheaf.moduleSheaf.{u, u, u + 1} (structureRingSheaf B S hS Y)
         ((modulePushforward B S hS f).obj F) =
       (smallEtaleDirectImage B S hS f).obj
-        (Sheaf.moduleSheaf.{u, u, u + 1} (structureRingSheaf B S hS X) F) := rfl
+        (CategoryTheory.Sheaf.moduleSheaf.{u, u, u + 1} (structureRingSheaf B S hS X) F) := rfl
 
 /-- Let `f : X ⟶ Y` be a morphism of algebraic spaces over `S`, let `U` be a surjective étale
 scheme chart of `X`, let `R = U ×_X U` with its two projections `t, s : R ⟶ U`, and let `G` be a
@@ -507,3 +509,4 @@ theorem modulePushforward_additive (f : X ⟶ Y) :
 end AlgebraicGeometry.Space
 
 end
+end Stacks

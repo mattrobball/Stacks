@@ -85,7 +85,7 @@ variable {C : Type*} [Category C] {A : Type*} [AddMonoid A] [HasShift C A]
 /-- The retract closure of a property stable under the shift by `a` is stable under the shift
 by `a`: the shift functor carries a retract `X ⟶ Z ⟶ X` to a retract
 `X⟦a⟧ ⟶ Z⟦a⟧ ⟶ X⟦a⟧`. -/
-instance isStableUnderShiftBy_retractClosure (a : A) [P.IsStableUnderShiftBy a] :
+instance _root_.Stacks.CategoryTheory.ObjectProperty.isStableUnderShiftBy_retractClosure (a : A) [P.IsStableUnderShiftBy a] :
     P.retractClosure.IsStableUnderShiftBy a where
   le_shift := by
     rintro X ⟨Z, hZ, ⟨r⟩⟩
@@ -93,7 +93,7 @@ instance isStableUnderShiftBy_retractClosure (a : A) [P.IsStableUnderShiftBy a] 
 
 /-- The retract closure of a property stable under all shifts by `A` is stable under all shifts
 by `A`. -/
-instance isStableUnderShift_retractClosure [P.IsStableUnderShift A] :
+instance _root_.Stacks.CategoryTheory.ObjectProperty.isStableUnderShift_retractClosure [P.IsStableUnderShift A] :
     P.retractClosure.IsStableUnderShift A where
 
 end RetractShift
@@ -113,7 +113,7 @@ triangle `Y i ⟶ Y (i + 1) ⟶ B i ⟶ (Y i)⟦1⟧`. If `Y 0` and every `B i` 
 
 This is the Postnikov tower on the stupid filtration of a bounded complex: each step adds one
 term `B i` of the complex to the truncation computed so far. -/
-theorem prop_of_triangleChain (P : ObjectProperty C) [P.IsTriangulatedClosed₂]
+theorem _root_.Stacks.CategoryTheory.ObjectProperty.prop_of_triangleChain (P : ObjectProperty C) [P.IsTriangulatedClosed₂]
     [P.IsClosedUnderIsomorphisms] {Y B : ℕ → C} (N : ℕ)
     (hT : ∀ i < N, ∃ (f : Y i ⟶ Y (i + 1)) (g : Y (i + 1) ⟶ B i) (h : B i ⟶ (Y i)⟦(1 : ℤ)⟧),
       Triangle.mk f g h ∈ distTriang C)
@@ -129,12 +129,12 @@ theorem prop_of_triangleChain (P : ObjectProperty C) [P.IsTriangulatedClosed₂]
 `ObjectProperty.prop_of_triangleChain` in the form in which an acyclic complex supplies it: the
 bottom of the tower is only assumed to be a zero object, which is what the stupid truncation
 `σ^{≤M}` of an acyclic complex concentrated in degrees `0, …, M` is. -/
-theorem prop_of_isZero_triangleChain (P : ObjectProperty C) [P.IsTriangulatedClosed₂]
+theorem _root_.Stacks.CategoryTheory.ObjectProperty.prop_of_isZero_triangleChain (P : ObjectProperty C) [P.IsTriangulatedClosed₂]
     [P.IsClosedUnderIsomorphisms] [P.ContainsZero] {Y B : ℕ → C} (N : ℕ)
     (hT : ∀ i < N, ∃ (f : Y i ⟶ Y (i + 1)) (g : Y (i + 1) ⟶ B i) (h : B i ⟶ (Y i)⟦(1 : ℤ)⟧),
       Triangle.mk f g h ∈ distTriang C)
     (hY : IsZero (Y 0)) (hB : ∀ i < N, P (B i)) : P (Y N) :=
-  P.prop_of_triangleChain N hT (P.prop_of_iso ((isZero_zero C).iso hY) P.prop_zero) hB
+  (Stacks.CategoryTheory.ObjectProperty.prop_of_triangleChain P N hT (P.prop_of_iso ((isZero_zero C).iso hY) P.prop_zero) hB)
 
 /-- **The initial term of a bounded acyclic complex lies in `P`.** This is
 `ObjectProperty.prop_of_isZero_triangleChain` with the tower indexed the way the stupid
@@ -145,13 +145,13 @@ shift `(A p)⟦1 - p⟧`; the stupid filtration supplies distinguished triangles
 `U p ⟶ U (p - 1) ⟶ B p ⟶ (U p)⟦1⟧` for `1 ≤ p ≤ M`. If the complex is acyclic then `U M` is a
 zero object, and the conclusion `P (U 0)` says that the initial term `A 0` lies in `P` as soon
 as `B 1, …, B M` do. -/
-theorem prop_of_isZero_of_stupidFiltration (P : ObjectProperty C) [P.IsTriangulatedClosed₂]
+theorem _root_.Stacks.CategoryTheory.ObjectProperty.prop_of_isZero_of_stupidFiltration (P : ObjectProperty C) [P.IsTriangulatedClosed₂]
     [P.IsClosedUnderIsomorphisms] [P.ContainsZero] {U B : ℕ → C} (M : ℕ)
     (hT : ∀ p, 0 < p → p ≤ M → ∃ (f : U p ⟶ U (p - 1)) (g : U (p - 1) ⟶ B p)
       (h : B p ⟶ (U p)⟦(1 : ℤ)⟧), Triangle.mk f g h ∈ distTriang C)
     (hU : IsZero (U M)) (hB : ∀ p, 0 < p → p ≤ M → P (B p)) : P (U 0) := by
-  simpa using P.prop_of_isZero_triangleChain (Y := fun i => U (M - i)) (B := fun i => B (M - i)) M
-    (fun i hi => hT (M - i) (by omega) (by omega)) hU fun i hi => hB (M - i) (by omega) (by omega)
+  simpa using (Stacks.CategoryTheory.ObjectProperty.prop_of_isZero_triangleChain P (Y := fun i => U (M - i)) (B := fun i => B (M - i)) M
+    (fun i hi => hT (M - i) (by omega) (by omega)) hU) fun i hi => hB (M - i) (by omega) (by omega)
 
 end IteratedCone
 
@@ -335,7 +335,7 @@ theorem mem_gen_of_triangleChain (E : D) {Y B : ℕ → D} (N : ℕ)
     (hT : ∀ i < N, ∃ (f : Y i ⟶ Y (i + 1)) (g : Y (i + 1) ⟶ B i) (h : B i ⟶ (Y i)⟦(1 : ℤ)⟧),
       Triangle.mk f g h ∈ distTriang D)
     (hY : Y 0 ∈ gen E) (hB : ∀ i < N, B i ∈ gen E) : Y N ∈ gen E :=
-  ObjectProperty.prop_of_triangleChain (genProp E) N hT hY hB
+  CategoryTheory.ObjectProperty.prop_of_triangleChain (genProp E) N hT hY hB
 
 /-- **A finite tower whose bottom is a zero object.** `mem_gen_of_triangleChain` with `Y 0` only
 assumed to be a zero object; see `mem_gen_of_isZero_of_stupidFiltration` for the same statement
@@ -344,7 +344,7 @@ theorem mem_gen_of_isZero_triangleChain (E : D) {Y B : ℕ → D} (N : ℕ)
     (hT : ∀ i < N, ∃ (f : Y i ⟶ Y (i + 1)) (g : Y (i + 1) ⟶ B i) (h : B i ⟶ (Y i)⟦(1 : ℤ)⟧),
       Triangle.mk f g h ∈ distTriang D)
     (hY : IsZero (Y 0)) (hB : ∀ i < N, B i ∈ gen E) : Y N ∈ gen E :=
-  ObjectProperty.prop_of_isZero_triangleChain (genProp E) N hT hY hB
+  CategoryTheory.ObjectProperty.prop_of_isZero_triangleChain (genProp E) N hT hY hB
 
 /-- **The initial term of a bounded acyclic complex lies in `⟨E⟩` as soon as the other terms
 do.** This is `CategoryTheory.ObjectProperty.prop_of_isZero_of_stupidFiltration` for `⟨E⟩`: with
@@ -358,7 +358,7 @@ theorem mem_gen_of_isZero_of_stupidFiltration (E : D) {U B : ℕ → D} (M : ℕ
     (hT : ∀ p, 0 < p → p ≤ M → ∃ (f : U p ⟶ U (p - 1)) (g : U (p - 1) ⟶ B p)
       (h : B p ⟶ (U p)⟦(1 : ℤ)⟧), Triangle.mk f g h ∈ distTriang D)
     (hU : IsZero (U M)) (hB : ∀ p, 0 < p → p ≤ M → B p ∈ gen E) : U 0 ∈ gen E :=
-  ObjectProperty.prop_of_isZero_of_stupidFiltration (genProp E) M hT hU hB
+  CategoryTheory.ObjectProperty.prop_of_isZero_of_stupidFiltration (genProp E) M hT hU hB
 
 end Stacks.TriangulatedGenerators
 

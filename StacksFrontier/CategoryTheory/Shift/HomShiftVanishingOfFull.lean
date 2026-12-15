@@ -18,12 +18,14 @@ vanishing of these morphisms to all objects isomorphic to the images of `A` and 
 
 @[expose] public section
 
+namespace Stacks
 namespace CategoryTheory
+open scoped _root_.CategoryTheory
 
-open Limits
+open _root_.CategoryTheory.Limits
 
 variable {C D : Type*} [Category* C] [Category* D] [HasZeroMorphisms C] [HasZeroMorphisms D]
-  [HasShift C ℤ] [HasShift D ℤ]
+  [CategoryTheory.HasShift C ℤ] [CategoryTheory.HasShift D ℤ]
 
 /-- **Vanishing of morphisms into a shift, transported along a functor surjective on them.**
 Let `F` commute with shifts and be surjective on the morphisms `A ⟶ B⟦i⟧`. If all these
@@ -31,16 +33,17 @@ vanish, so does every morphism `A' ⟶ B'⟦i⟧`, for `A' ≅ F A` and `B' ≅ 
 theorem Functor.eq_zero_of_hom_shift_eq_zero_of_surjective (F : C ⥤ D)
     [F.PreservesZeroMorphisms] [F.CommShift ℤ] {A B : C} {A' B' : D} (eA : F.obj A ≅ A')
     (eB : F.obj B ≅ B') (i : ℤ)
-    (hF : Function.Surjective (F.map : (A ⟶ (shiftFunctor C i).obj B) → _))
-    (hA : ∀ g : A ⟶ (shiftFunctor C i).obj B, g = 0) (g : A' ⟶ (shiftFunctor D i).obj B') :
+    (hF : Function.Surjective (F.map : (A ⟶ (CategoryTheory.shiftFunctor C i).obj B) → _))
+    (hA : ∀ g : A ⟶ (CategoryTheory.shiftFunctor C i).obj B, g = 0) (g : A' ⟶ (CategoryTheory.shiftFunctor D i).obj B') :
     g = 0 := by
-  obtain ⟨h, hh⟩ := hF (eA.hom ≫ g ≫ (shiftFunctor D i).map eB.inv ≫
+  obtain ⟨h, hh⟩ := hF (eA.hom ≫ g ≫ (CategoryTheory.shiftFunctor D i).map eB.inv ≫
     (F.commShiftIso i).inv.app B)
-  calc g = eA.inv ≫ (eA.hom ≫ g ≫ (shiftFunctor D i).map eB.inv ≫
+  calc g = eA.inv ≫ (eA.hom ≫ g ≫ (CategoryTheory.shiftFunctor D i).map eB.inv ≫
         (F.commShiftIso i).inv.app B) ≫ (F.commShiftIso i).hom.app B ≫
-        (shiftFunctor D i).map eB.hom := by
-          simp only [Category.assoc, Iso.inv_hom_id_app_assoc, Iso.inv_hom_id_assoc,
-            ← Functor.map_comp, Iso.inv_hom_id, Functor.map_id, Category.comp_id]
+        (CategoryTheory.shiftFunctor D i).map eB.hom := by
+          simp only [CategoryTheory.Category.assoc, CategoryTheory.Iso.inv_hom_id_app_assoc, CategoryTheory.Iso.inv_hom_id_assoc,
+            ← CategoryTheory.Functor.map_comp, CategoryTheory.Iso.inv_hom_id, CategoryTheory.Functor.map_id, CategoryTheory.Category.comp_id]
     _ = 0 := by rw [← hh, hA h, F.map_zero, zero_comp, comp_zero]
 
 end CategoryTheory
+end Stacks

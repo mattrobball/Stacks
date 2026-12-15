@@ -43,6 +43,7 @@ Everything is in the namespace `Crystalline.GlobalCrystallineSituation.SmallSite
 * [Stacks Project, Lemma 60.14.2, Tag 07IT](https://stacks.math.columbia.edu/tag/07IT)
 -/
 
+namespace Stacks
 attribute [local instance high]
   CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
   CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
@@ -52,8 +53,8 @@ attribute [local instance high]
 
 @[expose] public section
 
-open CategoryTheory AlgebraicGeometry Opposite Simplicial
-open scoped AlgebraicGeometry TensorProduct
+open _root_.CategoryTheory _root_.AlgebraicGeometry Opposite Simplicial
+open scoped _root_.AlgebraicGeometry _root_.TensorProduct
 
 universe u
 
@@ -101,8 +102,8 @@ theorem bijective_wholeSpaceCosimplicialBaseChange_of_isQuasicoherentOnSite {m n
       (moduleRestrictionSheaf F
         (((wholeSpaceSystem S hp).obj (op ⦋m⦌)).obj e))).IsQuasicoherent]
     (h07IT : ∀ G : SheafOfModules.{u} (structureSheaf S),
-      G.IsQuasicoherentOnSite → IsSheafCrystal G)
-    (hFq : F.IsQuasicoherentOnSite) :
+      (SheafOfModules.IsQuasicoherentOnSite G) → IsSheafCrystal G)
+    (hFq : (SheafOfModules.IsQuasicoherentOnSite F)) :
     Function.Bijective (ambientBaseChangeTensorFun (wholeSpaceTrans hp φ e).hom
       (moduleRestrictionSheaf F (((wholeSpaceSystem S hp).obj (op ⦋m⦌)).obj e))
       (moduleRestrictionSheaf F (((wholeSpaceSystem S hp).obj (op ⦋n⦌)).obj e))
@@ -137,3 +138,4 @@ end Crystalline.GlobalCrystallineSituation.SmallSite
 end
 
 end
+end Stacks

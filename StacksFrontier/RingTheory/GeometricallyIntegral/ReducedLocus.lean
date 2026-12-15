@@ -95,14 +95,16 @@ quasi-compact morphism locally of finite presentation.
 * [Stacks Project, Tag 05FT](https://stacks.math.columbia.edu/tag/05FT)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open Topology
-open scoped TensorProduct
+open _root_.Topology
+open scoped _root_.TensorProduct
 
 universe u
 
 namespace PrimeSpectrum
+open scoped _root_.PrimeSpectrum
 
 variable {R : Type*} [CommRing R]
 
@@ -111,11 +113,11 @@ points, namely of its vanishing ideal, which is prime precisely because the subs
 irreducible. -/
 @[ega "0 16.1.1" "partial", ega "I 1.1.14" "partial"]
 theorem exists_zeroLocus_eq_of_isIrreducible {Z : Set (PrimeSpectrum R)} (hirr : IsIrreducible Z)
-    (hcl : IsClosed Z) : ∃ p : PrimeSpectrum R, p ∈ Z ∧ zeroLocus (p.asIdeal : Set R) = Z := by
-  have hZeq : zeroLocus ((vanishingIdeal Z : Ideal R) : Set R) = Z :=
-    (zeroLocus_vanishingIdeal_eq_closure Z).trans hcl.closure_eq
-  exact ⟨⟨vanishingIdeal Z, isIrreducible_iff_vanishingIdeal_isPrime.mp hirr⟩,
-    hZeq.le ((mem_zeroLocus _ _).mpr subset_rfl), hZeq⟩
+    (hcl : IsClosed Z) : ∃ p : PrimeSpectrum R, p ∈ Z ∧ _root_.PrimeSpectrum.zeroLocus (p.asIdeal : Set R) = Z := by
+  have hZeq : _root_.PrimeSpectrum.zeroLocus ((_root_.PrimeSpectrum.vanishingIdeal Z : Ideal R) : Set R) = Z :=
+    (_root_.PrimeSpectrum.zeroLocus_vanishingIdeal_eq_closure Z).trans hcl.closure_eq
+  exact ⟨⟨_root_.PrimeSpectrum.vanishingIdeal Z, _root_.PrimeSpectrum.isIrreducible_iff_vanishingIdeal_isPrime.mp hirr⟩,
+    hZeq.le ((_root_.PrimeSpectrum.mem_zeroLocus _ _).mpr subset_rfl), hZeq⟩
 
 /-- **The criterion of Stacks 053Z for the spectrum of a Noetherian ring.** A subset `E` of
 `Spec R` is constructible as soon as every prime `p` has an `f ∉ p` for which `V(p) ∩ D(f)` is
@@ -128,25 +130,26 @@ open of `V(p)` and the second that `E ∩ V(p)` is contained in the proper close
 @[ega "0 9.2.3" "special case", sga "1 IV 6.1" "special case"]
 theorem isConstructible_of_forall_exists_basicOpen [IsNoetherianRing R] {E : Set (PrimeSpectrum R)}
     (h : ∀ p : PrimeSpectrum R, ∃ f : R, f ∉ p.asIdeal ∧
-      (zeroLocus (p.asIdeal : Set R) ∩ (basicOpen f : Set (PrimeSpectrum R)) ⊆ E ∨
-        Disjoint (zeroLocus (p.asIdeal : Set R) ∩ (basicOpen f : Set (PrimeSpectrum R))) E)) :
+      (_root_.PrimeSpectrum.zeroLocus (p.asIdeal : Set R) ∩ (_root_.PrimeSpectrum.basicOpen f : Set (PrimeSpectrum R)) ⊆ E ∨
+        Disjoint (_root_.PrimeSpectrum.zeroLocus (p.asIdeal : Set R) ∩ (_root_.PrimeSpectrum.basicOpen f : Set (PrimeSpectrum R))) E)) :
     IsConstructible E := by
   refine isConstructible_of_isConstructibleSet
     ((constructible_iff_dichotomy_irreducible_closed E).mpr fun Z hZirr hZcl => ?_)
   obtain ⟨p, hpZ, hZeq⟩ := exists_zeroLocus_eq_of_isIrreducible hZirr hZcl
   obtain ⟨f, hf, hcase⟩ := h p
-  have hpU : p ∈ (basicOpen f : Set (PrimeSpectrum R)) := hf
+  have hpU : p ∈ (_root_.PrimeSpectrum.basicOpen f : Set (PrimeSpectrum R)) := hf
   rcases hcase with hsub | hdisj
-  · exact Or.inl ⟨basicOpen f, (basicOpen f).isOpen, ⟨p, hpU, hpZ⟩,
+  · exact Or.inl ⟨_root_.PrimeSpectrum.basicOpen f, (_root_.PrimeSpectrum.basicOpen f).isOpen, ⟨p, hpU, hpZ⟩,
       fun x ⟨hxU, hxZ⟩ => ⟨hsub ⟨hZeq.ge hxZ, hxU⟩, hxZ⟩⟩
   · refine Or.inr fun hdense => ?_
-    have hEZ : E ∩ Z ⊆ Z \ (basicOpen f : Set (PrimeSpectrum R)) := fun x ⟨hxE, hxZ⟩ =>
+    have hEZ : E ∩ Z ⊆ Z \ (_root_.PrimeSpectrum.basicOpen f : Set (PrimeSpectrum R)) := fun x ⟨hxE, hxZ⟩ =>
       ⟨hxZ, fun hxU => Set.disjoint_left.mp hdisj ⟨hZeq.ge hxZ, hxU⟩ hxE⟩
-    exact (closure_minimal hEZ (hZcl.sdiff (basicOpen f).isOpen) (hdense hpZ)).2 hpU
+    exact (closure_minimal hEZ (hZcl.sdiff (_root_.PrimeSpectrum.basicOpen f).isOpen) (hdense hpZ)).2 hpU
 
 end PrimeSpectrum
 
 namespace Algebra
+open scoped _root_.Algebra
 
 variable {A C : Type u} [CommRing A] [CommRing C] [Algebra A C]
 
@@ -171,9 +174,9 @@ noncomputable def quotientTensorEquiv (A C : Type u) [CommRing A] [CommRing C] [
     (I : Ideal A) (K : Type u) [CommRing K] [Algebra A K] [Algebra (A ⧸ I) K]
     [IsScalarTower A (A ⧸ I) K] :
     (C ⊗[A] K) ≃+* (((A ⧸ I) ⊗[A] C) ⊗[A ⧸ I] K) :=
-  (((TensorProduct.comm A C K).toRingEquiv.trans
-    (TensorProduct.cancelBaseChange A (A ⧸ I) (A ⧸ I) K C).symm.toRingEquiv).trans
-    (TensorProduct.comm (A ⧸ I) K ((A ⧸ I) ⊗[A] C)).toRingEquiv)
+  (((_root_.Algebra.TensorProduct.comm A C K).toRingEquiv.trans
+    (_root_.Algebra.TensorProduct.cancelBaseChange A (A ⧸ I) (A ⧸ I) K C).symm.toRingEquiv).trans
+    (_root_.Algebra.TensorProduct.comm (A ⧸ I) K ((A ⧸ I) ⊗[A] C)).toRingEquiv)
 
 /-- **The affine, surjective case of Stacks 0576 and Stacks 0555.** The fibre locus of
 `(A ⧸ I) ⊗[A] C` over `A ⧸ I` is the preimage of the fibre locus of `C` over `A` under the closed
@@ -291,3 +294,4 @@ theorem isConstructible_geometricallyReducedFibreLocus
 end Algebra
 
 end
+end Stacks

@@ -48,23 +48,25 @@ statement over `Spec k` by substitution.
 * [Stacks Project, Tag 0409](https://stacks.math.columbia.edu/tag/0409)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- **A module isomorphic to `𝒪^r` has rank `r` on the small Zariski ringed site**: the top open
 alone trivializes it. -/
-theorem Scheme.Modules.isFiniteLocallyFreeOfRank_zariskiRingedSite_of_iso_free {Y : Scheme.{u}}
+theorem Scheme.Modules.isFiniteLocallyFreeOfRank_zariskiRingedSite_of_iso_free {Y : AlgebraicGeometry.Scheme.{u}}
     (M : Y.Modules) (r : ℕ)
     (e : _root_.SheafOfModules.free.{u} (R := Y.ringCatSheaf) (ULift.{u} (Fin r)) ≅ M) :
-    RingedSite.IsFiniteLocallyFreeOfRank Y.zariskiRingedSite M r := by
+    RingedSite.IsFiniteLocallyFreeOfRank (zariskiRingedSite Y) M r := by
   obtain ⟨ι, ⟨hc⟩⟩ := Stacks.SheafOfModules.exists_isColimitCofan_of_iso_free e
   refine (RingedSite.isFiniteLocallyFreeOfRank_iff_exists_cover_isColimit
-    Y.zariskiRingedSite M r).2
+    (zariskiRingedSite Y) M r).2
     ⟨PUnit.{u + 1}, fun _ => (⊤ : Y.Opens), Stacks.SheafOfModules.coversTop_top Y, fun _ => ?_⟩
   let T := _root_.SheafOfModules.overFunctor Y.ringCatSheaf (⊤ : Y.Opens)
   let : T.Additive := ⟨rfl⟩
@@ -76,28 +78,28 @@ variable (k : Type u) [Field k]
 
 /-- On the spectrum of a field the global sections functor is an equivalence. -/
 instance isEquivalence_moduleSpecΓFunctor_specField :
-    (moduleSpecΓFunctor (R := .of k)).IsEquivalence :=
+    (AlgebraicGeometry.moduleSpecΓFunctor (R := .of k)).IsEquivalence :=
   (SpecFieldDerived.tildeEquivalenceOfSubsingleton (R := .of k)).isEquivalence_inverse
 
 /-- **The global sections of `Rⁿf_*𝒪_X` over `Spec k` are `Hⁿ(X, 𝒪_X)`**, as `k`-modules. -/
-def moduleSpecΓFunctorObjRightDerivedIso {X : Scheme.{u}} (f : X ⟶ Spec (.of k)) (n : ℕ) :
-    (moduleSpecΓFunctor (R := .of k)).obj
-        (((Scheme.Modules.pushforward f).rightDerived n).obj
+def moduleSpecΓFunctorObjRightDerivedIso {X : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ AlgebraicGeometry.Spec (.of k)) (n : ℕ) :
+    (AlgebraicGeometry.moduleSpecΓFunctor (R := .of k)).obj
+        (((AlgebraicGeometry.Scheme.Modules.pushforward f).rightDerived n).obj
           (SheafOfModules.unit X.ringCatSheaf)) ≅
       structureSheafCohomology f n :=
-  letI : (moduleSpecΓFunctor (R := .of k)).Additive := ⟨by intro M N φ ψ; ext x; rfl⟩
-  Stacks.DerivedFunctor.rightDerivedEvaluationIso (Scheme.Modules.pushforward f)
-    (moduleSpecΓFunctor (R := .of k)) (SheafOfModules.unit X.ringCatSheaf) n
+  letI : (AlgebraicGeometry.moduleSpecΓFunctor (R := .of k)).Additive := ⟨by intro M N φ ψ; ext x; rfl⟩
+  Stacks.DerivedFunctor.rightDerivedEvaluationIso (AlgebraicGeometry.Scheme.Modules.pushforward f)
+    (AlgebraicGeometry.moduleSpecΓFunctor (R := .of k)) (SheafOfModules.unit X.ringCatSheaf) n
 
 /-- **`Rⁿf_*𝒪_X` of a proper `f : X → Spec k` is free of rank `dim_k Hⁿ(X, 𝒪_X)`** on the small
 Zariski ringed site of `Spec k`. -/
-theorem isFiniteLocallyFreeOfRank_rightDerived_pushforward_unit_of_isProper {X : Scheme.{u}}
-    (f : X ⟶ Spec (.of k)) [IsProper f] (n : ℕ) :
-    RingedSite.IsFiniteLocallyFreeOfRank (Spec (.of k)).zariskiRingedSite
-      (((Scheme.Modules.pushforward f).rightDerived n).obj (SheafOfModules.unit X.ringCatSheaf))
+theorem isFiniteLocallyFreeOfRank_rightDerived_pushforward_unit_of_isProper {X : AlgebraicGeometry.Scheme.{u}}
+    (f : X ⟶ AlgebraicGeometry.Spec (.of k)) [AlgebraicGeometry.IsProper f] (n : ℕ) :
+    RingedSite.IsFiniteLocallyFreeOfRank (AlgebraicGeometry.Scheme.zariskiRingedSite (AlgebraicGeometry.Spec (.of k)))
+      (((AlgebraicGeometry.Scheme.Modules.pushforward f).rightDerived n).obj (SheafOfModules.unit X.ringCatSheaf))
       (Module.finrank k (structureSheafCohomology f n)) := by
-  let R := ((Scheme.Modules.pushforward f).rightDerived n).obj (SheafOfModules.unit X.ringCatSheaf)
-  let V := (moduleSpecΓFunctor (R := .of k)).obj R
+  let R := ((AlgebraicGeometry.Scheme.Modules.pushforward f).rightDerived n).obj (SheafOfModules.unit X.ringCatSheaf)
+  let V := (AlgebraicGeometry.moduleSpecΓFunctor (R := .of k)).obj R
   have := Stacks.AlgebraicGeometry.CurveEulerBridge.isCoherent_unit k f
   have := finiteDimensional_cohomologyOverField_of_isProper k f
     (SheafOfModules.unit X.ringCatSheaf) n
@@ -114,14 +116,14 @@ theorem isFiniteLocallyFreeOfRank_rightDerived_pushforward_unit_of_isProper {X :
     (Module.finBasisOfFinrankEq k V (LinearEquiv.finrank_eq eV)).reindex Equiv.ulift.symm
   obtain ⟨eFree⟩ := (tilde_fixed_free_iff_basis k V _).2 ⟨b⟩
   exact Scheme.Modules.isFiniteLocallyFreeOfRank_zariskiRingedSite_of_iso_free R _
-    (eFree.symm ≪≫ (asIso (tilde.adjunction (R := .of k)).counit).app R)
+    (eFree.symm ≪≫ (asIso (AlgebraicGeometry.tilde.adjunction (R := .of k)).counit).app R)
 
 /-- **`R¹f_*𝒪_X` of a proper scheme over a field has rank the genus**, for `f : X → Y` with
 `Y = Spec k` through an equality, on the small Zariski ringed site of `Y`. -/
 theorem isFiniteLocallyFreeOfRank_rightDerived_pushforward_unit_genus_of_eq_spec
-    {X Y : Scheme.{u}} (f : X ⟶ Y) (hY : Y = Spec (.of k)) (hf : IsProper f) :
-    RingedSite.IsFiniteLocallyFreeOfRank Y.zariskiRingedSite
-      (((Scheme.Modules.pushforward f).rightDerived 1).obj (SheafOfModules.unit X.ringCatSheaf))
+    {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y) (hY : Y = AlgebraicGeometry.Spec (.of k)) (hf : AlgebraicGeometry.IsProper f) :
+    RingedSite.IsFiniteLocallyFreeOfRank (AlgebraicGeometry.Scheme.zariskiRingedSite Y)
+      (((AlgebraicGeometry.Scheme.Modules.pushforward f).rightDerived 1).obj (SheafOfModules.unit X.ringCatSheaf))
       (genus (f ≫ eqToHom hY)) := by
   subst hY
   simp only [eqToHom_refl, Category.comp_id, genus_eq_finrank_structureSheafCohomology]
@@ -130,3 +132,4 @@ theorem isFiniteLocallyFreeOfRank_rightDerived_pushforward_unit_genus_of_eq_spec
 end AlgebraicGeometry
 
 end
+end Stacks

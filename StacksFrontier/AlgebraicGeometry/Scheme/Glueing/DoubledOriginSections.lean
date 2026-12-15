@@ -33,6 +33,7 @@ scheme is not affine.
 * [Stacks Project, Tag 01JD](https://stacks.math.columbia.edu/tag/01JD)
 -/
 
+namespace Stacks
 @[expose] public section
 
 open CategoryTheory TopologicalSpace
@@ -40,11 +41,12 @@ open CategoryTheory TopologicalSpace
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- The gluing maps of the doubled-origin datum are open immersions. -/
 instance glueData_f_isOpenImmersion (k : Type u) [Field k] (n : ℕ)
     (i j : ULift.{u} (Fin 2)) :
-    IsOpenImmersion ((doubledZeroGlueData k n).toGlueData.f i j) :=
+    AlgebraicGeometry.IsOpenImmersion ((doubledZeroGlueData k n).toGlueData.f i j) :=
   (doubledZeroGlueData k n).f_open i j
 
 /-- For two distinct charts, the overlap maps onto the complement of the origin. -/
@@ -55,7 +57,7 @@ lemma opensRange_glueData_f (k : Type u) [Field k] (n : ℕ)
     CategoryTheory.GlueData'.f']
   split_ifs with h
   · exact absurd h hij
-  · rw [Scheme.Hom.opensRange_comp_of_isIso, Scheme.Opens.opensRange_ι]
+  · rw [AlgebraicGeometry.Scheme.Hom.opensRange_comp_of_isIso, AlgebraicGeometry.Scheme.Opens.opensRange_ι]
 
 /-- For two distinct charts, the transition map composed with the overlap map of the second chart
 is the overlap map of the first. -/
@@ -87,8 +89,8 @@ lemma origin_notMem_range_other_chart (k : Type u) [Field k] (n : ℕ) (i j : Fi
 
 /-- A morphism into affine space whose image avoids the origin composes equally with the two
 chart inclusions. -/
-lemma comp_chartInclusion_eq (k : Type u) [Field k] (n : ℕ) {Z : Scheme.{u}}
-    (g : Z ⟶ Spec (.of (MvPolynomial (Fin n) k)))
+lemma comp_chartInclusion_eq (k : Type u) [Field k] (n : ℕ) {Z : AlgebraicGeometry.Scheme.{u}}
+    (g : Z ⟶ AlgebraicGeometry.Spec (.of (MvPolynomial (Fin n) k)))
     (hg : Set.range g.base ⊆ (puncturedAffineSpace k n : Set _)) :
     g ≫ chartInclusion k n 0 = g ≫ chartInclusion k n 1 := by
   have hij : (ULift.up (0 : Fin 2) : ULift.{u} (Fin 2)) ≠ ULift.up 1 := by decide
@@ -98,7 +100,7 @@ lemma comp_chartInclusion_eq (k : Type u) [Field k] (n : ℕ) {Z : Scheme.{u}}
     rw [← opensRange_glueData_f k n hij] at hz
     exact hz
   obtain ⟨v, rfl⟩ : ∃ v, v ≫ (doubledZeroGlueData k n).toGlueData.f (ULift.up 0) (ULift.up 1) = g :=
-    ⟨_, IsOpenImmersion.lift_fac
+    ⟨_, AlgebraicGeometry.IsOpenImmersion.lift_fac
       ((doubledZeroGlueData k n).toGlueData.f (ULift.up 0) (ULift.up 1)) g hrange⟩
   have h := (doubledZeroGlueData k n).glue_condition (ULift.up 0) (ULift.up 1)
   rw [← Category.assoc, glueData_t_comp_f k n hij] at h
@@ -114,24 +116,24 @@ private lemma chart_sections_eq (k : Type u) [Field k] (n : ℕ) (hn : 0 < n)
   let x : MvPolynomial (Fin n) k := MvPolynomial.X ⟨0, hn⟩
   let R := CommRingCat.of (MvPolynomial (Fin n) k)
   let S := CommRingCat.of (Localization.Away x)
-  let b : Spec S ⟶ Spec (.of (MvPolynomial (Fin n) k)) :=
-    Spec.map (CommRingCat.ofHom (algebraMap _ _))
+  let b : AlgebraicGeometry.Spec S ⟶ AlgebraicGeometry.Spec (.of (MvPolynomial (Fin n) k)) :=
+    AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap _ _))
   have hbRange : b.opensRange = PrimeSpectrum.basicOpen x := by
-    simpa only [b] using (Scheme.Hom.opensRange_localizationAway
+    simpa only [b] using (AlgebraicGeometry.Scheme.Hom.opensRange_localizationAway
       (R := CommRingCat.of (MvPolynomial (Fin n) k)) x)
   have hg : Set.range b.base ⊆ (puncturedAffineSpace k n : Set _) := by
-    rw [← Scheme.Hom.coe_opensRange, hbRange]
+    rw [← AlgebraicGeometry.Scheme.Hom.coe_opensRange, hbRange]
     exact (le_iSup_of_le ⟨0, hn⟩ le_rfl : PrimeSpectrum.basicOpen x ≤ puncturedAffineSpace k n)
   have hb_inj : Function.Injective b.appTop.hom := by
-    refine Function.Injective.of_comp (f := (Scheme.ΓSpecIso S).hom.hom) ?_
-    rw [← RingHom.coe_comp, ← CommRingCat.hom_comp, Scheme.ΓSpecIso_naturality,
+    refine Function.Injective.of_comp (f := (AlgebraicGeometry.Scheme.ΓSpecIso S).hom.hom) ?_
+    rw [← RingHom.coe_comp, ← CommRingCat.hom_comp, AlgebraicGeometry.Scheme.ΓSpecIso_naturality,
       CommRingCat.hom_comp, RingHom.coe_comp]
     exact (IsLocalization.injective (Localization.Away x)
       (powers_le_nonZeroDivisors_of_noZeroDivisors (show x ≠ 0 from MvPolynomial.X_ne_zero _))).comp
-        (Scheme.ΓSpecIso R).commRingCatIsoToRingEquiv.injective
+        (AlgebraicGeometry.Scheme.ΓSpecIso R).commRingCatIsoToRingEquiv.injective
   apply hb_inj
-  simpa only [Scheme.Hom.comp_appTop, CommRingCat.hom_comp, RingHom.comp_apply] using
-    congrArg (fun z : Spec S ⟶ affineSpaceWithDoubledZero k n => z.appTop s)
+  simpa only [AlgebraicGeometry.Scheme.Hom.comp_appTop, CommRingCat.hom_comp, RingHom.comp_apply] using
+    congrArg (fun z : AlgebraicGeometry.Spec S ⟶ affineSpaceWithDoubledZero k n => z.appTop s)
       (comp_chartInclusion_eq k n b hg)
 
 private lemma chartOrigins_ne (k : Type u) [Field k] (n : ℕ) :
@@ -145,25 +147,25 @@ uniquely by a polynomial via the coordinate morphism. -/
 @[stacks 01JD "global_sections", ega "I 5.5.11" "more general", sga "6 II 2.2.7.2" "more general"]
 theorem isIso_coordinateMorphism_globalSections (k : Type u) [Field k]
     (n : ℕ) (hn : 0 < n) :
-    IsIso ((Scheme.ΓSpecIso (.of (MvPolynomial (Fin n) k))).inv ≫
+    IsIso ((AlgebraicGeometry.Scheme.ΓSpecIso (.of (MvPolynomial (Fin n) k))).inv ≫
       (coordinateMorphism k n).appTop) := by
   classical
   let R := CommRingCat.of (MvPolynomial (Fin n) k)
   let q : R ⟶ Γ(affineSpaceWithDoubledZero k n, ⊤) :=
-    (Scheme.ΓSpecIso R).inv ≫ (coordinateMorphism k n).appTop
+    (AlgebraicGeometry.Scheme.ΓSpecIso R).inv ≫ (coordinateMorphism k n).appTop
   have hchart (i : Fin 2) (a : MvPolynomial (Fin n) k) :
-      (chartInclusion k n i).appTop.hom (q.hom a) = (Scheme.ΓSpecIso R).inv.hom a := by
+      (chartInclusion k n i).appTop.hom (q.hom a) = (AlgebraicGeometry.Scheme.ΓSpecIso R).inv.hom a := by
     have hc : chartInclusion k n i ≫ coordinateMorphism k n = 𝟙 _ :=
       (coordinateMorphismData k n).property i
     have h : (coordinateMorphism k n).appTop ≫ (chartInclusion k n i).appTop = 𝟙 _ := by
-      rw [← Scheme.Hom.comp_appTop, hc, Scheme.Hom.id_appTop]
-    simpa [q] using congrArg (fun g => g.hom ((Scheme.ΓSpecIso R).inv.hom a)) h
+      rw [← AlgebraicGeometry.Scheme.Hom.comp_appTop, hc, AlgebraicGeometry.Scheme.Hom.id_appTop]
+    simpa [q] using congrArg (fun g => g.hom ((AlgebraicGeometry.Scheme.ΓSpecIso R).inv.hom a)) h
   refine (ConcreteCategory.isIso_iff_bijective q).2 ⟨fun a a' haa' => ?_, fun s => ?_⟩
   · have h := congrArg (chartInclusion k n 0).appTop.hom haa'
     rw [hchart 0 a, hchart 0 a'] at h
-    exact (Scheme.ΓSpecIso R).commRingCatIsoToRingEquiv.symm.injective h
-  · let p := (Scheme.ΓSpecIso R).hom.hom ((chartInclusion k n 0).appTop.hom s)
-    have hcan : (Scheme.ΓSpecIso R).inv.hom p = (chartInclusion k n 0).appTop.hom s := by
+    exact (AlgebraicGeometry.Scheme.ΓSpecIso R).commRingCatIsoToRingEquiv.symm.injective h
+  · let p := (AlgebraicGeometry.Scheme.ΓSpecIso R).hom.hom ((chartInclusion k n 0).appTop.hom s)
+    have hcan : (AlgebraicGeometry.Scheme.ΓSpecIso R).inv.hom p = (chartInclusion k n 0).appTop.hom s := by
       simp [p]
     refine ⟨p, (doubledZeroGlueData k n).openCover.ext_elem (q.hom p) s fun ⟨i⟩ => ?_⟩
     change (chartInclusion k n i).appTop.hom (q.hom p) = (chartInclusion k n i).appTop.hom s
@@ -175,17 +177,17 @@ theorem isIso_coordinateMorphism_globalSections (k : Type u) [Field k]
 @[stacks 01JD "not_affine"]
 theorem not_isAffine_affineSpaceWithDoubledZero (k : Type u) [Field k]
     (n : ℕ) (hn : 0 < n) :
-    ¬ IsAffine (affineSpaceWithDoubledZero k n) := by
+    ¬ AlgebraicGeometry.IsAffine (affineSpaceWithDoubledZero k n) := by
   intro hX
   let f := coordinateMorphism k n
-  have : IsIso ((Scheme.ΓSpecIso (.of (MvPolynomial (Fin n) k))).inv ≫ f.appTop) :=
+  have : IsIso ((AlgebraicGeometry.Scheme.ΓSpecIso (.of (MvPolynomial (Fin n) k))).inv ≫ f.appTop) :=
     isIso_coordinateMorphism_globalSections k n hn
-  let g := AffineScheme.ofHom f
+  let g := AlgebraicGeometry.AffineScheme.ofHom f
   have : IsIso g := (isIso_op_iff g).mp
-    ((isIso_iff_of_reflects_iso g.op AffineScheme.Γ).mp
-      (show IsIso (AffineScheme.Γ.map g.op) from
-        IsIso.of_isIso_comp_left (Scheme.ΓSpecIso (.of (MvPolynomial (Fin n) k))).inv f.appTop))
-  have : IsIso f := Functor.map_isIso AffineScheme.forgetToScheme g
+    ((isIso_iff_of_reflects_iso g.op AlgebraicGeometry.AffineScheme.Γ).mp
+      (show IsIso (AlgebraicGeometry.AffineScheme.Γ.map g.op) from
+        IsIso.of_isIso_comp_left (AlgebraicGeometry.Scheme.ΓSpecIso (.of (MvPolynomial (Fin n) k))).inv f.appTop))
+  have : IsIso f := Functor.map_isIso AlgebraicGeometry.AffineScheme.forgetToScheme g
   exact chartOrigins_ne k n ((show Function.Injective f from by
     intro x y hxy
     have := congrArg (inv f) hxy
@@ -195,3 +197,4 @@ theorem not_isAffine_affineSpaceWithDoubledZero (k : Type u) [Field k]
 end AlgebraicGeometry
 
 end
+end Stacks

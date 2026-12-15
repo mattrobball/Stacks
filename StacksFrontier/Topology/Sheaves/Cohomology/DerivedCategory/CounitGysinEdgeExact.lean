@@ -90,7 +90,7 @@ open CategoryTheory Category Limits
 
 namespace Stacks.CounitGysinEdge
 
-open DerivedCategory
+open _root_.DerivedCategory _root_.Stacks.CategoryTheory.DerivedCategory
 
 attribute [local instance] CategoryTheory.Limits.comp_preservesFiniteLimits
   CategoryTheory.Limits.comp_preservesFiniteColimits
@@ -170,9 +170,9 @@ theorem pushCompare_single (c : ℤ) (A : D₁) :
             (P₂.mapDerivedCategorySingleFunctor c).hom.app (Ψ.obj A)) ≫
           (singleFunctor C₂ c).map (ν.inv.app A) :=
   paste _ _ _ _ _ _ _ _ _ _ _
-    (Functor.mapDerivedCategorySingleFunctor_comp_app P₁ Φ c A)
-    (Functor.mapDerivedCategorySingleFunctor_isoOfNatIso_app (P₁ ⋙ Φ) (Ψ ⋙ P₂) ν c A)
-    (Functor.mapDerivedCategorySingleFunctor_comp_app Ψ P₂ c A)
+    (CategoryTheory.Functor.mapDerivedCategorySingleFunctor_comp_app P₁ Φ c A)
+    (CategoryTheory.Functor.mapDerivedCategorySingleFunctor_isoOfNatIso_app (P₁ ⋙ Φ) (Ψ ⋙ P₂) ν c A)
+    (CategoryTheory.Functor.mapDerivedCategorySingleFunctor_comp_app Ψ P₂ c A)
     (Iso.hom_inv_id_app _ _)
     (map_comp_eq_id _ (Iso.hom_inv_id_app ν A))
     (pushCompare_hom_app P₁ Φ Ψ P₂ ν _)
@@ -224,7 +224,7 @@ def edgeSourceCompare (c : ℤ) (K : DerivedCategory C₁) :
         (singleFunctor C₂ c).map
           (ν.hom.app ((homologyFunctor D₁ c).obj (RH₁.obj K)))) ≫
     (singleFunctor C₂ c).map
-      (P₂.map ((Ψ.mapDerivedCategoryHomologyIso c).inv.app (RH₁.obj K) ≫
+      (P₂.map (((CategoryTheory.Functor.mapDerivedCategoryHomologyIso Ψ c)).inv.app (RH₁.obj K) ≫
         (homologyFunctor D₂ c).map (θ.hom.app K)))
 
 omit [P₁.Additive] [PreservesFiniteLimits P₁] [PreservesFiniteColimits P₁] [P₂.Additive]
@@ -238,7 +238,7 @@ theorem edgeSourceCompare_eq (c : ℤ) (K : DerivedCategory C₁) :
           (singleFunctor C₂ c).map
             (ν.hom.app ((homologyFunctor D₁ c).obj (RH₁.obj K)))) ≫
         (singleFunctor C₂ c).map
-          (P₂.map ((Ψ.mapDerivedCategoryHomologyIso c).inv.app (RH₁.obj K) ≫
+          (P₂.map (((CategoryTheory.Functor.mapDerivedCategoryHomologyIso Ψ c)).inv.app (RH₁.obj K) ≫
             (homologyFunctor D₂ c).map (θ.hom.app K))) :=
   rfl
 
@@ -320,21 +320,21 @@ theorem mapDerivedCategory_edge (hε : CounitCompatible P₁ Φ Ψ P₂ ν RH₁
   have hGE₂' : ((Φ.mapDerivedCategory ⋙ RH₂).obj K).IsGE c := hGE₂
   -- the naturality of `pushCompare` at the bottom edge morphism of `RH₁ K`
   have hnat := (pushCompare P₁ Φ Ψ P₂ ν).hom.naturality
-    ((truncGELTIsoHomologyFunctorCompSingleFunctor c).inv.app (RH₁.obj K) ≫
+    ((Stacks.DerivedCategory.truncGELTIsoHomologyFunctorCompSingleFunctor c).inv.app (RH₁.obj K) ≫
       (TStructure.t.truncGE c).map ((TStructure.t.truncLTι (c + 1)).app (RH₁.obj K)) ≫
         inv ((TStructure.t.truncGEπ c).app (RH₁.obj K)))
   simp only [Functor.comp_map] at hnat
   -- the bottom edge morphism moved across `Ψ` and then along `θ`
   have hΨ := Stacks.BottomHomologyEdge.mapDerivedCategory_edge Ψ c (RH₁.obj K)
   have hθ : (singleFunctor D₂ c).map ((homologyFunctor D₂ c).map (θ.hom.app K)) ≫
-        ((truncGELTIsoHomologyFunctorCompSingleFunctor c).inv.app
+        ((Stacks.DerivedCategory.truncGELTIsoHomologyFunctorCompSingleFunctor c).inv.app
               (RH₂.obj (Φ.mapDerivedCategory.obj K)) ≫
             (TStructure.t.truncGE c).map
                 ((TStructure.t.truncLTι (c + 1)).app
                   (RH₂.obj (Φ.mapDerivedCategory.obj K))) ≫
               inv ((TStructure.t.truncGEπ c).app
                 (RH₂.obj (Φ.mapDerivedCategory.obj K)))) =
-      ((truncGELTIsoHomologyFunctorCompSingleFunctor c).inv.app
+      ((Stacks.DerivedCategory.truncGELTIsoHomologyFunctorCompSingleFunctor c).inv.app
               (Ψ.mapDerivedCategory.obj (RH₁.obj K)) ≫
             (TStructure.t.truncGE c).map
                 ((TStructure.t.truncLTι (c + 1)).app
@@ -344,15 +344,15 @@ theorem mapDerivedCategory_edge (hε : CounitCompatible P₁ Φ Ψ P₂ ν RH₁
         θ.hom.app K :=
     Stacks.BottomHomologyEdge.naturality c (θ.hom.app K)
   have hΨθ : Ψ.mapDerivedCategory.map
-          ((truncGELTIsoHomologyFunctorCompSingleFunctor c).inv.app (RH₁.obj K) ≫
+          ((Stacks.DerivedCategory.truncGELTIsoHomologyFunctorCompSingleFunctor c).inv.app (RH₁.obj K) ≫
             (TStructure.t.truncGE c).map ((TStructure.t.truncLTι (c + 1)).app (RH₁.obj K)) ≫
               inv ((TStructure.t.truncGEπ c).app (RH₁.obj K))) ≫ θ.hom.app K =
       (Ψ.mapDerivedCategorySingleFunctor c).hom.app
           ((homologyFunctor D₁ c).obj (RH₁.obj K)) ≫
         (singleFunctor D₂ c).map
-            ((Ψ.mapDerivedCategoryHomologyIso c).inv.app (RH₁.obj K) ≫
+            (((CategoryTheory.Functor.mapDerivedCategoryHomologyIso Ψ c)).inv.app (RH₁.obj K) ≫
               (homologyFunctor D₂ c).map (θ.hom.app K)) ≫
-          ((truncGELTIsoHomologyFunctorCompSingleFunctor c).inv.app
+          ((Stacks.DerivedCategory.truncGELTIsoHomologyFunctorCompSingleFunctor c).inv.app
                 (RH₂.obj (Φ.mapDerivedCategory.obj K)) ≫
               (TStructure.t.truncGE c).map
                   ((TStructure.t.truncLTι (c + 1)).app
@@ -360,29 +360,29 @@ theorem mapDerivedCategory_edge (hε : CounitCompatible P₁ Φ Ψ P₂ ν RH₁
                 inv ((TStructure.t.truncGEπ c).app
                   (RH₂.obj (Φ.mapDerivedCategory.obj K)))) :=
     mid_formal _ _ _ _ _ _ _ _ _ _ hΨ hθ ((singleFunctor D₂ c).map_comp _ _)
-      (map_comp_eq_id _ (Iso.inv_hom_id_app (Ψ.mapDerivedCategoryHomologyIso c) (RH₁.obj K)))
+      (map_comp_eq_id _ (Iso.inv_hom_id_app ((CategoryTheory.Functor.mapDerivedCategoryHomologyIso Ψ c)) (RH₁.obj K)))
       (Iso.hom_inv_id_app _ _)
   -- the single functor of `P₂` moved past the comparison of the cohomology objects
   have hsingle : P₂.mapDerivedCategory.map
         ((singleFunctor D₂ c).map
-          ((Ψ.mapDerivedCategoryHomologyIso c).inv.app (RH₁.obj K) ≫
+          (((CategoryTheory.Functor.mapDerivedCategoryHomologyIso Ψ c)).inv.app (RH₁.obj K) ≫
             (homologyFunctor D₂ c).map (θ.hom.app K))) =
       (P₂.mapDerivedCategorySingleFunctor c).hom.app
           (Ψ.obj ((homologyFunctor D₁ c).obj (RH₁.obj K))) ≫
         (singleFunctor C₂ c).map
-            (P₂.map ((Ψ.mapDerivedCategoryHomologyIso c).inv.app (RH₁.obj K) ≫
+            (P₂.map (((CategoryTheory.Functor.mapDerivedCategoryHomologyIso Ψ c)).inv.app (RH₁.obj K) ≫
               (homologyFunctor D₂ c).map (θ.hom.app K))) ≫
           (P₂.mapDerivedCategorySingleFunctor c).inv.app
             ((homologyFunctor D₂ c).obj (RH₂.obj (Φ.mapDerivedCategory.obj K))) := by
     have h := (P₂.mapDerivedCategorySingleFunctor c).hom.naturality
-      ((Ψ.mapDerivedCategoryHomologyIso c).inv.app (RH₁.obj K) ≫
+      (((CategoryTheory.Functor.mapDerivedCategoryHomologyIso Ψ c)).inv.app (RH₁.obj K) ≫
         (homologyFunctor D₂ c).map (θ.hom.app K))
     simp only [Functor.comp_map] at h
     exact Eq.trans (cancel_formal _ _ _ _ h (Iso.hom_inv_id_app _ _))
       (Category.assoc _ _ _)
   have hmid : P₂.mapDerivedCategory.map
           (Ψ.mapDerivedCategory.map
-            ((truncGELTIsoHomologyFunctorCompSingleFunctor c).inv.app (RH₁.obj K) ≫
+            ((Stacks.DerivedCategory.truncGELTIsoHomologyFunctorCompSingleFunctor c).inv.app (RH₁.obj K) ≫
               (TStructure.t.truncGE c).map ((TStructure.t.truncLTι (c + 1)).app (RH₁.obj K)) ≫
                 inv ((TStructure.t.truncGEπ c).app (RH₁.obj K)))) ≫
         P₂.mapDerivedCategory.map (θ.hom.app K) =
@@ -392,12 +392,12 @@ theorem mapDerivedCategory_edge (hε : CounitCompatible P₁ Φ Ψ P₂ ν RH₁
         (P₂.mapDerivedCategorySingleFunctor c).hom.app
             (Ψ.obj ((homologyFunctor D₁ c).obj (RH₁.obj K))) ≫
           (singleFunctor C₂ c).map
-              (P₂.map ((Ψ.mapDerivedCategoryHomologyIso c).inv.app (RH₁.obj K) ≫
+              (P₂.map (((CategoryTheory.Functor.mapDerivedCategoryHomologyIso Ψ c)).inv.app (RH₁.obj K) ≫
                 (homologyFunctor D₂ c).map (θ.hom.app K))) ≫
             (P₂.mapDerivedCategorySingleFunctor c).inv.app
                 ((homologyFunctor D₂ c).obj (RH₂.obj (Φ.mapDerivedCategory.obj K))) ≫
               P₂.mapDerivedCategory.map
-                ((truncGELTIsoHomologyFunctorCompSingleFunctor c).inv.app
+                ((Stacks.DerivedCategory.truncGELTIsoHomologyFunctorCompSingleFunctor c).inv.app
                     (RH₂.obj (Φ.mapDerivedCategory.obj K)) ≫
                   (TStructure.t.truncGE c).map
                       ((TStructure.t.truncLTι (c + 1)).app

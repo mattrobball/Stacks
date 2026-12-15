@@ -352,7 +352,7 @@ abbrev reesSpecToBase : Spec (.of ↥(reesAlgebra I)) ⟶ Spec (.of A) :=
 `Z ⟶ T ×_S Y ⟶ T` is proper. -/
 @[ega "III 4.3.4" "more general"]
 theorem isProper_comp_pullbackFst_of_isClosedImmersion {S T Y Z : Scheme.{u}} (g : T ⟶ S)
-    {q : Y ⟶ S} (hq : AlgebraicGeometry.IsProper q) (j : Z ⟶ pullback g q)
+    {q : Y ⟶ S} (hq : AlgebraicGeometry.IsProper q) (j : Z ⟶ Limits.pullback g q)
     (hj : AlgebraicGeometry.IsClosedImmersion j) :
     AlgebraicGeometry.IsProper (j ≫ pullback.fst g q) :=
   let := hq
@@ -399,7 +399,7 @@ theorem isCohomologyReesFiniteOfGradedModule_of_baseChange [IsNoetherianRing A]
     (hft : M.IsFiniteType)
     (hneg : ∀ n : ℤ, n < 0 → IsZero (M.piece n : X.left.Modules))
     {X' : Scheme.{u}} (f' : X' ⟶ Spec (.of ↥(reesAlgebra I))) [IsProper f']
-    (F' : X'.Modules) [F'.IsCoherent]
+    (F' : X'.Modules) [(Root.SheafOfModules.IsCoherent F')]
     (cmp :
       letI := gradedCohomologySumModuleRees I X M p hneg
       gradedCohomologySum M p ≃ₗ[↥(reesAlgebra I)]
@@ -428,9 +428,9 @@ theorem isCohomologyReesFiniteOfGradedModule_of_closedImmersion [IsNoetherianRin
     (hqc : ∀ n : ℤ, (pieceModule M n).IsQuasicoherent)
     (hft : M.IsFiniteType)
     (hneg : ∀ n : ℤ, n < 0 → IsZero (M.piece n : X.left.Modules))
-    {X' : Scheme.{u}} (j : X' ⟶ pullback (reesSpecToBase I) X.hom)
+    {X' : Scheme.{u}} (j : X' ⟶ Limits.pullback (reesSpecToBase I) X.hom)
     (hj : AlgebraicGeometry.IsClosedImmersion j)
-    (F' : X'.Modules) [F'.IsCoherent]
+    (F' : X'.Modules) [(Root.SheafOfModules.IsCoherent F')]
     (cmp :
       letI := gradedCohomologySumModuleRees I X M p hneg
       gradedCohomologySum M p ≃ₗ[↥(reesAlgebra I)]

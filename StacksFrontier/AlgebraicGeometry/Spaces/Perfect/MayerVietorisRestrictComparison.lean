@@ -57,18 +57,20 @@ Everything on the derived categories is read off the underived statement through
 * [Stacks Project, Tag 08HB](https://stacks.math.columbia.edu/tag/08HB)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsLocallyBijective
 
 @[expose] public noncomputable section
 
-open CategoryTheory Category Limits
+open _root_.CategoryTheory Category Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 section Factor
 
@@ -167,7 +169,7 @@ theorem mapDerivedCategory_edsFactorIsoEtale_hom :
 /-- **On unbounded derived categories the two identifications of iterated restriction with
 restriction to the intersection agree, through the open subspace.** -/
 theorem edsDerivedRestrictCompOpen_eq :
-    (Functor.mapDerivedCategoryComp (edsRestrictOpen B S hS hsq)
+    (CategoryTheory.Functor.mapDerivedCategoryComp (edsRestrictOpen B S hS hsq)
           (edsRestrictFst B S hS hsq)).symm ≪≫
         asIso (NatTrans.mapDerivedCategory (edsFactorIsoOpen B S hS hsq).hom) =
       edsDerivedRestrictCompOpen B S hS hsq :=
@@ -176,7 +178,7 @@ theorem edsDerivedRestrictCompOpen_eq :
 /-- **On unbounded derived categories the two identifications of iterated restriction with
 restriction to the intersection agree, through the étale algebraic space.** -/
 theorem edsDerivedRestrictCompEtale_eq :
-    (Functor.mapDerivedCategoryComp (edsRestrictEtale B S hS hsq)
+    (CategoryTheory.Functor.mapDerivedCategoryComp (edsRestrictEtale B S hS hsq)
           (edsRestrictSnd B S hS hsq)).symm ≪≫
         asIso (NatTrans.mapDerivedCategory (edsFactorIsoEtale B S hS hsq).hom) =
       edsDerivedRestrictCompEtale B S hS hsq :=
@@ -198,7 +200,7 @@ restriction with restriction to the intersection. -/
 theorem edsShriekOpenComparison_eq (adjU : shriekU ⊣ edsRestrictOpen B S hS hsq)
     (adjP : shriekP ⊣ edsRestrictInter B S hS hsq) :
     edsShriekOpenComparison B S hS hsq adjU adjP =
-      Adjunction.factorLeftAdjointComparison _ _ _
+      CategoryTheory.Adjunction.factorLeftAdjointComparison _ _ _
         (edsRestrictCompOpen B S hS hsq) adjP adjU := by
   rw [edsRestrictCompOpen_eq_edsFactorIsoOpen]
   rfl
@@ -209,7 +211,7 @@ iterated restriction with restriction to the intersection. -/
 theorem edsShriekEtaleComparison_eq (adjV : shriekV ⊣ edsRestrictEtale B S hS hsq)
     (adjP : shriekP ⊣ edsRestrictInter B S hS hsq) :
     edsShriekEtaleComparison B S hS hsq adjV adjP =
-      Adjunction.factorLeftAdjointComparison _ _ _
+      CategoryTheory.Adjunction.factorLeftAdjointComparison _ _ _
         (edsRestrictCompEtale B S hS hsq) adjP adjV := by
   rw [edsRestrictCompEtale_eq_edsFactorIsoEtale]
   rfl
@@ -221,3 +223,4 @@ end Square
 end AlgebraicGeometry.Space
 
 end
+end Stacks

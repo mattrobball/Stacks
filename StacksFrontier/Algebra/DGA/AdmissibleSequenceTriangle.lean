@@ -57,6 +57,7 @@ ordinary `A`-linearity; a homotopy is a map of degree `-1`, so it satisfies
 
 @[expose] public section
 
+namespace Stacks
 set_option backward.isDefEq.respectTransparency false
 namespace DifferentialGradedModule.AdmissibleTriangle
 
@@ -832,3 +833,4 @@ theorem exists_triangleHtpyIso_eq_id_of_compatibleSplittings
 end DGModule
 
 end DifferentialGradedModule.AdmissibleTriangle
+end Stacks

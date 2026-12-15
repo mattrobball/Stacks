@@ -35,13 +35,15 @@ ordinary homotopy category at the acyclics.
 * [Stacks Project, Tag 09L9](https://stacks.math.columbia.edu/tag/09L9)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.ObjectProperty
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.ObjectProperty
 
 universe u
 
 namespace CochainComplex
+open scoped _root_.CochainComplex
 
 variable (A : Type u) [Category.{u} A] [Abelian A]
 
@@ -112,3 +114,4 @@ end RightModule
 end DGCategory
 
 end
+end Stacks

@@ -132,16 +132,18 @@ other, and compactness is therefore tested at `Type u`.
 -- global instances (see `StacksFrontier.Homology.DerivedCategory.LocallySmall`):
 -- `D(R)` for `R`-modules.
 -- `D(𝒪_X)` for a scheme.
+namespace Stacks
 attribute [local instance] ModuleCat.hasDerivedCategory
 attribute [local instance] AlgebraicGeometry.Scheme.Modules.hasDerivedCategory
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.ObjectProperty Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.ObjectProperty Opposite
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 variable (R : CommRingCat.{u})
 
@@ -156,14 +158,14 @@ The regular module `R` is a compact projective object of `ModuleCat R`, so `R[0]
 object of `D(R)`; derived sheafification is an additive equivalence by [Stacks, Tag 06Z0], and
 compactness is invariant under one. -/
 theorem isCompactObject_derivedTildeUnit :
-    IsCompactObject.{u} ((derivedTilde R).obj
+    CategoryTheory.IsCompactObject.{u} ((derivedTilde R).obj
       ((DerivedCategory.singleFunctor (ModuleCat.{u} R) 0).obj (ModuleCat.of R R))) := by
-  have hreg : IsCompactObject.{u} (ModuleCat.of R R) :=
+  have hreg : CategoryTheory.IsCompactObject.{u} (ModuleCat.of R R) :=
     StacksDraft.Perfect.isCompactObject_regularModule
-  have hsingle : IsCompactObject.{u}
+  have hsingle : CategoryTheory.IsCompactObject.{u}
       ((DerivedCategory.singleFunctor (ModuleCat.{u} R) 0).obj (ModuleCat.of R R)) :=
     StacksDraft.Perfect.isCompactObject_derived_single _ 0
-  exact (isCompactObject_iff_isCompactObject_obj (derivedTilde R) _).1 hsingle
+  exact (CategoryTheory.isCompactObject_iff_isCompactObject_obj (derivedTilde R) _).1 hsingle
 
 /-! ### Generation in the `singleton` spelling -/
 
@@ -172,9 +174,9 @@ is `AlgebraicGeometry.isZero_of_rightOrthogonal_shiftClosure_derivedTildeUnit` w
 `ObjectProperty.ofObj` family, indexed by `PUnit`, replaced by the `ObjectProperty.singleton` of
 its single member: the two properties hold of the same objects. -/
 theorem isWeakTriangulatedGenerator_derivedTildeUnit :
-    (ObjectProperty.singleton ((derivedTilde R).obj
+    (CategoryTheory.ObjectProperty.IsWeakTriangulatedGenerator (ObjectProperty.singleton ((derivedTilde R).obj
       ((DerivedCategory.singleFunctor (ModuleCat.{u} R) 0).obj
-        (ModuleCat.of R R)))).IsWeakTriangulatedGenerator := by
+        (ModuleCat.of R R))))) := by
   have he : ObjectProperty.ofObj (fun _ : PUnit.{u + 1} => (derivedTilde R).obj
         ((DerivedCategory.singleFunctor (ModuleCat.{u} R) 0).obj (ModuleCat.of R R))) =
       ObjectProperty.singleton ((derivedTilde R).obj
@@ -194,10 +196,11 @@ supplies the triple `E`, `hEc`, `hE` of
 `Stacks.Duality.preservesCoproducts_rightAdjoint_of_isCompactObject_pushforward`,
 [Stacks, Tag 0A9R]. The perfectness of the generator, which 09IS also asserts, is not claimed. -/
 theorem exists_isCompactObject_isWeakTriangulatedGenerator :
-    ∃ E : Stacks.Duality.quasiCoherentDerivedCategory (Spec R),
-      IsCompactObject.{u} E ∧ (ObjectProperty.singleton E).IsWeakTriangulatedGenerator :=
+    ∃ E : Stacks.Duality.quasiCoherentDerivedCategory (AlgebraicGeometry.Spec R),
+      CategoryTheory.IsCompactObject.{u} E ∧ (CategoryTheory.ObjectProperty.IsWeakTriangulatedGenerator (ObjectProperty.singleton E)) :=
   ⟨_, isCompactObject_derivedTildeUnit R, isWeakTriangulatedGenerator_derivedTildeUnit R⟩
 
 end AlgebraicGeometry
 
 end
+end Stacks

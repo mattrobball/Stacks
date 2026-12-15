@@ -33,19 +33,21 @@ have vanishing higher cohomology on affine objects (Stacks 0DGQ).
 * [Stacks Project, Tag 0DGQ](https://stacks.math.columbia.edu/tag/0DGQ)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.BigFppfSpaceSite.fppfToBigEtaleRingedHom_isContinuous
 attribute [local instance]
   AlgebraicGeometry.BigFppfSpaceSite.fppfToSpacesEtale_pullbackTopos_additive
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.BigFppfSpaceSite
+open scoped _root_.AlgebraicGeometry
 
-variable {S : Scheme.{u}} {T : BigFppfSpaceSite S} {X : T.Spaces}
+variable {S : AlgebraicGeometry.Scheme.{u}} {T : BigFppfSpaceSite S} {X : T.Spaces}
   (E : BigEtaleSpaceSite S) (h : T.schemeSite = E.fppfSite)
 
 /-- The objects `W` of the big étale site of `X` whose image under `ε_X` is affine. -/
@@ -92,7 +94,7 @@ theorem isZero_H'_kernel_pullback
     (Q : ShortComplex (SheafOfModules.{u + 1}
       (Stacks.SheafOfModules.Tensor.ringSheaf
         (Space.spacesEtaleRingedSite T.schemeSite S T.scheme_mem X).O)))
-    [Q.X₁.IsQuasicoherentOnSite] [Q.X₂.IsQuasicoherentOnSite]
+    [(SheafOfModules.IsQuasicoherentOnSite Q.X₁)] [(SheafOfModules.IsQuasicoherentOnSite Q.X₂)]
     (U : Over X) (hU : BigFppfSpaceOver.IsAffineSchemeOver T X U) (p : ℕ) (hp : 0 < p) :
     IsZero (Sheaf.H' ((SheafOfModules.toSheaf _).obj
       (kernel (Q.map (fppfToSpacesEtaleRingedSiteHom T X).toRingedToposSiteHom.pullbackTopos).f))
@@ -102,9 +104,9 @@ theorem isZero_H'_kernel_pullback
       (Stacks.SheafOfModules.Tensor.ringSheaf
         (Space.spacesEtaleRingedSite T.schemeSite S T.scheme_mem X).O)) :=
     ShortComplex.mk (0 : Q.X₁ ⟶ Q.X₁) Q.f zero_comp
-  have : Q'.X₁.IsQuasicoherentOnSite := inferInstanceAs Q.X₁.IsQuasicoherentOnSite
-  have : Q'.X₂.IsQuasicoherentOnSite := inferInstanceAs Q.X₁.IsQuasicoherentOnSite
-  have : Q'.X₃.IsQuasicoherentOnSite := inferInstanceAs Q.X₂.IsQuasicoherentOnSite
+  have : (SheafOfModules.IsQuasicoherentOnSite Q'.X₁) := inferInstanceAs (SheafOfModules.IsQuasicoherentOnSite Q.X₁)
+  have : (SheafOfModules.IsQuasicoherentOnSite Q'.X₂) := inferInstanceAs (SheafOfModules.IsQuasicoherentOnSite Q.X₁)
+  have : (SheafOfModules.IsQuasicoherentOnSite Q'.X₃) := inferInstanceAs (SheafOfModules.IsQuasicoherentOnSite Q.X₂)
   let e : (Q'.map a).homology ≅ kernel (Q.map a).f :=
     ((Q'.map a).asIsoHomologyπ (a.map_zero _ _)).symm ≪≫ (Q'.map a).cyclesIsoKernel
   exact (isZero_H'_homology_pullback Q' U hU p hp).of_iso
@@ -125,7 +127,7 @@ theorem fppfToBigEtale_preservesLeftHomologyOf_pullback
     (Q : ShortComplex (SheafOfModules.{u + 1}
       (Stacks.SheafOfModules.Tensor.ringSheaf
         (Space.spacesEtaleRingedSite T.schemeSite S T.scheme_mem X).O)))
-    [Q.X₁.IsQuasicoherentOnSite] [Q.X₂.IsQuasicoherentOnSite] :
+    [(SheafOfModules.IsQuasicoherentOnSite Q.X₁)] [(SheafOfModules.IsQuasicoherentOnSite Q.X₂)] :
     (fppfToBigEtaleRingedHom T E h X).toRingedToposSiteHom.pushforwardTopos.PreservesLeftHomologyOf
       (Q.map (fppfToSpacesEtaleRingedSiteHom T X).toRingedToposSiteHom.pullbackTopos) := by
   have := enoughInjectives_bigFppfModules (T := T) (X := X)
@@ -141,8 +143,8 @@ instance isQuasicoherentOnSite_toEtaleSpaceModules_obj
     (F : SheafOfModules.{u + 1}
       (Stacks.SheafOfModules.Tensor.ringSheaf
         (Space.spacesEtaleRingedSite T.schemeSite S T.scheme_mem X).O))
-    [hF : F.IsQuasicoherentOnSite] :
-    ((toEtaleSpaceModules T E h X).obj F).IsQuasicoherentOnSite := by
+    [hF : (SheafOfModules.IsQuasicoherentOnSite F)] :
+    (SheafOfModules.IsQuasicoherentOnSite ((toEtaleSpaceModules T E h X).obj F)) := by
   cases E with
   | mk eSchemeSite eSchemeMem eFppfSite eFppfMem eInitial eInitialSmall eInitialEtale eBound
       eOrdinal eOrdinalLim eInitialBounded eIsSite eRepresentative =>
@@ -186,7 +188,7 @@ theorem nonempty_homology_pullback_iso
     (Q : ShortComplex (SheafOfModules.{u + 1}
       (Stacks.SheafOfModules.Tensor.ringSheaf
         (Space.spacesEtaleRingedSite T.schemeSite S T.scheme_mem X).O)))
-    [Q.X₁.IsQuasicoherentOnSite] [Q.X₂.IsQuasicoherentOnSite] [Q.X₃.IsQuasicoherentOnSite] :
+    [(SheafOfModules.IsQuasicoherentOnSite Q.X₁)] [(SheafOfModules.IsQuasicoherentOnSite Q.X₂)] [(SheafOfModules.IsQuasicoherentOnSite Q.X₃)] :
     Nonempty ((Q.map (toEtaleSpaceModules T E h X ⋙
         (BigEtaleSpaceSite.spacesEtaleRestrictionRingedSiteHom E
           (etaleSpace T E h X)).toRingedToposSiteHom.pullbackTopos)).homology ≅
@@ -212,7 +214,7 @@ theorem nonempty_homology_pullback_iso
   have hτ : ∀ F : SheafOfModules.{u + 1}
       (Stacks.SheafOfModules.Tensor.ringSheaf
         (Space.spacesEtaleRingedSite T.schemeSite S T.scheme_mem X).O),
-      F.IsQuasicoherentOnSite → IsIso (τ.app F) := by
+      (SheafOfModules.IsQuasicoherentOnSite F) → IsIso (τ.app F) := by
     intro F hF
     have := isIso_fppfToBigEtale_unit_app_pullback T E h X (ι.obj F)
     exact IsIso.comp_isIso
@@ -253,7 +255,7 @@ theorem fppfToBigEtale_sheafPushforwardContinuous_preservesInjectiveObjects :
       (BigFppfSpaceOver.topology T X)).PreservesInjectiveObjects := by
   have : ∀ P : (Over (etaleSpace T E h X))ᵒᵖ ⥤ AddCommGrpCat.{u + 1},
       (fppfToBigEtaleRingedHom T E h X).toRingedToposSiteHom.u.op.HasPointwiseLeftKanExtension P :=
-    fun P ↦ Functor.hasPointwiseLeftKanExtension_of_isEquivalence _ P
+    fun P ↦ CategoryTheory.Functor.hasPointwiseLeftKanExtension_of_isEquivalence _ P
   exact Stacks.Cohomology.BiggerSite.preservesInjectiveObjects_sheafPushforwardContinuous _ _ _
 
 attribute [local instance] hasExt_bigFppfSpaceOver in
@@ -284,8 +286,9 @@ attribute [local instance]
   AlgebraicGeometry.BigFppfSpaceSite.spacesEtaleRestriction_pullbackTopos_additive
 
 namespace AlgebraicGeometry.BigEtaleSpaceSite
+open scoped _root_.AlgebraicGeometry
 
-variable {S : Scheme.{u}}
+variable {S : AlgebraicGeometry.Scheme.{u}}
 
 /-- `Ext` for abelian sheaves on `(Spaces/X)_étale`, at the universe of the morphisms of the
 site. -/
@@ -296,8 +299,9 @@ theorem hasExt_bigEtaleSpaceOver (E : BigEtaleSpaceSite S) (Y : E.Spaces) :
 end AlgebraicGeometry.BigEtaleSpaceSite
 
 namespace AlgebraicGeometry.BigFppfSpaceSite
+open scoped _root_.AlgebraicGeometry
 
-variable {S : Scheme.{u}} {T : BigFppfSpaceSite S} {X : T.Spaces}
+variable {S : AlgebraicGeometry.Scheme.{u}} {T : BigFppfSpaceSite S} {X : T.Spaces}
   (E : BigEtaleSpaceSite S) (h : T.schemeSite = E.fppfSite)
 
 attribute [local instance] hasExt_bigFppfSpaceOver BigEtaleSpaceSite.hasExt_bigEtaleSpaceOver in
@@ -308,7 +312,7 @@ theorem isZero_H'_homology_etale
     (Q : ShortComplex (SheafOfModules.{u + 1}
       (Stacks.SheafOfModules.Tensor.ringSheaf
         (Space.spacesEtaleRingedSite T.schemeSite S T.scheme_mem X).O)))
-    [Q.X₁.IsQuasicoherentOnSite] [Q.X₂.IsQuasicoherentOnSite] [Q.X₃.IsQuasicoherentOnSite]
+    [(SheafOfModules.IsQuasicoherentOnSite Q.X₁)] [(SheafOfModules.IsQuasicoherentOnSite Q.X₂)] [(SheafOfModules.IsQuasicoherentOnSite Q.X₃)]
     (U : Over (etaleSpace T E h X))
     (hU : BigEtaleSpaceSite.IsAffineSchemeOver E (etaleSpace T E h X) U) (p : ℕ) (hp : 0 < p) :
     IsZero (Sheaf.H' ((SheafOfModules.toSheaf _).obj
@@ -349,7 +353,7 @@ theorem homology_pullback_of_quasicoherent
     (Q : ShortComplex (SheafOfModules.{u + 1}
       (Stacks.SheafOfModules.Tensor.ringSheaf
         (Space.spacesEtaleRingedSite T.schemeSite S T.scheme_mem X).O)))
-    [Q.X₁.IsQuasicoherentOnSite] [Q.X₂.IsQuasicoherentOnSite] [Q.X₃.IsQuasicoherentOnSite] :
+    [(SheafOfModules.IsQuasicoherentOnSite Q.X₁)] [(SheafOfModules.IsQuasicoherentOnSite Q.X₂)] [(SheafOfModules.IsQuasicoherentOnSite Q.X₃)] :
     Nonempty ((Q.map (toEtaleSpaceModules T E h X ⋙
         (BigEtaleSpaceSite.spacesEtaleRestrictionRingedSiteHom E
           (etaleSpace T E h X)).toRingedToposSiteHom.pullbackTopos)).homology ≅
@@ -372,3 +376,4 @@ theorem homology_pullback_of_quasicoherent
 end AlgebraicGeometry.BigFppfSpaceSite
 
 end
+end Stacks

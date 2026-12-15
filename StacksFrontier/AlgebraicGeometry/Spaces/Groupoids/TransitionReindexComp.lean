@@ -43,15 +43,17 @@ The precomposed laws take the equations of the original triple as explicit hypot
 * [Stacks Project, Tag 043T](https://stacks.math.columbia.edu/tag/043T)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
   {U V W W' : AlgebraicSpaces B S hS}
 
 /-- **Reindexing a transition morphism is functorial.** Reindexing along `f` and then along
@@ -87,10 +89,10 @@ theorem transitionReindex_comp₃ (F : Modules.{u, u} B S hS U.obj U.property) {
     (x : (modulePullback B S hS a₁).obj F ⟶ (modulePullback B S hS a₂).obj F)
     (y : (modulePullback B S hS a₂).obj F ⟶ (modulePullback B S hS a₃).obj F)
     (z : (modulePullback B S hS a₃).obj F ⟶ (modulePullback B S hS a₄).obj F) (f : W ⟶ V) :
-    transitionReindex B S hS F (comp₃ x y z) f =
-      comp₃ (transitionReindex B S hS F x f) (transitionReindex B S hS F y f)
+    transitionReindex B S hS F (CategoryTheory.comp₃ x y z) f =
+      CategoryTheory.comp₃ (transitionReindex B S hS F x f) (transitionReindex B S hS F y f)
         (transitionReindex B S hS F z f) := by
-  rw [comp₃, comp₃, transitionReindex_comp_morphism, transitionReindex_comp_morphism]
+  rw [CategoryTheory.comp₃, CategoryTheory.comp₃, transitionReindex_comp_morphism, transitionReindex_comp_morphism]
 
 /-- Reindexing the two-step composite of reindexings along a matching pair is the two-step
 composite along the precomposed pair. -/
@@ -145,3 +147,4 @@ theorem TransitionUnit.comp (F : Modules.{u, u} B S hS U.obj U.property) {a b : 
 end AlgebraicGeometry.Space
 
 end
+end Stacks

@@ -29,9 +29,10 @@ Nothing is registered.
 * [Stacks Project, Tag 064U](https://stacks.math.columbia.edu/tag/064U)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
@@ -56,62 +57,63 @@ attribute [local instance] AlgebraicGeometry.Space.inverseImageRingedSite_hasWea
 
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 section KernelScheme
 
-open MvPolynomial
+open _root_.MvPolynomial
 
 /-- The coordinate ring of the kernel of a matrix `b` with entries in `A`: the polynomial ring
 over `A` in the `m` coordinates modulo the `n` linear forms `∑ j, b i j * X j`. -/
 abbrev kernelCoordRing {A : Type u} [CommRing A] {m n : ℕ} (b : Fin n → Fin m → A) : Type u :=
-  MvPolynomial (Fin m) A ⧸ Ideal.span (Set.range fun i => ∑ j, C (b i j) * X j)
+  MvPolynomial (Fin m) A ⧸ Ideal.span (Set.range fun i => ∑ j, C (b i j) * MvPolynomial.X j)
 
 /-- The global sections of `Y.toSpecΓ ≫ Spec.map σ` are `σ`, up to the identification of the
 global sections of `Spec R` with `R`. -/
-theorem appTop_toSpecΓ_comp_Spec_map (Y : Scheme.{u}) {R : CommRingCat.{u}} (σ : R ⟶ Γ(Y, ⊤)) :
-    (Y.toSpecΓ ≫ Spec.map σ).appTop = (Scheme.ΓSpecIso R).hom ≫ σ := by
-  rw [Scheme.Hom.comp_appTop, Scheme.toSpecΓ_appTop, Scheme.ΓSpecIso_naturality]
+theorem appTop_toSpecΓ_comp_Spec_map (Y : AlgebraicGeometry.Scheme.{u}) {R : CommRingCat.{u}} (σ : R ⟶ Γ(Y, ⊤)) :
+    (Y.toSpecΓ ≫ AlgebraicGeometry.Spec.map σ).appTop = (AlgebraicGeometry.Scheme.ΓSpecIso R).hom ≫ σ := by
+  rw [AlgebraicGeometry.Scheme.Hom.comp_appTop, AlgebraicGeometry.Scheme.toSpecΓ_appTop, AlgebraicGeometry.Scheme.ΓSpecIso_naturality]
 
-variable {Z : Scheme.{u}} [IsAffine Z] {m n : ℕ} (b : Fin n → Fin m → Γ(Z, ⊤))
+variable {Z : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsAffine Z] {m n : ℕ} (b : Fin n → Fin m → Γ(Z, ⊤))
 
 /-- The kernel scheme of a matrix `b` over the global sections of an affine scheme `Z`: the
 spectrum of `kernelCoordRing b`, over `X`. -/
-def kernelSchemeHom : Spec (.of (kernelCoordRing b)) ⟶ Z :=
-  Spec.map (CommRingCat.ofHom (algebraMap Γ(Z, ⊤) (kernelCoordRing b))) ≫ Z.isoSpec.inv
+def kernelSchemeHom : AlgebraicGeometry.Spec (.of (kernelCoordRing b)) ⟶ Z :=
+  AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap Γ(Z, ⊤) (kernelCoordRing b))) ≫ Z.isoSpec.inv
 
 /-- The `j`-th coordinate function on the kernel scheme of a matrix. -/
-def kernelSchemeCoord (j : Fin m) : Γ(Spec (.of (kernelCoordRing b)), ⊤) :=
-  (Scheme.ΓSpecIso _).inv (Ideal.Quotient.mk _ (X j))
+def kernelSchemeCoord (j : Fin m) : Γ(AlgebraicGeometry.Spec (.of (kernelCoordRing b)), ⊤) :=
+  (AlgebraicGeometry.Scheme.ΓSpecIso _).inv (Ideal.Quotient.mk _ (MvPolynomial.X j))
 
 /-- On global sections, the structure morphism of the kernel scheme is the algebra map of
 `kernelCoordRing b`. -/
 theorem kernelSchemeHom_appTop :
     (kernelSchemeHom b).appTop =
-      CommRingCat.ofHom (algebraMap Γ(Z, ⊤) (kernelCoordRing b)) ≫ (Scheme.ΓSpecIso _).inv := by
-  have h : Z.isoSpec.inv.appTop = (Scheme.ΓSpecIso Γ(Z, ⊤)).inv := by
-    rw [← cancel_epi (Scheme.ΓSpecIso Γ(Z, ⊤)).hom, Iso.hom_inv_id, ← Scheme.toSpecΓ_appTop,
-      ← Scheme.Hom.comp_appTop, Scheme.isoSpec_inv_toSpecΓ]
+      CommRingCat.ofHom (algebraMap Γ(Z, ⊤) (kernelCoordRing b)) ≫ (AlgebraicGeometry.Scheme.ΓSpecIso _).inv := by
+  have h : Z.isoSpec.inv.appTop = (AlgebraicGeometry.Scheme.ΓSpecIso Γ(Z, ⊤)).inv := by
+    rw [← cancel_epi (AlgebraicGeometry.Scheme.ΓSpecIso Γ(Z, ⊤)).hom, Iso.hom_inv_id, ← AlgebraicGeometry.Scheme.toSpecΓ_appTop,
+      ← AlgebraicGeometry.Scheme.Hom.comp_appTop, AlgebraicGeometry.Scheme.isoSpec_inv_toSpecΓ]
     rfl
-  rw [kernelSchemeHom, Scheme.Hom.comp_appTop, h]
-  exact (Scheme.ΓSpecIso_inv_naturality _).symm
+  rw [kernelSchemeHom, AlgebraicGeometry.Scheme.Hom.comp_appTop, h]
+  exact (AlgebraicGeometry.Scheme.ΓSpecIso_inv_naturality _).symm
 
-variable {b} {Y : Scheme.{u}}
+variable {b} {Y : AlgebraicGeometry.Scheme.{u}}
 
 /-- A morphism into the kernel scheme lies over a morphism `t` to `Z` exactly when, on global
 sections, it restricts to `t` along the algebra map of `kernelCoordRing b`. -/
-theorem comp_kernelSchemeHom_eq_iff (f : Y ⟶ Spec (.of (kernelCoordRing b))) (t : Y ⟶ Z) :
+theorem comp_kernelSchemeHom_eq_iff (f : Y ⟶ AlgebraicGeometry.Spec (.of (kernelCoordRing b))) (t : Y ⟶ Z) :
     f ≫ kernelSchemeHom b = t ↔
       CommRingCat.ofHom (algebraMap Γ(Z, ⊤) (kernelCoordRing b)) ≫
-        (Scheme.ΓSpecIso _).inv ≫ f.appTop = t.appTop := by
-  refine ⟨fun h => h ▸ ?_, fun h => ext_of_isAffine ?_⟩
-  all_goals rw [Scheme.Hom.comp_appTop, kernelSchemeHom_appTop, Category.assoc]
+        (AlgebraicGeometry.Scheme.ΓSpecIso _).inv ≫ f.appTop = t.appTop := by
+  refine ⟨fun h => h ▸ ?_, fun h => AlgebraicGeometry.ext_of_isAffine ?_⟩
+  all_goals rw [AlgebraicGeometry.Scheme.Hom.comp_appTop, kernelSchemeHom_appTop, Category.assoc]
   exact h
 
-omit [IsAffine Z] in
+omit [AlgebraicGeometry.IsAffine Z] in
 /-- The relations `∑ j, b i j * X j = 0` hold in `kernelCoordRing b`. -/
 theorem sum_algebraMap_mul_mk_X_eq_zero (i : Fin n) :
-    ∑ j, algebraMap Γ(Z, ⊤) (kernelCoordRing b) (b i j) * Ideal.Quotient.mk _ (X j) = 0 := by
-  change ∑ j, Ideal.Quotient.mk _ (C (b i j)) * Ideal.Quotient.mk _ (X j) = 0
+    ∑ j, algebraMap Γ(Z, ⊤) (kernelCoordRing b) (b i j) * Ideal.Quotient.mk _ (MvPolynomial.X j) = 0 := by
+  change ∑ j, Ideal.Quotient.mk _ (C (b i j)) * Ideal.Quotient.mk _ (MvPolynomial.X j) = 0
   simp only [← map_mul, ← map_sum]
   exact Ideal.Quotient.eq_zero_iff_mem.mpr (Ideal.subset_span ⟨i, rfl⟩)
 
@@ -119,12 +121,12 @@ set_option synthInstance.maxHeartbeats 100000 in
 -- instance search in the `simp only` over `Γ(Spec _)` and `kernelCoordRing b` is heavy
 /-- The coordinates of a point of the kernel scheme lying over `t` satisfy the equations of the
 kernel of `b`, read through `t`. -/
-theorem sum_appTop_mul_appTop_kernelSchemeCoord {f : Y ⟶ Spec (.of (kernelCoordRing b))}
+theorem sum_appTop_mul_appTop_kernelSchemeCoord {f : Y ⟶ AlgebraicGeometry.Spec (.of (kernelCoordRing b))}
     {t : Y ⟶ Z} (h : f ≫ kernelSchemeHom b = t) (i : Fin n) :
     ∑ j, t.appTop (b i j) * f.appTop (kernelSchemeCoord b j) = 0 := by
   rw [comp_kernelSchemeHom_eq_iff] at h
   have key : ∀ a, t.appTop a =
-      f.appTop ((Scheme.ΓSpecIso _).inv (algebraMap _ (kernelCoordRing b) a)) := fun a => by
+      f.appTop ((AlgebraicGeometry.Scheme.ΓSpecIso _).inv (algebraMap _ (kernelCoordRing b) a)) := fun a => by
     rw [← h]
     rfl
   simp only [key, kernelSchemeCoord, ← map_mul, ← map_sum, sum_algebraMap_mul_mk_X_eq_zero,
@@ -134,7 +136,7 @@ variable (b) in
 /-- The coordinates of a point of the kernel scheme of `b` lying over `t : Y ⟶ Z`: a solution
 in `Γ(Y, ⊤)` of the linear equations given by `b`, read through `t`. -/
 def kernelSchemePoint (t : Y ⟶ Z)
-    (f : {f : Y ⟶ Spec (.of (kernelCoordRing b)) // f ≫ kernelSchemeHom b = t}) :
+    (f : {f : Y ⟶ AlgebraicGeometry.Spec (.of (kernelCoordRing b)) // f ≫ kernelSchemeHom b = t}) :
     {x : Fin m → Γ(Y, ⊤) // ∀ i, ∑ j, t.appTop (b i j) * x j = 0} :=
   ⟨fun j => f.val.appTop (kernelSchemeCoord b j),
       sum_appTop_mul_appTop_kernelSchemeCoord f.property⟩
@@ -144,8 +146,8 @@ theorem injective_kernelSchemePoint (t : Y ⟶ Z) : Function.Injective (kernelSc
   rintro ⟨f, hf⟩ ⟨f', hf'⟩ hxy
   rw [comp_kernelSchemeHom_eq_iff] at hf hf'
   apply Subtype.ext
-  apply ext_of_isAffine
-  have : (Scheme.ΓSpecIso _).inv ≫ f.appTop = (Scheme.ΓSpecIso _).inv ≫ f'.appTop := by
+  apply AlgebraicGeometry.ext_of_isAffine
+  have : (AlgebraicGeometry.Scheme.ΓSpecIso _).inv ≫ f.appTop = (AlgebraicGeometry.Scheme.ΓSpecIso _).inv ≫ f'.appTop := by
     ext1
     apply Ideal.Quotient.ringHom_ext
     apply MvPolynomial.ringHom_ext
@@ -161,24 +163,24 @@ theorem surjective_kernelSchemePoint (t : Y ⟶ Z) :
     Function.Surjective (kernelSchemePoint b t) := by
   rintro ⟨x, hx⟩
   let τ : Γ(Z, ⊤) →+* Γ(Y, ⊤) := t.appTop.hom
-  have hle : Ideal.span (Set.range fun i => ∑ j, C (b i j) * X j) ≤
+  have hle : Ideal.span (Set.range fun i => ∑ j, C (b i j) * MvPolynomial.X j) ≤
       RingHom.ker (eval₂Hom τ x) := by
     rw [Ideal.span_le]
     rintro _ ⟨i, rfl⟩
     simpa [τ] using hx i
   let σ : kernelCoordRing b →+* Γ(Y, ⊤) := Ideal.Quotient.lift _ (eval₂Hom τ x) fun p hp => hle hp
-  refine ⟨⟨Y.toSpecΓ ≫ Spec.map (CommRingCat.ofHom σ), ?_⟩, ?_⟩
+  refine ⟨⟨Y.toSpecΓ ≫ AlgebraicGeometry.Spec.map (CommRingCat.ofHom σ), ?_⟩, ?_⟩
   · rw [comp_kernelSchemeHom_eq_iff, appTop_toSpecΓ_comp_Spec_map, Iso.inv_hom_id_assoc]
     ext a
     change σ (Ideal.Quotient.mk _ (C a)) = τ a
     exact (Ideal.Quotient.lift_mk _ _ _).trans (eval₂Hom_C _ _ _)
   · apply Subtype.ext
     funext j
-    change (Y.toSpecΓ ≫ Spec.map (CommRingCat.ofHom σ)).appTop
-      ((Scheme.ΓSpecIso _).inv (Ideal.Quotient.mk _ (X j))) = x j
+    change (Y.toSpecΓ ≫ AlgebraicGeometry.Spec.map (CommRingCat.ofHom σ)).appTop
+      ((AlgebraicGeometry.Scheme.ΓSpecIso _).inv (Ideal.Quotient.mk _ (MvPolynomial.X j))) = x j
     rw [appTop_toSpecΓ_comp_Spec_map]
-    change σ ((Scheme.ΓSpecIso (.of (kernelCoordRing b))).hom
-      ((Scheme.ΓSpecIso _).inv (Ideal.Quotient.mk _ (X j)))) = x j
+    change σ ((AlgebraicGeometry.Scheme.ΓSpecIso (.of (kernelCoordRing b))).hom
+      ((AlgebraicGeometry.Scheme.ΓSpecIso _).inv (Ideal.Quotient.mk _ (MvPolynomial.X j)))) = x j
     rw [Iso.inv_hom_id_apply]
     exact (Ideal.Quotient.lift_mk _ _ _).trans (eval₂Hom_X' _ _ _)
 
@@ -194,10 +196,10 @@ is a polynomial ring in finitely many variables modulo finitely many relations. 
 theorem finitePresentation_kernelSchemeHom : FinitePresentation (kernelSchemeHom b) := by
   have hfp : Algebra.FinitePresentation Γ(Z, ⊤) (kernelCoordRing b) :=
     Algebra.FinitePresentation.quotient (Submodule.fg_span (Set.finite_range _))
-  have : LocallyOfFinitePresentation
-      (Spec.map (CommRingCat.ofHom (algebraMap Γ(Z, ⊤) (kernelCoordRing b)))) :=
-    HasRingHomProperty.Spec_iff.2 (RingHom.finitePresentation_algebraMap.2 hfp)
-  have : LocallyOfFinitePresentation (kernelSchemeHom b) := by
+  have : AlgebraicGeometry.LocallyOfFinitePresentation
+      (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap Γ(Z, ⊤) (kernelCoordRing b)))) :=
+    AlgebraicGeometry.HasRingHomProperty.Spec_iff.2 (RingHom.finitePresentation_algebraMap.2 hfp)
+  have : AlgebraicGeometry.LocallyOfFinitePresentation (kernelSchemeHom b) := by
     unfold kernelSchemeHom
     infer_instance
   exact ⟨this, inferInstance, inferInstance⟩
@@ -207,8 +209,9 @@ end KernelScheme
 end AlgebraicGeometry
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-- A point over `V` of the algebraic space of `H`, read as a morphism of the site, lies over
 the structure morphism of the test scheme. -/
@@ -251,7 +254,7 @@ the site and an `n × m` matrix `b` over `Γ(V, 𝒪_V)` there is an algebraic s
 finite presentation over `V` whose points over `V` at a test scheme `T` are the tuples
 `x ∈ Γ(T, 𝒪_T)^m` solving `∑_j b_{ij} x_j = 0`, naturally in `T`. -/
 theorem exists_kernelScheme (V : BigFppfOver B S hS)
-    (hV : IsAffine ((BigFppfOver.toScheme B S hS).obj V)) {m n : ℕ}
+    (hV : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj V)) {m n : ℕ}
     (b : Fin n → Fin m → Γ((BigFppfOver.toScheme B S hS).obj V, ⊤)) :
     ∃ (H : AlgebraicSpaces B S hS) (p : H ⟶ (schemeSpaceFunctor B S hS).obj V),
       IsAffineHom B S hS p.hom ∧ IsFinitePresentation B S hS p.hom ∧
@@ -265,8 +268,8 @@ theorem exists_kernelScheme (V : BigFppfOver B S hS)
             fun j => ((BigFppfOver.toScheme B S hS).map g.left).appTop ((φ T x).val j) := by
   have := hV
   have hfp := finitePresentation_kernelSchemeHom b
-  have : LocallyOfFinitePresentation (kernelSchemeHom b) := hfp.1
-  have hH : B.Contains (Spec (.of (kernelCoordRing b))) :=
+  have : AlgebraicGeometry.LocallyOfFinitePresentation (kernelSchemeHom b) := hfp.1
+  have hH : B.Contains (AlgebraicGeometry.Spec (.of (kernelCoordRing b))) :=
     (Scheme.size_le_of_locallyOfFiniteType (kernelSchemeHom b)).trans_lt V.left.property
   let Hobj : BigFppfOver B S hS :=
     BigFppfOver.mk B S hS hH (kernelSchemeHom b ≫ B.inclusion.map V.hom)
@@ -277,8 +280,8 @@ theorem exists_kernelScheme (V : BigFppfOver B S hS)
     fun T => ((spacePointsOverObjEquiv p₀ T).trans (Equiv.subtypeEquivRight fun f => by
       rw [hp₀]; exact Iff.rfl)).trans (Equiv.ofBijective _ (bijective_kernelSchemePoint _)), ?_⟩
   · rw [schemeSpaceFunctor_map_hom]
-    have : IsAffine ((BigFppfOver.toScheme B S hS).obj Hobj) :=
-      inferInstanceAs (IsAffine (Spec (.of (kernelCoordRing b))))
+    have : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj Hobj) :=
+      inferInstanceAs (AlgebraicGeometry.IsAffine (AlgebraicGeometry.Spec (.of (kernelCoordRing b))))
     exact isAffineHom_yoneda_map B S hS p₀
   · rw [schemeSpaceFunctor_map_hom]
     exact isFinitePresentation_yoneda_map B S hS p₀ (by rwa [hp₀])
@@ -287,9 +290,10 @@ theorem exists_kernelScheme (V : BigFppfOver B S hS)
     have e := congrArg (fun h => h.appTop (kernelSchemeCoord b j))
       ((BigFppfOver.toScheme B S hS).map_comp g.left (show T.left ⟶ Hobj from x.val))
     refine e.trans ?_
-    simp only [Scheme.Hom.comp_appTop]
+    simp only [AlgebraicGeometry.Scheme.Hom.comp_appTop]
     rfl
 
 end AlgebraicGeometry.Space
 
 end
+end Stacks

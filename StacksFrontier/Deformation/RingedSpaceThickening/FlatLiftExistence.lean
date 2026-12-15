@@ -85,9 +85,10 @@ category — `isIso_of_eq`, `epi_of_eq`, `epi_comp_of_epi`, `isIso_comp_of_isIso
 * [Stacks Project, Tag 01CD](https://stacks.math.columbia.edu/tag/01CD)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits Opposite TopologicalSpace
+open _root_.AlgebraicGeometry _root_.CategoryTheory CategoryTheory.Limits Opposite TopologicalSpace
 open RingedSpaceModuleAdjunction
 open Stacks.SheafOfModules.TensorStalkRingedSpace
 
@@ -572,3 +573,4 @@ theorem nonempty_flatLift_iff (D : MorphismOfThickenings.{u})
 end AlgebraicGeometry.RingedSpaceThickening
 
 end
+end Stacks

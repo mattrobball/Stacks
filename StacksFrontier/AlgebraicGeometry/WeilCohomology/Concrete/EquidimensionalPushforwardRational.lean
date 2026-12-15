@@ -68,7 +68,7 @@ private theorem codimensionChowGroup_apply_eq_zero_of_isEmpty
 parts of dimension other than `d`. -/
 theorem codimensionChowGroup_apply_eq_zero_of_ne
     {X : (SmoothProjectiveScheme k).FullSubcategory} {d : ℕ}
-    (hX : RelativeDimension X.obj.hom d) (p : ℤ) (α : codimensionChowGroup k X.obj.hom p)
+    (hX : AlgebraicGeometry.RelativeDimension X.obj.hom d) (p : ℤ) (α : codimensionChowGroup k X.obj.hom p)
     {d' : ℕ} (hd' : d' ≠ d) : α d' = 0 :=
   codimensionChowGroup_apply_eq_zero_of_isEmpty p α (isEmpty_dimPart_of_ne X.obj.hom hX hd')
 
@@ -78,8 +78,8 @@ theorem codimensionChowGroup_apply_eq_zero_of_ne
 `f_*[α]` in `CH_*(Y) ⊗ 𝐐`, for `f_*` the proper pushforward on `CH_*(-) ⊗ 𝐐`. -/
 theorem codimensionToRationalChow_equidimensionalPushforward
     {X Y : (SmoothProjectiveScheme k).FullSubcategory}
-    (f : X ⟶ Y) {d e : ℕ} (hX : RelativeDimension X.obj.hom d)
-    (hY : RelativeDimension Y.obj.hom e) (p q : ℤ) (h : q = p + e - d)
+    (f : X ⟶ Y) {d e : ℕ} (hX : AlgebraicGeometry.RelativeDimension X.obj.hom d)
+    (hY : AlgebraicGeometry.RelativeDimension Y.obj.hom e) (p q : ℤ) (h : q = p + e - d)
     (α : codimensionChowGroup k X.obj.hom p) :
     codimensionToRationalChow k Y.obj.hom q (equidimensionalPushforward f d e p q h α) =
       rationalProperChowPushforward (fieldChowSituation k) X.obj.hom Y.obj.hom (f := f.hom.left)
@@ -121,8 +121,8 @@ theorem codimensionToRationalChow_equidimensionalPushforward
 `g : Y ⟶ Z` of smooth projective schemes over `k`, equidimensional of dimensions `d`, `e`, `c`. -/
 theorem codimensionToRationalChow_equidimensionalPushforward_comp
     {X Y Z : (SmoothProjectiveScheme k).FullSubcategory} (f : X ⟶ Y) (g : Y ⟶ Z) {d e c : ℕ}
-    (hX : RelativeDimension X.obj.hom d) (hY : RelativeDimension Y.obj.hom e)
-    (hZ : RelativeDimension Z.obj.hom c) (p q r : ℤ) (hq : q = p + e - d) (hr : r = q + c - e)
+    (hX : AlgebraicGeometry.RelativeDimension X.obj.hom d) (hY : AlgebraicGeometry.RelativeDimension Y.obj.hom e)
+    (hZ : AlgebraicGeometry.RelativeDimension Z.obj.hom c) (p q r : ℤ) (hq : q = p + e - d) (hr : r = q + c - e)
     (α : codimensionChowGroup k X.obj.hom p) :
     codimensionToRationalChow k Z.obj.hom r
         (equidimensionalPushforward g e c q r hr (equidimensionalPushforward f d e p q hq α)) =

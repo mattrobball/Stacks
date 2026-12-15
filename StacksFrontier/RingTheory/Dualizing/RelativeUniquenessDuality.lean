@@ -307,9 +307,10 @@ shuffle of the transposed pair.
 * [Stacks Project, Tag 0BZL](https://stacks.math.columbia.edu/tag/0BZL)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 namespace Dualizing
 
@@ -672,3 +673,4 @@ end
 end Dualizing
 
 end
+end Stacks

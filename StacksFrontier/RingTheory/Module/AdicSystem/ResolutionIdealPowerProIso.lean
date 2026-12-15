@@ -44,7 +44,7 @@ universe u
 
 namespace Stacks.AdicSystem.IdealPowerTensorComparison
 
-open CategoryTheory CategoryTheory.Functor CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Functor _root_.CategoryTheory.Limits Opposite
 
 attribute [local instance] HasDerivedCategory.standard
 

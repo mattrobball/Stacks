@@ -54,15 +54,17 @@ topologies, are not stated here.
 * [Stacks Project, Tag 0GMW](https://stacks.math.columbia.edu/tag/0GMW)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Sheaf
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.Sheaf
 
-open scoped TensorProduct
+open scoped _root_.TensorProduct
 
 universe v u w a
 
 namespace PresheafOfModules
+open scoped _root_.PresheafOfModules
 
 /-! ### The universal property of the tensor product of two sheaves of modules
 
@@ -77,7 +79,7 @@ variable {C : Type u} [Category.{v} C] {J : GrothendieckTopology C}
   {Osharp : Sheaf J CommRingCat.{w}}
   [J.WEqualsLocallyBijective AddCommGrpCat.{a}] [HasWeakSheafify J AddCommGrpCat.{a}]
 
-variable (F G : SheafOfModules.{a} (toRingCat J Osharp)) in
+variable (F G : SheafOfModules.{a} (CategoryTheory.Sheaf.toRingCat J Osharp)) in
 /-- The pure-tensor map of two sheaves of modules, as a bilinear map of the underlying
 presheaves of modules: on sections it sends `x` and `y` to the image of `x ⊗ y` under the
 morphism exhibiting the tensor product as a sheafification. -/
@@ -86,7 +88,7 @@ noncomputable def tensorSheafBilinear :
       (((Stacks.SheafOfModules.Tensor.sheafTensor.{u, v, w, a, a} Osharp).obj F).obj G).val :=
   toBilinear (tensorSheafUnit F G)
 
-variable {F G H : SheafOfModules.{a} (toRingCat J Osharp)}
+variable {F G H : SheafOfModules.{a} (CategoryTheory.Sheaf.toRingCat J Osharp)}
 
 /-- The bilinear map `tensorSheafBilinear F G` sends sections `x` and `y` to the image of
 `x ⊗ y` under `tensorSheafUnit F G`. -/
@@ -108,8 +110,8 @@ theorem tensorSheaf_existsUnique_hom (b : Stacks.BilinearMap F.val G.val H.val) 
 
 /-- Naturality of the pure-tensor map in both factors. -/
 theorem tensorSheafUnit_tmul_map
-    {F' : SheafOfModules.{a} (toRingCat J Osharp)}
-    {G' : SheafOfModules.{a} (toRingCat J Osharp)} (φ : F ⟶ F') (ψ : G ⟶ G') (U : Cᵒᵖ)
+    {F' : SheafOfModules.{a} (CategoryTheory.Sheaf.toRingCat J Osharp)}
+    {G' : SheafOfModules.{a} (CategoryTheory.Sheaf.toRingCat J Osharp)} (φ : F ⟶ F') (ψ : G ⟶ G') (U : Cᵒᵖ)
     (x : F.val.obj U) (y : G.val.obj U) :
     ((((Stacks.SheafOfModules.Tensor.sheafTensor.{u, v, w, a, a} Osharp).map φ).app _ ≫
       ((Stacks.SheafOfModules.Tensor.sheafTensor.{u, v, w, a, a} Osharp).obj _).map ψ)).val.app U
@@ -127,23 +129,24 @@ end TensorUniversal
 end PresheafOfModules
 
 namespace AlgebraicGeometry.FibredSite
+open scoped _root_.AlgebraicGeometry
 
-open PresheafOfModules
+open PresheafOfModules _root_.PresheafOfModules
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
   {𝒳 : Type (u + 1)} [Category.{u} 𝒳] [EssentiallySmall.{u} 𝒳]
   (p : 𝒳 ⥤ BigFppfOver B S hS)
 
 attribute [local instance] hasWeakSheafify_associatedTopology
   wEqualsLocallyBijective_associatedTopology
 
-variable (hp : p.IsFiberedInGroupoids)
+variable (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p))
 
 omit [EssentiallySmall.{u} 𝒳] in
 /-- The coefficient sheaf of rings for modules on an associated site of the fibred category is
 the underlying sheaf of rings of its commutative structure sheaf. -/
 public theorem toRingCat_structureSheaf (τ : SiteKind) :
-    toRingCat (BigFppfOver.associatedTopology B S hS p τ) (structureSheaf B S hS p hp τ) =
+    CategoryTheory.Sheaf.toRingCat (BigFppfOver.associatedTopology B S hS p τ) (structureSheaf B S hS p hp τ) =
       ringStructureSheafCore B S hS p hp τ :=
   rfl
 
@@ -291,3 +294,4 @@ public theorem tensorSiteComparison_unique
 end AlgebraicGeometry.FibredSite
 
 end
+end Stacks

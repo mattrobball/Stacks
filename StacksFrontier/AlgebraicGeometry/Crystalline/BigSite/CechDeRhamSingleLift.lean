@@ -61,6 +61,7 @@ both vanish for `j > d`, the divided power differentials of `B` being spanned by
 * [Stacks Project, Tag 07N5](https://stacks.math.columbia.edu/tag/07N5)
 -/
 
+namespace Stacks
 attribute [local instance high]
   CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
   CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
@@ -73,10 +74,10 @@ attribute [local instance high]
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits AlgebraicGeometry AlgebraicTopology Opposite Simplicial
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.AlgebraicGeometry _root_.AlgebraicTopology Opposite Simplicial
 open Stacks.CechSite.FinalCover Crystalline.CosimplicialDoubleComplex
-open DividedPowers Crystalline.DividedPowerPolynomial
-open scoped TensorProduct
+open _root_.DividedPowers Crystalline.DividedPowerPolynomial
+open scoped _root_.TensorProduct
 
 universe u
 
@@ -93,48 +94,48 @@ morphism `f : C → C'` induces the divided power morphism `C⟨x_w⟩ → C'⟨
 coefficients and fixes the variables. -/
 def polyRingMap (f : DPMorphism C.dividedPowers C'.dividedPowers) :
     DPMorphism (DeRhamPair.polyRing C W).dividedPowers (DeRhamPair.polyRing C' W).dividedPowers :=
-  (existsUnique_dPMorphism_from_setIndexedDividedPowerPolynomial C W (DeRhamPair.polyRing C' W)
-    ((setIndexedDividedPowerPolynomialCoefficientDPMorphism C' W).comp f)
-    fun w ↦ ⟨dividedPowerPolynomialVariable C' w, variable_mem_polynomialIdeal C' w⟩).choose
+  (DividedPowers.existsUnique_dPMorphism_from_setIndexedDividedPowerPolynomial C W (DeRhamPair.polyRing C' W)
+    ((DividedPowers.setIndexedDividedPowerPolynomialCoefficientDPMorphism C' W).comp f)
+    fun w ↦ ⟨DividedPowers.dividedPowerPolynomialVariable C' w, DividedPowers.variable_mem_polynomialIdeal C' w⟩).choose
 
 /-- `polyRingMap f` is `f` on the coefficients. -/
 theorem polyRingMap_algebraMap (f : DPMorphism C.dividedPowers C'.dividedPowers) (c : C) :
-    polyRingMap W f (algebraMap C (setIndexedDividedPowerPolynomialAlgebra C W) c) =
-      algebraMap C' (setIndexedDividedPowerPolynomialAlgebra C' W) (f c) :=
+    polyRingMap W f (algebraMap C (DividedPowers.setIndexedDividedPowerPolynomialAlgebra C W) c) =
+      algebraMap C' (DividedPowers.setIndexedDividedPowerPolynomialAlgebra C' W) (f c) :=
   congrArg (fun q : DPMorphism C.dividedPowers (DeRhamPair.polyRing C' W).dividedPowers ↦
       q.toRingHom c)
-    (existsUnique_dPMorphism_from_setIndexedDividedPowerPolynomial C W (DeRhamPair.polyRing C' W)
-      ((setIndexedDividedPowerPolynomialCoefficientDPMorphism C' W).comp f)
-      fun w ↦ ⟨dividedPowerPolynomialVariable C' w,
-        variable_mem_polynomialIdeal C' w⟩).choose_spec.1.1
+    (DividedPowers.existsUnique_dPMorphism_from_setIndexedDividedPowerPolynomial C W (DeRhamPair.polyRing C' W)
+      ((DividedPowers.setIndexedDividedPowerPolynomialCoefficientDPMorphism C' W).comp f)
+      fun w ↦ ⟨DividedPowers.dividedPowerPolynomialVariable C' w,
+        DividedPowers.variable_mem_polynomialIdeal C' w⟩).choose_spec.1.1
 
 /-- `polyRingMap f` fixes the variables. -/
 theorem polyRingMap_variable (f : DPMorphism C.dividedPowers C'.dividedPowers) (w : W) :
-    polyRingMap W f (dividedPowerPolynomialVariable C w) = dividedPowerPolynomialVariable C' w :=
-  (existsUnique_dPMorphism_from_setIndexedDividedPowerPolynomial C W (DeRhamPair.polyRing C' W)
-    ((setIndexedDividedPowerPolynomialCoefficientDPMorphism C' W).comp f)
-    fun w ↦ ⟨dividedPowerPolynomialVariable C' w,
-      variable_mem_polynomialIdeal C' w⟩).choose_spec.1.2 w
+    polyRingMap W f (DividedPowers.dividedPowerPolynomialVariable C w) = DividedPowers.dividedPowerPolynomialVariable C' w :=
+  (DividedPowers.existsUnique_dPMorphism_from_setIndexedDividedPowerPolynomial C W (DeRhamPair.polyRing C' W)
+    ((DividedPowers.setIndexedDividedPowerPolynomialCoefficientDPMorphism C' W).comp f)
+    fun w ↦ ⟨DividedPowers.dividedPowerPolynomialVariable C' w,
+      DividedPowers.variable_mem_polynomialIdeal C' w⟩).choose_spec.1.2 w
 
 /-- Two divided power morphisms out of a divided power polynomial algebra agree as soon as they
 agree on the coefficients and on the variables. -/
 theorem polyRing_dpMorphism_ext {R : DividedPowerRing.{u}}
     {φ ψ : DPMorphism (DeRhamPair.polyRing C W).dividedPowers R.dividedPowers}
-    (hc : ∀ c : C, φ (algebraMap C (setIndexedDividedPowerPolynomialAlgebra C W) c) =
-      ψ (algebraMap C (setIndexedDividedPowerPolynomialAlgebra C W) c))
-    (hv : ∀ w : W, φ (dividedPowerPolynomialVariable C w) =
-      ψ (dividedPowerPolynomialVariable C w)) :
+    (hc : ∀ c : C, φ (algebraMap C (DividedPowers.setIndexedDividedPowerPolynomialAlgebra C W) c) =
+      ψ (algebraMap C (DividedPowers.setIndexedDividedPowerPolynomialAlgebra C W) c))
+    (hv : ∀ w : W, φ (DividedPowers.dividedPowerPolynomialVariable C w) =
+      ψ (DividedPowers.dividedPowerPolynomialVariable C w)) :
     φ = ψ :=
-  (existsUnique_dPMorphism_from_setIndexedDividedPowerPolynomial C W R
-    (ψ.comp (setIndexedDividedPowerPolynomialCoefficientDPMorphism C W))
-    fun w ↦ ⟨ψ (dividedPowerPolynomialVariable C w), ψ.ideal_comp
-      (Ideal.mem_map_of_mem _ (variable_mem_polynomialIdeal C w))⟩).unique
+  (DividedPowers.existsUnique_dPMorphism_from_setIndexedDividedPowerPolynomial C W R
+    (ψ.comp (DividedPowers.setIndexedDividedPowerPolynomialCoefficientDPMorphism C W))
+    fun w ↦ ⟨ψ (DividedPowers.dividedPowerPolynomialVariable C w), ψ.ideal_comp
+      (Ideal.mem_map_of_mem _ (DividedPowers.variable_mem_polynomialIdeal C w))⟩).unique
     ⟨DFunLike.ext _ _ hc, hv⟩ ⟨rfl, fun _ ↦ rfl⟩
 
 /-- `polyRingMap` of a right inverse is a right inverse. -/
 theorem polyRingMap_polyRingMap {f : DPMorphism C.dividedPowers C'.dividedPowers}
     {g : DPMorphism C'.dividedPowers C.dividedPowers} (hfg : ∀ c, f (g c) = c)
-    (q : setIndexedDividedPowerPolynomialAlgebra C' W) :
+    (q : DividedPowers.setIndexedDividedPowerPolynomialAlgebra C' W) :
     polyRingMap W f (polyRingMap W g q) = q := by
   have h : (polyRingMap W f).comp (polyRingMap W g) = DPMorphism.id _ :=
     polyRing_dpMorphism_ext W
@@ -142,7 +143,7 @@ theorem polyRingMap_polyRingMap {f : DPMorphism C.dividedPowers C'.dividedPowers
         change polyRingMap W f (polyRingMap W g (algebraMap C' _ c)) = algebraMap C' _ c
         rw [polyRingMap_algebraMap, polyRingMap_algebraMap, hfg])
       (fun w ↦ by
-        change polyRingMap W f (polyRingMap W g (dividedPowerPolynomialVariable C' w)) = _
+        change polyRingMap W f (polyRingMap W g (DividedPowers.dividedPowerPolynomialVariable C' w)) = _
         rw [polyRingMap_variable, polyRingMap_variable]
         rfl)
   exact congrArg (fun φ : DPMorphism _ _ ↦ φ q) h
@@ -198,7 +199,7 @@ theorem interIsoAffineEnvelope_hom_affineProj {n : ℕ} (x : Fin (n + 1) → ι)
 section SingleLift
 
 variable [Unique ι] {N : SheafOfModules.{u} (crystallineStructureSheaf S)}
-  (hN : N.IsQuasicoherentOnSite)
+  (hN : (SheafOfModules.IsQuasicoherentOnSite N))
 
 include hp in
 /-- **The restriction of de Rham complexes along the first projection `pr_0 : D^{n+1} ⟶ D` of the
@@ -230,7 +231,7 @@ theorem quasiIso_map_affineProj_zero (n : ℕ) {d : ℕ} (t : Fin d → (L defau
     (Scheme.ΓSpecIso (CommRingCat.of D₀)).inv.hom.comp (e₀.toRingHom.comp γ.toRingHom)
   let e'R : (R : Type u) →+* (DeRhamPair.polyRing C W : Type u) :=
     γ'.toRingHom.comp (e₀'.toRingHom.comp (Scheme.ΓSpecIso (CommRingCat.of D₀)).hom.hom)
-  have hfe : ∀ c : C, eR (algebraMap C (setIndexedDividedPowerPolynomialAlgebra C W) c) =
+  have hfe : ∀ c : C, eR (algebraMap C (DividedPowers.setIndexedDividedPowerPolynomialAlgebra C W) c) =
       sectionsDPRingMap (affineProj hp L (fun _ : Fin (n + 1) ↦ (default : ι)) 0).hom.hom c := by
     intro c
     change (Scheme.ΓSpecIso (CommRingCat.of D₀)).inv.hom (e₀ (γ (algebraMap C _ c))) =
@@ -323,7 +324,7 @@ restriction `N(D^{m+1}) ⊗ Ω^a_{D^{m+1}} → N(D) ⊗ Ω^a_{B/A,γ}` along the
 `D ⟶ D^{m+1}`. -/
 def diagonalRowHom :
     cechDeRhamDoubleComplex hp L N hN ⟶
-      constantCosimplicialCochainComplex.obj (singleLiftDeRhamComplex hp L N hN) :=
+      AlgebraicTopology.constantCosimplicialCochainComplex.obj (singleLiftDeRhamComplex hp L N hN) :=
   constHom (K := cechDeRhamDoubleComplex hp L N hN) (singleLiftDeRhamComplex hp L N hN)
     (fun a m ↦ cosimplicialObjectπ (affineObject hp L)
         ((bigCrystalDeRhamPresheaf hN) ⋙ HomologicalComplex.eval _ _ a) m
@@ -600,3 +601,5 @@ end Main
 end SingleLift
 
 end Crystalline.GlobalCrystallineSituation.CechEnvelope
+end
+end Stacks

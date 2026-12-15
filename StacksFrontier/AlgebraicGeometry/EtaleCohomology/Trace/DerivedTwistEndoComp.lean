@@ -23,11 +23,13 @@ the invariance of twisted traces under finite direct images applies.
 * [Stacks Project, Tag 03UG](https://stacks.math.columbia.edu/tag/03UG)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 namespace CategoryTheory.Functor
+open scoped _root_.CategoryTheory.Functor
 
 attribute [local instance] HasDerivedCategory.standard
 
@@ -57,3 +59,4 @@ theorem derivedTwistEndo_comp_mapCochainComplexPlus_map (K : CochainComplex.Plus
 end CategoryTheory.Functor
 
 end
+end Stacks

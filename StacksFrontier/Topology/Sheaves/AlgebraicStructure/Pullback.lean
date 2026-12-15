@@ -67,6 +67,7 @@ Composing its inverse with the other projection gives `t`.
 @[expose] public section
 
 
+namespace Stacks
 open CategoryTheory CategoryTheory.Limits
 
 universe v u w
@@ -155,3 +156,4 @@ theorem algebraicStructure_factor_exists (S : AlgebraicStructureTypeBundled.{v, 
   have := isIso_pullbackFst_of_injective_of_range_subset S.F (f ≫ h) g hg himg
   refine ⟨inv (pullback.fst (f ≫ h) g) ≫ pullback.snd (f ≫ h) g, ?_⟩
   rw [Category.assoc, ← pullback.condition, ← Category.assoc, IsIso.inv_hom_id, Category.id_comp]
+end Stacks

@@ -314,7 +314,7 @@ open scoped TensorProduct
 
 /-- Let `R → S` be a flat local homomorphism of local rings and let `M` be a finite `R`-module.
 Then `M` is projective over `R` if and only if `S ⊗[R] M` is projective over `S`. -/
-theorem projective_iff_baseChange {R : Type*} {S : Type*} {M : Type*}
+theorem _root_.Stacks.projective_iff_baseChange {R : Type*} {S : Type*} {M : Type*}
     [CommRing R] [CommRing S] [Algebra R S]
     [AddCommGroup M] [Module R M]
     [IsLocalRing R] [IsLocalRing S]
@@ -332,7 +332,7 @@ theorem projective_iff_baseChange {R : Type*} {S : Type*} {M : Type*}
 local rings, and let `M` be a finite `R`-module. Then `M` is finite projective
 over `R` if and only if `M ⊗_R S` is finite projective over `S`. -/
 @[stacks 00O1, sga "3 VIB 11.8.2" "special case"]
-theorem finite_projective_iff_baseChange {R : Type*} {S : Type*} {M : Type*}
+theorem _root_.Stacks.finite_projective_iff_baseChange {R : Type*} {S : Type*} {M : Type*}
     [CommRing R] [CommRing S] [Algebra R S]
     [AddCommGroup M] [Module R M]
     [IsLocalRing R] [IsLocalRing S]
@@ -341,5 +341,5 @@ theorem finite_projective_iff_baseChange {R : Type*} {S : Type*} {M : Type*}
     [Module.Finite R M] :
     (Module.Finite R M ∧ Module.Projective R M) ↔
       (Module.Finite S (S ⊗[R] M) ∧ Module.Projective S (S ⊗[R] M)) :=
-  ⟨fun ⟨_, h⟩ ↦ ⟨inferInstance, projective_iff_baseChange.mp h⟩,
-    fun ⟨_, h⟩ ↦ ⟨inferInstance, projective_iff_baseChange.mpr h⟩⟩
+  ⟨fun ⟨_, h⟩ ↦ ⟨inferInstance, Stacks.projective_iff_baseChange.mp h⟩,
+    fun ⟨_, h⟩ ↦ ⟨inferInstance, Stacks.projective_iff_baseChange.mpr h⟩⟩

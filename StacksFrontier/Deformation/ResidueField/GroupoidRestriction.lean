@@ -17,9 +17,10 @@ comparison functor preserves surjections, the restriction of a smooth groupoid i
 * `Deformation.isSmooth_restrict_comparisonFunctor`: smoothness is preserved.
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u
 
@@ -48,3 +49,4 @@ public theorem isSmooth_restrict_comparisonFunctor
 end Deformation
 
 end
+end Stacks

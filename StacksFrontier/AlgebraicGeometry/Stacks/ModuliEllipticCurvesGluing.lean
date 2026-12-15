@@ -69,6 +69,7 @@ the bases; the passage between triples of the restricted families and triples of
 * [Stacks Project, Tag 01JJ](https://stacks.math.columbia.edu/tag/01JJ)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits Opposite
@@ -76,6 +77,7 @@ open CategoryTheory CategoryTheory.Limits Opposite
 universe u
 
 namespace AlgebraicGeometry.ModuliEllipticCurves
+open scoped _root_.AlgebraicGeometry
 
 attribute [reassoc (attr := simp)] PointedFamily.pullbackMap_fst PointedFamily.pullbackMap_snd
 
@@ -84,7 +86,7 @@ attribute [local simp] Limits.pullback.lift_fst Limits.pullback.lift_snd
 
 namespace PointedFamily
 
-variable {S S' S'' T U V : Scheme.{u}}
+variable {S S' S'' T U V : AlgebraicGeometry.Scheme.{u}}
 
 /-- The canonical morphisms of pulled-back families compose. -/
 @[reassoc]
@@ -121,7 +123,7 @@ theorem isPullback_pullbackMap (E : PointedFamily S) {a : T ⟶ S} {b : U ⟶ S}
 /-- Base change along an open immersion of test schemes is an open immersion of pulled-back
 families. -/
 instance isOpenImmersion_pullbackMap (E : PointedFamily S) {a : T ⟶ S} {b : U ⟶ S}
-    (h : U ⟶ T) [IsOpenImmersion h] (hb : b = h ≫ a) : IsOpenImmersion (E.pullbackMap h hb) :=
+    (h : U ⟶ T) [AlgebraicGeometry.IsOpenImmersion h] (hb : b = h ≫ a) : AlgebraicGeometry.IsOpenImmersion (E.pullbackMap h hb) :=
   MorphismProperty.of_isPullback (E.isPullback_pullbackMap h hb).flip ‹_›
 
 /-! ### Base change of a morphism of pulled-back families -/
@@ -214,7 +216,7 @@ end PointedFamily
 
 namespace Comparison
 
-variable {S S' T U V : Scheme.{u}} {E : PointedFamily S} {E' : PointedFamily S'}
+variable {S S' T U V : AlgebraicGeometry.Scheme.{u}} {E : PointedFamily S} {E' : PointedFamily S'}
 
 /-- The inverse isomorphism of a triple is a morphism over the test scheme. -/
 theorem iso_inv_map (x : Comparison E E' T) :
@@ -299,19 +301,19 @@ end Comparison
 
 namespace PointedFamily
 
-variable {S T Z : Scheme.{u}} (E : PointedFamily S) {a : T ⟶ S} (𝒰 : T.OpenCover)
+variable {S T Z : AlgebraicGeometry.Scheme.{u}} (E : PointedFamily S) {a : T ⟶ S} (𝒰 : T.OpenCover)
   {b : ∀ i, 𝒰.X i ⟶ S} (hb : ∀ i, b i = 𝒰.f i ≫ a)
 
 /-- The open cover of `E ×_{S,a} T` by the pulled-back families `E ×_{S,bᵢ} Uᵢ` over the members
 `Uᵢ ⟶ T` of an open cover of `T`. -/
 def pullbackCover : (E.pullback a).total.OpenCover :=
-  Scheme.Cover.mkOfCovers 𝒰.I₀ (fun i => (E.pullback (b i)).total)
+  AlgebraicGeometry.Scheme.Cover.mkOfCovers 𝒰.I₀ (fun i => (E.pullback (b i)).total)
     (fun i => E.pullbackMap (𝒰.f i) (hb i)) (fun z => by
       obtain ⟨i, y, hy⟩ := 𝒰.exists_eq (Limits.pullback.snd E.map a z)
-      obtain ⟨w, hw, -⟩ := Scheme.Pullback.exists_preimage_pullback
+      obtain ⟨w, hw, -⟩ := AlgebraicGeometry.Scheme.Pullback.exists_preimage_pullback
         (f := Limits.pullback.snd E.map a) (g := 𝒰.f i) z y hy.symm
       refine ⟨i, (E.isPullback_pullbackMap (𝒰.f i) (hb i)).isoPullback.inv w, ?_⟩
-      rw [← Scheme.Hom.comp_apply, IsPullback.isoPullback_inv_fst, hw])
+      rw [← AlgebraicGeometry.Scheme.Hom.comp_apply, IsPullback.isoPullback_inv_fst, hw])
 
 /-- The `i`-th member of `PointedFamily.pullbackCover` is `E ×_{S,bᵢ} Uᵢ`. -/
 @[simp]
@@ -330,12 +332,12 @@ over the members of an open cover of `T`. -/
 theorem hom_ext_of_cover {g₁ g₂ : (E.pullback a).total ⟶ Z}
     (h : ∀ i, E.pullbackMap (𝒰.f i) (hb i) ≫ g₁ = E.pullbackMap (𝒰.f i) (hb i) ≫ g₂) :
     g₁ = g₂ :=
-  Scheme.Cover.hom_ext (E.pullbackCover 𝒰 hb) _ _ h
+  AlgebraicGeometry.Scheme.Cover.hom_ext (E.pullbackCover 𝒰 hb) _ _ h
 
 /-- The compatibility condition for glueing morphisms out of pulled-back families: on every test
 scheme mapping to two members of the cover compatibly, the two restrictions agree. -/
 def CoverCompatible (g : ∀ i, (E.pullback (b i)).total ⟶ Z) : Prop :=
-  ∀ (i j : 𝒰.I₀) (Y : Scheme.{u}) (p : Y ⟶ 𝒰.X i) (q : Y ⟶ 𝒰.X j) (c : Y ⟶ S)
+  ∀ (i j : 𝒰.I₀) (Y : AlgebraicGeometry.Scheme.{u}) (p : Y ⟶ 𝒰.X i) (q : Y ⟶ 𝒰.X j) (c : Y ⟶ S)
     (hp : c = p ≫ b i) (hq : c = q ≫ b j), p ≫ 𝒰.f i = q ≫ 𝒰.f j →
       E.pullbackMap p hp ≫ g i = E.pullbackMap q hq ≫ g j
 
@@ -360,7 +362,7 @@ include hb in
 into a morphism out of `E ×_{S,a} T`. -/
 def glueHom (g : ∀ i, (E.pullback (b i)).total ⟶ Z) (hg : E.CoverCompatible 𝒰 g) :
     (E.pullback a).total ⟶ Z :=
-  Scheme.Cover.glueMorphisms (E.pullbackCover 𝒰 hb) g (fun (i j : 𝒰.I₀) => by
+  AlgebraicGeometry.Scheme.Cover.glueMorphisms (E.pullbackCover 𝒰 hb) g (fun (i j : 𝒰.I₀) => by
     have hq : Limits.pullback.fst (𝒰.f i) (𝒰.f j) ≫ b i =
         Limits.pullback.snd (𝒰.f i) (𝒰.f j) ≫ b j := by
       rw [hb, hb, Limits.pullback.condition_assoc]
@@ -388,19 +390,19 @@ def glueHom (g : ∀ i, (E.pullback (b i)).total ⟶ Z) (hg : E.CoverCompatible 
 theorem pullbackMap_glueHom (g : ∀ i, (E.pullback (b i)).total ⟶ Z)
     (hg : E.CoverCompatible 𝒰 g) (i : 𝒰.I₀) :
     E.pullbackMap (𝒰.f i) (hb i) ≫ E.glueHom 𝒰 hb g hg = g i :=
-  Scheme.Cover.ι_glueMorphisms (E.pullbackCover 𝒰 hb) g _ i
+  AlgebraicGeometry.Scheme.Cover.ι_glueMorphisms (E.pullbackCover 𝒰 hb) g _ i
 
 end PointedFamily
 
 /-! ### The functor of triples -/
 
-variable {S S' : Scheme.{u}}
+variable {S S' : AlgebraicGeometry.Scheme.{u}}
 
 /-- The functor `Sch^{opp} → Sets` sending a scheme `T` to the triples `(a, a', α)` of Tag 072L,
 with base change of triples as its action on morphisms. -/
 @[simps obj]
 def comparisonFunctor (E : PointedFamily S) (E' : PointedFamily S') :
-    Scheme.{u}ᵒᵖ ⥤ Type u where
+    AlgebraicGeometry.Scheme.{u}ᵒᵖ ⥤ Type u where
   obj T := Comparison E E' T.unop
   map h := ↾fun x => x.baseChange h.unop
   map_id T := by
@@ -413,21 +415,21 @@ def comparisonFunctor (E : PointedFamily S) (E' : PointedFamily S') :
 /-- The functor of triples sends `h : U ⟶ T` to base change of triples along `h`. -/
 @[simp]
 theorem comparisonFunctor_map_apply (E : PointedFamily S) (E' : PointedFamily S')
-    {T U : Scheme.{u}} (h : U ⟶ T) (x : Comparison E E' T) :
+    {T U : AlgebraicGeometry.Scheme.{u}} (h : U ⟶ T) (x : Comparison E E' T) :
     (comparisonFunctor E E').map h.op x = x.baseChange h :=
   rfl
 
 /-- A scheme represents the triples in the sense of `RepresentsComparisons` exactly when it
 represents the functor of triples. -/
 def RepresentsComparisons.representableBy {E : PointedFamily S} {E' : PointedFamily S'}
-    {P : Scheme.{u}} (r : RepresentsComparisons E E' P) :
+    {P : AlgebraicGeometry.Scheme.{u}} (r : RepresentsComparisons E E' P) :
     (comparisonFunctor E E').RepresentableBy P where
   homEquiv {T} := r.homEquiv T
   homEquiv_comp f g := (r.naturality f g).eq_baseChange
 
 /-- A representing object of the functor of triples is a fibre product `S ×_{𝓜₁,₁} S'`. -/
 def representsComparisonsOfRepresentableBy {E : PointedFamily S} {E' : PointedFamily S'}
-    {P : Scheme.{u}} (r : (comparisonFunctor E E').RepresentableBy P) :
+    {P : AlgebraicGeometry.Scheme.{u}} (r : (comparisonFunctor E E').RepresentableBy P) :
     RepresentsComparisons E E' P where
   homEquiv T := r.homEquiv
   naturality h g := by
@@ -439,7 +441,7 @@ def representsComparisonsOfRepresentableBy {E : PointedFamily S} {E' : PointedFa
 
 namespace Comparison
 
-variable {T U : Scheme.{u}} {E : PointedFamily S} {E' : PointedFamily S'}
+variable {T U : AlgebraicGeometry.Scheme.{u}} {E : PointedFamily S} {E' : PointedFamily S'}
 
 /-- The isomorphism of a triple lies over the test scheme, in the form of the second projections
 of the two pulled-back families. -/
@@ -474,7 +476,7 @@ variable {𝒰 : T.OpenCover}
 /-- A family of triples over the members of an open cover of `T` is compatible when any two of
 them agree on every test scheme mapping compatibly to the two members. -/
 def CoverCompatible (𝒰 : T.OpenCover) (x : ∀ i, Comparison E E' (𝒰.X i)) : Prop :=
-  ∀ (i j : 𝒰.I₀) (Y : Scheme.{u}) (p : Y ⟶ 𝒰.X i) (q : Y ⟶ 𝒰.X j), p ≫ 𝒰.f i = q ≫ 𝒰.f j →
+  ∀ (i j : 𝒰.I₀) (Y : AlgebraicGeometry.Scheme.{u}) (p : Y ⟶ 𝒰.X i) (q : Y ⟶ 𝒰.X j), p ≫ 𝒰.f i = q ≫ 𝒰.f j →
     (x i).baseChange p = (x j).baseChange q
 
 namespace CoverCompatible
@@ -522,7 +524,7 @@ def invFamily (i : 𝒰.I₀) : (E'.pullback (x i).snd).total ⟶ (E.pullback hx
 
 /-- A member of a compatible family is a base change of the base change of another member. -/
 private theorem isBaseChange_baseChange_of_eq (h : CoverCompatible 𝒰 x) (i j : 𝒰.I₀)
-    {Y : Scheme.{u}} (p : Y ⟶ 𝒰.X i) (q : Y ⟶ 𝒰.X j) (hpq : p ≫ 𝒰.f i = q ≫ 𝒰.f j) :
+    {Y : AlgebraicGeometry.Scheme.{u}} (p : Y ⟶ 𝒰.X i) (q : Y ⟶ 𝒰.X j) (hpq : p ≫ 𝒰.f i = q ≫ 𝒰.f j) :
     (x j).IsBaseChange q ((x i).baseChange p) := by
   rw [h i j Y p q hpq]
   exact isBaseChange_baseChange (x j) q
@@ -637,7 +639,7 @@ end Comparison
 
 /-- The functor of triples satisfies the sheaf condition for every open cover. -/
 theorem comparisonFunctor_isSheafFor (E : PointedFamily S) (E' : PointedFamily S')
-    {T : Scheme.{u}} (𝒰 : T.OpenCover) :
+    {T : AlgebraicGeometry.Scheme.{u}} (𝒰 : T.OpenCover) :
     Presieve.IsSheafFor (comparisonFunctor E E') 𝒰.presieve₀ := by
   rw [PreZeroHypercover.presieve₀, Presieve.isSheafFor_arrows_iff]
   intro x hx
@@ -647,7 +649,7 @@ theorem comparisonFunctor_isSheafFor (E : PointedFamily S) (E' : PointedFamily S
 /-- **The functor of triples is a sheaf for the Zariski topology.** Triples over the members of
 an open cover of a test scheme which agree on overlaps glue to a unique triple. -/
 theorem comparisonFunctor_isSheaf (E : PointedFamily S) (E' : PointedFamily S') :
-    Presheaf.IsSheaf Scheme.zariskiTopology (comparisonFunctor E E') := by
+    Presheaf.IsSheaf AlgebraicGeometry.Scheme.zariskiTopology (comparisonFunctor E E') := by
   rw [isSheaf_iff_isSheaf_of_type]
   apply (Precoverage.isSheaf_toGrothendieck_iff_of_isStableUnderBaseChange _).mpr
   intro T R hR
@@ -658,7 +660,7 @@ theorem comparisonFunctor_isSheaf (E : PointedFamily S) (E' : PointedFamily S') 
 
 namespace Comparison
 
-variable {T : Scheme.{u}} {E : PointedFamily S} {E' : PointedFamily S'}
+variable {T : AlgebraicGeometry.Scheme.{u}} {E : PointedFamily S} {E' : PointedFamily S'}
 
 /-- Two triples over `T` are equal as soon as their base changes to the members of an open cover
 of `T` are. -/
@@ -672,18 +674,18 @@ end Comparison
 
 section Affine
 
-variable {E : PointedFamily S} {E' : PointedFamily S'} {P : Scheme.{u}}
-  (c : ∀ T : Scheme.{u}, (T ⟶ P) → Comparison E E' T)
-  (hc : ∀ {T U : Scheme.{u}} (h : U ⟶ T) (g : T ⟶ P), (c T g).IsBaseChange h (c U (h ≫ g)))
+variable {E : PointedFamily S} {E' : PointedFamily S'} {P : AlgebraicGeometry.Scheme.{u}}
+  (c : ∀ T : AlgebraicGeometry.Scheme.{u}, (T ⟶ P) → Comparison E E' T)
+  (hc : ∀ {T U : AlgebraicGeometry.Scheme.{u}} (h : U ⟶ T) (g : T ⟶ P), (c T g).IsBaseChange h (c U (h ≫ g)))
 
 include hc in
 /-- A family of maps from `T`-points of `P` to triples, natural in `T` and injective on affine
 schemes, is injective on every scheme. -/
 theorem injective_of_bijective_affine
-    (hbij : ∀ R : CommRingCat.{u}, Function.Bijective (c (Spec R))) (T : Scheme.{u}) :
+    (hbij : ∀ R : CommRingCat.{u}, Function.Bijective (c (AlgebraicGeometry.Spec R))) (T : AlgebraicGeometry.Scheme.{u}) :
     Function.Injective (c T) := by
   intro g₁ g₂ hg
-  refine Scheme.Cover.hom_ext T.affineCover _ _ fun i => (hbij _).1 ?_
+  refine AlgebraicGeometry.Scheme.Cover.hom_ext T.affineCover _ _ fun i => (hbij _).1 ?_
   have e₁ := (hc (T.affineCover.f i) g₁).eq_baseChange
   have e₂ := (hc (T.affineCover.f i) g₂).eq_baseChange
   rw [hg] at e₁
@@ -694,7 +696,7 @@ theorem injective_of_bijective_affine
 makes `P` a fibre product `S ×_{𝓜₁,₁} S'`: the functor of triples is a Zariski sheaf, so both
 injectivity and surjectivity pass from the members of an affine open cover to `T`. -/
 def representsComparisons_of_bijective_affine
-    (hbij : ∀ R : CommRingCat.{u}, Function.Bijective (c (Spec R))) :
+    (hbij : ∀ R : CommRingCat.{u}, Function.Bijective (c (AlgebraicGeometry.Spec R))) :
     RepresentsComparisons E E' P where
   homEquiv T := Equiv.ofBijective (c T) ⟨injective_of_bijective_affine c hc hbij T, by
     intro x
@@ -717,14 +719,14 @@ def representsComparisons_of_bijective_affine
       rw [Limits.pullback.condition]
     refine ⟨𝒰.glueMorphisms g hglue, Comparison.eq_of_baseChange_cover 𝒰 fun i => ?_⟩
     refine (hc (𝒰.f i) _).eq_baseChange.symm.trans ?_
-    have := congrArg (c _) (Scheme.Cover.ι_glueMorphisms 𝒰 g hglue i)
+    have := congrArg (c _) (AlgebraicGeometry.Scheme.Cover.ι_glueMorphisms 𝒰 g hglue i)
     exact this.trans (hg i)⟩
   naturality h g := hc h g
 
 /-- The bijection of `representsComparisons_of_bijective_affine` is the given family of maps. -/
 @[simp]
 theorem representsComparisons_of_bijective_affine_homEquiv
-    (hbij : ∀ R : CommRingCat.{u}, Function.Bijective (c (Spec R))) (T : Scheme.{u})
+    (hbij : ∀ R : CommRingCat.{u}, Function.Bijective (c (AlgebraicGeometry.Spec R))) (T : AlgebraicGeometry.Scheme.{u})
     (g : T ⟶ P) :
     (representsComparisons_of_bijective_affine c hc hbij).homEquiv T g = c T g :=
   rfl
@@ -733,7 +735,7 @@ end Affine
 
 namespace RepresentsComparisons
 
-variable {E : PointedFamily S} {E' : PointedFamily S'} {P₁ P₂ : Scheme.{u}}
+variable {E : PointedFamily S} {E' : PointedFamily S'} {P₁ P₂ : AlgebraicGeometry.Scheme.{u}}
   (r₁ : RepresentsComparisons E E' P₁) (r₂ : RepresentsComparisons E E' P₂)
 
 /-- **A fibre product over `𝓜₁,₁` is unique up to unique isomorphism**: the isomorphism of two
@@ -765,17 +767,17 @@ end RepresentsComparisons
 
 section RestrictSnd
 
-variable {S₀' T V : Scheme.{u}} {E : PointedFamily S} {E' : PointedFamily S'}
+variable {S₀' T V : AlgebraicGeometry.Scheme.{u}} {E : PointedFamily S} {E' : PointedFamily S'}
 
 /-- A point of an open subscheme maps into the open. -/
-private theorem opens_ι_apply_mem {X : Scheme.{u}} (U : X.Opens) (t : U) :
+private theorem opens_ι_apply_mem {X : AlgebraicGeometry.Scheme.{u}} (U : X.Opens) (t : U) :
     U.ι t ∈ (U : Set X) :=
-  (Scheme.Opens.range_ι U).subset (Set.mem_range_self t)
+  (AlgebraicGeometry.Scheme.Opens.range_ι U).subset (Set.mem_range_self t)
 
 /-- If `f ≫ U.ι = k ≫ g`, then `g` maps the image of `k` into the open `U`. -/
-private theorem apply_mem_of_comp_ι_eq {X Y Z : Scheme.{u}} {U : Z.Opens} {f : X ⟶ U}
+private theorem apply_mem_of_comp_ι_eq {X Y Z : AlgebraicGeometry.Scheme.{u}} {U : Z.Opens} {f : X ⟶ U}
     {k : X ⟶ Y} {g : Y ⟶ Z} (h : f ≫ U.ι = k ≫ g) (t : X) : g (k t) ∈ (U : Set Z) := by
-  rw [← Scheme.Hom.comp_apply, ← h, Scheme.Hom.comp_apply]
+  rw [← AlgebraicGeometry.Scheme.Hom.comp_apply, ← h, AlgebraicGeometry.Scheme.Hom.comp_apply]
   exact opens_ι_apply_mem U _
 
 namespace Comparison
@@ -860,7 +862,7 @@ end Comparison
 
 namespace RepresentsComparisons
 
-variable {P : Scheme.{u}} (r : RepresentsComparisons E E' P) (U : S'.Opens)
+variable {P : AlgebraicGeometry.Scheme.{u}} (r : RepresentsComparisons E E' P) (U : S'.Opens)
 
 /-- The open of a fibre product `P` over which its second projection lands in `U`. -/
 abbrev restrictSndOpen : P.Opens :=
@@ -868,22 +870,22 @@ abbrev restrictSndOpen : P.Opens :=
 
 /-- For a `T`-point `g` of `restrictSndOpen U`, the second morphism of the triple classified by
 `g` followed by the inclusion factors through `U` via the restricted second projection. -/
-theorem snd_homEquiv_comp_ι {T : Scheme.{u}} (g : T ⟶ r.restrictSndOpen U) :
+theorem snd_homEquiv_comp_ι {T : AlgebraicGeometry.Scheme.{u}} (g : T ⟶ r.restrictSndOpen U) :
     (r.homEquiv T (g ≫ (r.restrictSndOpen U).ι)).snd =
       (g ≫ ((r.homEquiv P (𝟙 P)).snd ∣_ U)) ≫ U.ι := by
-  rw [r.snd_homEquiv, Category.assoc, Category.assoc, morphismRestrict_ι]
+  rw [r.snd_homEquiv, Category.assoc, Category.assoc, AlgebraicGeometry.morphismRestrict_ι]
 
 /-- The `T`-point of `P` classifying the triple underlying a triple of `(E, E'|_U)` lands in
 `restrictSndOpen U`. -/
-theorem range_homEquiv_symm_toRestrictSnd {T : Scheme.{u}}
+theorem range_homEquiv_symm_toRestrictSnd {T : AlgebraicGeometry.Scheme.{u}}
     (x : Comparison E (E'.pullback U.ι) T) :
     Set.range ((r.homEquiv T).symm (Comparison.toRestrictSnd U.ι x)) ⊆
       Set.range (r.restrictSndOpen U).ι := by
-  rw [Scheme.Opens.range_ι]
+  rw [AlgebraicGeometry.Scheme.Opens.range_ι]
   rintro _ ⟨t, rfl⟩
   change (r.homEquiv P (𝟙 P)).snd _ ∈ U
-  rw [← Scheme.Hom.comp_apply, ← r.snd_homEquiv, Equiv.apply_symm_apply,
-    Comparison.toRestrictSnd_snd, Scheme.Hom.comp_apply]
+  rw [← AlgebraicGeometry.Scheme.Hom.comp_apply, ← r.snd_homEquiv, Equiv.apply_symm_apply,
+    Comparison.toRestrictSnd_snd, AlgebraicGeometry.Scheme.Hom.comp_apply]
   exact opens_ι_apply_mem U _
 
 /-- **Restricting the second family to an open of its base restricts the fibre product to an
@@ -893,20 +895,20 @@ def restrictSnd : RepresentsComparisons E (E'.pullback U.ι) (r.restrictSndOpen 
   homEquiv T :=
     { toFun g := Comparison.ofRestrictSnd U.ι (g ≫ ((r.homEquiv P (𝟙 P)).snd ∣_ U))
         (r.homEquiv T (g ≫ (r.restrictSndOpen U).ι)) (r.snd_homEquiv_comp_ι U g)
-      invFun x := IsOpenImmersion.lift (r.restrictSndOpen U).ι
+      invFun x := AlgebraicGeometry.IsOpenImmersion.lift (r.restrictSndOpen U).ι
         ((r.homEquiv T).symm (Comparison.toRestrictSnd U.ι x))
         (r.range_homEquiv_symm_toRestrictSnd U x)
       left_inv g := by
         apply (cancel_mono (r.restrictSndOpen U).ι).1
-        rw [IsOpenImmersion.lift_fac, Comparison.toRestrictSnd_ofRestrictSnd,
+        rw [AlgebraicGeometry.IsOpenImmersion.lift_fac, Comparison.toRestrictSnd_ofRestrictSnd,
           Equiv.symm_apply_apply]
       right_inv x := by
-        have hy : r.homEquiv T (IsOpenImmersion.lift (r.restrictSndOpen U).ι
+        have hy : r.homEquiv T (AlgebraicGeometry.IsOpenImmersion.lift (r.restrictSndOpen U).ι
             ((r.homEquiv T).symm (Comparison.toRestrictSnd U.ι x))
             (r.range_homEquiv_symm_toRestrictSnd U x) ≫ (r.restrictSndOpen U).ι) =
             Comparison.toRestrictSnd U.ι x := by
-          rw [IsOpenImmersion.lift_fac, Equiv.apply_symm_apply]
-        have ha : IsOpenImmersion.lift (r.restrictSndOpen U).ι
+          rw [AlgebraicGeometry.IsOpenImmersion.lift_fac, Equiv.apply_symm_apply]
+        have ha : AlgebraicGeometry.IsOpenImmersion.lift (r.restrictSndOpen U).ι
             ((r.homEquiv T).symm (Comparison.toRestrictSnd U.ι x))
             (r.range_homEquiv_symm_toRestrictSnd U x) ≫ ((r.homEquiv P (𝟙 P)).snd ∣_ U) =
             x.snd := by
@@ -955,7 +957,7 @@ end RestrictSnd
 
 section Restrict
 
-variable {S₀ S₀' T V : Scheme.{u}} {E : PointedFamily S} {E' : PointedFamily S'}
+variable {S₀ S₀' T V : AlgebraicGeometry.Scheme.{u}} {E : PointedFamily S} {E' : PointedFamily S'}
 
 namespace Comparison
 
@@ -987,7 +989,7 @@ theorem toRestrict_injective (c : S₀ ⟶ S) (c' : S₀' ⟶ S') [Mono c] [Mono
 
 end Comparison
 
-variable {U : S.Opens} {U' : S'.Opens} {P : Scheme.{u}}
+variable {U : S.Opens} {U' : S'.Opens} {P : AlgebraicGeometry.Scheme.{u}}
   (r : RepresentsComparisons (E.pullback U.ι) (E'.pullback U'.ι) P)
 
 /-- The morphism from the functor of points of a fibre product of the restricted families
@@ -1001,7 +1003,7 @@ def restrictChart : yoneda.obj P ⟶ comparisonFunctor E E' where
 
 /-- The chart `restrictChart r` sends a `T`-point of `P` to the triple of `(E, E')` underlying
 the triple of restricted families it classifies. -/
-theorem restrictChart_app_apply {T : Scheme.{u}} (g : T ⟶ P) :
+theorem restrictChart_app_apply {T : AlgebraicGeometry.Scheme.{u}} (g : T ⟶ P) :
     (restrictChart r).app (op T) g = Comparison.toRestrict U.ι U'.ι (r.homEquiv T g) :=
   rfl
 
@@ -1023,26 +1025,26 @@ theorem mem_restrictLocus (t : (x.restrictLocus U U').toScheme) :
 /-- On `restrictLocus`, the first morphism of the triple lands in `U`. -/
 theorem range_restrictLocus_fst :
     Set.range ((x.restrictLocus U U').ι ≫ x.fst) ⊆ Set.range U.ι := by
-  rw [Scheme.Opens.range_ι]
+  rw [AlgebraicGeometry.Scheme.Opens.range_ι]
   rintro _ ⟨t, rfl⟩
-  rw [Scheme.Hom.comp_apply]
+  rw [AlgebraicGeometry.Scheme.Hom.comp_apply]
   exact (x.mem_restrictLocus t).1
 
 /-- On `restrictLocus`, the second morphism of the triple lands in `U'`. -/
 theorem range_restrictLocus_snd :
     Set.range ((x.restrictLocus U U').ι ≫ x.snd) ⊆ Set.range U'.ι := by
-  rw [Scheme.Opens.range_ι]
+  rw [AlgebraicGeometry.Scheme.Opens.range_ι]
   rintro _ ⟨t, rfl⟩
-  rw [Scheme.Hom.comp_apply]
+  rw [AlgebraicGeometry.Scheme.Hom.comp_apply]
   exact (x.mem_restrictLocus t).2
 
 /-- The triple of restricted families over `restrictLocus` underlying a triple of `(E, E')`. -/
 def restrictTo : Comparison (E.pullback U.ι) (E'.pullback U'.ι) (x.restrictLocus U U') :=
   ofRestrict U.ι U'.ι
-    (IsOpenImmersion.lift U.ι _ x.range_restrictLocus_fst)
-    (IsOpenImmersion.lift U'.ι _ x.range_restrictLocus_snd)
-    (x.baseChange (x.restrictLocus U U').ι) (IsOpenImmersion.lift_fac _ _ _).symm
-    (IsOpenImmersion.lift_fac _ _ _).symm
+    (AlgebraicGeometry.IsOpenImmersion.lift U.ι _ x.range_restrictLocus_fst)
+    (AlgebraicGeometry.IsOpenImmersion.lift U'.ι _ x.range_restrictLocus_snd)
+    (x.baseChange (x.restrictLocus U U').ι) (AlgebraicGeometry.IsOpenImmersion.lift_fac _ _ _).symm
+    (AlgebraicGeometry.IsOpenImmersion.lift_fac _ _ _).symm
 
 /-- The triple underlying `Comparison.restrictTo` is the base change of `x` to `restrictLocus`. -/
 theorem toRestrict_restrictTo :
@@ -1054,12 +1056,12 @@ end Comparison
 
 /-- The chart point: the morphism from `restrictLocus` to the fibre product of the restricted
 families classifying `Comparison.restrictTo`. -/
-def chartPoint {T : Scheme.{u}} (x : Comparison E E' T) : (x.restrictLocus U U').toScheme ⟶ P :=
+def chartPoint {T : AlgebraicGeometry.Scheme.{u}} (x : Comparison E E' T) : (x.restrictLocus U U').toScheme ⟶ P :=
   (r.homEquiv _).symm x.restrictTo
 
 /-- For `t : T' ⟶ restrictLocus`, the triple of `(E, E')` underlying the triple classified by
 `t ≫ chartPoint r x` is the base change of `x` along `t` followed by the inclusion. -/
-theorem toRestrict_homEquiv_comp_chartPoint {T T' : Scheme.{u}} (x : Comparison E E' T)
+theorem toRestrict_homEquiv_comp_chartPoint {T T' : AlgebraicGeometry.Scheme.{u}} (x : Comparison E E' T)
     (t : T' ⟶ x.restrictLocus U U') :
     Comparison.toRestrict U.ι U'.ι (r.homEquiv T' (t ≫ chartPoint r x)) =
       x.baseChange (t ≫ (x.restrictLocus U U').ι) := by
@@ -1070,7 +1072,7 @@ theorem toRestrict_homEquiv_comp_chartPoint {T T' : Scheme.{u}} (x : Comparison 
 /-- **The triples of the restricted families form an open subfunctor.**  The chart
 `restrictChart r` is a relatively representable open immersion of presheaves: its pullback along
 a triple `x` over `T` is represented by the open `restrictLocus` of `T`. -/
-theorem isOpenImmersion_restrictChart : IsOpenImmersion.presheaf (restrictChart r) := by
+theorem isOpenImmersion_restrictChart : AlgebraicGeometry.IsOpenImmersion.presheaf (restrictChart r) := by
   apply MorphismProperty.relative.of_exists
   intro T g
   obtain ⟨x, rfl⟩ := yonedaEquiv.symm.surjective g
@@ -1089,17 +1091,17 @@ theorem isOpenImmersion_restrictChart : IsOpenImmersion.presheaf (restrictChart 
     have hfst : (r.homEquiv T'.unop p).fst ≫ U.ι = k ≫ x.fst := congrArg Comparison.fst hpk
     have hsnd : (r.homEquiv T'.unop p).snd ≫ U'.ι = k ≫ x.snd := congrArg Comparison.snd hpk
     have hk : Set.range k ⊆ Set.range (x.restrictLocus U U').ι := by
-      rw [Scheme.Opens.range_ι]
+      rw [AlgebraicGeometry.Scheme.Opens.range_ι]
       rintro _ ⟨t, rfl⟩
       refine ⟨?_, ?_⟩
       · exact apply_mem_of_comp_ι_eq hfst t
       · exact apply_mem_of_comp_ι_eq hsnd t
-    refine ⟨IsOpenImmersion.lift _ k hk, ?_, IsOpenImmersion.lift_fac _ _ _⟩
-    change IsOpenImmersion.lift _ k hk ≫ chartPoint r x = p
+    refine ⟨AlgebraicGeometry.IsOpenImmersion.lift _ k hk, ?_, AlgebraicGeometry.IsOpenImmersion.lift_fac _ _ _⟩
+    change AlgebraicGeometry.IsOpenImmersion.lift _ k hk ≫ chartPoint r x = p
     apply (r.homEquiv T'.unop).injective
     apply Comparison.toRestrict_injective U.ι U'.ι
     refine (toRestrict_homEquiv_comp_chartPoint r x _).trans ?_
-    rw [IsOpenImmersion.lift_fac, hpk]
+    rw [AlgebraicGeometry.IsOpenImmersion.lift_fac, hpk]
 
 end Restrict
 
@@ -1108,14 +1110,14 @@ end Restrict
 section Glue
 
 variable {ι ι' : Type u} {E : PointedFamily S} {E' : PointedFamily S'}
-  {U : ι → S.Opens} {U' : ι' → S'.Opens} {P : ι → ι' → Scheme.{u}}
+  {U : ι → S.Opens} {U' : ι' → S'.Opens} {P : ι → ι' → AlgebraicGeometry.Scheme.{u}}
   (r : ∀ i j, RepresentsComparisons (E.pullback (U i).ι) (E'.pullback (U' j).ι) (P i j))
 
 /-- If the opens `Uᵢ` cover `S` and the opens `U'ⱼ` cover `S'`, the charts `restrictChart` of
 all pairs `(i, j)` are jointly locally surjective onto the functor of triples for the Zariski
 topology. -/
 theorem restrictChart_isLocallySurjective (hU : ⨆ i, U i = ⊤) (hU' : ⨆ j, U' j = ⊤) :
-    Presheaf.IsLocallySurjective Scheme.zariskiTopology
+    Presheaf.IsLocallySurjective AlgebraicGeometry.Scheme.zariskiTopology
       (Sigma.desc fun k : ι × ι' => restrictChart (r k.1 k.2)) := by
   constructor
   intro T (x : Comparison E E' T)
@@ -1126,7 +1128,7 @@ theorem restrictChart_isLocallySurjective (hU : ⨆ i, U i = ⊤) (hU' : ⨆ j, 
     obtain ⟨i, hi⟩ := TopologicalSpace.Opens.mem_iSup.1 (hU ▸ trivial : x.fst t ∈ ⨆ i, U i)
     obtain ⟨j, hj⟩ := TopologicalSpace.Opens.mem_iSup.1 (hU' ▸ trivial : x.snd t ∈ ⨆ j, U' j)
     exact TopologicalSpace.Opens.mem_iSup.2 ⟨(i, j), hi, hj⟩
-  apply Scheme.zariskiTopology.superset_covering _
+  apply AlgebraicGeometry.Scheme.zariskiTopology.superset_covering _
     (T.openCoverOfIsOpenCover W hW).mem_grothendieckTopology
   rw [Sieve.ofArrows, Sieve.generate_le_iff]
   rintro V g ⟨k⟩
@@ -1144,12 +1146,12 @@ covered by opens `Uᵢ` and `U'ⱼ` such that for every pair `(i, j)` the restri
 product `S ×_{𝓜₁,₁} S'`, glued from the `Uᵢ ×_{𝓜₁,₁} U'ⱼ`. -/
 theorem exists_representsComparisons_of_openCover (E : PointedFamily S) (E' : PointedFamily S')
     (U : ι → S.Opens) (hU : ⨆ i, U i = ⊤) (U' : ι' → S'.Opens) (hU' : ⨆ j, U' j = ⊤)
-    (h : ∀ i j, ∃ P : Scheme.{u},
+    (h : ∀ i j, ∃ P : AlgebraicGeometry.Scheme.{u},
       Nonempty (RepresentsComparisons (E.pullback (U i).ι) (E'.pullback (U' j).ι) P)) :
-    ∃ P : Scheme.{u}, Nonempty (RepresentsComparisons E E' P) := by
+    ∃ P : AlgebraicGeometry.Scheme.{u}, Nonempty (RepresentsComparisons E E' P) := by
   choose P r using h
   have := restrictChart_isLocallySurjective (fun i j => (r i j).some) hU hU'
-  obtain ⟨X, ⟨R⟩⟩ := (Scheme.LocalRepresentability.isRepresentable
+  obtain ⟨X, ⟨R⟩⟩ := (AlgebraicGeometry.Scheme.LocalRepresentability.isRepresentable
     (F := ⟨comparisonFunctor E E', comparisonFunctor_isSheaf E E'⟩)
     (f := fun k : ι × ι' => restrictChart (r k.1 k.2).some)
     (fun k => isOpenImmersion_restrictChart _)).has_representation
@@ -1160,3 +1162,4 @@ end Glue
 end AlgebraicGeometry.ModuliEllipticCurves
 
 end
+end Stacks

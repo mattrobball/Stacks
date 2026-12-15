@@ -125,8 +125,8 @@ end ProjMapRange
 
 /-- **The open immersion `j : Spec_X(Sym(ℰ)) ⟶ 𝐏(ℰ ⊕ 𝒪_X)`** of the vector bundle into its
 projective completion, glued from the charts `Stacks.ProjectiveCompletion.chartToCompletion`. -/
-def toCompletion : Scheme.Modules.vectorBundle X E ⟶ projectiveCompletion E :=
-  colimit.desc (relativeSpecGluingData (Scheme.Modules.symmetricAlgebraSheaf X E)).functor
+def toCompletion : AlgebraicGeometry.Scheme.Modules.vectorBundle X E ⟶ projectiveCompletion E :=
+  colimit.desc (relativeSpecGluingData (AlgebraicGeometry.Scheme.Modules.symmetricAlgebraSheaf X E)).functor
     { pt := projectiveCompletion E
       ι :=
         { app := fun U => chartToCompletion (E := E) (U := (U : X.affineOpens).val) U.property
@@ -139,14 +139,14 @@ def toCompletion : Scheme.Modules.vectorBundle X E ⟶ projectiveCompletion E :=
 `Stacks.ProjectiveCompletion.chartToCompletion` over `U`. -/
 @[reassoc]
 theorem ι_toCompletion (U : X.affineOpens) :
-    colimit.ι (relativeSpecGluingData (Scheme.Modules.symmetricAlgebraSheaf X E)).functor U ≫
+    colimit.ι (relativeSpecGluingData (AlgebraicGeometry.Scheme.Modules.symmetricAlgebraSheaf X E)).functor U ≫
         toCompletion E = chartToCompletion (E := E) U.property :=
   colimit.ι_desc _ _
 
 /-- The chart `Spec Γ(U, Sym(ℰ)) ⟶ P` lies over the affine open `U`. -/
 theorem chartToCompletion_comp_projectiveCompletionProj (U : X.affineOpens) :
     chartToCompletion (E := E) U.property ≫ projectiveCompletionProj E =
-      Spec.map ((Scheme.Modules.symmetricAlgebraSheaf X E).hom.hom.app (op U.val)) ≫
+      Spec.map ((AlgebraicGeometry.Scheme.Modules.symmetricAlgebraSheaf X E).hom.hom.app (op U.val)) ≫
         U.property.isoSpec.inv ≫ U.val.ι := by
   have hchart := ((relativeProj (completionAlgebra E)).chart_isPullback U.val U.property).w
   have hring : CommRingCat.ofHom ((GradedRing.projZeroRingHom'
@@ -156,9 +156,9 @@ theorem chartToCompletion_comp_projectiveCompletionProj (U : X.affineOpens) :
       CommRingCat.ofHom
         (R := HomogeneousLocalization.Away ((completionAlgebra E).grading U.val)
           (infinitySection E U.val))
-        (S := ((Scheme.Modules.symmetricAlgebraSheaf X E).right.obj.obj (op U.val) : CommRingCat))
+        (S := ((AlgebraicGeometry.Scheme.Modules.symmetricAlgebraSheaf X E).right.obj.obj (op U.val) : CommRingCat))
         (chartRingEquiv U.property).symm.toRingHom =
-      (Scheme.Modules.symmetricAlgebraSheaf X E).hom.hom.app (op U.val) := by
+      (AlgebraicGeometry.Scheme.Modules.symmetricAlgebraSheaf X E).hom.hom.app (op U.val) := by
     ext r
     change (chartRingEquiv U.property).symm (HomogeneousLocalization.fromZeroRingHom _ _ _) = _
     have hz := Stacks.SymmetricAway.away_mk_zero ((completionAlgebra E).grading U.val)
@@ -179,7 +179,7 @@ theorem chartToCompletion_comp_projectiveCompletionProj (U : X.affineOpens) :
       = Spec.map (CommRingCat.ofHom
             (R := HomogeneousLocalization.Away ((completionAlgebra E).grading U.val)
               (infinitySection E U.val))
-            (S := ((Scheme.Modules.symmetricAlgebraSheaf X E).right.obj.obj (op U.val) :
+            (S := ((AlgebraicGeometry.Scheme.Modules.symmetricAlgebraSheaf X E).right.obj.obj (op U.val) :
               CommRingCat)) (chartRingEquiv U.property).symm.toRingHom) ≫
           Proj.awayι ((completionAlgebra E).grading U.val) (infinitySection E U.val)
             (infinitySection_mem E U.val) one_pos ≫
@@ -191,7 +191,7 @@ theorem chartToCompletion_comp_projectiveCompletionProj (U : X.affineOpens) :
     _ = Spec.map (CommRingCat.ofHom
             (R := HomogeneousLocalization.Away ((completionAlgebra E).grading U.val)
               (infinitySection E U.val))
-            (S := ((Scheme.Modules.symmetricAlgebraSheaf X E).right.obj.obj (op U.val) :
+            (S := ((AlgebraicGeometry.Scheme.Modules.symmetricAlgebraSheaf X E).right.obj.obj (op U.val) :
               CommRingCat)) (chartRingEquiv U.property).symm.toRingHom) ≫
           (Proj.awayι ((completionAlgebra E).grading U.val) (infinitySection E U.val)
             (infinitySection_mem E U.val) one_pos ≫ Proj.toSpecZero _) ≫
@@ -201,19 +201,19 @@ theorem chartToCompletion_comp_projectiveCompletionProj (U : X.affineOpens) :
         rw [hchart]
         simp only [Category.assoc]
         rfl
-    _ = Spec.map ((Scheme.Modules.symmetricAlgebraSheaf X E).hom.hom.app (op U.val)) ≫
+    _ = Spec.map ((AlgebraicGeometry.Scheme.Modules.symmetricAlgebraSheaf X E).hom.hom.app (op U.val)) ≫
           U.property.isoSpec.inv ≫ U.val.ι := by
         have hspec : (Spec.map (CommRingCat.ofHom
               (R := HomogeneousLocalization.Away ((completionAlgebra E).grading U.val)
                 (infinitySection E U.val))
-              (S := ((Scheme.Modules.symmetricAlgebraSheaf X E).right.obj.obj (op U.val) :
+              (S := ((AlgebraicGeometry.Scheme.Modules.symmetricAlgebraSheaf X E).right.obj.obj (op U.val) :
                 CommRingCat)) (chartRingEquiv U.property).symm.toRingHom) ≫
             Spec.map (CommRingCat.ofHom (HomogeneousLocalization.fromZeroRingHom
               ((completionAlgebra E).grading U.val)
                 (Submonoid.powers (infinitySection E U.val))))) ≫
             Spec.map (CommRingCat.ofHom ((GradedRing.projZeroRingHom'
               ((completionAlgebra E).grading U.val)).comp ((completionAlgebra E).strHom U.val))) =
-            Spec.map ((Scheme.Modules.symmetricAlgebraSheaf X E).hom.hom.app (op U.val)) := by
+            Spec.map ((AlgebraicGeometry.Scheme.Modules.symmetricAlgebraSheaf X E).hom.hom.app (op U.val)) := by
           rw [Category.assoc, ← Spec.map_comp, ← Spec.map_comp, Category.assoc]
           exact congrArg Spec.map hring
         rw [Proj.awayι_toSpecZero]
@@ -223,25 +223,25 @@ theorem chartToCompletion_comp_projectiveCompletionProj (U : X.affineOpens) :
 /-- **`j` lies over `X`**: `j ≫ π = p`. -/
 @[reassoc (attr := simp)]
 theorem toCompletion_comp_projectiveCompletionProj :
-    toCompletion E ≫ projectiveCompletionProj E = Scheme.Modules.vectorBundleToBase X E := by
+    toCompletion E ≫ projectiveCompletionProj E = AlgebraicGeometry.Scheme.Modules.vectorBundleToBase X E := by
   refine colimit.hom_ext fun U => ?_
   refine (ι_toCompletion_assoc E U _).trans ?_
   refine (chartToCompletion_comp_projectiveCompletionProj E U).trans ?_
   exact (Category.assoc _ _ _).symm.trans
     (Scheme.Cover.RelativeGluingData.ι_toBase
-      (relativeSpecGluingData (Scheme.Modules.symmetricAlgebraSheaf X E)) U).symm
+      (relativeSpecGluingData (AlgebraicGeometry.Scheme.Modules.symmetricAlgebraSheaf X E)) U).symm
 
 /-! ### `j` is an open immersion -/
 
 /-- The standard open `D₊(T) ≅ Spec Γ(U, Sym(ℰ))` of the chart of the projective completion over
 an affine open `U`. -/
 abbrev chartAway (U : X.affineOpens) :
-    Spec ((Scheme.Modules.symmetricAlgebraSheaf X E).right.obj.obj (op U.val)) ⟶
-      Proj ((completionAlgebra E).grading U.val) :=
+    Spec ((AlgebraicGeometry.Scheme.Modules.symmetricAlgebraSheaf X E).right.obj.obj (op U.val)) ⟶
+      AlgebraicGeometry.Proj ((completionAlgebra E).grading U.val) :=
   Spec.map (CommRingCat.ofHom
       (R := HomogeneousLocalization.Away ((completionAlgebra E).grading U.val)
         (infinitySection E U.val))
-      (S := ((Scheme.Modules.symmetricAlgebraSheaf X E).right.obj.obj (op U.val) : CommRingCat))
+      (S := ((AlgebraicGeometry.Scheme.Modules.symmetricAlgebraSheaf X E).right.obj.obj (op U.val) : CommRingCat))
       (chartRingEquiv U.property).symm.toRingHom) ≫
     Proj.awayι ((completionAlgebra E).grading U.val) (infinitySection E U.val)
       (infinitySection_mem E U.val) one_pos
@@ -252,7 +252,7 @@ instance isIso_chartRingHom (U : X.affineOpens) :
     IsIso (CommRingCat.ofHom
       (R := HomogeneousLocalization.Away ((completionAlgebra E).grading U.val)
         (infinitySection E U.val))
-      (S := ((Scheme.Modules.symmetricAlgebraSheaf X E).right.obj.obj (op U.val) : CommRingCat))
+      (S := ((AlgebraicGeometry.Scheme.Modules.symmetricAlgebraSheaf X E).right.obj.obj (op U.val) : CommRingCat))
       (chartRingEquiv U.property).symm.toRingHom) :=
   (RingEquiv.toCommRingCatIso (chartRingEquiv U.property).symm).isIso_hom
 
@@ -271,7 +271,7 @@ instance isOpenImmersion_completionChart (U : X.Opens) (hU : IsAffineOpen U) :
 bundle as its target. -/
 instance isOpenImmersion_ι_vectorBundle (U : X.directedAffineCover.I₀) :
     IsOpenImmersion (colimit.ι (relativeSpecGluingData
-        (Scheme.Modules.symmetricAlgebraSheaf X E)).functor U) :=
+        (AlgebraicGeometry.Scheme.Modules.symmetricAlgebraSheaf X E)).functor U) :=
   inferInstance
 
 /-- The chart `Spec Γ(U, Sym(ℰ)) ⟶ 𝐏(ℰ ⊕ 𝒪_X)` is the standard open `D₊(T)` followed by the
@@ -286,11 +286,11 @@ theorem chartToCompletion_eq (U : X.affineOpens) :
 over `U` met with the image of `j`: **over `U`, `j` is the standard open `D₊(T)` of the chart.** -/
 theorem isPullback_toCompletion (U : X.directedAffineCover.I₀) :
     IsPullback (colimit.ι (relativeSpecGluingData
-        (Scheme.Modules.symmetricAlgebraSheaf X E)).functor U)
+        (AlgebraicGeometry.Scheme.Modules.symmetricAlgebraSheaf X E)).functor U)
       (chartAway E U) (toCompletion E) ((relativeProj (completionAlgebra E)).chart U.val
           U.property) := by
   refine (@IsOpenImmersion.isPullback _ _ _ _ (chartAway E U)
-    (colimit.ι (relativeSpecGluingData (Scheme.Modules.symmetricAlgebraSheaf X E)).functor U)
+    (colimit.ι (relativeSpecGluingData (AlgebraicGeometry.Scheme.Modules.symmetricAlgebraSheaf X E)).functor U)
     ((relativeProj (completionAlgebra E)).chart U.val U.property) (toCompletion E)
     (isOpenImmersion_ι_vectorBundle E U) (isOpenImmersion_completionChart E U.val U.property)
         ?_ ?_).flip
@@ -299,11 +299,11 @@ theorem isPullback_toCompletion (U : X.directedAffineCover.I₀) :
       ((relativeProj (completionAlgebra E)).chart U.val U.property)
       (isOpenImmersion_completionChart E U.val U.property)).symm.trans
         (Stacks.AlgebraicGeometry.RelativeProjTwistGlue.chart_image_top _ U.val U.property)
-    have h2 : Scheme.Modules.vectorBundleToBase X E ⁻¹ᵁ U.val =
+    have h2 : AlgebraicGeometry.Scheme.Modules.vectorBundleToBase X E ⁻¹ᵁ U.val =
         (colimit.ι (relativeSpecGluingData
-          (Scheme.Modules.symmetricAlgebraSheaf X E)).functor U).opensRange := by
+          (AlgebraicGeometry.Scheme.Modules.symmetricAlgebraSheaf X E)).functor U).opensRange := by
       have h := (relativeSpecGluingData
-        (Scheme.Modules.symmetricAlgebraSheaf X E)).toBase_preimage_eq_opensRange_ι U
+        (AlgebraicGeometry.Scheme.Modules.symmetricAlgebraSheaf X E)).toBase_preimage_eq_opensRange_ι U
       rw [show (X.directedAffineCover.f U).opensRange = U.val from
         Scheme.Opens.opensRange_ι _] at h
       exact h

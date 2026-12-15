@@ -42,14 +42,16 @@ below the extension of an isomorphism of simplicial modules and nothing more.
 * [Stacks Project, Tag 08PU](https://stacks.math.columbia.edu/tag/08PU)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.MonoidalCategory
-open AlgebraicTopology Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.MonoidalCategory
+open _root_.AlgebraicTopology Opposite
 
 universe u
 
 namespace CommAlgCat
+open scoped _root_.CommAlgCat
 
 variable (A : Type u) [CommRing A] (B : CommAlgCat.{u} A)
 
@@ -117,3 +119,4 @@ def atiyahMooreTensorIso :
 end CommAlgCat
 
 end
+end Stacks

@@ -54,13 +54,15 @@ slice have two spellings, `SheafOfModules ((ringSheaf O).over W)` and
 * [Stacks Project, Tag 0FPT](https://stacks.math.columbia.edu/tag/0FPT)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.MonoidalCategory Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.MonoidalCategory Opposite
 
 universe u
 
 namespace AlgebraicGeometry.RingedSite
+open scoped _root_.AlgebraicGeometry
 
 open Stacks.SheafOfModules.DerivedMonoidal
 open Stacks.DerivedTensor.ExtensionByZero (restriction)
@@ -83,7 +85,7 @@ functor and `N` a left dual of `M`. Suppose that, after identifying `F M` and `F
 `comp : MW ⊗ NW ≅ T` and an identification `Θ : S ≅ K ⊗ NW` carrying `f₀ ▷ NW` to `s`, and a
 morphism `b : 𝟙 ⟶ S` whose composite with `s` is the image coevaluation. Then `F M` is a retract
 of `K` along `f₀` followed by the identification. -/
-theorem _root_.CategoryTheory.ExactPairing.exists_section_of_map_coevaluation_factors
+theorem _root_.Stacks.CategoryTheory.ExactPairing.exists_section_of_map_coevaluation_factors
     {C : Type*} [Category* C] [MonoidalCategory C] {D : Type*} [Category* D]
     [MonoidalCategory D] (F : C ⥤ D) [F.Monoidal] (M N : C) [ExactPairing M N]
     {K MW NW S T : D} (eM : MW ≅ F.obj M) (eN : NW ≅ F.obj N) (f₀ : K ⟶ MW) (s : S ⟶ T)
@@ -92,14 +94,14 @@ theorem _root_.CategoryTheory.ExactPairing.exists_section_of_map_coevaluation_fa
     (hb : b ≫ s ≫ comp.inv ≫ (eM.hom ⊗ₘ eN.hom) =
       Functor.LaxMonoidal.ε F ≫ F.map (η_ M N) ≫ Functor.OplaxMonoidal.δ F M N) :
     ∃ sec : F.obj M ⟶ K, sec ≫ f₀ ≫ eM.hom = 𝟙 _ := by
-  let := ExactPairing.map F M N
+  let := CategoryTheory.ExactPairing.map F M N
   have hcoev : (b ≫ Θ.hom ≫ K ◁ eN.hom) ≫ (f₀ ≫ eM.hom) ▷ F.obj N = η_ (F.obj M) (F.obj N) := by
-    rw [ExactPairing.map_coevaluation, ← hb, Category.assoc, Category.assoc,
+    rw [CategoryTheory.ExactPairing.map_coevaluation, ← hb, Category.assoc, Category.assoc,
       MonoidalCategory.whisker_exchange, comp_whiskerRight, ← Category.assoc (Θ.hom),
       ← Category.assoc (Θ.hom), hΘ, MonoidalCategory.tensorHom_def]
     simp only [Category.assoc]
-  exact ⟨(ExactPairing.retractOfCoevaluationFactors (f₀ ≫ eM.hom) _ hcoev).i,
-    (ExactPairing.retractOfCoevaluationFactors (f₀ ≫ eM.hom) _ hcoev).retract⟩
+  exact ⟨(CategoryTheory.ExactPairing.retractOfCoevaluationFactors (f₀ ≫ eM.hom) _ hcoev).i,
+    (CategoryTheory.ExactPairing.retractOfCoevaluationFactors (f₀ ≫ eM.hom) _ hcoev).retract⟩
 
 variable (X : RingedSite.{u, u, u})
   [HasSheafify X.J AddCommGrpCat.{u}]
@@ -186,7 +188,7 @@ theorem mu_restriction_ιTensorObj_unit_tmul (W : X.C)
         (((sheafificationForgetAdjunction X.O).unit.app
           ((A.X t).val ⊗ (B.X r).val)).app (op V.left) (a ⊗ₜ b)) := by
   let := Stacks.Cohomology.DerivedRestriction.sheafRestrictionMonoidal X W
-  have hι := Functor.ι_mapHomologicalComplexTensorator_hom (restriction X W) A B t r c htr
+  have hι := CategoryTheory.Functor.ι_mapHomologicalComplexTensorator_hom (restriction X W) A B t r c htr
   have hμ := mu_sheafRestrictionMonoidal_unit_tmul X W (A.X t) (B.X r) (op V) a b
   exact (congrArg (fun φ => φ.val.app (op V)
       (((sheafificationForgetAdjunction (X.O.over W)).unit.app
@@ -253,7 +255,7 @@ theorem restriction_coevaluation_eq (W : X.C)
   let := Stacks.Cohomology.DerivedRestriction.sheafRestrictionMonoidal X W
   let := Stacks.Cohomology.DerivedRestriction.mapDerivedCategoryMonoidal X W
   -- the tensorator of derived restriction at the two K-flat representatives
-  have hA := Functor.mapDerivedCategoryMonoidal_μ_Q (restriction X W)
+  have hA := CategoryTheory.Functor.mapDerivedCategoryMonoidal_μ_Q (restriction X W)
     (Stacks.Cohomology.DerivedRestriction.kFlat_restriction X W)
     (Stacks.SheafOfModules.DerivedMonoidal.exists_kFlat_resolution X.O)
     (Stacks.SheafOfModules.DerivedMonoidal.exists_kFlat_resolution (X.O.over W)) hM hN
@@ -794,3 +796,4 @@ theorem exists_presieve_sliceRetract (V : X.C)
 end AlgebraicGeometry.RingedSite
 
 end
+end Stacks

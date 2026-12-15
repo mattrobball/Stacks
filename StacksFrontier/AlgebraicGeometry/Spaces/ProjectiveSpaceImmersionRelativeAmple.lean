@@ -37,39 +37,41 @@ twist `L = i^* 𝒪_{ℙⁿ_Y}(1)` is an invertible `𝒪_X`-module, ample relat
 * [Stacks Project, Tag 03DU](https://stacks.math.columbia.edu/tag/03DU)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits MonoidalCategory
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.MonoidalCategory
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] modulesMonoidalCategory
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-- The module an invertible `𝒪_U`-module on a scheme `U` defines on the small étale site of the
 algebraic space `U` represents is invertible. -/
 theorem isInvertible_representedAssociatedModule (U : BigFppfOver B S hS)
     (F : ((BigFppfOver.toScheme B S hS).obj U).Modules)
     (hF : Stacks.SheafOfModules.IsInvertible ((BigFppfOver.toScheme B S hS).obj U).presheaf
-      (_root_.AlgebraicGeometry.SmallEtale.zariskiStructureIsSheaf
+      (SmallEtale.zariskiStructureIsSheaf
         ((BigFppfOver.toScheme B S hS).obj U)) F) :
     Stacks.SheafOfModules.IsInvertible (structurePresheaf B S hS (schemeSpace U).obj)
       ((Stacks.SheafOfModules.Tensor.ringSheaf (smallEtaleRingedSite B S hS (schemeSpace U).obj
           (schemeSpace U).property).O)).property ((representedAssociatedModule B S hS U
           (isAlgebraicSpace_yoneda B S hS U)).obj F) := by
-  have h₀ := _root_.AlgebraicGeometry.SmallEtale.isInvertible_associatedModule
+  have h₀ := SmallEtale.isInvertible_associatedModule
     (associatedBigEtaleSite B) ((BigFppfOver.toScheme B S hS).obj U) U.left.property F hF
   have h₁ : HasWeakSheafify (SmallEtale.topology B S hS (yoneda.obj U)) AddCommGrpCat.{u} :=
     inferInstance
   have h₂ : (SmallEtale.topology B S hS (yoneda.obj U)).WEqualsLocallyBijective
       AddCommGrpCat.{u} := inferInstance
   exact @Stacks.SheafOfModules.Picard.isInvertible_map_obj _ _ _
-    (_root_.AlgebraicGeometry.SmallEtale.commRingStructureSheaf (associatedBigEtaleSite B)
+    (SmallEtale.commRingStructureSheaf (associatedBigEtaleSite B)
       ((BigFppfOver.toScheme B S hS).obj U) U.left.property).obj
-    (_root_.AlgebraicGeometry.SmallEtale.structure_isSheaf (associatedBigEtaleSite B)
+    (SmallEtale.structure_isSheaf (associatedBigEtaleSite B)
       ((BigFppfOver.toScheme B S hS).obj U) U.left.property)
     _ _ _ _ (SmallEtale.topology B S hS (yoneda.obj U))
     (structureSheaf B S hS (yoneda.obj U) (isAlgebraicSpace_yoneda B S hS U)).obj
@@ -180,13 +182,13 @@ theorem isRelativelyAmple_twist (D : ProjectiveSpaceImmersion B S hS n hP X Y) :
     hQ'
     (Stacks.AmpleProjectiveImmersion.projectiveSpaceTwistingSheaf n S)
     (Stacks.HProjective.isRelativelyAmple_projectiveSpaceTwistingSheaf n S)
-  have hsnd : QuasiCompact ((BigFppfOver.toScheme B S hS).map (prod.snd : P ⨯ T ⟶ T)) :=
-    MorphismProperty.of_isPullback (P := @QuasiCompact) hQ'
-      (inferInstanceAs (QuasiCompact (projectiveSpaceOver n S ↘ S)))
+  have hsnd : AlgebraicGeometry.QuasiCompact ((BigFppfOver.toScheme B S hS).map (prod.snd : P ⨯ T ⟶ T)) :=
+    MorphismProperty.of_isPullback (P := @AlgebraicGeometry.QuasiCompact) hQ'
+      (inferInstanceAs (AlgebraicGeometry.QuasiCompact (projectiveSpaceOver n S ↘ S)))
   have hiq : (BigFppfOver.toScheme B S hS).map i₀ ≫
       (BigFppfOver.toScheme B S hS).map (prod.snd : P ⨯ T ⟶ T) =
         (BigFppfOver.toScheme B S hS).map q := by rw [← Functor.map_comp, prod.lift_snd]
-  have hqc : QuasiCompact ((BigFppfOver.toScheme B S hS).map q) := by
+  have hqc : AlgebraicGeometry.QuasiCompact ((BigFppfOver.toScheme B S hS).map q) := by
     rw [← hiq]; infer_instance
   have := isInvertibleModule_baseChangeModule D.twist D.isInvertible_twist U p
   have : Stacks.Ample.IsInvertibleModule ((BigFppfOver.toScheme B S hS).obj (P ⨯ T))
@@ -209,3 +211,4 @@ end ProjectiveSpaceImmersion
 end AlgebraicGeometry.Space
 
 end
+end Stacks

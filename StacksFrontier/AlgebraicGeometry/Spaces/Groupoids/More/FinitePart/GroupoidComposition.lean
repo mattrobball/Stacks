@@ -161,9 +161,10 @@ squares `arrowMap_comp_source` and `arrowMap_comp_target`, and the compatibility
 * [Stacks Project, Tag 06K5](https://stacks.math.columbia.edu/tag/06K5)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits Opposite
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u v
 
@@ -271,7 +272,7 @@ variable {C : AlgebraicGeometry.BigFppfSite.{u}} {S : Scheme.{u}} {hS : C.Contai
 `R ×_{s, U, g} U'`, which is the inclusion of the universal open subspace read as a morphism out
 of the arrow space. -/
 public def arrowsInclusion (F : FinitePartUniversalOpen G) :
-    F.arrows.obj ⟶ pullback F.universalOpen.toBase.hom G.source.hom :=
+    F.arrows.obj ⟶ Limits.pullback F.universalOpen.toBase.hom G.source.hom :=
   F.universalOpen.subspace.ι
 
 /-- The source morphism of the finite part is the first projection of the ambient fibre
@@ -289,7 +290,7 @@ public theorem arrowMap_hom_eq (F : FinitePartUniversalOpen G) :
 source `a` followed by the first projection. -/
 private theorem comp_source_hom_eq_of_comp_arrowsInclusion (F : FinitePartUniversalOpen G)
     {X : (AlgebraicGeometry.BigFppfOver C S hS)ᵒᵖ ⥤ Type u} (k : X ⟶ F.arrows.obj)
-    (a : X ⟶ pullback F.universalOpen.toBase.hom G.source.hom)
+    (a : X ⟶ Limits.pullback F.universalOpen.toBase.hom G.source.hom)
     (h : k ≫ F.arrowsInclusion = a) :
     k ≫ F.source.hom = a ≫ pullback.fst F.universalOpen.toBase.hom G.source.hom := by
   rw [F.source_hom_eq, ← Category.assoc, h]
@@ -298,7 +299,7 @@ private theorem comp_source_hom_eq_of_comp_arrowsInclusion (F : FinitePartUniver
 arrow `a` followed by the second projection. -/
 private theorem comp_arrowMap_hom_eq_of_comp_arrowsInclusion (F : FinitePartUniversalOpen G)
     {X : (AlgebraicGeometry.BigFppfOver C S hS)ᵒᵖ ⥤ Type u} (k : X ⟶ F.arrows.obj)
-    (a : X ⟶ pullback F.universalOpen.toBase.hom G.source.hom)
+    (a : X ⟶ Limits.pullback F.universalOpen.toBase.hom G.source.hom)
     (h : k ≫ F.arrowsInclusion = a) :
     k ≫ F.arrowMap.hom = a ≫ pullback.snd F.universalOpen.toBase.hom G.source.hom := by
   rw [F.arrowMap_hom_eq, ← Category.assoc, h]
@@ -343,8 +344,8 @@ produces, and it is what gives the composition and the inverse of the finite par
 /-- The morphism of ambient fibre products which is the target morphism on the base component
 and the identity on the arrow component: on sections it sends `(y, r)` to `(t'(y), r)`. -/
 public def targetAmbientLift (F : FinitePartUniversalOpen G) :
-    pullback F.targetPair.toBase.hom G.source.hom ⟶
-      pullback F.universalOpen.toBase.hom G.source.hom :=
+    Limits.pullback F.targetPair.toBase.hom G.source.hom ⟶
+      Limits.pullback F.universalOpen.toBase.hom G.source.hom :=
   pullback.lift
     (pullback.fst F.targetPair.toBase.hom G.source.hom ≫ F.target.hom)
     (pullback.snd F.targetPair.toBase.hom G.source.hom) (by
@@ -372,7 +373,7 @@ public theorem targetAmbientLift_snd (F : FinitePartUniversalOpen G) :
 cancellation laws of a fibre product present it. -/
 public theorem comp_targetAmbientLift_fst (F : FinitePartUniversalOpen G)
     {X : (AlgebraicGeometry.BigFppfOver C S hS)ᵒᵖ ⥤ Type u}
-    (k : X ⟶ pullback F.targetPair.toBase.hom G.source.hom) :
+    (k : X ⟶ Limits.pullback F.targetPair.toBase.hom G.source.hom) :
     (k ≫ F.targetAmbientLift) ≫ pullback.fst F.universalOpen.toBase.hom G.source.hom =
       (k ≫ pullback.fst F.targetPair.toBase.hom G.source.hom) ≫ F.target.hom :=
   ((Category.assoc _ _ _).trans
@@ -382,7 +383,7 @@ public theorem comp_targetAmbientLift_fst (F : FinitePartUniversalOpen G)
 cancellation laws of a fibre product present it. -/
 public theorem comp_targetAmbientLift_snd (F : FinitePartUniversalOpen G)
     {X : (AlgebraicGeometry.BigFppfOver C S hS)ᵒᵖ ⥤ Type u}
-    (k : X ⟶ pullback F.targetPair.toBase.hom G.source.hom) :
+    (k : X ⟶ Limits.pullback F.targetPair.toBase.hom G.source.hom) :
     (k ≫ F.targetAmbientLift) ≫ pullback.snd F.universalOpen.toBase.hom G.source.hom =
       k ≫ pullback.snd F.targetPair.toBase.hom G.source.hom :=
   (Category.assoc _ _ _).trans (congrArg (fun z => k ≫ z) F.targetAmbientLift_snd)
@@ -434,7 +435,7 @@ subspace of that pair exactly when, read at the target, it factors through the u
 subspace. -/
 public theorem exists_lift_targetPair_iff (F : FinitePartUniversalOpen G)
     (V : AlgebraicGeometry.BigFppfOver C S hS)
-    (k : yoneda.obj V ⟶ pullback F.targetPair.toBase.hom G.source.hom) :
+    (k : yoneda.obj V ⟶ Limits.pullback F.targetPair.toBase.hom G.source.hom) :
     (∃ m : yoneda.obj V ⟶ F.targetPair.subspace.toFunctor,
         m ≫ F.targetPair.subspace.ι = k) ↔
       ∃ n : yoneda.obj V ⟶ F.universalOpen.subspace.toFunctor,
@@ -499,8 +500,8 @@ public theorem targetPair_subspace_eq (F : FinitePartUniversalOpen G) :
 twisted pair and of the base change of the universal pair along the source: on sections it sends
 `(y, r)` to `(y, c(r, z))`. -/
 public def untwistAmbient (F : FinitePartUniversalOpen G) :
-    pullback F.targetPair.toBase.hom G.source.hom ⟶
-      pullback (F.source ≫ F.universalOpen.toBase).hom G.source.hom :=
+    Limits.pullback F.targetPair.toBase.hom G.source.hom ⟶
+      Limits.pullback (F.source ≫ F.universalOpen.toBase).hom G.source.hom :=
   untwistMap G F.arrowMap (F.source ≫ F.universalOpen.toBase) F.targetPair.toBase
     F.arrowMap_comp_source' F.targetPair_toBase.symm
 
@@ -523,8 +524,8 @@ public theorem untwistAmbient_snd (F : FinitePartUniversalOpen G) :
 /-- The canonical morphism from the ambient fibre product of the base change of the universal
 pair along the source to the ambient fibre product of the universal pair. -/
 public def baseChangeAmbient (F : FinitePartUniversalOpen G) :
-    pullback (F.source ≫ F.universalOpen.toBase).hom G.source.hom ⟶
-      pullback F.universalOpen.toBase.hom G.source.hom :=
+    Limits.pullback (F.source ≫ F.universalOpen.toBase).hom G.source.hom ⟶
+      Limits.pullback F.universalOpen.toBase.hom G.source.hom :=
   AlgebraicGeometry.Space.baseChangeAmbientMap C S hS G.source F.universalOpen.toBase F.source
 
 /-- The base component of that morphism is the source morphism. -/
@@ -564,7 +565,7 @@ public theorem comp_condition (F : FinitePartUniversalOpen G) :
 the arrow of its first entry. -/
 public def compTwistedSection (F : FinitePartUniversalOpen G) :
     (AlgebraicGeometry.AlgebraicSpaces.fiberProduct C S hS F.source F.target).obj ⟶
-      pullback F.targetPair.toBase.hom G.source.hom :=
+      Limits.pullback F.targetPair.toBase.hom G.source.hom :=
   pullback.lift F.compSnd (F.compFst ≫ F.arrowMap.hom) (by
     have h₁ : F.targetPair.toBase.hom = F.target.hom ≫ F.objectProjection.hom :=
       congrArg (fun k : F.arrows ⟶ G.objects => k.hom)
@@ -621,7 +622,7 @@ public theorem targetPair_subspace_preimage (F : FinitePartUniversalOpen G) :
 on sections it sends `((u₁, Z₁, z₁), (u₂, Z₂, z₂))` to the pair `((u₂, Z₂), c(z₁, z₂))`. -/
 public def compAmbient (F : FinitePartUniversalOpen G) :
     (AlgebraicGeometry.AlgebraicSpaces.fiberProduct C S hS F.source F.target).obj ⟶
-      pullback F.universalOpen.toBase.hom G.source.hom :=
+      Limits.pullback F.universalOpen.toBase.hom G.source.hom :=
   F.compTwistedSection ≫ F.untwistAmbient ≫ F.baseChangeAmbient
 
 /-- The composition lands in the universal open subspace: the arrow `c(z₁, z₂)` lies in the
@@ -768,7 +769,7 @@ public theorem comp_over (F : FinitePartUniversalOpen G) :
 /-- The unit section of the ambient fibre product of the universal pair: on sections it sends a
 pair `(u, Z)` to `((u, Z), e(u))`. -/
 public def unitAmbient (F : FinitePartUniversalOpen G) :
-    F.objects.obj ⟶ pullback F.universalOpen.toBase.hom G.source.hom :=
+    F.objects.obj ⟶ Limits.pullback F.universalOpen.toBase.hom G.source.hom :=
   pullback.lift (𝟙 F.objects.obj) (F.universalOpen.toBase.hom ≫ F.unit.hom) (by
     simp only [Category.id_comp, Category.assoc, F.unit_source, Category.comp_id])
 
@@ -844,7 +845,7 @@ public theorem unitMap_over (F : FinitePartUniversalOpen G) :
 /-- The section `y ↦ (y, i(z))` of the ambient fibre product of the twisted pair over `Z_univ`:
 the base component is the given section and the arrow component is the inverse of its arrow. -/
 public def inverseSection (F : FinitePartUniversalOpen G) :
-    F.arrows.obj ⟶ pullback F.targetPair.toBase.hom G.source.hom :=
+    F.arrows.obj ⟶ Limits.pullback F.targetPair.toBase.hom G.source.hom :=
   pullback.lift (𝟙 F.arrows.obj) (F.arrowMap.hom ≫ inverseHom G) (by
     have h₀ : F.targetPair.toBase.hom = F.arrowMap.hom ≫ G.target.hom :=
       congrArg (fun k : F.arrows ⟶ G.objects => k.hom) F.targetPair_toBase
@@ -866,7 +867,7 @@ public theorem inverseSection_snd (F : FinitePartUniversalOpen G) :
 by base change along the source: on sections it sends a triple `(u, Z, z)` to
 `((u, Z, z), e(u))`. -/
 public def sourceUnitSection (F : FinitePartUniversalOpen G) :
-    F.arrows.obj ⟶ pullback (F.source ≫ F.universalOpen.toBase).hom G.source.hom :=
+    F.arrows.obj ⟶ Limits.pullback (F.source ≫ F.universalOpen.toBase).hom G.source.hom :=
   pullback.lift (𝟙 F.arrows.obj)
     ((F.source ≫ F.universalOpen.toBase).hom ≫ F.unit.hom) (by
       simp only [Category.id_comp, Category.assoc, F.unit_source, Category.comp_id])
@@ -1039,3 +1040,4 @@ end FinitePartUniversalOpen
 end AlgebraicGeometry.Space
 
 end
+end Stacks

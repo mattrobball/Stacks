@@ -64,13 +64,13 @@ part (2), rest on the vanishing `R^q f̄_* F = 0` for torsion abelian sheaves `F
 -/
 
 attribute [local instance high]
-  AlgebraicGeometry.Scheme.hasSheafify_smallEtaleTopology
-  AlgebraicGeometry.Scheme.wEqualsLocallyBijective_smallEtaleTopology
+  Stacks.AlgebraicGeometry.Scheme.hasSheafify_smallEtaleTopology
+  Stacks.AlgebraicGeometry.Scheme.wEqualsLocallyBijective_smallEtaleTopology
 
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits CategoryTheory.Pretriangulated
-open AlgebraicGeometry AlgebraicGeometry.Scheme AlgebraicGeometry.CompactificationOf
+open AlgebraicGeometry AlgebraicGeometry.Scheme _root_.Stacks.AlgebraicGeometry.CompactificationOf
 
 attribute [local instance] HasDerivedCategory.standard
 
@@ -98,7 +98,7 @@ theorem isZero_homology_of_isZero_homology_etaleModuleForgetDerived
     IsZero ((DerivedCategory.homologyFunctor _ i).obj K) := by
   have h' : IsZero ((etaleModuleForgetAb.{u, r} Λ S).obj
       ((DerivedCategory.homologyFunctor _ i).obj K)) :=
-    h.of_iso (((etaleModuleForgetAb.{u, r} Λ S).mapDerivedCategoryHomologyIso i).app K).symm
+    h.of_iso (((CategoryTheory.Functor.mapDerivedCategoryHomologyIso (etaleModuleForgetAb.{u, r} Λ S) i)).app K).symm
   have h₁ : IsIso ((etaleModuleForgetAb.{u, r} Λ S).map
       (0 : (DerivedCategory.homologyFunctor _ i).obj K ⟶
         (DerivedCategory.homologyFunctor _ i).obj K)) := by
@@ -137,7 +137,7 @@ theorem etaleModuleDerivedDirectImageUnbounded_obj_isGE {S T : Scheme.{u}} (p : 
     ((etaleModuleDerivedDirectImageUnbounded.{u, r} Λ p).obj K).IsGE n := by
   apply isGE_of_isGE_etaleModuleForgetDerived
   have : ((etaleModuleForgetDerived.{u, r} Λ S).obj K).IsGE n :=
-    Functor.isGE_obj_mapDerivedCategory (etaleModuleForgetAb.{u, r} Λ S) K n inferInstance
+    CategoryTheory.Functor.isGE_obj_mapDerivedCategory (etaleModuleForgetAb.{u, r} Λ S) K n inferInstance
   have : ((etaleModuleForgetDerived.{u, r} Λ S ⋙ etaleAbelianDerivedDirectImage.{u, r} p).obj
       K).IsGE n :=
     Stacks.DerivedFunctor.isGE_totalRightDerived_obj (etaleAbelianDirectImage.{u, r} p)
@@ -149,7 +149,7 @@ theorem etaleModuleDerivedDirectImageUnbounded_obj_isGE {S T : Scheme.{u}} (p : 
 
 section LowerShriek
 
-variable {X Y : Scheme.{u}} {f : X ⟶ Y} (j : CompactificationOf (Over.mk f))
+variable {X Y : Scheme.{u}} {f : X ⟶ Y} (j : AlgebraicGeometry.CompactificationOf (Over.mk f))
 
 /-- `Rf_! = Rf̄_* ∘ Rj_!` with `Rj_!` replaced by extension by zero applied degreewise. -/
 def derivedLowerShriekUnboundedIsoMapDerivedCategory :
@@ -177,7 +177,7 @@ private theorem isGE_obj_extensionByZero_comp_directImage
     (((etaleModuleExtensionByZero.{u, r} Λ j.immersion).mapDerivedCategory ⋙
       etaleModuleDerivedDirectImageUnbounded.{u, r} Λ j.toBase).obj K).IsGE n :=
   have : ((etaleModuleExtensionByZero.{u, r} Λ j.immersion).mapDerivedCategory.obj K).IsGE n :=
-    Functor.isGE_obj_mapDerivedCategory _ K n inferInstance
+    CategoryTheory.Functor.isGE_obj_mapDerivedCategory _ K n inferInstance
   etaleModuleDerivedDirectImageUnbounded_obj_isGE.{u, r} Λ j.toBase _ n
 
 /-- **`Rf_!` is left t-exact**: it carries objects `≥ n` of `D(X_étale, Λ)` to objects `≥ n`. -/
@@ -262,7 +262,7 @@ theorem isLE_etaleModuleDerivedDirectImageUnbounded_singleFunctor_obj
         (((DerivedCategory.singleFunctors _).shiftIso (-q) q 0 (by omega)).app F))
     (q + 2 * d)
 
-variable {X Y : Scheme.{u}} {f : X ⟶ Y} (j : CompactificationOf (Over.mk f))
+variable {X Y : Scheme.{u}} {f : X ⟶ Y} (j : AlgebraicGeometry.CompactificationOf (Over.mk f))
 
 /-- **[Stacks, Tag 0G2A], part (3), the bound on the right, granted Tag 095U.** Let `d` bound the
 dimensions of the fibres of `f̄ : X̄ ⟶ Y`. For `E` in `D⁺_{tors}(X_étale, Λ)` with `E ≤ b`,
@@ -403,7 +403,7 @@ theorem exists_bound_derivedLowerShriekUnbounded [CompactSpace Y]
         ∀ F : Sheaf S.smallEtaleTopology AddCommGrpCat.{max (u + 1) r},
           Stacks.Torsion.torsionSheafProperty S.smallEtaleTopology F → ∀ q : ℕ, 2 * N < q →
             IsZero (((etaleAbelianDirectImage.{u, r} p).rightDerived q).obj F))
-    (j : CompactificationOf (Over.mk f)) :
+    (j : AlgebraicGeometry.CompactificationOf (Over.mk f)) :
     ∃ N : ℕ, ∀ E : DerivedCategory (EtaleModules.{u, r} Λ X),
       DerivedCategoryB.derivedCategoryBPlus (IsTorsionEtaleModule.{u, r} Λ X) E →
       (∀ a i : ℤ, i ≤ a → IsIso ((DerivedCategory.homologyFunctor _ i).map
@@ -414,7 +414,7 @@ theorem exists_bound_derivedLowerShriekUnbounded [CompactSpace Y]
           ((DerivedCategory.TStructure.t.truncGEπ (b - N)).app E)))) ∧
       (∀ a : ℤ, E.IsGE a → ((derivedLowerShriekUnbounded.{u, r} f j Λ).obj E).IsGE a) ∧
       (∀ b : ℤ, E.IsLE b → ((derivedLowerShriekUnbounded.{u, r} f j Λ).obj E).IsLE (b + N)) := by
-  obtain ⟨d, hd⟩ := exists_topologicalKrullDim_fiber_le j.toBase
+  obtain ⟨d, hd⟩ := AlgebraicGeometry.exists_topologicalKrullDim_fiber_le j.toBase
   refine ⟨2 * d, fun E hE ↦ ⟨fun a i hi ↦ ?_, fun b i hi ↦ ?_, fun a ha ↦ ?_, fun b hb ↦ ?_⟩⟩
   · exact isIso_homologyMap_derivedLowerShriekUnbounded_map_truncLEι.{u, r} Λ j E a i hi
   · exact_mod_cast isIso_homologyMap_derivedLowerShriekUnbounded_map_truncGEπ.{u, r} Λ j h095U d

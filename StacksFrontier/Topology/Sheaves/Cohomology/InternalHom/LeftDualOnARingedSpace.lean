@@ -192,7 +192,7 @@ site of opens of `X`, and that is the monoidal structure of
 `Stacks.Cohomology.MonoidalDerived.symmetricMonoidalDerivedSite`, the one Stacks 0FPB records
 for a ringed space. -/
 theorem derivedMonoidalStructure_eq_monoidalDerivedSite :
-    RingedSite.derivedMonoidalStructure (ringedSite Rc) =
+    AlgebraicGeometry.RingedSite.derivedMonoidalStructure (ringedSite Rc) =
       (Stacks.Cohomology.MonoidalDerived.symmetricMonoidalDerivedSite Rc).monoidal :=
   rfl
 
@@ -208,7 +208,7 @@ of Example 0FPC. So the object and the evaluation this file compares a left dual
 ones Example 0FPC constructs, not fresh ones. -/
 theorem derivedDualEvaluation_eq_ringedSite :
     letI := derivedMonoidalStructure Rc
-    derivedDualEvaluation Rc M = RingedSite.derivedDualEvaluation (ringedSite Rc) M :=
+    derivedDualEvaluation Rc M = AlgebraicGeometry.RingedSite.derivedDualEvaluation (ringedSite Rc) M :=
   rfl
 
 /-- **Stacks 0FPD, second assertion: a left dual of `M` in `D(O_X)` is the dual object of
@@ -231,35 +231,35 @@ uses, is the theorem \
 itself is the one remaining input"]
 theorem isIso_derivedDualToLeftDualMonoidal
     (pair : letI : MonoidalCategory (DerivedCategory (StructureSheafModules Rc)) :=
-        RingedSite.derivedMonoidalStructure (ringedSite Rc)
+        AlgebraicGeometry.RingedSite.derivedMonoidalStructure (ringedSite Rc)
       ExactPairing M N) :
     letI : @ExactPairing
         (DerivedCategory
           (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf (ringedSite Rc).O)))
-        inferInstance (RingedSite.derivedMonoidalStructure (ringedSite Rc)) M N := pair
-    IsIso (RingedSite.derivedDualToLeftDual (X := ringedSite Rc) M N) := by
-  exact @RingedSite.isIso_derivedDualToLeftDual (ringedSite Rc) _ _ _ _ _ M N pair
+        inferInstance (AlgebraicGeometry.RingedSite.derivedMonoidalStructure (ringedSite Rc)) M N := pair
+    IsIso (AlgebraicGeometry.RingedSite.derivedDualToLeftDual (X := ringedSite Rc) M N) := by
+  exact @AlgebraicGeometry.RingedSite.isIso_derivedDualToLeftDual (ringedSite Rc) _ _ _ _ _ M N pair
 
 /-- **The identification `M^∨ ≅ N` of Stacks 0FPD.** The dual object `M^∨ = RSheafHom(M, O_X)`
 of Example 0FPC is a left dual `N` of `M`, by the morphism that the pairing matches with the
 evaluation of Example 0FPC. -/
 def derivedDualIsoLeftDual
     (pair : letI : MonoidalCategory (DerivedCategory (StructureSheafModules Rc)) :=
-        RingedSite.derivedMonoidalStructure (ringedSite Rc)
+        AlgebraicGeometry.RingedSite.derivedMonoidalStructure (ringedSite Rc)
       ExactPairing M N) :
     derivedDual Rc M ≅ N :=
   letI : @ExactPairing
       (DerivedCategory
         (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf (ringedSite Rc).O)))
-      inferInstance (RingedSite.derivedMonoidalStructure (ringedSite Rc)) M N := pair
-  @asIso _ _ _ _ (RingedSite.derivedDualToLeftDual (X := ringedSite Rc) M N)
+      inferInstance (AlgebraicGeometry.RingedSite.derivedMonoidalStructure (ringedSite Rc)) M N := pair
+  @asIso _ _ _ _ (AlgebraicGeometry.RingedSite.derivedDualToLeftDual (X := ringedSite Rc) M N)
     (isIso_derivedDualToLeftDualMonoidal Rc M N pair)
 
 /-- **Stacks 0FPD, second assertion, in the direction the source states it**: a left dual `N` of
 `M` in `D(O_X)` is the dual object `M^∨ = RSheafHom(M, O_X)` of Example 0FPC. -/
 def leftDualIsoDerivedDual
     (pair : letI : MonoidalCategory (DerivedCategory (StructureSheafModules Rc)) :=
-        RingedSite.derivedMonoidalStructure (ringedSite Rc)
+        AlgebraicGeometry.RingedSite.derivedMonoidalStructure (ringedSite Rc)
       ExactPairing M N) :
     N ≅ derivedDual Rc M :=
   (derivedDualIsoLeftDual Rc M N pair).symm
@@ -269,19 +269,19 @@ Example 0FPC.** This pins the comparison morphism down — it is not an unconstr
 its type — and it is the compatibility of the two duality data on the evaluation side. -/
 theorem whiskerRight_derivedDualToLeftDualMonoidal
     (pair : letI : MonoidalCategory (DerivedCategory (StructureSheafModules Rc)) :=
-        RingedSite.derivedMonoidalStructure (ringedSite Rc)
+        AlgebraicGeometry.RingedSite.derivedMonoidalStructure (ringedSite Rc)
       ExactPairing M N) :
-    letI := RingedSite.derivedMonoidalStructure (ringedSite Rc)
+    letI := AlgebraicGeometry.RingedSite.derivedMonoidalStructure (ringedSite Rc)
     letI : @ExactPairing
         (DerivedCategory
           (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf (ringedSite Rc).O)))
-        inferInstance (RingedSite.derivedMonoidalStructure (ringedSite Rc)) M N := pair
+        inferInstance (AlgebraicGeometry.RingedSite.derivedMonoidalStructure (ringedSite Rc)) M N := pair
     letI : MonoidalCategory (DerivedCategory (StructureSheafModules Rc)) :=
-      RingedSite.derivedMonoidalStructure (ringedSite Rc)
+      AlgebraicGeometry.RingedSite.derivedMonoidalStructure (ringedSite Rc)
     letI : ExactPairing M N := pair
-    RingedSite.derivedDualToLeftDual (X := ringedSite Rc) M N ▷ M ≫ ε_ M N =
-      RingedSite.derivedDualEvaluationMonoidal (X := ringedSite Rc) M := by
-  exact @RingedSite.whiskerRight_derivedDualToLeftDual (ringedSite Rc) _ _ _ _ _ M N pair
+    AlgebraicGeometry.RingedSite.derivedDualToLeftDual (X := ringedSite Rc) M N ▷ M ≫ ε_ M N =
+      AlgebraicGeometry.RingedSite.derivedDualEvaluationMonoidal (X := ringedSite Rc) M := by
+  exact @AlgebraicGeometry.RingedSite.whiskerRight_derivedDualToLeftDual (ringedSite Rc) _ _ _ _ _ M N pair
 
 /-! ### Non-vacuity of the pairing hypothesis
 
@@ -298,13 +298,13 @@ not vacuous. -/
 @[instance_reducible]
 def exactPairingUnitDerived :
     letI : MonoidalCategory (DerivedCategory (StructureSheafModules Rc)) :=
-      RingedSite.derivedMonoidalStructure (ringedSite Rc)
+      AlgebraicGeometry.RingedSite.derivedMonoidalStructure (ringedSite Rc)
     ExactPairing (𝟙_ (DerivedCategory (StructureSheafModules Rc)))
-      (MonoidalCategory.hasInverseUnit
+      (CategoryTheory.MonoidalCategory.hasInverseUnit
         (C := DerivedCategory (StructureSheafModules Rc))).inv :=
   letI : MonoidalCategory (DerivedCategory (StructureSheafModules Rc)) :=
-    RingedSite.derivedMonoidalStructure (ringedSite Rc)
-  MonoidalCategory.exactPairingUnitOfHasInverse
+    AlgebraicGeometry.RingedSite.derivedMonoidalStructure (ringedSite Rc)
+  CategoryTheory.MonoidalCategory.exactPairingUnitOfHasInverse
 
 end Pairing
 

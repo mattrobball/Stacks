@@ -95,11 +95,12 @@ conditions are indexed by `i : ℕ`, the hypothesis is `(i : ℕ∞) ≤ dInvari
   bounds defining `q(S)` nonempty.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits TopologicalSpace Opposite
-open AlgebraicGeometry
-open AlgebraicGeometry.ProjectiveSpectrum.Proj (twistingSheaf twistGlobalSections degreeSection)
+open _root_.CategoryTheory CategoryTheory.Limits TopologicalSpace Opposite
+open _root_.AlgebraicGeometry
+open _root_.Stacks.AlgebraicGeometry.ProjectiveSpectrum.Proj (twistingSheaf twistGlobalSections degreeSection)
 
 attribute [local instance] HasDerivedCategory.standard
 
@@ -227,3 +228,4 @@ theorem qInvariant_eq_zero_of_eq_top (h : I = ⊤) : qInvariant I = 0 :=
 end AssociatedGraded
 
 end
+end Stacks

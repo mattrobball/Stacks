@@ -50,11 +50,11 @@ variable {X Y P : (SmoothProjectiveScheme k).FullSubcategory} (p : P ⟶ X) (q :
 
 /-- The comparison `P ⟶ X × Y` of a fibre product `P` of `X` and `Y` over `Spec(k)` with the
 product. -/
-def toProdOfIsPullback : P ⟶ prod X Y :=
+def toProdOfIsPullback : P ⟶ WeilCohomology.SmoothProjectiveScheme.prod X Y :=
   prodLift p q
 
 /-- The inverse comparison `X × Y ⟶ P`. -/
-def ofProdOfIsPullback : prod X Y ⟶ P :=
+def ofProdOfIsPullback : WeilCohomology.SmoothProjectiveScheme.prod X Y ⟶ P :=
   homMk (hP.lift ((toScheme k).map (fst X Y)) ((toScheme k).map (snd X Y))
       (by rw [w, w]))
     (by rw [← w p, ← Category.assoc, IsPullback.lift_fst, w])

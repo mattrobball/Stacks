@@ -60,18 +60,20 @@ descended along the atlas, which is why the ambient presheaves are required to b
 * [Stacks Project, Tag 03MB](https://stacks.math.columbia.edu/tag/03MB)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory Opposite
+open _root_.CategoryTheory Opposite
 open Stacks.Thickenings
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 namespace Space
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-! ### Uniqueness of the neighbourhood -/
 
@@ -95,17 +97,17 @@ theorem eq_of_ker_eq_ker_pow {n : ℕ} {U : AlgebraicSpaces B S hS}
         ((BigFppfOver.toScheme B S hS).map (Z.property.2.rep.snd V.obj.hom)).ker ^ (n + 1)) :
     N₁ = N₂ := by
   have key : ∀ V : SmallEtale B S hS U.obj,
-      IsAffine ((BigFppfOver.toScheme B S hS).obj V.obj.left) →
+      AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj V.obj.left) →
       definingIdealAt B S hS U N₁ (op V) = definingIdealAt B S hS U N₂ (op V) := by
     intro V hV
-    have hVaff : IsAffine ((BigFppfOver.toScheme B S hS).obj V.obj.left) := hV
+    have hVaff : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj V.obj.left) := hV
     have hbridge : ∀ M : ClosedSubspaces B S hS U.obj,
         definingIdealAt B S hS U M (op V) =
           ((BigFppfOver.toScheme B S hS).map (M.property.2.rep.snd V.obj.hom)).ker.ideal
-            ⟨⊤, isAffineOpen_top _⟩ := by
+            ⟨⊤, AlgebraicGeometry.isAffineOpen_top _⟩ := by
       intro M
       have := isClosedImmersion_map_snd B S hS M V
-      rw [definingIdealAt_eq_ker B S hS U M V, Scheme.Γ_map_op, Scheme.Hom.ker_apply]
+      rw [definingIdealAt_eq_ker B S hS U M V, AlgebraicGeometry.Scheme.Γ_map_op, AlgebraicGeometry.Scheme.Hom.ker_apply]
       exact rfl
     rw [hbridge N₁, hbridge N₂, (h₁ V).trans (h₂ V).symm]
   exact Subtype.ext (le_antisymm
@@ -153,10 +155,10 @@ theorem range_le_of_range_comp_le {Y : AlgebraicSpaces B S hS}
     (hNs : Presheaf.IsSheaf (BigFppfOver.topology B S hS) N.toFunctor)
     {W : BigFppfOver B S hS} (f : yoneda.obj W ⟶ Y.obj)
     (hfS : (MorphismProperty.presheaf (MorphismProperty.inverseImage
-      (@Surjective.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.Surjective.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS))) f)
     (hfE : (MorphismProperty.presheaf (MorphismProperty.inverseImage
-      (@Etale.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS))) f)
     (h : Y.obj ⟶ F) (hle : Subfunctor.range (f ≫ h) ≤ N) :
     Subfunctor.range h ≤ N := by
@@ -300,3 +302,4 @@ end Space
 end AlgebraicGeometry
 
 end
+end Stacks

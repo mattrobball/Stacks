@@ -76,9 +76,10 @@ from it by uniqueness of left derived functors, which is
 * [Stacks Project, Tag 0BZJ](https://stacks.math.columbia.edu/tag/0BZJ)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 attribute [local instance 10000] HasDerivedCategory.standard
 
@@ -273,3 +274,4 @@ end PolynomialPresentation
 end Dualizing
 
 end
+end Stacks

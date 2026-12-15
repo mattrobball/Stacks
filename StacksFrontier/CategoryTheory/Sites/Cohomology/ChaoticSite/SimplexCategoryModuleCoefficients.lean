@@ -145,7 +145,7 @@ theorem isPointResolution_asSmallUp_simplexCategory :
   refine ⟨(asSmallUpYonedaIsoStdSimplex W).hom ≫
       SSet.stdSimplex.{w}.map (default : AsSmall.down.obj W ⟶ ⦋0⦌) ≫
       stdSimplexZeroIsoConst.hom, ?_⟩
-  exact SimplicialObject.homotopyEquivalences_iso_comp_iso (asSmallUpYonedaIsoStdSimplex W)
+  exact CategoryTheory.SimplicialObject.homotopyEquivalences_iso_comp_iso (asSmallUpYonedaIsoStdSimplex W)
     (SSet.stdSimplex.{w}.map (default : AsSmall.down.obj W ⟶ ⦋0⦌)) stdSimplexZeroIsoConst
     ((SSet.stdSimplex.homotopyEquivalences_hom_obj₀ (AsSmall.down.obj W).len).1 _)
 
@@ -199,7 +199,7 @@ Alexander–Whitney map `AlgebraicTopology.alexanderWhitney` (Stacks 08QD,
   `s(M_• ⊗_B M'_•)` is quasi-isomorphic to the total complex of `s(M_•) ⊗_B s(M'_•)`"]
 theorem flatEilenbergZilber.{t, s} (B : Type s) [CommRing B] :
     FlatEilenbergZilber.{t, s} B :=
-  fun M N _ _ => ⟨alexanderWhitney M N, inferInstance⟩
+  fun M N _ _ => ⟨AlgebraicTopology.alexanderWhitney M N, inferInstance⟩
 
 end Stacks.ChaoticSite
 

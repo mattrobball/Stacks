@@ -63,10 +63,10 @@ two-sided tensor inverse `L ⊗ 1(1) ≅ 1`, `1(1) ⊗ L ≅ 1`, obtained by car
 `1(1)` of `1(-1)` along the isomorphism `L ≅ 1(-1)` of Lemma 0FGD. -/
 @[stacks 0FGE "the Lefschetz motive (P^1_k, c_2, 0) is invertible in M_k, with inverse the Tate
 motive 1(1), via the isomorphism with 1(-1) of 0FGD; unconditional"]
-def lefschetzMotiveHasInverse : HasInverse (lefschetzMotive x hx) :=
-  hasInverse_of_iso (projectiveLineFibrePointMotiveIso x hx).symm
-    (GradedCategory.TwistedKaroubi.unitTwistHasInverse (-1) 1 (by norm_num) :
-      HasInverse (tate k (-1)))
+def lefschetzMotiveHasInverse : CategoryTheory.MonoidalCategory.HasInverse (lefschetzMotive x hx) :=
+  CategoryTheory.MonoidalCategory.hasInverse_of_iso (projectiveLineFibrePointMotiveIso x hx).symm
+    (CategoryTheory.GradedCategory.TwistedKaroubi.unitTwistHasInverse (-1) 1 (by norm_num) :
+      CategoryTheory.MonoidalCategory.HasInverse (tate k (-1)))
 
 /-- **Stacks Project, Tag 0FGE.** The inverse of the Lefschetz motive is the Tate motive
 `1(1) = (Spec k, 1, 1)`, also written `L⁻¹`, `𝐋⁻¹`, `𝐓` or `𝐐(1)`. -/
@@ -77,7 +77,7 @@ theorem lefschetzMotiveHasInverse_inv : (lefschetzMotiveHasInverse x hx).inv = t
 /-- **Stacks Project, Tag 0FGE.** The Lefschetz motive is invertible in `M_k` in the sense of
 Categories, Definition 0FFN, for every field `k` and `k`-rational point `x` of `P¹_k`. -/
 @[stacks 0FGE "the Lefschetz motive is invertible in M_k (Categories, Definition 0FFN)"]
-theorem isInvertible_lefschetzMotive : IsInvertible (lefschetzMotive x hx) :=
+theorem isInvertible_lefschetzMotive : CategoryTheory.MonoidalCategory.IsInvertible (lefschetzMotive x hx) :=
   ⟨lefschetzMotiveHasInverse x hx⟩
 
 end ChowMotiveCat

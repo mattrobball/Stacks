@@ -57,13 +57,15 @@ Stacks 0CPM are used as proved results.
 * [Stacks Project, Tag 0DSS](https://stacks.math.columbia.edu/tag/0DSS)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u w
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 variable (B : BigFppfSite.{u}) (hZ : B.Contains integerBase)
   (h : Stack.IsAlgebraicStack.{u, w} B integerBase hZ (curvesFiberedCategory B hZ).val)
@@ -78,18 +80,18 @@ where `G` is smooth with `H⁰ = K` universally and of genus `g`. Then there is 
 def UniqueStableModels (g : ℕ) : Prop :=
   ∀ (R : Type u) [CommRing R] [IsDomain R] [IsDiscreteValuationRing R]
     (K : Type u) [Field K] [Algebra R K] [IsFractionRing R K]
-    (hR : B.Contains (Spec (.of R))) (hK : B.Contains (Spec (.of K)))
-    (base : Spec (.of R) ⟶ integerBase)
-    (gm : siteObject B integerBase hZ hK (Spec.map (CommRingCat.ofHom (algebraMap R K)) ≫ base) ⟶
+    (hR : B.Contains (AlgebraicGeometry.Spec (.of R))) (hK : B.Contains (AlgebraicGeometry.Spec (.of K)))
+    (base : AlgebraicGeometry.Spec (.of R) ⟶ integerBase)
+    (gm : siteObject B integerBase hZ hK (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap R K)) ≫ base) ⟶
       siteObject B integerBase hZ hR base),
-    (B.inclusion).map gm.left = Spec.map (CommRingCat.ofHom (algebraMap R K)) →
+    (B.inclusion).map gm.left = AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap R K)) →
     ∀ {F F' G G' : CurveFamily B hZ} (c : G ⟶ F) (c' : G' ⟶ F') (s : G ⟶ G'),
       IsStableCurveFamilyOfGenus B hZ g F → IsStableCurveFamilyOfGenus B hZ g F' →
       IsSmoothH0Family B hZ G → CurveFamily.HasGenus B hZ G g →
       (curvesProjectionOver B hZ).IsHomLift gm c → (curvesProjectionOver B hZ).IsHomLift gm c' →
       (curvesProjectionOver B hZ).IsHomLift
         (𝟙 (siteObject B integerBase hZ hK
-          (Spec.map (CommRingCat.ofHom (algebraMap R K)) ≫ base))) s →
+          (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap R K)) ≫ base))) s →
       ∃! t : F ⟶ F', (curvesProjectionOver B hZ).IsHomLift
         (𝟙 (siteObject B integerBase hZ hR base)) t ∧ c ≫ t = s ≫ c'
 
@@ -102,8 +104,8 @@ theorem isHomLift_curvesSmallEquivalence_inverse_map_iff {U V : BigFppfOver B in
       (curvesProjectionOver B hZ).IsHomLift f ((curvesSmallEquivalence B hZ h).inverse.map φ) :=
   ⟨fun hφ => by
     have hφ' : (curvesSmallBased B hZ).p.IsHomLift f φ := hφ
-    exact Functor.isHomLift_map_of_comp_eq (curvesSmallEquivalenceOver B hZ).inv.w f φ,
-    fun hφ => Functor.isHomLift_of_isHomLift_map_of_comp_eq
+    exact CategoryTheory.Functor.isHomLift_map_of_comp_eq (curvesSmallEquivalenceOver B hZ).inv.w f φ,
+    fun hφ => CategoryTheory.Functor.isHomLift_of_isHomLift_map_of_comp_eq
       (curvesSmallEquivalenceOver B hZ).inv.w f φ hφ⟩
 
 variable {B hZ h} in
@@ -120,12 +122,12 @@ theorem prop_curvesSmallEquivalence_inverse_obj {P : ObjectProperty (CurveFamily
 /-- The stack `Spec(ℤ)` over the site has a locally Noetherian scheme atlas. -/
 theorem hasPropertyOnSomeSchemeAtlas_isLocallyNoetherian_schemeStack_integerBase :
     Stack.HasPropertyOnSomeSchemeAtlas B integerBase hZ
-      (fun T : Scheme.{u} => IsLocallyNoetherian T)
+      (fun T : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsLocallyNoetherian T)
       (Stack.schemeStack.{u, w} B integerBase hZ (Over.mk (𝟙 (B.obj hZ)))) := by
   have : IsNoetherianRing (ULift.{u} ℤ) := isNoetherianRing_of_ringEquiv ℤ ULift.ringEquiv.symm
-  have : IsLocallyNoetherian ((BigFppfOver.toScheme B integerBase hZ).obj
+  have : AlgebraicGeometry.IsLocallyNoetherian ((BigFppfOver.toScheme B integerBase hZ).obj
       (Over.mk (𝟙 (B.obj hZ)))) :=
-    inferInstanceAs (IsLocallyNoetherian (Spec (.of (ULift.{u} ℤ))))
+    inferInstanceAs (AlgebraicGeometry.IsLocallyNoetherian (AlgebraicGeometry.Spec (.of (ULift.{u} ℤ))))
   exact Stack.isLocallyNoetherianStack_schemeStack B integerBase hZ _
 
 /-- **The statement of Stacks 0E9A, from explicit inputs.** Let `g ≥ 2`, and let `𝓜̄_g` and `𝓜_g`
@@ -172,18 +174,18 @@ theorem isSeparated_moduliStableCurvesOfGenus_of (g : ℕ) (_hg : 2 ≤ g)
       (W.inclusion ≫ Stack.structureMorphism B integerBase hZ (curvesAlgebraicStack B hZ h))),
       (∃ u : Stack.schemeFibredCategory B integerBase hZ
           (siteObject B integerBase hZ q.field_mem
-            (Spec.map (CommRingCat.ofHom (algebraMap q.R q.K)) ≫ q.base)) ⟶
+            (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap q.R q.K)) ≫ q.base)) ⟶
             (Stack.OpenSubstack.ofIsOpen B integerBase hZ T hTo).toAlgebraicStack.val,
         q.x = u ≫ (Stack.OpenSubstack.ofIsOpen B integerBase hZ T hTo).inclusion.hom) →
       ∀ {η : W.toAlgebraicStack.val.val.obj}
         (r : η ⟶ q.x.hom.toFunctor.obj (Over.mk (𝟙 (siteObject B integerBase hZ q.field_mem
-          (Spec.map (CommRingCat.ofHom (algebraMap q.R q.K)) ≫ q.base))))),
+          (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap q.R q.K)) ≫ q.base))))),
         IsSmoothH0Family B hZ ((curvesSmallEquivalence B hZ h).inverse.obj η.obj) ∧
           CurveFamily.HasGenus B hZ ((curvesSmallEquivalence B hZ h).inverse.obj η.obj) g := by
     rintro q ⟨u, hu⟩ η r
     have hx : (Stack.OpenSubstack.ofIsOpen B integerBase hZ T hTo).property
         (q.x.hom.toFunctor.obj (Over.mk (𝟙 (siteObject B integerBase hZ q.field_mem
-          (Spec.map (CommRingCat.ofHom (algebraMap q.R q.K)) ≫ q.base))))) := by
+          (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap q.R q.K)) ≫ q.base))))) := by
       rw [hu]
       exact (u.hom.toFunctor.obj _).property
     exact prop_curvesSmallEquivalence_inverse_obj hQ
@@ -194,7 +196,7 @@ theorem isSeparated_moduliStableCurvesOfGenus_of (g : ℕ) (_hg : 2 ≤ g)
       {ξ η : W.property.FullSubcategory} (c : ξ ⟶ η), W.toAlgebraicStack.val.val.p.IsHomLift f c →
       (curvesProjectionOver B hZ).IsHomLift f (E.map c.hom) :=
     fun c hc => (isHomLift_curvesSmallEquivalence_inverse_map_iff _ c.hom).1
-      ((Functor.isHomLift_comp_iff W.property.ι _ _ _).1 hc)
+      ((CategoryTheory.Functor.isHomLift_comp_iff W.property.ι _ _ _).1 hc)
   refine Stack.ValuativeSquare.denseTestUniqueness_of_fibre B integerBase hZ _ ?_ ?_
   · intro q hq hu ξ η c r hc hr t ht htc
     have := hq
@@ -205,7 +207,7 @@ theorem isSeparated_moduliStableCurvesOfGenus_of (g : ℕ) (_hg : 2 ≤ g)
     have hηK : (curvesProjectionOver B hZ).obj
         (E.obj η.obj) =
         siteObject B integerBase hZ q.field_mem
-          (Spec.map (CommRingCat.ofHom (algebraMap q.R q.K)) ≫ q.base) := by
+          (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap q.R q.K)) ≫ q.base) := by
       have := hc'
       exact IsHomLift.domain_eq _ q.genericMap
         (E.map c.hom)
@@ -245,7 +247,7 @@ theorem isSeparated_moduliStableCurvesOfGenus_of (g : ℕ) (_hg : 2 ≤ g)
     have hmt : E.map t₁ = t₀ :=
       Functor.map_preimage _ t₀
     refine ⟨ObjectProperty.homMk t₁, ?_, ?_⟩
-    · refine (Functor.isHomLift_comp_iff W.property.ι _ _ _).2 ?_
+    · refine (CategoryTheory.Functor.isHomLift_comp_iff W.property.ι _ _ _).2 ?_
       refine (isHomLift_curvesSmallEquivalence_inverse_map_iff _ t₁).2 ?_
       rwa [hmt]
     · apply ObjectProperty.hom_ext
@@ -257,3 +259,4 @@ theorem isSeparated_moduliStableCurvesOfGenus_of (g : ℕ) (_hg : 2 ≤ g)
 end AlgebraicGeometry
 
 end
+end Stacks

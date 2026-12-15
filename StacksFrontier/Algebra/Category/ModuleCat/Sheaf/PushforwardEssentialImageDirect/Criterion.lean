@@ -69,8 +69,8 @@ open Stacks.Sheaves.PushforwardEssentialImage
 
 /-- An `O'`-module is a direct image from the closed ringed subtopos if and only if the kernel
 ideal of the structure map acts trivially on it. -/
-theorem ClosedRingedImmersion.pushforwardModules_essImage_iff_ideal_annihilates
-    (S : ClosedRingedImmersion.{v, u, v', u', w})
+theorem _root_.Stacks.AlgebraicGeometry.ClosedRingedImmersion.pushforwardModules_essImage_iff_ideal_annihilates
+    (S : Stacks.AlgebraicGeometry.ClosedRingedImmersion.{v, u, v', u', w})
     (G : SheafOfModules.{w} S.targetRingSheaf) :
     S.hom.pushforwardModules.essImage G ↔
       ∀ (U : S.target.Cᵒᵖ) (a : S.targetRingSheaf.obj.obj U),

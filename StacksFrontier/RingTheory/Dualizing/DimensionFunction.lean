@@ -77,9 +77,10 @@ written down without it.
 * [Stacks Project, Tag 0BZM](https://stacks.math.columbia.edu/tag/0BZM)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 attribute [local instance] HasDerivedCategory.standard
 
@@ -227,3 +228,4 @@ theorem dualizingDimension_derivedHom_of_surjective_of_localizationComparison
 end Dualizing
 
 end
+end Stacks

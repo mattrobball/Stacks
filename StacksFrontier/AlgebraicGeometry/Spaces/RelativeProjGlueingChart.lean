@@ -65,9 +65,10 @@ statement that over an étale chart of the base the glued space is the relative 
 * [Stacks Project, Tag 085U](https://stacks.math.columbia.edu/tag/085U)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
@@ -157,3 +158,4 @@ end Blowup
 end AlgebraicGeometry.Space
 
 end
+end Stacks

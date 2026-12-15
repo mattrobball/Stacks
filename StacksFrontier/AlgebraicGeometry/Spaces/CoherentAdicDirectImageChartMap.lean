@@ -51,18 +51,20 @@ about `γ` becomes an assertion about sections over charts.
 * [Stacks Project, Tag 03LU](https://stacks.math.columbia.edu/tag/03LU)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsLocallyBijective
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {X Y : AlgebraicSpaces B S hS} (f : X ⟶ Y) (hf : yoneda.relativelyRepresentable f.hom)
 
 /-! ### The chart diagram of a base change -/
@@ -213,8 +215,8 @@ theorem homEquiv_comp_modulePushforwardChartIso {M : Modules.{u, u} B S hS Y.obj
 section Gamma
 
 variable (𝓘 : (SheafOfModules.unit.{u} (smallEtaleRingSheaf B S hS X.obj X.property)).Submodule)
-    [Fact (HasEtaleLocalProperty B S hS X.obj (fun V : Scheme.{u} => IsLocallyNoetherian V))]
-    (hI : 𝓘.toSheafOfModules.IsQuasicoherentOnSite)
+    [Fact (HasEtaleLocalProperty B S hS X.obj (fun V : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsLocallyNoetherian V))]
+    (hI : (SheafOfModules.IsQuasicoherentOnSite 𝓘.toSheafOfModules))
     (G : ℕᵒᵖ ⥤ Modules.{u, u} B S hS Y.obj Y.property)
     (F : CoherentModules.{u, u} B S hS X.obj X.property)
     (β : G ⋙ modulePullback B S hS f ≅ ((completionFunctor B S hS X.obj X.property 𝓘 hI).obj F).obj)
@@ -309,10 +311,10 @@ theorem π_comp_directImageCompletionComparisonApp
         (pullbackIdealSubsheaf B S hS f hf 𝓙) (k + 1) M).ι) := by
   rw [directImageCompletionComparisonApp, cokernel.π_desc]
 
-variable [Fact (HasEtaleLocalProperty B S hS X.obj (fun V : Scheme.{u} => IsLocallyNoetherian V))]
-    [Fact (HasEtaleLocalProperty B S hS Y.obj (fun V : Scheme.{u} => IsLocallyNoetherian V))]
-    (hJ : 𝓙.toSheafOfModules.IsQuasicoherentOnSite)
-    (hI : (pullbackIdealSubsheaf B S hS f hf 𝓙).toSheafOfModules.IsQuasicoherentOnSite)
+variable [Fact (HasEtaleLocalProperty B S hS X.obj (fun V : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsLocallyNoetherian V))]
+    [Fact (HasEtaleLocalProperty B S hS Y.obj (fun V : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsLocallyNoetherian V))]
+    (hJ : (SheafOfModules.IsQuasicoherentOnSite 𝓙.toSheafOfModules))
+    (hI : (SheafOfModules.IsQuasicoherentOnSite (pullbackIdealSubsheaf B S hS f hf 𝓙).toSheafOfModules))
     (F : CoherentModules.{u, u} B S hS X.obj X.property)
     (hF : IsCoherent B S hS Y.obj Y.property ((baseChangeDirectImage B S hS f hf).obj F.obj))
 
@@ -364,3 +366,4 @@ end Comparison
 end AlgebraicGeometry.Space
 
 end
+end Stacks

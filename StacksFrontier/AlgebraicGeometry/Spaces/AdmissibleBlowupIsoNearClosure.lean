@@ -53,17 +53,19 @@ open neighbourhood of the closure of `T` in `|Y'|`.
 * [Stacks Project, Tag 0A4G](https://stacks.math.columbia.edu/tag/0A4G)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] pointTopology
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-- **Stacks 0F47.**  Let `S` be a scheme, let `f : X ⟶ Y` be a proper morphism of algebraic
 spaces over `S` with `Y` quasi-compact and quasi-separated, let `V ⊆ Y` be a quasi-compact open
@@ -103,7 +105,7 @@ theorem exists_isBlowupAlong_isIso_strictTransformSpaceToBlowUp_over_closure
                   W'.val.ι) := by
   classical
   let : HasSheafify (BigFppfOver.topology B S hS) (Type u) := hasSheafify_bigFppfOver B S hS
-  have hZ : B.Contains (⊤_ Scheme.{u}) := B.contains_terminal
+  have hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u}) := B.contains_terminal
   have : CompactSpace (points B S hS V.val.toFunctor) :=
     compactSpace_points_of_isQuasiCompactSpace B S hS V.property.1 hVqc
   have hVemb : Topology.IsOpenEmbedding (pointsMap B S hS _ V.val.ι) :=
@@ -179,7 +181,7 @@ theorem exists_isBlowupAlong_isIso_strictTransformSpaceToBlowUp_over_closure
     ObjectProperty.homMk (Y₀s.preimage f₁.hom).ι with hu
   set w : X₁₀ ⟶ Y₀ := ObjectProperty.homMk (Y₀s.fromPreimage f₁.hom) with hw
   have hsq : IsPullback u.hom w.hom f₁.hom v.hom :=
-    (Subfunctor.isPullback_preimage f₁.hom Y₀s).flip
+    (CategoryTheory.Subfunctor.isPullback_preimage f₁.hom Y₀s).flip
   have hsqA : IsPullback u w f₁ v :=
     IsPullback.of_map_of_faithful
       (F := ObjectProperty.ι (fun F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u =>
@@ -208,12 +210,12 @@ theorem exists_isBlowupAlong_isIso_strictTransformSpaceToBlowUp_over_closure
     change pointsMap B S hS _ V.val.ι t ∈ (subspacePointSet B S hS Y.obj W.val)ᶜ
     rwa [ht]
   have hw_iso : IsIso (pullback.snd w.hom U₀.val.ι) := by
-    refine isIso_pullbackSnd_of_isPullback_of_isIso_comp hsq U₀.val.ι ?_
+    refine CategoryTheory.Limits.isIso_pullbackSnd_of_isPullback_of_isIso_comp hsq U₀.val.ι ?_
     have hle : Subfunctor.range (U₀.val.ι ≫ Y₀s.ι) ≤ W.val.preimage b₁.hom := by
       refine le_trans ?_ hU₀W
       rintro _ _ ⟨y, rfl⟩
       exact ⟨y.property, y.val.property⟩
-    exact isIso_pullbackSnd_of_eq_comp _ _ _ (Subfunctor.lift_ι (U₀.val.ι ≫ Y₀s.ι) hle).symm hf₁W
+    exact CategoryTheory.Limits.isIso_pullbackSnd_of_eq_comp _ _ _ (Subfunctor.lift_ι (U₀.val.ι ≫ Y₀s.ι) hle).symm hf₁W
   have hU₀qc : IsQuasiCompactSpace B S hS U₀.val.toFunctor := by
     refine isQuasiCompactSpace_of_isOpenImmersion_of_isCompact U₀.property.1 (U₀.val.ι ≫ Y₀s.ι)
       (isOpenImmersion_comp B S hS _ _ U₀.property.2 hY₀.2) ?_
@@ -286,20 +288,20 @@ theorem exists_isBlowupAlong_isIso_strictTransformSpaceToBlowUp_over_closure
     obtain ⟨φ, hS1⟩ := exists_isPullback_of_eq_preimage can.hom hST
     have hS2 : IsPullback can.hom (strictTransformPullbackToBlowUp B S hS w c₀).hom
         (strictTransformPullbackToBlowUp B S hS f₁ c).hom m.hom :=
-      IsPullback.of_cube pullback.condition pullback.condition hsq
+      CategoryTheory.Limits.IsPullback.of_cube pullback.condition pullback.condition hsq
         (AlgebraicSpaces.isPullback_hom B S hS hsqm) (AlgebraicSpaces.isPullback_hom B S hS hcanP)
         (congrArg (fun k => k.hom) hcanB)
     have hQ : IsPullback φ F₀.hom F''.hom m.hom := hS1.paste_vert hS2
-    have hA3 : IsIso (pullback.snd F''.hom m.hom) := isIso_pullbackSnd_of_isPullback hQ hF₀iso
+    have hA3 : IsIso (pullback.snd F''.hom m.hom) := CategoryTheory.Limits.isIso_pullbackSnd_of_isPullback hQ hF₀iso
     have hA4 : IsIso (pullback.snd F''.hom W's.ι) :=
-      isIso_pullbackSnd_of_isIso_comp F''.hom W's.ι (asIso (Subfunctor.toRange m.hom))
-        (isIso_pullbackSnd_of_eq rfl (Subfunctor.toRange_ι _).symm hA3)
+      CategoryTheory.Limits.isIso_pullbackSnd_of_isIso_comp F''.hom W's.ι (asIso (Subfunctor.toRange m.hom))
+        (CategoryTheory.Limits.isIso_pullbackSnd_of_eq rfl (Subfunctor.toRange_ι _).symm hA3)
     let jP : (strictTransformSpace B S hS f₁ c (Z'.val.preimage c.hom)).obj ≅
         (strictTransformSpace B S hS f (c ≫ b₁) (Yc.val.preimage (c ≫ b₁).hom)).obj :=
       { hom := j.hom.hom, inv := j.inv.hom,
         hom_inv_id := congrArg (fun k => k.hom) j.hom_inv_id,
         inv_hom_id := congrArg (fun k => k.hom) j.inv_hom_id }
-    refine isIso_pullbackSnd_of_eq ?_ rfl (isIso_pullbackSnd_iso_comp jP.symm F''.hom W's.ι hA4)
+    refine CategoryTheory.Limits.isIso_pullbackSnd_of_eq ?_ rfl (CategoryTheory.Limits.isIso_pullbackSnd_iso_comp jP.symm F''.hom W's.ι hA4)
     rw [hF''F']
     exact (Category.assoc _ _ _).symm.trans
       ((congrArg (fun k => k ≫ F'.hom) (congrArg (fun k => k.hom) j.inv_hom_id)).trans
@@ -308,3 +310,4 @@ theorem exists_isBlowupAlong_isIso_strictTransformSpaceToBlowUp_over_closure
 end AlgebraicGeometry.Space
 
 end
+end Stacks

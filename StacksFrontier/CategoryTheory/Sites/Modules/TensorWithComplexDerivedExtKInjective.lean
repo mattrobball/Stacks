@@ -35,16 +35,18 @@ is
 (`StacksFrontier.CategoryTheory.Sites.Modules.TensorWithComplexRepCohomology`).
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.RingedSite.tensorWEqualsLocallyBijective
 attribute [local instance] Stacks.Sites.FibredCategory.hasSheafify_addCommGrpCat
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits DifferentialGradedModule
+open _root_.CategoryTheory _root_.CategoryTheory.Limits DifferentialGradedModule
 
 universe u v w t s
 
 namespace AlgebraicGeometry.RingedSite
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] HasDerivedCategory.standard
 attribute [local instance 10000] DifferentialGradedModule.instPretriangulatedHomotopyCategory
@@ -67,7 +69,7 @@ theorem isIso_tensorWithComplexHomotopy_adj_counit_app :
     IsIso ((tensorWithComplexHomotopy_adj_homWithComplexHomotopy.{u, v, w, t, s} X K).counit.app
       ((HomotopyCategory.quotient _ _).obj (liftComplex.{u, v, w, t, s} X K))) := by
   have := isIso_tensorWithComplexComplexes_adj_counit_app.{u, v, w, t, s} X K
-  exact Quotient.isIso_adjunctionOfSquares_counit_app _ _ _ _ _ _
+  exact CategoryTheory.Quotient.isIso_adjunctionOfSquares_counit_app _ _ _ _ _ _
 
 /-- The unit of the adjunction `- ⊗_E K ⊣ Hom^•(K, -)` on homotopy categories is invertible at
 `Hom^•(K, K)`: it is inverse to `Hom^•(K, -)` applied to the counit at `K`. -/
@@ -98,13 +100,13 @@ theorem isIso_derivedHomWithComplexUnit_app_of_bijective
     (hI : ∀ Z : _root_.HomotopyCategory (TensorModO.{u, v, w, t, s} X) (ComplexShape.up ℤ),
       Function.Bijective (DerivedCategory.Qh.map : (Z ⟶ I) → _)) :
     IsIso ((derivedHomWithComplexUnit.{u, v, w, t, s} X K).app I) := by
-  have := Functor.hasPointwiseRightDerivedFunctor_of_coresolutions
+  have := CategoryTheory.Functor.hasPointwiseRightDerivedFunctor_of_coresolutions
     (L := DerivedCategory.Qh)
     (HomotopyCategory.quasiIso (TensorModO.{u, v, w, t, s} X) (ComplexShape.up ℤ))
     (homWithComplexToDerivedCategory.{u, v, w, t, s} X K)
     (exists_coresolution_map_bijective_sheaf.{u, v, w, t, s} X)
-  exact (Functor.LeftExtension.mk _ (derivedHomWithComplexUnit.{u, v, w, t, s} X K)
-    ).isIso_hom_app_of_bijective
+  exact (CategoryTheory.Functor.LeftExtension.isIso_hom_app_of_bijective (Functor.LeftExtension.mk _ (derivedHomWithComplexUnit.{u, v, w, t, s} X K)
+    ))
     (Functor.isPointwiseLeftKanExtensionOfHasPointwiseRightDerivedFunctor _ _
       (HomotopyCategory.quasiIso (TensorModO.{u, v, w, t, s} X) (ComplexShape.up ℤ)) _) hI
 
@@ -139,7 +141,7 @@ theorem isIso_tensorWithComplexDerived_adj_unit_app_rep_of_isIso
   have hα : (tensorWithComplexDerived.{u, v, w, t, s, 0} X ℤ K).IsLeftDerivedFunctor α
       (quasiIsomorphisms (Rep.{u, v, w, t, s, 0} X ℤ K).algebra) :=
     tensorWithComplexDerived_isLeftDerivedFunctor.{u, v, w, t, s, 0} X ℤ K
-  have hleft := Functor.isLeftDerivedFunctor_comp_of_resolutions
+  have hleft := CategoryTheory.Functor.isLeftDerivedFunctor_comp_of_resolutions
     (L := (quasiIsomorphisms (Rep.{u, v, w, t, s, 0} X ℤ K).algebra).Q)
     (W := quasiIsomorphisms (Rep.{u, v, w, t, s, 0} X ℤ K).algebra) α
     (derivedHomWithComplex.{u, v, w, t, s} X K)
@@ -222,7 +224,7 @@ theorem tensorWithComplexDerived_bijective_map_regular_of_isIso
   have hu : IsIso (adj.unit.app ((repRegularDerived.{u, v, w, t, s} X K)⟦n⟧)) := by
     rw [← Adjunction.unit_app_shift_commShiftIso_inv_app adj ℤ n]
     infer_instance
-  refine (adj.bijective_comp_unit_app_iff _ _).1 ⟨fun a b h => ?_, fun b => ⟨b ≫
+  refine ((CategoryTheory.Adjunction.bijective_comp_unit_app_iff adj _ _)).1 ⟨fun a b h => ?_, fun b => ⟨b ≫
     inv (adj.unit.app ((repRegularDerived.{u, v, w, t, s} X K)⟦n⟧)), ?_⟩⟩
   · simpa using congrArg (· ≫ inv (adj.unit.app ((repRegularDerived.{u, v, w, t, s} X K)⟦n⟧))) h
   · simp
@@ -230,3 +232,4 @@ theorem tensorWithComplexDerived_bijective_map_regular_of_isIso
 end AlgebraicGeometry.RingedSite
 
 end
+end Stacks

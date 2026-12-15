@@ -28,15 +28,17 @@ Noetherian, let `i : Z ⟶ X` be a closed immersion and let `f' : Z' ⟶ Z` be t
 * [Stacks Project, Tag 03ZS](https://stacks.math.columbia.edu/tag/03ZS)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {X Y Z Z' : AlgebraicSpaces B S hS}
 
 /-- **The coherence assertion of Stacks 0GF7.**  Let `f : Y ⟶ X` be a finite morphism of
@@ -53,24 +55,25 @@ Surjectivity of `f` is not used. -/
 theorem isCoherent_modulePushforward_structureSheaf_preimage_of_isLocallyNoetherian (f : Y ⟶ X)
     (i : Z ⟶ X) {i' : Z' ⟶ Y} {f' : Z' ⟶ Z} (sq : IsPullback i' f' f i)
     (hf : IsFinite B S hS f.hom)
-    (hX : HasEtaleLocalProperty B S hS X.obj (fun T : Scheme.{u} ↦ IsLocallyNoetherian T))
+    (hX : HasEtaleLocalProperty B S hS X.obj (fun T : AlgebraicGeometry.Scheme.{u} ↦ AlgebraicGeometry.IsLocallyNoetherian T))
     (hi : IsClosedImmersion B S hS i.hom) :
     IsCoherent B S hS Z.obj Z.property ((modulePushforward B S hS f').obj
       (SheafOfModules.unit (structureRingSheaf B S hS Z'))) := by
-  have hZ : HasEtaleLocalProperty B S hS Z.obj (fun T : Scheme.{u} ↦ IsLocallyNoetherian T) :=
+  have hZ : HasEtaleLocalProperty B S hS Z.obj (fun T : AlgebraicGeometry.Scheme.{u} ↦ AlgebraicGeometry.IsLocallyNoetherian T) :=
     isLocallyNoetherian_of_isLocallyOfFiniteType B S hS Z.property X.property i.hom
       (isLocallyOfFiniteType_of_isImmersion B S hS i.hom
         (isImmersion_of_isClosedImmersion B S hS hi)) hX
   have hf' : IsFinite B S hS f'.hom :=
     isFinite_of_isPullback B S hS (AlgebraicSpaces.isPullback_hom B S hS sq) hf
-  have hZ' : HasEtaleLocalProperty B S hS Z'.obj (fun T : Scheme.{u} ↦ IsLocallyNoetherian T) :=
+  have hZ' : HasEtaleLocalProperty B S hS Z'.obj (fun T : AlgebraicGeometry.Scheme.{u} ↦ AlgebraicGeometry.IsLocallyNoetherian T) :=
     isLocallyNoetherian_of_isLocallyOfFiniteType B S hS Z'.property Z.property f'.hom
       (isLocallyOfFiniteType_of_isFinite B S hS Z'.property Z.property hf') hZ
   have : Fact (HasEtaleLocalProperty B S hS Z'.obj
-    (fun T : Scheme.{u} ↦ IsLocallyNoetherian T)) := ⟨hZ'⟩
+    (fun T : AlgebraicGeometry.Scheme.{u} ↦ AlgebraicGeometry.IsLocallyNoetherian T)) := ⟨hZ'⟩
   exact isCoherent_modulePushforward_of_isFinite' B S hS f' hf' hZ _
     (isCoherent_structureSheaf B S hS Z'.obj Z'.property)
 
 end AlgebraicGeometry.Space
 
 end
+end Stacks

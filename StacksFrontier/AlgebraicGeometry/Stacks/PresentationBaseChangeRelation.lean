@@ -49,58 +49,60 @@ apexes is used, which every representative has.
 * [Stacks Project, Tag 04Y6](https://stacks.math.columbia.edu/tag/04Y6)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 namespace AlgebraicGeometry.Stack.GroupoidPresentation
+open scoped _root_.AlgebraicGeometry
 
 universe u w
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
-variable {𝒳 𝒳' : CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS)}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
+variable {𝒳 𝒳' : CategoryTheory.CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS)}
 variable (P : GroupoidPresentation B S hS 𝒳.val) (g : 𝒳' ⟶ 𝒳)
 
 /-- The canonical square presenting the self-intersection `R = U ×_𝒳 U` of the atlas. -/
-noncomputable abbrev atlasRelationSquare : Bicategory.TwoCommSq (atlasMap P) (atlasMap P) :=
-  CatFiberedInGroupoids.RepresentablePresentation.relationSquare (atlasMap P)
+noncomputable abbrev atlasRelationSquare : CategoryTheory.Bicategory.TwoCommSq (atlasMap P) (atlasMap P) :=
+  CategoryTheory.CatFiberedInGroupoids.RepresentablePresentation.relationSquare (atlasMap P)
 
 /-- The canonical square presenting `R ×_{s, U} U'`, the base change of the relation of the atlas
 along the base-changed atlas. -/
 noncomputable abbrev atlasRelationBaseChangeSquare :
-    Bicategory.TwoCommSq (atlasRelationSquare P).snd (baseChangedAtlasSquare P g).fst :=
-  CatFiberedInGroupoids.RepresentablePresentation.relationBaseChangeSquare (atlasMap P) g
+    CategoryTheory.Bicategory.TwoCommSq (atlasRelationSquare P).snd (baseChangedAtlasSquare P g).fst :=
+  CategoryTheory.CatFiberedInGroupoids.RepresentablePresentation.relationBaseChangeSquare (atlasMap P) g
 
 /-- The canonical square presenting the self-intersection `U' ×_{𝒳'} U'` of the base-changed
 atlas. -/
 noncomputable abbrev baseChangedRelationSquare :
-    Bicategory.TwoCommSq (baseChangedAtlas P g) (baseChangedAtlas P g) :=
-  CatFiberedInGroupoids.RepresentablePresentation.baseChangedRelationSquare (atlasMap P) g
+    CategoryTheory.Bicategory.TwoCommSq (baseChangedAtlas P g) (baseChangedAtlas P g) :=
+  CategoryTheory.CatFiberedInGroupoids.RepresentablePresentation.baseChangedRelationSquare (atlasMap P) g
 
 /-- `R ×_{s, U} U'` is a 2-fibre product of the cospan `(a, pr_U ≫ a)` naming the triple product
 `U ×_𝒳 U ×_𝒳 𝒳'`. -/
 noncomputable def isTwoFibreProduct_baseChangedRelationTriple :
-    Bicategory.IsTwoFibreProduct
+    CategoryTheory.Bicategory.IsTwoFibreProduct
       ((atlasRelationSquare P).paste (atlasRelationBaseChangeSquare P g)) :=
-  Bicategory.isTwoFibreProduct_relationBaseChangeTriple
-    (CatFiberedInGroupoids.isTwoFibreProduct_twoFibreProductSquare.{u, u, u + 1, u + 1}
+  CategoryTheory.Bicategory.isTwoFibreProduct_relationBaseChangeTriple
+    (CategoryTheory.CatFiberedInGroupoids.isTwoFibreProduct_twoFibreProductSquare.{u, u, u + 1, u + 1}
       (atlasMap P) (atlasMap P))
-    (CatFiberedInGroupoids.isTwoFibreProduct_twoFibreProductSquare.{u, u, u + 1, u + 1} _ _)
+    (CategoryTheory.CatFiberedInGroupoids.isTwoFibreProduct_twoFibreProductSquare.{u, u, u + 1, u + 1} _ _)
 
 /-- `U' ×_{𝒳'} U'` is a 2-fibre product of the cospan `(a, pr_U ≫ a)` naming the triple product
 `U ×_𝒳 U ×_𝒳 𝒳'`. -/
 noncomputable def isTwoFibreProduct_baseChangedSelfIntersectionTriple :
-    Bicategory.IsTwoFibreProduct
+    CategoryTheory.Bicategory.IsTwoFibreProduct
       ((baseChangedAtlasSquare P g).baseChangedSelfIntersection
         (baseChangedRelationSquare P g)) :=
-  Bicategory.isTwoFibreProduct_baseChangedSelfIntersection
+  CategoryTheory.Bicategory.isTwoFibreProduct_baseChangedSelfIntersection
     (isTwoFibreProduct_baseChangedAtlasSquare P g)
-    (CatFiberedInGroupoids.isTwoFibreProduct_twoFibreProductSquare.{u, u, u + 1, u + 1} _ _)
+    (CategoryTheory.CatFiberedInGroupoids.isTwoFibreProduct_twoFibreProductSquare.{u, u, u + 1, u + 1} _ _)
 
 /-- The comparison 1-morphism of the two apexes, read off from the terminality of the second
 square in the category of 2-commutative squares over the triple product. -/
 noncomputable def baseChangedRelationComparison :
-    Bicategory.TwoCommSq.PreHom
+    CategoryTheory.Bicategory.TwoCommSq.PreHom
       ((baseChangedAtlasSquare P g).baseChangedSelfIntersection (baseChangedRelationSquare P g))
       ((atlasRelationSquare P).paste (atlasRelationBaseChangeSquare P g)) :=
   _root_.Quotient.out ((isTwoFibreProduct_baseChangedRelationTriple P g).from _)
@@ -118,7 +120,7 @@ theorem nonempty_equivalenceOver_baseChangedRelation :
     (atlasRelationBaseChangeSquare P g).pt.isFiberedInGroupoids
     (baseChangedRelationComparison P g).hom.hom.toFunctor
     (baseChangedRelationComparison P g).hom.hom.w
-    (Bicategory.isEquivalence_of_isTwoFibreProduct
+    (CategoryTheory.Bicategory.isEquivalence_of_isTwoFibreProduct
       (isTwoFibreProduct_baseChangedSelfIntersectionTriple P g)
       (isTwoFibreProduct_baseChangedRelationTriple P g)
       (baseChangedRelationComparison P g))
@@ -130,17 +132,17 @@ variable (h𝒳 : IsAlgebraicStack.{u, w} B S hS 𝒳.val)
 variable (h𝒳' : IsAlgebraicStack.{u, w} B S hS 𝒳'.val)
 variable
   (eU' : StacksRepresentableCFG.EquivalenceOver
-    (baseChangedAtlasSquare P g).pt.val.p (presheafOfCategories (U'.obj ⋙ typeToCat)).p)
+    (baseChangedAtlasSquare P g).pt.val.p (CategoryTheory.presheafOfCategories (U'.obj ⋙ typeToCat)).p)
   (eR' : StacksRepresentableCFG.EquivalenceOver
     (SelfIntersection.relation B S hS (baseChangedAtlasSquare P g).pt 𝒳'
       (baseChangedAtlas P g).hom).val.p
-    (presheafOfCategories (R'.obj ⋙ typeToCat)).p)
+    (CategoryTheory.presheafOfCategories (R'.obj ⋙ typeToCat)).p)
 
 /-- The arrow space of the base-changed presentation represents `R ×_𝒳 𝒳'`. -/
 theorem nonempty_equivalenceOver_arrows_baseChangedPresentation :
     Nonempty (StacksRepresentableCFG.EquivalenceOver
       (atlasRelationBaseChangeSquare P g).pt.val.p
-      (presheafOfCategories
+      (CategoryTheory.presheafOfCategories
         ((baseChangedPresentation P g h𝒳 h𝒳' eU' eR').groupoid.arrows.obj ⋙ typeToCat)).p) :=
   (nonempty_equivalenceOver_baseChangedRelation P g).map (·.symm.trans eR')
 
@@ -148,7 +150,7 @@ theorem nonempty_equivalenceOver_arrows_baseChangedPresentation :
 theorem nonempty_equivalenceOver_objects_baseChangedPresentation :
     Nonempty (StacksRepresentableCFG.EquivalenceOver
       (baseChangedAtlasSquare P g).pt.val.p
-      (presheafOfCategories
+      (CategoryTheory.presheafOfCategories
         ((baseChangedPresentation P g h𝒳 h𝒳' eU' eR').groupoid.objects.obj ⋙ typeToCat)).p) :=
   ⟨eU'⟩
 
@@ -168,10 +170,10 @@ theorem exists_baseChangedPresentation
     ∃ (P' : GroupoidPresentation B S hS 𝒳'.val),
       Nonempty (StacksRepresentableCFG.EquivalenceOver
         (baseChangedAtlasSquare P g).pt.val.p
-        (presheafOfCategories (P'.groupoid.objects.obj ⋙ typeToCat)).p) ∧
+        (CategoryTheory.presheafOfCategories (P'.groupoid.objects.obj ⋙ typeToCat)).p) ∧
       Nonempty (StacksRepresentableCFG.EquivalenceOver
         (atlasRelationBaseChangeSquare P g).pt.val.p
-        (presheafOfCategories (P'.groupoid.arrows.obj ⋙ typeToCat)).p) := by
+        (CategoryTheory.presheafOfCategories (P'.groupoid.arrows.obj ⋙ typeToCat)).p) := by
   obtain ⟨FU, hFU, ⟨eU'⟩⟩ := isRepresentableByAlgebraicSpace_baseChangedAtlas P g hg
   obtain ⟨FR, hFR, ⟨eR'⟩⟩ := isRepresentableByAlgebraicSpace_baseChangedRelation P g h𝒳' hg
   exact ⟨baseChangedPresentation (U' := ⟨FU, hFU⟩) (R' := ⟨FR, hFR⟩) P g h𝒳 h𝒳' eU' eR', ⟨eU'⟩,
@@ -181,3 +183,4 @@ theorem exists_baseChangedPresentation
 end AlgebraicGeometry.Stack.GroupoidPresentation
 
 end
+end Stacks

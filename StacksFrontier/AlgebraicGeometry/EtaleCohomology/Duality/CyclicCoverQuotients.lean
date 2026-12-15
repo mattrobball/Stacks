@@ -248,7 +248,7 @@ end Fibre
 /-- **`ε̃` identifies `coker s` with `Λ_X`.** -/
 theorem isIso_cokernelShiftDesc : IsIso (cokernelShiftDesc hS) := by
   have : GrothendieckTopology.HasEnoughPoints.{u + 1} X.smallEtaleTopology :=
-    Scheme.hasEnoughPoints_smallEtaleTopology.{0, u} X
+    AlgebraicGeometry.Scheme.hasEnoughPoints_smallEtaleTopology.{0, u} X
   obtain ⟨P, _, hP⟩ :=
     GrothendieckTopology.HasEnoughPoints.exists_objectProperty X.smallEtaleTopology
   have : HasColimitsOfSize.{u + 1, u + 1} (ModuleCat.{u + 1, 0} (ZMod ℓ)) :=

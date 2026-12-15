@@ -29,7 +29,8 @@ the presentation and 064T supplies the finite-free input.
 * [The Stacks Project, Lemma 15.82.5 (0673)](https://stacks.math.columbia.edu/tag/0673)
 -/
 
-open CategoryTheory CategoryTheory.Limits
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 open StacksDraft.PseudoCoherence
 
 namespace PseudoCoherence
@@ -266,3 +267,4 @@ public theorem isRelativelyPseudoCoherentFrom_and_isRelativelyPseudoCoherent_iff
   exact ⟨h m, forall_congr' h⟩
 
 end PseudoCoherence
+end Stacks

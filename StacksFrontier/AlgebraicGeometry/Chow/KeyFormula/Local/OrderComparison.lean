@@ -64,12 +64,12 @@ namespace Stacks.Chow
 
 open Stacks.Divisors
 
-variable {X : Scheme.{u}} [IsIntegral X] [IsLocallyNoetherian X]
+variable {X : Scheme.{u}} [AlgebraicGeometry.IsIntegral X] [IsLocallyNoetherian X]
 
 /-! ### `Ring.ord` on the stalk and `Scheme.ord` on the function field -/
 
 /-- A nonzero element of the stalk stays nonzero in the function field. -/
-private theorem algebraMap_functionField_ne_zero {Y : Scheme.{u}} [IsIntegral Y] {ξ : Y}
+private theorem algebraMap_functionField_ne_zero {Y : Scheme.{u}} [AlgebraicGeometry.IsIntegral Y] {ξ : Y}
     {b : Y.presheaf.stalk ξ} (hb : b ≠ 0) : algebraMap (Y.presheaf.stalk ξ) Y.functionField b ≠ 0 :=
   (map_ne_zero_iff _ (IsFractionRing.injective (Y.presheaf.stalk ξ) Y.functionField)).mpr hb
 
@@ -155,7 +155,7 @@ Stacks 02SF is the order of vanishing of `b` in `B_ξ` in the sense of Stacks 02
 
 Being a generator of `L_ξ` and being a basis of it agree, by
 `Stacks.Divisors.isStalkBasis_iff_span_eq_top`. -/
-theorem orderOfVanishingMeromorphic_eq_ringOrd (Z : PrimeDivisor X)
+theorem orderOfVanishingMeromorphic_eq_ringOrd (Z : AlgebraicGeometry.PrimeDivisor X)
     {m : L.presheaf.stalk Z.genericPoint} (hm : IsStalkBasis L Z.genericPoint m)
     {b : X.presheaf.stalk Z.genericPoint} (hb : b ≠ 0)
     (hsb : genericValue L s =
@@ -172,7 +172,7 @@ generator of `L_ξ` and `f_ξ ∈ Frac(B_ξ)` written as `b / c`. The order of v
 `Z` is then `ord_{B_ξ}(b) - ord_{B_ξ}(c)`, which is what `ord_{B_ξ}` means on a fraction.
 
 Every `f_ξ` admits such a presentation, by `Stacks.Chow.exists_ringOrd_presentation`. -/
-theorem orderOfVanishingMeromorphic_eq_sub_ringOrd (Z : PrimeDivisor X)
+theorem orderOfVanishingMeromorphic_eq_sub_ringOrd (Z : AlgebraicGeometry.PrimeDivisor X)
     {mb : L.presheaf.stalk Z.genericPoint} (hm : IsStalkBasis L Z.genericPoint mb)
     {f : X.functionField} {b c : X.presheaf.stalk Z.genericPoint} (hb : b ≠ 0) (hc : c ≠ 0)
     (hf : algebraMap (X.presheaf.stalk Z.genericPoint) X.functionField c * f =

@@ -63,19 +63,21 @@ of rational functions of Stacks 0EMP.
 * [Stacks Project, Tag 0EMX](https://stacks.math.columbia.edu/tag/0EMX)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory TopologicalSpace
+open _root_.CategoryTheory _root_.TopologicalSpace
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] pointTopology
 
 section General
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {X : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
 
 /-! ### The residue field at a point, transported along an equality of points -/
@@ -94,7 +96,7 @@ prescribed point: the reduced induced closed subspace on the closure of that poi
 noncomputable def integralClosedSubspaceOfPoint (hX : IsAlgebraicSpace B S hS X)
     (hdec : IsDecentSpace B S hS X) (ξ : points B S hS X) :
     IntegralClosedSubspace B S hS X :=
-  integralClosedSubspaceOfPoints B S hS hX hdec (IrreducibleCloseds.closureSingleton ξ)
+  integralClosedSubspaceOfPoints B S hS hX hdec (TopologicalSpace.IrreducibleCloseds.closureSingleton ξ)
 
 /-- The point set of the integral closed subspace attached to a point is the closure of that
 point. -/
@@ -121,7 +123,7 @@ theorem eq_integralClosedSubspaceOfPoint (hX : IsAlgebraicSpace B S hS X)
     (hZ : IsGenericPoint ξ (subspacePointSet B S hS X Z.subspace)) :
     Z = integralClosedSubspaceOfPoint B S hS hX hdec ξ :=
   eq_integralClosedSubspaceOfPoints B S hS hX hdec Z
-    (IrreducibleCloseds.closureSingleton ξ) hZ.symm
+    (TopologicalSpace.IrreducibleCloseds.closureSingleton ξ) hZ.symm
 
 /-- The inclusion of the integral closed subspace attached to a point carries the generic
 point of that subspace to the point itself. -/
@@ -237,3 +239,4 @@ end Situation
 end AlgebraicGeometry.Space
 
 end
+end Stacks

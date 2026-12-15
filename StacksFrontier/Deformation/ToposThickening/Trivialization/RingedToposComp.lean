@@ -64,25 +64,25 @@ variable {A : Type u₁} [Category.{v₁} A] [HasFiniteProducts A]
 /-- A binary operation transported along `Ψ` and then along `P` is the operation transported
 along `Ψ ⋙ P`, given the factorization of `Ψ.map` through the binary product comparison of
 `Ψ`. -/
-lemma map_binaryOp_of_prodComparison {X : A} (m : X ⨯ X ⟶ X)
+lemma _root_.Stacks.CategoryTheory.Functor.map_binaryOp_of_prodComparison {X : A} (m : X ⨯ X ⟶ X)
     (n : Ψ.obj X ⨯ Ψ.obj X ⟶ Ψ.obj X) (h : Ψ.map m = prodComparison Ψ X X ≫ n)
     (x y : P.obj (Ψ.obj X)) :
-    P.map n (prodObjMk x y) = (Ψ ⋙ P).map m (prodObjMk x y) := by
-  rw [Functor.comp_map, h, P.map_comp_apply, map_prodComparison_apply, map_fst_prodObjMk,
-    map_snd_prodObjMk]
+    P.map n (Stacks.CategoryTheory.Functor.prodObjMk x y) = (Ψ ⋙ P).map m (Stacks.CategoryTheory.Functor.prodObjMk x y) := by
+  rw [Functor.comp_map, h, P.map_comp_apply, Stacks.CategoryTheory.Functor.map_prodComparison_apply, Stacks.CategoryTheory.Functor.map_fst_prodObjMk,
+    Stacks.CategoryTheory.Functor.map_snd_prodObjMk]
 
 omit [HasFiniteProducts A] [HasFiniteProducts B] [PreservesFiniteProducts Ψ]
   [PreservesFiniteProducts P] in
 /-- A unary operation transported along `Ψ` and then along `P` is the operation transported
 along `Ψ ⋙ P`. -/
-lemma map_unaryOp_of_eq {X : A} (m : X ⟶ X) (n : Ψ.obj X ⟶ Ψ.obj X)
+lemma _root_.Stacks.CategoryTheory.Functor.map_unaryOp_of_eq {X : A} (m : X ⟶ X) (n : Ψ.obj X ⟶ Ψ.obj X)
     (h : Ψ.map m = 𝟙 (Ψ.obj X) ≫ n ≫ 𝟙 (Ψ.obj X)) (x : P.obj (Ψ.obj X)) :
     P.map n x = (Ψ ⋙ P).map m x := by
   rw [Functor.comp_map, h, Category.id_comp, Category.comp_id]
 
 /-- A constant transported along `Ψ` and then along `P` is the constant transported along
 `Ψ ⋙ P`, given the factorization of `Ψ.map` through the terminal comparison of `Ψ`. -/
-lemma map_constOp_of_terminalComparison {X : A} (m : ⊤_ A ⟶ X) (n : ⊤_ B ⟶ Ψ.obj X)
+lemma _root_.Stacks.CategoryTheory.Functor.map_constOp_of_terminalComparison {X : A} (m : ⊤_ A ⟶ X) (n : ⊤_ B ⟶ Ψ.obj X)
     (h : Ψ.map m = terminalComparison Ψ ≫ n ≫ 𝟙 (Ψ.obj X)) :
     P.map n default = (Ψ ⋙ P).map m default := by
   rw [Functor.comp_map, h, Category.comp_id, P.map_comp_apply]
@@ -92,7 +92,7 @@ end CategoryTheory.Functor
 
 namespace Stacks.Sheaves.ToposPullback
 
-open CategoryTheory.Sheaf CategoryTheory.Functor
+open _root_.CategoryTheory.Sheaf _root_.CategoryTheory.Functor
 
 universe ww ww' ww'' vv uu vv' uu' vv'' uu''
 
@@ -112,21 +112,21 @@ one object of the site: the identity on sections, read as a ring homomorphism. -
 noncomputable def pullbackRingSheafCompHomApp (X : Cᵒᵖ) :
     (pullbackRingSheaf J Φ (pullbackRingSheaf K Ψ R)).obj.obj X ⟶
       (pullbackRingSheaf J (Ψ ⋙ Φ) R).obj.obj X :=
-  letI := Sheaf.ringObjRing (pullbackRingSheaf K Ψ R) (Φ ⋙ sectionsFunctor J X)
-  letI := Sheaf.ringObjRing R ((Ψ ⋙ Φ) ⋙ sectionsFunctor J X)
+  letI := CategoryTheory.Sheaf.ringObjRing (pullbackRingSheaf K Ψ R) (Φ ⋙ CategoryTheory.Sheaf.sectionsFunctor J X)
+  letI := CategoryTheory.Sheaf.ringObjRing R ((Ψ ⋙ Φ) ⋙ CategoryTheory.Sheaf.sectionsFunctor J X)
   RingCat.ofHom
     { toFun := id
-      map_add' := fun x y ↦ map_binaryOp_of_prodComparison Ψ (Φ ⋙ sectionsFunctor J X)
-        (Sheaf.ringAddHom R) (Sheaf.ringAddHom (pullbackRingSheaf K Ψ R))
+      map_add' := fun x y ↦ CategoryTheory.Functor.map_binaryOp_of_prodComparison Ψ (Φ ⋙ CategoryTheory.Sheaf.sectionsFunctor J X)
+        (CategoryTheory.Sheaf.ringAddHom R) (CategoryTheory.Sheaf.ringAddHom (pullbackRingSheaf K Ψ R))
         (ringAdd_map_aux' K Ψ R) x y
-      map_mul' := fun x y ↦ map_binaryOp_of_prodComparison Ψ (Φ ⋙ sectionsFunctor J X)
-        (Sheaf.ringMulHom R) (Sheaf.ringMulHom (pullbackRingSheaf K Ψ R))
+      map_mul' := fun x y ↦ CategoryTheory.Functor.map_binaryOp_of_prodComparison Ψ (Φ ⋙ CategoryTheory.Sheaf.sectionsFunctor J X)
+        (CategoryTheory.Sheaf.ringMulHom R) (CategoryTheory.Sheaf.ringMulHom (pullbackRingSheaf K Ψ R))
         (ringMul_map_aux' K Ψ R) x y
-      map_zero' := map_constOp_of_terminalComparison Ψ (Φ ⋙ sectionsFunctor J X)
-        (Sheaf.ringZeroHom R) (Sheaf.ringZeroHom (pullbackRingSheaf K Ψ R))
+      map_zero' := CategoryTheory.Functor.map_constOp_of_terminalComparison Ψ (Φ ⋙ CategoryTheory.Sheaf.sectionsFunctor J X)
+        (CategoryTheory.Sheaf.ringZeroHom R) (CategoryTheory.Sheaf.ringZeroHom (pullbackRingSheaf K Ψ R))
         (ringZero_map_aux K Ψ R)
-      map_one' := map_constOp_of_terminalComparison Ψ (Φ ⋙ sectionsFunctor J X)
-        (Sheaf.ringOneHom R) (Sheaf.ringOneHom (pullbackRingSheaf K Ψ R))
+      map_one' := CategoryTheory.Functor.map_constOp_of_terminalComparison Ψ (Φ ⋙ CategoryTheory.Sheaf.sectionsFunctor J X)
+        (CategoryTheory.Sheaf.ringOneHom R) (CategoryTheory.Sheaf.ringOneHom (pullbackRingSheaf K Ψ R))
         (ringOne_map_aux K Ψ R) }
 
 /-- The comparison of the inverse image along the composite with iterated inverse images, over
@@ -134,21 +134,21 @@ one object of the site: the identity on sections, read as a ring homomorphism. -
 noncomputable def pullbackRingSheafCompInvApp (X : Cᵒᵖ) :
     (pullbackRingSheaf J (Ψ ⋙ Φ) R).obj.obj X ⟶
       (pullbackRingSheaf J Φ (pullbackRingSheaf K Ψ R)).obj.obj X :=
-  letI := Sheaf.ringObjRing (pullbackRingSheaf K Ψ R) (Φ ⋙ sectionsFunctor J X)
-  letI := Sheaf.ringObjRing R ((Ψ ⋙ Φ) ⋙ sectionsFunctor J X)
+  letI := CategoryTheory.Sheaf.ringObjRing (pullbackRingSheaf K Ψ R) (Φ ⋙ CategoryTheory.Sheaf.sectionsFunctor J X)
+  letI := CategoryTheory.Sheaf.ringObjRing R ((Ψ ⋙ Φ) ⋙ CategoryTheory.Sheaf.sectionsFunctor J X)
   RingCat.ofHom
     { toFun := id
-      map_add' := fun x y ↦ (map_binaryOp_of_prodComparison Ψ (Φ ⋙ sectionsFunctor J X)
-        (Sheaf.ringAddHom R) (Sheaf.ringAddHom (pullbackRingSheaf K Ψ R))
+      map_add' := fun x y ↦ (CategoryTheory.Functor.map_binaryOp_of_prodComparison Ψ (Φ ⋙ CategoryTheory.Sheaf.sectionsFunctor J X)
+        (CategoryTheory.Sheaf.ringAddHom R) (CategoryTheory.Sheaf.ringAddHom (pullbackRingSheaf K Ψ R))
         (ringAdd_map_aux' K Ψ R) x y).symm
-      map_mul' := fun x y ↦ (map_binaryOp_of_prodComparison Ψ (Φ ⋙ sectionsFunctor J X)
-        (Sheaf.ringMulHom R) (Sheaf.ringMulHom (pullbackRingSheaf K Ψ R))
+      map_mul' := fun x y ↦ (CategoryTheory.Functor.map_binaryOp_of_prodComparison Ψ (Φ ⋙ CategoryTheory.Sheaf.sectionsFunctor J X)
+        (CategoryTheory.Sheaf.ringMulHom R) (CategoryTheory.Sheaf.ringMulHom (pullbackRingSheaf K Ψ R))
         (ringMul_map_aux' K Ψ R) x y).symm
-      map_zero' := (map_constOp_of_terminalComparison Ψ (Φ ⋙ sectionsFunctor J X)
-        (Sheaf.ringZeroHom R) (Sheaf.ringZeroHom (pullbackRingSheaf K Ψ R))
+      map_zero' := (CategoryTheory.Functor.map_constOp_of_terminalComparison Ψ (Φ ⋙ CategoryTheory.Sheaf.sectionsFunctor J X)
+        (CategoryTheory.Sheaf.ringZeroHom R) (CategoryTheory.Sheaf.ringZeroHom (pullbackRingSheaf K Ψ R))
         (ringZero_map_aux K Ψ R)).symm
-      map_one' := (map_constOp_of_terminalComparison Ψ (Φ ⋙ sectionsFunctor J X)
-        (Sheaf.ringOneHom R) (Sheaf.ringOneHom (pullbackRingSheaf K Ψ R))
+      map_one' := (CategoryTheory.Functor.map_constOp_of_terminalComparison Ψ (Φ ⋙ CategoryTheory.Sheaf.sectionsFunctor J X)
+        (CategoryTheory.Sheaf.ringOneHom R) (CategoryTheory.Sheaf.ringOneHom (pullbackRingSheaf K Ψ R))
         (ringOne_map_aux K Ψ R)).symm }
 
 /-- Taking the inverse image of a sheaf of rings along `Ψ` and then along `Φ` is taking it along
@@ -171,14 +171,14 @@ identity on underlying sheaves of sets. -/
 @[simp]
 lemma pullbackRingSheafCompIso_hom_ringSheafMap :
     (sheafCompose J (forget RingCat.{ww})).map (pullbackRingSheafCompIso J K Φ Ψ R).hom =
-      𝟙 (Φ.obj (Ψ.obj (Sheaf.ringSheaf R))) :=
+      𝟙 (Φ.obj (Ψ.obj (CategoryTheory.Sheaf.ringSheaf R))) :=
   rfl
 
 /-- The inverse comparison is also the identity on underlying sheaves of sets. -/
 @[simp]
 lemma pullbackRingSheafCompIso_inv_ringSheafMap :
     (sheafCompose J (forget RingCat.{ww})).map (pullbackRingSheafCompIso J K Φ Ψ R).inv =
-      𝟙 (Φ.obj (Ψ.obj (Sheaf.ringSheaf R))) :=
+      𝟙 (Φ.obj (Ψ.obj (CategoryTheory.Sheaf.ringSheaf R))) :=
   rfl
 
 end RingComp
@@ -282,8 +282,8 @@ open Stacks.Sheaves.ToposPushforward Stacks.Sheaves.ToposPullback
 
 universe v u w v' u' w' v'' u'' w''
 
-variable {X : RingedSite.{u, v, w}} {Y : RingedSite.{u', v', w'}}
-  {Z : RingedSite.{u'', v'', w''}}
+variable {X : Stacks.AlgebraicGeometry.RingedSite.{u, v, w}} {Y : Stacks.AlgebraicGeometry.RingedSite.{u', v', w'}}
+  {Z : Stacks.AlgebraicGeometry.RingedSite.{u'', v'', w''}}
   [X.J.HasSheafCompose (forget RingCat.{w})]
   [Y.J.HasSheafCompose (forget RingCat.{w'})]
   [Z.J.HasSheafCompose (forget RingCat.{w''})]
@@ -296,8 +296,8 @@ and the structure map of the composite is
 `O_Z ⟶ g_*O_Y ⟶ g_*f_*O_X ≅ (g ∘ f)_*O_X`, the last step being the canonical comparison of
 successive direct images with the direct image of the composite. -/
 @[stacks 01D3 "part (3): composition"]
-noncomputable def comp (g : RingedToposHom Y Z) (f : RingedToposHom X Y) :
-    RingedToposHom X Z where
+noncomputable def _root_.Stacks.AlgebraicGeometry.RingedToposHom.comp (g : Stacks.AlgebraicGeometry.RingedToposHom Y Z) (f : Stacks.AlgebraicGeometry.RingedToposHom X Y) :
+    Stacks.AlgebraicGeometry.RingedToposHom X Z where
   toToposHom := g.toToposHom.comp f.toToposHom
   fSharp := g.fSharp ≫ (pushforwardCommRingFunctor g.toToposHom).map f.fSharp ≫
     (pushforwardCommRingCompIso f.toToposHom g.toToposHom X.O).hom
@@ -305,12 +305,12 @@ noncomputable def comp (g : RingedToposHom Y Z) (f : RingedToposHom X Y) :
 /-- The underlying morphism of topoi of a composite of morphisms of ringed topoi is the
 composite of the underlying morphisms of topoi. -/
 @[simp]
-theorem comp_toToposHom (g : RingedToposHom Y Z) (f : RingedToposHom X Y) :
-    (comp g f).toToposHom = g.toToposHom.comp f.toToposHom := rfl
+theorem _root_.Stacks.AlgebraicGeometry.RingedToposHom.comp_toToposHom (g : Stacks.AlgebraicGeometry.RingedToposHom Y Z) (f : Stacks.AlgebraicGeometry.RingedToposHom X Y) :
+    (Stacks.AlgebraicGeometry.RingedToposHom.comp g f).toToposHom = g.toToposHom.comp f.toToposHom := rfl
 
 /-- On underlying sheaves of sets, the structure map of a composite of morphisms of ringed topoi
 is the composite `O_Z ⟶ g_*O_Y ⟶ g_*f_*O_X` of the structure maps. -/
-lemma comp_fSharp_forget (g : RingedToposHom Y Z) (f : RingedToposHom X Y) :
+lemma _root_.Stacks.AlgebraicGeometry.RingedToposHom.comp_fSharp_forget (g : Stacks.AlgebraicGeometry.RingedToposHom Y Z) (f : Stacks.AlgebraicGeometry.RingedToposHom X Y) :
     Z.forgetRing.map (g.comp f).fSharp =
       Z.forgetRing.map g.fSharp ≫
         g.toToposHom.pushforward.map (Y.forgetRing.map f.fSharp) := by

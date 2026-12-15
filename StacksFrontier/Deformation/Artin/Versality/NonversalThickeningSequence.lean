@@ -85,9 +85,10 @@ meeting only the `n`-th point, which this route replaces by the base change just
 * [Stacks Project, Tag 06AD](https://stacks.math.columbia.edu/tag/06AD)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits TopologicalSpace
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.TopologicalSpace
 
 namespace Deformation.Artin
 
@@ -259,42 +260,42 @@ theirs and the strong limit cutoff is not reached. -/
 private theorem pushout_scheme_size_lt {B : AlgebraicGeometry.BigFppfSite.{u}}
     {U A T : Scheme.{u}} (i : U ⟶ A) (f : U ⟶ T)
     [IsClosedImmersion i] [IsAffine A] [IsAffine T] [HasPushout i f]
-    (hA : A.size < B.cutoff) (hT : T.size < B.cutoff) :
-    (pushout i f).size < B.cutoff := by
+    (hA : (AlgebraicGeometry.Scheme.size A) < B.cutoff) (hT : (AlgebraicGeometry.Scheme.size T) < B.cutoff) :
+    (AlgebraicGeometry.Scheme.size (pushout i f)) < B.cutoff := by
   let : IsAffine (pushout i f) :=
     Stacks.Pushout.isAffine_pushout_of_isClosedImmersion_of_isAffine i f
-  have hcard : Cardinal.mk (Γ(pushout i f, ⊤)) ≤ max A.size T.size := by
+  have hcard : Cardinal.mk (Γ(pushout i f, ⊤)) ≤ max (AlgebraicGeometry.Scheme.size A) (AlgebraicGeometry.Scheme.size T) := by
     calc
       Cardinal.mk (Γ(pushout i f, ⊤)) ≤ Cardinal.mk (Γ(T, ⊤) × Γ(A, ⊤)) :=
         mk_le_prod_of_isPullback _ _ _ _
           (Stacks.Pushout.isPullback_appTop_pushout_of_isAffine i f)
-      _ ≤ max A.size T.size := by
+      _ ≤ max (AlgebraicGeometry.Scheme.size A) (AlgebraicGeometry.Scheme.size T) := by
         rw [Cardinal.mk_prod, Cardinal.lift_id, Cardinal.lift_id]
-        have hA' : Cardinal.mk (Γ(A, ⊤)) ≤ A.size :=
-          Scheme.mk_sections_le_size A ⟨⊤, isAffineOpen_top A⟩
-        have hT' : Cardinal.mk (Γ(T, ⊤)) ≤ T.size :=
-          Scheme.mk_sections_le_size T ⟨⊤, isAffineOpen_top T⟩
-        rcases le_total A.size T.size with h | h
+        have hA' : Cardinal.mk (Γ(A, ⊤)) ≤ (AlgebraicGeometry.Scheme.size A) :=
+          AlgebraicGeometry.Scheme.mk_sections_le_size A ⟨⊤, isAffineOpen_top A⟩
+        have hT' : Cardinal.mk (Γ(T, ⊤)) ≤ (AlgebraicGeometry.Scheme.size T) :=
+          AlgebraicGeometry.Scheme.mk_sections_le_size T ⟨⊤, isAffineOpen_top T⟩
+        rcases le_total (AlgebraicGeometry.Scheme.size A) (AlgebraicGeometry.Scheme.size T) with h | h
         · calc
-            Cardinal.mk (Γ(T, ⊤)) * Cardinal.mk (Γ(A, ⊤)) ≤ T.size * T.size :=
+            Cardinal.mk (Γ(T, ⊤)) * Cardinal.mk (Γ(A, ⊤)) ≤ (AlgebraicGeometry.Scheme.size T) * (AlgebraicGeometry.Scheme.size T) :=
               mul_le_mul' hT' (hA'.trans h)
-            _ ≤ T.size :=
+            _ ≤ (AlgebraicGeometry.Scheme.size T) :=
               (Cardinal.mul_le_max_of_aleph0_le_left
-                (Scheme.aleph0_le_size T)).trans_eq (by rw [max_self])
-            _ ≤ max A.size T.size := le_max_of_le_right le_rfl
+                (AlgebraicGeometry.Scheme.aleph0_le_size T)).trans_eq (by rw [max_self])
+            _ ≤ max (AlgebraicGeometry.Scheme.size A) (AlgebraicGeometry.Scheme.size T) := le_max_of_le_right le_rfl
         · calc
-            Cardinal.mk (Γ(T, ⊤)) * Cardinal.mk (Γ(A, ⊤)) ≤ A.size * A.size :=
+            Cardinal.mk (Γ(T, ⊤)) * Cardinal.mk (Γ(A, ⊤)) ≤ (AlgebraicGeometry.Scheme.size A) * (AlgebraicGeometry.Scheme.size A) :=
               mul_le_mul' (hT'.trans h) hA'
-            _ ≤ A.size :=
+            _ ≤ (AlgebraicGeometry.Scheme.size A) :=
               (Cardinal.mul_le_max_of_aleph0_le_left
-                (Scheme.aleph0_le_size A)).trans_eq (by rw [max_self])
-            _ ≤ max A.size T.size := le_max_left _ _
-  rcases le_total A.size T.size with h | h
-  · refine Scheme.size_lt_of_isAffine_of_mk_le B.aleph0_lt_cutoff B.cutoff_isStrongPrelimit hT
+                (AlgebraicGeometry.Scheme.aleph0_le_size A)).trans_eq (by rw [max_self])
+            _ ≤ max (AlgebraicGeometry.Scheme.size A) (AlgebraicGeometry.Scheme.size T) := le_max_left _ _
+  rcases le_total (AlgebraicGeometry.Scheme.size A) (AlgebraicGeometry.Scheme.size T) with h | h
+  · refine AlgebraicGeometry.Scheme.size_lt_of_isAffine_of_mk_le B.aleph0_lt_cutoff B.cutoff_isStrongPrelimit hT
       (hcard.trans ?_)
     rw [max_eq_right h]
     exact Cardinal.self_le_power _ Cardinal.one_le_aleph0
-  · refine Scheme.size_lt_of_isAffine_of_mk_le B.aleph0_lt_cutoff B.cutoff_isStrongPrelimit hA
+  · refine AlgebraicGeometry.Scheme.size_lt_of_isAffine_of_mk_le B.aleph0_lt_cutoff B.cutoff_isStrongPrelimit hA
       (hcard.trans ?_)
     rw [max_eq_left h]
     exact Cardinal.self_le_power _ Cardinal.one_le_aleph0
@@ -567,7 +568,7 @@ private theorem fiberSquareComparison_equiv_of_RS
     (B : AlgebraicGeometry.BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
     {F : Type v} [Category.{w} F]
     (p : F ⥤ AlgebraicGeometry.BigFppfOver B S hS)
-    (hp : p.IsFiberedInGroupoids) [p.IsFibered]
+    (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p)) [p.IsFibered]
     (hRS : SatisfiesRSStar B S hS p hp)
     {U V W Z : AlgebraicGeometry.BigAffineFppf B S hS}
     (f : U ⟶ V) (g : U ⟶ W) (i : V ⟶ Z) (j : W ⟶ Z)
@@ -581,7 +582,7 @@ private theorem fiberSquareComparison_equiv_of_RS
       (((AlgebraicGeometry.BigAffineFppf.toScheme B S hS).map g).appTop.hom))
     (hker : RingHom.ker
       (((AlgebraicGeometry.BigAffineFppf.toScheme B S hS).map g).appTop.hom) ^ 2 = ⊥) :
-    (fiberSquareComparison p (Functor.chosenPullbacks p)
+    (fiberSquareComparison p (CategoryTheory.Functor.chosenPullbacks p)
       ((AlgebraicGeometry.BigAffineFppf.inclusion B S hS).map f)
       ((AlgebraicGeometry.BigAffineFppf.inclusion B S hS).map g)
       ((AlgebraicGeometry.BigAffineFppf.inclusion B S hS).map i)
@@ -738,7 +739,7 @@ private theorem pushout_modules_isPullback
       (Stacks.Pushout.preimage_preimage_eq_of_comm f g (pushout.inl f g) (pushout.inr f g)
         pushout.condition V.unop)).map
     (forget₂ CommRingCat RingCat ⋙ forget₂ RingCat AddCommGrpCat)
-  refine IsPullback.of_eq hs rfl rfl rfl ?_
+  refine CategoryTheory.IsPullback.of_eq hs rfl rfl rfl ?_
   apply AddCommGrpCat.hom_ext
   ext s
   simp only [Functor.map_comp, ConcreteCategory.comp_apply]
@@ -863,7 +864,7 @@ section CompatibleMaps
 isomorphism of pullback functors. -/
 private theorem pullback_eqToHom_fac
     {C : Type*} [Category C] {F : Type*} [Category F]
-    (p : F ⥤ C) (c : p.ChoiceOfPullbacks) {U Z : C}
+    (p : F ⥤ C) (c : (CategoryTheory.Functor.ChoiceOfPullbacks p)) {U Z : C}
     {f g : U ⟶ Z} (h : f = g) (z : p.Fiber Z) :
     Functor.Fiber.fiberInclusion.map
         ((eqToIso (congrArg c.pullbackFunctor h)).hom.app z) ≫ c.map g z = c.map f z := by
@@ -875,7 +876,7 @@ private theorem pullback_eqToHom_fac
 iterated pullbacks around the square. -/
 private theorem fiberSquareComparison_iso_fac
     {C : Type*} [Category C] {F : Type*} [Category F]
-    (p : F ⥤ C) (c : p.ChoiceOfPullbacks)
+    (p : F ⥤ C) (c : (CategoryTheory.Functor.ChoiceOfPullbacks p))
     {U V W Z : C} (f : U ⟶ V) (g : U ⟶ W)
     (i : V ⟶ Z) (j : W ⟶ Z) (h : f ≫ i = g ≫ j) (z : p.Fiber Z) :
     Functor.Fiber.fiberInclusion.map
@@ -885,7 +886,7 @@ private theorem fiberSquareComparison_iso_fac
     ((c.objCompIso f i z).inv ≫
       (eqToIso (congrArg c.pullbackFunctor h)).hom.app z ≫
       (c.objCompIso g j z).hom) ≫ _ = _
-  simp only [Functor.map_comp, Category.assoc, Functor.ChoiceOfPullbacks.objCompIso_hom_fac]
+  simp only [Functor.map_comp, Category.assoc, CategoryTheory.Functor.ChoiceOfPullbacks.objCompIso_hom_fac]
   rw [pullback_eqToHom_fac p c h]
   have he := c.objCompIso_hom_fac f i z
   rw [← he, ← Category.assoc, ← Functor.map_comp]
@@ -896,7 +897,7 @@ equivalence.** Given arrows out of a common object over the two near legs, there
 object over the far corner receiving compatible arrows from both. -/
 private theorem exists_compatible_maps_of_fiberSquareComparison
     {C : Type*} [Category C] {F : Type*} [Category F]
-    (p : F ⥤ C) (hp : p.IsFiberedInGroupoids) (c : p.ChoiceOfPullbacks)
+    (p : F ⥤ C) (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p)) (c : (CategoryTheory.Functor.ChoiceOfPullbacks p))
     {U V W Z : C} (f : U ⟶ V) (g : U ⟶ W)
     (i : V ⟶ Z) (j : W ⟶ Z) (h : f ≫ i = g ≫ j)
     (he : (fiberSquareComparison p c f g i j h).IsEquivalence)
@@ -945,7 +946,7 @@ private theorem exists_compatible_maps_of_fiberSquareComparison
           Functor.Fiber.fiberInclusion.map ((c.pullbackFunctor f).map η.fst) ≫
           c.map f (c.obj i z) ≫ c.map i z := by
         simpa only [ai, ← hda, Category.assoc, pair,
-          Functor.ChoiceOfPullbacks.pullbackFunctor, Functor.Fiber.fiberInclusion,
+          CategoryTheory.Functor.ChoiceOfPullbacks.pullbackFunctor, Functor.Fiber.fiberInclusion,
           fiberSquareComparison,
           CategoricalPullback.CatCommSqOver.toFunctorToCategoricalPullback] using
           congrArg (fun k => Functor.Fiber.fiberInclusion.map da ≫ k ≫ c.map i z) hwa.symm
@@ -960,7 +961,7 @@ private theorem exists_compatible_maps_of_fiberSquareComparison
         simp only [Category.assoc]
         rw [← Category.assoc (Functor.Fiber.fiberInclusion.map da)
           (Functor.Fiber.fiberInclusion.map e.hom), hdem]
-        simpa only [Category.assoc, pair, Functor.ChoiceOfPullbacks.pullbackFunctor,
+        simpa only [Category.assoc, pair, CategoryTheory.Functor.ChoiceOfPullbacks.pullbackFunctor,
           Functor.Fiber.fiberInclusion, fiberSquareComparison,
           CategoricalPullback.CatCommSqOver.toFunctorToCategoricalPullback] using
           congrArg (fun k => Functor.Fiber.fiberInclusion.map db ≫ k ≫ c.map j z) hwb
@@ -984,7 +985,7 @@ public theorem exists_compatible_maps_over_affine_pushout
     (B : AlgebraicGeometry.BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
     {F : Type v} [Category.{w} F]
     (p : F ⥤ AlgebraicGeometry.BigFppfOver B S hS)
-    (hp : p.IsFiberedInGroupoids)
+    (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p))
     (hRS : SatisfiesRSStar B S hS p hp)
     {U V W Z : AlgebraicGeometry.BigAffineFppf B S hS}
     (f : U ⟶ V) (g : U ⟶ W) (i : V ⟶ Z) (j : W ⟶ Z)
@@ -1013,7 +1014,7 @@ public theorem exists_compatible_maps_over_affine_pushout
   let : p.IsFibered := hp.isFibered
   let ι := AlgebraicGeometry.BigAffineFppf.inclusion B S hS
   exact exists_compatible_maps_of_fiberSquareComparison p hp
-    (Functor.chosenPullbacks p) (ι.map f) (ι.map g) (ι.map i) (ι.map j)
+    (CategoryTheory.Functor.chosenPullbacks p) (ι.map f) (ι.map g) (ι.map i) (ι.map j)
     (by simpa only [Functor.map_comp] using congrArg ι.map h)
     (fiberSquareComparison_equiv_of_RS B S hS p hp hRS f g i j h hsq hsurj hker)
     x a b α hα β hβ
@@ -1024,7 +1025,7 @@ public theorem exists_compatible_maps_over_scheme_square
     (B : AlgebraicGeometry.BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
     {F : Type v} [Category.{w} F]
     (p : F ⥤ AlgebraicGeometry.BigFppfOver B S hS)
-    (hp : p.IsFiberedInGroupoids)
+    (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p))
     (hRS : SatisfiesRSStar B S hS p hp)
     {U A T P : Over S} {hU : B.Contains U.left} {hA : B.Contains A.left}
     {hT : B.Contains T.left} {hP : B.Contains P.left}
@@ -1098,7 +1099,7 @@ receiving compatible morphisms from `a` and from `b`. -/
 private theorem exists_compatible_maps_over_square
     (B : AlgebraicGeometry.BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
     {F : Type v} [Category.{w} F]
-    (p : F ⥤ AlgebraicGeometry.BigFppfOver B S hS) (hp : p.IsFiberedInGroupoids)
+    (p : F ⥤ AlgebraicGeometry.BigFppfOver B S hS) (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p))
     (hRS : SatisfiesRSStar B S hS p hp)
     {x a b : F}
     [IsAffine ((p ⋙ Over.post B.inclusion).obj x).left]
@@ -1168,10 +1169,10 @@ private abbrev HasNoLocalRetraction {F : Type*} [Category F]
 private theorem hasPullbacks_of_isFiberedInGroupoids
     {C : Type*} [Category C] [HasPullbacks C]
     {F : Type*} [Category F] (p : F ⥤ C)
-    (hp : p.IsFiberedInGroupoids) : HasPullbacks F := by
+    (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p)) : HasPullbacks F := by
   let : ∀ {X Y Z : F} {f : X ⟶ Z} {g : Y ⟶ Z}, HasPullback f g :=
     fun {_ _ _} {f} {g} =>
-      Functor.IsFiberedInGroupoids.hasPullback p hp f g
+      CategoryTheory.Functor.IsFiberedInGroupoids.hasPullback p hp f g
   exact hasPullbacks_of_hasLimit_cospan F
 
 /-- **Absence of a local retraction is inherited by a further morphism.** A retraction on a
@@ -1215,7 +1216,7 @@ in groupoids over the big fppf site. -/
 private theorem noLocalRetraction_comp_onSite
     (B : AlgebraicGeometry.BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
     {F : Type v} [Category.{w} F]
-    (p : F ⥤ AlgebraicGeometry.BigFppfOver B S hS) (hp : p.IsFiberedInGroupoids)
+    (p : F ⥤ AlgebraicGeometry.BigFppfOver B S hS) (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p))
     {x a b : F} (f : x ⟶ a) (g : a ⟶ b)
     (u₀ : (AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj (p.obj x))
     (hf : HasNoLocalRetraction (p ⋙ AlgebraicGeometry.BigFppfOver.toScheme B S hS) f u₀) :
@@ -1270,7 +1271,7 @@ again a first-order thickening, the ideal of `a ⟶ z` is the residue field at `
 private theorem exists_extension_by_pushout
     (B : AlgebraicGeometry.BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
     {F : Type v} [Category.{w} F]
-    (p : F ⥤ AlgebraicGeometry.BigFppfOver B S hS) (hp : p.IsFiberedInGroupoids)
+    (p : F ⥤ AlgebraicGeometry.BigFppfOver B S hS) (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p))
     (hRS : SatisfiesRSStar B S hS p hp)
     {x a b : F} [IsAffine ((p ⋙ Over.post B.inclusion).obj x).left]
     (α : x ⟶ a) (β : x ⟶ b)
@@ -1355,7 +1356,7 @@ public theorem exists_sequence_firstOrderThickenings_without_localRetraction
     (B : AlgebraicGeometry.BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
     {F : Type v} [Category.{w} F]
     (p : F ⥤ AlgebraicGeometry.BigFppfOver B S hS)
-    (hp : p.IsFiberedInGroupoids)
+    (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p))
     (hRS : SatisfiesRSStar B S hS p hp)
     (U : Over S) [IsAffine U.left] [IsLocallyNoetherian S]
     [LocallyOfFiniteType U.hom] [QuasiCompact U.hom]
@@ -1470,3 +1471,4 @@ public theorem exists_sequence_firstOrderThickenings_without_localRetraction
 end Deformation.Artin
 
 end
+end Stacks

@@ -68,9 +68,10 @@ sheaves of modules abelian.
 * [Stacks Project, Tag 08UG](https://stacks.math.columbia.edu/tag/08UG)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Pretriangulated HomologicalComplex
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.Pretriangulated _root_.HomologicalComplex
 open Deformation.ToposThickening
 
 universe v u w
@@ -82,11 +83,11 @@ attribute [local instance] HasDerivedCategory.standard
 variable {C : Type u} [Category.{v} C] {J : GrothendieckTopology C}
   [HasWeakSheafify J CommRingCat.{max u v w}]
   [J.HasSheafCompose (forget₂ CommRingCat.{max u v w} RingCat.{max u v w})]
-  [J.HasSheafCompose (forget CommRingCat.{max u v w})]
+  [J.HasSheafCompose (CategoryTheory.forget CommRingCat.{max u v w})]
   [HasWeakSheafify J AddCommGrpCat.{max u v w}]
   [J.WEqualsLocallyBijective AddCommGrpCat.{max u v w}]
   [J.WEqualsLocallyBijective CommRingCat.{max u v w}]
-  [J.HasSheafCompose (forget AddCommGrpCat.{max u v w})]
+  [J.HasSheafCompose (CategoryTheory.forget AddCommGrpCat.{max u v w})]
   [HasSheafify J AddCommGrpCat.{max u v w}]
   (D : FirstOrderLiftDiagram.{v, u, max u v w} J)
 
@@ -100,37 +101,37 @@ def liftDiagramNaiveCotangentTwoTerm :
       (SheafOfModules.{max u v w} (Stacks.SheafOfModules.Tensor.ringSheaf D.front.O)) 0) :=
   NaiveCotangentTwoTerm.ofDoubleNegOne (FirstOrderLiftDiagram.reducedDifferential D)
 
-omit [J.HasSheafCompose (forget CommRingCat.{max u v w})]
+omit [J.HasSheafCompose (CategoryTheory.forget CommRingCat.{max u v w})]
   [HasWeakSheafify J AddCommGrpCat.{max u v w}]
   [J.WEqualsLocallyBijective CommRingCat.{max u v w}]
-  [J.HasSheafCompose (forget AddCommGrpCat.{max u v w})] in
+  [J.HasSheafCompose (CategoryTheory.forget AddCommGrpCat.{max u v w})] in
 /-- The conormal term of `liftDiagramNaiveCotangentTwoTerm D` is
 `FirstOrderLiftDiagram.reducedConormal D`. -/
 @[simp] theorem liftDiagramNaiveCotangentTwoTerm_conormal :
     (liftDiagramNaiveCotangentTwoTerm D).conormal = FirstOrderLiftDiagram.reducedConormal D := rfl
 
-omit [J.HasSheafCompose (forget CommRingCat.{max u v w})]
+omit [J.HasSheafCompose (CategoryTheory.forget CommRingCat.{max u v w})]
   [HasWeakSheafify J AddCommGrpCat.{max u v w}]
   [J.WEqualsLocallyBijective CommRingCat.{max u v w}]
-  [J.HasSheafCompose (forget AddCommGrpCat.{max u v w})] in
+  [J.HasSheafCompose (CategoryTheory.forget AddCommGrpCat.{max u v w})] in
 /-- The degree `0` term of `liftDiagramNaiveCotangentTwoTerm D` is
 `FirstOrderLiftDiagram.reducedDegreeZero D`. -/
 @[simp] theorem liftDiagramNaiveCotangentTwoTerm_base :
     (liftDiagramNaiveCotangentTwoTerm D).base = FirstOrderLiftDiagram.reducedDegreeZero D := rfl
 
-omit [J.HasSheafCompose (forget CommRingCat.{max u v w})]
+omit [J.HasSheafCompose (CategoryTheory.forget CommRingCat.{max u v w})]
   [HasWeakSheafify J AddCommGrpCat.{max u v w}]
   [J.WEqualsLocallyBijective CommRingCat.{max u v w}]
-  [J.HasSheafCompose (forget AddCommGrpCat.{max u v w})] in
+  [J.HasSheafCompose (CategoryTheory.forget AddCommGrpCat.{max u v w})] in
 /-- The differential of `liftDiagramNaiveCotangentTwoTerm D` is
 `FirstOrderLiftDiagram.reducedDifferential D`. -/
 @[simp] theorem liftDiagramNaiveCotangentTwoTerm_d :
     (liftDiagramNaiveCotangentTwoTerm D).d = FirstOrderLiftDiagram.reducedDifferential D := rfl
 
-omit [J.HasSheafCompose (forget CommRingCat.{max u v w})]
+omit [J.HasSheafCompose (CategoryTheory.forget CommRingCat.{max u v w})]
   [HasWeakSheafify J AddCommGrpCat.{max u v w}]
   [J.WEqualsLocallyBijective CommRingCat.{max u v w}]
-  [J.HasSheafCompose (forget AddCommGrpCat.{max u v w})] in
+  [J.HasSheafCompose (CategoryTheory.forget AddCommGrpCat.{max u v w})] in
 /-- The underlying object of `liftDiagramNaiveCotangentTwoTerm D` is the image in the derived
 category of the complex `HomologicalComplex.double` of
 `FirstOrderLiftDiagram.reducedDifferential D` in degrees `-1` and `0`. -/
@@ -177,3 +178,4 @@ theorem liftDiagramObstructionClass_eq_zero_iff :
 end AlgebraicGeometry.RingedSpaceThickening
 
 end
+end Stacks

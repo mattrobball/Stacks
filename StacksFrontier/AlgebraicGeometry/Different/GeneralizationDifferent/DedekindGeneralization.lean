@@ -86,7 +86,7 @@ theorem generalizedDifferent_eq_unitSubmodule_of_isAffine' (ω : RelativeDualizi
     (τ : GeneralizedTraceSection ω) :
     letI : Algebra Γ(X, ⊤) Γ(Y, ⊤) := f.appTop.hom.toAlgebra
     generalizedDifferent ω τ =
-      (Scheme.IdealSheafData.ofIdealTop (dedekindDifferentIdeal setup)).unitSubmodule := by
+      (AlgebraicGeometry.Scheme.IdealSheafData.unitSubmodule (Scheme.IdealSheafData.ofIdealTop (dedekindDifferentIdeal setup))) := by
   revert setup
   rw [← appLE_top_top]
   exact fun setup h1 => generalizedDifferent_eq_unitSubmodule_of_isAffine ω setup h1 τ
@@ -128,8 +128,8 @@ theorem generalizedDifferent_spec_eq_tilde_dedekindDifferent {A B : Type u} [Com
           ∀ τ : GeneralizedTraceSection ω,
             Stacks.SheafOfModules.IsCoherent (generalizedDifferent ω τ).toSheafOfModules ∧
             generalizedDifferent ω τ =
-              (Scheme.IdealSheafData.ofIdealTop ((dedekindDifferentIdeal setup).map
-                (Scheme.ΓSpecIso (CommRingCat.of B)).inv.hom)).unitSubmodule) := by
+              (AlgebraicGeometry.Scheme.IdealSheafData.unitSubmodule (Scheme.IdealSheafData.ofIdealTop ((dedekindDifferentIdeal setup).map
+                (Scheme.ΓSpecIso (CommRingCat.of B)).inv.hom)))) := by
   let : IsNoetherianRing A := setup.isNoetherianRing
   let : Module.Finite A B := setup.finite
   let : IsNoetherianRing B := IsNoetherianRing.of_finite A B

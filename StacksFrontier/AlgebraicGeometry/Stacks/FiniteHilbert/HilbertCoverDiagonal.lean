@@ -36,19 +36,21 @@ morphisms into an object of the site over `U`.
 * [Stacks Project, Tag 05YQ](https://stacks.math.columbia.edu/tag/05YQ)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 open CategoryTheory.TwoFibreProductOver.DiagonalFibre
 
 universe u
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 attribute [local implicit_reducible] finiteCoverPointObj finiteCoverProjection
   CategoryTheory.Functor.Fiber
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S} {d : ℕ}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S} {d : ℕ}
 
 /-- The structure morphism of an object of the fibre of `ℋ_d` over `U`, read as a morphism to
 `U`. -/
@@ -112,14 +114,14 @@ theorem isHomLift_fiberSliceValueHom {U : BigFppfOver B S hS}
     (finiteCoverProjection (B := B) (S := S) (hS := hS) (d := d)).IsHomLift (𝟙 U)
       (fiberSliceValueHom x) := by
   have hA : ((Over.iteratedSliceBackward U).obj (Over.mk (𝟙 U.left))).hom =
-      eqToHom (Functor.overMap_obj_mkId U) := by
+      eqToHom (CategoryTheory.Functor.overMap_obj_mkId U) := by
     refine Over.OverMorphism.ext ?_
     change 𝟙 U.left = _
     simp
   refine CategoryTheory.IsHomLift.of_fac' _ (𝟙 U) (fiberSliceValueHom x)
-    (Functor.overMap_obj_mkId U) x.property ?_
+    (CategoryTheory.Functor.overMap_obj_mkId U) x.property ?_
   change ((Over.iteratedSliceBackward U).obj (Over.mk (𝟙 U.left))).hom ≫ eqToHom x.property.symm =
-    eqToHom (Functor.overMap_obj_mkId U) ≫ 𝟙 U ≫ eqToHom x.property.symm
+    eqToHom (CategoryTheory.Functor.overMap_obj_mkId U) ≫ 𝟙 U ≫ eqToHom x.property.symm
   rw [Category.id_comp]
   exact congrArg (fun k => k ≫ eqToHom x.property.symm) hA
 
@@ -128,7 +130,7 @@ base change of the structure morphism of an object `x` of the fibre of `ℋ_d` o
 terminal object of the slice at `U.left` is isomorphic to `x` in that fibre. -/
 def fiberSliceValueIso {U : BigFppfOver B S hS}
     (x : (finiteCoverProjection (B := B) (S := S) (hS := hS) (d := d)).Fiber U) :
-    Functor.sliceValue (finiteCoverProjection (B := B) (S := S) (hS := hS) (d := d)) U
+    CategoryTheory.Functor.sliceValue (finiteCoverProjection (B := B) (S := S) (hS := hS) (d := d)) U
         (Over.iteratedSliceBackward U ⋙ finiteCoverPointFunctor (fiberCoverHom x)
           (isFiniteLocallyFreeOfRank_fiberCoverHom x))
         (finiteCoverPointFunctor_backward_comp (fiberCoverHom x)
@@ -138,7 +140,7 @@ def fiberSliceValueIso {U : BigFppfOver B S hS}
       (d := d)).fiber_isGroupoid U
   haveI := isHomLift_fiberSliceValueHom x
   asIso (⟨fiberSliceValueHom x, isHomLift_fiberSliceValueHom x⟩ :
-    Functor.sliceValue (finiteCoverProjection (B := B) (S := S) (hS := hS) (d := d)) U
+    CategoryTheory.Functor.sliceValue (finiteCoverProjection (B := B) (S := S) (hS := hS) (d := d)) U
         (Over.iteratedSliceBackward U ⋙ finiteCoverPointFunctor (fiberCoverHom x)
           (isFiniteLocallyFreeOfRank_fiberCoverHom x))
         (finiteCoverPointFunctor_backward_comp (fiberCoverHom x)
@@ -148,7 +150,7 @@ def fiberSliceValueIso {U : BigFppfOver B S hS}
 two objects of the fibre of `ℋ_d` over `U`, the isomorphism presheaf of **Stacks 02ZB**, read on
 the slice of the site at the scheme underlying `U`, is the presheaf of morphisms into the object
 of the site representing `Isom_U(Z₁, Z₂)`. -/
-theorem exists_siteObject_isomPresheafIso (B : BigFppfSite.{u}) (S : Scheme.{u})
+theorem exists_siteObject_isomPresheafIso (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u})
     (hS : B.Contains S) (d : ℕ) (U : BigFppfOver B S hS) :
     letI : (finiteCoverProjection (B := B) (S := S) (hS := hS) (d := d)).IsFibered :=
       (isFiberedInGroupoids_finiteCoverProjection (B := B) (S := S) (hS := hS)
@@ -156,7 +158,7 @@ theorem exists_siteObject_isomPresheafIso (B : BigFppfSite.{u}) (S : Scheme.{u})
     ∀ x y : (finiteCoverProjection (B := B) (S := S) (hS := hS) (d := d)).Fiber U,
       ∃ I : BigFppfOver B U.left.obj U.left.property,
         Nonempty ((Over.iteratedSliceBackward U).op ⋙
-          (finiteCoverProjection (B := B) (S := S) (hS := hS) (d := d)).isomPresheaf x y ≅
+          (CategoryTheory.Functor.isomPresheaf (finiteCoverProjection (B := B) (S := S) (hS := hS) (d := d)) x y) ≅
             yoneda.obj I) := by
   intro x y
   have : (finiteCoverProjection (B := B) (S := S) (hS := hS) (d := d)).IsFibered :=
@@ -165,7 +167,7 @@ theorem exists_siteObject_isomPresheafIso (B : BigFppfSite.{u}) (S : Scheme.{u})
   obtain ⟨I, ⟨iso⟩⟩ := exists_siteObject_vertHomPresheafIso (fiberCoverHom x) (fiberCoverHom y)
     (isFiniteLocallyFreeOfRank_fiberCoverHom x) (isFiniteLocallyFreeOfRank_fiberCoverHom y)
   refine ⟨I, ⟨?_⟩⟩
-  have pointIso := Functor.vertHomPresheafIsoIsomPresheafOfPoint
+  have pointIso := CategoryTheory.Functor.vertHomPresheafIsoIsomPresheafOfPoint
     (finiteCoverProjection (B := B) (S := S) (hS := hS) (d := d))
     isFiberedInGroupoids_finiteCoverProjection U
     (pairFunctor
@@ -174,7 +176,7 @@ theorem exists_siteObject_isomPresheafIso (B : BigFppfSite.{u}) (S : Scheme.{u})
       (finiteCoverPointFunctor_backward_comp (fiberCoverHom y)
         (isFiniteLocallyFreeOfRank_fiberCoverHom y)))
     (pairFunctor_comp _ _)
-  have fibIso := Functor.backwardIsomPresheafIsoOfIso
+  have fibIso := CategoryTheory.Functor.backwardIsomPresheafIsoOfIso
     (finiteCoverProjection (B := B) (S := S) (hS := hS) (d := d))
     isFiberedInGroupoids_finiteCoverProjection U
     (fiberSliceValueIso x) (fiberSliceValueIso y)
@@ -184,7 +186,7 @@ theorem exists_siteObject_isomPresheafIso (B : BigFppfSite.{u}) (S : Scheme.{u})
 covers.** Every isomorphism sheaf of a fibre of `ℋ_d` is an algebraic space over the scheme the
 fibre sits over, namely the one represented by the object of the site representing
 `Isom_U(Z₁, Z₂)`. -/
-theorem isAlgebraicSpaceIsomPresheaf_finiteCoverFibered (B : BigFppfSite.{u}) (S : Scheme.{u})
+theorem isAlgebraicSpaceIsomPresheaf_finiteCoverFibered (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u})
     (hS : B.Contains S) (d : ℕ) :
     IsAlgebraicSpaceIsomPresheaf B S hS (finiteCoverFibered B S hS d) := by
   dsimp only [IsAlgebraicSpaceIsomPresheaf]
@@ -195,7 +197,7 @@ theorem isAlgebraicSpaceIsomPresheaf_finiteCoverFibered (B : BigFppfSite.{u}) (S
 
 /-- **The diagonal of the category of degree-`d` finite locally free covers is representable by
 algebraic spaces.** -/
-theorem hasRepresentableDiagonal_finiteCoverFibered (B : BigFppfSite.{u}) (S : Scheme.{u})
+theorem hasRepresentableDiagonal_finiteCoverFibered (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u})
     (hS : B.Contains S) (d : ℕ) :
     HasRepresentableDiagonal B S hS (finiteCoverFibered B S hS d) :=
   (hasRepresentableDiagonal_iff_isAlgebraicSpaceIsomPresheaf B S hS
@@ -205,3 +207,4 @@ theorem hasRepresentableDiagonal_finiteCoverFibered (B : BigFppfSite.{u}) (S : S
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

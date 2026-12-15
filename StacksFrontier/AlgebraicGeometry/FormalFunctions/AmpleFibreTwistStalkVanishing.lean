@@ -213,11 +213,11 @@ public theorem isZero_stalk_rightDerived_of_subsingleton_stalkBaseChange
     subsingleton_of_iso bc s1
   -- [Stacks, Tag 01XK] over the affine base `V`, then [Stacks, Tag 01E5]
   have : A.IsQuasicoherent := by rw [hA]; infer_instance
-  have s3 : Subsingleton ((baseExtendScalars q).obj ((moduleGlobalSections
+  have s3 : Subsingleton ((baseExtendScalars q).obj ((AlgebraicGeometry.moduleGlobalSections
       (V : Scheme.{u})).obj B)) :=
     subsingleton_of_iso ((baseExtendScalars q).mapIso
       (baseSectionsRightDerivedPushforwardIso (f ∣_ V) M' p ≪≫
-        (moduleGlobalSections (V : Scheme.{u})).mapIso
+        (AlgebraicGeometry.moduleGlobalSections (V : Scheme.{u})).mapIso
           ((higherDirectImageRestrictIso f V p).app M))).symm s2
   -- the sections of the pullback over the affine pair `(V, Spec 𝒪_{Y,y})`
   have s4 : Subsingleton (ModuleCat.of Γ(Spec (Y.presheaf.stalk y), ⊤)
@@ -226,9 +226,9 @@ public theorem isZero_stalk_rightDerived_of_subsingleton_stalkBaseChange
       (isAffineOpen_top (V : Scheme.{u})) (isAffineOpen_top (Spec (Y.presheaf.stalk y)))
       (le_preimage_top q ⊤)).symm s3
   -- `Spec 𝒪_{Y,y} ⟶ Y` factors through `V`
-  have s5 : Subsingleton ((moduleGlobalSections (Spec (Y.presheaf.stalk y))).obj
+  have s5 : Subsingleton ((AlgebraicGeometry.moduleGlobalSections (Spec (Y.presheaf.stalk y))).obj
       ((Scheme.Modules.pullback (Y.fromSpecStalk y)).obj A)) :=
-    subsingleton_of_iso ((moduleGlobalSections (Spec (Y.presheaf.stalk y))).mapIso
+    subsingleton_of_iso ((AlgebraicGeometry.moduleGlobalSections (Spec (Y.presheaf.stalk y))).mapIso
       ((Scheme.Modules.pullback q).mapIso
           ((Scheme.Modules.restrictFunctorIsoPullback V.ι).app A) ≪≫
         (Scheme.Modules.pullbackComp q V.ι).app A ≪≫
@@ -267,18 +267,18 @@ two are put together as
 `Stacks.FormalFunctions.exists_isZero_stalk_rightDerived_and_surjective_fiberTwist`. -/
 public theorem exists_isZero_stalk_rightDerived_twistModule (f : X ⟶ Y) [IsProper f]
     [AlgebraicGeometry.IsLocallyNoetherian Y] (y : Y) (F L : X.Modules)
-    [IsInvertibleModule X L] [F.IsCoherent]
+    [IsInvertibleModule X L] [(Root.SheafOfModules.IsCoherent F)]
     (hL : IsAmple (f.fiber y) (pullbackModule (f.fiberι y) L)) :
     ∃ d₀ : ℤ, ∀ d : ℤ, d₀ ≤ d → ∀ p : ℕ, 0 < p →
       IsZero ((((Scheme.Modules.pushforward f).rightDerived p).obj
         (twistModule X L F d)).presheaf.stalk y) := by
   obtain ⟨d₀, hd₀⟩ := exists_subsingleton_and_surjective_twistModule_stalkBaseChange f y F L hL
   refine ⟨d₀, fun d hd p hp => ?_⟩
-  have : (twistModule X L F d).IsCoherent :=
+  have : (Root.SheafOfModules.IsCoherent (twistModule X L F d)) :=
     AlgebraicGeometry.SheafOfModules.isCoherent_tensorSheaf_of_isInvertible X F
       (tensorPowModule X L d)
   have : (twistModule X L F d).IsQuasicoherent :=
-    _root_.isQuasicoherent_of_isCoherent (twistModule X L F d)
+    isQuasicoherent_of_isCoherent (twistModule X L F d)
   refine isZero_stalk_rightDerived_of_subsingleton_stalkBaseChange f y
     (twistModule X L F d) p ?_
   exact subsingleton_rightDerived_evaluation_of_iso

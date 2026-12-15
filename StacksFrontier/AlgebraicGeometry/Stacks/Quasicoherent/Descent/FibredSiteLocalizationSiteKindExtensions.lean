@@ -28,17 +28,19 @@ sheaves of modules is preserved across this equivalence.
   quasi-coherence on `𝒳_τ`.
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.FibredSite
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
   {𝒳 : Type (u + 1)} [Category.{u} 𝒳]
-  (p : 𝒳 ⥤ BigFppfOver B S hS) (hp : p.IsFiberedInGroupoids)
+  (p : 𝒳 ⥤ BigFppfOver B S hS) (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p))
 
 /-! ### The localization at an arbitrary topology, at an arbitrary pair of universes for `𝒳`
 
@@ -55,13 +57,13 @@ universe v w
 
 section
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
   {𝒳 : Type v} [Category.{w} 𝒳]
-  (p : 𝒳 ⥤ BigFppfOver B S hS) (hp : p.IsFiberedInGroupoids)
+  (p : 𝒳 ⥤ BigFppfOver B S hS) (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p))
 
 /-- The localization at an object `x` of the inherited `τ`-topology of `𝒳`. -/
 public abbrev localizedTopologyKind'
-    (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+    (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {𝒳 : Type v} [Category.{w} 𝒳] (p : 𝒳 ⥤ BigFppfOver B S hS)
     (τ : SiteKind) (x : 𝒳) : GrothendieckTopology (Over x) :=
   (BigFppfOver.associatedTopology B S hS p τ).over x
@@ -85,8 +87,8 @@ public instance isDenseSubsite_localizationEquivalence_functor_kind' (τ : SiteK
         (((B.baseTopology τ).over (B.obj hS)).over (p.obj x))
         ((B.baseTopology τ).over (p.obj x).left))
     have : p.IsFibered := hp.isFibered
-    have h₁ := Functor.IsInheritedTopology.mem_over_iff_functorPushforward hp
-      (Functor.isInheritedTopology_inheritedTopology p
+    have h₁ := CategoryTheory.Functor.IsInheritedTopology.mem_over_iff_functorPushforward hp
+      (CategoryTheory.Functor.isInheritedTopology_inheritedTopology p
         (BigFppfOver.baseOverTopology B S hS τ)) Y T
     have h₂ := Functor.functorPushforward_mem_iff
       (J := (BigFppfOver.baseOverTopology B S hS τ).over (p.obj x))
@@ -166,8 +168,8 @@ public theorem isQuasicoherentOnSite_over_eq_inverseImage_kind' (τ : SiteKind) 
             (contains_baseScheme' B S hS p x) τ)).inverseImage
         (localizationModulesEquivalenceKind' B S hS p hp τ x).inverse := by
   ext M
-  change M.IsQuasicoherentOnSite ↔
-    ((localizationModulesEquivalenceKind' B S hS p hp τ x).inverse.obj M).IsQuasicoherentOnSite
+  change (Stacks.SheafOfModules.IsQuasicoherentOnSite M) ↔
+    (Stacks.SheafOfModules.IsQuasicoherentOnSite ((localizationModulesEquivalenceKind' B S hS p hp τ x).inverse.obj M))
   rw [← Stacks.SheafOfModules.isQuasicoherentOnSite_reindex_iff_ofUniv
     (J' := localizedTopologyKind' B S hS p τ x) (localizationEquivalence' B S hS p hp x)
     (baseRingStructureSheaf B (baseScheme' B S hS p x) (contains_baseScheme' B S hS p x) τ)
@@ -179,9 +181,9 @@ public theorem isQuasicoherentOnSite_over_eq_inverseImage_kind' (τ : SiteKind) 
 quasi-coherent exactly when the corresponding sheaf of modules on `(Sch/U)_τ` is. -/
 public theorem isQuasicoherentOnSite_localization_iff_kind' (τ : SiteKind) (x : 𝒳)
     (M : SheafOfModules.{u} ((ringStructureSheafCore B S hS p hp τ).over x)) :
-    M.IsQuasicoherentOnSite ↔
-      ((localizationModulesEquivalenceKind' B S hS p hp τ x).inverse.obj
-        M).IsQuasicoherentOnSite :=
+    (Stacks.SheafOfModules.IsQuasicoherentOnSite M) ↔
+      (Stacks.SheafOfModules.IsQuasicoherentOnSite ((localizationModulesEquivalenceKind' B S hS p hp τ x).inverse.obj
+        M)) :=
   Iff.of_eq (congrFun (isQuasicoherentOnSite_over_eq_inverseImage_kind' B S hS p hp τ x) M)
 
 /-- **The localization criterion for quasi-coherence on `𝒳_τ`.**  A sheaf of modules on the
@@ -198,8 +200,8 @@ At `τ = .fppf` this is the 06WI statement
 `AlgebraicGeometry.FibredSite.isQuasicoherentOnSite_iff_forall_objectInverseImage'`. -/
 public theorem isQuasicoherentOnSite_iff_forall_objectInverseImageKind' (τ : SiteKind)
     (M : SheafOfModules.{u} (ringStructureSheafCore B S hS p hp τ)) :
-    M.IsQuasicoherentOnSite ↔
-      ∀ x : 𝒳, (objectInverseImageKind' B S hS p hp τ x M).IsQuasicoherentOnSite := by
+    (Stacks.SheafOfModules.IsQuasicoherentOnSite M) ↔
+      ∀ x : 𝒳, (Stacks.SheafOfModules.IsQuasicoherentOnSite (objectInverseImageKind' B S hS p hp τ x M)) := by
   refine ⟨fun hM x => (isQuasicoherentOnSite_localization_iff_kind' B S hS p hp τ x
       (M.over x)).1 (Stacks.SheafOfModules.isQuasicoherentOnSite_over M hM x), fun h => ?_⟩
   rw [Stacks.SheafOfModules.isQuasicoherentOnSite_iff_exists_cover_isQuasicoherentOnSite M]
@@ -212,3 +214,4 @@ end
 end AlgebraicGeometry.FibredSite
 
 end
+end Stacks

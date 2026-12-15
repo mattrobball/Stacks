@@ -98,7 +98,7 @@ theorem constantSheafRestrictionIso_inv_app_eq :
     simp
   refine (Equiv.eq_symm_apply _).mpr ((Adjunction.homEquiv_unit _ _ _ _).trans ?_)
   rw [sheafificationAdjunction_unit_app, hc]
-  exact Functor.IsDenseSubsite.toSheafify_comp_sheafEquivSheafificationCompatibility_hom_app
+  exact CategoryTheory.Functor.IsDenseSubsite.toSheafify_comp_sheafEquivSheafificationCompatibility_hom_app
     J K G AddCommGrpCat.{t} ((Functor.const Dᵒᵖ).obj (AddCommGrpCat.of (ULift.{t} ℤ)))
 
 /-- **The cohomology comparison of a dense subsite respects torsor classes.** The isomorphism

@@ -109,7 +109,7 @@ private lemma etale_appTop_of_affine {X S : Scheme.{u}} [IsAffine X] [IsAffine S
 
 /-- An étale neighbourhood admits an affine chart around the distinguished point lying over an
 affine open of the base, on which its structure morphism is an étale ring map. -/
-private lemma exists_affine_etale_chart {S : Scheme.{u}} {s : S} (U : EtaleNeighborhood S s) :
+private lemma exists_affine_etale_chart {S : Scheme.{u}} {s : S} (U : AlgebraicGeometry.EtaleNeighborhood S s) :
     ∃ (V : S.affineOpens) (_ : s ∈ V.val) (A : U.scheme.affineOpens) (_ : U.point ∈ A.val)
       (hAV : A.val ≤ U.toBase ⁻¹ᵁ V.val), (U.toBase.appLE V.val A.val hAV).hom.Etale := by
   obtain ⟨-, ⟨V, hV, rfl⟩, hs, -⟩ :=
@@ -236,7 +236,7 @@ the point, an étale neighbourhood is locally dominated, at every point above th
 point, by a surjective finite locally free morphism. -/
 @[stacks 02LG]
 theorem exists_isFiniteLocallyFree_surjective_locally_lift_etaleNeighborhood
-    {S : Scheme.{u}} {s : S} (U : EtaleNeighborhood S s) :
+    {S : Scheme.{u}} {s : S} (U : AlgebraicGeometry.EtaleNeighborhood S s) :
     ∃ (V : S.affineOpens) (hs : s ∈ V.val) (T : Scheme.{u}) (π : T ⟶ V.val)
       (_ : Surjective π) (_ : Stacks.Morphisms.IsFiniteLocallyFree π),
       ∀ (t : T) (_ : π t = ⟨s, hs⟩),

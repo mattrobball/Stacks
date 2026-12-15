@@ -29,9 +29,11 @@ residue field.
 
 @[expose] public section
 
+namespace Stacks
 open IsLocalRing
 
 namespace Ring
+open scoped _root_.Ring
 
 variable {L : Type*} [CommRing L] [IsLocalRing L] [IsReduced L] {x y : L}
 
@@ -155,3 +157,4 @@ theorem ringKrullDim_eq_one_of_mul_eq_zero [IsNoetherianRing L] (hxy : x * y = 0
   rw [h0, zero_add]
 
 end Ring
+end Stacks

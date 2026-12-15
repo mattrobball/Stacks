@@ -49,15 +49,17 @@ objects admitting a pairing with the compact objects of `D(R)`, which are the pe
 * [Stacks Project, Tag 0FNS](https://stacks.math.columbia.edu/tag/0FNS)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
 
-open CategoryTheory CategoryTheory.Limits StacksDraft.DerivedHom StacksDraft.Perfect
-open scoped DirectSum CategoryTheory.Prod
+open _root_.CategoryTheory _root_.CategoryTheory.Limits StacksDraft.DerivedHom StacksDraft.Perfect
+open scoped _root_.DirectSum CategoryTheory.Prod
 
 universe u v w
 
 namespace DerivedCategory.Invertible
+open scoped _root_.DerivedCategory
 
 variable {R : Type u} [CommRing R]
   [HasDerivedCategory.{w} (ModuleCat.{max u v} (ULift.{v} R))]
@@ -103,9 +105,9 @@ private theorem isCompactObject_of_injective_postcomp
     {C : Type*} [Category C] [Preadditive C]
     {D : Type*} [Category D] [Preadditive D]
     (F : C ⥤ D) [F.Additive] [∀ J : Type w, PreservesColimitsOfShape (Discrete J) F]
-    (P : C) (U : D) [IsCompactObject.{w} U] (η : U ⟶ F.obj P)
+    (P : C) (U : D) [CategoryTheory.IsCompactObject.{w} U] (η : U ⟶ F.obj P)
     (hη : ∀ Y, Function.Injective (fun f : P ⟶ Y => η ≫ F.map f)) :
-    IsCompactObject.{w} P := by
+    CategoryTheory.IsCompactObject.{w} P := by
   classical
   constructor
   intro J _ E _
@@ -116,7 +118,7 @@ private theorem isCompactObject_of_injective_postcomp
     (isColimitMapCoconeCofanMkEquiv F E (Sigma.ι E))
       (isColimitOfPreserves F (coproductIsCoproduct E))
   obtain ⟨s, a, ha⟩ := StacksDraft.Perfect.exists_sum_cofan_of_isCompactObject U ι hc (η ≫ F.map f)
-  let p (j : J) : (∐ E) ⟶ E j := Sigma.desc (Pi.single j (𝟙 (E j)))
+  let p (j : J) : (∐ E) ⟶ E j := Limits.Sigma.desc (Pi.single j (𝟙 (E j)))
   have hproj (j : J) (hj : j ∈ s) : η ≫ F.map f ≫ F.map (p j) = a j := by
     rw [← Category.assoc, ← ha, Preadditive.sum_comp]
     have hterm (i : J) : (a i ≫ ι i) ≫ F.map (p j) =
@@ -143,8 +145,8 @@ private theorem isCompactObject_of_injective_postcomp
 private theorem isCompactObject_map_equivalence
     {C : Type*} [Category C] [Preadditive C]
     {D : Type*} [Category D] [Preadditive D]
-    (e : C ≌ D) [e.inverse.Additive] (P : C) [IsCompactObject.{w} P] :
-    IsCompactObject.{w} (e.functor.obj P) :=
+    (e : C ≌ D) [e.inverse.Additive] (P : C) [CategoryTheory.IsCompactObject.{w} P] :
+    CategoryTheory.IsCompactObject.{w} (e.functor.obj P) :=
   isCompactObject_of_injective_postcomp e.inverse (e.functor.obj P) P (e.unitIso.app P).hom
     fun _ _ _ h => e.inverse.map_injective ((cancel_epi (e.unitIso.app P).hom).1 h)
 
@@ -258,7 +260,7 @@ private theorem internalCurryMor_transpose_naturality
 private theorem isPerfect_iff_isCompactObject_of_hasDerivedCategory
     {S : Type x} [CommRing S] [hc : HasDerivedCategory.{z} (ModuleCat.{x} S)]
     (M : DerivedCategory (ModuleCat.{x} S)) :
-    IsPerfect M ↔ IsCompactObject.{x} M := by
+    IsPerfect M ↔ CategoryTheory.IsCompactObject.{x} M := by
   let h₀ := HasDerivedCategory.standard (ModuleCat.{x} S)
   let Q₀ := @DerivedCategory.Q (ModuleCat.{x} S) _ _ h₀
   let Q := @DerivedCategory.Q (ModuleCat.{x} S) _ _ hc
@@ -286,9 +288,9 @@ private theorem isPerfect_iff_isCompactObject_of_hasDerivedCategory
     let := hc
     have := h
     let : e.symm.inverse.Additive := hF
-    have hcompact : IsCompactObject.{x} (e.inverse.obj (e.functor.obj M)) :=
+    have hcompact : CategoryTheory.IsCompactObject.{x} (e.inverse.obj (e.functor.obj M)) :=
       isCompactObject_map_equivalence e.symm _
-    have : IsCompactObject.{x} ((e.functor ⋙ e.inverse).obj M) := hcompact
+    have : CategoryTheory.IsCompactObject.{x} ((e.functor ⋙ e.inverse).obj M) := hcompact
     exact isCompactObject_of_injective_postcomp (𝟭 _) M _ (e.unitIso.app M).inv
       (fun _ _ _ h => (cancel_epi (e.unitIso.app M).inv).1 h)
   · intro h
@@ -353,7 +355,7 @@ set_option backward.isDefEq.respectTransparency false in
 private theorem internalCurryMor_precompose_models
     (d : DerivedHomData S)
     (A B C L I : CochainComplex (ModuleCat.{x} S) ℤ)
-    (hB : B.KFlat) [L.IsKInjective] [I.IsKInjective]
+    (hB : (Stacks.CochainComplex.KFlat B)) [L.IsKInjective] [I.IsKInjective]
     (a : A ⟶ CochainComplex.HomComplexR S L I)
     (c : C ⟶ CochainComplex.HomComplexR S B L) :
     let Q := DerivedCategory.Q (C := ModuleCat.{x} S)
@@ -391,7 +393,7 @@ set_option backward.isDefEq.respectTransparency false in
 private theorem internalCurryMor_transpose_models
     (d : DerivedHomData S)
     (A B C L I : CochainComplex (ModuleCat.{x} S) ℤ)
-    (hB : B.KFlat) (hC : C.KFlat) [L.IsKInjective] [I.IsKInjective]
+    (hB : (Stacks.CochainComplex.KFlat B)) (hC : (Stacks.CochainComplex.KFlat C)) [L.IsKInjective] [I.IsKInjective]
     (a : A ⟶ CochainComplex.HomComplexR S L I)
     (c : C ⟶ CochainComplex.HomComplexR S B L)
     (t : (A ⊗ B) ⊗ C ⟶ I)
@@ -435,7 +437,7 @@ private theorem internalCurryMor_transpose_models
   rw [← he, hf, d.homEquiv_naturality_left, AddEquiv.apply_symm_apply]
 
 
-open CochainComplex HomComplex HomologicalComplex
+open _root_.CochainComplex _root_.CochainComplex.HomComplex _root_.HomologicalComplex
 
 
 omit [HasDerivedCategory.{z} (ModuleCat.{x} S)] in
@@ -487,7 +489,7 @@ private theorem evaluationToIteratedHomComplex_apply
     (B L I : CochainComplex (ModuleCat.{x} S) ℤ)
     (t r n : ℤ) (h : t + r = n) (a : Cochain L I t) (b : B.X r)
     (s p : ℤ) (hp : s + n = p) (c : Cochain B L s) :
-    (((ιTensorObj (HomComplexR S L I) B t r n h ≫
+    (((ιTensorObj (Stacks.CochainComplex.HomComplexR S L I) B t r n h ≫
       (ChainEvaluation.chainEvaluation B L I).f n).hom
       (a ⊗ₜ[S] b)).v s p hp).hom c =
         (r * s).negOnePow •
@@ -495,7 +497,7 @@ private theorem evaluationToIteratedHomComplex_apply
   obtain rfl : n = t + r := by omega
   obtain rfl : p = (r + s) + t := by omega
   have he (q s : ℤ) (hs : q - r = s) (c : Cochain B L s) :
-      (((ιTensorObj (HomComplexR S L I) B t r (t + r) rfl ≫
+      (((ιTensorObj (Stacks.CochainComplex.HomComplexR S L I) B t r (t + r) rfl ≫
         (ChainEvaluation.chainEvaluation B L I).f
           (t + r)).hom (a ⊗ₜ[S] b)).v s (q + t) (by omega)).hom c =
         (r + -q * r).negOnePow •
@@ -542,7 +544,7 @@ private theorem evaluationToIteratedHomComplex_curry
       (C ⊗ B) L g
     (a ⊗ₘ 𝟙 B) ≫
         ChainEvaluation.chainEvaluation B L I ≫
-        Stacks.HomComplex.TensorHomMap.precomp S C (HomComplexR S B L) I c ≫
+        Stacks.HomComplex.TensorHomMap.precomp S C (Stacks.CochainComplex.HomComplexR S B L) I c ≫
         Stacks.HomComplex.TensorHomMap.postcomp S C I I (𝟙 I) =
       Stacks.HomComplex.TensorHomMap.Phi S (A ⊗ B) C ≫ Stacks.HomComplex.TensorHomMap.postcomp S C
         ((A ⊗ B) ⊗ C) I
@@ -569,10 +571,10 @@ private theorem evaluationToIteratedHomComplex_curry
   erw [tensorHom_apply]
   simp only [HomologicalComplex.id_f, ModuleCat.hom_id, LinearMap.id_apply]
   rw [show ((ChainEvaluation.chainEvaluation B L I).f n
-    ((ιTensorObj (HomComplexR S L I) B t r n htr).hom
+    ((ιTensorObj (Stacks.CochainComplex.HomComplexR S L I) B t r n htr).hom
       (((Stacks.HomComplex.TensorHomMap.Phi S A L ≫ Stacks.HomComplex.TensorHomMap.postcomp S L (A ⊗
         L) I f).f t).hom a ⊗ₜ[S] b))) =
-    (ιTensorObj (HomComplexR S L I) B t r n htr ≫
+    (ιTensorObj (Stacks.CochainComplex.HomComplexR S L I) B t r n htr ≫
       (ChainEvaluation.chainEvaluation B L I).f n).hom
       (((Stacks.HomComplex.TensorHomMap.Phi S A L ≫ Stacks.HomComplex.TensorHomMap.postcomp S L (A ⊗
         L) I f).f t).hom a ⊗ₜ[S] b) from rfl]
@@ -625,7 +627,7 @@ private theorem curry_precomp
 
 private theorem homEquiv_curry_precomp_models
     (d : DerivedHomData S)
-    (A B L I : CochainComplex (ModuleCat.{x} S) ℤ) (hB : B.KFlat)
+    (A B L I : CochainComplex (ModuleCat.{x} S) ℤ) (hB : (Stacks.CochainComplex.KFlat B))
     [L.IsKInjective] [I.IsKInjective] (l : B ⟶ L) (f : A ⊗ L ⟶ I) :
     let Q := DerivedCategory.Q (C := ModuleCat.{x} S)
     let a := Stacks.HomComplex.TensorHomMap.Phi S A L ≫ Stacks.HomComplex.TensorHomMap.postcomp S L
@@ -654,7 +656,7 @@ private theorem homEquiv_curry_precomp_models
 
 
 private theorem isIso_Q_tensorLeft (d : DerivedHomData S)
-    (A : CochainComplex (ModuleCat.{x} S) ℤ) (hA : A.KFlat)
+    (A : CochainComplex (ModuleCat.{x} S) ℤ) (hA : (Stacks.CochainComplex.KFlat A))
     {B C : CochainComplex (ModuleCat.{x} S) ℤ} (f : B ⟶ C) [QuasiIso f] :
     IsIso (DerivedCategory.Q.map (𝟙 A ⊗ₘ f)) := by
   let Q := DerivedCategory.Q (C := ModuleCat.{x} S)
@@ -674,7 +676,7 @@ private theorem isIso_Q_tensorLeft (d : DerivedHomData S)
 
 private theorem tensorAssoc_comparison (d : DerivedHomData S)
     (A B C : CochainComplex (ModuleCat.{x} S) ℤ)
-    (hA : A.KFlat) (hB : B.KFlat) (hC : C.KFlat) :
+    (hA : (Stacks.CochainComplex.KFlat A)) (hB : (Stacks.CochainComplex.KFlat B)) (hC : (Stacks.CochainComplex.KFlat C)) :
     let Q := DerivedCategory.Q (C := ModuleCat.{x} S)
     (d.tensorAssoc (Q.obj A) (Q.obj B) (Q.obj C)).hom ≫
         d.tensor.map (𝟙 (Q.obj A) ×ₘ (d.tensorIso B C hC).hom) ≫
@@ -731,7 +733,7 @@ private theorem tensorAssoc_comparison (d : DerivedHomData S)
 /-- A K-flat model of a derived object. -/
 private structure TensorRepresentative (X : DerivedCategory (ModuleCat.{x} S)) where
   complex : CochainComplex (ModuleCat.{x} S) ℤ
-  flat : complex.KFlat
+  flat : (Stacks.CochainComplex.KFlat complex)
   iso : X ≅ DerivedCategory.Q.obj complex
 
 private def tensorRepresentative (X : DerivedCategory (ModuleCat.{x} S)) :
@@ -985,7 +987,7 @@ private theorem isPerfect_of_pairing
     {M N : DerivedCategory (ModuleCat.{max u v} (ULift.{v} R))}
     (p : DerivedLeftDualPairing M N) : IsPerfect M := by
   apply (isPerfect_iff_isCompactObject_of_hasDerivedCategory M).mpr
-  have : IsCompactObject.{max u v} (unitObject (R := R)) :=
+  have : CategoryTheory.IsCompactObject.{max u v} (unitObject (R := R)) :=
     (isPerfect_iff_isCompactObject_of_hasDerivedCategory _).mp isPerfect_unitObject
   let d := (derivedHomData (R := R)).toDerivedHomAdjunction
   have : (Prod.sectL _ N ⋙ d.tensor).Additive := tensorRight_additive d N
@@ -1197,3 +1199,4 @@ public theorem isPerfect_iff_exists_leftDual
 end DerivedCategory.Invertible
 
 end
+end Stacks

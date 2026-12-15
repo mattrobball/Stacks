@@ -34,23 +34,23 @@ variable {R S : Type*} [CommRing R] [CommRing S] {M : Type*} [AddCommGroup M] [M
 
 /-- Mapping the symmetric algebra along `(φ, u)` and then along a left inverse `(ψ, w)` is the
 identity. -/
-private theorem mapₛₗ_mapₛₗ_of_leftInverse (φ : R →+* S) (u : M →ₛₗ[φ] N) (ψ : S →+* R)
+private theorem _root_.Stacks.SymPow.mapₛₗ_mapₛₗ_of_leftInverse (φ : R →+* S) (u : M →ₛₗ[φ] N) (ψ : S →+* R)
     (w : N →ₛₗ[ψ] M) (h₁ : ∀ r, ψ (φ r) = r) (h₃ : ∀ m, w (u m) = m)
     (x : SymmetricAlgebra R M) :
-    SymmetricAlgebra.mapₛₗ ψ w (SymmetricAlgebra.mapₛₗ φ u x) = x :=
-  (SymmetricAlgebra.mapₛₗ_eq_comp u w (LinearMap.id) (fun r => (h₁ r).symm)
+    Stacks.SymmetricAlgebra.mapₛₗ ψ w (Stacks.SymmetricAlgebra.mapₛₗ φ u x) = x :=
+  (Stacks.SymmetricAlgebra.mapₛₗ_eq_comp u w (LinearMap.id) (fun r => (h₁ r).symm)
     (fun m => (h₃ m).symm) x).symm.trans
-    (SymmetricAlgebra.mapₛₗ_eq_self _ (fun _ => rfl) (fun _ => rfl) _)
+    (Stacks.SymmetricAlgebra.mapₛₗ_eq_self _ (fun _ => rfl) (fun _ => rfl) _)
 
 /-- The base change of a symmetric power along a ring isomorphism and a bijective semilinear map is
 bijective, with inverse the base change along the inverses. -/
-theorem symMapIntₛₗ_bijective (n : ℤ) (φ : R →+* S) (u : M →ₛₗ[φ] N) (ψ : S →+* R)
+theorem _root_.Stacks.SymPow.symMapIntₛₗ_bijective (n : ℤ) (φ : R →+* S) (u : M →ₛₗ[φ] N) (ψ : S →+* R)
     (w : N →ₛₗ[ψ] M) (h₁ : ∀ r, ψ (φ r) = r) (h₂ : ∀ s, φ (ψ s) = s) (h₃ : ∀ m, w (u m) = m)
     (h₄ : ∀ m, u (w m) = m) :
-    Function.Bijective (symMapIntₛₗ n φ u) :=
-  Function.bijective_iff_has_inverse.mpr ⟨symMapIntₛₗ n ψ w,
-    fun x => Subtype.ext (mapₛₗ_mapₛₗ_of_leftInverse φ u ψ w h₁ h₃ x.val),
-    fun y => Subtype.ext (mapₛₗ_mapₛₗ_of_leftInverse ψ w φ u h₂ h₄ y.val)⟩
+    Function.Bijective (Stacks.SymPow.symMapIntₛₗ n φ u) :=
+  Function.bijective_iff_has_inverse.mpr ⟨Stacks.SymPow.symMapIntₛₗ n ψ w,
+    fun x => Subtype.ext (Stacks.SymPow.mapₛₗ_mapₛₗ_of_leftInverse φ u ψ w h₁ h₃ x.val),
+    fun y => Subtype.ext (Stacks.SymPow.mapₛₗ_mapₛₗ_of_leftInverse ψ w φ u h₂ h₄ y.val)⟩
 
 end SymPow
 
@@ -85,20 +85,20 @@ theorem homogeneousProd_transport (k : ℕ) (z : Fin k → (Q₁ 1).obj X₁) :
     exact (hmul (k : ℤ) 1 _ _).trans (congrArg (fun t => (A₂.mul (k : ℤ) 1).app X₂ t
       (τ 1 (z (Fin.last k)))) (ih fun i => z i.castSucc))
 
-variable (g₁ : UnitalHom (_root_.PresheafOfModules.symPowIntGradedAlgebra P₁) A₁)
-  (g₂ : UnitalHom (_root_.PresheafOfModules.symPowIntGradedAlgebra P₂) A₂)
+variable (g₁ : UnitalHom (PresheafOfModules.symPowIntGradedAlgebra P₁) A₁)
+  (g₂ : UnitalHom (PresheafOfModules.symPowIntGradedAlgebra P₂) A₂)
   (u : P₁.obj X₁ →ₛₗ[φ] P₂.obj X₂)
   (hgen : ∀ s : P₁.obj X₁,
     τ 1 (_root_.PresheafOfModules.Hom.app (g₁.app 1) X₁
-        (_root_.PresheafOfModules.Hom.app (_root_.PresheafOfModules.symPowIntGen P₁) X₁ s)) =
+        (_root_.PresheafOfModules.Hom.app (PresheafOfModules.symPowIntGen P₁) X₁ s)) =
       _root_.PresheafOfModules.Hom.app (g₂.app 1) X₂
-        (_root_.PresheafOfModules.Hom.app (_root_.PresheafOfModules.symPowIntGen P₂) X₂ (u s)))
+        (_root_.PresheafOfModules.Hom.app (PresheafOfModules.symPowIntGen P₂) X₂ (u s)))
 
 include hmul hone hgen in
 /-- **Unital homomorphisms out of two sectionwise symmetric algebras, matched in degree one, are
 matched in every degree** along the base change `Symᵏ(u)` of the symmetric powers. -/
 theorem unitalHom_app_symMapIntₛₗ (k : ℕ)
-    (x : (_root_.PresheafOfModules.symPowInt (k : ℤ) P₁).obj X₁) :
+    (x : (PresheafOfModules.symPowInt (k : ℤ) P₁).obj X₁) :
     τ k (_root_.PresheafOfModules.Hom.app (g₁.app k) X₁ x) =
       _root_.PresheafOfModules.Hom.app (g₂.app k) X₂ (SymPow.symMapIntₛₗ (k : ℤ) φ u x) := by
   let L : SymPow.symmetricPower k ((O₁ ⋙ forget₂ CommRingCat RingCat).obj X₁) (P₁.obj X₁)
@@ -108,10 +108,10 @@ theorem unitalHom_app_symMapIntₛₗ (k : ℕ)
   have hLR : L = R := by
     refine SymPow.ext_of_prod_ι fun s => ?_
     have h₁ := A₁.unitalHom_app_prod_ι
-      (_root_.PresheafOfModules.symPowIntGen P₁ ≫ g₁.app 1) g₁ (fun _ _ => rfl) k X₁ s
+      (PresheafOfModules.symPowIntGen P₁ ≫ g₁.app 1) g₁ (fun _ _ => rfl) k X₁ s
       ⟨_, SymmetricAlgebra.prod_ι_mem _ s⟩ rfl
     have h₂ := A₂.unitalHom_app_prod_ι
-      (_root_.PresheafOfModules.symPowIntGen P₂ ≫ g₂.app 1) g₂ (fun _ _ => rfl) k X₂
+      (PresheafOfModules.symPowIntGen P₂ ≫ g₂.app 1) g₂ (fun _ _ => rfl) k X₂
       (fun i => u (s i))
       (SymPow.symMapIntₛₗ (k : ℤ) φ u ⟨_, SymmetricAlgebra.prod_ι_mem _ s⟩)
       (by

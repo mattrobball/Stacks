@@ -50,15 +50,17 @@ using that the target is separated.
 * [Stacks Project, Tag 08BD](https://stacks.math.columbia.edu/tag/08BD)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     (F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u) (hF : IsAlgebraicSpace B S hS F)
 
 /-! ### Uniqueness -/
@@ -67,7 +69,7 @@ variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
 map from an affine chart. -/
 private theorem eq_of_forall_affine_map_eq {N : Modules.{u, u} B S hS F hF}
     (W : SmallEtale B S hS F) {s t : N.val.obj (op W)}
-    (h : ∀ (V : SmallEtale B S hS F), IsAffine (chartScheme V) → ∀ q : V ⟶ W,
+    (h : ∀ (V : SmallEtale B S hS F), AlgebraicGeometry.IsAffine (chartScheme V) → ∀ q : V ⟶ W,
       N.val.map q.op s = N.val.map q.op t) :
     s = t := by
   obtain ⟨ι, Y, a, haff, hcov, -⟩ := SmallEtale.exists_affine_etale_ofArrows B S hS F W
@@ -81,7 +83,7 @@ private theorem eq_of_forall_affine_map_eq {N : Modules.{u, u} B S hS F hF}
 /-- **Two morphisms of `𝒪_F`-modules which agree on the sections over every affine chart are
 equal**: every chart is covered by affine charts, and the target is separated. -/
 theorem hom_ext_of_isAffineChart {M N : Modules.{u, u} B S hS F hF} {f g : M ⟶ N}
-    (h : ∀ V : SmallEtale B S hS F, IsAffine (chartScheme V) →
+    (h : ∀ V : SmallEtale B S hS F, AlgebraicGeometry.IsAffine (chartScheme V) →
       ∀ x : M.val.obj (op V), f.val.app (op V) x = g.val.app (op V) x) :
     f = g := by
   ext ⟨W⟩ x
@@ -94,10 +96,10 @@ theorem hom_ext_of_isAffineChart {M N : Modules.{u, u} B S hS F hF} {f g : M ⟶
 section Glue
 
 variable {M N : Modules.{u, u} B S hS F hF}
-    (φ : ∀ V : SmallEtale B S hS F, IsAffine (chartScheme V) →
+    (φ : ∀ V : SmallEtale B S hS F, AlgebraicGeometry.IsAffine (chartScheme V) →
       (M.val.obj (op V) →ₗ[chartRing B S hS F hF V] N.val.obj (op V)))
-    (hφ : ∀ (V W : SmallEtale B S hS F) (hV : IsAffine (chartScheme V))
-      (hW : IsAffine (chartScheme W)) (f : W ⟶ V) (x : M.val.obj (op V)),
+    (hφ : ∀ (V W : SmallEtale B S hS F) (hV : AlgebraicGeometry.IsAffine (chartScheme V))
+      (hW : AlgebraicGeometry.IsAffine (chartScheme W)) (f : W ⟶ V) (x : M.val.obj (op V)),
       φ W hW (M.val.map f.op x) = N.val.map f.op (φ V hV x))
 
 /-- The given maps on the sections over the affine charts, as a morphism of the presheaves of
@@ -119,7 +121,7 @@ def homOfAffineChartsPresheaf : M.val.presheaf ⟶ N.val.presheaf :=
   Functor.IsCoverDense.sheafHom (affineChartsRestrictHom B S hS F hF φ hφ)
 
 /-- Over an affine chart the glued morphism is the given map. -/
-theorem homOfAffineChartsPresheaf_app (V : SmallEtale B S hS F) (hV : IsAffine (chartScheme V))
+theorem homOfAffineChartsPresheaf_app (V : SmallEtale B S hS F) (hV : AlgebraicGeometry.IsAffine (chartScheme V))
     (x : M.val.obj (op V)) :
     (homOfAffineChartsPresheaf B S hS F hF φ hφ).app (op V) x = φ V hV x := by
   have := SmallEtale.isCoverDense_affineEtaleInclusion B S hS F hF
@@ -132,7 +134,7 @@ theorem homOfAffineChartsPresheaf_smul (W : SmallEtale B S hS F)
     (homOfAffineChartsPresheaf B S hS F hF φ hφ).app (op W) (r • m) =
       r • (homOfAffineChartsPresheaf B S hS F hF φ hφ).app (op W) m := by
   set ψ := homOfAffineChartsPresheaf B S hS F hF φ hφ
-  have hnat : ∀ (V : SmallEtale B S hS F) (hV : IsAffine (chartScheme V)) (q : V ⟶ W)
+  have hnat : ∀ (V : SmallEtale B S hS F) (hV : AlgebraicGeometry.IsAffine (chartScheme V)) (q : V ⟶ W)
       (y : M.val.obj (op W)),
       N.val.map q.op (ψ.app (op W) y) = φ V hV (M.val.map q.op y) := fun V hV q y =>
     (ConcreteCategory.congr_hom (ψ.naturality q.op) y).symm.trans
@@ -152,7 +154,7 @@ def homOfAffineCharts : M ⟶ N :=
 
 /-- Over an affine chart the glued morphism of `𝒪_F`-modules is the given map. -/
 @[simp]
-theorem homOfAffineCharts_app (V : SmallEtale B S hS F) (hV : IsAffine (chartScheme V))
+theorem homOfAffineCharts_app (V : SmallEtale B S hS F) (hV : AlgebraicGeometry.IsAffine (chartScheme V))
     (x : M.val.obj (op V)) :
     (homOfAffineCharts B S hS F hF φ hφ).val.app (op V) x = φ V hV x :=
   homOfAffineChartsPresheaf_app B S hS F hF φ hφ V hV x
@@ -160,7 +162,7 @@ theorem homOfAffineCharts_app (V : SmallEtale B S hS F) (hV : IsAffine (chartSch
 /-- **Uniqueness of the glued morphism**: a morphism whose sections over the affine charts are
 the given maps is the glued morphism. -/
 theorem eq_homOfAffineCharts (f : M ⟶ N)
-    (hf : ∀ (V : SmallEtale B S hS F) (hV : IsAffine (chartScheme V)) (x : M.val.obj (op V)),
+    (hf : ∀ (V : SmallEtale B S hS F) (hV : AlgebraicGeometry.IsAffine (chartScheme V)) (x : M.val.obj (op V)),
       f.val.app (op V) x = φ V hV x) :
     f = homOfAffineCharts B S hS F hF φ hφ :=
   hom_ext_of_isAffineChart B S hS F hF fun V hV x =>
@@ -173,7 +175,7 @@ end Glue
 /-- **Two morphisms of inverse systems of `𝒪_F`-modules which agree on the sections over every
 affine chart, at every level, are equal.** -/
 theorem natTrans_ext_of_isAffineChart {E E' : ℕᵒᵖ ⥤ Modules.{u, u} B S hS F hF} {f g : E ⟶ E'}
-    (h : ∀ (n : ℕ) (V : SmallEtale B S hS F), IsAffine (chartScheme V) →
+    (h : ∀ (n : ℕ) (V : SmallEtale B S hS F), AlgebraicGeometry.IsAffine (chartScheme V) →
       ∀ x : (E.obj (op n)).val.obj (op V),
         (f.app (op n)).val.app (op V) x = (g.app (op n)).val.app (op V) x) :
     f = g := by
@@ -185,7 +187,7 @@ commutes with the transition maps on the sections over the affine charts is a mo
 inverse systems.** -/
 def natTransOfAffineCharts {E E' : ℕᵒᵖ ⥤ Modules.{u, u} B S hS F hF}
     (φ : ∀ n : ℕ, E.obj (op n) ⟶ E'.obj (op n))
-    (hφ : ∀ (n : ℕ) (V : SmallEtale B S hS F), IsAffine (chartScheme V) →
+    (hφ : ∀ (n : ℕ) (V : SmallEtale B S hS F), AlgebraicGeometry.IsAffine (chartScheme V) →
       ∀ x : (E.obj (op (n + 1))).val.obj (op V),
         (φ n).val.app (op V) ((E.map (homOfLE (Nat.le_add_right n 1)).op).val.app (op V) x) =
           (E'.map (homOfLE (Nat.le_add_right n 1)).op).val.app (op V)
@@ -198,7 +200,7 @@ def natTransOfAffineCharts {E E' : ℕᵒᵖ ⥤ Modules.{u, u} B S hS F hF}
 @[simp]
 theorem natTransOfAffineCharts_app {E E' : ℕᵒᵖ ⥤ Modules.{u, u} B S hS F hF}
     (φ : ∀ n : ℕ, E.obj (op n) ⟶ E'.obj (op n))
-    (hφ : ∀ (n : ℕ) (V : SmallEtale B S hS F), IsAffine (chartScheme V) →
+    (hφ : ∀ (n : ℕ) (V : SmallEtale B S hS F), AlgebraicGeometry.IsAffine (chartScheme V) →
       ∀ x : (E.obj (op (n + 1))).val.obj (op V),
         (φ n).val.app (op V) ((E.map (homOfLE (Nat.le_add_right n 1)).op).val.app (op V) x) =
           (E'.map (homOfLE (Nat.le_add_right n 1)).op).val.app (op V)
@@ -214,7 +216,7 @@ def coherentAdicSystemsHomOfAffineCharts
       ((Stacks.SheafOfModules.Tensor.ringSheaf (smallEtaleRingedSite B S hS F hF).O))).Submodule}
     {E E' : CoherentAdicSystems B S hS F hF 𝓘}
     (φ : ∀ n : ℕ, E.obj.obj (op n) ⟶ E'.obj.obj (op n))
-    (hφ : ∀ (n : ℕ) (V : SmallEtale B S hS F), IsAffine (chartScheme V) →
+    (hφ : ∀ (n : ℕ) (V : SmallEtale B S hS F), AlgebraicGeometry.IsAffine (chartScheme V) →
       ∀ x : (E.obj.obj (op (n + 1))).val.obj (op V),
         (φ n).val.app (op V) ((E.obj.map (homOfLE (Nat.le_add_right n 1)).op).val.app (op V) x) =
           (E'.obj.map (homOfLE (Nat.le_add_right n 1)).op).val.app (op V)
@@ -225,3 +227,4 @@ def coherentAdicSystemsHomOfAffineCharts
 end AlgebraicGeometry.Space
 
 end
+end Stacks

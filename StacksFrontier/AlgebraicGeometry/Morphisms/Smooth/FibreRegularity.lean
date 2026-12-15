@@ -60,18 +60,20 @@ fibre.
 
 public noncomputable section
 
-open CategoryTheory
+namespace Stacks
+open _root_.CategoryTheory
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- Evaluating a pulled-back global function at a point is the same as evaluating it there after
 restriction to an open neighbourhood. -/
-private theorem appLE_top_evaluation {X S : Scheme.{u}} (f : X ⟶ S) (V : X.Opens) (x : X)
+private theorem appLE_top_evaluation {X S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S) (V : X.Opens) (x : X)
     (hxV : x ∈ V) (hVU : V ≤ f ⁻¹ᵁ ⊤) :
     f.appLE ⊤ V hVU ≫ X.evaluation V x hxV = f.appTop ≫ X.Γevaluation x := by
-  simp only [Scheme.Hom.appLE, Scheme.evaluation, Scheme.Γevaluation, Scheme.Hom.appTop,
+  simp only [AlgebraicGeometry.Scheme.Hom.appLE, AlgebraicGeometry.Scheme.evaluation, AlgebraicGeometry.Scheme.Γevaluation, AlgebraicGeometry.Scheme.Hom.appTop,
     Category.assoc]
   rw [← Category.assoc (X.presheaf.map (homOfLE hVU).op), X.presheaf.germ_res]
   simp
@@ -84,22 +86,22 @@ local ring `𝒪_{X,x}` is a regular local ring. -/
   ega "IV 17.15.9" "a)",
   sga "1 II 5.10" "more general",
   sga "1 II 5.3" "more general"]
-theorem smoothAt_iff_isRegularLocalRing_stalk {k : Type u} [Field k] {X : Scheme.{u}}
-    (f : X ⟶ Spec (.of k)) [LocallyOfFiniteType f] (x : X)
+theorem smoothAt_iff_isRegularLocalRing_stalk {k : Type u} [Field k] {X : AlgebraicGeometry.Scheme.{u}}
+    (f : X ⟶ AlgebraicGeometry.Spec (.of k)) [AlgebraicGeometry.LocallyOfFiniteType f] (x : X)
     (hsep : letI : Algebra k (X.residueField x) :=
-        ((Scheme.ΓSpecIso (.of k)).inv ≫ f.appTop ≫ X.Γevaluation x).hom.toAlgebra
+        ((AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).inv ≫ f.appTop ≫ X.Γevaluation x).hom.toAlgebra
       Algebra.IsTranscendentalSeparable k (X.residueField x)) :
     InfinitesimalLifting.SmoothAt f x ↔ IsRegularLocalRing (X.presheaf.stalk x) := by
   let _ : Algebra k (X.residueField x) :=
-    ((Scheme.ΓSpecIso (.of k)).inv ≫ f.appTop ≫ X.Γevaluation x).hom.toAlgebra
+    ((AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).inv ≫ f.appTop ≫ X.Γevaluation x).hom.toAlgebra
   obtain ⟨_, ⟨V, hV, rfl⟩, hxV, -⟩ :=
     X.isBasis_affineOpens.exists_subset_of_mem_open (Set.mem_univ x) isOpen_univ
-  have hU : IsAffineOpen (⊤ : (Spec (.of k)).Opens) := isAffineOpen_top _
-  have hVU : V ≤ f ⁻¹ᵁ (⊤ : (Spec (.of k)).Opens) := by simp
-  let _ : Field Γ(Spec (.of k), ⊤) :=
-    ((Scheme.ΓSpecIso (.of k)).commRingCatIsoToRingEquiv.isField (Field.toIsField k)).toField
-  let _ : Algebra Γ(Spec (.of k), ⊤) Γ(X, V) := (f.appLE ⊤ V hVU).hom.toAlgebra
-  have : Algebra.FiniteType Γ(Spec (.of k), ⊤) Γ(X, V) := f.finiteType_appLE hU hV hVU
+  have hU : AlgebraicGeometry.IsAffineOpen (⊤ : (AlgebraicGeometry.Spec (.of k)).Opens) := AlgebraicGeometry.isAffineOpen_top _
+  have hVU : V ≤ f ⁻¹ᵁ (⊤ : (AlgebraicGeometry.Spec (.of k)).Opens) := by simp
+  let _ : Field Γ(AlgebraicGeometry.Spec (.of k), ⊤) :=
+    ((AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).commRingCatIsoToRingEquiv.isField (Field.toIsField k)).toField
+  let _ : Algebra Γ(AlgebraicGeometry.Spec (.of k), ⊤) Γ(X, V) := (f.appLE ⊤ V hVU).hom.toAlgebra
+  have : Algebra.FiniteType Γ(AlgebraicGeometry.Spec (.of k), ⊤) Γ(X, V) := f.finiteType_appLE hU hV hVU
   have : (hV.primeIdealOf ⟨x, hxV⟩).asIdeal.IsPrime := (hV.primeIdealOf ⟨x, hxV⟩).isPrime
   let _ : Algebra Γ(X, V) (X.presheaf.stalk x) := X.presheaf.algebra_section_stalk ⟨x, hxV⟩
   have : IsLocalization.AtPrime (X.presheaf.stalk x) (hV.primeIdealOf ⟨x, hxV⟩).asIdeal :=
@@ -117,27 +119,27 @@ theorem smoothAt_iff_isRegularLocalRing_stalk {k : Type u} [Field k] {X : Scheme
       IsLocalRing.ResidueField.algebraMap_eq]
     congr 1
     exact eL.commutes r
-  have key : (algebraMap Γ(Spec (.of k), ⊤) q.ResidueField)
+  have key : (algebraMap Γ(AlgebraicGeometry.Spec (.of k), ⊤) q.ResidueField)
       = (e : ↥(X.residueField x) →+* q.ResidueField).comp
           ((f.appTop ≫ X.Γevaluation x).hom) := by
     ext a
-    have h1 := congrArg (fun φ : Γ(Spec (.of k), ⊤) ⟶ X.residueField x => φ.hom a)
+    have h1 := congrArg (fun φ : Γ(AlgebraicGeometry.Spec (.of k), ⊤) ⟶ X.residueField x => φ.hom a)
       (appLE_top_evaluation f V x hxV hVU)
     simp only [CommRingCat.hom_comp, RingHom.coe_comp, Function.comp_apply] at h1 ⊢
-    rw [IsScalarTower.algebraMap_apply Γ(Spec (.of k), ⊤) Γ(X, V) q.ResidueField, ← h1]
+    rw [IsScalarTower.algebraMap_apply Γ(AlgebraicGeometry.Spec (.of k), ⊤) Γ(X, V) q.ResidueField, ← h1]
     exact (he ((f.appLE ⊤ V hVU).hom a)).symm
-  have hfs : Algebra.FormallySmooth Γ(Spec (.of k), ⊤) q.ResidueField := by
+  have hfs : Algebra.FormallySmooth Γ(AlgebraicGeometry.Spec (.of k), ⊤) q.ResidueField := by
     rw [← RingHom.formallySmooth_algebraMap, key]
     refine (RingHom.FormallySmooth.respectsIso.cancel_right_isIso
       (f.appTop ≫ X.Γevaluation x) e.toCommRingCatIso.hom).mpr ?_
     refine (RingHom.FormallySmooth.respectsIso.cancel_left_isIso
-      (Scheme.ΓSpecIso (.of k)).inv (f.appTop ≫ X.Γevaluation x)).mp ?_
+      (AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).inv (f.appTop ≫ X.Γevaluation x)).mp ?_
     exact RingHom.formallySmooth_algebraMap.mpr
       ((Algebra.FormallySmooth.iff_isTranscendentalSeparable k _).mpr hsep)
   have := (Algebra.FormallySmooth.iff_isTranscendentalSeparable _ _).mp hfs
-  rw [← Algebra.isSmoothAt_iff_isRegularLocalRing (k := Γ(Spec (.of k), ⊤)) q
-    (X.presheaf.stalk x), show Algebra.IsSmoothAt Γ(Spec (.of k), ⊤) q ↔ _ from
-      (formallySmooth_stalkMap_iff (⊤ : (Spec (.of k)).Opens) hU V hV hVU hxV).symm]
+  rw [← Algebra.isSmoothAt_iff_isRegularLocalRing (k := Γ(AlgebraicGeometry.Spec (.of k), ⊤)) q
+    (X.presheaf.stalk x), show Algebra.IsSmoothAt Γ(AlgebraicGeometry.Spec (.of k), ⊤) q ↔ _ from
+      (AlgebraicGeometry.formallySmooth_stalkMap_iff (⊤ : (AlgebraicGeometry.Spec (.of k)).Opens) hU V hV hVU hxV).symm]
   exact ⟨InfinitesimalLifting.SmoothAt.formallySmooth_stalkMap f x,
     InfinitesimalLifting.formallySmooth_stalkMap_smoothAt f x⟩
 
@@ -146,28 +148,28 @@ Let `g : Y ⟶ S` be flat and locally of finite presentation and let `y` be a po
 `g` over `s` whose local ring is a regular local ring and whose residue field is separable over
 `κ(s)`. Then `g` is smooth at the image of `y` in `Y`. -/
 @[ega "IV 17.5.1" "b')⇒a), b)⇒a)", sga "1 II 5.3" "more general"]
-theorem smoothAt_fiberι_of_isRegularLocalRing_stalk {Y S : Scheme.{u}} (g : Y ⟶ S)
-    [Flat g] [LocallyOfFinitePresentation g] (s : S) (y : g.fiber s)
+theorem smoothAt_fiberι_of_isRegularLocalRing_stalk {Y S : AlgebraicGeometry.Scheme.{u}} (g : Y ⟶ S)
+    [AlgebraicGeometry.Flat g] [AlgebraicGeometry.LocallyOfFinitePresentation g] (s : S) (y : g.fiber s)
     (hreg : IsRegularLocalRing ((g.fiber s).presheaf.stalk y))
     (hsep : letI : Algebra (S.residueField s) ((g.fiber s).residueField y) :=
-        ((Scheme.ΓSpecIso (S.residueField s)).inv ≫
+        ((AlgebraicGeometry.Scheme.ΓSpecIso (S.residueField s)).inv ≫
           (g.fiberToSpecResidueField s).appTop ≫ (g.fiber s).Γevaluation y).hom.toAlgebra
       Algebra.IsTranscendentalSeparable (S.residueField s) ((g.fiber s).residueField y)) :
     InfinitesimalLifting.SmoothAt g (g.fiberι s y) := by
   have hsq : IsPullback (g.fiberι s) (g.fiberToSpecResidueField s) g
       (S.fromSpecResidueField s) := IsPullback.of_hasPullback _ _
-  have : LocallyOfFinitePresentation (g.fiberToSpecResidueField s) :=
-    inferInstanceAs (LocallyOfFinitePresentation
+  have : AlgebraicGeometry.LocallyOfFinitePresentation (g.fiberToSpecResidueField s) :=
+    inferInstanceAs (AlgebraicGeometry.LocallyOfFinitePresentation
       (Limits.pullback.snd g (S.fromSpecResidueField s)))
   have hsm : InfinitesimalLifting.SmoothAt (g.fiberToSpecResidueField s) y :=
     (smoothAt_iff_isRegularLocalRing_stalk (k := ↥(S.residueField s))
       (g.fiberToSpecResidueField s) y hsep).mpr hreg
   have hmem : y ∈ (g.fiberToSpecResidueField s).smoothLocus :=
-    Scheme.Hom.mem_smoothLocus.mpr (hsm.formallySmooth_stalkMap _ _)
+    AlgebraicGeometry.Scheme.Hom.mem_smoothLocus.mpr (hsm.formallySmooth_stalkMap _ _)
   rw [Scheme.Hom.smoothLocus_eq_preimage_of_isPullback hsq (Or.inl inferInstance)] at hmem
   obtain ⟨U, hU, W, hW, hWU, hyW, hsmooth⟩ :=
-    exists_smooth_of_formallySmooth_stalk g (g.fiberι s y)
-      (Scheme.Hom.mem_smoothLocus.mp hmem)
+    AlgebraicGeometry.exists_smooth_of_formallySmooth_stalk g (g.fiberι s y)
+      (AlgebraicGeometry.Scheme.Hom.mem_smoothLocus.mp hmem)
   exact (InfinitesimalLifting.smoothAt_iff_exists_affine g _).2
     ⟨W, U, hW, hU, hyW, hWU, hsmooth⟩
 
@@ -175,11 +177,11 @@ theorem smoothAt_fiberι_of_isRegularLocalRing_stalk {Y S : Scheme.{u}} (g : Y �
 ring there is a field**, provided the residue field at that point is separable over the residue
 field of its image. A field is a regular local ring. -/
 @[ega "IV 17.5.1" "b')⇒a), b)⇒a)", sga "1 II 5.3" "special case"]
-theorem smoothAt_fiberι_of_isField_stalk {Y S : Scheme.{u}} (g : Y ⟶ S)
-    [Flat g] [LocallyOfFinitePresentation g] (s : S) (y : g.fiber s)
+theorem smoothAt_fiberι_of_isField_stalk {Y S : AlgebraicGeometry.Scheme.{u}} (g : Y ⟶ S)
+    [AlgebraicGeometry.Flat g] [AlgebraicGeometry.LocallyOfFinitePresentation g] (s : S) (y : g.fiber s)
     (hfld : IsField ((g.fiber s).presheaf.stalk y))
     (hsep : letI : Algebra (S.residueField s) ((g.fiber s).residueField y) :=
-        ((Scheme.ΓSpecIso (S.residueField s)).inv ≫
+        ((AlgebraicGeometry.Scheme.ΓSpecIso (S.residueField s)).inv ≫
           (g.fiberToSpecResidueField s).appTop ≫ (g.fiber s).Γevaluation y).hom.toAlgebra
       Algebra.IsTranscendentalSeparable (S.residueField s) ((g.fiber s).residueField y)) :
     InfinitesimalLifting.SmoothAt g (g.fiberι s y) := by
@@ -193,13 +195,13 @@ generates the maximal ideal of `𝒪_{Y,x}`, the local ring of the fibre at `x` 
 `κ(x)`, so it is a field; separability of the residue field of the fibre over `κ(g x)` then gives
 smoothness at `x`. -/
 @[sga "1 II 5.3" "special case"]
-theorem smoothAt_of_map_maximalIdeal_eq {Y S : Scheme.{u}} (g : Y ⟶ S)
-    [Flat g] [LocallyOfFinitePresentation g] (x : Y)
+theorem smoothAt_of_map_maximalIdeal_eq {Y S : AlgebraicGeometry.Scheme.{u}} (g : Y ⟶ S)
+    [AlgebraicGeometry.Flat g] [AlgebraicGeometry.LocallyOfFinitePresentation g] (x : Y)
     (hm : Ideal.map (g.stalkMap x).hom (IsLocalRing.maximalIdeal (S.presheaf.stalk (g x)))
       = IsLocalRing.maximalIdeal (Y.presheaf.stalk x))
     (hsep : letI : Algebra (S.residueField (g x))
               ((g.fiber (g x)).residueField (g.asFiber x)) :=
-            ((Scheme.ΓSpecIso (S.residueField (g x))).inv ≫
+            ((AlgebraicGeometry.Scheme.ΓSpecIso (S.residueField (g x))).inv ≫
                 (g.fiberToSpecResidueField (g x)).appTop ≫
                   (g.fiber (g x)).Γevaluation (g.asFiber x)).hom.toAlgebra
             Algebra.IsTranscendentalSeparable (S.residueField (g x))
@@ -213,3 +215,4 @@ theorem smoothAt_of_map_maximalIdeal_eq {Y S : Scheme.{u}} (g : Y ⟶ S)
   rwa [g.fiberι_asFiber x] at h
 
 end AlgebraicGeometry
+end Stacks

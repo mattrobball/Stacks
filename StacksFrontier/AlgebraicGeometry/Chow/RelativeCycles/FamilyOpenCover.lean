@@ -53,7 +53,7 @@ omit [LocallyOfFiniteType p] in
 /-- For an open immersion `i : V ⟶ T` of the base, the comparison morphism from the fibre of
 `W ×_T V ⟶ V` over `t` to the fibre of `W ⟶ T` over `i t` is an isomorphism. -/
 theorem isIso_restrictedFiberMap_of_isOpenImmersion (t : V) :
-    IsIso (restrictedFiberMap p (pullback.snd p i) (pullback.fst p i) i pullback.condition t) :=
+    IsIso (AlgebraicGeometry.restrictedFiberMap p (pullback.snd p i) (pullback.fst p i) i pullback.condition t) :=
   AlgebraicGeometry.isIso_baseChangeFiberMap p i t
 
 omit [LocallyOfFiniteType p] in
@@ -61,7 +61,7 @@ omit [LocallyOfFiniteType p] in
 points. -/
 theorem surjective_restrictedFiberMap_of_isOpenImmersion (t : V) :
     Function.Surjective
-      (restrictedFiberMap p (pullback.snd p i) (pullback.fst p i) i pullback.condition t) := by
+      (AlgebraicGeometry.restrictedFiberMap p (pullback.snd p i) (pullback.fst p i) i pullback.condition t) := by
   have := isIso_restrictedFiberMap_of_isOpenImmersion p i t
   exact (inferInstance : Surjective _).surj
 

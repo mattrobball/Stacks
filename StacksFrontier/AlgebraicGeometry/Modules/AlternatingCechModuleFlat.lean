@@ -85,14 +85,14 @@ variable {I : Type u} (U : I → X.Opens) (F : X.Modules)
 
 /-- **The sections of a flat quasi-coherent module over an affine open are flat over the
 base.** -/
-theorem sections_flat [F.IsQuasicoherent] (hflat : IsFlatOver f.toLRSHom.toShHom F)
+theorem sections_flat [F.IsQuasicoherent] (hflat : AlgebraicGeometry.IsFlatOver f.toLRSHom.toShHom F)
     (W : X.Opens) (hW : IsAffineOpen W) :
     letI := sectionsModule f F W
     Module.Flat A Γ(F, W) := by
   let := sectionsModule f F W
   let : Module Γ(Spec (CommRingCat.of A), ⊤) Γ(F, W) :=
     Module.compHom _ (f.appLE ⊤ W (by simp)).hom
-  have h2 := ((isFlatOver_tfae f F).out 1 2).mp hflat
+  have h2 := ((AlgebraicGeometry.isFlatOver_tfae f F).out 1 2).mp hflat
   have h : Module.Flat Γ(Spec (CommRingCat.of A), ⊤) Γ(F, W) :=
     h2 W hW ⊤ (isAffineOpen_top _) (by simp)
   let e : A ≃+* Γ(Spec (CommRingCat.of A), ⊤) :=
@@ -163,7 +163,7 @@ quasi-coherent module which is flat over an affine base, and a finite family of 
 of a scheme separated over that base, every term of the alternating Čech complex is a flat
 module over the base ring. -/
 theorem alternatingCechModuleComplex_flat [Finite I] [IsSeparated f] [F.IsQuasicoherent]
-    (hU : ∀ i, IsAffineOpen (U i)) (hflat : IsFlatOver f.toLRSHom.toShHom F) (n : ℕ) :
+    (hU : ∀ i, IsAffineOpen (U i)) (hflat : AlgebraicGeometry.IsFlatOver f.toLRSHom.toShHom F) (n : ℕ) :
     Module.Flat A ((alternatingCechModuleComplex f U F).X n) := by
   classical
   let : LinearOrder I := linearOrderOfSTO WellOrderingRel

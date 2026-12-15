@@ -65,15 +65,17 @@ nothing in this file bears on it. It is not "a size-free 07SR" and it is not Sta
 * [Stacks Project, Tag 03BU](https://stacks.math.columbia.edu/tag/03BU)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 variable {X : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
 
 /-! ### Membership of a field-valued point in a closed subspace -/
@@ -117,10 +119,10 @@ theorem mem_range_pointsMap_ι_iff_value_mem (hX : IsAlgebraicSpace B S hS X)
       p.value ∈ Z.obj (op p.siteObject) := by
   refine ⟨fun hmem => ?_, class_mem_range_pointsMap_ι_of_value_mem B S hS Z p⟩
   have hred : HasEtaleLocalProperty B S hS (yoneda.obj p.siteObject)
-      (fun T : Scheme.{u} => IsReduced T) :=
+      (fun T : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsReduced T) :=
     hasEtaleLocalProperty_of_representable B S hS (yoneda.obj p.siteObject)
-      (fun T : Scheme.{u} => IsReduced T) p.siteObject (Iso.refl _)
-      (inferInstanceAs (IsReduced (Spec (CommRingCat.of p.carrier))))
+      (fun T : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsReduced T) p.siteObject (Iso.refl _)
+      (inferInstanceAs (AlgebraicGeometry.IsReduced (AlgebraicGeometry.Spec (CommRingCat.of p.carrier))))
   have hrange : Set.range (pointsMap B S hS (yoneda.obj p.siteObject)
       (fieldPointPresheafHom B S hS p)) ⊆ Set.range (pointsMap B S hS Z.toFunctor Z.ι) :=
     Set.range_subset_iff.2 fun w => by rwa [pointsMap_fieldPointHom B S hS p w]
@@ -178,3 +180,4 @@ theorem range_pointsMap_ι_iInf_eq_iInter (hX : IsAlgebraicSpace B S hS X)
 end AlgebraicGeometry.Space
 
 end
+end Stacks

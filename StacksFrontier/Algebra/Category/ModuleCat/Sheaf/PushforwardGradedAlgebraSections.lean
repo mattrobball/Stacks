@@ -69,9 +69,9 @@ spelling, and it is supplied as the named argument `radj`.
 @[expose] public section
 
 open CategoryTheory MonoidalCategory CategoryTheory.Sheaf PresheafOfModules AlgebraicGeometry
-open RingedSpaceModuleAdjunction Stacks.RingedSpace Stacks.PullbackMonoidalSheaf
+open _root_.Stacks.RingedSpaceModuleAdjunction Stacks.RingedSpace Stacks.PullbackMonoidalSheaf
 open TopologicalSpace
-open SheafOfModules.GradedAlgebra
+open _root_.Stacks.SheafOfModules.GradedAlgebra
 open Stacks.SheafOfModules.TensorSheafification
 open Stacks.PullbackMonoidalSite Stacks.DifferentialGradedInverseImage
 open Stacks.DifferentialGradedPullbackConstruction

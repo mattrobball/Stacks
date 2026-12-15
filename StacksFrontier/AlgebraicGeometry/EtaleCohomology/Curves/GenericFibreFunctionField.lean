@@ -78,7 +78,7 @@ variable {X U : Scheme.{u}} [IrreducibleSpace X] [IrreducibleSpace U] (g : U ⟶
 /-- **The generic point of the source of a flat morphism to an irreducible scheme lies over the
 generic point of the target.** The whole space is the only irreducible component. -/
 theorem base_genericPoint_eq_genericPoint_of_flat : g.base (genericPoint U) = genericPoint X :=
-  base_eq_genericPoint_of_closure_mem_irreducibleComponents g
+  AlgebraicGeometry.base_eq_genericPoint_of_closure_mem_irreducibleComponents g
     (by simp [irreducibleComponents_eq_singleton, (genericPoint_spec U).def])
 
 /-- The generic fibre of a flat morphism from an irreducible scheme carries a point over the
@@ -118,7 +118,7 @@ projection `U ×_X Spec K ⟶ U`. -/
 def genericFibreToFunctionField :
     Γ(pullback g (genericPointInclusion X), ⊤) ⟶ U.functionField :=
   have := isIso_stalkMap_pullback_fst_genericPointInclusion X g (genericFibrePoint g)
-  (pullback g (genericPointInclusion X)).presheaf.germ ⊤ (genericFibrePoint g) trivial ≫
+  (pullback g (genericPointInclusion X)).presheaf.germ ⊤ (genericFibrePoint g) _root_.trivial ≫
     inv ((pullback.fst g (genericPointInclusion X)).stalkMap (genericFibrePoint g)) ≫
       (U.presheaf.stalkCongr (Inseparable.of_eq (fst_base_genericFibrePoint g))).hom
 
@@ -127,25 +127,25 @@ function on `U` restricted to the generic fibre is, as a rational function on `U
 at the generic point. This equation pins the comparison down. -/
 theorem appTop_genericFibreToFunctionField :
     (pullback.fst g (genericPointInclusion X)).appTop ≫ genericFibreToFunctionField g =
-      U.presheaf.germ ⊤ (genericPoint U) trivial := by
+      U.presheaf.germ ⊤ (genericPoint U) _root_.trivial := by
   have := isIso_stalkMap_pullback_fst_genericPointInclusion X g (genericFibrePoint g)
   have hg : ((pullback.fst g (genericPointInclusion X)).appTop ≫
-        (pullback g (genericPointInclusion X)).presheaf.germ ⊤ (genericFibrePoint g) trivial) ≫
+        (pullback g (genericPointInclusion X)).presheaf.germ ⊤ (genericFibrePoint g) _root_.trivial) ≫
           inv ((pullback.fst g (genericPointInclusion X)).stalkMap (genericFibrePoint g)) =
       U.presheaf.germ ⊤
-        ((pullback.fst g (genericPointInclusion X)).base (genericFibrePoint g)) trivial := by
+        ((pullback.fst g (genericPointInclusion X)).base (genericFibrePoint g)) _root_.trivial := by
     rw [IsIso.comp_inv_eq]
     exact (Scheme.Hom.germ_stalkMap (pullback.fst g (genericPointInclusion X)) ⊤
-      (genericFibrePoint g) trivial).symm
+      (genericFibrePoint g) _root_.trivial).symm
   rw [genericFibreToFunctionField, ← Category.assoc, ← Category.assoc, hg]
-  exact (U.presheaf.germ_stalkSpecializes (U := ⊤) trivial
+  exact (U.presheaf.germ_stalkSpecializes (U := ⊤) _root_.trivial
     (Inseparable.of_eq (fst_base_genericFibrePoint g)).symm.specializes)
 
 end Comparison
 
 section Ord
 
-variable {X U : Scheme.{u}} [IrreducibleSpace X] [IsIntegral U] [IsLocallyNoetherian U]
+variable {X U : Scheme.{u}} [IrreducibleSpace X] [AlgebraicGeometry.IsIntegral U] [IsLocallyNoetherian U]
   (g : U ⟶ X) [Flat g]
 
 /-- **The order of vanishing at a point of `U` of an invertible global function on the generic
@@ -154,7 +154,7 @@ on `U` by `Stacks.EtaleCohomology.genericFibreToFunctionField` and its order of 
 there. -/
 def genericFibreOrd (y : U) :
     Additive ((Γ(pullback g (genericPointInclusion X), ⊤))ˣ) →+ ℤ :=
-  (Scheme.ordAddMonoidHom y).comp
+  (AlgebraicGeometry.Scheme.ordAddMonoidHom y).comp
     (MonoidHom.toAdditive (Units.map (genericFibreToFunctionField g).hom.toMonoidHom))
 
 /-- `Stacks.EtaleCohomology.genericFibreOrd g y` sends a unit to the order of vanishing at `y` of
@@ -175,10 +175,10 @@ Stacks 03RI vanishes, read on sections over `U`. -/
 theorem genericFibreOrd_restrict_eq_zero (y : U) (a : (Γ(U, ⊤))ˣ) :
     genericFibreOrd g y (Additive.ofMul
       (Units.map (pullback.fst g (genericPointInclusion X)).appTop.hom.toMonoidHom a)) = 0 := by
-  have : Nonempty ↥(⊤ : U.Opens) := ⟨⟨genericPoint U, trivial⟩⟩
+  have : Nonempty ↥(⊤ : U.Opens) := ⟨⟨genericPoint U, _root_.trivial⟩⟩
   have h : genericFibreToFunctionField g
       ((pullback.fst g (genericPointInclusion X)).appTop (a : Γ(U, ⊤))) =
-      U.presheaf.germ ⊤ (genericPoint U) trivial (a : Γ(U, ⊤)) :=
+      U.presheaf.germ ⊤ (genericPoint U) _root_.trivial (a : Γ(U, ⊤)) :=
     congrArg (fun φ => (CommRingCat.Hom.hom φ) (a : Γ(U, ⊤)))
       (appTop_genericFibreToFunctionField g)
   rw [genericFibreOrd_apply]
@@ -190,7 +190,7 @@ sequence of Stacks 03RI a section of the coproduct `⨁_x i_{x,*} ℤ`. -/
 theorem finite_support_genericFibreOrd [NoetherianSpace U]
     (a : Additive ((Γ(pullback g (genericPointInclusion X), ⊤))ˣ)) :
     {y : U | genericFibreOrd g y a ≠ 0}.Finite := by
-  simpa only [genericFibreOrd_apply] using Scheme.finite_support_ord (X := U)
+  simpa only [genericFibreOrd_apply] using AlgebraicGeometry.Scheme.finite_support_ord (X := U)
     (genericFibreToFunctionField g ((Additive.toMul a : _ˣ) : _))
 
 end Ord

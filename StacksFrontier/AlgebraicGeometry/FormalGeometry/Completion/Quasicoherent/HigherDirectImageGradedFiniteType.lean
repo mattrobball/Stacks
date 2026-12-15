@@ -155,8 +155,8 @@ public instance isProper_affineBaseChart_hom [IsProper f] (V : Y.affineOpens) :
 /-- The restriction of a coherent module to the chart is coherent. The ambient local
 Noetherianness is the hypothesis of `isCoherent_restrict_of_isOpenImmersion`; for a proper `f`
 it follows from that of `Y`. -/
-public instance isCoherent_affineBaseChartModule [IsLocallyNoetherian X] [F.IsCoherent]
-    (V : Y.affineOpens) : (affineBaseChartModule f F V).IsCoherent :=
+public instance isCoherent_affineBaseChartModule [IsLocallyNoetherian X] [(Root.SheafOfModules.IsCoherent F)]
+    (V : Y.affineOpens) : (Root.SheafOfModules.IsCoherent (affineBaseChartModule f F V)) :=
   isCoherent_restrict_of_isOpenImmersion (f ⁻¹ᵁ V.val).ι F
 
 /-- The ring of functions on an affine open of a locally Noetherian scheme is Noetherian; this
@@ -177,7 +177,7 @@ proper, and the restriction of `ℱ` is coherent because `X` is locally Noetheri
 a proper morphism being locally of finite type ([Stacks, Tag 01T6]). -/
 @[ega "III 2.4.2" "special case"]
 public theorem isCohomologyReesFinite_affineBaseChart [IsLocallyNoetherian Y] [IsProper f]
-    [F.IsCoherent] (I : Y.IdealSheafData) (p : ℕ) (V : Y.affineOpens) :
+    [(Root.SheafOfModules.IsCoherent F)] (I : Y.IdealSheafData) (p : ℕ) (V : Y.affineOpens) :
     IsCohomologyReesFinite (I.ideal V) (affineBaseChart f V)
       (affineBaseChartModule f F V) p :=
   have : IsLocallyNoetherian X := LocallyOfFiniteType.isLocallyNoetherian f
@@ -209,10 +209,10 @@ states the finiteness as `SheafOfModules.GradedModule.IsFiniteType` of the grade
   ega "III 3.3.2" "more general",
   sga "2 XII 5.8" "(ii), special case"]
 public theorem isQuasicoherent_and_isCohomologyReesFinite_sigma_higherDirectImage
-    [IsLocallyNoetherian Y] [IsProper f] [F.IsCoherent] (I : Y.IdealSheafData) (p : ℕ) :
-    ((∀ n : ℕ, (((Scheme.Modules.pushforward f).rightDerivedPlus (p : ℤ)).obj
+    [IsLocallyNoetherian Y] [IsProper f] [(Root.SheafOfModules.IsCoherent F)] (I : Y.IdealSheafData) (p : ℕ) :
+    ((∀ n : ℕ, (((CategoryTheory.Functor.rightDerivedPlus (Scheme.Modules.pushforward f) (p : ℤ))).obj
         (idealPowerMultiple (I.comap f) n F).toSheafOfModules).IsQuasicoherent) ∧
-      (∐ fun n : ℕ ↦ ((Scheme.Modules.pushforward f).rightDerivedPlus (p : ℤ)).obj
+      (∐ fun n : ℕ ↦ ((CategoryTheory.Functor.rightDerivedPlus (Scheme.Modules.pushforward f) (p : ℤ))).obj
         (idealPowerMultiple (I.comap f) n F).toSheafOfModules).IsQuasicoherent) ∧
       ∀ V : Y.affineOpens,
         IsCohomologyReesFinite (I.ideal V) (affineBaseChart f V)

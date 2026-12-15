@@ -48,7 +48,7 @@ of `Stacks.LocalCohomology.FunctorialCechData`, whose condition (c) this is abou
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits CochainComplex.DerivedExtensionScalars
+open CategoryTheory CategoryTheory.Limits _root_.Stacks.CochainComplex.DerivedExtensionScalars
 
 attribute [local instance] HasDerivedCategory.standard
 
@@ -69,8 +69,8 @@ theorem derivedBaseChange_eq (φ : A →+* B) {K : CochainComplex (ModuleCat.{u}
     derivedBaseChange φ u =
       (derivedExtensionScalarsGeneral.{u, u, u} φ).comparison.app K ≫
         DerivedCategory.Q.map
-          ((((ModuleCat.extendRestrictScalarsAdj.{u, u, u} φ).mapHomologicalComplex
-            (ComplexShape.up ℤ)).homEquiv K L).symm u) := by
+          ((((CategoryTheory.Adjunction.mapHomologicalComplex (ModuleCat.extendRestrictScalarsAdj.{u, u, u} φ)
+            (ComplexShape.up ℤ))).homEquiv K L).symm u) := by
   have : Functor.IsLeftDerivedFunctor
       (F := (ModuleCat.extendScalars.{u, u, u} φ).mapHomologicalComplex (ComplexShape.up ℤ) ⋙
         DerivedCategory.Q)
@@ -115,8 +115,8 @@ theorem isIso_derivedBaseChange_of_kFlat (φ : A →+* B) {K : CochainComplex (M
       (ComplexShape.up ℤ)).obj L)
     (hK : CochainComplex.KFlat.{u, u} K)
     (hu : IsIso (DerivedCategory.Q.map
-      ((((ModuleCat.extendRestrictScalarsAdj.{u, u, u} φ).mapHomologicalComplex
-        (ComplexShape.up ℤ)).homEquiv K L).symm u))) :
+      ((((CategoryTheory.Adjunction.mapHomologicalComplex (ModuleCat.extendRestrictScalarsAdj.{u, u, u} φ)
+        (ComplexShape.up ℤ))).homEquiv K L).symm u))) :
     IsIso (derivedBaseChange φ u) := by
   rw [derivedBaseChange_eq]
   exact IsIso.comp_isIso'

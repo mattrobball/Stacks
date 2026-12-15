@@ -55,7 +55,7 @@ delta-dimension `k + 1` over the base of a Chow situation, a `k`-cycle whose coe
 is the principal divisor of a unit rational function `g` has vanishing class in the wide dimension
 layer `K₀(Coh_{≤k+1}(Y)/Coh_{≤k-1}(Y))`. -/
 theorem cycleDimensionLayerWideHom_eq_zero_of_eq_principalCycle (C : ChowSituation.{u})
-    {Y : Scheme.{u}} (q : Y ⟶ C.S) [LocallyOfFiniteType q] [CompactSpace Y] [IsIntegral Y]
+    {Y : Scheme.{u}} (q : Y ⟶ C.S) [LocallyOfFiniteType q] [CompactSpace Y] [AlgebraicGeometry.IsIntegral Y]
     [IsLocallyNoetherian Y] (k : ℤ)
     (hdim : schemeDeltaDimension C q = ((k + 1 : ℤ) : EInt)) (g : (rationalFunctions Y)ˣ)
     (b : CycleGroup C q k)
@@ -67,7 +67,7 @@ theorem cycleDimensionLayerWideHom_eq_zero_of_eq_principalCycle (C : ChowSituati
   have hc : ∀ x : Y, (b : AlgebraicCycle Y ℤ) x = Y.ord (g' : Y.functionField) x := fun x ↦ by
     rw [hb]
     exact principalCycle_apply Y _ x
-  have hs := isRegularMeromorphicSection_meromorphicSectionOfFunctionField Y g'
+  have hs := AlgebraicGeometry.isRegularMeromorphicSection_meromorphicSectionOfFunctionField Y g'
   exact cycleDimensionLayerWideHom_eq_zero_of_shortExact C q k
     (shortExact_denominatorShortComplexUnit C q _ hs hdim.le)
     (shortExact_denominatorSectionShortComplexUnit C q _ hs hdim.le)

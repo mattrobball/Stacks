@@ -97,7 +97,7 @@ with `CategoryTheory.Iso.hom_inv_id_assoc` rather than by rewriting with
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits
-open AlgebraicGeometry RingedSpaceModuleAdjunction
+open AlgebraicGeometry _root_.Stacks.RingedSpaceModuleAdjunction
 open Stacks.Cohomology.DerivedAdjunctionOnRingedSpaces
 
 namespace StacksDraft.MapHomotopyCategory
@@ -114,7 +114,7 @@ factorization for `G`, then the quotient of the composition isomorphism on compl
 
 Every morphism named here except the last is an identity; see the implementation notes for why the
 statement is nonetheless not closed by `rfl`. -/
-theorem mapHomotopyCategoryCompIso_hom_app_comp_factors {F : V ⥤ W} {G : W ⥤ W'} {H : V ⥤ W'}
+theorem _root_.Stacks.StacksDraft.MapHomotopyCategory.mapHomotopyCategoryCompIso_hom_app_comp_factors {F : V ⥤ W} {G : W ⥤ W'} {H : V ⥤ W'}
     (e : F ⋙ G ≅ H) [F.Additive] [G.Additive] [H.Additive] (c : ComplexShape ι)
     (K : HomologicalComplex V c) :
     (Functor.mapHomotopyCategoryCompIso e c).hom.app ((HomotopyCategory.quotient V c).obj K) ≫
@@ -315,8 +315,8 @@ variable {X Y Z : Scheme.{u}} (f : X ⟶ Y) (g : Y ⟶ Z)
 composite: the scheme spelling of the category of modules and the ringed-space spelling are
 definitionally equal, and `AlgebraicGeometry.Scheme.Modules.pullback` is degreewise pullback along
 the underlying morphism of ringed spaces. -/
-theorem pullbackComparisonOnComplex_eq (P : CochainComplex Y.Modules ℤ) :
-    pullbackComparisonOnComplex f P =
+theorem _root_.Stacks.AlgebraicGeometry.pullbackComparisonOnComplex_eq (P : CochainComplex Y.Modules ℤ) :
+    Stacks.AlgebraicGeometry.pullbackComparisonOnComplex f P =
       Stacks.DerivedPullback.Composition.derivedPullbackComparisonOnComplex
         f.toLRSHom.toShHom P :=
   rfl
@@ -326,13 +326,13 @@ This is `Stacks.DerivedPullback.Composition.derivedPullbackComparisonOnComplex_c
 underlying morphisms of ringed spaces, which is the shape
 `AlgebraicGeometry.derivedPullbackStalkIso_comp_of_kFlat` asks for: it rewrites the comparison on
 complexes for `f ≫ g` in terms of the two factors. -/
-theorem pullbackComparisonOnComplex_comp (P : CochainComplex Z.Modules ℤ) :
+theorem _root_.Stacks.AlgebraicGeometry.pullbackComparisonOnComplex_comp (P : CochainComplex Z.Modules ℤ) :
     (Stacks.DerivedPullback.Composition.derivedPullbackCompComparisonCanonical
           f.toLRSHom.toShHom g.toLRSHom.toShHom).app (DerivedCategory.Q.obj P) ≫
-        pullbackComparisonOnComplex (f ≫ g) P =
+        Stacks.AlgebraicGeometry.pullbackComparisonOnComplex (f ≫ g) P =
       (Stacks.Cohomology.DerivedAdjunctionOnRingedSpaces.derivedPullback
-          f.toLRSHom.toShHom).map (pullbackComparisonOnComplex g P) ≫
-        pullbackComparisonOnComplex f
+          f.toLRSHom.toShHom).map (Stacks.AlgebraicGeometry.pullbackComparisonOnComplex g P) ≫
+        Stacks.AlgebraicGeometry.pullbackComparisonOnComplex f
             (((Scheme.Modules.pullback g).mapHomologicalComplex (ComplexShape.up ℤ)).obj P) ≫
           DerivedCategory.Q.map
             ((Functor.mapHomologicalComplexCompIso

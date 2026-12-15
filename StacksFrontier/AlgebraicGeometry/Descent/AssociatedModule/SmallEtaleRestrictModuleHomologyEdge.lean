@@ -220,9 +220,10 @@ source uses it.
 * [Stacks Project, Tag 0D6I](https://stacks.math.columbia.edu/tag/0D6I)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Pretriangulated AlgebraicGeometry
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.Pretriangulated _root_.AlgebraicGeometry
 
 namespace AlgebraicGeometry.SmallEtale
 
@@ -349,3 +350,4 @@ def homologyRestrictModuleIsoOfIsGE (i : ℤ)
 end AlgebraicGeometry.SmallEtale
 
 end
+end Stacks

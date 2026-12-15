@@ -18,6 +18,7 @@ This file formalizes Stacks Project, Tag 03B8.  For a map of commutative rings
 
 @[expose] public section
 
+namespace Stacks
 open CategoryTheory CategoryTheory.Limits
 
 universe u
@@ -49,3 +50,4 @@ theorem ModuleCat.flat_iff_restrictScalars_preservesInjectiveObjects
     algebraize [f]
     exact (Module.Flat.iff_preservesFiniteLimits_tensorLeft (ModuleCat.of R S)).2
       (comp_preservesFiniteLimits V U)
+end Stacks

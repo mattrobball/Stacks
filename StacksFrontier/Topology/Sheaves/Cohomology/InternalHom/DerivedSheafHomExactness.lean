@@ -100,7 +100,7 @@ theorem exists_distinguished_derivedSheafHom_first
         (((derivedSheafHom Rc).flip.obj E).map T.mor₂.op)
         (((derivedSheafHom Rc).flip.obj E).map T.mor₁.op)
         δ ∈ distTriang (DerivedCategory (StructureSheafModules Rc)) :=
-  RingedSite.exists_distinguished_derivedSheafHom (ringedSite Rc) E T hT
+  AlgebraicGeometry.RingedSite.exists_distinguished_derivedSheafHom (ringedSite Rc) E T hT
 
 /-- **Exactness in the target, existential form.**  On a ringed space, the derived internal hom
 out of a fixed object carries a distinguished triangle of `D(O_X)` to a distinguished triangle in
@@ -118,7 +118,7 @@ theorem exists_distinguished_derivedSheafHom_second
         (((derivedSheafHom Rc).obj (op E)).map T.mor₁)
         (((derivedSheafHom Rc).obj (op E)).map T.mor₂)
         δ ∈ distTriang (DerivedCategory (StructureSheafModules Rc)) :=
-  RingedSite.exists_distinguished_derivedSheafHom_second (ringedSite Rc) E T hT
+  AlgebraicGeometry.RingedSite.exists_distinguished_derivedSheafHom_second (ringedSite Rc) E T hT
 
 end Stacks.SheafOfModules
 

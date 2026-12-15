@@ -116,53 +116,53 @@ namespace AlgebraicGeometry
 /-! ### Transport of a fibre along an equality of base points -/
 
 /-- The fibres over two equal points of the target are homeomorphic. -/
-private def fiberCongrHomeo {X S : Scheme.{u}} (f : X ⟶ S) {y y' : S} (h : y = y') :
+private def _root_.Stacks.AlgebraicGeometry.fiberCongrHomeo {X S : Scheme.{u}} (f : X ⟶ S) {y y' : S} (h : y = y') :
     f.fiber y ≃ₜ f.fiber y' := by
   cases h
   exact Homeomorph.refl _
 
-private theorem fiberι_fiberCongrHomeo {X S : Scheme.{u}} (f : X ⟶ S) {y y' : S} (h : y = y')
-    (z : f.fiber y) : f.fiberι y' (fiberCongrHomeo f h z) = f.fiberι y z := by
+private theorem _root_.Stacks.AlgebraicGeometry.fiberι_fiberCongrHomeo {X S : Scheme.{u}} (f : X ⟶ S) {y y' : S} (h : y = y')
+    (z : f.fiber y) : f.fiberι y' (Stacks.AlgebraicGeometry.fiberCongrHomeo f h z) = f.fiberι y z := by
   cases h
   rfl
 
 namespace VanishingSituation
 
-variable (V : VanishingSituation.{u})
+variable (V : Stacks.AlgebraicGeometry.VanishingSituation.{u})
 
 /-! ### The generic point of a component of the special fibre -/
 
 /-- The generic point of the `i`-th irreducible component of the special fibre, as a point of
 that fibre. -/
-def componentFiberGenericPoint (i : Fin V.numberOfComponents) : V.specialFiber :=
+def _root_.Stacks.AlgebraicGeometry.VanishingSituation.componentFiberGenericPoint (i : Fin V.numberOfComponents) : V.specialFiber :=
   (V.component_mem_irreducibleComponents i).1.genericPoint
 
 /-- The closure of the generic point of the `i`-th component of the special fibre is that
 component. -/
-theorem componentFiberGenericPoint_spec (i : Fin V.numberOfComponents) :
-    IsGenericPoint (componentFiberGenericPoint V i) (V.component i) :=
+theorem _root_.Stacks.AlgebraicGeometry.VanishingSituation.componentFiberGenericPoint_spec (i : Fin V.numberOfComponents) :
+    IsGenericPoint (Stacks.AlgebraicGeometry.VanishingSituation.componentFiberGenericPoint V i) (V.component i) :=
   (V.component_mem_irreducibleComponents i).1.isGenericPoint_genericPoint
     (isClosed_of_mem_irreducibleComponents _ (V.component_mem_irreducibleComponents i))
 
 /-- The generic point of the `i`-th irreducible component of the special fibre, as a point of
 the source of the modification. -/
-def componentGenericPoint (i : Fin V.numberOfComponents) : V.X :=
-  V.f.fiberι V.closedPoint (componentFiberGenericPoint V i)
+def _root_.Stacks.AlgebraicGeometry.VanishingSituation.componentGenericPoint (i : Fin V.numberOfComponents) : V.X :=
+  V.f.fiberι V.closedPoint (Stacks.AlgebraicGeometry.VanishingSituation.componentFiberGenericPoint V i)
 
 /-- The generic point of a component of the special fibre lies over the closed point of the
 base. -/
-theorem apply_componentGenericPoint (i : Fin V.numberOfComponents) :
-    V.f (componentGenericPoint V i) = V.closedPoint :=
+theorem _root_.Stacks.AlgebraicGeometry.VanishingSituation.apply_componentGenericPoint (i : Fin V.numberOfComponents) :
+    V.f (Stacks.AlgebraicGeometry.VanishingSituation.componentGenericPoint V i) = V.closedPoint :=
   Set.mem_singleton_iff.mp
-    (Set.mem_preimage.mp (V.f.fiberHomeo V.closedPoint (componentFiberGenericPoint V i)).property)
+    (Set.mem_preimage.mp (V.f.fiberHomeo V.closedPoint (Stacks.AlgebraicGeometry.VanishingSituation.componentFiberGenericPoint V i)).property)
 
 /-- The source of the modification is locally Noetherian: it is of finite type over the spectrum
 of a Noetherian ring. -/
-instance isLocallyNoetherian_source : IsLocallyNoetherian V.X :=
+instance _root_.Stacks.AlgebraicGeometry.VanishingSituation.isLocallyNoetherian_source : IsLocallyNoetherian V.X :=
   LocallyOfFiniteType.isLocallyNoetherian V.f
 
 /-- The local rings of the base have dimension at most two. -/
-theorem ringKrullDim_stalk_base_le_two (p : V.base) :
+theorem _root_.Stacks.AlgebraicGeometry.VanishingSituation.ringKrullDim_stalk_base_le_two (p : V.base) :
     ringKrullDim (V.base.presheaf.stalk p) ≤ 2 := by
   rw [ringKrullDim_stalk_eq_coheight, ← idealHeight_eq_coheight]
   calc (p.asIdeal.height : WithBot ℕ∞) ≤ ringKrullDim V.A := by
@@ -170,9 +170,9 @@ theorem ringKrullDim_stalk_base_le_two (p : V.base) :
     _ = 2 := V.dimension_two
 
 /-- The base has dimension two, so its generic point is not its closed point. -/
-theorem genericPoint_base_ne_closedPoint : genericPoint V.base ≠ V.closedPoint := by
+theorem _root_.Stacks.AlgebraicGeometry.VanishingSituation.genericPoint_base_ne_closedPoint : genericPoint V.base ≠ V.closedPoint := by
   intro h
-  have hmax : IsMax (V.closedPoint : V.base) := h ▸ isMax_genericPoint V.base
+  have hmax : IsMax (V.closedPoint : V.base) := h ▸ Stacks.AlgebraicGeometry.isMax_genericPoint V.base
   have h0 : Order.coheight (V.closedPoint : V.base) = 0 := Order.coheight_eq_zero.2 hmax
   have hh : (IsLocalRing.maximalIdeal V.A).height = 0 := by
     rw [show IsLocalRing.maximalIdeal V.A = (V.closedPoint : V.base).asIdeal from rfl,
@@ -184,55 +184,55 @@ theorem genericPoint_base_ne_closedPoint : genericPoint V.base ≠ V.closedPoint
 /-- The generic point of a component of the special fibre is not the generic point of `X`: it
 lies over the closed point of the base, while the generic point of `X` lies over the generic
 point of the base. -/
-theorem componentGenericPoint_ne_genericPoint (i : Fin V.numberOfComponents) :
-    componentGenericPoint V i ≠ genericPoint V.X := by
+theorem _root_.Stacks.AlgebraicGeometry.VanishingSituation.componentGenericPoint_ne_genericPoint (i : Fin V.numberOfComponents) :
+    Stacks.AlgebraicGeometry.VanishingSituation.componentGenericPoint V i ≠ genericPoint V.X := by
   intro h
-  have h1 : V.f (componentGenericPoint V i) = V.closedPoint := apply_componentGenericPoint V i
-  rw [h, IsBirational.genericPoint_eq V.f V.modification.isBirational] at h1
+  have h1 : V.f (Stacks.AlgebraicGeometry.VanishingSituation.componentGenericPoint V i) = V.closedPoint := Stacks.AlgebraicGeometry.VanishingSituation.apply_componentGenericPoint V i
+  rw [h, Stacks.AlgebraicGeometry.IsBirational.genericPoint_eq V.f V.modification.isBirational] at h1
   exact V.genericPoint_base_ne_closedPoint h1
 
 /-- The closure of the generic point of the `i`-th component, taken inside the fibre over its
 image, has the dimension of that component. The fibre over the image is transported to the
 special fibre along the equality of base points. -/
-theorem topologicalKrullDim_closure_asFiber_componentGenericPoint
+theorem _root_.Stacks.AlgebraicGeometry.VanishingSituation.topologicalKrullDim_closure_asFiber_componentGenericPoint
     (i : Fin V.numberOfComponents) :
     topologicalKrullDim
-        (closure ({V.f.asFiber (componentGenericPoint V i)} :
-          Set (V.f.fiber (V.f (componentGenericPoint V i))))) =
+        (closure ({V.f.asFiber (Stacks.AlgebraicGeometry.VanishingSituation.componentGenericPoint V i)} :
+          Set (V.f.fiber (V.f (Stacks.AlgebraicGeometry.VanishingSituation.componentGenericPoint V i))))) =
       topologicalKrullDim (V.component i) := by
-  have hx : V.f (componentGenericPoint V i) = V.closedPoint := apply_componentGenericPoint V i
-  have hpoint : fiberCongrHomeo V.f hx (V.f.asFiber (componentGenericPoint V i)) =
-      componentFiberGenericPoint V i := by
+  have hx : V.f (Stacks.AlgebraicGeometry.VanishingSituation.componentGenericPoint V i) = V.closedPoint := Stacks.AlgebraicGeometry.VanishingSituation.apply_componentGenericPoint V i
+  have hpoint : Stacks.AlgebraicGeometry.fiberCongrHomeo V.f hx (V.f.asFiber (Stacks.AlgebraicGeometry.VanishingSituation.componentGenericPoint V i)) =
+      Stacks.AlgebraicGeometry.VanishingSituation.componentFiberGenericPoint V i := by
     refine (V.f.fiberι V.closedPoint).isEmbedding.injective ?_
-    rw [fiberι_fiberCongrHomeo, Scheme.Hom.fiberι_asFiber]
+    rw [Stacks.AlgebraicGeometry.fiberι_fiberCongrHomeo, Scheme.Hom.fiberι_asFiber]
     rfl
-  have himg : (fiberCongrHomeo V.f hx) ''
-      closure ({V.f.asFiber (componentGenericPoint V i)} : Set _) = V.component i := by
+  have himg : (Stacks.AlgebraicGeometry.fiberCongrHomeo V.f hx) ''
+      closure ({V.f.asFiber (Stacks.AlgebraicGeometry.VanishingSituation.componentGenericPoint V i)} : Set _) = V.component i := by
     rw [Homeomorph.image_closure, Set.image_singleton, hpoint]
-    exact componentFiberGenericPoint_spec V i
+    exact Stacks.AlgebraicGeometry.VanishingSituation.componentFiberGenericPoint_spec V i
   rw [← himg]
-  exact ((fiberCongrHomeo V.f hx).image _).isHomeomorph.topologicalKrullDim_eq
+  exact ((Stacks.AlgebraicGeometry.fiberCongrHomeo V.f hx).image _).isHomeomorph.topologicalKrullDim_eq
 
 /-- **The residue-field transcendence degree at the generic point of a component is one.** By
 the chain lemma [Stacks, Tag 053V] it is the dimension of the closure of that point inside the
 fibre, and that closure is the component, of dimension one by `hdim`. -/
-theorem residueFieldTranscendenceDegree_componentGenericPoint
+theorem _root_.Stacks.AlgebraicGeometry.VanishingSituation.residueFieldTranscendenceDegree_componentGenericPoint
     (hdim : ∀ i : Fin V.numberOfComponents, topologicalKrullDim (V.component i) = 1)
     (i : Fin V.numberOfComponents) :
-    residueFieldTranscendenceDegree V.f (componentGenericPoint V i) = 1 := by
-  let _ : Algebra (V.base.residueField (V.f (componentGenericPoint V i)))
-      (V.X.residueField (componentGenericPoint V i)) :=
-    (V.f.residueFieldMap (componentGenericPoint V i)).hom.toAlgebra
-  have h053 := natTrdegFiber_eq_topologicalKrullDim_closure V.f (componentGenericPoint V i)
-  rw [topologicalKrullDim_closure_asFiber_componentGenericPoint V i, hdim i] at h053
-  have hnat : natTrdegFiber V.f (componentGenericPoint V i) = 1 := by exact_mod_cast h053
-  have hbridge := natTrdegFiber_eq_toNat_trdeg_residueField V.f (componentGenericPoint V i)
+    Stacks.AlgebraicGeometry.residueFieldTranscendenceDegree V.f (Stacks.AlgebraicGeometry.VanishingSituation.componentGenericPoint V i) = 1 := by
+  let _ : Algebra (V.base.residueField (V.f (Stacks.AlgebraicGeometry.VanishingSituation.componentGenericPoint V i)))
+      (V.X.residueField (Stacks.AlgebraicGeometry.VanishingSituation.componentGenericPoint V i)) :=
+    (V.f.residueFieldMap (Stacks.AlgebraicGeometry.VanishingSituation.componentGenericPoint V i)).hom.toAlgebra
+  have h053 := Stacks.AlgebraicGeometry.natTrdegFiber_eq_topologicalKrullDim_closure V.f (Stacks.AlgebraicGeometry.VanishingSituation.componentGenericPoint V i)
+  rw [Stacks.AlgebraicGeometry.VanishingSituation.topologicalKrullDim_closure_asFiber_componentGenericPoint V i, hdim i] at h053
+  have hnat : Stacks.AlgebraicGeometry.natTrdegFiber V.f (Stacks.AlgebraicGeometry.VanishingSituation.componentGenericPoint V i) = 1 := by exact_mod_cast h053
+  have hbridge := Stacks.AlgebraicGeometry.natTrdegFiber_eq_toNat_trdeg_residueField V.f (Stacks.AlgebraicGeometry.VanishingSituation.componentGenericPoint V i)
   rw [hnat] at hbridge
-  have hcard : Algebra.trdeg (V.base.residueField (V.f (componentGenericPoint V i)))
-      (V.X.residueField (componentGenericPoint V i)) = 1 := by
+  have hcard : Algebra.trdeg (V.base.residueField (V.f (Stacks.AlgebraicGeometry.VanishingSituation.componentGenericPoint V i)))
+      (V.X.residueField (Stacks.AlgebraicGeometry.VanishingSituation.componentGenericPoint V i)) = 1 := by
     simpa using (Cardinal.toNat_eq_iff one_ne_zero).mp hbridge.symm
-  change Cardinal.toENat (Algebra.trdeg (V.base.residueField (V.f (componentGenericPoint V i)))
-    (V.X.residueField (componentGenericPoint V i))) = 1
+  change Cardinal.toENat (Algebra.trdeg (V.base.residueField (V.f (Stacks.AlgebraicGeometry.VanishingSituation.componentGenericPoint V i)))
+    (V.X.residueField (Stacks.AlgebraicGeometry.VanishingSituation.componentGenericPoint V i))) = 1
   rw [hcard]
   simp
 
@@ -241,49 +241,49 @@ one.** The upper bound is the dimension formula [Stacks, Tag 0BAE] for the modif
 correction term vanishes because the modification is birational and `X` integral, the local ring
 of the base at the closed point has dimension two, and the residue-field transcendence degree at
 the point is one. The lower bound is that the point is not the generic point of `X`. -/
-theorem ringKrullDim_stalk_componentGenericPoint_eq_one
+theorem _root_.Stacks.AlgebraicGeometry.VanishingSituation.ringKrullDim_stalk_componentGenericPoint_eq_one
     (hdim : ∀ i : Fin V.numberOfComponents, topologicalKrullDim (V.component i) = 1)
     (i : Fin V.numberOfComponents) :
-    ringKrullDim (V.X.presheaf.stalk (componentGenericPoint V i)) = 1 := by
-  have hformula := ringKrullDim_stalk_add_residueFieldTranscendenceDegree_le V.f
-    (componentGenericPoint V i)
-  rw [genericResidueFieldTranscendenceDegreeAt_eq_zero V.f
-      V.modification.isBirational (componentGenericPoint V i),
-    residueFieldTranscendenceDegree_componentGenericPoint V hdim i] at hformula
-  have hup : ringKrullDim (V.X.presheaf.stalk (componentGenericPoint V i)) + 1 ≤ 2 := by
+    ringKrullDim (V.X.presheaf.stalk (Stacks.AlgebraicGeometry.VanishingSituation.componentGenericPoint V i)) = 1 := by
+  have hformula := Stacks.AlgebraicGeometry.ringKrullDim_stalk_add_residueFieldTranscendenceDegree_le V.f
+    (Stacks.AlgebraicGeometry.VanishingSituation.componentGenericPoint V i)
+  rw [Stacks.AlgebraicGeometry.genericResidueFieldTranscendenceDegreeAt_eq_zero V.f
+      V.modification.isBirational (Stacks.AlgebraicGeometry.VanishingSituation.componentGenericPoint V i),
+    Stacks.AlgebraicGeometry.VanishingSituation.residueFieldTranscendenceDegree_componentGenericPoint V hdim i] at hformula
+  have hup : ringKrullDim (V.X.presheaf.stalk (Stacks.AlgebraicGeometry.VanishingSituation.componentGenericPoint V i)) + 1 ≤ 2 := by
     refine le_trans ?_ (le_trans hformula ?_)
     · exact le_of_eq (by norm_num)
-    · simpa using V.ringKrullDim_stalk_base_le_two (V.f (componentGenericPoint V i))
-  have hlow : (1 : WithBot ℕ∞) ≤ ringKrullDim (V.X.presheaf.stalk (componentGenericPoint V i)) :=
+    · simpa using V.ringKrullDim_stalk_base_le_two (V.f (Stacks.AlgebraicGeometry.VanishingSituation.componentGenericPoint V i))
+  have hlow : (1 : WithBot ℕ∞) ≤ ringKrullDim (V.X.presheaf.stalk (Stacks.AlgebraicGeometry.VanishingSituation.componentGenericPoint V i)) :=
     Stacks.LocalCohomology.one_le_ringKrullDim_stalk_of_ne_genericPoint _
-      (componentGenericPoint_ne_genericPoint V i)
+      (Stacks.AlgebraicGeometry.VanishingSituation.componentGenericPoint_ne_genericPoint V i)
   rw [ringKrullDim_stalk_eq_coheight] at hup hlow
-  have hupE : Order.coheight (componentGenericPoint V i) + 1 ≤ 1 + 1 :=
+  have hupE : Order.coheight (Stacks.AlgebraicGeometry.VanishingSituation.componentGenericPoint V i) + 1 ≤ 1 + 1 :=
     WithBot.coe_le_coe.mp (by simpa [one_add_one_eq_two] using hup)
-  have hlowE : 1 ≤ Order.coheight (componentGenericPoint V i) := by exact_mod_cast hlow
+  have hlowE : 1 ≤ Order.coheight (Stacks.AlgebraicGeometry.VanishingSituation.componentGenericPoint V i) := by exact_mod_cast hlow
   rw [ringKrullDim_stalk_eq_coheight]
   exact_mod_cast le_antisymm ((ENat.add_le_add_iff_right ENat.one_ne_top).mp hupE) hlowE
 
 /-- **The coheight of the generic point of a component of the special fibre is one.** The same
 statement as `ringKrullDim_stalk_componentGenericPoint_eq_one` in the form
 `Stacks.AlgebraicGeometry.UnitsNormalProper.isDiscreteValuationRing_stalk` wants. -/
-theorem coheight_componentGenericPoint_eq_one
+theorem _root_.Stacks.AlgebraicGeometry.VanishingSituation.coheight_componentGenericPoint_eq_one
     (hdim : ∀ i : Fin V.numberOfComponents, topologicalKrullDim (V.component i) = 1)
     (i : Fin V.numberOfComponents) :
-    Order.coheight (componentGenericPoint V i) = 1 := by
-  have h := ringKrullDim_stalk_componentGenericPoint_eq_one V hdim i
+    Order.coheight (Stacks.AlgebraicGeometry.VanishingSituation.componentGenericPoint V i) = 1 := by
+  have h := Stacks.AlgebraicGeometry.VanishingSituation.ringKrullDim_stalk_componentGenericPoint_eq_one V hdim i
   rw [ringKrullDim_stalk_eq_coheight] at h
   exact_mod_cast h
 
 /-- **The local ring at the generic point of a component of the special fibre is a discrete
 valuation ring**, for `X` normal. This is [Stacks, Tag 00PD] read off the coheight, and the
 coheight is one by `coheight_componentGenericPoint_eq_one`. -/
-theorem isDiscreteValuationRing_stalk_componentGenericPoint [IsNormal V.X]
+theorem _root_.Stacks.AlgebraicGeometry.VanishingSituation.isDiscreteValuationRing_stalk_componentGenericPoint [Stacks.AlgebraicGeometry.IsNormal V.X]
     (hdim : ∀ i : Fin V.numberOfComponents, topologicalKrullDim (V.component i) = 1)
     (i : Fin V.numberOfComponents) :
-    IsDiscreteValuationRing (V.X.presheaf.stalk (componentGenericPoint V i)) :=
+    IsDiscreteValuationRing (V.X.presheaf.stalk (Stacks.AlgebraicGeometry.VanishingSituation.componentGenericPoint V i)) :=
   Stacks.AlgebraicGeometry.UnitsNormalProper.isDiscreteValuationRing_stalk
-    (coheight_componentGenericPoint_eq_one V hdim i)
+    (Stacks.AlgebraicGeometry.VanishingSituation.coheight_componentGenericPoint_eq_one V hdim i)
 
 end VanishingSituation
 

@@ -40,7 +40,7 @@ defined there.
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits AlgebraicGeometry AlgebraicGeometry.SmallEtale
+open CategoryTheory CategoryTheory.Limits AlgebraicGeometry _root_.Stacks.AlgebraicGeometry.SmallEtale
 open AlgebraicGeometry.Scheme
 open scoped Pointwise Matrix
 
@@ -56,8 +56,8 @@ immersion `j : V ⟶ W` with `V_k̄` connected, and a finite type locally consta
 `W`, hence everywhere. -/
 public def AffineCurveDirectImageCompactSupportZeroInput : Prop :=
   ∀ {k : Type u} [Field k] [Fintype k] {W V : Scheme.{u}} (fW : W ⟶ Spec (.of k))
-    [IsCurve k fW] [Smooth fW] [LocallyOfFiniteType fW] [QuasiCompact fW] [IsSeparated fW]
-    [IsAffine W] (jWb : CompactificationOf (Over.mk fW)) (kbar : Type u) [Field kbar]
+    [AlgebraicGeometry.IsCurve k fW] [Smooth fW] [LocallyOfFiniteType fW] [QuasiCompact fW] [IsSeparated fW]
+    [AlgebraicGeometry.IsAffine W] (jWb : AlgebraicGeometry.CompactificationOf (Over.mk fW)) (kbar : Type u) [Field kbar]
     [IsAlgClosed kbar] [Algebra k kbar] (jW : V ⟶ W) [IsOpenImmersion jW] [Nonempty V]
     [ConnectedSpace ↥(Limits.pullback (jW ≫ fW)
       (Spec.map (CommRingCat.ofHom (algebraMap k kbar))))]
@@ -71,10 +71,10 @@ sheaf, carrying the geometric Frobenius of `κ(y)` on the stalk to `(π_X^*) ^ d
 `#κ(y) = (#k) ^ deg y`. -/
 public def ClosedPartStalkCompactSupportInput : Prop :=
   ∀ {k : Type u} [Field k] [Fintype k] {X Z : Scheme.{u}} (f : X ⟶ Spec (.of k))
-    [LocallyOfFiniteType f] [QuasiCompact f] [IsSeparated f] (j : CompactificationOf (Over.mk f))
+    [LocallyOfFiniteType f] [QuasiCompact f] [IsSeparated f] (j : AlgebraicGeometry.CompactificationOf (Over.mk f))
     (kbar : Type u) [Field kbar] [Algebra k kbar] [IsAlgClosure k kbar]
     (p n : ℕ) [Fact p.Prime] [CharP k p] (hcard : Fintype.card k = p ^ n)
-    (iZ : Z ⟶ X) [IsClosedImmersion iZ] [IsReduced Z] [IsFinite (iZ ≫ f)]
+    (iZ : Z ⟶ X) [IsClosedImmersion iZ] [AlgebraicGeometry.IsReduced Z] [IsFinite (iZ ≫ f)]
     (y : X) (_ : y ∈ Set.range iZ.base) [Finite (X.residueField y)] (Λ : Type) [CommRing Λ],
     ∃ (dy : ℕ) (_ : 0 < dy) (_ : Nat.card (X.residueField y) = (p ^ n) ^ dy)
       (s : (Scheme.pointSmallEtale (Stacks.Frobenius.geometricPointAt X y).hom).sheafFiber ⟶
@@ -92,19 +92,19 @@ invariants** (Weil II 1.8, `H⁰_loc`), in the setting of
 morphisms induced by the intertwiners of `ρ₀` and with the geometric Frobenius `ρ₀(φ Fr⁻¹)`.
 Every reduction of a `curvePointInertia`-invariant vector of `ℤ_ℓ^r` lies in their images. -/
 public def CurvePointInertiaStalkInput : Prop :=
-  ∀ (B : BigEtaleSite.{u}) (V : B.Scheme) (ℓ : ℕ)
+  ∀ (B : AlgebraicGeometry.BigEtaleSite.{u}) (V : B.Scheme) (ℓ : ℕ)
     [∀ (n : ℕ) (S T : B.Scheme) (g : T ⟶ S),
       ((AlgebraicGeometry.smallEtaleBaseChange B g).sheafPushforwardContinuous
         (ModuleCat.{u + 1} (ZMod (ℓ ^ (n + 1))))
-        (SmallEtale.topology B S.obj S.property)
-        (SmallEtale.topology B T.obj T.property)).IsRightAdjoint]
-    [∀ (n : ℕ) (T : B.Scheme) (V : SmallEtale B T.obj T.property),
-      HasWeakSheafify ((SmallEtale.topology B T.obj T.property).over V)
+        (topology B S.obj S.property)
+        (topology B T.obj T.property)).IsRightAdjoint]
+    [∀ (n : ℕ) (T : B.Scheme) (V : AlgebraicGeometry.SmallEtale B T.obj T.property),
+      HasWeakSheafify ((topology B T.obj T.property).over V)
         (ModuleCat.{u + 1} (ZMod (ℓ ^ (n + 1))))]
-    [∀ n : ℕ, HasWeakSheafify (SmallEtale.topology B V.obj V.property)
+    [∀ n : ℕ, HasWeakSheafify (topology B V.obj V.property)
       (ModuleCat.{u + 1} (ZMod (ℓ ^ (n + 1))))]
-    [IsNoetherian V.obj] [Fact ℓ.Prime] [ConnectedSpace V.obj] [IrreducibleSpace
-        V.obj] [IsAffine V.obj]
+    [AlgebraicGeometry.IsNoetherian V.obj] [Fact ℓ.Prime] [ConnectedSpace V.obj] [IrreducibleSpace
+        V.obj] [AlgebraicGeometry.IsAffine V.obj]
     (k : Type u) [Field k] [Fintype k] (f : V.obj ⟶ Spec (.of k))
     [LocallyOfFiniteType f] [QuasiCompact f] [IsSeparated f] [SmoothOfRelativeDimension 1 f]
     (kbar : Type u) [Field kbar] [Algebra k kbar] [IsAlgClosure k kbar]
@@ -139,13 +139,13 @@ public def CurvePointInertiaStalkInput : Prop :=
       letI := IsIntegralClosure.MulSemiringAction A (V.obj.residueField (genericPoint V.obj)) L
         (integralClosure A L)
       ∀ b : integralClosure A L, Fr • b - b ^ Nat.card (IsLocalRing.ResidueField A) ∈ P)
-    (r : ℕ) (ρ₀ : EtaleFundamentalGroup V.obj ((algebraicClosureGeometricPoint
+    (r : ℕ) (ρ₀ : AlgebraicGeometry.EtaleFundamentalGroup V.obj ((AlgebraicGeometry.algebraicClosureGeometricPoint
       (V.obj.residueField (genericPoint V.obj)) Ω).map
           (V.obj.fromSpecResidueField (genericPoint V.obj)))
         →* GL (Fin r) ℤ_[ℓ]) (hρ₀ : Continuous ρ₀) [Finite (W.obj.residueField y)],
     letI := IsIntegralClosure.MulSemiringAction A (V.obj.residueField (genericPoint V.obj)) L
       (integralClosure A L)
-    let x : GeometricPoint V.obj := (algebraicClosureGeometricPoint
+    let x : AlgebraicGeometry.GeometricPoint V.obj := (AlgebraicGeometry.algebraicClosureGeometricPoint
       (V.obj.residueField (genericPoint V.obj)) Ω).map (V.obj.fromSpecResidueField
           (genericPoint V.obj))
     let ℱ : LAdicSheaf.{u, u + 1} B V ℓ := representationLAdicSheaf B V x
@@ -153,9 +153,9 @@ public def CurvePointInertiaStalkInput : Prop :=
     let stalk : Sheaf W.obj.smallEtaleTopology (ModuleCat.{u + 1} ℤ_[ℓ]) ⥤
         ModuleCat.{u + 1} ℤ_[ℓ] :=
       (Scheme.pointSmallEtale (Stacks.Frobenius.geometricPointAt W.obj y).hom).sheafFiber
-    let D : Sheaf (SmallEtale.topology B V.obj V.property) (ModuleCat.{u + 1} ℤ_[ℓ]) ⥤
+    let D : Sheaf (topology B V.obj V.property) (ModuleCat.{u + 1} ℤ_[ℓ]) ⥤
         Sheaf W.obj.smallEtaleTopology (ModuleCat.{u + 1} ℤ_[ℓ]) :=
-      (SmallEtale.sheafEquiv B V.obj V.property (ModuleCat.{u + 1} ℤ_[ℓ])).functor ⋙
+      (sheafEquiv B V.obj V.property (ModuleCat.{u + 1} ℤ_[ℓ])).functor ⋙
         etaleModuleDirectImage.{u, 0} ℤ_[ℓ] jW
     ∃ ε : ∀ n : ℕ, (stalk.obj (D.obj (LAdicSheaf.padicLevel B V ℓ ℱ n))) →+
         (Fin r → ZMod (ℓ ^ (n + 1))),
@@ -176,7 +176,7 @@ public def CurvePointInertiaStalkInput : Prop :=
       (∀ n (w : stalk.obj (D.obj (LAdicSheaf.padicLevel B V ℓ ℱ n))),
         ε n ((Stacks.Frobenius.frobeniusStalk (ModuleCat.{u + 1} ℤ_[ℓ]) W.obj y
             (D.obj (LAdicSheaf.padicLevel B V ℓ ℱ n))).hom w) =
-          ((ρ₀ ((galoisToFundamentalGroup V.obj L Ω).toMonoidHom Fr⁻¹)).val.map
+          ((ρ₀ ((AlgebraicGeometry.galoisToFundamentalGroup V.obj L Ω).toMonoidHom Fr⁻¹)).val.map
             (PadicInt.toZModPow (n + 1))) *ᵥ ε n w) ∧
       ∀ v : Fin r → ℤ_[ℓ],
         (∀ σ ∈ Stacks.FundamentalGroup.curvePointInertia V.obj L Ω A P, (ρ₀ σ).val *ᵥ v = v) →

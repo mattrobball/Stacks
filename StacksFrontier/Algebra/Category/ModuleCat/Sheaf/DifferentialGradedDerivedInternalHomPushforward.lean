@@ -41,13 +41,15 @@ categories `D(𝒜, d)` are constructed.
 * [Stacks Project, Tag 0FTN](https://stacks.math.columbia.edu/tag/0FTN)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Sheaf
+open _root_.CategoryTheory _root_.CategoryTheory.Sheaf
 
 universe u
 
 namespace SheafOfModules.DifferentialGradedModule
+open scoped _root_.SheafOfModules
 
 open Stacks.Sheaves.RingedToposModules
 
@@ -82,8 +84,8 @@ the localization, and its value on a graded injective K-injective module `ℐ` i
 @[stacks 0FTP "(2) derived pushforward"]
 theorem derivedToposPushforward_isRightDerivedFunctor
     {X Y : AlgebraicGeometry.RingedSite.{u, u, u}} (f : RingedToposHom X Y)
-    (A : DifferentialGradedAlgebra.{u, u} (toRingCat X.J X.O))
-    (B : DifferentialGradedAlgebra.{u, u} (toRingCat Y.J Y.O))
+    (A : DifferentialGradedAlgebra.{u, u} (CategoryTheory.Sheaf.toRingCat X.J X.O))
+    (B : DifferentialGradedAlgebra.{u, u} (CategoryTheory.Sheaf.toRingCat Y.J Y.O))
     (φ : B ⟶ toposPushforwardAlgebra (Osharp := X.O) (Psharp := Y.O)
       (toposDirectImageModules (X := X) (Y := Y) f) A) (unital : φ.IsUnital) :
     (derivedToposPushforward f A B φ unital).IsRightDerivedFunctor
@@ -96,3 +98,4 @@ theorem derivedToposPushforward_isRightDerivedFunctor
 end SheafOfModules.DifferentialGradedModule
 
 end
+end Stacks

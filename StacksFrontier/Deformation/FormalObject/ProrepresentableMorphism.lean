@@ -75,9 +75,10 @@ Stacks 06SK, and the quasi-inverse is pushforward along Artinian points (Stacks 
 * [Stacks Project, Tag 06HD](https://stacks.math.columbia.edu/tag/06HD)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Functor IsLocalRing
+open _root_.CategoryTheory _root_.CategoryTheory.Functor _root_.IsLocalRing
 
 namespace Deformation
 
@@ -393,7 +394,7 @@ private lemma isIso_of_restrictedCoyonedaMap
     {R S : CompleteLocalAlgCat.{u, v, w} Λ k} (f : R ⟶ S)
     [IsIso (restrictedCoyonedaMap f)] : IsIso f := by
   obtain ⟨g, hg⟩ := (restrictedCoyonedaMap_bijective S R).surjective
-    (inv (restrictedCoyonedaMap f))
+    (CategoryTheory.inv (restrictedCoyonedaMap f))
   refine ⟨⟨g, ?_, ?_⟩⟩
   · apply (restrictedCoyonedaMap_bijective R R).injective
     change restrictedCoyonedaMap g ≫ restrictedCoyonedaMap f = 𝟙 _
@@ -1037,3 +1038,4 @@ end Category
 end Deformation
 
 end
+end Stacks

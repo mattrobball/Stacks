@@ -24,22 +24,24 @@ square is a chart base change, the pullback of the chart value of `c` is the cha
 
 @[expose] public noncomputable section
 
-open CategoryTheory Stacks.Discriminant Stacks.TateMap
-open scoped TensorProduct
+namespace Stacks
+open _root_.CategoryTheory Stacks.Discriminant Stacks.TateMap
+open scoped _root_.TensorProduct
 
 universe u
 
 namespace AlgebraicGeometry.TateMap
+open scoped _root_.AlgebraicGeometry
 
-variable {X Y X' Y' : Scheme.{u}} [IsLocallyNoetherian X] [IsLocallyNoetherian X']
+variable {X Y X' Y' : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsLocallyNoetherian X] [AlgebraicGeometry.IsLocallyNoetherian X']
   {f : Y ⟶ X} {f' : Y' ⟶ X'} (hf : IsQuasiFiniteSyntomic f) (hf' : IsQuasiFiniteSyntomic f')
   (sq : OpenBaseChangeSquare f f')
 
 /-- The pullback along `b` of a morphism `t : M ⟶ N` sends the pulled-back section
 `pullbackSection b M W W' h a` to the pulled-back section of `t.app W a`. -/
-theorem app_pullbackSection {S T : Scheme.{u}} (b : T ⟶ S) {M N : S.Modules} (t : M ⟶ N)
+theorem app_pullbackSection {S T : AlgebraicGeometry.Scheme.{u}} (b : T ⟶ S) {M N : S.Modules} (t : M ⟶ N)
     (W : S.Opens) (W' : T.Opens) (h : W' ≤ b ⁻¹ᵁ W) (a : Γ(M, W)) :
-    ((Scheme.Modules.pullback b).map t).app W' (Scheme.Modules.pullbackSection b M W W' h a) =
+    ((AlgebraicGeometry.Scheme.Modules.pullback b).map t).app W' (Scheme.Modules.pullbackSection b M W W' h a) =
       Scheme.Modules.pullbackSection b N W W' h (t.app W a) :=
   Scheme.Modules.pullbackSection_naturality b t W W' h a
 
@@ -68,14 +70,14 @@ private theorem pullbackTate_chartValue_iff_app_pullbackSection (c : detNL f hf 
     letI : Algebra Γ(Y, V.val) Γ(Y', V'.val) := (sq.cover.appLE V.val V'.val hV'V).hom.toAlgebra
     haveI := algebra_syntomic_appLE hf.2 U V hVU
     haveI := algebra_syntomic_appLE hf'.2 U' V' hV'U'
-    haveI : IsNoetherianRing Γ(X, U.val) := IsLocallyNoetherian.component_noetherian U
-    haveI : IsNoetherianRing Γ(X', U'.val) := IsLocallyNoetherian.component_noetherian U'
+    haveI : IsNoetherianRing Γ(X, U.val) := AlgebraicGeometry.IsLocallyNoetherian.component_noetherian U
+    haveI : IsNoetherianRing Γ(X', U'.val) := AlgebraicGeometry.IsLocallyNoetherian.component_noetherian U'
     ∀ (D : ChartBaseChange Γ(X, U.val) Γ(Y, V.val) Γ(X', U'.val) Γ(Y', V'.val))
       (F : FiniteOpenFactorization.{u, u, u} Γ(X, U.val) Γ(Y, V.val))
       (G : FiniteOpenFactorization.{u, u, u} Γ(X', U'.val) Γ(Y', V'.val)),
       pullbackTate D (chartValue c U V hVU F) G = chartValue c' U' V' hV'U' G ↔
       ∀ s : Γ(detNL f hf, V.val),
-        (omegaPullbackIso hf hf' sq).hom.app V'.val (((Scheme.Modules.pullback sq.cover).map
+        (omegaPullbackIso hf hf' sq).hom.app V'.val (((AlgebraicGeometry.Scheme.Modules.pullback sq.cover).map
           c.hom).app V'.val
               (Scheme.Modules.pullbackSection sq.cover (detNL f hf) V.val V'.val hV'V s)) =
         c'.hom.app V'.val ((detNLPullbackIso hf hf' sq).hom.app V'.val
@@ -87,8 +89,8 @@ private theorem pullbackTate_chartValue_iff_app_pullbackSection (c : detNL f hf 
   let : Algebra Γ(Y, V.val) Γ(Y', V'.val) := (sq.cover.appLE V.val V'.val hV'V).hom.toAlgebra
   have := algebra_syntomic_appLE hf.2 U V hVU
   have := algebra_syntomic_appLE hf'.2 U' V' hV'U'
-  have : IsNoetherianRing Γ(X, U.val) := IsLocallyNoetherian.component_noetherian U
-  have : IsNoetherianRing Γ(X', U'.val) := IsLocallyNoetherian.component_noetherian U'
+  have : IsNoetherianRing Γ(X, U.val) := AlgebraicGeometry.IsLocallyNoetherian.component_noetherian U
+  have : IsNoetherianRing Γ(X', U'.val) := AlgebraicGeometry.IsLocallyNoetherian.component_noetherian U'
   let := isLocallyNoetherian_source f' hf'
   let := hf'.1
   have h1 := detNLPullbackIso_pullbackSection hf hf' sq U V U' V' hVU hU'U hV'U' hV'V D
@@ -110,7 +112,7 @@ private theorem pullbackTate_chartValue_iff_app_pullbackSection (c : detNL f hf 
 Section 0FKB and one pair of isomorphisms. -/
 theorem pullbackTate_chartValue_of_comp_eq (c : detNL f hf ≅ omega f hf)
     (c' : detNL f' hf' ≅ omega f' hf')
-    (hsq : (Scheme.Modules.pullback sq.cover).map c.hom ≫ (omegaPullbackIso hf hf' sq).hom =
+    (hsq : (AlgebraicGeometry.Scheme.Modules.pullback sq.cover).map c.hom ≫ (omegaPullbackIso hf hf' sq).hom =
       (detNLPullbackIso hf hf' sq).hom ≫ c'.hom)
     (U : X.affineOpens) (V : Y.affineOpens) (U' : X'.affineOpens) (V' : Y'.affineOpens)
     (hVU : V.val ≤ f ⁻¹ᵁ U.val) (hU'U : U'.val ≤ sq.base ⁻¹ᵁ U.val) (hV'U' : V'.val ≤ f' ⁻¹ᵁ U'.val)
@@ -121,8 +123,8 @@ theorem pullbackTate_chartValue_of_comp_eq (c : detNL f hf ≅ omega f hf)
     letI : Algebra Γ(Y, V.val) Γ(Y', V'.val) := (sq.cover.appLE V.val V'.val hV'V).hom.toAlgebra
     haveI := algebra_syntomic_appLE hf.2 U V hVU
     haveI := algebra_syntomic_appLE hf'.2 U' V' hV'U'
-    haveI : IsNoetherianRing Γ(X, U.val) := IsLocallyNoetherian.component_noetherian U
-    haveI : IsNoetherianRing Γ(X', U'.val) := IsLocallyNoetherian.component_noetherian U'
+    haveI : IsNoetherianRing Γ(X, U.val) := AlgebraicGeometry.IsLocallyNoetherian.component_noetherian U
+    haveI : IsNoetherianRing Γ(X', U'.val) := AlgebraicGeometry.IsLocallyNoetherian.component_noetherian U'
     ∀ (D : ChartBaseChange Γ(X, U.val) Γ(Y, V.val) Γ(X', U'.val) Γ(Y', V'.val))
       (F : FiniteOpenFactorization.{u, u, u} Γ(X, U.val) Γ(Y, V.val))
       (G : FiniteOpenFactorization.{u, u, u} Γ(X', U'.val) Γ(Y', V'.val)),
@@ -144,14 +146,14 @@ theorem comp_app_pullbackSection_of_pullbackTate (c : detNL f hf ≅ omega f hf)
     letI : Algebra Γ(Y, V.val) Γ(Y', V'.val) := (sq.cover.appLE V.val V'.val hV'V).hom.toAlgebra
     haveI := algebra_syntomic_appLE hf.2 U V hVU
     haveI := algebra_syntomic_appLE hf'.2 U' V' hV'U'
-    haveI : IsNoetherianRing Γ(X, U.val) := IsLocallyNoetherian.component_noetherian U
-    haveI : IsNoetherianRing Γ(X', U'.val) := IsLocallyNoetherian.component_noetherian U'
+    haveI : IsNoetherianRing Γ(X, U.val) := AlgebraicGeometry.IsLocallyNoetherian.component_noetherian U
+    haveI : IsNoetherianRing Γ(X', U'.val) := AlgebraicGeometry.IsLocallyNoetherian.component_noetherian U'
     ∀ (D : ChartBaseChange Γ(X, U.val) Γ(Y, V.val) Γ(X', U'.val) Γ(Y', V'.val))
       (F : FiniteOpenFactorization.{u, u, u} Γ(X, U.val) Γ(Y, V.val))
       (G : FiniteOpenFactorization.{u, u, u} Γ(X', U'.val) Γ(Y', V'.val)),
       pullbackTate D (chartValue c U V hVU F) G = chartValue c' U' V' hV'U' G →
       ∀ s : Γ(detNL f hf, V.val),
-        (omegaPullbackIso hf hf' sq).hom.app V'.val (((Scheme.Modules.pullback sq.cover).map
+        (omegaPullbackIso hf hf' sq).hom.app V'.val (((AlgebraicGeometry.Scheme.Modules.pullback sq.cover).map
           c.hom).app V'.val
               (Scheme.Modules.pullbackSection sq.cover (detNL f hf) V.val V'.val hV'V s)) =
         c'.hom.app V'.val ((detNLPullbackIso hf hf' sq).hom.app V'.val
@@ -173,13 +175,13 @@ theorem comp_eq_of_pullbackTate_chartValue (c : detNL f hf ≅ omega f hf)
       letI : Algebra Γ(Y, V.val) Γ(Y', V'.val) := (sq.cover.appLE V.val V'.val hV'V).hom.toAlgebra
       haveI := algebra_syntomic_appLE hf.2 U V hVU
       haveI := algebra_syntomic_appLE hf'.2 U' V' hV'U'
-      haveI : IsNoetherianRing Γ(X, U.val) := IsLocallyNoetherian.component_noetherian U
-      haveI : IsNoetherianRing Γ(X', U'.val) := IsLocallyNoetherian.component_noetherian U'
+      haveI : IsNoetherianRing Γ(X, U.val) := AlgebraicGeometry.IsLocallyNoetherian.component_noetherian U
+      haveI : IsNoetherianRing Γ(X', U'.val) := AlgebraicGeometry.IsLocallyNoetherian.component_noetherian U'
       ∀ (D : ChartBaseChange Γ(X, U.val) Γ(Y, V.val) Γ(X', U'.val) Γ(Y', V'.val))
         (F : FiniteOpenFactorization.{u, u, u} Γ(X, U.val) Γ(Y, V.val))
         (G : FiniteOpenFactorization.{u, u, u} Γ(X', U'.val) Γ(Y', V'.val)),
         pullbackTate D (chartValue c U V hVU F) G = chartValue c' U' V' hV'U' G) :
-    (Scheme.Modules.pullback sq.cover).map c.hom ≫ (omegaPullbackIso hf hf' sq).hom =
+    (AlgebraicGeometry.Scheme.Modules.pullback sq.cover).map c.hom ≫ (omegaPullbackIso hf hf' sq).hom =
       (detNLPullbackIso hf hf' sq).hom ≫ c'.hom := by
   refine hom_ext_of_pullbackSection sq.cover _ _ (fun V V' ↦ ∃ k : sq.Chart,
     k.V.val = V ∧ k.V'.val = V') (fun V V' ⟨k, hV, hV'⟩ ↦ hV ▸ hV' ▸ k.hV'V) (fun W y hy ↦ ?_) ?_
@@ -199,8 +201,8 @@ theorem comp_eq_of_pullbackTate_chartValue (c : detNL f hf ≅ omega f hf)
     let : Algebra Γ(Y, V₀.val) Γ(Y', V'₀.val) := (sq.cover.appLE V₀.val V'₀.val hV'V).hom.toAlgebra
     have := algebra_syntomic_appLE hf.2 U V₀ hVU
     have := algebra_syntomic_appLE hf'.2 U' V'₀ hV'U'
-    have : IsNoetherianRing Γ(X, U.val) := IsLocallyNoetherian.component_noetherian U
-    have : IsNoetherianRing Γ(X', U'.val) := IsLocallyNoetherian.component_noetherian U'
+    have : IsNoetherianRing Γ(X, U.val) := AlgebraicGeometry.IsLocallyNoetherian.component_noetherian U
+    have : IsNoetherianRing Γ(X', U'.val) := AlgebraicGeometry.IsLocallyNoetherian.component_noetherian U'
     have := quasiFinite_appLE hf.1 U V₀ hVU
     obtain ⟨F⟩ := Stacks.Discriminant.nonempty_finiteOpenFactorization (A := Γ(X, U.val))
       (B := Γ(Y, V₀.val))
@@ -211,3 +213,4 @@ theorem comp_eq_of_pullbackTate_chartValue (c : detNL f hf ≅ omega f hf)
       hV'V D F G (h U V₀ U' V'₀ hVU hU'U hV'U' hV'V D F G) s
 
 end AlgebraicGeometry.TateMap
+end Stacks

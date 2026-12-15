@@ -34,24 +34,26 @@ direct sums (Stacks 08FB).
 * [Stacks Project, Tag 08FB](https://stacks.math.columbia.edu/tag/08FB)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.isTriangulated_quasicoherentDerivedCategory
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsLocallyBijective
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] HasDerivedCategory.standard
 
 attribute [local instance] etaleModulePullback_additive
   preservesFiniteLimits_etaleModulePullback preservesFiniteColimits_etaleModulePullback
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
   {X Y : AlgebraicSpaces B S hS}
 
 /-! ### Locality on the affine étale charts -/
@@ -92,10 +94,10 @@ attribute [local instance] isGrothendieckAbelian_modules_ringUniverse
 private theorem cofanMap_comp {D : Type*} [Category D] [Preadditive D] (K : D) {I : Type*}
     [DecidableEq I] {E : I → D} {T T' : D} (j : ∀ i, E i ⟶ T) (v : T ⟶ T')
     (x : DirectSum I fun i => (K ⟶ E i)) :
-    cofanMap K (fun i => j i ≫ v) x = cofanMap K j x ≫ v := by
+    CategoryTheory.cofanMap K (fun i => j i ≫ v) x = CategoryTheory.cofanMap K j x ≫ v := by
   induction x using DirectSum.induction_on with
   | zero => simp
-  | of i y => rw [cofanMap_of, cofanMap_of, Category.assoc]
+  | of i y => rw [CategoryTheory.cofanMap_of, CategoryTheory.cofanMap_of, Category.assoc]
   | add x y hx hy => rw [map_add, map_add, hx, hy, Preadditive.add_comp]
 
 /-- **`Rf_*` commutes with direct sums on `D_QCoh` over an affine target.** Let `f : X ⟶ Y` be
@@ -143,16 +145,16 @@ theorem preservesColimit_derivedModulePushforward_of_isAffineSpace (f : X ⟶ Y)
           (smallEtaleDerivedModulePullbackUnitIso (B := B) (S := S) (hS := hS) f)
     have hQX : IsQcohCompact B S hS X (L.obj Q.obj) :=
       ((isQcohCompact_unitDerived hZ X hXqc hXqs).shift a).of_iso eL.symm
-    have hbij₁ : Function.Bijective (cofanMap Q.obj (Sigma.ι fun i => R.obj (E i))) :=
+    have hbij₁ : Function.Bijective (CategoryTheory.cofanMap Q.obj (Sigma.ι fun i => R.obj (E i))) :=
       hQc (fun i => R.obj (E i)) hRE _ (coproductIsCoproduct _)
     have hadd := (smallEtaleDerivedModuleAdjunction B S hS f).right_adjoint_additive
-    have hbij₂ : Function.Bijective (cofanMap Q.obj fun i => R.map (Sigma.ι E i)) :=
+    have hbij₂ : Function.Bijective (CategoryTheory.cofanMap Q.obj fun i => R.map (Sigma.ι E i)) :=
       (bijective_cofanMap_map_iff_of_adjunction (smallEtaleDerivedModuleAdjunction B S hS f)
         Q.obj (Sigma.ι E)).2 (hQX E hE _ (coproductIsCoproduct _))
     have hj : (fun i => R.map (Sigma.ι E i)) = fun i => Sigma.ι (fun i => R.obj (E i)) i ≫ σ :=
       funext fun i => (ι_comp_sigmaComparison R E i).symm
-    have hcomp : ⇑(cofanMap Q.obj fun i => R.map (Sigma.ι E i)) =
-        (fun g => g ≫ σ) ∘ cofanMap Q.obj (Sigma.ι fun i => R.obj (E i)) := by
+    have hcomp : ⇑(CategoryTheory.cofanMap Q.obj fun i => R.map (Sigma.ι E i)) =
+        (fun g => g ≫ σ) ∘ CategoryTheory.cofanMap Q.obj (Sigma.ι fun i => R.obj (E i)) := by
       rw [hj]
       funext x
       exact cofanMap_comp _ _ _ x
@@ -254,3 +256,4 @@ theorem preservesCoproducts_quasicoherentDerivedPushforward (f : X ⟶ Y)
 end AlgebraicGeometry.Space
 
 end
+end Stacks

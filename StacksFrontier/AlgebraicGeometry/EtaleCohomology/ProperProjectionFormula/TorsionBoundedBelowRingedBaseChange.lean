@@ -94,14 +94,14 @@ theorem isIso_squareBaseChangeMap_of_isGE_of_isProper
   have hn := Stacks.CategoryTheory.BaseChange.map_naturality
     (derivedAdjunction (etaleRingedToposHom.{u, 0} Λ f))
     (derivedAdjunction (etaleRingedToposHom.{u, 0} Λ f'))
-    (RingedToposHom.TwoIso.derivedPullbackSquareIso.{u + 1}
+    (AlgebraicGeometry.RingedToposHom.TwoIso.derivedPullbackSquareIso.{u + 1}
       (etaleRingedToposHomSquareTwoIso.{u, 0} Λ f g f' g' sq.w)) (Iso.refl _) e'.hom
   have h₁ : IsIso ((derivedPullback (etaleRingedToposHom.{u, 0} Λ g)).map
       ((derivedPushforward (etaleRingedToposHom.{u, 0} Λ f)).map e'.hom) ≫
     Stacks.CategoryTheory.BaseChange.map
       (derivedAdjunction (etaleRingedToposHom.{u, 0} Λ f))
       (derivedAdjunction (etaleRingedToposHom.{u, 0} Λ f'))
-      (RingedToposHom.TwoIso.derivedPullbackSquareIso.{u + 1}
+      (AlgebraicGeometry.RingedToposHom.TwoIso.derivedPullbackSquareIso.{u + 1}
         (etaleRingedToposHomSquareTwoIso.{u, 0} Λ f g f' g' sq.w)) (Iso.refl _)
       ((etaleDerivedEquivalence.{u, 0} Λ X).functor.obj E)) := by
     rw [hn]

@@ -66,13 +66,15 @@ past `f`.
 * [Stacks Project, Tag 0FFT](https://stacks.math.columbia.edu/tag/0FFT)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory Limits MonoidalCategory
+open _root_.CategoryTheory Limits MonoidalCategory
 
 noncomputable section
 
 namespace CategoryTheory.ExactPairing
+open scoped _root_.CategoryTheory.ExactPairing
 
 universe v u
 
@@ -188,3 +190,4 @@ end CategoryTheory.ExactPairing
 end
 
 end
+end Stacks

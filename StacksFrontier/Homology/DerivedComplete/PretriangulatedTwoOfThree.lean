@@ -20,7 +20,8 @@ functors; this file records that statement.
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Pretriangulated
+namespace Stacks
+open _root_.CategoryTheory CategoryTheory.Limits _root_.CategoryTheory.Pretriangulated
 
 noncomputable section
 
@@ -77,3 +78,4 @@ theorem isDerivedCompleteAt_of_distTriang_of_pretriangulated {T : Triangle D}
 end Pretriangulated
 
 end
+end Stacks

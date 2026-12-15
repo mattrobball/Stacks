@@ -200,11 +200,11 @@ theorem exists_mem_isRelativeQuasiRegularImmersion_of_dim_eq (f : X ⟶ S) [Flat
       Ideal.map_map, Ideal.map_span, ← Set.range_comp]
     rfl
   -- the equation count makes the generators of `T` a regular sequence on the fibre
-  have hgreg : IsRegular ((f.fiber (f x)).presheaf.stalk (f.asFiber x))
+  have hgreg : RingTheory.Sequence.IsRegular ((f.fiber (f x)).presheaf.stalk (f.asFiber x))
       (List.ofFn fun j => φ (gV j)) :=
     isRegular_of_span_eq_stalkIdeal_fiber_of_dim_eq f T x hfib hxs hdim _ hIg
   -- the chart family is a regular sequence on the fibre
-  have hareg : IsRegular ((f.fiber (f x)).presheaf.stalk (f.asFiber x))
+  have hareg : RingTheory.Sequence.IsRegular ((f.fiber (f x)).presheaf.stalk (f.asFiber x))
       (List.ofFn fun i => φ (a i)) := by
     have hψ := isRegular_map_ringEquiv (quotientStalkEquivFiberStalk f x) hQreg
     have hbridge : ∀ i, (quotientStalkEquivFiberStalk f x) (Ideal.Quotient.mk

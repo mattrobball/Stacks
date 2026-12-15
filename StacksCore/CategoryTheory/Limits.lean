@@ -11,6 +11,7 @@ This file adds stacks tags to various mathlib declarations around specific limit
 
 @[expose] public section
 
+namespace Stacks
 open CategoryTheory Limits
 
 add_to_stacks 002E "Structure for bundled limiting cones" LimitCone
@@ -38,7 +39,7 @@ add_to_stacks 002K "the resulting functor" colim
 @[stacks 002K "uniqueness"]
 lemma CategoryTheory.Limits.IsColimit.map_unique {J C : Type*} [Category* J] [Category* C]
     (F G : J ⥤ C) {s : Cocone F} (P : IsColimit s) (t : Cocone G) (α : F ⟶ G) {f : s.pt ⟶ t.pt}
-    (hf : ∀ i, s.ι.app i ≫ f = α.app i ≫ t.ι.app i) : f = map P t α :=
+    (hf : ∀ i, s.ι.app i ≫ f = α.app i ≫ t.ι.app i) : f = Limits.IsColimit.map P t α :=
   P.hom_ext fun i ↦ (hf i).trans (P.ι_map t α i).symm
 
 add_to_stacks 002L "version for `IsLimit`" IsLimit.map
@@ -48,7 +49,7 @@ add_to_stacks 002L "the resulting functor" lim
 @[stacks 002L "uniqueness"]
 lemma CategoryTheory.Limits.IsLimit.map_unique {J C : Type*} [Category* J] [Category* C]
     (F G : J ⥤ C) (s : Cone F) {t : Cone G} (P : IsLimit t) (α : F ⟶ G) {f : s.pt ⟶ t.pt}
-    (hf : ∀ i, f ≫ t.π.app i = s.π.app i ≫ α.app i) : f = map s P α :=
+    (hf : ∀ i, f ≫ t.π.app i = s.π.app i ≫ α.app i) : f = Limits.IsLimit.map s P α :=
   P.hom_ext fun i ↦ (hf i).trans (P.map_π s α i).symm
 
 add_to_stacks 002M "the colimit functor preserves colimits" Adjunction.colim_preservesColimits
@@ -59,3 +60,4 @@ add_to_stacks 002M "explicit isomorphism for uncurried functors" limitIsoLimitCu
 add_to_stacks 002N limitConeOfEqualizerAndProduct
 
 add_to_stacks 002P colimitCoconeOfCoequalizerAndCoproduct
+end Stacks

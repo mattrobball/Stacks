@@ -51,7 +51,7 @@ linear equivalence, which is what lets the stalk formula be used as a black box.
 @[expose] public section
 
 open AlgebraicGeometry CategoryTheory TopologicalSpace Opposite
-open Stacks.SheafOfModules.TensorStalkRingedSpace RingedSpaceModuleAdjunction
+open Stacks.SheafOfModules.TensorStalkRingedSpace _root_.Stacks.RingedSpaceModuleAdjunction
 open Stacks.RingedSpace (structureRingSheaf pullbackUnit pullbackStalkFormula)
 open scoped TensorProduct
 

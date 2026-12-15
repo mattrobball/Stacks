@@ -102,19 +102,21 @@ the tag and a little more.
 -- global instances (see `StacksFrontier.Homology.DerivedCategory.LocallySmall`):
 -- `D(R)` for sheaves of modules on a small site.
 -- `D(𝒪_X)` for a scheme.
+namespace Stacks
 attribute [local instance] SheafOfModules.hasDerivedCategory
 attribute [local instance] AlgebraicGeometry.Scheme.Modules.hasDerivedCategory
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits TopologicalSpace
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.TopologicalSpace
 open Stacks.ModulesOnACategory.QuasiCoherentCohomology
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
-variable (X : Scheme.{u})
+variable (X : AlgebraicGeometry.Scheme.{u})
 
 /-! ### The missing inclusion, and the equality -/
 
@@ -130,23 +132,23 @@ quasi-coherent for the Zariski topology by
 condition. -/
 theorem Scheme.isQuasicoherentOnSite_le_imageOfLE_affineChaotic :
     SheafOfModules.isQuasicoherentOnSite.{u, u, u, u}
-        (Stacks.SheafOfModules.Tensor.ringSheaf X.affineChaoticRingedSite.O) ≤
+        (Stacks.SheafOfModules.Tensor.ringSheaf (affineChaoticRingedSite X).O) ≤
       Stacks.Cohomology.CompareTopologies.imageOfLE
-        (bot_le : (⊥ : GrothendieckTopology X.affineZariskiRingedSite.C) ≤
-          X.affineZariskiRingedSite.J)
-        (Stacks.SheafOfModules.Tensor.ringSheaf X.affineZariskiRingedSite.O)
+        (bot_le : (⊥ : GrothendieckTopology (affineZariskiRingedSite X).C) ≤
+          (affineZariskiRingedSite X).J)
+        (Stacks.SheafOfModules.Tensor.ringSheaf (affineZariskiRingedSite X).O)
         (SheafOfModules.isQuasicoherentOnSite.{u, u, u, u}
-          (Stacks.SheafOfModules.Tensor.ringSheaf X.affineZariskiRingedSite.O)) := by
+          (Stacks.SheafOfModules.Tensor.ringSheaf (affineZariskiRingedSite X).O)) := by
   intro N hN
   have hcan := (Stacks.SheafOfModules.isQuasicoherent_iff_canonicalMap_isIso
-    X.affineChaoticRingedSite N rfl).1 hN
+    (affineChaoticRingedSite X) N rfl).1 hN
   have hM : ∀ {A B : (X.affineOpens)ᵒᵖ} (k : A ⟶ B),
       IsIso (Stacks.PresheafOfModules.restrictionBaseChange
-        (R := X.affineOpensToOpens.op ⋙ X.presheaf) N.val k) :=
+        (R := (affineOpensToOpens X).op ⋙ X.presheaf) N.val k) :=
     fun {_ _} k ↦ hcan k.unop
-  refine ⟨⟨N.val, X.isSheaf_affineOpensTopology_of_cartesian N.val hM⟩, ?_, ⟨Iso.refl _⟩⟩
+  refine ⟨⟨N.val, (isSheaf_affineOpensTopology_of_cartesian X N.val hM)⟩, ?_, ⟨Iso.refl _⟩⟩
   exact Stacks.SheafOfModules.isQuasicoherentOnSite_of_canonicalMap_isIso
-    X.affineZariskiRingedSite _ (fun {_ _} f ↦ hcan f)
+    (affineZariskiRingedSite X) _ (fun {_ _} f ↦ hcan f)
 
 /-- **Item (4) of [Stacks, Tag 0GZZ] in its two spellings on modules.** The image under `ε_*` of
 the quasi-coherent modules on the affine Zariski site of a scheme is exactly the class of
@@ -163,15 +165,15 @@ the image class of Tag 07A8 is item (4) as quasi-coherence
 -/
 theorem Scheme.imageOfLE_eq_isQuasicoherentOnSite_affineChaotic :
     Stacks.Cohomology.CompareTopologies.imageOfLE
-        (bot_le : (⊥ : GrothendieckTopology X.affineZariskiRingedSite.C) ≤
-          X.affineZariskiRingedSite.J)
-        (Stacks.SheafOfModules.Tensor.ringSheaf X.affineZariskiRingedSite.O)
+        (bot_le : (⊥ : GrothendieckTopology (affineZariskiRingedSite X).C) ≤
+          (affineZariskiRingedSite X).J)
+        (Stacks.SheafOfModules.Tensor.ringSheaf (affineZariskiRingedSite X).O)
         (SheafOfModules.isQuasicoherentOnSite.{u, u, u, u}
-          (Stacks.SheafOfModules.Tensor.ringSheaf X.affineZariskiRingedSite.O)) =
+          (Stacks.SheafOfModules.Tensor.ringSheaf (affineZariskiRingedSite X).O)) =
       SheafOfModules.isQuasicoherentOnSite.{u, u, u, u}
-        (Stacks.SheafOfModules.Tensor.ringSheaf X.affineChaoticRingedSite.O) :=
-  le_antisymm X.imageOfLE_le_isQuasicoherentOnSite_affineChaotic
-    X.isQuasicoherentOnSite_le_imageOfLE_affineChaotic
+        (Stacks.SheafOfModules.Tensor.ringSheaf (affineChaoticRingedSite X).O) :=
+  le_antisymm (imageOfLE_le_isQuasicoherentOnSite_affineChaotic X)
+    (isQuasicoherentOnSite_le_imageOfLE_affineChaotic X)
 
 /-! ### Item (4) in the spelling of the generating family -/
 
@@ -182,14 +184,14 @@ along `AlgebraicGeometry.Scheme.imageOfLE_eq_isQuasicoherentOnSite_affineChaotic
 def Scheme.imageOfLEQcohCohomologyEquivalence :
     (DerivedCategoryB.derivedCategoryB
         (Stacks.Cohomology.CompareTopologies.imageOfLE
-          (bot_le : (⊥ : GrothendieckTopology X.affineZariskiRingedSite.C) ≤
-            X.affineZariskiRingedSite.J)
-          (Stacks.SheafOfModules.Tensor.ringSheaf X.affineZariskiRingedSite.O)
+          (bot_le : (⊥ : GrothendieckTopology (affineZariskiRingedSite X).C) ≤
+            (affineZariskiRingedSite X).J)
+          (Stacks.SheafOfModules.Tensor.ringSheaf (affineZariskiRingedSite X).O)
           (SheafOfModules.isQuasicoherentOnSite.{u, u, u, u}
             (Stacks.SheafOfModules.Tensor.ringSheaf
-              X.affineZariskiRingedSite.O)))).FullSubcategory ≌
-      (qcohCohomologyProperty.{u} X.affineChaoticRingedSite).FullSubcategory :=
-  X.imageOfLE_eq_isQuasicoherentOnSite_affineChaotic ▸ X.affineChaoticQcohCohomologyEquivalence
+              (affineZariskiRingedSite X).O)))).FullSubcategory ≌
+      (qcohCohomologyProperty.{u} (affineChaoticRingedSite X)).FullSubcategory :=
+  (imageOfLE_eq_isQuasicoherentOnSite_affineChaotic X) ▸ (affineChaoticQcohCohomologyEquivalence X)
 
 /-- **The chain (1) ≃ (2) ≃ (3) ≃ (4) of [Stacks, Tag 0GZZ] at the locally small model, with item
 (4) read as `qcohCohomologyProperty`.** The derived category of `𝒪_X`-modules with quasi-coherent
@@ -202,9 +204,9 @@ family of [Stacks, Tag 0GYG] is produced. No hypothesis is carried.
 -/
 def Scheme.quasicoherentDerivedQcohCohomologyEquivalence :
     Stacks.Duality.quasiCoherentDerivedCategory X ≌
-      (qcohCohomologyProperty.{u} X.affineChaoticRingedSite).FullSubcategory :=
-  X.quasicoherentDerivedAffineChaoticEquivalenceLocallySmall.trans
-    X.imageOfLEQcohCohomologyEquivalence
+      (qcohCohomologyProperty.{u} (affineChaoticRingedSite X)).FullSubcategory :=
+  (quasicoherentDerivedAffineChaoticEquivalenceLocallySmall X).trans
+    (imageOfLEQcohCohomologyEquivalence X)
 
 /-! ### [Stacks, Tag 0A9E] -/
 
@@ -226,7 +228,7 @@ theorem exists_generating_family_quasiCoherentDerivedCategory :
             α = γ ≫ Limits.Sigma.map β := by
   obtain ⟨ι, E, hE, hE'⟩ := exists_generating_family_qcohCohomology_affineChaotic X
   obtain ⟨h1, h2⟩ := CategoryTheory.exists_generating_family_of_equivalence
-    X.quasicoherentDerivedQcohCohomologyEquivalence.symm E hE hE'
+    (AlgebraicGeometry.Scheme.quasicoherentDerivedQcohCohomologyEquivalence X).symm E hE hE'
   exact ⟨ι, _, h1, h2⟩
 
 open Stacks.Duality.DerivedPushforward in
@@ -245,8 +247,8 @@ supplies the rest of the source's argument: part (1) of [Stacks, Tag 08D5], that
 quasi-coherence of cohomology, and [Stacks, Tag 08DZ], that the restricted functor commutes with
 direct sums. -/
 @[stacks 0A9E "for a quasi-compact quasi-separated morphism with quasi-compact target"]
-theorem isLeftAdjoint_qcqsQuasiCoherentDerivedPushforward {X Y : Scheme.{u}} (f : X ⟶ Y)
-    [QuasiCompact f] [QuasiSeparated f] [CompactSpace Y] :
+theorem isLeftAdjoint_qcqsQuasiCoherentDerivedPushforward {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y)
+    [AlgebraicGeometry.QuasiCompact f] [AlgebraicGeometry.QuasiSeparated f] [CompactSpace Y] :
     (Stacks.Duality.quasiCoherentDerivedPushforward f
       (Stacks.Duality.isQuasicoherent_homology_derivedPushforward_of_qcqs f)).IsLeftAdjoint := by
   obtain ⟨ι, E, hE, hE'⟩ := exists_generating_family_quasiCoherentDerivedCategory X
@@ -255,3 +257,4 @@ theorem isLeftAdjoint_qcqsQuasiCoherentDerivedPushforward {X Y : Scheme.{u}} (f 
 end AlgebraicGeometry
 
 end
+end Stacks

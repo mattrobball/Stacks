@@ -53,9 +53,10 @@ identification is `CategoryTheory.Functor.rightDerivedIso`.
   [Tag 09KS](https://stacks.math.columbia.edu/tag/09KS).
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u
 
@@ -125,7 +126,7 @@ is the right derived functor of `H^n(Hom^•_B(N, -))`. -/
 theorem isRightDerivedFunctor_extComparisonUnit (n : ℤ) :
     (extFunctor B N n).IsRightDerivedFunctor (extComparisonUnit A B N L n)
       (quasiIsomorphisms' B) :=
-  Functor.isRightDerivedFunctor_of_coresolutions (quasiIsomorphisms' B)
+  CategoryTheory.Functor.isRightDerivedFunctor_of_coresolutions (quasiIsomorphisms' B)
     (extComparisonUnit A B N L n) (acyclic' B).rightOrthogonal
     (exists_quasiIso_rightOrthogonal_homotopyCategory B)
     (fun _ hI Y => quasiIsomorphismsQ_map_bijective_of_rightOrthogonal B hI Y)
@@ -148,7 +149,7 @@ theorem isRightDerivedFunctor_extCohomologyComparisonUnit (D : DerivedHomData A 
     (D.functor ⋙ extCohomologyFunctor A n).IsRightDerivedFunctor
       (extCohomologyComparisonUnit A B N L D n) (quasiIsomorphisms' B) :=
   have := D.isRightDerived
-  Functor.isRightDerivedFunctor_comp_of_coresolutions (quasiIsomorphisms' B) D.comparison
+  CategoryTheory.Functor.isRightDerivedFunctor_comp_of_coresolutions (quasiIsomorphisms' B) D.comparison
     (extCohomologyFunctor A n)
     (exists_coresolution_map_bijective_of_propertyI_resolutions B
       (exists_propertyI_resolution B))
@@ -162,7 +163,7 @@ def extIso (D : DerivedHomData A B N L) (n : ℤ) :
     D.functor ⋙ extCohomologyFunctor A n ≅ extFunctor B N n :=
   have := isRightDerivedFunctor_extCohomologyComparisonUnit A B N L D n
   have := isRightDerivedFunctor_extComparisonUnit A B N L n
-  Functor.rightDerivedIso (quasiIsomorphisms' B) (extCohomologyComparisonUnit A B N L D n)
+  CategoryTheory.Functor.rightDerivedIso (quasiIsomorphisms' B) (extCohomologyComparisonUnit A B N L D n)
     (extComparisonUnit A B N L n)
 
 /-- The identification of Tag 0CS5 is compatible with the two comparison maps from the ordinary
@@ -173,7 +174,7 @@ theorem extIso_fac (D : DerivedHomData A B N L) (n : ℤ) :
       extComparisonUnit A B N L n :=
   have := isRightDerivedFunctor_extCohomologyComparisonUnit A B N L D n
   have := isRightDerivedFunctor_extComparisonUnit A B N L n
-  Functor.rightDerivedIso_fac (quasiIsomorphisms' B)
+  CategoryTheory.Functor.rightDerivedIso_fac (quasiIsomorphisms' B)
     (extCohomologyComparisonUnit A B N L D n) (extComparisonUnit A B N L n)
 
 /-- The identification of Tag 0CS5 is natural in the object of `D(B, d)`, as a square of
@@ -233,3 +234,4 @@ theorem extLinearEquiv_naturality (D : DerivedHomData A B N L) (n : ℤ)
 end DifferentialGradedModule
 
 end
+end Stacks

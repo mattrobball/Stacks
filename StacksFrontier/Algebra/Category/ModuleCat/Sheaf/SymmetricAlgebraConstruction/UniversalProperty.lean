@@ -355,14 +355,14 @@ This is the `symmetric_isSymmetricAlgebra` field of
 `Stacks.GradedAlgebra.existsUnique_unitalHom_symPowInt`, transported along the sheafification
 units by
 `Stacks.GradedAlgebra.isSymmetricAlgebra_sheafify`. -/
-theorem isSymmetricAlgebra_symmetricAlgebraSheafify :
-    SheafOfModules.GradedAlgebra.IsSymmetricAlgebra (symmetricAlgebraSheafify α F)
-      (symmetricAlgebraSheafifyGen α F) :=
-  (symPowIntGradedAlgebra F).isSymmetricAlgebra_sheafify α (symPowIntGen F)
-    (symPowIntGradedAlgebra_genCommutes F) fun B κ hκ =>
+theorem _root_.Stacks.PresheafOfModules.isSymmetricAlgebra_symmetricAlgebraSheafify :
+    Stacks.SheafOfModules.GradedAlgebra.IsSymmetricAlgebra (Stacks.PresheafOfModules.symmetricAlgebraSheafify α F)
+      (Stacks.PresheafOfModules.symmetricAlgebraSheafifyGen α F) :=
+  (Stacks.PresheafOfModules.symPowIntGradedAlgebra F).isSymmetricAlgebra_sheafify α (Stacks.PresheafOfModules.symPowIntGen F)
+    (Stacks.PresheafOfModules.symPowIntGradedAlgebra_genCommutes F) fun B κ hκ =>
       (B.restrictScalars α).existsUnique_unitalHom_symPowInt
-        (sheafifyUnit α F ≫ (SheafOfModules.forget R ⋙ restrictScalars α).map κ)
-        fun X x y => hκ X (Hom.app (sheafifyUnit α F) X x) (Hom.app (sheafifyUnit α F) X y)
+        (Stacks.PresheafOfModules.sheafifyUnit α F ≫ (SheafOfModules.forget R ⋙ restrictScalars α).map κ)
+        fun X x y => hκ X (Hom.app (Stacks.PresheafOfModules.sheafifyUnit α F) X x) (Hom.app (Stacks.PresheafOfModules.sheafifyUnit α F) X y)
 
 end Sheafify
 

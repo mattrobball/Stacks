@@ -74,14 +74,16 @@ and the morphism of topoi of `(C/K)_total` used here.
 * [Stacks Project, Tag 0GM9](https://stacks.math.columbia.edu/tag/0GM9)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite Simplicial SemiRepresentable
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite Simplicial _root_.Stacks.CategoryTheory.SemiRepresentable
   Stacks.CategoryTheory.Hypercovering
 
 universe u
 
 namespace CategoryTheory.Grothendieck
+open scoped _root_.CategoryTheory.Grothendieck
 
 variable {E : Type*} [Category E] {F G : E ⥤ Cat.{u, u}}
 
@@ -92,7 +94,7 @@ theorem faithful_map (α : F ⟶ G) (h : ∀ c, (α.app c).toFunctor.Faithful) :
   map_injective {x y} f g hfg := by
     obtain ⟨fb, ff⟩ := f
     obtain ⟨gb, gf⟩ := g
-    have hb : fb = gb := congrArg Hom.base hfg
+    have hb : fb = gb := congrArg CategoryTheory.Grothendieck.Hom.base hfg
     subst hb
     injection hfg with _ hfib
     simp only [Cat.eqToHom_app, cancel_epi] at hfib
@@ -109,7 +111,7 @@ theorem full_map (α : F ⟶ G) (h : ∀ c, (α.app c).toFunctor.Full) :
       Functor.congr_obj (congrArg Cat.Hom.toFunctor (α.naturality g.base)) x.fiber
     refine ⟨⟨g.base, (α.app y.base).toFunctor.preimage (eqToHom e ≫ g.fiber)⟩, ?_⟩
     refine Grothendieck.ext _ _ rfl ?_
-    dsimp only [map] at g e ⊢
+    dsimp only [CategoryTheory.Grothendieck.map] at g e ⊢
     simp only [Cat.eqToHom_app, Functor.map_preimage, eqToHom_trans_assoc]
     exact (eqToHom_trans_assoc _ _ _).trans (Category.id_comp g.fiber)
 
@@ -125,7 +127,7 @@ theorem map_comp_functorFromOfEq {D : Type*} [Category D] (α : F ⟶ G) (fib : 
       functorFromOfEq (fun c ↦ (α.app c).toFunctor ⋙ fib c) (fun f ↦ eqToHom (e' f))
         hom_id' hom_comp' := by
   refine Functor.hext (fun _ ↦ rfl) fun x y f ↦ heq_of_eq ?_
-  dsimp only [Functor.comp_map, functorFromOfEq, map]
+  dsimp only [Functor.comp_map, functorFromOfEq, CategoryTheory.Grothendieck.map]
   simp only [eqToHom_app, Cat.eqToHom_app, Functor.map_comp, eqToHom_map, eqToHom_trans_assoc]
 
 end CategoryTheory.Grothendieck
@@ -208,10 +210,10 @@ instance full_fromComponentOver (n : SimplexCategoryᵒᵖ) : (fromComponentOver
 
 /-- Two functors which agree on objects and become equal after composition with a faithful
 functor are equal. -/
-theorem _root_.CategoryTheory.Functor.ext_of_comp_eq_of_faithful {A B D : Type*} [Category A]
+theorem _root_.Stacks.CategoryTheory.Functor.ext_of_comp_eq_of_faithful {A B D : Type*} [Category A]
     [Category B] [Category D] {G₁ G₂ : A ⥤ B} (ψ : B ⥤ D) [ψ.Faithful]
     (hobj : ∀ x, G₁.obj x = G₂.obj x) (h : G₁ ⋙ ψ = G₂ ⋙ ψ) : G₁ = G₂ := by
-  refine Functor.ext hobj fun x y f ↦ ψ.map_injective ?_
+  refine CategoryTheory.Functor.ext hobj fun x y f ↦ ψ.map_injective ?_
   have hf := Functor.congr_hom h f
   simp only [Functor.comp_map] at hf
   rw [hf, Functor.map_comp, Functor.map_comp, eqToHom_map, eqToHom_map]
@@ -219,7 +221,7 @@ theorem _root_.CategoryTheory.Functor.ext_of_comp_eq_of_faithful {A B D : Type*}
 omit [HasPullbacks C] in
 /-- Two objects of an iterated slice given by morphisms with equal sources and equal underlying
 morphisms are equal. -/
-theorem _root_.CategoryTheory.Over.mk_eq_mk {Z A B : Over X} (h : A = B) (f : A ⟶ Z) (g : B ⟶ Z)
+theorem _root_.Stacks.CategoryTheory.Over.mk_eq_mk {Z A B : Over X} (h : A = B) (f : A ⟶ Z) (g : B ⟶ Z)
     (hfg : f.left = eqToHom (congrArg Comma.left h) ≫ g.left) :
     Over.mk f = Over.mk g := by
   subst h
@@ -305,7 +307,7 @@ theorem toAssociatedTotal_comp_totalForget :
       augmentationFunctor U a := by
   have hfib : ∀ c, ((toSlices U a).app c).toFunctor ⋙
       SimplicialSemiRepresentable.sliceForget (associatedSimplicialObject.{u} U a) c =
-        augmentationFibre U a c := fun _ ↦ Functor.ext (fun _ ↦ rfl) (fun _ _ g ↦ by
+        augmentationFibre U a c := fun _ ↦ CategoryTheory.Functor.ext (fun _ ↦ rfl) (fun _ _ g ↦ by
           apply Over.OverMorphism.ext
           simp only [Over.comp_left]
           exact (Category.comp_id _).symm.trans (Category.id_comp _).symm)
@@ -562,3 +564,4 @@ X, Example 0GM9"
   Stacks.CategoryTheory.Hypercovering.isHypercoveringAugmentation_iff_isHypercovering
 
 end
+end Stacks

@@ -52,24 +52,24 @@ structure FunctorialRightHalfPlaneAbutsTo
   /-- The underlying object of the filtration is naturally the asserted abutment. -/
   abutmentIso (n : ℤ) : filtration n ⋙ FilteredObject.forget ≅ H n
   /-- The filtration of every abutment object is finite. -/
-  isFinite (K : D) (n : ℤ) : Filtration.IsFinite ((filtration n).obj K).filtration
+  isFinite (K : D) (n : ℤ) : CategoryTheory.Filtration.IsFinite ((filtration n).obj K).filtration
   /-- In total degree `n`, the zeroth filtration step is the whole abutment. -/
   isTop (K : D) (n : ℤ) :
-    ((filtration n).obj K).filtration.subobject (op (0 : ℤ)) = ⊤
+    (CategoryTheory.Filtration.subobject ((filtration n).obj K).filtration (op (0 : ℤ))) = ⊤
   /-- At each object of the parameter category the spectral sequence converges in the standard
   finite-filtration sense. -/
-  abutsTo (K : D) : SpectralSequence.AbutsTo (E.obj K) (fun n => (H n).obj K)
+  abutsTo (K : D) : CategoryTheory.SpectralSequence.AbutsTo (E.obj K) (fun n => (H n).obj K)
   /-- The infinity term is the corresponding associated graded object. -/
   gradedIso (K : D) (p q : ℤ) :
-    (E.obj K).pageInfinity (p, q) ≅
-      (FilteredObject.gr p).obj ((filtration (p + q)).obj K)
+    (CategoryTheory.SpectralSequence.pageInfinity (E.obj K) (p, q)) ≅
+      (CategoryTheory.FilteredObject.gr p).obj ((filtration (p + q)).obj K)
   /-- The graded identifications are compatible with the maps a morphism of `D` induces on the
   infinity page and on the graded pieces. -/
   gradedIso_naturality {K L : D} (φ : K ⟶ L) (p q : ℤ) :
-    SpectralSequence.Hom.mapPageInfinity (E.map φ) (p, q) ≫
+    CategoryTheory.SpectralSequence.Hom.mapPageInfinity (E.map φ) (p, q) ≫
         (gradedIso L p q).hom =
       (gradedIso K p q).hom ≫
-        (FilteredObject.gr p).map ((filtration (p + q)).map φ)
+        (CategoryTheory.FilteredObject.gr p).map ((filtration (p + q)).map φ)
 
 end Stacks.Cohomology.Leray
 

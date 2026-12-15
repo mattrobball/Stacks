@@ -32,13 +32,15 @@ by `AlgebraicGeometry.Space.subspacePointSet_closureSubspace_ι`.
 * [Stacks Project, Tag 0EQY](https://stacks.math.columbia.edu/tag/0EQY)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory TopologicalSpace
+open _root_.CategoryTheory _root_.TopologicalSpace
 
 universe v u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] pointTopology
 
@@ -122,3 +124,4 @@ theorem exists_cycleFamilySum_subset_of_isRationallyEquivalentToZero_closedPushf
 end AlgebraicGeometry.Space
 
 end
+end Stacks

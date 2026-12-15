@@ -62,16 +62,18 @@ is used directly at the level of the conditions of Stacks 04XB, along the restri
 * [Stacks Project, Tag 0CJ9](https://stacks.math.columbia.edu/tag/0CJ9)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory
+open _root_.CategoryTheory
 open Stacks.Thickenings
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 universe u w
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 section Cancel
 
@@ -93,8 +95,8 @@ theorem hasRelativeProperty_of_comp_of_fullyFaithful
     [P.IsStableUnderBaseChange]
     [P.IsLocalAtTarget (Space.Topology.fppf.precoverage.{u, u} B S hS)]
     (f : 𝒳 ⟶ 𝒴) (j : 𝒴 ⟶ 𝒴')
-    (hj : (CatFiberedInGroupoids.homFunctor j.hom).Full ∧
-      (CatFiberedInGroupoids.homFunctor j.hom).Faithful)
+    (hj : (CategoryTheory.CatFiberedInGroupoids.homFunctor j.hom).Full ∧
+      (CategoryTheory.CatFiberedInGroupoids.homFunctor j.hom).Faithful)
     (hf : IsRepresentableByAlgebraicSpaces B S hS f.hom.hom)
     (hfj : IsRepresentableByAlgebraicSpaces B S hS (f ≫ j).hom.hom)
     (h : HasRelativeProperty.{u, u, u + 1, u} B S hS P (f ≫ j).hom hfj) :
@@ -116,9 +118,9 @@ theorem hasRelativeProperty_of_comp_of_fullyFaithful
     (enlargeTargetComparison B S hS (𝟙 𝒴) f j).hom.hom (BasedFunctor.id 𝒴.val.val)
     (Iso.refl _) h₁
   -- `𝒳` is a 2-fibre product of `(𝟙, f)` with first projection `f`
-  let e := Bicategory.twoFibreProductPreHom hC (Bicategory.TwoCommSq.idCospan f)
+  let e := CategoryTheory.Bicategory.twoFibreProductPreHom hC (CategoryTheory.Bicategory.TwoCommSq.idCospan f)
   have : e.hom.hom.hom.toFunctor.IsEquivalence := isEquivalence_homFunctor_preHom B S hS
-    (Bicategory.isTwoFibreProduct_idCospan f) hC e
+    (CategoryTheory.Bicategory.isTwoFibreProduct_idCospan f) hC e
   exact relativeProperty_of_equivalences B S hS P f.hom.hom C.fst.hom.hom e.hom.hom.hom
     (BasedFunctor.id 𝒴.val.val)
     (twoIsoHomIso B S hS (algebraicStacksTwoIsoHom B S hS e.isoFst.symm)) h₂
@@ -258,3 +260,4 @@ end Thickenings
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

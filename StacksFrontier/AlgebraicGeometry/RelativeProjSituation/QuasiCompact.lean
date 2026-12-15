@@ -341,8 +341,8 @@ variable {I} in
 /-- **The blowup of a scheme in a finite-type quasi-coherent ideal sheaf is quasi-compact over the
 scheme.** This is the quasi-compactness half of the relative ampleness of the blowup twist, Stacks
 tag 02NS, and the half that does not mention the twist. -/
-public theorem quasiCompact_blowUpToBase (hI : I.IsFiniteType) :
-    QuasiCompact (blowUpToBase I) :=
+public theorem quasiCompact_blowUpToBase (hI : (AlgebraicGeometry.Scheme.IdealSheafData.IsFiniteType I)) :
+    QuasiCompact (AlgebraicGeometry.blowUpToBase I) :=
   Situation.quasiCompact_relativeProjToBase (AlgebraicGeometry.reesSituation I) fun W =>
     compactSpace_proj_reesSectionRingGrading (hI W)
 

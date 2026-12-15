@@ -35,12 +35,13 @@ module `ω_X` normalized relative to `ω_A`.
 -- global instances (see `StacksFrontier.Homology.DerivedCategory.LocallySmall`):
 -- `D(R)` for `R`-modules.
 -- `D(𝒪_X)` for a scheme.
+namespace Stacks
 attribute [local instance] ModuleCat.hasDerivedCategory
 attribute [local instance] AlgebraicGeometry.Scheme.Modules.hasDerivedCategory
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits AlgebraicGeometry
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.AlgebraicGeometry
 open Stacks.AlgebraicGeometry.ProjPolyChart Stacks.Duality.ProjCoeff
 
 universe u
@@ -161,3 +162,5 @@ theorem exists_dualizingNormalization_blowUp (ωA : ModuleCat.{u} S.A)
     Stacks.Duality.LocallySmall.isDualizingComplex_of_closedImmersion i a adj K hK
 
 end AlgebraicGeometry.BlowUpDualizing
+end
+end Stacks

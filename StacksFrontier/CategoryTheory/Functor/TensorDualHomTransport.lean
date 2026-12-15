@@ -27,9 +27,11 @@ is natural in `A` and `B`.
 
 @[expose] public noncomputable section
 
+namespace Stacks
 open CategoryTheory Opposite
 
 namespace CategoryTheory.Functor
+open scoped _root_.CategoryTheory.Functor
 
 variable {D D' : Type*} [Category D] [Category D'] (e : D ≌ D')
   (T : D ⥤ D ⥤ D) (T' : D' ⥤ D' ⥤ D') (H' : D'ᵒᵖ ⥤ D' ⥤ D') (O : D')
@@ -122,3 +124,4 @@ lemma isIso_tensorDualHomTransportApp (A B : D)
   infer_instance
 
 end CategoryTheory.Functor
+end Stacks

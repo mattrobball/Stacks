@@ -67,7 +67,7 @@ theorem isIso_unit_app_of_isIso_homology_adjunctionBoundedBelowDescent (K : Deri
   let : adj.CommShift ℤ := adj.commShift_of_leftAdjoint ℤ
   let : adj.IsTriangulated := Adjunction.IsTriangulated.mk' adj
   obtain ⟨a, hGE⟩ := hK
-  exact NatTrans.isIso_app_of_isGE adj.unit (fun _ _ h ↦ h)
+  exact CategoryTheory.NatTrans.isIso_app_of_isGE adj.unit (fun _ _ h ↦ h)
     (fun M m h ↦ hR _ m (hL M m h)) K a hGE hH
 
 include hL hR in
@@ -83,7 +83,7 @@ theorem isIso_counit_app_of_isIso_homology_adjunctionBoundedBelowDescent (K : De
   let : adj.CommShift ℤ := adj.commShift_of_leftAdjoint ℤ
   let : adj.IsTriangulated := Adjunction.IsTriangulated.mk' adj
   obtain ⟨a, hGE⟩ := hK
-  exact NatTrans.isIso_app_of_isGE adj.counit
+  exact CategoryTheory.NatTrans.isIso_app_of_isGE adj.counit
     (fun M m h ↦ hL _ m (hR M m h)) (fun _ _ h ↦ h) K a hGE hH
 
 end Adjunction

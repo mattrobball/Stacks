@@ -44,15 +44,17 @@ so they are bounded; the sections over `V` inject into the finite product of tho
 * [Stacks Project, Tag 083K](https://stacks.math.columbia.edu/tag/083K)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory Opposite Cardinal TopologicalSpace
+open _root_.CategoryTheory Opposite _root_.Cardinal _root_.TopologicalSpace
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-- **Sections over a finitely covered open of a chart are bounded.** For an `𝒪_X`-module `M`
 on the small étale site of an algebraic space `X`, an étale chart `U` and an open `V` of `U`
@@ -84,7 +86,7 @@ theorem mk_sections_chartOpens_le_of_iSup_eq {X : AlgebraicSpaces B S hS}
 /-- **An affine open is a finite union of affine opens mapping into affine opens.** For a
 morphism of schemes `φ : U ⟶ W` and an affine open `V` of `U`, there are finitely many affine
 opens `Vᵢ ⊆ V` covering `V`, each contained in the preimage of an affine open `Oᵢ` of `W`. -/
-theorem exists_finite_affineOpens_cover_le_preimage {U W : Scheme.{u}} (φ : U ⟶ W)
+theorem exists_finite_affineOpens_cover_le_preimage {U W : AlgebraicGeometry.Scheme.{u}} (φ : U ⟶ W)
     (V : U.affineOpens) :
     ∃ (ι : Type u) (_ : Finite ι) (Vs : ι → U.affineOpens) (Os : ι → W.affineOpens),
       V.val ≤ ⨆ i, (Vs i).val ∧ (∀ i, (Vs i).val ≤ V.val) ∧ ∀ i, (Vs i).val ≤ φ ⁻¹ᵁ (Os i).val := by
@@ -143,7 +145,7 @@ def ChartDiagram.restrictChartOpensLE {X Y : AlgebraicSpaces B S hS} {f : X ⟶ 
 chart. -/
 private theorem mk_chartRing_chartOpens_le_size {X : AlgebraicSpaces B S hS}
     (U : SmallEtale B S hS X.obj) (O : (chartScheme U).affineOpens) :
-    #(chartRing B S hS X.obj X.property ((chartOpens B S hS U).obj O.val)) ≤ (chartScheme U).size :=
+    #(chartRing B S hS X.obj X.property ((chartOpens B S hS U).obj O.val)) ≤ (AlgebraicGeometry.Scheme.size (chartScheme U)) :=
   (Scheme.mk_sections_coe_opens (chartScheme U) O.val).trans_le
     (Scheme.mk_sections_le_size (chartScheme U) O)
 
@@ -153,10 +155,10 @@ diagram `d` with both charts affine, the sections of `g^*𝒥` over `d.U` are
 `𝒪_X(d.U) ⊗_{𝒪_T(d.V)} 𝒥(d.V)` (Stacks 083K), of cardinality at most
 `max ℵ₀ (max #𝒪_X(d.U) #𝒥(d.V))`. -/
 theorem mk_modulePullback_le_of_chartDiagram {X T : AlgebraicSpaces B S hS} (g : X ⟶ T)
-    (M : Modules.{u, u} B S hS T.obj T.property) (hM : M.IsQuasicoherentOnSite)
+    (M : Modules.{u, u} B S hS T.obj T.property) (hM : (SheafOfModules.IsQuasicoherentOnSite M))
     (d : ChartDiagram B S hS X.obj T.obj g.hom)
-    (haU : IsAffine ((SmallEtale.toOver B S hS X.obj ⋙ BigFppfOver.toScheme B S hS).obj d.U))
-    (haV : IsAffine ((SmallEtale.toOver B S hS T.obj ⋙ BigFppfOver.toScheme B S hS).obj d.V)) :
+    (haU : AlgebraicGeometry.IsAffine ((SmallEtale.toOver B S hS X.obj ⋙ BigFppfOver.toScheme B S hS).obj d.U))
+    (haV : AlgebraicGeometry.IsAffine ((SmallEtale.toOver B S hS T.obj ⋙ BigFppfOver.toScheme B S hS).obj d.V)) :
     #(((modulePullback B S hS g).obj M).val.obj (op d.U)) ≤
       max ℵ₀ (max #(chartRing B S hS X.obj X.property d.U) #(M.val.obj (op d.V))) := by
   let := chartDiagramAlgebra B S hS g d
@@ -173,23 +175,23 @@ the sections of `𝒥` over the affine opens of the chart `d.V` have at most `λ
 below the cutoff, the site contains the chart thickening of `E` at `d.U`. -/
 theorem contains_chartThickening_of_iso_modulePullback_of_chartDiagram
     {X Y T : AlgebraicSpaces B S hS} {f : X ⟶ Y} (E : SquareZeroExtension B S hS f) (g : X ⟶ T)
-    (M : Modules.{u, u} B S hS T.obj T.property) (hM : M.IsQuasicoherentOnSite)
+    (M : Modules.{u, u} B S hS T.obj T.property) (hM : (SheafOfModules.IsQuasicoherentOnSite M))
     (eI : E.I ≅ (modulePullback B S hS g).obj M) (d : ChartDiagram B S hS X.obj T.obj g.hom)
     {lam : Cardinal.{u}} (hlam : lam < B.cutoff)
     (hMlam : ∀ O : (chartScheme d.V).affineOpens,
       #(M.val.obj (op ((chartOpens B S hS d.V).obj O.val))) ≤ lam) :
     B.Contains (chartThickening B S hS E d.U) := by
-  have hκ : max ℵ₀ (max (chartScheme d.U).size lam) < B.cutoff :=
+  have hκ : max ℵ₀ (max (AlgebraicGeometry.Scheme.size (chartScheme d.U)) lam) < B.cutoff :=
     max_lt B.aleph0_lt_cutoff (max_lt d.U.obj.left.left.property hlam)
   have hsec : ∀ V : (chartScheme d.U).affineOpens,
       #(Space.chartRing B S hS X.obj X.property ((chartOpens B S hS d.U).obj V.val)) ≤
-        max ℵ₀ (max (chartScheme d.U).size lam) := fun V =>
+        max ℵ₀ (max (AlgebraicGeometry.Scheme.size (chartScheme d.U)) lam) := fun V =>
     (mk_chartRing_chartOpens_le_size d.U V).trans ((le_max_left _ _).trans (le_max_right _ _))
   refine E.contains_chartThickening_of_mk_le d.U hκ fun V => (E.mk_A_le_mk_mul _).trans ?_
   obtain ⟨ι, _, Vs, Os, hcov, hle, hpre⟩ :=
     exists_finite_affineOpens_cover_le_preimage d.schemeMap V
   have hP : #(((modulePullback B S hS g).obj M).val.obj
-      (op ((chartOpens B S hS d.U).obj V.val))) ≤ max ℵ₀ (max (chartScheme d.U).size lam) :=
+      (op ((chartOpens B S hS d.U).obj V.val))) ≤ max ℵ₀ (max (AlgebraicGeometry.Scheme.size (chartScheme d.U)) lam) :=
     mk_sections_chartOpens_le_of_iSup_eq ((modulePullback B S hS g).obj M) d.U
       (fun i => (Vs i).val) V.val hcov hle
       (le_max_left _ _) fun i =>
@@ -213,7 +215,7 @@ theorem mk_definingIdealSheaf_sections_le (Y : AlgebraicSpaces B S hS)
     (Z : ClosedSubspaces B S hS Y.obj) (V : SmallEtale B S hS Y.obj)
     (O : (chartScheme V).affineOpens) :
     #((definingIdealSheaf B S hS Y Z).toSheafOfModules.val.obj
-      (op ((chartOpens B S hS V).obj O.val))) ≤ (chartScheme V).size :=
+      (op ((chartOpens B S hS V).obj O.val))) ≤ (AlgebraicGeometry.Scheme.size (chartScheme V)) :=
   (Cardinal.mk_subtype_le _).trans (mk_chartRing_chartOpens_le_size V O)
 
 namespace SquareZeroExtension
@@ -272,3 +274,4 @@ end SquareZeroExtension
 end AlgebraicGeometry.Space
 
 end
+end Stacks

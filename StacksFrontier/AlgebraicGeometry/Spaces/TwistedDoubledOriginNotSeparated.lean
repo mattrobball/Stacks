@@ -49,19 +49,21 @@ not about the relation scheme.
 * [Stacks Project, Tag 03FN](https://stacks.math.columbia.edu/tag/03FN)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.TwistedDoubledOrigin
+open scoped _root_.AlgebraicGeometry
 
 variable (k K : Type u) [Field k] [Field K] [Algebra k K]
 
 /-- The canonical map from a fibre product to the absolute product is a monomorphism: a pair
 of morphisms into a fibre product is determined by its two projections. -/
-private theorem mono_prod_lift_pullback {X Y Z : Scheme.{u}} (f : X ⟶ Z) (g : Y ⟶ Z) :
+private theorem mono_prod_lift_pullback {X Y Z : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Z) (g : Y ⟶ Z) :
     Mono (prod.lift (pullback.fst f g) (pullback.snd f g)) :=
   ⟨fun a b h => pullback.hom_ext
     (by simpa using congrArg (fun φ => φ ≫ prod.fst) h)
@@ -103,8 +105,8 @@ theorem not_isClosedImmersion_puncturedCover_ι :
     ¬ _root_.AlgebraicGeometry.IsClosedImmersion (puncturedCover K).ι := by
   intro h
   have hclosed : IsClosed ((puncturedCover K : Set (cover K))) := by
-    rw [← Scheme.Opens.range_ι (U := puncturedCover K)]
-    exact (IsClosedImmersion.isClosedEmbedding (puncturedCover K).ι).isClosed_range
+    rw [← AlgebraicGeometry.Scheme.Opens.range_ι (U := puncturedCover K)]
+    exact (AlgebraicGeometry.IsClosedImmersion.isClosedEmbedding (puncturedCover K).ι).isClosed_range
   have : PreirreducibleSpace (cover K) := by
     change PreirreducibleSpace (PrimeSpectrum (Polynomial K)); infer_instance
   have hdense : Dense ((puncturedCover K : Set (cover K))) := by
@@ -134,7 +136,7 @@ theorem relationToProduct_not_isClosedImmersion [FiniteDimensional k K] [IsGaloi
   rw [relationToProduct_eq] at h
   have hmono := mono_prod_lift_pullback (coverMap k K) (coverMap k K)
   have hsplit : _root_.AlgebraicGeometry.IsClosedImmersion (relationToSelfProduct k K σ) :=
-    IsClosedImmersion.of_comp (relationToSelfProduct k K σ)
+    AlgebraicGeometry.IsClosedImmersion.of_comp (relationToSelfProduct k K σ)
       (prod.lift (pullback.fst (coverMap k K) (coverMap k K))
         (pullback.snd (coverMap k K) (coverMap k K)))
   rw [relationToSelfProduct_eq k K hdegree σ hσ,
@@ -143,8 +145,9 @@ theorem relationToProduct_not_isClosedImmersion [FiniteDimensional k K] [IsGaloi
   exact not_isClosedImmersion_puncturedCover_ι K
     (MorphismProperty.IsStableUnderBaseChange.of_isPullback
       (P := @_root_.AlgebraicGeometry.IsClosedImmersion)
-      (isPullback_inr_inr_coprodMap (𝟙 (cover K)) (puncturedCover K).ι).flip hsplit)
+      (AlgebraicGeometry.isPullback_inr_inr_coprodMap (𝟙 (cover K)) (puncturedCover K).ι).flip hsplit)
 
 end AlgebraicGeometry.TwistedDoubledOrigin
 
 end
+end Stacks

@@ -39,11 +39,13 @@ over the opposite of its category of elements.
 
 @[expose] public section
 
+namespace Stacks
 universe v u
 
 open CategoryTheory Limits Opposite
 
 namespace CategoryTheory.Sheaf
+open scoped _root_.CategoryTheory.Sheaf
 
 variable {C : Type u} [Category.{v} C] (J : GrothendieckTopology C)
   [HasWeakSheafify J (Type max u v)]
@@ -177,6 +179,7 @@ end CategoryTheory.Sheaf
 /-! ### Sheafified representables of a monomorphism -/
 
 namespace CategoryTheory.Sheaf
+open scoped _root_.CategoryTheory.Sheaf
 
 variable {C : Type u} [Category.{v} C] {J : GrothendieckTopology C}
   [HasWeakSheafify J (Type max u v)] [J.WEqualsLocallyBijective (Type max u v)]
@@ -196,3 +199,4 @@ lemma mono_sheafifiedYoneda_map {U V : C} (f : U ⟶ V) [Mono f] :
   exact Sheaf.mono_of_isLocallyInjective _
 
 end CategoryTheory.Sheaf
+end Stacks

@@ -50,11 +50,13 @@ locus where `f_*𝒪_X = 𝒪_S` universally and of the genus loci. The limit pr
 * [Stacks Project, Tag 0DZX](https://stacks.math.columbia.edu/tag/0DZX)
 -/
 
+namespace Stacks
 @[expose] public section
 
 universe u w
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 variable (B : BigFppfSite.{u}) (hZ : B.Contains integerBase)
 
@@ -99,3 +101,4 @@ theorem isSmoothOverIntegers_moduliSmoothCurves_and_moduliSmoothCurvesOfGenus :
 end AlgebraicGeometry
 
 end
+end Stacks

@@ -21,9 +21,10 @@ at a suitable filtration index, which is minimal because pushforward preserves m
 * [Stacks Project, Tag 06T2](https://stacks.math.columbia.edu/tag/06T2)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory IsLocalRing
+open _root_.CategoryTheory _root_.IsLocalRing
 
 universe u v w uF vF
 
@@ -161,3 +162,4 @@ theorem isMinimalObject_of_stageBaseTowerFormalObject
 end Deformation
 
 end
+end Stacks

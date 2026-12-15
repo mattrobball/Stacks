@@ -48,13 +48,15 @@ direct sum of sections by scalar multiplication, `act_sectionScalar`.
 * [Stacks Project, Section 24.33 (Tag 0GZ8)](https://stacks.math.columbia.edu/tag/0GZ8)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Sheaf
+open _root_.CategoryTheory _root_.CategoryTheory.Sheaf
 
 universe t m v u
 
 namespace SheafOfModules
+open scoped _root_.SheafOfModules
 
 attribute [local instance] GradedAlgebra.sectionsGOne GradedAlgebra.sectionsGMul
   GradedAlgebra.sectionsGRing Stacks.uliftIntAlgebra
@@ -253,7 +255,7 @@ def homOfSectionSystem : M ⟶ N where
 /-- **The sections of the morphism determined by `h` are `h`.** -/
 theorem sectionMap_homOfSectionSystem (U : Cᵒᵖ) :
     sectionMap (homOfSectionSystem h) U = h.app U := by
-  refine _root_.DifferentialGradedModule.Hom.ext (LinearMap.ext fun z => ?_)
+  refine Stacks.DifferentialGradedModule.Hom.ext (LinearMap.ext fun z => ?_)
   change sectionMapAdd (homOfSectionSystem h) U z = sectionFun h U z
   induction z using DirectSum.induction_on with
   | zero => rw [map_zero, map_zero]
@@ -386,3 +388,4 @@ end DifferentialGradedModule
 end SheafOfModules
 
 end
+end Stacks

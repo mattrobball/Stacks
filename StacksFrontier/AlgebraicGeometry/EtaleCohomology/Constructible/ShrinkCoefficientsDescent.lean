@@ -25,13 +25,15 @@ sheaves of `R`-modules with sheaves of `Shrink R`-modules: it commutes with inve
   Noetherian coefficient ring.
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u r
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 variable (B : BigEtaleSite.{u}) (R : Type r) [CommRing R] [IsNoetherianRing R] [Small.{u + 1} R]
   [∀ (S T : B.Scheme) (f : T ⟶ S),
@@ -60,14 +62,14 @@ theorem isConstructibleModuleSheaf_of_isConstructibleModuleSheaf_pullback' {X Y 
   refine (isConstructibleModuleSheaf_pullback_iff_of_surjective B (Shrink.{u + 1} R) f
     hYc hYq hXc hXq hf _).2 ?_
   exact isConstructibleModuleSheaf_congr B (Shrink.{u + 1} R) X
-    ((Sheaf.sheafPullbackCoefficientIso (smallEtaleBaseChange B f) _ _
+    ((CategoryTheory.Sheaf.sheafPullbackCoefficientIso (smallEtaleBaseChange B f) _ _
       (ModuleCat.restrictScalarsShrinkEquivalence.{r, u + 1, u + 1} R)).app F)
     (isConstructibleModuleSheaf_shrink B R X _ hF)
 
 /-- **Stacks 095H for a small Noetherian coefficient ring.** The direct image along a finite
 étale morphism of `B` of a constructible sheaf of `R`-modules is constructible. -/
 theorem isConstructibleModuleSheaf_pushforward' {S T : B.Scheme} (p : T ⟶ S)
-    [IsFinite (B.inclusion.map p)] [Etale (B.inclusion.map p)]
+    [AlgebraicGeometry.IsFinite (B.inclusion.map p)] [AlgebraicGeometry.Etale (B.inclusion.map p)]
     (F : Sheaf (SmallEtale.topology B T.obj T.property) (ModuleCat.{u + 1} R))
     (hF : IsConstructibleModuleSheaf B T R F) :
     IsConstructibleModuleSheaf B S R ((B.smallPushforward p (ModuleCat.{u + 1} R)).obj F) :=
@@ -78,3 +80,4 @@ theorem isConstructibleModuleSheaf_pushforward' {S T : B.Scheme} (p : T ⟶ S)
 end AlgebraicGeometry
 
 end
+end Stacks

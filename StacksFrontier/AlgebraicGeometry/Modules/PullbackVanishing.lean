@@ -32,15 +32,17 @@ Faithfulness of inverse image along an isomorphism is obtained from the same com
 with `Scheme.Modules.pullbackCongr` and `Scheme.Modules.pullbackId`.
 -/
 
+namespace Stacks
 @[expose] public section
 
 namespace AlgebraicGeometry.Scheme.Modules
+open scoped _root_.AlgebraicGeometry _root_.AlgebraicGeometry.Scheme _root_.AlgebraicGeometry.Scheme.Modules
 
 open CategoryTheory CategoryTheory.Limits TopologicalSpace Opposite
 
 universe u
 
-variable {X Y Z : Scheme.{u}}
+variable {X Y Z : AlgebraicGeometry.Scheme.{u}}
 
 /-! ### Locality of vanishing -/
 
@@ -50,7 +52,7 @@ zero. -/
 theorem hom_eq_zero_of_app_eq_zero_of_iSup_eq_top {M N : X.Modules} {ι : Type*}
     (U : ι → X.Opens) (hU : iSup U = ⊤) (φ : M ⟶ N)
     (hlocal : ∀ i (V : X.Opens), V ≤ U i → ∀ x, φ.app V x = 0) : φ = 0 := by
-  apply Scheme.Modules.hom_ext
+  apply AlgebraicGeometry.Scheme.Modules.hom_ext
   intro V
   ext x
   set W : ι → X.Opens := fun i => V ⊓ U i with hWdef
@@ -59,7 +61,7 @@ theorem hom_eq_zero_of_app_eq_zero_of_iSup_eq_top {M N : X.Modules} {ι : Type*}
       _ = V := by simp [hU]
   set P := N.presheaf with hP
   set y : P.obj (op (iSup W)) := P.map (eqToHom hW).op (φ.app V x) with hy
-  have hz := (Scheme.Modules.isSheaf N).isSeparated (iSup W)
+  have hz := (AlgebraicGeometry.Scheme.Modules.isSheaf N).isSeparated (iSup W)
     (Sieve.generate (TopCat.Presheaf.presieveOfCovering W))
     (TopCat.Presheaf.presieveOfCovering.mem_grothendieckTopology W) y 0 ?_
   · have hzMap : (P.map (eqToHom hW).op).hom (φ.app V x) = (P.map (eqToHom hW).op).hom 0 := by
@@ -95,16 +97,16 @@ of sheaves of modules whose inverse image along the inclusion of each member of 
 zero is itself zero. -/
 theorem hom_eq_zero_of_pullback_ι_map_eq_zero {M N : X.Modules} {ι : Type*}
     (U : ι → X.Opens) (hU : iSup U = ⊤) (φ : M ⟶ N)
-    (hlocal : ∀ i, (Scheme.Modules.pullback (U i).ι).map φ = 0) : φ = 0 := by
+    (hlocal : ∀ i, (AlgebraicGeometry.Scheme.Modules.pullback (U i).ι).map φ = 0) : φ = 0 := by
   apply hom_eq_zero_of_app_eq_zero_of_iSup_eq_top U hU φ
   intro i V hV x
   set f := (U i).ι with hf
-  have hRestr : (Scheme.Modules.restrictFunctor f).map φ = 0 := by
+  have hRestr : (AlgebraicGeometry.Scheme.Modules.restrictFunctor f).map φ = 0 := by
     rw [← Preadditive.IsIso.comp_right_eq_zero
-        (f := (Scheme.Modules.restrictFunctorIsoPullback f).hom.app N),
-      (Scheme.Modules.restrictFunctorIsoPullback f).hom.naturality φ, hlocal i, Limits.comp_zero]
+        (f := (AlgebraicGeometry.Scheme.Modules.restrictFunctorIsoPullback f).hom.app N),
+      (AlgebraicGeometry.Scheme.Modules.restrictFunctorIsoPullback f).hom.naturality φ, hlocal i, Limits.comp_zero]
   have hV' : f ''ᵁ (f ⁻¹ᵁ V) = V := by
-    rw [Scheme.Hom.image_preimage_eq_opensRange_inf, Scheme.Opens.opensRange_ι]
+    rw [AlgebraicGeometry.Scheme.Hom.image_preimage_eq_opensRange_inf, AlgebraicGeometry.Scheme.Opens.opensRange_ι]
     exact inf_eq_right.mpr hV
   have hcomp := congrArg (fun g => g.app (f ⁻¹ᵁ V)) hRestr
   change φ.app (f ''ᵁ (f ⁻¹ᵁ V)) = 0 at hcomp
@@ -116,44 +118,45 @@ theorem hom_eq_zero_of_pullback_ι_map_eq_zero {M N : X.Modules} {ι : Type*}
 /-- **Vanishing of an inverse image along a composition.**  The inverse image of a homomorphism
 of modules along a composition is zero exactly when the iterated inverse image is. -/
 theorem pullback_comp_map_eq_zero_iff (f : X ⟶ Y) (g : Y ⟶ Z) {M N : Z.Modules} (φ : M ⟶ N) :
-    (Scheme.Modules.pullback (f ≫ g)).map φ = 0 ↔
-      (Scheme.Modules.pullback f).map ((Scheme.Modules.pullback g).map φ) = 0 := by
-  rw [← Preadditive.IsIso.comp_left_eq_zero (f := (Scheme.Modules.pullbackComp f g).hom.app M),
-    ← (Scheme.Modules.pullbackComp f g).hom.naturality φ, Preadditive.IsIso.comp_right_eq_zero,
+    (AlgebraicGeometry.Scheme.Modules.pullback (f ≫ g)).map φ = 0 ↔
+      (AlgebraicGeometry.Scheme.Modules.pullback f).map ((AlgebraicGeometry.Scheme.Modules.pullback g).map φ) = 0 := by
+  rw [← Preadditive.IsIso.comp_left_eq_zero (f := (AlgebraicGeometry.Scheme.Modules.pullbackComp f g).hom.app M),
+    ← (AlgebraicGeometry.Scheme.Modules.pullbackComp f g).hom.naturality φ, Preadditive.IsIso.comp_right_eq_zero,
     Functor.comp_map]
 
 /-- **An inverse image which already vanishes still vanishes after a further inverse image.** -/
 theorem pullback_map_eq_zero_of_comp (f : X ⟶ Y) (g : Y ⟶ Z) {M N : Z.Modules} (φ : M ⟶ N)
-    (h : (Scheme.Modules.pullback g).map φ = 0) :
-    (Scheme.Modules.pullback (f ≫ g)).map φ = 0 :=
+    (h : (AlgebraicGeometry.Scheme.Modules.pullback g).map φ = 0) :
+    (AlgebraicGeometry.Scheme.Modules.pullback (f ≫ g)).map φ = 0 :=
   (pullback_comp_map_eq_zero_iff f g φ).2 (by rw [h]; simp)
 
 /-! ### Inverse image along an isomorphism -/
 
 /-- Inverse image of sheaves of modules along an isomorphism of schemes is faithful. -/
 instance faithful_pullback_of_isIso (f : X ⟶ Y) [IsIso f] :
-    (Scheme.Modules.pullback f).Faithful :=
-  Functor.Faithful.of_comp_iso (G := Scheme.Modules.pullback (inv f))
-    (Scheme.Modules.pullbackComp (inv f) f ≪≫
-      Scheme.Modules.pullbackCongr (IsIso.inv_hom_id f) ≪≫ Scheme.Modules.pullbackId Y)
+    (AlgebraicGeometry.Scheme.Modules.pullback f).Faithful :=
+  Functor.Faithful.of_comp_iso (G := AlgebraicGeometry.Scheme.Modules.pullback (inv f))
+    (AlgebraicGeometry.Scheme.Modules.pullbackComp (inv f) f ≪≫
+      AlgebraicGeometry.Scheme.Modules.pullbackCongr (IsIso.inv_hom_id f) ≪≫ AlgebraicGeometry.Scheme.Modules.pullbackId Y)
 
 /-- **Inverse image along an isomorphism detects vanishing.** -/
 theorem pullback_map_eq_zero_iff_of_isIso (f : X ⟶ Y) [IsIso f] {M N : Y.Modules} (φ : M ⟶ N) :
-    (Scheme.Modules.pullback f).map φ = 0 ↔ φ = 0 :=
-  ⟨fun h => (Scheme.Modules.pullback f).map_injective (by simpa using h), fun h => by
+    (AlgebraicGeometry.Scheme.Modules.pullback f).map φ = 0 ↔ φ = 0 :=
+  ⟨fun h => (AlgebraicGeometry.Scheme.Modules.pullback f).map_injective (by simpa using h), fun h => by
     rw [h]; simp⟩
 
 /-- **On an affine open it suffices to test vanishing on the spectrum of its ring of sections.**
 If the inverse image of a homomorphism of modules along `IsAffineOpen.fromSpec` is zero, then so
 is its inverse image along the inclusion of the affine open. -/
-theorem pullback_ι_map_eq_zero_of_fromSpec {U : X.Opens} (hU : IsAffineOpen U) {M N : X.Modules}
-    (φ : M ⟶ N) (h : (Scheme.Modules.pullback hU.fromSpec).map φ = 0) :
-    (Scheme.Modules.pullback U.ι).map φ = 0 := by
-  have h' : (Scheme.Modules.pullback (hU.isoSpec.inv ≫ U.ι)).map φ = 0 := by
-    rw [IsAffineOpen.isoSpec_inv_ι hU]; exact h
+theorem pullback_ι_map_eq_zero_of_fromSpec {U : X.Opens} (hU : AlgebraicGeometry.IsAffineOpen U) {M N : X.Modules}
+    (φ : M ⟶ N) (h : (AlgebraicGeometry.Scheme.Modules.pullback hU.fromSpec).map φ = 0) :
+    (AlgebraicGeometry.Scheme.Modules.pullback U.ι).map φ = 0 := by
+  have h' : (AlgebraicGeometry.Scheme.Modules.pullback (hU.isoSpec.inv ≫ U.ι)).map φ = 0 := by
+    rw [AlgebraicGeometry.IsAffineOpen.isoSpec_inv_ι hU]; exact h
   exact (pullback_map_eq_zero_iff_of_isIso hU.isoSpec.inv _).1
     ((pullback_comp_map_eq_zero_iff hU.isoSpec.inv U.ι φ).1 h')
 
 end AlgebraicGeometry.Scheme.Modules
 
 end
+end Stacks

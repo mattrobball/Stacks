@@ -83,7 +83,7 @@ open HomogeneousLocalization Stacks.ProjStandardOpenBaseChange
 universe u w
 
 /-- The grading action of natural-number ring degrees on integer module degrees, by addition. -/
-local instance twistFinitePresentationDegreeVAdd : VAdd ℕ ℤ where
+local instance _root_.Stacks.twistFinitePresentationDegreeVAdd : VAdd ℕ ℤ where
   vadd n z := (n : ℤ) + z
 
 namespace Stacks.ProjTwistFinitePresentation
@@ -100,24 +100,24 @@ omit [GradedRing 𝒜] [DirectSum.Decomposition ℳ] [SetLike.GradedSMul 𝒜' �
 generators, exactly the degree-zero fractions whose numerator is homogeneous of the degree the
 twist prescribes, so they coincide. -/
 public theorem mloc_eq_twistAway
-    (hℳ : ∀ (i : ℤ) (x : A), x ∈ ℳ i ↔ x ∈ integerGrading (S := A) 𝒜 (i + t))
+    (hℳ : ∀ (i : ℤ) (x : A), x ∈ ℳ i ↔ x ∈ AlgebraicGeometry.ProjectiveSpectrum.Proj.integerGrading (S := A) 𝒜 (i + t))
     (hmem : ∀ (i : ℕ) (x : A), x ∈ 𝒜' i ↔ x ∈ 𝒜 i) (f : A) (d : ℕ) :
     MLoc 𝒜' ℳ f d = twistAway 𝒜' f d t := by
   refine le_antisymm (Submodule.span_le.mpr ?_) (Submodule.span_le.mpr ?_)
   · rintro z ⟨n, x, hx, rfl⟩
-    have hx' : x ∈ integerGrading (S := A) 𝒜 (((n * d : ℕ) : ℤ) + t) := by
+    have hx' : x ∈ AlgebraicGeometry.ProjectiveSpectrum.Proj.integerGrading (S := A) 𝒜 (((n * d : ℕ) : ℤ) + t) := by
       rw [show ((n * d : ℕ) : ℤ) = n • (d : ℤ) from by push_cast; ring]
       exact (hℳ _ x).mp hx
     by_cases hnn : 0 ≤ ((n * d : ℕ) : ℤ) + t
-    · have heq : integerGrading (S := A) 𝒜 (((n * d : ℕ) : ℤ) + t) =
-          homogeneousSubmodule (S := A) 𝒜 (((n * d : ℕ) : ℤ) + t).toNat := by
+    · have heq : AlgebraicGeometry.ProjectiveSpectrum.Proj.integerGrading (S := A) 𝒜 (((n * d : ℕ) : ℤ) + t) =
+          AlgebraicGeometry.ProjectiveSpectrum.Proj.homogeneousSubmodule (S := A) 𝒜 (((n * d : ℕ) : ℤ) + t).toNat := by
         conv_lhs => rw [← Int.toNat_of_nonneg hnn]
-        exact integerGrading_natCast 𝒜 _
+        exact AlgebraicGeometry.ProjectiveSpectrum.Proj.integerGrading_natCast 𝒜 _
       rw [heq] at hx'
       exact Submodule.subset_span ⟨n, (((n * d : ℕ) : ℤ) + t).toNat, x,
         Int.toNat_of_nonneg hnn, (hmem _ x).mpr hx', rfl⟩
     · have hz : x = 0 := by
-        rw [integerGrading_neg 𝒜 _ (by omega)] at hx'
+        rw [AlgebraicGeometry.ProjectiveSpectrum.Proj.integerGrading_neg 𝒜 _ (by omega)] at hx'
         simpa using hx'
       subst hz
       change Localization.mk (0 : A) _ ∈ twistAway 𝒜' f d t
@@ -126,7 +126,7 @@ public theorem mloc_eq_twistAway
   · rintro z ⟨k, e, x, he, hx, rfl⟩
     refine Submodule.subset_span ⟨k, x, (hℳ _ x).mpr ?_, rfl⟩
     rw [show k • (d : ℤ) + t = (e : ℤ) from by rw [he]; push_cast; ring,
-      integerGrading_natCast]
+      AlgebraicGeometry.ProjectiveSpectrum.Proj.integerGrading_natCast]
     exact (hmem _ x).mp hx
 
 end Mloc
@@ -151,12 +151,12 @@ public theorem finitePresentation_twistAway_of_noetherian [IsNoetherianRing R₀
   have hft := homogeneousLocalization_away_finiteType 𝒜₀ x₀ d hx₀
   have hnoeth : IsNoetherianRing (Away 𝒜₀ x₀) :=
     Algebra.FiniteType.isNoetherianRing R₀ (SLoc 𝒜₀ x₀)
-  let _ : SetLike.GradedSMul 𝒜₀ (GradedModule.toSubmodules 𝒜₀ (twistGrading 𝒜₀ t)
+  let _ : SetLike.GradedSMul 𝒜₀ (GradedModule.toSubmodules 𝒜₀ (AlgebraicGeometry.ProjectiveSpectrum.Proj.twistGrading 𝒜₀ t)
       (algebraMap_mem_zero 𝒜₀)) :=
     ⟨fun {_ _ _ _} ha hb =>
-      SetLike.GradedSMul.smul_mem (A := 𝒜₀) (B := twistGrading 𝒜₀ t) ha hb⟩
+      SetLike.GradedSMul.smul_mem (A := 𝒜₀) (B := AlgebraicGeometry.ProjectiveSpectrum.Proj.twistGrading 𝒜₀ t) ha hb⟩
   have hfin : Module.Finite (Away 𝒜₀ x₀)
-      (MLoc 𝒜₀ (GradedModule.toSubmodules 𝒜₀ (twistGrading 𝒜₀ t)
+      (MLoc 𝒜₀ (GradedModule.toSubmodules 𝒜₀ (AlgebraicGeometry.ProjectiveSpectrum.Proj.twistGrading 𝒜₀ t)
         (algebraMap_mem_zero 𝒜₀)) x₀ d) :=
     moduleLocalization_away_finite 𝒜₀ _ x₀ d hx₀ hd
   rw [mloc_eq_twistAway 𝒜₀ 𝒜₀ _ t (fun _ _ => Iff.rfl) (fun _ _ => Iff.rfl) x₀ d] at hfin
@@ -179,20 +179,20 @@ public theorem finitePresentation_twistSections {d : ℕ} (hd : 0 < d) {f : A} (
     (t : ℤ) (h : Module.FinitePresentation (Away (GradedRing.toSubmodules 𝒜 h0) f)
       (twistAway (GradedRing.toSubmodules 𝒜 h0) f d t)) :
     Module.FinitePresentation (Away 𝒜 f)
-      ((twistingSheaf 𝒜 t).val.obj (.op (ProjectiveSpectrum.basicOpen 𝒜 f))) := by
+      ((AlgebraicGeometry.ProjectiveSpectrum.Proj.twistingSheaf 𝒜 t).val.obj (.op (ProjectiveSpectrum.basicOpen 𝒜 f))) := by
   classical
   let 𝒜' := GradedRing.toSubmodules 𝒜 h0
-  let ℳ' := GradedModule.toSubmodules 𝒜 (twistGrading 𝒜 t) h0
+  let ℳ' := GradedModule.toSubmodules 𝒜 (AlgebraicGeometry.ProjectiveSpectrum.Proj.twistGrading 𝒜 t) h0
   have hkey : Module.FinitePresentation (Away 𝒜' f) (MLoc 𝒜' ℳ' f d) := by
     rwa [mloc_eq_twistAway 𝒜 𝒜' ℳ' t (fun _ _ => Iff.rfl) (fun _ _ => Iff.rfl) f d]
   have hmem : ∀ y, y ∈ MLoc 𝒜' ℳ' f d ↔
-      y ∈ GradedModuleDegreeZeroLocalization 𝒜 (twistGrading 𝒜 t) f := by
+      y ∈ GradedModuleDegreeZeroLocalization 𝒜 (AlgebraicGeometry.ProjectiveSpectrum.Proj.twistGrading 𝒜 t) f := by
     intro y
     refine ⟨fun hy => ?_, fun hy => ?_⟩
     · obtain ⟨n, x, hx, rfl⟩ := (mem_MLoc_iff 𝒜' ℳ' f d hf y).mp hy
       exact Submodule.subset_span ⟨d, n, hf, x, hx, rfl⟩
     · obtain ⟨n, x, hx, he⟩ :=
-        degreeZeroFraction_surjective 𝒜 (twistGrading 𝒜 t) hf ⟨y, hy⟩
+        AlgebraicGeometry.ProjectiveSpectrum.Proj.degreeZeroFraction_surjective 𝒜 (AlgebraicGeometry.ProjectiveSpectrum.Proj.twistGrading 𝒜 t) hf ⟨y, hy⟩
       have hy' : deg0frac f n x = y := congrArg Subtype.val he
       exact hy' ▸ deg0frac_mem_MLoc 𝒜' ℳ' f d n x hx
   let ε := (HomogeneousLocalization.Away.toSubmodulesEquiv 𝒜 h0 f).symm
@@ -201,7 +201,7 @@ public theorem finitePresentation_twistSections {d : ℕ} (hd : 0 < d) {f : A} (
     have hr := HomogeneousLocalization.Away.val_toSubmodulesEquiv 𝒜 h0 f (ε r)
     rwa [(HomogeneousLocalization.Away.toSubmodulesEquiv 𝒜 h0 f).apply_symm_apply r, eq_comm] at hr
   have hgdz : Module.FinitePresentation (Away 𝒜 f)
-      (GradedModuleDegreeZeroLocalization 𝒜 (twistGrading 𝒜 t) f) :=
+      (GradedModuleDegreeZeroLocalization 𝒜 (AlgebraicGeometry.ProjectiveSpectrum.Proj.twistGrading 𝒜 t) f) :=
     Module.FinitePresentation.of_addEquiv ε
       { toFun := fun x => ⟨x.val, (hmem x.val).mp x.property⟩
         invFun := fun x => ⟨x.val, (hmem x.val).mpr x.property⟩
@@ -212,7 +212,7 @@ public theorem finitePresentation_twistSections {d : ℕ} (hd : 0 < d) {f : A} (
         change r.val • (x.val : MLocAll f (M := A)) = (ε r).val • x.val
         rw [hval])) hkey
   exact Module.FinitePresentation.of_equiv
-    (associatedModuleSheafStandardOpenEquiv 𝒜 (twistGrading 𝒜 t) hf hd).symm
+    (AlgebraicGeometry.ProjectiveSpectrum.Proj.associatedModuleSheafStandardOpenEquiv 𝒜 (AlgebraicGeometry.ProjectiveSpectrum.Proj.twistGrading 𝒜 t) hf hd).symm
 
 end Sections
 
@@ -256,7 +256,7 @@ include h0 in
 presentation** when the graded ring is a finitely presented algebra over a base ring mapping
 into degree zero. -/
 public theorem isFinitePresentation_twistingSheaf [Algebra.FinitePresentation R A] (t : ℤ) :
-    SheafOfModules.IsFinitePresentation.{u, u, u} (twistingSheaf 𝒜 t) := by
+    SheafOfModules.IsFinitePresentation.{u, u, u} (AlgebraicGeometry.ProjectiveSpectrum.Proj.twistingSheaf 𝒜 t) := by
   classical
   obtain ⟨R₀, -, hR₀noeth, A₀, hring, halg, 𝒜₀, hgraded, hFTA₀, -, fh, e, -, hetmul⟩ :=
     Stacks.GradedModel.exists_noetherianGradedModel (GradedRing.toSubmodules 𝒜 h0)
@@ -300,14 +300,14 @@ public theorem isFinitePresentation_twistingSheaf [Algebra.FinitePresentation R 
     top_unique fun z _ => by simpa using hall (e.symm z)
   have hcover : (⨆ i, Proj.basicOpen 𝒜 (F i)) = ⊤ :=
     Proj.iSup_basicOpen_eq_top' 𝒜 F (fun i => ⟨(i.1 : ℕ), hFmem i⟩) hadjoin
-  have hqc : SheafOfModules.IsQuasicoherent.{u, u, u} (twistingSheaf 𝒜 t) := inferInstance
-  let G : (AlgebraicGeometry.Proj 𝒜).Modules := twistingSheaf 𝒜 t
+  have hqc : SheafOfModules.IsQuasicoherent.{u, u, u} (AlgebraicGeometry.ProjectiveSpectrum.Proj.twistingSheaf 𝒜 t) := inferInstance
+  let G : (AlgebraicGeometry.Proj 𝒜).Modules := AlgebraicGeometry.ProjectiveSpectrum.Proj.twistingSheaf 𝒜 t
   let _ : G.IsQuasicoherent := hqc
   refine Stacks.AlgebraicGeometry.FinitePresentationLocal.isFinitePresentation_of_affineCover
     G (fun i => Proj.basicOpen 𝒜 (F i)) (TopologicalSpace.IsOpenCover.mk hcover)
     (fun i => Proj.isAffineOpen_basicOpen 𝒜 _ (hFmem i) i.1.property) fun i => ?_
   let _ : Module (Away 𝒜 (F i)) Γ(G, Proj.basicOpen 𝒜 (F i)) :=
-    associatedModuleSheafStandardOpenModule 𝒜 (twistGrading 𝒜 t) (F i)
+    AlgebraicGeometry.ProjectiveSpectrum.Proj.associatedModuleSheafStandardOpenModule 𝒜 (AlgebraicGeometry.ProjectiveSpectrum.Proj.twistGrading 𝒜 t) (F i)
   let ε : Away 𝒜 (F i) ≃+* Γ(AlgebraicGeometry.Proj 𝒜, Proj.basicOpen 𝒜 (F i)) :=
     (Proj.basicOpenIsoAway 𝒜 (F i) (hFmem i) i.1.property).commRingCatIsoToRingEquiv
   exact Module.FinitePresentation.of_addEquiv ε (AddEquiv.refl _) (fun _ _ => rfl)

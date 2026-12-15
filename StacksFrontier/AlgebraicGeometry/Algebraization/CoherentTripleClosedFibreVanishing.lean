@@ -56,9 +56,9 @@ universe u
 /-- For an open immersion `g : X ⟶ Y`, the support of the inverse image of `F` along `g` is the
 preimage under `g` of the support of `F`. -/
 @[ega "0 4.3.1" "special case"]
-public theorem AlgebraicGeometry.supp_pullback_eq_preimage {X Y : Scheme.{u}} (g : X ⟶ Y)
+public theorem _root_.Stacks.AlgebraicGeometry.supp_pullback_eq_preimage {X Y : Scheme.{u}} (g : X ⟶ Y)
     [IsOpenImmersion g] (F : Y.Modules) :
-    SheafOfModules.supp ((Scheme.Modules.pullback g).obj F) = g ⁻¹' SheafOfModules.supp F := by
+    Stacks.SheafOfModules.supp ((Scheme.Modules.pullback g).obj F) = g ⁻¹' Stacks.SheafOfModules.supp F := by
   ext x
   have e : (Scheme.Modules.toPresheaf X ⋙ TopCat.Presheaf.stalkFunctor Ab.{u} x).obj
         ((Scheme.Modules.pullback g).obj F) ≅
@@ -66,28 +66,28 @@ public theorem AlgebraicGeometry.supp_pullback_eq_preimage {X Y : Scheme.{u}} (g
     (Scheme.Modules.toPresheaf X ⋙ TopCat.Presheaf.stalkFunctor Ab.{u} x).mapIso
         ((Scheme.Modules.restrictFunctorIsoPullback g).app F).symm ≪≫
       (Scheme.Modules.restrictStalkNatIso g x).app F
-  refine ((SheafOfModules.mem_supp_iff_nontrivial_stalk _ x).trans ?_).trans
-    (SheafOfModules.mem_supp_iff_nontrivial_stalk F (g x)).symm
+  refine ((Stacks.SheafOfModules.mem_supp_iff_nontrivial_stalk _ x).trans ?_).trans
+    (Stacks.SheafOfModules.mem_supp_iff_nontrivial_stalk F (g x)).symm
   exact Equiv.nontrivial_congr e.addCommGroupIsoToAddEquiv.toEquiv
 
 /-- For an open immersion `g : X ⟶ Y` along which the inverse image of `F` vanishes, no point
 `g x` lies in the support of `F`. -/
-public theorem AlgebraicGeometry.notMem_supp_of_isZero_pullback {X Y : Scheme.{u}} (g : X ⟶ Y)
+public theorem _root_.Stacks.AlgebraicGeometry.notMem_supp_of_isZero_pullback {X Y : Scheme.{u}} (g : X ⟶ Y)
     [IsOpenImmersion g] (F : Y.Modules)
     (hz : IsZero ((Scheme.Modules.pullback g).obj F)) (x : X) :
-    g x ∉ SheafOfModules.supp F := by
-  have h := SheafOfModules.supp_eq_empty_of_isZero hz
-  rw [AlgebraicGeometry.supp_pullback_eq_preimage] at h
+    g x ∉ Stacks.SheafOfModules.supp F := by
+  have h := Stacks.SheafOfModules.supp_eq_empty_of_isZero hz
+  rw [Stacks.AlgebraicGeometry.supp_pullback_eq_preimage] at h
   exact Set.eq_empty_iff_forall_notMem.mp h x
 
 /-- For an open immersion `g : X ⟶ Y` such that no point `g x` lies in the support of `F`, the
 inverse image of `F` along `g` vanishes. -/
-public theorem AlgebraicGeometry.isZero_pullback_of_forall_notMem_supp {X Y : Scheme.{u}}
+public theorem _root_.Stacks.AlgebraicGeometry.isZero_pullback_of_forall_notMem_supp {X Y : Scheme.{u}}
     (g : X ⟶ Y) [IsOpenImmersion g] (F : Y.Modules)
-    (h : ∀ x : X, g x ∉ SheafOfModules.supp F) :
+    (h : ∀ x : X, g x ∉ Stacks.SheafOfModules.supp F) :
     IsZero ((Scheme.Modules.pullback g).obj F) :=
   Stacks.AlgebraicGeometry.DevissageNoetherian.isZero_of_supp_eq_empty _
-    (by rw [AlgebraicGeometry.supp_pullback_eq_preimage]
+    (by rw [Stacks.AlgebraicGeometry.supp_pullback_eq_preimage]
         exact Set.eq_empty_iff_forall_notMem.2 h)
 
 namespace Stacks.Algebraization
@@ -137,7 +137,7 @@ private theorem CoherentTriple.not_isAssociatedPoint_iff_isZero_F₀ {A : Type u
     (hf : f ∈ maximalIdeal A) (T : CoherentTriple A f) (hT : IsZero T.F) :
     ¬ Stacks.Divisors.IsAssociatedPoint T.F₀
         (IsLocalRing.closedPoint (A ⧸ Ideal.span {f})) ↔ IsZero T.F₀ := by
-  have : T.F₀.IsCoherent := T.coherent_F₀
+  have : (Root.SheafOfModules.IsCoherent T.F₀) := T.coherent_F₀
   have : T.F₀.IsQuasicoherent := isQuasicoherent_of_isCoherent _
   rw [AlgebraicGeometry.isZero_iff_associatedPoints_eq_empty, Set.eq_empty_iff_forall_notMem]
   refine ⟨fun hass y hy => hass ?_, fun hz hass => hz _ hass⟩

@@ -27,10 +27,11 @@ See `StacksFrontier.Deformation.ToposThickening.ModulesOnThickening.FixedAction`
 * [Stacks Project, Tag 08ME](https://stacks.math.columbia.edu/tag/08ME)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits TensorProduct
-open AlgebraicGeometry (RingedSite RingedToposHom)
+open _root_.CategoryTheory CategoryTheory.Limits TensorProduct
+open _root_.Stacks.AlgebraicGeometry (RingedSite RingedToposHom)
 open Stacks.Sheaves.ToposPushforward (pushforwardCommRingFunctor)
 
 universe v u w v' u' w' e
@@ -124,7 +125,7 @@ noncomputable def extensionClass
     [HasExt.{e} (SheafOfModules.{w'} (Stacks.SheafOfModules.Tensor.ringSheaf Y.O))]
     (F K : SheafOfModules.{w'}
       (Stacks.SheafOfModules.Tensor.ringSheaf ((pushforwardCommRingFunctor i.toToposHom).obj X.O)))
-    (E : Abelian.YonedaExtension
+    (E : CategoryTheory.Abelian.YonedaExtension
       ((SheafOfModules.restrictScalars
         (structureRingMap i)).obj F)
       ((SheafOfModules.restrictScalars
@@ -142,7 +143,7 @@ private lemma extensionActionMap_unit_eq_iff
     (hi : FirstOrderThickening i)
     {F K : SheafOfModules.{w'}
       (Stacks.SheafOfModules.Tensor.ringSheaf ((pushforwardCommRingFunctor i.toToposHom).obj X.O))}
-    (E : Abelian.YonedaExtension
+    (E : CategoryTheory.Abelian.YonedaExtension
       ((SheafOfModules.restrictScalars
         (structureRingMap i)).obj F)
       ((SheafOfModules.restrictScalars
@@ -171,7 +172,7 @@ private lemma eq_of_agree_on_unit_tensor_lifts
     (hi : FirstOrderThickening i)
     {F K : SheafOfModules.{w'}
       (Stacks.SheafOfModules.Tensor.ringSheaf ((pushforwardCommRingFunctor i.toToposHom).obj X.O))}
-    (E : Abelian.YonedaExtension
+    (E : CategoryTheory.Abelian.YonedaExtension
       ((SheafOfModules.restrictScalars
         (structureRingMap i)).obj F)
       ((SheafOfModules.restrictScalars
@@ -232,7 +233,7 @@ private lemma middle_smul_eq_zero_of_extensionActionMap_eq_zero
     (hi : FirstOrderThickening i)
     {F K : SheafOfModules.{w'}
       (Stacks.SheafOfModules.Tensor.ringSheaf ((pushforwardCommRingFunctor i.toToposHom).obj X.O))}
-    (E : Abelian.YonedaExtension
+    (E : CategoryTheory.Abelian.YonedaExtension
       ((SheafOfModules.restrictScalars
         (structureRingMap i)).obj F)
       ((SheafOfModules.restrictScalars
@@ -251,7 +252,7 @@ private lemma extensionActionMap_eq_zero_of_middle_smul_eq_zero
     (hi : FirstOrderThickening i)
     {F K : SheafOfModules.{w'}
       (Stacks.SheafOfModules.Tensor.ringSheaf ((pushforwardCommRingFunctor i.toToposHom).obj X.O))}
-    (E : Abelian.YonedaExtension
+    (E : CategoryTheory.Abelian.YonedaExtension
       ((SheafOfModules.restrictScalars
         (structureRingMap i)).obj F)
       ((SheafOfModules.restrictScalars
@@ -270,7 +271,7 @@ private lemma extensionActionMap_agrees_on_lift
     (hi : FirstOrderThickening i)
     {F K : SheafOfModules.{w'}
       (Stacks.SheafOfModules.Tensor.ringSheaf ((pushforwardCommRingFunctor i.toToposHom).obj X.O))}
-    (E E' : Abelian.YonedaExtension
+    (E E' : CategoryTheory.Abelian.YonedaExtension
       ((SheafOfModules.restrictScalars
         (structureRingMap i)).obj F)
       ((SheafOfModules.restrictScalars
@@ -303,7 +304,7 @@ private lemma extensionActionMap_eq_of_extensionHom
     (hi : FirstOrderThickening i)
     {F K : SheafOfModules.{w'}
       (Stacks.SheafOfModules.Tensor.ringSheaf ((pushforwardCommRingFunctor i.toToposHom).obj X.O))}
-    (E E' : Abelian.YonedaExtension
+    (E E' : CategoryTheory.Abelian.YonedaExtension
       ((SheafOfModules.restrictScalars
         (structureRingMap i)).obj F)
       ((SheafOfModules.restrictScalars
@@ -322,7 +323,7 @@ private lemma extensionActionMap_eq_of_extensionClass_eq
     (hi : FirstOrderThickening i)
     {F K : SheafOfModules.{w'}
       (Stacks.SheafOfModules.Tensor.ringSheaf ((pushforwardCommRingFunctor i.toToposHom).obj X.O))}
-    (E E' : Abelian.YonedaExtension
+    (E E' : CategoryTheory.Abelian.YonedaExtension
       ((SheafOfModules.restrictScalars
         (structureRingMap i)).obj F)
       ((SheafOfModules.restrictScalars
@@ -332,7 +333,7 @@ private lemma extensionActionMap_eq_of_extensionClass_eq
   have hS := yonedaExtension_shortExact E
   have hS' := yonedaExtension_shortExact E'
   have hiso :=
-    (Abelian.Ext.extClass_surjective_and_eq_iff_iso_and_baerSum
+    (CategoryTheory.Abelian.Ext.extClass_surjective_and_eq_iff_iso_and_baerSum
       (SheafOfModules.{w'} (Stacks.SheafOfModules.Tensor.ringSheaf Y.O))
       ((SheafOfModules.restrictScalars
         (structureRingMap i)).obj F)
@@ -358,8 +359,8 @@ private lemma exists_extensionClass_eq
         (structureRingMap i)).obj K) 1) :
     ∃ E, extensionClass (i := i) F K E = x := by
   obtain ⟨M, f, g, z, h, hx⟩ :=
-    (Abelian.Ext.extClass_surjective_and_eq_iff_iso_and_baerSum _ _ _).1 x
-  exact ⟨Abelian.shortExactYonedaExtension h, hx⟩
+    (CategoryTheory.Abelian.Ext.extClass_surjective_and_eq_iff_iso_and_baerSum _ _ _).1 x
+  exact ⟨CategoryTheory.Abelian.shortExactYonedaExtension h, hx⟩
 
 /-- The action map attached to an `Ext¹_O` class: the action map of any extension representing
 it, which by `extensionActionMap_eq_of_extensionClass_eq` does not depend on the choice. -/
@@ -383,7 +384,7 @@ private lemma actionOfExt_extensionClass
     (hi : FirstOrderThickening i)
     {F K : SheafOfModules.{w'}
       (Stacks.SheafOfModules.Tensor.ringSheaf ((pushforwardCommRingFunctor i.toToposHom).obj X.O))}
-    (E : Abelian.YonedaExtension
+    (E : CategoryTheory.Abelian.YonedaExtension
       ((SheafOfModules.restrictScalars
         (structureRingMap i)).obj F)
       ((SheafOfModules.restrictScalars
@@ -452,9 +453,9 @@ private lemma actionOfExt_naturality
   obtain ⟨E', hE'⟩ := exists_extensionClass_eq.{_, _, _, _, _, _, e} G K x
   obtain ⟨E, hE⟩ := exists_extensionClass_eq.{_, _, _, _, _, _, e} F K
     ((Abelian.Ext.mk₀ (R.map β)).comp x (zero_add 1))
-  obtain ⟨φ, hf, hg⟩ := (yonedaExtension_shortExact E).exists_hom_of_extClass_eq
+  obtain ⟨φ, hf, hg⟩ := (CategoryTheory.ShortComplex.ShortExact.exists_hom_of_extClass_eq (yonedaExtension_shortExact E)
     (yonedaExtension_shortExact E') (R.map β)
-    (by change extensionClass F K E = _; rw [hE, ← hE']; rfl)
+    (by change extensionClass F K E = _; rw [hE, ← hE']; rfl))
   let D : TwoExtensions i :=
     { thickening := hi, F := F, K := K, G := G, L := K
       firstExtension := E, secondExtension := E'
@@ -561,14 +562,14 @@ private lemma actionExtAddHom_eq_zero_iff
     have he : R.essImage E.Z.left :=
       (hi.essImage_restrictScalars_iff E.Z.left).2
         (middle_smul_eq_zero_of_extensionActionMap_eq_zero hi E hc)
-    apply Functor.exists_mapExtAddHom_eq_of_essImage R F K x
+    apply CategoryTheory.Functor.exists_mapExtAddHom_eq_of_essImage R F K x
     exact ⟨E.Z.left, E.f, E.g, _, yonedaExtension_shortExact E, hE, he⟩
   · rintro ⟨y, rfl⟩
     obtain ⟨M, f, g, z, h, hy⟩ :=
-      (Abelian.Ext.extClass_surjective_and_eq_iff_iso_and_baerSum _ F K).1 y
+      (CategoryTheory.Abelian.Ext.extClass_surjective_and_eq_iff_iso_and_baerSum _ F K).1 y
     let T := (ShortComplex.mk f g z).map R
     have hT : T.ShortExact := h.map_of_exact R
-    let E := Abelian.shortExactYonedaExtension hT
+    let E := CategoryTheory.Abelian.shortExactYonedaExtension hT
     have he : extensionClass F K E = R.mapExtAddHom F K 1 y := by
       rw [Functor.mapExtAddHom_apply, ← hy, Abelian.Ext.mapExactFunctor_extClass]
       rfl
@@ -598,7 +599,7 @@ noncomputable abbrev FixedActionExtensionClass
         (structureRingMap i)).obj F)
       ((SheafOfModules.restrictScalars
         (structureRingMap i)).obj K) 1 //
-    ∃ E : Abelian.YonedaExtension
+    ∃ E : CategoryTheory.Abelian.YonedaExtension
       ((SheafOfModules.restrictScalars
         (structureRingMap i)).obj F)
       ((SheafOfModules.restrictScalars
@@ -674,9 +675,10 @@ theorem fixedActionExtensionClass_torsor
   have : R.Full := ff.full
   have : R.Faithful := ff.faithful
   exact ⟨AddTorsor.ofAddMonoidHomTranslate (R.mapExtAddHom F K 1)
-    (Functor.mapExtAddHom_injective_of_fullyFaithful R F K) h.some.val _
+    (CategoryTheory.Functor.mapExtAddHom_injective_of_fullyFaithful R F K) h.some.val _
     (exists_extensionActionMap_eq_iff_exists_add_mapExtAddHom hi h.some)⟩
 
 end Deformation.ToposThickening
 
 end
+end Stacks

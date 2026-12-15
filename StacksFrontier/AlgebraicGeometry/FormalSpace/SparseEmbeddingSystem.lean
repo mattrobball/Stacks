@@ -37,6 +37,7 @@ inverse limit as well.
 * [Stacks Project, Tag 0ANX](https://stacks.math.columbia.edu/tag/0ANX)
 -/
 
+namespace Stacks
 @[expose] public section
 
 open CategoryTheory
@@ -258,3 +259,4 @@ theorem finsupp_sparseEmbedding_eq_zero {α : Type u} [Uncountable α]
 end AlgebraicGeometry.FormalSpace
 
 end
+end Stacks

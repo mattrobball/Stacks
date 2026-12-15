@@ -103,7 +103,7 @@ polynomial sites of Stacks 08QN both live in `Type (u + 1)` with `Category.{u}`.
 @[expose] public section
 
 open CategoryTheory
-open AlgebraicGeometry AlgebraicGeometry.RingedToposHom
+open _root_.Stacks.AlgebraicGeometry _root_.Stacks.AlgebraicGeometry.RingedToposHom
 
 namespace Stacks
 
@@ -195,7 +195,7 @@ of a `cast` and of a change of coefficients, which is `ofInverseImageMap` of the
 geometric morphism — it exhausts memory before any proof is even looked at. Writing the equation
 once here, at abstract morphisms, and naming the result means a concrete square is stated by
 substitution into a term already elaborated. -/
-def SquareCommutes (F G : RingedToposHom X Y)
+def _root_.Stacks.AlgebraicGeometry.RingedToposHom.SquareCommutes (F G : RingedToposHom X Y)
     (e : F.toToposHom.inverseImage ≅ G.toToposHom.inverseImage) : Prop :=
   Y.forgetRing.map F.fSharp ≫
     ((F.toToposHom.adj.ofNatIsoLeft e).rightAdjointUniq G.toToposHom.adj).hom.app
@@ -209,12 +209,12 @@ composites into `CategoryTheory.Adjunction.homEquiv` and compare the results.
 
 `AlgebraicGeometry.RingedToposHom.ringedSquare_of_isTransport` is the special case in which both
 structure maps and the comparison are transports, so that the hypothesis holds for free. -/
-theorem squareCommutes_of_fSharpInverseImageForget_eq (F G : RingedToposHom X Y)
+theorem _root_.Stacks.AlgebraicGeometry.RingedToposHom.squareCommutes_of_fSharpInverseImageForget_eq (F G : RingedToposHom X Y)
     (e : F.toToposHom.inverseImage ≅ G.toToposHom.inverseImage)
     (h : F.fSharpInverseImageForget =
       e.hom.app (Y.forgetRing.obj Y.O) ≫ G.fSharpInverseImageForget) :
     SquareCommutes F G e :=
-  (Adjunction.comp_rightAdjointUniq_hom_app_eq_iff
+  (Stacks.CategoryTheory.Adjunction.comp_rightAdjointUniq_hom_app_eq_iff
     F.toToposHom.adj G.toToposHom.adj e _ _).mpr h
 
 end AlgebraicGeometry.RingedToposHom

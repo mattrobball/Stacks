@@ -84,9 +84,10 @@ definition lets the check succeed, and leaves the statement exactly as written.
 * [Stacks Project, Tag 08KS](https://stacks.math.columbia.edu/tag/08KS)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits CategoryTheory.Preadditive
+open _root_.AlgebraicGeometry _root_.CategoryTheory CategoryTheory.Limits CategoryTheory.Preadditive
 open Opposite TopologicalSpace
 open RingedSpaceModuleAdjunction
 open Stacks.SheafOfModules.TensorStalkRingedSpace
@@ -94,6 +95,7 @@ open Stacks.SheafOfModules.TensorStalkRingedSpace
 universe u
 
 namespace CategoryTheory.Abelian
+open scoped _root_.CategoryTheory.Abelian
 
 section Abstract
 
@@ -112,7 +114,7 @@ noncomputable abbrev pullbackShortComplex (S : ShortComplex C) {M : C} (φ : M �
 /-- If a map into a pullback of `u` and `S.g` is killed by `fst ≫ u`, its second projection
 factors through the kernel `S.f` of the exact sequence `S`. -/
 private theorem exists_lift_pullback_snd {S : ShortComplex C} [Mono S.f] (hS : S.Exact) {X A : C}
-    {u : X ⟶ S.X₃} (a : A ⟶ pullback u S.g) (ha : a ≫ pullback.fst u S.g ≫ u = 0) :
+    {u : X ⟶ S.X₃} (a : A ⟶ Limits.pullback u S.g) (ha : a ≫ pullback.fst u S.g ≫ u = 0) :
     ∃ d : A ⟶ S.X₁, d ≫ S.f = a ≫ pullback.snd u S.g := by
   have hzero : (a ≫ pullback.snd u S.g) ≫ S.g = 0 := by
     rw [Category.assoc, ← pullback.condition, ha]
@@ -124,7 +126,7 @@ theorem pullbackShortComplex_shortExact {S : ShortComplex C} (hS : S.ShortExact)
     {M : C} (φ : M ⟶ S.X₃) : (pullbackShortComplex S φ).ShortExact := by
   have := hS.mono_f
   have := hS.epi_g
-  have hm : Mono (pullback.lift (0 : S.X₁ ⟶ M) S.f (by simp) : _ ⟶ pullback φ S.g) :=
+  have hm : Mono (pullback.lift (0 : S.X₁ ⟶ M) S.f (by simp) : _ ⟶ Limits.pullback φ S.g) :=
     mono_of_mono_fac (pullback.lift_snd _ _ _)
   refine { exact := ?_, mono_f := hm, epi_g := by dsimp [pullbackShortComplex]; infer_instance }
   rw [ShortComplex.exact_iff_exact_up_to_refinements]
@@ -402,3 +404,4 @@ theorem essImage_of_idealAction_eq_zero (hi : IsThickening i)
 end AlgebraicGeometry.RingedSpaceThickening
 
 end
+end Stacks

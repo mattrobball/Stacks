@@ -145,26 +145,26 @@ graded piece of `Stacks.FittingFiltration.incr` in degrees `i` and `i + 1`, whic
 
 Note the index: the divisor is `D i`, the source's `D_{i+1}`, and not the tail `D_{i+1} + ⋯` that
 defines the step `Fⁱ`. -/
-theorem annihilatedByKer_submoduleGraded_fittingIncr [F.IsQuasicoherent]
+theorem _root_.Stacks.AlgebraicGeometry.annihilatedByKer_submoduleGraded_fittingIncr [F.IsQuasicoherent]
     {D : ℕ → X.IdealSheafData} (hD : IsLocallyFiniteFamily D)
     (hchart : ∀ x : X, ∃ V : X.affineOpens, x ∈ (V.val : Set X) ∧ ∃ (N : ℕ) (e : ℕ → Γ(X, V.val)),
       (∀ j, j + 1 ≤ N → (D j).ideal V = Ideal.span {e (j + 1)}) ∧
       (∀ j, N ≤ j → (D j).ideal V = ⊤))
-    (i : ℕ) (hle : fittingIncr D F i ≤ fittingIncr D F (i + 1)) :
-    Stacks.ClosedImmersion.AnnihilatedByKer (D i).subschemeι (submoduleGraded hle) := by
-  have := isQuasicoherent_fittingIncr D F i
-  have := isQuasicoherent_fittingIncr D F (i + 1)
+    (i : ℕ) (hle : Stacks.AlgebraicGeometry.fittingIncr D F i ≤ Stacks.AlgebraicGeometry.fittingIncr D F (i + 1)) :
+    Stacks.ClosedImmersion.AnnihilatedByKer (D i).subschemeι (Stacks.AlgebraicGeometry.submoduleGraded hle) := by
+  have := Stacks.AlgebraicGeometry.isQuasicoherent_fittingIncr D F i
+  have := Stacks.AlgebraicGeometry.isQuasicoherent_fittingIncr D F (i + 1)
   refine Stacks.ClosedImmersion.annihilatedByKer_of_forall_exists_affineOpen _ _
     fun B x hxB => ?_
   obtain ⟨V, hxV, N, e, hlow, htop⟩ := hchart x
-  obtain ⟨W, hxW, hWle⟩ := exists_affineOpen_mem_le x (B ⊓ V.val) ⟨hxB, hxV⟩
+  obtain ⟨W, hxW, hWle⟩ := Stacks.AlgebraicGeometry.exists_affineOpen_mem_le x (B ⊓ V.val) ⟨hxB, hxV⟩
   obtain ⟨e', hlow', htop'⟩ :=
-    exists_forall_ideal_eq_span_and_eq_top_of_le hlow htop (hWle.trans inf_le_right)
+    Stacks.AlgebraicGeometry.exists_forall_ideal_eq_span_and_eq_top_of_le hlow htop (hWle.trans inf_le_right)
   refine ⟨W, hWle.trans inf_le_left, hxW, fun a ha m => ?_⟩
   rw [Scheme.IdealSheafData.ker_subschemeι] at ha
-  have h1 := sectionsSubmodule_fittingIncr (F := F) hD W hlow' htop' i
-  have h2 := sectionsSubmodule_fittingIncr (F := F) hD W hlow' htop' (i + 1)
-  set E := submoduleGradedSectionsEquiv hle W
+  have h1 := Stacks.AlgebraicGeometry.sectionsSubmodule_fittingIncr (F := F) hD W hlow' htop' i
+  have h2 := Stacks.AlgebraicGeometry.sectionsSubmodule_fittingIncr (F := F) hD W hlow' htop' (i + 1)
+  set E := Stacks.AlgebraicGeometry.submoduleGradedSectionsEquiv hle W
   have hz : a • E.symm m = 0 := by
     rcases le_or_gt (i + 1) N with hi | hi
     · refine smul_eq_zero_of_mem_span_gradedQuot_incr h1 h2 ?_ _
@@ -183,15 +183,15 @@ direct image along `(D i).subschemeι` of a sheaf of modules on the closed subsc
 This is `Stacks.ClosedImmersion.pushforward_essImage_iff` applied to
 `AlgebraicGeometry.annihilatedByKer_submoduleGraded_fittingIncr`: the essential image of direct
 image along a closed immersion is cut out by exactly that annihilation condition. -/
-theorem essImage_pushforward_submoduleGraded_fittingIncr [F.IsQuasicoherent]
+theorem _root_.Stacks.AlgebraicGeometry.essImage_pushforward_submoduleGraded_fittingIncr [F.IsQuasicoherent]
     {D : ℕ → X.IdealSheafData} (hD : IsLocallyFiniteFamily D)
     (hchart : ∀ x : X, ∃ V : X.affineOpens, x ∈ (V.val : Set X) ∧ ∃ (N : ℕ) (e : ℕ → Γ(X, V.val)),
       (∀ j, j + 1 ≤ N → (D j).ideal V = Ideal.span {e (j + 1)}) ∧
       (∀ j, N ≤ j → (D j).ideal V = ⊤))
-    (i : ℕ) (hle : fittingIncr D F i ≤ fittingIncr D F (i + 1)) :
-    (Scheme.Modules.pushforward (D i).subschemeι).essImage (submoduleGraded hle) :=
+    (i : ℕ) (hle : Stacks.AlgebraicGeometry.fittingIncr D F i ≤ Stacks.AlgebraicGeometry.fittingIncr D F (i + 1)) :
+    (Scheme.Modules.pushforward (D i).subschemeι).essImage (Stacks.AlgebraicGeometry.submoduleGraded hle) :=
   (Stacks.ClosedImmersion.pushforward_essImage_iff _ _).mpr
-    (annihilatedByKer_submoduleGraded_fittingIncr hD hchart i hle)
+    (Stacks.AlgebraicGeometry.annihilatedByKer_submoduleGraded_fittingIncr hD hchart i hle)
 
 /-- **The graded piece of 0ESU's decreasing filtration is annihilated by the ideal sheaf of its
 divisor.** On an affine open carrying local equations the sections of `F_{i+1}/F_{i+2}` are the
@@ -207,27 +207,27 @@ The effective-Cartier hypothesis is not needed by the increasing twin and is nee
 decreasing filtration is an annihilator subsheaf, whose quasi-coherence
 (`AlgebraicGeometry.isQuasicoherent_fittingDecr`) rests on the ideal sheaf of the divisor tail
 being of finite type. -/
-theorem annihilatedByKer_submoduleGraded_fittingDecr [F.IsQuasicoherent]
+theorem _root_.Stacks.AlgebraicGeometry.annihilatedByKer_submoduleGraded_fittingDecr [F.IsQuasicoherent]
     {D : ℕ → X.IdealSheafData} (hD : IsLocallyFiniteFamily D)
     (hDcart : ∀ j, IsEffectiveCartierDivisor (D j))
     (hchart : ∀ x : X, ∃ V : X.affineOpens, x ∈ (V.val : Set X) ∧ ∃ (N : ℕ) (e : ℕ → Γ(X, V.val)),
       (∀ j, j + 1 ≤ N → (D j).ideal V = Ideal.span {e (j + 1)}) ∧
       (∀ j, N ≤ j → (D j).ideal V = ⊤))
-    (i : ℕ) (hle : fittingDecr D F (i + 2) ≤ fittingDecr D F (i + 1)) :
-    Stacks.ClosedImmersion.AnnihilatedByKer (D i).subschemeι (submoduleGraded hle) := by
-  have := isQuasicoherent_fittingDecr_of_isEffectiveCartierDivisor D F hD hDcart (i + 2)
-  have := isQuasicoherent_fittingDecr_of_isEffectiveCartierDivisor D F hD hDcart (i + 1)
+    (i : ℕ) (hle : Stacks.AlgebraicGeometry.fittingDecr D F (i + 2) ≤ Stacks.AlgebraicGeometry.fittingDecr D F (i + 1)) :
+    Stacks.ClosedImmersion.AnnihilatedByKer (D i).subschemeι (Stacks.AlgebraicGeometry.submoduleGraded hle) := by
+  have := Stacks.AlgebraicGeometry.isQuasicoherent_fittingDecr_of_isEffectiveCartierDivisor D F hD hDcart (i + 2)
+  have := Stacks.AlgebraicGeometry.isQuasicoherent_fittingDecr_of_isEffectiveCartierDivisor D F hD hDcart (i + 1)
   refine Stacks.ClosedImmersion.annihilatedByKer_of_forall_exists_affineOpen _ _
     fun B x hxB => ?_
   obtain ⟨V, hxV, N, e, hlow, htop⟩ := hchart x
-  obtain ⟨W, hxW, hWle⟩ := exists_affineOpen_mem_le x (B ⊓ V.val) ⟨hxB, hxV⟩
+  obtain ⟨W, hxW, hWle⟩ := Stacks.AlgebraicGeometry.exists_affineOpen_mem_le x (B ⊓ V.val) ⟨hxB, hxV⟩
   obtain ⟨e', hlow', htop'⟩ :=
-    exists_forall_ideal_eq_span_and_eq_top_of_le hlow htop (hWle.trans inf_le_right)
+    Stacks.AlgebraicGeometry.exists_forall_ideal_eq_span_and_eq_top_of_le hlow htop (hWle.trans inf_le_right)
   refine ⟨W, hWle.trans inf_le_left, hxW, fun a ha m => ?_⟩
   rw [Scheme.IdealSheafData.ker_subschemeι] at ha
-  have h1 := sectionsSubmodule_fittingDecr (F := F) hD W hlow' htop' (i + 1)
-  have h2 := sectionsSubmodule_fittingDecr (F := F) hD W hlow' htop' i
-  set E := submoduleGradedSectionsEquiv hle W
+  have h1 := Stacks.AlgebraicGeometry.sectionsSubmodule_fittingDecr (F := F) hD W hlow' htop' (i + 1)
+  have h2 := Stacks.AlgebraicGeometry.sectionsSubmodule_fittingDecr (F := F) hD W hlow' htop' i
+  set E := Stacks.AlgebraicGeometry.submoduleGradedSectionsEquiv hle W
   have hz : a • E.symm m = 0 := by
     rcases le_or_gt (i + 1) N with hi | hi
     · refine smul_eq_zero_of_mem_span_gradedQuot_decr h1 h2 ?_ _
@@ -246,16 +246,16 @@ direct image along `(D i).subschemeι` of a sheaf of modules on the closed subsc
 This is `Stacks.ClosedImmersion.pushforward_essImage_iff` applied to
 `AlgebraicGeometry.annihilatedByKer_submoduleGraded_fittingDecr`, the twin of
 `AlgebraicGeometry.essImage_pushforward_submoduleGraded_fittingIncr`. -/
-theorem essImage_pushforward_submoduleGraded_fittingDecr [F.IsQuasicoherent]
+theorem _root_.Stacks.AlgebraicGeometry.essImage_pushforward_submoduleGraded_fittingDecr [F.IsQuasicoherent]
     {D : ℕ → X.IdealSheafData} (hD : IsLocallyFiniteFamily D)
     (hDcart : ∀ j, IsEffectiveCartierDivisor (D j))
     (hchart : ∀ x : X, ∃ V : X.affineOpens, x ∈ (V.val : Set X) ∧ ∃ (N : ℕ) (e : ℕ → Γ(X, V.val)),
       (∀ j, j + 1 ≤ N → (D j).ideal V = Ideal.span {e (j + 1)}) ∧
       (∀ j, N ≤ j → (D j).ideal V = ⊤))
-    (i : ℕ) (hle : fittingDecr D F (i + 2) ≤ fittingDecr D F (i + 1)) :
-    (Scheme.Modules.pushforward (D i).subschemeι).essImage (submoduleGraded hle) :=
+    (i : ℕ) (hle : Stacks.AlgebraicGeometry.fittingDecr D F (i + 2) ≤ Stacks.AlgebraicGeometry.fittingDecr D F (i + 1)) :
+    (Scheme.Modules.pushforward (D i).subschemeι).essImage (Stacks.AlgebraicGeometry.submoduleGraded hle) :=
   (Stacks.ClosedImmersion.pushforward_essImage_iff _ _).mpr
-    (annihilatedByKer_submoduleGraded_fittingDecr hD hDcart hchart i hle)
+    (Stacks.AlgebraicGeometry.annihilatedByKer_submoduleGraded_fittingDecr hD hDcart hchart i hle)
 
 end AlgebraicGeometry
 

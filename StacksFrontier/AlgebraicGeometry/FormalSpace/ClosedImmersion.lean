@@ -41,15 +41,17 @@ spaces, so the definition is an existential over that witness rather than a conj
 * [Stacks Project, Tag 0GHX](https://stacks.math.columbia.edu/tag/0GHX)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 namespace AlgebraicGeometry.FormalSpace
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- A morphism of formal algebraic spaces over `S` is a *closed immersion* when it is
 representable by algebraic spaces and every base change of it along a scheme-valued point of its
@@ -60,7 +62,7 @@ abbrev IsClosedImmersion {X Y : FppfSheaf B S hS} (f : X ⟶ Y) : Prop :=
   ∃ hrep : Space.IsRepresentableByAlgebraicSpacesULift.{u + 1} B S hS f.hom,
     Space.HasPropertyULift.{u + 1} B S hS
       (fun _ _ g ↦ (MorphismProperty.inverseImage
-        (@AlgebraicGeometry.IsClosedImmersion.{u} : MorphismProperty Scheme.{u})
+        (@AlgebraicGeometry.IsClosedImmersion.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
         (BigFppfOver.toScheme B S hS)).relative (uliftYoneda.{u + 1}) g.hom) f.hom hrep
 
 /-- Closed immersions of schemes, read as a property of the morphisms of the big fppf site of
@@ -68,7 +70,7 @@ abbrev IsClosedImmersion {X Y : FppfSheaf B S hS} (f : X ⟶ Y) : Prop :=
 @[ega "I 10.14.5" "(ii), special case"]
 instance inverseImage_isClosedImmersion_isStableUnderBaseChange :
     (MorphismProperty.inverseImage
-      (@AlgebraicGeometry.IsClosedImmersion.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.IsClosedImmersion.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).IsStableUnderBaseChange := by
   let _ : PreservesLimitsOfShape WalkingCospan (BigFppfOver.toScheme B S hS) :=
     comp_preservesLimitsOfShape _ _
@@ -82,10 +84,10 @@ morphisms of the big fppf site of `S`. -/
 @[ega "I 10.14.5" "(i), special case"]
 private instance inverseImage_isClosedImmersion_isStableUnderComposition :
     (MorphismProperty.inverseImage
-      (@AlgebraicGeometry.IsClosedImmersion.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.IsClosedImmersion.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).IsStableUnderComposition := by
   let _ : MorphismProperty.IsStableUnderComposition
-      (@AlgebraicGeometry.IsClosedImmersion.{u} : MorphismProperty Scheme.{u}) := by
+      (@AlgebraicGeometry.IsClosedImmersion.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}) := by
     refine ⟨?_⟩
     intro X Y Z f g hf hg
     let _ : AlgebraicGeometry.IsClosedImmersion f := hf
@@ -98,10 +100,10 @@ represented base change of its universe-lifted Yoneda image. -/
 private theorem relative_isClosedImmersion_uliftYoneda_map
     {V U : BigFppfOver B S hS} (t : V ⟶ U)
     (ht : MorphismProperty.inverseImage
-      (@AlgebraicGeometry.IsClosedImmersion.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.IsClosedImmersion.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS) t) :
     (MorphismProperty.inverseImage
-      (@AlgebraicGeometry.IsClosedImmersion.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.IsClosedImmersion.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).relative (uliftYoneda.{u + 1})
       ((uliftYoneda.{u + 1}).map t) :=
   MorphismProperty.relative_map ht
@@ -124,7 +126,7 @@ theorem isClosedImmersion_comp {X Y Z : FppfSheaf B S hS} (f : X ⟶ Y) (g : Y �
   obtain ⟨hgRep, hgProp⟩ := hg
   refine ⟨Space.isRepresentableByAlgebraicSpacesULift_comp B S hS f.hom g.hom hfRep hgRep, ?_⟩
   let Q := MorphismProperty.inverseImage
-    (@AlgebraicGeometry.IsClosedImmersion.{u} : MorphismProperty Scheme.{u})
+    (@AlgebraicGeometry.IsClosedImmersion.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
     (BigFppfOver.toScheme B S hS)
   let R := Q.relative (uliftYoneda.{u + 1})
   let _ : R.IsStableUnderComposition := MorphismProperty.relative_isStableUnderComposition Q
@@ -180,7 +182,7 @@ theorem isClosedImmersion_of_isPullback {X Y Y' P : FppfSheaf B S hS}
   have hsq : IsPullback fst.hom snd.hom f.hom g.hom :=
     sq.map (sheafToPresheaf (BigFppfOver.topology B S hS) (Type (u + 1)))
   let Q := MorphismProperty.inverseImage
-    (@AlgebraicGeometry.IsClosedImmersion.{u} : MorphismProperty Scheme.{u})
+    (@AlgebraicGeometry.IsClosedImmersion.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
     (BigFppfOver.toScheme B S hS)
   let R := Q.relative (uliftYoneda.{u + 1})
   exact ⟨Space.isRepresentableByAlgebraicSpacesULift_of_isPullback B S hS _ _ _ _ hsq hrep,
@@ -189,3 +191,4 @@ theorem isClosedImmersion_of_isPullback {X Y Y' P : FppfSheaf B S hS}
 end AlgebraicGeometry.FormalSpace
 
 end
+end Stacks

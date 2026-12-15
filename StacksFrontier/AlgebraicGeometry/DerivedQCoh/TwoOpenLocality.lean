@@ -106,11 +106,11 @@ theorem cohomologySupportedOn_of_cover {X Y₁ Y₂ : Scheme.{u}} (g₁ : Y₁ �
     [IsOpenImmersion g₁] [IsOpenImmersion g₂]
     (hcover : ∀ x : X, x ∈ Set.range g₁.base ∨ x ∈ Set.range g₂.base)
     (T : Set X) (K : DerivedCategory X.Modules)
-    (h₁ : CohomologySupportedOn Y₁.ringCatSheaf (⇑g₁.base ⁻¹' T)
+    (h₁ : AlgebraicGeometry.CohomologySupportedOn Y₁.ringCatSheaf (⇑g₁.base ⁻¹' T)
       ((Scheme.Modules.restrictFunctor g₁).mapDerivedCategory.obj K))
-    (h₂ : CohomologySupportedOn Y₂.ringCatSheaf (⇑g₂.base ⁻¹' T)
+    (h₂ : AlgebraicGeometry.CohomologySupportedOn Y₂.ringCatSheaf (⇑g₂.base ⁻¹' T)
       ((Scheme.Modules.restrictFunctor g₂).mapDerivedCategory.obj K)) :
-    CohomologySupportedOn X.ringCatSheaf T K := by
+    AlgebraicGeometry.CohomologySupportedOn X.ringCatSheaf T K := by
   intro i x hx
   wlog h : x ∈ Set.range g₁.base generalizing Y₁ Y₂ g₁ g₂
   · exact this g₂ g₁ (fun x => (hcover x).symm) h₂ h₁ ((hcover x).resolve_left h)
@@ -132,7 +132,7 @@ theorem isPerfect_restrict_opensRange {X Y : Scheme.{u}} (g : Y ⟶ X) [IsOpenIm
   have h2 := isPerfect_derivedRestrict g.isoOpensRange.inv
     ((Scheme.Modules.restrictFunctor g).mapDerivedCategory.obj K) h
   refine Stacks.Cohomology.PerfectComplexTriangles.isPerfect_of_iso.{u, u + 1} ?_ h2
-  exact (Functor.mapDerivedCategoryCompIsoOfCompIso
+  exact (CategoryTheory.Functor.mapDerivedCategoryCompIsoOfCompIso
     ((Scheme.Modules.restrictFunctorComp g.isoOpensRange.inv g).symm ≪≫
       Scheme.Modules.restrictFunctorCongr hι)).app K
 

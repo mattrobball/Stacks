@@ -12,9 +12,10 @@ both the `Scheme.presheaf` and the `Scheme.toRingedSpace` spellings of the two s
 germ map is semilinear for it.
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory Opposite TopologicalSpace AlgebraicGeometry TopCat
+open _root_.CategoryTheory Opposite TopologicalSpace _root_.AlgebraicGeometry TopCat
 
 universe u
 
@@ -42,3 +43,4 @@ noncomputable instance schemeStalkModuleRingedSpace (X : Scheme.{u})
 end AlgebraicGeometry.NoetherianDimensionOne
 
 end
+end Stacks

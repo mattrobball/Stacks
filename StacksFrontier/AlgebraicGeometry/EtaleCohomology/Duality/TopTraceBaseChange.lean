@@ -43,12 +43,12 @@ attribute [local instance] HasDerivedCategory.standard Sheaf.monoidalCategory
 variable {N : ℕ} {Y Y' : Scheme.{u}} (g' : Y' ⟶ Y)
 
 /-- The pull-back `g'⁻¹ c ∈ Ext²(Λ_{Y'}, Λ_{Y'})` of a class `c ∈ Ext²(Λ_Y, Λ_Y)`. -/
-def pullClass (c : Ext.{u + 1} (𝟙_ (EtaleModules.{u, 0} (ZMod N) Y)) (𝟙_ _) 2) :
-    Ext.{u + 1} (𝟙_ (EtaleModules.{u, 0} (ZMod N) Y')) (𝟙_ _) 2 :=
+def pullClass (c : Abelian.Ext.{u + 1} (𝟙_ (EtaleModules.{u, 0} (ZMod N) Y)) (𝟙_ _) 2) :
+    Abelian.Ext.{u + 1} (𝟙_ (EtaleModules.{u, 0} (ZMod N) Y')) (𝟙_ _) 2 :=
   letI := etaleModules_enoughInjectives.{u, 0} (ZMod N) Y
   Stacks.ExtUnitAction.mapClass (etaleModuleInverseImage.{u, 0} (ZMod N) g') c
 
-variable (c : Ext.{u + 1} (𝟙_ (EtaleModules.{u, 0} (ZMod N) Y)) (𝟙_ _) 2)
+variable (c : Abelian.Ext.{u + 1} (𝟙_ (EtaleModules.{u, 0} (ZMod N) Y)) (𝟙_ _) 2)
 
 /-- **The inverse image carries the action of `c` to the action of `g'⁻¹ c`**, read in the
 derived categories of abelian sheaves: `g'⁻¹(c · F) = c' · g'⁻¹F` under `g'⁻¹(U F)[0] ≅

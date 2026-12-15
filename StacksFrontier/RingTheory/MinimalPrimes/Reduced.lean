@@ -43,6 +43,7 @@ nilpotent; for a reduced ring, this localization is a field.
 
 @[expose] public section
 
+namespace Stacks
 variable (R : Type*) [CommSemiring R]
 
 /-- The natural ring map `R → ∏_{p ∈ minimalPrimes R} R_p` whose components are the localizations
@@ -329,3 +330,4 @@ theorem minimal_prime_reduced_localization_isField
     (hp : p ∈ minimalPrimes R) :
     IsField (Localization.AtPrime p) := by
   exact isField_localizationAtPrime_of_minimal R p hp
+end Stacks

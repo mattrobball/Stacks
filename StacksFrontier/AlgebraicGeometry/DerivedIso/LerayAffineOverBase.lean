@@ -215,8 +215,8 @@ module `A.hom_* A.hom ^* ℱ` is right acyclic for `f_*`. -/
 theorem rightAcyclic_cechMonadPresheaf_obj (f : X ⟶ S) (A : Over X) [IsAffineHom A.hom]
     [IsAffineHom (A.hom ≫ f)]
     (F : (SheafOfModules.isQuasicoherent X.ringCatSheaf).FullSubcategory) :
-    (Scheme.Modules.pushforward f).rightAcyclic
-      (((relativeMonad X).flip.obj F.obj).obj (op A)) := by
+    (CategoryTheory.Functor.rightAcyclic (Scheme.Modules.pushforward f)
+      (((relativeMonad X).flip.obj F.obj).obj (op A))) := by
   have hpb : ((Scheme.Modules.pullback A.hom).obj F.obj).IsQuasicoherent :=
     Stacks.Modules.isQuasicoherent_pullback A.hom F.obj F.property
   exact Stacks.AlgebraicGeometry.RelativeCechAcyclic.rightAcyclic_pushforward_comp A.hom f
@@ -230,13 +230,13 @@ theorem rightAcyclic_absoluteCechComplex_X (f : X ⟶ S) (𝒰 : X.OpenCover.{u}
     (hjf : ∀ {k : ℕ} (i : Fin (k + 1) → 𝒰.I₀),
       IsAffineHom ((∏ᶜ (fun a ↦ (Over.mk (𝒰.f (i a)) : Over X))).hom ≫ f))
     (F : (SheafOfModules.isQuasicoherent X.ringCatSheaf).FullSubcategory) (n : ℕ) :
-    (Scheme.Modules.pushforward f).rightAcyclic
+    (CategoryTheory.Functor.rightAcyclic (Scheme.Modules.pushforward f)
       (((CategoryTheory.cechComplexFunctor (fun i ↦ (Over.mk (𝒰.f i) : Over X))).obj
-        ((relativeMonad X).flip.obj F.obj)).X n) := by
-  have key : (Scheme.Modules.pushforward f).rightAcyclic
+        ((relativeMonad X).flip.obj F.obj)).X n)) := by
+  have key : (CategoryTheory.Functor.rightAcyclic (Scheme.Modules.pushforward f)
       (∏ᶜ (fun (i : Fin (n + 1) → 𝒰.I₀) ↦
         ((relativeMonad X).flip.obj F.obj).obj
-          (op (∏ᶜ (fun a ↦ (Over.mk (𝒰.f (i a)) : Over X)))))) := by
+          (op (∏ᶜ (fun a ↦ (Over.mk (𝒰.f (i a)) : Over X))))))) := by
     refine rightAcyclic_pi _ _ (fun i ↦ ?_)
     have h₁ := hj i
     have h₂ := hjf i
@@ -251,8 +251,8 @@ theorem rightAcyclic_absoluteCechComplexPlus_X (f : X ⟶ S) (𝒰 : X.OpenCover
     (hjf : ∀ {k : ℕ} (i : Fin (k + 1) → 𝒰.I₀),
       IsAffineHom ((∏ᶜ (fun a ↦ (Over.mk (𝒰.f (i a)) : Over X))).hom ≫ f))
     (F : (SheafOfModules.isQuasicoherent X.ringCatSheaf).FullSubcategory) (n : ℤ) :
-    (Scheme.Modules.pushforward f).rightAcyclic
-      (((absoluteCechComplexPlus 𝒰).obj F).obj.X n) := by
+    (CategoryTheory.Functor.rightAcyclic (Scheme.Modules.pushforward f)
+      (((absoluteCechComplexPlus 𝒰).obj F).obj.X n)) := by
   rcases Int.lt_or_le n 0 with hn | hn
   · refine rightAcyclic_of_isZero _ ?_
     refine HomologicalComplex.isZero_extend_X _ ComplexShape.embeddingUpNat n (fun m hm ↦ ?_)

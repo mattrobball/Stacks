@@ -64,17 +64,19 @@ affine, it is an open subspace of `X`, and the sections of `L` over it are `M_f`
 
 @[expose] public section
 
-open CategoryTheory Opposite TopologicalSpace
-open scoped TensorProduct
+namespace Stacks
+open _root_.CategoryTheory Opposite _root_.TopologicalSpace
+open scoped _root_.TensorProduct
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- **On an affine scheme the basic open of a function lying in no minimal prime of the ring of
 global functions is dense.**  Every point specializes from a minimal prime, which lies in the
 basic open. -/
-theorem dense_basicOpen_of_forall_notMem_minimalPrimes (X : Scheme.{u}) [IsAffine X]
+theorem dense_basicOpen_of_forall_notMem_minimalPrimes (X : AlgebraicGeometry.Scheme.{u}) [AlgebraicGeometry.IsAffine X]
     (f : Γ(X, ⊤)) (hf : ∀ p ∈ minimalPrimes Γ(X, ⊤), f ∉ p) :
     Dense (X.basicOpen f : Set X) := by
   have hD : Dense (PrimeSpectrum.basicOpen f : Set (PrimeSpectrum Γ(X, ⊤))) := by
@@ -84,12 +86,12 @@ theorem dense_basicOpen_of_forall_notMem_minimalPrimes (X : Scheme.{u}) [IsAffin
         (PrimeSpectrum.basicOpen f : Set (PrimeSpectrum Γ(X, ⊤))) := hf p hp
     exact closure_mono (Set.singleton_subset_iff.mpr hmem)
       ((PrimeSpectrum.le_iff_specializes ⟨p, hp.1.1⟩ q).mp hpq).mem_closure
-  rw [← Scheme.map_PrimeSpectrum_basicOpen_of_affine X f]
-  exact hD.preimage (TopCat.homeoOfIso (Scheme.forgetToTop.mapIso X.isoSpec)).isOpenMap
+  rw [← AlgebraicGeometry.Scheme.map_PrimeSpectrum_basicOpen_of_affine X f]
+  exact hD.preimage (TopCat.homeoOfIso (AlgebraicGeometry.Scheme.forgetToTop.mapIso X.isoSpec)).isOpenMap
 
 namespace Space
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
     {F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} {hF : IsAlgebraicSpace B S hS F}
 
 /-- **A free generator over an affine chart restricts to a free generator over every affine
@@ -98,7 +100,7 @@ composite of `b ↦ b ⊗ 1`, of the base change of `b ↦ b • m`, and of the 
 of the module, all three bijective. -/
 theorem bijective_smul_map_of_bijective_smul (G : Modules.{u, u} B S hS F hF)
     (hG : IsCartesianOnAffineCharts G) {U V : SmallEtale B S hS F}
-    (hU : IsAffine (chartScheme U)) (hV : IsAffine (chartScheme V)) (g : V ⟶ U)
+    (hU : AlgebraicGeometry.IsAffine (chartScheme U)) (hV : AlgebraicGeometry.IsAffine (chartScheme V)) (g : V ⟶ U)
     {m : G.val.obj (op U)} (hm : Function.Bijective (fun b : chartRing B S hS F hF U => b • m)) :
     Function.Bijective (fun b : chartRing B S hS F hF V => b • chartRestrictLinear G g m) := by
   let _ := chartAlgebra (hF := hF) g
@@ -127,7 +129,7 @@ theorem generatorPresieve_mem_topology (H : Modules.{u, u} B S hS F hF)
     (h : RingedSite.IsFiniteLocallyFreeOfRank (smallEtaleRingedSite B S hS F hF) H 1)
     (U : SmallEtale B S hS F) :
     Sieve.generate (fun (V : SmallEtale B S hS F) (_ : V ⟶ U) =>
-      IsAffine (chartScheme V) ∧ ∃ m : H.val.obj (op V),
+      AlgebraicGeometry.IsAffine (chartScheme V) ∧ ∃ m : H.val.obj (op V),
         Function.Bijective (fun b : chartRing B S hS F hF V => b • m)) ∈
       SmallEtale.topology B S hS F U := by
   refine smallEtale_sieve_of_pointwise_covering B S hS F U _ fun z => ?_
@@ -154,7 +156,7 @@ cartesian property; and finite local freeness of rank one descends along faithfu
 theorem isFiniteLocallyFreeOfRank_one_sections (H : Modules.{u, u} B S hS F hF)
     (hH : IsCartesianOnAffineCharts H)
     (h : RingedSite.IsFiniteLocallyFreeOfRank (smallEtaleRingedSite B S hS F hF) H 1)
-    (U : SmallEtale B S hS F) (hU : IsAffine (chartScheme U)) :
+    (U : SmallEtale B S hS F) (hU : AlgebraicGeometry.IsAffine (chartScheme U)) :
     Module.IsFiniteLocallyFreeOfRank (chartRing B S hS F hF U) (H.val.obj (op U)) 1 := by
   classical
   obtain ⟨ι, hι, V, f, hVaff, hR, hff⟩ :=
@@ -219,18 +221,18 @@ namespace Space
 
 attribute [local instance] pointTopology
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **An invertible module on a Noetherian algebraic space is trivial on a dense affine open
 subspace.**  There is an étale chart `C` of `X` with affine scheme whose structure morphism is an
 open immersion with dense image, and a section `s` of `L` over `C` with `b ↦ b • s` a bijection
 `𝒪_X(C) ≅ L(C)`.  This is the first sentence of the proof of Stacks 0DMM. -/
-theorem exists_denseAffineOpenChart_bijective_smul (hZ : B.Contains (⊤_ Scheme.{u}))
+theorem exists_denseAffineOpenChart_bijective_smul (hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u}))
     (X : AlgebraicSpaces B S hS) (hN : IsNoetherian B S hS hZ X.obj)
     (L : Modules.{u, u} B S hS X.obj X.property)
     (hL : AlgebraicGeometry.SheafOfModules.IsInvertible (structureCommRings B S hS X)
       (structureRingSheaf B S hS X).property L) :
-    ∃ C : SmallEtale B S hS X.obj, IsAffine (chartScheme C) ∧ IsOpenImmersion B S hS C.obj.hom ∧
+    ∃ C : SmallEtale B S hS X.obj, AlgebraicGeometry.IsAffine (chartScheme C) ∧ IsOpenImmersion B S hS C.obj.hom ∧
       DenseRange (pointsMap B S hS (yoneda.obj C.obj.left) C.obj.hom) ∧
       ∃ s : L.val.obj (op C),
         Function.Bijective (fun b : chartRing B S hS X.obj X.property C => b • s) := by
@@ -238,11 +240,11 @@ theorem exists_denseAffineOpenChart_bijective_smul (hZ : B.Contains (⊤_ Scheme
     exists_dense_affine_openImmersion_self B S hS hZ X.obj X.property hN
   let C₀ : SmallEtale B S hS X.obj :=
     ⟨CostructuredArrow.mk u, presheaf_etale_of_isOpenImmersion B S hS hu⟩
-  have hC₀aff : IsAffine (chartScheme C₀) := hWaff
-  have : IsLocallyNoetherian (chartScheme C₀) :=
+  have hC₀aff : AlgebraicGeometry.IsAffine (chartScheme C₀) := hWaff
+  have : AlgebraicGeometry.IsLocallyNoetherian (chartScheme C₀) :=
     isLocallyNoetherian_chartScheme B S hS X hN.2.2 C₀
   have : IsNoetherianRing (chartRing B S hS X.obj X.property C₀) :=
-    IsLocallyNoetherian.component_noetherian ⟨⊤, isAffineOpen_top (chartScheme C₀)⟩
+    AlgebraicGeometry.IsLocallyNoetherian.component_noetherian ⟨⊤, AlgebraicGeometry.isAffineOpen_top (chartScheme C₀)⟩
   have hLq := isQuasicoherentOnSite_of_isInvertible B S hS X L hL
   have hLc := isCartesianOnAffineCharts_of_isQuasicoherentOnSite B S hS X.obj X.property L hLq
   have hflf := isFiniteLocallyFreeOfRank_one_sections X.property L hLc
@@ -349,7 +351,7 @@ include hC hsub in
 the sections over every affine chart of `U`, by
 `AlgebraicGeometry.Space.bijective_smul_map_of_bijective_smul`, hence an isomorphism, the affine
 charts being cover dense. -/
-theorem isIso_unitHomEquiv_symm_pcSection (hCaff : IsAffine (chartScheme C))
+theorem isIso_unitHomEquiv_symm_pcSection (hCaff : AlgebraicGeometry.IsAffine (chartScheme C))
     (L : Modules.{u, u} B S hS X.obj X.property) (hLc : IsCartesianOnAffineCharts L)
     (s : L.val.obj (op C))
     (hs : Function.Bijective (fun b : chartRing B S hS X.obj X.property C => b • s)) :
@@ -360,9 +362,9 @@ theorem isIso_unitHomEquiv_symm_pcSection (hCaff : IsAffine (chartScheme C))
       θ.val.app (op P) b = b • chartRestrictLinear L (pcHom X I C hC hsub P) s :=
     fun _ _ => rfl
   have hbij : ∀ P : SmallEtale B S hS (idealComplement B S hS X I).obj,
-      IsAffine (chartScheme P) → Function.Bijective (θ.val.app (op P)) := by
+      AlgebraicGeometry.IsAffine (chartScheme P) → Function.Bijective (θ.val.app (op P)) := by
     intro P hP
-    have hP' : IsAffine (chartScheme (pc B S hS X I P)) := hP
+    have hP' : AlgebraicGeometry.IsAffine (chartScheme (pc B S hS X I P)) := hP
     have := bijective_smul_map_of_bijective_smul L hLc hCaff hP' (pcHom X I C hC hsub P) hs
     exact (show (fun b : chartRing B S hS X.obj X.property (pc B S hS X I P) =>
       b • chartRestrictLinear L (pcHom X I C hC hsub P) s) = ⇑(θ.val.app (op P)) from
@@ -384,3 +386,4 @@ theorem isIso_unitHomEquiv_symm_pcSection (hCaff : IsAffine (chartScheme C))
 end Space
 
 end AlgebraicGeometry
+end Stacks

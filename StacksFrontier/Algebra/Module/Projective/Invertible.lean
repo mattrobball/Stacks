@@ -48,6 +48,7 @@ type of linear equivalences, so that the statements stay in `Prop`.
 
 /-! ### Invertible and trivial modules -/
 
+namespace Stacks
 section
 
 universe u
@@ -326,3 +327,4 @@ section
 -- second registration of the same pair is reported as a duplicate and skipped.
 
 end
+end Stacks

@@ -74,17 +74,19 @@ Stacks 03LU and the comparisons of Stacks 03LW are available only there.
 * [Stacks Project, Tag 02X1](https://stacks.math.columbia.edu/tag/02X1)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 namespace Space
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **The substance of Stacks Project, Tag 060Q, with its two inputs discharged.**  If the
 restriction of a quasi-coherent `𝒪_X`-module to one étale chart surjective on points is locally
@@ -98,7 +100,7 @@ quasi-coherence they require is
 `AlgebraicGeometry.Space.isQuasicoherent_restrictToChartScheme`. -/
 theorem isLocallyProjective_restrictToChartScheme_of_isSurjective_of_isQuasicoherentOnSite
     (X : AlgebraicSpaces B S hS) (M : Modules.{u, u} B S hS X.obj X.property)
-    (hM : M.IsQuasicoherentOnSite)
+    (hM : (SheafOfModules.IsQuasicoherentOnSite M))
     (U : SmallEtale B S hS X.obj) (hsurj : IsSurjective B S hS U.obj.hom)
     (hU : Scheme.Modules.IsLocallyProjective (restrictToChartScheme B S hS X.obj X.property M U))
     (V : SmallEtale B S hS X.obj) :
@@ -132,7 +134,7 @@ which the latter step needs, is Stacks 03GA. -/
 @[stacks 060S]
 theorem isLocallyProjective_restrictToChartScheme_modulePullback_of_isQuasicoherentOnSite
     {X Y : AlgebraicSpaces B S hS} (f : X ⟶ Y) (G : Modules.{u, u} B S hS Y.obj Y.property)
-    (hG : G.IsQuasicoherentOnSite)
+    (hG : (SheafOfModules.IsQuasicoherentOnSite G))
     (hproj : ∀ V : SmallEtale B S hS Y.obj,
       Scheme.Modules.IsLocallyProjective (restrictToChartScheme B S hS Y.obj Y.property G V))
     (U : SmallEtale B S hS X.obj) :
@@ -165,3 +167,4 @@ end Space
 end AlgebraicGeometry
 
 end
+end Stacks

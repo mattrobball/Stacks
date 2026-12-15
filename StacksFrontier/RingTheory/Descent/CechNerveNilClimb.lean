@@ -21,11 +21,13 @@ time by `Module.Descent.isNerveReduction_of_sup_span_singleton`.
 
 @[expose] public section
 
+namespace Stacks
 universe u
 
-open TensorProduct
+open _root_.TensorProduct
 
 namespace Module.Descent
+open scoped _root_.Module
 
 section Nerve
 
@@ -108,8 +110,8 @@ theorem isNerveReduction_mul_self (K : Ideal B)
       N.map (nerveQuotP₂ p₁ p₂ Q hQ : B ⧸ Q →+* C ⧸ Q.map (p₁ : B →+* C)) := by
     rw [hmapC p₁ _ (fun _ => rfl), hmapC p₂ _ (fun _ => rfl), hK]
   obtain ⟨r, μ', hμ'N, hμ'inv, hμ'span⟩ := exists_invariant_span_eq_of_mul_self_eq_bot _ _
-    (nerveQuotδ p₁ Q δ hδ₁) _ _ _ hq₁ hq₂ hq₃ hq₄ hq₅ hqp₂.flat'
-    (RingHom.Flat.comp hqp₂.flat' hqe₂₃.flat') N hNN (hKfg.map _) hNinv h'
+    (nerveQuotδ p₁ Q δ hδ₁) _ _ _ hq₁ hq₂ hq₃ hq₄ hq₅ (RingHom.Etale.flat' hqp₂)
+    (RingHom.Flat.comp (RingHom.Etale.flat' hqp₂) (RingHom.Etale.flat' hqe₂₃)) N hNN (hKfg.map _) hNinv h'
   -- lift the invariant generators to `K`
   have hlift : ∀ i, ∃ x, x ∈ K ∧ Ideal.Quotient.mk Q x = μ' i := fun i =>
     (Ideal.mem_map_iff_of_surjective _ Ideal.Quotient.mk_surjective).1 (hμ'N i)
@@ -185,3 +187,4 @@ theorem isNerveReduction_bot_of_iSup_fg {ι : Type*} [Preorder ι] [IsDirected �
 end Nerve
 
 end Module.Descent
+end Stacks

@@ -122,7 +122,7 @@ inside the closed subscheme cut out by `m`. One direction is monotonicity of the
 other uses that a reduced closed subscheme is the vanishing ideal of its support, which is the
 uniqueness half of Stacks 01J3. -/
 theorem support_subset_range_iff_ker_le {A V : Scheme.{u}} (m : A ⟶ V) [IsClosedImmersion m]
-    (W : V.IdealSheafData) [IsReduced W.subscheme] :
+    (W : V.IdealSheafData) [AlgebraicGeometry.IsReduced W.subscheme] :
     ((W.support : Set V) ⊆ Set.range m) ↔ m.ker ≤ W := by
   have hrange : (m.ker.support : Set V) = Set.range m := by
     rw [Scheme.Hom.support_ker]
@@ -131,7 +131,7 @@ theorem support_subset_range_iff_ker_le {A V : Scheme.{u}} (m : A ⟶ V) [IsClos
   · have hle : W.support ≤ m.ker.support := by
       rw [← SetLike.coe_subset_coe, hrange]
       exact h
-    rw [Scheme.IdealSheafData.eq_vanishingIdeal_of_isReduced_subscheme W W.support rfl]
+    rw [AlgebraicGeometry.Scheme.IdealSheafData.eq_vanishingIdeal_of_isReduced_subscheme W W.support rfl]
     exact Scheme.IdealSheafData.le_support_iff_le_vanishingIdeal.1 hle
   · rw [← hrange]
     exact SetLike.coe_subset_coe.2 (Scheme.IdealSheafData.support_antitone h)
@@ -170,7 +170,7 @@ on ideal sheaves on `V`, which is what `Stacks.Chow.gysinCycleMapComponentAlong`
 the set-theoretic condition on the family, which is what Stacks 02S4 part (2) asks for. -/
 @[ega "I 5.2.4" "special case"]
 theorem range_comap_subschemeι_subset_iff {A D V : Scheme.{u}} (e : D ≅ V) (m : A ⟶ D)
-    [IsClosedImmersion m] (W : V.IdealSheafData) [IsReduced W.subscheme] :
+    [IsClosedImmersion m] (W : V.IdealSheafData) [AlgebraicGeometry.IsReduced W.subscheme] :
     Set.range (W.comap e.hom).subschemeι ⊆ Set.range m ↔ (m ≫ e.hom).ker ≤ W := by
   have hcoe : (((W.comap e.hom).support : Set D)) = e.hom.base ⁻¹' (W.support : Set V) := by
     rw [Scheme.IdealSheafData.support_comap]
@@ -182,7 +182,7 @@ theorem range_comap_subschemeι_subset_iff {A D V : Scheme.{u}} (e : D ≅ V) (m
 /-- A reduced closed subscheme contained in the image of a closed immersion `m₁` has empty inverse
 image along any morphism `m₂` whose image is disjoint from that of `m₁`. -/
 theorem isEmpty_subscheme_comap_of_ker_le {A V : Scheme.{u}} (m₁ m₂ : A ⟶ V)
-    [IsClosedImmersion m₁] (W : V.IdealSheafData) [IsReduced W.subscheme]
+    [IsClosedImmersion m₁] (W : V.IdealSheafData) [AlgebraicGeometry.IsReduced W.subscheme]
     (hdisj : Disjoint (Set.range m₁) (Set.range m₂)) (h : m₁.ker ≤ W) :
     IsEmpty (W.comap m₂).subscheme := by
   have hsub : (W.support : Set V) ⊆ Set.range m₁ := (support_subset_range_iff_ker_le m₁ W).2 h
@@ -217,12 +217,12 @@ scheme is the relative dimension there. -/
 theorem relativeDimension_genericPoints_comap (C : ChowSituation.{u}) {B V : Scheme.{u}}
     (sB : B ⟶ C.S) [LocallyOfFiniteType sB] (sV : V ⟶ C.S) [LocallyOfFiniteType sV] (k : ℤ)
     (Φ : projectiveLineProduct sB ≅ V) (hΦ : Φ.hom ≫ sV = familyStructureMorphism sB)
-    (W : V.IdealSheafData) (hW : IsIntegral W.subscheme)
+    (W : V.IdealSheafData) (hW : AlgebraicGeometry.IsIntegral W.subscheme)
     (hDim : schemeDeltaDimension C (W.subschemeι ≫ sV) = ((k + 1 : ℤ) : EInt))
     (ξ : genericPoints (W.comap Φ.hom).subscheme) :
     relativeDimension C.dimensionFunction (familyBase sB (W.comap Φ.hom)) ξ.val = k + 1 := by
   have _ := hW
-  have _ : IsIntegral (W.comap Φ.hom).subscheme :=
+  have _ : AlgebraicGeometry.IsIntegral (W.comap Φ.hom).subscheme :=
     IsIntegral.of_isIso (comapSubschemeIsoOfIsIso Φ.hom W).inv
   have hξ : (ξ : (W.comap Φ.hom).subscheme) = genericPoint (W.comap Φ.hom).subscheme := by
     have hmem : (ξ : (W.comap Φ.hom).subscheme) ∈
@@ -250,7 +250,7 @@ private theorem gysinCycleMapComponentAlong_eq_zero_of_le_of_disjoint (C : ChowS
     [AlgebraicGeometry.SheafOfModules.IsInvertible V.sheaf.obj V.ringCatSheaf.property L₁]
     [AlgebraicGeometry.SheafOfModules.IsInvertible V.sheaf.obj V.ringCatSheaf.property L₂]
     (s₁ : Γ(L₁, ⊤)) (s₂ : Γ(L₂, ⊤)) (hker : m₁.ker = Stacks.Divisors.zeroScheme V L₁ s₁)
-    (W : V.IdealSheafData) (hW : IsIntegral W.subscheme)
+    (W : V.IdealSheafData) (hW : AlgebraicGeometry.IsIntegral W.subscheme)
     (hDim : schemeDeltaDimension C (W.subschemeι ≫ sV) = ((k + 1 : ℤ) : EInt))
     (hdisj : Disjoint (Set.range m₁) (Set.range m₂))
     (h : Stacks.Divisors.zeroScheme V L₁ s₁ ≤ W) :
@@ -287,14 +287,14 @@ theorem isRationallyEquivalentToZeroWithin_gysinCycleMapComponentAlong_sub
     [AlgebraicGeometry.SheafOfModules.IsInvertible V.sheaf.obj V.ringCatSheaf.property LI]
     (sI : Γ(LI, ⊤))
     (hkerI : (infinitySection sB ≫ Φ.hom).ker = Stacks.Divisors.zeroScheme V LI sI)
-    (W : V.IdealSheafData) (hW : IsIntegral W.subscheme)
+    (W : V.IdealSheafData) (hW : AlgebraicGeometry.IsIntegral W.subscheme)
     (hDim : schemeDeltaDimension C (W.subschemeι ≫ sV) = ((k + 1 : ℤ) : EInt)) (n : ℤ) :
     IsRationallyEquivalentToZeroWithin C sB k
       (n • (gysinCycleMapComponentAlong C sV sB k L₀ s₀ (zeroSection sB ≫ Φ.hom) W hW hDim -
         gysinCycleMapComponentAlong C sV sB k LI sI (infinitySection sB ≫ Φ.hom) W hW hDim))
       (fibreCarrier C sB (W.comap Φ.hom)) := by
   have _ := hW
-  have hint : IsIntegral (W.comap Φ.hom).subscheme :=
+  have hint : AlgebraicGeometry.IsIntegral (W.comap Φ.hom).subscheme :=
     IsIntegral.of_isIso (comapSubschemeIsoOfIsIso Φ.hom W).inv
   have hdisj := disjoint_range_zeroSection_infinitySection_comp sB Φ
   by_cases h₀ : Stacks.Divisors.zeroScheme V L₀ s₀ ≤ W

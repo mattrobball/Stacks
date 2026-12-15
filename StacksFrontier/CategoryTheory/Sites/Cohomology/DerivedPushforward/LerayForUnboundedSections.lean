@@ -403,7 +403,7 @@ section RingedSite
 attribute [local instance] HasDerivedCategory.standard
 attribute [local instance] AlgebraicGeometry.RingedSite.hasSheafCompose_forget₂_ringCat
 
-variable {X Y : RingedSite.{u, u, u}} (f : RingedSite.Hom X Y) (V : Y.C)
+variable {X Y : AlgebraicGeometry.RingedSite.{u, u, u}} (f : AlgebraicGeometry.RingedSite.Hom X Y) (V : Y.C)
 
 /-- **Stacks 0D6F, at the level of functors.** Unbounded derived sections over an object `U` of
 a ringed site are the unbounded derived sections on the localized site `C/U` of the derived
@@ -414,7 +414,7 @@ deriving (`Stacks.Cohomology.Localization.sectionsRestrictionIso`).
 `Stacks.Cohomology.Localization.cohomologyOverObjectIsoRestriction`, which carries the tag, is a
 comparison of this shape whiskered with a homology functor: it constructs the functor-level
 isomorphism inside its own proof and does not export it, which is why it is rebuilt here. -/
-noncomputable def derivedSectionsOverObjectIsoSlice (Z : RingedSite.{u, u, u}) (U : Z.C) :
+noncomputable def derivedSectionsOverObjectIsoSlice (Z : AlgebraicGeometry.RingedSite.{u, u, u}) (U : Z.C) :
     derivedSectionsOverObject Z U ≅ derivedRestriction Z U ⋙ derivedSectionsOnSlice Z U :=
   (derivedCompIso (SheafOfModules.overFunctor.{u} (Stacks.SheafOfModules.Tensor.ringSheaf Z.O) U)
     (sectionsOnSlice Z U)
@@ -518,7 +518,7 @@ local instance additive_pullbackTopos
     [HasWeakSheafify X.J AddCommGrpCat.{u}] [X.J.WEqualsLocallyBijective AddCommGrpCat.{u}] :
     f.toRingedToposSiteHom.pullbackTopos.Additive :=
   Adjunction.left_adjoint_additive
-    (RingedToposSiteHom.pullbackPushforwardAdjunctionTopos f.toRingedToposSiteHom)
+    (AlgebraicGeometry.RingedToposSiteHom.pullbackPushforwardAdjunctionTopos f.toRingedToposSiteHom)
 
 /-- **Stacks 093Y** for a flat morphism of ringed sites: if `f^*` is left exact — that is, `f`
 is flat in the sense of Stacks 03DJ, right exactness being automatic for a left adjoint — then
@@ -533,10 +533,10 @@ theorem isKInjective_pushforwardTopos_of_flat
       ((f.toRingedToposSiteHom.pushforwardTopos.mapHomologicalComplex
         (ComplexShape.up ℤ)).obj I) :=
   have : PreservesColimitsOfSize.{0, 0} f.toRingedToposSiteHom.pullbackTopos :=
-    (RingedToposSiteHom.pullbackPushforwardAdjunctionTopos
+    (AlgebraicGeometry.RingedToposSiteHom.pullbackPushforwardAdjunctionTopos
       f.toRingedToposSiteHom).leftAdjoint_preservesColimits
   isKInjective_pushforwardTopos_of_exact_leftAdjoint f _
-    (RingedToposSiteHom.pullbackPushforwardAdjunctionTopos f.toRingedToposSiteHom) I hI
+    (AlgebraicGeometry.RingedToposSiteHom.pullbackPushforwardAdjunctionTopos f.toRingedToposSiteHom) I hI
 
 /-- **Stacks 0D6H for a flat morphism of ringed sites, the clause on sections over an object.**
 Let `f : (C, O_C) ⟶ (D, O_D)` be a flat morphism of ringed sites given by the continuous functor

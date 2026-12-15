@@ -33,9 +33,10 @@ and the values at `p` of the formal neighbourhood are the vanishing of these sec
 `AlgebraicGeometry.Scheme.IdealSheafData.germ_mem_maximalSmul_iff_chartPointValue_eq_zero`.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits TopologicalSpace Stacks.Divisors
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.TopologicalSpace Stacks.Divisors
 open AlgebraicGeometry.GenusOne
 open Stacks.GradedSections (powSections sectionRing)
 open Stacks.TensorPowers (natTensorPow)
@@ -46,6 +47,7 @@ open Stacks.StalkOrder
 universe u
 
 namespace AlgebraicGeometry.Scheme.IdealSheafData
+open scoped _root_.AlgebraicGeometry _root_.AlgebraicGeometry.Scheme _root_.AlgebraicGeometry.Scheme.IdealSheafData
 
 attribute [local instance] Stacks.SheafOfModules.monoidalCategoryPresheafOfModules
   Stacks.SheafOfModules.symmetricCategoryPresheafOfModules
@@ -66,7 +68,7 @@ attribute [local instance] Stacks.AlgebraicGeometry.ProjectiveSpaceGeneratingSec
 
 section Order
 
-variable {Y : Scheme.{u}} (M : Y.Modules) [Stacks.Ample.IsInvertibleModule Y M] (y : Y)
+variable {Y : AlgebraicGeometry.Scheme.{u}} (M : Y.Modules) [Stacks.Ample.IsInvertibleModule Y M] (y : Y)
   [IsDomain (Y.presheaf.stalk y)] [IsDiscreteValuationRing (Y.presheaf.stalk y)]
 
 /-- **A germ of an invertible module has order `0` exactly when it does not vanish.** -/
@@ -99,19 +101,19 @@ end Order
 
 section GenusOneData
 
-variable {k : Type u} [Field k] {X : Scheme.{u}} {D : X.IdealSheafData}
-  [D.subscheme.Over (Spec (.of k))]
-  [IsProper (D.subscheme ↘ Spec (.of k))] [SmoothOfRelativeDimension 1 (D.subscheme ↘ Spec (.of k))]
-  (h0 : Module.finrank k (structureSheafCohomology (D.subscheme ↘ Spec (.of k)) 0) = 1)
-  (hg : genus (D.subscheme ↘ Spec (.of k)) = 1) (p : Spec (.of k) ⟶ D.subscheme)
-  (hp : p ≫ (D.subscheme ↘ Spec (.of k)) = 𝟙 _)
-  [IsEffectiveCartierDivisor (vanishingIdeal
-    (⟨{point p}, isClosed_point (D.subscheme ↘ Spec (.of k)) p hp⟩ : Closeds D.subscheme) ^ 1)]
-  (φ : ∀ n : ℕ, (Scheme.Modules.pullback D.subschemeι).obj (negativeTwist (D ^ (n + 1))) ≅
+variable {k : Type u} [Field k] {X : AlgebraicGeometry.Scheme.{u}} {D : X.IdealSheafData}
+  [D.subscheme.Over (AlgebraicGeometry.Spec (.of k))]
+  [AlgebraicGeometry.IsProper (D.subscheme ↘ AlgebraicGeometry.Spec (.of k))] [AlgebraicGeometry.SmoothOfRelativeDimension 1 (D.subscheme ↘ AlgebraicGeometry.Spec (.of k))]
+  (h0 : Module.finrank k (structureSheafCohomology (D.subscheme ↘ AlgebraicGeometry.Spec (.of k)) 0) = 1)
+  (hg : genus (D.subscheme ↘ AlgebraicGeometry.Spec (.of k)) = 1) (p : AlgebraicGeometry.Spec (.of k) ⟶ D.subscheme)
+  (hp : p ≫ (D.subscheme ↘ AlgebraicGeometry.Spec (.of k)) = 𝟙 _)
+  [IsEffectiveCartierDivisor (AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal
+    (⟨{point p}, isClosed_point (D.subscheme ↘ AlgebraicGeometry.Spec (.of k)) p hp⟩ : Closeds D.subscheme) ^ 1)]
+  (φ : ∀ n : ℕ, (AlgebraicGeometry.Scheme.Modules.pullback D.subschemeι).obj (negativeTwist (D ^ (n + 1))) ≅
     natTensorPow (pointDivisorSheaf p hp 1) (n + 1))
 
-omit [IsProper (D.subscheme ↘ Spec (.of k))]
-  [SmoothOfRelativeDimension 1 (D.subscheme ↘ Spec (.of k))] in
+omit [AlgebraicGeometry.IsProper (D.subscheme ↘ AlgebraicGeometry.Spec (.of k))]
+  [AlgebraicGeometry.SmoothOfRelativeDimension 1 (D.subscheme ↘ AlgebraicGeometry.Spec (.of k))] in
 include h0 in
 /-- `Γ(C, 𝒪_C) = k` is a field. -/
 public theorem isField_sections_of_genusOne : IsField Γ(D.subscheme, ⊤) :=
@@ -119,7 +121,7 @@ public theorem isField_sections_of_genusOne : IsField Γ(D.subscheme, ⊤) :=
     (RingEquiv.ofBijective _ (bijective_globalSectionsHom _ h0)).symm.toMulEquiv
 
 /-- The additive equivalence of global sections induced by an isomorphism of modules. -/
-private def sectionsAddEquivOfIso {Y : Scheme.{u}} {M N : Y.Modules} (e : M ≅ N) :
+private def sectionsAddEquivOfIso {Y : AlgebraicGeometry.Scheme.{u}} {M N : Y.Modules} (e : M ≅ N) :
     Γ(M, ⊤) ≃+ Γ(N, ⊤) where
   toFun := e.hom.app ⊤
   invFun := e.inv.app ⊤
@@ -141,7 +143,7 @@ public theorem finrank_conormalPowSections_of_genusOne (n : ℕ) :
     one_mul] at h
   have hr := rank_eq_of_equiv_equiv (baseRingHom k D.subscheme)
     (sectionsAddEquivOfIso (φ n)).symm (bijective_globalSectionsHom _ h0)
-    fun c m => Scheme.Modules.Hom.app_smul _ _ _
+    fun c m => AlgebraicGeometry.Scheme.Modules.Hom.app_smul _ _ _
   have hf := congrArg Cardinal.toNat hr
   change Module.finrank k _ = Module.finrank Γ(D.subscheme, ⊤) (conormalPowSections D n) at hf
   rw [← hf, h]
@@ -150,7 +152,7 @@ include h0 hg φ in
 /-- **`H¹(C, Lⁿ⁺¹) = 0`**, from the vanishing of `H¹(C, 𝒪(p)^⊗ (n + 1))`. -/
 public theorem isZero_H1_conormalPow_of_genusOne (n : ℕ) :
     IsZero (((Stacks.Cohomology.sectionsFunctor D.subscheme ⊤).rightDerived 1).obj
-      ((Scheme.Modules.pullback D.subschemeι).obj (negativeTwist (D ^ (n + 1))))) := by
+      ((AlgebraicGeometry.Scheme.Modules.pullback D.subschemeι).obj (negativeTwist (D ^ (n + 1))))) := by
   have h := isZero_cohomologyOverField_pointDivisor h0 hg p hp 1 one_pos (m := n + 1)
     (by omega) (i := 1) one_pos
   have h' := IsZero.of_iso h (Stacks.FibreCohomology.cohomologyOverFieldMapIso k _ (φ n) 1)
@@ -163,8 +165,8 @@ private theorem germ_mem_maximalSmul_natTensorPow_one
     (τ : Γ(natTensorPow (pointDivisorSheaf p hp 1) 1, ⊤)) :
     ((natTensorPow (pointDivisorSheaf p hp 1) 1).presheaf.Γgerm (point p)).hom τ ∈
       Stacks.ModuleStalk.maximalSmul (natTensorPow (pointDivisorSheaf p hp 1) 1) (point p) := by
-  have := isIntegral (D.subscheme ↘ Spec (.of k)) h0
-  have := isDiscreteValuationRing_stalk (D.subscheme ↘ Spec (.of k)) h0 p hp
+  have := isIntegral (D.subscheme ↘ AlgebraicGeometry.Spec (.of k)) h0
+  have := isDiscreteValuationRing_stalk (D.subscheme ↘ AlgebraicGeometry.Spec (.of k)) h0 p hp
   have := Stacks.SectionProduct.isInvertibleModule_natTensorPow (X := D.subscheme)
     (pointDivisorSheaf p hp 1) 1
   have := nontrivial_sectionRing h0 (pointDivisorSheaf p hp 1)
@@ -199,8 +201,8 @@ private theorem exists_germ_notMem_maximalSmul_natTensorPow {m : ℕ} (hm : 2 �
     ∃ τ : Γ(natTensorPow (pointDivisorSheaf p hp 1) m, ⊤),
       ((natTensorPow (pointDivisorSheaf p hp 1) m).presheaf.Γgerm (point p)).hom τ ∉
         Stacks.ModuleStalk.maximalSmul (natTensorPow (pointDivisorSheaf p hp 1) m) (point p) := by
-  have := isIntegral (D.subscheme ↘ Spec (.of k)) h0
-  have := isDiscreteValuationRing_stalk (D.subscheme ↘ Spec (.of k)) h0 p hp
+  have := isIntegral (D.subscheme ↘ AlgebraicGeometry.Spec (.of k)) h0
+  have := isDiscreteValuationRing_stalk (D.subscheme ↘ AlgebraicGeometry.Spec (.of k)) h0 p hp
   have := Stacks.SectionProduct.isInvertibleModule_natTensorPow (X := D.subscheme)
     (pointDivisorSheaf p hp 1) m
   have := nontrivial_sectionRing h0 (pointDivisorSheaf p hp 1)
@@ -215,9 +217,9 @@ private theorem exists_germ_notMem_maximalSmul_natTensorPow {m : ℕ} (hm : 2 �
 include h0 hg φ in
 /-- **Every section of `L` vanishes at `p`.** -/
 public theorem germ_mem_maximalSmul_conormal (σ : conormalPowSections D 0) :
-    (((Scheme.Modules.pullback D.subschemeι).obj (negativeTwist (D ^ (0 + 1)))).presheaf.Γgerm
+    (((AlgebraicGeometry.Scheme.Modules.pullback D.subschemeι).obj (negativeTwist (D ^ (0 + 1)))).presheaf.Γgerm
         (point p)).hom σ ∈ Stacks.ModuleStalk.maximalSmul
-          ((Scheme.Modules.pullback D.subschemeι).obj (negativeTwist (D ^ (0 + 1)))) (point p) := by
+          ((AlgebraicGeometry.Scheme.Modules.pullback D.subschemeι).obj (negativeTwist (D ^ (0 + 1)))) (point p) := by
   rw [← Stacks.ModuleStalk.mem_maximalSmul_mapFun_iff (φ 0), Stacks.ModuleStalk.mapFun_Γgerm]
   exact germ_mem_maximalSmul_natTensorPow_one h0 hg p hp _
 
@@ -225,9 +227,9 @@ include h0 hg φ in
 /-- **`Lⁿ⁺¹` has a section not vanishing at `p`** for `n ≥ 1`. -/
 public theorem exists_germ_notMem_maximalSmul_conormal {n : ℕ} (hn : 1 ≤ n) :
     ∃ σ : conormalPowSections D n,
-      (((Scheme.Modules.pullback D.subschemeι).obj (negativeTwist (D ^ (n + 1)))).presheaf.Γgerm
+      (((AlgebraicGeometry.Scheme.Modules.pullback D.subschemeι).obj (negativeTwist (D ^ (n + 1)))).presheaf.Γgerm
         (point p)).hom σ ∉ Stacks.ModuleStalk.maximalSmul
-          ((Scheme.Modules.pullback D.subschemeι).obj (negativeTwist (D ^ (n + 1)))) (point p) := by
+          ((AlgebraicGeometry.Scheme.Modules.pullback D.subschemeι).obj (negativeTwist (D ^ (n + 1)))) (point p) := by
   obtain ⟨τ, hτ⟩ := exists_germ_notMem_maximalSmul_natTensorPow h0 hg p hp (m := n + 1) (by omega)
   refine ⟨(φ n).inv.app ⊤ τ, ?_⟩
   rw [← Stacks.ModuleStalk.mem_maximalSmul_mapFun_iff (φ n), Stacks.ModuleStalk.mapFun_Γgerm]
@@ -245,7 +247,7 @@ functions on the thickenings of `C` is a complete Noetherian local domain of Kru
 public theorem formalNeighborhoodRing_of_genusOne [IsEffectiveCartierDivisor D] :
     IsNoetherianCompleteLocalRing (formalNeighborhoodRing D) ∧
       ringKrullDim (formalNeighborhoodRing D) = 2 ∧ IsDomain (formalNeighborhoodRing D) := by
-  have := isIntegral (D.subscheme ↘ Spec (.of k)) h0
+  have := isIntegral (D.subscheme ↘ AlgebraicGeometry.Spec (.of k)) h0
   obtain ⟨V, hxV, t, ht, hVt⟩ := Stacks.CartierAffineLocal.exists_affineOpen_nonZeroDivisor D
     inferInstance (D.subschemeι.base (point p))
   have hP := ideal_le_chartPrime D V hxV (subschemeι_mem_support (point p))
@@ -279,3 +281,4 @@ end GenusOneData
 end AlgebraicGeometry.Scheme.IdealSheafData
 
 end
+end Stacks

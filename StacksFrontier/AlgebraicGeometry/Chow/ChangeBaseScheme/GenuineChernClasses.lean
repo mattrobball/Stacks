@@ -84,7 +84,7 @@ locally free of rank `r` on `X` and `ℰ'` finite locally free of rank `r` on `X
 `0 ≤ j ≤ r`. -/
 theorem baseChange_chernCap_of_iso (E : X.Modules) (r : ℕ)
     [AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} E r]
-    (E' : (pullback sX B.g : Scheme.{u}).Modules)
+    (E' : (Limits.pullback sX B.g : Scheme.{u}).Modules)
     [AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} E' r]
     (eE : E' ≅ (Scheme.Modules.pullback (pullback.fst sX B.g)).obj E)
     (k : ℤ) (j : Fin (r + 1)) (α : chowGroup B.base sX k) :
@@ -113,8 +113,8 @@ theorem baseChange_chernCap_of_iso (E : X.Modules) (r : ℕ)
   -- `𝐏(ℰ') ≅ X' ×_X 𝐏(ℰ) ≅ 𝐏(ℰ) ×_S S'` over `X'`, with `𝒪(1)` pulling back to `𝒪(1)`
   obtain ⟨e, he, ⟨eT⟩⟩ := GenuineChern.bundleBaseChangeHolds (pullback.fst sX B.g) E E' eE
   have hP := isPullback_baseChangeMorphism B sX (bundleProj E)
-  let i : (pullback (pullback.fst sX B.g) (bundleProj E) : Scheme.{u}) ≅
-      pullback (bundleProj E ≫ sX) B.g :=
+  let i : (Limits.pullback (pullback.fst sX B.g) (bundleProj E) : Scheme.{u}) ≅
+      Limits.pullback (bundleProj E ≫ sX) B.g :=
     (IsPullback.of_hasPullback _ _).flip.isoIsPullback _ _ hP
   have hi₁ : i.hom ≫ pullback.fst (bundleProj E ≫ sX) B.g =
       pullback.snd (pullback.fst sX B.g) (bundleProj E) :=
@@ -122,9 +122,9 @@ theorem baseChange_chernCap_of_iso (E : X.Modules) (r : ℕ)
   have hi₂ : i.hom ≫ baseChangeMorphism B sX (bundleProj E) =
       pullback.fst (pullback.fst sX B.g) (bundleProj E) :=
     IsPullback.isoIsPullback_hom_snd _ _ (IsPullback.of_hasPullback _ _).flip hP
-  set f' : bundle E' ⟶ pullback (bundleProj E ≫ sX) B.g := e.hom ≫ i.hom with hf'def
+  set f' : bundle E' ⟶ Limits.pullback (bundleProj E ≫ sX) B.g := e.hom ≫ i.hom with hf'def
   have hsq : f' ≫ bundleBaseChangeMorphism B sX (bundleProj E) =
-      bundleProj E' ≫ 𝟙 (pullback sX B.g : Scheme.{u}) := by
+      bundleProj E' ≫ 𝟙 (Limits.pullback sX B.g : Scheme.{u}) := by
     rw [Category.comp_id, hf'def, Category.assoc, bundleBaseChangeMorphism, hi₂, he]
   have hf' : f' ≫ pullback.snd (bundleProj E ≫ sX) B.g =
       bundleProj E' ≫ pullback.snd sX B.g := by

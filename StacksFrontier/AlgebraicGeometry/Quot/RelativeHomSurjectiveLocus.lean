@@ -41,13 +41,15 @@ inverse image under a scheme-valued point `h` is the open subspace of Stacks 09T
 * [Stacks Project, Tag 08K6](https://stacks.math.columbia.edu/tag/08K6)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace CategoryTheory.Functor
+open scoped _root_.CategoryTheory.Functor
 
 variable {C : Type*} {D₁ : Type*} {D₂ : Type*} [Category* C] [Category* D₁] [Category* D₂]
 
@@ -71,8 +73,9 @@ theorem epi_iso_hom_comp_comp_iso_hom {C : Type*} [Category* C] {X Y Z W : C} (e
 end CategoryTheory
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-! ### Surjectivity of inverse images along isomorphic base changes -/
 
@@ -86,7 +89,7 @@ theorem epi_modulePullback_map_of_comp {W W' X : AlgebraicSpaces B S hS} {a : W 
   have hb : Epi ((modulePullback B S hS b).map ((modulePullback B S hS a').map v)) :=
     Functor.map_epi _ _
   rw [← NatIso.naturality_2 (modulePullbackTriangle B S hS h) v, Functor.comp_map]
-  exact epi_iso_hom_comp_comp_iso_hom ((modulePullbackTriangle B S hS h).app M) _
+  exact CategoryTheory.epi_iso_hom_comp_comp_iso_hom ((modulePullbackTriangle B S hS h).app M) _
     ((modulePullbackTriangle B S hS h).app N).symm hb
 
 /-- Inverse images along two morphisms which differ by an isomorphism of their sources reflect
@@ -109,7 +112,7 @@ theorem epi_of_epi_modulePullback_map_of_isIso (hc : ModulePushforwardCoherence 
       (hc.modulePullbackIdIso X).symm.inv.app N = v :=
     NatIso.naturality_2 (hc.modulePullbackIdIso X).symm v
   rw [← h₂]
-  exact epi_iso_hom_comp_comp_iso_hom ((hc.modulePullbackIdIso X).symm.app M) _
+  exact CategoryTheory.epi_iso_hom_comp_comp_iso_hom ((hc.modulePullbackIdIso X).symm.app M) _
     ((hc.modulePullbackIdIso X).app N) h₁
 
 /-- **Conjugation by a comparison whose last factor is the inverse image along an isomorphism
@@ -119,8 +122,8 @@ theorem epi_of_epi_conjHom_of_isIso (hc : ModulePushforwardCoherence B S hS)
     {P₁ : C ⥤ Modules.{u, u} B S hS X.obj X.property}
     {P₂ : C ⥤ Modules.{u, u} B S hS W.obj W.property}
     (e : P₂ ≅ P₁ ⋙ modulePullback B S hS b) {M N : C} (α : P₁.obj M ⟶ P₁.obj N)
-    (h : Epi (Functor.conjHom e α)) : Epi α :=
-  epi_of_epi_modulePullback_map_of_isIso hc b α ((Functor.epi_conjHom_iff e α).1 h)
+    (h : Epi (CategoryTheory.Functor.conjHom e α)) : Epi α :=
+  epi_of_epi_modulePullback_map_of_isIso hc b α ((CategoryTheory.Functor.epi_conjHom_iff e α).1 h)
 
 /-- A morphism from a representable presheaf to `yoneda.obj T` factors through a subfunctor
 exactly when the morphism of schemes it is lies in the subfunctor. -/
@@ -194,7 +197,7 @@ def surjLocus : Subfunctor H.obj where
   obj T := {h | Epi (s.toModuleHom (s.sectionHom hc p c h))}
   map {T T'} g h hh := by
     change Epi (s.toModuleHom (s.sectionHom hc p c (H.obj.map g.unop.op h)))
-    rw [s.sectionHom_map hc p c g.unop h, s.toModuleHom_homMap, Functor.epi_conjHom_iff]
+    rw [s.sectionHom_map hc p c g.unop h, s.toModuleHom_homMap, CategoryTheory.Functor.epi_conjHom_iff]
     have : Epi (s.toModuleHom (s.sectionHom hc p c h)) := hh
     have := Functor.preservesEpimorphisms_of_adjunction
       (modulePullbackAdjunction B S hS (baseChangeMap s.f (s.sectionTestMap p g.unop h)))
@@ -263,7 +266,7 @@ theorem mem_surjLocus_of_epi {Tt : s.SchemesOver} (x : spacePointsOverObj p Tt)
     (hx : Epi (s.toModuleHom (s.pointHom hc p c x))) :
     x.val ∈ (s.surjLocus hc p c).obj (op Tt.left) := by
   rw [mem_surjLocus_iff, s.sectionHom_eq_homMap hc p c x, s.toModuleHom_homMap,
-    Functor.epi_conjHom_iff]
+    CategoryTheory.Functor.epi_conjHom_iff]
   have := Functor.preservesEpimorphisms_of_adjunction
     (modulePullbackAdjunction B S hS (baseChangeMap s.f (s.pointTestMap p x)))
   exact Functor.map_epi _ _
@@ -335,7 +338,7 @@ theorem isSurjectiveAt_sectionMapTest_iff {T T' : BigFppfOver B S hS} (h : H.obj
         (s.mapSituationTest (s.toModuleHom (s.sectionHom hc p c h)) (s.sectionTestMap p k h)) ↔
       H.obj.map k.op h ∈ (s.surjLocus hc p c).obj (op T') := by
   rw [s.isSurjectiveAt_mapSituationTest_iff, mem_surjLocus_iff, s.sectionHom_map hc p c k h,
-    s.toModuleHom_homMap, Functor.epi_conjHom_iff]
+    s.toModuleHom_homMap, CategoryTheory.Functor.epi_conjHom_iff]
 
 /-- The inverse image of the locus of surjections under a scheme-valued point is an open
 subspace: it is the open subspace of Stacks 09TP for the homomorphism of the point. -/
@@ -394,3 +397,4 @@ end HomSituation
 end AlgebraicGeometry.Space
 
 end
+end Stacks

@@ -82,15 +82,17 @@ same section, and the whiskering described above is definitional.
 * [Stacks Project, Tag 073K](https://stacks.math.columbia.edu/tag/073K)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {X Y : AlgebraicSpaces B S hS}
 
 /-- **The two chart projections of a direct image agree at the base-changed chart.**  For a
@@ -158,3 +160,4 @@ theorem moduleChartProjection_indexOfChartDiagram_eq_map_chartSetProj (f : X ⟶
 end AlgebraicGeometry.Space
 
 end
+end Stacks

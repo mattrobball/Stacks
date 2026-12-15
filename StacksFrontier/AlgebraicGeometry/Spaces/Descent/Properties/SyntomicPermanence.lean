@@ -36,20 +36,22 @@ because the unqualified names would be read in the `Space` namespace.
 * [Stacks Project, Tag 0AHD](https://stacks.math.columbia.edu/tag/0AHD)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 /-- **Stacks 0AHD**, syntomic case. In a commuting triangle `p = f ≫ q` of morphisms of
 algebraic spaces over `S` with `f` surjective and syntomic, syntomicity of `p` implies
 syntomicity of `q`. -/
 @[stacks 0AHD "syntomic case"]
 theorem isSyntomic_of_comp_surjective_isSyntomic
-    (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+    (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {X Y Z : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
     (hX : IsAlgebraicSpace B S hS X) (hY : IsAlgebraicSpace B S hS Y)
     (_hZ : IsAlgebraicSpace B S hS Z) (f : X ⟶ Y) (p : X ⟶ Z) (q : Y ⟶ Z)
@@ -57,11 +59,12 @@ theorem isSyntomic_of_comp_surjective_isSyntomic
     (hf : IsSyntomic B S hS f) (hp : IsSyntomic B S hS p) :
     IsSyntomic B S hS q := by
   refine holdsOnEveryEtaleChart_of_comp_surjective B S hS
-    (@_root_.AlgebraicGeometry.Syntomic.{u} : MorphismProperty Scheme.{u})
+    (@Syntomic.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
     (fun g r hs hg hgr => ?_) hX hY f p q hcomm hfs hf hp
-  have : Surjective g := hs
-  exact _root_.AlgebraicGeometry.syntomic_of_comp_surjective_syntomic g r hg hgr
+  have : AlgebraicGeometry.Surjective g := hs
+  exact syntomic_of_comp_surjective_syntomic g r hg hgr
 
 end AlgebraicGeometry.Space
 
 end
+end Stacks

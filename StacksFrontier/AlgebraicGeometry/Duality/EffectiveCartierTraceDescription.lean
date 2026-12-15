@@ -63,7 +63,7 @@ one visible, so that evaluation at the unit section elaborates.
 @[expose] public noncomputable section
 
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits Opposite TopologicalSpace
-open RingedSpaceModuleAdjunction
+open _root_.Stacks.RingedSpaceModuleAdjunction
 
 attribute [local instance 10000] HasDerivedCategory.standard
 
@@ -75,7 +75,7 @@ namespace Stacks.Divisors
 variable {X : Scheme.{u}} (D : X.IdealSheafData) [IsEffectiveCartierDivisor D]
 
 /-- The ambient scheme, read as a ringed site. -/
-abbrev siteOf (Y : Scheme.{u}) : RingedSite.{u, u, u} := Stacks.SheafOfModules.ringedSite Y.sheaf
+abbrev siteOf (Y : Scheme.{u}) : AlgebraicGeometry.RingedSite.{u, u, u} := Stacks.SheafOfModules.ringedSite Y.sheaf
 
 /-- The structure sheaf of a scheme placed in degree zero, as a cochain complex. -/
 abbrev structureComplexOf (Y : Scheme.{u}) :=

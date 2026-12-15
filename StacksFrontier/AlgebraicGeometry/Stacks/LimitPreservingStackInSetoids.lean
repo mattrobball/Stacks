@@ -118,18 +118,20 @@ and target at a single pair of universes and the target here is the site itself.
 * [Stacks Project, Tag 0CM6](https://stacks.math.columbia.edu/tag/0CM6)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 universe u v w t
 
 attribute [local implicit_reducible] Functor.Fiber Functor.Fiber.fiberInclusion
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
-  (𝒳 : CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS))
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
+  (𝒳 : CategoryTheory.CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS))
 
 /-- **Limit preservation on objects of the structure morphism gives descent of objects.** If the
 structure morphism `𝒳 ⟶ (Sch/S)_{fppf}` is limit preserving on objects in the sense of
@@ -159,7 +161,7 @@ private theorem descentObj_of_isLimitPreservingOnObjects
         ((BigAffineFppf.inclusion B S hS).map (c.π.app i)) (eqToHom x.property ≫
           (BigAffineFppf.inclusion B S hS).map (c.π.app i)) :=
       IsHomLift.of_fac' (𝟭 (BigFppfOver B S hS)) _ _ x.property rfl rfl
-    Functor.isFiberedInGroupoids_id.isStronglyCartesian_homLift _ _
+    CategoryTheory.Functor.isFiberedInGroupoids_id.isStronglyCartesian_homLift _ _
   obtain ⟨i', j, x', xU, δ, β, γ', hδ, hβ, hβiso, hγ'', hcomm⟩ :=
     h I D c hc i ⟨(BigAffineFppf.inclusion B S hS).obj (D.obj i), rfl⟩ x _ hγ
   have hiso : IsIso β := hβiso
@@ -222,7 +224,7 @@ restriction of a section at a stage. -/
 private theorem isLocallyOfFinitePresentation_terminal_of_isLimitPreservingOnObjects
     {F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (hF : IsAlgebraicSpace B S hS F)
     (e : StacksRepresentableCFG.EquivalenceOver
-      𝒳.val.p (presheafOfCategories (F ⋙ typeToCat)).p)
+      𝒳.val.p (CategoryTheory.presheafOfCategories (F ⋙ typeToCat)).p)
     (h : BigFppfOver.IsLimitPreservingOnObjects.{u, u, u, u, u + 1} B S hS 𝒳
       (terminalCFG B S hS) (Bicategory.InducedBicategory.mkHom (toTerminalCFG B S hS 𝒳))) :
     Space.IsLocallyOfFinitePresentation B S hS (terminal.from F) := by
@@ -253,7 +255,7 @@ finite presentation of the structure morphism is then Stacks 06CX, as
 theorem
 isRepresentableBySpaceLocallyOfFinitePresentation_of_isStackInSetoids_and_isLimitPreservingOnObjects
     (halg : IsAlgebraicStack.{u, t} B S hS 𝒳.val)
-    (h : 𝒳.val.p.IsStackInSetoids (BigFppfOver.topology B S hS) ∧
+    (h : (CategoryTheory.Functor.IsStackInSetoids 𝒳.val.p (BigFppfOver.topology B S hS)) ∧
       BigFppfOver.IsLimitPreservingOnObjects.{u, u, u, u, u + 1} B S hS 𝒳
         (terminalCFG B S hS) (Bicategory.InducedBicategory.mkHom (toTerminalCFG B S hS 𝒳))) :
     IsRepresentableBySpaceLocallyOfFinitePresentation B S hS 𝒳 :=
@@ -274,7 +276,7 @@ category of elements by `AlgebraicGeometry.Stack.isLimitPreserving_fibredCategor
 the invariance of limit preservation under equivalence over the site. Algebraicity is not used. -/
 theorem isStackInSetoids_and_isLimitPreserving_of_isRepresentableBySpaceLocallyOfFinitePresentation
     (h : IsRepresentableBySpaceLocallyOfFinitePresentation B S hS 𝒳) :
-    𝒳.val.p.IsStackInSetoids (BigFppfOver.topology B S hS) ∧
+    (CategoryTheory.Functor.IsStackInSetoids 𝒳.val.p (BigFppfOver.topology B S hS)) ∧
       Deformation.Artin.IsLimitPreserving.{u, u, u, u + 1, u} B S hS 𝒳 := by
   have hset := isStackInSetoids_of_isRepresentableByAlgebraicSpace B S hS 𝒳 h.1
   have hlim := (isLimitPreservingOnObjects_iff_isLocallyOfFinitePresentation B S hS 𝒳
@@ -303,10 +305,10 @@ systems have and the size at which the inputs of the two nontrivial implications
 theorem isStackInSetoids_isLimitPreserving_tfae
     (halg : IsAlgebraicStack.{u, t} B S hS 𝒳.val) :
     List.TFAE
-      [𝒳.val.p.IsStackInSetoids (BigFppfOver.topology B S hS) ∧
+      [(CategoryTheory.Functor.IsStackInSetoids 𝒳.val.p (BigFppfOver.topology B S hS)) ∧
           BigFppfOver.IsLimitPreservingOnObjects.{u, u, u, u, u + 1} B S hS 𝒳
             (terminalCFG B S hS) (Bicategory.InducedBicategory.mkHom (toTerminalCFG B S hS 𝒳)),
-        𝒳.val.p.IsStackInSetoids (BigFppfOver.topology B S hS) ∧
+        (CategoryTheory.Functor.IsStackInSetoids 𝒳.val.p (BigFppfOver.topology B S hS)) ∧
           Deformation.Artin.IsLimitPreserving.{u, u, u, u + 1, u} B S hS 𝒳,
         IsRepresentableBySpaceLocallyOfFinitePresentation B S hS 𝒳] := by
   tfae_have 1 → 3 := fun h =>
@@ -322,3 +324,4 @@ theorem isStackInSetoids_isLimitPreserving_tfae
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

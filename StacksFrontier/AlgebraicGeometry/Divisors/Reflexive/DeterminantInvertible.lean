@@ -89,14 +89,16 @@ proved here.
 * [Stacks Project, Tag 01CP](https://stacks.math.columbia.edu/tag/01CP)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits AlgebraicGeometry TopologicalSpace
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.AlgebraicGeometry _root_.TopologicalSpace
 open Stacks.AlgebraicGeometry.ReflexiveModules
 
 universe u
 
 namespace AlgebraicGeometry.Scheme.Modules
+open scoped _root_.AlgebraicGeometry.Scheme _root_.AlgebraicGeometry.Scheme.Modules
 
 variable {X : Scheme.{u}}
 
@@ -253,20 +255,20 @@ theorem isFiniteLocallyFreeOfRank_exteriorPower_over (F : X.Modules) (U : X.Open
     SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u}
       ((Scheme.Modules.exteriorPower F n).over U) (r.choose n) := by
   let J := Opens.grothendieckTopology (X : TopCat.{u})
-  let A := _root_.SheafOfModules.algebras J
-    (show _root_.SheafOfModules.{u} (Sheaf.toRingCat J X.sheaf) from F)
-  let B := _root_.SheafOfModules.algebras (Osharp := X.sheaf.over U) (J.over U)
-    (show _root_.SheafOfModules.{u} (Sheaf.toRingCat (J.over U) (X.sheaf.over U)) from F.over U)
+  let A := SheafOfModules.algebras J
+    (show _root_.SheafOfModules.{u} (CategoryTheory.Sheaf.toRingCat J X.sheaf) from F)
+  let B := SheafOfModules.algebras (Osharp := X.sheaf.over U) (J.over U)
+    (show _root_.SheafOfModules.{u} (CategoryTheory.Sheaf.toRingCat (J.over U) (X.sheaf.over U)) from F.over U)
   have hF' : SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u}
-      (R := Sheaf.toRingCat (J.over U) (X.sheaf.over U))
-      (show _root_.SheafOfModules.{u} (Sheaf.toRingCat (J.over U) (X.sheaf.over U)) from
+      (R := CategoryTheory.Sheaf.toRingCat (J.over U) (X.sheaf.over U))
+      (show _root_.SheafOfModules.{u} (CategoryTheory.Sheaf.toRingCat (J.over U) (X.sheaf.over U)) from
         F.over U) r := hF
   have hpow : SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u}
       (B.exteriorPower n) (r.choose n) :=
     Stacks.SheafOfModules.isFiniteLocallyFreeOfRank_exteriorPower B r n
   exact SheafOfModules.IsFiniteLocallyFreeOfRank.of_iso.{u, u, u}
     (Stacks.SheafOfModules.exteriorPowerOverIso
-      (show _root_.SheafOfModules.{u} (Sheaf.toRingCat J X.sheaf) from F) U n
+      (show _root_.SheafOfModules.{u} (CategoryTheory.Sheaf.toRingCat J X.sheaf) from F) U n
       A.exterior A.exteriorGenerator A.exterior_isExteriorAlgebra
       B.exterior B.exteriorGenerator B.exterior_isExteriorAlgebra).symm hpow
 
@@ -295,7 +297,7 @@ theorem fiberRank_reflexiveHull_eq_of_free_stalk (E : X.Modules) [E.IsFiniteType
     PresheafOfModules.instModuleCarrierStalkCommRingCatCarrierAbPresheafOpensCarrier
       (R := X.presheaf) E.val x
   let : Module.Free A Ex := hfree
-  let : Module.Finite A Ex := _root_.SheafOfModules.finite_stalk X.sheaf E x
+  let : Module.Finite A Ex := SheafOfModules.finite_stalk X.sheaf E x
   let d₁ := dualStalkEquiv E x
   let d₂ := dualStalkEquiv (dualSheaf E) x
   let eqv : Ex ≃ₗ[A] ToType ((reflexiveHull E).presheaf.stalk x) :=
@@ -321,9 +323,9 @@ power `⋀^r F` is finite locally free of rank `binom(r, r) = 1` with free stalk
 preserves the fibre rank there, so that constant is one. -/
 @[stacks 0B3T "invertibility of the determinant line bundles"]
 theorem isInvertible_reflexiveHull_exteriorPower_of_genericRank
-    (X : Scheme.{u}) [IsIntegral X] (hX : AlgebraicGeometry.IsRegular X)
+    (X : Scheme.{u}) [AlgebraicGeometry.IsIntegral X] (hX : AlgebraicGeometry.IsRegular X)
     (hXdim : topologicalKrullDim X ≤ 2)
-    (F : X.Modules) [F.IsCoherent] (r : ℕ) (U : X.Opens) (hU : ∃ x : X, x ∈ U)
+    (F : X.Modules) [(Root.SheafOfModules.IsCoherent F)] (r : ℕ) (U : X.Opens) (hU : ∃ x : X, x ∈ U)
     [SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} (F.over U) r] :
     Stacks.SheafOfModules.IsInvertible X.sheaf.obj (structureSheaf X.sheaf).property
       (Stacks.AlgebraicGeometry.ReflexiveModules.reflexiveHull
@@ -334,21 +336,21 @@ theorem isInvertible_reflexiveHull_exteriorPower_of_genericRank
       ((Scheme.Modules.exteriorPower F r).over U) 1 := by
     simpa only [Nat.choose_self] using
       Scheme.Modules.isFiniteLocallyFreeOfRank_exteriorPower_over F U r r
-  have hEcoh : _root_.SheafOfModules.IsCoherent (Scheme.Modules.exteriorPower F r) :=
+  have hEcoh : Root.SheafOfModules.IsCoherent (Scheme.Modules.exteriorPower F r) :=
     inferInstance
   have hEft : (Scheme.Modules.exteriorPower F r).IsFiniteType :=
-    _root_.SheafOfModules.IsCoherent.isFiniteType
+    Root.SheafOfModules.IsCoherent.isFiniteType
   have hEfp : (Scheme.Modules.exteriorPower F r).IsFinitePresentation :=
-    _root_.isFinitePresentation_of_isCoherent _
-  have hDcoh : _root_.SheafOfModules.IsCoherent (dualSheaf (Scheme.Modules.exteriorPower F r)) :=
+    isFinitePresentation_of_isCoherent _
+  have hDcoh : Root.SheafOfModules.IsCoherent (dualSheaf (Scheme.Modules.exteriorPower F r)) :=
     Stacks.AlgebraicGeometry.ReflexiveEquivalence.isCoherent_dualSheaf _
   have hDfp : (dualSheaf (Scheme.Modules.exteriorPower F r)).IsFinitePresentation :=
-    _root_.isFinitePresentation_of_isCoherent _
-  have hHcoh : _root_.SheafOfModules.IsCoherent
+    isFinitePresentation_of_isCoherent _
+  have hHcoh : Root.SheafOfModules.IsCoherent
       (reflexiveHull (Scheme.Modules.exteriorPower F r)) :=
     Stacks.AlgebraicGeometry.ReflexiveEquivalence.isCoherent_dualSheaf _
   have hHft : (reflexiveHull (Scheme.Modules.exteriorPower F r)).IsFiniteType :=
-    _root_.SheafOfModules.IsCoherent.isFiniteType
+    Root.SheafOfModules.IsCoherent.isFiniteType
   have hHflf : SheafOfModules.IsFiniteLocallyFree.{u, u, u} (R := X.ringCatSheaf)
       (reflexiveHull (Scheme.Modules.exteriorPower F r)) :=
     (isReflexive_iff_isFiniteLocallyFree_of_isRegular_of_dim_le_two X hX hXdim _).mp
@@ -363,3 +365,4 @@ theorem isInvertible_reflexiveHull_exteriorPower_of_genericRank
 end AlgebraicGeometry
 
 end
+end Stacks

@@ -76,7 +76,7 @@ open Limits
 /-- **A property of objects of an abelian category closed under isomorphisms and extensions and
 containing zero is closed under finite coproducts**: a binary coproduct is a binary biproduct,
 which is an extension of its two summands. -/
-theorem isClosedUnderFiniteCoproducts_of_isClosedUnderExtensions {A : Type*} [Category A]
+theorem _root_.Stacks.CategoryTheory.ObjectProperty.isClosedUnderFiniteCoproducts_of_isClosedUnderExtensions {A : Type*} [Category A]
     [Abelian A] (P : ObjectProperty A) [P.IsClosedUnderIsomorphisms] [P.ContainsZero]
     [P.IsClosedUnderExtensions] : P.IsClosedUnderFiniteCoproducts := by
   have : P.IsClosedUnderColimitsOfShape (Discrete WalkingPair) := by
@@ -156,7 +156,7 @@ theorem prop_mapBifunctor_X {C₁ C₂ A : Type*} [Category C₁] [Category C₂
     · exact absurd ((Functor.map_isZero F (hK p (by omega))).obj _) hj
   have : Finite {j // ¬ IsZero (M j)} := hfin.to_subtype
   refine Q.prop_of_iso
-    (sigmaSubtypeIsoOfIsZero M (fun j => ¬ IsZero (M j)) fun _ hj => not_not.1 hj)
+    (CategoryTheory.Limits.sigmaSubtypeIsoOfIsZero M (fun j => ¬ IsZero (M j)) fun _ hj => not_not.1 hj)
     (Q.prop_coproduct fun j => ?_)
   obtain ⟨⟨⟨p, q⟩, hpq⟩, -⟩ := j
   exact hQ p q hpq
@@ -249,7 +249,7 @@ end TensorWithSummand
 
 section Flatness
 
-variable {Y : RingedSite.{c, u, u}}
+variable {Y : AlgebraicGeometry.RingedSite.{c, u, u}}
   [HasSheafify Y.J AddCommGrpCat.{u}]
   [Y.J.WEqualsLocallyBijective AddCommGrpCat.{u}]
 
@@ -257,7 +257,7 @@ variable {Y : RingedSite.{c, u, u}}
 live in a universe of their own.  A finite free module is a finite coproduct of copies of the
 structure sheaf, which is flat, and a retract of a flat module is flat. -/
 theorem isFlat_of_isDirectSummandOfFiniteFree'
-    (F : RingedSite.Modules.{c, u, u} Y)
+    (F : AlgebraicGeometry.RingedSite.Modules.{c, u, u} Y)
     (hF : IsDirectSummandOfFiniteFree (Stacks.SheafOfModules.Tensor.ringSheaf Y.O) F) :
     AlgebraicGeometry.SheafOfModules.IsFlat.{u, c, u, u} (O := Y.O) F := by
   obtain ⟨n, i, r, hir⟩ :=
@@ -271,7 +271,7 @@ theorem isFlat_of_isDirectSummandOfFiniteFree'
 /-- **A strictly perfect complex is K-flat**, on a ringed site whose objects live in a universe of
 their own: its terms are flat and it is bounded above (Stacks 06YQ). -/
 theorem isKFlat_of_isStrictlyPerfect
-    (P : CochainComplex (RingedSite.Modules.{c, u, u} Y) ℤ)
+    (P : CochainComplex (AlgebraicGeometry.RingedSite.Modules.{c, u, u} Y) ℤ)
     (hP : IsStrictlyPerfect (Stacks.SheafOfModules.Tensor.ringSheaf Y.O) P) :
     IsKFlat Y.O P := by
   obtain ⟨r, hr⟩ := hP.bounded.bddAbove
@@ -288,9 +288,9 @@ namespace DerivedTensorProduct.OfEssentiallySmall
 
 open Stacks.DerivedTensor.ExtensionByZero.OfEssentiallySmall (restriction restrictionComplex)
 open Stacks.SheafOfModules.Tensor (tensorComplex)
-open AlgebraicGeometry.RingedSite (tensorComplexOverIso)
+open _root_.Stacks.AlgebraicGeometry.RingedSite (tensorComplexOverIso)
 
-variable (X : RingedSite.{c, u, u}) [EssentiallySmall.{u} X.C]
+variable (X : AlgebraicGeometry.RingedSite.{c, u, u}) [EssentiallySmall.{u} X.C]
   [HasSheafify X.J AddCommGrpCat.{u}]
   [X.J.WEqualsLocallyBijective AddCommGrpCat.{u}]
   [∀ U : X.C, HasSheafify (X.J.over U) AddCommGrpCat.{u}]
@@ -302,22 +302,22 @@ attribute [local instance] sliceHasSheafify sliceWEqualsLocallyBijective
 variable
   [(Stacks.SheafOfModules.Tensor.sheafTensor.{c, u, u, u, u} X.O).Additive]
   [∀ M, ((Stacks.SheafOfModules.Tensor.sheafTensor.{c, u, u, u, u} X.O).obj M).Additive]
-  [∀ (K L : CochainComplex (RingedSite.Modules.{c, u, u} X) ℤ),
+  [∀ (K L : CochainComplex (AlgebraicGeometry.RingedSite.Modules.{c, u, u} X) ℤ),
     HomologicalComplex.HasMapBifunctor K L
       (Stacks.SheafOfModules.Tensor.sheafTensor.{c, u, u, u, u} X.O) (ComplexShape.up ℤ)]
   [∀ U : X.C,
     (Stacks.SheafOfModules.Tensor.sheafTensor.{max c u, u, u, u, u} (X.over U).O).Additive]
   [∀ (U : X.C) M,
     ((Stacks.SheafOfModules.Tensor.sheafTensor.{max c u, u, u, u, u} (X.over U).O).obj M).Additive]
-  [∀ (U : X.C) (K L : CochainComplex (RingedSite.Modules.{max c u, u, u} (X.over U)) ℤ),
+  [∀ (U : X.C) (K L : CochainComplex (AlgebraicGeometry.RingedSite.Modules.{max c u, u, u} (X.over U)) ℤ),
     HomologicalComplex.HasMapBifunctor K L
       (Stacks.SheafOfModules.Tensor.sheafTensor (X.over U).O) (ComplexShape.up ℤ)]
 
 attribute [local instance] sliceTensorAdditive sliceTensorObjAdditive sliceHasMapBifunctor
 
-variable [HasDerivedCategory.{d} (RingedSite.Modules.{c, u, u} X)]
+variable [HasDerivedCategory.{d} (AlgebraicGeometry.RingedSite.Modules.{c, u, u} X)]
   [hSliceDerived : ∀ U : X.C,
-    HasDerivedCategory.{d} (RingedSite.Modules.{max c u, u, u} (X.over U))]
+    HasDerivedCategory.{d} (AlgebraicGeometry.RingedSite.Modules.{max c u, u, u} (X.over U))]
 
 attribute [local instance] sliceHasDerivedCategory
 
@@ -330,7 +330,7 @@ local instance sliceHasDerivedCategory'' (U : X.C) :
 /-- The total tensor complex `Tot(P ⊗_{O|_U} G|_U)` of a complex of `O|_U`-modules with the
 restriction of a complex of `O`-modules. -/
 abbrev restrictTensorComplex (U : X.C) (P : CochainComplex (SliceModules X U) ℤ)
-    (G : CochainComplex (RingedSite.Modules.{c, u, u} X) ℤ) :
+    (G : CochainComplex (AlgebraicGeometry.RingedSite.Modules.{c, u, u} X) ℤ) :
     CochainComplex (SliceModules X U) ℤ :=
   ((tensorComplex.{max c u, u, u} (X.O.over U)).obj P).obj ((restrictionComplex X U).obj G)
 
@@ -339,11 +339,11 @@ K-flat complex: the left comparison of `T`, the factorisation of the derived res
 the restriction of complexes (restriction being exact), and the commutation of restriction with
 the total tensor complex. -/
 def restrictDerivedTensorKFlatIso (U : X.C) (T : DerivedTensorProduct.{c, u, u, d} X)
-    (A G : CochainComplex (RingedSite.Modules.{c, u, u} X) ℤ) (hA : IsKFlat X.O A) :
-    (RingedSite.derivedRestriction.{c, u, u, d} X U).obj
+    (A G : CochainComplex (AlgebraicGeometry.RingedSite.Modules.{c, u, u} X) ℤ) (hA : IsKFlat X.O A) :
+    (AlgebraicGeometry.RingedSite.derivedRestriction.{c, u, u, d} X U).obj
         ((T.tensor.obj (DerivedCategory.Q.obj A)).obj (DerivedCategory.Q.obj G)) ≅
       DerivedCategory.Q.obj (restrictTensorComplex X U ((restrictionComplex X U).obj A) G) :=
-  (RingedSite.derivedRestriction.{c, u, u, d} X U).mapIso (T.comparisonLeft A G hA) ≪≫
+  (AlgebraicGeometry.RingedSite.derivedRestriction.{c, u, u, d} X U).mapIso (T.comparisonLeft A G hA) ≪≫
     (restriction X U).mapDerivedCategoryFactors.app
       (((tensorComplex.{c, u, u} X.O).obj A).obj G) ≪≫
     DerivedCategory.Q.mapIso (tensorComplexOverIso X U A G)
@@ -362,15 +362,15 @@ def tensorComplexIsoOfKFlat (U : X.C) (TU : DerivedTensorProduct.{max c u, u, u,
 If `E'` is a complex with class `E` and `q : P ⟶ E'|_V` is a quasi-isomorphism from a strictly
 perfect complex of `O|_V`-modules, then `(E ⊗^L_O Q(G))|_V ≅ Q(Tot(P ⊗_{O|_V} G|_V))`. -/
 def restrictDerivedTensorIsoOfModel (T : DerivedTensorProduct.{c, u, u, d} X)
-    (E : RingedSite.DerivedModules.{c, u, u, d} X)
-    (E' : CochainComplex (RingedSite.Modules.{c, u, u} X) ℤ)
+    (E : AlgebraicGeometry.RingedSite.DerivedModules.{c, u, u, d} X)
+    (E' : CochainComplex (AlgebraicGeometry.RingedSite.Modules.{c, u, u} X) ℤ)
     (eE : DerivedCategory.Q.obj E' ≅ E) (V : X.C)
     (P : CochainComplex (SheafOfModules.{u}
       ((Stacks.SheafOfModules.Tensor.ringSheaf X.O).over V)) ℤ)
     (hP : IsStrictlyPerfect ((Stacks.SheafOfModules.Tensor.ringSheaf X.O).over V) P)
     (q : P ⟶ X.restrictComplex E' V) (hq : QuasiIso q)
-    (G : CochainComplex (RingedSite.Modules.{c, u, u} X) ℤ) :
-    (RingedSite.derivedRestriction.{c, u, u, d} X V).obj
+    (G : CochainComplex (AlgebraicGeometry.RingedSite.Modules.{c, u, u} X) ℤ) :
+    (AlgebraicGeometry.RingedSite.derivedRestriction.{c, u, u, d} X V).obj
         ((T.tensor.obj E).obj (DerivedCategory.Q.obj G)) ≅
       DerivedCategory.Q.obj (restrictTensorComplex X V P G) :=
   let A := (Stacks.SheafOfModules.KFlatResolution.exists_kFlat_quasiIso_ofSize X.O E').choose
@@ -386,7 +386,7 @@ def restrictDerivedTensorIsoOfModel (T : DerivedTensorProduct.{c, u, u, d} X)
       DerivedCategory.Q.obj P :=
     asIso (DerivedCategory.Q.map ((restrictionComplex X V).map a)) ≪≫
       (asIso (DerivedCategory.Q.map q)).symm
-  (RingedSite.derivedRestriction.{c, u, u, d} X V).mapIso
+  (AlgebraicGeometry.RingedSite.derivedRestriction.{c, u, u, d} X V).mapIso
       ((T.tensor.mapIso (asIso (DerivedCategory.Q.map a) ≪≫ eE).symm).app _) ≪≫
     restrictDerivedTensorKFlatIso X V T A G hA ≪≫
     tensorComplexIsoOfKFlat X V TU _ P _
@@ -401,15 +401,15 @@ omit [EssentiallySmall.{u} X.C] [HasSheafify X.J AddCommGrpCat.{u}]
     (Stacks.SheafOfModules.Tensor.sheafTensor.{max c u, u, u, u, u} (X.over U).O).Additive]
   [∀ (U : X.C) M,
     ((Stacks.SheafOfModules.Tensor.sheafTensor.{max c u, u, u, u, u} (X.over U).O).obj M).Additive]
-  [∀ (K L : CochainComplex (RingedSite.Modules.{c, u, u} X) ℤ),
+  [∀ (K L : CochainComplex (AlgebraicGeometry.RingedSite.Modules.{c, u, u} X) ℤ),
     HomologicalComplex.HasMapBifunctor K L
       (Stacks.SheafOfModules.Tensor.sheafTensor.{c, u, u, u, u} X.O) (ComplexShape.up ℤ)]
-  [∀ (U : X.C) (K L : CochainComplex (RingedSite.Modules.{max c u, u, u} (X.over U)) ℤ),
+  [∀ (U : X.C) (K L : CochainComplex (AlgebraicGeometry.RingedSite.Modules.{max c u, u, u} (X.over U)) ℤ),
     HomologicalComplex.HasMapBifunctor K L
       (Stacks.SheafOfModules.Tensor.sheafTensor (X.over U).O) (ComplexShape.up ℤ)]
-  [HasDerivedCategory.{d} (RingedSite.Modules.{c, u, u} X)] hSliceDerived in
+  [HasDerivedCategory.{d} (AlgebraicGeometry.RingedSite.Modules.{c, u, u} X)] hSliceDerived in
 /-- **A strictly perfect model restricts along an arrow of the site.** -/
-theorem exists_model_of_map (E' : CochainComplex (RingedSite.Modules.{c, u, u} X) ℤ)
+theorem exists_model_of_map (E' : CochainComplex (AlgebraicGeometry.RingedSite.Modules.{c, u, u} X) ℤ)
     {V W : X.C} (g : W ⟶ V)
     (P : CochainComplex (SheafOfModules.{u}
       ((Stacks.SheafOfModules.Tensor.ringSheaf X.O).over V)) ℤ)
@@ -443,12 +443,12 @@ any complex of `O`-modules there is a family of objects covering the final objec
 member `V`, a strictly perfect complex `P` of `O|_V`-modules with
 `(E ⊗^L_O G)|_V ≅ Q(Tot(P ⊗_{O|_V} G|_V))`. -/
 theorem exists_coversTop_restrict_tensor_models (T : DerivedTensorProduct.{c, u, u, d} X)
-    (E : RingedSite.DerivedModules.{c, u, u, d} X)
-    (hE : X.IsPerfect E) (G : CochainComplex (RingedSite.Modules.{c, u, u} X) ℤ) :
+    (E : AlgebraicGeometry.RingedSite.DerivedModules.{c, u, u, d} X)
+    (hE : X.IsPerfect E) (G : CochainComplex (AlgebraicGeometry.RingedSite.Modules.{c, u, u} X) ℤ) :
     ∃ (K : Type (max c u)) (V : K → X.C), X.J.CoversTop V ∧
       ∀ k, ∃ P : CochainComplex (SliceModules X (V k)) ℤ,
         IsStrictlyPerfect (Stacks.SheafOfModules.Tensor.ringSheaf (X.O.over (V k))) P ∧
-        Nonempty ((RingedSite.derivedRestriction.{c, u, u, d} X (V k)).obj
+        Nonempty ((AlgebraicGeometry.RingedSite.derivedRestriction.{c, u, u, d} X (V k)).obj
             ((T.tensor.obj E).obj (DerivedCategory.Q.obj G)) ≅
           DerivedCategory.Q.obj (restrictTensorComplex X (V k) P G)) := by
   obtain ⟨E', hE', ⟨eE⟩⟩ := hE
@@ -460,17 +460,17 @@ theorem exists_coversTop_restrict_tensor_models (T : DerivedTensorProduct.{c, u,
 omit [EssentiallySmall.{u} X.C]
   [(Stacks.SheafOfModules.Tensor.sheafTensor.{c, u, u, u, u} X.O).Additive]
   [∀ M, ((Stacks.SheafOfModules.Tensor.sheafTensor.{c, u, u, u, u} X.O).obj M).Additive]
-  [∀ (K L : CochainComplex (RingedSite.Modules.{c, u, u} X) ℤ),
+  [∀ (K L : CochainComplex (AlgebraicGeometry.RingedSite.Modules.{c, u, u} X) ℤ),
     HomologicalComplex.HasMapBifunctor K L
       (Stacks.SheafOfModules.Tensor.sheafTensor.{c, u, u, u, u} X.O) (ComplexShape.up ℤ)] in
 /-- **The cohomology of an object with a local tensor model vanishes, on the member, outside the
 range of the model.**  If `K|_V ≅ Q(Tot(P ⊗ G|_V))` with `P` zero outside `[aP, bP]` and `G` zero
 outside `[aG, bG]`, then the restriction to `V` of `Hⁿ(K)` vanishes for `n` outside
 `[aP + aG, bP + bG]`. -/
-theorem isZero_restrict_homology_of_model (V : X.C) (K : RingedSite.DerivedModules.{c, u, u, d} X)
+theorem isZero_restrict_homology_of_model (V : X.C) (K : AlgebraicGeometry.RingedSite.DerivedModules.{c, u, u, d} X)
     (P : CochainComplex (SliceModules X V) ℤ)
-    (G : CochainComplex (RingedSite.Modules.{c, u, u} X) ℤ)
-    (e : (RingedSite.derivedRestriction.{c, u, u, d} X V).obj K ≅
+    (G : CochainComplex (AlgebraicGeometry.RingedSite.Modules.{c, u, u} X) ℤ)
+    (e : (AlgebraicGeometry.RingedSite.derivedRestriction.{c, u, u, d} X V).obj K ≅
       DerivedCategory.Q.obj (restrictTensorComplex X V P G))
     (aP bP aG bG : ℤ) (hP : ∀ p : ℤ, p < aP ∨ bP < p → IsZero (P.X p))
     (hG : ∀ q : ℤ, q < aG ∨ bG < q → IsZero (G.X q)) (n : ℤ) (hn : n < aP + aG ∨ bP + bG < n) :

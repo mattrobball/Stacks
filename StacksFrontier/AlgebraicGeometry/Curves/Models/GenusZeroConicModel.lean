@@ -57,8 +57,8 @@ coordinate ring homomorphisms of their integral points agree. -/
 private theorem lift_intPointOf_congr {Z : Scheme.{u}} {L : Type u} [CommRing L]
     {g g' : Spec (.of L) ⟶ Z} (hg : g = g')
     {φ φ' : MvPolynomial (Fin (1 + 1)) (ULift.{u} ℤ) →+* L} (hφ : φ = φ') (s : Fin 2)
-    (hu : IsUnit (φ (X s))) (hu' : IsUnit (φ' (X s))) :
-    pullback.lift (f := terminal.from Z) (g := terminal.from (projectiveSpaceAtUniverse.{u} 1))
+    (hu : IsUnit (φ (_root_.MvPolynomial.X s))) (hu' : IsUnit (φ' (_root_.MvPolynomial.X s))) :
+    pullback.lift (f := terminal.from Z) (g := terminal.from (AlgebraicGeometry.projectiveSpaceAtUniverse.{u} 1))
         g (intPointOf φ s hu) (terminal.hom_ext _ _) =
       pullback.lift g' (intPointOf φ' s hu') (terminal.hom_ext _ _) := by
   subst hg hφ
@@ -75,7 +75,7 @@ theorem lift_comp_scaling {L : Type u} [CommRing L] (f : K →+* L) (c : L) (a :
   have hlift : ∀ c' : L, pullback.lift (Spec.map (CommRingCat.ofHom f))
       (intPointOf (vecHom L c' 1) 1 (by rw [vecHom_X_one]; exact isUnit_one))
       (terminal.hom_ext _ _) =
-      ProjPoint.point (lineGrading K) (eval₂Hom f ![c', 1]) (X 1) (X_mem K 1) one_pos
+      ProjPoint.point (lineGrading K) (eval₂Hom f ![c', 1]) (_root_.MvPolynomial.X 1) (X_mem K 1) one_pos
         (by simp) ≫ (polynomialComparison K 1).iso.inv := by
     intro c'
     rw [point_comp_iso_inv]
@@ -89,27 +89,27 @@ theorem lift_comp_scaling {L : Type u} [CommRing L] (f : K →+* L) (c : L) (a :
       refine ProjPoint.point_congr_ringHom _ ?_ _ _ _ _ _
       rw [comp_coordinateMap_eq_vecHom]
       simp
-  have hX : (X 1 : MvPolynomial (Fin (1 + 1)) K) = matrixSubstGradedHom K 1
+  have hX : (_root_.MvPolynomial.X 1 : MvPolynomial (Fin (1 + 1)) K) = AlgebraicGeometry.matrixSubstGradedHom K 1
       (((scalingMatrix a ha)⁻¹⁻¹ : Matrix.GeneralLinearGroup (Fin 2) K) :
-        Matrix (Fin 2) (Fin 2) K) (X 1) := by
-    rw [inv_inv, matrixSubstGradedHom_X]
+        Matrix (Fin 2) (Fin 2) K) (_root_.MvPolynomial.X 1) := by
+    rw [inv_inv, AlgebraicGeometry.matrixSubstGradedHom_X]
     simp [scalingMatrix, Fin.sum_univ_two, Matrix.diagonal_apply]
-  have hring : (eval₂Hom f ![c, 1]).comp (matrixSubstGradedHom K 1
+  have hring : (eval₂Hom f ![c, 1]).comp (AlgebraicGeometry.matrixSubstGradedHom K 1
       (((scalingMatrix a ha)⁻¹⁻¹ : Matrix.GeneralLinearGroup (Fin 2) K) :
         Matrix (Fin 2) (Fin 2) K) : MvPolynomial (Fin (1 + 1)) K →+* MvPolynomial (Fin (1 + 1)) K) =
       eval₂Hom f ![f a * c, 1] := by
     rw [inv_inv]
     refine MvPolynomial.ringHom_ext (fun n => ?_) (fun i => ?_)
-    · change eval₂Hom f ![c, 1] (matrixSubstGradedHom K 1 _ (C n)) = _
-      rw [matrixSubstGradedHom_C]
+    · change eval₂Hom f ![c, 1] (AlgebraicGeometry.matrixSubstGradedHom K 1 _ (C n)) = _
+      rw [AlgebraicGeometry.matrixSubstGradedHom_C]
       simp
-    · change eval₂Hom f ![c, 1] (matrixSubstGradedHom K 1 _ (X i)) = _
-      rw [matrixSubstGradedHom_X]
+    · change eval₂Hom f ![c, 1] (AlgebraicGeometry.matrixSubstGradedHom K 1 _ (_root_.MvPolynomial.X i)) = _
+      rw [AlgebraicGeometry.matrixSubstGradedHom_X]
       fin_cases i <;> simp [scalingMatrix, Fin.sum_univ_two, Matrix.diagonal_apply]
-  rw [hlift, hlift, scaling, projectiveSpaceMatrixToAut_hom_eq, Category.assoc,
+  rw [hlift, hlift, scaling, AlgebraicGeometry.projectiveSpaceMatrixToAut_hom_eq, Category.assoc,
     Iso.inv_hom_id_assoc, ← Category.assoc]
   congr 1
-  rw [ProjPoint.point_congr _ _ hX _ ((matrixSubstGradedHom K 1 _).map_mem (X_mem _ 1)) _ _
+  rw [ProjPoint.point_congr _ _ hX _ ((AlgebraicGeometry.matrixSubstGradedHom K 1 _).map_mem (X_mem _ 1)) _ _
       (by rw [← hX]; simp), ProjPoint.point_comp_map]
   exact ProjPoint.point_congr_ringHom _ hring _ _ _ _ _
 
@@ -126,7 +126,7 @@ variable {R K : Type u} [CommRing R] [IsDomain R] [IsDiscreteValuationRing R]
 
 /-- **The parametrization `ℙ¹_K ≅ V(T₁T₂ - aT₀²)`**, `[u : v] ↦ [uv : v² : au²]`, with inverse the
 projection `[T₀ : T₁ : T₂] ↦ [T₀ : T₁]`. -/
-def paramIso {a : K} (ha : a ≠ 0) : projectiveSpaceOverRing 1 (.of K) ≅ conicScheme a where
+def paramIso {a : K} (ha : a ≠ 0) : AlgebraicGeometry.projectiveSpaceOverRing 1 (.of K) ≅ conicScheme a where
   hom := (polynomialComparison K 1).iso.hom ≫ parametrizationP ha
   inv := firstProjection a
   hom_inv_id := by rw [Category.assoc, parametrizationP_comp_firstProjection, Iso.hom_inv_id]
@@ -137,12 +137,12 @@ private theorem paramIso_inv {a : K} (ha : a ≠ 0) : (paramIso ha).inv = firstP
 
 /-- The parametrization `paramIso` commutes with the structure morphisms to `Spec K`. -/
 theorem paramIso_hom_toSpec {a : K} (ha : a ≠ 0) :
-    (paramIso ha).hom ≫ conicToSpec a = projectiveSpaceOverRing 1 (.of K) ↘ Spec (.of K) := by
+    (paramIso ha).hom ≫ conicToSpec a = AlgebraicGeometry.projectiveSpaceOverRing 1 (.of K) ↘ Spec (.of K) := by
   rw [← firstProjection_comp_structure a, ← paramIso_inv ha, Iso.hom_inv_id_assoc]
 
 /-- The conic over `K` is the generic fibre of the conic over `R`. -/
 def genFibreIso (π : R) : conicScheme (algebraMap R K π) ≅
-    pullback (conicToSpec π) (Spec.map (CommRingCat.ofHom (algebraMap R K))) :=
+    Limits.pullback (conicToSpec π) (Spec.map (CommRingCat.ofHom (algebraMap R K))) :=
   asIso (conicChange (algebraMap R K) π) ≪≫
     (isPullback_mapMap (conicEquation π) (isHomogeneous_conicEquation π)
       (algebraMap R K)).isoPullback
@@ -165,8 +165,8 @@ theorem genFibreIso_hom_snd (π : R) :
 /-- **The identification of the generic fibre of `X = V(T₁T₂ - πT₀²)` with `ℙ¹_K`**: the generic
 fibre of `X` is `V(T₁T₂ - πT₀²)` over `K`, which the parametrization `[u : v] ↦ [uv : v² : πu²]`
 identifies with `ℙ¹_K`. -/
-def conicGenericFibreIso (hπ : Irreducible π) : projectiveSpaceOverRing 1 (.of K) ≅
-    pullback (conicToSpec π) (Spec.map (CommRingCat.ofHom (algebraMap R K))) :=
+def conicGenericFibreIso (hπ : Irreducible π) : AlgebraicGeometry.projectiveSpaceOverRing 1 (.of K) ≅
+    Limits.pullback (conicToSpec π) (Spec.map (CommRingCat.ofHom (algebraMap R K))) :=
   paramIso (algebraMap_ne_zero_of_irreducible hπ) ≪≫ genFibreIso π
 
 omit [IsDiscreteValuationRing R] in
@@ -179,7 +179,7 @@ theorem conicGenericFibreIso_hom_fst (hπ : Irreducible π) :
 
 /-- **`X = V(T₁T₂ - πT₀²)` is a model of `ℙ¹_K`.** -/
 theorem isModel_conic (hπ : Irreducible π) :
-    IsModel (projectiveSpaceOverRing 1 (.of K) ↘ Spec (.of K)) (conicToSpec π)
+    IsModel (AlgebraicGeometry.projectiveSpaceOverRing 1 (.of K) ↘ Spec (.of K)) (conicToSpec π)
       (conicGenericFibreIso hπ) := by
   have := locallyOfFinitePresentation_toSpec (conicEquation π) (isHomogeneous_conicEquation π) 0
     (not_X_zero_dvd_conicEquation π)
@@ -232,9 +232,9 @@ variable {R K : Type u} [CommRing R] [IsDomain R] [IsDiscreteValuationRing R]
 
 /-- The projective line `ℙ¹_B` over a commutative ring `B` is a separated scheme. -/
 theorem isSeparated_terminal_projectiveLine (B : CommRingCat.{u}) :
-    IsSeparated (terminal.from (projectiveSpaceOverRing 1 B)) :=
-  have : IsProper (projectiveSpaceOverRing 1 B ↘ Spec B) := isProper_projectiveSpaceOver 1 _
-  isSeparated_terminal_from (projectiveSpaceOverRing 1 B ↘ Spec B)
+    IsSeparated (terminal.from (AlgebraicGeometry.projectiveSpaceOverRing 1 B)) :=
+  have : IsProper (AlgebraicGeometry.projectiveSpaceOverRing 1 B ↘ Spec B) := AlgebraicGeometry.isProper_projectiveSpaceOver 1 _
+  isSeparated_terminal_from (AlgebraicGeometry.projectiveSpaceOverRing 1 B ↘ Spec B)
 
 /-- The value of `awayEval` on `T₀/T₁` in a field. -/
 theorem awayEval_frac_field {S L : Type u} [CommRing S] [Field L] {b : S}
@@ -319,7 +319,7 @@ theorem secondProjection_eq {a : K} (ha : a ≠ 0) :
 /-- **The first projection is a morphism of models**, from `X` with its identification
 `conicGenericFibreIso` to `ℙ¹_R` with the canonical identification of its generic fibre. -/
 theorem isModelHom_firstProjection (hπ : Irreducible π) :
-    IsModelHom (conicToSpec π) (projectiveSpaceOverRing 1 (.of R) ↘ Spec (.of R))
+    IsModelHom (conicToSpec π) (AlgebraicGeometry.projectiveSpaceOverRing 1 (.of R) ↘ Spec (.of R))
       (conicGenericFibreIso (K := K) hπ) projectiveLineGenericFibreIso (firstProjection π) := by
   refine IsModelHom.of_genericFiber_fst_comp (firstProjection_comp_structure π)
     ((isModel_conic hπ).2.2.2.trans projectiveLineGenericFibreIso_hom_snd.symm) ?_
@@ -331,7 +331,7 @@ theorem isModelHom_firstProjection (hπ : Irreducible π) :
 `conicGenericFibreIso` to `ℙ¹_R` with the identification twisted by the scaling
 `[u : v] ↦ [πu : v]`. -/
 theorem isModelHom_secondProjection (hπ : Irreducible π) :
-    IsModelHom (conicToSpec π) (projectiveSpaceOverRing 1 (.of R) ↘ Spec (.of R))
+    IsModelHom (conicToSpec π) (AlgebraicGeometry.projectiveSpaceOverRing 1 (.of R) ↘ Spec (.of R))
       (conicGenericFibreIso (K := K) hπ) (twistedGenericFibreIso hπ) (secondProjection π) := by
   refine IsModelHom.of_genericFiber_fst_comp (secondProjection_comp_structure π)
     ((isModel_conic hπ).2.2.2.trans (twistedGenericFibreIso_hom_snd hπ).symm) ?_

@@ -40,7 +40,7 @@ The four derived categories are taken at independent models.
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits DerivedCategoryB
+open CategoryTheory CategoryTheory.Limits _root_.Stacks.DerivedCategoryB
 
 universe w₁ w₂ w₃ w₄
 
@@ -82,7 +82,7 @@ variable [HasDerivedCategory.{w₁} A] [HasDerivedCategory.{w₂} P.FullSubcateg
 cohomology. -/
 theorem derivedCategoryB_ι_mapDerivedCategory_obj (K : DerivedCategory P.FullSubcategory) :
     derivedCategoryB P (P.ι.mapDerivedCategory.obj K) := fun n =>
-  P.prop_of_iso ((P.ι.mapDerivedCategoryHomologyIso n).app K).symm
+  P.prop_of_iso (((CategoryTheory.Functor.mapDerivedCategoryHomologyIso P.ι n)).app K).symm
     (P.prop_ι_obj ((DerivedCategory.homologyFunctor _ n).obj K))
 
 /-- The comparison functor `D(P) ⥤ D_P(A)`: the derived functor of the exact inclusion of `P`,

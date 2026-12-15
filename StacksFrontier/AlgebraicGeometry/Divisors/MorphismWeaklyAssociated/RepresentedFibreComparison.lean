@@ -79,25 +79,27 @@ constructibility statement Stacks 0CVV follows.
 * [Stacks Project, Tag 025Y](https://stacks.math.columbia.edu/tag/025Y)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Topology
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.Topology
 
 universe u
 
 attribute [local instance] AlgebraicGeometry.BigFppfSite.hasPullbacks_schemes
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- Weak association to the pullback along a composite `e ≫ g` with `e` étale is weak association
 of the image of the point to the pullback along `g`. -/
-private theorem isWeaklyAssociatedPoint_pullback_comp_iff_of_etale {A B C : Scheme.{u}}
-    (e : A ⟶ B) [Etale e] (g : B ⟶ C) (G : C.Modules) [G.IsQuasicoherent] (t : A) :
-    Stacks.Divisors.IsWeaklyAssociatedPoint ((Scheme.Modules.pullback (e ≫ g)).obj G) t ↔
-      Stacks.Divisors.IsWeaklyAssociatedPoint ((Scheme.Modules.pullback g).obj G) (e.base t) :=
+private theorem isWeaklyAssociatedPoint_pullback_comp_iff_of_etale {A B C : AlgebraicGeometry.Scheme.{u}}
+    (e : A ⟶ B) [AlgebraicGeometry.Etale e] (g : B ⟶ C) (G : C.Modules) [G.IsQuasicoherent] (t : A) :
+    Stacks.Divisors.IsWeaklyAssociatedPoint ((AlgebraicGeometry.Scheme.Modules.pullback (e ≫ g)).obj G) t ↔
+      Stacks.Divisors.IsWeaklyAssociatedPoint ((AlgebraicGeometry.Scheme.Modules.pullback g).obj G) (e.base t) :=
   have := Stacks.Modules.isQuasicoherent_pullback g G inferInstance
   (Stacks.Divisors.isWeaklyAssociatedPoint_iff_of_iso
-    ((Scheme.Modules.pullbackComp e g).app G).symm t).trans
+    ((AlgebraicGeometry.Scheme.Modules.pullbackComp e g).app G).symm t).trans
     (isWeaklyAssociatedPoint_pullback_iff_of_etale e _ t)
 
 /-- **Stacks 0CUC for the base change along a field-valued point.** Let `f : X ⟶ Y` be a
@@ -106,51 +108,52 @@ morphism of schemes, let `G` be a quasi-coherent `𝒪_X`-module and let
 point of `X ×_Y Spec k` which is weakly associated to the pullback of `G` has its image in `X`
 in the relative weak assassin `WeakAss_{X/Y}(G)` of Stacks 05AV. -/
 theorem mem_relativeWeaklyAssociatedPoints_of_isWeaklyAssociatedPoint_pullback_fieldValued
-    {X Y : Scheme.{u}} (f : X ⟶ Y) (G : X.Modules) [G.IsQuasicoherent]
-    {k : Type u} [Field k] (h : Spec (CommRingCat.of k) ⟶ Y) (v : Y)
-    (hv : ∀ y, h y = v) (t : (Limits.pullback f h : Scheme.{u}))
+    {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y) (G : X.Modules) [G.IsQuasicoherent]
+    {k : Type u} [Field k] (h : AlgebraicGeometry.Spec (CommRingCat.of k) ⟶ Y) (v : Y)
+    (hv : ∀ y, h y = v) (t : (Limits.pullback f h : AlgebraicGeometry.Scheme.{u}))
     (ht : Stacks.Divisors.IsWeaklyAssociatedPoint
-      ((Scheme.Modules.pullback (Limits.pullback.fst f h)).obj G) t) :
+      ((AlgebraicGeometry.Scheme.Modules.pullback (Limits.pullback.fst f h)).obj G) t) :
     Limits.pullback.fst f h t ∈ relativeWeaklyAssociatedPoints f G := by
   obtain ⟨φ, hφ⟩ := exists_residueFieldHom_comp_fromSpecResidueField h v hv
   let : Algebra ↥(Y.residueField v) k := φ.hom.toAlgebra
   have hφalg : CommRingCat.ofHom (algebraMap ↥(Y.residueField v) k) = φ := rfl
   have hsq : IsPullback
-      (Limits.pullback.fst (f.fiberToSpecResidueField v) (Spec.map φ) ≫ f.fiberι v)
-      (Limits.pullback.snd (f.fiberToSpecResidueField v) (Spec.map φ)) f h := by
+      (Limits.pullback.fst (f.fiberToSpecResidueField v) (AlgebraicGeometry.Spec.map φ) ≫ f.fiberι v)
+      (Limits.pullback.snd (f.fiberToSpecResidueField v) (AlgebraicGeometry.Spec.map φ)) f h := by
     rw [← hφ]
-    exact (IsPullback.of_hasPullback (f.fiberToSpecResidueField v) (Spec.map φ)).paste_horiz
+    exact (IsPullback.of_hasPullback (f.fiberToSpecResidueField v) (AlgebraicGeometry.Spec.map φ)).paste_horiz
       (IsPullback.of_hasPullback f (Y.fromSpecResidueField v))
   set e := (IsPullback.of_hasPullback f h).isoIsPullback _ _ hsq
-  have hcomp : e.hom ≫ (Limits.pullback.fst (f.fiberToSpecResidueField v) (Spec.map φ) ≫
+  have hcomp : e.hom ≫ (Limits.pullback.fst (f.fiberToSpecResidueField v) (AlgebraicGeometry.Spec.map φ) ≫
       f.fiberι v) = Limits.pullback.fst f h :=
     (IsPullback.of_hasPullback f h).isoIsPullback_hom_fst _ _ hsq
-  have hqcfib : ((Scheme.Modules.pullback (f.fiberι v)).obj G).IsQuasicoherent :=
+  have hqcfib : ((AlgebraicGeometry.Scheme.Modules.pullback (f.fiberι v)).obj G).IsQuasicoherent :=
     Stacks.Modules.isQuasicoherent_pullback _ _ inferInstance
   have h1 : Stacks.Divisors.IsWeaklyAssociatedPoint
-      ((Scheme.Modules.pullback (Limits.pullback.fst (f.fiberToSpecResidueField v)
-        (Spec.map φ))).obj ((Scheme.Modules.pullback (f.fiberι v)).obj G)) (e.hom.base t) := by
+      ((AlgebraicGeometry.Scheme.Modules.pullback (Limits.pullback.fst (f.fiberToSpecResidueField v)
+        (AlgebraicGeometry.Spec.map φ))).obj ((AlgebraicGeometry.Scheme.Modules.pullback (f.fiberι v)).obj G)) (e.hom.base t) := by
     refine (Stacks.Divisors.isWeaklyAssociatedPoint_iff_of_iso
-      ((Scheme.Modules.pullbackComp
-        (Limits.pullback.fst (f.fiberToSpecResidueField v) (Spec.map φ))
+      ((AlgebraicGeometry.Scheme.Modules.pullbackComp
+        (Limits.pullback.fst (f.fiberToSpecResidueField v) (AlgebraicGeometry.Spec.map φ))
         (f.fiberι v)).app G) (e.hom.base t)).2 ?_
     refine (isWeaklyAssociatedPoint_pullback_comp_iff_of_etale e.hom _ G t).1 ?_
     rwa [hcomp]
   have h2 : Stacks.Divisors.IsWeaklyAssociatedPoint
-      ((Scheme.Modules.pullback (f.fiberι v)).obj G)
-      (Limits.pullback.fst (f.fiberToSpecResidueField v) (Spec.map φ) (e.hom.base t)) := by
+      ((AlgebraicGeometry.Scheme.Modules.pullback (f.fiberι v)).obj G)
+      (Limits.pullback.fst (f.fiberToSpecResidueField v) (AlgebraicGeometry.Spec.map φ) (e.hom.base t)) := by
     have h0 := isWeaklyAssociatedPoint_of_baseChange (k := ↥(Y.residueField v)) (K := k)
-      (f.fiberToSpecResidueField v) ((Scheme.Modules.pullback (f.fiberι v)).obj G)
+      (f.fiberToSpecResidueField v) ((AlgebraicGeometry.Scheme.Modules.pullback (f.fiberι v)).obj G)
     rw [hφalg] at h0
     exact h0 (e.hom.base t) _ rfl h1
   refine Set.mem_iUnion.2 ⟨v, _, h2, ?_⟩
-  rw [← Scheme.Hom.comp_apply, ← Scheme.Hom.comp_apply, hcomp]
+  rw [← AlgebraicGeometry.Scheme.Hom.comp_apply, ← AlgebraicGeometry.Scheme.Hom.comp_apply, hcomp]
 
 end AlgebraicGeometry
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
   {W V : BigFppfOver B S hS} (α : W ⟶ V)
   (p : FieldValuedPoint B S hS (yoneda.obj V))
 
@@ -260,7 +263,7 @@ noncomputable abbrev representedChartModule : ((BigFppfOver.toScheme B S hS).obj
 Zariski weak association of the chart restriction of the inverse image of `G'` on the scheme
 underlying the site fibre product. -/
 theorem isWeaklyAssociatedPoint_fibre_iff_restrictToChart
-    (hG' : G'.IsQuasicoherentOnSite)
+    (hG' : (SheafOfModules.IsQuasicoherentOnSite G'))
     (t : (BigFppfOver.toScheme B S hS).obj (representedFibreObject B S hS α p)) :
     IsWeaklyAssociatedPoint B S hS
         (fibreAtFieldValuedPoint B S hS (representedSpaceMap B S hS α) p)
@@ -274,7 +277,7 @@ theorem isWeaklyAssociatedPoint_fibre_iff_restrictToChart
           (isAlgebraicSpace_yoneda B S hS (representedFibreObject B S hS α p))
           (representedFibreModule B S hS α p G')
           (idEtaleChart B S hS (representedFibreObject B S hS α p))) t := by
-  have hqc : (representedFibreModule B S hS α p G').IsQuasicoherentOnSite :=
+  have hqc : (SheafOfModules.IsQuasicoherentOnSite (representedFibreModule B S hS α p G')) :=
     isQuasicoherentOnSite_modulePullback_of_isQuasicoherentOnSite B S hS
       (representedSpaceMap B S hS (representedFibreProjection B S hS α p)) G' hG'
   rw [isWeaklyAssociatedPoint_representedFibre_iff B S hS α p G']
@@ -282,7 +285,7 @@ theorem isWeaklyAssociatedPoint_fibre_iff_restrictToChart
     (representedFibreObject B S hS α p) (representedFibreModule B S hS α p G') t).symm
 
 /-- The Zariski chart restriction of a quasi-coherent module on the site is quasi-coherent. -/
-private theorem isQuasicoherent_representedChartModule (hG' : G'.IsQuasicoherentOnSite) :
+private theorem isQuasicoherent_representedChartModule (hG' : (SheafOfModules.IsQuasicoherentOnSite G')) :
     (representedChartModule B S hS G').IsQuasicoherent :=
   isQuasicoherent_restrictToChartScheme B S hS (schemeSpace W) G' hG' (idEtaleChart B S hS W)
 
@@ -290,7 +293,7 @@ private theorem isQuasicoherent_representedChartModule (hG' : G'.IsQuasicoherent
 inverse image of `G'` along the projection of the site fibre product is the Zariski pullback,
 along the underlying morphism of schemes, of the chart restriction of `G'`. -/
 theorem isWeaklyAssociatedPoint_restrictToChart_fibre_iff_pullback
-    (hG' : G'.IsQuasicoherentOnSite)
+    (hG' : (SheafOfModules.IsQuasicoherentOnSite G'))
     (t : (BigFppfOver.toScheme B S hS).obj (representedFibreObject B S hS α p)) :
     Stacks.Divisors.IsWeaklyAssociatedPoint
         (restrictToChart B S hS
@@ -298,7 +301,7 @@ theorem isWeaklyAssociatedPoint_restrictToChart_fibre_iff_pullback
           (representedFibreModule B S hS α p G')
           (idEtaleChart B S hS (representedFibreObject B S hS α p))) t ↔
       Stacks.Divisors.IsWeaklyAssociatedPoint
-        ((Scheme.Modules.pullback ((BigFppfOver.toScheme B S hS).map
+        ((AlgebraicGeometry.Scheme.Modules.pullback ((BigFppfOver.toScheme B S hS).map
           (representedFibreProjection B S hS α p))).obj
             (representedChartModule B S hS G')) t :=
   Stacks.Divisors.isWeaklyAssociatedPoint_iff_of_iso
@@ -316,7 +319,7 @@ weakly associated, in the Zariski sense of Stacks 056L, to the pullback of the c
 of `G'`, exactly when the point of the fibre algebraic space it names is weakly associated, in
 the sense of Stacks 0CTX, to the restriction of `G'` to that fibre. -/
 theorem isWeaklyAssociatedPoint_fibre_iff_pullback_representedChartModule
-    (hG' : G'.IsQuasicoherentOnSite)
+    (hG' : (SheafOfModules.IsQuasicoherentOnSite G'))
     (t : (BigFppfOver.toScheme B S hS).obj (representedFibreObject B S hS α p)) :
     IsWeaklyAssociatedPoint B S hS
         (fibreAtFieldValuedPoint B S hS (representedSpaceMap B S hS α) p)
@@ -326,7 +329,7 @@ theorem isWeaklyAssociatedPoint_fibre_iff_pullback_representedChartModule
           (representedFibreSpaceMap B S hS α p).hom
           ((pointsEquivScheme B S hS (representedFibreObject B S hS α p)).symm t)) ↔
       Stacks.Divisors.IsWeaklyAssociatedPoint
-        ((Scheme.Modules.pullback ((BigFppfOver.toScheme B S hS).map
+        ((AlgebraicGeometry.Scheme.Modules.pullback ((BigFppfOver.toScheme B S hS).map
           (representedFibreProjection B S hS α p))).obj
             (representedChartModule B S hS G')) t :=
   (isWeaklyAssociatedPoint_fibre_iff_restrictToChart B S hS α p G' hG' t).trans
@@ -382,16 +385,16 @@ theorem residueFibreSchemeIso_hom_comp (v : (BigFppfOver.toScheme B S hS).obj V)
 /-- Zariski weak association on the scheme underlying the site fibre product over the canonical
 representative of `v` is Zariski weak association on the scheme-theoretic fibre over `v`. -/
 theorem isWeaklyAssociatedPoint_pullback_residueFibre_iff
-    (hG' : G'.IsQuasicoherentOnSite) (v : (BigFppfOver.toScheme B S hS).obj V)
+    (hG' : (SheafOfModules.IsQuasicoherentOnSite G')) (v : (BigFppfOver.toScheme B S hS).obj V)
     (t : (BigFppfOver.toScheme B S hS).obj
       (representedFibreObject B S hS α (schemePointRepresentative B S hS V v))) :
     Stacks.Divisors.IsWeaklyAssociatedPoint
-        ((Scheme.Modules.pullback ((BigFppfOver.toScheme B S hS).map
+        ((AlgebraicGeometry.Scheme.Modules.pullback ((BigFppfOver.toScheme B S hS).map
           (representedFibreProjection B S hS α
             (schemePointRepresentative B S hS V v)))).obj
               (representedChartModule B S hS G')) t ↔
       Stacks.Divisors.IsWeaklyAssociatedPoint
-        ((Scheme.Modules.pullback (((BigFppfOver.toScheme B S hS).map α).fiberι v)).obj
+        ((AlgebraicGeometry.Scheme.Modules.pullback (((BigFppfOver.toScheme B S hS).map α).fiberι v)).obj
           (representedChartModule B S hS G'))
         ((residueFibreSchemeIso B S hS α v).hom.base t) := by
   have := isQuasicoherent_representedChartModule B S hS G' hG'
@@ -416,17 +419,17 @@ private theorem pointsMap_projection_pointsMap_representedFibreSpaceMap
 /-- A point of the scheme-theoretic relative weak assassin of the chart restriction lies in the
 relative weak assassin of Stacks 0CV0 of `G'`. -/
 theorem isRelativeWeaklyAssociatedPoint_of_mem_relativeWeaklyAssociatedPoints
-    (hG' : G'.IsQuasicoherentOnSite) (w : points B S hS (yoneda.obj W))
+    (hG' : (SheafOfModules.IsQuasicoherentOnSite G')) (w : points B S hS (yoneda.obj W))
     (hw : pointsToScheme B S hS W w ∈
-      _root_.AlgebraicGeometry.relativeWeaklyAssociatedPoints
+      AlgebraicGeometry.relativeWeaklyAssociatedPoints
         ((BigFppfOver.toScheme B S hS).map α) (representedChartModule B S hS G')) :
     IsRelativeWeaklyAssociatedPoint B S hS (representedSpaceMap B S hS α) G' w := by
   obtain ⟨v, θ, hθ, hθw⟩ := Set.mem_iUnion.1 hw
   set q := schemePointRepresentative B S hS V v
   obtain ⟨t, hti⟩ : ∃ t, (residueFibreSchemeIso B S hS α v).hom.base t = θ :=
-    ⟨_, Scheme.inv_hom_apply (residueFibreSchemeIso B S hS α v) θ⟩
+    ⟨_, AlgebraicGeometry.Scheme.inv_hom_apply (residueFibreSchemeIso B S hS α v) θ⟩
   have hzar : Stacks.Divisors.IsWeaklyAssociatedPoint
-      ((Scheme.Modules.pullback ((BigFppfOver.toScheme B S hS).map
+      ((AlgebraicGeometry.Scheme.Modules.pullback ((BigFppfOver.toScheme B S hS).map
         (representedFibreProjection B S hS α q))).obj
           (representedChartModule B S hS G')) t :=
     (isWeaklyAssociatedPoint_pullback_residueFibre_iff B S hS α G' hG' v t).2 (hti ▸ hθ)
@@ -443,7 +446,7 @@ theorem isRelativeWeaklyAssociatedPoint_of_mem_relativeWeaklyAssociatedPoints
     apply (pointsEquivScheme B S hS W).symm_apply_eq.2
     change ((BigFppfOver.toScheme B S hS).map (representedFibreProjection B S hS α q)) t =
       pointsToScheme B S hS W w
-    rw [← hθw, ← hti, ← Scheme.Hom.comp_apply,
+    rw [← hθw, ← hti, ← AlgebraicGeometry.Scheme.Hom.comp_apply,
       residueFibreSchemeIso_hom_comp B S hS α v]
   have hclass : q.class B S hS (yoneda.obj V) =
       pointsMap B S hS (yoneda.obj W) (representedSpaceMap B S hS α).hom w := by
@@ -453,7 +456,7 @@ theorem isRelativeWeaklyAssociatedPoint_of_mem_relativeWeaklyAssociatedPoints
       (pointsMap B S hS (yoneda.obj W) (yoneda.map α) w)
     rw [pointsToScheme_pointsMap_yoneda B S hS α w,
       schemePointRepresentative_point B S hS V v, ← hθw]
-    exact (((BigFppfOver.toScheme B S hS).map α).apply_fiberι v θ).symm
+    exact ((AlgebraicGeometry.Scheme.Hom.apply_fiberι ((BigFppfOver.toScheme B S hS).map α) v θ)).symm
   exact ⟨q, hclass, _, hproj, hfib⟩
 
 /-! ### The comparison, from the space side -/
@@ -461,13 +464,13 @@ theorem isRelativeWeaklyAssociatedPoint_of_mem_relativeWeaklyAssociatedPoints
 /-- A Zariski weakly associated point on the scheme underlying the site fibre product over a
 field-valued point has its image in the scheme-theoretic relative weak assassin. -/
 theorem mem_relativeWeaklyAssociatedPoints_of_isWeaklyAssociatedPoint_representedFibre
-    (hG' : G'.IsQuasicoherentOnSite)
+    (hG' : (SheafOfModules.IsQuasicoherentOnSite G'))
     (t : (BigFppfOver.toScheme B S hS).obj (representedFibreObject B S hS α p))
     (ht : Stacks.Divisors.IsWeaklyAssociatedPoint
-      ((Scheme.Modules.pullback ((BigFppfOver.toScheme B S hS).map
+      ((AlgebraicGeometry.Scheme.Modules.pullback ((BigFppfOver.toScheme B S hS).map
         (representedFibreProjection B S hS α p))).obj (representedChartModule B S hS G')) t) :
     (BigFppfOver.toScheme B S hS).map (representedFibreProjection B S hS α p) t ∈
-      _root_.AlgebraicGeometry.relativeWeaklyAssociatedPoints
+      AlgebraicGeometry.relativeWeaklyAssociatedPoints
         ((BigFppfOver.toScheme B S hS).map α) (representedChartModule B S hS G') := by
   have := isQuasicoherent_representedChartModule B S hS G' hG'
   have hsub : Subsingleton ((BigFppfOver.toScheme B S hS).obj
@@ -485,9 +488,9 @@ theorem mem_relativeWeaklyAssociatedPoints_of_isWeaklyAssociatedPoint_represente
       Limits.pullback.fst ((BigFppfOver.toScheme B S hS).map α) h :=
     (IsPullback.of_hasPullback ((BigFppfOver.toScheme B S hS).map α) h).isoIsPullback_hom_fst
       _ _ (isPullback_toScheme_representedFibre B S hS α p)
-  have hdt : d.hom.base (d.inv.base t) = t := Scheme.inv_hom_apply d t
+  have hdt : d.hom.base (d.inv.base t) = t := AlgebraicGeometry.Scheme.inv_hom_apply d t
   have h1 : Stacks.Divisors.IsWeaklyAssociatedPoint
-      ((Scheme.Modules.pullback
+      ((AlgebraicGeometry.Scheme.Modules.pullback
         (Limits.pullback.fst ((BigFppfOver.toScheme B S hS).map α) h)).obj
           (representedChartModule B S hS G')) (d.inv.base t) := by
     rw [← hdcomp]
@@ -495,7 +498,7 @@ theorem mem_relativeWeaklyAssociatedPoints_of_isWeaklyAssociatedPoint_represente
   have h2 := mem_relativeWeaklyAssociatedPoints_of_isWeaklyAssociatedPoint_pullback_fieldValued
     (k := p.carrier) ((BigFppfOver.toScheme B S hS).map α)
     (representedChartModule B S hS G') h (schemePoint B S hS V p) hv (d.inv.base t) h1
-  rwa [← hdcomp, Scheme.Hom.comp_apply, hdt] at h2
+  rwa [← hdcomp, AlgebraicGeometry.Scheme.Hom.comp_apply, hdt] at h2
 
 /-! ### The comparison of Stacks 0CV0 with Stacks 05AV for a represented morphism -/
 
@@ -506,10 +509,10 @@ lies in the relative weak assassin `WeakAss_{W/V}(G')` of Stacks 0CV0 exactly wh
 corresponding point of the scheme `W` lies in the scheme-level relative weak assassin
 `WeakAss_{W/V}(G)` of Stacks 05AV of the Zariski chart restriction `G` of `G'`. -/
 theorem isRelativeWeaklyAssociatedPoint_iff_mem_relativeWeaklyAssociatedPoints
-    (hG' : G'.IsQuasicoherentOnSite) (w : points B S hS (yoneda.obj W)) :
+    (hG' : (SheafOfModules.IsQuasicoherentOnSite G')) (w : points B S hS (yoneda.obj W)) :
     IsRelativeWeaklyAssociatedPoint B S hS (representedSpaceMap B S hS α) G' w ↔
       pointsToScheme B S hS W w ∈
-        _root_.AlgebraicGeometry.relativeWeaklyAssociatedPoints
+        AlgebraicGeometry.relativeWeaklyAssociatedPoints
           ((BigFppfOver.toScheme B S hS).map α) (representedChartModule B S hS G') := by
   refine ⟨?_, isRelativeWeaklyAssociatedPoint_of_mem_relativeWeaklyAssociatedPoints
     B S hS α G' hG' w⟩
@@ -631,18 +634,18 @@ theorem isLocallyConstructible_relativeAssassinContainmentLocus
     (hsurj : Function.Surjective (pointsMap B S hS (schemeSpace W).obj φ.hom))
     (α : W ⟶ V) (hα : φ ≫ f = schemeSpaceMap α)
     (hfX : IsLocallyOfFinitePresentation B S hS f.hom)
-    (hαqc : QuasiCompact ((BigFppfOver.toScheme B S hS).map α))
-    (hαqs : QuasiSeparated ((BigFppfOver.toScheme B S hS).map α))
-    (hF : F.IsQuasicoherentOnSite)
+    (hαqc : AlgebraicGeometry.QuasiCompact ((BigFppfOver.toScheme B S hS).map α))
+    (hαqs : AlgebraicGeometry.QuasiSeparated ((BigFppfOver.toScheme B S hS).map α))
+    (hF : (SheafOfModules.IsQuasicoherentOnSite F))
     (hGfp : (baseChangeModule B S hS F W φ.hom).IsFinitePresentation)
-    (hUqc : QuasiCompact ((chartOpenOfOpenPoints B S hS W φ U hUopen).ι ≫
+    (hUqc : AlgebraicGeometry.QuasiCompact ((chartOpenOfOpenPoints B S hS W φ U hUopen).ι ≫
       (BigFppfOver.toScheme B S hS).map α)) :
     IsLocallyConstructible (relativeAssassinContainmentLocus B S hS V f F U) := by
   obtain ⟨Uw, hUw, hUwqc⟩ : ∃ Uw : ((BigFppfOver.toScheme B S hS).obj W).Opens,
       (∀ w : points B S hS (schemeSpace W).obj,
           schemeSpacePointToScheme B S hS W w ∈ Uw ↔
             pointsMap B S hS (schemeSpace W).obj φ.hom w ∈ U) ∧
-        QuasiCompact (Uw.ι ≫ (BigFppfOver.toScheme B S hS).map α) :=
+        AlgebraicGeometry.QuasiCompact (Uw.ι ≫ (BigFppfOver.toScheme B S hS).map α) :=
     ⟨chartOpenOfOpenPoints B S hS W φ U hUopen,
       fun w => mem_chartOpenOfOpenPoints_iff B S hS W φ U hUopen w, hUqc⟩
   have := hUwqc
@@ -652,7 +655,7 @@ theorem isLocallyConstructible_relativeAssassinContainmentLocus
       hαqc, hαqs⟩
   set G' : Modules.{u, u} B S hS (yoneda.obj W) (isAlgebraicSpace_yoneda B S hS W) :=
     (modulePullback B S hS φ).obj F with hG'def
-  have hG' : G'.IsQuasicoherentOnSite :=
+  have hG' : (SheafOfModules.IsQuasicoherentOnSite G') :=
     isQuasicoherentOnSite_modulePullback_of_isQuasicoherentOnSite B S hS φ F hF
   set G : ((BigFppfOver.toScheme B S hS).obj W).Modules :=
     representedChartModule B S hS G' with hGdef
@@ -661,17 +664,17 @@ theorem isLocallyConstructible_relativeAssassinContainmentLocus
   have hAss : ∀ w : points B S hS (schemeSpace W).obj,
       IsRelativeWeaklyAssociatedPoint B S hS (schemeSpaceMap α) G' w ↔
         schemeSpacePointToScheme B S hS W w ∈
-          _root_.AlgebraicGeometry.relativeWeaklyAssociatedPoints
+          AlgebraicGeometry.relativeWeaklyAssociatedPoints
             ((BigFppfOver.toScheme B S hS).map α) G :=
     fun w => isRelativeWeaklyAssociatedPoint_iff_mem_relativeWeaklyAssociatedPoints
       B S hS α G' hG' w
   have hchart := relativeAssassinContainmentLocus_modulePullback B S hS V f F U φ hφ hsurj
   rw [← hchart, hα]
-  have hlfp : LocallyOfFinitePresentation ((BigFppfOver.toScheme B S hS).map α) := hfp.1
-  have hra : _root_.AlgebraicGeometry.relativeWeaklyAssociatedPoints
+  have hlfp : AlgebraicGeometry.LocallyOfFinitePresentation ((BigFppfOver.toScheme B S hS).map α) := hfp.1
+  have hra : AlgebraicGeometry.relativeWeaklyAssociatedPoints
         ((BigFppfOver.toScheme B S hS).map α) G =
       Stacks.Divisors.relativeAssassin ((BigFppfOver.toScheme B S hS).map α) G :=
-    _root_.AlgebraicGeometry.relativeWeaklyAssociatedPoints_eq_relativeAssassin _ G
+    relativeWeaklyAssociatedPoints_eq_relativeAssassin _ G
   have key : relativeAssassinContainmentLocus B S hS V (schemeSpaceMap α)
         ((modulePullback B S hS φ).obj F)
         (pointsMap B S hS (schemeSpace W).obj φ.hom ⁻¹' U) =
@@ -694,7 +697,7 @@ theorem isLocallyConstructible_relativeAssassinContainmentLocus
           (pointsMap B S hS (schemeSpace W).obj
             (schemeSpaceMap α).hom w) = y := by
         rw [schemeSpacePointToScheme_pointsMap B S hS α w, hw]
-        exact ((BigFppfOver.toScheme B S hS).map α).apply_fiberι y θ
+        exact (AlgebraicGeometry.Scheme.Hom.apply_fiberι ((BigFppfOver.toScheme B S hS).map α) y θ)
       have h2 := h w hrel hy
       rwa [Set.mem_preimage, ← hUw w, hw] at h2
     · intro h w hw hwy
@@ -706,7 +709,7 @@ theorem isLocallyConstructible_relativeAssassinContainmentLocus
           Stacks.Divisors.relativeAssassin ((BigFppfOver.toScheme B S hS).map α) G :=
         hra ▸ (hAss w).1 hw
       have hθass : θ ∈ Stacks.Divisors.associatedPoints
-          ((Scheme.Modules.pullback
+          ((AlgebraicGeometry.Scheme.Modules.pullback
             (((BigFppfOver.toScheme B S hS).map α).fiberι y)).obj G) :=
         (Stacks.Divisors.mem_associatedPoints_fiber_iff_mem_relativeAssassin
           ((BigFppfOver.toScheme B S hS).map α) G y θ).2 (hθ ▸ hmemra)
@@ -719,3 +722,4 @@ theorem isLocallyConstructible_relativeAssassinContainmentLocus
 end AlgebraicGeometry.Space
 
 end
+end Stacks

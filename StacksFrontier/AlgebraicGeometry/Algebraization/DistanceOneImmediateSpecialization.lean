@@ -43,9 +43,9 @@ namespace Stacks.Algebraization
 `Z`, then `r` is at distance exactly one from `Z`: the bound along an immediate specialization
 gives `δ(r) ≤ δ(s) + 1 = 1`, and `δ(r) ≠ 0` since `r ∉ Z`. -/
 public theorem distanceFunction_eq_one_of_isImmediateSpecialization_of_notMem
-    (Y : Scheme.{u}) [IsNoetherian Y] (Z : Closeds Y)
+    (Y : Scheme.{u}) [AlgebraicGeometry.IsNoetherian Y] (Z : Closeds Y)
     (hY : IrreducibleClosedsCodim.IsCatenarySpace Y) {r s : Y}
-    (hrs : IsImmediateSpecialization r s) (hs : s ∈ (Z : Set Y)) (hr : r ∉ (Z : Set Y)) :
+    (hrs : TopologicalSpace.IsImmediateSpecialization r s) (hs : s ∈ (Z : Set Y)) (hr : r ∉ (Z : Set Y)) :
     distanceFunction Y Z r = 1 := by
   have hle := distanceFunction_le_add_one_of_isImmediateSpecialization Y Z hY hrs
   rw [(distanceFunction_eq_zero_iff_mem Y Z s).2 hs, zero_add] at hle

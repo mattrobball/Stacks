@@ -83,13 +83,13 @@ universe u
 
 namespace Stacks.AlgebraicGeometry.SectionLocusAffine
 
-variable {X : Scheme.{u}} [IsIntegral X] [IsLocallyNoetherian X] [IsNormal X]
+variable {X : Scheme.{u}} [AlgebraicGeometry.IsIntegral X] [IsLocallyNoetherian X] [IsNormal X]
 
 /-! ### Two degenerate facts about a vanishing section -/
 
 /-- **A vanishing section trivializes no stalk**: its stalk map is multiplication by the zero
 germ, which is injective only in the zero ring, and the local ring of a scheme is not zero. -/
-theorem isEmpty_sectionIsomorphismLocus_of_eval_eq_zero (F : X.Modules) [F.IsCoherent]
+theorem isEmpty_sectionIsomorphismLocus_of_eval_eq_zero (F : X.Modules) [(Root.SheafOfModules.IsCoherent F)]
     (s : F.sections)
     (hs : s.eval (op (⊤ : X.Opens)) = 0) :
     IsEmpty (AlgebraicGeometry.sectionIsomorphismOpen X F s).toScheme := by
@@ -117,7 +117,7 @@ theorem isEmpty_sectionIsomorphismLocus_of_eval_eq_zero (F : X.Modules) [F.IsCoh
   exact one_ne_zero
     ((Stacks.SheafOfModules.unitStalkLinearEquiv X.toRingedSpace z.val).injective (hb.1 h1))
 
-omit [IsIntegral X] [IsLocallyNoetherian X] [IsNormal X] in
+omit [AlgebraicGeometry.IsIntegral X] [IsLocallyNoetherian X] [IsNormal X] in
 /-- **A vanishing section has vanishing first power**: the transition `𝒪_X ⟶ ℱ` out of degree `0`
 is multiplication by `s`, so it kills the unit section. -/
 theorem sectionPowStalk_one_eq_zero (F : X.Modules) (s : F.sections) (x : X)
@@ -138,11 +138,11 @@ This is the form the converse direction of [Stacks, Tag 0EBR] uses: the vertex o
 `ℱ^{[n]}_x` costs only `AlgebraicGeometry.pushforwardUnitStalkLinearEquiv`, the comparison of the
 module stalk with the ring stalk, and no quasi-compactness of `j` and no `Γ(U_x, 𝒪_{U_x})`
 enter. -/
-theorem nonempty_isStalkColimit_pushforwardStalk (F : X.Modules) [F.IsCoherent]
+theorem nonempty_isStalkColimit_pushforwardStalk (F : X.Modules) [(Root.SheafOfModules.IsCoherent F)]
     (s : F.sections) [Nonempty (AlgebraicGeometry.sectionIsomorphismOpen X F s).toScheme]
     (hF : ReflexiveModules.IsReflexive F) (x : X) :
     Nonempty (IsStalkColimit F s x
-      ↑((AlgebraicGeometry.sectionIsomorphismOpen X F s).ι.pushforwardStalk x)) := by
+      ↑((Scheme.Hom.pushforwardStalk (AlgebraicGeometry.sectionIsomorphismOpen X F s).ι x))) := by
   obtain ⟨hc⟩ := nonempty_isColimit_reflexivePowerSystemPushforwardCocone F s hF
   refine ⟨isStalkColimitOfIsColimit F s x hc _
     (pushforwardUnitStalkLinearEquiv (AlgebraicGeometry.sectionIsomorphismOpen X F s) x) ?_⟩
@@ -170,8 +170,8 @@ closed point to `x ∉ U`; so `𝔪_x Γ(U_x, 𝒪_{U_x})` is the unit ideal, an
 `exists_pos_powElt_mem_smul` extracts the positive power. -/
 @[stacks 0EBR "(1) ⇒ (2)"]
 theorem exists_pos_sectionPowStalk_mem_smul_maximalIdeal_of_isAffineHom
-    (X : Scheme.{u}) [IsIntegral X] [IsLocallyNoetherian X] [IsNormal X]
-    (F : X.Modules) [F.IsCoherent] (hF : ReflexiveModules.IsReflexive F)
+    (X : Scheme.{u}) [AlgebraicGeometry.IsIntegral X] [IsLocallyNoetherian X] [IsNormal X]
+    (F : X.Modules) [(Root.SheafOfModules.IsCoherent F)] (hF : ReflexiveModules.IsReflexive F)
     (hrank : Scheme.Modules.fiberRank F (genericPoint X) = 1) (s : F.sections)
     (hj : IsAffineHom (AlgebraicGeometry.sectionIsomorphismOpen X F s).ι)
     (x : X) (hx : x ∉ AlgebraicGeometry.sectionIsomorphismOpen X F s) :
@@ -214,8 +214,8 @@ colimit clause of [Stacks, Tag 0EBN] identifies `(j_*𝒪_U)_x` with `colim ℱ^
 the second half of the source's proof. -/
 @[stacks 0EBR "(2) ⇒ (1)"]
 theorem isAffineHom_of_forall_exists_pos_sectionPowStalk_mem_smul_maximalIdeal
-    (X : Scheme.{u}) [IsIntegral X] [IsLocallyNoetherian X] [IsNormal X]
-    (F : X.Modules) [F.IsCoherent] (hF : ReflexiveModules.IsReflexive F)
+    (X : Scheme.{u}) [AlgebraicGeometry.IsIntegral X] [IsLocallyNoetherian X] [IsNormal X]
+    (F : X.Modules) [(Root.SheafOfModules.IsCoherent F)] (hF : ReflexiveModules.IsReflexive F)
     (hrank : Scheme.Modules.fiberRank F (genericPoint X) = 1) (s : F.sections)
     (h₂ : ∀ x : X, x ∉ AlgebraicGeometry.sectionIsomorphismOpen X F s →
       ∃ n, 0 < n ∧ sectionPowStalk X F s x n ∈

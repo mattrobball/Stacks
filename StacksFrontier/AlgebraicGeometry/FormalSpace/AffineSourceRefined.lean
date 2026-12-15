@@ -19,9 +19,10 @@ relatively representable morphism of fppf sheaves to its source.
   representable and `Y` satisfies the set-theoretic condition, then so does `X`.
 -/
 
+namespace Stacks
 @[expose] public section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
@@ -82,13 +83,13 @@ theorem satisfiesSetTheoreticCondition_of_relativelyRepresentable
     (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
     {X Y : FppfSheaf B S hS} (f : X ⟶ Y)
     (hf : Functor.relativelyRepresentable
-      (Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)) f)
+      (CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)) f)
     (hY : SatisfiesSetTheoreticCondition B S hS Y) :
     SatisfiesSetTheoreticCondition B S hS X := by
   let J := BigFppfOver.topology B S hS
-  let G := Sheaf.sheafifiedYoneda J
+  let G := CategoryTheory.Sheaf.sheafifiedYoneda J
   let _ : J.Subcanonical := bigFppfOver_subcanonical B S hS
-  let eG := Sheaf.sheafifiedYonedaIsoUliftYoneda' J
+  let eG := CategoryTheory.Sheaf.sheafifiedYonedaIsoUliftYoneda' J
   obtain ⟨U, R, hU, hR, hUrep, hRrep, p, hp, q, hq⟩ := hY
   let F := sheafToPresheaf J (Type (u + 1))
   let eU : hU ≅ G.obj U :=
@@ -118,3 +119,4 @@ theorem satisfiesSetTheoreticCondition_of_relativelyRepresentable
 end AlgebraicGeometry.FormalSpace
 
 end
+end Stacks

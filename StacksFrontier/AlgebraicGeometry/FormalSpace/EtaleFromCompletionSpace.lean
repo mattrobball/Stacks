@@ -82,13 +82,15 @@ notion of étaleness apply to it unchanged.
 * [Stacks Project, Tag 01J4](https://stacks.math.columbia.edu/tag/01J4)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits TopologicalSpace
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.TopologicalSpace
 
 universe u
 
 namespace AlgebraicGeometry.FormalSpace
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] Space.pointTopology
 
@@ -101,12 +103,12 @@ restriction to an open neighbourhood of a point is étale is étale at that poin
 isomorphism, so the stalk map of the restriction and that of the morphism itself differ by an
 isomorphism; flatness, formal unramifiedness and essential finite type all respect
 isomorphisms. -/
-private theorem etaleAt_of_etale_opens_ι_comp {X Y : Scheme.{u}} (k : X ⟶ Y)
-    [LocallyOfFiniteType k] [_root_.AlgebraicGeometry.IsLocallyNoetherian Y] (V : X.Opens)
+private theorem etaleAt_of_etale_opens_ι_comp {X Y : AlgebraicGeometry.Scheme.{u}} (k : X ⟶ Y)
+    [AlgebraicGeometry.LocallyOfFiniteType k] [_root_.AlgebraicGeometry.IsLocallyNoetherian Y] (V : X.Opens)
     {x : X} (hx : x ∈ V) (h : AlgebraicGeometry.Etale (V.ι ≫ k)) :
     AlgebraicGeometry.EtaleAt k x := by
   have : _root_.AlgebraicGeometry.IsLocallyNoetherian X :=
-    LocallyOfFiniteType.isLocallyNoetherian k
+    AlgebraicGeometry.LocallyOfFiniteType.isLocallyNoetherian k
   let xV : V.toScheme := ⟨x, hx⟩
   have hV : AlgebraicGeometry.IsEtaleAt (V.ι ≫ k) xV :=
     (AlgebraicGeometry.etale_iff_forall_isEtaleAt (V.ι ≫ k)).mp h _
@@ -114,7 +116,7 @@ private theorem etaleAt_of_etale_opens_ι_comp {X Y : Scheme.{u}} (k : X ⟶ Y)
   rw [← AlgebraicGeometry.isEtaleAt_iff_etaleAt]
   change ((V.ι ≫ k).stalkMap xV).hom.Flat ∧ ((V.ι ≫ k).stalkMap xV).hom.FormallyUnramified ∧
     ((V.ι ≫ k).stalkMap xV).hom.EssFiniteType at hV
-  rw [Scheme.Hom.stalkMap_comp V.ι k xV] at hV
+  rw [AlgebraicGeometry.Scheme.Hom.stalkMap_comp V.ι k xV] at hV
   have key : ∀ {P : ∀ {R S : Type u} [CommRing R] [CommRing S] (_ : R →+* S), Prop},
       RingHom.RespectsIso @P → P ((V.ι.stalkMap xV).hom.comp (k.stalkMap x).hom) →
         P (k.stalkMap x).hom := fun hP h ↦
@@ -125,7 +127,7 @@ private theorem etaleAt_of_etale_opens_ι_comp {X Y : Scheme.{u}} (k : X ⟶ Y)
 
 /-! ### Two permanence facts for morphisms of algebraic spaces -/
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 local instance (priority := high) hasLimitsOfSize_presheaf_EtaleFromCompletionSpace :
     HasLimitsOfSize.{u, u} ((BigFppfOver B S hS)ᵒᵖ ⥤ Type u) :=
@@ -153,7 +155,7 @@ type as a morphism of algebraic spaces is locally of finite type: read the every
 condition on the square of identity charts. -/
 private theorem locallyOfFiniteType_map_of_isLocallyOfFiniteType {X Y : BigFppfOver B S hS}
     (h : X ⟶ Y) (hh : Space.IsLocallyOfFiniteType B S hS (yoneda.map h)) :
-    LocallyOfFiniteType ((BigFppfOver.toScheme B S hS).map h) :=
+    AlgebraicGeometry.LocallyOfFiniteType ((BigFppfOver.toScheme B S hS).map h) :=
   hh X Y (𝟙 _) (𝟙 _) h (Space.presheaf_etale_id B S hS X) (Space.presheaf_etale_id B S hS Y)
     (by simp)
 
@@ -313,7 +315,7 @@ theorem exists_opens_lift_openSubspaceOfPoints
       rfl
     have h2 : VP.ι (Space.pointsToScheme B S hS (Space.openSiteObject B S hS P VP) q) ∈
         (VP : Set ((BigFppfOver.toScheme B S hS).obj P)) := by
-      rw [← Scheme.Opens.range_ι VP]
+      rw [← AlgebraicGeometry.Scheme.Opens.range_ι VP]
       exact Set.mem_range_self _
     rw [hVP] at h2
     obtain ⟨n, hn, hne⟩ := h2
@@ -359,10 +361,10 @@ private theorem etaleAt_of_isEtale_restriction
     {P V : BigFppfOver B S hS} (pr : yoneda.obj P ⟶ R) (hpr : Space.IsEtale B S hS pr)
     (ψ : yoneda.obj V ⟶ U)
     (hψe : (MorphismProperty.inverseImage
-      (@AlgebraicGeometry.Etale.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf ψ)
     (α : P ⟶ V) (hcomm : yoneda.map α ≫ ψ = pr ≫ f)
-    [LocallyOfFiniteType ((BigFppfOver.toScheme B S hS).map α)]
+    [AlgebraicGeometry.LocallyOfFiniteType ((BigFppfOver.toScheme B S hS).map α)]
     [_root_.AlgebraicGeometry.IsLocallyNoetherian ((BigFppfOver.toScheme B S hS).obj V)]
     (p : Space.points B S hS (yoneda.obj P))
     (hp : Space.pointsMap B S hS (yoneda.obj P) pr p ∈ Tc) :
@@ -409,10 +411,10 @@ theorem etaleAt_of_isEtale_openComplementRestriction
     {P V : BigFppfOver B S hS} (pr : yoneda.obj P ⟶ R) (hpr : Space.IsEtale B S hS pr)
     (ψ : yoneda.obj V ⟶ U)
     (hψe : (MorphismProperty.inverseImage
-      (@AlgebraicGeometry.Etale.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf ψ)
     (α : P ⟶ V) (hcomm : yoneda.map α ≫ ψ = pr ≫ f)
-    [LocallyOfFiniteType ((BigFppfOver.toScheme B S hS).map α)]
+    [AlgebraicGeometry.LocallyOfFiniteType ((BigFppfOver.toScheme B S hS).map α)]
     [_root_.AlgebraicGeometry.IsLocallyNoetherian ((BigFppfOver.toScheme B S hS).obj V)]
     (p : Space.points B S hS (yoneda.obj P))
     (hp : Space.pointsMap B S hS (yoneda.obj P) (pr ≫ f) p ∉ T) :
@@ -444,12 +446,12 @@ be taken to have the identity for its chart of the target. The morphism of schem
 handled by the scheme case,
 `AlgebraicGeometry.FormalSpace.isEtale_of_isEtale_completionSheafMap`. -/
 theorem isEtale_of_isEtale_completionSheafMap_space
-    (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+    (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {R U : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
     (hR : IsAlgebraicSpace B S hS R) (hU : IsAlgebraicSpace B S hS U)
     (f : R ⟶ U) (T : Set (Space.points B S hS U)) (hT : IsClosed T)
     (hUnoeth : Space.HasEtaleLocalProperty B S hS U
-      (fun W : Scheme.{u} => _root_.AlgebraicGeometry.IsLocallyNoetherian W))
+      (fun W : AlgebraicGeometry.Scheme.{u} => _root_.AlgebraicGeometry.IsLocallyNoetherian W))
     (hf : Space.IsLocallyOfFiniteType B S hS f)
     (haway : Space.IsEtale B S hS (Space.openComplementRestriction B S hS f T))
     (hetale : ∃ hrep : Space.IsRepresentableByAlgebraicSpacesULift.{u + 1} B S hS
@@ -464,7 +466,7 @@ theorem isEtale_of_isEtale_completionSheafMap_space
   have hVsp := isAlgebraicSpace_yoneda B S hS V
   have hψE : Space.IsEtale B S hS ψ := (Space.isEtale_iff_presheaf_of_yoneda B S hS ψ).mpr hψe
   refine Space.isEtale_of_isEtale_pullback_snd B S hS hU f ψ hψs hψe ?_
-  have hPb : IsAlgebraicSpace B S hS (pullback f ψ) :=
+  have hPb : IsAlgebraicSpace B S hS (Limits.pullback f ψ) :=
     isAlgebraicSpace_pullback B S hS f ψ hR hVsp hU
   -- a surjective étale chart of the base change, and the morphism of the site it induces
   obtain ⟨P, π, hπs, hπe⟩ := hPb.exists_atlas
@@ -478,7 +480,7 @@ theorem isEtale_of_isEtale_completionSheafMap_space
   have hVnoeth : _root_.AlgebraicGeometry.IsLocallyNoetherian
       ((BigFppfOver.toScheme B S hS).obj V) :=
     (Space.exists_atlas_iff_forall_etale B S hS U
-      (fun W : Scheme.{u} => _root_.AlgebraicGeometry.IsLocallyNoetherian W) hU).mp
+      (fun W : AlgebraicGeometry.Scheme.{u} => _root_.AlgebraicGeometry.IsLocallyNoetherian W) hU).mp
       hUnoeth V ψ hψe
   -- the morphism of the site is locally of finite type
   have hlftα : Space.IsLocallyOfFiniteType B S hS (yoneda.map α) := by
@@ -513,7 +515,7 @@ theorem isEtale_of_isEtale_completionSheafMap_space
     have hpb := Space.isPullback_completionSheafMap_of_isPullback B S hS
       (IsPullback.of_hasPullback f ψ) T
     have hpb' : IsPullback
-        (eqToHom (congrArg (Space.completionSheaf B S hS (pullback f ψ))
+        (eqToHom (congrArg (Space.completionSheaf B S hS (Limits.pullback f ψ))
             (Space.preimage_pointsMap_eq_of_comm B S hS
               (IsPullback.of_hasPullback f ψ).w T)).symm ≫
           Space.completionSheafMap B S hS (pullback.fst f ψ)
@@ -521,7 +523,7 @@ theorem isEtale_of_isEtale_completionSheafMap_space
         (Space.completionSheafMap B S hS (pullback.snd f ψ)
           (Space.pointsMap B S hS (yoneda.obj V) ψ ⁻¹' T))
         (Space.completionSheafMap B S hS f T) (Space.completionSheafMap B S hS ψ T) :=
-      hpb.of_iso (eqToIso (congrArg (Space.completionSheaf B S hS (pullback f ψ))
+      hpb.of_iso (eqToIso (congrArg (Space.completionSheaf B S hS (Limits.pullback f ψ))
           (Space.preimage_pointsMap_eq_of_comm B S hS (IsPullback.of_hasPullback f ψ).w T)))
         (Iso.refl _) (Iso.refl _) (Iso.refl _) (by simp) (by simp) (by simp) (by simp)
     have hbcfV : BootstrapIsEtale B S hS
@@ -532,7 +534,7 @@ theorem isEtale_of_isEtale_completionSheafMap_space
     -- the completion of the chart of the base change is étale by Stacks 0GI0
     have hbcπ : BootstrapIsEtale B S hS
         (Space.completionSheafMap B S hS π
-          (Space.pointsMap B S hS (pullback f ψ) (pullback.snd f ψ) ⁻¹'
+          (Space.pointsMap B S hS (Limits.pullback f ψ) (pullback.snd f ψ) ⁻¹'
             (Space.pointsMap B S hS (yoneda.obj V) ψ ⁻¹' T))).hom :=
       isEtale_completionSheafMap B S hS (isAlgebraicSpace_yoneda B S hS P) hPb π _ hπE
     have hbccomp := bootstrapIsEtale_comp B S hS _ _ hbcπ hbcfV
@@ -544,7 +546,7 @@ theorem isEtale_of_isEtale_completionSheafMap_space
         (Space.completionSheafMap B S hS (yoneda.map α)
           (Space.pointsMap B S hS (yoneda.obj V) ψ ⁻¹' T))
         (Space.completionSheafMap B S hS π
-            (Space.pointsMap B S hS (pullback f ψ) (pullback.snd f ψ) ⁻¹'
+            (Space.pointsMap B S hS (Limits.pullback f ψ) (pullback.snd f ψ) ⁻¹'
               (Space.pointsMap B S hS (yoneda.obj V) ψ ⁻¹' T)) ≫
           Space.completionSheafMap B S hS (pullback.snd f ψ)
             (Space.pointsMap B S hS (yoneda.obj V) ψ ⁻¹' T))
@@ -558,3 +560,4 @@ theorem isEtale_of_isEtale_completionSheafMap_space
 end AlgebraicGeometry.FormalSpace
 
 end
+end Stacks

@@ -72,27 +72,29 @@ repackagings the triangle bookkeeping of Stacks 0FPV consumes.
 * [Stacks Project, Tag 014A](https://stacks.math.columbia.edu/tag/014A)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
 universe v u v' u'
 
 namespace CategoryTheory.Pretriangulated
+open scoped _root_.CategoryTheory _root_.CategoryTheory.Pretriangulated
 
-open Limits
+open _root_.CategoryTheory.Limits
 
-variable {C : Type u} [Category.{v} C] [HasZeroObject C] [HasShift C ℤ] [Preadditive C]
-  [∀ n : ℤ, (CategoryTheory.shiftFunctor C n).Additive] [Pretriangulated C]
+variable {C : Type u} [CategoryTheory.Category.{v} C] [HasZeroObject C] [CategoryTheory.HasShift C ℤ] [CategoryTheory.Preadditive C]
+  [∀ n : ℤ, (CategoryTheory.shiftFunctor C n).Additive] [CategoryTheory.Pretriangulated C]
 
 /-- **TR3 as a morphism of triangles.** A commutative square between the first two vertices of
 two distinguished triangles extends to a morphism in `Triangle C` whose first two components
 are the given ones. The third component — the source's dotted arrow — is not determined by the
 square, which is why this is an existence statement. -/
-theorem exists_triangleMorphism (T₁ T₂ : Triangle C) (hT₁ : T₁ ∈ distTriang C)
+theorem exists_triangleMorphism (T₁ T₂ : CategoryTheory.Pretriangulated.Triangle C) (hT₁ : T₁ ∈ distTriang C)
     (hT₂ : T₂ ∈ distTriang C) (a : T₁.obj₁ ⟶ T₂.obj₁) (b : T₁.obj₂ ⟶ T₂.obj₂)
     (comm : T₁.mor₁ ≫ b = a ≫ T₂.mor₁) :
     ∃ φ : T₁ ⟶ T₂, φ.hom₁ = a ∧ φ.hom₂ = b := by
-  obtain ⟨c, hc₂, hc₃⟩ := complete_distinguished_triangle_morphism _ _ hT₁ hT₂ a b comm
-  exact ⟨Triangle.homMk _ _ a b c comm hc₂ hc₃, rfl, rfl⟩
+  obtain ⟨c, hc₂, hc₃⟩ := CategoryTheory.Pretriangulated.complete_distinguished_triangle_morphism _ _ hT₁ hT₂ a b comm
+  exact ⟨CategoryTheory.Pretriangulated.Triangle.homMk _ _ a b c comm hc₂ hc₃, rfl, rfl⟩
 
 /-- **The third vertex of a distinguished triangle retracts along a pair of morphisms of
 triangles whose composite is invertible on the first two vertices.**
@@ -107,26 +109,27 @@ stacked morphisms of triangles: the composite `M ⟶ K ⟶ M` of the retraction 
 diagram has are not used: the composite need only be *invertible* on the first two vertices
 rather than the identity, and `T'` — the middle row of that diagram — need not be
 distinguished, since the five lemma is applied to the self-morphism `a ≫ b` of `T`. -/
-theorem isSplitEpi_hom₃_of_comp {T T' : Triangle C} (hT : T ∈ distTriang C)
-    (a : T ⟶ T') (b : T' ⟶ T) [IsIso (a ≫ b).hom₁]
-    [IsIso (a ≫ b).hom₂] : IsSplitEpi b.hom₃ := by
-  have h : IsIso (a.hom₃ ≫ b.hom₃) := by
-    have := isIso₃_of_isIso₁₂ (a ≫ b) hT hT inferInstance inferInstance
+theorem isSplitEpi_hom₃_of_comp {T T' : CategoryTheory.Pretriangulated.Triangle C} (hT : T ∈ distTriang C)
+    (a : T ⟶ T') (b : T' ⟶ T) [CategoryTheory.IsIso (a ≫ b).hom₁]
+    [CategoryTheory.IsIso (a ≫ b).hom₂] : CategoryTheory.IsSplitEpi b.hom₃ := by
+  have h : CategoryTheory.IsIso (a.hom₃ ≫ b.hom₃) := by
+    have := CategoryTheory.Pretriangulated.isIso₃_of_isIso₁₂ (a ≫ b) hT hT inferInstance inferInstance
     exact (show (a ≫ b).hom₃ = a.hom₃ ≫ b.hom₃ from rfl) ▸ this
-  exact IsSplitEpi.mk' ⟨inv (a.hom₃ ≫ b.hom₃) ≫ a.hom₃, by
-    rw [Category.assoc]
-    exact IsIso.inv_hom_id (a.hom₃ ≫ b.hom₃)⟩
+  exact CategoryTheory.IsSplitEpi.mk' ⟨CategoryTheory.inv (a.hom₃ ≫ b.hom₃) ≫ a.hom₃, by
+    rw [CategoryTheory.Category.assoc]
+    exact CategoryTheory.IsIso.inv_hom_id (a.hom₃ ≫ b.hom₃)⟩
 
 end CategoryTheory.Pretriangulated
 
 namespace CategoryTheory.Functor
+open scoped _root_.CategoryTheory _root_.CategoryTheory.Functor
 
-open Limits Pretriangulated ComposableArrows
+open _root_.CategoryTheory.Limits Pretriangulated _root_.CategoryTheory.Pretriangulated _root_.CategoryTheory.ComposableArrows
 
-variable {C : Type u} [Category.{v} C] {A : Type u'} [Category.{v'} A]
-  [HasZeroObject C] [HasShift C ℤ] [Preadditive C]
-  [∀ n : ℤ, (CategoryTheory.shiftFunctor C n).Additive] [Pretriangulated C]
-  [Abelian A] (H : C ⥤ A) [H.IsHomological] [H.ShiftSequence ℤ]
+variable {C : Type u} [CategoryTheory.Category.{v} C] {A : Type u'} [CategoryTheory.Category.{v'} A]
+  [HasZeroObject C] [CategoryTheory.HasShift C ℤ] [CategoryTheory.Preadditive C]
+  [∀ n : ℤ, (CategoryTheory.shiftFunctor C n).Additive] [CategoryTheory.Pretriangulated C]
+  [CategoryTheory.Abelian A] (H : C ⥤ A) [H.IsHomological] [H.ShiftSequence ℤ]
   {T T' : Triangle C} (hT : T ∈ distTriang C) (hT' : T' ∈ distTriang C) (φ : T ⟶ T')
 
 include hT hT'
@@ -139,12 +142,12 @@ The rows are the four-term stretches
 `H^{n₀}(obj₁) ⟶ H^{n₀}(obj₂) ⟶ H^{n₀}(obj₃) ⟶ H^{n₁}(obj₁)` of the two long exact sequences; the
 third square is the naturality of the connecting morphism. -/
 theorem epi_shift_map_hom₂ (n₀ n₁ : ℤ) (h : n₀ + 1 = n₁)
-    (h₁ : Epi ((H.shift n₀).map φ.hom₁)) (h₃ : Epi ((H.shift n₀).map φ.hom₃))
-    (h₁' : Mono ((H.shift n₁).map φ.hom₁)) :
-    Epi ((H.shift n₀).map φ.hom₂) := by
-  let rowT : ComposableArrows A 3 := mk₃
+    (h₁ : CategoryTheory.Epi ((H.shift n₀).map φ.hom₁)) (h₃ : CategoryTheory.Epi ((H.shift n₀).map φ.hom₃))
+    (h₁' : CategoryTheory.Mono ((H.shift n₁).map φ.hom₁)) :
+    CategoryTheory.Epi ((H.shift n₀).map φ.hom₂) := by
+  let rowT : CategoryTheory.ComposableArrows A 3 := mk₃
     ((H.shift n₀).map T.mor₁) ((H.shift n₀).map T.mor₂) (H.homologySequenceδ T n₀ n₁ h)
-  let rowT' : ComposableArrows A 3 := mk₃
+  let rowT' : CategoryTheory.ComposableArrows A 3 := mk₃
     ((H.shift n₀).map T'.mor₁) ((H.shift n₀).map T'.mor₂) (H.homologySequenceδ T' n₀ n₁ h)
   have exT : rowT.Exact :=
     exact_of_δ₀ (H.homologySequence_exact₂ T hT n₀).exact_toComposableArrows
@@ -157,14 +160,14 @@ theorem epi_shift_map_hom₂ (n₀ n₁ : ℤ) (h : n₀ + 1 = n₁)
     ((H.shift n₁).map φ.hom₁)
     (by change (H.shift n₀).map T.mor₁ ≫ (H.shift n₀).map φ.hom₂ =
           (H.shift n₀).map φ.hom₁ ≫ (H.shift n₀).map T'.mor₁
-        rw [← Functor.map_comp, ← Functor.map_comp, φ.comm₁])
+        rw [← CategoryTheory.Functor.map_comp, ← CategoryTheory.Functor.map_comp, φ.comm₁])
     (by change (H.shift n₀).map T.mor₂ ≫ (H.shift n₀).map φ.hom₃ =
           (H.shift n₀).map φ.hom₂ ≫ (H.shift n₀).map T'.mor₂
-        rw [← Functor.map_comp, ← Functor.map_comp, φ.comm₂])
+        rw [← CategoryTheory.Functor.map_comp, ← CategoryTheory.Functor.map_comp, φ.comm₂])
     (by change H.homologySequenceδ T n₀ n₁ h ≫ (H.shift n₁).map φ.hom₁ =
           (H.shift n₀).map φ.hom₃ ≫ H.homologySequenceδ T' n₀ n₁ h
         exact (H.homologySequenceδ_naturality φ n₀ n₁ h).symm)
-  exact Abelian.epi_of_epi_of_epi_of_mono ψ exT exT' h₁ h₃ h₁'
+  exact CategoryTheory.Abelian.epi_of_epi_of_epi_of_mono ψ exT exT' h₁ h₃ h₁'
 
 /-- **The five lemma in the second slot.** For a morphism `φ` of distinguished triangles and a
 homological functor `H`: if `H^{n'}(φ.hom₃)` is epic, `H^{n₀}(φ.hom₁)` and `H^{n₀}(φ.hom₃)` are
@@ -173,13 +176,13 @@ invertible and `H^{n₁}(φ.hom₁)` is monic, then `H^{n₀}(φ.hom₂)` is inv
 The rows are the five-term stretches
 `H^{n'}(obj₃) ⟶ H^{n₀}(obj₁) ⟶ H^{n₀}(obj₂) ⟶ H^{n₀}(obj₃) ⟶ H^{n₁}(obj₁)`. -/
 theorem isIso_shift_map_hom₂ (n' n₀ n₁ : ℤ) (h' : n' + 1 = n₀) (h : n₀ + 1 = n₁)
-    (h₃' : Epi ((H.shift n').map φ.hom₃)) (h₁ : IsIso ((H.shift n₀).map φ.hom₁))
-    (h₃ : IsIso ((H.shift n₀).map φ.hom₃)) (h₁' : Mono ((H.shift n₁).map φ.hom₁)) :
-    IsIso ((H.shift n₀).map φ.hom₂) := by
-  let rowT : ComposableArrows A 4 := mk₄
+    (h₃' : CategoryTheory.Epi ((H.shift n').map φ.hom₃)) (h₁ : CategoryTheory.IsIso ((H.shift n₀).map φ.hom₁))
+    (h₃ : CategoryTheory.IsIso ((H.shift n₀).map φ.hom₃)) (h₁' : CategoryTheory.Mono ((H.shift n₁).map φ.hom₁)) :
+    CategoryTheory.IsIso ((H.shift n₀).map φ.hom₂) := by
+  let rowT : CategoryTheory.ComposableArrows A 4 := mk₄
     (H.homologySequenceδ T n' n₀ h') ((H.shift n₀).map T.mor₁) ((H.shift n₀).map T.mor₂)
     (H.homologySequenceδ T n₀ n₁ h)
-  let rowT' : ComposableArrows A 4 := mk₄
+  let rowT' : CategoryTheory.ComposableArrows A 4 := mk₄
     (H.homologySequenceδ T' n' n₀ h') ((H.shift n₀).map T'.mor₁) ((H.shift n₀).map T'.mor₂)
     (H.homologySequenceδ T' n₀ n₁ h)
   have exT : rowT.Exact :=
@@ -198,14 +201,14 @@ theorem isIso_shift_map_hom₂ (n' n₀ n₁ : ℤ) (h' : n' + 1 = n₀) (h : n�
         exact (H.homologySequenceδ_naturality φ n' n₀ h').symm)
     (by change (H.shift n₀).map T.mor₁ ≫ (H.shift n₀).map φ.hom₂ =
           (H.shift n₀).map φ.hom₁ ≫ (H.shift n₀).map T'.mor₁
-        rw [← Functor.map_comp, ← Functor.map_comp, φ.comm₁])
+        rw [← CategoryTheory.Functor.map_comp, ← CategoryTheory.Functor.map_comp, φ.comm₁])
     (by change (H.shift n₀).map T.mor₂ ≫ (H.shift n₀).map φ.hom₃ =
           (H.shift n₀).map φ.hom₂ ≫ (H.shift n₀).map T'.mor₂
-        rw [← Functor.map_comp, ← Functor.map_comp, φ.comm₂])
+        rw [← CategoryTheory.Functor.map_comp, ← CategoryTheory.Functor.map_comp, φ.comm₂])
     (by change H.homologySequenceδ T n₀ n₁ h ≫ (H.shift n₁).map φ.hom₁ =
           (H.shift n₀).map φ.hom₃ ≫ H.homologySequenceδ T' n₀ n₁ h
         exact (H.homologySequenceδ_naturality φ n₀ n₁ h).symm)
-  exact Abelian.isIso_of_epi_of_isIso_of_isIso_of_mono exT exT' ψ h₃' h₁ h₃ h₁'
+  exact CategoryTheory.Abelian.isIso_of_epi_of_isIso_of_isIso_of_mono exT exT' ψ h₃' h₁ h₃ h₁'
 
 /-- **The diagram chase of the proof of the first assertion of Stacks 0FPV.** Let `φ` be a
 morphism of distinguished triangles whose first component is invertible on cohomology in every
@@ -220,35 +223,35 @@ the one `CategoryTheory.Pretriangulated.isSplitEpi_hom₃_of_comp` produces; the
 `m - 1` holds because both third vertices are the cones of approximations in degree `m`. -/
 @[sga "6 I 1.4.2" "(i) ⇒ (ii)"]
 theorem isIso_shift_map_hom₂_of_isZero_obj₃ (m : ℤ)
-    (h₁ : ∀ n : ℤ, IsIso ((H.shift n).map φ.hom₁))
+    (h₁ : ∀ n : ℤ, CategoryTheory.IsIso ((H.shift n).map φ.hom₁))
     (hz : ∀ n : ℤ, m ≤ n → IsZero ((H.shift n).obj T.obj₃))
     (hz' : ∀ n : ℤ, m ≤ n → IsZero ((H.shift n).obj T'.obj₃))
-    (hepi : Epi ((H.shift (m - 1)).map φ.hom₃)) :
-    (∀ n : ℤ, m ≤ n → IsIso ((H.shift n).map φ.hom₂)) ∧
-      Epi ((H.shift (m - 1)).map φ.hom₂) := by
-  have hiso₃ : ∀ n : ℤ, m ≤ n → IsIso ((H.shift n).map φ.hom₃) := by
+    (hepi : CategoryTheory.Epi ((H.shift (m - 1)).map φ.hom₃)) :
+    (∀ n : ℤ, m ≤ n → CategoryTheory.IsIso ((H.shift n).map φ.hom₂)) ∧
+      CategoryTheory.Epi ((H.shift (m - 1)).map φ.hom₂) := by
+  have hiso₃ : ∀ n : ℤ, m ≤ n → CategoryTheory.IsIso ((H.shift n).map φ.hom₃) := by
     intro n hn
     have heq : (H.shift n).map φ.hom₃ = ((hz n hn).iso (hz' n hn)).hom :=
       (hz n hn).eq_of_src _ _
     rw [heq]
     infer_instance
   refine ⟨fun n hn => ?_, ?_⟩
-  · have h₃' : Epi ((H.shift (n - 1)).map φ.hom₃) := by
+  · have h₃' : CategoryTheory.Epi ((H.shift (n - 1)).map φ.hom₃) := by
       rcases eq_or_lt_of_le hn with rfl | hlt
       · simpa using hepi
       · have := hiso₃ (n - 1) (by omega)
         infer_instance
     have := h₁ n
     have := hiso₃ n hn
-    have : Mono ((H.shift (n + 1)).map φ.hom₁) := by
+    have : CategoryTheory.Mono ((H.shift (n + 1)).map φ.hom₁) := by
       have := h₁ (n + 1)
       infer_instance
     exact isIso_shift_map_hom₂ H hT hT' φ (n - 1) n (n + 1) (by omega) rfl h₃'
       inferInstance inferInstance this
-  · have he₁ : Epi ((H.shift (m - 1)).map φ.hom₁) := by
+  · have he₁ : CategoryTheory.Epi ((H.shift (m - 1)).map φ.hom₁) := by
       have := h₁ (m - 1)
       infer_instance
-    have hm₁ : Mono ((H.shift m).map φ.hom₁) := by
+    have hm₁ : CategoryTheory.Mono ((H.shift m).map φ.hom₁) := by
       have := h₁ m
       infer_instance
     exact epi_shift_map_hom₂ H hT hT' φ (m - 1) m (by omega) he₁ hepi hm₁
@@ -256,3 +259,4 @@ theorem isIso_shift_map_hom₂_of_isZero_obj₃ (m : ℤ)
 end CategoryTheory.Functor
 
 end
+end Stacks

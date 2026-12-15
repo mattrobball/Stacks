@@ -77,7 +77,7 @@ bijection from `𝓘(U)` onto `𝓘'(Z ∩ U)`.
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry Opposite TopologicalSpace
-  RingedSpaceModuleAdjunction
+  _root_.Stacks.RingedSpaceModuleAdjunction
 
 universe u
 
@@ -90,28 +90,28 @@ locally Noetherian scheme of dimension at most one is again reduced, locally Noe
 dimension at most one, hence Cohen–Macaulay. -/
 @[ega "IV 5.7.8" "more general"]
 theorem isCohenMacaulay_subscheme [IsLocallyNoetherian X] (hdim : topologicalKrullDim X ≤ 1)
-    (C : X.IdealSheafData) [IsReduced C.subscheme] : IsCohenMacaulay C.subscheme :=
+    (C : X.IdealSheafData) [AlgebraicGeometry.IsReduced C.subscheme] : AlgebraicGeometry.IsCohenMacaulay C.subscheme :=
   have := LocallyOfFiniteType.isLocallyNoetherian C.subschemeι
-  isCohenMacaulay_of_isReduced_of_topologicalKrullDim_le_one C.subscheme
+  AlgebraicGeometry.isCohenMacaulay_of_isReduced_of_topologicalKrullDim_le_one C.subscheme
     ((C.subschemeι.isClosedEmbedding.isInducing.topologicalKrullDim_le).trans hdim)
 
 /-- **The closure of the complement of a closed subscheme of a reduced curve is Cohen–Macaulay.**
 It is the scheme-theoretic image of a reduced scheme, hence reduced. -/
-theorem isCohenMacaulay_complementaryCurve [IsLocallyNoetherian X] [IsReduced X]
+theorem isCohenMacaulay_complementaryCurve [IsLocallyNoetherian X] [AlgebraicGeometry.IsReduced X]
     (hdim : topologicalKrullDim X ≤ 1) (C : X.IdealSheafData) :
-    IsCohenMacaulay (complementaryCurve C) :=
-  isCohenMacaulay_subscheme hdim (complementaryCurveIdeal C)
+    AlgebraicGeometry.IsCohenMacaulay (AlgebraicGeometry.complementaryCurve C) :=
+  isCohenMacaulay_subscheme hdim (AlgebraicGeometry.complementaryCurveIdeal C)
 
 /-- **[Stacks, Tag 0E34] (2), for the ideal sheaf of `Y`.** On a reduced scheme, the ideal sheaf
 of a closed subscheme `C` is the direct image of the ideal sheaf of the intersection
 `C ⊔ complementaryCurveIdeal C` inside the closure of the complement: over every affine open,
 restriction to the closure of the complement maps `C(U)` bijectively onto that ideal. -/
-theorem bijOn_ideal_complementaryCurve [IsReduced X] (C : X.IdealSheafData)
+theorem bijOn_ideal_complementaryCurve [AlgebraicGeometry.IsReduced X] (C : X.IdealSheafData)
     (U : X.affineOpens) :
-    Set.BijOn ((complementaryCurveIdeal C).subschemeι.app U.val) (C.ideal U)
+    Set.BijOn ((AlgebraicGeometry.complementaryCurveIdeal C).subschemeι.app U.val) (C.ideal U)
       ((Scheme.IdealSheafData.inclusion
-          (le_sup_right : complementaryCurveIdeal C ≤ C ⊔ complementaryCurveIdeal C)).ker.ideal
-        ⟨(complementaryCurveIdeal C).subschemeι ⁻¹ᵁ U.val, U.property.preimage _⟩) :=
+          (le_sup_right : AlgebraicGeometry.complementaryCurveIdeal C ≤ C ⊔ AlgebraicGeometry.complementaryCurveIdeal C)).ker.ideal
+        ⟨(AlgebraicGeometry.complementaryCurveIdeal C).subschemeι ⁻¹ᵁ U.val, U.property.preimage _⟩) :=
   Stacks.ClosedImmersion.bijOn_subschemeι_app_ideal_ker_inclusion
     (inf_complementaryCurveIdeal_eq_bot C) le_sup_left le_sup_right le_rfl U
 
@@ -119,11 +119,11 @@ theorem bijOn_ideal_complementaryCurve [IsReduced X] (C : X.IdealSheafData)
 of the closure of the complement of a closed subscheme `C` is the direct image of the ideal sheaf
 of the intersection `C ⊔ complementaryCurveIdeal C` inside `C`: over every affine open,
 restriction to `C` maps it bijectively onto that ideal. -/
-theorem bijOn_complementaryCurveIdeal_subscheme [IsReduced X] (C : X.IdealSheafData)
+theorem bijOn_complementaryCurveIdeal_subscheme [AlgebraicGeometry.IsReduced X] (C : X.IdealSheafData)
     (U : X.affineOpens) :
-    Set.BijOn (C.subschemeι.app U.val) ((complementaryCurveIdeal C).ideal U)
+    Set.BijOn (C.subschemeι.app U.val) ((AlgebraicGeometry.complementaryCurveIdeal C).ideal U)
       ((Scheme.IdealSheafData.inclusion
-          (le_sup_left : C ≤ C ⊔ complementaryCurveIdeal C)).ker.ideal
+          (le_sup_left : C ≤ C ⊔ AlgebraicGeometry.complementaryCurveIdeal C)).ker.ideal
         ⟨C.subschemeι ⁻¹ᵁ U.val, U.property.preimage _⟩) :=
   Stacks.ClosedImmersion.bijOn_subschemeι_app_ideal_ker_inclusion
     ((inf_comm _ _).trans (inf_complementaryCurveIdeal_eq_bot C)) le_sup_right le_sup_left
@@ -179,7 +179,7 @@ theorem evaluationAtOne_app_injective (i : Y ⟶ X) [IsClosedImmersion i] (L : X
 /-- Evaluation at one `i_* 𝓗om(𝒪_Y, L) ⟶ L` is a monomorphism of `𝒪_X`-modules. -/
 instance mono_evaluationAtOne (i : Y ⟶ X) [IsClosedImmersion i] (L : X.Modules) :
     Mono (evaluationAtOne i L) :=
-  Scheme.Modules.mono_of_mono_sheafOfModules _
+  AlgebraicGeometry.Scheme.Modules.mono_of_mono_sheafOfModules _
     (SheafOfModules.mono_of_sectionwise_injective _ fun U =>
       evaluationAtOne_app_injective i L U.unop)
 
@@ -195,10 +195,10 @@ open Stacks.AlgebraicGeometry.IdealPower Stacks.AlgebraicGeometry.IdealPowerComp
 /-- On a reduced scheme, a function killed by restriction to the closed subscheme cut out by `C`
 annihilates every function in the ideal of the closure of the complement of `C`: the first does
 not vanish only off `C`, the second only on `C`. -/
-theorem mul_eq_zero_of_app_eq_zero_of_mem_complementaryCurveIdeal [IsReduced X]
+theorem mul_eq_zero_of_app_eq_zero_of_mem_complementaryCurveIdeal [AlgebraicGeometry.IsReduced X]
     (C : X.IdealSheafData) [QuasiCompact (Scheme.Opens.ι C.support.compl)]
     {U : X.Opens} {a : Γ(X, U)} (ha : C.subschemeι.app U a = 0) (V : X.affineOpens)
-    (hVU : V.val ≤ U) {b : Γ(X, V.val)} (hb : b ∈ (complementaryCurveIdeal C).ideal V) :
+    (hVU : V.val ≤ U) {b : Γ(X, V.val)} (hb : b ∈ (AlgebraicGeometry.complementaryCurveIdeal C).ideal V) :
     X.presheaf.map (homOfLE hVU).op a * b = 0 := by
   refine eq_zero_of_basicOpen_eq_bot _ ?_
   rw [Scheme.basicOpen_mul, Scheme.basicOpen_res]
@@ -214,17 +214,17 @@ theorem mul_eq_zero_of_app_eq_zero_of_mem_complementaryCurveIdeal [IsReduced X]
 
 /-- On a reduced scheme, the subsheaf `𝓙 · L`, for `𝓙` the ideal of the closure of the complement
 of `C`, is annihilated by the ideal of `C`. -/
-theorem smul_eq_zero_of_mem_idealPowerMultiple_complementaryCurveIdeal [IsReduced X]
+theorem smul_eq_zero_of_mem_idealPowerMultiple_complementaryCurveIdeal [AlgebraicGeometry.IsReduced X]
     (C : X.IdealSheafData) [QuasiCompact (Scheme.Opens.ι C.support.compl)] (L : X.Modules)
     [L.IsQuasicoherent] (U : X.Opens) (a : Γ(X, U)) (ha : C.subschemeι.app U a = 0)
-    (m : Γ(L, U)) (hm : m ∈ (idealPowerMultiple (complementaryCurveIdeal C) 1 L).obj (op U)) :
+    (m : Γ(L, U)) (hm : m ∈ (idealPowerMultiple (AlgebraicGeometry.complementaryCurveIdeal C) 1 L).obj (op U)) :
     a • m = 0 := by
-  refine Scheme.Modules.eq_zero_of_locally_affine L (a • m) fun V hVU => ?_
-  have hmV : L.presheaf.map (homOfLE hVU).op m ∈ (complementaryCurveIdeal C).ideal V •
+  refine AlgebraicGeometry.Scheme.Modules.eq_zero_of_locally_affine L (a • m) fun V hVU => ?_
+  have hmV : L.presheaf.map (homOfLE hVU).op m ∈ (AlgebraicGeometry.complementaryCurveIdeal C).ideal V •
       (⊤ : Submodule Γ(X, V.val) Γ(L, V.val)) := by
-    rw [← pow_one ((complementaryCurveIdeal C).ideal V),
-      ← obj_idealPowerMultiple (complementaryCurveIdeal C) 1 L V]
-    exact (idealPowerMultiple (complementaryCurveIdeal C) 1 L).toSubmodule.map
+    rw [← pow_one ((AlgebraicGeometry.complementaryCurveIdeal C).ideal V),
+      ← obj_idealPowerMultiple (AlgebraicGeometry.complementaryCurveIdeal C) 1 L V]
+    exact (idealPowerMultiple (AlgebraicGeometry.complementaryCurveIdeal C) 1 L).toSubmodule.map
       (homOfLE hVU).op hm
   rw [Scheme.Modules.map_smul]
   refine Submodule.smul_induction_on hmV (fun b hb n _ => ?_) (fun n n' hn hn' => ?_)
@@ -237,11 +237,11 @@ out by `C` and a quasi-coherent `L` locally isomorphic to `𝒪_X`, the image of
 `i_* 𝓗om(𝒪_C, L) ⟶ L` is the subsheaf `𝓙 · L`, where `𝓙` is the ideal of the closure of the
 complement of `C`. Locally `L` is `𝒪_X`, the image is the annihilator of `C` and `𝓙` is that
 annihilator (`Stacks.Curves.complementaryCurveIdeal_ideal_eq_annihilator`). -/
-theorem rangeSubmodule_evaluationAtOne_eq [IsReduced X] (C : X.IdealSheafData)
+theorem rangeSubmodule_evaluationAtOne_eq [AlgebraicGeometry.IsReduced X] (C : X.IdealSheafData)
     [QuasiCompact (Scheme.Opens.ι C.support.compl)] (L : X.Modules) [L.IsQuasicoherent]
     [AlgebraicGeometry.SheafOfModules.OnSpace.IsInvertible L] :
-    Scheme.Modules.rangeSubmodule (evaluationAtOne C.subschemeι L) =
-      idealPowerMultiple (complementaryCurveIdeal C) 1 L := by
+    AlgebraicGeometry.Scheme.Modules.rangeSubmodule (evaluationAtOne C.subschemeι L) =
+      idealPowerMultiple (AlgebraicGeometry.complementaryCurveIdeal C) 1 L := by
   refine le_antisymm (submodule_le_of_locallyTrivial _ _ fun T eT W hW => ?_)
     (Stacks.Algebraization.submodule_le_of_affine _ _ fun W => ?_)
   · rintro _ ⟨t₀, rfl⟩
@@ -251,7 +251,7 @@ theorem rangeSubmodule_evaluationAtOne_eq [IsReduced X] (C : X.IdealSheafData)
         L), W.val) := t₀
     set s := (evaluationAtOne C.subschemeι L).app W.val t
     rw [obj_idealPowerMultiple, pow_one]
-    have key : trivSections eT hW s ∈ (complementaryCurveIdeal C).ideal W := by
+    have key : trivSections eT hW s ∈ (AlgebraicGeometry.complementaryCurveIdeal C).ideal W := by
       rw [complementaryCurveIdeal_ideal_eq_annihilator, Submodule.mem_annihilator]
       intro a ha
       have ha' : C.subschemeι.app W.val a = 0 := by
@@ -262,11 +262,11 @@ theorem rangeSubmodule_evaluationAtOne_eq [IsReduced X] (C : X.IdealSheafData)
           (M := (Stacks.ClosedImmersion.closedQuotientOfClosedImmersion
             C.subschemeι).sheafHomExactSupport.obj L) ha' t, map_zero] at h
       rw [smul_eq_mul, mul_comm, ← smul_eq_mul, ← LinearEquiv.map_smul, h1, map_zero]
-    exact (mem_smul_top_iff eT hW _ s).2 key
+    exact (LocallyTrivial.mem_smul_top_iff eT hW _ s).2 key
   · intro s hs
     exact (mem_range_evaluationAtOne_iff C.subschemeι L W.val s).2 fun W' hW' a ha =>
         smul_eq_zero_of_mem_idealPowerMultiple_complementaryCurveIdeal C L W' a ha _
-        ((idealPowerMultiple (complementaryCurveIdeal C) 1 L).toSubmodule.map
+        ((idealPowerMultiple (AlgebraicGeometry.complementaryCurveIdeal C) 1 L).toSubmodule.map
           (homOfLE hW').op hs)
 
 end IdealMultiple
@@ -287,7 +287,7 @@ sheaf of `Y` is the subsheaf `𝓙 ω_X`, for `𝓙` the ideal of the closure of
 by [Stacks, Tag 0E33] it is `𝓗om(i_*𝒪_Y, ω_X)`, which evaluation at one identifies with the
 sections of `ω_X` annihilated by the ideal of `Y`, and that subsheaf is `𝓙 ω_X`
 (`Stacks.Curves.rangeSubmodule_evaluationAtOne_eq`). -/
-theorem nonempty_pushforward_dualizingSheafOverField_iso [IsReduced X]
+theorem nonempty_pushforward_dualizingSheafOverField_iso [AlgebraicGeometry.IsReduced X]
     (hdim : topologicalKrullDim X ≤ (1 : WithBot ℕ∞)) (C : X.IdealSheafData)
     [QuasiCompact (Scheme.Opens.ι C.support.compl)]
     [(Stacks.Duality.dualizingSheafOverField f).IsQuasicoherent]
@@ -295,11 +295,11 @@ theorem nonempty_pushforward_dualizingSheafOverField_iso [IsReduced X]
       (Stacks.Duality.dualizingSheafOverField f)] :
     Nonempty ((Scheme.Modules.pushforward C.subschemeι).obj
         (Stacks.Duality.dualizingSheafOverField (C.subschemeι ≫ f)) ≅
-      (idealPowerMultiple (complementaryCurveIdeal C) 1
+      (idealPowerMultiple (AlgebraicGeometry.complementaryCurveIdeal C) 1
         (Stacks.Duality.dualizingSheafOverField f)).toSheafOfModules) :=
   ⟨(Scheme.Modules.pushforward C.subschemeι).mapIso
       (Stacks.Duality.dualizingSheafOverFieldClosedImmersionIso f C.subschemeι hdim) ≪≫
-    Scheme.Modules.rangeSubmoduleIso
+    AlgebraicGeometry.Scheme.Modules.rangeSubmoduleIso
       (evaluationAtOne C.subschemeι (Stacks.Duality.dualizingSheafOverField f)) ≪≫
     eqToIso (by
       rw [rangeSubmodule_evaluationAtOne_eq C (Stacks.Duality.dualizingSheafOverField f)])⟩
@@ -329,7 +329,7 @@ private theorem mem_idealPowerMultiple_one_iff (M : X.Modules) [M.IsQuasicoheren
     s ∈ (Stacks.Algebraization.idealPowerMultiple I 1 M).obj (op V.val) ↔
       trivSections eT hVT s ∈ I.ideal V := by
   rw [algebraization_idealPowerMultiple_eq, obj_idealPowerMultiple, pow_one]
-  exact mem_smul_top_iff eT hVT _ s
+  exact LocallyTrivial.mem_smul_top_iff eT hVT _ s
 
 /-- **Disjoint ideals have disjoint multiples of a locally trivial module.** If `I ⊓ J = ⊥`, a
 section of `L` lying in both `I L` and `J L` is zero: on an affine open where `L ≅ 𝒪_X` it is a
@@ -338,7 +338,7 @@ theorem eq_zero_of_mem_idealPowerMultiple_of_mem {I J : X.IdealSheafData} (hbot 
     {U : X.Opens} (s : Γ(L, U))
     (hI : s ∈ (Stacks.Algebraization.idealPowerMultiple I 1 L).obj (op U))
     (hJ : s ∈ (Stacks.Algebraization.idealPowerMultiple J 1 L).obj (op U)) : s = 0 := by
-  refine Scheme.Modules.eq_zero_of_locally L (IsTrivializingAffine L)
+  refine AlgebraicGeometry.Scheme.Modules.eq_zero_of_locally L (IsTrivializingAffine L)
     (fun x U hx => exists_trivializing_affine x U hx) s ?_
   rintro V ⟨T, eT, hVT⟩ hVU
   have h1 := (Stacks.Algebraization.idealPowerMultiple I 1 L).toSubmodule.map (homOfLE hVU).op hI
@@ -349,7 +349,7 @@ theorem eq_zero_of_mem_idealPowerMultiple_of_mem {I J : X.IdealSheafData} (hbot 
   rw [hbot] at h3
   exact (LinearEquiv.map_eq_zero_iff _).1 h3
 
-omit [SheafOfModules.OnSpace.IsInvertible L] in
+omit [AlgebraicGeometry.SheafOfModules.OnSpace.IsInvertible L] in
 /-- Over an affine open on which `L` is trivial, a section of `(I ⊔ J) L` is a sum of a section of
 `I L` and one of `J L`. -/
 theorem mem_sup_of_mem_idealPowerMultiple_sup (I J : X.IdealSheafData) (V : X.affineOpens)
@@ -373,15 +373,15 @@ open AlgebraicGeometry.SheafOfModules.Submodule in
 /-- **`I L` and `J L` meet in zero** when `I ⊓ J = ⊥`: two maps into them with the same composite
 into `L` vanish. -/
 theorem idealPowerMultiple_disjoint {I J : X.IdealSheafData} (hbot : I ⊓ J = ⊥) {T : X.Modules}
-    (x : T ⟶ (Stacks.Algebraization.idealPowerMultiple I 1 L).asModules)
-    (y : T ⟶ (Stacks.Algebraization.idealPowerMultiple J 1 L).asModules)
-    (h : x ≫ (Stacks.Algebraization.idealPowerMultiple I 1 L).ιModules =
-      y ≫ (Stacks.Algebraization.idealPowerMultiple J 1 L).ιModules) :
+    (x : T ⟶ (asModules (Stacks.Algebraization.idealPowerMultiple I 1 L)))
+    (y : T ⟶ (asModules (Stacks.Algebraization.idealPowerMultiple J 1 L)))
+    (h : x ≫ (AlgebraicGeometry.SheafOfModules.Submodule.ιModules (Stacks.Algebraization.idealPowerMultiple I 1 L)) =
+      y ≫ (AlgebraicGeometry.SheafOfModules.Submodule.ιModules (Stacks.Algebraization.idealPowerMultiple J 1 L))) :
     x = 0 := by
   refine Scheme.Modules.hom_ext _ _ fun U => ?_
   ext t
-  have hxy : ((x ≫ (Stacks.Algebraization.idealPowerMultiple I 1 L).ιModules).app U) t =
-      ((y ≫ (Stacks.Algebraization.idealPowerMultiple J 1 L).ιModules).app U) t := by rw [h]
+  have hxy : ((x ≫ (AlgebraicGeometry.SheafOfModules.Submodule.ιModules (Stacks.Algebraization.idealPowerMultiple I 1 L))).app U) t =
+      ((y ≫ (AlgebraicGeometry.SheafOfModules.Submodule.ιModules (Stacks.Algebraization.idealPowerMultiple J 1 L))).app U) t := by rw [h]
   simp only [Scheme.Modules.Hom.comp_app, ConcreteCategory.comp_apply] at hxy
   have h0 := eq_zero_of_mem_idealPowerMultiple_of_mem L hbot _
     (mem_of_ιModules_app _ U (x.app U t)) (hxy ▸ mem_of_ιModules_app _ U (y.app U t))
@@ -391,9 +391,9 @@ theorem idealPowerMultiple_disjoint {I J : X.IdealSheafData} (hbot : I ⊓ J = �
 
 /-- The inclusion `I L ⟶ K L` for `I ≤ K`, as a morphism of `𝒪_X`-modules. -/
 noncomputable abbrev idealMultipleHomOfLE {I K : X.IdealSheafData} (h : I ≤ K) :
-    (Stacks.Algebraization.idealPowerMultiple I 1 L).asModules ⟶
-      (Stacks.Algebraization.idealPowerMultiple K 1 L).asModules :=
-  SheafOfModules.Submodule.homOfLE ((Stacks.Algebraization.idealPowerMultiple_le_iff I 1 L _).2
+    (AlgebraicGeometry.SheafOfModules.Submodule.asModules (Stacks.Algebraization.idealPowerMultiple I 1 L)) ⟶
+      (AlgebraicGeometry.SheafOfModules.Submodule.asModules (Stacks.Algebraization.idealPowerMultiple K 1 L)) :=
+  Root.SheafOfModules.Submodule.homOfLE ((Stacks.Algebraization.idealPowerMultiple_le_iff I 1 L _).2
     fun U => (Submodule.smul_mono_left
         (pow_le_pow_left' (Scheme.IdealSheafData.le_def.mp h U) 1)).trans
       ((Stacks.Algebraization.idealPowerMultiple_le_iff K 1 L _).1 le_rfl U))
@@ -409,12 +409,12 @@ theorem epi_desc_idealMultipleHomOfLE (I J : X.IdealSheafData) :
   refine ⟨V.val, hVU, hxV, ?_⟩
   obtain ⟨a, ha, b, hb, hab⟩ := mem_sup_of_mem_idealPowerMultiple_sup L I J V hV _
     (mem_of_ιModules_app _ V.val
-      ((Stacks.Algebraization.idealPowerMultiple (I ⊔ J) 1 L).asModules.presheaf.map
+      ((asModules (Stacks.Algebraization.idealPowerMultiple (I ⊔ J) 1 L)).presheaf.map
         (homOfLE hVU).op t))
   set eA := idealMultipleHomOfLE L (le_sup_left : I ≤ I ⊔ J)
   set eB := idealMultipleHomOfLE L (le_sup_right : J ≤ I ⊔ J)
-  set P := (Stacks.Algebraization.idealPowerMultiple I 1 L).asModules ⊞
-    (Stacks.Algebraization.idealPowerMultiple J 1 L).asModules
+  set P := (asModules (Stacks.Algebraization.idealPowerMultiple I 1 L)) ⊞
+    (asModules (Stacks.Algebraization.idealPowerMultiple J 1 L))
   refine ⟨(biprod.inl : _ ⟶ P).app V.val ⟨a, ha⟩ + (biprod.inr : _ ⟶ P).app V.val ⟨b, hb⟩, ?_⟩
   have h1 : (biprod.desc eA eB).app V.val ((biprod.inl : _ ⟶ P).app V.val ⟨a, ha⟩) =
       eA.app V.val ⟨a, ha⟩ :=
@@ -430,17 +430,17 @@ open AlgebraicGeometry.SheafOfModules.Submodule in
 /-- The data of the abelian exact sequences for `I L`, `J L` and `(I ⊔ J) L` inside `L`. -/
 theorem disjointSubobjects_hypotheses {I J : X.IdealSheafData} (hbot : I ⊓ J = ⊥) :
     idealMultipleHomOfLE L (le_sup_left : I ≤ I ⊔ J) ≫
-        (Stacks.Algebraization.idealPowerMultiple (I ⊔ J) 1 L).ιModules =
-      (Stacks.Algebraization.idealPowerMultiple I 1 L).ιModules ∧
+        (AlgebraicGeometry.SheafOfModules.Submodule.ιModules (Stacks.Algebraization.idealPowerMultiple (I ⊔ J) 1 L)) =
+      (AlgebraicGeometry.SheafOfModules.Submodule.ιModules (Stacks.Algebraization.idealPowerMultiple I 1 L)) ∧
     idealMultipleHomOfLE L (le_sup_right : J ≤ I ⊔ J) ≫
-        (Stacks.Algebraization.idealPowerMultiple (I ⊔ J) 1 L).ιModules =
-      (Stacks.Algebraization.idealPowerMultiple J 1 L).ιModules ∧
+        (AlgebraicGeometry.SheafOfModules.Submodule.ιModules (Stacks.Algebraization.idealPowerMultiple (I ⊔ J) 1 L)) =
+      (AlgebraicGeometry.SheafOfModules.Submodule.ιModules (Stacks.Algebraization.idealPowerMultiple J 1 L)) ∧
     Epi (biprod.desc (idealMultipleHomOfLE L (le_sup_left : I ≤ I ⊔ J))
       (idealMultipleHomOfLE L (le_sup_right : J ≤ I ⊔ J))) ∧
-    ∀ ⦃T : X.Modules⦄ (x : T ⟶ (Stacks.Algebraization.idealPowerMultiple I 1 L).asModules)
-      (y : T ⟶ (Stacks.Algebraization.idealPowerMultiple J 1 L).asModules),
-      x ≫ (Stacks.Algebraization.idealPowerMultiple I 1 L).ιModules =
-        y ≫ (Stacks.Algebraization.idealPowerMultiple J 1 L).ιModules → x = 0 :=
+    ∀ ⦃T : X.Modules⦄ (x : T ⟶ (asModules (Stacks.Algebraization.idealPowerMultiple I 1 L)))
+      (y : T ⟶ (asModules (Stacks.Algebraization.idealPowerMultiple J 1 L))),
+      x ≫ (AlgebraicGeometry.SheafOfModules.Submodule.ιModules (Stacks.Algebraization.idealPowerMultiple I 1 L)) =
+        y ≫ (AlgebraicGeometry.SheafOfModules.Submodule.ιModules (Stacks.Algebraization.idealPowerMultiple J 1 L)) → x = 0 :=
   ⟨SheafOfModules.Submodule.homOfLE_ι _, SheafOfModules.Submodule.homOfLE_ι _,
     epi_desc_idealMultipleHomOfLE L I J,
     fun _ x y h => idealPowerMultiple_disjoint L hbot x y h⟩
@@ -450,17 +450,17 @@ open AlgebraicGeometry.SheafOfModules.Submodule in
 for the closed immersion `k` of the subscheme cut out by `K`, compatibly with the projection
 from `L` and the adjunction unit. -/
 noncomputable def quotientIdealMultipleIso (K : X.IdealSheafData) :
-    cokernel (Stacks.Algebraization.idealPowerMultiple K 1 L).ιModules ≅
+    cokernel (AlgebraicGeometry.SheafOfModules.Submodule.ιModules (Stacks.Algebraization.idealPowerMultiple K 1 L)) ≅
       (Scheme.Modules.pushforward K.subschemeι).obj
         ((Scheme.Modules.pullback K.subschemeι).obj L) :=
   Stacks.Algebraization.idealQuotientPushforwardIso K 1 L K.subschemeι
     (by rw [Scheme.IdealSheafData.ker_subschemeι, pow_one])
 
-omit [SheafOfModules.OnSpace.IsInvertible L] in
+omit [AlgebraicGeometry.SheafOfModules.OnSpace.IsInvertible L] in
 open AlgebraicGeometry.SheafOfModules.Submodule in
 /-- The identification `L / K L ≅ k_* k^* L` is normalized by the adjunction unit. -/
 theorem π_quotientIdealMultipleIso_hom (K : X.IdealSheafData) :
-    cokernel.π (Stacks.Algebraization.idealPowerMultiple K 1 L).ιModules ≫
+    cokernel.π (AlgebraicGeometry.SheafOfModules.Submodule.ιModules (Stacks.Algebraization.idealPowerMultiple K 1 L)) ≫
         (quotientIdealMultipleIso L K).hom =
       (Scheme.Modules.pullbackPushforwardAdjunction K.subschemeι).unit.app L :=
   Stacks.Algebraization.idealQuotientPushforwardMap_π K 1 L K.subschemeι
@@ -493,7 +493,7 @@ theorem nonempty_kernel_pushforward_unit_iso {T Y : Scheme.{u}} (a : T ⟶ Y) (b
   rw [h]
   exact (nonempty_kernel_comp_iso_iso _ _).map Iso.symm
 
-omit [SheafOfModules.OnSpace.IsInvertible L] in
+omit [AlgebraicGeometry.SheafOfModules.OnSpace.IsInvertible L] in
 open AlgebraicGeometry.SheafOfModules.Submodule in
 /-- **The comparison of restrictions is the quotient map.** For `C ≤ K`, under the
 identifications `L / C L ≅ i_* i^* L` and `L / K L ≅ k_* k^* L` of [Stacks, Tag 0EL1], the
@@ -503,11 +503,11 @@ theorem quotientIdealMultipleIso_hom_comp_comparison {C K : X.IdealSheafData} (h
         Stacks.Algebraization.pushforwardSectionComparison (Scheme.IdealSheafData.inclusion h)
           C.subschemeι (Scheme.IdealSheafData.inclusion_subschemeι h) L =
       CategoryTheory.DisjointSubobjects.quotientMapLeft
-          (Stacks.Algebraization.idealPowerMultiple C 1 L).ιModules
-          (Stacks.Algebraization.idealPowerMultiple K 1 L).ιModules
+          (AlgebraicGeometry.SheafOfModules.Submodule.ιModules (Stacks.Algebraization.idealPowerMultiple C 1 L))
+          (AlgebraicGeometry.SheafOfModules.Submodule.ιModules (Stacks.Algebraization.idealPowerMultiple K 1 L))
           (idealMultipleHomOfLE L h) (SheafOfModules.Submodule.homOfLE_ι _) ≫
         (quotientIdealMultipleIso L K).hom := by
-  apply (cancel_epi (cokernel.π (Stacks.Algebraization.idealPowerMultiple C 1 L).ιModules)).mp
+  apply (cancel_epi (cokernel.π (AlgebraicGeometry.SheafOfModules.Submodule.ιModules (Stacks.Algebraization.idealPowerMultiple C 1 L)))).mp
   rw [← Category.assoc, π_quotientIdealMultipleIso_hom,
     Stacks.Algebraization.unit_comp_pushforwardSectionComparison, ← Category.assoc,
     cokernel.π_desc, π_quotientIdealMultipleIso_hom]
@@ -516,10 +516,10 @@ open AlgebraicGeometry.SheafOfModules.Submodule in
 /-- With `C ⊓ J = ⊥`, the multiple `J L` is the kernel of `L / C L ⟶ L / (C ⊔ J) L`. -/
 theorem nonempty_idealMultiple_iso_kernel_quotientMapLeft {C J : X.IdealSheafData}
     (hbot : C ⊓ J = ⊥) :
-    Nonempty ((Stacks.Algebraization.idealPowerMultiple J 1 L).asModules ≅
+    Nonempty ((asModules (Stacks.Algebraization.idealPowerMultiple J 1 L)) ≅
       kernel (CategoryTheory.DisjointSubobjects.quotientMapLeft
-          (Stacks.Algebraization.idealPowerMultiple C 1 L).ιModules
-          (Stacks.Algebraization.idealPowerMultiple (C ⊔ J) 1 L).ιModules
+          (AlgebraicGeometry.SheafOfModules.Submodule.ιModules (Stacks.Algebraization.idealPowerMultiple C 1 L))
+          (AlgebraicGeometry.SheafOfModules.Submodule.ιModules (Stacks.Algebraization.idealPowerMultiple (C ⊔ J) 1 L))
           (idealMultipleHomOfLE L (le_sup_left : C ≤ C ⊔ J))
           (SheafOfModules.Submodule.homOfLE_ι _))) := by
   obtain ⟨hA, hB, hepi, hdisj⟩ := disjointSubobjects_hypotheses L hbot
@@ -545,8 +545,8 @@ theorem exists_shortExact_restrictions {I J K : X.IdealSheafData} (hbot : I ⊓ 
       (w : a ≫ b = 0), (ShortComplex.mk a b w).ShortExact := by
   subst hK
   obtain ⟨hA, hB, hepi, hdisj⟩ := disjointSubobjects_hypotheses L hbot
-  exact (CategoryTheory.DisjointSubobjects.shortExact_lift _ _ _ _ _ hA hB hepi
-    hdisj).exists_of_iso (Iso.refl _)
+  exact (CategoryTheory.ShortComplex.ShortExact.exists_of_iso (CategoryTheory.DisjointSubobjects.shortExact_lift _ _ _ _ _ hA hB hepi
+    hdisj) (Iso.refl _))
     (biprod.mapIso (quotientIdealMultipleIso L I) (quotientIdealMultipleIso L J)).symm
     (quotientIdealMultipleIso L (I ⊔ J)).symm
 
@@ -555,15 +555,15 @@ short exact sequence `0 ⟶ I L ⊞ J L ⟶ L ⟶ L|_K ⟶ 0`, for `L|_K` the di
 restriction of `L` to the closed subscheme cut out by `K`. -/
 theorem exists_shortExact_idealMultiples {I J K : X.IdealSheafData} (hbot : I ⊓ J = ⊥)
     (hK : I ⊔ J = K) :
-    ∃ (a : (Stacks.Algebraization.idealPowerMultiple I 1 L).asModules ⊞
-          (Stacks.Algebraization.idealPowerMultiple J 1 L).asModules ⟶ L)
+    ∃ (a : (AlgebraicGeometry.SheafOfModules.Submodule.asModules (Stacks.Algebraization.idealPowerMultiple I 1 L)) ⊞
+          (AlgebraicGeometry.SheafOfModules.Submodule.asModules (Stacks.Algebraization.idealPowerMultiple J 1 L)) ⟶ L)
       (b : L ⟶ (Scheme.Modules.pushforward K.subschemeι).obj
           ((Scheme.Modules.pullback K.subschemeι).obj L))
       (w : a ≫ b = 0), (ShortComplex.mk a b w).ShortExact := by
   subst hK
   obtain ⟨hA, hB, hepi, hdisj⟩ := disjointSubobjects_hypotheses L hbot
-  exact (CategoryTheory.DisjointSubobjects.shortExact_desc _ _ _ _ _ hA hB hepi
-    hdisj).exists_of_iso (Iso.refl _) (Iso.refl _) (quotientIdealMultipleIso L (I ⊔ J)).symm
+  exact (CategoryTheory.ShortComplex.ShortExact.exists_of_iso (CategoryTheory.DisjointSubobjects.shortExact_desc _ _ _ _ _ hA hB hepi
+    hdisj) (Iso.refl _) (Iso.refl _) (quotientIdealMultipleIso L (I ⊔ J)).symm)
 
 end Disjoint
 
@@ -575,13 +575,13 @@ section Intersection
 misses.** On a reduced scheme with Noetherian underlying space, the support of the ideal of the
 closure of the complement of `C` is the union of the irreducible components not contained in the
 support of `C`. -/
-theorem coe_support_complementaryCurveIdeal [IsReduced X] [NoetherianSpace X]
+theorem coe_support_complementaryCurveIdeal [AlgebraicGeometry.IsReduced X] [NoetherianSpace X]
     (C : X.IdealSheafData) :
-    ((complementaryCurveIdeal C).support : Set X) =
+    ((AlgebraicGeometry.complementaryCurveIdeal C).support : Set X) =
       Stacks.LiftInvertible.complementaryComponents X (C.support : Set X) := by
-  have h := Scheme.Hom.support_ker_eq_closure_range (Scheme.Opens.ι C.support.compl)
+  have h := AlgebraicGeometry.Scheme.Hom.support_ker_eq_closure_range (Scheme.Opens.ι C.support.compl)
   rw [Scheme.Opens.range_ι] at h
-  rw [show ((complementaryCurveIdeal C).support : Set X) =
+  rw [show ((AlgebraicGeometry.complementaryCurveIdeal C).support : Set X) =
     closure ((C.support : Set X)ᶜ) from congrArg (fun T : Closeds X => (T : Set X)) h]
   refine Set.Subset.antisymm (closure_minimal (fun x hx => ?_)
     (Stacks.LiftInvertible.isClosed_complementaryComponents X _)) ?_
@@ -600,16 +600,16 @@ theorem coe_support_complementaryCurveIdeal [IsReduced X] [NoetherianSpace X]
 space.** On a reduced Noetherian scheme of dimension at most one, the closed subscheme `Y ∩ Z` cut
 out by `C ⊔ complementaryCurveIdeal C` has discrete underlying space: its points are the points of
 the support of `C` lying on a component not contained in it, finitely many and all closed. -/
-theorem discreteTopology_intersectionWithComplementaryCurve [IsReduced X] [IsNoetherian X]
+theorem discreteTopology_intersectionWithComplementaryCurve [AlgebraicGeometry.IsReduced X] [AlgebraicGeometry.IsNoetherian X]
     (hdim : topologicalKrullDim X ≤ 1) (C : X.IdealSheafData) :
-    DiscreteTopology (intersectionWithComplementaryCurveIdeal C).subscheme := by
+    DiscreteTopology (AlgebraicGeometry.intersectionWithComplementaryCurveIdeal C).subscheme := by
   set R : Set X := (C.support : Set X)
   have hdisc := Stacks.LiftInvertible.discreteTopology_inter_complementaryComponents X hdim R
     C.support.isClosed
-  have hsupp : ((C ⊔ complementaryCurveIdeal C).support : Set X) =
+  have hsupp : ((C ⊔ AlgebraicGeometry.complementaryCurveIdeal C).support : Set X) =
       R ∩ Stacks.LiftInvertible.complementaryComponents X R := by
     rw [Scheme.IdealSheafData.support_sup, Closeds.coe_inf, coe_support_complementaryCurveIdeal]
-  set k := (C ⊔ complementaryCurveIdeal C).subschemeι
+  set k := (C ⊔ AlgebraicGeometry.complementaryCurveIdeal C).subschemeι
   have hk : ∀ w, k w ∈ R ∩ Stacks.LiftInvertible.complementaryComponents X R := fun w => by
     rw [← hsupp, ← Scheme.IdealSheafData.range_subschemeι]
     exact ⟨w, rfl⟩
@@ -654,20 +654,20 @@ Let `L` be a quasi-coherent, locally trivial module on a reduced scheme, `C` a c
 `i : Y ⟶ X` meeting the closure of its complement (cut out by `𝓙`) in the subscheme cut out by
 `K = C ⊔ 𝓙`, with `C ⊓ 𝓙 = ⊥`, and `𝓙'` the ideal of `Y ∩ Z` in `Y`. Then `i_*(𝓙' · i^*L) ≅ 𝓙 · L`:
 both are the kernel of the comparison `i_*i^*L ⟶ k_*k^*L` of restrictions. -/
-theorem nonempty_pushforward_idealPowerMultiple_ker_iso [IsReduced X] (L : X.Modules)
+theorem nonempty_pushforward_idealPowerMultiple_ker_iso [AlgebraicGeometry.IsReduced X] (L : X.Modules)
     [L.IsQuasicoherent] [AlgebraicGeometry.SheafOfModules.OnSpace.IsInvertible L]
-    (C K : X.IdealSheafData) (hbot : C ⊓ complementaryCurveIdeal C = ⊥)
-    (hK : C ⊔ complementaryCurveIdeal C = K) (hCK : C ≤ K) :
+    (C K : X.IdealSheafData) (hbot : C ⊓ AlgebraicGeometry.complementaryCurveIdeal C = ⊥)
+    (hK : C ⊔ AlgebraicGeometry.complementaryCurveIdeal C = K) (hCK : C ≤ K) :
     Nonempty ((Scheme.Modules.pushforward C.subschemeι).obj
-        (Stacks.Algebraization.idealPowerMultiple (Scheme.IdealSheafData.inclusion hCK).ker 1
-          ((Scheme.Modules.pullback C.subschemeι).obj L)).asModules ≅
-      (Stacks.Algebraization.idealPowerMultiple (complementaryCurveIdeal C) 1 L).asModules) := by
+        (asModules (Stacks.Algebraization.idealPowerMultiple (Scheme.IdealSheafData.inclusion hCK).ker 1
+          ((Scheme.Modules.pullback C.subschemeι).obj L))) ≅
+      (asModules (Stacks.Algebraization.idealPowerMultiple (AlgebraicGeometry.complementaryCurveIdeal C) 1 L))) := by
   subst hK
   set i := C.subschemeι
   set incl := Scheme.IdealSheafData.inclusion hCK
   set M := (Scheme.Modules.pullback i).obj L
   set η := (Scheme.Modules.pullbackPushforwardAdjunction incl).unit.app M
-  have e1 : (Stacks.Algebraization.idealPowerMultiple incl.ker 1 M).asModules ≅ kernel η :=
+  have e1 : (asModules (Stacks.Algebraization.idealPowerMultiple incl.ker 1 M)) ≅ kernel η :=
     eqToIso (by rw [← Stacks.Algebraization.kernelSubmodule_unit_app_eq_idealMultiple M incl,
       algebraization_kernelSubmodule_eq]) ≪≫ Stacks.AlgebraicGeometry.kernelSubmoduleIso η
   have : PreservesLimitsOfSize.{0, 0} (Scheme.Modules.pushforward i) :=
@@ -677,18 +677,18 @@ theorem nonempty_pushforward_idealPowerMultiple_ker_iso [IsReduced X] (L : X.Mod
   have hcomp' : Stacks.Algebraization.pushforwardSectionComparison incl i
       (Scheme.IdealSheafData.inclusion_subschemeι hCK) L =
       (quotientIdealMultipleIso L C).inv ≫ (CategoryTheory.DisjointSubobjects.quotientMapLeft
-          (Stacks.Algebraization.idealPowerMultiple C 1 L).ιModules
-          (Stacks.Algebraization.idealPowerMultiple (C ⊔ complementaryCurveIdeal C) 1 L).ιModules
+          (AlgebraicGeometry.SheafOfModules.Submodule.ιModules (Stacks.Algebraization.idealPowerMultiple C 1 L))
+          (AlgebraicGeometry.SheafOfModules.Submodule.ιModules (Stacks.Algebraization.idealPowerMultiple (C ⊔ AlgebraicGeometry.complementaryCurveIdeal C) 1 L))
           (idealMultipleHomOfLE L hCK) (SheafOfModules.Submodule.homOfLE_ι _) ≫
-        (quotientIdealMultipleIso L (C ⊔ complementaryCurveIdeal C)).hom) := by
+        (quotientIdealMultipleIso L (C ⊔ AlgebraicGeometry.complementaryCurveIdeal C)).hom) := by
     rw [← quotientIdealMultipleIso_hom_comp_comparison L hCK, Iso.inv_hom_id_assoc]
   obtain ⟨e5⟩ := nonempty_idealMultiple_iso_kernel_quotientMapLeft L hbot
   have e4 : kernel (Stacks.Algebraization.pushforwardSectionComparison incl i
       (Scheme.IdealSheafData.inclusion_subschemeι hCK) L) ≅
       kernel (CategoryTheory.DisjointSubobjects.quotientMapLeft
-          (Stacks.Algebraization.idealPowerMultiple C 1 L).ιModules
-          (Stacks.Algebraization.idealPowerMultiple (C ⊔ complementaryCurveIdeal C) 1 L).ιModules
-          (idealMultipleHomOfLE L (le_sup_left : C ≤ C ⊔ complementaryCurveIdeal C))
+          (AlgebraicGeometry.SheafOfModules.Submodule.ιModules (Stacks.Algebraization.idealPowerMultiple C 1 L))
+          (AlgebraicGeometry.SheafOfModules.Submodule.ιModules (Stacks.Algebraization.idealPowerMultiple (C ⊔ AlgebraicGeometry.complementaryCurveIdeal C) 1 L))
+          (idealMultipleHomOfLE L (le_sup_left : C ≤ C ⊔ AlgebraicGeometry.complementaryCurveIdeal C))
           (SheafOfModules.Submodule.homOfLE_ι _)) :=
     kernelIsoOfEq hcomp' ≪≫ kernelIsIsoComp _ _ ≪≫ kernelCompMono _ _
   exact ⟨(Scheme.Modules.pushforward i).mapIso e1 ≪≫
@@ -704,9 +704,9 @@ restricted to the intersection `K` trivial. Then, with `J'` the ideal of the int
 3. there is a short exact sequence `0 ⟶ ω_Y ⟶ i^* ω_X ⟶ 𝒪_{Y ∩ Z} ⟶ 0`;
 4. there is a short exact sequence `0 ⟶ i_* ω_Y ⟶ ω_X ⟶ j_* j^* ω_X ⟶ 0`, for `j` the closed
    immersion cut out by `D`. -/
-theorem dualizingSheafOverField_subscheme_of_isInvertible [IsReduced X]
+theorem dualizingSheafOverField_subscheme_of_isInvertible [AlgebraicGeometry.IsReduced X]
     (hdim : topologicalKrullDim X ≤ (1 : WithBot ℕ∞)) (C D K : X.IdealSheafData)
-    (hD : complementaryCurveIdeal C = D) (hbot : C ⊓ D = ⊥) (hK : C ⊔ D = K) (hCK : C ≤ K)
+    (hD : AlgebraicGeometry.complementaryCurveIdeal C = D) (hbot : C ⊓ D = ⊥) (hK : C ⊔ D = K) (hCK : C ≤ K)
     [QuasiCompact (Scheme.Opens.ι C.support.compl)]
     [(Stacks.Duality.dualizingSheafOverField f).IsQuasicoherent]
     [AlgebraicGeometry.SheafOfModules.OnSpace.IsInvertible
@@ -743,33 +743,33 @@ theorem dualizingSheafOverField_subscheme_of_isInvertible [IsReduced X]
   -- (3b)
   obtain ⟨e3b⟩ : Nonempty ((Scheme.Modules.pushforward i).obj
       (Stacks.Duality.dualizingSheafOverField (i ≫ f)) ≅
-        (Stacks.Algebraization.idealPowerMultiple (complementaryCurveIdeal C) 1 L).asModules) := by
+        (asModules (Stacks.Algebraization.idealPowerMultiple (AlgebraicGeometry.complementaryCurveIdeal C) 1 L))) := by
     obtain ⟨e⟩ := nonempty_pushforward_dualizingSheafOverField_iso f hdim C
     exact ⟨e ≪≫ eqToIso (by rw [algebraization_idealPowerMultiple_eq])⟩
   -- (3a)
   obtain ⟨e3a₀⟩ := nonempty_pushforward_idealPowerMultiple_ker_iso L C _ hbot rfl hCK
   have e3a' : Stacks.Duality.dualizingSheafOverField (i ≫ f) ≅
-      (Stacks.Algebraization.idealPowerMultiple incl.ker 1 M).asModules :=
+      (asModules (Stacks.Algebraization.idealPowerMultiple incl.ker 1 M)) :=
     ((Stacks.ClosedImmersion.fullyFaithfulPushforward i).preimageIso (e3a₀ ≪≫ e3b.symm)).symm
   refine ⟨⟨e3a'⟩, ⟨e3b ≪≫ eqToIso rfl⟩, ?_, ?_⟩
   · -- the sequence on `Y`
     obtain ⟨et⟩ := htriv
-    have eq : cokernel (Stacks.Algebraization.idealPowerMultiple incl.ker 1 M).ιModules ≅
+    have eq : cokernel (AlgebraicGeometry.SheafOfModules.Submodule.ιModules (Stacks.Algebraization.idealPowerMultiple incl.ker 1 M)) ≅
         (Scheme.Modules.pushforward incl).obj (SheafOfModules.unit
-          (C ⊔ complementaryCurveIdeal C).subscheme.ringCatSheaf) :=
+          (C ⊔ AlgebraicGeometry.complementaryCurveIdeal C).subscheme.ringCatSheaf) :=
       Stacks.Algebraization.idealQuotientPushforwardIso incl.ker 1 M incl (pow_one _).symm ≪≫
         (Scheme.Modules.pushforward incl).mapIso
           ((Scheme.Modules.pullbackComp incl i).app L ≪≫
             (Scheme.Modules.pullbackCongr (Scheme.IdealSheafData.inclusion_subschemeι hCK)).app L ≪≫
             et)
-    exact (shortExact_cokernelSequence
-      (Stacks.Algebraization.idealPowerMultiple incl.ker 1 M).ιModules).exists_of_iso
+    exact (CategoryTheory.ShortComplex.ShortExact.exists_of_iso (shortExact_cokernelSequence
+      (AlgebraicGeometry.SheafOfModules.Submodule.ιModules (Stacks.Algebraization.idealPowerMultiple incl.ker 1 M))))
       e3a' (Iso.refl _) eq.symm
   · -- the sequence `0 ⟶ i_* ω_Y ⟶ ω_X ⟶ j_* j^* ω_X ⟶ 0`
-    exact (shortExact_cokernelSequence
-      (Stacks.Algebraization.idealPowerMultiple (complementaryCurveIdeal C) 1
-        L).ιModules).exists_of_iso
-      e3b (Iso.refl _) (quotientIdealMultipleIso L (complementaryCurveIdeal C)).symm
+    exact (CategoryTheory.ShortComplex.ShortExact.exists_of_iso (shortExact_cokernelSequence
+      (AlgebraicGeometry.SheafOfModules.Submodule.ιModules (Stacks.Algebraization.idealPowerMultiple (AlgebraicGeometry.complementaryCurveIdeal C) 1
+        L))))
+      e3b (Iso.refl _) (quotientIdealMultipleIso L (AlgebraicGeometry.complementaryCurveIdeal C)).symm
 
 end Subscheme
 
@@ -801,48 +801,48 @@ of `Y ∩ Z` in `Z` and in `Y`:
 
 The restriction of `ω_X` to `Y ∩ Z` is trivial since `Y ∩ Z` is a finite discrete scheme
 (`Stacks.Curves.discreteTopology_intersectionWithComplementaryCurve`). -/
-theorem dualizingSheafOverField_closedSubcurve_of_isInvertible [IsReduced X]
+theorem dualizingSheafOverField_closedSubcurve_of_isInvertible [AlgebraicGeometry.IsReduced X]
     (hXeq : TopologicalSpace.Equidimensional X) (hXdim : topologicalKrullDim X = 1)
-    (C : X.IdealSheafData) [IsReduced C.subscheme]
+    (C : X.IdealSheafData) [AlgebraicGeometry.IsReduced C.subscheme]
     (hYeq : TopologicalSpace.Equidimensional C.subscheme)
     (hYdim : topologicalKrullDim C.subscheme = 1)
     [hω : AlgebraicGeometry.SheafOfModules.IsInvertible X.presheaf X.ringCatSheaf.property
       (Stacks.Duality.dualizingSheafOverField f)] :
     -- (1)
-    (IsCohenMacaulay C.subscheme ∧ IsCohenMacaulay (complementaryCurve C)) ∧
+    (AlgebraicGeometry.IsCohenMacaulay C.subscheme ∧ AlgebraicGeometry.IsCohenMacaulay (AlgebraicGeometry.complementaryCurve C)) ∧
     -- (2)
     (∀ U : X.affineOpens,
-      Set.BijOn ((complementaryCurveIdeal C).subschemeι.app U.val) (C.ideal U)
+      Set.BijOn ((AlgebraicGeometry.complementaryCurveIdeal C).subschemeι.app U.val) (C.ideal U)
         ((Scheme.IdealSheafData.inclusion
-            (le_sup_right : complementaryCurveIdeal C ≤
-              intersectionWithComplementaryCurveIdeal C)).ker.ideal
-          ⟨(complementaryCurveIdeal C).subschemeι ⁻¹ᵁ U.val, U.property.preimage _⟩) ∧
-      Set.BijOn (C.subschemeι.app U.val) ((complementaryCurveIdeal C).ideal U)
+            (le_sup_right : AlgebraicGeometry.complementaryCurveIdeal C ≤
+              AlgebraicGeometry.intersectionWithComplementaryCurveIdeal C)).ker.ideal
+          ⟨(AlgebraicGeometry.complementaryCurveIdeal C).subschemeι ⁻¹ᵁ U.val, U.property.preimage _⟩) ∧
+      Set.BijOn (C.subschemeι.app U.val) ((AlgebraicGeometry.complementaryCurveIdeal C).ideal U)
         ((Scheme.IdealSheafData.inclusion
-            (le_sup_left : C ≤ intersectionWithComplementaryCurveIdeal C)).ker.ideal
+            (le_sup_left : C ≤ AlgebraicGeometry.intersectionWithComplementaryCurveIdeal C)).ker.ideal
           ⟨C.subschemeι ⁻¹ᵁ U.val, U.property.preimage _⟩)) ∧
     -- (3)
     (Nonempty (Stacks.Duality.dualizingSheafOverField (C.subschemeι ≫ f) ≅
         (Stacks.Algebraization.idealPowerMultiple
           (Scheme.IdealSheafData.inclusion
-            (le_sup_left : C ≤ intersectionWithComplementaryCurveIdeal C)).ker 1
+            (le_sup_left : C ≤ AlgebraicGeometry.intersectionWithComplementaryCurveIdeal C)).ker 1
           ((Scheme.Modules.pullback C.subschemeι).obj
             (Stacks.Duality.dualizingSheafOverField f))).toSheafOfModules) ∧
       Nonempty ((Scheme.Modules.pushforward C.subschemeι).obj
           (Stacks.Duality.dualizingSheafOverField (C.subschemeι ≫ f)) ≅
-        (Stacks.Algebraization.idealPowerMultiple (complementaryCurveIdeal C) 1
+        (Stacks.Algebraization.idealPowerMultiple (AlgebraicGeometry.complementaryCurveIdeal C) 1
           (Stacks.Duality.dualizingSheafOverField f)).toSheafOfModules)) ∧
     -- (4)
     (Nonempty (Stacks.Duality.dualizingSheafOverField
-          ((complementaryCurveIdeal C).subschemeι ≫ f) ≅
+          ((AlgebraicGeometry.complementaryCurveIdeal C).subschemeι ≫ f) ≅
         (Stacks.Algebraization.idealPowerMultiple
           (Scheme.IdealSheafData.inclusion
-            (le_sup_right : complementaryCurveIdeal C ≤
-              intersectionWithComplementaryCurveIdeal C)).ker 1
-          ((Scheme.Modules.pullback (complementaryCurveIdeal C).subschemeι).obj
+            (le_sup_right : AlgebraicGeometry.complementaryCurveIdeal C ≤
+              AlgebraicGeometry.intersectionWithComplementaryCurveIdeal C)).ker 1
+          ((Scheme.Modules.pullback (AlgebraicGeometry.complementaryCurveIdeal C).subschemeι).obj
             (Stacks.Duality.dualizingSheafOverField f))).toSheafOfModules) ∧
-      Nonempty ((Scheme.Modules.pushforward (complementaryCurveIdeal C).subschemeι).obj
-          (Stacks.Duality.dualizingSheafOverField ((complementaryCurveIdeal C).subschemeι ≫ f)) ≅
+      Nonempty ((Scheme.Modules.pushforward (AlgebraicGeometry.complementaryCurveIdeal C).subschemeι).obj
+          (Stacks.Duality.dualizingSheafOverField ((AlgebraicGeometry.complementaryCurveIdeal C).subschemeι ≫ f)) ≅
         (Stacks.Algebraization.idealPowerMultiple C 1
           (Stacks.Duality.dualizingSheafOverField f)).toSheafOfModules)) ∧
     -- (5)
@@ -850,28 +850,28 @@ theorem dualizingSheafOverField_closedSubcurve_of_isInvertible [IsReduced X]
           (Scheme.Modules.pushforward C.subschemeι).obj
             ((Scheme.Modules.pullback C.subschemeι).obj
               (Stacks.Duality.dualizingSheafOverField f)) ⊞
-          (Scheme.Modules.pushforward (complementaryCurveIdeal C).subschemeι).obj
-            ((Scheme.Modules.pullback (complementaryCurveIdeal C).subschemeι).obj
+          (Scheme.Modules.pushforward (AlgebraicGeometry.complementaryCurveIdeal C).subschemeι).obj
+            ((Scheme.Modules.pullback (AlgebraicGeometry.complementaryCurveIdeal C).subschemeι).obj
               (Stacks.Duality.dualizingSheafOverField f)))
         (b : (Scheme.Modules.pushforward C.subschemeι).obj
             ((Scheme.Modules.pullback C.subschemeι).obj
               (Stacks.Duality.dualizingSheafOverField f)) ⊞
-          (Scheme.Modules.pushforward (complementaryCurveIdeal C).subschemeι).obj
-            ((Scheme.Modules.pullback (complementaryCurveIdeal C).subschemeι).obj
+          (Scheme.Modules.pushforward (AlgebraicGeometry.complementaryCurveIdeal C).subschemeι).obj
+            ((Scheme.Modules.pullback (AlgebraicGeometry.complementaryCurveIdeal C).subschemeι).obj
               (Stacks.Duality.dualizingSheafOverField f)) ⟶
-          (Scheme.Modules.pushforward (intersectionWithComplementaryCurveIdeal C).subschemeι).obj
-            (SheafOfModules.unit (intersectionWithComplementaryCurve C).ringCatSheaf))
+          (Scheme.Modules.pushforward (AlgebraicGeometry.intersectionWithComplementaryCurveIdeal C).subschemeι).obj
+            (SheafOfModules.unit (AlgebraicGeometry.intersectionWithComplementaryCurve C).ringCatSheaf))
         (w : a ≫ b = 0), (ShortComplex.mk a b w).ShortExact) ∧
       (∃ (a : (Scheme.Modules.pushforward C.subschemeι).obj
             (Stacks.Duality.dualizingSheafOverField (C.subschemeι ≫ f)) ⟶
             Stacks.Duality.dualizingSheafOverField f)
         (b : Stacks.Duality.dualizingSheafOverField f ⟶
-          (Scheme.Modules.pushforward (complementaryCurveIdeal C).subschemeι).obj
-            ((Scheme.Modules.pullback (complementaryCurveIdeal C).subschemeι).obj
+          (Scheme.Modules.pushforward (AlgebraicGeometry.complementaryCurveIdeal C).subschemeι).obj
+            ((Scheme.Modules.pullback (AlgebraicGeometry.complementaryCurveIdeal C).subschemeι).obj
               (Stacks.Duality.dualizingSheafOverField f)))
         (w : a ≫ b = 0), (ShortComplex.mk a b w).ShortExact) ∧
-      (∃ (a : (Scheme.Modules.pushforward (complementaryCurveIdeal C).subschemeι).obj
-            (Stacks.Duality.dualizingSheafOverField ((complementaryCurveIdeal C).subschemeι ≫ f)) ⟶
+      (∃ (a : (Scheme.Modules.pushforward (AlgebraicGeometry.complementaryCurveIdeal C).subschemeι).obj
+            (Stacks.Duality.dualizingSheafOverField ((AlgebraicGeometry.complementaryCurveIdeal C).subschemeι ≫ f)) ⟶
             Stacks.Duality.dualizingSheafOverField f)
         (b : Stacks.Duality.dualizingSheafOverField f ⟶
           (Scheme.Modules.pushforward C.subschemeι).obj
@@ -879,40 +879,40 @@ theorem dualizingSheafOverField_closedSubcurve_of_isInvertible [IsReduced X]
         (w : a ≫ b = 0), (ShortComplex.mk a b w).ShortExact) ∧
       (∃ (a : (Scheme.Modules.pushforward C.subschemeι).obj
             (Stacks.Duality.dualizingSheafOverField (C.subschemeι ≫ f)) ⊞
-          (Scheme.Modules.pushforward (complementaryCurveIdeal C).subschemeι).obj
-            (Stacks.Duality.dualizingSheafOverField ((complementaryCurveIdeal C).subschemeι ≫ f)) ⟶
+          (Scheme.Modules.pushforward (AlgebraicGeometry.complementaryCurveIdeal C).subschemeι).obj
+            (Stacks.Duality.dualizingSheafOverField ((AlgebraicGeometry.complementaryCurveIdeal C).subschemeι ≫ f)) ⟶
             Stacks.Duality.dualizingSheafOverField f)
         (b : Stacks.Duality.dualizingSheafOverField f ⟶
-          (Scheme.Modules.pushforward (intersectionWithComplementaryCurveIdeal C).subschemeι).obj
-            (SheafOfModules.unit (intersectionWithComplementaryCurve C).ringCatSheaf))
+          (Scheme.Modules.pushforward (AlgebraicGeometry.intersectionWithComplementaryCurveIdeal C).subschemeι).obj
+            (SheafOfModules.unit (AlgebraicGeometry.intersectionWithComplementaryCurve C).ringCatSheaf))
         (w : a ≫ b = 0), (ShortComplex.mk a b w).ShortExact) ∧
       (∃ (a : Stacks.Duality.dualizingSheafOverField (C.subschemeι ≫ f) ⟶
           (Scheme.Modules.pullback C.subschemeι).obj (Stacks.Duality.dualizingSheafOverField f))
         (b : (Scheme.Modules.pullback C.subschemeι).obj (Stacks.Duality.dualizingSheafOverField f) ⟶
           (Scheme.Modules.pushforward (Scheme.IdealSheafData.inclusion
-            (le_sup_left : C ≤ intersectionWithComplementaryCurveIdeal C))).obj
-            (SheafOfModules.unit (intersectionWithComplementaryCurve C).ringCatSheaf))
+            (le_sup_left : C ≤ AlgebraicGeometry.intersectionWithComplementaryCurveIdeal C))).obj
+            (SheafOfModules.unit (AlgebraicGeometry.intersectionWithComplementaryCurve C).ringCatSheaf))
         (w : a ≫ b = 0), (ShortComplex.mk a b w).ShortExact) ∧
       (∃ (a : Stacks.Duality.dualizingSheafOverField
-            ((complementaryCurveIdeal C).subschemeι ≫ f) ⟶
-          (Scheme.Modules.pullback (complementaryCurveIdeal C).subschemeι).obj
+            ((AlgebraicGeometry.complementaryCurveIdeal C).subschemeι ≫ f) ⟶
+          (Scheme.Modules.pullback (AlgebraicGeometry.complementaryCurveIdeal C).subschemeι).obj
             (Stacks.Duality.dualizingSheafOverField f))
-        (b : (Scheme.Modules.pullback (complementaryCurveIdeal C).subschemeι).obj
+        (b : (Scheme.Modules.pullback (AlgebraicGeometry.complementaryCurveIdeal C).subschemeι).obj
             (Stacks.Duality.dualizingSheafOverField f) ⟶
           (Scheme.Modules.pushforward (Scheme.IdealSheafData.inclusion
-            (le_sup_right : complementaryCurveIdeal C ≤
-              intersectionWithComplementaryCurveIdeal C))).obj
-            (SheafOfModules.unit (intersectionWithComplementaryCurve C).ringCatSheaf))
+            (le_sup_right : AlgebraicGeometry.complementaryCurveIdeal C ≤
+              AlgebraicGeometry.intersectionWithComplementaryCurveIdeal C))).obj
+            (SheafOfModules.unit (AlgebraicGeometry.intersectionWithComplementaryCurve C).ringCatSheaf))
         (w : a ≫ b = 0), (ShortComplex.mk a b w).ShortExact)) := by
   let : X.Over (Spec (.of k)) := ⟨f⟩
   have : LocallyOfFiniteType (X ↘ Spec (.of k)) := inferInstanceAs (LocallyOfFiniteType f)
   have : CompactSpace X := QuasiCompact.compactSpace_of_compactSpace f
-  have : IsNoetherian X := { __ := LocallyOfFiniteType.isLocallyNoetherian f }
+  have : AlgebraicGeometry.IsNoetherian X := { __ := LocallyOfFiniteType.isLocallyNoetherian f }
   have hdim : topologicalKrullDim X ≤ (1 : WithBot ℕ∞) := hXdim.le
-  have hDD : complementaryCurveIdeal (complementaryCurveIdeal C) = C :=
+  have hDD : AlgebraicGeometry.complementaryCurveIdeal (AlgebraicGeometry.complementaryCurveIdeal C) = C :=
     complementaryCurveIdeal_complementaryCurveIdeal (k := k) hXeq hXdim C hYeq hYdim
-  have hbot : C ⊓ complementaryCurveIdeal C = ⊥ := inf_complementaryCurveIdeal_eq_bot C
-  have hbot' : complementaryCurveIdeal C ⊓ C = ⊥ := (inf_comm _ _).trans hbot
+  have hbot : C ⊓ AlgebraicGeometry.complementaryCurveIdeal C = ⊥ := inf_complementaryCurveIdeal_eq_bot C
+  have hbot' : AlgebraicGeometry.complementaryCurveIdeal C ⊓ C = ⊥ := (inf_comm _ _).trans hbot
   have : (Stacks.Duality.dualizingSheafOverField f).IsQuasicoherent :=
     Stacks.Duality.isQuasicoherent_dualizingSheafOverField f
   have hω' : AlgebraicGeometry.SheafOfModules.IsInvertible X.sheaf.obj X.ringCatSheaf.property
@@ -922,26 +922,26 @@ theorem dualizingSheafOverField_closedSubcurve_of_isInvertible [IsReduced X]
     Stacks.LocallyTrivial.onSpace_isInvertible_of_isInvertible _
   have := discreteTopology_intersectionWithComplementaryCurve hdim C
   obtain ⟨et⟩ := nonempty_pullback_iso_unit_of_discreteTopology
-    (intersectionWithComplementaryCurveIdeal C).subschemeι
+    (AlgebraicGeometry.intersectionWithComplementaryCurveIdeal C).subschemeι
     (Stacks.Duality.dualizingSheafOverField f)
   obtain ⟨⟨e3a⟩, ⟨e3b⟩, hY, h2⟩ := dualizingSheafOverField_subscheme_of_isInvertible f hdim C
-    (complementaryCurveIdeal C) (intersectionWithComplementaryCurveIdeal C) rfl hbot rfl
+    (AlgebraicGeometry.complementaryCurveIdeal C) (AlgebraicGeometry.intersectionWithComplementaryCurveIdeal C) rfl hbot rfl
     le_sup_left ⟨et⟩
   obtain ⟨⟨e4a⟩, ⟨e4b⟩, hZ, h3⟩ := dualizingSheafOverField_subscheme_of_isInvertible f hdim
-    (complementaryCurveIdeal C) C (intersectionWithComplementaryCurveIdeal C) hDD hbot'
+    (AlgebraicGeometry.complementaryCurveIdeal C) C (AlgebraicGeometry.intersectionWithComplementaryCurveIdeal C) hDD hbot'
     (sup_comm _ _) le_sup_right ⟨et⟩
   have e₃ :=
-    (Scheme.Modules.pushforward (intersectionWithComplementaryCurveIdeal C).subschemeι).mapIso et
+    (Scheme.Modules.pushforward (AlgebraicGeometry.intersectionWithComplementaryCurveIdeal C).subschemeι).mapIso et
   refine ⟨⟨isCohenMacaulay_subscheme hdim C, isCohenMacaulay_complementaryCurve hdim C⟩,
     fun U => ⟨bijOn_ideal_complementaryCurve C U, bijOn_complementaryCurveIdeal_subscheme C U⟩,
     ⟨⟨e3a⟩, ⟨e3b⟩⟩, ⟨⟨e4a⟩, ⟨e4b⟩⟩, ?_, h2, h3, ?_, hY, hZ⟩
   · obtain ⟨_, _, _, h⟩ :=
       exists_shortExact_restrictions (Stacks.Duality.dualizingSheafOverField f) hbot rfl
-    exact h.exists_of_iso (Iso.refl _) (Iso.refl _) e₃.symm
+    exact (CategoryTheory.ShortComplex.ShortExact.exists_of_iso h (Iso.refl _) (Iso.refl _) e₃.symm)
   · obtain ⟨_, _, _, h⟩ :=
       exists_shortExact_idealMultiples (Stacks.Duality.dualizingSheafOverField f) hbot'
         (sup_comm _ _)
-    exact h.exists_of_iso (biprod.mapIso e3b e4b) (Iso.refl _) e₃.symm
+    exact (CategoryTheory.ShortComplex.ShortExact.exists_of_iso h (biprod.mapIso e3b e4b) (Iso.refl _) e₃.symm)
 
 /-- **Stacks Project, Tag 0E34.** Let `X` be a proper scheme over a field which is Gorenstein,
 reduced, and equidimensional of dimension one. Let `C` cut out a reduced closed subscheme
@@ -960,46 +960,46 @@ invertible (`AlgebraicGeometry.isInvertible_dualizingSheafOverField`), and the s
 `Stacks.Curves.dualizingSheafOverField_closedSubcurve_of_isInvertible`. -/
 @[stacks 0E34 "in (2) and (4) the source swaps the roles of i and j: the forms stated are
 I = j_* I', J = i_* J', omega_Z = I'(j^* omega_X) and j_* omega_Z = I omega_X"]
-theorem dualizingSheafOverField_closedSubcurve [IsReduced X] [IsGorenstein X]
+theorem dualizingSheafOverField_closedSubcurve [AlgebraicGeometry.IsReduced X] [AlgebraicGeometry.IsGorenstein X]
     (hXeq : TopologicalSpace.Equidimensional X) (hXdim : topologicalKrullDim X = 1)
-    (C : X.IdealSheafData) [IsReduced C.subscheme]
+    (C : X.IdealSheafData) [AlgebraicGeometry.IsReduced C.subscheme]
     (hYeq : TopologicalSpace.Equidimensional C.subscheme)
     (hYdim : topologicalKrullDim C.subscheme = 1) :
     -- (1)
-    (IsCohenMacaulay C.subscheme ∧ IsCohenMacaulay (complementaryCurve C)) ∧
+    (AlgebraicGeometry.IsCohenMacaulay C.subscheme ∧ AlgebraicGeometry.IsCohenMacaulay (AlgebraicGeometry.complementaryCurve C)) ∧
     -- (2)
     (∀ U : X.affineOpens,
-      Set.BijOn ((complementaryCurveIdeal C).subschemeι.app U.val) (C.ideal U)
+      Set.BijOn ((AlgebraicGeometry.complementaryCurveIdeal C).subschemeι.app U.val) (C.ideal U)
         ((Scheme.IdealSheafData.inclusion
-            (le_sup_right : complementaryCurveIdeal C ≤
-              intersectionWithComplementaryCurveIdeal C)).ker.ideal
-          ⟨(complementaryCurveIdeal C).subschemeι ⁻¹ᵁ U.val, U.property.preimage _⟩) ∧
-      Set.BijOn (C.subschemeι.app U.val) ((complementaryCurveIdeal C).ideal U)
+            (le_sup_right : AlgebraicGeometry.complementaryCurveIdeal C ≤
+              AlgebraicGeometry.intersectionWithComplementaryCurveIdeal C)).ker.ideal
+          ⟨(AlgebraicGeometry.complementaryCurveIdeal C).subschemeι ⁻¹ᵁ U.val, U.property.preimage _⟩) ∧
+      Set.BijOn (C.subschemeι.app U.val) ((AlgebraicGeometry.complementaryCurveIdeal C).ideal U)
         ((Scheme.IdealSheafData.inclusion
-            (le_sup_left : C ≤ intersectionWithComplementaryCurveIdeal C)).ker.ideal
+            (le_sup_left : C ≤ AlgebraicGeometry.intersectionWithComplementaryCurveIdeal C)).ker.ideal
           ⟨C.subschemeι ⁻¹ᵁ U.val, U.property.preimage _⟩)) ∧
     -- (3)
     (Nonempty (Stacks.Duality.dualizingSheafOverField (C.subschemeι ≫ f) ≅
         (Stacks.Algebraization.idealPowerMultiple
           (Scheme.IdealSheafData.inclusion
-            (le_sup_left : C ≤ intersectionWithComplementaryCurveIdeal C)).ker 1
+            (le_sup_left : C ≤ AlgebraicGeometry.intersectionWithComplementaryCurveIdeal C)).ker 1
           ((Scheme.Modules.pullback C.subschemeι).obj
             (Stacks.Duality.dualizingSheafOverField f))).toSheafOfModules) ∧
       Nonempty ((Scheme.Modules.pushforward C.subschemeι).obj
           (Stacks.Duality.dualizingSheafOverField (C.subschemeι ≫ f)) ≅
-        (Stacks.Algebraization.idealPowerMultiple (complementaryCurveIdeal C) 1
+        (Stacks.Algebraization.idealPowerMultiple (AlgebraicGeometry.complementaryCurveIdeal C) 1
           (Stacks.Duality.dualizingSheafOverField f)).toSheafOfModules)) ∧
     -- (4)
     (Nonempty (Stacks.Duality.dualizingSheafOverField
-          ((complementaryCurveIdeal C).subschemeι ≫ f) ≅
+          ((AlgebraicGeometry.complementaryCurveIdeal C).subschemeι ≫ f) ≅
         (Stacks.Algebraization.idealPowerMultiple
           (Scheme.IdealSheafData.inclusion
-            (le_sup_right : complementaryCurveIdeal C ≤
-              intersectionWithComplementaryCurveIdeal C)).ker 1
-          ((Scheme.Modules.pullback (complementaryCurveIdeal C).subschemeι).obj
+            (le_sup_right : AlgebraicGeometry.complementaryCurveIdeal C ≤
+              AlgebraicGeometry.intersectionWithComplementaryCurveIdeal C)).ker 1
+          ((Scheme.Modules.pullback (AlgebraicGeometry.complementaryCurveIdeal C).subschemeι).obj
             (Stacks.Duality.dualizingSheafOverField f))).toSheafOfModules) ∧
-      Nonempty ((Scheme.Modules.pushforward (complementaryCurveIdeal C).subschemeι).obj
-          (Stacks.Duality.dualizingSheafOverField ((complementaryCurveIdeal C).subschemeι ≫ f)) ≅
+      Nonempty ((Scheme.Modules.pushforward (AlgebraicGeometry.complementaryCurveIdeal C).subschemeι).obj
+          (Stacks.Duality.dualizingSheafOverField ((AlgebraicGeometry.complementaryCurveIdeal C).subschemeι ≫ f)) ≅
         (Stacks.Algebraization.idealPowerMultiple C 1
           (Stacks.Duality.dualizingSheafOverField f)).toSheafOfModules)) ∧
     -- (5)
@@ -1007,28 +1007,28 @@ theorem dualizingSheafOverField_closedSubcurve [IsReduced X] [IsGorenstein X]
           (Scheme.Modules.pushforward C.subschemeι).obj
             ((Scheme.Modules.pullback C.subschemeι).obj
               (Stacks.Duality.dualizingSheafOverField f)) ⊞
-          (Scheme.Modules.pushforward (complementaryCurveIdeal C).subschemeι).obj
-            ((Scheme.Modules.pullback (complementaryCurveIdeal C).subschemeι).obj
+          (Scheme.Modules.pushforward (AlgebraicGeometry.complementaryCurveIdeal C).subschemeι).obj
+            ((Scheme.Modules.pullback (AlgebraicGeometry.complementaryCurveIdeal C).subschemeι).obj
               (Stacks.Duality.dualizingSheafOverField f)))
         (b : (Scheme.Modules.pushforward C.subschemeι).obj
             ((Scheme.Modules.pullback C.subschemeι).obj
               (Stacks.Duality.dualizingSheafOverField f)) ⊞
-          (Scheme.Modules.pushforward (complementaryCurveIdeal C).subschemeι).obj
-            ((Scheme.Modules.pullback (complementaryCurveIdeal C).subschemeι).obj
+          (Scheme.Modules.pushforward (AlgebraicGeometry.complementaryCurveIdeal C).subschemeι).obj
+            ((Scheme.Modules.pullback (AlgebraicGeometry.complementaryCurveIdeal C).subschemeι).obj
               (Stacks.Duality.dualizingSheafOverField f)) ⟶
-          (Scheme.Modules.pushforward (intersectionWithComplementaryCurveIdeal C).subschemeι).obj
-            (SheafOfModules.unit (intersectionWithComplementaryCurve C).ringCatSheaf))
+          (Scheme.Modules.pushforward (AlgebraicGeometry.intersectionWithComplementaryCurveIdeal C).subschemeι).obj
+            (SheafOfModules.unit (AlgebraicGeometry.intersectionWithComplementaryCurve C).ringCatSheaf))
         (w : a ≫ b = 0), (ShortComplex.mk a b w).ShortExact) ∧
       (∃ (a : (Scheme.Modules.pushforward C.subschemeι).obj
             (Stacks.Duality.dualizingSheafOverField (C.subschemeι ≫ f)) ⟶
             Stacks.Duality.dualizingSheafOverField f)
         (b : Stacks.Duality.dualizingSheafOverField f ⟶
-          (Scheme.Modules.pushforward (complementaryCurveIdeal C).subschemeι).obj
-            ((Scheme.Modules.pullback (complementaryCurveIdeal C).subschemeι).obj
+          (Scheme.Modules.pushforward (AlgebraicGeometry.complementaryCurveIdeal C).subschemeι).obj
+            ((Scheme.Modules.pullback (AlgebraicGeometry.complementaryCurveIdeal C).subschemeι).obj
               (Stacks.Duality.dualizingSheafOverField f)))
         (w : a ≫ b = 0), (ShortComplex.mk a b w).ShortExact) ∧
-      (∃ (a : (Scheme.Modules.pushforward (complementaryCurveIdeal C).subschemeι).obj
-            (Stacks.Duality.dualizingSheafOverField ((complementaryCurveIdeal C).subschemeι ≫ f)) ⟶
+      (∃ (a : (Scheme.Modules.pushforward (AlgebraicGeometry.complementaryCurveIdeal C).subschemeι).obj
+            (Stacks.Duality.dualizingSheafOverField ((AlgebraicGeometry.complementaryCurveIdeal C).subschemeι ≫ f)) ⟶
             Stacks.Duality.dualizingSheafOverField f)
         (b : Stacks.Duality.dualizingSheafOverField f ⟶
           (Scheme.Modules.pushforward C.subschemeι).obj
@@ -1036,30 +1036,30 @@ theorem dualizingSheafOverField_closedSubcurve [IsReduced X] [IsGorenstein X]
         (w : a ≫ b = 0), (ShortComplex.mk a b w).ShortExact) ∧
       (∃ (a : (Scheme.Modules.pushforward C.subschemeι).obj
             (Stacks.Duality.dualizingSheafOverField (C.subschemeι ≫ f)) ⊞
-          (Scheme.Modules.pushforward (complementaryCurveIdeal C).subschemeι).obj
-            (Stacks.Duality.dualizingSheafOverField ((complementaryCurveIdeal C).subschemeι ≫ f)) ⟶
+          (Scheme.Modules.pushforward (AlgebraicGeometry.complementaryCurveIdeal C).subschemeι).obj
+            (Stacks.Duality.dualizingSheafOverField ((AlgebraicGeometry.complementaryCurveIdeal C).subschemeι ≫ f)) ⟶
             Stacks.Duality.dualizingSheafOverField f)
         (b : Stacks.Duality.dualizingSheafOverField f ⟶
-          (Scheme.Modules.pushforward (intersectionWithComplementaryCurveIdeal C).subschemeι).obj
-            (SheafOfModules.unit (intersectionWithComplementaryCurve C).ringCatSheaf))
+          (Scheme.Modules.pushforward (AlgebraicGeometry.intersectionWithComplementaryCurveIdeal C).subschemeι).obj
+            (SheafOfModules.unit (AlgebraicGeometry.intersectionWithComplementaryCurve C).ringCatSheaf))
         (w : a ≫ b = 0), (ShortComplex.mk a b w).ShortExact) ∧
       (∃ (a : Stacks.Duality.dualizingSheafOverField (C.subschemeι ≫ f) ⟶
           (Scheme.Modules.pullback C.subschemeι).obj (Stacks.Duality.dualizingSheafOverField f))
         (b : (Scheme.Modules.pullback C.subschemeι).obj (Stacks.Duality.dualizingSheafOverField f) ⟶
           (Scheme.Modules.pushforward (Scheme.IdealSheafData.inclusion
-            (le_sup_left : C ≤ intersectionWithComplementaryCurveIdeal C))).obj
-            (SheafOfModules.unit (intersectionWithComplementaryCurve C).ringCatSheaf))
+            (le_sup_left : C ≤ AlgebraicGeometry.intersectionWithComplementaryCurveIdeal C))).obj
+            (SheafOfModules.unit (AlgebraicGeometry.intersectionWithComplementaryCurve C).ringCatSheaf))
         (w : a ≫ b = 0), (ShortComplex.mk a b w).ShortExact) ∧
       (∃ (a : Stacks.Duality.dualizingSheafOverField
-            ((complementaryCurveIdeal C).subschemeι ≫ f) ⟶
-          (Scheme.Modules.pullback (complementaryCurveIdeal C).subschemeι).obj
+            ((AlgebraicGeometry.complementaryCurveIdeal C).subschemeι ≫ f) ⟶
+          (Scheme.Modules.pullback (AlgebraicGeometry.complementaryCurveIdeal C).subschemeι).obj
             (Stacks.Duality.dualizingSheafOverField f))
-        (b : (Scheme.Modules.pullback (complementaryCurveIdeal C).subschemeι).obj
+        (b : (Scheme.Modules.pullback (AlgebraicGeometry.complementaryCurveIdeal C).subschemeι).obj
             (Stacks.Duality.dualizingSheafOverField f) ⟶
           (Scheme.Modules.pushforward (Scheme.IdealSheafData.inclusion
-            (le_sup_right : complementaryCurveIdeal C ≤
-              intersectionWithComplementaryCurveIdeal C))).obj
-            (SheafOfModules.unit (intersectionWithComplementaryCurve C).ringCatSheaf))
+            (le_sup_right : AlgebraicGeometry.complementaryCurveIdeal C ≤
+              AlgebraicGeometry.intersectionWithComplementaryCurveIdeal C))).obj
+            (SheafOfModules.unit (AlgebraicGeometry.intersectionWithComplementaryCurve C).ringCatSheaf))
         (w : a ≫ b = 0), (ShortComplex.mk a b w).ShortExact)) := by
   have : LocallyOfFiniteType f := inferInstance
   have := AlgebraicGeometry.isInvertible_dualizingSheafOverField k f hXdim.le

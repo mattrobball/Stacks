@@ -57,64 +57,67 @@ not the lemma itself, which also covers a first morphism that is merely Koszul.
 * [The Stacks Project, Lemma 29.39.2 (04II)](https://stacks.math.columbia.edu/tag/04II)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 open Stacks.AlgebraicGeometry.RegularIdealSheaf
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- The composite of a smooth morphism with a local complete intersection morphism is a local
 complete intersection morphism. This is the smooth case of Stacks 069J. -/
-theorem isLocalCompleteIntersectionMorphism_comp_of_smooth {X Y S : Scheme.{u}}
-    (f : X ⟶ Y) (g : Y ⟶ S) [Smooth f] (hg : IsLocalCompleteIntersectionMorphism g) :
+theorem isLocalCompleteIntersectionMorphism_comp_of_smooth {X Y S : AlgebraicGeometry.Scheme.{u}}
+    (f : X ⟶ Y) (g : Y ⟶ S) [AlgebraicGeometry.Smooth f] (hg : IsLocalCompleteIntersectionMorphism g) :
     IsLocalCompleteIntersectionMorphism (f ≫ g) := by
-  have : LocallyOfFiniteType g :=
+  have : AlgebraicGeometry.LocallyOfFiniteType g :=
     locallyOfFiniteType_of_isLocalCompleteIntersectionMorphism hg
   intro x
   obtain ⟨-, V, hfxV, P, i, π, hi, hireg, hπ, hfac⟩ := hg (f.base x)
-  let _ : IsImmersion i := hi
-  let _ : Smooth π := hπ
+  let _ : AlgebraicGeometry.IsImmersion i := hi
+  let _ : AlgebraicGeometry.Smooth π := hπ
   obtain ⟨U, hxU, hUV⟩ : ∃ U : X.affineOpens, x ∈ U.val ∧ U.val ≤ f ⁻¹ᵁ V := by
     obtain ⟨-, ⟨U, hU, rfl⟩, hxU, hUV⟩ :=
       X.isBasis_affineOpens.exists_subset_of_mem_open
         (show x ∈ (f ⁻¹ᵁ V : X.Opens) from hfxV) (f ⁻¹ᵁ V).is_open'
     exact ⟨⟨U, hU⟩, hxU, hUV⟩
-  have : IsAffine U.val.toScheme := U.property
+  have : AlgebraicGeometry.IsAffine U.val.toScheme := U.property
   obtain ⟨n, j, hjimm, hjfac⟩ := exists_immersion_affineSpace (f.resLE V U.val hUV)
-  let _ : IsImmersion j := hjimm
-  have : Smooth (AffineSpace (ULift.{u} (Fin n)) V.toScheme ↘ V.toScheme) :=
+  let _ : AlgebraicGeometry.IsImmersion j := hjimm
+  have : AlgebraicGeometry.Smooth (AlgebraicGeometry.AffineSpace (ULift.{u} (Fin n)) V.toScheme ↘ V.toScheme) :=
     smooth_affineSpace_over _ _
-  have : Smooth (AffineSpace (ULift.{u} (Fin n)) P ↘ P) := smooth_affineSpace_over _ _
-  have : Smooth (j ≫ (AffineSpace (ULift.{u} (Fin n)) V.toScheme ↘ V.toScheme)) := by
+  have : AlgebraicGeometry.Smooth (AlgebraicGeometry.AffineSpace (ULift.{u} (Fin n)) P ↘ P) := smooth_affineSpace_over _ _
+  have : AlgebraicGeometry.Smooth (j ≫ (AlgebraicGeometry.AffineSpace (ULift.{u} (Fin n)) V.toScheme ↘ V.toScheme)) := by
     rw [hjfac]; infer_instance
   have hjreg : IsKoszulRegularImmersion j :=
     isKoszulRegularImmersion_of_isRegularImmersion j
       (Stacks.AlgebraicGeometry.isRegularImmersion_of_smooth_of_smooth j
-        (AffineSpace (ULift.{u} (Fin n)) V.toScheme ↘ V.toScheme))
-  have : IsImmersion (AffineSpace.map (ULift.{u} (Fin n)) i) :=
+        (AlgebraicGeometry.AffineSpace (ULift.{u} (Fin n)) V.toScheme ↘ V.toScheme))
+  have : AlgebraicGeometry.IsImmersion (AlgebraicGeometry.AffineSpace.map (ULift.{u} (Fin n)) i) :=
     MorphismProperty.of_isPullback
-      (AffineSpace.isPullback_map (n := ULift.{u} (Fin n)) i).flip hi
-  have hmapreg : IsKoszulRegularImmersion (AffineSpace.map (ULift.{u} (Fin n)) i) :=
+      (AlgebraicGeometry.AffineSpace.isPullback_map (n := ULift.{u} (Fin n)) i).flip hi
+  have hmapreg : IsKoszulRegularImmersion (AlgebraicGeometry.AffineSpace.map (ULift.{u} (Fin n)) i) :=
     Stacks.AlgebraicGeometry.isKoszulRegularImmersion_of_isPullback_of_flat
-      (AffineSpace.isPullback_map (n := ULift.{u} (Fin n)) i) hireg
+      (AlgebraicGeometry.AffineSpace.isPullback_map (n := ULift.{u} (Fin n)) i) hireg
   have hcompreg :
-      IsKoszulRegularImmersion (j ≫ AffineSpace.map (ULift.{u} (Fin n)) i) :=
+      IsKoszulRegularImmersion (j ≫ AlgebraicGeometry.AffineSpace.map (ULift.{u} (Fin n)) i) :=
     Stacks.AlgebraicGeometry.isKoszulRegularImmersion_comp j
-      (AffineSpace.map (ULift.{u} (Fin n)) i) hjreg hmapreg
+      (AlgebraicGeometry.AffineSpace.map (ULift.{u} (Fin n)) i) hjreg hmapreg
   refine ⟨finiteTypeAt_of_locallyOfFiniteType (f ≫ g) x, U.val, hxU,
-    AffineSpace (ULift.{u} (Fin n)) P, j ≫ AffineSpace.map (ULift.{u} (Fin n)) i,
-    (AffineSpace (ULift.{u} (Fin n)) P ↘ P) ≫ π, inferInstance, hcompreg, inferInstance, ?_⟩
+    AlgebraicGeometry.AffineSpace (ULift.{u} (Fin n)) P, j ≫ AlgebraicGeometry.AffineSpace.map (ULift.{u} (Fin n)) i,
+    (AlgebraicGeometry.AffineSpace (ULift.{u} (Fin n)) P ↘ P) ≫ π, inferInstance, hcompreg, inferInstance, ?_⟩
   calc U.val.ι ≫ f ≫ g = (f.resLE V U.val hUV ≫ V.ι) ≫ g := by
-        rw [Scheme.Hom.resLE_comp_ι f hUV, Category.assoc]
+        rw [AlgebraicGeometry.Scheme.Hom.resLE_comp_ι f hUV, Category.assoc]
     _ = f.resLE V U.val hUV ≫ i ≫ π := by rw [Category.assoc, hfac]
-    _ = (j ≫ AffineSpace.map (ULift.{u} (Fin n)) i) ≫
-          (AffineSpace (ULift.{u} (Fin n)) P ↘ P) ≫ π := by
+    _ = (j ≫ AlgebraicGeometry.AffineSpace.map (ULift.{u} (Fin n)) i) ≫
+          (AlgebraicGeometry.AffineSpace (ULift.{u} (Fin n)) P ↘ P) ≫ π := by
         rw [← hjfac]
-        simp only [Category.assoc, AffineSpace.map_over_assoc]
+        simp only [Category.assoc, AlgebraicGeometry.AffineSpace.map_over_assoc]
 
 end AlgebraicGeometry
 
 end
+end Stacks

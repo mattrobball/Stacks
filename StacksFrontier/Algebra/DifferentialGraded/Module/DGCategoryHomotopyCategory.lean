@@ -46,6 +46,7 @@ types are different types.
 
 @[expose] public section
 
+namespace Stacks
 open CategoryTheory
 
 universe u
@@ -170,3 +171,4 @@ theorem homotopyCategoryEquivalence_map (L M : DifferentialGradedModule A)
   exact Quot.inductionOn f fun _ => HEq.rfl
 
 end DifferentialGradedModule
+end Stacks

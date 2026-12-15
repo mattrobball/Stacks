@@ -34,10 +34,11 @@ machinery it is built from, is in `StacksFrontier/Deformation/Schlessinger/Basic
 
 * [Stacks Project, Tag 06SY](https://stacks.math.columbia.edu/tag/06SY)
 -/
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
-open IsLocalRing
+open _root_.CategoryTheory
+open _root_.IsLocalRing
 
 namespace Deformation
 
@@ -60,3 +61,4 @@ lemma cofibered_factor
 end Deformation
 
 end
+end Stacks

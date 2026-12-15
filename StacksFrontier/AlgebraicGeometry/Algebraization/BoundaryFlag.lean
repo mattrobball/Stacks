@@ -124,7 +124,7 @@ public theorem exists_boundary_flag_of_no_component (S : AlgebraizationSituation
       (S.Yι.base z).asIdeal ∈ (q.asIdeal ⊔ S.I).minimalPrimes ∧
         z ∈ (S.closedSubsetZ : Set S.Y) ∧
         p ≤ S.Yι.base y ∧ y ∉ (S.closedSubsetZ : Set S.Y) ∧
-        IsImmediateSpecialization y z := by
+        TopologicalSpace.IsImmediateSpecialization y z := by
   classical
   obtain ⟨z, hzmin⟩ := exists_minimalPrimes_sup_I S q
   have hzI : S.I ≤ (S.Yι.base z).asIdeal := le_sup_right.trans hzmin.1.2

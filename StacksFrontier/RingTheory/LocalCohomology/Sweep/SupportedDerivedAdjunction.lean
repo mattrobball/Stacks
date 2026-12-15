@@ -168,8 +168,8 @@ subcategory `Mod_{A,T} ⥤ Mod_A`. -/
 theorem comparisonPlus_comp_ι_iso [IsNoetherianRing A]
     (hT : StableUnderSpecialization T) :
     Nonempty (comparisonPlus.{u, v} A T hT ⋙ (supportedPlusProperty A T).ι ≅
-      (supportModuleProperty A T :
-        ObjectProperty (ModuleCat.{max u v} A)).ι.mapDerivedCategoryPlus) := by
+      (CategoryTheory.Functor.mapDerivedCategoryPlus (supportModuleProperty A T :
+        ObjectProperty (ModuleCat.{max u v} A)).ι)) := by
   obtain ⟨he2⟩ := equivPlus_iso.{u, v} A T hT
   let Q := supportedPlusProperty.{u, v} A T
   let P := DerivedCategoryB.derivedCategoryBPlus (supportModuleProperty.{u, max u v} A T)
@@ -185,11 +185,11 @@ theorem comparisonPlus_comp_ι_iso [IsNoetherianRing A]
       (equivPlus.{u, v} A T hT).functor ⋙ P.ι :=
     Functor.isoWhiskerLeft (equivPlus.{u, v} A T hT).functor hJcomp
   have composite_iso : (comparisonPlus.{u, v} A T hT ⋙ Q.ι) ⋙ DerivedCategory.Plus.ι ≅
-      L.mapDerivedCategoryPlus ⋙ DerivedCategory.Plus.ι := by
+      (CategoryTheory.Functor.mapDerivedCategoryPlus L) ⋙ DerivedCategory.Plus.ι := by
     refine Functor.associator (comparisonPlus.{u, v} A T hT) Q.ι DerivedCategory.Plus.ι ≪≫ ?_
     refine Functor.associator (equivPlus.{u, v} A T hT).functor J.inv
       (Q.ι ⋙ DerivedCategory.Plus.ι) ≪≫ ?_
-    exact hinc ≪≫ he2 ≪≫ (Iso.refl (L.mapDerivedCategoryPlus ⋙ DerivedCategory.Plus.ι)).symm
+    exact hinc ≪≫ he2 ≪≫ (Iso.refl ((CategoryTheory.Functor.mapDerivedCategoryPlus L) ⋙ DerivedCategory.Plus.ι)).symm
   exact ⟨Functor.fullyFaithfulCancelRight DerivedCategory.Plus.ι composite_iso⟩
 
 /-- **Stacks Project, Tag 0EF4, bounded adjunction.** Let `A` be a Noetherian ring and

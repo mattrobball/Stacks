@@ -83,9 +83,10 @@ This is part of `StacksFrontier.AlgebraicGeometry.Spaces.OverFields.PurelyTransc
   affine transition morphisms are affine.
 -/
 
+namespace Stacks
 @[expose] public section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u v w
 
@@ -166,16 +167,16 @@ private theorem isPullback_relocalizeRestrict_map_yoneda_map
           (Over.isoMk (Iso.refl _) (Over.w p).symm :
             (Over.map g).obj (Over.mk (p.left ≫ T.hom)) ≅ W).hom :
         yoneda.obj (Over.mk (p.left ≫ T.hom) : AlgebraicGeometry.BigFppfOver B S hS) ⟶
-          (OverShriek.relocalizeRestrict g).obj (yoneda.obj W))
+          (CategoryTheory.OverShriek.relocalizeRestrict g).obj (yoneda.obj W))
       (yoneda.map (Over.homMk p.left rfl :
         (Over.mk (p.left ≫ T.hom) : AlgebraicGeometry.BigFppfOver B S hS) ⟶ T))
-      ((OverShriek.relocalizeRestrict g).map (yoneda.map p))
+      ((CategoryTheory.OverShriek.relocalizeRestrict g).map (yoneda.map p))
       (yonedaEquiv.symm (𝟙 ((Over.map g).obj T)) :
         yoneda.obj T ⟶
-          (OverShriek.relocalizeRestrict g).obj (yoneda.obj ((Over.map g).obj T))) := by
+          (CategoryTheory.OverShriek.relocalizeRestrict g).obj (yoneda.obj ((Over.map g).obj T))) := by
   let C := AlgebraicGeometry.BigFppfOver B S hS
   let H : C ⥤ AlgebraicGeometry.BigFppfOver B S' hS' := Over.map g
-  let R := OverShriek.relocalizeRestrict g
+  let R := CategoryTheory.OverShriek.relocalizeRestrict g
   let W' : C := Over.mk (p.left ≫ T.hom)
   let s : W' ⟶ T := Over.homMk p.left rfl
   let e : H.obj W' ≅ W := Over.isoMk (Iso.refl _) (Over.w p).symm
@@ -219,7 +220,7 @@ theorem presheaf_property_restrict
       (AlgebraicGeometry.BigFppfOver.toScheme B S' hS')).presheaf f) :
     (MorphismProperty.inverseImage Q
       (AlgebraicGeometry.BigFppfOver.toScheme B S hS)).presheaf
-      ((OverShriek.relocalizeRestrict g).map f) := by
+      ((CategoryTheory.OverShriek.relocalizeRestrict g).map f) := by
   let P' := MorphismProperty.inverseImage Q
     (AlgebraicGeometry.BigFppfOver.toScheme B S' hS')
   let P := MorphismProperty.inverseImage Q
@@ -230,7 +231,7 @@ theorem presheaf_property_restrict
   let C := AlgebraicGeometry.BigFppfOver B S hS
   let C' := AlgebraicGeometry.BigFppfOver B S' hS'
   let H : C ⥤ C' := Over.map g
-  let R := OverShriek.relocalizeRestrict g
+  let R := CategoryTheory.OverShriek.relocalizeRestrict g
   let x : G.obj (Opposite.op (H.obj T)) := q.app (Opposite.op T) (𝟙 T)
   let q₀ : yoneda.obj (H.obj T) ⟶ G := yonedaEquiv.symm x
   let W := hf.1.pullback q₀
@@ -300,9 +301,9 @@ theorem isRepresentable_of_zariskiCover
       B S hS hF
   have hsubset : ∀ i, U i ≤ Z := fun i =>
     AlgebraicGeometry.Space.le_schematicLocus B S hS F (U i) (hcover.1 i) (hrep i)
-  have : Presheaf.IsLocallySurjective J (Sigma.desc fun i ↦ (U i).ι) := hcover.2
-  let f := Sigma.desc fun i ↦ Subfunctor.homOfLe (hsubset i)
-  have hfac : f ≫ Z.ι = Sigma.desc fun i ↦ (U i).ι := by
+  have : Presheaf.IsLocallySurjective J (Limits.Sigma.desc fun i ↦ (U i).ι) := hcover.2
+  let f := Limits.Sigma.desc fun i ↦ Subfunctor.homOfLe (hsubset i)
+  have hfac : f ≫ Z.ι = Limits.Sigma.desc fun i ↦ (U i).ι := by
     ext i
     simp [f, Subfunctor.homOfLe_ι]
   have hZls : Presheaf.IsLocallySurjective J Z.ι :=
@@ -368,10 +369,10 @@ theorem isQuasiCompact_of_isAffineHom
 theorem bigFppf_preservesPullbacks (B : AlgebraicGeometry.BigFppfSite.{u}) :
     PreservesLimitsOfShape WalkingCospan B.inclusion := by
   have : ObjectProperty.IsClosedUnderIsomorphisms
-      (fun X : Scheme.{u} => X.size < B.cutoff) :=
+      (fun X : Scheme.{u} => (AlgebraicGeometry.Scheme.size X) < B.cutoff) :=
     ⟨fun e h => by rwa [← Scheme.size_congr e]⟩
   have : ObjectProperty.IsClosedUnderLimitsOfShape
-      (fun X : Scheme.{u} => X.size < B.cutoff) WalkingCospan :=
+      (fun X : Scheme.{u} => (AlgebraicGeometry.Scheme.size X) < B.cutoff) WalkingCospan :=
     .mk' (by
       rintro _ ⟨D, hD⟩
       rw [Scheme.size_congr (HasLimit.isoOfNatIso (diagramIsoCospan D))]
@@ -558,7 +559,7 @@ theorem isRepresentable_of_closedPoints_mem_schematicLocus
   exact isRepresentable_of_subfunctor_eq_top U hUrep htop
 
 private theorem mk_globalSections_le (A : Scheme.{u}) :
-    Cardinal.mk Γ(A, ⊤) ≤ A.size ^ A.size := by
+    Cardinal.mk Γ(A, ⊤) ≤ (AlgebraicGeometry.Scheme.size A) ^ (AlgebraicGeometry.Scheme.size A) := by
   let f : Γ(A, ⊤) → ∀ V : A.affineOpens, Γ(A, V.val) :=
     fun x V => A.presheaf.map (homOfLE le_top).op x
   have hf : Function.Injective f := by
@@ -575,11 +576,11 @@ private theorem mk_globalSections_le (A : Scheme.{u}) :
       Cardinal.mk_le_of_injective hf
     _ = Cardinal.prod (fun V : A.affineOpens => Cardinal.mk Γ(A, V.val)) := by
       rw [Cardinal.mk_pi]
-    _ ≤ Cardinal.prod (fun _ : A.affineOpens => A.size) :=
-      Cardinal.prod_le_prod _ _ A.mk_sections_le_size
-    _ = A.size ^ Cardinal.mk A.affineOpens := by simp only [Cardinal.prod_const, Cardinal.lift_id]
-    _ ≤ A.size ^ A.size := Cardinal.power_le_power_left
-      (ne_of_gt (lt_of_lt_of_le Cardinal.aleph0_pos A.aleph0_le_size)) A.mk_affineOpens_le_size
+    _ ≤ Cardinal.prod (fun _ : A.affineOpens => (AlgebraicGeometry.Scheme.size A)) :=
+      Cardinal.prod_le_prod _ _ (AlgebraicGeometry.Scheme.mk_sections_le_size A)
+    _ = (AlgebraicGeometry.Scheme.size A) ^ Cardinal.mk A.affineOpens := by simp only [Cardinal.prod_const, Cardinal.lift_id]
+    _ ≤ (AlgebraicGeometry.Scheme.size A) ^ (AlgebraicGeometry.Scheme.size A) := Cardinal.power_le_power_left
+      (ne_of_gt (lt_of_lt_of_le Cardinal.aleph0_pos (AlgebraicGeometry.Scheme.aleph0_le_size A))) (AlgebraicGeometry.Scheme.mk_affineOpens_le_size A)
 
 private theorem size_spec_globalSections_lt
     (B : AlgebraicGeometry.BigFppfSite.{u}) (A : Scheme.{u}) (hA : B.Contains A) :
@@ -587,7 +588,7 @@ private theorem size_spec_globalSections_lt
   rw [AlgebraicGeometry.BigFppfSite.Contains, Scheme.size_Spec]
   apply max_lt B.aleph0_lt_cutoff
   apply (mk_globalSections_le A).trans_lt
-  rw [Cardinal.power_self_eq A.aleph0_le_size]
+  rw [Cardinal.power_self_eq (AlgebraicGeometry.Scheme.aleph0_le_size A)]
   exact B.cutoff_isStrongPrelimit hA
 
 private theorem exists_affine_factor_of_directed
@@ -847,7 +848,7 @@ theorem isAffineHom_cone_projection
   classical
   intro A a
   let K := Over j
-  have : IsConnected K := IsCofiltered.isConnected K
+  have : CategoryTheory.IsConnected K := IsCofiltered.isConnected K
   let H := Over.post (X := j) E ⋙ Over.pullback a ⋙ Over.forget (yoneda.obj A.obj)
   let cH : Cone H := (Over.forget (yoneda.obj A.obj)).mapCone
     ((Over.pullback a).mapCone (c.overPost j))
@@ -865,7 +866,7 @@ theorem isAffineHom_cone_projection
     AlgebraicGeometry.isAlgebraicSpace_pullback B S hS (c.π.app j) a hX
       (AlgebraicGeometry.isAlgebraicSpace_yoneda B S hS A.obj) (hE j)
   obtain ⟨T, hT, e, _⟩ := exists_affine_representation_of_isLimit B S hS F hF cF hcF hP
-  let e' : yoneda.obj T ≅ pullback (c.π.app j) a := e
+  let e' : yoneda.obj T ≅ Limits.pullback (c.π.app j) a := e
   refine ⟨⟨T, hT⟩, e'.hom ≫ pullback.fst _ _,
     yoneda.preimage (e'.hom ≫ pullback.snd _ _), ?_⟩
   rw [yoneda.map_preimage]
@@ -878,3 +879,4 @@ end PurelyTranscendentalDescent
 end AlgebraicGeometry
 
 end
+end Stacks

@@ -47,6 +47,7 @@ property used is the compatibility `hf`, so assuming it rather than constructing
 statement applicable to whichever comparison map is at hand.
 -/
 
+namespace Stacks
 @[expose] public section
 
 open scoped nonZeroDivisors
@@ -161,3 +162,4 @@ theorem exists_isUnit_eq_algebraMap_of_isUnit_of_flat_of_isLocalHom
   exact hfc.trans ((congrArg g hc).trans (hgO v))
 
 end
+end Stacks

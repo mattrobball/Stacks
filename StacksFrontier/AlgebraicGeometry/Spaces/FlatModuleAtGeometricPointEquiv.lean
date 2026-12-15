@@ -73,15 +73,17 @@ ringed-space predicate of Stacks 08KT on the chart, and Stacks 05VP is available
 * [Stacks Project, Tag 02X1](https://stacks.math.columbia.edu/tag/02X1)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits IsLocalRing Opposite TopologicalSpace
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.IsLocalRing Opposite _root_.TopologicalSpace
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-! ### Stacks 05VP and 0584 (2): the Zariski stalk and the geometric stalk -/
 
@@ -101,7 +103,7 @@ chart of `Y` exactly when the geometric stalk `F_{x̄}` is, the scalars being re
 The base change `F_{x̄} = (a^* F)_u ⊗_{𝒪_{U, u}} 𝒪_{X, x̄}` of Stacks 05VP is along a faithfully
 flat map, so Stacks 0584 (2) applies to it. -/
 theorem flat_chartZariskiModuleStalk_iff_flat_geometricModuleStalk
-    [F.IsQuasicoherentOnSite]
+    [(SheafOfModules.IsQuasicoherentOnSite F)]
     (φ : ↥(chartLocalRing B S hS Ys.obj V) →+* ↥(chartLocalRing B S hS Xs.obj N))
     (χ : ↥(chartLocalRing B S hS Ys.obj V) →+* ↥(etaleLocalRing B S hS Xs.obj xbar))
     (hφ : (chartLocalRingToEtaleLocalRing B S hS Xs.obj Xs.property N).comp φ = χ) :
@@ -160,7 +162,7 @@ end Stalks
 section Pointed
 
 variable {Xs Ys : AlgebraicSpaces B S hS} (f : Xs ⟶ Ys)
-  (F : Modules.{u, u} B S hS Xs.obj Xs.property) [F.IsQuasicoherentOnSite]
+  (F : Modules.{u, u} B S hS Xs.obj Xs.property) [(SheafOfModules.IsQuasicoherentOnSite F)]
   {xbar : GeometricPoint B S hS Xs.obj}
 
 /-- **Stacks 05VU at one commuting square of charts.**  In a commuting square of étale scheme
@@ -229,7 +231,7 @@ theorem exists_chartLift_of_chartPoint (hX : IsAlgebraicSpace B S hS X)
     have ht : ((BigFppfOver.toScheme B S hS).map (eqToHom hsite).unop)
         (IsLocalRing.closedPoint xbar.val.carrier) =
         IsLocalRing.closedPoint ubar.val.carrier := by
-      change (_ : Spec (.of ubar.val.carrier)) = _
+      change (_ : AlgebraicGeometry.Spec (.of ubar.val.carrier)) = _
       exact Subsingleton.elim _ _
     change ((BigFppfOver.toScheme B S hS).map ubar.val.value)
       (((BigFppfOver.toScheme B S hS).map (eqToHom hsite).unop)
@@ -276,7 +278,7 @@ equivalence also says that condition (1) does not depend on the chosen square or
 @[stacks 05VU]
 theorem isFlatOverAt_exists_chartDiagram_iff_isFlatOverAtGeometricPoint
     {Xs Ys : AlgebraicSpaces B S hS} (f : Xs ⟶ Ys)
-    (F : Modules.{u, u} B S hS Xs.obj Xs.property) [F.IsQuasicoherentOnSite]
+    (F : Modules.{u, u} B S hS Xs.obj Xs.property) [(SheafOfModules.IsQuasicoherentOnSite F)]
     (xbar : GeometricPoint B S hS Xs.obj) :
     (∃ (d : ChartDiagram B S hS Xs.obj Ys.obj f.hom) (u : chartScheme d.U),
         ChartPoint B S hS d.U.obj.left d.U.obj.hom u xbar.image ∧
@@ -309,3 +311,4 @@ theorem isFlatOverAt_exists_chartDiagram_iff_isFlatOverAtGeometricPoint
 end AlgebraicGeometry.Space
 
 end
+end Stacks

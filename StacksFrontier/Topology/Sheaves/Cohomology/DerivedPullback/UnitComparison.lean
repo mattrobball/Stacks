@@ -54,7 +54,7 @@ in it; the third is then never met, and the second only as the implicit argument
 
 @[expose] public noncomputable section
 
-open AlgebraicGeometry CategoryTheory RingedSpaceModuleAdjunction TopologicalSpace
+open AlgebraicGeometry CategoryTheory _root_.Stacks.RingedSpaceModuleAdjunction TopologicalSpace
 open Stacks.Cohomology.DerivedAdjunctionOnRingedSpaces
 open Stacks.Cohomology.SpaceInverseSystems (ringedSiteOfSpace)
 

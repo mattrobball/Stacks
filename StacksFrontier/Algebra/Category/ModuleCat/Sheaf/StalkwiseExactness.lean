@@ -73,6 +73,7 @@ target are written, and Mathlib's stalkwise exactness theorem is stated at the `
 -/
 
 
+namespace Stacks
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits Opposite TopologicalSpace ZeroObject
@@ -80,6 +81,7 @@ open CategoryTheory CategoryTheory.Limits Opposite TopologicalSpace ZeroObject
 universe u
 
 namespace AlgebraicGeometry.SheafOfModules
+open scoped _root_.AlgebraicGeometry
 
 variable {X : TopCat.{u}}
   (O : CategoryTheory.Sheaf (Opens.grothendieckTopology X) RingCat.{u}) (x : X)
@@ -221,3 +223,4 @@ theorem shortExact_iff_stalkFunctor_map_shortExact
 end AlgebraicGeometry.SheafOfModules
 
 end
+end Stacks

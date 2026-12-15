@@ -167,8 +167,8 @@ namespace Stacks.EtaleCohomology
 abelian groups living one universe up. The same instance as in
 `StacksFrontier/AlgebraicGeometry/EtaleCohomology/BaseChangeHigher/StalkwiseCriterion.lean`, which
 is private there. -/
-private instance : PreservesFilteredColimitsOfSize.{u, u} (forget Ab.{u + 1}) :=
-  preservesFilteredColimitsOfSize_of_univLE.{u + 1, u + 1, u, u} (forget Ab.{u + 1})
+private instance : PreservesFilteredColimitsOfSize.{u, u} (CategoryTheory.forget Ab.{u + 1}) :=
+  preservesFilteredColimitsOfSize_of_univLE.{u + 1, u + 1, u, u} (CategoryTheory.forget Ab.{u + 1})
 
 /-! ### Covering families of geometric points detect isomorphisms, zero objects, monomorphisms -/
 
@@ -191,12 +191,12 @@ public theorem isIso_of_geometricStalkAb_family
     (x : ∀ t, Spec (.of (Ω t)) ⟶ X) (hx : ⋃ t, Set.range (x t) = Set.univ)
     {F G : Sheaf (smallEtaleTopology X) Ab.{u + 1}} (φ : F ⟶ G)
     (hφ : ∀ t, IsIso ((smallEtaleStalkAb (x t)).map φ)) : IsIso φ := by
-  rw [← isIso_iff_of_reflects_iso _ (sheafCompose (smallEtaleTopology X) (forget Ab.{u + 1}))]
+  rw [← isIso_iff_of_reflects_iso _ (sheafCompose (smallEtaleTopology X) (CategoryTheory.forget Ab.{u + 1}))]
   refine isIso_of_geometricStalk_family.{0, u} x hx _ fun t ↦ ?_
   have hiso : IsIso ((smallEtaleStalkAb (x t)).map φ) := hφ t
   refine (NatIso.isIso_map_iff
-    ((pointSmallEtale (x t)).sheafFiberCompIso (forget Ab.{u + 1})) φ).2 ?_
-  exact inferInstanceAs (IsIso ((forget Ab.{u + 1}).map ((smallEtaleStalkAb (x t)).map φ)))
+    ((pointSmallEtale (x t)).sheafFiberCompIso (CategoryTheory.forget Ab.{u + 1})) φ).2 ?_
+  exact inferInstanceAs (IsIso ((CategoryTheory.forget Ab.{u + 1}).map ((smallEtaleStalkAb (x t)).map φ)))
 
 /-- **A covering family of geometric points detects the zero sheaf.** An abelian sheaf on the
 small étale site of `X` whose stalk vanishes at every member of a family of geometric points
@@ -281,12 +281,12 @@ public theorem mono_smallEtaleUnitAb_of_surjective {T' T : Scheme.{u}} (π : T' 
     [Surjective π] (F : Sheaf (smallEtaleTopology T) Ab.{u + 1}) :
     Mono ((smallEtaleAdjunctionAb π).unit.app F) := by
   refine mono_of_geometricStalkAb_family
-    (fun y : T' ↦ T'.algClosedPointHom y ≫ π) ?_ _ fun y ↦ ?_
+    (fun y : T' ↦ (AlgebraicGeometry.Scheme.algClosedPointHom T' y) ≫ π) ?_ _ fun y ↦ ?_
   · ext t
     simp only [Set.mem_iUnion, Set.mem_range, Set.mem_univ, iff_true]
     obtain ⟨y, hy⟩ := π.surjective t
     refine ⟨y, default, ?_⟩
-    rw [Scheme.Hom.comp_apply, algClosedPointHom_apply]
+    rw [Scheme.Hom.comp_apply, AlgebraicGeometry.Scheme.algClosedPointHom_apply]
     exact hy
   · exact mono_smallEtaleStalkAb_map_unit π _ F
 

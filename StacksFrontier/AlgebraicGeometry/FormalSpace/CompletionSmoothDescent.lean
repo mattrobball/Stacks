@@ -32,18 +32,20 @@ surjective and étale after every represented base change, and smoothness descen
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.FormalSpace
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **The completion of a morphism of the site is a base change of it.** For `h : U' ⟶ U` and
 a base-change stable property `P` of `h`, the morphism of completions `U'_{/h⁻¹T} ⟶ U_{/T}` has
 `P` after every represented base change (Stacks 0APV). -/
-theorem relative_completionSheafMap_yoneda_map (P : MorphismProperty Scheme.{u})
+theorem relative_completionSheafMap_yoneda_map (P : MorphismProperty AlgebraicGeometry.Scheme.{u})
     [P.IsStableUnderBaseChange] {U' U : BigFppfOver B S hS} (h : U' ⟶ U)
     (hP : P ((BigFppfOver.toScheme B S hS).map h)) (T : Set (Space.points B S hS (yoneda.obj U))) :
     (MorphismProperty.inverseImage P (BigFppfOver.toScheme B S hS)).relative
@@ -137,3 +139,4 @@ theorem exists_hasPropertyULift_isSmoothULift_completionSheafMap_of_etale_cover
     (relative_completionSheafMap_yoneda_map B S hS _ h hSurj _) hrep hG' hsm hψ.1 hψ.2⟩
 
 end AlgebraicGeometry.FormalSpace
+end Stacks

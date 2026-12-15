@@ -115,15 +115,17 @@ hypotheses travel forward and only the conclusion has to be reflected.
 * [Stacks Project, Tag 0GV6](https://stacks.math.columbia.edu/tag/0GV6)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) {T S : Scheme.{u}} (hT : B.Contains T) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) {T S : AlgebraicGeometry.Scheme.{u}} (hT : B.Contains T) (hS : B.Contains S)
   (g : B.obj hT ⟶ B.obj hS)
 
 /-! ### Subfunctors across the lower-shriek extension -/
@@ -136,10 +138,10 @@ variable {X : (BigFppfOver B T hT)ᵒᵖ ⥤ Type u}
 factorization `ψ` of the structure morphism of `W` together with a section `s` of `X` over
 `(W, ψ)` -- lies in the subfunctor of `Λ X` cut out by `Z ⊆ X` exactly when `s` lies in `Z`. -/
 theorem mem_relocalizeSubfunctor_iff (Z : Subfunctor X) (W : (BigFppfOver B S hS)ᵒᵖ)
-    (x : ((OverShriek.relocalizePresheafFunctor g).obj X).obj W) :
+    (x : ((CategoryTheory.OverShriek.relocalizePresheafFunctor g).obj X).obj W) :
     x ∈ (relocalizeSubfunctor B hT hS g Z).obj W ↔
       x.val.snd ∈ Z.obj (op (Over.mk x.val.fst)) :=
-  OverShriek.mem_range_relocalizePresheafFunctor_map_ι g Z W x
+  CategoryTheory.OverShriek.mem_range_relocalizePresheafFunctor_map_ι g Z W x
 
 /-- **The relocalization of subfunctors commutes with preimages.**  For a morphism
 `k : Y ⟶ X` of presheaves on the big fppf site of `T`, the subfunctor of `Λ Y` cut out by the
@@ -148,11 +150,11 @@ theorem relocalizeSubfunctor_preimage {Y : (BigFppfOver B T hT)ᵒᵖ ⥤ Type u
     (k : Y ⟶ X) :
     relocalizeSubfunctor B hT hS g (Z.preimage k) =
       (relocalizeSubfunctor B hT hS g Z).preimage
-        ((OverShriek.relocalizePresheafFunctor g).map k) := by
+        ((CategoryTheory.OverShriek.relocalizePresheafFunctor g).map k) := by
   refine Subfunctor.ext (funext fun W => ?_)
   ext x
   rw [mem_relocalizeSubfunctor_iff]
-  change _ ↔ ((OverShriek.relocalizePresheafFunctor g).map k).app W x ∈
+  change _ ↔ ((CategoryTheory.OverShriek.relocalizePresheafFunctor g).map k).app W x ∈
     (relocalizeSubfunctor B hT hS g Z).obj W
   rw [mem_relocalizeSubfunctor_iff]
   rfl
@@ -160,15 +162,15 @@ theorem relocalizeSubfunctor_preimage {Y : (BigFppfOver B T hT)ᵒᵖ ⥤ Type u
 /-- **The lower-shriek extension on morphisms, read on sections.**  It leaves the factorization
 alone and applies the morphism to the section. -/
 theorem relocalize_map_app_val {Y : (BigFppfOver B T hT)ᵒᵖ ⥤ Type u} (p : Y ⟶ X)
-    (W : (BigFppfOver B S hS)ᵒᵖ) (x : ((OverShriek.relocalizePresheafFunctor g).obj Y).obj W) :
-    (((OverShriek.relocalizePresheafFunctor g).map p).app W x).val =
+    (W : (BigFppfOver B S hS)ᵒᵖ) (x : ((CategoryTheory.OverShriek.relocalizePresheafFunctor g).obj Y).obj W) :
+    (((CategoryTheory.OverShriek.relocalizePresheafFunctor g).map p).app W x).val =
       ⟨x.val.fst, p.app (op (Over.mk x.val.fst)) x.val.snd⟩ :=
   rfl
 
 /-- **The relocalization of a range is the range of the relocalization.** -/
 theorem relocalizeSubfunctor_range {Y : (BigFppfOver B T hT)ᵒᵖ ⥤ Type u} (p : Y ⟶ X) :
     relocalizeSubfunctor B hT hS g (Subfunctor.range p) =
-      Subfunctor.range ((OverShriek.relocalizePresheafFunctor g).map p) := by
+      Subfunctor.range ((CategoryTheory.OverShriek.relocalizePresheafFunctor g).map p) := by
   refine Subfunctor.ext (funext fun W => ?_)
   ext x
   rw [mem_relocalizeSubfunctor_iff]
@@ -216,14 +218,14 @@ variable {X : (BigFppfOver B T hT)ᵒᵖ ⥤ Type u}
 /-- **The scheme chart of `Λ X` attached to a scheme chart of `X`**: the same scheme, read over
 `S`, mapping to `Λ X` through the identification `Λ h_U ≅ h_{j U}` of Stacks 03I4 part (2). -/
 def relocalizeChartHom {U : BigFppfOver B T hT} (a : yoneda.obj U ⟶ X) :
-    yoneda.obj ((Over.map g).obj U) ⟶ (OverShriek.relocalizePresheafFunctor g).obj X :=
-  (OverShriek.relocalizeYonedaIso g).inv.app U ≫ (OverShriek.relocalizePresheafFunctor g).map a
+    yoneda.obj ((Over.map g).obj U) ⟶ (CategoryTheory.OverShriek.relocalizePresheafFunctor g).obj X :=
+  (CategoryTheory.OverShriek.relocalizeYonedaIso g).inv.app U ≫ (CategoryTheory.OverShriek.relocalizePresheafFunctor g).map a
 
 /-- The extension of a chart is the attached chart precomposed with an isomorphism. -/
 private theorem map_eq_inv_comp_relocalizeChartHom {U : BigFppfOver B T hT}
     (a : yoneda.obj U ⟶ X) :
-    (OverShriek.relocalizePresheafFunctor g).map a =
-      inv ((OverShriek.relocalizeYonedaIso g).inv.app U) ≫ relocalizeChartHom B hT hS g a := by
+    (CategoryTheory.OverShriek.relocalizePresheafFunctor g).map a =
+      inv ((CategoryTheory.OverShriek.relocalizeYonedaIso g).inv.app U) ≫ relocalizeChartHom B hT hS g a := by
   rw [relocalizeChartHom, ← Category.assoc, IsIso.inv_hom_id, Category.id_comp]
 
 /-- **A scheme chart of `X` is étale exactly when the attached chart of `Λ X` is.** -/
@@ -249,7 +251,7 @@ theorem preimage_relocalizeChartHom (Z : Subfunctor X) {U : BigFppfOver B T hT}
     (a : yoneda.obj U ⟶ X) :
     (relocalizeSubfunctor B hT hS g Z).preimage (relocalizeChartHom B hT hS g a) =
       (relocalizeSubfunctor B hT hS g (Z.preimage a)).preimage
-        ((OverShriek.relocalizeYonedaIso g).inv.app U) := by
+        ((CategoryTheory.OverShriek.relocalizeYonedaIso g).inv.app U) := by
   rw [relocalizeChartHom, Subfunctor.preimage_comp, ← relocalizeSubfunctor_preimage]
 
 /-- **A closed-subscheme presentation of the inverse image on a chart relocalizes.**  If the
@@ -261,15 +263,15 @@ theorem preimage_relocalizeChartHom_range (Z : Subfunctor X) {U R : BigFppfOver 
     (relocalizeSubfunctor B hT hS g Z).preimage (relocalizeChartHom B hT hS g a) =
       Subfunctor.range (yoneda.map ((Over.map g).map j)) := by
   rw [preimage_relocalizeChartHom, hj, relocalizeSubfunctor_range]
-  have hnat : yoneda.map ((Over.map g).map j) ≫ (OverShriek.relocalizeYonedaIso g).inv.app U =
-      (OverShriek.relocalizeYonedaIso g).inv.app R ≫
-        (OverShriek.relocalizePresheafFunctor g).map (yoneda.map j) :=
-    (OverShriek.relocalizeYonedaIso g).inv.naturality j
-  rw [show Subfunctor.range ((OverShriek.relocalizePresheafFunctor g).map (yoneda.map j)) =
+  have hnat : yoneda.map ((Over.map g).map j) ≫ (CategoryTheory.OverShriek.relocalizeYonedaIso g).inv.app U =
+      (CategoryTheory.OverShriek.relocalizeYonedaIso g).inv.app R ≫
+        (CategoryTheory.OverShriek.relocalizePresheafFunctor g).map (yoneda.map j) :=
+    (CategoryTheory.OverShriek.relocalizeYonedaIso g).inv.naturality j
+  rw [show Subfunctor.range ((CategoryTheory.OverShriek.relocalizePresheafFunctor g).map (yoneda.map j)) =
       Subfunctor.range (yoneda.map ((Over.map g).map j) ≫
-        (OverShriek.relocalizeYonedaIso g).inv.app U) from
-    ((range_isIso_comp_presheaf B hS ((OverShriek.relocalizeYonedaIso g).inv.app R)
-      ((OverShriek.relocalizePresheafFunctor g).map (yoneda.map j))).symm.trans
+        (CategoryTheory.OverShriek.relocalizeYonedaIso g).inv.app U) from
+    ((range_isIso_comp_presheaf B hS ((CategoryTheory.OverShriek.relocalizeYonedaIso g).inv.app R)
+      ((CategoryTheory.OverShriek.relocalizePresheafFunctor g).map (yoneda.map j))).symm.trans
       (congrArg Subfunctor.range hnat.symm))]
   exact preimage_range_comp_isIso_presheaf B hS _ _
 
@@ -380,7 +382,7 @@ with the extension. -/
 theorem smallerBasePresheafForgetIso_inv_app_comp_hom (F : (BigFppfOver B T hT)ᵒᵖ ⥤ Type u) :
     (smallerBasePresheafForgetIso B T S hT hS g).inv.app F ≫
         ((smallerBasePresheafEquivalence B T S hT hS g).functor.obj F).hom =
-      OverShriek.viewStructureMap g F := by
+      CategoryTheory.OverShriek.viewStructureMap g F := by
   ext W s
   exact Over.OverMorphism.ext rfl
 
@@ -393,10 +395,10 @@ The extension is *not* full -- it is only faithful,
 cannot be dropped: it is exactly what makes the morphism one of the slice
 `AlgebraicGeometry.SpacesOverSmallerBase` in which Stacks 04SG is an equivalence. -/
 theorem exists_map_eq_of_comp_viewStructureMap
-    (k : (OverShriek.relocalizePresheafFunctor g).obj X ⟶
-      (OverShriek.relocalizePresheafFunctor g).obj Y)
-    (hk : k ≫ OverShriek.viewStructureMap g Y = OverShriek.viewStructureMap g X) :
-    ∃ α : X ⟶ Y, (OverShriek.relocalizePresheafFunctor g).map α = k := by
+    (k : (CategoryTheory.OverShriek.relocalizePresheafFunctor g).obj X ⟶
+      (CategoryTheory.OverShriek.relocalizePresheafFunctor g).obj Y)
+    (hk : k ≫ CategoryTheory.OverShriek.viewStructureMap g Y = CategoryTheory.OverShriek.viewStructureMap g X) :
+    ∃ α : X ⟶ Y, (CategoryTheory.OverShriek.relocalizePresheafFunctor g).map α = k := by
   have hX := smallerBasePresheafForgetIso_inv_app_comp_hom B hT hS g X
   have hY := smallerBasePresheafForgetIso_inv_app_comp_hom B hT hS g Y
   have hw : ((smallerBasePresheafForgetIso B T S hT hS g).hom.app X ≫ k ≫
@@ -433,7 +435,7 @@ variable {X X' : AlgebraicSpaces B T hT}
 /-- The underlying morphism of presheaves of the lower-shriek extension of a morphism of
 algebraic spaces. -/
 theorem relocalizeHom_hom {W : AlgebraicSpaces B T hT} (q : W ⟶ X) :
-    (relocalizeHom B hT hS g q).hom = (OverShriek.relocalizePresheafFunctor g).map q.hom :=
+    (relocalizeHom B hT hS g q).hom = (CategoryTheory.OverShriek.relocalizePresheafFunctor g).map q.hom :=
   rfl
 
 /-- **The lower-shriek extension of a factorization.**  If `α ≫ f = q` then `Λ α` factors `Λ q`
@@ -443,7 +445,7 @@ theorem relocalizeHom_comp {W : AlgebraicSpaces B T hT} (f : X' ⟶ X) (q : W �
     relocalizeHom B hT hS g α ≫ relocalizeHom B hT hS g f = relocalizeHom B hT hS g q := by
   subst hα
   exact ObjectProperty.hom_ext _
-    ((OverShriek.relocalizePresheafFunctor g).map_comp α.hom f.hom).symm
+    ((CategoryTheory.OverShriek.relocalizePresheafFunctor g).map_comp α.hom f.hom).symm
 
 /-- **A morphism of algebraic spaces over `S` between relocalized spaces, commuting with the
 relocalization of a morphism, is the relocalization of a morphism over `T`.**  This is
@@ -453,23 +455,23 @@ theorem exists_hom_eq_of_relocalize {W : AlgebraicSpaces B T hT} (f : X' ⟶ X) 
     (m : relocalizeSpace B hT hS g W ⟶ relocalizeSpace B hT hS g X')
     (hm : m ≫ relocalizeHom B hT hS g f = relocalizeHom B hT hS g p) :
     ∃ α : W ⟶ X', α ≫ f = p ∧ (relocalizeHom B hT hS g α).hom = m.hom := by
-  have hm0 : m.hom ≫ (OverShriek.relocalizePresheafFunctor g).map f.hom =
-      (OverShriek.relocalizePresheafFunctor g).map p.hom :=
+  have hm0 : m.hom ≫ (CategoryTheory.OverShriek.relocalizePresheafFunctor g).map f.hom =
+      (CategoryTheory.OverShriek.relocalizePresheafFunctor g).map p.hom :=
     congrArg (fun φ : relocalizeSpace B hT hS g W ⟶ relocalizeSpace B hT hS g X => φ.hom) hm
-  have hm' : m.hom ≫ OverShriek.viewStructureMap g X'.obj =
-      OverShriek.viewStructureMap g W.obj := by
+  have hm' : m.hom ≫ CategoryTheory.OverShriek.viewStructureMap g X'.obj =
+      CategoryTheory.OverShriek.viewStructureMap g W.obj := by
     rw [← OverShriek.relocalize_map_viewStructureMap g f.hom, ← Category.assoc, hm0,
       OverShriek.relocalize_map_viewStructureMap]
   obtain ⟨a, ha⟩ := exists_map_eq_of_comp_viewStructureMap B hT hS g m.hom hm'
   have := relocalizePresheaf_faithful g
   refine ⟨ObjectProperty.homMk a, ObjectProperty.hom_ext _ ?_, ha⟩
-  refine (OverShriek.relocalizePresheafFunctor g).map_injective ?_
-  calc (OverShriek.relocalizePresheafFunctor g).map
+  refine (CategoryTheory.OverShriek.relocalizePresheafFunctor g).map_injective ?_
+  calc (CategoryTheory.OverShriek.relocalizePresheafFunctor g).map
         ((ObjectProperty.homMk a ≫ f : W ⟶ X)).hom
-      = (OverShriek.relocalizePresheafFunctor g).map a ≫
-        (OverShriek.relocalizePresheafFunctor g).map f.hom := Functor.map_comp _ _ _
-    _ = m.hom ≫ (OverShriek.relocalizePresheafFunctor g).map f.hom := by rw [ha]
-    _ = (OverShriek.relocalizePresheafFunctor g).map p.hom := hm0
+      = (CategoryTheory.OverShriek.relocalizePresheafFunctor g).map a ≫
+        (CategoryTheory.OverShriek.relocalizePresheafFunctor g).map f.hom := Functor.map_comp _ _ _
+    _ = m.hom ≫ (CategoryTheory.OverShriek.relocalizePresheafFunctor g).map f.hom := by rw [ha]
+    _ = (CategoryTheory.OverShriek.relocalizePresheafFunctor g).map p.hom := hm0
 
 /-- **Being the blowup in a closed subspace is reflected by the lower-shriek extension.**  If
 `Λ f : Λ X' ⟶ Λ X` is the blowup of `Λ X` in the closed subspace cut out by `Z`, then `f` is the
@@ -517,7 +519,7 @@ theorem isBlowupAlong_of_relocalize (Z : ClosedSubspaces B T hT X.obj) (f : X' �
           (hmorph Yo o₂.left (Over.w o₂)).property)
     refine (ObjectProperty.ι (@IsCartierOver B T hT X Z)).map_injective
       (Over.OverMorphism.ext (ObjectProperty.hom_ext _
-        ((OverShriek.relocalizePresheafFunctor g).map_injective ?_)))
+        ((CategoryTheory.OverShriek.relocalizePresheafFunctor g).map_injective ?_)))
     rw [← relocalizeHom_hom B hT hS g o₁.left, ← relocalizeHom_hom B hT hS g o₂.left, hleft]
   have hex : ∀ Yo : @CartierOver B T hT X Z,
       Nonempty (Yo ⟶ (⟨Over.mk f, hmemT⟩ : @CartierOver B T hT X Z)) := by
@@ -583,8 +585,8 @@ end Blowup
 
 section OverIntegers
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
-  (hZ : B.Contains (⊤_ Scheme.{u})) {X X' : AlgebraicSpaces B S hS}
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
+  (hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u})) {X X' : AlgebraicSpaces B S hS}
 
 /-- **Stacks 086B is reflected by the view over `Spec ℤ` of Stacks 03BS.**  If the view of
 `f : X' ⟶ X` over the terminal scheme is a `U`-admissible blowing up of the view of `X`, for the
@@ -594,7 +596,7 @@ This is `AlgebraicGeometry.Space.isAdmissibleBlowup_of_relocalize` for the struc
 `S ⟶ Spec ℤ` of the site, which is the base crossing of the first move of the proof of
 Stacks 0GV6. -/
 theorem isAdmissibleBlowup_of_viewOverIntegers (U : OpenSubspaces B S hS X.obj) (f : X' ⟶ X)
-    (h : IsAdmissibleBlowup B (⊤_ Scheme.{u}) hZ
+    (h : IsAdmissibleBlowup B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ
       (openSubspacesViewOverIntegersEquiv B S hS hZ X.obj U)
       (relocalizeHom B hS hZ (integersMap B S hS hZ) f)) :
     IsAdmissibleBlowup B S hS U f :=
@@ -605,11 +607,11 @@ The form the first move of the proof of Stacks 0GV6 needs: the admissible blowin
 over the terminal scheme has an arbitrary source, which Stacks 04SG identifies with the view of
 an algebraic space over `S` only up to isomorphism. -/
 theorem isAdmissibleBlowup_of_viewOverIntegers_iso
-    {Y' : AlgebraicSpaces B (⊤_ Scheme.{u}) hZ} (U : OpenSubspaces B S hS X.obj) (f : X' ⟶ X)
+    {Y' : AlgebraicSpaces B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ} (U : OpenSubspaces B S hS X.obj) (f : X' ⟶ X)
     (f' : Y' ⟶ relocalizeSpace B hS hZ (integersMap B S hS hZ) X)
     (e : relocalizeSpace B hS hZ (integersMap B S hS hZ) X' ≅ Y')
     (he : e.hom ≫ f' = relocalizeHom B hS hZ (integersMap B S hS hZ) f)
-    (h : IsAdmissibleBlowup B (⊤_ Scheme.{u}) hZ
+    (h : IsAdmissibleBlowup B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ
       (openSubspacesViewOverIntegersEquiv B S hS hZ X.obj U) f') :
     IsAdmissibleBlowup B S hS U f :=
   isAdmissibleBlowup_of_relocalize_iso B hS hZ (integersMap B S hS hZ) U f f' e he h
@@ -619,3 +621,4 @@ end OverIntegers
 end AlgebraicGeometry.Space
 
 end
+end Stacks

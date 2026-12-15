@@ -141,7 +141,7 @@ namespace Module
 /-- **Colength is unchanged by composing with bijections.** For `α : Q →ₗ[A] P` bijective and
 `β : S →ₗ[A] R` surjective, the image of `α ∘ₗ g ∘ₗ β` is the image of `LinearMap.range g` under
 `α`, so the two quotients are isomorphic and have the same length. -/
-public theorem length_quotient_range_comp_bijective {A : Type*} [CommRing A]
+public theorem _root_.Stacks.Module.length_quotient_range_comp_bijective {A : Type*} [CommRing A]
     {P Q R S : Type*} [AddCommGroup P] [Module A P] [AddCommGroup Q] [Module A Q]
     [AddCommGroup R] [Module A R] [AddCommGroup S] [Module A S]
     (α : Q →ₗ[A] P) (hα : Function.Bijective α) (g : R →ₗ[A] Q) (β : S →ₗ[A] R)
@@ -169,44 +169,44 @@ subadditively (`Module.length_quotient_range_comp_le`), which is the induction; 
 then compares that colength with the one actually wanted. The vanishing hypothesis `hM0` is used
 only in degree `0`, where it is the vanishing of `Ext_A^{-2}` of the global sections of the
 structure sheaf. -/
-public theorem length_quotient_range_le_mul_of_chain
+public theorem _root_.Stacks.Dualizing.length_quotient_range_le_mul_of_chain
     {A : Type u} [CommRing A] [IsNoetherianRing A] [IsLocalRing A]
     (ω : DerivedCategory (ModuleCat.{u} A))
-    (hω : Dualizing.IsNormalizedDualizingComplex.{u, u} ω) (f : A)
+    (hω : Stacks.Dualizing.IsNormalizedDualizingComplex.{u, u} ω) (f : A)
     (MM NN : ℤ → Type u)
     [∀ k, AddCommGroup (MM k)] [∀ k, Module A (MM k)]
     [∀ k, AddCommGroup (NN k)] [∀ k, Module A (NN k)]
     [∀ k, Module.Finite A (MM k)] [∀ k, Module.Finite A (NN k)]
     (ρ : ∀ k, MM k →ₗ[A] NN k) (c : ℕ∞)
     (hMreg : ∀ k, IsSMulRegular (MM k) f)
-    (hdM : ∀ k, 2 ≤ Module.depth A (IsLocalRing.maximalIdeal A) (MM k))
-    (hdN : ∀ k, 2 ≤ Module.depth A (IsLocalRing.maximalIdeal A) (NN k))
-    (hExtM : ∀ k, IsFiniteLength A (Dualizing.moduleExtInto (MM k) ω (-2)))
-    (hM0 : Subsingleton (Dualizing.moduleExtInto (MM 0) ω (-2)))
+    (hdM : ∀ k, 2 ≤ Stacks.Module.depth A (IsLocalRing.maximalIdeal A) (MM k))
+    (hdN : ∀ k, 2 ≤ Stacks.Module.depth A (IsLocalRing.maximalIdeal A) (NN k))
+    (hExtM : ∀ k, IsFiniteLength A (Stacks.Dualizing.moduleExtInto (MM k) ω (-2)))
+    (hM0 : Subsingleton (Stacks.Dualizing.moduleExtInto (MM 0) ω (-2)))
     (hker : ∀ k, LinearMap.ker (ρ k) = f • (⊤ : Submodule A (MM k)))
     (hQ : ∀ k, IsFiniteLength A (NN k ⧸ LinearMap.range (ρ k)))
     (hstep : ∀ k k' : ℤ, k + 1 = k' →
       ∃ (sk : NN k →ₗ[A] NN k') (tk : MM k →ₗ[A] MM k'),
         sk ∘ₗ ρ k = ρ k' ∘ₗ tk ∧
-          Module.length A (Dualizing.moduleExtInto (NN k) ω (-2) ⧸
-            LinearMap.range (Dualizing.objExtPrecomp (ModuleCat.ofHom sk) ω (-2))) ≤ c)
+          Module.length A (Stacks.Dualizing.moduleExtInto (NN k) ω (-2) ⧸
+            LinearMap.range (Stacks.Dualizing.objExtPrecomp (ModuleCat.ofHom sk) ω (-2))) ≤ c)
     (n : ℕ) :
     Module.length A (NN (-(n : ℤ)) ⧸ LinearMap.range (ρ (-(n : ℤ)))) ≤ (n : ℕ∞) * c := by
   have key : ∀ m : ℕ, ∃ (ν : NN (-(m : ℤ)) →ₗ[A] NN 0) (tau : MM (-(m : ℤ)) →ₗ[A] MM 0),
       ν ∘ₗ ρ (-(m : ℤ)) = ρ 0 ∘ₗ tau ∧
-      Module.length A (Dualizing.moduleExtInto (NN (-(m : ℤ))) ω (-2) ⧸
-        LinearMap.range (Dualizing.objExtPrecomp (ModuleCat.ofHom ν) ω (-2))) ≤ (m : ℕ∞) * c := by
+      Module.length A (Stacks.Dualizing.moduleExtInto (NN (-(m : ℤ))) ω (-2) ⧸
+        LinearMap.range (Stacks.Dualizing.objExtPrecomp (ModuleCat.ofHom ν) ω (-2))) ≤ (m : ℕ∞) * c := by
     intro m
     induction m with
     | zero =>
       simp only [Nat.cast_zero, zero_mul]
       refine ⟨LinearMap.id, LinearMap.id, by simp, ?_⟩
-      have htop : LinearMap.range (Dualizing.objExtPrecomp
+      have htop : LinearMap.range (Stacks.Dualizing.objExtPrecomp
           (ModuleCat.ofHom (LinearMap.id (R := A) (M := NN 0))) ω (-2)) = ⊤ := by
-        rw [ModuleCat.ofHom_id, Dualizing.objExtPrecomp_id, LinearMap.range_id]
+        rw [ModuleCat.ofHom_id, Stacks.Dualizing.objExtPrecomp_id, LinearMap.range_id]
       rw [htop]
-      have : Subsingleton (Dualizing.moduleExtInto (NN 0) ω (-2) ⧸
-          (⊤ : Submodule A (Dualizing.moduleExtInto (NN 0) ω (-2)))) :=
+      have : Subsingleton (Stacks.Dualizing.moduleExtInto (NN 0) ω (-2) ⧸
+          (⊤ : Submodule A (Stacks.Dualizing.moduleExtInto (NN 0) ω (-2)))) :=
         Submodule.Quotient.subsingleton_iff.mpr rfl
       exact le_of_eq (Module.length_eq_zero (R := A))
     | succ m ih =>
@@ -214,17 +214,17 @@ public theorem length_quotient_range_le_mul_of_chain
       obtain ⟨sk, tk, hsqs, hcs⟩ := hstep (-((m + 1 : ℕ) : ℤ)) (-(m : ℤ)) (by push_cast; ring)
       refine ⟨ν ∘ₗ sk, tau ∘ₗ tk, ?_, ?_⟩
       · rw [LinearMap.comp_assoc, hsqs, ← LinearMap.comp_assoc, hsq, LinearMap.comp_assoc]
-      · rw [ModuleCat.ofHom_comp, Dualizing.objExtPrecomp_comp]
-        refine le_trans (Module.length_quotient_range_comp_le _ _) ?_
-        calc Module.length A (Dualizing.moduleExtInto (NN (-(m : ℤ))) ω (-2) ⧸
-                LinearMap.range (Dualizing.objExtPrecomp (ModuleCat.ofHom ν) ω (-2))) +
-              Module.length A (Dualizing.moduleExtInto (NN (-((m + 1 : ℕ) : ℤ))) ω (-2) ⧸
-                LinearMap.range (Dualizing.objExtPrecomp (ModuleCat.ofHom sk) ω (-2)))
+      · rw [ModuleCat.ofHom_comp, Stacks.Dualizing.objExtPrecomp_comp]
+        refine le_trans (Stacks.Module.length_quotient_range_comp_le _ _) ?_
+        calc Module.length A (Stacks.Dualizing.moduleExtInto (NN (-(m : ℤ))) ω (-2) ⧸
+                LinearMap.range (Stacks.Dualizing.objExtPrecomp (ModuleCat.ofHom ν) ω (-2))) +
+              Module.length A (Stacks.Dualizing.moduleExtInto (NN (-((m + 1 : ℕ) : ℤ))) ω (-2) ⧸
+                LinearMap.range (Stacks.Dualizing.objExtPrecomp (ModuleCat.ofHom sk) ω (-2)))
             ≤ (m : ℕ∞) * c + c := add_le_add hbd hcs
           _ = ((m + 1 : ℕ) : ℕ∞) * c := by push_cast; rw [add_mul, one_mul]
   obtain ⟨ν, tau, hsq, hbd⟩ := key n
   refine le_trans ?_ hbd
-  exact Dualizing.length_quotient_range_le_length_quotient_range_objExtPrecomp ω hω f
+  exact Stacks.Dualizing.length_quotient_range_le_length_quotient_range_objExtPrecomp ω hω f
     (hMreg _) (hdM _) (hExtM _) (hdN _) (ρ (-(n : ℤ))) (hker _) (hQ _) ν tau (ρ 0) hM0 hsq
 
 end Dualizing
@@ -304,10 +304,10 @@ public theorem exists_endo_eq_conj_tensorModulesMap_id_mulSectionPowScheme (X : 
 /-- **The morphism out of the structure sheaf attached to a global section sends the unit section
 back to that global section.** -/
 public theorem unitHomEquivTop_app_top_one {X : Scheme.{u}} (M : X.Modules) (y : Γ(M, ⊤)) :
-    (Scheme.Modules.unitHomEquivTop M y).app ⊤ (1 : Γ(X, ⊤)) = y := by
-  have h1 : (Scheme.Modules.unitHomEquivTop M y).app ⊤ (1 : Γ(X, ⊤)) =
-      (SheafOfModules.unitHomEquiv M (Scheme.Modules.unitHomEquivTop M y)).val (op ⊤) := rfl
-  rw [h1, Scheme.Modules.unitHomEquiv_unitHomEquivTop, Scheme.Modules.sectionsTopEquiv_val]
+    (AlgebraicGeometry.Scheme.Modules.unitHomEquivTop M y).app ⊤ (1 : Γ(X, ⊤)) = y := by
+  have h1 : (AlgebraicGeometry.Scheme.Modules.unitHomEquivTop M y).app ⊤ (1 : Γ(X, ⊤)) =
+      (SheafOfModules.unitHomEquiv M (AlgebraicGeometry.Scheme.Modules.unitHomEquivTop M y)).val (op ⊤) := rfl
+  rw [h1, AlgebraicGeometry.Scheme.Modules.unitHomEquiv_unitHomEquivTop, AlgebraicGeometry.Scheme.Modules.sectionsTopEquiv_val]
   have h2 : M.presheaf.map (homOfLE (le_top : (⊤ : X.Opens) ≤ ⊤)).op = 𝟙 _ := by
     rw [show (homOfLE (le_top : (⊤ : X.Opens) ≤ ⊤)).op = 𝟙 (Opposite.op (⊤ : X.Opens)) from
       Subsingleton.elim _ _]
@@ -563,7 +563,7 @@ public noncomputable abbrev unitTwistZRestrict (k : ℤ) :
 
 variable (x : Γ(T.F, ⊤)) (x₀ : Γ(T.F₀, ⊤))
   (hx : globalSectionsMap A f T x =
-    pullbackGlobalSections (puncturedClosedFibre A f).ι T.F₀ x₀)
+    AlgebraicGeometry.pullbackGlobalSections (puncturedClosedFibre A f).ι T.F₀ x₀)
 
 /-- **Multiplication by the section pair `(x, x₀)`, as a morphism from the `k`-th twist of the
 unit triple to its `(k + 1)`-st.** -/
@@ -598,7 +598,7 @@ public theorem exists_endo_length_quotient_range_objExtPrecomp_unitTwistZRestric
     (hF₀ : T.F₀ = Stacks.Ample.unitModule (closedFibre A f))
     (ω : DerivedCategory (ModuleCat.{u} A)) :
     ∃ τ : Stacks.Ample.unitModule (closedFibre A f) ⟶ Stacks.Ample.unitModule (closedFibre A f),
-      Scheme.Modules.unitHomEquivTop T.F₀ x₀ ≫ (eqToIso hF₀).hom = τ ∧
+      AlgebraicGeometry.Scheme.Modules.unitHomEquivTop T.F₀ x₀ ≫ (eqToIso hF₀).hom = τ ∧
         ∀ k : ℤ,
           letI := puncturedClosedFibreSectionsModule A f (unitTwistZRestrict A f htf T hT k)
           letI := puncturedClosedFibreSectionsModule A f
@@ -618,7 +618,7 @@ public theorem exists_endo_length_quotient_range_objExtPrecomp_unitTwistZRestric
                   ((Scheme.Modules.pullback (puncturedClosedFibre A f).ι).map τ))) ω (-2))) := by
   have := hT.invertible_F₀
   obtain ⟨τ, hwτ, hτ⟩ := exists_endo_eq_conj_tensorModulesMap_id_mulSectionPowScheme
-    (closedFibre A f) T.F₀ hF₀ (eqToIso hF₀) (Scheme.Modules.unitHomEquivTop T.F₀ x₀)
+    (closedFibre A f) T.F₀ hF₀ (eqToIso hF₀) (AlgebraicGeometry.Scheme.Modules.unitHomEquivTop T.F₀ x₀)
   refine ⟨τ, hwτ, fun k => ?_⟩
   obtain ⟨u, v, huv⟩ := hτ k
   exact length_quotient_range_objExtPrecomp_sectionsMap_conj A f u v τ
@@ -808,19 +808,19 @@ public theorem exists_linear_bound_eulerCharacteristic_twistZ_neg
   -- the unit section of the restricted structure sheaf, and the value of `τ` on it
   have e3 : puncturedClosedFibreSectionsMap A f
         ((Scheme.Modules.pullback (puncturedClosedFibre A f).ι).map
-          (Scheme.Modules.unitHomEquivTop T.F₀ x₀))
-        (pullbackGlobalSections (puncturedClosedFibre A f).ι
+          (AlgebraicGeometry.Scheme.Modules.unitHomEquivTop T.F₀ x₀))
+        (AlgebraicGeometry.pullbackGlobalSections (puncturedClosedFibre A f).ι
           (Stacks.Ample.unitModule (closedFibre A f)) (1 : Γ(closedFibre A f, ⊤))) =
       globalSectionsMap A f T x :=
     (Stacks.AlgebraicGeometry.IdealOfClosedSubscheme.pullbackGlobalSections_naturality
         (puncturedClosedFibre A f).ι
-        (Scheme.Modules.unitHomEquivTop T.F₀ x₀) (1 : Γ(closedFibre A f, ⊤))).symm.trans
+        (AlgebraicGeometry.Scheme.Modules.unitHomEquivTop T.F₀ x₀) (1 : Γ(closedFibre A f, ⊤))).symm.trans
       ((congrArg (fun y : Γ(T.F₀, ⊤) =>
-          pullbackGlobalSections (puncturedClosedFibre A f).ι T.F₀ y)
+          AlgebraicGeometry.pullbackGlobalSections (puncturedClosedFibre A f).ι T.F₀ y)
         (unitHomEquivTop_app_top_one T.F₀ x₀)).trans hx.symm)
   have hkey : puncturedClosedFibreSectionsMap A f
         ((Scheme.Modules.pullback (puncturedClosedFibre A f).ι).map τ)
-        (pullbackGlobalSections (puncturedClosedFibre A f).ι
+        (AlgebraicGeometry.pullbackGlobalSections (puncturedClosedFibre A f).ι
           (Stacks.Ample.unitModule (closedFibre A f)) (1 : Γ(closedFibre A f, ⊤))) =
       puncturedClosedFibreSectionsMap A f
         ((Scheme.Modules.pullback (puncturedClosedFibre A f).ι).map (eqToIso hF₀).hom)
@@ -833,7 +833,7 @@ public theorem exists_linear_bound_eulerCharacteristic_twistZ_neg
       p ≠ closedPoint A → a ∉ p.asIdeal := by
     intro p hp hpne hap
     obtain ⟨c₀, hc₀⟩ := Submodule.mkQ_surjective (Ideal.span {f} : Submodule A A)
-      (e (pullbackGlobalSections (puncturedClosedFibre A f).ι
+      (e (AlgebraicGeometry.pullbackGlobalSections (puncturedClosedFibre A f).ι
         (Stacks.Ample.unitModule (closedFibre A f)) (1 : Γ(closedFibre A f, ⊤))))
     refine hx' p ⟨hp, by simpa using hpne⟩ (a * c₀) ?_ (Ideal.mul_mem_right _ _ hap)
     change e (puncturedClosedFibreSectionsMap A f

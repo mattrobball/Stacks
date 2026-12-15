@@ -35,18 +35,20 @@ of `U ⟶ M` in all algebraic spaces
 * [Stacks Project, Tag 0DUH](https://stacks.math.columbia.edu/tag/0DUH)
 -/
 
+namespace Stacks
 universe u
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Stacks.Groupoids Stacks.Morphisms
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Stacks.Groupoids Stacks.Morphisms
 open AlgebraicGeometry.GroupoidScheme
 
 noncomputable section
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-! ### Transport along an equivalence over the site -/
 
@@ -92,7 +94,7 @@ theorem comp_equivalenceOverHom_comp {W : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
 
 /-- **Being a categorical moduli space transports along an equivalence over the site.** -/
 theorem isCategoricalModuliSpace_of_comp_equivalenceOver
-    {𝒳 : CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS)}
+    {𝒳 : CategoryTheory.CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS)}
     {𝒜 : BasedCategory (BigFppfOver B S hS)}
     (E : StacksRepresentableCFG.EquivalenceOver 𝒜.p 𝒳.val.p) (N : AlgebraicSpaces B S hS)
     (f : 𝒳 ⟶ fibredCategory B S hS N.obj)
@@ -110,7 +112,7 @@ theorem isCategoricalModuliSpace_of_comp_equivalenceOver
 /-- **Being a categorical moduli space in a full subcategory transports along an equivalence over
 the site**, in the other direction. -/
 theorem isBasedCategoricalModuliSpaceIn_comp_equivalenceOver
-    {𝒳 : CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS)}
+    {𝒳 : CategoryTheory.CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS)}
     {𝒜 : BasedCategory (BigFppfOver B S hS)}
     (E : StacksRepresentableCFG.EquivalenceOver 𝒜.p 𝒳.val.p) (P : AlgebraicSpaces B S hS → Prop)
     (N : AlgebraicSpaces B S hS) (f : 𝒳 ⟶ fibredCategory B S hS N.obj)
@@ -133,11 +135,11 @@ section QuotientStack
 
 open Space
 
-variable (G : GroupoidScheme S) [IsAffine G.objects.left] [IsAffine G.arrows.left]
+variable (G : GroupoidScheme S) [AlgebraicGeometry.IsAffine G.objects.left] [AlgebraicGeometry.IsAffine G.arrows.left]
   [IsFiniteLocallyFree G.source.left] [IsFiniteLocallyFree G.target.left]
   (hU : B.Contains G.objects.left) (hR : B.Contains G.arrows.left)
-  (σ : Spec (.of (invariantRing G)) ⟶ S) (hσ : objectsToInvariantSpectrum G ≫ σ = G.objects.hom)
-  (hM : B.Contains (Spec (.of (invariantRing G))))
+  (σ : AlgebraicGeometry.Spec (.of (invariantRing G)) ⟶ S) (hσ : objectsToInvariantSpectrum G ≫ σ = G.objects.hom)
+  (hM : B.Contains (AlgebraicGeometry.Spec (.of (invariantRing G))))
   (c : Deformation.composableArrows (yoneda.obj (schemeSiteObject B hS hU))
     (yoneda.obj (schemeSiteObject B hS hR)) (yoneda.map (sourceSite hS G hU hR))
     (yoneda.map (targetSite hS G hU hR)) ⟶ yoneda.obj (schemeSiteObject B hS hR))
@@ -148,7 +150,7 @@ variable (G : GroupoidScheme S) [IsAffine G.objects.left] [IsAffine G.arrows.lef
 abbrev siteGroupoid : GroupoidInAlgebraicSpaces B S hS (Space.terminalSpace B S hS) :=
   representedGroupoid B S hS (sourceSite hS G hU hR) (targetSite hS G hU hR) c hG
 
-omit [IsAffine G.objects.left] [IsAffine G.arrows.left]
+omit [AlgebraicGeometry.IsAffine G.objects.left] [AlgebraicGeometry.IsAffine G.arrows.left]
   [IsFiniteLocallyFree (Over.Hom.left G.source)] [IsFiniteLocallyFree (Over.Hom.left G.target)] in
 /-- Invariance under the represented groupoid of a morphism out of `U`. -/
 theorem isInvariant_siteGroupoid_iff {W : AlgebraicSpaces B S hS}
@@ -167,8 +169,8 @@ theorem isBasedCategoricalModuliSpace_quotientStack (N : AlgebraicSpaces B S hS)
     (hF : IsBasedCategoricalModuliSpaceIn (fun W => Space.IsAffineSpace B S hS W.obj) N F) :
     IsBasedCategoricalModuliSpace N F := by
   classical
-  have : IsAffine ((BigFppfOver.toScheme B S hS).obj (invariantSpectrumSite hS G σ hM)) :=
-    (inferInstance : IsAffine (Spec (.of (invariantRing G))))
+  have : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj (invariantSpectrumSite hS G σ hM)) :=
+    (inferInstance : AlgebraicGeometry.IsAffine (AlgebraicGeometry.Spec (.of (invariantRing G))))
   let Mspace : AlgebraicSpaces B S hS :=
     ⟨yoneda.obj (invariantSpectrumSite hS G σ hM), isAlgebraicSpace_yoneda B S hS _⟩
   let φM : (siteGroupoid G hU hR c hG).objects ⟶ Mspace :=
@@ -224,7 +226,7 @@ include hσ hM in
 /-- **A stack presented by `G` is a categorical moduli space as soon as it is one among affine
 algebraic spaces.** -/
 theorem isCategoricalModuliSpace_of_presentation
-    {𝒳 : CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS)}
+    {𝒳 : CategoryTheory.CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS)}
     (E : StacksRepresentableCFG.EquivalenceOver
       (quotientStack (siteGroupoid G hU hR c hG)).p 𝒳.val.p)
     (N : AlgebraicSpaces B S hS) (f : 𝒳 ⟶ fibredCategory B S hS N.obj)
@@ -241,3 +243,4 @@ end AlgebraicGeometry.Stack
 end
 
 end
+end Stacks

@@ -240,7 +240,7 @@ private theorem zeroScheme_comap_ideal_eq_span {X XA Y : Scheme.{u}} [IsAffine Y
     ((AlgebraicGeometry.zeroScheme X N s).comap (i ≫ gA)).ideal ⟨⊤, isAffineOpen_top Y⟩ =
       Ideal.span ({et.hom.app ⊤ (((Scheme.Modules.pullback i).obj
         ((Scheme.Modules.pullback gA).obj N)).presheaf.map (homOfLE le_top).op
-          (pullbackGlobalSections i _ (pullbackGlobalSections gA N s)))} : Set Γ(Y, ⊤)) := by
+          (AlgebraicGeometry.pullbackGlobalSections i _ (AlgebraicGeometry.pullbackGlobalSections gA N s)))} : Set Γ(Y, ⊤)) := by
   have : Stacks.Ample.IsInvertibleModule X N :=
     ‹SheafOfModules.IsInvertible X.sheaf.obj X.ringCatSheaf.property N›
   have : Stacks.Ample.IsInvertibleModule XA ((Scheme.Modules.pullback gA).obj N) :=
@@ -255,11 +255,11 @@ private theorem zeroScheme_comap_ideal_eq_span {X XA Y : Scheme.{u}} [IsAffine Y
         Γ((Scheme.Modules.pullback i).obj ((Scheme.Modules.pullback gA).obj N), ⊤) →ₗ[Γ(Y, ⊤)]
           Γ(Y, ⊤)) (ConcreteCategory.bijective_of_isIso (et.hom.app ⊤))
   refine (congrArg (fun I : Y.IdealSheafData => I.ideal ⟨⊤, isAffineOpen_top _⟩)
-    ((Stacks.Divisors.zeroScheme_pullback i _ (pullbackGlobalSections gA N s)).trans
+    ((Stacks.Divisors.zeroScheme_pullback i _ (AlgebraicGeometry.pullbackGlobalSections gA N s)).trans
       ((congrArg (fun I => I.comap i) (Stacks.Divisors.zeroScheme_pullback gA N s)).trans
         (Scheme.IdealSheafData.comap_comp _ _ _).symm))).symm.trans ?_
   exact Stacks.Divisors.zeroScheme_ideal_of_trivialization Y _
-    (pullbackGlobalSections i _ (pullbackGlobalSections gA N s)) ⟨⊤, isAffineOpen_top Y⟩ e' _ rfl
+    (AlgebraicGeometry.pullbackGlobalSections i _ (AlgebraicGeometry.pullbackGlobalSections gA N s)) ⟨⊤, isAffineOpen_top Y⟩ e' _ rfl
 
 variable {k : Type u} [Field k] {X : Scheme.{u}} (fX : X ⟶ Spec (.of k)) [IsProper fX]
   (U : Cover.{u} → X.Opens) (hU : (⊤ : X.Opens) = ⨆ i, U i) (hUaff : ∀ i, IsAffineOpen (U i))
@@ -275,7 +275,7 @@ omit [IsProper fX] in
 theorem presheaf_map_pullbackGlobalSections {Y W : Scheme.{u}} (i : Y ⟶ W) (P : W.Modules)
     (t : Γ(P, ⊤)) :
     ((Scheme.Modules.pullback i).obj P).presheaf.map (homOfLE le_top).op
-        (pullbackGlobalSections i P t) =
+        (AlgebraicGeometry.pullbackGlobalSections i P t) =
       ((Scheme.Modules.pullbackPushforwardAdjunction i).unit.app P).app ⊤ t := by
   have hid' : ((Scheme.Modules.pullback i).obj P).presheaf.map
       (homOfLE (le_top : (⊤ : Y.Opens) ≤ ⊤)).op = 𝟙 _ := by
@@ -283,7 +283,7 @@ theorem presheaf_map_pullbackGlobalSections {Y W : Scheme.{u}} (i : Y ⟶ W) (P 
       CategoryTheory.CategoryStruct.id (Opposite.op (⊤ : Y.Opens)) from rfl]
     exact CategoryTheory.Functor.map_id _ _
   exact (ConcreteCategory.congr_hom hid' _).trans
-    (ConcreteCategory.congr_hom (pullbackGlobalSections_eq_unit i P) t)
+    (ConcreteCategory.congr_hom (AlgebraicGeometry.pullbackGlobalSections_eq_unit i P) t)
 
 /-- The ring map `A ⟶ Γ(D, 𝒪_D)` of a closed subscheme of `X_A`. -/
 abbrev divisorRingHom : A →+* Γ(D.subscheme, ⊤) :=
@@ -323,7 +323,7 @@ theorem cechFitting_eq_comap_zeroScheme (hD : IsIso (D.subschemeι ≫ fA))
     (h0 : ∀ x : Spec (.of A), Module.finrank ((Spec (.of A)).residueField x)
       (fibreCohomology fA ((Scheme.Modules.pullback gA).obj N) x 0) = 1)
     (hnz : ∀ p : PrimeSpectrum A, NonzeroAtFieldPoint fA ((Scheme.Modules.pullback gA).obj N)
-      (pullbackGlobalSections gA N s) p)
+      (AlgebraicGeometry.pullbackGlobalSections gA N s) p)
     (et : (Scheme.Modules.pullback D.subschemeι).obj ((Scheme.Modules.pullback gA).obj N) ≅
       SheafOfModules.unit D.subscheme.ringCatSheaf) :
     haveI : IsAffine D.subscheme := IsAffine.of_isIso (D.subschemeι ≫ fA)
@@ -394,7 +394,7 @@ variable {k : Type u} [Field k] {X : Scheme.{u}} (fX : X ⟶ Spec (.of k)) [IsPr
   (U : Cover.{u} → X.Opens) (hU : (⊤ : X.Opens) = ⨆ i, U i) (hUaff : ∀ i, IsAffineOpen (U i))
 
 /-- The diagonal of `X ×_k X`, as the ideal of the graph of the identity. -/
-abbrev diagIdeal : (pullback fX fX).IdealSheafData :=
+abbrev diagIdeal : (Limits.pullback fX fX).IdealSheafData :=
   Stacks.Hilbert.pointIdeal (Over.mk fX) (Over.mk fX) (𝟙 _)
 
 omit [IsProper fX] in
@@ -421,7 +421,7 @@ theorem nonzeroAtFieldPoint_pullback [IsSeparated fX] {A : Type u} [CommRing A] 
     (hA : IsPullback gA fA fX (Spec.map (CommRingCat.ofHom (algebraMap k A))))
     (N : X.Modules) [N.IsQuasicoherent] (s : Γ(N, ⊤)) (hs : s ≠ 0)
     (hd : Function.Surjective (cechD fX U N)) (p : PrimeSpectrum A) :
-    NonzeroAtFieldPoint fA ((Scheme.Modules.pullback gA).obj N) (pullbackGlobalSections gA N s)
+    NonzeroAtFieldPoint fA ((Scheme.Modules.pullback gA).obj N) (AlgebraicGeometry.pullbackGlobalSections gA N s)
       p := by
   set K := p.asIdeal.ResidueField
   let φ : A →+* K := algebraMap A K
@@ -445,7 +445,7 @@ theorem nonzeroAtFieldPoint_pullback [IsSeparated fX] {A : Type u} [CommRing A] 
     (one_tmul_ne_zero_of_ne_zero K hsc)
   intro h0
   apply hne
-  rw [← pullbackGlobalSections_comp_hom g' gA N, ConcreteCategory.comp_apply,
+  rw [← AlgebraicGeometry.pullbackGlobalSections_comp_hom g' gA N, ConcreteCategory.comp_apply,
     ConcreteCategory.comp_apply, h0, map_zero]
 
 /-- The closed subscheme cut out by the graph of a relative point lies over the point: its
@@ -480,30 +480,30 @@ theorem appLE_comp_fromSpec {Y : Scheme.{u}} [IsAffine Y] {V : X.Opens} (hV : Is
 
 /-- The Picard class of the pullback of an invertible module is the pullback of its class. -/
 theorem picardClass_pullback_module {Y Y' : Scheme.{u}} (g : Y' ⟶ Y) (L : Y.Modules)
-    (hL : Stacks.SheafOfModules.IsInvertible Y.presheaf Y.ringCatIsSheaf L)
-    (hL' : Stacks.SheafOfModules.IsInvertible Y'.presheaf Y'.ringCatIsSheaf
+    (hL : Stacks.SheafOfModules.IsInvertible Y.presheaf (AlgebraicGeometry.Scheme.ringCatIsSheaf Y) L)
+    (hL' : Stacks.SheafOfModules.IsInvertible Y'.presheaf (AlgebraicGeometry.Scheme.ringCatIsSheaf Y')
       ((Scheme.Modules.pullback g).obj L)) :
-    Y'.picardClass ((Scheme.Modules.pullback g).obj L) hL' =
-      Stacks.Picard.schemePullbackClass g (Y.picardClass L hL) := by
+    (AlgebraicGeometry.Scheme.picardClass Y' ((Scheme.Modules.pullback g).obj L) hL') =
+      Stacks.Picard.schemePullbackClass g ((AlgebraicGeometry.Scheme.picardClass Y L hL)) := by
   obtain ⟨e⟩ := nonempty_rep_picardClass_iso L hL
-  obtain ⟨e'⟩ := nonempty_rep_schemePullbackClass_iso g (Y.picardClass L hL)
-  exact ((Y'.picardClass_eq_iff _ _ hL'
-    (Stacks.Picard.picardRepresentative Y'.toRingedSpace _).property).2
+  obtain ⟨e'⟩ := nonempty_rep_schemePullbackClass_iso g ((AlgebraicGeometry.Scheme.picardClass Y L hL))
+  exact (((AlgebraicGeometry.Scheme.picardClass_eq_iff Y' _ _ hL'
+    (Stacks.Picard.picardRepresentative Y'.toRingedSpace _).property)).2
     ⟨(Scheme.Modules.pullback g).mapIso e.symm ≪≫ e'.symm⟩).trans
       (Stacks.Picard.classOf_picardRepresentative _ _)
 
 /-- An invertible module whose Picard class pulls back to zero along `g` has trivial pullback. -/
 theorem nonempty_pullback_iso_unit_of_schemePullbackClass_eq_zero {Y Y' : Scheme.{u}}
     (g : Y' ⟶ Y) (L : Y.Modules)
-    (hL : Stacks.SheafOfModules.IsInvertible Y.presheaf Y.ringCatIsSheaf L)
-    (hcl : Stacks.Picard.schemePullbackClass g (Y.picardClass L hL) = 0) :
+    (hL : Stacks.SheafOfModules.IsInvertible Y.presheaf (AlgebraicGeometry.Scheme.ringCatIsSheaf Y) L)
+    (hcl : Stacks.Picard.schemePullbackClass g ((AlgebraicGeometry.Scheme.picardClass Y L hL)) = 0) :
     Nonempty ((Scheme.Modules.pullback g).obj L ≅ SheafOfModules.unit Y'.ringCatSheaf) := by
   obtain ⟨e1⟩ := nonempty_rep_picardClass_iso L hL
-  obtain ⟨e2⟩ := nonempty_rep_schemePullbackClass_iso g (Y.picardClass L hL)
-  have h0 : Stacks.SheafOfModules.IsTrivial Y'.presheaf Y'.ringCatIsSheaf
-      (rep (Stacks.Picard.schemePullbackClass g (Y.picardClass L hL))) :=
-    (Y'.picardClass_eq_zero_iff _
-      (Stacks.Picard.picardRepresentative Y'.toRingedSpace _).property).1
+  obtain ⟨e2⟩ := nonempty_rep_schemePullbackClass_iso g ((AlgebraicGeometry.Scheme.picardClass Y L hL))
+  have h0 : Stacks.SheafOfModules.IsTrivial Y'.presheaf (AlgebraicGeometry.Scheme.ringCatIsSheaf Y')
+      (rep (Stacks.Picard.schemePullbackClass g ((AlgebraicGeometry.Scheme.picardClass Y L hL)))) :=
+    ((AlgebraicGeometry.Scheme.picardClass_eq_zero_iff Y' _
+      (Stacks.Picard.picardRepresentative Y'.toRingedSpace _).property)).1
         ((Stacks.Picard.classOf_picardRepresentative _ _).trans hcl)
   obtain ⟨e3⟩ := h0
   exact ⟨(Scheme.Modules.pullback g).mapIso e1.symm ≪≫ e2.symm ≪≫ e3⟩
@@ -513,11 +513,11 @@ omit [IsProper fX] in
 pulled-back diagonal `D_A` is the pullback of `N`. -/
 theorem nonempty_chartMap_pullback_tensor_iso [IsEffectiveCartierDivisor (diagIdeal fX)]
     (N : X.Modules) [SheafOfModules.IsInvertible X.sheaf.obj X.ringCatSheaf.property N]
-    (x : Stacks.Picard.ofScheme (pullback fX fX))
+    (x : Stacks.Picard.ofScheme (Limits.pullback fX fX))
     (hx : x + Stacks.Divisors.picardClass (diagIdeal fX) =
       Stacks.Picard.schemePullbackClass (pullback.fst fX fX)
-        (X.picardClass N ‹SheafOfModules.IsInvertible X.sheaf.obj X.ringCatSheaf.property N›))
-    {A : CommRingCat.{u}} (j : Spec A ⟶ X) (DA : (pullback fX (j ≫ fX)).IdealSheafData)
+        ((AlgebraicGeometry.Scheme.picardClass X N ‹SheafOfModules.IsInvertible X.sheaf.obj X.ringCatSheaf.property N›)))
+    {A : CommRingCat.{u}} (j : Spec A ⟶ X) (DA : (Limits.pullback fX (j ≫ fX)).IdealSheafData)
     [IsEffectiveCartierDivisor DA] (hDA : (diagIdeal fX).comap (chartMap fX fX j) = DA) :
     Nonempty ((Scheme.Modules.pullback (chartMap fX fX j)).obj (rep x) ⊗
       modulesInvertibleSheaf DA ≅ (Scheme.Modules.pullback (pullback.fst fX (j ≫ fX))).obj N) := by
@@ -527,25 +527,25 @@ theorem nonempty_chartMap_pullback_tensor_iso [IsEffectiveCartierDivisor (diagId
     unfold IsPullbackDefined
     rw [hDA]
     infer_instance
-  have hMc : Stacks.SheafOfModules.IsInvertible (pullback fX (j ≫ fX)).presheaf
-      (pullback fX (j ≫ fX)).ringCatIsSheaf
+  have hMc : Stacks.SheafOfModules.IsInvertible (Limits.pullback fX (j ≫ fX)).presheaf
+      (AlgebraicGeometry.Scheme.ringCatIsSheaf (Limits.pullback fX (j ≫ fX)))
       ((Scheme.Modules.pullback (chartMap fX fX j)).obj (rep x)) :=
     Stacks.InvertiblePullback.isInvertibleModule_pullback _ (rep x)
-  have hLD : Stacks.SheafOfModules.IsInvertible (pullback fX (j ≫ fX)).presheaf
-      (pullback fX (j ≫ fX)).ringCatIsSheaf (modulesInvertibleSheaf DA) :=
+  have hLD : Stacks.SheafOfModules.IsInvertible (Limits.pullback fX (j ≫ fX)).presheaf
+      (AlgebraicGeometry.Scheme.ringCatIsSheaf (Limits.pullback fX (j ≫ fX))) (modulesInvertibleSheaf DA) :=
     isInvertible_invertibleSheaf_picard DA
-  have hP : Stacks.SheafOfModules.IsInvertible (pullback fX (j ≫ fX)).presheaf
-      (pullback fX (j ≫ fX)).ringCatIsSheaf
+  have hP : Stacks.SheafOfModules.IsInvertible (Limits.pullback fX (j ≫ fX)).presheaf
+      (AlgebraicGeometry.Scheme.ringCatIsSheaf (Limits.pullback fX (j ≫ fX)))
       ((Scheme.Modules.pullback (pullback.fst fX (j ≫ fX))).obj N) :=
     Stacks.InvertiblePullback.isInvertibleModule_pullback _ N
   have hT := Stacks.SheafOfModules.isInvertible_tensorSheaf
-    (pullback fX (j ≫ fX)).presheaf (pullback fX (j ≫ fX)).ringCatIsSheaf
+    (Limits.pullback fX (j ≫ fX)).presheaf (AlgebraicGeometry.Scheme.ringCatIsSheaf (Limits.pullback fX (j ≫ fX)))
     ((Scheme.Modules.pullback (chartMap fX fX j)).obj (rep x)) (modulesInvertibleSheaf DA)
-  refine ((pullback fX (j ≫ fX)).picardClass_eq_iff _ _ hT hP).1 ?_
+  refine ((AlgebraicGeometry.Scheme.picardClass_eq_iff (Limits.pullback fX (j ≫ fX)) _ _ hT hP)).1 ?_
   rw [← AlgebraicGeometry.Scheme.picardClass_tensorSheaf _ _ _ hMc hLD hT,
     picardClass_pullback_module (chartMap fX fX j) (rep x)
       (Stacks.Picard.picardRepresentative _ _).property hMc,
-    show (pullback fX fX).picardClass (rep x) (Stacks.Picard.picardRepresentative _ _).property =
+    show (AlgebraicGeometry.Scheme.picardClass (Limits.pullback fX fX)) (rep x) (Stacks.Picard.picardRepresentative _ _).property =
         x from Stacks.Picard.classOf_picardRepresentative _ _,
     picardClass_pullback_module (pullback.fst fX (j ≫ fX)) N
       ‹SheafOfModules.IsInvertible X.sheaf.obj X.ringCatSheaf.property N› hP]
@@ -599,20 +599,20 @@ theorem chartFitting_diag_eq_zeroScheme [IsSeparated fX] [SmoothOfRelativeDimens
       (fibreCohomology fX N t 1) = 0)
     (hN0 : ∀ t : Spec (.of k), Module.finrank ((Spec (.of k)).residueField t)
       (fibreCohomology fX N t 0) = 1)
-    (x : Stacks.Picard.ofScheme (pullback fX fX))
+    (x : Stacks.Picard.ofScheme (Limits.pullback fX fX))
     (hx : x + Stacks.Divisors.picardClass (diagIdeal fX) =
       Stacks.Picard.schemePullbackClass (pullback.fst fX fX)
-        (X.picardClass N ‹SheafOfModules.IsInvertible X.sheaf.obj X.ringCatSheaf.property N›))
+        ((AlgebraicGeometry.Scheme.picardClass X N ‹SheafOfModules.IsInvertible X.sheaf.obj X.ringCatSheaf.property N›)))
     (V : X.Opens) (hV : IsAffineOpen V)
     (hVn : Stacks.Picard.schemePullbackClass hV.fromSpec
-      (X.picardClass N ‹SheafOfModules.IsInvertible X.sheaf.obj X.ringCatSheaf.property N›) = 0) :
+      ((AlgebraicGeometry.Scheme.picardClass X N ‹SheafOfModules.IsInvertible X.sheaf.obj X.ringCatSheaf.property N›)) = 0) :
     chartFitting fX U hU hUaff fX (rep x) hV.fromSpec =
       (AlgebraicGeometry.zeroScheme X N s).ideal ⟨V, hV⟩ := by
   rw [chartFitting]
   have hNinv : Stacks.Ample.IsInvertibleModule X N :=
     ‹SheafOfModules.IsInvertible X.sheaf.obj X.ringCatSheaf.property N›
   have : N.IsQuasicoherent := Stacks.AmpleGlobalGeneration.isQuasicoherent_of_isInvertibleModule N
-  set n := X.picardClass N ‹SheafOfModules.IsInvertible X.sheaf.obj X.ringCatSheaf.property N›
+  set n := (AlgebraicGeometry.Scheme.picardClass X N ‹SheafOfModules.IsInvertible X.sheaf.obj X.ringCatSheaf.property N›)
   set j := hV.fromSpec
   let := chartAlgebra fX j
   set gA := pullback.fst fX (j ≫ fX)
@@ -624,7 +624,7 @@ theorem chartFitting_diag_eq_zeroScheme [IsSeparated fX] [SmoothOfRelativeDimens
   have := Stacks.Hilbert.isClosedImmersion_pointGraph_of_isSeparated (Over.mk fX) T' jo
   have := Stacks.Hilbert.isClosedImmersion_pointGraph_of_isSeparated (Over.mk fX) (Over.mk fX)
     (𝟙 _)
-  obtain ⟨DA, hDAdef⟩ : ∃ D : (pullback fX (j ≫ fX)).IdealSheafData,
+  obtain ⟨DA, hDAdef⟩ : ∃ D : (Limits.pullback fX (j ≫ fX)).IdealSheafData,
       D = Stacks.Hilbert.pointIdeal (Over.mk fX) T' jo := ⟨_, rfl⟩
   have hDA : (diagIdeal fX).comap (chartMap fX fX j) = DA := by
     have h := Stacks.Hilbert.pointIdeal_comap_familyBaseChangeMap (Over.mk fX) jo (𝟙 _)
@@ -668,18 +668,18 @@ theorem familyFitting_diag_eq_zeroScheme [IsSeparated fX] [SmoothOfRelativeDimen
       (fibreCohomology fX N t 1) = 0)
     (hN0 : ∀ t : Spec (.of k), Module.finrank ((Spec (.of k)).residueField t)
       (fibreCohomology fX N t 0) = 1)
-    (x : Stacks.Picard.ofScheme (pullback fX fX))
+    (x : Stacks.Picard.ofScheme (Limits.pullback fX fX))
     (hx : x + Stacks.Divisors.picardClass (diagIdeal fX) =
       Stacks.Picard.schemePullbackClass (pullback.fst fX fX)
-        (X.picardClass N ‹SheafOfModules.IsInvertible X.sheaf.obj X.ringCatSheaf.property N›)) :
+        ((AlgebraicGeometry.Scheme.picardClass X N ‹SheafOfModules.IsInvertible X.sheaf.obj X.ringCatSheaf.property N›))) :
     familyFitting fX U hU hUaff fX (rep x) = AlgebraicGeometry.zeroScheme X N s := by
   refine Scheme.IdealSheafData.ext_of_iSup_eq_top
     (ι := {V : X.affineOpens // Stacks.Picard.schemePullbackClass V.property.fromSpec
-      (X.picardClass N ‹SheafOfModules.IsInvertible X.sheaf.obj X.ringCatSheaf.property N›) = 0})
+      ((AlgebraicGeometry.Scheme.picardClass X N ‹SheafOfModules.IsInvertible X.sheaf.obj X.ringCatSheaf.property N›)) = 0})
     (fun V => V.val) ?_ ?_
   · refine eq_top_iff.2 fun t _ => ?_
     obtain ⟨V, htV, hV⟩ := exists_affineOpen_schemePullbackClass_fromSpec_eq_zero
-      (X.picardClass N ‹SheafOfModules.IsInvertible X.sheaf.obj X.ringCatSheaf.property N›) t
+      ((AlgebraicGeometry.Scheme.picardClass X N ‹SheafOfModules.IsInvertible X.sheaf.obj X.ringCatSheaf.property N›)) t
     exact TopologicalSpace.Opens.mem_iSup.2 ⟨⟨V, hV⟩, htV⟩
   intro V
   rw [familyFitting_ideal]

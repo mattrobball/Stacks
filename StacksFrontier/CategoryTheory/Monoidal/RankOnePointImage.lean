@@ -88,10 +88,12 @@ epimorphisms.
 
 @[expose] public section
 
-open CategoryTheory MonoidalCategory Limits
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.MonoidalCategory Limits
 open scoped MonObj
 
 namespace CategoryTheory.MonoidalClosed
+open scoped _root_.CategoryTheory.MonoidalClosed
 
 variable {𝒜 : Type*} [Category 𝒜] [MonoidalCategory 𝒜] [MonoidalClosed 𝒜] {F : 𝒜}
   (a : 𝟙_ 𝒜 ⟶ F) (ahat : F ⟶ 𝟙_ 𝒜) (c : 𝟙_ 𝒜 ⟶ F) (chat : F ⟶ 𝟙_ 𝒜)
@@ -105,13 +107,13 @@ elements the left-hand side is `x ↦ (ahat ≫ a) ≫ x` and the right-hand sid
 
 Needs only `MonoidalClosed 𝒜`. -/
 theorem leftMul_curry'_comp :
-    Mon.leftMul (internalEnd F) (curry' (ahat ≫ a)) = ihomCoord a F ≫ ihomIncl ahat F := by
-  have hleft : Mon.leftMul (internalEnd F) (curry' (ahat ≫ a))
-      = (λ_ ((ihom F).obj F)).inv ≫ (curry' (ahat ≫ a) ▷ (ihom F).obj F)
+    Mon.leftMul (internalEnd F) (CategoryTheory.MonoidalClosed.curry' (ahat ≫ a)) = ihomCoord a F ≫ ihomIncl ahat F := by
+  have hleft : Mon.leftMul (internalEnd F) (CategoryTheory.MonoidalClosed.curry' (ahat ≫ a))
+      = (λ_ ((ihom F).obj F)).inv ≫ (CategoryTheory.MonoidalClosed.curry' (ahat ≫ a) ▷ (ihom F).obj F)
         ≫ MonoidalClosed.comp F F F := rfl
-  rw [hleft, curry'_whiskerRight_comp, Iso.inv_hom_id_assoc]
-  apply uncurry_injective
-  rw [uncurry_eq, id_tensor_pre_app_comp_ev, uncurry_ihomCoord_comp_ihomIncl]
+  rw [hleft, CategoryTheory.MonoidalClosed.curry'_whiskerRight_comp, Iso.inv_hom_id_assoc]
+  apply CategoryTheory.MonoidalClosed.uncurry_injective
+  rw [CategoryTheory.MonoidalClosed.uncurry_eq, CategoryTheory.MonoidalClosed.id_tensor_pre_app_comp_ev, uncurry_ihomCoord_comp_ihomIncl]
 
 /-! ### The two pairings split the two factors -/
 
@@ -152,7 +154,7 @@ epimorphism is a strong epimorphism, so this is a strong-epi/mono factorisation 
 
 Needs `MonoidalClosed 𝒜` and `Abelian 𝒜`, the latter only so that images exist. -/
 noncomputable def imageLeftMulCurry'Iso (h : a ≫ chat = 𝟙 (𝟙_ 𝒜)) (h' : c ≫ ahat = 𝟙 (𝟙_ 𝒜)) :
-    F ≅ Limits.image (Mon.leftMul (internalEnd F) (curry' (ahat ≫ a))) :=
+    F ≅ Limits.image (Mon.leftMul (internalEnd F) (CategoryTheory.MonoidalClosed.curry' (ahat ≫ a))) :=
   haveI : IsSplitEpi (ihomCoord a F) := isSplitEpi_ihomCoord a chat h
   haveI : IsSplitMono (ihomIncl ahat F) := isSplitMono_ihomIncl ahat c h'
   Limits.image.isoStrongEpiMono (ihomCoord a F) (ihomIncl ahat F)
@@ -164,7 +166,7 @@ compatible with the inclusion of the image: it carries the inclusion of the imag
 @[reassoc (attr := simp)]
 theorem imageLeftMulCurry'Iso_hom_comp_ι (h : a ≫ chat = 𝟙 (𝟙_ 𝒜)) (h' : c ≫ ahat = 𝟙 (𝟙_ 𝒜)) :
     (imageLeftMulCurry'Iso a ahat c chat h h').hom
-        ≫ Limits.image.ι (Mon.leftMul (internalEnd F) (curry' (ahat ≫ a)))
+        ≫ Limits.image.ι (Mon.leftMul (internalEnd F) (CategoryTheory.MonoidalClosed.curry' (ahat ≫ a)))
       = ihomIncl ahat F :=
   have : IsSplitEpi (ihomCoord a F) := isSplitEpi_ihomCoord a chat h
   have : IsSplitMono (ihomIncl ahat F) := isSplitMono_ihomIncl ahat c h'
@@ -176,7 +178,7 @@ theorem imageLeftMulCurry'Iso_hom_comp_ι (h : a ≫ chat = 𝟙 (𝟙_ 𝒜)) (
 theorem imageLeftMulCurry'Iso_inv_comp_ihomIncl (h : a ≫ chat = 𝟙 (𝟙_ 𝒜))
     (h' : c ≫ ahat = 𝟙 (𝟙_ 𝒜)) :
     (imageLeftMulCurry'Iso a ahat c chat h h').inv ≫ ihomIncl ahat F
-      = Limits.image.ι (Mon.leftMul (internalEnd F) (curry' (ahat ≫ a))) := by
+      = Limits.image.ι (Mon.leftMul (internalEnd F) (CategoryTheory.MonoidalClosed.curry' (ahat ≫ a))) := by
   rw [← imageLeftMulCurry'Iso_hom_comp_ι a ahat c chat h h', Iso.inv_hom_id_assoc]
 
 end Image
@@ -197,10 +199,10 @@ theorem whiskerRight_ihomIncl_comp_comp :
       (ahat ▷ (F ⊗ (ihom F).obj F)) ≫ (λ_ (F ⊗ (ihom F).obj F)).hom ≫ g
         = (F ◁ g) ≫ (ahat ▷ F) ≫ (λ_ F).hom := fun g => by
     rw [whisker_exchange_assoc, leftUnitor_naturality]
-  apply uncurry_injective
-  rw [uncurry_natural_left, MonoidalClosed.comp_eq, uncurry_curry,
+  apply CategoryTheory.MonoidalClosed.uncurry_injective
+  rw [CategoryTheory.MonoidalClosed.uncurry_natural_left, MonoidalClosed.comp_eq, CategoryTheory.MonoidalClosed.uncurry_curry,
     ← tensorHom_id (ihomIncl ahat F) ((ihom F).obj F), whiskerLeft_tensorHom_compTranspose,
-    MonoidalClosed.uncurry_id_eq_ev, uncurry_natural_left, ihomIncl, uncurry_curry,
+    MonoidalClosed.uncurry_id_eq_ev, CategoryTheory.MonoidalClosed.uncurry_natural_left, ihomIncl, CategoryTheory.MonoidalClosed.uncurry_curry,
     comp_whiskerRight, Category.assoc, ← associator_inv_naturality_left_assoc,
     ← leftUnitor_tensor_hom_assoc]
   exact key ((ihom.ev F).app F)
@@ -216,15 +218,15 @@ point is the evaluation**, transported along the identification of that image wi
 
 Needs `MonoidalClosed 𝒜`, `Abelian 𝒜` and `BraidedCategory 𝒜`. -/
 theorem imageActionRight_curry'_eq (h : a ≫ chat = 𝟙 (𝟙_ 𝒜)) (h' : c ≫ ahat = 𝟙 (𝟙_ 𝒜)) :
-    Mon.imageActionRight (internalEnd F) (curry' (ahat ≫ a))
+    Mon.imageActionRight (internalEnd F) (CategoryTheory.MonoidalClosed.curry' (ahat ≫ a))
       = ((imageLeftMulCurry'Iso a ahat c chat h h').inv ▷ (ihom F).obj F)
         ≫ (ihom.ev F).app F ≫ (imageLeftMulCurry'Iso a ahat c chat h h').hom := by
-  have hι : Mon.imageActionRight (internalEnd F) (curry' (ahat ≫ a))
-        ≫ Limits.image.ι (Mon.leftMul (internalEnd F) (curry' (ahat ≫ a)))
-      = (Limits.image.ι (Mon.leftMul (internalEnd F) (curry' (ahat ≫ a))) ▷ (ihom F).obj F)
+  have hι : Mon.imageActionRight (internalEnd F) (CategoryTheory.MonoidalClosed.curry' (ahat ≫ a))
+        ≫ Limits.image.ι (Mon.leftMul (internalEnd F) (CategoryTheory.MonoidalClosed.curry' (ahat ≫ a)))
+      = (Limits.image.ι (Mon.leftMul (internalEnd F) (CategoryTheory.MonoidalClosed.curry' (ahat ≫ a))) ▷ (ihom F).obj F)
         ≫ MonoidalClosed.comp F F F :=
     Mon.imageActionRight_comp_ι _ _
-  rw [← cancel_mono (Limits.image.ι (Mon.leftMul (internalEnd F) (curry' (ahat ≫ a)))), hι,
+  rw [← cancel_mono (Limits.image.ι (Mon.leftMul (internalEnd F) (CategoryTheory.MonoidalClosed.curry' (ahat ≫ a)))), hι,
     Category.assoc, Category.assoc,
     imageLeftMulCurry'Iso_hom_comp_ι a ahat c chat h h', ← whiskerRight_ihomIncl_comp_comp ahat,
     ← Category.assoc, ← comp_whiskerRight,
@@ -240,23 +242,24 @@ comparison into `imageActionRight_curry'_eq`.
 
 Needs `MonoidalClosed 𝒜`, `Abelian 𝒜` and `BraidedCategory 𝒜`. -/
 theorem imageRep_eq_internalEndCongr (h : a ≫ chat = 𝟙 (𝟙_ 𝒜)) (h' : c ≫ ahat = 𝟙 (𝟙_ 𝒜)) :
-    Mon.imageRep (internalEnd F) (curry' (ahat ≫ a))
+    Mon.imageRep (internalEnd F) (CategoryTheory.MonoidalClosed.curry' (ahat ≫ a))
       = (internalEndCongr (imageLeftMulCurry'Iso a ahat c chat h h')).hom := by
   apply Mon.Hom.ext'
-  change curry (Mon.imageActionRight (internalEnd F) (curry' (ahat ≫ a)))
+  change CategoryTheory.MonoidalClosed.curry (Mon.imageActionRight (internalEnd F) (CategoryTheory.MonoidalClosed.curry' (ahat ≫ a)))
     = internalEndCongrHom (imageLeftMulCurry'Iso a ahat c chat h h')
-  apply uncurry_injective
-  rw [uncurry_curry, uncurry_internalEndCongrHom, imageActionRight_curry'_eq a ahat c chat h h']
+  apply CategoryTheory.MonoidalClosed.uncurry_injective
+  rw [CategoryTheory.MonoidalClosed.uncurry_curry, uncurry_internalEndCongrHom, imageActionRight_curry'_eq a ahat c chat h h']
 
 /-- **The representation of `internalEnd F` on the image of left multiplication by the rank-one
 point is an isomorphism of monoid objects**, being the conjugation isomorphism.
 
 Needs `MonoidalClosed 𝒜`, `Abelian 𝒜` and `BraidedCategory 𝒜`. -/
 theorem isIso_imageRep_curry' (h : a ≫ chat = 𝟙 (𝟙_ 𝒜)) (h' : c ≫ ahat = 𝟙 (𝟙_ 𝒜)) :
-    IsIso (Mon.imageRep (internalEnd F) (curry' (ahat ≫ a))) := by
+    IsIso (Mon.imageRep (internalEnd F) (CategoryTheory.MonoidalClosed.curry' (ahat ≫ a))) := by
   rw [imageRep_eq_internalEndCongr a ahat c chat h h']
   infer_instance
 
 end Rep
 
 end CategoryTheory.MonoidalClosed
+end Stacks

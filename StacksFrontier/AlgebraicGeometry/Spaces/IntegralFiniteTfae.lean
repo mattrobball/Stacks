@@ -41,15 +41,17 @@ of `f` along the members of some Zariski covering of the target.
 * [Stacks Project, Tag 03ZQ](https://stacks.math.columbia.edu/tag/03ZQ)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-! ### Condition (4) implies condition (2) -/
 
@@ -58,8 +60,8 @@ is affine over an affine target. If `Q` holds on the affine base changes of the 
 along each member of some Zariski covering of the target, then it holds on the affine base changes
 of `f` itself. -/
 theorem HoldsOnAffineBaseChange.of_zariskiCover
-    {Q : MorphismProperty Scheme.{u}} (hQ : IsZariskiLocalAtTarget Q)
-    (hQaff : ∀ {Z W : Scheme.{u}} (p : W ⟶ Z), Q p → IsAffine Z → IsAffine W)
+    {Q : MorphismProperty AlgebraicGeometry.Scheme.{u}} (hQ : AlgebraicGeometry.IsZariskiLocalAtTarget Q)
+    (hQaff : ∀ {Z W : AlgebraicGeometry.Scheme.{u}} (p : W ⟶ Z), Q p → AlgebraicGeometry.IsAffine Z → AlgebraicGeometry.IsAffine W)
     {X Y : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
     (hX : IsAlgebraicSpace B S hS X) (hY : IsAlgebraicSpace B S hS Y) {f : X ⟶ Y}
     {I : Type u} {U : I → Subfunctor Y} (hU : IsZariskiCover B S hS I U)
@@ -97,7 +99,7 @@ theorem HoldsOnAffineBaseChange.of_zariskiCover
     intro y
     obtain ⟨i, hi, hy⟩ := Set.mem_iUnion₂.1 (hσ (Set.mem_univ y))
     exact ⟨⟨i, hi⟩, hy⟩
-  have hcontains : ∀ (Z' : Scheme.{u}) (k : ∀ i : {i // i ∈ σ},
+  have hcontains : ∀ (Z' : AlgebraicGeometry.Scheme.{u}) (k : ∀ i : {i // i ∈ σ},
       (BigFppfOver.toScheme B S hS).obj (W i.val) ⟶ Z'),
       (∀ i, _root_.AlgebraicGeometry.IsOpenImmersion (k i)) →
       (∀ z : Z', ∃ i, z ∈ Set.range (k i)) → B.Contains Z' := by
@@ -127,15 +129,15 @@ of the site. If `Q` holds on the affine base changes of the base change of `f` a
 surjective étale morphism `g` from a representable presheaf onto the target, then it holds on the
 affine base changes of `f` itself. -/
 theorem HoldsOnAffineBaseChange.of_etaleChart
-    {Q : MorphismProperty Scheme.{u}} [Q.RespectsIso] (hQ : IsZariskiLocalAtTarget Q)
-    (hQaff : ∀ {Z W : Scheme.{u}} (p : W ⟶ Z), Q p → IsAffine Z → IsAffine W)
+    {Q : MorphismProperty AlgebraicGeometry.Scheme.{u}} [Q.RespectsIso] (hQ : AlgebraicGeometry.IsZariskiLocalAtTarget Q)
+    (hQaff : ∀ {Z W : AlgebraicGeometry.Scheme.{u}} (p : W ⟶ Z), Q p → AlgebraicGeometry.IsAffine Z → AlgebraicGeometry.IsAffine W)
     (hdesc : IsEffectiveDescentAlongSurjectiveEtale B S hS Q)
     {X Y : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
     (hX : IsAlgebraicSpace B S hS X) (hY : IsAlgebraicSpace B S hS Y) {f : X ⟶ Y}
     {V : BigFppfOver B S hS} {g : yoneda.obj V ⟶ Y}
-    (hs : (MorphismProperty.inverseImage (@Surjective.{u} : MorphismProperty Scheme.{u})
+    (hs : (MorphismProperty.inverseImage (@AlgebraicGeometry.Surjective.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf g)
-    (he : (MorphismProperty.inverseImage (@Etale.{u} : MorphismProperty Scheme.{u})
+    (he : (MorphismProperty.inverseImage (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf g)
     (h₃ : HoldsOnAffineBaseChange B S hS Q (Limits.pullback.snd f g)) :
     HoldsOnAffineBaseChange B S hS Q f :=
@@ -152,8 +154,8 @@ is affine over an affine target. A morphism of algebraic spaces over `S` has `Q`
 base changes exactly when it is relatively representable and all of its represented base changes
 have `Q`. -/
 theorem holdsOnAffineBaseChange_iff_presheaf
-    {Q : MorphismProperty Scheme.{u}} (hQ : IsZariskiLocalAtTarget Q)
-    (hQaff : ∀ {Z W : Scheme.{u}} (p : W ⟶ Z), Q p → IsAffine Z → IsAffine W)
+    {Q : MorphismProperty AlgebraicGeometry.Scheme.{u}} (hQ : AlgebraicGeometry.IsZariskiLocalAtTarget Q)
+    (hQaff : ∀ {Z W : AlgebraicGeometry.Scheme.{u}} (p : W ⟶ Z), Q p → AlgebraicGeometry.IsAffine Z → AlgebraicGeometry.IsAffine W)
     {X Y : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
     (hX : IsAlgebraicSpace B S hS X) (hY : IsAlgebraicSpace B S hS Y) (f : X ⟶ Y) :
     HoldsOnAffineBaseChange B S hS Q f ↔
@@ -170,16 +172,16 @@ of the site. A morphism of algebraic spaces over `S` has `Q` on its affine base 
 when it does so after base change along some surjective étale morphism from a representable
 presheaf onto its target. -/
 theorem holdsOnAffineBaseChange_iff_exists_etaleChart
-    {Q : MorphismProperty Scheme.{u}} [Q.RespectsIso] (hQ : IsZariskiLocalAtTarget Q)
-    (hQaff : ∀ {Z W : Scheme.{u}} (p : W ⟶ Z), Q p → IsAffine Z → IsAffine W)
+    {Q : MorphismProperty AlgebraicGeometry.Scheme.{u}} [Q.RespectsIso] (hQ : AlgebraicGeometry.IsZariskiLocalAtTarget Q)
+    (hQaff : ∀ {Z W : AlgebraicGeometry.Scheme.{u}} (p : W ⟶ Z), Q p → AlgebraicGeometry.IsAffine Z → AlgebraicGeometry.IsAffine W)
     (hdesc : IsEffectiveDescentAlongSurjectiveEtale B S hS Q)
     {X Y : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
     (hX : IsAlgebraicSpace B S hS X) (hY : IsAlgebraicSpace B S hS Y) (f : X ⟶ Y) :
     HoldsOnAffineBaseChange B S hS Q f ↔
       ∃ (V : BigFppfOver B S hS) (g : yoneda.obj V ⟶ Y),
-        (MorphismProperty.inverseImage (@Surjective.{u} : MorphismProperty Scheme.{u})
+        (MorphismProperty.inverseImage (@AlgebraicGeometry.Surjective.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
           (BigFppfOver.toScheme B S hS)).presheaf g ∧
-        (MorphismProperty.inverseImage (@Etale.{u} : MorphismProperty Scheme.{u})
+        (MorphismProperty.inverseImage (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
           (BigFppfOver.toScheme B S hS)).presheaf g ∧
           HoldsOnAffineBaseChange B S hS Q (Limits.pullback.snd f g) :=
   ⟨fun hf => hf.exists_etaleChart hY,
@@ -191,8 +193,8 @@ is affine over an affine target. A morphism of algebraic spaces over `S` has `Q`
 base changes exactly when there is a Zariski covering of its target over whose members its base
 changes do. -/
 theorem holdsOnAffineBaseChange_iff_exists_zariskiCover
-    {Q : MorphismProperty Scheme.{u}} (hQ : IsZariskiLocalAtTarget Q)
-    (hQaff : ∀ {Z W : Scheme.{u}} (p : W ⟶ Z), Q p → IsAffine Z → IsAffine W)
+    {Q : MorphismProperty AlgebraicGeometry.Scheme.{u}} (hQ : AlgebraicGeometry.IsZariskiLocalAtTarget Q)
+    (hQaff : ∀ {Z W : AlgebraicGeometry.Scheme.{u}} (p : W ⟶ Z), Q p → AlgebraicGeometry.IsAffine Z → AlgebraicGeometry.IsAffine W)
     {X Y : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
     (hX : IsAlgebraicSpace B S hS X) (hY : IsAlgebraicSpace B S hS Y) (f : X ⟶ Y) :
     HoldsOnAffineBaseChange B S hS Q f ↔
@@ -215,7 +217,7 @@ theorem isIntegralHom_iff_representable {X Y : (BigFppfOver B S hS)ᵒᵖ ⥤ Ty
     IsIntegralHom B S hS f ↔
       (yoneda.relativelyRepresentable f ∧
         (MorphismProperty.inverseImage
-          (@_root_.AlgebraicGeometry.IsIntegralHom.{u} : MorphismProperty Scheme.{u})
+          (@_root_.AlgebraicGeometry.IsIntegralHom.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
           (BigFppfOver.toScheme B S hS)).presheaf f) :=
   (isIntegralHom_iff_holdsOnAffineBaseChange f).trans
     (holdsOnAffineBaseChange_iff_presheaf B S hS isZariskiLocalAtTarget_isIntegralHom
@@ -231,7 +233,7 @@ theorem isFinite_iff_representable {X Y : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
     IsFinite B S hS f ↔
       (yoneda.relativelyRepresentable f ∧
         (MorphismProperty.inverseImage
-          (@_root_.AlgebraicGeometry.IsFinite.{u} : MorphismProperty Scheme.{u})
+          (@_root_.AlgebraicGeometry.IsFinite.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
           (BigFppfOver.toScheme B S hS)).presheaf f) :=
   (isFinite_iff_holdsOnAffineBaseChange f).trans
     (holdsOnAffineBaseChange_iff_presheaf B S hS isZariskiLocalAtTarget_isFinite
@@ -266,3 +268,4 @@ theorem isFinite_iff_zariskiCover {X Y : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} 
 end AlgebraicGeometry.Space
 
 end
+end Stacks

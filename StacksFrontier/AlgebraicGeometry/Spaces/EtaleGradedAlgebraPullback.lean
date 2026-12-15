@@ -51,17 +51,19 @@ restriction, where everything is read at the composite chart.
 * [Stacks Project, Tag 0FQX](https://stacks.math.columbia.edu/tag/0FQX)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 open Stacks.Sheaves.GradedAlgebraInverseImage
 open Stacks.Sheaves.GradedAlgebraEssentiallySmall
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {X Y : AlgebraicSpaces B S hS} (f : X ⟶ Y) (hf : IsEtale B S hS f.hom)
     (𝒜 : SheafOfModules.GradedAlgebra.{u, u}
       (Stacks.SheafOfModules.Tensor.ringSheaf (smallEtaleRingedTopos B S hS Y).O))
@@ -102,22 +104,22 @@ sections along postcomposition, so both sides are read at the composite chart. -
 theorem restriction_mulSheafHom_comp (hc : IsEtaleRestrictionMultiplicative B S hS f hf 𝒜 𝒜' c)
     (i j : ℤ) :
     (smallEtaleSetRestriction B S hS f hf).map (mulSheafHom 𝒜 i j) ≫
-        (Sheaf.moduleSheafFunctor (structureRingSheaf B S hS X)).map (c (i + j)).hom =
+        (CategoryTheory.Sheaf.moduleSheafFunctor (structureRingSheaf B S hS X)).map (c (i + j)).hom =
       Limits.prod.lift
           ((smallEtaleSetRestriction B S hS f hf).map (Limits.prod.fst :
               moduleSetSheaf B S hS Y (𝒜.piece i) ⨯ moduleSetSheaf B S hS Y (𝒜.piece j) ⟶ _) ≫
-            (Sheaf.moduleSheafFunctor (structureRingSheaf B S hS X)).map (c i).hom)
+            (CategoryTheory.Sheaf.moduleSheafFunctor (structureRingSheaf B S hS X)).map (c i).hom)
           ((smallEtaleSetRestriction B S hS f hf).map (Limits.prod.snd :
               moduleSetSheaf B S hS Y (𝒜.piece i) ⨯ moduleSetSheaf B S hS Y (𝒜.piece j) ⟶ _) ≫
-            (Sheaf.moduleSheafFunctor (structureRingSheaf B S hS X)).map (c j).hom) ≫
+            (CategoryTheory.Sheaf.moduleSheafFunctor (structureRingSheaf B S hS X)).map (c j).hom) ≫
         mulSheafHom 𝒜' i j := by
-  refine Sheaf.hom_ext_sections fun W z => ?_
+  refine CategoryTheory.Sheaf.hom_ext_sections fun W z => ?_
   set a := (smallEtaleSetRestriction B S hS f hf).map (Limits.prod.fst :
       moduleSetSheaf B S hS Y (𝒜.piece i) ⨯ moduleSetSheaf B S hS Y (𝒜.piece j) ⟶ _) ≫
-    (Sheaf.moduleSheafFunctor (structureRingSheaf B S hS X)).map (c i).hom
+    (CategoryTheory.Sheaf.moduleSheafFunctor (structureRingSheaf B S hS X)).map (c i).hom
   set b := (smallEtaleSetRestriction B S hS f hf).map (Limits.prod.snd :
       moduleSetSheaf B S hS Y (𝒜.piece i) ⨯ moduleSetSheaf B S hS Y (𝒜.piece j) ⟶ _) ≫
-    (Sheaf.moduleSheafFunctor (structureRingSheaf B S hS X)).map (c j).hom
+    (CategoryTheory.Sheaf.moduleSheafFunctor (structureRingSheaf B S hS X)).map (c j).hom
   exact (hc i j W _ _).trans (congrArg₂ (fun s t => (𝒜'.mul i j).app W s t)
     (congrArg (fun k => k.hom.app W z) (Limits.prod.lift_fst a b)).symm
     (congrArg (fun k => k.hom.app W z) (Limits.prod.lift_snd a b)).symm)
@@ -138,14 +140,14 @@ theorem pullbackSetMap_etaleGradedPullbackPieceHom (n : ℤ) :
         (etaleGradedPullbackPieceHom c) n =
       (smallToposMorphismTypeU_inverseImageIso B S hS f hf).hom.app
           (moduleSetSheaf B S hS Y (𝒜.piece n)) ≫
-        (Sheaf.moduleSheafFunctor (structureRingSheaf B S hS X)).map (c n).hom := by
+        (CategoryTheory.Sheaf.moduleSheafFunctor (structureRingSheaf B S hS X)).map (c n).hom := by
   refine (congrArg (fun k => pullbackScalarUnit (smallEtaleRingedToposHom B S hS f) (𝒜.piece n) ≫ k)
-    ((Sheaf.moduleSheafFunctor (structureRingSheaf B S hS X)).map_comp
+    ((CategoryTheory.Sheaf.moduleSheafFunctor (structureRingSheaf B S hS X)).map_comp
       ((modulePullbackIsoEtaleModulePullback B S hS f hf).hom.app (𝒜.piece n))
       (c n).hom)).trans ?_
   refine (Category.assoc _ _ _).symm.trans ?_
   exact congrArg
-    (fun k => k ≫ (Sheaf.moduleSheafFunctor (structureRingSheaf B S hS X)).map (c n).hom)
+    (fun k => k ≫ (CategoryTheory.Sheaf.moduleSheafFunctor (structureRingSheaf B S hS X)).map (c n).hom)
     (pullbackScalarUnit_comp_modulePullbackIsoEtaleModulePullback B S hS f hf (𝒜.piece n))
 
 /-- **The multiplicativity criterion holds for the degreewise family out of the pullback.**  Its
@@ -166,9 +168,9 @@ theorem isInverseImageMultiplicative_etale
     (P' := moduleSetSheaf B S hS X (𝒜'.piece i)) (Q' := moduleSetSheaf B S hS X (𝒜'.piece j))
     (R' := moduleSetSheaf B S hS X (𝒜'.piece (i + j)))
     (mulSheafHom 𝒜 i j) (mulSheafHom 𝒜' i j)
-    ((Sheaf.moduleSheafFunctor (structureRingSheaf B S hS X)).map (c i).hom)
-    ((Sheaf.moduleSheafFunctor (structureRingSheaf B S hS X)).map (c j).hom)
-    ((Sheaf.moduleSheafFunctor (structureRingSheaf B S hS X)).map (c (i + j)).hom)
+    ((CategoryTheory.Sheaf.moduleSheafFunctor (structureRingSheaf B S hS X)).map (c i).hom)
+    ((CategoryTheory.Sheaf.moduleSheafFunctor (structureRingSheaf B S hS X)).map (c j).hom)
+    ((CategoryTheory.Sheaf.moduleSheafFunctor (structureRingSheaf B S hS X)).map (c (i + j)).hom)
     (restriction_mulSheafHom_comp hc i j)
 
 /-- **Pullback of sheaves of graded algebras along an étale morphism is restriction.**  For an
@@ -198,3 +200,4 @@ theorem etaleGradedPullbackIso_hom_app
 end AlgebraicGeometry.Space
 
 end
+end Stacks

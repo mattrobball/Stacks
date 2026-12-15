@@ -13,6 +13,7 @@ mathlib's `IsBrauerEquivalent.trans`).
 
 @[expose] public section
 
+namespace Stacks
 /-- Nested `Fin`-indexed matrix algebras collapse to a single matrix algebra:
 `Mₘ(Mₙ(R)) ≃ₐ[K] M_{m·n}(R)`. -/
 def Matrix.compFinAlgEquiv (m n : ℕ) (R K : Type*) [CommSemiring K] [Semiring R]
@@ -20,3 +21,4 @@ def Matrix.compFinAlgEquiv (m n : ℕ) (R K : Type*) [CommSemiring K] [Semiring 
     Matrix (Fin m) (Fin m) (Matrix (Fin n) (Fin n) R) ≃ₐ[K]
       Matrix (Fin (m * n)) (Fin (m * n)) R :=
   (Matrix.compAlgEquiv (Fin m) (Fin n) R K).trans (Matrix.reindexAlgEquiv K R finProdFinEquiv)
+end Stacks

@@ -17,11 +17,13 @@ quasi-isomorphism of complexes `P ⟶ L`.
   above with projective terms, comes from a quasi-isomorphism `P ⟶ L`.
 -/
 
+namespace Stacks
 @[expose] public section
 
 open CategoryTheory
 
 namespace CochainComplex
+open scoped _root_.CochainComplex
 
 /-- A morphism out of a bounded above complex of projectives is determined in the derived
 category by a morphism of complexes: such a complex is K-projective, so the localization is
@@ -51,3 +53,4 @@ public lemma exists_quasiIso_of_derived_iso
 end CochainComplex
 
 end
+end Stacks

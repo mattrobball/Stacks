@@ -51,15 +51,17 @@ transporting the colimit cofan along their composite.
 * [Stacks Project, Tag 040Y](https://stacks.math.columbia.edu/tag/040Y)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe v u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **Being locally of finite type is Zariski local on the source.** If the source of a
 morphism of algebraic spaces over `S` carries a Zariski covering by open subspaces on each of
@@ -136,3 +138,4 @@ theorem isLocallyOfFiniteType_of_isColimit_cofan_over {I : Type v} [Small.{u} I]
 end AlgebraicGeometry.Space
 
 end
+end Stacks

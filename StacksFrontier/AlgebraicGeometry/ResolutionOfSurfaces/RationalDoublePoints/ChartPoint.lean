@@ -82,13 +82,15 @@ a point, which formalizes no tag of its own. Nothing in this file mentions the d
 * [Stacks Project, Tag 0BGE](https://stacks.math.columbia.edu/tag/0BGE)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits IsLocalRing TopologicalSpace
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.IsLocalRing _root_.TopologicalSpace
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-! ### Stalks and residue fields at a point of an affine chart -/
 
@@ -96,26 +98,26 @@ namespace AlgebraicGeometry
 ring map `φ : R ⟶ B` is surjective onto `B/z` for a maximal prime `z` of `B`, then the composite
 of `φ` with the canonical map into the stalk at `z` and the residue map there is surjective. -/
 public theorem surjective_comp_toStalk_comp_residue {R B : CommRingCat.{u}} (φ : R ⟶ B)
-    (z : Spec B) (hz : z.asIdeal.IsMaximal)
+    (z : AlgebraicGeometry.Spec B) (hz : z.asIdeal.IsMaximal)
     (h : Function.Surjective ((Ideal.Quotient.mk z.asIdeal).comp φ.hom)) :
-    Function.Surjective (φ ≫ StructureSheaf.toStalk B z ≫ (Spec B).residue z).hom := by
+    Function.Surjective (φ ≫ AlgebraicGeometry.StructureSheaf.toStalk B z ≫ (AlgebraicGeometry.Spec B).residue z).hom := by
   let : z.asIdeal.IsMaximal := hz
   let : z.asIdeal.IsPrime := hz.isPrime
-  have key : StructureSheaf.toStalk B z ≫ (Spec B).residue z =
+  have key : AlgebraicGeometry.StructureSheaf.toStalk B z ≫ (AlgebraicGeometry.Spec B).residue z =
       CommRingCat.ofHom (algebraMap B z.asIdeal.ResidueField) ≫
-        (Scheme.Spec.residueFieldIso B z).inv :=
-    (Category.assoc (Scheme.ΓSpecIso B).inv ((Spec B).presheaf.germ ⊤ z trivial)
-        ((Spec B).residue z)).trans
-      (Scheme.Spec.algebraMap_residueFieldIso_inv B z).symm
+        (AlgebraicGeometry.Scheme.Spec.residueFieldIso B z).inv :=
+    (Category.assoc (AlgebraicGeometry.Scheme.ΓSpecIso B).inv ((AlgebraicGeometry.Spec B).presheaf.germ ⊤ z trivial)
+        ((AlgebraicGeometry.Spec B).residue z)).trans
+      (AlgebraicGeometry.Scheme.Spec.algebraMap_residueFieldIso_inv B z).symm
   intro y
   obtain ⟨y', hy'⟩ :=
-    (Scheme.Spec.residueFieldIso B z).symm.commRingCatIsoToRingEquiv.surjective y
+    (AlgebraicGeometry.Scheme.Spec.residueFieldIso B z).symm.commRingCatIsoToRingEquiv.surjective y
   obtain ⟨w, hw⟩ := (Ideal.bijective_algebraMap_quotient_residueField z.asIdeal).2 y'
   obtain ⟨r, hr⟩ := h w
   rw [RingHom.comp_apply] at hr
   refine ⟨r, ?_⟩
   rw [key]
-  change (Scheme.Spec.residueFieldIso B z).inv.hom
+  change (AlgebraicGeometry.Scheme.Spec.residueFieldIso B z).inv.hom
     (algebraMap (↑B) z.asIdeal.ResidueField (φ.hom r)) = y
   rw [← Ideal.algebraMap_quotient_residueField_mk, hr, hw]
   exact hy'
@@ -125,7 +127,7 @@ isomorphism of residue fields is in particular an algebraic extension, so this i
 [Stacks, Tag 01TE] in the form the field `AlgebraicGeometry.PointBlowupStep.next_closed` asks
 for: closedness of the chosen centre is a consequence of
 `AlgebraicGeometry.PointBlowupStep.next_residue`, not an independent condition. -/
-public theorem isClosed_singleton_of_isIso_residueFieldMap {Y Z : Scheme.{u}} (f : Y ⟶ Z)
+public theorem isClosed_singleton_of_isIso_residueFieldMap {Y Z : AlgebraicGeometry.Scheme.{u}} (f : Y ⟶ Z)
     (y : Y) (h : IsIso (f.residueFieldMap y)) (hz : IsClosed ({f y} : Set Z)) :
     IsClosed ({y} : Set Y) := by
   refine isClosed_of_isAlgebraic_residueField f y ?_ hz
@@ -137,7 +139,7 @@ public theorem isClosed_singleton_of_isIso_residueFieldMap {Y Z : Scheme.{u}} (f
 
 /-! ### A point of a standard affine chart of a blowup -/
 
-variable {X : Scheme.{u}} {I : X.IdealSheafData} {U : X.affineOpens} {a : I.ideal U}
+variable {X : AlgebraicGeometry.Scheme.{u}} {I : X.IdealSheafData} {U : X.affineOpens} {a : I.ideal U}
 
 /-- The coordinate ring `Γ(X, U)[I(U)/a]` of the standard affine chart of the blowup of `X` in
 `I` attached to a section `a` of `I` on an affine open `U`: the source of
@@ -150,23 +152,23 @@ public abbrev blowupChartRing (I : X.IdealSheafData) (U : X.affineOpens) (a : I.
 /-- Every point of the spectrum of the affine blowup algebra lands in the standard chart of the
 blowup attached to `a` — the membership hypothesis of [Stacks, Tag 0BFL], here automatic. -/
 public theorem blowupChartι_mem_range_relativeProjChart
-    (z : Spec (.of (blowupChartRing I U a))) :
+    (z : AlgebraicGeometry.Spec (.of (blowupChartRing I U a))) :
     letI := (reesSituation I).sectionRingGradedRing U.val
     letI := (reesSituation I).sectionRingGradingGradedRing U.val
     blowupChartι I U a z ∈ Set.range
-      ((Proj.basicOpen ((reesSituation I).sectionRingGrading U.val)
+      ((AlgebraicGeometry.Proj.basicOpen ((reesSituation I).sectionRingGrading U.val)
         (reesDegreeOne I U a).val).ι ≫
         Stacks.RelativeProj.Situation.relativeProjChart (reesSituation I) U) :=
   ⟨(affineBlowupStandardOpenIso I U a).hom z, rfl⟩
 
 /-- The image in the base of a point of the standard chart at `a` is its image under `Spec` of
 the structure map of the affine blowup algebra, that is, the prime it contracts to. -/
-public theorem blowUpToBase_blowupChartι (z : Spec (.of (blowupChartRing I U a))) :
+public theorem blowUpToBase_blowupChartι (z : AlgebraicGeometry.Spec (.of (blowupChartRing I U a))) :
     blowUpToBase I (blowupChartι I U a z) =
-      U.property.fromSpec (Spec.map (CommRingCat.ofHom (algebraMap (X.presheaf.obj (.op U.val))
+      U.property.fromSpec (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap (X.presheaf.obj (.op U.val))
         (blowupChartRing I U a))) z) := by
   have h := congrArg (fun f => f z) (blowupChartι_comp_blowUpToBase I U a)
-  rwa [Scheme.Hom.comp_apply, Scheme.Hom.comp_apply] at h
+  rwa [AlgebraicGeometry.Scheme.Hom.comp_apply, AlgebraicGeometry.Scheme.Hom.comp_apply] at h
 
 /-- **The stalk of the blowup at a point of the standard chart at `a` is the local ring of the
 chart ring there.** The stalk map of the chart is an isomorphism, the chart being an open
@@ -175,34 +177,34 @@ the affine blowup algebra followed by its localization at the point.
 
 This is the identification of the stalk at a point of the chart with the chart ring, in the form
 the exceptional and residue-field conditions of `AlgebraicGeometry.PointBlowupStep` consume. -/
-public theorem germ_comp_stalkMap_blowupChartι (z : Spec (.of (blowupChartRing I U a)))
+public theorem germ_comp_stalkMap_blowupChartι (z : AlgebraicGeometry.Spec (.of (blowupChartRing I U a)))
     (hz : blowUpToBase I (blowupChartι I U a z) ∈ U.val) :
     X.presheaf.germ U.val (blowUpToBase I (blowupChartι I U a z)) hz ≫
         (blowUpToBase I).stalkMap (blowupChartι I U a z) ≫
         (blowupChartι I U a).stalkMap z =
       CommRingCat.ofHom (algebraMap (X.presheaf.obj (.op U.val)) (blowupChartRing I U a)) ≫
-        StructureSheaf.toStalk _ z := by
+        AlgebraicGeometry.StructureSheaf.toStalk _ z := by
   -- The statement is proved for an abstract chart, so that the elaborator never has to unfold
   -- the coordinate ring of this one: the concrete instance of the argument below does not fit
   -- one heartbeat budget.
-  have key : ∀ (B : CommRingCat.{u}) (j : Spec B ⟶ blowUp I) (q : Γ(X, U.val) ⟶ B),
-      j ≫ blowUpToBase I = Spec.map q ≫ U.property.fromSpec →
-      ∀ (w : Spec B) (hw : blowUpToBase I (j w) ∈ U.val),
+  have key : ∀ (B : CommRingCat.{u}) (j : AlgebraicGeometry.Spec B ⟶ blowUp I) (q : Γ(X, U.val) ⟶ B),
+      j ≫ blowUpToBase I = AlgebraicGeometry.Spec.map q ≫ U.property.fromSpec →
+      ∀ (w : AlgebraicGeometry.Spec B) (hw : blowUpToBase I (j w) ∈ U.val),
         X.presheaf.germ U.val (blowUpToBase I (j w)) hw ≫
             (blowUpToBase I).stalkMap (j w) ≫ j.stalkMap w =
-          q ≫ StructureSheaf.toStalk B w := by
+          q ≫ AlgebraicGeometry.StructureSheaf.toStalk B w := by
     intro B j q hj w hw
-    let : IsOpenImmersion U.property.fromSpec := IsAffineOpen.isOpenImmersion_fromSpec U.property
-    apply Spec.map_injective
+    let : AlgebraicGeometry.IsOpenImmersion U.property.fromSpec := AlgebraicGeometry.IsAffineOpen.isOpenImmersion_fromSpec U.property
+    apply AlgebraicGeometry.Spec.map_injective
     apply (cancel_mono U.property.fromSpec).mp
-    simp only [Spec.map_comp, Category.assoc]
-    rw [show Spec.map (X.presheaf.germ U.val (blowUpToBase I (j w)) hw) ≫ U.property.fromSpec =
+    simp only [AlgebraicGeometry.Spec.map_comp, Category.assoc]
+    rw [show AlgebraicGeometry.Spec.map (X.presheaf.germ U.val (blowUpToBase I (j w)) hw) ≫ U.property.fromSpec =
       X.fromSpecStalk (blowUpToBase I (j w)) from U.property.fromSpecStalk_eq_fromSpecStalk hw]
-    rw [Scheme.SpecMap_stalkMap_fromSpecStalk, ← Category.assoc,
-      Scheme.SpecMap_stalkMap_fromSpecStalk, Category.assoc, hj, Spec.fromSpecStalk_eq']
+    rw [AlgebraicGeometry.Scheme.SpecMap_stalkMap_fromSpecStalk, ← Category.assoc,
+      AlgebraicGeometry.Scheme.SpecMap_stalkMap_fromSpecStalk, Category.assoc, hj, AlgebraicGeometry.Spec.fromSpecStalk_eq']
     exact (Category.assoc _ _ _).symm.trans
       (congrArg (fun v => v ≫ U.property.fromSpec)
-          (Spec.map_comp q (StructureSheaf.toStalk B w)).symm)
+          (AlgebraicGeometry.Spec.map_comp q (AlgebraicGeometry.StructureSheaf.toStalk B w)).symm)
   exact key _ (blowupChartι I U a) _ (blowupChartι_comp_blowUpToBase I U a) z hz
 
 /-! ### The conditions on the centre of the next blowup, at a point of a chart -/
@@ -215,26 +217,26 @@ This is `AlgebraicGeometry.germ_comp_stalkMap_blowupChartι` composed with the r
 both sides; it is a separate declaration because the two statements together do not fit one
 heartbeat budget. -/
 public theorem germ_comp_stalkMap_comp_residue_comp_residueFieldMap_blowupChartι
-    (z : Spec (.of (blowupChartRing I U a)))
+    (z : AlgebraicGeometry.Spec (.of (blowupChartRing I U a)))
     (hz : blowUpToBase I (blowupChartι I U a z) ∈ U.val) :
     (X.presheaf.germ U.val (blowUpToBase I (blowupChartι I U a z)) hz ≫
           (blowUpToBase I).stalkMap (blowupChartι I U a z) ≫
           (blowUp I).residue (blowupChartι I U a z)) ≫
         (blowupChartι I U a).residueFieldMap z =
       CommRingCat.ofHom (algebraMap (X.presheaf.obj (.op U.val)) (blowupChartRing I U a)) ≫
-        StructureSheaf.toStalk _ z ≫ (Spec (.of (blowupChartRing I U a))).residue z := by
-  have htr := congrArg (fun t => t ≫ (Spec (.of (blowupChartRing I U a))).residue z)
+        AlgebraicGeometry.StructureSheaf.toStalk _ z ≫ (AlgebraicGeometry.Spec (.of (blowupChartRing I U a))).residue z := by
+  have htr := congrArg (fun t => t ≫ (AlgebraicGeometry.Spec (.of (blowupChartRing I U a))).residue z)
     (germ_comp_stalkMap_blowupChartι z hz)
   simp only [Category.assoc] at htr
   simp only [Category.assoc]
-  rw [Scheme.residue_residueFieldMap, htr]
+  rw [AlgebraicGeometry.Scheme.residue_residueFieldMap, htr]
   exact Category.assoc _ _ _
 
 /-- The sections over `U` generate the residue field at a point of the standard chart at `a`, as
 soon as the point is a maximal prime of the chart ring whose quotient is generated by them: the
 hypothesis of `AlgebraicGeometry.isIso_residueFieldMap_of_surjective_germ_residue`. -/
 public theorem surjective_germ_comp_stalkMap_comp_residue_blowupChartι
-    (z : Spec (.of (blowupChartRing I U a)))
+    (z : AlgebraicGeometry.Spec (.of (blowupChartRing I U a)))
     (hz : blowUpToBase I (blowupChartι I U a z) ∈ U.val) (hmax : z.asIdeal.IsMaximal)
     (hsurj : Function.Surjective ((Ideal.Quotient.mk z.asIdeal).comp
       (algebraMap (X.presheaf.obj (.op U.val)) (blowupChartRing I U a)))) :
@@ -258,7 +260,7 @@ public theorem surjective_germ_comp_stalkMap_comp_residue_blowupChartι
 in the base**, as soon as the point is a maximal prime of the chart ring whose quotient is
 generated by the sections over `U`. This is the condition
 `AlgebraicGeometry.PointBlowupStep.next_residue` asks for. -/
-public theorem isIso_residueFieldMap_blowupChartι (z : Spec (.of (blowupChartRing I U a)))
+public theorem isIso_residueFieldMap_blowupChartι (z : AlgebraicGeometry.Spec (.of (blowupChartRing I U a)))
     (hz : blowUpToBase I (blowupChartι I U a z) ∈ U.val) (hmax : z.asIdeal.IsMaximal)
     (hsurj : Function.Surjective ((Ideal.Quotient.mk z.asIdeal).comp
       (algebraMap (X.presheaf.obj (.op U.val)) (blowupChartRing I U a)))) :
@@ -272,7 +274,7 @@ by the image of the germ of `a`: the chart-membership hypothesis of [Stacks, Tag
 automatic for a point of the chart. -/
 public theorem map_maximalIdeal_eq_span_germ_blowupChartι {p : X}
     (hI : AlgebraicGeometry.IdealSheafData.stalk I p = maximalIdeal (X.presheaf.stalk p))
-    (hpU : p ∈ U.val) (z : Spec (.of (blowupChartRing I U a)))
+    (hpU : p ∈ U.val) (z : AlgebraicGeometry.Spec (.of (blowupChartRing I U a)))
     (hq : blowUpToBase I (blowupChartι I U a z) = p) :
     Ideal.map ((blowUpToBase I).stalkMap (blowupChartι I U a z)).hom
         (hq.symm ▸ maximalIdeal (X.presheaf.stalk p)) =
@@ -283,7 +285,7 @@ public theorem map_maximalIdeal_eq_span_germ_blowupChartι {p : X}
 
 namespace PointBlowupStage
 
-variable {P : (Y : Scheme.{u}) → (q : Y) → Y.presheaf.stalk q → Prop}
+variable {P : (Y : AlgebraicGeometry.Scheme.{u}) → (q : Y) → Y.presheaf.stalk q → Prop}
 
 /-- **The chart step: a centre for the next blowup, with four of the five conditions a rule has
 to satisfy.** Let `d` be a stage of a sequence of blowups at closed points whose chosen element
@@ -305,7 +307,7 @@ not a condition on the chart ring and is not supplied here. -/
 public theorem exists_next_of_chart (d : PointBlowupStage P)
     (U : d.scheme.affineOpens) (hpU : d.point ∈ U.val) (a : d.centre.ideal U)
     (hgerm : d.scheme.presheaf.germ U.val d.point hpU (a : Γ(d.scheme, U.val)) = d.elem)
-    (z : Spec (.of (blowupChartRing d.centre U a))) (hmax : z.asIdeal.IsMaximal)
+    (z : AlgebraicGeometry.Spec (.of (blowupChartRing d.centre U a))) (hmax : z.asIdeal.IsMaximal)
     (hcontract : z.asIdeal.comap (algebraMap (d.scheme.presheaf.obj (.op U.val))
         (blowupChartRing d.centre U a)) =
       (U.property.primeIdealOf ⟨d.point, hpU⟩).asIdeal)
@@ -319,7 +321,7 @@ public theorem exists_next_of_chart (d : PointBlowupStage P)
           Ideal.span {((blowUpToBase d.centre).stalkMap q).hom (hq.symm ▸ d.elem)} := by
   have hq : blowUpToBase d.centre (blowupChartι d.centre U a z) = d.point := by
     rw [blowUpToBase_blowupChartι z,
-      show Spec.map (CommRingCat.ofHom (algebraMap (d.scheme.presheaf.obj (.op U.val))
+      show AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap (d.scheme.presheaf.obj (.op U.val))
           (blowupChartRing d.centre U a))) z =
         U.property.primeIdealOf ⟨d.point, hpU⟩ from PrimeSpectrum.ext hcontract]
     exact U.property.fromSpec_primeIdealOf ⟨d.point, hpU⟩
@@ -335,3 +337,4 @@ end PointBlowupStage
 end AlgebraicGeometry
 
 end
+end Stacks

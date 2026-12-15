@@ -316,7 +316,7 @@ be finite — `isFiniteType_pushforward` below, for a closed immersion, and
 is [Stacks, Tag 01Y6]. -/
 theorem isCoherent_of_isCoherent_pushforward {Z X : Scheme.{u}}
     [IsLocallyNoetherian Z] (f : Z ⟶ X) [IsAffineHom f] (G : Z.Modules) [G.IsQuasicoherent]
-    (h : ((Scheme.Modules.pushforward f).obj G).IsCoherent) : G.IsCoherent := by
+    (h : (Root.SheafOfModules.IsCoherent ((Scheme.Modules.pushforward f).obj G))) : (Root.SheafOfModules.IsCoherent G) := by
   have := (isQuasicoherent_isFiniteType_of_isCoherent
     ((Scheme.Modules.pushforward f).obj G)).2
   have : G.IsFiniteType := isFiniteType_of_isFiniteType_pushforward_unconditional f G
@@ -329,7 +329,7 @@ coherent if and only if `G` is. This is the general form of the coherence assert
 theorem isCoherent_pushforward_iff {Z X : Scheme.{u}} [IsLocallyNoetherian X]
     [IsLocallyNoetherian Z] (f : Z ⟶ X) [IsClosedImmersion f] (G : Z.Modules)
     [G.IsQuasicoherent] :
-    ((Scheme.Modules.pushforward f).obj G).IsCoherent ↔ G.IsCoherent := by
+    (Root.SheafOfModules.IsCoherent ((Scheme.Modules.pushforward f).obj G)) ↔ (Root.SheafOfModules.IsCoherent G) := by
   refine ⟨isCoherent_of_isCoherent_pushforward f G, fun _ => ?_⟩
   have := (isQuasicoherent_isFiniteType_of_isCoherent G).2
   have : ((Scheme.Modules.pushforward f).obj G).IsFiniteType := isFiniteType_pushforward f G
@@ -352,17 +352,17 @@ theorem isCoherent_pushforward_pointClosure_iff {U X : Scheme.{u}} (j : U ⟶ X)
         (Closeds.closure ({j x} : Set X))).subschemeι =
       (Scheme.IdealSheafData.vanishingIdeal
         (Closeds.closure ({x} : Set U))).subschemeι ≫ j) :
-    ((Scheme.Modules.pushforward j).obj
+    (Root.SheafOfModules.IsCoherent ((Scheme.Modules.pushforward j).obj
       ((Scheme.Modules.pushforward
         (Scheme.IdealSheafData.vanishingIdeal
           (Closeds.closure ({x} : Set U))).subschemeι).obj
         (SheafOfModules.unit
           (Scheme.IdealSheafData.vanishingIdeal
-            (Closeds.closure ({x} : Set U))).subscheme.ringCatSheaf))).IsCoherent ↔
-    ((Scheme.Modules.pushforward j').obj
+            (Closeds.closure ({x} : Set U))).subscheme.ringCatSheaf)))) ↔
+    (Root.SheafOfModules.IsCoherent ((Scheme.Modules.pushforward j').obj
       (SheafOfModules.unit
         (Scheme.IdealSheafData.vanishingIdeal
-          (Closeds.closure ({x} : Set U))).subscheme.ringCatSheaf)).IsCoherent := by
+          (Closeds.closure ({x} : Set U))).subscheme.ringCatSheaf))) := by
   have hj' : IsOpenImmersion j' :=
     Scheme.IdealSheafData.isOpenImmersion_of_comp_subschemeι_eq j x j' comm
   have hNZ : IsLocallyNoetherian (Scheme.IdealSheafData.vanishingIdeal

@@ -33,11 +33,13 @@ local Noetherianity and quasi-compactness.
 
 @[expose] public section
 
+namespace Stacks
 open CategoryTheory CategoryTheory.Limits Opposite
 
 universe v u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- **Stacks Project, Tag 0CNM.** A directed inverse system of Noetherian schemes with affine
 transition morphisms, equipped with a chosen limiting cone. -/
@@ -45,11 +47,11 @@ transition morphisms, equipped with a chosen limiting cone. -/
 structure LimitNoetherianSituation (I : Type v) [Preorder I] [Nonempty I]
     [IsDirected I (· ≤ ·)] where
   /-- The inverse system `(S_i)`. -/
-  system : Iᵒᵖ ⥤ Scheme.{u}
+  system : Iᵒᵖ ⥤ AlgebraicGeometry.Scheme.{u}
   /-- Every scheme in the system is Noetherian. -/
-  noetherian : ∀ i : I, IsNoetherian (system.obj (op i))
+  noetherian : ∀ i : I, AlgebraicGeometry.IsNoetherian (system.obj (op i))
   /-- Every transition morphism in the system is affine. -/
-  transition_affine : ∀ {i j : Iᵒᵖ} (f : i ⟶ j), IsAffineHom (system.map f)
+  transition_affine : ∀ {i j : Iᵒᵖ} (f : i ⟶ j), AlgebraicGeometry.IsAffineHom (system.map f)
   /-- The chosen cone whose point is the scheme `S`. -/
   limitCone : Cone system
   /-- The chosen cone is a limit cone. -/
@@ -59,9 +61,10 @@ namespace LimitNoetherianSituation
 
 /-- The limit scheme `S` of a limit-Noetherian situation. -/
 abbrev limitScheme {I : Type v} [Preorder I] [Nonempty I] [IsDirected I (· ≤ ·)]
-    (D : LimitNoetherianSituation.{v, u} I) : Scheme.{u} :=
+    (D : LimitNoetherianSituation.{v, u} I) : AlgebraicGeometry.Scheme.{u} :=
   D.limitCone.pt
 
 end LimitNoetherianSituation
 
 end AlgebraicGeometry
+end Stacks

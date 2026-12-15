@@ -42,7 +42,7 @@ theorem isIso_residueFieldMap_of_isClosed {x : X} (hx : IsClosed ({x} : Set X)) 
     IsIso (g.residueFieldMap x) := by
   let : Algebra k (X.residueField x) :=
     ((Scheme.ΓSpecIso (.of k)).inv ≫ g.appTop ≫ X.Γevaluation x).hom.toAlgebra
-  have := isAlgebraic_residueField_of_isClosed g hx
+  have := AlgebraicGeometry.isAlgebraic_residueField_of_isClosed g hx
   have hbij := IsAlgClosed.algebraMap_bijective_of_isIntegral (k := k) (K := X.residueField x)
   have hcomp : ((Scheme.ΓSpecIso (.of k)).inv ≫ (Spec (.of k)).Γevaluation (g x)) ≫
       g.residueFieldMap x = (Scheme.ΓSpecIso (.of k)).inv ≫ g.appTop ≫ X.Γevaluation x := by

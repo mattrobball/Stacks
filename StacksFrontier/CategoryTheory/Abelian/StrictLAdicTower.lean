@@ -37,7 +37,8 @@ when the levels are flat (`CategoryTheory.Abelian.PowExact`) the sequences
 
 @[expose] public noncomputable section
 
-open CategoryTheory Limits Preadditive Opposite CategoryTheory.Abelian
+namespace Stacks
+open _root_.CategoryTheory Limits Preadditive Opposite _root_.CategoryTheory.Abelian
 
 namespace CategoryTheory.LAdicTower
 
@@ -80,12 +81,12 @@ section PowExact
 variable {p m : ℕ}
 
 /-- Flatness (`CategoryTheory.Abelian.PowExact`) is invariant under isomorphism. -/
-theorem powExact_of_iso {X Y : C} (e : X ≅ Y) (h : PowExact p m X) : PowExact p m Y := by
+theorem powExact_of_iso {X Y : C} (e : X ≅ Y) (h : CategoryTheory.Abelian.PowExact p m X) : CategoryTheory.Abelian.PowExact p m Y := by
   intro a ha T x hx
   obtain ⟨T', π, hπ, y, hy⟩ := h a ha (x ≫ e.inv) (by
-    rw [Category.assoc, ← nsmul_id_comp, ← Category.assoc, hx, zero_comp])
+    rw [Category.assoc, ← CategoryTheory.Abelian.nsmul_id_comp, ← Category.assoc, hx, zero_comp])
   refine ⟨T', π, hπ, y ≫ e.hom, ?_⟩
-  rw [Category.assoc, ← nsmul_id_comp e.hom, ← Category.assoc, ← hy, Category.assoc,
+  rw [Category.assoc, ← CategoryTheory.Abelian.nsmul_id_comp e.hom, ← Category.assoc, ← hy, Category.assoc,
     Category.assoc, Iso.inv_hom_id, Category.comp_id]
 
 end PowExact
@@ -106,7 +107,7 @@ structure IsStrict (P : ℕᵒᵖ ⥤ C) (ℓ : ℕ) : Prop where
 transition `P_m ⟶ P_b` is zero. -/
 private theorem nsmul_id_comp_towerMap_eq_zero {b m : ℕ} (hb : ℓ ^ (b + 1) • 𝟙 (towerObj P b) = 0)
     (h : b ≤ m) : (ℓ ^ (b + 1) • 𝟙 (towerObj P m)) ≫ towerMap P h = 0 := by
-  rw [nsmul_id_comp, hb, comp_zero]
+  rw [CategoryTheory.Abelian.nsmul_id_comp, hb, comp_zero]
 
 /-- If the level `n` is killed by `ℓⁿ⁺¹` for every `n`, then multiplication by `ℓⁿ⁺¹` on `Pₙ₊₁`
 followed by the transition `Pₙ₊₁ ⟶ Pₙ` is zero. -/
@@ -221,7 +222,7 @@ theorem verschiebungMap_towerMap_eq_zero (a b m : ℕ) (hm : a + b + 1 = m) :
 /-- **The sequences `0 → P_a → P_m → P_b → 0`, `m = a + b + 1`, of a strict tower with flat
 levels are short exact**: the first map is the iterated Verschiebung, the second the
 transition. -/
-theorem shortExact (hflat : ∀ n, PowExact ℓ (n + 1) (towerObj P n)) (a b m : ℕ)
+theorem shortExact (hflat : ∀ n, CategoryTheory.Abelian.PowExact ℓ (n + 1) (towerObj P n)) (a b m : ℕ)
     (hm : a + b + 1 = m) :
     (ShortComplex.mk (verschiebungMap P hP.verschiebung (show a ≤ m by omega))
       (towerMap P (show b ≤ m by omega))
@@ -254,3 +255,4 @@ theorem shortExact (hflat : ∀ n, PowExact ℓ (n + 1) (towerObj P n)) (a b m :
 end IsStrict
 
 end CategoryTheory.LAdicTower
+end Stacks

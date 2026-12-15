@@ -46,38 +46,38 @@ variable {I : Type u} [Preorder I] (T : Scheme.{u}) (X : Over T) (Z : Iᵒᵖ �
   (F : Sheaf X.left.smallEtaleTopology Ab.{u + 1})
 
 /-- The projection `π_i : Y_i = Z_i ×_T X ⟶ X`. -/
-def levelProj (i : Iᵒᵖ) : (baseChange T X Z).obj i ⟶ X.left :=
+def levelProj (i : Iᵒᵖ) : (BaseChangeAlgebraSystem.baseChange T X Z).obj i ⟶ X.left :=
   Limits.pullback.snd (Z.obj i).hom X.hom
 
 /-- The projections are compatible with the transitions of the system. -/
 theorem levelProj_transition {i j : Iᵒᵖ} (f : i ⟶ j) :
-    levelProj T X Z i = (baseChange T X Z).map f ≫ levelProj T X Z j :=
+    levelProj T X Z i = (BaseChangeAlgebraSystem.baseChange T X Z).map f ≫ levelProj T X Z j :=
   (Over.w ((Z ⋙ Over.pullback X.hom).map f)).symm
 
 /-- The sheaf `G_i = π_i⁻¹ F` on the small étale site of `Y_i`. -/
-abbrev levelSheaf (i : Iᵒᵖ) : Sheaf ((baseChange T X Z).obj i).smallEtaleTopology Ab.{u + 1} :=
+abbrev levelSheaf (i : Iᵒᵖ) : Sheaf ((BaseChangeAlgebraSystem.baseChange T X Z).obj i).smallEtaleTopology Ab.{u + 1} :=
   (smallEtalePullbackAb (levelProj T X Z i)).obj F
 
 /-- **The transition map `Γ(Y_j, G_j) ⟶ Γ(Y_i, G_i)` of the degree-zero diagram**, for
 `f : i ⟶ j` in `Iᵒᵖ`: restriction of global sections along `Y_i ⟶ Y_j`, read through the
 comparison `(Y_i ⟶ Y_j)⁻¹ π_j⁻¹ F ≅ π_i⁻¹ F`. -/
 def gammaTransition {i j : Iᵒᵖ} (f : i ⟶ j) :
-    (Sheaf.Γ ((baseChange T X Z).obj j).smallEtaleTopology Ab.{u + 1}).obj (levelSheaf T X Z F j) ⟶
-      (Sheaf.Γ ((baseChange T X Z).obj i).smallEtaleTopology Ab.{u + 1}).obj
+    (Sheaf.Γ ((BaseChangeAlgebraSystem.baseChange T X Z).obj j).smallEtaleTopology Ab.{u + 1}).obj (levelSheaf T X Z F j) ⟶
+      (Sheaf.Γ ((BaseChangeAlgebraSystem.baseChange T X Z).obj i).smallEtaleTopology Ab.{u + 1}).obj
         (levelSheaf T X Z F i) :=
-  (smallEtaleGlobalSectionsRestrictionAb ((baseChange T X Z).map f)).app (levelSheaf T X Z F j) ≫
+  (smallEtaleGlobalSectionsRestrictionAb ((BaseChangeAlgebraSystem.baseChange T X Z).map f)).app (levelSheaf T X Z F j) ≫
     (Sheaf.Γ _ Ab.{u + 1}).map
-      ((smallEtalePullbackAbCompIso' ((baseChange T X Z).map f) (levelProj T X Z j)
+      ((smallEtalePullbackAbCompIso' ((BaseChangeAlgebraSystem.baseChange T X Z).map f) (levelProj T X Z j)
         (levelProj T X Z i) (levelProj_transition T X Z f)).hom.app F)
 
-variable {T X Z} (cY : Cone (baseChange T X Z)) (p : cY.pt ⟶ X.left)
+variable {T X Z} (cY : Cone (BaseChangeAlgebraSystem.baseChange T X Z)) (p : cY.pt ⟶ X.left)
   (hp : ∀ i, p = cY.π.app i ≫ levelProj T X Z i)
 
 /-- **The leg `Γ(Y_i, G_i) ⟶ Γ(Y, G)` of the degree-zero cocone**: restriction of global sections
 along the leg `Y ⟶ Y_i` of the limit cone, read through the comparison
 `(Y ⟶ Y_i)⁻¹ π_i⁻¹ F ≅ p⁻¹ F`. -/
 def gammaLeg (i : Iᵒᵖ) :
-    (Sheaf.Γ ((baseChange T X Z).obj i).smallEtaleTopology Ab.{u + 1}).obj (levelSheaf T X Z F i) ⟶
+    (Sheaf.Γ ((BaseChangeAlgebraSystem.baseChange T X Z).obj i).smallEtaleTopology Ab.{u + 1}).obj (levelSheaf T X Z F i) ⟶
       (Sheaf.Γ cY.pt.smallEtaleTopology Ab.{u + 1}).obj ((smallEtalePullbackAb p).obj F) :=
   (smallEtaleGlobalSectionsRestrictionAb (cY.π.app i)).app (levelSheaf T X Z F i) ≫
     (Sheaf.Γ _ Ab.{u + 1}).map

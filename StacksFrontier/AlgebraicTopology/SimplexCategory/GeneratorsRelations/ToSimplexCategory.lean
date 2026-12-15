@@ -105,11 +105,13 @@ relations of `SimplexCategoryGenRel`, namely `SimplexCategoryGenRel.δ_comp_δ`,
 * [Stacks, Tag 0168](https://stacks.math.columbia.edu/tag/0168)
 -/
 
+namespace Stacks
 open CategoryTheory Opposite Simplicial
 
 universe v u
 
 namespace SimplexCategoryGenRel
+open scoped _root_.SimplexCategoryGenRel
 
 
 /-! ### Arithmetic of `Fin.succAbove` and `Fin.predAbove` -/
@@ -171,23 +173,23 @@ private lemma exists_eq_succ_or_eq_castSucc {n : ℕ} (i : Fin (n + 2)) (t : Fin
 /-- Any composite `δ s ≫ δ i` of two faces can be rewritten as a composite of two faces whose
 second factor is `δ (i.succAbove s)`. -/
 private lemma exists_δ_comp_δ_eq {c : ℕ} (s : Fin (c + 2)) (i : Fin (c + 3)) :
-    ∃ w : Fin (c + 2), δ s ≫ δ i = δ w ≫ δ (i.succAbove s) := by
+    ∃ w : Fin (c + 2), _root_.SimplexCategoryGenRel.δ s ≫ _root_.SimplexCategoryGenRel.δ i = _root_.SimplexCategoryGenRel.δ w ≫ _root_.SimplexCategoryGenRel.δ (i.succAbove s) := by
   rcases exists_eq_succ_or_eq_castSucc i s with ⟨w, hw, rfl, h⟩ | ⟨w, hw, rfl, h⟩
-  · exact ⟨w, by rw [h]; exact δ_comp_δ hw⟩
-  · exact ⟨w, by rw [h]; exact (δ_comp_δ hw).symm⟩
+  · exact ⟨w, by rw [h]; exact _root_.SimplexCategoryGenRel.δ_comp_δ hw⟩
+  · exact ⟨w, by rw [h]; exact (_root_.SimplexCategoryGenRel.δ_comp_δ hw).symm⟩
 
 /-- Any composite `σ i ≫ σ t` of two degeneracies can be rewritten as a composite of two
 degeneracies whose first factor is `σ (i.succAbove t)`. -/
 private lemma exists_σ_comp_σ_eq {n : ℕ} (i : Fin (n + 2)) (t : Fin (n + 1)) :
-    ∃ w : Fin (n + 1), σ i ≫ σ t = σ (i.succAbove t) ≫ σ w := by
+    ∃ w : Fin (n + 1), _root_.SimplexCategoryGenRel.σ i ≫ _root_.SimplexCategoryGenRel.σ t = _root_.SimplexCategoryGenRel.σ (i.succAbove t) ≫ _root_.SimplexCategoryGenRel.σ w := by
   rcases exists_eq_succ_or_eq_castSucc i t with ⟨w, hw, rfl, h⟩ | ⟨w, hw, rfl, h⟩
-  · exact ⟨w, by rw [h]; exact (σ_comp_σ hw).symm⟩
-  · exact ⟨w, by rw [h]; exact σ_comp_σ hw⟩
+  · exact ⟨w, by rw [h]; exact (_root_.SimplexCategoryGenRel.σ_comp_σ hw).symm⟩
+  · exact ⟨w, by rw [h]; exact _root_.SimplexCategoryGenRel.σ_comp_σ hw⟩
 
 /-! ### Lengths -/
 
 /-- A composite of degeneracies is an identity, or strictly decreases the length. -/
-private lemma eq_or_len_lt_of_P_σ {x y : SimplexCategoryGenRel} {f : x ⟶ y} (hf : P_σ f) :
+private lemma eq_or_len_lt_of_P_σ {x y : SimplexCategoryGenRel} {f : x ⟶ y} (hf : _root_.SimplexCategoryGenRel.P_σ f) :
     (∃ h : x = y, f = eqToHom h) ∨ y.len < x.len := by
   induction hf with
   | of _ hx => cases hx; right; simp
@@ -197,27 +199,27 @@ private lemma eq_or_len_lt_of_P_σ {x y : SimplexCategoryGenRel} {f : x ⟶ y} (
     refine Or.inr ?_
     rcases h' with ⟨e, -⟩ | h'
     · subst e; simp
-    · simp only [mk_len] at h' ⊢; omega
+    · simp only [_root_.SimplexCategoryGenRel.mk_len] at h' ⊢; omega
 
 /-! ### Factoring out a face or a degeneracy -/
 
 /-- A composite of faces whose image in `Δ` misses `t` can be rewritten as a composite of faces
 whose last factor is `δ t`. -/
-private lemma exists_P_δ_eq_comp_δ {x y : SimplexCategoryGenRel} {m : x ⟶ y} (hm : P_δ m) :
-    ∀ {c : ℕ} (h : y = mk (c + 1)) (t : Fin (c + 2)),
-      (∀ j, (toSimplexCategory.map (m ≫ eqToHom h)).toOrderHom j ≠ t) →
-      ∃ u : x ⟶ mk c, P_δ u ∧ m ≫ eqToHom h = u ≫ δ t := by
+private lemma exists_P_δ_eq_comp_δ {x y : SimplexCategoryGenRel} {m : x ⟶ y} (hm : _root_.SimplexCategoryGenRel.P_δ m) :
+    ∀ {c : ℕ} (h : y = _root_.SimplexCategoryGenRel.mk (c + 1)) (t : Fin (c + 2)),
+      (∀ j, (_root_.SimplexCategoryGenRel.toSimplexCategory.map (m ≫ eqToHom h)).toOrderHom j ≠ t) →
+      ∃ u : x ⟶ _root_.SimplexCategoryGenRel.mk c, _root_.SimplexCategoryGenRel.P_δ u ∧ m ≫ eqToHom h = u ≫ _root_.SimplexCategoryGenRel.δ t := by
   induction hm with
   | of f hf =>
     cases hf with | @δ n i =>
     intro c h t ht
-    obtain rfl : n = c := by simpa using congrArg len h
-    refine ⟨𝟙 _, P_δ.id_mem _, ?_⟩
+    obtain rfl : n = c := by simpa using congrArg _root_.SimplexCategoryGenRel.len h
+    refine ⟨𝟙 _, _root_.SimplexCategoryGenRel.P_δ.id_mem _, ?_⟩
     have hti : t = i := by
       by_contra hne
       obtain ⟨j, hj⟩ := Fin.exists_succAbove_eq hne
       refine ht j ?_
-      simp only [eqToHom_refl, Category.comp_id, toSimplexCategory_map_δ]
+      simp only [eqToHom_refl, Category.comp_id, _root_.SimplexCategoryGenRel.toSimplexCategory_map_δ]
       rw [← hj]
       rfl
     subst hti
@@ -231,18 +233,18 @@ private lemma exists_P_δ_eq_comp_δ {x y : SimplexCategoryGenRel} {m : x ⟶ y}
   | @comp_of x' y' z' f g hf hg hrec =>
     cases hg with | @δ n i =>
     intro c h t ht
-    obtain rfl : n = c := by simpa using congrArg len h
+    obtain rfl : n = c := by simpa using congrArg _root_.SimplexCategoryGenRel.len h
     rw [eqToHom_refl, Category.comp_id] at ht ⊢
     by_cases hti : t = i
     · exact ⟨f, hf, by rw [hti]⟩
     obtain ⟨s, hs⟩ := Fin.exists_succAbove_eq hti
-    have hf' : ∀ j, (toSimplexCategory.map
-        (f ≫ eqToHom (rfl : (mk n : SimplexCategoryGenRel) = mk n))).toOrderHom j ≠ s := by
+    have hf' : ∀ j, (_root_.SimplexCategoryGenRel.toSimplexCategory.map
+        (f ≫ eqToHom (rfl : (_root_.SimplexCategoryGenRel.mk n : SimplexCategoryGenRel) = _root_.SimplexCategoryGenRel.mk n))).toOrderHom j ≠ s := by
       intro j hj
       rw [eqToHom_refl, Category.comp_id] at hj
       refine ht j ?_
       rw [Functor.map_comp, SimplexCategory.comp_toOrderHom]
-      simp only [OrderHom.comp_coe, Function.comp_apply, hj, toSimplexCategory_map_δ]
+      simp only [OrderHom.comp_coe, Function.comp_apply, hj, _root_.SimplexCategoryGenRel.toSimplexCategory_map_δ]
       rw [← hs]
       rfl
     obtain _ | c' := n
@@ -250,27 +252,27 @@ private lemma exists_P_δ_eq_comp_δ {x y : SimplexCategoryGenRel} {m : x ⟶ y}
     obtain ⟨u', hu', hfu⟩ := hrec (c := c') rfl s hf'
     rw [eqToHom_refl, Category.comp_id] at hfu
     obtain ⟨w, hw⟩ := exists_δ_comp_δ_eq s i
-    refine ⟨u' ≫ δ w, P_δ.comp_mem _ _ hu' (P_δ.δ w), ?_⟩
+    refine ⟨u' ≫ _root_.SimplexCategoryGenRel.δ w, _root_.SimplexCategoryGenRel.P_δ.comp_mem _ _ hu' (_root_.SimplexCategoryGenRel.P_δ.δ w), ?_⟩
     rw [hfu, Category.assoc, hw, hs, Category.assoc]
 
 /-- A composite of degeneracies whose image in `Δ` identifies `t` and `t + 1` can be rewritten
 as a composite of degeneracies whose first factor is `σ t`. -/
-private lemma exists_P_σ_eq_σ_comp {x y : SimplexCategoryGenRel} {e : x ⟶ y} (he : P_σ e) :
-    ∀ {a : ℕ} (h : mk (a + 1) = x) (t : Fin (a + 1)),
-      (toSimplexCategory.map (eqToHom h ≫ e)).toOrderHom t.castSucc
-          = (toSimplexCategory.map (eqToHom h ≫ e)).toOrderHom t.succ →
-      ∃ v : mk a ⟶ y, P_σ v ∧ eqToHom h ≫ e = σ t ≫ v := by
-  replace he : degeneracies.multiplicativeClosure' e := by
+private lemma exists_P_σ_eq_σ_comp {x y : SimplexCategoryGenRel} {e : x ⟶ y} (he : _root_.SimplexCategoryGenRel.P_σ e) :
+    ∀ {a : ℕ} (h : _root_.SimplexCategoryGenRel.mk (a + 1) = x) (t : Fin (a + 1)),
+      (_root_.SimplexCategoryGenRel.toSimplexCategory.map (eqToHom h ≫ e)).toOrderHom t.castSucc
+          = (_root_.SimplexCategoryGenRel.toSimplexCategory.map (eqToHom h ≫ e)).toOrderHom t.succ →
+      ∃ v : _root_.SimplexCategoryGenRel.mk a ⟶ y, _root_.SimplexCategoryGenRel.P_σ v ∧ eqToHom h ≫ e = _root_.SimplexCategoryGenRel.σ t ≫ v := by
+  replace he : _root_.SimplexCategoryGenRel.degeneracies.multiplicativeClosure' e := by
     rwa [← MorphismProperty.multiplicativeClosure_eq_multiplicativeClosure']
   induction he with
   | of f hf =>
     cases hf with | @σ n i =>
     intro a h t ht
-    obtain rfl : a = n := by simpa using congrArg len h
+    obtain rfl : a = n := by simpa using congrArg _root_.SimplexCategoryGenRel.len h
     rw [eqToHom_refl, Category.id_comp] at ht ⊢
-    rw [toSimplexCategory_map_σ] at ht
+    rw [_root_.SimplexCategoryGenRel.toSimplexCategory_map_σ] at ht
     obtain rfl : t = i := (predAbove_castSucc_eq_predAbove_succ_iff i t).mp ht
-    exact ⟨𝟙 _, P_σ.id_mem _, by simp⟩
+    exact ⟨𝟙 _, _root_.SimplexCategoryGenRel.P_σ.id_mem _, by simp⟩
   | id z =>
     intro a h t ht
     subst h
@@ -279,136 +281,136 @@ private lemma exists_P_σ_eq_σ_comp {x y : SimplexCategoryGenRel} {e : x ⟶ y}
   | @of_comp x' y' z' f g hf hg hrec =>
     cases hf with | @σ n i =>
     intro a h t ht
-    obtain rfl : a = n := by simpa using congrArg len h
+    obtain rfl : a = n := by simpa using congrArg _root_.SimplexCategoryGenRel.len h
     rw [eqToHom_refl, Category.id_comp] at ht ⊢
     by_cases hti : t = i
     · refine ⟨g, ?_, by rw [hti]⟩
-      change degeneracies.multiplicativeClosure g
+      change _root_.SimplexCategoryGenRel.degeneracies.multiplicativeClosure g
       rw [MorphismProperty.multiplicativeClosure_eq_multiplicativeClosure']
       exact hg
     obtain ⟨t', hs⟩ := Fin.exists_succAbove_eq hti
     subst hs
     obtain _ | a' := a
     · exact t'.elim0
-    have ht2 : (toSimplexCategory.map g).toOrderHom
+    have ht2 : (_root_.SimplexCategoryGenRel.toSimplexCategory.map g).toOrderHom
           ((SimplexCategory.σ i).toOrderHom (i.succAbove t').castSucc)
-        = (toSimplexCategory.map g).toOrderHom
+        = (_root_.SimplexCategoryGenRel.toSimplexCategory.map g).toOrderHom
           ((SimplexCategory.σ i).toOrderHom (i.succAbove t').succ) := by
-      rwa [Functor.map_comp, toSimplexCategory_map_σ] at ht
+      rwa [Functor.map_comp, _root_.SimplexCategoryGenRel.toSimplexCategory_map_σ] at ht
     have hA : (SimplexCategory.σ i).toOrderHom (i.succAbove t').castSucc = t'.castSucc :=
       predAbove_castSucc_succAbove i t'
     have hB : (SimplexCategory.σ i).toOrderHom (i.succAbove t').succ = t'.succ :=
       predAbove_succ_succAbove i t'
-    have hg' : (toSimplexCategory.map
-          (eqToHom (rfl : (mk (a' + 1) : SimplexCategoryGenRel) = mk (a' + 1)) ≫ g)).toOrderHom
+    have hg' : (_root_.SimplexCategoryGenRel.toSimplexCategory.map
+          (eqToHom (rfl : (_root_.SimplexCategoryGenRel.mk (a' + 1) : SimplexCategoryGenRel) = _root_.SimplexCategoryGenRel.mk (a' + 1)) ≫ g)).toOrderHom
           t'.castSucc
-        = (toSimplexCategory.map
-          (eqToHom (rfl : (mk (a' + 1) : SimplexCategoryGenRel) = mk (a' + 1)) ≫ g)).toOrderHom
+        = (_root_.SimplexCategoryGenRel.toSimplexCategory.map
+          (eqToHom (rfl : (_root_.SimplexCategoryGenRel.mk (a' + 1) : SimplexCategoryGenRel) = _root_.SimplexCategoryGenRel.mk (a' + 1)) ≫ g)).toOrderHom
           t'.succ := by
       rw [eqToHom_refl, Category.id_comp]
-      exact (congrArg (⇑(toSimplexCategory.map g).toOrderHom) hA.symm).trans
-        (ht2.trans (congrArg (⇑(toSimplexCategory.map g).toOrderHom) hB))
+      exact (congrArg (⇑(_root_.SimplexCategoryGenRel.toSimplexCategory.map g).toOrderHom) hA.symm).trans
+        (ht2.trans (congrArg (⇑(_root_.SimplexCategoryGenRel.toSimplexCategory.map g).toOrderHom) hB))
     obtain ⟨v', hv', hgv⟩ := hrec (a := a') rfl t' hg'
     rw [eqToHom_refl, Category.id_comp] at hgv
     obtain ⟨w, hw⟩ := exists_σ_comp_σ_eq i t'
-    exact ⟨σ w ≫ v', P_σ.comp_mem _ _ (P_σ.σ w) hv', by
+    exact ⟨_root_.SimplexCategoryGenRel.σ w ≫ v', _root_.SimplexCategoryGenRel.P_σ.comp_mem _ _ (_root_.SimplexCategoryGenRel.P_σ.σ w) hv', by
       rw [hgv, ← Category.assoc, hw, Category.assoc]⟩
 
 /-! ### Rigidity of the two factors -/
 
 /-- A composite of faces is determined by its image in `Δ`. -/
-private lemma eq_of_P_δ_of_map_eq : ∀ (b : ℕ) {x : SimplexCategoryGenRel} {m₁ m₂ : x ⟶ mk b},
-    P_δ m₁ → P_δ m₂ → toSimplexCategory.map m₁ = toSimplexCategory.map m₂ → m₁ = m₂ := by
-  have base : ∀ {b : ℕ} {x : SimplexCategoryGenRel} {m₁ m₂ : x ⟶ mk b},
-      P_δ m₁ → P_δ m₂ → b ≤ x.len → m₁ = m₂ := by
+private lemma eq_of_P_δ_of_map_eq : ∀ (b : ℕ) {x : SimplexCategoryGenRel} {m₁ m₂ : x ⟶ _root_.SimplexCategoryGenRel.mk b},
+    _root_.SimplexCategoryGenRel.P_δ m₁ → _root_.SimplexCategoryGenRel.P_δ m₂ → _root_.SimplexCategoryGenRel.toSimplexCategory.map m₁ = _root_.SimplexCategoryGenRel.toSimplexCategory.map m₂ → m₁ = m₂ := by
+  have base : ∀ {b : ℕ} {x : SimplexCategoryGenRel} {m₁ m₂ : x ⟶ _root_.SimplexCategoryGenRel.mk b},
+      _root_.SimplexCategoryGenRel.P_δ m₁ → _root_.SimplexCategoryGenRel.P_δ m₂ → b ≤ x.len → m₁ = m₂ := by
     intro b x m₁ m₂ h₁ h₂ hb
-    obtain ⟨e₁, rfl⟩ | hlt₁ := eq_or_len_le_of_P_δ h₁
-    · obtain ⟨e₂, rfl⟩ | hlt₂ := eq_or_len_le_of_P_δ h₂
+    obtain ⟨e₁, rfl⟩ | hlt₁ := _root_.SimplexCategoryGenRel.eq_or_len_le_of_P_δ h₁
+    · obtain ⟨e₂, rfl⟩ | hlt₂ := _root_.SimplexCategoryGenRel.eq_or_len_le_of_P_δ h₂
       · rfl
       · rw [e₁] at hlt₂; simp at hlt₂
-    · simp only [mk_len] at hlt₁; omega
+    · simp only [_root_.SimplexCategoryGenRel.mk_len] at hlt₁; omega
   intro b
   induction b with
   | zero => intro x m₁ m₂ h₁ h₂ _; exact base h₁ h₂ (Nat.zero_le _)
   | succ b ih =>
     intro x m₁ m₂ h₁ h₂ hmap
-    by_cases hsurj : Function.Surjective (toSimplexCategory.map m₁).toOrderHom
+    by_cases hsurj : Function.Surjective (_root_.SimplexCategoryGenRel.toSimplexCategory.map m₁).toOrderHom
     · have hcard := Fintype.card_le_of_surjective _ hsurj
       simp only [Fintype.card_fin] at hcard
-      simp only [toSimplexCategory_len, mk_len] at hcard
+      simp only [_root_.SimplexCategoryGenRel.toSimplexCategory_len, _root_.SimplexCategoryGenRel.mk_len] at hcard
       exact base h₁ h₂ (by omega)
     · obtain ⟨t, ht⟩ := not_forall.mp hsurj
-      have ht₁ : ∀ j, (toSimplexCategory.map
-          (m₁ ≫ eqToHom (rfl : (mk (b + 1) : SimplexCategoryGenRel) = mk (b + 1)))).toOrderHom
+      have ht₁ : ∀ j, (_root_.SimplexCategoryGenRel.toSimplexCategory.map
+          (m₁ ≫ eqToHom (rfl : (_root_.SimplexCategoryGenRel.mk (b + 1) : SimplexCategoryGenRel) = _root_.SimplexCategoryGenRel.mk (b + 1)))).toOrderHom
             j ≠ t := by
         simpa using not_exists.mp ht
-      have ht₂ : ∀ j, (toSimplexCategory.map
-          (m₂ ≫ eqToHom (rfl : (mk (b + 1) : SimplexCategoryGenRel) = mk (b + 1)))).toOrderHom
+      have ht₂ : ∀ j, (_root_.SimplexCategoryGenRel.toSimplexCategory.map
+          (m₂ ≫ eqToHom (rfl : (_root_.SimplexCategoryGenRel.mk (b + 1) : SimplexCategoryGenRel) = _root_.SimplexCategoryGenRel.mk (b + 1)))).toOrderHom
             j ≠ t := by
         simpa [← hmap] using not_exists.mp ht
       obtain ⟨u₁, hu₁, e₁⟩ := exists_P_δ_eq_comp_δ h₁ rfl t ht₁
       obtain ⟨u₂, hu₂, e₂⟩ := exists_P_δ_eq_comp_δ h₂ rfl t ht₂
       rw [eqToHom_refl, Category.comp_id] at e₁ e₂
-      have hr : toSimplexCategory.map (δ t) ≫
-          toSimplexCategory.map (splitMonoδ t).retraction = 𝟙 _ := by
-        rw [← Functor.map_comp, (splitMonoδ t).id, CategoryTheory.Functor.map_id]
-      have hmapu : toSimplexCategory.map u₁ = toSimplexCategory.map u₂ := by
-        have h' : toSimplexCategory.map u₁ ≫ toSimplexCategory.map (δ t) =
-            toSimplexCategory.map u₂ ≫ toSimplexCategory.map (δ t) := by
+      have hr : _root_.SimplexCategoryGenRel.toSimplexCategory.map (_root_.SimplexCategoryGenRel.δ t) ≫
+          _root_.SimplexCategoryGenRel.toSimplexCategory.map (_root_.SimplexCategoryGenRel.splitMonoδ t).retraction = 𝟙 _ := by
+        rw [← Functor.map_comp, (_root_.SimplexCategoryGenRel.splitMonoδ t).id, CategoryTheory.Functor.map_id]
+      have hmapu : _root_.SimplexCategoryGenRel.toSimplexCategory.map u₁ = _root_.SimplexCategoryGenRel.toSimplexCategory.map u₂ := by
+        have h' : _root_.SimplexCategoryGenRel.toSimplexCategory.map u₁ ≫ _root_.SimplexCategoryGenRel.toSimplexCategory.map (_root_.SimplexCategoryGenRel.δ t) =
+            _root_.SimplexCategoryGenRel.toSimplexCategory.map u₂ ≫ _root_.SimplexCategoryGenRel.toSimplexCategory.map (_root_.SimplexCategoryGenRel.δ t) := by
           rw [← Functor.map_comp, ← Functor.map_comp, ← e₁, ← e₂, hmap]
         simpa only [Category.assoc, hr, Category.comp_id] using
-          h' =≫ toSimplexCategory.map (splitMonoδ t).retraction
+          h' =≫ _root_.SimplexCategoryGenRel.toSimplexCategory.map (_root_.SimplexCategoryGenRel.splitMonoδ t).retraction
       rw [e₁, e₂, ih hu₁ hu₂ hmapu]
 
 /-- A composite of degeneracies is determined by its image in `Δ`. -/
-private lemma eq_of_P_σ_of_map_eq : ∀ (a : ℕ) {y : SimplexCategoryGenRel} {e₁ e₂ : mk a ⟶ y},
-    P_σ e₁ → P_σ e₂ → toSimplexCategory.map e₁ = toSimplexCategory.map e₂ → e₁ = e₂ := by
-  have base : ∀ {a : ℕ} {y : SimplexCategoryGenRel} {e₁ e₂ : mk a ⟶ y},
-      P_σ e₁ → P_σ e₂ → a ≤ y.len → e₁ = e₂ := by
+private lemma eq_of_P_σ_of_map_eq : ∀ (a : ℕ) {y : SimplexCategoryGenRel} {e₁ e₂ : _root_.SimplexCategoryGenRel.mk a ⟶ y},
+    _root_.SimplexCategoryGenRel.P_σ e₁ → _root_.SimplexCategoryGenRel.P_σ e₂ → _root_.SimplexCategoryGenRel.toSimplexCategory.map e₁ = _root_.SimplexCategoryGenRel.toSimplexCategory.map e₂ → e₁ = e₂ := by
+  have base : ∀ {a : ℕ} {y : SimplexCategoryGenRel} {e₁ e₂ : _root_.SimplexCategoryGenRel.mk a ⟶ y},
+      _root_.SimplexCategoryGenRel.P_σ e₁ → _root_.SimplexCategoryGenRel.P_σ e₂ → a ≤ y.len → e₁ = e₂ := by
     intro a y e₁ e₂ h₁ h₂ ha
     obtain ⟨f₁, rfl⟩ | hlt₁ := eq_or_len_lt_of_P_σ h₁
     · obtain ⟨f₂, rfl⟩ | hlt₂ := eq_or_len_lt_of_P_σ h₂
       · rfl
       · rw [← f₁] at hlt₂; simp at hlt₂
-    · simp only [mk_len] at hlt₁; omega
+    · simp only [_root_.SimplexCategoryGenRel.mk_len] at hlt₁; omega
   intro a
   induction a with
   | zero => intro y e₁ e₂ h₁ h₂ _; exact base h₁ h₂ (Nat.zero_le _)
   | succ a ih =>
     intro y e₁ e₂ h₁ h₂ hmap
-    by_cases hinj : Function.Injective (toSimplexCategory.map e₁).toOrderHom
+    by_cases hinj : Function.Injective (_root_.SimplexCategoryGenRel.toSimplexCategory.map e₁).toOrderHom
     · have hcard := Fintype.card_le_of_injective _ hinj
       simp only [Fintype.card_fin] at hcard
-      simp only [toSimplexCategory_len, mk_len] at hcard
+      simp only [_root_.SimplexCategoryGenRel.toSimplexCategory_len, _root_.SimplexCategoryGenRel.mk_len] at hcard
       exact base h₁ h₂ (by omega)
     · obtain ⟨i, θ, hθ⟩ := SimplexCategory.eq_σ_comp_of_not_injective _ hinj
-      have ht₁ : (toSimplexCategory.map
-            (eqToHom (rfl : (mk (a + 1) : SimplexCategoryGenRel) = mk (a + 1)) ≫ e₁)).toOrderHom
+      have ht₁ : (_root_.SimplexCategoryGenRel.toSimplexCategory.map
+            (eqToHom (rfl : (_root_.SimplexCategoryGenRel.mk (a + 1) : SimplexCategoryGenRel) = _root_.SimplexCategoryGenRel.mk (a + 1)) ≫ e₁)).toOrderHom
             i.castSucc
-          = (toSimplexCategory.map
-            (eqToHom (rfl : (mk (a + 1) : SimplexCategoryGenRel) = mk (a + 1)) ≫ e₁)).toOrderHom
+          = (_root_.SimplexCategoryGenRel.toSimplexCategory.map
+            (eqToHom (rfl : (_root_.SimplexCategoryGenRel.mk (a + 1) : SimplexCategoryGenRel) = _root_.SimplexCategoryGenRel.mk (a + 1)) ≫ e₁)).toOrderHom
             i.succ := by
         rw [eqToHom_refl, Category.id_comp, hθ]
         exact (congrArg (⇑θ.toOrderHom) (Fin.predAbove_castSucc_self i)).trans
           (congrArg (⇑θ.toOrderHom) (Fin.predAbove_succ_self i)).symm
-      have ht₂ : (toSimplexCategory.map
-            (eqToHom (rfl : (mk (a + 1) : SimplexCategoryGenRel) = mk (a + 1)) ≫ e₂)).toOrderHom
+      have ht₂ : (_root_.SimplexCategoryGenRel.toSimplexCategory.map
+            (eqToHom (rfl : (_root_.SimplexCategoryGenRel.mk (a + 1) : SimplexCategoryGenRel) = _root_.SimplexCategoryGenRel.mk (a + 1)) ≫ e₂)).toOrderHom
             i.castSucc
-          = (toSimplexCategory.map
-            (eqToHom (rfl : (mk (a + 1) : SimplexCategoryGenRel) = mk (a + 1)) ≫ e₂)).toOrderHom
+          = (_root_.SimplexCategoryGenRel.toSimplexCategory.map
+            (eqToHom (rfl : (_root_.SimplexCategoryGenRel.mk (a + 1) : SimplexCategoryGenRel) = _root_.SimplexCategoryGenRel.mk (a + 1)) ≫ e₂)).toOrderHom
             i.succ := by simpa [← hmap] using ht₁
       obtain ⟨v₁, hv₁, f₁⟩ := exists_P_σ_eq_σ_comp h₁ rfl i ht₁
       obtain ⟨v₂, hv₂, f₂⟩ := exists_P_σ_eq_σ_comp h₂ rfl i ht₂
       rw [eqToHom_refl, Category.id_comp] at f₁ f₂
-      have hs : toSimplexCategory.map (splitEpiσ i).section_ ≫
-          toSimplexCategory.map (σ i) = 𝟙 _ := by
-        rw [← Functor.map_comp, (splitEpiσ i).id, CategoryTheory.Functor.map_id]
-      have hmapv : toSimplexCategory.map v₁ = toSimplexCategory.map v₂ := by
-        have h' : toSimplexCategory.map (σ i) ≫ toSimplexCategory.map v₁ =
-            toSimplexCategory.map (σ i) ≫ toSimplexCategory.map v₂ := by
+      have hs : _root_.SimplexCategoryGenRel.toSimplexCategory.map (_root_.SimplexCategoryGenRel.splitEpiσ i).section_ ≫
+          _root_.SimplexCategoryGenRel.toSimplexCategory.map (_root_.SimplexCategoryGenRel.σ i) = 𝟙 _ := by
+        rw [← Functor.map_comp, (_root_.SimplexCategoryGenRel.splitEpiσ i).id, CategoryTheory.Functor.map_id]
+      have hmapv : _root_.SimplexCategoryGenRel.toSimplexCategory.map v₁ = _root_.SimplexCategoryGenRel.toSimplexCategory.map v₂ := by
+        have h' : _root_.SimplexCategoryGenRel.toSimplexCategory.map (_root_.SimplexCategoryGenRel.σ i) ≫ _root_.SimplexCategoryGenRel.toSimplexCategory.map v₁ =
+            _root_.SimplexCategoryGenRel.toSimplexCategory.map (_root_.SimplexCategoryGenRel.σ i) ≫ _root_.SimplexCategoryGenRel.toSimplexCategory.map v₂ := by
           rw [← Functor.map_comp, ← Functor.map_comp, ← f₁, ← f₂, hmap]
         simpa only [← Category.assoc, hs, Category.id_comp] using
-          toSimplexCategory.map (splitEpiσ i).section_ ≫= h'
+          _root_.SimplexCategoryGenRel.toSimplexCategory.map (_root_.SimplexCategoryGenRel.splitEpiσ i).section_ ≫= h'
       rw [f₁, f₂, ih hv₁ hv₂ hmapv]
 
 /-! ### `toSimplexCategory` is an isomorphism of categories -/
@@ -439,19 +441,19 @@ private lemma SimplexCategory.eq_of_epi_comp_mono {X Y Z₁ Z₂ : SimplexCatego
 
 /-- **`toSimplexCategory` is faithful.** A morphism of `SimplexCategoryGenRel` is determined
 by its image in `Δ`. -/
-public theorem toSimplexCategory_faithful : toSimplexCategory.Faithful where
+public theorem toSimplexCategory_faithful : _root_.SimplexCategoryGenRel.toSimplexCategory.Faithful where
   map_injective := by
     intro x y f g h
     induction x using SimplexCategoryGenRel.rec with | _ a
     induction y using SimplexCategoryGenRel.rec with | _ b
-    obtain ⟨z₁, e₁, m₁, he₁, hm₁, hf⟩ := exists_P_σ_P_δ_factorization f
-    obtain ⟨z₂, e₂, m₂, he₂, hm₂, hg⟩ := exists_P_σ_P_δ_factorization g
-    have := isSplitEpi_toSimplexCategory_map_of_P_σ he₁
-    have := isSplitEpi_toSimplexCategory_map_of_P_σ he₂
-    have := isSplitMono_toSimplexCategory_map_of_P_δ hm₁
-    have := isSplitMono_toSimplexCategory_map_of_P_δ hm₂
-    have hcomp : toSimplexCategory.map e₁ ≫ toSimplexCategory.map m₁ =
-        toSimplexCategory.map e₂ ≫ toSimplexCategory.map m₂ := by
+    obtain ⟨z₁, e₁, m₁, he₁, hm₁, hf⟩ := _root_.SimplexCategoryGenRel.exists_P_σ_P_δ_factorization f
+    obtain ⟨z₂, e₂, m₂, he₂, hm₂, hg⟩ := _root_.SimplexCategoryGenRel.exists_P_σ_P_δ_factorization g
+    have := _root_.SimplexCategoryGenRel.isSplitEpi_toSimplexCategory_map_of_P_σ he₁
+    have := _root_.SimplexCategoryGenRel.isSplitEpi_toSimplexCategory_map_of_P_σ he₂
+    have := _root_.SimplexCategoryGenRel.isSplitMono_toSimplexCategory_map_of_P_δ hm₁
+    have := _root_.SimplexCategoryGenRel.isSplitMono_toSimplexCategory_map_of_P_δ hm₂
+    have hcomp : _root_.SimplexCategoryGenRel.toSimplexCategory.map e₁ ≫ _root_.SimplexCategoryGenRel.toSimplexCategory.map m₁ =
+        _root_.SimplexCategoryGenRel.toSimplexCategory.map e₂ ≫ _root_.SimplexCategoryGenRel.toSimplexCategory.map m₂ := by
       rw [← Functor.map_comp, ← Functor.map_comp, ← hf, ← hg, h]
     obtain ⟨hz, hfac, hm⟩ := SimplexCategory.eq_of_epi_comp_mono _ _ _ _ hcomp
     obtain rfl : z₁ = z₂ := by
@@ -462,11 +464,11 @@ public theorem toSimplexCategory_faithful : toSimplexCategory.Faithful where
 
 /-- **`toSimplexCategory` is full.** Every morphism of `Δ` is a composite of faces and
 degeneracies. -/
-public theorem toSimplexCategory_full : toSimplexCategory.Full where
+public theorem toSimplexCategory_full : _root_.SimplexCategoryGenRel.toSimplexCategory.Full where
   map_surjective := by
     intro x y f
     let W : MorphismProperty SimplexCategory := fun X Y φ =>
-      ∃ g : mk X.len ⟶ mk Y.len, toSimplexCategory.map g = φ
+      ∃ g : _root_.SimplexCategoryGenRel.mk X.len ⟶ _root_.SimplexCategoryGenRel.mk Y.len, _root_.SimplexCategoryGenRel.toSimplexCategory.map g = φ
     have hmul : W.IsMultiplicative :=
       { id_mem := fun X => ⟨𝟙 _, by simp⟩
         comp_mem := by
@@ -479,9 +481,9 @@ public theorem toSimplexCategory_full : toSimplexCategory.Full where
 
 /-- `toSimplexCategory` is bijective on objects: both categories have one object of each
 length. -/
-public theorem toSimplexCategory_bijective_obj : Function.Bijective toSimplexCategory.obj :=
+public theorem toSimplexCategory_bijective_obj : Function.Bijective _root_.SimplexCategoryGenRel.toSimplexCategory.obj :=
   ⟨fun _ _ h => SimplexCategoryGenRel.ext (by simpa using congrArg SimplexCategory.len h),
-    fun Y => ⟨mk Y.len, rfl⟩⟩
+    fun Y => ⟨_root_.SimplexCategoryGenRel.mk Y.len, rfl⟩⟩
 
 /-- **Stacks 0168**.
 The category `Δ` is presented by the face and degeneracy generators and the simplicial
@@ -490,13 +492,13 @@ full and faithful and is bijective on objects. Thus every morphism is generated 
 degeneracies, and every equality between such composites follows from the defining relations. -/
 @[stacks 0168]
 public theorem toSimplexCategory_full_faithful_bijective_obj :
-    toSimplexCategory.Full ∧ toSimplexCategory.Faithful ∧
-      Function.Bijective toSimplexCategory.obj :=
+    _root_.SimplexCategoryGenRel.toSimplexCategory.Full ∧ _root_.SimplexCategoryGenRel.toSimplexCategory.Faithful ∧
+      Function.Bijective _root_.SimplexCategoryGenRel.toSimplexCategory.obj :=
   ⟨toSimplexCategory_full, toSimplexCategory_faithful, toSimplexCategory_bijective_obj⟩
 
 /-- `toSimplexCategory.op` is bijective on objects. -/
 public theorem toSimplexCategory_op_bijective_obj :
-    Function.Bijective toSimplexCategory.op.obj := by
+    Function.Bijective _root_.SimplexCategoryGenRel.toSimplexCategory.op.obj := by
   refine ⟨fun _ _ h => Opposite.unop_injective (toSimplexCategory_bijective_obj.1 ?_), fun Y => ?_⟩
   · simpa using congrArg Opposite.unop h
   · obtain ⟨x, hx⟩ := toSimplexCategory_bijective_obj.2 Y.unop
@@ -507,47 +509,48 @@ public theorem toSimplexCategory_op_bijective_obj :
 /-- Faithfulness in the form used below: two morphisms of `SimplexCategoryGenRel` with the same
 image in `Δ` are equal. -/
 private lemma faithful {x y : SimplexCategoryGenRel} (f g : x ⟶ y)
-    (h : toSimplexCategory.map f = toSimplexCategory.map g) : f = g :=
+    (h : _root_.SimplexCategoryGenRel.toSimplexCategory.map f = _root_.SimplexCategoryGenRel.toSimplexCategory.map g) : f = g :=
   toSimplexCategory_faithful.map_injective h
 
 /-- Fullness in the form used below: every morphism of `Δ` is the image of a morphism of
 `SimplexCategoryGenRel`. -/
 private lemma exists_map_eq {x y : SimplexCategory} (φ : x ⟶ y) :
-    ∃ u : mk x.len ⟶ mk y.len, toSimplexCategory.map u = φ :=
+    ∃ u : _root_.SimplexCategoryGenRel.mk x.len ⟶ _root_.SimplexCategoryGenRel.mk y.len, _root_.SimplexCategoryGenRel.toSimplexCategory.map u = φ :=
   have := toSimplexCategory_full
-  toSimplexCategory.map_surjective (X := mk x.len) (Y := mk y.len) φ
+  _root_.SimplexCategoryGenRel.toSimplexCategory.map_surjective (X := _root_.SimplexCategoryGenRel.mk x.len) (Y := _root_.SimplexCategoryGenRel.mk y.len) φ
 
 /-- A choice of preimage of a morphism of `Δ` under `toSimplexCategory`. -/
 private noncomputable def liftHom {x y : SimplexCategory} (φ : x ⟶ y) :
-    mk x.len ⟶ mk y.len :=
+    _root_.SimplexCategoryGenRel.mk x.len ⟶ _root_.SimplexCategoryGenRel.mk y.len :=
   (exists_map_eq φ).choose
 
 private lemma liftHom_spec {x y : SimplexCategory} (φ : x ⟶ y) :
-    toSimplexCategory.map (liftHom φ) = φ :=
+    _root_.SimplexCategoryGenRel.toSimplexCategory.map (liftHom φ) = φ :=
   (exists_map_eq φ).choose_spec
 
 private lemma liftHom_map {x y : SimplexCategoryGenRel} (u : x ⟶ y) :
-    liftHom (toSimplexCategory.map u) = u :=
+    liftHom (_root_.SimplexCategoryGenRel.toSimplexCategory.map u) = u :=
   faithful _ _ (liftHom_spec _)
 
 /-- The inverse of `SimplexCategoryGenRel.toSimplexCategory`: it sends an object `x` of `Δ` to
 `mk x.len` and a morphism to its preimage under fullness. -/
 public noncomputable def toSimplexCategoryInv : SimplexCategory ⥤ SimplexCategoryGenRel where
-  obj x := mk x.len
+  obj x := _root_.SimplexCategoryGenRel.mk x.len
   map φ := liftHom φ
   map_id x := faithful _ _ (by rw [liftHom_spec]; simp)
   map_comp f g := faithful _ _ (by rw [liftHom_spec]; simp [liftHom_spec])
 
 /-- `toSimplexCategoryInv` is a right inverse of `toSimplexCategory`, on the nose. -/
 public theorem toSimplexCategoryInv_comp_toSimplexCategory :
-    toSimplexCategoryInv ⋙ toSimplexCategory = 𝟭 SimplexCategory :=
+    toSimplexCategoryInv ⋙ _root_.SimplexCategoryGenRel.toSimplexCategory = 𝟭 SimplexCategory :=
   CategoryTheory.Functor.hext (fun _ => rfl)
     (fun x y φ => heq_of_eq (by simpa [toSimplexCategoryInv] using liftHom_spec φ))
 
 /-- `toSimplexCategoryInv` is a left inverse of `toSimplexCategory`, on the nose. -/
 public theorem toSimplexCategory_comp_toSimplexCategoryInv :
-    toSimplexCategory ⋙ toSimplexCategoryInv = 𝟭 SimplexCategoryGenRel :=
+    _root_.SimplexCategoryGenRel.toSimplexCategory ⋙ toSimplexCategoryInv = 𝟭 SimplexCategoryGenRel :=
   CategoryTheory.Functor.hext (fun _ => rfl)
     (fun x y φ => heq_of_eq (by simpa [toSimplexCategoryInv] using liftHom_map φ))
 
 end SimplexCategoryGenRel
+end Stacks

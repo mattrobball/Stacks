@@ -52,20 +52,22 @@ suitable big ph site. Parts (2) and (4) are stated for the canonical base change
 * [Stacks Project, Tag 0DDW](https://stacks.math.columbia.edu/tag/0DDW)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite Stacks.ComparingTopologies
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.Opposite Stacks.ComparingTopologies
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] HasDerivedCategory.standard
 
 /-- The hypothesis of Stacks 0A3U in the form taken by the ph comparison results. -/
 private theorem isIso_smallEtaleSetBaseChange_of_isProper
-    {X X' Y Y' : Scheme.{u}} (f : X ⟶ Y) (g : Y' ⟶ Y) (g' : X' ⟶ X) (f' : X' ⟶ Y')
-    (sq : IsPullback g' f' f g) (_ : IsProper f) :
+    {X X' Y Y' : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y) (g : Y' ⟶ Y) (g' : X' ⟶ X) (f' : X' ⟶ Y')
+    (sq : IsPullback g' f' f g) (_ : AlgebraicGeometry.IsProper f) :
     IsIso (Stacks.EtaleCohomology.smallEtaleSetBaseChange.{u, 0} g' f' f g sq.w) :=
   Stacks.EtaleCohomology.isIso_smallEtaleSetBaseChange_of_isProper f g g' f' sq
 
@@ -82,7 +84,7 @@ public theorem properDirectImageComparison (E : BigEtaleSite.{u}) :
 sets `F` on `S_étale`, the presheaf `π_S⁻¹F` on the big category over `S` is a sheaf for the ph
 topology, and the unit of `ε_S⁻¹ ⊣ ε_{S,*}` at `π_S⁻¹F` is an isomorphism. The input of the
 descent argument is the proper base change theorem for sheaves of sets (Stacks 0A3U). -/
-public theorem smallEtaleInverseImage_isSheaf_ph (B : BigPHSite.{u}) (S : Scheme.{u})
+public theorem smallEtaleInverseImage_isSheaf_ph (B : BigPHSite.{u}) (S : AlgebraicGeometry.Scheme.{u})
     (hS : B.Contains S)
     (F : Sheaf (SmallEtale.topology (phAssociatedBigEtaleSite B) S hS) (Type (u + 1))) :
     Presieve.IsSheaf (BigPHOver.topology B S hS)
@@ -153,7 +155,7 @@ change map of part (4) at `F` placed in degree zero; `f_{big,ph,*}` is the direc
 @[stacks 0DE4 "(2)"]
 public theorem isIso_phEtaleTorsionHigherBaseChange
     {X Y : (phAssociatedBigEtaleSite B).Scheme} (f : X ⟶ Y)
-    (hf : IsProper ((phAssociatedBigEtaleSite B).inclusion.map f))
+    (hf : AlgebraicGeometry.IsProper ((phAssociatedBigEtaleSite B).inclusion.map f))
     (F : Sheaf (SmallEtale.topology (phAssociatedBigEtaleSite B) X.obj X.property) Ab.{u + 1})
     (hF : Stacks.Torsion.torsionSheafProperty.{u + 1}
       (SmallEtale.topology (phAssociatedBigEtaleSite B) X.obj X.property) F)
@@ -178,9 +180,9 @@ public theorem isIso_phEtaleTorsionDerivedComparisonUnit_app
       (SmallEtale.topology (phAssociatedBigEtaleSite B) X.obj X.property)
       ((DerivedCategory.Plus.homologyFunctor _ i).obj K)) :
     IsIso ((derivedComparisonUnit (phEtaleTorsionComparison B) X).app
-      (((SmallEtale.inclusion (phAssociatedBigEtaleSite B) X.obj X.property).sheafPullback
+      ((CategoryTheory.Functor.mapDerivedCategoryPlus ((SmallEtale.inclusion (phAssociatedBigEtaleSite B) X.obj X.property).sheafPullback
         Ab.{u + 1} (SmallEtale.topology (phAssociatedBigEtaleSite B) X.obj X.property)
-        ((phAssociatedBigEtaleSite B).topology.over X)).mapDerivedCategoryPlus.obj K)) :=
+        ((phAssociatedBigEtaleSite B).topology.over X))).obj K)) :=
   isIso_phDerivedComparisonUnit_app B
     isIso_smallEtaleSetBaseChange_of_isProper
     Stacks.EtaleCohomology.cohomologyCommutesWithBaseChange_of_isProper X K hK
@@ -193,7 +195,7 @@ public theorem isIso_phEtaleTorsionDerivedComparisonUnit_app
 @[stacks 0DE4 "(4)"]
 public theorem isIso_phEtaleTorsionDerivedBaseChange
     {X Y : (phAssociatedBigEtaleSite B).Scheme} (f : X ⟶ Y)
-    (hf : IsProper ((phAssociatedBigEtaleSite B).inclusion.map f))
+    (hf : AlgebraicGeometry.IsProper ((phAssociatedBigEtaleSite B).inclusion.map f))
     (K : DerivedCategory.Plus
       (Sheaf (SmallEtale.topology (phAssociatedBigEtaleSite B) X.obj X.property) Ab.{u + 1}))
     (hK : ∀ i : ℤ, Stacks.Torsion.torsionSheafProperty.{u + 1}
@@ -210,3 +212,4 @@ public theorem isIso_phEtaleTorsionDerivedBaseChange
 end AlgebraicGeometry
 
 end
+end Stacks

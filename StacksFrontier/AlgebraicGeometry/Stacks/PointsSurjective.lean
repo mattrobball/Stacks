@@ -47,11 +47,13 @@ arrow factors through it by an isomorphism.
 * [Stacks Project, Tag 04XI](https://stacks.math.columbia.edu/tag/04XI)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 universe u w
 
@@ -59,7 +61,7 @@ universe u w
 induced map on points: a lift of a representative of the given point, after a field extension, is
 a field-valued point of the source whose image refines it. -/
 theorem pointsMap_surjective_of_isSurjectiveOnObjects
-    (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+    (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {𝒳 𝒴 : AlgebraicStacks.{u, w} B S hS}
     (f : 𝒳 ⟶ 𝒴)
     (h : IsSurjectiveOnObjects B S hS 𝒳.val.val.p 𝒴.val.val.p f.hom.hom.toFunctor) :
@@ -83,7 +85,7 @@ point of the source refining the given object gives, through the universal prope
 cartesian lift of the comparison arrow, an object of the source over a field object and a
 morphism of the target to the given object. -/
 theorem isSurjectiveOnObjects_of_pointsMap_surjective
-    (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+    (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {𝒳 𝒴 : AlgebraicStacks.{u, w} B S hS}
     (f : 𝒳 ⟶ 𝒴)
     (h : Function.Surjective
@@ -111,7 +113,7 @@ theorem isSurjectiveOnObjects_of_pointsMap_surjective
   have hx : 𝒳.val.val.p.obj x = 𝒴.val.val.p.obj r.obj :=
     IsHomLift.domain_eq 𝒳.val.val.p g φ
   have hφImageCart : 𝒴.val.val.p.IsStronglyCartesian g (f.hom.hom.toFunctor.map φ) :=
-    CatFiberedInGroupoids.isStronglyCartesian_map f.hom g φ
+    CategoryTheory.CatFiberedInGroupoids.isStronglyCartesian_map f.hom g φ
   have hαLift : 𝒴.val.val.p.IsHomLift g α :=
     IsHomLift.of_fac' 𝒴.val.val.p g α rfl rfl (by simp [g])
   obtain ⟨χ, hχ, -⟩ :=
@@ -141,7 +143,7 @@ algebraic spaces is surjective — the relative property of Stacks 03YK at surje
 morphisms of algebraic spaces — exactly when the map it induces on points is surjective. -/
 @[stacks 04XI]
 theorem pointsMap_surjective_iff_isRelativelySurjective
-    (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+    (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {𝒳 𝒴 : AlgebraicStacks.{u, w} B S hS}
     (f : 𝒳 ⟶ 𝒴)
     (hf : IsRepresentableByAlgebraicSpaces B S hS f.hom.hom) :
@@ -151,7 +153,7 @@ theorem pointsMap_surjective_iff_isRelativelySurjective
       HasRelativeProperty B S hS (Space.surjectiveMorphismProperty B S hS) f.hom hf := by
   have hRelative :
       IsSurjectiveOnObjects B S hS 𝒳.val.val.p 𝒴.val.val.p
-          (CatFiberedInGroupoids.homFunctor f.hom) ↔
+          (CategoryTheory.CatFiberedInGroupoids.homFunctor f.hom) ↔
         HasRelativeProperty.{u, u, u + 1, u + 1} B S hS
           (Space.surjectiveMorphismProperty B S hS) f.hom hf :=
     isSurjectiveOnObjects_iff_isRelativelySurjective.{u, u, u + 1, u + 1} B S hS f.hom hf
@@ -161,3 +163,4 @@ theorem pointsMap_surjective_iff_isRelativelySurjective
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

@@ -147,17 +147,19 @@ Tag 084C]), or on test objects `AlgebraicGeometry.Space.GradedAlgebraPoints.F` w
 * [Stacks Project, Tag 085C](https://stacks.math.columbia.edu/tag/085C)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory
+open _root_.CategoryTheory
 open Stacks.AlgebraicGeometry.RelativeProjBridge
 open Stacks.AlgebraicGeometry.RelativeProjInvertibleMorphism
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-! ### The data -/
 
@@ -242,7 +244,7 @@ scheme of `T`, a positive degree and a homogeneous section of that degree over i
 `U(ψ)`. -/
 public theorem nonvanishingOpenAt_le_locus (P : GradedPowerMapPoints B S hS X)
     (T : BigFppfOver B S hS) (x : yoneda.obj T ⟶ X) (n : ℕ)
-    (V : ((BigFppfOver.toScheme B S hS).obj T).Opens) (hV : IsAffineOpen V)
+    (V : ((BigFppfOver.toScheme B S hS).obj T).Opens) (hV : AlgebraicGeometry.IsAffineOpen V)
     (a : Γ((P.algebra T x).piece ((n + 1 : ℕ) : ℤ), V)) :
     (P.pow T x).nonvanishingOpenAt (n + 1) V a ≤ P.locus T x :=
   (P.pow T x).nonvanishingOpenAt_le_coveringOpen n V hV a
@@ -298,3 +300,4 @@ end GradedPowerMapPoints
 end AlgebraicGeometry.Space
 
 end
+end Stacks

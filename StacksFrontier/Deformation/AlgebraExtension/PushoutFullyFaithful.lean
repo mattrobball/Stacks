@@ -34,9 +34,10 @@ morphisms, when they exist, form a torsor under the morphisms `Ω ⟶ ℳ` killi
 * [Stacks Project, Tag 08UG](https://stacks.math.columbia.edu/tag/08UG)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 open Stacks.Sheaves.Differentials (underlyingRingSheaf)
 open Stacks.Sites.Conormal (kernelIdeal)
 open Stacks.Sites.FreeAlgebra
@@ -49,7 +50,7 @@ namespace Deformation.AlgebraExtension
 variable {C : Type u} [SmallCategory C] {J : GrothendieckTopology C}
   [J.HasSheafCompose (forget₂ CommRingCat.{u} RingCat.{u})] [HasWeakSheafify J CommRingCat.{u}]
   {A O : Sheaf J CommRingCat.{u}} {a : A ⟶ O}
-  {M N : SheafOfModules.{u} (underlyingRingSheaf O)}
+  {M N : SheafOfModules.{u} (Sheaves.Differentials.underlyingRingSheaf O)}
 
 /-! ### The generators `𝒪'₁ ×_𝒪 𝒪'₂` -/
 
@@ -269,3 +270,4 @@ end FullyFaithful
 end Deformation.AlgebraExtension
 
 end
+end Stacks

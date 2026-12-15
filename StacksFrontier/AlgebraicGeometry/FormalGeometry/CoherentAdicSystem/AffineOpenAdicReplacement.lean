@@ -31,7 +31,7 @@ global ideal of `𝒥|_U` corresponding to `I₀` under that isomorphism.
 @[expose] public noncomputable section
 
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits Opposite
-open InverseSequence Stacks.AdicSystem Stacks.Algebraization
+open _root_.Stacks.InverseSequence Stacks.AdicSystem Stacks.Algebraization
 open scoped Pointwise
 
 universe u
@@ -150,14 +150,14 @@ end Transfer
 /-- Global sections on an open subscheme `U` of the restriction of a module are its sections over
 the image `U.ι ''ᵁ ⊤`, with the scalars of `Γ(U, ⊤)` acting through `Γ(U, ⊤) ≅ Γ(X, U.ι ''ᵁ ⊤)`. -/
 def restrictModuleGlobalSectionsIso {X : Scheme.{u}} (U : X.Opens) :
-    Scheme.Modules.restrictFunctor U.ι ⋙ moduleGlobalSections U.toScheme ≅
-      sectionsOn X (U.ι ''ᵁ ⊤) ⋙ ModuleCat.restrictScalars (U.ι.appIso ⊤).inv.hom :=
+    Scheme.Modules.restrictFunctor U.ι ⋙ AlgebraicGeometry.moduleGlobalSections U.toScheme ≅
+      AlgebraicGeometry.sectionsOn X (U.ι ''ᵁ ⊤) ⋙ ModuleCat.restrictScalars (U.ι.appIso ⊤).inv.hom :=
   NatIso.ofComponents (fun _ => Iso.refl _) (fun _ => rfl)
 
 section AffineOpen
 
-variable {X : Scheme.{u}} [IsNoetherian X] (I : X.IdealSheafData) (F : CoherentAdicSystems I)
-  (P : ℕᵒᵖ ⥤ X.Modules) [∀ n, (P.obj n).IsCoherent] (τ : F.obj ⟶ P)
+variable {X : Scheme.{u}} [AlgebraicGeometry.IsNoetherian X] (I : X.IdealSheafData) (F : CoherentAdicSystems I)
+  (P : ℕᵒᵖ ⥤ X.Modules) [∀ n, (Root.SheafOfModules.IsCoherent (P.obj n))] (τ : F.obj ⟶ P)
 
 /-- The statement of `Stacks.Coherent.exists_coherentAdicSystem_of_affineOpenAdicReplacement`, with
 the open over which sections are taken written `V` and identified with the image of the open
@@ -167,10 +167,10 @@ theorem exists_coherentAdicSystem_of_affineOpenAdicReplacement_of_image_eq (U : 
     (M : Type u) [AddCommGroup M] [Module Γ(X, V) M]
     (hfin : ∀ n : ℕ, Module.Finite Γ(X, V)
       (M ⧸ (I.ideal ⟨V, hV⟩ ^ (n + 1) • (⊤ : Submodule Γ(X, V) M))))
-    (e₀ : ProIso (P ⋙ sectionsOn X V) (adicQuotientTower (I.ideal ⟨V, hV⟩) M))
-    (σ₀ : F.obj ⋙ sectionsOn X V ⟶ adicQuotientTower (I.ideal ⟨V, hV⟩) M)
-    (hσ₀ : ∀ n : ℕ, (sectionsOn X V).map (τ.app (op (e₀.α n))) ≫ e₀.φ n =
-      (sectionsOn X V).map (F.obj.map (homOfLE (e₀.αle n)).op) ≫ σ₀.app (op n)) :
+    (e₀ : ProIso (P ⋙ AlgebraicGeometry.sectionsOn X V) (adicQuotientTower (I.ideal ⟨V, hV⟩) M))
+    (σ₀ : F.obj ⋙ AlgebraicGeometry.sectionsOn X V ⟶ adicQuotientTower (I.ideal ⟨V, hV⟩) M)
+    (hσ₀ : ∀ n : ℕ, (AlgebraicGeometry.sectionsOn X V).map (τ.app (op (e₀.α n))) ≫ e₀.φ n =
+      (AlgebraicGeometry.sectionsOn X V).map (F.obj.map (homOfLE (e₀.αle n)).op) ≫ σ₀.app (op n)) :
     ∃ (N : CoherentAdicSystems (I.comap U.ι))
       (e : ProIso (P ⋙ Scheme.Modules.restrictFunctor U.ι) N.obj)
       (σ : (restrictFunctor I U.ι).obj F ⟶ N),
@@ -201,16 +201,16 @@ theorem exists_coherentAdicSystem_of_affineOpenAdicReplacement_of_image_eq (U : 
       adicQuotientTower I₀ M ⋙ R :=
     eqToIso (by rw [hJ]) ≪≫ adicQuotientTowerComapIso hψ.2 I₀ M
   have γ := restrictModuleGlobalSectionsIso U
-  let e₀' : ProIso (P ⋙ Scheme.Modules.restrictFunctor U.ι ⋙ moduleGlobalSections U.toScheme)
+  let e₀' : ProIso (P ⋙ Scheme.Modules.restrictFunctor U.ι ⋙ AlgebraicGeometry.moduleGlobalSections U.toScheme)
       (adicQuotientTower ((I.comap U.ι).ideal ⟨⊤, isAffineOpen_top U.toScheme⟩) M) :=
     (ProIso.ofNatIso (Functor.isoWhiskerLeft P γ)).trans
       ((e₀.whiskerRight R).trans (ProIso.ofNatIso iso.symm))
-  let γF : ((restrictFunctor I U.ι).obj F).obj ⋙ moduleGlobalSections U.toScheme ≅
-      (F.obj ⋙ sectionsOn X (U.ι ''ᵁ ⊤)) ⋙ R :=
+  let γF : ((restrictFunctor I U.ι).obj F).obj ⋙ AlgebraicGeometry.moduleGlobalSections U.toScheme ≅
+      (F.obj ⋙ AlgebraicGeometry.sectionsOn X (U.ι ''ᵁ ⊤)) ⋙ R :=
     Functor.isoWhiskerRight ((restrictFunctorCompιIso I U.ι).app F)
-      (moduleGlobalSections U.toScheme) ≪≫ Functor.isoWhiskerLeft F.obj γ
+      (AlgebraicGeometry.moduleGlobalSections U.toScheme) ≪≫ Functor.isoWhiskerLeft F.obj γ
   obtain ⟨σ₀', hσ₀'def⟩ : ∃ σ' : ((restrictFunctor I U.ι).obj F).obj ⋙
-      moduleGlobalSections U.toScheme ⟶
+      AlgebraicGeometry.moduleGlobalSections U.toScheme ⟶
       adicQuotientTower ((I.comap U.ι).ideal ⟨⊤, isAffineOpen_top U.toScheme⟩) M,
       σ' = γF.hom ≫ Functor.whiskerRight σ₀ R ≫ iso.inv := ⟨_, rfl⟩
   have hfin' : ∀ n : ℕ, Module.Finite Γ(U.toScheme, ⊤)
@@ -227,9 +227,9 @@ theorem exists_coherentAdicSystem_of_affineOpenAdicReplacement_of_image_eq (U : 
       exact h.symm
     have : Module.Finite Γ(U.toScheme, ⊤) ((adicQuotientTower I₀ M ⋙ R).obj (op n)) := hf
     exact Module.Finite.equiv (iso.app (op n)).symm.toLinearEquiv
-  have hσ₀' : ∀ n : ℕ, (moduleGlobalSections U.toScheme).map
+  have hσ₀' : ∀ n : ℕ, (AlgebraicGeometry.moduleGlobalSections U.toScheme).map
       ((Functor.whiskerRight τ (Scheme.Modules.restrictFunctor U.ι)).app (op (e₀'.α n))) ≫
-        e₀'.φ n = (moduleGlobalSections U.toScheme).map
+        e₀'.φ n = (AlgebraicGeometry.moduleGlobalSections U.toScheme).map
           (((restrictFunctor I U.ι).obj F).obj.map (homOfLE (e₀'.αle n)).op) ≫ σ₀'.app (op n) := by
     intro n
     rw [hσ₀'def]
@@ -238,14 +238,14 @@ theorem exists_coherentAdicSystem_of_affineOpenAdicReplacement_of_image_eq (U : 
     have n1 := γ.hom.naturality (τ.app (op (e₀.α n)))
     have n2 := γ.hom.naturality (F.obj.map (homOfLE (e₀.αle n)).op)
     simp only [Functor.comp_map] at n1 n2
-    change (moduleGlobalSections U.toScheme).map
+    change (AlgebraicGeometry.moduleGlobalSections U.toScheme).map
           ((Scheme.Modules.restrictFunctor U.ι).map (τ.app (op (e₀.α n)))) ≫
         (γ.hom.app (P.obj (op (e₀.α n))) ≫ (R.map (e₀.φ n) ≫ iso.inv.app (op n))) =
-      (moduleGlobalSections U.toScheme).map
+      (AlgebraicGeometry.moduleGlobalSections U.toScheme).map
           ((Scheme.Modules.restrictFunctor U.ι).map (F.obj.map (homOfLE (e₀.αle n)).op)) ≫
         (γ.hom.app (F.obj.obj (op n)) ≫ R.map (σ₀.app (op n)) ≫ iso.inv.app (op n))
     rw [reassoc_of% n1, reassoc_of% n2, reassoc_of% h]
-  have : ∀ n, ((P ⋙ Scheme.Modules.restrictFunctor U.ι).obj n).IsCoherent := fun n =>
+  have : ∀ n, (Root.SheafOfModules.IsCoherent ((P ⋙ Scheme.Modules.restrictFunctor U.ι).obj n)) := fun n =>
     @isCoherent_restrict_of_isOpenImmersion X U.toScheme U.ι _ _ (P.obj n) inferInstance
   obtain ⟨N, e, σ, hcompat, hker, hcok⟩ :=
     exists_coherentAdicSystem_of_affineAdicReplacement (I.comap U.ι) ((restrictFunctor I U.ι).obj F)
@@ -273,10 +273,10 @@ theorem exists_coherentAdicSystem_of_affineOpenAdicReplacement (U : X.Opens)
     (hU : IsAffineOpen U) (M : Type u) [AddCommGroup M] [Module Γ(X, U) M]
     (hfin : ∀ n : ℕ, Module.Finite Γ(X, U)
       (M ⧸ (I.ideal ⟨U, hU⟩ ^ (n + 1) • (⊤ : Submodule Γ(X, U) M))))
-    (e₀ : ProIso (P ⋙ sectionsOn X U) (adicQuotientTower (I.ideal ⟨U, hU⟩) M))
-    (σ₀ : F.obj ⋙ sectionsOn X U ⟶ adicQuotientTower (I.ideal ⟨U, hU⟩) M)
-    (hσ₀ : ∀ n : ℕ, (sectionsOn X U).map (τ.app (op (e₀.α n))) ≫ e₀.φ n =
-      (sectionsOn X U).map (F.obj.map (homOfLE (e₀.αle n)).op) ≫ σ₀.app (op n)) :
+    (e₀ : ProIso (P ⋙ AlgebraicGeometry.sectionsOn X U) (adicQuotientTower (I.ideal ⟨U, hU⟩) M))
+    (σ₀ : F.obj ⋙ AlgebraicGeometry.sectionsOn X U ⟶ adicQuotientTower (I.ideal ⟨U, hU⟩) M)
+    (hσ₀ : ∀ n : ℕ, (AlgebraicGeometry.sectionsOn X U).map (τ.app (op (e₀.α n))) ≫ e₀.φ n =
+      (AlgebraicGeometry.sectionsOn X U).map (F.obj.map (homOfLE (e₀.αle n)).op) ≫ σ₀.app (op n)) :
     ∃ (N : CoherentAdicSystems (I.comap U.ι))
       (e : ProIso (P ⋙ Scheme.Modules.restrictFunctor U.ι) N.obj)
       (σ : (restrictFunctor I U.ι).obj F ⟶ N),

@@ -45,7 +45,7 @@ open scoped AlgebraicGeometry
 
 universe u
 
-attribute [local instance] AlgebraicGeometry.Scheme.Modules.submoduleCompleteLattice
+attribute [local instance] Stacks.AlgebraicGeometry.Scheme.Modules.submoduleCompleteLattice
 
 namespace Stacks.Coherent
 
@@ -54,7 +54,7 @@ The term at `n` is annihilated by the `(n + 1)`-st power of the ideal and is
 the quotient of the next term by that same power. -/
 public def IsCoherentAdicSystem {X : Scheme.{u}} (I : X.IdealSheafData)
     (F : ℕᵒᵖ ⥤ X.Modules) : Prop :=
-  (∀ n : ℕ, SheafOfModules.IsCoherent.{u} (F.obj (op n))) ∧
+  (∀ n : ℕ, Root.SheafOfModules.IsCoherent.{u} (F.obj (op n))) ∧
   (∀ n : ℕ, Stacks.Algebraization.idealPowerMultiple I (n + 1) (F.obj (op n)) = ⊥) ∧
   (∀ n : ℕ, ∃ e : Stacks.Algebraization.idealPowerQuotient I (n + 1)
       (F.obj (op (n + 1))) ≅ F.obj (op n),

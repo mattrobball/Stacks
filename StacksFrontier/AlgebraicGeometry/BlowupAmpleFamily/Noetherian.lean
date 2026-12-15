@@ -95,7 +95,7 @@ theorem isIso_morphismRestrict_of_isAdmissibleBlowup {Y Y' : Scheme.{u}} {V : Y.
   exact IsIso.comp_isIso' h' h
 
 /-- An empty scheme is reduced: its only ring of sections is the zero ring. -/
-theorem isReduced_of_isEmpty (T : Scheme.{u}) [IsEmpty T] : IsReduced T := by
+theorem isReduced_of_isEmpty (T : Scheme.{u}) [IsEmpty T] : AlgebraicGeometry.IsReduced T := by
   refine ⟨fun U => ?_⟩
   obtain rfl : U = ⊥ := Opens.ext (Set.eq_empty_of_isEmpty _)
   have : Subsingleton Γ(T, ⊥) :=
@@ -103,30 +103,30 @@ theorem isReduced_of_isEmpty (T : Scheme.{u}) [IsEmpty T] : IsReduced T := by
   infer_instance
 
 /-- A disjoint union of two reduced schemes is reduced, being covered by them. -/
-theorem isReduced_coprod (A B : Scheme.{u}) [IsReduced A] [IsReduced B] :
-    IsReduced (A ⨿ B : Scheme.{u}) := by
-  have : ∀ i, IsReduced ((coprodOpenCover.{u, 0} A B).X i) := by
+theorem isReduced_coprod (A B : Scheme.{u}) [AlgebraicGeometry.IsReduced A] [AlgebraicGeometry.IsReduced B] :
+    AlgebraicGeometry.IsReduced (A ⨿ B : Scheme.{u}) := by
+  have : ∀ i, AlgebraicGeometry.IsReduced ((coprodOpenCover.{u, 0} A B).X i) := by
     rintro (_ | _)
-    · exact ‹IsReduced A›
-    · exact ‹IsReduced B›
+    · exact ‹AlgebraicGeometry.IsReduced A›
+    · exact ‹AlgebraicGeometry.IsReduced B›
   exact IsReduced.of_openCover (𝒰 := coprodOpenCover.{u, 0} A B)
 
 /-- **The second paragraph of the proof of [Stacks, Tag 0GTU], over a Noetherian base.** A
 Noetherian scheme `S` is the target of a proper completely decomposed morphism `g : T ⟶ S` whose
 source is reduced and has an ample family of invertible modules. -/
 theorem exists_isProper_isCompletelyDecomposed_isAmpleFamily_of_isNoetherian (S : Scheme.{u})
-    [IsNoetherian S] :
-    ∃ (T : Scheme.{u}) (g : T ⟶ S), IsProper g ∧ IsCompletelyDecomposed g ∧ IsReduced T ∧
-      ∃ (J : Type u) (N : J → T.Modules), T.IsAmpleFamily N := by
-  obtain ⟨T, g, hp, ⟨hred, hamp⟩, hcd⟩ := exists_isProper_isCompletelyDecomposed_of_integral_case
-    (S := S) (fun {T} _ => IsReduced T ∧ ∃ (J : Type u) (N : J → T.Modules), T.IsAmpleFamily N)
+    [AlgebraicGeometry.IsNoetherian S] :
+    ∃ (T : Scheme.{u}) (g : T ⟶ S), IsProper g ∧ AlgebraicGeometry.IsCompletelyDecomposed g ∧ AlgebraicGeometry.IsReduced T ∧
+      ∃ (J : Type u) (N : J → T.Modules), (AlgebraicGeometry.Scheme.IsAmpleFamily T N) := by
+  obtain ⟨T, g, hp, ⟨hred, hamp⟩, hcd⟩ := AlgebraicGeometry.exists_isProper_isCompletelyDecomposed_of_integral_case
+    (S := S) (fun {T} _ => AlgebraicGeometry.IsReduced T ∧ ∃ (J : Type u) (N : J → T.Modules), (AlgebraicGeometry.Scheme.IsAmpleFamily T N))
     (fun {T} _ hT => ⟨isReduced_of_isEmpty T, _, _, isAmpleFamily_of_isEmpty T⟩)
     (fun {T₁ T₂} _ _ ⟨h₁, J₁, N₁, hN₁⟩ ⟨h₂, J₂, N₂, hN₂⟩ => by
       have := isReduced_coprod T₁ T₂
       exact ⟨this, exists_isAmpleFamily_coprod T₁ T₂ hN₁ hN₂⟩)
     (fun I hI => by
       let Z := I.subscheme
-      have : IsNoetherian Z := isNoetherian_source_of_isProper I.subschemeι
+      have : AlgebraicGeometry.IsNoetherian Z := AlgebraicGeometry.isNoetherian_source_of_isProper I.subschemeι
       have : Finite (irreducibleComponents Z) := finite_irreducibleComponents_of_isNoetherian
       obtain ⟨U, -, hUd, X', f, hadm, J, N, hN⟩ :=
         Stacks.DenseOpenAdmissibleBlowup.exists_isCompact_dense_admissibleBlowup_isAmpleFamily Z
@@ -135,10 +135,10 @@ theorem exists_isProper_isCompletelyDecomposed_isAmpleFamily_of_isNoetherian (S 
       let R := (Scheme.IdealSheafData.vanishingIdeal (⊤ : Closeds X')).subscheme
       let ρ : R ⟶ X' := (Scheme.IdealSheafData.vanishingIdeal (⊤ : Closeds X')).subschemeι
       have hρ : Surjective ρ := ⟨fun x => show x ∈ Set.range ρ by
-        rw [Scheme.IdealSheafData.range_subschemeι_vanishingIdeal]; trivial⟩
+        rw [AlgebraicGeometry.Scheme.IdealSheafData.range_subschemeι_vanishingIdeal]; trivial⟩
       have hρU : IsIso ((ρ ≫ f) ∣_ U) := by
         rw [morphismRestrict_comp]
-        have : IsReduced (f ⁻¹ᵁ U).toScheme :=
+        have : AlgebraicGeometry.IsReduced (f ⁻¹ᵁ U).toScheme :=
           isReduced_of_isOpenImmersion (f ∣_ U ≫ U.ι)
         have : Surjective (ρ ∣_ f ⁻¹ᵁ U) := IsZariskiLocalAtTarget.restrict hρ (f ⁻¹ᵁ U)
         have : IsIso (ρ ∣_ f ⁻¹ᵁ U) := isIso_of_isClosedImmersion_of_surjective _
@@ -152,9 +152,9 @@ which is of finite presentation, proper and completely decomposed and whose sour
 family of invertible modules. Over a locally Noetherian base a proper morphism is of finite
 presentation. -/
 theorem exists_finitePresentation_proper_completelyDecomposed_isAmpleFamily_of_isNoetherian
-    (S : Scheme.{u}) [IsNoetherian S] :
-    ∃ (T : Scheme.{u}) (g : T ⟶ S), FinitePresentation g ∧ IsProper g ∧
-      IsCompletelyDecomposed g ∧ ∃ (J : Type u) (N : J → T.Modules), T.IsAmpleFamily N := by
+    (S : Scheme.{u}) [AlgebraicGeometry.IsNoetherian S] :
+    ∃ (T : Scheme.{u}) (g : T ⟶ S), AlgebraicGeometry.FinitePresentation g ∧ IsProper g ∧
+      AlgebraicGeometry.IsCompletelyDecomposed g ∧ ∃ (J : Type u) (N : J → T.Modules), (AlgebraicGeometry.Scheme.IsAmpleFamily T N) := by
   obtain ⟨T, g, hp, hcd, -, hamp⟩ :=
     exists_isProper_isCompletelyDecomposed_isAmpleFamily_of_isNoetherian S
   exact ⟨T, g, ⟨LocallyOfFinitePresentation.iff_locallyOfFiniteType.mpr inferInstance,
@@ -164,7 +164,7 @@ theorem exists_finitePresentation_proper_completelyDecomposed_isAmpleFamily_of_i
 the reduction of `StacksFrontier/AlgebraicGeometry/BlowupAmpleFamily/Basic.lean`, through the
 morphism to the terminal scheme, which is `Spec ℤ`. -/
 theorem isNoetherian_of_finiteType (X₀ : Scheme.{u}) (h₁ : LocallyOfFiniteType (terminal.from X₀))
-    (h₂ : QuasiCompact (terminal.from X₀)) : IsNoetherian X₀ := by
+    (h₂ : QuasiCompact (terminal.from X₀)) : AlgebraicGeometry.IsNoetherian X₀ := by
   let e : (⊤_ Scheme.{u}) ≅ Spec (.of (ULift.{u} ℤ)) :=
     terminalIsTerminal.uniqueUpToIso specULiftZIsTerminal
   have : IsNoetherianRing (ULift.{u} ℤ) := isNoetherianRing_of_ringEquiv ℤ ULift.ringEquiv.symm
@@ -186,8 +186,8 @@ case of such a base, which is Noetherian, is
 @[stacks 0GTU]
 theorem exists_finitePresentation_proper_completelyDecomposed_isAmpleFamily
     (X : Scheme.{u}) [CompactSpace X] [QuasiSeparatedSpace X] :
-    ∃ (Y : Scheme.{u}) (f : Y ⟶ X), FinitePresentation f ∧ IsProper f ∧
-      IsCompletelyDecomposed f ∧ ∃ (J : Type u) (N : J → Y.Modules), Y.IsAmpleFamily N :=
+    ∃ (Y : Scheme.{u}) (f : Y ⟶ X), AlgebraicGeometry.FinitePresentation f ∧ IsProper f ∧
+      AlgebraicGeometry.IsCompletelyDecomposed f ∧ ∃ (J : Type u) (N : J → Y.Modules), (AlgebraicGeometry.Scheme.IsAmpleFamily Y N) :=
   exists_finitePresentation_proper_completelyDecomposed_isAmpleFamily_of_finiteTypeCase X
     fun X₀ h₁ h₂ => by
       have := isNoetherian_of_finiteType X₀ h₁ h₂

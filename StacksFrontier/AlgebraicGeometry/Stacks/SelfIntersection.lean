@@ -74,49 +74,51 @@ representing spaces are what they are about.
 * [Stacks Project, Tag 04T4](https://stacks.math.columbia.edu/tag/04T4)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 namespace AlgebraicGeometry.Stack.SelfIntersection
+open scoped _root_.AlgebraicGeometry
 
 universe u w
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
-variable (𝒰 𝒳 : CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS))
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
+variable (𝒰 𝒳 : CategoryTheory.CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS))
 variable (f : 𝒰.val ⥤ᵇ 𝒳.val)
 
 /-- The self-intersection `ℛ = 𝒰 ×_{f, 𝒳, f} 𝒰` of a 1-morphism into a category fibred in
 groupoids, as a category fibred in groupoids over the big fppf site of `S`. -/
-abbrev relation : CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS) :=
+abbrev relation : CategoryTheory.CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS) :=
   Stack.twoFibreProduct B S hS 𝒳 𝒰 𝒰 f f
 
 /-- The three-fold 2-fibre product `𝒰 ×_𝒳 𝒰 ×_𝒳 𝒰` over the big fppf site of `S`,
 bracketed at the left. -/
 abbrev triple :=
-  TwoFibreProductOver (relation B S hS 𝒰 𝒳 f).val.p 𝒰.val.p 𝒳.val.p
-    (TwoFibreProductOver.snd 𝒰.val.p 𝒰.val.p 𝒳.val.p f.toFunctor f.toFunctor ⋙ f.toFunctor)
+  CategoryTheory.TwoFibreProductOver (relation B S hS 𝒰 𝒳 f).val.p 𝒰.val.p 𝒳.val.p
+    (CategoryTheory.TwoFibreProductOver.snd 𝒰.val.p 𝒰.val.p 𝒳.val.p f.toFunctor f.toFunctor ⋙ f.toFunctor)
     f.toFunctor
 
 /-- The structure functor of the three-fold product to the big fppf site of `S`. -/
 abbrev tripleProjection :=
-  TwoFibreProductOver.structureFunctor (relation B S hS 𝒰 𝒳 f).val.p 𝒰.val.p 𝒳.val.p
-    (TwoFibreProductOver.snd 𝒰.val.p 𝒰.val.p 𝒳.val.p f.toFunctor f.toFunctor ⋙ f.toFunctor)
+  CategoryTheory.TwoFibreProductOver.structureFunctor (relation B S hS 𝒰 𝒳 f).val.p 𝒰.val.p 𝒳.val.p
+    (CategoryTheory.TwoFibreProductOver.snd 𝒰.val.p 𝒰.val.p 𝒳.val.p f.toFunctor f.toFunctor ⋙ f.toFunctor)
     f.toFunctor
 
 /-- The category `ℛ ×_{pr₁, 𝒰, pr₀} ℛ` of pairs of arrows of the relation composable over
 the big fppf site of `S`. -/
 abbrev composable :=
-  TwoFibreProductOver (relation B S hS 𝒰 𝒳 f).val.p (relation B S hS 𝒰 𝒳 f).val.p 𝒰.val.p
-    (TwoFibreProductOver.snd 𝒰.val.p 𝒰.val.p 𝒳.val.p f.toFunctor f.toFunctor)
-    (TwoFibreProductOver.fst 𝒰.val.p 𝒰.val.p 𝒳.val.p f.toFunctor f.toFunctor)
+  CategoryTheory.TwoFibreProductOver (relation B S hS 𝒰 𝒳 f).val.p (relation B S hS 𝒰 𝒳 f).val.p 𝒰.val.p
+    (CategoryTheory.TwoFibreProductOver.snd 𝒰.val.p 𝒰.val.p 𝒳.val.p f.toFunctor f.toFunctor)
+    (CategoryTheory.TwoFibreProductOver.fst 𝒰.val.p 𝒰.val.p 𝒳.val.p f.toFunctor f.toFunctor)
 
 /-- The structure functor of the category of composable pairs to the big fppf site of `S`. -/
 abbrev composableProjection :=
-  TwoFibreProductOver.structureFunctor (relation B S hS 𝒰 𝒳 f).val.p
+  CategoryTheory.TwoFibreProductOver.structureFunctor (relation B S hS 𝒰 𝒳 f).val.p
     (relation B S hS 𝒰 𝒳 f).val.p 𝒰.val.p
-    (TwoFibreProductOver.snd 𝒰.val.p 𝒰.val.p 𝒳.val.p f.toFunctor f.toFunctor)
-    (TwoFibreProductOver.fst 𝒰.val.p 𝒰.val.p 𝒳.val.p f.toFunctor f.toFunctor)
+    (CategoryTheory.TwoFibreProductOver.snd 𝒰.val.p 𝒰.val.p 𝒳.val.p f.toFunctor f.toFunctor)
+    (CategoryTheory.TwoFibreProductOver.fst 𝒰.val.p 𝒰.val.p 𝒳.val.p f.toFunctor f.toFunctor)
 
 /-- Condition (1) of Stacks 045G holds for an algebraic stack: it is one of the defining
 clauses of `AlgebraicGeometry.Stack.IsAlgebraicStack`, written with
@@ -150,12 +152,12 @@ its own: matching the legs of the product forces `(relation B S hS 𝒰 𝒳 f).
 is an unfolding of `AlgebraicGeometry.Stack.twoFibreProduct` and so is invisible at the
 reducible transparency instance search uses. -/
 local instance : Category.{u, u + 1} (triple B S hS 𝒰 𝒳 f) :=
-  TwoFibreProductOver.instCategory
+  CategoryTheory.TwoFibreProductOver.instCategory
 
 /-- The category structure of the category of composable pairs; see the note on the previous
 instance. -/
 local instance : Category.{u, u + 1} (composable B S hS 𝒰 𝒳 f) :=
-  TwoFibreProductOver.instCategory
+  CategoryTheory.TwoFibreProductOver.instCategory
 
 /-- **Stacks 04T4 (2).** The canonical equivalence, in the 2-category of categories over the
 big fppf site of `S`, between the three-fold 2-fibre product `𝒰 ×_𝒳 𝒰 ×_𝒳 𝒰` and the
@@ -165,7 +167,7 @@ a scheme `T` it sends `((a, b, α), c, β)` to `((a, b, α), (b, c, β))`. -/
 noncomputable def tripleEquivComposable :
     StacksRepresentableCFG.EquivalenceOver (tripleProjection B S hS 𝒰 𝒳 f)
       (composableProjection B S hS 𝒰 𝒳 f) :=
-  TwoFibreProductOver.composableEquivalenceOver (p𝒜 := 𝒰.val.p) (pℬ := 𝒰.val.p)
+  CategoryTheory.TwoFibreProductOver.composableEquivalenceOver (p𝒜 := 𝒰.val.p) (pℬ := 𝒰.val.p)
     (pℰ := 𝒰.val.p) (p𝒮 := 𝒳.val.p) (F := f.toFunctor) (G := f.toFunctor)
     (H := f.toFunctor) f.w
 
@@ -207,10 +209,10 @@ noncomputable def composition :
     BasedCategory.ofFunctor (composableProjection B S hS 𝒰 𝒳 f) ⥤ᵇ
       (relation B S hS 𝒰 𝒳 f).val where
   toFunctor :=
-    TwoFibreProductOver.outerProjection (p𝒜 := 𝒰.val.p) (pℬ := 𝒰.val.p) (pℰ := 𝒰.val.p)
+    CategoryTheory.TwoFibreProductOver.outerProjection (p𝒜 := 𝒰.val.p) (pℬ := 𝒰.val.p) (pℰ := 𝒰.val.p)
       (p𝒮 := 𝒳.val.p) (F := f.toFunctor) (G := f.toFunctor) (H := f.toFunctor) f.w
   w :=
-    TwoFibreProductOver.outerProjection_comp_structureFunctor (p𝒜 := 𝒰.val.p)
+    CategoryTheory.TwoFibreProductOver.outerProjection_comp_structureFunctor (p𝒜 := 𝒰.val.p)
       (pℬ := 𝒰.val.p) (pℰ := 𝒰.val.p) (p𝒮 := 𝒳.val.p) (F := f.toFunctor)
       (G := f.toFunctor) (H := f.toFunctor) f.w
 
@@ -234,3 +236,4 @@ theorem composition_iso (x : composable B S hS 𝒰 𝒳 f) :
 end AlgebraicGeometry.Stack.SelfIntersection
 
 end
+end Stacks

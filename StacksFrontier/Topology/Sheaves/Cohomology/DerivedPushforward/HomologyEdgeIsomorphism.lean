@@ -97,7 +97,7 @@ records — and `Functor.rightAcyclic` at the two instances is not the same term
 
 @[expose] public noncomputable section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits RingedSpaceModuleAdjunction
+open AlgebraicGeometry CategoryTheory CategoryTheory.Limits _root_.Stacks.RingedSpaceModuleAdjunction
 
 universe u
 
@@ -125,8 +125,8 @@ there. No hypothesis is placed on `f` itself: for an affine morphism of schemes 
 quasi-coherent cohomology the acyclicity is [Stacks, Tag 01XC]. -/
 theorem isIso_derivedPushforwardHomologyComparison_app_of_isGE (q n : ℤ)
     (K : DerivedCategory (SheafOfModules.{u} (structureSheafRing X))) [K.IsGE n]
-    (hH : ∀ j : ℤ, (modulePushforward f).rightAcyclic
-      ((DerivedCategory.homologyFunctor (SheafOfModules.{u} (structureSheafRing X)) j).obj K)) :
+    (hH : ∀ j : ℤ, (CategoryTheory.Functor.rightAcyclic (modulePushforward f)
+      ((DerivedCategory.homologyFunctor (SheafOfModules.{u} (structureSheafRing X)) j).obj K))) :
     IsIso ((derivedPushforwardHomologyComparison f q).app K) :=
   Stacks.BoundedBelowEdge.isIso_derivedHomologyComparison_app_of_isGE (modulePushforward f)
     (derivedPushforward f) (derivedPushforwardUnit f) (exists_quasiIso_isKInjective X) q K n hH
@@ -141,8 +141,8 @@ This is the degeneration a consumer rewrites with; its forward direction is the 
 itself, so every identity proved about the edge morphism applies to it unchanged. -/
 def derivedPushforwardHomologyIso (q n : ℤ)
     (K : DerivedCategory (SheafOfModules.{u} (structureSheafRing X))) [K.IsGE n]
-    (hH : ∀ j : ℤ, (modulePushforward f).rightAcyclic
-      ((DerivedCategory.homologyFunctor (SheafOfModules.{u} (structureSheafRing X)) j).obj K)) :
+    (hH : ∀ j : ℤ, (CategoryTheory.Functor.rightAcyclic (modulePushforward f)
+      ((DerivedCategory.homologyFunctor (SheafOfModules.{u} (structureSheafRing X)) j).obj K))) :
     (DerivedCategory.homologyFunctor (SheafOfModules.{u} (structureSheafRing Y)) q).obj
         ((derivedPushforward f).obj K) ≅
       (modulePushforward f).obj

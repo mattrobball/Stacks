@@ -35,9 +35,10 @@ automorphism group with that group turns composition into addition.
 * [Stacks Project, Tag 0E41](https://stacks.math.columbia.edu/tag/0E41)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.CategoryTheory.Limits
 open AlgebraicGeometry.Space
 
 universe u
@@ -45,18 +46,18 @@ universe u
 namespace Deformation.Examples
 
 variable {Λ : Type u} {k : Type u} [CommRing Λ] [Field k] [Algebra Λ k]
-variable (B : BigFppfSite.{u}) (hΛ : B.Contains (Spec (.of Λ)))
+variable (B : AlgebraicGeometry.BigFppfSite.{u}) (hΛ : B.Contains (Spec (.of Λ)))
 variable (hSpec : ∀ A : ArtinianLocalAlgCat.{u, u, u} Λ k, B.Contains (Spec (.of A)))
-variable (X : (BigFppfOver B (Spec (.of Λ)) hΛ)ᵒᵖ ⥤ Type u)
-  (hX : IsAlgebraicSpace B (Spec (.of Λ)) hΛ X)
+variable (X : (AlgebraicGeometry.BigFppfOver B (Spec (.of Λ)) hΛ)ᵒᵖ ⥤ Type u)
+  (hX : AlgebraicGeometry.IsAlgebraicSpace B (Spec (.of Λ)) hΛ X)
   (toK : X ⟶ yoneda.obj (spaceBaseOver B hΛ hSpec (residueFieldBase Λ k)))
 
 /-- `X` as an algebraic space over `Spec Λ`. -/
-abbrev spaceOf : AlgebraicSpaces B (Spec (.of Λ)) hΛ := ⟨X, hX⟩
+abbrev spaceOf : AlgebraicGeometry.AlgebraicSpaces B (Spec (.of Λ)) hΛ := ⟨X, hX⟩
 
 /-- The structure morphism `X ⟶ Spec k`, as a morphism of algebraic spaces. -/
 abbrev spaceStructureMap :
-    spaceOf B hΛ X hX ⟶ schemeSpace (spaceBaseOver B hΛ hSpec (residueFieldBase Λ k)) :=
+    spaceOf B hΛ X hX ⟶ AlgebraicGeometry.schemeSpace (spaceBaseOver B hΛ hSpec (residueFieldBase Λ k)) :=
   ObjectProperty.homMk toK
 
 variable {Aε : ArtinianLocalAlgCat.{u, u, u} Λ k}
@@ -132,7 +133,7 @@ theorem comp_spaceRetraction_comp_toK (c : xε.val.left.space ⟶ xε.val.left.s
 /-- Maps into the total space of `xε` are determined by their composites with `π` and with the
 structure morphism: the space component of `i` is cartesian and the special-fibre map of `x₀` is
 invertible. -/
-theorem spaceTotal_hom_ext {T : (BigFppfOver B (Spec (.of Λ)) hΛ)ᵒᵖ ⥤ Type u}
+theorem spaceTotal_hom_ext {T : (AlgebraicGeometry.BigFppfOver B (Spec (.of Λ)) hΛ)ᵒᵖ ⥤ Type u}
     {m m' : T ⟶ xε.val.left.space}
     (h₁ : m ≫ (spaceRetraction B hΛ hSpec X hX toK i).hom =
       m' ≫ (spaceRetraction B hΛ hSpec X hX toK i).hom)
@@ -152,14 +153,14 @@ abbrev spacePointResidue (y : Over (spaceSpecialFiber B hΛ hSpec X hX toK)) :
 monomorphism of presheaves. -/
 theorem mono_yoneda_map_spaceBaseOverMap (y : Over (spaceSpecialFiber B hΛ hSpec X hX toK)) :
     Mono (yoneda.map (spaceBaseOverMap B hΛ hSpec y.hom.base)) := by
-  have hm : Mono ((BigFppfOver.toScheme B (Spec (.of Λ)) hΛ).map
+  have hm : Mono ((AlgebraicGeometry.BigFppfOver.toScheme B (Spec (.of Λ)) hΛ).map
       (spaceBaseOverMap B hΛ hSpec y.hom.base)) := by
     rw [toScheme_map_spaceBaseOverMap]
     have := IsClosedImmersion.spec_of_surjective (CommRingCat.ofHom y.hom.base.hom.toRingHom)
       (surjective_of_hom_residueFieldBase y.hom.base)
     infer_instance
   have : Mono (spaceBaseOverMap B hΛ hSpec y.hom.base) :=
-    (BigFppfOver.toScheme B (Spec (.of Λ)) hΛ).mono_of_mono_map hm
+    (AlgebraicGeometry.BigFppfOver.toScheme B (Spec (.of Λ)) hΛ).mono_of_mono_map hm
   infer_instance
 
 /-- The special fibre `G ⊆ X'` of the total space of a point. -/
@@ -168,7 +169,7 @@ abbrev spacePointSpecial (y : Over (spaceSpecialFiber B hΛ hSpec X hX toK)) :
   spaceSpecialSubspace B hΛ hSpec y.left y.hom.base
 
 /-- The corestriction of a monomorphism of presheaves to its range is an isomorphism. -/
-theorem isIso_toRange_of_mono {F F' : (BigFppfOver B (Spec (.of Λ)) hΛ)ᵒᵖ ⥤ Type u}
+theorem isIso_toRange_of_mono {F F' : (AlgebraicGeometry.BigFppfOver B (Spec (.of Λ)) hΛ)ᵒᵖ ⥤ Type u}
     (p : F' ⟶ F) (_ : Mono p) : IsIso (Subfunctor.toRange p) :=
   inferInstance
 
@@ -241,11 +242,11 @@ theorem spacePointSpecial_ι_comp_of_fixes (y : Over (spaceSpecialFiber B hΛ hS
 subspace of `X`. -/
 def spaceRetractionSpecial :
     (⟨(spacePointSpecial B hΛ hSpec X hX toK xε.val).val.toFunctor,
-        (spacePointSpecial B hΛ hSpec X hX toK xε.val).property.1⟩ : AlgebraicSpaces B
+        (spacePointSpecial B hΛ hSpec X hX toK xε.val).property.1⟩ : AlgebraicGeometry.AlgebraicSpaces B
             (Spec (.of Λ)) hΛ) ⟶
       (⟨(topSubspace B (Spec (.of Λ)) hΛ (spaceOf B hΛ X hX)).val.toFunctor,
         (topSubspace B (Spec (.of Λ)) hΛ (spaceOf B hΛ X hX)).property.1⟩ :
-          AlgebraicSpaces B (Spec (.of Λ)) hΛ) :=
+          AlgebraicGeometry.AlgebraicSpaces B (Spec (.of Λ)) hΛ) :=
   ObjectProperty.homMk (Subfunctor.lift
     ((spacePointSpecial B hΛ hSpec X hX toK xε.val).val.ι ≫
       (spaceRetraction B hΛ hSpec X hX toK i).hom) le_top)
@@ -279,7 +280,7 @@ attribute [local irreducible] modulePullback
 variable (P : FlatAlgebraicSpaceFamily B hΛ hSpec) (f : P.base ⟶ residueFieldBase Λ k)
 
 /-- The special fibre of a family, as an algebraic space. -/
-abbrev spaceSpecialSpace : AlgebraicSpaces B (Spec (.of Λ)) hΛ :=
+abbrev spaceSpecialSpace : AlgebraicGeometry.AlgebraicSpaces B (Spec (.of Λ)) hΛ :=
   ⟨(spaceSpecialSubspace B hΛ hSpec P f).val.toFunctor,
       (spaceSpecialSubspace B hΛ hSpec P f).property.1⟩
 
@@ -289,7 +290,7 @@ theorem spaceSpecialSubspace_square :
         (spaceSpecialSubspace B hΛ hSpec P f) ≫ spaceTotalToBase B hΛ hSpec P =
       preimageProjection B (Spec (.of Λ)) hΛ (spaceTotalToBase B hΛ hSpec P)
           (spaceBaseSpecialSubspace B hΛ hSpec f) ≫
-        subspaceInclusion B (Spec (.of Λ)) hΛ (schemeSpace (spaceBaseOver B hΛ hSpec P.base))
+        subspaceInclusion B (Spec (.of Λ)) hΛ (AlgebraicGeometry.schemeSpace (spaceBaseOver B hΛ hSpec P.base))
           (spaceBaseSpecialSubspace B hΛ hSpec f) :=
   conormalEtaleRestrictionSquare B (Spec (.of Λ)) hΛ (spaceTotalToBase B hΛ hSpec P)
     (spaceBaseSpecialSubspace B hΛ hSpec f)
@@ -301,7 +302,7 @@ theorem epi_modulePullback_id_conormalMap_spaceSpecialSubspace :
       (𝟙 (⟨(preimageSubspace B (Spec (.of Λ)) hΛ (spaceTotalToBase B hΛ hSpec P)
           (spaceBaseSpecialSubspace B hΛ hSpec f)).val.toFunctor,
         (preimageSubspace B (Spec (.of Λ)) hΛ (spaceTotalToBase B hΛ hSpec P)
-          (spaceBaseSpecialSubspace B hΛ hSpec f)).property.1⟩ : AlgebraicSpaces B (Spec (.of Λ))
+          (spaceBaseSpecialSubspace B hΛ hSpec f)).property.1⟩ : AlgebraicGeometry.AlgebraicSpaces B (Spec (.of Λ))
               hΛ))).map
       (conormalMap B (Spec (.of Λ)) hΛ (preimageSubspace B (Spec (.of Λ)) hΛ
           (spaceTotalToBase B hΛ hSpec P) (spaceBaseSpecialSubspace B hΛ hSpec f))
@@ -325,7 +326,7 @@ theorem conormalMap_spaceSpecialSubspace_comp
       𝟙 (⟨(preimageSubspace B (Spec (.of Λ)) hΛ (spaceTotalToBase B hΛ hSpec P)
           (spaceBaseSpecialSubspace B hΛ hSpec f)).val.toFunctor,
         (preimageSubspace B (Spec (.of Λ)) hΛ (spaceTotalToBase B hΛ hSpec P)
-          (spaceBaseSpecialSubspace B hΛ hSpec f)).property.1⟩ : AlgebraicSpaces B
+          (spaceBaseSpecialSubspace B hΛ hSpec f)).property.1⟩ : AlgebraicGeometry.AlgebraicSpaces B
               (Spec (.of Λ)) hΛ) ≫
             subspaceInclusion B (Spec (.of Λ)) hΛ
         (spaceTotalSpace B hΛ hSpec P) (preimageSubspace B (Spec (.of Λ)) hΛ
@@ -337,11 +338,11 @@ theorem conormalMap_spaceSpecialSubspace_comp
       (𝟙 (⟨(preimageSubspace B (Spec (.of Λ)) hΛ (spaceTotalToBase B hΛ hSpec P)
           (spaceBaseSpecialSubspace B hΛ hSpec f)).val.toFunctor,
         (preimageSubspace B (Spec (.of Λ)) hΛ (spaceTotalToBase B hΛ hSpec P)
-          (spaceBaseSpecialSubspace B hΛ hSpec f)).property.1⟩ : AlgebraicSpaces B
+          (spaceBaseSpecialSubspace B hΛ hSpec f)).property.1⟩ : AlgebraicGeometry.AlgebraicSpaces B
               (Spec (.of Λ)) hΛ) ≫
             preimageProjection B (Spec (.of Λ)) hΛ
           (spaceTotalToBase B hΛ hSpec P) (spaceBaseSpecialSubspace B hΛ hSpec f)) ≫
-        subspaceInclusion B (Spec (.of Λ)) hΛ (schemeSpace (spaceBaseOver B hΛ hSpec P.base))
+        subspaceInclusion B (Spec (.of Λ)) hΛ (AlgebraicGeometry.schemeSpace (spaceBaseOver B hΛ hSpec P.base))
           (spaceBaseSpecialSubspace B hΛ hSpec f))
     (hsq₀ : subspaceInclusion B (Spec (.of Λ)) hΛ (spaceTotalSpace B hΛ hSpec P)
         (preimageSubspace B (Spec (.of Λ)) hΛ (spaceTotalToBase B hΛ hSpec P)
@@ -349,11 +350,11 @@ theorem conormalMap_spaceSpecialSubspace_comp
       (𝟙 (⟨(preimageSubspace B (Spec (.of Λ)) hΛ (spaceTotalToBase B hΛ hSpec P)
           (spaceBaseSpecialSubspace B hΛ hSpec f)).val.toFunctor,
         (preimageSubspace B (Spec (.of Λ)) hΛ (spaceTotalToBase B hΛ hSpec P)
-          (spaceBaseSpecialSubspace B hΛ hSpec f)).property.1⟩ : AlgebraicSpaces B
+          (spaceBaseSpecialSubspace B hΛ hSpec f)).property.1⟩ : AlgebraicGeometry.AlgebraicSpaces B
               (Spec (.of Λ)) hΛ) ≫
             preimageProjection B (Spec (.of Λ)) hΛ
           (spaceTotalToBase B hΛ hSpec P) (spaceBaseSpecialSubspace B hΛ hSpec f)) ≫
-        subspaceInclusion B (Spec (.of Λ)) hΛ (schemeSpace (spaceBaseOver B hΛ hSpec P.base))
+        subspaceInclusion B (Spec (.of Λ)) hΛ (AlgebraicGeometry.schemeSpace (spaceBaseOver B hΛ hSpec P.base))
           (spaceBaseSpecialSubspace B hΛ hSpec f)) :
     conormalMap B (Spec (.of Λ)) hΛ (preimageSubspace B (Spec (.of Λ)) hΛ
       (spaceTotalToBase B hΛ hSpec P)
@@ -362,7 +363,7 @@ theorem conormalMap_spaceSpecialSubspace_comp
         (𝟙 (⟨(preimageSubspace B (Spec (.of Λ)) hΛ (spaceTotalToBase B hΛ hSpec P)
           (spaceBaseSpecialSubspace B hΛ hSpec f)).val.toFunctor,
         (preimageSubspace B (Spec (.of Λ)) hΛ (spaceTotalToBase B hΛ hSpec P)
-          (spaceBaseSpecialSubspace B hΛ hSpec f)).property.1⟩ : AlgebraicSpaces B
+          (spaceBaseSpecialSubspace B hΛ hSpec f)).property.1⟩ : AlgebraicGeometry.AlgebraicSpaces B
               (Spec (.of Λ)) hΛ) ≫
             preimageProjection B (Spec (.of Λ)) hΛ
           (spaceTotalToBase B hΛ hSpec P) (spaceBaseSpecialSubspace B hΛ hSpec f)) hsq₀ =
@@ -370,17 +371,17 @@ theorem conormalMap_spaceSpecialSubspace_comp
         (spaceTotalToBase B hΛ hSpec P)
           (spaceBaseSpecialSubspace B hΛ hSpec f)).val.toFunctor,
         (preimageSubspace B (Spec (.of Λ)) hΛ (spaceTotalToBase B hΛ hSpec P)
-          (spaceBaseSpecialSubspace B hΛ hSpec f)).property.1⟩ : AlgebraicSpaces B
+          (spaceBaseSpecialSubspace B hΛ hSpec f)).property.1⟩ : AlgebraicGeometry.AlgebraicSpaces B
               (Spec (.of Λ)) hΛ))
           (preimageProjection B (Spec (.of Λ)) hΛ (spaceTotalToBase B hΛ hSpec P)
             (spaceBaseSpecialSubspace B hΛ hSpec f))).inv.app
-          (conormalModule B (Spec (.of Λ)) hΛ (schemeSpace (spaceBaseOver B hΛ hSpec P.base))
+          (conormalModule B (Spec (.of Λ)) hΛ (AlgebraicGeometry.schemeSpace (spaceBaseOver B hΛ hSpec P.base))
             (spaceBaseSpecialSubspace B hΛ hSpec f)) ≫
         (modulePullback B (Spec (.of Λ)) hΛ (𝟙 (⟨(preimageSubspace B (Spec (.of Λ)) hΛ
           (spaceTotalToBase B hΛ hSpec P)
           (spaceBaseSpecialSubspace B hΛ hSpec f)).val.toFunctor,
         (preimageSubspace B (Spec (.of Λ)) hΛ (spaceTotalToBase B hΛ hSpec P)
-          (spaceBaseSpecialSubspace B hΛ hSpec f)).property.1⟩ : AlgebraicSpaces B (Spec (.of Λ))
+          (spaceBaseSpecialSubspace B hΛ hSpec f)).property.1⟩ : AlgebraicGeometry.AlgebraicSpaces B (Spec (.of Λ))
               hΛ))).map
           (conormalMap B (Spec (.of Λ)) hΛ (preimageSubspace B (Spec (.of Λ)) hΛ
             (spaceTotalToBase B hΛ hSpec P)
@@ -398,7 +399,7 @@ theorem conormalMap_spaceSpecialSubspace_comp
             (spaceTotalToBase B hΛ hSpec P)
           (spaceBaseSpecialSubspace B hΛ hSpec f)).val.toFunctor,
         (preimageSubspace B (Spec (.of Λ)) hΛ (spaceTotalToBase B hΛ hSpec P)
-          (spaceBaseSpecialSubspace B hΛ hSpec f)).property.1⟩ : AlgebraicSpaces B
+          (spaceBaseSpecialSubspace B hΛ hSpec f)).property.1⟩ : AlgebraicGeometry.AlgebraicSpaces B
               (Spec (.of Λ)) hΛ))
             ha :=
   (conormalMap_congr_upper B (Spec (.of Λ)) hΛ (preimageSubspace B (Spec (.of Λ)) hΛ
@@ -414,7 +415,7 @@ theorem conormalMap_spaceSpecialSubspace_comp
         (spaceTotalToBase B hΛ hSpec P)
           (spaceBaseSpecialSubspace B hΛ hSpec f)).val.toFunctor,
         (preimageSubspace B (Spec (.of Λ)) hΛ (spaceTotalToBase B hΛ hSpec P)
-          (spaceBaseSpecialSubspace B hΛ hSpec f)).property.1⟩ : AlgebraicSpaces B
+          (spaceBaseSpecialSubspace B hΛ hSpec f)).property.1⟩ : AlgebraicGeometry.AlgebraicSpaces B
               (Spec (.of Λ)) hΛ))
       (preimageProjection B (Spec (.of Λ)) hΛ (spaceTotalToBase B hΛ hSpec P)
         (spaceBaseSpecialSubspace B hΛ hSpec f)) ha
@@ -435,7 +436,7 @@ theorem conormalMap_preimageSpecial_eq_id
       𝟙 (⟨(preimageSubspace B (Spec (.of Λ)) hΛ (spaceTotalToBase B hΛ hSpec P)
           (spaceBaseSpecialSubspace B hΛ hSpec f)).val.toFunctor,
         (preimageSubspace B (Spec (.of Λ)) hΛ (spaceTotalToBase B hΛ hSpec P)
-          (spaceBaseSpecialSubspace B hΛ hSpec f)).property.1⟩ : AlgebraicSpaces B
+          (spaceBaseSpecialSubspace B hΛ hSpec f)).property.1⟩ : AlgebraicGeometry.AlgebraicSpaces B
               (Spec (.of Λ)) hΛ) ≫
             subspaceInclusion B (Spec (.of Λ)) hΛ
         (spaceTotalSpace B hΛ hSpec P) (preimageSubspace B (Spec (.of Λ)) hΛ
@@ -447,7 +448,7 @@ theorem conormalMap_preimageSpecial_eq_id
       𝟙 (⟨(preimageSubspace B (Spec (.of Λ)) hΛ (spaceTotalToBase B hΛ hSpec P)
           (spaceBaseSpecialSubspace B hΛ hSpec f)).val.toFunctor,
         (preimageSubspace B (Spec (.of Λ)) hΛ (spaceTotalToBase B hΛ hSpec P)
-          (spaceBaseSpecialSubspace B hΛ hSpec f)).property.1⟩ : AlgebraicSpaces B
+          (spaceBaseSpecialSubspace B hΛ hSpec f)).property.1⟩ : AlgebraicGeometry.AlgebraicSpaces B
               (Spec (.of Λ)) hΛ) ≫
             subspaceInclusion B (Spec (.of Λ)) hΛ
         (spaceTotalSpace B hΛ hSpec P) (preimageSubspace B (Spec (.of Λ)) hΛ
@@ -461,7 +462,7 @@ theorem conormalMap_preimageSpecial_eq_id
             (spaceTotalToBase B hΛ hSpec P)
           (spaceBaseSpecialSubspace B hΛ hSpec f)).val.toFunctor,
         (preimageSubspace B (Spec (.of Λ)) hΛ (spaceTotalToBase B hΛ hSpec P)
-          (spaceBaseSpecialSubspace B hΛ hSpec f)).property.1⟩ : AlgebraicSpaces B (Spec (.of Λ))
+          (spaceBaseSpecialSubspace B hΛ hSpec f)).property.1⟩ : AlgebraicGeometry.AlgebraicSpaces B (Spec (.of Λ))
               hΛ)) ha =
       conormalMap B (Spec (.of Λ)) hΛ (preimageSubspace B (Spec (.of Λ)) hΛ
         (spaceTotalToBase B hΛ hSpec P)
@@ -471,7 +472,7 @@ theorem conormalMap_preimageSpecial_eq_id
             (spaceTotalToBase B hΛ hSpec P)
           (spaceBaseSpecialSubspace B hΛ hSpec f)).val.toFunctor,
         (preimageSubspace B (Spec (.of Λ)) hΛ (spaceTotalToBase B hΛ hSpec P)
-          (spaceBaseSpecialSubspace B hΛ hSpec f)).property.1⟩ : AlgebraicSpaces B
+          (spaceBaseSpecialSubspace B hΛ hSpec f)).property.1⟩ : AlgebraicGeometry.AlgebraicSpaces B
               (Spec (.of Λ)) hΛ))
             hid := by
   have hsq₀ := conormalEtaleRestrictionSquare B (Spec (.of Λ)) hΛ (spaceTotalToBase B hΛ hSpec P)
@@ -484,11 +485,11 @@ theorem conormalMap_preimageSpecial_eq_id
       (spaceTotalToBase B hΛ hSpec P)
           (spaceBaseSpecialSubspace B hΛ hSpec f)).val.toFunctor,
         (preimageSubspace B (Spec (.of Λ)) hΛ (spaceTotalToBase B hΛ hSpec P)
-          (spaceBaseSpecialSubspace B hΛ hSpec f)).property.1⟩ : AlgebraicSpaces B
+          (spaceBaseSpecialSubspace B hΛ hSpec f)).property.1⟩ : AlgebraicGeometry.AlgebraicSpaces B
               (Spec (.of Λ)) hΛ))
       (preimageProjection B (Spec (.of Λ)) hΛ (spaceTotalToBase B hΛ hSpec P)
         (spaceBaseSpecialSubspace B hΛ hSpec f))).app
-      (conormalModule B (Spec (.of Λ)) hΛ (schemeSpace (spaceBaseOver B hΛ hSpec P.base))
+      (conormalModule B (Spec (.of Λ)) hΛ (AlgebraicGeometry.schemeSpace (spaceBaseOver B hΛ hSpec P.base))
         (spaceBaseSpecialSubspace B hΛ hSpec f))) _
     (epi_modulePullback_id_conormalMap_spaceSpecialSubspace B hΛ hSpec P f) _ _ (h1.symm.trans h2)
 
@@ -518,3 +519,4 @@ end Conormal
 end Deformation.Examples
 
 end
+end Stacks

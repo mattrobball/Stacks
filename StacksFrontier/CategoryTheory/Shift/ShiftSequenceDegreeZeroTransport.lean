@@ -36,11 +36,13 @@ identifications of the shift sequence, so no compatibility of `θ` with the shif
   post-composite are the images of the connecting morphisms.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
 open CategoryTheory Category Pretriangulated
 
 namespace CategoryTheory.Functor
+open scoped _root_.CategoryTheory.Functor
 
 universe v₁ v₂ v₃ u₁ u₂ u₃
 
@@ -78,7 +80,7 @@ variable (U V : C ⥤ A) [U.ShiftSequence ℤ] [V.ShiftSequence ℤ]
 the shifted object. -/
 def shiftSequenceTransport (θ : U.shift (0 : ℤ) ⟶ V.shift (0 : ℤ)) (n : ℤ) :
     U.shift n ⟶ V.shift n :=
-  (U.shiftIso n 0 n (add_zero n)).inv ≫ whiskerLeft (shiftFunctor C n) θ ≫
+  (U.shiftIso n 0 n (add_zero n)).inv ≫ Functor.whiskerLeft (shiftFunctor C n) θ ≫
     (V.shiftIso n 0 n (add_zero n)).hom
 
 /-- The component of `shiftSequenceTransport U V θ n` at `X` is
@@ -107,7 +109,7 @@ theorem shiftSequenceTransport_app_comp_homologySequenceδ
 /-- The degree-`n` isomorphism determined by a degree-zero natural isomorphism. -/
 def shiftSequenceTransportIso (θ : U.shift (0 : ℤ) ≅ V.shift (0 : ℤ)) (n : ℤ) :
     U.shift n ≅ V.shift n :=
-  (U.shiftIso n 0 n (add_zero n)).symm ≪≫ isoWhiskerLeft (shiftFunctor C n) θ ≪≫
+  (U.shiftIso n 0 n (add_zero n)).symm ≪≫ Functor.isoWhiskerLeft (shiftFunctor C n) θ ≪≫
     V.shiftIso n 0 n (add_zero n)
 
 /-- The forward morphism of `shiftSequenceTransportIso U V θ n` is
@@ -120,6 +122,7 @@ theorem shiftSequenceTransportIso_hom (θ : U.shift (0 : ℤ) ≅ V.shift (0 : �
 end Transport
 
 namespace ShiftSequence
+open scoped _root_.CategoryTheory.Functor.ShiftSequence
 
 variable {B : Type u₃} [Category.{v₃} B]
 
@@ -128,9 +131,9 @@ every identification with `G`. -/
 @[implicit_reducible]
 def rightComp (F : C ⥤ A) [F.ShiftSequence ℤ] (G : A ⥤ B) : (F ⋙ G).ShiftSequence ℤ where
   sequence n := F.shift n ⋙ G
-  isoZero := isoWhiskerRight (F.isoShiftZero ℤ) G
+  isoZero := Functor.isoWhiskerRight (F.isoShiftZero ℤ) G
   shiftIso n a a' ha' :=
-    (Functor.associator _ _ _).symm ≪≫ isoWhiskerRight (F.shiftIso n a a' ha') G
+    (Functor.associator _ _ _).symm ≪≫ Functor.isoWhiskerRight (F.shiftIso n a a' ha') G
   shiftIso_zero a := by
     ext X
     simp [F.shiftIso_zero_hom_app]
@@ -161,7 +164,7 @@ theorem rightComp_homologySequenceδ (F : C ⥤ A) [F.ShiftSequence ℤ] (G : A 
     letI := rightComp F G
     (F ⋙ G).homologySequenceδ T n₀ n₁ h = G.map (F.homologySequenceδ T n₀ n₁ h) := by
   let := rightComp F G
-  simp only [homologySequenceδ, shiftMap, rightComp_shiftIso_hom_app, G.map_comp]
+  simp only [Functor.homologySequenceδ, Functor.shiftMap, rightComp_shiftIso_hom_app, G.map_comp]
   rfl
 
 end ShiftSequence
@@ -169,3 +172,4 @@ end ShiftSequence
 end CategoryTheory.Functor
 
 end
+end Stacks

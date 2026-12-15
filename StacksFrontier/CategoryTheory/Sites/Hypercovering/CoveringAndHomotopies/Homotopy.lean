@@ -276,7 +276,7 @@ theorem exists_homotopy_after_hypercovering_refinement_max (J : Pretopology C)
     (hK : IsHypercovering J K) (hL : IsHypercovering J L) (a b : K ⟶ L) :
     ∃ (K' : SimplicialObject (FormalCoproduct.{w} (Over X))) (c : K' ⟶ K),
       IsHypercovering J K' ∧
-        ∃ h : K'.copower (Δ[1] : SSet.{max v w}) ⟶ L,
+        ∃ h : (Functor.copower K' (Δ[1] : SSet.{max v w})) ⟶ L,
           SimplicialObject.IsHomotopy h (c ≫ a) (c ≫ b) := by
   classical
   let H := homFromSSet (X := X) (Δ[1] : SSet.{max v w}) L
@@ -284,13 +284,13 @@ theorem exists_homotopy_after_hypercovering_refinement_max (J : Pretopology C)
   let e := (intervalEndpointMap X L H hH).val
   let f : K ⟶ L ⨯ L := prod.lift a b
   let K' := SimplicialObject.fibreProduct f e
-  let c : K' ⟶ K := pointwisePullback.fst f e
-  let q : K' ⟶ H := pointwisePullback.snd f e
+  let c : K' ⟶ K := Limits.pointwisePullback.fst f e
+  let q : K' ⟶ H := Limits.pointwisePullback.snd f e
   refine ⟨K', c, isHypercovering_fibreProduct J f e hK
     (isCoveringOver_intervalEndpointMap_app_zero J hL)
     (isCoveringOver_intervalEndpointMap_matching J hL), ?_⟩
   let hData := Functor.functorHomEquiv K' L (Δ[1] : SSet.{max v w}) (hH.homEquiv q)
-  let h : K'.copower (Δ[1] : SSet.{max v w}) ⟶ L :=
+  let h : (Functor.copower K' (Δ[1] : SSet.{max v w})) ⟶ L :=
     { app := fun m ↦ Sigma.desc (fun x ↦ hData.app m x)
       naturality m m' φ := Sigma.hom_ext _ _ fun x ↦ by
         simp only [Functor.copower_map, Sigma.ι_comp_map'_assoc, Sigma.ι_comp_desc,
@@ -324,12 +324,12 @@ theorem exists_homotopy_after_hypercovering_refinement_universe (J : Pretopology
     (hK : IsHypercovering J K) (hL : IsHypercovering J L) (a b : K ⟶ L) :
     ∃ (K' : SimplicialObject (FormalCoproduct.{w} (Over X))) (c : K' ⟶ K),
       IsHypercovering J K' ∧
-        ∃ h : K'.copower (SSet.stdSimplex.{z}.obj ⦋1⦌) ⟶ L,
+        ∃ h : (Functor.copower K' (SSet.stdSimplex.{z}.obj ⦋1⦌)) ⟶ L,
           SimplicialObject.IsHomotopy h (c ≫ a) (c ≫ b) := by
   classical
   obtain ⟨K', c, hK', hMax, hHomotopy⟩ :=
     exists_homotopy_after_hypercovering_refinement_max J hK hL a b
-  let h : K'.copower (SSet.stdSimplex.{z}.obj ⦋1⦌) ⟶ L :=
+  let h : (Functor.copower K' (SSet.stdSimplex.{z}.obj ⦋1⦌)) ⟶ L :=
     { app := fun m ↦ Sigma.desc (fun x ↦
         Sigma.ι (fun _ : (SSet.stdSimplex.{max v w}.obj ⦋1⦌).obj m ↦ K'.obj m)
           (intervalUniverseLift.{z, max v w} x) ≫ hMax.app m)
@@ -345,7 +345,7 @@ theorem exists_homotopy_after_hypercovering_refinement_universe (J : Pretopology
                   ((SSet.stdSimplex.{z}.obj ⦋1⦌).map f x)) ≫ hMax.app m' =
             (Sigma.ι (fun _ : (SSet.stdSimplex.{max v w}.obj ⦋1⦌).obj m ↦ K'.obj m)
               (intervalUniverseLift.{z, max v w} x) ≫
-                (K'.copower (SSet.stdSimplex.{max v w}.obj ⦋1⦌)).map f) ≫ hMax.app m' := by
+                ((Functor.copower K' (SSet.stdSimplex.{max v w}.obj ⦋1⦌))).map f) ≫ hMax.app m' := by
             rw [intervalUniverseLift_map.{z, max v w} f x]
             simp [Category.assoc]
           _ = Sigma.ι (fun _ : (SSet.stdSimplex.{max v w}.obj ⦋1⦌).obj m ↦ K'.obj m)
@@ -370,7 +370,7 @@ theorem exists_homotopy_after_hypercovering_refinement (J : Pretopology C)
     (hK : IsHypercovering J K) (hL : IsHypercovering J L) (a b : K ⟶ L) :
     ∃ (K' : SimplicialObject (FormalCoproduct.{w} (Over X))) (c : K' ⟶ K),
       IsHypercovering J K' ∧
-        ∃ h : K'.copower Δ[1] ⟶ L, SimplicialObject.IsHomotopy h (c ≫ a) (c ≫ b) :=
+        ∃ h : (Functor.copower K' Δ[1]) ⟶ L, SimplicialObject.IsHomotopy h (c ≫ a) (c ≫ b) :=
   exists_homotopy_after_hypercovering_refinement_universe J hK hL a b
 
 end Stacks.CategoryTheory.Hypercovering

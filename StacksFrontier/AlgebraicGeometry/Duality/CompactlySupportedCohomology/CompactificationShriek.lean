@@ -48,7 +48,8 @@ compactification, [Stacks, Tag 0G50].
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 attribute [local instance 10000] HasDerivedCategory.standard
 attribute [local instance] AlgebraicGeometry.pullback_preservesFiniteLimits_of_isOpenImmersion
@@ -56,6 +57,7 @@ attribute [local instance] AlgebraicGeometry.pullback_preservesFiniteLimits_of_i
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-! ### The derived direct image: identity, composition, base change -/
 
@@ -63,13 +65,13 @@ open Stacks.Cohomology.DerivedPushforwardAssociativity in
 /-- **The derived direct image along the identity is the identity**: `R(𝟙 X)_* ≅ 𝟭`. Degreewise
 pushforward along `𝟙 X` is the identity, so the identity of `D(𝒪_X)` is a right derived functor of
 it. -/
-public def derivedPushforwardModulesIdIso (X : Scheme.{u}) :
+public def derivedPushforwardModulesIdIso (X : AlgebraicGeometry.Scheme.{u}) :
     derivedPushforwardModules (𝟙 X) ≅ 𝟭 (DerivedCategory X.Modules) :=
   let e : DerivedCategory.Qh ⋙ 𝟭 (DerivedCategory X.Modules) ≅
-      (Scheme.Modules.pushforward (𝟙 X)).mapHomotopyCategory (ComplexShape.up ℤ) ⋙
+      (AlgebraicGeometry.Scheme.Modules.pushforward (𝟙 X)).mapHomotopyCategory (ComplexShape.up ℤ) ⋙
         DerivedCategory.Qh :=
     DerivedCategory.Qh.rightUnitor ≪≫
-      (Functor.isoWhiskerRight (natIsoMapHomotopyCategory (Scheme.Modules.pushforwardId X)
+      (Functor.isoWhiskerRight (natIsoMapHomotopyCategory (AlgebraicGeometry.Scheme.Modules.pushforwardId X)
         (ComplexShape.up ℤ) ≪≫ mapHomotopyCategoryIdIso _ _) DerivedCategory.Qh ≪≫
         DerivedCategory.Qh.leftUnitor).symm
   haveI := Functor.isRightDerivedFunctor_of_inverts
@@ -81,8 +83,8 @@ public def derivedPushforwardModulesIdIso (X : Scheme.{u}) :
 open Stacks.Cohomology.DerivedPushforwardComposition in
 /-- **The composition isomorphism for the derived direct image**, [Stacks, Tag 0D5T]:
 `Rf_* ∘ Rg_* ≅ R(f ≫ g)_*` for quasi-compact quasi-separated `f` and `g`. -/
-public def derivedPushforwardModulesCompIso {X Y Z : Scheme.{u}} (f : X ⟶ Y) (g : Y ⟶ Z)
-    [QuasiCompact f] [QuasiSeparated f] [QuasiCompact g] [QuasiSeparated g] :
+public def derivedPushforwardModulesCompIso {X Y Z : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y) (g : Y ⟶ Z)
+    [AlgebraicGeometry.QuasiCompact f] [AlgebraicGeometry.QuasiSeparated f] [AlgebraicGeometry.QuasiCompact g] [AlgebraicGeometry.QuasiSeparated g] :
     derivedPushforwardModules f ⋙ derivedPushforwardModules g ≅
       derivedPushforwardModules (f ≫ g) :=
   haveI := @isIso_derivedPushforwardComparison_unconditional _ _ _ _ _ _
@@ -108,13 +110,13 @@ v        v
 X --f--> Y
 ```
 in which `i` and `j` are open immersions: `(Rf_* K)|_V ≅ Rg_*(K|_U)`. -/
-public def derivedPushforwardBaseChangeIso {U X V Y : Scheme.{u}} (f : X ⟶ Y) (i : U ⟶ X)
-    (j : V ⟶ Y) (g : U ⟶ V) [IsOpenImmersion i] [IsOpenImmersion j] [QuasiCompact f]
-    [QuasiSeparated f] [QuasiCompact g] [QuasiSeparated g] (hsq : IsPullback i g f j) :
-    derivedPushforwardModules f ⋙ (Scheme.Modules.restrictFunctor j).mapDerivedCategory ≅
-      (Scheme.Modules.restrictFunctor i).mapDerivedCategory ⋙ derivedPushforwardModules g := by
-  let Fi := Scheme.Modules.pullback i
-  let Fj := Scheme.Modules.pullback j
+public def derivedPushforwardBaseChangeIso {U X V Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y) (i : U ⟶ X)
+    (j : V ⟶ Y) (g : U ⟶ V) [AlgebraicGeometry.IsOpenImmersion i] [AlgebraicGeometry.IsOpenImmersion j] [AlgebraicGeometry.QuasiCompact f]
+    [AlgebraicGeometry.QuasiSeparated f] [AlgebraicGeometry.QuasiCompact g] [AlgebraicGeometry.QuasiSeparated g] (hsq : IsPullback i g f j) :
+    derivedPushforwardModules f ⋙ (AlgebraicGeometry.Scheme.Modules.restrictFunctor j).mapDerivedCategory ≅
+      (AlgebraicGeometry.Scheme.Modules.restrictFunctor i).mapDerivedCategory ⋙ derivedPushforwardModules g := by
+  let Fi := AlgebraicGeometry.Scheme.Modules.pullback i
+  let Fj := AlgebraicGeometry.Scheme.Modules.pullback j
   let Ri := Fi.mapDerivedCategory
   let Rj := Fj.mapDerivedCategory
   have hiR : Ri.IsRightDerivedFunctor Fi.mapDerivedCategoryFactorsh.inv
@@ -134,18 +136,18 @@ public def derivedPushforwardBaseChangeIso {U X V Y : Scheme.{u}} (f : X ⟶ Y) 
       (derivedPushforwardModules_isRightDerivedFunctor g) hiR hjR
   exact Functor.isoWhiskerLeft _
       (Stacks.DerivedCategoryComparisons.mapDerivedCategoryIsoOfNatIso _ _
-        (Scheme.Modules.restrictFunctorIsoPullback j)) ≪≫ e ≪≫
+        (AlgebraicGeometry.Scheme.Modules.restrictFunctorIsoPullback j)) ≪≫ e ≪≫
     Functor.isoWhiskerRight
       (Stacks.DerivedCategoryComparisons.mapDerivedCategoryIsoOfNatIso _ _
-        (Scheme.Modules.restrictFunctorIsoPullback i)).symm _
+        (AlgebraicGeometry.Scheme.Modules.restrictFunctorIsoPullback i)).symm _
 
 /-! ### On bounded coherent derived categories -/
 
 /-- **The composition isomorphism on `D^b_{Coh}`**: for proper morphisms `f : X ⟶ Y`,
 `g : Y ⟶ Z` of Noetherian schemes, `Rg_* ∘ Rf_* ≅ R(f ≫ g)_*` on bounded coherent derived
 categories, [Stacks, Tag 0D5T]. -/
-public def properPushforwardBoundedCoherentCompIso {X Y Z : Scheme.{u}} (f : X ⟶ Y) (g : Y ⟶ Z)
-    [IsNoetherian Y] [IsNoetherian Z] [IsProper f] [IsProper g] :
+public def properPushforwardBoundedCoherentCompIso {X Y Z : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y) (g : Y ⟶ Z)
+    [AlgebraicGeometry.IsNoetherian Y] [AlgebraicGeometry.IsNoetherian Z] [AlgebraicGeometry.IsProper f] [AlgebraicGeometry.IsProper g] :
     properPushforwardBoundedCoherent f ⋙ properPushforwardBoundedCoherent g ≅
       properPushforwardBoundedCoherent (f ≫ g) :=
   NatIso.ofComponents
@@ -158,15 +160,15 @@ public def properPushforwardBoundedCoherentCompIso {X Y Z : Scheme.{u}} (f : X �
 /-- **Restriction to an open of the target whose preimage is an open of the source isomorphic to
 it.** For `j' : U ⟶ X'` and `j : U ⟶ X` open immersions and `f : X' ⟶ X` with `j' ≫ f = j` and
 `f⁻¹(j(U)) = j'(U)`, `(Rf_* K)|_U ≅ K|_U` on `D^b_{Coh}`. -/
-public def properPushforwardRestrictIsoOfPreimage {U X' X : Scheme.{u}} (j : U ⟶ X)
-    [IsOpenImmersion j] (j' : U ⟶ X') [IsOpenImmersion j'] (f : X' ⟶ X) [IsNoetherian X]
-    [IsNoetherian X'] [IsProper f] (hf : j' ≫ f = j) (hU : f ⁻¹ᵁ j.opensRange = j'.opensRange) :
+public def properPushforwardRestrictIsoOfPreimage {U X' X : AlgebraicGeometry.Scheme.{u}} (j : U ⟶ X)
+    [AlgebraicGeometry.IsOpenImmersion j] (j' : U ⟶ X') [AlgebraicGeometry.IsOpenImmersion j'] (f : X' ⟶ X) [AlgebraicGeometry.IsNoetherian X]
+    [AlgebraicGeometry.IsNoetherian X'] [AlgebraicGeometry.IsProper f] (hf : j' ≫ f = j) (hU : f ⁻¹ᵁ j.opensRange = j'.opensRange) :
     properPushforwardBoundedCoherent f ⋙ restrictBoundedCoherentLift j ≅
       restrictBoundedCoherentLift j' ⋙ 𝟭 (BoundedCoherentDerived U) :=
   have hsq : IsPullback j' (𝟙 U) f j :=
-    (IsOpenImmersion.isPullback (𝟙 U) j' j f (by rw [hf, Category.id_comp]) hU).flip
-  let e : derivedPushforwardModules f ⋙ (Scheme.Modules.restrictFunctor j).mapDerivedCategory ≅
-      (Scheme.Modules.restrictFunctor j').mapDerivedCategory :=
+    (AlgebraicGeometry.IsOpenImmersion.isPullback (𝟙 U) j' j f (by rw [hf, Category.id_comp]) hU).flip
+  let e : derivedPushforwardModules f ⋙ (AlgebraicGeometry.Scheme.Modules.restrictFunctor j).mapDerivedCategory ≅
+      (AlgebraicGeometry.Scheme.Modules.restrictFunctor j').mapDerivedCategory :=
     derivedPushforwardBaseChangeIso f j' j (𝟙 U) hsq ≪≫
       Functor.isoWhiskerLeft _ (derivedPushforwardModulesIdIso U) ≪≫ Functor.rightUnitor _
   NatIso.ofComponents
@@ -186,20 +188,20 @@ along `j'` with value `K`, the system `(Rf_* K_n)` is pro-isomorphic to a Delign
 `j'(U)`), and it restricts on `U` to the constant system at `K`
 (`AlgebraicGeometry.properPushforwardRestrictIsoOfPreimage`), so it represents `Rj_! K`;
 `CategoryTheory.baseChangeShriekOfLifting` makes this natural in `K`. -/
-public def compactificationShriekOfPreimage {U X' X : Scheme.{u}} (j : U ⟶ X)
-    [IsOpenImmersion j] (j' : U ⟶ X') [IsOpenImmersion j'] (f : X' ⟶ X) [IsNoetherian X]
-    [IsNoetherian X'] [IsProper f] (hf : j' ≫ f = j) (hU : f ⁻¹ᵁ j.opensRange = j'.opensRange) :
+public def compactificationShriekOfPreimage {U X' X : AlgebraicGeometry.Scheme.{u}} (j : U ⟶ X)
+    [AlgebraicGeometry.IsOpenImmersion j] (j' : U ⟶ X') [AlgebraicGeometry.IsOpenImmersion j'] (f : X' ⟶ X) [AlgebraicGeometry.IsNoetherian X]
+    [AlgebraicGeometry.IsNoetherian X'] [AlgebraicGeometry.IsProper f] (hf : j' ≫ f = j) (hU : f ⁻¹ᵁ j.opensRange = j'.opensRange) :
     extensionByZeroOpenImmersion j ≅
-      extensionByZeroOpenImmersion j' ⋙ ProSeq.map (properPushforwardBoundedCoherent f) :=
+      extensionByZeroOpenImmersion j' ⋙ CategoryTheory.ProSeq.map (properPushforwardBoundedCoherent f) :=
   (Functor.leftUnitor _).symm ≪≫
-    baseChangeShriekOfLifting (DeligneSystem.values j') (DeligneSystem.values j)
+    CategoryTheory.baseChangeShriekOfLifting (DeligneSystem.values j') (DeligneSystem.values j)
       (properPushforwardBoundedCoherent f) (𝟭 _)
       (properPushforwardRestrictIsoOfPreimage j j' f hf hU) fun K N => by
         have hV : Set.range j.base = Set.range j.opensRange.ι.base := by
-          rw [Scheme.Opens.range_ι]
+          rw [AlgebraicGeometry.Scheme.Opens.range_ι]
           rfl
         have hW : Set.range j'.base = Set.range (f ⁻¹ᵁ j.opensRange).ι.base := by
-          rw [Scheme.Opens.range_ι, hU]
+          rw [AlgebraicGeometry.Scheme.Opens.range_ι, hU]
           rfl
         let D := (DeligneSystem.ofValue j' K).congrRange hW
         have h : ProIsoDeligneSystem j
@@ -212,30 +214,30 @@ public def compactificationShriekOfPreimage {U X' X : Scheme.{u}} (j : U ⟶ X)
           (proIsoDeligneSystem_iff.mp h) N
 
 /-- `Rf_*` on `D^b_{Coh}` along equal morphisms. -/
-public def properPushforwardBoundedCoherentCongr {X Y : Scheme.{u}} [IsNoetherian Y] {f g : X ⟶ Y}
-    [IsProper f] [IsProper g] (h : f = g) :
+public def properPushforwardBoundedCoherentCongr {X Y : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsNoetherian Y] {f g : X ⟶ Y}
+    [AlgebraicGeometry.IsProper f] [AlgebraicGeometry.IsProper g] (h : f = g) :
     properPushforwardBoundedCoherent f ≅ properPushforwardBoundedCoherent g := by
   subst h
   exact Iso.refl _
 
 section Closure
 
-variable {U X : Scheme.{u}} (j : U ⟶ X) [IsOpenImmersion j] [IsNoetherian X]
+variable {U X : AlgebraicGeometry.Scheme.{u}} (j : U ⟶ X) [AlgebraicGeometry.IsOpenImmersion j] [AlgebraicGeometry.IsNoetherian X]
   (c : CompactificationOf (Over.mk j))
 
 /-- The open immersion of a compactification of an open of a Noetherian scheme is quasi-compact,
 its source being a Noetherian space. -/
 public instance CompactificationOf.quasiCompact_immersion_of_isNoetherian :
-    QuasiCompact c.immersion :=
+    AlgebraicGeometry.QuasiCompact c.immersion :=
   have : TopologicalSpace.NoetherianSpace U := j.isOpenEmbedding.isInducing.noetherianSpace
   inferInstance
 
-omit [IsOpenImmersion j] [IsNoetherian X] in
+omit [AlgebraicGeometry.IsOpenImmersion j] [AlgebraicGeometry.IsNoetherian X] in
 /-- The open immersion of `U` into the scheme-theoretic closure, followed by the proper map to `X`,
 is `j`. -/
 public lemma CompactificationOf.toImage_imageι_toBase :
     c.immersion.toImage ≫ c.immersion.imageι ≫ c.toBase = j := by
-  rw [Scheme.Hom.toImage_imageι_assoc, show c.immersion ≫ c.toBase = _ from Over.w c.obj.hom]
+  rw [AlgebraicGeometry.Scheme.Hom.toImage_imageι_assoc, show c.immersion ≫ c.toBase = _ from Over.w c.obj.hom]
   rfl
 
 /-- **The scheme-theoretic closure of `U` in a compactification**, as a compactification of `U`
@@ -244,8 +246,8 @@ structure morphism `Z ⟶ X' ⟶ X`. -/
 public def CompactificationOf.closure : CompactificationOf (Over.mk j) :=
   ⟨StructuredArrow.mk (Y := Over.mk (c.immersion.imageι ≫ c.toBase))
     (Over.homMk (U := Over.mk j) c.immersion.toImage (c.toImage_imageι_toBase j)),
-    ⟨inferInstanceAs (IsOpenImmersion c.immersion.toImage),
-      inferInstanceAs (IsProper (c.immersion.imageι ≫ c.toBase))⟩⟩
+    ⟨inferInstanceAs (AlgebraicGeometry.IsOpenImmersion c.immersion.toImage),
+      inferInstanceAs (AlgebraicGeometry.IsProper (c.immersion.imageι ≫ c.toBase))⟩⟩
 
 /-- The closed immersion of the scheme-theoretic closure into the compactification, as a
 morphism of compactifications. -/
@@ -257,7 +259,7 @@ public def CompactificationOf.closureHom : c.closure j ⟶ c :=
 /-- `X` itself, as the trivial compactification of `U` over `X`. -/
 public def trivialCompactification : CompactificationOf (Over.mk j) :=
   ⟨StructuredArrow.mk (Y := Over.mk (𝟙 X)) (Over.homMk (U := Over.mk j) j (Category.comp_id j)),
-    ⟨inferInstanceAs (IsOpenImmersion j), inferInstanceAs (IsProper (𝟙 X))⟩⟩
+    ⟨inferInstanceAs (AlgebraicGeometry.IsOpenImmersion j), inferInstanceAs (AlgebraicGeometry.IsProper (𝟙 X))⟩⟩
 
 /-- The structure morphism of the scheme-theoretic closure, as a morphism to the trivial
 compactification. -/
@@ -291,11 +293,11 @@ dense in `X''`, [Stacks, Tag 0ATU] (c) gives `j''(U) = f'⁻¹(j'(U)) = (f ∘ f
 public def extensionByZeroCompactificationIso :
     extensionByZeroOpenImmersion j ≅
       extensionByZeroOpenImmersion c.immersion ⋙
-        ProSeq.map (properPushforwardBoundedCoherent c.toBase) :=
+        CategoryTheory.ProSeq.map (properPushforwardBoundedCoherent c.toBase) :=
   have hd := c.denseRange_closure j
   have h₁ := CompactificationOf.preservesInterior_of_denseRange (c.closureToTrivial j) hd
   have h₂ := CompactificationOf.preservesInterior_of_denseRange (c.closureHom j) hd
-  haveI : IsNoetherian c.immersion.image := CompactificationOf.isNoetherian_space (c.closure j)
+  haveI : AlgebraicGeometry.IsNoetherian c.immersion.image := CompactificationOf.isNoetherian_space (c.closure j)
   have hU₁ : (c.immersion.imageι ≫ c.toBase) ⁻¹ᵁ j.opensRange =
       c.immersion.toImage.opensRange := TopologicalSpace.Opens.ext h₁
   have hU₂ : c.immersion.imageι ⁻¹ᵁ c.immersion.opensRange =
@@ -303,9 +305,9 @@ public def extensionByZeroCompactificationIso :
   compactificationShriekOfPreimage j c.immersion.toImage (c.immersion.imageι ≫ c.toBase)
       (c.toImage_imageι_toBase j) hU₁ ≪≫
     Functor.isoWhiskerLeft (extensionByZeroOpenImmersion c.immersion.toImage)
-      (ProSeq.mapIsoOfIso
+      (CategoryTheory.ProSeq.mapIsoOfIso
           (properPushforwardBoundedCoherentCompIso c.immersion.imageι c.toBase).symm ≪≫
-        (ProSeq.mapComp (properPushforwardBoundedCoherent c.immersion.imageι)
+        (CategoryTheory.ProSeq.mapComp (properPushforwardBoundedCoherent c.immersion.imageι)
           (properPushforwardBoundedCoherent c.toBase)).symm) ≪≫
     (Functor.associator _ _ _).symm ≪≫
     Functor.isoWhiskerRight (compactificationShriekOfPreimage c.immersion c.immersion.toImage
@@ -319,19 +321,19 @@ end Closure
 through which its structure morphism factors: given `g : c.space ⟶ T` proper and an open
 immersion `i : X₀.left ⟶ T` with `c.immersion ≫ g = i`. -/
 @[sga "4 XVII 3.2.5"]
-public def CompactificationOf.ofFactor {S T : Scheme.{u}} {X₀ : Over S} {Z : Scheme.{u}}
-    (k : X₀.left ⟶ Z) [IsOpenImmersion k] (g : Z ⟶ T) [IsProper g] (i : X₀.left ⟶ T)
+public def CompactificationOf.ofFactor {S T : AlgebraicGeometry.Scheme.{u}} {X₀ : Over S} {Z : AlgebraicGeometry.Scheme.{u}}
+    (k : X₀.left ⟶ Z) [AlgebraicGeometry.IsOpenImmersion k] (g : Z ⟶ T) [AlgebraicGeometry.IsProper g] (i : X₀.left ⟶ T)
     (h : k ≫ g = i) : CompactificationOf (Over.mk i) :=
   ⟨StructuredArrow.mk (Y := Over.mk g) (Over.homMk (U := Over.mk i) k h),
-    ⟨inferInstanceAs (IsOpenImmersion k), inferInstanceAs (IsProper g)⟩⟩
+    ⟨inferInstanceAs (AlgebraicGeometry.IsOpenImmersion k), inferInstanceAs (AlgebraicGeometry.IsProper g)⟩⟩
 
 section FTS
 
-variable {S : Scheme.{u}} [IsNoetherian S] {X₁ Y₁ : FTS S} (f : X₁ ⟶ Y₁)
+variable {S : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsNoetherian S] {X₁ Y₁ : FTS S} (f : X₁ ⟶ Y₁)
   (c₁ c₂ : CompactificationOf (Over.mk f.left))
 
 /-- The morphism `X ⟶ X̄₁ ×_Y X̄₂` into the fibre product of two compactifications. -/
-public abbrev compactificationPairMap : X₁.left ⟶ pullback c₁.toBase c₂.toBase :=
+public abbrev compactificationPairMap : X₁.left ⟶ Limits.pullback c₁.toBase c₂.toBase :=
   pullback.lift c₁.immersion c₂.immersion
     ((show c₁.immersion ≫ c₁.toBase = _ from Over.w c₁.obj.hom).trans
       (show c₂.immersion ≫ c₂.toBase = _ from Over.w c₂.obj.hom).symm)
@@ -339,11 +341,11 @@ public abbrev compactificationPairMap : X₁.left ⟶ pullback c₁.toBase c₂.
 /-- `X ⟶ X̄₁ ×_Y X̄₂` is an immersion: its composite with the first projection is the open
 immersion `X ⟶ X̄₁`. -/
 public instance isImmersion_compactificationPairMap :
-    IsImmersion (compactificationPairMap f c₁ c₂) :=
-  have : IsImmersion (compactificationPairMap f c₁ c₂ ≫ pullback.fst c₁.toBase c₂.toBase) := by
+    AlgebraicGeometry.IsImmersion (compactificationPairMap f c₁ c₂) :=
+  have : AlgebraicGeometry.IsImmersion (compactificationPairMap f c₁ c₂ ≫ pullback.fst c₁.toBase c₂.toBase) := by
     rw [pullback.lift_fst]
     infer_instance
-  IsImmersion.of_comp _ (pullback.fst c₁.toBase c₂.toBase)
+  AlgebraicGeometry.IsImmersion.of_comp _ (pullback.fst c₁.toBase c₂.toBase)
 
 /-- **A compactification factoring through another gives the same `Rf_!`.** Let `c` be a
 compactification `j : X ⟶ X̄` of `X` over `Y`, and let `k : X ⟶ Z` be an open immersion and
@@ -355,21 +357,21 @@ Then
 the first isomorphism being [Stacks, Tag 0G4X] for `j` and its compactification `k`
 (`AlgebraicGeometry.extensionByZeroCompactificationIso`), the second the composition isomorphism
 of the derived direct image. -/
-public def lowerShriekIsoOfFactor (c : CompactificationOf (Over.mk f.left)) {Z : Scheme.{u}}
-    (k : X₁.left ⟶ Z) [IsOpenImmersion k] (g : Z ⟶ c.space) [IsProper g]
-    (hk : k ≫ g = c.immersion) (p : Z ⟶ Y₁.left) [IsProper p] (hp : g ≫ c.toBase = p)
+public def lowerShriekIsoOfFactor (c : CompactificationOf (Over.mk f.left)) {Z : AlgebraicGeometry.Scheme.{u}}
+    (k : X₁.left ⟶ Z) [AlgebraicGeometry.IsOpenImmersion k] (g : Z ⟶ c.space) [AlgebraicGeometry.IsProper g]
+    (hk : k ≫ g = c.immersion) (p : Z ⟶ Y₁.left) [AlgebraicGeometry.IsProper p] (hp : g ≫ c.toBase = p)
     (h : k ≫ p = f.left) :
     lowerShriek f c ≅ lowerShriek f (CompactificationOf.ofFactor k p f.left h) :=
-  haveI : IsNoetherian Z :=
+  haveI : AlgebraicGeometry.IsNoetherian Z :=
     CompactificationOf.isNoetherian_space (CompactificationOf.ofFactor k p f.left h)
   Functor.isoWhiskerRight
       (extensionByZeroCompactificationIso c.immersion
         (CompactificationOf.ofFactor k g c.immersion hk)) _ ≪≫
     Functor.associator _ _ _ ≪≫
     Functor.isoWhiskerLeft (extensionByZeroOpenImmersion k)
-      (ProSeq.mapComp (properPushforwardBoundedCoherent g)
+      (CategoryTheory.ProSeq.mapComp (properPushforwardBoundedCoherent g)
           (properPushforwardBoundedCoherent c.toBase) ≪≫
-        ProSeq.mapIsoOfIso (properPushforwardBoundedCoherentCompIso g c.toBase ≪≫
+        CategoryTheory.ProSeq.mapIsoOfIso (properPushforwardBoundedCoherentCompIso g c.toBase ≪≫
           properPushforwardBoundedCoherentCongr hp))
 
 /-- **Stacks Project, Tag 0G50.** In Situation [Stacks, Tag 0F42] let `f : X ⟶ Y` be a morphism
@@ -388,19 +390,20 @@ compactifications for these two objects; and a morphism `g : X̄₃ ⟶ X̄ᵢ` 
 public def lowerShriekIso : lowerShriek f c₁ ≅ lowerShriek f c₂ :=
   have h : (compactificationPairMap f c₁ c₂).toImage ≫ (compactificationPairMap f c₁ c₂).imageι ≫
       pullback.fst c₁.toBase c₂.toBase ≫ c₁.toBase = f.left := by
-    rw [Scheme.Hom.toImage_imageι_assoc, pullback.lift_fst_assoc]
+    rw [AlgebraicGeometry.Scheme.Hom.toImage_imageι_assoc, pullback.lift_fst_assoc]
     exact show c₁.immersion ≫ c₁.toBase = _ from Over.w c₁.obj.hom
   lowerShriekIsoOfFactor f c₁ (compactificationPairMap f c₁ c₂).toImage
       ((compactificationPairMap f c₁ c₂).imageι ≫ pullback.fst c₁.toBase c₂.toBase)
-      (by rw [Scheme.Hom.toImage_imageι_assoc, pullback.lift_fst])
+      (by rw [AlgebraicGeometry.Scheme.Hom.toImage_imageι_assoc, pullback.lift_fst])
       ((compactificationPairMap f c₁ c₂).imageι ≫ pullback.fst c₁.toBase c₂.toBase ≫ c₁.toBase)
       (Category.assoc _ _ _) h ≪≫
     (lowerShriekIsoOfFactor f c₂ (compactificationPairMap f c₁ c₂).toImage
       ((compactificationPairMap f c₁ c₂).imageι ≫ pullback.snd c₁.toBase c₂.toBase)
-      (by rw [Scheme.Hom.toImage_imageι_assoc, pullback.lift_snd])
+      (by rw [AlgebraicGeometry.Scheme.Hom.toImage_imageι_assoc, pullback.lift_snd])
       ((compactificationPairMap f c₁ c₂).imageι ≫ pullback.fst c₁.toBase c₂.toBase ≫ c₁.toBase)
       (by rw [Category.assoc, ← pullback.condition]) h).symm
 
 end FTS
 
 end AlgebraicGeometry
+end Stacks

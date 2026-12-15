@@ -41,22 +41,24 @@ projections are not unfolded by `simp`.
 * [Stacks Project, Tag 000R](https://stacks.math.columbia.edu/tag/000R)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits TopologicalSpace
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.TopologicalSpace
 
 universe u
 
 namespace AlgebraicGeometry.BigHOver
+open scoped _root_.AlgebraicGeometry
 
 /-- **The scheme class of a big h site is closed under passing to an open subscheme.** The class
 is cut out by a cardinality bound, and the bound is inherited along a monomorphism which is
 locally of finite presentation, by Stacks 000R. -/
-public theorem contains_opens (B : BigHSite.{u}) {Z : Scheme.{u}} (hZ : B.Contains Z)
-    (W : Z.Opens) : B.Contains (W : Scheme.{u}) :=
+public theorem contains_opens (B : BigHSite.{u}) {Z : AlgebraicGeometry.Scheme.{u}} (hZ : B.Contains Z)
+    (W : Z.Opens) : B.Contains (W : AlgebraicGeometry.Scheme.{u}) :=
   Scheme.size_lt_of_isOpenImmersion W.ι hZ
 
-variable (B : BigHSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigHSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **An open of an object of the big h category over `S`, as an object of that category.** Its
 structure morphism to `S` is the inclusion of the open followed by the structure morphism of the
@@ -66,7 +68,7 @@ public def opensObj {X : BigHOver B S hS} (W : ((toScheme B S hS).obj X).Opens) 
     BigHOver B S hS :=
   Over.mk
     ((ObjectProperty.homMk W.ι :
-      B.obj (W : Scheme.{u}) (contains_opens B ((forget B S hS).obj X).property W) ⟶
+      B.obj (W : AlgebraicGeometry.Scheme.{u}) (contains_opens B ((forget B S hS).obj X).property W) ⟶
         (forget B S hS).obj X) ≫ X.hom)
 
 /-- The structure morphism of `opensObj B S hS W` is the inclusion of `W` followed by the structure
@@ -80,7 +82,7 @@ public theorem opensObj_hom_hom {X : BigHOver B S hS}
 @[simp]
 public theorem toScheme_obj_opensObj {X : BigHOver B S hS}
     (W : ((toScheme B S hS).obj X).Opens) :
-    (toScheme B S hS).obj (opensObj B S hS W) = (W : Scheme.{u}) := rfl
+    (toScheme B S hS).obj (opensObj B S hS W) = (W : AlgebraicGeometry.Scheme.{u}) := rfl
 
 /-- **The inclusion of an open of an object of the big h category over `S`**, as a morphism of
 that category. -/
@@ -99,8 +101,8 @@ public theorem toScheme_map_opensι {X : BigHOver B S hS}
 schemes. -/
 public instance isOpenImmersion_toScheme_map_opensι {X : BigHOver B S hS}
     (W : ((toScheme B S hS).obj X).Opens) :
-    IsOpenImmersion ((toScheme B S hS).map (opensι B S hS W)) :=
-  inferInstanceAs (IsOpenImmersion W.ι)
+    AlgebraicGeometry.IsOpenImmersion ((toScheme B S hS).map (opensι B S hS W)) :=
+  inferInstanceAs (AlgebraicGeometry.IsOpenImmersion W.ι)
 
 /-- **The image of the inclusion of an open is that open.** -/
 @[simp]
@@ -117,15 +119,15 @@ public noncomputable def opensHom {X : BigHOver B S hS}
     opensObj B S hS W ⟶ opensObj B S hS W' :=
   Over.homMk
     (ObjectProperty.homMk
-      (X := B.obj (W : Scheme.{u}) (contains_opens B ((forget B S hS).obj X).property W))
-      (Y := B.obj (W' : Scheme.{u}) (contains_opens B ((forget B S hS).obj X).property W'))
+      (X := B.obj (W : AlgebraicGeometry.Scheme.{u}) (contains_opens B ((forget B S hS).obj X).property W))
+      (Y := B.obj (W' : AlgebraicGeometry.Scheme.{u}) (contains_opens B ((forget B S hS).obj X).property W'))
       (((toScheme B S hS).obj X).homOfLE h))
     (by
       apply ObjectProperty.hom_ext
       rw [ObjectProperty.FullSubcategory.comp_hom, opensObj_hom_hom, opensObj_hom_hom,
         ← Category.assoc]
       exact congrArg (fun k => k ≫ X.hom.hom)
-        (Scheme.homOfLE_ι (X := (toScheme B S hS).obj X) h))
+        (AlgebraicGeometry.Scheme.homOfLE_ι (X := (toScheme B S hS).obj X) h))
 
 /-- The underlying morphism of schemes of `opensHom B S hS h` is the inclusion
 `Scheme.homOfLE h` of `W` into `W'`. -/
@@ -143,8 +145,9 @@ public theorem opensHom_opensι {X : BigHOver B S hS}
   apply Over.OverMorphism.ext
   apply ObjectProperty.hom_ext
   rw [Over.comp_left, ObjectProperty.FullSubcategory.comp_hom]
-  exact Scheme.homOfLE_ι (X := (toScheme B S hS).obj X) h
+  exact AlgebraicGeometry.Scheme.homOfLE_ι (X := (toScheme B S hS).obj X) h
 
 end AlgebraicGeometry.BigHOver
 
 end
+end Stacks

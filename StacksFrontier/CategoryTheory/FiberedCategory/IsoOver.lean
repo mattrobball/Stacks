@@ -35,26 +35,28 @@ make sense.
 
 @[expose] public section
 
+namespace Stacks
 namespace CategoryTheory.BasedCategory
+open scoped _root_.CategoryTheory _root_.CategoryTheory.BasedCategory
 
 universe v₁ v₂ v₃ u₁ u₂ u₃
 
-variable {𝒞 : Type u₁} [Category.{v₁} 𝒞]
+variable {𝒞 : Type u₁} [CategoryTheory.Category.{v₁} 𝒞]
 
 /-- Two categories over `𝒞` are *isomorphic over `𝒞`* if there is a functor over `𝒞` from the one
 to the other admitting a strict inverse which is again a functor over `𝒞`. -/
-def IsoOver (𝒳 : BasedCategory.{v₂, u₂} 𝒞) (𝒴 : BasedCategory.{v₃, u₃} 𝒞) : Prop :=
+def IsoOver (𝒳 : CategoryTheory.BasedCategory.{v₂, u₂} 𝒞) (𝒴 : CategoryTheory.BasedCategory.{v₃, u₃} 𝒞) : Prop :=
   ∃ (G : 𝒳 ⥤ᵇ 𝒴) (H : 𝒴 ⥤ᵇ 𝒳),
     G.toFunctor ⋙ H.toFunctor = 𝟭 𝒳.obj ∧ H.toFunctor ⋙ G.toFunctor = 𝟭 𝒴.obj
 
 namespace IsoOver
 
-variable {𝒳 : BasedCategory.{v₂, u₂} 𝒞} {𝒴 : BasedCategory.{v₃, u₃} 𝒞}
+variable {𝒳 : CategoryTheory.BasedCategory.{v₂, u₂} 𝒞} {𝒴 : CategoryTheory.BasedCategory.{v₃, u₃} 𝒞}
 
 /-- Every category over `𝒞` is isomorphic over `𝒞` to itself, via the identity functor. -/
 @[refl]
-lemma refl (𝒳 : BasedCategory.{v₂, u₂} 𝒞) : IsoOver 𝒳 𝒳 :=
-  ⟨BasedFunctor.id 𝒳, BasedFunctor.id 𝒳, rfl, rfl⟩
+lemma refl (𝒳 : CategoryTheory.BasedCategory.{v₂, u₂} 𝒞) : IsoOver 𝒳 𝒳 :=
+  ⟨CategoryTheory.BasedFunctor.id 𝒳, CategoryTheory.BasedFunctor.id 𝒳, rfl, rfl⟩
 
 /-- Isomorphism over `𝒞` is symmetric: exchange the functor with its strict inverse. -/
 lemma symm (h : IsoOver 𝒳 𝒴) : IsoOver 𝒴 𝒳 :=
@@ -65,14 +67,14 @@ end IsoOver
 /-- Two categories over `𝒞` isomorphic over `𝒞` have the same structure functor up to the
 isomorphism: this is the condition `p' ∘ G = p` on the 1-morphisms of the 2-category of categories
 over `𝒞`. -/
-lemma IsoOver.comp_p {𝒳 : BasedCategory.{v₂, u₂} 𝒞} {𝒴 : BasedCategory.{v₃, u₃} 𝒞}
+lemma IsoOver.comp_p {𝒳 : CategoryTheory.BasedCategory.{v₂, u₂} 𝒞} {𝒴 : CategoryTheory.BasedCategory.{v₃, u₃} 𝒞}
     (h : IsoOver 𝒳 𝒴) : ∃ G : 𝒳.obj ⥤ 𝒴.obj, G ⋙ 𝒴.p = 𝒳.p := by
   obtain ⟨G, -, -, -⟩ := h
   exact ⟨G.toFunctor, G.w⟩
 
 /-- A functor over `𝒞` is determined by the underlying functor: the condition `p' ∘ G = p` is a
 proposition. -/
-lemma BasedFunctor.ext' {𝒳 : BasedCategory.{v₂, u₂} 𝒞} {𝒴 : BasedCategory.{v₃, u₃} 𝒞}
+lemma BasedFunctor.ext' {𝒳 : CategoryTheory.BasedCategory.{v₂, u₂} 𝒞} {𝒴 : CategoryTheory.BasedCategory.{v₃, u₃} 𝒞}
     {G H : 𝒳 ⥤ᵇ 𝒴} (h : G.toFunctor = H.toFunctor) : G = H := by
   obtain ⟨G, hG⟩ := G
   obtain ⟨H, hH⟩ := H
@@ -82,10 +84,11 @@ lemma BasedFunctor.ext' {𝒳 : BasedCategory.{v₂, u₂} 𝒞} {𝒴 : BasedCa
 /-- For two categories over `𝒞` whose underlying categories live in the same universes, being
 isomorphic over `𝒞` is being isomorphic in Mathlib's category `BasedCategory 𝒞`, whose morphisms
 are the functors over `𝒞`. -/
-lemma isoOver_iff_nonempty_iso (𝒳 𝒴 : BasedCategory.{v₂, u₂} 𝒞) :
+lemma isoOver_iff_nonempty_iso (𝒳 𝒴 : CategoryTheory.BasedCategory.{v₂, u₂} 𝒞) :
     IsoOver 𝒳 𝒴 ↔ Nonempty (𝒳 ≅ 𝒴) :=
   ⟨fun ⟨G, H, h₁, h₂⟩ => ⟨⟨G, H, BasedFunctor.ext' h₁, BasedFunctor.ext' h₂⟩⟩,
-    fun ⟨e⟩ => ⟨e.hom, e.inv, congrArg BasedFunctor.toFunctor e.hom_inv_id,
-      congrArg BasedFunctor.toFunctor e.inv_hom_id⟩⟩
+    fun ⟨e⟩ => ⟨e.hom, e.inv, congrArg CategoryTheory.BasedFunctor.toFunctor e.hom_inv_id,
+      congrArg CategoryTheory.BasedFunctor.toFunctor e.inv_hom_id⟩⟩
 
 end CategoryTheory.BasedCategory
+end Stacks

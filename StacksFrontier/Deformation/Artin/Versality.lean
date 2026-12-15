@@ -52,12 +52,13 @@ the triangle commute.
 
 @[expose] public section
 
+namespace Stacks
 namespace Deformation.Artin
 
 /-! ### Versality at a field-valued point -/
 
 noncomputable section
-open AlgebraicGeometry CategoryTheory
+open _root_.AlgebraicGeometry _root_.CategoryTheory
 
 universe u v w
 
@@ -136,7 +137,7 @@ end
 /-! ### The morphism on predeformation categories induced by an object over a scheme -/
 
 section
-open AlgebraicGeometry CategoryTheory
+open _root_.AlgebraicGeometry _root_.CategoryTheory
 
 universe u v w
 
@@ -212,11 +213,11 @@ public structure HatXConstruction
 `𝒞_Λ`, for the 2-Yoneda functor associated to the given object over `U`. -/
 @[stacks 07XE]
 public noncomputable def hatX
-    (x : X) (hx : q.obj x = U) (_ : q.IsFiberedInGroupoids) :
+    (x : X) (hx : q.obj x = U) (_ : (CategoryTheory.Functor.IsFiberedInGroupoids q)) :
     HatXConstruction iΛ U q u₀ hu₀ x hx := by
-  let ev := Functor.twoYonedaEvaluation q U
+  let ev := CategoryTheory.Functor.twoYonedaEvaluation q U
   letI : ev.IsEquivalence :=
-    Functor.twoYonedaEvaluation_isEquivalence q ‹q.IsFiberedInGroupoids› U
+    CategoryTheory.Functor.twoYonedaEvaluation_isEquivalence q ‹(CategoryTheory.Functor.IsFiberedInGroupoids q)› U
   let yonedaFunctor := ev.asEquivalence.inverse.obj (Functor.Fiber.mk hx)
   let evIso := ev.asEquivalence.counitIso.app (Functor.Fiber.mk hx)
   let evaluationIso := Functor.Fiber.fiberInclusion.mapIso evIso
@@ -243,7 +244,7 @@ public noncomputable def hatX
     have hlift : q.IsHomLift f.left (yonedaFunctor.map f) :=
       BasedFunctor.preserves_isHomLift yonedaFunctor f.left f
     have := hlift
-    exact ‹q.IsFiberedInGroupoids›.isStronglyCartesian_homLift f.left (yonedaFunctor.map f)
+    exact ‹(CategoryTheory.Functor.IsFiberedInGroupoids q)›.isStronglyCartesian_homLift f.left (yonedaFunctor.map f)
   · intro a
     exact (induced.object_arrow a).trans (Category.id_comp _).symm
   · intro a b f
@@ -252,3 +253,4 @@ public noncomputable def hatX
 end
 
 end Deformation.Artin
+end Stacks

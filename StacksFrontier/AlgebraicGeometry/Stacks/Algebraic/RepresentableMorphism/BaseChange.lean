@@ -42,8 +42,8 @@ namespace Stacks.RepresentableMorphism
 
 universe v₁ v₂ v₃ v₄ u₁ u₂ u₃ u₄
 
-attribute [local implicit_reducible] TwoFibreProductOver.fst TwoFibreProductOver.snd
-  TwoFibreProductOver.structureFunctor TwoFibreProductOver.lift
+attribute [local implicit_reducible] CategoryTheory.TwoFibreProductOver.fst CategoryTheory.TwoFibreProductOver.snd
+  CategoryTheory.TwoFibreProductOver.structureFunctor CategoryTheory.TwoFibreProductOver.lift
 
 variable {𝒞 : Type u₁} [Category.{v₁} 𝒞]
 variable {𝒳 : Type u₂} [Category.{v₂} 𝒳]
@@ -54,17 +54,17 @@ private noncomputable def baseChangeTestToOriginal
     (p𝒳 : 𝒳 ⥤ 𝒞) (p𝒴 : 𝒴 ⥤ 𝒞) (p𝒵 : 𝒵 ⥤ 𝒞)
     (F : 𝒳 ⥤ 𝒴) (G : 𝒵 ⥤ 𝒴) (_hF : F ⋙ p𝒴 = p𝒳) (_hG : G ⋙ p𝒴 = p𝒵)
     (U : 𝒞) (H : Over U ⥤ 𝒵) (hH : H ⋙ p𝒵 = Over.forget U) :
-    TwoFibreProductOver (Over.forget U) p𝒳 p𝒴 (H ⋙ G) F ⥤
-    TwoFibreProductOver (Over.forget U)
-      (TwoFibreProductOver.structureFunctor p𝒵 p𝒳 p𝒴 G F) p𝒵 H
-      (TwoFibreProductOver.fst p𝒵 p𝒳 p𝒴 G F) := by
-  let pW := TwoFibreProductOver.structureFunctor p𝒵 p𝒳 p𝒴 G F
-  let fstW := TwoFibreProductOver.fst p𝒵 p𝒳 p𝒴 G F
-  let fstA := TwoFibreProductOver.fst (Over.forget U) p𝒳 p𝒴 (H ⋙ G) F
-  let sndA := TwoFibreProductOver.snd (Over.forget U) p𝒳 p𝒴 (H ⋙ G) F
-  let pA := TwoFibreProductOver.structureFunctor (Over.forget U) p𝒳 p𝒴 (H ⋙ G) F
+    CategoryTheory.TwoFibreProductOver (Over.forget U) p𝒳 p𝒴 (H ⋙ G) F ⥤
+    CategoryTheory.TwoFibreProductOver (Over.forget U)
+      (CategoryTheory.TwoFibreProductOver.structureFunctor p𝒵 p𝒳 p𝒴 G F) p𝒵 H
+      (CategoryTheory.TwoFibreProductOver.fst p𝒵 p𝒳 p𝒴 G F) := by
+  let pW := CategoryTheory.TwoFibreProductOver.structureFunctor p𝒵 p𝒳 p𝒴 G F
+  let fstW := CategoryTheory.TwoFibreProductOver.fst p𝒵 p𝒳 p𝒴 G F
+  let fstA := CategoryTheory.TwoFibreProductOver.fst (Over.forget U) p𝒳 p𝒴 (H ⋙ G) F
+  let sndA := CategoryTheory.TwoFibreProductOver.snd (Over.forget U) p𝒳 p𝒴 (H ⋙ G) F
+  let pA := CategoryTheory.TwoFibreProductOver.structureFunctor (Over.forget U) p𝒳 p𝒴 (H ⋙ G) F
   let h₃ : fstA ⋙ Over.forget U = pA := by simpa [fstA, pA] using
-    (TwoFibreProductOver.fst_comp_eq (p𝒳 := Over.forget U) (p𝒴 := p𝒳)
+    (CategoryTheory.TwoFibreProductOver.fst_comp_eq (p𝒳 := Over.forget U) (p𝒴 := p𝒳)
       (p𝒮 := p𝒴) (F := H ⋙ G) (G := F))
   let h₁ : (fstA ⋙ H) ⋙ p𝒵 = pA := by
     calc
@@ -73,7 +73,7 @@ private noncomputable def baseChangeTestToOriginal
       _ = pA := h₃
   let h₂ : sndA ⋙ p𝒳 = pA := by
     simpa [sndA, pA] using
-      (TwoFibreProductOver.snd_comp_eq (p𝒳 := Over.forget U) (p𝒴 := p𝒳)
+      (CategoryTheory.TwoFibreProductOver.snd_comp_eq (p𝒳 := Over.forget U) (p𝒴 := p𝒳)
         (p𝒮 := p𝒴) (F := H ⋙ G) (G := F))
   let tA : (fstA ⋙ H) ⋙ G ≅ sndA ⋙ F :=
     NatIso.ofComponents (fun a => a.iso) (by
@@ -84,10 +84,10 @@ private noncomputable def baseChangeTestToOriginal
     intro a
     change p𝒴.IsHomLift (𝟙 a.base) a.iso.hom
     exact a.vertical
-  let K := TwoFibreProductOver.lift p𝒵 p𝒳 p𝒴 G F pA (fstA ⋙ H) sndA h₁ h₂ tA htA
+  let K := CategoryTheory.TwoFibreProductOver.lift p𝒵 p𝒳 p𝒴 G F pA (fstA ⋙ H) sndA h₁ h₂ tA htA
   let h₄ : K ⋙ pW = pA := by
     simpa [K, pW] using
-      (TwoFibreProductOver.lift_comp_structureFunctor (p𝒳 := p𝒵) (p𝒴 := p𝒳)
+      (CategoryTheory.TwoFibreProductOver.lift_comp_structureFunctor (p𝒳 := p𝒵) (p𝒴 := p𝒳)
         (p𝒮 := p𝒴) (F := G) (G := F) (pW := pA) (H := fstA ⋙ H)
         (K := sndA) (hH := h₁) (hK := h₂) (t := tA) (ht := htA))
   let tB : fstA ⋙ H ≅ K ⋙ fstW :=
@@ -99,53 +99,53 @@ private noncomputable def baseChangeTestToOriginal
         (congrArg (fun k : Over U ⥤ 𝒞 => k.obj (fstA.obj a)) hH).trans a.hx
     change p𝒵.IsHomLift (𝟙 (pA.obj a)) (𝟙 (H.obj (fstA.obj a)))
     exact IsHomLift.id hbase
-  exact TwoFibreProductOver.lift (Over.forget U) pW p𝒵 H fstW pA
+  exact CategoryTheory.TwoFibreProductOver.lift (Over.forget U) pW p𝒵 H fstW pA
     fstA K h₃ h₄ tB htB
 
 private noncomputable def baseChangeTestFromOriginal
     (p𝒳 : 𝒳 ⥤ 𝒞) (p𝒴 : 𝒴 ⥤ 𝒞) (p𝒵 : 𝒵 ⥤ 𝒞)
     (F : 𝒳 ⥤ 𝒴) (G : 𝒵 ⥤ 𝒴) (_hF : F ⋙ p𝒴 = p𝒳) (hG : G ⋙ p𝒴 = p𝒵)
     (U : 𝒞) (H : Over U ⥤ 𝒵) (_hH : H ⋙ p𝒵 = Over.forget U) :
-    TwoFibreProductOver (Over.forget U)
-      (TwoFibreProductOver.structureFunctor p𝒵 p𝒳 p𝒴 G F) p𝒵 H
-      (TwoFibreProductOver.fst p𝒵 p𝒳 p𝒴 G F) ⥤
-    TwoFibreProductOver (Over.forget U) p𝒳 p𝒴 (H ⋙ G) F := by
-  let pW := TwoFibreProductOver.structureFunctor p𝒵 p𝒳 p𝒴 G F
-  let fstW := TwoFibreProductOver.fst p𝒵 p𝒳 p𝒴 G F
-  let sndW := TwoFibreProductOver.snd p𝒵 p𝒳 p𝒴 G F
-  let fstB := TwoFibreProductOver.fst (Over.forget U) pW p𝒵 H fstW
-  let sndB := TwoFibreProductOver.snd (Over.forget U) pW p𝒵 H fstW
-  let pB := TwoFibreProductOver.structureFunctor (Over.forget U) pW p𝒵 H fstW
+    CategoryTheory.TwoFibreProductOver (Over.forget U)
+      (CategoryTheory.TwoFibreProductOver.structureFunctor p𝒵 p𝒳 p𝒴 G F) p𝒵 H
+      (CategoryTheory.TwoFibreProductOver.fst p𝒵 p𝒳 p𝒴 G F) ⥤
+    CategoryTheory.TwoFibreProductOver (Over.forget U) p𝒳 p𝒴 (H ⋙ G) F := by
+  let pW := CategoryTheory.TwoFibreProductOver.structureFunctor p𝒵 p𝒳 p𝒴 G F
+  let fstW := CategoryTheory.TwoFibreProductOver.fst p𝒵 p𝒳 p𝒴 G F
+  let sndW := CategoryTheory.TwoFibreProductOver.snd p𝒵 p𝒳 p𝒴 G F
+  let fstB := CategoryTheory.TwoFibreProductOver.fst (Over.forget U) pW p𝒵 H fstW
+  let sndB := CategoryTheory.TwoFibreProductOver.snd (Over.forget U) pW p𝒵 H fstW
+  let pB := CategoryTheory.TwoFibreProductOver.structureFunctor (Over.forget U) pW p𝒵 H fstW
   let h₁ : fstB ⋙ Over.forget U = pB := by
     simpa [fstB, pB] using
-      (TwoFibreProductOver.fst_comp_eq (p𝒳 := Over.forget U) (p𝒴 := pW)
+      (CategoryTheory.TwoFibreProductOver.fst_comp_eq (p𝒳 := Over.forget U) (p𝒴 := pW)
         (p𝒮 := p𝒵) (F := H) (G := fstW))
   let h₂ : (sndB ⋙ sndW) ⋙ p𝒳 = pB := by
     calc
       (sndB ⋙ sndW) ⋙ p𝒳 = sndB ⋙ (sndW ⋙ p𝒳) := by simp [Functor.assoc]
       _ = sndB ⋙ pW := by
-        rw [TwoFibreProductOver.snd_comp_eq (p𝒳 := p𝒵) (p𝒴 := p𝒳)
+        rw [CategoryTheory.TwoFibreProductOver.snd_comp_eq (p𝒳 := p𝒵) (p𝒴 := p𝒳)
           (p𝒮 := p𝒴) (F := G) (G := F)]
       _ = pB := by simpa [sndB, pB] using
-        (TwoFibreProductOver.snd_comp_eq (p𝒳 := Over.forget U)
+        (CategoryTheory.TwoFibreProductOver.snd_comp_eq (p𝒳 := Over.forget U)
           (p𝒴 := pW) (p𝒮 := p𝒵) (F := H) (G := fstW))
   let tB₀ : fstB ⋙ H ⋙ G ≅ sndB ⋙ fstW ⋙ G :=
     Functor.isoWhiskerRight
-      (TwoFibreProductOver.psiIso (p𝒳 := Over.forget U) (p𝒴 := pW)
+      (CategoryTheory.TwoFibreProductOver.psiIso (p𝒳 := Over.forget U) (p𝒴 := pW)
         (p𝒮 := p𝒵) (F := H) (G := fstW)) G
   let tB₁ : sndB ⋙ fstW ⋙ G ≅ sndB ⋙ sndW ⋙ F :=
-    Functor.isoWhiskerLeft sndB (TwoFibreProductOver.psiIso p𝒵 p𝒳 p𝒴 G F)
+    Functor.isoWhiskerLeft sndB (CategoryTheory.TwoFibreProductOver.psiIso p𝒵 p𝒳 p𝒴 G F)
   let tB : fstB ⋙ (H ⋙ G) ≅ (sndB ⋙ sndW) ⋙ F := tB₀.trans tB₁
   let htB : ∀ b, p𝒴.IsHomLift (𝟙 (pB.obj b)) (tB.hom.app b) := by
     intro b
     have hβ₀ : p𝒵.IsHomLift (𝟙 (pB.obj b))
-        ((TwoFibreProductOver.psiIso (p𝒳 := Over.forget U) (p𝒴 := pW)
+        ((CategoryTheory.TwoFibreProductOver.psiIso (p𝒳 := Over.forget U) (p𝒴 := pW)
           (p𝒮 := p𝒵) (F := H) (G := fstW)).hom.app b) := by
       change p𝒵.IsHomLift (𝟙 b.base) b.iso.hom
-      exact TwoFibreProductOver.psiIso_hom_vertical b
+      exact CategoryTheory.TwoFibreProductOver.psiIso_hom_vertical b
     have hβ : p𝒴.IsHomLift (𝟙 (pB.obj b)) (tB₀.hom.app b) := by
-      have hmap := Functor.isHomLift_map_of_comp_eq hG (𝟙 (pB.obj b))
-        ((TwoFibreProductOver.psiIso (p𝒳 := Over.forget U) (p𝒴 := pW)
+      have hmap := CategoryTheory.Functor.isHomLift_map_of_comp_eq hG (𝟙 (pB.obj b))
+        ((CategoryTheory.TwoFibreProductOver.psiIso (p𝒳 := Over.forget U) (p𝒴 := pW)
           (p𝒮 := p𝒵) (F := H) (G := fstW)).hom.app b)
       simpa [tB₀, Functor.isoWhiskerRight_hom, Functor.whiskerRight_app] using hmap
     have hψ : p𝒴.IsHomLift (𝟙 (pB.obj b)) (tB₁.hom.app b) := by
@@ -153,11 +153,11 @@ private noncomputable def baseChangeTestFromOriginal
         change b.y.base = b.base
         exact b.hy
       rw [← hbase]
-      simpa [tB₁] using TwoFibreProductOver.psiIso_hom_vertical (sndB.obj b)
+      simpa [tB₁] using CategoryTheory.TwoFibreProductOver.psiIso_hom_vertical (sndB.obj b)
     simpa [tB, Iso.trans_hom] using
       (IsHomLift.comp p𝒴 (𝟙 (pB.obj b)) (𝟙 (pB.obj b))
         (tB₀.hom.app b) (tB₁.hom.app b))
-  exact TwoFibreProductOver.lift (Over.forget U) p𝒳 p𝒴 (H ⋙ G) F pB
+  exact CategoryTheory.TwoFibreProductOver.lift (Over.forget U) p𝒳 p𝒴 (H ⋙ G) F pB
     fstB (sndB ⋙ sndW) h₁ h₂ tB htB
 
 attribute [local implicit_reducible] baseChangeTestToOriginal baseChangeTestFromOriginal
@@ -168,13 +168,13 @@ private theorem baseChangeTestToOriginal_compIso
     (U : 𝒞) (H : Over U ⥤ 𝒵) (hH : H ⋙ p𝒵 = Over.forget U) :
     ∃ i : baseChangeTestToOriginal p𝒳 p𝒴 p𝒵 F G hF hG U H hH ⋙
       baseChangeTestFromOriginal p𝒳 p𝒴 p𝒵 F G hF hG U H hH ≅
-      𝟭 (TwoFibreProductOver (Over.forget U) p𝒳 p𝒴 (H ⋙ G) F),
-      Functor.IsVerticalNatTrans
-        (TwoFibreProductOver.fst (Over.forget U) p𝒳 p𝒴 (H ⋙ G) F) i.hom := by
-  let A := TwoFibreProductOver (Over.forget U) p𝒳 p𝒴 (H ⋙ G) F
-  let fstA := TwoFibreProductOver.fst (Over.forget U) p𝒳 p𝒴 (H ⋙ G) F
-  let sndA := TwoFibreProductOver.snd (Over.forget U) p𝒳 p𝒴 (H ⋙ G) F
-  let pA := TwoFibreProductOver.structureFunctor (Over.forget U) p𝒳 p𝒴 (H ⋙ G) F
+      𝟭 (CategoryTheory.TwoFibreProductOver (Over.forget U) p𝒳 p𝒴 (H ⋙ G) F),
+      CategoryTheory.Functor.IsVerticalNatTrans
+        (CategoryTheory.TwoFibreProductOver.fst (Over.forget U) p𝒳 p𝒴 (H ⋙ G) F) i.hom := by
+  let A := CategoryTheory.TwoFibreProductOver (Over.forget U) p𝒳 p𝒴 (H ⋙ G) F
+  let fstA := CategoryTheory.TwoFibreProductOver.fst (Over.forget U) p𝒳 p𝒴 (H ⋙ G) F
+  let sndA := CategoryTheory.TwoFibreProductOver.snd (Over.forget U) p𝒳 p𝒴 (H ⋙ G) F
+  let pA := CategoryTheory.TwoFibreProductOver.structureFunctor (Over.forget U) p𝒳 p𝒴 (H ⋙ G) F
   let e := baseChangeTestToOriginal p𝒳 p𝒴 p𝒵 F G hF hG U H hH
   let d := baseChangeTestFromOriginal p𝒳 p𝒴 p𝒵 F G hF hG U H hH
   have h₁ : (e ⋙ d) ⋙ fstA = fstA := rfl
@@ -189,30 +189,30 @@ private theorem baseChangeTestToOriginal_compIso
     change p𝒳.IsHomLift (𝟙 x.base) (𝟙 x.y)
     exact IsHomLift.id x.hy
   have hab : Functor.whiskerRight a.hom (H ⋙ G) ≫
-      (TwoFibreProductOver.psiIso (Over.forget U) p𝒳 p𝒴 (H ⋙ G) F).hom =
+      (CategoryTheory.TwoFibreProductOver.psiIso (Over.forget U) p𝒳 p𝒴 (H ⋙ G) F).hom =
       Functor.whiskerLeft (e ⋙ d)
-        (TwoFibreProductOver.psiIso (Over.forget U) p𝒳 p𝒴 (H ⋙ G) F).hom ≫
+        (CategoryTheory.TwoFibreProductOver.psiIso (Over.forget U) p𝒳 p𝒴 (H ⋙ G) F).hom ≫
       Functor.whiskerRight b.hom F := by
     ext x
     simp [a, b, e, d, baseChangeTestToOriginal, baseChangeTestFromOriginal,
-      TwoFibreProductOver.lift, TwoFibreProductOver.fst, TwoFibreProductOver.snd,
-      TwoFibreProductOver.structureFunctor, fstA, sndA]
-  let iso : e ⋙ d ≅ 𝟭 A := TwoFibreProductOver.liftIso (p𝒳 := Over.forget U) (p𝒴 := p𝒳) (p𝒮 := p𝒴)
+      CategoryTheory.TwoFibreProductOver.lift, CategoryTheory.TwoFibreProductOver.fst, CategoryTheory.TwoFibreProductOver.snd,
+      CategoryTheory.TwoFibreProductOver.structureFunctor, fstA, sndA]
+  let iso : e ⋙ d ≅ 𝟭 A := CategoryTheory.TwoFibreProductOver.liftIso (p𝒳 := Over.forget U) (p𝒴 := p𝒳) (p𝒮 := p𝒴)
       (F := H ⋙ G) (G := F) (pW := pA) (H := fstA) (K := sndA)
-      (t := TwoFibreProductOver.psiIso (Over.forget U) p𝒳 p𝒴 (H ⋙ G) F)
-      (ht := fun x => TwoFibreProductOver.psiIso_hom_vertical x)
+      (t := CategoryTheory.TwoFibreProductOver.psiIso (Over.forget U) p𝒳 p𝒴 (H ⋙ G) F)
+      (ht := fun x => CategoryTheory.TwoFibreProductOver.psiIso_hom_vertical x)
       (γ := e ⋙ d) a b ha hb hab
-      (hH := TwoFibreProductOver.fst_comp_eq (p𝒳 := Over.forget U) (p𝒴 := p𝒳)
+      (hH := CategoryTheory.TwoFibreProductOver.fst_comp_eq (p𝒳 := Over.forget U) (p𝒴 := p𝒳)
         (p𝒮 := p𝒴) (F := H ⋙ G) (G := F))
-      (hK := TwoFibreProductOver.snd_comp_eq (p𝒳 := Over.forget U) (p𝒴 := p𝒳)
+      (hK := CategoryTheory.TwoFibreProductOver.snd_comp_eq (p𝒳 := Over.forget U) (p𝒴 := p𝒳)
         (p𝒮 := p𝒴) (F := H ⋙ G) (G := F))
   refine ⟨iso, fun x => ?_⟩
-  apply (IsHomLift.id_iff_exists_eqToHom fstA (iso.hom.app x)).2
+  apply (CategoryTheory.IsHomLift.id_iff_exists_eqToHom fstA (iso.hom.app x)).2
   have hx := congrArg (fun k : A ⥤ Over U => k.obj x) h₁
   refine ⟨hx, ?_⟩
   change (iso.hom.app x).a = eqToHom hx
-  simp [iso, a, b, TwoFibreProductOver.liftIso, TwoFibreProductOver.fst,
-    TwoFibreProductOver.lift]
+  simp [iso, a, b, CategoryTheory.TwoFibreProductOver.liftIso, CategoryTheory.TwoFibreProductOver.fst,
+    CategoryTheory.TwoFibreProductOver.lift]
 
 section FromOriginal
 
@@ -221,22 +221,22 @@ variable (p𝒳 : 𝒳 ⥤ 𝒞) (p𝒴 : 𝒴 ⥤ 𝒞) (p𝒵 : 𝒵 ⥤ 𝒞)
   (U : 𝒞) (H : Over U ⥤ 𝒵) (hH : H ⋙ p𝒵 = Over.forget U)
 
 private noncomputable def baseChangeTestFromOriginal_sndHom
-    (b : TwoFibreProductOver (Over.forget U)
-      (TwoFibreProductOver.structureFunctor p𝒵 p𝒳 p𝒴 G F) p𝒵 H
-      (TwoFibreProductOver.fst p𝒵 p𝒳 p𝒴 G F)) :
-    (TwoFibreProductOver.snd (Over.forget U)
-      (TwoFibreProductOver.structureFunctor p𝒵 p𝒳 p𝒴 G F) p𝒵 H
-      (TwoFibreProductOver.fst p𝒵 p𝒳 p𝒴 G F)).obj
+    (b : CategoryTheory.TwoFibreProductOver (Over.forget U)
+      (CategoryTheory.TwoFibreProductOver.structureFunctor p𝒵 p𝒳 p𝒴 G F) p𝒵 H
+      (CategoryTheory.TwoFibreProductOver.fst p𝒵 p𝒳 p𝒴 G F)) :
+    (CategoryTheory.TwoFibreProductOver.snd (Over.forget U)
+      (CategoryTheory.TwoFibreProductOver.structureFunctor p𝒵 p𝒳 p𝒴 G F) p𝒵 H
+      (CategoryTheory.TwoFibreProductOver.fst p𝒵 p𝒳 p𝒴 G F)).obj
       ((baseChangeTestFromOriginal p𝒳 p𝒴 p𝒵 F G hF hG U H hH ⋙
         baseChangeTestToOriginal p𝒳 p𝒴 p𝒵 F G hF hG U H hH).obj b) ⟶
-    (TwoFibreProductOver.snd (Over.forget U)
-      (TwoFibreProductOver.structureFunctor p𝒵 p𝒳 p𝒴 G F) p𝒵 H
-      (TwoFibreProductOver.fst p𝒵 p𝒳 p𝒴 G F)).obj b := by
-  let fstW := TwoFibreProductOver.fst p𝒵 p𝒳 p𝒴 G F
-  let pW := TwoFibreProductOver.structureFunctor p𝒵 p𝒳 p𝒴 G F
-  let fstB := TwoFibreProductOver.fst (Over.forget U) pW p𝒵 H fstW
-  let sndB := TwoFibreProductOver.snd (Over.forget U) pW p𝒵 H fstW
-  let pB := TwoFibreProductOver.structureFunctor (Over.forget U) pW p𝒵 H fstW
+    (CategoryTheory.TwoFibreProductOver.snd (Over.forget U)
+      (CategoryTheory.TwoFibreProductOver.structureFunctor p𝒵 p𝒳 p𝒴 G F) p𝒵 H
+      (CategoryTheory.TwoFibreProductOver.fst p𝒵 p𝒳 p𝒴 G F)).obj b := by
+  let fstW := CategoryTheory.TwoFibreProductOver.fst p𝒵 p𝒳 p𝒴 G F
+  let pW := CategoryTheory.TwoFibreProductOver.structureFunctor p𝒵 p𝒳 p𝒴 G F
+  let fstB := CategoryTheory.TwoFibreProductOver.fst (Over.forget U) pW p𝒵 H fstW
+  let sndB := CategoryTheory.TwoFibreProductOver.snd (Over.forget U) pW p𝒵 H fstW
+  let pB := CategoryTheory.TwoFibreProductOver.structureFunctor (Over.forget U) pW p𝒵 H fstW
   let d := baseChangeTestFromOriginal p𝒳 p𝒴 p𝒵 F G hF hG U H hH
   let e := baseChangeTestToOriginal p𝒳 p𝒴 p𝒵 F G hF hG U H hH
   let q := d ⋙ e
@@ -247,8 +247,8 @@ private noncomputable def baseChangeTestFromOriginal_sndHom
   have hyy : z.y = b.y.y := rfl
   have hziso : z.iso.hom = G.map b.iso.hom ≫ b.y.iso.hom := by
     simp [z, q, d, e, baseChangeTestFromOriginal, baseChangeTestToOriginal,
-      TwoFibreProductOver.lift, TwoFibreProductOver.fst,
-      TwoFibreProductOver.snd, TwoFibreProductOver.structureFunctor,
+      CategoryTheory.TwoFibreProductOver.lift, CategoryTheory.TwoFibreProductOver.fst,
+      CategoryTheory.TwoFibreProductOver.snd, CategoryTheory.TwoFibreProductOver.structureFunctor,
       sndB, pW, Functor.isoWhiskerRight_hom, Functor.whiskerRight_app,
       Iso.trans_hom]
   let f := eqToHom hbase
@@ -257,9 +257,9 @@ private noncomputable def baseChangeTestFromOriginal_sndHom
     have : p𝒵.IsHomLift (𝟙 b.base) b.iso.hom := b.vertical
     have hv := IsHomLift.fac' p𝒵 (𝟙 b.base) b.iso.hom
     simpa [f, hbase, hz, hby, z, q, d, e, baseChangeTestFromOriginal,
-      baseChangeTestToOriginal, TwoFibreProductOver.lift,
-      TwoFibreProductOver.fst, TwoFibreProductOver.snd,
-      TwoFibreProductOver.structureFunctor, fstB, sndB, pB, pW]
+      baseChangeTestToOriginal, CategoryTheory.TwoFibreProductOver.lift,
+      CategoryTheory.TwoFibreProductOver.fst, CategoryTheory.TwoFibreProductOver.snd,
+      CategoryTheory.TwoFibreProductOver.structureFunctor, fstB, sndB, pB, pW]
       using hv
   let g := eqToHom hyy
   have hb : p𝒳.IsHomLift f g := by
@@ -282,16 +282,16 @@ attribute [local implicit_reducible] baseChangeTestFromOriginal_sndHom
 private noncomputable def baseChangeTestFromOriginal_sndIso :
     (baseChangeTestFromOriginal p𝒳 p𝒴 p𝒵 F G hF hG U H hH ⋙
         baseChangeTestToOriginal p𝒳 p𝒴 p𝒵 F G hF hG U H hH) ⋙
-      TwoFibreProductOver.snd (Over.forget U)
-        (TwoFibreProductOver.structureFunctor p𝒵 p𝒳 p𝒴 G F) p𝒵 H
-        (TwoFibreProductOver.fst p𝒵 p𝒳 p𝒴 G F) ≅
-    TwoFibreProductOver.snd (Over.forget U)
-      (TwoFibreProductOver.structureFunctor p𝒵 p𝒳 p𝒴 G F) p𝒵 H
-      (TwoFibreProductOver.fst p𝒵 p𝒳 p𝒴 G F) := by
-  let fstW := TwoFibreProductOver.fst p𝒵 p𝒳 p𝒴 G F
-  let pW := TwoFibreProductOver.structureFunctor p𝒵 p𝒳 p𝒴 G F
-  let B := TwoFibreProductOver (Over.forget U) pW p𝒵 H fstW
-  let sndB := TwoFibreProductOver.snd (Over.forget U) pW p𝒵 H fstW
+      CategoryTheory.TwoFibreProductOver.snd (Over.forget U)
+        (CategoryTheory.TwoFibreProductOver.structureFunctor p𝒵 p𝒳 p𝒴 G F) p𝒵 H
+        (CategoryTheory.TwoFibreProductOver.fst p𝒵 p𝒳 p𝒴 G F) ≅
+    CategoryTheory.TwoFibreProductOver.snd (Over.forget U)
+      (CategoryTheory.TwoFibreProductOver.structureFunctor p𝒵 p𝒳 p𝒴 G F) p𝒵 H
+      (CategoryTheory.TwoFibreProductOver.fst p𝒵 p𝒳 p𝒴 G F) := by
+  let fstW := CategoryTheory.TwoFibreProductOver.fst p𝒵 p𝒳 p𝒴 G F
+  let pW := CategoryTheory.TwoFibreProductOver.structureFunctor p𝒵 p𝒳 p𝒴 G F
+  let B := CategoryTheory.TwoFibreProductOver (Over.forget U) pW p𝒵 H fstW
+  let sndB := CategoryTheory.TwoFibreProductOver.snd (Over.forget U) pW p𝒵 H fstW
   let d := baseChangeTestFromOriginal p𝒳 p𝒴 p𝒵 F G hF hG U H hH
   let e := baseChangeTestToOriginal p𝒳 p𝒴 p𝒵 F G hF hG U H hH
   let q := d ⋙ e
@@ -302,30 +302,30 @@ private noncomputable def baseChangeTestFromOriginal_sndIso :
     have : IsIso (wHom b).a := ⟨b.iso.inv, b.iso.hom_inv_id, b.iso.inv_hom_id⟩
     have : IsIso (wHom b).b := by
       dsimp only [wHom, baseChangeTestFromOriginal_sndHom]; infer_instance
-    exact TwoFibreProductOver.isIso_of_isIso_components p𝒵 p𝒳 p𝒴 G F
+    exact CategoryTheory.TwoFibreProductOver.isIso_of_isIso_components p𝒵 p𝒳 p𝒴 G F
       (wHom b) (by infer_instance) (by infer_instance)
   exact NatIso.ofComponents (fun b => asIso (wHom b)) (by
     intro b c f
-    apply TwoFibreProductOver.Hom.ext'
+    apply CategoryTheory.TwoFibreProductOver.Hom.ext'
     · change H.map f.a ≫ c.iso.hom = b.iso.hom ≫ fstW.map f.b
       exact f.w
     · suffices h : (sndB.map (q.map f)).b = (sndB.map f).b by
         simp [wHom, baseChangeTestFromOriginal_sndHom, baseChangeTestFromOriginal,
-          baseChangeTestToOriginal, TwoFibreProductOver.lift, TwoFibreProductOver.fst,
-          TwoFibreProductOver.snd, TwoFibreProductOver.structureFunctor, Functor.comp_map]
+          baseChangeTestToOriginal, CategoryTheory.TwoFibreProductOver.lift, CategoryTheory.TwoFibreProductOver.fst,
+          CategoryTheory.TwoFibreProductOver.snd, CategoryTheory.TwoFibreProductOver.structureFunctor, Functor.comp_map]
       rfl)
 
 attribute [local implicit_reducible] baseChangeTestFromOriginal_sndIso
 
 private noncomputable def baseChangeTestFromOriginal_compHom
-    (b : TwoFibreProductOver (Over.forget U)
-      (TwoFibreProductOver.structureFunctor p𝒵 p𝒳 p𝒴 G F) p𝒵 H
-      (TwoFibreProductOver.fst p𝒵 p𝒳 p𝒴 G F)) :
+    (b : CategoryTheory.TwoFibreProductOver (Over.forget U)
+      (CategoryTheory.TwoFibreProductOver.structureFunctor p𝒵 p𝒳 p𝒴 G F) p𝒵 H
+      (CategoryTheory.TwoFibreProductOver.fst p𝒵 p𝒳 p𝒴 G F)) :
     (baseChangeTestFromOriginal p𝒳 p𝒴 p𝒵 F G hF hG U H hH ⋙
       baseChangeTestToOriginal p𝒳 p𝒴 p𝒵 F G hF hG U H hH).obj b ⟶ b := by
-  let fstW := TwoFibreProductOver.fst p𝒵 p𝒳 p𝒴 G F
-  let pW := TwoFibreProductOver.structureFunctor p𝒵 p𝒳 p𝒴 G F
-  let sndB := TwoFibreProductOver.snd (Over.forget U) pW p𝒵 H fstW
+  let fstW := CategoryTheory.TwoFibreProductOver.fst p𝒵 p𝒳 p𝒴 G F
+  let pW := CategoryTheory.TwoFibreProductOver.structureFunctor p𝒵 p𝒳 p𝒴 G F
+  let sndB := CategoryTheory.TwoFibreProductOver.snd (Over.forget U) pW p𝒵 H fstW
   let d := baseChangeTestFromOriginal p𝒳 p𝒴 p𝒵 F G hF hG U H hH
   let e := baseChangeTestToOriginal p𝒳 p𝒴 p𝒵 F G hF hG U H hH
   let q := d ⋙ e
@@ -348,9 +348,9 @@ private noncomputable def baseChangeTestFromOriginal_compHom
     w := by
       change H.map (𝟙 b.x) ≫ b.iso.hom = (q.obj b).iso.hom ≫ fstW.map (wIso.hom.app b)
       simp [wIso, baseChangeTestFromOriginal_sndIso, baseChangeTestFromOriginal_sndHom, q, d,
-        e, baseChangeTestFromOriginal, baseChangeTestToOriginal, TwoFibreProductOver.lift,
-        TwoFibreProductOver.fst, TwoFibreProductOver.snd,
-        TwoFibreProductOver.structureFunctor, fstW]
+        e, baseChangeTestFromOriginal, baseChangeTestToOriginal, CategoryTheory.TwoFibreProductOver.lift,
+        CategoryTheory.TwoFibreProductOver.fst, CategoryTheory.TwoFibreProductOver.snd,
+        CategoryTheory.TwoFibreProductOver.structureFunctor, fstW]
   }
 
 end FromOriginal
@@ -363,18 +363,18 @@ private theorem baseChangeTestFromOriginal_compIso
     (U : 𝒞) (H : Over U ⥤ 𝒵) (hH : H ⋙ p𝒵 = Over.forget U) :
     ∃ i : baseChangeTestFromOriginal p𝒳 p𝒴 p𝒵 F G hF hG U H hH ⋙
       baseChangeTestToOriginal p𝒳 p𝒴 p𝒵 F G hF hG U H hH ≅
-      𝟭 (TwoFibreProductOver (Over.forget U)
-        (TwoFibreProductOver.structureFunctor p𝒵 p𝒳 p𝒴 G F) p𝒵 H
-        (TwoFibreProductOver.fst p𝒵 p𝒳 p𝒴 G F)),
-      Functor.IsVerticalNatTrans
-        (TwoFibreProductOver.fst (Over.forget U)
-          (TwoFibreProductOver.structureFunctor p𝒵 p𝒳 p𝒴 G F) p𝒵 H
-          (TwoFibreProductOver.fst p𝒵 p𝒳 p𝒴 G F)) i.hom := by
-  let fstW := TwoFibreProductOver.fst p𝒵 p𝒳 p𝒴 G F
-  let pW := TwoFibreProductOver.structureFunctor p𝒵 p𝒳 p𝒴 G F
-  let B := TwoFibreProductOver (Over.forget U) pW p𝒵 H fstW
-  let fstB := TwoFibreProductOver.fst (Over.forget U) pW p𝒵 H fstW
-  let sndB := TwoFibreProductOver.snd (Over.forget U) pW p𝒵 H fstW
+      𝟭 (CategoryTheory.TwoFibreProductOver (Over.forget U)
+        (CategoryTheory.TwoFibreProductOver.structureFunctor p𝒵 p𝒳 p𝒴 G F) p𝒵 H
+        (CategoryTheory.TwoFibreProductOver.fst p𝒵 p𝒳 p𝒴 G F)),
+      CategoryTheory.Functor.IsVerticalNatTrans
+        (CategoryTheory.TwoFibreProductOver.fst (Over.forget U)
+          (CategoryTheory.TwoFibreProductOver.structureFunctor p𝒵 p𝒳 p𝒴 G F) p𝒵 H
+          (CategoryTheory.TwoFibreProductOver.fst p𝒵 p𝒳 p𝒴 G F)) i.hom := by
+  let fstW := CategoryTheory.TwoFibreProductOver.fst p𝒵 p𝒳 p𝒴 G F
+  let pW := CategoryTheory.TwoFibreProductOver.structureFunctor p𝒵 p𝒳 p𝒴 G F
+  let B := CategoryTheory.TwoFibreProductOver (Over.forget U) pW p𝒵 H fstW
+  let fstB := CategoryTheory.TwoFibreProductOver.fst (Over.forget U) pW p𝒵 H fstW
+  let sndB := CategoryTheory.TwoFibreProductOver.snd (Over.forget U) pW p𝒵 H fstW
   let d := baseChangeTestFromOriginal p𝒳 p𝒴 p𝒵 F G hF hG U H hH
   let e := baseChangeTestToOriginal p𝒳 p𝒴 p𝒵 F G hF hG U H hH
   let q := d ⋙ e
@@ -385,7 +385,7 @@ private theorem baseChangeTestFromOriginal_compIso
     have : IsIso (𝟙 b.x) := by infer_instance
     have : IsIso (wIso.hom.app b) :=
       ⟨(wIso.app b).inv, (wIso.app b).hom_inv_id, (wIso.app b).inv_hom_id⟩
-    exact TwoFibreProductOver.isIso_of_isIso_components
+    exact CategoryTheory.TwoFibreProductOver.isIso_of_isIso_components
       (Over.forget U) pW p𝒵 H fstW (qHom b)
       (by dsimp [qHom, baseChangeTestFromOriginal_compHom]; infer_instance)
       (by dsimp [qHom, baseChangeTestFromOriginal_compHom]; infer_instance)
@@ -393,36 +393,36 @@ private theorem baseChangeTestFromOriginal_compIso
   let iso : q ≅ 𝟭 B := NatIso.ofComponents (fun b =>
     let := hqIso b; asIso (qHom b)) (by
     intro b c f
-    apply TwoFibreProductOver.Hom.ext'
+    apply CategoryTheory.TwoFibreProductOver.Hom.ext'
     · change (q.map f).a ≫ 𝟙 c.x = 𝟙 b.x ≫ f.a
       refine (Category.comp_id ((q.map f).a)).trans (Eq.trans ?_ (Category.id_comp f.a).symm)
-      simpa [Functor.comp_map, fstB, TwoFibreProductOver.fst] using Functor.congr_hom hprojB f
+      simpa [Functor.comp_map, fstB, CategoryTheory.TwoFibreProductOver.fst] using Functor.congr_hom hprojB f
     · simpa [qHom, wIso, q, d, e, baseChangeTestFromOriginal_compHom, Functor.comp_map, sndB,
-        TwoFibreProductOver.snd] using wIso.hom.naturality f)
+        CategoryTheory.TwoFibreProductOver.snd] using wIso.hom.naturality f)
   refine ⟨iso, fun b => ?_⟩
-  apply (IsHomLift.id_iff_exists_eqToHom fstB (iso.hom.app b)).2
+  apply (CategoryTheory.IsHomLift.id_iff_exists_eqToHom fstB (iso.hom.app b)).2
   have hb := congrArg (fun k : B ⥤ Over U => k.obj b) hprojB
   refine ⟨hb, ?_⟩
   change (iso.hom.app b).a = eqToHom hb
   simp [iso, qHom, baseChangeTestFromOriginal_compHom, q, d, e, baseChangeTestFromOriginal,
-    baseChangeTestToOriginal, TwoFibreProductOver.lift, TwoFibreProductOver.fst,
-    TwoFibreProductOver.snd, TwoFibreProductOver.structureFunctor, fstB]
+    baseChangeTestToOriginal, CategoryTheory.TwoFibreProductOver.lift, CategoryTheory.TwoFibreProductOver.fst,
+    CategoryTheory.TwoFibreProductOver.snd, CategoryTheory.TwoFibreProductOver.structureFunctor, fstB]
 
 private theorem isCartesianFunctorStrict_of_comp_eq {𝒮 : Type*} [Category 𝒮]
     {𝒮' : Type*} [Category 𝒮'] {p : 𝒮 ⥤ 𝒞} {q : 𝒮' ⥤ 𝒞} {F : 𝒮 ⥤ 𝒮'}
-    (hq : q.IsFiberedInGroupoids) (h : F ⋙ q = p) : IsCartesianFunctorStrict p q F := by
+    (hq : (CategoryTheory.Functor.IsFiberedInGroupoids q)) (h : F ⋙ q = p) : CategoryTheory.IsCartesianFunctorStrict p q F := by
   refine ⟨h, ?_⟩
   intro R S a b f φ _ _
-  have := Functor.isHomLift_map_of_comp_eq h f φ
+  have := CategoryTheory.Functor.isHomLift_map_of_comp_eq h f φ
   have := hq.isStronglyCartesian_homLift f (F.map φ)
   infer_instance
 
 private theorem isFibredEquivalence_of_isEquivalence {𝒮 : Type*} [Category 𝒮]
     {𝒮' : Type*} [Category 𝒮'] {p : 𝒮 ⥤ 𝒞} {q : 𝒮' ⥤ 𝒞} {F : 𝒮 ⥤ 𝒮'}
-    (hp : p.IsFiberedInGroupoids) (hq : q.IsFiberedInGroupoids) (hF : F ⋙ q = p)
-    (he : F.IsEquivalence) : IsFibredEquivalence p q F := by
+    (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p)) (hq : (CategoryTheory.Functor.IsFiberedInGroupoids q)) (hF : F ⋙ q = p)
+    (he : F.IsEquivalence) : CategoryTheory.IsFibredEquivalence p q F := by
   obtain ⟨G, hG, η, ε, hη, hε⟩ :=
-    Functor.IsFiberedInGroupoids.isEquivalence_over p q hp hq F hF he
+    CategoryTheory.Functor.IsFiberedInGroupoids.isEquivalence_over p q hp hq F hF he
   refine ⟨isCartesianFunctorStrict_of_comp_eq hq hF, G,
     isCartesianFunctorStrict_of_comp_eq hp hG, ⟨ε, fun x => ?_⟩, ⟨η, fun x => ?_⟩⟩
   · have := hε x
@@ -439,15 +439,15 @@ public theorem isRepresentableMorphism_fst_twoFibreProductOver
     (hF : F ⋙ p𝒴 = p𝒳) (hG : G ⋙ p𝒴 = p𝒵)
     (hrep : Stacks.RepresentableMorphism.IsRepresentableMorphism p𝒳 p𝒴 F) :
     Stacks.RepresentableMorphism.IsRepresentableMorphism
-      (TwoFibreProductOver.structureFunctor p𝒵 p𝒳 p𝒴 G F) p𝒵
-      (TwoFibreProductOver.fst p𝒵 p𝒳 p𝒴 G F) := by
+      (CategoryTheory.TwoFibreProductOver.structureFunctor p𝒵 p𝒳 p𝒴 G F) p𝒵
+      (CategoryTheory.TwoFibreProductOver.fst p𝒵 p𝒳 p𝒴 G F) := by
   intro U H hH
   have hcomp : (H ⋙ G) ⋙ p𝒴 = Over.forget U := by
     rwa [Functor.assoc, hG]
-  let fstA := TwoFibreProductOver.fst (Over.forget U) p𝒳 p𝒴 (H ⋙ G) F
-  let fstB := TwoFibreProductOver.fst (Over.forget U)
-    (TwoFibreProductOver.structureFunctor p𝒵 p𝒳 p𝒴 G F) p𝒵 H
-    (TwoFibreProductOver.fst p𝒵 p𝒳 p𝒴 G F)
+  let fstA := CategoryTheory.TwoFibreProductOver.fst (Over.forget U) p𝒳 p𝒴 (H ⋙ G) F
+  let fstB := CategoryTheory.TwoFibreProductOver.fst (Over.forget U)
+    (CategoryTheory.TwoFibreProductOver.structureFunctor p𝒵 p𝒳 p𝒴 G F) p𝒵 H
+    (CategoryTheory.TwoFibreProductOver.fst p𝒵 p𝒳 p𝒴 G F)
   let e := baseChangeTestToOriginal p𝒳 p𝒴 p𝒵 F G hF hG U H hH
   let d := baseChangeTestFromOriginal p𝒳 p𝒴 p𝒵 F G hF hG U H hH
   obtain ⟨isoAD, hIsoAD⟩ :=
@@ -457,15 +457,15 @@ public theorem isRepresentableMorphism_fst_twoFibreProductOver
   have hd : d ⋙ fstA = fstB := rfl
   have he : e ⋙ fstB = fstA := rfl
   have hrepA := hrep U (H ⋙ G) hcomp
-  have hA : fstA.IsFiberedInGroupoids :=
+  have hA : (CategoryTheory.Functor.IsFiberedInGroupoids fstA) :=
     (Stacks.RepresentableMorphism.isFiberedInSetoids_of_isRepresentableCFG fstA
       hrepA).isFiberedInGroupoids
-  have hB : fstB.IsFiberedInGroupoids :=
-    Functor.IsFiberedInGroupoids.of_isEquivalenceOver he ⟨d, hd, isoAD, isoBD, hIsoAD, hIsoBD⟩ hA
-  have hD : IsFibredEquivalence fstB fstA d :=
+  have hB : (CategoryTheory.Functor.IsFiberedInGroupoids fstB) :=
+    CategoryTheory.Functor.IsFiberedInGroupoids.of_isEquivalenceOver he ⟨d, hd, isoAD, isoBD, hIsoAD, hIsoBD⟩ hA
+  have hD : CategoryTheory.IsFibredEquivalence fstB fstA d :=
     ⟨isCartesianFunctorStrict_of_comp_eq hA hd, e, isCartesianFunctorStrict_of_comp_eq hB he,
-      ⟨isoAD, fun a => (IsHomLift.id_iff_exists_eqToHom fstA (isoAD.hom.app a)).1 (hIsoAD a)⟩,
-      ⟨isoBD, fun b => (IsHomLift.id_iff_exists_eqToHom fstB (isoBD.hom.app b)).1 (hIsoBD b)⟩⟩
+      ⟨isoAD, fun a => (CategoryTheory.IsHomLift.id_iff_exists_eqToHom fstA (isoAD.hom.app a)).1 (hIsoAD a)⟩,
+      ⟨isoBD, fun b => (CategoryTheory.IsHomLift.id_iff_exists_eqToHom fstB (isoBD.hom.app b)).1 (hIsoBD b)⟩⟩
   obtain ⟨X, E, hEA⟩ := hrepA
   obtain ⟨backD, _, ⟨ηD, _⟩, ⟨εD, _⟩⟩ := hD.exists_inverse
   have : d.IsEquivalence :=

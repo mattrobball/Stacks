@@ -59,6 +59,7 @@ neighbourhood produced for the new point with the one produced for the earlier o
 * [Stacks Project, Tag 02LL](https://stacks.math.columbia.edu/tag/02LL)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits TensorProduct
@@ -66,8 +67,9 @@ open CategoryTheory CategoryTheory.Limits TensorProduct
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
-variable {X S : Scheme.{u}}
+variable {X S : AlgebraicGeometry.Scheme.{u}}
 
 /-! ### Residue fields of a base change -/
 
@@ -84,12 +86,12 @@ public noncomputable def fiberIsoOfIsElementary (f : X ⟶ S) (s : S)
     (U : EtaleNeighborhood S s) (hU : U.IsElementary) :
     (pullback.snd f U.toBase).fiber U.point ≅ f.fiber s := by
   let : IsIso U.residueFieldMap := hU
-  let eSpec := Scheme.Spec.mapIso (asIso U.residueFieldMap).op
+  let eSpec := AlgebraicGeometry.Scheme.Spec.mapIso (asIso U.residueFieldMap).op
   have hbase : U.scheme.fromSpecResidueField U.point ≫ U.toBase =
       eSpec.hom ≫ S.fromSpecResidueField s := by
     dsimp [eSpec]
     simp [EtaleNeighborhood.residueFieldMap,
-      Scheme.residueFieldCongr_fromSpecResidueField]
+      AlgebraicGeometry.Scheme.residueFieldCongr_fromSpecResidueField]
   let e₁ := pullbackLeftPullbackSndIso f U.toBase
     (U.scheme.fromSpecResidueField U.point)
   let h₂ := pullback.map f (S.fromSpecResidueField s) f
@@ -107,12 +109,12 @@ public lemma fiberIsoOfIsElementary_hom_fiberι (f : X ⟶ S) (s : S)
     (fiberIsoOfIsElementary f s U hU).hom ≫ f.fiberι s =
       (pullback.snd f U.toBase).fiberι U.point ≫ pullback.fst f U.toBase := by
   let : IsIso U.residueFieldMap := hU
-  let eSpec := Scheme.Spec.mapIso (asIso U.residueFieldMap).op
+  let eSpec := AlgebraicGeometry.Scheme.Spec.mapIso (asIso U.residueFieldMap).op
   have hbase : U.scheme.fromSpecResidueField U.point ≫ U.toBase =
       eSpec.hom ≫ S.fromSpecResidueField s := by
     dsimp [eSpec]
     simp [EtaleNeighborhood.residueFieldMap,
-      Scheme.residueFieldCongr_fromSpecResidueField]
+      AlgebraicGeometry.Scheme.residueFieldCongr_fromSpecResidueField]
   let e₁ := pullbackLeftPullbackSndIso f U.toBase
     (U.scheme.fromSpecResidueField U.point)
   let h₂ := pullback.map f (S.fromSpecResidueField s) f
@@ -158,7 +160,7 @@ private lemma exists_point_of_isFiniteNeighborhoodAt (f : X ⟶ S) (x : X)
     (U : EtaleNeighborhood S (f x)) (V : (pullback f U.toBase).Opens)
     (h : Stacks.Flatness.IsFiniteNeighborhoodAt f x U V) :
     ∃ v : V,
-      IsFinite (V.ι ≫ pullback.snd f U.toBase) ∧
+      AlgebraicGeometry.IsFinite (V.ι ≫ pullback.snd f U.toBase) ∧
       {y : V | (V.ι ≫ pullback.snd f U.toBase) y = U.point} = {v} ∧
       (V.ι ≫ pullback.fst f U.toBase) v = x ∧
       IsIso ((V.ι ≫ pullback.fst f U.toBase).residueFieldMap v) := by
@@ -172,7 +174,7 @@ private lemma exists_point_of_isFiniteNeighborhoodAt (f : X ⟶ S) (x : X)
 point into `Stacks.Flatness.IsFiniteNeighborhoodAt`. -/
 private lemma isFiniteNeighborhoodAt_of_exists_point (f : X ⟶ S) (x : X)
     (U : EtaleNeighborhood S (f x)) (V : (pullback f U.toBase).Opens)
-    (v : V) (hfin : IsFinite (V.ι ≫ pullback.snd f U.toBase))
+    (v : V) (hfin : AlgebraicGeometry.IsFinite (V.ι ≫ pullback.snd f U.toBase))
     (hsingle : {z : V | (V.ι ≫ pullback.snd f U.toBase) z = U.point} = {v})
     (hx : (V.ι ≫ pullback.fst f U.toBase) v = x)
     (hres : IsIso ((V.ι ≫ pullback.fst f U.toBase).residueFieldMap v)) :
@@ -187,11 +189,11 @@ private lemma isFiniteNeighborhoodAt_of_exists_point (f : X ⟶ S) (x : X)
 
 /-- Finiteness, a unique point over `t`, and an invertible residue field map at that point are
 transported along an isomorphism of the sources. -/
-public lemma finite_unique_isIso_residueFieldMap_of_iso {A B T Y : Scheme.{u}} (e : A ≅ B)
+public lemma finite_unique_isIso_residueFieldMap_of_iso {A B T Y : AlgebraicGeometry.Scheme.{u}} (e : A ≅ B)
     {pA : A ⟶ T} {pB : B ⟶ T} (hp : e.hom ≫ pB = pA) {gA : A ⟶ Y} {gB : B ⟶ Y}
-    (hg : e.hom ≫ gB = gA) {t : T} {a : A} (hfin : IsFinite pA) (hpa : pA a = t)
+    (hg : e.hom ≫ gB = gA) {t : T} {a : A} (hfin : AlgebraicGeometry.IsFinite pA) (hpa : pA a = t)
     (huniq : ∀ a', pA a' = t → a' = a) (hres : IsIso (gA.residueFieldMap a)) :
-    IsFinite pB ∧ {b : B | pB b = t} = {e.hom a} ∧ IsIso (gB.residueFieldMap (e.hom a)) := by
+    AlgebraicGeometry.IsFinite pB ∧ {b : B | pB b = t} = {e.hom a} ∧ IsIso (gB.residueFieldMap (e.hom a)) := by
   subst hp hg
   have hinv : ∀ b, e.hom (e.inv b) = b := fun b => by
     change (e.inv ≫ e.hom) b = b
@@ -203,10 +205,10 @@ public lemma finite_unique_isIso_residueFieldMap_of_iso {A B T Y : Scheme.{u}} (
   · ext b
     refine ⟨fun hb => ?_, by rintro rfl; exact hpa⟩
     have hb' : (e.hom ≫ pB) (e.inv b) = t := by
-      rw [Scheme.Hom.comp_apply, hinv]
+      rw [AlgebraicGeometry.Scheme.Hom.comp_apply, hinv]
       exact hb
     rw [Set.mem_singleton_iff, ← hinv b, huniq (e.inv b) hb']
-  · rw [Scheme.residueFieldMap_comp] at hres
+  · rw [AlgebraicGeometry.Scheme.residueFieldMap_comp] at hres
     exact @IsIso.of_isIso_comp_right _ _ _ _ _ _ (e.hom.residueFieldMap a) inferInstance hres
 
 /-- Let `U` be an elementary étale neighbourhood of `s`, let `y` be a point of the base change
@@ -225,20 +227,20 @@ public lemma exists_finite_open_of_isFiniteNeighborhoodAt_pullback_snd (f : X �
         toBase := T.toBase
         map_point := T.map_point.trans hyu.symm } V) :
     ∃ (W : (pullback f (T.toBase ≫ U.toBase)).Opens) (w : W),
-      IsFinite (W.ι ≫ pullback.snd f (T.toBase ≫ U.toBase)) ∧
+      AlgebraicGeometry.IsFinite (W.ι ≫ pullback.snd f (T.toBase ≫ U.toBase)) ∧
       {z : W | (W.ι ≫ pullback.snd f (T.toBase ≫ U.toBase)) z = T.point} = {w} ∧
       (W.ι ≫ pullback.fst f (T.toBase ≫ U.toBase)) w = x ∧
       IsIso ((W.ι ≫ pullback.fst f (T.toBase ≫ U.toBase)).residueFieldMap w) := by
   let q := pullback.snd f U.toBase
   obtain ⟨hBfinite, ⟨vB, hBpoint, hBunique⟩, hBrest⟩ :
-      IsFinite (V.ι ≫ pullback.snd q T.toBase) ∧
+      AlgebraicGeometry.IsFinite (V.ι ≫ pullback.snd q T.toBase) ∧
         (∃! v : V, (V.ι ≫ pullback.snd q T.toBase) v = T.point) ∧
         ∀ v : V, (V.ι ≫ pullback.snd q T.toBase) v = T.point →
           (V.ι ≫ pullback.fst q T.toBase) v = y ∧
             IsIso ((V.ι ≫ pullback.fst q T.toBase).residueFieldMap v) := hV
   let eAssoc := pullbackLeftPullbackSndIso f U.toBase T.toBase
   let j := V.ι ≫ eAssoc.hom
-  have : IsOpenImmersion j := inferInstance
+  have : AlgebraicGeometry.IsOpenImmersion j := inferInstance
   let ezero := j.isoOpensRange
   have hAssocSnd : eAssoc.hom ≫ pullback.snd f (T.toBase ≫ U.toBase) =
       pullback.snd q T.toBase :=
@@ -246,7 +248,7 @@ public lemma exists_finite_open_of_isFiniteNeighborhoodAt_pullback_snd (f : X �
   have hAssocFst : eAssoc.hom ≫ pullback.fst f (T.toBase ≫ U.toBase) =
       pullback.fst q T.toBase ≫ pullback.fst f U.toBase :=
     pullbackLeftPullbackSndIso_hom_fst f U.toBase T.toBase
-  have hι : ezero.hom ≫ j.opensRange.ι = V.ι ≫ eAssoc.hom := Scheme.Hom.isoOpensRange_hom_ι j
+  have hι : ezero.hom ≫ j.opensRange.ι = V.ι ≫ eAssoc.hom := AlgebraicGeometry.Scheme.Hom.isoOpensRange_hom_ι j
   have hzeroProj : ezero.hom ≫ j.opensRange.ι ≫ pullback.snd f (T.toBase ≫ U.toBase) =
       V.ι ≫ pullback.snd q T.toBase := by
     rw [reassoc_of% hι, hAssocSnd]
@@ -261,7 +263,7 @@ public lemma exists_finite_open_of_isFiniteNeighborhoodAt_pullback_snd (f : X �
     rw [hxy]
     exact isIso_residueFieldMap_pullback_fst_of_isElementary f s U hU y hyu
   have hold : IsIso ((gOld ≫ pullback.fst f U.toBase).residueFieldMap xB) := by
-    rw [Scheme.residueFieldMap_comp (f := gOld) (g := pullback.fst f U.toBase) (x := xB)]
+    rw [AlgebraicGeometry.Scheme.residueFieldMap_comp (f := gOld) (g := pullback.fst f U.toBase) (x := xB)]
     exact IsIso.comp_isIso' hfirst (hBrest vB hBpoint).2
   obtain ⟨hfin, hsingle, hres⟩ := finite_unique_isIso_residueFieldMap_of_iso ezero hzeroProj
     hzeroFst hBfinite hBpoint hBunique hold
@@ -274,13 +276,13 @@ public lemma exists_finite_open_of_isFiniteNeighborhoodAt_pullback_snd (f : X �
 persists after a further elementary étale neighbourhood `T` of the distinguished point. -/
 public lemma exists_finite_open_comp_of_finite_open (f : X ⟶ S) (s : S) (x : X) (hx : f x = s)
     (U : EtaleNeighborhood S s) (V : (pullback f U.toBase).Opens) (v : V)
-    (hfin : IsFinite (V.ι ≫ pullback.snd f U.toBase))
+    (hfin : AlgebraicGeometry.IsFinite (V.ι ≫ pullback.snd f U.toBase))
     (hsingle : {z : V | (V.ι ≫ pullback.snd f U.toBase) z = U.point} = {v})
     (hxv : (V.ι ≫ pullback.fst f U.toBase) v = x)
     (hres : IsIso ((V.ι ≫ pullback.fst f U.toBase).residueFieldMap v))
     (T : EtaleNeighborhood U.scheme U.point) (hT : T.IsElementary) :
     ∃ (W : (pullback f (T.toBase ≫ U.toBase)).Opens) (w : W),
-      IsFinite (W.ι ≫ pullback.snd f (T.toBase ≫ U.toBase)) ∧
+      AlgebraicGeometry.IsFinite (W.ι ≫ pullback.snd f (T.toBase ≫ U.toBase)) ∧
       {z : W | (W.ι ≫ pullback.snd f (T.toBase ≫ U.toBase)) z = T.point} = {w} ∧
       (W.ι ≫ pullback.fst f (T.toBase ≫ U.toBase)) w = x ∧
       IsIso ((W.ι ≫ pullback.fst f (T.toBase ≫ U.toBase)).residueFieldMap w) := by
@@ -295,12 +297,12 @@ public lemma exists_finite_open_comp_of_finite_open (f : X ⟶ S) (s : S) (x : X
 simultaneously be made finite over an elementary étale neighborhood. -/
 @[stacks 02LL]
 public theorem exists_elementaryEtaleNeighborhood_finite_opens_of_isolated_fiber_points
-    (f : X ⟶ S) [LocallyOfFiniteType f] (s : S) (n : ℕ) (x : Fin n → X) (hx : ∀ i, f (x i) = s)
+    (f : X ⟶ S) [AlgebraicGeometry.LocallyOfFiniteType f] (s : S) (n : ℕ) (x : Fin n → X) (hx : ∀ i, f (x i) = s)
     (hx_isolated : ∀ i, IsIsolatedPoint (f.asFiber (x i))) :
     ∃ (U : EtaleNeighborhood S s) (_ : U.IsElementary)
       (V : Fin n → (pullback f U.toBase).Opens)
       (v : ∀ i, V i),
-      (∀ i, IsFinite ((V i).ι ≫ pullback.snd f U.toBase)) ∧
+      (∀ i, AlgebraicGeometry.IsFinite ((V i).ι ≫ pullback.snd f U.toBase)) ∧
       (∀ i, {y : V i | ((V i).ι ≫ pullback.snd f U.toBase) y = U.point} = {v i}) ∧
       (∀ i, ((V i).ι ≫ pullback.fst f U.toBase) (v i) = x i) ∧
       (∀ i, IsIso (((V i).ι ≫ pullback.fst f U.toBase).residueFieldMap (v i))) := by
@@ -346,3 +348,4 @@ public theorem exists_elementaryEtaleNeighborhood_finite_opens_of_isolated_fiber
 end AlgebraicGeometry
 
 end
+end Stacks

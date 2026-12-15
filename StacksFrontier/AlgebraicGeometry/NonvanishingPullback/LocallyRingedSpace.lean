@@ -47,7 +47,7 @@ the global section of the pullback available in the first place.
 @[expose] public noncomputable section
 
 open AlgebraicGeometry CategoryTheory TopologicalSpace Opposite
-open RingedSpaceModuleAdjunction
+open _root_.Stacks.RingedSpaceModuleAdjunction
 open scoped Stacks.NonvanishingTrivialize
 
 universe u

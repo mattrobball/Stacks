@@ -43,15 +43,17 @@ and the open subscheme constructed here is the largest one on which it holds.
 * [Stacks Project, Tag 0AG8](https://stacks.math.columbia.edu/tag/0AG8)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory TopologicalSpace
+open _root_.CategoryTheory _root_.TopologicalSpace
 
 universe u
 
 namespace AlgebraicGeometry.IdealSheafData
+open scoped _root_.AlgebraicGeometry
 
-variable {X : Scheme.{u}}
+variable {X : AlgebraicGeometry.Scheme.{u}}
 
 /-! ### The principal locus -/
 
@@ -78,7 +80,7 @@ theorem stalk_isPrincipal_of_mem_principalOpen (I : X.IdealSheafData) {x : X}
 /-- **A point at which an ideal sheaf induces a principal ideal of the local ring lies in the
 principal locus**, by [Stacks, Tag 0AG8]: principality spreads from the local ring to an affine
 neighbourhood. -/
-theorem mem_principalOpen_of_stalk_isPrincipal [IsLocallyNoetherian X] (I : X.IdealSheafData)
+theorem mem_principalOpen_of_stalk_isPrincipal [AlgebraicGeometry.IsLocallyNoetherian X] (I : X.IdealSheafData)
     {x : X} (hx : (stalk I x).IsPrincipal) : x ∈ principalOpen I := by
   obtain ⟨U, hxU, hU⟩ :=
     Stacks.Divisors.exists_affineOpens_isPrincipal_of_stalk_isPrincipal I x hx
@@ -86,7 +88,7 @@ theorem mem_principalOpen_of_stalk_isPrincipal [IsLocallyNoetherian X] (I : X.Id
 
 /-- **The principal locus is exactly the set of points at which the ideal sheaf induces a
 principal ideal of the local ring.** -/
-theorem mem_principalOpen_iff_stalk_isPrincipal [IsLocallyNoetherian X] (I : X.IdealSheafData)
+theorem mem_principalOpen_iff_stalk_isPrincipal [AlgebraicGeometry.IsLocallyNoetherian X] (I : X.IdealSheafData)
     (x : X) : x ∈ principalOpen I ↔ (stalk I x).IsPrincipal :=
   ⟨stalk_isPrincipal_of_mem_principalOpen I, mem_principalOpen_of_stalk_isPrincipal I⟩
 
@@ -96,14 +98,14 @@ theorem mem_principalOpen_iff_stalk_isPrincipal [IsLocallyNoetherian X] (I : X.I
 nonzero in every local ring.**  Were its ideal on an affine open to vanish, it would vanish in
 the local ring at the generic point too, because germ maps on an integral scheme are
 injective. -/
-theorem stalk_ne_bot_of_stalk_genericPoint_eq_top [IsIntegral X] (I : X.IdealSheafData)
+theorem stalk_ne_bot_of_stalk_genericPoint_eq_top [AlgebraicGeometry.IsIntegral X] (I : X.IdealSheafData)
     (hI : stalk I (genericPoint X) = ⊤) (x : X) : stalk I x ≠ ⊥ := by
-  obtain ⟨V, hV, hxV, -⟩ := exists_isAffineOpen_mem_and_subset (U := ⊤) (Set.mem_univ x)
+  obtain ⟨V, hV, hxV, -⟩ := AlgebraicGeometry.exists_isAffineOpen_mem_and_subset (U := ⊤) (Set.mem_univ x)
   have hηV : genericPoint X ∈ V :=
     ((genericPoint_spec X).specializes trivial).mem_open V.isOpen hxV
   intro hx
   have hbot : I.ideal ⟨V, hV⟩ = ⊥ :=
-    (Ideal.map_eq_bot_iff_of_injective (germ_injective_of_isIntegral X x hxV)).mp
+    (Ideal.map_eq_bot_iff_of_injective (AlgebraicGeometry.germ_injective_of_isIntegral X x hxV)).mp
       ((stalk_eq_map_germ I x ⟨V, hV⟩ hxV).symm.trans hx)
   refine top_ne_bot (hI.symm.trans ?_)
   rw [stalk_eq_map_germ I (genericPoint X) ⟨V, hV⟩ hηV, hbot, Ideal.map_bot]
@@ -152,11 +154,11 @@ theorem stalk_comap_opensι_eq_maximalIdeal_pow (I : X.IdealSheafData) (U : X.Op
 effective Cartier divisor.**  Its ideal is principal in every local ring of the open subscheme,
 and a generator is a nonzerodivisor: the local rings of an integral scheme are domains, and the
 generator is nonzero because the ideal sheaf is the unit ideal at the generic point. -/
-theorem isEffectiveCartierDivisor_comap_of_le_principalOpen [IsIntegral X]
-    [IsLocallyNoetherian X] (I : X.IdealSheafData) (hI : stalk I (genericPoint X) = ⊤)
-    (U : X.Opens) [IsIntegral U.toScheme] (hU : U ≤ principalOpen I) :
+theorem isEffectiveCartierDivisor_comap_of_le_principalOpen [AlgebraicGeometry.IsIntegral X]
+    [AlgebraicGeometry.IsLocallyNoetherian X] (I : X.IdealSheafData) (hI : stalk I (genericPoint X) = ⊤)
+    (U : X.Opens) [AlgebraicGeometry.IsIntegral U.toScheme] (hU : U ≤ principalOpen I) :
     Stacks.Divisors.IsEffectiveCartierDivisor (I.comap U.ι) := by
-  have : IsLocallyNoetherian U.toScheme := isLocallyNoetherian_of_isOpenImmersion U.ι
+  have : AlgebraicGeometry.IsLocallyNoetherian U.toScheme := AlgebraicGeometry.isLocallyNoetherian_of_isOpenImmersion U.ι
   refine isEffectiveCartierDivisor_of_stalk_regular_principal _ fun y _ => ?_
   obtain ⟨c, hc⟩ :=
     stalk_isPrincipal_of_mem_principalOpen I (x := U.ι.base y) (hU y.property)
@@ -170,3 +172,4 @@ theorem isEffectiveCartierDivisor_comap_of_le_principalOpen [IsIntegral X]
 end AlgebraicGeometry.IdealSheafData
 
 end
+end Stacks

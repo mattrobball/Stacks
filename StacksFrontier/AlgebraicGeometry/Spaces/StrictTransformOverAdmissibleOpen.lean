@@ -50,28 +50,30 @@ scheme-theoretically dense and étale over `A`.
 * [Stacks Project, Tag 0GUW](https://stacks.math.columbia.edu/tag/0GUW)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 /-- Pullbacks of presheaves on `BigFppfOver B S hS`, given directly: instance search for them
 times out under Lean v4.35.0. -/
 instance (priority := high) hasPullbacks_presheaf_StrictTransformOverAdmissibleOpen
-    {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S} :
+    {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S} :
     HasPullbacks ((BigFppfOver B S hS)ᵒᵖ ⥤ Type u) :=
   Limits.functorCategoryHasLimitsOfShape
 
 instance (priority := high) hasPullback_presheaf_StrictTransformOverAdmissibleOpen
-    {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+    {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
     {X Y Z : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (f : X ⟶ Z) (g : Y ⟶ Z) :
     HasLimit (cospan f g) :=
   HasLimitsOfShape.has_limit _
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 variable {A X A' : AlgebraicSpaces B S hS} (f : X ⟶ A) (b : A' ⟶ A)
 
 /-- **The strict transform of a separated morphism is separated.**  The strict transform
@@ -149,7 +151,7 @@ theorem isIso_pullbackSnd_strictTransformPullbackToBlowUp (U : OpenSubspaces B S
   have sq2 : IsPullback (pullback.fst (pullback.snd f.hom b.hom) U'.ι)
       (pullback.snd (pullback.snd f.hom b.hom) U'.ι) (pullback.snd f.hom b.hom) U'.ι :=
     IsPullback.of_hasPullback _ _
-  have sq3 := Subfunctor.isPullback_preimage b.hom U.val
+  have sq3 := CategoryTheory.Subfunctor.isPullback_preimage b.hom U.val
   have sq4 : IsPullback (pullback.fst f.hom U.val.ι) (pullback.snd f.hom U.val.ι) f.hom U.val.ι :=
     IsPullback.of_hasPullback _ _
   have outer := sq2.paste_horiz sq1
@@ -224,7 +226,7 @@ theorem isEtale_fromPreimage_of_isOpenSubspace {V Y : (BigFppfOver B S hS)ᵒᵖ
         (ObjectProperty.homMk φ : (⟨V, hV⟩ : AlgebraicSpaces B S hS) ⟶ ⟨Y, hY⟩) from
       IsPullback.of_map_of_faithful
         (F := ObjectProperty.ι (fun T : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u =>
-          IsAlgebraicSpace B S hS T)) (Subfunctor.isPullback_preimage φ C)).flip hφ
+          IsAlgebraicSpace B S hS T)) (CategoryTheory.Subfunctor.isPullback_preimage φ C)).flip hφ
 
 /-- **Scheme-theoretic closures are all of the space through a dense open.**  Let `W ⊆ V` be
 an open subspace of an algebraic space whose scheme-theoretic closure is all of `V`, and let
@@ -240,7 +242,7 @@ theorem schemeTheoreticClosure_eq_top_of_preimage_open {V : (BigFppfOver B S hS)
     (hY : schemeTheoreticClosure B S hS (Y.preimage W.ι) = ⊤) :
     schemeTheoreticClosure B S hS Y = ⊤ := by
   have hsq : (Y.preimage W.ι).ι ≫ W.ι = Y.fromPreimage W.ι ≫ Y.ι :=
-    (Subfunctor.isPullback_preimage W.ι Y).w.symm
+    (CategoryTheory.Subfunctor.isPullback_preimage W.ι Y).w.symm
   have hle := schemeTheoreticImageSubfunctor_le_preimage B S hS hW.1 hV hsq
   change schemeTheoreticClosure B S hS (Y.preimage W.ι) ≤ _ at hle
   rw [hY] at hle
@@ -278,7 +280,7 @@ theorem isSchemeTheoreticallyDense_preimage_of_isBlowupAlong_of_isSchemeTheoreti
   have hCo : IsOpenSubspace B S hS (W.val.preimage b.hom) :=
     isOpenSubspace_preimage B S hS b.hom W.val A.property A'.property W.property
   have hCet : IsEtale B S hS ((W.val.preimage b.hom).ι ≫ b.hom) := by
-    rw [← (Subfunctor.isPullback_preimage b.hom W.val).w]
+    rw [← (CategoryTheory.Subfunctor.isPullback_preimage b.hom W.val).w]
     have := isIso_fromPreimage_openComplement hb
     exact isEtale_comp B S hS (isEtale_of_isIso B S hS _) (isEtale_ι_of_isOpenSubspace W.property)
   intro V hV φ hφ
@@ -287,7 +289,7 @@ theorem isSchemeTheoreticallyDense_preimage_of_isBlowupAlong_of_isSchemeTheoreti
     isOpenSubspace_preimage B S hS φ C A'.property hV hCo
   refine schemeTheoreticClosure_eq_top_of_preimage_open hV (C.preimage φ) hVC (hCd hV φ hφ) _ ?_
   have hψ : IsEtale B S hS ((C.preimage φ).ι ≫ φ ≫ b.hom) := by
-    rw [← Category.assoc, ← (Subfunctor.isPullback_preimage φ C).w, Category.assoc]
+    rw [← Category.assoc, ← (CategoryTheory.Subfunctor.isPullback_preimage φ C).w, Category.assoc]
     exact isEtale_comp B S hS (isEtale_fromPreimage_of_isOpenSubspace hV A'.property φ hφ C
         hCo) hCet
   have h := hU hVC.1 _ hψ
@@ -316,10 +318,11 @@ theorem isOpenImmersion_strictTransformSpaceToBlowUp (Z : ClosedSubspaces B S hS
     (isOpenSubspace_preimage B S hS b.hom U.val A.property A'.property U.property)
     (isSeparated_strictTransformSpaceToBlowUp f b _ hf) hlft hflat
     (isIso_pullbackSnd_strictTransformSpaceToBlowUp f b Z hb U hUZ hiso)
-    (isQuasiCompact_of_isPullback B S hS (Subfunctor.isPullback_preimage b.hom U.val) hUqc)
+    (isQuasiCompact_of_isPullback B S hS (CategoryTheory.Subfunctor.isPullback_preimage b.hom U.val) hUqc)
     (isSchemeTheoreticallyDense_preimage_of_isBlowupAlong_of_isSchemeTheoreticallyDense b Z hb
       U.val hUd)
 
 end AlgebraicGeometry.Space
 
 end
+end Stacks

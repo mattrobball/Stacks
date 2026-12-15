@@ -34,15 +34,17 @@ scheme of `A` is the ideal sheaf of `𝓝_A`, as an `𝒪_A`-module:
 * [Stacks Project, Tag 01WX](https://stacks.math.columbia.edu/tag/01WX)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite TopologicalSpace RingedSpaceModuleAdjunction
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite _root_.TopologicalSpace RingedSpaceModuleAdjunction
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S} (X : AlgebraicSpaces B S hS)
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S} (X : AlgebraicSpaces B S hS)
   (N : (SheafOfModules.unit (structureRingSheaf B S hS X)).Submodule)
   (hN : IsCartesianOnAffineCharts N.toSheafOfModules) (A : SmallEtale B S hS X.obj)
 
@@ -74,7 +76,7 @@ instance isIso_chartUnitToPushforward : IsIso (chartUnitToPushforward X A) := by
     intro W
     rw [ConcreteCategory.isIso_iff_bijective]
     exact ConcreteCategory.bijective_of_isIso
-      (Scheme.Opens.topIso (X := chartScheme A) W.unop).inv
+      (AlgebraicGeometry.Scheme.Opens.topIso (X := chartScheme A) W.unop).inv
   exact isIso_of_reflects_iso _ (SheafOfModules.forget _ ⋙ PresheafOfModules.toPresheaf _)
 
 /-- The inverse of `AlgebraicGeometry.Space.chartUnitToPushforward` is, on sections, the
@@ -111,7 +113,7 @@ theorem injective_chartRestrictionIdealToUnit_val_app (W : (chartScheme A).Opens
   have h' : openChartTopRingHom B S hS X A W a.val = openChartTopRingHom B S hS X A W b.val :=
     (chartRestrictionIdealToUnit_val_app X N A W a).symm.trans
       (h.trans (chartRestrictionIdealToUnit_val_app X N A W b))
-  exact Subtype.ext ((Scheme.Opens.topIso (X := chartScheme A) W).commRingCatIsoToRingEquiv
+  exact Subtype.ext ((AlgebraicGeometry.Scheme.Opens.topIso (X := chartScheme A) W).commRingCatIsoToRingEquiv
     |>.injective h')
 
 /-- Over an affine open the image of `AlgebraicGeometry.Space.chartRestrictionIdealToUnit` lies in
@@ -183,7 +185,7 @@ instance isIso_chartIdealToNegativeTwist : IsIso (chartIdealToNegativeTwist X N 
       exact ⟨y, rfl⟩
     rw [ideal_idealSheafDataOfChart] at hy
     obtain ⟨a, ha, hay⟩ := (Ideal.mem_map_iff_of_surjective _
-      (Scheme.Opens.topIso (X := chartScheme A) W.val).commRingCatIsoToRingEquiv.surjective).mp hy
+      (AlgebraicGeometry.Scheme.Opens.topIso (X := chartScheme A) W.val).commRingCatIsoToRingEquiv.surjective).mp hy
     exact ⟨⟨a, ha⟩, Stacks.ClosedImmersion.injective_idealSheafι_val_app j W.val
       ((hcomp W.val ⟨a, ha⟩).trans
         ((chartRestrictionIdealToUnit_val_app X N A W.val ⟨a, ha⟩).trans hay))⟩
@@ -204,3 +206,4 @@ end
 end AlgebraicGeometry.Space
 
 end
+end Stacks

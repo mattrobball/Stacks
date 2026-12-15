@@ -53,11 +53,13 @@ schemes, where the compatibility of the family applies.
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace CategoryTheory.Functor
+open scoped _root_.CategoryTheory.Functor
 
 /-- **Conjugating a transported morphism along a composite**: for identifications
 `Uᵢⱼ : Oᵢ ≅ Eᵢⱼ Oⱼ` and transport isomorphisms `Θᵢⱼ : Eᵢⱼ Mⱼ ≅ Mᵢ` compatible with
@@ -81,6 +83,7 @@ theorem conjHom_transport_comp {C₁ C₂ C₃ : Type*} [Category* C₁] [Catego
 end CategoryTheory.Functor
 
 namespace CategoryTheory.Functor
+open scoped _root_.CategoryTheory.Functor
 
 universe w v₁ v₂ u₁ u₂
 
@@ -124,8 +127,9 @@ theorem bijective_map_of_iso_yoneda {A : Type u₁} [Category.{v₁} A] {B : Typ
 end CategoryTheory.Functor
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 section ModuleHom
 
@@ -177,7 +181,7 @@ theorem moduleHomRefine_trivializationModuleHom {a : V ⟶ Z} {b : W ⟶ Z} {c :
         (trivializationModuleHom N r h α) =
       trivializationModuleHom N k hc (trivializationPullback N s hs α) := by
   subst hk hc
-  exact Functor.conjHom_transport_comp _ _ _ _
+  exact CategoryTheory.Functor.conjHom_transport_comp _ _ _ _
     (ModulePushforwardCoherence.structureModulePullbackIso_symm_of_comp s r rfl) _ _ _
     (modulePullbackTriangle_app_symm_comp N r s h hs rfl) α.hom
 
@@ -258,7 +262,7 @@ theorem trivializationPullback_eq_of_compatible {V : BigFppfOver B U.left.obj U.
 /-- **The trivialisations of a quasi-coherent module form an fppf sheaf**, as a presheaf of
 large types on the site of `U`.  A compatible family over a covering sieve descends, together
 with the family of inverses, by Descent, Proposition 023T for quasi-coherent modules. -/
-theorem isSheaf_trivializationsSliceFunctor (hN : N.IsQuasicoherentOnSite) :
+theorem isSheaf_trivializationsSliceFunctor (hN : (SheafOfModules.IsQuasicoherentOnSite N)) :
     Presieve.IsSheaf (BigFppfOver.topology B U.left.obj U.left.property)
       (trivializationsSliceFunctor U N) := by
   intro V R hR x hx
@@ -267,11 +271,11 @@ theorem isSheaf_trivializationsSliceFunctor (hN : N.IsQuasicoherentOnSite) :
         (schemeSpaceFunctor B S hS).map (U.iteratedSliceBackward.obj V).hom =
       (schemeSpaceFunctor B S hS).map (U.iteratedSliceBackward.obj i.1).hom := fun i ↦
     map_iteratedSliceBackward_left_comp_hom U i.2.val
-  have hM : (structureModule ((schemeSpaceFunctor B S hS).obj
-      (U.iteratedSliceBackward.obj V).left)).IsQuasicoherentOnSite :=
+  have hM : (SheafOfModules.IsQuasicoherentOnSite (structureModule ((schemeSpaceFunctor B S hS).obj
+      (U.iteratedSliceBackward.obj V).left))) :=
     isQuasicoherentOnSite_of_isInvertibleModule _ _ (isInvertibleModule_structureModule _)
-  have hP : ((modulePullback B S hS ((schemeSpaceFunctor B S hS).map
-      (U.iteratedSliceBackward.obj V).hom)).obj N).IsQuasicoherentOnSite :=
+  have hP : (SheafOfModules.IsQuasicoherentOnSite ((modulePullback B S hS ((schemeSpaceFunctor B S hS).map
+      (U.iteratedSliceBackward.obj V).hom)).obj N)) :=
     isQuasicoherentOnSite_modulePullback_of_isQuasicoherentOnSite B S hS _ N hN
   have hr : Sieve.generate (Presieve.ofArrows
       (fun i : Σ W : BigFppfOver B U.left.obj U.left.property, {f : W ⟶ V // R f} ↦
@@ -353,7 +357,7 @@ theorem isSheaf_trivializationsSliceFunctor (hN : N.IsQuasicoherentOnSite) :
 /-- **The trivialisations of a quasi-coherent module form an fppf sheaf**, as a presheaf in the
 universe of the site. -/
 theorem isSheaf_trivializationsSitePresheaf_of_isQuasicoherentOnSite
-    (hN : N.IsQuasicoherentOnSite) :
+    (hN : (SheafOfModules.IsQuasicoherentOnSite N)) :
     Presheaf.IsSheaf (BigFppfOver.topology B U.left.obj U.left.property)
       (trivializationsSitePresheaf U N) := by
   rw [isSheaf_iff_isSheaf_of_type]
@@ -379,8 +383,8 @@ theorem exists_iso_yoneda_trivializationsSitePresheaf (U : BigFppfOver B S hS)
     (hN : IsInvertibleModule ((schemeSpaceFunctor B S hS).obj U) N) :
     ∃ (W : BigFppfOver B U.left.obj U.left.property) (_ : trivializationsSitePresheaf U N ≅
         yoneda.obj W),
-      Smooth ((BigFppfOver.toScheme B U.left.obj U.left.property).map (Over.mkIdTerminal.from W)) ∧
-      Surjective ((BigFppfOver.toScheme B U.left.obj U.left.property).map
+      AlgebraicGeometry.Smooth ((BigFppfOver.toScheme B U.left.obj U.left.property).map (Over.mkIdTerminal.from W)) ∧
+      AlgebraicGeometry.Surjective ((BigFppfOver.toScheme B U.left.obj U.left.property).map
           (Over.mkIdTerminal.from W)) ∧
       _root_.AlgebraicGeometry.IsAffineHom
         ((BigFppfOver.toScheme B U.left.obj U.left.property).map (Over.mkIdTerminal.from W)) :=
@@ -417,8 +421,8 @@ theorem exists_universal_trivializationsPresheaf (U : BigFppfOver B S hS)
     ∃ (W : Over U) (τ : (trivializationsPresheaf U N).obj (op W)),
       (∀ T : Over U, Function.Bijective
         (fun k : T ⟶ W ↦ (trivializationsPresheaf U N).map k.op τ)) ∧
-      Smooth ((BigFppfOver.toScheme B S hS).map W.hom) ∧
-      Surjective ((BigFppfOver.toScheme B S hS).map W.hom) := by
+      AlgebraicGeometry.Smooth ((BigFppfOver.toScheme B S hS).map W.hom) ∧
+      AlgebraicGeometry.Surjective ((BigFppfOver.toScheme B S hS).map W.hom) := by
   obtain ⟨W₀, i, hsm, hsu, -⟩ := exists_iso_yoneda_trivializationsSitePresheaf U N hN
   have hterm : Over.mkIdTerminal.from W₀ = Over.homMk W₀.hom (by simp) :=
     Over.mkIdTerminal.hom_ext _ _
@@ -428,9 +432,10 @@ theorem exists_universal_trivializationsPresheaf (U : BigFppfOver B S hS)
     eqToIso (trivializationsSliceFunctor_eq U N).symm ≪≫
       (shrinkSitePresheafIso (trivializationsSliceFunctor U N)).symm ≪≫
       Functor.isoWhiskerRight i uliftFunctor
-  exact ⟨U.iteratedSliceBackward.obj W₀, _, Functor.bijective_map_of_iso_yoneda
+  exact ⟨U.iteratedSliceBackward.obj W₀, _, CategoryTheory.Functor.bijective_map_of_iso_yoneda
     U.iteratedSliceBackward (Over.iteratedSliceEquiv U).symm.fullyFaithfulFunctor
     (U.iteratedSliceForward.obj) (fun T ↦ ((Over.iteratedSliceEquiv U).unitIso.app T).symm)
     (trivializationsPresheaf U N) j, hsm, hsu⟩
 
 end AlgebraicGeometry.Space
+end Stacks

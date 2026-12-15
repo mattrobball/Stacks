@@ -41,7 +41,8 @@ truncation isomorphisms for étale, completion, quotient and localization maps.
 
 @[expose] public noncomputable section
 
-open AlgebraicGeometry CategoryTheory IsLocalRing AssociatedGraded
+namespace Stacks
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.IsLocalRing AssociatedGraded
 
 namespace Deformation.Artin.Approximation
 
@@ -93,7 +94,7 @@ theorem contains_spec_quotient
     (B : AlgebraicGeometry.BigFppfSite.{u}) {R : Type u} [CommRing R]
     (hR : B.Contains (Spec (.of R))) (I : Ideal R) :
     B.Contains (Spec (.of (R ⧸ I))) := by
-  apply Scheme.size_Spec_lt_of_mk_le_max B.aleph0_lt_cutoff
+  apply AlgebraicGeometry.Scheme.size_Spec_lt_of_mk_le_max B.aleph0_lt_cutoff
     B.cutoff_isStrongPrelimit hR
   exact (Cardinal.mk_le_of_surjective (Ideal.Quotient.mk_surjective (I := I))).trans
     (le_max_right _ _)
@@ -105,7 +106,7 @@ def siteObjectHom
     (hR : B.Contains (Spec (.of R))) (hA : B.Contains (Spec (.of A)))
     (fR : Spec (.of R) ⟶ S) (fA : Spec (.of A) ⟶ S)
     (g : Spec (.of R) ⟶ Spec (.of A)) (hg : g ≫ fA = fR) :
-    siteObject B S hS hR fR ⟶ siteObject B S hS hA fA := by
+    AlgebraicGeometry.siteObject B S hS hR fR ⟶ AlgebraicGeometry.siteObject B S hS hA fA := by
   refine Over.homMk (ObjectProperty.homMk (X := B.obj hR) (Y := B.obj hA) g) ?_
   apply ObjectProperty.hom_ext
   exact hg
@@ -796,3 +797,4 @@ theorem exists_truncation_equiv_of_approximating_generators
     (IsLocalRing.map_maximalIdeal_of_surjective φP hφPsurj) eBtruncP (fun _ ↦ rfl) hrelN
 
 end Deformation.Artin.Approximation
+end Stacks

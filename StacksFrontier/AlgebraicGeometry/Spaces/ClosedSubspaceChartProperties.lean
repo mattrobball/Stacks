@@ -26,15 +26,17 @@ it holds for `C ⟶ T` and `φ` is surjective, and conversely `C ⟶ T` has `Q` 
 * [Stacks Project, Tag 03MJ](https://stacks.math.columbia.edu/tag/03MJ)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 variable {P₀ : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} {T U : BigFppfOver B S hS}
     (π : P₀ ⟶ yoneda.obj T) {φ : yoneda.obj U ⟶ P₀} (ψ : U ⟶ T)
@@ -45,16 +47,16 @@ variable {P₀ : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} {T U : BigFppfOver B S h
 
 include hψ hC hWC in
 /-- **The subscheme of the chart inherits the properties of the subspace.** -/
-theorem prop_arrow_comp_of_holdsOnEveryEtaleChart (Q : MorphismProperty Scheme.{u})
+theorem prop_arrow_comp_of_holdsOnEveryEtaleChart (Q : MorphismProperty AlgebraicGeometry.Scheme.{u})
     [Q.RespectsIso]
     (he : (MorphismProperty.presheaf (MorphismProperty.inverseImage
-      (@Etale.{u} : MorphismProperty Scheme.{u}) (BigFppfOver.toScheme B S hS))) φ)
+      (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}) (BigFppfOver.toScheme B S hS))) φ)
     (h : HoldsOnEveryEtaleChart B S hS Q (W.ι ≫ π)) :
     Q (C.arrow ≫ (BigFppfOver.toScheme B S hS).map ψ) := by
   obtain ⟨V, i, e, hei⟩ := exists_presentation B S hS C hC
   obtain ⟨k, hk⟩ := exists_isPullback_yoneda_of_preimage_eq B S hS hWC i e hei
   have : (MorphismProperty.presheaf (MorphismProperty.inverseImage
-      (@Etale.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS))).IsStableUnderBaseChange :=
     MorphismProperty.relative_isStableUnderBaseChange (F := yoneda) _
   have hke := MorphismProperty.of_isPullback hk.flip he
@@ -66,23 +68,23 @@ theorem prop_arrow_comp_of_holdsOnEveryEtaleChart (Q : MorphismProperty Scheme.{
 
 include hψ hC hWC in
 /-- **The subspace inherits the properties of the subscheme of a surjective chart.** -/
-theorem holdsOnEveryEtaleChart_of_prop_arrow_comp (Q : MorphismProperty Scheme.{u})
+theorem holdsOnEveryEtaleChart_of_prop_arrow_comp (Q : MorphismProperty AlgebraicGeometry.Scheme.{u})
     [Q.RespectsIso] (hQ : IsEtaleLocalOnSourceAndTarget Q)
     (hW : IsAlgebraicSpace B S hS W.toFunctor)
     (hs : (MorphismProperty.presheaf (MorphismProperty.inverseImage
-      (@Surjective.{u} : MorphismProperty Scheme.{u}) (BigFppfOver.toScheme B S hS))) φ)
+      (@AlgebraicGeometry.Surjective.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}) (BigFppfOver.toScheme B S hS))) φ)
     (he : (MorphismProperty.presheaf (MorphismProperty.inverseImage
-      (@Etale.{u} : MorphismProperty Scheme.{u}) (BigFppfOver.toScheme B S hS))) φ)
+      (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}) (BigFppfOver.toScheme B S hS))) φ)
     (h : Q (C.arrow ≫ (BigFppfOver.toScheme B S hS).map ψ)) :
     HoldsOnEveryEtaleChart B S hS Q (W.ι ≫ π) := by
   obtain ⟨V, i, e, hei⟩ := exists_presentation B S hS C hC
   obtain ⟨k, hk⟩ := exists_isPullback_yoneda_of_preimage_eq B S hS hWC i e hei
   have : (MorphismProperty.presheaf (MorphismProperty.inverseImage
-      (@Etale.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS))).IsStableUnderBaseChange :=
     MorphismProperty.relative_isStableUnderBaseChange (F := yoneda) _
   have : (MorphismProperty.presheaf (MorphismProperty.inverseImage
-      (@Surjective.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.Surjective.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS))).IsStableUnderBaseChange :=
     MorphismProperty.relative_isStableUnderBaseChange (F := yoneda) _
   have := isMultiplicative_presheaf_etale B S hS
@@ -97,3 +99,4 @@ theorem holdsOnEveryEtaleChart_of_prop_arrow_comp (Q : MorphismProperty Scheme.{
 end AlgebraicGeometry.Space
 
 end
+end Stacks

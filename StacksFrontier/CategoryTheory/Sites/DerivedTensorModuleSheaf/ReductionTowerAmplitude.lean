@@ -42,7 +42,7 @@ universe t t' w v u
 
 namespace Stacks.ModuleSheaf
 
-open AlgebraicGeometry.ProEtale (surjective_adicQuotient_transitionMap)
+open _root_.Stacks.AlgebraicGeometry.ProEtale (surjective_adicQuotient_transitionMap)
 
 attribute [local instance] Sheaf.monoidalCategory Sheaf.symmetricCategory monoidalClosed
   CochainComplex.braidedCategory derivedMonoidal derivedSymmetric

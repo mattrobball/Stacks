@@ -77,7 +77,7 @@ theorem ideal_vanishingIdeal_closure_singleton (x : X) (U : X.affineOpens)
 point.** For a point `x` of a scheme `X`, the ideal that the reduced closed subscheme supported on
 `closure {x}` induces in `𝒪_{X,x}` is `IsLocalRing.maximalIdeal (X.presheaf.stalk x)`. -/
 theorem stalk_vanishingIdeal_closure_singleton (x : X) :
-    IdealSheafData.stalk
+    AlgebraicGeometry.IdealSheafData.stalk
         (Scheme.IdealSheafData.vanishingIdeal (Closeds.closure ({x} : Set X))) x =
       IsLocalRing.maximalIdeal (X.presheaf.stalk x) := by
   obtain ⟨_, ⟨U, hU, rfl⟩, hx, -⟩ :=

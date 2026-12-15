@@ -19,6 +19,7 @@ is used in Step 7 of the proof of [Stacks, Tag 03UG].
 * `CategoryTheory.GrothendieckTopology.Point.moduleInjective_sheafFiber`
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits Opposite
@@ -26,9 +27,10 @@ open CategoryTheory CategoryTheory.Limits Opposite
 universe w v u u'
 
 namespace CategoryTheory.GrothendieckTopology.Point
+open scoped _root_.CategoryTheory.GrothendieckTopology _root_.CategoryTheory.GrothendieckTopology.Point
 
 variable {C : Type u} [Category.{v} C] {J : GrothendieckTopology C} {R : Type u'} [Ring R]
-  [Finite R] [LocallySmall.{max u' w} C] (Φ : Point.{max u' w} J)
+  [Finite R] [LocallySmall.{max u' w} C] (Φ : CategoryTheory.GrothendieckTopology.Point.{max u' w} J)
 
 /-- **The fiber of a presheaf of modules over a finite ring with injective sections is an
 injective module.** -/
@@ -48,8 +50,9 @@ module.** -/
 theorem moduleInjective_sheafFiber (F : Sheaf J (ModuleCat.{max u' w} R))
     (hF : ∀ X, Module.Injective R (F.obj.obj X)) :
     Module.Injective R ((Φ.sheafFiber (A := ModuleCat.{max u' w} R)).obj F) :=
-  Φ.moduleInjective_presheafFiber F.obj hF
+  (Point.moduleInjective_presheafFiber Φ F.obj hF)
 
 end CategoryTheory.GrothendieckTopology.Point
 
 end
+end Stacks

@@ -341,7 +341,7 @@ public instance isIso_overSectionsMap {A : Over S} (g : A ⟶ Y) [IsOpenImmersio
 /-- The map of the Tag 03DS presheaf along `g : A ⟶ B` is the global-sections map of the
 comparison `Stacks.Sites.pullbackCompIso` for `g.left`. -/
 public theorem pullbackSectionsMap_eq_topUnitMap' {A B : Over S} (g : A ⟶ B) :
-    pullbackSectionsMap F g =
+    AlgebraicGeometry.pullbackSectionsMap F g =
       topUnitMap g.left (pullbackCompIso F g.left B.hom A.hom (Over.w g)).hom :=
   pullbackSectionsMap_eq_topUnitMap F g
 
@@ -349,7 +349,7 @@ public theorem pullbackSectionsMap_eq_topUnitMap' {A B : Over S} (g : A ⟶ B) :
 immersion is the restriction map to the open image.** -/
 public theorem pullbackSectionsMap_comp_overSectionsIso {A : Over S} (g : A ⟶ Y)
     [IsOpenImmersion g.left] :
-    pullbackSectionsMap F g ≫
+    AlgebraicGeometry.pullbackSectionsMap F g ≫
         Scheme.Modules.Hom.app (overSectionsIso F Y g).inv (⊤ : A.left.Opens) =
       ((pullback Y.hom).obj F).presheaf.map
         (homOfLE (le_top (a := g.left ''ᵁ (⊤ : A.left.Opens)))).op := by
@@ -363,7 +363,7 @@ public theorem pullbackSectionsMap_comp_overSectionsIso {A : Over S} (g : A ⟶ 
 written as a group of sections of `Y.hom⁺F`. -/
 public theorem pullbackSectionsMap_comp_overSectionsMap {A : Over S} (g : A ⟶ Y)
     [IsOpenImmersion g.left] :
-    pullbackSectionsMap F g ≫ overSectionsMap F Y g =
+    AlgebraicGeometry.pullbackSectionsMap F g ≫ overSectionsMap F Y g =
       ((pullback Y.hom).obj F).presheaf.map
         (homOfLE (le_top (a := g.left ''ᵁ (⊤ : A.left.Opens)))).op :=
   pullbackSectionsMap_comp_overSectionsIso F Y g
@@ -373,7 +373,7 @@ between the two open images.** -/
 public theorem pullbackSectionsMap_comp_overSectionsIso_comp {A B : Over S} (g : A ⟶ Y)
     (k : B ⟶ A) [IsOpenImmersion g.left] [hki : IsOpenImmersion (k ≫ g).left]
     (hle : (k ≫ g).left ''ᵁ (⊤ : B.left.Opens) ≤ g.left ''ᵁ (⊤ : A.left.Opens)) :
-    pullbackSectionsMap F k ≫
+    AlgebraicGeometry.pullbackSectionsMap F k ≫
         Scheme.Modules.Hom.app (overSectionsIso F Y (k ≫ g)).inv (⊤ : B.left.Opens) =
       Scheme.Modules.Hom.app (overSectionsIso F Y g).inv (⊤ : A.left.Opens) ≫
         ((pullback Y.hom).obj F).presheaf.map (homOfLE hle).op := by
@@ -403,7 +403,7 @@ comparisons written as groups of sections of `Y.hom⁺F`. -/
 public theorem pullbackSectionsMap_comp_overSectionsMap_comp {A B : Over S} (g : A ⟶ Y)
     (k : B ⟶ A) [IsOpenImmersion g.left] [IsOpenImmersion (k ≫ g).left]
     (hle : (k ≫ g).left ''ᵁ (⊤ : B.left.Opens) ≤ g.left ''ᵁ (⊤ : A.left.Opens)) :
-    pullbackSectionsMap F k ≫ overSectionsMap F Y (k ≫ g) =
+    AlgebraicGeometry.pullbackSectionsMap F k ≫ overSectionsMap F Y (k ≫ g) =
       overSectionsMap F Y g ≫ ((pullback Y.hom).obj F).presheaf.map (homOfLE hle).op :=
   pullbackSectionsMap_comp_overSectionsIso_comp F Y g k hle
 
@@ -421,12 +421,12 @@ public theorem map_overSectionsMap {A B : Over S} (g : A ⟶ Y) (k : B ⟶ A) (m
     (t : ToType Γ((pullback A.hom).obj F, (⊤ : A.left.Opens))) :
     ((pullback Y.hom).obj F).presheaf.map (homOfLE hVg).op (overSectionsMap F Y g t) =
       ((pullback Y.hom).obj F).presheaf.map (homOfLE hVm).op
-        (overSectionsMap F Y m (pullbackSectionsMap F k t)) := by
+        (overSectionsMap F Y m (AlgebraicGeometry.pullbackSectionsMap F k t)) := by
   subst hm
   have hk : IsOpenImmersion (k.left ≫ g.left) := ‹IsOpenImmersion (k ≫ g).left›
   have hmle : (k ≫ g).left ''ᵁ (⊤ : B.left.Opens) ≤ g.left ''ᵁ (⊤ : A.left.Opens) :=
     image_top_comp_le k.left g.left
-  have h : overSectionsMap F Y (k ≫ g) (pullbackSectionsMap F k t) =
+  have h : overSectionsMap F Y (k ≫ g) (AlgebraicGeometry.pullbackSectionsMap F k t) =
       ((pullback Y.hom).obj F).presheaf.map (homOfLE hmle).op (overSectionsMap F Y g t) :=
     ConcreteCategory.congr_hom
       (pullbackSectionsMap_comp_overSectionsMap_comp F Y g k hmle) t
@@ -464,7 +464,7 @@ public theorem overSections_compatible {A B : Over S} (g₁ : A ⟶ Y) (g₂ : B
     (t₁ : ToType Γ((pullback A.hom).obj F, (⊤ : A.left.Opens)))
     (t₂ : ToType Γ((pullback B.hom).obj F, (⊤ : B.left.Opens)))
     (ht : ∀ (C : Over S) (k₁ : C ⟶ A) (k₂ : C ⟶ B), k₁ ≫ g₁ = k₂ ≫ g₂ →
-      pullbackSectionsMap F k₁ t₁ = pullbackSectionsMap F k₂ t₂) :
+      AlgebraicGeometry.pullbackSectionsMap F k₁ t₁ = AlgebraicGeometry.pullbackSectionsMap F k₂ t₂) :
     ((pullback Y.hom).obj F).presheaf.map
         (Opens.infLELeft (g₁.left ''ᵁ (⊤ : A.left.Opens)) (g₂.left ''ᵁ (⊤ : B.left.Opens))).op
         (overSectionsMap F Y g₁ t₁) =
@@ -484,9 +484,9 @@ public theorem overSections_compatible {A B : Over S} (g₁ : A ⟶ Y) (g₂ : B
 
 /-- The maps of a `AlgebraicGeometry.PullbackSectionsPresheaf`, read through its identifications
 with groups of global sections, as a commuting square. -/
-public theorem objIso_hom_pullbackSectionsMap (P : PullbackSectionsPresheaf S F) {A C : Over S}
+public theorem objIso_hom_pullbackSectionsMap (P : AlgebraicGeometry.PullbackSectionsPresheaf S F) {A C : Over S}
     (k : C ⟶ A) :
-    (P.objIso (op A)).hom ≫ pullbackSectionsMap F k =
+    (P.objIso (op A)).hom ≫ AlgebraicGeometry.pullbackSectionsMap F k =
       P.functor.map k.op ≫ (P.objIso (op C)).hom := by
   rw [Stacks.Sites.PullbackSectionsPresheaf.functor_map _ P k.op]
   simp
@@ -494,7 +494,7 @@ public theorem objIso_hom_pullbackSectionsMap (P : PullbackSectionsPresheaf S F)
 /-- **The Zariski sheaf condition for the presheaf of Tag 03DS**, for a presieve of
 `CategoryTheory.Over S` whose arrows are open immersions of the underlying schemes and are jointly
 surjective. -/
-public theorem isSheafFor_pullbackSections (P : PullbackSectionsPresheaf S F) (R : Presieve Y)
+public theorem isSheafFor_pullbackSections (P : AlgebraicGeometry.PullbackSectionsPresheaf S F) (R : Presieve Y)
     (hoi : ∀ {A : Over S} (g : A ⟶ Y), R g → IsOpenImmersion g.left)
     (hcov : ∀ y : Y.left, ∃ (A : Over S) (g : A ⟶ Y) (_ : R g), y ∈ Set.range g.left.base) :
     Presieve.IsSheafFor (P.functor ⋙ CategoryTheory.forget AddCommGrpCat) R := by
@@ -572,7 +572,7 @@ section Main
 /-- **The Zariski sheaf condition for the presheaf of Tag 03DS**, for the presieves that generate
 the Zariski topology on `CategoryTheory.Over S`. -/
 public theorem isSheafFor_zariski_presieve {S : Scheme.{u}} {F : S.Modules}
-    (P : PullbackSectionsPresheaf S F) {Y : Over S} (R : Presieve Y)
+    (P : AlgebraicGeometry.PullbackSectionsPresheaf S F) {Y : Over S} (R : Presieve Y)
     (hR : R.map (Over.forget S) ∈ Scheme.precoverage @IsOpenImmersion Y.left) :
     Presieve.IsSheafFor (P.functor ⋙ CategoryTheory.forget AddCommGrpCat) R := by
   obtain ⟨hsurj, hoi⟩ := hR
@@ -584,7 +584,7 @@ public theorem isSheafFor_zariski_presieve {S : Scheme.{u}} {F : S.Modules}
 
 /-- **The presheaf of Tag 03DS is a Zariski sheaf on the schemes over `S`.** -/
 public theorem isSheaf_zariskiTopology_over_pullbackSectionsPresheaf {S : Scheme.{u}}
-    {F : S.Modules} (P : PullbackSectionsPresheaf S F) :
+    {F : S.Modules} (P : AlgebraicGeometry.PullbackSectionsPresheaf S F) :
     Presieve.IsSheaf (Scheme.zariskiTopology.{u}.over S)
       (P.functor ⋙ CategoryTheory.forget AddCommGrpCat) :=
   (isSheaf_over_toGrothendieck_iff (Scheme.precoverage @IsOpenImmersion) S _).2
@@ -595,8 +595,8 @@ public theorem isSheaf_zariskiTopology_over_pullbackSectionsPresheaf {S : Scheme
 public theorem isSheaf_zariskiTopology_over_quasiCoherentPresheaf (S : Scheme.{u})
     (F : S.Modules) [F.IsQuasicoherent] :
     Presieve.IsSheaf (Scheme.zariskiTopology.{u}.over S)
-      (quasiCoherentPresheafFunctor S F ⋙ CategoryTheory.forget AddCommGrpCat) :=
-  isSheaf_zariskiTopology_over_pullbackSectionsPresheaf (quasiCoherentPresheaf S F)
+      (AlgebraicGeometry.quasiCoherentPresheafFunctor S F ⋙ CategoryTheory.forget AddCommGrpCat) :=
+  isSheaf_zariskiTopology_over_pullbackSectionsPresheaf (AlgebraicGeometry.quasiCoherentPresheaf S F)
 
 /-- **Tag 03DT with the Zariski half discharged.** The presheaf of Tag 03DS of a quasi-coherent
 module is an fpqc sheaf on the schemes over `S` as soon as it satisfies the sheaf condition for a
@@ -605,10 +605,10 @@ public theorem isSheaf_fpqcTopology_over_quasiCoherentPresheaf_of_affine (S : Sc
     (F : S.Modules) [F.IsQuasicoherent]
     (haff : ∀ {R' S' : CommRingCat.{u}} (φ : R' ⟶ S'), Flat (Spec.map φ) →
       Surjective (Spec.map φ) → ∀ f : Spec R' ⟶ S, Presieve.IsSheafFor
-        (quasiCoherentPresheafFunctor S F ⋙ CategoryTheory.forget AddCommGrpCat)
+        (AlgebraicGeometry.quasiCoherentPresheafFunctor S F ⋙ CategoryTheory.forget AddCommGrpCat)
         ((Sieve.overEquiv (Over.mk f)).symm
           (Sieve.generate (Presieve.singleton (Spec.map φ)))).arrows) :
-    Presheaf.IsSheaf (Scheme.fpqcTopology.{u}.over S) (quasiCoherentPresheafFunctor S F) :=
+    Presheaf.IsSheaf (Scheme.fpqcTopology.{u}.over S) (AlgebraicGeometry.quasiCoherentPresheafFunctor S F) :=
   isSheaf_fpqcTopology_over_quasiCoherentPresheaf_of_zariski_of_affine S F
     (isSheaf_zariskiTopology_over_quasiCoherentPresheaf S F) haff
 
@@ -620,10 +620,10 @@ public theorem isSheaf_fpqcTopology_over_quasiCoherentPresheaf_of_affine_base (S
     (haff : ∀ {R' S' : CommRingCat.{u}} (φ : R' ⟶ S'), Flat (Spec.map φ) →
       Surjective (Spec.map φ) → ∀ (F' : (Spec R').Modules) [F'.IsQuasicoherent],
         Presieve.IsSheafFor
-          (quasiCoherentPresheafFunctor (Spec R') F' ⋙ CategoryTheory.forget AddCommGrpCat)
+          (AlgebraicGeometry.quasiCoherentPresheafFunctor (Spec R') F' ⋙ CategoryTheory.forget AddCommGrpCat)
           ((Sieve.overEquiv (Over.mk (𝟙 (Spec R')) : Over (Spec R'))).symm
             (Sieve.generate (Presieve.singleton (Spec.map φ)))).arrows) :
-    Presheaf.IsSheaf (Scheme.fpqcTopology.{u}.over S) (quasiCoherentPresheafFunctor S F) :=
+    Presheaf.IsSheaf (Scheme.fpqcTopology.{u}.over S) (AlgebraicGeometry.quasiCoherentPresheafFunctor S F) :=
   isSheaf_fpqcTopology_over_quasiCoherentPresheaf_of_zariski_of_affine_base S F
     (isSheaf_zariskiTopology_over_quasiCoherentPresheaf S F) haff
 

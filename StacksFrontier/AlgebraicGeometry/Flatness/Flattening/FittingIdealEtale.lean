@@ -52,9 +52,10 @@ assumption, so the statement is given in the stronger form.
 
 @[expose] public section
 
+namespace Stacks
 universe u v
 
-open scoped TensorProduct
+open scoped _root_.TensorProduct
 
 /-- The quotient of a finitely presented ring by a finitely generated ideal is
 finitely presented. -/
@@ -465,3 +466,4 @@ theorem exists_ideal_map_eq_mul_after_localization
   simp only [JC, JL, Ideal.map_mul, Ideal.map_map] at heq
   rw [hbase, hcancelB] at heq
   simpa [I] using heq
+end Stacks

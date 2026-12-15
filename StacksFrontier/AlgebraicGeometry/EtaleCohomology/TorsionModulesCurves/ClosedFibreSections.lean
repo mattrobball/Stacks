@@ -83,7 +83,7 @@ variable (k : Type u) [Field k] {X : Scheme.{u}} (T : Set X)
 /-- The component `Spec k` of `Z = ∐_{z ∈ T} Spec k`, as an object of the small étale site of
 `Z`, in the shape in which the restriction functor along the component inclusion produces it. -/
 abbrev pointEtaleObj (z : T) : (pointsScheme k T).Etale :=
-  (Scheme.Etale.smallEtaleCompose
+  (AlgebraicGeometry.Scheme.Etale.smallEtaleCompose
       (Sigma.ι (fun _ : T ↦ Spec (CommRingCat.of k)) z)).obj
     (Scheme.Etale.mk (𝟙 (Spec (CommRingCat.of k))))
 
@@ -102,7 +102,7 @@ def isLimitFanPointSections
     (A : Sheaf (pointsScheme k T).smallEtaleTopology (ModuleCat.{max (u + 1) r} Λ)) :
     IsLimit (Fan.mk (A.obj.obj (op (Scheme.Etale.mk (𝟙 (pointsScheme k T)))))
       fun z : T ↦ A.obj.map (pointEtaleπ k T z).op) :=
-  Scheme.Etale.isLimitFanSectionsOfIsoSigma A (pointEtaleπ k T) (Iso.refl _)
+  AlgebraicGeometry.Scheme.Etale.isLimitFanSectionsOfIsoSigma A (pointEtaleπ k T) (Iso.refl _)
     (fun z ↦ by
       change Sigma.ι (fun _ : T ↦ Spec (CommRingCat.of k)) z ≫ 𝟙 (pointsScheme k T) =
         Sigma.ι (fun _ : T ↦ Spec (CommRingCat.of k)) z
@@ -123,7 +123,7 @@ end Fan
 
 section Constructible
 
-variable (B : BigEtaleSite.{u}) (𝔛 : B.Scheme) (k : Type u) [Field k] [IsAlgClosed k]
+variable (B : AlgebraicGeometry.BigEtaleSite.{u}) (𝔛 : B.Scheme) (k : Type u) [Field k] [IsAlgClosed k]
   (T : Set 𝔛.obj) (e : ∀ z : T, 𝔛.obj.residueField z.val ≅ CommRingCat.of k)
   (Λ : Type r) [CommRing Λ]
   (ℱ : Sheaf 𝔛.obj.smallEtaleTopology (ModuleCat.{max (u + 1) r} Λ))
@@ -132,7 +132,7 @@ variable (B : BigEtaleSite.{u}) (𝔛 : B.Scheme) (k : Type u) [Field k] [IsAlgC
 finite `Λ`-module**: they are the stalk of the sheaf at the geometric point of `X` that the
 component is. -/
 theorem finite_sections_pointEtaleObj
-    (hℱ : IsConstructibleEtaleSiteModuleSheaf B 𝔛 Λ ℱ) (z : T) :
+    (hℱ : AlgebraicGeometry.IsConstructibleEtaleSiteModuleSheaf B 𝔛 Λ ℱ) (z : T) :
     Module.Finite Λ
       (((Stacks.EtaleCohomology.etaleModuleInverseImage.{u, r} Λ
           (pointsSchemeHom k T e)).obj ℱ).obj.obj (op (pointEtaleObj k T z))) := by
@@ -142,14 +142,14 @@ theorem finite_sections_pointEtaleObj
     with hA
   -- the stalk of `ℱ` at the geometric point which the component is, is finite
   have h9 : Module.Finite Λ
-      (((Scheme.pointSmallEtale (pointHom k T e z)).ulift.{max (u + 1) r}.sheafFiber
+      (((CategoryTheory.GrothendieckTopology.Point.ulift.{max (u + 1) r} (Scheme.pointSmallEtale (pointHom k T e z))).sheafFiber
         (A := ModuleCat.{max (u + 1) r} Λ)).obj ℱ) :=
-    finite_sheafFiber_ulift_of_isConstructibleEtaleSiteModuleSheaf B 𝔛 Λ ℱ hℱ
+    AlgebraicGeometry.finite_sheafFiber_ulift_of_isConstructibleEtaleSiteModuleSheaf B 𝔛 Λ ℱ hℱ
       { residueField := k, hom := pointHom k T e z }
   rw [← ι_pointsSchemeHom k T e z] at h9
   -- move the stalk across the inverse image along `i`
   have h7 : Module.Finite Λ
-      (((Scheme.pointSmallEtale ι).ulift.{max (u + 1) r}.sheafFiber
+      (((CategoryTheory.GrothendieckTopology.Point.ulift.{max (u + 1) r} (Scheme.pointSmallEtale ι)).sheafFiber
         (A := ModuleCat.{max (u + 1) r} Λ)).obj A) :=
     have := h9
     Module.Finite.equiv
@@ -158,7 +158,7 @@ theorem finite_sections_pointEtaleObj
   rw [show ι = 𝟙 (Spec (CommRingCat.of k)) ≫ ι from (Category.id_comp ι).symm] at h7
   -- move the stalk across the inverse image along the component inclusion
   have h5 : Module.Finite Λ
-      (((Scheme.pointSmallEtale (𝟙 (Spec (CommRingCat.of k)))).ulift.{max (u + 1) r}.sheafFiber
+      (((CategoryTheory.GrothendieckTopology.Point.ulift.{max (u + 1) r} (Scheme.pointSmallEtale (𝟙 (Spec (CommRingCat.of k))))).sheafFiber
         (A := ModuleCat.{max (u + 1) r} Λ)).obj
           ((Stacks.EtaleCohomology.etaleModuleInverseImage.{u, r}
             Λ ι).obj A)) :=
@@ -168,12 +168,12 @@ theorem finite_sections_pointEtaleObj
         Λ ι (𝟙 (Spec (CommRingCat.of k)))).app A).toLinearEquiv.symm
   -- the inverse image along an étale morphism is restriction
   have h4 : Module.Finite Λ
-      (((Scheme.pointSmallEtale (𝟙 (Spec (CommRingCat.of k)))).ulift.{max (u + 1) r}.sheafFiber
+      (((CategoryTheory.GrothendieckTopology.Point.ulift.{max (u + 1) r} (Scheme.pointSmallEtale (𝟙 (Spec (CommRingCat.of k))))).sheafFiber
         (A := ModuleCat.{max (u + 1) r} Λ)).obj
           ((Stacks.EtaleCohomology.etaleModuleRestriction.{u, r} Λ ι).obj A)) :=
     have := h5
     Module.Finite.equiv
-      ((((Scheme.pointSmallEtale (𝟙 (Spec (CommRingCat.of k)))).ulift.{max (u + 1) r}.sheafFiber
+      ((((CategoryTheory.GrothendieckTopology.Point.ulift.{max (u + 1) r} (Scheme.pointSmallEtale (𝟙 (Spec (CommRingCat.of k))))).sheafFiber
         (A := ModuleCat.{max (u + 1) r} Λ))).mapIso
         ((Stacks.EtaleCohomology.etaleModuleInverseImageRestrictionIso.{u, r}
           Λ ι).app A)).toLinearEquiv
@@ -200,7 +200,7 @@ include hT hcl in
 `Λ`-module.** It is the module of global sections on `Z`, which is the product over the finitely
 many points of the stalks of the constructible sheaf there. -/
 theorem finite_moduleEtaleCohomology_zero_pointsDirectImage
-    (hℱ : IsConstructibleEtaleSiteModuleSheaf B 𝔛 Λ ℱ) :
+    (hℱ : AlgebraicGeometry.IsConstructibleEtaleSiteModuleSheaf B 𝔛 Λ ℱ) :
     Module.Finite Λ
       ((moduleEtaleCohomology.{u, r, r} Λ 𝔛.obj 0).obj
         ((Stacks.EtaleCohomology.etaleModuleDirectImage.{u, r} Λ

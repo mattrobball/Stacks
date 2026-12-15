@@ -83,15 +83,17 @@ for sheafification.
 * [Stacks Project, Tag 03DN](https://stacks.math.columbia.edu/tag/03DN)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {X Y : AlgebraicSpaces B S hS}
 
 /-- Postcomposition of étale charts with an étale morphism `f : Y ⟶ X` of algebraic spaces,
@@ -117,8 +119,8 @@ across the slice equivalence
 theorem hasGlobalPresentation_over_postcomp_iff (f : Y ⟶ X) (hf : IsEtale B S hS f.hom)
     (M : Modules.{u, u} B S hS X.obj X.property)
     (V : (smallEtaleRingedSite B S hS Y.obj Y.property).C) :
-    (((etaleModulePullback B S hS f hf).obj M).over V).HasGlobalPresentation ↔
-      (M.over ((ringedSitePostcomp B S hS f hf).obj V)).HasGlobalPresentation := by
+    (SheafOfModules.HasGlobalPresentation (((etaleModulePullback B S hS f hf).obj M).over V)) ↔
+      (SheafOfModules.HasGlobalPresentation (M.over ((ringedSitePostcomp B S hS f hf).obj V))) := by
   let E : Over V ≌ Over ((ringedSitePostcomp B S hS f hf).obj V) :=
     SmallEtale.postcompOverEquivalence B S hS f hf V
   have hc1 : E.functor.IsContinuous ((smallEtaleRingedSite B S hS Y.obj Y.property).J.over V)
@@ -207,8 +209,8 @@ algebraic spaces surjective on points is. -/
 private theorem isQuasicoherentOnSite_of_etaleModulePullback (f : Y ⟶ X)
     (hf : IsEtale B S hS f.hom) (hsurj : IsSurjective B S hS f.hom)
     (M : Modules.{u, u} B S hS X.obj X.property)
-    (hN : ((etaleModulePullback B S hS f hf).obj M).IsQuasicoherentOnSite) :
-    M.IsQuasicoherentOnSite := by
+    (hN : (SheafOfModules.IsQuasicoherentOnSite ((etaleModulePullback B S hS f hf).obj M))) :
+    (SheafOfModules.IsQuasicoherentOnSite M) := by
   obtain ⟨V₀, hV₀⟩ := exists_surjective_smallEtale_chart B S hS Y.obj Y.property
   have hcovU₀ : (smallEtaleRingedSite B S hS X.obj X.property).J.CoversTop
       (fun _ : PUnit.{u + 2} => (ringedSitePostcomp B S hS f hf).obj V₀) :=
@@ -216,8 +218,8 @@ private theorem isQuasicoherentOnSite_of_etaleModulePullback (f : Y ⟶ X)
       ((smallEtalePostcomp B S hS f hf).obj V₀)
       (isSurjective_smallEtalePostcomp_obj_hom B S hS f hf hsurj V₀ hV₀)
   refine (Stacks.SheafOfModules.isQuasicoherentOnSite_iff_exists_cover_hasGlobalPresentation
-    M).2 ⟨{Z : (smallEtaleRingedSite B S hS X.obj X.property).C // (M.over
-        Z).HasGlobalPresentation},
+    M).2 ⟨{Z : (smallEtaleRingedSite B S hS X.obj X.property).C // (SheafOfModules.HasGlobalPresentation (M.over
+        Z))},
       fun z => z.val, fun W => ?_, fun z => z.property⟩
   refine (smallEtaleRingedSite B S hS X.obj X.property).J.transitive (hcovU₀ W) _
     fun W' g hg => ?_
@@ -229,7 +231,7 @@ private theorem isQuasicoherentOnSite_of_etaleModulePullback (f : Y ⟶ X)
   have hle : Sieve.functorPushforward (ringedSitePostcomp B S hS f hf)
       (Sieve.ofArrows W₁ g₁) ≤
       Sieve.ofObjects (fun z : {Z : (smallEtaleRingedSite B S hS X.obj X.property).C //
-        (M.over Z).HasGlobalPresentation} => z.val)
+        (SheafOfModules.HasGlobalPresentation (M.over Z))} => z.val)
         ((ringedSitePostcomp B S hS f hf).obj
           ((SmallEtale.postcompOverInverse B S hS f hf V₀).obj (Over.mk a)).left) := by
     rintro T p ⟨Z₀, p₀, q, hp₀, rfl⟩
@@ -259,8 +261,8 @@ of the charts of `Y`, which carry global presentations by hypothesis. -/
 @[stacks 03M0 "(1) iff (2)"]
 theorem isQuasicoherentOnSite_etaleModulePullback_iff (f : Y ⟶ X) (hf : IsEtale B S hS f.hom)
     (hsurj : IsSurjective B S hS f.hom) (M : Modules.{u, u} B S hS X.obj X.property) :
-    M.IsQuasicoherentOnSite ↔
-      ((etaleModulePullback B S hS f hf).obj M).IsQuasicoherentOnSite := by
+    (SheafOfModules.IsQuasicoherentOnSite M) ↔
+      (SheafOfModules.IsQuasicoherentOnSite ((etaleModulePullback B S hS f hf).obj M)) := by
   refine ⟨fun hM => ?_, isQuasicoherentOnSite_of_etaleModulePullback B S hS f hf hsurj M⟩
   refine ⟨fun V => ?_⟩
   obtain ⟨I, Z, h, hcov, hpres⟩ :=
@@ -298,10 +300,10 @@ morphism, the identity included. -/
 @[stacks 03M0 "(1) iff (2), existential form"]
 theorem isQuasicoherentOnSite_iff_exists_etale_surjective
     (M : Modules.{u, u} B S hS X.obj X.property) :
-    M.IsQuasicoherentOnSite ↔
+    (SheafOfModules.IsQuasicoherentOnSite M) ↔
       ∃ (Z : AlgebraicSpaces B S hS) (f : Z ⟶ X) (hf : IsEtale B S hS f.hom),
         IsSurjective B S hS f.hom ∧
-          ((etaleModulePullback B S hS f hf).obj M).IsQuasicoherentOnSite := by
+          (SheafOfModules.IsQuasicoherentOnSite ((etaleModulePullback B S hS f hf).obj M)) := by
   have hidE : IsEtale B S hS (𝟙 X.obj) := fun _ _ hφ => by simpa using hφ
   have hidS : IsSurjective B S hS (𝟙 X.obj) := by
     rw [IsSurjective, pointsMap_id]
@@ -314,3 +316,4 @@ theorem isQuasicoherentOnSite_iff_exists_etale_surjective
 end AlgebraicGeometry.Space
 
 end
+end Stacks

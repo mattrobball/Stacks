@@ -19,13 +19,15 @@ coherent modules.
   surject onto `Q`, given the hypothesis on coherent submodules only.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 namespace CohenMacaulayCurveSituation
 
@@ -37,16 +39,16 @@ is asked only of coherent submodules of `F`: if `F'` is a coherent submodule of 
 `F` maps injectively to `Q`, then `H¹(X, F')` vanishes. -/
 public theorem isZero_firstCohomology_of_mono_of_supp_dim_le_zero_of_isCoherent
     {ω F F' Q : S.X.Modules}
-    (hωq : ω.IsQuasicoherent) (hF'c : F'.IsCoherent)
+    (hωq : ω.IsQuasicoherent) (hF'c : (Root.SheafOfModules.IsCoherent F'))
     (hdual : S.FirstCohomologyDuality ω)
     (hone : Module.finrank S.k (cohomologyOverField S.k S.f ω 1) = 1)
     (α : ω ⟶ F) (β : F ⟶ Q) (hαβ : α ≫ β = 0) (hex : (ShortComplex.mk α β hαβ).Exact)
     (ι : F' ⟶ F) [Mono ι] (α' : ω ⟶ F') (hα'ι : α' ≫ ι = α) (hne : ι ≫ β ≠ 0)
     (hQdim : topologicalKrullDim (SheafOfModules.supp Q) ≤ 0)
-    (hnosub : ∀ (M : S.X.Modules) (u : M ⟶ F), M.IsCoherent → Mono u → Mono (u ≫ β) →
+    (hnosub : ∀ (M : S.X.Modules) (u : M ⟶ F), (Root.SheafOfModules.IsCoherent M) → Mono u → Mono (u ≫ β) →
       IsZero M) :
     IsZero (cohomologyOverField S.k S.f F' 1) := by
-  have : IsLocallyNoetherian S.X := LocallyOfFiniteType.isLocallyNoetherian S.f
+  have : AlgebraicGeometry.IsLocallyNoetherian S.X := AlgebraicGeometry.LocallyOfFiniteType.isLocallyNoetherian S.f
   have := hωq
   have := hF'c
   have hF'q : F'.IsQuasicoherent :=
@@ -56,9 +58,11 @@ public theorem isZero_firstCohomology_of_mono_of_supp_dim_le_zero_of_isCoherent
   have hjmono : Mono (cokernel.desc α' (ι ≫ β) hα'β) :=
     mono_cokernel_desc_of_exact α β hαβ hex ι α' hα'ι hα'β
   have hπj : cokernel.π α' ≫ cokernel.desc α' (ι ≫ β) hα'β = ι ≫ β := cokernel.π_desc _ _ _
-  have hCc : (cokernel α').IsCoherent :=
-    Stacks.AlgebraicGeometry.CoherentOfFiniteType.isCoherent_of_epi_of_isQuasicoherent hF'c
-      (cokernel.π α')
+  have hCq := @Stacks.AlgebraicGeometry.QuasicoherentColimits.isQuasicoherent_cokernel
+    S.X ω F' α' hωq hF'q
+  have hCc : (Root.SheafOfModules.IsCoherent (cokernel α')) :=
+    @Stacks.AlgebraicGeometry.CoherentOfFiniteType.isCoherent_of_epi_of_isQuasicoherent
+      S.X inferInstance F' (cokernel α') hCq hF'c (cokernel.π α') inferInstance
   have hCdim : topologicalKrullDim (SheafOfModules.supp (cokernel α')) ≤ 0 :=
     topologicalKrullDim_supp_le_zero_of_mono (cokernel.desc α' (ι ≫ β) hα'β) hjmono hQdim
   rcases isZero_firstCohomology_or_iso_biprod hωq hF'q hdual S.secondCohomologyVanishing hone α'
@@ -92,13 +96,13 @@ public theorem epi_globalSectionsHom_comp_of_isCoherent {ω F Q : S.X.Modules}
     (hex : (ShortComplex.mk α β hαβ).Exact) [Epi β]
     (hQdim : topologicalKrullDim (SheafOfModules.supp Q) ≤ 0)
     (htwo : 2 ≤ Module.finrank S.k (cohomologyOverField S.k S.f Q 0))
-    (hnosub : ∀ (M : S.X.Modules) (u : M ⟶ F), M.IsCoherent → Mono u → Mono (u ≫ β) →
+    (hnosub : ∀ (M : S.X.Modules) (u : M ⟶ F), (Root.SheafOfModules.IsCoherent M) → Mono u → Mono (u ≫ β) →
       IsZero M) :
     Epi (globalSectionsHom F ≫ β) := by
-  have : IsLocallyNoetherian S.X := LocallyOfFiniteType.isLocallyNoetherian S.f
-  have hFc : F.IsCoherent :=
+  have : AlgebraicGeometry.IsLocallyNoetherian S.X := AlgebraicGeometry.LocallyOfFiniteType.isLocallyNoetherian S.f
+  have hFc : (Root.SheafOfModules.IsCoherent F) :=
     Stacks.AlgebraicGeometry.CoherentOfFiniteType.isCoherent_of_isQuasicoherent_of_isFiniteType F
-  have hQc : Q.IsCoherent :=
+  have hQc : (Root.SheafOfModules.IsCoherent Q) :=
     Stacks.AlgebraicGeometry.CoherentOfFiniteType.isCoherent_of_epi_of_isQuasicoherent hFc β
   have hγ0 : globalSectionsHom F ≫ (β ≫ cokernel.π (globalSectionsHom F ≫ β)) = 0 := by
     rw [← Category.assoc, cokernel.condition]
@@ -114,12 +118,22 @@ public theorem epi_globalSectionsHom_comp_of_isCoherent {ω F Q : S.X.Modules}
     intro h
     refine globalSectionsHom_comp_ne_zero S.secondCohomologyVanishing hone α β hαβ hex htwo ?_
     rw [← hev, Category.assoc, h, comp_zero]
-  have hCc : (cokernel (globalSectionsHom F ≫ β)).IsCoherent :=
-    Stacks.AlgebraicGeometry.CoherentOfFiniteType.isCoherent_of_epi_of_isQuasicoherent hQc
-      (cokernel.π (globalSectionsHom F ≫ β))
-  have hF'c : (kernel (β ≫ cokernel.π (globalSectionsHom F ≫ β))).IsCoherent :=
-    Stacks.AlgebraicGeometry.CoherentOfFiniteType.isCoherent_of_mono_of_isQuasicoherent hFc
-      (kernel.ι (β ≫ cokernel.π (globalSectionsHom F ≫ β)))
+  have hCq := @Stacks.AlgebraicGeometry.QuasicoherentColimits.isQuasicoherent_cokernel
+    S.X (globalSectionsFree F) Q (globalSectionsHom F ≫ β)
+    (isQuasicoherent_globalSectionsFree F) hQq
+  have hπepi : Epi (cokernel.π (globalSectionsHom F ≫ β)) :=
+    @CategoryTheory.epi_of_epi S.X.Modules _ F Q _ β _ hepiδ
+  have hCc : (Root.SheafOfModules.IsCoherent (cokernel (globalSectionsHom F ≫ β))) :=
+    @Stacks.AlgebraicGeometry.CoherentOfFiniteType.isCoherent_of_epi_of_isQuasicoherent
+      S.X inferInstance Q _ hCq hQc (cokernel.π (globalSectionsHom F ≫ β)) hπepi
+  have hF'q := @Stacks.AlgebraicGeometry.QcohLimits.isQuasicoherent_kernel
+    S.X F _ (β ≫ cokernel.π (globalSectionsHom F ≫ β)) hFq hCq
+  have hιmono : Mono (kernel.ι (β ≫ cokernel.π (globalSectionsHom F ≫ β))) :=
+    inferInstance
+  have hF'c : (Root.SheafOfModules.IsCoherent (kernel (β ≫ cokernel.π (globalSectionsHom F ≫ β)))) :=
+    @Stacks.AlgebraicGeometry.CoherentOfFiniteType.isCoherent_of_mono_of_isQuasicoherent
+      S.X inferInstance _ F hF'q hFc (kernel.ι (β ≫ cokernel.π (globalSectionsHom F ≫ β)))
+      hιmono
   have hF'1 : IsZero (cohomologyOverField S.k S.f
       (kernel (β ≫ cokernel.π (globalSectionsHom F ≫ β))) 1) :=
     isZero_firstCohomology_of_mono_of_supp_dim_le_zero_of_isCoherent hωq hF'c hdual hone α β hαβ hex
@@ -129,7 +143,7 @@ public theorem epi_globalSectionsHom_comp_of_isCoherent {ω F Q : S.X.Modules}
     surjective_cohomologyOverFieldMap_g_of_isZero
       (T := ShortComplex.mk (kernel.ι (β ≫ cokernel.π (globalSectionsHom F ≫ β)))
         (β ≫ cokernel.π (globalSectionsHom F ≫ β)) (kernel.condition _))
-      (ShortComplex.shortExact_mk_kernel_ι _) 0 hF'1
+      (CategoryTheory.ShortComplex.shortExact_mk_kernel_ι _) 0 hF'1
   have hzero0 : ∀ a, cohomologyOverFieldMap S.k S.f
       (β ≫ cokernel.π (globalSectionsHom F ≫ β)) 0 a = 0 := fun a =>
     cohomologyOverFieldMap_zero_eq_zero_of_globalSectionsHom_comp S.f _ hγ0 a
@@ -151,3 +165,4 @@ end CohenMacaulayCurveSituation
 end AlgebraicGeometry
 
 end
+end Stacks

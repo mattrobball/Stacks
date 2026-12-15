@@ -95,6 +95,7 @@ extension need not be Galois; it is when `κ_A` is perfect.
 
 @[expose] public section
 
+namespace Stacks
 universe u v
 
 open scoped Pointwise
@@ -118,6 +119,7 @@ add_to_stacks 09EC "The inertia group as the kernel of the residue-algebra actio
   Ideal.Quotient.ker_stabilizerHom
 
 namespace IsDiscreteValuationRing
+open scoped _root_.IsDiscreteValuationRing
 
 /-- Two maximal ideals of an integral extension of a local ring lie over the same ideal. -/
 private theorem under_eq_of_isMaximal {A B : Type*} [CommRing A] [IsLocalRing A] [CommRing B]
@@ -1033,3 +1035,4 @@ theorem exists_uniformizerRatioMap_to_rootsOfUnity
   exact ⟨θ, θunit, hθunit, fun σ ↦ by rfl⟩
 
 end IsDiscreteValuationRing
+end Stacks

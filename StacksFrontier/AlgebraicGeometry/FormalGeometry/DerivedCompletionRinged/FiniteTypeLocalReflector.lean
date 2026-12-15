@@ -110,13 +110,15 @@ written out, or an `exact`.
 * [Stacks Project, Tag 099F](https://stacks.math.columbia.edu/tag/099F)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.RingedSite
+open scoped _root_.AlgebraicGeometry
 
 section Section
 
@@ -132,8 +134,8 @@ cover: a section over `U` is a global section there. It is the companion of
 `AlgebraicGeometry.RingedSite.globalSectionOver`, which restricts a global section of `𝒪`
 instead. -/
 def globalSectionOfSection (a : X.O.obj.obj (op U)) :
-    Presheaf.globalSections ((X.over U).O.obj ⋙ forget CommRingCat.{u}) :=
-  (Presheaf.globalSectionsEquivSections _).symm
+    CategoryTheory.Presheaf.globalSections ((X.over U).O.obj ⋙ forget CommRingCat.{u}) :=
+  (CategoryTheory.Presheaf.globalSectionsEquivSections _).symm
     { val := fun V => (X.O.obj.map V.unop.hom.op).hom a
       property := fun {V W} b => by
         change (X.O.obj.map b.unop.left.op).hom ((X.O.obj.map V.unop.hom.op).hom a) = _
@@ -145,8 +147,8 @@ def globalSectionOfSection (a : X.O.obj.obj (op U)) :
 theorem globalSectionVal_globalSectionOfSection (a : X.O.obj.obj (op U)) (V : (Over U)ᵒᵖ) :
     globalSectionVal (globalSectionOfSection X U a) V =
       (X.O.obj.map V.unop.hom.op).hom a := by
-  change (Presheaf.globalSectionsEquivSections _
-    ((Presheaf.globalSectionsEquivSections _).symm _)).val V = _
+  change (CategoryTheory.Presheaf.globalSectionsEquivSections _
+    ((CategoryTheory.Presheaf.globalSectionsEquivSections _).symm _)).val V = _
   rw [Equiv.apply_symm_apply]
 
 /-- **A section of `𝒪` which is an explicit finite linear combination of the restrictions
@@ -155,7 +157,7 @@ theorem globalSectionVal_globalSectionOfSection (a : X.O.obj.obj (op U)) (V : (O
 ambient ring written out for the same reason: neither it nor the module is then inferred from the
 surrounding goal. -/
 theorem mem_span_restrictGlobalSections_of_sum {r : ℕ}
-    (f : Fin r → Presheaf.globalSections (X.O.obj ⋙ forget CommRingCat.{u})) (V : X.Cᵒᵖ)
+    (f : Fin r → CategoryTheory.Presheaf.globalSections (X.O.obj ⋙ forget CommRingCat.{u})) (V : X.Cᵒᵖ)
     {x : ((Stacks.SheafOfModules.Tensor.ringSheaf X.O)).obj.obj V}
     (c : Fin r → ((Stacks.SheafOfModules.Tensor.ringSheaf X.O)).obj.obj V)
     (hc : ∑ i, c i • restrictGlobalSections X f V i = x) :
@@ -334,3 +336,4 @@ end Reflector
 end AlgebraicGeometry.RingedSite
 
 end
+end Stacks

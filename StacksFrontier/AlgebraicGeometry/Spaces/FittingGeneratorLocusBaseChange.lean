@@ -104,15 +104,17 @@ whole tag is registered; this clause carries no tag of its own.
 * [Stacks Project, Tag 03DX](https://stacks.math.columbia.edu/tag/03DX)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory Opposite
+open _root_.CategoryTheory Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-! ### Factoring through the subspace cut out by a set of points -/
 
@@ -173,13 +175,13 @@ theorem exists_mem_mem_basicOpen_of_map_eq_top (f : X ⟶ Y)
       (IsLocalRing.maximalIdeal ((chartScheme d.U).presheaf.stalk z)),
       Ideal.IsPrime.comap _, fun t ht ↦ ?_⟩
     exact (IsLocalRing.mem_maximalIdeal _).2
-      (mem_nonunits_iff.2 fun hu ↦ ht ((Scheme.mem_basicOpen_top _ _ z).2 hu))
+      (mem_nonunits_iff.2 fun hu ↦ ht ((AlgebraicGeometry.Scheme.mem_basicOpen_top _ _ z).2 hu))
   have hKq : K ≤ Ideal.comap (chartDiagramRestrict B S hS f d) q := by
     intro a ha
     refine hqmem _ ?_
     have hpre : (chartScheme d.U).basicOpen (chartDiagramRestrict B S hS f d a) =
         (BigFppfOver.toScheme B S hS).map d.g ⁻¹ᵁ (chartScheme d.V).basicOpen a :=
-      (Scheme.preimage_basicOpen_top ((BigFppfOver.toScheme B S hS).map d.g) a).symm
+      (AlgebraicGeometry.Scheme.preimage_basicOpen_top ((BigFppfOver.toScheme B S hS).map d.g) a).symm
     rw [hpre]
     exact hcon a ha
   have hone : (1 : chartRing B S hS X.obj X.property d.U) ∈
@@ -220,7 +222,7 @@ private theorem chartSchemeToPoints_mem_range_openChart (U : SmallEtale B S hS F
     chartSchemeToPoints B S hS F U z ∈ Set.range (pointsMap B S hS
       (yoneda.obj ((SmallEtale.toOver B S hS F).obj (openChart B S hS F U O)))
       (openChart B S hS F U O).obj.hom) := by
-  obtain ⟨w, hw⟩ := (Scheme.Opens.range_ι O).ge hz
+  obtain ⟨w, hw⟩ := (AlgebraicGeometry.Scheme.Opens.range_ι O).ge hz
   have hmem := chartSchemeToPoints_mem_range B S hS (openChart B S hS F U O) w
   rw [← chartSchemeToPoints_map B S hS F (openChartInclusion B S hS F U O) w,
     toScheme_map_toOver_map_openChartInclusion] at hmem
@@ -238,8 +240,8 @@ scheme. -/
 theorem exists_affine_chartDiagram_at_chartPoint (f : X ⟶ Y) (U₀ : SmallEtale B S hS X.obj)
     (z₀ : chartScheme U₀) :
     ∃ (d : ChartDiagram B S hS X.obj Y.obj f.hom) (k : d.U ⟶ U₀) (z : chartScheme d.U),
-      IsAffine ((SmallEtale.toOver B S hS X.obj ⋙ BigFppfOver.toScheme B S hS).obj d.U) ∧
-        IsAffine ((SmallEtale.toOver B S hS Y.obj ⋙ BigFppfOver.toScheme B S hS).obj d.V) ∧
+      AlgebraicGeometry.IsAffine ((SmallEtale.toOver B S hS X.obj ⋙ BigFppfOver.toScheme B S hS).obj d.U) ∧
+        AlgebraicGeometry.IsAffine ((SmallEtale.toOver B S hS Y.obj ⋙ BigFppfOver.toScheme B S hS).obj d.V) ∧
           (BigFppfOver.toScheme B S hS).map ((SmallEtale.toOver B S hS X.obj).map k) z = z₀ := by
   obtain ⟨W, g, hgarr, hz₀⟩ :=
     (SmallEtale.mem_topology_iff_exists_mem_range B S hS X.obj _).1
@@ -256,7 +258,7 @@ theorem exists_affine_chartDiagram_at_chartPoint (f : X ⟶ Y) (U₀ : SmallEtal
 
 section BaseChange
 
-variable (G : Modules.{u, u} B S hS Y.obj Y.property) (hGqc : G.IsQuasicoherentOnSite)
+variable (G : Modules.{u, u} B S hS Y.obj Y.property) (hGqc : (SheafOfModules.IsQuasicoherentOnSite G))
     (hGft : SheafOfModules.IsFiniteTypeOnSite G)
 
 include hGqc hGft
@@ -278,7 +280,7 @@ theorem mem_idealUnitLocus_fittingIdeal_of_mem_idealUnitLocus_modulePullback (f 
     pointsMap B S hS X.obj f.hom x ∈
       idealUnitLocus B S hS Y (fittingIdeal B S hS Y.obj Y.property G r) := by
   have hfinG := module_finite_sections_of_isFiniteTypeOnSite G hGqc hGft
-  have hpbqc : ((modulePullback B S hS f).obj G).IsQuasicoherentOnSite :=
+  have hpbqc : (SheafOfModules.IsQuasicoherentOnSite ((modulePullback B S hS f).obj G)) :=
     isQuasicoherentOnSite_modulePullback_of_isQuasicoherentOnSite B S hS f G hGqc
   have hfinP := module_finite_sections_of_isFiniteTypeOnSite _ hpbqc
     (isFiniteTypeOnSite_modulePullback B S hS f G hGft)
@@ -339,7 +341,7 @@ theorem mem_idealUnitLocus_fittingIdeal_modulePullback_of_mem_idealUnitLocus (f 
   have hfinG := module_finite_sections_of_isFiniteTypeOnSite G hGqc hGft
   have hcartG : IsCartesianOnAffineCharts G :=
     isCartesianOnAffineCharts_of_isQuasicoherentOnSite B S hS Y.obj Y.property G hGqc
-  have hpbqc : ((modulePullback B S hS f).obj G).IsQuasicoherentOnSite :=
+  have hpbqc : (SheafOfModules.IsQuasicoherentOnSite ((modulePullback B S hS f).obj G)) :=
     isQuasicoherentOnSite_modulePullback_of_isQuasicoherentOnSite B S hS f G hGqc
   have hfinP := module_finite_sections_of_isFiniteTypeOnSite _ hpbqc
     (isFiniteTypeOnSite_modulePullback B S hS f G hGft)
@@ -369,9 +371,9 @@ theorem mem_idealUnitLocus_fittingIdeal_modulePullback_of_mem_idealUnitLocus (f 
     TopologicalSpace.Opens.isBasis_iff_nbhd.mp (chartScheme d.U).isBasis_affineOpens
       (show z ∈ (BigFppfOver.toScheme B S hS).map d.g ⁻¹ᵁ P.val from hvP)
   set d' := d.restrictOpens O P.val hOle
-  have hd'Uaff : IsAffine ((SmallEtale.toOver B S hS X.obj ⋙
+  have hd'Uaff : AlgebraicGeometry.IsAffine ((SmallEtale.toOver B S hS X.obj ⋙
       BigFppfOver.toScheme B S hS).obj d'.U) := hOaff
-  have hd'Vaff : IsAffine ((SmallEtale.toOver B S hS Y.obj ⋙
+  have hd'Vaff : AlgebraicGeometry.IsAffine ((SmallEtale.toOver B S hS Y.obj ⋙
       BigFppfOver.toScheme B S hS).obj d'.V) := P.property
   let := hfinG d'.V hd'Vaff
   let := hfinP d'.U hd'Uaff
@@ -428,19 +430,19 @@ the unit locus of the Fitting ideal sheaf, by
 base change of that locus is
 `AlgebraicGeometry.Space.idealUnitLocus_fittingIdeal_modulePullback`. -/
 theorem existsUnique_lift_openComplement_iff_forall_exists_fin_span
-    (G : Modules.{u, u} B S hS Y.obj Y.property) (hGqc : G.IsQuasicoherentOnSite)
+    (G : Modules.{u, u} B S hS Y.obj Y.property) (hGqc : (SheafOfModules.IsQuasicoherentOnSite G))
     (hGft : SheafOfModules.IsFiniteTypeOnSite G) (Z : ℕ → ClosedSubspaces B S hS Y.obj)
     (hZ : ∀ r, definingIdealSheaf B S hS Y (Z r) = fittingIdeal B S hS Y.obj Y.property G r)
     (r : ℕ) (f : X ⟶ Y) :
     (∀ x : points B S hS X.obj, ∃ (U : SmallEtale B S hS X.obj)
         (s : Fin r → ((modulePullback B S hS f).obj G).val.obj (op U)),
-        IsAffine ((SmallEtale.toOver B S hS X.obj ⋙ BigFppfOver.toScheme B S hS).obj U) ∧
+        AlgebraicGeometry.IsAffine ((SmallEtale.toOver B S hS X.obj ⋙ BigFppfOver.toScheme B S hS).obj U) ∧
           Submodule.span (chartRing B S hS X.obj X.property U) (Set.range s) = ⊤ ∧
           x ∈ Set.range (pointsMap B S hS
             (yoneda.obj ((SmallEtale.toOver B S hS X.obj).obj U)) U.obj.hom)) ↔
       ∃! g : X.obj ⟶ (openComplement B S hS (Z r).val).toFunctor,
         g ≫ (openComplement B S hS (Z r).val).ι = f.hom := by
-  have hpbqc : ((modulePullback B S hS f).obj G).IsQuasicoherentOnSite :=
+  have hpbqc : (SheafOfModules.IsQuasicoherentOnSite ((modulePullback B S hS f).obj G)) :=
     isQuasicoherentOnSite_modulePullback_of_isQuasicoherentOnSite B S hS f G hGqc
   have hfinP := module_finite_sections_of_isFiniteTypeOnSite _ hpbqc
     (isFiniteTypeOnSite_modulePullback B S hS f G hGft)
@@ -458,3 +460,4 @@ theorem existsUnique_lift_openComplement_iff_forall_exists_fin_span
 end AlgebraicGeometry.Space
 
 end
+end Stacks

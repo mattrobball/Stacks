@@ -64,6 +64,7 @@ public import StacksFrontier.RingTheory.Smooth.Normal
 public import StacksFrontier.RingTheory.WeaklyEtale.Descent
 public import StacksFrontier.RingTheory.WeaklyEtale.Flat
 
+namespace Stacks
 @[expose] public section
 
 /-!
@@ -98,9 +99,9 @@ strict henselizations of both `A` and `Â`.
 
 universe u v w x y
 
-open Topology
-open IsLocalRing
-open scoped TensorProduct
+open _root_.Topology
+open _root_.IsLocalRing
+open scoped _root_.TensorProduct
 
 /-- For a finite algebra `S` over a Noetherian local ring `A`, the ring `S ⊗[A] Â` is reduced if
 and only if the localization of `S` at every maximal ideal is analytically unramified. -/
@@ -172,7 +173,7 @@ private theorem isNagataRing_of_geometricallyReduced_formalFibers
     (isReduced_tensor_completion_of_formalFibers hA) q
 
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 /-- Geometrically normal fibres remain normal after arbitrary base change. -/
 private theorem isNormalRing_fiber_tensorProduct
@@ -341,10 +342,10 @@ private theorem encard_minimalPrimes_eq_of_normalization_of_residueFieldEquiv
 private theorem isNormalRing_tensorProduct_henselization
     (R N C : Type u) [CommRing R] [IsLocalRing R] [CommRing N] [Algebra R N]
     [CommRing C] [IsLocalRing C] [Algebra R C]
-    (L : Type v) [Field L] [Algebra (ResidueField R) L] [IsHenselization R L C]
+    (L : Type v) [Field L] [Algebra (ResidueField R) L] [Stacks.IsLocalRing.IsHenselization R L C]
     (hN : IsNormalRing N) : IsNormalRing (N ⊗[R] C) :=
   isNormalRing_tensorProduct_of_ind_etale N hN
-    (IsHenselization.ind_etale_of_universe_le.{u, v, u} (R := R) (L := L) (Rh := C))
+    (Stacks.IsLocalRing.IsHenselization.ind_etale_of_universe_le.{u, v, u} (R := R) (L := L) (Rh := C))
 
 /-- Normality of a base change followed by a henselization. -/
 @[ega "IV 18.6.9" "(i), special case"]
@@ -352,7 +353,7 @@ private theorem isNormalRing_tensorProduct_henselization_tower
     (R B N C : Type u) [CommRing R] [CommRing B] [IsLocalRing B]
     [CommRing N] [CommRing C] [IsLocalRing C]
     [Algebra R B] [Algebra R N] [Algebra B C] [Algebra R C] [IsScalarTower R B C]
-    (L : Type v) [Field L] [Algebra (ResidueField B) L] [IsHenselization B L C]
+    (L : Type v) [Field L] [Algebra (ResidueField B) L] [Stacks.IsLocalRing.IsHenselization B L C]
     (hN : IsNormalRing (N ⊗[R] B)) : IsNormalRing (N ⊗[R] C) :=
   IsNormalRing.congr (tensorTensorRingEquiv R B C N)
     (isNormalRing_tensorProduct_henselization B (B ⊗[R] N) C L
@@ -379,9 +380,9 @@ private theorem isNormalRing_normalization_tensorProduct_completion
 
 private noncomputable def residueFieldAlgEquiv_henselization
     (R C : Type u) [CommRing R] [IsLocalRing R] [CommRing C] [IsLocalRing C]
-    [Algebra R C] [IsHenselization R (ResidueField R) C] :
+    [Algebra R C] [Stacks.IsLocalRing.IsHenselization R (ResidueField R) C] :
     ResidueField R ≃ₐ[R] ResidueField C := by
-  let h := IsHenselization.exists_residueFieldEquiv
+  let h := Stacks.IsLocalRing.IsHenselization.exists_residueFieldEquiv
     (R := R) (L := ResidueField R) (Rh := C)
   refine AlgEquiv.ofCommutes h.choose fun r => ?_
   rw [IsScalarTower.algebraMap_apply R C (ResidueField C)]
@@ -402,7 +403,7 @@ private theorem nonempty_residueFieldAlgEquiv_strictHenselizations
     [CommRing D] [IsLocalRing D] [Algebra B D] [Algebra R D] [IsScalarTower R B D]
     (L : Type v) [Field L] [Algebra (ResidueField R) L] [IsSepClosure (ResidueField R) L]
     (M : Type w) [Field M] [Algebra (ResidueField B) M] [IsSepClosure (ResidueField B) M]
-    [IsHenselization R L C] [IsHenselization B M D]
+    [Stacks.IsLocalRing.IsHenselization R L C] [Stacks.IsLocalRing.IsHenselization B M D]
     (e : ResidueField R ≃ₐ[R] ResidueField B) :
     Nonempty (ResidueField C ≃ₐ[R] ResidueField D) := by
   let : Algebra (ResidueField R) (ResidueField B) := e.toRingHom.toAlgebra
@@ -418,8 +419,8 @@ private theorem nonempty_residueFieldAlgEquiv_strictHenselizations
     ⟨IsSepClosure.sep_closed (ResidueField B),
       Algebra.IsSeparable.trans (ResidueField R) (ResidueField B) M⟩
   let E := IsSepClosure.equiv (ResidueField R) L M
-  obtain ⟨eC, heC⟩ := IsHenselization.exists_residueFieldEquiv (R := R) (L := L) (Rh := C)
-  obtain ⟨eD, heD⟩ := IsHenselization.exists_residueFieldEquiv (R := B) (L := M) (Rh := D)
+  obtain ⟨eC, heC⟩ := Stacks.IsLocalRing.IsHenselization.exists_residueFieldEquiv (R := R) (L := L) (Rh := C)
+  obtain ⟨eD, heD⟩ := Stacks.IsLocalRing.IsHenselization.exists_residueFieldEquiv (R := B) (L := M) (Rh := D)
   refine ⟨AlgEquiv.ofCommutes (eC.symm.trans (E.toRingEquiv.trans eD)) ?_⟩
   intro r
   change eD (E (eC.symm (residue C (algebraMap R C r)))) =
@@ -444,20 +445,20 @@ ordinary and geometric branch counts agree with those of its completion. -/
 theorem isNagataRing_and_numberOfBranches_and_numberOfGeometricBranches_eq_adicCompletion
     (A Ah AhatH Ash AhatSh : Type u) [CommRing A] [IsNoetherianRing A] [IsLocalRing A]
     [CommRing Ah] [IsLocalRing Ah] [Algebra A Ah]
-    [IsHenselization A (ResidueField A) Ah]
+    [Stacks.IsLocalRing.IsHenselization A (ResidueField A) Ah]
     [CommRing AhatH] [IsLocalRing AhatH]
     [Algebra (AdicCompletion (maximalIdeal A) A) AhatH]
-    [IsHenselization (AdicCompletion (maximalIdeal A) A)
+    [Stacks.IsLocalRing.IsHenselization (AdicCompletion (maximalIdeal A) A)
       (ResidueField (AdicCompletion (maximalIdeal A) A)) AhatH]
     (ksep : Type v) [Field ksep] [Algebra (ResidueField A) ksep]
     [IsSepClosure (ResidueField A) ksep]
-    [CommRing Ash] [IsLocalRing Ash] [Algebra A Ash] [IsHenselization A ksep Ash]
+    [CommRing Ash] [IsLocalRing Ash] [Algebra A Ash] [Stacks.IsLocalRing.IsHenselization A ksep Ash]
     (khatsep : Type w) [Field khatsep]
     [Algebra (ResidueField (AdicCompletion (maximalIdeal A) A)) khatsep]
     [IsSepClosure (ResidueField (AdicCompletion (maximalIdeal A) A)) khatsep]
     [CommRing AhatSh] [IsLocalRing AhatSh]
     [Algebra (AdicCompletion (maximalIdeal A) A) AhatSh]
-    [IsHenselization (AdicCompletion (maximalIdeal A) A) khatsep AhatSh]
+    [Stacks.IsLocalRing.IsHenselization (AdicCompletion (maximalIdeal A) A) khatsep AhatSh]
     (hformal : ∀ q : PrimeSpectrum A,
       Algebra.IsGeometricallyNormal q.asIdeal.ResidueField
         (q.asIdeal.Fiber (AdicCompletion (maximalIdeal A) A))) :
@@ -478,10 +479,10 @@ theorem isNagataRing_and_numberOfBranches_and_numberOfGeometricBranches_eq_adicC
   let : IsScalarTower A B AhatH := IsScalarTower.of_algebraMap_eq' rfl
   let : Algebra A AhatSh := ((algebraMap B AhatSh).comp (algebraMap A B)).toAlgebra
   let : IsScalarTower A B AhatSh := IsScalarTower.of_algebraMap_eq' rfl
-  let : HenselianLocalRing Ah := IsHenselization.henselian (R := A) (L := ResidueField A)
-  let : HenselianLocalRing Ash := IsHenselization.henselian (R := A) (L := ksep)
-  let : HenselianLocalRing AhatH := IsHenselization.henselian (R := B) (L := ResidueField B)
-  let : HenselianLocalRing AhatSh := IsHenselization.henselian (R := B) (L := khatsep)
+  let : HenselianLocalRing Ah := Stacks.IsLocalRing.IsHenselization.henselian (R := A) (L := ResidueField A)
+  let : HenselianLocalRing Ash := Stacks.IsLocalRing.IsHenselization.henselian (R := A) (L := ksep)
+  let : HenselianLocalRing AhatH := Stacks.IsLocalRing.IsHenselization.henselian (R := B) (L := ResidueField B)
+  let : HenselianLocalRing AhatSh := Stacks.IsLocalRing.IsHenselization.henselian (R := B) (L := khatsep)
   let : Module.Flat A Ah := flat_of_isHenselization (L := ResidueField A)
   let : Module.Flat A Ash := flat_of_isHenselization (L := ksep)
   let : Module.Flat B AhatH := flat_of_isHenselization (L := ResidueField B)
@@ -506,3 +507,4 @@ theorem isNagataRing_and_numberOfBranches_and_numberOfGeometricBranches_eq_adicC
       (isNormalRing_tensorProduct_henselization_tower A B N AhatSh khatsep hNB) e
 
 end
+end Stacks

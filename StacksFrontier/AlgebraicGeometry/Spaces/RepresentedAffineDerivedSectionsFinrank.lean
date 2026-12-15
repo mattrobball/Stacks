@@ -61,6 +61,7 @@ statements and proofs.
 * [Stacks Project, Tag 08EX](https://stacks.math.columbia.edu/tag/08EX)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.additive_representedAffineSections
 attribute [local instance] AlgebraicGeometry.Space.isRightDerivedFunctor_derivedModulePushforward
 attribute [local instance] AlgebraicGeometry.Space.modulePushforward_additive
@@ -72,16 +73,17 @@ attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsL
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] hasProductsOfShape_nat_modules_ringUniverse
   enoughInjectives_modules_ringUniverse isGrothendieckAbelian_modules_ringUniverse
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 section Unit
 
@@ -135,7 +137,7 @@ theorem finrank_globalSections_free (Y : AlgebraicSpaces B S hS)
   simp
 
 /-- Dimensions do not change when the ring is replaced by an isomorphic one. -/
-theorem _root_.ModuleCat.finrank_restrictScalars_ringEquiv {k K : Type*} [CommRing k] [CommRing K]
+theorem _root_.Stacks.ModuleCat.finrank_restrictScalars_ringEquiv {k K : Type*} [CommRing k] [CommRing K]
     (e : k ≃+* K) (N : ModuleCat K) :
     Module.finrank k ((ModuleCat.restrictScalars e.toRingHom).obj N) = Module.finrank K N :=
   congrArg Cardinal.toNat
@@ -149,10 +151,10 @@ quasi-coherent module on the algebraic space `U` represents whose module of sect
 same dimension over the ring of global functions: `P` is the associated module of
 `Γ(U, P) ≅ R^d`, that is the free module of rank `d`. -/
 theorem finrank_globalSections_eq_finrank_representedAffineSections
-    (U : BigFppfOver B S hS) [IsAffine ((BigFppfOver.toScheme B S hS).obj U)]
+    (U : BigFppfOver B S hS) [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj U)]
     (hU : IsField Γ((BigFppfOver.toScheme B S hS).obj U, ⊤))
     (P : Modules.{u, u} B S hS (yoneda.obj U) (isAlgebraicSpace_yoneda B S hS U))
-    (hP : P.IsQuasicoherentOnSite)
+    (hP : (SheafOfModules.IsQuasicoherentOnSite P))
     (hfin : Module.Finite Γ((BigFppfOver.toScheme B S hS).obj U, ⊤)
       ((representedAffineSections B S hS U).obj P)) :
     Module.finrank (RingCat.sectionsSubring
@@ -197,11 +199,11 @@ quasi-separated `f : X ⟶ U` and a quasi-coherent `N`, if `Hⁱ(RΓ(U, Rf_*N[0]
 dimensional then its dimension is that of `Hⁱ(X, N)` read over `k` through `f` and the identity
 chart of `U`. -/
 theorem finrank_homology_representedAffineDerivedSections_derivedModulePushforward
-    {U : BigFppfOver B S hS} [IsAffine ((BigFppfOver.toScheme B S hS).obj U)]
+    {U : BigFppfOver B S hS} [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj U)]
     (hU : IsField Γ((BigFppfOver.toScheme B S hS).obj U, ⊤))
     {X : AlgebraicSpaces B S hS} (f : X ⟶ schemeSpace U)
     (hfqc : IsQuasiCompact B S hS f.hom) (hfqs : IsQuasiSeparated B S hS f.hom)
-    (N : Modules.{u, u} B S hS X.obj X.property) [N.IsQuasicoherentOnSite] (i : ℕ) :
+    (N : Modules.{u, u} B S hS X.obj X.property) [(SheafOfModules.IsQuasicoherentOnSite N)] (i : ℕ) :
     letI := HasDerivedCategory.standard (Modules.{u, u} B S hS X.obj X.property)
     letI := HasDerivedCategory.standard (Modules.{u, u} B S hS (yoneda.obj U)
       (isAlgebraicSpace_yoneda B S hS U))
@@ -258,10 +260,10 @@ theorem finrank_homology_representedAffineDerivedSections_derivedModulePushforwa
 
 /-- **The derived sections of `Rf_*(N[0])` vanish in negative degrees** over an affine base. -/
 theorem isZero_homology_representedAffineDerivedSections_derivedModulePushforward_of_neg
-    {U : BigFppfOver B S hS} [IsAffine ((BigFppfOver.toScheme B S hS).obj U)]
+    {U : BigFppfOver B S hS} [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj U)]
     {X : AlgebraicSpaces B S hS} (f : X ⟶ schemeSpace U)
     (hfqc : IsQuasiCompact B S hS f.hom) (hfqs : IsQuasiSeparated B S hS f.hom)
-    (N : Modules.{u, u} B S hS X.obj X.property) [N.IsQuasicoherentOnSite] {i : ℤ} (hi : i < 0) :
+    (N : Modules.{u, u} B S hS X.obj X.property) [(SheafOfModules.IsQuasicoherentOnSite N)] {i : ℤ} (hi : i < 0) :
     letI := HasDerivedCategory.standard (Modules.{u, u} B S hS X.obj X.property)
     letI := HasDerivedCategory.standard (Modules.{u, u} B S hS (yoneda.obj U)
       (isAlgebraicSpace_yoneda B S hS U))
@@ -294,3 +296,5 @@ theorem isZero_homology_representedAffineDerivedSections_derivedModulePushforwar
     (representedAffineDerivedSectionsHomologyIso B S hS U E hE i)
 
 end AlgebraicGeometry.Space
+end
+end Stacks

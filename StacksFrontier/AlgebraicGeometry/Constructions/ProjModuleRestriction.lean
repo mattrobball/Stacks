@@ -60,6 +60,7 @@ scalars transported along the two ring maps of the preceding module.
 
 @[expose] public section
 
+namespace Stacks
 universe u v w
 
 open DirectSum
@@ -188,6 +189,7 @@ public theorem degreeZeroMap_unique (P : GradedModuleRestrictionMaps 𝒜 𝒨 f
 end GradedModuleRestrictionMaps
 
 namespace ProjectiveSpectrum
+open scoped _root_.ProjectiveSpectrum
 
 variable {S : Type u} {M : Type v} {σ : Type w} {τ : Type*}
   [CommRing S] [AddCommGroup M] [Module S M]
@@ -557,3 +559,4 @@ public theorem isLocalizedModule_degreeZeroMap (f g : S) (d e : ℕ) (hd : 0 < d
       LocalizedModule.mk_smul_mk, hxdk, LocalizedModule.zero_mk]
 
 end ProjectiveSpectrum
+end Stacks

@@ -27,8 +27,8 @@ every `q ≥ 1`. Through the Kummer ladder
 -/
 
 attribute [local instance high]
-  AlgebraicGeometry.Scheme.hasSheafify_smallEtaleTopology
-  AlgebraicGeometry.Scheme.wEqualsLocallyBijective_smallEtaleTopology
+  Stacks.AlgebraicGeometry.Scheme.hasSheafify_smallEtaleTopology
+  Stacks.AlgebraicGeometry.Scheme.wEqualsLocallyBijective_smallEtaleTopology
 
 @[expose] public noncomputable section
 
@@ -37,7 +37,7 @@ open CategoryTheory CategoryTheory.Limits Opposite AlgebraicGeometry Topological
 universe u v w
 
 /-- **Transport of a comparison modulo `ℓ` along isomorphisms.** -/
-theorem AddMonoidHom.nsmul_comparison_of_addEquiv {A B A' B' : Type*} [AddCommGroup A]
+theorem _root_.Stacks.AddMonoidHom.nsmul_comparison_of_addEquiv {A B A' B' : Type*} [AddCommGroup A]
     [AddCommGroup B] [AddCommGroup A'] [AddCommGroup B'] (ℓ : ℕ) (e : A ≃+ B) (e' : A' ≃+ B')
     (f : A →+ A') (g : B →+ B') (hfg : ∀ a, e' (f a) = g (e a))
     (hg : (∀ b z', ℓ • z' = g b → ∃ z, ℓ • z = b) ∧ (∀ b', ∃ b z', b' = g b + ℓ • z')) :
@@ -141,7 +141,7 @@ attribute [local instance] isGrothendieckAbelian_sheaf_smallEtale_objectUniverse
 /-- On an affine smooth curve over an algebraically closed field, `H¹(𝐆_m)` is `ℓ`-divisible for
 `ℓ` invertible in the field. -/
 private theorem exists_nsmul_eq_sheafH_one_multiplicativeSheaf {K : Type u} [Field K]
-    [IsAlgClosed K] {Z : Scheme.{u}} (g : Z ⟶ Spec (.of K)) [IsCurve K g] [Smooth g] [IsAffine Z]
+    [IsAlgClosed K] {Z : Scheme.{u}} (g : Z ⟶ Spec (.of K)) [AlgebraicGeometry.IsCurve K g] [Smooth g] [IsAffine Z]
     {ℓ : ℕ} (hℓ0 : ℓ ≠ 0) (hℓ : IsUnit (ℓ : K))
     (c : Sheaf.H.{u + 1} (multiplicativeSheaf.{u, u + 1} Z) 1) : ∃ d, ℓ • d = c :=
   (sheafH_one_multiplicativeSheaf_of_classGroup g hℓ0
@@ -151,7 +151,7 @@ private theorem exists_nsmul_eq_sheafH_one_multiplicativeSheaf {K : Type u} [Fie
 section Affine
 
 variable {k : Type u} [Field k] [IsAlgClosed k] {X : Scheme.{u}} (g : X ⟶ Spec (.of k))
-  [IsCurve k g] [Smooth g] (k' : Type u) [Field k'] [Algebra k k'] [IsAlgClosed k']
+  [AlgebraicGeometry.IsCurve k g] [Smooth g] (k' : Type u) [Field k'] [Algebra k k'] [IsAlgClosed k']
 
 /-- **Restriction of `μ_ℓ`-cohomology to `X_{k'}` is bijective in every positive degree** for a
 smooth affine curve `X` over an algebraically closed field `k`, `ℓ ∈ k^*`, and an algebraically
@@ -166,12 +166,12 @@ theorem bijective_rootsOfUnityRestriction_scalarExtension_of_isAffine [IsAffine 
     have h := hℓ.map (algebraMap k k')
     rwa [map_natCast] at h
   obtain ⟨-, Y, qY, j, hj, hjq, hcq, hproj, -, hsq, -, -⟩ :=
-    exists_smooth_isProjectiveMorphism_compactification_of_perfectField k g
-      (isRegular_of_smooth_over_field g)
+    AlgebraicGeometry.exists_smooth_isProjectiveMorphism_compactification_of_perfectField k g
+      (AlgebraicGeometry.isRegular_of_smooth_over_field g)
   let _ : IsOpenImmersion j := hj
-  let _ : IsCurve k qY := hcq
+  let _ : AlgebraicGeometry.IsCurve k qY := hcq
   let _ : Smooth qY := hsq
-  let _ : IsProper qY := isProper_of_isProjectiveMorphism qY hproj
+  let _ : IsProper qY := AlgebraicGeometry.isProper_of_isProjectiveMorphism qY hproj
   subst hjq
   have := isDominant_of_isOpenImmersion_of_isCurve j
   obtain ⟨_, _, _, _⟩ :=

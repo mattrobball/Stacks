@@ -30,22 +30,25 @@ converse uses that the affine opens form a basis of the topology of the target.
 
 @[expose] public section
 
+namespace Stacks
 open TopologicalSpace
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- **Stacks Project, Tag 01S8, equivalence of (1) and (2).** A morphism of schemes
 `f : X ⟶ S` is affine if and only if every point of `S` has an affine open neighbourhood
 whose inverse image under `f` is affine. -/
 @[stacks 01S8 "equivalence of (1) and (2)"]
-lemma isAffineHom_iff_forall_exists_isAffineOpen {X S : Scheme.{u}} (f : X ⟶ S) :
-    IsAffineHom f ↔
-      ∀ x : S, ∃ U : S.Opens, x ∈ U ∧ IsAffineOpen U ∧ IsAffineOpen (f ⁻¹ᵁ U) := by
-  refine ⟨fun hf x ↦ ?_, isAffineHom_of_forall_exists_isAffineOpen f⟩
+lemma isAffineHom_iff_forall_exists_isAffineOpen {X S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S) :
+    AlgebraicGeometry.IsAffineHom f ↔
+      ∀ x : S, ∃ U : S.Opens, x ∈ U ∧ AlgebraicGeometry.IsAffineOpen U ∧ AlgebraicGeometry.IsAffineOpen (f ⁻¹ᵁ U) := by
+  refine ⟨fun hf x ↦ ?_, AlgebraicGeometry.isAffineHom_of_forall_exists_isAffineOpen f⟩
   obtain ⟨_, ⟨U, hU, rfl⟩, hxU, -⟩ := S.isBasis_affineOpens.exists_subset_of_mem_open
     (show x ∈ (⊤ : S.Opens) by simp) isOpen_univ
   exact ⟨U, hxU, hU, hf.isAffine_preimage U hU⟩
 
 end AlgebraicGeometry
+end Stacks

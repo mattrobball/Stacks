@@ -57,21 +57,23 @@ quasi-compactness of the overlap.
 
 @[expose] public section
 
+namespace Stacks
 open CategoryTheory CategoryTheory.Limits TopologicalSpace Opposite
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- **A quasi-compact open subscheme of an affine scheme is a finite union of standard opens.**
 Stated as two inequalities: each standard open lies inside the open subscheme, and together
 they cover it. -/
-lemma exists_fin_basicOpen_le_opensRange {V Y : Scheme.{u}} [IsAffine Y] (jVY : V ⟶ Y)
-    [IsOpenImmersion jVY] [CompactSpace V] :
+lemma exists_fin_basicOpen_le_opensRange {V Y : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsAffine Y] (jVY : V ⟶ Y)
+    [AlgebraicGeometry.IsOpenImmersion jVY] [CompactSpace V] :
     ∃ (n : ℕ) (g : Fin n → Γ(Y, ⊤)), (∀ l, Y.basicOpen (g l) ≤ jVY.opensRange) ∧
       jVY.opensRange ≤ ⨆ l, Y.basicOpen (g l) := by
   classical
-  obtain ⟨κ, hκ, a, heq⟩ := (isBasis_basicOpen Y).exists_iSup_eq_of_isCompact jVY.opensRange
+  obtain ⟨κ, hκ, a, heq⟩ := (AlgebraicGeometry.isBasis_basicOpen Y).exists_iSup_eq_of_isCompact jVY.opensRange
     (isCompact_range jVY.continuous)
   have : Fintype κ := Fintype.ofFinite κ
   refine ⟨Fintype.card κ, fun l ↦ a ((Fintype.equivFin κ).symm l), fun l ↦ ?_, ?_⟩
@@ -92,18 +94,19 @@ shrinking hypothesis discharged: the vertex is quasi-compact, by
 `AlgebraicGeometry.Scheme.compactSpace_of_isLimit`, hence a finite union of standard opens
 of `Y`. -/
 lemma exists_fin_stage_isOpenImmersion_toSpecΓ_comp_SpecMap_snd {I : Type u} [Category.{u} I]
-    [IsCofiltered I] (D : I ⥤ Scheme.{u}) (c : Cone D) (hc : IsLimit c)
-    [∀ {i j : I} (f : i ⟶ j), IsAffineHom (D.map f)]
+    [IsCofiltered I] (D : I ⥤ AlgebraicGeometry.Scheme.{u}) (c : Cone D) (hc : IsLimit c)
+    [∀ {i j : I} (f : i ⟶ j), AlgebraicGeometry.IsAffineHom (D.map f)]
     [∀ i, CompactSpace (D.obj i)] [∀ i, QuasiSeparatedSpace (D.obj i)]
-    {Y : Scheme.{u}} [IsAffine Y] (jVY : c.pt ⟶ Y) [IsOpenImmersion jVY] :
+    {Y : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsAffine Y] (jVY : c.pt ⟶ Y) [AlgebraicGeometry.IsOpenImmersion jVY] :
     ∃ (j : I) (n : ℕ) (g : Fin n → Γ(Y, ⊤)) (f : Fin n → Γ(D.obj j, ⊤)),
       (∀ l, (c.π.app j).appTop (f l) = jVY.appTop (g l)) ∧
-        IsOpenImmersion ((D.obj j).toSpecΓ ≫ Spec.map (Stacks.FibreProduct.snd jVY.appTop
-          ((Scheme.Γ.mapCocone c.op).ι.app (op j)))) := by
-  have : CompactSpace c.pt := Scheme.compactSpace_of_isLimit D c hc
+        AlgebraicGeometry.IsOpenImmersion ((D.obj j).toSpecΓ ≫ AlgebraicGeometry.Spec.map (Stacks.FibreProduct.snd jVY.appTop
+          ((AlgebraicGeometry.Scheme.Γ.mapCocone c.op).ι.app (op j)))) := by
+  have : CompactSpace c.pt := AlgebraicGeometry.Scheme.compactSpace_of_isLimit D c hc
   obtain ⟨n, g, hin, hcover⟩ := exists_fin_basicOpen_le_opensRange jVY
   obtain ⟨j, f, hf, himm⟩ :=
     exists_stage_isOpenImmersion_toSpecΓ_comp_SpecMap_snd D c hc jVY g hin hcover
   exact ⟨j, n, g, f, hf, himm⟩
 
 end AlgebraicGeometry
+end Stacks

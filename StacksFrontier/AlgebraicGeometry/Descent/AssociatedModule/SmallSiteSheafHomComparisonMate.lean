@@ -43,13 +43,15 @@ restriction of the comparison is a whiskering.
   uncurried bifunctor is flipping the curried one and evaluating.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
 universe v₁ v₂ u₁ u₂
 
 namespace CategoryTheory.Adjunction
+open scoped _root_.CategoryTheory _root_.CategoryTheory.Adjunction
 
-variable {A : Type u₁} [Category.{v₁} A] {B : Type u₂} [Category.{v₂} B]
+variable {A : Type u₁} [CategoryTheory.Category.{v₁} A] {B : Type u₂} [CategoryTheory.Category.{v₂} B]
 
 /-- **The mate of an isomorphism of left adjoints is an isomorphism of right adjoints.**  Given
 an adjunction `L ⊣ R`, adjunctions `T_A ⊣ H_A` and `T_B ⊣ H_B` of endofunctors, and an
@@ -57,28 +59,29 @@ isomorphism `T_A ⋙ L ≅ L ⋙ T_B`, the right adjoints satisfy `H_B ⋙ R ≅
 def rightAdjointSquareIso {L : A ⥤ B} {R : B ⥤ A} (adj : L ⊣ R)
     {TA HA : A ⥤ A} (adjA : TA ⊣ HA) {TB HB : B ⥤ B} (adjB : TB ⊣ HB)
     (e : TA ⋙ L ≅ L ⋙ TB) : HB ⋙ R ≅ R ⋙ HA :=
-  rightAdjointUniq ((adj.comp adjB).ofNatIsoLeft e.symm) (adjA.comp adj)
+  CategoryTheory.Adjunction.rightAdjointUniq ((adj.comp adjB).ofNatIsoLeft e.symm) (adjA.comp adj)
 
 end CategoryTheory.Adjunction
 
 namespace CategoryTheory.Functor
+open scoped _root_.CategoryTheory _root_.CategoryTheory.Functor
 
-variable {A : Type u₁} [Category.{v₁} A] {B : Type u₂} [Category.{v₂} B]
+variable {A : Type u₁} [CategoryTheory.Category.{v₁} A] {B : Type u₂} [CategoryTheory.Category.{v₂} B]
 
 /-- **A bifunctor with its second argument fixed.**  Written as the composite with
 `CategoryTheory.Functor.prod'` of the identity and a constant functor, so that a natural
 transformation of bifunctors restricts to one of these by whiskering. -/
 def tensorRightOfBifunctor (T : A × A ⥤ A) (M : A) : A ⥤ A :=
-  Functor.prod' (𝟭 A) ((Functor.const A).obj M) ⋙ T
+  CategoryTheory.Functor.prod' (𝟭 A) ((CategoryTheory.Functor.const A).obj M) ⋙ T
 
 /-- **Fixing the second argument of a bifunctor commutes with applying a functor in both
 arguments.**  On objects both sides are `(L P, L M)`; on morphisms the left-hand side has
 `L.map (𝟙 M)` where the right-hand side has `𝟙 (L.obj M)`, and the functor law identifies them. -/
 def prodConstIso (L : A ⥤ B) (M : A) :
-    Functor.prod' (𝟭 A) ((Functor.const A).obj M) ⋙ Functor.prod L L ≅
-      L ⋙ Functor.prod' (𝟭 B) ((Functor.const B).obj (L.obj M)) :=
-  NatIso.ofComponents (fun _ => Iso.refl _) (fun {P P'} f => by
-    refine (Category.comp_id _).trans (Eq.trans ?_ (Category.id_comp _).symm)
+    CategoryTheory.Functor.prod' (𝟭 A) ((CategoryTheory.Functor.const A).obj M) ⋙ CategoryTheory.Functor.prod L L ≅
+      L ⋙ CategoryTheory.Functor.prod' (𝟭 B) ((CategoryTheory.Functor.const B).obj (L.obj M)) :=
+  CategoryTheory.NatIso.ofComponents (fun _ => CategoryTheory.Iso.refl _) (fun {P P'} f => by
+    refine (CategoryTheory.Category.comp_id _).trans (Eq.trans ?_ (CategoryTheory.Category.id_comp _).symm)
     exact congrArg (fun z => ((L.map f, z) : ((L.obj P, L.obj M) : B × B) ⟶ (L.obj P', L.obj M)))
       (L.map_id M))
 
@@ -86,10 +89,10 @@ def prodConstIso (L : A ⥤ B) (M : A) :
 forms**, with its naturality.  The restriction is a whiskering of the given isomorphism on one
 side and of `CategoryTheory.Functor.prodConstIso` on the other. -/
 def tensorRightOfBifunctorIso {T : A × A ⥤ A} {T' : B × B ⥤ B} (L : A ⥤ B)
-    (e : T ⋙ L ≅ Functor.prod L L ⋙ T') (M : A) :
+    (e : T ⋙ L ≅ CategoryTheory.Functor.prod L L ⋙ T') (M : A) :
     tensorRightOfBifunctor T M ⋙ L ≅ L ⋙ tensorRightOfBifunctor T' (L.obj M) :=
-  Functor.isoWhiskerLeft (Functor.prod' (𝟭 A) ((Functor.const A).obj M)) e ≪≫
-    Functor.isoWhiskerRight (prodConstIso L M) T'
+  CategoryTheory.Functor.isoWhiskerLeft (CategoryTheory.Functor.prod' (𝟭 A) ((CategoryTheory.Functor.const A).obj M)) e ≪≫
+    CategoryTheory.Functor.isoWhiskerRight (prodConstIso L M) T'
 
 /-- **Fixing the second argument of an uncurried bifunctor is flipping it.**  For a curried
 bifunctor `T`, `Functor.uncurry.obj T` with its second argument fixed at `M` is `T.flip.obj M`.
@@ -97,10 +100,11 @@ On objects the two agree on the nose; on a morphism `f` the left-hand side is
 `(T.map f).app M ≫ (T.obj _).map (𝟙 M)`, and the functor law removes the second factor. -/
 def tensorRightOfBifunctorUncurryIso (T : A ⥤ A ⥤ A) (M : A) :
     tensorRightOfBifunctor (CategoryTheory.Functor.uncurry.obj T) M ≅ T.flip.obj M :=
-  NatIso.ofComponents (fun _ => Iso.refl _) (fun _ => (Category.comp_id _).trans (Eq.trans
-    ((congrArg (fun z => _ ≫ z) (CategoryTheory.Functor.map_id _ _)).trans (Category.comp_id _))
-    (Category.id_comp _).symm))
+  CategoryTheory.NatIso.ofComponents (fun _ => CategoryTheory.Iso.refl _) (fun _ => (CategoryTheory.Category.comp_id _).trans (Eq.trans
+    ((congrArg (fun z => _ ≫ z) (CategoryTheory.Functor.map_id _ _)).trans (CategoryTheory.Category.comp_id _))
+    (CategoryTheory.Category.id_comp _).symm))
 
 end CategoryTheory.Functor
 
 end
+end Stacks

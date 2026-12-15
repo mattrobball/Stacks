@@ -33,23 +33,25 @@ subtraction is truncated, so the formula is stated in this additive form. Transc
 * [Stacks Project, Tag 02IJ](https://stacks.math.columbia.edu/tag/02IJ)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
-variable {X S : Scheme.{u}} (f : X ⟶ S)
+variable {X S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S)
 
 /-- The common reduction to the affine case for the dimension formula, where `rel` is `≤` or `=`
 and `Q` is an extra hypothesis on `S` (`False`, or universal catenarity) that the ring-theoretic
 formula `h` may use for the sections over the affine open. -/
 private theorem rel_ringKrullDim_stalk_add_trdeg_residueField
-    [IsLocallyNoetherian S] [LocallyOfFiniteType f] [IsIntegral X] [IsIntegral S] [IsDominant f]
+    [AlgebraicGeometry.IsLocallyNoetherian S] [AlgebraicGeometry.LocallyOfFiniteType f] [AlgebraicGeometry.IsIntegral X] [AlgebraicGeometry.IsIntegral S] [AlgebraicGeometry.IsDominant f]
     (rel : WithBot ℕ∞ → WithBot ℕ∞ → Prop) (Q : Prop)
-    (hQ : Q → ∀ U : S.Opens, IsAffineOpen U → IsUniversallyCatenary Γ(S, U))
+    (hQ : Q → ∀ U : S.Opens, AlgebraicGeometry.IsAffineOpen U → IsUniversallyCatenary Γ(S, U))
     (h : ∀ (R T : Type u) [CommRing R] [CommRing T] [Algebra R T] [IsNoetherianRing R]
       [Algebra.FiniteType R T] [IsDomain R] [IsDomain T], Function.Injective (algebraMap R T) →
       (Q → IsUniversallyCatenary R) → ∀ (p : Ideal R) (q : Ideal T) [p.IsPrime] [q.IsPrime]
@@ -60,31 +62,31 @@ private theorem rel_ringKrullDim_stalk_add_trdeg_residueField
     (x : X) :
     letI : Algebra (S.residueField (f x)) (X.residueField x) :=
       (f.residueFieldMap x).hom.toAlgebra
-    letI : Algebra S.functionField X.functionField := f.functionFieldMap.hom.toAlgebra
+    letI : Algebra S.functionField X.functionField := (AlgebraicGeometry.Scheme.Hom.functionFieldMap f).hom.toAlgebra
     rel (ringKrullDim (X.presheaf.stalk x) +
         (Cardinal.toNat (Algebra.trdeg (S.residueField (f x)) (X.residueField x)) : WithBot ℕ∞))
       (ringKrullDim (S.presheaf.stalk (f x)) +
         (Cardinal.toNat (Algebra.trdeg S.functionField X.functionField) : WithBot ℕ∞)) := by
   let : Algebra (S.residueField (f x)) (X.residueField x) := (f.residueFieldMap x).hom.toAlgebra
-  let : Algebra S.functionField X.functionField := f.functionFieldMap.hom.toAlgebra
+  let : Algebra S.functionField X.functionField := (AlgebraicGeometry.Scheme.Hom.functionFieldMap f).hom.toAlgebra
   obtain ⟨U, hU, hsU, -⟩ :=
-    exists_isAffineOpen_mem_and_subset (show f x ∈ (⊤ : S.Opens) from trivial)
-  obtain ⟨V, hV, hxV, hVU⟩ := exists_isAffineOpen_mem_and_subset (show x ∈ f ⁻¹ᵁ U from hsU)
+    AlgebraicGeometry.exists_isAffineOpen_mem_and_subset (show f x ∈ (⊤ : S.Opens) from trivial)
+  obtain ⟨V, hV, hxV, hVU⟩ := AlgebraicGeometry.exists_isAffineOpen_mem_and_subset (show x ∈ f ⁻¹ᵁ U from hsU)
   have : Nonempty U := ⟨⟨f x, hsU⟩⟩
   have : Nonempty V := ⟨⟨x, hxV⟩⟩
   let : Algebra Γ(S, U) Γ(X, V) := (f.appLE U V hVU).hom.toAlgebra
   have : (hV.primeIdealOf ⟨x, hxV⟩).asIdeal.LiesOver (hU.primeIdealOf ⟨f x, hVU hxV⟩).asIdeal :=
-    ⟨congr($(IsAffineOpen.comap_primeIdealOf_appLE U hU V hV hVU hxV).asIdeal).symm⟩
+    ⟨congr($(AlgebraicGeometry.IsAffineOpen.comap_primeIdealOf_appLE U hU V hV hVU hxV).asIdeal).symm⟩
   let := Ideal.ResidueField.algebraOfLiesOver (hU.primeIdealOf ⟨f x, hVU hxV⟩).asIdeal
     (hV.primeIdealOf ⟨x, hxV⟩).asIdeal
-  have : IsNoetherianRing Γ(S, U) := IsLocallyNoetherian.component_noetherian ⟨U, hU⟩
+  have : IsNoetherianRing Γ(S, U) := AlgebraicGeometry.IsLocallyNoetherian.component_noetherian ⟨U, hU⟩
   have : Algebra.FiniteType Γ(S, U) Γ(X, V) := f.finiteType_appLE hU hV hVU
-  have := IsIntegral.component_integral (X := S) U
-  have := IsIntegral.component_integral (X := X) V
-  have hinj0 := ((tfae_isDominant_of_isIntegral f).out 1 4).mp ‹IsDominant f›
+  have := AlgebraicGeometry.IsIntegral.component_integral (X := S) U
+  have := AlgebraicGeometry.IsIntegral.component_integral (X := X) V
+  have hinj0 := ((tfae_isDominant_of_isIntegral f).out 1 4).mp ‹AlgebraicGeometry.IsDominant f›
   have hinj : Function.Injective (algebraMap Γ(S, U) Γ(X, V)) :=
     hinj0 ⟨V, hV⟩ ⟨U, hU⟩ inferInstance inferInstance hVU
-  rw [hV.ringKrullDim_stalk_eq_height x hxV, hU.ringKrullDim_stalk_eq_height (f x) hsU,
+  rw [(IsAffineOpen.ringKrullDim_stalk_eq_height hV x hxV), (IsAffineOpen.ringKrullDim_stalk_eq_height hU (f x) hsU),
     trdeg_residueField_eq_trdeg_residueField_primeIdealOf f hU hV hVU x hxV,
     trdeg_functionField_eq_trdeg_appLE f hU hV hVU]
   exact h _ _ hinj (fun hQ' => hQ hQ' U hU) _ _
@@ -98,11 +100,11 @@ integral schemes over a locally Noetherian base:
   ega "IV 5.5.8" "more general",
   ega "IV 5.6.5" "(5.6.5.1), special case"]
 theorem ringKrullDim_stalk_add_trdeg_residueField_le
-    [IsLocallyNoetherian S] [LocallyOfFiniteType f] [IsIntegral X] [IsIntegral S] [IsDominant f]
+    [AlgebraicGeometry.IsLocallyNoetherian S] [AlgebraicGeometry.LocallyOfFiniteType f] [AlgebraicGeometry.IsIntegral X] [AlgebraicGeometry.IsIntegral S] [AlgebraicGeometry.IsDominant f]
     (x : X) :
     letI : Algebra (S.residueField (f x)) (X.residueField x) :=
       (f.residueFieldMap x).hom.toAlgebra
-    letI : Algebra S.functionField X.functionField := f.functionFieldMap.hom.toAlgebra
+    letI : Algebra S.functionField X.functionField := (AlgebraicGeometry.Scheme.Hom.functionFieldMap f).hom.toAlgebra
     ringKrullDim (X.presheaf.stalk x) +
         (Cardinal.toNat (Algebra.trdeg (S.residueField (f x)) (X.residueField x)) : WithBot ℕ∞)
       ≤ ringKrullDim (S.presheaf.stalk (f x)) +
@@ -117,11 +119,11 @@ theorem ringKrullDim_stalk_add_trdeg_residueField_le
   ega "IV 5.5.8" "special case",
   ega "IV 5.6.5" "partial"]
 theorem ringKrullDim_stalk_add_trdeg_residueField_eq
-    [IsLocallyNoetherian S] [LocallyOfFiniteType f] [IsIntegral X] [IsIntegral S] [IsDominant f]
+    [AlgebraicGeometry.IsLocallyNoetherian S] [AlgebraicGeometry.LocallyOfFiniteType f] [AlgebraicGeometry.IsIntegral X] [AlgebraicGeometry.IsIntegral S] [AlgebraicGeometry.IsDominant f]
     (hS : Scheme.IsUniversallyCatenary S) (x : X) :
     letI : Algebra (S.residueField (f x)) (X.residueField x) :=
       (f.residueFieldMap x).hom.toAlgebra
-    letI : Algebra S.functionField X.functionField := f.functionFieldMap.hom.toAlgebra
+    letI : Algebra S.functionField X.functionField := (AlgebraicGeometry.Scheme.Hom.functionFieldMap f).hom.toAlgebra
     ringKrullDim (X.presheaf.stalk x) +
         (Cardinal.toNat (Algebra.trdeg (S.residueField (f x)) (X.residueField x)) : WithBot ℕ∞)
       = ringKrullDim (S.presheaf.stalk (f x)) +
@@ -135,3 +137,4 @@ theorem ringKrullDim_stalk_add_trdeg_residueField_eq
 end AlgebraicGeometry
 
 end
+end Stacks

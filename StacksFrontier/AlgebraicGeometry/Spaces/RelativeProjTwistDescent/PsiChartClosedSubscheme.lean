@@ -32,11 +32,12 @@ the scheme half of the chart dictionary of Stacks 085L, at the scheme of `V ×_X
 * [Stacks Project, Tag 085L](https://stacks.math.columbia.edu/tag/085L)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
 universe u m
 
-open CategoryTheory AlgebraicGeometry Opposite
+open _root_.CategoryTheory _root_.AlgebraicGeometry Opposite
 open Stacks.AlgebraicGeometry.RelativeProj Stacks.AlgebraicGeometry.RelativeProjBridge
 open Stacks.AlgebraicGeometry.RelativeProjGradedIdeal
 open Stacks.AlgebraicGeometry (Tag07ZGTwist.twistAlgebra GluedTwistAlgebra.twistDataOfGradedAlgebra)
@@ -176,3 +177,4 @@ end Chart
 end AlgebraicGeometry.Space.C1359Bridge
 
 end
+end Stacks

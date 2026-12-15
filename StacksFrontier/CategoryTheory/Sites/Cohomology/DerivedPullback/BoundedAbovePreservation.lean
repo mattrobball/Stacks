@@ -82,9 +82,9 @@ section FlatRepresentative
 -- sheaf-condition composition that `AlgebraicGeometry.SheafOfModules.IsFlat` is stated through.
 attribute [local instance] Stacks.hasSheafCompose_forget₂_commRingCat
 
-variable (Y : RingedSite.{u, v, max u v}) [HasSheafify Y.J AddCommGrpCat.{max u v}]
+variable (Y : AlgebraicGeometry.RingedSite.{u, v, max u v}) [HasSheafify Y.J AddCommGrpCat.{max u v}]
   [Y.J.WEqualsLocallyBijective AddCommGrpCat.{max u v}]
-  [HasDerivedCategory.{d} (RingedSite.Modules.{u, v, max u v} Y)]
+  [HasDerivedCategory.{d} (AlgebraicGeometry.RingedSite.Modules.{u, v, max u v} Y)]
 
 /-- **An object of `D(O)` bounded above by `n` has a flat representative strictly bounded above
 by `n`.** This is the first half of the argument of Stacks 08G1, with no Tor-amplitude
@@ -93,20 +93,20 @@ hypothesis: the object is the image of a complex which is strictly bounded above
 flat terms which is still strictly bounded above by `n`, flat modules covering by Stacks
 03EW. -/
 theorem exists_flatRepresentative_of_isLE
-    (E : RingedSite.DerivedModules.{u, v, max u v, d} Y) (n : ℤ) (hE : E.IsLE n) :
-    ∃ K : CochainComplex (RingedSite.Modules.{u, v, max u v} Y) ℤ,
+    (E : AlgebraicGeometry.RingedSite.DerivedModules.{u, v, max u v, d} Y) (n : ℤ) (hE : E.IsLE n) :
+    ∃ K : CochainComplex (AlgebraicGeometry.RingedSite.Modules.{u, v, max u v} Y) ℤ,
       (∀ i : ℤ, AlgebraicGeometry.SheafOfModules.IsFlat.{v, u, max u v, max u v}
         (O := Y.O) (K.X i)) ∧
       K.IsStrictlyLE n ∧ Nonempty (DerivedCategory.Q.obj K ≅ E) := by
   obtain ⟨M, hMLE, ⟨eM⟩⟩ := DerivedCategory.exists_iso_Q_obj_of_isLE E n
-  let Pflat : ObjectProperty (RingedSite.Modules.{u, v, max u v} Y) := fun F =>
+  let Pflat : ObjectProperty (AlgebraicGeometry.RingedSite.Modules.{u, v, max u v} Y) := fun F =>
     AlgebraicGeometry.SheafOfModules.IsFlat.{v, u, max u v, max u v} (O := Y.O) F
   have _ : Pflat.ContainsZero :=
     ⟨⟨kernel (𝟙 (_root_.SheafOfModules.unit
       (Stacks.SheafOfModules.Tensor.ringSheaf Y.O))), isZero_kernel_of_mono _,
         Stacks.SheafOfModules.DerivedTensorProduct.isFlat_kernel_id_unit (Y := Y)⟩⟩
-  have hcover : ∀ F : RingedSite.Modules.{u, v, max u v} Y,
-      ∃ (G : RingedSite.Modules.{u, v, max u v} Y) (_ : Pflat G) (g : G ⟶ F), Epi g := fun F => by
+  have hcover : ∀ F : AlgebraicGeometry.RingedSite.Modules.{u, v, max u v} Y,
+      ∃ (G : AlgebraicGeometry.RingedSite.Modules.{u, v, max u v} Y) (_ : Pflat G) (g : G ⟶ F), Epi g := fun F => by
     obtain ⟨G, g, hG, hg⟩ := Stacks.SheafOfModules.FlatCover.exists_epi_from_isFlat Y.O F
     exact ⟨G, hG, g, hg⟩
   obtain ⟨P, g, -, hg, hPflat, hPLE⟩ :=
@@ -120,7 +120,7 @@ end FlatRepresentative
 
 section Pullback
 
-variable {X Y : RingedSite.{u, u, u}}
+variable {X Y : AlgebraicGeometry.RingedSite.{u, u, u}}
   [X.J.HasSheafCompose (forget₂ CommRingCat.{u} RingCat.{u})]
   [Y.J.HasSheafCompose (forget₂ CommRingCat.{u} RingCat.{u})]
   [HasSheafify X.J AddCommGrpCat.{u}]
@@ -130,7 +130,7 @@ variable {X Y : RingedSite.{u, u, u}}
 
 attribute [local instance] HasDerivedCategory.standard
 
-variable (f : RingedToposSiteHom X Y) (hmos : f.u.IsMorphismOfSites Y.J X.J)
+variable (f : AlgebraicGeometry.RingedToposSiteHom X Y) (hmos : (CategoryTheory.Functor.IsMorphismOfSites f.u Y.J X.J))
   [(pullbackOnHomotopy f).HasLeftDerivedFunctor
     (HomotopyCategory.quasiIso
       (_root_.SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf Y.O))
@@ -260,9 +260,9 @@ theorem approximation_Q_map {P K : CochainComplex A ℤ} (α : P ⟶ K) (m : ℤ
     (∀ i : ℤ, m < i →
         IsIso ((DerivedCategory.homologyFunctor A i).map (DerivedCategory.Q.map α))) ∧
       Epi ((DerivedCategory.homologyFunctor A m).map (DerivedCategory.Q.map α)) :=
-  ⟨fun i hi => (RingedSpace.KFlatDerivedPullback.isIso_homologyFunctor_map_Q_map_iff α i).2
+  ⟨fun i hi => (AlgebraicGeometry.RingedSpace.KFlatDerivedPullback.isIso_homologyFunctor_map_Q_map_iff α i).2
       (hiso i hi),
-    (RingedSpace.KFlatDerivedPullback.epi_homologyFunctor_map_Q_map_iff α m).2 hepi⟩
+    (AlgebraicGeometry.RingedSpace.KFlatDerivedPullback.epi_homologyFunctor_map_Q_map_iff α m).2 hepi⟩
 
 end Approximation
 
@@ -270,7 +270,7 @@ end Approximation
 
 section TwoIso
 
-variable {X Y : RingedSite.{u, u, u}}
+variable {X Y : AlgebraicGeometry.RingedSite.{u, u, u}}
   [X.J.HasSheafCompose (forget₂ CommRingCat.{u} RingCat.{u})]
   [Y.J.HasSheafCompose (forget₂ CommRingCat.{u} RingCat.{u})]
   [HasSheafify X.J AddCommGrpCat.{u}]
@@ -289,7 +289,7 @@ This is the form in which a commuting square of ringed topoi — which Stacks ex
 2-isomorphism of the two composites, and which
 `AlgebraicGeometry.RingedToposHom.TwoIso.pullbackModulesIso` turns into an isomorphism of the
 underived pullbacks — becomes a commuting square of derived pullbacks. -/
-def derivedPullbackIsoOfPullbackIso (f g : RingedToposSiteHom X Y)
+def derivedPullbackIsoOfPullbackIso (f g : AlgebraicGeometry.RingedToposSiteHom X Y)
     [(pullbackOnHomotopy f).HasLeftDerivedFunctor
       (HomotopyCategory.quasiIso
         (_root_.SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf Y.O))

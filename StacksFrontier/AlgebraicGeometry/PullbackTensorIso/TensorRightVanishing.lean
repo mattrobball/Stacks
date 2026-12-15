@@ -43,13 +43,15 @@ and through a faithful additive functor.
 * [Stacks Project, Tag 01CS](https://stacks.math.columbia.edu/tag/01CS)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- Applying a bifunctor to a pair of morphisms whose second component is `F.map (𝟙 B)` is the
 same as applying it with that component replaced by `𝟙 (F.obj B)`. -/
@@ -88,17 +90,17 @@ of a commuting square whose vertical sides are isomorphisms: they are the compon
 `Stacks.PullbackTensorIso.pullbackTensorIso k.toLRSHom.toShHom` at `(N, B)` and `(N', B)`, the
 isomorphism of bifunctors of Tag 01CD, and the square is its naturality square, with `k^* (𝟙 B)`
 replaced by `𝟙 (k^* B)` on both sides of the product category. -/
-private theorem exists_isIso_comm_sq_pullback_map_tensorRight {Z Y : Scheme.{u}} (k : Y ⟶ Z)
+private theorem exists_isIso_comm_sq_pullback_map_tensorRight {Z Y : AlgebraicGeometry.Scheme.{u}} (k : Y ⟶ Z)
     (B : Z.Modules) {N N' : Z.Modules} (t : N ⟶ N') :
     ∃ (a : _ ⟶ _) (b : _ ⟶ _), IsIso a ∧ IsIso b ∧
-      (Scheme.Modules.pullback k).map
+      (AlgebraicGeometry.Scheme.Modules.pullback k).map
             (((Stacks.SheafOfModules.Tensor.sheafTensor ⟨Z.sheaf.obj,
               Presheaf.isSheaf_of_isSheaf_comp _ Z.sheaf.obj (forget₂ CommRingCat RingCat)
                 Z.ringCatSheaf.property⟩).flip.obj B).map t) ≫ b =
         a ≫ ((Stacks.SheafOfModules.Tensor.sheafTensor ⟨Y.sheaf.obj,
             Presheaf.isSheaf_of_isSheaf_comp _ Y.sheaf.obj (forget₂ CommRingCat RingCat)
               Y.ringCatSheaf.property⟩).flip.obj
-            ((Scheme.Modules.pullback k).obj B)).map ((Scheme.Modules.pullback k).map t) := by
+            ((AlgebraicGeometry.Scheme.Modules.pullback k).obj B)).map ((AlgebraicGeometry.Scheme.Modules.pullback k).map t) := by
   have hright : ((Functor.prod (Stacks.RingedSpace.pullbackFunctor k.toLRSHom.toShHom)
         (Stacks.RingedSpace.pullbackFunctor k.toLRSHom.toShHom) ⋙
         Functor.uncurry.obj (Stacks.SheafOfModules.Tensor.sheafTensor
@@ -107,7 +109,7 @@ private theorem exists_isIso_comm_sq_pullback_map_tensorRight {Z Y : Scheme.{u}}
       ((Stacks.SheafOfModules.Tensor.sheafTensor ⟨Y.sheaf.obj,
           Presheaf.isSheaf_of_isSheaf_comp _ Y.sheaf.obj (forget₂ CommRingCat RingCat)
             Y.ringCatSheaf.property⟩).flip.obj
-          ((Scheme.Modules.pullback k).obj B)).map ((Scheme.Modules.pullback k).map t) :=
+          ((AlgebraicGeometry.Scheme.Modules.pullback k).obj B)).map ((AlgebraicGeometry.Scheme.Modules.pullback k).map t) :=
     (tensorSheaf_map_prod_map_id (Stacks.RingedSpace.pullbackFunctor k.toLRSHom.toShHom)
       (Functor.uncurry.obj (Stacks.SheafOfModules.Tensor.sheafTensor
         ⟨Y.toRingedSpace.presheaf, Y.toRingedSpace.IsSheaf⟩)) t B).trans
@@ -142,38 +144,39 @@ The input is Tag 01CD as an isomorphism of bifunctors, read at the morphism `(t,
 naturality square compares `k^*(t ⊗ 𝟙_B)` with `(k^* t) ⊗ 𝟙_{k^* B}` across two isomorphisms.
 Tensoring by `k^* B` is an equivalence by Tag 0B8L (the pullback of an invertible module is
 invertible) and Tag 01CS, hence faithful, and it is additive, so it reflects vanishing. -/
-theorem pullback_map_tensorRight_map_eq_zero_iff {Z Y : Scheme.{u}} (k : Y ⟶ Z)
+theorem pullback_map_tensorRight_map_eq_zero_iff {Z Y : AlgebraicGeometry.Scheme.{u}} (k : Y ⟶ Z)
     (B : Z.Modules)
     [AlgebraicGeometry.SheafOfModules.IsInvertible Z.sheaf.obj Z.ringCatSheaf.property B]
     {N N' : Z.Modules} (t : N ⟶ N') :
-    (Scheme.Modules.pullback k).map
+    (AlgebraicGeometry.Scheme.Modules.pullback k).map
         (((Stacks.SheafOfModules.Tensor.sheafTensor ⟨Z.sheaf.obj,
           Presheaf.isSheaf_of_isSheaf_comp _ Z.sheaf.obj (forget₂ CommRingCat RingCat)
             Z.ringCatSheaf.property⟩).flip.obj B).map t) = 0 ↔
-      (Scheme.Modules.pullback k).map t = 0 := by
+      (AlgebraicGeometry.Scheme.Modules.pullback k).map t = 0 := by
   have hBk : Stacks.SheafOfModules.IsInvertible Y.sheaf.obj Y.ringCatSheaf.property
-      ((Scheme.Modules.pullback k).obj B) :=
+      ((AlgebraicGeometry.Scheme.Modules.pullback k).obj B) :=
     Stacks.SheafOfModules.IsInvertible.ofAlgebraicGeometry _ _ _
       (Stacks.RingedSpace.modulePullback_isInvertible_algebraicGeometry k.toLRSHom.toShHom B
         ‹AlgebraicGeometry.SheafOfModules.IsInvertible Z.sheaf.obj Z.ringCatSheaf.property B›)
   have hT : ((Stacks.SheafOfModules.Tensor.sheafTensor ⟨Y.sheaf.obj,
       Presheaf.isSheaf_of_isSheaf_comp _ Y.sheaf.obj (forget₂ CommRingCat RingCat)
         Y.ringCatSheaf.property⟩).flip.obj
-      ((Scheme.Modules.pullback k).obj B)).IsEquivalence :=
+      ((AlgebraicGeometry.Scheme.Modules.pullback k).obj B)).IsEquivalence :=
     (Stacks.SheafOfModules.TensorPower.isEquivalence_tensorRightFunctor_iff _ _ _).mpr
       (Stacks.SheafOfModules.tensorLeftFunctor_isEquivalence _ _ _)
   have hA : ((Stacks.SheafOfModules.Tensor.sheafTensor ⟨Y.sheaf.obj,
       Presheaf.isSheaf_of_isSheaf_comp _ Y.sheaf.obj (forget₂ CommRingCat RingCat)
         Y.ringCatSheaf.property⟩).flip.obj
-      ((Scheme.Modules.pullback k).obj B)).Additive :=
+      ((AlgebraicGeometry.Scheme.Modules.pullback k).obj B)).Additive :=
     Stacks.ProjTwistFunctor.additive_tensorRightFunctor _ _ _
   obtain ⟨a, b, ha, hb, hnat⟩ := exists_isIso_comm_sq_pullback_map_tensorRight k B t
   exact (eq_zero_iff_of_isIso_comm_sq hnat ha hb).trans
     (map_eq_zero_iff_of_additive_faithful
       ((Stacks.SheafOfModules.Tensor.sheafTensor ⟨Y.sheaf.obj,
           Presheaf.isSheaf_of_isSheaf_comp _ Y.sheaf.obj (forget₂ CommRingCat RingCat)
-            Y.ringCatSheaf.property⟩).flip.obj ((Scheme.Modules.pullback k).obj B)) _)
+            Y.ringCatSheaf.property⟩).flip.obj ((AlgebraicGeometry.Scheme.Modules.pullback k).obj B)) _)
 
 end AlgebraicGeometry
 
 end
+end Stacks

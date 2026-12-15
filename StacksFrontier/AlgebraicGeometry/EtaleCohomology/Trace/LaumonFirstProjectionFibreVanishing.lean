@@ -65,7 +65,7 @@ open CategoryTheory CategoryTheory.Limits AlgebraicGeometry Polynomial Stacks.Ar
 
 universe u v w
 
-attribute [local instance] discreteForget₂AddCommGrpCat
+attribute [local instance] Stacks.discreteForget₂AddCommGrpCat
   Stacks.EtaleCohomology.moduleCat_hasLimitsOfSize
 
 namespace Stacks.EtaleCohomology
@@ -141,10 +141,10 @@ omit [Fintype k] in
 `Hⁱ(Rf_! G₀) = 0` on `𝔸¹_k`**, with any compactifications: proper base change (Tag 0F7L) and the
 exactness of inverse image. -/
 theorem isZero_homology_derivedLowerShriek_inverseImage_of_isPullback_affineLine
-    (j₀ : CompactificationOf (Over.mk (affineLineStructureMap k))) {W P : Scheme.{u}}
+    (j₀ : AlgebraicGeometry.CompactificationOf (Over.mk (affineLineStructureMap k))) {W P : Scheme.{u}}
     [CompactSpace W] [QuasiSeparatedSpace W] (πW : W ⟶ Spec (.of k))
     {T : P ⟶ Spec (.of (Polynomial k))} {pr : P ⟶ W}
-    (sq : IsPullback T pr (affineLineStructureMap k) πW) (j : CompactificationOf (Over.mk pr))
+    (sq : IsPullback T pr (affineLineStructureMap k) πW) (j : AlgebraicGeometry.CompactificationOf (Over.mk pr))
     (G₀ : EtaleModules.{u, 0} Λ (Spec (.of (Polynomial k)))) (i : ℤ)
     (h : IsZero ((DerivedCategory.Plus.homologyFunctor _ i).obj
       ((derivedLowerShriek.{u, 0} (affineLineStructureMap k) j₀ Λ).obj
@@ -152,7 +152,7 @@ theorem isZero_homology_derivedLowerShriek_inverseImage_of_isPullback_affineLine
     IsZero ((DerivedCategory.Plus.homologyFunctor _ i).obj
       ((derivedLowerShriek.{u, 0} pr j Λ).obj ((DerivedCategory.Plus.singleFunctor _ 0).obj
         ((etaleModuleInverseImage.{u, 0} Λ T).obj G₀)))) := by
-  have : LocallyOfFiniteType (affineLineStructureMap k) := locallyOfFiniteType_specPolynomial k
+  have : LocallyOfFiniteType (affineLineStructureMap k) := AlgebraicGeometry.locallyOfFiniteType_specPolynomial k
   have : LocallyOfFiniteType pr :=
     MorphismProperty.of_isPullback (P := @LocallyOfFiniteType) sq inferInstance
   have : IsSeparated pr := MorphismProperty.of_isPullback (P := @IsSeparated) sq inferInstance
@@ -184,10 +184,10 @@ theorem isZero_homology_derivedLowerShriek_inverseImage_of_isPullback_affineLine
 `Hⁱ(Rf_! G₀)`. -/
 private theorem isZero_homology_derivedLowerShriek_of_iso_inverseImage_affineLine
     (k : Type u) [Field k] (Λ : Type) [CommRing Λ] [Finite Λ]
-    (j₀ : CompactificationOf (Over.mk (affineLineStructureMap k))) {W P : Scheme.{u}}
+    (j₀ : AlgebraicGeometry.CompactificationOf (Over.mk (affineLineStructureMap k))) {W P : Scheme.{u}}
     [CompactSpace W] [QuasiSeparatedSpace W] (πW : W ⟶ Spec (.of k))
     {T : P ⟶ Spec (.of (Polynomial k))} {pr : P ⟶ W}
-    (sq : IsPullback T pr (affineLineStructureMap k) πW) (j : CompactificationOf (Over.mk pr))
+    (sq : IsPullback T pr (affineLineStructureMap k) πW) (j : AlgebraicGeometry.CompactificationOf (Over.mk pr))
     (G₀ : EtaleModules.{u, 0} Λ (Spec (.of (Polynomial k)))) (G : EtaleModules.{u, 0} Λ P)
     (e : G ≅ (etaleModuleInverseImage.{u, 0} Λ T).obj G₀) (i : ℤ)
     (h : IsZero ((DerivedCategory.Plus.homologyFunctor _ i).obj
@@ -208,23 +208,23 @@ section Fibre
 
 attribute [local instance] HasDerivedCategory.standard
 
-variable (k' : Type u) [Field k'] [Fintype k'] (B : BigEtaleSite.{u}) {Ω : Type u} [Field Ω]
-  [Algebra k' Ω] (hP : schemeSizeBelow B.cutoff (Spec (.of (Polynomial Ω))))
+variable (k' : Type u) [Field k'] [Fintype k'] (B : AlgebraicGeometry.BigEtaleSite.{u}) {Ω : Type u} [Field Ω]
+  [Algebra k' Ω] (hP : AlgebraicGeometry.schemeSizeBelow B.cutoff (Spec (.of (Polynomial Ω))))
 
 /-- **`Rf'_! ℱ_M = 0` on `𝔸¹_Ω` when `π₁` acts through the Artin–Schreier character of `a t`,
 `a ≠ 0`, by an action of `k'` without invariants**, `p ∤ q`, for any compactification of
 `f' : 𝔸¹_Ω → Spec Ω`. -/
 theorem isZero_homology_derivedLowerShriek_lisseEtaleSheaf_scaledLine (p : ℕ) [Fact p.Prime]
     (hp : IsUnit (Fintype.card k' : ZMod p)) (a : Ω) (ha : a ≠ 0)
-    (y : GeometricPoint (Spec (.of (Polynomial Ω))))
-    (q : (finiteEtaleFiberFunctor y).obj (cover k' (Polynomial Ω) (C a * Polynomial.X)))
+    (y : AlgebraicGeometry.GeometricPoint (Spec (.of (Polynomial Ω))))
+    (q : (AlgebraicGeometry.finiteEtaleFiberFunctor y).obj (cover k' (Polynomial Ω) (C a * Polynomial.X)))
     (M : FiniteTypeContinuousModule.{0, u + 1, u + 1} (ZMod p)
-      (EtaleFundamentalGroup (Spec (.of (Polynomial Ω))) y))
+      (AlgebraicGeometry.EtaleFundamentalGroup (Spec (.of (Polynomial Ω))) y))
     (ρK : Multiplicative k' →* Module.End (ZMod p) M.obj.obj.obj.V)
     (hM : ∀ σ v, (M.obj.obj.obj.ρ σ).asHom.hom v =
       ρK ((torsorCover k' (Polynomial Ω) (C a * Polynomial.X)).character y q σ) v)
     (hfix : ∀ v, ∑ c : k', ρK (Multiplicative.ofAdd c) v = 0)
-    (j : CompactificationOf (Over.mk (Spec.map (CommRingCat.ofHom (C : Ω →+* Polynomial Ω)))))
+    (j : AlgebraicGeometry.CompactificationOf (Over.mk (Spec.map (CommRingCat.ofHom (C : Ω →+* Polynomial Ω)))))
     (i : ℤ) :
     IsZero ((DerivedCategory.Plus.homologyFunctor _ i).obj
       ((derivedLowerShriek.{u, 0} (Spec.map (CommRingCat.ofHom (C : Ω →+* Polynomial Ω))) j
@@ -232,7 +232,7 @@ theorem isZero_homology_derivedLowerShriek_lisseEtaleSheaf_scaledLine (p : ℕ) 
           ((lisseEtaleSheaf B (specObject (Polynomial Ω) B hP) y (ZMod p)).obj M)))) := by
   have : NeZero p := ⟨(Fact.out : p.Prime).ne_zero⟩
   have : Module.Finite (ZMod p) M.obj.obj.obj.V := M.property
-  have : LocallyOfFiniteType (affineLineStructureMap k') := locallyOfFiniteType_specPolynomial k'
+  have : LocallyOfFiniteType (affineLineStructureMap k') := AlgebraicGeometry.locallyOfFiniteType_specPolynomial k'
   let ι := algebraMap k' Ω
   let φT : Polynomial k' →ₐ[k'] Polynomial Ω := Polynomial.aeval (C a * Polynomial.X)
   generalize hg : (C a * Polynomial.X : Polynomial Ω) = g' at q hM
@@ -249,9 +249,9 @@ theorem isZero_homology_derivedLowerShriek_lisseEtaleSheaf_scaledLine (p : ℕ) 
     exact isPullback_specMap_scaledCoordinate k' ι a ha
   let 𝔸 := specObject (Polynomial k') B (schemeSizeBelow_spec_polynomial k' B)
   let Tb : specObject (Polynomial Ω) B hP ⟶ 𝔸 := ObjectProperty.homMk T
-  let q₀ : (finiteEtaleFiberFunctor (y.map T)).obj (cover k' (Polynomial k') Polynomial.X) :=
-    finiteEtaleFiberProjection T y (cover k' (Polynomial k') Polynomial.X)
-      ((finiteEtaleFiberFunctor y).map (coverBaseChangeHom k' Polynomial.X φT) q)
+  let q₀ : (AlgebraicGeometry.finiteEtaleFiberFunctor (y.map T)).obj (cover k' (Polynomial k') Polynomial.X) :=
+    AlgebraicGeometry.finiteEtaleFiberProjection T y (cover k' (Polynomial k') Polynomial.X)
+      ((AlgebraicGeometry.finiteEtaleFiberFunctor y).map (coverBaseChangeHom k' Polynomial.X φT) q)
   let χ₀ := (torsorCover k' (Polynomial k') Polynomial.X).character (y.map T) q₀
   have hχ₀ : ∀ S : Set (Multiplicative k'), IsOpen (χ₀ ⁻¹' S) := by
     let : TopologicalSpace (Multiplicative k') := ⊥
@@ -260,14 +260,14 @@ theorem isZero_homology_derivedLowerShriek_lisseEtaleSheaf_scaledLine (p : ℕ) 
       ((torsorCover k' (Polynomial k') Polynomial.X).continuous_character _ q₀)
   let M₀ := characterFactorContinuousModule (ZMod p) M.obj.obj.obj.V χ₀ hχ₀ ρK
   let eM : M ≅
-      (finiteTypeContinuousModuleRes (ZMod p) (etaleFundamentalGroupMap Tb.hom y)).obj M₀ :=
+      (finiteTypeContinuousModuleRes (ZMod p) (AlgebraicGeometry.etaleFundamentalGroupMap Tb.hom y)).obj M₀ :=
     finiteTypeContinuousModuleIsoOfLinearEquiv (ZMod p) (LinearEquiv.refl _ _) fun σ v => by
-      change (M.obj.obj.obj.ρ σ).asHom.hom v = ρK (χ₀ (etaleFundamentalGroupMap T y σ)) v
+      change (M.obj.obj.obj.ρ σ).asHom.hom v = ρK (χ₀ (AlgebraicGeometry.etaleFundamentalGroupMap T y σ)) v
       rw [hM]
       exact congrArg (fun c => ρK c v) (torsorCover_character_map k' Polynomial.X φT y q σ)
   obtain ⟨e₂⟩ := nonempty_etaleModuleInverseImage_lisseEtaleSheaf_iso B Tb y (ZMod p) M₀
   let G₀ := (lisseEtaleSheaf B 𝔸 (y.map T) (ZMod p)).obj M₀
-  obtain ⟨j₀, -⟩ := hasCompactification_of_compactSpace_quasiSeparatedSpace
+  obtain ⟨j₀, -⟩ := AlgebraicGeometry.hasCompactification_of_compactSpace_quasiSeparatedSpace
     (affineLineStructureMap k')
   have h0 : IsZero ((derivedLowerShriek.{u, 0} (affineLineStructureMap k') j₀ (ZMod p)).obj
       ((DerivedCategory.Plus.singleFunctor _ 0).obj G₀)) :=
@@ -284,11 +284,11 @@ theorem isZero_homology_derivedLowerShriek_lisseEtaleSheaf_scaledLine (p : ℕ) 
 `𝔸¹_Ω → 𝔸¹_{k'}`. -/
 theorem isZero_homology_derivedLowerShriek_lisseEtaleSheaf_affineLine_of_trivial (p : ℕ)
     [Fact p.Prime] (hp : IsUnit (Fintype.card k' : ZMod p))
-    (y : GeometricPoint (Spec (.of (Polynomial Ω))))
+    (y : AlgebraicGeometry.GeometricPoint (Spec (.of (Polynomial Ω))))
     (M : FiniteTypeContinuousModule.{0, u + 1, u + 1} (ZMod p)
-      (EtaleFundamentalGroup (Spec (.of (Polynomial Ω))) y))
+      (AlgebraicGeometry.EtaleFundamentalGroup (Spec (.of (Polynomial Ω))) y))
     (hM : ∀ σ, M.obj.obj.obj.ρ σ = 1)
-    (j : CompactificationOf (Over.mk (Spec.map (CommRingCat.ofHom (C : Ω →+* Polynomial Ω)))))
+    (j : AlgebraicGeometry.CompactificationOf (Over.mk (Spec.map (CommRingCat.ofHom (C : Ω →+* Polynomial Ω)))))
     (i : ℤ) (hi : i ≠ 2) :
     IsZero ((DerivedCategory.Plus.homologyFunctor _ i).obj
       ((derivedLowerShriek.{u, 0} (Spec.map (CommRingCat.ofHom (C : Ω →+* Polynomial Ω))) j
@@ -299,7 +299,7 @@ theorem isZero_homology_derivedLowerShriek_lisseEtaleSheaf_affineLine_of_trivial
   have : Finite M.obj.obj.obj.V := Module.finite_of_finite (ZMod p)
   let ι := algebraMap k' Ω
   have sq := isPullback_specMap_scaledCoordinate k' ι (1 : Ω) one_ne_zero
-  obtain ⟨j₀, -⟩ := hasCompactification_of_compactSpace_quasiSeparatedSpace
+  obtain ⟨j₀, -⟩ := AlgebraicGeometry.hasCompactification_of_compactSpace_quasiSeparatedSpace
     (affineLineStructureMap k')
   have h0 := isZero_homology_derivedLowerShriek_constantSheaf_affineLine k' (ZMod p) hp j₀
     M.obj.obj.obj.V i hi
@@ -317,15 +317,15 @@ trivial, so `π₁` acts trivially on `(ℤ/ℓ)^r`; for `a ≠ 0` the character
 invariants since `∑_c N(c) = 0`. -/
 theorem isZero_homology_one_derivedLowerShriek_levelModule_scaledLine {ℓ : ℕ} [Fact ℓ.Prime]
     (hℓ : IsUnit (Fintype.card k' : ZMod (ℓ ^ (0 + 1)))) {r : ℕ}
-    (y : GeometricPoint (Spec (.of (Polynomial Ω)))) (a : Ω)
-    (q : (finiteEtaleFiberFunctor y).obj (cover k' (Polynomial Ω) (C a * Polynomial.X)))
-    (τ : EtaleFundamentalGroup (Spec (.of (Polynomial Ω))) y →* GL (Fin r) ℤ_[ℓ])
+    (y : AlgebraicGeometry.GeometricPoint (Spec (.of (Polynomial Ω)))) (a : Ω)
+    (q : (AlgebraicGeometry.finiteEtaleFiberFunctor y).obj (cover k' (Polynomial Ω) (C a * Polynomial.X)))
+    (τ : AlgebraicGeometry.EtaleFundamentalGroup (Spec (.of (Polynomial Ω))) y →* GL (Fin r) ℤ_[ℓ])
     (hτ : Continuous τ) (N : k' → Matrix (Fin r) (Fin r) ℚ_[ℓ])
     (hτN : ∀ γ, (PadicInt.Coe.ringHom (p := ℓ)).mapMatrix (τ γ).val =
       N (Multiplicative.toAdd
         ((torsorCover k' (Polynomial Ω) (C a * Polynomial.X)).character y q γ)))
     (hN0 : N 0 = 1) (hN : ∑ c : k', N c = 0)
-    (j : CompactificationOf (Over.mk (Spec.map (CommRingCat.ofHom (C : Ω →+* Polynomial Ω))))) :
+    (j : AlgebraicGeometry.CompactificationOf (Over.mk (Spec.map (CommRingCat.ofHom (C : Ω →+* Polynomial Ω))))) :
     IsZero ((DerivedCategory.Plus.homologyFunctor _ 1).obj
       ((derivedLowerShriek.{u, 0} (Spec.map (CommRingCat.ofHom (C : Ω →+* Polynomial Ω))) j
         (ZMod (ℓ ^ (0 + 1)))).obj ((DerivedCategory.Plus.singleFunctor _ 0).obj
@@ -339,7 +339,7 @@ theorem isZero_homology_one_derivedLowerShriek_levelModule_scaledLine {ℓ : ℕ
     apply mapMatrix_padicInt_injective
     rw [hτN, show (torsorCover k' (Polynomial Ω) (C a * Polynomial.X)).character y q γ = 1 from hγ,
       toAdd_one, hN0, Units.val_one, map_one]
-  let L : EtaleFundamentalGroup (Spec (.of (Polynomial Ω))) y →*
+  let L : AlgebraicGeometry.EtaleFundamentalGroup (Spec (.of (Polynomial Ω))) y →*
       Module.End (ZMod (ℓ ^ (0 + 1))) (ULift.{u + 1} (Fin r → ZMod (ℓ ^ (0 + 1)))) :=
     levelULiftRepresentation.{u + 1, u + 1} τ (0 + 1)
   have hL1 : ∀ γ, τ γ = 1 → L γ = 1 := fun γ hγ =>

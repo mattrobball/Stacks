@@ -75,7 +75,7 @@ algebraically closed, then `H²(R g_!(R j_* F)) = 0` for every sheaf `F` of `ℤ
 `U₀`. -/
 theorem isZero_homology_two_derivedLowerShriek_derivedDirectImage_of_isAffine (Ω : Type u)
     [Field Ω] [IsAlgClosed Ω] {U U₀ V D : Scheme.{u}} (g : U ⟶ Spec (.of Ω))
-    (jc : CompactificationOf (Over.mk g)) (j : U₀ ⟶ U) [IsOpenImmersion j] (i : D ⟶ jc.space)
+    (jc : AlgebraicGeometry.CompactificationOf (Over.mk g)) (j : U₀ ⟶ U) [IsOpenImmersion j] (i : D ⟶ jc.space)
     [IsClosedImmersion i] (hei : Set.range jc.immersion.base = (Set.range i.base)ᶜ)
     (v : V ⟶ jc.space) [IsOpenImmersion v] (c : D ⟶ V) (hc : c ≫ v = i) (e' : U₀ ⟶ V)
     [IsOpenImmersion e'] (sq : IsPullback e' j v jc.immersion)

@@ -74,9 +74,10 @@ because part of the import closure supplies a global instance of the same class.
 * [Stacks Project, Lemma 36.21.3 (Tag 0DHY)](https://stacks.math.columbia.edu/tag/0DHY)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits TopologicalSpace StrictlyPerfect
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.TopologicalSpace StrictlyPerfect
 open RingedSpaceModuleAdjunction
 open StacksDraft.TorAmplitude
 open AlgebraicGeometry.BaseChangeTorAmplitude
@@ -87,10 +88,11 @@ universe u
 attribute [local instance 10000] HasDerivedCategory.standard
 
 namespace AlgebraicGeometry.RingedSpace.KFlatDerivedPullback
+open scoped _root_.AlgebraicGeometry _root_.AlgebraicGeometry.RingedSpace
 
 /-- **The derived pullback of a pseudo-coherent object along a morphism of ringed spaces is
 pseudo-coherent.** The unbounded form of Stacks 09U7. -/
-public theorem isPseudoCoherent_derivedPullback {X Y : RingedSpace.{u, u}} (f : X ⟶ Y)
+public theorem isPseudoCoherent_derivedPullback {X Y : AlgebraicGeometry.RingedSpace.{u, u}} (f : X ⟶ Y)
     (E : DerivedCategory (OXMod.{u, u} Y)) (hE : IsPseudoCoherent (X := Y) E) :
     IsPseudoCoherent (X := X) ((derivedPullback f).obj E) :=
   (isPseudoCoherent_iff_forall ((derivedPullback f).obj E)).2 fun m =>
@@ -99,10 +101,11 @@ public theorem isPseudoCoherent_derivedPullback {X Y : RingedSpace.{u, u}} (f : 
 end AlgebraicGeometry.RingedSpace.KFlatDerivedPullback
 
 namespace AlgebraicGeometry.Scheme.Hom
+open scoped _root_.AlgebraicGeometry _root_.AlgebraicGeometry.Scheme _root_.AlgebraicGeometry.Scheme.Hom
 
 /-- **The derived pullback of an `m`-pseudo-coherent object along a morphism of schemes is
 `m`-pseudo-coherent.** Stacks 09U7 read at the morphism of ringed spaces underlying `f`. -/
-public theorem isPseudoCoherentFrom_derivedPullback {X Y : Scheme.{u}} (f : X ⟶ Y)
+public theorem isPseudoCoherentFrom_derivedPullback {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y)
     (E : DerivedCategory (OXMod.{u, u} Y.toRingedSpace)) (m : ℤ)
     (hE : RingedSpace.IsPseudoCoherentFrom (X := Y.toRingedSpace) E m) :
     RingedSpace.IsPseudoCoherentFrom (X := X.toRingedSpace)
@@ -112,7 +115,7 @@ public theorem isPseudoCoherentFrom_derivedPullback {X Y : Scheme.{u}} (f : X �
 /-- **The derived pullback of a pseudo-coherent object along a morphism of schemes is
 pseudo-coherent.** The unbounded form of
 `AlgebraicGeometry.Scheme.Hom.isPseudoCoherentFrom_derivedPullback`. -/
-public theorem isPseudoCoherent_derivedPullback {X Y : Scheme.{u}} (f : X ⟶ Y)
+public theorem isPseudoCoherent_derivedPullback {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y)
     (E : DerivedCategory (OXMod.{u, u} Y.toRingedSpace))
     (hE : RingedSpace.IsPseudoCoherent (X := Y.toRingedSpace) E) :
     RingedSpace.IsPseudoCoherent (X := X.toRingedSpace)
@@ -122,21 +125,22 @@ public theorem isPseudoCoherent_derivedPullback {X Y : Scheme.{u}} (f : X ⟶ Y)
 end AlgebraicGeometry.Scheme.Hom
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- Finite Tor dimension over `R` of the restriction of scalars of `𝕃 : D(A)`, from Tor amplitude
 over `Spec A ⟶ Spec R` of an object isomorphic to the derived sheafification of `𝕃`. -/
 private theorem hasFiniteTorDimensionCanonical_restrictScalars_of_iso (R A : Type u) [CommRing R]
-    [CommRing A] [Algebra R A] {T : DerivedCategory (Spec (CommRingCat.of A)).Modules}
+    [CommRing A] [Algebra R A] {T : DerivedCategory (AlgebraicGeometry.Spec (CommRingCat.of A)).Modules}
     (𝕃 : DerivedCategory (ModuleCat.{u} A))
-    (eL : T ≅ (tilde.functor (CommRingCat.of A)).mapDerivedCategory.obj 𝕃)
+    (eL : T ≅ (AlgebraicGeometry.tilde.functor (CommRingCat.of A)).mapDerivedCategory.obj 𝕃)
     (hT : ∃ a b : ℤ, HasTorAmplitudeOver (AffineRelativeTorAmplitude.specMap R A) T a b) :
     HasFiniteTorDimensionCanonical R
       ((ModuleCat.restrictScalars (algebraMap R A)).mapDerivedCategory.obj 𝕃) := by
   obtain ⟨M, eQ⟩ : Σ' M : CochainComplex (ModuleCat.{u} A) ℤ, DerivedCategory.Q.obj M ≅ 𝕃 :=
     ⟨DerivedCategory.Q.objPreimage 𝕃, DerivedCategory.Q.objObjPreimageIso 𝕃⟩
   have eT : T ≅ DerivedCategory.Q.obj (Stacks.AffineTilde.tildeComplex M) :=
-    eL ≪≫ (tilde.functor (CommRingCat.of A)).mapDerivedCategory.mapIso eQ.symm ≪≫
-      (tilde.functor (CommRingCat.of A)).mapDerivedCategoryFactors.app M
+    eL ≪≫ (AlgebraicGeometry.tilde.functor (CommRingCat.of A)).mapDerivedCategory.mapIso eQ.symm ≪≫
+      (AlgebraicGeometry.tilde.functor (CommRingCat.of A)).mapDerivedCategoryFactors.app M
   have h₃ := (AffineRelativeTorAmplitude.exists_hasTorAmplitudeOver_tildeComplex_iff R A M).1
     (by
       obtain ⟨a, b, hab⟩ := hT
@@ -154,11 +158,11 @@ be an object of `D(𝒪_V)` of finite Tor dimension relative to `f.resLE U V e`,
 object of `D(Γ(X, V))` whose derived sheafification is the transport of `E` to `Spec Γ(X, V)`.
 Then `𝕃`, read over `Γ(Y, U)` along `f.appLE U V e`, has finite Tor dimension. -/
 public theorem hasFiniteTorDimensionCanonical_of_hasTorAmplitudeOver_resLE
-    {X Y : Scheme.{u}} (f : X ⟶ Y) {U : Y.Opens} {V : X.Opens} (hU : IsAffineOpen U)
-    (hV : IsAffineOpen V) (e : V ≤ f ⁻¹ᵁ U) (E : DerivedCategory V.toScheme.Modules)
+    {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y) {U : Y.Opens} {V : X.Opens} (hU : AlgebraicGeometry.IsAffineOpen U)
+    (hV : AlgebraicGeometry.IsAffineOpen V) (e : V ≤ f ⁻¹ᵁ U) (E : DerivedCategory V.toScheme.Modules)
     (𝕃 : DerivedCategory (ModuleCat.{u} Γ(X, V)))
     (eL : (derivedPullback hV.isoSpec.inv.toLRSHom.toShHom).obj E ≅
-      (tilde.functor Γ(X, V)).mapDerivedCategory.obj 𝕃)
+      (AlgebraicGeometry.tilde.functor Γ(X, V)).mapDerivedCategory.obj 𝕃)
     (hE : ∃ a b : ℤ, HasTorAmplitudeOver (f.resLE U V e) E a b) :
     letI : Algebra Γ(Y, U) Γ(X, V) := (f.appLE U V e).hom.toAlgebra
     HasFiniteTorDimensionCanonical Γ(Y, U)
@@ -175,21 +179,21 @@ with `V` identified with the spectrum of `Γ(V.toScheme, ⊤)` by
 `AlgebraicGeometry.Scheme.isoSpec` and the base ring taken to be `Γ(U.toScheme, ⊤)`, so that the
 algebra structure is the one given by `(f.resLE U V e).appTop`. -/
 public theorem hasFiniteTorDimensionCanonical_appTop_of_hasTorAmplitudeOver_resLE
-    {X Y : Scheme.{u}} (f : X ⟶ Y) {U : Y.Opens} {V : X.Opens} (hU : IsAffineOpen U)
-    (hV : IsAffineOpen V) (e : V ≤ f ⁻¹ᵁ U) (E : DerivedCategory V.toScheme.Modules)
+    {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y) {U : Y.Opens} {V : X.Opens} (hU : AlgebraicGeometry.IsAffineOpen U)
+    (hV : AlgebraicGeometry.IsAffineOpen V) (e : V ≤ f ⁻¹ᵁ U) (E : DerivedCategory V.toScheme.Modules)
     (𝕃 : DerivedCategory (ModuleCat.{u} Γ(V.toScheme, ⊤)))
     (eL :
-      haveI : IsAffine V.toScheme := hV
+      haveI : AlgebraicGeometry.IsAffine V.toScheme := hV
       (derivedPullback V.toScheme.isoSpec.inv.toLRSHom.toShHom).obj E ≅
-        (tilde.functor Γ(V.toScheme, ⊤)).mapDerivedCategory.obj 𝕃)
+        (AlgebraicGeometry.tilde.functor Γ(V.toScheme, ⊤)).mapDerivedCategory.obj 𝕃)
     (hE : ∃ a b : ℤ, HasTorAmplitudeOver (f.resLE U V e) E a b) :
     letI : Algebra Γ(U.toScheme, ⊤) Γ(V.toScheme, ⊤) :=
       ((f.resLE U V e).appTop).hom.toAlgebra
     HasFiniteTorDimensionCanonical Γ(U.toScheme, ⊤)
       ((ModuleCat.restrictScalars
         (algebraMap Γ(U.toScheme, ⊤) Γ(V.toScheme, ⊤))).mapDerivedCategory.obj 𝕃) := by
-  have : IsAffine U.toScheme := hU
-  have : IsAffine V.toScheme := hV
+  have : AlgebraicGeometry.IsAffine U.toScheme := hU
+  have : AlgebraicGeometry.IsAffine V.toScheme := hV
   let : Algebra Γ(U.toScheme, ⊤) Γ(V.toScheme, ⊤) := ((f.resLE U V e).appTop).hom.toAlgebra
   exact hasFiniteTorDimensionCanonical_restrictScalars_of_iso Γ(U.toScheme, ⊤) Γ(V.toScheme, ⊤) 𝕃 eL
     ((exists_hasTorAmplitudeOver_specMap_appTop_iff (f.resLE U V e) E).2 hE)
@@ -197,3 +201,4 @@ public theorem hasFiniteTorDimensionCanonical_appTop_of_hasTorAmplitudeOver_resL
 end AlgebraicGeometry
 
 end
+end Stacks

@@ -98,8 +98,8 @@ along the identity of `f ⁻¹ᵁ U`. This is
 and has the same proof. -/
 theorem pullbackSection_preimage_self {X Y : Scheme.{u}} (f : Y ⟶ X) (M : X.Modules)
     (U : X.Opens) (h : f ⁻¹ᵁ U ≤ f ⁻¹ᵁ U) (a : M.val.obj (op U)) :
-    Scheme.Modules.pullbackSection f M U (f ⁻¹ᵁ U) h a = unitSection f M U a := by
-  unfold Scheme.Modules.pullbackSection unitSection
+    AlgebraicGeometry.Scheme.Modules.pullbackSection f M U (f ⁻¹ᵁ U) h a = unitSection f M U a := by
+  unfold AlgebraicGeometry.Scheme.Modules.pullbackSection unitSection
   rw [show (homOfLE h).op = 𝟙 (op (f ⁻¹ᵁ U)) from Subsingleton.elim _ _]
   simp
   rfl
@@ -134,7 +134,7 @@ This is the pseudofunctoriality of the inverse image at one section:
 `AlgebraicGeometry.Scheme.Modules.pullbackSection_congr` and
 `Stacks.Chow.GenuineChern.pullbackId_hom_unitSection` are the three factors. -/
 theorem pullbackSection_collapse (F : X.Modules) (W : X.Opens) (s : F.val.obj (op W)) :
-    Scheme.Modules.pullbackSection σ
+    AlgebraicGeometry.Scheme.Modules.pullbackSection σ
         ((Scheme.Modules.pullback (bundle E).toBase).obj F)
         ((bundle E).toBase ⁻¹ᵁ W) W (preimage_toBase_preimage E hσ W).ge
         (unitSection (bundle E).toBase F W s) =
@@ -143,28 +143,28 @@ theorem pullbackSection_collapse (F : X.Modules) (W : X.Opens) (s : F.val.obj (o
           (Scheme.Modules.pullbackComp σ (bundle E).toBase).inv.app F).val.app (op W) s := by
   have hσπ : W ≤ σ ⁻¹ᵁ ((bundle E).toBase ⁻¹ᵁ W) := (preimage_toBase_preimage E hσ W).ge
   have hid : W ≤ (𝟙 X) ⁻¹ᵁ W := le_rfl
-  have h₁ : Scheme.Modules.pullbackSection (𝟙 X) F W W hid s =
+  have h₁ : AlgebraicGeometry.Scheme.Modules.pullbackSection (𝟙 X) F W W hid s =
       ((Scheme.Modules.pullbackId X).inv.app F).val.app (op W) s :=
     (pullbackSection_preimage_self (𝟙 X) F W hid s).trans
       (eq_inv_of_hom_eq (Scheme.Modules.pullbackId X) F W _ _
         (Stacks.Chow.GenuineChern.pullbackId_hom_unitSection X F W s))
-  have h₂ : Scheme.Modules.pullbackSection (σ ≫ (bundle E).toBase) F W W hσπ s =
+  have h₂ : AlgebraicGeometry.Scheme.Modules.pullbackSection (σ ≫ (bundle E).toBase) F W W hσπ s =
       ((Scheme.Modules.pullbackCongr hσ).inv.app F).val.app (op W)
         (((Scheme.Modules.pullbackId X).inv.app F).val.app (op W) s) :=
     eq_inv_of_hom_eq (Scheme.Modules.pullbackCongr hσ) F W _ _
-      ((Scheme.Modules.pullbackSection_congr hσ F W W hσπ hid s).trans h₁)
+      ((AlgebraicGeometry.Scheme.Modules.pullbackSection_congr hσ F W W hσπ hid s).trans h₁)
   have h₃ : ((Scheme.Modules.pullbackComp σ (bundle E).toBase).hom.app F).val.app (op W)
-        (Scheme.Modules.pullbackSection σ
+        (AlgebraicGeometry.Scheme.Modules.pullbackSection σ
           ((Scheme.Modules.pullback (bundle E).toBase).obj F)
           ((bundle E).toBase ⁻¹ᵁ W) W hσπ (unitSection (bundle E).toBase F W s)) =
-      Scheme.Modules.pullbackSection (σ ≫ (bundle E).toBase) F W W hσπ s :=
+      AlgebraicGeometry.Scheme.Modules.pullbackSection (σ ≫ (bundle E).toBase) F W W hσπ s :=
     (congrArg
         (fun y => ((Scheme.Modules.pullbackComp σ (bundle E).toBase).hom.app F).val.app (op W)
-          (Scheme.Modules.pullbackSection σ
+          (AlgebraicGeometry.Scheme.Modules.pullbackSection σ
             ((Scheme.Modules.pullback (bundle E).toBase).obj F)
             ((bundle E).toBase ⁻¹ᵁ W) W hσπ y))
         (pullbackSection_preimage_self (bundle E).toBase F W le_rfl s).symm).trans
-      (Scheme.Modules.pullbackSection_comp σ (bundle E).toBase F W
+      (AlgebraicGeometry.Scheme.Modules.pullbackSection_comp σ (bundle E).toBase F W
         ((bundle E).toBase ⁻¹ᵁ W) W le_rfl hσπ hσπ s)
   exact (eq_inv_of_hom_eq (Scheme.Modules.pullbackComp σ (bundle E).toBase) F W _ _ h₃).trans
     (congrArg
@@ -188,13 +188,13 @@ the hypothesis of
 `Stacks.ProjectiveBundleConormal.preimage_basicOpen_eq_top_pullbackSection`. -/
 theorem hom_pullbackSection_tautologicalMap (W : X.Opens) (s : E.val.obj (op W)) :
     e.hom.val.app (op W)
-        (Scheme.Modules.pullbackSection σ (tautologicalTwist E (symPieces E))
+        (AlgebraicGeometry.Scheme.Modules.pullbackSection σ (tautologicalTwist E (symPieces E))
           ((bundle E).toBase ⁻¹ᵁ W) W (preimage_toBase_preimage E hσ W).ge
           ((tautologicalMap E (symPieces E)).val.app (op ((bundle E).toBase ⁻¹ᵁ W))
             (unitSection (bundle E).toBase E W s))) =
       Q.q.val.app (op W) s :=
   (congrArg (e.hom.val.app (op W))
-      ((Scheme.Modules.pullbackSection_naturality σ (tautologicalMap E (symPieces E))
+      ((AlgebraicGeometry.Scheme.Modules.pullbackSection_naturality σ (tautologicalMap E (symPieces E))
           ((bundle E).toBase ⁻¹ᵁ W) W (preimage_toBase_preimage E hσ W).ge
           (unitSection (bundle E).toBase E W s)).symm.trans
         (congrArg

@@ -37,15 +37,17 @@ proof.
 * [Stacks Project, Tag 045F](https://stacks.math.columbia.edu/tag/045F)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 universe u v w
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **Stacks 045F.** If a property `P` of morphisms of algebraic spaces over `S` implies a
 property `P'`, then a 1-morphism of categories fibred in groupoids over `(Sch/S)_fppf` which is
@@ -60,7 +62,7 @@ theorem hasRelativeProperty_mono
     [P.IsStableUnderBaseChange] [P.IsLocalAtTarget (Space.Topology.fppf.precoverage B S hS)]
     [P'.IsStableUnderBaseChange] [P'.IsLocalAtTarget (Space.Topology.fppf.precoverage B S hS)]
     (hPP' : P ≤ P')
-    {𝒳 𝒴 : CatFiberedInGroupoids.{u, v, u + 1, w} (BigFppfOver B S hS)} {f : 𝒳 ⟶ 𝒴}
+    {𝒳 𝒴 : CategoryTheory.CatFiberedInGroupoids.{u, v, u + 1, w} (BigFppfOver B S hS)} {f : 𝒳 ⟶ 𝒴}
     (hf : IsRepresentableByAlgebraicSpaces B S hS f.hom)
     (hP : HasRelativeProperty B S hS P f hf) :
     HasRelativeProperty B S hS P' f hf :=
@@ -69,3 +71,4 @@ theorem hasRelativeProperty_mono
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

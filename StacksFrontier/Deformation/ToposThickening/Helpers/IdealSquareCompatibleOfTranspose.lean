@@ -29,10 +29,11 @@ This module is a helper and carries no `@[stacks]` attribute.
 * [Stacks Project, Tag 0CYF](https://stacks.math.columbia.edu/tag/0CYF)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
-open AlgebraicGeometry (RingedSite RingedToposHom)
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
+open _root_.Stacks.AlgebraicGeometry (RingedSite RingedToposHom)
 open Stacks.Sheaves.ToposPushforward (pushforwardCommRingFunctor pushforwardModuleFunctor)
 open Stacks.Sheaves.RingedToposModules.RingedToposHom (pullbackModules)
 
@@ -98,7 +99,7 @@ end Ideal
 
 /-- A composite through a factorisation `ψ ≫ a = ν ≫ J ψ₂`, a naturality square
 `r ≫ m' = J m ≫ r'` and `ψ₂ ≫ m = red`. -/
-theorem _root_.CategoryTheory.comp_comp_comp_eq_of_comp_eq_map {𝒞 𝒟 : Type*} [Category* 𝒞]
+theorem _root_.Stacks.CategoryTheory.comp_comp_comp_eq_of_comp_eq_map {𝒞 𝒟 : Type*} [Category* 𝒞]
     [Category* 𝒟] (J : 𝒞 ⥤ 𝒟) {P I R R' Z : 𝒟} {Q I₂ M₂ : 𝒞}
     (ψ : P ⟶ I) (a : I ⟶ J.obj I₂) (r : J.obj I₂ ⟶ R) (m' : R ⟶ R') (x : R' ⟶ Z)
     (ν : P ⟶ J.obj Q) (ψ₂ : Q ⟶ I₂) (m : I₂ ⟶ M₂) (r' : J.obj M₂ ⟶ R') (red : Q ⟶ M₂)
@@ -213,10 +214,11 @@ theorem idealSquareCompatible_of_transpose
   refine H₂.trans ?_
   refine Eq.symm ((congrArg (CategoryStruct.comp (MorphismOfThickenings.ofFirstOrderThickenings i₁
     t₁ f₁ f'₁ hi₁ ht₁ comm₁).idealMap) eR).trans ?_)
-  exact comp_comp_comp_eq_of_comp_eq_map _ _ _ _ _ _ _ _ _ _ _ hc
+  exact CategoryTheory.comp_comp_comp_eq_of_comp_eq_map _ _ _ _ _ _ _ _ _ _ _ hc
     (D.map_comp_restrictIso_hom (basePullbackIdealIsoIdeal i₂ t₂ f₂ f'₂ hi₂ ht₂ comm₂ hf'₂
       hstrict₂).inv) h₂
 
 end Deformation.ToposThickening.ThickeningTargetMorphism
 
 end
+end Stacks

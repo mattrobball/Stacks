@@ -64,6 +64,7 @@ the universe of the site instead.
 * [Stacks: Grothendieck's AB conditions](https://stacks.math.columbia.edu/tag/079A)
 -/
 
+namespace Stacks
 @[expose] public section
 
 universe t v w u r
@@ -81,18 +82,19 @@ theorem CategoryTheory.locallySmall_functor {C : Type u} [Category.{w} C] {D : T
       (fun α β h ↦ by ext X; exact congrFun h X)
 
 namespace Shrink
+open scoped _root_.Shrink
 
 variable {α : Type*} {β : Type*} {γ : Type*} [AddCommGroup α] [AddCommGroup β]
   [AddCommGroup γ] [Small.{v} α] [Small.{v} β] [Small.{v} γ]
 
 /-- An additive map between `v`-small abelian groups, read on the shrunk types. -/
 noncomputable def mapAddMonoidHom (f : α →+ β) : Shrink.{v} α →+ Shrink.{v} β :=
-  (addEquiv.symm.toAddMonoidHom.comp f).comp addEquiv.toAddMonoidHom
+  (_root_.Shrink.addEquiv.symm.toAddMonoidHom.comp f).comp _root_.Shrink.addEquiv.toAddMonoidHom
 
 /-- `mapAddMonoidHom f` sends `x` to the shrinking of `f` applied to the unshrinking of `x`. -/
 @[simp]
 lemma mapAddMonoidHom_apply (f : α →+ β) (x : Shrink.{v} α) :
-    mapAddMonoidHom f x = addEquiv.symm (f (addEquiv x)) := rfl
+    mapAddMonoidHom f x = _root_.Shrink.addEquiv.symm (f (_root_.Shrink.addEquiv x)) := rfl
 
 /-- `mapAddMonoidHom` sends the identity to the identity. -/
 @[simp]
@@ -112,17 +114,18 @@ variable {S : Type*} [Semiring S] [Module S α]
 
 /-- Shrinking is compatible with scalar multiplication. -/
 lemma addEquiv_smul (c : S) (a : Shrink.{v} α) :
-    addEquiv (c • a) = c • addEquiv (α := α) a :=
-  (linearEquiv S α).map_smul c a
+    _root_.Shrink.addEquiv (c • a) = c • _root_.Shrink.addEquiv (α := α) a :=
+  (_root_.Shrink.linearEquiv S α).map_smul c a
 
 /-- Unshrinking is compatible with scalar multiplication. -/
 lemma addEquiv_symm_smul (c : S) (b : α) :
-    (addEquiv (α := α)).symm (c • b) = c • (addEquiv (α := α)).symm b :=
-  (linearEquiv S α).symm.map_smul c b
+    (_root_.Shrink.addEquiv (α := α)).symm (c • b) = c • (_root_.Shrink.addEquiv (α := α)).symm b :=
+  (_root_.Shrink.linearEquiv S α).symm.map_smul c b
 
 end Shrink
 
 namespace PresheafOfModules
+open scoped _root_.PresheafOfModules
 
 variable {C : Type u} [Category.{w} C] (R : Cᵒᵖ ⥤ RingCat.{r}) [∀ X, Small.{v} (R.obj X)]
   (F : Cᵒᵖ ⥤ Type t) [∀ X, Small.{v} (F.obj X)]
@@ -179,7 +182,7 @@ lemma freeAbPresheafShrink_map_smul {X Y : Cᵒᵖ} (f : X ⟶ Y) (c : R.obj X)
 /-- The free presheaf of modules on a presheaf of types `F`, in a module universe
 independent of the universes of the site, of its homs and of the rings. -/
 noncomputable def freeObjShrink : PresheafOfModules.{v} R :=
-  ofPresheaf (freeAbPresheafShrink R F : Cᵒᵖ ⥤ AddCommGrpCat.{v})
+  _root_.PresheafOfModules.ofPresheaf (freeAbPresheafShrink R F : Cᵒᵖ ⥤ AddCommGrpCat.{v})
     (fun {_ _} f c a ↦ freeAbPresheafShrink_map_smul R F f c a)
 
 section Desc
@@ -223,7 +226,7 @@ include hφ in
 /-- The morphism of presheaves of modules out of `freeObjShrink R F` determined by a natural
 family of maps `F.obj X → M.obj X`. -/
 noncomputable def freeObjDescShrink : (freeObjShrink R F : PresheafOfModules.{v} R) ⟶ M :=
-  homMk (freeAbDescShrink φ hφ) (fun X c a ↦
+  _root_.PresheafOfModules.homMk (freeAbDescShrink φ hφ) (fun X c a ↦
     (congrArg (fun z ↦ Finsupp.lift (M.obj X) (R.obj X) (F.obj X) (φ X) z)
         (Shrink.addEquiv_smul c a)).trans
       (map_smul (Finsupp.lift (M.obj X) (R.obj X) (F.obj X) (φ X)) c _))
@@ -297,12 +300,13 @@ omit [∀ X, Small.{v} (R.obj X)] in
 /-- Presheaves of modules are locally `v`-small when the site is `v`-small: a morphism is a
 family of semilinear maps between modules in `Type v`, indexed by the objects of the site. -/
 theorem locallySmall_of_small [Small.{v} C] : LocallySmall.{v} (PresheafOfModules.{v} R) :=
-  have : LocallySmall.{v} (Cᵒᵖ ⥤ AddCommGrpCat.{v}) := locallySmall_functor
-  locallySmall_of_faithful (toPresheaf R)
+  have : LocallySmall.{v} (Cᵒᵖ ⥤ AddCommGrpCat.{v}) := CategoryTheory.locallySmall_functor
+  locallySmall_of_faithful (_root_.PresheafOfModules.toPresheaf R)
 
 end PresheafOfModules
 
 namespace SheafOfModules
+open scoped _root_.SheafOfModules
 
 variable {C : Type u} [Category.{w} C] {J : GrothendieckTopology C} (R : Sheaf J RingCat.{r})
   [UnivLE.{u, v}] [UnivLE.{w, v}] [UnivLE.{r, v}]
@@ -346,3 +350,4 @@ theorem enoughInjectives_of_univLE : EnoughInjectives (SheafOfModules.{v} R) :=
 end SheafOfModules
 
 end
+end Stacks

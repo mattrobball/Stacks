@@ -138,9 +138,9 @@ private theorem norm_toAlgebra_of_bijective {R S : Type*} [Field R] [CommRing S]
 
 /-- The function-field map of a dominant morphism of integral schemes depends only on the
 morphism; the dominance instance is a proposition. -/
-private theorem dominantFunctionFieldMap_congr {A B : Scheme.{u}} [IsIntegral A] [IsIntegral B]
+private theorem dominantFunctionFieldMap_congr {A B : Scheme.{u}} [AlgebraicGeometry.IsIntegral A] [AlgebraicGeometry.IsIntegral B]
     {f f' : A ⟶ B} [IsDominant f] [IsDominant f'] (h : f = f') :
-    dominantFunctionFieldMap f = dominantFunctionFieldMap f' := by
+    AlgebraicGeometry.dominantFunctionFieldMap f = AlgebraicGeometry.dominantFunctionFieldMap f' := by
   subst h
   rfl
 
@@ -157,8 +157,8 @@ instance isOpenImmersion_graphInclusion {X S : Scheme.{u}} (sX : X ⟶ S) (U : X
 section GenericPoint
 
 variable {X S : Scheme.{u}} (sX : X ⟶ S) (U : X.Opens) (s : Γ(X, U))
-  [IsIntegral X] [Nonempty U.toScheme] [QuasiCompact U.ι]
-  [IsIntegral (graphClosure sX U s)]
+  [AlgebraicGeometry.IsIntegral X] [Nonempty U.toScheme] [QuasiCompact U.ι]
+  [AlgebraicGeometry.IsIntegral (graphClosure sX U s)]
 
 /-- A nonempty open of an integral scheme is dense, hence its immersion is dominant. -/
 instance isDominant_opens_ι_of_nonempty : IsDominant U.ι :=
@@ -180,7 +180,7 @@ theorem graphProjection_genericPoint :
 
 /-- The projection `p : Y ⟶ X` is dominant: it hits the generic point of `X`. -/
 instance isDominant_graphProjection : IsDominant (graphProjection sX U s) :=
-  ((tfae_isDominant_of_isIntegral (graphProjection sX U s)).out 1 2).mpr
+  ((AlgebraicGeometry.tfae_isDominant_of_isIntegral (graphProjection sX U s)).out 1 2).mpr
     (graphProjection_genericPoint sX U s)
 
 /-- At the generic point of `Y` the projection induces an isomorphism of residue fields: it does
@@ -200,19 +200,19 @@ theorem isIso_residueFieldMap_graphProjection :
 graph is the function-field map of the dominant open immersion `U ⟶ X`, which is bijective, and
 the graph's own function-field map is injective. -/
 theorem bijective_dominantFunctionFieldMap_graphProjection :
-    Function.Bijective (dominantFunctionFieldMap (graphProjection sX U s)) := by
+    Function.Bijective (AlgebraicGeometry.dominantFunctionFieldMap (graphProjection sX U s)) := by
   refine ⟨RingHom.injective _, fun b => ?_⟩
-  have hcomp : dominantFunctionFieldMap (graphInclusion sX U s ≫ graphProjection sX U s) =
-      (dominantFunctionFieldMap (graphInclusion sX U s)).comp
-        (dominantFunctionFieldMap (graphProjection sX U s)) :=
+  have hcomp : AlgebraicGeometry.dominantFunctionFieldMap (graphInclusion sX U s ≫ graphProjection sX U s) =
+      (AlgebraicGeometry.dominantFunctionFieldMap (graphInclusion sX U s)).comp
+        (AlgebraicGeometry.dominantFunctionFieldMap (graphProjection sX U s)) :=
     dominantFunctionFieldMap_comp _ _
   have hsurj : Function.Surjective
-      (dominantFunctionFieldMap (graphInclusion sX U s ≫ graphProjection sX U s)) := by
+      (AlgebraicGeometry.dominantFunctionFieldMap (graphInclusion sX U s ≫ graphProjection sX U s)) := by
     rw [dominantFunctionFieldMap_congr (graphInclusion_comp_graphProjection sX U s)]
     exact (functionFieldEquiv_openImmersion U.ι).surjective
-  obtain ⟨a, ha⟩ := hsurj (dominantFunctionFieldMap (graphInclusion sX U s) b)
+  obtain ⟨a, ha⟩ := hsurj (AlgebraicGeometry.dominantFunctionFieldMap (graphInclusion sX U s) b)
   rw [hcomp] at ha
-  exact ⟨a, RingHom.injective (dominantFunctionFieldMap (graphInclusion sX U s)) ha⟩
+  exact ⟨a, RingHom.injective (AlgebraicGeometry.dominantFunctionFieldMap (graphInclusion sX U s)) ha⟩
 
 /-- The function-field extension induced by `p : Y ⟶ X` has degree one. The extension is
 carried as an instance argument together with the hypothesis that its structure map is the
@@ -221,7 +221,7 @@ function-field map of `p`, as in
 theorem finrank_functionField_graphClosure
     [Algebra X.functionField (graphClosure sX U s).functionField]
     (halg : algebraMap X.functionField (graphClosure sX U s).functionField =
-      dominantFunctionFieldMap (graphProjection sX U s)) :
+      AlgebraicGeometry.dominantFunctionFieldMap (graphProjection sX U s)) :
     Module.finrank X.functionField (graphClosure sX U s).functionField = 1 := by
   refine Module.finrank_of_bijective_algebraMap ?_
   rw [halg]
@@ -231,8 +231,8 @@ theorem finrank_functionField_graphClosure
 extension having degree one. -/
 theorem norm_dominantFunctionFieldMap_graphProjection (a : X.functionField) :
     letI : Algebra X.functionField (graphClosure sX U s).functionField :=
-      (dominantFunctionFieldMap (graphProjection sX U s)).toAlgebra
-    Algebra.norm X.functionField (dominantFunctionFieldMap (graphProjection sX U s) a) = a :=
+      (AlgebraicGeometry.dominantFunctionFieldMap (graphProjection sX U s)).toAlgebra
+    Algebra.norm X.functionField (AlgebraicGeometry.dominantFunctionFieldMap (graphProjection sX U s) a) = a :=
   norm_toAlgebra_of_bijective _ (bijective_dominantFunctionFieldMap_graphProjection sX U s) a
 
 end GenericPoint
@@ -298,12 +298,12 @@ theorem notMem_support_lineInfinityDivisor_sectionToLine {X S : Scheme.{u}} (sX 
 section Fibres
 
 variable {X S : Scheme.{u}} (sX : X ⟶ S) (U : X.Opens) (g : (Γ(X, U))ˣ)
-  [IsIntegral X] [QuasiCompact U.ι]
+  [AlgebraicGeometry.IsIntegral X] [QuasiCompact U.ι]
 
 /-- The generic point of `Y` is not in the pullback of `D` along `q` if the image of `U` in `ℙ¹_S`
 misses `D`. -/
 private theorem notMem_support_comap_graphLineProjection_genericPoint [Nonempty U.toScheme]
-    [IsIntegral (graphClosure sX U ↑g)] (D : (relativeProjectiveLine S).IdealSheafData)
+    [AlgebraicGeometry.IsIntegral (graphClosure sX U ↑g)] (D : (relativeProjectiveLine S).IdealSheafData)
     (hD : ∀ x : U.toScheme, (sectionToLine sX U ↑g).base x ∉ (D.support : Set _)) :
     genericPoint (graphClosure sX U ↑g) ∉
       ((D.comap (graphLineProjection sX U ↑g)).support : Set (graphClosure sX U ↑g)) := by
@@ -325,7 +325,7 @@ private theorem isPullbackDefined_graphLineProjection_of_notMem (hU : Dense (U :
   have hne : Nonempty U.toScheme := by
     obtain ⟨x, hx⟩ := hU.nonempty
     exact ⟨⟨x, hx⟩⟩
-  have hY : IsIntegral (graphClosure sX U ↑g) := isIntegral_graphClosure sX U ↑g hU
+  have hY : AlgebraicGeometry.IsIntegral (graphClosure sX U ↑g) := isIntegral_graphClosure sX U ↑g hU
   refine Stacks.Divisors.isEffectiveCartierDivisor_of_isLocallyPrincipal _ ?_
     (Stacks.Divisors.isLocallyPrincipal_comap _ _
       (Stacks.Divisors.isLocallyPrincipal_of_isEffectiveCartierDivisor _ hD))
@@ -337,7 +337,7 @@ private theorem isPullbackDefined_graphLineProjection_of_notMem (hU : Dense (U :
 /-- The generic point of `Y` is not in `Y₀`: it is the image of the generic point of `U`, whose
 image in `ℙ¹_S` misses `D₀` because the section is a unit. -/
 theorem notMem_support_graphZeroFiber_genericPoint [Nonempty U.toScheme]
-    [IsIntegral (graphClosure sX U ↑g)] :
+    [AlgebraicGeometry.IsIntegral (graphClosure sX U ↑g)] :
     genericPoint (graphClosure sX U ↑g) ∉
       ((graphZeroFiber sX U ↑g).support : Set (graphClosure sX U ↑g)) :=
   notMem_support_comap_graphLineProjection_genericPoint sX U g _
@@ -346,7 +346,7 @@ theorem notMem_support_graphZeroFiber_genericPoint [Nonempty U.toScheme]
 /-- The generic point of `Y` is not in `Y_∞`: its image in `ℙ¹_S` lies in the affine chart,
 which `D_∞` does not meet. -/
 theorem notMem_support_graphInfinityFiber_genericPoint [Nonempty U.toScheme]
-    [IsIntegral (graphClosure sX U ↑g)] :
+    [AlgebraicGeometry.IsIntegral (graphClosure sX U ↑g)] :
     genericPoint (graphClosure sX U ↑g) ∉
       ((graphInfinityFiber sX U ↑g).support : Set (graphClosure sX U ↑g)) :=
   notMem_support_comap_graphLineProjection_genericPoint sX U g _
@@ -376,7 +376,7 @@ end Fibres
 section Cycles
 
 variable (C : ChowSituation.{u}) {X : Scheme.{u}} (sX : X ⟶ C.S)
-  [LocallyOfFiniteType sX] [IsIntegral X] (U : X.Opens) (g : (Γ(X, U))ˣ)
+  [LocallyOfFiniteType sX] [AlgebraicGeometry.IsIntegral X] (U : X.Opens) (g : (Γ(X, U))ˣ)
 
 /-- `Y` has the same delta-dimension as `X`: both are integral, and `p` carries the generic
 point of `Y` to the generic point of `X` with an isomorphism of residue fields. -/
@@ -388,7 +388,7 @@ theorem schemeDeltaDimension_graphClosure [QuasiCompact U.ι] (n : ℤ)
   have hne : Nonempty U.toScheme := by
     obtain ⟨x, hx⟩ := hU.nonempty
     exact ⟨⟨x, hx⟩⟩
-  have hY : IsIntegral (graphClosure sX U ↑g) := isIntegral_graphClosure sX U ↑g hU
+  have hY : AlgebraicGeometry.IsIntegral (graphClosure sX U ↑g) := isIntegral_graphClosure sX U ↑g hU
   rw [schemeDeltaDimension_eq_genericPoint C (graphBaseMorphism sX U ↑g),
     show graphBaseMorphism sX U (g : Γ(X, U)) = graphProjection sX U ↑g ≫ sX from rfl,
     relativeDimension_eq_of_residueFieldMap_isIso C sX (graphProjection sX U ↑g)
@@ -401,9 +401,9 @@ omit [LocallyOfFiniteType sX] in
 section `s` on the dense open `U ⊆ X` to the rational function represented by its pullback on
 `p⁻¹(U) ⊆ Y`, which is the rational function of `Y` that Tag 02RQ uses. -/
 theorem dominantFunctionFieldMap_graphRationalFunction [Nonempty U.toScheme] [QuasiCompact U.ι]
-    [IsIntegral (graphClosure sX U ↑g)] (hU : Dense (U : Set X))
+    [AlgebraicGeometry.IsIntegral (graphClosure sX U ↑g)] (hU : Dense (U : Set X))
     (hd : GraphPreimageDense sX U ↑g) :
-    dominantFunctionFieldMap (graphProjection sX U ↑g)
+    AlgebraicGeometry.dominantFunctionFieldMap (graphProjection sX U ↑g)
         ((rationalFunctionsEquivFunctionField X).val (ofSection X ⟨U, hU⟩ ↑g)) =
       (rationalFunctionsEquivFunctionField (graphClosure sX U ↑g)).val
         ↑(graphRationalFunction sX U g hd) := by
@@ -436,10 +436,10 @@ theorem principalDivisorCycle_eq_properPushforward [QuasiCompact U.ι] (n : ℤ)
     (f : (rationalFunctions X)ˣ) (hU : Dense (U : Set X))
     (hf : ofSection X ⟨U, hU⟩ ↑g = (f : rationalFunctions X))
     (hd : GraphPreimageDense sX U ↑g)
-    (hYint : IsIntegral (graphClosure sX U ↑g))
+    (hYint : AlgebraicGeometry.IsIntegral (graphClosure sX U ↑g))
     (hYft : LocallyOfFiniteType (graphBaseMorphism sX U ↑g))
     (hp : IsProper (graphProjection sX U ↑g)) :
-    letI : IsIntegral (graphClosure sX U ↑g) := hYint
+    letI : AlgebraicGeometry.IsIntegral (graphClosure sX U ↑g) := hYint
     letI : LocallyOfFiniteType (graphBaseMorphism sX U ↑g) := hYft
     letI : IsProper (graphProjection sX U ↑g) := hp
     ∀ hYdim : schemeDeltaDimension C (graphBaseMorphism sX U ↑g) = (n : EInt),

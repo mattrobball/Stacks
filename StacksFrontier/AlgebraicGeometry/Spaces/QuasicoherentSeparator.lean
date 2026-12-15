@@ -95,19 +95,21 @@ categorical `AlgebraicGeometry.Space.comparisonTransportBack_comm`.
 * [Stacks Project, Tag 0263](https://stacks.math.columbia.edu/tag/0263)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.modulePullback_additive
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasWeakSheafify
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsLocallyBijective
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 section Represented
 
@@ -117,7 +119,7 @@ noncomputable def representedAssociatedModuleFunctor (T : BigFppfOver B S hS) :
     ((BigFppfOver.toScheme B S hS).obj T).Modules ⥤
       Modules.{u, u} B S hS (representedAlgebraicSpace B S hS T).obj
         (representedAlgebraicSpace B S hS T).property :=
-  _root_.AlgebraicGeometry.SmallEtale.associatedModule (associatedBigEtaleSite B)
+  SmallEtale.associatedModule (associatedBigEtaleSite B)
       ((BigFppfOver.toScheme B S hS).obj T) T.left.property ⋙
     (representedSmallEtaleModuleEquivalence B S hS T).functor
 
@@ -129,7 +131,7 @@ module is the associated module of the Zariski pullback, naturally in the module
 noncomputable def representedAssociatedModulePullbackNatIso :
     representedAssociatedModuleFunctor B S hS T ⋙
         modulePullback B S hS (representedSpaceMap B S hS g) ≅
-      Scheme.Modules.pullback (B.inclusion.map g.left) ⋙
+      AlgebraicGeometry.Scheme.Modules.pullback (B.inclusion.map g.left) ⋙
         representedAssociatedModuleFunctor B S hS T' :=
   let e := representedSmallEtaleModuleEquivalence B S hS T
   let e' := representedSmallEtaleModuleEquivalence B S hS T'
@@ -141,7 +143,7 @@ noncomputable def representedAssociatedModulePullbackNatIso :
         Functor.isoWhiskerRight e.unitIso.symm _ ≪≫ Functor.leftUnitor _) e'.functor
   Functor.associator _ _ _ ≪≫ Functor.isoWhiskerLeft _ E1 ≪≫ (Functor.associator _ _ _).symm ≪≫
     Functor.isoWhiskerRight
-      (_root_.AlgebraicGeometry.SmallEtale.associatedModuleBaseChangeIso
+      (SmallEtale.associatedModuleBaseChangeIso
         (associatedBigEtaleSite B) g.left).symm e'.functor ≪≫ Functor.associator _ _ _
 
 end Represented
@@ -179,8 +181,8 @@ def restrictedQuasicoherentModule : QuasicoherentModule B S hS G where
     rw [← groupoidPullbackTransition_naturality B S hS G (M := E.obj) (N := Y.F.obj) ι hβ
         (GroupoidInAlgebraicSpaces.identityArrow G),
       Y.unit,
-      ← comp₂_eq (C := Modules.{u, u} B S hS G.objects.obj G.objects.property),
-      ← comp₂_eq (C := Modules.{u, u} B S hS G.objects.obj G.objects.property)]
+      ← CategoryTheory.comp₂_eq (C := Modules.{u, u} B S hS G.objects.obj G.objects.property),
+      ← CategoryTheory.comp₂_eq (C := Modules.{u, u} B S hS G.objects.obj G.objects.property)]
     exact (pullbackTransport_naturality₂ (M := E.obj) (N := Y.F.obj) ι
       ((GroupoidInAlgebraicSpaces.identityArrow_comp_target G).trans
         (GroupoidInAlgebraicSpaces.identityArrow_comp_source G).symm)).symm
@@ -439,15 +441,15 @@ noncomputable abbrev presentationCardinal : Cardinal.{u} :=
 
 /-- The source projection of the relation of a presentation is flat, being étale. -/
 instance flat_presentation_source :
-    Flat (B.inclusion.map P.source.left) := by
-  have h : Etale (PreRelation.source
+    AlgebraicGeometry.Flat (B.inclusion.map P.source.left) := by
+  have h : AlgebraicGeometry.Etale (PreRelation.source
       (prod.lift ((Over.post B.inclusion).map P.target)
         ((Over.post B.inclusion).map P.source))).left :=
     P.isEtaleEquivalenceRelation.etale_source
-  change Etale (prod.lift ((Over.post B.inclusion).map P.target)
+  change AlgebraicGeometry.Etale (prod.lift ((Over.post B.inclusion).map P.target)
     ((Over.post B.inclusion).map P.source) ≫ prod.snd).left at h
   rw [prod.lift_snd] at h
-  exact inferInstanceAs (Flat ((Over.post B.inclusion).map P.source).left)
+  exact inferInstanceAs (AlgebraicGeometry.Flat ((Over.post B.inclusion).map P.source).left)
 
 end Separator
 
@@ -520,9 +522,9 @@ theorem comparisonTransportBack_comm {Z FZ : C} {M : D} (εM : LU.obj FZ ≅ M)
   rw [← reassoc_of% nt, Iso.hom_inv_id_app_assoc, Iso.inv_hom_id_map, Category.comp_id]
 
 /-- Two morphisms of `𝒪_X`-modules on a scheme agreeing on every section are equal. -/
-theorem scheme_modules_hom_ext_of_app_apply {X : Scheme.{u}} {M N : X.Modules} (f g : M ⟶ N)
+theorem scheme_modules_hom_ext_of_app_apply {X : AlgebraicGeometry.Scheme.{u}} {M N : X.Modules} (f g : M ⟶ N)
     (h : ∀ (O : X.Opens) (x : Γ(M, O)), f.app O x = g.app O x) : f = g :=
-  Scheme.Modules.hom_ext f g fun O => by
+  AlgebraicGeometry.Scheme.Modules.hom_ext f g fun O => by
     ext x
     exact h O x
 
@@ -563,7 +565,7 @@ noncomputable def presentationArrowsFunctor :
 Zariski pullback along the target of the relation. -/
 noncomputable def presentationTargetIso :
     presentationObjectsFunctor P ⋙ modulePullback B S hS (presentationGroupoid P).target ≅
-      Scheme.Modules.pullback (B.inclusion.map P.target.left) ⋙ presentationArrowsFunctor P :=
+      AlgebraicGeometry.Scheme.Modules.pullback (B.inclusion.map P.target.left) ⋙ presentationArrowsFunctor P :=
   representedAssociatedModulePullbackNatIso B S hS P.target
     (relativelyRepresentable_yoneda_map B S hS P.target)
 
@@ -571,7 +573,7 @@ noncomputable def presentationTargetIso :
 Zariski pullback along the source of the relation. -/
 noncomputable def presentationSourceIso :
     presentationObjectsFunctor P ⋙ modulePullback B S hS (presentationGroupoid P).source ≅
-      Scheme.Modules.pullback (B.inclusion.map P.source.left) ⋙ presentationArrowsFunctor P :=
+      AlgebraicGeometry.Scheme.Modules.pullback (B.inclusion.map P.source.left) ⋙ presentationArrowsFunctor P :=
   representedAssociatedModulePullbackNatIso B S hS P.source
     (relativelyRepresentable_yoneda_map B S hS P.source)
 
@@ -596,7 +598,7 @@ noncomputable abbrev qcohSchemePullback {T' T : BigFppfOver B S hS} (g : T' ⟶ 
       ((BigFppfOver.toScheme B S hS).obj T).ringCatSheaf).FullSubcategory) :
     (SheafOfModules.isQuasicoherent
       ((BigFppfOver.toScheme B S hS).obj T').ringCatSheaf).FullSubcategory :=
-  ⟨(Scheme.Modules.pullback (B.inclusion.map g.left)).obj N.obj,
+  ⟨(AlgebraicGeometry.Scheme.Modules.pullback (B.inclusion.map g.left)).obj N.obj,
     haveI : N.obj.IsQuasicoherent := N.property
     Stacks.AlgebraicGeometry.AffineBaseChange.isQuasicoherent_pullback _ _⟩
 
@@ -618,9 +620,9 @@ noncomputable def schemeModuleOfModulesIso :
 between the two associated modules of Zariski pullbacks. -/
 noncomputable abbrev associatedSchemeTransition :
     (presentationArrowsFunctor P).obj
-        ((Scheme.Modules.pullback (B.inclusion.map P.target.left)).obj (schemeModuleOf P M).obj) ⟶
+        ((AlgebraicGeometry.Scheme.Modules.pullback (B.inclusion.map P.target.left)).obj (schemeModuleOf P M).obj) ⟶
       (presentationArrowsFunctor P).obj
-        ((Scheme.Modules.pullback (B.inclusion.map P.source.left)).obj
+        ((AlgebraicGeometry.Scheme.Modules.pullback (B.inclusion.map P.source.left)).obj
           (schemeModuleOf P M).obj) :=
   comparisonTransport (presentationTargetIso P) (presentationSourceIso P)
     (schemeModuleOfModulesIso P M) α
@@ -630,8 +632,8 @@ Zariski modules on the relation scheme whose associated module is
 `AlgebraicGeometry.Space.associatedSchemeTransition`, for `𝓕` the Zariski module corresponding to
 `M`; it exists because `𝓕 ↦ 𝓕^a` is fully faithful on quasi-coherent modules. -/
 noncomputable def schemeTransition :
-    (Scheme.Modules.pullback (B.inclusion.map P.target.left)).obj (schemeModuleOf P M).obj ⟶
-      (Scheme.Modules.pullback (B.inclusion.map P.source.left)).obj (schemeModuleOf P M).obj :=
+    (AlgebraicGeometry.Scheme.Modules.pullback (B.inclusion.map P.target.left)).obj (schemeModuleOf P M).obj ⟶
+      (AlgebraicGeometry.Scheme.Modules.pullback (B.inclusion.map P.source.left)).obj (schemeModuleOf P M).obj :=
   ((representedQuasicoherentSchemeEquivalence B S hS P.R).fullyFaithfulFunctor.preimage
     (ObjectProperty.homMk (associatedSchemeTransition P M α) :
       (representedQuasicoherentSchemeEquivalence B S hS P.R).functor.obj
@@ -665,10 +667,10 @@ submodule on the étale side.**  If `β : t^*𝒵 ⟶ s^*𝒵` is compatible wit
 site, is compatible with `α` along the associated inclusion. -/
 theorem associatedTransition_comm {Z : ((BigFppfOver.toScheme B S hS).obj P.U).Modules}
     (ι : Z ⟶ (schemeModuleOf P M).obj)
-    (β : (Scheme.Modules.pullback (B.inclusion.map P.target.left)).obj Z ⟶
-      (Scheme.Modules.pullback (B.inclusion.map P.source.left)).obj Z)
-    (hβ : β ≫ (Scheme.Modules.pullback (B.inclusion.map P.source.left)).map ι =
-      (Scheme.Modules.pullback (B.inclusion.map P.target.left)).map ι ≫
+    (β : (AlgebraicGeometry.Scheme.Modules.pullback (B.inclusion.map P.target.left)).obj Z ⟶
+      (AlgebraicGeometry.Scheme.Modules.pullback (B.inclusion.map P.source.left)).obj Z)
+    (hβ : β ≫ (AlgebraicGeometry.Scheme.Modules.pullback (B.inclusion.map P.source.left)).map ι =
+      (AlgebraicGeometry.Scheme.Modules.pullback (B.inclusion.map P.target.left)).map ι ≫
         schemeTransition P M α) :
     comparisonTransportBack (presentationTargetIso P) (presentationSourceIso P) β ≫
         (modulePullback B S hS (presentationGroupoid P).source).map (associatedInclusion P M ι) =
@@ -703,14 +705,14 @@ theorem exists_restricted_of_section
     (x : Γ(((schemeModuleOf P Y.F).obj : ((BigFppfOver.toScheme B S hS).obj P.U).Modules), O)) :
     ∃ (Y' : QuasicoherentModule B S hS (presentationGroupoid P)) (j : Y' ⟶ Y)
       (Z : ((BigFppfOver.toScheme B S hS).obj P.U).Modules) (_ : Z.IsQuasicoherent),
-      CardinalGeneration.IsCardinalGenerated Z (presentationCardinal P) ∧
+      (Stacks.SheafOfModules.IsCardinalGenerated Z (presentationCardinal P)) ∧
       Nonempty (Y'.F.obj ≅ (presentationObjectsFunctor P).obj Z) ∧
       ∀ (Y'' : QuasicoherentModule B S hS (presentationGroupoid P)) (a b : Y ⟶ Y''),
         j ≫ a = j ≫ b →
-          Scheme.Modules.Hom.app (X := (BigFppfOver.toScheme B S hS).obj P.U)
+          AlgebraicGeometry.Scheme.Modules.Hom.app (X := (BigFppfOver.toScheme B S hS).obj P.U)
               ((representedQuasicoherentSchemeEquivalence B S hS P.U).inverse.map
                 (presentationQcohHom P a.hom)).hom O x =
-            Scheme.Modules.Hom.app (X := (BigFppfOver.toScheme B S hS).obj P.U)
+            AlgebraicGeometry.Scheme.Modules.Hom.app (X := (BigFppfOver.toScheme B S hS).obj P.U)
               ((representedQuasicoherentSchemeEquivalence B S hS P.U).inverse.map
                 (presentationQcohHom P b.hom)).hom O x := by
   classical
@@ -723,7 +725,7 @@ theorem exists_restricted_of_section
       presentationCardinal P := (le_max_left _ _).trans (le_max_right _ _)
   have hR : Cardinal.mk ((BigFppfOver.toScheme B S hS).obj P.R).affineOpens ≤
       presentationCardinal P := (le_max_right _ _).trans (le_max_right _ _)
-  have : Flat (B.inclusion.map P.source.left) := flat_presentation_source P
+  have : AlgebraicGeometry.Flat (B.inclusion.map P.source.left) := flat_presentation_source P
   have h0 := GroupoidCardinalGeneration.exists_transitionInvariant_mono_of_section
       (U := (BigFppfOver.toScheme B S hS).obj P.U) (R := (BigFppfOver.toScheme B S hS).obj P.R)
       (B.inclusion.map P.target.left) (B.inclusion.map P.source.left) FZ.obj αZ hκ hU hR O
@@ -787,7 +789,7 @@ theorem exists_restricted_of_section
   have h2 : ιq ≫ eU.inverse.map (presentationQcohHom P a.hom) =
       ιq ≫ eU.inverse.map (presentationQcohHom P b.hom) :=
     comp_inverse_map_eq_of_counit eU ιq _ _ key
-  have h3 := congrArg (fun k => Scheme.Modules.Hom.app
+  have h3 := congrArg (fun k => AlgebraicGeometry.Scheme.Modules.Hom.app
     (X := (BigFppfOver.toScheme B S hS).obj P.U) k.hom O y) h2
   rw [← hy]
   simp only [ObjectProperty.FullSubcategory.comp_hom] at h3
@@ -822,10 +824,10 @@ theorem exists_isSeparating_quasicoherentSheaves :
   obtain ⟨P⟩ : Nonempty (Presentation B S hS F hF) := ⟨presentationOfIsAlgebraicSpace B S hS F hF⟩
   let eU := representedQuasicoherentSchemeEquivalence B S hS P.U
   let Pz : ObjectProperty ((BigFppfOver.toScheme B S hS).obj P.U).Modules := fun M =>
-    M.IsQuasicoherent ∧ CardinalGeneration.IsCardinalGenerated M (presentationCardinal P)
+    M.IsQuasicoherent ∧ (Stacks.SheafOfModules.IsCardinalGenerated M (presentationCardinal P))
   have : ObjectProperty.EssentiallySmall.{u}
       (fun M : ((BigFppfOver.toScheme B S hS).obj P.U).Modules =>
-        CardinalGeneration.IsCardinalGenerated M (presentationCardinal P)) :=
+        (Stacks.SheafOfModules.IsCardinalGenerated M (presentationCardinal P))) :=
     AlgebraicGeometry.CardinalGenerated.essentiallySmall_isCardinalGenerated
       (X := ((BigFppfOver.toScheme B S hS).obj P.U).toRingedSpace) (presentationCardinal P)
   have : ObjectProperty.EssentiallySmall.{u} Pz :=
@@ -986,7 +988,7 @@ theorem isLeftAdjoint_ι_quasicoherentSheaves :
 its essential image by `CategoryTheory.Adjunction.isIso_counit_app_iff_mem_essImage`, and a
 quasi-coherent module is in that image. -/
 theorem isIso_quasicoherentCoheratorCounit_app
-    (M : Modules.{u, u} B S hS F hF) (hM : M.IsQuasicoherentOnSite) :
+    (M : Modules.{u, u} B S hS F hF) (hM : (SheafOfModules.IsQuasicoherentOnSite M)) :
     letI := isClosedUnderKernels_quasicoherentSheaves_schemeUniverse B S hS F hF
     letI := isClosedUnderCokernels_quasicoherentSheaves B S hS F hF
     letI := isLeftAdjoint_ι_quasicoherentSheaves B S hS F hF
@@ -1037,7 +1039,7 @@ theorem exists_coherator :
     ∃ (Q : Modules.{u, u} B S hS F hF ⥤ QuasicoherentSheaves.{u, u} B S hS F hF)
       (adj : (SheafOfModules.isQuasicoherentOnSite.{u + 1, u, u, u}
         ((Stacks.SheafOfModules.Tensor.ringSheaf (smallEtaleRingedSite B S hS F hF).O))).ι ⊣ Q),
-      ∀ (M : Modules.{u, u} B S hS F hF), M.IsQuasicoherentOnSite → IsIso (adj.counit.app M) :=
+      ∀ (M : Modules.{u, u} B S hS F hF), (SheafOfModules.IsQuasicoherentOnSite M) → IsIso (adj.counit.app M) :=
   let := isClosedUnderKernels_quasicoherentSheaves_schemeUniverse B S hS F hF
   let := isClosedUnderCokernels_quasicoherentSheaves B S hS F hF
   let := isLeftAdjoint_ι_quasicoherentSheaves B S hS F hF
@@ -1049,3 +1051,4 @@ end Stacks077V
 end AlgebraicGeometry.Space
 
 end
+end Stacks

@@ -31,13 +31,15 @@ transported along the canonical base-change isomorphisms of the stages
 * [Stacks Project, Tag 0GI5](https://stacks.math.columbia.edu/tag/0GI5)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u v w
 
 namespace CategoryTheory.Over
+open scoped _root_.CategoryTheory.Over
 
 variable {I : Type*} [Category I] {C : Type*} [Category C] [HasPullbacks C] (D : I ⥤ C)
   (c : Cone D)
@@ -114,10 +116,11 @@ theorem stageRebaseIso_hom_naturality {i j : I} (e : j ⟶ i) {X Y : Over (D.obj
 end CategoryTheory.Over
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 variable {I : Type u} [Category.{u} I] [IsCofiltered I] [EssentiallySmall.{u} I]
-  (D : I ⥤ Scheme.{u}) (c : Cone D) (hc : IsLimit c)
-  [∀ {i j : I} (f : i ⟶ j), IsAffineHom (D.map f)] [∀ i, IsAffine (D.obj i)]
+  (D : I ⥤ AlgebraicGeometry.Scheme.{u}) (c : Cone D) (hc : IsLimit c)
+  [∀ {i j : I} (f : i ⟶ j), AlgebraicGeometry.IsAffineHom (D.map f)] [∀ i, AlgebraicGeometry.IsAffine (D.obj i)]
 
 include hc in
 /-- **A morphism between base changes descends, with the canonical comparison maps.** -/
@@ -126,50 +129,50 @@ theorem exists_hom_stageRebase (i : I) (X Y : Over (D.obj i)) (hX : FinitePresen
     (f : (Over.pullback (c.π.app i)).obj X ⟶ (Over.pullback (c.π.app i)).obj Y) :
     ∃ (j : I) (e : j ⟶ i)
       (g : (Over.pullback (D.map e)).obj X ⟶ (Over.pullback (D.map e)).obj Y),
-      (Over.stageRebaseIso D c e X).hom ≫ f =
-        (Over.pullback (c.π.app j)).map g ≫ (Over.stageRebaseIso D c e Y).hom := by
+      (CategoryTheory.Over.stageRebaseIso D c e X).hom ≫ f =
+        (Over.pullback (c.π.app j)).map g ≫ (CategoryTheory.Over.stageRebaseIso D c e Y).hom := by
   obtain ⟨j, e, g, α, β, hα, hβ, h⟩ := exists_morphism_after_baseChange D c hc i X Y hX hY f
   refine ⟨j, e, g, ?_⟩
-  rw [← Over.eq_stageRebaseIso_hom D c e α.hom hα, ← Over.eq_stageRebaseIso_hom D c e β.hom hβ, h]
+  rw [← CategoryTheory.Over.eq_stageRebaseIso_hom D c e α.hom hα, ← CategoryTheory.Over.eq_stageRebaseIso_hom D c e β.hom hβ, h]
 
 include hc in
 /-- **An affine scheme of finite presentation over the limit, as an object over a stage.** -/
-theorem exists_affine_over_model {N : Scheme.{u}} [IsAffine N] (n : N ⟶ c.pt)
-    [LocallyOfFinitePresentation n] :
+theorem exists_affine_over_model {N : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsAffine N] (n : N ⟶ c.pt)
+    [AlgebraicGeometry.LocallyOfFinitePresentation n] :
     ∃ (i : I) (Ni : Over (D.obj i)) (_ : (Over.pullback (c.π.app i)).obj Ni ≅ Over.mk n),
-      IsAffine Ni.left ∧ LocallyOfFinitePresentation Ni.hom := by
+      AlgebraicGeometry.IsAffine Ni.left ∧ AlgebraicGeometry.LocallyOfFinitePresentation Ni.hom := by
   obtain ⟨i, Ni, ni, θ, hNi, hni, hpb⟩ := Scheme.exists_affine_model_of_isLimit D c hc n
   exact ⟨i, Over.mk ni, Over.isoMk hpb.isoPullback.symm (by simp), hNi, hni⟩
 
-omit [IsCofiltered I] [EssentiallySmall.{u} I] [∀ i, IsAffine (D.obj i)] in
+omit [IsCofiltered I] [EssentiallySmall.{u} I] [∀ i, AlgebraicGeometry.IsAffine (D.obj i)] in
 /-- The base change of an affine model to a later stage is an affine model. -/
-theorem isAffine_overPullback_left {i j : I} (e : j ⟶ i) (X : Over (D.obj i)) [IsAffine X.left] :
-    IsAffine ((Over.pullback (D.map e)).obj X).left := by
-  change IsAffine (pullback X.hom (D.map e))
+theorem isAffine_overPullback_left {i j : I} (e : j ⟶ i) (X : Over (D.obj i)) [AlgebraicGeometry.IsAffine X.left] :
+    AlgebraicGeometry.IsAffine ((Over.pullback (D.map e)).obj X).left := by
+  change AlgebraicGeometry.IsAffine (Limits.pullback X.hom (D.map e))
   infer_instance
 
-omit [IsCofiltered I] [EssentiallySmall.{u} I] [∀ {i j : I} (f : i ⟶ j), IsAffineHom (D.map f)]
-  [∀ i, IsAffine (D.obj i)] in
+omit [IsCofiltered I] [EssentiallySmall.{u} I] [∀ {i j : I} (f : i ⟶ j), AlgebraicGeometry.IsAffineHom (D.map f)]
+  [∀ i, AlgebraicGeometry.IsAffine (D.obj i)] in
 /-- The base change of an object locally of finite presentation is locally of finite
 presentation. -/
 theorem locallyOfFinitePresentation_overPullback_hom {i j : I} (e : j ⟶ i) (X : Over (D.obj i))
-    [LocallyOfFinitePresentation X.hom] :
-    LocallyOfFinitePresentation ((Over.pullback (D.map e)).obj X).hom := by
-  change LocallyOfFinitePresentation (pullback.snd X.hom (D.map e))
+    [AlgebraicGeometry.LocallyOfFinitePresentation X.hom] :
+    AlgebraicGeometry.LocallyOfFinitePresentation ((Over.pullback (D.map e)).obj X).hom := by
+  change AlgebraicGeometry.LocallyOfFinitePresentation (pullback.snd X.hom (D.map e))
   infer_instance
 
-omit [IsCofiltered I] [EssentiallySmall.{u} I] [∀ {i j : I} (f : i ⟶ j), IsAffineHom (D.map f)]
-  [∀ i, IsAffine (D.obj i)] in
+omit [IsCofiltered I] [EssentiallySmall.{u} I] [∀ {i j : I} (f : i ⟶ j), AlgebraicGeometry.IsAffineHom (D.map f)]
+  [∀ i, AlgebraicGeometry.IsAffine (D.obj i)] in
 /-- A binary product of affine schemes over an affine scheme is affine. -/
-theorem isAffine_prod_left {T : Scheme.{u}} [IsAffine T] (X Y : Over T) [IsAffine X.left]
-    [IsAffine Y.left] : IsAffine (X ⨯ Y).left :=
+theorem isAffine_prod_left {T : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsAffine T] (X Y : Over T) [AlgebraicGeometry.IsAffine X.left]
+    [AlgebraicGeometry.IsAffine Y.left] : AlgebraicGeometry.IsAffine (X ⨯ Y).left :=
   .of_isIso (Over.prodLeftIsoPullback X Y).hom
 
 /-- A binary product of schemes locally of finite presentation over `T` is locally of finite
 presentation over `T`. -/
-theorem locallyOfFinitePresentation_prod_hom {T : Scheme.{u}} (X Y : Over T)
-    [LocallyOfFinitePresentation X.hom] [LocallyOfFinitePresentation Y.hom] :
-    LocallyOfFinitePresentation (X ⨯ Y).hom := by
+theorem locallyOfFinitePresentation_prod_hom {T : AlgebraicGeometry.Scheme.{u}} (X Y : Over T)
+    [AlgebraicGeometry.LocallyOfFinitePresentation X.hom] [AlgebraicGeometry.LocallyOfFinitePresentation Y.hom] :
+    AlgebraicGeometry.LocallyOfFinitePresentation (X ⨯ Y).hom := by
   have : (X ⨯ Y).hom = (Over.prodLeftIsoPullback X Y).hom ≫ pullback.fst X.hom Y.hom ≫ X.hom := by
     rw [Over.prodLeftIsoPullback_hom_fst_assoc, Over.w]
   rw [this]
@@ -181,12 +184,12 @@ the limit.** Given `s, t : R ⟶ N` of affine schemes locally of finite presenta
 limit, there are affine models `R_j, N_j` over a stage, locally of finite presentation, and
 `s_j, t_j : R_j ⟶ N_j` whose base changes to the limit are `s, t` up to isomorphisms
 `ψ_R, ψ_N`. -/
-theorem exists_stage_pair_model {N R : Over c.pt} [IsAffine N.left] [IsAffine R.left]
-    [LocallyOfFinitePresentation N.hom] [LocallyOfFinitePresentation R.hom] (s t : R ⟶ N) :
+theorem exists_stage_pair_model {N R : Over c.pt} [AlgebraicGeometry.IsAffine N.left] [AlgebraicGeometry.IsAffine R.left]
+    [AlgebraicGeometry.LocallyOfFinitePresentation N.hom] [AlgebraicGeometry.LocallyOfFinitePresentation R.hom] (s t : R ⟶ N) :
     ∃ (j : I) (Nj Rj : Over (D.obj j)) (sj tj : Rj ⟶ Nj)
       (ψN : (Over.pullback (c.π.app j)).obj Nj ≅ N) (ψR : (Over.pullback (c.π.app j)).obj Rj ≅ R),
-      IsAffine Nj.left ∧ IsAffine Rj.left ∧ LocallyOfFinitePresentation Nj.hom ∧
-        LocallyOfFinitePresentation Rj.hom ∧
+      AlgebraicGeometry.IsAffine Nj.left ∧ AlgebraicGeometry.IsAffine Rj.left ∧ AlgebraicGeometry.LocallyOfFinitePresentation Nj.hom ∧
+        AlgebraicGeometry.LocallyOfFinitePresentation Rj.hom ∧
         ψR.hom ≫ s = (Over.pullback (c.π.app j)).map sj ≫ ψN.hom ∧
         ψR.hom ≫ t = (Over.pullback (c.π.app j)).map tj ≫ ψN.hom := by
   obtain ⟨i₁, N₁, φN₁, hN₁, hn₁⟩ := exists_affine_over_model D c hc N.hom
@@ -196,16 +199,16 @@ theorem exists_stage_pair_model {N R : Over c.pt} [IsAffine N.left] [IsAffine R.
   let e₂ : i ⟶ i₂ := IsCofiltered.minToRight _ _
   let N₀ := (Over.pullback (D.map e₁)).obj N₁
   let R₀ := (Over.pullback (D.map e₂)).obj R₁
-  have hN₀ : IsAffine N₀.left := isAffine_overPullback_left D e₁ N₁
-  have hR₀ : IsAffine R₀.left := isAffine_overPullback_left D e₂ R₁
-  have hn₀ : LocallyOfFinitePresentation N₀.hom :=
+  have hN₀ : AlgebraicGeometry.IsAffine N₀.left := isAffine_overPullback_left D e₁ N₁
+  have hR₀ : AlgebraicGeometry.IsAffine R₀.left := isAffine_overPullback_left D e₂ R₁
+  have hn₀ : AlgebraicGeometry.LocallyOfFinitePresentation N₀.hom :=
     locallyOfFinitePresentation_overPullback_hom D e₁ N₁
-  have hr₀ : LocallyOfFinitePresentation R₀.hom :=
+  have hr₀ : AlgebraicGeometry.LocallyOfFinitePresentation R₀.hom :=
     locallyOfFinitePresentation_overPullback_hom D e₂ R₁
   let φN : (Over.pullback (c.π.app i)).obj N₀ ≅ Over.mk N.hom :=
-    Over.stageRebaseIso D c e₁ N₁ ≪≫ φN₁
+    CategoryTheory.Over.stageRebaseIso D c e₁ N₁ ≪≫ φN₁
   let φR : (Over.pullback (c.π.app i)).obj R₀ ≅ Over.mk R.hom :=
-    Over.stageRebaseIso D c e₂ R₁ ≪≫ φR₁
+    CategoryTheory.Over.stageRebaseIso D c e₂ R₁ ≪≫ φR₁
   let ηN : Over.mk N.hom ≅ N := Over.isoMk (Iso.refl _) (by simp)
   let ηR : Over.mk R.hom ≅ R := Over.isoMk (Iso.refl _) (by simp)
   let G := Over.pullback (c.π.app i)
@@ -214,15 +217,15 @@ theorem exists_stage_pair_model {N R : Over c.pt} [IsAffine N.left] [IsAffine R.
   let κ : G.obj P₀ ≅ G.obj N₀ ⨯ G.obj N₀ := PreservesLimitPair.iso G N₀ N₀
   let f : G.obj R₀ ⟶ G.obj P₀ :=
     (φR ≪≫ ηR).hom ≫ prod.lift (s ≫ (φN ≪≫ ηN).inv) (t ≫ (φN ≪≫ ηN).inv) ≫ κ.inv
-  have : IsAffine P₀.left := isAffine_prod_left N₀ N₀
-  have : LocallyOfFinitePresentation P₀.hom := locallyOfFinitePresentation_prod_hom N₀ N₀
+  have : AlgebraicGeometry.IsAffine P₀.left := isAffine_prod_left N₀ N₀
+  have : AlgebraicGeometry.LocallyOfFinitePresentation P₀.hom := locallyOfFinitePresentation_prod_hom N₀ N₀
   obtain ⟨j, e, g, hg⟩ := exists_hom_stageRebase D c hc i R₀ P₀
     (finitePresentation_of_isAffine _) (finitePresentation_of_isAffine _) f
   let Ge := Over.pullback (D.map e)
   let Gj := Over.pullback (c.π.app j)
   let ι : Ge.obj R₀ ⟶ Ge.obj N₀ ⨯ Ge.obj N₀ := g ≫ (PreservesLimitPair.iso Ge N₀ N₀).hom
-  let ψN := Over.stageRebaseIso D c e N₀ ≪≫ φN ≪≫ ηN
-  let ψR := Over.stageRebaseIso D c e R₀ ≪≫ φR ≪≫ ηR
+  let ψN := CategoryTheory.Over.stageRebaseIso D c e N₀ ≪≫ φN ≪≫ ηN
+  let ψR := CategoryTheory.Over.stageRebaseIso D c e R₀ ≪≫ φR ≪≫ ηR
   have key : ∀ (π : P₀ ⟶ N₀) (π' : Ge.obj N₀ ⨯ Ge.obj N₀ ⟶ Ge.obj N₀) (u : R ⟶ N),
       (PreservesLimitPair.iso Ge N₀ N₀).hom ≫ π' = Ge.map π →
       prod.lift (s ≫ (φN ≪≫ ηN).inv) (t ≫ (φN ≪≫ ηN).inv) ≫ κ.inv ≫ G.map π =
@@ -231,8 +234,8 @@ theorem exists_stage_pair_model {N R : Over c.pt} [IsAffine N.left] [IsAffine R.
     intro π π' u hπ' hu
     have h1 : Gj.map (ι ≫ π') = Gj.map g ≫ Gj.map (Ge.map π) := by
       rw [← Gj.map_comp, Category.assoc, hπ']
-    have h2 := Over.stageRebaseIso_hom_naturality D c e π
-    calc ψR.hom ≫ u = (Over.stageRebaseIso D c e R₀).hom ≫ f ≫ G.map π ≫ (φN ≪≫ ηN).hom := by
+    have h2 := CategoryTheory.Over.stageRebaseIso_hom_naturality D c e π
+    calc ψR.hom ≫ u = (CategoryTheory.Over.stageRebaseIso D c e R₀).hom ≫ f ≫ G.map π ≫ (φN ≪≫ ηN).hom := by
           simp only [f, ψR, Iso.trans_hom, Category.assoc]
           rw [reassoc_of% hu]
           simp
@@ -251,19 +254,19 @@ theorem exists_stage_pair_model {N R : Over c.pt} [IsAffine N.left] [IsAffine R.
     simp only [κ, Iso.trans_inv, PreservesLimitPair.iso_inv_snd]
     exact prod.lift_snd _ _
 
-omit [IsCofiltered I] [EssentiallySmall.{u} I] [∀ {i j : I} (f : i ⟶ j), IsAffineHom (D.map f)]
-  [∀ i, IsAffine (D.obj i)] in
+omit [IsCofiltered I] [EssentiallySmall.{u} I] [∀ {i j : I} (f : i ⟶ j), AlgebraicGeometry.IsAffineHom (D.map f)]
+  [∀ i, AlgebraicGeometry.IsAffine (D.obj i)] in
 /-- A fibre product of affine schemes over an affine scheme, in the slice category, is affine. -/
-theorem isAffine_pullback_left {T : Scheme.{u}} [IsAffine T] {X Y Z : Over T} (f : X ⟶ Z)
-    (g : Y ⟶ Z) [IsAffine X.left] [IsAffine Y.left] [IsAffine Z.left] :
-    IsAffine (pullback f g).left := by
-  have : IsAffine ((Over.forget T).obj X) := ‹IsAffine X.left›
-  have : IsAffine ((Over.forget T).obj Y) := ‹IsAffine Y.left›
-  have : IsAffine ((Over.forget T).obj Z) := ‹IsAffine Z.left›
+theorem isAffine_pullback_left {T : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsAffine T] {X Y Z : Over T} (f : X ⟶ Z)
+    (g : Y ⟶ Z) [AlgebraicGeometry.IsAffine X.left] [AlgebraicGeometry.IsAffine Y.left] [AlgebraicGeometry.IsAffine Z.left] :
+    AlgebraicGeometry.IsAffine (Limits.pullback f g).left := by
+  have : AlgebraicGeometry.IsAffine ((Over.forget T).obj X) := ‹AlgebraicGeometry.IsAffine X.left›
+  have : AlgebraicGeometry.IsAffine ((Over.forget T).obj Y) := ‹AlgebraicGeometry.IsAffine Y.left›
+  have : AlgebraicGeometry.IsAffine ((Over.forget T).obj Z) := ‹AlgebraicGeometry.IsAffine Z.left›
   exact .of_isIso (PreservesPullback.iso (Over.forget T) f g).hom
 
-omit [IsCofiltered I] [EssentiallySmall.{u} I] [∀ {i j : I} (f : i ⟶ j), IsAffineHom (D.map f)]
-  [∀ i, IsAffine (D.obj i)] in
+omit [IsCofiltered I] [EssentiallySmall.{u} I] [∀ {i j : I} (f : i ⟶ j), AlgebraicGeometry.IsAffineHom (D.map f)]
+  [∀ i, AlgebraicGeometry.IsAffine (D.obj i)] in
 /-- Two maps into the image of a binary product under a functor preserving it agree as soon as
 their composites with the images of the projections agree. -/
 theorem hom_ext_map_prod {C C' : Type*} [Category C] [Category C'] [HasBinaryProducts C]
@@ -283,22 +286,22 @@ presentation over the limit, has a model at one stage.** If `s, t : R ⟶ N` are
 witnesses), then at one stage `k` there are affine models `R_k, N_k` with `s_k, t_k : R_k ⟶ N_k`
 étale, jointly monic, reflexive, symmetric and transitive, whose base changes to the limit are
 `s, t` up to isomorphisms `ψ_R, ψ_N`. -/
-theorem exists_stage_etaleRelation_model {N R : Over c.pt} [IsAffine N.left] [IsAffine R.left]
-    [LocallyOfFinitePresentation N.hom] [LocallyOfFinitePresentation R.hom] (s t : R ⟶ N)
-    (hst : IsClosedImmersion (prod.lift s t).left) (hs : Etale s.left) (ht : Etale t.left)
+theorem exists_stage_etaleRelation_model {N R : Over c.pt} [AlgebraicGeometry.IsAffine N.left] [AlgebraicGeometry.IsAffine R.left]
+    [AlgebraicGeometry.LocallyOfFinitePresentation N.hom] [AlgebraicGeometry.LocallyOfFinitePresentation R.hom] (s t : R ⟶ N)
+    (hst : AlgebraicGeometry.IsClosedImmersion (prod.lift s t).left) (hs : AlgebraicGeometry.Etale s.left) (ht : AlgebraicGeometry.Etale t.left)
     (hrefl : ∃ r : N ⟶ R, r ≫ s = 𝟙 N ∧ r ≫ t = 𝟙 N)
     (hsymm : ∃ σ : R ⟶ R, σ ≫ s = t ∧ σ ≫ t = s)
-    (htrans : ∃ τ : pullback t s ⟶ R, τ ≫ s = pullback.fst t s ≫ s ∧
+    (htrans : ∃ τ : Limits.pullback t s ⟶ R, τ ≫ s = pullback.fst t s ≫ s ∧
       τ ≫ t = pullback.snd t s ≫ t) :
     ∃ (k : I) (Nk Rk : Over (D.obj k)) (sk tk : Rk ⟶ Nk)
       (ψN : (Over.pullback (c.π.app k)).obj Nk ≅ N) (ψR : (Over.pullback (c.π.app k)).obj Rk ≅ R),
-      IsAffine Nk.left ∧ IsAffine Rk.left ∧ LocallyOfFinitePresentation Nk.hom ∧
-        LocallyOfFinitePresentation Rk.hom ∧ Etale sk.left ∧ Etale tk.left ∧
-        IsClosedImmersion (prod.lift sk tk).left ∧
+      AlgebraicGeometry.IsAffine Nk.left ∧ AlgebraicGeometry.IsAffine Rk.left ∧ AlgebraicGeometry.LocallyOfFinitePresentation Nk.hom ∧
+        AlgebraicGeometry.LocallyOfFinitePresentation Rk.hom ∧ AlgebraicGeometry.Etale sk.left ∧ AlgebraicGeometry.Etale tk.left ∧
+        AlgebraicGeometry.IsClosedImmersion (prod.lift sk tk).left ∧
         (∀ {W : Over (D.obj k)} (x y : W ⟶ Rk), x ≫ sk = y ≫ sk → x ≫ tk = y ≫ tk → x = y) ∧
         (∃ r : Nk ⟶ Rk, r ≫ sk = 𝟙 _ ∧ r ≫ tk = 𝟙 _) ∧
         (∃ σ : Rk ⟶ Rk, σ ≫ sk = tk ∧ σ ≫ tk = sk) ∧
-        (∃ τ : pullback tk sk ⟶ Rk,
+        (∃ τ : Limits.pullback tk sk ⟶ Rk,
           τ ≫ sk = pullback.fst tk sk ≫ sk ∧ τ ≫ tk = pullback.snd tk sk ≫ tk) ∧
         ψR.hom ≫ s = (Over.pullback (c.π.app k)).map sk ≫ ψN.hom ∧
         ψR.hom ≫ t = (Over.pullback (c.π.app k)).map tk ≫ ψN.hom := by
@@ -319,13 +322,13 @@ theorem exists_stage_etaleRelation_model {N R : Over c.pt} [IsAffine N.left] [Is
   have := hRa
   have := hNf
   have := hRf
-  have : IsAffine (Nj ⨯ Nj).left := isAffine_prod_left Nj Nj
-  have : LocallyOfFinitePresentation (Nj ⨯ Nj).hom := locallyOfFinitePresentation_prod_hom Nj Nj
-  have : IsAffine (pullback (ι₀ ≫ prod.snd) (ι₀ ≫ prod.fst)).left := isAffine_pullback_left _ _
-  have hlfp : ∀ {X Y : Over (D.obj j)} (f : X ⟶ Y) [LocallyOfFinitePresentation X.hom]
-      [LocallyOfFinitePresentation Y.hom], LocallyOfFinitePresentation f.left := by
+  have : AlgebraicGeometry.IsAffine (Nj ⨯ Nj).left := isAffine_prod_left Nj Nj
+  have : AlgebraicGeometry.LocallyOfFinitePresentation (Nj ⨯ Nj).hom := locallyOfFinitePresentation_prod_hom Nj Nj
+  have : AlgebraicGeometry.IsAffine (Limits.pullback (ι₀ ≫ prod.snd) (ι₀ ≫ prod.fst)).left := isAffine_pullback_left _ _
+  have hlfp : ∀ {X Y : Over (D.obj j)} (f : X ⟶ Y) [AlgebraicGeometry.LocallyOfFinitePresentation X.hom]
+      [AlgebraicGeometry.LocallyOfFinitePresentation Y.hom], AlgebraicGeometry.LocallyOfFinitePresentation f.left := by
     intro X Y f _ _
-    have : LocallyOfFinitePresentation (f.left ≫ Y.hom) := by rw [Over.w f]; infer_instance
+    have : AlgebraicGeometry.LocallyOfFinitePresentation (f.left ≫ Y.hom) := by rw [Over.w f]; infer_instance
     exact locallyOfFinitePresentation_of_comp f.left Y.hom
   have := hlfp ι₀
   have := hlfp (ι₀ ≫ prod.fst)
@@ -336,7 +339,7 @@ theorem exists_stage_etaleRelation_model {N R : Over c.pt} [IsAffine N.left] [Is
   have hisoInv : ∀ {X Y : Over c.pt} (e : X ≅ Y), IsIso e.inv.left := fun e =>
     (Over.forget _).map_isIso e.inv
   -- the six properties over the limit
-  have hci : IsClosedImmersion (G.map ι₀).left := by
+  have hci : AlgebraicGeometry.IsClosedImmersion (G.map ι₀).left := by
     let κ := PreservesLimitPair.iso G Nj Nj
     have hfac : G.map ι₀ = ψR.hom ≫ prod.lift s t ≫ prod.map ψN.inv ψN.inv ≫ κ.inv := by
       apply hom_ext_map_prod G
@@ -354,35 +357,35 @@ theorem exists_stage_etaleRelation_model {N R : Over c.pt} [IsAffine N.left] [Is
     have : IsIso κ.inv.left := (Over.forget _).map_isIso κ.inv
     simp only [Over.comp_left]
     infer_instance
-  have het : ∀ (u : R ⟶ N) (uj : Rj ⟶ Nj), Etale u.left → G.map uj = ψR.hom ≫ u ≫ ψN.inv →
-      Etale (G.map uj).left := by
+  have het : ∀ (u : R ⟶ N) (uj : Rj ⟶ Nj), AlgebraicGeometry.Etale u.left → G.map uj = ψR.hom ≫ u ≫ ψN.inv →
+      AlgebraicGeometry.Etale (G.map uj).left := by
     intro u uj hu h
     rw [h]
     have := hiso ψR
     have := hisoInv ψN
     simp only [Over.comp_left]
     infer_instance
-  have het₁ : Etale (G.map (ι₀ ≫ prod.fst)).left := het s _ hs (by rw [hι₁]; exact hGs)
-  have het₂ : Etale (G.map (ι₀ ≫ prod.snd)).left := het t _ ht (by rw [hι₂]; exact hGt)
-  have hrefl' : ∃ ψ, ψ ≫ G.map ι₀ = G.map (relRefl Nj) := by
+  have het₁ : AlgebraicGeometry.Etale (G.map (ι₀ ≫ prod.fst)).left := het s _ hs (by rw [hι₁]; exact hGs)
+  have het₂ : AlgebraicGeometry.Etale (G.map (ι₀ ≫ prod.snd)).left := het t _ ht (by rw [hι₂]; exact hGt)
+  have hrefl' : ∃ ψ, ψ ≫ G.map ι₀ = G.map (CategoryTheory.Limits.relRefl Nj) := by
     obtain ⟨r, hr₁, hr₂⟩ := hrefl
     refine ⟨ψN.hom ≫ r ≫ ψR.inv, hom_ext_map_prod G _ _ ?_ ?_⟩
     · rw [Category.assoc, hGι, hGs, ← G.map_comp, prod.lift_fst, G.map_id]
       simp [reassoc_of% hr₁]
     · rw [Category.assoc, hGι', hGt, ← G.map_comp, prod.lift_snd, G.map_id]
       simp [reassoc_of% hr₂]
-  have hsymm' : ∃ ψ, ψ ≫ G.map ι₀ = G.map (relSymm ι₀) := by
+  have hsymm' : ∃ ψ, ψ ≫ G.map ι₀ = G.map (CategoryTheory.Limits.relSymm ι₀) := by
     obtain ⟨σ, hσ₁, hσ₂⟩ := hsymm
     refine ⟨ψR.hom ≫ σ ≫ ψR.inv, hom_ext_map_prod G _ _ ?_ ?_⟩
-    · have hr : G.map (relSymm ι₀) ≫ G.map prod.fst = G.map tj := by
-        rw [← G.map_comp, relSymm, Category.assoc, prod.lift_fst, hι₂]
+    · have hr : G.map (CategoryTheory.Limits.relSymm ι₀) ≫ G.map prod.fst = G.map tj := by
+        rw [← G.map_comp, CategoryTheory.Limits.relSymm, Category.assoc, prod.lift_fst, hι₂]
       rw [Category.assoc, hGι, hGs, hr, hGt]
       simp [reassoc_of% hσ₁]
-    · have hr : G.map (relSymm ι₀) ≫ G.map prod.snd = G.map sj := by
-        rw [← G.map_comp, relSymm, Category.assoc, prod.lift_snd, hι₁]
+    · have hr : G.map (CategoryTheory.Limits.relSymm ι₀) ≫ G.map prod.snd = G.map sj := by
+        rw [← G.map_comp, CategoryTheory.Limits.relSymm, Category.assoc, prod.lift_snd, hι₁]
       rw [Category.assoc, hGι', hGt, hr, hGs]
       simp [reassoc_of% hσ₂]
-  have htrans' : ∃ ψ, ψ ≫ G.map ι₀ = G.map (relTrans ι₀) := by
+  have htrans' : ∃ ψ, ψ ≫ G.map ι₀ = G.map (CategoryTheory.Limits.relTrans ι₀) := by
     obtain ⟨τ, hτ₁, hτ₂⟩ := htrans
     let e := PreservesPullback.iso G (ι₀ ≫ prod.snd) (ι₀ ≫ prod.fst)
     have h₁ : G.map (ι₀ ≫ prod.snd) ≫ ψN.hom = ψR.hom ≫ t := by rw [hι₂]; exact htj.symm
@@ -393,7 +396,7 @@ theorem exists_stage_etaleRelation_model {N R : Over c.pt} [IsAffine N.left] [Is
     let m := pullback.lift (pullback.fst _ _ ≫ ψR.hom) (pullback.snd _ _ ≫ ψR.hom)
       (by simpa only [Category.assoc] using w) ≫ τ
     refine ⟨e.hom ≫ m ≫ ψR.inv, hom_ext_map_prod G _ _ ?_ ?_⟩
-    · have hr : G.map (relTrans ι₀) ≫ G.map prod.fst =
+    · have hr : G.map (CategoryTheory.Limits.relTrans ι₀) ≫ G.map prod.fst =
           G.map (pullback.fst (ι₀ ≫ prod.snd) (ι₀ ≫ prod.fst)) ≫ G.map sj := by
         rw [← G.map_comp, ← G.map_comp, ← hι₁]
         exact congrArg G.map (prod.lift_fst _ _)
@@ -402,7 +405,7 @@ theorem exists_stage_etaleRelation_model {N R : Over c.pt} [IsAffine N.left] [Is
       rw [reassoc_of% hτ₁, pullback.lift_fst_assoc]
       simp only [Category.assoc]
       rw [PreservesPullback.iso_hom_fst_assoc]
-    · have hr : G.map (relTrans ι₀) ≫ G.map prod.snd =
+    · have hr : G.map (CategoryTheory.Limits.relTrans ι₀) ≫ G.map prod.snd =
           G.map (pullback.snd (ι₀ ≫ prod.snd) (ι₀ ≫ prod.fst)) ≫ G.map tj := by
         rw [← G.map_comp, ← G.map_comp, ← hι₂]
         exact congrArg G.map (prod.lift_snd _ _)
@@ -416,7 +419,7 @@ theorem exists_stage_etaleRelation_model {N R : Over c.pt} [IsAffine N.left] [Is
   obtain ⟨hjm, hr, hσ, hτ⟩ := exists_relationData D j ι₀ a.hom hca hra hsa hta
   let Ga := Over.pullback (D.map a.hom)
   refine ⟨a.left, Ga.obj Nj, Ga.obj Rj, Ga.map (ι₀ ≫ prod.fst), Ga.map (ι₀ ≫ prod.snd),
-    Over.stageRebaseIso D c a.hom Nj ≪≫ ψN, Over.stageRebaseIso D c a.hom Rj ≪≫ ψR,
+    CategoryTheory.Over.stageRebaseIso D c a.hom Nj ≪≫ ψN, CategoryTheory.Over.stageRebaseIso D c a.hom Rj ≪≫ ψR,
     isAffine_overPullback_left D a.hom Nj, isAffine_overPullback_left D a.hom Rj,
     locallyOfFinitePresentation_overPullback_hom D a.hom Nj,
     locallyOfFinitePresentation_overPullback_hom D a.hom Rj, hea₁, hea₂, ?_, hjm, hr, hσ,
@@ -433,15 +436,16 @@ theorem exists_stage_etaleRelation_model {N R : Over c.pt} [IsAffine N.left] [Is
       (Over.forget _).map_isIso (PreservesLimitPair.iso Ga Nj Nj).hom
     infer_instance
   · rw [Iso.trans_hom, Iso.trans_hom, Category.assoc, hsj, ← hι₁,
-      Over.stageRebaseIso_hom_naturality_assoc]
+      CategoryTheory.Over.stageRebaseIso_hom_naturality_assoc]
   · rw [Iso.trans_hom, Iso.trans_hom, Category.assoc, htj, ← hι₂,
-      Over.stageRebaseIso_hom_naturality_assoc]
+      CategoryTheory.Over.stageRebaseIso_hom_naturality_assoc]
 
 end AlgebraicGeometry
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-- A pair of maps into the base of a kernel pair of `yoneda` objects which agree after the atlas
 map factors through the kernel pair. -/
@@ -464,20 +468,20 @@ theorem exists_isPullback_of_atlas_baseChange
     {V Vk N R Nk Rk : BigFppfOver B S hS} (f : V ⟶ Vk)
     (p : Y ⟶ yoneda.obj V) (pk : Yk ⟶ yoneda.obj Vk)
     (n : yoneda.obj N ⟶ Y)
-    (hns : (MorphismProperty.inverseImage (@Surjective.{u} : MorphismProperty Scheme.{u})
+    (hns : (MorphismProperty.inverseImage (@AlgebraicGeometry.Surjective.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf n)
-    (hne : (MorphismProperty.inverseImage (@Etale.{u} : MorphismProperty Scheme.{u})
+    (hne : (MorphismProperty.inverseImage (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf n)
     {s t : R ⟶ N} (hR : IsPullback (yoneda.map s) (yoneda.map t) n n)
     (q : yoneda.obj Nk ⟶ Yk)
-    (hqs : (MorphismProperty.inverseImage (@Surjective.{u} : MorphismProperty Scheme.{u})
+    (hqs : (MorphismProperty.inverseImage (@AlgebraicGeometry.Surjective.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf q)
-    (hqe : (MorphismProperty.inverseImage (@Etale.{u} : MorphismProperty Scheme.{u})
+    (hqe : (MorphismProperty.inverseImage (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf q)
     {sk tk : Rk ⟶ Nk} (hRk : IsPullback (yoneda.map sk) (yoneda.map tk) q q)
     (n₀ : N ⟶ V) (hn₀ : yoneda.map n₀ = n ≫ p) (nk : Nk ⟶ Vk) (hnk : yoneda.map nk = q ≫ pk)
-    (θN : N ≅ pullback f nk) (hθN : θN.hom ≫ pullback.fst f nk = n₀)
-    (rk : Rk ⟶ Vk) (hrk : sk ≫ nk = rk) (θR : R ≅ pullback f rk)
+    (θN : N ≅ Limits.pullback f nk) (hθN : θN.hom ≫ pullback.fst f nk = n₀)
+    (rk : Rk ⟶ Vk) (hrk : sk ≫ nk = rk) (θR : R ≅ Limits.pullback f rk)
     (hθs : θR.hom ≫ pullbackMapRight f sk hrk = s ≫ θN.hom)
     (hθt : θR.hom ≫ pullbackMapRight f tk ((kernelPair_comp_eq hRk hnk).symm.trans hrk) =
       t ≫ θN.hom) :
@@ -506,12 +510,12 @@ theorem exists_isPullback_of_atlas_baseChange
     rw [← Category.assoc, ← hn₀, ← Category.assoc, ha, Category.assoc, ← hnk, ← Functor.map_comp,
       ← Functor.map_comp, Category.assoc, ← pullback.condition, reassoc_of% hθN]
   -- the comparison map to the base change and its inverse
-  let φ : Y ⟶ pullback (yoneda.map f) pk := pullback.lift p a hw
+  let φ : Y ⟶ Limits.pullback (yoneda.map f) pk := pullback.lift p a hw
   let ν := chartToPullbackYoneda pk q nk hnk f
   have hpbν := isPullback_chartToPullbackYoneda pk q nk hnk f
   have hνe := presheaf_of_isPullback B S hS hpbν hqe
   have hνs := presheaf_of_isPullback B S hS hpbν hqs
-  have hPs : Presheaf.IsSheaf (BigFppfOver.topology B S hS) (pullback (yoneda.map f) pk) :=
+  have hPs : Presheaf.IsSheaf (BigFppfOver.topology B S hS) (Limits.pullback (yoneda.map f) pk) :=
     (isAlgebraicSpace_pullback B S hS (yoneda.map f) pk (isAlgebraicSpace_yoneda B S hS V) hYk
       (isAlgebraicSpace_yoneda B S hS Vk)).isSheaf
   obtain ⟨ψ, hψ, -⟩ := existsUnique_hom_of_atlas_invariant B S hS hPs hYs ν hνs hνe
@@ -526,10 +530,10 @@ theorem exists_isPullback_of_atlas_baseChange
         have := congrArg (· ≫ pullback.snd (yoneda.map f) pk) hw'
         simpa only [ν, Category.assoc, chartToPullbackYoneda_snd, Functor.map_comp] using this
       obtain ⟨ρk, hρs, hρt⟩ := exists_comp_eq_of_isPullback_yoneda hRk _ _ hsnd
-      let l : R' ⟶ pullback f rk := pullback.lift (s' ≫ pullback.fst f nk) ρk (by
+      let l : R' ⟶ Limits.pullback f rk := pullback.lift (s' ≫ pullback.fst f nk) ρk (by
         simp only [Category.assoc]
         rw [pullback.condition, ← reassoc_of% hρs, hrk])
-      have key : ∀ (u : R ⟶ N) (uk : Rk ⟶ Nk) (huk : uk ≫ nk = rk) (u' : R' ⟶ pullback f nk),
+      have key : ∀ (u : R ⟶ N) (uk : Rk ⟶ Nk) (huk : uk ≫ nk = rk) (u' : R' ⟶ Limits.pullback f nk),
           θR.hom ≫ pullbackMapRight f uk huk = u ≫ θN.hom →
           s' ≫ pullback.fst f nk = u' ≫ pullback.fst f nk → ρk ≫ uk = u' ≫ pullback.snd f nk →
           yoneda.map u' ≫ yoneda.map θN.inv = yoneda.map (l ≫ θR.inv) ≫ yoneda.map u := by
@@ -569,7 +573,7 @@ theorem exists_iso_pullback_of_overIso {V Vk N : BigFppfOver B S hS} (f : V ⟶ 
     (X : Over ((BigFppfOver.toScheme B S hS).obj Vk)) (hX : B.Contains X.left)
     (ψ : (Over.pullback ((BigFppfOver.toScheme B S hS).map f)).obj X ≅
       Over.mk ((BigFppfOver.toScheme B S hS).map n₀)) :
-    ∃ θ : N ≅ pullback f (overSiteToBase X hX), θ.hom ≫ pullback.fst _ _ = n₀ ∧
+    ∃ θ : N ≅ Limits.pullback f (overSiteToBase X hX), θ.hom ≫ pullback.fst _ _ = n₀ ∧
       (BigFppfOver.toScheme B S hS).map (θ.hom ≫ pullback.snd _ _) =
         ψ.inv.left ≫ pullback.fst X.hom ((BigFppfOver.toScheme B S hS).map f) := by
   let T := BigFppfOver.toScheme B S hS
@@ -586,7 +590,7 @@ theorem exists_iso_pullback_of_overIso {V Vk N : BigFppfOver B S hS} (f : V ⟶ 
     BigFppfOver.homMk B S hS hX (X.hom ≫ B.inclusion.map Vk.hom) h (by
       rw [← Category.assoc, hh, Category.assoc, hincl f, hincl n₀])
   have hw : T.map w = h := rfl
-  let θhom : N ⟶ pullback f (overSiteToBase X hX) := pullback.lift n₀ w
+  let θhom : N ⟶ Limits.pullback f (overSiteToBase X hX) := pullback.lift n₀ w
     (BigFppfOver.map_toScheme_injective B S hS (by
       change T.map (n₀ ≫ f) = T.map (w ≫ overSiteToBase X hX)
       rw [T.map_comp, T.map_comp, hw, toScheme_map_overSiteToBase]
@@ -619,8 +623,8 @@ base change of an algebraic space `Y_k ⟶ V_k` over some stage. -/
 theorem exists_stage_model_of_isSeparated
     {I : Type u} [Category.{u} I] [IsCofiltered I] {E : I ⥤ BigFppfOver B S hS} {c : Cone E}
     (hc : IsLimit ((BigFppfOver.toScheme B S hS).mapCone c))
-    (hE : ∀ i, IsAffine ((BigFppfOver.toScheme B S hS).obj (E.obj i)))
-    (hpt : IsAffine ((BigFppfOver.toScheme B S hS).obj c.pt))
+    (hE : ∀ i, AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj (E.obj i)))
+    (hpt : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj c.pt))
     {Y : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (hY : IsAlgebraicSpace B S hS Y)
     (p : Y ⟶ yoneda.obj c.pt) (hsep : IsSeparated B S hS p)
     (hqc : IsQuasiCompactSpace B S hS Y) (hlfp : IsLocallyOfFinitePresentation B S hS p) :
@@ -633,41 +637,41 @@ theorem exists_stage_model_of_isSeparated
   let D := E ⋙ T
   let c' := T.mapCone c
   have : EssentiallySmall.{u} I := essentiallySmallSelf.{u} I
-  have : ∀ i, IsAffine (D.obj i) := hE
+  have : ∀ i, AlgebraicGeometry.IsAffine (D.obj i) := hE
   have : ∀ {i j : I} (f : i ⟶ j), AlgebraicGeometry.IsAffineHom (D.map f) :=
-    fun f => isAffineHom_of_isAffine _
-  have : IsAffine c'.pt := hpt
+    fun f => AlgebraicGeometry.isAffineHom_of_isAffine _
+  have : AlgebraicGeometry.IsAffine c'.pt := hpt
   -- an affine étale atlas of `Y` and its kernel pair
   obtain ⟨N, n, hN, hnsurj, hnet⟩ :=
     (isQuasiCompactSpace_iff_exists_affine_etale_surjective_cover B S hS Y hY).1 hqc
   have hnet' := (isEtale_iff_presheaf_of_yoneda B S hS n).1 hnet
   obtain ⟨R, s, t, hR⟩ := exists_kernelPair_of_etale_atlas B S hS n hnet'
-  have hRaff : IsAffine (T.obj R) :=
+  have hRaff : AlgebraicGeometry.IsAffine (T.obj R) :=
     isAffine_of_isAbsolutelySeparated B S hS B.contains_terminal
       (isAbsolutelySeparated_of_isSeparated_to_affine B S hS B.contains_terminal c.pt hpt p hsep)
       hR hN hN
-  have : IsAffine (T.obj N) := hN
+  have : AlgebraicGeometry.IsAffine (T.obj N) := hN
   let n₀ : N ⟶ c.pt := yoneda.preimage (n ≫ p)
   have hn₀ : yoneda.map n₀ = n ≫ p := yoneda.map_preimage _
   have hst : s ≫ n₀ = t ≫ n₀ := kernelPair_comp_eq hR hn₀
-  have hid : (MorphismProperty.inverseImage (@Etale.{u} : MorphismProperty Scheme.{u}) T).presheaf
+  have hid : (MorphismProperty.inverseImage (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}) T).presheaf
       (yoneda.map (𝟙 c.pt)) :=
     (presheaf_yoneda_map_iff B S hS inferInstance (𝟙 c.pt)).2 (by
-      change Etale (T.map (𝟙 c.pt))
+      change AlgebraicGeometry.Etale (T.map (𝟙 c.pt))
       rw [T.map_id]
       infer_instance)
-  have hnlfp : LocallyOfFinitePresentation (T.map n₀) :=
+  have hnlfp : AlgebraicGeometry.LocallyOfFinitePresentation (T.map n₀) :=
     hlfp N c.pt n (yoneda.map (𝟙 c.pt)) n₀ hnet' hid (by rw [yoneda.map_id, Category.comp_id, hn₀])
   obtain ⟨hse, hte⟩ := etale_kernelPair hR hnet'
   have hci := isClosedImmersion_lift_kernelPair hR hsep hn₀
   -- the scheme-level relation over the limit
   let Nov : Over c'.pt := Over.mk (T.map n₀)
   let Rov : Over c'.pt := Over.mk (T.map (s ≫ n₀))
-  have : IsAffine Nov.left := hN
-  have : IsAffine Rov.left := hRaff
-  have : LocallyOfFinitePresentation Nov.hom := hnlfp
-  have : LocallyOfFinitePresentation Rov.hom := by
-    change LocallyOfFinitePresentation (T.map (s ≫ n₀))
+  have : AlgebraicGeometry.IsAffine Nov.left := hN
+  have : AlgebraicGeometry.IsAffine Rov.left := hRaff
+  have : AlgebraicGeometry.LocallyOfFinitePresentation Nov.hom := hnlfp
+  have : AlgebraicGeometry.LocallyOfFinitePresentation Rov.hom := by
+    change AlgebraicGeometry.LocallyOfFinitePresentation (T.map (s ≫ n₀))
     rw [T.map_comp]
     infer_instance
   let sov : Rov ⟶ Nov := Over.homMk (T.map s) (T.map_comp _ _).symm
@@ -712,12 +716,12 @@ theorem exists_stage_model_of_isSeparated
     · ext1
       change T.map σ ≫ T.map t = T.map s
       rw [← T.map_comp, hσ₂]
-  have htransov : ∃ τ : pullback tov sov ⟶ Rov, τ ≫ sov = pullback.fst tov sov ≫ sov ∧
+  have htransov : ∃ τ : Limits.pullback tov sov ⟶ Rov, τ ≫ sov = pullback.fst tov sov ≫ sov ∧
       τ ≫ tov = pullback.snd tov sov ≫ tov := by
     obtain ⟨τ, hτ₁, hτ₂⟩ := exists_trans_kernelPair hR
-    let e₁ : (pullback tov sov).left ≅ pullback (T.map t) (T.map s) :=
+    let e₁ : (Limits.pullback tov sov).left ≅ Limits.pullback (T.map t) (T.map s) :=
       PreservesPullback.iso (Over.forget c'.pt) tov sov
-    let e₂ : T.obj (pullback t s) ≅ pullback (T.map t) (T.map s) := PreservesPullback.iso T t s
+    let e₂ : T.obj (Limits.pullback t s) ≅ Limits.pullback (T.map t) (T.map s) := PreservesPullback.iso T t s
     have k₁ : e₁.hom ≫ pullback.fst (T.map t) (T.map s) = (pullback.fst tov sov).left :=
       PreservesPullback.iso_hom_fst (Over.forget c'.pt) tov sov
     have k₂ : e₁.hom ≫ pullback.snd (T.map t) (T.map s) = (pullback.snd tov sov).left :=
@@ -726,8 +730,8 @@ theorem exists_stage_model_of_isSeparated
       PreservesPullback.iso_inv_fst T t s
     have k₄ : e₂.inv ≫ T.map (pullback.snd t s) = pullback.snd (T.map t) (T.map s) :=
       PreservesPullback.iso_inv_snd T t s
-    have hτu : ∀ (u : R ⟶ N) (a : pullback t s ⟶ R) (b : (pullback tov sov).left ⟶ T.obj R)
-        (c : pullback (T.map t) (T.map s) ⟶ T.obj R), τ ≫ u = a ≫ u →
+    have hτu : ∀ (u : R ⟶ N) (a : Limits.pullback t s ⟶ R) (b : (Limits.pullback tov sov).left ⟶ T.obj R)
+        (c : Limits.pullback (T.map t) (T.map s) ⟶ T.obj R), τ ≫ u = a ≫ u →
         e₂.inv ≫ T.map a = c → e₁.hom ≫ c = b →
         (e₁.hom ≫ e₂.inv ≫ T.map τ) ≫ T.map u = b ≫ T.map u := by
       intro u a b c h hc hb
@@ -736,7 +740,7 @@ theorem exists_stage_model_of_isSeparated
     have hτs := hτu s _ _ _ hτ₁ k₃ k₁
     have hτt := hτu t _ _ _ hτ₂ k₄ k₂
     refine ⟨Over.homMk (e₁.hom ≫ e₂.inv ≫ T.map τ) ?_, ?_, ?_⟩
-    · change (e₁.hom ≫ e₂.inv ≫ T.map τ) ≫ T.map (s ≫ n₀) = (pullback tov sov).hom
+    · change (e₁.hom ≫ e₂.inv ≫ T.map τ) ≫ T.map (s ≫ n₀) = (Limits.pullback tov sov).hom
       rw [T.map_comp, ← Category.assoc, hτs, ← Over.w (pullback.fst tov sov)]
       simp only [Category.assoc]
       rfl
@@ -748,9 +752,9 @@ theorem exists_stage_model_of_isSeparated
   obtain ⟨k, Nk, Rk, sk, tk, ψN, ψR, hNka, hRka, hNkf, hRkf, hske, htke, hjc, hjm, ⟨r, hr₁, hr₂⟩,
     ⟨σ, hσ₁, hσ₂⟩, ⟨τ, hτ₁, hτ₂⟩, hψs, hψt⟩ :=
     exists_stage_etaleRelation_model D c' hc sov tov hlift hse hte hreflov hsymmov htransov
-  have hcont : ∀ X : Over (D.obj k), IsAffine X.left → LocallyOfFinitePresentation X.hom →
+  have hcont : ∀ X : Over (D.obj k), AlgebraicGeometry.IsAffine X.left → AlgebraicGeometry.LocallyOfFinitePresentation X.hom →
       B.Contains X.left := fun X hXa hXf => by
-    have : AlgebraicGeometry.QuasiCompact X.hom := quasiCompact_of_compactSpace X.hom
+    have : AlgebraicGeometry.QuasiCompact X.hom := AlgebraicGeometry.quasiCompact_of_compactSpace X.hom
     exact contains_of_locallyOfFiniteType_of_quasiCompact B S hS (Y₀ := E.obj k) X.hom
   have hNc := hcont Nk hNka hNkf
   have hRc := hcont Rk hRka hRkf
@@ -821,9 +825,10 @@ theorem exists_stage_model_of_isSeparated
   have hftk : IsFiniteType B S hS pk :=
     isFiniteType_of_affine_atlas hYk (hE k) (V := E.obj k) (N := overSiteObj Nk hNc) hNka pk hqs hqe
       hqp.symm
-      (show LocallyOfFiniteType Nk.hom from inferInstance)
+      (show AlgebraicGeometry.LocallyOfFiniteType Nk.hom from inferInstance)
   exact ⟨k, Yk, hYk, pk, a, hpb, hsepk, hftk⟩
 
 end AlgebraicGeometry.Space
 
 end
+end Stacks

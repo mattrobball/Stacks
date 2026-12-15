@@ -75,9 +75,10 @@ docstring of `StacksFrontier/AlgebraicGeometry/Stacks/FullyFaithfulMonomorphism.
 * [Stacks Project, Tag 04XG](https://stacks.math.columbia.edu/tag/04XG)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 namespace CategoryTheory.TwoFibreProductOver
 
@@ -112,10 +113,11 @@ lemma fiber_isThin_fst_of_faithful [G.Faithful] (T : 𝒳) :
 end CategoryTheory.TwoFibreProductOver
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 universe u w
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-- The full subcategory of an algebraic stack cut out by a property of objects inherited along
 morphisms is fibred in groupoids over the big fppf site of `S`.
@@ -125,23 +127,23 @@ groupoids because they embed fully faithfully into the fibres of `𝒳`, which a
 theorem isFiberedInGroupoids_fullSubcategoryBased (𝒳 : AlgebraicStacks.{u, w} B S hS)
     {P : ObjectProperty 𝒳.val.val.obj}
     (hP : ∀ {a b : 𝒳.val.val.obj}, (a ⟶ b) → P b → P a) :
-    (fullSubcategoryBased 𝒳 P).p.IsFiberedInGroupoids := by
+    (CategoryTheory.Functor.IsFiberedInGroupoids (fullSubcategoryBased 𝒳 P).p) := by
   set p := 𝒳.val.val.p
   have : p.IsFibered := 𝒳.val.property.isFibered
-  have hFib : (P.ι ⋙ p).IsFibered := Functor.isFibered_restrict_of_closed p P
-    fun _ φ _ hx => Functor.isoOverId_of_prop (hP φ hx)
+  have hFib : (P.ι ⋙ p).IsFibered := CategoryTheory.Functor.isFibered_restrict_of_closed p P
+    fun _ φ _ hx => CategoryTheory.Functor.isoOverId_of_prop (hP φ hx)
   have hGroups : ∀ U : BigFppfOver B S hS, IsGroupoid ((P.ι ⋙ p).Fiber U) := by
     intro U
     have hrfl : P.ι ⋙ p = P.ι ⋙ p := rfl
-    set L := Functor.Fiber.mapOfComp (P.ι ⋙ p) p P.ι hrfl U
+    set L := CategoryTheory.Functor.Fiber.mapOfComp (P.ι ⋙ p) p P.ι hrfl U
     have : P.ι.Full := ObjectProperty.full_ι P
     have : P.ι.Faithful := ObjectProperty.faithful_ι P
-    have : L.Full := Functor.Fiber.full_mapOfComp hrfl U
-    have : L.Faithful := Functor.Fiber.faithful_mapOfComp hrfl U
+    have : L.Full := CategoryTheory.Functor.Fiber.full_mapOfComp hrfl U
+    have : L.Faithful := CategoryTheory.Functor.Fiber.faithful_mapOfComp hrfl U
     refine ⟨fun f => ?_⟩
     have : IsIso (L.map f) := (𝒳.val.property.fiber_isGroupoid U).all_isIso (L.map f)
     exact isIso_of_fully_faithful L f
-  exact Functor.IsFiberedInGroupoids.iff_isFibered_and_fiber_isGroupoid.mpr ⟨hFib, hGroups⟩
+  exact CategoryTheory.Functor.IsFiberedInGroupoids.iff_isFibered_and_fiber_isGroupoid.mpr ⟨hFib, hGroups⟩
 
 variable (𝒳 : AlgebraicStacks.{u, w} B S hS) {P : ObjectProperty 𝒳.val.val.obj}
 
@@ -176,7 +178,7 @@ include hP in
 comparison isomorphism is a morphism from `y T` to an object with `P`. -/
 theorem prop_of_fullSubcategoryBaseChange_fibre
     (T : BigFppfOver B V.left.obj V.left.property)
-    (A : (TwoFibreProductOver.fst (Over.map V.hom) (fullSubcategoryBased 𝒳 P).p
+    (A : (CategoryTheory.TwoFibreProductOver.fst (Over.map V.hom) (fullSubcategoryBased 𝒳 P).p
       𝒳.val.val.p y (fullSubcategoryBasedInclusion 𝒳 P).toFunctor).Fiber T) :
     P (y.obj T) := by
   obtain ⟨A, rfl⟩ := A
@@ -186,7 +188,7 @@ theorem prop_of_fullSubcategoryBaseChange_fibre
 the object `y T` of `𝒳` tagged with that proof, with identity comparison isomorphism. -/
 def fullSubcategoryBaseChangeFibre (hy : y ⋙ 𝒳.val.val.p = Over.map V.hom)
     (T : BigFppfOver B V.left.obj V.left.property) (h : P (y.obj T)) :
-    (TwoFibreProductOver.fst (Over.map V.hom) (fullSubcategoryBased 𝒳 P).p
+    (CategoryTheory.TwoFibreProductOver.fst (Over.map V.hom) (fullSubcategoryBased 𝒳 P).p
       𝒳.val.val.p y (fullSubcategoryBasedInclusion 𝒳 P).toFunctor).Fiber T :=
   ⟨{ base := (Over.map V.hom).obj T
      x := T
@@ -214,40 +216,40 @@ classes correspond because `P` holds at `y T` exactly when the base change has a
 theorem nonempty_equivalenceOver_fullSubcategoryBaseChange
     (hy : y ⋙ 𝒳.val.val.p = Over.map V.hom) :
     Nonempty (StacksRepresentableCFG.EquivalenceOver
-      (TwoFibreProductOver.fst (Over.map V.hom) (fullSubcategoryBased 𝒳 P).p 𝒳.val.val.p y
+      (CategoryTheory.TwoFibreProductOver.fst (Over.map V.hom) (fullSubcategoryBased 𝒳 P).p 𝒳.val.val.p y
         (fullSubcategoryBasedInclusion 𝒳 P).toFunctor)
-      (presheafOfCategories
+      (CategoryTheory.presheafOfCategories
         ((fullSubcategoryBaseChangeSubfunctor 𝒳 hP y).toFunctor ⋙ typeToCat)).p) := by
-  set p := TwoFibreProductOver.fst (Over.map V.hom) (fullSubcategoryBased 𝒳 P).p
+  set p := CategoryTheory.TwoFibreProductOver.fst (Over.map V.hom) (fullSubcategoryBased 𝒳 P).p
     𝒳.val.val.p y (fullSubcategoryBasedInclusion 𝒳 P).toFunctor
   have : (fullSubcategoryBasedInclusion 𝒳 P).toFunctor.Full := ObjectProperty.full_ι P
   have : (fullSubcategoryBasedInclusion 𝒳 P).toFunctor.Faithful := ObjectProperty.faithful_ι P
   have hrfl : (fullSubcategoryBasedInclusion 𝒳 P).toFunctor ⋙ 𝒳.val.val.p =
       (fullSubcategoryBased 𝒳 P).p := rfl
-  have hgroup : p.IsFiberedInGroupoids :=
+  have hgroup : (CategoryTheory.Functor.IsFiberedInGroupoids p) :=
     fst_isFiberedInGroupoids_overMap V.hom (fullSubcategoryBased 𝒳 P).p 𝒳.val.val.p y
       (fullSubcategoryBasedInclusion 𝒳 P).toFunctor
       (isFiberedInGroupoids_fullSubcategoryBased 𝒳 hP) 𝒳.val.property hy rfl
-  have hsetoid : p.IsFiberedInSetoids :=
-    ⟨hgroup, fun T => TwoFibreProductOver.fiber_isThin_fst_of_faithful T⟩
+  have hsetoid : (CategoryTheory.Functor.IsFiberedInSetoids p) :=
+    ⟨hgroup, fun T => CategoryTheory.TwoFibreProductOver.fiber_isThin_fst_of_faithful T⟩
   have hsubtarget := subsingleton_fullSubcategoryBaseChangeSubfunctor 𝒳 hP y
-  have hsubsource : ∀ T, Subsingleton (p.isoClassPresheaf.obj T) := by
+  have hsubsource : ∀ T, Subsingleton ((CategoryTheory.Functor.isoClassPresheaf p).obj T) := by
     intro T
     refine ⟨fun c d => ?_⟩
-    obtain ⟨A, rfl⟩ := Functor.isoClassMk_surjective c
-    obtain ⟨C, rfl⟩ := Functor.isoClassMk_surjective d
-    obtain ⟨f⟩ := TwoFibreProductOver.nonempty_fst_fiber_hom_of_full_fiber
+    obtain ⟨A, rfl⟩ := CategoryTheory.Functor.isoClassMk_surjective c
+    obtain ⟨C, rfl⟩ := CategoryTheory.Functor.isoClassMk_surjective d
+    obtain ⟨f⟩ := CategoryTheory.TwoFibreProductOver.nonempty_fst_fiber_hom_of_full_fiber
       (Over.map V.hom) (fullSubcategoryBased 𝒳 P).p 𝒳.val.val.p y
       (fullSubcategoryBasedInclusion 𝒳 P).toFunctor hrfl
-      (fun W => Functor.Fiber.full_mapOfComp hrfl W) A C
+      (fun W => CategoryTheory.Functor.Fiber.full_mapOfComp hrfl W) A C
     have : IsIso f := (hgroup.fiber_isGroupoid T.unop).all_isIso f
-    exact Functor.isoClassMk_eq_of_iso (asIso f)
+    exact CategoryTheory.Functor.isoClassMk_eq_of_iso (asIso f)
   refine exists_equivalenceOver_elements_of_setoids p _ (fun T => ?_) ?_
   · exact
       { toFun := fun c => ⟨Over.mkIdTerminal.from T.unop, by
-          obtain ⟨A, -⟩ := Functor.isoClassMk_surjective c
+          obtain ⟨A, -⟩ := CategoryTheory.Functor.isoClassMk_surjective c
           exact prop_of_fullSubcategoryBaseChange_fibre 𝒳 hP y T.unop A⟩
-        invFun := fun s => Functor.isoClassMk p
+        invFun := fun s => CategoryTheory.Functor.isoClassMk p
           (fullSubcategoryBaseChangeFibre 𝒳 y hy T.unop s.property)
         left_inv := fun _ => Subsingleton.elim _ _
         right_inv := fun _ => Subsingleton.elim _ _ }
@@ -301,10 +303,10 @@ point of `|𝒳|` seen by `y T` lies in `Ω`. -/
 theorem nonempty_equivalenceOver_fullSubcategoryBaseChange_pointsWithin
     (hy : y ⋙ 𝒳.val.val.p = Over.map V.hom) :
     Nonempty (StacksRepresentableCFG.EquivalenceOver
-      (TwoFibreProductOver.fst (Over.map V.hom)
+      (CategoryTheory.TwoFibreProductOver.fst (Over.map V.hom)
         (fullSubcategoryBased 𝒳 (pointsWithin 𝒳 Ω)).p 𝒳.val.val.p y
         (fullSubcategoryBasedInclusion 𝒳 (pointsWithin 𝒳 Ω)).toFunctor)
-      (presheafOfCategories ((fullSubcategoryBaseChangeSubfunctor 𝒳
+      (CategoryTheory.presheafOfCategories ((fullSubcategoryBaseChangeSubfunctor 𝒳
         (fun f => pointsWithin_of_hom 𝒳 Ω f) y).toFunctor ⋙ typeToCat)).p) :=
   nonempty_equivalenceOver_fullSubcategoryBaseChange 𝒳
     (fun f => pointsWithin_of_hom 𝒳 Ω f) y hy
@@ -312,3 +314,4 @@ theorem nonempty_equivalenceOver_fullSubcategoryBaseChange_pointsWithin
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

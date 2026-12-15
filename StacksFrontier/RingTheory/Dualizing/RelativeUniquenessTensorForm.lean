@@ -47,7 +47,8 @@ This file records the consequences used in
 
 @[expose] public section
 
-open CategoryTheory MonoidalCategory Limits
+namespace Stacks
+open _root_.CategoryTheory MonoidalCategory Limits
 
 universe u
 
@@ -204,12 +205,12 @@ lemma cohomologyClass_eq_zero_of_acyclic_tensor [N.IsStrictlyLE d]
       ((CochainComplex.extendScalars s).obj C) q) : c = 0 := by
   have h1 : ((CochainComplex.restrictScalars s).obj
       (dual N ⊗ (CochainComplex.extendScalars s).obj C)).Acyclic :=
-    h.of_iso (baseChangeTensorIso s C (dual N)).symm
+    (HomologicalComplex.Acyclic.of_iso (h := h) (baseChangeTensorIso s C (dual N)).symm)
   rw [CochainComplex.restrictScalars_acyclic_iff] at h1
   let := CochainComplex.Koszul.koszulSymmetric S
   have := extendScalars_isStrictlyGE s C a
   exact cohomologyClass_eq_zero_of_acyclic N _
-    ((h1.of_iso (β_ _ _)).of_iso (thetaIso N d _ a)) q c
+    ((HomologicalComplex.Acyclic.of_iso (h := ((HomologicalComplex.Acyclic.of_iso (h := h1) (β_ _ _)))) (thetaIso N d _ a))) q c
 
 /-- **Conservativity of `Δ^! ∘ s^*`, in tensor form.** Let `Δ : S → A` have finitely generated
 kernel, let `s` be a section of `Δ`, and let `N` be a bounded-above complex of finite free
@@ -227,8 +228,8 @@ theorem quasiIso_of_quasiIso_whiskerLeft [N.IsStrictlyLE d] (hs : Δ.comp s = Ri
   let D := (CochainComplex.restrictScalars s).obj (dual N)
   rw [quasiIso_iff_acyclic_mappingCone]
   have hC : (D ⊗ CochainComplex.mappingCone f).Acyclic :=
-    ((quasiIso_iff_acyclic_mappingCone (D ◁ f)).1 hf).of_iso
-      (TleftCochain_mappingCone_iso D f).symm
+    (HomologicalComplex.Acyclic.of_iso (h := ((quasiIso_iff_acyclic_mappingCone (D ◁ f)).1 hf))
+      (TleftCochain_mappingCone_iso D f).symm)
   have := mappingCone_isStrictlyGE a f
   exact SectionConservativity.acyclic_of_isZero_derivedHom Δ s hs hker _
     (SectionConservativity.isZero_derivedHom_of_cohomologyClass_eq_zero Δ N d eN _
@@ -390,7 +391,7 @@ end Section
 
 section Flatness
 
-open scoped TensorProduct
+open scoped _root_.TensorProduct
 
 /-- A degree of the dual is the linear dual of a term of `N`. -/
 noncomputable def dualXLinearEquiv (N : CochainComplex (ModuleCat.{u} S) ℤ) (i : ℤ) :
@@ -468,3 +469,4 @@ lemma flat_restrictScalars_dual_tensor_X (s : A →+* S) (N : CochainComplex (Mo
 end Flatness
 
 end Dualizing.TensorForm
+end Stacks

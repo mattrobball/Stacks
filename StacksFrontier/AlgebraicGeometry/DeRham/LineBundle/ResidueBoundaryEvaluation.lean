@@ -36,8 +36,8 @@ as soon as the abelian boundary of the sequence carries the abelian class of `1`
 -/
 
 attribute [local instance high]
-  CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
-  CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
+  Stacks.CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
+  Stacks.CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
 
 @[expose] public noncomputable section
 
@@ -72,8 +72,8 @@ of `f^{-1}𝒪_S`-modules. -/
 abbrev Situation.deRhamPlus :
     CochainComplex.Plus (SheafOfModules.{u} (structureSheafRing D.baseSpace)) :=
   AlgebraicGeometry.SheafOfModules.deRhamComplexPlus.{u} (X := D.X.toRingedSpace)
-    (Scheme.Hom.deRhamAlgebras D.f)
-    (AlgebraicGeometry.SheafOfModules.deRhamDifferential (Scheme.Hom.deRhamAlgebras D.f))
+    (AlgebraicGeometry.Scheme.Hom.deRhamAlgebras D.f)
+    (AlgebraicGeometry.SheafOfModules.deRhamDifferential (AlgebraicGeometry.Scheme.Hom.deRhamAlgebras D.f))
 
 /-- **The shifted residue sequence `0 → Ω^•[1] → Ω^•_{L^⋆/S,0}[1] → Ω^• → 0` as a short complex of
 bounded below complexes.** -/
@@ -81,7 +81,7 @@ def Situation.residuePlusSequence :
     ShortComplex (CochainComplex.Plus (SheafOfModules.{u} (structureSheafRing D.baseSpace))) where
   X₁ := ⟨_, plus_shift_prop (Situation.deRhamPlus D) 1⟩
   X₂ := ⟨_, plus_shift_prop (⟨D.weightZeroBaseComplex.extend ComplexShape.embeddingUpNat, 0,
-    inferInstance⟩ : CochainComplex.Plus (SheafOfModules.{u} (Scheme.Hom.baseRingSheaf D.f))) 1⟩
+    inferInstance⟩ : CochainComplex.Plus (SheafOfModules.{u} (AlgebraicGeometry.Scheme.Hom.baseRingSheaf D.f))) 1⟩
   X₃ := Situation.deRhamPlus D
   f := ObjectProperty.homMk D.residueShiftedSequence.incl
   g := ObjectProperty.homMk D.residueShiftedSequence.res
@@ -181,10 +181,10 @@ theorem Situation.deRhamEvalOne_residueBoundary_eq_of
     (oneAb : (DerivedCategory.Plus.homologyFunctor AddCommGrpCat.{u} 0).obj
       (D.abelianSections.obj D.deRhamPlus))
     (hU1 : (realizationIsoAt D.baseSpace D.deRhamPlus 0).hom oneAb =
-      AlgebraicGeometry.SheafOfModules.deRhamOneClass (Scheme.Hom.deRhamAlgebras D.f)
-        (AlgebraicGeometry.SheafOfModules.deRhamDifferential (Scheme.Hom.deRhamAlgebras D.f)))
-    (c : AlgebraicGeometry.SheafOfModules.deRhamCohomologyAbelian (Scheme.Hom.deRhamAlgebras D.f)
-      (AlgebraicGeometry.SheafOfModules.deRhamDifferential (Scheme.Hom.deRhamAlgebras D.f)) 2)
+      AlgebraicGeometry.SheafOfModules.deRhamOneClass (AlgebraicGeometry.Scheme.Hom.deRhamAlgebras D.f)
+        (AlgebraicGeometry.SheafOfModules.deRhamDifferential (AlgebraicGeometry.Scheme.Hom.deRhamAlgebras D.f)))
+    (c : AlgebraicGeometry.SheafOfModules.deRhamCohomologyAbelian (AlgebraicGeometry.Scheme.Hom.deRhamAlgebras D.f)
+      (AlgebraicGeometry.SheafOfModules.deRhamDifferential (AlgebraicGeometry.Scheme.Hom.deRhamAlgebras D.f)) 2)
     (hAB : (shiftHomologyIso D.abelianSections D.deRhamPlus 1 1 2 (by omega)).hom
         ((DerivedCategory.Plus.homologyFunctor AddCommGrpCat.{u} 1).map
           (D.abelianSections.map D.residuePlusShiftHom)
@@ -196,15 +196,15 @@ theorem Situation.deRhamEvalOne_residueBoundary_eq_of
         ((sectionsFunctor D.baseSpace.carrier ⊤).rightDerivedFunctorPlus.map
           (DerivedCategory.Plus.Q.map
             (AlgebraicGeometry.SheafOfModules.deRhamAbelianComplexPlusIso
-              (Scheme.Hom.deRhamAlgebras D.f)
+              (AlgebraicGeometry.Scheme.Hom.deRhamAlgebras D.f)
               (AlgebraicGeometry.SheafOfModules.deRhamDifferential
-                (Scheme.Hom.deRhamAlgebras D.f))).hom)) c) :
-    AlgebraicGeometry.SheafOfModules.deRhamEvalOne (Scheme.Hom.deRhamAlgebras D.f)
-        (AlgebraicGeometry.SheafOfModules.deRhamDifferential (Scheme.Hom.deRhamAlgebras D.f)) 2
+                (AlgebraicGeometry.Scheme.Hom.deRhamAlgebras D.f))).hom)) c) :
+    AlgebraicGeometry.SheafOfModules.deRhamEvalOne (AlgebraicGeometry.Scheme.Hom.deRhamAlgebras D.f)
+        (AlgebraicGeometry.SheafOfModules.deRhamDifferential (AlgebraicGeometry.Scheme.Hom.deRhamAlgebras D.f)) 2
         D.residueShiftedSequence.boundary =
       (AlgebraicGeometry.SheafOfModules.deRhamCohomologyAbelianIsoDeRhamCohomology
-        (Scheme.Hom.deRhamAlgebras D.f)
-        (AlgebraicGeometry.SheafOfModules.deRhamDifferential (Scheme.Hom.deRhamAlgebras D.f))
+        (AlgebraicGeometry.Scheme.Hom.deRhamAlgebras D.f)
+        (AlgebraicGeometry.SheafOfModules.deRhamDifferential (AlgebraicGeometry.Scheme.Hom.deRhamAlgebras D.f))
           2).hom.hom c := by
   have hM := Stacks.ShiftedBoundary.Sequence.homology_boundary_comp_shiftHomologyIsoU
     (derivedSectionsOverOpen D.baseSpace ⊤) D.residueShiftedSequence
@@ -222,8 +222,8 @@ theorem Situation.deRhamEvalOne_residueBoundary_eq_of
       D.baseSpace D.deRhamPlus 2
   have h₁ := ConcreteCategory.congr_hom key oneAb
   have hU1' : (realizationIsoAt D.baseSpace D.residuePlusSequence.X₃ 0).hom oneAb =
-      AlgebraicGeometry.SheafOfModules.deRhamOneClass (Scheme.Hom.deRhamAlgebras D.f)
-        (AlgebraicGeometry.SheafOfModules.deRhamDifferential (Scheme.Hom.deRhamAlgebras D.f)) := hU1
+      AlgebraicGeometry.SheafOfModules.deRhamOneClass (AlgebraicGeometry.Scheme.Hom.deRhamAlgebras D.f)
+        (AlgebraicGeometry.SheafOfModules.deRhamDifferential (AlgebraicGeometry.Scheme.Hom.deRhamAlgebras D.f)) := hU1
   refine Eq.trans ?_ (h₁.trans ?_)
   · exact congrArg (fun z => ConcreteCategory.hom ((forget₂ (ModuleCat.{u}
       ((structureSheafRing D.baseSpace).obj.obj (op ⊤))) AddCommGrpCat.{u}).map

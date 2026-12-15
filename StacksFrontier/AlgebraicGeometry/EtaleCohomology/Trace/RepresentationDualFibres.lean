@@ -34,7 +34,7 @@ All names are in the namespace `Stacks.EtaleCohomology`.
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits CategoryTheory.Abelian
-open AlgebraicGeometry AlgebraicGeometry.Scheme AlgebraicGeometry.SmallEtale
+open AlgebraicGeometry AlgebraicGeometry.Scheme _root_.Stacks.AlgebraicGeometry.SmallEtale
 
 universe u v
 
@@ -50,7 +50,7 @@ variable {p m : ℕ}
 
 /-- **A pow-exact object of `ModuleCat (ℤ/pᵐ)` is a pow-exact module.** -/
 theorem isPowExact_of_powExact_moduleCat {M : ModuleCat.{v} (ZMod (p ^ m))}
-    (hM : PowExact p m M) : IsPowExact p m M := by
+    (hM : CategoryTheory.Abelian.PowExact p m M) : IsPowExact p m M := by
   intro a ha x hx
   let S := Submodule.span (ZMod (p ^ m)) {x}
   let g : ModuleCat.of (ZMod (p ^ m)) S ⟶ M := ModuleCat.ofHom S.subtype
@@ -72,7 +72,7 @@ theorem isPowExact_of_powExact_moduleCat {M : ModuleCat.{v} (ZMod (p ^ m))}
 /-- **Pow-exact étale sheaves have flat fibres**: the fibre of a pow-exact étale sheaf of
 `ℤ/pᵐ`-modules at a point with separably closed residue field is a flat `ℤ/pᵐ`-module. -/
 theorem flat_sheafFiber_of_powExact [Fact p.Prime] {S : Scheme.{u}}
-    (K : EtaleModules.{u, 0} (ZMod (p ^ m)) S) (hK : PowExact p m K) {Ω : Type u} [Field Ω]
+    (K : EtaleModules.{u, 0} (ZMod (p ^ m)) S) (hK : CategoryTheory.Abelian.PowExact p m K) {Ω : Type u} [Field Ω]
     [IsSepClosed Ω] (t : Spec (.of Ω) ⟶ S) :
     Module.Flat (ZMod (p ^ m)) ((Scheme.pointSmallEtale t).sheafFiber
       (A := ModuleCat.{u + 1} (ZMod (p ^ m))) |>.obj K) := by
@@ -91,10 +91,10 @@ morphism `g : Y ⟶ X̄` and a pow-exact sheaf `K` of `ℤ/pᵐ`-modules on `U`,
 `g⁻¹ j_! K` at all points of `Y` with separably closed residue field are flat. -/
 theorem flat_sheafFiber_inverseImage_extensionByZero_of_powExact [Fact p.Prime]
     {U Xbar Y : Scheme.{u}} (j : U ⟶ Xbar) [IsOpenImmersion j] (g : Y ⟶ Xbar)
-    (K : EtaleModules.{u, 0} (ZMod (p ^ m)) U) (hK : PowExact p m K) (Ω : Type u) [Field Ω]
+    (K : EtaleModules.{u, 0} (ZMod (p ^ m)) U) (hK : CategoryTheory.Abelian.PowExact p m K) (Ω : Type u) [Field Ω]
     [IsSepClosed Ω] (s : Spec (.of Ω) ⟶ Y) :
     Module.Flat (ZMod (p ^ m))
-      ((((Scheme.pointSmallEtale s).ulift.{u + 1}).sheafFiber
+      ((((CategoryTheory.GrothendieckTopology.Point.ulift.{u + 1} (Scheme.pointSmallEtale s))).sheafFiber
         (A := ModuleCat.{u + 1} (ZMod (p ^ m)))).obj
         ((etaleModuleInverseImage.{u, 0} (ZMod (p ^ m)) g).obj
           ((etaleModuleExtensionByZero.{u, 0} (ZMod (p ^ m)) j).obj K))) :=
@@ -120,20 +120,20 @@ theorem isFiniteTypeLocallyConstant_inverseImage_extensionByZero_ofProper (N : �
       (fieldBaseChange (Over.mk f) kbar).smallEtaleTopology
       ((etaleModuleInverseImage.{u, 0} (ZMod N) (fieldBaseChangeProj (Over.mk f) kbar)).obj
         ((etaleModuleExtensionByZero.{u, 0} (ZMod N)
-          (CompactificationOf.ofProper f).immersion).obj K)) :=
+          (AlgebraicGeometry.CompactificationOf.ofProper f).immersion).obj K)) :=
   lccModules_etaleModuleInverseImage N (fieldBaseChangeProj (Over.mk f) kbar) _
     (Stacks.ConstantSheaf.isFiniteTypeLocallyConstant_congr _ (ZMod N)
       ((etaleModuleExtensionByZeroIdIso (ZMod N) X).app K).symm hK)
 
-variable (B : BigEtaleSite.{u}) (X : B.Scheme) [ConnectedSpace X.obj] (x : GeometricPoint X.obj)
+variable (B : AlgebraicGeometry.BigEtaleSite.{u}) (X : B.Scheme) [ConnectedSpace X.obj] (x : AlgebraicGeometry.GeometricPoint X.obj)
   {ℓ : ℕ} [Fact ℓ.Prime] {r : ℕ}
   [∀ (n : ℕ) (S T : B.Scheme) (f : T ⟶ S),
     ((AlgebraicGeometry.smallEtaleBaseChange B f).sheafPushforwardContinuous
       (ModuleCat.{u + 1} (ZMod (ℓ ^ (n + 1))))
-      (SmallEtale.topology B S.obj S.property)
-      (SmallEtale.topology B T.obj T.property)).IsRightAdjoint]
-  [IsNoetherian X.obj]
-  (ρ₀ : EtaleFundamentalGroup X.obj x →* GL (Fin r) ℤ_[ℓ]) (hρ₀ : Continuous ρ₀)
+      (topology B S.obj S.property)
+      (topology B T.obj T.property)).IsRightAdjoint]
+  [AlgebraicGeometry.IsNoetherian X.obj]
+  (ρ₀ : AlgebraicGeometry.EtaleFundamentalGroup X.obj x →* GL (Fin r) ℤ_[ℓ]) (hρ₀ : Continuous ρ₀)
 
 /-- **The levels of the sheaf of a continuous `ℤ_ℓ`-representation are lisse on Mathlib's small
 étale site.** -/
@@ -142,7 +142,7 @@ theorem isFiniteTypeLocallyConstant_etaleLevel_representationLAdicSheaf (n : ℕ
       (LAdicSheaf.etaleLevel B X ℓ (representationLAdicSheaf B X x
         (canonicalFiniteLocallyConstantAbelianSheafEquivalence B X x) ρ₀ hρ₀) n) := by
   have : NeZero (ℓ ^ (n + 1)) := ⟨pow_ne_zero _ (Fact.out : ℓ.Prime).ne_zero⟩
-  exact (SmallEtale.isFiniteTypeLocallyConstant_sheafEquiv_functor_iff B X (ZMod (ℓ ^ (n + 1)))
+  exact (isFiniteTypeLocallyConstant_sheafEquiv_functor_iff B X (ZMod (ℓ ^ (n + 1)))
     _).2 (isFiniteTypeLocallyConstant_representationLevelSheaf B X x _ ρ₀ hρ₀ (n + 1))
 
 end Lisse

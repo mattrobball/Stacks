@@ -36,15 +36,17 @@ simply records the identification at that generality.
   associated-module functor.
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory Opposite
+open _root_.CategoryTheory Opposite
 
 universe u
 
 namespace AlgebraicGeometry.SmallEtale
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigEtaleSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigEtaleSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
   (F : S.Modules) [F.IsQuasicoherent]
 
 /-- **`𝓕^a` on the small étale site of `S`, as a sheaf of sections.**  The pullback-sections
@@ -75,3 +77,4 @@ public noncomputable def associatedModuleIsoSectionsSheaf :
 end AlgebraicGeometry.SmallEtale
 
 end
+end Stacks

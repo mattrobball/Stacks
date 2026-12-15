@@ -66,9 +66,10 @@ statement is awkward to consume.
 * [Stacks Project, Tag 066R](https://stacks.math.columbia.edu/tag/066R)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 -- `StacksFrontier/Homology/DerivedCategory/LocallySmall.lean` installs a locally small model of
 -- `D(Mod R)` as a global instance, and the statements imported here are all read at the standard
@@ -241,3 +242,4 @@ end PolynomialEval
 end Dualizing.InvertibleKernel
 
 end
+end Stacks

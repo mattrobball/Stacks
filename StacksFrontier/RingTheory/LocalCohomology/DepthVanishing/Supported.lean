@@ -80,7 +80,7 @@ sends `r • 𝟙 X` to `r • 𝟙`, it does the same at every object isomorphi
 computation inside Mathlib's `CategoryTheory.Localization.functor_linear_iff`, isolated so that it
 can be used where that lemma does not apply. -/
 lemma map_smul_id_of_iso {C D : Type*} [Category* C] [Category* D] [Preadditive C]
-    [Preadditive D] [Linear A C] [Linear A D] (F : C ⥤ D) {X Y : C} (e : X ≅ Y) (r : A)
+    [Preadditive D] [CategoryTheory.Linear A C] [CategoryTheory.Linear A D] (F : C ⥤ D) {X Y : C} (e : X ≅ Y) (r : A)
     (h : F.map (r • 𝟙 X) = r • 𝟙 (F.obj X)) : F.map (r • 𝟙 Y) = r • 𝟙 (F.obj Y) := by
   have he : r • 𝟙 Y = e.inv ≫ (r • 𝟙 X) ≫ e.hom := by simp
   have hs : F.map e.inv ≫ (r • 𝟙 (F.obj X)) ≫ F.map e.hom =

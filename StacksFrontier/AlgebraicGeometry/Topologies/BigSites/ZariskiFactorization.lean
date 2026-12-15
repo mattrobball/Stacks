@@ -55,7 +55,8 @@ adjoints of isomorphic functors are isomorphic, which is what
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits AlgebraicGeometry
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.AlgebraicGeometry
 
 universe u
 
@@ -86,11 +87,11 @@ public noncomputable def smallZariskiBaseChange_comp_inclusionIso :
       SmallZariski.inclusion B S.obj S.property ⋙ Over.pullback f := by
   let P := Over.post (X := T) B.inclusion
   let hI : B.inclusion.FullyFaithful := by
-    change (ObjectProperty.ι (fun X : Scheme.{u} => X.size < B.schemeCardinal)).FullyFaithful
+    change (ObjectProperty.ι (fun X : Scheme.{u} => (Scheme.size X) < B.schemeCardinal)).FullyFaithful
     exact ObjectProperty.fullyFaithfulι _
   let hP : P.FullyFaithful := Functor.FullyFaithful.over T B.inclusion hI
   let e := smallZariskiBaseChangeIso B f
-  let e' := (Over.postPullbackIso B.inclusion f).symm
+  let e' := (CategoryTheory.Over.postPullbackIso B.inclusion f).symm
   have hpost :
       (smallZariskiBaseChange B f ⋙
         SmallZariski.inclusion B T.obj T.property) ⋙ P ≅
@@ -147,7 +148,7 @@ public noncomputable def smallZariskiProjection_baseChangeIso :
         iT.sheafPushforwardContinuous (Type (u + 1)) JT KT ⋙
           F.sheafPushforwardContinuous (Type (u + 1)) JS JT
     exact (Functor.isoWhiskerRight
-        ((Over.mapPullbackAdj f).sheafPushforwardCocontinuousIso (Type (u + 1)))
+        ((CategoryTheory.Adjunction.sheafPushforwardCocontinuousIso (adj := (Over.mapPullbackAdj f)) (Type (u + 1))))
         (iS.sheafPushforwardContinuous (Type (u + 1)) JS KS)).trans hcomposite.symm
   exact (((smallZariskiMorphism B T S f).adj.comp
       (smallZariskiProjection B T).adj).leftAdjointUniq
@@ -275,3 +276,4 @@ public noncomputable def smallZariskiMorphismIsoProjectionCompInclusion :
         (smallZariskiProjection B S).inverseImage h).symm
 
 end AlgebraicGeometry
+end Stacks

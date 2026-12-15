@@ -131,18 +131,18 @@ variable {A : Type u₁} [Category.{v₁} A] {B : Type u₂} [Category.{v₂} B]
 convention `R ⁱ G = H ⁱ ∘ RG ∘ (·[0])`: this is [Stacks, Tag 05TE] part (1) at the canonical
 `δ`-functor structure, and the tuple is used below three terms at a time. -/
 public theorem rightDerivedPlusExactness :
-    (∀ {S : ShortComplex A}, S.ShortExact → Mono ((G.rightDerivedPlus 0).map S.f)) ∧
+    (∀ {S : ShortComplex A}, S.ShortExact → Mono (((CategoryTheory.Functor.rightDerivedPlus G 0)).map S.f)) ∧
       (∀ {S : ShortComplex A} (_ : S.ShortExact) (i : ℕ),
-        ∃ hz : (G.rightDerivedPlus i).map S.f ≫ (G.rightDerivedPlus i).map S.g = 0,
+        ∃ hz : ((CategoryTheory.Functor.rightDerivedPlus G i)).map S.f ≫ ((CategoryTheory.Functor.rightDerivedPlus G i)).map S.g = 0,
           (ShortComplex.mk _ _ hz).Exact) ∧
       (∀ {S : ShortComplex A} (hS : S.ShortExact) (i : ℕ),
-        ∃ hz : (G.rightDerivedPlus i).map S.g ≫ DerivedIndexing.canonicalδ G hS i = 0,
+        ∃ hz : ((CategoryTheory.Functor.rightDerivedPlus G i)).map S.g ≫ DerivedIndexing.canonicalδ G hS i = 0,
           (ShortComplex.mk _ _ hz).Exact) ∧
       (∀ {S : ShortComplex A} (hS : S.ShortExact) (i : ℕ),
-        ∃ hz : DerivedIndexing.canonicalδ G hS i ≫ (G.rightDerivedPlus (i + 1)).map S.f = 0,
+        ∃ hz : DerivedIndexing.canonicalδ G hS i ≫ ((CategoryTheory.Functor.rightDerivedPlus G (i + 1))).map S.f = 0,
           (ShortComplex.mk _ _ hz).Exact) := by
   obtain ⟨-, hmono, hex, hexl, hexr, -⟩ :=
-    (Functor.rightDerivedPlus_isDeltaFunctor_and_isUniversal G
+    (CategoryTheory.Functor.rightDerivedPlus_isDeltaFunctor_and_isUniversal G
       (DerivedIndexing.derivedDeltaFunctorStructure G) (DerivedIndexing.canonicalδ G)
       (fun _ _ => rfl)).1
   exact ⟨hmono, hex, hexl, hexr⟩
@@ -152,13 +152,13 @@ the second map induces an isomorphism on `R ⁿ G`.  Injectivity comes from exac
 `R ⁿ G(X₁) → R ⁿ G(X₂) → R ⁿ G(X₃)` and surjectivity from exactness of
 `R ⁿ G(X₂) → R ⁿ G(X₃) → R ⁿ⁺¹ G(X₁)`. -/
 private theorem isIso_rightDerivedPlus_map_g {S : ShortComplex A} (hS : S.ShortExact) (n : ℕ)
-    (h₀ : IsZero ((G.rightDerivedPlus (n : ℤ)).obj S.X₁))
-    (h₁ : IsZero ((G.rightDerivedPlus ((n : ℤ) + 1)).obj S.X₁)) :
-    IsIso ((G.rightDerivedPlus (n : ℤ)).map S.g) := by
+    (h₀ : IsZero (((CategoryTheory.Functor.rightDerivedPlus G (n : ℤ))).obj S.X₁))
+    (h₁ : IsZero (((CategoryTheory.Functor.rightDerivedPlus G ((n : ℤ) + 1))).obj S.X₁)) :
+    IsIso (((CategoryTheory.Functor.rightDerivedPlus G (n : ℤ))).map S.g) := by
   obtain ⟨-, hex, hexl, -⟩ := rightDerivedPlusExactness G
-  have : Mono ((G.rightDerivedPlus (n : ℤ)).map S.g) :=
+  have : Mono (((CategoryTheory.Functor.rightDerivedPlus G (n : ℤ))).map S.g) :=
     (hex hS n).choose_spec.mono_g (h₀.eq_of_src _ _)
-  have : Epi ((G.rightDerivedPlus (n : ℤ)).map S.g) :=
+  have : Epi (((CategoryTheory.Functor.rightDerivedPlus G (n : ℤ))).map S.g) :=
     (hexl hS n).choose_spec.epi_f (h₁.eq_of_tgt _ _)
   exact isIso_of_mono_of_epi _
 
@@ -168,12 +168,12 @@ induces an isomorphism on `R ⁿ G`.  Surjectivity comes from exactness of
 the `δ`-functor and in degree `m + 1` is exactness of
 `R ᵐ G(X₃) → R ᵐ⁺¹ G(X₁) → R ᵐ⁺¹ G(X₂)`. -/
 private theorem isIso_rightDerivedPlus_map_f {S : ShortComplex A} (hS : S.ShortExact) (n : ℕ)
-    (h : ∀ m : ℕ, IsZero ((G.rightDerivedPlus (m : ℤ)).obj S.X₃)) :
-    IsIso ((G.rightDerivedPlus (n : ℤ)).map S.f) := by
+    (h : ∀ m : ℕ, IsZero (((CategoryTheory.Functor.rightDerivedPlus G (m : ℤ))).obj S.X₃)) :
+    IsIso (((CategoryTheory.Functor.rightDerivedPlus G (n : ℤ))).map S.f) := by
   obtain ⟨hmono, hex, -, hexr⟩ := rightDerivedPlusExactness G
-  have hepi : Epi ((G.rightDerivedPlus (n : ℤ)).map S.f) :=
+  have hepi : Epi (((CategoryTheory.Functor.rightDerivedPlus G (n : ℤ))).map S.f) :=
     (hex hS n).choose_spec.epi_f ((h n).eq_of_tgt _ _)
-  have hm : Mono ((G.rightDerivedPlus (n : ℤ)).map S.f) := by
+  have hm : Mono (((CategoryTheory.Functor.rightDerivedPlus G (n : ℤ))).map S.f) := by
     match n with
     | 0 => exact hmono hS
     | (m + 1) =>
@@ -186,21 +186,21 @@ private theorem isIso_rightDerivedPlus_map_f {S : ShortComplex A} (hS : S.ShortE
 `Stacks.Cohomology.isIso_rightDerivedPlus_map_of_isZero_kernel_cokernel`, which is where the
 long exact sequence lives. -/
 private theorem isIso_rightDerivedPlus_map_of_isZero_nat {M N : A} (u : M ⟶ N)
-    (hker : ∀ n : ℕ, IsZero ((G.rightDerivedPlus (n : ℤ)).obj (kernel u)))
-    (hcoker : ∀ n : ℕ, IsZero ((G.rightDerivedPlus (n : ℤ)).obj (cokernel u))) (n : ℕ) :
-    IsIso ((G.rightDerivedPlus (n : ℤ)).map u) := by
+    (hker : ∀ n : ℕ, IsZero (((CategoryTheory.Functor.rightDerivedPlus G (n : ℤ))).obj (kernel u)))
+    (hcoker : ∀ n : ℕ, IsZero (((CategoryTheory.Functor.rightDerivedPlus G (n : ℤ))).obj (cokernel u))) (n : ℕ) :
+    IsIso (((CategoryTheory.Functor.rightDerivedPlus G (n : ℤ))).map u) := by
   have hS₁ : (ShortComplex.mk (kernel.ι u) (cokernel.π (kernel.ι u)) (by simp)).ShortExact :=
     { exact := ShortComplex.exact_cokernel (kernel.ι u) }
   have hS₂ : (ShortComplex.mk (kernel.ι (cokernel.π u)) (cokernel.π u) (by simp)).ShortExact :=
     { exact := ShortComplex.exact_kernel (cokernel.π u) }
-  have hker' : IsZero ((G.rightDerivedPlus ((n : ℤ) + 1)).obj (kernel u)) := by
+  have hker' : IsZero (((CategoryTheory.Functor.rightDerivedPlus G ((n : ℤ) + 1))).obj (kernel u)) := by
     have := hker (n + 1)
     rwa [Nat.cast_add, Nat.cast_one] at this
-  have h₁ : IsIso ((G.rightDerivedPlus (n : ℤ)).map (Abelian.coimage.π u)) :=
+  have h₁ : IsIso (((CategoryTheory.Functor.rightDerivedPlus G (n : ℤ))).map (Abelian.coimage.π u)) :=
     isIso_rightDerivedPlus_map_g G hS₁ n (hker n) hker'
-  have h₂ : IsIso ((G.rightDerivedPlus (n : ℤ)).map (Abelian.image.ι u)) :=
+  have h₂ : IsIso (((CategoryTheory.Functor.rightDerivedPlus G (n : ℤ))).map (Abelian.image.ι u)) :=
     isIso_rightDerivedPlus_map_f G hS₂ n hcoker
-  have h₃ : IsIso ((G.rightDerivedPlus (n : ℤ)).map (Abelian.coimageImageComparison u)) :=
+  have h₃ : IsIso (((CategoryTheory.Functor.rightDerivedPlus G (n : ℤ))).map (Abelian.coimageImageComparison u)) :=
     inferInstance
   rw [← Abelian.coimage_image_factorisation u, Functor.map_comp, Functor.map_comp]
   infer_instance
@@ -221,13 +221,13 @@ negative degrees both sides vanish, by
 This is the step [Stacks, Tag 0782] performs when it concludes that the two second pages agree
 "formally"; the long exact sequence it uses is the one of [Stacks, Tag 05TE]. -/
 theorem isIso_rightDerivedPlus_map_of_isZero_kernel_cokernel {M N : A} (u : M ⟶ N)
-    (hker : ∀ n : ℕ, IsZero ((G.rightDerivedPlus (n : ℤ)).obj (kernel u)))
-    (hcoker : ∀ n : ℕ, IsZero ((G.rightDerivedPlus (n : ℤ)).obj (cokernel u))) (n : ℤ) :
-    IsIso ((G.rightDerivedPlus n).map u) := by
+    (hker : ∀ n : ℕ, IsZero (((CategoryTheory.Functor.rightDerivedPlus G (n : ℤ))).obj (kernel u)))
+    (hcoker : ∀ n : ℕ, IsZero (((CategoryTheory.Functor.rightDerivedPlus G (n : ℤ))).obj (cokernel u))) (n : ℤ) :
+    IsIso (((CategoryTheory.Functor.rightDerivedPlus G n)).map u) := by
   rcases lt_or_ge n 0 with hn | hn
-  · have hM := G.isZero_rightDerivedPlus_of_neg M n hn
-    have hN := G.isZero_rightDerivedPlus_of_neg N n hn
-    rw [hM.eq_of_src ((G.rightDerivedPlus n).map u) (hM.iso hN).hom]
+  · have hM := (CategoryTheory.Functor.isZero_rightDerivedPlus_of_neg G M n hn)
+    have hN := (CategoryTheory.Functor.isZero_rightDerivedPlus_of_neg G N n hn)
+    rw [hM.eq_of_src (((CategoryTheory.Functor.rightDerivedPlus G n)).map u) (hM.iso hN).hom]
     infer_instance
   · obtain ⟨m, rfl⟩ := Int.eq_ofNat_of_zero_le hn
     exact isIso_rightDerivedPlus_map_of_isZero_nat G u hker hcoker m
@@ -244,7 +244,7 @@ attribute [local instance 2000] HomotopyCategory.Plus.instHasPointwiseRightDeriv
 
 section
 
-variable {X Y : RingedSite.{u, u, u}}
+variable {X Y : AlgebraicGeometry.RingedSite.{u, u, u}}
   [X.J.HasSheafCompose (forget₂ CommRingCat.{u} RingCat.{u})]
   [Y.J.HasSheafCompose (forget₂ CommRingCat.{u} RingCat.{u})]
   [X.J.HasSheafCompose (forget RingCat.{u})] [Y.J.HasSheafCompose (forget RingCat.{u})]
@@ -332,7 +332,7 @@ theorem exists_quasicoherentLeraySpectralSequence {𝒬 : Type u₁} [Category.{
     (Parasitic : ObjectProperty (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf Y.O)))
     (hvanish : ∀ P : SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf Y.O),
       Parasitic P → ∀ p : ℕ,
-      IsZero (((globalSectionsAb Y).rightDerivedPlus (p : ℤ)).obj P))
+      IsZero (((CategoryTheory.Functor.rightDerivedPlus (globalSectionsAb Y) (p : ℤ))).obj P))
     (hker : ∀ M : SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf Y.O),
       Parasitic (kernel (adj.counit.app M)))
     (hcoker : ∀ M : SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf Y.O),
@@ -340,9 +340,9 @@ theorem exists_quasicoherentLeraySpectralSequence {𝒬 : Type u₁} [Category.{
     (K : DerivedCategory.Plus (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf X.O))) :
     ∃ E : CohomologicalSpectralSequence AddCommGrpCat.{u} 0,
       (∀ p q : ℤ, Nonempty ((E.page 2 zero_le_two).X (p, q) ≅
-        ((globalSectionsAb Y).rightDerivedPlus p).obj
+        ((CategoryTheory.Functor.rightDerivedPlus (globalSectionsAb Y) p)).obj
           (incl.obj ((quasicoherentHigherDirectImage f coherator q).obj K)))) ∧
-      SpectralSequence.AbutsTo E (fun n =>
+      CategoryTheory.SpectralSequence.AbutsTo E (fun n =>
         (DerivedCategory.Plus.homologyFunctor AddCommGrpCat.{u} n).obj
           ((globalSectionsAb X).rightDerivedFunctorPlus.obj K)) := by
   obtain ⟨E, hE₂, habuts⟩ := exists_leraySpectralSequence f K

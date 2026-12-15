@@ -120,18 +120,18 @@ section Ungraded
 variable {C : Type u} [Category.{v} C] {J : GrothendieckTopology C} {R : Sheaf J RingCat.{w}}
   [HasSheafify J RingCat.{w}] [J.WEqualsLocallyBijective RingCat.{w}]
   [HasWeakSheafify J AddCommGrpCat.{w}] [J.WEqualsLocallyBijective AddCommGrpCat.{w}]
-  {A : GradedAlgebra.{w, w} R} [A.IsCommutative] (M : GradedModule.{w, w, w} A)
+  {A : SheafOfModules.GradedAlgebra.{w, w} R} [A.IsCommutative] (M : SheafOfModules.GradedModule.{w, w, w} A)
 
 /-- Coproducts indexed by `ℕ` of sheaves of modules, supplied directly: instance search for them
 times out. -/
-local instance hasColimitsOfShapeDiscreteNat :
+local instance _root_.Stacks.SheafOfModules.GradedModule.hasColimitsOfShapeDiscreteNat :
     HasColimitsOfShape (Discrete ℕ) (SheafOfModules.{w} R) :=
   haveI := PresheafOfModules.hasColimitsOfShape.{w} R.obj (Discrete ℕ)
   SheafOfModules.instHasColimitsOfShapeOfPresheafOfModulesObjFunctorOppositeRingCatIsSheaf R _
 
 /-- The comparison morphism from the direct sum over the nonnegative degrees, evaluated on a
 homogeneous local section: it is the homogeneous section, read in the total module. -/
-theorem coprodDirectSumHom_of (U : Cᵒᵖ) (n : ℕ) (x : (M.piece (n : ℤ)).val.obj U) :
+theorem _root_.Stacks.SheafOfModules.GradedModule.coprodDirectSumHom_of (U : Cᵒᵖ) (n : ℕ) (x : (M.piece (n : ℤ)).val.obj U) :
     PresheafOfModules.Hom.app M.coprodDirectSumHom U
         (DirectSum.of (fun i : ℕ => ((M.piece (i : ℤ)).val.obj U : Type w)) n x) =
       M.ungradedIncl (n : ℤ) x := by
@@ -140,7 +140,7 @@ theorem coprodDirectSumHom_of (U : Cᵒᵖ) (n : ℕ) (x : (M.piece (n : ℤ)).v
       PresheafOfModules.Hom.app
         (M.toPresheafGradedModule.directSumHom A.ungradedStructureMap
           (A.toPresheafGradedAlgebra.toTotalSheaf J) M.ungradedSheaf M.toUngradedSheaf
-          (GradedModule.structureHom_comp_toTotalSheaf (A := A) (J := J))) U
+          (SheafOfModules.GradedModule.structureHom_comp_toTotalSheaf (A := A) (J := J))) U
         (Stacks.directSumNatToIntApp (fun m : ℤ => (M.piece m).val) U
           (DirectSum.of _ n x)) from rfl,
     Stacks.directSumNatToIntApp_of]
@@ -150,7 +150,7 @@ theorem coprodDirectSumHom_of (U : Cᵒᵖ) (n : ℕ) (x : (M.piece (n : ℤ)).v
 morphisms: the sheafification counit of the `n`-th piece, followed by the `n`-th coproduct
 injection and the comparison, is the sheafification of the `n`-th inclusion of the objectwise
 direct sum followed by `Stacks.sheafifyHomOfPresheafHom` of the direct sum comparison. -/
-theorem counit_comp_sigma_ι_comp_coprodIsoUngradedSheaf_hom
+theorem _root_.Stacks.SheafOfModules.GradedModule.counit_comp_sigma_ι_comp_coprodIsoUngradedSheaf_hom
     (hzero : ∀ n : ℤ, n < 0 → Limits.IsZero (M.piece n)) (n : ℕ) :
     (PresheafOfModules.sheafificationAdjunction (𝟙 R.obj)).counit.app (M.piece (n : ℤ)) ≫
         Sigma.ι (fun i : ℕ => M.piece (i : ℤ)) n ≫ (M.coprodIsoUngradedSheaf hzero).hom =
@@ -163,7 +163,7 @@ theorem counit_comp_sigma_ι_comp_coprodIsoUngradedSheaf_hom
 
 /-- The coproduct comparison of a graded module sends the `n`-th coproduct injection of a local
 section to the homogeneous local section it names. -/
-theorem coprodIsoUngradedSheaf_hom_sigma_ι
+theorem _root_.Stacks.SheafOfModules.GradedModule.coprodIsoUngradedSheaf_hom_sigma_ι
     (hzero : ∀ n : ℤ, n < 0 → Limits.IsZero (M.piece n)) (U : Cᵒᵖ) (n : ℕ)
     (x : (M.piece (n : ℤ)).val.obj U) :
     (M.coprodIsoUngradedSheaf hzero).hom.val.app U
@@ -202,7 +202,7 @@ theorem coprodIsoUngradedSheaf_hom_sigma_ι
 /-- The action of the ungraded realization on the total module, on homogeneous local sections:
 a homogeneous section `y` of degree `i` of the algebra carries the degree-`n` section `x` to the
 degree-`n + i` section `M.smul n i U x y`. -/
-theorem ungradedIncl_smul_ungradedIncl (U : Cᵒᵖ) (i n : ℤ) (y : (A.piece i).val.obj U)
+theorem _root_.Stacks.SheafOfModules.GradedModule.ungradedIncl_smul_ungradedIncl (U : Cᵒᵖ) (i n : ℤ) (y : (A.piece i).val.obj U)
     (x : (M.piece n).val.obj U) :
     A.ungradedIncl i y • M.ungradedIncl n x = M.ungradedIncl (n + i) (M.smul n i U x y) :=
   ((M.toUngradedSheaf.app U).hom.map_smul (A.toPresheafGradedAlgebra.incl i y)
@@ -212,7 +212,7 @@ theorem ungradedIncl_smul_ungradedIncl (U : Cᵒᵖ) (i n : ℤ) (y : (A.piece i
 
 /-- Transporting a homogeneous local section along an equality of degrees does not change the
 section it names in the total module. -/
-theorem ungradedIncl_eqToHom (U : Cᵒᵖ) {d d' : ℤ} (e : d = d') (z : (M.piece d).val.obj U) :
+theorem _root_.Stacks.SheafOfModules.GradedModule.ungradedIncl_eqToHom (U : Cᵒᵖ) {d d' : ℤ} (e : d = d') (z : (M.piece d).val.obj U) :
     M.ungradedIncl d' ((eqToHom (congrArg M.piece e)).val.app U z) = M.ungradedIncl d z := by
   subst e; rfl
 
@@ -220,7 +220,7 @@ theorem ungradedIncl_eqToHom (U : Cᵒᵖ) {d d' : ℤ} (e : d = d') (z : (M.pie
 comparison: multiplying the degree-`n` section `x` by the degree-`k` section `y` gives the
 comparison image of the `m`-th coproduct injection of the degreewise action `M.smul n k U x y`,
 transported along `n + k = m`. -/
-theorem coprodIsoUngradedSheaf_hom_sigma_ι_smul
+theorem _root_.Stacks.SheafOfModules.GradedModule.coprodIsoUngradedSheaf_hom_sigma_ι_smul
     (hzero : ∀ n : ℤ, n < 0 → Limits.IsZero (M.piece n)) (U : Cᵒᵖ) (k n m : ℕ)
     (hm : (n : ℤ) + (k : ℤ) = (m : ℤ)) (y : (A.piece (k : ℤ)).val.obj U)
     (x : (M.piece (n : ℤ)).val.obj U) :

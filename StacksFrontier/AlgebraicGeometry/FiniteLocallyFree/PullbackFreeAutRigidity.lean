@@ -31,9 +31,10 @@ isomorphism over the exceptional line, in the proof of [Stacks, Tag 0EXD].
 * [Stacks Project, Tag 0EXD](https://stacks.math.columbia.edu/tag/0EXD)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite TopologicalSpace
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite _root_.TopologicalSpace
 
 universe u
 
@@ -50,15 +51,16 @@ theorem CategoryTheory.Functor.exists_iso_map_eq_of_bijective_of_iso {𝒞 𝒟 
   simp only at hg hg'
   obtain ⟨h1, h2⟩ : g ≫ g' = 𝟙 _ ∧ g' ≫ g = 𝟙 _ := by
     constructor <;> refine hb.1 ?_ <;>
-      simp only [Functor.map_comp, Functor.map_id, hg, hg', Category.assoc] <;>
+      simp only [Functor.map_comp, CategoryTheory.Functor.map_id, hg, hg', Category.assoc] <;>
       simp [← Functor.map_comp_assoc]
   refine ⟨ε ≪≫ ⟨g, g', h1, h2⟩ ≪≫ ε.symm, ?_⟩
   simp only [Iso.trans_hom, Iso.symm_hom, Functor.map_comp, hg, Category.assoc]
   simp [← Functor.map_comp_assoc, ← Functor.map_comp]
 
 namespace AlgebraicGeometry.Scheme.Modules
+open scoped _root_.AlgebraicGeometry _root_.AlgebraicGeometry.Scheme _root_.AlgebraicGeometry.Scheme.Modules
 
-variable {E Z : Scheme.{u}} (e : E ⟶ Z)
+variable {E Z : AlgebraicGeometry.Scheme.{u}} (e : E ⟶ Z)
 
 /-- Conjugating by two isomorphisms and back is the identity, in an arbitrary category.  Stated
 abstractly so that it applies where the objects are free sheaves of modules on schemes, at which
@@ -73,9 +75,9 @@ theorem pullbackFreeIso_inv_comp_map_comp_hom (I L : Type u)
     (g : SheafOfModules.free (R := Z.ringCatSheaf) I ⟶
       SheafOfModules.free (R := Z.ringCatSheaf) L) :
     haveI : (SheafOfModules.pushforward e.toRingCatSheafHom).IsRightAdjoint :=
-      inferInstanceAs ((Scheme.Modules.pushforward e).IsRightAdjoint)
+      inferInstanceAs ((AlgebraicGeometry.Scheme.Modules.pushforward e).IsRightAdjoint)
     haveI : (Opens.map e.base).Final := final_of_representablyFlat _
-    (pullbackFreeIso e I).inv ≫ (Scheme.Modules.pullback e).map g ≫ (pullbackFreeIso e L).hom =
+    (pullbackFreeIso e I).inv ≫ (AlgebraicGeometry.Scheme.Modules.pullback e).map g ≫ (pullbackFreeIso e L).hom =
       Stacks.SheafOfModules.pullbackFreeHom e.toRingCatSheafHom I L g :=
   rfl
 
@@ -84,11 +86,11 @@ of finite free modules.** -/
 theorem bijective_pullback_map_free (he : Function.Bijective e.appTop) (I L : Type u)
     [Finite L] :
     Function.Bijective (fun g : SheafOfModules.free (R := Z.ringCatSheaf) I ⟶
-        SheafOfModules.free (R := Z.ringCatSheaf) L => (Scheme.Modules.pullback e).map g) := by
+        SheafOfModules.free (R := Z.ringCatSheaf) L => (AlgebraicGeometry.Scheme.Modules.pullback e).map g) := by
   have := Fintype.ofFinite L
   classical
   have : (SheafOfModules.pushforward e.toRingCatSheafHom).IsRightAdjoint :=
-    inferInstanceAs ((Scheme.Modules.pushforward e).IsRightAdjoint)
+    inferInstanceAs ((AlgebraicGeometry.Scheme.Modules.pushforward e).IsRightAdjoint)
   have : (Opens.map e.base).Final := final_of_representablyFlat _
   -- the matrix of the conjugated inverse image is the matrix with `e` applied entrywise
   have hmat : ∀ g, Stacks.SheafOfModules.freeHomMatrixEquiv (R := E.ringCatSheaf)
@@ -115,12 +117,12 @@ theorem bijective_pullback_map_free (he : Function.Bijective e.appTop) (I L : Ty
     · exact funext hmat
   -- conjugating back by the free identifications
   have heq : (fun g : SheafOfModules.free (R := Z.ringCatSheaf) I ⟶
-        SheafOfModules.free (R := Z.ringCatSheaf) L => (Scheme.Modules.pullback e).map g) =
+        SheafOfModules.free (R := Z.ringCatSheaf) L => (AlgebraicGeometry.Scheme.Modules.pullback e).map g) =
       (Iso.homCongr (pullbackFreeIso e I).symm (pullbackFreeIso e L).symm) ∘
         Stacks.SheafOfModules.pullbackFreeHom e.toRingCatSheafHom I L := by
     funext g
     exact (conj_conj_eq (pullbackFreeIso e I) (pullbackFreeIso e L)
-      ((Scheme.Modules.pullback e).map g)).symm.trans
+      ((AlgebraicGeometry.Scheme.Modules.pullback e).map g)).symm.trans
         (congrArg (fun x => (pullbackFreeIso e I).symm.inv ≫ x ≫ (pullbackFreeIso e L).symm.hom)
           (pullbackFreeIso_inv_comp_map_comp_hom e I L g))
   rw [heq]
@@ -130,11 +132,12 @@ theorem bijective_pullback_map_free (he : Function.Bijective e.appTop) (I L : Ty
 the inverse image of an automorphism**, along a morphism bijective on global functions. -/
 theorem exists_iso_pullback_map_eq_of_iso_free (he : Function.Bijective e.appTop) {M : Z.Modules}
     {I : Type u} [Finite I] (ε : M ≅ SheafOfModules.free (R := Z.ringCatSheaf) I)
-    (δ : (Scheme.Modules.pullback e).obj M ≅ (Scheme.Modules.pullback e).obj M) :
-    ∃ β : M ≅ M, (Scheme.Modules.pullback e).map β.hom = δ.hom :=
+    (δ : (AlgebraicGeometry.Scheme.Modules.pullback e).obj M ≅ (AlgebraicGeometry.Scheme.Modules.pullback e).obj M) :
+    ∃ β : M ≅ M, (AlgebraicGeometry.Scheme.Modules.pullback e).map β.hom = δ.hom :=
   CategoryTheory.Functor.exists_iso_map_eq_of_bijective_of_iso _ ε
     (bijective_pullback_map_free e he I I) δ
 
 end AlgebraicGeometry.Scheme.Modules
 
 end
+end Stacks

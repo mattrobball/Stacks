@@ -43,13 +43,15 @@ identity of cycles on `X` follows from the identity of classes
 * [Stacks Project, Tag 0EQT](https://stacks.math.columbia.edu/tag/0EQT)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe v u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 /-! ### Cycles rationally equivalent to zero in the top degree -/
 
@@ -103,7 +105,7 @@ theorem isProper_fromPreimage_of_isClosedSubspace :
     IsProper D.site D.base D.base_mem (Z.fromPreimage π) :=
   isProper_of_isPullback'
     (isClosedSubspace_preimage_of_isClosedSubspace D sP hP sX hX π Z hZ).1 hP.1 hZ.1 hX.1
-    (Subfunctor.isPullback_preimage π Z).flip hp
+    (CategoryTheory.Subfunctor.isPullback_preimage π Z).flip hp
 
 /-- **Along the inclusion of a closed subspace `Z ⊆ X`, `π_*(c₁(ℒ)^n ∩ π^*-)` is pushed forward
 from `Z`, exactly**: for `β ∈ Z_k(Z)`,
@@ -304,3 +306,4 @@ end Integral
 end AlgebraicGeometry.Space
 
 end
+end Stacks

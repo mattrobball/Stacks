@@ -62,13 +62,15 @@ forced: morphisms of `Spec(ℤ)` over a given morphism of the site are unique.
 * [Stacks Project, Tag 0CLD](https://stacks.math.columbia.edu/tag/0CLD)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory Topology
+open _root_.CategoryTheory _root_.Topology
 
 universe u w
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 variable (B : BigFppfSite.{u}) (hZ : B.Contains integerBase)
 
@@ -81,10 +83,10 @@ genus `g` over `Spec A'`, and a family `H` over `Spec K'` with morphisms of fami
 squares) `H ⟶ G` over the canonical `Spec K' ⟶ Spec A'` and `H ⟶ F` over `Spec K' ⟶ Spec K`; so
 `G_{K'} ≅ H ≅ F_{K'}` over `K'`. -/
 structure StableReductionExtension (g : ℕ) (A : Type u) [CommRing A] (K : Type u) [Field K]
-    [Algebra A K] (hK : B.Contains (Spec (.of K))) (tA : Spec (.of A) ⟶ integerBase)
+    [Algebra A K] (hK : B.Contains (AlgebraicGeometry.Spec (.of K))) (tA : AlgebraicGeometry.Spec (.of A) ⟶ integerBase)
     (F : CurveFamily B hZ)
     (e : F.base ≅ siteObject B integerBase hZ hK
-      (Spec.map (CommRingCat.ofHom (algebraMap A K)) ≫ tA)) where
+      (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap A K)) ≫ tA)) where
   /-- The extended discrete valuation ring. -/
   A' : Type u
   [commRing : CommRing A']
@@ -108,31 +110,31 @@ structure StableReductionExtension (g : ℕ) (A : Type u) [CommRing A] (K : Type
   /-- The extension of fraction fields is separable. -/
   separable : letI := fieldMap.toAlgebra; Algebra.IsSeparable K K'
   /-- The spectrum of `A'` lies in the big fppf site. -/
-  ring_mem : B.Contains (Spec (.of A'))
+  ring_mem : B.Contains (AlgebraicGeometry.Spec (.of A'))
   /-- The spectrum of `K'` lies in the big fppf site. -/
-  field_mem : B.Contains (Spec (.of K'))
+  field_mem : B.Contains (AlgebraicGeometry.Spec (.of K'))
   /-- The stable family over `Spec A'`. -/
   stable : CurveFamily B hZ
   /-- It is a stable family of curves of genus `g`. -/
   isStable : IsStableGenusCurveFamily B hZ g stable
   /-- Its base is `Spec A'`. -/
   stableBase : stable.base ≅
-    siteObject B integerBase hZ ring_mem (Spec.map (CommRingCat.ofHom ringMap) ≫ tA)
+    siteObject B integerBase hZ ring_mem (AlgebraicGeometry.Spec.map (CommRingCat.ofHom ringMap) ≫ tA)
   /-- The common base change of `F` and of the stable family to `Spec K'`. -/
   generic : CurveFamily B hZ
   /-- Its base is `Spec K'`. -/
   genericBase : generic.base ≅ siteObject B integerBase hZ field_mem
-    (Spec.map (CommRingCat.ofHom (algebraMap A' K')) ≫ Spec.map (CommRingCat.ofHom ringMap) ≫ tA)
+    (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap A' K')) ≫ AlgebraicGeometry.Spec.map (CommRingCat.ofHom ringMap) ≫ tA)
   /-- The cartesian square identifying it with the generic fibre of the stable family. -/
   toStable : generic ⟶ stable
   /-- That square lies over the canonical morphism `Spec K' ⟶ Spec A'`. -/
   toStable_base : B.inclusion.map (genericBase.inv ≫ toStable.baseMap ≫ stableBase.hom).left =
-    Spec.map (CommRingCat.ofHom (algebraMap A' K'))
+    AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap A' K'))
   /-- The cartesian square identifying it with the base change of `F`. -/
   toGiven : generic ⟶ F
   /-- That square lies over `Spec K' ⟶ Spec K`. -/
   toGiven_base : B.inclusion.map (genericBase.inv ≫ toGiven.baseMap ≫ e.hom).left =
-    Spec.map (CommRingCat.ofHom fieldMap)
+    AlgebraicGeometry.Spec.map (CommRingCat.ofHom fieldMap)
 
 attribute [instance] StableReductionExtension.commRing StableReductionExtension.domain
   StableReductionExtension.isDiscreteValuationRing StableReductionExtension.field
@@ -147,10 +149,10 @@ separable extension `K'/K` and a stable family of genus `g` over `Spec A'` whose
 def HasStableReductionCurveFamilies (g : ℕ) : Prop :=
   ∀ (A : Type u) [CommRing A] [IsDomain A] [IsDiscreteValuationRing A]
     (K : Type u) [Field K] [Algebra A K] [IsFractionRing A K]
-    (_ : B.Contains (Spec (.of A))) (hK : B.Contains (Spec (.of K)))
-    (tA : Spec (.of A) ⟶ integerBase) (F : CurveFamily B hZ)
+    (_ : B.Contains (AlgebraicGeometry.Spec (.of A))) (hK : B.Contains (AlgebraicGeometry.Spec (.of K)))
+    (tA : AlgebraicGeometry.Spec (.of A) ⟶ integerBase) (F : CurveFamily B hZ)
     (e : F.base ≅ siteObject B integerBase hZ hK
-      (Spec.map (CommRingCat.ofHom (algebraMap A K)) ≫ tA)),
+      (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap A K)) ≫ tA)),
     IsSmoothGenusCurveFamily B hZ g F →
       Nonempty (StableReductionExtension B hZ g A K hK tA F e)
 
@@ -183,7 +185,7 @@ theorem denseTestExistence_moduliSmoothCurves_of_stableReduction (g : ℕ)
   have hF : IsSmoothGenusCurveFamily B hZ g F :=
     (curvesSmallOpenSubstack_property_iff B hZ h hQ F).1 X0.property
   have hbase : F.base = siteObject B integerBase hZ q.field_mem
-      (Spec.map (CommRingCat.ofHom (algebraMap q.R q.K)) ≫ q.base) :=
+      (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap q.R q.K)) ≫ q.base) :=
     Functor.congr_obj q.x.hom.w (Over.mk (𝟙 _))
   obtain ⟨d⟩ := hred q.R q.K q.ring_mem q.field_mem q.base F (eqToIso hbase) hF
   let e := dominatingExtensionOfRingMaps B q' d.A' d.K' d.ringMap d.fieldMap d.isLocalHom
@@ -236,7 +238,7 @@ theorem denseTestExistence_moduliSmoothCurves_of_stableReduction (g : ℕ)
     structureMorphism B integerBase hZ (curvesAlgebraicStack B hZ h)
   let Y := schemeStack.{u, w} B integerBase hZ (Over.mk (𝟙 (B.obj hZ)))
   have hsrc : Y.val.val.p.obj (fM.hom.hom.obj ZR) =
-      siteObject B integerBase hZ d.ring_mem (Spec.map (CommRingCat.ofHom d.ringMap) ≫ q.base) :=
+      siteObject B integerBase hZ d.ring_mem (AlgebraicGeometry.Spec.map (CommRingCat.ofHom d.ringMap) ≫ q.base) :=
     (Functor.congr_obj fM.hom.hom.w ZR).trans (IsHomLift.domain_eq p d.stableBase.inv cR)
   have htgt : Y.val.val.p.obj (q'.y.hom.obj (Over.mk (𝟙 _))) =
       siteObject B integerBase hZ q.ring_mem q.base :=
@@ -252,8 +254,8 @@ theorem denseTestExistence_moduliSmoothCurves_of_stableReduction (g : ℕ)
     apply B.inclusion.map_injective
     simp only [Over.comp_left, Functor.map_comp]
     rw [e.genericMap_left, e.specialOver_left, e.genericOver_left, q'.genericMap_left,
-      ← Spec.map_comp, ← Spec.map_comp]
-    exact congrArg (fun t => Spec.map (CommRingCat.ofHom t)) e.fraction_comm.symm
+      ← AlgebraicGeometry.Spec.map_comp, ← AlgebraicGeometry.Spec.map_comp]
+    exact congrArg (fun t => AlgebraicGeometry.Spec.map (CommRingCat.ofHom t)) e.fraction_comm.symm
   have hl : Y.val.val.p.IsHomLift (e.genericOver ≫ q'.genericMap)
       (fM.hom.hom.map (cK ≫ n0) ≫ pointLink B q') := by
     have := pointLink_lift B q'
@@ -293,7 +295,7 @@ theorem moduliStableCurves_isDeligneMumford_proper_smooth_of_stableReduction (g 
     (hqc : Stack.IsQuasiCompactStack.{u, w} B integerBase hZ
       (curvesSmallOpenSubstack B hZ h hP).toAlgebraicStack.val
       (curvesSmallOpenSubstack B hZ h hP).toAlgebraicStack.property)
-    (hchow : ∀ (hT : B.Contains (⊤_ Scheme.{u}))
+    (hchow : ∀ (hT : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u}))
       {𝒳' : Stack.AlgebraicStacks.{u, w} B integerBase hZ}
       {Y : (BigFppfOver B integerBase hZ)ᵒᵖ ⥤ Type u} (hY : IsAlgebraicSpace B integerBase hZ Y),
       Space.IsQuasiCompactSpace B integerBase hZ Y →
@@ -331,3 +333,4 @@ theorem moduliStableCurves_isDeligneMumford_proper_smooth_of_stableReduction (g 
 end AlgebraicGeometry
 
 end
+end Stacks

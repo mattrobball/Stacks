@@ -73,10 +73,11 @@ once Stacks 05FT is available the source's statement follows by combining the tw
 * [Stacks Project, Tag 05I3](https://stacks.math.columbia.edu/tag/05I3)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open AlgebraicGeometry CategoryTheory
-open scoped TensorProduct
+open _root_.AlgebraicGeometry _root_.CategoryTheory
+open scoped _root_.TensorProduct
 
 universe u v w
 
@@ -91,7 +92,7 @@ local ring `R` is prime. -/
 @[stacks 05I3 "the generic point of the closed fibre"]
 public theorem Algebra.closedFiberIdeal_isPrime
     (R : Type u) (S : Type u) [CommRing R] [CommRing S] [IsLocalRing R] [Algebra R S]
-    [GeometricallyIntegral (Spec.map (CommRingCat.ofHom (algebraMap R S)))] :
+    [AlgebraicGeometry.GeometricallyIntegral (Spec.map (CommRingCat.ofHom (algebraMap R S)))] :
     (Algebra.closedFiberIdeal R S).IsPrime := by
   have h := (geometrically_iff_of_commRing_of_isClosedUnderIsomorphisms.mp
     (GeometricallyIntegral.geometrically_isIntegral (f :=
@@ -124,7 +125,7 @@ public noncomputable def Module.freeMapAtResidueField
   obtain ⟨ι, a, -, hsp, hli⟩ :=
     exists_linearIndependent' p.ResidueField (fun n : N => (1 : p.ResidueField) ⊗ₜ[S] n)
   rw [hspan] at hsp
-  let b : Basis ι p.ResidueField (p.ResidueField ⊗[S] N) := Basis.mk hli (by rw [hsp])
+  let b : _root_.Module.Basis ι p.ResidueField (p.ResidueField ⊗[S] N) := _root_.Module.Basis.mk hli (by rw [hsp])
   have : Finite ι := Module.Finite.finite_basis b
   let := Fintype.ofFinite ι
   let e := Fintype.equivFin ι
@@ -134,7 +135,7 @@ public noncomputable def Module.freeMapAtResidueField
   have hf : f.baseChange p.ResidueField = b'.equivFun.symm.toLinearMap ∘ₗ
       (TensorProduct.piScalarRight S p.ResidueField p.ResidueField _).toLinearMap := by
     refine (Pi.basisFun S _ |>.baseChange p.ResidueField).ext fun i => ?_
-    simp [f, b', b, Basis.coe_reindex, e, Function.comp_def]
+    simp [f, b', b, _root_.Module.Basis.coe_reindex, e, Function.comp_def]
   apply (LinearMap.lTensor_bij_iff_rTensor_bij p.ResidueField f).mp
   change Function.Bijective (f.baseChange p.ResidueField)
   rw [hf]
@@ -142,6 +143,7 @@ public noncomputable def Module.freeMapAtResidueField
     (TensorProduct.piScalarRight S p.ResidueField p.ResidueField _).bijective
 
 namespace Module
+open scoped _root_.Module
 
 /-- A universally injective linear map is injective: take the lift of `R` to the universe of the
 modules in the defining condition and transport along `M ⊗[R] R ≃ M`. -/
@@ -389,23 +391,24 @@ This is exactly the hypothesis of Stacks 05FT, so combining it with that lemma d
 `Module.flat_localizedModule_tfae_of_projective`. -/
 public theorem Algebra.isGeometricallyIntegral_tensorProduct_residueField
     (R S : Type u) [CommRing R] [CommRing S] [Algebra R S]
-    [GeometricallyIntegral (Spec.map (CommRingCat.ofHom (algebraMap R S)))]
+    [AlgebraicGeometry.GeometricallyIntegral (Spec.map (CommRingCat.ofHom (algebraMap R S)))]
     (p : Ideal R) [p.IsPrime] :
     letI : Algebra p.ResidueField (S ⊗[R] p.ResidueField) :=
       Algebra.TensorProduct.rightAlgebra
     Algebra.IsGeometricallyIntegral p.ResidueField (S ⊗[R] p.ResidueField) := by
   have hiso : MorphismProperty.RespectsIso
-      (@GeometricallyIntegral : MorphismProperty Scheme.{u}) := by
+      (@AlgebraicGeometry.GeometricallyIntegral : MorphismProperty Scheme.{u}) := by
     rw [GeometricallyIntegral.eq_geometrically, geometrically_eq_universally]
     exact MorphismProperty.universally_respectsIso _
-  change GeometricallyIntegral (Spec.map (CommRingCat.ofHom
+  change AlgebraicGeometry.GeometricallyIntegral (Spec.map (CommRingCat.ofHom
     (Algebra.TensorProduct.includeRight : p.ResidueField →ₐ[R]
       S ⊗[R] p.ResidueField).toRingHom))
-  have h : GeometricallyIntegral ((pullbackSpecIso R S p.ResidueField).inv ≫
+  have h : AlgebraicGeometry.GeometricallyIntegral ((pullbackSpecIso R S p.ResidueField).inv ≫
       CategoryTheory.Limits.pullback.snd _ _) := by
-    rw [MorphismProperty.cancel_left_of_respectsIso (P := @GeometricallyIntegral)]
+    rw [MorphismProperty.cancel_left_of_respectsIso (P := @AlgebraicGeometry.GeometricallyIntegral)]
     infer_instance
   convert! h using 1
   exact (pullbackSpecIso_inv_snd R S p.ResidueField).symm
 
 end
+end Stacks

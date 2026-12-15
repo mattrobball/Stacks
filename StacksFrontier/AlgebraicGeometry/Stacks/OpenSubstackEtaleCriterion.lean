@@ -66,15 +66,17 @@ transported along `AlgebraicGeometry.Space.fppfPrecoverage_le_fpqcPrecoverage`.
 * [Stacks Project, Tag 0CJ1](https://stacks.math.columbia.edu/tag/0CJ1)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 universe u w
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 namespace AlgebraicStacks
 
@@ -158,3 +160,4 @@ theorem isEtale_fullSubcategoryInclusion_comp_of_isUnramified (f : 𝒳 ⟶ 𝒴
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

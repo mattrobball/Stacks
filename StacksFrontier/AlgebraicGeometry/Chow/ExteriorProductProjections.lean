@@ -46,7 +46,7 @@ namespace Stacks.Chow
 /-! ### Flatness of the projections of a product with a point closure -/
 
 /-- Over the spectrum of a field the projection `closure {x} ×_S Y ⟶ Y` is flat. -/
-theorem flat_pointClosurePullback_snd {S X Y : Scheme.{u}} [Subsingleton S] [IsIntegral S]
+theorem flat_pointClosurePullback_snd {S X Y : Scheme.{u}} [Subsingleton S] [AlgebraicGeometry.IsIntegral S]
     (f : X ⟶ S) (g : Y ⟶ S) (x : X) :
     Flat (((Scheme.IdealSheafData.vanishingIdeal
         (Closeds.closure ({x} : Set X))).comap (pullback.fst f g)).subschemeι ≫
@@ -64,7 +64,7 @@ theorem flat_pointClosurePullback_snd {S X Y : Scheme.{u}} [Subsingleton S] [IsI
   infer_instance
 
 /-- Over the spectrum of a field the projection `X ×_S closure {y} ⟶ X` is flat. -/
-theorem flat_pointClosurePullback_fst {S X Y : Scheme.{u}} [Subsingleton S] [IsIntegral S]
+theorem flat_pointClosurePullback_fst {S X Y : Scheme.{u}} [Subsingleton S] [AlgebraicGeometry.IsIntegral S]
     (f : X ⟶ S) (g : Y ⟶ S) (y : Y) :
     Flat (((Scheme.IdealSheafData.vanishingIdeal
         (Closeds.closure ({y} : Set Y))).comap (pullback.snd f g)).subschemeι ≫
@@ -96,7 +96,7 @@ private theorem base_genericPoints_eq_genericPoint {P Z : Scheme.{u}} (p : P ⟶
 /-- A generic point of `closure {x} ×_S Y` lies over the generic point of the integral scheme
 `Y`, the base being the spectrum of a field. -/
 theorem snd_genericPoint_pointClosurePullback {S X Y : Scheme.{u}} [Subsingleton S]
-    [IsIntegral S] (f : X ⟶ S) (g : Y ⟶ S) [IsIntegral Y] (x : X)
+    [AlgebraicGeometry.IsIntegral S] (f : X ⟶ S) (g : Y ⟶ S) [AlgebraicGeometry.IsIntegral Y] (x : X)
     (ξ : genericPoints ((Scheme.IdealSheafData.vanishingIdeal
       (Closeds.closure ({x} : Set X))).comap (pullback.fst f g)).subscheme) :
     (pullback.snd f g).base
@@ -112,7 +112,7 @@ theorem snd_genericPoint_pointClosurePullback {S X Y : Scheme.{u}} [Subsingleton
 /-- A generic point of `X ×_S closure {y}` lies over the generic point of the integral scheme
 `X`, the base being the spectrum of a field. -/
 theorem fst_genericPoint_pointClosurePullback {S X Y : Scheme.{u}} [Subsingleton S]
-    [IsIntegral S] (f : X ⟶ S) (g : Y ⟶ S) [IsIntegral X] (y : Y)
+    [AlgebraicGeometry.IsIntegral S] (f : X ⟶ S) (g : Y ⟶ S) [AlgebraicGeometry.IsIntegral X] (y : Y)
     (ξ : genericPoints ((Scheme.IdealSheafData.vanishingIdeal
       (Closeds.closure ({y} : Set Y))).comap (pullback.snd f g)).subscheme) :
     (pullback.fst f g).base
@@ -130,7 +130,7 @@ theorem fst_genericPoint_pointClosurePullback {S X Y : Scheme.{u}} [Subsingleton
 /-- At the generic point of a reduced irreducible `Y` the product of the two reduced closures is
 all of `closure {x} ×_S Y`. -/
 theorem exteriorProductIdeal_genericPoint_right {S X Y : Scheme.{u}} (f : X ⟶ S) (g : Y ⟶ S)
-    [IsIntegral Y] (x : X) :
+    [AlgebraicGeometry.IsIntegral Y] (x : X) :
     exteriorProductIdeal f g x (genericPoint Y) =
       (Scheme.IdealSheafData.vanishingIdeal
         (Closeds.closure ({x} : Set X))).comap (pullback.fst f g) := by
@@ -142,7 +142,7 @@ theorem exteriorProductIdeal_genericPoint_right {S X Y : Scheme.{u}} (f : X ⟶ 
 /-- At the generic point of a reduced irreducible `X` the product of the two reduced closures is
 all of `X ×_S closure {y}`. -/
 theorem exteriorProductIdeal_genericPoint_left {S X Y : Scheme.{u}} (f : X ⟶ S) (g : Y ⟶ S)
-    [IsIntegral X] (y : Y) :
+    [AlgebraicGeometry.IsIntegral X] (y : Y) :
     exteriorProductIdeal f g (genericPoint X) y =
       (Scheme.IdealSheafData.vanishingIdeal
         (Closeds.closure ({y} : Set Y))).comap (pullback.snd f g) := by
@@ -163,8 +163,8 @@ theorem closedSubschemeCycleCoeff_congr (C : ChowSituation.{u}) {X : Scheme.{u}}
 /-- Along the generic point of an integral `Y` the exterior product multiplicity is the flat
 pullback multiplicity of the first projection. -/
 theorem exteriorProductWeight_genericPoint_right (C : ChowSituation.{u}) {X Y : Scheme.{u}}
-    (f : X ⟶ C.S) [LocallyOfFiniteType f] (g : Y ⟶ C.S) [LocallyOfFiniteType g] [IsIntegral Y]
-    (j : ℤ) (z : (pullback f g : Scheme.{u})) :
+    (f : X ⟶ C.S) [LocallyOfFiniteType f] (g : Y ⟶ C.S) [LocallyOfFiniteType g] [AlgebraicGeometry.IsIntegral Y]
+    (j : ℤ) (z : (Limits.pullback f g : Scheme.{u})) :
     exteriorProductWeight C f g j ((pullback.fst f g).base z) (genericPoint Y) z =
       flatPullbackWeight C (pullback.fst f g ≫ f) (pullback.fst f g) j z :=
   closedSubschemeCycleCoeff_congr C (pullback.fst f g ≫ f)
@@ -173,8 +173,8 @@ theorem exteriorProductWeight_genericPoint_right (C : ChowSituation.{u}) {X Y : 
 /-- Along the generic point of an integral `X` the exterior product multiplicity is the flat
 pullback multiplicity of the second projection. -/
 theorem exteriorProductWeight_genericPoint_left (C : ChowSituation.{u}) {X Y : Scheme.{u}}
-    (f : X ⟶ C.S) [LocallyOfFiniteType f] (g : Y ⟶ C.S) [LocallyOfFiniteType g] [IsIntegral X]
-    (j : ℤ) (z : (pullback f g : Scheme.{u})) :
+    (f : X ⟶ C.S) [LocallyOfFiniteType f] (g : Y ⟶ C.S) [LocallyOfFiniteType g] [AlgebraicGeometry.IsIntegral X]
+    (j : ℤ) (z : (Limits.pullback f g : Scheme.{u})) :
     exteriorProductWeight C f g j (genericPoint X) ((pullback.snd f g).base z) z =
       flatPullbackWeight C (pullback.fst f g ≫ f) (pullback.snd f g) j z :=
   closedSubschemeCycleCoeff_congr C (pullback.fst f g ≫ f)
@@ -203,8 +203,8 @@ pullback of an `r`-cycle `α` on `X` along `pr_X : X ×_S Y ⟶ X` is the exteri
 of `α` with the fundamental cycle of the integral scheme `Y`, the base being the spectrum of a
 field. -/
 theorem flatPullbackFst_eq_exteriorProduct_fundamentalCycle (C : ChowSituation.{u})
-    [Subsingleton C.S] [IsIntegral C.S] {X Y : Scheme.{u}} (f : X ⟶ C.S)
-    [LocallyOfFiniteType f] (g : Y ⟶ C.S) [LocallyOfFiniteType g] [IsIntegral Y] (d : ℕ)
+    [Subsingleton C.S] [AlgebraicGeometry.IsIntegral C.S] {X Y : Scheme.{u}} (f : X ⟶ C.S)
+    [LocallyOfFiniteType f] (g : Y ⟶ C.S) [LocallyOfFiniteType g] [AlgebraicGeometry.IsIntegral Y] (d : ℕ)
     (hrel : AlgebraicGeometry.RelativeDimension (pullback.fst f g) d)
     (hd : relativeDimension C.dimensionFunction g (genericPoint Y) = (d : ℤ)) (r : ℤ)
     (α : CycleGroup C f r) :
@@ -241,8 +241,8 @@ pullback of an `s`-cycle `β` on `Y` along `pr_Y : X ×_S Y ⟶ Y` is the exteri
 of the fundamental cycle of the integral scheme `X` with `β`, the base being the spectrum of a
 field. -/
 theorem flatPullbackSnd_eq_fundamentalCycle_exteriorProduct (C : ChowSituation.{u})
-    [Subsingleton C.S] [IsIntegral C.S] {X Y : Scheme.{u}} (f : X ⟶ C.S)
-    [LocallyOfFiniteType f] (g : Y ⟶ C.S) [LocallyOfFiniteType g] [IsIntegral X] (d : ℕ)
+    [Subsingleton C.S] [AlgebraicGeometry.IsIntegral C.S] {X Y : Scheme.{u}} (f : X ⟶ C.S)
+    [LocallyOfFiniteType f] (g : Y ⟶ C.S) [LocallyOfFiniteType g] [AlgebraicGeometry.IsIntegral X] (d : ℕ)
     (hrel : AlgebraicGeometry.RelativeDimension (pullback.snd f g) d)
     (hd : relativeDimension C.dimensionFunction f (genericPoint X) = (d : ℤ)) (s : ℤ)
     (β : CycleGroup C g s) :

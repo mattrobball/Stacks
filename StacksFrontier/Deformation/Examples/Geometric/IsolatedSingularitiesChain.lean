@@ -37,7 +37,8 @@ This file assembles the conclusions of **Stacks 0DZF** for each of the three map
 
 @[expose] public section
 
-open CategoryTheory
+namespace Stacks
+open _root_.CategoryTheory
 
 universe uι u w v₁ u₁ v₂ u₂
 
@@ -73,7 +74,7 @@ public theorem exists_principal_neighborhood {ι : Type uι} [Finite ι] (m : ι
     (hmax : ∀ i, (m i).asIdeal.IsMaximal) (hinj : Function.Injective m) (i : ι) :
     ∃ s : P, s ∉ (m i).asIdeal ∧ ∀ j, j ≠ i → s ∈ (m j).asIdeal := by
   classical
-  have hcop : Pairwise (Function.onFun IsCoprime (fun i => (m i).asIdeal)) := by
+  have hcop : _root_.Pairwise (Function.onFun IsCoprime (fun i => (m i).asIdeal)) := by
     intro a b hab
     let := hmax a
     let := hmax b
@@ -854,7 +855,7 @@ public theorem isSmooth_localizationFunctors_aux
   have hHg : (piBasedCategory fun i =>
       ringDeformationBasedCategory Λ k (henselizedLocalRingAt (m i))).p.IsHomLift f
       ((henselizationFunctors (Λ := Λ) (k := k) m).map g) :=
-    Functor.isHomLift_map_of_comp_eq (henselizationFunctors (Λ := Λ) (k := k) m).w f g
+    CategoryTheory.Functor.isHomLift_map_of_comp_eq (henselizationFunctors (Λ := Λ) (k := k) m).w f g
   obtain ⟨x', h, _, hh, -⟩ := hcomp f hf.2.2.2.2.1
     ((henselizationFunctors (Λ := Λ) (k := k) m).obj y) x.val
     ((henselizationFunctors (Λ := Λ) (k := k) m).map g) hHg
@@ -1411,3 +1412,4 @@ public theorem finiteDimensional_artinianTangentSpace_chain
 end Clauses
 
 end Deformation.Examples
+end Stacks

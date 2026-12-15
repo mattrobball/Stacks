@@ -55,15 +55,17 @@ Local quasi-finiteness of the base changes is written out as
 * [Stacks Project, Tag 03XU](https://stacks.math.columbia.edu/tag/03XU)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.FormalSpace
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- Pullbacks of presheaves on the big fppf site (instance search times out without this
 shortcut). -/
@@ -74,7 +76,7 @@ instance (priority := high) hasPullback_presheaf_QuasiFiniteRepresentableULift.{
 
 /-- A property of scheme morphisms which holds on every étale chart of a morphism holds on
 every étale chart of that morphism precomposed with an isomorphism. -/
-theorem holdsOnEveryEtaleChartULift_iso_comp (P : MorphismProperty Scheme.{u})
+theorem holdsOnEveryEtaleChartULift_iso_comp (P : MorphismProperty AlgebraicGeometry.Scheme.{u})
     {F F' G : (BigFppfOver B S hS)ᵒᵖ ⥤ Type (u + 1)} (e : F' ≅ F) (f : F ⟶ G)
     (hf : Space.HoldsOnEveryEtaleChartULift.{u + 1} B S hS P f) :
     Space.HoldsOnEveryEtaleChartULift.{u + 1} B S hS P (e.hom ≫ f) := by
@@ -82,7 +84,7 @@ theorem holdsOnEveryEtaleChartULift_iso_comp (P : MorphismProperty Scheme.{u})
     (fun _ _ hf => by let := hf; infer_instance)
     (fun _ _ hf => by let := hf; infer_instance)
   have : MorphismProperty.RespectsIso (MorphismProperty.inverseImage
-      (@AlgebraicGeometry.Etale.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)) := MorphismProperty.RespectsIso.inverseImage _ _
   intro U V a b h ha hb hw
   exact hf U V (a ≫ e.hom) b h (MorphismProperty.RespectsIso.postcomp _ e.hom _ ha) hb
@@ -115,8 +117,8 @@ theorem relativelyRepresentable_of_isAffineFormalAlgebraicSpaceULift
     (hf : Space.IsRepresentableByAlgebraicSpacesULift.{u + 1} B S hS f)
     (hlqf : ∀ (T : BigFppfOver B S hS) (ξ : uliftYoneda.{u + 1}.obj T ⟶ Y),
       Space.HoldsOnEveryEtaleChartULift.{u + 1} B S hS
-        ((@AlgebraicGeometry.LocallyOfFiniteType.{u} : MorphismProperty Scheme.{u}) ⊓
-          (@AlgebraicGeometry.LocallyQuasiFinite.{u} : MorphismProperty Scheme.{u}))
+        ((@AlgebraicGeometry.LocallyOfFiniteType.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}) ⊓
+          (@AlgebraicGeometry.LocallyQuasiFinite.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}))
         (pullback.fst ξ f)) :
     uliftYoneda.{u + 1}.relativelyRepresentable f := by
   classical
@@ -133,7 +135,7 @@ theorem relativelyRepresentable_of_isAffineFormalAlgebraicSpaceULift
   let XS : Sheaf J (Type u) := ⟨X₀, hX₀sheaf⟩
   have hXS := isAffineFormalAlgebraicSpace_sheafification_of_iso_uliftFunctor B S hS hX eX
   have hess : ∀ (T : C) (ξ : uliftYoneda.{u + 1}.obj T ⟶ Y),
-      uliftYoneda.{u + 1}.essImage (pullback ξ f) := by
+      uliftYoneda.{u + 1}.essImage (Limits.pullback ξ f) := by
     intro T ξ
     obtain ⟨P₀, hP₀, ⟨eP⟩⟩ :=
       Space.exists_comp_uliftFunctor_iso_of_isAlgebraicSpaceULift B S hS (hf T ξ)
@@ -174,14 +176,14 @@ embedding is relative representability of the underlying morphism of presheaves 
 universe-lifted Yoneda embedding. -/
 theorem relativelyRepresentable_sheafifiedYoneda_iff_uliftYoneda
     {X Y : FppfSheaf B S hS} (f : X ⟶ Y) :
-    (Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).relativelyRepresentable f ↔
+    (CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).relativelyRepresentable f ↔
       (uliftYoneda.{u + 1} (C := BigFppfOver B S hS)).relativelyRepresentable f.hom := by
   let J := BigFppfOver.topology B S hS
   let L := sheafToPresheaf J (Type (u + 1))
   exact ⟨fun h => Space.relativelyRepresentable_of_iso_embedding'
       (sheafifiedYonedaCompForgetIso' B S hS) (L.map f)
-      ((Space.relativelyRepresentable_comp_map_iff (Sheaf.sheafifiedYoneda J) L f).mpr h),
-    fun h => (Space.relativelyRepresentable_comp_map_iff (Sheaf.sheafifiedYoneda J) L f).mp
+      ((Space.relativelyRepresentable_comp_map_iff (CategoryTheory.Sheaf.sheafifiedYoneda J) L f).mpr h),
+    fun h => (Space.relativelyRepresentable_comp_map_iff (CategoryTheory.Sheaf.sheafifiedYoneda J) L f).mp
       (Space.relativelyRepresentable_of_iso_embedding'
         (sheafifiedYonedaCompForgetIso' B S hS).symm (L.map f) h)⟩
 
@@ -195,7 +197,7 @@ theorem isEtaleULift_of_iso_source
   intro U φ hφ
   have hφ' := MorphismProperty.RespectsIso.postcomp
     (P := (MorphismProperty.inverseImage
-      (@AlgebraicGeometry.Etale.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).relative (uliftYoneda.{u + 1})) e.hom φ hφ
   have := h U (φ ≫ e.hom) hφ'
   rwa [Category.assoc, hcomp] at this
@@ -211,7 +213,7 @@ theorem relativelyRepresentable_sheafifiedYoneda_of_isAffineFormalAlgebraicSpace
     (hf : Space.IsRepresentableByAlgebraicSpacesULift.{u + 1} B S hS f.hom)
     (het : Space.HasPropertyULift.{u + 1} B S hS
       (fun _ _ g ↦ Space.IsEtaleULift.{u + 1} B S hS g.hom) f.hom hf) :
-    (Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).relativelyRepresentable f := by
+    (CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).relativelyRepresentable f := by
   classical
   let J := BigFppfOver.topology B S hS
   let C := BigFppfOver B S hS
@@ -265,7 +267,7 @@ theorem relativelyRepresentable_atlas_of_isFormalAlgebraicSpace
       Space.HasPropertyULift.{u + 1} B S hS
         (fun _ _ g ↦ Space.IsEtaleULift.{u + 1} B S hS g.hom) (f i).hom hrep)
     (i : I) :
-    (Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).relativelyRepresentable (f i) := by
+    (CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).relativelyRepresentable (f i) := by
   obtain ⟨hrep, het⟩ := hfi i
   exact relativelyRepresentable_sheafifiedYoneda_of_isAffineFormalAlgebraicSpace B S hS (f i)
     (hXi i) (small_of_isFormalAlgebraicSpace B S hS hX) hrep het
@@ -273,3 +275,4 @@ theorem relativelyRepresentable_atlas_of_isFormalAlgebraicSpace
 end AlgebraicGeometry.FormalSpace
 
 end
+end Stacks

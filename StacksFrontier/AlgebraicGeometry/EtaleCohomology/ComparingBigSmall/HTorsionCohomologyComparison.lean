@@ -49,13 +49,15 @@ over `X`. All sheaves take values in `AddCommGrpCat.{u + 1}`; the derived catego
 * [Stacks Project, Tag 0F0J](https://stacks.math.columbia.edu/tag/0F0J)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite Stacks.ComparingTopologies
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.Opposite Stacks.ComparingTopologies
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] HasDerivedCategory.standard
 
@@ -126,12 +128,12 @@ public def hCohomologyComparisonPlusIso
             X.property))).rightDerivedFunctorPlus.obj K) ≅
       (DerivedCategory.Plus.homologyFunctor AddCommGrpCat.{u + 1} q).obj
         ((Stacks.globalSectionsOver B.precoverage.toGrothendieck X).rightDerivedFunctorPlus.obj
-          ((abelianComparisonPullback B.precoverage (hAssociatedBigEtaleSite B).precoverage
-              X).mapDerivedCategoryPlus.obj
-            (((SmallEtale.inclusion (hAssociatedBigEtaleSite B) X.obj X.property).sheafPullback
+          ((CategoryTheory.Functor.mapDerivedCategoryPlus (abelianComparisonPullback B.precoverage (hAssociatedBigEtaleSite B).precoverage
+              X)).obj
+            ((CategoryTheory.Functor.mapDerivedCategoryPlus ((SmallEtale.inclusion (hAssociatedBigEtaleSite B) X.obj X.property).sheafPullback
               AddCommGrpCat.{u + 1}
               (SmallEtale.topology (hAssociatedBigEtaleSite B) X.obj X.property)
-              ((hAssociatedBigEtaleSite B).topology.over X)).mapDerivedCategoryPlus.obj K))) :=
+              ((hAssociatedBigEtaleSite B).topology.over X))).obj K))) :=
   (DerivedCategory.Plus.homologyFunctor AddCommGrpCat.{u + 1} q).mapIso
     (derivedGlobalSectionsFineComparisonIso (hAssociatedBigEtaleSite B) B.precoverage
       (BigHSite.etalePrecoverage_le_precoverage B)
@@ -164,3 +166,4 @@ public def hCohomologyConstantComparisonIso (A : AddCommGrpCat.{u + 1}) (hA : Is
 end AlgebraicGeometry
 
 end
+end Stacks

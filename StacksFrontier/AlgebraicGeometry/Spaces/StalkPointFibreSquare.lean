@@ -22,15 +22,17 @@ it.
 * `AlgebraicGeometry.Space.isPullback_fibreToStalkBaseChange`: it is cartesian over `ι`.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 section
 
@@ -41,13 +43,13 @@ variable (Y : BigFppfOver B S hS)
 /-- **The closed immersion `Spec κ(y) ⟶ Spec 𝒪_{Y,y}`**, as a morphism of the site. -/
 def residueToStalkPointHom : residuePointObject Y y ⟶ stalkPointObject Y y :=
   Over.homMk (ObjectProperty.homMk
-    (Spec.map (((BigFppfOver.toScheme B S hS).obj Y).residue y)))
+    (AlgebraicGeometry.Spec.map (((BigFppfOver.toScheme B S hS).obj Y).residue y)))
     (ObjectProperty.hom_ext _ (Category.assoc _ _ _).symm)
 
 /-- On underlying schemes, `ι` is `Spec` of the residue map `𝒪_{Y,y} ⟶ κ(y)`. -/
 theorem map_residueToStalkPointHom :
     (BigFppfOver.toScheme B S hS).map (residueToStalkPointHom Y y) =
-      Spec.map (((BigFppfOver.toScheme B S hS).obj Y).residue y) :=
+      AlgebraicGeometry.Spec.map (((BigFppfOver.toScheme B S hS).obj Y).residue y) :=
   rfl
 
 /-- `ι` followed by `Spec 𝒪_{Y,y} ⟶ Y` is the point `Spec κ(y) ⟶ Y`. -/
@@ -60,17 +62,17 @@ instance isClosedImmersion_residueToStalkPointHom :
     AlgebraicGeometry.IsClosedImmersion
       ((BigFppfOver.toScheme B S hS).map (residueToStalkPointHom Y y)) :=
   inferInstanceAs (AlgebraicGeometry.IsClosedImmersion
-    (Spec.map (((BigFppfOver.toScheme B S hS).obj Y).residue y)))
+    (AlgebraicGeometry.Spec.map (((BigFppfOver.toScheme B S hS).obj Y).residue y)))
 
 /-- The scheme `Spec 𝒪_{Y,y}` underlying the stalk point is affine. -/
 instance isAffine_stalkPointObject :
-    IsAffine ((BigFppfOver.toScheme B S hS).obj (stalkPointObject Y y)) :=
-  inferInstanceAs (IsAffine (Spec (.of (((BigFppfOver.toScheme B S hS).obj Y).presheaf.stalk y))))
+    AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj (stalkPointObject Y y)) :=
+  inferInstanceAs (AlgebraicGeometry.IsAffine (AlgebraicGeometry.Spec (.of (((BigFppfOver.toScheme B S hS).obj Y).presheaf.stalk y))))
 
 /-- The scheme `Spec κ(y)` underlying the residue point is affine. -/
 instance isAffine_residuePointObject :
-    IsAffine ((BigFppfOver.toScheme B S hS).obj (residuePointObject Y y)) :=
-  inferInstanceAs (IsAffine (Spec (.of (((BigFppfOver.toScheme B S hS).obj Y).residueField y))))
+    AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj (residuePointObject Y y)) :=
+  inferInstanceAs (AlgebraicGeometry.IsAffine (AlgebraicGeometry.Spec (.of (((BigFppfOver.toScheme B S hS).obj Y).residueField y))))
 
 end
 
@@ -125,3 +127,4 @@ end Square
 end AlgebraicGeometry.Space
 
 end
+end Stacks

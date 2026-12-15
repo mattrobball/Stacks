@@ -43,17 +43,20 @@ scheme over `U` as well; that lift of `W` is what identifies the two restricted 
 * [Stacks Project, Tag 00WW](https://stacks.math.columbia.edu/tag/00WW)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe w₀ v₀ u₀ u
 
 namespace CategoryTheory.Over
+open scoped _root_.CategoryTheory.Over
 
 end CategoryTheory.Over
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 namespace BigEtaleSite
 
@@ -62,21 +65,21 @@ variable (B : AlgebraicGeometry.BigEtaleSite.{u})
 /-- A composite of morphisms of a big étale site which are étale as morphisms of schemes is
 again étale. -/
 public lemma etale_map_comp {W V T : B.Scheme} (g : W ⟶ V) (h : V ⟶ T)
-    (hg : Etale (B.inclusion.map g)) (hh : Etale (B.inclusion.map h)) :
-    Etale (B.inclusion.map (g ≫ h)) := by
+    (hg : AlgebraicGeometry.Etale (B.inclusion.map g)) (hh : AlgebraicGeometry.Etale (B.inclusion.map h)) :
+    AlgebraicGeometry.Etale (B.inclusion.map (g ≫ h)) := by
   rw [Functor.map_comp]
   infer_instance
 
 /-- If `g ≫ h` and `h` are étale as morphisms of schemes, then so is `g`. -/
 public lemma etale_map_of_postcomp {W V T : B.Scheme} (g : W ⟶ V) (h : V ⟶ T) (k : W ⟶ T)
-    (hk : Etale (B.inclusion.map k)) (hh : Etale (B.inclusion.map h)) (hw : g ≫ h = k) :
-    Etale (B.inclusion.map g) := by
-  apply MorphismProperty.of_postcomp @Etale (B.inclusion.map g) (B.inclusion.map h) hh
+    (hk : AlgebraicGeometry.Etale (B.inclusion.map k)) (hh : AlgebraicGeometry.Etale (B.inclusion.map h)) (hw : g ≫ h = k) :
+    AlgebraicGeometry.Etale (B.inclusion.map g) := by
+  apply MorphismProperty.of_postcomp @AlgebraicGeometry.Etale (B.inclusion.map g) (B.inclusion.map h) hh
   rwa [← Functor.map_comp, hw]
 
 end BigEtaleSite
 
-variable (B : AlgebraicGeometry.BigEtaleSite.{u}) (X : Scheme.{u}) (hX : B.Contains X)
+variable (B : AlgebraicGeometry.BigEtaleSite.{u}) (X : AlgebraicGeometry.Scheme.{u}) (hX : B.Contains X)
   (U : SmallEtale B X hX)
 
 /-- Composition with the structure morphism of `U` sends an étale scheme over `U` to an
@@ -135,7 +138,7 @@ of schemes and arrows. -/
 public lemma smallEtalePostcompose_coverPreserving :
     CoverPreserving (SmallEtale.topology B U.obj.left.obj U.obj.left.property)
       (SmallEtale.topology B X hX) (smallEtalePostcompose B X hX U) := by
-  apply coverPreserving_of_generators
+  apply CategoryTheory.coverPreserving_of_generators
     (smallEtalePostcompose B X hX U)
     (SmallEtale.precoverage B U.obj.left.obj U.obj.left.property)
     (SmallEtale.topology B X hX)
@@ -163,7 +166,7 @@ public lemma smallEtalePostcompose_compatiblePreserving :
   have hb₂ : g₂.hom.left ≫ Z.obj.hom = Y₂.obj.hom := Over.w g₂.hom
   have hleft : a₁ ≫ g₁.hom.left = a₂ ≫ g₂.hom.left :=
     congrArg (fun k : W ⟶ (smallEtalePostcompose B X hX U).obj Z => k.hom.left) he
-  have hW₁ : Etale (B.inclusion.map (a₁ ≫ Y₁.obj.hom)) :=
+  have hW₁ : AlgebraicGeometry.Etale (B.inclusion.map (a₁ ≫ Y₁.obj.hom)) :=
     B.etale_map_comp _ _
       (B.etale_map_of_postcomp a₁ (Y₁.obj.hom ≫ U.obj.hom) W.obj.hom W.property
         (B.etale_map_comp _ _ Y₁.property U.property) hw₁) Y₁.property
@@ -203,3 +206,4 @@ public instance smallEtalePostcompose_isContinuous :
 end AlgebraicGeometry
 
 end
+end Stacks

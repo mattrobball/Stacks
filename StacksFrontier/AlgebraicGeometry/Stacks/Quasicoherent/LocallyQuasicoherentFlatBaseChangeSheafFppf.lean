@@ -46,9 +46,10 @@ faithful and exact.
 * [Stacks Project, Tag 0762](https://stacks.math.columbia.edu/tag/0762)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u v w
 
@@ -56,7 +57,7 @@ namespace AlgebraicGeometry.Stack
 
 variable (B : BigFppfSite.{u}) (E : BigEtaleSite.{u}) (h : E.cutoff = B.cutoff)
   (S : Scheme.{u}) (hS : B.Contains S)
-  {𝒳 : Type v} [Category.{w} 𝒳] (p : 𝒳 ⥤ BigFppfOver B S hS) (hp : p.IsFiberedInGroupoids)
+  {𝒳 : Type v} [Category.{w} 𝒳] (p : 𝒳 ⥤ BigFppfOver B S hS) (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p))
 
 /-- **Restriction of modules from the fppf to the étale topology.**  The underlying presheaf of
 modules and the presheaf of rings it is a module over are unchanged; only the sheaf condition is
@@ -128,8 +129,8 @@ theorem preservesFiniteLimits_locallyQuasicoherentFlatBaseChangeSheafToFppf :
     PreservesFiniteLimits (locallyQuasicoherentFlatBaseChangeSheafToFppf B E h S hS p hp) := by
   have : PreservesFiniteLimits (locallyQuasicoherentFlatBaseChangeSheafToFppf B E h S hS p hp ⋙
       fppfToEtaleSheafOfModules B S hS p hp) :=
-    have := (locallyQuasicoherentFlatBaseChangeSheaf B E h S hS p
-      hp).preservesFiniteLimits_ι_of_isWeakSerreClass
+    have := (CategoryTheory.ObjectProperty.preservesFiniteLimits_ι_of_isWeakSerreClass (locallyQuasicoherentFlatBaseChangeSheaf B E h S hS p
+      hp))
     preservesFiniteLimits_of_natIso
       (locallyQuasicoherentFlatBaseChangeSheafToFppfCompIso B E h S hS p hp).symm
   exact preservesFiniteLimits_of_reflects_of_preserves
@@ -145,8 +146,8 @@ theorem preservesFiniteColimits_locallyQuasicoherentFlatBaseChangeSheafToFppf :
     PreservesFiniteColimits (locallyQuasicoherentFlatBaseChangeSheafToFppf B E h S hS p hp) := by
   have : PreservesFiniteColimits (locallyQuasicoherentFlatBaseChangeSheafToFppf B E h S hS p hp ⋙
       fppfToEtaleSheafOfModules B S hS p hp) :=
-    have := (locallyQuasicoherentFlatBaseChangeSheaf B E h S hS p
-      hp).preservesFiniteColimits_ι_of_isWeakSerreClass
+    have := (CategoryTheory.ObjectProperty.preservesFiniteColimits_ι_of_isWeakSerreClass (locallyQuasicoherentFlatBaseChangeSheaf B E h S hS p
+      hp))
     preservesFiniteColimits_of_natIso
       (locallyQuasicoherentFlatBaseChangeSheafToFppfCompIso B E h S hS p hp).symm
   exact preservesFiniteColimits_of_reflects_of_preserves
@@ -259,7 +260,7 @@ end WeakSerre
 section EssentiallySmall
 
 variable {𝒴 : Type (u + 1)} [Category.{u} 𝒴] [EssentiallySmall.{u} 𝒴]
-  (q : 𝒴 ⥤ BigFppfOver B S hS) (hq : q.IsFiberedInGroupoids)
+  (q : 𝒴 ⥤ BigFppfOver B S hS) (hq : (CategoryTheory.Functor.IsFiberedInGroupoids q))
 
 /-- The weak Serre property of `LQCoh^fbc(𝒪_𝒳) ⊆ Mod(𝒳_étale, 𝒪_𝒳)`, with the flat
 base change property read on sheaves of modules as in the source: `LQCoh^fbc(𝒪_𝒳)` is a weak
@@ -271,7 +272,7 @@ theorem isWeakSerreClass_locallyQuasicoherentFlatBaseChangeSheaf_etale :
     letI : (associatedTopology B S hS q (etaleTopology B)).WEqualsLocallyBijective
         AddCommGrpCat.{u} :=
       GrothendieckTopology.WEqualsLocallyBijective.ofEssentiallySmall.{u, u, u + 1, u + 1, u} _
-    (locallyQuasicoherentFlatBaseChangeSheaf B E h S hS q hq).IsWeakSerreClass :=
+    (CategoryTheory.ObjectProperty.IsWeakSerreClass (locallyQuasicoherentFlatBaseChangeSheaf B E h S hS q hq)) :=
   inferInstance
 
 end EssentiallySmall
@@ -279,3 +280,4 @@ end EssentiallySmall
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

@@ -25,9 +25,10 @@ hypothesis.  No compatibility of `α` with the shift is needed.
 * [Stacks Project, Tag 09PB](https://stacks.math.columbia.edu/tag/09PB)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 attribute [local instance] HasDerivedCategory.standard
 
@@ -65,3 +66,4 @@ theorem isIso_app_of_isIso_app_shifts_regular {R : Type u} [Ring R] [Small.{v} R
 end StacksDraft.NatTransDevissage
 
 end
+end Stacks

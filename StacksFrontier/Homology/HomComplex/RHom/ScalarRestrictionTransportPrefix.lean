@@ -80,7 +80,7 @@ namespace CategoryTheory.Functor
 
 If `a` and `a'` agree then a composite beginning with `G.map (a, b)` may be read with `a'` in place
 of `a`. -/
-public theorem map_prod_comp_eq_of_fst_eq {C₁ C₂ D : Type*} [Category* C₁] [Category* C₂]
+public theorem _root_.Stacks.CategoryTheory.Functor.map_prod_comp_eq_of_fst_eq {C₁ C₂ D : Type*} [Category* C₁] [Category* C₂]
     [Category* D] (G : C₁ × C₂ ⥤ D) {X₁ Y₁ : C₁} {X₂ Y₂ : C₂} {a a' : X₁ ⟶ Y₁} (b : X₂ ⟶ Y₂)
     {W : D} (t : G.obj (Y₁, Y₂) ⟶ W) (rhs : G.obj (X₁, X₂) ⟶ W) (ha : a = a')
     (h : G.map (show (X₁, X₂) ⟶ (Y₁, Y₂) from (a', b)) ≫ t = rhs) :
@@ -102,7 +102,7 @@ transformation `U ⋙ E.functor ⟶ S.functor ⋙ V` whose components are the on
 
 Then at an object `N` of `D'` the component of `δ` followed by the counit of `E` is `t` at the
 inverse image of `N`, followed by `V` of the counit of `S`. -/
-theorem transportedIso_hom_app_inverse_obj {C D C' D' : Type*} [Category* C] [Category* D]
+theorem _root_.Stacks.CategoryTheory.Equivalence.transportedIso_hom_app_inverse_obj {C D C' D' : Type*} [Category* C] [Category* D]
     [Category* C'] [Category* D'] (E : C ≌ C') (S : D ≌ D') (U : D ⥤ C) (V : D' ⥤ C')
     (δ : S.inverse ⋙ U ≅ V ⋙ E.inverse) (t : U ⋙ E.functor ⟶ S.functor ⋙ V)
     (ht : ∀ Y, t.app Y =
@@ -134,7 +134,7 @@ theorem transportedIso_hom_app_inverse_obj {C D C' D' : Type*} [Category* C] [Ca
 `U.map m` and a morphism `u` out of an object of `C` composed in front: the whole composite is
 `E.functor.map u`, then `t` at `Y₁`, then `V` of the scalar lift `S.functor.map m` followed by
 the counit of `S`. -/
-theorem map_comp_map_comp_delta_hom_app {C D C' D' : Type*} [Category* C] [Category* D]
+theorem _root_.Stacks.CategoryTheory.Equivalence.map_comp_map_comp_delta_hom_app {C D C' D' : Type*} [Category* C] [Category* D]
     [Category* C'] [Category* D'] (E : C ≌ C') (S : D ≌ D') (U : D ⥤ C) (V : D' ⥤ C')
     (δ : S.inverse ⋙ U ≅ V ⋙ E.inverse) (t : U ⋙ E.functor ⟶ S.functor ⋙ V)
     (ht : ∀ Y, t.app Y =
@@ -149,7 +149,7 @@ theorem map_comp_map_comp_delta_hom_app {C D C' D' : Type*} [Category* C] [Categ
   have hcore : E.functor.map (U.map m) ≫
       E.functor.map (δ.hom.app N) ≫ E.counitIso.hom.app (V.obj N) =
       t.app Y₁ ≫ V.map (S.functor.map m ≫ S.counitIso.hom.app N) := by
-    rw [transportedIso_hom_app_inverse_obj E S U V δ t ht N, ← Category.assoc, hnat,
+    rw [Stacks.CategoryTheory.Equivalence.transportedIso_hom_app_inverse_obj E S U V δ t ht N, ← Category.assoc, hnat,
       Category.assoc, ← V.map_comp]
   rw [E.functor.map_comp, Category.assoc, hcore]
 
@@ -157,7 +157,7 @@ theorem map_comp_map_comp_delta_hom_app {C D C' D' : Type*} [Category* C] [Categ
 
 `CategoryTheory.Equivalence.map_comp_map_comp_delta_hom_app` with a further morphism `p` composed
 on the right, and with the comparison and the counit of `E` bracketed together. -/
-theorem map_comp_map_comp_delta_hom_app_comp {C D C' D' : Type*} [Category* C] [Category* D]
+theorem _root_.Stacks.CategoryTheory.Equivalence.map_comp_map_comp_delta_hom_app_comp {C D C' D' : Type*} [Category* C] [Category* D]
     [Category* C'] [Category* D'] (E : C ≌ C') (S : D ≌ D') (U : D ⥤ C) (V : D' ⥤ C')
     (δ : S.inverse ⋙ U ≅ V ⋙ E.inverse) (t : U ⋙ E.functor ⟶ S.functor ⋙ V)
     (ht : ∀ Y, t.app Y =
@@ -170,7 +170,7 @@ theorem map_comp_map_comp_delta_hom_app_comp {C D C' D' : Type*} [Category* C] [
       (E.functor.map u ≫ t.app Y₁ ≫
         V.map (S.functor.map m ≫ S.counitIso.hom.app N)) ≫ p :=
   (Category.assoc _ _ _).symm.trans
-    (congrArg (· ≫ p) (map_comp_map_comp_delta_hom_app E S U V δ t ht u m))
+    (congrArg (· ≫ p) (Stacks.CategoryTheory.Equivalence.map_comp_map_comp_delta_hom_app E S U V δ t ht u m))
 
 end CategoryTheory.Equivalence
 

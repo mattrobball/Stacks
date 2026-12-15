@@ -32,9 +32,10 @@ algebras, and for the trivial square-zero extension `C[ε] = C ⊕ C`.
 * [Stacks Project, Tag 000R](https://stacks.math.columbia.edu/tag/000R)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open Cardinal
+open _root_.Cardinal
 
 universe u
 
@@ -86,12 +87,13 @@ public theorem mk_trivSqZeroExt_lt {κ : Cardinal.{u}} (hκ : ℵ₀ < κ) {C : 
 end Cardinal
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- **An affine scheme is below an uncountable cutoff exactly when its ring is**: the size of
 `Spec B` is `max ℵ₀ #B`. -/
 public theorem schemeSizeBelow_spec_iff {κ : Cardinal.{u}} (hκ : ℵ₀ < κ) (B : Type u)
-    [CommRing B] : schemeSizeBelow κ (Spec (CommRingCat.of B)) ↔ #B < κ := by
-  change (Spec (CommRingCat.of B)).size < κ ↔ _
+    [CommRing B] : schemeSizeBelow κ (AlgebraicGeometry.Spec (CommRingCat.of B)) ↔ #B < κ := by
+  change (Scheme.size (AlgebraicGeometry.Spec (CommRingCat.of B))) < κ ↔ _
   rw [Scheme.size_Spec]
   exact ⟨(le_max_right _ _).trans_lt, max_lt hκ⟩
 
@@ -99,20 +101,21 @@ public theorem schemeSizeBelow_spec_iff {κ : Cardinal.{u}} (hκ : ℵ₀ < κ) 
 site.** -/
 public theorem schemeSizeBelow_spec_symmetricAlgebra {κ : Cardinal.{u}} (hκ : ℵ₀ < κ)
     (C : Type u) [CommRing C] (W : Type u) [AddCommGroup W] [Module C W]
-    (hC : schemeSizeBelow κ (Spec (CommRingCat.of C))) (hW : #W < κ) :
-    schemeSizeBelow κ (Spec (CommRingCat.of (SymmetricAlgebra C W))) :=
-  (schemeSizeBelow_spec_iff hκ _).2 ((mk_symmetricAlgebra_le C W).trans_lt
+    (hC : schemeSizeBelow κ (AlgebraicGeometry.Spec (CommRingCat.of C))) (hW : #W < κ) :
+    schemeSizeBelow κ (AlgebraicGeometry.Spec (CommRingCat.of (SymmetricAlgebra C W))) :=
+  (schemeSizeBelow_spec_iff hκ _).2 ((Stacks.Cardinal.mk_symmetricAlgebra_le C W).trans_lt
     (max_lt (max_lt ((schemeSizeBelow_spec_iff hκ C).1 hC) hW) hκ))
 
 /-- **The trivial square-zero extension of an algebra of the site by a small module is an algebra
 of the site**; in particular so is the ring of dual numbers `C[ε] = TrivSqZeroExt C C`. -/
 public theorem schemeSizeBelow_spec_trivSqZeroExt {κ : Cardinal.{u}} (hκ : ℵ₀ < κ)
     (C : Type u) [CommRing C] (V : Type u) [AddCommGroup V] [Module C V] [Module Cᵐᵒᵖ V]
-    [IsCentralScalar C V] (hC : schemeSizeBelow κ (Spec (CommRingCat.of C))) (hV : #V < κ) :
-    schemeSizeBelow κ (Spec (CommRingCat.of (TrivSqZeroExt C V))) :=
+    [IsCentralScalar C V] (hC : schemeSizeBelow κ (AlgebraicGeometry.Spec (CommRingCat.of C))) (hV : #V < κ) :
+    schemeSizeBelow κ (AlgebraicGeometry.Spec (CommRingCat.of (TrivSqZeroExt C V))) :=
   (schemeSizeBelow_spec_iff hκ _).2
-    (mk_trivSqZeroExt_lt hκ ((schemeSizeBelow_spec_iff hκ C).1 hC) hV)
+    (Stacks.Cardinal.mk_trivSqZeroExt_lt hκ ((schemeSizeBelow_spec_iff hκ C).1 hC) hV)
 
 end AlgebraicGeometry
 
 end
+end Stacks

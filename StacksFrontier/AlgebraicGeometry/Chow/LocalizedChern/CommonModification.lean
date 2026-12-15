@@ -74,9 +74,9 @@ theorem isIso_pullbackSnd_pullbackFst_pullbackFst [IsIso (pullback.snd b₂ j)] 
   have hc : pullback.fst b₁ j ≫ b₁ =
       (pullback.snd b₁ j ≫ inv (pullback.snd b₂ j) ≫ pullback.fst b₂ j) ≫ b₂ := by
     simp [pullback.condition]
-  let φ : pullback b₁ j ⟶ pullback b₁ b₂ := pullback.lift _ _ hc
+  let φ : Limits.pullback b₁ j ⟶ Limits.pullback b₁ b₂ := pullback.lift _ _ hc
   have hφ : φ ≫ pullback.fst b₁ b₂ = pullback.fst b₁ j := pullback.lift_fst _ _ _
-  let ψ : pullback b₁ j ⟶ pullback (pullback.fst b₁ b₂) (pullback.fst b₁ j) :=
+  let ψ : Limits.pullback b₁ j ⟶ Limits.pullback (pullback.fst b₁ b₂) (pullback.fst b₁ j) :=
     pullback.lift φ (𝟙 _) (by rw [hφ, Category.id_comp])
   refine ⟨ψ, ?_, pullback.lift_snd _ _ _⟩
   have hu : (pullback.fst (pullback.fst b₁ b₂) (pullback.fst b₁ j) ≫ pullback.snd b₁ b₂) ≫ b₂ =

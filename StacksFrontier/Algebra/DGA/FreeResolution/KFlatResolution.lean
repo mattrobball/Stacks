@@ -408,7 +408,7 @@ private theorem kFlat_of_exhaustive_submodules
     (hd : ∀ n i x, x ∈ F n i → K.d i (i + 1) x ∈ F n (i + 1))
     (hex : ∀ i (x : K.X i), ∃ n, x ∈ F n i)
     (hflat : ∀ n i, Module.Flat R (F n i))
-    (hb : ∀ n, ∃ b : ℤ, ∀ i, b < i → F n i = ⊥) : K.KFlat := by
+    (hb : ∀ n, ∃ b : ℤ, ∀ i, b < i → F n i = ⊥) : (Stacks.CochainComplex.KFlat K) := by
   let D : ℕ ⥤ CochainComplex (ModuleCat.{max u v} R) ℤ := {
     obj n := submoduleComplex K (F n) (hd n)
     map {n m} f := submoduleComplexMap K (hd n) (hd m) (fun i => hm i (leOfHom f))
@@ -437,7 +437,7 @@ private theorem kFlat_of_exhaustive_submodules
   have hc : IsColimit c := isColimit_of_surjective_injective c
     (fun i x => let ⟨n, hn⟩ := hex i x; ⟨n, ⟨x, hn⟩, rfl⟩)
     (fun n i => Subtype.val_injective)
-  have hD : ∀ n, (D.obj n).KFlat := by
+  have hD : ∀ n, (Stacks.CochainComplex.KFlat (D.obj n)) := by
     intro n
     obtain ⟨b, hb⟩ := hb n
     have hbound : (D.obj n).IsStrictlyLE b := by
@@ -460,7 +460,7 @@ private theorem gradedComplex_kFlat_of_weight
     (b : Module.Basis I R A.A) (degree : I → ℤ) (weight : I → ℕ)
     (hgrade : ∀ i, A.grading i = Submodule.span R (b '' {j | degree j = i}))
     (hd : ∀ j, A.d (b j) ∈ Submodule.span R (b '' {k | weight k < weight j})) :
-    (gradedComplex A).KFlat := by
+    (Stacks.CochainComplex.KFlat (gradedComplex A)) := by
   classical
   let P (n : ℕ) (i : ℤ) : Submodule R A.A :=
     Submodule.span R (b '' {j | degree j = i ∧ i + (weight j : ℤ) ≤ n})
@@ -664,7 +664,7 @@ private theorem CellStage.differential_mem_weightSpan
 
 private theorem CellStage.at_kFlat
     (B : DifferentialGradedAlgebra.{u, max u v} R) (n : ℕ) :
-    (gradedComplex (CellStage.at B n).dga).KFlat := by
+    (Stacks.CochainComplex.KFlat (gradedComplex (CellStage.at B n).dga)) := by
   let P := CellStage.at B n
   let b := AddMonoidAlgebra.basis (Additive (FreeMonoid P.S)) R
   apply gradedComplex_kFlat_of_weight P.dga b (freeWordDegree P.degree)
@@ -701,7 +701,7 @@ private theorem CellStage.limitInclusion_isDGAMorphism
 
 private theorem CellStage.limit_kFlat
     (B : DifferentialGradedAlgebra.{u, max u v} R) :
-    (gradedComplex (CellStage.limitDGA B)).KFlat := by
+    (Stacks.CochainComplex.KFlat (gradedComplex (CellStage.limitDGA B))) := by
   let := CellStage.directedSystem B
   let D : ℕ ⥤ CochainComplex (ModuleCat.{max u v} R) ℤ := {
     obj n := gradedComplex (CellStage.at B n).dga
@@ -768,14 +768,14 @@ public theorem exists_kFlat_freeGraded_resolution
       (eA : ModelsComplex A CA) (eB : ModelsComplex B CB)
       (g : CA ⟶ CB),
       IsFreeGradedAlgebra A ∧
-        CA.KFlat ∧
+        (Stacks.CochainComplex.KFlat CA) ∧
       IsDGAMorphism A B f ∧
         (∀ (n : ℤ) (x : CA.X n),
           (eB.equiv n (g.f n x)).val = f ((eA.equiv n x).val)) ∧
         QuasiIso g := by
   suffices h : ∃ (A : DifferentialGradedAlgebra.{u, max u v} R)
       (f : A.A →ₐ[R] B.A) (hf : IsDGAMorphism A B f),
-      IsFreeGradedAlgebra A ∧ (gradedComplex A).KFlat ∧
+      IsFreeGradedAlgebra A ∧ (Stacks.CochainComplex.KFlat (gradedComplex A)) ∧
         QuasiIso (gradedComplexMap f hf) by
     rcases h with ⟨A, f, hf, hfree, hflat, hq⟩
     exact resolution_witnesses_of_gradedComplex B A f hfree hflat hf hq

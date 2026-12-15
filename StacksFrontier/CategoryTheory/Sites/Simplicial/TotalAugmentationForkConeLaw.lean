@@ -73,9 +73,10 @@ results below mention no cocontinuity at all.
 * [Stacks Project, Tag 09WF](https://stacks.math.columbia.edu/tag/09WF)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Functor CategoryTheory.Adjunction Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Functor _root_.CategoryTheory.Adjunction Opposite
 
 universe u
 
@@ -129,12 +130,12 @@ theorem ranOpCompIso_ranOpMap (i j : A ⥤ T) (u : T ⥤ Dd) (ν : i ⟶ j) (h :
       eqToHom (congrArg (fun P : A ⥤ Dd => P.op.ran (H := Type u)) h) ≫
         (ranOpCompIso j u).hom := by
   have hL := whiskerLeft_precomp_eq i j u ν h hν
-  rw [ranOpCompIso_def, ranOpCompIso_def, rightAdjointUniq_hom_eq_conjugateEquiv,
-    rightAdjointUniq_hom_eq_conjugateEquiv, ranOpMap,
+  rw [ranOpCompIso_def, ranOpCompIso_def, CategoryTheory.Adjunction.rightAdjointUniq_hom_eq_conjugateEquiv,
+    CategoryTheory.Adjunction.rightAdjointUniq_hom_eq_conjugateEquiv, ranOpMap,
     ← conjugateEquiv_whiskerLeft (i.op.ranAdjunction (Type u)) (j.op.ranAdjunction (Type u))
       (u.op.ranAdjunction (Type u)),
     ← conjugateEquiv_eqToHom_precomp (i ⋙ u) (j ⋙ u) h]
-  simp only [Functor.op_comp_eq]
+  simp only [CategoryTheory.Functor.op_comp_eq]
   rw [conjugateEquiv_comp, conjugateEquiv_comp, hL]
   congr 1
 
@@ -229,11 +230,11 @@ underlying presheaves as the transport of right Kan extensions along that equali
 theorem cocontinuousPushforwardIsoOfEq_hom_app_hom (J : GrothendieckTopology Cc)
     (L : GrothendieckTopology Ee) {F G : Cc ⥤ Ee} [F.IsCocontinuous J L] [G.IsCocontinuous J L]
     (e : F = G) (X : Sheaf J (Type u)) :
-    ((SimplicialSiteSituation.cocontinuousPushforwardIsoOfEq.{u, u, u, u, u} J L
+    ((CategoryTheory.SimplicialSiteSituation.cocontinuousPushforwardIsoOfEq.{u, u, u, u, u} J L
         e).hom.app X).hom =
       (eqToHom (congrArg (fun P : Cc ⥤ Ee => P.op.ran (H := Type u)) e)).app X.obj := by
   cases e
-  rw [SimplicialSiteSituation.cocontinuousPushforwardIsoOfEq_refl]
+  rw [CategoryTheory.SimplicialSiteSituation.cocontinuousPushforwardIsoOfEq_refl]
   rfl
 
 /-- The functor from sheaves to presheaves sends a morphism of sheaves to its underlying
@@ -277,7 +278,7 @@ theorem inverseImage_of_directImageTransition
   rw [show conjugateEquiv (adjA.comp (adjm.comp adjf)) (adjBm.comp adjf)
         (Functor.whiskerRight ((conjugateEquiv (adjA.comp adjm) adjBm).symm pm.hom) Rf) =
       Functor.whiskerLeft Gf pm.hom from by
-    rw [Adjunction.comp_assoc adjA adjm adjf, conjugateEquiv_whiskerRight,
+    rw [CategoryTheory.Adjunction.comp_assoc adjA adjm adjf, conjugateEquiv_whiskerRight,
       Equiv.apply_symm_apply]]
   rw [Equiv.apply_symm_apply]
   exact hH
@@ -333,7 +334,7 @@ functor of that component followed by the augmentation. -/
 theorem inclusion_comp_totalSiteFunctor (a : C.Augmentation D K) (k : SimplexCategory) :
     (situation C).inclusion k ⋙ totalSiteFunctor a =
       vertexSiteFunctor C k ⋙ augSiteFunctor a :=
-  ι_comp_totalAugmentationFunctor a (op k)
+  ι_comp_totalAugmentationFunctor a (Opposite.op k)
 
 /-- A transition site functor followed by the vertex functor of its target degree is the
 transition site functor of the composite vertex. -/
@@ -458,7 +459,7 @@ theorem conjugateFiberTransition_app_hom {m n : SimplexCategory} (φ : m ⟶ n)
               (((situation C).inclusion n).op.ran.obj X.obj)) ≫
           (transitionSiteFunctor C φ).op.ran.map
             ((((situation C).inclusion n).op.ranAdjunction (Type u)).counit.app X.obj)) := by
-    rw [ranOpMap, ranOpCompIso_def, rightAdjointUniq_hom_eq_conjugateEquiv]
+    rw [ranOpMap, ranOpCompIso_def, Adjunction.rightAdjointUniq_hom_eq_conjugateEquiv]
     simp only [Functor.op_comp_eq]
     rw [conjugateEquiv_comp, Category.id_comp,
       Stacks.CategoryTheory.conjugateEquiv_app_eq, Adjunction.comp_homEquiv]
@@ -718,3 +719,4 @@ end CocontinuousSimplicialSite
 end CategoryTheory
 
 end
+end Stacks

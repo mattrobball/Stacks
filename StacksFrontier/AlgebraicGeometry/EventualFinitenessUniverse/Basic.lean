@@ -74,11 +74,13 @@ cofilteredness alone.
 
 @[expose] public section
 
+namespace Stacks
 universe w v uI u
 
-open CategoryTheory Limits CategoryTheory.InitiallySmall
+open _root_.CategoryTheory Limits CategoryTheory.InitiallySmall
 
 namespace CategoryTheory.IsCofiltered
+open scoped _root_.CategoryTheory.IsCofiltered
 
 /-- In a cofiltered category, finitely many morphisms `gx x : jx x ⟶ j₀` with a common target
 have a common factorisation: a single morphism `g : k ⟶ j₀` which factors through each of them.
@@ -122,18 +124,19 @@ theorem not_initiallySmall_op_ordinal : ¬ InitiallySmall.{u} (Ordinal.{u})ᵒ�
 end CategoryTheory
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 namespace EventualFiniteness
 
 /-- The preimage of `V` in `D k` is the preimage under `D.map h` of its preimage in `D j`. -/
-private theorem preimage_app_eq_map_preimage {I : Type uI} [Category.{v} I] {S : Scheme.{u}}
-    (D : I ⥤ Scheme.{u}) (t : D ⟶ (Functor.const I).obj S) {j k : I} (h : k ⟶ j)
+private theorem preimage_app_eq_map_preimage {I : Type uI} [Category.{v} I] {S : AlgebraicGeometry.Scheme.{u}}
+    (D : I ⥤ AlgebraicGeometry.Scheme.{u}) (t : D ⟶ (Functor.const I).obj S) {j k : I} (h : k ⟶ j)
     (V : S.Opens) : t.app k ⁻¹ᵁ V = D.map h ⁻¹ᵁ (t.app j ⁻¹ᵁ V) := by
-  rw [← Scheme.Hom.comp_preimage, map_comp_app]
+  rw [← AlgebraicGeometry.Scheme.Hom.comp_preimage, map_comp_app]
 
 section SchemeUniverse
 
-variable {I : Type u} [Category.{u} I] {S : Scheme.{u}} (D : I ⥤ Scheme.{u})
+variable {I : Type u} [Category.{u} I] {S : AlgebraicGeometry.Scheme.{u}} (D : I ⥤ AlgebraicGeometry.Scheme.{u})
     (t : D ⟶ (Functor.const I).obj S) (c : Cone D)
     [IsCofiltered I] [∀ i, CompactSpace (D.obj i)] [∀ i, QuasiSeparatedSpace (D.obj i)]
 
@@ -146,34 +149,34 @@ below any prescribed index.
 This is `AlgebraicGeometry.EventualFiniteness.exists_isAffineOpen_and_isIntegral_app_of_isLimit`
 without the hypothesis that `I` is thin. -/
 lemma exists_isAffineOpen_and_isIntegral_app_of_cofiltered
-    [QuasiSeparatedSpace S] (hc : IsLimit c) (f : c.pt ⟶ S) [IsIntegralHom f]
+    [QuasiSeparatedSpace S] (hc : IsLimit c) (f : c.pt ⟶ S) [AlgebraicGeometry.IsIntegralHom f]
     (hf : ∀ i, f = c.π.app i ≫ t.app i)
-    [∀ {i j : I} (g : i ⟶ j), IsFinite (D.map g)]
-    [∀ i, LocallyOfFiniteType (t.app i)]
-    (i : I) (V : S.Opens) (hV : IsAffineOpen V) :
-    ∃ (j : I) (_ : j ⟶ i), IsAffineOpen (t.app j ⁻¹ᵁ V) ∧
+    [∀ {i j : I} (g : i ⟶ j), AlgebraicGeometry.IsFinite (D.map g)]
+    [∀ i, AlgebraicGeometry.LocallyOfFiniteType (t.app i)]
+    (i : I) (V : S.Opens) (hV : AlgebraicGeometry.IsAffineOpen V) :
+    ∃ (j : I) (_ : j ⟶ i), AlgebraicGeometry.IsAffineOpen (t.app j ⁻¹ᵁ V) ∧
       RingHom.IsIntegral (((t.app j).app V).hom) := by
   classical
   have : ∀ j : I, QuasiSeparatedSpace ↥(((Functor.const I).obj S).obj j) :=
     fun _ ↦ inferInstanceAs (QuasiSeparatedSpace ↥S)
   have hUcpt : IsCompact ((t.app i ⁻¹ᵁ V : (D.obj i).Opens) : Set (D.obj i)) :=
-    QuasiCompact.isCompact_preimage (f := t.app i) _ V.is_open' hV.isCompact
-  have hlim : IsAffineOpen (c.π.app i ⁻¹ᵁ (t.app i ⁻¹ᵁ V)) := by
-    rw [← Scheme.Hom.comp_preimage, ← hf i]; exact hV.preimage f
+    AlgebraicGeometry.QuasiCompact.isCompact_preimage (f := t.app i) _ V.is_open' hV.isCompact
+  have hlim : AlgebraicGeometry.IsAffineOpen (c.π.app i ⁻¹ᵁ (t.app i ⁻¹ᵁ V)) := by
+    rw [← AlgebraicGeometry.Scheme.Hom.comp_preimage, ← hf i]; exact hV.preimage f
   obtain ⟨j₀, g₀, haff₀⟩ :=
     exists_isAffineOpen_map_preimage_of_isLimit D c hc (t.app i ⁻¹ᵁ V) hUcpt hlim
-  have haff : IsAffineOpen (t.app j₀ ⁻¹ᵁ V) := by
+  have haff : AlgebraicGeometry.IsAffineOpen (t.app j₀ ⁻¹ᵁ V) := by
     rw [preimage_app_eq_map_preimage D t g₀]
     exact haff₀
   obtain rfl := hf j₀
   have hintlim : RingHom.IsIntegral ((((c.π.app j₀).app (t.app j₀ ⁻¹ᵁ V)).hom).comp
       (((t.app j₀).app V).hom)) := by
     rw [← Scheme.Hom.comp_app_hom]
-    exact IsIntegralHom.isIntegral_app _ V hV
+    exact AlgebraicGeometry.IsIntegralHom.isIntegral_app _ V hV
   have hftype : RingHom.FiniteType (((t.app j₀).app V).hom) := by
-    have h := HasRingHomProperty.appLE @LocallyOfFiniteType (t.app j₀) inferInstance ⟨V, hV⟩
+    have h := AlgebraicGeometry.HasRingHomProperty.appLE @AlgebraicGeometry.LocallyOfFiniteType (t.app j₀) inferInstance ⟨V, hV⟩
       ⟨t.app j₀ ⁻¹ᵁ V, haff⟩ le_rfl
-    rwa [← Scheme.Hom.app_eq_appLE] at h
+    rwa [← AlgebraicGeometry.Scheme.Hom.app_eq_appLE] at h
   obtain ⟨s, hs⟩ := exists_finset_gens _ hftype
   have key : ∀ x : Γ(D.obj j₀, t.app j₀ ⁻¹ᵁ V), ∃ (j : I) (g : j ⟶ j₀)
       (P : Polynomial Γ(S, V)), P.Monic ∧
@@ -184,16 +187,16 @@ lemma exists_isAffineOpen_and_isIntegral_app_of_cofiltered
     have h0 : (((c.π.app j₀).app (t.app j₀ ⁻¹ᵁ V)).hom)
         (Polynomial.eval₂ (((t.app j₀).app V).hom) x P) = 0 := by
       rw [Polynomial.hom_eval₂]; exact hPx
-    obtain ⟨j, g, hg⟩ := exists_app_map_eq_zero_of_isLimit D c hc
+    obtain ⟨j, g, hg⟩ := AlgebraicGeometry.exists_app_map_eq_zero_of_isLimit D c hc
       (U := t.app j₀ ⁻¹ᵁ V) haff.isCompact _ h0
     exact ⟨j, g, P, hP, hg⟩
   choose jx gx Px hPxmonic hPxzero using key
   -- A single stage `k` below `j₀` through which each chosen `gx x`, `x ∈ s`, factors.  This is
   -- where the F3 proof uses thinness of `I`.
-  obtain ⟨k, g₁, hg₁⟩ := IsCofiltered.exists_hom_factor gx s
+  obtain ⟨k, g₁, hg₁⟩ := CategoryTheory.IsCofiltered.exists_hom_factor gx s
   refine ⟨k, g₁ ≫ g₀, ?_⟩
   have hphi : RingHom.Finite (((D.map g₁).app (t.app j₀ ⁻¹ᵁ V)).hom) :=
-    IsFinite.finite_app (D.map g₁) (t.app j₀ ⁻¹ᵁ V) haff
+    AlgebraicGeometry.IsFinite.finite_app (D.map g₁) (t.app j₀ ⁻¹ᵁ V) haff
   have hintim : ∀ a : Γ(D.obj j₀, t.app j₀ ⁻¹ᵁ V),
       ((((D.map g₁).app (t.app j₀ ⁻¹ᵁ V)).hom).comp
         (((t.app j₀).app V).hom)).IsIntegralElem
@@ -231,28 +234,28 @@ type.  If the induced morphism from the limit to `S` is integral, then some `D�
 This is `AlgebraicGeometry.Scheme.exists_isFinite_app_of_isLimit` without the hypothesis that `I`
 is thin. -/
 lemma Scheme.exists_isFinite_app_of_isLimit_of_cofiltered {I : Type u} [Category.{u} I]
-    [IsCofiltered I] {S : Scheme.{u}} [CompactSpace S] [QuasiSeparatedSpace S]
-    (D : I ⥤ Scheme.{u}) (t : D ⟶ (Functor.const I).obj S) (c : Cone D) (hc : IsLimit c)
-    (f : c.pt ⟶ S) [IsIntegralHom f] (hf : ∀ i, f = c.π.app i ≫ t.app i)
+    [IsCofiltered I] {S : AlgebraicGeometry.Scheme.{u}} [CompactSpace S] [QuasiSeparatedSpace S]
+    (D : I ⥤ AlgebraicGeometry.Scheme.{u}) (t : D ⟶ (Functor.const I).obj S) (c : Cone D) (hc : IsLimit c)
+    (f : c.pt ⟶ S) [AlgebraicGeometry.IsIntegralHom f] (hf : ∀ i, f = c.π.app i ≫ t.app i)
     [∀ i, CompactSpace (D.obj i)] [∀ i, QuasiSeparatedSpace (D.obj i)]
-    [∀ {i j : I} (g : i ⟶ j), IsFinite (D.map g)]
-    [∀ i, LocallyOfFiniteType (t.app i)] :
-    ∃ k : I, IsFinite (t.app k) := by
+    [∀ {i j : I} (g : i ⟶ j), AlgebraicGeometry.IsFinite (D.map g)]
+    [∀ i, AlgebraicGeometry.LocallyOfFiniteType (t.app i)] :
+    ∃ k : I, AlgebraicGeometry.IsFinite (t.app k) := by
   classical
   obtain ⟨i₁⟩ := IsCofiltered.nonempty (C := I)
   obtain ⟨σ, hσ⟩ := isCompact_univ.elim_finite_subcover
     (fun U : S.affineOpens ↦ ((U : S.Opens) : Set S)) (fun U ↦ (U : S.Opens).is_open') (by
       intro x _
       have h : x ∈ (⨆ U : S.affineOpens, (U : S.Opens)) := by
-        rw [iSup_affineOpens_eq_top S]; trivial
+        rw [AlgebraicGeometry.iSup_affineOpens_eq_top S]; trivial
       simpa using h)
   have key : ∀ U : S.affineOpens, ∃ (j : I) (_ : j ⟶ i₁),
-      IsAffineOpen (t.app j ⁻¹ᵁ (U : S.Opens)) ∧
+      AlgebraicGeometry.IsAffineOpen (t.app j ⁻¹ᵁ (U : S.Opens)) ∧
         RingHom.IsIntegral (((t.app j).app (U : S.Opens)).hom) :=
     fun U ↦ exists_isAffineOpen_and_isIntegral_app_of_cofiltered D t c hc f hf i₁ U U.property
   choose jU _ hjU using key
   obtain ⟨k, T⟩ := IsCofiltered.inf_objs_exists (σ.image jU)
-  refine ⟨k, (IsFinite.iff_isIntegralHom_and_locallyOfFiniteType _).mpr ⟨?_, inferInstance⟩⟩
+  refine ⟨k, (AlgebraicGeometry.IsFinite.iff_isIntegralHom_and_locallyOfFiniteType _).mpr ⟨?_, inferInstance⟩⟩
   refine isIntegralHom_of_iSup_eq_top _ (fun U : {U // U ∈ σ} ↦ ((U.val : S.Opens))) ?_ ?_
   · refine TopologicalSpace.Opens.ext ?_
     rw [TopologicalSpace.Opens.coe_iSup]
@@ -262,15 +265,15 @@ lemma Scheme.exists_isFinite_app_of_isLimit_of_cofiltered {I : Type u} [Category
     exact Set.subset_iUnion_of_subset ⟨U, hU⟩ le_rfl
   · intro U
     obtain ⟨h⟩ := T (Finset.mem_image_of_mem _ U.property)
-    show IsIntegralHom (t.app k ∣_ ((U.val : S.Opens)))
-    have : IsAffine ((U.val : S.Opens)).toScheme := U.val.property
-    have hA : IsAffineOpen (t.app k ⁻¹ᵁ ((U.val : S.Opens))) := by
+    show AlgebraicGeometry.IsIntegralHom (t.app k ∣_ ((U.val : S.Opens)))
+    have : AlgebraicGeometry.IsAffine ((U.val : S.Opens)).toScheme := U.val.property
+    have hA : AlgebraicGeometry.IsAffineOpen (t.app k ⁻¹ᵁ ((U.val : S.Opens))) := by
       rw [preimage_app_eq_map_preimage D t h]
       exact (hjU U.val).1.preimage (D.map h)
     have hI : RingHom.IsIntegral (((t.app k).app ((U.val : S.Opens))).hom) := by
       rw [← map_comp_app D t h, Scheme.Hom.comp_app_hom]
       exact RingHom.isIntegral_stableUnderComposition _ _ (hjU U.val).2
-        (IsFinite.finite_app (D.map h) _ (hjU U.val).1).to_isIntegral
+        (AlgebraicGeometry.IsFinite.finite_app (D.map h) _ (hjU U.val).1).to_isIntegral
     exact isIntegralHom_of_isAffine _ hA (isIntegral_app_top_morphismRestrict _ _ hI)
 
 /-- **Stacks 09ZN** with the index universes independent of the scheme universe: some member of a
@@ -282,15 +285,15 @@ the ones under which the universe-freed forms of Mathlib's limit API are availab
 `StacksFrontier/AlgebraicGeometry/LimitUniverse/AffineTransitionLimit.lean`. -/
 theorem Scheme.exists_isFinite_app_of_isLimit_of_initiallySmall {I : Type uI} [Category.{v} I]
     [IsCofiltered I] [LocallySmall.{u} I] [InitiallySmall.{u} I]
-    {S : Scheme.{u}} [CompactSpace S] [QuasiSeparatedSpace S]
-    (D : I ⥤ Scheme.{u}) (t : D ⟶ (Functor.const I).obj S) (c : Cone D) (hc : IsLimit c)
-    (f : c.pt ⟶ S) [IsIntegralHom f] (hf : ∀ i, f = c.π.app i ≫ t.app i)
+    {S : AlgebraicGeometry.Scheme.{u}} [CompactSpace S] [QuasiSeparatedSpace S]
+    (D : I ⥤ AlgebraicGeometry.Scheme.{u}) (t : D ⟶ (Functor.const I).obj S) (c : Cone D) (hc : IsLimit c)
+    (f : c.pt ⟶ S) [AlgebraicGeometry.IsIntegralHom f] (hf : ∀ i, f = c.π.app i ≫ t.app i)
     [∀ i, CompactSpace (D.obj i)] [∀ i, QuasiSeparatedSpace (D.obj i)]
-    [∀ {i j : I} (g : i ⟶ j), IsFinite (D.map g)]
-    [∀ i, LocallyOfFiniteType (t.app i)] :
-    ∃ k : I, IsFinite (t.app k) := by
+    [∀ {i j : I} (g : i ⟶ j), AlgebraicGeometry.IsFinite (D.map g)]
+    [∀ i, AlgebraicGeometry.LocallyOfFiniteType (t.app i)] :
+    ∃ k : I, AlgebraicGeometry.IsFinite (t.app k) := by
   have h₁ : ∀ {a b : CofilteredInitialModel.{u} I} (g : a ⟶ b),
-      IsFinite ((fromCofilteredInitialModel.{u} I ⋙ D).map g) := by
+      AlgebraicGeometry.IsFinite ((fromCofilteredInitialModel.{u} I ⋙ D).map g) := by
     intros; dsimp; infer_instance
   have h₂ : ∀ a, CompactSpace ((fromCofilteredInitialModel.{u} I ⋙ D).obj a) := by
     intro a; dsimp; infer_instance
@@ -300,7 +303,7 @@ theorem Scheme.exists_isFinite_app_of_isLimit_of_initiallySmall {I : Type uI} [C
       (Functor.const (CofilteredInitialModel.{u} I)).obj S :=
     { app a := t.app ((fromCofilteredInitialModel.{u} I).obj a)
       naturality := fun _ _ g ↦ t.naturality ((fromCofilteredInitialModel.{u} I).map g) }
-  have h₄ : ∀ a, LocallyOfFiniteType (t'.app a) := by
+  have h₄ : ∀ a, AlgebraicGeometry.LocallyOfFiniteType (t'.app a) := by
     intro a; dsimp [t']; infer_instance
   obtain ⟨b, hb⟩ := Scheme.exists_isFinite_app_of_isLimit_of_cofiltered
     (fromCofilteredInitialModel.{u} I ⋙ D) t' _
@@ -319,30 +322,30 @@ subset; it is automatic when `Small.{u} I`, see
 theorem eventually_isFinite_of_isLimit_of_isIntegral_of_initiallySmall
     {I : Type w} [Preorder I] [Nonempty I] [IsDirected I (· ≤ ·)]
     [InitiallySmall.{u} Iᵒᵖ]
-    {S : Scheme.{u}} [CompactSpace S] [QuasiSeparatedSpace S]
-    (F : Iᵒᵖ ⥤ Scheme.{u}) (p : F ⟶ (Functor.const Iᵒᵖ).obj S)
+    {S : AlgebraicGeometry.Scheme.{u}} [CompactSpace S] [QuasiSeparatedSpace S]
+    (F : Iᵒᵖ ⥤ AlgebraicGeometry.Scheme.{u}) (p : F ⟶ (Functor.const Iᵒᵖ).obj S)
     (c : Cone F) (hc : IsLimit c) (f : c.pt ⟶ S)
     (hf : ∀ i, f = c.π.app (Opposite.op i) ≫ p.app (Opposite.op i))
-    [IsIntegralHom f]
+    [AlgebraicGeometry.IsIntegralHom f]
     [∀ i, CompactSpace (F.obj (Opposite.op i))]
     [∀ i, QuasiSeparatedSpace (F.obj (Opposite.op i))]
     (haffine : ∀ {i j : I} (h : i ≤ j),
-      IsAffineHom (F.map (homOfLE h).op))
+      AlgebraicGeometry.IsAffineHom (F.map (homOfLE h).op))
     (hfinite : ∀ {i j : I} (h : i ≤ j),
-      IsFinite (F.map (homOfLE h).op))
-    [∀ i, LocallyOfFiniteType (p.app (Opposite.op i))] :
-    ∀ᶠ i in Filter.atTop, IsFinite (p.app (Opposite.op i)) := by
+      AlgebraicGeometry.IsFinite (F.map (homOfLE h).op))
+    [∀ i, AlgebraicGeometry.LocallyOfFiniteType (p.app (Opposite.op i))] :
+    ∀ᶠ i in Filter.atTop, AlgebraicGeometry.IsFinite (p.app (Opposite.op i)) := by
   have : ∀ k : Iᵒᵖ, CompactSpace (F.obj k) :=
     fun k ↦ inferInstanceAs (CompactSpace ↥(F.obj (Opposite.op k.unop)))
   have : ∀ k : Iᵒᵖ, QuasiSeparatedSpace (F.obj k) :=
     fun k ↦ inferInstanceAs (QuasiSeparatedSpace ↥(F.obj (Opposite.op k.unop)))
-  have : ∀ k : Iᵒᵖ, LocallyOfFiniteType (p.app k) :=
-    fun k ↦ inferInstanceAs (LocallyOfFiniteType (p.app (Opposite.op k.unop)))
-  have : ∀ {k l : Iᵒᵖ} (g : k ⟶ l), IsAffineHom (F.map g) := by
+  have : ∀ k : Iᵒᵖ, AlgebraicGeometry.LocallyOfFiniteType (p.app k) :=
+    fun k ↦ inferInstanceAs (AlgebraicGeometry.LocallyOfFiniteType (p.app (Opposite.op k.unop)))
+  have : ∀ {k l : Iᵒᵖ} (g : k ⟶ l), AlgebraicGeometry.IsAffineHom (F.map g) := by
     intro k l g
     rw [show g = (homOfLE (leOfHom g.unop)).op from rfl]
     exact haffine _
-  have : ∀ {k l : Iᵒᵖ} (g : k ⟶ l), IsFinite (F.map g) := by
+  have : ∀ {k l : Iᵒᵖ} (g : k ⟶ l), AlgebraicGeometry.IsFinite (F.map g) := by
     intro k l g
     rw [show g = (homOfLE (leOfHom g.unop)).op from rfl]
     exact hfinite _
@@ -361,20 +364,21 @@ otherwise independent of the scheme universe.  This is
 hypothesis on `Iᵒᵖ` discharged. -/
 theorem eventually_isFinite_of_isLimit_of_isIntegral_of_small
     {I : Type w} [Preorder I] [Nonempty I] [IsDirected I (· ≤ ·)] [Small.{u} I]
-    {S : Scheme.{u}} [CompactSpace S] [QuasiSeparatedSpace S]
-    (F : Iᵒᵖ ⥤ Scheme.{u}) (p : F ⟶ (Functor.const Iᵒᵖ).obj S)
+    {S : AlgebraicGeometry.Scheme.{u}} [CompactSpace S] [QuasiSeparatedSpace S]
+    (F : Iᵒᵖ ⥤ AlgebraicGeometry.Scheme.{u}) (p : F ⟶ (Functor.const Iᵒᵖ).obj S)
     (c : Cone F) (hc : IsLimit c) (f : c.pt ⟶ S)
     (hf : ∀ i, f = c.π.app (Opposite.op i) ≫ p.app (Opposite.op i))
-    [IsIntegralHom f]
+    [AlgebraicGeometry.IsIntegralHom f]
     [∀ i, CompactSpace (F.obj (Opposite.op i))]
     [∀ i, QuasiSeparatedSpace (F.obj (Opposite.op i))]
     (haffine : ∀ {i j : I} (h : i ≤ j),
-      IsAffineHom (F.map (homOfLE h).op))
+      AlgebraicGeometry.IsAffineHom (F.map (homOfLE h).op))
     (hfinite : ∀ {i j : I} (h : i ≤ j),
-      IsFinite (F.map (homOfLE h).op))
-    [∀ i, LocallyOfFiniteType (p.app (Opposite.op i))] :
-    ∀ᶠ i in Filter.atTop, IsFinite (p.app (Opposite.op i)) :=
-  have : InitiallySmall.{u} Iᵒᵖ := initiallySmall_of_small_of_locallySmall _
+      AlgebraicGeometry.IsFinite (F.map (homOfLE h).op))
+    [∀ i, AlgebraicGeometry.LocallyOfFiniteType (p.app (Opposite.op i))] :
+    ∀ᶠ i in Filter.atTop, AlgebraicGeometry.IsFinite (p.app (Opposite.op i)) :=
+  have : InitiallySmall.{u} Iᵒᵖ := CategoryTheory.initiallySmall_of_small_of_locallySmall _
   eventually_isFinite_of_isLimit_of_isIntegral_of_initiallySmall F p c hc f hf haffine hfinite
 
 end AlgebraicGeometry
+end Stacks

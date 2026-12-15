@@ -93,7 +93,7 @@ theorem LinearlyEquivalent.trans {D D' D'' : X.IdealSheafData} (h : LinearlyEqui
 
 /-- **Linear equivalence is an equivalence relation** on the closed subschemes of `X`. -/
 theorem linearlyEquivalent_equivalence :
-    Equivalence (LinearlyEquivalent (X := X)) :=
+    _root_.Equivalence (LinearlyEquivalent (X := X)) :=
   ⟨LinearlyEquivalent.refl, LinearlyEquivalent.symm, LinearlyEquivalent.trans⟩
 
 /-! ### Linear equivalence through the Picard group -/
@@ -102,7 +102,7 @@ theorem linearlyEquivalent_equivalence :
 `AlgebraicGeometry.Scheme.picardClass` is written over. -/
 theorem stacksIsInvertible_modulesInvertibleSheaf (D : X.IdealSheafData)
     [IsEffectiveCartierDivisor D] :
-    Stacks.SheafOfModules.IsInvertible X.presheaf X.ringCatIsSheaf (modulesInvertibleSheaf D) :=
+    Stacks.SheafOfModules.IsInvertible X.presheaf (AlgebraicGeometry.Scheme.ringCatIsSheaf X) (modulesInvertibleSheaf D) :=
   isTensorInvertible_invertibleSheaf D
 
 /-- **Linear equivalence is equality of classes in `Pic(X)`.** Two effective Cartier divisors are
@@ -111,10 +111,10 @@ group, isomorphism of invertible modules being equality of Picard classes. -/
 theorem linearlyEquivalent_iff_picardClass_eq (D D' : X.IdealSheafData)
     [IsEffectiveCartierDivisor D] [IsEffectiveCartierDivisor D'] :
     LinearlyEquivalent D D' ↔
-      X.picardClass (modulesInvertibleSheaf D) (stacksIsInvertible_modulesInvertibleSheaf D) =
-        X.picardClass (modulesInvertibleSheaf D')
-          (stacksIsInvertible_modulesInvertibleSheaf D') :=
-  (X.picardClass_eq_iff _ _ _ _).symm
+      (AlgebraicGeometry.Scheme.picardClass X (modulesInvertibleSheaf D) (stacksIsInvertible_modulesInvertibleSheaf D)) =
+        (AlgebraicGeometry.Scheme.picardClass X (modulesInvertibleSheaf D')
+          (stacksIsInvertible_modulesInvertibleSheaf D')) :=
+  ((AlgebraicGeometry.Scheme.picardClass_eq_iff X _ _ _ _)).symm
 
 /-! ### The complete linear system -/
 
@@ -152,9 +152,9 @@ exactly when `𝒪_X(E)` and `𝒪_X(D)` have the same class in `Pic(X)`. -/
 theorem mem_completeLinearSystem_iff_picardClass_eq {D E : X.IdealSheafData}
     [IsEffectiveCartierDivisor D] [hE : IsEffectiveCartierDivisor E] :
     E ∈ completeLinearSystem D ↔
-      X.picardClass (modulesInvertibleSheaf E) (stacksIsInvertible_modulesInvertibleSheaf E) =
-        X.picardClass (modulesInvertibleSheaf D)
-          (stacksIsInvertible_modulesInvertibleSheaf D) := by
+      (AlgebraicGeometry.Scheme.picardClass X (modulesInvertibleSheaf E) (stacksIsInvertible_modulesInvertibleSheaf E)) =
+        (AlgebraicGeometry.Scheme.picardClass X (modulesInvertibleSheaf D)
+          (stacksIsInvertible_modulesInvertibleSheaf D)) := by
   rw [mem_completeLinearSystem_iff, linearlyEquivalent_iff_picardClass_eq]
   exact and_iff_right hE
 
@@ -168,10 +168,10 @@ to. -/
 def linearSeriesOfDivisor (k : Type u) [Field k] {X : Scheme.{u}} (f : X ⟶ Spec (.of k))
     [IsProper f] (hdim : topologicalKrullDim X ≤ 1) (D : X.IdealSheafData)
     [IsEffectiveCartierDivisor D] {d r : ℕ}
-    (hd : invertibleCurveDegree k f hdim (modulesInvertibleSheaf D) = (d : ℤ))
-    (V : Submodule k (cohomologyOverField k f (modulesInvertibleSheaf D) 0))
+    (hd : AlgebraicGeometry.invertibleCurveDegree k f hdim (modulesInvertibleSheaf D) = (d : ℤ))
+    (V : Submodule k (AlgebraicGeometry.cohomologyOverField k f (modulesInvertibleSheaf D) 0))
     (hV : Module.finrank k V = r + 1) :
-    LinearSeries k f hdim d r where
+    AlgebraicGeometry.LinearSeries k f hdim d r where
   L := modulesInvertibleSheaf D
   isInvertible := inferInstance
   degree_eq := hd

@@ -74,14 +74,16 @@ readings of the morphism of ringed topoi involved there are *equal*
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 universe u v w
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
-  {X : Type v} [Category.{w} X] (p : X ⥤ BigFppfOver B S hS) (hp : p.IsFiberedInGroupoids)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
+  {X : Type v} [Category.{w} X] (p : X ⥤ BigFppfOver B S hS) (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p))
 
 section Representability
 
@@ -93,14 +95,14 @@ of schemes, carrying an `n`-tuple of global functions on the scheme under `A` su
 `V`, by pulling back the tuple. -/
 theorem exists_represent_affineSpace (x : X) (n : Type u) [Finite n] :
     ∃ (A : Over x) (s : n → Γ((BigFppfOver.toScheme B S hS).obj (p.obj A.left), ⊤)),
-      Smooth (B.inclusion.map (p.map A.hom).left) ∧
+      AlgebraicGeometry.Smooth (B.inclusion.map (p.map A.hom).left) ∧
       ∀ V : Over x, Function.Bijective fun f : V ⟶ A => fun i =>
         ((BigFppfOver.toScheme B S hS).map (p.map f.left)).appTop (s i) := by
   let q := p ⋙ Over.forget (B.obj hS)
   let E := Over.post (X := x) q
   have : E.IsEquivalence := isEquivalence_overPost B S hS p hp x
   let T := q.obj x
-  let Y : Scheme.{u} := B.inclusion.obj T
+  let Y : AlgebraicGeometry.Scheme.{u} := B.inclusion.obj T
   have hY : B.Contains Y := T.property
   have hA : B.Contains 𝔸(n; Y) :=
     Scheme.size_lt_of_locallyOfFiniteType_of_quasiCompact (𝔸(n; Y) ↘ Y) hY
@@ -112,11 +114,11 @@ theorem exists_represent_affineSpace (x : X) (n : Type u) [Finite n] :
   have he : e.hom ≫ (𝔸(n; Y) ↘ Y) = BigFppfOver.str B Y hY (E.obj A) := by
     change B.inclusion.map iA.hom.left ≫ B.inclusion.map L.hom = B.inclusion.map (E.obj A).hom
     rw [← B.inclusion.map_comp, Over.w iA.hom]
-  refine ⟨A, fun i => e.hom.appTop (AffineSpace.coord Y i), ?_, fun V => ?_⟩
+  refine ⟨A, fun i => e.hom.appTop (AlgebraicGeometry.AffineSpace.coord Y i), ?_, fun V => ?_⟩
   · have hc : B.inclusion.map (p.map A.hom).left = e.hom ≫ (𝔸(n; Y) ↘ Y) := he.symm
-    have : Smooth (𝔸(n; Y) ↘ Y) := affineSpace_smooth_over
+    have : AlgebraicGeometry.Smooth (𝔸(n; Y) ↘ Y) := affineSpace_smooth_over
     rw [hc]
-    exact smooth_comp e.hom _
+    exact AlgebraicGeometry.smooth_comp e.hom _
   · exact (bijective_map_coord e he (E.obj V)).comp ⟨E.map_injective, E.map_surjective⟩
 
 end Representability
@@ -157,7 +159,7 @@ This is the presheaf half of **Stacks 07AJ** (b) on the slice, which the source 
 affine line over `U`, and its square by the affine plane, and both lie in `𝒳'/V` because they lie
 over smooth morphisms to `U`. -/
 theorem bijective_whiskerLeft_overPost_structureSheaf
-    (hP : ∀ ⦃a b : X⦄ (f : a ⟶ b), Smooth (B.inclusion.map (p.map f).left) → P b → P a)
+    (hP : ∀ ⦃a b : X⦄ (f : a ⟶ b), AlgebraicGeometry.Smooth (B.inclusion.map (p.map f).left) → P b → P a)
     (V : P.FullSubcategory) (G : (Over (P.ι.obj V))ᵒᵖ ⥤ AddCommGrpCat.{u}) :
     Function.Bijective fun β : (Over.forget (P.ι.obj V)).op ⋙
         ab (associatedRingSheaf B S hS p hp τ hτ).obj ⟶ G =>
@@ -241,7 +243,7 @@ instance hasPointwiseLeftKanExtension_subsite (G : P.FullSubcategoryᵒᵖ ⥤ A
 morphisms**: lower shriek of sheaves of modules along the inclusion agrees with lower shriek of
 the underlying abelian sheaves. -/
 theorem isIso_lowerShriekForgetComparison_subsite
-    (hP : ∀ ⦃a b : X⦄ (f : a ⟶ b), Smooth (B.inclusion.map (p.map f).left) → P b → P a) :
+    (hP : ∀ ⦃a b : X⦄ (f : a ⟶ b), AlgebraicGeometry.Smooth (B.inclusion.map (p.map f).left) → P b → P a) :
     IsIso (lowerShriekForgetComparison P.ι (𝟙 (subsiteRingSheaf B S hS p hp τ hτ P))) :=
   isIso_lowerShriekForgetComparison_of_bijective P.ι (associatedRingSheaf B S hS p hp τ hτ)
     (bijective_whiskerLeft_overPost_structureSheaf B S hS p hp τ hτ P hP)
@@ -253,7 +255,7 @@ underlying abelian sheaf of `M`, naturally in `M`. The isomorphism is the compar
 `AlgebraicGeometry.Stack.subsiteModuleLowerShriek` with the left adjoint of restriction of
 modules. -/
 def subsiteModuleLowerShriekForgetIso
-    (hP : ∀ ⦃a b : X⦄ (f : a ⟶ b), Smooth (B.inclusion.map (p.map f).left) → P b → P a) :
+    (hP : ∀ ⦃a b : X⦄ (f : a ⟶ b), AlgebraicGeometry.Smooth (B.inclusion.map (p.map f).left) → P b → P a) :
     SheafOfModules.toSheaf _ ⋙ P.ι.sheafPullback AddCommGrpCat.{u}
         (subsiteTopology B S hS p τ P) (associatedTopology B S hS p τ) ≅
       subsiteModuleLowerShriek B S hS p hp τ hτ P ⋙ SheafOfModules.toSheaf _ :=
@@ -372,3 +374,4 @@ theorem moduleLowerShriek_spec :
 end FlatFppf
 
 end AlgebraicGeometry.Stack
+end Stacks

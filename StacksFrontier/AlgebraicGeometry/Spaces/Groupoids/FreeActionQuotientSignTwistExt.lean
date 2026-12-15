@@ -26,17 +26,19 @@ case, the global sections of `ℱ ⊗_ℤ ℤ(χ)` being `Ext⁰(ℤ(χ), ℱ)`.
 * [Stacks Project, Tag 0727](https://stacks.math.columbia.edu/tag/0727)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u v
 
 attribute [local instance] HasDerivedCategory.standard
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (G : Type v) [Group G] [Small.{u} G] (B : BigFppfSite.{u}) (S : Scheme.{u})
+variable (G : Type v) [Group G] [Small.{u} G] (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u})
     (hS : B.Contains S) [HasSheafify (BigFppfOver.topology B S hS) (Type u)]
     (V : BigFppfOver B S hS) (a : G →* Aut (underlyingOver B hS V))
     (ha : ActsFreelyOnNonemptyPoints (underlyingOver B hS V) G a) (χ : G →* ℤˣ)
@@ -53,14 +55,15 @@ def freeActionChartExtAddEquiv
     (F : Sheaf (SpacesEtale.topology B S hS (actionQuotientSpace G B S hS V a ha))
       AddCommGrpCat.{u + 1}) (q : ℕ) :
     Abelian.Ext.{u + 1}
-        (characterTwist (freeActionQuotientChart G B S hS V a ha)
+        (CategoryTheory.characterTwist (freeActionQuotientChart G B S hS V a ha)
           (freeActionChartAut G B S hS V a ha) χ
           (SpacesEtale.topology B S hS (actionQuotientSpace G B S hS V a ha))) F q ≃+
       Sheaf.H.{u + 1, u + 1}
-        (characterTwistTensor F.obj (freeActionChartAut G B S hS V a ha) χ
+        (CategoryTheory.characterTwistTensor F.obj (freeActionChartAut G B S hS V a ha) χ
           (SpacesEtale.topology B S hS (actionQuotientSpace G B S hS V a ha))) q :=
   (isTorsorObject_freeActionChartAut G B S hS V a ha).characterTwistExtAddEquiv χ F q
 
 end AlgebraicGeometry.Space
 
 end
+end Stacks

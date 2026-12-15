@@ -39,10 +39,10 @@ theorem derivedCategoryBBounded_of_derivedPushforward
     (hq : ∀ i : ℤ, ((DerivedCategory.homologyFunctor
       (SheafOfModules.{u} (structureSheafRing U.toRingedSpace)) i).obj K).IsQuasicoherent)
     (h : DerivedCategoryB.derivedCategoryBBounded
-      (fun M : SheafOfModules.{u} (structureSheafRing V.toRingedSpace) => M.IsCoherent)
+      (fun M : SheafOfModules.{u} (structureSheafRing V.toRingedSpace) => (Root.SheafOfModules.IsCoherent M))
       ((derivedPushforward c.toLRSHom.toShHom).obj K)) :
     DerivedCategoryB.derivedCategoryBBounded
-      (fun M : SheafOfModules.{u} (structureSheafRing U.toRingedSpace) => M.IsCoherent) K := by
+      (fun M : SheafOfModules.{u} (structureSheafRing U.toRingedSpace) => (Root.SheafOfModules.IsCoherent M)) K := by
   have : IsLocallyNoetherian U := isLocallyNoetherian_of_isClosedImmersion c
   obtain ⟨⟨⟨a, ha⟩, ⟨b, hb⟩⟩, hc⟩ := h
   have hz : ∀ i, IsZero ((DerivedCategory.homologyFunctor

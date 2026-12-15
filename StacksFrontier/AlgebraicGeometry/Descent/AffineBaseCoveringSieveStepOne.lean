@@ -36,15 +36,17 @@ and their coproduct is an object of the site.
 * [Stacks Project, Tag 01UA](https://stacks.math.columbia.edu/tag/01UA)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open Cardinal CategoryTheory CategoryTheory.Limits
+open _root_.Cardinal _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-! ### The restriction step, with no hypothesis on the base -/
 
@@ -54,7 +56,7 @@ site. If the base change of `f` along `yoneda.map u ≫ h` is representable with
 are an object `W` of the site, a morphism `pr : W ⟶ V` with `P` and a morphism
 `k : yoneda.obj W ⟶ X ×[Y] yoneda.obj a` making `yoneda.obj W` the base change of
 `X ×[Y] yoneda.obj a ⟶ yoneda.obj a` along `yoneda.map u`. -/
-theorem exists_isPullback_restrict_of_presheaf {P : MorphismProperty Scheme.{u}}
+theorem exists_isPullback_restrict_of_presheaf {P : MorphismProperty AlgebraicGeometry.Scheme.{u}}
     {X Y : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (f : X ⟶ Y)
     {a : BigFppfOver B S hS} (h : yoneda.obj a ⟶ Y)
     {V : BigFppfOver B S hS} (u : V ⟶ a)
@@ -64,7 +66,7 @@ theorem exists_isPullback_restrict_of_presheaf {P : MorphismProperty Scheme.{u}}
       IsPullback k (yoneda.map pr) (pullback.snd f h) (yoneda.map u) ∧
         P ((BigFppfOver.toScheme B S hS).map pr) := by
   have _ : (pullback f (yoneda.map u ≫ h)).IsRepresentable :=
-    Functor.isRepresentable_of_relativelyRepresentable_of_target_isRepresentable
+    CategoryTheory.Functor.isRepresentable_of_relativelyRepresentable_of_target_isRepresentable
       (pullback.snd f (yoneda.map u ≫ h)) hH.rep
   set e := (pullback f (yoneda.map u ≫ h)).reprW with he
   have hmap : yoneda.map (yoneda.preimage (e.hom ≫ pullback.snd f (yoneda.map u ≫ h))) =
@@ -88,18 +90,18 @@ theorem exists_isPullback_restrict_of_presheaf {P : MorphismProperty Scheme.{u}}
 point of the base of a covering sieve of the big fppf site of `S` there passes an arrow of the
 sieve whose source is affine and whose underlying morphism of schemes is flat and locally of
 finite presentation. -/
-theorem _root_.AlgebraicGeometry.BigFppfOver.exists_affine_mem_of_mem_topology
-    (B : BigFppfSite.{u}) (S : Scheme.{u})
+theorem _root_.Stacks.AlgebraicGeometry.BigFppfOver.exists_affine_mem_of_mem_topology
+    (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u})
     (hS : B.Contains S) {a : BigFppfOver B S hS} {T : Sieve a}
     (hT : T ∈ BigFppfOver.topology B S hS a) (x : (BigFppfOver.toScheme B S hS).obj a) :
     ∃ (V : BigFppfOver B S hS) (v : V ⟶ a),
-      IsAffine ((BigFppfOver.toScheme B S hS).obj V) ∧ T v ∧
-        Flat ((BigFppfOver.toScheme B S hS).map v) ∧
-        LocallyOfFinitePresentation ((BigFppfOver.toScheme B S hS).map v) ∧
+      AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj V) ∧ T v ∧
+        AlgebraicGeometry.Flat ((BigFppfOver.toScheme B S hS).map v) ∧
+        AlgebraicGeometry.LocallyOfFinitePresentation ((BigFppfOver.toScheme B S hS).map v) ∧
         x ∈ Set.range ((BigFppfOver.toScheme B S hS).map v).base := by
   obtain ⟨c, q, hqT, hqf, hqp, y, hy⟩ := BigFppfOver.exists_mem_of_mem_topology B S hS hT x
   have hytop : y ∈ (⊤ : ((BigFppfOver.toScheme B S hS).obj c).Opens) := trivial
-  rw [← iSup_affineOpens_eq_top] at hytop
+  rw [← AlgebraicGeometry.iSup_affineOpens_eq_top] at hytop
   obtain ⟨Uo, hUo⟩ := TopologicalSpace.Opens.mem_iSup.1 hytop
   obtain ⟨V, u, hu, hurange, hVaff⟩ := BigFppfOver.exists_affineOpen_restrict B S hS c Uo
   have _ := hu
@@ -111,26 +113,26 @@ theorem _root_.AlgebraicGeometry.BigFppfOver.exists_affine_mem_of_mem_topology
   · have hyu : y ∈ Set.range ((BigFppfOver.toScheme B S hS).map u).base := by
       rw [hurange]; exact hUo
     obtain ⟨z, hz⟩ := hyu
-    exact ⟨z, by rw [Functor.map_comp, Scheme.Hom.comp_apply, hz, hy]⟩
+    exact ⟨z, by rw [Functor.map_comp, AlgebraicGeometry.Scheme.Hom.comp_apply, hz, hy]⟩
 
 /-- **Step 1 of Descent, Lemma 02W3 for the covering sieves, over an affine base.** The body of
 `AlgebraicGeometry.Space.IsEffectiveDescentAlongCoveringSieve` over an affine base object
 follows from the same statement with the covering sieve replaced by a *single* morphism `p`
 which is surjective, flat, locally of finite presentation and quasi-compact and whose source is
 affine. -/
-theorem coveringSieveBody_affineBase_of_affineFlatSource {P : MorphismProperty Scheme.{u}}
-    [IsZariskiLocalAtTarget P]
-    [P.DescendsAlong (@Surjective ⊓ @Flat ⊓ @LocallyOfFinitePresentation)]
+theorem coveringSieveBody_affineBase_of_affineFlatSource {P : MorphismProperty AlgebraicGeometry.Scheme.{u}}
+    [AlgebraicGeometry.IsZariskiLocalAtTarget P]
+    [P.DescendsAlong (@AlgebraicGeometry.Surjective ⊓ @AlgebraicGeometry.Flat ⊓ @AlgebraicGeometry.LocallyOfFinitePresentation)]
     (H : ∀ ⦃X Y : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u⦄ (f : X ⟶ Y),
       Presheaf.IsSheaf (BigFppfOver.topology B S hS) X →
       Presheaf.IsSheaf (BigFppfOver.topology B S hS) Y →
       ∀ ⦃a c : BigFppfOver B S hS⦄ (h : yoneda.obj a ⟶ Y) (p : c ⟶ a),
-        IsAffine ((BigFppfOver.toScheme B S hS).obj a) →
-        IsAffine ((BigFppfOver.toScheme B S hS).obj c) →
-        Surjective ((BigFppfOver.toScheme B S hS).map p) →
-        Flat ((BigFppfOver.toScheme B S hS).map p) →
-        LocallyOfFinitePresentation ((BigFppfOver.toScheme B S hS).map p) →
-        QuasiCompact ((BigFppfOver.toScheme B S hS).map p) →
+        AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj a) →
+        AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj c) →
+        AlgebraicGeometry.Surjective ((BigFppfOver.toScheme B S hS).map p) →
+        AlgebraicGeometry.Flat ((BigFppfOver.toScheme B S hS).map p) →
+        AlgebraicGeometry.LocallyOfFinitePresentation ((BigFppfOver.toScheme B S hS).map p) →
+        AlgebraicGeometry.QuasiCompact ((BigFppfOver.toScheme B S hS).map p) →
         (P.inverseImage (BigFppfOver.toScheme B S hS)).presheaf
           (pullback.snd f (yoneda.map p ≫ h)) →
         (P.inverseImage (BigFppfOver.toScheme B S hS)).presheaf (pullback.snd f h)) :
@@ -138,7 +140,7 @@ theorem coveringSieveBody_affineBase_of_affineFlatSource {P : MorphismProperty S
       Presheaf.IsSheaf (BigFppfOver.topology B S hS) X →
       Presheaf.IsSheaf (BigFppfOver.topology B S hS) Y →
       ∀ ⦃a : BigFppfOver B S hS⦄ (h : yoneda.obj a ⟶ Y) (T : Sieve a),
-        IsAffine ((BigFppfOver.toScheme B S hS).obj a) →
+        AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj a) →
         T ∈ BigFppfOver.topology B S hS a →
         (∀ ⦃b : BigFppfOver B S hS⦄ (q : b ⟶ a), T q →
           (P.inverseImage (BigFppfOver.toScheme B S hS)).presheaf
@@ -147,10 +149,10 @@ theorem coveringSieveBody_affineBase_of_affineFlatSource {P : MorphismProperty S
   classical
   intro X Y f hX hY a h T ha hTmem hall
   have _ := ha
-  have _hfls : IsZariskiLocalAtSource (@Flat.{u}) :=
-    HasRingHomProperty.instIsZariskiLocalAtSource (Q := RingHom.Flat)
-  have _hfps : IsZariskiLocalAtSource (@LocallyOfFinitePresentation.{u}) :=
-    HasRingHomProperty.instIsZariskiLocalAtSource (Q := RingHom.FinitePresentation)
+  have _hfls : AlgebraicGeometry.IsZariskiLocalAtSource (@AlgebraicGeometry.Flat.{u}) :=
+    AlgebraicGeometry.HasRingHomProperty.instIsZariskiLocalAtSource (Q := RingHom.Flat)
+  have _hfps : AlgebraicGeometry.IsZariskiLocalAtSource (@AlgebraicGeometry.LocallyOfFinitePresentation.{u}) :=
+    AlgebraicGeometry.HasRingHomProperty.instIsZariskiLocalAtSource (Q := RingHom.FinitePresentation)
   choose V v hVaff hvT hvflat hvlfp hvmem using
     fun x => BigFppfOver.exists_affine_mem_of_mem_topology B S hS hTmem x
   have hopen : ∀ x, IsOpen (Set.range ((BigFppfOver.toScheme B S hS).map (v x)).base) := by
@@ -163,13 +165,13 @@ theorem coveringSieveBody_affineBase_of_affineFlatSource {P : MorphismProperty S
     fun x _ => Set.mem_iUnion.2 ⟨x, hvmem x⟩
   obtain ⟨t, ht⟩ := (CompactSpace.isCompact_univ
     (X := ((BigFppfOver.toScheme B S hS).obj a))).elim_finite_subcover _ hopen hsub
-  have _ : ∀ x : {x // x ∈ t}, IsAffine ((BigFppfOver.toScheme B S hS).obj (V x.val)) :=
+  have _ : ∀ x : {x // x ∈ t}, AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj (V x.val)) :=
     fun x => hVaff x.val
   obtain ⟨c, inj, e, he, hdesc⟩ :=
     BigFppfOver.exists_coproduct_of_mk_le_aleph0 (σ := {x // x ∈ t})
       Cardinal.mk_le_aleph0 (fun x => V x.val)
   obtain ⟨p, hp⟩ := hdesc (fun x => v x.val)
-  have hcaff : IsAffine ((BigFppfOver.toScheme B S hS).obj c) := IsAffine.of_isIso e.inv
+  have hcaff : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj c) := AlgebraicGeometry.IsAffine.of_isIso e.inv
   have _ := hcaff
   have key : e.hom ≫ (BigFppfOver.toScheme B S hS).map p =
       Sigma.desc fun x : {x // x ∈ t} => (BigFppfOver.toScheme B S hS).map (v x.val) := by
@@ -190,37 +192,37 @@ theorem coveringSieveBody_affineBase_of_affineFlatSource {P : MorphismProperty S
           e.inv.base y :=
       ⟨_, (AlgebraicGeometry.sigmaMk _).apply_symm_apply _⟩
     refine ⟨x, w, ?_⟩
-    rw [← he x, Scheme.Hom.comp_apply, ← AlgebraicGeometry.sigmaMk_mk, hxy,
-      ← Scheme.Hom.comp_apply, e.inv_hom_id]
+    rw [← he x, AlgebraicGeometry.Scheme.Hom.comp_apply, ← AlgebraicGeometry.sigmaMk_mk, hxy,
+      ← AlgebraicGeometry.Scheme.Hom.comp_apply, e.inv_hom_id]
     rfl
-  have hpsurj : Surjective ((BigFppfOver.toScheme B S hS).map p) := by
-    have _ : MorphismProperty.RespectsIso (@Surjective.{u}) :=
+  have hpsurj : AlgebraicGeometry.Surjective ((BigFppfOver.toScheme B S hS).map p) := by
+    have _ : MorphismProperty.RespectsIso (@AlgebraicGeometry.Surjective.{u}) :=
       MorphismProperty.IsStableUnderBaseChange.respectsIso
-    have hsurj : Surjective (Sigma.desc fun x : {x // x ∈ t} =>
+    have hsurj : AlgebraicGeometry.Surjective (Sigma.desc fun x : {x // x ∈ t} =>
         (BigFppfOver.toScheme B S hS).map (v x.val)) := by
-      refine Surjective.sigmaDesc_of_union_range_eq_univ (Set.eq_univ_of_univ_subset ?_)
+      refine AlgebraicGeometry.Surjective.sigmaDesc_of_union_range_eq_univ (Set.eq_univ_of_univ_subset ?_)
       refine ht.trans (Set.iUnion₂_subset fun x hx => ?_)
       exact Set.subset_iUnion_of_subset ⟨x, hx⟩ (le_refl _)
     rw [← key] at hsurj
-    exact (MorphismProperty.cancel_left_of_respectsIso (P := @Surjective.{u}) e.hom _).mp hsurj
-  have hpflat : Flat ((BigFppfOver.toScheme B S hS).map p) := by
-    have _ : MorphismProperty.RespectsIso (@Flat.{u}) :=
+    exact (MorphismProperty.cancel_left_of_respectsIso (P := @AlgebraicGeometry.Surjective.{u}) e.hom _).mp hsurj
+  have hpflat : AlgebraicGeometry.Flat ((BigFppfOver.toScheme B S hS).map p) := by
+    have _ : MorphismProperty.RespectsIso (@AlgebraicGeometry.Flat.{u}) :=
       MorphismProperty.IsStableUnderBaseChange.respectsIso
-    have hfl : Flat (Sigma.desc fun x : {x // x ∈ t} =>
+    have hfl : AlgebraicGeometry.Flat (Sigma.desc fun x : {x // x ∈ t} =>
         (BigFppfOver.toScheme B S hS).map (v x.val)) :=
-      IsZariskiLocalAtSource.sigmaDesc fun x => hvflat x.val
+      AlgebraicGeometry.IsZariskiLocalAtSource.sigmaDesc fun x => hvflat x.val
     rw [← key] at hfl
-    exact (MorphismProperty.cancel_left_of_respectsIso (P := @Flat.{u}) e.hom _).mp hfl
-  have hplfp : LocallyOfFinitePresentation ((BigFppfOver.toScheme B S hS).map p) := by
-    have _ : MorphismProperty.RespectsIso (@LocallyOfFinitePresentation.{u}) :=
+    exact (MorphismProperty.cancel_left_of_respectsIso (P := @AlgebraicGeometry.Flat.{u}) e.hom _).mp hfl
+  have hplfp : AlgebraicGeometry.LocallyOfFinitePresentation ((BigFppfOver.toScheme B S hS).map p) := by
+    have _ : MorphismProperty.RespectsIso (@AlgebraicGeometry.LocallyOfFinitePresentation.{u}) :=
       MorphismProperty.IsStableUnderBaseChange.respectsIso
-    have hfp : LocallyOfFinitePresentation (Sigma.desc fun x : {x // x ∈ t} =>
+    have hfp : AlgebraicGeometry.LocallyOfFinitePresentation (Sigma.desc fun x : {x // x ∈ t} =>
         (BigFppfOver.toScheme B S hS).map (v x.val)) :=
-      IsZariskiLocalAtSource.sigmaDesc fun x => hvlfp x.val
+      AlgebraicGeometry.IsZariskiLocalAtSource.sigmaDesc fun x => hvlfp x.val
     rw [← key] at hfp
     exact (MorphismProperty.cancel_left_of_respectsIso
-      (P := @LocallyOfFinitePresentation.{u}) e.hom _).mp hfp
-  have hpqc : QuasiCompact ((BigFppfOver.toScheme B S hS).map p) := by
+      (P := @AlgebraicGeometry.LocallyOfFinitePresentation.{u}) e.hom _).mp hfp
+  have hpqc : AlgebraicGeometry.QuasiCompact ((BigFppfOver.toScheme B S hS).map p) := by
     have _ : _root_.AlgebraicGeometry.IsAffineHom
       ((BigFppfOver.toScheme B S hS).map p) := inferInstance
     infer_instance
@@ -244,14 +246,14 @@ theorem coveringSieveBody_affineBase_of_affineFlatSource {P : MorphismProperty S
   have hI : #{x // x ∈ t} < B.cutoff :=
     Cardinal.mk_le_aleph0.trans_lt B.aleph0_lt_cutoff
   have hμ : (Finset.univ.sup fun x : {x // x ∈ t} =>
-      ((BigFppfOver.toScheme B S hS).obj (W x)).size) < B.cutoff := by
+      (AlgebraicGeometry.Scheme.size ((BigFppfOver.toScheme B S hS).obj (W x)))) < B.cutoff := by
     refine (Finset.sup_lt_iff ?_).2 fun x _ => (W x).left.property
     exact lt_of_le_of_lt bot_le B.aleph0_lt_cutoff
-  have hWμ : ∀ x, ((BigFppfOver.toScheme B S hS).obj (W x)).size ≤
+  have hWμ : ∀ x, (AlgebraicGeometry.Scheme.size ((BigFppfOver.toScheme B S hS).obj (W x))) ≤
       Finset.univ.sup fun x : {x // x ∈ t} =>
-        ((BigFppfOver.toScheme B S hS).obj (W x)).size :=
+        (AlgebraicGeometry.Scheme.size ((BigFppfOver.toScheme B S hS).obj (W x))) :=
     fun x => Finset.le_sup
-      (f := fun x : {x // x ∈ t} => ((BigFppfOver.toScheme B S hS).obj (W x)).size)
+      (f := fun x : {x // x ∈ t} => (AlgebraicGeometry.Scheme.size ((BigFppfOver.toScheme B S hS).obj (W x))))
       (Finset.mem_univ x)
   have hrep : (pullback f (yoneda.map p ≫ h)).IsRepresentable :=
     isRepresentable_of_zariskiCover_of_size_le B S hS hFsheaf hI hμ W hWμ k
@@ -277,3 +279,4 @@ theorem coveringSieveBody_affineBase_of_affineFlatSource {P : MorphismProperty S
 end AlgebraicGeometry.Space
 
 end
+end Stacks

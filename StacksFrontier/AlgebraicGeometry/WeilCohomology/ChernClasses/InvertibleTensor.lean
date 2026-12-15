@@ -54,12 +54,12 @@ theorem isInvertible_tensorObjRingedSpace {X : Scheme.{u}} (L N : X.Modules)
     (hL : AlgebraicGeometry.SheafOfModules.IsInvertible X.presheaf X.ringCatSheaf.property L)
     (hN : AlgebraicGeometry.SheafOfModules.IsInvertible X.presheaf X.ringCatSheaf.property N) :
     AlgebraicGeometry.SheafOfModules.IsInvertible X.presheaf X.ringCatSheaf.property
-      (Scheme.Modules.tensorObjRingedSpace X L N) := by
+      (AlgebraicGeometry.Scheme.Modules.tensorObjRingedSpace X L N) := by
   have key := Stacks.InvertiblePullback.stacksIsInvertible_iff_algebraicGeometryIsInvertible
-    X.presheaf X.ringCatIsSheaf
+    X.presheaf (AlgebraicGeometry.Scheme.ringCatIsSheaf X)
   have := (key L).mpr hL
   have := (key N).mpr hN
-  exact (key _).mp (Stacks.SheafOfModules.isInvertible_tensorSheaf X.presheaf X.ringCatIsSheaf L N)
+  exact (key _).mp (Stacks.SheafOfModules.isInvertible_tensorSheaf X.presheaf (AlgebraicGeometry.Scheme.ringCatIsSheaf X) L N)
 
 /-- **Stacks Tag 01CX, addition in `Pic(X)` is the tensor product**, at the spelling of the
 tensor product that `K₀(Vect(X))` multiplies with. -/
@@ -69,10 +69,10 @@ theorem picardClassOf_tensorObjRingedSpace {X : Scheme.{u}} (L N : X.Modules)
     (hL : AlgebraicGeometry.SheafOfModules.IsInvertible X.presheaf X.ringCatSheaf.property L)
     (hN : AlgebraicGeometry.SheafOfModules.IsInvertible X.presheaf X.ringCatSheaf.property N)
     (hLN : AlgebraicGeometry.SheafOfModules.IsInvertible X.presheaf X.ringCatSheaf.property
-      (Scheme.Modules.tensorObjRingedSpace X L N)) :
-    picardClassOf X (Scheme.Modules.tensorObjRingedSpace X L N) hLN =
+      (AlgebraicGeometry.Scheme.Modules.tensorObjRingedSpace X L N)) :
+    picardClassOf X (AlgebraicGeometry.Scheme.Modules.tensorObjRingedSpace X L N) hLN =
       picardClassOf X L hL + picardClassOf X N hN :=
-  (X.picardClass_tensorSheaf L N _ _ _).symm
+  ((AlgebraicGeometry.Scheme.picardClass_tensorSheaf X L N _ _ _)).symm
 
 /-- **The first Chern class of a tensor product of invertible modules is the sum of the first
 Chern classes**, `c₁^A` being additive on `Pic(X)` and addition there being the tensor product.
@@ -85,9 +85,9 @@ theorem c₁_picardClassOf_tensorObjRingedSpace {C : Type w} [Category.{v₁} C]
     (hN : AlgebraicGeometry.SheafOfModules.IsInvertible (S.obj X).presheaf
       (S.obj X).ringCatSheaf.property N)
     (hLN : AlgebraicGeometry.SheafOfModules.IsInvertible (S.obj X).presheaf
-      (S.obj X).ringCatSheaf.property (Scheme.Modules.tensorObjRingedSpace (S.obj X) L N)) :
+      (S.obj X).ringCatSheaf.property (AlgebraicGeometry.Scheme.Modules.tensorObjRingedSpace (S.obj X) L N)) :
     𝔄.c₁ X (picardClassOf (S.obj X)
-        (Scheme.Modules.tensorObjRingedSpace (S.obj X) L N) hLN) =
+        (AlgebraicGeometry.Scheme.Modules.tensorObjRingedSpace (S.obj X) L N) hLN) =
       𝔄.c₁ X (picardClassOf (S.obj X) L hL) + 𝔄.c₁ X (picardClassOf (S.obj X) N hN) := by
   rw [picardClassOf_tensorObjRingedSpace L N hL hN hLN, map_add]
 
@@ -97,7 +97,7 @@ theorem picardClassOf_unit {X : Scheme.{u}}
     (h : AlgebraicGeometry.SheafOfModules.IsInvertible X.presheaf X.ringCatSheaf.property
       (SheafOfModules.unit X.ringCatSheaf)) :
     picardClassOf X (SheafOfModules.unit X.ringCatSheaf) h = 0 :=
-  Stacks.SheafOfModules.picardClass_zero X.presheaf X.ringCatIsSheaf
+  Stacks.SheafOfModules.picardClass_zero X.presheaf (AlgebraicGeometry.Scheme.ringCatIsSheaf X)
 
 end Stacks.WeilCohomology
 

@@ -76,15 +76,17 @@ of definition are then reached because each contains a power of `I`.
 * [Stacks Project, Tag 0GDB](https://stacks.math.columbia.edu/tag/0GDB)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-- A point of a presheaf in the image of a morphism is the image of a point of the source,
 realised on field-valued representatives: a field-valued representative of the point is
@@ -106,6 +108,7 @@ theorem exists_fieldValuedPoint_of_class_mem_range
 end AlgebraicGeometry.Space
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- The residue field of a point of a scheme locally of finite type over a field is
 essentially of finite type over that field: the composite `Spec κ(v) ⟶ V ⟶ Spec K` factors
@@ -113,34 +116,35 @@ through `Spec κ(b v)`, whose ring map is of finite type because a point of the 
 field is a closed immersion, and whose second factor is essentially of finite type because the
 stalk map of a morphism locally of finite type is. -/
 theorem essFiniteType_preimage_residueField
-    (K : Type u) [Field K] {V : Scheme.{u}}
-    (b : V ⟶ Spec (.of K)) [LocallyOfFiniteType b] (v : V) :
-    (Spec.preimage (V.fromSpecResidueField v ≫ b)).hom.EssFiniteType := by
+    (K : Type u) [Field K] {V : AlgebraicGeometry.Scheme.{u}}
+    (b : V ⟶ AlgebraicGeometry.Spec (.of K)) [AlgebraicGeometry.LocallyOfFiniteType b] (v : V) :
+    (AlgebraicGeometry.Spec.preimage (V.fromSpecResidueField v ≫ b)).hom.EssFiniteType := by
   rw [← b.SpecMap_residueFieldMap_fromSpecResidueField v,
-    Spec.preimage_comp, Spec.preimage_map]
+    AlgebraicGeometry.Spec.preimage_comp, AlgebraicGeometry.Spec.preimage_map]
   apply RingHom.EssFiniteType.comp
-  · have : IsClosedImmersion ((Spec (.of K)).fromSpecResidueField (b v)) :=
-      isClosed_singleton_iff_isClosedImmersion.mp (isClosed_discrete _)
-    have hft : LocallyOfFiniteType
-        (Spec.map (Spec.preimage ((Spec (.of K)).fromSpecResidueField (b v)))) := by
-      rw [Spec.map_preimage]
+  · have : AlgebraicGeometry.IsClosedImmersion ((AlgebraicGeometry.Spec (.of K)).fromSpecResidueField (b v)) :=
+      AlgebraicGeometry.isClosed_singleton_iff_isClosedImmersion.mp (isClosed_discrete _)
+    have hft : AlgebraicGeometry.LocallyOfFiniteType
+        (AlgebraicGeometry.Spec.map (AlgebraicGeometry.Spec.preimage ((AlgebraicGeometry.Spec (.of K)).fromSpecResidueField (b v)))) := by
+      rw [AlgebraicGeometry.Spec.map_preimage]
       infer_instance
-    exact (HasRingHomProperty.Spec_iff.mp hft).essFiniteType
-  · exact RingHom.EssFiniteType.residueFieldMap (LocallyOfFiniteType.stalkMap b v)
+    exact (AlgebraicGeometry.HasRingHomProperty.Spec_iff.mp hft).essFiniteType
+  · exact RingHom.EssFiniteType.residueFieldMap (AlgebraicGeometry.LocallyOfFiniteType.stalkMap b v)
 
 end AlgebraicGeometry
 
 namespace AlgebraicGeometry.FormalSpace
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-- The ordinary spectrum of a topological ring carrying a quotient system over `S` and an
 adic complete topology belongs to the site: the quotient system bounds the cardinality of the
 ring by `AlgebraicGeometry.FormalSpace.mk_lt_cutoff_of_quotientSystem`. -/
 theorem contains_spec_of_quotientSystem {A : Type u} [CommRing A] [TopologicalSpace A]
     [IsTopologicalRing A] {I : Ideal A} (h : IsAdic I) (hc : IsAdicComplete I A)
-    (D : QuotientSystem B S hS A) : B.Contains (Spec (.of A)) := by
-  change (Spec (.of A)).size < B.cutoff
+    (D : QuotientSystem B S hS A) : B.Contains (AlgebraicGeometry.Spec (.of A)) := by
+  change (AlgebraicGeometry.Scheme.size (AlgebraicGeometry.Spec (.of A))) < B.cutoff
   rw [Scheme.size_Spec]
   exact max_lt B.aleph0_lt_cutoff (mk_lt_cutoff_of_quotientSystem h hc D)
 
@@ -175,11 +179,11 @@ theorem isLocalRing_quotient_of_isWeakIdealOfDefinition [IsLocalRing R] {I : Ide
 subscheme has its whole image there: the preimage of the open subscheme is an open containing
 the closed point, hence the whole spectrum. -/
 theorem range_subset_of_closedPoint_mem {A : Type u} [CommRing A] [IsLocalRing A]
-    {X : Scheme.{u}} (f : Spec (.of A) ⟶ X) (U : X.Opens)
+    {X : AlgebraicGeometry.Scheme.{u}} (f : AlgebraicGeometry.Spec (.of A) ⟶ X) (U : X.Opens)
     (hx : f (IsLocalRing.closedPoint A) ∈ U) :
-    Set.range f ⊆ Set.range (Scheme.Opens.ι U) := by
+    Set.range f ⊆ Set.range (AlgebraicGeometry.Scheme.Opens.ι U) := by
   rintro x ⟨y, rfl⟩
-  exact ⟨⟨f y, (Scheme.preimage_eq_top_of_closedPoint_mem f hx ▸ trivial : y ∈ f ⁻¹ᵁ U)⟩, rfl⟩
+  exact ⟨⟨f y, (AlgebraicGeometry.Scheme.preimage_eq_top_of_closedPoint_mem f hx ▸ trivial : y ∈ f ⁻¹ᵁ U)⟩, rfl⟩
 
 /-- A family of ring maps into the quotients of an adically complete ring by the positive
 powers of the defining ideal, compatible with the transition maps, comes from a single ring
@@ -208,14 +212,14 @@ theorem overS_closedPoint_eq (D : QuotientSystem B S hS R)
       (D.overS J) (IsLocalRing.closedPoint (R ⧸ J.val)) := by
   have : IsLocalHom (Ideal.Quotient.factor h) :=
     IsLocalHom.of_surjective _ (Ideal.Quotient.factor_surjective h)
-  have hpt : Spec.map (CommRingCat.ofHom (Ideal.Quotient.factor h))
+  have hpt : AlgebraicGeometry.Spec.map (CommRingCat.ofHom (Ideal.Quotient.factor h))
       (IsLocalRing.closedPoint (R ⧸ M.val)) = IsLocalRing.closedPoint (R ⧸ J.val) :=
     AlgebraicGeometry.Spec_closedPoint
   calc (D.overS M) (IsLocalRing.closedPoint (R ⧸ M.val))
-      = (Spec.map (CommRingCat.ofHom (Ideal.Quotient.factor h)) ≫ D.overS J)
+      = (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (Ideal.Quotient.factor h)) ≫ D.overS J)
           (IsLocalRing.closedPoint (R ⧸ M.val)) := by rw [D.compatible J M h]
     _ = (D.overS J) (IsLocalRing.closedPoint (R ⧸ J.val)) := by
-        change (D.overS J) (Spec.map (CommRingCat.ofHom (Ideal.Quotient.factor h))
+        change (D.overS J) (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (Ideal.Quotient.factor h))
           (IsLocalRing.closedPoint (R ⧸ M.val))) = _
         rw [hpt]
 
@@ -234,9 +238,9 @@ powers of `I`. -/
 @[sga "3 XI 3.3" "partial", sga "3 XV 1.4" "Surjectivity of (∗)"]
 theorem exists_specHom_compatible_overS [IsLocalRing R] {I : Ideal R} (hadic : IsAdic I)
     (hI : I.IsPrime) (hcomplete : IsAdicComplete I R) (D : QuotientSystem B S hS R) :
-    ∃ q : Spec (.of R) ⟶ S,
+    ∃ q : AlgebraicGeometry.Spec (.of R) ⟶ S,
       ∀ J : { I : Ideal R // TopologicalRing.IsWeakIdealOfDefinition I },
-        Spec.map (CommRingCat.ofHom (Ideal.Quotient.mk J.val)) ≫ q = D.overS J := by
+        AlgebraicGeometry.Spec.map (CommRingCat.ofHom (Ideal.Quotient.mk J.val)) ≫ q = D.overS J := by
   have := hcomplete
   have hloc : ∀ J : { K : Ideal R // TopologicalRing.IsWeakIdealOfDefinition K },
       IsLocalRing (R ⧸ J.val) :=
@@ -258,21 +262,21 @@ theorem exists_specHom_compatible_overS [IsLocalRing R] {I : Ideal R} (hadic : I
     rw [← overS_closedPoint_eq D (hJI J)]
     exact hsW
   obtain ⟨g, hg⟩ : ∃ g : ∀ J : { K : Ideal R // TopologicalRing.IsWeakIdealOfDefinition K },
-      Spec (.of (R ⧸ J.val)) ⟶ W.toScheme, ∀ J, g J ≫ Scheme.Opens.ι W = D.overS J :=
-    ⟨fun J => IsOpenImmersion.lift (Scheme.Opens.ι W) (D.overS J)
+      AlgebraicGeometry.Spec (.of (R ⧸ J.val)) ⟶ W.toScheme, ∀ J, g J ≫ AlgebraicGeometry.Scheme.Opens.ι W = D.overS J :=
+    ⟨fun J => AlgebraicGeometry.IsOpenImmersion.lift (AlgebraicGeometry.Scheme.Opens.ι W) (D.overS J)
         (range_subset_of_closedPoint_mem (D.overS J) W (hmemW J)),
-      fun J => IsOpenImmersion.lift_fac _ _ _⟩
+      fun J => AlgebraicGeometry.IsOpenImmersion.lift_fac _ _ _⟩
   obtain ⟨φ, hφ0⟩ : ∃ φ : ∀ J : { K : Ideal R // TopologicalRing.IsWeakIdealOfDefinition K },
       Γ(S, W) ⟶ CommRingCat.of (R ⧸ J.val),
-      ∀ J, Spec.map (φ J) = g J ≫ hWaff.isoSpec.hom :=
-    ⟨fun J => Spec.preimage (g J ≫ hWaff.isoSpec.hom), fun J => Spec.map_preimage _⟩
+      ∀ J, AlgebraicGeometry.Spec.map (φ J) = g J ≫ hWaff.isoSpec.hom :=
+    ⟨fun J => AlgebraicGeometry.Spec.preimage (g J ≫ hWaff.isoSpec.hom), fun J => AlgebraicGeometry.Spec.map_preimage _⟩
   have hφ : ∀ (J L : { K : Ideal R // TopologicalRing.IsWeakIdealOfDefinition K })
       (h : J.val ≤ L.val), φ L = φ J ≫ CommRingCat.ofHom (Ideal.Quotient.factor h) := by
     intro J L h
-    have hgcomp : Spec.map (CommRingCat.ofHom (Ideal.Quotient.factor h)) ≫ g J = g L :=
-      (cancel_mono (Scheme.Opens.ι W)).1 (by rw [Category.assoc, hg J, hg L, D.compatible J L h])
-    apply Spec.map_injective
-    rw [Spec.map_comp, hφ0 L, hφ0 J, ← Category.assoc, hgcomp]
+    have hgcomp : AlgebraicGeometry.Spec.map (CommRingCat.ofHom (Ideal.Quotient.factor h)) ≫ g J = g L :=
+      (cancel_mono (AlgebraicGeometry.Scheme.Opens.ι W)).1 (by rw [Category.assoc, hg J, hg L, D.compatible J L h])
+    apply AlgebraicGeometry.Spec.map_injective
+    rw [AlgebraicGeometry.Spec.map_comp, hφ0 L, hφ0 J, ← Category.assoc, hgcomp]
   -- the powers of `I` and the lift supplied by adic completeness
   have hIpow : ∀ n : ℕ, TopologicalRing.IsWeakIdealOfDefinition (I ^ (n + 1)) :=
     fun n => isWeakIdealOfDefinition_pow_of_isAdic hadic (Nat.succ_ne_zero n)
@@ -294,13 +298,13 @@ theorem exists_specHom_compatible_overS [IsLocalRing R] {I : Ideal R} (hadic : I
     apply CommRingCat.hom_ext
     rw [CommRingCat.hom_comp, CommRingCat.hom_ofHom L, h2, ← hL n, ← RingHom.comp_assoc,
       Ideal.Quotient.factor_comp_mk, CommRingCat.hom_ofHom]
-  refine ⟨Spec.map ψ ≫ hWaff.isoSpec.inv ≫ Scheme.Opens.ι W, fun J => ?_⟩
-  calc Spec.map (CommRingCat.ofHom (Ideal.Quotient.mk J.val)) ≫
-        (Spec.map ψ ≫ hWaff.isoSpec.inv ≫ Scheme.Opens.ι W)
-      = Spec.map (ψ ≫ CommRingCat.ofHom (Ideal.Quotient.mk J.val)) ≫
-          (hWaff.isoSpec.inv ≫ Scheme.Opens.ι W) := by
-        rw [Spec.map_comp, Category.assoc]
-    _ = (g J ≫ hWaff.isoSpec.hom) ≫ (hWaff.isoSpec.inv ≫ Scheme.Opens.ι W) := by
+  refine ⟨AlgebraicGeometry.Spec.map ψ ≫ hWaff.isoSpec.inv ≫ AlgebraicGeometry.Scheme.Opens.ι W, fun J => ?_⟩
+  calc AlgebraicGeometry.Spec.map (CommRingCat.ofHom (Ideal.Quotient.mk J.val)) ≫
+        (AlgebraicGeometry.Spec.map ψ ≫ hWaff.isoSpec.inv ≫ AlgebraicGeometry.Scheme.Opens.ι W)
+      = AlgebraicGeometry.Spec.map (ψ ≫ CommRingCat.ofHom (Ideal.Quotient.mk J.val)) ≫
+          (hWaff.isoSpec.inv ≫ AlgebraicGeometry.Scheme.Opens.ι W) := by
+        rw [AlgebraicGeometry.Spec.map_comp, Category.assoc]
+    _ = (g J ≫ hWaff.isoSpec.hom) ≫ (hWaff.isoSpec.inv ≫ AlgebraicGeometry.Scheme.Opens.ι W) := by
         rw [← hψ J, hφ0 J]
     _ = D.overS J := by
         rw [Category.assoc, ← Category.assoc hWaff.isoSpec.hom, Iso.hom_inv_id,
@@ -315,9 +319,9 @@ for their structure morphism `q` and its compatibility `hq`. -/
 theorem exists_specHom_compatible_overS_maximalIdeal (hR : IsNoetherianCompleteLocalRing R)
     (hadic : IsAdic (@IsLocalRing.maximalIdeal R _ hR.isLocal))
     (D : QuotientSystem B S hS R) :
-    ∃ q : Spec (.of R) ⟶ S,
+    ∃ q : AlgebraicGeometry.Spec (.of R) ⟶ S,
       ∀ J : { I : Ideal R // TopologicalRing.IsWeakIdealOfDefinition I },
-        Spec.map (CommRingCat.ofHom (Ideal.Quotient.mk J.val)) ≫ q = D.overS J := by
+        AlgebraicGeometry.Spec.map (CommRingCat.ofHom (Ideal.Quotient.mk J.val)) ≫ q = D.overS J := by
   have := hR.isLocal
   exact exists_specHom_compatible_overS hadic
     (IsLocalRing.maximalIdeal.isMaximal R).isPrime hR.isComplete D
@@ -327,3 +331,4 @@ end CompatibleSpecHom
 end AlgebraicGeometry.FormalSpace
 
 end
+end Stacks

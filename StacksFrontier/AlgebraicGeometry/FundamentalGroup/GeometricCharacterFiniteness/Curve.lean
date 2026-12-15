@@ -32,9 +32,10 @@ finite (`AlgebraicGeometry.finite_and_natCard_compactSupportRepresentationHomolo
 * `AlgebraicGeometry.finite_continuous_monoidHom_multiplicative_zmod_of_isOpen` — the finiteness.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Stacks.GroupCohomology Stacks.ContinuousCohomology
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Stacks.GroupCohomology Stacks.ContinuousCohomology
   Stacks.Frobenius
 
 universe u
@@ -51,13 +52,14 @@ local instance (priority := 3000) etaleModulesEnoughInjectivesCharacterFinitenes
   Stacks.EtaleCohomology.etaleModules_enoughInjectives.{u, 0} Λ Y
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 open Stacks.TraceFormula in
 /-- The geometric curve of a geometrically irreducible scheme is connected; pinned, since the
 general search for this instance runs out of heartbeats here. -/
 local instance (priority := 3000) connectedSpace_geometricBaseChange_of_geometricallyIrreducible
-    (k K : Type u) [Field k] [Field K] [Algebra k K] {X : Scheme.{u}} (f : X ⟶ Spec (.of k))
-    [GeometricallyIrreducible f] : ConnectedSpace (geometricBaseChange k K f) :=
+    (k K : Type u) [Field k] [Field K] [Algebra k K] {X : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ AlgebraicGeometry.Spec (.of k))
+    [AlgebraicGeometry.GeometricallyIrreducible f] : ConnectedSpace (geometricBaseChange k K f) :=
   have := geometricallyConnected_of_geometricallyIrreducible f
   connectedSpace_fieldBaseChange f K
 
@@ -68,8 +70,8 @@ invertible in `k`, a geometric point `x` of `X_K` and an open subgroup `V` of `�
 are only finitely many continuous homomorphisms `V → ℤ/ℓ`. -/
 theorem finite_continuous_monoidHom_multiplicative_zmod_of_isOpen
     (k K : Type u) [Field k] [Field K] [Algebra k K] [IsAlgClosure k K]
-    {X : Scheme.{u}} (f : X ⟶ Spec (.of k)) [IsCurve k f] [GeometricallyIrreducible f]
-    [Smooth f] [IsProper f]
+    {X : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ AlgebraicGeometry.Spec (.of k)) [IsCurve k f] [AlgebraicGeometry.GeometricallyIrreducible f]
+    [AlgebraicGeometry.Smooth f] [AlgebraicGeometry.IsProper f]
     {ℓ : ℕ} [Fact ℓ.Prime] (hℓ : (ℓ : k) ≠ 0)
     (x : GeometricPoint (geometricBaseChange k K f))
     (V : Subgroup (EtaleFundamentalGroup (geometricBaseChange k K f) x))
@@ -78,8 +80,8 @@ theorem finite_continuous_monoidHom_multiplicative_zmod_of_isOpen
   have : IsAlgClosed K := IsAlgClosure.isAlgClosed k
   have : Algebra.IsAlgebraic k K := IsAlgClosure.isAlgebraic
   have := geometricallyConnected_of_geometricallyIrreducible f
-  have : CompactSpace X := QuasiCompact.compactSpace_of_compactSpace f
-  have : QuasiSeparatedSpace X := quasiSeparatedSpace_of_quasiSeparated f
+  have : CompactSpace X := AlgebraicGeometry.QuasiCompact.compactSpace_of_compactSpace f
+  have : QuasiSeparatedSpace X := AlgebraicGeometry.quasiSeparatedSpace_of_quasiSeparated f
   let B := BigEtaleSite.containing X
   let X' : B.Scheme := ⟨X, BigEtaleSite.contains_containing X⟩
   have : ConnectedSpace X'.obj := connectedSpace_of_isCurve B X' f
@@ -131,3 +133,4 @@ theorem finite_continuous_monoidHom_multiplicative_zmod_of_isOpen
 end AlgebraicGeometry
 
 end
+end Stacks

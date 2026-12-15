@@ -94,16 +94,18 @@ over `V` but need not agree with `a` on the part of a chart lying in `Z`.
 * [Stacks Project, Tag 061A](https://stacks.math.columbia.edu/tag/061A)
 * [Stacks Project, Tag 061D](https://stacks.math.columbia.edu/tag/061D)
 -/
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 open Stacks.Sheaves.ToposPullback Stacks.Sheaves.ToposPushforward
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
   {X W V : AlgebraicSpaces B S hS} (Z : ClosedSubspaces B S hS X.obj)
   (hZ : IsFirstOrderThickening B S hS X Z.val)
 
@@ -153,7 +155,7 @@ the part of the chart lying in `Z` by
 `AlgebraicGeometry.Space.yoneda_map_comp_chart_hom_eq_restriction`, which is where `hred` is
 used. -/
 theorem isChartLift_thickeningLiftChartHom_of_solution (Q : SmallEtale B S hS W.obj)
-    [IsAffine ((BigFppfOver.toScheme B S hS).obj ((SmallEtale.toOver B S hS W.obj).obj Q))]
+    [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj ((SmallEtale.toOver B S hS W.obj).obj Q))]
     (j : StructuredArrow (op (chartBaseChange B S hS c Q)) (comparisonFunctor B S hS X).op)
     (ψ : (SmallEtale.toOver B S hS X.obj).obj j.right.unop ⟶
       (SmallEtale.toOver B S hS W.obj).obj Q)
@@ -163,13 +165,13 @@ theorem isChartLift_thickeningLiftChartHom_of_solution (Q : SmallEtale B S hS W.
     IsChartLift B S hS (c ≫ b) b (subspaceInclusion B S hS X Z ≫ c).hom j.right.unop
       (yoneda.map ψ ≫ Q.obj.hom) := by
   obtain ⟨-, V', qq, hqq, hV'aff⟩ := hQ
-  have : IsAffine ((BigFppfOver.toScheme B S hS).obj
+  have : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj
     ((SmallEtale.toOver B S hS V.obj).obj V')) := hV'aff
   let idx := indexOfChartDiagram B S hS b (⟨Q, V', qq, hqq.symm⟩ :
     ChartDiagram B S hS W.obj V.obj b.hom)
-  have : IsAffine ((BigFppfOver.toScheme B S hS).obj
+  have : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj
       ((SmallEtale.toOver B S hS W.obj).obj idx.right.unop)) :=
-    (inferInstance : IsAffine ((BigFppfOver.toScheme B S hS).obj
+    (inferInstance : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj
       ((SmallEtale.toOver B S hS W.obj).obj Q)))
   exact ⟨yoneda_map_comp_chart_hom_comp_eq B S hS Z hZ.1 c g b V' idx j
       (fun s => hbase _ s) ψ hψ,
@@ -388,3 +390,4 @@ theorem existsUnique_undeformedLiftDiff_eq :
 end AlgebraicGeometry.Space
 
 end
+end Stacks

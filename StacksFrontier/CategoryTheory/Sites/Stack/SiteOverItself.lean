@@ -40,13 +40,15 @@ identities between composites of `eqToHom`s with the base morphisms.
 * [Stacks Project, Tag 02ZI](https://stacks.math.columbia.edu/tag/02ZI)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory CategoryTheory.Limits
 
 universe w v₁ u₁
 
 namespace CategoryTheory.Functor
+open scoped _root_.CategoryTheory.Functor
 
 variable {𝒞 : Type u₁} [Category.{v₁} 𝒞]
 
@@ -179,3 +181,4 @@ theorem isStackInGroupoids_id (J : GrothendieckTopology 𝒞) :
 end CategoryTheory.Functor
 
 end
+end Stacks

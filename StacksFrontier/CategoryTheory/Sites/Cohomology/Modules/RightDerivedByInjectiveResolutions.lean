@@ -42,6 +42,6 @@ part of the data of the isomorphism.
 @[expose] public section
 
 add_to_stacks 05U5
-  CategoryTheory.Functor.exists_iso_rightDerivedFunctorPlus_of_comp_Qh_iso_id
+  Stacks.CategoryTheory.Functor.exists_iso_rightDerivedFunctorPlus_of_comp_Qh_iso_id
 
 end

@@ -129,9 +129,10 @@ exists at all.
 * [Stacks Project, Tag 0AZQ](https://stacks.math.columbia.edu/tag/0AZQ)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open AlgebraicGeometry CategoryTheory TopologicalSpace
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.TopologicalSpace
 open Stacks.AlgebraicGeometry.ProjShared Stacks.AlgebraicGeometry.ProjTwistChain
 open Stacks.AlgebraicGeometry.ProjTwistCompare
 
@@ -235,7 +236,7 @@ public theorem exists_isOpen_closedPoint_line_isGood_of_codimension [Nontrivial 
             (Y : Set (projectiveSpaceOfModule k V)) →
         (p : projectiveSpaceOfModule k (ParameterModule k V)) ∈ B)
     (hBid : identityParameterPoint k V ∉ B)
-    (hcodim : ∀ x ∈ B, (2 : ℕ∞) ≤ codimension (IrreducibleCloseds.closureSingleton x)) :
+    (hcodim : ∀ x ∈ B, (2 : ℕ∞) ≤ codimension (TopologicalSpace.IrreducibleCloseds.closureSingleton x)) :
     ∃ U : Set (projectiveSpaceOfModule k (ParameterModule k V)), IsOpen U ∧ U.Nonempty ∧
       ∀ q ∈ U, IsClosed ({q} : Set (projectiveSpaceOfModule k (ParameterModule k V))) →
         ∃ L : Submodule k (ParameterModule k V),
@@ -265,3 +266,4 @@ public theorem exists_isOpen_closedPoint_line_isGood_of_codimension [Nontrivial 
 end AlgebraicGeometry.ProjectiveSpaceOfModule
 
 end
+end Stacks

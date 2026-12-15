@@ -60,11 +60,13 @@ the cost of redoing that transport.
 * [Stacks Project, Tag 0A7M](https://stacks.math.columbia.edu/tag/0A7M)
 -/
 
+namespace Stacks
 @[expose] public section
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- **A normal Noetherian local ring of dimension two is Cohen–Macaulay.**
 
@@ -111,3 +113,4 @@ theorem RationalSingularitySituation.isCohenMacaulayLocalRing
 end AlgebraicGeometry
 
 end
+end Stacks

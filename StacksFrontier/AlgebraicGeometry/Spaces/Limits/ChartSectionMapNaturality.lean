@@ -32,15 +32,17 @@ file proves all four, and records the consumer with them discharged.
 * [Stacks Project, Tag 07SI](https://stacks.math.columbia.edu/tag/07SI)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Cardinal Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.Cardinal Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-- **The chart section map of a morphism out of an inverse image is natural in the chart
 diagram.**  If `i : U' ⟶ U` and `j : V' ⟶ V` are maps of charts compatible with two chart
@@ -61,7 +63,7 @@ theorem chartPullbackSectionMap_naturality {Y Z : AlgebraicSpaces B S hS} (f : Y
 
 namespace LimitSituation
 
-variable {hZ : B.Contains (⊤_ Scheme.{u})} {X : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
+variable {hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u})} {X : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
   (A : LimitSituation B S hS hZ X)
   {U₀ W₀ : BigAffineFppf B S hS}
   {f₀ : yoneda.obj ((BigAffineFppf.inclusion B S hS).obj U₀) ⟶ A.system.obj (op A.base)}
@@ -193,3 +195,4 @@ end LimitSituation
 end AlgebraicGeometry.Space
 
 end
+end Stacks

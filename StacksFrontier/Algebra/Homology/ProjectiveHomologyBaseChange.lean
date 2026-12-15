@@ -36,6 +36,7 @@ the cohomology modules of such a complex are computed after base change.
   exact functor `F`.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits
@@ -88,6 +89,7 @@ theorem Functor.preservesKernel_of_projective_of_projective_cokernel (F : C ⥤ 
 end CategoryTheory
 
 namespace HomologicalComplex
+open scoped _root_.HomologicalComplex
 
 variable {C : Type u} [Category.{v} C] [Abelian C] {D : Type u'} [Category.{v'} D] [Abelian D]
   (K : CochainComplex C ℤ)
@@ -117,12 +119,12 @@ theorem projective_opcycles_of_projective (b : ℤ) [CochainComplex.IsStrictlyLE
   have step : ∀ n : ℤ, Projective (K.opcycles (n + 1)) → Projective (K.opcycles n) := by
     intro n hn
     have : Projective (cokernel (K.sc n).fromOpcycles) :=
-      Projective.of_iso (K.cokernelFromOpcyclesIsoOpcyclesNext n).symm (by simpa using hn)
+      Projective.of_iso ((HomologicalComplex.cokernelFromOpcyclesIsoOpcyclesNext K n)).symm (by simpa using hn)
     have : Projective (K.sc n).X₃ := hX _
-    have := projective_image_of_projective_of_projective_cokernel (K.sc n).fromOpcycles
+    have := CategoryTheory.projective_image_of_projective_of_projective_cokernel (K.sc n).fromOpcycles
     have : Projective (kernel (K.sc n).fromOpcycles) :=
-      Projective.of_iso (K.homologyIsoKernelFromOpcycles n) (hH n)
-    have hS := shortExact_kernel_ι_factorThruImage (K.sc n).fromOpcycles
+      Projective.of_iso ((HomologicalComplex.homologyIsoKernelFromOpcycles K n)) (hH n)
+    have hS := CategoryTheory.shortExact_kernel_ι_factorThruImage (K.sc n).fromOpcycles
     exact Projective.of_iso hS.splittingOfProjective.isoBinaryBiproduct.symm inferInstance
   have hzero : ∀ n : ℤ, b < n → Projective (K.opcycles n) := by
     intro n hn
@@ -144,11 +146,11 @@ def mapHomologyIsoOfProjective (F : C ⥤ D) [F.Additive] [PreservesFiniteColimi
     (hH : ∀ i, Projective (K.homology i)) (n : ℤ) :
     ((F.mapHomologicalComplex (ComplexShape.up ℤ)).obj K).homology n ≅ F.obj (K.homology n) :=
   haveI hcok : Projective (cokernel (K.sc n).rightHomologyData.g') :=
-    Projective.of_iso (K.cokernelFromOpcyclesIsoOpcyclesNext n).symm
-      (K.projective_opcycles_of_projective b hX hH _)
+    Projective.of_iso ((HomologicalComplex.cokernelFromOpcyclesIsoOpcyclesNext K n)).symm
+      ((HomologicalComplex.projective_opcycles_of_projective K b hX hH _))
   haveI : (K.sc n).rightHomologyData.IsPreservedBy F :=
     { f := inferInstance
-      g' := @Functor.preservesKernel_of_projective_of_projective_cokernel _ _ _ _ _ _ F _ _ _
+      g' := @CategoryTheory.Functor.preservesKernel_of_projective_of_projective_cokernel _ _ _ _ _ _ F _ _ _
         (K.sc n).rightHomologyData.g' (hX _) hcok }
   haveI : F.PreservesRightHomologyOf (K.sc n) :=
     Functor.PreservesRightHomologyOf.mk' F (K.sc n).rightHomologyData
@@ -157,3 +159,4 @@ def mapHomologyIsoOfProjective (F : C ⥤ D) [F.Additive] [PreservesFiniteColimi
 end HomologicalComplex
 
 end
+end Stacks

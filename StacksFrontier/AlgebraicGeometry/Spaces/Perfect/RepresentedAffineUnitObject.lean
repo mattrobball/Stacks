@@ -47,12 +47,13 @@ representables with the system of their rings of global functions.
 * [Stacks Project, Lemma 75.13.6 (Tag 08H1)](https://stacks.math.columbia.edu/tag/08H1)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsLocallyBijective
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
@@ -99,13 +100,14 @@ theorem ModuleCat.bijective_smul_id (R : Type u) [CommRing R] :
     simp
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 section Unit
 
-variable (V : BigFppfOver B S hS) [IsAffine ((BigFppfOver.toScheme B S hS).obj V)]
+variable (V : BigFppfOver B S hS) [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj V)]
 
 /-- **The structure sheaf in degree `p` on an affine representable**, as `Φ(R[p])` for
 `R = Γ(V, 𝒪)`, read in the derived category of `𝒪`-modules of the small étale ringed topos, the
@@ -127,7 +129,7 @@ def representedAffineUnitSmul (p : ℤ) (s : Γ((BigFppfOver.toScheme B S hS).ob
 
 /-- A functor out of a linear category carries the multiplication by a product to the composite
 of the multiplications. -/
-theorem _root_.CategoryTheory.Functor.map_mul_smul_id {R : Type*} [CommRing R] {C E : Type*}
+theorem _root_.Stacks.CategoryTheory.Functor.map_mul_smul_id {R : Type*} [CommRing R] {C E : Type*}
     [Category C] [Category E] [Preadditive C] [Linear R C] (F : C ⥤ E) (X : C) (s t : R) :
     F.map ((s * t) • 𝟙 X) = F.map (s • 𝟙 X) ≫ F.map (t • 𝟙 X) := by
   rw [← Functor.map_comp, Linear.smul_comp, Linear.comp_smul, Category.id_comp, smul_smul,
@@ -138,7 +140,7 @@ theorem representedAffineUnitSmul_mul (p : ℤ) (s t : Γ((BigFppfOver.toScheme 
     representedAffineUnitSmul B S hS V p (s * t) =
       representedAffineUnitSmul B S hS V p s ≫ representedAffineUnitSmul B S hS V p t :=
   let := HasDerivedCategory.standard (ModuleCat.{u} Γ((BigFppfOver.toScheme B S hS).obj V, ⊤))
-  (representedAffineDerivedAssociated B S hS V).map_mul_smul_id _ s t
+  (CategoryTheory.Functor.map_mul_smul_id (representedAffineDerivedAssociated B S hS V)) _ s t
 
 /-- **Every endomorphism of `Φ(R[p])` is multiplication by a unique global function.** -/
 theorem bijective_representedAffineUnitSmul (p : ℤ) :
@@ -219,8 +221,8 @@ end Unit
 
 section Pullback
 
-variable {V' V : BigFppfOver B S hS} [IsAffine ((BigFppfOver.toScheme B S hS).obj V)]
-  [IsAffine ((BigFppfOver.toScheme B S hS).obj V')] (g : V' ⟶ V)
+variable {V' V : BigFppfOver B S hS} [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj V)]
+  [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj V')] (g : V' ⟶ V)
 
 /-- **Derived extension of scalars of the ring in degree `p`** is the ring in degree `p`. -/
 def representedAffineExtensionUnitIso (p : ℤ) :
@@ -279,8 +281,8 @@ theorem representedAffineUnitPullbackIso_conj (p : ℤ)
       ((DerivedCategory.singleFunctor (ModuleCat.{u} Γ((BigFppfOver.toScheme B S hS).obj V,
         ⊤)) p).obj (ModuleCat.of Γ((BigFppfOver.toScheme B S hS).obj V, ⊤)
           Γ((BigFppfOver.toScheme B S hS).obj V, ⊤)))]
-    exact Iso.inv_comp_smul_id_comp_hom _ _
-  exact Iso.app_trans_mapIso_conj (representedAffineDerivedBaseChangeIso B S hS g)
+    exact CategoryTheory.Iso.inv_comp_smul_id_comp_hom _ _
+  exact CategoryTheory.Iso.app_trans_mapIso_conj (representedAffineDerivedBaseChangeIso B S hS g)
     (representedAffineExtensionUnitIso B S hS g p) (s • 𝟙 _) _ hxy
 
 end Pullback
@@ -288,3 +290,4 @@ end Pullback
 end AlgebraicGeometry.Space
 
 end
+end Stacks

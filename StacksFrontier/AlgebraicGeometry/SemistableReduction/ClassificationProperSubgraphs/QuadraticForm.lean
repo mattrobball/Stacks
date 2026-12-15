@@ -48,7 +48,9 @@ the right in the same way.
 
 @[expose] public section
 
+namespace Stacks
 namespace Matrix
+open scoped _root_.Matrix
 
 /-- The quadratic form of `A` evaluated on a linear combination of the standard
 basis vectors `Pi.single (e r) 1` is the double sum of `A (e r) (e s)` weighted
@@ -82,7 +84,7 @@ public lemma dotProduct_mulVec_parallelogram {ι R : Type*} [Fintype ι]
 
 end Matrix
 
-open Matrix
+open Matrix _root_.Matrix
 
 namespace AlgebraicGeometry.NumericalType
 
@@ -171,3 +173,4 @@ public lemma no_positive_supported_kernel (T : NumericalType) (m : ℕ)
   exact (hc ⟨0, hmpos⟩).ne' hzero
 
 end AlgebraicGeometry.NumericalType
+end Stacks

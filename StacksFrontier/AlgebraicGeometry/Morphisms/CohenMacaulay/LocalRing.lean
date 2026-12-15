@@ -34,7 +34,8 @@ the maximal ideal of a local ring does not annihilate the ring.
 
 @[expose] public section
 
-open RingTheory.Sequence
+namespace Stacks
+open _root_.RingTheory.Sequence
 
 /-- A Noetherian local ring is Cohen–Macaulay exactly when it is a maximal Cohen–Macaulay
 module over itself. -/
@@ -66,3 +67,4 @@ public theorem Module.depth_eq_depth_self_of_surjective_algebraMap {A B : Type*}
   rw [Module.depth_eq_depth_map_algebraMap (A := A) (B := B) hsurj,
     IsLocalRing.map_maximalIdeal_of_surjective (algebraMap A B) hsurj]
 
+end Stacks

@@ -79,15 +79,17 @@ former without any transport.  `AlgebraicGeometry.Space.chartDiagramOfIsPullback
 * [Stacks Project, Tag 03BS](https://stacks.math.columbia.edu/tag/03BS)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-- **The chart of `X` of the chart diagram a cartesian square presents is the étale chart that
 square presents.**  `AlgebraicGeometry.Space.chartDiagramOfIsPullback` and
@@ -123,16 +125,16 @@ hypothesis of
 `AlgebraicGeometry.Space.spanSieve_moduleFMapSpanningSet_mem_of_span_chartSectionsToRestrict`,
 and `AlgebraicGeometry.Space.epi_of_spanSieve_moduleFMapSpanningSet_mem` concludes. -/
 theorem exists_finiteLocallyFree_modulePullback_epi_of_chartSections
-    (hZ : B.Contains (⊤_ Scheme.{u})) {X Y : AlgebraicSpaces B S hS} (f : X ⟶ Y)
+    (hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u})) {X Y : AlgebraicSpaces B S hS} (f : X ⟶ Y)
     (hfqc : IsQuasiCompact B S hS f.hom) (hfqs : IsQuasiSeparated B S hS f.hom)
     (hYqc : IsQuasiCompactSpace B S hS Y.obj) (hYqs : IsAbsolutelyQuasiSeparated B S hS hZ Y.obj)
     (hYres : HasResolutionProperty.{u, u} B S hS Y.obj Y.property)
-    (H : Modules.{u, u} B S hS X.obj X.property) (hH : H.IsQuasicoherentOnSite)
+    (H : Modules.{u, u} B S hS X.obj X.property) (hH : (SheafOfModules.IsQuasicoherentOnSite H))
     (d : ChartDiagram B S hS X.obj Y.obj f.hom)
     (hd : IsPullback d.U.obj.hom (yoneda.map d.g) f.hom d.V.obj.hom)
-    (hVaff : IsAffine (chartScheme d.V)) (hsurj : IsSurjective B S hS d.U.obj.hom)
+    (hVaff : AlgebraicGeometry.IsAffine (chartScheme d.V)) (hsurj : IsSurjective B S hS d.U.obj.hom)
     {I : Type u} [Finite I] (a : I → H.val.obj (op d.U))
-    (hgen : ∀ O : (chartScheme d.U).Opens, IsAffineOpen O →
+    (hgen : ∀ O : (chartScheme d.U).Opens, AlgebraicGeometry.IsAffineOpen O →
       ∀ y : (restrictToChartScheme B S hS X.obj X.property H d.U).val.obj (op O),
         y ∈ Submodule.span ((chartScheme d.U).ringCatSheaf.obj.obj (op O))
           (Set.range fun i => chartSectionsToRestrict X H d.U O
@@ -147,7 +149,7 @@ theorem exists_finiteLocallyFree_modulePullback_epi_of_chartSections
     exists_finiteLocallyFree_modulePullback_hom_quasicoherentSubmodule hZ f hfqc hfqs hYqc hYqs
       hYres H hH (Finset.univ : Finset I) d.V hVaff τ
   refine ⟨E, hflf, ψ, ?_⟩
-  have hEqc : E.IsQuasicoherentOnSite := isQuasicoherentOnSite_of_isFiniteLocallyFreeOnSite E hE
+  have hEqc : (SheafOfModules.IsQuasicoherentOnSite E) := isQuasicoherentOnSite_of_isFiniteLocallyFreeOnSite E hE
   choose ε hε using fun i =>
     exists_modulePullbackUnitSection_eq_of_homEquiv_eq B S hS f G φ ψ hφ hEqc hGqc hψ d hVaff
       (τ i) (hmem i (Finset.mem_univ i))
@@ -164,3 +166,4 @@ theorem exists_finiteLocallyFree_modulePullback_epi_of_chartSections
 end AlgebraicGeometry.Space
 
 end
+end Stacks

@@ -64,13 +64,16 @@ Internalizing and externalizing abelian sheaves are inverse to each other by
 
 @[expose] public noncomputable section
 
+namespace Stacks
 namespace CategoryTheory
+open scoped _root_.CategoryTheory
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Sites
+open CategoryTheory _root_.CategoryTheory CategoryTheory.Limits CategoryTheory.Sites
 
 universe u v w w'
 
 namespace Functor
+open scoped _root_.CategoryTheory.Functor
 
 /-- A functor applied to an identity, composed with a morphism, is that morphism. -/
 theorem map_id_comp {C : Type*} [Category C] {D : Type*} [Category D]
@@ -628,3 +631,4 @@ public def isoMk (K L : DiagramSystem D) (e : ∀ n, K.obj n ≅ L.obj n)
 end DiagramSystem
 
 end CategoryTheory
+end Stacks

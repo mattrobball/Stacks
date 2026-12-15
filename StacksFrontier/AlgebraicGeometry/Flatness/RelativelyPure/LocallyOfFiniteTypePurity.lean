@@ -74,13 +74,15 @@ of the closed point of `S^h` being that of `s`.
 
 @[expose] public noncomputable section
 
-open CategoryTheory
+namespace Stacks
+open _root_.CategoryTheory
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
-variable {X S : Scheme.{u}}
+variable {X S : AlgebraicGeometry.Scheme.{u}}
 
 /-! ### Impurities without a quasi-compactness hypothesis -/
 
@@ -91,7 +93,7 @@ point of the base change above the generalization. These are the data of
 `AlgebraicGeometry.PrePureSituation` and hence unavailable when `f` is not quasi-compact. -/
 structure ImpurityData (f : X ⟶ S) (s : S) where
   /-- The scheme used to change the base. -/
-  T : Scheme.{u}
+  T : AlgebraicGeometry.Scheme.{u}
   /-- The base-change morphism. -/
   g : T ⟶ S
   /-- The point specializing to `t`. -/
@@ -103,7 +105,7 @@ structure ImpurityData (f : X ⟶ S) (s : S) where
   /-- The point `t` maps to the distinguished point of the base. -/
   mapsToChosenPoint : g.base t = s
   /-- The base change of `X` along `g`. -/
-  X_T : Scheme.{u}
+  X_T : AlgebraicGeometry.Scheme.{u}
   /-- The projection of the base change to `X`. -/
   toX : X_T ⟶ X
   /-- The projection of the base change to `T`. -/
@@ -121,7 +123,7 @@ variable {f : X ⟶ S} {s : S}
 
 /-- The pullback `ℱ_T` of a module `ℱ` on `X` to the base change `X_T`. -/
 noncomputable abbrev pulledBack (D : ImpurityData f s) (F : X.Modules) : D.X_T.Modules :=
-  (Scheme.Modules.pullback D.toX).obj F
+  (AlgebraicGeometry.Scheme.Modules.pullback D.toX).obj F
 
 /-- An impurity datum defines an *impurity of `ℱ` above `s`* when its chosen point belongs to
 the relative assassin of the pulled-back module and its closure is disjoint from the fibre over
@@ -167,7 +169,7 @@ theorem isImpurity_impurityDataEquiv (P : PrePureSituation.{u}) (D : ImpurityDat
 /-- **Condition (1).** There is no impurity of `ℱ` above `s` over an elementary étale
 neighbourhood of `s`. For a quasi-compact `f` this is purity along the fibre over `s`. -/
 abbrev NoElementaryEtaleImpurity (f : X ⟶ S) (F : X.Modules) (s : S) : Prop :=
-  ∀ (D : ImpurityData f s) (h : Etale D.g),
+  ∀ (D : ImpurityData f s) (h : AlgebraicGeometry.Etale D.g),
     EtaleNeighborhood.IsElementary
         ({ scheme := D.T
            point := D.t
@@ -187,16 +189,16 @@ variable (f : X ⟶ S) (F : X.Modules) (s : S) (Rh : Type u) [CommRing Rh] [IsLo
 /-- **Condition (3).** There is no impurity of `ℱ` above `s` whose test family is a model of
 `S^h → S`, for `S^h` the spectrum of a henselization of the local ring of `S` at `s`. -/
 abbrev NoHenselianImpurity : Prop :=
-  ∀ (D : ImpurityData f s) (e : D.T ≅ Spec (CommRingCat.of Rh)),
+  ∀ (D : ImpurityData f s) (e : D.T ≅ AlgebraicGeometry.Spec (CommRingCat.of Rh)),
     D.g = e.hom ≫ specHenselizationToBase s Rh → ¬ D.IsImpurity F
 
 /-- **Condition (4).** Every point of the relative assassin `Ass_{X^h/S^h}(ℱ^h)` specializes to
 a point of the fibre of `X^h` over the closed point of `S^h`. -/
 abbrev RelativeAssassinSpecializesIntoClosedFibre : Prop :=
-  ∀ (T : Scheme.{u}) (g : T ⟶ S) (e : T ≅ Spec (CommRingCat.of Rh)),
+  ∀ (T : AlgebraicGeometry.Scheme.{u}) (g : T ⟶ S) (e : T ≅ AlgebraicGeometry.Spec (CommRingCat.of Rh)),
     g = e.hom ≫ specHenselizationToBase s Rh →
-      ∀ (X_T : Scheme.{u}) (toX : X_T ⟶ X) (toT : X_T ⟶ T), IsPullback toX toT f g →
-        ∀ ξ ∈ Stacks.Divisors.relativeAssassin toT ((Scheme.Modules.pullback toX).obj F),
+      ∀ (X_T : AlgebraicGeometry.Scheme.{u}) (toX : X_T ⟶ X) (toT : X_T ⟶ T), IsPullback toX toT f g →
+        ∀ ξ ∈ Stacks.Divisors.relativeAssassin toT ((AlgebraicGeometry.Scheme.Modules.pullback toX).obj F),
           ∃ y : X_T, toT.base y = e.inv.base (IsLocalRing.closedPoint Rh) ∧ ξ ⤳ y
 
 /-! ### Condition (1) for a quasi-compact morphism -/
@@ -232,22 +234,22 @@ theorem specHenselizationToBase_closedPoint :
   have : IsLocalHom (algebraMap (S.presheaf.stalk s) Rh) :=
     IsLocalRing.IsHenselization.isLocalHom (L := IsLocalRing.ResidueField (S.presheaf.stalk s))
   change (S.fromSpecStalk s).base
-      ((Spec.map (CommRingCat.ofHom (algebraMap (S.presheaf.stalk s) Rh))).base
+      ((AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap (S.presheaf.stalk s) Rh))).base
         (IsLocalRing.closedPoint Rh)) = s
-  rw [Spec_closedPoint]
-  exact Scheme.fromSpecStalk_closedPoint
+  rw [AlgebraicGeometry.Spec_closedPoint]
+  exact AlgebraicGeometry.Scheme.fromSpecStalk_closedPoint
 
 /-- A point of the spectrum of a henselization of the local ring of `S` at `s` which lies over
 `s` is its closed point: its image in the spectrum of the local ring is the closed point there,
 because `Spec` of the local ring at `s` is injective over `S`, and the maximal ideal of the
 henselization is extended from that of the local ring. -/
 theorem eq_closedPoint_of_specHenselizationToBase_apply_eq
-    (y : Spec (CommRingCat.of Rh)) (hy : (specHenselizationToBase s Rh).base y = s) :
+    (y : AlgebraicGeometry.Spec (CommRingCat.of Rh)) (hy : (specHenselizationToBase s Rh).base y = s) :
     y = IsLocalRing.closedPoint Rh := by
   let R := S.presheaf.stalk s
-  have hz' : (Spec.map (CommRingCat.ofHom (algebraMap R Rh))).base y =
+  have hz' : (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap R Rh))).base y =
       IsLocalRing.closedPoint R :=
-    (S.fromSpecStalk s).isEmbedding.injective (hy.trans Scheme.fromSpecStalk_closedPoint.symm)
+    (S.fromSpecStalk s).isEmbedding.injective (hy.trans AlgebraicGeometry.Scheme.fromSpecStalk_closedPoint.symm)
   have hmax : IsLocalRing.maximalIdeal Rh ≤ y.asIdeal := by
     rw [← IsLocalRing.IsHenselization.map_maximalIdeal (R := R)
       (L := IsLocalRing.ResidueField R) (Rh := Rh), Ideal.map_le_iff_le_comap]
@@ -267,16 +269,16 @@ distinguished point is forced to be the closed point of the model, because every
 point of the spectrum of a local ring specializes to its closed point. -/
 @[stacks 05J5 "conditions (3) and (4) are equivalent"]
 theorem noHenselianImpurity_iff_relativeAssassinSpecializesIntoClosedFibre
-    [LocallyOfFiniteType f] [F.IsFiniteType] [F.IsQuasicoherent] :
+    [AlgebraicGeometry.LocallyOfFiniteType f] [F.IsFiniteType] [F.IsQuasicoherent] :
     NoHenselianImpurity f F s Rh ↔ RelativeAssassinSpecializesIntoClosedFibre f F s Rh := by
   constructor
   · intro h3 T g e hg X_T toX toT hp ξ hξ
     by_contra hcon
-    have hhom : ∀ p : Spec (CommRingCat.of Rh), e.hom.base (e.inv.base p) = p := fun p => by
-      rw [← Scheme.Hom.comp_apply, e.inv_hom_id]
+    have hhom : ∀ p : AlgebraicGeometry.Spec (CommRingCat.of Rh), e.hom.base (e.inv.base p) = p := fun p => by
+      rw [← AlgebraicGeometry.Scheme.Hom.comp_apply, e.inv_hom_id]
       rfl
     have hinv : ∀ q : T, e.inv.base (e.hom.base q) = q := fun q => by
-      rw [← Scheme.Hom.comp_apply, e.hom_inv_id]
+      rw [← AlgebraicGeometry.Scheme.Hom.comp_apply, e.hom_inv_id]
       rfl
     refine h3 { T := T, g := g, t' := toT.base ξ
                 t := e.inv.base (IsLocalRing.closedPoint Rh)
@@ -287,19 +289,20 @@ theorem noHenselianImpurity_iff_relativeAssassinSpecializesIntoClosedFibre
     · simpa only [hinv] using
         (IsLocalRing.specializes_closedPoint (R := Rh) (e.hom.base (toT.base ξ))).map
           e.inv.continuous
-    · rw [hg, Scheme.Hom.comp_apply]
+    · rw [hg, AlgebraicGeometry.Scheme.Hom.comp_apply]
       exact (congrArg (specHenselizationToBase s Rh).base (hhom _)).trans
         (specHenselizationToBase_closedPoint s Rh)
   · intro h4 D e hg hD
     have hclosed : e.hom.base D.t = IsLocalRing.closedPoint Rh := by
       refine eq_closedPoint_of_specHenselizationToBase_apply_eq s Rh _ ?_
-      rw [← Scheme.Hom.comp_apply, ← hg]
+      rw [← AlgebraicGeometry.Scheme.Hom.comp_apply, ← hg]
       exact D.mapsToChosenPoint
     have ht : e.inv.base (IsLocalRing.closedPoint Rh) = D.t := by
-      rw [← hclosed, ← Scheme.Hom.comp_apply, e.hom_inv_id]
+      rw [← hclosed, ← AlgebraicGeometry.Scheme.Hom.comp_apply, e.hom_inv_id]
       rfl
     obtain ⟨hass, hnot⟩ := (ImpurityData.isImpurity_iff D F).mp hD
     obtain ⟨y, hy, hsp⟩ := h4 D.T D.g e hg D.X_T D.toX D.toT D.isPullback D.xi hass
     exact hnot y (hy.trans ht) hsp
 
 end AlgebraicGeometry
+end Stacks

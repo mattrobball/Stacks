@@ -36,9 +36,10 @@ left adjoints (`CategoryTheory.conjugateEquiv`), to the identity of direct image
 underlying sheaves of sets where both sides are composites of the given 2-cells.
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits AlgebraicGeometry
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.AlgebraicGeometry
 open Stacks.Sheaves.RingedToposModules
 
 namespace AlgebraicGeometry.RingedToposHom
@@ -190,7 +191,7 @@ theorem pullbackModules_degreeComparison_eq (sc : RingedToposHom En Cn)
         (Functor.whiskerLeft (pushforwardModules d)
           (sA.pushforwardModulesIso.inv ≫ (pushforwardModulesCompIso e b).hom)) := by
     rw [pullbackModules_compTwoIso_eq, Equiv.eq_symm_apply,
-      ← Adjunction.comp_assoc_eq, conjugateEquiv_whiskerRight, Equiv.apply_symm_apply]
+      ← CategoryTheory.Adjunction.comp_assoc_eq, conjugateEquiv_whiskerRight, Equiv.apply_symm_apply]
   rw [h1, h2, pullbackModules_compTwoIso_eq d aug a sD, conjugateEquiv_symm_comp,
     conjugateEquiv_symm_comp, Category.assoc]
 
@@ -209,11 +210,11 @@ of the 2-isomorphism `s : g ∘ f ≅ h`. -/
 theorem moduleSheafFunctor_map_pushforwardModulesIso_inv_comp_compIso_hom_app
     (f : RingedToposHom En Cn) (g : RingedToposHom Cn Ts) (h : RingedToposHom En Ts)
     (s : TwoIso (g.comp f) h) (M : En.Modules) :
-    (Sheaf.moduleSheafFunctor ((Stacks.SheafOfModules.Tensor.ringSheaf (J := Ts.J)) Ts.O)).map
+    (CategoryTheory.Sheaf.moduleSheafFunctor ((Stacks.SheafOfModules.Tensor.ringSheaf (J := Ts.J)) Ts.O)).map
         ((s.pushforwardModulesIso.inv ≫ (pushforwardModulesCompIso f g).hom).app M) =
       s.e.inv.app
-        (Sheaf.moduleSheaf ((Stacks.SheafOfModules.Tensor.ringSheaf (J := En.J)) En.O) M) :=
-  Sheaf.hom_ext_sections fun _ _ ↦ rfl
+        (CategoryTheory.Sheaf.moduleSheaf ((Stacks.SheafOfModules.Tensor.ringSheaf (J := En.J)) En.O) M) :=
+  CategoryTheory.Sheaf.hom_ext_sections fun _ _ ↦ rfl
 
 /-- On underlying sheaves of sets, the direct-image comparison of `I : e ∘ d ≅ g ∘ sc` read
 between composites, after `b_*`, is `b_*` of the 2-isomorphism. -/
@@ -221,26 +222,26 @@ theorem moduleSheafFunctor_map_pushforwardModules_map_squareComparison_app
     (sc : RingedToposHom En Cn) (g : RingedToposHom Cn Ts) (d : RingedToposHom En T)
     (e : RingedToposHom T Ts) (b : RingedToposHom Ts Zt) (I : TwoIso (e.comp d) (g.comp sc))
     (M : En.Modules) :
-    (Sheaf.moduleSheafFunctor ((Stacks.SheafOfModules.Tensor.ringSheaf (J := Zt.J)) Zt.O)).map
+    (CategoryTheory.Sheaf.moduleSheafFunctor ((Stacks.SheafOfModules.Tensor.ringSheaf (J := Zt.J)) Zt.O)).map
         ((pushforwardModules b).map (((pushforwardModulesCompIso d e).inv ≫
           I.pushforwardModulesIso.hom ≫ (pushforwardModulesCompIso sc g).hom).app M)) =
       b.toToposHom.pushforward.map
         (I.e.hom.app
-          (Sheaf.moduleSheaf ((Stacks.SheafOfModules.Tensor.ringSheaf (J := En.J)) En.O) M)) :=
-  Sheaf.hom_ext_sections fun _ _ ↦ rfl
+          (CategoryTheory.Sheaf.moduleSheaf ((Stacks.SheafOfModules.Tensor.ringSheaf (J := En.J)) En.O) M)) :=
+  CategoryTheory.Sheaf.hom_ext_sections fun _ _ ↦ rfl
 
 /-- On underlying sheaves of sets, the direct-image transformation of `τ : h ⟶ g ∘ f` read into
 the composite, after `b_*`, is `b_*` of the 2-morphism. -/
 theorem moduleSheafFunctor_map_pushforwardModules_map_twoMorphismComp_app
     (f : RingedToposHom En Cn) (g : RingedToposHom Cn Ts) (h : RingedToposHom En Ts)
     (b : RingedToposHom Ts Zt) (τ : TwoMorphism h (g.comp f)) (M : En.Modules) :
-    (Sheaf.moduleSheafFunctor ((Stacks.SheafOfModules.Tensor.ringSheaf (J := Zt.J)) Zt.O)).map
+    (CategoryTheory.Sheaf.moduleSheafFunctor ((Stacks.SheafOfModules.Tensor.ringSheaf (J := Zt.J)) Zt.O)).map
         ((pushforwardModules b).map ((τ.pushforwardModulesMap ≫
           (pushforwardModulesCompIso f g).hom).app M)) =
       b.toToposHom.pushforward.map
         (τ.t.app
-          (Sheaf.moduleSheaf ((Stacks.SheafOfModules.Tensor.ringSheaf (J := En.J)) En.O) M)) :=
-  Sheaf.hom_ext_sections fun _ _ ↦ rfl
+          (CategoryTheory.Sheaf.moduleSheaf ((Stacks.SheafOfModules.Tensor.ringSheaf (J := En.J)) En.O) M)) :=
+  CategoryTheory.Sheaf.hom_ext_sections fun _ _ ↦ rfl
 
 omit [T.J.HasSheafCompose (forget AddCommGrpCat.{w})] in
 /-- On underlying sheaves of sets, the inverse direct-image comparison of `s : g ∘ sc ≅ e ∘ d`
@@ -249,14 +250,14 @@ theorem moduleSheafFunctor_map_pushforwardModules_comp_map_squareComparison_inv_
     (sc : RingedToposHom En Cn) (g : RingedToposHom Cn Ts) (d : RingedToposHom En Em)
     (e : RingedToposHom Em Ts) (g' : RingedToposHom Ts T) (b : RingedToposHom T Zt)
     (s : TwoIso (g.comp sc) (e.comp d)) (M : En.Modules) :
-    (Sheaf.moduleSheafFunctor ((Stacks.SheafOfModules.Tensor.ringSheaf (J := Zt.J)) Zt.O)).map
+    (CategoryTheory.Sheaf.moduleSheafFunctor ((Stacks.SheafOfModules.Tensor.ringSheaf (J := Zt.J)) Zt.O)).map
         ((pushforwardModules g' ⋙ pushforwardModules b).map
           (((pushforwardModulesCompIso d e).inv ≫
             s.pushforwardModulesIso.inv ≫ (pushforwardModulesCompIso sc g).hom).app M)) =
       b.toToposHom.pushforward.map (g'.toToposHom.pushforward.map
         (s.e.inv.app
-          (Sheaf.moduleSheaf ((Stacks.SheafOfModules.Tensor.ringSheaf (J := En.J)) En.O) M))) :=
-  Sheaf.hom_ext_sections fun _ _ ↦ rfl
+          (CategoryTheory.Sheaf.moduleSheaf ((Stacks.SheafOfModules.Tensor.ringSheaf (J := En.J)) En.O) M))) :=
+  CategoryTheory.Sheaf.hom_ext_sections fun _ _ ↦ rfl
 
 end Underlying
 
@@ -293,26 +294,26 @@ theorem transitionPaste_underlying
           b.toToposHom.pushforward.map (gm.toToposHom.pushforward.map (sT.e.inv.app G))) :
     ∀ M : En.Modules,
       sDn.e.inv.app
-            (Sheaf.moduleSheaf ((Stacks.SheafOfModules.Tensor.ringSheaf (J := En.J)) En.O) M) ≫
-          sA.e.inv.app (Sheaf.moduleSheaf ((Stacks.SheafOfModules.Tensor.ringSheaf (J := T.J)) T.O)
+            (CategoryTheory.Sheaf.moduleSheaf ((Stacks.SheafOfModules.Tensor.ringSheaf (J := En.J)) En.O) M) ≫
+          sA.e.inv.app (CategoryTheory.Sheaf.moduleSheaf ((Stacks.SheafOfModules.Tensor.ringSheaf (J := T.J)) T.O)
             (dn.pushforwardModules.obj M)) ≫
           b.toToposHom.pushforward.map (In.e.hom.app
-            (Sheaf.moduleSheaf ((Stacks.SheafOfModules.Tensor.ringSheaf (J := En.J)) En.O) M)) ≫
+            (CategoryTheory.Sheaf.moduleSheaf ((Stacks.SheafOfModules.Tensor.ringSheaf (J := En.J)) En.O) M)) ≫
           b.toToposHom.pushforward.map (τ.t.app
-            (Sheaf.moduleSheaf ((Stacks.SheafOfModules.Tensor.ringSheaf (J := Cn.J)) Cn.O)
+            (CategoryTheory.Sheaf.moduleSheaf ((Stacks.SheafOfModules.Tensor.ringSheaf (J := Cn.J)) Cn.O)
               (scn.pushforwardModules.obj M))) =
         sX.e.inv.app
-            (Sheaf.moduleSheaf ((Stacks.SheafOfModules.Tensor.ringSheaf (J := En.J)) En.O) M) ≫
+            (CategoryTheory.Sheaf.moduleSheaf ((Stacks.SheafOfModules.Tensor.ringSheaf (J := En.J)) En.O) M) ≫
           sDm.e.inv.app
-            (Sheaf.moduleSheaf ((Stacks.SheafOfModules.Tensor.ringSheaf (J := Em.J)) Em.O)
+            (CategoryTheory.Sheaf.moduleSheaf ((Stacks.SheafOfModules.Tensor.ringSheaf (J := Em.J)) Em.O)
               (x.pushforwardModules.obj M)) ≫
-          sA.e.inv.app (Sheaf.moduleSheaf ((Stacks.SheafOfModules.Tensor.ringSheaf (J := T.J)) T.O)
+          sA.e.inv.app (CategoryTheory.Sheaf.moduleSheaf ((Stacks.SheafOfModules.Tensor.ringSheaf (J := T.J)) T.O)
             (dm.pushforwardModules.obj (x.pushforwardModules.obj M))) ≫
           b.toToposHom.pushforward.map (Im.e.hom.app
-            (Sheaf.moduleSheaf ((Stacks.SheafOfModules.Tensor.ringSheaf (J := Em.J)) Em.O)
+            (CategoryTheory.Sheaf.moduleSheaf ((Stacks.SheafOfModules.Tensor.ringSheaf (J := Em.J)) Em.O)
               (x.pushforwardModules.obj M))) ≫
           b.toToposHom.pushforward.map (gm.toToposHom.pushforward.map (sT.e.inv.app
-            (Sheaf.moduleSheaf ((Stacks.SheafOfModules.Tensor.ringSheaf (J := En.J)) En.O) M))) :=
+            (CategoryTheory.Sheaf.moduleSheaf ((Stacks.SheafOfModules.Tensor.ringSheaf (J := En.J)) En.O) M))) :=
   fun _ ↦ hS _
 
 omit [HasWeakSheafify En.J AddCommGrpCat.{w}] [En.J.WEqualsLocallyBijective AddCommGrpCat.{w}]
@@ -414,7 +415,7 @@ theorem pullbackModules_transitionPaste_natTrans
           (τ.pushforwardModulesMap ≫ (pushforwardModulesCompIso f gm).hom))
           (pushforwardModules b)) := by
     rw [pullbackModules_twoMorphismComp_eq, Equiv.eq_symm_apply,
-      ← Adjunction.comp_assoc_eq (pullbackAdjPushforwardModules gm)
+      ← CategoryTheory.Adjunction.comp_assoc_eq (pullbackAdjPushforwardModules gm)
         (pullbackAdjPushforwardModules f) (pullbackAdjPushforwardModules scn),
       conjugateEquiv_whiskerLeft, conjugateEquiv_whiskerRight, Equiv.apply_symm_apply]
   have hβ : Functor.whiskerLeft (b.toModulesHom.pullbackModules ⋙ gm.toModulesHom.pullbackModules)
@@ -429,9 +430,9 @@ theorem pullbackModules_transitionPaste_natTrans
           sT.pushforwardModulesIso.inv ≫ (pushforwardModulesCompIso scn f).hom)
           (pushforwardModules gm ⋙ pushforwardModules b)) := by
     rw [pullbackModules_squareComparison_hom_eq, Equiv.eq_symm_apply,
-      ← Adjunction.comp_assoc_eq (pullbackAdjPushforwardModules b)
+      ← CategoryTheory.Adjunction.comp_assoc_eq (pullbackAdjPushforwardModules b)
         (pullbackAdjPushforwardModules gm) _,
-      ← Adjunction.comp_assoc_eq (pullbackAdjPushforwardModules b)
+      ← CategoryTheory.Adjunction.comp_assoc_eq (pullbackAdjPushforwardModules b)
         (pullbackAdjPushforwardModules gm) _,
       conjugateEquiv_whiskerLeft, Equiv.apply_symm_apply]
   have hγ : Functor.whiskerRight (Functor.whiskerLeft b.toModulesHom.pullbackModules
@@ -452,9 +453,9 @@ theorem pullbackModules_transitionPaste_natTrans
               Im.pushforwardModulesIso.hom ≫ (pushforwardModulesCompIso scm gm).hom)
               (pushforwardModules b))) := by
     rw [pullbackModules_degreeComparison_eq, Equiv.eq_symm_apply,
-      ← Adjunction.comp_assoc_eq (pullbackAdjPushforwardModules gm)
+      ← CategoryTheory.Adjunction.comp_assoc_eq (pullbackAdjPushforwardModules gm)
         (pullbackAdjPushforwardModules scm) (pullbackAdjPushforwardModules x),
-      ← Adjunction.comp_assoc_eq (pullbackAdjPushforwardModules b)
+      ← CategoryTheory.Adjunction.comp_assoc_eq (pullbackAdjPushforwardModules b)
         ((pullbackAdjPushforwardModules gm).comp (pullbackAdjPushforwardModules scm))
         (pullbackAdjPushforwardModules x),
       conjugateEquiv_whiskerRight, Equiv.apply_symm_apply]
@@ -524,3 +525,4 @@ end Paste
 end AlgebraicGeometry.RingedToposHom
 
 end
+end Stacks

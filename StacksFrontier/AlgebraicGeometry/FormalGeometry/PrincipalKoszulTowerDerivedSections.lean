@@ -98,7 +98,7 @@ open CategoryTheory.Preadditive CategoryTheory.Linear CategoryTheory.Category
 open Stacks.InverseSystems.EndIterate (iterate iterate_zero iterate_succ iterate_succ' iterate_add)
 open Opposite TopologicalSpace
 open Stacks.InverseSystems.EndIterate (iterate iterate_zero iterate_succ iterate_succ' iterate_add)
-open RingedSpaceModuleAdjunction
+open _root_.Stacks.RingedSpaceModuleAdjunction
 open Stacks.InverseSystems.EndIterate (iterate iterate_zero iterate_succ iterate_succ' iterate_add)
 
 universe u
@@ -114,7 +114,7 @@ variable {C : Type*} [Category* C] [Preadditive C] [HasBinaryBiproducts C]
 /-- **The mapping cones of two equal morphisms agree.** The identification is the cone map
 induced by the square with identity vertical maps, so that it composes with other cone maps
 through `CochainComplex.mappingCone.map_comp`. -/
-def isoOfEq {K L : CochainComplex C ℤ} {φ φ' : K ⟶ L} (h : φ = φ') :
+def _root_.Stacks.CochainComplex.mappingCone.isoOfEq {K L : CochainComplex C ℤ} {φ φ' : K ⟶ L} (h : φ = φ') :
     mappingCone φ ≅ mappingCone φ' where
   hom := map φ φ' (𝟙 K) (𝟙 L) (by rw [h, id_comp, comp_id])
   inv := map φ' φ (𝟙 K) (𝟙 L) (by rw [h, id_comp, comp_id])
@@ -123,13 +123,13 @@ def isoOfEq {K L : CochainComplex C ℤ} {φ φ' : K ⟶ L} (h : φ = φ') :
 
 /-- The forward map of `isoOfEq h` is the map of cones induced by the identity vertical maps. -/
 @[simp]
-lemma isoOfEq_hom {K L : CochainComplex C ℤ} {φ φ' : K ⟶ L} (h : φ = φ') :
-    (isoOfEq h).hom = map φ φ' (𝟙 K) (𝟙 L) (by rw [h, id_comp, comp_id]) := rfl
+lemma _root_.Stacks.CochainComplex.mappingCone.isoOfEq_hom {K L : CochainComplex C ℤ} {φ φ' : K ⟶ L} (h : φ = φ') :
+    (Stacks.CochainComplex.mappingCone.isoOfEq h).hom = map φ φ' (𝟙 K) (𝟙 L) (by rw [h, id_comp, comp_id]) := rfl
 
 /-- **Two composites of cone maps with the same composite vertical maps agree.** Applied to the
 transition maps of a tower of cones, this is the compatibility that makes a map of complexes
 induce a map of towers. -/
-lemma map_comp_map_eq {K₁ L₁ K₂ L₂ K₂' L₂' K₃ L₃ : CochainComplex C ℤ}
+lemma _root_.Stacks.CochainComplex.mappingCone.map_comp_map_eq {K₁ L₁ K₂ L₂ K₂' L₂' K₃ L₃ : CochainComplex C ℤ}
     (φ₁ : K₁ ⟶ L₁) (φ₂ : K₂ ⟶ L₂) (φ₂' : K₂' ⟶ L₂') (φ₃ : K₃ ⟶ L₃)
     {a₁ : K₁ ⟶ K₂} {b₁ : L₁ ⟶ L₂} (c₁ : φ₁ ≫ b₁ = a₁ ≫ φ₂)
     {a₂ : K₂ ⟶ K₃} {b₂ : L₂ ⟶ L₃} (c₂ : φ₂ ≫ b₂ = a₂ ≫ φ₃)
@@ -155,7 +155,7 @@ cone of the image is compatible with the morphisms of cones induced by commuting
 therefore an isomorphism of *towers* of cones, which is what a comparison of Koszul towers
 needs. -/
 @[reassoc]
-lemma mapHomologicalComplexIso_hom_map {K₁ L₁ K₂ L₂ : CochainComplex C ℤ}
+lemma _root_.Stacks.CochainComplex.mappingCone.mapHomologicalComplexIso_hom_map {K₁ L₁ K₂ L₂ : CochainComplex C ℤ}
     (φ₁ : K₁ ⟶ L₁) (φ₂ : K₂ ⟶ L₂) (a : K₁ ⟶ K₂) (b : L₁ ⟶ L₂) (comm : φ₁ ≫ b = a ≫ φ₂) :
     (H.mapHomologicalComplex (ComplexShape.up ℤ)).map (map φ₁ φ₂ a b comm) ≫
         (mapHomologicalComplexIso φ₂ H).hom =
@@ -458,7 +458,7 @@ lemma isIso_sectionsDerivedUnit_app
   have h : IsIso ((derivedSectionsOverUnit X ρ).app
       ((HomotopyCategory.quotient (SheafOfModules.{u} (structureSheafRing X))
         (ComplexShape.up ℤ)).obj I)) :=
-    (Functor.hasPointwiseRightDerivedFunctor_and_isIso_app_of_exists_quasiIso_isKInjective
+    (CategoryTheory.Functor.hasPointwiseRightDerivedFunctor_and_isIso_app_of_exists_quasiIso_isKInjective
       ((sectionsOver X ρ).mapHomotopyCategory (ComplexShape.up ℤ) ⋙ DerivedCategory.Qh)
       (fun K ↦ ⟨(Stacks.Injectives.kInjectiveResolutionFunctor
           (SheafOfModules.{u} (structureSheafRing X))).obj K,

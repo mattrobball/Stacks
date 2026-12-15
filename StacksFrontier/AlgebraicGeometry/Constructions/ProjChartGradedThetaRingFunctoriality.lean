@@ -69,7 +69,7 @@ representative.
 
 open CategoryTheory TopologicalSpace
 open AlgebraicGeometry HomogeneousLocalization HomogeneousIdeal Graded
-open AlgebraicGeometry.ProjectiveSpectrum.Proj (integerGrading)
+open _root_.Stacks.AlgebraicGeometry.ProjectiveSpectrum.Proj (integerGrading)
 open Stacks.TensorPowers (natTensorPow)
 open Stacks.NonvanishingOpen (nonvanishingOpen)
 open Stacks.GradedLocalization (gradedPiece)
@@ -95,7 +95,7 @@ variable {A B σ τ : Type u} [CommRing A] [CommRing B]
   {𝒜 : ℕ → σ} {ℬ : ℕ → τ} [GradedRing 𝒜] [GradedRing ℬ] (φ : 𝒜 →+*ᵍ ℬ)
   {T : Scheme.{u}} {L : T.Modules} [Stacks.Ample.IsInvertibleModule T L]
   (ψ : GradedSections ℬ L) {d : ℕ} {f : A} (hf : f ∈ 𝒜 d) {V : T.Opens}
-  (hV : V ≤ nonvanishingOpen T (natTensorPow L d) ((comap φ ψ).toFun d ⟨f, hf⟩))
+  (hV : V ≤ nonvanishingOpen T (natTensorPow L d) ((ProjChartGradedRingFunctoriality.comap φ ψ).toFun d ⟨f, hf⟩))
   (hV' : V ≤ nonvanishingOpen T (natTensorPow L d) (ψ.toFun d ⟨φ f, map_mem φ hf⟩))
 
 /-! ### Natural degree -/
@@ -106,11 +106,11 @@ Both sides are quotients of the same two values of `ψ`; the denominators are `�
 left and `ψ((φ f) ^ j)` on the right, equal by `map_pow`, which
 `…ProjChartGradedDivision.divTop_toFun_congr` absorbs. -/
 public theorem chartSectionOf_comap (n j : ℕ) {x : A} (hx : x ∈ 𝒜 (j * d + n)) :
-    chartSectionOf (comap φ ψ) hf hV n j hx
+    chartSectionOf (ProjChartGradedRingFunctoriality.comap φ ψ) hf hV n j hx
       = chartSectionOf ψ (map_mem φ hf) hV' n j (map_mem φ hx) :=
   divTop_toFun_congr ψ (map_mem φ (HomogeneousRatios.pow_mem hf j))
     (HomogeneousRatios.pow_mem (map_mem φ hf) j) n (map_mem φ hx) (map_mem φ hx)
-    ((comap φ ψ).le_nonvanishingOpen_pow hf hV j)
+    ((ProjChartGradedRingFunctoriality.comap φ ψ).le_nonvanishingOpen_pow hf hV j)
     (ψ.le_nonvanishingOpen_pow (map_mem φ hf) hV' j) rfl (map_pow φ f j) rfl
 
 /-- **The chart-level comparison of `χ = ψ ∘ φ` in degree `n` is that of `ψ`**, read at a fraction
@@ -127,8 +127,8 @@ public theorem chartSection_comap (n : ℕ)
       = LocalizedModule.mk x (⟨f ^ j, ⟨j, rfl⟩⟩ : Submonoid.powers f))
     (hz : (z : LocalizedModule.Away (φ f) B)
       = LocalizedModule.mk (φ x) (⟨(φ f) ^ j, ⟨j, rfl⟩⟩ : Submonoid.powers (φ f))) :
-    chartSection (comap φ ψ) hf hV n y = chartSection ψ (map_mem φ hf) hV' n z :=
-  ((chartSection_mk (comap φ ψ) hf hV n y j x hx hy).trans
+    chartSection (ProjChartGradedRingFunctoriality.comap φ ψ) hf hV n y = chartSection ψ (map_mem φ hf) hV' n z :=
+  ((chartSection_mk (ProjChartGradedRingFunctoriality.comap φ ψ) hf hV n y j x hx hy).trans
       (chartSectionOf_comap φ ψ hf hV hV' n j hx)).trans
     (chartSection_mk ψ (map_mem φ hf) hV' n z j (φ x) (map_mem φ hx) hz).symm
 
@@ -138,11 +138,11 @@ public theorem chartSection_comap (n : ℕ)
 may be any integer.  The congruence is `…ProjChartGradedDivision.intDivTop_intValue_congr`. -/
 public theorem intChartSectionOf_comap (n : ℤ) (j e : ℕ)
     (he : ((j * d : ℕ) : ℤ) + n = (e : ℕ)) {x : A} (hx : x ∈ 𝒜 e) :
-    intChartSectionOf (comap φ ψ) hf hV n j e he hx
+    intChartSectionOf (ProjChartGradedRingFunctoriality.comap φ ψ) hf hV n j e he hx
       = intChartSectionOf ψ (map_mem φ hf) hV' n j e he (map_mem φ hx) :=
   intDivTop_intValue_congr ψ n (map_mem φ (HomogeneousRatios.pow_mem hf j))
     (HomogeneousRatios.pow_mem (map_mem φ hf) j) (map_mem φ hx) (map_mem φ hx) he he
-    (le_nonvanishingOpen_intValue_pow (comap φ ψ) hf hV j)
+    (le_nonvanishingOpen_intValue_pow (ProjChartGradedRingFunctoriality.comap φ ψ) hf hV j)
     (le_nonvanishingOpen_intValue_pow ψ (map_mem φ hf) hV' j) rfl (map_pow φ f j) rfl
 
 /-- **`chartSection_comap` in arbitrary integer degree.**  This is the degreewise statement the
@@ -158,9 +158,9 @@ public theorem intChartSection_comap (hd : 0 < d) (n : ℤ)
       = LocalizedModule.mk x (⟨f ^ j, ⟨j, rfl⟩⟩ : Submonoid.powers f))
     (hz : (z : LocalizedModule.Away (φ f) B)
       = LocalizedModule.mk (φ x) (⟨(φ f) ^ j, ⟨j, rfl⟩⟩ : Submonoid.powers (φ f))) :
-    intChartSection (comap φ ψ) hf hV hd n y
+    intChartSection (ProjChartGradedRingFunctoriality.comap φ ψ) hf hV hd n y
       = intChartSection ψ (map_mem φ hf) hV' hd n z :=
-  ((intChartSection_mk (comap φ ψ) hf hV hd n y j e he x hx hy).trans
+  ((intChartSection_mk (ProjChartGradedRingFunctoriality.comap φ ψ) hf hV hd n y j e he x hx hy).trans
       (intChartSectionOf_comap φ ψ hf hV hV' n j e he hx)).trans
     (intChartSection_mk ψ (map_mem φ hf) hV' hd n z j e he (φ x) (map_mem φ hx) hz).symm
 

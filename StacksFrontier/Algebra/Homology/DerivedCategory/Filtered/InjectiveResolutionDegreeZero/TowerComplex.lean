@@ -11,11 +11,12 @@ assembles into a filtered cochain complex concentrated in degrees `≥ 0`; its g
 complexes of the graded pieces, and a filtered complex concentrated in degree `0` maps to it.
 -/
 
+namespace Stacks
 @[expose] public section
 
 universe w v u
 
-open CategoryTheory Limits Opposite HomologicalComplex
+open _root_.CategoryTheory Limits Opposite _root_.HomologicalComplex
 
 variable {𝒜 : Type u} [Category.{v} 𝒜] [Abelian 𝒜]
 
@@ -23,8 +24,9 @@ variable {𝒜 : Type u} [Category.{v} 𝒜] [Abelian 𝒜]
 section FilteredInjectiveResolutionDegreeZero
 
 namespace CochainComplex.FilteredInjective.Resolution
+open scoped _root_.CochainComplex
 
-open CategoryTheory Limits Opposite CategoryTheory.FilteredObject
+open _root_.CategoryTheory Limits Opposite _root_.CategoryTheory.FilteredObject
 
 section Tower
 
@@ -150,7 +152,7 @@ private lemma towerStepComplexMap_comp_ι (I : ℕ → FilteredObject 𝒜 ℤ�
     (d : ∀ n : ℕ, I n ⟶ I (n + 1)) (hd : ∀ n : ℕ, (d n ≫ d (n + 1)).hom = 0) (p : ℤ) :
     towerStepComplexMap I d hd p ≫ towerStepComplexι I d hd p =
       towerStepComplexι I d hd (p + 1) :=
-  towerComplexMap_comp_eq _ _ _ _ _ _ (fun n => (I n).filtration.diagram_map_comp_ι_app _)
+  towerComplexMap_comp_eq _ _ _ _ _ _ (fun n => (CategoryTheory.Filtration.diagram_map_comp_ι_app (I n).filtration _))
 
 /-- The filtered complex assembled from a tower `I^0 ⟶ I^1 ⟶ ⋯` of filtered objects whose
 consecutive differentials compose to zero: the complex of the underlying objects in degrees `≥ 0`,
@@ -188,7 +190,7 @@ degree: in degree `n = k ≥ 0` the bounds of `F^• I^k` serve, and in negative
 vanishes. -/
 private lemma exists_isIso_isZero_towerFilteredComplex (I : ℕ → FilteredObject 𝒜 ℤᵒᵖ)
     (d : ∀ n : ℕ, I n ⟶ I (n + 1)) (hd : ∀ n : ℕ, (d n ≫ d (n + 1)).hom = 0)
-    (hfin : ∀ n : ℕ, (I n).filtration.IsFinite) (n : ℤ) :
+    (hfin : ∀ n : ℕ, (CategoryTheory.Filtration.IsFinite (I n).filtration)) (n : ℤ) :
     ∃ p q : ℤ, IsIso (((towerFilteredComplex I d hd).filtration.ι.app (op p)).f n) ∧
       IsZero (((towerFilteredComplex I d hd).filtration.obj (op q)).X n) := by
   rcases lt_or_ge n 0 with hn | hn
@@ -458,33 +460,33 @@ private lemma π_comp_cokernelTowerIso_hom {M N : ℕ → 𝒜} {e : ∀ n : ℕ
 
 /-- The projection `F^p K^• ⟶ gr^p K^•` of a filtered complex onto its `p`-th graded piece. -/
 private noncomputable abbrev gradedPieceProj (M : FilteredObject (CochainComplex 𝒜 ℤ) ℤᵒᵖ)
-    (p : ℤ) : M.filtration.obj (op p) ⟶ (gr p).obj M :=
+    (p : ℤ) : M.filtration.obj (op p) ⟶ (CategoryTheory.FilteredObject.gr p).obj M :=
   cokernel.π (M.filtration.diagram.map (homOfLE (Int.le_add_one le_rfl) : (p : ℤ) ⟶ p + 1).op)
 
 private lemma gradedPieceProj_comp_map {M N : FilteredObject (CochainComplex 𝒜 ℤ) ℤᵒᵖ}
     (γ : M ⟶ N) (p : ℤ) :
-    gradedPieceProj M p ≫ (gr p).map γ =
+    gradedPieceProj M p ≫ (CategoryTheory.FilteredObject.gr p).map γ =
       γ.natTrans.app (op p) ≫ gradedPieceProj N p :=
   cokernel.π_desc _ _ _
 
 private lemma gradedPieceπ_comp_evalGradedPieceIso_inv
     (M : FilteredObject (CochainComplex 𝒜 ℤ) ℤᵒᵖ) (p n : ℤ) :
-    grMapπ (succHom p) (evalFil M n) ≫ (evalGradedPieceIso M p n).inv = (gradedPieceProj M p).f n :=
+    CategoryTheory.FilteredObject.grMapπ (CategoryTheory.FilteredObject.succHom p) (evalFil M n) ≫ (evalGradedPieceIso M p n).inv = (gradedPieceProj M p).f n :=
   π_comp_evalCokernelIso_inv _ n
 
 private lemma isZero_gradedPiece_X (M : FilteredObject (CochainComplex 𝒜 ℤ) ℤᵒᵖ) (p n : ℤ)
     (hM : IsZero ((M.filtration.obj (op p)).X n)) :
-    IsZero (((gr p).obj M).X n) := by
-  have : Epi ((evalFil M n).filtration.step (succHom p)) := hM.epi _
+    IsZero (((CategoryTheory.FilteredObject.gr p).obj M).X n) := by
+  have : Epi ((CategoryTheory.Filtration.step (evalFil M n).filtration (CategoryTheory.FilteredObject.succHom p))) := hM.epi _
   exact IsZero.of_iso (isZero_cokernel_of_epi _) (evalGradedPieceIso M p n)
 
 /-- A composite of morphisms of filtered objects whose underlying composite vanishes has vanishing
 graded pieces. -/
 lemma gradedPiece_map_comp_eq_zero {A B D : FilteredObject 𝒜 ℤᵒᵖ} (g₁ : A ⟶ B)
     (g₂ : B ⟶ D) (hg : (g₁ ≫ g₂).hom = 0) (p : ℤ) :
-    (gr p).map g₁ ≫ (gr p).map g₂ = 0 := by
-  rw [← cancel_epi (grMapπ (succHom p) A), comp_zero, ← Category.assoc, grMapπ_map,
-    Category.assoc, grMapπ_map, ← Category.assoc,
+    (CategoryTheory.FilteredObject.gr p).map g₁ ≫ (CategoryTheory.FilteredObject.gr p).map g₂ = 0 := by
+  rw [← cancel_epi (CategoryTheory.FilteredObject.grMapπ (CategoryTheory.FilteredObject.succHom p) A), comp_zero, ← Category.assoc, CategoryTheory.FilteredObject.grMapπ_map,
+    Category.assoc, CategoryTheory.FilteredObject.grMapπ_map, ← Category.assoc,
     show g₁.natTrans.app (op p) ≫ g₂.natTrans.app (op p) = 0 from
       natTrans_app_eq_zero (g₁ ≫ g₂) hg (op p), zero_comp]
 
@@ -538,7 +540,7 @@ private lemma towerFilteredComplex_diagram_map (I : ℕ → FilteredObject 𝒜 
       towerStepComplexMap I d hd p := by
   have := mono_towerStepComplexι I d hd p
   refine (cancel_mono (towerStepComplexι I d hd p)).mp ?_
-  exact (Filtration.diagram_map_comp_ι_app (towerFilteredComplex I d hd).filtration
+  exact (CategoryTheory.Filtration.diagram_map_comp_ι_app (towerFilteredComplex I d hd).filtration
       (homOfLE (Int.le_add_one le_rfl) : (p : ℤ) ⟶ p + 1).op).trans
     (towerStepComplexMap_comp_ι I d hd p).symm
 
@@ -556,7 +558,7 @@ private noncomputable def gradedPieceTower (I : ℕ → FilteredObject 𝒜 ℤ�
 private noncomputable def gradedPieceTowerXIso (I : ℕ → FilteredObject 𝒜 ℤᵒᵖ)
     (d : ∀ n : ℕ, I n ⟶ I (n + 1)) (hd : ∀ n : ℕ, (d n ≫ d (n + 1)).hom = 0) (p : ℤ) {n : ℤ}
     {k : ℕ} (h : (k : ℤ) = n) :
-    (gradedPieceTower I d hd p).X n ≅ (gr p).obj (I k) :=
+    (gradedPieceTower I d hd p).X n ≅ (CategoryTheory.FilteredObject.gr p).obj (I k) :=
   cokernelTowerXIso _ _ _ h
 
 private lemma isZero_gradedPieceTower_X (I : ℕ → FilteredObject 𝒜 ℤᵒᵖ)
@@ -568,14 +570,14 @@ private lemma gradedPieceTower_d (I : ℕ → FilteredObject 𝒜 ℤᵒᵖ)
     (d : ∀ n : ℕ, I n ⟶ I (n + 1)) (hd : ∀ n : ℕ, (d n ≫ d (n + 1)).hom = 0) (p : ℤ) (k : ℕ)
     {i j : ℤ} (hi : (k : ℤ) = i) (hj : ((k + 1 : ℕ) : ℤ) = j) :
     (gradedPieceTower I d hd p).d i j = (gradedPieceTowerXIso I d hd p hi).hom ≫
-      (gr p).map (d k) ≫ (gradedPieceTowerXIso I d hd p hj).inv :=
+      (CategoryTheory.FilteredObject.gr p).map (d k) ≫ (gradedPieceTowerXIso I d hd p hj).inv :=
   towerComplex_d _ _ _ k hi hj
 
 /-- Exactness of `gr^p(I^k) ⟶ gr^p(I^{k + 1}) ⟶ gr^p(I^{k + 2})` is exactness of the complex of
 graded pieces in degree `k + 1`. -/
 private lemma exactAt_gradedPieceTower (I : ℕ → FilteredObject 𝒜 ℤᵒᵖ)
     (d : ∀ n : ℕ, I n ⟶ I (n + 1)) (hd : ∀ n : ℕ, (d n ≫ d (n + 1)).hom = 0) (p : ℤ) (k : ℕ)
-    (hex : (ShortComplex.mk ((gr p).map (d k)) ((gr p).map (d (k + 1)))
+    (hex : (ShortComplex.mk ((CategoryTheory.FilteredObject.gr p).map (d k)) ((CategoryTheory.FilteredObject.gr p).map (d (k + 1)))
       (gradedPiece_map_comp_eq_zero (d k) (d (k + 1)) (hd k) p)).Exact) :
     (gradedPieceTower I d hd p).ExactAt ((k : ℤ) + 1) :=
   exactAt_towerComplex _ _ _ k hex
@@ -590,7 +592,7 @@ private lemma gradedPieceTowerπ_f (I : ℕ → FilteredObject 𝒜 ℤᵒᵖ)
     (d : ∀ n : ℕ, I n ⟶ I (n + 1)) (hd : ∀ n : ℕ, (d n ≫ d (n + 1)).hom = 0) (p : ℤ) {n : ℤ}
     {k : ℕ} (h : (k : ℤ) = n) :
     (gradedPieceTowerπ I d hd p).f n = (towerStepComplexXIso I d hd p h).hom ≫
-      grMapπ (succHom p) (I k) ≫ (gradedPieceTowerXIso I d hd p h).inv :=
+      CategoryTheory.FilteredObject.grMapπ (CategoryTheory.FilteredObject.succHom p) (I k) ≫ (gradedPieceTowerXIso I d hd p h).inv :=
   cokernelTowerπ_f _ _ _ h
 
 /-- **The graded pieces of the filtered complex of a tower are the complex of the graded pieces of
@@ -598,7 +600,7 @@ its terms.** The filtration steps `F^p I^•` are the complexes of the towers `n
 cokernels of complexes are computed degreewise. -/
 private noncomputable def gradedPieceTowerIso (I : ℕ → FilteredObject 𝒜 ℤᵒᵖ)
     (d : ∀ n : ℕ, I n ⟶ I (n + 1)) (hd : ∀ n : ℕ, (d n ≫ d (n + 1)).hom = 0) (p : ℤ) :
-    (gr p).obj (towerFilteredComplex I d hd) ≅
+    (CategoryTheory.FilteredObject.gr p).obj (towerFilteredComplex I d hd) ≅
       gradedPieceTower I d hd p :=
   cokernelIsoOfEq (towerFilteredComplex_diagram_map I d hd p) ≪≫ cokernelTowerIso _ _ _ _
 
@@ -734,10 +736,10 @@ private noncomputable def towerHom (K : FilteredObject (CochainComplex 𝒜 ℤ)
             towerStepComplexι I d hd q'.unop =
             K.filtration.ι.app q ≫ towerHomHom K I α d hd hK hα := by
           rw [Category.assoc, towerHomApp_comp_ι, ← Category.assoc,
-            Filtration.diagram_map_comp_ι_app K.filtration g]
+            CategoryTheory.Filtration.diagram_map_comp_ι_app K.filtration g]
         have e3 : (towerFilteredComplex I d hd).filtration.diagram.map g ≫
             towerStepComplexι I d hd q'.unop = towerStepComplexι I d hd q.unop :=
-          Filtration.diagram_map_comp_ι_app (towerFilteredComplex I d hd).filtration g
+          CategoryTheory.Filtration.diagram_map_comp_ι_app (towerFilteredComplex I d hd).filtration g
         have e2 : (towerHomApp K I α d hd hK hα q ≫
             (towerFilteredComplex I d hd).filtration.diagram.map g) ≫
             towerStepComplexι I d hd q'.unop =
@@ -762,23 +764,23 @@ private lemma towerHom_gradedPiece_f_zero (K : FilteredObject (CochainComplex �
     (I : ℕ → FilteredObject 𝒜 ℤᵒᵖ) (α : evalFil K 0 ⟶ I 0) (d : ∀ n : ℕ, I n ⟶ I (n + 1))
     (hd : ∀ n : ℕ, (d n ≫ d (n + 1)).hom = 0) (hK : ∀ n : ℤ, n ≠ 0 → IsZero (K.X.X n))
     (hα : (α ≫ d 0).hom = 0) (p : ℤ) :
-    (((gr p).map (towerHom K I α d hd hK hα)) ≫
+    (((CategoryTheory.FilteredObject.gr p).map (towerHom K I α d hd hK hα)) ≫
         (gradedPieceTowerIso I d hd p).hom).f 0 =
-      (evalGradedPieceIso K p 0).hom ≫ (gr p).map α ≫
+      (evalGradedPieceIso K p 0).hom ≫ (CategoryTheory.FilteredObject.gr p).map α ≫
         (gradedPieceTowerXIso I d hd p (k := 0) (n := 0) rfl).inv := by
-  rw [← Iso.inv_comp_eq, ← cancel_epi (grMapπ (succHom p) (evalFil K 0))]
-  have hL : grMapπ (succHom p) (evalFil K 0) ≫ (evalGradedPieceIso K p 0).inv ≫
-      (((gr p).map (towerHom K I α d hd hK hα)) ≫
+  rw [← Iso.inv_comp_eq, ← cancel_epi (CategoryTheory.FilteredObject.grMapπ (CategoryTheory.FilteredObject.succHom p) (evalFil K 0))]
+  have hL : CategoryTheory.FilteredObject.grMapπ (CategoryTheory.FilteredObject.succHom p) (evalFil K 0) ≫ (evalGradedPieceIso K p 0).inv ≫
+      (((CategoryTheory.FilteredObject.gr p).map (towerHom K I α d hd hK hα)) ≫
         (gradedPieceTowerIso I d hd p).hom).f 0 =
-      ((gradedPieceProj K p ≫ (gr p).map
+      ((gradedPieceProj K p ≫ (CategoryTheory.FilteredObject.gr p).map
         (towerHom K I α d hd hK hα) ≫ (gradedPieceTowerIso I d hd p).hom).f 0) := by
     rw [← Category.assoc, gradedPieceπ_comp_evalGradedPieceIso_inv]
     exact (HomologicalComplex.comp_f _ _ 0).symm
-  have hR : grMapπ (succHom p) (evalFil K 0) ≫ (gr p).map α ≫
+  have hR : CategoryTheory.FilteredObject.grMapπ (CategoryTheory.FilteredObject.succHom p) (evalFil K 0) ≫ (CategoryTheory.FilteredObject.gr p).map α ≫
       (gradedPieceTowerXIso I d hd p (k := 0) rfl).inv =
-      α.natTrans.app (op p) ≫ grMapπ (succHom p) (I 0) ≫
+      α.natTrans.app (op p) ≫ CategoryTheory.FilteredObject.grMapπ (CategoryTheory.FilteredObject.succHom p) (I 0) ≫
         (gradedPieceTowerXIso I d hd p (k := 0) (n := 0) rfl).inv := by
-    rw [← Category.assoc, grMapπ_map, Category.assoc]
+    rw [← Category.assoc, CategoryTheory.FilteredObject.grMapπ_map, Category.assoc]
   rw [hL, hR, ← Category.assoc, gradedPieceProj_comp_map, Category.assoc,
     gradedPieceProj_comp_gradedPieceTowerIso_hom]
   have hsplit : ((towerHom K I α d hd hK hα).natTrans.app (op p) ≫
@@ -795,3 +797,4 @@ end CochainComplex.FilteredInjective.Resolution
 end FilteredInjectiveResolutionDegreeZero
 
 end
+end Stacks

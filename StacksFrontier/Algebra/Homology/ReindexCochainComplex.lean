@@ -35,11 +35,13 @@ The construction of `reindexBy` needs only `HasZeroMorphisms`; additivity is nee
 transparency as the terms `F.X (k + n)` of `F`.
 -/
 
+namespace Stacks
 @[expose] public section
 
 open CategoryTheory
 
 namespace CochainComplex
+open scoped _root_.CochainComplex
 
 /-- The reindexing of a cochain complex `F` by an integer `k`: the cochain complex whose term in
 degree `n` is `F^{k + n}` and whose differentials are those of `F`, with no sign. -/
@@ -113,3 +115,4 @@ lemma negOnePow_shift_summand_cancel (k p q : ℤ) :
 end CochainComplex
 
 end
+end Stacks

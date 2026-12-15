@@ -66,7 +66,9 @@ multiplication `I • J` of two ideals is their product.
 
 @[expose] public section
 
+namespace Stacks
 namespace DividedPowers
+open scoped _root_.DividedPowers
 
 add_to_stacks 07GM "factorial_identity" DividedPowers.factorial_mul_dpow_eq_pow
 
@@ -108,7 +110,7 @@ public theorem exists_dividedPowers_iff_factorial_mul_eq_pow
     have hf : Function.Injective f :=
       Algebra.TensorProduct.includeRight_injective Rat.intCast_injective
     let J : Ideal B := I.map f
-    let dpQ : _root_.DividedPowers J := RatAlgebra.dividedPowers J
+    let dpQ : _root_.DividedPowers J := DividedPowers.RatAlgebra.dividedPowers J
     have hmap (n : ℕ) (x : A) (hx : x ∈ I) :
         f (proposedDpow I γ n x) = dpQ.dpow n (f x) := by
       by_cases hn : n = 0
@@ -250,7 +252,7 @@ private def compCoeff (n i : ℕ) (k : Multiset ℕ) : ℕ :=
 single element, in the form of a finite product. -/
 private theorem localProdDpow {A : Type*} [CommRing A] (f : ℕ → A → A)
     (x : A) (hzero : f 0 x = 1)
-    (hmul : ∀ m n, f m x * f n x = (choose (m + n) m : A) * f (m + n) x)
+    (hmul : ∀ m n, f m x * f n x = (Nat.choose (m + n) m : A) * f (m + n) x)
     {ι : Type*} (s : Finset ι) (n : ι → ℕ) :
     (∏ i ∈ s, f (n i) x) = (multinomial s n : A) * f (s.sum n) x := by
   classical
@@ -266,23 +268,23 @@ private theorem localProdDpow {A : Type*} [CommRing A] (f : ℕ → A → A)
 axiom at a single element. -/
 private theorem localDpowPow {A : Type*} [CommRing A] (f : ℕ → A → A)
     (x : A) (hzero : f 0 x = 1)
-    (hmul : ∀ m n, f m x * f n x = (choose (m + n) m : A) * f (m + n) x)
+    (hmul : ∀ m n, f m x * f n x = (Nat.choose (m + n) m : A) * f (m + n) x)
     {j k : ℕ} (hj : j ≠ 0) :
     (f j x) ^ k = ((k.factorial * uniformBell k j : ℕ) : A) * f (k * j) x := by
   induction k with
   | zero => simp [hzero, Nat.uniformBell_zero_left]
   | succ k ih =>
-      have hcoef : k.factorial * uniformBell k j * choose (k * j + j) (k * j) =
+      have hcoef : k.factorial * uniformBell k j * Nat.choose (k * j + j) (k * j) =
           (k + 1).factorial * uniformBell (k + 1) j := by
         apply Nat.eq_of_mul_eq_mul_right (pow_pos (Nat.factorial_pos j) (k + 1))
         calc
-          (k.factorial * uniformBell k j * choose (k * j + j) (k * j)) *
+          (k.factorial * uniformBell k j * Nat.choose (k * j + j) (k * j)) *
                 j.factorial ^ (k + 1) =
               (uniformBell k j * j.factorial ^ k * k.factorial) *
-                (choose (k * j + j) (k * j) * j.factorial) := by
+                (Nat.choose (k * j + j) (k * j) * j.factorial) := by
             rw [pow_succ]
             ring
-          _ = choose (k * j + j) (k * j) * (k * j)! * j.factorial := by
+          _ = Nat.choose (k * j + j) (k * j) * (k * j)! * j.factorial := by
             rw [Nat.uniformBell_mul_eq k hj]
             ring
           _ = ((k + 1) * j)! := by
@@ -304,10 +306,10 @@ private theorem localMulDpowAdd {A : Type*} [CommRing A] (I : Ideal A)
     (f : ℕ → A → A) (x y : A) (hx : x ∈ I) (hy : y ∈ I)
     (hadd : ∀ {n x y}, x ∈ I → y ∈ I →
       f n (x + y) = (antidiagonal n).sum (fun k ↦ f k.1 x * f k.2 y))
-    (hmulx : ∀ m n, f m x * f n x = (choose (m + n) m : A) * f (m + n) x)
-    (hmuly : ∀ m n, f m y * f n y = (choose (m + n) m : A) * f (m + n) y)
+    (hmulx : ∀ m n, f m x * f n x = (Nat.choose (m + n) m : A) * f (m + n) x)
+    (hmuly : ∀ m n, f m y * f n y = (Nat.choose (m + n) m : A) * f (m + n) y)
     {m n : ℕ} :
-    f m (x + y) * f n (x + y) = (choose (m + n) m : A) * f (m + n) (x + y) := by
+    f m (x + y) * f n (x + y) = (Nat.choose (m + n) m : A) * f (m + n) (x + y) := by
   simp only [hadd hx hy, Finset.sum_mul_sum, ← Finset.sum_product']
   have hf : ∀ z : (ℕ × ℕ) × ℕ × ℕ,
       f z.1.1 x * f z.1.2 y * (f z.2.1 x * f z.2.2 y) =
@@ -407,11 +409,11 @@ private theorem localDpowCompAddAux {A : Type*} [CommRing A] (I : Ideal A)
     (hmul : ∀ {n a x}, x ∈ I → f n (a * x) = a ^ n * f n x)
     {m n : ℕ} (hn : n ≠ 0) {a b : A} (ha : a ∈ I) (hb : b ∈ I)
     (ha_mul : ∀ m n,
-      f m a * f n a = (choose (m + n) m : A) * f (m + n) a)
+      f m a * f n a = (Nat.choose (m + n) m : A) * f (m + n) a)
     (ha_comp : ∀ {m n}, n ≠ 0 →
       f m (f n a) = (uniformBell m n : A) * f (m * n) a)
     (hb_mul : ∀ m n,
-      f m b * f n b = (choose (m + n) m : A) * f (m + n) b)
+      f m b * f n b = (Nat.choose (m + n) m : A) * f (m + n) b)
     (hb_comp : ∀ {m n}, n ≠ 0 →
       f m (f n b) = (uniformBell m n : A) * f (m * n) b) :
     f m (f n (a + b)) =
@@ -510,7 +512,7 @@ private theorem localDpowCompCoeffs {m n p : ℕ} (hn : n ≠ 0) (hp : p ≤ m *
   conv_lhs => rw [← Polynomial.coeff_X_add_one_pow ℚ (m * n) p]
   let A := ℚ[X]
   let I : Ideal A := ⊤
-  let hI : _root_.DividedPowers I := RatAlgebra.dividedPowers ⊤
+  let hI : _root_.DividedPowers I := DividedPowers.RatAlgebra.dividedPowers ⊤
   have h1 : (1 : A) ∈ I := Submodule.mem_top
   have hX : Polynomial.X ∈ I := Submodule.mem_top
   have hAux := localDpowCompAddAux I hI.dpow
@@ -525,7 +527,7 @@ private theorem localDpowCompCoeffs {m n p : ℕ} (hn : n ≠ 0) (hp : p ≤ m *
     ← mul_assoc, mul_comm (Polynomial.C (uniformBell m n : ℚ)), mul_assoc,
     Polynomial.C_eq_natCast, ← hI.dpow_comp hn Submodule.mem_top, hAux,
     ← Polynomial.C_eq_natCast, Finset.mul_sum, Polynomial.finsetSum_coeff]
-  simp only [hI, RatAlgebra.dpow_eq_inv_fact_smul _ _ Submodule.mem_top, map_natCast,
+  simp only [hI, DividedPowers.RatAlgebra.dpow_eq_inv_fact_smul _ _ Submodule.mem_top, map_natCast,
     Ring.inverse_eq_inv',
     Algebra.mul_smul_comm, one_pow, mul_one, AddMonoidAlgebra.coeff_smul_apply,
     Polynomial.coeff_natCast_mul, smul_eq_mul]
@@ -571,7 +573,7 @@ public theorem exists_dividedPowers_of_axioms_on_generators
     (dpow_mul : ∀ {n : ℕ} {a x : A}, x ∈ I →
       dpow n (a * x) = a ^ n * dpow n x)
     (mul_dpow_on_generators : ∀ {m n : ℕ} {x : A}, x ∈ S →
-      dpow m x * dpow n x = (choose (m + n) m : A) * dpow (m + n) x)
+      dpow m x * dpow n x = (Nat.choose (m + n) m : A) * dpow (m + n) x)
     (dpow_comp_on_generators : ∀ {m n : ℕ} {x : A}, n ≠ 0 → x ∈ S →
       dpow m (dpow n x) = (uniformBell m n : A) * dpow (m * n) x) :
     ∃ hI : _root_.DividedPowers I, ∀ (n : ℕ) {x : A}, x ∈ I → hI.dpow n x = dpow n x := by
@@ -582,7 +584,7 @@ public theorem exists_dividedPowers_of_axioms_on_generators
     · simp [hn, dpow_zero I.zero_mem]
     · simpa [hn] using dpow_mul (n := n) (a := 0) (x := 0) I.zero_mem
   have hmul_span : ∀ x ∈ Ideal.span S, ∀ m n,
-      dpow m x * dpow n x = (choose (m + n) m : A) * dpow (m + n) x := by
+      dpow m x * dpow n x = (Nat.choose (m + n) m : A) * dpow (m + n) x := by
     intro x hx
     induction hx using Submodule.span_induction with
     | mem x hxS => exact fun m n ↦ mul_dpow_on_generators hxS
@@ -598,19 +600,19 @@ public theorem exists_dividedPowers_of_axioms_on_generators
         intro m n
         have hxI : x ∈ I := hS.symm ▸ hx
         change dpow m (a * x) * dpow n (a * x) =
-          (choose (m + n) m : A) * dpow (m + n) (a * x)
+          (Nat.choose (m + n) m : A) * dpow (m + n) (a * x)
         calc
           dpow m (a * x) * dpow n (a * x) =
               a ^ m * a ^ n * (dpow m x * dpow n x) := by
                 rw [dpow_mul hxI, dpow_mul hxI]
                 ring
           _ = a ^ m * a ^ n *
-                ((choose (m + n) m : A) * dpow (m + n) x) := by rw [ih m n]
-          _ = (choose (m + n) m : A) * dpow (m + n) (a * x) := by
+                ((Nat.choose (m + n) m : A) * dpow (m + n) x) := by rw [ih m n]
+          _ = (Nat.choose (m + n) m : A) * dpow (m + n) (a * x) := by
                 rw [dpow_mul hxI]
                 ring
   have hmul_all : ∀ {x}, x ∈ I → ∀ m n,
-      dpow m x * dpow n x = (choose (m + n) m : A) * dpow (m + n) x :=
+      dpow m x * dpow n x = (Nat.choose (m + n) m : A) * dpow (m + n) x :=
     fun {x} hx ↦ hmul_span x (hS ▸ hx)
   have hcomp_span : ∀ x ∈ Ideal.span S, ∀ m n, n ≠ 0 →
       dpow m (dpow n x) = (uniformBell m n : A) * dpow (m * n) x := by
@@ -879,3 +881,4 @@ public lemma existsUnique_on_ideal_add {A : Type*} [CommRing A] {I J : Ideal A}
 end TwoIdeals
 
 end DividedPowers
+end Stacks

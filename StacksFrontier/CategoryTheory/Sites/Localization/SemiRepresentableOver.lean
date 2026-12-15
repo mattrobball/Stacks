@@ -60,11 +60,12 @@ presheaves on `C`, and `C/X` has `v`-valued homs, so `F` is defined on `FormalCo
 * [Stacks Project, Tag 01G2](https://stacks.math.columbia.edu/tag/01G2)
 -/
 
+namespace Stacks
 @[expose] public section
 
 universe w' w v u
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 namespace CategoryTheory.OverShriek
 
@@ -145,6 +146,7 @@ instance preservesColimitsOfSize_presheafFunctor :
 end CategoryTheory.OverShriek
 
 namespace CategoryTheory.Limits.FormalCoproduct
+open scoped _root_.CategoryTheory.Limits.FormalCoproduct
 
 variable {C : Type u} [Category.{v} C] (X : C)
 
@@ -240,3 +242,4 @@ noncomputable instance preservesLimitsOfSize_yonedaOver :
 end CategoryTheory.Limits.FormalCoproduct
 
 end
+end Stacks

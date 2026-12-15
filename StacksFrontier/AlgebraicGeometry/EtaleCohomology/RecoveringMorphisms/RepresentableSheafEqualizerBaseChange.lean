@@ -68,17 +68,17 @@ universe u
 
 namespace Stacks.EtaleCohomology
 
-open AlgebraicGeometry Stacks.Sheaves.PolynomialSystem
+open _root_.AlgebraicGeometry Stacks.Sheaves.PolynomialSystem
 
 attribute [local instance] Stacks.sheafCommRingObj
 
 attribute [local instance] isAffine_inclusion_obj_base
 
-variable (B : BigEtaleSite.{u}) {X : Scheme.{u}} (hX : B.Contains X) [IsAffine X]
+variable (B : AlgebraicGeometry.BigEtaleSite.{u}) {X : Scheme.{u}} (hX : B.Contains X) [IsAffine X]
   {R₀ : CommRingCat.{u}} (φ : R₀ ⟶ Γ(X, ⊤))
-  (W : SmallEtale B X hX) [IsAffine ((SmallEtale.toScheme B X hX).obj W)] {n : ℕ}
+  (W : AlgebraicGeometry.SmallEtale B X hX) [IsAffine ((AlgebraicGeometry.SmallEtale.toScheme B X hX).obj W)] {n : ℕ}
   (P : Fin n → MvPolynomial (Fin n) R₀)
-  (pres : StandardPresentationOver ((SmallEtale.toScheme B X hX).obj W)
+  (pres : StandardPresentationOver ((AlgebraicGeometry.SmallEtale.toScheme B X hX).obj W)
     (B.inclusion.map W.obj.hom) (fun j => MvPolynomial.map φ.hom (P j)))
 
 /-- The structure map of a chart on global functions, read from the base ring `R₀` through `φ`:
@@ -86,40 +86,40 @@ variable (B : BigEtaleSite.{u}) {X : Scheme.{u}} (hX : B.Contains X) [IsAffine X
 `AlgebraicGeometry.SmallEtale.structureBaseSection`, written through `CommRingCat.ofHom` so that
 its underlying ring homomorphism is the composite on the nose, which is the form
 `MvPolynomial.IsSolution` wants. -/
-def baseChangeStructureSection (U : (SmallEtale B X hX)ᵒᵖ) :
-    R₀ ⟶ (SmallEtale.commRingStructureSheaf B X hX).obj.obj U :=
-  CommRingCat.ofHom ((SmallEtale.structureBaseSection B X hX U).hom.comp φ.hom)
+def baseChangeStructureSection (U : (AlgebraicGeometry.SmallEtale B X hX)ᵒᵖ) :
+    R₀ ⟶ (AlgebraicGeometry.SmallEtale.commRingStructureSheaf B X hX).obj.obj U :=
+  CommRingCat.ofHom ((AlgebraicGeometry.SmallEtale.structureBaseSection B X hX U).hom.comp φ.hom)
 
 omit [IsAffine X] in
 /-- **The structure maps from the base ring are compatible with restriction**, so `𝒪_X` is a
 sheaf of `R₀`-algebras.  It is `AlgebraicGeometry.SmallEtale.structureBaseSection_comp_map`
 precomposed with `φ`. -/
-theorem baseChangeStructureSection_comp_map {U U' : (SmallEtale B X hX)ᵒᵖ} (g : U ⟶ U') :
+theorem baseChangeStructureSection_comp_map {U U' : (AlgebraicGeometry.SmallEtale B X hX)ᵒᵖ} (g : U ⟶ U') :
     baseChangeStructureSection B hX φ U ≫
-        (SmallEtale.commRingStructureSheaf B X hX).obj.map g =
+        (AlgebraicGeometry.SmallEtale.commRingStructureSheaf B X hX).obj.map g =
       baseChangeStructureSection B hX φ U' := by
   refine CommRingCat.hom_ext (RingHom.ext fun r => ?_)
-  exact congrArg (fun ψ : Γ(X, ⊤) ⟶ (SmallEtale.commRingStructureSheaf B X hX).obj.obj U' =>
-    ψ.hom (φ.hom r)) (SmallEtale.structureBaseSection_comp_map B X hX g)
+  exact congrArg (fun ψ : Γ(X, ⊤) ⟶ (AlgebraicGeometry.SmallEtale.commRingStructureSheaf B X hX).obj.obj U' =>
+    ψ.hom (φ.hom r)) (AlgebraicGeometry.SmallEtale.structureBaseSection_comp_map B X hX g)
 
 /-- **The sections of `h_W` over a chart are the solutions of `P` over the base ring `R₀`.**
 This is `Stacks.EtaleCohomology.smallEtaleSolutionEquiv` for the base-changed system `φP` over
 `Γ(X, ⊤)`, re-read as a statement about `P` over `R₀` by `MvPolynomial.isSolutionMapEquiv`. -/
-def smallEtaleSolutionEquivBase (U : (SmallEtale B X hX)ᵒᵖ) :
-    (Sheaf.sectionsFunctor (SmallEtale.topology B X hX) U).obj
-        ((smallEtaleYoneda B X hX).obj W) ≃
-      {b : Fin n → (SmallEtale.commRingStructureSheaf B X hX).obj.obj U //
+def smallEtaleSolutionEquivBase (U : (AlgebraicGeometry.SmallEtale B X hX)ᵒᵖ) :
+    (CategoryTheory.Sheaf.sectionsFunctor (AlgebraicGeometry.SmallEtale.topology B X hX) U).obj
+        ((AlgebraicGeometry.smallEtaleYoneda B X hX).obj W) ≃
+      {b : Fin n → (AlgebraicGeometry.SmallEtale.commRingStructureSheaf B X hX).obj.obj U //
         MvPolynomial.IsSolution P (baseChangeStructureSection B hX φ U).hom b} :=
   (smallEtaleSolutionEquiv B hX W (fun j => MvPolynomial.map φ.hom (P j)) pres U).trans
     (MvPolynomial.isSolutionMapEquiv P φ.hom
-      (SmallEtale.structureBaseSection B X hX U).hom)
+      (AlgebraicGeometry.SmallEtale.structureBaseSection B X hX U).hom)
 
 /-- The solution a section of `h_W` names does not depend on which of the two readings of the
 system it is taken in: `MvPolynomial.isSolutionMapEquiv` only re-reads the property, not the
 tuple. -/
-theorem smallEtaleSolutionEquivBase_coe (U : (SmallEtale B X hX)ᵒᵖ)
-    (t : (Sheaf.sectionsFunctor (SmallEtale.topology B X hX) U).obj
-      ((smallEtaleYoneda B X hX).obj W)) :
+theorem smallEtaleSolutionEquivBase_coe (U : (AlgebraicGeometry.SmallEtale B X hX)ᵒᵖ)
+    (t : (CategoryTheory.Sheaf.sectionsFunctor (AlgebraicGeometry.SmallEtale.topology B X hX) U).obj
+      ((AlgebraicGeometry.smallEtaleYoneda B X hX).obj W)) :
     (smallEtaleSolutionEquivBase B hX φ W P pres U t).val =
       (smallEtaleSolutionEquiv B hX W (fun j => MvPolynomial.map φ.hom (P j)) pres U t).val :=
   rfl
@@ -127,22 +127,22 @@ theorem smallEtaleSolutionEquivBase_coe (U : (SmallEtale B X hX)ᵒᵖ)
 /-- **The identification is natural in the chart**, which is what makes it a presentation of the
 *sheaf* `h_W`.  It is `Stacks.EtaleCohomology.smallEtaleSolutionEquiv_naturality`, the re-reading
 of the solution property being invisible to the tuple. -/
-theorem smallEtaleSolutionEquivBase_naturality {U U' : (SmallEtale B X hX)ᵒᵖ} (g : U ⟶ U')
-    (t : (Sheaf.sectionsFunctor (SmallEtale.topology B X hX) U).obj
-      ((smallEtaleYoneda B X hX).obj W)) (i : Fin n) :
-    ((SmallEtale.commRingStructureSheaf B X hX).obj.map g).hom
+theorem smallEtaleSolutionEquivBase_naturality {U U' : (AlgebraicGeometry.SmallEtale B X hX)ᵒᵖ} (g : U ⟶ U')
+    (t : (CategoryTheory.Sheaf.sectionsFunctor (AlgebraicGeometry.SmallEtale.topology B X hX) U).obj
+      ((AlgebraicGeometry.smallEtaleYoneda B X hX).obj W)) (i : Fin n) :
+    ((AlgebraicGeometry.SmallEtale.commRingStructureSheaf B X hX).obj.map g).hom
         ((smallEtaleSolutionEquivBase B hX φ W P pres U t).val i) =
       (smallEtaleSolutionEquivBase B hX φ W P pres U'
-        (((smallEtaleYoneda B X hX).obj W).obj.map g t)).val i :=
+        (((AlgebraicGeometry.smallEtaleYoneda B X hX).obj W).obj.map g t)).val i :=
   smallEtaleSolutionEquiv_naturality B hX W (fun j => MvPolynomial.map φ.hom (P j)) pres g t i
 
 /-- The morphism `h_W ⟶ ∏ᵢ 𝒪_X` sending an `X`-morphism `U ⟶ W` to the solution of `P` over
 `R₀` that it names. -/
 def smallEtaleYonedaCoordinatesBase :
-    (smallEtaleYoneda B X hX).obj W ⟶
-      ∏ᶜ fun _ : Fin n => Stacks.underlyingRingSheaf (SmallEtale.topology B X hX)
-        (SmallEtale.commRingStructureSheaf B X hX) :=
-  solutionCoordinates (SmallEtale.commRingStructureSheaf B X hX) R₀
+    (AlgebraicGeometry.smallEtaleYoneda B X hX).obj W ⟶
+      ∏ᶜ fun _ : Fin n => Stacks.underlyingRingSheaf (AlgebraicGeometry.SmallEtale.topology B X hX)
+        (AlgebraicGeometry.SmallEtale.commRingStructureSheaf B X hX) :=
+  solutionCoordinates (AlgebraicGeometry.SmallEtale.commRingStructureSheaf B X hX) R₀
     (baseChangeStructureSection B hX φ) P (smallEtaleSolutionEquivBase B hX φ W P pres)
     (fun {_ _} g t i => smallEtaleSolutionEquivBase_naturality B hX φ W P pres g t i)
 
@@ -171,12 +171,12 @@ presentation of `Γ(W, ⊤)` in the pushed-forward polynomials is the datum, and
 right one for `W = X ×_Y V` is `MvPolynomial.homOverMapCoeffEquiv`. -/
 def isLimitForkSmallEtaleYonedaBase :
     IsLimit (Fork.ofι (smallEtaleYonedaCoordinatesBase B hX φ W P pres)
-      (solutionCoordinates_comp_evalSystemHom (SmallEtale.commRingStructureSheaf B X hX)
+      (solutionCoordinates_comp_evalSystemHom (AlgebraicGeometry.SmallEtale.commRingStructureSheaf B X hX)
         R₀ (baseChangeStructureSection B hX φ)
         (fun {_ _} g => baseChangeStructureSection_comp_map B hX φ g) P
         (smallEtaleSolutionEquivBase B hX φ W P pres)
         (fun {_ _} g t i => smallEtaleSolutionEquivBase_naturality B hX φ W P pres g t i))) :=
-  isLimitForkOfSolutionEquiv (SmallEtale.commRingStructureSheaf B X hX) R₀
+  isLimitForkOfSolutionEquiv (AlgebraicGeometry.SmallEtale.commRingStructureSheaf B X hX) R₀
     (baseChangeStructureSection B hX φ)
     (fun {_ _} g => baseChangeStructureSection_comp_map B hX φ g) P
     (smallEtaleSolutionEquivBase B hX φ W P pres)

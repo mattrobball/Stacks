@@ -248,10 +248,10 @@ dropped is its `htw` and `hpow` hypotheses. -/
 theorem exists_immersion_projectiveSpaceOver_of_isAmple_of_two (hL : IsAmple X L)
     [hf : LocallyOfFiniteType f] (hch : ChartImmersion f L) (hpass : TwistPassage f L) :
     ∃ d₀ : ℕ, 1 ≤ d₀ ∧ ∀ d : ℕ, d₀ ≤ d →
-      ∃ (n : ℕ) (i : X ⟶ projectiveSpaceOver n S),
+      ∃ (n : ℕ) (i : X ⟶ AlgebraicGeometry.projectiveSpaceOver n S),
         IsImmersion i ∧
         i ≫ pullback.fst (terminal.from S)
-          (terminal.from (projectiveSpaceAtUniverse.{u} n)) = f ∧
+          (terminal.from (AlgebraicGeometry.projectiveSpaceAtUniverse.{u} n)) = f ∧
         Nonempty (tensorPowModule X L (d : ℤ) ≅
           (Scheme.Modules.pullback i).obj (projectiveSpaceTwistingSheaf n S)) :=
   exists_immersion_projectiveSpaceOver_of_isAmple' f L hL

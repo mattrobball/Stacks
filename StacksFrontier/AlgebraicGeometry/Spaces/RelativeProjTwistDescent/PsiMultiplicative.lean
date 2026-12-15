@@ -106,7 +106,7 @@ namespace AlgebraicGeometry.Space
 
 /-- Three images of a functor followed by a morphism are the image of the composite followed by
 it; stated on variables, so that it applies up to definitional equality of the spellings. -/
-private theorem map_comp_map_comp_map_comp_eq {C D : Type*} [Category C] [Category D] (F : C ⥤ D)
+private theorem _root_.Stacks.AlgebraicGeometry.Space.map_comp_map_comp_map_comp_eq {C D : Type*} [Category C] [Category D] (F : C ⥤ D)
     {X₁ X₂ X₃ X₄ : C} {Y : D} (a : X₁ ⟶ X₂) (b : X₂ ⟶ X₃) (c : X₃ ⟶ X₄) (m : F.obj X₄ ⟶ Y) :
     F.map a ≫ F.map b ≫ F.map c ≫ m = F.map (a ≫ b ≫ c) ≫ m := by
   simp only [Functor.map_comp, Category.assoc]
@@ -116,9 +116,9 @@ sheaves of graded algebras carries the pulled-back multiplication to the multipl
 `fh = k ≫ h` and a homomorphism `φ : h^*G ⟶ D` of sheaves of graded algebras, the family
 `fh^*G_n ≅ k^*h^*G_n ⟶ k^*D_n` carries the multiplication of `G`, pulled back along `fh` and read
 through the comparison of Stacks 01CD, to the multiplication of `k^*D`. -/
-theorem pullbackTensorIso_inv_comp_map_mulSheaf_comp_of_hom {W P' S' : Scheme.{u}}
+theorem _root_.Stacks.AlgebraicGeometry.Space.pullbackTensorIso_inv_comp_map_mulSheaf_comp_of_hom {W P' S' : Scheme.{u}}
     (fh : W ⟶ S') (k : W ⟶ P') (h : P' ⟶ S') (e : fh = k ≫ h)
-    (G : SheafOfModules.GradedAlgebra.{u, u}
+    (G : Stacks.SheafOfModules.GradedAlgebra.{u, u}
       (Stacks.RingedSpace.structureRingSheaf S'.toRingedSpace))
     (D' : Stacks.AlgebraicGeometry.RelativeProjTwists.SchemeGradedAlgebra P')
     (φ : Stacks.AlgebraicGeometry.RelativeProjBaseChangeTwist.pbAlgS h G ⟶ D')
@@ -128,27 +128,27 @@ theorem pullbackTensorIso_inv_comp_map_mulSheaf_comp_of_hom {W P' S' : Scheme.{u
       (Scheme.Modules.pullbackComp k h).inv.app (G.piece n) ≫
         (Scheme.Modules.pullback k).map (φ.app n)) (i j : ℤ) :
     (Stacks.AlgebraicGeometry.ModuleLimits.pullbackTensorIso fh (G.piece i) (G.piece j)).inv ≫
-        (Scheme.Modules.pullback fh).map (SheafOfModules.GradedAlgebra.mulSheaf G i j) ≫
+        (Scheme.Modules.pullback fh).map (Stacks.SheafOfModules.GradedAlgebra.mulSheaf G i j) ≫
         ψ' (i + j) =
       (Functor.uncurry.obj (Stacks.SheafOfModules.Tensor.sheafTensor.{u, u, u, u, u}
           ⟨W.toRingedSpace.presheaf, W.toRingedSpace.IsSheaf⟩)).map
         ((ψ' i, ψ' j) : (_, _) ⟶ (_, _)) ≫
-        SheafOfModules.GradedAlgebra.mulSheaf
+        Stacks.SheafOfModules.GradedAlgebra.mulSheaf
           (Stacks.AlgebraicGeometry.RelativeProjBaseChangeTwist.pbAlgS k D') i j := by
   subst hψ'
   subst e
   have h0 := Stacks.RingedSpace.mulSheaf_pullbackGradedAlgebra (k ≫ h).toLRSHom.toShHom G i j
-  have h1 := mulSheaf_comp_tensorSheafMap_of_hom
+  have h1 := Stacks.AlgebraicGeometry.Space.mulSheaf_comp_tensorSheafMap_of_hom
     (Stacks.AlgebraicGeometry.GradedAlgebraPullbackComp.pullbackGradedAlgebraCongrIso G
       (rfl : k ≫ h = k ≫ h)).hom i j
-  have h2 := mulSheaf_comp_tensorSheafMap_of_hom
+  have h2 := Stacks.AlgebraicGeometry.Space.mulSheaf_comp_tensorSheafMap_of_hom
     (Stacks.AlgebraicGeometry.GradedAlgebraPullbackComp.pullbackGradedAlgebraCompIso G k h).inv i j
-  have h3 := mulSheaf_comp_tensorSheafMap_of_hom
+  have h3 := Stacks.AlgebraicGeometry.Space.mulSheaf_comp_tensorSheafMap_of_hom
     (Stacks.RingedSpace.pullbackGradedAlgebraMap k.toLRSHom.toShHom φ) i j
   have k1 : (Stacks.AlgebraicGeometry.ModuleLimits.pullbackTensorIso (k ≫ h) (G.piece i)
       (G.piece j)).inv ≫
-        (Scheme.Modules.pullback (k ≫ h)).map (SheafOfModules.GradedAlgebra.mulSheaf G i j) =
-      SheafOfModules.GradedAlgebra.mulSheaf
+        (Scheme.Modules.pullback (k ≫ h)).map (Stacks.SheafOfModules.GradedAlgebra.mulSheaf G i j) =
+      Stacks.SheafOfModules.GradedAlgebra.mulSheaf
         (Stacks.AlgebraicGeometry.RelativeProjBaseChangeTwist.pbAlgS (k ≫ h) G) i j := by
     rw [h0]
     rfl
@@ -157,7 +157,7 @@ theorem pullbackTensorIso_inv_comp_map_mulSheaf_comp_of_hom {W P' S' : Scheme.{u
   refine ((reassoc_of% h1) _).trans ?_
   refine (congrArg (fun z => _ ≫ z) ((reassoc_of% h2) _)).trans ?_
   refine (congrArg (fun z => _ ≫ _ ≫ z) h3).trans ?_
-  refine (map_comp_map_comp_map_comp_eq _ _ _ _ _).trans ?_
+  refine (Stacks.AlgebraicGeometry.Space.map_comp_map_comp_map_comp_eq _ _ _ _ _).trans ?_
   rfl
 
 /-- **The transpose of Tag 01NR's `ψ`, read on a scheme `W` through `fh = k ≫ π`, carries the
@@ -165,7 +165,7 @@ pulled-back multiplication to the multiplication of the twists**: for a quasi-co
 algebra `𝒜` on `S'`, twists `D` of `Proj_{S'}(𝒜)`, `k : W ⟶ Proj_{S'}(𝒜)` and `fh = k ≫ π`, the
 family `fh^*𝒜_n ≅ k^*π^*𝒜_n ⟶ k^*𝒪(n)` (`n ≥ 0`) of transposes of `ψ` carries the multiplication of
 `𝒜`, pulled back along `fh` and read through Stacks 01CD, to the multiplication of `k^*⨁ 𝒪(n)`. -/
-theorem pullbackTensorIso_inv_comp_map_mulSheaf_comp_psi {S' W : Scheme.{u}}
+theorem _root_.Stacks.AlgebraicGeometry.Space.pullbackTensorIso_inv_comp_map_mulSheaf_comp_psi {S' W : Scheme.{u}}
     {A : Stacks.AlgebraicGeometry.RelativeProjBridge.SheafGradedAlgebra.{u} S'}
     (D : Stacks.AlgebraicGeometry.RelativeProjTwists.TwistData A) (fh : W ⟶ S')
     (k : W ⟶ (relativeProj A).scheme) (e : fh = k ≫ (relativeProj A).toBase)
@@ -179,16 +179,16 @@ theorem pullbackTensorIso_inv_comp_map_mulSheaf_comp_psi {S' W : Scheme.{u}}
     (Stacks.AlgebraicGeometry.ModuleLimits.pullbackTensorIso fh (A.piece (i : ℤ))
         (A.piece (j : ℤ))).inv ≫
         (Scheme.Modules.pullback fh).map
-          (SheafOfModules.GradedAlgebra.mulSheaf (situationAlgebra A) (i : ℤ) (j : ℤ)) ≫
+          (Stacks.SheafOfModules.GradedAlgebra.mulSheaf (situationAlgebra A) (i : ℤ) (j : ℤ)) ≫
         χ (i + j) =
       (Functor.uncurry.obj (Stacks.SheafOfModules.Tensor.sheafTensor.{u, u, u, u, u}
           ⟨W.toRingedSpace.presheaf, W.toRingedSpace.IsSheaf⟩)).map
         ((χ i, χ j) : (_, _) ⟶ (_, _)) ≫
-        SheafOfModules.GradedAlgebra.mulSheaf
+        Stacks.SheafOfModules.GradedAlgebra.mulSheaf
           (Stacks.AlgebraicGeometry.RelativeProjBaseChangeTwist.pbAlgS k D.algebra)
           (i : ℤ) (j : ℤ) := by
   obtain rfl : χ = _ := funext hχ
-  exact pullbackTensorIso_inv_comp_map_mulSheaf_comp_of_hom fh k (relativeProj A).toBase e
+  exact Stacks.AlgebraicGeometry.Space.pullbackTensorIso_inv_comp_map_mulSheaf_comp_of_hom fh k (relativeProj A).toBase e
     (situationAlgebra A) D.algebra D.psiTransposePullbackHom _ rfl (i : ℤ) (j : ℤ)
 
 /-- **Tag 01NR's `ψ` in adjoint form along a factorization carries the pulled-back multiplication
@@ -196,28 +196,28 @@ to the multiplication of the twists**: for `f = ι ≫ π`, the morphisms
 `AlgebraicGeometry.Space.pullbackAdjointPsi A ι f hf n : f^*A_n ⟶ ι^*𝒪(n)` carry the multiplication
 of `A`, pulled back along `f` and read through Stacks 01CD, to the multiplication of
 `ι^*⨁ 𝒪(n)`. -/
-theorem pullbackTensorIso_inv_comp_pullbackAdjointPsi {X Y : Scheme.{u}}
+theorem _root_.Stacks.AlgebraicGeometry.Space.pullbackTensorIso_inv_comp_pullbackAdjointPsi {X Y : Scheme.{u}}
     (A : Stacks.AlgebraicGeometry.RelativeProjBridge.SheafGradedAlgebra.{u} Y)
     (ι : X ⟶ (relativeProj A).scheme) (f : X ⟶ Y) (hf : f = ι ≫ (relativeProj A).toBase)
     (i j : ℕ) :
     (Stacks.AlgebraicGeometry.ModuleLimits.pullbackTensorIso f (A.piece (i : ℤ))
         (A.piece (j : ℤ))).inv ≫
         (Scheme.Modules.pullback f).map
-          (SheafOfModules.GradedAlgebra.mulSheaf (situationAlgebra A) (i : ℤ) (j : ℤ)) ≫
-        pullbackAdjointPsi A ι f hf (i + j) =
+          (Stacks.SheafOfModules.GradedAlgebra.mulSheaf (situationAlgebra A) (i : ℤ) (j : ℤ)) ≫
+        Stacks.AlgebraicGeometry.Space.pullbackAdjointPsi A ι f hf (i + j) =
       (Functor.uncurry.obj (Stacks.SheafOfModules.Tensor.sheafTensor.{u, u, u, u, u}
           ⟨X.toRingedSpace.presheaf, X.toRingedSpace.IsSheaf⟩)).map
-        ((pullbackAdjointPsi A ι f hf i, pullbackAdjointPsi A ι f hf j) : (_, _) ⟶ (_, _)) ≫
-        SheafOfModules.GradedAlgebra.mulSheaf
+        ((Stacks.AlgebraicGeometry.Space.pullbackAdjointPsi A ι f hf i, Stacks.AlgebraicGeometry.Space.pullbackAdjointPsi A ι f hf j) : (_, _) ⟶ (_, _)) ≫
+        Stacks.SheafOfModules.GradedAlgebra.mulSheaf
           (Stacks.AlgebraicGeometry.RelativeProjBaseChangeTwist.pbAlgS ι
             (Tag07ZGTwist.twistAlgebra A))
           (i : ℤ) (j : ℤ) :=
-  pullbackTensorIso_inv_comp_map_mulSheaf_comp_psi (GluedTwistAlgebra.twistDataOfGradedAlgebra A)
-    f ι hf (pullbackAdjointPsi A ι f hf) (fun _ => rfl) i j
+  Stacks.AlgebraicGeometry.Space.pullbackTensorIso_inv_comp_map_mulSheaf_comp_psi (GluedTwistAlgebra.twistDataOfGradedAlgebra A)
+    f ι hf (Stacks.AlgebraicGeometry.Space.pullbackAdjointPsi A ι f hf) (fun _ => rfl) i j
 
 namespace RelativeProjSituation
 
-variable (s : RelativeProjSituation.{u, m})
+variable (s : Stacks.AlgebraicGeometry.Space.RelativeProjSituation.{u, m})
 
 /-- **`ψ` on the scheme of `V ×_X P` carries the pulled-back multiplication of `v^*𝒜` to the
 multiplication of the twists** (the scheme-level input of Stacks 084D): the inverse comparison of
@@ -225,11 +225,11 @@ Stacks 01CD, followed by the pullback along `V ×_X P ⟶ V` of the multiplicati
 `ψ_{i+j}` (`AlgebraicGeometry.Space.RelativeProjSituation.psiChartSchemeHomOfAdjoint`, which is
 `AlgebraicGeometry.Space.pullbackAdjointPsi` at the point `v` by definition), is `ψ_i ⊗ ψ_j`
 followed by the multiplication `𝒪(i) ⊗ 𝒪(j) ⟶ 𝒪(i + j)` of the twists on `V ×_X P`. -/
-theorem pullbackTensorIso_inv_comp_psiChartSchemeHomOfAdjoint
-    (V : BigFppfOver s.site s.base s.containsBase) (v : yoneda.obj V ⟶ s.space.obj) (i j : ℕ) :
-    type_of% (pullbackTensorIso_inv_comp_pullbackAdjointPsi (s.shrink.pointAlgebra V v)
+theorem _root_.Stacks.AlgebraicGeometry.Space.RelativeProjSituation.pullbackTensorIso_inv_comp_psiChartSchemeHomOfAdjoint
+    (V : Stacks.AlgebraicGeometry.BigFppfOver s.site s.base s.containsBase) (v : yoneda.obj V ⟶ s.space.obj) (i j : ℕ) :
+    type_of% (Stacks.AlgebraicGeometry.Space.pullbackTensorIso_inv_comp_pullbackAdjointPsi (s.shrink.pointAlgebra V v)
       (s.toRelativeProj V v) (s.fibreToBase V v) (s.fibreToBase_eq V v) i j) :=
-  pullbackTensorIso_inv_comp_pullbackAdjointPsi (s.shrink.pointAlgebra V v) (s.toRelativeProj V v)
+  Stacks.AlgebraicGeometry.Space.pullbackTensorIso_inv_comp_pullbackAdjointPsi (s.shrink.pointAlgebra V v) (s.toRelativeProj V v)
     (s.fibreToBase V v) (s.fibreToBase_eq V v) i j
 
 end RelativeProjSituation

@@ -33,19 +33,21 @@ Let `X` be an integral scheme of finite type over a field whose local rings are 
 
 @[expose] public section
 
-open CategoryTheory IsLocalRing
+namespace Stacks
+open _root_.CategoryTheory _root_.IsLocalRing
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- **A locally quasi-finite endomorphism of an irreducible scheme of finite Krull dimension that
 is a closed map is surjective.** Its image is closed, and of the same dimension as the source,
 because a locally quasi-finite morphism identifies no two distinct points one of which
 specializes the other; a proper closed subset of an irreducible space of finite dimension has
 smaller dimension. -/
-theorem surjective_of_locallyQuasiFinite_of_isClosedMap {X : Scheme.{u}} [IrreducibleSpace X]
-    (f : X ⟶ X) [LocallyQuasiFinite f] (hcl : IsClosedMap f) (hfin : topologicalKrullDim X ≠ ⊤) :
+theorem surjective_of_locallyQuasiFinite_of_isClosedMap {X : AlgebraicGeometry.Scheme.{u}} [IrreducibleSpace X]
+    (f : X ⟶ X) [AlgebraicGeometry.LocallyQuasiFinite f] (hcl : IsClosedMap f) (hfin : topologicalKrullDim X ≠ ⊤) :
     Function.Surjective f := by
   rw [← Set.range_eq_univ]
   by_contra hne
@@ -77,17 +79,17 @@ surjective by `AlgebraicGeometry.surjective_of_locallyQuasiFinite_of_isClosedMap
 so by the dimension formula ([Stacks, Tag 02JU], the base being universally catenary) it preserves
 the dimensions of the local rings; its fibre rings have dimension zero; and miracle flatness
 ([Stacks, Tag 00R4]) applies at every point, regular local rings being Cohen–Macaulay. -/
-theorem flat_of_isFinite_of_isRegularLocalRing (k : Type u) [Field k] {X : Scheme.{u}}
-    (p : X ⟶ Spec (.of k)) [IsIntegral X] [LocallyOfFiniteType p] [QuasiCompact p]
-    (hreg : ∀ x : X, IsRegularLocalRing (X.presheaf.stalk x)) (f : X ⟶ X) [IsFinite f] :
-    Flat f := by
-  have : CompactSpace X := QuasiCompact.compactSpace_of_compactSpace p
-  have : IsLocallyNoetherian X := LocallyOfFiniteType.isLocallyNoetherian p
-  have : Surjective f := ⟨surjective_of_locallyQuasiFinite_of_isClosedMap f f.isClosedMap
+theorem flat_of_isFinite_of_isRegularLocalRing (k : Type u) [Field k] {X : AlgebraicGeometry.Scheme.{u}}
+    (p : X ⟶ AlgebraicGeometry.Spec (.of k)) [AlgebraicGeometry.IsIntegral X] [AlgebraicGeometry.LocallyOfFiniteType p] [AlgebraicGeometry.QuasiCompact p]
+    (hreg : ∀ x : X, IsRegularLocalRing (X.presheaf.stalk x)) (f : X ⟶ X) [AlgebraicGeometry.IsFinite f] :
+    AlgebraicGeometry.Flat f := by
+  have : CompactSpace X := AlgebraicGeometry.QuasiCompact.compactSpace_of_compactSpace p
+  have : AlgebraicGeometry.IsLocallyNoetherian X := AlgebraicGeometry.LocallyOfFiniteType.isLocallyNoetherian p
+  have : AlgebraicGeometry.Surjective f := ⟨surjective_of_locallyQuasiFinite_of_isClosedMap f f.isClosedMap
     (topologicalKrullDim_ne_top_of_locallyOfFiniteType k p)⟩
-  have : LocallyOfFiniteType f := inferInstance
+  have : AlgebraicGeometry.LocallyOfFiniteType f := inferInstance
   have hS := Scheme.isUniversallyCatenary_of_locallyOfFiniteType_over_field k p
-  rw [Flat.iff_flat_stalkMap]
+  rw [AlgebraicGeometry.Flat.iff_flat_stalkMap]
   intro x
   let : Algebra (X.presheaf.stalk (f x)) (X.presheaf.stalk x) := (f.stalkMap x).hom.toAlgebra
   have := hreg (f x)
@@ -106,3 +108,4 @@ theorem flat_of_isFinite_of_isRegularLocalRing (k : Type u) [Field k] {X : Schem
   exact ringKrullDim_stalk_eq_of_locallyQuasiFinite f hS x
 
 end AlgebraicGeometry
+end Stacks

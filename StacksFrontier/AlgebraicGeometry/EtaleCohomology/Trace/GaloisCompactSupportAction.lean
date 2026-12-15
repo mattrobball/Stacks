@@ -78,7 +78,7 @@ public def galoisRestrictionDerivedMap
   DerivedCategory.Plus.Q.map
       (selfMapComplexTwist.{u, r} Λ (fieldBaseChangeProj Y kbar) (galoisBaseChange Y kbar σ)
         (galoisBaseChange_comp_fst Y kbar σ) C) ≫
-    (Functor.mapCochainComplexPlusDerivedUnit
+    (CategoryTheory.Functor.mapCochainComplexPlusDerivedUnit
       (etaleModuleDirectImage.{u, r} Λ (galoisBaseChange Y kbar σ))).app
       ((etaleModuleInverseImage.{u, r} Λ (fieldBaseChangeProj Y kbar)).mapCochainComplexPlus.obj C)
 
@@ -102,7 +102,7 @@ end Twist
 section CompactSupport
 
 variable (Λ : Type r) [Ring Λ] {k : Type u} [Field k] {X : Scheme.{u}}
-  (f : X ⟶ Spec (.of k)) (j : CompactificationOf (Over.mk f))
+  (f : X ⟶ Spec (.of k)) (j : AlgebraicGeometry.CompactificationOf (Over.mk f))
   (kbar : Type u) [Field kbar] [Algebra k kbar]
 
 /-- **The complex `RΓ_c(X_k̄, K) = RΓ(X̄_k̄, (j_! K)|_{X̄_k̄})`** of Remark 03UI (2), for a bounded

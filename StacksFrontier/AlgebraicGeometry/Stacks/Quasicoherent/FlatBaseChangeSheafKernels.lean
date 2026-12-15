@@ -45,9 +45,10 @@ it, so the two flatness statements are the same one.
 * [Stacks Project, Tag 070R](https://stacks.math.columbia.edu/tag/070R)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u v w
 
@@ -55,7 +56,7 @@ namespace AlgebraicGeometry.Stack
 
 variable (B : BigFppfSite.{u}) (E : BigEtaleSite.{u}) (h : E.cutoff = B.cutoff)
   (S : Scheme.{u}) (hS : B.Contains S)
-  {𝒳 : Type v} [Category.{w} 𝒳] (p : 𝒳 ⥤ BigFppfOver B S hS) (hp : p.IsFiberedInGroupoids)
+  {𝒳 : Type v} [Category.{w} 𝒳] (p : 𝒳 ⥤ BigFppfOver B S hS) (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p))
   (τ : GrothendieckTopology B.Schemes) (hτ : τ ≤ B.topology)
   {x y : 𝒳} (φ : x ⟶ y)
 
@@ -79,8 +80,8 @@ section Cone
 variable {J : Type} [SmallCategory J] [FinCategory J]
   {K : J ⥤ SheafOfModules.{u} (SmallEtale.structureSheaf E (p.obj y).left.obj
     (contains_base B E h S hS p y))}
-  (hK : ∀ j, (K.obj j).IsQuasicoherentOnSite)
-  {c : Cone K} (hpt : c.pt.IsQuasicoherentOnSite)
+  (hK : ∀ j, (SheafOfModules.IsQuasicoherentOnSite (K.obj j)))
+  {c : Cone K} (hpt : (SheafOfModules.IsQuasicoherentOnSite c.pt))
 
 /-- A cone of quasi-coherent modules on the small étale site of the scheme below `y`, read in
 the full subcategory of quasi-coherent modules. -/
@@ -118,3 +119,4 @@ end Cone
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

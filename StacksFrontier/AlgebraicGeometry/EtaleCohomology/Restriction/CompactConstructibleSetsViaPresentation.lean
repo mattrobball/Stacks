@@ -44,13 +44,15 @@ preserves filtered colimits; that is exactly the assertion that the canonical ma
 * [Stacks Project, Tag 0738](https://stacks.math.columbia.edu/tag/0738)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- Let `X` be a quasi-compact and quasi-separated scheme and let `F` be a constructible sheaf of
 sets on `X_étale`. Then morphisms out of `F` commute with filtered colimits of sheaves of sets:
@@ -69,3 +71,4 @@ public theorem IsConstructibleSetSheaf.isFinitelyPresentable
 end AlgebraicGeometry
 
 end
+end Stacks

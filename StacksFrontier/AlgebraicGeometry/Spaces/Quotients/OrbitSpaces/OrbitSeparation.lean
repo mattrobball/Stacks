@@ -49,15 +49,17 @@ implication and the surjectivity condition directly.
 * [Stacks Project, Tag 0493](https://stacks.math.columbia.edu/tag/0493)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
   {Z : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} {R U : Over Z}
   {X : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
 
@@ -98,3 +100,4 @@ abbrev IsOrbitSpace (j : PreRelation R U) (φ : U.left ⟶ X) : Prop :=
 end AlgebraicGeometry.Space
 
 end
+end Stacks

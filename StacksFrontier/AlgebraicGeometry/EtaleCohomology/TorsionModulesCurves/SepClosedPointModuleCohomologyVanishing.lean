@@ -57,11 +57,11 @@ variable (Λ : Type r) [CommRing Λ] (Ω : Type u) [Field Ω] [IsSepClosed Ω]
 still an initial étale neighbourhood of that point.** This is
 `Stacks.EtaleCohomology.isInitialPointSmallEtaleIdElement` on `ULift`-wrapped data. -/
 def isInitial_ulift_pointSmallEtaleIdElement :
-    IsInitial (show (((pointSmallEtale (𝟙 (Spec (.of Ω)))).ulift.{max (u + 1) r})).fiber.Elements
+    IsInitial (show (((CategoryTheory.GrothendieckTopology.Point.ulift.{max (u + 1) r} (pointSmallEtale (𝟙 (Spec (.of Ω))))))).fiber.Elements
       from (Functor.Elements.mk (obj := Scheme.Etale.mk (𝟙 (Spec (.of Ω))))
         (ULift.up (pointSmallEtaleIdElement Ω)))) := by
   apply IsInitial.ofUniqueHom
-    (fun U : (((pointSmallEtale (𝟙 (Spec (.of Ω)))).ulift.{max (u + 1) r})).fiber.Elements ↦
+    (fun U : (((CategoryTheory.GrothendieckTopology.Point.ulift.{max (u + 1) r} (pointSmallEtale (𝟙 (Spec (.of Ω))))))).fiber.Elements ↦
       Functor.Elements.homMk
       (MorphismProperty.Over.homMk U.val.down.left (CategoryTheory.Over.w U.val.down)) ?_)
     (fun U morphism ↦ ?_)
@@ -77,21 +77,21 @@ def isInitial_ulift_pointSmallEtaleIdElement :
 /-- The germ at the identity lift of the canonical point, raised to the module-coefficient
 universe, of a section of a presheaf of `Λ`-modules over the final object. -/
 def sectionsToPresheafFiberIdModule :
-    (evaluation (Spec (.of Ω)).Etaleᵒᵖ (ModuleCat.{max (u + 1) r} Λ)).obj
+    (CategoryTheory.evaluation (Spec (.of Ω)).Etaleᵒᵖ (ModuleCat.{max (u + 1) r} Λ)).obj
         (op (Scheme.Etale.mk (𝟙 (Spec (.of Ω))))) ⟶
-      (((pointSmallEtale (𝟙 (Spec (.of Ω)))).ulift.{max (u + 1) r})).presheafFiber :=
-  (((pointSmallEtale (𝟙 (Spec (.of Ω)))).ulift.{max (u + 1) r})).toPresheafFiberNatTrans
+      (((CategoryTheory.GrothendieckTopology.Point.ulift.{max (u + 1) r} (pointSmallEtale (𝟙 (Spec (.of Ω))))))).presheafFiber :=
+  (((CategoryTheory.GrothendieckTopology.Point.ulift.{max (u + 1) r} (pointSmallEtale (𝟙 (Spec (.of Ω))))))).toPresheafFiberNatTrans
     (Scheme.Etale.mk (𝟙 (Spec (.of Ω)))) (ULift.up (pointSmallEtaleIdElement Ω))
 
 /-- **The fibre of a presheaf of `Λ`-modules at the canonical point of `Spec Ω` is evaluation at
 the final object of the site**: the module-coefficient analogue of
 `Stacks.EtaleCohomology.presheafFiberIdIsoSections`. -/
 def presheafFiberIdIsoSectionsModule :
-    (evaluation (Spec (.of Ω)).Etaleᵒᵖ (ModuleCat.{max (u + 1) r} Λ)).obj
+    (CategoryTheory.evaluation (Spec (.of Ω)).Etaleᵒᵖ (ModuleCat.{max (u + 1) r} Λ)).obj
         (op (Scheme.Etale.mk (𝟙 (Spec (.of Ω))))) ≅
-      (((pointSmallEtale (𝟙 (Spec (.of Ω)))).ulift.{max (u + 1) r})).presheafFiber := by
+      (((CategoryTheory.GrothendieckTopology.Point.ulift.{max (u + 1) r} (pointSmallEtale (𝟙 (Spec (.of Ω))))))).presheafFiber := by
   letI : ∀ P, IsIso ((sectionsToPresheafFiberIdModule Λ Ω).app P) := fun P ↦
-    ((((pointSmallEtale (𝟙 (Spec (.of Ω)))).ulift.{max (u + 1) r})).isColimitPresheafFiberCocone
+    ((((CategoryTheory.GrothendieckTopology.Point.ulift.{max (u + 1) r} (pointSmallEtale (𝟙 (Spec (.of Ω))))))).isColimitPresheafFiberCocone
         P).isIso_ι_app_of_isTerminal
       (op (Functor.Elements.mk (obj := Scheme.Etale.mk (𝟙 (Spec (.of Ω))))
         (ULift.up (pointSmallEtaleIdElement Ω))))
@@ -103,7 +103,7 @@ def presheafFiberIdIsoSectionsModule :
 global sections.** The module-coefficient analogue of
 `Stacks.EtaleCohomology.sheafFiberIdIsoGamma`. -/
 def sheafFiberIdIsoGammaModule :
-    (((pointSmallEtale (𝟙 (Spec (.of Ω)))).ulift.{max (u + 1) r})).sheafFiber
+    (((CategoryTheory.GrothendieckTopology.Point.ulift.{max (u + 1) r} (pointSmallEtale (𝟙 (Spec (.of Ω))))))).sheafFiber
         (A := ModuleCat.{max (u + 1) r} Λ) ≅
       Sheaf.Γ (smallEtaleTopology (Spec (.of Ω))) (ModuleCat.{max (u + 1) r} Λ) :=
   (Functor.isoWhiskerLeft
@@ -136,7 +136,7 @@ every object. -/
 theorem isZero_moduleEtaleCohomology_succ_sepClosedField
     (A : Sheaf (smallEtaleTopology (Spec (.of Ω))) (ModuleCat.{max (u + 1) r} Λ)) (n : ℕ) :
     IsZero ((moduleEtaleCohomology.{u, r, r} Λ (Spec (.of Ω)) (n + 1)).obj A) :=
-  Functor.isZero_rightDerived_of_exact _ A (n + 1) n.succ_pos
+  CategoryTheory.Functor.isZero_rightDerived_of_exact _ A (n + 1) n.succ_pos
 
 end Stacks.EtaleCohomology.TorsionModules
 

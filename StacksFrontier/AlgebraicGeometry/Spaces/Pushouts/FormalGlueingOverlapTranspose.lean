@@ -42,15 +42,17 @@ module categories, whereas the unfolded form is what
 * [Stacks Project, Tag 0AEW](https://stacks.math.columbia.edu/tag/0AEW)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u
 
 namespace AlgebraicGeometry.Space.FormalGlueingSituation
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
     (D : FormalGlueingSituation B S hS)
 
 /-- The comparison `j_* ∘ (f|_V)_* ⟶ f_* ∘ j'_*` of direct images around the glueing square: the
@@ -70,7 +72,7 @@ def overlapTranspose (t : D.moduleGlueingComma) :
         ((modulePushforward B S hS D.openImmersion).obj t.left) ⟶
       (modulePushforward B S hS D.openImmersionOver).obj
         ((modulePullback B S hS D.openImmersionOver).obj t.right) :=
-  Adjunction.squareTranspose (modulePullbackAdjunction B S hS D.openImmersion)
+  CategoryTheory.Adjunction.squareTranspose (modulePullbackAdjunction B S hS D.openImmersion)
     (modulePullbackAdjunction B S hS D.overlapRestriction)
     (modulePullbackAdjunction B S hS D.ambientMorphism)
     (modulePullbackAdjunction B S hS D.openImmersionOver) D.overlapPullbackComparison.inv
@@ -81,7 +83,7 @@ triple is: the counits of `j^* ⊣ j_*` and `j'^* ⊣ j'_*` are invertible, the 
 open immersions being fully faithful. -/
 theorem isIso_modulePullback_map_overlapTranspose (t : D.moduleGlueingComma) [IsIso t.hom] :
     IsIso ((modulePullback B S hS D.openImmersionOver).map
-      (Adjunction.squareTranspose (modulePullbackAdjunction B S hS D.openImmersion)
+      (CategoryTheory.Adjunction.squareTranspose (modulePullbackAdjunction B S hS D.openImmersion)
         (modulePullbackAdjunction B S hS D.overlapRestriction)
         (modulePullbackAdjunction B S hS D.ambientMorphism)
         (modulePullbackAdjunction B S hS D.openImmersionOver) D.overlapPullbackComparison.inv
@@ -102,7 +104,7 @@ theorem isIso_modulePullback_map_overlapTranspose (t : D.moduleGlueingComma) [Is
   have i2 : IsIso ((modulePullback B S hS D.overlapRestriction).map
       ((modulePullbackAdjunction B S hS D.openImmersion).counit.app t.left)) :=
     Functor.map_isIso _ _
-  have key := Adjunction.map_squareTranspose_comp_counit
+  have key := CategoryTheory.Adjunction.map_squareTranspose_comp_counit
     (modulePullbackAdjunction B S hS D.openImmersion)
     (modulePullbackAdjunction B S hS D.overlapRestriction)
     (modulePullbackAdjunction B S hS D.ambientMorphism)
@@ -121,3 +123,4 @@ theorem isIso_modulePullback_map_overlapTranspose (t : D.moduleGlueingComma) [Is
 end AlgebraicGeometry.Space.FormalGlueingSituation
 
 end
+end Stacks

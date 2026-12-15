@@ -60,7 +60,7 @@ every stalk of `M` there are `g : X ⟶ ℙⁿ_ℤ` and an isomorphism `α : g ^
 pullback of the `i`-th homogeneous coordinate to `sᵢ`. -/
 public theorem exists_hom_and_iso_pullback_twistingSheafAtUniverse
     (s : Fin (n + 1) → Γ(M, ⊤)) (hs : GeneratesStalks s) :
-    ∃ (g : X ⟶ projectiveSpaceAtUniverse.{u} n)
+    ∃ (g : X ⟶ AlgebraicGeometry.projectiveSpaceAtUniverse.{u} n)
       (α : (Scheme.Modules.pullback g).obj (twistingSheafAtUniverse.{u} n) ⟶ M),
       IsIso α ∧ ∀ i, α.app ⊤ (pullbackCoordSection.{u} g i) = s i := by
   obtain ⟨g, hpin⟩ := exists_hom_projectiveSpaceAtUniverse_of_generatesStalks
@@ -74,18 +74,18 @@ public theorem exists_hom_and_iso_pullback_twistingSheafAtUniverse
 `f : X ⟶ S`, and the twist is pulled back along the underlying morphism to the integral model. -/
 public theorem exists_hom_over_and_iso_pullback_twistingSheafAtUniverse
     (s : Fin (n + 1) → Γ(M, ⊤)) (hs : GeneratesStalks s) {S : Scheme.{u}} (f : X ⟶ S) :
-    ∃ p : X ⟶ projectiveSpaceOver n S,
+    ∃ p : X ⟶ AlgebraicGeometry.projectiveSpaceOver n S,
       p ≫ pullback.fst (terminal.from S)
-          (terminal.from (projectiveSpaceAtUniverse.{u} n)) = f ∧
+          (terminal.from (AlgebraicGeometry.projectiveSpaceAtUniverse.{u} n)) = f ∧
       ∃ α : (Scheme.Modules.pullback
-          (p ≫ projectiveSpaceOver.toIntegralAtUniverse n S)).obj
+          (p ≫ AlgebraicGeometry.projectiveSpaceOver.toIntegralAtUniverse n S)).obj
             (twistingSheafAtUniverse.{u} n) ⟶ M,
         IsIso α ∧ ∀ i, α.app ⊤ (pullbackCoordSection.{u}
-          (p ≫ projectiveSpaceOver.toIntegralAtUniverse n S) i) = s i := by
+          (p ≫ AlgebraicGeometry.projectiveSpaceOver.toIntegralAtUniverse n S) i) = s i := by
   obtain ⟨p, hf, hpin⟩ :=
     Stacks.ProjGlobalSectionsAppTop.exists_hom_projectiveSpaceOver_of_generatesStalks s hs f
   obtain ⟨α, hiso, hα⟩ := exists_iso_pullback_twistingSheafAtUniverse s
-    (p ≫ projectiveSpaceOver.toIntegralAtUniverse n S)
+    (p ≫ AlgebraicGeometry.projectiveSpaceOver.toIntegralAtUniverse n S)
     (isOpenCover_nvCover_of_generatesStalks s hs) hpin
   exact ⟨p, hf, α, hiso, hα⟩
 

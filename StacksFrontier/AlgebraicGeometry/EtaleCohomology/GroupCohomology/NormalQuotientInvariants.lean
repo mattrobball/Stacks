@@ -245,7 +245,7 @@ abbrev normalInvariantsRightDerived (i : ℤ) :
     ContinuousGModule.{u, max u v} Γ ⥤ ContinuousGModule.{u, max u v} (Γ ⧸ N) :=
   letI := HasDerivedCategory.standard (ContinuousGModule.{u, max u v} Γ)
   letI := HasDerivedCategory.standard (ContinuousGModule.{u, max u v} (Γ ⧸ N))
-  (normalInvariantsFunctor.{u, max u v} N).rightDerivedPlus i
+  (CategoryTheory.Functor.rightDerivedPlus (normalInvariantsFunctor.{u, max u v} N) i)
 
 variable (Γ) in
 /-- The right derived functor `RH⁰(Γ, -) : D⁺(Mod_Γ) ⥤ D⁺(Ab)` of taking invariants on discrete
@@ -263,11 +263,11 @@ end Derived
 -- taking invariants on discrete modules over a profinite group. Its homology, the left derived
 -- functors of the coinvariants on compact modules, is `Stacks.GroupHomology.groupHomologyFunctor`.
 add_to_stacks 03VI "the category of discrete G-modules has enough injectives"
-  _root_.continuousGModuleEnoughInjectives
+  continuousGModuleEnoughInjectives
 add_to_stacks 03VI "the cohomology functors Hⁱ(G, -) of a profinite group on discrete modules"
-  _root_.continuousGroupCohomologyFunctor
+  continuousGroupCohomologyFunctor
 add_to_stacks 03VI "the cohomology groups Hⁱ(G, M) of a profinite group on a discrete module"
-  _root_.continuousGroupCohomology
+  continuousGroupCohomology
 
 end Stacks.GroupCohomology
 

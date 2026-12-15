@@ -83,9 +83,10 @@ makes the choice irrelevant here.
 * [Stacks Project, Tag 06XQ](https://stacks.math.columbia.edu/tag/06XQ)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory CategoryTheory.Limits
 
 universe v u
 
@@ -106,6 +107,7 @@ theorem Functor.additive_of_isEquivalence {A : Type*} [Category* A] {B : Type*} 
 /-! ### Shifted Hom groups along an equivalence -/
 
 namespace ShiftedHom
+open scoped _root_.CategoryTheory.ShiftedHom
 
 /-- **An equivalence commuting with the shift identifies the shifted Hom groups**:
 `(X ⟶ Y⟦n⟧) = (F X ⟶ (F Y)⟦n⟧)`. The map is `CategoryTheory.ShiftedHom.map`, the functor
@@ -164,6 +166,7 @@ def mapAddEquiv {A : Type*} [Category* A] {B : Type*} [Category* B]
 end DerivedCategory.Ext
 
 namespace Abelian.zExt
+open scoped _root_.CategoryTheory.Abelian
 
 /-- **Isomorphisms of the two arguments identify the `Ext` groups of objects placed in degree
 zero.** -/
@@ -193,3 +196,4 @@ end Abelian.zExt
 end CategoryTheory
 
 end
+end Stacks

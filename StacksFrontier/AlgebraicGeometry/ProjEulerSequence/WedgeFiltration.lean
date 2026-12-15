@@ -80,16 +80,16 @@ variable {S : Type u} [CommRing S] {M : Type u} [AddCommGroup M] [Module S M]
 
 /-- The splitting of `⋀^{p+1}(M × S)` carries the image of `⋀^{p+1} M` onto the first
 factor. -/
-theorem prodRightEquiv_map_inl (p : ℕ) (u : ⋀[S]^(p + 1) M) :
-    prodRightEquiv S M p (map (p + 1) (LinearMap.inl S M S) u) = (u, 0) := by
+theorem _root_.Stacks.exteriorPower.prodRightEquiv_map_inl (p : ℕ) (u : ⋀[S]^(p + 1) M) :
+    Stacks.exteriorPower.prodRightEquiv S M p (map (p + 1) (LinearMap.inl S M S) u) = (u, 0) := by
   refine Prod.ext ?_ ?_
   · change map (p + 1) (LinearMap.fst S M S) (map (p + 1) (LinearMap.inl S M S) u) = u
     rw [← LinearMap.comp_apply, ← map_comp, LinearMap.fst_comp_inl, map_id, LinearMap.id_apply]
-  · have h : contraction (LinearMap.snd S M S) p (map (p + 1) (LinearMap.inl S M S) u) = 0 := by
-      rw [← LinearMap.comp_apply, contraction_comp_map _ _ (LinearMap.snd_comp_inl S M S) p,
+  · have h : Stacks.exteriorPower.contraction (LinearMap.snd S M S) p (map (p + 1) (LinearMap.inl S M S) u) = 0 := by
+      rw [← LinearMap.comp_apply, Stacks.exteriorPower.contraction_comp_map _ _ (LinearMap.snd_comp_inl S M S) p,
         LinearMap.zero_apply]
     change map p (LinearMap.fst S M S)
-      (contraction (LinearMap.snd S M S) p (map (p + 1) (LinearMap.inl S M S) u)) = 0
+      (Stacks.exteriorPower.contraction (LinearMap.snd S M S) p (map (p + 1) (LinearMap.inl S M S) u)) = 0
     rw [h, map_zero]
 
 end exteriorPower
@@ -124,9 +124,9 @@ end Split
 section Wedge
 
 variable {X : TopCat.{u}} {Osharp : Sheaf (Opens.grothendieckTopology ↥X) CommRingCat.{u}}
-  {M N : SheafOfModules.{u} (toRingCat (Opens.grothendieckTopology ↥X) Osharp)}
+  {M N : SheafOfModules.{u} (CategoryTheory.Sheaf.toRingCat (Opens.grothendieckTopology ↥X) Osharp)}
   {A B : SheafOfModules.GradedAlgebra.{u, u}
-    (toRingCat (Opens.grothendieckTopology ↥X) Osharp)}
+    (CategoryTheory.Sheaf.toRingCat (Opens.grothendieckTopology ↥X) Osharp)}
   (gen : M ⟶ A.piece 1) (gen' : N ⟶ B.piece 1)
   (hA : SheafOfModules.GradedAlgebra.IsExteriorAlgebra A gen)
   (hB : SheafOfModules.GradedAlgebra.IsExteriorAlgebra B gen')
@@ -184,7 +184,7 @@ section Euler
 
 open Stacks.AlgebraicGeometry.ProjPolyChart
 open Stacks.AlgebraicGeometry.ProjTrivialization
-open AlgebraicGeometry.ProjectiveSpectrum.Proj
+open _root_.AlgebraicGeometry.ProjectiveSpectrum.Proj
 
 attribute [local instance] MvPolynomial.gradedAlgebra
 
@@ -231,7 +231,7 @@ differentials of `ℙⁿ_R`, over the sheaf of rings in the `CategoryTheory.Shea
 spelling. -/
 abbrev projWedgeGerm (x : ProjectiveSpectrum.top (polyGrading R n)) (q : ℤ) : Type u :=
   ↑(TopCat.Presheaf.stalk (SheafOfModules.val
-    (R := toRingCat (Opens.grothendieckTopology (ProjectiveSpectrum.top (polyGrading R n)))
+    (R := CategoryTheory.Sheaf.toRingCat (Opens.grothendieckTopology (ProjectiveSpectrum.top (polyGrading R n)))
       (ProjectiveSpectrum.Proj.structureSheaf (polyGrading R n)))
     (Scheme.Modules.exteriorPower (X := AlgebraicGeometry.Proj (polyGrading R n))
       (projDifferentials R n) q)).presheaf x)
@@ -241,7 +241,7 @@ term of the Euler sequence of `ℙⁿ_R`, over the sheaf of rings in the
 `CategoryTheory.Sheaf.toRingCat` spelling. -/
 abbrev eulerWedgeGerm (x : ProjectiveSpectrum.top (polyGrading R n)) (q : ℤ) : Type u :=
   ↑(TopCat.Presheaf.stalk (SheafOfModules.val
-    (R := toRingCat (Opens.grothendieckTopology (ProjectiveSpectrum.top (polyGrading R n)))
+    (R := CategoryTheory.Sheaf.toRingCat (Opens.grothendieckTopology (ProjectiveSpectrum.top (polyGrading R n)))
       (ProjectiveSpectrum.Proj.structureSheaf (polyGrading R n)))
     (Scheme.Modules.exteriorPower (X := AlgebraicGeometry.Proj (polyGrading R n))
       (twistMinusOneSum R n) q)).presheaf x)

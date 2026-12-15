@@ -32,6 +32,7 @@ Stacks 0E60.
 * [Stacks Project, Tag 0E61](https://stacks.math.columbia.edu/tag/0E61)
 -/
 
+namespace Stacks
 attribute [local instance high]
   CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
   CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
@@ -44,13 +45,14 @@ attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsL
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite Simplicial
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.Opposite Simplicial
 
 universe u
 
 
 
 namespace AlgebraicGeometry.BigFppfSpaceSite
+open scoped _root_.AlgebraicGeometry
 
 -- No global `HasDerivedCategory` instance applies to modules on the small étale sites; at low
 -- priority the standard model chooses nothing where a global one exists.
@@ -61,7 +63,7 @@ attribute [local instance 5000] Space.SmallEtale.instHasSheafify
 open Space.SimplicialSpacesEtaleSite Stacks.Cohomology.DerivedPullbackOfToposHom
   Stacks.CategoryTheory.Hypercovering
 
-variable {S : Scheme.{u}} {T : BigFppfSpaceSite S} {V₀ Y X : T.Spaces} (b₀ : V₀ ⟶ Y) (f : X ⟶ Y)
+variable {S : AlgebraicGeometry.Scheme.{u}} {T : BigFppfSpaceSite S} {V₀ Y X : T.Spaces} (b₀ : V₀ ⟶ Y) (f : X ⟶ Y)
 
 
 /-- Rewriting a composite through `κ₁ ≫ α = κ₀` and `F α ≫ t₀ = t₁`, in an arbitrary category. -/
@@ -72,7 +74,7 @@ theorem Functor.comp_map_comp_eq_of_comp_eq {𝒞 𝒟 : Type*} [Category* 𝒞]
   rw [← hκ, ← ht, F.map_comp, Category.assoc, Category.assoc]
 
 /-- The two pullbacks to `V_1` of the map induced by `τ_0` agree. -/
-theorem cechOverSmallEtaleTransitionIso_trace_eq (hZ : T.schemeSite.Contains (⊤_ Scheme.{u}))
+theorem cechOverSmallEtaleTransitionIso_trace_eq (hZ : T.schemeSite.Contains (⊤_ AlgebraicGeometry.Scheme.{u}))
     (hb₀ : etaleRepresentable T b₀)
     (hf : Space.IsProper T.schemeSite S T.scheme_mem f.hom)
     (hfl : Space.IsFlat T.schemeSite S T.scheme_mem f.hom)
@@ -202,7 +204,7 @@ the data of the Čech gluing (`D₀`, the descent isomorphism `α` with its trac
 output `(K, e)` of Stacks 0DLA and the descended `ω` with `ε : ω|_{U_0} ≅ ω_0`), the map
 `L b_0^* Rf_* ω ⟶ L b_0^* 𝒪_Y` induced by `τ_0` through flat base change and `ε` is
 `L b_0^* τ` for a map `τ : Rf_* ω ⟶ 𝒪_Y` (Stacks 0DL9). -/
-theorem exists_trace_cechOver (hZ : T.schemeSite.Contains (⊤_ Scheme.{u}))
+theorem exists_trace_cechOver (hZ : T.schemeSite.Contains (⊤_ AlgebraicGeometry.Scheme.{u}))
     (hb₀ : etaleRepresentable T b₀)
     (hb₀' : Presieve.singleton b₀ ∈ T.pretopologyBigFppfPretopology Y)
     (hf : Space.IsProper T.schemeSite S T.scheme_mem f.hom)
@@ -310,7 +312,7 @@ theorem inv_comp_comp_hom_eq_of_eq {𝒞 : Type*} [Category* 𝒞] {P Q Q' O O' 
 /-- **The glued pair is a relative dualizing complex** (the last step of the proof of
 Stacks 0E61): `(ω, τ)` with `ω|_{U_0} ≅ ω_0` carrying `τ|_{V_0}` to `τ_0` is a relative dualizing
 complex by Stacks 0E60, `V_0` being a disjoint union of affines. -/
-theorem nonempty_relativeDualizingComplex_of_trace (hZ : T.schemeSite.Contains (⊤_ Scheme.{u}))
+theorem nonempty_relativeDualizingComplex_of_trace (hZ : T.schemeSite.Contains (⊤_ AlgebraicGeometry.Scheme.{u}))
     (hb₀ : etaleRepresentable T b₀)
     (hbs : Space.IsSurjective T.schemeSite S T.scheme_mem b₀.hom)
     (hf : Space.IsProper T.schemeSite S T.scheme_mem f.hom)
@@ -372,7 +374,7 @@ theorem nonempty_relativeDualizingComplex_of_trace (hZ : T.schemeSite.Contains (
 /-- **Existence of relative dualizing complexes over the algebraic spaces of a big fppf site**
 (the proof of Stacks 0E61). -/
 theorem nonempty_relativeDualizingComplex (T : BigFppfSpaceSite S)
-    (hZ : T.schemeSite.Contains (⊤_ Scheme.{u})) {X Y : T.Spaces} (f : X ⟶ Y)
+    (hZ : T.schemeSite.Contains (⊤_ AlgebraicGeometry.Scheme.{u})) {X Y : T.Spaces} (f : X ⟶ Y)
     (hf : Space.IsProper T.schemeSite S T.scheme_mem f.hom)
     (hfl : Space.IsFlat T.schemeSite S T.scheme_mem f.hom)
     (hfp : Space.IsFinitePresentation T.schemeSite S T.scheme_mem f.hom) :
@@ -402,19 +404,20 @@ theorem nonempty_relativeDualizingComplex (T : BigFppfSpaceSite S)
 end AlgebraicGeometry.BigFppfSpaceSite
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-- **Stacks 0E61: existence of relative dualizing complexes.** Let `f : X ⟶ Y` be a proper,
 flat morphism of algebraic spaces over `S` which is of finite presentation. Then there exists a
 relative dualizing complex `(ω_{X/Y}, τ)` for `X/Y` (Stacks 0E5X). -/
 @[stacks 0E61]
-theorem RelativeDualizingComplex.nonempty (hZ : B.Contains (⊤_ Scheme.{u}))
+theorem RelativeDualizingComplex.nonempty (hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u}))
     {X Y : AlgebraicSpaces B S hS} (f : X ⟶ Y) (hf : IsProper B S hS f.hom)
     (hfl : IsFlat B S hS f.hom) (hfp : IsFinitePresentation B S hS f.hom) :
     Nonempty (RelativeDualizingComplex hZ f hf hfl hfp) :=
   BigFppfSpaceSite.of_forall B S hS
-    (P := fun B hS => ∀ (hZ : B.Contains (⊤_ Scheme.{u})) {X Y : AlgebraicSpaces B S hS}
+    (P := fun B hS => ∀ (hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u})) {X Y : AlgebraicSpaces B S hS}
       (f : X ⟶ Y) (hf : IsProper B S hS f.hom) (hfl : IsFlat B S hS f.hom)
       (hfp : IsFinitePresentation B S hS f.hom),
         Nonempty (RelativeDualizingComplex hZ f hf hfl hfp))
@@ -424,3 +427,4 @@ theorem RelativeDualizingComplex.nonempty (hZ : B.Contains (⊤_ Scheme.{u}))
 end AlgebraicGeometry.Space
 
 end
+end Stacks

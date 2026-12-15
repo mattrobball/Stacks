@@ -55,9 +55,9 @@ variable {R : Type u} [CommRing R]
 
 /-- A nonzero element of a domain of finite type over `ℤ` lies outside some maximal ideal: the
 ring is Jacobson, so its Jacobson radical is its nilradical `0`. -/
-theorem exists_isMaximal_not_mem_of_finiteType_int [IsDomain R] [Algebra.FiniteType ℤ R] {f : R}
+theorem _root_.Stacks.AlgebraicGeometry.exists_isMaximal_not_mem_of_finiteType_int [IsDomain R] [Algebra.FiniteType ℤ R] {f : R}
     (hf : f ≠ 0) : ∃ 𝔪 : Ideal R, 𝔪.IsMaximal ∧ f ∉ 𝔪 := by
-  have : IsJacobsonRing ℤ := int_isJacobsonRing
+  have : IsJacobsonRing ℤ := Stacks.int_isJacobsonRing
   have : IsJacobsonRing R := isJacobsonRing_of_finiteType (A := ℤ)
   by_contra h
   push Not at h
@@ -70,48 +70,48 @@ variable (𝒜 : Over (Spec (.of R)))
 /-- **A commutative group scheme over an infinite finitely generated `ℤ`-domain with infinitely
 many `k`-points and finite `N`-torsion has a `k`-point of infinite order**, `k` an algebraically
 closed field containing the base. -/
-theorem exists_not_isOfFinAddOrder_of_model_of_infinite [IsDomain R] [Algebra.FiniteType ℤ R]
+theorem _root_.Stacks.AlgebraicGeometry.exists_not_isOfFinAddOrder_of_model_of_infinite [IsDomain R] [Algebra.FiniteType ℤ R]
     [Infinite R] [GrpObj 𝒜] [IsCommMonObj 𝒜] [LocallyOfFiniteType 𝒜.hom] [QuasiCompact 𝒜.hom]
     [IsSeparated 𝒜.hom] {k : Type u} [Field k] [IsAlgClosed k] [Algebra R k]
-    (hk : Function.Injective (algebraMap R k)) [Infinite (specOver R k ⟶ 𝒜)]
+    (hk : Function.Injective (algebraMap R k)) [Infinite (Stacks.AlgebraicGeometry.specOver R k ⟶ 𝒜)]
     (htors : ∀ N : ℕ, N ≠ 0 →
-      {x : Additive (specOver R k ⟶ 𝒜) | N • x = 0}.Finite) :
-    ∃ x : Additive (specOver R k ⟶ 𝒜), ¬ IsOfFinAddOrder x := by
+      {x : Additive (Stacks.AlgebraicGeometry.specOver R k ⟶ 𝒜) | N • x = 0}.Finite) :
+    ∃ x : Additive (Stacks.AlgebraicGeometry.specOver R k ⟶ 𝒜), ¬ IsOfFinAddOrder x := by
   have : IsNoetherianRing R := Algebra.FiniteType.isNoetherianRing ℤ R
-  obtain ⟨U, hU, hinf⟩ := exists_isAffineOpen_infinite_algHom 𝒜 (k := k)
-  let := (affineSectionsRingHom 𝒜 hU).hom.toAlgebra
-  have : Algebra.FiniteType R Γ(𝒜.left, U) := finiteType_affineSectionsRingHom 𝒜 hU
+  obtain ⟨U, hU, hinf⟩ := Stacks.AlgebraicGeometry.exists_isAffineOpen_infinite_algHom 𝒜 (k := k)
+  let := (Stacks.AlgebraicGeometry.affineSectionsRingHom 𝒜 hU).hom.toAlgebra
+  have : Algebra.FiniteType R Γ(𝒜.left, U) := Stacks.AlgebraicGeometry.finiteType_affineSectionsRingHom 𝒜 hU
   obtain ⟨f, hf, d, u, ρ, hρ, hspan⟩ :=
-    exists_span_points_of_infinite (B := Γ(𝒜.left, U)) hk hinf
+    Stacks.exists_span_points_of_infinite (B := Γ(𝒜.left, U)) hk hinf
   -- the points
-  let P : ℕ → (specOver R k ⟶ 𝒜) := fun n => specOverMap (ρ n) ≫ affineChart 𝒜 hU
+  let P : ℕ → (Stacks.AlgebraicGeometry.specOver R k ⟶ 𝒜) := fun n => Stacks.AlgebraicGeometry.specOverMap (ρ n) ≫ Stacks.AlgebraicGeometry.affineChart 𝒜 hU
   have hP : Function.Injective P := by
     intro n n' h
     apply hρ
     have h1 := congrArg CommaMorphism.left h
-    simp only [P, Over.comp_left, specOverMap_left, affineChart, Over.homMk_left] at h1
+    simp only [P, Over.comp_left, Stacks.AlgebraicGeometry.specOverMap_left, Stacks.AlgebraicGeometry.affineChart, Over.homMk_left] at h1
     have h2 := Spec.map_injective ((cancel_mono hU.fromSpec).mp h1)
     exact AlgHom.ext fun b => congrArg (fun φ => φ.hom b) h2
   -- the bound on the part of the orders prime to the residue characteristic at `𝔪₀`
-  obtain ⟨𝔪₀, h𝔪₀, hf𝔪₀⟩ := exists_isMaximal_not_mem_of_finiteType_int hf
+  obtain ⟨𝔪₀, h𝔪₀, hf𝔪₀⟩ := Stacks.AlgebraicGeometry.exists_isMaximal_not_mem_of_finiteType_int hf
   obtain ⟨ℓ, C, hℓ, hC⟩ : ∃ ℓ C : ℕ, ℓ.Prime ∧ ∀ n, IsOfFinAddOrder (Additive.ofMul (P n)) →
       ordCompl[ℓ] (addOrderOf (Additive.ofMul (P n))) ≤ C := by
-    have : Finite (R ⧸ 𝔪₀) := finite_quotient_of_isMaximal_of_finiteType_int 𝔪₀
+    have : Finite (R ⧸ 𝔪₀) := Stacks.finite_quotient_of_isMaximal_of_finiteType_int 𝔪₀
     let : Field (R ⧸ 𝔪₀) := Ideal.Quotient.field 𝔪₀
     have hℓ : (ringChar (R ⧸ 𝔪₀)).Prime := CharP.char_is_prime (R ⧸ 𝔪₀) _
-    obtain ⟨F, _, _, _, hF⟩ := FiniteField.exists_algHom_of_finrank_le (R ⧸ 𝔪₀) d
+    obtain ⟨F, _, _, _, hF⟩ := Stacks.FiniteField.exists_algHom_of_finrank_le (R ⧸ 𝔪₀) d
     let : Algebra R F := ((algebraMap (R ⧸ 𝔪₀) F).comp (Ideal.Quotient.mk 𝔪₀)).toAlgebra
     have : IsScalarTower R (R ⧸ 𝔪₀) F := IsScalarTower.of_algebraMap_eq fun _ => rfl
-    refine ⟨ringChar (R ⧸ 𝔪₀), Nat.card (specOver R F ⟶ 𝒜), hℓ, fun n hn => ?_⟩
+    refine ⟨ringChar (R ⧸ 𝔪₀), Nat.card (Stacks.AlgebraicGeometry.specOver R F ⟶ 𝒜), hℓ, fun n hn => ?_⟩
     obtain ⟨O, _, _, _, _, β, gk, hgk, hgkβ, hcomap, _, _, _, hrank⟩ :=
-      exists_isLocalRing_of_pow_smul_mem_span hk (ρ n) u (hspan n) 𝔪₀ hf𝔪₀
+      Stacks.exists_isLocalRing_of_pow_smul_mem_span hk (ρ n) u (hspan n) 𝔪₀ hf𝔪₀
     obtain ⟨τ₀⟩ := hF (IsLocalRing.ResidueField O) hrank
     have hchar : CharP (IsLocalRing.ResidueField O) (ringChar (R ⧸ 𝔪₀)) :=
       charP_of_injective_algebraMap (algebraMap (R ⧸ 𝔪₀) _).injective _
-    have hPn : P n = specOverMap gk ≫ (specOverMap β ≫ affineChart 𝒜 hU) := by
-      simp only [P, ← hgkβ, ← specOverMap_comp, Category.assoc]
+    have hPn : P n = Stacks.AlgebraicGeometry.specOverMap gk ≫ (Stacks.AlgebraicGeometry.specOverMap β ≫ Stacks.AlgebraicGeometry.affineChart 𝒜 hU) := by
+      simp only [P, ← hgkβ, ← Stacks.AlgebraicGeometry.specOverMap_comp, Category.assoc]
     rw [hPn] at hn ⊢
-    exact ordCompl_addOrderOf_le_natCard 𝒜 gk hgk (τ₀.restrictScalars R) hℓ hchar _ hn
+    exact Stacks.AlgebraicGeometry.ordCompl_addOrderOf_le_natCard 𝒜 gk hgk (τ₀.restrictScalars R) hℓ hchar _ hn
   by_contra hcon
   simp only [not_exists, not_not] at hcon
   -- `c P_n` has `ℓ`-power order `ℓ ^ e n`
@@ -139,17 +139,17 @@ theorem exists_not_isOfFinAddOrder_of_model_of_infinite [IsDomain R] [Algebra.Fi
     by_contra h
     push Not at h
     have hmem : ∀ n, Additive.ofMul (P n) ∈
-        {x : Additive (specOver R k ⟶ 𝒜) | (ℓ ^ E * c) • x = 0} := by
+        {x : Additive (Stacks.AlgebraicGeometry.specOver R k ⟶ 𝒜) | (ℓ ^ E * c) • x = 0} := by
       intro n
       change (ℓ ^ E * c) • _ = 0
       rw [← hexp E (e n) (h n), mul_assoc, mul_comm c, mul_smul, he n, smul_zero]
     have := (htors (ℓ ^ E * c) (mul_ne_zero (pow_ne_zero _ hℓ0) hc0)).to_subtype
     have : Finite ℕ := Finite.of_injective
-      (fun n => (⟨Additive.ofMul (P n), hmem n⟩ : {x : Additive (specOver R k ⟶ 𝒜) |
+      (fun n => (⟨Additive.ofMul (P n), hmem n⟩ : {x : Additive (Stacks.AlgebraicGeometry.specOver R k ⟶ 𝒜) |
         (ℓ ^ E * c) • x = 0})) fun n n' h => hP (congrArg Subtype.val h)
     exact not_finite ℕ
   -- the elements `y n = ℓ ^ (e n - 1) c P_n` of `A(k)[ℓ]`
-  let y : ℕ → Additive (specOver R k ⟶ 𝒜) := fun n => (ℓ ^ (e n - 1) * c) • Additive.ofMul (P n)
+  let y : ℕ → Additive (Stacks.AlgebraicGeometry.specOver R k ⟶ 𝒜) := fun n => (ℓ ^ (e n - 1) * c) • Additive.ofMul (P n)
   have hyℓ : ∀ n, ℓ • y n = 0 := by
     intro n
     rcases Nat.eq_zero_or_pos (e n) with h0 | hpos
@@ -160,8 +160,8 @@ theorem exists_not_isOfFinAddOrder_of_model_of_infinite [IsDomain R] [Algebra.Fi
     · change ℓ • ((ℓ ^ (e n - 1) * c) • _) = 0
       rw [smul_smul, ← mul_assoc, ← pow_succ', Nat.sub_add_cancel hpos, he n]
   have hy0 : ∀ n, 0 < e n → y n ≠ 0 := fun n hn => hemin n (e n - 1) (by omega)
-  have hG : {x : Additive (specOver R k ⟶ 𝒜) | ℓ • x = 0}.Finite := htors ℓ hℓ0
-  obtain ⟨z, -, hz0, hzinf⟩ : ∃ z ∈ {x : Additive (specOver R k ⟶ 𝒜) | ℓ • x = 0}, z ≠ 0 ∧
+  have hG : {x : Additive (Stacks.AlgebraicGeometry.specOver R k ⟶ 𝒜) | ℓ • x = 0}.Finite := htors ℓ hℓ0
+  obtain ⟨z, -, hz0, hzinf⟩ : ∃ z ∈ {x : Additive (Stacks.AlgebraicGeometry.specOver R k ⟶ 𝒜) | ℓ • x = 0}, z ≠ 0 ∧
       ∀ E, ∃ n, E < e n ∧ y n = z := by
     by_contra h
     push Not at h
@@ -184,41 +184,41 @@ theorem exists_not_isOfFinAddOrder_of_model_of_infinite [IsDomain R] [Algebra.Fi
       exact (Algebra.FiniteType.out (R := R) (A := Γ(𝒜.left, U))).map (ρ n₁)
     · exact ⟨{(algebraMap R k f)⁻¹}, by simp⟩
   have : Algebra.FiniteType ℤ S₁ := Algebra.FiniteType.trans (S := R) inferInstance inferInstance
-  have : IsJacobsonRing ℤ := int_isJacobsonRing
+  have : IsJacobsonRing ℤ := Stacks.int_isJacobsonRing
   have : IsJacobsonRing S₁ := isJacobsonRing_of_finiteType (A := ℤ)
   let ρ₁ : Γ(𝒜.left, U) →ₐ[R] S₁ :=
     (ρ n₁).codRestrict S₁ fun b => (le_sup_left : (ρ n₁).range ≤ S₁) (AlgHom.mem_range_self _ b)
-  let a₁ : specOver R S₁ ⟶ 𝒜 := specOverMap ρ₁ ≫ affineChart 𝒜 hU
-  have ha₁ : specOverMap S₁.val ≫ a₁ = P n₁ := by
-    rw [← Category.assoc, specOverMap_comp]
+  let a₁ : Stacks.AlgebraicGeometry.specOver R S₁ ⟶ 𝒜 := Stacks.AlgebraicGeometry.specOverMap ρ₁ ≫ Stacks.AlgebraicGeometry.affineChart 𝒜 hU
+  have ha₁ : Stacks.AlgebraicGeometry.specOverMap S₁.val ≫ a₁ = P n₁ := by
+    rw [← Category.assoc, Stacks.AlgebraicGeometry.specOverMap_comp]
     rfl
   let z' := a₁ ^ (ℓ ^ (e n₁ - 1) * c)
-  have hz' : Additive.ofMul (specOverMap S₁.val ≫ z') = z := by
+  have hz' : Additive.ofMul (Stacks.AlgebraicGeometry.specOverMap S₁.val ≫ z') = z := by
     rw [MonObj.comp_pow, ha₁, ← hn₁]
     rfl
   -- a closed point of `Spec S₁` where `z` is nontrivial
   obtain ⟨𝔫, h𝔫, h𝔫z⟩ : ∃ 𝔫 : Ideal S₁, 𝔫.IsMaximal ∧
-      specOverMap (Ideal.Quotient.mkₐ R 𝔫) ≫ z' ≠ 1 := by
+      Stacks.AlgebraicGeometry.specOverMap (Ideal.Quotient.mkₐ R 𝔫) ≫ z' ≠ 1 := by
     by_contra h
     push Not at h
-    have hz1 : z' = 1 := eq_of_forall_isMaximal 𝒜 fun 𝔫 h𝔫 => by rw [h 𝔫 h𝔫, MonObj.comp_one]
+    have hz1 : z' = 1 := Stacks.AlgebraicGeometry.eq_of_forall_isMaximal 𝒜 fun 𝔫 h𝔫 => by rw [h 𝔫 h𝔫, MonObj.comp_one]
     apply hz0
     rw [← hz', hz1, MonObj.comp_one]
     rfl
-  obtain ⟨N, hN⟩ := specOverMap_mk_comp_eq_one_of_eq_pow 𝒜 S₁ hf0 hfS 𝔫 d hℓ
+  obtain ⟨N, hN⟩ := Stacks.AlgebraicGeometry.specOverMap_mk_comp_eq_one_of_eq_pow 𝒜 S₁ hf0 hfS 𝔫 d hℓ
   obtain ⟨n, hn, hyn⟩ := hzinf N
   -- `z = ℓ ^ N w` with `w` of `ℓ`-power order over `S_n`
   let S := (ρ n).range
-  let aₙ : specOver R S ⟶ 𝒜 := specOverMap (ρ n).rangeRestrict ≫ affineChart 𝒜 hU
-  have haₙ : specOverMap S.val ≫ aₙ = P n := by
-    rw [← Category.assoc, specOverMap_comp]
+  let aₙ : Stacks.AlgebraicGeometry.specOver R S ⟶ 𝒜 := Stacks.AlgebraicGeometry.specOverMap (ρ n).rangeRestrict ≫ Stacks.AlgebraicGeometry.affineChart 𝒜 hU
+  have haₙ : Stacks.AlgebraicGeometry.specOverMap S.val ≫ aₙ = P n := by
+    rw [← Category.assoc, Stacks.AlgebraicGeometry.specOverMap_comp]
     rfl
   let w := aₙ ^ (ℓ ^ (e n - 1 - N) * c)
   apply h𝔫z
   refine hN S (ρ n ∘ u) (fun i => AlgHom.mem_range_self _ _) ?_ z' w (N + 1) ?_ ?_
   · rintro s ⟨b, rfl⟩
     exact hspan n b
-  · apply specOverMap_comp_injective 𝒜 S.val Subtype.val_injective
+  · apply Stacks.AlgebraicGeometry.specOverMap_comp_injective 𝒜 S.val Subtype.val_injective
     simp only
     rw [MonObj.comp_one, MonObj.comp_pow, MonObj.comp_pow, haₙ, ← pow_mul,
       show e n - 1 - N = e n - (N + 1) by omega, hexp _ _ (by omega)]
@@ -260,7 +260,7 @@ theorem exists_not_isOfFinAddOrder {k : Type u} [Field k] [IsAlgClosed k]
     push Not at h
     exact hk ⟨hfin, ⟨h⟩⟩
   obtain ⟨R, _, _, _, φ, hφ, 𝒜, _, e, hlfp, hqc, hsep, hmon, ht'⟩ :=
-    exists_grpObj_model_of_finset A {t}
+    AlgebraicGeometry.exists_grpObj_model_of_finset A {t}
   obtain ⟨t₀, ht₀⟩ := ht' t (Finset.mem_singleton_self t)
   have : Infinite R := by
     refine Infinite.of_injective (fun n : ℕ => t₀ ^ n) fun a b hab => ?_
@@ -274,20 +274,20 @@ theorem exists_not_isOfFinAddOrder {k : Type u} [Field k] [IsAlgClosed k]
     simp [Polynomial.coeff_X_pow, hne] at this
   let : Algebra R k := φ.toAlgebra
   have : LocallyOfFiniteType 𝒜.X.hom := inferInstance
-  let ψ := basePointsHom φ 𝒜 e
-  have hψi : Function.Injective ψ := basePointsHom_injective φ 𝒜 e
-  have hψs : Function.Surjective ψ := basePointsHom_surjective φ 𝒜 e
-  have : Infinite (specOver R k ⟶ 𝒜.X) := by
+  let ψ := AlgebraicGeometry.basePointsHom φ 𝒜 e
+  have hψi : Function.Injective ψ := AlgebraicGeometry.basePointsHom_injective φ 𝒜 e
+  have hψs : Function.Surjective ψ := AlgebraicGeometry.basePointsHom_surjective φ 𝒜 e
+  have : Infinite (AlgebraicGeometry.specOver R k ⟶ 𝒜.X) := by
     have hk' : Infinite k := inferInstance
     have h1 := cardinalMk_le_points A hA
     have : Infinite (𝟙_ (Over (Spec (.of k))) ⟶ A) :=
       Cardinal.infinite_iff.mpr ((Cardinal.infinite_iff.mp hk').trans h1)
     exact Infinite.of_surjective ψ hψs
-  have htors : ∀ N : ℕ, N ≠ 0 → {x : Additive (specOver R k ⟶ 𝒜.X) | N • x = 0}.Finite := by
+  have htors : ∀ N : ℕ, N ≠ 0 → {x : Additive (AlgebraicGeometry.specOver R k ⟶ 𝒜.X) | N • x = 0}.Finite := by
     intro N hN
     have hfin := finite_torsionBy_of_ne_zero A N hN
     refine Set.finite_coe_iff.mp (Finite.of_injective
-      (fun x : {x : Additive (specOver R k ⟶ 𝒜.X) | N • x = 0} =>
+      (fun x : {x : Additive (AlgebraicGeometry.specOver R k ⟶ 𝒜.X) | N • x = 0} =>
         (⟨Additive.ofMul (ψ x.val.toMul), ?_⟩ : Submodule.torsionBy ℤ
           (Additive (𝟙_ (Over (Spec (.of k))) ⟶ A)) (N : ℤ))) ?_)
     · rw [Submodule.mem_torsionBy_iff, natCast_zsmul]
@@ -296,7 +296,7 @@ theorem exists_not_isOfFinAddOrder {k : Type u} [Field k] [IsAlgClosed k]
     · intro x y h
       exact Subtype.ext (Additive.toMul.injective (hψi (Additive.ofMul.injective
         (congrArg Subtype.val h))))
-  obtain ⟨x, hx⟩ := exists_not_isOfFinAddOrder_of_model_of_infinite 𝒜.X (k := k) hφ htors
+  obtain ⟨x, hx⟩ := AlgebraicGeometry.exists_not_isOfFinAddOrder_of_model_of_infinite 𝒜.X (k := k) hφ htors
   refine ⟨Additive.ofMul (ψ x.toMul), fun h => hx ?_⟩
   have hinj : Function.Injective (MonoidHom.toAdditive ψ) := hψi
   rw [← addOrderOf_pos_iff] at h ⊢

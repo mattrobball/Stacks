@@ -243,7 +243,7 @@ theorem support_ker_eq_range (i : Z₁ ⟶ X) [IsClosedImmersion i] :
 /-- **The sheaf-level form of [Stacks, Tag 09NW].** On a reduced scheme, two closed immersions
 whose ranges cover have kernels meeting in zero: their scheme-theoretic union is the whole of
 `X`. -/
-theorem ker_inf_ker_eq_bot [IsReduced X] (i₁ : Z₁ ⟶ X) (i₂ : Z₂ ⟶ X)
+theorem ker_inf_ker_eq_bot [AlgebraicGeometry.IsReduced X] (i₁ : Z₁ ⟶ X) (i₂ : Z₂ ⟶ X)
     [IsClosedImmersion i₁] [IsClosedImmersion i₂]
     (hcov : Set.range i₁.base ∪ Set.range i₂.base = Set.univ) :
     i₁.ker ⊓ i₂.ker = ⊥ := by
@@ -315,7 +315,7 @@ and it is stated with an instance binder so that the statement becomes unconditi
 edit once that property is available. The tag is carried by the statements of
 `StacksFrontier.AlgebraicGeometry.AffineClosedUnion.Unconditional`, which do not go through this
 reduction. -/
-theorem isAffine_of_isClosedImmersion_modelDesc [IsReduced X] (w : iW₁ ≫ i₁ = iW₂ ≫ i₂)
+theorem isAffine_of_isClosedImmersion_modelDesc [AlgebraicGeometry.IsReduced X] (w : iW₁ ≫ i₁ = iW₂ ≫ i₂)
     [IsClosedImmersion (modelDesc i₁ i₂ iW₁ iW₂ w)]
     (hcov : Set.range i₁.base ∪ Set.range i₂.base = Set.univ) :
     IsAffine X := by

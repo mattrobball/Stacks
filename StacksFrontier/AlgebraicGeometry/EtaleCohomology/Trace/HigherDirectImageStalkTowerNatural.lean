@@ -25,7 +25,7 @@ model `ℓᴺ G ⟶ G`.
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits Opposite
-open AlgebraicGeometry AlgebraicGeometry.SmallEtale
+open AlgebraicGeometry _root_.Stacks.AlgebraicGeometry.SmallEtale
 
 universe u
 
@@ -33,21 +33,21 @@ namespace Stacks.EtaleCohomology
 
 attribute [local instance] HasDerivedCategory.standard moduleCat_hasLimitsOfSize
 
-variable (B : BigEtaleSite.{u}) (ℓ : ℕ) [Fact ℓ.Prime]
+variable (B : AlgebraicGeometry.BigEtaleSite.{u}) (ℓ : ℕ) [Fact ℓ.Prime]
   [∀ (n : ℕ) (S T : B.Scheme) (g : T ⟶ S),
     ((AlgebraicGeometry.smallEtaleBaseChange B g).sheafPushforwardContinuous
       (ModuleCat.{u + 1} (ZMod (ℓ ^ (n + 1))))
-      (SmallEtale.topology B S.obj S.property)
-      (SmallEtale.topology B T.obj T.property)).IsRightAdjoint]
-  [∀ (n : ℕ) (T : B.Scheme) (V : SmallEtale B T.obj T.property),
-    HasWeakSheafify ((SmallEtale.topology B T.obj T.property).over V)
+      (topology B S.obj S.property)
+      (topology B T.obj T.property)).IsRightAdjoint]
+  [∀ (n : ℕ) (T : B.Scheme) (V : AlgebraicGeometry.SmallEtale B T.obj T.property),
+    HasWeakSheafify ((topology B T.obj T.property).over V)
       (ModuleCat.{u + 1} (ZMod (ℓ ^ (n + 1))))]
-  [∀ (n : ℕ) (T : B.Scheme), HasWeakSheafify (SmallEtale.topology B T.obj T.property)
+  [∀ (n : ℕ) (T : B.Scheme), HasWeakSheafify (topology B T.obj T.property)
     (ModuleCat.{u + 1} (ZMod (ℓ ^ (n + 1))))]
 
 /-- **The tower of levels of an inverse image is natural in the sheaf.** -/
-theorem LAdicSheaf.padicTowerInverseImageIso_hom_naturality {X X' : B.Scheme} [IsNoetherian X.obj]
-    [IsNoetherian X'.obj] (g : X' ⟶ X) {F G : LAdicSheaf.{u, u + 1} B X ℓ} (φ : F ⟶ G) :
+theorem LAdicSheaf.padicTowerInverseImageIso_hom_naturality {X X' : B.Scheme} [AlgebraicGeometry.IsNoetherian X.obj]
+    [AlgebraicGeometry.IsNoetherian X'.obj] (g : X' ⟶ X) {F G : LAdicSheaf.{u, u + 1} B X ℓ} (φ : F ⟶ G) :
     Functor.whiskerRight (LAdicSheaf.padicTowerMap φ)
         (etaleModuleInverseImage.{u, 0} ℤ_[ℓ] (B.inclusion.map g)) ≫
       (LAdicSheaf.padicTowerInverseImageIso B ℓ g G).hom =
@@ -59,9 +59,9 @@ theorem LAdicSheaf.padicTowerInverseImageIso_hom_naturality {X X' : B.Scheme} [I
 
 section Cohomology
 
-variable {X : B.Scheme} [IsNoetherian X.obj] {k : Type u} [Field k]
+variable {X : B.Scheme} [AlgebraicGeometry.IsNoetherian X.obj] {k : Type u} [Field k]
   (f : X.obj ⟶ Spec (.of k))
-  (j : CompactificationOf (Over.mk f)) (kbar : Type u) [Field kbar] [Algebra k kbar]
+  (j : AlgebraicGeometry.CompactificationOf (Over.mk f)) (kbar : Type u) [Field kbar] [Algebra k kbar]
 
 /-- **The tower cohomology is natural in the sheaf.** -/
 theorem LAdicSheaf.padicTowerCohomologyIso_hom_naturality {F G : LAdicSheaf.{u, u + 1} B X ℓ}
@@ -79,7 +79,7 @@ end Cohomology
 
 section TorsionFree
 
-variable {X : B.Scheme} [IsNoetherian X.obj]
+variable {X : B.Scheme} [AlgebraicGeometry.IsNoetherian X.obj]
 
 /-- **The map `ℓᴺ G ⟶ G` from the torsion-free model is natural in `G`.** -/
 theorem LAdicSheaf.torsionFreeModelMap_comp_fromTorsionFreeModel

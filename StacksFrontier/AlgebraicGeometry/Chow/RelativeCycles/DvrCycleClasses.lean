@@ -86,14 +86,14 @@ theorem coe_support_pointClosure (X : Scheme.{u}) (x : X) :
 
 /-- The closure of a point with its reduced induced structure is reduced. -/
 instance isReduced_pointClosure (X : Scheme.{u}) (x : X) :
-    IsReduced (AlgebraicGeometry.reducedPointIdeal X x).subscheme :=
-  Scheme.IdealSheafData.isReduced_subscheme_vanishingIdeal _
+    AlgebraicGeometry.IsReduced (AlgebraicGeometry.reducedPointIdeal X x).subscheme :=
+  AlgebraicGeometry.Scheme.IdealSheafData.isReduced_subscheme_vanishingIdeal _
 
 /-- The closure of a point with its reduced induced structure is an integral scheme. -/
 instance isIntegral_pointClosure (X : Scheme.{u}) (x : X) :
-    IsIntegral (AlgebraicGeometry.reducedPointIdeal X x).subscheme := by
+    AlgebraicGeometry.IsIntegral (AlgebraicGeometry.reducedPointIdeal X x).subscheme := by
   have : IrreducibleSpace (AlgebraicGeometry.reducedPointIdeal X x).subscheme :=
-    Scheme.IdealSheafData.irreducibleSpace_subscheme X _ (by
+    AlgebraicGeometry.Scheme.IdealSheafData.irreducibleSpace_subscheme X _ (by
       rw [Scheme.IdealSheafData.range_subschemeι, coe_support_pointClosure]
       exact isIrreducible_singleton.closure)
   exact isIntegral_of_irreducibleSpace_of_isReduced _
@@ -111,7 +111,7 @@ theorem subschemeι_genericPoint_pointClosure (X : Scheme.{u}) (x : X) :
 stalk at the generic point is a field, and it is a simple module over the stalk of the ambient
 scheme because the stalk map of a closed immersion is surjective. -/
 private theorem multiplicity_eq_one_of_isIntegral {X Z : Scheme.{u}} (i : Z ⟶ X)
-    [IsClosedImmersion i] [IsIntegral Z] (ξ : genericPoints Z) :
+    [IsClosedImmersion i] [AlgebraicGeometry.IsIntegral Z] (ξ : genericPoints Z) :
     componentMultiplicity i ξ = 1 := by
   classical
   let A : Type u := X.presheaf.stalk (i ξ.val)
@@ -140,12 +140,12 @@ preimage of the closure of `g y`, which is the closure of `y`. -/
 private theorem comap_pointClosure :
     (AlgebraicGeometry.reducedPointIdeal X (g y)).comap g =
       AlgebraicGeometry.reducedPointIdeal Y y := by
-  have : IsReduced (pullback g (AlgebraicGeometry.reducedPointIdeal X (g y)).subschemeι) :=
+  have : AlgebraicGeometry.IsReduced (Limits.pullback g (AlgebraicGeometry.reducedPointIdeal X (g y)).subschemeι) :=
     isReduced_of_isOpenImmersion
       (pullback.snd g (AlgebraicGeometry.reducedPointIdeal X (g y)).subschemeι)
-  have : IsReduced ((AlgebraicGeometry.reducedPointIdeal X (g y)).comap g).subscheme :=
+  have : AlgebraicGeometry.IsReduced ((AlgebraicGeometry.reducedPointIdeal X (g y)).comap g).subscheme :=
     isReduced_of_isOpenImmersion ((AlgebraicGeometry.reducedPointIdeal X (g y)).comapIso g).hom
-  refine Scheme.IdealSheafData.eq_vanishingIdeal_of_isReduced_subscheme _ _ ?_
+  refine AlgebraicGeometry.Scheme.IdealSheafData.eq_vanishingIdeal_of_isReduced_subscheme _ _ ?_
   refine TopologicalSpace.Closeds.ext ?_
   rw [Scheme.IdealSheafData.support_comap]
   change (g : Y → X) ⁻¹' ((AlgebraicGeometry.reducedPointIdeal X (g y)).support : Set X) =
@@ -157,13 +157,13 @@ private theorem comap_pointClosure :
 closure of `g y`. -/
 private def pointClosureRestrictIso :
     (AlgebraicGeometry.reducedPointIdeal Y y).subscheme ≅
-      pullback (AlgebraicGeometry.reducedPointIdeal X (g y)).subschemeι g :=
+      Limits.pullback (AlgebraicGeometry.reducedPointIdeal X (g y)).subschemeι g :=
   eqToIso (congrArg Scheme.IdealSheafData.subscheme (comap_pointClosure g y).symm) ≪≫
     (AlgebraicGeometry.reducedPointIdeal X (g y)).comapIso g ≪≫ pullbackSymmetry _ _
 
 /-- The restriction to `Y` of the reduced closure of `g y` is integral. -/
 private instance isIntegral_pullback_pointClosure :
-    IsIntegral (pullback (AlgebraicGeometry.reducedPointIdeal X (g y)).subschemeι g : Scheme.{u}) :=
+    AlgebraicGeometry.IsIntegral (Limits.pullback (AlgebraicGeometry.reducedPointIdeal X (g y)).subschemeι g : Scheme.{u}) :=
   IsIntegral.of_isIso (pointClosureRestrictIso g y).hom
 
 /-- The restriction to `Y` of the reduced closure of `g y` has the closure of `y` as its image in
@@ -196,7 +196,7 @@ dimension at its generic point by Stacks 02QO. -/
 private theorem topologicalKrullDim_pullback_pointClosure {r : ℕ} (y : f.fiber s)
     (hy : relativeDimension (fieldChowSituation (S.residueField s)).dimensionFunction
       (f.fiberToSpecResidueField s) y = (r : ℤ)) :
-    topologicalKrullDim (pullback
+    topologicalKrullDim (Limits.pullback
         (AlgebraicGeometry.reducedPointIdeal X (f.fiberι s y)).subschemeι (f.fiberι s) :
       Scheme.{u}) = (r : WithBot ℕ∞) := by
   have : JacobsonSpace (fieldChowSituation (S.residueField s)).S :=
@@ -224,7 +224,7 @@ private theorem cycleAssociatedToClosedSubscheme_pullback_pointClosure_eq_single
   have hgen : (pullback.snd
       (AlgebraicGeometry.reducedPointIdeal X (f.fiberι s y)).subschemeι (f.fiberι s) :
       _ → f.fiber s)
-      (genericPoint (pullback
+      (genericPoint (Limits.pullback
           (AlgebraicGeometry.reducedPointIdeal X (f.fiberι s y)).subschemeι (f.fiberι s) :
         Scheme.{u})) = y :=
     image_genericPoint_eq_of_range_eq_closure _ y
@@ -252,14 +252,14 @@ private theorem flat_specMap_of_injective {R : Type u} [CommRing R] [IsDomain R]
 Flatness is Zariski-local at the source, and on a nonempty affine open `U` the morphism is `Spec`
 of the injection of `R` into the domain `Γ(U)`. -/
 theorem flat_of_isIntegral_of_isDominant {R : Type u} [CommRing R] [IsDomain R]
-    [IsDiscreteValuationRing R] {X : Scheme.{u}} [IsIntegral X] (p : X ⟶ Spec (.of R))
+    [IsDiscreteValuationRing R] {X : Scheme.{u}} [AlgebraicGeometry.IsIntegral X] (p : X ⟶ Spec (.of R))
     [IsDominant p] : Flat p := by
   have : IsZariskiLocalAtSource @Flat.{u} :=
     HasRingHomProperty.instIsZariskiLocalAtSource (Q := @RingHom.Flat.{u, u})
   refine IsZariskiLocalAtSource.of_iSup_eq_top (P := @Flat.{u})
     (fun U : X.affineOpens ↦ U.val) (iSup_affineOpens_eq_top X) fun U ↦ ?_
   by_cases hU : Nonempty U.val
-  · have : IsIntegral U.val.toScheme := inferInstance
+  · have : AlgebraicGeometry.IsIntegral U.val.toScheme := inferInstance
     have : IsDominant U.val.ι := Opens.isDominant_ι (U.val.isOpen.dense (by simpa using hU))
     have : IsSchemeTheoreticallyDominant (U.val.ι ≫ p) :=
       IsSchemeTheoreticallyDominant.of_isDominant _
@@ -350,7 +350,7 @@ theorem isOpenImmersion_fiberι_genericPoint {R : Type u} [CommRing R] [IsDomain
 the closed subscheme over `t` is its fibre product with `X_t`. -/
 private theorem topologicalKrullDim_pullback_hilbertCycleDatum {X S : Scheme.{u}} (f : X ⟶ S)
     [LocallyOfFiniteType f] {r : ℕ} (Z : HilbertCycleDatum f r) (t : S) :
-    topologicalKrullDim (pullback Z.ideal.subschemeι (f.fiberι t) : Scheme.{u}) ≤
+    topologicalKrullDim (Limits.pullback Z.ideal.subschemeι (f.fiberι t) : Scheme.{u}) ≤
       (r : WithBot ℕ∞) := by
   refine le_of_eq_of_le ?_ (topologicalKrullDim_fiber_le_of_relativeDimensionLE
     (Z.ideal.subschemeι ≫ f) Z.relativeDimensionLE t)
@@ -366,7 +366,7 @@ has dimension `r`, read off the fibre-dimension function of the closed subscheme
 private theorem fiberDimension_pointClosure_eq {r : ℕ} (y : f.fiber s)
     (hy : relativeDimension (fieldChowSituation (S.residueField s)).dimensionFunction
       (f.fiberToSpecResidueField s) y = (r : ℤ)) :
-    ((AlgebraicGeometry.reducedPointIdeal X (f.fiberι s y)).subschemeι ≫ f).fiberDimension s =
+    (AlgebraicGeometry.Scheme.Hom.fiberDimension ((AlgebraicGeometry.reducedPointIdeal X (f.fiberι s y)).subschemeι ≫ f) s) =
       (r : WithBot ℕ∞) := by
   refine Eq.trans ?_ (topologicalKrullDim_pullback_pointClosure f s y hy)
   exact topologicalKrullDim_eq_of_iso
@@ -457,8 +457,8 @@ locus where it is at most `r` is closed, and it contains the generic point of `S
 private def pointClosureDatum {R : Type u} [CommRing R] [IsDomain R] [IsDiscreteValuationRing R]
     {X : Scheme.{u}} (f : X ⟶ Spec (.of R)) [LocallyOfFiniteType f] [QuasiCompact f] {r : ℕ}
     (x : X) (hx : f x = genericPoint (Spec (.of R)))
-    (hdim : ((AlgebraicGeometry.reducedPointIdeal X x).subschemeι ≫ f).fiberDimension
-      (genericPoint (Spec (.of R))) ≤ (r : WithBot ℕ∞)) :
+    (hdim : (AlgebraicGeometry.Scheme.Hom.fiberDimension ((AlgebraicGeometry.reducedPointIdeal X x).subschemeι ≫ f)
+      (genericPoint (Spec (.of R)))) ≤ (r : WithBot ℕ∞)) :
     HilbertCycleDatum f r :=
   haveI : IsLocallyNoetherian X := LocallyOfFiniteType.isLocallyNoetherian f
   haveI hflat : Flat ((AlgebraicGeometry.reducedPointIdeal X x).subschemeι ≫ f) :=
@@ -468,15 +468,15 @@ private def pointClosureDatum {R : Type u} [CommRing R] [IsDomain R] [IsDiscrete
     locallyFinitePresentation := inferInstance
     quasiCompact := inferInstance
     relativeDimensionLE := by
-      have hclosed := (lowerSemicontinuous_fiberDimension
+      have hclosed := (AlgebraicGeometry.lowerSemicontinuous_fiberDimension
           ((AlgebraicGeometry.reducedPointIdeal X x).subschemeι ≫ f)
         ⟨inferInstance, inferInstance, inferInstance⟩).isClosed_preimage (r : WithBot ℕ∞)
       have hall : ∀ t : Spec (.of R),
-          ((AlgebraicGeometry.reducedPointIdeal X x).subschemeι ≫ f).fiberDimension t ≤
+          (AlgebraicGeometry.Scheme.Hom.fiberDimension ((AlgebraicGeometry.reducedPointIdeal X x).subschemeι ≫ f) t) ≤
             (r : WithBot ℕ∞) :=
         fun t ↦ ((genericPoint_spec (Spec (.of R))).mem_closed_set_iff hclosed).mp hdim
           (Set.mem_univ t)
-      exact fun z ↦ (Scheme.Hom.fiberDimension_le_iff
+      exact fun z ↦ (AlgebraicGeometry.Scheme.Hom.fiberDimension_le_iff
         ((AlgebraicGeometry.reducedPointIdeal X x).subschemeι ≫ f) _ _).mp
         (hall (((AlgebraicGeometry.reducedPointIdeal X x).subschemeι ≫ f) z)) z rfl }
 

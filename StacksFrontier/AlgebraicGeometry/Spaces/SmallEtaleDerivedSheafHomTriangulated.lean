@@ -37,21 +37,23 @@ categories.
 * [Stacks Project, Tag 08DH](https://stacks.math.columbia.edu/tag/08DH)
 -/
 
+namespace Stacks
 attribute [local instance]
   AlgebraicGeometry.Space.smallEtaleModelModulesEquivalence_functor_additive
 
 @[expose] public noncomputable section
 
-open CategoryTheory Opposite CategoryTheory.Pretriangulated.Opposite
+open _root_.CategoryTheory Opposite CategoryTheory.Pretriangulated.Opposite
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
 attribute [local instance] HasDerivedCategory.standard
 attribute [local instance 2000] abelian_ringedToposStructureRingSheafModules
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S) (X : AlgebraicSpaces B S hS)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S) (X : AlgebraicSpaces B S hS)
 
 /-- **`R𝓗om(-, M)` on an algebraic space is `R𝓗om(-, M)` on the model**, read through the derived
 equivalence with the model; objectwise the identity. -/
@@ -83,3 +85,4 @@ instance isTriangulated_smallEtaleDerivedSheafHom_flip_obj
 end AlgebraicGeometry.Space
 
 end
+end Stacks

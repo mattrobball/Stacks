@@ -61,13 +61,15 @@ that pro-étale pushforward is a right adjoint, so that `sheafPullback` is its l
 * [Stacks Project, Tag 0A52](https://stacks.math.columbia.edu/tag/0A52)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe w v u r c
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 namespace ProEtale
 
@@ -76,26 +78,27 @@ Noetherian, is *constructible* if every affine open of `X` has a finite partitio
 constructible locally closed subschemes on each of which the inverse image of the sheaf is
 locally constant of finite type. -/
 @[stacks 09AJ]
-abbrev IsConstructibleModuleSheaf (X : Scheme.{u}) (Λ : Type v) [CommRing Λ]
+abbrev IsConstructibleModuleSheaf (X : AlgebraicGeometry.Scheme.{u}) (Λ : Type v) [CommRing Λ]
     [IsNoetherianRing Λ]
-    [∀ Y : Scheme.{u}, HasWeakSheafify (Scheme.ProEt.topology Y) (ModuleCat.{w} Λ)]
-    [∀ (Y : Scheme.{u}) (V : Y.ProEt),
-      HasWeakSheafify ((Scheme.ProEt.topology Y).over V) (ModuleCat.{w} Λ)]
-    [∀ {Z Y : Scheme.{u}} (f : Z ⟶ Y),
+    [∀ Y : AlgebraicGeometry.Scheme.{u}, HasWeakSheafify (AlgebraicGeometry.Scheme.ProEt.topology Y) (ModuleCat.{w} Λ)]
+    [∀ (Y : AlgebraicGeometry.Scheme.{u}) (V : Y.ProEt),
+      HasWeakSheafify ((AlgebraicGeometry.Scheme.ProEt.topology Y).over V) (ModuleCat.{w} Λ)]
+    [∀ {Z Y : AlgebraicGeometry.Scheme.{u}} (f : Z ⟶ Y),
       ((Scheme.proetaleBaseChange f).sheafPushforwardContinuous
-        (ModuleCat.{w} Λ) (Scheme.ProEt.topology Y)
-        (Scheme.ProEt.topology Z)).IsRightAdjoint]
-    (F : Sheaf (Scheme.ProEt.topology X) (ModuleCat.{w} Λ)) : Prop :=
+        (ModuleCat.{w} Λ) (AlgebraicGeometry.Scheme.ProEt.topology Y)
+        (AlgebraicGeometry.Scheme.ProEt.topology Z)).IsRightAdjoint]
+    (F : Sheaf (AlgebraicGeometry.Scheme.ProEt.topology X) (ModuleCat.{w} Λ)) : Prop :=
   ∀ U : X.affineOpens,
     ∃ s : Scheme.ConstructibleStratification X U.val,
       ∀ i, Stacks.ConstantSheaf.IsFiniteTypeLocallyConstant Λ
-        (Scheme.ProEt.topology (s.piece i))
+        (AlgebraicGeometry.Scheme.ProEt.topology (s.piece i))
         (((Scheme.proetaleBaseChange (s.inclusion i)).sheafPullback
-          (ModuleCat.{w} Λ) (Scheme.ProEt.topology X)
-          (Scheme.ProEt.topology (s.piece i))).obj F)
+          (ModuleCat.{w} Λ) (AlgebraicGeometry.Scheme.ProEt.topology X)
+          (AlgebraicGeometry.Scheme.ProEt.topology (s.piece i))).obj F)
 
 end ProEtale
 
 end AlgebraicGeometry
 
 end
+end Stacks

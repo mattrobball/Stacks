@@ -85,15 +85,17 @@ normalization", and registration belongs where the clauses of those tags are pro
 * [Stacks Project, Tag 0ABP](https://stacks.math.columbia.edu/tag/0ABP)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {X Y : AlgebraicSpaces B S hS} (f : Y ⟶ X)
     (hfqc : IsQuasiCompact B S hS f.hom) (hfqs : IsQuasiSeparated B S hS f.hom)
     {V' V₂ W' W₂ : SmallEtale B S hS X.obj} (pr₁ pr₂ : V' ⟶ V₂) (qr₁ qr₂ : W' ⟶ W₂)
@@ -102,10 +104,10 @@ variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
     (hsq' : IsPullback (yoneda.map ((SmallEtale.toOver B S hS X.obj).map qr₁))
       (yoneda.map ((SmallEtale.toOver B S hS X.obj).map qr₂)) W₂.obj.hom W₂.obj.hom)
     (hsurj : MorphismProperty.presheaf (MorphismProperty.inverseImage
-      (@Surjective.{u} : MorphismProperty Scheme.{u}) (BigFppfOver.toScheme B S hS))
+      (@AlgebraicGeometry.Surjective.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}) (BigFppfOver.toScheme B S hS))
       V₂.obj.hom)
     (hsurj' : MorphismProperty.presheaf (MorphismProperty.inverseImage
-      (@Surjective.{u} : MorphismProperty Scheme.{u}) (BigFppfOver.toScheme B S hS))
+      (@AlgebraicGeometry.Surjective.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}) (BigFppfOver.toScheme B S hS))
       W₂.obj.hom)
 
 include hfqc hfqs hsq hsq' hsurj hsurj' in
@@ -157,3 +159,4 @@ theorem nonempty_isoOver_normalizationInChartQuotientHom :
 end AlgebraicGeometry.Space
 
 end
+end Stacks

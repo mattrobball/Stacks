@@ -125,8 +125,8 @@ theorem flatPullbackChow_bijective_vectorBundleToBase_factorsGeneral (C : ChowSi
     letI _ := locallyOfFiniteType_vectorBundleToBase E r
     letI _ := flat_vectorBundleToBase E r
     Function.Bijective (flatPullbackChow C
-      (Scheme.Modules.vectorBundleToBase X E ≫ sX) sX
-      (Scheme.Modules.vectorBundleToBase X E) rfl r
+      (AlgebraicGeometry.Scheme.Modules.vectorBundleToBase X E ≫ sX) sX
+      (AlgebraicGeometry.Scheme.Modules.vectorBundleToBase X E) rfl r
       (relativeDimension_vectorBundleToBase E r) k
       (flatPullbackFactorsThroughRationalEquivalence_general C _ sX _ rfl r _ k)) := by
   let := AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.isFiniteLocallyFree E r

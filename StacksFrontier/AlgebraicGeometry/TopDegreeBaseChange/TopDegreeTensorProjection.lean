@@ -176,14 +176,14 @@ comparison in the right variable, followed by the derived-to-ordinary tensor com
 def tensorDerivedPullbackToSingle (F : SheafOfModules.{u} (structureSheafRing X.toRingedSpace))
     (G : SheafOfModules.{u} (structureSheafRing Y.toRingedSpace)) :
     ((derivedTensorProductFunctor X.toRingedSpace.sheaf).obj
-        ((singleFunctor (Modules X.toRingedSpace.sheaf) 0).obj F)).obj
+        ((singleFunctor (DerivedTensor.RingedSite.Modules X.toRingedSpace.sheaf) 0).obj F)).obj
         ((derivedPullback f.toLRSHom.toShHom).obj
           ((singleFunctor (SheafOfModules.{u} (structureSheafRing Y.toRingedSpace)) 0).obj G)) ⟶
       (singleFunctor (SheafOfModules.{u} (structureSheafRing X.toRingedSpace)) 0).obj
         (((Stacks.SheafOfModules.Tensor.sheafTensor X.toRingedSpace.sheaf).obj F).obj
           ((RingedSpaceModuleAdjunction.modulePullback f.toLRSHom.toShHom).obj G)) :=
   ((derivedTensorProductFunctor X.toRingedSpace.sheaf).obj
-      ((singleFunctor (Modules X.toRingedSpace.sheaf) 0).obj F)).map
+      ((singleFunctor (DerivedTensor.RingedSite.Modules X.toRingedSpace.sheaf) 0).obj F)).map
       (derivedToOrdinaryPullbackSingle f.toLRSHom.toShHom G 0) ≫
     tensorSingleToSingle X.toRingedSpace.sheaf F
       ((RingedSpaceModuleAdjunction.modulePullback f.toLRSHom.toShHom).obj G)
@@ -193,7 +193,7 @@ section TopDegree
 /-- `Rf_*(F[0])` lives in degrees `≤ d`. -/
 theorem isLE_derivedPushforward_single_of_vanishing [QuasiCompact f] [QuasiSeparated f] (d : ℕ)
     (hvan : ∀ i : ℤ, (d : ℤ) < i → ∀ F : X.Modules, F.IsQuasicoherent →
-      IsZero (((Scheme.Modules.pushforward f).rightDerivedPlus i).obj F))
+      IsZero (((CategoryTheory.Functor.rightDerivedPlus (Scheme.Modules.pushforward f) i)).obj F))
     (F : SheafOfModules.{u} (structureSheafRing X.toRingedSpace)) [F.IsQuasicoherent] :
     ((derivedPushforward f.toLRSHom.toShHom).obj ((singleFunctor
         (SheafOfModules.{u} (structureSheafRing X.toRingedSpace)) 0).obj F)).IsLE
@@ -205,7 +205,7 @@ theorem isLE_derivedPushforward_single_of_vanishing [QuasiCompact f] [QuasiSepar
 identification of `τ_{≥ d} K` with the top cohomology placed in degree `d`. -/
 def derivedPushforwardToTopSingle [QuasiCompact f] [QuasiSeparated f] (d : ℕ)
     (hvan : ∀ i : ℤ, (d : ℤ) < i → ∀ F : X.Modules, F.IsQuasicoherent →
-      IsZero (((Scheme.Modules.pushforward f).rightDerivedPlus i).obj F))
+      IsZero (((CategoryTheory.Functor.rightDerivedPlus (Scheme.Modules.pushforward f) i)).obj F))
     (F : SheafOfModules.{u} (structureSheafRing X.toRingedSpace)) [F.IsQuasicoherent] :
     (derivedPushforward f.toLRSHom.toShHom).obj ((singleFunctor
         (SheafOfModules.{u} (structureSheafRing X.toRingedSpace)) 0).obj F) ⟶
@@ -220,12 +220,12 @@ def derivedPushforwardToTopSingle [QuasiCompact f] [QuasiSeparated f] (d : ℕ)
 /-- `derivedPushforwardToTopSingle` is an isomorphism on cohomology in every degree `≥ d`. -/
 theorem isIso_homologyMap_derivedPushforwardToTopSingle [QuasiCompact f] [QuasiSeparated f] (d : ℕ)
     (hvan : ∀ i : ℤ, (d : ℤ) < i → ∀ F : X.Modules, F.IsQuasicoherent →
-      IsZero (((Scheme.Modules.pushforward f).rightDerivedPlus i).obj F))
+      IsZero (((CategoryTheory.Functor.rightDerivedPlus (Scheme.Modules.pushforward f) i)).obj F))
     (F : SheafOfModules.{u} (structureSheafRing X.toRingedSpace))
     [F.IsQuasicoherent] (i : ℤ) (hi : (d : ℤ) ≤ i) :
-    IsIso ((homologyFunctor (Modules Y.toRingedSpace.sheaf) i).map
+    IsIso ((homologyFunctor (DerivedTensor.RingedSite.Modules Y.toRingedSpace.sheaf) i).map
       (derivedPushforwardToTopSingle f d hvan F)) := by
-  have h1 := DerivedCategory.isIso_homologyMap_truncGEπ_app (d : ℤ) i hi
+  have h1 := Root.DerivedCategory.isIso_homologyMap_truncGEπ_app (d : ℤ) i hi
     ((derivedPushforward f.toLRSHom.toShHom).obj ((singleFunctor
         (SheafOfModules.{u} (structureSheafRing X.toRingedSpace)) 0).obj F))
   have h2 : IsIso ((homologyFunctor (SheafOfModules.{u} (structureSheafRing Y.toRingedSpace)) i).map
@@ -238,20 +238,20 @@ theorem isIso_homologyMap_derivedPushforwardToTopSingle [QuasiCompact f] [QuasiS
 /-- **The left-hand read-off**: `Hᵈ(Rf_*(F[0]) ⊗^L G[0]) ≅ Rᵈ f_* F ⊗ G`. -/
 def homologyDerivedPushforwardTensorIso [QuasiCompact f] [QuasiSeparated f] (d : ℕ)
     (hvan : ∀ i : ℤ, (d : ℤ) < i → ∀ F : X.Modules, F.IsQuasicoherent →
-      IsZero (((Scheme.Modules.pushforward f).rightDerivedPlus i).obj F))
+      IsZero (((CategoryTheory.Functor.rightDerivedPlus (Scheme.Modules.pushforward f) i)).obj F))
     (F : SheafOfModules.{u} (structureSheafRing X.toRingedSpace)) [F.IsQuasicoherent]
     (G : SheafOfModules.{u} (structureSheafRing Y.toRingedSpace)) [G.IsQuasicoherent] :
-    (homologyFunctor (Modules Y.toRingedSpace.sheaf) (d : ℤ)).obj
+    (homologyFunctor (DerivedTensor.RingedSite.Modules Y.toRingedSpace.sheaf) (d : ℤ)).obj
         (((derivedTensorProductFunctor Y.toRingedSpace.sheaf).obj
           ((derivedPushforward f.toLRSHom.toShHom).obj ((singleFunctor
               (SheafOfModules.{u} (structureSheafRing X.toRingedSpace)) 0).obj F))).obj
-          ((singleFunctor (Modules Y.toRingedSpace.sheaf) 0).obj G)) ≅
+          ((singleFunctor (DerivedTensor.RingedSite.Modules Y.toRingedSpace.sheaf) 0).obj G)) ≅
       ((Stacks.SheafOfModules.Tensor.sheafTensor Y.toRingedSpace.sheaf).obj
         ((homologyFunctor (SheafOfModules.{u} (structureSheafRing Y.toRingedSpace)) (d : ℤ)).obj
           ((derivedPushforward f.toLRSHom.toShHom).obj ((singleFunctor
               (SheafOfModules.{u} (structureSheafRing X.toRingedSpace)) 0).obj F)))).obj
         G :=
-  @asIso _ _ _ _ ((homologyFunctor (Modules Y.toRingedSpace.sheaf) (d : ℤ)).map
+  @asIso _ _ _ _ ((homologyFunctor (DerivedTensor.RingedSite.Modules Y.toRingedSpace.sheaf) (d : ℤ)).map
       ((derivedTensorSingle Y.toRingedSpace.sheaf G).map
         (derivedPushforwardToTopSingle f d hvan F)))
     (isIso_homologyMap_derivedTensorSingle_of_isIso Y.toRingedSpace.sheaf
@@ -272,17 +272,17 @@ comparison is an isomorphism on `H⁰` and above, which tensoring with `F[0]` pr
 theorem isIso_homologyMap_zero_tensorDerivedPullbackToSingle
     (F : SheafOfModules.{u} (structureSheafRing X.toRingedSpace))
     (G : SheafOfModules.{u} (structureSheafRing Y.toRingedSpace)) :
-    IsIso ((homologyFunctor (Modules X.toRingedSpace.sheaf) 0).map
+    IsIso ((homologyFunctor (DerivedTensor.RingedSite.Modules X.toRingedSpace.sheaf) 0).map
       (tensorDerivedPullbackToSingle f F G)) := by
   have hle := isLE_derivedPullback_single_zero f G
-  have hF : ((singleFunctor (Modules X.toRingedSpace.sheaf) 0).obj F).IsLE 0 :=
-    isLE_singleFunctor_zero (C := Modules X.toRingedSpace.sheaf) F
-  have h1 : IsIso ((homologyFunctor (Modules X.toRingedSpace.sheaf) 0).map
+  have hF : ((singleFunctor (DerivedTensor.RingedSite.Modules X.toRingedSpace.sheaf) 0).obj F).IsLE 0 :=
+    isLE_singleFunctor_zero (C := DerivedTensor.RingedSite.Modules X.toRingedSpace.sheaf) F
+  have h1 : IsIso ((homologyFunctor (DerivedTensor.RingedSite.Modules X.toRingedSpace.sheaf) 0).map
       (((derivedTensorProductFunctor X.toRingedSpace.sheaf).obj
-        ((singleFunctor (Modules X.toRingedSpace.sheaf) 0).obj F)).map
+        ((singleFunctor (DerivedTensor.RingedSite.Modules X.toRingedSpace.sheaf) 0).obj F)).map
         (derivedToOrdinaryPullbackSingle f.toLRSHom.toShHom G 0))) := by
     refine @isIso_homologyMap_tensorObj_map_of_approximation _ _ _ X.toRingedSpace.sheaf _ _ _
-      _ _ _ ((singleFunctor (Modules X.toRingedSpace.sheaf) 0).obj F) 0 hF _ _ _ (-1)
+      _ _ _ ((singleFunctor (DerivedTensor.RingedSite.Modules X.toRingedSpace.sheaf) 0).obj F) 0 hF _ _ _ (-1)
       (fun i hi => ?_) ?_ 0 (by omega)
     · rcases (show (0 : ℤ) ≤ i by omega).eq_or_lt with rfl | hlt
       · have h := isIso_homologyDerivedPullbackSingleMap f.toLRSHom.toShHom G 0
@@ -295,7 +295,7 @@ theorem isIso_homologyMap_zero_tensorDerivedPullbackToSingle
     · exact (DerivedCategory.isZero_of_isGE ((singleFunctor
         (SheafOfModules.{u} (structureSheafRing X.toRingedSpace)) 0).obj _) 0 (-1)
         (by omega)).epi _
-  have h2 : IsIso ((homologyFunctor (Modules X.toRingedSpace.sheaf) 0).map
+  have h2 : IsIso ((homologyFunctor (DerivedTensor.RingedSite.Modules X.toRingedSpace.sheaf) 0).map
       (tensorSingleToSingle X.toRingedSpace.sheaf F
         ((RingedSpaceModuleAdjunction.modulePullback f.toLRSHom.toShHom).obj G))) := by
     have h := homologyMap_tensorSingleToSingle X.toRingedSpace.sheaf F
@@ -304,7 +304,7 @@ theorem isIso_homologyMap_zero_tensorDerivedPullbackToSingle
       ((RingedSpaceModuleAdjunction.modulePullback f.toLRSHom.toShHom).obj G) F
     rw [← h] at h'
     exact @IsIso.of_isIso_comp_right _ _ _ _ _ _ _ (Iso.isIso_hom _) h'
-  exact ((homologyFunctor (Modules X.toRingedSpace.sheaf) 0).map_comp _ _).symm ▸
+  exact ((homologyFunctor (DerivedTensor.RingedSite.Modules X.toRingedSpace.sheaf) 0).map_comp _ _).symm ▸
     IsIso.comp_isIso' h1 h2
 
 /-- **The right-hand read-off**: `Hᵈ(Rf_*` of the comparison
@@ -312,7 +312,7 @@ theorem isIso_homologyMap_zero_tensorDerivedPullbackToSingle
 theorem isIso_homologyMap_derivedPushforward_tensorDerivedPullbackToSingle
     [QuasiCompact f] [QuasiSeparated f] (d : ℕ)
     (hvan : ∀ i : ℤ, (d : ℤ) < i → ∀ F : X.Modules, F.IsQuasicoherent →
-      IsZero (((Scheme.Modules.pushforward f).rightDerivedPlus i).obj F))
+      IsZero (((CategoryTheory.Functor.rightDerivedPlus (Scheme.Modules.pushforward f) i)).obj F))
     (F : SheafOfModules.{u} (structureSheafRing X.toRingedSpace)) [F.IsQuasicoherent]
     (G : SheafOfModules.{u} (structureSheafRing Y.toRingedSpace)) [G.IsQuasicoherent] :
     IsIso ((homologyFunctor (SheafOfModules.{u} (structureSheafRing Y.toRingedSpace)) (d : ℤ)).map
@@ -322,10 +322,10 @@ theorem isIso_homologyMap_derivedPushforward_tensorDerivedPullbackToSingle
   have hcoh := Stacks.Cohomology.ProjectionFormulaQCohCoproducts.isDQCoh_derivedTensor_obj X _ _
     hF (Stacks.Cohomology.ProjectionFormulaQCohCoproducts.isDQCoh_derivedPullback_obj f _ hG)
   have hle := isLE_derivedPullback_single_zero f G
-  have hF0 : ((singleFunctor (Modules X.toRingedSpace.sheaf) 0).obj F).IsLE 0 :=
-    isLE_singleFunctor_zero (C := Modules X.toRingedSpace.sheaf) F
+  have hF0 : ((singleFunctor (DerivedTensor.RingedSite.Modules X.toRingedSpace.sheaf) 0).obj F).IsLE 0 :=
+    isLE_singleFunctor_zero (C := DerivedTensor.RingedSite.Modules X.toRingedSpace.sheaf) F
   have hE := @isLE_derivedTensorProductFunctor _ _ _ X.toRingedSpace.sheaf _ _ _ _ _ _
-    ((singleFunctor (Modules X.toRingedSpace.sheaf) 0).obj F)
+    ((singleFunctor (DerivedTensor.RingedSite.Modules X.toRingedSpace.sheaf) 0).obj F)
     ((derivedPullback f.toLRSHom.toShHom).obj ((singleFunctor
         (SheafOfModules.{u} (structureSheafRing Y.toRingedSpace)) 0).obj G)) 0 0 hF0 hle
   exact isIso_homology_derivedPushforward_map_of_isIso_homology_zero f d hvan hcoh hE _
@@ -345,7 +345,7 @@ in degree `0`. The isomorphism is the composite of canonical maps: `Hᵈ(Rf_*)` 
 `homologyDerivedPushforwardTensorIso`. -/
 def topDegreeTensorIso [QuasiCompact f] [QuasiSeparated f] (d : ℕ)
     (hvan : ∀ i : ℤ, (d : ℤ) < i → ∀ F : X.Modules, F.IsQuasicoherent →
-      IsZero (((Scheme.Modules.pushforward f).rightDerivedPlus i).obj F))
+      IsZero (((CategoryTheory.Functor.rightDerivedPlus (Scheme.Modules.pushforward f) i)).obj F))
     (F : SheafOfModules.{u} (structureSheafRing X.toRingedSpace)) [F.IsQuasicoherent]
     (G : SheafOfModules.{u} (structureSheafRing Y.toRingedSpace)) [G.IsQuasicoherent] :
     (homologyFunctor (SheafOfModules.{u} (structureSheafRing Y.toRingedSpace)) (d : ℤ)).obj

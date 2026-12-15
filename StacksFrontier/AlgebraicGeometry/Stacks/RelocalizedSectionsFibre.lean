@@ -38,9 +38,10 @@ product `T ×_U Z`, once that fibre product is presented as an object of the sli
 * [Stacks Project, Tag 05YH](https://stacks.math.columbia.edu/tag/05YH)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory CategoryTheory.Limits Opposite
 
 universe u
 
@@ -51,7 +52,7 @@ namespace AlgebraicGeometry.Stack
 section Relocalize
 
 variable {C : Type*} [Category.{u} C] {U Z : C} (q : Z ⟶ U) (W : (Over Z)ᵒᵖ ⥤ Type u)
-  (w : (OverShriek.relocalizePresheafFunctor q).obj W ⟶ yoneda.obj (Over.mk q))
+  (w : (CategoryTheory.OverShriek.relocalizePresheafFunctor q).obj W ⟶ yoneda.obj (Over.mk q))
   (hw : ∀ T s, (w.app (op T) s).left = s.val.fst)
 
 /-- The sections of a relocalized presheaf `Λ W` over `T` lying over a prescribed morphism
@@ -59,7 +60,7 @@ variable {C : Type*} [Category.{u} C] {U Z : C} (q : Z ⟶ U) (W : (Over Z)ᵒ�
 pair consisting of a morphism `T ⟶ Z` and a section of `W` over it, and `w` reads off the first
 component. -/
 def relocalizeFiberEquiv (T : Over U) (g : T ⟶ Over.mk q) :
-    {s : ((OverShriek.relocalizePresheafFunctor q).obj W).obj (op T) //
+    {s : ((CategoryTheory.OverShriek.relocalizePresheafFunctor q).obj W).obj (op T) //
       w.app (op T) s = g} ≃ W.obj (op (Over.mk g.left)) where
   toFun s := by
     rcases s with ⟨⟨⟨ψ, s⟩, hψ⟩, hs⟩
@@ -75,10 +76,10 @@ def relocalizeFiberEquiv (T : Over U) (g : T ⟶ Over.mk q) :
 /-- `AlgebraicGeometry.Stack.relocalizeFiberEquiv` is compatible with restriction along a
 morphism `T' ⟶ T` of test objects. -/
 theorem relocalizeFiberEquiv_map {T T' : Over U} (f : T' ⟶ T) (g : T ⟶ Over.mk q)
-    (s : {s : ((OverShriek.relocalizePresheafFunctor q).obj W).obj (op T) //
+    (s : {s : ((CategoryTheory.OverShriek.relocalizePresheafFunctor q).obj W).obj (op T) //
       w.app (op T) s = g}) :
     relocalizeFiberEquiv q W w hw T' (f ≫ g)
-      ⟨((OverShriek.relocalizePresheafFunctor q).obj W).map f.op s.val, by
+      ⟨((CategoryTheory.OverShriek.relocalizePresheafFunctor q).obj W).map f.op s.val, by
         rw [NatTrans.naturality_apply, s.property]; rfl⟩ =
       W.map (Over.homMk f.left rfl : Over.mk (f ≫ g).left ⟶ Over.mk g.left).op
         (relocalizeFiberEquiv q W w hw T g s) := by
@@ -89,7 +90,7 @@ theorem relocalizeFiberEquiv_map {T T' : Over U} (f : T' ⟶ T) (g : T ⟶ Over.
 /-- The morphisms of presheaves `h_T ⟶ Λ W` lying over a prescribed `g : T ⟶ Z` are the sections
 of `W` over `(T, g)`. -/
 noncomputable def relocalizeYonedaFiberEquiv (T : Over U) (g : T ⟶ Over.mk q) :
-    {s : yoneda.obj T ⟶ (OverShriek.relocalizePresheafFunctor q).obj W // s ≫ w = yoneda.map g} ≃
+    {s : yoneda.obj T ⟶ (CategoryTheory.OverShriek.relocalizePresheafFunctor q).obj W // s ≫ w = yoneda.map g} ≃
       W.obj (op (Over.mk g.left)) :=
   (yonedaEquiv.subtypeEquiv (fun s => by
     rw [← yonedaEquiv.injective.eq_iff]
@@ -99,7 +100,7 @@ noncomputable def relocalizeYonedaFiberEquiv (T : Over U) (g : T ⟶ Over.mk q) 
 /-- `AlgebraicGeometry.Stack.relocalizeYonedaFiberEquiv` is compatible with restriction along a
 morphism `T' ⟶ T` of test objects. -/
 theorem relocalizeYonedaFiberEquiv_map {T T' : Over U} (f : T' ⟶ T) (g : T ⟶ Over.mk q)
-    (s : {s : yoneda.obj T ⟶ (OverShriek.relocalizePresheafFunctor q).obj W //
+    (s : {s : yoneda.obj T ⟶ (CategoryTheory.OverShriek.relocalizePresheafFunctor q).obj W //
       s ≫ w = yoneda.map g}) :
     relocalizeYonedaFiberEquiv q W w hw T' (f ≫ g)
       ⟨yoneda.map f ≫ s.val, by rw [Category.assoc, s.property, ← yoneda.map_comp]⟩ =
@@ -120,7 +121,7 @@ noncomputable def relocalizeSectionsEquiv (T V : Over U) (g : V ⟶ Over.mk q)
     (e : yoneda.obj V ≅ yoneda.obj T ⨯ yoneda.obj (Over.mk q))
     (he : e.hom ≫ prod.snd = yoneda.map g) :
     {s : yoneda.obj T ⨯ yoneda.obj (Over.mk q) ⟶
-      (OverShriek.relocalizePresheafFunctor q).obj W // s ≫ w = prod.snd} ≃
+      (CategoryTheory.OverShriek.relocalizePresheafFunctor q).obj W // s ≫ w = prod.snd} ≃
       W.obj (op (Over.mk g.left)) :=
   (e.symm.homFromEquiv.subtypeEquiv (fun s => by
     change s ≫ w = prod.snd ↔ (e.hom ≫ s) ≫ w = yoneda.map g
@@ -136,7 +137,7 @@ theorem relocalizeSectionsEquiv_map {T T' V V' : Over U} (f : T' ⟶ T) (k : V' 
     (he : e.hom ≫ prod.snd = yoneda.map g) (he' : e'.hom ≫ prod.snd = yoneda.map g')
     (hemap : e'.hom ≫ prod.map (yoneda.map f) (𝟙 _) = yoneda.map k ≫ e.hom)
     (s : {s : yoneda.obj T ⨯ yoneda.obj (Over.mk q) ⟶
-      (OverShriek.relocalizePresheafFunctor q).obj W // s ≫ w = prod.snd}) :
+      (CategoryTheory.OverShriek.relocalizePresheafFunctor q).obj W // s ≫ w = prod.snd}) :
     relocalizeSectionsEquiv q W w hw T' V' g' e' he'
       ⟨prod.map (yoneda.map f) (𝟙 _) ≫ s.val, by simp [Category.assoc, s.property]⟩ =
       W.map (Over.homMk k.left (congrArg (fun t => t.left) hk) :
@@ -205,3 +206,4 @@ noncomputable def overBinaryFanIsLimit {C : Type*} [Category C] {U Z : C} (q : Z
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

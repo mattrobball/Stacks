@@ -75,15 +75,17 @@ product the datum's cartesian square is about.
 * [Stacks Project, Tag 03M8](https://stacks.math.columbia.edu/tag/03M8)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {X U : AlgebraicSpaces B S hS}
 
 /-- The source of an étale morphism `τ : U ⟶ X`, read as an object of the spaces-étale site
@@ -304,3 +306,4 @@ end
 end AlgebraicGeometry.Space
 
 end
+end Stacks

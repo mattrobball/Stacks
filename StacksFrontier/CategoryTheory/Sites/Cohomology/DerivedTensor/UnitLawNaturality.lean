@@ -51,7 +51,7 @@ structure sheaf read as a module and placed in degree zero, with all three site 
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits AlgebraicGeometry
+open CategoryTheory CategoryTheory.Limits _root_.Stacks.AlgebraicGeometry
 
 universe u v w d
 

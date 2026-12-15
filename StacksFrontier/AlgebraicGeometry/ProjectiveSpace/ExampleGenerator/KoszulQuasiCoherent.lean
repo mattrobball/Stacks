@@ -30,17 +30,17 @@ generator of `D_QCoh(𝒪_X)`.
 -/
 
 attribute [local instance high]
-  CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
-  CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
+  Stacks.CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
+  Stacks.CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
 
 -- This file uses the locally small derived-category models below, which are not
 -- global instances (see `StacksFrontier.Homology.DerivedCategory.LocallySmall`):
 -- `D(R)` for `R`-modules.
 -- `D(R)` for sheaves of modules on a small site.
 -- `D(𝒪_X)` for a scheme.
-attribute [local instance] ModuleCat.hasDerivedCategory
-attribute [local instance] SheafOfModules.hasDerivedCategory
-attribute [local instance] AlgebraicGeometry.Scheme.Modules.hasDerivedCategory
+attribute [local instance] Stacks.ModuleCat.hasDerivedCategory
+attribute [local instance] Stacks.SheafOfModules.hasDerivedCategory
+attribute [local instance] Stacks.AlgebraicGeometry.Scheme.Modules.hasDerivedCategory
 
 @[expose] public noncomputable section
 
@@ -50,7 +50,7 @@ open Stacks.AlgebraicGeometry.ProjTrivialization
 open Stacks.AlgebraicGeometry.ProjPolyChart
 open Stacks.AlgebraicGeometry.ProjKoszulComplex
 open Stacks.TriangulatedGenerators
-open StacksDraft.StupidTruncation
+open _root_.Stacks.StacksDraft.StupidTruncation
 open HomologicalComplex
 
 namespace Stacks.AlgebraicGeometry.ExampleGenerator
@@ -108,7 +108,7 @@ theorem isZero_of_derivedQCoh_of_forall_hom_twist_eq_zero (K : DerivedCategory (
   refine Stacks.ProjectiveSpace.isZero_of_forall_hom_twistingSheaf_neg_eq_zero A n K hK
     fun p j φ => ?_
   let e := ((DerivedCategory.singleFunctors (Mods A n)).shiftIso (-j) j 0 (by simp)).app
-    (twistingSheaf (polyGrading A n) (-(p : ℤ)))
+    (ProjectiveSpectrum.Proj.twistingSheaf (polyGrading A n) (-(p : ℤ)))
   exact ((Iso.eq_inv_comp e).2 (hvan p (-j) (e.hom ≫ φ))).trans comp_zero
 
 /-- **The object `E` lies in `D_QCoh(𝒪_X)`**: each twist `𝒪_X(-i)` is quasi-coherent, and
@@ -151,8 +151,8 @@ of `D_QCoh(𝒪_X)` in the sense of [Stacks, Tag 09SJ]: every object of `D_QCoh(
 only zero maps from the shifts of `E` is zero. -/
 @[stacks 0A9V]
 theorem isWeakTriangulatedGenerator_twistSumDerivedQCoh :
-    (ObjectProperty.singleton (twistSumDerivedQCoh A n)).IsWeakTriangulatedGenerator := by
-  rw [ObjectProperty.isWeakTriangulatedGenerator_iff]
+    (CategoryTheory.ObjectProperty.IsWeakTriangulatedGenerator (ObjectProperty.singleton (twistSumDerivedQCoh A n))) := by
+  rw [CategoryTheory.ObjectProperty.isWeakTriangulatedGenerator_iff]
   intro K hK
   by_contra! hc
   refine hK ?_

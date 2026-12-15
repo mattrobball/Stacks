@@ -60,6 +60,7 @@ registered.
 * [Stacks Project, Tag 0DL9](https://stacks.math.columbia.edu/tag/0DL9)
 -/
 
+namespace Stacks
 attribute [local instance 10000] AlgebraicGeometry.Space.modules_abelian
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify_over
@@ -69,7 +70,7 @@ attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsL
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Simplicial
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Simplicial
 
 universe u w
 
@@ -131,6 +132,7 @@ theorem relHomFunctor_map_op (hP : P.IsCoherent) {I : Type*} [Category* I] {π :
 end CategoryTheory.PullbackData
 
 namespace CategoryTheory.Functor
+open scoped _root_.CategoryTheory.Functor
 
 /-- The transport bijection is transport. -/
 theorem transportHomEquiv_apply_eq {C D₁ : Type*} [Category* C] [Category* D₁] {P R : C ⥤ D₁}
@@ -174,6 +176,7 @@ theorem conjHom_eq_of_map_eq {C D₁ D₂ : Type*} [Category* C] [Category* D₁
 end CategoryTheory.Functor
 
 namespace CategoryTheory.FunctorToTypes
+open scoped _root_.CategoryTheory.FunctorToTypes
 
 /-- Three restrictions of a presheaf of sets compose to the restriction along the composite. -/
 theorem map_map_map_eq_of_comp_eq {C : Type*} [Category* C] (F : Cᵒᵖ ⥤ Type*) {a b c d : C}
@@ -200,8 +203,9 @@ theorem map_eq_map_inv_iff {C : Type*} [Category* C] (F : Cᵒᵖ ⥤ Type*) {U 
 end CategoryTheory.FunctorToTypes
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-! ### Morphisms in the derived category of a disjoint union -/
 
@@ -337,15 +341,15 @@ variable {X Y : AlgebraicSpaces B S hS} (f : X ⟶ Y)
 vertex map of `C`. -/
 @[reassoc]
 theorem augmentedBaseChange_vertexMap_inclusion (n : ℕ) (i : Fin (n + 1)) :
-    (augmentedBaseChange f C t).vertexMap n i ≫
+    (CategoryTheory.SimplicialObject.Augmented.vertexMap (augmentedBaseChange f C t) n i) ≫
         overInclusion f ((augmentedOver C t).obj (Opposite.op ⦋0⦌)) =
-      overInclusion f ((augmentedOver C t).obj (Opposite.op ⦋n⦌)) ≫ C.vertexMap n i :=
+      overInclusion f ((augmentedOver C t).obj (Opposite.op ⦋n⦌)) ≫ (CategoryTheory.SimplicialObject.Augmented.vertexMap C n i) :=
   overBaseChangeMap_comp_inclusion f ((augmentedOver C t).map _)
 
 /-- A vertex map of the base change, followed by the projection to `X`, is the projection. -/
 @[reassoc]
 theorem augmentedBaseChange_vertexMap_projection (n : ℕ) (i : Fin (n + 1)) :
-    (augmentedBaseChange f C t).vertexMap n i ≫
+    (CategoryTheory.SimplicialObject.Augmented.vertexMap (augmentedBaseChange f C t) n i) ≫
         overProjection f ((augmentedOver C t).obj (Opposite.op ⦋0⦌)) =
       overProjection f ((augmentedOver C t).obj (Opposite.op ⦋n⦌)) :=
   overBaseChangeMap_comp_projection f ((augmentedOver C t).map _)
@@ -358,8 +362,8 @@ theorem augmentedBaseChange_hom_app_comp_inclusion (k : SimplexCategoryᵒᵖ) :
       overInclusion f ((augmentedOver C t).obj k) ≫ C.hom.app k :=
   overBaseChangeMap_comp_inclusion f (augmentedOverHom C t k)
 
-variable (hC : ∀ n : ℕ, IsLimit (Fan.mk (C.over.obj (Opposite.op ⦋n⦌))
-  (C.overProj C.vertexMap C.vertexMap_comp_hom n)))
+variable (hC : ∀ n : ℕ, IsLimit (Fan.mk ((CategoryTheory.SimplicialObject.Augmented.over C).obj (Opposite.op ⦋n⦌))
+  ((CategoryTheory.SimplicialObject.Augmented.overProj C (CategoryTheory.SimplicialObject.Augmented.vertexMap C) (CategoryTheory.SimplicialObject.Augmented.vertexMap_comp_hom C) n))))
 
 include hC in
 /-- **The base change of a self-product augmented simplicial algebraic space is a self-product
@@ -367,9 +371,9 @@ augmented simplicial algebraic space**: if the terms of `C` are, over `C_{-1}`, 
 of `C_0` through the vertex maps, then the terms of `X ×_Y C` are, over `X_{C_{-1}}`, the
 self-products of `X_{C_0}`. Base change is a right adjoint. -/
 def isLimitVertexFanAugmentedBaseChange (n : ℕ) :
-    IsLimit (Fan.mk ((augmentedBaseChange f C t).over.obj (Opposite.op ⦋n⦌))
-      ((augmentedBaseChange f C t).overProj (augmentedBaseChange f C t).vertexMap
-        (augmentedBaseChange f C t).vertexMap_comp_hom n)) := by
+    IsLimit (Fan.mk ((CategoryTheory.SimplicialObject.Augmented.over (augmentedBaseChange f C t)).obj (Opposite.op ⦋n⦌))
+      ((CategoryTheory.SimplicialObject.Augmented.overProj (augmentedBaseChange f C t) (CategoryTheory.SimplicialObject.Augmented.vertexMap (augmentedBaseChange f C t))
+        (CategoryTheory.SimplicialObject.Augmented.vertexMap_comp_hom (augmentedBaseChange f C t)) n))) := by
   have hsqT : IsPullback (overProjection f (Over.mk t)) (overInclusion f (Over.mk t)) f t :=
     AlgebraicSpaces.isPullback_fiberProduct B S hS f t
   have hsqn : IsPullback (overProjection f ((augmentedOver C t).obj (Opposite.op ⦋n⦌)))
@@ -382,8 +386,8 @@ def isLimitVertexFanAugmentedBaseChange (n : ℕ) :
   have hvp := augmentedBaseChange_vertexMap_projection f C t n
   -- the fan of `C` attached to a fan of the base change
   let sC : ∀ s : Fan fun _ : Fin (n + 1) =>
-        (augmentedBaseChange f C t).over.obj (Opposite.op ⦋0⦌),
-      Fan fun _ : Fin (n + 1) => C.over.obj (Opposite.op ⦋0⦌) := fun s =>
+        (CategoryTheory.SimplicialObject.Augmented.over (augmentedBaseChange f C t)).obj (Opposite.op ⦋0⦌),
+      Fan fun _ : Fin (n + 1) => (CategoryTheory.SimplicialObject.Augmented.over C).obj (Opposite.op ⦋0⦌) := fun s =>
     Fan.mk (Over.mk (s.pt.hom ≫ overInclusion f (Over.mk t))) fun i =>
       Over.homMk ((s.proj i).left ≫
           overInclusion f ((augmentedOver C t).obj (Opposite.op ⦋0⦌)))
@@ -391,22 +395,22 @@ def isLimitVertexFanAugmentedBaseChange (n : ℕ) :
           (hinc (Opposite.op ⦋0⦌)).symm).trans ((Category.assoc _ _ _).symm.trans
             (congrArg (· ≫ overInclusion f (Over.mk t)) (Over.w (s.proj i))))))
   let ℓC : ∀ s : Fan fun _ : Fin (n + 1) =>
-        (augmentedBaseChange f C t).over.obj (Opposite.op ⦋0⦌),
+        (CategoryTheory.SimplicialObject.Augmented.over (augmentedBaseChange f C t)).obj (Opposite.op ⦋0⦌),
       s.pt.left ⟶ C.left.obj (Opposite.op ⦋n⦌) := fun s => ((hC n).lift (sC s)).left
   have hℓCb : ∀ s, ℓC s ≫ C.hom.app (Opposite.op ⦋n⦌) =
       s.pt.hom ≫ overInclusion f (Over.mk t) := fun s => Over.w ((hC n).lift (sC s))
-  have hℓCv : ∀ s i, ℓC s ≫ C.vertexMap n i =
+  have hℓCv : ∀ s i, ℓC s ≫ (CategoryTheory.SimplicialObject.Augmented.vertexMap C n i) =
       (s.proj i).left ≫ overInclusion f ((augmentedOver C t).obj (Opposite.op ⦋0⦌)) :=
     fun s i => congrArg CommaMorphism.left ((hC n).fac (sC s) ⟨i⟩)
   have hw : ∀ s : Fan fun _ : Fin (n + 1) =>
-        (augmentedBaseChange f C t).over.obj (Opposite.op ⦋0⦌),
+        (CategoryTheory.SimplicialObject.Augmented.over (augmentedBaseChange f C t)).obj (Opposite.op ⦋0⦌),
       (s.pt.hom ≫ overProjection f (Over.mk t)) ≫ f =
         ℓC s ≫ C.hom.app (Opposite.op ⦋n⦌) ≫ t := fun s =>
     (Category.assoc _ _ _).trans ((congrArg (s.pt.hom ≫ ·) hsqT.w).trans
       ((Category.assoc _ _ _).symm.trans ((congrArg (· ≫ t) (hℓCb s).symm).trans
         (Category.assoc _ _ _))))
   let ℓ : ∀ s : Fan fun _ : Fin (n + 1) =>
-        (augmentedBaseChange f C t).over.obj (Opposite.op ⦋0⦌),
+        (CategoryTheory.SimplicialObject.Augmented.over (augmentedBaseChange f C t)).obj (Opposite.op ⦋0⦌),
       s.pt.left ⟶ (augmentedBaseChange f C t).left.obj (Opposite.op ⦋n⦌) := fun s =>
     hsqn.lift (s.pt.hom ≫ overProjection f (Over.mk t)) (ℓC s) (hw s)
   have hℓp : ∀ s, ℓ s ≫ overProjection f ((augmentedOver C t).obj (Opposite.op ⦋n⦌)) =
@@ -429,17 +433,17 @@ def isLimitVertexFanAugmentedBaseChange (n : ℕ) :
             (congrArg ((s.proj i).left ≫ ·) (hpro (Opposite.op ⦋0⦌))))))))
       ((Category.assoc _ _ _).trans ((congrArg (ℓ s ≫ ·) (hvi i)).trans
         ((Category.assoc _ _ _).symm.trans
-          ((congrArg (· ≫ C.vertexMap n i) (hℓi s)).trans (hℓCv s i)))))
+          ((congrArg (· ≫ (CategoryTheory.SimplicialObject.Augmented.vertexMap C n i)) (hℓi s)).trans (hℓCv s i)))))
   · refine Over.OverMorphism.ext ?_
     have hmb : m.left ≫ (augmentedBaseChange f C t).hom.app (Opposite.op ⦋n⦌) = s.pt.hom :=
       Over.w m
-    have hmv : ∀ i, m.left ≫ (augmentedBaseChange f C t).vertexMap n i = (s.proj i).left :=
+    have hmv : ∀ i, m.left ≫ (CategoryTheory.SimplicialObject.Augmented.vertexMap (augmentedBaseChange f C t) n i) = (s.proj i).left :=
       fun i => congrArg CommaMorphism.left (hm i)
     have hmC : m.left ≫ overInclusion f ((augmentedOver C t).obj (Opposite.op ⦋n⦌)) = ℓC s :=
-      C.hom_ext_of_isLimit_fan C.vertexMap C.vertexMap_comp_hom hC
+      (CategoryTheory.SimplicialObject.Augmented.hom_ext_of_isLimit_fan C (CategoryTheory.SimplicialObject.Augmented.vertexMap C) (CategoryTheory.SimplicialObject.Augmented.vertexMap_comp_hom C) hC
         ((Category.assoc _ _ _).trans ((congrArg (m.left ≫ ·)
           (hinc (Opposite.op ⦋n⦌))).symm.trans ((Category.assoc _ _ _).symm.trans
-            ((congrArg (· ≫ overInclusion f (Over.mk t)) hmb).trans (hℓCb s).symm))))
+            ((congrArg (· ≫ overInclusion f (Over.mk t)) hmb).trans (hℓCb s).symm)))))
         fun i => (Category.assoc _ _ _).trans ((congrArg (m.left ≫ ·) (hvi i)).symm.trans
           ((Category.assoc _ _ _).symm.trans
             ((congrArg (· ≫ overInclusion f ((augmentedOver C t).obj (Opposite.op ⦋0⦌)))
@@ -470,11 +474,11 @@ fppf covering `q : V ⟶ T` and a morphism `t : T ⟶ Y`, the base change `X ×_
 along `f : X ⟶ Y` is an fppf hypercovering of `X_T`. -/
 theorem isHypercovering_augmentedBaseChange_cechNerve {V T : AlgebraicSpaces B S hS} (q : V ⟶ T)
     (t : T ⟶ Y) (hq : fppfCoveringMorphisms B S hS q) :
-    (fppfCoveringMorphisms B S hS).IsHypercovering
-      (augmentedBaseChange f (Arrow.mk q).augmentedCechNerve t) := by
-  refine MorphismProperty.isHypercovering_of_isLimit_vertexFan _ _
+    (CategoryTheory.MorphismProperty.IsHypercovering (fppfCoveringMorphisms B S hS)
+      (augmentedBaseChange f (Arrow.mk q).augmentedCechNerve t)) := by
+  refine CategoryTheory.MorphismProperty.isHypercovering_of_isLimit_vertexFan _ _
     (fun n => isLimitVertexFanAugmentedBaseChange f (Arrow.mk q).augmentedCechNerve t
-      (fun k => Arrow.isLimitVertexFanAugmentedCechNerve (Arrow.mk q) k) n) ?_
+      (fun k => CategoryTheory.Arrow.isLimitVertexFanAugmentedCechNerve (Arrow.mk q) k) n) ?_
   refine fppfCoveringMorphisms_of_isPullback
     (isPullback_overBaseChangeMap f (augmentedOverHom (Arrow.mk q).augmentedCechNerve t _)) ?_
   have h := fppfCoveringMorphisms_comp _ _
@@ -547,9 +551,9 @@ theorem relativeDerivedHomOver_descent (h0DL9 : DerivedHomHypercoveringDescent B
     (((smallEtaleDerivedPullbackData B S hS).pull (overProjection f (Over.mk t))).obj E)
     hKE.pseudoCoherent_left hKE.pseudoCoherent_right (fun n i hi =>
       (subsingleton_pull_comp_iff _ _ K E i).2 (key (hpro _) i (hKE.negExt _ i hi)))
-  let τ₀ := Functor.transportHomEquiv
+  let τ₀ := CategoryTheory.Functor.transportHomEquiv
     ((smallEtaleDerivedPullbackData B S hS).triangle (hpro (Opposite.op ⦋0⦌))) K E
-  let τ₁ := Functor.transportHomEquiv
+  let τ₁ := CategoryTheory.Functor.transportHomEquiv
     ((smallEtaleDerivedPullbackData B S hS).triangle (hpro (Opposite.op ⦋1⦌))) K E
   have hface : ∀ k : Fin 2, τ₁ (((smallEtaleDerivedPullbackData B S hS).relHomMap
       (augmentationCone (augmentedBaseChange f (Arrow.mk q).augmentedCechNerve t))
@@ -563,26 +567,26 @@ theorem relativeDerivedHomOver_descent (h0DL9 : DerivedHomHypercoveringDescent B
       ((augmentedOver (Arrow.mk q).augmentedCechNerve t).map (SimplexCategory.δ k).op)
     have hr : (relativeDerivedHomOver f K E).map
         ((augmentedOver (Arrow.mk q).augmentedCechNerve t).map (SimplexCategory.δ k).op).op ψ =
-        Functor.conjHom ((smallEtaleDerivedPullbackData B S hS).triangle hz) ψ :=
-      PullbackData.relHomFunctor_map_op _ hP (overBaseChangeCone f) K E _ ψ
+        CategoryTheory.Functor.conjHom ((smallEtaleDerivedPullbackData B S hS).triangle hz) ψ :=
+      CategoryTheory.PullbackData.relHomFunctor_map_op _ hP (overBaseChangeCone f) K E _ ψ
     have h₁ := (smallEtaleDerivedPullbackData B S hS).transportHom_conjHom_triangle hP
       ((augmentationCone (augmentedBaseChange f (Arrow.mk q).augmentedCechNerve t)).w
         (SimplexCategory.δ k).op)
       (hpro (Opposite.op ⦋0⦌)) (hpro (Opposite.op ⦋1⦌)) hz (M := K) (N := E) (τ₀.symm ψ)
-    have h₂ : Functor.transportHom ((smallEtaleDerivedPullbackData B S hS).triangle
+    have h₂ : CategoryTheory.Functor.transportHom ((smallEtaleDerivedPullbackData B S hS).triangle
         (hpro (Opposite.op ⦋0⦌))) (τ₀.symm ψ) = ψ :=
-      (Functor.transportHomEquiv_apply_eq _ K E _).symm.trans (τ₀.apply_symm_apply ψ)
+      (CategoryTheory.Functor.transportHomEquiv_apply_eq _ K E _).symm.trans (τ₀.apply_symm_apply ψ)
     rw [hr]
-    exact (Functor.transportHomEquiv_apply_eq _ K E _).trans
+    exact (CategoryTheory.Functor.transportHomEquiv_apply_eq _ K E _).trans
       (h₁.trans (congrArg
-        (Functor.conjHom ((smallEtaleDerivedPullbackData B S hS).triangle hz)) h₂))
+        (CategoryTheory.Functor.conjHom ((smallEtaleDerivedPullbackData B S hS).triangle hz)) h₂))
   have e₁ := hiff (τ₀.symm ψ)
   refine Iff.trans ((Eq.congr (hface 0) (hface 1)).symm.trans τ₁.injective.eq_iff)
     (e₁.trans (existsUnique_congr fun g => ?_))
   refine (Equiv.eq_symm_apply τ₀).trans ?_
-  exact Eq.congr_left ((Functor.transportHomEquiv_apply_eq _ K E _).trans
-    ((Functor.transportHom_map_eq_conjHom _ g).trans
-      (PullbackData.relHomFunctor_map_op _ hP (overBaseChangeCone f) K E
+  exact Eq.congr_left ((CategoryTheory.Functor.transportHomEquiv_apply_eq _ K E _).trans
+    ((CategoryTheory.Functor.transportHom_map_eq_conjHom _ g).trans
+      (CategoryTheory.PullbackData.relHomFunctor_map_op _ hP (overBaseChangeCone f) K E
         (augmentedOverHom (Arrow.mk q).augmentedCechNerve t (Opposite.op ⦋0⦌)) g).symm))
 
 end Descent
@@ -602,9 +606,9 @@ by the comparison triangle of the base changes. -/
 theorem relativeDerivedHom_map_eq (K E : derivedModules B S hS X) {U T : SchemesOver Y}
     (g : U ⟶ T) (α : (relativeDerivedHom f K E).obj (Opposite.op T)) :
     (relativeDerivedHom f K E).map g.op α =
-      Functor.conjHom ((smallEtaleDerivedPullbackData B S hS).triangle
+      CategoryTheory.Functor.conjHom ((smallEtaleDerivedPullbackData B S hS).triangle
         ((overBaseChangeCone f).w ((schemesOverToOver Y).map g))) α :=
-  PullbackData.relHomFunctor_map_op _ (smallEtaleDerivedPullbackData_isCoherent B S hS)
+  CategoryTheory.PullbackData.relHomFunctor_map_op _ (smallEtaleDerivedPullbackData_isCoherent B S hS)
     (overBaseChangeCone f) K E _ α
 
 /-- The degree-zero term of the Čech nerve of a morphism `q : V ⟶ T` of test schemes, over `Y`,
@@ -718,7 +722,7 @@ theorem relativeDerivedHom_single_descent (h0DL9 : DerivedHomHypercoveringDescen
   have hinj : ∀ {U U' : Over Y} (e : U ≅ U'),
       Function.Injective ((relativeDerivedHomOver f K E).map e.hom.op) := fun e =>
     Function.LeftInverse.injective (g := (relativeDerivedHomOver f K E).map e.inv.op) fun x =>
-      FunctorToTypes.map_map_eq_self_of_comp_eq_id (relativeDerivedHomOver f K E)
+      CategoryTheory.FunctorToTypes.map_map_eq_self_of_comp_eq_id (relativeDerivedHomOver f K E)
         (by rw [← op_comp, e.inv_hom_id, op_id]) x
   have hface : ∀ k : Fin 2,
       (relativeDerivedHomOver f K E).map (testSchemeCechOneIso q p₁ p₂ hO).hom.op
@@ -727,11 +731,11 @@ theorem relativeDerivedHom_single_descent (h0DL9 : DerivedHomHypercoveringDescen
           T.hom).map (SimplexCategory.δ k).op).op
         ((relativeDerivedHomOver f K E).map (testSchemeCechZeroIso q).inv.op ψ)) =
       (relativeDerivedHom f K E).map (![p₂, p₁] k).op ψ := fun k =>
-    FunctorToTypes.map_map_map_eq_of_comp_eq (relativeDerivedHomOver f K E) _ _ _ _
+    CategoryTheory.FunctorToTypes.map_map_map_eq_of_comp_eq (relativeDerivedHomOver f K E) _ _ _ _
       (cechOneIso_hom_comp_δ q p₁ p₂ hO k) ψ
   refine Iff.trans (eq_comm.trans ((Eq.congr (hface 0) (hface 1)).symm.trans
     (hinj (testSchemeCechOneIso q p₁ p₂ hO)).eq_iff)) (hd.trans (existsUnique_congr fun g => ?_))
-  exact FunctorToTypes.map_eq_map_inv_iff (relativeDerivedHomOver f K E)
+  exact CategoryTheory.FunctorToTypes.map_eq_map_inv_iff (relativeDerivedHomOver f K E)
     (testSchemeCechZeroIso q) _ _
     (cechZeroIso_hom_comp_augmentedOverHom q) g ψ
 
@@ -771,7 +775,7 @@ theorem relativeDerivedHom_pieces_bijective (hD : DerivedHomDisjointUnionProduct
   constructor
   · intro α β h
     refine hb.1 (funext fun k => ?_)
-    exact (Functor.conjHom_inj_iff _ α β).1 ((relativeDerivedHom_map_eq f K E (jk k) α).symm.trans
+    exact (CategoryTheory.Functor.conjHom_inj_iff _ α β).1 ((relativeDerivedHom_map_eq f K E (jk k) α).symm.trans
       ((congrFun h k).trans (relativeDerivedHom_map_eq f K E (jk k) β)))
   · intro r
     obtain ⟨φ, hφ⟩ := hb.2 fun k =>
@@ -780,7 +784,7 @@ theorem relativeDerivedHom_pieces_bijective (hD : DerivedHomDisjointUnionProduct
       ((smallEtaleDerivedPullbackData B S hS).triangle
         ((overBaseChangeCone f).w ((schemesOverToOver Y).map (jk k)))).hom.app E)
     exact ⟨φ, funext fun k => (relativeDerivedHom_map_eq f K E (jk k) φ).trans
-      (Functor.conjHom_eq_of_map_eq _ φ (r k) (congrFun hφ k))⟩
+      (CategoryTheory.Functor.conjHom_eq_of_map_eq _ φ (r k) (congrFun hφ k))⟩
 
 end Pieces
 
@@ -802,18 +806,18 @@ theorem exists_flat_sigma_refinement_of_mem_topology (T : BigFppfOver B S hS) {R
       (∀ i, R.arrows (g i)) ∧ (∀ i, j i ≫ q = g i) ∧
       Nonempty (IsColimit (Cofan.mk ((BigFppfOver.toScheme B S hS).obj V)
         fun i => (BigFppfOver.toScheme B S hS).map (j i))) ∧
-      Surjective ((BigFppfOver.toScheme B S hS).map q) ∧
-      Flat ((BigFppfOver.toScheme B S hS).map q) ∧
-      LocallyOfFinitePresentation ((BigFppfOver.toScheme B S hS).map q) := by
+      AlgebraicGeometry.Surjective ((BigFppfOver.toScheme B S hS).map q) ∧
+      AlgebraicGeometry.Flat ((BigFppfOver.toScheme B S hS).map q) ∧
+      AlgebraicGeometry.LocallyOfFinitePresentation ((BigFppfOver.toScheme B S hS).map q) := by
   classical
   choose X g hgR hgaff hgsize hgf hgp hgcov using
     fun x : (BigFppfOver.toScheme B S hS).obj T =>
       BigFppfOver.exists_affine_flat_mem_sieve_of_mem_topology B S hS hR x
-  set μ : Cardinal.{u} := 2 ^ ((BigFppfOver.toScheme B S hS).obj T).size with hμdef
+  set μ : Cardinal.{u} := 2 ^ (AlgebraicGeometry.Scheme.size ((BigFppfOver.toScheme B S hS).obj T)) with hμdef
   have hμ : μ < B.cutoff := B.cutoff_isStrongPrelimit T.left.property
   have hι : Cardinal.mk ((BigFppfOver.toScheme B S hS).obj T : Type u) ≤ μ :=
     Scheme.mk_le_two_pow_size ((BigFppfOver.toScheme B S hS).obj T)
-  have hXsize : ∀ x, ((BigFppfOver.toScheme B S hS).obj (X x)).size ≤ μ := fun x =>
+  have hXsize : ∀ x, (AlgebraicGeometry.Scheme.size ((BigFppfOver.toScheme B S hS).obj (X x))) ≤ μ := fun x =>
     (hgsize x).trans (Cardinal.cantor _).le
   obtain ⟨V, j, hjopen, hjcov, ⟨hjS⟩, ⟨hjsite⟩, -⟩ :=
     BigFppfOver.exists_isColimitUliftYoneda_of_size_le B S hS X hμ hι hXsize
@@ -822,7 +826,7 @@ theorem exists_flat_sigma_refinement_of_mem_topology (T : BigFppfOver B S hS) {R
       X := fun i => (BigFppfOver.toScheme B S hS).obj (X i)
       f := fun i => (BigFppfOver.toScheme B S hS).map (j i)
       mem₀ := by
-        rw [Scheme.presieve₀_mem_precoverage_iff]
+        rw [AlgebraicGeometry.Scheme.presieve₀_mem_precoverage_iff]
         exact ⟨hjcov, hjopen⟩ }
   have hfac : ∀ i, 𝒰.f i ≫ (BigFppfOver.toScheme B S hS).map (Cofan.IsColimit.desc hjsite g) =
       (BigFppfOver.toScheme B S hS).map (g i) := fun i =>
@@ -830,7 +834,7 @@ theorem exists_flat_sigma_refinement_of_mem_topology (T : BigFppfOver B S hS) {R
       (congrArg (BigFppfOver.toScheme B S hS).map (Cofan.IsColimit.fac hjsite g i))
   refine ⟨_, X, V, j, Cofan.IsColimit.desc hjsite g, g, hgR,
     fun i => Cofan.IsColimit.fac hjsite g i, ⟨hjS⟩, ?_, ?_, ?_⟩
-  · rw [surjective_iff]
+  · rw [AlgebraicGeometry.surjective_iff]
     intro t
     obtain ⟨y, hy⟩ := hgcov t
     refine ⟨((BigFppfOver.toScheme B S hS).map (j t)) y, ?_⟩
@@ -840,14 +844,14 @@ theorem exists_flat_sigma_refinement_of_mem_topology (T : BigFppfOver B S hS) {R
             (BigFppfOver.toScheme B S hS).map (Cofan.IsColimit.desc hjsite g)) y := rfl
       _ = ((BigFppfOver.toScheme B S hS).map (g t)) y := by rw [← hfac t]
       _ = t := hy
-  · have : IsZariskiLocalAtSource (@Flat.{u}) :=
-      HasRingHomProperty.instIsZariskiLocalAtSource (Q := RingHom.Flat)
-    refine IsZariskiLocalAtSource.of_openCover 𝒰 fun i => ?_
+  · have : AlgebraicGeometry.IsZariskiLocalAtSource (@AlgebraicGeometry.Flat.{u}) :=
+      AlgebraicGeometry.HasRingHomProperty.instIsZariskiLocalAtSource (Q := RingHom.Flat)
+    refine AlgebraicGeometry.IsZariskiLocalAtSource.of_openCover 𝒰 fun i => ?_
     rw [hfac i]
     exact hgf i
-  · have : IsZariskiLocalAtSource (@LocallyOfFinitePresentation.{u}) :=
-      HasRingHomProperty.instIsZariskiLocalAtSource (Q := RingHom.FinitePresentation)
-    refine IsZariskiLocalAtSource.of_openCover 𝒰 fun i => ?_
+  · have : AlgebraicGeometry.IsZariskiLocalAtSource (@AlgebraicGeometry.LocallyOfFinitePresentation.{u}) :=
+      AlgebraicGeometry.HasRingHomProperty.instIsZariskiLocalAtSource (Q := RingHom.FinitePresentation)
+    refine AlgebraicGeometry.IsZariskiLocalAtSource.of_openCover 𝒰 fun i => ?_
     rw [hfac i]
     exact hgp i
 
@@ -1109,9 +1113,9 @@ theorem isFppfSheafOver_of_descent
         R.map (restrictTestMap T (j k) (hjq k)).op α))
     (HS : ∀ (T : SchemesOver Y) {Z W : BigFppfOver B S hS} (h : Z ⟶ T.left) (q : W ⟶ Z)
       (h' : W ⟶ T.left) (e : q ≫ h = h'),
-      Surjective ((BigFppfOver.toScheme B S hS).map q) →
-      Flat ((BigFppfOver.toScheme B S hS).map q) →
-      LocallyOfFinitePresentation ((BigFppfOver.toScheme B S hS).map q) →
+      AlgebraicGeometry.Surjective ((BigFppfOver.toScheme B S hS).map q) →
+      AlgebraicGeometry.Flat ((BigFppfOver.toScheme B S hS).map q) →
+      AlgebraicGeometry.LocallyOfFinitePresentation ((BigFppfOver.toScheme B S hS).map q) →
       ∀ ψ : R.obj (Opposite.op (restrictTest T h')),
         (R.map (restrictTestMap T (pullback.fst q q) rfl).op ψ =
           R.map (restrictTestMap T (pullback.snd q q) (pullback_snd_comp_eq e)).op ψ) ↔
@@ -1212,7 +1216,7 @@ theorem isFppfSheafOver_of_descent
     have hι : ι₀ ≫ restrictTestHom T (𝟙 T.left) = 𝟙 _ :=
       CostructuredArrow.hom_ext _ _ (Category.comp_id _)
     have hg'0 : R.map ι₀.op (R.map (restrictTestHom T (𝟙 T.left)).op g') = g' :=
-      FunctorToTypes.map_map_eq_self_of_comp_eq_id R (by rw [← op_comp, hι, op_id]) g'
+      CategoryTheory.FunctorToTypes.map_map_eq_self_of_comp_eq_id R (by rw [← op_comp, hι, op_id]) g'
     rw [← hg'0]
     congr 1
     refine hg₀u _ ?_
@@ -1265,9 +1269,9 @@ theorem relativeDerivedHomIsSheafOfDescent_of_disjointUnion
     exact ⟨isPseudoCoherent_smallEtaleDerivedModulePullback_of_representable B S hS _ hrep K hK,
       isPseudoCoherent_smallEtaleDerivedModulePullback_of_representable B S hS _ hrep E hE, hneg⟩
   have hfppf : ∀ {U W : BigFppfOver B S hS} (q : U ⟶ W),
-      Surjective ((BigFppfOver.toScheme B S hS).map q) →
-      Flat ((BigFppfOver.toScheme B S hS).map q) →
-      LocallyOfFinitePresentation ((BigFppfOver.toScheme B S hS).map q) →
+      AlgebraicGeometry.Surjective ((BigFppfOver.toScheme B S hS).map q) →
+      AlgebraicGeometry.Flat ((BigFppfOver.toScheme B S hS).map q) →
+      AlgebraicGeometry.LocallyOfFinitePresentation ((BigFppfOver.toScheme B S hS).map q) →
       fppfCoveringMorphisms B S hS ((schemeSpaceFunctor B S hS).map q) :=
     fun {U W} q hs hf hp =>
       isFppfCovering_yoneda_map.{u, 0} B S hS (U := W) (fun _ : Unit => U) (fun _ => q)
@@ -1295,3 +1299,4 @@ end StepS
 end AlgebraicGeometry.Space
 
 end
+end Stacks

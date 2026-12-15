@@ -23,7 +23,7 @@ derived category, which is therefore a local instance here.
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits AlgebraicGeometry AlgebraicGeometry.SmallEtale
+open CategoryTheory CategoryTheory.Limits AlgebraicGeometry _root_.Stacks.AlgebraicGeometry.SmallEtale
 open Stacks.Frobenius
 
 universe u
@@ -32,34 +32,34 @@ namespace Stacks.EtaleCohomology
 
 attribute [local instance] HasDerivedCategory.standard moduleCat_hasLimitsOfSize
 
-variable {B : BigEtaleSite.{u}} {X : B.Scheme} {ℓ : ℕ}
+variable {B : AlgebraicGeometry.BigEtaleSite.{u}} {X : B.Scheme} {ℓ : ℕ}
   [∀ (n : ℕ) (S T : B.Scheme) (g : T ⟶ S),
     ((AlgebraicGeometry.smallEtaleBaseChange B g).sheafPushforwardContinuous
       (ModuleCat.{u + 1} (ZMod (ℓ ^ (n + 1))))
-      (SmallEtale.topology B S.obj S.property)
-      (SmallEtale.topology B T.obj T.property)).IsRightAdjoint]
-  [∀ (n : ℕ) (T : B.Scheme) (V : SmallEtale B T.obj T.property),
-    HasWeakSheafify ((SmallEtale.topology B T.obj T.property).over V)
+      (topology B S.obj S.property)
+      (topology B T.obj T.property)).IsRightAdjoint]
+  [∀ (n : ℕ) (T : B.Scheme) (V : AlgebraicGeometry.SmallEtale B T.obj T.property),
+    HasWeakSheafify ((topology B T.obj T.property).over V)
       (ModuleCat.{u + 1} (ZMod (ℓ ^ (n + 1))))]
-  [∀ n : ℕ, HasWeakSheafify (SmallEtale.topology B X.obj X.property)
+  [∀ n : ℕ, HasWeakSheafify (topology B X.obj X.property)
     (ModuleCat.{u + 1} (ZMod (ℓ ^ (n + 1))))]
-  [IsNoetherian X.obj] [Fact ℓ.Prime]
+  [AlgebraicGeometry.IsNoetherian X.obj] [Fact ℓ.Prime]
 
 /-- The map of rational stalks of a composite. -/
 public theorem LAdicSheaf.rationalStalkMap_comp' {F G H : LAdicSheaf B X ℓ} (φ : F ⟶ G)
-    (ψ : G ⟶ H) (s : GeometricPoint X.obj) :
+    (ψ : G ⟶ H) (s : AlgebraicGeometry.GeometricPoint X.obj) :
     LAdicSheaf.rationalStalkMap (φ ≫ ψ) s =
       LAdicSheaf.rationalStalkMap ψ s ∘ₗ LAdicSheaf.rationalStalkMap φ s := by
   simp only [LAdicSheaf.rationalStalkMap, LAdicSheaf.stalkMap_comp, LinearMap.baseChange_comp]
 
 /-- The map of rational stalks of the identity. -/
-public theorem LAdicSheaf.rationalStalkMap_id' (F : LAdicSheaf B X ℓ) (s : GeometricPoint X.obj) :
+public theorem LAdicSheaf.rationalStalkMap_id' (F : LAdicSheaf B X ℓ) (s : AlgebraicGeometry.GeometricPoint X.obj) :
     LAdicSheaf.rationalStalkMap (𝟙 F) s = LinearMap.id := by
   simp only [LAdicSheaf.rationalStalkMap, LAdicSheaf.stalkMap_id, LinearMap.baseChange_id]
 
 /-- The rational stalks of isomorphic ℓ-adic sheaves. -/
 public def LAdicSheaf.rationalStalkLinearEquiv {F F' : LAdicSheaf B X ℓ} (Φ : F ≅ F')
-    (s : GeometricPoint X.obj) :
+    (s : AlgebraicGeometry.GeometricPoint X.obj) :
     LAdicSheaf.rationalStalkLeft B X ℓ F s ≃ₗ[ℚ_[ℓ]] LAdicSheaf.rationalStalkLeft B X ℓ F' s :=
   LinearEquiv.ofLinearMap (LAdicSheaf.rationalStalkMap Φ.hom s)
     (LAdicSheaf.rationalStalkMap Φ.inv s)
@@ -92,7 +92,7 @@ public theorem LAdicSheaf.trace_rationalStalkMap_comp_rationalStalkFrobenius_of_
 
 variable {k : Type u} [Field k] [Fintype k] (f : X.obj ⟶ Spec (.of k))
   [LocallyOfFiniteType f] [QuasiCompact f] [IsSeparated f]
-  (j : CompactificationOf (Over.mk f)) (kbar : Type u) [Field kbar] [Algebra k kbar]
+  (j : AlgebraicGeometry.CompactificationOf (Over.mk f)) (kbar : Type u) [Field kbar] [Algebra k kbar]
   (p q : ℕ) [Fact p.Prime] [CharP k p] (hcard : Fintype.card k = p ^ q)
 
 /-- The compactly supported cohomology of isomorphic ℓ-adic sheaves. -/

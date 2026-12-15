@@ -108,7 +108,7 @@ theorem etaleModule_section_eq_zero_of_local {S : Scheme.{u}} {Λ : Type} [Ring 
     rw [ofArrows_mem_smallEtaleTopology_iff]
     exact Set.eq_univ_of_forall fun x => Set.mem_iUnion.2 ⟨x, hx x⟩
   have hsh := (isSheaf_iff_isSheaf_of_type _ _).1
-    ((sheafCompose (smallEtaleTopology S) (forget (ModuleCat.{u + 1} Λ))).obj F).property
+    ((sheafCompose (smallEtaleTopology S) (CategoryTheory.forget (ModuleCat.{u + 1} Λ))).obj F).property
   refine (hsh.isSeparated _ hcov).ext fun W g hg => ?_
   obtain ⟨x, a, rfl⟩ := Sieve.ofArrows.exists hg
   change F.obj.map (a ≫ f x).op y = F.obj.map (a ≫ f x).op 0
@@ -170,7 +170,7 @@ variable {Z T : Scheme.{u}} (p : T ⟶ Z) {Λ₁ Λ₂ Λ₃ : Type} [Ring Λ₁
 /-- The scheme-level identity behind
 `Stacks.EtaleCohomology.pointSmallEtale_fiber_map_etaleFiberSection`. -/
 lemma comp_smallEtaleBaseChange_map_etaleFiberSection {V : Z.Etale} (φ : V ⟶ W) {A : Scheme.{u}}
-    (m : A ⟶ pullback V.hom p)
+    (m : A ⟶ Limits.pullback V.hom p)
     (hm : m ≫ pullback.fst V.hom p ≫ φ.left = m ≫ pullback.snd V.hom p ≫ r) :
     m ≫ ((smallEtaleBaseChange p).map (etaleFiberSection W φ)).left =
       m ≫ (etaleFiberLift V p hr).left := by
@@ -255,7 +255,7 @@ theorem sectionPairing_eq_zero_of_sectionPairingAct_eq_zero
     exact hw.symm
   have h₂ : Ψ.toPresheafFiber (etaleFiberObj V W) (Ψ.fiber.map σ g) G₃.obj xx = 0 := by
     have hc := ConcreteCategory.congr_hom
-      (GrothendieckTopology.Point.toSheafFiber_sheafFiberComapIso_hom
+      (CategoryTheory.GrothendieckTopology.Point.toSheafFiber_sheafFiberComapIso_hom
         q u hu G₃ (etaleFiberObj V W) (Ψ.fiber.map σ g)) xx
     rw [ConcreteCategory.comp_apply] at hc
     exact ((ConcreteCategory.isIso_iff_bijective _).1 (inferInstance : IsIso
@@ -266,13 +266,13 @@ theorem sectionPairing_eq_zero_of_sectionPairingAct_eq_zero
     have hw := ConcreteCategory.congr_hom (Ψ.toPresheafFiber_w (P := G₃.obj) σ g) xx
     rw [ConcreteCategory.comp_apply, hy] at hw
     exact hw.trans (h₂.trans (map_zero _).symm)
-  have : PreservesFilteredColimitsOfSize.{u, u} (forget (ModuleCat.{u + 1} Λ₃)) := by
+  have : PreservesFilteredColimitsOfSize.{u, u} (CategoryTheory.forget (ModuleCat.{u + 1} Λ₃)) := by
     let : PreservesColimitsOfSize.{u + 1, u + 1}
         (forget₂ (ModuleCat.{u + 1} Λ₃) AddCommGrpCat.{u + 1}) :=
       ModuleCat.forget₂PreservesColimitsOfSize.{u + 1, 0, u + 1, u + 1} Λ₃
-    have : PreservesFilteredColimits (forget (ModuleCat.{u + 1} Λ₃)) :=
+    have : PreservesFilteredColimits (CategoryTheory.forget (ModuleCat.{u + 1} Λ₃)) :=
       comp_preservesFilteredColimits (forget₂ (ModuleCat.{u + 1} Λ₃) AddCommGrpCat.{u + 1})
-        (forget AddCommGrpCat.{u + 1})
+        (CategoryTheory.forget AddCommGrpCat.{u + 1})
     exact preservesFilteredColimitsOfSize_of_univLE.{u + 1, u + 1, u, u} _
   obtain ⟨U, f, w, hw, hf⟩ := (Ψ.toPresheafFiber_eq_iff' V g _ 0).1 hgerm
   have h₄ : w.left ≫ ((smallEtaleBaseChange p).map f).left = g.left :=
@@ -320,10 +320,10 @@ variable {k : Type u} [Field k] (Y : Over (Spec (.of k))) (K : Type u) [Field K]
 /-- **Every geometric point of a finite stage `Y_E` lifts to `Y_K`**: a geometric point
 `Spec Ω ⟶ Y_E` gives `E ⟶ Ω`, which extends to `K ⟶ Ω` because `K/E` is separable and `Ω` is
 separably closed. -/
-theorem exists_comp_fieldStageProj_eq (i : FExt k K) {Ω : Type u} [Field Ω] [IsSepClosed Ω]
+theorem exists_comp_fieldStageProj_eq (i : AlgebraicGeometry.FExt k K) {Ω : Type u} [Field Ω] [IsSepClosed Ω]
     (w : Spec (.of Ω) ⟶ ((fieldStageSystem Y K).obj (op i)).left) :
     ∃ t : Spec (.of Ω) ⟶ fieldBaseChange Y K, t ≫ fieldStageProj Y K (op i) = w := by
-  let a : Spec (.of Ω) ⟶ Spec (.of i.val) := w ≫ pullback.fst (spectrumMap k i.val) Y.hom
+  let a : Spec (.of Ω) ⟶ Spec (.of i.val) := w ≫ pullback.fst (AlgebraicGeometry.spectrumMap k i.val) Y.hom
   let φ : CommRingCat.of i.val ⟶ CommRingCat.of Ω := Spec.preimage a
   have ha : Spec.map φ = a := Spec.map_preimage a
   let : Algebra i.val Ω := φ.hom.toAlgebra
@@ -337,14 +337,14 @@ theorem exists_comp_fieldStageProj_eq (i : FExt k K) {Ω : Type u} [Field Ω] [I
     change ψ (algebraMap k K c) = φ (algebraMap k i.val c)
     rw [IsScalarTower.algebraMap_apply k i.val K c]
     exact ψ.commutes _
-  have hcond : (w ≫ pullback.snd (spectrumMap k i.val) Y.hom) ≫ Y.hom =
+  have hcond : (w ≫ pullback.snd (AlgebraicGeometry.spectrumMap k i.val) Y.hom) ≫ Y.hom =
       Spec.map (CommRingCat.ofHom ψ.toRingHom) ≫ specAlgebraMap k K := by
     refine (Category.assoc _ _ _).trans ((congrArg (w ≫ ·) pullback.condition.symm).trans
       ((Category.assoc _ _ _).symm.trans ?_))
     change a ≫ Spec.map (CommRingCat.ofHom (algebraMap k i.val)) =
       Spec.map (CommRingCat.ofHom ψ.toRingHom) ≫ Spec.map (CommRingCat.ofHom (algebraMap k K))
     rw [← ha, ← Spec.map_comp, ← Spec.map_comp, h₁]
-  refine ⟨pullback.lift (w ≫ pullback.snd (spectrumMap k i.val) Y.hom)
+  refine ⟨pullback.lift (w ≫ pullback.snd (AlgebraicGeometry.spectrumMap k i.val) Y.hom)
     (Spec.map (CommRingCat.ofHom ψ.toRingHom)) hcond, pullback.hom_ext ?_ ?_⟩
   · exact (Category.assoc _ _ _).trans ((congrArg (_ ≫ ·) (fieldStageProj_fst Y K (op i))).trans
       ((Category.assoc _ _ _).symm.trans ((congrArg (· ≫ _) (pullback.lift_snd _ _ _)).trans
@@ -432,7 +432,7 @@ end Core
 section Augmentation
 
 variable {Λ : Type} [Ring Λ] {k : Type u} [Field k] {X : Scheme.{u}}
-  {f : X ⟶ Spec (.of k)} {j : CompactificationOf (Over.mk f)}
+  {f : X ⟶ Spec (.of k)} {j : AlgebraicGeometry.CompactificationOf (Over.mk f)}
   (kbar : Type u) [Field kbar] [Algebra k kbar] [Algebra.IsSeparable k kbar]
 
 /-- The diagram chase behind
@@ -497,85 +497,85 @@ namespace AlgebraicGeometry
 open Stacks.GroupCohomology Stacks.EtaleCohomology
 
 /-- The cardinality of a finite ring `Λ` is nonzero. -/
-local instance neZero_fintypeCard_bc2Inj (Λ : Type) [Ring Λ] [Fintype Λ] :
+local instance _root_.Stacks.AlgebraicGeometry.neZero_fintypeCard_bc2Inj (Λ : Type) [Ring Λ] [Fintype Λ] :
     NeZero (Fintype.card Λ) :=
   ⟨Fintype.card_ne_zero⟩
 
-variable (B : BigEtaleSite.{u}) (X : B.Scheme) {k : Type u} [Field k] (f : X.obj ⟶ Spec (.of k))
-  [IsCurve k f] [Smooth f] [GeometricallyConnected f] (kbar : Type u) [Field kbar]
+variable (B : Stacks.AlgebraicGeometry.BigEtaleSite.{u}) (X : B.Scheme) {k : Type u} [Field k] (f : X.obj ⟶ Spec (.of k))
+  [Stacks.AlgebraicGeometry.IsCurve k f] [Smooth f] [GeometricallyConnected f] (kbar : Type u) [Field kbar]
   [Algebra k kbar] [IsAlgClosed kbar] [Algebra.IsAlgebraic k kbar] [Algebra.IsSeparable k kbar]
   [CompactSpace (kbar ≃ₐ[k] kbar)]
   (Λ : Type) [Ring Λ] [Fintype Λ] [Algebra (ZMod (Fintype.card Λ)) Λ]
-  (y : GeometricPoint (fieldBaseChange (Over.mk f) kbar)) (j : CompactificationOf (Over.mk f))
-  (K₀ : letI := connectedSpace_of_isCurve B X f
-    CochainComplex.InjectiveResolution
+  (y : Stacks.AlgebraicGeometry.GeometricPoint (fieldBaseChange (Over.mk f) kbar)) (j : Stacks.AlgebraicGeometry.CompactificationOf (Over.mk f))
+  (K₀ : letI := Stacks.AlgebraicGeometry.connectedSpace_of_isCurve B X f
+    Stacks.CochainComplex.InjectiveResolution
       ((CochainComplex.singleFunctor _ 0).obj
         ((etaleModuleExtensionByZero (ZMod (Fintype.card Λ)) j.immersion).obj
-          ((representationSheaf B X _ (ZMod (Fintype.card Λ))).obj
-            (cyclotomicContinuousModule B X f kbar y (Fintype.card Λ))))))
+          ((Stacks.AlgebraicGeometry.representationSheaf B X _ (ZMod (Fintype.card Λ))).obj
+            (Stacks.AlgebraicGeometry.cyclotomicContinuousModule B X f kbar y (Fintype.card Λ))))))
   [K₀.cocomplex.IsStrictlyGE 0]
 
 omit [Smooth f] [CompactSpace (kbar ≃ₐ[k] kbar)] in
 /-- **(BC2-inj)** A degree-zero cycle `z` of `Γ^Gal(ℋom^•_ℤ(I, res_ℤ K₀))` whose `θ_z`
 (`AlgebraicGeometry.poincareCocycleH0`) vanishes is a boundary. -/
-theorem homologyπ_eq_zero_of_poincareCocycleH0_eq_zero
-    (i : letI := connectedSpace_of_isCurve B X f
-      PoincareIndex B X (y.map (fieldBaseChangeObjProj B X f kbar
-        (contains_fieldBaseChange_of_isCurve B X f kbar)).hom) Λ f j)
-    (z : letI := connectedSpace_of_isCurve B X f
+theorem _root_.Stacks.AlgebraicGeometry.homologyπ_eq_zero_of_poincareCocycleH0_eq_zero
+    (i : letI := Stacks.AlgebraicGeometry.connectedSpace_of_isCurve B X f
+      Stacks.AlgebraicGeometry.PoincareIndex B X (y.map (Stacks.AlgebraicGeometry.fieldBaseChangeObjProj B X f kbar
+        (Stacks.AlgebraicGeometry.contains_fieldBaseChange_of_isCurve B X f kbar)).hom) Λ f j)
+    (z : letI := Stacks.AlgebraicGeometry.connectedSpace_of_isCurve B X f
       (Stacks.ContinuousCohomology.underlyingAb.{0, u, u + 1} Λᵐᵒᵖ
         (galoisHomOpE (Over.mk j.toBase) kbar i.I.cocomplex
-          (cyclotomicIntResolution B X f kbar y (Fintype.card Λ) j K₀))).cycles 0)
-    (h : poincareCocycleH0 B X f kbar Λ y j K₀ i _
-      (galoisHomOpE_d_iCycles_zero B X f kbar Λ y j K₀ i z) = 0) :
-    letI := connectedSpace_of_isCurve B X f
+          (Stacks.AlgebraicGeometry.cyclotomicIntResolution B X f kbar y (Fintype.card Λ) j K₀))).cycles 0)
+    (h : Stacks.AlgebraicGeometry.poincareCocycleH0 B X f kbar Λ y j K₀ i _
+      (Stacks.AlgebraicGeometry.galoisHomOpE_d_iCycles_zero B X f kbar Λ y j K₀ i z) = 0) :
+    letI := Stacks.AlgebraicGeometry.connectedSpace_of_isCurve B X f
     ((Stacks.ContinuousCohomology.underlyingAb.{0, u, u + 1} Λᵐᵒᵖ
         (galoisHomOpE (Over.mk j.toBase) kbar i.I.cocomplex
-          (cyclotomicIntResolution B X f kbar y (Fintype.card Λ) j K₀))).homologyπ 0).hom z =
+          (Stacks.AlgebraicGeometry.cyclotomicIntResolution B X f kbar y (Fintype.card Λ) j K₀))).homologyπ 0).hom z =
       0 := by
-  let := connectedSpace_of_isCurve B X f
-  have := quasiIso_poincareAugmentationL B X f kbar Λ y j i
-  have := quasiIso_poincareAugmentationK B X f kbar Λ y j K₀
-  have := isStrictlyGE_galoisBaseChangeComplex_poincare B X f kbar Λ y j i
-  have := isStrictlyGE_galoisBaseChangeComplex_cyclotomic B X f kbar Λ y j K₀
+  let := Stacks.AlgebraicGeometry.connectedSpace_of_isCurve B X f
+  have := Stacks.AlgebraicGeometry.quasiIso_poincareAugmentationL B X f kbar Λ y j i
+  have := Stacks.AlgebraicGeometry.quasiIso_poincareAugmentationK B X f kbar Λ y j K₀
+  have := Stacks.AlgebraicGeometry.isStrictlyGE_galoisBaseChangeComplex_poincare B X f kbar Λ y j i
+  have := Stacks.AlgebraicGeometry.isStrictlyGE_galoisBaseChangeComplex_cyclotomic B X f kbar Λ y j K₀
   -- `θ_β = 0` says that the morphism of `β` vanishes on the augmentation in degree zero
   have hfac := galoisHomOpCocycleH0_fac (Over.mk j.toBase) kbar i.I.cocomplex
-    (cyclotomicIntResolution B X f kbar y (Fintype.card Λ) j K₀)
-    (poincareAugmentationL B X f kbar Λ y j i) (poincareAugmentationK B X f kbar Λ y j K₀) _
-    (galoisHomOpE_d_iCycles_zero B X f kbar Λ y j K₀ i z)
+    (Stacks.AlgebraicGeometry.cyclotomicIntResolution B X f kbar y (Fintype.card Λ) j K₀)
+    (Stacks.AlgebraicGeometry.poincareAugmentationL B X f kbar Λ y j i) (Stacks.AlgebraicGeometry.poincareAugmentationK B X f kbar Λ y j K₀) _
+    (Stacks.AlgebraicGeometry.galoisHomOpE_d_iCycles_zero B X f kbar Λ y j K₀ i z)
   have hθ : galoisHomOpCocycleH0 (Over.mk j.toBase) kbar i.I.cocomplex
-      (cyclotomicIntResolution B X f kbar y (Fintype.card Λ) j K₀)
-      (poincareAugmentationL B X f kbar Λ y j i) (poincareAugmentationK B X f kbar Λ y j K₀) _
-      (galoisHomOpE_d_iCycles_zero B X f kbar Λ y j K₀ i z) = 0 := h
+      (Stacks.AlgebraicGeometry.cyclotomicIntResolution B X f kbar y (Fintype.card Λ) j K₀)
+      (Stacks.AlgebraicGeometry.poincareAugmentationL B X f kbar Λ y j i) (Stacks.AlgebraicGeometry.poincareAugmentationK B X f kbar Λ y j K₀) _
+      (Stacks.AlgebraicGeometry.galoisHomOpE_d_iCycles_zero B X f kbar Λ y j K₀ i z) = 0 := h
   rw [hθ, zero_comp, ← Category.assoc] at hfac
   have hL := singleObjXSelf_inv_comp_compactSupportResolutionIntAugmentation_hom_f kbar
-    ((representationSheaf B X _ Λ).obj i.M) i.I
+    ((Stacks.AlgebraicGeometry.representationSheaf B X _ Λ).obj i.M) i.I
   have h₁ : (etaleModuleRestrictScalars (Int.castRingHom Λ)
         (fieldBaseChange (Over.mk j.toBase) kbar)).map
       ((etaleModuleInverseImage.{u, 0} Λ (fieldBaseChangeProj (Over.mk j.toBase) kbar)).map
         ((HomologicalComplex.singleObjXSelf (ComplexShape.up ℤ) 0 _).inv ≫ i.I.ι.f 0)) ≫
       (galoisHomOpCocycleAct (Over.mk j.toBase) kbar i.I.cocomplex
-        (cyclotomicIntResolution B X f kbar y (Fintype.card Λ) j K₀) _
-        (galoisHomOpE_d_iCycles_zero B X f kbar Λ y j K₀ i z)).f 0 = 0 := by
+        (Stacks.AlgebraicGeometry.cyclotomicIntResolution B X f kbar y (Fintype.card Λ) j K₀) _
+        (Stacks.AlgebraicGeometry.galoisHomOpE_d_iCycles_zero B X f kbar Λ y j K₀ i z)).f 0 = 0 := by
     rw [← hL]
     exact hfac.symm
   rw [Functor.map_comp, Functor.map_comp, Category.assoc] at h₁
   have h₀ := (cancel_epi _).1 (h₁.trans comp_zero.symm)
   have hs := galoisGlobalSections_map_homOpComplexPrecomp_eq_zero (Over.mk j.toBase) kbar i.I.ι
-    (cyclotomicIntResolution B X f kbar y (Fintype.card Λ) j K₀) _
-    (galoisHomOpE_d_iCycles_zero B X f kbar Λ y j K₀ i z)
+    (Stacks.AlgebraicGeometry.cyclotomicIntResolution B X f kbar y (Fintype.card Λ) j K₀) _
+    (Stacks.AlgebraicGeometry.galoisHomOpE_d_iCycles_zero B X f kbar Λ y j K₀ i z)
     (fun n hn => HomologicalComplex.isZero_single_obj_X _ _ _ _ hn) h₀
   have hn : ((Fintype.card Λ : ℕ) : Λ) = 0 := by
     rw [← map_natCast (algebraMap (ZMod (Fintype.card Λ)) Λ), ZMod.natCast_self, map_zero]
   have := quasiIso_galoisHomOpE_precomp_injectiveResolution Λ hn kbar f j
-    ((representationSheaf B X _ Λ).obj i.M) i.I K₀.cocomplex 0
+    ((Stacks.AlgebraicGeometry.representationSheaf B X _ Λ).obj i.M) i.I K₀.cocomplex 0
   exact homologyπ_eq_zero_of_quasiIsoAt
     (((Stacks.ContinuousCohomology.forgetAb.{0, u, u + 1} Λᵐᵒᵖ
       (kbar ≃ₐ[k] kbar)).mapHomologicalComplex (ComplexShape.up ℤ)).map
         (((galoisGlobalSections Λᵐᵒᵖ (Over.mk j.toBase) kbar).mapHomologicalComplex
           (ComplexShape.up ℤ)).map (Stacks.AbelianInternalHom.homOpComplexPrecomp
             (M := etaleHomOpTarget (Over.mk j.toBase)
-              (cyclotomicIntResolution B X f kbar y (Fintype.card Λ) j K₀)) i.I.ι))) 0 z hs
+              (Stacks.AlgebraicGeometry.cyclotomicIntResolution B X f kbar y (Fintype.card Λ) j K₀)) i.I.ι))) 0 z hs
 
 end AlgebraicGeometry
 

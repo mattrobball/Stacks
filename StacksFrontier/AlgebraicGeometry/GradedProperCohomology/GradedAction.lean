@@ -72,7 +72,7 @@ No `@[stacks]` attribute is attached: this is the construction of the object who
 @[expose] public noncomputable section
 
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits Opposite
-open SheafOfModules.GradedModule
+open _root_.Stacks.SheafOfModules.GradedModule
 open scoped AlgebraicGeometry ModuleCat.Algebra
 
 universe u
@@ -82,7 +82,7 @@ namespace Stacks.AlgebraicGeometry.GradedProperCohomology
 attribute [local instance] HasDerivedCategory.standard
 
 variable {X : Scheme.{u}}
-  {𝓑 : _root_.SheafOfModules.GradedAlgebra.{u, u} X.ringCatSheaf}
+  {𝓑 : SheafOfModules.GradedAlgebra.{u, u} X.ringCatSheaf}
 
 /-! ### A ring map into the additive endomorphisms is a module structure -/
 
@@ -115,7 +115,7 @@ uses: a degree-preserving, additive, multiplicative and unital assignment of a g
 of `𝓑ₖ` to each homogeneous element of `B` of degree `k`. -/
 structure HomogeneousSectionAssignment {A B : Type u} [CommRing A] [CommRing B] [Algebra A B]
     (𝒜 : ℕ → Submodule A B) [_root_.GradedAlgebra 𝒜]
-    (𝓑 : _root_.SheafOfModules.GradedAlgebra.{u, u} X.ringCatSheaf) where
+    (𝓑 : SheafOfModules.GradedAlgebra.{u, u} X.ringCatSheaf) where
   /-- The global section of `𝓑ₖ` attached to a homogeneous element of degree `k`. -/
   sect {k : ℕ} : ↥(𝒜 k) → (𝓑.piece (k : ℤ)).val.sections
   /-- The assignment is additive. -/
@@ -133,7 +133,7 @@ structure HomogeneousSectionAssignment {A B : Type u} [CommRing A] [CommRing B] 
   castHom_mul {k l m : ℕ} (b : ↥(𝒜 k)) (b' : ↥(𝒜 l)) (c : ↥(𝒜 m))
       (hc : (c : B) = (b : B) * (b' : B)) (hkl : (k : ℤ) + (l : ℤ) = (m : ℤ))
       (U : (TopologicalSpace.Opens X)ᵒᵖ) :
-    _root_.SheafOfModules.castHom 𝓑.piece hkl U
+    SheafOfModules.castHom 𝓑.piece hkl U
         ((𝓑.mul (k : ℤ) (l : ℤ)).app U ((sect b).eval U) ((sect b').eval U)) =
       (sect c).eval U
 
@@ -181,7 +181,7 @@ section Act
 
 variable {A B : Type u} [CommRing A] [CommRing B] [Algebra A B] {𝒜 : ℕ → Submodule A B}
   [_root_.GradedAlgebra 𝒜] (σ : HomogeneousSectionAssignment 𝒜 𝓑)
-  (F : _root_.SheafOfModules.GradedModule 𝓑)
+  (F : SheafOfModules.GradedModule 𝓑)
 
 /-- **The action of a homogeneous element of degree `k` of `B` on a graded `𝓑`-module**, as a
 morphism `ℱₙ ⟶ ℱₘ`. -/

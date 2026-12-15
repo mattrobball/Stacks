@@ -65,14 +65,14 @@ theorem exists_closure_mem_irreducibleComponents (Z : Scheme.{u}) [Nonempty Z] :
 
 /-- A scheme of finite type over a field is Noetherian. -/
 theorem isNoetherian_of_finiteType {k : Type u} [Field k] {X : Scheme.{u}}
-    (f : X ⟶ Spec (.of k)) [LocallyOfFiniteType f] [QuasiCompact f] : IsNoetherian X := by
+    (f : X ⟶ Spec (.of k)) [LocallyOfFiniteType f] [QuasiCompact f] : AlgebraicGeometry.IsNoetherian X := by
   have := LocallyOfFiniteType.isLocallyNoetherian f
   have : CompactSpace X := QuasiCompact.compactSpace_of_compactSpace f
   exact {}
 
 /-- An open set is strictly smaller than the complement of a closed set disjoint from it, as soon
 as some point lies outside both. -/
-theorem lt_compl_of_subset_compl {X : Type*} [TopologicalSpace X] (O : Opens X) {C : Set X}
+theorem lt_compl_of_subset_compl {X : Type*} [TopologicalSpace X] (O : _root_.TopologicalSpace.Opens X) {C : Set X}
     (hC : IsClosed C) (hCO : C ⊆ (O : Set X)ᶜ) {x : X} (hxO : x ∈ (O : Set X)ᶜ) (hxC : x ∉ C) :
     O < ⟨Cᶜ, hC.isOpen_compl⟩ :=
   lt_of_le_of_ne (fun _ hy hyC ↦ hCO hyC hy) fun h ↦ hxO (by rw [h]; exact hxC)
@@ -92,7 +92,7 @@ variable {k : Type u} [Field k]
 by well-founded induction on the open complement `O` of a closed subscheme. -/
 theorem of_genericStep_aux
     (hstep : ∀ (Y : Scheme.{u}) (g : Y ⟶ Spec (.of k)) [IsSeparated g] [LocallyOfFiniteType g]
-      [QuasiCompact g] [IsReduced Y]
+      [QuasiCompact g] [AlgebraicGeometry.IsReduced Y]
       [HasExt.{u + 1} (Sheaf Y.smallEtaleTopology AddCommGrpCat.{u + 1})],
       topologicalKrullDim Y ≤ 1 → ∀ ℓ : ℕ, ℓ.Prime →
       ∀ G : Sheaf Y.smallEtaleTopology AddCommGrpCat.{u + 1}, IsConstructibleSmallEtaleSheaf G →
@@ -114,17 +114,17 @@ theorem of_genericStep_aux
   · exact of_isZero g (isZero_of_isEmpty G)
   -- pass to the reduction
   have := hasExt_of_enoughInjectives.{u + 1}
-    (Sheaf Z.reduction.smallEtaleTopology AddCommGrpCat.{u + 1})
+    (Sheaf (AlgebraicGeometry.Scheme.reduction Z).smallEtaleTopology AddCommGrpCat.{u + 1})
   refine of_reduction g G ?_
-  set Y := Z.reduction
-  set r := Z.reductionι
+  set Y := (AlgebraicGeometry.Scheme.reduction Z)
+  set r := (AlgebraicGeometry.Scheme.reductionι Z)
   set gY := r ≫ g
   have hdimY : topologicalKrullDim Y ≤ 1 :=
     (r.isClosedEmbedding.isInducing.topologicalKrullDim_le).trans hdim
   obtain ⟨hGY, hℓGY⟩ := inverseImage_constructible_and_nsmul_eq_zero r hG hℓG
   set GY := (etaleAbelianInverseImage.{u, u + 1} r).obj G
-  have : Nonempty Y := ⟨(Z.surjective_reductionι (Classical.arbitrary Z)).choose⟩
-  have : IsNoetherian Y := isNoetherian_of_finiteType gY
+  have : Nonempty Y := ⟨((AlgebraicGeometry.Scheme.surjective_reductionι Z (Classical.arbitrary Z))).choose⟩
+  have : AlgebraicGeometry.IsNoetherian Y := isNoetherian_of_finiteType gY
   obtain ⟨η, hη⟩ := exists_closure_mem_irreducibleComponents Y
   obtain ⟨V, jV, _, hηU, hU⟩ := hstep Y gY hdimY ℓ hℓ GY hGY hℓGY η hη
   -- the closed complement of `V`
@@ -133,7 +133,7 @@ theorem of_genericStep_aux
   set W := I.subscheme
   set i : W ⟶ Y := I.subschemeι
   have hirange : Set.range i.base = (Set.range jV.base)ᶜ :=
-    Scheme.IdealSheafData.range_subschemeι_vanishingIdeal _
+    AlgebraicGeometry.Scheme.IdealSheafData.range_subschemeι_vanishingIdeal _
   obtain ⟨_, hS⟩ := shortExact_extensionByZero_etaleAbelianDirectImage.{u, u + 1} i jV
     (by rw [hirange, compl_compl]) GY
   refine of_shortExact gY hS hU ?_
@@ -158,7 +158,7 @@ closed field, every generic point of an irreducible component has an open neighb
 the eight assertions holding for `j_! j⁻¹ G`. -/
 theorem of_genericStep
     (hstep : ∀ (Y : Scheme.{u}) (g : Y ⟶ Spec (.of k)) [IsSeparated g] [LocallyOfFiniteType g]
-      [QuasiCompact g] [IsReduced Y]
+      [QuasiCompact g] [AlgebraicGeometry.IsReduced Y]
       [HasExt.{u + 1} (Sheaf Y.smallEtaleTopology AddCommGrpCat.{u + 1})],
       topologicalKrullDim Y ≤ 1 → ∀ ℓ : ℕ, ℓ.Prime →
       ∀ G : Sheaf Y.smallEtaleTopology AddCommGrpCat.{u + 1}, IsConstructibleSmallEtaleSheaf G →
@@ -171,7 +171,7 @@ theorem of_genericStep
     (hdim : topologicalKrullDim X ≤ 1) (ℓ : ℕ) (hℓ : ℓ.Prime)
     (G : Sheaf X.smallEtaleTopology AddCommGrpCat.{u + 1}) (hG : IsConstructibleSmallEtaleSheaf G)
     (hℓG : ℓ • 𝟙 G = 0) : TorsionCurveAssertions f G := by
-  have : IsNoetherian X := isNoetherian_of_finiteType f
+  have : AlgebraicGeometry.IsNoetherian X := isNoetherian_of_finiteType f
   exact of_genericStep_aux hstep X ⊥ X (𝟙 X) (by simp) f hdim ℓ hℓ G hG hℓG
 
 end TorsionCurveAssertions

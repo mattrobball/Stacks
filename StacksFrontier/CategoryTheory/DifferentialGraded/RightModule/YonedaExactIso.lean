@@ -42,14 +42,15 @@ strictification occurs on either side, so the triangulated structure on `K(C)` h
 * [Stacks Project, Tag 09LK](https://stacks.math.columbia.edu/tag/09LK)
 -/
 
+namespace Stacks
 @[expose] public section
 
 namespace DGCategory
 
 universe v₂ u₂ v u r
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Pretriangulated
-open CategoryTheory.ObjectProperty
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.Pretriangulated
+open _root_.CategoryTheory.ObjectProperty
 
 variable {R : Type r} [CommRing R]
 
@@ -115,3 +116,4 @@ theorem exists_isTriangulated_derivedHomReflector_yoneda_of_commShiftKIso
 end DGCategory
 
 end
+end Stacks

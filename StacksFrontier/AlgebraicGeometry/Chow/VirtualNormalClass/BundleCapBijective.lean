@@ -48,23 +48,23 @@ Chow groups: `P` is the vector bundle of the pullback of `ℰ` to `T`. -/
 theorem flatPullbackChow_bijective_of_isPullback_vectorBundleToBase (C : ChowSituation.{u})
     {Y T P : Scheme.{u}} (sT : T ⟶ C.S) [LocallyOfFiniteType sT] (sP : P ⟶ C.S)
     [LocallyOfFiniteType sP] (E : Y.Modules) [E.IsQuasicoherent] (r : ℕ)
-    [SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} E r] (g : T ⟶ Y) (p : P ⟶ T)
-    [LocallyOfFiniteType p] [Flat p] (q : P ⟶ Scheme.Modules.vectorBundle Y E)
-    (sq : IsPullback q p (Scheme.Modules.vectorBundleToBase Y E) g) (hbase : p ≫ sT = sP)
+    [AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} E r] (g : T ⟶ Y) (p : P ⟶ T)
+    [LocallyOfFiniteType p] [Flat p] (q : P ⟶ AlgebraicGeometry.Scheme.Modules.vectorBundle Y E)
+    (sq : IsPullback q p (AlgebraicGeometry.Scheme.Modules.vectorBundleToBase Y E) g) (hbase : p ≫ sT = sP)
     (hp : AlgebraicGeometry.RelativeDimension p r) (k : ℤ)
     (hfac : FlatPullbackFactorsThroughRationalEquivalence C sP sT p hbase r hp k) :
     Function.Bijective (flatPullbackChow C sP sT p hbase r hp k hfac) := by
   let E' := (Scheme.Modules.pullback g).obj E
-  have := SheafOfModules.IsFiniteLocallyFreeOfRank.isFiniteLocallyFree E' r
+  have := AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.isFiniteLocallyFree E' r
   have : E'.IsQuasicoherent :=
     Stacks.AlgebraicGeometry.CoherenceCriteria.isQuasicoherent_of_isFiniteLocallyFree E'
-  have sq' := Scheme.Modules.isPullback_vectorBundleBaseChangeMap g E
-  let e : P ≅ Scheme.Modules.vectorBundle T E' := sq.isoIsPullback _ _ sq'
-  have he : e.hom ≫ Scheme.Modules.vectorBundleToBase T E' = p := sq.isoIsPullback_hom_snd _ _ sq'
+  have sq' := AlgebraicGeometry.Scheme.Modules.isPullback_vectorBundleBaseChangeMap g E
+  let e : P ≅ AlgebraicGeometry.Scheme.Modules.vectorBundle T E' := sq.isoIsPullback _ _ sq'
+  have he : e.hom ≫ AlgebraicGeometry.Scheme.Modules.vectorBundleToBase T E' = p := sq.isoIsPullback_hom_snd _ _ sq'
   have := locallyOfFiniteType_vectorBundleToBase E' r
   have := flat_vectorBundleToBase E' r
   have hq := relativeDimension_vectorBundleToBase E' r
-  have hebase : e.hom ≫ (Scheme.Modules.vectorBundleToBase T E' ≫ sT) = sP := by
+  have hebase : e.hom ≫ (AlgebraicGeometry.Scheme.Modules.vectorBundleToBase T E' ≫ sT) = sP := by
     rw [← Category.assoc, he, hbase]
   have hbij := flatPullbackChow_bijective_vectorBundleToBase C sT E' r (k := k)
   exact ⟨flatPullbackChow_injective_of_isIso_comp C sP _ sT e.hom _ p he hebase rfl hbase r hq hp k
@@ -79,19 +79,19 @@ theorem flatPullbackChow_bijective_of_isPullback_vectorBundleToBase (C : ChowSit
 `q^* ∈ A^{-r}(𝐕(ℰ) ⟶ Y)` is a bijection `A_m(T ×_X Y) ⟶ A_{m+r}(T ×_X 𝐕(ℰ))`. -/
 theorem middleCap_bijective_vectorBundle (C : ChowSituation.{u}) {Y X : Scheme.{u}}
     (sY : Y ⟶ C.S) [LocallyOfFiniteType sY] (E : Y.Modules) [E.IsQuasicoherent] (r : ℕ)
-    [SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} E r] (g : Y ⟶ X)
+    [AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} E r] (g : Y ⟶ X)
     [LocallyOfFiniteType g] {T : Scheme.{u}} (t : T ⟶ X) [LocallyOfFiniteType t] (m : ℤ) :
     letI := locallyOfFiniteType_vectorBundleToBase E r
     letI := flat_vectorBundleToBase E r
     Function.Bijective (middleCap C (gysinSystemOfInvertible C)
-      (Scheme.Modules.vectorBundleToBase Y E ≫ sY) sY (Scheme.Modules.vectorBundleToBase Y E) g
+      (AlgebraicGeometry.Scheme.Modules.vectorBundleToBase Y E ≫ sY) sY (AlgebraicGeometry.Scheme.Modules.vectorBundleToBase Y E) g
       rfl (-(r : ℤ))
-      (flatPullbackBivariantClassOfInvertible C (Scheme.Modules.vectorBundleToBase Y E ≫ sY) sY
-        (Scheme.Modules.vectorBundleToBase Y E) rfl r (relativeDimension_vectorBundleToBase E r))
+      (flatPullbackBivariantClassOfInvertible C (AlgebraicGeometry.Scheme.Modules.vectorBundleToBase Y E ≫ sY) sY
+        (AlgebraicGeometry.Scheme.Modules.vectorBundleToBase Y E) rfl r (relativeDimension_vectorBundleToBase E r))
       t m) := by
   let := locallyOfFiniteType_vectorBundleToBase E r
   let := flat_vectorBundleToBase E r
-  set q := Scheme.Modules.vectorBundleToBase Y E
+  set q := AlgebraicGeometry.Scheme.Modules.vectorBundleToBase Y E
   refine (properChowPushforward_bijective_of_isIso C _ _ _ _ _
     (properPushforwardDescends C _ _ _ _ _)).comp ?_
   change Function.Bijective (flatPullbackBivariantCap C (q ≫ sY) sY q rfl r

@@ -57,14 +57,14 @@ isomorphism is not identified with a canonical map; in degree zero it is the can
 -- This file uses the locally small derived-category models below, which are not
 -- global instances (see `StacksFrontier.Homology.DerivedCategory.LocallySmall`):
 -- `D(R)` for sheaves of modules on a small site.
-attribute [local instance] SheafOfModules.hasDerivedCategory
+attribute [local instance] Stacks.SheafOfModules.hasDerivedCategory
 
 @[expose] public noncomputable section
 
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits TopologicalSpace
 open Stacks.SheafOfModules.TensorStalkRingedSpace
 open Stacks.RingedSpace
-open RingedSpaceModuleAdjunction
+open _root_.Stacks.RingedSpaceModuleAdjunction
 open Stacks.Cohomology.HigherDirectImage
 open scoped CategoryTheory.Prod
 
@@ -217,10 +217,10 @@ def pushforwardTensorRightRingedSpaceNatIso :
 /-- **An injective module tensored by `f^*ℰ` is right acyclic for `f_*`.** -/
 theorem rightAcyclic_pushforward_tensorRightSheaf
     (I : SheafOfModules.{u} (structureRingSheaf X)) (hI : Injective I) :
-    (pushforwardFunctor f).rightAcyclic
-      ((tensorRightSheaf X ((pullbackFunctor f).obj E)).obj I) :=
+    (CategoryTheory.Functor.rightAcyclic (pushforwardFunctor f)
+      ((tensorRightSheaf X ((pullbackFunctor f).obj E)).obj I)) :=
   have := injective_tensorRightSheaf_obj X ((pullbackFunctor f).obj E) I hI
-  Functor.rightAcyclic_of_injective (pushforwardFunctor f) _
+  CategoryTheory.Functor.rightAcyclic_of_injective (pushforwardFunctor f) _
 
 end Zero
 
@@ -244,10 +244,10 @@ rank. -/
 free 𝒪_Y-module ℰ, the isomorphism ℰ ⊗_{𝒪_Y} Rf_*ℱ ≅ Rf_*(f^*ℰ ⊗_{𝒪_X} ℱ) in D^+(Y), \
 functorial in ℱ", ega "0 12.2.3" "more general", sga "6 III 5.8" "special case"]
 def derivedPushforwardTensorRightRingedSpacePlusIso :
-    (tensorRightSheaf X ((pullbackFunctor f).obj E)).mapDerivedCategoryPlus ⋙
+    (CategoryTheory.Functor.mapDerivedCategoryPlus (tensorRightSheaf X ((pullbackFunctor f).obj E))) ⋙
         (pushforwardFunctor f).rightDerivedFunctorPlus ≅
       (pushforwardFunctor f).rightDerivedFunctorPlus ⋙
-        (tensorRightSheaf Y E).mapDerivedCategoryPlus :=
+        (CategoryTheory.Functor.mapDerivedCategoryPlus (tensorRightSheaf Y E)) :=
   Stacks.Cohomology.BoundedBelowComplexes.derivedBaseChangePlusIso
     (tensorRightSheaf X ((pullbackFunctor f).obj E))
     (tensorRightSheaf Y E)
@@ -262,8 +262,8 @@ natural isomorphism of functors**, for an arbitrary morphism of ringed spaces:
 def higherDirectImageTensorRightRingedSpaceIso
     (n : ℤ) :
     tensorRightSheaf X ((pullbackFunctor f).obj E) ⋙
-        (pushforwardFunctor f).rightDerivedPlus n ≅
-      (pushforwardFunctor f).rightDerivedPlus n ⋙ tensorRightSheaf Y E :=
+        (CategoryTheory.Functor.rightDerivedPlus (pushforwardFunctor f) n) ≅
+      (CategoryTheory.Functor.rightDerivedPlus (pushforwardFunctor f) n) ⋙ tensorRightSheaf Y E :=
   Functor.isoWhiskerRight
       (Stacks.DerivedFunctor.exactMapDerivedCategoryPlusSingle
         (tensorRightSheaf X ((pullbackFunctor f).obj E)) 0).symm
@@ -297,11 +297,11 @@ R^n f_*(ℱ ⊗_{𝒪_X} f^*ℰ) ≅ R^n f_*ℱ ⊗_{𝒪_Y} ℰ for every integ
 n = (q : ℤ)", ega "0 12.2.3" "partial"]
 def higherDirectImageProjectionFormulaRingedSpaceIso
     (F : SheafOfModules.{u} (structureRingSheaf X)) (n : ℤ) :
-    ((pushforwardFunctor f).rightDerivedPlus n).obj
+    ((CategoryTheory.Functor.rightDerivedPlus (pushforwardFunctor f) n)).obj
         (((Stacks.SheafOfModules.Tensor.sheafTensor.{u, u, u, u, u} X.sheaf).obj F).obj
           ((pullbackFunctor f).obj E)) ≅
       ((Stacks.SheafOfModules.Tensor.sheafTensor.{u, u, u, u, u} Y.sheaf).obj
-        (((pushforwardFunctor f).rightDerivedPlus n).obj F)).obj E :=
+        (((CategoryTheory.Functor.rightDerivedPlus (pushforwardFunctor f) n)).obj F)).obj E :=
   (higherDirectImageTensorRightRingedSpaceIso f E n).app F
 
 end Higher

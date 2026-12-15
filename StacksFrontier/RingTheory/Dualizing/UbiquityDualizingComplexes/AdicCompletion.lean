@@ -42,7 +42,8 @@ statement conjoining all three is `Dualizing.isDualizingComplex_completion_hense
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 attribute [local instance] HasDerivedCategory.standard
 
@@ -107,3 +108,4 @@ public theorem isDualizingComplex_adicCompletion
     K hK
 
 end Dualizing
+end Stacks

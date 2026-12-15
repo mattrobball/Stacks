@@ -40,7 +40,7 @@ namespace Stacks.PicardCurve
 /-- **The zero scheme of a unit multiple of a section is the zero scheme of the section.** -/
 theorem zeroScheme_smul_of_isUnit {Y : Scheme.{u}} (M : Y.Modules)
     [SheafOfModules.IsInvertible Y.sheaf.obj Y.ringCatSheaf.property M] (s : Γ(M, ⊤))
-    {v : Γ(Y, ⊤)} (hv : IsUnit v) : zeroScheme Y M (v • s) = zeroScheme Y M s := by
+    {v : Γ(Y, ⊤)} (hv : IsUnit v) : AlgebraicGeometry.zeroScheme Y M (v • s) = AlgebraicGeometry.zeroScheme Y M s := by
   refine congrArg Scheme.IdealSheafData.ofIdeals (funext fun U => congrArg Ideal.span ?_)
   obtain ⟨w, rfl⟩ := hv
   set vU : Γ(Y, U.val) := Y.presheaf.map (homOfLE le_top).op (w : Γ(Y, ⊤))
@@ -74,7 +74,7 @@ theorem ker_preimage_fromSpecResidueField {A : Type u} [CommRing A] (t : Spec (.
 over that prime.** -/
 theorem nonzeroAtFieldPoint_of_fiberι {A : Type u} [CommRing A] {XT : Scheme.{u}}
     (fT : XT ⟶ Spec (.of A)) (L : XT.Modules) (s : Γ(L, ⊤)) (t : Spec (.of A))
-    (hs : pullbackGlobalSections (fT.fiberι t) L s ≠ 0) :
+    (hs : AlgebraicGeometry.pullbackGlobalSections (fT.fiberι t) L s ≠ 0) :
     Stacks.TwoAffineCech.NonzeroAtFieldPoint fT L s t := by
   set φ := Spec.preimage ((Spec (.of A)).fromSpecResidueField t)
   refine ⟨(Spec (.of A)).residueField t, inferInstance, φ.hom, ker_preimage_fromSpecResidueField t,
@@ -106,11 +106,11 @@ divisor, an effective Cartier divisor on a nonempty scheme ([Stacks, Tag 056Q]).
 theorem pullbackGlobalSections_canonicalSection_ne_zero {T XT : Scheme.{u}} (fT : XT ⟶ T)
     [Surjective fT] (D : XT.IdealSheafData) (hD : IsRelativeEffectiveCartierDivisor fT D)
     (t : T) :
-    pullbackGlobalSections (fT.fiberι t) (divisorSheaf D) (divisorSheafGlobalSection D) ≠ 0 := by
+    AlgebraicGeometry.pullbackGlobalSections (fT.fiberι t) (divisorSheaf D) (divisorSheafGlobalSection D) ≠ 0 := by
   have : IsEffectiveCartierDivisor D := hD.1
   have : Flat (D.subschemeι ≫ fT) := hD.2
   have hsnd : IsEffectiveCartierDivisor (D.comap (pullback.snd (T.fromSpecResidueField t) fT)) :=
-    isEffectiveCartierDivisor_comap_pullback fT _ D hD.1
+    AlgebraicGeometry.isEffectiveCartierDivisor_comap_pullback fT _ D hD.1
   have hfib : fT.fiberι t = (pullbackSymmetry fT (T.fromSpecResidueField t)).hom ≫
       pullback.snd (T.fromSpecResidueField t) fT := (pullbackSymmetry_hom_comp_snd _ _).symm
   have hcomap : IsEffectiveCartierDivisor (D.comap (fT.fiberι t)) := by
@@ -149,14 +149,14 @@ section Chart
 open Stacks.Divisors (divisorSheaf divisorSheafGlobalSection)
 
 variable {k : Type u} [Field k] {X : Scheme.{u}} (fX : X ⟶ Spec (.of k))
-  [IsCurve k fX] [GeometricallyIrreducible fX] [Smooth fX] [IsProper fX]
+  [AlgebraicGeometry.IsCurve k fX] [AlgebraicGeometry.GeometricallyIrreducible fX] [Smooth fX] [IsProper fX]
   (U : Stacks.TwoAffineCech.Cover.{u} → X.Opens) (hU : (⊤ : X.Opens) = ⨆ i, U i)
   (hUaff : ∀ i, IsAffineOpen (U i))
   {A : Type u} [CommRing A] [Algebra k A] {XT : Scheme.{u}} (gT : XT ⟶ X)
   (fT : XT ⟶ Spec (.of A))
   (hT : IsPullback gT fT fX (Spec.map (CommRingCat.ofHom (algebraMap k A))))
 
-omit [GeometricallyIrreducible fX] [Smooth fX] in
+omit [AlgebraicGeometry.GeometricallyIrreducible fX] [Smooth fX] in
 include hU hUaff hT in
 /-- **Two relative effective Cartier divisors with isomorphic normalized invertible sheaves are
 equal.** Over an affine base change of the curve, if `𝒪(D₂) ≅ 𝒪(D₁)` and every fibre of
@@ -188,7 +188,7 @@ theorem eq_of_divisorSheaf_iso (D₁ D₂ : XT.IdealSheafData)
   obtain ⟨r', hr', -⟩ := Stacks.TwoAffineCech.existsUnique_smul_eq_of_fibres fX U hU hUaff gT fT hT
     (divisorSheaf D₂) h1' h0' σ₂ hs₂ (e.inv.app ⊤ σ₁)
   have key : σ₂ = β (r * r') • σ₂ :=
-    calc σ₂ = e.inv.app ⊤ (e.hom.app ⊤ σ₂) := (Scheme.Modules.app_inv_app e ⊤ σ₂).symm
+    calc σ₂ = e.inv.app ⊤ (e.hom.app ⊤ σ₂) := (AlgebraicGeometry.Scheme.Modules.app_inv_app e ⊤ σ₂).symm
       _ = e.inv.app ⊤ (β r • σ₁) := by rw [← hr]
       _ = β r • e.inv.app ⊤ σ₁ := Scheme.Modules.Hom.app_smul _ _ _
       _ = β r • (β r' • σ₂) := by rw [← hr']
@@ -197,7 +197,7 @@ theorem eq_of_divisorSheaf_iso (D₁ D₂ : XT.IdealSheafData)
     (divisorSheaf D₂) h1' h0' σ₂ hs₂ σ₂
   have hrr : r * r' = 1 := (ha _ key).trans (ha 1 (by rw [map_one, one_smul] : σ₂ = β 1 • σ₂)).symm
   have hunit : IsUnit (β r) := IsUnit.of_mul_eq_one (β r') (by rw [← map_mul, hrr, map_one])
-  have hiso := zeroScheme_eq_of_iso e (s := σ₂) (t := e.hom.app ⊤ σ₂) rfl
+  have hiso := AlgebraicGeometry.zeroScheme_eq_of_iso e (s := σ₂) (t := e.hom.app ⊤ σ₂) rfl
   rw [hr, zeroScheme_smul_of_isUnit _ _ hunit,
     Stacks.Divisors.zeroScheme_canonicalSection,
     Stacks.Divisors.zeroScheme_canonicalSection] at hiso

@@ -62,9 +62,10 @@ ideal `m ⊇ q` contains `a`, because `B'` is `a`-adically complete.
   Lemma `smoothify`.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open scoped TensorProduct
+open scoped _root_.TensorProduct
 
 universe u
 
@@ -346,7 +347,7 @@ end PolynomialComparison
 
 section Conormal
 
-open Algebra.Extension in
+open _root_.Algebra.Extension in
 /-- The class of `z ∈ J` in `J / J²` lies in `𝔟 · (J / J²)` exactly when `z ∈ 𝔟 J + J²`. -/
 theorem cotangent_mk_mem_smul_top_iff {R S : Type*} [CommRing R] [CommRing S] [Algebra R S]
     (P : Algebra.Extension R S) (𝔟 : Ideal P.Ring) (z : P.ker) :
@@ -553,11 +554,11 @@ theorem flat_of_isBijectiveMod
   have hE : ∀ x : B'.carrier, E (algebraMap B'.carrier (AdicCompletion K B'.carrier) x) = f x := by
     intro x
     have h := DFunLike.congr_fun
-      (_root_.adicCompletionMap_comp_algebraMap f K (K.map f) le_rfl) x
+      (adicCompletionMap_comp_algebraMap f K (K.map f) le_rfl) x
     simp only [RingHom.comp_apply] at h
     change (AdicCompletion.ofAlgEquiv (K.map f)).symm (e₁ _) = f x
     rw [show e₁ (algebraMap B'.carrier (AdicCompletion K B'.carrier) x) =
-      _root_.adicCompletionMap f K (K.map f) le_rfl
+      adicCompletionMap f K (K.map f) le_rfl
         (algebraMap B'.carrier (AdicCompletion K B'.carrier) x) from rfl, h,
       AlgEquiv.symm_apply_eq]
     rfl
@@ -880,7 +881,7 @@ end Reduction
 
 section SmoothCase
 
-open AdicFiniteTypeAlgebra CompletedPolynomialPresentation Algebra.Extension
+open AdicFiniteTypeAlgebra CompletedPolynomialPresentation _root_.Algebra.Extension
 
 attribute [local implicit_reducible] CompletedPolynomialPresentation.extension
   Algebra.Extension.ofSurjective
@@ -1194,3 +1195,4 @@ public theorem isRigSmooth_of_isBijectiveMod_of_smoothAwayFrom_quotients
 end Rig
 
 end
+end Stacks

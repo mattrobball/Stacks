@@ -39,13 +39,15 @@ preserves fibre products.
 * [Stacks Project, Tag 0DBJ](https://stacks.math.columbia.edu/tag/0DBJ)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u v w
 
 namespace CategoryTheory.PreZeroHypercover
+open scoped _root_.CategoryTheory.PreZeroHypercover
 
 variable {C : Type*} [Category* C] {S : C}
 
@@ -71,6 +73,7 @@ def Hom.map {D : Type*} [Category* D] (G : C ⥤ D) {E : PreZeroHypercover.{w} S
 end CategoryTheory.PreZeroHypercover
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 namespace BigPHSite
 
@@ -87,20 +90,20 @@ public theorem mem_precoverage_iff_isPHCovering {T : B.Schemes}
   · rintro ⟨E', hR, hE'⟩
     have hE'ph : IsPHCovering (E'.map B.inclusion).X (E'.map B.inclusion).f := hE'.1
     refine hE'ph.of_hom
-      (PreZeroHypercover.Hom.map B.inclusion (PreZeroHypercover.homOfPresieveLE hR.symm.le))
+      (CategoryTheory.PreZeroHypercover.Hom.map B.inclusion (CategoryTheory.PreZeroHypercover.homOfPresieveLE hR.symm.le))
       fun i => ?_
-    let φ := PreZeroHypercover.homOfPresieveLE hR.le
-    have hlft : LocallyOfFiniteType (B.inclusion.map (E'.f (φ.s₀ i))) := hE'ph.1 (φ.s₀ i)
-    change LocallyOfFiniteType (B.inclusion.map (E.f i))
+    let φ := CategoryTheory.PreZeroHypercover.homOfPresieveLE hR.le
+    have hlft : AlgebraicGeometry.LocallyOfFiniteType (B.inclusion.map (E'.f (φ.s₀ i))) := hE'ph.1 (φ.s₀ i)
+    change AlgebraicGeometry.LocallyOfFiniteType (B.inclusion.map (E.f i))
     have : IsIso (B.inclusion.map (φ.h₀ i)) := by
-      dsimp [φ, PreZeroHypercover.homOfPresieveLE]
+      dsimp [φ, CategoryTheory.PreZeroHypercover.homOfPresieveLE]
       infer_instance
     rw [← φ.w₀ i, Functor.map_comp]
     infer_instance
   · intro h
     obtain ⟨⟨Vbase, Vfam⟩, hV, hT, hcomb⟩ := B.covering_representative ⟨T, E⟩ h
     obtain rfl : T = Vbase := hT
-    exact ⟨Vfam, PreZeroHypercover.presieve₀_eq_of_combinatoriallyEquivalent hcomb, hV⟩
+    exact ⟨Vfam, CategoryTheory.PreZeroHypercover.presieve₀_eq_of_combinatoriallyEquivalent hcomb, hV⟩
 
 /-- The underlying category of a big ph site has fibre products: it is the underlying category of
 the associated big étale site. -/
@@ -134,14 +137,14 @@ public instance precoverage_isStableUnderBaseChange : B.precoverage.IsStableUnde
         (B.inclusion.map (f i)) (B.inclusion.map g) :=
       fun i => ((h i).map B.inclusion).flip
     let φ : PreZeroHypercover.Hom
-        ⟨ι, fun i => pullback (B.inclusion.map (f i)) (B.inclusion.map g),
+        ⟨ι, fun i => Limits.pullback (B.inclusion.map (f i)) (B.inclusion.map g),
           fun i => pullback.snd (B.inclusion.map (f i)) (B.inclusion.map g)⟩
         (F.map B.inclusion) :=
       { s₀ := id
         h₀ := fun i => (hsq i).isoPullback.inv
         w₀ := fun i => (hsq i).isoPullback_inv_snd }
     refine hpb.of_hom φ fun i => ?_
-    change LocallyOfFiniteType (B.inclusion.map (p₁ i))
+    change AlgebraicGeometry.LocallyOfFiniteType (B.inclusion.map (p₁ i))
     exact MorphismProperty.of_isPullback (hsq i) (hE.1 i)
 
 /-- **Stacks 0DBI (2), on a big ph site.** The precoverage of a big ph site is stable under
@@ -165,9 +168,9 @@ public instance precoverage_isStableUnderComposition :
             change 𝟙 _ ≫ B.inclusion.map (g p.1 p.2 ≫ f p.1) =
               B.inclusion.map (g p.1 p.2) ≫ B.inclusion.map (f p.1)
             rw [Category.id_comp, Functor.map_comp] }
-    · have h₁ : LocallyOfFiniteType (B.inclusion.map (f p.1)) := hE.1 p.1
-      have h₂ : LocallyOfFiniteType (B.inclusion.map (g p.1 p.2)) := (hF p.1).1 p.2
-      change LocallyOfFiniteType (B.inclusion.map (g p.1 p.2 ≫ f p.1))
+    · have h₁ : AlgebraicGeometry.LocallyOfFiniteType (B.inclusion.map (f p.1)) := hE.1 p.1
+      have h₂ : AlgebraicGeometry.LocallyOfFiniteType (B.inclusion.map (g p.1 p.2)) := (hF p.1).1 p.2
+      change AlgebraicGeometry.LocallyOfFiniteType (B.inclusion.map (g p.1 p.2 ≫ f p.1))
       rw [Functor.map_comp]
       infer_instance
 
@@ -176,3 +179,4 @@ end BigPHSite
 end AlgebraicGeometry
 
 end
+end Stacks

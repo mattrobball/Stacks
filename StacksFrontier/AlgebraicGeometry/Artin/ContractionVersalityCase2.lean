@@ -33,17 +33,19 @@ complement of that image `ξ` is versal at the points outside `Z` too, `u'` bein
 * [Stacks Project, Tag 0GIA](https://stacks.math.columbia.edu/tag/0GIA)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 namespace Space
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 attribute [local instance] pointTopology
 
@@ -79,7 +81,7 @@ end Space
 
 namespace Artin.ContractionSituation
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
     (c : ContractionSituation B S hS)
 
 attribute [local instance] Space.pointTopology
@@ -96,7 +98,7 @@ theorem CompatibilityWitness.lift_openPart_of_isSmoothAt {V : BigFppfOver B S hS
     (hsm : ∀ y : Space.points B S hS w.V',
       Space.pointsToScheme B S hS V (Space.pointsMap B S hS w.V' w.p y) = v →
         Space.IsSmoothAt B S hS w.x' y)
-    (T₀ T₁ : BigFppfOver B S hS) [IsAffine ((BigFppfOver.toScheme B S hS).obj T₁)]
+    (T₀ T₁ : BigFppfOver B S hS) [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj T₁)]
     [Subsingleton ((BigFppfOver.toScheme B S hS).obj T₀)]
     [Subsingleton ((BigFppfOver.toScheme B S hS).obj T₁)]
     (t₀ : (BigFppfOver.toScheme B S hS).obj T₀) (i : T₀ ⟶ T₁)
@@ -157,7 +159,7 @@ theorem CompatibilityWitness.lift_openPart_of_isSmoothAt {V : BigFppfOver B S hS
       ((BigFppfOver.toScheme B S hS).map i t₀) _).2 ?_
     have h1 : (BigFppfOver.toScheme B S hS).map φ' ((BigFppfOver.toScheme B S hS).map i t₀) =
         (BigFppfOver.toScheme B S hS).map φ t₀ := by
-      rw [← hcomp, Functor.map_comp, Scheme.Hom.comp_apply]
+      rw [← hcomp, Functor.map_comp, AlgebraicGeometry.Scheme.Hom.comp_apply]
     rw [h1]
     exact (Space.mem_openSubspaceOfPoints_iff_of_subsingleton φ t₀ _).1 hφ
   obtain ⟨a, ha₁, ha₂⟩ := Types.exists_of_isPullback
@@ -180,7 +182,7 @@ At points of `Z ∩ O` versality is the formal smoothness of `x̂`. For a compat
 proper, and it misses `Z ∩ O`. Off that image and off `Z`, `ξ` is the point `u' = x'` of `X'`,
 which lifts by smoothness of `x'`. -/
 theorem exists_isVersalAt_of_mem_of_formallySmooth (x : (contractionFunctor c).Elementsᵒᵖ)
-    (hU : LocallyOfFiniteType
+    (hU : AlgebraicGeometry.LocallyOfFiniteType
       ((LocallyNoetherianOver.elementsToOver B S hS (contractionFunctor c)).obj x).hom)
     (v₀ : ((LocallyNoetherianOver.elementsToOver B S hS (contractionFunctor c)).obj x).left)
     (hZ : (Space.pointsEquivScheme B S hS x.unop.obj.unop.obj).symm v₀ ∈
@@ -241,3 +243,4 @@ end Artin.ContractionSituation
 end AlgebraicGeometry
 
 end
+end Stacks

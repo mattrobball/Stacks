@@ -50,17 +50,19 @@ which are complete lattices, whereas the total Zariski site has no binary produc
 object of degree `a` and an object of degree `b` have no product over it.
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite TopologicalSpace
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite _root_.TopologicalSpace
 open Stacks.Topology.Simplicial
 open Stacks.Sheaves.RingedToposModules
 
 universe u
 
 namespace AlgebraicGeometry.SimplicialScheme
+open scoped _root_.AlgebraicGeometry
 
-variable (X : SimplicialObject Scheme.{u}) {a b : SimplexCategoryᵒᵖ} (W : Opens ↥(X.obj a))
+variable (X : SimplicialObject AlgebraicGeometry.Scheme.{u}) {a b : SimplexCategoryᵒᵖ} (W : Opens ↥(X.obj a))
   (φ : b ⟶ a)
 
 /-- **The inverse image of opens along a continuous map preserves finite limits.** In a lattice a
@@ -102,10 +104,10 @@ sheaves of modules: restricting a module on `X_a` to `W` and pulling back along 
 morphism is pulling back along `X φ` and restricting to `(X φ)⁻¹W`. -/
 public noncomputable def sliceSchemePullbackOverFunctorIso :
     SheafOfModules.overFunctor.{u} ((X.obj a).ringCatSheaf) W ⋙ sliceSchemePullback X W φ ≅
-      Scheme.Modules.pullback (X.map φ) ⋙
+      AlgebraicGeometry.Scheme.Modules.pullback (X.map φ) ⋙
         SheafOfModules.overFunctor.{u} ((X.obj b).ringCatSheaf) (slicePreimage X W φ) :=
   SheafOfModules.overFunctorPullbackIso.{u} ((X.map φ).toRingCatSheafHom) W
-    (starCompOverPostIso (Opens.map (X.map φ).base) W) (fun _ => rfl)
+    (CategoryTheory.starCompOverPostIso (Opens.map (X.map φ).base) W) (fun _ => rfl)
 
 /-- **The arrows over `φ`, on the slice at `(a, W)`.** For an open `V ≤ W` of `X_a` the object
 `(b, (X φ)⁻¹V)` of the total Zariski site maps to `(a, V)` over `φ`, and both map to `(a, W)`;
@@ -137,3 +139,4 @@ public def sliceTransitionLevelNatTrans :
 end AlgebraicGeometry.SimplicialScheme
 
 end
+end Stacks

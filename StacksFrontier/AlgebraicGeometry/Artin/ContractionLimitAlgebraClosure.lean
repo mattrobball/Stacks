@@ -32,6 +32,7 @@ they are the `I`-adic filtration of `Â` and the kernels of `Ĉ_k ⟶ H⁰(V'_k 
 * [Stacks Project, Tag 0GI5](https://stacks.math.columbia.edu/tag/0GI5)
 -/
 
+namespace Stacks
 @[expose] public section
 
 open CategoryTheory Opposite Topology
@@ -262,3 +263,4 @@ theorem exists_stage_continuous_ringHom [TopologicalSpace B] [IsTopologicalRing 
 end AlgebraicGeometry.Artin.StageLift
 
 end
+end Stacks

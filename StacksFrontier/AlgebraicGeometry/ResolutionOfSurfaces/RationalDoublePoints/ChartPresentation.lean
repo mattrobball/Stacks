@@ -101,13 +101,15 @@ owed steps, not the whole of it.
 * [Stacks Project, Tag 052Q](https://stacks.math.columbia.edu/tag/052Q)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open IsLocalRing MvPolynomial
+open _root_.IsLocalRing _root_.MvPolynomial
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-! ### Elements of an affine blowup chart -/
 
@@ -264,7 +266,7 @@ public theorem aeval_chartFraction_eq_fraction (hx : ∀ i, x i ∈ maximalIdeal
     show (fun i => algebraMap A (affineBlowupAlgebra (maximalIdeal A) (x 0) S) (x 0) *
           chartFraction S hx i)
         = fun i => algebraMap A (affineBlowupAlgebra (maximalIdeal A) (x 0) S) (x i) from
-      funext fun i => algebraMap_mul_chartFraction S hx i]
+      _root_.funext fun i => algebraMap_mul_chartFraction S hx i]
   exact (MvPolynomial.comp_aeval_apply (f := x)
     (φ := Algebra.ofId A (affineBlowupAlgebra (maximalIdeal A) (x 0) S)) Q).symm
 
@@ -531,3 +533,4 @@ end Chart
 end AlgebraicGeometry
 
 end
+end Stacks

@@ -59,25 +59,27 @@ a morphism inducing an isomorphism on the stalk.
 * [Stacks Project, Tag 031S](https://stacks.math.columbia.edu/tag/031S)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Stacks.Divisors
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Stacks.Divisors
 open scoped Pointwise
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 
 
-private def hasPropertySkAt (Y : Scheme.{u}) (y : Y) (k : ℕ) : Prop :=
+private def hasPropertySkAt (Y : AlgebraicGeometry.Scheme.{u}) (y : Y) (k : ℕ) : Prop :=
   min (k : WithBot ℕ∞) (ringKrullDim (Y.presheaf.stalk y)) ≤
     (Module.depth (Y.presheaf.stalk y)
       (IsLocalRing.maximalIdeal (Y.presheaf.stalk y)) (Y.presheaf.stalk y) : WithBot ℕ∞)
 
 private alias hasPropertySkAt_iff_of_ringEquiv := minDepth_iff_of_ringEquiv
 
-private lemma hasPropertySkAt_iff_of_stalkMap {Y Z : Scheme.{u}}
+private lemma hasPropertySkAt_iff_of_stalkMap {Y Z : AlgebraicGeometry.Scheme.{u}}
     (f : Y ⟶ Z) (y : Y) [IsIso (f.stalkMap y)] (k : ℕ) :
     hasPropertySkAt Y y k ↔ hasPropertySkAt Z (f y) k :=
   hasPropertySkAt_iff_of_ringEquiv k (asIso (f.stalkMap y)).commRingCatIsoToRingEquiv.symm
@@ -172,11 +174,11 @@ private lemma hasPropertySk_quotient_span_singleton {R : Type*} [CommRing R]
 `(Sₖ₋₁)` for `k ≥ 1`. -/
 @[stacks 0B3R]
 theorem isEffectiveCartierDivisor_hasPropertySk
-    {X : Scheme.{u}} [IsLocallyNoetherian X]
+    {X : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsLocallyNoetherian X]
     (I : X.IdealSheafData) (hI : IsEffectiveCartierDivisor I)
     (k : ℕ) (hk : 1 ≤ k) (hX : HasPropertySk X k) :
     @HasPropertySk I.subscheme
-      (LocallyOfFiniteType.isLocallyNoetherian I.subschemeι) (k - 1) := by
+      (AlgebraicGeometry.LocallyOfFiniteType.isLocallyNoetherian I.subschemeι) (k - 1) := by
   change ∀ y : I.subscheme, hasPropertySkAt I.subscheme y (k - 1)
   intro y
   let x : X := I.subschemeι y
@@ -191,15 +193,15 @@ theorem isEffectiveCartierDivisor_hasPropertySk
   let mk : A →+* A ⧸ Ideal.span {f} := Ideal.Quotient.mk _
   let P := pullback I.subschemeι U.ι
   have hyRange : y ∈ Set.range (pullback.fst I.subschemeι U.ι).base := by
-    rw [IsOpenImmersion.range_pullbackFst]
-    simpa [Scheme.Hom.opensRange] using hxU
+    rw [AlgebraicGeometry.IsOpenImmersion.range_pullbackFst]
+    simpa [AlgebraicGeometry.Scheme.Hom.opensRange] using hxU
   obtain ⟨z, hz⟩ := Set.mem_range.mp hyRange
   let u : U := (pullback.snd I.subschemeι U.ι).base z
   have hpull : (I.subschemeι.base.hom) ((pullback.fst I.subschemeι U.ι).base.hom z) =
       (U.ι.base.hom) ((pullback.snd I.subschemeι U.ι).base.hom z) := by
     have hh := congrArg (fun g : P ⟶ X => g.base.hom z)
       (pullback.condition (f := I.subschemeι) (g := U.ι))
-    simpa [Scheme.Hom.comp_base, TopCat.coe_comp] using hh
+    simpa [AlgebraicGeometry.Scheme.Hom.comp_base, TopCat.coe_comp] using hh
   have hu : (u : X) = x := by
     change (U.ι.base.hom) ((pullback.snd I.subschemeι U.ι).base.hom z) =
       (I.subschemeι.base.hom) y
@@ -209,12 +211,12 @@ theorem isEffectiveCartierDivisor_hasPropertySk
   have hspec : hU.primeIdealOf u = qpt.comap mk := by
     have hh := congrArg (fun g ↦ g.base.hom z) he
     change (hU.isoSpec.hom.base.hom) ((pullback.snd I.subschemeι U.ι).base.hom z) =
-      (Spec.map (CommRingCat.ofHom mk)).base.hom ((e.hom).base.hom z)
-    simpa [Scheme.Hom.comp_base, TopCat.coe_comp] using hh
+      (AlgebraicGeometry.Spec.map (CommRingCat.ofHom mk)).base.hom ((e.hom).base.hom z)
+    simpa [AlgebraicGeometry.Scheme.Hom.comp_base, TopCat.coe_comp] using hh
   let p : Ideal A := qpt.asIdeal.comap mk
   let _ : p.IsPrime := (qpt.comap mk).isPrime
   let _ : IsNoetherianRing A :=
-    (inferInstance : IsLocallyNoetherian X).component_noetherian ⟨U, hU⟩
+    (inferInstance : AlgebraicGeometry.IsLocallyNoetherian X).component_noetherian ⟨U, hU⟩
   let _ : Algebra A (X.presheaf.stalk (u : X)) :=
     X.presheaf.algebra_section_stalk ⟨(u : X), u.property⟩
   let _ : IsLocalization.AtPrime (X.presheaf.stalk (u : X)) p := by
@@ -242,9 +244,9 @@ theorem isEffectiveCartierDivisor_hasPropertySk
       simp [Ideal.map_span, fR]
     exact (Ideal.quotEquivOfEq hspan.symm).trans
       (localizationAtPrimeQuotientEquiv (Ideal.span {f}) qpt.asIdeal)
-  have hSpec : hasPropertySkAt (Spec (.of (A ⧸ Ideal.span {f}))) qpt (k - 1) :=
+  have hSpec : hasPropertySkAt (AlgebraicGeometry.Spec (.of (A ⧸ Ideal.span {f}))) qpt (k - 1) :=
     (hasPropertySkAt_iff_of_ringEquiv (k - 1)
-      (Spec.stalkIso (.of (A ⧸ Ideal.span {f})) qpt).commRingCatIsoToRingEquiv).mpr
+      (AlgebraicGeometry.Spec.stalkIso (.of (A ⧸ Ideal.span {f})) qpt).commRingCatIsoToRingEquiv).mpr
         ((hasPropertySkAt_iff_of_ringEquiv (k - 1) eQ).mp hRQ)
   simpa only [hz] using
     (hasPropertySkAt_iff_of_stalkMap (pullback.fst I.subschemeι U.ι) z (k - 1)).mp
@@ -255,13 +257,13 @@ of Serre's criterion for normality, Tag 031S, transported from the ring of secti
 open to the stalk: both sides of the defining inequality only depend on the local ring, and the
 stalk at a point of an affine open `U` is a localization of `Γ(X, U)` at a prime. -/
 @[ega "IV 5.8.6" "necessity of (S2)", ega "IV 7.3.9" "normality implies S2"]
-theorem hasPropertySk_two_of_isNormal (X : Scheme.{u}) [IsLocallyNoetherian X] [IsNormal X] :
+theorem hasPropertySk_two_of_isNormal (X : AlgebraicGeometry.Scheme.{u}) [AlgebraicGeometry.IsLocallyNoetherian X] [IsNormal X] :
     HasPropertySk X 2 := by
   intro x
   obtain ⟨U, hxU⟩ := exists_affineOpens_mem x
   have hnormal : IsNormalRing Γ(X, U) :=
     ((isNormal_tfae X).out 1 2 rfl rfl).mp inferInstance U
-  have _ : IsNoetherianRing Γ(X, U) := IsLocallyNoetherian.component_noetherian U
+  have _ : IsNoetherianRing Γ(X, U) := AlgebraicGeometry.IsLocallyNoetherian.component_noetherian U
   have hS2 :=
     (isDomain_and_isIntegrallyClosed_atPrime_iff_isRegularLocalRing_and_min_two_le_depth
       (R := Γ(X, U))).mp (isNormalRing_iff.mp hnormal) |>.2
@@ -281,14 +283,15 @@ theorem hasPropertySk_two_of_isNormal (X : Scheme.{u}) [IsLocallyNoetherian X] [
 scheme satisfies Serre's condition `(S₁)`: the scheme satisfies `(S₂)` by Serre's criterion, and
 Tag 0B3R drops the index by one. -/
 @[stacks 0B3S, ega "IV 21.7.3" "normal ⇒ (S_1)"]
-theorem isNormal_effectiveCartierDivisor_hasPropertySk_one (X : Scheme.{u})
-    [IsLocallyNoetherian X] [IsNormal X] (I : X.IdealSheafData)
+theorem isNormal_effectiveCartierDivisor_hasPropertySk_one (X : AlgebraicGeometry.Scheme.{u})
+    [AlgebraicGeometry.IsLocallyNoetherian X] [IsNormal X] (I : X.IdealSheafData)
     (hI : IsEffectiveCartierDivisor I) :
-    letI : IsLocallyNoetherian I.subscheme :=
-      LocallyOfFiniteType.isLocallyNoetherian I.subschemeι
+    letI : AlgebraicGeometry.IsLocallyNoetherian I.subscheme :=
+      AlgebraicGeometry.LocallyOfFiniteType.isLocallyNoetherian I.subschemeι
     HasPropertySk I.subscheme 1 :=
   isEffectiveCartierDivisor_hasPropertySk I hI 2 (by omega) (hasPropertySk_two_of_isNormal X)
 
 end AlgebraicGeometry
 
 end
+end Stacks

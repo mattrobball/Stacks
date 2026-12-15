@@ -102,16 +102,18 @@ needs unramifiedness.
 * [Stacks Project, Tag 046J](https://stacks.math.columbia.edu/tag/046J)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open Cardinal CategoryTheory CategoryTheory.Limits
+open _root_.Cardinal _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
-    (P : MorphismProperty Scheme.{u})
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
+    (P : MorphismProperty AlgebraicGeometry.Scheme.{u})
 
 /-! ### The predicate -/
 
@@ -147,9 +149,9 @@ def IsEffectiveDescentAlongSurjectiveFlat : Prop :=
     Presheaf.IsSheaf (BigFppfOver.topology B S hS) X →
     Presheaf.IsSheaf (BigFppfOver.topology B S hS) Y →
     ∀ ⦃a c : BigFppfOver B S hS⦄ (h : yoneda.obj a ⟶ Y) (q : c ⟶ a),
-      Surjective ((BigFppfOver.toScheme B S hS).map q) →
-      Flat ((BigFppfOver.toScheme B S hS).map q) →
-      LocallyOfFinitePresentation ((BigFppfOver.toScheme B S hS).map q) →
+      AlgebraicGeometry.Surjective ((BigFppfOver.toScheme B S hS).map q) →
+      AlgebraicGeometry.Flat ((BigFppfOver.toScheme B S hS).map q) →
+      AlgebraicGeometry.LocallyOfFinitePresentation ((BigFppfOver.toScheme B S hS).map q) →
       ∀ ⦃A : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u⦄ (m : A ⟶ X) (r : A ⟶ yoneda.obj c),
         IsPullback m r f (yoneda.map q ≫ h) →
         (P.inverseImage (BigFppfOver.toScheme B S hS)).presheaf r →
@@ -178,16 +180,16 @@ flat form, which asks only for surjectivity and flatness. -/
 theorem exists_size_bound_of_flatDescentDatum
     {X Y : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (f : X ⟶ Y)
     {a c : BigFppfOver B S hS} (h : yoneda.obj a ⟶ Y) (q : c ⟶ a)
-    (hqs : Surjective ((BigFppfOver.toScheme B S hS).map q))
-    (hqf : Flat ((BigFppfOver.toScheme B S hS).map q))
+    (hqs : AlgebraicGeometry.Surjective ((BigFppfOver.toScheme B S hS).map q))
+    (hqf : AlgebraicGeometry.Flat ((BigFppfOver.toScheme B S hS).map q))
     {A : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (m : A ⟶ X) (r : A ⟶ yoneda.obj c)
     (sq : IsPullback m r f (yoneda.map q ≫ h))
     (hr : yoneda.relativelyRepresentable r) :
     ∃ μ : Cardinal.{u}, μ < B.cutoff ∧ ∀ (V : BigFppfOver B S hS)
       (k : yoneda.obj V ⟶ pullback f h), IsOpenImmersion B S hS k →
-        ((BigFppfOver.toScheme B S hS).obj V).size ≤ μ := by
+        (AlgebraicGeometry.Scheme.size ((BigFppfOver.toScheme B S hS).obj V)) ≤ μ := by
   have _ : A.IsRepresentable :=
-    Functor.isRepresentable_of_relativelyRepresentable_of_target_isRepresentable r hr
+    CategoryTheory.Functor.isRepresentable_of_relativelyRepresentable_of_target_isRepresentable r hr
   have sq₂ := sq.of_right' (IsPullback.of_hasPullback f h)
   have sq₃ : IsPullback
       (A.reprW.hom ≫ (IsPullback.of_hasPullback f h).lift m (r ≫ yoneda.map q)
@@ -213,15 +215,15 @@ datum itself by `AlgebraicGeometry.Space.exists_size_bound_of_flatDescentDatum`;
 the cutoff is used anywhere, which is what makes the statement usable, since
 `AlgebraicGeometry.BigFppfSite.cutoff_isStrongPrelimit` is all that is known of the cutoff. -/
 theorem isEffectiveDescentAlongSurjectiveFlat_of_zariskiCover_of_mk_lt_cutoff
-    {P : MorphismProperty Scheme.{u}}
-    [P.RespectsIso] [P.DescendsAlong (@Surjective ⊓ @Flat ⊓ @LocallyOfFinitePresentation)]
+    {P : MorphismProperty AlgebraicGeometry.Scheme.{u}}
+    [P.RespectsIso] [P.DescendsAlong (@AlgebraicGeometry.Surjective ⊓ @AlgebraicGeometry.Flat ⊓ @AlgebraicGeometry.LocallyOfFinitePresentation)]
     (H : ∀ ⦃X Y : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u⦄ (f : X ⟶ Y),
       Presheaf.IsSheaf (BigFppfOver.topology B S hS) X →
       Presheaf.IsSheaf (BigFppfOver.topology B S hS) Y →
       ∀ ⦃a c : BigFppfOver B S hS⦄ (h : yoneda.obj a ⟶ Y) (q : c ⟶ a),
-        Surjective ((BigFppfOver.toScheme B S hS).map q) →
-        Flat ((BigFppfOver.toScheme B S hS).map q) →
-        LocallyOfFinitePresentation ((BigFppfOver.toScheme B S hS).map q) →
+        AlgebraicGeometry.Surjective ((BigFppfOver.toScheme B S hS).map q) →
+        AlgebraicGeometry.Flat ((BigFppfOver.toScheme B S hS).map q) →
+        AlgebraicGeometry.LocallyOfFinitePresentation ((BigFppfOver.toScheme B S hS).map q) →
         ∀ ⦃A : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u⦄ (m : A ⟶ X) (r : A ⟶ yoneda.obj c),
           IsPullback m r f (yoneda.map q ≫ h) →
           (P.inverseImage (BigFppfOver.toScheme B S hS)).presheaf r →
@@ -271,16 +273,16 @@ glues them. The index type is the affine opens of `a`, of cardinality at most
 free because the covering morphism is a single flat morphism. This last point is exactly what the
 covering-sieve predicate cannot reproduce. -/
 theorem isEffectiveDescentAlongSurjectiveFlat_of_affineBase
-    {P : MorphismProperty Scheme.{u}}
-    [P.RespectsIso] [P.DescendsAlong (@Surjective ⊓ @Flat ⊓ @LocallyOfFinitePresentation)]
+    {P : MorphismProperty AlgebraicGeometry.Scheme.{u}}
+    [P.RespectsIso] [P.DescendsAlong (@AlgebraicGeometry.Surjective ⊓ @AlgebraicGeometry.Flat ⊓ @AlgebraicGeometry.LocallyOfFinitePresentation)]
     (H : ∀ ⦃X Y : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u⦄ (f : X ⟶ Y),
       Presheaf.IsSheaf (BigFppfOver.topology B S hS) X →
       Presheaf.IsSheaf (BigFppfOver.topology B S hS) Y →
       ∀ ⦃a c : BigFppfOver B S hS⦄ (h : yoneda.obj a ⟶ Y) (q : c ⟶ a),
-        IsAffine ((BigFppfOver.toScheme B S hS).obj a) →
-        Surjective ((BigFppfOver.toScheme B S hS).map q) →
-        Flat ((BigFppfOver.toScheme B S hS).map q) →
-        LocallyOfFinitePresentation ((BigFppfOver.toScheme B S hS).map q) →
+        AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj a) →
+        AlgebraicGeometry.Surjective ((BigFppfOver.toScheme B S hS).map q) →
+        AlgebraicGeometry.Flat ((BigFppfOver.toScheme B S hS).map q) →
+        AlgebraicGeometry.LocallyOfFinitePresentation ((BigFppfOver.toScheme B S hS).map q) →
         ∀ ⦃A : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u⦄ (m : A ⟶ X) (r : A ⟶ yoneda.obj c),
           IsPullback m r f (yoneda.map q ≫ h) →
           (P.inverseImage (BigFppfOver.toScheme B S hS)).presheaf r →
@@ -297,7 +299,7 @@ theorem isEffectiveDescentAlongSurjectiveFlat_of_affineBase
       ∃ U, y ∈ Set.range ((BigFppfOver.toScheme B S hS).map (u U)) := by
     intro y
     have hy : y ∈ (⊤ : ((BigFppfOver.toScheme B S hS).obj a).Opens) := trivial
-    rw [← iSup_affineOpens_eq_top] at hy
+    rw [← AlgebraicGeometry.iSup_affineOpens_eq_top] at hy
     obtain ⟨U, hU⟩ := TopologicalSpace.Opens.mem_iSup.1 hy
     exact ⟨U, by rw [hurange U]; exact hU⟩
   -- over each affine open the datum restricts, and the affine-base hypothesis applies
@@ -330,7 +332,7 @@ theorem isEffectiveDescentAlongSurjectiveFlat_of_affineBase
       (MorphismProperty.IsStableUnderBaseChange.of_isPullback hsqsch hqp) _ _ hdat
       (MorphismProperty.of_isPullback hbc hr)
     have _ : (pullback f (yoneda.map (u U) ≫ h)).IsRepresentable :=
-      Functor.isRepresentable_of_relativelyRepresentable_of_target_isRepresentable
+      CategoryTheory.Functor.isRepresentable_of_relativelyRepresentable_of_target_isRepresentable
         (pullback.snd f (yoneda.map (u U) ≫ h)) hH.rep
     -- the representing object is an open subfunctor of `X ×[Y] yoneda.obj a`
     set e := (pullback f (yoneda.map (u U) ≫ h)).reprW with he
@@ -345,7 +347,7 @@ theorem isEffectiveDescentAlongSurjectiveFlat_of_affineBase
     exact hsqR.of_iso' e (Iso.refl _) (Iso.refl _) (Iso.refl _) (by simp) (by simp) (by simp)
       (by simp)
   choose W pr k hpb using key
-  refine ⟨_, ((BigFppfOver.toScheme B S hS).obj a).mk_affineOpens_le_size.trans_lt
+  refine ⟨_, (AlgebraicGeometry.Scheme.mk_affineOpens_le_size ((BigFppfOver.toScheme B S hS).obj a)).trans_lt
       a.left.property, W, k, fun U => isOpenImmersion_of_isPullback_yoneda_map B S hS (hu U)
       (hpb U), ?_⟩
   exact isLocallySurjective_sigmaDesc_of_openCover B S hS hu hucov hpb
@@ -374,13 +376,13 @@ base object: see
 `AlgebraicGeometry.Space.isEffectiveDescentAlongCoveringSieve_of_affineBase_of_isRegular` and its
 two companions, each of which charges for the same passage. -/
 theorem isEffectiveDescentAlongSurjectiveFlat_of_coveringSieveBody_affineBase
-    {P : MorphismProperty Scheme.{u}}
-    [P.RespectsIso] [P.DescendsAlong (@Surjective ⊓ @Flat ⊓ @LocallyOfFinitePresentation)]
+    {P : MorphismProperty AlgebraicGeometry.Scheme.{u}}
+    [P.RespectsIso] [P.DescendsAlong (@AlgebraicGeometry.Surjective ⊓ @AlgebraicGeometry.Flat ⊓ @AlgebraicGeometry.LocallyOfFinitePresentation)]
     (H : ∀ ⦃X Y : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u⦄ (f : X ⟶ Y),
       Presheaf.IsSheaf (BigFppfOver.topology B S hS) X →
       Presheaf.IsSheaf (BigFppfOver.topology B S hS) Y →
       ∀ ⦃a : BigFppfOver B S hS⦄ (h : yoneda.obj a ⟶ Y) (T : Sieve a),
-        IsAffine ((BigFppfOver.toScheme B S hS).obj a) →
+        AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj a) →
         T ∈ BigFppfOver.topology B S hS a →
         (∀ ⦃b : BigFppfOver B S hS⦄ (q : b ⟶ a), T q →
           (P.inverseImage (BigFppfOver.toScheme B S hS)).presheaf
@@ -440,10 +442,10 @@ its own, `∐_{i < κ} Spec A ⟶ Spec A` having it for every `κ`. Restricting 
 coverings is exactly what removes the hypothesis. -/
 @[stacks 02W8 "effective descent along a single surjective flat chart of the site"]
 theorem isEffectiveDescentAlongSurjectiveFlat_isSeparated_inf_locallyQuasiFinite_inf_lft
-    (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S) :
+    (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S) :
     IsEffectiveDescentAlongSurjectiveFlat B S hS
-      (@_root_.AlgebraicGeometry.IsSeparated.{u} ⊓ @LocallyQuasiFinite ⊓ @LocallyOfFiniteType :
-        MorphismProperty Scheme.{u}) := by
+      (@_root_.AlgebraicGeometry.IsSeparated.{u} ⊓ @AlgebraicGeometry.LocallyQuasiFinite ⊓ @AlgebraicGeometry.LocallyOfFiniteType :
+        MorphismProperty AlgebraicGeometry.Scheme.{u}) := by
   have _hzar :=
     isSeparated_inf_locallyQuasiFinite_inf_locallyOfFiniteType_isZariskiLocalAtTarget.{u}
   have _hdesc :=
@@ -451,8 +453,8 @@ theorem isEffectiveDescentAlongSurjectiveFlat_isSeparated_inf_locallyQuasiFinite
   have _hbc :=
     isSeparated_inf_locallyQuasiFinite_inf_locallyOfFiniteType_isStableUnderBaseChange.{u}
   have _hri : MorphismProperty.RespectsIso
-      (@_root_.AlgebraicGeometry.IsSeparated.{u} ⊓ @LocallyQuasiFinite ⊓ @LocallyOfFiniteType :
-        MorphismProperty Scheme.{u}) :=
+      (@_root_.AlgebraicGeometry.IsSeparated.{u} ⊓ @AlgebraicGeometry.LocallyQuasiFinite ⊓ @AlgebraicGeometry.LocallyOfFiniteType :
+        MorphismProperty AlgebraicGeometry.Scheme.{u}) :=
     MorphismProperty.IsStableUnderBaseChange.respectsIso
   exact isEffectiveDescentAlongSurjectiveFlat_of_coveringSieveBody_affineBase
     coveringSieveBody_affineBase_isSeparated_inf_locallyQuasiFinite_inf_lft
@@ -478,26 +480,26 @@ The chart produces the covering morphism by
 `AlgebraicGeometry.Space.exists_flat_isPullback_presheaf_of_chart`, and the datum consumed is the
 chosen fibre product itself. The target is not required to be an algebraic space: only its sheaf
 condition and the chart are used. -/
-theorem presheaf_of_surjectiveFlatChart {P : MorphismProperty Scheme.{u}} [P.RespectsIso]
+theorem presheaf_of_surjectiveFlatChart {P : MorphismProperty AlgebraicGeometry.Scheme.{u}} [P.RespectsIso]
     (hdesc : IsEffectiveDescentAlongSurjectiveFlat B S hS P)
     {X Y : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
     (hX : Presheaf.IsSheaf (BigFppfOver.topology B S hS) X)
     (hY : Presheaf.IsSheaf (BigFppfOver.topology B S hS) Y) {f : X ⟶ Y}
     {U : BigFppfOver B S hS} {g : yoneda.obj U ⟶ Y}
     (hs : (MorphismProperty.presheaf (MorphismProperty.inverseImage
-      (@Surjective.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.Surjective.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS))) g)
     (hfl : (MorphismProperty.presheaf (MorphismProperty.inverseImage
-      (@Flat.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.Flat.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS))) g)
     (hfp : (MorphismProperty.presheaf (MorphismProperty.inverseImage
-      (@LocallyOfFinitePresentation.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.LocallyOfFinitePresentation.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS))) g)
     (hV : (P.inverseImage (BigFppfOver.toScheme B S hS)).presheaf (pullback.snd f g)) :
     (P.inverseImage (BigFppfOver.toScheme B S hS)).presheaf f := by
   have : MorphismProperty.RespectsIso (P.inverseImage (BigFppfOver.toScheme B S hS)) :=
     MorphismProperty.RespectsIso.inverseImage _ _
-  refine (MorphismProperty.presheaf_iff_forall_presheaf_pullback_snd _ f).2 fun a h ↦ ?_
+  refine (CategoryTheory.MorphismProperty.presheaf_iff_forall_presheaf_pullback_snd _ f).2 fun a h ↦ ?_
   obtain ⟨c, q, hqs, hqf, hqp, hQ⟩ :=
     exists_flat_isPullback_presheaf_of_chart hs hfl hfp hV a h
   exact hdesc f hX hY h q hqs hqf hqp _ _
@@ -506,3 +508,4 @@ theorem presheaf_of_surjectiveFlatChart {P : MorphismProperty Scheme.{u}} [P.Res
 end AlgebraicGeometry.Space
 
 end
+end Stacks

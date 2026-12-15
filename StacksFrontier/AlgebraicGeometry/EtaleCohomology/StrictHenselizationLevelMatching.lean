@@ -24,17 +24,19 @@ identifies the two, object by object, compatibly with the legs and with the tran
 * `AlgebraicGeometry.levelSectionsIso_comp_transition` — compatibility with the transitions.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite IsLocalRing
-open AlgebraicGeometry.Scheme Stacks.EtaleCohomology
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite _root_.IsLocalRing
+open _root_.AlgebraicGeometry.Scheme Stacks.EtaleCohomology
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigEtaleSite.{u}) (S : Scheme.{u}) (hS : B.Contains S) (s : GeometricPoint S)
-  (U : S.Opens) (hU : s.hom (closedPoint s.residueField) ∈ U) {X : Scheme.{u}} (f : X ⟶ S)
+variable (B : BigEtaleSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S) (s : GeometricPoint S)
+  (U : S.Opens) (hU : s.hom (closedPoint s.residueField) ∈ U) {X : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S)
   (F : Sheaf (smallEtaleTopology X) Ab.{u + 1})
 
 /-- The projection of a level to `X_U`. -/
@@ -208,7 +210,7 @@ theorem levelSectionsIso_comp_transition {i j : (etaleNeighborhoodDirectedIndex 
 abbrev levelSectionsDiagram :
     (etaleNeighborhoodDirectedIndex B S hS s U hU)ᵒᵖᵒᵖ ⥤ Ab.{u + 1} :=
   (etaleNeighborhoodDirectedNeighborhoods B S hS s U hU).op ⋙
-    (Functor.Elements.π (Scheme.pointSmallEtale s.hom).fiber).op ⋙
+    (Functor.Elements.π (pointSmallEtale s.hom).fiber).op ⋙
       ((smallEtalePushforwardAb f).obj F).obj
 
 /-- The transition map of the degree-zero diagram of the base-change system: restriction of global
@@ -309,3 +311,4 @@ def isColimitStrictHenselizationSectionsCoconeOfLevelGamma
 end AlgebraicGeometry
 
 end
+end Stacks

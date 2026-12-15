@@ -28,6 +28,7 @@ injectivity of `E`.
 
 @[expose] public noncomputable section
 
+namespace Stacks
 open CategoryTheory Category Limits HomologicalComplex
 
 universe w v u
@@ -35,6 +36,7 @@ universe w v u
 variable {C : Type u} [Category.{v} C] [Abelian C]
 
 namespace CochainComplex
+open scoped _root_.CochainComplex
 
 /-- Every term of an injective object placed in degree `i` is injective. -/
 private instance injective_singleFunctor_obj_X (E : C) [Injective E] (i j : ℤ) :
@@ -104,18 +106,19 @@ theorem nonempty_homotopy_zero_of_homologyMap_eq_zero (K : CochainComplex C ℤ)
 end CochainComplex
 
 namespace DerivedCategory
+open scoped _root_.DerivedCategory
 
 variable [HasDerivedCategory.{w} C]
 
 /-- Morphisms in `D(C)` into a K-injective complex all come from chain maps. -/
 theorem Q_map_surjective_of_isKInjective (K L : CochainComplex C ℤ) [L.IsKInjective] :
-    Function.Surjective (Q.map : (K ⟶ L) → (Q.obj K ⟶ Q.obj L)) := by
+    Function.Surjective (_root_.DerivedCategory.Q.map : (K ⟶ L) → (_root_.DerivedCategory.Q.obj K ⟶ _root_.DerivedCategory.Q.obj L)) := by
   intro ψ
   obtain ⟨g', hg'⟩ := (CochainComplex.IsKInjective.Qh_map_bijective _ L).surjective
-    ((quotientCompQhIso C).hom.app K ≫ ψ ≫ (quotientCompQhIso C).inv.app L)
+    ((_root_.DerivedCategory.quotientCompQhIso C).hom.app K ≫ ψ ≫ (_root_.DerivedCategory.quotientCompQhIso C).inv.app L)
   obtain ⟨g, rfl⟩ := (HomotopyCategory.quotient C (ComplexShape.up ℤ)).map_surjective g'
   refine ⟨g, ?_⟩
-  have h := quotientCompQhIso_hom_naturality g
+  have h := _root_.DerivedCategory.quotientCompQhIso_hom_naturality g
   rw [hg'] at h
   simpa using h.symm
 
@@ -130,22 +133,22 @@ abbrev singleHomologyIso (E : C) (i : ℤ) :
 injective object placed in degree `i` with morphisms out of `Hⁱ(K)`. -/
 private theorem bijective_homologyMap_Q_single (K : CochainComplex C ℤ) (E : C) [Injective E]
     (i : ℤ) :
-    Function.Bijective (fun ψ : Q.obj K ⟶ Q.obj ((CochainComplex.singleFunctor C i).obj E) ↦
-      (homologyFunctorFactors C i).inv.app K ≫ (homologyFunctor C i).map ψ ≫
-        (homologyFunctorFactors C i).hom.app _ ≫ (singleHomologyIso E i).hom) := by
+    Function.Bijective (fun ψ : _root_.DerivedCategory.Q.obj K ⟶ _root_.DerivedCategory.Q.obj ((CochainComplex.singleFunctor C i).obj E) ↦
+      (_root_.DerivedCategory.homologyFunctorFactors C i).inv.app K ≫ (_root_.DerivedCategory.homologyFunctor C i).map ψ ≫
+        (_root_.DerivedCategory.homologyFunctorFactors C i).hom.app _ ≫ (singleHomologyIso E i).hom) := by
   let J := (CochainComplex.singleFunctor C i).obj E
   have : J.IsStrictlyGE i := by
     rw [CochainComplex.isStrictlyGE_iff]
     intro j hj
     exact HomologicalComplex.isZero_single_obj_X _ _ _ _ (by omega)
   have : J.IsKInjective := CochainComplex.isKInjective_of_injective J i
-  have hQ : ∀ g : K ⟶ J, (homologyFunctorFactors C i).inv.app K ≫
-      (homologyFunctor C i).map (Q.map g) ≫ (homologyFunctorFactors C i).hom.app J ≫
+  have hQ : ∀ g : K ⟶ J, (_root_.DerivedCategory.homologyFunctorFactors C i).inv.app K ≫
+      (_root_.DerivedCategory.homologyFunctor C i).map (_root_.DerivedCategory.Q.map g) ≫ (_root_.DerivedCategory.homologyFunctorFactors C i).hom.app J ≫
         (singleHomologyIso E i).hom =
       (HomologicalComplex.homologyFunctor C (ComplexShape.up ℤ) i).map g ≫
         (singleHomologyIso E i).hom := by
     intro g
-    rw [reassoc_of% ((homologyFunctorFactors C i).hom.naturality g), Iso.inv_hom_id_app_assoc]
+    rw [reassoc_of% ((_root_.DerivedCategory.homologyFunctorFactors C i).hom.naturality g), Iso.inv_hom_id_app_assoc]
   refine ⟨fun ψ₁ ψ₂ hψ ↦ ?_, fun f ↦ ?_⟩
   · obtain ⟨g₁, rfl⟩ := Q_map_surjective_of_isKInjective K J ψ₁
     obtain ⟨g₂, rfl⟩ := Q_map_surjective_of_isKInjective K J ψ₂
@@ -155,9 +158,9 @@ private theorem bijective_homologyMap_Q_single (K : CochainComplex C ℤ) (E : C
       change (HomologicalComplex.homologyFunctor C (ComplexShape.up ℤ) i).map (g₁ - g₂) = 0
       rw [Functor.map_sub, hψ', sub_self]
     obtain ⟨H⟩ := CochainComplex.nonempty_homotopy_zero_of_homologyMap_eq_zero K E i _ h0
-    exact Q_map_eq_of_homotopy C (Homotopy.equivSubZero.symm H)
+    exact _root_.DerivedCategory.Q_map_eq_of_homotopy C (Homotopy.equivSubZero.symm H)
   · obtain ⟨g, hg⟩ := CochainComplex.exists_homologyMap_toSingle_of_injective K E i f
-    exact ⟨Q.map g, (hQ g).trans hg⟩
+    exact ⟨_root_.DerivedCategory.Q.map g, (hQ g).trans hg⟩
 
 /-- **Morphisms into an injective object placed in one degree are detected on cohomology.**
 For an injective object `E` of an abelian category `C` and an object `X` of `D(C)`, the map
@@ -165,22 +168,22 @@ For an injective object `E` of an abelian category `C` and an object `X` of `D(C
 `Hⁱ(E[-i]) ≅ E` is bijective. It is natural in `X`, being induced by the functor `Hⁱ`. -/
 theorem bijective_homologyMap_comp_of_injective (X : DerivedCategory C) (E : C) [Injective E]
     (i : ℤ) :
-    Function.Bijective (fun φ : X ⟶ (singleFunctor C i).obj E ↦
-      (homologyFunctor C i).map φ ≫ (singleFunctorCompHomologyFunctorIso C i).hom.app E) := by
-  let K := Q.objPreimage X
-  let e : Q.obj K ≅ X := Q.objObjPreimageIso X
+    Function.Bijective (fun φ : X ⟶ (_root_.DerivedCategory.singleFunctor C i).obj E ↦
+      (_root_.DerivedCategory.homologyFunctor C i).map φ ≫ (_root_.DerivedCategory.singleFunctorCompHomologyFunctorIso C i).hom.app E) := by
+  let K := _root_.DerivedCategory.Q.objPreimage X
+  let e : _root_.DerivedCategory.Q.obj K ≅ X := _root_.DerivedCategory.Q.objObjPreimageIso X
   let J := (CochainComplex.singleFunctor C i).obj E
-  let s : (singleFunctor C i).obj E ≅ Q.obj J := (singleFunctorIsoCompQ C i).app E
-  let Φ := fun ψ : Q.obj K ⟶ Q.obj J ↦
-    (homologyFunctorFactors C i).inv.app K ≫ (homologyFunctor C i).map ψ ≫
-      (homologyFunctorFactors C i).hom.app J ≫ (singleHomologyIso E i).hom
-  let T := fun φ : X ⟶ (singleFunctor C i).obj E ↦ e.hom ≫ φ ≫ s.hom
-  let w : E ≅ E := (singleHomologyIso E i).symm ≪≫ ((homologyFunctorFactors C i).app J).symm ≪≫
-    (homologyFunctor C i).mapIso s.symm ≪≫ (singleFunctorCompHomologyFunctorIso C i).app E
-  let uI := (homologyFunctor C i).mapIso e.symm ≪≫ (homologyFunctorFactors C i).app K
+  let s : (_root_.DerivedCategory.singleFunctor C i).obj E ≅ _root_.DerivedCategory.Q.obj J := (_root_.DerivedCategory.singleFunctorIsoCompQ C i).app E
+  let Φ := fun ψ : _root_.DerivedCategory.Q.obj K ⟶ _root_.DerivedCategory.Q.obj J ↦
+    (_root_.DerivedCategory.homologyFunctorFactors C i).inv.app K ≫ (_root_.DerivedCategory.homologyFunctor C i).map ψ ≫
+      (_root_.DerivedCategory.homologyFunctorFactors C i).hom.app J ≫ (singleHomologyIso E i).hom
+  let T := fun φ : X ⟶ (_root_.DerivedCategory.singleFunctor C i).obj E ↦ e.hom ≫ φ ≫ s.hom
+  let w : E ≅ E := (singleHomologyIso E i).symm ≪≫ ((_root_.DerivedCategory.homologyFunctorFactors C i).app J).symm ≪≫
+    (_root_.DerivedCategory.homologyFunctor C i).mapIso s.symm ≪≫ (_root_.DerivedCategory.singleFunctorCompHomologyFunctorIso C i).app E
+  let uI := (_root_.DerivedCategory.homologyFunctor C i).mapIso e.symm ≪≫ (_root_.DerivedCategory.homologyFunctorFactors C i).app K
   let G := fun x : K.homology i ⟶ E ↦ uI.hom ≫ x ≫ w.hom
-  have hcomp : (fun φ : X ⟶ (singleFunctor C i).obj E ↦
-      (homologyFunctor C i).map φ ≫ (singleFunctorCompHomologyFunctorIso C i).hom.app E) =
+  have hcomp : (fun φ : X ⟶ (_root_.DerivedCategory.singleFunctor C i).obj E ↦
+      (_root_.DerivedCategory.homologyFunctor C i).map φ ≫ (_root_.DerivedCategory.singleFunctorCompHomologyFunctorIso C i).hom.app E) =
       G ∘ Φ ∘ T := by
     funext φ
     change _ = G (Φ (T φ))
@@ -191,3 +194,4 @@ theorem bijective_homologyMap_comp_of_injective (X : DerivedCategory C) (E : C) 
     ((bijective_homologyMap_Q_single K E i).comp (e.symm.homCongr s).bijective)
 
 end DerivedCategory
+end Stacks

@@ -48,11 +48,11 @@ theorem twistFunctor_map_eq (d : ℤ) {F G : SheafOfModules.{u} (projRingSheaf �
     (twistFunctor 𝒮 d).map φ =
       (Functor.uncurry.obj (Stacks.SheafOfModules.Tensor.sheafTensor.{u, u, u, u, u}
         (_root_.AlgebraicGeometry.ProjectiveSpectrum.Proj.structureSheaf 𝒮))).map
-          (X := (F, twistingSheaf 𝒮 d)) (Y := (G, twistingSheaf 𝒮 d))
-          (φ, 𝟙 (twistingSheaf 𝒮 d)) :=
+          (X := (F, ProjectiveSpectrum.Proj.twistingSheaf 𝒮 d)) (Y := (G, ProjectiveSpectrum.Proj.twistingSheaf 𝒮 d))
+          (φ, 𝟙 (ProjectiveSpectrum.Proj.twistingSheaf 𝒮 d)) :=
   (Stacks.SheafOfModules.Tensor.sheafTensor_uncurry_map.{u, u, u, u, u}
     (_root_.AlgebraicGeometry.ProjectiveSpectrum.Proj.structureSheaf 𝒮)
-    φ (𝟙 (twistingSheaf 𝒮 d))).symm
+    φ (𝟙 (ProjectiveSpectrum.Proj.twistingSheaf 𝒮 d))).symm
 
 /-- For `φ : ℱ ⟶ 𝒢` and a homogeneous `a` of degree `i`, multiplication by `a` from `ℱ(d)` to
 `ℱ(k)`, where `i + d = k`, commutes with the tensor products of `φ` with the identities of the
@@ -63,23 +63,23 @@ theorem twistSheafScalarMap_comp_twistFunctor_map
     twistSheafScalarMap 𝒮 F i d k hk a ≫
         (Functor.uncurry.obj (Stacks.SheafOfModules.Tensor.sheafTensor.{u, u, u, u, u}
           (_root_.AlgebraicGeometry.ProjectiveSpectrum.Proj.structureSheaf 𝒮))).map
-            (X := (F, twistingSheaf 𝒮 k)) (Y := (G, twistingSheaf 𝒮 k))
-            (φ, 𝟙 (twistingSheaf 𝒮 k)) =
+            (X := (F, ProjectiveSpectrum.Proj.twistingSheaf 𝒮 k)) (Y := (G, ProjectiveSpectrum.Proj.twistingSheaf 𝒮 k))
+            (φ, 𝟙 (ProjectiveSpectrum.Proj.twistingSheaf 𝒮 k)) =
       (Functor.uncurry.obj (Stacks.SheafOfModules.Tensor.sheafTensor.{u, u, u, u, u}
         (_root_.AlgebraicGeometry.ProjectiveSpectrum.Proj.structureSheaf 𝒮))).map
-          (X := (F, twistingSheaf 𝒮 d)) (Y := (G, twistingSheaf 𝒮 d))
-          (φ, 𝟙 (twistingSheaf 𝒮 d)) ≫ twistSheafScalarMap 𝒮 G i d k hk a := by
+          (X := (F, ProjectiveSpectrum.Proj.twistingSheaf 𝒮 d)) (Y := (G, ProjectiveSpectrum.Proj.twistingSheaf 𝒮 d))
+          (φ, 𝟙 (ProjectiveSpectrum.Proj.twistingSheaf 𝒮 d)) ≫ twistSheafScalarMap 𝒮 G i d k hk a := by
   refine ((Functor.uncurry.obj (Stacks.SheafOfModules.Tensor.sheafTensor.{u, u, u, u, u}
     (_root_.AlgebraicGeometry.ProjectiveSpectrum.Proj.structureSheaf 𝒮))).map_comp
-      (X := (F, twistingSheaf 𝒮 d)) (Y := (F, twistingSheaf 𝒮 k))
-      (Z := (G, twistingSheaf 𝒮 k))
-      (𝟙 F, twistScalarSheafMap 𝒮 i d k hk a) (φ, 𝟙 (twistingSheaf 𝒮 k))).symm.trans ?_
+      (X := (F, ProjectiveSpectrum.Proj.twistingSheaf 𝒮 d)) (Y := (F, ProjectiveSpectrum.Proj.twistingSheaf 𝒮 k))
+      (Z := (G, ProjectiveSpectrum.Proj.twistingSheaf 𝒮 k))
+      (𝟙 F, twistScalarSheafMap 𝒮 i d k hk a) (φ, 𝟙 (ProjectiveSpectrum.Proj.twistingSheaf 𝒮 k))).symm.trans ?_
   refine Eq.trans ?_
     ((Functor.uncurry.obj (Stacks.SheafOfModules.Tensor.sheafTensor.{u, u, u, u, u}
       (_root_.AlgebraicGeometry.ProjectiveSpectrum.Proj.structureSheaf 𝒮))).map_comp
-        (X := (F, twistingSheaf 𝒮 d)) (Y := (G, twistingSheaf 𝒮 d))
-        (Z := (G, twistingSheaf 𝒮 k))
-        (φ, 𝟙 (twistingSheaf 𝒮 d)) (𝟙 G, twistScalarSheafMap 𝒮 i d k hk a))
+        (X := (F, ProjectiveSpectrum.Proj.twistingSheaf 𝒮 d)) (Y := (G, ProjectiveSpectrum.Proj.twistingSheaf 𝒮 d))
+        (Z := (G, ProjectiveSpectrum.Proj.twistingSheaf 𝒮 k))
+        (φ, 𝟙 (ProjectiveSpectrum.Proj.twistingSheaf 𝒮 d)) (𝟙 G, twistScalarSheafMap 𝒮 i d k hk a))
   exact congrArg _ (Prod.ext ((Category.id_comp φ).trans (Category.comp_id φ).symm)
     ((Category.comp_id _).trans (Category.id_comp _).symm))
 

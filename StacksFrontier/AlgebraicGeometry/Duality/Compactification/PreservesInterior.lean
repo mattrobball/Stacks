@@ -45,6 +45,7 @@ compactifications of `X` is computed from any common refinement
 * [Stacks Project, Tag 0AA0](https://stacks.math.columbia.edu/tag/0AA0)
 -/
 
+namespace Stacks
 @[expose] public section
 
 open CategoryTheory TopologicalSpace
@@ -52,6 +53,7 @@ open CategoryTheory TopologicalSpace
 universe v u
 
 namespace CategoryTheory.Iso
+open scoped _root_.CategoryTheory.Iso
 
 /-- A family of isomorphisms that composes transitively is determined by its values out of any
 single object: `e i j = (e r i)⁻¹ ≫ e r j` for every `r`.  Together with the existence of such a
@@ -65,19 +67,20 @@ theorem eq_symm_trans_of_trans {C : Type u} [Category.{v} C] {ι : Type*} {F : �
 end CategoryTheory.Iso
 
 namespace AlgebraicGeometry.CompactificationOf
+open scoped _root_.AlgebraicGeometry
 
-variable {S : Scheme.{u}} {X : Over S}
+variable {S : AlgebraicGeometry.Scheme.{u}} {X : Over S}
 
 /-- The ambient scheme of a compactification of a scheme over a quasi-compact base is
 quasi-compact: it is proper, hence quasi-compact, over the base. -/
 instance compactSpace [CompactSpace S] (j : CompactificationOf X) : CompactSpace j.space :=
-  QuasiCompact.compactSpace_of_compactSpace j.toBase
+  AlgebraicGeometry.QuasiCompact.compactSpace_of_compactSpace j.toBase
 
 /-- The ambient scheme of a compactification of a scheme over a quasi-separated base is
 quasi-separated: it is separated, hence quasi-separated, over the base. -/
 instance quasiSeparatedSpace [QuasiSeparatedSpace S] (j : CompactificationOf X) :
     QuasiSeparatedSpace j.space :=
-  quasiSeparatedSpace_of_quasiSeparated j.toBase
+  AlgebraicGeometry.quasiSeparatedSpace_of_quasiSeparated j.toBase
 
 /-- A morphism of compactifications **preserves the interior** when the inverse image of the
 interior of the target is exactly the interior of the source.  With the notion of
@@ -94,10 +97,10 @@ finite type over the base and quasi-compact; hence the interior is a Noetherian 
 open immersion is quasi-compact.  That exhibits the standing data
 `AlgebraicGeometry.CategoryOfCompactifications` required by [Stacks, Tag 0ATU] part (c), which is
 the statement. -/
-theorem preservesInterior_of_denseRange [IsNoetherian S] {j k : CompactificationOf X}
+theorem preservesInterior_of_denseRange [AlgebraicGeometry.IsNoetherian S] {j k : CompactificationOf X}
     (g : j ⟶ k) (hj : DenseRange j.immersion.base) : PreservesInterior g := by
-  have : IsNoetherian j.space :=
-    { toIsLocallyNoetherian := LocallyOfFiniteType.isLocallyNoetherian j.toBase }
+  have : AlgebraicGeometry.IsNoetherian j.space :=
+    { toIsLocallyNoetherian := AlgebraicGeometry.LocallyOfFiniteType.isLocallyNoetherian j.toBase }
   have : NoetherianSpace X.left :=
     j.immersion.isOpenEmbedding.isInducing.noetherianSpace
   exact preimage_range_immersion_eq
@@ -107,3 +110,4 @@ theorem preservesInterior_of_denseRange [IsNoetherian S] {j k : Compactification
 end AlgebraicGeometry.CompactificationOf
 
 end
+end Stacks

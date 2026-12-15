@@ -31,9 +31,10 @@ module universe and the same derived tensor functor, by
 * [Stacks Project, Tag 0BYK](https://stacks.math.columbia.edu/tag/0BYK)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CochainComplex CochainComplex.DerivedTensor
+open _root_.CategoryTheory _root_.CochainComplex CochainComplex.DerivedTensor
 
 attribute [local instance 10000] HasDerivedCategory.standard
 
@@ -71,3 +72,4 @@ theorem nonempty_derivedHom_iso_derivedTensor_conormalInverseShift_anyModuleUniv
 end Dualizing.InvertibleKernel
 
 end
+end Stacks

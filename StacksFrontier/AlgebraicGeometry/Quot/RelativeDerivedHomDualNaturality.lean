@@ -46,13 +46,14 @@ inverses is the required isomorphism.
 * [Stacks Project, Tag 07A7](https://stacks.math.columbia.edu/tag/07A7)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.additive_shiftFunctor_spaceDerivedCategory
 attribute [local instance 10000] AlgebraicGeometry.Space.modules_abelian
 attribute [local instance] AlgebraicGeometry.Space.pretriangulated_spaceDerivedCategory
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Pretriangulated Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.Pretriangulated _root_.Opposite _root_.CategoryTheory.Pretriangulated.Opposite
 
 namespace CategoryTheory
 
@@ -86,7 +87,7 @@ bijective. -/
 theorem Functor.bijective_map_id_comp_comp_map {C D : Type*} [Category* C] [Category* D]
     (F : C ⥤ D) {A B B' : C} (v : B ≅ B') :
     Function.Bijective (fun x : F.obj A ⟶ F.obj B => F.map (𝟙 A) ≫ x ≫ F.map v.hom) := by
-  simp only [Functor.map_id, Category.id_comp]
+  simp only [CategoryTheory.Functor.map_id, Category.id_comp]
   exact Functor.bijective_comp_isIso _ _
 
 end CategoryTheory
@@ -113,8 +114,9 @@ attribute [local instance] AlgebraicGeometry.Space.inverseImageRingedSite_hasWea
   AlgebraicGeometry.Space.instModulesHasDerivedCategory
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-- The projections `X_T ⟶ T` of the base changes, as a morphism from the diagram of the cone of
 projections to `X` to that of the test schemes over `Y`. -/
@@ -127,7 +129,7 @@ def baseChangeInclusionNatTrans {X Y : AlgebraicSpaces B S hS} (f : X ⟶ Y) :
 /-- Composing with the inverse images of fixed morphisms `u` and `v` gives an isomorphism of
 relative Hom functors as soon as it is bijective at each leg of the cone. -/
 private theorem nonempty_relHomFunctor_iso_of_bijective_comp {I : Type*} [Category* I]
-    {π : I ⥤ AlgebraicSpaces B S hS} {Y : AlgebraicSpaces B S hS} (κ : PullbackData.ConeTo π Y)
+    {π : I ⥤ AlgebraicSpaces B S hS} {Y : AlgebraicSpaces B S hS} (κ : CategoryTheory.PullbackData.ConeTo π Y)
     {M' M N N' : derivedModules B S hS Y} (u : M' ⟶ M) (v : N ⟶ N')
     (h : ∀ i, Function.Bijective (fun x : ((smallEtaleDerivedPullbackData B S hS).pull
       (κ.leg i)).obj M ⟶ ((smallEtaleDerivedPullbackData B S hS).pull (κ.leg i)).obj N =>
@@ -142,13 +144,13 @@ private theorem nonempty_relHomFunctor_iso_of_bijective_comp {I : Type*} [Catego
       (fun q α => ((smallEtaleDerivedPullbackData B S hS).pull q).map u ≫ α ≫
         ((smallEtaleDerivedPullbackData B S hS).pull q).map v)
       ((smallEtaleDerivedPullbackData B S hS).isTriangleNatural_comp u v)
-  have := NatTrans.isIso_of_bijective_app_types τ (fun i => h i.unop)
+  have := CategoryTheory.NatTrans.isIso_of_bijective_app_types τ (fun i => h i.unop)
   ⟨asIso τ⟩
 
 /-- Stacks 08JF for a perfect source gives an isomorphism of relative Hom functors. -/
 private theorem nonempty_relHomFunctor_iso_pullHomOfSections
     (hc : SmallEtaleDerivedPullbackDataCompIsoEq B S hS) {I : Type*} [Category* I]
-    {π : I ⥤ AlgebraicSpaces B S hS} {Z : AlgebraicSpaces B S hS} (κ : PullbackData.ConeTo π Z)
+    {π : I ⥤ AlgebraicSpaces B S hS} {Z : AlgebraicSpaces B S hS} (κ : CategoryTheory.PullbackData.ConeTo π Z)
     (P M : derivedModules B S hS Z) (hP : ∀ {T : AlgebraicSpaces B S hS} (q : T ⟶ Z),
       IsIso (pullSheafHomComparison q P M)) :
     Nonempty (((smallEtaleDerivedPullbackData B S hS).relHomFunctor
@@ -159,7 +161,7 @@ private theorem nonempty_relHomFunctor_iso_pullHomOfSections
   let τ := (smallEtaleDerivedPullbackData B S hS).relHomNatTrans
     (smallEtaleDerivedPullbackData_isCoherent B S hS) κ
     (fun q γ => pullHomOfSections q P M γ) (isTriangleNatural_pullHomOfSections hc P M)
-  have := NatTrans.isIso_of_bijective_app_types τ
+  have := CategoryTheory.NatTrans.isIso_of_bijective_app_types τ
     (fun _ => bijective_pullHomOfSections _ P M (hP _))
   ⟨asIso τ⟩
 
@@ -198,7 +200,7 @@ theorem relativeDerivedHomDualNaturality_of_pullSheafHom
   -- (1) the stabilization of `Hom(K_T, E_T)`
   obtain ⟨e₁⟩ := nonempty_relHomFunctor_iso_of_bijective_comp
     ((overBaseChangeCone f).restrict (schemesOverToOver Y)) (c N) (𝟙 E) (fun T =>
-    Functor.bijective_map_comp_comp_map_id
+    CategoryTheory.Functor.bijective_map_comp_comp_map_id
       ((smallEtaleDerivedPullbackData B S hS).pull (baseChangeProjection f T)) (c N)
       (bijective_pull_coprojection_comp (baseChangeProjection f T) (baseChangeInclusion f T)
         F K c hFK _ a (fun n i hi => hwin n _ _ _ (isPullback_baseChangeSpace f T) i hi) N hN1))
@@ -226,7 +228,7 @@ theorem relativeDerivedHomDualNaturality_of_pullSheafHom
       ((smallEtaleDerivedPullbackData B S hS).isTriangleNatural_comp
         (smallEtaleDerivedPullStructureIso B S hS f).inv
         ((derivedModulesAdjunction f).counit.app R))
-  have i₃ : IsIso τ₃ := NatTrans.isIso_of_bijective_app_types τ₃ (fun ⟨T⟩ => by
+  have i₃ : IsIso τ₃ := CategoryTheory.NatTrans.isIso_of_bijective_app_types τ₃ (fun ⟨T⟩ => by
     have key := bijective_pullBaseChangeRelHom hc f T.hom (baseChangeInclusion f T)
       (baseChangeProjection f T) (isPullback_baseChangeSpace f T).w R
       (hbc N _ _ _ (isPullback_baseChangeSpace f T))
@@ -238,7 +240,7 @@ theorem relativeDerivedHomDualNaturality_of_pullSheafHom
         ((smallEtaleDerivedPullbackData B S hS).triangle
           (isPullback_baseChangeSpace f T).w.symm).app (structureObject B S hS Y))
     exact (congrArg Function.Bijective (funext fun β =>
-      Functor.comp_transportHom_conjHom_comp
+      CategoryTheory.Functor.comp_transportHom_conjHom_comp
         ((smallEtaleDerivedPullbackData B S hS).triangle (isPullback_baseChangeSpace f T).w.symm)
         ((smallEtaleDerivedPullbackData B S hS).triangle
           (rfl : baseChangeProjection f T ≫ f = baseChangeProjection f T ≫ f))
@@ -247,7 +249,7 @@ theorem relativeDerivedHomDualNaturality_of_pullSheafHom
   -- (4) the given isomorphism `R𝓗om(L_N, 𝒪_Y) ≅ Rf_* R𝓗om(K_N, E)`
   obtain ⟨e₄⟩ := nonempty_relHomFunctor_iso_of_bijective_comp (schemesOverCone Y)
     (𝟙 (structureObject B S hS Y)) ι.hom (fun T =>
-    Functor.bijective_map_id_comp_comp_map
+    CategoryTheory.Functor.bijective_map_id_comp_comp_map
       ((smallEtaleDerivedPullbackData B S hS).pull T.hom) ι)
   -- (5) Stacks 08JF at `L_N`
   obtain ⟨e₅⟩ := nonempty_relHomFunctor_iso_pullHomOfSections hc (schemesOverCone Y)
@@ -255,10 +257,10 @@ theorem relativeDerivedHomDualNaturality_of_pullSheafHom
   -- (6) the stabilization of `Hom(L_T, 𝒪_T)`
   obtain ⟨e₆⟩ := nonempty_relHomFunctor_iso_of_bijective_comp (schemesOverCone Y) (c' N)
     (𝟙 (structureObject B S hS Y)) (fun T =>
-    Functor.bijective_map_comp_comp_map_id ((smallEtaleDerivedPullbackData B S hS).pull T.hom)
+    CategoryTheory.Functor.bijective_map_comp_comp_map_id ((smallEtaleDerivedPullbackData B S hS).pull T.hom)
       (c' N) (bijective_pull_coprojection_comp_structureObject T.hom (c' N) (b - N) hN2
         (fun i hi => hb N i hi)))
-  exact ⟨(PullbackData.relHomFunctorRestrictIso (smallEtaleDerivedPullbackData B S hS)
+  exact ⟨(CategoryTheory.PullbackData.relHomFunctorRestrictIso (smallEtaleDerivedPullbackData B S hS)
       (smallEtaleDerivedPullbackData_isCoherent B S hS) (overBaseChangeCone f)
       (schemesOverToOver Y) K E).symm ≪≫ e₁ ≪≫ e₂.symm ≪≫ (asIso τ₃).symm ≪≫
     e₄.symm ≪≫ e₅ ≪≫ e₆.symm⟩
@@ -266,3 +268,4 @@ theorem relativeDerivedHomDualNaturality_of_pullSheafHom
 end AlgebraicGeometry.Space
 
 end
+end Stacks

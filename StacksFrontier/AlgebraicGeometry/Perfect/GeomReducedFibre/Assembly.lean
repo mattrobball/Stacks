@@ -17,10 +17,11 @@ whose fibre over a prime `p` is geometrically reduced in the sense of
   on which it is known, the locality of finite etale ring maps on the base.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits AlgebraicGeometry
-open scoped TensorProduct
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.AlgebraicGeometry
+open scoped _root_.TensorProduct
 
 universe u
 
@@ -28,7 +29,7 @@ namespace StacksDraft.Perfect.GeomReducedFibre
 
 /-- **A geometrically reduced fibre gives `FibreGeometricallyReducedAt` after base change.** -/
 theorem fibreGeometricallyReducedAt_of_isPullback {X S Y : Scheme.{u}} (f : X ⟶ S) (s : S)
-    [hgr : GeometricallyReduced (f.fiberToSpecResidueField s)] {R : Type u} [CommRing R]
+    [hgr : AlgebraicGeometry.GeometricallyReduced (f.fiberToSpecResidueField s)] {R : Type u} [CommRing R]
     (φ : Spec (.of R) ⟶ S) {g : Y ⟶ Spec (.of R)} {q : Y ⟶ X} (hsq : IsPullback q g f φ)
     (p : Ideal R) [p.IsPrime] (hp : φ (⟨p, ‹_›⟩ : PrimeSpectrum R) = s) :
     FibreGeometricallyReducedAt g p := by
@@ -132,3 +133,4 @@ end Locality
 end StacksDraft.Perfect.GeomReducedFibre
 
 end
+end Stacks

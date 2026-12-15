@@ -334,7 +334,7 @@ end Stacks.Sites.Conormal
 
 namespace Stacks.Sites.FreeAlgebra
 
-open AlgebraicGeometry.SheafOfModules (sheafULift commRingCatULift)
+open _root_.Stacks.AlgebraicGeometry.SheafOfModules (sheafULift commRingCatULift)
 
 variable {C : Type u} [Category.{v} C] (J : GrothendieckTopology C)
 
@@ -645,7 +645,7 @@ end Stacks.Sites.FreeAlgebra
 
 namespace Stacks.SheafOfModules
 
-open AlgebraicGeometry.SheafOfModules (sheafULift)
+open _root_.Stacks.AlgebraicGeometry.SheafOfModules (sheafULift)
 open Stacks.Sites.FreeAlgebra Stacks.Sites.Conormal
 
 variable {C : Type u} [Category.{v} C] (J : GrothendieckTopology C)

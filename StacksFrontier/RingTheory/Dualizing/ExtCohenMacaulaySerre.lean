@@ -30,6 +30,7 @@ form of Serre's condition `(S₂)`:
 * `Dualizing.min_two_le_moduleDepth_ext_of_le_depth`: the bound above.
 -/
 
+namespace Stacks
 @[expose] public section
 
 open CategoryTheory Abelian
@@ -37,6 +38,7 @@ open CategoryTheory Abelian
 universe u
 
 namespace CategoryTheory.Abelian.Ext
+open scoped _root_.CategoryTheory.Abelian.Ext
 
 variable {S : Type u} [CommRing S]
 
@@ -76,7 +78,7 @@ noncomputable def extQuotSMulTopLinearEquiv {M N : ModuleCat.{u} S} {x : S}
     exact Ext.zero_comp N c (Ext.mk₀ (ModuleCat.smulShortComplex M x).g) c (add_zero c)
   · intro y
     have hy : y.comp (Ext.mk₀ (x • 𝟙 M)) (add_zero (c + 1)) = 0 := by
-      rw [← Ext.smul_eq_comp_mk₀, Ext.smul_eq_zero_of_mem_annihilator hx]
+      rw [← Ext.smul_eq_comp_mk₀, CategoryTheory.Abelian.Ext.smul_eq_zero_of_mem_annihilator hx]
     exact Ext.covariant_sequence_exact₁ N hS y hy rfl
 
 /-- A module with at most one element satisfies the local form of `(S₂)`. -/
@@ -138,7 +140,7 @@ theorem min_two_le_moduleDepth_ext_of_le_depth [IsNoetherianRing S] [IsLocalRing
     by_cases hI : I = ⊤
     · have h1 : (1 : S) ∈ Module.annihilator S N := hN (hI ▸ Submodule.mem_top)
       have : Subsingleton (Ext N M (c + 1)) := subsingleton_of_forall_eq 0 fun e => by
-        rw [← one_smul S e, Ext.smul_eq_zero_of_mem_annihilator h1]
+        rw [← one_smul S e, CategoryTheory.Abelian.Ext.smul_eq_zero_of_mem_annihilator h1]
       exact min_two_le_moduleDepth_of_subsingleton _
     rcases subsingleton_or_nontrivial M with hsub | hnt
     · have h0 : (1 : S) • 𝟙 M = 0 := by
@@ -184,3 +186,4 @@ theorem min_two_le_moduleDepth_ext_of_le_depth [IsNoetherianRing S] [IsLocalRing
 end Dualizing
 
 end
+end Stacks

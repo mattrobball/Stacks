@@ -146,7 +146,8 @@ not algebraic over any finite subfield of itself. It is not used here.
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 namespace Deformation.Artin
 
@@ -160,7 +161,7 @@ variable {A : Type u} [CommRing A]
 an element of it is represented by a member `c` of `I ^ a`, and then `c ^ b` lies in
 `I ^ (a * b) ⊆ I ^ b`. -/
 public theorem locallyNilpotent_ker_factor_pow {I : Ideal A} {a b : ℕ} (ha : a ≠ 0)
-    (h : I ^ b ≤ I ^ a) : (RingHom.ker (Ideal.Quotient.factor h)).LocallyNilpotent := by
+    (h : I ^ b ≤ I ^ a) : (Stacks.Ideal.LocallyNilpotent (RingHom.ker (Ideal.Quotient.factor h))) := by
   intro x hx
   obtain ⟨c, rfl⟩ := Ideal.Quotient.mk_surjective x
   have hc : c ∈ I ^ a := by
@@ -196,7 +197,7 @@ public theorem surjective_powQuotientDiagram_map (I : Ideal A) {m n : ℕᵒᵖ}
 /-- Every transition map of the system of powers has locally nilpotent kernel. -/
 public theorem locallyNilpotent_ker_powQuotientDiagram_map (I : Ideal A) {m n : ℕᵒᵖ}
     (f : m ⟶ n) :
-    (RingHom.ker ((powQuotientDiagram k I).map f).hom.toRingHom).LocallyNilpotent :=
+    (Stacks.Ideal.LocallyNilpotent (RingHom.ker ((powQuotientDiagram k I).map f).hom.toRingHom)) :=
   locallyNilpotent_ker_factor_pow (Nat.succ_ne_zero _) (pow_le_pow_of_hom f)
 
 /-- Every level of the system of powers of a proper ideal is a nonzero ring. -/
@@ -245,7 +246,7 @@ public theorem exists_locallyNilpotentSystem_triangle [Nontrivial k] :
     ∃ (R : ℕᵒᵖ ⥤ CommAlgCat.{u} k) (c : Cone R), Nonempty (IsLimit c) ∧
       (∀ {m n : ℕᵒᵖ} (f : m ⟶ n), Function.Surjective (R.map f).hom) ∧
       (∀ {m n : ℕᵒᵖ} (f : m ⟶ n),
-        (RingHom.ker (R.map f).hom.toRingHom).LocallyNilpotent) ∧
+        (Stacks.Ideal.LocallyNilpotent (RingHom.ker (R.map f).hom.toRingHom))) ∧
       ∀ n : ℕᵒᵖ, Nontrivial (R.obj n) :=
   ⟨triangleThickenings k, limit.cone _, ⟨limit.isLimit _⟩,
     fun f => surjective_powQuotientDiagram_map k _ f,
@@ -256,7 +257,7 @@ end Triangle
 
 section Classifying
 
-open AlgebraicGeometry MonoidalCategory CartesianMonoidalCategory
+open _root_.AlgebraicGeometry MonoidalCategory CartesianMonoidalCategory
 open scoped CategoryTheory.MonObj
 
 universe u₁ u₂ u₃ v₁ v₂ v₃ w
@@ -308,25 +309,25 @@ public theorem not_isEffectiveSystem_of_not_isOfFinAddOrder_of_addMonoidHom
 
 /-! ### The classifying stack of a group algebraic space over a field -/
 
-variable (k : Type u) [Field k] (C : BigFppfSite.{u})
+variable (k : Type u) [Field k] (C : AlgebraicGeometry.BigFppfSite.{u})
   (hk : C.Contains (Spec (CommRingCat.of k)))
 
 /-- The big fppf site over `Spec k`. -/
-public noncomputable abbrev fppfOverField := BigFppfOver C (Spec (CommRingCat.of k)) hk
+public noncomputable abbrev fppfOverField := AlgebraicGeometry.BigFppfOver C (Spec (CommRingCat.of k)) hk
 
 /-- The scheme underlying an object of the big fppf site over `Spec k`. -/
-public noncomputable abbrev schemeOverField := BigFppfOver.toScheme C (Spec (CommRingCat.of k)) hk
+public noncomputable abbrev schemeOverField := AlgebraicGeometry.BigFppfOver.toScheme C (Spec (CommRingCat.of k)) hk
 
 /-- `Spec k` itself, as an algebraic space over `Spec k`: the terminal sheaf on the big fppf
 site over `Spec k`, which is the functor of points of the identity of `Spec k`. -/
 public noncomputable def fieldAsAlgebraicSpace :
-    AlgebraicSpaces C (Spec (CommRingCat.of k)) hk :=
+    AlgebraicGeometry.AlgebraicSpaces C (Spec (CommRingCat.of k)) hk :=
   ⟨yoneda.obj (Over.mk (𝟙 (C.obj hk))),
-    isAlgebraicSpace_yoneda C (Spec (CommRingCat.of k)) hk _⟩
+    AlgebraicGeometry.isAlgebraicSpace_yoneda C (Spec (CommRingCat.of k)) hk _⟩
 
 variable (A : Over (fieldAsAlgebraicSpace k C hk).obj) [GrpObj A]
-  (hA : IsAlgebraicSpace C (Spec (CommRingCat.of k)) hk A.left)
-  (Q : Space.ActionGroupoidConstruction (fieldAsAlgebraicSpace k C hk) A
+  (hA : AlgebraicGeometry.IsAlgebraicSpace C (Spec (CommRingCat.of k)) hk A.left)
+  (Q : AlgebraicGeometry.Space.ActionGroupoidConstruction (fieldAsAlgebraicSpace k C hk) A
     (𝟙_ (Over (fieldAsAlgebraicSpace k C hk).obj)) hA (fieldAsAlgebraicSpace k C hk).property)
 
 /-! ### A system of objects of `[Spec(k)/A]` which is not effective -/
@@ -364,63 +365,63 @@ public theorem exists_nonEffectiveSystem_quotientStack_trivialAction
     (hchart : eL.inv ≫ C.inclusion.map cU.pt.hom =
       Scheme.Spec.map (CommRingCat.ofHom (algebraMap k cR.pt)).op)
     (H : (fppfOverField k C hk)ᵒᵖ ⥤ AddCommGrpCat.{u})
-    (cls : (x : (Stack.quotientStack Q.groupoid).obj) →
-      H.obj (.op ((Stack.quotientStack Q.groupoid).p.obj x)))
-    (hcls : ∀ {x y : (Stack.quotientStack Q.groupoid).obj} (φ : x ⟶ y),
-      cls x = H.map ((Stack.quotientStack Q.groupoid).p.map φ).op (cls y))
-    (ξ₀ : (Stack.quotientStack Q.groupoid).obj)
-    (hξ₀ : (Stack.quotientStack Q.groupoid).p.obj ξ₀ ≅ U.obj 0)
+    (cls : (x : (AlgebraicGeometry.Stack.quotientStack Q.groupoid).obj) →
+      H.obj (.op ((AlgebraicGeometry.Stack.quotientStack Q.groupoid).p.obj x)))
+    (hcls : ∀ {x y : (AlgebraicGeometry.Stack.quotientStack Q.groupoid).obj} (φ : x ⟶ y),
+      cls x = H.map ((AlgebraicGeometry.Stack.quotientStack Q.groupoid).p.map φ).op (cls y))
+    (ξ₀ : (AlgebraicGeometry.Stack.quotientStack Q.groupoid).obj)
+    (hξ₀ : (AlgebraicGeometry.Stack.quotientStack Q.groupoid).p.obj ξ₀ ≅ U.obj 0)
     (hnontorsion : ¬ IsOfFinAddOrder (cls ξ₀))
-    (h0AF9 : ∀ x : (Stack.quotientStack Q.groupoid).obj,
-      (Stack.quotientStack Q.groupoid).p.obj x = cU.pt → IsOfFinAddOrder (cls x))
-    (h0AFB : ∀ (n : ℕ) (x : (Stack.quotientStack Q.groupoid).obj)
-      (a : (Stack.quotientStack Q.groupoid).p.obj x ≅ U.obj n),
-      ∃ (y : (Stack.quotientStack Q.groupoid).obj)
-        (b : (Stack.quotientStack Q.groupoid).p.obj y ≅ U.obj (n + 1))
-        (φ : x ⟶ y), (Stack.quotientStack Q.groupoid).p.map φ ≫ b.hom =
+    (h0AF9 : ∀ x : (AlgebraicGeometry.Stack.quotientStack Q.groupoid).obj,
+      (AlgebraicGeometry.Stack.quotientStack Q.groupoid).p.obj x = cU.pt → IsOfFinAddOrder (cls x))
+    (h0AFB : ∀ (n : ℕ) (x : (AlgebraicGeometry.Stack.quotientStack Q.groupoid).obj)
+      (a : (AlgebraicGeometry.Stack.quotientStack Q.groupoid).p.obj x ≅ U.obj n),
+      ∃ (y : (AlgebraicGeometry.Stack.quotientStack Q.groupoid).obj)
+        (b : (AlgebraicGeometry.Stack.quotientStack Q.groupoid).p.obj y ≅ U.obj (n + 1))
+        (φ : x ⟶ y), (AlgebraicGeometry.Stack.quotientStack Q.groupoid).p.map φ ≫ b.hom =
           a.hom ≫ U.map (homOfLE (Nat.le_succ n))) :
     ∃ (R : ℕᵒᵖ ⥤ CommAlgCat.{u} k) (cS : Cone R)
-      (ξ : ℕ ⥤ (Stack.quotientStack Q.groupoid).obj)
-      (c : Cocone (ξ ⋙ (Stack.quotientStack Q.groupoid).p))
+      (ξ : ℕ ⥤ (AlgebraicGeometry.Stack.quotientStack Q.groupoid).obj)
+      (c : Cocone (ξ ⋙ (AlgebraicGeometry.Stack.quotientStack Q.groupoid).p))
       (f : ∀ n : ℕ, (schemeOverField k C hk).obj
-        ((ξ ⋙ (Stack.quotientStack Q.groupoid).p).obj n) ≅ Spec (.of (R.obj (.op n))))
+        ((ξ ⋙ (AlgebraicGeometry.Stack.quotientStack Q.groupoid).p).obj n) ≅ Spec (.of (R.obj (.op n))))
       (fL : (schemeOverField k C hk).obj c.pt ≅ Spec (.of cS.pt)),
       Nonempty (IsLimit cS) ∧
       (∀ {i j : ℕᵒᵖ} (g : i ⟶ j), Function.Surjective (R.map g).hom) ∧
       (∀ {i j : ℕᵒᵖ} (g : i ⟶ j),
-        (RingHom.ker (R.map g).hom.toRingHom).LocallyNilpotent) ∧
+        (Stacks.Ideal.LocallyNilpotent (RingHom.ker (R.map g).hom.toRingHom))) ∧
       (∀ {i j : ℕ} (g : i ⟶ j), (schemeOverField k C hk).map
-          ((ξ ⋙ (Stack.quotientStack Q.groupoid).p).map g) ≫ (f j).hom =
+          ((ξ ⋙ (AlgebraicGeometry.Stack.quotientStack Q.groupoid).p).map g) ≫ (f j).hom =
         (f i).hom ≫ Scheme.Spec.map (CommRingCat.ofHom (R.map g.op).hom.toRingHom).op) ∧
       (∀ n : ℕ, (schemeOverField k C hk).map (c.ι.app n) ≫ fL.hom =
         (f n).hom ≫ Scheme.Spec.map (CommRingCat.ofHom (cS.π.app (.op n)).hom.toRingHom).op) ∧
       (fL.inv ≫ C.inclusion.map c.pt.hom =
         Scheme.Spec.map (CommRingCat.ofHom (algebraMap k cS.pt)).op) ∧
-      ¬ IsEffectiveSystem (Stack.quotientStack Q.groupoid).p ξ c := by
+      ¬ IsEffectiveSystem (AlgebraicGeometry.Stack.quotientStack Q.groupoid).p ξ c := by
   classical
   choose Y bb pp hpp using h0AFB
-  let seq : ∀ n : ℕ, Σ' x : (Stack.quotientStack Q.groupoid).obj,
-      (Stack.quotientStack Q.groupoid).p.obj x ≅ U.obj n :=
+  let seq : ∀ n : ℕ, Σ' x : (AlgebraicGeometry.Stack.quotientStack Q.groupoid).obj,
+      (AlgebraicGeometry.Stack.quotientStack Q.groupoid).p.obj x ≅ U.obj n :=
     Nat.rec ⟨ξ₀, hξ₀⟩ (fun n d => ⟨Y n d.1 d.2, bb n d.1 d.2⟩)
-  let xs : ℕ → (Stack.quotientStack Q.groupoid).obj := fun n => (seq n).1
-  let as : ∀ n : ℕ, (Stack.quotientStack Q.groupoid).p.obj (xs n) ≅ U.obj n := fun n => (seq n).2
+  let xs : ℕ → (AlgebraicGeometry.Stack.quotientStack Q.groupoid).obj := fun n => (seq n).1
+  let as : ∀ n : ℕ, (AlgebraicGeometry.Stack.quotientStack Q.groupoid).p.obj (xs n) ≅ U.obj n := fun n => (seq n).2
   let ff : ∀ n : ℕ, xs n ⟶ xs (n + 1) := fun n => pp n (xs n) (as n)
-  let ξ : ℕ ⥤ (Stack.quotientStack Q.groupoid).obj := Functor.ofSequence ff
+  let ξ : ℕ ⥤ (AlgebraicGeometry.Stack.quotientStack Q.groupoid).obj := Functor.ofSequence ff
   have hsucc : ∀ n : ℕ, ξ.map (homOfLE (Nat.le_succ n)) = ff n := fun n =>
     Functor.ofSequence_map_homOfLE_succ ff n
-  let α : ξ ⋙ (Stack.quotientStack Q.groupoid).p ⟶ U :=
+  let α : ξ ⋙ (AlgebraicGeometry.Stack.quotientStack Q.groupoid).p ⟶ U :=
     NatTrans.ofSequence (fun n => (as n).hom) (by
       intro n
-      change (Stack.quotientStack Q.groupoid).p.map (ξ.map (homOfLE (Nat.le_succ n))) ≫
+      change (AlgebraicGeometry.Stack.quotientStack Q.groupoid).p.map (ξ.map (homOfLE (Nat.le_succ n))) ≫
         (as (n + 1)).hom = (as n).hom ≫ U.map (homOfLE (Nat.le_succ n))
       rw [hsucc n]
       exact hpp n (xs n) (as n))
-  let as' : ∀ n : ℕ, (Stack.quotientStack Q.groupoid).p.obj (ξ.obj n) ≅ U.obj n := as
+  let as' : ∀ n : ℕ, (AlgebraicGeometry.Stack.quotientStack Q.groupoid).p.obj (ξ.obj n) ≅ U.obj n := as
   have hnat : ∀ {i j : ℕ} (g : i ⟶ j),
-      (Stack.quotientStack Q.groupoid).p.map (ξ.map g) ≫ (as' j).hom =
+      (AlgebraicGeometry.Stack.quotientStack Q.groupoid).p.map (ξ.map g) ≫ (as' j).hom =
         (as' i).hom ≫ U.map g := fun g => α.naturality g
   have hcomp1 : ∀ {i j : ℕ} (g : i ⟶ j),
-      (schemeOverField k C hk).map ((Stack.quotientStack Q.groupoid).p.map (ξ.map g)) ≫
+      (schemeOverField k C hk).map ((AlgebraicGeometry.Stack.quotientStack Q.groupoid).p.map (ξ.map g)) ≫
           ((schemeOverField k C hk).map (as' j).hom ≫ (e j).hom) =
         ((schemeOverField k C hk).map (as' i).hom ≫ (e i).hom) ≫
           Scheme.Spec.map (CommRingCat.ofHom
@@ -464,24 +465,24 @@ public theorem not_isStronglyFormallyEffective_quotientStack_trivialAction
     (hchart : eL.inv ≫ C.inclusion.map cU.pt.hom =
       Scheme.Spec.map (CommRingCat.ofHom (algebraMap k cR.pt)).op)
     (H : (fppfOverField k C hk)ᵒᵖ ⥤ AddCommGrpCat.{u})
-    (cls : (x : (Stack.quotientStack Q.groupoid).obj) →
-      H.obj (.op ((Stack.quotientStack Q.groupoid).p.obj x)))
-    (hcls : ∀ {x y : (Stack.quotientStack Q.groupoid).obj} (φ : x ⟶ y),
-      cls x = H.map ((Stack.quotientStack Q.groupoid).p.map φ).op (cls y))
-    (ξ₀ : (Stack.quotientStack Q.groupoid).obj)
-    (hξ₀ : (Stack.quotientStack Q.groupoid).p.obj ξ₀ ≅ U.obj 0)
+    (cls : (x : (AlgebraicGeometry.Stack.quotientStack Q.groupoid).obj) →
+      H.obj (.op ((AlgebraicGeometry.Stack.quotientStack Q.groupoid).p.obj x)))
+    (hcls : ∀ {x y : (AlgebraicGeometry.Stack.quotientStack Q.groupoid).obj} (φ : x ⟶ y),
+      cls x = H.map ((AlgebraicGeometry.Stack.quotientStack Q.groupoid).p.map φ).op (cls y))
+    (ξ₀ : (AlgebraicGeometry.Stack.quotientStack Q.groupoid).obj)
+    (hξ₀ : (AlgebraicGeometry.Stack.quotientStack Q.groupoid).p.obj ξ₀ ≅ U.obj 0)
     (hnontorsion : ¬ IsOfFinAddOrder (cls ξ₀))
-    (h0AF9 : ∀ x : (Stack.quotientStack Q.groupoid).obj,
-      (Stack.quotientStack Q.groupoid).p.obj x = cU.pt → IsOfFinAddOrder (cls x))
-    (h0AFB : ∀ (n : ℕ) (x : (Stack.quotientStack Q.groupoid).obj)
-      (a : (Stack.quotientStack Q.groupoid).p.obj x ≅ U.obj n),
-      ∃ (y : (Stack.quotientStack Q.groupoid).obj)
-        (b : (Stack.quotientStack Q.groupoid).p.obj y ≅ U.obj (n + 1))
-        (φ : x ⟶ y), (Stack.quotientStack Q.groupoid).p.map φ ≫ b.hom =
+    (h0AF9 : ∀ x : (AlgebraicGeometry.Stack.quotientStack Q.groupoid).obj,
+      (AlgebraicGeometry.Stack.quotientStack Q.groupoid).p.obj x = cU.pt → IsOfFinAddOrder (cls x))
+    (h0AFB : ∀ (n : ℕ) (x : (AlgebraicGeometry.Stack.quotientStack Q.groupoid).obj)
+      (a : (AlgebraicGeometry.Stack.quotientStack Q.groupoid).p.obj x ≅ U.obj n),
+      ∃ (y : (AlgebraicGeometry.Stack.quotientStack Q.groupoid).obj)
+        (b : (AlgebraicGeometry.Stack.quotientStack Q.groupoid).p.obj y ≅ U.obj (n + 1))
+        (φ : x ⟶ y), (AlgebraicGeometry.Stack.quotientStack Q.groupoid).p.map φ ≫ b.hom =
           a.hom ≫ U.map (homOfLE (Nat.le_succ n))) :
     ¬ IsStronglyFormallyEffective C (Spec (CommRingCat.of k)) hk
-      (Stack.quotientStack Q.groupoid).p
-      (Stack.isFiberedInGroupoids_quotientStack Q.groupoid) := by
+      (AlgebraicGeometry.Stack.quotientStack Q.groupoid).p
+      (AlgebraicGeometry.Stack.isFiberedInGroupoids_quotientStack Q.groupoid) := by
   obtain ⟨R, cS, ξ, c, f, fL, ⟨hlim⟩, hsurj, hnil, h1, h2, h3, hne⟩ :=
     exists_nonEffectiveSystem_quotientStack_trivialAction k C hk A hA Q hkinf U cU cR hcR e eL
       he heL hchart H cls hcls ξ₀ hξ₀ hnontorsion h0AF9 h0AFB
@@ -492,3 +493,4 @@ public theorem not_isStronglyFormallyEffective_quotientStack_trivialAction
 end Classifying
 
 end Deformation.Artin
+end Stacks

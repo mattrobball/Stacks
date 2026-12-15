@@ -240,7 +240,7 @@ private lemma bijective_piRightHom_of_basis {N : Type*} [AddCommGroup N] [Module
         ∘ (Equiv.piComm fun (_ : ι) (α : A) => Q α) ∘ (piScalarLeft ι (∀ α, Q α)) := by
     funext x
     funext α
-    simp only [comp_apply, Equiv.piCongrRight_apply, LinearEquiv.coe_toEquiv_symm]
+    simp only [Function.comp_apply, Equiv.piCongrRight_apply, LinearEquiv.coe_toEquiv_symm]
     exact (((piScalarLeft ι (Q α)).toEquiv.symm_apply_eq).2
       (funext fun i => (piScalarLeft_piRightHom Q x α i).symm)).symm
   rw [key]
@@ -439,7 +439,7 @@ set `A` the canonical map `M ⊗[R] Q^A → (M ⊗[R] Q)^A` is bijective; (4) fo
 canonical map `M ⊗[R] R^A → M^A` is bijective. -/
 @[stacks 059K
   "Test data in the universe of `M`, as in 059J; hence `Small.{v} R`. See the module docstring."]
-public theorem Module.FinitePresentation.tfae_piRightHom_bijective (R : Type u) [CommRing R]
+public theorem _root_.Stacks.Module.FinitePresentation.tfae_piRightHom_bijective (R : Type u) [CommRing R]
     [Small.{v} R] (M : Type v) [AddCommGroup M] [Module R M] :
     List.TFAE
       [Module.FinitePresentation R M,

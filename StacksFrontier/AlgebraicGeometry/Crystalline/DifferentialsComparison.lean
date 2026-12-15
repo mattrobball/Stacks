@@ -73,10 +73,11 @@ ring.
 * [Stacks Project, Tag 07IY](https://stacks.math.columbia.edu/tag/07IY)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory AlgebraicGeometry Opposite TopologicalSpace
-open scoped AlgebraicGeometry
+open _root_.CategoryTheory _root_.AlgebraicGeometry Opposite TopologicalSpace
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
@@ -216,3 +217,4 @@ end GlobalCrystallineSituation
 end Crystalline
 
 end
+end Stacks

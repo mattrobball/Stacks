@@ -69,13 +69,13 @@ variable {U X V : Scheme.{u}} [IsLocallyNoetherian X] (j : U ⟶ X) [IsOpenImmer
 the structure morphism of `Spec_X(𝓑)`, for `𝓑 = (π ≫ j)_* 𝒪_V`, is a finite morphism. -/
 @[stacks 0EY6 "unique_extension"]
 public instance isFinite_extendedEtaleToBase : IsFinite (extendedEtaleToBase j π hdepth) :=
-  haveI : _root_.SheafOfModules.IsCoherent
+  haveI : Root.SheafOfModules.IsCoherent
       (AlgebraSheaf.underlyingModule (pushforwardAlgebra (π ≫ j))) :=
     extendedEtaleAlgebra_isCoherent j π hdepth
   haveI : (pushforwardAlgebra (π ≫ j)).IsQuasicoherent := isQuasicoherent_of_isCoherent _
   haveI : SheafOfModules.IsFiniteType.{u, u, u}
       (AlgebraSheaf.underlyingModule (pushforwardAlgebra (π ≫ j))) :=
-    _root_.SheafOfModules.IsCoherent.isFiniteType
+    Root.SheafOfModules.IsCoherent.isFiniteType
   isFinite_relativeSpecToBase_of_isFiniteType (pushforwardAlgebra (π ≫ j))
 
 /-- The structure morphism of the bundled relative spectrum of [Stacks, Tag 01LP],
@@ -95,7 +95,7 @@ public theorem two_le_depth_stalk_extendedEtaleAlgebra (x : X)
     (2 : ℕ∞) ≤ Module.depth (X.presheaf.stalk x)
       (IsLocalRing.maximalIdeal (X.presheaf.stalk x))
       ((AlgebraSheaf.underlyingModule (pushforwardAlgebra (π ≫ j))).presheaf.stalk x) :=
-  have : _root_.SheafOfModules.IsCoherent
+  have : Root.SheafOfModules.IsCoherent
       (AlgebraSheaf.underlyingModule (pushforwardAlgebra (π ≫ j))) :=
     extendedEtaleAlgebra_isCoherent j π hdepth
   depth_stalk_ge_two_of_isReflexive _ (extendedEtaleAlgebra_isReflexive j π hdepth) x

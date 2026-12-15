@@ -27,9 +27,10 @@ Rim–Schlessinger condition (RS) and being a deformation category.
 * [Stacks Project, Tag 06J9](https://stacks.math.columbia.edu/tag/06J9)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 namespace Deformation.Examples
 
@@ -138,3 +139,4 @@ end Transport
 end Deformation.Examples
 
 end
+end Stacks

@@ -18,7 +18,8 @@ is again finite, central and simple. The three properties come from
 
 @[expose] public section
 
-open scoped TensorProduct
+namespace Stacks
+open scoped _root_.TensorProduct
 
 variable {k A B : Type*} [Field k] [Ring A] [Algebra k A] [Ring B] [Algebra k B]
 
@@ -30,3 +31,4 @@ theorem Algebra.TensorProduct.finite_isCentral_isSimpleRing
     [Module.Finite k B] [Algebra.IsCentral k B] [IsSimpleRing B] :
     Module.Finite k (A ⊗[k] B) ∧ Algebra.IsCentral k (A ⊗[k] B) ∧ IsSimpleRing (A ⊗[k] B) :=
   ⟨inferInstance, inferInstance, inferInstance⟩
+end Stacks

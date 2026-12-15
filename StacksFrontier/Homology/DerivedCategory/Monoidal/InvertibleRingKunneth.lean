@@ -10,13 +10,15 @@ differentials. Then `Z ⊗ Z'` has zero differentials, so its cohomology is its 
 module: `H^k(Z ⊗ Z') = ⨁_{p + q = k} Z^p ⊗ Z'^q`.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.MonoidalCategory
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.MonoidalCategory
 
 universe u
 
 namespace DerivedCategory.Invertible
+open scoped _root_.DerivedCategory
 
 variable {R : Type u} [CommRing R]
 
@@ -246,3 +248,4 @@ end Summand
 end DerivedCategory.Invertible
 
 end
+end Stacks

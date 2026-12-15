@@ -28,6 +28,7 @@ restriction: the degree-`n` piece of the Rees algebra over `U` is `ℐ(U)ⁿ`, a
 * [Stacks Project, Tag 01NO](https://stacks.math.columbia.edu/tag/01NO)
 -/
 
+namespace Stacks
 @[expose] public section
 
 open CategoryTheory Limits
@@ -35,27 +36,29 @@ open CategoryTheory Limits
 universe u
 
 namespace AlgebraicGeometry.Scheme
+open scoped _root_.AlgebraicGeometry _root_.AlgebraicGeometry.Scheme
 
-variable {S : Scheme.{u}} {U V : S.Opens}
+variable {S : AlgebraicGeometry.Scheme.{u}} {U V : S.Opens}
 
 /-- **`Spec` of the restriction map between two affine opens is an open immersion.** The square
 `Stacks.RelativeProj.isoSpec_inv_homOfLE` identifies that morphism, up to the affine
 identifications of `U` and `V`, with the inclusion `U ⟶ V` of open subschemes. -/
-theorem isOpenImmersion_Spec_map_presheaf_map (hU : IsAffineOpen U) (hV : IsAffineOpen V)
-    (h : U ≤ V) : IsOpenImmersion (Spec.map (S.presheaf.map (homOfLE h).op)) := by
-  have hcomp : IsOpenImmersion
-      (Spec.map (S.presheaf.map (homOfLE h).op) ≫ hV.isoSpec.inv) := by
+theorem isOpenImmersion_Spec_map_presheaf_map (hU : AlgebraicGeometry.IsAffineOpen U) (hV : AlgebraicGeometry.IsAffineOpen V)
+    (h : U ≤ V) : AlgebraicGeometry.IsOpenImmersion (AlgebraicGeometry.Spec.map (S.presheaf.map (homOfLE h).op)) := by
+  have hcomp : AlgebraicGeometry.IsOpenImmersion
+      (AlgebraicGeometry.Spec.map (S.presheaf.map (homOfLE h).op) ≫ hV.isoSpec.inv) := by
     rw [← Stacks.RelativeProj.isoSpec_inv_homOfLE hU hV h]
     infer_instance
-  rwa [MorphismProperty.cancel_right_of_respectsIso (P := @IsOpenImmersion)] at hcomp
+  rwa [MorphismProperty.cancel_right_of_respectsIso (P := @AlgebraicGeometry.IsOpenImmersion)] at hcomp
 
 /-- **The restriction map between two affine opens is flat.** An open immersion is flat, and
 `Spec` of the restriction map is an open immersion. -/
-theorem flat_presheaf_map_of_isAffineOpen (hU : IsAffineOpen U) (hV : IsAffineOpen V)
+theorem flat_presheaf_map_of_isAffineOpen (hU : AlgebraicGeometry.IsAffineOpen U) (hV : AlgebraicGeometry.IsAffineOpen V)
     (h : U ≤ V) : (S.presheaf.map (homOfLE h).op).hom.Flat := by
   have := isOpenImmersion_Spec_map_presheaf_map hU hV h
-  exact HasRingHomProperty.Spec_iff (P := @Flat).mp inferInstance
+  exact AlgebraicGeometry.HasRingHomProperty.Spec_iff (P := @AlgebraicGeometry.Flat).mp inferInstance
 
 end AlgebraicGeometry.Scheme
 
 end
+end Stacks

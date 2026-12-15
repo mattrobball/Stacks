@@ -71,9 +71,10 @@ addition.
 * [Stacks Project, Tag 0FSK](https://stacks.math.columbia.edu/tag/0FSK)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits MonoidalCategory CategoryTheory.Sheaf
+open _root_.CategoryTheory _root_.CategoryTheory.Limits MonoidalCategory _root_.CategoryTheory.Sheaf
 
 universe w v₁ u₁ v₂ u₂
 
@@ -115,6 +116,7 @@ theorem biprod.isIso_lift_map {E₁ : Type u₁} [Category.{v₁} E₁] [Preaddi
 end CategoryTheory.Limits
 
 namespace SheafOfModules.DifferentialGradedModule
+open scoped _root_.SheafOfModules
 
 section Transport
 
@@ -136,8 +138,8 @@ morphism-level identity once it is read through
 `SheafOfModules.DifferentialGradedModule.smulSheaf_comp_heq_iff`, and a lax monoidal functor
 transports such an identity by `Stacks.MonoidalGraded.mapMul_naturality`. -/
 theorem transport_map_mul_heq
-    (L : SheafOfModules.{w} (toRingCat J Osharp) ⥤ SheafOfModules.{w} (toRingCat K Psharp))
-    [L.LaxMonoidal] [L.Additive] {E : DifferentialGradedAlgebra.{w, w} (toRingCat J Osharp)}
+    (L : SheafOfModules.{w} (CategoryTheory.Sheaf.toRingCat J Osharp) ⥤ SheafOfModules.{w} (CategoryTheory.Sheaf.toRingCat K Psharp))
+    [L.LaxMonoidal] [L.Additive] {E : DifferentialGradedAlgebra.{w, w} (CategoryTheory.Sheaf.toRingCat J Osharp)}
     (X Y : DifferentialGradedModule.{w, w, w} E)
     (hO : Presheaf.IsSheaf J
       (Stacks.SheafOfModules.TensorSheafification.structureRingPresheaf Osharp.obj))
@@ -172,8 +174,8 @@ degree-zero companion of
 `SheafOfModules.DifferentialGradedModule.transport_map_mul_heq`: a degreewise family which is not
 assumed to commute with the differentials, only with the action. -/
 theorem transport_map_mul
-    (L : SheafOfModules.{w} (toRingCat J Osharp) ⥤ SheafOfModules.{w} (toRingCat K Psharp))
-    [L.LaxMonoidal] [L.Additive] {E : DifferentialGradedAlgebra.{w, w} (toRingCat J Osharp)}
+    (L : SheafOfModules.{w} (CategoryTheory.Sheaf.toRingCat J Osharp) ⥤ SheafOfModules.{w} (CategoryTheory.Sheaf.toRingCat K Psharp))
+    [L.LaxMonoidal] [L.Additive] {E : DifferentialGradedAlgebra.{w, w} (CategoryTheory.Sheaf.toRingCat J Osharp)}
     (X Y : DifferentialGradedModule.{w, w, w} E)
     (hO : Presheaf.IsSheaf J
       (Stacks.SheafOfModules.TensorSheafification.structureRingPresheaf Osharp.obj))
@@ -215,10 +217,10 @@ variable {C : Type u₁} [Category.{v₁} C] {J : GrothendieckTopology C}
 
 attribute [local instance] Stacks.TensorSheafWorld.monoidalCategory
 
-variable (G : SheafOfModules.{w} (toRingCat J Osharp) ⥤ SheafOfModules.{w} (toRingCat K Psharp))
+variable (G : SheafOfModules.{w} (CategoryTheory.Sheaf.toRingCat J Osharp) ⥤ SheafOfModules.{w} (CategoryTheory.Sheaf.toRingCat K Psharp))
   [G.LaxMonoidal] [G.Additive]
-  {B : DifferentialGradedAlgebra.{w, w} (toRingCat J Osharp)}
-  {A : DifferentialGradedAlgebra.{w, w} (toRingCat K Psharp)}
+  {B : DifferentialGradedAlgebra.{w, w} (CategoryTheory.Sheaf.toRingCat J Osharp)}
+  {A : DifferentialGradedAlgebra.{w, w} (CategoryTheory.Sheaf.toRingCat K Psharp)}
 
 /-! ### The first coordinate of a cofree module on a shift down -/
 
@@ -333,7 +335,7 @@ theorem isIso_toposCofreeDesc (Q : DifferentialGradedModule.{w, w, w} B) :
     IsIso (toposCofreeDesc G ψ hψ Q) :=
   isIso_of_componentwise _ fun n => by
     rw [toposCofreeDesc_f]
-    exact biprod.isIso_lift_map G ((gradedShiftDown Q).piece n)
+    exact CategoryTheory.Limits.biprod.isIso_lift_map G ((gradedShiftDown Q).piece n)
       ((gradedShiftDown Q).piece (n + 1))
 
 /-- **The direct image of the cofree module on `Q[-1]` is the cofree module on
@@ -457,7 +459,7 @@ theorem isIso_toposCofreeDescGraded (Q : DifferentialGradedModule.{w, w, w} B) :
     IsIso (toposCofreeDescGraded G ψ hψ Q) :=
   isIso_of_componentwise _ fun n => by
     rw [toposCofreeDescGraded_f]
-    exact biprod.isIso_lift_map G ((GradedModule.ofDifferentialGraded Q).piece n)
+    exact CategoryTheory.Limits.biprod.isIso_lift_map G ((GradedModule.ofDifferentialGraded Q).piece n)
       ((GradedModule.ofDifferentialGraded Q).piece (n + 1))
 
 /-- **The direct image of the cofree module on `gr Q` is the cofree module on
@@ -587,3 +589,4 @@ end DirectImage
 end SheafOfModules.DifferentialGradedModule
 
 end
+end Stacks

@@ -34,7 +34,8 @@ cohomology functors (`StacksDraft.DerivedModel.modelEquivCompHomologyFunctorIso`
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u v w'
 
@@ -75,3 +76,4 @@ theorem isPseudoCoherentIn_of_boundedAbove_finite_homology {R : Type u} [Ring R]
   (isPseudoCoherentIn_iff_boundedAbove_finite_homology K).2 ⟨hb, hf⟩
 
 end StacksDraft.PseudoCoherence
+end Stacks

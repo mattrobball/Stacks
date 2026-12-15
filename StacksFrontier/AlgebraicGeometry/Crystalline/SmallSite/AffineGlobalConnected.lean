@@ -35,6 +35,7 @@ and this is one of the inputs of its proof, not the tag.
 * [Stacks Project, Tag 07JK](https://stacks.math.columbia.edu/tag/07JK)
 -/
 
+namespace Stacks
 attribute [local instance high]
   CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
   CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
@@ -44,8 +45,8 @@ attribute [local instance high]
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits AlgebraicGeometry Opposite
-open scoped AlgebraicGeometry
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.AlgebraicGeometry Opposite
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
@@ -171,7 +172,7 @@ theorem SmallSite.exists_refinement_wholeToAffineSubsite
         (x₂ : wholeThickeningToAffine hp ((wholeToBig S).obj T₂) ⟶ D),
         x₁ ≫ ψ = wholeHomToAffine hp b₁ ∧ x₂ ≫ ψ = wholeHomToAffine hp b₂ := by
     have : HasBinaryCoproducts (affineIsCrystalline hp).FullSubcategory :=
-      HasNonemptyFiniteColimits.out (Discrete WalkingPair)
+      CategoryTheory.Limits.HasNonemptyFiniteColimits.out (Discrete WalkingPair)
     obtain ⟨ψ, hψ₁, hψ₂⟩ := BinaryCofan.IsColimit.desc'
       (isColimitOfHasBinaryCoproductOfPreservesColimit (affineIsCrystalline hp).ι
         ((wholeSiteToLittleAffine hp).obj (op T₁)) ((wholeSiteToLittleAffine hp).obj (op T₂)))
@@ -212,7 +213,7 @@ constant sheaves `g_! ℤ_𝒞 ≅ ℤ_{AffineCris(X/S)}` with no terminal objec
 has none, as `AffineGlobalLimits` records. -/
 theorem SmallSite.final_wholeToAffineSubsite :
     (SmallSite.wholeToAffineSubsite (S := S)).Final := by
-  refine Functor.final_of_exists_hom_of_exists_refinement _ ?_ ?_
+  refine CategoryTheory.Functor.final_of_exists_hom_of_exists_refinement _ ?_ ?_
   · intro A
     obtain ⟨C, hC⟩ := SmallSite.exists_hom_to_wholeToAffineSubsite hp A
     exact ⟨C, hC⟩
@@ -230,3 +231,4 @@ end Crystalline.GlobalCrystallineSituation
 end
 
 end
+end Stacks

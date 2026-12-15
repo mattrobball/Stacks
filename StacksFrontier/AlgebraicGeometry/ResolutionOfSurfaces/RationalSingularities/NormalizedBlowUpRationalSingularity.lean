@@ -14,11 +14,13 @@ public import StacksFrontier.AlgebraicGeometry.Divisors.Meromorphic.FittingIdeal
 public import StacksFrontier.AlgebraicGeometry.HProjective.AmpleBase
 public import StacksCore.Tactic.StacksAttribute
 
-open CategoryTheory CategoryTheory.Limits TopologicalSpace
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.TopologicalSpace
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 noncomputable section
 
@@ -26,7 +28,7 @@ noncomputable section
 
 /-- A finite morphism is quasi-projective: it is of finite type, and its structure sheaf is
 relatively ample because the inverse image of an affine open is affine. -/
-public theorem isQuasiProjective_of_isFinite {X S : Scheme.{u}} (f : X ⟶ S) [IsFinite f] :
+public theorem isQuasiProjective_of_isFinite {X S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S) [AlgebraicGeometry.IsFinite f] :
     IsQuasiProjective f := by
   refine ⟨⟨inferInstance, inferInstance⟩, Stacks.Ample.unitModule X,
     Stacks.Ample.isInvertibleModule_unit X, ?_⟩
@@ -34,11 +36,11 @@ public theorem isQuasiProjective_of_isFinite {X S : Scheme.{u}} (f : X ⟶ S) [I
     (Stacks.Ample.unitModule X)).mp ?_
   refine (Stacks.RelativeAmple.isRelativelyAmple_unitModule_iff f).mpr ?_
   intro V hV
-  have : IsAffine (f ⁻¹ᵁ V).toScheme := hV.preimage f
+  have : AlgebraicGeometry.IsAffine (f ⁻¹ᵁ V).toScheme := hV.preimage f
   infer_instance
 
 /-- A finite morphism to a base carrying an ample invertible module is H-projective. -/
-public theorem isProjectiveMorphism_of_isFinite {X S : Scheme.{u}} (f : X ⟶ S) [IsFinite f]
+public theorem isProjectiveMorphism_of_isFinite {X S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S) [AlgebraicGeometry.IsFinite f]
     (M : S.Modules) [Stacks.Ample.IsInvertibleModule S M] (hM : Stacks.Ample.IsAmple S M) :
     IsProjectiveMorphism f :=
   isProjectiveMorphism_iff_isHQuasiProjective_and_isProper.mpr
@@ -47,7 +49,7 @@ public theorem isProjectiveMorphism_of_isFinite {X S : Scheme.{u}} (f : X ⟶ S)
 
 /-- A proper quasi-projective morphism to a base carrying an ample invertible module is
 H-projective: Tag 087S part (2) and the H-form of Tag 0BCL, both unconditional. -/
-public theorem isProjectiveMorphism_of_isQuasiProjective {X S : Scheme.{u}} (f : X ⟶ S) [IsProper f]
+public theorem isProjectiveMorphism_of_isQuasiProjective {X S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S) [AlgebraicGeometry.IsProper f]
     (M : S.Modules) [Stacks.Ample.IsInvertibleModule S M] (hM : Stacks.Ample.IsAmple S M)
     (hf : IsQuasiProjective f) : IsProjectiveMorphism f :=
   isProjectiveMorphism_iff_isHQuasiProjective_and_isProper.mpr
@@ -55,7 +57,7 @@ public theorem isProjectiveMorphism_of_isQuasiProjective {X S : Scheme.{u}} (f :
 
 /-- The source of an H-projective morphism to a base carrying an ample invertible module again
 carries one. -/
-public theorem exists_isAmple_of_isProjectiveMorphism {X S : Scheme.{u}} (f : X ⟶ S)
+public theorem exists_isAmple_of_isProjectiveMorphism {X S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S)
     (M : S.Modules) [Stacks.Ample.IsInvertibleModule S M] (hM : Stacks.Ample.IsAmple S M)
     (hf : IsProjectiveMorphism f) :
     ∃ (L : X.Modules) (hL : Stacks.Ample.IsInvertibleModule X L),
@@ -70,14 +72,14 @@ The blowup morphism of a quasi-coherent ideal sheaf of finite type is quasi-proj
 
 It is proved as `AlgebraicGeometry.blowUpIsQuasiProjective`. -/
 public def BlowUpIsQuasiProjective : Prop :=
-  ∀ ⦃X : Scheme.{u}⦄ (I : X.IdealSheafData), Scheme.IdealSheafData.IsFiniteType I →
+  ∀ ⦃X : AlgebraicGeometry.Scheme.{u}⦄ (I : X.IdealSheafData), Scheme.IdealSheafData.IsFiniteType I →
     IsQuasiProjective (blowUpToBase I)
 
 /-- On a locally Noetherian scheme every quasi-coherent ideal sheaf is of finite type. -/
-public theorem isFiniteType_of_isLocallyNoetherian {X : Scheme.{u}} [IsLocallyNoetherian X]
+public theorem isFiniteType_of_isLocallyNoetherian {X : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsLocallyNoetherian X]
     (I : X.IdealSheafData) : Scheme.IdealSheafData.IsFiniteType I := by
   intro U
-  have : IsNoetherianRing Γ(X, U.val) := IsLocallyNoetherian.component_noetherian U
+  have : IsNoetherianRing Γ(X, U.val) := AlgebraicGeometry.IsLocallyNoetherian.component_noetherian U
   exact IsNoetherian.noetherian (I.ideal U)
 
 /-- **The structure morphism of a sequence of normalized blowups is H-projective.**  Each stage
@@ -85,8 +87,8 @@ carries an ample invertible module because it is H-projective over the base; ove
 the blowup step is H-projective by Tag 02NS, given as `h02NS`, and the normalization step is
 H-projective because it is finite. -/
 public theorem NormalizedBlowUpSeq.isProjectiveMorphism (h02NS : BlowUpIsQuasiProjective.{u})
-    {S X : Scheme.{u}} {f : X ⟶ S} (hseq : NormalizedBlowUpSeq S X f)
-    (hS : IsNagataScheme S) [IsLocallyNoetherian S] [IsNormal S]
+    {S X : AlgebraicGeometry.Scheme.{u}} {f : X ⟶ S} (hseq : NormalizedBlowUpSeq S X f)
+    (hS : IsNagataScheme S) [AlgebraicGeometry.IsLocallyNoetherian S] [IsNormal S]
     (M : S.Modules) [Stacks.Ample.IsInvertibleModule S M] (hM : Stacks.Ample.IsAmple S M) :
     IsProjectiveMorphism f := by
   induction hseq with
@@ -96,7 +98,7 @@ public theorem NormalizedBlowUpSeq.isProjectiveMorphism (h02NS : BlowUpIsQuasiPr
     have := hNoethX
     obtain ⟨L, hLinv, hLample⟩ := exists_isAmple_of_isProjectiveMorphism _ M hM ih
     have := hLinv
-    set I := Scheme.IdealSheafData.vanishingIdeal (⟨{x}, hx⟩ : Closeds _)
+    set I := AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal (⟨{x}, hx⟩ : Closeds _)
     -- the blowup step
     have hblow : IsProjectiveMorphism (blowUpToBase I) :=
       isProjectiveMorphism_of_isQuasiProjective _ L hLample
@@ -107,7 +109,7 @@ public theorem NormalizedBlowUpSeq.isProjectiveMorphism (h02NS : BlowUpIsQuasiPr
     have hNagataBlow : IsNagataScheme (AlgebraicGeometry.blowUp I) :=
       isNagataScheme_of_locallyOfFiniteType (blowUpToBase I) hNagataX
     have hfin := Stacks.Blowup.finite_irreducibleComponents_blowUp I hX
-    have : IsFinite (Scheme.normalization (AlgebraicGeometry.blowUp I) hfin) :=
+    have : AlgebraicGeometry.IsFinite (Scheme.normalization (AlgebraicGeometry.blowUp I) hfin) :=
       Scheme.isFinite_normalization hNagataBlow hfin
     have hnorm : IsProjectiveMorphism (Scheme.normalization (AlgebraicGeometry.blowUp I) hfin) :=
       isProjectiveMorphism_of_isFinite _ N hNample
@@ -130,11 +132,11 @@ conclusion, not a strengthening.  The tag's second and third conclusions are ava
 `AlgebraicGeometry.SemistableReduction.TwoModifications`; this proposition is proved, for a
 two-dimensional base, as `AlgebraicGeometry.lerayFirstCohomologyExact_of_ringKrullDim_eq_two`. -/
 public def LerayFirstCohomologyExact (A : Type u) [CommRing A] [IsDomain A] : Prop :=
-  ∀ ⦃X X' : Scheme.{u}⦄ (f : X ⟶ Spec (.of A)) (g : X' ⟶ X), IsNormal X → IsNormal X' →
+  ∀ ⦃X X' : AlgebraicGeometry.Scheme.{u}⦄ (f : X ⟶ AlgebraicGeometry.Spec (.of A)) (g : X' ⟶ X), IsNormal X → IsNormal X' →
     IsModification f → IsModification (g ≫ f) →
       ∃ φ : firstCohomologyAsBaseModule X f →ₗ[A] firstCohomologyAsBaseModule X' (g ≫ f),
         Function.Injective φ ∧ (Function.Surjective φ →
-          Subsingleton (((Scheme.Modules.pushforward g).rightDerived 1).obj
+          Subsingleton (((AlgebraicGeometry.Scheme.Modules.pushforward g).rightDerived 1).obj
             (SheafOfModules.unit X'.ringCatSheaf)).sections)
 
 /-- **[Stacks, Tag 02KH], flat base change for the first higher direct image, as a
@@ -145,9 +147,9 @@ proposition.**  If `g : X' ⟶ X` is proper and `Y` is its base change along the
 
 It is proved as `AlgebraicGeometry.flatBaseChangeFirstCohomologyVanishing`. -/
 public def FlatBaseChangeFirstCohomologyVanishing : Prop :=
-  ∀ ⦃X X' Y : Scheme.{u}⦄ (x : X) (g : X' ⟶ X) (p : Y ⟶ Spec (X.presheaf.stalk x))
-    (q : Y ⟶ X'), IsPullback q p g (X.fromSpecStalk x) → IsProper g →
-      IsZero (((Scheme.Modules.pushforward g).rightDerived 1).obj
+  ∀ ⦃X X' Y : AlgebraicGeometry.Scheme.{u}⦄ (x : X) (g : X' ⟶ X) (p : Y ⟶ AlgebraicGeometry.Spec (X.presheaf.stalk x))
+    (q : Y ⟶ X'), IsPullback q p g (X.fromSpecStalk x) → AlgebraicGeometry.IsProper g →
+      IsZero (((AlgebraicGeometry.Scheme.Modules.pushforward g).rightDerived 1).obj
         (SheafOfModules.unit X'.ringCatSheaf)) →
       IsZeroFirstStructureSheafCohomology Y
 
@@ -166,10 +168,10 @@ finite-presentation half is not part of this proposition: a modification is of f
 the Noetherian base `Spec 𝒪_{X, x}`, hence of finite presentation, and that is proved below. -/
 public def NormalModificationIsIsoAwayFromClosedPoint (A : Type u) [CommRing A]
     [IsDomain A] : Prop :=
-  ∀ ⦃X : Scheme.{u}⦄ (f : X ⟶ Spec (.of A)), IsNormal X → IsModification f →
-    ∀ (x : X) (hx : IsClosed ({x} : Set X)) (hint : IsIntegral (Spec (X.presheaf.stalk x))),
+  ∀ ⦃X : AlgebraicGeometry.Scheme.{u}⦄ (f : X ⟶ AlgebraicGeometry.Spec (.of A)), IsNormal X → IsModification f →
+    ∀ (x : X) (hx : IsClosed ({x} : Set X)) (hint : AlgebraicGeometry.IsIntegral (AlgebraicGeometry.Spec (X.presheaf.stalk x))),
       letI := hint
-      ∀ ⦃Y : Scheme.{u}⦄ (p : Y ⟶ Spec (X.presheaf.stalk x)), IsNormal Y → IsModification p →
+      ∀ ⦃Y : AlgebraicGeometry.Scheme.{u}⦄ (p : Y ⟶ AlgebraicGeometry.Spec (X.presheaf.stalk x)), IsNormal Y → IsModification p →
         IsIso ((Over.pullback ((X.fromSpecStalk x) ⁻¹ᵁ puncturedOpen hx).ι).obj (Over.mk p)).hom
 
 open GlueingNearPoint in
@@ -186,10 +188,10 @@ is false, for every `A`: the source's Step 4 takes `Y` to be a normal *modificat
 asks, as the source does, that `Y ⟶ Spec 𝒪_{X, x}` be a modification is
 `AlgebraicGeometry.isNormal_and_isModification_of_isPullback_fromSpecStalk`. -/
 public def SpreadOutIsNormalModificationOverSpec (A : Type u) [CommRing A] [IsDomain A] : Prop :=
-  ∀ ⦃X : Scheme.{u}⦄ (f : X ⟶ Spec (.of A)), IsNormal X → IsModification f →
+  ∀ ⦃X : AlgebraicGeometry.Scheme.{u}⦄ (f : X ⟶ AlgebraicGeometry.Spec (.of A)), IsNormal X → IsModification f →
     ∀ (x : X) (hx : IsClosed ({x} : Set X)),
-      ∀ ⦃X' Y : Scheme.{u}⦄ (g : X' ⟶ X) (p : Y ⟶ Spec (X.presheaf.stalk x)) (q : Y ⟶ X'),
-        IsPullback q p g (X.fromSpecStalk x) → IsProper g →
+      ∀ ⦃X' Y : AlgebraicGeometry.Scheme.{u}⦄ (g : X' ⟶ X) (p : Y ⟶ AlgebraicGeometry.Spec (X.presheaf.stalk x)) (q : Y ⟶ X'),
+        IsPullback q p g (X.fromSpecStalk x) → AlgebraicGeometry.IsProper g →
           IsFinitePresentationAway (puncturedOpen hx) (Over.mk g) → IsNormal Y →
             IsNormal X' ∧ IsModification (g ≫ f)
 
@@ -215,7 +217,7 @@ public theorem surjective_of_injective_of_length_le {R : Type u} [Ring R] {M N :
   exact (Submodule.Quotient.mk_eq_zero _).mp hy
 
 /-- A quasi-coherent module generated by global sections with no global sections is zero. -/
-public theorem isZero_of_generatingSections_of_subsingleton_sections {X : Scheme.{u}}
+public theorem isZero_of_generatingSections_of_subsingleton_sections {X : AlgebraicGeometry.Scheme.{u}}
     {M : SheafOfModules.{u} X.ringCatSheaf} (G : M.GeneratingSections)
     [Subsingleton M.sections] : IsZero M := by
   apply IsZero.of_epi_eq_zero G.π
@@ -227,12 +229,12 @@ public theorem isZero_of_generatingSections_of_subsingleton_sections {X : Scheme
 two-dimensional Noetherian normal local domain: the special fibre of a modification is a
 Noetherian space, so its irreducible components are finite in number and can be enumerated. -/
 public def vanishingSituationOfModification (A : Type u) [CommRing A] [IsLocalRing A]
-    [IsNoetherianRing A] [IsNormalDomain A] (hdim : ringKrullDim A = 2) {X : Scheme.{u}}
-    (f : X ⟶ Spec (.of A)) (hf : IsModification f) : VanishingSituation.{u} :=
+    [IsNoetherianRing A] [IsNormalDomain A] (hdim : ringKrullDim A = 2) {X : AlgebraicGeometry.Scheme.{u}}
+    (f : X ⟶ AlgebraicGeometry.Spec (.of A)) (hf : IsModification f) : VanishingSituation.{u} :=
   letI := hf.isProper
-  letI : IsLocallyNoetherian X := LocallyOfFiniteType.isLocallyNoetherian f
-  letI : CompactSpace X := QuasiCompact.compactSpace_of_compactSpace f
-  letI : IsNoetherian X := AlgebraicGeometry.IsNoetherian.mk
+  letI : AlgebraicGeometry.IsLocallyNoetherian X := AlgebraicGeometry.LocallyOfFiniteType.isLocallyNoetherian f
+  letI : CompactSpace X := AlgebraicGeometry.QuasiCompact.compactSpace_of_compactSpace f
+  letI : AlgebraicGeometry.IsNoetherian X := AlgebraicGeometry.IsNoetherian.mk
   letI : NoetherianSpace (f.fiber (IsLocalRing.closedPoint A)) :=
     (f.fiberHomeo _).isEmbedding.noetherianSpace
   letI : Fintype {Z : Set (f.fiber (IsLocalRing.closedPoint A)) //
@@ -286,17 +288,17 @@ public theorem exists_normalizedBlowUpSeq_definesRationalSingularity_stalk
     (h02NS : BlowUpIsQuasiProjective.{u})
     (h0AB7 : NormalModificationIsIsoAwayFromClosedPoint A)
     (hStep4 : SpreadOutIsNormalModificationOverSpec A) :
-    ∃ (X : Scheme.{u}) (f : X ⟶ Spec (.of A)) (hX : IsNormal X),
+    ∃ (X : AlgebraicGeometry.Scheme.{u}) (f : X ⟶ AlgebraicGeometry.Spec (.of A)) (hX : IsNormal X),
       letI := hX
-      NormalizedBlowUpSeq (Spec (.of A)) X f ∧ IsModification f ∧
+      NormalizedBlowUpSeq (AlgebraicGeometry.Spec (.of A)) X f ∧ IsModification f ∧
         IsProjectiveMorphism f ∧
         ∀ x : X, IsClosed ({x} : Set X) →
           DefinesRationalSingularity (X.presheaf.stalk x) := by
   classical
   have hNoethA : IsNoetherianRing A := hNagata.isNoetherianRing
-  have hSpecNormal : IsNormal (Spec (.of A)) :=
+  have hSpecNormal : IsNormal (AlgebraicGeometry.Spec (.of A)) :=
     isNormal_spec_of_isNormalRing (IsNormalRing.of_isIntegrallyClosed A)
-  have hNagataSpec : IsNagataScheme (Spec (.of A)) := isNagataScheme_spec_of_isNagataRing A hNagata
+  have hNagataSpec : IsNagataScheme (AlgebraicGeometry.Spec (.of A)) := isNagataScheme_spec_of_isNagataRing A hNagata
   -- Step 1: a normal modification of maximal first-cohomology length.
   obtain ⟨X₀, hX₀, f₀, hf₀, hmax⟩ := exists_maximal_length_normal_modification A hReduction
   -- Step 2: dominate it by a sequence of normalized blowups at closed points.
@@ -309,7 +311,7 @@ public theorem exists_normalizedBlowUpSeq_definesRationalSingularity_stalk
       Module.length A (firstCohomologyAsBaseModule W g) := by
     refine (Module.length_le_of_injective φ₀ hφ₀).trans_eq ?_
     exact congrArg (fun k => Module.length A (firstCohomologyAsBaseModule W k)) hcomm
-  have hWmax : ∀ (Y : Scheme.{u}) (_ : IsNormal Y) (p : Y ⟶ Spec (.of A)), IsModification p →
+  have hWmax : ∀ (Y : AlgebraicGeometry.Scheme.{u}) (_ : IsNormal Y) (p : Y ⟶ AlgebraicGeometry.Spec (.of A)), IsModification p →
       Module.length A (firstCohomologyAsBaseModule Y p) ≤
         Module.length A (firstCohomologyAsBaseModule W g) :=
     fun Y hY p hp => (hmax Y hY p hp).trans htransfer
@@ -320,11 +322,11 @@ public theorem exists_normalizedBlowUpSeq_definesRationalSingularity_stalk
   obtain ⟨-, hNoethLocW, -, hProperW⟩ := hseq.properties hNagataSpec
   have := hNoethLocW
   have := hProperW
-  have : CompactSpace W := QuasiCompact.compactSpace_of_compactSpace g
-  have hNoethW : IsNoetherian W := AlgebraicGeometry.IsNoetherian.mk
+  have : CompactSpace W := AlgebraicGeometry.QuasiCompact.compactSpace_of_compactSpace g
+  have hNoethW : AlgebraicGeometry.IsNoetherian W := AlgebraicGeometry.IsNoetherian.mk
   refine ⟨W, g, hWnormal, hseq, hgmod, ?_, ?_⟩
   · -- Projectivity, by the H-form of Tag 0BCL along the sequence.
-    obtain ⟨M, hMinv, hMample⟩ := Stacks.HProjective.exists_isAmple_of_isAffine (Spec (.of A))
+    obtain ⟨M, hMinv, hMample⟩ := Stacks.HProjective.exists_isAmple_of_isAffine (AlgebraicGeometry.Spec (.of A))
     have := hMinv
     exact hseq.isProjectiveMorphism h02NS hNagataSpec M hMample
   · -- Rational singularities at the closed points.
@@ -334,8 +336,8 @@ public theorem exists_normalizedBlowUpSeq_definesRationalSingularity_stalk
     have hemb := (GlueingNearPoint.puncturedOpen hx).isOpen.isOpenEmbedding_subtypeVal
     have : NoetherianSpace (GlueingNearPoint.puncturedOpen hx).toScheme :=
       hemb.isEmbedding.noetherianSpace
-    have hqc : QuasiCompact (GlueingNearPoint.puncturedOpen hx).ι :=
-      quasiCompact_of_noetherianSpace_source _
+    have hqc : AlgebraicGeometry.QuasiCompact (GlueingNearPoint.puncturedOpen hx).ι :=
+      AlgebraicGeometry.quasiCompact_of_noetherianSpace_source _
     have hfp : FinitePresentation p := by
       have := hp.isProper
       have : IsDomain ↥(W.presheaf.stalk x) := hWnormal.stalk_isDomain x
@@ -357,7 +359,7 @@ public theorem exists_normalizedBlowUpSeq_definesRationalSingularity_stalk
         modification' := hX'mod
         normal := hWnormal }
     obtain ⟨G⟩ := T.nonempty_generatingSections_rightDerived_one_pushforward
-    have hzero : IsZero (((Scheme.Modules.pushforward g').rightDerived 1).obj
+    have hzero : IsZero (((AlgebraicGeometry.Scheme.Modules.pushforward g').rightDerived 1).obj
         (SheafOfModules.unit X'.ringCatSheaf)) :=
       @isZero_of_generatingSections_of_subsingleton_sections _ _ G (hφzero hsurj)
     -- flat base change transports the vanishing to `Y`
@@ -366,3 +368,4 @@ public theorem exists_normalizedBlowUpSeq_definesRationalSingularity_stalk
 end
 
 end AlgebraicGeometry
+end Stacks

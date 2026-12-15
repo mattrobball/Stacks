@@ -54,9 +54,10 @@ the annihilator of an arbitrary module.
 * [Stacks Project, Tag 08Z9](https://stacks.math.columbia.edu/tag/08Z9)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 attribute [local instance] HasDerivedCategory.standard
 
@@ -228,13 +229,13 @@ theorem annihilator_moduleExtInto_eq_annihilator_localCohomology
     A (IsLocalRing.maximalIdeal A) hmFG).app K₀)
   let eL := ((DerivedCategory.homologyFunctor (ModuleCat.{u} A) i).mapIso eC).toLinearEquiv
   -- The annihilator is unchanged by completion, and by Matlis duality.
-  have : Module.Finite A (DerivedCategory.Ext K₀ K (-i)) :=
+  have : Module.Finite A (CategoryTheory.DerivedCategory.Ext K₀ K (-i)) :=
     moduleExtInto_finite (A := A) (M := M) K hK i
   have : Module.Injective A (↑E) := (Module.injective_iff_injective_object A E).mpr heHull'.1
   calc
     Module.annihilator A (moduleExtInto M K (-i))
         = Module.annihilator A
-          (AdicCompletion (IsLocalRing.maximalIdeal A) (DerivedCategory.Ext K₀ K (-i))) :=
+          (AdicCompletion (IsLocalRing.maximalIdeal A) (CategoryTheory.DerivedCategory.Ext K₀ K (-i))) :=
         annihilator_adicCompletion_eq _
     _ = Module.annihilator A
           ((DerivedCategory.homologyFunctor (ModuleCat.{u} A) i).obj
@@ -255,3 +256,4 @@ theorem annihilator_moduleExtInto_eq_annihilator_localCohomology
 end Dualizing
 
 end
+end Stacks

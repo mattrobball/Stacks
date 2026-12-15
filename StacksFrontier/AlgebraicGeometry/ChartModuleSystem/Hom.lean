@@ -41,17 +41,19 @@ sections over a chart `c`, restricted to a chart `c'` over `c`, are `τ`.
 
 @[expose] public section
 
+namespace Stacks
 universe u
 
 open CategoryTheory TopologicalSpace Opposite
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
-open Scheme
+open _root_.AlgebraicGeometry.Scheme
 
 namespace ChartModuleSystem
 
-variable {Y : Scheme.{u}} {I : Y.AffineChartIndex}
+variable {Y : AlgebraicGeometry.Scheme.{u}} {I : (AlgebraicGeometry.Scheme.AffineChartIndex Y)}
 
 /-! ### Morphisms of systems on the same index -/
 
@@ -104,7 +106,7 @@ theorem sheafHom_comp {S N L : ChartModuleSystem I} (f : ∀ c, S.M c →ₗ[Γ(
         simp only [LinearMap.coe_comp, Function.comp_apply, hg, hf]) =
       sheafHom f hf ≫ sheafHom g hg :=
   (eq_sheafHom _ _ fun c s => by
-    rw [Scheme.Modules.Hom.comp_app, ConcreteCategory.comp_apply, sectionsEquiv_sheafHom_app,
+    rw [Modules.Hom.comp_app, ConcreteCategory.comp_apply, sectionsEquiv_sheafHom_app,
       sectionsEquiv_sheafHom_app]
     rfl).symm
 
@@ -135,8 +137,8 @@ end ChartModuleSystem
 the charts of `I'` and those of `I`, with `V c' ≤ b⁻¹(V c)` whenever `Over c' c`, stable under
 refinement of `c'`, and such that the charts of `Y'` over a chart `c` of `Y` cover `b⁻¹(V c)`
 arbitrarily finely. -/
-structure Scheme.AffineChartIndex.MapData {Y' Y : Scheme.{u}} (b : Y' ⟶ Y)
-    (I' : Y'.AffineChartIndex) (I : Y.AffineChartIndex) where
+structure Scheme.AffineChartIndex.MapData {Y' Y : AlgebraicGeometry.Scheme.{u}} (b : Y' ⟶ Y)
+    (I' : (AffineChartIndex Y')) (I : (AffineChartIndex Y)) where
   /-- `Over c' c`: the chart `c'` of `Y'` lies over the chart `c` of `Y`. -/
   Over : I'.ι → I.ι → Prop
   /-- A chart over `c` lies in the preimage of `V c`. -/
@@ -149,7 +151,7 @@ structure Scheme.AffineChartIndex.MapData {Y' Y : Scheme.{u}} (b : Y' ⟶ Y)
 
 namespace Scheme.AffineChartIndex.MapData
 
-variable {Y' Y : Scheme.{u}} {b : Y' ⟶ Y} {I' : Y'.AffineChartIndex} {I : Y.AffineChartIndex}
+variable {Y' Y : AlgebraicGeometry.Scheme.{u}} {b : Y' ⟶ Y} {I' : (AffineChartIndex Y')} {I : (AffineChartIndex Y)}
   (D : MapData b I' I)
 
 /-- The pullback of functions from a chart of `Y` to a chart of `Y'` over it. -/
@@ -168,7 +170,7 @@ end Scheme.AffineChartIndex.MapData
 
 namespace ChartModuleSystem
 
-variable {Y' Y : Scheme.{u}} {b : Y' ⟶ Y} {I' : Y'.AffineChartIndex} {I : Y.AffineChartIndex}
+variable {Y' Y : AlgebraicGeometry.Scheme.{u}} {b : Y' ⟶ Y} {I' : (AlgebraicGeometry.Scheme.AffineChartIndex Y')} {I : (AlgebraicGeometry.Scheme.AffineChartIndex Y)}
   (D : I'.MapData b I)
 
 /-- **A morphism of chart module systems along `b : Y' ⟶ Y`.** For every chart `c'` of `Y'` over a
@@ -220,7 +222,7 @@ theorem pushforwardSection_eq {c : I.ι} {x : S.M c} {s : S'.sectionsSubgroup (b
 
 /-- `pushforwardSection` as a `Γ(Y, V c)`-linear map into the sections of the pushforward. -/
 noncomputable def pushforwardApp (c : I.ι) :
-    S.M c →ₗ[Γ(Y, (I.V c).val)] Γ((Scheme.Modules.pushforward b).obj S'.sheaf, (I.V c).val) where
+    S.M c →ₗ[Γ(Y, (I.V c).val)] Γ((Modules.pushforward b).obj S'.sheaf, (I.V c).val) where
   toFun x := T.pushforwardSection c x
   map_add' x y := T.pushforwardSection_eq fun e he => by
     change (T.pushforwardSection c x).val _ + (T.pushforwardSection c y).val _ = _
@@ -241,7 +243,7 @@ theorem ρ_pushforwardSection (c : I.ι) (x : S.M c) {e e₁ : I'.ι}
 
 /-- The maps `pushforwardApp` commute with the restriction maps. -/
 theorem pushforwardApp_compat ⦃c' c : I.ι⦄ (h : I.Refines c' c) (x : S.M c) :
-    ((Scheme.Modules.pushforward b).obj S'.sheaf).presheaf.map (homOfLE (I.le_of_refines h)).op
+    ((Modules.pushforward b).obj S'.sheaf).presheaf.map (homOfLE (I.le_of_refines h)).op
       (T.pushforwardApp c x) = T.pushforwardApp c' (S.ρ h x) := by
   refine (T.pushforwardSection_eq fun e he => ?_).symm
   let J := {e₁ : I'.ι // D.Over e₁ c ∧ I'.Refines e₁ e}
@@ -258,7 +260,7 @@ theorem pushforwardApp_compat ⦃c' c : I.ι⦄ (h : I.Refines c' c) (x : S.M c)
 systems**, as a morphism `S.sheaf ⟶ b_* S'.sheaf`. On sections over a chart `c`, followed by
 restriction to a chart `c'` over `c`, it is `τ` (`AlgebraicGeometry.ChartModuleSystem.MapData.
 sectionsEquiv_pushforwardMap_app`). -/
-noncomputable def pushforwardMap : S.sheaf ⟶ (Scheme.Modules.pushforward b).obj S'.sheaf :=
+noncomputable def pushforwardMap : S.sheaf ⟶ (Modules.pushforward b).obj S'.sheaf :=
   S.homOfCompatible T.pushforwardApp T.pushforwardApp_compat
 
 /-- **The sections of `pushforwardMap` are `τ`.** The image of a section over a chart `c`, a
@@ -271,7 +273,7 @@ theorem sectionsEquiv_pushforwardMap_app {c' : I'.ι} {c : I.ι} (h : D.Over c' 
   exact T.pushforwardSection_apply c _ h
 
 /-- `pushforwardMap` is the unique morphism `S.sheaf ⟶ b_* S'.sheaf` whose sections are `τ`. -/
-theorem eq_pushforwardMap {g : S.sheaf ⟶ (Scheme.Modules.pushforward b).obj S'.sheaf}
+theorem eq_pushforwardMap {g : S.sheaf ⟶ (Modules.pushforward b).obj S'.sheaf}
     (hg : ∀ {c' : I'.ι} {c : I.ι} (h : D.Over c' c) (s : Γ(S.sheaf, (I.V c).val)),
       S'.sectionsEquiv c' (S'.sheaf.presheaf.map (homOfLE (D.le_preimage h)).op
         (g.app (I.V c).val s)) = T.τ h (S.sectionsEquiv c s)) :
@@ -292,3 +294,4 @@ end MapData
 end ChartModuleSystem
 
 end AlgebraicGeometry
+end Stacks

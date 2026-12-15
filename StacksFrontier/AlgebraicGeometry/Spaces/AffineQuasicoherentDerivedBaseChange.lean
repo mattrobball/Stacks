@@ -68,6 +68,7 @@ nor a commutation with shifts.
 * [Stacks Project, Tag 07A6](https://stacks.math.columbia.edu/tag/07A6)
 -/
 
+namespace Stacks
 attribute [local instance]
   AlgebraicGeometry.Space.preservesFiniteColimits_representedAffineAssociated
 attribute [local instance] AlgebraicGeometry.Space.preservesFiniteLimits_representedAffineAssociated
@@ -76,11 +77,12 @@ attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsL
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe w u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 /-! ### A morphism of left adjoints out of `D(R)` invertible on the `R[q]` -/
 
@@ -244,14 +246,14 @@ end Normalization
 
 attribute [local instance 10000] HasDerivedCategory.standard
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S) {U' U : BigFppfOver B S hS}
-  [IsAffine ((BigFppfOver.toScheme B S hS).obj U)] [IsAffine ((BigFppfOver.toScheme B S hS).obj U')]
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S) {U' U : BigFppfOver B S hS}
+  [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj U)] [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj U')]
   (g : U' ⟶ U)
 
 /-- The map of rings of global functions `Γ(U, 𝒪) ⟶ Γ(U', 𝒪)` induced by `g : U' ⟶ U`. -/
 abbrev representedAffineCommRingCatHom :
     Γ((BigFppfOver.toScheme B S hS).obj U, ⊤) ⟶ Γ((BigFppfOver.toScheme B S hS).obj U', ⊤) :=
-  Scheme.Hom.appTop ((BigFppfOver.toScheme B S hS).map g)
+  AlgebraicGeometry.Scheme.Hom.appTop ((BigFppfOver.toScheme B S hS).map g)
 
 /-- The trivialization of `g^*(R^~)`: `g^*(R^~) ≅ g^*𝒪_U ≅ 𝒪_{U'} ≅ R'^~`, by the associated
 module of the ring and the identification of the inverse image of the structure sheaf
@@ -294,13 +296,13 @@ def representedAffineAssociatedPullbackIso :
     (  Functor.isoWhiskerLeft (representedAffineAssociated B S hS U)
       (pullbackModulesIsoModulePullback B S hS (representedSpaceMap B S hS g)) ≪≫
     (Functor.associator (Stacks.AlgebraicGeometry.AffineTilde.tildeOf _)
-      (_root_.AlgebraicGeometry.SmallEtale.associatedModule (associatedBigEtaleSite B)
+      (SmallEtale.associatedModule (associatedBigEtaleSite B)
         ((BigFppfOver.toScheme B S hS).obj U) U.left.property ⋙
         (representedSmallEtaleModuleEquivalence B S hS U).functor) _) ≪≫
     Functor.isoWhiskerLeft _ (Functor.associator _ _ _ ≪≫
       Functor.isoWhiskerLeft _ (representedSmallEtaleModuleEquivalencePullbackIso B S hS g) ≪≫
       (Functor.associator _ _ _).symm ≪≫
-      Functor.isoWhiskerRight (_root_.AlgebraicGeometry.SmallEtale.associatedModuleBaseChangeIso
+      Functor.isoWhiskerRight (SmallEtale.associatedModuleBaseChangeIso
         (associatedBigEtaleSite B) g.left).symm _ ≪≫
       Functor.associator _ _ _) ≪≫
     (Functor.associator _ _ _).symm ≪≫
@@ -331,7 +333,7 @@ local instance additive_extendScalars_representedAffineRingHom :
 
 /-- The associated-module functor is additive, at the spelling used below. -/
 local instance additive_representedAffineAssociated' (V : BigFppfOver B S hS)
-    [IsAffine ((BigFppfOver.toScheme B S hS).obj V)] :
+    [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj V)] :
     (representedAffineAssociated B S hS V).Additive :=
   additive_representedAffineAssociated B S hS V
 
@@ -358,7 +360,7 @@ abbrev representedAffineDerivedExtension :=
 /-- The associated module of a complex of `Γ(V, 𝒪)`-modules, degreewise, in the homotopy
 category. -/
 abbrev representedAffineHomotopyAssociated (V : BigFppfOver B S hS)
-    [IsAffine ((BigFppfOver.toScheme B S hS).obj V)] :
+    [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj V)] :
     CochainComplex (ModuleCat.{u} Γ((BigFppfOver.toScheme B S hS).obj V, ⊤)) ℤ ⥤
       HomotopyCategory (Modules.{u, u} B S hS (yoneda.obj V) (isAlgebraicSpace_yoneda B S hS V))
         (ComplexShape.up ℤ) :=
@@ -367,7 +369,7 @@ abbrev representedAffineHomotopyAssociated (V : BigFppfOver B S hS)
 
 /-- `Φ_R` on a localized complex is the localization of the degreewise associated module. -/
 def representedAffineDerivedAssociatedFactors (V : BigFppfOver B S hS)
-    [IsAffine ((BigFppfOver.toScheme B S hS).obj V)] :
+    [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj V)] :
     DerivedCategory.Q ⋙ representedAffineDerivedAssociated B S hS V ≅
       representedAffineHomotopyAssociated B S hS V ⋙ DerivedCategory.Qh :=
   (representedAffineAssociated B S hS V).mapDerivedCategoryFactors ≪≫
@@ -590,3 +592,5 @@ def representedAffineDerivedBaseChangeIso :
   asIso (representedAffineDerivedBaseChangeHom B S hS g)
 
 end AlgebraicGeometry.Space
+end
+end Stacks

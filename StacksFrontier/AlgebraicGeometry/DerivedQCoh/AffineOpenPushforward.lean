@@ -103,7 +103,7 @@ accepted at either type.
 
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry
 open Stacks.AlgebraicGeometry.QuasicoherentDerived
-open AlgebraicGeometry.AnyModel (derivedPushforward derivedPushforwardUnit)
+open _root_.Stacks.AlgebraicGeometry.AnyModel (derivedPushforward derivedPushforwardUnit)
 
 universe w u
 
@@ -122,14 +122,14 @@ equivalence, hence to a quasi-isomorphism, which the localization inverts. No af
 involved: this is the hypothesis under which the right derived functor *exists*. -/
 theorem invertsQuasiIsoOfIsKInjective_pushforward :
     Stacks.Injectives.KInjectiveResolution.InvertsQuasiIsoOfIsKInjective
-      ((pushforwardSheafOfModules f).mapHomologicalComplex (ComplexShape.up ℤ) ⋙
+      ((AlgebraicGeometry.pushforwardSheafOfModules f).mapHomologicalComplex (ComplexShape.up ℤ) ⋙
         DerivedCategory.Q (C := SheafOfModules.{u} Y.ringCatSheaf)) :=
   fun s hK hL hs =>
     Localization.inverts (DerivedCategory.Q (C := SheafOfModules.{u} Y.ringCatSheaf))
       (HomologicalComplex.quasiIso (SheafOfModules.{u} Y.ringCatSheaf) (ComplexShape.up ℤ)) _
       ((HomologicalComplex.mem_quasiIso_iff _).2
         (Stacks.Injectives.KInjectiveResolution.quasiIso_mapHomologicalComplex_map_of_isKInjective
-          (pushforwardSheafOfModules f) s hK hL hs))
+          (AlgebraicGeometry.pushforwardSheafOfModules f) s hK hL hs))
 
 variable [HasDerivedCategory.{w} (SheafOfModules.{u} X.ringCatSheaf)]
 
@@ -141,12 +141,12 @@ This is `CategoryTheory.Functor.mapHomotopyCategoryFactors` followed by
 `CategoryTheory.DerivedCategory.quotientCompQhIso`, with the associators. -/
 def pushforwardQuotientIsoLeft :
     HomotopyCategory.quotient (SheafOfModules.{u} X.ringCatSheaf) (ComplexShape.up ℤ) ⋙
-        AnyModel.pushforwardToDerivedCategory.{w} f ≅
-      (pushforwardSheafOfModules f).mapHomologicalComplex (ComplexShape.up ℤ) ⋙
+        AlgebraicGeometry.AnyModel.pushforwardToDerivedCategory.{w} f ≅
+      (AlgebraicGeometry.pushforwardSheafOfModules f).mapHomologicalComplex (ComplexShape.up ℤ) ⋙
         DerivedCategory.Q (C := SheafOfModules.{u} Y.ringCatSheaf) :=
   (Functor.associator _ _ _).symm ≪≫
     Functor.isoWhiskerRight
-      ((pushforwardSheafOfModules f).mapHomotopyCategoryFactors (ComplexShape.up ℤ))
+      ((AlgebraicGeometry.pushforwardSheafOfModules f).mapHomotopyCategoryFactors (ComplexShape.up ℤ))
       DerivedCategory.Qh ≪≫
     Functor.associator _ _ _ ≪≫
     Functor.isoWhiskerLeft _
@@ -171,7 +171,7 @@ with `Stacks.DerivedQCoh.pushforwardQuotientIsoLeft` and
 `f_* ⋙ Q ⟶ Q ⋙ Rf_*` out of the cochain complexes, which is the shape
 `Stacks.DerivedQCoh.AffineOpenPushforwardCompatible` asks for. -/
 def derivedPushforwardCochainUnit :
-    (pushforwardSheafOfModules f).mapHomologicalComplex (ComplexShape.up ℤ) ⋙
+    (AlgebraicGeometry.pushforwardSheafOfModules f).mapHomologicalComplex (ComplexShape.up ℤ) ⋙
         DerivedCategory.Q (C := SheafOfModules.{u} Y.ringCatSheaf) ⟶
       DerivedCategory.Q (C := SheafOfModules.{u} X.ringCatSheaf) ⋙ derivedPushforward.{w} f :=
   (pushforwardQuotientIsoLeft.{w} f).inv ≫
@@ -186,7 +186,7 @@ complex by `AlgebraicGeometry.AnyModel.isIso_derivedPushforwardUnit_app_of_isKIn
 theorem isIso_derivedPushforwardCochainUnit_app_of_isKInjective
     (K : CochainComplex (SheafOfModules.{u} X.ringCatSheaf) ℤ) (hK : K.IsKInjective) :
     IsIso ((derivedPushforwardCochainUnit.{w} f).app K) := by
-  have := AnyModel.isIso_derivedPushforwardUnit_app_of_isKInjective.{w} f K hK
+  have := AlgebraicGeometry.AnyModel.isIso_derivedPushforwardUnit_app_of_isKInjective.{w} f K hK
   dsimp only [derivedPushforwardCochainUnit, NatTrans.comp_app, Functor.whiskerLeft_app]
   infer_instance
 
@@ -228,7 +228,7 @@ theorem isIso_whiskerLeft_derivedPushforwardUnit :
     exact (NatTrans.isIso_app_iff_of_iso (derivedPushforwardUnit.{w} f)
       (((SheafOfModules.isQuasicoherent X.ringCatSheaf).ι.mapHomotopyCategoryFactors
         (ComplexShape.up ℤ)).app M)).2
-      (AnyModel.isIso_derivedPushforwardUnit_app_of_isAffineHom.{w} f
+      (AlgebraicGeometry.AnyModel.isIso_derivedPushforwardUnit_app_of_isAffineHom.{w} f
         (((SheafOfModules.isQuasicoherent X.ringCatSheaf).ι.mapHomologicalComplex
           (ComplexShape.up ℤ)).obj M) (fun n => (M.X n).property))
   exact NatIso.isIso_of_isIso_app _
@@ -242,12 +242,12 @@ and `CategoryTheory.Functor.mapDerivedCategoryFactors` is the derivation unit. T
 assertion of [Stacks, Tag 08D7], read along the localization of the cochain complexes rather than
 of the homotopy category. -/
 instance quasicoherentPushforward_mapDerivedCategory_isRightDerivedFunctor :
-    (quasicoherentPushforward f).mapDerivedCategory.IsRightDerivedFunctor
-      (quasicoherentPushforward f).mapDerivedCategoryFactors.inv
+    (AlgebraicGeometry.quasicoherentPushforward f).mapDerivedCategory.IsRightDerivedFunctor
+      (AlgebraicGeometry.quasicoherentPushforward f).mapDerivedCategoryFactors.inv
       (HomologicalComplex.quasiIso
         (SheafOfModules.isQuasicoherent X.ringCatSheaf).FullSubcategory (ComplexShape.up ℤ)) :=
   Functor.isRightDerivedFunctor_of_inverts _ _
-    (quasicoherentPushforward f).mapDerivedCategoryFactors
+    (AlgebraicGeometry.quasicoherentPushforward f).mapDerivedCategoryFactors
 
 /-- **[Stacks, Tag 0G9N] for an affine morphism, as an isomorphism of functors on
 `D(QCoh(𝒪_X))`**, at an arbitrary model of the derived categories.
@@ -258,7 +258,7 @@ localization `CategoryTheory.DerivedCategory.Qh`, and on `K(QCoh(𝒪_X))` the t
 the comparison `f_* ⟶ Rf_*`, which is invertible there by
 `Stacks.DerivedQCoh.isIso_whiskerLeft_derivedPushforwardUnit`. -/
 def mapDerivedCategoryQuasicoherentPushforwardCompιIso :
-    (quasicoherentPushforward f).mapDerivedCategory ⋙
+    (AlgebraicGeometry.quasicoherentPushforward f).mapDerivedCategory ⋙
         (SheafOfModules.isQuasicoherent Y.ringCatSheaf).ι.mapDerivedCategory ≅
       (SheafOfModules.isQuasicoherent X.ringCatSheaf).ι.mapDerivedCategory ⋙
         derivedPushforward.{w} f :=
@@ -266,21 +266,21 @@ def mapDerivedCategoryQuasicoherentPushforwardCompιIso :
   Localization.liftNatIso DerivedCategory.Qh
     (HomotopyCategory.quasiIso
       (SheafOfModules.isQuasicoherent X.ringCatSheaf).FullSubcategory (ComplexShape.up ℤ))
-    (((quasicoherentPushforward f).mapHomotopyCategory (ComplexShape.up ℤ) ⋙
+    (((AlgebraicGeometry.quasicoherentPushforward f).mapHomotopyCategory (ComplexShape.up ℤ) ⋙
         DerivedCategory.Qh) ⋙
       (SheafOfModules.isQuasicoherent Y.ringCatSheaf).ι.mapDerivedCategory)
     (((SheafOfModules.isQuasicoherent X.ringCatSheaf).ι.mapHomotopyCategory
         (ComplexShape.up ℤ) ⋙ DerivedCategory.Qh) ⋙ derivedPushforward.{w} f)
     _ _
     (Functor.associator _ _ _ ≪≫
-      Functor.isoWhiskerLeft ((quasicoherentPushforward f).mapHomotopyCategory (ComplexShape.up ℤ))
+      Functor.isoWhiskerLeft ((AlgebraicGeometry.quasicoherentPushforward f).mapHomotopyCategory (ComplexShape.up ℤ))
         (SheafOfModules.isQuasicoherent Y.ringCatSheaf).ι.mapDerivedCategoryFactorsh ≪≫
       (Functor.associator _ _ _).symm ≪≫
       Functor.isoWhiskerRight
         (Functor.mapHomotopyCategoryCompIso
-            (Iso.refl (quasicoherentPushforward f ⋙
+            (Iso.refl (AlgebraicGeometry.quasicoherentPushforward f ⋙
               (SheafOfModules.isQuasicoherent Y.ringCatSheaf).ι)) (ComplexShape.up ℤ) ≪≫
-          (Functor.mapHomotopyCategoryCompIso (quasicoherentPushforwardCompιIso f).symm
+          (Functor.mapHomotopyCategoryCompIso (AlgebraicGeometry.quasicoherentPushforwardCompιIso f).symm
             (ComplexShape.up ℤ)).symm)
         DerivedCategory.Qh ≪≫
       Functor.associator _ _ _ ≪≫
@@ -302,7 +302,7 @@ followed by the inclusion is the derived inclusion of the quasi-coherent modules
 form the square is
 `Stacks.DerivedQCoh.mapDerivedCategoryQuasicoherentPushforwardCompιIso`. -/
 def comparisonPushforwardSquare :
-    (quasicoherentPushforward f).mapDerivedCategory ⋙ derivedQuasicoherentComparison.{w} Y ⋙
+    (AlgebraicGeometry.quasicoherentPushforward f).mapDerivedCategory ⋙ derivedQuasicoherentComparison.{w} Y ⋙
         (DerivedCategoryB.derivedCategoryB
           (SheafOfModules.isQuasicoherent Y.ringCatSheaf)).ι ≅
       derivedQuasicoherentComparison.{w} X ⋙
@@ -349,8 +349,8 @@ theorem affineOpenPushforwardCompatible (X : Scheme.{u})
   have : IsAffineHom U.ι :=
     Stacks.AlgebraicGeometry.RelativeCechComplex.isAffineHom_of_isAffine_source U.ι
   exact ⟨derivedPushforward.{w} U.ι, derivedPushforwardCochainUnit.{w} U.ι,
-    (quasicoherentPushforward U.ι).mapDerivedCategory,
-    (quasicoherentPushforward U.ι).mapDerivedCategoryFactors.inv,
+    (AlgebraicGeometry.quasicoherentPushforward U.ι).mapDerivedCategory,
+    (AlgebraicGeometry.quasicoherentPushforward U.ι).mapDerivedCategoryFactors.inv,
     derivedPushforward_isRightDerivedFunctor.{w} U.ι,
     quasicoherentPushforward_mapDerivedCategory_isRightDerivedFunctor.{w} U.ι,
     ⟨comparisonPushforwardSquare.{w} U.ι⟩⟩

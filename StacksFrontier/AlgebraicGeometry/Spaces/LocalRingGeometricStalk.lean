@@ -60,15 +60,17 @@ of `|F|`, and a geometric point above a given point exists by
 * [Stacks Project, Tag 0E01](https://stacks.math.columbia.edu/tag/0E01)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory IsLocalRing
+open _root_.CategoryTheory _root_.IsLocalRing
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
   {F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
 
 /-- The chart point underlying `AlgebraicGeometry.Space.chartFieldValuedPoint` is the
@@ -96,7 +98,7 @@ private theorem exists_chart_comparison (hF : IsAlgebraicSpace B S hS F)
     (x : GeometricPoint B S hS F) :
     ∃ (U : BigFppfOver B S hS) (a : yoneda.obj U ⟶ F),
       (MorphismProperty.presheaf (MorphismProperty.inverseImage
-        (@Etale.{u} : MorphismProperty Scheme.{u})
+        (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
         (BigFppfOver.toScheme B S hS))) a ∧
       ∃ p : FieldValuedPoint B S hS (yoneda.obj U),
         pointsMap B S hS (yoneda.obj U) a (p.class B S hS (yoneda.obj U)) = x.image ∧
@@ -113,7 +115,7 @@ private theorem exists_chart_comparison (hF : IsAlgebraicSpace B S hS F)
   let R := (neighborhoodChartScheme V).presheaf.stalk
     ((chartGeometricPoint V).hom (closedPoint (chartGeometricPoint V).residueField))
   let κ := separableClosure (ResidueField R) (chartGeometricPoint V).residueField
-  let T := henselizationTower R κ
+  let T := IsLocalRing.henselizationTower R κ
   let e : T.strictHenselization ≃+* etaleLocalRing B S hS F x :=
     strictHenselizationEquivEtaleLocalRing hF V (bigEtaleSiteOfFppfSite B) hV T
   refine ⟨V.chart.obj.left, V.chart.obj.hom, V.chart.property,
@@ -213,3 +215,4 @@ theorem isReduced_localRing_tfae (hF : IsAlgebraicSpace B S hS F) (x : points B 
 end AlgebraicGeometry.Space
 
 end
+end Stacks

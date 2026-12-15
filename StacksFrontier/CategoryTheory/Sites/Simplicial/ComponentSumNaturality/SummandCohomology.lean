@@ -62,7 +62,7 @@ transports of `hsite` cancel.
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite CategoryTheory.SemiRepresentable
+open CategoryTheory CategoryTheory.Limits Opposite _root_.Stacks.CategoryTheory.SemiRepresentable
 open CategoryTheory.Sigma (incl)
 
 universe w u
@@ -136,7 +136,7 @@ def summandSheafIso (J : GrothendieckTopology C) (K : FormalCoproduct.{u} C) (i 
     haveI := incl_isContinuous J K i
     haveI := incl_isCocontinuous J K i
     ((formalCoproductSliceSheavesEquivalence J K Ab.{u}).val.functor.obj Fn) i ≅
-      ((incl (C := fun i : K.I => Over (K.obj i)) i).sheafPullbackCocontinuous Ab.{u}
+      ((CategoryTheory.Functor.sheafPullbackCocontinuous (incl (C := fun i : K.I => Over (K.obj i)) i) Ab.{u})
         (J.over (K.obj i)) (componentwiseTopology J K)).obj Fn :=
   haveI := incl_isContinuous J K i
   haveI := incl_isCocontinuous J K i
@@ -146,7 +146,7 @@ def summandSheafIso (J : GrothendieckTopology C) (K : FormalCoproduct.{u} C) (i 
         ((Functor.sheafPushforwardContinuousCompSheafToPresheafIso
           (incl (C := fun i : K.I => Over (K.obj i)) i) Ab.{u}
           (J.over (K.obj i)) (componentwiseTopology J K)).app Fn).symm) ≪≫
-    ((Functor.sheafPullbackCocontinuousIsoSheafPushforwardContinuous
+    ((CategoryTheory.Functor.sheafPullbackCocontinuousIsoSheafPushforwardContinuous
       (incl (C := fun i : K.I => Over (K.obj i)) i) Ab.{u}
       (J.over (K.obj i)) (componentwiseTopology J K)).app Fn).symm
 
@@ -167,7 +167,7 @@ inclusion of the `i`-th summand slice. -/
 @[stacks 0DC0]
 def cohomologyObj_iso_summand
     (J : GrothendieckTopology C) (K : FormalCoproduct.{u} C)
-    (S : SimplicialSiteSituation.{u}) (n : SimplexCategory)
+    (S : CategoryTheory.SimplicialSiteSituation.{u}) (n : SimplexCategory)
     (hsite : (⟨S.component n, S.componentTopology n⟩ :
         Σ D : Cat.{u, u}, GrothendieckTopology D) =
       ⟨Cat.of (ComponentOver K), componentwiseTopology J K⟩)
@@ -187,9 +187,9 @@ def cohomologyObj_iso_summand
     let Fn : Sheaf (componentwiseTopology J K) Ab.{u} :=
       Eq.mp (congrArg (fun T : Σ D : Cat.{u, u}, GrothendieckTopology D =>
         Sheaf T.2 Ab.{u}) hsite)
-        (((SimplicialSiteSituation.componentFunctor S n).sheafPullbackCocontinuous
-          Ab.{u} (S.componentTopology n) S.totalTopology).obj F)
-    Sheaf.H'.{w, u, u} F p ((SimplicialSiteSituation.componentFunctor S n).obj V) ≅
+        (((CategoryTheory.Functor.sheafPullbackCocontinuous (CategoryTheory.SimplicialSiteSituation.componentFunctor S n)
+          Ab.{u}) (S.componentTopology n) S.totalTopology).obj F)
+    Sheaf.H'.{w, u, u} F p ((CategoryTheory.SimplicialSiteSituation.componentFunctor S n).obj V) ≅
       Sheaf.H'.{w, u, u}
         (((formalCoproductSliceSheavesEquivalence J K Ab.{u}).val.functor.obj Fn) i) p U := by
   intro V Fn
@@ -203,8 +203,8 @@ def cohomologyObj_iso_summand
       (⟨i, U⟩ : ComponentOver K)
   refine Stacks.Cohomology.SimplicialComponent.cohomologyObj_iso_component S n V F p ≪≫
     cohomologyIsoOfSiteEq hsite
-      (((SimplicialSiteSituation.componentFunctor S n).sheafPullbackCocontinuous
-        Ab.{u} (S.componentTopology n) S.totalTopology).obj F) p V ≪≫
+      (((CategoryTheory.Functor.sheafPullbackCocontinuous (CategoryTheory.SimplicialSiteSituation.componentFunctor S n)
+        Ab.{u}) (S.componentTopology n) S.totalTopology).obj F) p V ≪≫
     eqToIso (congrArg (fun X : ComponentOver K => Sheaf.H'.{w, u, u} Fn p X) hmp) ≪≫ ?_
   refine Stacks.Cohomology.SimplicialComponent.cohomologyObjIsoExtUniv
     (J.over (K.obj i)) (componentwiseTopology J K)

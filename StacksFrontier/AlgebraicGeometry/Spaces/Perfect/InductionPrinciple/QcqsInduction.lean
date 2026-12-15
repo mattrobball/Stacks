@@ -17,20 +17,22 @@ squares; and the induction principle itself.
 * `AlgebraicGeometry.Space.qcqs_induction_on_collection` is **Stacks 08GQ**.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u v w
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] pointTopology
 
 /-- If affine opens in `s` cover a site object `T`, every point of `T` lies in the image of one
 of the open subobjects of `T` they define. -/
 private theorem exists_mem_range_pointsMap_representableOpenSubobject_of_iSup_eq_top
-    (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S) (T : BigFppfOver B S hS)
+    (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S) (T : BigFppfOver B S hS)
     (s : Set ((BigFppfOver.toScheme B S hS).obj T).affineOpens)
     (hcover : ⊤ = ⨆ A ∈ s, (A : ((BigFppfOver.toScheme B S hS).obj T).Opens))
     (y : points B S hS (yoneda.obj T)) :
@@ -60,7 +62,7 @@ private theorem exists_mem_range_pointsMap_representableOpenSubobject_of_iSup_eq
 /-- The isomorphism-invariant form of `P` transfers along an isomorphism compatible with the
 structure morphisms. -/
 private theorem propertyUpToIso_of_iso
-    (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S) (X : AlgebraicSpaces B S hS)
+    (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S) (X : AlgebraicSpaces B S hS)
     (P : (Y : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u) → (Y ⟶ X.obj) → Prop)
     {F F' : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} {g : F ⟶ X.obj} {g' : F' ⟶ X.obj} (e : F ≅ F')
     (h : propertyUpToIso B S hS X P F' g') (hg : e.hom ≫ g' = g) :
@@ -71,8 +73,8 @@ private theorem propertyUpToIso_of_iso
 /-- The isomorphism-invariant form of `P` passes across an elementary distinguished square
 whose étale member is a quasi-compact quasi-separated scheme surjective on points. -/
 private theorem propertyUpToIso_of_elementarySquare_scheme
-    (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
-    (hZ : B.Contains (⊤_ Scheme.{u}))
+    (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
+    (hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u}))
     (X : AlgebraicSpaces B S hS)
     (P : (Y : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u) →
       (Y ⟶ X.obj) → Prop)
@@ -89,7 +91,7 @@ private theorem propertyUpToIso_of_elementarySquare_scheme
       IsAffineSpace B S hS V.obj.left.obj →
       P U.toFunctor (U.ι ≫ W.obj.hom.hom) →
       P V.obj.left.obj V.obj.hom.hom →
-      P (pullback U.ι f)
+      P (Limits.pullback U.ι f)
         (pullback.fst U.ι f ≫ U.ι ≫ W.obj.hom.hom) →
       P W.obj.left.obj W.obj.hom.hom)
     {F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
@@ -109,7 +111,7 @@ private theorem propertyUpToIso_of_elementarySquare_scheme
   let q := BigFppfOver.toScheme B S hS
   let := hTqc
   obtain ⟨s, hs, hcover⟩ :=
-    (isCompact_iff_finite_and_eq_biUnion_affineOpens (X := q.obj T)
+    (AlgebraicGeometry.isCompact_iff_finite_and_eq_biUnion_affineOpens (X := q.obj T)
       (U := ⊤)).mp isCompact_univ
   have hfinite (t : Finset (q.obj T).affineOpens) :
       ∃ (D : Subfunctor F) (hD : IsOpenSubspace B S hS D),
@@ -151,16 +153,16 @@ private theorem propertyUpToIso_of_elementarySquare_scheme
 /-- The presheaf represented by an object of the site with quasi-separated underlying scheme is
 absolutely quasi-separated. -/
 private theorem isQuasiSeparated_yoneda
-    (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
-    (hZ : B.Contains (⊤_ Scheme.{u})) (T : BigFppfOver B S hS)
+    (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
+    (hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u})) (T : BigFppfOver B S hS)
     (hT : QuasiSeparatedSpace ((BigFppfOver.toScheme B S hS).obj T)) :
     IsAbsolutelyQuasiSeparated B S hS hZ (yoneda.obj T) := by
   let b : B.obj hS ⟶ B.obj hZ := ⟨terminal.from S⟩
-  let T' : BigFppfOver B (⊤_ Scheme.{u}) hZ := Over.mk (T.hom ≫ b)
-  let e : (OverShriek.relocalizePresheafFunctor b).obj (yoneda.obj T) ≅ yoneda.obj T' :=
+  let T' : BigFppfOver B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ := Over.mk (T.hom ≫ b)
+  let e : (CategoryTheory.OverShriek.relocalizePresheafFunctor b).obj (yoneda.obj T) ≅ yoneda.obj T' :=
     (Functor.representableByEquiv
-      (yonedaRelocalizedRepresentableBy B S (⊤_ Scheme.{u}) hS hZ b T)).symm
-  exact qs_preserved_by_iso B (⊤_ Scheme.{u}) hZ e.symm
+      (yonedaRelocalizedRepresentableBy B S (⊤_ AlgebraicGeometry.Scheme.{u}) hS hZ b T)).symm
+  exact qs_preserved_by_iso B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ e.symm
     (isQuasiSeparated_yoneda_of_quasiSeparatedSpace B hZ T' hT)
 
 /-- If the image under an injection of the range of `b` is the range of that injection minus
@@ -186,7 +188,7 @@ private theorem range_eq_compl_of_range_comp_eq_diff
 /-- A closed subspace of an open subspace whose points are those of the larger open subspace
 not in the smaller one is supported on the complement of the smaller one inside the larger. -/
 private theorem nested_closed_support
-    (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+    (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
     (hF : IsAlgebraicSpace B S hS F)
     (I J : Subfunctor F) (hJ : IsOpenSubspace B S hS J)
@@ -217,8 +219,8 @@ private theorem nested_closed_support
 /-- The empty sieve covers an object of the big fppf category over `S` whose underlying scheme
 is empty. -/
 private theorem bot_mem_bigFppfOverTopology_of_isEmpty
-    (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
-    (hE : B.Contains (∅ : Scheme.{u}))
+    (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
+    (hE : B.Contains (∅ : AlgebraicGeometry.Scheme.{u}))
     (T : BigFppfOver B S hS)
     (hT : T.left = B.obj hE) :
     (⊥ : Sieve T) ∈ BigFppfOver.topology B S hS T := by
@@ -229,11 +231,11 @@ private theorem bot_mem_bigFppfOverTopology_of_isEmpty
 
 /-- The empty sieve covers the empty object of the big fppf category over `S`. -/
 private theorem initialObj_bot_mem
-    (B : BigFppfSite.{u}) (S : Scheme.{u})
+    (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u})
     (hS : B.Contains S) :
     (⊥ : Sieve (BigFppfOver.initialObj B S hS)) ∈
       BigFppfOver.topology B S hS (BigFppfOver.initialObj B S hS) := by
-  have hE : B.Contains (∅ : Scheme.{u}) :=
+  have hE : B.Contains (∅ : AlgebraicGeometry.Scheme.{u}) :=
     lt_of_le_of_lt AlgebraicGeometry.Scheme.size_empty_le_aleph0 B.aleph0_lt_cutoff
   apply bot_mem_bigFppfOverTopology_of_isEmpty B S hS hE
     (BigFppfOver.initialObj B S hS)
@@ -242,7 +244,7 @@ private theorem initialObj_bot_mem
 /-- The sheafification of the bottom subfunctor of an algebraic space is the presheaf
 represented by the empty object of the site. -/
 private noncomputable def emptySubspaceIso
-    (B : BigFppfSite.{u}) (S : Scheme.{u})
+    (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u})
     (hS : B.Contains S)
     (X : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u)
     (hX : IsAlgebraicSpace B S hS X) :
@@ -291,7 +293,7 @@ presheaf represented by the empty object of the site: the last term of a finite 
 supplied by `AlgebraicGeometry.Space.exists_finiteFiltration_of_isQuasiCompactSpace` is the
 empty algebraic space. -/
 theorem nonempty_sheafify_bot_iso_initialObj
-    (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+    (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     (X : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u) (hX : IsAlgebraicSpace B S hS X) :
     Nonempty (((⊥ : Subfunctor X).sheafify (BigFppfOver.topology B S hS)).toFunctor ≅
       yoneda.obj (BigFppfOver.initialObj B S hS)) :=
@@ -305,7 +307,7 @@ isomorphism above `T`. Then `I`, read as an open subspace of `J`, and `f` form a
 distinguished square on `J`. This is how the steps of the filtration of Stacks 07ST feed the
 induction of Stacks 08GP. -/
 theorem isElementaryDistinguishedSquare_of_reducedStratum
-    (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+    (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {F V : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (hF : IsAlgebraicSpace B S hS F)
     (hV : IsAlgebraicSpace B S hS V)
     (I J : Subfunctor F) (hI : IsOpenSubspace B S hS I) (hJ : IsOpenSubspace B S hS J)
@@ -314,7 +316,7 @@ theorem isElementaryDistinguishedSquare_of_reducedStratum
       Set.range (pointsMap B S hS J.toFunctor J.ι) \
       Set.range (pointsMap B S hS I.toFunctor I.ι))
     (hTred : HasEtaleLocalProperty B S hS T.toFunctor
-      (fun Y : Scheme.{u} => IsReduced Y))
+      (fun Y : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsReduced Y))
     (f : V ⟶ J.toFunctor) (hf : IsEtale B S hS f)
     (hpb : IsIso (pullback.fst T.ι f)) :
     IsElementaryDistinguishedSquare B S hS hJ.1
@@ -330,8 +332,8 @@ algebraic spaces étale over `X` which holds on the affine ones and is inherited
 elementary distinguished square with affine étale member holds on all of them. -/
 @[stacks 08GP "every quasi-compact quasi-separated étale object"]
 public theorem qcqs_induction_on
-    (B : BigFppfSite.{u}) (S : Scheme.{u})
-    (hS : B.Contains S) (hZ : B.Contains (⊤_ Scheme.{u}))
+    (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u})
+    (hS : B.Contains S) (hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u}))
     (X : AlgebraicSpaces B S hS)
     (P : (Y : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u) →
       (Y ⟶ X.obj) → Prop)
@@ -349,7 +351,7 @@ public theorem qcqs_induction_on
       IsAffineSpace B S hS V.obj.left.obj →
       P U.toFunctor (U.ι ≫ W.obj.hom.hom) →
       P V.obj.left.obj V.obj.hom.hom →
-      P (pullback U.ι f)
+      P (Limits.pullback U.ι f)
         (pullback.fst U.ι f ≫ U.ι ≫ W.obj.hom.hom) →
       P W.obj.left.obj W.obj.hom.hom) :
     ∀ Y : SpacesEtale B S hS X,
@@ -372,7 +374,7 @@ public theorem qcqs_induction_on
     rfl
   have hgopen : IsOpenImmersion B S hS g := by
     let Q := MorphismProperty.inverseImage
-      (@AlgebraicGeometry.IsOpenImmersion.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.IsOpenImmersion.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)
     let : Q.presheaf.RespectsIso := MorphismProperty.relative_respectsIso Q
     rw [← hgfac]
@@ -386,7 +388,7 @@ public theorem qcqs_induction_on
         (etale_of_openImmersion B S hS g hgopen) Y.property)
   have hVemptyAff : IsAffineSpace B S hS Vempty.obj.left.obj := by
     refine ⟨E, ?_, ⟨Iso.refl _⟩⟩
-    change IsAffine (∅ : Scheme.{u})
+    change AlgebraicGeometry.IsAffine (∅ : AlgebraicGeometry.Scheme.{u})
     infer_instance
   have hQVempty := propertyUpToIso_of_affine B S hS X P haff Vempty hVemptyAff
   have hQn : propertyUpToIso B S hS X P (U n).toFunctor
@@ -401,7 +403,7 @@ public theorem qcqs_induction_on
         (hdata ⟨p, hp⟩).2.2.2.2.2.1, (hdata ⟨p, hp⟩).2.2.2.2.2.2.1⟩
     · exact IsQuasiCompactSpace.of_iso B S hS
         (isQuasiCompactSpace_yonedaObj_of_compactSpace B S hS E
-          (show CompactSpace (∅ : Scheme.{u}) from inferInstance)) e.symm
+          (show CompactSpace (∅ : AlgebraicGeometry.Scheme.{u}) from inferInstance)) e.symm
   have hdesc (p : ℕ) (hp : p ≤ n) :
       propertyUpToIso B S hS X P (U p).toFunctor ((U p).ι ≫ Y.obj.hom.hom) := by
     induction hp using Nat.decreasingInduction with
@@ -449,8 +451,8 @@ inherited across an elementary distinguished square with affine étale member ho
 itself, taken with its identity morphism. -/
 @[stacks 08GP "the base space"]
 public theorem qcqs_induction_on_self
-    (B : BigFppfSite.{u}) (S : Scheme.{u})
-    (hS : B.Contains S) (hZ : B.Contains (⊤_ Scheme.{u}))
+    (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u})
+    (hS : B.Contains S) (hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u}))
     (X : AlgebraicSpaces B S hS)
     (hXqc : IsQuasiCompactSpace B S hS X.obj)
     (hXqs : IsAbsolutelyQuasiSeparated B S hS hZ X.obj)
@@ -470,7 +472,7 @@ public theorem qcqs_induction_on_self
       IsAffineSpace B S hS V.obj.left.obj →
       P U.toFunctor (U.ι ≫ W.obj.hom.hom) →
       P V.obj.left.obj V.obj.hom.hom →
-      P (pullback U.ι f)
+      P (Limits.pullback U.ι f)
         (pullback.fst U.ι f ≫ U.ι ≫ W.obj.hom.hom) →
       P W.obj.left.obj W.obj.hom.hom) :
     P X.obj (𝟙 X.obj) := by
@@ -486,8 +488,8 @@ the affine objects, and it is inherited across an elementary distinguished squar
 ambient object lies in `𝓑` and whose étale member is affine. -/
 @[stacks 08GQ]
 public theorem qcqs_induction_on_collection
-    (B : BigFppfSite.{u}) (S : Scheme.{u})
-    (hS : B.Contains S) (hZ : B.Contains (⊤_ Scheme.{u}))
+    (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u})
+    (hS : B.Contains S) (hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u}))
     (X : AlgebraicSpaces B S hS)
     (𝓑 P : (Y : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u) →
       (Y ⟶ X.obj) → Prop)
@@ -518,7 +520,7 @@ public theorem qcqs_induction_on_collection
       IsAffineSpace B S hS V.obj.left.obj →
       P U.toFunctor (U.ι ≫ W.obj.hom.hom) →
       P V.obj.left.obj V.obj.hom.hom →
-      P (pullback U.ι f)
+      P (Limits.pullback U.ι f)
         (pullback.fst U.ι f ≫ U.ι ≫ W.obj.hom.hom) →
       P W.obj.left.obj W.obj.hom.hom) :
     ∀ W : SpacesEtale B S hS X,
@@ -530,16 +532,16 @@ public theorem qcqs_induction_on_collection
   intro W' V U f hcomp hsq _hW'qc hW'qs hUqc hVaff hQU hQV hQpb hBW'
   have hVqc : IsQuasiCompactSpace B S hS V.obj.left.obj :=
     IsAffineSpace.isQuasiCompactSpace hVaff
-  have hpbqc : IsQuasiCompactSpace B S hS (pullback U.ι f) :=
+  have hpbqc : IsQuasiCompactSpace B S hS (Limits.pullback U.ι f) :=
     isQuasiCompactSpace_pullback B S hS hZ U.ι f hsq.isOpenSubspace.1
       W'.obj.left.property hUqc hVqc hW'qs
-  have hpbalg : IsAlgebraicSpace B S hS (pullback U.ι f) :=
+  have hpbalg : IsAlgebraicSpace B S hS (Limits.pullback U.ι f) :=
     isAlgebraicSpace_pullback B S hS U.ι f hsq.isOpenSubspace.1
       V.obj.left.property W'.obj.left.property
   have hpbopen : IsOpenImmersion B S hS (pullback.snd U.ι f) := by
     let Q : MorphismProperty (BigFppfOver B S hS) :=
       MorphismProperty.inverseImage
-        (@AlgebraicGeometry.IsOpenImmersion.{u} : MorphismProperty Scheme.{u})
+        (@AlgebraicGeometry.IsOpenImmersion.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
         (BigFppfOver.toScheme B S hS)
     let _ : Q.presheaf.IsStableUnderBaseChange :=
       MorphismProperty.relative_isStableUnderBaseChange Q
@@ -551,10 +553,10 @@ public theorem qcqs_induction_on_collection
         = (pullback.snd U.ι f ≫ f) ≫ W'.obj.hom.hom := by
           rw [← Category.assoc, pullback.condition]
       _ = pullback.snd U.ι f ≫ V.obj.hom.hom := by rw [Category.assoc, hcomp]
-  have hBpb : 𝓑 (pullback U.ι f)
+  have hBpb : 𝓑 (Limits.pullback U.ι f)
       (pullback.fst U.ι f ≫ U.ι ≫ W'.obj.hom.hom) := by
     rw [hpbmap]
-    exact hBopen V (pullback U.ι f) (pullback.snd U.ι f) (hBaff V hVaff)
+    exact hBopen V (Limits.pullback U.ι f) (pullback.snd U.ι f) (hBaff V hVaff)
       hpbalg hpbopen hpbqc
   exact hstep W' V U f hcomp hsq hBW' hUqc hVaff
     (hQU (hBopen W' U.toFunctor U.ι hBW' hsq.isOpenSubspace.1
@@ -564,3 +566,4 @@ public theorem qcqs_induction_on_collection
 end AlgebraicGeometry.Space
 
 end
+end Stacks

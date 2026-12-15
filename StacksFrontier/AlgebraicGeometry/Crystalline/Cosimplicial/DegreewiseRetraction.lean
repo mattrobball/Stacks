@@ -27,6 +27,7 @@ same map read through isomorphisms.
 * [Stacks Project, Proposition 60.21.3, Tag 07LG](https://stacks.math.columbia.edu/tag/07LG)
 -/
 
+namespace Stacks
 @[expose] public section
 
 universe u v u' v'
@@ -107,3 +108,4 @@ end DegreewiseRetraction
 end Crystalline
 
 end
+end Stacks

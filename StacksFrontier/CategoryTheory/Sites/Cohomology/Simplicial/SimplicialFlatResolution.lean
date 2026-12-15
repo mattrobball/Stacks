@@ -152,7 +152,7 @@ the generic `WEqualsLocallyBijective` instance), so that the abelian structures 
 elaborated form; use it by name only where a term is wanted. -/
 theorem simplicialProductTopology_hasSheafify :
     HasSheafify (projectionTopology C J) AddCommGrpCat.{u} :=
-  GrothendieckTopology.hasSheafify_addCommGrpCat_of_essentiallySmall.{u, u, u}
+  CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_of_essentiallySmall.{u, u, u}
     (projectionTopology C J)
 
 /-- For the topology on `Δ × C` inherited along the projection to `C`, a morphism of

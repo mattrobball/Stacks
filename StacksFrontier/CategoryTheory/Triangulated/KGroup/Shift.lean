@@ -28,9 +28,10 @@ here uses the octahedron axiom.
 * [Stacks Project, Tag 0FCN](https://stacks.math.columbia.edu/tag/0FCN)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Pretriangulated
+open _root_.CategoryTheory _root_.CategoryTheory.Pretriangulated
 open scoped ZeroObject
 
 universe v u
@@ -92,3 +93,4 @@ theorem surjective_of_forall_cls_mem_range {A : Type*} [AddCommGroup A] (φ : A 
 end CategoryTheory.Pretriangulated.K0
 
 end
+end Stacks

@@ -139,7 +139,7 @@ theorem range_union_range_of_range_comp
   exact ⟨j.base y, by simp⟩
 
 /-- The morphism `X₁' ∩ X₂' ⟶ X₁' ∩ X₂` of scheme-theoretic intersections. -/
-abbrev intersectionShrink : pullback i₁' (j ≫ i₂) ⟶ pullback i₁' i₂ :=
+abbrev intersectionShrink : Limits.pullback i₁' (j ≫ i₂) ⟶ Limits.pullback i₁' i₂ :=
   pullback.lift (pullback.fst i₁' (j ≫ i₂)) (pullback.snd i₁' (j ≫ i₂) ≫ j)
     (by rw [pullback.condition, Category.assoc])
 
@@ -155,10 +155,10 @@ variable {E₂ : DerivedCategory X₂.Modules} (hE₂ : HasDefinedChernClasses E
 omit [IsClosedImmersion j] in
 /-- `E₂|_{X₂'}` is perfect when `E₂` is. -/
 theorem isPerfect_shrink
-    (perfect : RingedSpace.IsPerfect.{u, u + 1} (X := X₂.toRingedSpace) E₂) :
-    RingedSpace.IsPerfect.{u, u + 1} (X := X₂'.toRingedSpace)
+    (perfect : AlgebraicGeometry.RingedSpace.IsPerfect.{u, u + 1} (X := X₂.toRingedSpace) E₂) :
+    AlgebraicGeometry.RingedSpace.IsPerfect.{u, u + 1} (X := X₂'.toRingedSpace)
       ((Cohomology.DerivedAdjunctionOnRingedSpaces.derivedPullback j.toLRSHom.toShHom).obj E₂) :=
-  RingedSpace.KFlatDerivedPullback.isPerfect_derivedPullback _ E₂ perfect
+  AlgebraicGeometry.RingedSpace.KFlatDerivedPullback.isPerfect_derivedPullback _ E₂ perfect
 
 omit [IsClosedImmersion i₁'] [IsClosedImmersion i₂] [IsClosedImmersion j] in
 /-- If `E₂|_{X₁' ∩ X₂}` is zero, so is the restriction of `E₂|_{X₂'}` to `X₁' ∩ X₂'`. -/
@@ -175,15 +175,15 @@ omit [IsClosedImmersion i₁'] [IsClosedImmersion i₂] [IsClosedImmersion j] in
 /-- If `E₂|_{X₁' ∩ X₂}` is finite locally free of rank `< p` in degree `0`, so is the
 restriction of `E₂|_{X₂'}` to `X₁' ∩ X₂'`. -/
 theorem exists_iso_single_shrink
-    (hres' : ∃ M : (pullback i₁' i₂).Modules, IsFiniteLocallyFreeOfRankLT M p ∧
+    (hres' : ∃ M : (Limits.pullback i₁' i₂).Modules, IsFiniteLocallyFreeOfRankLT M p ∧
       Nonempty ((Cohomology.DerivedAdjunctionOnRingedSpaces.derivedPullback
           (pullback.snd i₁' i₂).toLRSHom.toShHom).obj E₂ ≅
-        (DerivedCategory.singleFunctor (pullback i₁' i₂).Modules 0).obj M)) :
-    ∃ M : (pullback i₁' (j ≫ i₂)).Modules, IsFiniteLocallyFreeOfRankLT M p ∧
+        (DerivedCategory.singleFunctor (Limits.pullback i₁' i₂).Modules 0).obj M)) :
+    ∃ M : (Limits.pullback i₁' (j ≫ i₂)).Modules, IsFiniteLocallyFreeOfRankLT M p ∧
       Nonempty ((Cohomology.DerivedAdjunctionOnRingedSpaces.derivedPullback
           (pullback.snd i₁' (j ≫ i₂)).toLRSHom.toShHom).obj
           ((Cohomology.DerivedAdjunctionOnRingedSpaces.derivedPullback j.toLRSHom.toShHom).obj
-            E₂) ≅ (DerivedCategory.singleFunctor (pullback i₁' (j ≫ i₂)).Modules 0).obj M) :=
+            E₂) ≅ (DerivedCategory.singleFunctor (Limits.pullback i₁' (j ≫ i₂)).Modules 0).obj M) :=
   exists_iso_single_derivedPullback_of_comp_eq _ _ _ _
     (snd_comp_eq_intersectionShrink_comp_snd i₁' i₂ j) E₂ hres'
 
@@ -201,7 +201,7 @@ where `P'_p(E₂|_{X₂'}) ∈ A^p(X₂' ⟶ X)` is the class of Stacks 0F9H for
 zero"]
 theorem canonicalBivariantProperPushforward_localizedPowerSumOfClosedCover
     (hcover : Set.range i₁.base ∪ Set.range i₂.base = Set.univ)
-    (perfect : RingedSpace.IsPerfect.{u, u + 1} (X := X₂.toRingedSpace) E₂)
+    (perfect : AlgebraicGeometry.RingedSpace.IsPerfect.{u, u + 1} (X := X₂.toRingedSpace) E₂)
     (hzero : IsZero ((Cohomology.DerivedAdjunctionOnRingedSpaces.derivedPullback
       (pullback.snd i₁ i₂).toLRSHom.toShHom).obj E₂))
     (_hX₁ : ∃ ι : X₁ ⟶ X₁', ι ≫ i₁' = i₁)
@@ -253,17 +253,17 @@ where `c'_p(E₂|_{X₂'}) ∈ A^p(X₂' ⟶ X)` is the class of Stacks 0F9H for
 finite locally free of rank < p in degree 0"]
 theorem canonicalBivariantProperPushforward_localizedChernClassOfClosedCover
     (hcover : Set.range i₁.base ∪ Set.range i₂.base = Set.univ)
-    (_perfect : RingedSpace.IsPerfect.{u, u + 1} (X := X₂.toRingedSpace) E₂)
-    (hres : ∃ M : (pullback i₁ i₂).Modules, IsFiniteLocallyFreeOfRankLT M p ∧
+    (_perfect : AlgebraicGeometry.RingedSpace.IsPerfect.{u, u + 1} (X := X₂.toRingedSpace) E₂)
+    (hres : ∃ M : (Limits.pullback i₁ i₂).Modules, IsFiniteLocallyFreeOfRankLT M p ∧
       Nonempty ((Cohomology.DerivedAdjunctionOnRingedSpaces.derivedPullback
           (pullback.snd i₁ i₂).toLRSHom.toShHom).obj E₂ ≅
-        (DerivedCategory.singleFunctor (pullback i₁ i₂).Modules 0).obj M))
+        (DerivedCategory.singleFunctor (Limits.pullback i₁ i₂).Modules 0).obj M))
     (_hX₁ : ∃ ι : X₁ ⟶ X₁', ι ≫ i₁' = i₁)
     (hcover' : Set.range i₁'.base ∪ Set.range (j ≫ i₂).base = Set.univ)
-    (hres' : ∃ M : (pullback i₁' i₂).Modules, IsFiniteLocallyFreeOfRankLT M p ∧
+    (hres' : ∃ M : (Limits.pullback i₁' i₂).Modules, IsFiniteLocallyFreeOfRankLT M p ∧
       Nonempty ((Cohomology.DerivedAdjunctionOnRingedSpaces.derivedPullback
           (pullback.snd i₁' i₂).toLRSHom.toShHom).obj E₂ ≅
-        (DerivedCategory.singleFunctor (pullback i₁' i₂).Modules 0).obj M)) :
+        (DerivedCategory.singleFunctor (Limits.pullback i₁' i₂).Modules 0).obj M)) :
     canonicalBivariantProperPushforward C ((j ≫ i₂) ≫ sX) (i₂ ≫ sX) sX j i₂
         (Category.assoc j i₂ sX).symm rfl (p : ℤ)
         (localizedChernClassOfClosedCover C sX i₁' (j ≫ i₂) hcover'

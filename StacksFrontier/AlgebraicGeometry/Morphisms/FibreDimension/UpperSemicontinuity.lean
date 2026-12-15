@@ -35,25 +35,27 @@ source's statement follows, since a proper morphism has both of these properties
 * [Stacks Project, Tag 02FZ](https://stacks.math.columbia.edu/tag/02FZ)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory TopologicalSpace
+open CategoryTheory _root_.TopologicalSpace
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- For a universally closed morphism locally of finite type, the locus in the base where the
 fibre has dimension at most `n` is open: its complement is the image of the closed locus in the
 source where the fibre has local dimension more than `n`. -/
 @[ega "IV 13.1.5" "closedness of {y"]
-private lemma isOpen_setOf_fiberDimension_le {X Y : Scheme.{u}} (f : X ⟶ Y)
-    [UniversallyClosed f] [LocallyOfFiniteType f] (n : ℕ) :
-    IsOpen {y : Y | f.fiberDimension y ≤ (n : WithBot ℕ∞)} := by
+private lemma isOpen_setOf_fiberDimension_le {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y)
+    [AlgebraicGeometry.UniversallyClosed f] [AlgebraicGeometry.LocallyOfFiniteType f] (n : ℕ) :
+    IsOpen {y : Y | (AlgebraicGeometry.Scheme.Hom.fiberDimension f y) ≤ (n : WithBot ℕ∞)} := by
   let s : Set X :=
     {x | ¬ topologicalKrullDimAt (f.fiber (f x)) (f.asFiber x) ≤ (n : WithBot ℕ∞)}
   have hs : IsClosed s := (isOpen_setOf_fiberDimensionAt_le f n).isClosed_compl
-  have heq : {y : Y | ¬ f.fiberDimension y ≤ (n : WithBot ℕ∞)} = f '' s := by
+  have heq : {y : Y | ¬ (AlgebraicGeometry.Scheme.Hom.fiberDimension f y) ≤ (n : WithBot ℕ∞)} = f '' s := by
     ext y
     simp only [Set.mem_ofPred_eq, Set.mem_image, s, Scheme.Hom.fiberDimension_le_iff, not_forall]
     aesop
@@ -61,15 +63,15 @@ private lemma isOpen_setOf_fiberDimension_le {X Y : Scheme.{u}} (f : X ⟶ Y)
 
 /-- The locus where the fibre dimension is finite is the union of the loci where it is at most
 `n`, hence open. -/
-private lemma isOpen_setOf_fiberDimension_lt_top {X Y : Scheme.{u}} (f : X ⟶ Y)
-    [UniversallyClosed f] [LocallyOfFiniteType f] :
-    IsOpen (f.fiberDimension ⁻¹' Set.Iio (⊤ : WithBot ℕ∞)) := by
-  have heq : f.fiberDimension ⁻¹' Set.Iio (⊤ : WithBot ℕ∞) =
-      ⋃ n : ℕ, {y : Y | f.fiberDimension y ≤ (n : WithBot ℕ∞)} := by
+private lemma isOpen_setOf_fiberDimension_lt_top {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y)
+    [AlgebraicGeometry.UniversallyClosed f] [AlgebraicGeometry.LocallyOfFiniteType f] :
+    IsOpen ((AlgebraicGeometry.Scheme.Hom.fiberDimension f) ⁻¹' Set.Iio (⊤ : WithBot ℕ∞)) := by
+  have heq : (AlgebraicGeometry.Scheme.Hom.fiberDimension f) ⁻¹' Set.Iio (⊤ : WithBot ℕ∞) =
+      ⋃ n : ℕ, {y : Y | (AlgebraicGeometry.Scheme.Hom.fiberDimension f y) ≤ (n : WithBot ℕ∞)} := by
     ext y
     simp only [Set.mem_preimage, Set.mem_Iio, Set.mem_iUnion, Set.mem_ofPred_eq]
     refine ⟨fun hy ↦ ?_, fun ⟨n, hn⟩ ↦ hn.trans_lt (WithBot.coe_lt_coe.mpr (ENat.natCast_lt_top n))⟩
-    cases hd : f.fiberDimension y with
+    cases hd : (AlgebraicGeometry.Scheme.Hom.fiberDimension f y) with
     | bot => exact ⟨0, by simp⟩
     | coe d =>
       cases d with
@@ -79,18 +81,18 @@ private lemma isOpen_setOf_fiberDimension_lt_top {X Y : Scheme.{u}} (f : X ⟶ Y
   exact isOpen_iUnion fun n ↦ isOpen_setOf_fiberDimension_le f n
 
 /-- The locus where the fibre is empty is the complement of the image, hence open. -/
-private lemma isOpen_setOf_fiberDimension_lt_zero {X Y : Scheme.{u}} (f : X ⟶ Y)
-    [UniversallyClosed f] :
-    IsOpen (f.fiberDimension ⁻¹' Set.Iio (((0 : ℕ) : ℕ∞) : WithBot ℕ∞)) := by
+private lemma isOpen_setOf_fiberDimension_lt_zero {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y)
+    [AlgebraicGeometry.UniversallyClosed f] :
+    IsOpen ((AlgebraicGeometry.Scheme.Hom.fiberDimension f) ⁻¹' Set.Iio (((0 : ℕ) : ℕ∞) : WithBot ℕ∞)) := by
   have hne (y : Y) : Nonempty (f.fiber y) ↔ y ∈ Set.range f := by
     rw [(f.fiberHomeo y).nonempty_congr]
     simp only [Set.nonempty_coe_sort, Set.nonempty_def, Set.mem_preimage,
       Set.mem_singleton_iff, Set.mem_range]
-  have heq : f.fiberDimension ⁻¹' Set.Iio (((0 : ℕ) : ℕ∞) : WithBot ℕ∞) = (Set.range f)ᶜ := by
+  have heq : (AlgebraicGeometry.Scheme.Hom.fiberDimension f) ⁻¹' Set.Iio (((0 : ℕ) : ℕ∞) : WithBot ℕ∞) = (Set.range f)ᶜ := by
     ext y
     simp only [Set.mem_preimage, Set.mem_Iio, Set.mem_compl_iff]
     rw [ENat.natCast_zero, ← bot_eq_zero, WithBot.lt_coe_bot,
-      f.fiberDimension_eq_bot_iff_isEmpty]
+      (AlgebraicGeometry.Scheme.Hom.fiberDimension_eq_bot_iff_isEmpty f)]
     exact not_nonempty_iff.symm.trans (not_congr (hne y))
   rw [heq]
   exact f.isClosedMap.isClosed_range.isOpen_compl
@@ -99,9 +101,9 @@ private lemma isOpen_setOf_fiberDimension_lt_zero {X Y : Scheme.{u}} (f : X ⟶ 
 morphism of schemes locally of finite type is upper semicontinuous. In particular this holds for
 a proper morphism, which is the source's statement. -/
 @[stacks 0D4I, ega "IV 13.1.5" "universally closed"]
-public lemma upperSemicontinuous_fiberDimension {X Y : Scheme.{u}} (f : X ⟶ Y)
-    [UniversallyClosed f] [LocallyOfFiniteType f] :
-    UpperSemicontinuous f.fiberDimension := by
+public lemma upperSemicontinuous_fiberDimension {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y)
+    [AlgebraicGeometry.UniversallyClosed f] [AlgebraicGeometry.LocallyOfFiniteType f] :
+    UpperSemicontinuous (AlgebraicGeometry.Scheme.Hom.fiberDimension f) := by
   rw [upperSemicontinuous_iff_isOpen_preimage]
   intro b
   cases b with
@@ -115,8 +117,8 @@ public lemma upperSemicontinuous_fiberDimension {X Y : Scheme.{u}} (f : X ⟶ Y)
       cases n with
       | zero => exact isOpen_setOf_fiberDimension_lt_zero f
       | succ n =>
-        have heq : f.fiberDimension ⁻¹' Set.Iio ((((n + 1 : ℕ) : ℕ∞)) : WithBot ℕ∞) =
-            {y : Y | f.fiberDimension y ≤ (n : WithBot ℕ∞)} := by
+        have heq : (AlgebraicGeometry.Scheme.Hom.fiberDimension f) ⁻¹' Set.Iio ((((n + 1 : ℕ) : ℕ∞)) : WithBot ℕ∞) =
+            {y : Y | (AlgebraicGeometry.Scheme.Hom.fiberDimension f y) ≤ (n : WithBot ℕ∞)} := by
           ext y
           simp only [Set.mem_preimage, Set.mem_Iio, Set.mem_ofPred_eq]
           rw [show (((n + 1 : ℕ) : ℕ∞) : WithBot ℕ∞) = (n : WithBot ℕ∞) + 1 by norm_cast]
@@ -127,3 +129,4 @@ public lemma upperSemicontinuous_fiberDimension {X Y : Scheme.{u}} (f : X ⟶ Y)
 end AlgebraicGeometry
 
 end
+end Stacks

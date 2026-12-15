@@ -46,7 +46,7 @@ an open subscheme of that arrow scheme.
 @[expose] public section
 
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits
-open AlgebraicGeometry.Space
+open _root_.Stacks.AlgebraicGeometry.Space
 
 noncomputable section
 
@@ -54,12 +54,12 @@ universe u
 
 namespace Stacks.Groupoids.GroupoidScheme
 
-variable {S : Scheme.{u}} (G : GroupoidScheme S) (C : BigFppfSite.{u}) (hS : C.Contains S)
+variable {S : Scheme.{u}} (G : GroupoidScheme S) (C : AlgebraicGeometry.BigFppfSite.{u}) (hS : C.Contains S)
   (hU : C.Contains G.objects.left) (hR : C.Contains G.arrows.left)
-  (hP : C.Contains (pullback G.source G.target).left)
+  (hP : C.Contains (Limits.pullback G.source G.target).left)
   {X : Over S} (hX : C.Contains X.left) (p : X ⟶ G.objects)
-  (hA : C.Contains (pullback p G.target).left)
-  (hB : C.Contains (pullback G.source p).left)
+  (hA : C.Contains (Limits.pullback p G.target).left)
+  (hB : C.Contains (Limits.pullback G.source p).left)
   (hRA : C.Contains (AlgebraicGeometry.restrictionArrows G p).left)
 
 /-! ### The identity arrow of a realization -/
@@ -91,7 +91,7 @@ object scheme is the identity arrow of the pointwise groupoid there.
 The pointwise groupoid of a realization is produced by `Classical.choice`, so its identity arrow
 is opaque; it is recognised instead by having equal source and target and being idempotent, which
 is `Deformation.GroupoidInFunctors.identity_eq_of_idempotent`. -/
-theorem realization_identity_eq (T : (BigFppfOver C S hS)ᵒᵖ)
+theorem realization_identity_eq (T : (AlgebraicGeometry.BigFppfOver C S hS)ᵒᵖ)
     (y : (G.realization C hS hU hR hP).toGroupoidInFunctors.Evaluation T)
     (a : (G.realization C hS hU hR hP).arrows.obj.obj T)
     (hpt : yonedaSchemePointEquiv C hS hR T a =
@@ -127,24 +127,24 @@ def isoTransEqToHom {D : Type*} [Category D] {A B K : D} (i : A ≅ B) (h : B = 
 
 /-- The underlying presheaf of a transport along an equality of algebraic spaces is the transport
 along the corresponding equality of presheaves. -/
-theorem hom_eqToHom {A B : AlgebraicSpaces C S hS} (h : A = B) :
-    (eqToHom h).hom = eqToHom (congrArg (fun a : AlgebraicSpaces C S hS => a.obj) h) := by
+theorem hom_eqToHom {A B : AlgebraicGeometry.AlgebraicSpaces C S hS} (h : A = B) :
+    (eqToHom h).hom = eqToHom (congrArg (fun a : AlgebraicGeometry.AlgebraicSpaces C S hS => a.obj) h) := by
   subst h
   rfl
 
 /-- The arrow space of a realization of a restriction is the presheaf represented by the arrow
 scheme of the restriction. -/
 theorem restrictionArrowsObj_eq
-    (Rs : GroupoidInAlgebraicSpaces.Restriction (G.realization C hS hU hR hP)
+    (Rs : AlgebraicGeometry.GroupoidInAlgebraicSpaces.Restriction (G.realization C hS hU hR hP)
       (realizationMap G C hS hU hR hP hX p)) :
-    (GroupoidInAlgebraicSpaces.restrictionArrows (G.realization C hS hU hR hP)
+    (AlgebraicGeometry.GroupoidInAlgebraicSpaces.restrictionArrows (G.realization C hS hU hR hP)
         (realizationMap G C hS hU hR hP hX p)).obj = Rs.groupoid.arrows.obj :=
-  (congrArg (fun a : AlgebraicSpaces C S hS => a.obj) Rs.arrows_eq).symm
+  (congrArg (fun a : AlgebraicGeometry.AlgebraicSpaces C S hS => a.obj) Rs.arrows_eq).symm
 
 /-- The space represented by the arrow scheme of the restriction of a groupoid scheme is the
 arrow space of a realization of the restriction of its realization. -/
 def restrictionArrowsSpaceIso
-    (Rs : GroupoidInAlgebraicSpaces.Restriction (G.realization C hS hU hR hP)
+    (Rs : AlgebraicGeometry.GroupoidInAlgebraicSpaces.Restriction (G.realization C hS hU hR hP)
       (realizationMap G C hS hU hR hP hX p)) :
     yoneda.obj (schemeSiteObject C hS hRA) ≅ Rs.groupoid.arrows.obj :=
   isoTransEqToHom (restrictionArrowsRealizationIso G C hS hU hR hX p hA hB hRA)
@@ -153,7 +153,7 @@ def restrictionArrowsSpaceIso
 /-- The identification of arrow spaces is the realization isomorphism followed by the transport
 along the equality of arrow presheaves. -/
 theorem restrictionArrowsSpaceIso_hom
-    (Rs : GroupoidInAlgebraicSpaces.Restriction (G.realization C hS hU hR hP)
+    (Rs : AlgebraicGeometry.GroupoidInAlgebraicSpaces.Restriction (G.realization C hS hU hR hP)
       (realizationMap G C hS hU hR hP hX p)) :
     (restrictionArrowsSpaceIso G C hS hU hR hP hX p hA hB hRA Rs).hom =
       (restrictionArrowsRealizationIso G C hS hU hR hX p hA hB hRA).hom ≫
@@ -163,17 +163,17 @@ theorem restrictionArrowsSpaceIso_hom
 /-- The object space of a realization of a restriction is the presheaf represented by the scheme
 being restricted to. -/
 theorem restrictionObjectsObj_eq
-    (Rs : GroupoidInAlgebraicSpaces.Restriction (G.realization C hS hU hR hP)
+    (Rs : AlgebraicGeometry.GroupoidInAlgebraicSpaces.Restriction (G.realization C hS hU hR hP)
       (realizationMap G C hS hU hR hP hX p)) :
     Rs.groupoid.objects.obj = yoneda.obj (schemeSiteObject C hS hX) :=
-  congrArg (fun a : AlgebraicSpaces C S hS => a.obj) Rs.objects_eq
+  congrArg (fun a : AlgebraicGeometry.AlgebraicSpaces C S hS => a.obj) Rs.objects_eq
 
 /-- Composing the identification of arrow spaces with a morphism transported along the equality of
 arrow presheaves is the realization isomorphism followed by that morphism. -/
 theorem restrictionArrowsSpaceIso_hom_comp_eqToHom_symm_comp
-    (Rs : GroupoidInAlgebraicSpaces.Restriction (G.realization C hS hU hR hP)
+    (Rs : AlgebraicGeometry.GroupoidInAlgebraicSpaces.Restriction (G.realization C hS hU hR hP)
       (realizationMap G C hS hU hR hP hX p)) {Z}
-    (F : (GroupoidInAlgebraicSpaces.restrictionArrows (G.realization C hS hU hR hP)
+    (F : (AlgebraicGeometry.GroupoidInAlgebraicSpaces.restrictionArrows (G.realization C hS hU hR hP)
       (realizationMap G C hS hU hR hP hX p)).obj ⟶ Z) {g}
     (hF : (restrictionArrowsRealizationIso G C hS hU hR hX p hA hB hRA).hom ≫ F = g) :
     (restrictionArrowsSpaceIso G C hS hU hR hP hX p hA hB hRA Rs).hom ≫
@@ -185,7 +185,7 @@ theorem restrictionArrowsSpaceIso_hom_comp_eqToHom_symm_comp
 /-- The identification carries the morphism to the ambient arrow space to the Yoneda image of the
 projection of arrow schemes. -/
 theorem restrictionArrowsSpaceIso_hom_comp_mapArrows
-    (Rs : GroupoidInAlgebraicSpaces.Restriction (G.realization C hS hU hR hP)
+    (Rs : AlgebraicGeometry.GroupoidInAlgebraicSpaces.Restriction (G.realization C hS hU hR hP)
       (realizationMap G C hS hU hR hP hX p)) :
     (restrictionArrowsSpaceIso G C hS hU hR hP hX p hA hB hRA Rs).hom ≫
         Rs.hom.toGroupoidHom.mapArrows =
@@ -193,11 +193,11 @@ theorem restrictionArrowsSpaceIso_hom_comp_mapArrows
         (AlgebraicGeometry.restrictionArrowsToArrows G p)) := by
   have harr : Rs.hom.toGroupoidHom.mapArrows =
       eqToHom (restrictionArrowsObj_eq G C hS hU hR hP hX p Rs).symm ≫
-        (GroupoidInAlgebraicSpaces.restrictionArrowsToArrows (G.realization C hS hU hR hP)
+        (AlgebraicGeometry.GroupoidInAlgebraicSpaces.restrictionArrowsToArrows (G.realization C hS hU hR hP)
           (realizationMap G C hS hU hR hP hX p)).hom := by
     refine Rs.mapArrows_eq.trans ?_
     change (eqToHom Rs.arrows_eq).hom ≫
-      (GroupoidInAlgebraicSpaces.restrictionArrowsToArrows (G.realization C hS hU hR hP)
+      (AlgebraicGeometry.GroupoidInAlgebraicSpaces.restrictionArrowsToArrows (G.realization C hS hU hR hP)
         (realizationMap G C hS hU hR hP hX p)).hom = _
     rw [hom_eqToHom]
   rw [harr]
@@ -207,7 +207,7 @@ theorem restrictionArrowsSpaceIso_hom_comp_mapArrows
 /-- The identification carries the source to the Yoneda image of the source of the restriction of
 the groupoid scheme. -/
 theorem restrictionArrowsSpaceIso_hom_comp_source
-    (Rs : GroupoidInAlgebraicSpaces.Restriction (G.realization C hS hU hR hP)
+    (Rs : AlgebraicGeometry.GroupoidInAlgebraicSpaces.Restriction (G.realization C hS hU hR hP)
       (realizationMap G C hS hU hR hP hX p)) :
     (restrictionArrowsSpaceIso G C hS hU hR hP hX p hA hB hRA Rs).hom ≫
         Rs.groupoid.source.hom =
@@ -215,13 +215,13 @@ theorem restrictionArrowsSpaceIso_hom_comp_source
         eqToHom (restrictionObjectsObj_eq G C hS hU hR hP hX p Rs).symm := by
   have hsrc : Rs.groupoid.source.hom =
       eqToHom (restrictionArrowsObj_eq G C hS hU hR hP hX p Rs).symm ≫
-        ((GroupoidInAlgebraicSpaces.restrictionSource (G.realization C hS hU hR hP)
+        ((AlgebraicGeometry.GroupoidInAlgebraicSpaces.restrictionSource (G.realization C hS hU hR hP)
             (realizationMap G C hS hU hR hP hX p)).hom ≫
           eqToHom (restrictionObjectsObj_eq G C hS hU hR hP hX p Rs).symm) := by
     refine (congrArg (fun f : Rs.groupoid.arrows ⟶ Rs.groupoid.objects => f.hom)
       Rs.source_eq).trans ?_
     change (eqToHom Rs.arrows_eq).hom ≫
-      (GroupoidInAlgebraicSpaces.restrictionSource (G.realization C hS hU hR hP)
+      (AlgebraicGeometry.GroupoidInAlgebraicSpaces.restrictionSource (G.realization C hS hU hR hP)
         (realizationMap G C hS hU hR hP hX p)).hom ≫
         (eqToHom Rs.objects_eq.symm).hom = _
     rw [hom_eqToHom, hom_eqToHom]
@@ -233,7 +233,7 @@ theorem restrictionArrowsSpaceIso_hom_comp_source
 /-- The identification carries the target to the Yoneda image of the target of the restriction of
 the groupoid scheme. -/
 theorem restrictionArrowsSpaceIso_hom_comp_target
-    (Rs : GroupoidInAlgebraicSpaces.Restriction (G.realization C hS hU hR hP)
+    (Rs : AlgebraicGeometry.GroupoidInAlgebraicSpaces.Restriction (G.realization C hS hU hR hP)
       (realizationMap G C hS hU hR hP hX p)) :
     (restrictionArrowsSpaceIso G C hS hU hR hP hX p hA hB hRA Rs).hom ≫
         Rs.groupoid.target.hom =
@@ -241,13 +241,13 @@ theorem restrictionArrowsSpaceIso_hom_comp_target
         eqToHom (restrictionObjectsObj_eq G C hS hU hR hP hX p Rs).symm := by
   have htgt : Rs.groupoid.target.hom =
       eqToHom (restrictionArrowsObj_eq G C hS hU hR hP hX p Rs).symm ≫
-        ((GroupoidInAlgebraicSpaces.restrictionTarget (G.realization C hS hU hR hP)
+        ((AlgebraicGeometry.GroupoidInAlgebraicSpaces.restrictionTarget (G.realization C hS hU hR hP)
             (realizationMap G C hS hU hR hP hX p)).hom ≫
           eqToHom (restrictionObjectsObj_eq G C hS hU hR hP hX p Rs).symm) := by
     refine (congrArg (fun f : Rs.groupoid.arrows ⟶ Rs.groupoid.objects => f.hom)
       Rs.target_eq).trans ?_
     change (eqToHom Rs.arrows_eq).hom ≫
-      (GroupoidInAlgebraicSpaces.restrictionTarget (G.realization C hS hU hR hP)
+      (AlgebraicGeometry.GroupoidInAlgebraicSpaces.restrictionTarget (G.realization C hS hU hR hP)
         (realizationMap G C hS hU hR hP hX p)).hom ≫
         (eqToHom Rs.objects_eq.symm).hom = _
     rw [hom_eqToHom, hom_eqToHom]
@@ -259,7 +259,7 @@ theorem restrictionArrowsSpaceIso_hom_comp_target
 /-- The object identification carries the morphism to the ambient object space to the Yoneda
 image of the restricting morphism. -/
 theorem restrictionObjectsObj_eq_symm_comp_mapObjects
-    (Rs : GroupoidInAlgebraicSpaces.Restriction (G.realization C hS hU hR hP)
+    (Rs : AlgebraicGeometry.GroupoidInAlgebraicSpaces.Restriction (G.realization C hS hU hR hP)
       (realizationMap G C hS hU hR hP hX p)) :
     eqToHom (restrictionObjectsObj_eq G C hS hU hR hP hX p Rs).symm ≫
         Rs.hom.toGroupoidHom.mapObjects =
@@ -279,9 +279,9 @@ theorem restrictionObjectsObj_eq_symm_comp_mapObjects
   refine (congrArg (fun k => k ≫ yoneda.map (schemeSiteMap C hS hX hU p)) hcancel).trans ?_
   exact Category.id_comp _
 
-variable (Rs : GroupoidInAlgebraicSpaces.Restriction (G.realization C hS hU hR hP)
+variable (Rs : AlgebraicGeometry.GroupoidInAlgebraicSpaces.Restriction (G.realization C hS hU hR hP)
     (realizationMap G C hS hU hR hP hX p))
-  (P : GroupoidInAlgebraicSpaces.OpenFiniteSubgroupoid Rs.groupoid)
+  (P : AlgebraicGeometry.GroupoidInAlgebraicSpaces.OpenFiniteSubgroupoid Rs.groupoid)
 
 /-- The arrows of an open finite subgroupoid of a realized restriction, read as an open subspace
 of the space represented by the arrow scheme of the restriction of the groupoid scheme. -/
@@ -292,7 +292,7 @@ def splittingSubfunctor : Subfunctor (yoneda.obj (schemeSiteObject C hS hRA)) :=
 theorem isOpenSubspace_splittingSubfunctor :
     IsOpenSubspace C S hS (splittingSubfunctor G C hS hU hR hP hX p hA hB hRA Rs P) :=
   isOpenSubspace_preimage C S hS _ _ Rs.groupoid.arrows.property
-    (isAlgebraicSpace_yoneda C S hS _) P.arrows_open
+    (AlgebraicGeometry.isAlgebraicSpace_yoneda C S hS _) P.arrows_open
 
 /-- **The open of the arrow scheme cut out by a splitting.** -/
 def splittingOpens : (AlgebraicGeometry.restrictionArrows G p).left.Opens :=
@@ -304,7 +304,7 @@ def splittingOpens : (AlgebraicGeometry.restrictionArrows G p).left.Opens :=
 restriction lies in that open exactly when the corresponding point of the arrow space lies in the
 arrows of the subgroupoid. -/
 theorem mem_splittingOpens_iff
-    (x : Space.points C S hS (yoneda.obj (schemeSiteObject C hS hRA))) :
+    (x : AlgebraicGeometry.Space.points C S hS (yoneda.obj (schemeSiteObject C hS hRA))) :
     pointsToScheme C S hS (schemeSiteObject C hS hRA) x ∈
         splittingOpens G C hS hU hR hP hX p hA hB hRA Rs P ↔
       pointsMap C S hS (yoneda.obj (schemeSiteObject C hS hRA))
@@ -318,15 +318,15 @@ theorem mem_splittingOpens_iff
 
 /-- Transporting a point of a scheme of the site to a point of the space it represents and back
 again returns the point. -/
-theorem pointsToScheme_pointsEquivScheme_symm (V : BigFppfOver C S hS)
-    (r : (BigFppfOver.toScheme C S hS).obj V) :
+theorem pointsToScheme_pointsEquivScheme_symm (V : AlgebraicGeometry.BigFppfOver C S hS)
+    (r : (AlgebraicGeometry.BigFppfOver.toScheme C S hS).obj V) :
     pointsToScheme C S hS V ((pointsEquivScheme C S hS V).symm r) = r :=
   (pointsEquivScheme C S hS V).apply_symm_apply r
 
 /-- `Stacks.Groupoids.GroupoidScheme.mem_splittingOpens_iff` read at a point of the arrow scheme
 presented as the scheme point of a point of the arrow space. -/
 theorem mem_splittingOpens_iff_of_eq
-    {x : Space.points C S hS (yoneda.obj (schemeSiteObject C hS hRA))}
+    {x : AlgebraicGeometry.Space.points C S hS (yoneda.obj (schemeSiteObject C hS hRA))}
     {r : (AlgebraicGeometry.restrictionArrows G p).left}
     (hr : pointsToScheme C S hS (schemeSiteObject C hS hRA) x = r) :
     r ∈ splittingOpens G C hS hU hR hP hX p hA hB hRA Rs P ↔
@@ -355,7 +355,7 @@ def splittingIdentityHom : yoneda.obj (schemeSiteObject C hS hX) ⟶ Rs.groupoid
 point itself, once the corresponding structure map of the restriction of the groupoid scheme
 retracts the identity arrow. -/
 private theorem splittingIdentityHom_comp_eq_eqToHom
-    (Rs : GroupoidInAlgebraicSpaces.Restriction (G.realization C hS hU hR hP)
+    (Rs : AlgebraicGeometry.GroupoidInAlgebraicSpaces.Restriction (G.realization C hS hU hR hP)
       (realizationMap G C hS hU hR hP hX p))
     (f : (AlgebraicGeometry.restrictionArrows G p) ⟶ X) (hf : restrictionIdentity G p ≫ f = 𝟙 X)
     (k : Rs.groupoid.arrows.obj ⟶ Rs.groupoid.objects.obj)
@@ -404,7 +404,7 @@ theorem splittingIdentityHom_comp_mapArrows :
     (restrictionArrowsSpaceIso_hom_comp_mapArrows G C hS hU hR hP hX p hA hB hRA Rs)).trans hcomp
 
 /-- **The de-realized identity arrow is the identity arrow of the realized restriction.** -/
-theorem splittingIdentityHom_app_eq (T : (BigFppfOver C S hS)ᵒᵖ)
+theorem splittingIdentityHom_app_eq (T : (AlgebraicGeometry.BigFppfOver C S hS)ᵒᵖ)
     (y : (yoneda.obj (schemeSiteObject C hS hX)).obj T) :
     Rs.groupoid.toGroupoidInFunctors.identity T
         ((eqToHom (restrictionObjectsObj_eq G C hS hU hR hP hX p Rs).symm).app T y) =
@@ -417,7 +417,7 @@ theorem splittingIdentityHom_app_eq (T : (BigFppfOver C S hS)ᵒᵖ)
     (splittingIdentityHom_comp_mapArrows G C hS hU hR hP hX p hA hB hRA Rs) T)
   have hobj := congrArg (fun k => k y) (NatTrans.congr_app
     (restrictionObjectsObj_eq_symm_comp_mapObjects G C hS hU hR hP hX p Rs) T)
-  refine GroupoidInAlgebraicSpaces.restriction_identity_eq (G.realization C hS hU hR hP) Rs T
+  refine AlgebraicGeometry.GroupoidInAlgebraicSpaces.restriction_identity_eq (G.realization C hS hU hR hP) Rs T
     ((eqToHom (restrictionObjectsObj_eq G C hS hU hR hP hX p Rs).symm).app T y)
     ((splittingIdentityHom G C hS hU hR hP hX p hA hB hRA Rs).app T y) hsrc htgt ?_
   refine Eq.symm (realization_identity_eq G C hS hU hR hP T _ _ ?_)
@@ -431,14 +431,14 @@ theorem splittingIdentityHom_app_eq (T : (BigFppfOver C S hS)ᵒᵖ)
 /-- The point of the arrow space carried by the de-realized identity arrow is the identity arrow
 at the point of the object space. -/
 theorem pointsMap_splittingIdentityHom
-    (w : Space.points C S hS (yoneda.obj (schemeSiteObject C hS hX))) :
+    (w : AlgebraicGeometry.Space.points C S hS (yoneda.obj (schemeSiteObject C hS hX))) :
     pointsMap C S hS (yoneda.obj (schemeSiteObject C hS hX))
         (splittingIdentityHom G C hS hU hR hP hX p hA hB hRA Rs) w =
-      GroupoidInAlgebraicSpaces.identityOnPoints Rs.groupoid
+      AlgebraicGeometry.GroupoidInAlgebraicSpaces.identityOnPoints Rs.groupoid
         (pointsMap C S hS (yoneda.obj (schemeSiteObject C hS hX))
           (eqToHom (restrictionObjectsObj_eq G C hS hU hR hP hX p Rs).symm) w) := by
   induction w using Quot.ind with | _ q =>
-  refine congrArg (fun v => Space.FieldValuedPoint.class C S hS Rs.groupoid.arrows.obj
+  refine congrArg (fun v => FieldValuedPoint.«class» C S hS Rs.groupoid.arrows.obj
     { carrier := q.carrier, field := q.field, contained := q.contained, toBase := q.toBase,
       value := v }) ?_
   exact (splittingIdentityHom_app_eq G C hS hU hR hP hX p hA hB hRA Rs
@@ -473,7 +473,7 @@ theorem mem_splittingOpens_restrictionIdentity (z : X.left) :
     rw [hsplit, pointsMap_comp]
     rfl
   rw [hcomp, pointsMap_splittingIdentityHom]
-  exact GroupoidInAlgebraicSpaces.contains_identityOnPoints_of_openFiniteSubgroupoid
+  exact AlgebraicGeometry.GroupoidInAlgebraicSpaces.contains_identityOnPoints_of_openFiniteSubgroupoid
     Rs.groupoid P _
 
 end Stacks.Groupoids.GroupoidScheme

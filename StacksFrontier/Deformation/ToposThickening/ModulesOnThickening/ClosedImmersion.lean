@@ -51,10 +51,11 @@ topoi share their section universe, which `AlgebraicGeometry.ClosedRingedImmersi
 * [Stacks Project, Tag 08MP](https://stacks.math.columbia.edu/tag/08MP)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
-open AlgebraicGeometry (RingedSite RingedToposHom ClosedRingedImmersion)
+open _root_.CategoryTheory CategoryTheory.Limits
+open _root_.Stacks.AlgebraicGeometry (RingedSite RingedToposHom ClosedRingedImmersion)
 
 universe v u v' u' w
 
@@ -69,7 +70,7 @@ variable {C : Type u} [Category.{v} C] (J : GrothendieckTopology C)
 /-- The empty-sieve sheaf is a subsheaf of the terminal sheaf: its sections form a
 subsingleton. -/
 lemma mono_terminal_from_emptySheaf :
-    Mono (terminal.from (emptySheaf.{u, v, w} J)) := by
+    Mono (terminal.from (CategoryTheory.emptySheaf.{u, v, w} J)) := by
   apply (sheafToPresheaf J (Type w)).mono_of_mono_map
   rw [NatTrans.mono_iff_mono_app]
   intro U
@@ -84,8 +85,8 @@ lemma mono_terminal_from_emptySheaf :
 covering sieve every sheaf has exactly one section, and elsewhere the empty-sieve sheaf has
 none, so the projection off it is bijective on sections. -/
 lemma isIso_prod_fst_emptySheaf (G : Sheaf J (Type w)) :
-    IsIso (Limits.prod.fst : emptySheaf.{u, v, w} J ⨯ G ⟶ emptySheaf J) := by
-  let E := emptySheaf.{u, v, w} J
+    IsIso (Limits.prod.fst : CategoryTheory.emptySheaf.{u, v, w} J ⨯ G ⟶ CategoryTheory.emptySheaf J) := by
+  let E := CategoryTheory.emptySheaf.{u, v, w} J
   let F : Sheaf J (Type w) ⥤ (Cᵒᵖ ⥤ Type w) := sheafToPresheaf J (Type w)
   let p : E ⨯ G ⟶ E := Limits.prod.fst
   have hp : ∀ U, IsIso ((F.map p).app U) := by
@@ -146,7 +147,7 @@ lemma FirstOrderThickening.isClosedImmersion {i : RingedToposHom X Y}
     MorphismOfTopoi.IsClosedImmersion i.toToposHom := by
   have : i.toToposHom.pushforward.IsEquivalence := hi.equiv
   refine ⟨⟨Functor.IsEquivalence.full, Functor.IsEquivalence.faithful⟩, ?_⟩
-  refine ⟨emptySheaf.{u', v', w} Y.J, mono_terminal_from_emptySheaf Y.J, ?_⟩
+  refine ⟨CategoryTheory.emptySheaf.{u', v', w} Y.J, mono_terminal_from_emptySheaf Y.J, ?_⟩
   ext G
   exact ⟨fun _ => Functor.EssSurj.mem_essImage i.toToposHom.pushforward G,
     fun _ => isIso_prod_fst_emptySheaf Y.J G⟩
@@ -175,3 +176,4 @@ noncomputable def FirstOrderThickening.closedRingedImmersion {i : RingedToposHom
 end Deformation.ToposThickening
 
 end
+end Stacks

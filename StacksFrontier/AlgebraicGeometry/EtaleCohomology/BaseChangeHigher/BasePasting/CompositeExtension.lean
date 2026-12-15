@@ -23,7 +23,7 @@ universe u
 
 namespace Stacks.EtaleCohomology
 
-open AlgebraicGeometry AlgebraicGeometry.Scheme
+open _root_.AlgebraicGeometry _root_.AlgebraicGeometry.Scheme
 open Stacks.Cohomology.BaseChange
 
 attribute [local instance] HasDerivedCategory.standard
@@ -348,11 +348,11 @@ public theorem smallEtaleDerivedBaseChangeAb_comp_fac (f' : X' ⟶ S) (f'' : X''
             Functor.whiskerRight (smallEtaleDerivedPullbackCompIso e e'').inv
               (smallEtalePushforwardAb h'').rightDerivedFunctorPlus =
       Functor.whiskerLeft (smallEtalePushforwardAb g).rightDerivedFunctorPlus
-          (Functor.rightDerivedFunctorPlusNatIso
+          (CategoryTheory.Functor.rightDerivedFunctorPlusNatIso
             (smallEtalePullbackAbTowerCompIso f'' f')).hom ≫
         smallEtaleDerivedBaseChangeAb (f'' ≫ f') g h'' (e'' ≫ e) w'' ≫
           Functor.whiskerRight
-            (Functor.rightDerivedFunctorPlusNatIso
+            (CategoryTheory.Functor.rightDerivedFunctorPlusNatIso
               (smallEtalePullbackAbTowerCompIso e'' e)).inv
             (smallEtalePushforwardAb h'').rightDerivedFunctorPlus := by
   have htr := derived_transport (smallEtalePushforwardAb g) (smallEtalePushforwardAb h'')
@@ -365,7 +365,7 @@ public theorem smallEtaleDerivedBaseChangeAb_comp_fac (f' : X' ⟶ S) (f'' : X''
 /-- The forward composition isomorphism of the derived inverse images, written out. -/
 public lemma smallEtaleDerivedPullbackComp_hom (f'' : X'' ⟶ X') (f' : X' ⟶ S) :
     (smallEtaleDerivedPullbackComp f'' f').hom =
-      (Functor.rightDerivedFunctorPlusNatIso
+      (CategoryTheory.Functor.rightDerivedFunctorPlusNatIso
           (smallEtalePullbackAbTowerCompIso f'' f')).inv ≫
         (smallEtaleDerivedPullbackCompIso f' f'').hom := rfl
 
@@ -373,7 +373,7 @@ public lemma smallEtaleDerivedPullbackComp_hom (f'' : X'' ⟶ X') (f' : X' ⟶ S
 public lemma smallEtaleDerivedPullbackComp_inv (f'' : X'' ⟶ X') (f' : X' ⟶ S) :
     (smallEtaleDerivedPullbackComp f'' f').inv =
       (smallEtaleDerivedPullbackCompIso f' f'').inv ≫
-        (Functor.rightDerivedFunctorPlusNatIso
+        (CategoryTheory.Functor.rightDerivedFunctorPlusNatIso
           (smallEtalePullbackAbTowerCompIso f'' f')).hom := rfl
 
 /-- **Base functoriality of the bounded below derived étale base change comparison.**  For a
@@ -397,9 +397,9 @@ public theorem smallEtaleDerivedBaseChangeAb_comp (f' : X' ⟶ S) (f'' : X'' ⟶
               (smallEtalePushforwardAb h'').rightDerivedFunctorPlus := by
   have hsolve := cancelIsos
     (Functor.isoWhiskerLeft (smallEtalePushforwardAb g).rightDerivedFunctorPlus
-      (Functor.rightDerivedFunctorPlusNatIso (smallEtalePullbackAbTowerCompIso f'' f')))
+      (CategoryTheory.Functor.rightDerivedFunctorPlusNatIso (smallEtalePullbackAbTowerCompIso f'' f')))
     (Functor.isoWhiskerRight
-      (Functor.rightDerivedFunctorPlusNatIso (smallEtalePullbackAbTowerCompIso e'' e))
+      (CategoryTheory.Functor.rightDerivedFunctorPlusNatIso (smallEtalePullbackAbTowerCompIso e'' e))
       (smallEtalePushforwardAb h'').rightDerivedFunctorPlus) _ _
     (smallEtaleDerivedBaseChangeAb_comp_fac f' f'' g h e h'' e'' w w' w'')
   rw [hsolve, smallEtaleDerivedPullbackComp_hom, smallEtaleDerivedPullbackComp_inv]

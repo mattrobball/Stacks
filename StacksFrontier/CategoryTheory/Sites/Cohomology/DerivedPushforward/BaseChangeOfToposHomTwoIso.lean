@@ -64,7 +64,7 @@ namespace AlgebraicGeometry.RingedToposHom.TwoIso
 
 universe v₁ u₁ w₁ v₂ u₂ w₂
 
-variable {A : RingedSite.{u₁, v₁, w₁}} {B : RingedSite.{u₂, v₂, w₂}}
+variable {A : Stacks.AlgebraicGeometry.RingedSite.{u₁, v₁, w₁}} {B : Stacks.AlgebraicGeometry.RingedSite.{u₂, v₂, w₂}}
   [A.J.HasSheafCompose (forget RingCat.{w₁})]
   [B.J.HasSheafCompose (forget RingCat.{w₂})]
   [A.J.HasSheafCompose (forget₂ CommRingCat.{w₁} RingCat.{w₁})]
@@ -72,17 +72,17 @@ variable {A : RingedSite.{u₁, v₁, w₁}} {B : RingedSite.{u₂, v₂, w₂}}
 
 /-- The 2-isomorphism between equal morphisms of ringed topoi: the identity, after substituting
 the equality. -/
-def ofEq {f g : RingedToposHom A B} (h : f = g) : TwoIso f g := by
+def _root_.Stacks.AlgebraicGeometry.RingedToposHom.TwoIso.ofEq {f g : Stacks.AlgebraicGeometry.RingedToposHom A B} (h : f = g) : Stacks.AlgebraicGeometry.RingedToposHom.TwoIso f g := by
   subst h
-  exact refl f
+  exact Stacks.AlgebraicGeometry.RingedToposHom.TwoIso.refl f
 
 /-- The 2-isomorphism of a reflexivity proof is the identity 2-isomorphism. -/
 @[simp]
-theorem ofEq_rfl (f : RingedToposHom A B) : ofEq (rfl : f = f) = refl f := rfl
+theorem _root_.Stacks.AlgebraicGeometry.RingedToposHom.TwoIso.ofEq_rfl (f : Stacks.AlgebraicGeometry.RingedToposHom A B) : Stacks.AlgebraicGeometry.RingedToposHom.TwoIso.ofEq (rfl : f = f) = Stacks.AlgebraicGeometry.RingedToposHom.TwoIso.refl f := rfl
 
 /-- The inverse of the 2-isomorphism of an equality is the 2-isomorphism of the reversed
 equality. -/
-theorem symm_ofEq {f g : RingedToposHom A B} (h : f = g) : (ofEq h).symm = ofEq h.symm := by
+theorem _root_.Stacks.AlgebraicGeometry.RingedToposHom.TwoIso.symm_ofEq {f g : Stacks.AlgebraicGeometry.RingedToposHom A B} (h : f = g) : (Stacks.AlgebraicGeometry.RingedToposHom.TwoIso.ofEq h).symm = Stacks.AlgebraicGeometry.RingedToposHom.TwoIso.ofEq h.symm := by
   subst h
   rfl
 
@@ -92,8 +92,8 @@ variable [A.J.HasSheafCompose (forget AddCommGrpCat.{w₁})]
 /-- The identity 2-isomorphism induces the identity of the direct images of sheaves of
 modules. -/
 @[simp]
-theorem pushforwardModulesIso_refl (f : RingedToposHom A B) :
-    (refl f).pushforwardModulesIso = Iso.refl (pushforwardModules f) := by
+theorem _root_.Stacks.AlgebraicGeometry.RingedToposHom.TwoIso.pushforwardModulesIso_refl (f : Stacks.AlgebraicGeometry.RingedToposHom A B) :
+    (Stacks.AlgebraicGeometry.RingedToposHom.TwoIso.refl f).pushforwardModulesIso = Iso.refl (Stacks.AlgebraicGeometry.RingedToposHom.pushforwardModules f) := by
   refine Iso.ext (NatTrans.ext (funext fun F ↦ ?_))
   apply Stacks.Sheaves.RingedToposModules.hom_ext_moduleSheafFunctor
   rw [Iso.refl_hom, NatTrans.id_app, CategoryTheory.Functor.map_id]
@@ -104,12 +104,12 @@ variable [HasWeakSheafify A.J AddCommGrpCat.{w₁}]
 
 /-- The identity 2-isomorphism induces the identity of the pullbacks of sheaves of modules. -/
 @[simp]
-theorem pullbackModulesIso_refl (f : RingedToposHom A B) :
-    (refl f).pullbackModulesIso = Iso.refl f.toModulesHom.pullbackModules := by
+theorem _root_.Stacks.AlgebraicGeometry.RingedToposHom.TwoIso.pullbackModulesIso_refl (f : Stacks.AlgebraicGeometry.RingedToposHom A B) :
+    (Stacks.AlgebraicGeometry.RingedToposHom.TwoIso.refl f).pullbackModulesIso = Iso.refl f.toModulesHom.pullbackModules := by
   ext1
-  rw [pullbackModulesIso, pushforwardModulesIso_refl]
-  have : (pullbackAdjPushforwardModules f).ofNatIsoRight (Iso.refl _) =
-      pullbackAdjPushforwardModules f := by
+  rw [Stacks.AlgebraicGeometry.RingedToposHom.TwoIso.pullbackModulesIso, Stacks.AlgebraicGeometry.RingedToposHom.TwoIso.pushforwardModulesIso_refl]
+  have : (Stacks.AlgebraicGeometry.RingedToposHom.pullbackAdjPushforwardModules f).ofNatIsoRight (Iso.refl _) =
+      Stacks.AlgebraicGeometry.RingedToposHom.pullbackAdjPushforwardModules f := by
     ext M
     simp [Adjunction.ofNatIsoRight]
   rw [this, Adjunction.leftAdjointUniq_refl]
@@ -130,7 +130,7 @@ noncomputable section
 
 section TwoIsoCongr
 
-variable {X' : RingedSite.{uC', vC', wC'}} {Y : RingedSite.{uD, vD, wD}}
+variable {X' : AlgebraicGeometry.RingedSite.{uC', vC', wC'}} {Y : AlgebraicGeometry.RingedSite.{uD, vD, wD}}
   [X'.J.HasSheafCompose (forget RingCat.{wC'})] [Y.J.HasSheafCompose (forget RingCat.{wD})]
   [X'.J.HasSheafCompose (forget₂ CommRingCat.{wC'} RingCat.{wC'})]
   [Y.J.HasSheafCompose (forget₂ CommRingCat.{wD} RingCat.{wD})]
@@ -144,7 +144,7 @@ variable {X' : RingedSite.{uC', vC', wC'}} {Y : RingedSite.{uD, vD, wD}}
 is induced, on total left derived functors, by the isomorphism of the two pullbacks of sheaves of
 modules (`AlgebraicGeometry.RingedToposHom.TwoIso.pullbackModulesIso`) carried to the homotopy
 category and followed by localization. -/
-def derivedPullbackIsoOfTwoIso {m₁ m₂ : RingedToposHom X' Y} (s : RingedToposHom.TwoIso m₁ m₂) :
+def derivedPullbackIsoOfTwoIso {m₁ m₂ : AlgebraicGeometry.RingedToposHom X' Y} (s : AlgebraicGeometry.RingedToposHom.TwoIso m₁ m₂) :
     derivedPullback m₁ ≅ derivedPullback m₂ :=
   Functor.leftDerivedNatIso (derivedPullback m₁) (derivedPullback m₂)
     (derivedPullbackComparison m₁) (derivedPullbackComparison m₂) (quasiIsoTarget (Y := Y))
@@ -154,12 +154,12 @@ def derivedPullbackIsoOfTwoIso {m₁ m₂ : RingedToposHom X' Y} (s : RingedTopo
 
 /-- The derived pullback isomorphism of the identity 2-isomorphism is the identity. -/
 @[simp]
-theorem derivedPullbackIsoOfTwoIso_refl (m : RingedToposHom X' Y) :
-    derivedPullbackIsoOfTwoIso (RingedToposHom.TwoIso.refl m) = Iso.refl (derivedPullback m) := by
+theorem derivedPullbackIsoOfTwoIso_refl (m : AlgebraicGeometry.RingedToposHom X' Y) :
+    derivedPullbackIsoOfTwoIso (AlgebraicGeometry.RingedToposHom.TwoIso.refl m) = Iso.refl (derivedPullback m) := by
   have hτ : Functor.whiskerRight (NatTrans.mapHomotopyCategory
-      (RingedToposHom.TwoIso.refl m).pullbackModulesIso.hom (ComplexShape.up ℤ))
+      (AlgebraicGeometry.RingedToposHom.TwoIso.refl m).pullbackModulesIso.hom (ComplexShape.up ℤ))
       DerivedCategory.Qh = 𝟙 _ := by
-    rw [RingedToposHom.TwoIso.pullbackModulesIso_refl, Iso.refl_hom,
+    rw [AlgebraicGeometry.RingedToposHom.TwoIso.pullbackModulesIso_refl, Iso.refl_hom,
       NatTrans.mapHomotopyCategory_id, Functor.whiskerRight_id']
   ext1
   exact (congrArg _ hτ).trans (Functor.leftDerivedNatTrans_id (derivedPullback m)
@@ -167,8 +167,8 @@ theorem derivedPullbackIsoOfTwoIso_refl (m : RingedToposHom X' Y) :
 
 /-- The derived pullback isomorphism of the 2-isomorphism of an equality of morphisms of ringed
 topoi is `derivedPullbackCongr`. -/
-theorem derivedPullbackIsoOfTwoIso_ofEq {m₁ m₂ : RingedToposHom X' Y} (h : m₁ = m₂) :
-    derivedPullbackIsoOfTwoIso (RingedToposHom.TwoIso.ofEq h) = derivedPullbackCongr h := by
+theorem derivedPullbackIsoOfTwoIso_ofEq {m₁ m₂ : AlgebraicGeometry.RingedToposHom X' Y} (h : m₁ = m₂) :
+    derivedPullbackIsoOfTwoIso (AlgebraicGeometry.RingedToposHom.TwoIso.ofEq h) = derivedPullbackCongr h := by
   subst h
   exact derivedPullbackIsoOfTwoIso_refl m₁
 
@@ -176,8 +176,8 @@ end TwoIsoCongr
 
 section Square
 
-variable {X' : RingedSite.{uC', vC', wC'}} {X : RingedSite.{uC, vC, wC}}
-  {Y' : RingedSite.{uD', vD', wD'}} {Y : RingedSite.{uD, vD, wD}}
+variable {X' : AlgebraicGeometry.RingedSite.{uC', vC', wC'}} {X : AlgebraicGeometry.RingedSite.{uC, vC, wC}}
+  {Y' : AlgebraicGeometry.RingedSite.{uD', vD', wD'}} {Y : AlgebraicGeometry.RingedSite.{uD, vD, wD}}
   [X'.J.HasSheafCompose (forget RingCat.{wC'})] [X.J.HasSheafCompose (forget RingCat.{wC})]
   [Y'.J.HasSheafCompose (forget RingCat.{wD'})] [Y.J.HasSheafCompose (forget RingCat.{wD})]
   [X'.J.HasSheafCompose (forget₂ CommRingCat.{wC'} RingCat.{wC'})]
@@ -198,14 +198,14 @@ variable {X' : RingedSite.{uC', vC', wC'}} {X : RingedSite.{uC, vC, wC}}
     (SheafOfModules.{wC} ((Stacks.SheafOfModules.Tensor.ringSheaf (J := X.J)) X.O))]
   [IsGrothendieckAbelian.{wC'}
     (SheafOfModules.{wC'} ((Stacks.SheafOfModules.Tensor.ringSheaf (J := X'.J)) X'.O))]
-  (f : RingedToposHom X Y) (g' : RingedToposHom X' X)
-  (f' : RingedToposHom X' Y') (g : RingedToposHom Y' Y)
+  (f : AlgebraicGeometry.RingedToposHom X Y) (g' : AlgebraicGeometry.RingedToposHom X' X)
+  (f' : AlgebraicGeometry.RingedToposHom X' Y') (g : AlgebraicGeometry.RingedToposHom Y' Y)
 
 /-- The iterated derived pullback `Lf^* ⋙ L(g')^*`, along the top and down the right of a
 2-commutative square, identified with the derived pullback along `g ∘ f'`: the composition
 isomorphism `derivedPullbackCompIso g' f` followed by the derived pullback isomorphism of the
 inverse of the 2-isomorphism `s : g ∘ f' ≅ f ∘ g'`. -/
-def derivedPullbackCompIsoRightOfTwoIso (s : RingedToposHom.TwoIso (g.comp f') (f.comp g')) :
+def derivedPullbackCompIsoRightOfTwoIso (s : AlgebraicGeometry.RingedToposHom.TwoIso (g.comp f') (f.comp g')) :
     derivedPullback f ⋙ derivedPullback g' ≅ derivedPullback (g.comp f') :=
   derivedPullbackCompIso g' f ≪≫ derivedPullbackIsoOfTwoIso s.symm
 
@@ -218,9 +218,9 @@ omit [Y'.J.HasSheafCompose (forget AddCommGrpCat.{wD'})] [HasSheafify Y'.J AddCo
 /-- For the 2-isomorphism of an equality of the two composites, the identification of
 `Lf^* ⋙ L(g')^*` is the one of the strictly commutative square. -/
 theorem derivedPullbackCompIsoRightOfTwoIso_ofEq (h : g.comp f' = f.comp g') :
-    derivedPullbackCompIsoRightOfTwoIso f g' f' g (RingedToposHom.TwoIso.ofEq h) =
+    derivedPullbackCompIsoRightOfTwoIso f g' f' g (AlgebraicGeometry.RingedToposHom.TwoIso.ofEq h) =
       derivedPullbackCompIsoRight f g' f' g h := by
-  rw [derivedPullbackCompIsoRightOfTwoIso, RingedToposHom.TwoIso.symm_ofEq,
+  rw [derivedPullbackCompIsoRightOfTwoIso, AlgebraicGeometry.RingedToposHom.TwoIso.symm_ofEq,
     derivedPullbackIsoOfTwoIso_ofEq]
   rfl
 
@@ -228,7 +228,7 @@ theorem derivedPullbackCompIsoRightOfTwoIso_ofEq (h : g.comp f' = f.comp g') :
 to a square of morphisms of ringed topoi commuting up to the 2-isomorphism
 `s : g ∘ f' ≅ f ∘ g'`: the mate, under the derived adjunctions, of the comparison of the two
 iterated derived pullbacks around the square. -/
-def derivedBaseChangeSquareOfTwoIso (s : RingedToposHom.TwoIso (g.comp f') (f.comp g')) :
+def derivedBaseChangeSquareOfTwoIso (s : AlgebraicGeometry.RingedToposHom.TwoIso (g.comp f') (f.comp g')) :
     TwoSquare (derivedPushforward f) (derivedPullback g') (derivedPullback g)
       (derivedPushforward f') :=
   Stacks.CategoryTheory.BaseChange.twoSquare (derivedAdjunction f) (derivedAdjunction f')
@@ -251,7 +251,7 @@ base change map `Lg^* Rf_* K ⟶ Rf'_* L(g')^* K` in `D(𝒪_{D'})`.
 It is adjoint under `L(f')^* ⊣ Rf'_*` to `L(g')^*` of the derived counit `Lf^* Rf_* K ⟶ K`,
 after identifying the two iterated derived pullbacks with the derived pullback along `g ∘ f'` by
 `derivedPullbackCompIso` and the 2-isomorphism (`derivedBaseChangeMapOfTwoIso_adjoint`). -/
-def derivedBaseChangeMapOfTwoIso (s : RingedToposHom.TwoIso (g.comp f') (f.comp g'))
+def derivedBaseChangeMapOfTwoIso (s : AlgebraicGeometry.RingedToposHom.TwoIso (g.comp f') (f.comp g'))
     (K : DerivedCategory
       (SheafOfModules.{wC} ((Stacks.SheafOfModules.Tensor.ringSheaf (J := X.J)) X.O))) :
     (derivedPullback g).obj ((derivedPushforward f).obj K) ⟶
@@ -265,7 +265,7 @@ the two identifications of the iterated derived pullbacks with the derived pullb
 `g ∘ f'`. -/
 @[simp]
 theorem derivedBaseChangeMapOfTwoIso_adjoint
-    (s : RingedToposHom.TwoIso (g.comp f') (f.comp g'))
+    (s : AlgebraicGeometry.RingedToposHom.TwoIso (g.comp f') (f.comp g'))
     (K : DerivedCategory
       (SheafOfModules.{wC} ((Stacks.SheafOfModules.Tensor.ringSheaf (J := X.J)) X.O))) :
     ((derivedAdjunction f').homEquiv
@@ -281,7 +281,7 @@ theorem derivedBaseChangeMapOfTwoIso_adjoint
 
 /-- The base change map of a 2-commutative square as a transpose: it is the transpose, under
 `L(f')^* ⊣ Rf'_*`, of the derived pullback along `g'` of the derived counit. -/
-theorem derivedBaseChangeMapOfTwoIso_eq (s : RingedToposHom.TwoIso (g.comp f') (f.comp g'))
+theorem derivedBaseChangeMapOfTwoIso_eq (s : AlgebraicGeometry.RingedToposHom.TwoIso (g.comp f') (f.comp g'))
     (K : DerivedCategory
       (SheafOfModules.{wC} ((Stacks.SheafOfModules.Tensor.ringSheaf (J := X.J)) X.O))) :
     derivedBaseChangeMapOfTwoIso f g' f' g s K =
@@ -297,7 +297,7 @@ theorem derivedBaseChangeMapOfTwoIso_eq (s : RingedToposHom.TwoIso (g.comp f') (
 
 /-- The base change map of a 2-commutative square is natural in the object of `D(𝒪_C)`. -/
 theorem derivedBaseChangeMapOfTwoIso_naturality
-    (s : RingedToposHom.TwoIso (g.comp f') (f.comp g'))
+    (s : AlgebraicGeometry.RingedToposHom.TwoIso (g.comp f') (f.comp g'))
     {K L : DerivedCategory
       (SheafOfModules.{wC} ((Stacks.SheafOfModules.Tensor.ringSheaf (J := X.J)) X.O))}
     (e : K ⟶ L) :
@@ -314,14 +314,14 @@ base change map `derivedBaseChangeMap` of the commutative square. -/
 theorem derivedBaseChangeMapOfTwoIso_ofEq (h : g.comp f' = f.comp g')
     (K : DerivedCategory
       (SheafOfModules.{wC} ((Stacks.SheafOfModules.Tensor.ringSheaf (J := X.J)) X.O))) :
-    derivedBaseChangeMapOfTwoIso f g' f' g (RingedToposHom.TwoIso.ofEq h) K =
+    derivedBaseChangeMapOfTwoIso f g' f' g (AlgebraicGeometry.RingedToposHom.TwoIso.ofEq h) K =
       derivedBaseChangeMap f g' f' g h K := by
   rw [derivedBaseChangeMapOfTwoIso, derivedPullbackCompIsoRightOfTwoIso_ofEq]
   rfl
 
 /-- The same agreement for the morphisms of functors. -/
 theorem derivedBaseChangeSquareOfTwoIso_ofEq (h : g.comp f' = f.comp g') :
-    derivedBaseChangeSquareOfTwoIso f g' f' g (RingedToposHom.TwoIso.ofEq h) =
+    derivedBaseChangeSquareOfTwoIso f g' f' g (AlgebraicGeometry.RingedToposHom.TwoIso.ofEq h) =
       derivedBaseChangeSquare f g' f' g h := by
   rw [derivedBaseChangeSquareOfTwoIso, derivedPullbackCompIsoRightOfTwoIso_ofEq]
   rfl

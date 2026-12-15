@@ -49,9 +49,11 @@ surjective.
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
@@ -70,7 +72,7 @@ def integerSiteHom {U V : BigFppfOver B integerBase hZ}
       (BigFppfOver.toScheme B integerBase hZ).obj V) : U ⟶ V :=
   Over.homMk (ObjectProperty.homMk g) (by
     apply ObjectProperty.hom_ext
-    exact specULiftZIsTerminal.hom_ext _ _)
+    exact AlgebraicGeometry.specULiftZIsTerminal.hom_ext _ _)
 
 /-- The morphism of schemes underlying `integerSiteHom g` is `g`. -/
 @[simp]
@@ -169,7 +171,7 @@ private theorem yoneda_map_totalSiteToBase_of_respectsIso
   exact (P.cancel_left_of_respectsIso (totalSiteIso hy).hom y.toBase.hom).mpr h
 
 /-- The chartwise version of `yoneda_map_totalSiteToBase_of_respectsIso`. -/
-private theorem holdsOnEveryEtaleChart_yoneda_map_totalSiteToBase (Q : MorphismProperty Scheme.{u})
+private theorem holdsOnEveryEtaleChart_yoneda_map_totalSiteToBase (Q : MorphismProperty AlgebraicGeometry.Scheme.{u})
     (h : Space.HoldsOnEveryEtaleChart B integerBase hZ Q y.toBase.hom) :
     Space.HoldsOnEveryEtaleChart B integerBase hZ Q (yoneda.map (totalSiteToBase hy)) :=
   haveI := Space.holdsOnEveryEtaleChart_respectsIso_presheaf B integerBase hZ Q
@@ -179,14 +181,14 @@ private theorem holdsOnEveryEtaleChart_yoneda_map_totalSiteToBase (Q : MorphismP
 /-- The structure morphism of a family of curves with representable total space is flat as a
 morphism of schemes. -/
 theorem flat_toScheme_map_totalSiteToBase :
-    Flat ((BigFppfOver.toScheme B integerBase hZ).map (totalSiteToBase hy)) :=
+    AlgebraicGeometry.Flat ((BigFppfOver.toScheme B integerBase hZ).map (totalSiteToBase hy)) :=
   Space.flat_of_isFlat_yoneda _ _ _ _ _ _
     (holdsOnEveryEtaleChart_yoneda_map_totalSiteToBase hy _ y.flat)
 
 /-- The structure morphism of a family of curves with representable total space is proper as a
 morphism of schemes. -/
 theorem isProper_toScheme_map_totalSiteToBase :
-    IsProper ((BigFppfOver.toScheme B integerBase hZ).map (totalSiteToBase hy)) := by
+    AlgebraicGeometry.IsProper ((BigFppfOver.toScheme B integerBase hZ).map (totalSiteToBase hy)) := by
   have hsep : Space.IsSeparated B integerBase hZ (yoneda.map (totalSiteToBase hy)) :=
     haveI := Space.isSeparated_respectsIso B integerBase hZ
     yoneda_map_totalSiteToBase_of_respectsIso hy (@Space.IsSeparated B integerBase hZ) y.proper.1
@@ -201,9 +203,9 @@ theorem isProper_toScheme_map_totalSiteToBase :
     (P := @AlgebraicGeometry.UniversallyClosed.{u}) inferInstance (totalSiteToBase hy)).mp
     ((Space.presheaf_universallyClosed_iff B integerBase hZ (isAlgebraicSpace_yoneda _ _ _ _)
       (isAlgebraicSpace_yoneda _ _ _ _) hrep).mpr huc)
-  have : IsSeparated ((BigFppfOver.toScheme B integerBase hZ).map (totalSiteToBase hy)) :=
+  have : AlgebraicGeometry.IsSeparated ((BigFppfOver.toScheme B integerBase hZ).map (totalSiteToBase hy)) :=
     (Space.isSeparated_yoneda_map_iff B integerBase hZ _).mp hsep
-  have : LocallyOfFiniteType ((BigFppfOver.toScheme B integerBase hZ).map (totalSiteToBase hy)) :=
+  have : AlgebraicGeometry.LocallyOfFiniteType ((BigFppfOver.toScheme B integerBase hZ).map (totalSiteToBase hy)) :=
     (Space.holdsOnEveryEtaleChart_yoneda_map_iff B integerBase hZ
       LocallyOfFiniteType.isEtaleLocalOnSourceAndTarget _).mp hlft
   exact ⟨⟩
@@ -211,7 +213,7 @@ theorem isProper_toScheme_map_totalSiteToBase :
 /-- The structure morphism of a family of curves with representable total space is locally of
 finite presentation as a morphism of schemes. -/
 theorem locallyOfFinitePresentation_toScheme_map_totalSiteToBase :
-    LocallyOfFinitePresentation
+    AlgebraicGeometry.LocallyOfFinitePresentation
       ((BigFppfOver.toScheme B integerBase hZ).map (totalSiteToBase hy)) :=
   (Space.holdsOnEveryEtaleChart_yoneda_map_iff B integerBase hZ
     LocallyOfFinitePresentation.isEtaleLocalOnSourceAndTarget _).mp
@@ -221,7 +223,7 @@ end CurveFamily
 
 /-- A square of the site whose underlying square of schemes is cartesian represents a cartesian
 square of algebraic spaces. -/
-theorem isPullback_schemeSpaceMap {S : Scheme.{u}} {hS : B.Contains S}
+theorem isPullback_schemeSpaceMap {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
     {P Q R W : BigFppfOver B S hS} {a : P ⟶ Q} {b : P ⟶ R} {c : Q ⟶ W} {d : R ⟶ W}
     (h : IsPullback a b c d) :
     IsPullback (schemeSpaceMap a) (schemeSpaceMap b) (schemeSpaceMap c) (schemeSpaceMap d) :=
@@ -229,7 +231,7 @@ theorem isPullback_schemeSpaceMap {S : Scheme.{u}} {hS : B.Contains S}
 
 /-- A module of finite length over a local ring is no larger than the countable power of the
 larger of `ℵ₀` and the residue field. -/
-theorem _root_.Cardinal.mk_le_of_isFiniteLength {R : Type u} [CommRing R] [IsLocalRing R]
+theorem _root_.Stacks.Cardinal.mk_le_of_isFiniteLength {R : Type u} [CommRing R] [IsLocalRing R]
     {M : Type u} [AddCommGroup M] [Module R M] (hM : IsFiniteLength R M) :
     Cardinal.mk M ≤ (max Cardinal.aleph0 (Cardinal.mk (IsLocalRing.ResidueField R))) ^
       Cardinal.aleph0 := by
@@ -261,8 +263,8 @@ theorem _root_.Cardinal.mk_le_of_isFiniteLength {R : Type u} [CommRing R] [IsLoc
 /-- The spectrum of an object of `𝒞_Λ` lies in a big fppf site containing the spectrum of the
 residue field. -/
 theorem contains_spec_of_artinianLocalAlgCat {Λ k : Type u} [CommRing Λ] [Field k] [Algebra Λ k]
-    (A : Deformation.ArtinianLocalAlgCat.{u, u, u} Λ k) (hk : B.Contains (Spec (.of k))) :
-    B.Contains (Spec (.of A)) := by
+    (A : Deformation.ArtinianLocalAlgCat.{u, u, u} Λ k) (hk : B.Contains (AlgebraicGeometry.Spec (.of k))) :
+    B.Contains (AlgebraicGeometry.Spec (.of A)) := by
   apply Scheme.size_Spec_lt_of_mk_le B.aleph0_lt_cutoff B.cutoff_isStrongPrelimit _ hk
   have h := Cardinal.mk_le_of_isFiniteLength
     ((isArtinianRing_iff_isFiniteLength A).mp inferInstance)
@@ -275,34 +277,34 @@ theorem contains_spec_of_artinianLocalAlgCat {Λ k : Type u} [CommRing Λ] [Fiel
 theorem isThickening_specMap_residueMap {Λ k : Type u} [CommRing Λ] [Field k] [Algebra Λ k]
     (A : Deformation.ArtinianLocalAlgCat.{u, u, u} Λ k) :
     Stacks.Thickenings.IsThickening
-      (Spec.map (CommRingCat.ofHom (Deformation.Artin.residueMap A))) := by
+      (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (Deformation.Artin.residueMap A))) := by
   have hsurj : Function.Surjective (Deformation.Artin.residueMap A) :=
     A.residueEquiv.surjective.comp IsLocalRing.residue_surjective
-  refine ⟨IsClosedImmersion.spec_of_surjective _ hsurj, ?_⟩
+  refine ⟨AlgebraicGeometry.IsClosedImmersion.spec_of_surjective _ hsurj, ?_⟩
   have hsub : Subsingleton (PrimeSpectrum A) := by
     refine ⟨fun p q => PrimeSpectrum.ext ?_⟩
     have hp := (IsArtinianRing.isMaximal_of_isPrime p.asIdeal)
     have hq := (IsArtinianRing.isMaximal_of_isPrime q.asIdeal)
     rw [IsLocalRing.eq_maximalIdeal hp, IsLocalRing.eq_maximalIdeal hq]
   intro p
-  obtain ⟨t⟩ : Nonempty (Spec (CommRingCat.of k)) :=
+  obtain ⟨t⟩ : Nonempty (AlgebraicGeometry.Spec (CommRingCat.of k)) :=
     inferInstanceAs (Nonempty (PrimeSpectrum k))
   exact ⟨t, @Subsingleton.elim (PrimeSpectrum A) hsub _ _⟩
 
 /-- A thickening stays a thickening after composition with isomorphisms on both sides. -/
-theorem isThickening_iso_comp_comp_iso {X X' Y Y' : Scheme.{u}} (e : X ≅ X') (g : X' ⟶ Y')
+theorem isThickening_iso_comp_comp_iso {X X' Y Y' : AlgebraicGeometry.Scheme.{u}} (e : X ≅ X') (g : X' ⟶ Y')
     (e' : Y' ≅ Y) (hg : Stacks.Thickenings.IsThickening g) :
     Stacks.Thickenings.IsThickening (e.hom ≫ g ≫ e'.hom) := by
   have := hg.1
-  have : Surjective g := ⟨hg.2⟩
-  exact ⟨inferInstance, (inferInstance : Surjective (e.hom ≫ g ≫ e'.hom)).surj⟩
+  have : AlgebraicGeometry.Surjective g := ⟨hg.2⟩
+  exact ⟨inferInstance, (inferInstance : AlgebraicGeometry.Surjective (e.hom ≫ g ≫ e'.hom)).surj⟩
 
 open Deformation.Examples in
 /-- Two deformations of a scheme over the same object of `𝒞_Λ` whose total spaces are identified
 compatibly with the structure morphisms and the closed immersions of the special fibre are
 isomorphic. -/
-def _root_.Deformation.Examples.SchemeDeformationCategory.isoOfSchemeIso {Λ k : Type u} [CommRing Λ]
-    [Field k] [Algebra Λ k] {X : Over (Spec (.of k))} {Q P : SchemeDeformationCategory (Λ := Λ) X}
+def _root_.Stacks.Deformation.Examples.SchemeDeformationCategory.isoOfSchemeIso {Λ k : Type u} [CommRing Λ]
+    [Field k] [Algebra Λ k] {X : Over (AlgebraicGeometry.Spec (.of k))} {Q P : SchemeDeformationCategory (Λ := Λ) X}
     (hb : Q.base = P.base) (ι : Q.scheme ≅ P.scheme)
     (htb : HEq Q.toBase (ι.hom ≫ P.toBase))
     (hsp : Q.specialMap = P.specialMap ≫ ι.inv) : Q ≅ P := by
@@ -353,8 +355,8 @@ abbrev projection : CurveFamily B hZ ⥤ Over integerBase :=
   curvesProjectionOver B hZ ⋙ Over.post B.inclusion
 
 variable {B hZ} {Λ k : Type u} [CommRing Λ] [Field k] [Algebra Λ k]
-  {iΛ : Spec (.of Λ) ⟶ integerBase} (x : CurveFamily B hZ)
-  (hx : (projection B hZ).obj x = Over.mk (Spec.map (CommRingCat.ofHom (algebraMap Λ k)) ≫ iΛ))
+  {iΛ : AlgebraicGeometry.Spec (.of Λ) ⟶ integerBase} (x : CurveFamily B hZ)
+  (hx : (projection B hZ).obj x = Over.mk (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap Λ k)) ≫ iΛ))
 
 /-- The deformations of `x`, the objects of `𝓕_{𝒳,k,x}`. -/
 abbrev Obj := Deformation.Artin.DeformationObject iΛ (projection B hZ) x hx
@@ -362,12 +364,12 @@ abbrev Obj := Deformation.Artin.DeformationObject iΛ (projection B hZ) x hx
 include hx in
 /-- The base scheme of `x` is `Spec k`. -/
 theorem baseScheme_eq :
-    (BigFppfOver.toScheme B integerBase hZ).obj x.base = Spec (.of k) :=
+    (BigFppfOver.toScheme B integerBase hZ).obj x.base = AlgebraicGeometry.Spec (.of k) :=
   congrArg Over.left hx
 
 /-- The base scheme of a deformation of `x` is the spectrum of its Artinian local algebra. -/
 theorem baseScheme_eq_obj (a : Obj x hx) :
-    (BigFppfOver.toScheme B integerBase hZ).obj a.point.base = Spec (.of a.algebra) :=
+    (BigFppfOver.toScheme B integerBase hZ).obj a.point.base = AlgebraicGeometry.Spec (.of a.algebra) :=
   congrArg Over.left a.base
 
 include hx in
@@ -380,7 +382,7 @@ the identifications of the two base schemes. -/
 theorem toScheme_map_baseMap (a : Obj x hx) :
     (BigFppfOver.toScheme B integerBase hZ).map a.arrow.baseMap =
       eqToHom (baseScheme_eq x hx) ≫
-        Spec.map (CommRingCat.ofHom (Deformation.Artin.residueMap a.algebra)) ≫
+        AlgebraicGeometry.Spec.map (CommRingCat.ofHom (Deformation.Artin.residueMap a.algebra)) ≫
           eqToHom (baseScheme_eq_obj x hx a).symm := by
   rw [← a.arrow_base]
   simp only [Category.assoc, eqToHom_trans_assoc, eqToHom_trans]
@@ -400,7 +402,7 @@ theorem isRepresentable_total_obj (a : Obj x hx) : a.point.total.obj.IsRepresent
     (isRepresentable_total x hx)
 
 /-- The scheme `X` underlying the family of curves `x` over `Spec k`. -/
-abbrev scheme : Over (Spec (.of k)) :=
+abbrev scheme : Over (AlgebraicGeometry.Spec (.of k)) :=
   Over.mk ((BigFppfOver.toScheme B integerBase hZ).map
     (CurveFamily.totalSiteToBase (isRepresentable_total x hx)) ≫ eqToHom (baseScheme_eq x hx))
 
@@ -441,7 +443,7 @@ to the identifications of the base schemes. -/
 theorem toScheme_map_arrow_baseMap {a b : Obj x hx} (m : Hom x hx a b) :
     (BigFppfOver.toScheme B integerBase hZ).map m.arrow.baseMap =
       eqToHom (baseScheme_eq_obj x hx b) ≫
-        Spec.map (CommRingCat.ofHom m.ringHom.hom.toRingHom) ≫
+        AlgebraicGeometry.Spec.map (CommRingCat.ofHom m.ringHom.hom.toRingHom) ≫
           eqToHom (baseScheme_eq_obj x hx a).symm := by
   rw [← m.arrow_base]
   simp only [Category.assoc, eqToHom_trans_assoc, eqToHom_trans]
@@ -465,9 +467,9 @@ def toSchemeDeformationHom {a b : Obj x hx} (m : Hom x hx a b) :
     · simp [toSchemeDeformation]
     · rw [toScheme_map_arrow_baseMap]
       change (eqToHom (baseScheme_eq_obj x hx b) ≫
-          Spec.map (CommRingCat.ofHom m.ringHom.hom.toRingHom) ≫
+          AlgebraicGeometry.Spec.map (CommRingCat.ofHom m.ringHom.hom.toRingHom) ≫
             eqToHom (baseScheme_eq_obj x hx a).symm) ≫ eqToHom (baseScheme_eq_obj x hx a) =
-        eqToHom (baseScheme_eq_obj x hx b) ≫ Spec.map (CommRingCat.ofHom m.ringHom.hom.toRingHom)
+        eqToHom (baseScheme_eq_obj x hx b) ≫ AlgebraicGeometry.Spec.map (CommRingCat.ofHom m.ringHom.hom.toRingHom)
       simp
   special_compat := by
     change (BigFppfOver.toScheme B integerBase hZ).map _ ≫
@@ -519,7 +521,7 @@ open Deformation.Examples
 
 include hx in
 /-- The big fppf site contains `Spec k`. -/
-theorem contains_spec_residue : B.Contains (Spec (.of k)) :=
+theorem contains_spec_residue : B.Contains (AlgebraicGeometry.Spec (.of k)) :=
   baseScheme_eq x hx ▸ x.base.left.property
 
 variable (P : SchemeDeformationCategory (Λ := Λ) (scheme x hx))
@@ -527,20 +529,20 @@ variable (P : SchemeDeformationCategory (Λ := Λ) (scheme x hx))
 /-- The cartesian finite-order deformation diagram of a scheme deformation of `X`: the scheme
 deformation over the thickening `Spec k ⊆ Spec A` of its base. -/
 def deformationDiagram : Stacks.Thickenings.CartesianFiniteOrderDeformationDiagram.{u} where
-  S := Spec (.of k)
+  S := AlgebraicGeometry.Spec (.of k)
   S' := baseSpec P.base
   iS := residueSpecMap P.base
   iS_finiteOrder :=
     Stacks.Thickenings.isFiniteOrderThickening_of_isThickening_of_isNoetherianRing
       (isThickening_specMap_residueMap P.base)
       (isNoetherianRing_of_ringEquiv _
-        (Scheme.ΓSpecIso (.of P.base)).symm.commRingCatIsoToRingEquiv)
+        (AlgebraicGeometry.Scheme.ΓSpecIso (.of P.base)).symm.commRingCatIsoToRingEquiv)
   X := (scheme x hx).left
   X' := P.scheme
   iX := P.specialMap
   iX_thickening := Stacks.Thickenings.isThickening_of_isPullback P.specialCartesian
     (isThickening_specMap_residueMap P.base)
-  Y := Spec (.of k)
+  Y := AlgebraicGeometry.Spec (.of k)
   Y' := baseSpec P.base
   iY := residueSpecMap P.base
   iY_thickening := isThickening_specMap_residueMap P.base
@@ -559,29 +561,29 @@ def deformationDiagram : Stacks.Thickenings.CartesianFiniteOrderDeformationDiagr
 
 include hx in
 /-- The scheme `X` underlying `x` is proper over `Spec k`. -/
-theorem isProper_scheme_hom : IsProper (scheme x hx).hom :=
-  (MorphismProperty.cancel_right_of_respectsIso @IsProper _ _).mpr
+theorem isProper_scheme_hom : AlgebraicGeometry.IsProper (scheme x hx).hom :=
+  (MorphismProperty.cancel_right_of_respectsIso @AlgebraicGeometry.IsProper _ _).mpr
     (CurveFamily.isProper_toScheme_map_totalSiteToBase (isRepresentable_total x hx))
 
 include hx in
 /-- The scheme `X` underlying `x` is locally of finite presentation over `Spec k`. -/
 theorem locallyOfFinitePresentation_scheme_hom :
-    LocallyOfFinitePresentation (scheme x hx).hom :=
-  @locallyOfFinitePresentation_comp _ _ _ _ _
+    AlgebraicGeometry.LocallyOfFinitePresentation (scheme x hx).hom :=
+  @AlgebraicGeometry.locallyOfFinitePresentation_comp _ _ _ _ _
     (CurveFamily.locallyOfFinitePresentation_toScheme_map_totalSiteToBase
       (isRepresentable_total x hx)) inferInstance
 
 /-- The structure morphism of a scheme deformation of `X` is proper. -/
-theorem isProper_toBase : IsProper P.toBase :=
+theorem isProper_toBase : AlgebraicGeometry.IsProper P.toBase :=
   (deformationDiagram x hx P).isProper_iff.mp (isProper_scheme_hom x hx)
 
 /-- The structure morphism of a scheme deformation of `X` is locally of finite presentation. -/
-theorem locallyOfFinitePresentation_toBase : LocallyOfFinitePresentation P.toBase :=
+theorem locallyOfFinitePresentation_toBase : AlgebraicGeometry.LocallyOfFinitePresentation P.toBase :=
   (deformationDiagram x hx P).locallyOfFinitePresentation_iff.mp
     (locallyOfFinitePresentation_scheme_hom x hx)
 
 /-- The big fppf site contains the base of a scheme deformation of `X`. -/
-theorem contains_spec_base : B.Contains (Spec (.of P.base)) :=
+theorem contains_spec_base : B.Contains (AlgebraicGeometry.Spec (.of P.base)) :=
   contains_spec_of_artinianLocalAlgCat P.base (contains_spec_residue x hx)
 
 /-- The big fppf site contains the total space of a scheme deformation of `X`. -/
@@ -627,7 +629,7 @@ abbrev toBaseSiteObj : totalSiteObj x hx P ⟶ baseSiteObj x hx P :=
 
 /-- The family of curves of `curveFamilyOfSchemeMorphism` at a scheme deformation. -/
 def curveFamilyAux : CurveFamily B hZ :=
-  haveI hp : IsProper ((BigFppfOver.toScheme B integerBase hZ).map (toBaseSiteObj x hx P)) :=
+  haveI hp : AlgebraicGeometry.IsProper ((BigFppfOver.toScheme B integerBase hZ).map (toBaseSiteObj x hx P)) :=
     isProper_toBase x hx P
   curveFamilyOfSchemeMorphism B hZ (toBaseSiteObj x hx P) P.flat hp
     (locallyOfFinitePresentation_toBase x hx P)
@@ -697,7 +699,7 @@ abbrev toObj : Obj x hx where
   algebra := P.base
   point := curveFamily x hx P
   arrow := arrowToCurveFamily x hx P
-  base := congrArg Over.mk (specULiftZIsTerminal.hom_ext _ _)
+  base := congrArg Over.mk (AlgebraicGeometry.specULiftZIsTerminal.hom_ext _ _)
   arrow_base := by
     change eqToHom (baseScheme_eq x hx).symm ≫
       (eqToHom (baseScheme_eq x hx) ≫ residueSpecMap P.base) ≫ eqToHom rfl = _
@@ -818,7 +820,7 @@ variable {a b : Obj x hx}
 /-- The base map of the preimage of a morphism of scheme deformations. -/
 abbrev preimageBaseMap : b.point.base ⟶ a.point.base :=
   integerSiteHom (eqToHom (baseScheme_eq_obj x hx b) ≫
-    Spec.map (CommRingCat.ofHom g.base.hom.toRingHom) ≫ eqToHom (baseScheme_eq_obj x hx a).symm)
+    AlgebraicGeometry.Spec.map (CommRingCat.ofHom g.base.hom.toRingHom) ≫ eqToHom (baseScheme_eq_obj x hx a).symm)
 
 /-- The morphism of total spaces of the preimage of a morphism of scheme deformations, in the
 site. -/
@@ -846,7 +848,7 @@ theorem isPullback_preimageSite :
     simp
   · change baseSpecMap g.base ≫ eqToHom (baseScheme_eq_obj x hx a).symm =
       eqToHom (baseScheme_eq_obj x hx b).symm ≫ (eqToHom (baseScheme_eq_obj x hx b) ≫
-        Spec.map (CommRingCat.ofHom g.base.hom.toRingHom) ≫
+        AlgebraicGeometry.Spec.map (CommRingCat.ofHom g.base.hom.toRingHom) ≫
           eqToHom (baseScheme_eq_obj x hx a).symm)
     simp only [eqToHom_trans_assoc, eqToHom_refl, Category.id_comp]
     rfl
@@ -887,14 +889,14 @@ theorem preimageArrow_triangle : b.arrow ≫ preimageArrow x hx g = a.arrow := b
     congr 1
     rw [Functor.map_comp, toScheme_map_baseMap, toScheme_map_baseMap]
     let g' : a.algebra ⟶ b.algebra := g.base
-    have key : Spec.map (CommRingCat.ofHom (Deformation.Artin.residueMap b.algebra)) ≫
-        Spec.map (CommRingCat.ofHom g'.hom.toRingHom) =
-          Spec.map (CommRingCat.ofHom (Deformation.Artin.residueMap a.algebra)) := by
-      rw [← Spec.map_comp, ← CommRingCat.ofHom_comp, Deformation.Artin.residueMap_comp]
+    have key : AlgebraicGeometry.Spec.map (CommRingCat.ofHom (Deformation.Artin.residueMap b.algebra)) ≫
+        AlgebraicGeometry.Spec.map (CommRingCat.ofHom g'.hom.toRingHom) =
+          AlgebraicGeometry.Spec.map (CommRingCat.ofHom (Deformation.Artin.residueMap a.algebra)) := by
+      rw [← AlgebraicGeometry.Spec.map_comp, ← CommRingCat.ofHom_comp, Deformation.Artin.residueMap_comp]
     change (eqToHom (baseScheme_eq x hx) ≫
-        Spec.map (CommRingCat.ofHom (Deformation.Artin.residueMap b.algebra)) ≫
+        AlgebraicGeometry.Spec.map (CommRingCat.ofHom (Deformation.Artin.residueMap b.algebra)) ≫
           eqToHom (baseScheme_eq_obj x hx b).symm) ≫
-        (eqToHom (baseScheme_eq_obj x hx b) ≫ Spec.map (CommRingCat.ofHom g'.hom.toRingHom) ≫
+        (eqToHom (baseScheme_eq_obj x hx b) ≫ AlgebraicGeometry.Spec.map (CommRingCat.ofHom g'.hom.toRingHom) ≫
           eqToHom (baseScheme_eq_obj x hx a).symm) = _
     simp only [Category.assoc, eqToHom_trans_assoc, eqToHom_refl, Category.id_comp]
     rw [reassoc_of% key]
@@ -921,9 +923,9 @@ theorem preimageArrow_base :
     eqToHom (congrArg Over.left b.base).symm ≫
         ((projection B hZ).map (preimageArrow x hx g)).left ≫
           eqToHom (congrArg Over.left a.base) =
-      Spec.map (CommRingCat.ofHom g.base.hom.toRingHom) := by
+      AlgebraicGeometry.Spec.map (CommRingCat.ofHom g.base.hom.toRingHom) := by
   change eqToHom (baseScheme_eq_obj x hx b).symm ≫ (eqToHom (baseScheme_eq_obj x hx b) ≫
-    Spec.map (CommRingCat.ofHom g.base.hom.toRingHom) ≫ eqToHom (baseScheme_eq_obj x hx a).symm) ≫
+    AlgebraicGeometry.Spec.map (CommRingCat.ofHom g.base.hom.toRingHom) ≫ eqToHom (baseScheme_eq_obj x hx a).symm) ≫
       eqToHom (baseScheme_eq_obj x hx a) = _
   simp only [eqToHom_trans_assoc, eqToHom_refl, Category.id_comp, Category.assoc]
   exact (congrArg (_ ≫ ·) ((eqToHom_trans _ _).trans (eqToHom_refl _ _))).trans
@@ -982,3 +984,4 @@ theorem toSchemeDeformationFunctor_essSurj :
 end CurveDeformation
 
 end AlgebraicGeometry
+end Stacks

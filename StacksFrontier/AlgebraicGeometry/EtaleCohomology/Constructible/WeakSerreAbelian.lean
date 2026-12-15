@@ -42,11 +42,13 @@ extension conditions be checked after restriction.
 * [Stacks Project, Tag 04BH](https://stacks.math.columbia.edu/tag/04BH)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Stacks.ConstantSheaf ZeroObject
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Stacks.ConstantSheaf ZeroObject
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
@@ -66,7 +68,7 @@ public theorem hasSheafify_smallEtale_addCommGrp (X : B.Scheme) :
 /-- **Stacks 093U (2) on the small étale site.** The finite locally constant sheaves of abelian
 groups on the small étale site of an object of a big étale site form a weak Serre subcategory. -/
 public theorem isWeakSerreClass_isFiniteLocallyConstant_smallEtale (Z : B.Scheme) :
-    ObjectProperty.IsWeakSerreClass
+    CategoryTheory.ObjectProperty.IsWeakSerreClass
       (fun F : Sheaf (SmallEtale.topology B Z.obj Z.property) AddCommGrpCat.{u + 1} =>
         IsFiniteLocallyConstant (SmallEtale.topology B Z.obj Z.property) F) :=
   isWeakSerreClass_isFiniteLocallyConstantAbelianSheaf.{u, u + 1, 0}
@@ -216,7 +218,7 @@ public theorem isConstructibleAbelianSheaf_zero :
 étale site of a scheme form a weak Serre subcategory of all abelian sheaves on that site. -/
 @[stacks 03RZ "constructible_abelian_weak_serre", sga "4 IX 2.6" "(ii)+ker/coker abelian"]
 public instance constructibleAbelianSheaf_isWeakSerreClass :
-    ObjectProperty.IsWeakSerreClass
+    CategoryTheory.ObjectProperty.IsWeakSerreClass
       (fun F : Sheaf (SmallEtale.topology B X.obj X.property) AddCommGrpCat.{u + 1} =>
         IsConstructibleAbelianSheaf B X F) where
   exists_zero := ⟨0, isZero_zero _, isConstructibleAbelianSheaf_zero B X⟩
@@ -238,3 +240,4 @@ end Constructible
 end AlgebraicGeometry
 
 end
+end Stacks

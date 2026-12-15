@@ -96,12 +96,12 @@ projective line is reduced, so a morphism out of it whose set-theoretic image li
 subscheme `E' ⊆ Y'` factors through that subscheme. -/
 public theorem exists_subschemeMap_of_range_subset (k : Type u) [Field k]
     {D : X'.IdealSheafData} (D' : Y'.IdealSheafData)
-    (e : projectiveLineProj k ≅ D.subscheme) (g' : X' ⟶ Y')
+    (e : AlgebraicGeometry.projectiveLineProj k ≅ D.subscheme) (g' : X' ⟶ Y')
     (hrange : Set.range (D.subschemeι ≫ g').base ⊆ Set.range D'.subschemeι.base) :
     ∃ γ : D.subscheme ⟶ D'.subscheme, γ ≫ D'.subschemeι = D.subschemeι ≫ g' := by
   have : AlgebraicGeometry.IsIntegral D.subscheme :=
-    isIntegral_subscheme_of_iso_projectiveLineProj D k e
-  refine (Scheme.IdealSheafData.exists_lift_subschemeι_iff_range_subset_support D'
+    AlgebraicGeometry.isIntegral_subscheme_of_iso_projectiveLineProj D k e
+  refine (AlgebraicGeometry.Scheme.IdealSheafData.exists_lift_subschemeι_iff_range_subset_support D'
     (D.subschemeι ≫ g')).2 ?_
   rwa [← Scheme.IdealSheafData.range_subschemeι]
 
@@ -176,7 +176,7 @@ public theorem isIso_stalkMap_subschemeMap {D : X'.IdealSheafData} {D' : Y'.Idea
   have hinj : Function.Injective (γ.stalkMap t) := by
     have hfield : IsField (D'.subscheme.presheaf.stalk (γ.base t)) := by
       rw [hgen]
-      exact isField_stalk_genericPoint D'.subscheme
+      exact AlgebraicGeometry.isField_stalk_genericPoint D'.subscheme
     have key : Function.Injective (γ.stalkMap t).hom := by
       intro a b hab
       by_contra hne
@@ -199,7 +199,7 @@ public theorem isBirational_subschemeMap {D : X'.IdealSheafData} {D' : Y'.IdealS
     (hsq : γ ≫ D'.subschemeι = D.subschemeι ≫ g')
     (hgen : γ.base (genericPoint D.subscheme) = genericPoint D'.subscheme)
     (hstalk : IsIso (g'.stalkMap (D.subschemeι.base (genericPoint D.subscheme)))) :
-    IsBirational γ := by
+    AlgebraicGeometry.IsBirational γ := by
   refine ⟨?_, fun x hx => ?_⟩
   · rw [genericPoints_eq_singleton, genericPoints_eq_singleton]
     exact Set.bijOn_singleton.2 hgen
@@ -218,7 +218,7 @@ a scheme presented as the projective line is an isomorphism
 (`Stacks.ResolutionOfSurfaces.isIso_of_isFinite_of_isBirational_of_iso_projectiveLineProj`),
 the projective line being normal. -/
 public theorem isIso_subschemeMap (k' : Type u) [Field k'] {D : X'.IdealSheafData}
-    {D' : Y'.IdealSheafData} (e' : projectiveLineProj k' ≅ D'.subscheme)
+    {D' : Y'.IdealSheafData} (e' : AlgebraicGeometry.projectiveLineProj k' ≅ D'.subscheme)
     [IsLocallyNoetherian Y'] {g' : X' ⟶ Y'} (hg' : IsProper g')
     [AlgebraicGeometry.IsIntegral D.subscheme] [AlgebraicGeometry.IsIntegral D'.subscheme]
     (γ : D.subscheme ⟶ D'.subscheme)
@@ -227,12 +227,12 @@ public theorem isIso_subschemeMap (k' : Type u) [Field k'] {D : X'.IdealSheafDat
     (hstalk : IsIso (g'.stalkMap (D.subschemeι.base (genericPoint D.subscheme)))) :
     IsIso γ := by
   have : IsLocallyNoetherian D'.subscheme :=
-    Scheme.IdealSheafData.isLocallyNoetherian_subscheme D'
+    AlgebraicGeometry.Scheme.IdealSheafData.isLocallyNoetherian_subscheme D'
   have : IsProper γ := isProper_of_comp_subschemeι hg' γ hsq
-  have hbir : IsBirational γ := isBirational_subschemeMap g' γ hsq hgen hstalk
+  have hbir : AlgebraicGeometry.IsBirational γ := isBirational_subschemeMap g' γ hsq hgen hstalk
   have : IsFinite γ :=
-    isFinite_of_isProper_of_isBirational γ hbir
-      (le_of_eq (topologicalKrullDim_eq_one_of_iso_projectiveLineProj k' e'))
+    AlgebraicGeometry.isFinite_of_isProper_of_isBirational γ hbir
+      (le_of_eq (AlgebraicGeometry.topologicalKrullDim_eq_one_of_iso_projectiveLineProj k' e'))
   exact isIso_of_isFinite_of_isBirational_of_iso_projectiveLineProj k' γ e' hbir
 
 /-! ### The curve downstairs has codimension one -/
@@ -271,14 +271,14 @@ public theorem coheight_subschemeι_genericPoint_eq_one {D' : Y'.IdealSheafData}
     intro h2
     have : Subsingleton (D'.subscheme : Type u) := by
       refine ⟨fun p q => D'.subschemeι.isEmbedding.injective ?_⟩
-      exact (eq_genericPoint_of_coheight_two hdim2 hrange h2 ⟨p, rfl⟩).trans
-        (eq_genericPoint_of_coheight_two hdim2 hrange h2 ⟨q, rfl⟩).symm
+      exact (AlgebraicGeometry.eq_genericPoint_of_coheight_two hdim2 hrange h2 ⟨p, rfl⟩).trans
+        (AlgebraicGeometry.eq_genericPoint_of_coheight_two hdim2 hrange h2 ⟨q, rfl⟩).symm
     have hle := Order.krullDim_nonpos_of_subsingleton (α := (D'.subscheme : Type u))
     rw [Stacks.AlgebraicGeometry.AmpleDimensionOne.krullDim_eq_topologicalKrullDim,
       hdim1] at hle
     norm_num at hle
   have hco : Order.coheight z ≤ 2 :=
-    WithBot.coe_le_coe.mp ((coheight_le_topologicalKrullDim z).trans hdim2)
+    WithBot.coe_le_coe.mp ((AlgebraicGeometry.coheight_le_topologicalKrullDim z).trans hdim2)
   have hfin : Order.coheight z ≠ ⊤ := fun h => by simp [h] at hco
   obtain ⟨n, hn⟩ := ENat.ne_top_iff_exists.mp hfin
   rw [← hn] at hco hne0 hne2 ⊢
@@ -298,12 +298,12 @@ is a discrete valuation ring, the curve having codimension one on the regular sc
 and the generic point of `E` lies over it. Hence `g'` is an isomorphism on the local ring at the
 generic point of `E`. -/
 public theorem isIso_stalkMap_genericPoint {D : X'.IdealSheafData} {D' : Y'.IdealSheafData}
-    [AlgebraicGeometry.IsIntegral Y'] [AlgebraicGeometry.IsNoetherian Y'] [IsReduced X']
+    [AlgebraicGeometry.IsIntegral Y'] [AlgebraicGeometry.IsNoetherian Y'] [AlgebraicGeometry.IsReduced X']
     [AlgebraicGeometry.IsIntegral D.subscheme] [AlgebraicGeometry.IsIntegral D'.subscheme]
-    (hY' : IsRegular Y') (hdim2 : topologicalKrullDim Y' ≤ 2)
+    (hY' : AlgebraicGeometry.IsRegular Y') (hdim2 : topologicalKrullDim Y' ≤ 2)
     (hdim1 : topologicalKrullDim D'.subscheme = 1)
     (hz : D'.subschemeι.base (genericPoint D'.subscheme) ≠ genericPoint Y')
-    (g' : X' ⟶ Y') (hgp : IsProper g') (hg' : IsBirational g') (U' : Y'.Opens)
+    (g' : X' ⟶ Y') (hgp : IsProper g') (hg' : AlgebraicGeometry.IsBirational g') (U' : Y'.Opens)
     (hU' : IsGreatest { V : Y'.Opens | IsIso (g' ∣_ V) } U') (γ : D.subscheme ⟶ D'.subscheme)
     (hsq : γ ≫ D'.subschemeι = D.subschemeι ≫ g')
     (hgen : γ.base (genericPoint D.subscheme) = genericPoint D'.subscheme) :
@@ -311,16 +311,16 @@ public theorem isIso_stalkMap_genericPoint {D : X'.IdealSheafData} {D' : Y'.Idea
   have hgp' := hgp
   have : IsDiscreteValuationRing
       (Y'.presheaf.stalk (D'.subschemeι.base (genericPoint D'.subscheme))) :=
-    isDiscreteValuationRing_stalk_of_isRegular hY'
+    AlgebraicGeometry.isDiscreteValuationRing_stalk_of_isRegular hY'
       (coheight_subschemeι_genericPoint_eq_one hdim2 hdim1 hz)
   have hmem : D'.subschemeι.base (genericPoint D'.subscheme) ∈ U' :=
-    mem_maximal_isomorphism_open_of_isDiscreteValuationRing g' hg' U' hU' _
+    AlgebraicGeometry.mem_maximal_isomorphism_open_of_isDiscreteValuationRing g' hg' U' hU' _
   have himg : g'.base (D.subschemeι.base (genericPoint D.subscheme))
       = D'.subschemeι.base (genericPoint D'.subscheme) := by
     rw [← Scheme.Hom.comp_apply, ← hsq, Scheme.Hom.comp_apply, hgen]
   have hmem' : g'.base (D.subschemeι.base (genericPoint D.subscheme)) ∈ U' := by
     rw [himg]; exact hmem
-  exact isIso_stalkMap_of_isIso_morphismRestrict g' hU'.1 hmem'
+  exact AlgebraicGeometry.isIso_stalkMap_of_isIso_morphismRestrict g' hU'.1 hmem'
 
 /-! ### The second alternative of step 3, assembled -/
 
@@ -339,12 +339,12 @@ from `Stacks.ResolutionOfSurfaces.isIso_stalkMap_genericPoint` — which is the 
 an isomorphism in the generic point of `E`" — and the isomorphy from
 `Stacks.ResolutionOfSurfaces.isIso_subschemeMap`. -/
 public theorem exists_isIso_subschemeMap_or_const (k k' : Type u) [Field k] [Field k']
-    {D : X'.IdealSheafData} {D' : Y'.IdealSheafData} (e : projectiveLineProj k ≅ D.subscheme)
-    (e' : projectiveLineProj k' ≅ D'.subscheme)
-    [AlgebraicGeometry.IsIntegral Y'] [AlgebraicGeometry.IsNoetherian Y'] [IsReduced X']
-    (hY' : IsRegular Y') (hdim2 : topologicalKrullDim Y' ≤ 2)
+    {D : X'.IdealSheafData} {D' : Y'.IdealSheafData} (e : AlgebraicGeometry.projectiveLineProj k ≅ D.subscheme)
+    (e' : AlgebraicGeometry.projectiveLineProj k' ≅ D'.subscheme)
+    [AlgebraicGeometry.IsIntegral Y'] [AlgebraicGeometry.IsNoetherian Y'] [AlgebraicGeometry.IsReduced X']
+    (hY' : AlgebraicGeometry.IsRegular Y') (hdim2 : topologicalKrullDim Y' ≤ 2)
     (hz : ∀ p : D'.subscheme, D'.subschemeι.base p ≠ genericPoint Y')
-    (g' : X' ⟶ Y') (hgp : IsProper g') (hg' : IsBirational g') (U' : Y'.Opens)
+    (g' : X' ⟶ Y') (hgp : IsProper g') (hg' : AlgebraicGeometry.IsBirational g') (U' : Y'.Opens)
     (hU' : IsGreatest { V : Y'.Opens | IsIso (g' ∣_ V) } U')
     (hrange : Set.range (D.subschemeι ≫ g').base ⊆ Set.range D'.subschemeι.base) :
     (∃ y : Y', ∀ t : D.subscheme, g'.base (D.subschemeι.base t) = y) ∨
@@ -352,19 +352,19 @@ public theorem exists_isIso_subschemeMap_or_const (k k' : Type u) [Field k] [Fie
         γ ≫ D'.subschemeι = D.subschemeι ≫ g' ∧ IsIso γ := by
   classical
   have : AlgebraicGeometry.IsIntegral D.subscheme :=
-    isIntegral_subscheme_of_iso_projectiveLineProj D k e
+    AlgebraicGeometry.isIntegral_subscheme_of_iso_projectiveLineProj D k e
   have : AlgebraicGeometry.IsIntegral D'.subscheme :=
-    isIntegral_subscheme_of_iso_projectiveLineProj D' k' e'
+    AlgebraicGeometry.isIntegral_subscheme_of_iso_projectiveLineProj D' k' e'
   obtain ⟨γ, hsq⟩ := exists_subschemeMap_of_range_subset k D' e g' hrange
   by_cases hnc : ∃ y : D'.subscheme, ∀ t : D.subscheme, γ.base t = y
   · obtain ⟨y, hy⟩ := hnc
     refine Or.inl ⟨D'.subschemeι.base y, fun t => ?_⟩
     rw [← Scheme.Hom.comp_apply, ← hsq, Scheme.Hom.comp_apply, hy t]
   · have hgen := map_genericPoint_of_not_const
-      (topologicalKrullDim_eq_one_of_iso_projectiveLineProj k' e') γ hnc
+      (AlgebraicGeometry.topologicalKrullDim_eq_one_of_iso_projectiveLineProj k' e') γ hnc
     exact Or.inr ⟨γ, hsq, isIso_subschemeMap k' e' hgp γ hsq hgen
       (isIso_stalkMap_genericPoint hY' hdim2
-        (topologicalKrullDim_eq_one_of_iso_projectiveLineProj k' e')
+        (AlgebraicGeometry.topologicalKrullDim_eq_one_of_iso_projectiveLineProj k' e')
         (hz (genericPoint D'.subscheme)) g' hgp hg' U' hU' γ hsq hgen)⟩
 
 end Stacks.ResolutionOfSurfaces

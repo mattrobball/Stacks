@@ -19,9 +19,11 @@ profiles.
 
 @[expose] public section
 
-open Matrix
+namespace Stacks
+open _root_.Matrix
 
 namespace AlgebraicGeometry.NumericalType
+open scoped _root_.AlgebraicGeometry
 
 theorem dotProduct_mulVec_five_formula {α : Type*} [Fintype α]
     [DecidableEq α] (A : Matrix α α ℚ) (hA : A.IsSymm)
@@ -68,7 +70,7 @@ private lemma numericalType_dotProduct_eq_zero_iff (T : NumericalType)
     x ⬝ᵥ ((fun i j => (T.intersection i j : ℚ)) *ᵥ x) = 0 ↔
       ∃ q : ℚ, x = q • (fun i => (T.multiplicity i : ℚ)) := by
   obtain ⟨hsymm, hoff, hm, hAm⟩ := intersection_positive_kernel T
-  refine dotProduct_mulVec_eq_zero_iff_of_positive_kernel hsymm hoff hm hAm fun I hI hne hcut => ?_
+  refine Stacks.Matrix.dotProduct_mulVec_eq_zero_iff_of_positive_kernel hsymm hoff hm hAm fun I hI hne hcut => ?_
   refine T.connected ⟨I, hI, hne, fun i hi j hj => ?_⟩
   exact_mod_cast hcut i hi j hj
 
@@ -79,7 +81,7 @@ lemma five_support_quadratic_strictly_negative (T : NumericalType)
     (hnonzero : x (v 0) ≠ 0) :
     x ⬝ᵥ ((fun i j => (T.intersection i j : ℚ)) *ᵥ x) < 0 := by
   obtain ⟨hsymm, hoff, hm, hAm⟩ := intersection_positive_kernel T
-  have hnonpos := dotProduct_mulVec_nonpos_of_positive_kernel hsymm hoff hm hAm x
+  have hnonpos := Stacks.Matrix.dotProduct_mulVec_nonpos_of_positive_kernel hsymm hoff hm hAm x
   by_contra hnot
   have hzero : x ⬝ᵥ ((fun i j => (T.intersection i j : ℚ)) *ᵥ x) = 0 :=
     le_antisymm hnonpos (not_lt.mp hnot)
@@ -310,3 +312,4 @@ lemma fivePathMatrix_reverse_eq_B5 (a b c d e w : ℤ) (hw : 0 ≤ w)
     simp [reverseFive, Equiv.swap_apply_def, fivePathMatrix] <;> omega
 
 end AlgebraicGeometry.NumericalType
+end Stacks

@@ -47,13 +47,14 @@ comparison of Stacks 0A6H carries that to `R𝓗om(K|_U, K|_U) ≅ 𝒪_U`.
 * [Stacks Project, Lemma 36.10.8 (Tag 0A6H)](https://stacks.math.columbia.edu/tag/0A6H)
 -/
 
+namespace Stacks
 attribute [local instance high]
   CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
   CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.MonoidalCategory TopologicalSpace
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.MonoidalCategory _root_.TopologicalSpace
 open Opposite
 
 universe u
@@ -110,6 +111,7 @@ theorem isIso_derivedHomothety_of_isIso_relativeHomothety (K : DerivedCategory (
 end Dualizing
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- **The homothety of `K` is invertible when it is so on affine charts.** Let `K` be an object
 of `D(𝒪_X)` with quasi-coherent cohomology sheaves. If every point of `X` lies in an affine open
@@ -120,10 +122,10 @@ isomorphism.
 On an affine open `K|_U` is the complex associated to `RΓ(U, K)` (Stacks 06Z0), so the
 comparison of Stacks 0A6H (3)(a) identifies `R𝓗om(K|_U, K|_U)` with `𝒪_U`; invertibility of the
 homothety is local on `X`. -/
-theorem isIso_derivedSheafHomothety_of_affineCharts {X : Scheme.{u}}
+theorem isIso_derivedSheafHomothety_of_affineCharts {X : AlgebraicGeometry.Scheme.{u}}
     (K : DerivedCategory X.Modules)
     (hqc : ∀ i : ℤ, ((DerivedCategory.homologyFunctor X.Modules i).obj K).IsQuasicoherent)
-    (h : ∀ x : X, ∃ (U : X.Opens) (_ : IsAffineOpen U), x ∈ U ∧
+    (h : ∀ x : X, ∃ (U : X.Opens) (_ : AlgebraicGeometry.IsAffineOpen U), x ∈ U ∧
       StacksDraft.PseudoCoherence.IsPseudoCoherent ((derivedSectionsUnbounded X U).obj K) ∧
       (DerivedCategory.TStructure.t).plus ((derivedSectionsUnbounded X U).obj K) ∧
       IsIso (Dualizing.relativeHomothety Γ(X, U) ((derivedSectionsUnbounded X U).obj K))) :
@@ -142,8 +144,8 @@ theorem isIso_derivedSheafHomothety_of_affineCharts {X : Scheme.{u}}
   have : IsIso (Dualizing.relativeHomothety Γ(X, U x) M) :=
     (Dualizing.isIso_relativeHomothety_iff_of_iso Γ(X, U x) e₂).2 (hh x)
   have hhM := Dualizing.isIso_derivedHomothety_of_isIso_relativeHomothety Γ(X, U x) M a
-  let r : tilde.functor Γ(X, U x) ⋙ Scheme.Modules.pushforward (hU x).isoSpec.inv ≅
-      tilde.functor Γ(X, U x) ⋙ Scheme.Modules.restrictFunctor (hU x).isoSpec.hom :=
+  let r : AlgebraicGeometry.tilde.functor Γ(X, U x) ⋙ AlgebraicGeometry.Scheme.Modules.pushforward (hU x).isoSpec.inv ≅
+      AlgebraicGeometry.tilde.functor Γ(X, U x) ⋙ AlgebraicGeometry.Scheme.Modules.restrictFunctor (hU x).isoSpec.hom :=
     Functor.isoWhiskerLeft _
       (Stacks.AlgebraicGeometry.OpenBaseChange.restrictFunctorIsoPushforwardInv
         (hU x).isoSpec).symm
@@ -153,8 +155,9 @@ theorem isIso_derivedSheafHomothety_of_affineCharts {X : Scheme.{u}}
     ⟨a, inferInstance⟩ hhM K i
 
 namespace Scheme.Hom
+open scoped _root_.AlgebraicGeometry.Scheme _root_.AlgebraicGeometry.Scheme.Hom
 
-variable {X S : Scheme.{u}} (f : X ⟶ S)
+variable {X S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S)
 
 /-- **The reduction of Stacks 0E2V to the algebraic case.** Let `f : X ⟶ S` be flat and locally
 of finite presentation and let `K` be an object of `D(𝒪_X)` with quasi-coherent cohomology such
@@ -164,10 +167,10 @@ a relative dualizing complex for the chart ring map `Γ(S, V) → Γ(X, U)` (Sta
 
 Over each chart the derived homothety of `RΓ(U, K)` is invertible by Stacks 0E2G, and
 `RΓ(U, K)`, being perfect relative to `Γ(S, V)`, is pseudo-coherent and bounded. -/
-theorem isIso_derivedSheafHomothety_of_isRelativeDualizingComplex_of_sections [Flat f]
-    [LocallyOfFinitePresentation f] (K : DerivedCategory X.Modules)
+theorem isIso_derivedSheafHomothety_of_isRelativeDualizingComplex_of_sections [AlgebraicGeometry.Flat f]
+    [AlgebraicGeometry.LocallyOfFinitePresentation f] (K : DerivedCategory X.Modules)
     (hqc : ∀ i : ℤ, ((DerivedCategory.homologyFunctor X.Modules i).obj K).IsQuasicoherent)
-    (h : ∀ (U : X.Opens) (hU : IsAffineOpen U) (V : S.Opens) (hV : IsAffineOpen V)
+    (h : ∀ (U : X.Opens) (hU : AlgebraicGeometry.IsAffineOpen U) (V : S.Opens) (hV : AlgebraicGeometry.IsAffineOpen V)
       (hUV : U ≤ f ⁻¹ᵁ V),
       letI : Algebra Γ(S, V) Γ(X, U) := (f.appLE V U hUV).hom.toAlgebra
       letI : Module.Flat Γ(S, V) Γ(X, U) := moduleFlat_appLE f hV hU hUV rfl
@@ -178,9 +181,9 @@ theorem isIso_derivedSheafHomothety_of_isRelativeDualizingComplex_of_sections [F
     IsIso (Stacks.SheafOfModules.derivedSheafHomothety X.sheaf K) := by
   refine isIso_derivedSheafHomothety_of_affineCharts K hqc fun x => ?_
   obtain ⟨V, hV, hxV, -⟩ :=
-    exists_isAffineOpen_mem_and_subset (X := S) (x := f.base x) (U := ⊤) (by simp)
+    AlgebraicGeometry.exists_isAffineOpen_mem_and_subset (X := S) (x := f.base x) (U := ⊤) (by simp)
   obtain ⟨U, hU, hxU, hUV⟩ :=
-    exists_isAffineOpen_mem_and_subset (X := X) (x := x) (U := f ⁻¹ᵁ V) hxV
+    AlgebraicGeometry.exists_isAffineOpen_mem_and_subset (X := X) (x := x) (U := f ⁻¹ᵁ V) hxV
   let : Algebra Γ(S, V) Γ(X, U) := (f.appLE V U hUV).hom.toAlgebra
   let : Module.Flat Γ(S, V) Γ(X, U) := moduleFlat_appLE f hV hU hUV rfl
   let : Algebra.FinitePresentation Γ(S, V) Γ(X, U) :=
@@ -196,8 +199,9 @@ theorem isIso_derivedSheafHomothety_of_isRelativeDualizingComplex_of_sections [F
 end Scheme.Hom
 
 namespace Scheme.Hom.IsRelativeDualizingComplex
+open scoped _root_.AlgebraicGeometry.Scheme _root_.AlgebraicGeometry.Scheme.Hom
 
-variable {X S : Scheme.{u}} {f : X ⟶ S} [Flat f] [LocallyOfFinitePresentation f]
+variable {X S : AlgebraicGeometry.Scheme.{u}} {f : X ⟶ S} [AlgebraicGeometry.Flat f] [AlgebraicGeometry.LocallyOfFinitePresentation f]
 
 /-- **Stacks 0E2V.** Let `f : X ⟶ S` be flat and locally of finite presentation and let `(K, ξ)`
 be a relative dualizing complex for `f` (Stacks 0E2T), relative to an open `W ⊆ X ×_S X` through
@@ -224,3 +228,4 @@ end Scheme.Hom.IsRelativeDualizingComplex
 end AlgebraicGeometry
 
 end
+end Stacks

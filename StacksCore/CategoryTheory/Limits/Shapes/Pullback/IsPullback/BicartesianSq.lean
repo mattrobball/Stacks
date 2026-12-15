@@ -12,23 +12,26 @@ with compatible maps into a monomorphism. It is `IsPullback.prod_lift` transport
 
 @[expose] public section
 
+namespace Stacks
 namespace CategoryTheory
+open scoped _root_.CategoryTheory
 
-open Limits
+open _root_.CategoryTheory.Limits
 
 variable {C : Type*} [Category* C] [HasZeroMorphisms C]
 
 namespace IsPullback
+open scoped _root_.CategoryTheory.IsPullback
 
 /-- Pairing a pullback square with a compatible map into a monomorphism: if the square with sides
 `fst, snd, ι, f` is a pullback, `ι'` is a monomorphism and `g' ≫ ι' = snd ≫ g`, then the square
 with sides `(fst, g'), snd, ι ⊕ ι', (f, g)` is a pullback. This is `IsPullback.prod_lift`
 transported along `biprod.isoProd`. -/
 theorem biprod_lift {P X Y Z X' Z' : C} {fst : P ⟶ X} {snd : P ⟶ Y} {ι : X ⟶ Z} {f : Y ⟶ Z}
-    (h : IsPullback fst snd ι f) {ι' : X' ⟶ Z'} [Mono ι'] {g' : P ⟶ X'} {g : Y ⟶ Z'}
+    (h : CategoryTheory.IsPullback fst snd ι f) {ι' : X' ⟶ Z'} [CategoryTheory.Mono ι'] {g' : P ⟶ X'} {g : Y ⟶ Z'}
     (w : g' ≫ ι' = snd ≫ g) [HasBinaryBiproduct X X'] [HasBinaryBiproduct Z Z'] :
-    IsPullback (biprod.lift fst g') snd (biprod.map ι ι') (biprod.lift f g) := by
-  refine (h.prod_lift w).of_iso (Iso.refl _) (biprod.isoProd X X').symm (Iso.refl _)
+    CategoryTheory.IsPullback (biprod.lift fst g') snd (biprod.map ι ι') (biprod.lift f g) := by
+  refine ((prod_lift h w)).of_iso (CategoryTheory.Iso.refl _) (biprod.isoProd X X').symm (CategoryTheory.Iso.refl _)
     (biprod.isoProd Z Z').symm ?_ ?_ ?_ ?_
   · ext <;> simp
   · simp
@@ -38,3 +41,4 @@ theorem biprod_lift {P X Y Z X' Z' : C} {fst : P ⟶ X} {snd : P ⟶ Y} {ι : X 
 end IsPullback
 
 end CategoryTheory
+end Stacks

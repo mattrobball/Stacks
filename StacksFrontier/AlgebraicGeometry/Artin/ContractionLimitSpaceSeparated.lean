@@ -31,15 +31,17 @@ proof of Stacks 0GI5.
 * [Stacks Project, Tag 0GI5](https://stacks.math.columbia.edu/tag/0GI5)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-- Pullbacks of presheaves on the big fppf site (instance search times out without this
 shortcut). -/
@@ -55,9 +57,9 @@ local instance (priority := high) hasPullback_presheaf_ContractionLimitSpaceSepa
 theorem isSeparated_of_isClosedImmersion_lift_kernelPair {Y : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
     (hY : IsAlgebraicSpace B S hS Y) {V N R : BigFppfOver B S hS} (pY : Y ⟶ yoneda.obj V)
     {q : yoneda.obj N ⟶ Y}
-    (hqs : (MorphismProperty.inverseImage (@Surjective.{u} : MorphismProperty Scheme.{u})
+    (hqs : (MorphismProperty.inverseImage (@AlgebraicGeometry.Surjective.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf q)
-    (hqe : (MorphismProperty.inverseImage (@Etale.{u} : MorphismProperty Scheme.{u})
+    (hqe : (MorphismProperty.inverseImage (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf q)
     {s t : R ⟶ N} (hR : IsPullback (yoneda.map s) (yoneda.map t) q q)
     {n₀ : N ⟶ V} (hn₀ : yoneda.map n₀ = q ≫ pY)
@@ -70,7 +72,7 @@ theorem isSeparated_of_isClosedImmersion_lift_kernelPair {Y : (BigFppfOver B S h
       (q ≫ pY) (q ≫ pY) := by
     rw [← hn₀]
     exact (IsPullback.of_hasPullback n₀ n₀).map yoneda
-  let m : yoneda.obj (pullback n₀ n₀) ⟶ pullback pY pY :=
+  let m : yoneda.obj (Limits.pullback n₀ n₀) ⟶ Limits.pullback pY pY :=
     pullback.lift (yoneda.map (pullback.fst n₀ n₀) ≫ q) (yoneda.map (pullback.snd n₀ n₀) ≫ q)
       (by rw [Category.assoc, Category.assoc]; exact hY'.w)
   have hQ := pullback_map_diagonal_isPullback (f := q) (g := q) (i := pY)
@@ -96,19 +98,19 @@ theorem isSeparated_of_isClosedImmersion_lift_kernelPair {Y : (BigFppfOver B S h
       · rw [pullback.lift_snd, Category.assoc, pullback.lift_snd, ← Category.assoc,
           IsPullback.isoPullback_inv_snd]
   have hcl : (MorphismProperty.inverseImage
-      (@AlgebraicGeometry.IsClosedImmersion.{u} : MorphismProperty Scheme.{u}) T).presheaf
+      (@AlgebraicGeometry.IsClosedImmersion.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}) T).presheaf
       (yoneda.map ι) := (presheaf_yoneda_map_iff B S hS inferInstance ι).2 hci
   have hd := Stacks.SeparationLocal.relativelyRepresentable_diagonal B S hS hY pY
   have : MorphismProperty.IsLocalAtTarget
-      (@AlgebraicGeometry.IsClosedImmersion.{u} : MorphismProperty Scheme.{u})
-      Scheme.fppfPrecoverage :=
+      (@AlgebraicGeometry.IsClosedImmersion.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
+      AlgebraicGeometry.Scheme.fppfPrecoverage :=
     Stacks.Descent.isLocalAtTarget_fppfPrecoverage _
   refine presheaf_of_etale_cover B S hS _ hd fun a g => ?_
   let g₁ := g ≫ pullback.fst pY pY
   let g₂ := g ≫ pullback.snd pY pY
   have chart : ∀ {a : BigFppfOver B S hS} (g : yoneda.obj a ⟶ Y),
       ∃ (b : BigFppfOver B S hS) (c : b ⟶ a) (e : yoneda.obj b ⟶ yoneda.obj N),
-        e ≫ q = yoneda.map c ≫ g ∧ Surjective (T.map c) ∧ Etale (T.map c) :=
+        e ≫ q = yoneda.map c ≫ g ∧ AlgebraicGeometry.Surjective (T.map c) ∧ AlgebraicGeometry.Etale (T.map c) :=
     fun g => ⟨_, hqe.rep.snd g, hqe.rep.fst g, hqe.rep.w g, hqs.property_snd g,
       hqe.property_snd g⟩
   obtain ⟨b₁, c₁, e₁, he₁, hc₁s, hc₁e⟩ := chart g₁
@@ -144,15 +146,15 @@ theorem isSeparated_of_isClosedImmersion_lift_kernelPair {Y : (BigFppfOver B S h
 finite type over it.** -/
 theorem isFiniteType_of_affine_atlas {Y : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
     (_hY : IsAlgebraicSpace B S hS Y) {V N : BigFppfOver B S hS}
-    (hV : IsAffine ((BigFppfOver.toScheme B S hS).obj V))
-    (hN : IsAffine ((BigFppfOver.toScheme B S hS).obj N)) (pY : Y ⟶ yoneda.obj V)
+    (hV : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj V))
+    (hN : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj N)) (pY : Y ⟶ yoneda.obj V)
     {q : yoneda.obj N ⟶ Y}
-    (hqs : (MorphismProperty.inverseImage (@Surjective.{u} : MorphismProperty Scheme.{u})
+    (hqs : (MorphismProperty.inverseImage (@AlgebraicGeometry.Surjective.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf q)
-    (hqe : (MorphismProperty.inverseImage (@Etale.{u} : MorphismProperty Scheme.{u})
+    (hqe : (MorphismProperty.inverseImage (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf q)
     {n₀ : N ⟶ V} (hn₀ : yoneda.map n₀ = q ≫ pY)
-    (hlft : LocallyOfFiniteType ((BigFppfOver.toScheme B S hS).map n₀)) :
+    (hlft : AlgebraicGeometry.LocallyOfFiniteType ((BigFppfOver.toScheme B S hS).map n₀)) :
     IsFiniteType B S hS pY := by
   refine ⟨isLocallyOfFiniteType_of_exists_surjective_etale_source_chart B S hS
     ⟨N, q, hqs, hqe, ?_⟩, ?_⟩
@@ -168,3 +170,4 @@ theorem isFiniteType_of_affine_atlas {Y : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
 end AlgebraicGeometry.Space
 
 end
+end Stacks

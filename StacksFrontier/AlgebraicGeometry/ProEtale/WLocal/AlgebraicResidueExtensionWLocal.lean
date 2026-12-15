@@ -61,9 +61,11 @@ is private to another file, so it is repeated here as a private lemma.
 * [Stacks Project, Tag 0979](https://stacks.math.columbia.edu/tag/0979)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
 namespace AlgebraicGeometry.ProEtale
+open scoped _root_.AlgebraicGeometry
 
 open TopologicalSpace
 
@@ -172,3 +174,4 @@ theorem exists_isIndZariski_wLocal_of_isAlgebraic_residueField (f : A →+* B) (
 end AlgebraicGeometry.ProEtale
 
 end
+end Stacks

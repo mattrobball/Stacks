@@ -21,17 +21,19 @@ Supplementary declarations for the module above, kept in their own module.
 
 @[expose] public section
 
-open CategoryTheory Cardinal TopologicalSpace
+namespace Stacks
+open CategoryTheory _root_.Cardinal TopologicalSpace
 
 namespace Cardinal
 
 end Cardinal
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 end AlgebraicGeometry
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits Cardinal TopologicalSpace
+open AlgebraicGeometry _root_.AlgebraicGeometry CategoryTheory CategoryTheory.Limits Cardinal _root_.Cardinal TopologicalSpace
 
 universe w v u
 
@@ -72,10 +74,11 @@ lemma exists_small_affine_refinement (X : Scheme.{u}) (𝒞 : FppfCovering.{v} X
       rw [hVcov ⟨W, hW⟩]; exact htW
     obtain ⟨k, x, hxV, hxt⟩ := Set.mem_iUnion.mp htU
     exact ⟨⟨⟨W, hW⟩, k⟩, ⟨x, hxV⟩, hxt⟩
-  · exact Cardinal.mk_sigma_fin_le n X.aleph0_le_size X.mk_affineOpens_le_size
+  · exact Cardinal.mk_sigma_fin_le n (AlgebraicGeometry.Scheme.aleph0_le_size X) (AlgebraicGeometry.Scheme.mk_affineOpens_le_size X)
   · rintro ⟨U, k⟩
     have := 𝒞.flat (a U k)
     have := 𝒞.lfp (a U k)
     have : IsAffine (V U k).toScheme := hVaff U k
     exact Scheme.size_le_of_locallyOfFiniteType ((V U k).ι ≫ 𝒞.f (a U k))
 
+end Stacks

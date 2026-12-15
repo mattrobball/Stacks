@@ -139,15 +139,17 @@ no second module universe to be polymorphic in.
 * [Stacks Project, Tag 09WW](https://stacks.math.columbia.edu/tag/09WW)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-! ### The pullback of an object along a morphism of test schemes -/
 
@@ -214,8 +216,8 @@ theorem comp_cancel_right (Φ : PicardHom C D) {m n : PicardHom A C}
   obtain ⟨nb, nf, ni⟩ := n
   change mb = nb at hb
   subst hb
-  have h : Functor.fibreComp (baseChangeCompComparison s.f mb Φ.base) mf Φ.fibre =
-      Functor.fibreComp (baseChangeCompComparison s.f mb Φ.base) nf Φ.fibre :=
+  have h : CategoryTheory.Functor.fibreComp (baseChangeCompComparison s.f mb Φ.base) mf Φ.fibre =
+      CategoryTheory.Functor.fibreComp (baseChangeCompComparison s.f mb Φ.base) nf Φ.fibre :=
     by
     have h0 : (PicardHom.comp (⟨mb, mf, mi⟩ : PicardHom A C) Φ).fibre =
         (PicardHom.comp (⟨mb, nf, ni⟩ : PicardHom A C) Φ).fibre :=
@@ -223,7 +225,7 @@ theorem comp_cancel_right (Φ : PicardHom C D) {m n : PicardHom A C}
     dsimp only [PicardHom.comp] at h0
     exact h0
   exact mk_eq_mk_of_fibre_eq
-    (Functor.fibreComp_left_injective (baseChangeCompComparison s.f mb Φ.base) Φ.fibre h)
+    (CategoryTheory.Functor.fibreComp_left_injective (baseChangeCompComparison s.f mb Φ.base) Φ.fibre h)
 
 end PicardHom
 
@@ -254,7 +256,7 @@ def fillIn (Φ : PicardHom y x) (β : z.T ⟶ y.T)
     (c : (modulePullback B S hS (baseChangeMap s.f (β ≫ Φ.base))).obj x.lineBundle ⟶
       z.lineBundle) [IsIso c] : PicardHom z y where
   base := β
-  fibre := Functor.fibreCompLeftInv (baseChangeCompComparison s.f β Φ.base) Φ.fibre c
+  fibre := CategoryTheory.Functor.fibreCompLeftInv (baseChangeCompComparison s.f β Φ.base) Φ.fibre c
   isIso_fibre := inferInstance
 
 @[simp]
@@ -269,7 +271,7 @@ theorem fillIn_comp (Φ : PicardHom y x) (β : z.T ⟶ y.T)
       z.lineBundle) (hc : IsIso c) :
     (fillIn Φ β c).comp Φ = ⟨β ≫ Φ.base, c, hc⟩ := by
   exact PicardHom.mk_eq_mk_of_fibre_eq
-    (Functor.fibreComp_fibreCompLeftInv (baseChangeCompComparison s.f β Φ.base) Φ.fibre c)
+    (CategoryTheory.Functor.fibreComp_fibreCompLeftInv (baseChangeCompComparison s.f β Φ.base) Φ.fibre c)
 
 /-- **The fill-in is the only one.**  A morphism of `Picardstack_{X/B}` with the given base map
 which factors the given morphism is the fill-in. -/
@@ -301,7 +303,7 @@ theorem picardProjection_isFiberedInGroupoids_schemesOver
     (hc : ModulePushforwardCoherence B S hS) {s : PicardSituation B S hS}
     (cd : PicardCategoryData hc s) :
     letI : Category.{u + 1} (PicardObject s) := cd.category
-    cd.projection.IsFiberedInGroupoids := by
+    (CategoryTheory.Functor.IsFiberedInGroupoids cd.projection) := by
   let _ : Category.{u + 1} (PicardObject s) := cd.category
   have key : ∀ {A C : PicardObject s} (m : A ⟶ C),
       (cd.homEquiv m).base =
@@ -370,14 +372,15 @@ identities and the composition of the category need, and
 theorem picardProjection_isFiberedInGroupoids (hc : ModulePushforwardCoherence B S hS)
     {s : PicardSituation B S hS} (cd : PicardCategoryData hc s) :
     letI : Category.{u + 1} (PicardObject s) := cd.category
-    Functor.IsFiberedInGroupoids
+    CategoryTheory.Functor.IsFiberedInGroupoids
       (cd.projection ⋙ CostructuredArrow.proj (schemeSpaceFunctor B S hS) s.base) :=
   let : Category.{u + 1} (PicardObject s) := cd.category
-  Functor.IsFiberedInGroupoids.comp cd.projection
+  CategoryTheory.Functor.IsFiberedInGroupoids.comp cd.projection
     (CostructuredArrow.proj (schemeSpaceFunctor B S hS) s.base)
     (picardProjection_isFiberedInGroupoids_schemesOver hc cd)
-    (Functor.IsFiberedInGroupoids.costructuredArrow_proj (schemeSpaceFunctor B S hS) s.base)
+    (CategoryTheory.Functor.IsFiberedInGroupoids.costructuredArrow_proj (schemeSpaceFunctor B S hS) s.base)
 
 end AlgebraicGeometry.Space
 
 end
+end Stacks

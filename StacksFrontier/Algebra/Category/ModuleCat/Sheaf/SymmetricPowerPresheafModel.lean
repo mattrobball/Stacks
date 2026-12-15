@@ -36,44 +36,46 @@ degreewise by `SheafOfModules.GradedAlgebra.IsUniversal.pieceIso`.
 * [Stacks Project, Section 17.21](https://stacks.math.columbia.edu/tag/01CF)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Sheaf Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Sheaf Opposite
 
 universe v u w
 
 namespace SheafOfModules
+open scoped _root_.SheafOfModules
 
-open PresheafOfModules Stacks.GradedAlgebra
+open _root_.PresheafOfModules Stacks.GradedAlgebra
 
 variable {C : Type u} [Category.{v} C] (J : GrothendieckTopology C)
   [J.HasSheafCompose (forget₂ CommRingCat.{w} RingCat.{w})]
   {Osharp : Sheaf J CommRingCat.{w}}
   [J.WEqualsLocallyBijective AddCommGrpCat.{w}] [HasWeakSheafify J AddCommGrpCat.{w}]
-  (P : PresheafOfModules.{w} (toRingCat J Osharp).obj)
+  (P : PresheafOfModules.{w} (CategoryTheory.Sheaf.toRingCat J Osharp).obj)
 
 /-- The sheafification of a presheaf of modules over the structure sheaf. -/
-noncomputable abbrev sheafifyModulePresheaf : SheafOfModules.{w} (toRingCat J Osharp) :=
-  (PresheafOfModules.sheafification (𝟙 (toRingCat J Osharp).obj)).obj P
+noncomputable abbrev sheafifyModulePresheaf : SheafOfModules.{w} (CategoryTheory.Sheaf.toRingCat J Osharp) :=
+  (PresheafOfModules.sheafification (𝟙 (CategoryTheory.Sheaf.toRingCat J Osharp).obj)).obj P
 
-variable {F : SheafOfModules.{w} (toRingCat J Osharp)}
+variable {F : SheafOfModules.{w} (CategoryTheory.Sheaf.toRingCat J Osharp)}
   (A : TensorExteriorSymmetricAlgebras J F) (e : F ≅ sheafifyModulePresheaf J P)
 
 /-- The sheafified sectionwise symmetric algebra of a presheaf model `P` of `F` is a symmetric
 algebra of `F`, along `e : F ≅ sheafifyModulePresheaf J P`. -/
 theorem isSymmetricAlgebra_sheafifyModulePresheaf :
     GradedAlgebra.IsSymmetricAlgebra
-      ((symPowIntGradedAlgebra P).sheafify (𝟙 (toRingCat J Osharp).obj))
-      (e.hom ≫ (symPowIntGradedAlgebra P).sheafifyGen
-        (𝟙 (toRingCat J Osharp).obj) (symPowIntGen P)) :=
+      ((PresheafOfModules.symPowIntGradedAlgebra P).sheafify (𝟙 (CategoryTheory.Sheaf.toRingCat J Osharp).obj))
+      (e.hom ≫ (PresheafOfModules.symPowIntGradedAlgebra P).sheafifyGen
+        (𝟙 (CategoryTheory.Sheaf.toRingCat J Osharp).obj) (PresheafOfModules.symPowIntGen P)) :=
   GradedAlgebra.isSymmetricAlgebra_ofIso e
-    (isSymmetricAlgebra_sheafify_symmetricAlgebra (𝟙 (toRingCat J Osharp).obj) P)
+    (PresheafOfModules.isSymmetricAlgebra_sheafify_symmetricAlgebra (𝟙 (CategoryTheory.Sheaf.toRingCat J Osharp).obj) P)
 
 /-- The comparison between the sheafification of the sectionwise degree-`n` symmetric power of a
 presheaf model `P` of `F` and the degree-`n` symmetric power of `F`. -/
 noncomputable def presheafModelSymmetricPowerIso (n : ℤ) :
-    (PresheafOfModules.sheafification (𝟙 (toRingCat J Osharp).obj)).obj
-        (symPowInt n P) ≅ A.symmetric.piece n :=
+    (PresheafOfModules.sheafification (𝟙 (CategoryTheory.Sheaf.toRingCat J Osharp).obj)).obj
+        (PresheafOfModules.symPowInt n P) ≅ A.symmetric.piece n :=
   GradedAlgebra.IsUniversal.pieceIso
     (isSymmetricAlgebra_sheafifyModulePresheaf J P e).isUniversal
     A.symmetric_isSymmetricAlgebra.isUniversal n
@@ -81,8 +83,8 @@ noncomputable def presheafModelSymmetricPowerIso (n : ℤ) :
 /-- The comparison carries the unit to the unit. -/
 theorem presheafModelSymmetricPowerIso_one (X : Cᵒᵖ) :
     (presheafModelSymmetricPowerIso J P A e 0).hom.val.app X
-        (Hom.app (PresheafOfModules.sheafifyUnit (𝟙 (toRingCat J Osharp).obj)
-          (symPowInt 0 P)) X ((symPowIntGradedAlgebra P).one.eval X)) =
+        (PresheafOfModules.Hom.app (PresheafOfModules.sheafifyUnit (𝟙 (CategoryTheory.Sheaf.toRingCat J Osharp).obj)
+          (PresheafOfModules.symPowInt 0 P)) X ((PresheafOfModules.symPowIntGradedAlgebra P).one.eval X)) =
       A.symmetric.one.eval X :=
   GradedAlgebra.IsUniversal.pieceIso_one
     (isSymmetricAlgebra_sheafifyModulePresheaf J P e).isUniversal
@@ -90,13 +92,13 @@ theorem presheafModelSymmetricPowerIso_one (X : Cᵒᵖ) :
 
 /-- The comparison is multiplicative on homogeneous local sections. -/
 theorem presheafModelSymmetricPowerIso_mul (i j : ℤ) (X : Cᵒᵖ)
-    (x : ((PresheafOfModules.sheafification (𝟙 (toRingCat J Osharp).obj)).obj
-      (symPowInt i P)).val.obj X)
-    (y : ((PresheafOfModules.sheafification (𝟙 (toRingCat J Osharp).obj)).obj
-      (symPowInt j P)).val.obj X) :
+    (x : ((PresheafOfModules.sheafification (𝟙 (CategoryTheory.Sheaf.toRingCat J Osharp).obj)).obj
+      (PresheafOfModules.symPowInt i P)).val.obj X)
+    (y : ((PresheafOfModules.sheafification (𝟙 (CategoryTheory.Sheaf.toRingCat J Osharp).obj)).obj
+      (PresheafOfModules.symPowInt j P)).val.obj X) :
     (presheafModelSymmetricPowerIso J P A e (i + j)).hom.val.app X
-        (((symPowIntGradedAlgebra P).sheafify
-          (𝟙 (toRingCat J Osharp).obj)).mul i j |>.app X x y) =
+        (((PresheafOfModules.symPowIntGradedAlgebra P).sheafify
+          (𝟙 (CategoryTheory.Sheaf.toRingCat J Osharp).obj)).mul i j |>.app X x y) =
       (A.symmetric.mul i j).app X
         ((presheafModelSymmetricPowerIso J P A e i).hom.val.app X x)
         ((presheafModelSymmetricPowerIso J P A e j).hom.val.app X y) :=
@@ -106,8 +108,8 @@ theorem presheafModelSymmetricPowerIso_mul (i j : ℤ) (X : Cᵒᵖ)
 
 /-- The comparison matches the degree-one generators. -/
 theorem presheafModelSymmetricPowerIso_generator :
-    (e.hom ≫ (symPowIntGradedAlgebra P).sheafifyGen
-          (𝟙 (toRingCat J Osharp).obj) (symPowIntGen P)) ≫
+    (e.hom ≫ (PresheafOfModules.symPowIntGradedAlgebra P).sheafifyGen
+          (𝟙 (CategoryTheory.Sheaf.toRingCat J Osharp).obj) (PresheafOfModules.symPowIntGen P)) ≫
         (presheafModelSymmetricPowerIso J P A e 1).hom =
       A.symmetricGenerator :=
   GradedAlgebra.IsUniversal.pieceIso_generator
@@ -117,3 +119,4 @@ theorem presheafModelSymmetricPowerIso_generator :
 end SheafOfModules
 
 end
+end Stacks

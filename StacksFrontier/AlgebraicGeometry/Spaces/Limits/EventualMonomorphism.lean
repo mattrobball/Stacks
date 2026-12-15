@@ -40,9 +40,10 @@ says that `Y ⟶ Xᵢ` is a monomorphism.
 * [Stacks Project, Tag 084P](https://stacks.math.columbia.edu/tag/084P)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Filter Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Filter Opposite
 
 universe u v
 
@@ -63,13 +64,14 @@ theorem isPullback_map_diagonal_of_comp_eq {Y Y' P Q : C} (a : Y ⟶ P) (b : Y' 
   exact pullback_map_diagonal_isPullback a b i
 
 namespace Cone
+open scoped _root_.CategoryTheory.Limits.Cone
 
 variable {J : Type*} [Category* J] {D : J ⥤ C} (c : Cone D) {Y : C} (f : Y ⟶ c.pt)
 
 /-- The inverse system of the kernel pairs `Y ×_{D j} Y` of the composites `Y ⟶ c.pt ⟶ D j`,
 with the transition morphisms induced by those of `D`. -/
 noncomputable abbrev kernelPairDiagram : J ⥤ C where
-  obj j := pullback (f ≫ c.π.app j) (f ≫ c.π.app j)
+  obj j := Limits.pullback (f ≫ c.π.app j) (f ≫ c.π.app j)
   map {j k} φ := pullback.map _ _ _ _ (𝟙 Y) (𝟙 Y) (D.map φ) (by simp) (by simp)
   map_id j := by apply pullback.hom_ext <;> simp
   map_comp φ ψ := by apply pullback.hom_ext <;> simp
@@ -78,20 +80,20 @@ noncomputable abbrev kernelPairDiagram : J ⥤ C where
 `pullback.fst`. -/
 @[reassoc (attr := simp)]
 theorem kernelPairDiagram_map_fst {j k : J} (φ : j ⟶ k) :
-    (c.kernelPairDiagram f).map φ ≫ pullback.fst _ _ = pullback.fst _ _ := by
+    ((Limits.Cone.kernelPairDiagram c f)).map φ ≫ pullback.fst _ _ = pullback.fst _ _ := by
   simp [kernelPairDiagram]
 
 /-- The transition morphisms of the system of kernel pairs commute with the second projections
 `pullback.snd`. -/
 @[reassoc (attr := simp)]
 theorem kernelPairDiagram_map_snd {j k : J} (φ : j ⟶ k) :
-    (c.kernelPairDiagram f).map φ ≫ pullback.snd _ _ = pullback.snd _ _ := by
+    ((Limits.Cone.kernelPairDiagram c f)).map φ ≫ pullback.snd _ _ = pullback.snd _ _ := by
   simp [kernelPairDiagram]
 
 /-- Each transition morphism of the system of kernel pairs is a base change of the relative
 diagonal of the corresponding transition morphism of `D`. -/
 theorem isPullback_kernelPairDiagram_map {j k : J} (φ : j ⟶ k) :
-    IsPullback (pullback.fst _ _ ≫ f ≫ c.π.app j) ((c.kernelPairDiagram f).map φ)
+    IsPullback (pullback.fst _ _ ≫ f ≫ c.π.app j) (((Limits.Cone.kernelPairDiagram c f)).map φ)
       (pullback.diagonal (D.map φ))
       (pullback.map _ _ _ _ (f ≫ c.π.app j) (f ≫ c.π.app j) (𝟙 (D.obj k)) (by simp)
         (by simp)) :=
@@ -99,7 +101,7 @@ theorem isPullback_kernelPairDiagram_map {j k : J} (φ : j ⟶ k) :
     (f ≫ c.π.app k) (f ≫ c.π.app k) (by simp) (by simp)
 
 /-- The cone of relative diagonals `Y ⟶ Y ×_{D j} Y` over the system of kernel pairs. -/
-noncomputable abbrev kernelPairDiagonalCone : Cone (c.kernelPairDiagram f) where
+noncomputable abbrev kernelPairDiagonalCone : Cone ((Limits.Cone.kernelPairDiagram c f)) where
   pt := Y
   π :=
     { app := fun j => pullback.diagonal (f ≫ c.π.app j)
@@ -109,17 +111,17 @@ noncomputable abbrev kernelPairDiagonalCone : Cone (c.kernelPairDiagram f) where
 point of a limiting cone form a limiting cone over the kernel pairs at the stages: the limit of
 the kernel pairs is the kernel pair `Y ×_{c.pt} Y`, which is `Y` as `f` is a monomorphism. -/
 noncomputable def isLimitKernelPairDiagonalCone [IsCofiltered J] (hc : IsLimit c) [Mono f] :
-    IsLimit (c.kernelPairDiagonalCone f) := by
+    IsLimit ((Limits.Cone.kernelPairDiagonalCone c f)) := by
   have j₀ : J := Classical.choice IsCofiltered.nonempty
-  have hfst : ∀ (σ : Cone (c.kernelPairDiagram f)) (j : J),
+  have hfst : ∀ (σ : Cone ((Limits.Cone.kernelPairDiagram c f))) (j : J),
       σ.π.app j ≫ pullback.fst _ _ = σ.π.app j₀ ≫ pullback.fst _ _ := fun σ j => by
     rw [← σ.w (IsCofiltered.minToLeft j j₀), ← σ.w (IsCofiltered.minToRight j j₀),
       Category.assoc, Category.assoc, kernelPairDiagram_map_fst, kernelPairDiagram_map_fst]
-  have hsnd : ∀ (σ : Cone (c.kernelPairDiagram f)) (j : J),
+  have hsnd : ∀ (σ : Cone ((Limits.Cone.kernelPairDiagram c f))) (j : J),
       σ.π.app j ≫ pullback.snd _ _ = σ.π.app j₀ ≫ pullback.snd _ _ := fun σ j => by
     rw [← σ.w (IsCofiltered.minToLeft j j₀), ← σ.w (IsCofiltered.minToRight j j₀),
       Category.assoc, Category.assoc, kernelPairDiagram_map_snd, kernelPairDiagram_map_snd]
-  have hfstsnd : ∀ σ : Cone (c.kernelPairDiagram f),
+  have hfstsnd : ∀ σ : Cone ((Limits.Cone.kernelPairDiagram c f)),
       σ.π.app j₀ ≫ pullback.fst _ _ = σ.π.app j₀ ≫ pullback.snd _ _ := fun σ => by
     refine (cancel_mono f).1 (hc.hom_ext fun j => ?_)
     have h := σ.π.app j ≫= pullback.condition (f := f ≫ c.π.app j) (g := f ≫ c.π.app j)
@@ -140,15 +142,16 @@ end Cone
 end CategoryTheory.Limits
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 /-- Pullbacks of presheaves on the big fppf site (instance search times out without this
 shortcut). -/
 private instance hasPullbacks_presheaf_eventualMonomorphism
-    (B : BigFppfSite.{u}) (S : Scheme.{u}) (contains : B.Contains S) :
+    (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (contains : B.Contains S) :
     HasPullbacks ((BigFppfOver B S contains)ᵒᵖ ⥤ Type u) := inferInstance
 
 private instance (priority := high) hasPullback_presheaf_eventualMonomorphism
-    {B : BigFppfSite.{u}} {S : Scheme.{u}} {contains : B.Contains S}
+    {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {contains : B.Contains S}
     {X Y Z : (BigFppfOver B S contains)ᵒᵖ ⥤ Type u} (f : X ⟶ Z) (g : Y ⟶ Z) :
     HasLimit (cospan f g) :=
   HasLimitsOfShape.has_limit _
@@ -159,7 +162,7 @@ algebraic space `Bspace`, with affine transition morphisms and quasi-separated s
 `Bspace`.  Then `Y ⟶ Xᵢ` is a monomorphism for all sufficiently large `i`. -/
 @[stacks 0828 "part (4): monomorphism"]
 theorem eventually_mono_comp_limitπ
-    (B : BigFppfSite.{u}) (S : Scheme.{u}) (contains : B.Contains S)
+    (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (contains : B.Contains S)
     {I : Type v} [Preorder I] [Nonempty I] [IsDirected I (· ≤ ·)]
     (Bspace : (BigFppfOver B S contains)ᵒᵖ ⥤ Type u)
     (algebraicBase : IsAlgebraicSpace B S contains Bspace)
@@ -179,9 +182,9 @@ theorem eventually_mono_comp_limitπ
   classical
   obtain ⟨i₀⟩ := ‹Nonempty I›
   -- The system `Zₐ = Y ×_{Xₐ} Y` of kernel pairs and the cone of diagonals over it.
-  let Z := c.kernelPairDiagram f
-  let δ := c.kernelPairDiagonalCone f
-  have hδ : IsLimit δ := c.isLimitKernelPairDiagonalCone f isLimit
+  let Z := (CategoryTheory.Limits.Cone.kernelPairDiagram c f)
+  let δ := (CategoryTheory.Limits.Cone.kernelPairDiagonalCone c f)
+  have hδ : IsLimit δ := (CategoryTheory.Limits.Cone.isLimitKernelPairDiagonalCone c f isLimit)
   -- Its transition morphisms are closed immersions.
   have hAffineOp : ∀ {a b : Iᵒᵖ} (φ : a ⟶ b), IsAffineHom B S contains (D.map φ) := by
     intro a b φ
@@ -190,11 +193,11 @@ theorem eventually_mono_comp_limitπ
     exact affine h
   have _ : MorphismProperty.IsStableUnderBaseChange
       (MorphismProperty.presheaf (MorphismProperty.inverseImage
-        (@_root_.AlgebraicGeometry.IsClosedImmersion.{u} : MorphismProperty Scheme.{u})
+        (@_root_.AlgebraicGeometry.IsClosedImmersion.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
         (BigFppfOver.toScheme B S contains))) :=
     MorphismProperty.relative_isStableUnderBaseChange _
   have hZclosed : ∀ {a b : Iᵒᵖ} (φ : a ⟶ b), IsClosedImmersion B S contains (Z.map φ) :=
-    fun {a b} φ => MorphismProperty.of_isPullback (c.isPullback_kernelPairDiagram_map f φ)
+    fun {a b} φ => MorphismProperty.of_isPullback ((CategoryTheory.Limits.Cone.isPullback_kernelPairDiagram_map c f φ))
       (isSeparated_of_isAffineHom B S contains (D.map φ) (algebraicStage a.unop)
         (algebraicStage b.unop) (hAffineOp φ))
   have hZalg : ∀ a : Iᵒᵖ, IsAlgebraicSpace B S contains (Z.obj a) := fun a =>
@@ -249,3 +252,4 @@ theorem eventually_mono_comp_limitπ
 end AlgebraicGeometry.Space
 
 end
+end Stacks

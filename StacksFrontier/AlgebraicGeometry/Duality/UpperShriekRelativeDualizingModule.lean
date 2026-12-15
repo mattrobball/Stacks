@@ -39,7 +39,7 @@ the sections of `H⁰(a(𝒪_X))` over `π⁻¹U = Spec(B')` are `Hom_A(B', A)`,
 -- This file uses the locally small derived-category models below, which are not
 -- global instances (see `StacksFrontier.Homology.DerivedCategory.LocallySmall`):
 -- `D(𝒪_X)` for a scheme.
-attribute [local instance] AlgebraicGeometry.Scheme.Modules.hasDerivedCategory
+attribute [local instance] Stacks.AlgebraicGeometry.Scheme.Modules.hasDerivedCategory
 
 @[expose] public noncomputable section
 
@@ -51,14 +51,14 @@ namespace Stacks.Duality
 
 open DerivedPushforward Stacks.Discriminant
 
-variable {S : Scheme.{u}} [IsNoetherian S] {X Y : FTS S} (f : X ⟶ Y)
+variable {S : Scheme.{u}} [AlgebraicGeometry.IsNoetherian S] {X Y : AlgebraicGeometry.FTS S} (f : X ⟶ Y)
 
 /-- The underlying morphism of a morphism of `FTS S` is quasi-compact. -/
 instance quasiCompact_left_of_fts : QuasiCompact f.left :=
   quasiCompact_of_compactSpace _
 
 /-- `H⁰(f^!𝒪_Y)`, for `f^!` computed at the compactification `j`. -/
-abbrev upperShriekStructureSheafZeroth (j : CompactificationOf (Over.mk f.left)) :
+abbrev upperShriekStructureSheafZeroth (j : AlgebraicGeometry.CompactificationOf (Over.mk f.left)) :
     X.left.Modules :=
   (homologyFunctor X.left.Modules 0).obj
     ((upperShriek f j).obj (derivedStructureSheaf Y.left)).obj
@@ -120,12 +120,12 @@ theorem chosenOpenFiniteFactorization_of_isFinite [IsFinite f.left] :
 variable {f} (F : OpenFiniteFactorization f)
 
 /-- The factorization through a scheme finite over `Y` as a compactification of `f`. -/
-def OpenFiniteFactorization.compactification : CompactificationOf (Over.mk f.left) :=
+def OpenFiniteFactorization.compactification : AlgebraicGeometry.CompactificationOf (Over.mk f.left) :=
   ⟨StructuredArrow.mk (Y := Over.mk F.toBase) (Over.homMk F.immersion F.fac),
     ⟨inferInstanceAs (IsOpenImmersion F.immersion), inferInstanceAs (IsProper F.toBase)⟩⟩
 
 /-- `T` as an object of `FTS S`. -/
-abbrev finiteSpaceFTS : FTS S := FTS.mk (F.toBase ≫ Y.hom)
+abbrev finiteSpaceFTS : AlgebraicGeometry.FTS S := AlgebraicGeometry.FTS.mk (F.toBase ≫ Y.hom)
 
 /-- `π : T ⟶ Y` as a morphism of `FTS S`. -/
 abbrev finiteToBaseFTS : finiteSpaceFTS F ⟶ Y :=
@@ -135,8 +135,8 @@ abbrev finiteToBaseFTS : finiteSpaceFTS F ⟶ Y :=
 instance : IsProper (finiteToBaseFTS F).left := inferInstanceAs (IsProper (F.toBase))
 
 /-- The scheme `T` finite over `Y` is Noetherian. -/
-instance : IsNoetherian (F.space) :=
-  inferInstanceAs (IsNoetherian (finiteSpaceFTS F).left)
+instance : AlgebraicGeometry.IsNoetherian (F.space) :=
+  inferInstanceAs (AlgebraicGeometry.IsNoetherian (finiteSpaceFTS F).left)
 
 /-- The fibres of a locally quasi-finite morphism have dimension `0` at each of their points. -/
 theorem topologicalKrullDimAt_fiber_eq_zero {A B : Scheme.{u}} (g : A ⟶ B) [LocallyQuasiFinite g]
@@ -234,7 +234,7 @@ theorem bijective_traceDual_finiteTrace (U : Y.left.affineOpens) :
 /-- `H⁰(f^!𝒪_Y)` is the restriction of `H⁰(a(𝒪_Y))` to `X`, for every compactification `j`:
 `f^!` computed at `j` agrees on `D⁺_QCoh` with `i^* ∘ a` (Tag 0AA0), and `H⁰` commutes with
 restriction to an open. -/
-def upperShriekStructureSheafZerothIso (j : CompactificationOf (Over.mk f.left)) :
+def upperShriekStructureSheafZerothIso (j : AlgebraicGeometry.CompactificationOf (Over.mk f.left)) :
     upperShriekStructureSheafZeroth f j ≅ (finiteZeroTwisted F).restrict (F.immersion) :=
   let O := derivedStructureSheaf Y.left
   let Op : quasiCoherentDerivedCategoryPlusOfModel Y.left :=
@@ -247,11 +247,11 @@ def upperShriekStructureSheafZerothIso (j : CompactificationOf (Over.mk f.left))
         ((FiniteTrace.twisted (F.toBase)).obj O) :=
     ((restrictedDerivedRestrictAdjointIso (F.immersion)).app _).symm
   (homologyFunctor X.left.Modules 0).mapIso ((ObjectProperty.ι _).mapIso (e₁ ≪≫ e₂)) ≪≫
-    ((Scheme.Modules.restrictFunctor (F.immersion)).mapDerivedCategoryHomologyIso 0).app
+    ((CategoryTheory.Functor.mapDerivedCategoryHomologyIso (Scheme.Modules.restrictFunctor (F.immersion)) 0)).app
       ((FiniteTrace.twisted (F.toBase)).obj O).obj
 
 /-- The chart data of `ω_{X/Y}` on `H⁰(f^!𝒪_Y)` attached to a factorization `f = π ∘ i`. -/
-def OpenFiniteFactorization.relativeDualizingModuleData (j : CompactificationOf (Over.mk f.left)) :
+def OpenFiniteFactorization.relativeDualizingModuleData (j : AlgebraicGeometry.CompactificationOf (Over.mk f.left)) :
     RelativeDualizingModuleData f.left :=
   RelativeDualizingModuleData.ofFiniteTrace F.fac (finiteZeroTwisted F) (finiteTrace F)
     (bijective_traceDual_finiteTrace F) (upperShriekStructureSheafZerothIso F j)
@@ -265,21 +265,21 @@ module for `f` (Tag 0BVG): for affine opens `Spec(B) = V ⊆ X`, `Spec(A) = U �
 `f(V) ⊆ U` its sections over `V` are identified with `ω_{B/A}`, independently of the
 finite-open factorization computing `ω_{B/A}` and compatibly with the restriction maps. -/
 @[stacks 0BUL "first assertion: H^0(V, f^! O) = omega_{B/A}, compatible with restriction"]
-def upperShriekRelativeDualizingModuleData (j : CompactificationOf (Over.mk f.left)) :
+def upperShriekRelativeDualizingModuleData (j : AlgebraicGeometry.CompactificationOf (Over.mk f.left)) :
     RelativeDualizingModuleData f.left :=
   (chosenOpenFiniteFactorization f).relativeDualizingModuleData j
 
 /-- For finite `f`, the chart data of `ω_{X/Y}` on `H⁰(f^!𝒪_Y)` is the one attached to the trivial
 factorization `f = f ∘ 𝟙`. -/
 theorem upperShriekRelativeDualizingModuleData_of_isFinite [IsFinite f.left]
-    (j : CompactificationOf (Over.mk f.left)) :
+    (j : AlgebraicGeometry.CompactificationOf (Over.mk f.left)) :
     upperShriekRelativeDualizingModuleData f j =
       (OpenFiniteFactorization.ofIsFinite f).relativeDualizingModuleData j := by
   rw [upperShriekRelativeDualizingModuleData, chosenOpenFiniteFactorization_of_isFinite]
 
 /-- The underlying sheaf of `upperShriekRelativeDualizingModuleData f j` is `H⁰(f^!𝒪_Y)`. -/
 @[simp]
-theorem upperShriekRelativeDualizingModuleData_sheaf (j : CompactificationOf (Over.mk f.left)) :
+theorem upperShriekRelativeDualizingModuleData_sheaf (j : AlgebraicGeometry.CompactificationOf (Over.mk f.left)) :
     (upperShriekRelativeDualizingModuleData f j).sheaf = upperShriekStructureSheafZeroth f j :=
   rfl
 
@@ -290,7 +290,7 @@ one family of isomorphisms on sections, compatible with restriction, carrying th
 of `H⁰(V, f^!𝒪_Y)` with `ω_{B/A}` to that of `Γ(V, ω_{X/Y})`. -/
 @[stacks 0BUL "first assertion: the canonical isomorphism H^0(f^! O) = omega_{Y/X}"]
 theorem existsUnique_upperShriekRelativeDualizingComparison
-    (j : CompactificationOf (Over.mk f.left)) (ω : RelativeDualizingModuleData f.left) :
+    (j : AlgebraicGeometry.CompactificationOf (Over.mk f.left)) (ω : RelativeDualizingModuleData f.left) :
     ∃! E : ∀ W : X.left.Opens,
         Γ(upperShriekStructureSheafZeroth f j, W) ≃ₗ[Γ(X.left, W)] Γ(ω.sheaf, W),
       (∀ (W W' : X.left.Opens) (h : W' ≤ W) (s : Γ(upperShriekStructureSheafZeroth f j, W)),

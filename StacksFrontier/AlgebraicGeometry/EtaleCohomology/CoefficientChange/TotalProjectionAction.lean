@@ -27,7 +27,7 @@ statement `Stacks.EtaleCohomology.etaleModuleConstantProjectionMapApp_coefficien
 
 open CategoryTheory CategoryTheory.Limits MonoidalCategory
 open AlgebraicGeometry AlgebraicGeometry.Scheme
-open CochainComplex.KFlatBifunctor
+open _root_.Stacks.CochainComplex.KFlatBifunctor
 
 universe u r
 
@@ -41,7 +41,7 @@ variable {A B D : Type*} [Category A] [Category B] [Category D]
       K₁.HasMapBifunctor K₂ F (ComplexShape.up ℤ)]
 
 /-- A four-fold composite out of a split summand, followed by a common last factor. -/
-private theorem comp_four_of_split_comp {C : Type*} [Category C] {X Y Y' Z T T' : C}
+private theorem _root_.Stacks.CochainComplex.KFlatBifunctor.comp_four_of_split_comp {C : Type*} [Category C] {X Y Y' Z T T' : C}
     (i : X ⟶ Y) (m : Y ⟶ Z) (v : Z ⟶ T) (z : T ⟶ T') (e : X ⟶ Y') (j : Y' ⟶ Z)
     (s : Y' ⟶ T) (sinv : T ⟶ Y') (r : X ⟶ T)
     (hi : i ≫ m = e ≫ j) (hv : j ≫ v = s) (he : e = r ≫ sinv)
@@ -54,7 +54,7 @@ private theorem comp_four_of_split_comp {C : Type*} [Category C] {X Y Y' Z T T' 
 `(p, 0)`-summand of `Tot(F(K, M[0]))` in degree `n = p` followed by `totalSingleIso` is the image
 under `F(K^p, -)` of the identification of `M[0]` in degree zero with `M`. -/
 @[reassoc]
-theorem ι_totalSingleIso_hom_f_of_eq (K : CochainComplex A ℤ) (M : B) (p n : ℤ) (h : p + 0 = n) :
+theorem _root_.Stacks.CochainComplex.KFlatBifunctor.ι_totalSingleIso_hom_f_of_eq (K : CochainComplex A ℤ) (M : B) (p n : ℤ) (h : p + 0 = n) :
     HomologicalComplex.ιMapBifunctor K
         ((HomologicalComplex.single B (ComplexShape.up ℤ) 0).obj M) F (ComplexShape.up ℤ)
         p 0 n h ≫ (totalSingleIso F K M).hom.f n =
@@ -62,33 +62,33 @@ theorem ι_totalSingleIso_hom_f_of_eq (K : CochainComplex A ℤ) (M : B) (p n : 
         ((rowComplex F K M).XIsoOfEq (by omega : p = n)).hom := by
   obtain rfl : p = n + -0 := by omega
   let W := rowComplex F K M
-  let _hT : (StacksDraft.TotalSingleRow.singleRow W 0).HasTotal (ComplexShape.up ℤ) :=
+  let _hT : (Stacks.StacksDraft.TotalSingleRow.singleRow W 0).HasTotal (ComplexShape.up ℤ) :=
     HomologicalComplex₂.hasTotal_of_iso (mapBifunctorSingleIso F K M 0) _
-  have hiso : IsIso (StacksDraft.TotalSingleRow.totalSingleRowUnit W 0) :=
-    StacksDraft.TotalSingleRow.isIso_totalSingleRowUnit _ _
+  have hiso : IsIso (Stacks.StacksDraft.TotalSingleRow.totalSingleRowUnit W 0) :=
+    Stacks.StacksDraft.TotalSingleRow.isIso_totalSingleRowUnit _ _
   have hK : (totalSingleIso F K M).hom.f n =
       (HomologicalComplex₂.total.map (mapBifunctorSingleIso F K M 0).hom
           (ComplexShape.up ℤ)).f n ≫
-        (CategoryTheory.inv (StacksDraft.TotalSingleRow.totalSingleRowUnit W 0)).f n ≫
+        (CategoryTheory.inv (Stacks.StacksDraft.TotalSingleRow.totalSingleRowUnit W 0)).f n ≫
           ((CategoryTheory.shiftFunctorZero' (CochainComplex D ℤ) (-0 : ℤ)
             neg_zero).hom.app W).f n := rfl
   have hz : ((CategoryTheory.shiftFunctorZero' (CochainComplex D ℤ) (-0 : ℤ)
       neg_zero).hom.app W).f n = (W.XIsoOfEq (by omega : n + -0 = n)).hom := by
     simp [CategoryTheory.shiftFunctorZero', CochainComplex.shiftFunctorZero_hom_app_f]
-  have hU : (StacksDraft.TotalSingleRow.totalSingleRowUnit W 0).f n =
+  have hU : (Stacks.StacksDraft.TotalSingleRow.totalSingleRowUnit W 0).f n =
       (HomologicalComplex.singleObjXSelf (ComplexShape.up ℤ) 0 (W.X (n + -0))).inv ≫
-        (StacksDraft.TotalSingleRow.singleRow W 0).ιTotal (ComplexShape.up ℤ) (n + -0) 0 n
+        (Stacks.StacksDraft.TotalSingleRow.singleRow W 0).ιTotal (ComplexShape.up ℤ) (n + -0) 0 n
           (by dsimp; omega) := by
-    dsimp only [StacksDraft.TotalSingleRow.totalSingleRowUnit]
+    dsimp only [Stacks.StacksDraft.TotalSingleRow.totalSingleRowUnit]
     rw [show ((0 : ℤ) * n).negOnePow = 1 by simp, one_smul]
-  have h1 : (StacksDraft.TotalSingleRow.totalSingleRowUnit W 0).f n ≫
-      (CategoryTheory.inv (StacksDraft.TotalSingleRow.totalSingleRowUnit W 0)).f n = 𝟙 _ :=
+  have h1 : (Stacks.StacksDraft.TotalSingleRow.totalSingleRowUnit W 0).f n ≫
+      (CategoryTheory.inv (Stacks.StacksDraft.TotalSingleRow.totalSingleRowUnit W 0)).f n = 𝟙 _ :=
     congrArg (fun φ => HomologicalComplex.Hom.f φ n)
-      (IsIso.hom_inv_id (StacksDraft.TotalSingleRow.totalSingleRowUnit W 0))
+      (IsIso.hom_inv_id (Stacks.StacksDraft.TotalSingleRow.totalSingleRowUnit W 0))
   rw [hU, Category.assoc] at h1
-  have hv : (StacksDraft.TotalSingleRow.singleRow W 0).ιTotal (ComplexShape.up ℤ) (n + -0) 0 n
+  have hv : (Stacks.StacksDraft.TotalSingleRow.singleRow W 0).ιTotal (ComplexShape.up ℤ) (n + -0) 0 n
         (by dsimp; omega) ≫
-        (CategoryTheory.inv (StacksDraft.TotalSingleRow.totalSingleRowUnit W 0)).f n =
+        (CategoryTheory.inv (Stacks.StacksDraft.TotalSingleRow.totalSingleRowUnit W 0)).f n =
       (HomologicalComplex.singleObjXSelf (ComplexShape.up ℤ) 0 (W.X (n + -0))).hom :=
     ((Iso.inv_comp_eq _).1 h1).trans (Category.comp_id _)
   have hι : HomologicalComplex.ιMapBifunctor K
@@ -97,7 +97,7 @@ theorem ι_totalSingleIso_hom_f_of_eq (K : CochainComplex A ℤ) (M : B) (p n : 
         (HomologicalComplex₂.total.map (mapBifunctorSingleIso F K M 0).hom
           (ComplexShape.up ℤ)).f n =
       ((mapBifunctorSingleIso F K M 0).hom.f (n + -0)).f 0 ≫
-        (StacksDraft.TotalSingleRow.singleRow W 0).ιTotal (ComplexShape.up ℤ) (n + -0) 0 n
+        (Stacks.StacksDraft.TotalSingleRow.singleRow W 0).ιTotal (ComplexShape.up ℤ) (n + -0) 0 n
           (by dsimp; omega) :=
     HomologicalComplex₂.ιTotal_map _ _ _ _ (n + -0) 0 n h
   have he : ((mapBifunctorSingleIso F K M 0).hom.f (n + -0)).f 0 =
@@ -112,7 +112,7 @@ theorem ι_totalSingleIso_hom_f_of_eq (K : CochainComplex A ℤ) (M : B) (p n : 
 
 /-- On a summand of `Tot(F(K, P))`, the map `Tot(F(K, y))` induced by `y : P ⟶ Q`, followed by a
 chain map, is `F(Kⁱ, yʲ)` followed by the inclusion of the summand of `Tot(F(K, Q))`. -/
-theorem ι_map₂HomologicalComplex_map_comp_f (K : CochainComplex A ℤ) {P Q : CochainComplex B ℤ}
+theorem _root_.Stacks.CochainComplex.KFlatBifunctor.ι_map₂HomologicalComplex_map_comp_f (K : CochainComplex A ℤ) {P Q : CochainComplex B ℤ}
     (y : P ⟶ Q) {R : CochainComplex D ℤ}
     (ρ : HomologicalComplex.mapBifunctor K Q F (ComplexShape.up ℤ) ⟶ R) (i₁ i₂ n : ℤ)
     (h : ComplexShape.π (ComplexShape.up ℤ) (ComplexShape.up ℤ) (ComplexShape.up ℤ)

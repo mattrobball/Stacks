@@ -41,15 +41,17 @@ The module universe is that of the structure rings, since Stacks 0CUU is availab
 * [Stacks Project, Tag 0CUZ](https://stacks.math.columbia.edu/tag/0CUZ)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
   {X Y Y' : AlgebraicSpaces B S hS}
 
 /-- **A fibre witness above a prescribed point.** Let `f : X ⟶ Y` be a morphism of algebraic
@@ -62,7 +64,7 @@ to the restriction of `F` to that fibre.
 This is what the source obtains from a generic point of `Spec(κ(y') ⊗_{κ(y)} κ(x))` by
 Stacks 05DC, for schemes. -/
 theorem exists_fieldValuedPoint_isWeaklyAssociatedOnFibre_of_pointsMap_eq (f : X ⟶ Y)
-    (F : Modules.{u, u} B S hS X.obj X.property) (hF : F.IsQuasicoherentOnSite)
+    (F : Modules.{u, u} B S hS X.obj X.property) (hF : (SheafOfModules.IsQuasicoherentOnSite F))
     {x : points B S hS X.obj} (hx : IsRelativeWeaklyAssociatedPoint B S hS f F x) (g : Y' ⟶ Y)
     {y' : points B S hS Y'.obj}
     (hy' : pointsMap B S hS Y'.obj g.hom y' = pointsMap B S hS X.obj f.hom x) :
@@ -77,3 +79,4 @@ theorem exists_fieldValuedPoint_isWeaklyAssociatedOnFibre_of_pointsMap_eq (f : X
 end AlgebraicGeometry.Space
 
 end
+end Stacks

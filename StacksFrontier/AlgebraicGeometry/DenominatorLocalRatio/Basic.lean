@@ -210,7 +210,7 @@ abbrev oScalar (V : Opens X) : Type u := ((O X).obj.obj (op V) : Type u)
 
 /-! ### The local ratio representation on a scheme -/
 
-variable (s : MeromorphicSection.{u, u} X.sheaf L)
+variable (s : AlgebraicGeometry.MeromorphicSection.{u, u} X.sheaf L)
 
 /-- The meromorphic section read as an element of the sections of `K_X(L)` over an open set. -/
 abbrev sectionOver (V : Opens X) : ((K X L).val.obj (op V) : Type u) := s.val (op V)
@@ -251,10 +251,10 @@ lemma exists_preimage_toSheafifyMeromorphic (V : Opens X)
 /-- **Local surjectivity of the sheafification of the total quotient presheaf.**  Every section
 of `K_X` is, near every point, the image of a fraction. -/
 lemma exists_preimage_toSheafify (V : Opens X)
-    (q : (((totalQuotientSheaf X.sheaf).obj).obj (op V) : Type u)) (x : X) (hx : x ∈ V) :
+    (q : (((AlgebraicGeometry.totalQuotientSheaf X.sheaf).obj).obj (op V) : Type u)) (x : X) (hx : x ∈ V) :
     ∃ (V' : Opens X) (h : V' ≤ V), x ∈ V' ∧ ∃ r : (totalQuotientPre X).obj (op V'),
       ((toSheafify (Opens.grothendieckTopology X) (totalQuotientPre X)).app (op V')).hom r =
-        ((totalQuotientSheaf X.sheaf).obj).map (homOfLE h).op q := by
+        ((AlgebraicGeometry.totalQuotientSheaf X.sheaf).obj).map (homOfLE h).op q := by
   have hls : CategoryTheory.Presheaf.IsLocallySurjective (Opens.grothendieckTopology X)
       (toSheafify (Opens.grothendieckTopology X) (totalQuotientPre X)) := inferInstance
   obtain ⟨V', hV', ⟨r, hr⟩, hxV'⟩ :=
@@ -293,14 +293,14 @@ theorem exists_affineOpen_denominator
   -- the restriction of the fraction still represents the restriction of `q`
   have hr₃ : ((toSheafify (Opens.grothendieckTopology X) (totalQuotientPre X)).app (op V₃)).hom
       ((totalQuotientPre X).map (homOfLE hV₃).op r) =
-      ((totalQuotientSheaf X.sheaf).obj).map (homOfLE hV₃₁).op q₀ := by
+      ((AlgebraicGeometry.totalQuotientSheaf X.sheaf).obj).map (homOfLE hV₃₁).op q₀ := by
     have hnat := ConcreteCategory.congr_hom
       ((toSheafify (Opens.grothendieckTopology X) (totalQuotientPre X)).naturality
         (homOfLE hV₃).op) r
     rw [ConcreteCategory.comp_apply, ConcreteCategory.comp_apply, hr] at hnat
     rw [hnat]
     exact (ConcreteCategory.congr_hom
-      (((totalQuotientSheaf X.sheaf).obj).map_comp (homOfLE hV₂).op (homOfLE hV₃).op) q₀).symm
+      (((AlgebraicGeometry.totalQuotientSheaf X.sheaf).obj).map_comp (homOfLE hV₂).op (homOfLE hV₃).op) q₀).symm
   -- clear the denominator of the fraction over the affine open
   obtain ⟨⟨a₀, b₀⟩, hab⟩ := IsLocalization.surj ((denominators X).obj (op V₃))
     ((totalQuotientPre X).map (homOfLE hV₃).op r)
@@ -309,7 +309,7 @@ theorem exists_affineOpen_denominator
     ⟨_, rfl⟩
   obtain ⟨c, hc⟩ : ∃ c : kScalar X V₃, ((toK₀ X).app (op V₃)).hom b = c := ⟨_, rfl⟩
   -- the fraction equation inside the sheaf of total quotient rings
-  have hring : ((totalQuotientSheaf X.sheaf).obj).map (homOfLE hV₃₁).op q₀ *
+  have hring : ((AlgebraicGeometry.totalQuotientSheaf X.sheaf).obj).map (homOfLE hV₃₁).op q₀ *
       ((toK₀ X).app (op V₃)).hom b = ((toK₀ X).app (op V₃)).hom a := by
     have h₁ := congrArg
       (((toSheafify (Opens.grothendieckTopology X) (totalQuotientPre X)).app (op V₃)).hom) hab
@@ -326,7 +326,7 @@ theorem exists_affineOpen_denominator
       ((Stacks.PresheafOfModules.ChangeOfRings.changeOfRings (toK₀ X)).obj L.val).map (homOfLE
         hV₃₁).op z = z₃ := ⟨_, rfl⟩
   have hrestrict : z₃ =
-      (((totalQuotientSheaf X.sheaf).obj).map (homOfLE hV₃₁).op q₀) •
+      (((AlgebraicGeometry.totalQuotientSheaf X.sheaf).obj).map (homOfLE hV₃₁).op q₀) •
         tmulOneElt (toK₀ X) L.val (op V₃) t₃ := by
     rw [← hz₃, hq₀, ← ht₃]
     exact map_smul_tmulOneElt (toK₀ X) L.val (homOfLE hV₃₁).op q₀ _

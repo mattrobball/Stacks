@@ -30,7 +30,7 @@ open AlgebraicGeometry CategoryTheory CategoryTheory.Limits MonoidalCategory
 open TopologicalSpace Opposite
 open Stacks.Divisors
 open Stacks.AlgebraicGeometry.ProjTwistDegreeOneCover (DegreeOneCover twistMultiplicationIso)
-open RingedSpaceModuleAdjunction (modulePullback modulePushforward)
+open _root_.Stacks.RingedSpaceModuleAdjunction (modulePullback modulePushforward)
 open Stacks.SheafOfModules (sheafTensorMonoidal sheafTensorSymmetric)
 
 universe u
@@ -92,15 +92,15 @@ degree on `𝐏¹` by one, because `e^*i^*𝒪_X(E) ≅ 𝒪(-1)`; the step is
 rather than a chosen isomorphism because nothing below depends on *which* isomorphism the
 induction produces. -/
 theorem nonempty_pullbackDivisorTwistIso (E : X.IdealSheafData) (k : Type u) [Field k]
-    {e : projectiveLineProj k ≅ E.subscheme} (hE : E.IsExceptionalCurveOfFirstKind k e)
+    {e : AlgebraicGeometry.projectiveLineProj k ≅ E.subscheme} (hE : (AlgebraicGeometry.Scheme.IdealSheafData.IsExceptionalCurveOfFirstKind E k e))
     (L : _root_.SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf X.sheaf)) {n : ℤ}
     (hdeg : (modulePullback e.hom.toLRSHom.toShHom).obj
         ((modulePullback E.subschemeι.toLRSHom.toShHom).obj L) ≅
-      ProjectiveSpectrum.Proj.twistingSheaf
+      AlgebraicGeometry.ProjectiveSpectrum.Proj.twistingSheaf
         (MvPolynomial.homogeneousSubmodule (Fin 2) k) n) (i : ℕ) :
     Nonempty ((modulePullback e.hom.toLRSHom.toShHom).obj
         ((modulePullback E.subschemeι.toLRSHom.toShHom).obj (divisorTwist E L i)) ≅
-      ProjectiveSpectrum.Proj.twistingSheaf
+      AlgebraicGeometry.ProjectiveSpectrum.Proj.twistingSheaf
         (MvPolynomial.homogeneousSubmodule (Fin 2) k) (n - i)) := by
   induction i with
   | zero =>
@@ -133,22 +133,22 @@ source's and is carried unchanged; the induction consumes only `i ≤ n + 1`, si
 produces `ℒ((j+1)E)` gets the `j ≤ n` it needs from `j + 1 ≤ n + 1`. -/
 @[stacks 0C2J "assertion (1): H^1 vanishes on the twists ℒ(iE) for 0 ≤ i ≤ n+1"]
 theorem isZero_rightDerived_one_divisorTwist (E : X.IdealSheafData) (k : Type u) [Field k]
-    {e : projectiveLineProj k ≅ E.subscheme}
-    (hE : E.IsExceptionalCurveOfFirstKind k e)
+    {e : AlgebraicGeometry.projectiveLineProj k ≅ E.subscheme}
+    (hE : (AlgebraicGeometry.Scheme.IdealSheafData.IsExceptionalCurveOfFirstKind E k e))
     (L : _root_.SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf X.sheaf))
     [AlgebraicGeometry.SheafOfModules.IsInvertible X.presheaf
       (structureSheafRing X.toRingedSpace).property L]
     {n : ℤ} (_hn : 0 ≤ n)
     (hdeg : (modulePullback e.hom.toLRSHom.toShHom).obj
         ((modulePullback E.subschemeι.toLRSHom.toShHom).obj L) ≅
-      ProjectiveSpectrum.Proj.twistingSheaf
+      AlgebraicGeometry.ProjectiveSpectrum.Proj.twistingSheaf
         (MvPolynomial.homogeneousSubmodule (Fin 2) k) n)
-    (hL : IsZero (((moduleGlobalSections X).rightDerived 1).obj L))
+    (hL : IsZero (((AlgebraicGeometry.moduleGlobalSections X).rightDerived 1).obj L))
     (i : ℕ) (hi : (i : ℤ) ≤ n + 1) :
-    IsZero (((moduleGlobalSections X).rightDerived 1).obj (divisorTwist E L i)) := by
+    IsZero (((AlgebraicGeometry.moduleGlobalSections X).rightDerived 1).obj (divisorTwist E L i)) := by
   have _hcartier := hE.isEffectiveCartierDivisor
   suffices h : ∀ j : ℕ, (j : ℤ) ≤ n + 1 →
-      IsZero (((moduleGlobalSections X).rightDerived 1).obj (divisorTwist E L j)) from h i hi
+      IsZero (((AlgebraicGeometry.moduleGlobalSections X).rightDerived 1).obj (divisorTwist E L j)) from h i hi
   intro j
   induction j with
   | zero =>
@@ -167,13 +167,13 @@ theorem isZero_rightDerived_one_divisorTwist (E : X.IdealSheafData) (k : Type u)
         (C := _root_.SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf X.sheaf))
         (divisorTwist E L j) (invertibleSheaf' E))
       (d := (n - j) + -1) (by omega) (pullbackTwistIso E k hE (divisorTwist E L j) hdegj)
-    have h₁ : IsZero (((moduleGlobalSections X).rightDerived 1).obj
+    have h₁ : IsZero (((AlgebraicGeometry.moduleGlobalSections X).rightDerived 1).obj
         (((idealShortComplex E).map
           ((Stacks.SheafOfModules.Tensor.sheafTensor.{_, _, u, u, u} X.sheaf).obj
             (MonoidalCategory.tensorObj
               (C := _root_.SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf X.sheaf))
               (divisorTwist E L j) (invertibleSheaf' E)))).X₁)) :=
-      IsZero.of_iso ihz (((moduleGlobalSections X).rightDerived 1).mapIso
+      IsZero.of_iso ihz (((AlgebraicGeometry.moduleGlobalSections X).rightDerived 1).mapIso
         (twistedIdealIso E (divisorTwist E L j)))
     have h₂ := isZero_rightDerived_one_X₂
       (Stacks.Cohomology.AmpleH1.shortExact_map_tensorLeft X
@@ -182,7 +182,7 @@ theorem isZero_rightDerived_one_divisorTwist (E : X.IdealSheafData) (k : Type u)
           (divisorTwist E L j) (invertibleSheaf' E))
         (idealShortComplex_shortExact E)) h₁ h₃
     rw [divisorTwist_succ]
-    exact IsZero.of_iso h₂ (((moduleGlobalSections X).rightDerived 1).mapIso
+    exact IsZero.of_iso h₂ (((AlgebraicGeometry.moduleGlobalSections X).rightDerived 1).mapIso
       (MonoidalCategoryStruct.rightUnitor
         (C := _root_.SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf X.sheaf))
         (MonoidalCategory.tensorObj

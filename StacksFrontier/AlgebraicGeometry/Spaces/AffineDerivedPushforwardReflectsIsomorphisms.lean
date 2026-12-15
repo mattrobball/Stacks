@@ -91,6 +91,7 @@ read at that model too, made a local instance at default priority exactly as in 
 * [Stacks Project, Tag 07U8](https://stacks.math.columbia.edu/tag/07U8)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.modulePushforward_additive
 attribute [local instance]
   AlgebraicGeometry.Space.quasicoherentSheaves_isWeakSerreClass_schemeUniverse
@@ -99,23 +100,24 @@ attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsL
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Pretriangulated
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.Pretriangulated
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] HasDerivedCategory.standard
 attribute [local instance] isGrothendieckAbelian_modules
 attribute [local instance] enoughInjectives_modules
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
   {X Y : AlgebraicSpaces B S hS}
 
 /-- **The direct image along an affine morphism is conservative on quasi-coherent modules.** -/
 theorem isZero_of_isZero_modulePushforward_obj_of_isAffineHom (f : X ⟶ Y)
     (hf : IsAffineHom B S hS f.hom) (M : Modules.{u, u} B S hS X.obj X.property)
-    (hM : M.IsQuasicoherentOnSite) (h : IsZero ((modulePushforward B S hS f).obj M)) :
+    (hM : (SheafOfModules.IsQuasicoherentOnSite M)) (h : IsZero ((modulePushforward B S hS f).obj M)) :
     IsZero M := by
   rw [IsZero.iff_id_eq_zero]
   exact eq_zero_of_modulePushforward_map_eq_zero f hf
@@ -137,7 +139,7 @@ include hf in
 image placed there: `(f_*M)[-n] ≅ Rf_*(M[-n])` for `f` affine and `M` quasi-coherent. -/
 def rightDerivedModulePushforwardSingleIsoOfIsAffineHom (n : ℤ)
     (M : Modules.{u, u} B S hS X.obj X.property)
-    (hM : M.IsQuasicoherentOnSite) :
+    (hM : (SheafOfModules.IsQuasicoherentOnSite M)) :
     (DerivedCategory.singleFunctor (Modules.{u, u} B S hS Y.obj Y.property) n).obj
         ((modulePushforward B S hS f).obj M) ≅
       Rf.obj ((DerivedCategory.singleFunctor (Modules.{u, u} B S hS X.obj X.property) n).obj M) :=
@@ -163,7 +165,7 @@ def rightDerivedModulePushforwardSingleIsoOfIsAffineHom (n : ℤ)
 degree `n`: `H^n(Rf_*(M[-n])) ≅ f_*M`. -/
 def homologyRightDerivedModulePushforwardSingleIsoOfIsAffineHom (n : ℤ)
     (M : Modules.{u, u} B S hS X.obj X.property)
-    (hM : M.IsQuasicoherentOnSite) :
+    (hM : (SheafOfModules.IsQuasicoherentOnSite M)) :
     (DerivedCategory.homologyFunctor (Modules.{u, u} B S hS Y.obj Y.property) n).obj
         (Rf.obj ((DerivedCategory.singleFunctor (Modules.{u, u} B S hS X.obj X.property)
             n).obj M)) ≅
@@ -181,8 +183,8 @@ vertex of the image of the truncation triangle lies in degrees `≤ b - 1`, by t
 `AlgebraicGeometry.Space.isLE_derivedModulePushforward_obj_of_isAffineHom`. -/
 theorem isIso_homologyFunctor_map_derivedModulePushforward_truncGEπ
     (E : DerivedCategory (Modules.{u, u} B S hS X.obj X.property))
-    (hcoh : ∀ i : ℤ, ((DerivedCategory.homologyFunctor
-      (Modules.{u, u} B S hS X.obj X.property) i).obj E).IsQuasicoherentOnSite)
+    (hcoh : ∀ i : ℤ, (SheafOfModules.IsQuasicoherentOnSite ((DerivedCategory.homologyFunctor
+      (Modules.{u, u} B S hS X.obj X.property) i).obj E)))
     (b i : ℤ) (hi : b ≤ i) :
     IsIso ((DerivedCategory.homologyFunctor (Modules.{u, u} B S hS Y.obj Y.property) i).map
       (Rf.map ((DerivedCategory.TStructure.t.truncGEπ b).app E))) := by
@@ -222,8 +224,8 @@ include hf in
 `E`. -/
 def homologyDerivedModulePushforwardIsoOfIsAffineHom
     (E : DerivedCategory (Modules.{u, u} B S hS X.obj X.property))
-    (hcoh : ∀ i : ℤ, ((DerivedCategory.homologyFunctor
-      (Modules.{u, u} B S hS X.obj X.property) i).obj E).IsQuasicoherentOnSite) (i : ℤ) :
+    (hcoh : ∀ i : ℤ, (SheafOfModules.IsQuasicoherentOnSite ((DerivedCategory.homologyFunctor
+      (Modules.{u, u} B S hS X.obj X.property) i).obj E))) (i : ℤ) :
     (DerivedCategory.homologyFunctor (Modules.{u, u} B S hS Y.obj Y.property) i).obj (Rf.obj E) ≅
       (modulePushforward B S hS f).obj
         ((DerivedCategory.homologyFunctor (Modules.{u, u} B S hS X.obj X.property) i).obj E) := by
@@ -249,7 +251,7 @@ def homologyDerivedModulePushforwardIsoOfIsAffineHom
   let eM : HA.obj E₂ ≅ M := HA.mapIso e ≪≫
     (DerivedCategory.singleFunctorCompHomologyFunctorIso
         (Modules.{u, u} B S hS X.obj X.property) i).app M
-  have hM : M.IsQuasicoherentOnSite := PA.prop_of_iso eM (hcoh₂ i)
+  have hM : (SheafOfModules.IsQuasicoherentOnSite M) := PA.prop_of_iso eM (hcoh₂ i)
   have hπ := isIso_homologyFunctor_map_derivedModulePushforward_truncGEπ B S hS f hf Rf α
     E hcoh i i le_rfl
   have hι :=
@@ -271,8 +273,8 @@ include hf α in
 `H^i(Rf_*E) = f_*H^i(E)` vanishes, and `f_*` is conservative on quasi-coherent modules. -/
 theorem isZero_of_isZero_derivedModulePushforward_obj
     (E : DerivedCategory (Modules.{u, u} B S hS X.obj X.property))
-    (hcoh : ∀ i : ℤ, ((DerivedCategory.homologyFunctor
-      (Modules.{u, u} B S hS X.obj X.property) i).obj E).IsQuasicoherentOnSite)
+    (hcoh : ∀ i : ℤ, (SheafOfModules.IsQuasicoherentOnSite ((DerivedCategory.homologyFunctor
+      (Modules.{u, u} B S hS X.obj X.property) i).obj E)))
     (h : IsZero (Rf.obj E)) : IsZero E := by
   rw [DerivedCategory.isZero_iff_forall_isZero_homology]
   intro i
@@ -285,10 +287,10 @@ include hf α in
 `D_QCoh(𝒪_X)`**, stated on morphisms of `D(𝒪_X)`. -/
 theorem isIso_of_isIso_derivedModulePushforward_map_of_isAffineHom
     {E F : DerivedCategory (Modules.{u, u} B S hS X.obj X.property)}
-    (hE : ∀ i : ℤ, ((DerivedCategory.homologyFunctor
-      (Modules.{u, u} B S hS X.obj X.property) i).obj E).IsQuasicoherentOnSite)
-    (hF : ∀ i : ℤ, ((DerivedCategory.homologyFunctor
-      (Modules.{u, u} B S hS X.obj X.property) i).obj F).IsQuasicoherentOnSite)
+    (hE : ∀ i : ℤ, (SheafOfModules.IsQuasicoherentOnSite ((DerivedCategory.homologyFunctor
+      (Modules.{u, u} B S hS X.obj X.property) i).obj E)))
+    (hF : ∀ i : ℤ, (SheafOfModules.IsQuasicoherentOnSite ((DerivedCategory.homologyFunctor
+      (Modules.{u, u} B S hS X.obj X.property) i).obj F)))
     (φ : E ⟶ F) (h : IsIso (Rf.map φ)) : IsIso φ := by
   let := quasicoherentSheaves_isWeakSerreClass_schemeUniverse B S hS X.obj X.property
   let _ := Functor.IsRightDerivedFunctor.commShift Rf α
@@ -361,3 +363,4 @@ end Pushforward
 end AlgebraicGeometry.Space
 
 end
+end Stacks

@@ -117,10 +117,10 @@ private theorem isZero_homology_rightDerivedFunctorPlus_comp_single_of_neg {X₁
     IsZero ((DerivedCategory.Plus.homologyFunctor _ m).obj (G₂.rightDerivedFunctorPlus.obj
       (G₁.rightDerivedFunctorPlus.obj ((DerivedCategory.Plus.singleFunctor _ 0).obj F)))) := by
   have : (G₁.rightDerivedFunctorPlus.obj ((DerivedCategory.Plus.singleFunctor _ 0).obj F)).IsGE 0 :=
-    Functor.isGE_rightDerivedFunctorPlus_obj _ _ 0
+    CategoryTheory.Functor.isGE_rightDerivedFunctorPlus_obj _ _ 0
   have : (G₂.rightDerivedFunctorPlus.obj
       (G₁.rightDerivedFunctorPlus.obj ((DerivedCategory.Plus.singleFunctor _ 0).obj F))).IsGE 0 :=
-    Functor.isGE_rightDerivedFunctorPlus_obj _ _ 0
+    CategoryTheory.Functor.isGE_rightDerivedFunctorPlus_obj _ _ 0
   exact DerivedCategory.Plus.isZero_homology_of_isGE _ 0 m hm
 
 variable {X' Y S T : Scheme.{u}} (f' : X' ⟶ S) (g : T ⟶ S) (h : Y ⟶ X') (e : Y ⟶ T)
@@ -202,15 +202,15 @@ the square of `X`, pulled back to `Z'`, followed by the base change map of the s
 change map is invertible and inverse image along `Z' ⟶ X'` is an equivalence
 ([Stacks, Tag 03SI]). -/
 theorem derivedBaseChangeHolds_of_universalHomeomorphism {Z X S : Scheme.{u}} (r : Z ⟶ X)
-    [UniversalHomeomorphism r] (f : X ⟶ S) (n : ℤ) (H : DerivedBaseChangeHolds (r ≫ f) n) :
+    [AlgebraicGeometry.UniversalHomeomorphism r] (f : X ⟶ S) (n : ℤ) (H : DerivedBaseChangeHolds (r ≫ f) n) :
     DerivedBaseChangeHolds f n := by
   intro S' X' T Y s p f' hp g h e sq _ _ F hF
   let a := pullback.snd r p
   let b := pullback.snd a h
   have hZ := IsPullback.of_hasPullback r p
   have hW := IsPullback.of_hasPullback a h
-  have : UniversalHomeomorphism a := Stacks.Etale.universalHomeomorphism_of_isPullback hZ.flip
-  have : UniversalHomeomorphism b := Stacks.Etale.universalHomeomorphism_of_isPullback hW.flip
+  have : AlgebraicGeometry.UniversalHomeomorphism a := Stacks.Etale.universalHomeomorphism_of_isPullback hZ.flip
+  have : AlgebraicGeometry.UniversalHomeomorphism b := Stacks.Etale.universalHomeomorphism_of_isPullback hW.flip
   have hout := H s (pullback.fst r p) (a ≫ f') (hZ.paste_vert hp) g (pullback.fst a h) (b ≫ e)
     (hW.paste_vert sq) F hF
   let M := (DerivedCategory.Plus.singleFunctor (Sheaf (smallEtaleTopology T) Ab.{u + 1}) 0).obj F

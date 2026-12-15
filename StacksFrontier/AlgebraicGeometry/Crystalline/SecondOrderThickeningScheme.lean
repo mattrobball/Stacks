@@ -115,11 +115,12 @@ under Tag 07J3.
 * [Stacks Project, Tag 07I6](https://stacks.math.columbia.edu/tag/07I6)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory AlgebraicGeometry Opposite TopologicalSpace PresheafOfModules
-open CategoryTheory.Limits
-open scoped AlgebraicGeometry
+open _root_.CategoryTheory _root_.AlgebraicGeometry Opposite _root_.TopologicalSpace _root_.PresheafOfModules
+open _root_.CategoryTheory.Limits
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
@@ -189,7 +190,7 @@ public def secondOrderThickeningExtension :
   π := ⟨secondOrderThickeningProj T Y f⟩
   locallySurjective_π :=
     CategoryTheory.Presheaf.isLocallySurjective_of_surjective _ _
-      (fun _ x => ⟨secondOrderExtMk (sqZeroExtFst x) (sqZeroExtSnd x) 0 0, rfl⟩)
+      (fun _ x => ⟨secondOrderExtMk (PresheafOfModules.sqZeroExtFst x) (PresheafOfModules.sqZeroExtSnd x) 0 0, rfl⟩)
   inclusion := ⟨{ base := 𝟙 _, c := secondOrderThickeningProj T Y f }⟩
   inclusion_base := rfl
   inclusion_sheaf := HEq.rfl
@@ -198,17 +199,17 @@ public def secondOrderThickeningExtension :
     apply SheafedSpace.forgetToPresheafedSpace.map_injective
     refine PresheafedSpace.hext _ _ rfl (heq_of_eq ?_)
     ext W x
-    exact sqZeroExt_ext rfl rfl
+    exact PresheafOfModules.sqZeroExt_ext rfl rfl
   I := secondOrderKerSheaf T Y f
   quasicoherent := secondOrderKerSheaf_isQuasicoherent T Y f
   ι := secondOrderThickeningInr T Y f
   naturality _ _ :=
     secondOrderExt_ext (map_zero _).symm (map_zero _).symm rfl rfl
-  mem_kernel _ _ := sqZeroExt_ext rfl rfl
+  mem_kernel _ _ := PresheafOfModules.sqZeroExt_ext rfl rfl
   exact_kernel W a ha := by
     refine ⟨secondOrderKerMk (secondOrderExtRight a) (secondOrderExtTop a), ?_, ?_⟩
-    · exact secondOrderExt_ext (congrArg sqZeroExtFst ha).symm
-        (congrArg sqZeroExtSnd ha).symm rfl rfl
+    · exact secondOrderExt_ext (congrArg PresheafOfModules.sqZeroExtFst ha).symm
+        (congrArg PresheafOfModules.sqZeroExtSnd ha).symm rfl rfl
     · intro y hy
       exact secondOrderKer_ext (congrArg secondOrderExtRight hy)
         (congrArg secondOrderExtTop hy)
@@ -350,7 +351,7 @@ public theorem secondOrderThickeningRawHom_isLocalHom
 public theorem secondOrderThickeningQ₀₂_comp_proj :
     secondOrderThickeningQ₀₂ T Y f ≫ secondOrderThickeningProj T Y f = 𝟙 _ :=
   NatTrans.ext (funext fun _ => CommRingCat.hom_ext (RingHom.ext fun _ =>
-    sqZeroExt_ext rfl rfl))
+    PresheafOfModules.sqZeroExt_ext rfl rfl))
 
 /-- **The composite of `q₁₂` with the projection onto `𝒪_{T'}` is `p₁` after the projection
 `𝒪_{T'} ⟶ 𝒪_T`**: `(g, ω) ↦ (g, d g)`.  Unlike `q₀₁` and `q₀₂`, the map `q₁₂` does not split
@@ -359,7 +360,7 @@ public theorem secondOrderThickeningQ₁₂_comp_proj :
     secondOrderThickeningQ₁₂ T Y f ≫ secondOrderThickeningProj T Y f =
       firstOrderThickeningProj T Y f ≫ firstOrderThickeningP₁ T Y f :=
   NatTrans.ext (funext fun _ => CommRingCat.hom_ext (RingHom.ext fun _ =>
-    sqZeroExt_ext rfl rfl))
+    PresheafOfModules.sqZeroExt_ext rfl rfl))
 
 /-- **The morphism `q₀₁ : T'' ⟶ T'`**, induced by the map `(g, ω) ↦ (g, ω, 0, 0)` of structure
 sheaves. -/
@@ -373,7 +374,7 @@ public def secondOrderThickeningQ₀₁Hom :
         apply SheafedSpace.forgetToPresheafedSpace.map_injective
         refine PresheafedSpace.hext _ _ rfl (heq_of_eq ?_)
         ext W x
-        exact sqZeroExt_ext rfl rfl))⟩
+        exact PresheafOfModules.sqZeroExt_ext rfl rfl))⟩
 
 /-- **The morphism `q₀₂ : T'' ⟶ T'`**, induced by the map `(g, ω) ↦ (g, ω, ω, 0)` of structure
 sheaves. -/
@@ -387,7 +388,7 @@ public def secondOrderThickeningQ₀₂Hom :
         apply SheafedSpace.forgetToPresheafedSpace.map_injective
         refine PresheafedSpace.hext _ _ rfl (heq_of_eq ?_)
         ext W x
-        exact sqZeroExt_ext rfl rfl))⟩
+        exact PresheafOfModules.sqZeroExt_ext rfl rfl))⟩
 
 /-- **The morphism `q₁₂ : T'' ⟶ T'`**, induced by the map
 `(g, ω) ↦ (g, d g, ω, d ω)` of structure sheaves. -/
@@ -402,7 +403,7 @@ public def secondOrderThickeningQ₁₂Hom :
         apply SheafedSpace.forgetToPresheafedSpace.map_injective
         refine PresheafedSpace.hext _ _ rfl (heq_of_eq ?_)
         ext W x
-        exact sqZeroExt_ext rfl rfl))⟩
+        exact PresheafOfModules.sqZeroExt_ext rfl rfl))⟩
 
 /-- **The morphism `q₀ : T'' ⟶ T`**, the composite of `q₀₁` with `p₀`; on sections this is the
 relation `q₀ = q₀₁ ∘ p₀` of [Stacks, Tag 07J3]. -/
@@ -558,7 +559,7 @@ public instance secondOrderThickeningι_isClosedImmersion :
       (firstOrderThickeningScheme T Y f).presheaf.exists_germ_eq y
     refine ⟨(secondOrderThickeningScheme T Y f).presheaf.germ
       (secondOrderThickeningOpen' T Y f W) x hxW
-      (secondOrderExtMk (q := dpWedge T Y f) (sqZeroExtFst s) (sqZeroExtSnd s) 0 0), ?_⟩
+      (secondOrderExtMk (q := dpWedge T Y f) (PresheafOfModules.sqZeroExtFst s) (PresheafOfModules.sqZeroExtSnd s) 0 0), ?_⟩
     exact (Scheme.Hom.germ_stalkMap_apply (secondOrderThickeningι T Y f)
       (secondOrderThickeningOpen' T Y f W) x hxW _).trans rfl
   exact ⟨(Homeomorph.refl _).isClosedEmbedding⟩
@@ -1208,3 +1209,4 @@ end GlobalCrystallineSituation
 end Crystalline
 
 end
+end Stacks

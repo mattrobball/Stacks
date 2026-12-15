@@ -29,33 +29,35 @@ induces addition on the tangent space at the identity.
   the thickening is the sum of the differences.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits TopologicalSpace Opposite MonoidalCategory
+open _root_.CategoryTheory CategoryTheory.Limits TopologicalSpace Opposite MonoidalCategory
   CartesianMonoidalCategory
 open scoped CategoryTheory.MonObj
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- **An affine scheme with local global functions has a closed point to which every point
 specializes**: the image of the closed point of `Spec Γ(S, 𝒪_S)`. -/
-theorem Scheme.exists_forall_specializes_of_isLocalRing (S : Scheme.{u}) [IsAffine S]
+theorem Scheme.exists_forall_specializes_of_isLocalRing (S : AlgebraicGeometry.Scheme.{u}) [AlgebraicGeometry.IsAffine S]
     [IsLocalRing Γ(S, ⊤)] : ∃ s₀ : S, ∀ s : S, s ⤳ s₀ := by
   refine ⟨S.isoSpec.inv.base (IsLocalRing.closedPoint Γ(S, ⊤)), fun s ↦ ?_⟩
   have h := (IsLocalRing.specializes_closedPoint (S.isoSpec.hom.base s)).map
     S.isoSpec.inv.continuous
   have e : S.isoSpec.inv.base (S.isoSpec.hom.base s) = s := by
-    rw [← Scheme.Hom.comp_apply, Iso.hom_inv_id]
+    rw [← AlgebraicGeometry.Scheme.Hom.comp_apply, Iso.hom_inv_id]
     rfl
   rwa [e] at h
 
 /-- **The local ring of a smooth scheme is formally smooth and essentially of finite type**
 over the global functions of an affine base, for the structure map
 `Γ(S, 𝒪_S) ⟶ Γ(X, 𝒪_X) ⟶ 𝒪_{X, y}`. -/
-theorem Scheme.Hom.formallySmooth_essFiniteType_stalk {S X : Scheme.{u}} [IsAffine S]
-    (p : X ⟶ S) [Smooth p] (y : X) :
+theorem Scheme.Hom.formallySmooth_essFiniteType_stalk {S X : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsAffine S]
+    (p : X ⟶ S) [AlgebraicGeometry.Smooth p] (y : X) :
     letI := (p.appTop ≫ X.presheaf.germ ⊤ y trivial).hom.toAlgebra
     Algebra.FormallySmooth Γ(S, ⊤) (X.presheaf.stalk y) ∧
       Algebra.EssFiniteType Γ(S, ⊤) (X.presheaf.stalk y) := by
@@ -67,26 +69,26 @@ theorem Scheme.Hom.formallySmooth_essFiniteType_stalk {S X : Scheme.{u}} [IsAffi
     (S.presheaf.germ ⊤ (p.base y) trivial).hom.toAlgebra
   have : IsScalarTower Γ(S, ⊤) (S.presheaf.stalk (p.base y)) (X.presheaf.stalk y) :=
     IsScalarTower.of_algebraMap_eq' (by
-      exact congrArg CommRingCat.Hom.hom (Scheme.Hom.germ_stalkMap p ⊤ y trivial).symm)
+      exact congrArg CommRingCat.Hom.hom (AlgebraicGeometry.Scheme.Hom.germ_stalkMap p ⊤ y trivial).symm)
   have hloc : IsLocalization.AtPrime (S.presheaf.stalk (p.base y))
-      ((isAffineOpen_top S).primeIdealOf ⟨p.base y, trivial⟩).asIdeal :=
-    (isAffineOpen_top S).isLocalization_stalk ⟨p.base y, trivial⟩
+      ((AlgebraicGeometry.isAffineOpen_top S).primeIdealOf ⟨p.base y, trivial⟩).asIdeal :=
+    (AlgebraicGeometry.isAffineOpen_top S).isLocalization_stalk ⟨p.base y, trivial⟩
   have : Algebra.FormallySmooth Γ(S, ⊤) (S.presheaf.stalk (p.base y)) :=
     Algebra.FormallySmooth.of_isLocalization
-      ((isAffineOpen_top S).primeIdealOf ⟨p.base y, trivial⟩).asIdeal.primeCompl
+      ((AlgebraicGeometry.isAffineOpen_top S).primeIdealOf ⟨p.base y, trivial⟩).asIdeal.primeCompl
   have : Algebra.EssFiniteType Γ(S, ⊤) (S.presheaf.stalk (p.base y)) :=
     Algebra.EssFiniteType.of_isLocalization _
-      ((isAffineOpen_top S).primeIdealOf ⟨p.base y, trivial⟩).asIdeal.primeCompl
+      ((AlgebraicGeometry.isAffineOpen_top S).primeIdealOf ⟨p.base y, trivial⟩).asIdeal.primeCompl
   have : Algebra.FormallySmooth (S.presheaf.stalk (p.base y)) (X.presheaf.stalk y) :=
-    Scheme.Hom.mem_smoothLocus.mp (by rw [p.smoothLocus_eq_top]; trivial)
+    AlgebraicGeometry.Scheme.Hom.mem_smoothLocus.mp (by rw [p.smoothLocus_eq_top]; trivial)
   have : Algebra.EssFiniteType (S.presheaf.stalk (p.base y)) (X.presheaf.stalk y) :=
-    LocallyOfFiniteType.stalkMap p y
+    AlgebraicGeometry.LocallyOfFiniteType.stalkMap p y
   exact ⟨Algebra.FormallySmooth.comp _ (S.presheaf.stalk (p.base y)) _,
     Algebra.EssFiniteType.comp _ (S.presheaf.stalk (p.base y)) _⟩
 
 namespace GrpObj
 
-variable {S : Scheme.{u}} (G : Over S) [GrpObj G]
+variable {S : AlgebraicGeometry.Scheme.{u}} (G : Over S) [GrpObj G]
 
 /-- The unit section `S ⟶ G` of a group scheme over `S`. -/
 abbrev unitSection : S ⟶ G.left := (η : 𝟙_ (Over S) ⟶ G).left
@@ -131,7 +133,7 @@ point to which every point of `S` specializes, and `i : T₀ ⟶ T` a surjection
 on global functions is square-zero. For points `a`, `b : T ⟶ G` restricting to the unit along `i`,
 the difference of `a * b` with the unit is the sum of those of `a` and `b`, as maps on
 `𝒪_{G, e(s₀)}`. -/
-theorem stalkDiff_mul [IsAffine S]
+theorem stalkDiff_mul [AlgebraicGeometry.IsAffine S]
     (h2 : ∀ c d : Γ(T.left, ⊤), i.left.appTop.hom c = 0 → i.left.appTop.hom d = 0 → c * d = 0)
     (a b : T ⟶ G) (ha : i ≫ a = 1) (hb : i ≫ b = 1) :
     Scheme.Hom.stalkDiff T.hom (unitSection G) _ (specializes_unitSection G s₀ hs₀) (a * b).left
@@ -200,10 +202,10 @@ theorem stalkDiff_mul [IsAffine S]
   -- composing with a map `G ⊗ G ⟶ G` carrying the unit to the unit
   have hmapspec : ∀ (c : T.left ⟶ (G ⊗ G).left) (_ : ∀ t, c.base t ⤳ y₂)
       (φ : (G ⊗ G).left ⟶ G.left) (t : T.left), (c ≫ φ).base t ⤳ φ.base y₂ :=
-    fun c hc φ t ↦ by rw [Scheme.Hom.comp_apply]; exact (hc t).map φ.continuous
+    fun c hc φ t ↦ by rw [AlgebraicGeometry.Scheme.Hom.comp_apply]; exact (hc t).map φ.continuous
   have hσspec : ∀ (φ : (G ⊗ G).left ⟶ G.left) (_ : σ₂ ≫ φ = σ) (s : S),
       σ.base s ⤳ φ.base y₂ := fun φ hφ s ↦ by
-    rw [← hφ, Scheme.Hom.comp_apply]; exact (hy₂ s).map φ.continuous
+    rw [← hφ, AlgebraicGeometry.Scheme.Hom.comp_apply]; exact (hy₂ s).map φ.continuous
   have hsum : ∀ (φ : (G ⊗ G).left ⟶ G.left) (hφ : σ₂ ≫ φ = σ) (f),
       Scheme.Hom.stalkDiff q σ (φ.base y₂) (hσspec φ hφ) (cl ≫ φ) (hmapspec cl hcl φ) f =
         Scheme.Hom.stalkDiff q σ (φ.base y₂) (hσspec φ hφ) ((lift a 1).left ≫ φ)
@@ -275,21 +277,21 @@ theorem stalkDiff_mul [IsAffine S]
     rw [Pi.add_apply, Scheme.Hom.stalkDiff_congr q σ _ hy' hab _ (hmapspec cl hcl _),
       hsum _ hσ₂μ f, Scheme.Hom.stalkDiff_congr q σ _ (hσspec _ hσ₂μ) e₁μ _ ha',
       Scheme.Hom.stalkDiff_congr q σ _ (hσspec _ hσ₂μ) e₂μ _ hb']
-  exact key y (specializes_unitSection G s₀ hs₀) (by rw [← Scheme.Hom.comp_apply, hσ₂μ]) _ _ _
+  exact key y (specializes_unitSection G s₀ hs₀) (by rw [← AlgebraicGeometry.Scheme.Hom.comp_apply, hσ₂μ]) _ _ _
 
 section Coordinates
 
-variable [IsAffine S]
+variable [AlgebraicGeometry.IsAffine S]
   [Algebra Γ(S, ⊤) (G.left.presheaf.stalk ((unitSection G).base s₀))]
   (halg : ∀ r, algebraMap Γ(S, ⊤) (G.left.presheaf.stalk ((unitSection G).base s₀)) r =
     (G.left.presheaf.germ ⊤ _ trivial).hom (G.hom.appTop.hom r))
   (ε : G.left.presheaf.stalk ((unitSection G).base s₀) →ₐ[Γ(S, ⊤)] Γ(S, ⊤))
-  (hε : ∀ f, ε f = ((unitSection G).stalkToΓOfSpecializes _
-    (specializes_unitSection G s₀ hs₀)).hom f)
+  (hε : ∀ f, ε f = ((AlgebraicGeometry.Scheme.Hom.stalkToΓOfSpecializes (unitSection G) _
+    (specializes_unitSection G s₀ hs₀))).hom f)
   {g : ℕ} (v : Fin g → G.left.presheaf.stalk ((unitSection G).base s₀))
   (h2 : ∀ c d : Γ(T.left, ⊤), i.left.appTop.hom c = 0 → i.left.appTop.hom d = 0 → c * d = 0)
 
-omit [IsAffine S] in
+omit [AlgebraicGeometry.IsAffine S] in
 include halg hε h2 in
 /-- The difference of a point trivial along `i`, with values in the kernel of `i^#` regarded as a
 `Γ(S, 𝒪_S)`-module through `T`, is a derivation at the counit `ε`. -/
@@ -307,8 +309,8 @@ theorem exists_linearMap_stalkDiff (a : T ⟶ G) (ha : i ≫ a = 1) :
   have hsa := specializes_of_comp_eq_one G s₀ hs₀ i hi ha
   have hy := specializes_unitSection G s₀ hs₀
   -- the map of the trivial deformation is `ε` followed by `q^#`
-  have hφ₀ : ∀ f, ((T.hom ≫ unitSection G).stalkToΓOfSpecializes _
-      (Scheme.Hom.specializes_comp_section T.hom (unitSection G) _ hy)).hom f =
+  have hφ₀ : ∀ f, ((AlgebraicGeometry.Scheme.Hom.stalkToΓOfSpecializes (T.hom ≫ unitSection G) _
+      (Scheme.Hom.specializes_comp_section T.hom (unitSection G) _ hy))).hom f =
       T.hom.appTop.hom (ε f) := fun f ↦ by
     rw [Scheme.Hom.stalkToΓOfSpecializes_comp_section, hε]
     rfl
@@ -336,7 +338,7 @@ theorem exists_linearMap_stalkDiff (a : T ⟶ G) (ha : i ≫ a = 1) :
   rw [Submodule.coe_add, hsmul, hsmul, hD, hD, hD,
     Scheme.Hom.stalkDiff_mul T.hom (unitSection G) _ hy i.left h2 _ hsa hia, hφ₀, hφ₀]
 
-omit [IsAffine S] in
+omit [AlgebraicGeometry.IsAffine S] in
 include halg hε h2 in
 /-- **The coordinates determine the point.** If every derivation at `ε` vanishing at the `vₖ`
 vanishes, two points trivial along `i` with the same values at the `vₖ` of their differences are
@@ -383,8 +385,8 @@ theorem exists_stalkDiff_coordinates_eq
   have hsmul : ∀ (r : Γ(S, ⊤)) (m : RingHom.ker i.left.appTop.hom),
       ((r • m : RingHom.ker i.left.appTop.hom) : Γ(T.left, ⊤)) = T.hom.appTop.hom r * m :=
     fun _ _ ↦ rfl
-  have hφ₀ : ∀ f, ((T.hom ≫ unitSection G).stalkToΓOfSpecializes _
-      (Scheme.Hom.specializes_comp_section T.hom (unitSection G) _ hy)).hom f =
+  have hφ₀ : ∀ f, ((AlgebraicGeometry.Scheme.Hom.stalkToΓOfSpecializes (T.hom ≫ unitSection G) _
+      (Scheme.Hom.specializes_comp_section T.hom (unitSection G) _ hy))).hom f =
       T.hom.appTop.hom (ε f) := fun f ↦ by
     rw [Scheme.Hom.stalkToΓOfSpecializes_comp_section, hε]
     rfl
@@ -418,3 +420,4 @@ end GrpObj
 end AlgebraicGeometry
 
 end
+end Stacks

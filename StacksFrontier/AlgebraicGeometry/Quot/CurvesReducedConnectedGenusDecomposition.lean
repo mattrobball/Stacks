@@ -70,13 +70,15 @@ subscheme of the base of a scheme-valued point of `Curves^{grc,1}` along which i
 * [Stacks Project, Tag 04XB](https://stacks.math.columbia.edu/tag/04XB)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] Space.pointTopology
 
@@ -97,8 +99,8 @@ theorem exists_open_over_of_points {Q : ObjectProperty (CurveFamily B hZ)}
     (hchar : ∀ (T : BigFppfOver B U.left.obj U.left.property) (t : T ⟶ Over.mk (𝟙 U.left)),
       Q (y.obj T) ↔ Set.range (Space.pointsMap B integerBase hZ (schemeSpace (y.obj T).base).obj
         (schemeSpaceMap (y.map t).baseMap).hom) ⊆ Ω) :
-    ∃ V : BigFppfOver B U.left.obj U.left.property, IsOpenImmersion V.hom.hom ∧
-      (IsClosed Ω → IsClosedImmersion V.hom.hom) ∧
+    ∃ V : BigFppfOver B U.left.obj U.left.property, AlgebraicGeometry.IsOpenImmersion V.hom.hom ∧
+      (IsClosed Ω → AlgebraicGeometry.IsClosedImmersion V.hom.hom) ∧
       ∀ T : BigFppfOver B U.left.obj U.left.property, Nonempty (T ⟶ V) ↔ Q (y.obj T) := by
   let T₀ : BigFppfOver B U.left.obj U.left.property := Over.mk (𝟙 U.left)
   let G := y.obj T₀
@@ -114,12 +116,12 @@ theorem exists_open_over_of_points {Q : ObjectProperty (CurveFamily B hZ)}
       Space.range_pointsMap_ι_openSubspaceOfPoints]
     exact hchar T t
   obtain ⟨V₀, j, hj, e, he⟩ : ∃ (V : BigFppfOver B integerBase hZ) (j : V ⟶ G.base),
-      IsOpenImmersion ((BigFppfOver.toScheme B integerBase hZ).map j) ∧
+      AlgebraicGeometry.IsOpenImmersion ((BigFppfOver.toScheme B integerBase hZ).map j) ∧
       ∃ e : yoneda.obj V ≅ W.toFunctor, e.hom ≫ W.ι = yoneda.map j := by
     have key : ∀ (U' : BigFppfOver B integerBase hZ) (W' : Subfunctor (yoneda.obj U')),
         Space.IsOpenSubspace B integerBase hZ W' →
         ∃ (V : BigFppfOver B integerBase hZ) (j : V ⟶ U'),
-          IsOpenImmersion ((BigFppfOver.toScheme B integerBase hZ).map j) ∧
+          AlgebraicGeometry.IsOpenImmersion ((BigFppfOver.toScheme B integerBase hZ).map j) ∧
           ∃ e : yoneda.obj V ≅ W'.toFunctor, e.hom ≫ W'.ι = yoneda.map j := by
       intro U' W' hW'
       let h := hW'.2.rep.isPullback (𝟙 (yoneda.obj U'))
@@ -141,7 +143,7 @@ theorem exists_open_over_of_points {Q : ObjectProperty (CurveFamily B hZ)}
     infer_instance
   · -- the range of `V ⟶ U` is the image of `Ω` in the scheme `U`, a closed set
     rw [hVhom, Functor.map_comp]
-    refine IsClosedImmersion.of_isPreimmersion _ ?_
+    refine AlgebraicGeometry.IsClosedImmersion.of_isPreimmersion _ ?_
     have hrange : Set.range ((BigFppfOver.toScheme B integerBase hZ).map j) =
         Space.schemePointsHomeomorph B integerBase hZ G.base '' Ω := by
       have hj' : ∀ w, Space.pointsMap B integerBase hZ (yoneda.obj V₀) (yoneda.map j) w =
@@ -170,8 +172,8 @@ theorem exists_open_over_of_points {Q : ObjectProperty (CurveFamily B hZ)}
         exact ⟨w, Space.pointsToScheme_pointsMap_yoneda B integerBase hZ j w⟩
       · rintro ⟨w, rfl⟩
         exact ⟨_, (Space.pointsToScheme_pointsMap_yoneda B integerBase hZ j w).symm⟩
-    rw [Scheme.Hom.comp_base, TopCat.coe_comp, Set.range_comp, hrange]
-    exact (Scheme.Hom.homeomorph ((BigFppfOver.toScheme B integerBase hZ).map β.hom)).isClosedMap _
+    rw [AlgebraicGeometry.Scheme.Hom.comp_base, TopCat.coe_comp, Set.range_comp, hrange]
+    exact (AlgebraicGeometry.Scheme.Hom.homeomorph ((BigFppfOver.toScheme B integerBase hZ).map β.hom)).isClosedMap _
       ((Space.schemePointsHomeomorph B integerBase hZ G.base).isClosedMap _ hcl)
   let t : T ⟶ T₀ := Over.homMk T.hom (by simp [T₀])
   let a : y.obj T ⟶ G := y.map t
@@ -218,7 +220,7 @@ theorem exists_open_over_of_points {Q : ObjectProperty (CurveFamily B hZ)}
     let l : (y.obj T).base ⟶ V₀ := Over.homMk
       (eqToHom (congrArg Comma.left (hb T)) ≫ k.left) (by
         apply ObjectProperty.hom_ext
-        exact specULiftZIsTerminal.hom_ext _ _)
+        exact AlgebraicGeometry.specULiftZIsTerminal.hom_ext _ _)
     refine ⟨l, (cancel_mono β.hom).mp (Over.OverMorphism.ext ?_)⟩
     simp only [Over.comp_left]
     rw [hc, Over.eqToHom_left]
@@ -248,11 +250,11 @@ variable (B hZ) in
 the families all of whose fibres over fields have genus `g`, as a category fibred in groupoids
 over the big fppf site of `Spec(ℤ)`. -/
 def curvesGrcDimOneOfGenus (g : ℕ) :
-    CatFiberedInGroupoids.{u, u + 1, u + 1, u + 1} (BigFppfOver B integerBase hZ) :=
-  CatFiberedInGroupoids.mk
+    CategoryTheory.CatFiberedInGroupoids.{u, u + 1, u + 1, u + 1} (BigFppfOver B integerBase hZ) :=
+  CategoryTheory.CatFiberedInGroupoids.mk
     (Stack.objectPropertySubcategory B integerBase hZ (curvesGrcDimOne B hZ).val
       (IsGrcDimOneFibreGenus B hZ g))
-    (Functor.isFiberedInGroupoids_restrict_of_hom (curvesGrcDimOne B hZ).val.p
+    (CategoryTheory.Functor.isFiberedInGroupoids_restrict_of_hom (curvesGrcDimOne B hZ).val.p
       (curvesGrcDimOne B hZ).isFiberedInGroupoids _ isGrcDimOneFibreGenus_of_hom)
 
 variable (B hZ) in
@@ -286,8 +288,8 @@ locally free module `R¹f_*𝒪_X`) and compatible with base change. -/
 theorem exists_clopen_over_isGrcDimOneFibreGenus (g : ℕ) (U : BigFppfOver B integerBase hZ)
     (y : BigFppfOver B U.left.obj U.left.property ⥤ (curvesGrcDimOne B hZ).val.obj)
     (hy : y ⋙ (curvesGrcDimOne B hZ).val.p = Over.map U.hom) :
-    ∃ V : BigFppfOver B U.left.obj U.left.property, IsOpenImmersion V.hom.hom ∧
-      IsClosedImmersion V.hom.hom ∧
+    ∃ V : BigFppfOver B U.left.obj U.left.property, AlgebraicGeometry.IsOpenImmersion V.hom.hom ∧
+      AlgebraicGeometry.IsClosedImmersion V.hom.hom ∧
       ∀ T : BigFppfOver B U.left.obj U.left.property,
         Nonempty (T ⟶ V) ↔ IsGrcDimOneFibreGenus B hZ g (y.obj T) := by
   let y' := y ⋙ (IsGrcDimOneFamily B hZ).ι
@@ -350,7 +352,7 @@ pairwise disjoint and cover `S`; and a family in `Curves^{grc,1}` mapping to `X`
 `Curves^{grc,1}_g` exactly when its base maps into the locus of `g`. -/
 theorem curvesGrcDimOne_fibreGenusLocus (X : (IsGrcDimOneFamily B hZ).FullSubcategory) :
     (∀ g, IsClopen (CurveFamily.fibreGenusLocus B hZ X.obj g)) ∧
-      Pairwise (fun g g' => Disjoint (CurveFamily.fibreGenusLocus B hZ X.obj g)
+      _root_.Pairwise (fun g g' => Disjoint (CurveFamily.fibreGenusLocus B hZ X.obj g)
         (CurveFamily.fibreGenusLocus B hZ X.obj g')) ∧
       (⋃ g, CurveFamily.fibreGenusLocus B hZ X.obj g) = Set.univ ∧
       ∀ (g : ℕ) (F : (IsGrcDimOneFamily B hZ).FullSubcategory) (a : F ⟶ X),
@@ -412,7 +414,7 @@ when `X` is geometrically reduced (Stacks 035V), geometrically connected, of dim
 of genus `g` (Stacks 0BY7): a scheme-valued point `y` of `Curves` over `U` with `y(U) ≅ X` lifts
 along `Curves^{grc,1}_g ⟶ Curves^{grc,1} ⟶ Curves` exactly when `X` has these properties. -/
 theorem factors_curvesGrcDimOneOfGenus_over_field_iff (g : ℕ) {k : Type u} [Field k]
-    (hk : B.Contains (Spec (.of k))) (X : Over (Spec (.of k))) [IsProper X.hom]
+    (hk : B.Contains (AlgebraicGeometry.Spec (.of k))) (X : Over (AlgebraicGeometry.Spec (.of k))) [AlgebraicGeometry.IsProper X.hom]
     (hdim : topologicalKrullDim X.left ≤ 1) (U : BigFppfOver B integerBase hZ)
     (y : BigFppfOver B U.left.obj U.left.property ⥤ CurveFamily B hZ)
     (_hy : y ⋙ curvesProjectionOver B hZ = Over.map U.hom)
@@ -420,7 +422,7 @@ theorem factors_curvesGrcDimOneOfGenus_over_field_iff (g : ℕ) {k : Type u} [Fi
     (∃ z : BigFppfOver B U.left.obj U.left.property ⥤
         (IsGrcDimOneFibreGenus B hZ g).FullSubcategory,
         z ⋙ (IsGrcDimOneFibreGenus B hZ g).ι ⋙ (IsGrcDimOneFamily B hZ).ι = y) ↔
-      IsGeometricallyReducedOver X.hom ∧ GeometricallyConnected X.hom ∧
+      IsGeometricallyReducedOver X.hom ∧ AlgebraicGeometry.GeometricallyConnected X.hom ∧
         topologicalKrullDim X.left = 1 ∧ genus X.hom = g := by
   rw [factors_curvesGrcDimOneOfGenus_iff_hasFibreGenus]
   have htr : (IsGrcDimOneFamily B hZ (y.obj (Over.mk (𝟙 U.left))) ∧
@@ -464,7 +466,7 @@ theorem curvesGrcDimOne_genus_decomposition :
       Stack.IsClosedImmersion B integerBase hZ (curvesGrcDimOneOfGenusInclusion B hZ g)) ∧
     (∀ X : (IsGrcDimOneFamily B hZ).FullSubcategory,
       (∀ g, IsClopen (CurveFamily.fibreGenusLocus B hZ X.obj g)) ∧
-      Pairwise (fun g g' => Disjoint (CurveFamily.fibreGenusLocus B hZ X.obj g)
+      _root_.Pairwise (fun g g' => Disjoint (CurveFamily.fibreGenusLocus B hZ X.obj g)
         (CurveFamily.fibreGenusLocus B hZ X.obj g')) ∧
       (⋃ g, CurveFamily.fibreGenusLocus B hZ X.obj g) = Set.univ ∧
       ∀ (g : ℕ) (F : (IsGrcDimOneFamily B hZ).FullSubcategory) (a : F ⟶ X),
@@ -479,8 +481,8 @@ theorem curvesGrcDimOne_genus_decomposition :
           z ⋙ (IsGrcDimOneFibreGenus B hZ g).ι ⋙ (IsGrcDimOneFamily B hZ).ι = y) ↔
         IsGrcDimOneFamily B hZ (y.obj (Over.mk (𝟙 U.left))) ∧
           CurveFamily.HasGenus B hZ (y.obj (Over.mk (𝟙 U.left))) g)) ∧
-    (∀ (g : ℕ) (k : Type u) [Field k] (hk : B.Contains (Spec (.of k)))
-      (X : Over (Spec (.of k))) [IsProper X.hom] (hdim : topologicalKrullDim X.left ≤ 1)
+    (∀ (g : ℕ) (k : Type u) [Field k] (hk : B.Contains (AlgebraicGeometry.Spec (.of k)))
+      (X : Over (AlgebraicGeometry.Spec (.of k))) [AlgebraicGeometry.IsProper X.hom] (hdim : topologicalKrullDim X.left ≤ 1)
       (U : BigFppfOver B integerBase hZ)
       (y : BigFppfOver B U.left.obj U.left.property ⥤ CurveFamily B hZ),
       y ⋙ curvesProjectionOver B hZ = Over.map U.hom →
@@ -488,7 +490,7 @@ theorem curvesGrcDimOne_genus_decomposition :
       ((∃ z : BigFppfOver B U.left.obj U.left.property ⥤
           (IsGrcDimOneFibreGenus B hZ g).FullSubcategory,
           z ⋙ (IsGrcDimOneFibreGenus B hZ g).ι ⋙ (IsGrcDimOneFamily B hZ).ι = y) ↔
-        IsGeometricallyReducedOver X.hom ∧ GeometricallyConnected X.hom ∧
+        IsGeometricallyReducedOver X.hom ∧ AlgebraicGeometry.GeometricallyConnected X.hom ∧
           topologicalKrullDim X.left = 1 ∧ genus X.hom = g)) :=
   ⟨curvesGrcDimOneOfGenusInclusion_isOpenImmersion_and_isClosedImmersion,
     curvesGrcDimOne_fibreGenusLocus,
@@ -499,3 +501,4 @@ theorem curvesGrcDimOne_genus_decomposition :
 end AlgebraicGeometry
 
 end
+end Stacks

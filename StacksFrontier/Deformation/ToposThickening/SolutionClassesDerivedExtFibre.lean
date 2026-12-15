@@ -141,11 +141,12 @@ large as the base site.
 * [Stacks Project, Tag 08TW](https://stacks.math.columbia.edu/tag/08TW)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
-open AlgebraicGeometry (RingedSite RingedToposHom)
-open AlgebraicGeometry.RingedSpaceThickening (NaiveCotangentTwoTerm liftingObstruction
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
+open _root_.Stacks.AlgebraicGeometry (RingedSite RingedToposHom)
+open _root_.Stacks.AlgebraicGeometry.RingedSpaceThickening (NaiveCotangentTwoTerm liftingObstruction
   liftingObstruction_eq_zero_iff)
 open Stacks.Sheaves.ToposPushforward (inverseImageCommRingFunctor)
 open Stacks.Cohomology.DerivedPullbackOfToposHom
@@ -202,7 +203,7 @@ variable [(pullbackOnHomotopy S.f).HasLeftDerivedFunctor (quasiIsoTarget (Y := B
 /-- `Ext¹_𝒪(NL_{𝒪/𝒪_{ℬ'}}, 𝒢)`, the group the classes of the square-zero extensions of
 `f⁻¹𝒪_{ℬ'}`-algebras live in. -/
 abbrev extOneRelativeNaiveCotangent :=
-  DerivedCategory.Ext S.relativeNaiveCotangentObj
+  CategoryTheory.DerivedCategory.Ext S.relativeNaiveCotangentObj
     ((DerivedCategory.singleFunctor
       (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf X.O)) 0).obj S.G) 1
 
@@ -215,7 +216,7 @@ abbrev derivedPullbackNaiveCotangent :
 /-- `Ext¹_𝒪(Lf^*NL_{𝒪_ℬ/𝒪_{ℬ'}}, 𝒢)`, the group the two classes of **Stacks 0GQ9** are
 compared in. -/
 abbrev extOnePulledNaiveCotangent :=
-  DerivedCategory.Ext S.derivedPullbackNaiveCotangent
+  CategoryTheory.DerivedCategory.Ext S.derivedPullbackNaiveCotangent
     ((DerivedCategory.singleFunctor
       (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf X.O)) 0).obj S.G) 1
 
@@ -257,7 +258,7 @@ first of the two maps the proof of **Stacks 0GQ9** constructs. -/
 def pullbackExtClass
     {J : SheafOfModules.{max v' u' w'} (Stacks.SheafOfModules.Tensor.ringSheaf B.O)}
     (c : S.f.toModulesHom.pullbackModules.obj J ⟶ S.G)
-    (xi : DerivedCategory.Ext S.baseNaiveCotangentObj
+    (xi : CategoryTheory.DerivedCategory.Ext S.baseNaiveCotangentObj
       ((DerivedCategory.singleFunctor _ 0).obj J) 1) :
     S.extOnePulledNaiveCotangent :=
   (derivedPullback S.f).map xi ≫
@@ -294,7 +295,7 @@ theorem nonempty_lift_iff_eq_pullbackExtClass
     (hP : P.obj = S.derivedPullbackNaiveCotangent)
     (δ : P.conormal ⟶ S.G) {Lift : Type*}
     (e : Lift ≃ {θ : P.base ⟶ S.G // P.d ≫ θ = δ})
-    (xi : DerivedCategory.Ext S.baseNaiveCotangentObj
+    (xi : CategoryTheory.DerivedCategory.Ext S.baseNaiveCotangentObj
       ((DerivedCategory.singleFunctor _ 0).obj J) 1)
     (ζ : S.extOneRelativeNaiveCotangent)
     (hcompat : eqToHom hP ≫ (S.pullbackExtClass c xi - S.restrictDerivedExtClass q ζ) =
@@ -360,7 +361,7 @@ theorem isCompatibleWithIdealClass_iff_eq_pullbackExtClass
     (E : CompatibleFirstOrderThickening.IsomorphismClasses S.squareZeroProblem ≃
       S.extOneRelativeNaiveCotangent)
     (q : S.derivedPullbackNaiveCotangent ⟶ S.relativeNaiveCotangentObj)
-    (xi : DerivedCategory.Ext S.baseNaiveCotangentObj
+    (xi : CategoryTheory.DerivedCategory.Ext S.baseNaiveCotangentObj
       ((DerivedCategory.singleFunctor _ 0).obj J) 1)
     (P : NaiveCotangentTwoTerm (DerivedCategory.singleFunctor
       (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf X.O)) 0))
@@ -409,7 +410,7 @@ def classesEquivDerivedExtFibre
     (E : CompatibleFirstOrderThickening.IsomorphismClasses S.squareZeroProblem ≃
       S.extOneRelativeNaiveCotangent)
     (q : S.derivedPullbackNaiveCotangent ⟶ S.relativeNaiveCotangentObj)
-    (xi : DerivedCategory.Ext S.baseNaiveCotangentObj
+    (xi : CategoryTheory.DerivedCategory.Ext S.baseNaiveCotangentObj
       ((DerivedCategory.singleFunctor _ 0).obj J) 1)
     (P : NaiveCotangentTwoTerm (DerivedCategory.singleFunctor
       (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf X.O)) 0))
@@ -443,7 +444,7 @@ theorem classesEquivDerivedExtFibre_apply
     (E : CompatibleFirstOrderThickening.IsomorphismClasses S.squareZeroProblem ≃
       S.extOneRelativeNaiveCotangent)
     (q : S.derivedPullbackNaiveCotangent ⟶ S.relativeNaiveCotangentObj)
-    (xi : DerivedCategory.Ext S.baseNaiveCotangentObj
+    (xi : CategoryTheory.DerivedCategory.Ext S.baseNaiveCotangentObj
       ((DerivedCategory.singleFunctor _ 0).obj J) 1)
     (P : NaiveCotangentTwoTerm (DerivedCategory.singleFunctor
       (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf X.O)) 0))
@@ -465,3 +466,4 @@ end Derived
 end Deformation.ToposThickening.RingedToposExtensionProblem
 
 end
+end Stacks

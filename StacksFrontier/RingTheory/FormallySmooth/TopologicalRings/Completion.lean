@@ -126,14 +126,14 @@ end Stacks.FormallySmooth.TopologicalRings
 open Stacks.FormallySmooth.TopologicalRings
 
 /-- The extension of a continuous ring map to the completion restricts to it on the ring. -/
-private theorem extensionHom_comp_coeRingHom
+private theorem _root_.Stacks.extensionHom_comp_coeRingHom
     {R A : Type*} [CommRing R] [UniformSpace R] [IsUniformAddGroup R] [IsTopologicalRing R]
     [CommRing A] [UniformSpace A] [IsUniformAddGroup A] [IsTopologicalRing A]
     [CompleteSpace A] [T0Space A] (f : R →+* A) (hf : Continuous f) :
     (Completion.extensionHom f hf).comp Completion.coeRingHom = f :=
   RingHom.ext (Completion.extensionHom_coe f hf)
 
-private theorem continuous_extensionHom_adic
+private theorem _root_.Stacks.continuous_extensionHom_adic
     {R A : Type*} [CommRing R] (I : Ideal R)
     [CommRing A] [UniformSpace A] [IsUniformAddGroup A] [IsTopologicalRing A]
     [DiscreteTopology A] [CompleteSpace A] [T0Space A] :
@@ -154,17 +154,17 @@ private theorem continuous_extensionHom_adic
   rw [Completion.extensionHom_coe]
   exact hk hx
 
-private theorem completion_sub_coe_mem_adic_pow
+private theorem _root_.Stacks.completion_sub_coe_mem_adic_pow
     {R : Type*} [CommRing R] (I : Ideal R) (hI : I.FG) :
     letI : WithIdeal R := ⟨I⟩
     ∀ (x : Completion R) (n : ℕ),
       ∃ r : R, x - Completion.coeRingHom r ∈
         (I.map Completion.coeRingHom) ^ n := by
   let : WithIdeal R := ⟨I⟩
-  let e := AdicCompletionBridge.adicCompletionRingEquiv I (by rfl : IsAdic I)
+  let e := Stacks.AdicCompletionBridge.adicCompletionRingEquiv I (by rfl : IsAdic I)
   have her (r : R) : e (Completion.coeRingHom r) = AdicCompletion.of I R r := by
     change e (↑r : Completion R) = AdicCompletion.of I R r
-    exact AdicCompletionBridge.adicCompletionRingEquiv_coe I (by rfl : IsAdic I) r
+    exact Stacks.AdicCompletionBridge.adicCompletionRingEquiv_coe I (by rfl : IsAdic I) r
   have he : e.toRingHom.comp Completion.coeRingHom =
       (algebraMap R (AdicCompletion I R)) :=
     RingHom.ext fun r => (her r).trans (AdicCompletion.algebraMap_apply I r).symm
@@ -189,7 +189,7 @@ private theorem completion_sub_coe_mem_adic_pow
   exact (show x - Completion.coeRingHom r = y from e.injective hye.symm) ▸ hy
 
 /-- The canonical completion map is continuous for the extended ideal topology. -/
-theorem continuous_coeRingHom_adic
+theorem _root_.Stacks.continuous_coeRingHom_adic
     {R : Type*} [CommRing R] (I : Ideal R) :
     letI : WithIdeal R := ⟨I⟩
     @Continuous R (Completion R) I.adicTopology
@@ -201,7 +201,7 @@ theorem continuous_coeRingHom_adic
   rw [← Ideal.map_pow]
   exact Ideal.mem_map_of_mem Completion.coeRingHom hr
 
-private theorem ringHom_ext_adic_completion
+private theorem _root_.Stacks.ringHom_ext_adic_completion
     {R A : Type*} [CommRing R] [CommRing A]
     [TopologicalSpace A] [DiscreteTopology A]
     (I : Ideal R) (hI : I.FG) :
@@ -220,7 +220,7 @@ private theorem ringHom_ext_adic_completion
     (I.map Completion.coeRingHom) g).mp hg
   obtain ⟨l, hl⟩ := (continuous_ringHom_to_discrete_iff
     (I.map Completion.coeRingHom) h).mp hh
-  obtain ⟨r, hr⟩ := completion_sub_coe_mem_adic_pow I hI x (max k l)
+  obtain ⟨r, hr⟩ := Stacks.completion_sub_coe_mem_adic_pow I hI x (max k l)
   have hg0 : g (x - Completion.coeRingHom r) = 0 :=
     hk ((Ideal.pow_le_pow_right (le_max_left k l)) hr)
   have hh0 : h (x - Completion.coeRingHom r) = 0 :=
@@ -231,7 +231,7 @@ private theorem ringHom_ext_adic_completion
   exact DFunLike.congr_fun hcomp r
 
 /-- The induced completion map is continuous for the extended ideal topologies. -/
-theorem continuous_mapRingHom_adic
+theorem _root_.Stacks.continuous_mapRingHom_adic
     {R S : Type*} [CommRing R] [CommRing S]
     (I : Ideal R) (J : Ideal S) (f : R →+* S)
     (hf : @Continuous R S I.adicTopology J.adicTopology f) :
@@ -266,49 +266,49 @@ theorem continuous_mapRingHom_adic
 /-- The induced homomorphism between algebraic adic completions of a continuous ring map,
 obtained by transporting `UniformSpace.Completion.mapRingHom` along
 `uniformCompletionRingEquiv`. -/
-noncomputable def uniformAdicCompletionMap {R S : Type*} [CommRing R] [CommRing S]
+noncomputable def _root_.Stacks.uniformAdicCompletionMap {R S : Type*} [CommRing R] [CommRing S]
     (I : Ideal R) (J : Ideal S) (f : R →+* S)
     (hf : @Continuous R S I.adicTopology J.adicTopology f) :
     AdicCompletion I R →+* AdicCompletion J S := by
   let : WithIdeal R := ⟨I⟩
   let : WithIdeal S := ⟨J⟩
-  exact (uniformCompletionRingEquiv J).toRingHom.comp
-    ((Completion.mapRingHom f hf).comp (uniformCompletionRingEquiv I).symm.toRingHom)
+  exact (Stacks.uniformCompletionRingEquiv J).toRingHom.comp
+    ((Completion.mapRingHom f hf).comp (Stacks.uniformCompletionRingEquiv I).symm.toRingHom)
 
 /-- Naturality of the comparison between uniform and algebraic completions. -/
-theorem uniformCompletionRingEquiv_comp_mapRingHom
+theorem _root_.Stacks.uniformCompletionRingEquiv_comp_mapRingHom
     {R S : Type*} [CommRing R] [CommRing S]
     (I : Ideal R) (J : Ideal S) (f : R →+* S)
     (hf : @Continuous R S I.adicTopology J.adicTopology f) :
     letI : WithIdeal R := ⟨I⟩
     letI : WithIdeal S := ⟨J⟩
-    (uniformCompletionRingEquiv J).toRingHom.comp (Completion.mapRingHom f hf) =
-      (uniformAdicCompletionMap I J f hf).comp (uniformCompletionRingEquiv I).toRingHom := by
+    (Stacks.uniformCompletionRingEquiv J).toRingHom.comp (Completion.mapRingHom f hf) =
+      (Stacks.uniformAdicCompletionMap I J f hf).comp (Stacks.uniformCompletionRingEquiv I).toRingHom := by
   let : WithIdeal R := ⟨I⟩
   let : WithIdeal S := ⟨J⟩
   ext x
-  simp [uniformAdicCompletionMap]
+  simp [Stacks.uniformAdicCompletionMap]
 
 /-- The algebraic completion map extends the original ring homomorphism. -/
 @[simp]
-theorem uniformAdicCompletionMap_comp_algebraMap {R S : Type*} [CommRing R] [CommRing S]
+theorem _root_.Stacks.uniformAdicCompletionMap_comp_algebraMap {R S : Type*} [CommRing R] [CommRing S]
     (I : Ideal R) (J : Ideal S) (f : R →+* S)
     (hf : @Continuous R S I.adicTopology J.adicTopology f) :
-    (uniformAdicCompletionMap I J f hf).comp (algebraMap R (AdicCompletion I R)) =
+    (Stacks.uniformAdicCompletionMap I J f hf).comp (algebraMap R (AdicCompletion I R)) =
       (algebraMap S (AdicCompletion J S)).comp f := by
   let : WithIdeal R := ⟨I⟩
   let : WithIdeal S := ⟨J⟩
-  rw [← uniformCompletionRingEquiv_comp_coeRingHom I,
-    ← RingHom.comp_assoc, ← uniformCompletionRingEquiv_comp_mapRingHom]
+  rw [← Stacks.uniformCompletionRingEquiv_comp_coeRingHom I,
+    ← RingHom.comp_assoc, ← Stacks.uniformCompletionRingEquiv_comp_mapRingHom]
   refine RingHom.ext fun r => ?_
-  change uniformCompletionRingEquiv J
+  change Stacks.uniformCompletionRingEquiv J
     ((Completion.mapRingHom f hf) (↑r : Completion R)) =
       algebraMap S (AdicCompletion J S) (f r)
   rw [Completion.mapRingHom_coe]
-  exact uniformCompletionRingEquiv_coe J (f r)
+  exact Stacks.uniformCompletionRingEquiv_coe J (f r)
 
 /-- A local homomorphism induces a local homomorphism on maximal ideal completions. -/
-theorem isLocalHom_mapRingHom {R S : Type*} [CommRing R] [CommRing S]
+theorem _root_.Stacks.isLocalHom_mapRingHom {R S : Type*} [CommRing R] [CommRing S]
     [IsLocalRing R] [IsLocalRing S]
     (hR : (IsLocalRing.maximalIdeal R).FG) (hS : (IsLocalRing.maximalIdeal S).FG)
     (f : R →+* S) [IsLocalHom f]
@@ -319,17 +319,17 @@ theorem isLocalHom_mapRingHom {R S : Type*} [CommRing R] [CommRing S]
     IsLocalHom (Completion.mapRingHom f hf) := by
   let : WithIdeal R := ⟨IsLocalRing.maximalIdeal R⟩
   let : WithIdeal S := ⟨IsLocalRing.maximalIdeal S⟩
-  let := isLocalRing_uniformCompletion hR
-  let := isLocalRing_uniformCompletion hS
+  let := Stacks.isLocalRing_uniformCompletion hR
+  let := Stacks.isLocalRing_uniformCompletion hS
   apply ((IsLocalRing.local_hom_tfae (Completion.mapRingHom f hf)).out 3 1).mp
-  rw [maximalIdeal_uniformCompletion_eq_map hR, maximalIdeal_uniformCompletion_eq_map hS,
+  rw [Stacks.maximalIdeal_uniformCompletion_eq_map hR, Stacks.maximalIdeal_uniformCompletion_eq_map hS,
     Ideal.map_map]
   have hfactor : (Completion.mapRingHom f hf).comp Completion.coeRingHom =
       Completion.coeRingHom.comp f := RingHom.ext (Completion.mapRingHom_coe hf)
   rw [hfactor, ← Ideal.map_map]
   exact Ideal.map_mono (IsLocalRing.map_maximalIdeal_le f)
 
-private theorem discrete_ideal_quotient
+private theorem _root_.Stacks.discrete_ideal_quotient
     {A : Type*} [CommRing A] [TopologicalSpace A] [DiscreteTopology A]
     (K : Ideal A) : DiscreteTopology (A ⧸ K) := by
   apply discreteTopology_iff_isOpen_singleton.mpr
@@ -339,7 +339,7 @@ private theorem discrete_ideal_quotient
     (QuotientRing.isOpenQuotientMap_mk K).isOpenMap
       ({a} : Set A) (isOpen_discrete _)
 
-private theorem formallySmoothTop_target_completion_iff.{u, v, w}
+private theorem _root_.Stacks.formallySmoothTop_target_completion_iff.{u, v, w}
     {R : Type v} {S : Type w} [CommRing R] [CommRing S]
     (I : Ideal R) (J : Ideal S) (hJ : J.FG) (f : R →+* S)
     (_hf : @Continuous R S I.adicTopology J.adicTopology f) :
@@ -348,15 +348,15 @@ private theorem formallySmoothTop_target_completion_iff.{u, v, w}
     let Jhat : Ideal (Completion S) := J.map Completion.coeRingHom
     letI : TopologicalSpace (Completion S) := Jhat.adicTopology
     letI : IsTopologicalRing (Completion S) := Jhat.nonarchimedean.toIsTopologicalRing
-    RingHom.FormallySmoothTop.{u} f ↔
-      RingHom.FormallySmoothTop.{u} (Completion.coeRingHom.comp f) := by
+    Stacks.RingHom.FormallySmoothTop.{u} f ↔
+      Stacks.RingHom.FormallySmoothTop.{u} (Completion.coeRingHom.comp f) := by
   let : WithIdeal R := ⟨I⟩
   let : WithIdeal S := ⟨J⟩
   let Jhat : Ideal (Completion S) := J.map Completion.coeRingHom
   let : TopologicalSpace (Completion S) := Jhat.adicTopology
   let : IsTopologicalRing (Completion S) := Jhat.nonarchimedean.toIsTopologicalRing
   have hcoe : Continuous (Completion.coeRingHom : S →+* Completion S) :=
-    continuous_coeRingHom_adic J
+    Stacks.continuous_coeRingHom_adic J
   constructor
   · intro hs A _ _ _ K hK fa hfa gbar hgbar hcomm
     have hbar : Continuous (gbar.comp Completion.coeRingHom) := hgbar.comp hcoe
@@ -365,48 +365,48 @@ private theorem formallySmoothTop_target_completion_iff.{u, v, w}
       simpa only [RingHom.comp_assoc] using hcomm
     obtain ⟨g, hg, hgf, hπg⟩ := hs A K hK fa hfa
       (gbar.comp Completion.coeRingHom) hbar hcomm'
-    let : DiscreteTopology (A ⧸ K) := discrete_ideal_quotient K
+    let : DiscreteTopology (A ⧸ K) := Stacks.discrete_ideal_quotient K
     rcases @DiscreteTopology.eq_bot A _ _ with rfl
     let : UniformSpace A := ⊥
     let gext : Completion S →+* A := Completion.extensionHom g hg
-    have hgext : Continuous gext := continuous_extensionHom_adic J g hg
+    have hgext : Continuous gext := Stacks.continuous_extensionHom_adic J g hg
     refine ⟨gext, hgext, ?_, ?_⟩
-    · rw [← RingHom.comp_assoc, extensionHom_comp_coeRingHom]
+    · rw [← RingHom.comp_assoc, Stacks.extensionHom_comp_coeRingHom]
       exact hgf
-    · apply ringHom_ext_adic_completion J hJ
+    · apply Stacks.ringHom_ext_adic_completion J hJ
       · exact (continuous_of_discreteTopology :
           Continuous (Ideal.Quotient.mk K : A →+* A ⧸ K)).comp hgext
       · exact hgbar
-      · rw [RingHom.comp_assoc, extensionHom_comp_coeRingHom]
+      · rw [RingHom.comp_assoc, Stacks.extensionHom_comp_coeRingHom]
         exact hπg
   · intro hs A _ _ _ K hK fa hfa gbar hgbar hcomm
-    let : DiscreteTopology (A ⧸ K) := discrete_ideal_quotient K
+    let : DiscreteTopology (A ⧸ K) := Stacks.discrete_ideal_quotient K
     let : UniformSpace (A ⧸ K) := ⊥
     have hgbar' : @Continuous S (A ⧸ K) _
         (⊥ : UniformSpace (A ⧸ K)).toTopologicalSpace gbar := by
       rw [UniformSpace.toTopologicalSpace_bot, ← (@DiscreteTopology.eq_bot (A ⧸ K)
-        (topologicalRingQuotientTopology K) (discrete_ideal_quotient K))]
+        (topologicalRingQuotientTopology K) (Stacks.discrete_ideal_quotient K))]
       exact hgbar
     let barext : Completion S →+* A ⧸ K := Completion.extensionHom gbar hgbar'
     have hbarext' : @Continuous (Completion S) (A ⧸ K) Jhat.adicTopology
         (⊥ : UniformSpace (A ⧸ K)).toTopologicalSpace barext :=
-      continuous_extensionHom_adic J gbar hgbar'
+      Stacks.continuous_extensionHom_adic J gbar hgbar'
     have hbarext : Continuous barext := by
       change @Continuous (Completion S) (A ⧸ K) Jhat.adicTopology
         (topologicalRingQuotientTopology K) barext
       rw [@DiscreteTopology.eq_bot (A ⧸ K)
-        (topologicalRingQuotientTopology K) (discrete_ideal_quotient K)]
+        (topologicalRingQuotientTopology K) (Stacks.discrete_ideal_quotient K)]
       exact hbarext'
     have hcomm' : barext.comp (Completion.coeRingHom.comp f) =
         (Ideal.Quotient.mk K).comp fa := by
-      rw [← RingHom.comp_assoc, extensionHom_comp_coeRingHom]
+      rw [← RingHom.comp_assoc, Stacks.extensionHom_comp_coeRingHom]
       exact hcomm
     obtain ⟨g, hg, hgf, hπg⟩ := hs A K hK fa hfa barext hbarext hcomm'
     refine ⟨g.comp Completion.coeRingHom, hg.comp hcoe, ?_, ?_⟩
     · simpa only [RingHom.comp_assoc] using hgf
-    · rw [← RingHom.comp_assoc, hπg, extensionHom_comp_coeRingHom]
+    · rw [← RingHom.comp_assoc, hπg, Stacks.extensionHom_comp_coeRingHom]
 
-private theorem formallySmoothTop_source_completion_iff.{u, v, w}
+private theorem _root_.Stacks.formallySmoothTop_source_completion_iff.{u, v, w}
     {R : Type v} {T : Type w} [CommRing R] [CommRing T]
     [TopologicalSpace T] [IsTopologicalRing T]
     (I : Ideal R) (hI : I.FG) :
@@ -415,17 +415,17 @@ private theorem formallySmoothTop_source_completion_iff.{u, v, w}
     letI : TopologicalSpace (Completion R) := Ihat.adicTopology
     letI : IsTopologicalRing (Completion R) := Ihat.nonarchimedean.toIsTopologicalRing
     ∀ (F : Completion R →+* T), Continuous F →
-      (RingHom.FormallySmoothTop.{u} (F.comp Completion.coeRingHom) ↔
-        RingHom.FormallySmoothTop.{u} F) := by
+      (Stacks.RingHom.FormallySmoothTop.{u} (F.comp Completion.coeRingHom) ↔
+        Stacks.RingHom.FormallySmoothTop.{u} F) := by
   let : WithIdeal R := ⟨I⟩
   let Ihat : Ideal (Completion R) := I.map Completion.coeRingHom
   let : TopologicalSpace (Completion R) := Ihat.adicTopology
   let : IsTopologicalRing (Completion R) := Ihat.nonarchimedean.toIsTopologicalRing
   change ∀ (F : Completion R →+* T), Continuous F →
-    (RingHom.FormallySmoothTop.{u} (F.comp Completion.coeRingHom) ↔ RingHom.FormallySmoothTop.{u} F)
+    (Stacks.RingHom.FormallySmoothTop.{u} (F.comp Completion.coeRingHom) ↔ Stacks.RingHom.FormallySmoothTop.{u} F)
   intro F hF
   have hcoe : Continuous (Completion.coeRingHom : R →+* Completion R) :=
-    continuous_coeRingHom_adic I
+    Stacks.continuous_coeRingHom_adic I
   constructor
   · intro hs A _ _ _ K hK fa hfa gbar hgbar hcomm
     have hfa' : Continuous (fa.comp Completion.coeRingHom) := hfa.comp hcoe
@@ -435,26 +435,26 @@ private theorem formallySmoothTop_source_completion_iff.{u, v, w}
         (fun q : Completion R →+* A ⧸ K => q.comp Completion.coeRingHom) hcomm
     obtain ⟨g, hg, hgf, hπg⟩ := hs A K hK
       (fa.comp Completion.coeRingHom) hfa' gbar hgbar hcomm'
-    let : DiscreteTopology (A ⧸ K) := discrete_ideal_quotient K
+    let : DiscreteTopology (A ⧸ K) := Stacks.discrete_ideal_quotient K
     refine ⟨g, hg, ?_, hπg⟩
-    exact ringHom_ext_adic_completion I hI (g.comp F) fa (hg.comp hF) hfa
+    exact Stacks.ringHom_ext_adic_completion I hI (g.comp F) fa (hg.comp hF) hfa
       (by simpa only [RingHom.comp_assoc] using hgf)
   · intro hs A _ _ _ K hK fa hfa gbar hgbar hcomm
-    let : DiscreteTopology (A ⧸ K) := discrete_ideal_quotient K
+    let : DiscreteTopology (A ⧸ K) := Stacks.discrete_ideal_quotient K
     rcases @DiscreteTopology.eq_bot A _ _ with rfl
     let : UniformSpace A := ⊥
     let faext : Completion R →+* A := Completion.extensionHom fa hfa
-    have hfaext : Continuous faext := continuous_extensionHom_adic I fa hfa
+    have hfaext : Continuous faext := Stacks.continuous_extensionHom_adic I fa hfa
     have hcomm' : gbar.comp F = (Ideal.Quotient.mk K).comp faext := by
-      apply ringHom_ext_adic_completion I hI
+      apply Stacks.ringHom_ext_adic_completion I hI
       · exact hgbar.comp hF
       · exact (continuous_of_discreteTopology :
           Continuous (Ideal.Quotient.mk K : A →+* A ⧸ K)).comp hfaext
-      · rw [RingHom.comp_assoc, RingHom.comp_assoc, extensionHom_comp_coeRingHom]
+      · rw [RingHom.comp_assoc, RingHom.comp_assoc, Stacks.extensionHom_comp_coeRingHom]
         exact hcomm
     obtain ⟨g, hg, hgf, hπg⟩ := hs A K hK faext hfaext gbar hgbar hcomm'
     refine ⟨g, hg, ?_, hπg⟩
-    rw [← RingHom.comp_assoc, hgf, extensionHom_comp_coeRingHom]
+    rw [← RingHom.comp_assoc, hgf, Stacks.extensionHom_comp_coeRingHom]
 
 /-- Formal smoothness of a continuous homomorphism of adic rings is unchanged
 by completing the target, or by completing both source and target.
@@ -469,7 +469,7 @@ of the completions (Stacks 05GG). -/
   ega "0 19.3.6" "adic top., f.g. ideals",
   ega "0 19.9.4" "a) <=> b) <=> c)",
   ega "IV 17.5.3" "d) ⇔ d')"]
-public theorem isFormallySmooth_iff_adicCompletion.{u, v, w}
+public theorem _root_.Stacks.isFormallySmooth_iff_adicCompletion.{u, v, w}
     {R : Type v} {S : Type w} [CommRing R] [CommRing S]
     (m : Ideal R) (n : Ideal S) (hm : m.FG) (hn : n.FG) (f : R →+* S)
     (hf : @Continuous R S m.adicTopology n.adicTopology f) :
@@ -485,8 +485,8 @@ public theorem isFormallySmooth_iff_adicCompletion.{u, v, w}
     letI : TopologicalSpace (Completion S) := nhat.adicTopology
     letI : IsTopologicalRing (Completion S) := nhat.nonarchimedean.toIsTopologicalRing
     letI : IsLinearTopology (Completion S) (Completion S) := nhat.isLinearTopology
-    (IsFormallySmooth.{u} f ↔ IsFormallySmooth.{u} toShat) ∧
-      (IsFormallySmooth.{u} toShat ↔ IsFormallySmooth.{u} fhat) := by
+    (Stacks.IsFormallySmooth.{u} f ↔ Stacks.IsFormallySmooth.{u} toShat) ∧
+      (Stacks.IsFormallySmooth.{u} toShat ↔ Stacks.IsFormallySmooth.{u} fhat) := by
   let : WithIdeal R := ⟨m⟩
   let : WithIdeal S := ⟨n⟩
   let mhat : Ideal (Completion R) := m.map Completion.coeRingHom
@@ -499,21 +499,21 @@ public theorem isFormallySmooth_iff_adicCompletion.{u, v, w}
   let : TopologicalSpace (Completion S) := nhat.adicTopology
   let : IsTopologicalRing (Completion S) := nhat.nonarchimedean.toIsTopologicalRing
   let : IsLinearTopology (Completion S) (Completion S) := nhat.isLinearTopology
-  have hto : Continuous toShat := (continuous_coeRingHom_adic n).comp hf
-  have hfhat : Continuous fhat := continuous_mapRingHom_adic m n f hf
+  have hto : Continuous toShat := (Stacks.continuous_coeRingHom_adic n).comp hf
+  have hfhat : Continuous fhat := Stacks.continuous_mapRingHom_adic m n f hf
   have hfactor : fhat.comp Completion.coeRingHom = toShat :=
     RingHom.ext (Completion.mapRingHom_coe hf)
-  have htarget : RingHom.FormallySmoothTop.{u} f ↔ RingHom.FormallySmoothTop.{u} toShat :=
-    formallySmoothTop_target_completion_iff m n hn f hf
-  have hsource : RingHom.FormallySmoothTop.{u} toShat ↔ RingHom.FormallySmoothTop.{u} fhat := by
+  have htarget : Stacks.RingHom.FormallySmoothTop.{u} f ↔ Stacks.RingHom.FormallySmoothTop.{u} toShat :=
+    Stacks.formallySmoothTop_target_completion_iff m n hn f hf
+  have hsource : Stacks.RingHom.FormallySmoothTop.{u} toShat ↔ Stacks.RingHom.FormallySmoothTop.{u} fhat := by
     simpa only [hfactor] using
-      (formallySmoothTop_source_completion_iff m hm fhat hfhat :
-        RingHom.FormallySmoothTop.{u} (fhat.comp Completion.coeRingHom) ↔
-          RingHom.FormallySmoothTop.{u} fhat)
-  change (Continuous f ∧ RingHom.FormallySmoothTop.{u} f ↔
-      Continuous toShat ∧ RingHom.FormallySmoothTop.{u} toShat) ∧
-    (Continuous toShat ∧ RingHom.FormallySmoothTop.{u} toShat ↔
-      Continuous fhat ∧ RingHom.FormallySmoothTop.{u} fhat)
+      (Stacks.formallySmoothTop_source_completion_iff m hm fhat hfhat :
+        Stacks.RingHom.FormallySmoothTop.{u} (fhat.comp Completion.coeRingHom) ↔
+          Stacks.RingHom.FormallySmoothTop.{u} fhat)
+  change (Continuous f ∧ Stacks.RingHom.FormallySmoothTop.{u} f ↔
+      Continuous toShat ∧ Stacks.RingHom.FormallySmoothTop.{u} toShat) ∧
+    (Continuous toShat ∧ Stacks.RingHom.FormallySmoothTop.{u} toShat ↔
+      Continuous fhat ∧ Stacks.RingHom.FormallySmoothTop.{u} fhat)
   exact ⟨⟨fun h => ⟨hto, htarget.mp h.2⟩, fun h => ⟨hf, htarget.mpr h.2⟩⟩,
     ⟨fun h => ⟨hfhat, hsource.mp h.2⟩, fun h => ⟨hto, hsource.mpr h.2⟩⟩⟩
 

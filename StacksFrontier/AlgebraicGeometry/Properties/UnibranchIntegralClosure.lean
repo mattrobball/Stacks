@@ -40,6 +40,7 @@ transport.
 * [Stacks Project, Tag 0C3B](https://stacks.math.columbia.edu/tag/0C3B)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
 open Stacks.NormalizationStalkAmbient
@@ -56,7 +57,7 @@ closure of `A` in the fraction field of the reduction of `A`. Then `B` is a loca
 structure map is a local homomorphism, and the induced extension of residue fields is purely
 inseparable. -/
 public theorem exists_isLocalRing_of_algEquiv_integralClosure [IsLocalRing A]
-    (hA : _root_.IsGeometricallyUnibranchRing A) {B : Type v} [CommRing B] [Algebra A B]
+    (hA : IsGeometricallyUnibranchRing A) {B : Type v} [CommRing B] [Algebra A B]
     (eB :
       letI : Algebra A (FractionRing (A ⧸ nilradical A)) :=
         (reductionFractionRingHom A).toAlgebra
@@ -108,3 +109,4 @@ public theorem exists_isLocalRing_of_algEquiv_integralClosure [IsLocalRing A]
 end IsGeometricallyUnibranchRing
 
 end
+end Stacks

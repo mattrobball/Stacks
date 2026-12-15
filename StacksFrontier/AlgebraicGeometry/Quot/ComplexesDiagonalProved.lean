@@ -63,15 +63,17 @@ and of finite presentation.
 * [Stacks Project, Tag 0DLD](https://stacks.math.columbia.edu/tag/0DLD)
 -/
 
+namespace Stacks
 attribute [local instance 10000] AlgebraicGeometry.Space.modules_abelian
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] AlgebraicGeometry.Space.inverseImageRingedSite_hasWeakSheafify_over
   AlgebraicGeometry.Space.inverseImageRingedSite_wEqualsLocallyBijective_over
@@ -94,7 +96,7 @@ attribute [local instance] AlgebraicGeometry.Space.inverseImageRingedSite_hasWea
 
 attribute [local instance] pointTopology
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-! ### Factoring a test scheme through an open subspace at its field points -/
 
@@ -325,7 +327,7 @@ The registered corrected form of Stacks 0DPW, which adds that the inclusion of
 `W(E, E') ∩ W(E', E)` into `T` is quasi-compact, is
 `complexesIsom_finitePresentation_and_affine_overQuasiCompactNegativeExtLocus`. -/
 theorem complexesIsom_finitePresentation_and_affine_overNegativeExtLocus :
-    Nonempty ((complexesFunctor D).isomPresheaf ⟨A, rfl⟩ ⟨sameTest A E' h₁ h₂, rfl⟩ ≅
+    Nonempty ((CategoryTheory.Functor.isomPresheaf (complexesFunctor D) ⟨A, rfl⟩ ⟨sameTest A E' h₁ h₂, rfl⟩) ≅
       (overSchemeTest A.T.left).op ⋙ relativeDerivedIsomFunctor (D.projection A.T) A.E E') ∧
     IsFinitePresentationAlgebraicSpaceOver ((schemeSpaceFunctor B S hS).obj A.T.left)
       (relativeDerivedIsomFunctor (D.projection A.T) A.E E') ∧
@@ -410,7 +412,7 @@ over B is representable by algebraic spaces and of finite presentation, and for 
 inclusion into T is quasi-compact, and is affine and of finite presentation over it; so the \
 diagonal is quasi-affine and of finite presentation."]
 theorem complexesIsom_finitePresentation_and_affine_overQuasiCompactNegativeExtLocus :
-    Nonempty ((complexesFunctor D).isomPresheaf ⟨A, rfl⟩ ⟨sameTest A E' h₁ h₂, rfl⟩ ≅
+    Nonempty ((CategoryTheory.Functor.isomPresheaf (complexesFunctor D) ⟨A, rfl⟩ ⟨sameTest A E' h₁ h₂, rfl⟩) ≅
       (overSchemeTest A.T.left).op ⋙ relativeDerivedIsomFunctor (D.projection A.T) A.E E') ∧
     IsFinitePresentationAlgebraicSpaceOver ((schemeSpaceFunctor B S hS).obj A.T.left)
       (relativeDerivedIsomFunctor (D.projection A.T) A.E E') ∧
@@ -456,3 +458,4 @@ end ComplexesSituation
 end AlgebraicGeometry.Space
 
 end
+end Stacks

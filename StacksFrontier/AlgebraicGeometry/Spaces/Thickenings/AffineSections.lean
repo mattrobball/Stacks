@@ -177,16 +177,18 @@ and `AlgebraicGeometry.Space.isAffineSpace_target_of_isFinite_of_isSurjective`.
 * [Stacks Project, Tag 03G2](https://stacks.math.columbia.edu/tag/03G2)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 open Stacks.Thickenings
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-! ### Closed immersions with affine target -/
 
@@ -205,7 +207,7 @@ theorem surjective_globalFunctionsMap_of_isClosedImmersion
     (hp : IsClosedImmersion B S hS p.hom) (hW : IsAffineSpace B S hS W.obj) :
     Function.Surjective (globalFunctionsMap B S hS p) := by
   obtain ⟨T, hT, ⟨e⟩⟩ := hW
-  have : IsAffine ((BigFppfOver.toScheme B S hS).obj T) := hT
+  have : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj T) := hT
   have hsq : IsPullback (hp.rep.fst e.inv) (yoneda.map (hp.rep.snd e.inv)) p.hom e.inv :=
     hp.rep.isPullback e.inv
   have : AlgebraicGeometry.IsClosedImmersion
@@ -259,7 +261,7 @@ theorem isClosedImmersion_spacesBaseChange_projection_of_isThickening
       ((spacesBaseChange B S hS (IsThickening.inclusion B S hS hG)).projection.app U).hom :=
   (MorphismProperty.relative_isStableUnderBaseChange
     (MorphismProperty.inverseImage
-      (@AlgebraicGeometry.IsClosedImmersion.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.IsClosedImmersion.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS))).of_isPullback
     (AlgebraicSpaces.isPullback_hom B S hS
       ((spacesBaseChange B S hS (IsThickening.inclusion B S hS hG)).isPullback U).flip)
@@ -434,3 +436,4 @@ theorem surjective_globalFunctionsMap_of_isFirstOrderThickening
 end AlgebraicGeometry.Space
 
 end
+end Stacks

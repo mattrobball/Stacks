@@ -16,20 +16,22 @@ When `𝒳` is locally of finite presentation over `S` the space of arrows of ev
 of finite presentation (`StackChart.isLocallyOfFinitePresentation_arrSpace_of_structureMorphism`).
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory Opposite
+open _root_.CategoryTheory Opposite
 open AlgebraicGeometry.Space.ChartDescent
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 universe u t
 
 namespace GroupoidLift
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S} {T' : BigFppfOver B S hS}
-  [IsAffine ((BigFppfOver.toScheme B S hS).obj T')]
-  {𝒳 : CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS)}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S} {T' : BigFppfOver B S hS}
+  [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj T')]
+  {𝒳 : CategoryTheory.CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS)}
   {U₀ : BigFppfOver B S hS} (a : schemeFibredCategory B S hS U₀ ⟶ 𝒳)
   {P : SmallAlg (ringOf B S hS T') B.cutoff} (ι : specOver P ⟶ U₀)
 
@@ -41,7 +43,7 @@ common object.** If `ε : a(1_{U₀}) ⟶ z` lies over the identity and an objec
 `ξ vₗ` are isomorphic in the fibre over `Spec (P ⊗ P)`: both are the pullback of `z` along the
 respective point, and `o` maps vertically to each. -/
 theorem nonempty_pairObj_iso {o z : 𝒳.val.obj}
-    (ε : (CatFiberedInGroupoids.homFunctor a).obj (Over.mk (𝟙 U₀)) ⟶ z)
+    (ε : (CategoryTheory.CatFiberedInGroupoids.homFunctor a).obj (Over.mk (𝟙 U₀)) ⟶ z)
     (hε : 𝒳.val.p.IsHomLift (𝟙 U₀) ε) (s₀ s₁ : o ⟶ z)
     (hs₀ : 𝒳.val.p.IsHomLift (pt ι (vtx₀ P)).hom s₀)
     (hs₁ : 𝒳.val.p.IsHomLift (pt ι (vtx₁ P)).hom s₁) :
@@ -54,11 +56,11 @@ theorem nonempty_pairObj_iso {o z : 𝒳.val.obj}
       (_ : 𝒳.val.p.IsHomLift (pt ι v).hom s),
       ∃ φ : o' ⟶ ξF a ι v, True := by
     intro v s hs
-    let t := (CatFiberedInGroupoids.homFunctor a).map (Over.mkIdTerminal.from (pt ι v)) ≫ ε
+    let t := (CategoryTheory.CatFiberedInGroupoids.homFunctor a).map (Over.mkIdTerminal.from (pt ι v)) ≫ ε
     have := hε
     have hmap : 𝒳.val.p.IsHomLift (pt ι v).hom
-        ((CatFiberedInGroupoids.homFunctor a).map (Over.mkIdTerminal.from (pt ι v))) :=
-      Functor.TwoYoneda.isHomLift_map_from_mkIdTerminal 𝒳.val.p U₀ a.hom (pt ι v)
+        ((CategoryTheory.CatFiberedInGroupoids.homFunctor a).map (Over.mkIdTerminal.from (pt ι v))) :=
+      CategoryTheory.Functor.TwoYoneda.isHomLift_map_from_mkIdTerminal 𝒳.val.p U₀ a.hom (pt ι v)
     have ht : 𝒳.val.p.IsHomLift (pt ι v).hom t :=
       IsHomLift.comp_lift_id_right 𝒳.val.p (pt ι v).hom _ ε
     have : 𝒳.val.p.IsStronglyCartesian (pt ι v).hom t := hp.isStronglyCartesian_homLift _ _
@@ -78,7 +80,7 @@ theorem isLocallyOfFinitePresentation_arrSpace_of_structureMorphism
     (f : 𝒳 ⟶ schemeFibredCategory B S hS (Over.mk (𝟙 (B.obj hS))))
     (hf : HasPropertyOnEverySmoothDiagram B S hS
       (fun _ _ g => Space.IsLocallyOfFinitePresentation B S hS g) f) :
-    Space.IsLocallyOfFinitePresentation B S hS (OverShriek.presheafToYoneda (pairIsom a ι)) :=
+    Space.IsLocallyOfFinitePresentation B S hS (CategoryTheory.OverShriek.presheafToYoneda (pairIsom a ι)) :=
   isLocallyOfFinitePresentation_arrSpace a ι h𝒳 f hf
     (sameImage_pairObj f (Over.mkIdTerminal.from T') (Over.mkIdTerminal.hom_ext _ _))
 
@@ -96,19 +98,19 @@ finite presentation.** For every affine `T₀`, every chart `a : (Sch/U₀) ⟶ 
 (`arrowSpacesLocallyOfFinitePresentation_of_structureMorphism`) and when the inertia of `𝒳` is
 locally of finite presentation (`arrowSpacesLocallyOfFinitePresentation_of_inertia`). -/
 def ArrowSpacesLocallyOfFinitePresentation
-    (𝒳 : CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS)) : Prop :=
-  ∀ {T₀ : BigFppfOver B S hS} [IsAffine ((BigFppfOver.toScheme B S hS).obj T₀)]
+    (𝒳 : CategoryTheory.CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS)) : Prop :=
+  ∀ {T₀ : BigFppfOver B S hS} [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj T₀)]
     {U₀ : BigFppfOver B S hS} (a : schemeFibredCategory B S hS U₀ ⟶ 𝒳)
     {P : SmallAlg (ringOf B S hS T₀) B.cutoff} (ι : specOver P ⟶ U₀),
     Nonempty (pairObj₁ a ι ≅ pairObj₀ a ι) →
-      Space.IsLocallyOfFinitePresentation B S hS (OverShriek.presheafToYoneda (pairIsom a ι))
+      Space.IsLocallyOfFinitePresentation B S hS (CategoryTheory.OverShriek.presheafToYoneda (pairIsom a ι))
 
 /-- The space of arrows of a chart with isomorphic chart objects is locally of finite
 presentation, read off `ArrowSpacesLocallyOfFinitePresentation`. -/
 theorem ArrowSpacesLocallyOfFinitePresentation.isLocallyOfFinitePresentation
     (h : ArrowSpacesLocallyOfFinitePresentation B S hS 𝒳)
     (hθ : Nonempty (pairObj₁ a ι ≅ pairObj₀ a ι)) :
-    Space.IsLocallyOfFinitePresentation B S hS (OverShriek.presheafToYoneda (pairIsom a ι)) := by
+    Space.IsLocallyOfFinitePresentation B S hS (CategoryTheory.OverShriek.presheafToYoneda (pairIsom a ι)) := by
   unfold ArrowSpacesLocallyOfFinitePresentation at h
   exact h a ι hθ
 
@@ -129,3 +131,4 @@ end GroupoidLift
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

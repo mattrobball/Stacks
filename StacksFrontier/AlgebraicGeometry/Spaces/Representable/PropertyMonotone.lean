@@ -27,20 +27,22 @@ site of `S`, the implication being transported along the functor to schemes.
 * [Stacks Project, Tag 02YO](https://stacks.math.columbia.edu/tag/02YO)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 /-- **Stacks 02YO.** Let `a : F ⟶ G` be a representable morphism of presheaves on the big fppf
 site of `S`, and let `P`, `P'` be properties of morphisms of schemes such that `P f` implies
 `P' f` for every morphism of schemes `f : X ⟶ Y`. If `a` has property `P` then `a` has
 property `P'`. -/
-theorem HasSchemeProperty.of_le {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
-    {P P' : MorphismProperty Scheme.{u}} (h : ∀ ⦃X Y : Scheme.{u}⦄ (f : X ⟶ Y), P f → P' f)
+theorem HasSchemeProperty.of_le {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
+    {P P' : MorphismProperty AlgebraicGeometry.Scheme.{u}} (h : ∀ ⦃X Y : AlgebraicGeometry.Scheme.{u}⦄ (f : X ⟶ Y), P f → P' f)
     {F G : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} {a : F ⟶ G} (ha : HasSchemeProperty B S hS P a) :
     HasSchemeProperty B S hS P' a :=
   MorphismProperty.relative_monotone (fun _ _ _f hf ↦ h _ hf) a ha
@@ -48,3 +50,4 @@ theorem HasSchemeProperty.of_le {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.C
 end AlgebraicGeometry.Space
 
 end
+end Stacks

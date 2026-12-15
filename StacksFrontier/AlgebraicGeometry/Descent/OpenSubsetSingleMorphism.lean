@@ -24,6 +24,7 @@ open subset of `T`, namely of its image.
 * [Stacks Project, Tag 02JY](https://stacks.math.columbia.edu/tag/02JY)
 -/
 
+namespace Stacks
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits TopologicalSpace
@@ -31,10 +32,11 @@ open CategoryTheory CategoryTheory.Limits TopologicalSpace
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
-variable {T' T : Scheme.{u}} (f : T' ⟶ T) [Surjective f] [Flat f] [QuasiCompact f]
+variable {T' T : AlgebraicGeometry.Scheme.{u}} (f : T' ⟶ T) [AlgebraicGeometry.Surjective f] [AlgebraicGeometry.Flat f] [AlgebraicGeometry.QuasiCompact f]
 
-omit [Surjective f] [Flat f] [QuasiCompact f] in
+omit [AlgebraicGeometry.Surjective f] [AlgebraicGeometry.Flat f] [AlgebraicGeometry.QuasiCompact f] in
 /-- The preimage of the image of a subset whose two preimages in the fibre product agree is the
 subset itself. -/
 theorem preimage_image_eq_of_preimage_fst_eq_preimage_snd {W' : Set T'}
@@ -43,7 +45,7 @@ theorem preimage_image_eq_of_preimage_fst_eq_preimage_snd {W' : Set T'}
   refine Set.Subset.antisymm ?_ (Set.subset_preimage_image _ _)
   rintro x ⟨y, hy, hfy⟩
   obtain ⟨z, hz₁, hz₂⟩ :=
-    Scheme.Pullback.exists_preimage_pullback (f := f) (g := f) y x hfy
+    AlgebraicGeometry.Scheme.Pullback.exists_preimage_pullback (f := f) (g := f) y x hfy
   have hzmem : z ∈ (pullback.fst f f).base ⁻¹' W' := by
     change (pullback.fst f f).base z ∈ W'
     rw [hz₁]
@@ -64,7 +66,7 @@ theorem existsUnique_isOpen_preimage_eq_of_flat_of_quasiCompact_of_surjective {W
   have hpre : f.base ⁻¹' (f.base '' W') = W' :=
     preimage_image_eq_of_preimage_fst_eq_preimage_snd f hcompat
   refine ⟨f.base '' W', ⟨?_, hpre⟩, ?_⟩
-  · have hq := Flat.isQuotientMap_of_surjective f
+  · have hq := AlgebraicGeometry.Flat.isQuotientMap_of_surjective f
     refine hq.isCoinducing.isOpen_preimage.mp ?_
     rw [hpre]
     exact hW'
@@ -89,3 +91,4 @@ theorem existsUnique_opens_preimage_eq_of_flat_of_quasiCompact_of_surjective (W'
 end AlgebraicGeometry
 
 end
+end Stacks

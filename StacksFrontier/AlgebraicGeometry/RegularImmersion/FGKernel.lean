@@ -229,47 +229,47 @@ private theorem fg_ker_lsmul_of_flat_quotient_aux {A B : Type u} [CommRing A] [C
     Algebra.exists_subring_finiteType_int_isPushout_isBaseChange (R := A) (S := B) B
   obtain ⟨i, h₀, hh₀⟩ := (ring_colimit R₀ S₀ (S := B)).1 h
   let _instR₀R₁ : Algebra ↥R₀ ↥(i.val.toSubring) := inferInstanceAs (Algebra ↥R₀ (Base R₀ i))
-  let _instR₁S₁ : Algebra ↥(i.val.toSubring) (Ring R₀ S₀ i) :=
-    inferInstanceAs (Algebra (Base R₀ i) (Ring R₀ S₀ i))
+  let _instR₁S₁ : Algebra ↥(i.val.toSubring) (Stacks.Algebra.FiniteTypeSystem.Ring R₀ S₀ i) :=
+    inferInstanceAs (Algebra (Base R₀ i) (Stacks.Algebra.FiniteTypeSystem.Ring R₀ S₀ i))
   have _t1 : IsScalarTower ↥R₀ ↥(i.val.toSubring) A :=
     inferInstanceAs (IsScalarTower ↥R₀ (Base R₀ i) A)
-  have _t2 : IsScalarTower ↥R₀ ↥(i.val.toSubring) (Ring R₀ S₀ i) :=
-    inferInstanceAs (IsScalarTower ↥R₀ (Base R₀ i) (Ring R₀ S₀ i))
-  have _t3 : Algebra.IsPushout ↥R₀ ↥(i.val.toSubring) S₀ (Ring R₀ S₀ i) :=
-    inferInstanceAs (Algebra.IsPushout ↥R₀ (Base R₀ i) S₀ (Ring R₀ S₀ i))
+  have _t2 : IsScalarTower ↥R₀ ↥(i.val.toSubring) (Stacks.Algebra.FiniteTypeSystem.Ring R₀ S₀ i) :=
+    inferInstanceAs (IsScalarTower ↥R₀ (Base R₀ i) (Stacks.Algebra.FiniteTypeSystem.Ring R₀ S₀ i))
+  have _t3 : Algebra.IsPushout ↥R₀ ↥(i.val.toSubring) S₀ (Stacks.Algebra.FiniteTypeSystem.Ring R₀ S₀ i) :=
+    inferInstanceAs (Algebra.IsPushout ↥R₀ (Base R₀ i) S₀ (Stacks.Algebra.FiniteTypeSystem.Ring R₀ S₀ i))
   have _t4 : IsScalarTower ↥(i.val.toSubring) A B := IsScalarTower.of_algebraMap_eq fun _ => rfl
-  have _t5 : IsScalarTower ↥(i.val.toSubring) (Ring R₀ S₀ i) B := by
+  have _t5 : IsScalarTower ↥(i.val.toSubring) (Stacks.Algebra.FiniteTypeSystem.Ring R₀ S₀ i) B := by
     refine IsScalarTower.of_algebraMap_eq fun x => ?_
-    change algebraMap A B x.val = algebraMap (Ring R₀ S₀ i) B (x ⊗ₜ 1)
+    change algebraMap A B x.val = algebraMap (Stacks.Algebra.FiniteTypeSystem.Ring R₀ S₀ i) B (x ⊗ₜ 1)
     have h1 := ringToRing_tmul R₀ S₀ (S := B) i x 1
     rw [map_one, mul_one] at h1
     exact h1.symm
   have _t6 : Algebra.FiniteType ℤ ↥(i.val.toSubring) :=
     inferInstanceAs (Algebra.FiniteType ℤ (Base R₀ i))
-  have _t7 : Algebra.FiniteType ↥(i.val.toSubring) (Ring R₀ S₀ i) :=
-    inferInstanceAs (Algebra.FiniteType (Base R₀ i) (Ring R₀ S₀ i))
-  have _t8 : Algebra.IsPushout ↥(i.val.toSubring) A (Ring R₀ S₀ i) B :=
-    (Algebra.IsPushout.comp_iff ↥R₀ ↥(i.val.toSubring) S₀ (S' := Ring R₀ S₀ i)
+  have _t7 : Algebra.FiniteType ↥(i.val.toSubring) (Stacks.Algebra.FiniteTypeSystem.Ring R₀ S₀ i) :=
+    inferInstanceAs (Algebra.FiniteType (Base R₀ i) (Stacks.Algebra.FiniteTypeSystem.Ring R₀ S₀ i))
+  have _t8 : Algebra.IsPushout ↥(i.val.toSubring) A (Stacks.Algebra.FiniteTypeSystem.Ring R₀ S₀ i) B :=
+    (Algebra.IsPushout.comp_iff ↥R₀ ↥(i.val.toSubring) S₀ (S' := Stacks.Algebra.FiniteTypeSystem.Ring R₀ S₀ i)
       (T := A) (T' := B)).mp inferInstance
-  have hh₀' : algebraMap (Ring R₀ S₀ i) B h₀ = h := hh₀
-  have hmapB : (Ideal.span {h₀}).map (algebraMap (Ring R₀ S₀ i) B) = Ideal.span {h} := by
+  have hh₀' : algebraMap (Stacks.Algebra.FiniteTypeSystem.Ring R₀ S₀ i) B h₀ = h := hh₀
+  have hmapB : (Ideal.span {h₀}).map (algebraMap (Stacks.Algebra.FiniteTypeSystem.Ring R₀ S₀ i) B) = Ideal.span {h} := by
     rw [Ideal.map_span, Set.image_singleton, hh₀']
-  obtain ⟨j, hj⟩ := exists_flat_stage (R := A) (S := B) (i.val.toSubring) (Ring R₀ S₀ i)
-    (Ring R₀ S₀ i ⧸ Ideal.span {h₀}) fun q =>
+  obtain ⟨j, hj⟩ := exists_flat_stage (R := A) (S := B) (i.val.toSubring) (Stacks.Algebra.FiniteTypeSystem.Ring R₀ S₀ i)
+    (Stacks.Algebra.FiniteTypeSystem.Ring R₀ S₀ i ⧸ Ideal.span {h₀}) fun q =>
       flat_tensorQuotient_localization (Ideal.span {h₀}) q.asIdeal (by rw [hmapB]; exact hflat)
   have : IsNoetherianRing (Base (i.val.toSubring) j) := Algebra.FiniteType.isNoetherianRing ℤ _
-  have : IsNoetherianRing (Ring (i.val.toSubring) (Ring R₀ S₀ i) j) :=
+  have : IsNoetherianRing (Stacks.Algebra.FiniteTypeSystem.Ring (i.val.toSubring) (Stacks.Algebra.FiniteTypeSystem.Ring R₀ S₀ i) j) :=
     Algebra.FiniteType.isNoetherianRing (Base (i.val.toSubring) j) _
   have : Algebra.IsPushout (Base (i.val.toSubring) j) A
-      (Ring (i.val.toSubring) (Ring R₀ S₀ i) j) B :=
-    ringToRing_isPushout (i.val.toSubring) (Ring R₀ S₀ i) j
-  obtain ⟨π, hπ, hkerπ⟩ := exists_linearMap_tensorQuotient (S₀ := Ring R₀ S₀ i)
-    (C := Ring (i.val.toSubring) (Ring R₀ S₀ i) j) (A₂ := Base (i.val.toSubring) j) h₀
+      (Stacks.Algebra.FiniteTypeSystem.Ring (i.val.toSubring) (Stacks.Algebra.FiniteTypeSystem.Ring R₀ S₀ i) j) B :=
+    ringToRing_isPushout (i.val.toSubring) (Stacks.Algebra.FiniteTypeSystem.Ring R₀ S₀ i) j
+  obtain ⟨π, hπ, hkerπ⟩ := exists_linearMap_tensorQuotient (S₀ := Stacks.Algebra.FiniteTypeSystem.Ring R₀ S₀ i)
+    (C := Stacks.Algebra.FiniteTypeSystem.Ring (i.val.toSubring) (Stacks.Algebra.FiniteTypeSystem.Ring R₀ S₀ i) j) (A₂ := Base (i.val.toSubring) j) h₀
   have hres := fg_ker_lsmul_of_isPushout (A := A) (B := B)
-    (algebraMap (Ring R₀ S₀ i) (Ring (i.val.toSubring) (Ring R₀ S₀ i) j) h₀)
+    (algebraMap (Stacks.Algebra.FiniteTypeSystem.Ring R₀ S₀ i) (Stacks.Algebra.FiniteTypeSystem.Ring (i.val.toSubring) (Stacks.Algebra.FiniteTypeSystem.Ring R₀ S₀ i) j) h₀)
     (IsNoetherian.noetherian _) _ π hπ hkerπ
-  have himg : algebraMap (Ring (i.val.toSubring) (Ring R₀ S₀ i) j) B
-      (algebraMap (Ring R₀ S₀ i) (Ring (i.val.toSubring) (Ring R₀ S₀ i) j) h₀) = h := by
+  have himg : algebraMap (Stacks.Algebra.FiniteTypeSystem.Ring (i.val.toSubring) (Stacks.Algebra.FiniteTypeSystem.Ring R₀ S₀ i) j) B
+      (algebraMap (Stacks.Algebra.FiniteTypeSystem.Ring R₀ S₀ i) (Stacks.Algebra.FiniteTypeSystem.Ring (i.val.toSubring) (Stacks.Algebra.FiniteTypeSystem.Ring R₀ S₀ i) j) h₀) = h := by
     rw [← IsScalarTower.algebraMap_apply, hh₀']
   rwa [himg] at hres
 

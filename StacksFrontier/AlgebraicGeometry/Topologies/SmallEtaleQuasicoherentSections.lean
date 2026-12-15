@@ -53,9 +53,10 @@ functor to the small étale site.
 * [Stacks Project, Tag 03DU](https://stacks.math.columbia.edu/tag/03DU)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory AlgebraicGeometry Opposite
+open _root_.CategoryTheory _root_.AlgebraicGeometry Opposite
 
 universe u
 
@@ -83,3 +84,4 @@ public theorem isSheaf_quasiCoherentPresheaf_of_base
 end AlgebraicGeometry.SmallEtale
 
 end
+end Stacks

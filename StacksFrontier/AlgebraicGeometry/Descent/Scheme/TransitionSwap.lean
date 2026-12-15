@@ -47,13 +47,15 @@ This file proves that identity and deduces that, for an open `W ⊆ V`, the *inc
 
 @[expose] public section
 
+namespace Stacks
 noncomputable section
 
 universe v u
 
 namespace CategoryTheory.Over
+open scoped _root_.CategoryTheory _root_.CategoryTheory.Over
 
-open CategoryTheory Limits
+open CategoryTheory _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 variable {C : Type u} [Category.{v} C] {X : C} (Y Z : Over X)
   [HasPullback Y.hom Z.hom] [HasPullback Z.hom Y.hom]
@@ -63,25 +65,26 @@ variable {C : Type u} [Category.{v} C] {X : C} (Y Z : Over X)
 Conjugating `CategoryTheory.prod.braiding` by `CategoryTheory.Over.prodLeftIsoPullback` at both
 ends gives `CategoryTheory.Limits.pullbackSymmetry`. -/
 lemma prodLeftIsoPullback_braiding :
-    (prodLeftIsoPullback Z Y).hom ≫ (pullbackSymmetry Z.hom Y.hom).hom =
-      (prod.braiding Z Y).hom.left ≫ (prodLeftIsoPullback Y Z).hom := by
+    (CategoryTheory.Over.prodLeftIsoPullback Z Y).hom ≫ (pullbackSymmetry Z.hom Y.hom).hom =
+      (prod.braiding Z Y).hom.left ≫ (CategoryTheory.Over.prodLeftIsoPullback Y Z).hom := by
   apply pullback.hom_ext
-  · rw [Category.assoc, pullbackSymmetry_hom_comp_fst, prodLeftIsoPullback_hom_snd,
-      Category.assoc, prodLeftIsoPullback_hom_fst, ← Over.comp_left, prod.braiding_hom,
+  · rw [Category.assoc, pullbackSymmetry_hom_comp_fst, CategoryTheory.Over.prodLeftIsoPullback_hom_snd,
+      Category.assoc, CategoryTheory.Over.prodLeftIsoPullback_hom_fst, ← Over.comp_left, prod.braiding_hom,
       prod.lift_fst]
-  · rw [Category.assoc, pullbackSymmetry_hom_comp_snd, prodLeftIsoPullback_hom_fst,
-      Category.assoc, prodLeftIsoPullback_hom_snd, ← Over.comp_left, prod.braiding_hom,
+  · rw [Category.assoc, pullbackSymmetry_hom_comp_snd, CategoryTheory.Over.prodLeftIsoPullback_hom_fst,
+      Category.assoc, CategoryTheory.Over.prodLeftIsoPullback_hom_snd, ← Over.comp_left, prod.braiding_hom,
       prod.lift_snd]
 
 end CategoryTheory.Over
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
-open CategoryTheory Limits
+open CategoryTheory _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 namespace DescentDatum
 
-variable {S X : Scheme.{u}} {f : X ⟶ S} (D : DescentDatum f)
+variable {S X : AlgebraicGeometry.Scheme.{u}} {f : X ⟶ S} (D : DescentDatum f)
 
 /-! ### The cocycle condition, read fibrewise -/
 
@@ -96,7 +99,7 @@ lemma cocycle_lift {Z : Over S} (α : Z ⟶ (Over.map f).obj D.over) (β γ : Z 
       prod.lift α γ ≫ D.transition.hom.left ≫ prod.snd := by
   have h := congrArg (fun g ↦ prod.lift (prod.lift α β) γ ≫ g ≫
     (prod.snd : _ ⟶ (Over.map f).obj D.over)) (D.cocycle () () ())
-  simp only [prodMapLastTwo, prodMapFirstThird, prod.associator_hom, prod.associator_inv,
+  simp only [Limits.prodMapLastTwo, Limits.prodMapFirstThird, prod.associator_hom, prod.associator_inv,
     prod.braiding_hom] at h
   simpa [prod.comp_lift, prod.comp_lift_assoc] using h
 
@@ -186,7 +189,7 @@ theorem isTransitionInvariant_of_le
     D.IsTransitionInvariant W := by
   have hswap : ∀ y : ↥(pullback f (D.over.hom ≫ f)), pullback.fst (D.over.hom ≫ f) f
       ((pullbackSymmetry f (D.over.hom ≫ f)).hom y) = pullback.snd f (D.over.hom ≫ f) y :=
-    fun y ↦ by rw [← Scheme.Hom.comp_apply, pullbackSymmetry_hom_comp_fst]
+    fun y ↦ by rw [← AlgebraicGeometry.Scheme.Hom.comp_apply, pullbackSymmetry_hom_comp_fst]
   refine le_antisymm hle fun z hz ↦ ?_
   have hz' : pullback.fst (D.over.hom ≫ f) f
       ((pullbackSymmetry f (D.over.hom ≫ f)).hom z) ∈ W := by rw [hswap]; exact hz
@@ -196,11 +199,12 @@ theorem isTransitionInvariant_of_le
   refine ⟨D.transitionPullbackIso.inv z, ?_, ?_⟩
   · change pullback.fst (D.over.hom ≫ f) f (D.transitionPullbackIso.inv z) ∈ W
     rw [D.transitionPullbackIso_inv_eq]
-    simpa only [Scheme.Hom.comp_apply, hswap] using hmem
-  · exact (Scheme.homeoOfIso D.transitionPullbackIso).apply_symm_apply z
+    simpa only [AlgebraicGeometry.Scheme.Hom.comp_apply, hswap] using hmem
+  · exact (AlgebraicGeometry.Scheme.homeoOfIso D.transitionPullbackIso).apply_symm_apply z
 
 end DescentDatum
 
 end AlgebraicGeometry
 
 end
+end Stacks

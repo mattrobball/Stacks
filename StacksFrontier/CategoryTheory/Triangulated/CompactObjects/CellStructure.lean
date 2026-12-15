@@ -119,6 +119,7 @@ coproducts.
 * [Stacks project, Tag 094A](https://stacks.math.columbia.edu/tag/094A)
 -/
 
+namespace Stacks
 @[expose] public section
 
 universe w v u
@@ -126,12 +127,13 @@ universe w v u
 /-! ### Cell structures on the objects of a compactly generated category -/
 
 namespace CategoryTheory.Pretriangulated
+open scoped _root_.CategoryTheory _root_.CategoryTheory.Pretriangulated
 
-open Limits ObjectProperty
+open _root_.CategoryTheory.Limits _root_.CategoryTheory.ObjectProperty
 
 section CompactlyGenerated
 
-variable (D : Type u) [Category.{v} D] [Preadditive D] [HasShift D ℤ]
+variable (D : Type u) [CategoryTheory.Category.{v} D] [CategoryTheory.Preadditive D] [CategoryTheory.HasShift D ℤ]
 
 /-- A category `D` with a shift by `ℤ` is *compactly generated* if there is a family `E : ι → D`
 of compact objects, indexed by a type `ι : Type w`, which is a weak generator: the only objects of
@@ -141,7 +143,7 @@ sums indexed by `Type w` this says that `⨁ E i` generates `D`, as in Definitio
 @[stacks 09SQ]
 public def IsCompactlyGenerated : Prop :=
   ∃ (ι : Type w) (E : ι → D),
-    (∀ i, IsCompactObject.{w} (E i)) ∧ (ofObj E).IsWeakTriangulatedGenerator
+    (∀ i, IsCompactObject.{w} (E i)) ∧ (ObjectProperty.IsWeakTriangulatedGenerator (ofObj E))
 
 end CompactlyGenerated
 
@@ -206,8 +208,8 @@ end DirectSum
 
 section Shift
 
-variable {D : Type u} [Category.{v} D] [Preadditive D] [HasShift D ℤ]
-  [∀ n : ℤ, (shiftFunctor D n).Additive]
+variable {D : Type u} [CategoryTheory.Category.{v} D] [CategoryTheory.Preadditive D] [CategoryTheory.HasShift D ℤ]
+  [∀ n : ℤ, (CategoryTheory.shiftFunctor D n).Additive]
 
 /-- If `b : W ⟶ Z` detects the maps to `W` out of `A⟦-1⟧`, it detects, after shifting, the maps
 to `W⟦1⟧` out of `A`. -/
@@ -215,54 +217,54 @@ lemma eq_zero_of_comp_shift_map_eq_zero {W Z A : D} {b : W ⟶ Z}
     (h : ∀ g : A⟦(-1 : ℤ)⟧ ⟶ W, g ≫ b = 0 → g = 0)
     (ζ : A ⟶ W⟦(1 : ℤ)⟧) (hζ : ζ ≫ b⟦(1 : ℤ)⟧' = 0) : ζ = 0 := by
   have e : A⟦(-1 : ℤ)⟧⟦(1 : ℤ)⟧ ≅ A :=
-    (shiftFunctorCompIsoId D (-1 : ℤ) (1 : ℤ) (by simp)).app A
+    (CategoryTheory.shiftFunctorCompIsoId D (-1 : ℤ) (1 : ℤ) (by simp)).app A
   obtain ⟨g, hg⟩ : ∃ g : A⟦(-1 : ℤ)⟧ ⟶ W, g⟦(1 : ℤ)⟧' = e.hom ≫ ζ :=
-    ⟨(shiftFunctor D (1 : ℤ)).preimage _, (shiftFunctor D (1 : ℤ)).map_preimage _⟩
+    ⟨(CategoryTheory.shiftFunctor D (1 : ℤ)).preimage _, (CategoryTheory.shiftFunctor D (1 : ℤ)).map_preimage _⟩
   have hgb : g ≫ b = 0 := by
-    refine (Functor.map_eq_zero_iff (shiftFunctor D (1 : ℤ))).1 ?_
-    rw [Functor.map_comp, hg, Category.assoc, hζ, comp_zero]
-  rw [← cancel_epi e.hom, comp_zero, ← hg, h g hgb, Functor.map_zero]
+    refine (CategoryTheory.Functor.map_eq_zero_iff (CategoryTheory.shiftFunctor D (1 : ℤ))).1 ?_
+    rw [CategoryTheory.Functor.map_comp, hg, CategoryTheory.Category.assoc, hζ, comp_zero]
+  rw [← CategoryTheory.cancel_epi e.hom, comp_zero, ← hg, h g hgb, CategoryTheory.Functor.map_zero]
 
 end Shift
 
 section Generators
 
-variable {D : Type u} [Category.{v} D] [Preadditive D] [HasZeroObject D] [HasShift D ℤ]
-  [∀ n : ℤ, (shiftFunctor D n).Additive] [Pretriangulated D]
+variable {D : Type u} [CategoryTheory.Category.{v} D] [CategoryTheory.Preadditive D] [HasZeroObject D] [CategoryTheory.HasShift D ℤ]
+  [∀ n : ℤ, (CategoryTheory.shiftFunctor D n).Additive] [CategoryTheory.Pretriangulated D]
 
 /-- In a distinguished triangle `W ⟶ Z ⟶ V ⟶ W⟦1⟧` whose first morphism `b` detects the maps to `W`
 out of `A⟦-1⟧`, the third morphism kills every map `A ⟶ V`. -/
 private lemma comp_eq_zero_of_distTriang_of_forall {W Z V A : D} {b : W ⟶ Z} {g : Z ⟶ V}
-    {k : V ⟶ W⟦(1 : ℤ)⟧} (hT : Triangle.mk b g k ∈ distTriang D)
+    {k : V ⟶ W⟦(1 : ℤ)⟧} (hT : CategoryTheory.Pretriangulated.Triangle.mk b g k ∈ distTriang D)
     (h : ∀ g : A⟦(-1 : ℤ)⟧ ⟶ W, g ≫ b = 0 → g = 0) (ζ : A ⟶ V) : ζ ≫ k = 0 :=
   eq_zero_of_comp_shift_map_eq_zero h _
-    (by rw [Category.assoc, show k ≫ b⟦(1 : ℤ)⟧' = 0 from comp_distTriang_mor_zero₃₁ _ hT,
+    (by rw [CategoryTheory.Category.assoc, show k ≫ b⟦(1 : ℤ)⟧' = 0 from CategoryTheory.Pretriangulated.comp_distTriang_mor_zero₃₁ _ hT,
       comp_zero])
 
 /-- A morphism `b : K ⟶ X` of a pre-triangulated category is an isomorphism as soon as, for a
 shift-stable property of objects `Q` whose right orthogonal consists of zero objects, every map
 to `X` from an object satisfying `Q` factors through `b` and every map to `K` from an object
 satisfying `Q` that `b` annihilates vanishes. -/
-lemma isIso_of_rightOrthogonal_eq_zero {Q : ObjectProperty D} [Q.IsStableUnderShift ℤ]
+lemma isIso_of_rightOrthogonal_eq_zero {Q : CategoryTheory.ObjectProperty D} [Q.IsStableUnderShift ℤ]
     (hQ : ∀ Y : D, Q.rightOrthogonal Y → IsZero Y) {K X : D} (b : K ⟶ X)
     (h₁ : ∀ ⦃A : D⦄, Q A → ∀ η : A ⟶ X, ∃ μ : A ⟶ K, η = μ ≫ b)
-    (h₂ : ∀ ⦃A : D⦄, Q A → ∀ ζ : A ⟶ K, ζ ≫ b = 0 → ζ = 0) : IsIso b := by
-  obtain ⟨Z, g, k, hT⟩ := distinguished_cocone_triangle b
-  refine (Triangle.isZero₃_iff_isIso₁ _ hT).1 (hQ _ (fun {A} ξ hA ↦ ?_))
+    (h₂ : ∀ ⦃A : D⦄, Q A → ∀ ζ : A ⟶ K, ζ ≫ b = 0 → ζ = 0) : CategoryTheory.IsIso b := by
+  obtain ⟨Z, g, k, hT⟩ := CategoryTheory.Pretriangulated.distinguished_cocone_triangle b
+  refine (CategoryTheory.Pretriangulated.Triangle.isZero₃_iff_isIso₁ _ hT).1 (hQ _ (fun {A} ξ hA ↦ ?_))
   have hξk : ξ ≫ k = 0 :=
     comp_eq_zero_of_distTriang_of_forall hT (fun g' hg' ↦ h₂ (Q.le_shift (-1 : ℤ) _ hA) g' hg') ξ
-  obtain ⟨η, hη⟩ := Triangle.coyoneda_exact₃ _ hT ξ hξk
+  obtain ⟨η, hη⟩ := CategoryTheory.Pretriangulated.Triangle.coyoneda_exact₃ _ hT ξ hξk
   obtain ⟨μ, hμ⟩ := h₁ hA η
-  rw [hη, hμ, Category.assoc]
-  simpa using congrArg (fun t ↦ μ ≫ t) (comp_distTriang_mor_zero₁₂ _ hT)
+  rw [hη, hμ, CategoryTheory.Category.assoc]
+  simpa using congrArg (fun t ↦ μ ≫ t) (CategoryTheory.Pretriangulated.comp_distTriang_mor_zero₁₂ _ hT)
 
-omit [Preadditive D] [HasZeroObject D] [∀ n : ℤ, (shiftFunctor D n).Additive]
-  [Pretriangulated D] in
+omit [CategoryTheory.Preadditive D] [HasZeroObject D] [∀ n : ℤ, (CategoryTheory.shiftFunctor D n).Additive]
+  [CategoryTheory.Pretriangulated D] in
 /-- An object in the shift-closure of a family `E` is isomorphic to a shift of a member of `E`. -/
 private lemma exists_iso_shift_of_prop_shiftClosure {ι : Type*} (E : ι → D) {B : D}
     (hB : ((ofObj E).shiftClosure ℤ) B) : ∃ (i : ι) (m : ℤ), Nonempty (B ≅ (E i)⟦m⟧) := by
   obtain ⟨Y, m, e, hY⟩ := hB
-  obtain ⟨i, rfl⟩ := (ObjectProperty.ofObj_iff _ _).1 hY
+  obtain ⟨i, rfl⟩ := (ofObj_iff _ _).1 hY
   exact ⟨i, m, ⟨e⟩⟩
 
 /-- A morphism `b : K ⟶ X` is an isomorphism as soon as every map to `X` from a shift of a member
@@ -273,13 +275,13 @@ themselves. -/
 private lemma isIso_of_ofObj_rightOrthogonal_eq_zero {ι : Type*} (E : ι → D)
     (hE : ∀ Y : D, ((ofObj E).shiftClosure ℤ).rightOrthogonal Y → IsZero Y) {K X : D} (b : K ⟶ X)
     (h₁ : ∀ (i : ι) (m : ℤ) (η : (E i)⟦m⟧ ⟶ X), ∃ μ : (E i)⟦m⟧ ⟶ K, η = μ ≫ b)
-    (h₂ : ∀ (i : ι) (m : ℤ) (ζ : (E i)⟦m⟧ ⟶ K), ζ ≫ b = 0 → ζ = 0) : IsIso b := by
+    (h₂ : ∀ (i : ι) (m : ℤ) (ζ : (E i)⟦m⟧ ⟶ K), ζ ≫ b = 0 → ζ = 0) : CategoryTheory.IsIso b := by
   refine isIso_of_rightOrthogonal_eq_zero hE b (fun {B} hB η ↦ ?_) (fun {B} hB ζ hζ ↦ ?_)
   · obtain ⟨i, m, ⟨e⟩⟩ := exists_iso_shift_of_prop_shiftClosure E hB
     obtain ⟨μ, hμ⟩ := h₁ i m (e.inv ≫ η)
-    exact ⟨e.hom ≫ μ, by rw [Category.assoc, ← hμ, e.hom_inv_id_assoc]⟩
+    exact ⟨e.hom ≫ μ, by rw [CategoryTheory.Category.assoc, ← hμ, e.hom_inv_id_assoc]⟩
   · obtain ⟨i, m, ⟨e⟩⟩ := exists_iso_shift_of_prop_shiftClosure E hB
-    have h := h₂ i m (e.inv ≫ ζ) (by rw [Category.assoc, hζ, comp_zero])
+    have h := h₂ i m (e.inv ≫ ζ) (by rw [CategoryTheory.Category.assoc, hζ, comp_zero])
     simpa using congrArg (fun t ↦ e.hom ≫ t) h
 
 end Generators
@@ -302,7 +304,7 @@ cell-filtration arguments of this file use them, are the specialisations
 
 section Cofan
 
-variable {D : Type u} [Category.{v} D] [Preadditive D]
+variable {D : Type u} [CategoryTheory.Category.{v} D] [CategoryTheory.Preadditive D]
 
 /-- Compactness of `K`, read against a colimit cofan whose index type `ℕ` has been lifted to the
 universe in which compactness is tested. -/
@@ -325,9 +327,9 @@ lemma eq_zero_of_comp_eq_zero_of_isColimitCofan (G : ℕ → D)
         shiftUp T (DirectSum.of (fun k' : ULift.{w} ℕ ↦ (K ⟶ G k'.down)) k g)
           = DirectSum.of (fun k' : ULift.{w} ℕ ↦ (K ⟶ G k'.down)) (ULift.up (k.down + 1))
               (g ≫ t k.down) := by
-    refine ⟨fun n ↦ Preadditive.rightComp K (t n), fun k g ↦ ?_⟩
+    refine ⟨fun n ↦ CategoryTheory.Preadditive.rightComp K (t n), fun k g ↦ ?_⟩
     exact shiftUp_of (M := fun n ↦ (K ⟶ G n)) _ k g
-  have hkey : (Preadditive.rightComp K a).comp (cofanMap K fun k : ULift.{w} ℕ ↦ σ k.down)
+  have hkey : (CategoryTheory.Preadditive.rightComp K a).comp (cofanMap K fun k : ULift.{w} ℕ ↦ σ k.down)
       = (cofanMap K fun k : ULift.{w} ℕ ↦ σ k.down).comp
         (AddMonoidHom.id _ - shiftUp T) := by
     refine DirectSum.addHom_ext (fun k g ↦ ?_)
@@ -335,7 +337,7 @@ lemma eq_zero_of_comp_eq_zero_of_isColimitCofan (G : ℕ → D)
       Function.comp_apply, AddMonoidHom.sub_apply, AddMonoidHom.id_apply, hTof, map_sub,
       cofanMap_of, cofanMap_of]
     change (g ≫ σ k.down) ≫ a = _
-    rw [Category.assoc, ha, Preadditive.comp_sub, Category.assoc]
+    rw [CategoryTheory.Category.assoc, ha, CategoryTheory.Preadditive.comp_sub, CategoryTheory.Category.assoc]
   have hxS : x = shiftUp T x := by
     have h : (cofanMap K fun k : ULift.{w} ℕ ↦ σ k.down) (x - shiftUp T x)
         = (cofanMap K fun k : ULift.{w} ℕ ↦ σ k.down) 0 := by
@@ -345,7 +347,7 @@ lemma eq_zero_of_comp_eq_zero_of_isColimitCofan (G : ℕ → D)
     exact (bijective_cofanMap_ulift K G σ hσ).1 h
   rw [← hx, eq_zero_of_eq_shiftUp T hxS, map_zero]
 
-omit [Preadditive D] in
+omit [CategoryTheory.Preadditive D] in
 /-- Along a map out of a direct-sum presentation which is compatible with the transition
 morphisms, the `n`-th leg agrees with any later leg up to precomposition with transitions. -/
 private lemma exists_factor_eq (G : ℕ → D) (t : ∀ n, G n ⟶ G (n + 1)) {V : D}
@@ -369,39 +371,39 @@ lemma exists_factor_comp_of_isColimitCofan (G : ℕ → D) (t : ∀ n, G n ⟶ G
   obtain ⟨x, rfl⟩ := (bijective_cofanMap_ulift K G σ hσ).2 ψ
   induction x using DirectSum.induction_on with
   | zero => exact ⟨0, 0, by simp⟩
-  | of k g => exact ⟨k.down, g, by rw [cofanMap_of, Category.assoc]⟩
+  | of k g => exact ⟨k.down, g, by rw [cofanMap_of, CategoryTheory.Category.assoc]⟩
   | add x y hx hy =>
     obtain ⟨N₁, ρ₁, h₁⟩ := hx
     obtain ⟨N₂, ρ₂, h₂⟩ := hy
     obtain ⟨c₁, hc₁⟩ := exists_factor_eq G t σ r hr (le_max_left N₁ N₂)
     obtain ⟨c₂, hc₂⟩ := exists_factor_eq G t σ r hr (le_max_right N₁ N₂)
     refine ⟨max N₁ N₂, ρ₁ ≫ c₁ + ρ₂ ≫ c₂, ?_⟩
-    rw [map_add, Preadditive.add_comp, h₁, h₂, hc₁, hc₂, Preadditive.add_comp]
+    rw [map_add, CategoryTheory.Preadditive.add_comp, h₁, h₂, hc₁, hc₂, CategoryTheory.Preadditive.add_comp]
     simp
 
 end Cofan
 
 section Compact
 
-variable {D : Type u} [Category.{v} D] [Preadditive D] [HasCoproducts.{w} D]
+variable {D : Type u} [CategoryTheory.Category.{v} D] [CategoryTheory.Preadditive D] [HasCoproducts.{w} D]
 
 /-- The map `1 - fₙ` out of `∐ F.obj` whose cone is the derived colimit of the system `F`. -/
 private noncomputable def telescope (F : ℕ ⥤ D) : ∐ F.obj ⟶ ∐ F.obj :=
-  Limits.Sigma.desc fun n ↦
-    Limits.Sigma.ι F.obj n - F.map (homOfLE (Nat.le_succ n)) ≫ Limits.Sigma.ι F.obj (n + 1)
+  Sigma.desc fun n ↦
+    Sigma.ι F.obj n - F.map (CategoryTheory.homOfLE (Nat.le_succ n)) ≫ Sigma.ι F.obj (n + 1)
 
 private lemma ι_comp_telescope (F : ℕ ⥤ D) (n : ℕ) :
-    Limits.Sigma.ι F.obj n ≫ telescope F
-      = Limits.Sigma.ι F.obj n - F.map (homOfLE (Nat.le_succ n)) ≫ Limits.Sigma.ι F.obj (n + 1) :=
-  Limits.Sigma.ι_comp_desc _ _
+    Sigma.ι F.obj n ≫ telescope F
+      = Sigma.ι F.obj n - F.map (CategoryTheory.homOfLE (Nat.le_succ n)) ≫ Sigma.ι F.obj (n + 1) :=
+  Sigma.ι_comp_desc _ _
 
 /-- The telescope map is killed by the map out of `∐ F.obj` induced by a compatible family of
 morphisms `a n : F.obj n ⟶ X`. -/
 private lemma telescope_comp_desc (F : ℕ ⥤ D) {X : D} (a : ∀ n : ℕ, F.obj n ⟶ X)
-    (ha : ∀ n : ℕ, F.map (homOfLE (Nat.le_succ n)) ≫ a (n + 1) = a n) :
-    telescope F ≫ Limits.Sigma.desc a = 0 := by
-  refine Limits.Sigma.hom_ext _ _ (fun n ↦ ?_)
-  rw [← Category.assoc, ι_comp_telescope, Preadditive.sub_comp]
+    (ha : ∀ n : ℕ, F.map (CategoryTheory.homOfLE (Nat.le_succ n)) ≫ a (n + 1) = a n) :
+    telescope F ≫ Sigma.desc a = 0 := by
+  refine Sigma.hom_ext _ _ (fun n ↦ ?_)
+  rw [← CategoryTheory.Category.assoc, ι_comp_telescope, CategoryTheory.Preadditive.sub_comp]
   simp [ha n]
 
 /-- The map `1 - fₙ` of the triangle defining a derived colimit is injective on the maps out of a
@@ -415,7 +417,7 @@ the two to differ. -/
 private lemma eq_zero_of_comp_telescope_eq_zero (F : ℕ ⥤ D) (A : D) [IsCompactObject.{w} A]
     (ψ : A ⟶ ∐ F.obj) (hψ : ψ ≫ telescope F = 0) : ψ = 0 :=
   eq_zero_of_comp_eq_zero_of_isColimitCofan F.obj
-    (fun n ↦ F.map (homOfLE (Nat.le_succ n))) (Limits.Sigma.ι F.obj)
+    (fun n ↦ F.map (CategoryTheory.homOfLE (Nat.le_succ n))) (Sigma.ι F.obj)
     (coproductIsCoproduct F.obj) (ι_comp_telescope F) A ψ hψ
 
 /-- Along a map out of the direct sum of the terms of a system which is compatible with the
@@ -423,19 +425,19 @@ transition morphisms, a map from a compact object factors through a single term:
 of [Stacks, Tag 094A]. It is `exists_factor_comp_of_isColimitCofan` for the system of a functor
 `F : ℕ ⥤ D` presented by its chosen coproduct. -/
 private lemma exists_factor_comp (F : ℕ ⥤ D) {W : D} (r : ∐ F.obj ⟶ W)
-    (hr : ∀ n : ℕ, Limits.Sigma.ι F.obj n ≫ r
-      = F.map (homOfLE (Nat.le_succ n)) ≫ Limits.Sigma.ι F.obj (n + 1) ≫ r)
+    (hr : ∀ n : ℕ, Sigma.ι F.obj n ≫ r
+      = F.map (CategoryTheory.homOfLE (Nat.le_succ n)) ≫ Sigma.ι F.obj (n + 1) ≫ r)
     (A : D) [IsCompactObject.{w} A] (ψ : A ⟶ ∐ F.obj) :
-    ∃ (N : ℕ) (ρ : A ⟶ F.obj N), ψ ≫ r = ρ ≫ Limits.Sigma.ι F.obj N ≫ r :=
-  exists_factor_comp_of_isColimitCofan F.obj (fun n ↦ F.map (homOfLE (Nat.le_succ n)))
-    (Limits.Sigma.ι F.obj) (coproductIsCoproduct F.obj) r hr A ψ
+    ∃ (N : ℕ) (ρ : A ⟶ F.obj N), ψ ≫ r = ρ ≫ Sigma.ι F.obj N ≫ r :=
+  exists_factor_comp_of_isColimitCofan F.obj (fun n ↦ F.map (CategoryTheory.homOfLE (Nat.le_succ n)))
+    (Sigma.ι F.obj) (coproductIsCoproduct F.obj) r hr A ψ
 
 end Compact
 
 section Tower
 
-variable {D : Type u} [Category.{v} D] [Preadditive D] [HasZeroObject D] [HasShift D ℤ]
-  [∀ n : ℤ, (shiftFunctor D n).Additive] [Pretriangulated D] [HasCoproducts.{v} D]
+variable {D : Type u} [CategoryTheory.Category.{v} D] [CategoryTheory.Preadditive D] [HasZeroObject D] [CategoryTheory.HasShift D ℤ]
+  [∀ n : ℤ, (CategoryTheory.shiftFunctor D n).Additive] [CategoryTheory.Pretriangulated D] [HasCoproducts.{v} D]
   {ι : Type v}
 
 /-- The cells of an object `Z` relative to a family `E`: triples `(i, m, φ)` with
@@ -457,19 +459,19 @@ private abbrev deadCellObj (E : ι → D) {Z X : D} (a : Z ⟶ X) (t : DeadCellI
 /-- The attaching map of the cells of `Z` that die in `X`. -/
 private noncomputable def deadCellAttach (E : ι → D) {Z X : D} (a : Z ⟶ X) :
     ∐ deadCellObj E a ⟶ Z :=
-  Limits.Sigma.desc fun t ↦ t.val.2.2
+  Sigma.desc fun t ↦ t.val.2.2
 
-omit [HasZeroObject D] [∀ n : ℤ, (shiftFunctor D n).Additive] [Pretriangulated D] in
+omit [HasZeroObject D] [∀ n : ℤ, (CategoryTheory.shiftFunctor D n).Additive] [CategoryTheory.Pretriangulated D] in
 private lemma ι_comp_deadCellAttach (E : ι → D) {Z X : D} (a : Z ⟶ X)
     (t : DeadCellIndex E a) :
-    Limits.Sigma.ι (deadCellObj E a) t ≫ deadCellAttach E a = t.val.2.2 :=
-  Limits.Sigma.ι_comp_desc _ _
+    Sigma.ι (deadCellObj E a) t ≫ deadCellAttach E a = t.val.2.2 :=
+  Sigma.ι_comp_desc _ _
 
-omit [HasZeroObject D] [∀ n : ℤ, (shiftFunctor D n).Additive] [Pretriangulated D] in
+omit [HasZeroObject D] [∀ n : ℤ, (CategoryTheory.shiftFunctor D n).Additive] [CategoryTheory.Pretriangulated D] in
 private lemma deadCellAttach_comp (E : ι → D) {Z X : D} (a : Z ⟶ X) :
     deadCellAttach E a ≫ a = 0 := by
-  refine Limits.Sigma.hom_ext _ _ (fun t ↦ ?_)
-  rw [← Category.assoc, ι_comp_deadCellAttach, comp_zero]
+  refine Sigma.hom_ext _ _ (fun t ↦ ?_)
+  rw [← CategoryTheory.Category.assoc, ι_comp_deadCellAttach, comp_zero]
   exact t.property
 
 /-- A stage of the cell tower over `X`: an object of `D` with a morphism to `X`. -/
@@ -489,13 +491,13 @@ private structure StepData (E : ι → D) {X : D} (s : Stage X) where
   /-- the third morphism of the distinguished triangle -/
   shift : next.obj ⟶ (∐ deadCellObj E s.hom)⟦(1 : ℤ)⟧
   /-- the transition morphism is the cone on the dead cells -/
-  triangle : Triangle.mk (deadCellAttach E s.hom) hom shift ∈ distTriang D
+  triangle : CategoryTheory.Pretriangulated.Triangle.mk (deadCellAttach E s.hom) hom shift ∈ distTriang D
   /-- the structure morphisms are compatible with the transition -/
   comm : hom ≫ next.hom = s.hom
 
 private lemma nonempty_stepData (E : ι → D) {X : D} (s : Stage X) : Nonempty (StepData E s) := by
-  obtain ⟨Z, g, k, hT⟩ := distinguished_cocone_triangle (deadCellAttach E s.hom)
-  obtain ⟨a', ha'⟩ := Triangle.yoneda_exact₂ _ hT s.hom (deadCellAttach_comp E s.hom)
+  obtain ⟨Z, g, k, hT⟩ := CategoryTheory.Pretriangulated.distinguished_cocone_triangle (deadCellAttach E s.hom)
+  obtain ⟨a', ha'⟩ := CategoryTheory.Pretriangulated.Triangle.yoneda_exact₂ _ hT s.hom (deadCellAttach_comp E s.hom)
   exact ⟨⟨⟨Z, a'⟩, g, k, hT, ha'.symm⟩⟩
 
 /-- The chosen step out of a stage. -/
@@ -507,10 +509,10 @@ annihilates dies in the next stage: it is one of the cells attached there. -/
 private lemma comp_stepData_hom_eq_zero (E : ι → D) {X : D} (s : Stage X) (i : ι) (m : ℤ)
     (ρ : (E i)⟦m⟧ ⟶ s.obj) (hρ : ρ ≫ s.hom = 0) : ρ ≫ (stepData E s).hom = 0 := by
   have h0 : deadCellAttach E s.hom ≫ (stepData E s).hom = 0 :=
-    comp_distTriang_mor_zero₁₂ _ (stepData E s).triangle
-  have hfac : Limits.Sigma.ι (deadCellObj E s.hom) (⟨⟨i, m, ρ⟩, hρ⟩ : DeadCellIndex E s.hom) ≫
+    CategoryTheory.Pretriangulated.comp_distTriang_mor_zero₁₂ _ (stepData E s).triangle
+  have hfac : Sigma.ι (deadCellObj E s.hom) (⟨⟨i, m, ρ⟩, hρ⟩ : DeadCellIndex E s.hom) ≫
       deadCellAttach E s.hom = ρ := ι_comp_deadCellAttach E s.hom _
-  rw [← hfac, Category.assoc, h0, comp_zero]
+  rw [← hfac, CategoryTheory.Category.assoc, h0, comp_zero]
 
 /-- The stages of the cell tower over `X` starting at `s₀`. -/
 private noncomputable def tower (E : ι → D) {X : D} (s₀ : Stage X) : ℕ → Stage X := fun n ↦
@@ -518,35 +520,35 @@ private noncomputable def tower (E : ι → D) {X : D} (s₀ : Stage X) : ℕ �
 
 /-- The cell tower over `X` starting at `s₀`, as a system of objects indexed by `ℕ`. -/
 private noncomputable def cellTower (E : ι → D) {X : D} (s₀ : Stage X) : ℕ ⥤ D :=
-  Functor.ofSequence (X := fun n ↦ (tower E s₀ n).obj)
+  CategoryTheory.Functor.ofSequence (X := fun n ↦ (tower E s₀ n).obj)
     fun n ↦ (stepData E (tower E s₀ n)).hom
 
 private lemma cellTower_map_succ (E : ι → D) {X : D} (s₀ : Stage X) (n : ℕ) :
-    (cellTower E s₀).map (homOfLE (Nat.le_succ n)) = (stepData E (tower E s₀ n)).hom :=
-  Functor.ofSequence_map_homOfLE_succ _ n
+    (cellTower E s₀).map (CategoryTheory.homOfLE (Nat.le_succ n)) = (stepData E (tower E s₀ n)).hom :=
+  CategoryTheory.Functor.ofSequence_map_homOfLE_succ _ n
 
 /-- The zeroth stage of the cell tower over `X`: the direct sum of all the cells of `X`. -/
 private noncomputable def baseStage (E : ι → D) (X : D) : Stage X :=
-  ⟨∐ (fun t : CellIndex E X ↦ cellObj E t), Limits.Sigma.desc fun t ↦ t.2.2⟩
+  ⟨∐ (fun t : CellIndex E X ↦ cellObj E t), Sigma.desc fun t ↦ t.2.2⟩
 
 private lemma cellTower_obj_zero (E : ι → D) (X : D) :
     (cellTower E (baseStage E X)).obj 0 = ∐ (fun t : CellIndex E X ↦ cellObj E t) := rfl
 
-omit [Preadditive D] [HasZeroObject D] [∀ n : ℤ, (shiftFunctor D n).Additive]
-  [Pretriangulated D] in
+omit [CategoryTheory.Preadditive D] [HasZeroObject D] [∀ n : ℤ, (CategoryTheory.shiftFunctor D n).Additive]
+  [CategoryTheory.Pretriangulated D] in
 /-- A direct sum of shifts of the `E i` is a colimit, indexed by a type of the universe of the
 ambient direct sums, of objects in the shift-closure of the family. -/
 private lemma prop_iSup_colimitsOfShape_sigmaObj (E : ι → D) {J : Type v} (Z : J → D)
     (hZ : ∀ j, ((ofObj E).shiftClosure ℤ) (Z j)) :
-    (⨆ J : Type v, ((ofObj E).shiftClosure ℤ).colimitsOfShape (Discrete J)) (∐ Z) := by
-  rw [ObjectProperty.prop_iSup_iff]
-  exact ⟨J, ⟨ObjectProperty.ColimitOfShape.colimit (Discrete.functor Z) (fun j ↦ hZ j.as)⟩⟩
+    (⨆ J : Type v, ((ofObj E).shiftClosure ℤ).colimitsOfShape (CategoryTheory.Discrete J)) (∐ Z) := by
+  rw [prop_iSup_iff]
+  exact ⟨J, ⟨ColimitOfShape.colimit (CategoryTheory.Discrete.functor Z) (fun j ↦ hZ j.as)⟩⟩
 
-omit [Preadditive D] [HasZeroObject D] [∀ n : ℤ, (shiftFunctor D n).Additive]
-  [Pretriangulated D] [HasCoproducts.{v} D] in
+omit [CategoryTheory.Preadditive D] [HasZeroObject D] [∀ n : ℤ, (CategoryTheory.shiftFunctor D n).Additive]
+  [CategoryTheory.Pretriangulated D] [HasCoproducts.{v} D] in
 private lemma prop_shiftClosure_shift (E : ι → D) (i : ι) (m : ℤ) :
     ((ofObj E).shiftClosure ℤ) ((E i)⟦m⟧) :=
-  ⟨E i, m, Iso.refl _, (ObjectProperty.ofObj_iff _ _).2 ⟨i, rfl⟩⟩
+  ⟨E i, m, CategoryTheory.Iso.refl _, (ofObj_iff _ _).2 ⟨i, rfl⟩⟩
 
 /-- The cell tower over `X`: a system `F` with compatible morphisms `a n : F.obj n ⟶ X` such that
 every map to `X` from a shift of a generator factors through `a 0`, every map from a shift of a
@@ -555,21 +557,21 @@ direct sum of shifts of the generators, and each transition morphism is the cone
 sum. -/
 private lemma exists_cellTower (E : ι → D) (X : D) :
     ∃ (F : ℕ ⥤ D) (a : ∀ n : ℕ, F.obj n ⟶ X),
-      (∀ n : ℕ, F.map (homOfLE (Nat.le_succ n)) ≫ a (n + 1) = a n) ∧
+      (∀ n : ℕ, F.map (CategoryTheory.homOfLE (Nat.le_succ n)) ≫ a (n + 1) = a n) ∧
       (∀ (i : ι) (m : ℤ) (ψ : (E i)⟦m⟧ ⟶ X), ∃ ρ : (E i)⟦m⟧ ⟶ F.obj 0, ψ = ρ ≫ a 0) ∧
       (∀ (n : ℕ) (i : ι) (m : ℤ) (ρ : (E i)⟦m⟧ ⟶ F.obj n), ρ ≫ a n = 0 →
-        ρ ≫ F.map (homOfLE (Nat.le_succ n)) = 0) ∧
-      (⨆ J : Type v, ((ofObj E).shiftClosure ℤ).colimitsOfShape (Discrete J)) (F.obj 0) ∧
+        ρ ≫ F.map (CategoryTheory.homOfLE (Nat.le_succ n)) = 0) ∧
+      (⨆ J : Type v, ((ofObj E).shiftClosure ℤ).colimitsOfShape (CategoryTheory.Discrete J)) (F.obj 0) ∧
       (∀ n : ℕ, ∃ Y : D,
-        (⨆ J : Type v, ((ofObj E).shiftClosure ℤ).colimitsOfShape (Discrete J)) Y ∧
+        (⨆ J : Type v, ((ofObj E).shiftClosure ℤ).colimitsOfShape (CategoryTheory.Discrete J)) Y ∧
         ∃ (f : Y ⟶ F.obj n) (g : F.obj (n + 1) ⟶ Y⟦(1 : ℤ)⟧),
-          Triangle.mk f (F.map (homOfLE (Nat.le_succ n))) g ∈ distTriang D) := by
+          CategoryTheory.Pretriangulated.Triangle.mk f (F.map (CategoryTheory.homOfLE (Nat.le_succ n))) g ∈ distTriang D) := by
   refine ⟨cellTower E (baseStage E X), fun n ↦ (tower E (baseStage E X) n).hom, fun n ↦ ?_,
     fun i m ψ ↦ ?_, fun n i m ρ hρ ↦ ?_, ?_, fun n ↦ ?_⟩
   · rw [cellTower_map_succ]
     exact (stepData E (tower E (baseStage E X) n)).comm
-  · exact ⟨Limits.Sigma.ι (fun t : CellIndex E X ↦ cellObj E t) ⟨i, m, ψ⟩,
-      (Limits.Sigma.ι_comp_desc (fun t : CellIndex E X ↦ (t.2.2 : cellObj E t ⟶ X)) ⟨i, m, ψ⟩).symm⟩
+  · exact ⟨Sigma.ι (fun t : CellIndex E X ↦ cellObj E t) ⟨i, m, ψ⟩,
+      (Sigma.ι_comp_desc (fun t : CellIndex E X ↦ (t.2.2 : cellObj E t ⟶ X)) ⟨i, m, ψ⟩).symm⟩
   · rw [cellTower_map_succ]
     exact comp_stepData_hom_eq_zero E _ i m ρ hρ
   · rw [cellTower_obj_zero]
@@ -586,44 +588,44 @@ end Tower
 
 section HomotopyColimit
 
-variable {D : Type u} [Category.{v} D] [Preadditive D] [HasZeroObject D] [HasShift D ℤ]
-  [∀ n : ℤ, (shiftFunctor D n).Additive] [Pretriangulated D] [HasCoproducts.{w} D]
+variable {D : Type u} [CategoryTheory.Category.{v} D] [CategoryTheory.Preadditive D] [HasZeroObject D] [CategoryTheory.HasShift D ℤ]
+  [∀ n : ℤ, (CategoryTheory.shiftFunctor D n).Additive] [CategoryTheory.Pretriangulated D] [HasCoproducts.{w} D]
   {F : ℕ ⥤ D} {K X : D} {p : ∐ F.obj ⟶ K} {q : K ⟶ (∐ F.obj)⟦(1 : ℤ)⟧}
 
 /-- In the triangle defining a derived colimit `K` of the system `F`, the structure morphism
 `p : ∐ F.obj ⟶ K` is compatible with the transition morphisms. -/
-private lemma ι_comp_eq_of_distTriang (hT : Triangle.mk (telescope F) p q ∈ distTriang D) (n : ℕ) :
-    Limits.Sigma.ι F.obj n ≫ p
-      = F.map (homOfLE (Nat.le_succ n)) ≫ Limits.Sigma.ι F.obj (n + 1) ≫ p := by
-  have h0 : telescope F ≫ p = 0 := comp_distTriang_mor_zero₁₂ _ hT
-  have h : (Limits.Sigma.ι F.obj n ≫ telescope F) ≫ p = 0 := by
-    rw [Category.assoc, h0, comp_zero]
-  rwa [ι_comp_telescope, Preadditive.sub_comp, sub_eq_zero, Category.assoc] at h
+private lemma ι_comp_eq_of_distTriang (hT : CategoryTheory.Pretriangulated.Triangle.mk (telescope F) p q ∈ distTriang D) (n : ℕ) :
+    Sigma.ι F.obj n ≫ p
+      = F.map (CategoryTheory.homOfLE (Nat.le_succ n)) ≫ Sigma.ι F.obj (n + 1) ≫ p := by
+  have h0 : telescope F ≫ p = 0 := CategoryTheory.Pretriangulated.comp_distTriang_mor_zero₁₂ _ hT
+  have h : (Sigma.ι F.obj n ≫ telescope F) ≫ p = 0 := by
+    rw [CategoryTheory.Category.assoc, h0, comp_zero]
+  rwa [ι_comp_telescope, CategoryTheory.Preadditive.sub_comp, sub_eq_zero, CategoryTheory.Category.assoc] at h
 
 /-- The same, for an arbitrary later index: along the map from a derived colimit, the `n`-th
 coprojection agrees with the `n'`-th one precomposed with the transition `F.obj n ⟶ F.obj n'`. -/
-private lemma ι_comp_eq_of_distTriang_le (hT : Triangle.mk (telescope F) p q ∈ distTriang D)
+private lemma ι_comp_eq_of_distTriang_le (hT : CategoryTheory.Pretriangulated.Triangle.mk (telescope F) p q ∈ distTriang D)
     {n n' : ℕ} (h : n ≤ n') :
-    Limits.Sigma.ι F.obj n ≫ p = F.map (homOfLE h) ≫ Limits.Sigma.ι F.obj n' ≫ p := by
+    Sigma.ι F.obj n ≫ p = F.map (CategoryTheory.homOfLE h) ≫ Sigma.ι F.obj n' ≫ p := by
   induction n', h using Nat.le_induction with
   | base => simp
   | succ N hN ih =>
-    rw [ih, ι_comp_eq_of_distTriang hT N, ← Category.assoc, ← F.map_comp, homOfLE_comp]
+    rw [ih, ι_comp_eq_of_distTriang hT N, ← CategoryTheory.Category.assoc, ← F.map_comp, CategoryTheory.homOfLE_comp]
 
-omit [Preadditive D] [HasZeroObject D] [HasShift D ℤ]
-  [∀ n : ℤ, (shiftFunctor D n).Additive] [Pretriangulated D] in
+omit [CategoryTheory.Preadditive D] [HasZeroObject D] [CategoryTheory.HasShift D ℤ]
+  [∀ n : ℤ, (CategoryTheory.shiftFunctor D n).Additive] [CategoryTheory.Pretriangulated D] in
 /-- The composition of the `n`-th coprojection with the map from a derived colimit induced by a
 compatible family `a n : F.obj n ⟶ X` is `a n`. -/
 private lemma ι_comp_comp_eq {a : ∀ n : ℕ, F.obj n ⟶ X} {b : K ⟶ X}
-    (hb : Limits.Sigma.desc a = p ≫ b) (n : ℕ) : Limits.Sigma.ι F.obj n ≫ p ≫ b = a n := by
-  rw [← hb, Limits.Sigma.ι_comp_desc]
+    (hb : Sigma.desc a = p ≫ b) (n : ℕ) : Sigma.ι F.obj n ≫ p ≫ b = a n := by
+  rw [← hb, Sigma.ι_comp_desc]
 
 /-- A map from a compact object to a derived colimit of `F` factors through `∐ F.obj`: the third
 map of the defining triangle annihilates it, because `1 - fₙ` is injective on maps out of a
 compact object. Compactness of the shift `A⟦-1⟧` is all that is used. -/
-private lemma exists_eq_comp_of_isCompactObject (hT : Triangle.mk (telescope F) p q ∈ distTriang D)
+private lemma exists_eq_comp_of_isCompactObject (hT : CategoryTheory.Pretriangulated.Triangle.mk (telescope F) p q ∈ distTriang D)
     (A : D) [IsCompactObject.{w} (A⟦(-1 : ℤ)⟧)] (ζ : A ⟶ K) : ∃ ψ : A ⟶ ∐ F.obj, ζ = ψ ≫ p := by
-  exact Triangle.coyoneda_exact₃ _ hT _ (comp_eq_zero_of_distTriang_of_forall hT
+  exact CategoryTheory.Pretriangulated.Triangle.coyoneda_exact₃ _ hT _ (comp_eq_zero_of_distTriang_of_forall hT
     (fun g hg ↦ eq_zero_of_comp_telescope_eq_zero F _ g hg) ζ)
 
 /-- The step which carries [Stacks, Tag 09SN]. Let `K` be a derived colimit of a system `F` whose
@@ -636,26 +638,26 @@ Dying at some later stage, rather than at the next one, is what a diagonal enume
 cells to be killed delivers: at the stage where a given cell is reached only finitely many cells
 are attached, so a cell present at stage `n` is in general killed well after stage `n + 1`. -/
 private lemma eq_zero_of_comp_eq_zero_of_isCompactObject
-    (hT : Triangle.mk (telescope F) p q ∈ distTriang D) {a : ∀ n : ℕ, F.obj n ⟶ X} {b : K ⟶ X}
-    (hb : Limits.Sigma.desc a = p ≫ b) (A : D) [IsCompactObject.{w} A]
+    (hT : CategoryTheory.Pretriangulated.Triangle.mk (telescope F) p q ∈ distTriang D) {a : ∀ n : ℕ, F.obj n ⟶ X} {b : K ⟶ X}
+    (hb : Sigma.desc a = p ≫ b) (A : D) [IsCompactObject.{w} A]
     [IsCompactObject.{w} (A⟦(-1 : ℤ)⟧)]
     (hdead : ∀ (n : ℕ) (ρ : A ⟶ F.obj n), ρ ≫ a n = 0 →
-      ∃ s : ℕ, ρ ≫ F.map (homOfLE (Nat.le_add_right n s)) = 0)
+      ∃ s : ℕ, ρ ≫ F.map (CategoryTheory.homOfLE (Nat.le_add_right n s)) = 0)
     (ζ : A ⟶ K) (hζ : ζ ≫ b = 0) : ζ = 0 := by
   obtain ⟨ψ, rfl⟩ := exists_eq_comp_of_isCompactObject hT A ζ
   obtain ⟨N, ρ, hρ⟩ := exists_factor_comp F p (ι_comp_eq_of_distTriang hT) A ψ
   have hρa : ρ ≫ a N = 0 := by
-    rw [← ι_comp_comp_eq hb N, show ρ ≫ Limits.Sigma.ι F.obj N ≫ p ≫ b
-      = (ρ ≫ Limits.Sigma.ι F.obj N ≫ p) ≫ b by simp, ← hρ, hζ]
+    rw [← ι_comp_comp_eq hb N, show ρ ≫ Sigma.ι F.obj N ≫ p ≫ b
+      = (ρ ≫ Sigma.ι F.obj N ≫ p) ≫ b by simp, ← hρ, hζ]
   obtain ⟨s, hdρ⟩ := hdead N ρ hρa
-  rw [hρ, ι_comp_eq_of_distTriang_le hT (Nat.le_add_right N s), ← Category.assoc, hdρ, zero_comp]
+  rw [hρ, ι_comp_eq_of_distTriang_le hT (Nat.le_add_right N s), ← CategoryTheory.Category.assoc, hdρ, zero_comp]
 
 end HomotopyColimit
 
 section Glue
 
-variable {D : Type u} [Category.{v} D] [Preadditive D] [HasZeroObject D] [HasShift D ℤ]
-  [∀ n : ℤ, (shiftFunctor D n).Additive] [Pretriangulated D] [HasCoproducts.{w} D]
+variable {D : Type u} [CategoryTheory.Category.{v} D] [CategoryTheory.Preadditive D] [HasZeroObject D] [CategoryTheory.HasShift D ℤ]
+  [∀ n : ℤ, (CategoryTheory.shiftFunctor D n).Additive] [CategoryTheory.Pretriangulated D] [HasCoproducts.{w} D]
 
 /-- **A cell tower with compatible maps to `X` exhibits `X` as a derived colimit.** Let `E : ι → D`
 be a family of compact objects whose shifts generate `D`, i.e. the only objects right orthogonal
@@ -685,33 +687,33 @@ public theorem isHomotopyColimit_of_forall_fac_of_forall_eventually_eq_zero
     {ι : Type*} (E : ι → D) [∀ i, IsCompactObject.{w} (E i)]
     (hE : ∀ Y : D, ((ofObj E).shiftClosure ℤ).rightOrthogonal Y → IsZero Y) {X : D} (F : ℕ ⥤ D)
     (a : ∀ n : ℕ, F.obj n ⟶ X)
-    (hacomm : ∀ n : ℕ, F.map (homOfLE (Nat.le_succ n)) ≫ a (n + 1) = a n)
+    (hacomm : ∀ n : ℕ, F.map (CategoryTheory.homOfLE (Nat.le_succ n)) ≫ a (n + 1) = a n)
     (hbase : ∀ (i : ι) (m : ℤ) (ψ : (E i)⟦m⟧ ⟶ X),
       ∃ (n : ℕ) (ρ : (E i)⟦m⟧ ⟶ F.obj n), ψ = ρ ≫ a n)
     (hdead : ∀ (n : ℕ) (i : ι) (m : ℤ) (ρ : (E i)⟦m⟧ ⟶ F.obj n), ρ ≫ a n = 0 →
-      ∃ s : ℕ, ρ ≫ F.map (homOfLE (Nat.le_add_right n s)) = 0) :
+      ∃ s : ℕ, ρ ≫ F.map (CategoryTheory.homOfLE (Nat.le_add_right n s)) = 0) :
     IsHomotopyColimit F X := by
-  obtain ⟨K, p, q, hT⟩ := distinguished_cocone_triangle (telescope F)
-  obtain ⟨b, hb⟩ : ∃ b : K ⟶ X, Limits.Sigma.desc a = p ≫ b :=
-    Triangle.yoneda_exact₂ _ hT _ (telescope_comp_desc F a hacomm)
-  have hiso : IsIso b := by
+  obtain ⟨K, p, q, hT⟩ := CategoryTheory.Pretriangulated.distinguished_cocone_triangle (telescope F)
+  obtain ⟨b, hb⟩ : ∃ b : K ⟶ X, Sigma.desc a = p ≫ b :=
+    CategoryTheory.Pretriangulated.Triangle.yoneda_exact₂ _ hT _ (telescope_comp_desc F a hacomm)
+  have hiso : CategoryTheory.IsIso b := by
     refine isIso_of_ofObj_rightOrthogonal_eq_zero E hE b (fun i m η ↦ ?_) (fun i m ζ hζ ↦ ?_)
     · obtain ⟨n, ρ, hρ⟩ := hbase i m η
-      exact ⟨ρ ≫ Limits.Sigma.ι F.obj n ≫ p, by rw [hρ, ← ι_comp_comp_eq hb n]; simp⟩
+      exact ⟨ρ ≫ Sigma.ι F.obj n ≫ p, by rw [hρ, ← ι_comp_comp_eq hb n]; simp⟩
     · have h : IsCompactObject.{w} ((E i)⟦m⟧) := isCompactObject_shift inferInstance m
       have : IsCompactObject.{w} (((E i)⟦m⟧)⟦(-1 : ℤ)⟧) := isCompactObject_shift h (-1)
       exact eq_zero_of_comp_eq_zero_of_isCompactObject hT hb _
         (fun n ρ hρ ↦ hdead n i m ρ hρ) ζ hζ
-  refine ⟨p ≫ b, (asIso b).inv ≫ q, ?_⟩
-  exact isomorphic_distinguished _ hT _ (Triangle.isoMk _ _ (Iso.refl _) (Iso.refl _)
-    (asIso b).symm (by simp [telescope]) (by simp) (by simp))
+  refine ⟨p ≫ b, (CategoryTheory.asIso b).inv ≫ q, ?_⟩
+  exact CategoryTheory.Pretriangulated.isomorphic_distinguished _ hT _ (CategoryTheory.Pretriangulated.Triangle.isoMk _ _ (CategoryTheory.Iso.refl _) (CategoryTheory.Iso.refl _)
+    (CategoryTheory.asIso b).symm (by simp [telescope]) (by simp) (by simp))
 
 end Glue
 
 section CellStructure
 
-variable {D : Type u} [Category.{v} D] [Preadditive D] [HasZeroObject D] [HasShift D ℤ]
-  [∀ n : ℤ, (shiftFunctor D n).Additive] [Pretriangulated D] [HasCoproducts.{v} D]
+variable {D : Type u} [CategoryTheory.Category.{v} D] [CategoryTheory.Preadditive D] [HasZeroObject D] [CategoryTheory.HasShift D ℤ]
+  [∀ n : ℤ, (CategoryTheory.shiftFunctor D n).Additive] [CategoryTheory.Pretriangulated D] [HasCoproducts.{v} D]
 
 /-- **Stacks 09SN**. Let `D` be a pre-triangulated category with direct sums and let `E : ι → D`
 be a family of compact objects such that `⨁ E i` generates `D`, i.e. the only objects right
@@ -725,11 +727,11 @@ public theorem exists_isHomotopyColimit_of_compactlyGenerated
     (hE : ∀ Y : D, ((ofObj E).shiftClosure ℤ).rightOrthogonal Y → IsZero Y) (X : D) :
     ∃ F : ℕ ⥤ D,
       IsHomotopyColimit F X ∧
-      (⨆ J : Type v, ((ofObj E).shiftClosure ℤ).colimitsOfShape (Discrete J)) (F.obj 0) ∧
+      (⨆ J : Type v, ((ofObj E).shiftClosure ℤ).colimitsOfShape (CategoryTheory.Discrete J)) (F.obj 0) ∧
       ∀ n : ℕ, ∃ Y : D,
-        (⨆ J : Type v, ((ofObj E).shiftClosure ℤ).colimitsOfShape (Discrete J)) Y ∧
+        (⨆ J : Type v, ((ofObj E).shiftClosure ℤ).colimitsOfShape (CategoryTheory.Discrete J)) Y ∧
         ∃ (f : Y ⟶ F.obj n) (g : F.obj (n + 1) ⟶ Y⟦(1 : ℤ)⟧),
-          Triangle.mk f (F.map (homOfLE (Nat.le_succ n))) g ∈ distTriang D := by
+          CategoryTheory.Pretriangulated.Triangle.mk f (F.map (CategoryTheory.homOfLE (Nat.le_succ n))) g ∈ distTriang D := by
   obtain ⟨F, a, hacomm, hbase, hdead, hzero, htri⟩ := exists_cellTower E X
   refine ⟨F, isHomotopyColimit_of_forall_fac_of_forall_eventually_eq_zero E hE F a hacomm
     (fun i m ψ ↦ ?_) fun n i m ρ hρ ↦ ⟨1, hdead n i m ρ hρ⟩, hzero, htri⟩
@@ -741,3 +743,4 @@ end CellStructure
 end CategoryTheory.Pretriangulated
 
 end
+end Stacks

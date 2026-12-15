@@ -43,13 +43,15 @@ most `k`, while the witnesses of a rational equivalence of `k`-cycles have δ-di
 * [Stacks Project, Tag 0EDX](https://stacks.math.columbia.edu/tag/0EDX)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory TopologicalSpace
+open _root_.CategoryTheory _root_.TopologicalSpace
 
 universe v u
 
 namespace AlgebraicGeometry.Space.PrivateChern
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] pointTopology
 
@@ -327,3 +329,4 @@ theorem eq_of_rationallyEquivalentOn_integralClosedSubspace
 end AlgebraicGeometry.Space.PrivateChern
 
 end
+end Stacks

@@ -61,9 +61,10 @@ Tag 08D0.
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits ComplexShape Opposite TopologicalSpace
-open CochainComplex CochainComplex.HomComplex
-open AlgebraicGeometry
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.ComplexShape Opposite TopologicalSpace
+open _root_.CochainComplex CochainComplex.HomComplex
+open _root_.AlgebraicGeometry
 open Stacks.LocalCohomology (associatedAbPresheaf associatedAbPresheafMap)
 
 universe v u
@@ -152,7 +153,7 @@ end CochainComplex
 
 namespace Koszul
 
-open StacksDraft.DerivedHom.Model (Complex)
+open _root_.Stacks.StacksDraft.DerivedHom.Model (Complex)
 
 variable {A : Type u} [CommRing A]
 
@@ -160,14 +161,14 @@ variable {A : Type u} [CommRing A]
 
 /-- The Koszul Hom diagram, functorial in its coefficient complex. -/
 noncomputable abbrev koszulHomDiagramFunctor {r : ℕ} (f : Fin r → A) :
-    Complex A ⥤ (ℕ ⥤ Complex A) :=
+    StacksDraft.DerivedHom.Model.Complex A ⥤ (ℕ ⥤ StacksDraft.DerivedHom.Model.Complex A) :=
   (((koszulIdealComplexSystem f).diagram ⋙
       embeddingDownNat.extendFunctor (ModuleCat.{u} A)).rightOp ⋙
     Functor.curry.obj (StacksDraft.DerivedHom.Model.homComplexFunctor A)).flip
 
 /-- The filtered colimit `colim_e Hom^•(I^•(f^{e+1}), M^•)`, functorial in `M`. -/
 noncomputable abbrev koszulHomColimitFunctor {r : ℕ} (f : Fin r → A) :
-    Complex A ⥤ Complex A :=
+    StacksDraft.DerivedHom.Model.Complex A ⥤ StacksDraft.DerivedHom.Model.Complex A :=
   koszulHomDiagramFunctor f ⋙ colim
 
 /-- The total alternating Čech complex functor on complexes of abelian presheaves. -/
@@ -182,7 +183,7 @@ noncomputable abbrev alternatingCechTotalPresheafFunctor {X : TopCat.{u}} {I : T
 
 /-- The underlying complex of abelian presheaves of the complex of associated sheaves. -/
 noncomputable abbrev associatedAbelianPresheafComplexFunctor (A : Type u) [CommRing A] :
-    Complex A ⥤
+    StacksDraft.DerivedHom.Model.Complex A ⥤
       CochainComplex (TopCat.Presheaf AddCommGrpCat.{u} (Spec (CommRingCat.of A))) ℤ := by
   letI : (AlgebraicGeometry.tilde.functor (CommRingCat.of A)).Additive :=
     AlgebraicGeometry.instAdditiveModuleCatCarrierModulesSpecFunctor
@@ -193,7 +194,7 @@ noncomputable abbrev associatedAbelianPresheafComplexFunctor (A : Type u) [CommR
 
 /-- The total alternating Čech complex of the complex of associated sheaves. -/
 noncomputable abbrev alternatingCechTotalFunctor {A : Type u} [CommRing A] {r : ℕ}
-    (f : Fin r → A) : Complex A ⥤ CochainComplex AddCommGrpCat.{u} ℤ :=
+    (f : Fin r → A) : StacksDraft.DerivedHom.Model.Complex A ⥤ CochainComplex AddCommGrpCat.{u} ℤ :=
   associatedAbelianPresheafComplexFunctor A ⋙
     alternatingCechTotalPresheafFunctor
       (X := (Spec (CommRingCat.of A)).toPresheafedSpace)
@@ -254,48 +255,48 @@ theorem koszulExtension_support {r : ℕ} (f : Fin r → A) (e : ℕ) :
 /-- All summands of the Hom bicomplex of the extended Koszul complex outside
 `Finset.Icc 0 r` vanish, for every coefficient complex and in every degree. -/
 theorem hasVanishingSummands_koszulExtension {r : ℕ} (f : Fin r → A) (e : ℕ)
-    (M : Complex A) (n : ℤ) :
-    HomBicomplex.HasVanishingSummands
+    (M : StacksDraft.DerivedHom.Model.Complex A) (n : ℤ) :
+    CochainComplex.HomBicomplex.HasVanishingSummands
       ((embeddingDownNat.extendFunctor (ModuleCat.{u} A)).obj
         (koszulIdealComplexPower f e)) M (Finset.Icc (0 : ℤ) r) n :=
-  HomBicomplex.hasVanishingSummands_of_isZero_left _ M (koszulExtension_support f e) n
+  CochainComplex.HomBicomplex.hasVanishingSummands_of_isZero_left _ M (koszulExtension_support f e) n
 
 /-- The comparison morphism from the total Hom bicomplex into the complex of abelian groups
 underlying the `A`-linear Hom complex. The two targets are the same complex; naming the
 `A`-linear one keeps the comparison in the shape the Koszul Hom diagram uses. -/
-noncomputable def totalToHomComplexForget (K M : Complex A) :
-    (homBicomplex K M).total (up ℤ) ⟶
+noncomputable def totalToHomComplexForget (K M : StacksDraft.DerivedHom.Model.Complex A) :
+    (CochainComplex.homBicomplex K M).total (up ℤ) ⟶
       ((forget₂ (ModuleCat.{u} A) AddCommGrpCat.{u}).mapHomologicalComplex (up ℤ)).obj
-        (HomComplexR A K M) :=
-  HomBicomplex.totalToHomComplex K M
+        (CochainComplex.HomComplexR A K M) :=
+  CochainComplex.HomBicomplex.totalToHomComplex K M
 
 /-- The `(p, q)` summand of the comparison, in the same spelling. -/
-noncomputable def summandToForget (K M : Complex A) (p q n : ℤ) :
-    ((homBicomplex K M).X p).X q ⟶
+noncomputable def summandToForget (K M : StacksDraft.DerivedHom.Model.Complex A) (p q n : ℤ) :
+    ((CochainComplex.homBicomplex K M).X p).X q ⟶
       (((forget₂ (ModuleCat.{u} A) AddCommGrpCat.{u}).mapHomologicalComplex (up ℤ)).obj
-        (HomComplexR A K M)).X n :=
-  HomBicomplex.summandTo K M p q n
+        (CochainComplex.HomComplexR A K M)).X n :=
+  CochainComplex.HomBicomplex.summandTo K M p q n
 
 /-- On the `(p, q)` summand, `totalToHomComplexForget` restricts to `summandToForget`. -/
-theorem ιTotal_totalToHomComplexForget (K M : Complex A) (p q n : ℤ)
+theorem ιTotal_totalToHomComplexForget (K M : StacksDraft.DerivedHom.Model.Complex A) (p q n : ℤ)
     (hpq : (up ℤ).π (up ℤ) (up ℤ) (p, q) = n) :
-    (homBicomplex K M).ιTotal (up ℤ) p q n hpq ≫ (totalToHomComplexForget K M).f n =
+    (CochainComplex.homBicomplex K M).ιTotal (up ℤ) p q n hpq ≫ (totalToHomComplexForget K M).f n =
       summandToForget K M p q n :=
-  HomBicomplex.ιTotal_totalToHomComplexX K M p q n hpq
+  CochainComplex.HomBicomplex.ιTotal_totalToHomComplexX K M p q n hpq
 
 /-- The total complex of the Hom bicomplex of the extended Koszul complex is its Hom
 complex. -/
-noncomputable def koszulHomTotalIso {r : ℕ} (f : Fin r → A) (e : ℕ) (M : Complex A) :
-    (homBicomplex ((embeddingDownNat.extendFunctor (ModuleCat.{u} A)).obj
+noncomputable def koszulHomTotalIso {r : ℕ} (f : Fin r → A) (e : ℕ) (M : StacksDraft.DerivedHom.Model.Complex A) :
+    (CochainComplex.homBicomplex ((embeddingDownNat.extendFunctor (ModuleCat.{u} A)).obj
         (koszulIdealComplexPower f e)) M).total (up ℤ) ≅
       ((forget₂ (ModuleCat.{u} A) AddCommGrpCat.{u}).mapHomologicalComplex (up ℤ)).obj
-        (HomComplexR A ((embeddingDownNat.extendFunctor (ModuleCat.{u} A)).obj
+        (CochainComplex.HomComplexR A ((embeddingDownNat.extendFunctor (ModuleCat.{u} A)).obj
           (koszulIdealComplexPower f e)) M) :=
-  HomBicomplex.totalIsoHomComplexOfSupport _ M (Finset.Icc (0 : ℤ) r)
+  CochainComplex.HomBicomplex.totalIsoHomComplexOfSupport _ M (Finset.Icc (0 : ℤ) r)
     (hasVanishingSummands_koszulExtension f e M)
 
 /-- The forward map of `koszulHomTotalIso` is `totalToHomComplexForget`. -/
-theorem koszulHomTotalIso_hom {r : ℕ} (f : Fin r → A) (e : ℕ) (M : Complex A) :
+theorem koszulHomTotalIso_hom {r : ℕ} (f : Fin r → A) (e : ℕ) (M : StacksDraft.DerivedHom.Model.Complex A) :
     (koszulHomTotalIso f e M).hom =
       totalToHomComplexForget ((embeddingDownNat.extendFunctor (ModuleCat.{u} A)).obj
         (koszulIdealComplexPower f e)) M :=
@@ -305,8 +306,8 @@ theorem koszulHomTotalIso_hom {r : ℕ} (f : Fin r → A) (e : ℕ) (M : Complex
 variables: on the bicomplex side the maps are `homBicomplexMap`, and on the Hom complex side
 pre- and postcomposition. -/
 theorem total_map_homBicomplexMap_comp_totalToHomComplex
-    {K K' M M' : Complex A} (k : K' ⟶ K) (m : M ⟶ M') :
-    HomologicalComplex₂.total.map (homBicomplexMap k m) (up ℤ) ≫
+    {K K' M M' : StacksDraft.DerivedHom.Model.Complex A} (k : K' ⟶ K) (m : M ⟶ M') :
+    HomologicalComplex₂.total.map (CochainComplex.homBicomplexMap k m) (up ℤ) ≫
       totalToHomComplexForget K' M' =
     totalToHomComplexForget K M ≫
       ((forget₂ (ModuleCat.{u} A) AddCommGrpCat.{u}).mapHomologicalComplex (up ℤ)).map
@@ -322,8 +323,8 @@ theorem total_map_homBicomplexMap_comp_totalToHomComplex
   apply AddCommGrpCat.hom_ext
   ext t : 1
   change (K.X (-p) ⟶ M.X q) at t
-  change HomBicomplex.sign p q • Cochain.single (k.f (-p) ≫ t ≫ m.f q) n =
-    ((Cochain.ofHom k).comp (HomBicomplex.sign p q • Cochain.single t n) (zero_add n)).comp
+  change CochainComplex.HomBicomplex.sign p q • Cochain.single (k.f (-p) ≫ t ≫ m.f q) n =
+    ((Cochain.ofHom k).comp (CochainComplex.HomBicomplex.sign p q • Cochain.single t n) (zero_add n)).comp
       (Cochain.ofHom m) (add_zero n)
   rw [Cochain.comp_units_smul, Cochain.units_smul_comp]
   congr 1
@@ -344,14 +345,14 @@ theorem total_map_homBicomplexMap_comp_totalToHomComplex
 
 /-- The diagram of Hom bicomplexes of the extended truncated Koszul complexes. -/
 noncomputable abbrev koszulHomBicomplexDiagramFunctor {r : ℕ} (f : Fin r → A) :
-    Complex A ⥤ (ℕ ⥤ HomologicalComplex₂ AddCommGrpCat.{u} (up ℤ) (up ℤ)) :=
+    StacksDraft.DerivedHom.Model.Complex A ⥤ (ℕ ⥤ HomologicalComplex₂ AddCommGrpCat.{u} (up ℤ) (up ℤ)) :=
   (((koszulIdealComplexSystem f).diagram ⋙
       embeddingDownNat.extendFunctor (ModuleCat.{u} A)).rightOp ⋙
-    Functor.curry.obj (homBicomplexFunctor (ModuleCat.{u} A))).flip
+    Functor.curry.obj (CochainComplex.homBicomplexFunctor (ModuleCat.{u} A))).flip
 
 /-- Degreewise, the total complex of the Hom bicomplex of a stage is the Hom complex of that
 stage. -/
-noncomputable def koszulHomTotalDiagramIso {r : ℕ} (f : Fin r → A) (M : Complex A) :
+noncomputable def koszulHomTotalDiagramIso {r : ℕ} (f : Fin r → A) (M : StacksDraft.DerivedHom.Model.Complex A) :
     (koszulHomBicomplexDiagramFunctor f).obj M ⋙
         HomologicalComplex₂.totalFunctor AddCommGrpCat.{u} (up ℤ) (up ℤ) (up ℤ) ≅
       (koszulHomDiagramFunctor f).obj M ⋙
@@ -392,7 +393,7 @@ noncomputable def koszulHomColimitIsoBicomplexTotal {r : ℕ} (f : Fin r → A) 
 /-! ### The rows of the Hom bicomplex diagram -/
 
 /-- The cochain complex `p ↦ Hom(K⁻ᵖ, M)` of a single coefficient module. -/
-noncomputable def homModuleComplex (K : Complex A) (M : ModuleCat.{u} A) :
+noncomputable def homModuleComplex (K : StacksDraft.DerivedHom.Model.Complex A) (M : ModuleCat.{u} A) :
     CochainComplex AddCommGrpCat.{u} ℤ where
   X p := AddCommGrpCat.of (K.X (-p) ⟶ M)
   d p p' := AddCommGrpCat.ofHom
@@ -488,7 +489,7 @@ noncomputable def homModuleExtensionIso (K : ChainComplex (ModuleCat.{u} A) ℕ)
   exact asIso ψ
 
 /-- Functoriality of `Hom(K⁻ᵖ, M)` in the source complex and the coefficient module. -/
-noncomputable def homModuleMap {K K' : Complex A} {M M' : ModuleCat.{u} A}
+noncomputable def homModuleMap {K K' : StacksDraft.DerivedHom.Model.Complex A} {M M' : ModuleCat.{u} A}
     (k : K' ⟶ K) (m : M ⟶ M') : homModuleComplex K M ⟶ homModuleComplex K' M' where
   f p := AddCommGrpCat.ofHom
     { toFun := fun t ↦ k.f (-p) ≫ t ≫ m
@@ -797,7 +798,7 @@ noncomputable def moduleCechTotalIsoAlternatingCechTotal {r : ℕ} (f : Fin r �
 
 /-- The `q`-th row of the diagram of Hom bicomplexes is the direct system of contragredient
 Koszul complexes of `M^q`, extended to `ℤ`. -/
-noncomputable def koszulHomRowDiagramIso {r : ℕ} (f : Fin r → A) (M : Complex A) (q : ℤ) :
+noncomputable def koszulHomRowDiagramIso {r : ℕ} (f : Fin r → A) (M : StacksDraft.DerivedHom.Model.Complex A) (q : ℤ) :
     (koszulHomBicomplexDiagramFunctor f).obj M ⋙
         HomologicalComplex₂.flipFunctor AddCommGrpCat.{u} (up ℤ) (up ℤ) ⋙
         HomologicalComplex.eval (CochainComplex AddCommGrpCat.{u} ℤ) (up ℤ) q ≅
@@ -821,7 +822,7 @@ noncomputable abbrev moduleKoszulHomBicomplexFunctor {r : ℕ} (f : Fin r → A)
 
 /-- The leg at stage `e` of the cocone exhibiting the bicomplex of degreewise colimits. -/
 noncomputable def koszulHomBicomplexCoconeLeg {r : ℕ} (f : Fin r → A)
-    (M : Complex A) (e : ℕ) :
+    (M : StacksDraft.DerivedHom.Model.Complex A) (e : ℕ) :
     (((koszulHomBicomplexDiagramFunctor f).obj M).obj e).flip ⟶
       (moduleKoszulHomBicomplexFunctor f).obj M where
   f q := (homModuleExtensionDiagramIso f e (M.X q)).hom ≫
@@ -836,7 +837,7 @@ noncomputable def koszulHomBicomplexCoconeLeg {r : ℕ} (f : Fin r → A)
 
 /-- The cocone exhibiting the bicomplex of degreewise colimits as the colimit of the diagram
 of Hom bicomplexes. -/
-noncomputable def koszulHomBicomplexCocone {r : ℕ} (f : Fin r → A) (M : Complex A) :
+noncomputable def koszulHomBicomplexCocone {r : ℕ} (f : Fin r → A) (M : StacksDraft.DerivedHom.Model.Complex A) :
     Cocone ((koszulHomBicomplexDiagramFunctor f).obj M ⋙
       HomologicalComplex₂.flipFunctor AddCommGrpCat.{u} (up ℤ) (up ℤ)) where
   pt := (moduleKoszulHomBicomplexFunctor f).obj M
@@ -858,7 +859,7 @@ noncomputable def koszulHomBicomplexCocone {r : ℕ} (f : Fin r → A) (M : Comp
       ← HomologicalComplex.extendMap_comp, colimit.w])
 
 /-- That cocone is a colimit: the colimit of the Hom bicomplexes is computed row by row. -/
-noncomputable def koszulHomBicomplexCoconeIsColimit {r : ℕ} (f : Fin r → A) (M : Complex A) :
+noncomputable def koszulHomBicomplexCoconeIsColimit {r : ℕ} (f : Fin r → A) (M : StacksDraft.DerivedHom.Model.Complex A) :
     IsColimit (koszulHomBicomplexCocone f M) := by
   apply HomologicalComplex.isColimitOfEval
   intro q
@@ -869,7 +870,7 @@ noncomputable def koszulHomBicomplexCoconeIsColimit {r : ℕ} (f : Fin r → A) 
 
 /-- The legs of that cocone are natural in the coefficient complex. -/
 theorem koszulHomBicomplexCoconeLeg_naturality {r : ℕ} (f : Fin r → A)
-    {M N : Complex A} (g : M ⟶ N) (e : ℕ) :
+    {M N : StacksDraft.DerivedHom.Model.Complex A} (g : M ⟶ N) (e : ℕ) :
     (HomologicalComplex₂.flipFunctor AddCommGrpCat.{u} (up ℤ) (up ℤ)).map
         (((koszulHomBicomplexDiagramFunctor f).map g).app e) ≫
       koszulHomBicomplexCoconeLeg f N e =
@@ -935,3 +936,4 @@ noncomputable def koszulHomColimitIsoAlternatingCechTotal
     moduleKoszulHomTotalIso f ≪≫ moduleCechTotalIsoAlternatingCechTotal f
 
 end Koszul
+end Stacks

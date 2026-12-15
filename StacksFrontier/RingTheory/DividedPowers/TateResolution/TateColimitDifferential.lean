@@ -77,9 +77,11 @@ decomposition into homogeneous pieces.
 * [Stacks Project, Tag 09PK](https://stacks.math.columbia.edu/tag/09PK)
 -/
 
+namespace Stacks
 @[expose] public section
 
 namespace DividedPowers.TateResolution
+open scoped _root_.DividedPowers
 
 universe u v
 
@@ -271,3 +273,4 @@ end Tower
 end DividedPowers.TateResolution
 
 end
+end Stacks

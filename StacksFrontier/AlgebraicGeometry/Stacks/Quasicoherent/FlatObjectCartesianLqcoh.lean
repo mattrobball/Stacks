@@ -28,16 +28,18 @@ arrows between flat objects.
 * [Stacks Project, Tag 0788](https://stacks.math.columbia.edu/tag/0788)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 universe u w
 
 variable (B : BigFppfSite.{u}) (E : BigEtaleSite.{u}) (h : E.cutoff = B.cutoff)
-  (S : Scheme.{u}) (hS : B.Contains S) (𝒳 : AlgebraicStacks.{u, w} B S hS)
+  (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S) (𝒳 : AlgebraicStacks.{u, w} B S hS)
 
 attribute [local instance] FlatFppf.isContinuous_inclusion' FlatFppf.isCocontinuous_inclusion'
 
@@ -49,8 +51,8 @@ isomorphism. -/
 theorem FlatFppf.isIso_restrictionBaseChange_modulePullback_of_lqcohSheafFbc
     (M : fppfModules B S hS 𝒳) (hM : lqcohSheafFbcFppfModules.{u, w, u} B E h S hS 𝒳 M)
     ⦃y y' : FlatFppf B S hS 𝒳⦄ (f : y ⟶ y')
-    (hy : IsAffine ((𝒳.val.val.p ⋙ BigFppfOver.toScheme B S hS).obj y.obj))
-    (hy' : IsAffine ((𝒳.val.val.p ⋙ BigFppfOver.toScheme B S hS).obj y'.obj)) :
+    (hy : AlgebraicGeometry.IsAffine ((𝒳.val.val.p ⋙ BigFppfOver.toScheme B S hS).obj y.obj))
+    (hy' : AlgebraicGeometry.IsAffine ((𝒳.val.val.p ⋙ BigFppfOver.toScheme B S hS).obj y'.obj)) :
     IsIso (Stacks.PresheafOfModules.restrictionBaseChange
       (R := (subsiteStructureSheaf B S hS 𝒳.val.val.p 𝒳.val.isFiberedInGroupoids B.topology
         le_rfl (FlatFppf.objectProperty B S hS 𝒳)).obj)
@@ -61,3 +63,4 @@ theorem FlatFppf.isIso_restrictionBaseChange_modulePullback_of_lqcohSheafFbc
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

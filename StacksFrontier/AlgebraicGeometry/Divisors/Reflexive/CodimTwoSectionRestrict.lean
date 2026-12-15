@@ -52,17 +52,19 @@ hypothesis of the section of the source this serves.
 * [Stacks Project, Tag 0EBN](https://stacks.math.columbia.edu/tag/0EBN)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory Order TopologicalSpace
+open _root_.CategoryTheory Order _root_.TopologicalSpace
 open Stacks.AlgebraicGeometry.PushforwardRegularity (resF bijective_resF_inf_of_isIso_unit)
 open Stacks.AlgebraicGeometry.ReflexiveModules (IsReflexive unitModule isReflexive_unit)
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
-variable {X : Scheme.{u}} [IsLocallyNoetherian X] [IsNormal X] (V : X.Opens)
+variable {X : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsLocallyNoetherian X] [IsNormal X] (V : X.Opens)
 
 /-- **Restriction to an open whose complement has codimension at least two is bijective on the
 sections of a coherent reflexive module**, over every open `W` of a locally Noetherian normal
@@ -78,8 +80,8 @@ of sections. -/
   sga "3 X 8.4" "extension of sections",
   sga "7 VIII 7.4" "more general"]
 public theorem bijective_resF_inf_of_two_le_codimension
-    (hV : ∀ x : X, x ∉ V → (2 : ℕ∞) ≤ codimension (IrreducibleCloseds.closureSingleton x))
-    (F : X.Modules) [_root_.SheafOfModules.IsCoherent F] (hF : IsReflexive F) (W : X.Opens) :
+    (hV : ∀ x : X, x ∉ V → (2 : ℕ∞) ≤ codimension (TopologicalSpace.IrreducibleCloseds.closureSingleton x))
+    (F : X.Modules) [Root.SheafOfModules.IsCoherent F] (hF : IsReflexive F) (W : X.Opens) :
     Function.Bijective fun ξ : Γ(F, W) => resF F (inf_le_right : V ⊓ W ≤ W) ξ :=
   bijective_resF_inf_of_isIso_unit V F
     (Stacks.FundamentalGroup.DepthCoherence.isIso_unit_of_isReflexive V F hF
@@ -91,14 +93,15 @@ locally Noetherian normal scheme whose complement has codimension at least two. 
 sheaf is coherent on a locally Noetherian scheme and reflexive on any scheme, so neither
 hypothesis has to be supplied. -/
 public theorem bijective_resF_inf_unit_of_two_le_codimension
-    (hV : ∀ x : X, x ∉ V → (2 : ℕ∞) ≤ codimension (IrreducibleCloseds.closureSingleton x))
+    (hV : ∀ x : X, x ∉ V → (2 : ℕ∞) ≤ codimension (TopologicalSpace.IrreducibleCloseds.closureSingleton x))
     (W : X.Opens) :
     Function.Bijective fun ξ : Γ(unitModule X, W) =>
       resF (unitModule X) (inf_le_right : V ⊓ W ≤ W) ξ :=
-  have : _root_.SheafOfModules.IsCoherent (unitModule X) :=
+  have : Root.SheafOfModules.IsCoherent (unitModule X) :=
     Stacks.AlgebraicGeometry.CoherentOfFiniteType.isCoherent_unit
   bijective_resF_inf_of_two_le_codimension V hV (unitModule X) (isReflexive_unit X) W
 
 end AlgebraicGeometry
 
 end
+end Stacks

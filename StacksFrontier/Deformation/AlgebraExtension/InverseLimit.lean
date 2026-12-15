@@ -37,13 +37,15 @@ sections, and the kernel of a limit of maps is the limit of the kernels.
 * [Stacks Project, Tag 0D3X](https://stacks.math.columbia.edu/tag/0D3X)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory CategoryTheory.Limits Opposite
 
 universe u v w
 
 namespace CategoryTheory.Functor
+open scoped _root_.CategoryTheory.Functor
 
 /-- **A family over `ℕᵒᵖ` compatible with the successor transitions is a section.** For a functor
 `G : ℕᵒᵖ ⥤ Type _` and `x n ∈ G(n)` with `G(n + 1 ⟶ n)(x (n + 1)) = x n`, every transition
@@ -193,7 +195,7 @@ def ringSection (x : ∀ n : ℕ, (F.obj (op n)).obj.obj U)
     (hx : ∀ n : ℕ, (F.map (homOfLE (Nat.le_succ n)).op).hom.app U (x (n + 1)) = x n) :
     (limit F).obj.obj U :=
   (Types.isLimitEquivSections (ringIsLimit F U)).symm
-    (Functor.sectionOfMapSucc (G := ((F ⋙ sheafToPresheaf J CommRingCat.{u}) ⋙
+    (CategoryTheory.Functor.sectionOfMapSucc (G := ((F ⋙ sheafToPresheaf J CommRingCat.{u}) ⋙
       (evaluation _ CommRingCat.{u}).obj U) ⋙ forget CommRingCat.{u}) x hx)
 
 omit [J.HasSheafCompose (forget₂ CommRingCat.{u} RingCat.{u})] in
@@ -217,7 +219,7 @@ def idealSection (m : ∀ n : ℕ, (M n).val.obj U)
       (transition_reduction F ρ P e he n) (m (n + 1)) = m n) :
     (limit (idealSystem F ρ P e he)).val.obj U :=
   (Types.isLimitEquivSections (idealIsLimit F ρ P e he U)).symm
-    (Functor.sectionOfMapSucc (G := (idealSystem F ρ P e he ⋙ SheafOfModules.evaluation _ U) ⋙
+    (CategoryTheory.Functor.sectionOfMapSucc (G := (idealSystem F ρ P e he ⋙ SheafOfModules.evaluation _ U) ⋙
       CategoryTheory.forget (ModuleCat.{u} _)) m fun n => by
         change ((idealSystem F ρ P e he).map (homOfLE (Nat.le_succ n)).op).val.app U _ = _
         rw [idealSystem_map_succ]
@@ -368,3 +370,4 @@ theorem kernelUniversal (y : (limit F).obj.obj U) (hy : (reduction F ρ).hom.app
 end Deformation.AlgebraExtension.InverseLimit
 
 end
+end Stacks

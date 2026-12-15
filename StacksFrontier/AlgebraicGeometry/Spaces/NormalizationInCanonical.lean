@@ -62,15 +62,17 @@ file restates.
 * [Stacks Project, Tag 03M9](https://stacks.math.columbia.edu/tag/03M9)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **The normalization of `X` in `Y` is a relative normalization**, in the sense of the
 characterization of Stacks 0823, for a morphism `f : Y ⟶ X` of algebraic spaces whose direct
@@ -102,3 +104,4 @@ theorem isRelativeNormalization_canonicalToNormalizationIn
 end AlgebraicGeometry.Space
 
 end
+end Stacks

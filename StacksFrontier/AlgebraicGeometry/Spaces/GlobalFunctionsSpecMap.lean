@@ -34,19 +34,21 @@ enters.
 * [Stacks Project, Tag 05Z1](https://stacks.math.columbia.edu/tag/05Z1)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory Opposite
+open _root_.CategoryTheory Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 /-! ### Values of global functions on arbitrary scheme charts -/
 
 section Chart
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     (X : AlgebraicSpaces B S hS)
 
 /-- The scheme chart of a presheaf on the big fppf site attached to a section `x ∈ X(W)`. -/
@@ -69,7 +71,7 @@ def globalFunctionsChartEval (W : BigFppfOver B S hS) (x : X.obj.obj (op W)) :
 pulling back the value at `x ∈ X(W)` along `g : W' ⟶ W` gives the value at `X(g)(x)`. -/
 theorem globalFunctionsChartEval_map {W W' : BigFppfOver B S hS} (g : W' ⟶ W)
     (x : X.obj.obj (op W)) (s : globalFunctions B S hS X.obj) :
-    (Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map g).op).hom
+    (AlgebraicGeometry.Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map g).op).hom
         (globalFunctionsChartEval B S hS X W x s) =
       globalFunctionsChartEval B S hS X W' (X.obj.map g.op x) s := by
   let h : sectionChart B S hS W' (X.obj.map g.op x) ⟶ sectionChart B S hS W x :=
@@ -91,7 +93,7 @@ theorem globalFunctionsChartEval_chart (U : SmallEtale B S hS X.obj)
   have hf := ((globalFunctionsChartEquiv B S hS X).val s).property f.op
   refine Eq.trans ?_ (h.trans rfl)
   refine Eq.trans ?_ hf
-  change _ = (Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map (𝟙 _)).op).hom _
+  change _ = (AlgebraicGeometry.Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map (𝟙 _)).op).hom _
   rfl
 
 end Chart
@@ -100,90 +102,90 @@ end Chart
 
 section Base
 
-variable (R : Type u) [CommRing R] (B : BigFppfSite.{u}) (hR : B.Contains (Spec (.of R)))
-    (X : AlgebraicSpaces B (Spec (.of R)) hR)
+variable (R : Type u) [CommRing R] (B : BigFppfSite.{u}) (hR : B.Contains (AlgebraicGeometry.Spec (.of R)))
+    (X : AlgebraicSpaces B (AlgebraicGeometry.Spec (.of R)) hR)
 
 /-- **The value of a constant at a scheme chart is its pullback along the structure morphism of
 the chart.**  The family of these pullbacks is
 `AlgebraicGeometry.Space.baseToChartFunctions`;  it restricts on the étale charts to
 `AlgebraicGeometry.Space.baseToGlobalFunctions`, and restriction to the étale charts is
 injective on an algebraic space. -/
-theorem globalFunctionsChartEval_baseToGlobalFunctions (W : BigFppfOver B (Spec (.of R)) hR)
+theorem globalFunctionsChartEval_baseToGlobalFunctions (W : BigFppfOver B (AlgebraicGeometry.Spec (.of R)) hR)
     (x : X.obj.obj (op W)) (a : R) :
-    globalFunctionsChartEval B (Spec (.of R)) hR X W x (baseToGlobalFunctions R B hR X.obj a) =
-      ((Scheme.ΓSpecIso (.of R)).inv ≫ Scheme.Γ.map (B.inclusion.map W.hom).op).hom a := by
-  have hc : (globalFunctionsChartEquiv B (Spec (.of R)) hR X).val
+    globalFunctionsChartEval B (AlgebraicGeometry.Spec (.of R)) hR X W x (baseToGlobalFunctions R B hR X.obj a) =
+      ((AlgebraicGeometry.Scheme.ΓSpecIso (.of R)).inv ≫ AlgebraicGeometry.Scheme.Γ.map (B.inclusion.map W.hom).op).hom a := by
+  have hc : (globalFunctionsChartEquiv B (AlgebraicGeometry.Spec (.of R)) hR X).val
       (baseToGlobalFunctions R B hR X.obj a) = baseToChartFunctions R B hR X.obj a := by
-    apply chartFunctionsToSmall_injective B (Spec (.of R)) hR X.obj X.property
-    rw [(globalFunctionsChartEquiv B (Spec (.of R)) hR X).property,
+    apply chartFunctionsToSmall_injective B (AlgebraicGeometry.Spec (.of R)) hR X.obj X.property
+    rw [(globalFunctionsChartEquiv B (AlgebraicGeometry.Spec (.of R)) hR X).property,
       chartFunctionsToSmall_baseToChartFunctions]
-  change ((globalFunctionsChartEquiv B (Spec (.of R)) hR X).val
+  change ((globalFunctionsChartEquiv B (AlgebraicGeometry.Spec (.of R)) hR X).val
     (baseToGlobalFunctions R B hR X.obj a)).val _ = _
   rw [hc]
   rfl
 
 /-! ### The morphism to the spectrum of an algebra -/
 
-variable (A : Type u) [CommRing A] [Algebra R A] (hA : B.Contains (Spec (.of A)))
+variable (A : Type u) [CommRing A] [Algebra R A] (hA : B.Contains (AlgebraicGeometry.Spec (.of A)))
 
 /-- The spectrum of an `R`-algebra whose spectrum lies in the chosen big fppf site, as an object
 of that site over `Spec R` through the structure morphism of the algebra. -/
-def specSiteObject : BigFppfOver B (Spec (.of R)) hR :=
-  Over.mk (ObjectProperty.homMk (Spec.map (CommRingCat.ofHom (algebraMap R A))) :
+def specSiteObject : BigFppfOver B (AlgebraicGeometry.Spec (.of R)) hR :=
+  Over.mk (ObjectProperty.homMk (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap R A))) :
     B.obj hA ⟶ B.obj hR)
 
 /-- The underlying scheme of `AlgebraicGeometry.Space.specSiteObject`, which is `Spec A`, is
 affine. -/
 instance isAffine_specSiteObject :
-    IsAffine ((BigFppfOver.toScheme B (Spec (.of R)) hR).obj (specSiteObject R B hR A hA)) :=
-  isAffine_Spec (CommRingCat.of A)
+    AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B (AlgebraicGeometry.Spec (.of R)) hR).obj (specSiteObject R B hR A hA)) :=
+  AlgebraicGeometry.isAffine_Spec (CommRingCat.of A)
 
-variable (φ : A →ₐ[R] globalFunctions B (Spec (.of R)) hR X.obj)
+variable (φ : A →ₐ[R] globalFunctions B (AlgebraicGeometry.Spec (.of R)) hR X.obj)
 
 /-- The morphism of schemes `W ⟶ Spec A` attached to a scheme chart `x ∈ X(W)`:  the morphism of
 the ring homomorphism `A ⟶ Γ(X, 𝒪_X) ⟶ Γ(W, 𝒪_W)`. -/
-def toSpecOfAlgHomChart (W : BigFppfOver B (Spec (.of R)) hR) (x : X.obj.obj (op W)) :
-    (BigFppfOver.toScheme B (Spec (.of R)) hR).obj W ⟶ Spec (.of A) :=
-  ((BigFppfOver.toScheme B (Spec (.of R)) hR).obj W).toSpecΓ ≫
-    Spec.map (CommRingCat.ofHom
-      ((globalFunctionsChartEval B (Spec (.of R)) hR X W x).comp φ.toRingHom))
+def toSpecOfAlgHomChart (W : BigFppfOver B (AlgebraicGeometry.Spec (.of R)) hR) (x : X.obj.obj (op W)) :
+    (BigFppfOver.toScheme B (AlgebraicGeometry.Spec (.of R)) hR).obj W ⟶ AlgebraicGeometry.Spec (.of A) :=
+  ((BigFppfOver.toScheme B (AlgebraicGeometry.Spec (.of R)) hR).obj W).toSpecΓ ≫
+    AlgebraicGeometry.Spec.map (CommRingCat.ofHom
+      ((globalFunctionsChartEval B (AlgebraicGeometry.Spec (.of R)) hR X W x).comp φ.toRingHom))
 
 /-- The chart morphism of `AlgebraicGeometry.Space.toSpecOfAlgHomChart` is a morphism over
 `Spec R`, because `φ` is `R`-linear and constants have the expected values on charts. -/
-theorem toSpecOfAlgHomChart_comp (W : BigFppfOver B (Spec (.of R)) hR)
+theorem toSpecOfAlgHomChart_comp (W : BigFppfOver B (AlgebraicGeometry.Spec (.of R)) hR)
     (x : X.obj.obj (op W)) :
-    toSpecOfAlgHomChart R B hR X A φ W x ≫ Spec.map (CommRingCat.ofHom (algebraMap R A)) =
+    toSpecOfAlgHomChart R B hR X A φ W x ≫ AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap R A)) =
       B.inclusion.map W.hom := by
   have hring : CommRingCat.ofHom (algebraMap R A) ≫ CommRingCat.ofHom
-      ((globalFunctionsChartEval B (Spec (.of R)) hR X W x).comp φ.toRingHom) =
-      (Scheme.ΓSpecIso (.of R)).inv ≫ (B.inclusion.map W.hom).appTop := by
+      ((globalFunctionsChartEval B (AlgebraicGeometry.Spec (.of R)) hR X W x).comp φ.toRingHom) =
+      (AlgebraicGeometry.Scheme.ΓSpecIso (.of R)).inv ≫ (B.inclusion.map W.hom).appTop := by
     ext a
-    change globalFunctionsChartEval B (Spec (.of R)) hR X W x (φ (algebraMap R A a)) = _
+    change globalFunctionsChartEval B (AlgebraicGeometry.Spec (.of R)) hR X W x (φ (algebraMap R A a)) = _
     rw [φ.commutes, algebraMap_globalFunctions,
       globalFunctionsChartEval_baseToGlobalFunctions]
     rfl
-  rw [toSpecOfAlgHomChart, Category.assoc, ← Spec.map_comp, hring, Spec.map_comp,
-    ← Category.assoc, ← Scheme.toSpecΓ_naturality, Category.assoc]
-  change _ ≫ (Spec (.of R)).toSpecΓ ≫ _ = _
-  rw [toSpecΓ_SpecMap_ΓSpecIso_inv, Category.comp_id]
+  rw [toSpecOfAlgHomChart, Category.assoc, ← AlgebraicGeometry.Spec.map_comp, hring, AlgebraicGeometry.Spec.map_comp,
+    ← Category.assoc, ← AlgebraicGeometry.Scheme.toSpecΓ_naturality, Category.assoc]
+  change _ ≫ (AlgebraicGeometry.Spec (.of R)).toSpecΓ ≫ _ = _
+  rw [AlgebraicGeometry.toSpecΓ_SpecMap_ΓSpecIso_inv, Category.comp_id]
 
 /-- The chart morphisms of `AlgebraicGeometry.Space.toSpecOfAlgHomChart` are compatible with
 morphisms of the site. -/
-theorem toSpecOfAlgHomChart_naturality {W W' : BigFppfOver B (Spec (.of R)) hR} (g : W' ⟶ W)
+theorem toSpecOfAlgHomChart_naturality {W W' : BigFppfOver B (AlgebraicGeometry.Spec (.of R)) hR} (g : W' ⟶ W)
     (x : X.obj.obj (op W)) :
-    (BigFppfOver.toScheme B (Spec (.of R)) hR).map g ≫ toSpecOfAlgHomChart R B hR X A φ W x =
+    (BigFppfOver.toScheme B (AlgebraicGeometry.Spec (.of R)) hR).map g ≫ toSpecOfAlgHomChart R B hR X A φ W x =
       toSpecOfAlgHomChart R B hR X A φ W' (X.obj.map g.op x) := by
-  rw [toSpecOfAlgHomChart, ← Category.assoc, Scheme.toSpecΓ_naturality, Category.assoc,
-    ← Spec.map_comp, toSpecOfAlgHomChart]
+  rw [toSpecOfAlgHomChart, ← Category.assoc, AlgebraicGeometry.Scheme.toSpecΓ_naturality, Category.assoc,
+    ← AlgebraicGeometry.Spec.map_comp, toSpecOfAlgHomChart]
   congr 2
   ext s
-  exact globalFunctionsChartEval_map B (Spec (.of R)) hR X g x (φ s)
+  exact globalFunctionsChartEval_map B (AlgebraicGeometry.Spec (.of R)) hR X g x (φ s)
 
 /-- The morphism of the site `W ⟶ Spec A` over `Spec R` attached to a scheme chart. -/
-def toSpecOfAlgHomApp (W : BigFppfOver B (Spec (.of R)) hR) (x : X.obj.obj (op W)) :
+def toSpecOfAlgHomApp (W : BigFppfOver B (AlgebraicGeometry.Spec (.of R)) hR) (x : X.obj.obj (op W)) :
     W ⟶ specSiteObject R B hR A hA :=
-  let g : (BigFppfOver.toScheme B (Spec (.of R)) hR).obj W ⟶
-      (BigFppfOver.toScheme B (Spec (.of R)) hR).obj (specSiteObject R B hR A hA) :=
+  let g : (BigFppfOver.toScheme B (AlgebraicGeometry.Spec (.of R)) hR).obj W ⟶
+      (BigFppfOver.toScheme B (AlgebraicGeometry.Spec (.of R)) hR).obj (specSiteObject R B hR A hA) :=
     toSpecOfAlgHomChart R B hR X A φ W x
   Over.homMk (B.inclusion.preimage g)
     (B.inclusion.map_injective (by
@@ -192,9 +194,9 @@ def toSpecOfAlgHomApp (W : BigFppfOver B (Spec (.of R)) hR) (x : X.obj.obj (op W
 
 /-- The morphism of schemes underlying `AlgebraicGeometry.Space.toSpecOfAlgHomApp` is
 `AlgebraicGeometry.Space.toSpecOfAlgHomChart`. -/
-theorem toScheme_map_toSpecOfAlgHomApp (W : BigFppfOver B (Spec (.of R)) hR)
+theorem toScheme_map_toSpecOfAlgHomApp (W : BigFppfOver B (AlgebraicGeometry.Spec (.of R)) hR)
     (x : X.obj.obj (op W)) :
-    (BigFppfOver.toScheme B (Spec (.of R)) hR).map (toSpecOfAlgHomApp R B hR X A hA φ W x) =
+    (BigFppfOver.toScheme B (AlgebraicGeometry.Spec (.of R)) hR).map (toSpecOfAlgHomApp R B hR X A hA φ W x) =
       toSpecOfAlgHomChart R B hR X A φ W x :=
   B.inclusion.map_preimage _
 
@@ -210,10 +212,10 @@ def toSpecOfAlgHom : X.obj ⟶ yoneda.obj (specSiteObject R B hR A hA) where
     change B.inclusion.map (toSpecOfAlgHomApp R B hR X A hA φ W'.unop (X.obj.map g x)).left =
       B.inclusion.map (g.unop.left ≫ (toSpecOfAlgHomApp R B hR X A hA φ W.unop x).left)
     rw [B.inclusion.map_comp]
-    change (BigFppfOver.toScheme B (Spec (.of R)) hR).map
+    change (BigFppfOver.toScheme B (AlgebraicGeometry.Spec (.of R)) hR).map
         (toSpecOfAlgHomApp R B hR X A hA φ W'.unop (X.obj.map g x)) =
-      (BigFppfOver.toScheme B (Spec (.of R)) hR).map g.unop ≫
-        (BigFppfOver.toScheme B (Spec (.of R)) hR).map (toSpecOfAlgHomApp R B hR X A hA φ W.unop x)
+      (BigFppfOver.toScheme B (AlgebraicGeometry.Spec (.of R)) hR).map g.unop ≫
+        (BigFppfOver.toScheme B (AlgebraicGeometry.Spec (.of R)) hR).map (toSpecOfAlgHomApp R B hR X A hA φ W.unop x)
     rw [toScheme_map_toSpecOfAlgHomApp, toScheme_map_toSpecOfAlgHomApp]
     exact (toSpecOfAlgHomChart_naturality R B hR X A φ g.unop x).symm
 
@@ -222,3 +224,4 @@ end Base
 end AlgebraicGeometry.Space
 
 end
+end Stacks

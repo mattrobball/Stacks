@@ -30,18 +30,21 @@ of its own, it lets clients use the ordinary functoriality API directly.
 
 @[expose] public section
 
+namespace Stacks
 namespace CategoryTheory
+open scoped _root_.CategoryTheory
 
 universe w v₁ v₂ u₁ u₂
 
 /-- A functor between categories graded over `R` is graded if its maps on morphisms are
 `R`-linear and preserve each homogeneous degree. -/
 @[stacks 09L3]
-class Functor.Graded (R : Type w) [Ring R] {C : Type u₁} [Category.{v₁} C] [Preadditive C]
-    [GradedCategory R C] {D : Type u₂} [Category.{v₂} D] [Preadditive D] [GradedCategory R D]
+class Functor.Graded (R : Type w) [Ring R] {C : Type u₁} [CategoryTheory.Category.{v₁} C] [CategoryTheory.Preadditive C]
+    [GradedCategory R C] {D : Type u₂} [CategoryTheory.Category.{v₂} D] [CategoryTheory.Preadditive D] [GradedCategory R D]
     (F : C ⥤ D) : Prop extends F.Additive, F.Linear R where
   /-- A homogeneous morphism is sent to a homogeneous morphism of the same degree. -/
   map_mem {X Y : C} {n : ℤ} {f : X ⟶ Y} : f ∈ GradedCategory.grade (R := R) X Y n →
     F.map f ∈ GradedCategory.grade (R := R) (F.obj X) (F.obj Y) n
 
 end CategoryTheory
+end Stacks

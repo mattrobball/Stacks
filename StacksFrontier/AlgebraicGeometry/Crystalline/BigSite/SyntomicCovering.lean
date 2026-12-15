@@ -29,9 +29,10 @@ part (1) of [Stacks, Tag 07IB].
 * [Stacks Project, Tag 021N](https://stacks.math.columbia.edu/tag/021N)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory AlgebraicGeometry
+open _root_.CategoryTheory _root_.AlgebraicGeometry
 
 universe u
 
@@ -43,14 +44,15 @@ variable {S : GlobalCrystallineSituation.{u}}
 `X/S`: every `Uᵢ` is `U ×_T Tᵢ` and `{Tᵢ ⟶ T}` is a syntomic covering of schemes. -/
 @[stacks 07IB "(1), syntomic coverings"]
 abbrev IsSyntomicCovering {B : Thickening S} (E : PreZeroHypercover.{u + 1} B) : Prop :=
-  IsCovering (Scheme.precoverage (@Syntomic : MorphismProperty Scheme.{u})) E
+  IsCovering (Scheme.precoverage (@AlgebraicGeometry.Syntomic : MorphismProperty Scheme.{u})) E
 
 /-- A syntomic covering family of divided power thickenings is an fppf covering family, since a
 syntomic covering of schemes is an fppf covering, [Stacks, Tag 021N]. -/
 theorem IsSyntomicCovering.isFppfCovering {B : Thickening S}
     {E : PreZeroHypercover.{u + 1} B} (hE : IsSyntomicCovering E) : IsFppfCovering E :=
-  ⟨hE.1, Scheme.syntomicPrecoverage_le_fppfPrecoverage _ hE.2⟩
+  ⟨hE.1, AlgebraicGeometry.Scheme.syntomicPrecoverage_le_fppfPrecoverage _ hE.2⟩
 
 end Crystalline.GlobalCrystallineSituation.Thickening
 
 end
+end Stacks

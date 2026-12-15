@@ -52,7 +52,7 @@ universe u v
 
 namespace Stacks.EtaleCohomology
 
-variable (B : BigEtaleSite.{u})
+variable (B : AlgebraicGeometry.BigEtaleSite.{u})
   [∀ (T T' : B.Scheme) (f : T' ⟶ T),
     ((AlgebraicGeometry.smallEtaleBaseChange B f).sheafPushforwardContinuous
       AddCommGrpCat.{max (u + 1) v}
@@ -62,9 +62,9 @@ variable (B : BigEtaleSite.{u})
 /-- The comparison of inverse images along `p` with the restriction to Mathlib's small étale
 sites. -/
 private noncomputable def restrictionPullbackIso {S T : B.Scheme} (p : T ⟶ S) :=
-  SmallEtale.restrictionPullbackBaseChangeIso B AddCommGrpCat.{max (u + 1) v} p
+  AlgebraicGeometry.SmallEtale.restrictionPullbackBaseChangeIso B AddCommGrpCat.{max (u + 1) v} p
     (@etaleAbelianInverseImageDirectImageAdj.{u, v} _ _ (B.inclusion.map p)
-      (Scheme.hasSheafify_smallEtaleTopology.{u, max (u + 1) v} _))
+      (AlgebraicGeometry.Scheme.hasSheafify_smallEtaleTopology.{u, max (u + 1) v} _))
     (Functor.sheafAdjunctionContinuous _ _ _ _)
 
 /-- **The inverse image of the counit of `j_! ⊣ j^{-1}` to a scheme lying over `U` is
@@ -76,14 +76,14 @@ public theorem isIso_sheafPullback_map_counit_of_range_subset {S : B.Scheme} {U 
     (j : U ⟶ S.obj) [IsOpenImmersion j]
     (F : Sheaf S.obj.smallEtaleTopology AddCommGrpCat.{max (u + 1) v}) {T : B.Scheme}
     (p : T ⟶ S) (hp : Set.range (B.inclusion.map p).base ⊆ Set.range j.base) :
-    haveI := Scheme.hasSheafify_smallEtaleTopology.{u, max (u + 1) v} S.obj
+    haveI := AlgebraicGeometry.Scheme.hasSheafify_smallEtaleTopology.{u, max (u + 1) v} S.obj
     IsIso (((AlgebraicGeometry.smallEtaleBaseChange B p).sheafPullback
-      AddCommGrpCat.{max (u + 1) v} (SmallEtale.topology B S.obj S.property)
-      (SmallEtale.topology B T.obj T.property)).map
-        ((SmallEtale.sheafEquiv B S.obj S.property AddCommGrpCat.{max (u + 1) v}).inverse.map
+      AddCommGrpCat.{max (u + 1) v} (AlgebraicGeometry.SmallEtale.topology B S.obj S.property)
+      (AlgebraicGeometry.SmallEtale.topology B T.obj T.property)).map
+        ((AlgebraicGeometry.SmallEtale.sheafEquiv B S.obj S.property AddCommGrpCat.{max (u + 1) v}).inverse.map
           ((extensionByZeroAdj.{u, v} j).counit.app F))) :=
-  haveI := Scheme.hasSheafify_smallEtaleTopology.{u, max (u + 1) v} S.obj
-  haveI := Scheme.hasSheafify_smallEtaleTopology.{u, max (u + 1) v} (B.inclusion.obj T)
+  haveI := AlgebraicGeometry.Scheme.hasSheafify_smallEtaleTopology.{u, max (u + 1) v} S.obj
+  haveI := AlgebraicGeometry.Scheme.hasSheafify_smallEtaleTopology.{u, max (u + 1) v} (B.inclusion.obj T)
   by
   have h : IsIso ((etaleAbelianInverseImage.{u, v} (B.inclusion.map p)).map
       ((extensionByZeroAdj.{u, v} j).counit.app F)) :=
@@ -91,7 +91,7 @@ public theorem isIso_sheafPullback_map_counit_of_range_subset {S : B.Scheme} {U 
       (IsOpenImmersion.lift j (B.inclusion.map p) hp) (IsOpenImmersion.lift_fac _ _ _) F
   exact (NatIso.isIso_map_iff (restrictionPullbackIso B p)
     ((extensionByZeroAdj.{u, v} j).counit.app F)).mpr
-    (Functor.map_isIso (SmallEtale.sheafEquiv B T.obj T.property
+    (Functor.map_isIso (AlgebraicGeometry.SmallEtale.sheafEquiv B T.obj T.property
       AddCommGrpCat.{max (u + 1) v}).inverse _)
 
 /-- **The inverse image of an extension by zero to a scheme lying over the complement vanishes**,
@@ -103,16 +103,16 @@ public theorem isZero_sheafPullback_extensionByZero_of_disjoint {S : B.Scheme} {
     (j : U ⟶ S.obj) [Etale j]
     (G : Sheaf U.smallEtaleTopology AddCommGrpCat.{max (u + 1) v}) {T : B.Scheme}
     (p : T ⟶ S) (hp : Disjoint (Set.range (B.inclusion.map p).base) (Set.range j.base)) :
-    haveI := Scheme.hasSheafify_smallEtaleTopology.{u, max (u + 1) v} S.obj
+    haveI := AlgebraicGeometry.Scheme.hasSheafify_smallEtaleTopology.{u, max (u + 1) v} S.obj
     IsZero (((AlgebraicGeometry.smallEtaleBaseChange B p).sheafPullback
-      AddCommGrpCat.{max (u + 1) v} (SmallEtale.topology B S.obj S.property)
-      (SmallEtale.topology B T.obj T.property)).obj
-        ((SmallEtale.sheafEquiv B S.obj S.property AddCommGrpCat.{max (u + 1) v}).inverse.obj
+      AddCommGrpCat.{max (u + 1) v} (AlgebraicGeometry.SmallEtale.topology B S.obj S.property)
+      (AlgebraicGeometry.SmallEtale.topology B T.obj T.property)).obj
+        ((AlgebraicGeometry.SmallEtale.sheafEquiv B S.obj S.property AddCommGrpCat.{max (u + 1) v}).inverse.obj
           ((extensionByZero.{u, v} j).obj G))) :=
-  haveI := Scheme.hasSheafify_smallEtaleTopology.{u, max (u + 1) v} S.obj
-  haveI := Scheme.hasSheafify_smallEtaleTopology.{u, max (u + 1) v} (B.inclusion.obj T)
+  haveI := AlgebraicGeometry.Scheme.hasSheafify_smallEtaleTopology.{u, max (u + 1) v} S.obj
+  haveI := AlgebraicGeometry.Scheme.hasSheafify_smallEtaleTopology.{u, max (u + 1) v} (B.inclusion.obj T)
   by
-  let e := SmallEtale.sheafEquiv B T.obj T.property AddCommGrpCat.{max (u + 1) v}
+  let e := AlgebraicGeometry.SmallEtale.sheafEquiv B T.obj T.property AddCommGrpCat.{max (u + 1) v}
   have h : IsZero ((etaleAbelianInverseImage.{u, v} (B.inclusion.map p)).obj
       ((extensionByZero.{u, v} j).obj G)) :=
     isZero_etaleAbelianInverseImage_extensionByZero_of_disjoint.{u, v}
@@ -132,10 +132,10 @@ public theorem isConstructibleEtaleAbelianSheaf_extensionByZero_etaleRestriction
     {X : Scheme.{u}} (hX : B.Contains X) {U : Scheme.{u}} (j : U ⟶ X) [IsOpenImmersion j]
     [QuasiCompact j] (F : Sheaf X.smallEtaleTopology AddCommGrpCat.{max (u + 1) v})
     (hF : IsConstructibleEtaleAbelianSheaf.{u, v} B X hX F) :
-    haveI := Scheme.hasSheafify_smallEtaleTopology.{u, max (u + 1) v} X
+    haveI := AlgebraicGeometry.Scheme.hasSheafify_smallEtaleTopology.{u, max (u + 1) v} X
     IsConstructibleEtaleAbelianSheaf.{u, v} B X hX
       ((extensionByZero.{u, v} j).obj ((etaleRestriction.{u, v} j).obj F)) :=
-  haveI := Scheme.hasSheafify_smallEtaleTopology.{u, max (u + 1) v} X
+  haveI := AlgebraicGeometry.Scheme.hasSheafify_smallEtaleTopology.{u, max (u + 1) v} X
   by
   intro W
   obtain ⟨s, hs⟩ := hF W
@@ -175,14 +175,14 @@ public theorem isConstructibleEtaleAbelianSheaf_extensionByZero_etaleRestriction
     · exact absurd rfl hik
   have hcov : (W.val : Set X) = ⋃ i, A i := by
     ext x; simp [A, Fin.exists_fin_two]; tauto
-  let t := ConstructibleStratification.ofPartition B (B.obj X hX) W.val A hlc hsub hcon hdisj hcov
+  let t := AlgebraicGeometry.ConstructibleStratification.ofPartition B (B.obj X hX) W.val A hlc hsub hcon hdisj hcov
   -- The common refinement of the two stratifications works.
   refine ⟨s.inf t, fun k => ?_⟩
-  obtain ⟨l, g, hg⟩ := ConstructibleStratification.inf_factorsThroughStrata_left s t k
-  obtain ⟨m, g', hg'⟩ := ConstructibleStratification.inf_factorsThroughStrata_right s t k
+  obtain ⟨l, g, hg⟩ := AlgebraicGeometry.ConstructibleStratification.inf_factorsThroughStrata_left s t k
+  obtain ⟨m, g', hg'⟩ := AlgebraicGeometry.ConstructibleStratification.inf_factorsThroughStrata_right s t k
   have hrange : Set.range (B.inclusion.map ((s.inf t).inclusion k)).base ⊆ A m := by
-    rw [← hg', ConstructibleStratification.range_map_comp,
-      ← ConstructibleStratification.range_inclusion_ofPartition B (B.obj X hX) W.val A hlc hsub
+    rw [← hg', AlgebraicGeometry.ConstructibleStratification.range_map_comp,
+      ← AlgebraicGeometry.ConstructibleStratification.range_inclusion_ofPartition B (B.obj X hX) W.val A hlc hsub
         hcon hdisj hcov m]
     exact Set.image_subset_range _ _
   fin_cases m
@@ -193,10 +193,10 @@ public theorem isConstructibleEtaleAbelianSheaf_extensionByZero_etaleRestriction
       AddCommGrpCat.{max (u + 1) v} g _ (hH := hs l)
     rw [← hg]
     exact ConstantSheaf.isFiniteLocallyConstant_congr _
-      ((smallEtaleSheafPullbackCompIso B _ _ _ g (s.inclusion l) _).app _) (hF := hFk)
-  · let := SmallEtale.hasSheafify_addCommGrp.{v} B ((s.inf t).piece k).obj
+      ((AlgebraicGeometry.smallEtaleSheafPullbackCompIso B _ _ _ g (s.inclusion l) _).app _) (hF := hFk)
+  · let := AlgebraicGeometry.SmallEtale.hasSheafify_addCommGrp.{v} B ((s.inf t).piece k).obj
       ((s.inf t).piece k).property
-    let : Abelian (Sheaf (SmallEtale.topology B ((s.inf t).piece k).obj
+    let : Abelian (Sheaf (AlgebraicGeometry.SmallEtale.topology B ((s.inf t).piece k).obj
         ((s.inf t).piece k).property) AddCommGrpCat.{max (u + 1) v}) :=
       CategoryTheory.sheafIsAbelian
     exact ConstantSheaf.isFiniteLocallyConstant_congr _

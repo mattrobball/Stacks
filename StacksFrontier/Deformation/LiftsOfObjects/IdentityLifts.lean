@@ -66,12 +66,13 @@ automorphism group.
 
 @[expose] public section
 
+namespace Stacks
 namespace Deformation
 
 /-! ### Lifts of the identity automorphism -/
 
 section
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u v w u₁ v₁ u₂ v₂
 
@@ -217,7 +218,7 @@ end
 /-! ### Artinian local algebras over the residue field as algebras under it -/
 
 section
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u v w
 
@@ -282,7 +283,7 @@ end
 /-! ### Dual numbers in the universe of the vector-space model -/
 
 section
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u v w
 
@@ -545,7 +546,7 @@ end
 /-! ### Isomorphism classes in the slice of a category of elements -/
 
 section
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u₁ v₁ u₂
 
@@ -618,13 +619,13 @@ public noncomputable def elementSliceKernelEquiv
     {C : Type u₁} [Category.{v₁} C]
     (G : C ⥤ Type u₂) {B D : C} (b : G.obj B) (r : D ⟶ B)
     (hr : ∀ f : D ⟶ B, f = r) :
-    Quotient (isIsomorphicSetoid ((elementSliceProjection G b).Fiber D)) ≃
+    _root_.Quotient (isIsomorphicSetoid ((elementSliceProjection G b).Fiber D)) ≃
       {a : G.obj D // G.map r a = b} := by
   let toKernel : (elementSliceProjection G b).Fiber D →
       {a : G.obj D // G.map r a = b} := fun y =>
     ⟨elementSliceExtract G b y, elementSliceExtract_condition G b r hr y⟩
   let fromKernel : {a : G.obj D // G.map r a = b} →
-      Quotient (isIsomorphicSetoid ((elementSliceProjection G b).Fiber D)) :=
+      _root_.Quotient (isIsomorphicSetoid ((elementSliceProjection G b).Fiber D)) :=
     fun a => Quotient.mk _ (elementSliceRepresentative G b r a)
   refine {
     toFun := Quotient.lift toKernel (by
@@ -661,7 +662,7 @@ end
 /-! ### The automorphism functor as a cofibered category and its tangent space -/
 
 section
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u v w u₁ v₁ u₂ v₂
 
@@ -675,7 +676,7 @@ public theorem automorphismFunctorCategory_isCofiberedInGroupoids
     IsCofiberedInGroupoids
       (Functor.Elements.π (baseChange ⋙ automorphismFunctor P)) := by
   let G := baseChange ⋙ automorphismFunctor P
-  change Functor.IsFiberedInGroupoids (Functor.Elements.π G).op
+  change CategoryTheory.Functor.IsFiberedInGroupoids (Functor.Elements.π G).op
   constructor
   · intro V U f x hx
     rcases V with ⟨V⟩
@@ -768,7 +769,7 @@ public noncomputable def infinitesimalAutomorphismsEquivTangentSpaceAtIdentity
     (objectsOverFunctor q identityPoint.val)
   have hclass :
       tangentSpaceAtPoint q hq identityPoint =
-        Quotient (isIsomorphicSetoid (tangentCategory.p.Fiber D)) := by
+        _root_.Quotient (isIsomorphicSetoid (tangentCategory.p.Fiber D)) := by
     change (isomorphismClasses tangentCategory hpre.cofibered).obj D = _
     exact isomorphismClasses_obj tangentCategory hpre.cofibered D
   have htangentKernel :
@@ -1042,3 +1043,4 @@ public noncomputable def infinitesimalAutomorphismsEquivTangentSpaceAtIdentity
 end
 
 end Deformation
+end Stacks

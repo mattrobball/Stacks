@@ -30,9 +30,10 @@ objects.
 * [Stacks Project, Tag 07YA](https://stacks.math.columbia.edu/tag/07YA)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open AlgebraicGeometry CategoryTheory
+open _root_.AlgebraicGeometry _root_.CategoryTheory
 
 universe u v w
 
@@ -45,7 +46,7 @@ section SiteBaseMap
 /-- The morphism `Spec A'[N] ⟶ Spec A[M]` induced by a ring map `A ⟶ A'` and an
 `f`-semilinear map of coefficients is a square-zero base map of Stacks 07YA. -/
 public theorem isSiteSquareZeroBaseMap_squareZeroOverBaseMap {A A' : Type u} [CommRing A]
-    [CommRing A'] (f : A →+* A') (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+    [CommRing A'] (f : A →+* A') (B : AlgebraicGeometry.BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
     (toS : Spec (.of A) ⟶ S) (toS' : Spec (.of A') ⟶ S)
     (hf : Spec.map (CommRingCat.ofHom f) ≫ toS = toS')
     {M : SiteModule A B} {N : SiteModule A' B}
@@ -62,8 +63,8 @@ end SiteBaseMap
 
 section ChartedSite
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
-  {X : Type v} [Category.{w} X] {p : X ⥤ BigFppfOver B S hS} {c : AffineChart S}
+variable {B : AlgebraicGeometry.BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+  {X : Type v} [Category.{w} X] {p : X ⥤ AlgebraicGeometry.BigFppfOver B S hS} {c : AffineChart S}
 
 /-- The charted square-zero base map of Stacks 07YA is the site-level one at the two algebras
 of the charted objects. -/
@@ -93,7 +94,7 @@ public theorem isSquareZeroLiftBaseChange_iff_isSiteSquareZeroLiftBaseChange
 at the two algebras and points of the charted objects. -/
 public theorem
     isInfinitesimalAutomorphismBaseChange_iff_isSiteInfinitesimalAutomorphismBaseChange
-    {P Q : ChartedObject B S hS p c} (hp : p.IsFiberedInGroupoids)
+    {P Q : ChartedObject B S hS p c} (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p))
     (h : AffineObject.Hom P.obj Q.obj) (f : P.ring →+* Q.ring)
     {M : SiteModule P.ring B} {N : SiteModule Q.ring B}
     (ψ : M.obj ⟶ (ModuleCat.restrictScalars f).obj N.obj)
@@ -110,3 +111,4 @@ end ChartedSite
 end Deformation.Artin
 
 end
+end Stacks

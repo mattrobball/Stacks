@@ -68,17 +68,19 @@ action groupoid to `G ⟶ B` itself is
 * [Stacks Project, Tag 06PL](https://stacks.math.columbia.edu/tag/06PL)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits MonoidalCategory
+open _root_.CategoryTheory _root_.CategoryTheory.Limits MonoidalCategory
 open CartesianMonoidalCategory
 open scoped CategoryTheory.MonObj
 
 universe u w
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
-variable {C : BigFppfSite.{u}} {S : Scheme.{u}} {hS : C.Contains S}
+variable {C : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : C.Contains S}
 
 /-- **The action groupoid of a trivial action has equal source and target.** The object space of
 the action groupoid of **Stacks 0444** for the action of `G` on the monoidal unit of `Over B` is
@@ -131,7 +133,7 @@ theorem isFlat_and_isLocallyOfFinitePresentation_of_trivialActionCriterion
     (hlfp : Space.IsLocallyOfFinitePresentation C S hS (s ≫ pr₂)) :
     Space.IsFlat C S hS q ∧ Space.IsLocallyOfFinitePresentation C S hS q := by
   have hs : Presheaf.IsLocallySurjective (BigFppfOver.topology C S hS) s :=
-    Presheaf.isLocallySurjective_of_isPullback _ hPsq (hf := hψ)
+    CategoryTheory.Presheaf.isLocallySurjective_of_isPullback _ hPsq (hf := hψ)
   refine ⟨Space.isFlat_of_isPullback_of_locallySurjective C S hS hBs hG hB' hQ hQsq hψ
       (Space.isFlat_of_comp_of_locallySurjective C S hS hP hQ hB' s pr₂ hflat hs),
     Space.isLocallyOfFinitePresentation_of_isPullback_of_locallySurjective C S hS hBs hG hB' hQ
@@ -228,3 +230,4 @@ theorem isAlgebraicStack_quotientStack_trivialAction_iff
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

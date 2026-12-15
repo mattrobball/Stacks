@@ -25,13 +25,15 @@ the base change of the chart of `O`.
 
 @[expose] public noncomputable section
 
-open CategoryTheory Opposite
+namespace Stacks
+open _root_.CategoryTheory Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S} {T T' : BigFppfOver B S hS}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S} {T T' : BigFppfOver B S hS}
   (h : T' ⟶ T)
 
 /-- **Morphisms into the base change of the chart of a Zariski open are unique**: that base change
@@ -66,3 +68,4 @@ theorem directImageSelfOpensSection_eq_map (O : (chartScheme (idEtaleChart B S h
       (baseChangeSelfOpensIso h O).inv b)
 
 end AlgebraicGeometry.Space
+end Stacks

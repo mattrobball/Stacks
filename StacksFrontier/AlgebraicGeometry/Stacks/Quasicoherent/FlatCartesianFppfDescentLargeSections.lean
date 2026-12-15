@@ -29,14 +29,16 @@ universe above the rings.
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u v w m
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
-  {𝒳 : Type v} [Category.{w} 𝒳] (p : 𝒳 ⥤ BigFppfOver B S hS) (hp : p.IsFiberedInGroupoids)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
+  {𝒳 : Type v} [Category.{w} 𝒳] (p : 𝒳 ⥤ BigFppfOver B S hS) (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p))
 
 open AffineCategory in
 /-- **The cartesian property over flat arrows between affine objects descends from a class of
@@ -53,18 +55,18 @@ theorem bijective_restrictionBaseChange_of_flat_of_goodCover_freeModuleUniverse
     (hcov : ∀ x : 𝒳, ∃ R : Sieve x, R ∈ BigFppfOver.associatedTopology B S hS p .fppf x ∧
       ∀ ⦃z : 𝒳⦄ (g : z ⟶ x), R g → good z)
     (hcart : ∀ ⦃x₁ x₂ : 𝒳⦄ (e : x₁ ⟶ x₂), good x₂ →
-      IsAffine ((BigFppfOver.toScheme B S hS).obj (p.obj x₁)) →
-      IsAffine ((BigFppfOver.toScheme B S hS).obj (p.obj x₂)) →
-      Flat (B.inclusion.map (p.map e).left) →
+      AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj (p.obj x₁)) →
+      AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj (p.obj x₂)) →
+      AlgebraicGeometry.Flat (B.inclusion.map (p.map e).left) →
       Function.Bijective
         (Stacks.PresheafOfModules.restrictionBaseChange.{v, w, u, max (u + 1) v w m}
           (R := (structureSheaf B S hS p hp (etaleTopology B) (etaleTopology_le_topology B)).obj)
           F
           e.op))
     {x₁ x₂ : 𝒳} (e : x₁ ⟶ x₂)
-    (h₁ : IsAffine ((BigFppfOver.toScheme B S hS).obj (p.obj x₁)))
-    (h₂ : IsAffine ((BigFppfOver.toScheme B S hS).obj (p.obj x₂)))
-    (hflat : Flat (B.inclusion.map (p.map e).left)) :
+    (h₁ : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj (p.obj x₁)))
+    (h₂ : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj (p.obj x₂)))
+    (hflat : AlgebraicGeometry.Flat (B.inclusion.map (p.map e).left)) :
     Function.Bijective (Stacks.PresheafOfModules.restrictionBaseChange.{v, w, u, max (u + 1) v w m}
       (R := (structureSheaf B S hS p hp (etaleTopology B) (etaleTopology_le_topology B)).obj)
       F
@@ -110,25 +112,25 @@ theorem bijective_restrictionBaseChange_of_flat_of_goodCover_freeModuleUniverse
   obtain ⟨E, hfin, -, hEcov, hEle⟩ := exists_finite_flat_covering B S hS p hp .fppf T hT
   have := hfin
   have hEgood : ∀ i, good (E.X i).obj := fun i => hEle _ (Sieve.ofArrows_mk _ _ i)
-  have hcoverU : Sieve.ofArrows (fun i => pullback f (E.f i))
+  have hcoverU : Sieve.ofArrows (fun i => Limits.pullback f (E.f i))
       (fun i => pullback.fst f (E.f i)) ∈ associatedAffineTopology B S hS p
         (BigAffineFppf.siteKindTopology B S hS .fppf) a₁ := by
     refine GrothendieckTopology.superset_covering _ ?_
       (GrothendieckTopology.pullback_stable _ f hEcov)
     intro Z h hh
     obtain ⟨Y, g₁, g₂, ⟨i⟩, hg⟩ := hh
-    have hmem := (Sieve.ofArrows (fun i => pullback f (E.f i))
+    have hmem := (Sieve.ofArrows (fun i => Limits.pullback f (E.f i))
         (fun i => pullback.fst f (E.f i))).downward_closed
-      (Sieve.ofArrows_mk (fun i => pullback f (E.f i)) (fun i => pullback.fst f (E.f i)) i)
+      (Sieve.ofArrows_mk (fun i => Limits.pullback f (E.f i)) (fun i => pullback.fst f (E.f i)) i)
       (pullback.lift h g₁ hg.symm)
     rwa [pullback.lift_fst] at hmem
   have := AffineCategory.preservesPullbacks_toScheme B S hS p hp
   have hflatb : ∀ {X Y Z : AffineCategory B S hS p} (u : X ⟶ Y) (v : Z ⟶ Y),
-      Flat ((toScheme B S hS p).map u) → Flat ((toScheme B S hS p).map (pullback.snd u v)) :=
-    fun u v hu => MorphismProperty.of_isPullback (P := @Flat)
+      AlgebraicGeometry.Flat ((toScheme B S hS p).map u) → AlgebraicGeometry.Flat ((toScheme B S hS p).map (pullback.snd u v)) :=
+    fun u v hu => MorphismProperty.of_isPullback (P := @AlgebraicGeometry.Flat)
       ((IsPullback.of_hasPullback u v).map (toScheme B S hS p)) hu
   have hcartA : ∀ {X Y : AffineCategory B S hS p} (k : X ⟶ Y), good Y.obj →
-      Flat ((toScheme B S hS p).map k) →
+      AlgebraicGeometry.Flat ((toScheme B S hS p).map k) →
       IsIso (Stacks.PresheafOfModules.restrictionBaseChange.{v, w, u, max (u + 1) v w m}
         (R := R) M k.op) :=
     fun {X Y} k hY hk => (ConcreteCategory.isIso_iff_bijective
@@ -148,3 +150,4 @@ theorem bijective_restrictionBaseChange_of_flat_of_goodCover_freeModuleUniverse
   exact (ConcreteCategory.isIso_iff_bijective _).1 hiso
 
 end AlgebraicGeometry.Stack
+end Stacks

@@ -145,7 +145,7 @@ Applied to the affine blowup algebra `S = R[I/a]` of an ideal `I ∋ a` — whos
 exactly the `a`-power torsion of `R` — this is Stacks Tag 052T; see
 `PrimeSpectrum.denseRange_comap_algebraMap_affineBlowupAlgebra`. -/
 @[stacks 052T]
-public theorem denseRange_comap_of_notMem_minimalPrimes {R S : Type*} [CommSemiring R]
+public theorem _root_.Stacks.PrimeSpectrum.denseRange_comap_of_notMem_minimalPrimes {R S : Type*} [CommSemiring R]
     [CommSemiring S] (f : R →+* S) (a : R)
     (hker : ∀ x : R, f x = 0 → ∃ n : ℕ, a ^ n * x = 0)
     (ha : ∀ p ∈ minimalPrimes R, a ∉ p) :
@@ -160,14 +160,14 @@ inside a localization `S` of `R` away from `a`.
 The source assumes `a ∈ I`; the statement holds without it, since for arbitrary `a` the algebra
 `affineBlowupAlgebra I a S` is the affine blowup algebra of `I + (a)` at `a`. -/
 @[stacks 052T]
-public theorem denseRange_comap_algebraMap_affineBlowupAlgebra {R : Type*} [CommRing R]
+public theorem _root_.Stacks.PrimeSpectrum.denseRange_comap_algebraMap_affineBlowupAlgebra {R : Type*} [CommRing R]
     (I : Ideal R) (a : R) (S : Type*) [CommRing S] [Algebra R S] [IsLocalization.Away a S]
     (ha : ∀ p ∈ minimalPrimes R, a ∉ p) :
-    DenseRange (comap (algebraMap R (affineBlowupAlgebra I a S))) := by
-  refine denseRange_comap_of_notMem_minimalPrimes _ a ?_ ha
+    DenseRange (comap (algebraMap R (Stacks.affineBlowupAlgebra I a S))) := by
+  refine Stacks.PrimeSpectrum.denseRange_comap_of_notMem_minimalPrimes _ a ?_ ha
   intro x hx
   have hx' : algebraMap R S x = 0 := by
-    simpa using congrArg (Subalgebra.val (affineBlowupAlgebra I a S)) hx
+    simpa using congrArg (Subalgebra.val (Stacks.affineBlowupAlgebra I a S)) hx
   rw [IsLocalization.map_eq_zero_iff (Submonoid.powers a)] at hx'
   obtain ⟨⟨-, n, rfl⟩, hn⟩ := hx'
   exact ⟨n, hn⟩

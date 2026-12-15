@@ -80,15 +80,17 @@ whose sections over `U` are only locally of that form; see the implementation no
 * [Stacks Project, Section 17.21](https://stacks.math.columbia.edu/tag/01CF)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory Opposite
+open _root_.CategoryTheory Opposite
 
-open scoped ExteriorAlgebra
+open scoped _root_.ExteriorAlgebra
 
 universe v u w a
 
 namespace PresheafOfModules
+open scoped _root_.PresheafOfModules
 
 variable {C : Type u} [Category.{v} C] {O : Cᵒᵖ ⥤ CommRingCat.{w}}
 
@@ -122,14 +124,14 @@ the rest of the API is deduced from. -/
 @[simp]
 theorem exteriorAlgebraPieceVal_exteriorKoszulD (n : ℤ) (X : Cᵒᵖ)
     (x : (exteriorAlgebraPiece (n + 1) F).obj X) :
-    exteriorAlgebraPieceVal n F X (Hom.app (exteriorKoszulD F φ n) X x) =
+    exteriorAlgebraPieceVal n F X (PresheafOfModules.Hom.app (exteriorKoszulD F φ n) X x) =
       Koszul.contraction (φ.dual X) (exteriorAlgebraPieceVal (n + 1) F X x) :=
   rfl
 
 /-- **The Koszul differential squares to zero.** -/
 theorem exteriorKoszulD_comp_exteriorKoszulD (n : ℤ) :
     exteriorKoszulD F φ (n + 1) ≫ exteriorKoszulD F φ n = 0 := by
-  refine hom_ext fun X => ModuleCat.hom_ext (LinearMap.ext fun x => ?_)
+  refine PresheafOfModules.hom_ext fun X => ModuleCat.hom_ext (LinearMap.ext fun x => ?_)
   refine exteriorAlgebraPieceVal_injective n F X ?_
   rw [exteriorAlgebraPieceVal]
   exact CliffordAlgebra.contractLeft_contractLeft (φ.dual X)
@@ -140,7 +142,7 @@ theorem exteriorKoszulD_comp_exteriorKoszulD (n : ℤ) :
 local section `e` of `F = K₁(φ)`. -/
 theorem exteriorAlgebraPieceVal_exteriorKoszulD_gen (X : Cᵒᵖ) (m : F.obj X) :
     exteriorAlgebraPieceVal 0 F X
-        (Hom.app (exteriorKoszulD F φ 0) X (Hom.app (exteriorAlgebraGen F) X m)) =
+        (PresheafOfModules.Hom.app (exteriorKoszulD F φ 0) X (PresheafOfModules.Hom.app (exteriorAlgebraGen F) X m)) =
       algebraMap ((O ⋙ forget₂ CommRingCat RingCat).obj X)
         (ExteriorAlgebra ((O ⋙ forget₂ CommRingCat RingCat).obj X) (F.obj X)) (φ.dual X m) := by
   rw [exteriorAlgebraPieceVal_exteriorKoszulD, exteriorAlgebraPieceVal_gen]
@@ -158,9 +160,9 @@ rather than written out: the product of a degree-one and a degree-`n` section ha
 theorem exteriorAlgebraPieceVal_exteriorKoszulD_gen_mul (n : ℤ) (X : Cᵒᵖ) (m : F.obj X)
     (x : (exteriorAlgebraPiece n F).obj X) (z : (exteriorAlgebraPiece (n + 1) F).obj X)
     (hz : exteriorAlgebraPieceVal (n + 1) F X z =
-      exteriorAlgebraPieceVal 1 F X (Hom.app (exteriorAlgebraGen F) X m) *
+      exteriorAlgebraPieceVal 1 F X (PresheafOfModules.Hom.app (exteriorAlgebraGen F) X m) *
         exteriorAlgebraPieceVal n F X x) :
-    exteriorAlgebraPieceVal n F X (Hom.app (exteriorKoszulD F φ n) X z) =
+    exteriorAlgebraPieceVal n F X (PresheafOfModules.Hom.app (exteriorKoszulD F φ n) X z) =
       φ.dual X m • exteriorAlgebraPieceVal n F X x -
         ExteriorAlgebra.ι ((O ⋙ forget₂ CommRingCat RingCat).obj X) m *
           Koszul.contraction (φ.dual X) (exteriorAlgebraPieceVal n F X x) := by
@@ -170,9 +172,10 @@ theorem exteriorAlgebraPieceVal_exteriorKoszulD_gen_mul (n : ℤ) (X : Cᵒᵖ) 
 /-- The Koszul differential into a negative degree is zero: the sectionwise exterior algebra has
 no nonzero sections there. -/
 theorem exteriorKoszulD_eq_zero_of_neg {n : ℤ} (hn : n < 0) : exteriorKoszulD F φ n = 0 :=
-  hom_ext fun X => ModuleCat.hom_ext (LinearMap.ext fun _x =>
+  PresheafOfModules.hom_ext fun X => ModuleCat.hom_ext (LinearMap.ext fun _x =>
     exteriorAlgebraPiece_eq_zero_of_neg hn F X _)
 
 end PresheafOfModules
 
 end
+end Stacks

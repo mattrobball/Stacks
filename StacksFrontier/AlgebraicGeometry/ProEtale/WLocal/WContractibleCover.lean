@@ -53,11 +53,13 @@ product by an explicit homeomorphism.
 * [Stacks Project, Tag 0983](https://stacks.math.columbia.edu/tag/0983)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 namespace AlgebraicGeometry.ProEtale
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
@@ -249,3 +251,4 @@ theorem exists_faithfullyFlat_ind_etale_wContractible (A : Type u) [CommRing A] 
 end AlgebraicGeometry.ProEtale
 
 end
+end Stacks

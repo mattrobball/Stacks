@@ -43,6 +43,7 @@ which is compact because `f` is quasi-compact.
 * [Stacks Project, Tag 05BD](https://stacks.math.columbia.edu/tag/05BD)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits Stacks.AlgebraicGeometry.Tag05JXGeneral
@@ -50,6 +51,7 @@ open CategoryTheory CategoryTheory.Limits Stacks.AlgebraicGeometry.Tag05JXGenera
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 attribute [local simp] pullback.lift_fst pullback.lift_snd
   pullback.lift_fst_assoc pullback.lift_snd_assoc
@@ -62,12 +64,12 @@ of `V ⟶ T` through it, and a closed subscheme of `X ×_S T'` containing the re
 given one and still avoiding the fibre over the image of `t`. -/
 @[stacks 05BD]
 theorem exists_affine_locallyFinitePresentation_separation
-    {X S T : Scheme.{u}} (f : X ⟶ S) [QuasiCompact f] (g : T ⟶ S)
+    {X S T : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S) [AlgebraicGeometry.QuasiCompact f] (g : T ⟶ S)
     (t : T) (I : (pullback f g).IdealSheafData)
     (ht : t ∉ Set.image (pullback.snd f g) I.support.carrier) :
     ∃ (V : T.affineOpens) (htV : t ∈ V.val)
-      (T' : Scheme.{u}) (_ : IsAffine T') (b : T' ⟶ S)
-      (_ : LocallyOfFinitePresentation b) (a : V.val.toScheme ⟶ T')
+      (T' : AlgebraicGeometry.Scheme.{u}) (_ : AlgebraicGeometry.IsAffine T') (b : T' ⟶ S)
+      (_ : AlgebraicGeometry.LocallyOfFinitePresentation b) (a : V.val.toScheme ⟶ T')
       (_ : V.val.ι ≫ g = a ≫ b)
       (I' : (pullback f b).IdealSheafData)
       (p : pullback f (V.val.ι ≫ g) ⟶ pullback f g)
@@ -80,11 +82,11 @@ theorem exists_affine_locallyFinitePresentation_separation
       (I'.comap q ≤ I.comap p) := by
   classical
   obtain ⟨U, V, htV, gV, hgV⟩ := exists_affine_neighborhood_lift g t
-  have : IsAffine U.val.toScheme := U.property
-  have : IsAffine V.val.toScheme := V.property
+  have : AlgebraicGeometry.IsAffine U.val.toScheme := U.property
+  have : AlgebraicGeometry.IsAffine V.val.toScheme := V.property
   obtain ⟨J, _, _, D, c, hc, e, b, hD, hb, he⟩ :=
     exists_affine_limit_presentation gV
-  have (j : J) : IsAffine (D.obj j) := hD j
+  have (j : J) : AlgebraicGeometry.IsAffine (D.obj j) := hD j
   let bS : D ⟶ (Functor.const J).obj S :=
     { app j := b.app j ≫ U.val.ι
       naturality i j h := by simp }
@@ -99,9 +101,9 @@ theorem exists_affine_locallyFinitePresentation_separation
       (K.support : Set ↑(pullback f (V.val.ι ≫ g)))ᶜ := by
     intro x hx hKx
     refine ht ⟨p x, ?_, ?_⟩
-    · simpa [K, Scheme.IdealSheafData.support_comap] using hKx
+    · simpa [K, AlgebraicGeometry.Scheme.IdealSheafData.support_comap] using hKx
     · change pullback.snd f (V.val.ι ≫ g) x = ⟨t, htV⟩ at hx
-      rw [← Scheme.Hom.comp_apply, hp₂, Scheme.Hom.comp_apply, hx]
+      rw [← AlgebraicGeometry.Scheme.Hom.comp_apply, hp₂, AlgebraicGeometry.Scheme.Hom.comp_apply, hx]
       rfl
   obtain ⟨W₀, hWc, hWo, hKW, hWK⟩ :=
     PrespectralSpace.exists_isCompact_and_isOpen_between
@@ -113,7 +115,7 @@ theorem exists_affine_locallyFinitePresentation_separation
   have hcomm : V.val.ι ≫ g = a ≫ bS.app j := by simpa [a] using hfac j
   let q := pullback.map f (V.val.ι ≫ g) f (bS.app j) (𝟙 X) a (𝟙 S) (by simp) (by simpa using hcomm)
   have hqpb := isPullback_baseChangeMap f (V.val.ι ≫ g) (bS.app j) a hcomm
-  have : IsAffineHom q := MorphismProperty.of_isPullback hqpb.flip inferInstance
+  have : AlgebraicGeometry.IsAffineHom q := MorphismProperty.of_isPullback hqpb.flip inferInstance
   have hclosed : closure (q '' K.support) ⊆ (W' : Set ↑(pullback f (bS.app j)))ᶜ := by
     refine W'.is_open'.isClosed_compl.closure_subset_iff.mpr ?_
     rintro _ ⟨x, hx, rfl⟩ hxW
@@ -121,14 +123,15 @@ theorem exists_affine_locallyFinitePresentation_separation
   let I' := K.map q
   have havoid : a ⟨t, htV⟩ ∉ Set.image (pullback.snd f (bS.app j)) I'.support.carrier := by
     rintro ⟨y, hy, hyt⟩
-    obtain ⟨x, hxy, hxt⟩ := Scheme.exists_preimage_of_isPullback hqpb y ⟨t, htV⟩ hyt
+    obtain ⟨x, hxy, hxt⟩ := AlgebraicGeometry.Scheme.exists_preimage_of_isPullback hqpb y ⟨t, htV⟩ hyt
     exact hclosed (by simpa [I'] using hy) (by rw [← hxy]; exact hW'.ge (hKW hxt))
-  have : LocallyOfFinitePresentation (bS.app j) := by have := hb j; dsimp [bS]; infer_instance
+  have : AlgebraicGeometry.LocallyOfFinitePresentation (bS.app j) := by have := hb j; dsimp [bS]; infer_instance
   exact ⟨V, htV, D.obj j, inferInstance, bS.app j, inferInstance, a, hcomm,
     I', p, q, (by simp [p, pullback.map]), hp₂,
     (by simp [q, pullback.map]), (by simp [q, pullback.map]), havoid,
-    Scheme.IdealSheafData.le_map_iff_comap_le.mp le_rfl⟩
+    AlgebraicGeometry.Scheme.IdealSheafData.le_map_iff_comap_le.mp le_rfl⟩
 
 end AlgebraicGeometry
 
 end
+end Stacks

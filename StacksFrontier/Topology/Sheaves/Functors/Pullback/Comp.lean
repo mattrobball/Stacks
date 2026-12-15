@@ -59,6 +59,7 @@ while `pullback g ⋙ pullback f` corresponds to `f_p ∘ g_p`
 
 @[expose] public section
 
+namespace Stacks
 open CategoryTheory TopCat TopologicalSpace
 
 
@@ -171,3 +172,4 @@ theorem sheafPullbackCompIso_compat
         (((TopCat.Sheaf.pullbackPushforwardAdjunction A g).comp
           (TopCat.Sheaf.pullbackPushforwardAdjunction A f)).ofNatIsoRight
             (sheafPushforwardCompIso f g A).symm) := rfl
+end Stacks

@@ -31,7 +31,8 @@ soon as `θ` commutes with multiplication by every element of `S`: on cohomology
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 attribute [local instance] HasDerivedCategory.standard
 
@@ -286,8 +287,8 @@ theorem homology_map_adj_counit (n : ℤ) (V : DerivedCategory (ModuleCat.{max v
     let f : (Rs g).mapDerivedCategory.obj (DerivedCategory.Q.obj K) ⟶ DerivedCategory.Q.obj W :=
       (Rs g).mapDerivedCategoryFactors.hom.app K
     let κ : ((E g).mapHomologicalComplex (ComplexShape.up ℤ)).obj W ⟶ K :=
-      ((ModuleCat.extendRestrictScalarsAdj.{max v u, u, u} g).mapHomologicalComplex
-        (ComplexShape.up ℤ)).counit.app K
+      ((CategoryTheory.Adjunction.mapHomologicalComplex (ModuleCat.extendRestrictScalarsAdj.{max v u, u, u} g)
+        (ComplexShape.up ℤ))).counit.app K
     let hS := DerivedCategory.homologyFunctorFactors (ModuleCat.{max v u} S) n
     let hRf := DerivedCategory.homologyFunctorFactors (ModuleCat.{max v u} R) n
     let cE : (((E g).mapHomologicalComplex (ComplexShape.up ℤ)).obj W).homology n ⟶
@@ -421,3 +422,4 @@ end Flat
 end
 
 end Dualizing.FlatHomology
+end Stacks

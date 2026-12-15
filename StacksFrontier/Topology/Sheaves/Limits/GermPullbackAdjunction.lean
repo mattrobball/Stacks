@@ -80,6 +80,7 @@ pullback of `resAdd 𝒢 s₁ s₂ ∈ 𝒢(V₁ ⊓ V₂)` (`ofSection_add_eq`)
 * [Stacks Project, Tag 0A37](https://stacks.math.columbia.edu/tag/0A37)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits Opposite TopologicalSpace
@@ -608,3 +609,4 @@ end MappingOut
 end GermPullback
 
 end
+end Stacks

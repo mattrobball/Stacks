@@ -33,9 +33,10 @@ faithfulness half of [Stacks, Tag 0E3X].
 * [Stacks Project, Tag 0E3T](https://stacks.math.columbia.edu/tag/0E3T)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
@@ -103,12 +104,12 @@ theorem ker_specialSource (Q : schemeMorphismDeformationCategory f pX pY hf) :
 deformation `Q` of a morphism `f : X ⟶ Y` of schemes over the residue field, the comparison
 `𝒪 ⟶ (Q.morphism)_* 𝒪` is an isomorphism as soon as `f_*𝒪_X = 𝒪_Y` and `R¹f_*𝒪_X = 0`. -/
 theorem isIso_unitToPushforwardUnit_of_deformation
-    (h0 : IsIso (C := Y.Modules) (Scheme.Modules.unitToPushforwardUnit f))
+    (h0 : IsIso (C := Y.Modules) (AlgebraicGeometry.Scheme.Modules.unitToPushforwardUnit f))
     (hR : IsZero (((Scheme.Modules.pushforward f).rightDerived 1).obj
       (SheafOfModules.unit X.ringCatSheaf)))
     (Q : schemeMorphismDeformationCategory f pX pY hf) :
     IsIso (C := Q.left.target.Modules)
-      (Scheme.Modules.unitToPushforwardUnit Q.left.morphism) := by
+      (AlgebraicGeometry.Scheme.Modules.unitToPushforwardUnit Q.left.morphism) := by
   have := Q.left.source_flat
   have := Q.left.target_flat
   have ht : IsClosedImmersion Q.hom.target := specialTarget_isClosedImmersion f pX pY hf Q
@@ -123,16 +124,16 @@ theorem isIso_unitToPushforwardUnit_of_deformation
 /-- **The comparison on sections is a monomorphism over every open** once the comparison of
 structure sheaves is invertible. -/
 theorem mono_app_of_isIso_unitToPushforwardUnit {W Z : Scheme.{u}} (g : W ⟶ Z)
-    (h : IsIso (C := Z.Modules) (Scheme.Modules.unitToPushforwardUnit g))
+    (h : IsIso (C := Z.Modules) (AlgebraicGeometry.Scheme.Modules.unitToPushforwardUnit g))
     (O : Z.Opens) : Mono (g.app O) := by
   exact ConcreteCategory.mono_of_injective _
     (ConcreteCategory.bijective_of_isIso
-      ((Scheme.Modules.unitToPushforwardUnit g).app O)).1
+      ((AlgebraicGeometry.Scheme.Modules.unitToPushforwardUnit g).app O)).1
 
 /-- **[Stacks, Tag 0E3X], the faithfulness half.** If `f_*𝒪_X = 𝒪_Y` and `R¹f_*𝒪_X = 0`, then
 the source-forgetful functor on deformations of `f` is faithful. -/
 theorem schemeMorphismSourceForgetful_faithful_of_specialFibre
-    (h0 : IsIso (C := Y.Modules) (Scheme.Modules.unitToPushforwardUnit f))
+    (h0 : IsIso (C := Y.Modules) (AlgebraicGeometry.Scheme.Modules.unitToPushforwardUnit f))
     (hR : IsZero (((Scheme.Modules.pushforward f).rightDerived 1).obj
       (SheafOfModules.unit X.ringCatSheaf))) :
     (schemeMorphismSourceForgetful f pX pY hf).Faithful :=
@@ -145,3 +146,4 @@ end Transport
 end Deformation.Examples
 
 end
+end Stacks

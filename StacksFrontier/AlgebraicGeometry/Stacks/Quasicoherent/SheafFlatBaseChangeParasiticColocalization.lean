@@ -62,6 +62,7 @@ All in the namespace `AlgebraicGeometry.Stack.FlatFppf`.
 * [Stacks Project, Tag 0CQP](https://stacks.math.columbia.edu/tag/0CQP)
 -/
 
+namespace Stacks
 attribute [local instance]
   AlgebraicGeometry.Stack.ParasiticQuotient.commShift_derivedModuleRestriction
 attribute [local instance]
@@ -69,9 +70,10 @@ attribute [local instance]
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Pretriangulated
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.Pretriangulated
 
 namespace AlgebraicGeometry.Stack.FlatFppf
+open scoped _root_.AlgebraicGeometry
 
 universe u w t t'
 
@@ -83,7 +85,7 @@ attribute [local instance] hasSheafCompose_forget_ringCat hasSheafCompose_forget
   wEqualsLocallyBijective_fppfTopology_addCommGrpCat
 
 variable (B : BigFppfSite.{u}) (E : BigEtaleSite.{u}) (h : E.cutoff = B.cutoff)
-  (S : Scheme.{u}) (hS : B.Contains S) (𝒳 : Stack.AlgebraicStacks.{u, w} B S hS)
+  (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S) (𝒳 : Stack.AlgebraicStacks.{u, w} B S hS)
 
 section AnyModels
 
@@ -115,7 +117,7 @@ theorem leftOrthogonal_sheafParasiticFreePart (K : DerivedCategory (fppfModules 
     (derivedModuleLowerShriek B S hS 𝒳) (derivedModuleLowerShriekAdjunction B S hS 𝒳) K
 
 -- Stacks 07B3 (2) in degree 0, for the models at hand; it is proved below at the standard models
-variable (h0 : ∀ M : flatFppfModules B S hS 𝒳, M.IsQuasicoherentOnSite →
+variable (h0 : ∀ M : flatFppfModules B S hS 𝒳, (SheafOfModules.IsQuasicoherentOnSite M) →
     DerivedCategoryB.derivedCategoryB
       (lqcohSheafFbcFppfModules.{u, _, u} B E h S hS 𝒳)
       ((derivedModuleLowerShriek B S hS 𝒳).obj
@@ -213,7 +215,7 @@ theorem exists_iso_sheafParasiticColocalizationTriangle
       (lqcohSheafFbcFppfModules.{u, _, u} B E h S hS 𝒳) P'') :
     ∃ e : Triangle.mk (sheafParasiticFreePartHom B S hS 𝒳 K) b c ≅ Triangle.mk f'' g'' h'',
       e.hom.hom₂ = 𝟙 K :=
-  exists_iso_of_leftOrthogonal _ _ _ _ _ _ _ hT hT''
+  CategoryTheory.Pretriangulated.exists_iso_of_leftOrthogonal _ _ _ _ _ _ _ hT hT''
     (leftOrthogonal_sheafParasiticFreePart B E h S hS 𝒳 K) hE'' hP hP''
 
 end AnyModels
@@ -361,3 +363,4 @@ end StandardModels
 end AlgebraicGeometry.Stack.FlatFppf
 
 end
+end Stacks

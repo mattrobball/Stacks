@@ -69,7 +69,7 @@ variable {Y Z : Scheme.{u}} (F : Z.Modules)
 @[ega "IV 18.5.1" "partial"]
 def dualBundlePullbackIsoPullback :
     dualVectorBundle ((Scheme.Modules.pullback u).obj F) ≅
-      pullback (dualVectorBundleToBase F) u :=
+      Limits.pullback (dualVectorBundleToBase F) u :=
   (isPullback_dualBundleBaseChangeMap u F).isoPullback
 
 /-- The identification `𝐕((u^*ℱ)^∨) ≅ 𝐕(ℱ^∨) ×_Z Y` followed by the first projection is the base
@@ -95,8 +95,8 @@ variable {N' N : Z.Modules} [AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFre
 
 /-- The base change `N' ×_Z Y ⟶ N ×_Z Y` of the embedding `N' ⟶ N` of vector bundles. -/
 def subbundleEmbeddingBaseChange :
-    pullback (dualVectorBundleToBase N') u ⟶
-      pullback (dualVectorBundleToBase N) u :=
+    Limits.pullback (dualVectorBundleToBase N') u ⟶
+      Limits.pullback (dualVectorBundleToBase N) u :=
   pullback.lift (pullback.fst _ u ≫ subbundleEmbedding N' N inc) (pullback.snd _ u)
     ((Category.assoc _ _ _).trans
       ((congrArg (pullback.fst (dualVectorBundleToBase N') u ≫ ·)
@@ -275,7 +275,7 @@ theorem subbundleFlatPullbackBaseChange [LocallyOfFiniteType u] (m : ℤ)
     pullback_map_comp_pullback_map_eq_zero N' N E inc pr w u
   have hseq' : (ShortComplex.mk ((Scheme.Modules.pullback u).map inc)
       ((Scheme.Modules.pullback u).map pr) w').ShortExact :=
-    Scheme.Modules.shortExact_map_pullback_of_finiteLocallyFree u _ hseq
+    AlgebraicGeometry.Scheme.Modules.shortExact_map_pullback_of_finiteLocallyFree u _ hseq
       (inferInstance)
   have := isClosedImmersion_subbundleEmbedding_of_shortExact _ _ _
     ((Scheme.Modules.pullback u).map inc) ((Scheme.Modules.pullback u).map pr) w' hseq'
@@ -331,7 +331,7 @@ variable {Z X : Scheme.{u}} (i : Z ⟶ X) {N' N : Z.Modules}
 /-- The base change `N' ×_X T ⟶ N ×_X T` of the embedding `N' ⟶ N` along a test scheme
 `t : T ⟶ X`, for a morphism `i : Z ⟶ X`. -/
 abbrev subbundleTestEmbedding {T : Scheme.{u}} (t : T ⟶ X) :
-    pullback (dualVectorBundleToBase N' ≫ i) t ⟶ pullback (dualVectorBundleToBase N ≫ i) t :=
+    Limits.pullback (dualVectorBundleToBase N' ≫ i) t ⟶ Limits.pullback (dualVectorBundleToBase N ≫ i) t :=
   subbundleTestBaseChange i (dualVectorBundleToBase N) (subbundleEmbedding N' N inc)
     (subbundleEmbedding_comp_dualVectorBundleToBase N' N inc) t
 
@@ -452,11 +452,11 @@ variable (C : ChowSituation.{u}) {Y : Scheme.{u}} (sY : Y ⟶ C.S) [LocallyOfFin
 `r_j`. -/
 theorem topChernClassCompleted_apply_eq_of (j : _root_.ConnectedComponents Y) :
     (topChernClassCompleted C sY E).val j =
-      DirectSum.of _ (Scheme.Modules.rankOnConnectedComponent E j : ℤ)
-        ((topChernClassCompleted C sY E).val j (Scheme.Modules.rankOnConnectedComponent E j)) := by
+      DirectSum.of _ (AlgebraicGeometry.Scheme.Modules.rankOnConnectedComponent E j : ℤ)
+        ((topChernClassCompleted C sY E).val j (AlgebraicGeometry.Scheme.Modules.rankOnConnectedComponent E j)) := by
   have : IsLocallyNoetherian Y := LocallyOfFiniteType.isLocallyNoetherian sY
   refine DirectSum.ext fun p ↦ ?_
-  by_cases hp : p = (Scheme.Modules.rankOnConnectedComponent E j : ℤ)
+  by_cases hp : p = (AlgebraicGeometry.Scheme.Modules.rankOnConnectedComponent E j : ℤ)
   · subst hp
     exact (DirectSum.of_eq_same _ _).symm
   · refine Eq.trans ?_ (DirectSum.of_eq_of_ne _ _ _ hp).symm
@@ -548,7 +548,7 @@ theorem properChowPushforward_pullback_heq (C : ChowSituation.{u}) {A B X T : Sc
     {h h' : A ⟶ X} (hh : h = h') (g : B ⟶ X) (t : T ⟶ X) (φ : A ⟶ B)
     [LocallyOfFiniteType (pullback.fst h t ≫ sA)] [LocallyOfFiniteType (pullback.fst h' t ≫ sA)]
     [LocallyOfFiniteType (pullback.fst g t ≫ sB)]
-    (v : pullback h t ⟶ pullback g t) [IsProper v] (v' : pullback h' t ⟶ pullback g t)
+    (v : Limits.pullback h t ⟶ Limits.pullback g t) [IsProper v] (v' : Limits.pullback h' t ⟶ Limits.pullback g t)
     [IsProper v'] (hv₁ : v ≫ pullback.fst g t = pullback.fst h t ≫ φ)
     (hv₁' : v' ≫ pullback.fst g t = pullback.fst h' t ≫ φ)
     (hv₂ : v ≫ pullback.snd g t = pullback.snd h t)
@@ -589,8 +589,8 @@ theorem ofFactor_bundle : (𝒩.ofFactor N' inc σ' hσ).bundle = N' :=
 
 /-- The bundle of `ofFactor` is finite locally free of rank `n` when `𝒩'` is. -/
 instance isFiniteLocallyFreeOfRank_ofFactor (n : ℕ)
-    [h : SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} N' n] :
-    SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} (𝒩.ofFactor N' inc σ' hσ).bundle n :=
+    [h : AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} N' n] :
+    AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} (𝒩.ofFactor N' inc σ' hσ).bundle n :=
   h
 
 /-- The surjection of `ofFactor` is `σ' : (𝒩')^∨ ⟶ 𝒞_{Z/X}`. -/
@@ -609,8 +609,8 @@ theorem specialFibreEmbedding_ofFactor_comp_subbundleEmbedding :
       (Category.assoc _ _ _)
   have hb : 𝒩.bundleEmbedding =
       (𝒩.ofFactor N' inc σ' hσ).bundleEmbedding ≫ subbundleEmbedding N' 𝒩.bundle inc :=
-    (congrArg (fun f => (Scheme.Modules.vectorBundleMap Z f).left) h).trans
-      (congrArg Over.Hom.left (Scheme.Modules.vectorBundleMap_comp Z _ _))
+    (congrArg (fun f => (AlgebraicGeometry.Scheme.Modules.vectorBundleMap Z f).left) h).trans
+      (congrArg Over.Hom.left (AlgebraicGeometry.Scheme.Modules.vectorBundleMap_comp Z _ _))
   exact (Category.assoc _ _ _).trans (congrArg (_ ≫ ·)
     ((Category.assoc _ _ _).trans (congrArg (_ ≫ ·) hb.symm)))
 
@@ -663,7 +663,7 @@ theorem subbundleEmbedding_comp_proj :
 
 /-- The base change `N' ×_X T ⟶ N ×_X T` of the embedding along a test scheme `t : T ⟶ X`. -/
 abbrev subbundleTestMap {T : Scheme.{u}} (t : T ⟶ X) :
-    pullback ((𝒩.ofFactor N' inc σ' hσ).proj ≫ i) t ⟶ pullback (𝒩.proj ≫ i) t :=
+    Limits.pullback ((𝒩.ofFactor N' inc σ' hσ).proj ≫ i) t ⟶ Limits.pullback (𝒩.proj ≫ i) t :=
   subbundleTestBaseChange i 𝒩.proj (subbundleEmbedding N' 𝒩.bundle inc)
     (𝒩.subbundleEmbedding_comp_proj N' inc σ' hσ) t
 
@@ -671,8 +671,8 @@ section Pushforward
 
 variable (C : ChowSituation.{u}) (sX : X ⟶ C.S) [LocallyOfFiniteType sX] (sZ : Z ⟶ C.S)
   [LocallyOfFiniteType sZ] (hZ : i ≫ sX = sZ) (r r' : ℕ)
-  [SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} 𝒩.bundle r]
-  [SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} N' r']
+  [AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} 𝒩.bundle r]
+  [AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} N' r']
   (E : Z.Modules) [AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFree.{u, u, u} E]
   (pr : 𝒩.bundle ⟶ E) (w : inc ≫ pr = 0) (hseq : (ShortComplex.mk inc pr w).ShortExact)
 
@@ -771,9 +771,9 @@ end Pushforward
 section Main
 
 variable (C : ChowSituation.{u}) (sX : X ⟶ C.S) [LocallyOfFiniteType sX] (r' e : ℕ)
-  [SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} N' r']
+  [AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} N' r']
   (E : Z.Modules) [AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFree.{u, u, u} E]
-  [SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} E e]
+  [AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} E e]
   (pr : 𝒩.bundle ⟶ E) (w : inc ≫ pr = 0) (hseq : (ShortComplex.mk inc pr w).ShortExact)
 
 /-- Capping with the composite `c_e(ℰ) ∘ c'` of Stacks 0B75, read in degree `r' + e`, is capping
@@ -781,7 +781,7 @@ with `c'` followed by `c_e(ℰ)` on the middle fibre product. -/
 private theorem cap_bivariantClassCongrDeg_composite_heq_chernCap (C : ChowSituation.{u})
     (sX : X ⟶ C.S) [LocallyOfFiniteType sX] (E : Z.Modules)
     [AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFree.{u, u, u} E] (r' e : ℕ)
-    [SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} E e]
+    [AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} E e]
     (c' : BivariantClass C (gysinSystemOfInvertible C) (i ≫ sX) sX i rfl r') {T : Scheme.{u}}
     (t : T ⟶ X) [LocallyOfFiniteType t] (k : ℤ) (α : chowGroup C (t ≫ sX) k) :
     (bivariantClassCongrDeg C (gysinSystemOfInvertible C) (i ≫ sX) sX i rfl

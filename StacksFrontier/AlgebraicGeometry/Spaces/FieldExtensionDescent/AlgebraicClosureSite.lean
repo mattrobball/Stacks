@@ -34,25 +34,27 @@ part (1), and base change of morphisms is the action of that restriction functor
 * [Stacks Project, Tag 03I5](https://stacks.math.columbia.edu/tag/03I5)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Cardinal
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.Cardinal
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- **The spectrum of the algebraic closure of a field of the site is in the site.** The size of
 an affine scheme is the maximum of `ℵ₀` and the cardinality of its ring, the algebraic closure
 of `k` has cardinality at most the maximum of `#k` and `ℵ₀`, and the site's cutoff is
 uncountable. -/
 theorem BigFppfSite.contains_spec_algebraicClosure (B : BigFppfSite.{u}) (k : Type u) [Field k]
-    (hk : B.Contains (Spec (.of k))) :
-    B.Contains (Spec (.of (AlgebraicClosure k))) := by
+    (hk : B.Contains (AlgebraicGeometry.Spec (.of k))) :
+    B.Contains (AlgebraicGeometry.Spec (.of (AlgebraicClosure k))) := by
   have hk' : max ℵ₀ (Cardinal.mk k) < B.cutoff := by
     rw [← Scheme.size_Spec (CommRingCat.of k)]
     exact hk
-  change (Spec (CommRingCat.of (AlgebraicClosure k))).size < B.cutoff
+  change (Scheme.size (AlgebraicGeometry.Spec (CommRingCat.of (AlgebraicClosure k)))) < B.cutoff
   rw [Scheme.size_Spec]
   refine max_lt B.aleph0_lt_cutoff (lt_of_le_of_lt ?_ hk')
   exact (Algebra.IsAlgebraic.cardinalMk_le_max k (AlgebraicClosure k)).trans
@@ -60,7 +62,7 @@ theorem BigFppfSite.contains_spec_algebraicClosure (B : BigFppfSite.{u}) (k : Ty
 
 namespace Space
 
-variable (B : BigFppfSite.{u}) (k : Type u) [Field k] (hk : B.Contains (Spec (.of k)))
+variable (B : BigFppfSite.{u}) (k : Type u) [Field k] (hk : B.Contains (AlgebraicGeometry.Spec (.of k)))
 
 /-- The morphism `Spec k̄ ⟶ Spec k` of the big fppf site attached to the algebraic closure of a
 field of the site. -/
@@ -72,11 +74,11 @@ algebraic space.** This is [Stacks, Tag 03I5] part (1) for
 `AlgebraicGeometry.Space.algebraicClosureMap`; base change of a *morphism* of algebraic spaces
 is the action of the same restriction functor on morphisms. -/
 theorem isAlgebraicSpace_relocalizeRestrict_algebraicClosureMap
-    (X : (BigFppfOver B (Spec (.of k)) hk)ᵒᵖ ⥤ Type u)
-    (hX : IsAlgebraicSpace B (Spec (.of k)) hk X) :
-    IsAlgebraicSpace B (Spec (.of (AlgebraicClosure k))) (B.contains_spec_algebraicClosure k hk)
-      ((OverShriek.relocalizeRestrict (algebraicClosureMap B k hk)).obj X) :=
-  isAlgebraicSpace_relocalizeRestrict B (Spec (.of (AlgebraicClosure k))) (Spec (.of k))
+    (X : (BigFppfOver B (AlgebraicGeometry.Spec (.of k)) hk)ᵒᵖ ⥤ Type u)
+    (hX : IsAlgebraicSpace B (AlgebraicGeometry.Spec (.of k)) hk X) :
+    IsAlgebraicSpace B (AlgebraicGeometry.Spec (.of (AlgebraicClosure k))) (B.contains_spec_algebraicClosure k hk)
+      ((CategoryTheory.OverShriek.relocalizeRestrict (algebraicClosureMap B k hk)).obj X) :=
+  isAlgebraicSpace_relocalizeRestrict B (AlgebraicGeometry.Spec (.of (AlgebraicClosure k))) (AlgebraicGeometry.Spec (.of k))
     (B.contains_spec_algebraicClosure k hk) hk (algebraicClosureMap B k hk) X hX
 
 end Space
@@ -84,3 +86,4 @@ end Space
 end AlgebraicGeometry
 
 end
+end Stacks

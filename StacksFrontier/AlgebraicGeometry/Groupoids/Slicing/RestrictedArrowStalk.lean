@@ -93,20 +93,22 @@ identity section of the chosen restricted groupoid, transported along `arrows_eq
 * [Stacks Project, Tag 0461](https://stacks.math.columbia.edu/tag/0461)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Stacks.Groupoids
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Stacks.Groupoids
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- The local ring of the fibre of `f` at a point of that fibre lying over `x`, as the quotient
 of the local ring at `x` by the extended maximal ideal of the local ring at the image of `x`.
 
 The point of the fibre is taken as data, pinned by its image in the source; the base point is
 likewise given by an equality rather than as the image of `x`. -/
-public noncomputable def quotientStalkEquivFiberStalkAtPoint {X Y : Scheme.{u}} (f : X ⟶ Y)
+public noncomputable def quotientStalkEquivFiberStalkAtPoint {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y)
     (x : X) {y : Y} (h : f x = y) (z : f.fiber y) (hz : f.fiberι y z = x) :
     ((X.presheaf.stalk x) ⧸
         Ideal.map ((Y.presheaf.stalkCongr (.of_eq h.symm)).hom ≫ f.stalkMap x).hom
@@ -119,14 +121,14 @@ public noncomputable def quotientStalkEquivFiberStalkAtPoint {X Y : Scheme.{u}} 
   simp
 
 /-- An isomorphism of schemes carrying one point to another identifies the local rings there. -/
-public noncomputable def stalkRingEquivOfSchemeIso {X Y : Scheme.{u}} (e : X ≅ Y) (x : X)
+public noncomputable def stalkRingEquivOfSchemeIso {X Y : AlgebraicGeometry.Scheme.{u}} (e : X ≅ Y) (x : X)
     {y : Y} (h : e.hom x = y) : Y.presheaf.stalk y ≃+* X.presheaf.stalk x := by
   cases h
   exact (asIso (e.hom.stalkMap x)).commRingCatIsoToRingEquiv
 
 namespace GroupoidScheme
 
-variable {S : Scheme.{u}} (G : GroupoidScheme S) (u : G.objects.left)
+variable {S : AlgebraicGeometry.Scheme.{u}} (G : GroupoidScheme S) (u : G.objects.left)
 
 /-- The morphism `Spec(κ(u)) ⟶ U` from the residue field at a point of the object scheme of a
 groupoid scheme, viewed as a morphism over the base. -/
@@ -282,7 +284,7 @@ public theorem fiberι_restrictedArrowsFiberComparison_hom
         ((restrictedArrowsFiberComparison G u).iso.hom (restrictedIdentityArrow G u w)) =
       sourceFiberIdentity G u := by
   refine sourceFiberIdentity_injective_eq G u _ ?_
-  rw [← Scheme.Hom.comp_apply, ← Scheme.Hom.comp_apply,
+  rw [← AlgebraicGeometry.Scheme.Hom.comp_apply, ← AlgebraicGeometry.Scheme.Hom.comp_apply,
     (restrictedArrowsFiberComparison G u).iso_hom_arrow]
   exact restrictionArrowsToArrows_restrictedIdentityArrow G u w
 
@@ -322,7 +324,7 @@ scheme of the restriction of the groupoid to the residue field at `u`, by
 `sourceFiberQuotientEquivRestrictedArrowStalk`, and that is the dimension of the stabilizer
 fibre, by `ringKrullDim_stalk_restrictedArrows_eq_stabilizerFiber`. -/
 public theorem ringKrullDim_quotient_stalk_sourceFiber_eq_stabilizerFiber
-    [LocallyOfFiniteType G.source.left] [LocallyOfFiniteType G.target.left]
+    [AlgebraicGeometry.LocallyOfFiniteType G.source.left] [AlgebraicGeometry.LocallyOfFiniteType G.target.left]
     (hu : IsFiniteTypePoint u) :
     ringKrullDim ((G.source.left.fiber u).presheaf.stalk (sourceFiberIdentity G u) ⧸
         Ideal.map (targetSourceFiberStalkMap G u).hom
@@ -344,21 +346,21 @@ as a fibre of the target map on the source fibre: Tag 0461 in
 open GroupoidScheme
 
 /-- Swapping the two factors of the inner fibre product of an iterated fibre product. -/
-public noncomputable def pullbackFstSymmIso {R U K : Scheme.{u}} (s t : R ⟶ U) (p : K ⟶ U) :
+public noncomputable def pullbackFstSymmIso {R U K : AlgebraicGeometry.Scheme.{u}} (s t : R ⟶ U) (p : K ⟶ U) :
     pullback (pullback.fst s p ≫ t) p ≅ pullback (pullback.snd p s ≫ t) p :=
   asIso (pullback.map (pullback.fst s p ≫ t) p (pullback.snd p s ≫ t) p
     (pullbackSymmetry s p).hom (𝟙 K) (𝟙 U) (by simp) (by simp))
 
 /-- Exchanging the roles of two morphisms with common target in an iterated fibre product with
 a third one. -/
-public noncomputable def sourceTargetDoubleFiberIso {R U K : Scheme.{u}} (s t : R ⟶ U) (p : K ⟶ U) :
+public noncomputable def sourceTargetDoubleFiberIso {R U K : AlgebraicGeometry.Scheme.{u}} (s t : R ⟶ U) (p : K ⟶ U) :
     pullback (pullback.fst s p ≫ t) p ≅ pullback (pullback.snd p t ≫ s) p :=
   pullbackFstSymmIso s t p ≪≫ pullbackAssoc p s t p ≪≫
     pullbackSymmetry p (pullback.fst t p ≫ s) ≪≫ pullbackFstSymmIso t s p
 
 /-- The stabilizer of the restriction of `G` to the residue field at `u` has the dimension of
 the fibre of the stabilizer of `G` at `u`. -/
-public theorem restrictedStabilizer_fiber_dimension {S : Scheme.{u}}
+public theorem restrictedStabilizer_fiber_dimension {S : AlgebraicGeometry.Scheme.{u}}
     (G : GroupoidScheme S) (u : G.objects.left) :
     topologicalKrullDim (stabilizer (GroupoidScheme.restrict G (residueChart G u)).groupoid).left =
       topologicalKrullDim ((stabilizer G).hom.fiber u) := by
@@ -375,28 +377,28 @@ public theorem restrictedStabilizer_fiber_dimension {S : Scheme.{u}}
 
 /-- The arrow scheme of the restriction of `G` to the residue field at `u` has the dimension of
 the fibre of the stabilizer of `G` at `u`. -/
-public theorem restrictedArrows_dimension_eq_stabilizerFiber {S : Scheme.{u}}
+public theorem restrictedArrows_dimension_eq_stabilizerFiber {S : AlgebraicGeometry.Scheme.{u}}
     (G : GroupoidScheme S) (u : G.objects.left) (hu : IsFiniteTypePoint u)
-    [LocallyOfFinitePresentation G.source.left]
-    [LocallyOfFinitePresentation G.target.left] :
+    [AlgebraicGeometry.LocallyOfFinitePresentation G.source.left]
+    [AlgebraicGeometry.LocallyOfFinitePresentation G.target.left] :
     topologicalKrullDim (GroupoidScheme.restrict G (residueChart G u)).groupoid.arrows.left =
       topologicalKrullDim ((stabilizer G).hom.fiber u) := by
-  have hp : LocallyOfFiniteType (G.objects.left.fromSpecResidueField u) := hu.1
-  have hs : LocallyOfFiniteType
+  have hp : AlgebraicGeometry.LocallyOfFiniteType (G.objects.left.fromSpecResidueField u) := hu.1
+  have hs : AlgebraicGeometry.LocallyOfFiniteType
       (GroupoidScheme.restrict G (residueChart G u)).groupoid.source.left :=
     restrictionSource_locallyOfFiniteType G (G.objects.left.fromSpecResidueField u)
-  have ht : LocallyOfFiniteType
+  have ht : AlgebraicGeometry.LocallyOfFiniteType
       (GroupoidScheme.restrict G (residueChart G u)).groupoid.target.left :=
     restrictionTarget_locallyOfFiniteType G (G.objects.left.fromSpecResidueField u)
   let e : (GroupoidScheme.restrict G (residueChart G u)).groupoid.objects.left ≅
-      Spec (.of (G.objects.left.residueField u)) :=
+      AlgebraicGeometry.Spec (.of (G.objects.left.residueField u)) :=
     eqToIso (congrArg Over.left (GroupoidScheme.restrict G (residueChart G u)).objects_eq)
   exact (GroupoidScheme.topologicalKrullDim_arrows_eq_stabilizer _ e).trans
     (restrictedStabilizer_fiber_dimension G u)
 
 /-- The arrow scheme of the restriction of `G` to the residue field at `u` is the fibre of the
 restricted target map over the image of the identity arrow. -/
-public noncomputable def restrictedArrows_iso_sourceFiberTargetCut {S : Scheme.{u}}
+public noncomputable def restrictedArrows_iso_sourceFiberTargetCut {S : AlgebraicGeometry.Scheme.{u}}
     (G : GroupoidScheme S) (u : G.objects.left) :
     (GroupoidScheme.restrict G (residueChart G u)).groupoid.arrows.left ≅
       (targetOnSourceFiber G u).fiber
@@ -436,3 +438,4 @@ public noncomputable def restrictedArrows_iso_sourceFiberTargetCut {S : Scheme.{
 end AlgebraicGeometry
 
 end
+end Stacks

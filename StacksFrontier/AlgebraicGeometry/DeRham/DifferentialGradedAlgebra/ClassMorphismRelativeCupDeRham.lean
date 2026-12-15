@@ -30,22 +30,24 @@ graded module `Ω^•[n]` (Section 0FU3's `μ_{M[n]}`).
 
 @[expose] public section
 
+namespace Stacks
 attribute [local implicit_reducible] structureSheafRing
 
-open CategoryTheory Opposite TopologicalSpace
+open _root_.CategoryTheory Opposite _root_.TopologicalSpace
 open scoped CategoryTheory.Prod
 
 universe u
 
 namespace AlgebraicGeometry.SheafOfModules
+open scoped _root_.AlgebraicGeometry _root_.AlgebraicGeometry.SheafOfModules
 
 attribute [local instance] HasDerivedCategory.standard
 attribute [local instance] abelianModules hasSheafifyOpens wEqualsLocallyBijectiveOpens
 
-variable {X : RingedSpace.{u, u}} {A : TopCat.Sheaf CommRingCat.{u} X.carrier} {φ : A ⟶ X.sheaf}
-  (B : _root_.SheafOfModules.TensorExteriorSymmetricAlgebras
+variable {X : AlgebraicGeometry.RingedSpace.{u, u}} {A : TopCat.Sheaf CommRingCat.{u} X.carrier} {φ : A ⟶ X.sheaf}
+  (B : SheafOfModules.TensorExteriorSymmetricAlgebras
     (Opens.grothendieckTopology X.carrier) (moduleOfDifferentials.{u, u, u} φ))
-  (D : DeRhamDifferential B) {Y : RingedSpace.{u, u}} (F : baseRingedSpace A ⟶ Y)
+  (D : DeRhamDifferential B) {Y : AlgebraicGeometry.RingedSpace.{u, u}} (F : baseRingedSpace A ⟶ Y)
 
 /-- The relative cup product of Remark 0FU6 is the relative cup product followed by `Rf_*` of the
 derived action of the regular module `Ω^•`. -/
@@ -59,7 +61,7 @@ theorem deRhamRelativeCupProduct_eq_derivedAction :
         (Stacks.Cohomology.DerivedAdjunctionOnRingedSpaces.derivedPushforward F).map
           (derivedAction (S := baseRingedSpace A)
             (deRhamDifferentialGradedAlgebra (X := X) (A := A) (φ := φ) B D)
-            (_root_.SheafOfModules.DifferentialGradedModule.regularModule
+            (SheafOfModules.DifferentialGradedModule.regularModule
               (deRhamDifferentialGradedAlgebra (X := X) (A := A) (φ := φ) B D)))) := by
   have h := dgAction_regular_deRham B D
   exact (congrArg (fun t => Stacks.Cohomology.DerivedRelativeCupProduct.relativeCupProduct F
@@ -115,3 +117,4 @@ theorem deRhamRelativeCupProduct_deRhamClassMorphism (n : ℤ) (ξ : deRhamCohom
     (congrArg (· ≫ _) (deRhamRelativeCupProduct_eq_derivedAction B D F).symm)
 
 end AlgebraicGeometry.SheafOfModules
+end Stacks

@@ -32,18 +32,20 @@ statement of Stacks 07V9 are written in this tree.
 * [Stacks Project, Tag 07V9](https://stacks.math.columbia.edu/tag/07V9)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasWeakSheafify_over
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsLocallyBijective_over
 
 @[expose] public section
 
-open CategoryTheory Opposite
+open _root_.CategoryTheory Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {X : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (hX : IsAlgebraicSpace B S hS X)
 
 /-- The sieve on an étale chart `T` of the charts `T' ⟶ T` over which the restriction of a
@@ -103,7 +105,7 @@ structure FiniteAffineChartCover (P : AlgebraicSpaces B S hS) where
   /-- The charts of the covering. -/
   T : ι → SmallEtale B S hS P.obj
   /-- The charts of the covering are affine. -/
-  isAffine : ∀ k, IsAffine ((BigFppfOver.toScheme B S hS).obj
+  isAffine : ∀ k, AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj
     ((SmallEtale.toOver B S hS P.obj).obj (T k)))
   /-- The charts cover `P`. -/
   coversTop : (SmallEtale.topology B S hS P.obj).CoversTop T
@@ -114,7 +116,7 @@ structure FiniteAffineChartCover (P : AlgebraicSpaces B S hS) where
   /-- The second projection of an overlap. -/
   p₂ : ∀ k l, T₂ k l ⟶ T l
   /-- The overlaps are affine. -/
-  isAffine₂ : ∀ k l, IsAffine ((BigFppfOver.toScheme B S hS).obj
+  isAffine₂ : ∀ k l, AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj
     ((SmallEtale.toOver B S hS P.obj).obj (T₂ k l)))
   /-- Every chart mapping to two members of the covering factors through their overlap. -/
   factor : ∀ k l {Y : SmallEtale B S hS P.obj} (a : Y ⟶ T k) (b : Y ⟶ T l),
@@ -123,3 +125,4 @@ structure FiniteAffineChartCover (P : AlgebraicSpaces B S hS) where
 end AlgebraicGeometry.Space
 
 end
+end Stacks

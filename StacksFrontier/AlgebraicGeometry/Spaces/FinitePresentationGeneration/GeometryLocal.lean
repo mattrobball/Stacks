@@ -21,6 +21,7 @@ together.
 * `AlgebraicGeometry.Space.isFinitePresentation_over_etaleModulePullback_iff`.
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify_over_over
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasWeakSheafify_over
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsLocallyBijective_over
@@ -29,13 +30,14 @@ attribute [local instance]
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {X Y : AlgebraicSpaces B S hS}
 
 /-- **Finite presentation on a slice is unchanged by étale restriction.**  For an étale
@@ -72,3 +74,4 @@ theorem isFinitePresentation_over_etaleModulePullback_iff (f : Y ⟶ X)
 end AlgebraicGeometry.Space
 
 end
+end Stacks

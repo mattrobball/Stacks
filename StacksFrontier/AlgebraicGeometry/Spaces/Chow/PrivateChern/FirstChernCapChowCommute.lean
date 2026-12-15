@@ -24,13 +24,15 @@ As a consequence the first Chern classes of Stacks 0ERZ of two modules of rank o
 * [Stacks Project, Tag 0ERZ](https://stacks.math.columbia.edu/tag/0ERZ)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u
 
 namespace AlgebraicGeometry.Space.PrivateChern
+open scoped _root_.AlgebraicGeometry
 
 variable (D : BaseSpaceDimensionSituation.{u})
     {X : (BigFppfOver D.site D.base D.base_mem)ᵒᵖ ⥤ Type u} (sX : X ⟶ D.space)
@@ -68,3 +70,4 @@ theorem chernCap_one_commute {P : D.Ambient} {sP : P ⟶ D.space} (hP : D.IsGood
 end AlgebraicGeometry.Space.PrivateChern
 
 end
+end Stacks

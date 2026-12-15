@@ -138,7 +138,7 @@ arbitrary submonoid `M`.
 @[stacks 00T3 "First assertion: any localization `S_g` is smooth over `R`. `Algebra.Smooth` is
 Definition 00T2 (Mathlib's formal smoothness is the cotangent condition, plus finite presentation).
 The localization is an abstract `IsLocalization.Away g S'`. See the module docstring."]
-public theorem Algebra.Smooth.localization_away {R S S' : Type*} [CommRing R] [CommRing S]
+public theorem _root_.Stacks.Algebra.Smooth.localization_away {R S S' : Type*} [CommRing R] [CommRing S]
     [CommRing S'] [Algebra R S] [Algebra R S'] [Algebra S S'] [IsScalarTower R S S']
     [Algebra.Smooth R S] (g : S) [IsLocalization.Away g S'] :
     Algebra.Smooth R S' :=
@@ -154,7 +154,7 @@ is smooth. Stated as the `Algebra.Smooth` analogue of `Algebra.FormallySmooth.lo
 the base is localized at an arbitrary submonoid `M`, and the hypothesis on `f` is the pair
 `[Algebra Rₘ Sₘ] [IsScalarTower R Rₘ Sₘ]`. `Algebra.Smooth` is Definition 00T2 (Mathlib's
 formal smoothness is the cotangent condition, plus finite presentation). See the module docstring."]
-public theorem Algebra.Smooth.localization_base {R Rₘ Sₘ : Type*} [CommRing R] [CommRing Rₘ]
+public theorem _root_.Stacks.Algebra.Smooth.localization_base {R Rₘ Sₘ : Type*} [CommRing R] [CommRing Rₘ]
     [CommRing Sₘ] [Algebra R Rₘ] [Algebra R Sₘ] [Algebra Rₘ Sₘ] [IsScalarTower R Rₘ Sₘ]
     (M : Submonoid R) [IsLocalization M Rₘ] [Algebra.Smooth R Sₘ] :
     Algebra.Smooth Rₘ Sₘ :=

@@ -28,8 +28,8 @@ is nondegenerate in the first variable: a nonzero `y ∈ Extʲ(𝒪_X, ℰ) = H�
 * [Stacks Project, Tag 0D1R](https://stacks.math.columbia.edu/tag/0D1R)
 -/
 
-attribute [local instance] ModuleCat.hasDerivedCategory
-attribute [local instance] AlgebraicGeometry.Scheme.Modules.hasDerivedCategory
+attribute [local instance] Stacks.ModuleCat.hasDerivedCategory
+attribute [local instance] Stacks.AlgebraicGeometry.Scheme.Modules.hasDerivedCategory
 
 @[expose] public noncomputable section
 
@@ -43,7 +43,7 @@ variable {k : Type u} [Field k] {X : Scheme.{u}} (f : X ⟶ Spec (.of k)) [IsPro
 
 /-- `𝒪_X[0]` in the two presentations used by `homToHomology` and by `Ext`. -/
 def structureSheafSingleIso :
-    (DerivedCategory.singleFunctor X.Modules 0).obj (Scheme.Modules.unitModule X) ≅
+    (DerivedCategory.singleFunctor X.Modules 0).obj (AlgebraicGeometry.Scheme.Modules.unitModule X) ≅
       structureSheafSingle (X := X) :=
   (DerivedCategory.singleFunctorIsoCompQ X.Modules 0).app _ ≪≫
     ((DerivedCategory.quotientCompQhIso X.Modules).app _).symm
@@ -62,8 +62,8 @@ equidimensional of dimension `d` over a field, `ℰ` quasi-coherent and `i + j =
 theorem exists_ext_comp_ne_zero_of_ne_zero (hCM : AlgebraicGeometry.IsCohenMacaulay X)
     (hequi : TopologicalSpace.Equidimensional X) (d : ℕ) (hd : topologicalKrullDim X = d)
     (E : X.Modules) [E.IsQuasicoherent] (i j : ℕ) (hij : j + i = d)
-    (y : Ext.{u} (Scheme.Modules.unitModule X) E j) (hy : y ≠ 0) :
-    ∃ β : Ext.{u} E (dualizingModule f) i, y.comp β hij ≠ 0 := by
+    (y : Abelian.Ext.{u} (AlgebraicGeometry.Scheme.Modules.unitModule X) E j) (hy : y ≠ 0) :
+    ∃ β : Abelian.Ext.{u} E (dualizingModule f) i, y.comp β hij ≠ 0 := by
   let M := shiftedSingleQuasiCoherent E (j : ℤ)
   let ŷ : structureSheafSingle (X := X) ⟶ M.obj := (structureSheafSingleIso (X := X)).inv ≫ y.hom
   have hŷ : ŷ ≠ 0 := by
@@ -71,7 +71,7 @@ theorem exists_ext_comp_ne_zero_of_ne_zero (hCM : AlgebraicGeometry.IsCohenMacau
     apply hy
     have h' : ((structureSheafSingleIso (X := X)).hom ≫ ŷ) = 0 := by rw [h, Limits.comp_zero]
     have h'' : (y.hom : (DerivedCategory.singleFunctor X.Modules 0).obj
-        (Scheme.Modules.unitModule X) ⟶ M.obj) = 0 := by
+        (AlgebraicGeometry.Scheme.Modules.unitModule X) ⟶ M.obj) = 0 := by
       simpa [ŷ] using h'
     apply Ext.ext
     rw [Ext.zero_hom]

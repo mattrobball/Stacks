@@ -75,13 +75,15 @@ Condition (4) is presentation-free and so takes no presentation argument, matchi
 * [Stacks Project, Tag 0ALN](https://stacks.math.columbia.edu/tag/0ALN)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u v
 
 namespace Algebra.Extension
+open scoped _root_.Algebra _root_.Algebra.Extension
 
 /-- **A relation modulo `J²` read in the conormal module.**  If `β · g` lies in
 `(f₁, …, f_t) + J²` for elements `fⱼ` of `J`, then the class of `β · g` in `J / J²` — that is,
@@ -93,8 +95,8 @@ public theorem cotangentMk_smul_mem_span {R S : Type*} [CommRing R] [CommRing S]
     (P : Algebra.Extension R S) {ι : Type*} [Finite ι] (f : ι → P.ker) (β : P.Ring)
     (g : P.ker)
     (h : β * (g : P.Ring) ∈ Ideal.span (Set.range fun i => (f i : P.Ring)) + P.ker ^ 2) :
-    algebraMap P.Ring S β • Cotangent.mk g ∈
-      Submodule.span S (Set.range fun i => Cotangent.mk (f i)) := by
+    algebraMap P.Ring S β • Algebra.Extension.Cotangent.mk g ∈
+      Submodule.span S (Set.range fun i => Algebra.Extension.Cotangent.mk (f i)) := by
   have := Fintype.ofFinite ι
   rw [Submodule.add_eq_sup] at h
   obtain ⟨s, hs, q, hq, hsq⟩ := Submodule.mem_sup.mp h
@@ -103,7 +105,7 @@ public theorem cotangentMk_smul_mem_span {R S : Type*} [CommRing R] [CommRing S]
   have hqmem : q ∈ P.ker := Ideal.pow_le_self two_ne_zero hq
   have hsplit : β • g = (⟨s, hsmem⟩ : P.ker) + ⟨q, hqmem⟩ :=
     Subtype.ext (by simpa [smul_eq_mul] using hsq.symm)
-  have hzero : Cotangent.mk (⟨q, hqmem⟩ : P.ker) = 0 := (Cotangent.mk_eq_zero_iff _).mpr hq
+  have hzero : Algebra.Extension.Cotangent.mk (⟨q, hqmem⟩ : P.ker) = 0 := (Algebra.Extension.Cotangent.mk_eq_zero_iff _).mpr hq
   obtain ⟨c, hc⟩ := (Submodule.mem_span_range_iff_exists_fun P.Ring).mp hs
   have hsum : (⟨s, hsmem⟩ : P.ker) = ∑ i, c i • f i := Subtype.ext (by simpa using hc.symm)
   rw [← Cotangent.mk_smul_algebraMap, hsplit, map_add, hzero, add_zero, hsum, map_sum]
@@ -458,3 +460,4 @@ public theorem tfae_isRigEtale (B : AdicFiniteTypeAlgebra.{u, v} A I)
 end Rig
 
 end
+end Stacks

@@ -232,10 +232,10 @@ theorem isIso_comp_of_isIso_on_open_cover_scheme (w : g' ≫ f = f' ≫ g) {ι :
     (φ : (derivedPullback g'.toLRSHom.toShHom).obj K ⟶ K')
     (hloc : ∀ t, IsIso ((derivedPullback (V t).ι.toLRSHom.toShHom).map
       (derivedBaseChangeMap g'.toLRSHom.toShHom f'.toLRSHom.toShHom f.toLRSHom.toShHom
-        g.toLRSHom.toShHom (comp_toShHom_of_comm w) K ≫
+        g.toLRSHom.toShHom (AlgebraicGeometry.comp_toShHom_of_comm w) K ≫
         (derivedPushforward f'.toLRSHom.toShHom).map φ))) :
     IsIso (derivedBaseChangeMap g'.toLRSHom.toShHom f'.toLRSHom.toShHom f.toLRSHom.toShHom
-        g.toLRSHom.toShHom (comp_toShHom_of_comm w) K ≫
+        g.toLRSHom.toShHom (AlgebraicGeometry.comp_toShHom_of_comm w) K ≫
       (derivedPushforward f'.toLRSHom.toShHom).map φ) :=
   isIso_comp_of_isIso_on_open_cover _ _ _ _ _ V hV K K' φ hloc
 
@@ -260,7 +260,7 @@ theorem isIso_comp_of_affineCharts (sq : IsPullback g' f' f g)
       ∀ hle : V' ≤ g ⁻¹ᵁ V,
       repGood% f f' g' V.ι V'.ι (g.resLE V V' hle) K K' φ (f ⁻¹ᵁ V)) :
     IsIso (derivedBaseChangeMap g'.toLRSHom.toShHom f'.toLRSHom.toShHom f.toLRSHom.toShHom
-        g.toLRSHom.toShHom (comp_toShHom_of_comm sq.w) K ≫
+        g.toLRSHom.toShHom (AlgebraicGeometry.comp_toShHom_of_comm sq.w) K ≫
       (derivedPushforward f'.toLRSHom.toShHom).map φ) := by
   have hex : ∀ x : S', ∃ (V : S.Opens) (V' : S'.Opens), IsAffineOpen V ∧ IsAffineOpen V' ∧
       V' ≤ g ⁻¹ᵁ V ∧ x ∈ V' := by
@@ -279,16 +279,16 @@ theorem isIso_comp_of_affineCharts (sq : IsPullback g' f' f g)
   obtain ⟨w₁, _⟩ := exists_isIso_derivedBaseChangeMap_restrict f (Vb x) K
   obtain ⟨w₂, _⟩ := exists_isIso_derivedBaseChangeMap_restrict f' (Vp x) K'
   have key := isIso_derivedPullback_map_comp_of_chart g'.toLRSHom.toShHom f'.toLRSHom.toShHom
-    f.toLRSHom.toShHom g.toLRSHom.toShHom (comp_toShHom_of_comm sq.w)
+    f.toLRSHom.toShHom g.toLRSHom.toShHom (AlgebraicGeometry.comp_toShHom_of_comm sq.w)
     (f ⁻¹ᵁ Vb x).ι.toLRSHom.toShHom (f' ⁻¹ᵁ Vp x).ι.toLRSHom.toShHom
     (f ∣_ Vb x).toLRSHom.toShHom (f' ∣_ Vp x).toLRSHom.toShHom
     (g'.resLE (f ⁻¹ᵁ Vb x) (f' ⁻¹ᵁ Vp x)
       (preimage_le_preimage_of_comm g' f' f g sq.w (hlep x))).toLRSHom.toShHom
     (g.resLE (Vb x) (Vp x) (hlep x)).toLRSHom.toShHom (Vb x).ι.toLRSHom.toShHom
     (Vp x).ι.toLRSHom.toShHom
-    (comp_toShHom_of_comm (Scheme.Hom.resLE_comp_ι g' _))
-    (comp_toShHom_of_comm (isPullback_resLE_morphismRestrict sq (hlep x)).w) w₁ w₂
-    (comp_toShHom_of_comm (Scheme.Hom.resLE_comp_ι g (hlep x))) K K' φ
+    (AlgebraicGeometry.comp_toShHom_of_comm (Scheme.Hom.resLE_comp_ι g' _))
+    (AlgebraicGeometry.comp_toShHom_of_comm (isPullback_resLE_morphismRestrict sq (hlep x)).w) w₁ w₂
+    (AlgebraicGeometry.comp_toShHom_of_comm (Scheme.Hom.resLE_comp_ι g (hlep x))) K K' φ
   have h2 := haff (Vb x) (Vp x) (hVb x) (hVp x) (hlep x) (f ⁻¹ᵁ Vb x).ι (f' ⁻¹ᵁ Vp x).ι
     (f ∣_ Vb x) (f' ∣_ Vp x)
     (g'.resLE (f ⁻¹ᵁ Vb x) (f' ⁻¹ᵁ Vp x) (preimage_le_preimage_of_comm g' f' f g sq.w (hlep x)))

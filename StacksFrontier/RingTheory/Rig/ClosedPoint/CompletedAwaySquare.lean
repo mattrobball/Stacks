@@ -48,6 +48,7 @@ of that equality is the last arrow of the lower route.
 * [Stacks Project, Tag 0GGR](https://stacks.math.columbia.edu/tag/0GGR)
 -/
 
+namespace Stacks
 @[expose] public section
 
 namespace Rig
@@ -296,7 +297,7 @@ public theorem restrictedPowerSeriesCompletedAwayEquiv_naturality (I : Ideal A) 
         (algebraMap B (Localization.Away (algebraMap A B f)))).map
       (algebraMap (Localization.Away (algebraMap A B f))
         (CompletedAway (I.map (algebraMap A B)) (algebraMap A B f)))
-  have hTadic : IsAdic (coefficientIdeal (completedAwayCoefficientIdeal
+  have hTadic : _root_.IsAdic (coefficientIdeal (completedAwayCoefficientIdeal
       (I.map (algebraMap A B)) (algebraMap A B f)) σ) :=
     isAdic_coefficientIdeal _ hJhat σ
   have hdense : DenseRange (algebraMap (Localization.Away (coefficientRingHom I σ f))
@@ -342,3 +343,4 @@ end
 end Rig
 
 end
+end Stacks

@@ -160,7 +160,7 @@ lemma injective_smul_oTrivBasis {V : Opens X}
   simpa only [oTrivBasis, map_smul, LinearEquiv.apply_symm_apply, smul_eq_mul, mul_one] using
     congrArg (oTriv X L θ) hpq
 
-variable (s : MeromorphicSection.{u, u} X.sheaf L)
+variable (s : AlgebraicGeometry.MeromorphicSection.{u, u} X.sheaf L)
 
 /-- The canonical map to the sheaf of meromorphic sections is linear on sections. -/
 lemma toK_app_smul (V : Opens X) (c : oScalar X V) (y : (L.val.obj (op V) : Type u)) :

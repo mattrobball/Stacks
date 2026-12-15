@@ -59,9 +59,10 @@ and of the Stacks Tag 09JJ development. The report accompanying this file names 
 * [Stacks Project, Tag 09QI](https://stacks.math.columbia.edu/tag/09QI)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 namespace DifferentialGradedModule
 
@@ -105,3 +106,4 @@ theorem derivedProductIsLimit (A : DifferentialGradedAlgebra.{u, v} R)
 end DifferentialGradedModule
 
 end
+end Stacks

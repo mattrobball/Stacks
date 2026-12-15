@@ -20,9 +20,9 @@ inverse.
 -- `D(R)` for `R`-modules.
 -- `D(R)` for sheaves of modules on a small site.
 -- `D(𝒪_X)` for a scheme.
-attribute [local instance] ModuleCat.hasDerivedCategory
-attribute [local instance] SheafOfModules.hasDerivedCategory
-attribute [local instance] AlgebraicGeometry.Scheme.Modules.hasDerivedCategory
+attribute [local instance] Stacks.ModuleCat.hasDerivedCategory
+attribute [local instance] Stacks.SheafOfModules.hasDerivedCategory
+attribute [local instance] Stacks.AlgebraicGeometry.Scheme.Modules.hasDerivedCategory
 
 @[expose] public noncomputable section
 
@@ -45,8 +45,8 @@ private lemma eq_hom_of_comp_eq_id {C : Type*} [Category C] {A B : C} (e : A ≅
 theorem quasiCoherentDerivedPullback_η_hom :
     (Functor.OplaxMonoidal.η (quasiCoherentDerivedPullback' f)).hom =
       (derivedPullbackStructureSheafIso f).hom := by
-  let := Scheme.Modules.canonicalDerivedMonoidal X
-  let := Scheme.Modules.canonicalDerivedMonoidal Y
+  let := AlgebraicGeometry.Scheme.Modules.canonicalDerivedMonoidal X
+  let := AlgebraicGeometry.Scheme.Modules.canonicalDerivedMonoidal Y
   let : (derivedPullback f).Monoidal :=
     Stacks.Cohomology.DerivedPullbackTensor.derivedPullbackCanonicalMonoidal f.toLRSHom.toShHom
   have hη :

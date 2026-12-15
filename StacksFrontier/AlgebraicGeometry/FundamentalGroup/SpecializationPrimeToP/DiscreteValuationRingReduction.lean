@@ -124,7 +124,7 @@ namespace AlgebraicGeometry
 /-- **A bijective continuous homomorphism from a compact group to a Hausdorff group is an
 isomorphism of topological groups.** The inverse is continuous because a continuous bijection from
 a compact space to a Hausdorff space is a homeomorphism. -/
-def continuousMulEquivOfBijective {G H : Type*} [Group G] [TopologicalSpace G] [Group H]
+def _root_.Stacks.AlgebraicGeometry.continuousMulEquivOfBijective {G H : Type*} [Group G] [TopologicalSpace G] [Group H]
     [TopologicalSpace H] [CompactSpace G] [T2Space H] (φ : G →ₜ* H)
     (hbij : Function.Bijective φ) : G ≃ₜ* H :=
   ContinuousMulEquiv.mk'
@@ -132,9 +132,9 @@ def continuousMulEquivOfBijective {G H : Type*} [Group G] [TopologicalSpace G] [
 
 /-- The isomorphism `continuousMulEquivOfBijective φ hbij` agrees with `φ` pointwise. -/
 @[simp]
-theorem continuousMulEquivOfBijective_apply {G H : Type*} [Group G] [TopologicalSpace G]
+theorem _root_.Stacks.AlgebraicGeometry.continuousMulEquivOfBijective_apply {G H : Type*} [Group G] [TopologicalSpace G]
     [Group H] [TopologicalSpace H] [CompactSpace G] [T2Space H] (φ : G →ₜ* H)
-    (hbij : Function.Bijective φ) (g : G) : continuousMulEquivOfBijective φ hbij g = φ g :=
+    (hbij : Function.Bijective φ) (g : G) : Stacks.AlgebraicGeometry.continuousMulEquivOfBijective φ hbij g = φ g :=
   rfl
 
 /-! ### Descending along a cartesian square -/
@@ -156,62 +156,62 @@ determined by the square; those morphisms are isomorphisms because the square is
 (`AlgebraicGeometry.isIso_fiberOverGeometricPointSquareMap`), so the vertical maps are bijective,
 hence isomorphisms of topological groups, the fundamental groups being compact Hausdorff. Now
 `Stacks.FundamentalGroup.forall_lift_of_comm_continuousMulEquiv` applies. -/
-theorem forall_lift_primeToP_isSpecializationMap_of_isPullback {Y X T S : Scheme.{u}} (a : Y ⟶ X)
+theorem _root_.Stacks.AlgebraicGeometry.forall_lift_primeToP_isSpecializationMap_of_isPullback {Y X T S : Scheme.{u}} (a : Y ⟶ X)
     (g : Y ⟶ T) (f : X ⟶ S) (b : T ⟶ S) (hsq : IsPullback a g f b) (p : ℕ) [IsProper f]
-    [GeometricallyConnected f] [IsProper g] [GeometricallyConnected g] (t' t : GeometricPoint T)
-    (y' : GeometricPoint (fiberOverGeometricPoint g t'))
-    (y : GeometricPoint (fiberOverGeometricPoint g t))
-    (sp : EtaleFundamentalGroup (fiberOverGeometricPoint g t') y' →ₜ*
-      EtaleFundamentalGroup (fiberOverGeometricPoint g t) y)
-    (hsp : IsSpecializationMap g t' t y' y sp)
-    (H : ∀ sp' : EtaleFundamentalGroup (fiberOverGeometricPoint f (t'.map b))
-            (y'.map (fiberOverGeometricPointSquareMap a g f b hsq.w t')) →ₜ*
-          EtaleFundamentalGroup (fiberOverGeometricPoint f (t.map b))
-            (y.map (fiberOverGeometricPointSquareMap a g f b hsq.w t)),
-        IsSpecializationMap f (t'.map b) (t.map b)
-            (y'.map (fiberOverGeometricPointSquareMap a g f b hsq.w t'))
-            (y.map (fiberOverGeometricPointSquareMap a g f b hsq.w t)) sp' →
-          ∀ N : Subgroup (EtaleFundamentalGroup (fiberOverGeometricPoint f (t'.map b))
-              (y'.map (fiberOverGeometricPointSquareMap a g f b hsq.w t'))),
+    [GeometricallyConnected f] [IsProper g] [GeometricallyConnected g] (t' t : Stacks.AlgebraicGeometry.GeometricPoint T)
+    (y' : Stacks.AlgebraicGeometry.GeometricPoint (Stacks.AlgebraicGeometry.fiberOverGeometricPoint g t'))
+    (y : Stacks.AlgebraicGeometry.GeometricPoint (Stacks.AlgebraicGeometry.fiberOverGeometricPoint g t))
+    (sp : Stacks.AlgebraicGeometry.EtaleFundamentalGroup (Stacks.AlgebraicGeometry.fiberOverGeometricPoint g t') y' →ₜ*
+      Stacks.AlgebraicGeometry.EtaleFundamentalGroup (Stacks.AlgebraicGeometry.fiberOverGeometricPoint g t) y)
+    (hsp : Stacks.AlgebraicGeometry.IsSpecializationMap g t' t y' y sp)
+    (H : ∀ sp' : Stacks.AlgebraicGeometry.EtaleFundamentalGroup (Stacks.AlgebraicGeometry.fiberOverGeometricPoint f (t'.map b))
+            (y'.map (Stacks.AlgebraicGeometry.fiberOverGeometricPointSquareMap a g f b hsq.w t')) →ₜ*
+          Stacks.AlgebraicGeometry.EtaleFundamentalGroup (Stacks.AlgebraicGeometry.fiberOverGeometricPoint f (t.map b))
+            (y.map (Stacks.AlgebraicGeometry.fiberOverGeometricPointSquareMap a g f b hsq.w t)),
+        Stacks.AlgebraicGeometry.IsSpecializationMap f (t'.map b) (t.map b)
+            (y'.map (Stacks.AlgebraicGeometry.fiberOverGeometricPointSquareMap a g f b hsq.w t'))
+            (y.map (Stacks.AlgebraicGeometry.fiberOverGeometricPointSquareMap a g f b hsq.w t)) sp' →
+          ∀ N : Subgroup (Stacks.AlgebraicGeometry.EtaleFundamentalGroup (Stacks.AlgebraicGeometry.fiberOverGeometricPoint f (t'.map b))
+              (y'.map (Stacks.AlgebraicGeometry.fiberOverGeometricPointSquareMap a g f b hsq.w t'))),
             N.Normal →
-            IsOpen (N : Set (EtaleFundamentalGroup (fiberOverGeometricPoint f (t'.map b))
-              (y'.map (fiberOverGeometricPointSquareMap a g f b hsq.w t')))) →
+            IsOpen (N : Set (Stacks.AlgebraicGeometry.EtaleFundamentalGroup (Stacks.AlgebraicGeometry.fiberOverGeometricPoint f (t'.map b))
+              (y'.map (Stacks.AlgebraicGeometry.fiberOverGeometricPointSquareMap a g f b hsq.w t')))) →
             ¬ p ∣ N.index →
-            ∃ M : Subgroup (EtaleFundamentalGroup (fiberOverGeometricPoint f (t.map b))
-                (y.map (fiberOverGeometricPointSquareMap a g f b hsq.w t))),
+            ∃ M : Subgroup (Stacks.AlgebraicGeometry.EtaleFundamentalGroup (Stacks.AlgebraicGeometry.fiberOverGeometricPoint f (t.map b))
+                (y.map (Stacks.AlgebraicGeometry.fiberOverGeometricPointSquareMap a g f b hsq.w t))),
               M.Normal ∧
-              IsOpen (M : Set (EtaleFundamentalGroup (fiberOverGeometricPoint f (t.map b))
-                (y.map (fiberOverGeometricPointSquareMap a g f b hsq.w t)))) ∧
+              IsOpen (M : Set (Stacks.AlgebraicGeometry.EtaleFundamentalGroup (Stacks.AlgebraicGeometry.fiberOverGeometricPoint f (t.map b))
+                (y.map (Stacks.AlgebraicGeometry.fiberOverGeometricPointSquareMap a g f b hsq.w t)))) ∧
                 M.comap sp'.toMonoidHom = N) :
-    ∀ N : Subgroup (EtaleFundamentalGroup (fiberOverGeometricPoint g t') y'),
-      N.Normal → IsOpen (N : Set (EtaleFundamentalGroup (fiberOverGeometricPoint g t') y')) →
+    ∀ N : Subgroup (Stacks.AlgebraicGeometry.EtaleFundamentalGroup (Stacks.AlgebraicGeometry.fiberOverGeometricPoint g t') y'),
+      N.Normal → IsOpen (N : Set (Stacks.AlgebraicGeometry.EtaleFundamentalGroup (Stacks.AlgebraicGeometry.fiberOverGeometricPoint g t') y')) →
       ¬ p ∣ N.index →
-      ∃ M : Subgroup (EtaleFundamentalGroup (fiberOverGeometricPoint g t) y),
-        M.Normal ∧ IsOpen (M : Set (EtaleFundamentalGroup (fiberOverGeometricPoint g t) y)) ∧
+      ∃ M : Subgroup (Stacks.AlgebraicGeometry.EtaleFundamentalGroup (Stacks.AlgebraicGeometry.fiberOverGeometricPoint g t) y),
+        M.Normal ∧ IsOpen (M : Set (Stacks.AlgebraicGeometry.EtaleFundamentalGroup (Stacks.AlgebraicGeometry.fiberOverGeometricPoint g t) y)) ∧
           M.comap sp.toMonoidHom = N := by
   obtain ⟨sp', hsp', hcomm⟩ :=
-    exists_isSpecializationMap_comm_square a g f b hsq.w t' t y' y sp hsp
-  have := isIso_fiberOverGeometricPointSquareMap a g f b hsq t'
-  have := isIso_fiberOverGeometricPointSquareMap a g f b hsq t
-  let : CompactSpace (EtaleFundamentalGroup (fiberOverGeometricPoint g t') y') :=
-    compactSpace_etaleFundamentalGroup _ y'
-  let : T2Space (EtaleFundamentalGroup (fiberOverGeometricPoint f (t'.map b))
-      (y'.map (fiberOverGeometricPointSquareMap a g f b hsq.w t'))) :=
-    t2Space_etaleFundamentalGroup _ _
-  let : CompactSpace (EtaleFundamentalGroup (fiberOverGeometricPoint g t) y) :=
-    compactSpace_etaleFundamentalGroup _ y
-  let : T2Space (EtaleFundamentalGroup (fiberOverGeometricPoint f (t.map b))
-      (y.map (fiberOverGeometricPointSquareMap a g f b hsq.w t))) :=
-    t2Space_etaleFundamentalGroup _ _
+    Stacks.AlgebraicGeometry.exists_isSpecializationMap_comm_square a g f b hsq.w t' t y' y sp hsp
+  have := Stacks.AlgebraicGeometry.isIso_fiberOverGeometricPointSquareMap a g f b hsq t'
+  have := Stacks.AlgebraicGeometry.isIso_fiberOverGeometricPointSquareMap a g f b hsq t
+  let : CompactSpace (Stacks.AlgebraicGeometry.EtaleFundamentalGroup (Stacks.AlgebraicGeometry.fiberOverGeometricPoint g t') y') :=
+    Stacks.AlgebraicGeometry.compactSpace_etaleFundamentalGroup _ y'
+  let : T2Space (Stacks.AlgebraicGeometry.EtaleFundamentalGroup (Stacks.AlgebraicGeometry.fiberOverGeometricPoint f (t'.map b))
+      (y'.map (Stacks.AlgebraicGeometry.fiberOverGeometricPointSquareMap a g f b hsq.w t'))) :=
+    Stacks.AlgebraicGeometry.t2Space_etaleFundamentalGroup _ _
+  let : CompactSpace (Stacks.AlgebraicGeometry.EtaleFundamentalGroup (Stacks.AlgebraicGeometry.fiberOverGeometricPoint g t) y) :=
+    Stacks.AlgebraicGeometry.compactSpace_etaleFundamentalGroup _ y
+  let : T2Space (Stacks.AlgebraicGeometry.EtaleFundamentalGroup (Stacks.AlgebraicGeometry.fiberOverGeometricPoint f (t.map b))
+      (y.map (Stacks.AlgebraicGeometry.fiberOverGeometricPointSquareMap a g f b hsq.w t))) :=
+    Stacks.AlgebraicGeometry.t2Space_etaleFundamentalGroup _ _
   exact forall_lift_of_comm_continuousMulEquiv sp sp'
-    (continuousMulEquivOfBijective
-      (etaleFundamentalGroupMap (fiberOverGeometricPointSquareMap a g f b hsq.w t') y')
-      ⟨injective_etaleFundamentalGroupMap_of_isIso _ y',
-        surjective_etaleFundamentalGroupMap_of_isIso _ y'⟩)
-    (continuousMulEquivOfBijective
-      (etaleFundamentalGroupMap (fiberOverGeometricPointSquareMap a g f b hsq.w t) y)
-      ⟨injective_etaleFundamentalGroupMap_of_isIso _ y,
-        surjective_etaleFundamentalGroupMap_of_isIso _ y⟩)
+    (Stacks.AlgebraicGeometry.continuousMulEquivOfBijective
+      (Stacks.AlgebraicGeometry.etaleFundamentalGroupMap (Stacks.AlgebraicGeometry.fiberOverGeometricPointSquareMap a g f b hsq.w t') y')
+      ⟨Stacks.AlgebraicGeometry.injective_etaleFundamentalGroupMap_of_isIso _ y',
+        Stacks.AlgebraicGeometry.surjective_etaleFundamentalGroupMap_of_isIso _ y'⟩)
+    (Stacks.AlgebraicGeometry.continuousMulEquivOfBijective
+      (Stacks.AlgebraicGeometry.etaleFundamentalGroupMap (Stacks.AlgebraicGeometry.fiberOverGeometricPointSquareMap a g f b hsq.w t) y)
+      ⟨Stacks.AlgebraicGeometry.injective_etaleFundamentalGroupMap_of_isIso _ y,
+        Stacks.AlgebraicGeometry.surjective_etaleFundamentalGroupMap_of_isIso _ y⟩)
     hcomm (H sp' hsp')
 
 /-! ### Reducing to a strictly henselian discrete valuation ring -/
@@ -222,51 +222,51 @@ a smooth proper morphism with geometrically connected fibres over a Noetherian b
 by isomorphisms of topological groups, to the specialization map from the generic to the closed
 point of such a morphism over a strictly henselian discrete valuation ring with algebraically
 closed residue field. -/
-theorem forall_lift_primeToP_isSpecializationMap_of_isNoetherian_of_forall_isDiscreteValuationRing
+theorem _root_.Stacks.AlgebraicGeometry.forall_lift_primeToP_isSpecializationMap_of_isNoetherian_of_forall_isDiscreteValuationRing
     {X S : Scheme.{u}} (f : X ⟶ S) [IsNoetherian S] [IsProper f] [Smooth f]
-    [GeometricallyConnected f] (s' s : GeometricPoint S) (p : ℕ)
-    (x' : GeometricPoint (fiberOverGeometricPoint f s'))
-    (x : GeometricPoint (fiberOverGeometricPoint f s))
-    (sp : EtaleFundamentalGroup (fiberOverGeometricPoint f s') x' →ₜ*
-      EtaleFundamentalGroup (fiberOverGeometricPoint f s) x)
-    (hsp : IsSpecializationMap f s' s x' x sp)
+    [GeometricallyConnected f] (s' s : Stacks.AlgebraicGeometry.GeometricPoint S) (p : ℕ)
+    (x' : Stacks.AlgebraicGeometry.GeometricPoint (Stacks.AlgebraicGeometry.fiberOverGeometricPoint f s'))
+    (x : Stacks.AlgebraicGeometry.GeometricPoint (Stacks.AlgebraicGeometry.fiberOverGeometricPoint f s))
+    (sp : Stacks.AlgebraicGeometry.EtaleFundamentalGroup (Stacks.AlgebraicGeometry.fiberOverGeometricPoint f s') x' →ₜ*
+      Stacks.AlgebraicGeometry.EtaleFundamentalGroup (Stacks.AlgebraicGeometry.fiberOverGeometricPoint f s) x)
+    (hsp : Stacks.AlgebraicGeometry.IsSpecializationMap f s' s x' x sp)
     (hchar : ringChar (S.residueField (s.hom default)) = p)
     (H : ∀ (R : Type u) [CommRing R] [IsDomain R] [IsDiscreteValuationRing R]
-        [StrictlyHenselianLocalRing R] [IsAlgClosed (ResidueField R)]
+        [Stacks.StrictlyHenselianLocalRing R] [IsAlgClosed (ResidueField R)]
         (Z : Scheme.{u}) (h : Z ⟶ Spec (.of R)) [IsProper h] [Smooth h]
-        [GeometricallyConnected h] (η o : GeometricPoint (Spec (.of R)))
-        (zη : GeometricPoint (fiberOverGeometricPoint h η))
-        (zo : GeometricPoint (fiberOverGeometricPoint h o))
-        (spR : EtaleFundamentalGroup (fiberOverGeometricPoint h η) zη →ₜ*
-          EtaleFundamentalGroup (fiberOverGeometricPoint h o) zo),
+        [GeometricallyConnected h] (η o : Stacks.AlgebraicGeometry.GeometricPoint (Spec (.of R)))
+        (zη : Stacks.AlgebraicGeometry.GeometricPoint (Stacks.AlgebraicGeometry.fiberOverGeometricPoint h η))
+        (zo : Stacks.AlgebraicGeometry.GeometricPoint (Stacks.AlgebraicGeometry.fiberOverGeometricPoint h o))
+        (spR : Stacks.AlgebraicGeometry.EtaleFundamentalGroup (Stacks.AlgebraicGeometry.fiberOverGeometricPoint h η) zη →ₜ*
+          Stacks.AlgebraicGeometry.EtaleFundamentalGroup (Stacks.AlgebraicGeometry.fiberOverGeometricPoint h o) zo),
         η.hom default = genericPoint (Spec (.of R)) →
           o.hom default = closedPoint R →
             ringChar ((Spec (.of R)).residueField (o.hom default)) = p →
-            IsSpecializationMap h η o zη zo spR →
-              ∀ N : Subgroup (EtaleFundamentalGroup (fiberOverGeometricPoint h η) zη),
+            Stacks.AlgebraicGeometry.IsSpecializationMap h η o zη zo spR →
+              ∀ N : Subgroup (Stacks.AlgebraicGeometry.EtaleFundamentalGroup (Stacks.AlgebraicGeometry.fiberOverGeometricPoint h η) zη),
                 N.Normal →
-                IsOpen (N : Set (EtaleFundamentalGroup (fiberOverGeometricPoint h η) zη)) →
+                IsOpen (N : Set (Stacks.AlgebraicGeometry.EtaleFundamentalGroup (Stacks.AlgebraicGeometry.fiberOverGeometricPoint h η) zη)) →
                 ¬ p ∣ N.index →
-                ∃ M : Subgroup (EtaleFundamentalGroup (fiberOverGeometricPoint h o) zo),
+                ∃ M : Subgroup (Stacks.AlgebraicGeometry.EtaleFundamentalGroup (Stacks.AlgebraicGeometry.fiberOverGeometricPoint h o) zo),
                   M.Normal ∧
-                  IsOpen (M : Set (EtaleFundamentalGroup (fiberOverGeometricPoint h o) zo)) ∧
+                  IsOpen (M : Set (Stacks.AlgebraicGeometry.EtaleFundamentalGroup (Stacks.AlgebraicGeometry.fiberOverGeometricPoint h o) zo)) ∧
                     M.comap spR.toMonoidHom = N) :
-    ∀ N : Subgroup (EtaleFundamentalGroup (fiberOverGeometricPoint f s') x'),
-      N.Normal → IsOpen (N : Set (EtaleFundamentalGroup (fiberOverGeometricPoint f s') x')) →
+    ∀ N : Subgroup (Stacks.AlgebraicGeometry.EtaleFundamentalGroup (Stacks.AlgebraicGeometry.fiberOverGeometricPoint f s') x'),
+      N.Normal → IsOpen (N : Set (Stacks.AlgebraicGeometry.EtaleFundamentalGroup (Stacks.AlgebraicGeometry.fiberOverGeometricPoint f s') x')) →
       ¬ p ∣ N.index →
-      ∃ M : Subgroup (EtaleFundamentalGroup (fiberOverGeometricPoint f s) x),
-        M.Normal ∧ IsOpen (M : Set (EtaleFundamentalGroup (fiberOverGeometricPoint f s) x)) ∧
+      ∃ M : Subgroup (Stacks.AlgebraicGeometry.EtaleFundamentalGroup (Stacks.AlgebraicGeometry.fiberOverGeometricPoint f s) x),
+        M.Normal ∧ IsOpen (M : Set (Stacks.AlgebraicGeometry.EtaleFundamentalGroup (Stacks.AlgebraicGeometry.fiberOverGeometricPoint f s) x)) ∧
           M.comap sp.toMonoidHom = N := by
   obtain ⟨R, hR, hdom, hdvr, hsh, halg, r, η, o, zη, zo, spR, hηgen, hoclosed, -, hro, hspR,
     eη, eo, hcomm⟩ :=
-    exists_isSpecializationMap_isomorphic_over_strictlyHenselianDVR f s' s x' x sp hsp
+    Stacks.AlgebraicGeometry.exists_isSpecializationMap_isomorphic_over_strictlyHenselianDVR f s' s x' x sp hsp
   let := hR
   let := hdom
   let := hdvr
   let := hsh
   let := halg
   have hcharR : ringChar ((Spec (.of R)).residueField (o.hom default)) = p := by
-    rw [← ringChar_residueField_eq r (o.hom default), hro, hchar]
+    rw [← Stacks.AlgebraicGeometry.ringChar_residueField_eq r (o.hom default), hro, hchar]
   exact forall_lift_of_comm_continuousMulEquiv sp spR eη eo hcomm
     (H R (pullback f r) (pullback.snd f r) η o zη zo spR hηgen hoclosed hcharR hspR)
 
@@ -275,47 +275,47 @@ base.** A smooth proper morphism with geometrically connected fibres over an aff
 base change of one over a Noetherian affine base by absolute Noetherian approximation, and the
 property descends along the resulting cartesian square by
 `AlgebraicGeometry.forall_lift_primeToP_isSpecializationMap_of_isPullback`. -/
-theorem forall_lift_primeToP_isSpecializationMap_of_isAffine_of_forall_isNoetherian
+theorem _root_.Stacks.AlgebraicGeometry.forall_lift_primeToP_isSpecializationMap_of_isAffine_of_forall_isNoetherian
     {X S : Scheme.{u}} [IsAffine S] (f : X ⟶ S) [IsProper f] [Smooth f]
-    [GeometricallyConnected f] (s' s : GeometricPoint S) (p : ℕ)
-    (x' : GeometricPoint (fiberOverGeometricPoint f s'))
-    (x : GeometricPoint (fiberOverGeometricPoint f s))
-    (sp : EtaleFundamentalGroup (fiberOverGeometricPoint f s') x' →ₜ*
-      EtaleFundamentalGroup (fiberOverGeometricPoint f s) x)
-    (hsp : IsSpecializationMap f s' s x' x sp)
+    [GeometricallyConnected f] (s' s : Stacks.AlgebraicGeometry.GeometricPoint S) (p : ℕ)
+    (x' : Stacks.AlgebraicGeometry.GeometricPoint (Stacks.AlgebraicGeometry.fiberOverGeometricPoint f s'))
+    (x : Stacks.AlgebraicGeometry.GeometricPoint (Stacks.AlgebraicGeometry.fiberOverGeometricPoint f s))
+    (sp : Stacks.AlgebraicGeometry.EtaleFundamentalGroup (Stacks.AlgebraicGeometry.fiberOverGeometricPoint f s') x' →ₜ*
+      Stacks.AlgebraicGeometry.EtaleFundamentalGroup (Stacks.AlgebraicGeometry.fiberOverGeometricPoint f s) x)
+    (hsp : Stacks.AlgebraicGeometry.IsSpecializationMap f s' s x' x sp)
     (hchar : ringChar (S.residueField (s.hom default)) = p)
     (H : ∀ (T Z : Scheme.{u}) (h : Z ⟶ T) [IsNoetherian T] [IsProper h] [Smooth h]
-        [GeometricallyConnected h] (t' t : GeometricPoint T)
-        (zt' : GeometricPoint (fiberOverGeometricPoint h t'))
-        (zt : GeometricPoint (fiberOverGeometricPoint h t))
-        (spT : EtaleFundamentalGroup (fiberOverGeometricPoint h t') zt' →ₜ*
-          EtaleFundamentalGroup (fiberOverGeometricPoint h t) zt),
+        [GeometricallyConnected h] (t' t : Stacks.AlgebraicGeometry.GeometricPoint T)
+        (zt' : Stacks.AlgebraicGeometry.GeometricPoint (Stacks.AlgebraicGeometry.fiberOverGeometricPoint h t'))
+        (zt : Stacks.AlgebraicGeometry.GeometricPoint (Stacks.AlgebraicGeometry.fiberOverGeometricPoint h t))
+        (spT : Stacks.AlgebraicGeometry.EtaleFundamentalGroup (Stacks.AlgebraicGeometry.fiberOverGeometricPoint h t') zt' →ₜ*
+          Stacks.AlgebraicGeometry.EtaleFundamentalGroup (Stacks.AlgebraicGeometry.fiberOverGeometricPoint h t) zt),
         ringChar (T.residueField (t.hom default)) = p →
-        IsSpecializationMap h t' t zt' zt spT →
-          ∀ N : Subgroup (EtaleFundamentalGroup (fiberOverGeometricPoint h t') zt'),
+        Stacks.AlgebraicGeometry.IsSpecializationMap h t' t zt' zt spT →
+          ∀ N : Subgroup (Stacks.AlgebraicGeometry.EtaleFundamentalGroup (Stacks.AlgebraicGeometry.fiberOverGeometricPoint h t') zt'),
             N.Normal →
-            IsOpen (N : Set (EtaleFundamentalGroup (fiberOverGeometricPoint h t') zt')) →
+            IsOpen (N : Set (Stacks.AlgebraicGeometry.EtaleFundamentalGroup (Stacks.AlgebraicGeometry.fiberOverGeometricPoint h t') zt')) →
             ¬ p ∣ N.index →
-            ∃ M : Subgroup (EtaleFundamentalGroup (fiberOverGeometricPoint h t) zt),
+            ∃ M : Subgroup (Stacks.AlgebraicGeometry.EtaleFundamentalGroup (Stacks.AlgebraicGeometry.fiberOverGeometricPoint h t) zt),
               M.Normal ∧
-              IsOpen (M : Set (EtaleFundamentalGroup (fiberOverGeometricPoint h t) zt)) ∧
+              IsOpen (M : Set (Stacks.AlgebraicGeometry.EtaleFundamentalGroup (Stacks.AlgebraicGeometry.fiberOverGeometricPoint h t) zt)) ∧
                 M.comap spT.toMonoidHom = N) :
-    ∀ N : Subgroup (EtaleFundamentalGroup (fiberOverGeometricPoint f s') x'),
-      N.Normal → IsOpen (N : Set (EtaleFundamentalGroup (fiberOverGeometricPoint f s') x')) →
+    ∀ N : Subgroup (Stacks.AlgebraicGeometry.EtaleFundamentalGroup (Stacks.AlgebraicGeometry.fiberOverGeometricPoint f s') x'),
+      N.Normal → IsOpen (N : Set (Stacks.AlgebraicGeometry.EtaleFundamentalGroup (Stacks.AlgebraicGeometry.fiberOverGeometricPoint f s') x')) →
       ¬ p ∣ N.index →
-      ∃ M : Subgroup (EtaleFundamentalGroup (fiberOverGeometricPoint f s) x),
-        M.Normal ∧ IsOpen (M : Set (EtaleFundamentalGroup (fiberOverGeometricPoint f s) x)) ∧
+      ∃ M : Subgroup (Stacks.AlgebraicGeometry.EtaleFundamentalGroup (Stacks.AlgebraicGeometry.fiberOverGeometricPoint f s) x),
+        M.Normal ∧ IsOpen (M : Set (Stacks.AlgebraicGeometry.EtaleFundamentalGroup (Stacks.AlgebraicGeometry.fiberOverGeometricPoint f s) x)) ∧
           M.comap sp.toMonoidHom = N := by
   obtain ⟨T, Z, h, q, q', hnoeth, hproper, hsmooth, hgconn, hpb⟩ :=
-    exists_isPullback_isNoetherian_properSmoothGeometricallyConnected f
+    Stacks.AlgebraicGeometry.exists_isPullback_isNoetherian_properSmoothGeometricallyConnected f
   have := hnoeth
   have := hproper
   have := hsmooth
   have := hgconn
   have hcharT : ringChar (T.residueField ((s.map q).hom default)) = p := by
     have hpt : (s.map q).hom default = q (s.hom default) := rfl
-    rw [hpt, ringChar_residueField_eq q (s.hom default), hchar]
-  exact forall_lift_primeToP_isSpecializationMap_of_isPullback q' f h q hpb p s' s x' x sp hsp
+    rw [hpt, Stacks.AlgebraicGeometry.ringChar_residueField_eq q (s.hom default), hchar]
+  exact Stacks.AlgebraicGeometry.forall_lift_primeToP_isSpecializationMap_of_isPullback q' f h q hpb p s' s x' x sp hsp
     fun sp' hsp' ↦ H T Z h (s'.map q) (s.map q) _ _ sp' hcharT hsp'
 
 /-- **The descent of the prime-to-`p` finite quotients reduces to a Noetherian base.** By
@@ -323,47 +323,47 @@ theorem forall_lift_primeToP_isSpecializationMap_of_isAffine_of_forall_isNoether
 spectrum of a strictly henselian valuation ring over `S`, which is affine; then
 `AlgebraicGeometry.forall_lift_primeToP_isSpecializationMap_of_isAffine_of_forall_isNoetherian`
 applies. -/
-theorem forall_lift_primeToP_isSpecializationMap_of_forall_isNoetherian {X S : Scheme.{u}}
-    (f : X ⟶ S) [IsProper f] [Smooth f] [GeometricallyConnected f] (s' s : GeometricPoint S)
-    (p : ℕ) (x' : GeometricPoint (fiberOverGeometricPoint f s'))
-    (x : GeometricPoint (fiberOverGeometricPoint f s))
-    (sp : EtaleFundamentalGroup (fiberOverGeometricPoint f s') x' →ₜ*
-      EtaleFundamentalGroup (fiberOverGeometricPoint f s) x)
-    (hsp : IsSpecializationMap f s' s x' x sp)
+theorem _root_.Stacks.AlgebraicGeometry.forall_lift_primeToP_isSpecializationMap_of_forall_isNoetherian {X S : Scheme.{u}}
+    (f : X ⟶ S) [IsProper f] [Smooth f] [GeometricallyConnected f] (s' s : Stacks.AlgebraicGeometry.GeometricPoint S)
+    (p : ℕ) (x' : Stacks.AlgebraicGeometry.GeometricPoint (Stacks.AlgebraicGeometry.fiberOverGeometricPoint f s'))
+    (x : Stacks.AlgebraicGeometry.GeometricPoint (Stacks.AlgebraicGeometry.fiberOverGeometricPoint f s))
+    (sp : Stacks.AlgebraicGeometry.EtaleFundamentalGroup (Stacks.AlgebraicGeometry.fiberOverGeometricPoint f s') x' →ₜ*
+      Stacks.AlgebraicGeometry.EtaleFundamentalGroup (Stacks.AlgebraicGeometry.fiberOverGeometricPoint f s) x)
+    (hsp : Stacks.AlgebraicGeometry.IsSpecializationMap f s' s x' x sp)
     (hchar : ringChar (S.residueField (s.hom default)) = p)
     (H : ∀ (T Z : Scheme.{u}) (h : Z ⟶ T) [IsNoetherian T] [IsProper h] [Smooth h]
-        [GeometricallyConnected h] (t' t : GeometricPoint T)
-        (zt' : GeometricPoint (fiberOverGeometricPoint h t'))
-        (zt : GeometricPoint (fiberOverGeometricPoint h t))
-        (spT : EtaleFundamentalGroup (fiberOverGeometricPoint h t') zt' →ₜ*
-          EtaleFundamentalGroup (fiberOverGeometricPoint h t) zt),
+        [GeometricallyConnected h] (t' t : Stacks.AlgebraicGeometry.GeometricPoint T)
+        (zt' : Stacks.AlgebraicGeometry.GeometricPoint (Stacks.AlgebraicGeometry.fiberOverGeometricPoint h t'))
+        (zt : Stacks.AlgebraicGeometry.GeometricPoint (Stacks.AlgebraicGeometry.fiberOverGeometricPoint h t))
+        (spT : Stacks.AlgebraicGeometry.EtaleFundamentalGroup (Stacks.AlgebraicGeometry.fiberOverGeometricPoint h t') zt' →ₜ*
+          Stacks.AlgebraicGeometry.EtaleFundamentalGroup (Stacks.AlgebraicGeometry.fiberOverGeometricPoint h t) zt),
         ringChar (T.residueField (t.hom default)) = p →
-        IsSpecializationMap h t' t zt' zt spT →
-          ∀ N : Subgroup (EtaleFundamentalGroup (fiberOverGeometricPoint h t') zt'),
+        Stacks.AlgebraicGeometry.IsSpecializationMap h t' t zt' zt spT →
+          ∀ N : Subgroup (Stacks.AlgebraicGeometry.EtaleFundamentalGroup (Stacks.AlgebraicGeometry.fiberOverGeometricPoint h t') zt'),
             N.Normal →
-            IsOpen (N : Set (EtaleFundamentalGroup (fiberOverGeometricPoint h t') zt')) →
+            IsOpen (N : Set (Stacks.AlgebraicGeometry.EtaleFundamentalGroup (Stacks.AlgebraicGeometry.fiberOverGeometricPoint h t') zt')) →
             ¬ p ∣ N.index →
-            ∃ M : Subgroup (EtaleFundamentalGroup (fiberOverGeometricPoint h t) zt),
+            ∃ M : Subgroup (Stacks.AlgebraicGeometry.EtaleFundamentalGroup (Stacks.AlgebraicGeometry.fiberOverGeometricPoint h t) zt),
               M.Normal ∧
-              IsOpen (M : Set (EtaleFundamentalGroup (fiberOverGeometricPoint h t) zt)) ∧
+              IsOpen (M : Set (Stacks.AlgebraicGeometry.EtaleFundamentalGroup (Stacks.AlgebraicGeometry.fiberOverGeometricPoint h t) zt)) ∧
                 M.comap spT.toMonoidHom = N) :
-    ∀ N : Subgroup (EtaleFundamentalGroup (fiberOverGeometricPoint f s') x'),
-      N.Normal → IsOpen (N : Set (EtaleFundamentalGroup (fiberOverGeometricPoint f s') x')) →
+    ∀ N : Subgroup (Stacks.AlgebraicGeometry.EtaleFundamentalGroup (Stacks.AlgebraicGeometry.fiberOverGeometricPoint f s') x'),
+      N.Normal → IsOpen (N : Set (Stacks.AlgebraicGeometry.EtaleFundamentalGroup (Stacks.AlgebraicGeometry.fiberOverGeometricPoint f s') x')) →
       ¬ p ∣ N.index →
-      ∃ M : Subgroup (EtaleFundamentalGroup (fiberOverGeometricPoint f s) x),
-        M.Normal ∧ IsOpen (M : Set (EtaleFundamentalGroup (fiberOverGeometricPoint f s) x)) ∧
+      ∃ M : Subgroup (Stacks.AlgebraicGeometry.EtaleFundamentalGroup (Stacks.AlgebraicGeometry.fiberOverGeometricPoint f s) x),
+        M.Normal ∧ IsOpen (M : Set (Stacks.AlgebraicGeometry.EtaleFundamentalGroup (Stacks.AlgebraicGeometry.fiberOverGeometricPoint f s) x)) ∧
           M.comap sp.toMonoidHom = N := by
   obtain ⟨R, hR, hdom, hval, hsh, -, -, r, η, o, zη, zo, spR, -, -, -, -, -, hro, hspR,
     eη, eo, hcomm⟩ :=
-    exists_isSpecializationMap_isomorphic_over_strictlyHenselianValuationRing f s' s x' x sp hsp
+    Stacks.AlgebraicGeometry.exists_isSpecializationMap_isomorphic_over_strictlyHenselianValuationRing f s' s x' x sp hsp
   let := hR
   let := hdom
   let := hval
   let := hsh
   have hcharR : ringChar ((Spec (.of R)).residueField (o.hom default)) = p := by
-    rw [← ringChar_residueField_eq r (o.hom default), hro, hchar]
+    rw [← Stacks.AlgebraicGeometry.ringChar_residueField_eq r (o.hom default), hro, hchar]
   exact forall_lift_of_comm_continuousMulEquiv sp spR eη eo hcomm
-    (forall_lift_primeToP_isSpecializationMap_of_isAffine_of_forall_isNoetherian
+    (Stacks.AlgebraicGeometry.forall_lift_primeToP_isSpecializationMap_of_isAffine_of_forall_isNoetherian
       (pullback.snd f r) η o p zη zo spR hspR hcharR H)
 
 /-- **The descent of the prime-to-`p` finite quotients reduces to a strictly henselian discrete
@@ -377,49 +377,49 @@ with algebraically closed residue field by [Stacks, Tag 0C0N].
 Unlike the injectivity version, no condition on the residue characteristic is carried: the
 prime-to-`p` condition lives on the subgroups, and `p` is just a natural number as far as these
 reductions are concerned. -/
-theorem forall_lift_primeToP_isSpecializationMap_of_forall_isDiscreteValuationRing
+theorem _root_.Stacks.AlgebraicGeometry.forall_lift_primeToP_isSpecializationMap_of_forall_isDiscreteValuationRing
     {X S : Scheme.{u}} (f : X ⟶ S) [IsProper f] [Smooth f] [GeometricallyConnected f]
-    (s' s : GeometricPoint S) (p : ℕ)
-    (x' : GeometricPoint (fiberOverGeometricPoint f s'))
-    (x : GeometricPoint (fiberOverGeometricPoint f s))
-    (sp : EtaleFundamentalGroup (fiberOverGeometricPoint f s') x' →ₜ*
-      EtaleFundamentalGroup (fiberOverGeometricPoint f s) x)
-    (hsp : IsSpecializationMap f s' s x' x sp)
+    (s' s : Stacks.AlgebraicGeometry.GeometricPoint S) (p : ℕ)
+    (x' : Stacks.AlgebraicGeometry.GeometricPoint (Stacks.AlgebraicGeometry.fiberOverGeometricPoint f s'))
+    (x : Stacks.AlgebraicGeometry.GeometricPoint (Stacks.AlgebraicGeometry.fiberOverGeometricPoint f s))
+    (sp : Stacks.AlgebraicGeometry.EtaleFundamentalGroup (Stacks.AlgebraicGeometry.fiberOverGeometricPoint f s') x' →ₜ*
+      Stacks.AlgebraicGeometry.EtaleFundamentalGroup (Stacks.AlgebraicGeometry.fiberOverGeometricPoint f s) x)
+    (hsp : Stacks.AlgebraicGeometry.IsSpecializationMap f s' s x' x sp)
     (hchar : ringChar (S.residueField (s.hom default)) = p)
     (H : ∀ (R : Type u) [CommRing R] [IsDomain R] [IsDiscreteValuationRing R]
-        [StrictlyHenselianLocalRing R] [IsAlgClosed (ResidueField R)]
+        [Stacks.StrictlyHenselianLocalRing R] [IsAlgClosed (ResidueField R)]
         (Z : Scheme.{u}) (h : Z ⟶ Spec (.of R)) [IsProper h] [Smooth h]
-        [GeometricallyConnected h] (η o : GeometricPoint (Spec (.of R)))
-        (zη : GeometricPoint (fiberOverGeometricPoint h η))
-        (zo : GeometricPoint (fiberOverGeometricPoint h o))
-        (spR : EtaleFundamentalGroup (fiberOverGeometricPoint h η) zη →ₜ*
-          EtaleFundamentalGroup (fiberOverGeometricPoint h o) zo),
+        [GeometricallyConnected h] (η o : Stacks.AlgebraicGeometry.GeometricPoint (Spec (.of R)))
+        (zη : Stacks.AlgebraicGeometry.GeometricPoint (Stacks.AlgebraicGeometry.fiberOverGeometricPoint h η))
+        (zo : Stacks.AlgebraicGeometry.GeometricPoint (Stacks.AlgebraicGeometry.fiberOverGeometricPoint h o))
+        (spR : Stacks.AlgebraicGeometry.EtaleFundamentalGroup (Stacks.AlgebraicGeometry.fiberOverGeometricPoint h η) zη →ₜ*
+          Stacks.AlgebraicGeometry.EtaleFundamentalGroup (Stacks.AlgebraicGeometry.fiberOverGeometricPoint h o) zo),
         η.hom default = genericPoint (Spec (.of R)) →
           o.hom default = closedPoint R →
             ringChar ((Spec (.of R)).residueField (o.hom default)) = p →
-            IsSpecializationMap h η o zη zo spR →
-              ∀ N : Subgroup (EtaleFundamentalGroup (fiberOverGeometricPoint h η) zη),
+            Stacks.AlgebraicGeometry.IsSpecializationMap h η o zη zo spR →
+              ∀ N : Subgroup (Stacks.AlgebraicGeometry.EtaleFundamentalGroup (Stacks.AlgebraicGeometry.fiberOverGeometricPoint h η) zη),
                 N.Normal →
-                IsOpen (N : Set (EtaleFundamentalGroup (fiberOverGeometricPoint h η) zη)) →
+                IsOpen (N : Set (Stacks.AlgebraicGeometry.EtaleFundamentalGroup (Stacks.AlgebraicGeometry.fiberOverGeometricPoint h η) zη)) →
                 ¬ p ∣ N.index →
-                ∃ M : Subgroup (EtaleFundamentalGroup (fiberOverGeometricPoint h o) zo),
+                ∃ M : Subgroup (Stacks.AlgebraicGeometry.EtaleFundamentalGroup (Stacks.AlgebraicGeometry.fiberOverGeometricPoint h o) zo),
                   M.Normal ∧
-                  IsOpen (M : Set (EtaleFundamentalGroup (fiberOverGeometricPoint h o) zo)) ∧
+                  IsOpen (M : Set (Stacks.AlgebraicGeometry.EtaleFundamentalGroup (Stacks.AlgebraicGeometry.fiberOverGeometricPoint h o) zo)) ∧
                     M.comap spR.toMonoidHom = N) :
-    ∀ N : Subgroup (EtaleFundamentalGroup (fiberOverGeometricPoint f s') x'),
-      N.Normal → IsOpen (N : Set (EtaleFundamentalGroup (fiberOverGeometricPoint f s') x')) →
+    ∀ N : Subgroup (Stacks.AlgebraicGeometry.EtaleFundamentalGroup (Stacks.AlgebraicGeometry.fiberOverGeometricPoint f s') x'),
+      N.Normal → IsOpen (N : Set (Stacks.AlgebraicGeometry.EtaleFundamentalGroup (Stacks.AlgebraicGeometry.fiberOverGeometricPoint f s') x')) →
       ¬ p ∣ N.index →
-      ∃ M : Subgroup (EtaleFundamentalGroup (fiberOverGeometricPoint f s) x),
-        M.Normal ∧ IsOpen (M : Set (EtaleFundamentalGroup (fiberOverGeometricPoint f s) x)) ∧
+      ∃ M : Subgroup (Stacks.AlgebraicGeometry.EtaleFundamentalGroup (Stacks.AlgebraicGeometry.fiberOverGeometricPoint f s) x),
+        M.Normal ∧ IsOpen (M : Set (Stacks.AlgebraicGeometry.EtaleFundamentalGroup (Stacks.AlgebraicGeometry.fiberOverGeometricPoint f s) x)) ∧
           M.comap sp.toMonoidHom = N := by
-  refine forall_lift_primeToP_isSpecializationMap_of_forall_isNoetherian f s' s p x' x sp hsp
+  refine Stacks.AlgebraicGeometry.forall_lift_primeToP_isSpecializationMap_of_forall_isNoetherian f s' s p x' x sp hsp
     hchar ?_
   intro T Z h hN hP hS hG t' t zt' zt spT hcharT hspT
   have := hN
   have := hP
   have := hS
   have := hG
-  exact forall_lift_primeToP_isSpecializationMap_of_isNoetherian_of_forall_isDiscreteValuationRing
+  exact Stacks.AlgebraicGeometry.forall_lift_primeToP_isSpecializationMap_of_isNoetherian_of_forall_isDiscreteValuationRing
     h t' t p zt' zt spT hspT hcharT H
 
 /-! ### Tag 0C0R granted the descent over a strictly henselian discrete valuation ring -/
@@ -451,35 +451,35 @@ reduction forces the residue characteristic of the ring it produces to be `p` an
 equation on, so `Hgal` is asked only of the rings for which it can hold.
 
 **No `@[stacks 0C0R]` attribute is attached**: `Hgal` is an input, not a theorem. -/
-theorem surjective_and_exists_continuousMulEquiv_primeToP_of_forall_isDiscreteValuationRing
+theorem _root_.Stacks.AlgebraicGeometry.surjective_and_exists_continuousMulEquiv_primeToP_of_forall_isDiscreteValuationRing
     {X S : Scheme.{u}} (f : X ⟶ S) [Smooth f] [IsProper f] [GeometricallyConnected f]
-    (s' s : GeometricPoint S) (p : ℕ)
-    (x' : GeometricPoint (fiberOverGeometricPoint f s'))
-    (x : GeometricPoint (fiberOverGeometricPoint f s))
-    (sp : EtaleFundamentalGroup (fiberOverGeometricPoint f s') x' →ₜ*
-      EtaleFundamentalGroup (fiberOverGeometricPoint f s) x)
-    (hsp : IsSpecializationMap f s' s x' x sp)
+    (s' s : Stacks.AlgebraicGeometry.GeometricPoint S) (p : ℕ)
+    (x' : Stacks.AlgebraicGeometry.GeometricPoint (Stacks.AlgebraicGeometry.fiberOverGeometricPoint f s'))
+    (x : Stacks.AlgebraicGeometry.GeometricPoint (Stacks.AlgebraicGeometry.fiberOverGeometricPoint f s))
+    (sp : Stacks.AlgebraicGeometry.EtaleFundamentalGroup (Stacks.AlgebraicGeometry.fiberOverGeometricPoint f s') x' →ₜ*
+      Stacks.AlgebraicGeometry.EtaleFundamentalGroup (Stacks.AlgebraicGeometry.fiberOverGeometricPoint f s) x)
+    (hsp : Stacks.AlgebraicGeometry.IsSpecializationMap f s' s x' x sp)
     (hchar : ringChar (S.residueField (s.hom default)) = p)
     (Hgal : ∀ (R : Type u) [CommRing R] [IsDomain R] [IsDiscreteValuationRing R]
-        [StrictlyHenselianLocalRing R] [IsAlgClosed (ResidueField R)]
+        [Stacks.StrictlyHenselianLocalRing R] [IsAlgClosed (ResidueField R)]
         (Z : Scheme.{u}) (h : Z ⟶ Spec (.of R)) [IsProper h] [Smooth h]
-        [GeometricallyConnected h] (η : GeometricPoint (Spec (.of R)))
-        (A : FiniteEtaleOver (fiberOverGeometricPoint h η)),
+        [GeometricallyConnected h] (η : Stacks.AlgebraicGeometry.GeometricPoint (Spec (.of R)))
+        (A : Stacks.AlgebraicGeometry.FiniteEtaleOver (Stacks.AlgebraicGeometry.fiberOverGeometricPoint h η)),
         ringChar ((Spec (.of R)).residueField (closedPoint R)) = p →
           η.hom default = genericPoint (Spec (.of R)) →
-            IsGalois A → ¬ p ∣ Nat.card (Aut A) →
-              ∃ B : FiniteEtaleOver Z,
-                Nonempty ((finiteEtaleBaseChange (pullback.fst h η.hom)).obj B ≅ A)) :
+            PreGaloisCategory.IsGalois A → ¬ p ∣ Nat.card (Aut A) →
+              ∃ B : Stacks.AlgebraicGeometry.FiniteEtaleOver Z,
+                Nonempty ((Stacks.AlgebraicGeometry.finiteEtaleBaseChange (pullback.fst h η.hom)).obj B ≅ A)) :
     Function.Surjective sp ∧
-      ∃ e : PrimeToP p (EtaleFundamentalGroup (fiberOverGeometricPoint f s') x') ≃ₜ*
-          PrimeToP p (EtaleFundamentalGroup (fiberOverGeometricPoint f s) x),
+      ∃ e : PrimeToP p (Stacks.AlgebraicGeometry.EtaleFundamentalGroup (Stacks.AlgebraicGeometry.fiberOverGeometricPoint f s') x') ≃ₜ*
+          PrimeToP p (Stacks.AlgebraicGeometry.EtaleFundamentalGroup (Stacks.AlgebraicGeometry.fiberOverGeometricPoint f s) x),
         ∀ g, e (primeToPMk p _ g) = primeToPMk p _ (sp g) := by
-  refine exists_continuousMulEquiv_primeToP_of_forall_lift f s' s p x' x sp hsp ?_
-  refine forall_lift_primeToP_isSpecializationMap_of_forall_isDiscreteValuationRing f s' s p
+  refine Stacks.AlgebraicGeometry.exists_continuousMulEquiv_primeToP_of_forall_lift f s' s p x' x sp hsp ?_
+  refine Stacks.AlgebraicGeometry.forall_lift_primeToP_isSpecializationMap_of_forall_isDiscreteValuationRing f s' s p
     x' x sp hsp hchar ?_
   intro R _ _ _ _ _ Z h _ _ _ η o zη zo spR hη ho hcharR hspR
-  exact forall_lift_primeToP_of_isSpecializationMap_of_essImage_isGalois h η o p zη zo spR hspR
-    (surjective_specializationMap_of_smooth h η o zη zo spR hspR)
+  exact Stacks.AlgebraicGeometry.forall_lift_primeToP_of_isSpecializationMap_of_essImage_isGalois h η o p zη zo spR hspR
+    (Stacks.AlgebraicGeometry.surjective_specializationMap_of_smooth h η o zη zo spR hspR)
     fun A hA hcard ↦ Hgal R Z h η A (ho ▸ hcharR) hη hA hcard
 
 end AlgebraicGeometry

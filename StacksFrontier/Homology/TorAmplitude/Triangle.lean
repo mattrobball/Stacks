@@ -301,7 +301,7 @@ variable {R : Type u} [CommRing R]
       DerivedCategory.Q ⋙
           derivedTensor.flip.obj
             ((DerivedCategory.singleFunctor (ModuleCat.{v} R) 0).obj M) ⟶
-        (tensorModuleRight M).mapHomologicalComplex
+        (Stacks.StacksDraft.TorAmplitude.tensorModuleRight M).mapHomologicalComplex
             (ComplexShape.up ℤ) ⋙ DerivedCategory.Q)
     (isLeftDerived : ∀ M : ModuleCat.{v} R,
       (derivedTensor.flip.obj
@@ -323,13 +323,13 @@ The bridge is reproved here rather than taken from
 `StacksDraft.TorAmplitude.hasTorAmplitudeIn_iff_hasTorAmplitude`, which says the same thing for
 a `Stacks.TorAmplitudeTriangle.DerivedTensoring` datum, because that lemma lives in
 `StacksFrontier.Homology.TorAmplitude.Composition`, which imports this file. -/
-private lemma hasTorAmplitude_iff_flip (K : DerivedCategory (ModuleCat.{v} R)) (a b : ℤ) :
-    HasTorAmplitude derivedTensor comparison isLeftDerived K a b ↔
+private lemma _root_.Stacks.StacksDraft.TorAmplitude.hasTorAmplitude_iff_flip (K : DerivedCategory (ModuleCat.{v} R)) (a b : ℤ) :
+    Stacks.StacksDraft.TorAmplitude.HasTorAmplitude derivedTensor comparison isLeftDerived K a b ↔
       ∀ (N : ModuleCat.{v} R) (i : ℤ), (i < a ∨ b < i) →
         IsZero ((DerivedCategory.homologyFunctor (ModuleCat.{v} R) i).obj
           ((derivedTensor.flip.obj
             ((DerivedCategory.singleFunctor (ModuleCat.{v} R) 0).obj N)).obj K)) := by
-  simp only [HasTorAmplitude, Set.mem_Icc, not_and_or, not_le, Functor.flip_obj_obj]
+  simp only [Stacks.StacksDraft.TorAmplitude.HasTorAmplitude, Set.mem_Icc, not_and_or, not_le, Functor.flip_obj_obj]
 
 include commShift triangulated in
 /-- **Stacks 0655 (1).** Let `K → L → M → K[1]` be a distinguished triangle in `D(R)`. If `K`
@@ -343,13 +343,13 @@ sequence of the triangle `(K, L, M)` tensored with `M'[0]`, as in the uncertifie
 `Stacks.TorAmplitudeTriangle.hasTorAmplitudeIn_obj₃_of_obj₁_obj₂`, which this endpoint does not use
 because that helper pins the module carriers to the ring universe. -/
 @[stacks 0655 "(1)"]
-theorem hasTorAmplitude_obj₃_of_obj₁_obj₂
+theorem _root_.Stacks.StacksDraft.TorAmplitude.hasTorAmplitude_obj₃_of_obj₁_obj₂
     (T : Triangle (DerivedCategory (ModuleCat.{v} R)))
     (hT : T ∈ distTriang (DerivedCategory (ModuleCat.{v} R))) (a b : ℤ)
-    (hK : HasTorAmplitude derivedTensor comparison isLeftDerived T.obj₁ (a + 1) (b + 1))
-    (hL : HasTorAmplitude derivedTensor comparison isLeftDerived T.obj₂ a b) :
-    HasTorAmplitude derivedTensor comparison isLeftDerived T.obj₃ a b := by
-  rw [hasTorAmplitude_iff_flip] at hK hL ⊢
+    (hK : Stacks.StacksDraft.TorAmplitude.HasTorAmplitude derivedTensor comparison isLeftDerived T.obj₁ (a + 1) (b + 1))
+    (hL : Stacks.StacksDraft.TorAmplitude.HasTorAmplitude derivedTensor comparison isLeftDerived T.obj₂ a b) :
+    Stacks.StacksDraft.TorAmplitude.HasTorAmplitude derivedTensor comparison isLeftDerived T.obj₃ a b := by
+  rw [Stacks.StacksDraft.TorAmplitude.hasTorAmplitude_iff_flip] at hK hL ⊢
   intro N i hi
   let := commShift N
   have := triangulated N
@@ -372,13 +372,13 @@ sequence of the triangle `(K, L, M)` tensored with `M'[0]`, as in the uncertifie
 `Stacks.TorAmplitudeTriangle.hasTorAmplitudeIn_obj₂_of_obj₁_obj₃`, which this endpoint does not use
 because that helper pins the module carriers to the ring universe. -/
 @[stacks 0655 "(2)"]
-theorem hasTorAmplitude_obj₂_of_obj₁_obj₃
+theorem _root_.Stacks.StacksDraft.TorAmplitude.hasTorAmplitude_obj₂_of_obj₁_obj₃
     (T : Triangle (DerivedCategory (ModuleCat.{v} R)))
     (hT : T ∈ distTriang (DerivedCategory (ModuleCat.{v} R))) (a b : ℤ)
-    (hK : HasTorAmplitude derivedTensor comparison isLeftDerived T.obj₁ a b)
-    (hM : HasTorAmplitude derivedTensor comparison isLeftDerived T.obj₃ a b) :
-    HasTorAmplitude derivedTensor comparison isLeftDerived T.obj₂ a b := by
-  rw [hasTorAmplitude_iff_flip] at hK hM ⊢
+    (hK : Stacks.StacksDraft.TorAmplitude.HasTorAmplitude derivedTensor comparison isLeftDerived T.obj₁ a b)
+    (hM : Stacks.StacksDraft.TorAmplitude.HasTorAmplitude derivedTensor comparison isLeftDerived T.obj₃ a b) :
+    Stacks.StacksDraft.TorAmplitude.HasTorAmplitude derivedTensor comparison isLeftDerived T.obj₂ a b := by
+  rw [Stacks.StacksDraft.TorAmplitude.hasTorAmplitude_iff_flip] at hK hM ⊢
   intro N i hi
   let := commShift N
   have := triangulated N
@@ -401,13 +401,13 @@ sequence of the triangle `(K, L, M)` tensored with `M'[0]`, as in the uncertifie
 `Stacks.TorAmplitudeTriangle.hasTorAmplitudeIn_obj₁_of_obj₂_obj₃`, which this endpoint does not use
 because that helper pins the module carriers to the ring universe. -/
 @[stacks 0655 "(3)"]
-theorem hasTorAmplitude_obj₁_of_obj₂_obj₃
+theorem _root_.Stacks.StacksDraft.TorAmplitude.hasTorAmplitude_obj₁_of_obj₂_obj₃
     (T : Triangle (DerivedCategory (ModuleCat.{v} R)))
     (hT : T ∈ distTriang (DerivedCategory (ModuleCat.{v} R))) (a b : ℤ)
-    (hL : HasTorAmplitude derivedTensor comparison isLeftDerived T.obj₂ (a + 1) (b + 1))
-    (hM : HasTorAmplitude derivedTensor comparison isLeftDerived T.obj₃ a b) :
-    HasTorAmplitude derivedTensor comparison isLeftDerived T.obj₁ (a + 1) (b + 1) := by
-  rw [hasTorAmplitude_iff_flip] at hL hM ⊢
+    (hL : Stacks.StacksDraft.TorAmplitude.HasTorAmplitude derivedTensor comparison isLeftDerived T.obj₂ (a + 1) (b + 1))
+    (hM : Stacks.StacksDraft.TorAmplitude.HasTorAmplitude derivedTensor comparison isLeftDerived T.obj₃ a b) :
+    Stacks.StacksDraft.TorAmplitude.HasTorAmplitude derivedTensor comparison isLeftDerived T.obj₁ (a + 1) (b + 1) := by
+  rw [Stacks.StacksDraft.TorAmplitude.hasTorAmplitude_iff_flip] at hL hM ⊢
   intro N i hi
   let := commShift N
   have := triangulated N
@@ -423,7 +423,7 @@ end Certified
 
 /-- Tor amplitude against a derived tensoring datum only depends on the isomorphism class of the
 object of the derived category. -/
-public lemma hasTorAmplitudeIn_of_iso {R : Type u} [CommRing R]
+public lemma _root_.Stacks.StacksDraft.TorAmplitude.hasTorAmplitudeIn_of_iso {R : Type u} [CommRing R]
     (D : Stacks.TorAmplitudeTriangle.DerivedTensoring R)
     {X Y : DerivedCategory (ModuleCat.{u} R)} (e : X ≅ Y) {a b : ℤ}
     (h : Stacks.TorAmplitudeTriangle.HasTorAmplitudeIn D X a b) :

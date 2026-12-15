@@ -65,7 +65,7 @@ variable {R : Type u} [CommRing R]
 attribute [local instance] MvPolynomial.gradedAlgebra
 
 variable {n : ℕ} {Z : Scheme.{u}}
-  (i : Z ⟶ Proj (MvPolynomial.homogeneousSubmodule (Fin (n + 1)) R)) (j : Fin (n + 1))
+  (i : Z ⟶ AlgebraicGeometry.Proj (MvPolynomial.homogeneousSubmodule (Fin (n + 1)) R)) (j : Fin (n + 1))
 
 /-- The chart `Z ∩ D₊(Tⱼ)` of a subscheme of projective space. -/
 abbrev subschemeChart : Z.Opens :=

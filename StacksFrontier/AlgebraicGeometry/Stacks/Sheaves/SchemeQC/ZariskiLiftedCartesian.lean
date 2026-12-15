@@ -35,18 +35,20 @@ This is Stacks 0H0J for the Zariski topology, read on the lift; the étale case 
 
 @[expose] public noncomputable section
 
-open CategoryTheory
+namespace Stacks
+open _root_.CategoryTheory
 open Stacks.ModulesOnACategory.QuasiCoherentEquivalence
 open Stacks.ModulesOnACategory.ChaoticComparison
 open Stacks.ModulesOnACategory.PullbackQuasiCoherentBaseChange (baseChangeDataOfComm)
 open Stacks.Cohomology.SubsiteQuasiCoherentEquivalence (IsCartesianPushforwardOn)
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 universe u v w t
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
-  {𝒳 : Type v} [Category.{w} 𝒳] (p : 𝒳 ⥤ BigFppfOver B S hS) (hp : p.IsFiberedInGroupoids)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
+  {𝒳 : Type v} [Category.{w} 𝒳] (p : 𝒳 ⥤ BigFppfOver B S hS) (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p))
 
 /-- The derived base-change datum of the structure sheaf of the lifted Zariski affine site, at
 the universe `max v w u t` of the lift. -/
@@ -111,3 +113,4 @@ def quasiCoherentDerivedZariskiLiftedCartesianEquivalence :
     (zariskiAffineLiftedCartesianEquivalence.{u, v, w, t} B S hS p hp)
 
 end AlgebraicGeometry.Stack
+end Stacks

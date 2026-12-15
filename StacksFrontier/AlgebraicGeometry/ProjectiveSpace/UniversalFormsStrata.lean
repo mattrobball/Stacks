@@ -109,13 +109,13 @@ strata of its base — such that for every field `K` and every `M` forms `s_j` o
 `πᵢ` at a `K`-valued point. -/
 theorem exists_flat_families_of_forms :
     ∃ (t : ℕ) (T : Fin t → Scheme.{u}) (Z : Fin t → Scheme.{u}) (π : ∀ i, Z i ⟶ T i),
-      (∀ i, IsNoetherian (T i)) ∧ (∀ i, Flat (π i)) ∧ (∀ i, IsProper (π i)) ∧
+      (∀ i, AlgebraicGeometry.IsNoetherian (T i)) ∧ (∀ i, Flat (π i)) ∧ (∀ i, IsProper (π i)) ∧
       ∀ (K : Type u) [Field K] (s : Fin M → MvPolynomial (Fin (n + 1)) K)
         (hs : ∀ j, (s j).IsHomogeneous m),
         ∃ i, ∃ (x : Spec (.of K) ⟶ T i) (q : Proj (formsGrading K s hs) ⟶ Z i),
           IsPullback q (formsToSpec K s hs) (π i) x := by
-  obtain ⟨t, T, j, -, hT, hflat, hpts⟩ := exists_flat_strata_of_isNoetherian (univToBase.{u} n M m)
-  refine ⟨t, T, fun i => pullback (univToBase.{u} n M m) (j i),
+  obtain ⟨t, T, j, -, hT, hflat, hpts⟩ := AlgebraicGeometry.exists_flat_strata_of_isNoetherian (univToBase.{u} n M m)
+  refine ⟨t, T, fun i => Limits.pullback (univToBase.{u} n M m) (j i),
     fun i => pullback.snd (univToBase.{u} n M m) (j i), hT, hflat, fun i => inferInstance, ?_⟩
   intro K _ s hs
   let : Algebra (CoeffRing.{u} n M m) K := (specialize K s).toAlgebra
@@ -130,9 +130,9 @@ theorem exists_flat_families_of_forms :
     (by rw [pullback.lift_fst]; exact hsq) (pullback.lift_snd _ _ _)
     (IsPullback.of_hasPullback _ _)
   have key : ∀ (s₁ : Fin M → MvPolynomial (Fin (n + 1)) K) (h₁ : ∀ j, (s₁ j).IsHomogeneous m),
-      s₁ = s → (∃ (q : Proj (formsGrading K s₁ h₁) ⟶ pullback (univToBase.{u} n M m) (j i)),
+      s₁ = s → (∃ (q : Proj (formsGrading K s₁ h₁) ⟶ Limits.pullback (univToBase.{u} n M m) (j i)),
         IsPullback q (formsToSpec K s₁ h₁) (pullback.snd (univToBase.{u} n M m) (j i)) x) →
-      ∃ (q : Proj (formsGrading K s hs) ⟶ pullback (univToBase.{u} n M m) (j i)),
+      ∃ (q : Proj (formsGrading K s hs) ⟶ Limits.pullback (univToBase.{u} n M m) (j i)),
         IsPullback q (formsToSpec K s hs) (pullback.snd (univToBase.{u} n M m) (j i)) x := by
     rintro s₁ h₁ rfl h
     exact h

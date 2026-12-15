@@ -102,7 +102,7 @@ by uniqueness of left adjoints applied to `Over.map g ⊣ Over.pullback g`, and 
 carries the final object `id : W ⟶ W` of `C/W` to the final object of `C/V`. -/
 public def constantSheafCompOverMapPullbackIso {V W : C} (g : V ⟶ W) :
     constantSheaf (J.over W) A ⋙ J.overMapPullback A g ≅ constantSheaf (J.over V) A :=
-  let adj := (Over.mapPullbackAdj g).sheafPushforwardAdjunction (J := J.over V) (K := J.over W) A
+  let adj := (CategoryTheory.Adjunction.sheafPushforwardAdjunction (adj := (Over.mapPullbackAdj g)) (J := J.over V) (K := J.over W) A)
   haveI := adj.isRightAdjoint
   Functor.isoWhiskerLeft _
       (((Over.pullback g).sheafAdjunctionContinuous A (J.over W) (J.over V)).leftAdjointUniq
@@ -159,7 +159,7 @@ public theorem isFiniteLocallyConstant_sheafPullback (G : Sheaf J A)
     let e' : (constantSheaf (K.over (u.obj (V i))) A).obj E ≅
         ((u.sheafPullback A J K).obj G).over (u.obj (V i)) :=
       (c.app E).symm ≪≫ L.mapIso e ≪≫
-        (overPullbackCompSheafPullbackOverPostIso J K u A (V i)).app G
+        (CategoryTheory.overPullbackCompSheafPullbackOverPostIso J K u A (V i)).app G
     let p := pullback.fst (u.map (f i)) g
     exact ⟨E, hE, ⟨(constantSheafCompOverMapPullbackIso K A p).symm.app E ≪≫
       (K.overMapPullback A p).mapIso e' ≪≫

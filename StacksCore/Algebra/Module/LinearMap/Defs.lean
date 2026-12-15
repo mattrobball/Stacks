@@ -14,6 +14,7 @@ does not simplify on its own — which is what these are for.
 
 @[expose] public section
 
+namespace Stacks
 variable {R M N : Type*} [Semiring R] [AddCommMonoid M] [AddCommMonoid N]
   [Module R M] [Module R N]
 
@@ -22,3 +23,4 @@ theorem LinearMap.zero_toAddMonoidHom : (0 : M →ₗ[R] N).toAddMonoidHom = 0 :
 
 theorem LinearMap.add_toAddMonoidHom (f g : M →ₗ[R] N) :
     (f + g).toAddMonoidHom = f.toAddMonoidHom + g.toAddMonoidHom := rfl
+end Stacks

@@ -21,24 +21,27 @@ here we record that it is the only one, and dually for colimit cocones.
 
 @[expose] public section
 
+namespace Stacks
 namespace CategoryTheory.Limits
+open scoped _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 variable {J C : Type*} [Category* J] [Category* C] {F : J ⥤ C}
 
 /-- Two limit cones over the same diagram are isomorphic by exactly one isomorphism of cones:
 the isomorphism `IsLimit.uniqueUpToIso hs ht`, and any other is equal to it. -/
 @[stacks 002E "limits are unique up to unique isomorphism"]
-theorem IsLimit.nonempty_unique_iso {s t : Cone F} (hs : IsLimit s) (ht : IsLimit t) :
+theorem IsLimit.nonempty_unique_iso {s t : CategoryTheory.Limits.Cone F} (hs : CategoryTheory.Limits.IsLimit s) (ht : CategoryTheory.Limits.IsLimit t) :
     Nonempty (Unique (s ≅ t)) :=
   ⟨{ default := hs.uniqueUpToIso ht
-     uniq := fun _ ↦ Iso.ext ht.uniq_cone_morphism }⟩
+     uniq := fun _ ↦ CategoryTheory.Iso.ext ht.uniq_cone_morphism }⟩
 
 /-- Two colimit cocones under the same diagram are isomorphic by exactly one isomorphism of
 cocones: the isomorphism `IsColimit.uniqueUpToIso hs ht`, and any other is equal to it. -/
 @[stacks 002F "colimits are unique up to unique isomorphism"]
-theorem IsColimit.nonempty_unique_iso {s t : Cocone F} (hs : IsColimit s) (ht : IsColimit t) :
+theorem IsColimit.nonempty_unique_iso {s t : CategoryTheory.Limits.Cocone F} (hs : CategoryTheory.Limits.IsColimit s) (ht : CategoryTheory.Limits.IsColimit t) :
     Nonempty (Unique (s ≅ t)) :=
   ⟨{ default := hs.uniqueUpToIso ht
-     uniq := fun _ ↦ Iso.ext hs.uniq_cocone_morphism }⟩
+     uniq := fun _ ↦ CategoryTheory.Iso.ext hs.uniq_cocone_morphism }⟩
 
 end CategoryTheory.Limits
+end Stacks

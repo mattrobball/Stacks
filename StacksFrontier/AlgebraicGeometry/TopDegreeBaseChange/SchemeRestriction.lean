@@ -99,7 +99,7 @@ Both theorems about `rightDerivedPlus` take the degree as an integer and convert
 @[expose] public section
 
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits TopologicalSpace Opposite
-open RingedSpaceModuleAdjunction
+open _root_.Stacks.RingedSpaceModuleAdjunction
 open Stacks.Cohomology.HigherDirectImage
 
 universe u
@@ -267,8 +267,8 @@ That is what makes the comparison usable in a construction which has to vary the
 noncomputable def rightDerivedPlusRestrictIso
     {X Y : Scheme.{u}} (f : X ⟶ Y) (V : Y.Opens) (p : ℕ) :
     Scheme.Modules.restrictFunctor (f ⁻¹ᵁ V).ι ⋙
-        (Scheme.Modules.pushforward (f ∣_ V)).rightDerivedPlus (p : ℤ) ≅
-      (Scheme.Modules.pushforward f).rightDerivedPlus (p : ℤ) ⋙
+        (CategoryTheory.Functor.rightDerivedPlus (Scheme.Modules.pushforward (f ∣_ V)) (p : ℤ)) ≅
+      (CategoryTheory.Functor.rightDerivedPlus (Scheme.Modules.pushforward f) (p : ℤ)) ⋙
         Scheme.Modules.restrictFunctor V.ι :=
   Functor.isoWhiskerLeft (Scheme.Modules.restrictFunctor (f ⁻¹ᵁ V).ι)
       (Stacks.DerivedIndexing.rightDerivedIso
@@ -283,10 +283,10 @@ comparison of `higherDirectImageRestrictIso` for `CategoryTheory.Functor.rightDe
 natural-number degree, objectwise. -/
 noncomputable def rightDerivedPlusRestrictObjIso
     {X Y : Scheme.{u}} (f : X ⟶ Y) (V : Y.Opens) (p : ℕ) (F : X.Modules) :
-    ((Scheme.Modules.pushforward (f ∣_ V)).rightDerivedPlus (p : ℤ)).obj
+    ((CategoryTheory.Functor.rightDerivedPlus (Scheme.Modules.pushforward (f ∣_ V)) (p : ℤ))).obj
         ((Scheme.Modules.restrictFunctor (f ⁻¹ᵁ V).ι).obj F) ≅
       (Scheme.Modules.restrictFunctor V.ι).obj
-        (((Scheme.Modules.pushforward f).rightDerivedPlus (p : ℤ)).obj F) :=
+        (((CategoryTheory.Functor.rightDerivedPlus (Scheme.Modules.pushforward f) (p : ℤ))).obj F) :=
   ((Stacks.DerivedIndexing.rightDerivedIso (Scheme.Modules.pushforward (f ∣_ V)) p).app
       ((Scheme.Modules.restrictFunctor (f ⁻¹ᵁ V).ι).obj F)).symm ≪≫
     (higherDirectImageRestrictIso f V p).app F ≪≫
@@ -319,12 +319,12 @@ This is `rightDerivedPlusRestrictIso` read at `φ`; it is recorded separately be
 meet the comparison in its objectwise spelling. -/
 theorem rightDerivedPlusRestrictObjIso_hom_naturality
     {X Y : Scheme.{u}} (f : X ⟶ Y) (V : Y.Opens) (p : ℕ) {F F' : X.Modules} (φ : F ⟶ F') :
-    ((Scheme.Modules.pushforward (f ∣_ V)).rightDerivedPlus (p : ℤ)).map
+    ((CategoryTheory.Functor.rightDerivedPlus (Scheme.Modules.pushforward (f ∣_ V)) (p : ℤ))).map
           ((Scheme.Modules.restrictFunctor (f ⁻¹ᵁ V).ι).map φ) ≫
         (rightDerivedPlusRestrictObjIso f V p F').hom =
       (rightDerivedPlusRestrictObjIso f V p F).hom ≫
         (Scheme.Modules.restrictFunctor V.ι).map
-          (((Scheme.Modules.pushforward f).rightDerivedPlus (p : ℤ)).map φ) := by
+          (((CategoryTheory.Functor.rightDerivedPlus (Scheme.Modules.pushforward f) (p : ℤ))).map φ) := by
   rw [rightDerivedPlusRestrictObjIso_eq_app, rightDerivedPlusRestrictObjIso_eq_app]
   exact (rightDerivedPlusRestrictIso f V p).hom.naturality φ
 
@@ -332,10 +332,10 @@ theorem rightDerivedPlusRestrictObjIso_hom_naturality
 theorem rightDerivedPlusRestrictObjIso_inv_naturality
     {X Y : Scheme.{u}} (f : X ⟶ Y) (V : Y.Opens) (p : ℕ) {F F' : X.Modules} (φ : F ⟶ F') :
     (Scheme.Modules.restrictFunctor V.ι).map
-          (((Scheme.Modules.pushforward f).rightDerivedPlus (p : ℤ)).map φ) ≫
+          (((CategoryTheory.Functor.rightDerivedPlus (Scheme.Modules.pushforward f) (p : ℤ))).map φ) ≫
         (rightDerivedPlusRestrictObjIso f V p F').inv =
       (rightDerivedPlusRestrictObjIso f V p F).inv ≫
-        ((Scheme.Modules.pushforward (f ∣_ V)).rightDerivedPlus (p : ℤ)).map
+        ((CategoryTheory.Functor.rightDerivedPlus (Scheme.Modules.pushforward (f ∣_ V)) (p : ℤ))).map
           ((Scheme.Modules.restrictFunctor (f ⁻¹ᵁ V).ι).map φ) := by
   rw [Iso.comp_inv_eq, Category.assoc, Iso.eq_inv_comp,
     rightDerivedPlusRestrictObjIso_hom_naturality]
@@ -357,9 +357,9 @@ the stalk of the `p`-th higher direct image along `f` of `F` to vanish at every 
 theorem isZero_stalk_of_isZero_rightDerivedPlus_restrict
     {X Y : Scheme.{u}} (f : X ⟶ Y) (V : Y.Opens) (y : Y) (hy : y ∈ V)
     (F : X.Modules) {p : ℤ} (hp : 0 ≤ p)
-    (hzero : IsZero (((Scheme.Modules.pushforward (f ∣_ V)).rightDerivedPlus p).obj
+    (hzero : IsZero (((CategoryTheory.Functor.rightDerivedPlus (Scheme.Modules.pushforward (f ∣_ V)) p)).obj
       ((Scheme.Modules.restrictFunctor (f ⁻¹ᵁ V).ι).obj F))) :
-    IsZero ((((Scheme.Modules.pushforward f).rightDerivedPlus p).obj F).presheaf.stalk y) := by
+    IsZero ((((CategoryTheory.Functor.rightDerivedPlus (Scheme.Modules.pushforward f) p)).obj F).presheaf.stalk y) := by
   obtain ⟨n, rfl⟩ : ∃ n : ℕ, p = (n : ℤ) := ⟨p.toNat, (Int.toNat_of_nonneg hp).symm⟩
   exact isZero_stalk_of_isZero_restrict V _ y hy
     (IsZero.of_iso hzero (rightDerivedPlusRestrictObjIso f V n F).symm)
@@ -391,9 +391,9 @@ theorem isZero_stalk_rightDerivedPlus_of_affine_base
     (hvan : ∀ {X₀ Y₀ : Scheme.{u}} (g : X₀ ⟶ Y₀), IsProper g → IsAffine Y₀ →
       (∀ s : Y₀, topologicalKrullDim (g.fiber s) ≤ (d : WithBot ℕ∞)) →
       ∀ i : ℤ, (d : ℤ) < i → ∀ F : X₀.Modules, F.IsQuasicoherent →
-        IsZero (((Scheme.Modules.pushforward g).rightDerivedPlus i).obj F))
+        IsZero (((CategoryTheory.Functor.rightDerivedPlus (Scheme.Modules.pushforward g) i)).obj F))
     (F : X.Modules) [F.IsQuasicoherent] (i : ℤ) (hi : (d : ℤ) < i) :
-    IsZero ((((Scheme.Modules.pushforward f).rightDerivedPlus i).obj F).presheaf.stalk y) := by
+    IsZero ((((CategoryTheory.Functor.rightDerivedPlus (Scheme.Modules.pushforward f) i)).obj F).presheaf.stalk y) := by
   obtain ⟨V, hyV, -, -, -, -, -, hV⟩ :=
     exists_isAffineOpen_vanishing_of_affine_base f y d hdim hvan
   exact SchemeHigherDirectImage.isZero_stalk_of_isZero_rightDerivedPlus_restrict f V y hyV F

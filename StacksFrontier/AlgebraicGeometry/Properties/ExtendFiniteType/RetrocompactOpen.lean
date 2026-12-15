@@ -39,19 +39,21 @@ quasi-separated space is `QuasiSeparatedSpace.isRetrocompact_iff_isCompact`.
 * [Stacks Project, Tag 07ZL](https://stacks.math.columbia.edu/tag/07ZL)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory TopologicalSpace
+open _root_.CategoryTheory _root_.TopologicalSpace
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 add_to_stacks 01PH "(1) ↔ (2)" QuasiSeparatedSpace.isRetrocompact_iff_isCompact
 add_to_sga "3 VIA 2.6.3" "special case" QuasiSeparatedSpace.isRetrocompact_iff_isCompact
 add_to_ega "0 9.1.6" QuasiSeparatedSpace.isRetrocompact_iff_isCompact
 
-variable {X : Scheme.{u}}
+variable {X : AlgebraicGeometry.Scheme.{u}}
 
 /-- An open that is the supremum of a finite set of affine opens is their union. -/
 private theorem coe_eq_biUnion_of_eq_sup {s : Finset X.affineOpens} {U : X.Opens}
@@ -90,7 +92,7 @@ theorem isRetrocompact_iff_forall_affineOpens (E : Set X) :
 /-- The part of an affine open lying outside the vanishing locus of a finite type quasi-coherent
 sheaf of ideals is a finite union of basic opens, hence quasi-compact. -/
 theorem isCompact_compl_support_inter (I : X.IdealSheafData)
-    (hI : I.IsFiniteType) (W : X.affineOpens) :
+    (hI : (Scheme.IdealSheafData.IsFiniteType I)) (W : X.affineOpens) :
     IsCompact ((I.support : Set X)ᶜ ∩ (W : Set X)) := by
   classical
   obtain ⟨t, ht⟩ := hI W
@@ -100,12 +102,12 @@ theorem isCompact_compl_support_inter (I : X.IdealSheafData)
     constructor
     · rintro ⟨hx, hxW⟩
       rw [SetLike.mem_coe, I.mem_support_iff_of_mem (U := W) hxW, ← ht,
-        X.zeroLocus_span (U := W.val) (t : Set Γ(X, W.val)), Scheme.mem_zeroLocus_iff] at hx
+        X.zeroLocus_span (U := W.val) (t : Set Γ(X, W.val)), AlgebraicGeometry.Scheme.mem_zeroLocus_iff] at hx
       simpa using hx
     · rintro ⟨f, hf, hxf⟩
       refine ⟨?_, X.basicOpen_le f hxf⟩
       rw [SetLike.mem_coe, I.mem_support_iff_of_mem (U := W) (X.basicOpen_le f hxf), ← ht,
-        X.zeroLocus_span (U := W.val) (t : Set Γ(X, W.val)), Scheme.mem_zeroLocus_iff]
+        X.zeroLocus_span (U := W.val) (t : Set Γ(X, W.val)), AlgebraicGeometry.Scheme.mem_zeroLocus_iff]
       exact fun h => (h f hf) hxf
   rw [key]
   exact t.finite_toSet.isCompact_biUnion fun f _ => (W.property.basicOpen f).isCompact
@@ -114,7 +116,7 @@ theorem isCompact_compl_support_inter (I : X.IdealSheafData)
 finite type quasi-coherent sheaf of ideals is quasi-compact.** -/
 @[stacks 01PH "(4) ⟹ (2)"]
 theorem isCompact_of_isFiniteType_idealSheafData [CompactSpace X] (U : X.Opens)
-    (I : X.IdealSheafData) (hI : I.IsFiniteType)
+    (I : X.IdealSheafData) (hI : (Scheme.IdealSheafData.IsFiniteType I))
     (hsupp : (I.support : Set X) = (U : Set X)ᶜ) : IsCompact (U : Set X) := by
   obtain ⟨s, hs⟩ := exists_finset_affineOpens_sup_eq_top (⊥ : X.Opens)
   have huniv : (⋃ W ∈ s, ((W : X.Opens) : Set X)) = Set.univ := by
@@ -128,3 +130,4 @@ theorem isCompact_of_isFiniteType_idealSheafData [CompactSpace X] (U : X.Opens)
 end AlgebraicGeometry
 
 end
+end Stacks

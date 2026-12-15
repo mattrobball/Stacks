@@ -51,6 +51,7 @@ is the separatedness clause of Stacks 0AI2, already proved.
 * [Stacks Project, Tag 0AIE](https://stacks.math.columbia.edu/tag/0AIE)
 -/
 
+namespace Stacks
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits Opposite
@@ -58,6 +59,7 @@ open CategoryTheory CategoryTheory.Limits Opposite
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 open TopologicalRing
 
@@ -65,12 +67,12 @@ open TopologicalRing
 sections.** Both morphisms factor as the canonical `T ⟶ Spec Γ(T, 𝒪_T)` followed by the spectrum
 of the induced homomorphism, by naturality of that canonical morphism. -/
 @[ega "I 10.4.6" "partial"]
-theorem hom_toSpec_ext {T : Scheme.{u}} {R : CommRingCat.{u}} {c d : T ⟶ Spec R}
-    (hcd : Scheme.Hom.appTop c = Scheme.Hom.appTop d) : c = d := by
-  have key (e : T ⟶ Spec R) :
-      e = (T.toSpecΓ ≫ Spec.map (Scheme.Hom.appTop e)) ≫ Spec.map (Scheme.ΓSpecIso R).inv := by
-    rw [← Scheme.toSpecΓ_naturality, Category.assoc,
-      toSpecΓ_SpecMap_ΓSpecIso_inv, Category.comp_id]
+theorem hom_toSpec_ext {T : AlgebraicGeometry.Scheme.{u}} {R : CommRingCat.{u}} {c d : T ⟶ AlgebraicGeometry.Spec R}
+    (hcd : AlgebraicGeometry.Scheme.Hom.appTop c = AlgebraicGeometry.Scheme.Hom.appTop d) : c = d := by
+  have key (e : T ⟶ AlgebraicGeometry.Spec R) :
+      e = (T.toSpecΓ ≫ AlgebraicGeometry.Spec.map (AlgebraicGeometry.Scheme.Hom.appTop e)) ≫ AlgebraicGeometry.Spec.map (AlgebraicGeometry.Scheme.ΓSpecIso R).inv := by
+    rw [← AlgebraicGeometry.Scheme.toSpecΓ_naturality, Category.assoc,
+      AlgebraicGeometry.toSpecΓ_SpecMap_ΓSpecIso_inv, Category.comp_id]
   rw [key c, key d, hcd]
 
 section
@@ -83,7 +85,7 @@ variable (A : Type u) [CommRing A] [TopologicalSpace A] [IsTopologicalRing A]
 and `A → A/I` is surjective, so the two homomorphisms `A/I → Γ(T, 𝒪_T)` agree; a morphism into an
 affine scheme is determined by that datum. -/
 theorem eq_of_comp_spfQuotientPoint_eq (hA : IsPreAdmissible A) (I : IdealsOfDefinition A)
-    {T : Scheme.{u}} {c d : T ⟶ Spec (spfQuotient A I)}
+    {T : AlgebraicGeometry.Scheme.{u}} {c d : T ⟶ AlgebraicGeometry.Spec (spfQuotient A I)}
     (h : (schemeToFormalScheme.map c).hom ≫ spfQuotientPoint A hA I
       = (schemeToFormalScheme.map d).hom ≫ spfQuotientPoint A hA I) : c = d := by
   have hepi : Epi (spfGammaComponentHom A I) := by
@@ -116,23 +118,23 @@ amalgamation. Uniqueness is
 `AlgebraicGeometry.formalSchemeHom_ext_of_flat_of_jointlySurjective` for the one-element
 family. -/
 theorem existsUnique_comp_eq_of_forall_comp_eq (hA : IsAdmissible A)
-    {R S : CommRingCat.{u}} (φ : R ⟶ S) (hflat : Flat (Spec.map φ))
-    (hsurj : Surjective (Spec.map φ))
-    (x : schemeToFormalScheme.obj (Spec S) ⟶ spfFormalScheme A hA)
-    (hx : ∀ {Z : Scheme.{u}} (q₁ q₂ : Z ⟶ Spec S), q₁ ≫ Spec.map φ = q₂ ≫ Spec.map φ →
+    {R S : CommRingCat.{u}} (φ : R ⟶ S) (hflat : AlgebraicGeometry.Flat (AlgebraicGeometry.Spec.map φ))
+    (hsurj : AlgebraicGeometry.Surjective (AlgebraicGeometry.Spec.map φ))
+    (x : schemeToFormalScheme.obj (AlgebraicGeometry.Spec S) ⟶ spfFormalScheme A hA)
+    (hx : ∀ {Z : AlgebraicGeometry.Scheme.{u}} (q₁ q₂ : Z ⟶ AlgebraicGeometry.Spec S), q₁ ≫ AlgebraicGeometry.Spec.map φ = q₂ ≫ AlgebraicGeometry.Spec.map φ →
       schemeToFormalScheme.map q₁ ≫ x = schemeToFormalScheme.map q₂ ≫ x) :
-    ∃! y : schemeToFormalScheme.obj (Spec R) ⟶ spfFormalScheme A hA,
-      schemeToFormalScheme.map (Spec.map φ) ≫ y = x := by
+    ∃! y : schemeToFormalScheme.obj (AlgebraicGeometry.Spec R) ⟶ spfFormalScheme A hA,
+      schemeToFormalScheme.map (AlgebraicGeometry.Spec.map φ) ≫ y = x := by
   have := hflat
   have := hsurj
-  obtain ⟨I, a, ha⟩ := exists_factor_spfQuotientPoint A hA (Spec S) x.hom
-  set ι : schemeToFormalScheme.obj (Spec (spfQuotient A I)) ⟶ spfFormalScheme A hA :=
+  obtain ⟨I, a, ha⟩ := exists_factor_spfQuotientPoint A hA (AlgebraicGeometry.Spec S) x.hom
+  set ι : schemeToFormalScheme.obj (AlgebraicGeometry.Spec (spfQuotient A I)) ⟶ spfFormalScheme A hA :=
     ObjectProperty.homMk (spfQuotientPoint A hA.1 I) with hι
   have hax : schemeToFormalScheme.map a ≫ ι = x := InducedCategory.hom_ext ha
   -- The factoring morphism of schemes is compatible, `Spec (A/I) ⟶ Spf A` being injective
   -- on points.
-  have hcompat : ∀ {Z : Scheme.{u}} (q₁ q₂ : Z ⟶ Spec S),
-      q₁ ≫ Spec.map φ = q₂ ≫ Spec.map φ →
+  have hcompat : ∀ {Z : AlgebraicGeometry.Scheme.{u}} (q₁ q₂ : Z ⟶ AlgebraicGeometry.Spec S),
+      q₁ ≫ AlgebraicGeometry.Spec.map φ = q₂ ≫ AlgebraicGeometry.Spec.map φ →
       schemeToFormalScheme.map q₁ ≫ schemeToFormalScheme.map a
         = schemeToFormalScheme.map q₂ ≫ schemeToFormalScheme.map a := by
     intro Z q₁ q₂ hq
@@ -144,21 +146,21 @@ theorem existsUnique_comp_eq_of_forall_comp_eq (hA : IsAdmissible A)
         (congrArg (fun m : schemeToFormalScheme.obj Z ⟶ spfFormalScheme A hA => m.hom) h)
     rw [← schemeToFormalScheme.map_comp, ← schemeToFormalScheme.map_comp, hscheme]
   -- The factoring morphism descends, the functor of points of a scheme being an fpqc sheaf.
-  obtain ⟨t, ht⟩ : ∃ t : schemeToFormalScheme.obj (Spec R) ⟶
-      schemeToFormalScheme.obj (Spec (spfQuotient A I)),
-      schemeToFormalScheme.map (Spec.map φ) ≫ t = schemeToFormalScheme.map a := by
+  obtain ⟨t, ht⟩ : ∃ t : schemeToFormalScheme.obj (AlgebraicGeometry.Spec R) ⟶
+      schemeToFormalScheme.obj (AlgebraicGeometry.Spec (spfQuotient A I)),
+      schemeToFormalScheme.map (AlgebraicGeometry.Spec.map φ) ≫ t = schemeToFormalScheme.map a := by
     obtain ⟨t, ht, -⟩ := Presieve.isSheafFor_singleton.1
-      ((Presieve.isSheafFor_iff_generate (Presieve.singleton (Spec.map φ))).2
+      ((Presieve.isSheafFor_iff_generate (Presieve.singleton (AlgebraicGeometry.Spec.map φ))).2
         (isSheaf_fpqcTopology_formalSchemePoints_schemeToFormalScheme
-          (Spec (spfQuotient A I)) _
-          (Scheme.Hom.generate_singleton_mem_propQCTopology (P := @Flat) (Spec.map φ) hflat)))
+          (AlgebraicGeometry.Spec (spfQuotient A I)) _
+          (AlgebraicGeometry.Scheme.Hom.generate_singleton_mem_propQCTopology (P := @AlgebraicGeometry.Flat) (AlgebraicGeometry.Spec.map φ) hflat)))
       (schemeToFormalScheme.map a) (fun {_} q₁ q₂ hq => hcompat q₁ q₂ hq)
     exact ⟨t, ht⟩
   refine ⟨t ≫ ι, ?_, fun z hz => ?_⟩
-  · change schemeToFormalScheme.map (Spec.map φ) ≫ t ≫ ι = x
+  · change schemeToFormalScheme.map (AlgebraicGeometry.Spec.map φ) ≫ t ≫ ι = x
     rw [← Category.assoc, ht, hax]
   refine formalSchemeHom_ext_of_flat_of_jointlySurjective
-    (V := fun _ : Unit => Spec S) (fun _ => Spec.map φ) (fun _ => hflat)
+    (V := fun _ : Unit => AlgebraicGeometry.Spec S) (fun _ => AlgebraicGeometry.Spec.map φ) (fun _ => hflat)
     (fun y => ⟨⟨⟩, hsurj.surj y⟩) fun _ => ?_
   rw [hz, ← Category.assoc, ht, hax]
 
@@ -167,10 +169,10 @@ covering of an affine scheme**, in the form the reduction of Stacks 0AI2 asks fo
 `AlgebraicGeometry.existsUnique_comp_eq_of_forall_comp_eq` read through
 `CategoryTheory.Presieve.isSheafFor_singleton`. -/
 theorem isSheafFor_singleton_formalSchemePoints_spfFormalScheme (hA : IsAdmissible A)
-    {R S : CommRingCat.{u}} (φ : R ⟶ S) (hflat : Flat (Spec.map φ))
-    (hsurj : Surjective (Spec.map φ)) :
+    {R S : CommRingCat.{u}} (φ : R ⟶ S) (hflat : AlgebraicGeometry.Flat (AlgebraicGeometry.Spec.map φ))
+    (hsurj : AlgebraicGeometry.Surjective (AlgebraicGeometry.Spec.map φ)) :
     Presieve.IsSheafFor (formalSchemePoints (spfFormalScheme A hA))
-      (Presieve.singleton (Spec.map φ)) :=
+      (Presieve.singleton (AlgebraicGeometry.Spec.map φ)) :=
   Presieve.isSheafFor_singleton.2 fun x hx =>
     existsUnique_comp_eq_of_forall_comp_eq A hA φ hflat hsurj x fun q₁ q₂ hq => hx q₁ q₂ hq
 
@@ -179,3 +181,4 @@ end
 end AlgebraicGeometry
 
 end
+end Stacks

@@ -131,7 +131,7 @@ theorem specOverHom_comp {C D E : Type u} [CommRing C] [CommRing D] [CommRing E]
   rfl
 
 /-- The `j`-th factor `k[u, v] → k[u₁, u₂, v₁, v₂]`. -/
-def factorMap (j : Fin 2) : MvPolynomial (Fin 2) k →ₐ[k] ring k := aeval fun i => X (i, j)
+def factorMap (j : Fin 2) : MvPolynomial (Fin 2) k →ₐ[k] ring k := aeval fun i => MvPolynomial.X (i, j)
 
 /-- The `j`-th projection `W ⟶ X`. -/
 def proj (j : Fin 2) : squareObj k ⟶ planeObj k :=
@@ -304,7 +304,7 @@ theorem diagPt_comp_proj (j : Fin 2) : diagPt k ≫ (proj k j).hom = coordPt k :
   rw [specOverHom_comp, diagonalPoint_comp_factorMap]
 
 /-- The section of `X ×_S Spec L ⟶ Spec L` given by the point `(u, v)`. -/
-abbrev coordSection : Spec (.of (funField k)) ⟶ pullback (planeHom k) (funFieldOver k).hom :=
+abbrev coordSection : Spec (.of (funField k)) ⟶ Limits.pullback (planeHom k) (funFieldOver k).hom :=
   graphSection (planeHom k) (coordPt k)
 
 variable [CharP k 2]
@@ -335,14 +335,14 @@ theorem surjective_residueFieldMap_coordSection (t : Spec (.of (funField k))) :
   set iL := specFieldResidueEquiv (funField k) t
   set F := (g.residueFieldMap t).hom.fieldRange
   have hmem : ∀ (C : Type u) [CommRing C] (φ : C →+* funField k)
-      (p : pullback (planeHom k) (squareFieldOver k).hom ⟶ Spec (.of C))
+      (p : Limits.pullback (planeHom k) (squareFieldOver k).hom ⟶ Spec (.of C))
       (_ : g ≫ p = Spec.map (CommRingCat.ofHom φ)) (c : C), iL (φ c) ∈ F :=
     fun C _ φ p hp c => exists_residueFieldMap_eq_of_comp_eq g p _ hp t _
       (exists_residueFieldMap_specMap_eq φ t c)
   have hK₀ : ∀ c : squareField k, iL (c : funField k) ∈ F := fun c =>
     hmem _ (squareField k).val.toRingHom _ hsnd c
-  have hu : iL (fu k) ∈ F := hmem _ (coordPoint k).toRingHom _ hfst (X 0)
-  have hv : iL (fv k) ∈ F := hmem _ (coordPoint k).toRingHom _ hfst (X 1)
+  have hu : iL (fu k) ∈ F := hmem _ (coordPoint k).toRingHom _ hfst (MvPolynomial.X 0)
+  have hv : iL (fv k) ∈ F := hmem _ (coordPoint k).toRingHom _ hfst (MvPolynomial.X 1)
   let T : IntermediateField (squareField k) (funField k) :=
     (F.comap iL.toRingHom).toIntermediateField fun c => hK₀ c
   have hT : T = ⊤ := by
@@ -643,7 +643,7 @@ theorem not_isRepresentable_of_le (P : ObjectProperty (LocallyOfFiniteTypeOver (
     exact congrArg (fun m : Wp ⟶ M => m.hom.hom.left) hσ
   -- the generic point of the diagonal is fixed
   let t : Spec (.of (funField k)) := Nonempty.some inferInstance
-  obtain ⟨h, hhx, ψ₀, hψ₀⟩ := exists_factor_specAway_of_comp_eq (sym k) (swap k)
+  obtain ⟨h, hhx, ψ₀, hψ₀⟩ := AlgebraicGeometry.exists_factor_specAway_of_comp_eq (sym k) (swap k)
     (swap_swap_apply k) (mem_sym_iff (k := k)) Φ hΦ ((diagPt k).left t)
     (swap_mem_asIdeal_diagPt_iff k t)
   have hh : diagonalPoint k h ≠ 0 := fun h0 => hhx <| by
@@ -695,14 +695,14 @@ theorem not_isRepresentable :
 
 /-- The restriction `k[u₁, u₂, v₁, v₂] → k[u, v]` to the diagonal, `uᵢ ↦ u`, `vᵢ ↦ v`. -/
 def diagonalRestriction : ring k →ₐ[k] MvPolynomial (Fin 2) k :=
-  aeval fun ij => X ij.1
+  aeval fun ij => MvPolynomial.X ij.1
 
 /-- **The image of the diagonal in `Sym²(X)` is `V = Spec k[u², v²]`**, in characteristic `2`:
 the coordinate ring of `Sym²(X)` restricts on the diagonal to `k[u², v²]`. -/
 @[stacks 0H5Y "the image of the diagonal in Sym²(X) is V = Spec k[u₁², v₁²]"]
 theorem map_sym_diagonalRestriction :
     (sym k).map (diagonalRestriction k) =
-      Algebra.adjoin k {(X 0 : MvPolynomial (Fin 2) k) ^ 2, X 1 ^ 2} := by
+      Algebra.adjoin k {(MvPolynomial.X 0 : MvPolynomial (Fin 2) k) ^ 2, MvPolynomial.X 1 ^ 2} := by
   have h2 : (2 : MvPolynomial (Fin 2) k) = 0 := by
     have h := congrArg (algebraMap k (MvPolynomial (Fin 2) k)) (CharTwo.two_eq_zero (R := k))
     rwa [map_ofNat, map_zero] at h
@@ -714,23 +714,23 @@ theorem map_sym_diagonalRestriction :
     rcases hy with rfl | rfl | rfl | rfl | rfl
     · have : diagonalRestriction k (u₁ k + u₂ k) = 0 := by
         simp [diagonalRestriction]
-        linear_combination (X 0 : MvPolynomial (Fin 2) k) * h2
+        linear_combination (MvPolynomial.X 0 : MvPolynomial (Fin 2) k) * h2
       rw [this]
       exact zero_mem _
-    · have : diagonalRestriction k (u₁ k * u₂ k) = X 0 ^ 2 := by simp [diagonalRestriction, sq]
+    · have : diagonalRestriction k (u₁ k * u₂ k) = MvPolynomial.X 0 ^ 2 := by simp [diagonalRestriction, sq]
       rw [this]
       exact Algebra.subset_adjoin (by simp)
     · have : diagonalRestriction k (v₁ k + v₂ k) = 0 := by
         simp [diagonalRestriction]
-        linear_combination (X 1 : MvPolynomial (Fin 2) k) * h2
+        linear_combination (MvPolynomial.X 1 : MvPolynomial (Fin 2) k) * h2
       rw [this]
       exact zero_mem _
-    · have : diagonalRestriction k (v₁ k * v₂ k) = X 1 ^ 2 := by simp [diagonalRestriction, sq]
+    · have : diagonalRestriction k (v₁ k * v₂ k) = MvPolynomial.X 1 ^ 2 := by simp [diagonalRestriction, sq]
       rw [this]
       exact Algebra.subset_adjoin (by simp)
     · have : diagonalRestriction k (u₁ k * v₁ k + u₂ k * v₂ k) = 0 := by
         simp [diagonalRestriction]
-        linear_combination (X 0 * X 1 : MvPolynomial (Fin 2) k) * h2
+        linear_combination (MvPolynomial.X 0 * MvPolynomial.X 1 : MvPolynomial (Fin 2) k) * h2
       rw [this]
       exact zero_mem _
   · rw [Algebra.adjoin_le_iff]
@@ -816,7 +816,7 @@ theorem isIntegrallyClosed_symAway {h : sym k} (hh : h ≠ 0) :
 schemes `T` of finite type over `k` such that every birational universal homeomorphism `T' ⟶ T` has
 a section. -/
 def weaklyNormalOfFiniteType : ObjectProperty (LocallyOfFiniteTypeOver (Spec (.of k))) :=
-  fun T => QuasiCompact T.obj.hom ∧ Scheme.HasBirationalUniversalHomeomorphismSections T.obj.left
+  fun T => QuasiCompact T.obj.hom ∧ AlgebraicGeometry.Scheme.HasBirationalUniversalHomeomorphismSections T.obj.left
 
 /-- **Stacks Project, Remark 0H5Y, the characteristic `2` example, on weakly normal schemes.**
 Let `k` be a field of characteristic `2` and `X = A²_k`. Call a scheme weakly normal if every
@@ -831,16 +831,16 @@ theorem not_isRepresentable_weaklyNormal :
       effectiveRelativeCyclesFunctor (planeHom k) 0).IsRepresentable := by
   refine not_isRepresentable_of_le k _
     ⟨inferInstanceAs (QuasiCompact (Spec.map (CommRingCat.ofHom (algebraMap k (ring k))))),
-      Scheme.hasBirationalUniversalHomeomorphismSections_spec (ring k)⟩ fun h hh =>
+      AlgebraicGeometry.Scheme.hasBirationalUniversalHomeomorphismSections_spec (ring k)⟩ fun h hh =>
     ⟨⟨inferInstanceAs (QuasiCompact (Spec.map (CommRingCat.ofHom (algebraMap k (ringAway k h))))),
       ?_⟩, ⟨inferInstanceAs
         (QuasiCompact (Spec.map (CommRingCat.ofHom (algebraMap k (symAway k h))))), ?_⟩⟩
   · have := isDomain_ringAway k hh
     have := isIntegrallyClosed_ringAway k hh
-    exact Scheme.hasBirationalUniversalHomeomorphismSections_spec (ringAway k h)
+    exact AlgebraicGeometry.Scheme.hasBirationalUniversalHomeomorphismSections_spec (ringAway k h)
   · have := isDomain_symAway k hh
     have := isIntegrallyClosed_symAway k hh
-    exact Scheme.hasBirationalUniversalHomeomorphismSections_spec (symAway k h)
+    exact AlgebraicGeometry.Scheme.hasBirationalUniversalHomeomorphismSections_spec (symAway k h)
 
 end Stacks.Chow.SymPlane
 

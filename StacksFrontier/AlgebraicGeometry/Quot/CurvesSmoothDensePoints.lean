@@ -43,13 +43,15 @@ represented by a field-valued point whose family of curves is smooth, respective
 * [Stacks Project, Tag 04Y8](https://stacks.math.columbia.edu/tag/04Y8)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 variable {B : BigFppfSite.{u}} {hZ : B.Contains integerBase}
 
@@ -72,13 +74,13 @@ theorem mem_closure_curvesPointSet_isSmoothFamily_of_mem_lciPlus {x : CurvesPoin
   obtain ⟨Y, f, hflat, hproj, hsm, e, he⟩ :=
     Deformation.Examples.Smoothing.exists_flat_isProjective_smoothing_of_isProper k X.hom hsyn hdim
       hfin
-  have : IsProper f := IsProjective.isProper hproj
-  have : Flat f := hflat
-  have hV : B.Contains (Spec (.of (PowerSeries k))) := BigFppfSite.contains_spec_powerSeries B hk
+  have : AlgebraicGeometry.IsProper f := IsProjective.isProper hproj
+  have : AlgebraicGeometry.Flat f := hflat
+  have hV : B.Contains (AlgebraicGeometry.Spec (.of (PowerSeries k))) := BigFppfSite.contains_spec_powerSeries B hk
   have hY : B.Contains Y := Scheme.size_lt_of_locallyOfFiniteType_of_quasiCompact f hV
   let s := PowerSeriesFamily.specialPoint k
   let y₀ := curveFamilyOfFiberDimensionLE B hZ (integerSiteMap B hZ hY hV f) hflat
-    (inferInstanceAs (IsProper f)) (inferInstanceAs (LocallyOfFinitePresentation f))
+    (inferInstanceAs (AlgebraicGeometry.IsProper f)) (inferInstanceAs (AlgebraicGeometry.LocallyOfFinitePresentation f))
     (fun x => topologicalKrullDimAt_fiber_le_one_of_specialFibre X.hom hdim f e he x)
   -- the special fibre
   have hcart₂ : IsPullback (e.hom ≫ pullback.fst f s) X.hom f s :=
@@ -99,12 +101,12 @@ theorem mem_closure_curvesPointSet_isSmoothFamily_of_mem_lciPlus {x : CurvesPoin
     (fiberDimension_le_one_of_specialFibre X.hom hdim f e he η).trans (by simp)
   let x₁ := curveFamilyOfProperFlatMorphism B hZ
     (integerSiteMap B hZ hYη hK (f.fiberToSpecResidueField η))
-    (inferInstanceAs (Flat (f.fiberToSpecResidueField η)))
-    (MorphismProperty.IsStableUnderBaseChange.of_isPullback (P := @IsProper)
-      (IsPullback.of_hasPullback f _) ‹IsProper f›)
-    (inferInstanceAs (LocallyOfFinitePresentation (f.fiberToSpecResidueField η))) hdimη
+    (inferInstanceAs (AlgebraicGeometry.Flat (f.fiberToSpecResidueField η)))
+    (MorphismProperty.IsStableUnderBaseChange.of_isPullback (P := @AlgebraicGeometry.IsProper)
+      (IsPullback.of_hasPullback f _) ‹AlgebraicGeometry.IsProper f›)
+    (inferInstanceAs (AlgebraicGeometry.LocallyOfFinitePresentation (f.fiberToSpecResidueField η))) hdimη
   let m₁ : x₁ ⟶ y₀ :=
-    { baseMap := integerSiteMap B hZ hK hV ((Spec (.of (PowerSeries k))).fromSpecResidueField η)
+    { baseMap := integerSiteMap B hZ hK hV ((AlgebraicGeometry.Spec (.of (PowerSeries k))).fromSpecResidueField η)
       totalMap := schemeSpaceMap (integerSiteMap B hZ hYη hY (f.fiberι η))
       cartesian := isPullback_schemeSpaceMap_integerSiteMap (IsPullback.of_hasPullback f _) }
   have hPx₁ : IsSmoothFamily B hZ x₁ := (Space.isSmooth_yoneda_map_iff B integerBase hZ _).2 hsm
@@ -123,7 +125,7 @@ theorem mem_closure_curvesPointSet_isSmoothFamily_of_mem_lciPlus {x : CurvesPoin
     exact closure_mono (Set.singleton_subset_iff.2 hmem) (specializes_iff_mem_closure.1 hspec)
   · have h₁ : Space.schemePoint B integerBase hZ ((curvesFiberedCategory B hZ).val.p.obj y₀)
         (spacePointOfHom q₁ m₁.baseMap) = η :=
-      (Spec (.of (PowerSeries k))).fromSpecResidueField_apply η _
+      (AlgebraicGeometry.Spec (.of (PowerSeries k))).fromSpecResidueField_apply η _
     rw [h₁]
     exact (PrimeSpectrum.le_iff_specializes η _).1 bot_le
 
@@ -154,3 +156,4 @@ theorem curvesPointSet_smooth_isOpen_dense_in_lciPlus :
 end AlgebraicGeometry
 
 end
+end Stacks

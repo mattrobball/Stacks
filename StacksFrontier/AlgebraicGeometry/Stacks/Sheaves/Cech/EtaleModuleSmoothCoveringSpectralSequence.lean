@@ -29,9 +29,10 @@ The source of `f` is presented strictly, by the structure functor
 * [Stacks Project, Tag 072G](https://stacks.math.columbia.edu/tag/072G)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits AlgebraicGeometry
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.AlgebraicGeometry
 
 namespace AlgebraicGeometry.Stack.AlgebraicStacks
 
@@ -96,7 +97,7 @@ theorem wEqualsLocallyBijective_stackAssociatedTopology_succ {𝒳 : Type (u + 1
 /-- Sheaves of modules on the associated site of a category fibred in groupoids at the universes of
 the 2-category of algebraic stacks have enough injectives at module universe `u + 1`. -/
 theorem enoughInjectives_moduleRingSheaf_succ {𝒳 : Type (u + 1)} [Category.{u} 𝒳]
-    (p : 𝒳 ⥤ BigFppfOver B S hS) (hp : p.IsFiberedInGroupoids) (τ : SiteKind) :
+    (p : 𝒳 ⥤ BigFppfOver B S hS) (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p)) (τ : SiteKind) :
     EnoughInjectives (SheafOfModules.{u + 1}
       (Stacks.RelativeCech.moduleRingSheaf B S hS p hp τ)) :=
   enoughInjectives_moduleSheaves.{u, u + 1, u, u + 1} B S hS p hp _ _
@@ -105,15 +106,15 @@ variable {𝒰 𝒳 𝒴 : Stack.AlgebraicStacks.{u, w} B S hS} (c : 𝒰 ⟶ �
 
 /-- The strict presentation of the source of `f` is fibred in groupoids. -/
 theorem isFiberedInGroupoids_strict :
-    (CatFiberedInGroupoids.homFunctor f.hom ⋙ 𝒴.val.val.p).IsFiberedInGroupoids :=
+    (CategoryTheory.Functor.IsFiberedInGroupoids (CategoryTheory.CatFiberedInGroupoids.homFunctor f.hom ⋙ 𝒴.val.val.p)) :=
   isFiberedInGroupoids_homFunctor_comp B S hS f.hom
 
 /-- The strict presentation of the source of `c` over the strict presentation of `𝒳` is fibred
 in groupoids. -/
 theorem isFiberedInGroupoids_strict₂ :
-    (CatFiberedInGroupoids.homFunctor c.hom ⋙ CatFiberedInGroupoids.homFunctor f.hom ⋙
-      𝒴.val.val.p).IsFiberedInGroupoids := by
-  rw [CatFiberedInGroupoids.homFunctor_comp_p, CatFiberedInGroupoids.homFunctor_comp_p]
+    (CategoryTheory.Functor.IsFiberedInGroupoids (CategoryTheory.CatFiberedInGroupoids.homFunctor c.hom ⋙ CategoryTheory.CatFiberedInGroupoids.homFunctor f.hom ⋙
+      𝒴.val.val.p)) := by
+  rw [CategoryTheory.CatFiberedInGroupoids.homFunctor_comp_p, CategoryTheory.CatFiberedInGroupoids.homFunctor_comp_p]
   exact 𝒰.val.isFiberedInGroupoids
 
 /-- Let `c : 𝒰 ⟶ 𝒳` and `f : 𝒳 ⟶ 𝒴` be composable `1`-morphisms of algebraic stacks, with `c`
@@ -125,35 +126,35 @@ theorem exists_etaleModuleDirectImageSpectralSequenceData
     (hrep : Stack.IsRepresentableByAlgebraicSpaces B S hS c.hom.hom)
     (hsurj : Stack.IsSurjective B S hS c) (hsmooth : IsSmooth B S hS c)
     (𝓕 : SheafOfModules.{u + 1} (Stacks.RelativeCech.moduleRingSheaf B S hS
-      (CatFiberedInGroupoids.homFunctor f.hom ⋙ 𝒴.val.val.p)
+      (CategoryTheory.CatFiberedInGroupoids.homFunctor f.hom ⋙ 𝒴.val.val.p)
       (isFiberedInGroupoids_strict B S hS f) SiteKind.etale)) :
     Nonempty (Stacks.RelativeCech.ModulePushforwardSpectralSequenceData.{u, u + 1, u + 1,
       u + 1, u, u, u, u + 1} B S hS
-      (CatFiberedInGroupoids.homFunctor c.hom ⋙ CatFiberedInGroupoids.homFunctor f.hom ⋙
+      (CategoryTheory.CatFiberedInGroupoids.homFunctor c.hom ⋙ CategoryTheory.CatFiberedInGroupoids.homFunctor f.hom ⋙
         𝒴.val.val.p)
-      (CatFiberedInGroupoids.homFunctor f.hom ⋙ 𝒴.val.val.p) 𝒴.val.val.p
-      (CatFiberedInGroupoids.homFunctor c.hom) (CatFiberedInGroupoids.homFunctor f.hom)
+      (CategoryTheory.CatFiberedInGroupoids.homFunctor f.hom ⋙ 𝒴.val.val.p) 𝒴.val.val.p
+      (CategoryTheory.CatFiberedInGroupoids.homFunctor c.hom) (CategoryTheory.CatFiberedInGroupoids.homFunctor f.hom)
       SiteKind.etale (isFiberedInGroupoids_strict₂ B S hS c f)
       (isFiberedInGroupoids_strict B S hS f) 𝒴.val.isFiberedInGroupoids
-      (Functor.isFibredOneMorphism_of_isFiberedInGroupoids
+      (CategoryTheory.Functor.isFibredOneMorphism_of_isFiberedInGroupoids
         (isFiberedInGroupoids_strict B S hS f) rfl)
-      (Functor.isFibredOneMorphism_of_isFiberedInGroupoids 𝒴.val.isFiberedInGroupoids rfl)
+      (CategoryTheory.Functor.isFibredOneMorphism_of_isFiberedInGroupoids 𝒴.val.isFiberedInGroupoids rfl)
       𝓕) := by
-  have : (CatFiberedInGroupoids.homFunctor c.hom).Faithful :=
+  have : (CategoryTheory.CatFiberedInGroupoids.homFunctor c.hom).Faithful :=
     faithful_homFunctor_of_isRepresentableByAlgebraicSpaces B S hS c hrep
   have := enoughInjectives_moduleRingSheaf_succ B S hS _
     (isFiberedInGroupoids_strict B S hS f) SiteKind.etale
   have := fun n : ℕ => enoughInjectives_moduleRingSheaf_succ B S hS _
     (Stacks.RelativeCech.tupleProjection_comp_isFiberedInGroupoids B S hS _ _ _
       (isFiberedInGroupoids_strict₂ B S hS c f) (isFiberedInGroupoids_strict B S hS f)
-      (Functor.isFibredOneMorphism_of_isFiberedInGroupoids
+      (CategoryTheory.Functor.isFibredOneMorphism_of_isFiberedInGroupoids
         (isFiberedInGroupoids_strict B S hS f) rfl) n) SiteKind.etale
   refine Stacks.RelativeCech.exists_modulePushforwardSpectralSequenceData.{u, u + 1, u + 1,
       u + 1, u, u, u, u + 1} B S hS _ _ _ _ _ SiteKind.etale _ _ _ _ _ ?_ ?_ 𝓕
   · intro x
     obtain ⟨z, α, hα⟩ := Stack.exists_etaleLocalLift B S hS c hsurj hsmooth x
     refine ⟨Presieve.singleton α, ?_, ?_⟩
-    · rwa [CatFiberedInGroupoids.homFunctor_comp_p]
+    · rwa [CategoryTheory.CatFiberedInGroupoids.homFunctor_comp_p]
     · rintro y k ⟨⟩
       exact ⟨z, ⟨Iso.refl _⟩⟩
   · intro n
@@ -162,3 +163,4 @@ theorem exists_etaleModuleDirectImageSpectralSequenceData
 end AlgebraicGeometry.Stack.AlgebraicStacks
 
 end
+end Stacks

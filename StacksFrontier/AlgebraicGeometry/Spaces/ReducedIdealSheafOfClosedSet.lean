@@ -56,17 +56,19 @@ points with no further hypothesis.
 * [Stacks Project, Tag 07UK](https://stacks.math.columbia.edu/tag/07UK)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory Opposite
+open _root_.CategoryTheory Opposite
 
 universe u
 
 attribute [local instance] AlgebraicGeometry.Space.pointTopology
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- The reduced closed subspace on a closed set of points of an algebraic space, as an element
 of the type of closed subspaces. -/
@@ -86,7 +88,7 @@ noncomputable def reducedIdealSheaf (X : AlgebraicSpaces B S hS)
 defining ideal sheaf of a closed subspace, and those are quasi-coherent by Stacks 03MB. -/
 theorem isQuasicoherentOnSite_reducedIdealSheaf (X : AlgebraicSpaces B S hS)
     (T : Set (points B S hS X.obj)) (hT : IsClosed T) :
-    (reducedIdealSheaf B S hS X T hT).toSheafOfModules.IsQuasicoherentOnSite :=
+    (SheafOfModules.IsQuasicoherentOnSite (reducedIdealSheaf B S hS X T hT).toSheafOfModules) :=
   isQuasicoherentOnSite_definingIdealSheaf B S hS X (reducedClosedSubspaces B S hS X T hT)
 
 /-- **The zero locus of the sheaf of ideals cutting out a closed set of points is that set.**
@@ -110,10 +112,11 @@ content of Section 03IP ("Reduced spaces"), which is registered on
 theorem exists_isQuasicoherentOnSite_idealZeroLocus_eq (X : AlgebraicSpaces B S hS)
     (T : Set (points B S hS X.obj)) (hT : IsClosed T) :
     ∃ I : (SheafOfModules.unit (structureRingSheaf B S hS X)).Submodule,
-      I.toSheafOfModules.IsQuasicoherentOnSite ∧ idealZeroLocus B S hS X I = T :=
+      (SheafOfModules.IsQuasicoherentOnSite I.toSheafOfModules) ∧ idealZeroLocus B S hS X I = T :=
   ⟨reducedIdealSheaf B S hS X T hT, isQuasicoherentOnSite_reducedIdealSheaf B S hS X T hT,
     idealZeroLocus_reducedIdealSheaf B S hS X T hT⟩
 
 end AlgebraicGeometry.Space
 
 end
+end Stacks

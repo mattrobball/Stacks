@@ -70,9 +70,10 @@ functor already is the sectionwise implication.
 * [Stacks Project, Tag 04D0](https://stacks.math.columbia.edu/tag/04D0)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 open Stacks.Sheaves.ToposPushforward
 
 universe t w v u v' u'
@@ -107,7 +108,7 @@ of `O₁` over `U` lifts through the units subsheaf exactly when it is invertibl
 units for the functor of sections over `U` says that a section is invertible as soon as its
 image under `φ` is. -/
 theorem reflectsUnitsObj_sections_iff (φ : O₁ ⟶ O₂) (U : Cᵒᵖ) :
-    ReflectsUnitsObj (Sheaf.sectionsFunctor J U) φ ↔
+    ReflectsUnitsObj (CategoryTheory.Sheaf.sectionsFunctor J U) φ ↔
       ∀ a : O₁.obj.obj U, IsUnit ((φ.hom.app U).hom a) → IsUnit a :=
   Iff.rfl
 
@@ -115,7 +116,7 @@ theorem reflectsUnitsObj_sections_iff (φ : O₁ ⟶ O₂) (U : Cᵒᵖ) :
 sheaves of types which is invertible on the sections over every object of the site is
 invertible, because the inclusion of sheaves into presheaves is fully faithful. -/
 theorem isIso_of_isIso_sections {F G : Sheaf J (Type w)} (ψ : F ⟶ G)
-    (h : ∀ U : Cᵒᵖ, IsIso ((Sheaf.sectionsFunctor J U).map ψ)) : IsIso ψ := by
+    (h : ∀ U : Cᵒᵖ, IsIso ((CategoryTheory.Sheaf.sectionsFunctor J U).map ψ)) : IsIso ψ := by
   have : ∀ U : Cᵒᵖ, IsIso (ψ.hom.app U) := h
   have : IsIso ((sheafToPresheaf J (Type w)).map ψ) := NatIso.isIso_of_isIso_app ψ.hom
   exact isIso_of_fully_faithful (F := sheafToPresheaf J (Type w)) ψ
@@ -200,7 +201,7 @@ theorem isLocallyRinged_of_isUnit
       IsUnit ((f.fSharpInverseImage.hom.app U).hom a) → IsUnit a) :
     f.IsLocallyRinged :=
   f.isLocallyRinged_of_reflectsUnitsObj (ι := X.Cᵒᵖ)
-    (fun U => Sheaf.sectionsFunctor X.J U) (fun _ => inferInstance)
+    (fun U => CategoryTheory.Sheaf.sectionsFunctor X.J U) (fun _ => inferInstance)
     (fun {_ _} ψ hψ => RingedSite.isIso_of_isIso_sections ψ hψ)
     fun U => (RingedSite.reflectsUnitsObj_sections_iff f.fSharpInverseImage U).2 (h U)
 
@@ -211,7 +212,7 @@ theorem isUnit_of_isUnit_fSharpInverseImage (hf : f.IsLocallyRinged) (U : X.Cᵒ
     (a : ((inverseImageCommRingFunctor f.toToposHom).obj Y.O).obj.obj U)
     (ha : IsUnit ((f.fSharpInverseImage.hom.app U).hom a)) : IsUnit a :=
   (RingedSite.reflectsUnitsObj_sections_iff f.fSharpInverseImage U).1
-    (f.reflectsUnitsObj_of_isLocallyRinged hf (Sheaf.sectionsFunctor X.J U)) a ha
+    (f.reflectsUnitsObj_of_isLocallyRinged hf (CategoryTheory.Sheaf.sectionsFunctor X.J U)) a ha
 
 /-- If `g` differs from the inverse-image structure map of a locally ringed `f` by a square-zero
 section at `a`, then `a` is invertible as soon as its image under `g` is. -/
@@ -298,3 +299,4 @@ end RingedToposHom
 end AlgebraicGeometry
 
 end
+end Stacks

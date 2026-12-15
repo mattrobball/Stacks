@@ -25,13 +25,15 @@ This module carries the declarations that extend
 which is the base text, unchanged.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Topology
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.Topology
 
 universe v w u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 section WholeTag
 
@@ -105,7 +107,7 @@ public theorem isConstructible_etaleStalk_map_loci_and_supports (B : BigEtaleSit
     let : ∀ (Z : B.Scheme) (V : SmallEtale B Z.obj Z.property),
         ((SmallEtale.topology B Z.obj Z.property).over V).WEqualsLocallyBijective
           AddCommGrpCat.{max (u + 1) w} := fun Z V =>
-      wEqualsLocallyBijective_addCommGrpCat_of_essentiallySmall.{max (u + 1) w, u + 1, u} _
+      CategoryTheory.wEqualsLocallyBijective_addCommGrpCat_of_essentiallySmall.{max (u + 1) w, u + 1, u} _
     exact isConstructible_supportSheaf.{max (u + 1) w, u} B X F hF
   · intro Λ _ _ F hF
     let : ∀ (Z : B.Scheme) (V : SmallEtale B Z.obj Z.property),
@@ -126,3 +128,4 @@ end WholeTag
 end AlgebraicGeometry
 
 end
+end Stacks

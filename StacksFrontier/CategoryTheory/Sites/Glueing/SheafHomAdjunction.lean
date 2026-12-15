@@ -34,6 +34,7 @@ entries), in `StacksFrontier/CategoryTheory/Sites/Glueing/SheafHomProdEquiv.lean
 
 @[expose] public section
 
+namespace Stacks
 open CategoryTheory Opposite Limits
 
 universe u
@@ -324,7 +325,7 @@ noncomputable def sheafHomFunctor : Sheaf J (Type u) ⥤ Sheaf J (Type u) where
     refine NatTrans.ext (funext fun V => ?_)
     ext φ
     change φ ≫ (J.overPullback (Type u) V.unop).map (𝟙 F) = φ
-    rw [Functor.map_id]
+    rw [CategoryTheory.Functor.map_id]
     exact Category.comp_id (φ : (J.overPullback (Type u) V.unop).obj G ⟶ _)
   map_comp ψ ψ' := by
     apply Sheaf.hom_ext
@@ -414,3 +415,4 @@ noncomputable def prodSheafHomAdjunction : prod.functor.obj G ⊣ sheafHomFuncto
 end Functor
 
 end CategoryTheory.SheafHomAdj
+end Stacks

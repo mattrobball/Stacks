@@ -8,15 +8,17 @@ public import StacksFrontier.AlgebraicGeometry.Spaces.ChartCorrespondenceCompTra
 WIP
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
   {X Y : AlgebraicSpaces B S hS} (f : X ⟶ Y)
 
 attribute [local instance] smallEtaleTopology_subcanonical
@@ -66,3 +68,4 @@ theorem pushforward_hom_ext_of_transport
 end AlgebraicGeometry.Space
 
 end
+end Stacks

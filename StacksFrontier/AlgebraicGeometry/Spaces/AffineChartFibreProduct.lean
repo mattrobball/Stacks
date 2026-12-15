@@ -25,9 +25,10 @@ the two charts over `Spec ℤ`, which is affine.
 * [Stacks Project, Tag 01S7](https://stacks.math.columbia.edu/tag/01S7)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits AlgebraicGeometry MorphismProperty Stacks.Spaces
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.AlgebraicGeometry MorphismProperty Stacks.Spaces
 
 universe u
 
@@ -64,9 +65,9 @@ theorem isAffine_of_isAbsolutelySeparated
     (hW : IsAffine ((BigFppfOver.toScheme B S hS).obj W)) :
     IsAffine ((BigFppfOver.toScheme B S hS).obj Q) := by
   set f : B.obj hS ⟶ B.obj hZ := ⟨terminal.from S⟩ with hf
-  set L := OverShriek.relocalizePresheafFunctor f with hL
-  have hiso := OverShriek.relocalizeYonedaIso f
-  have key : IsPullback (yoneda.map ((Over.map f).map q₁)) (yoneda.map ((Over.map f).map q₂))
+  set L := CategoryTheory.OverShriek.relocalizePresheafFunctor f with hL
+  have hiso := CategoryTheory.OverShriek.relocalizeYonedaIso f
+  have key : IsPullback (yoneda.map ((CategoryTheory.Over.map f).map q₁)) (yoneda.map ((CategoryTheory.Over.map f).map q₂))
       ((hiso.app A).inv ≫ L.map c) ((hiso.app W).inv ≫ L.map g) := by
     refine (hsq.map L).of_iso (hiso.app Q) (hiso.app A) (hiso.app W) (Iso.refl _) ?_ ?_ ?_ ?_
     · exact hiso.hom.naturality q₁
@@ -77,30 +78,31 @@ theorem isAffine_of_isAbsolutelySeparated
     CategoryTheory.Over.ConstructProducts.over_binaryProduct_of_pullback
   have hdiag := isPullback_diag_prodMap key
   set i := prodComparison (yoneda : BigFppfOver B (⊤_ Scheme.{u}) hZ ⥤ _)
-    ((Over.map f).obj A) ((Over.map f).obj W) with hi
+    ((CategoryTheory.Over.map f).obj A) ((CategoryTheory.Over.map f).obj W) with hi
   have : IsIso i := by rw [hi]; infer_instance
-  have hlift : yoneda.map (prod.lift ((Over.map f).map q₁) ((Over.map f).map q₂)) ≫ i =
-      prod.lift (yoneda.map ((Over.map f).map q₁)) (yoneda.map ((Over.map f).map q₂)) := by
+  have hlift : yoneda.map (prod.lift ((CategoryTheory.Over.map f).map q₁) ((CategoryTheory.Over.map f).map q₂)) ≫ i =
+      prod.lift (yoneda.map ((CategoryTheory.Over.map f).map q₁)) (yoneda.map ((CategoryTheory.Over.map f).map q₂)) := by
     refine prod.hom_ext ?_ ?_ <;> simp [hi, ← yoneda.map_comp]
-  have hfinal : IsPullback (yoneda.map ((Over.map f).map q₁) ≫ ((hiso.app A).inv ≫ L.map c))
-      (yoneda.map (prod.lift ((Over.map f).map q₁) ((Over.map f).map q₂))) (diag (L.obj X))
+  have hfinal : IsPullback (yoneda.map ((CategoryTheory.Over.map f).map q₁) ≫ ((hiso.app A).inv ≫ L.map c))
+      (yoneda.map (prod.lift ((CategoryTheory.Over.map f).map q₁) ((CategoryTheory.Over.map f).map q₂))) (diag (L.obj X))
       (i ≫ prod.map ((hiso.app A).inv ≫ L.map c) ((hiso.app W).inv ≫ L.map g)) := by
     refine isPullback_of_iso_right ?_
     rw [hlift]
     exact hdiag
   have hci := hXsep.property _ _ _ hfinal
   have hprod : IsAffine ((BigFppfOver.toScheme B (⊤_ Scheme.{u}) hZ).obj
-      ((Over.map f).obj A ⨯ (Over.map f).obj W)) :=
+      ((CategoryTheory.Over.map f).obj A ⨯ (CategoryTheory.Over.map f).obj W)) :=
     isAffine_of_isPullback_hom B hZ
       (CategoryTheory.Over.isPullback_of_binaryFan_isLimit (BinaryFan.mk prod.fst prod.snd)
         (prodIsProd _ _)) hA hW
   have : _root_.AlgebraicGeometry.IsClosedImmersion
       ((BigFppfOver.toScheme B (⊤_ Scheme.{u}) hZ).map
-        (prod.lift ((Over.map f).map q₁) ((Over.map f).map q₂))) := hci
+        (prod.lift ((CategoryTheory.Over.map f).map q₁) ((CategoryTheory.Over.map f).map q₂))) := hci
   exact isAffine_of_isAffineHom
     ((BigFppfOver.toScheme B (⊤_ Scheme.{u}) hZ).map
-      (prod.lift ((Over.map f).map q₁) ((Over.map f).map q₂)))
+      (prod.lift ((CategoryTheory.Over.map f).map q₁) ((CategoryTheory.Over.map f).map q₂)))
 
 end AlgebraicGeometry.Space
 
 end
+end Stacks

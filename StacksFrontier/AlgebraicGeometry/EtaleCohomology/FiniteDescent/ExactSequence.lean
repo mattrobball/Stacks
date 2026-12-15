@@ -109,8 +109,8 @@ public theorem exists_exact_cechSheafSequence [IsFinite f] [Surjective f]
   obtain ⟨d', haug', hdd', hmono', hex0', hex'⟩ :=
     Stacks.Cobar.exists_exact_cobar (smallEtaleAdjunctionAb f) hrefl hmono F
   set e : ∀ n : ℕ, cechSheaf f F n ≅
-      ((Stacks.Cobar.mnd (smallEtalePullbackAb f)
-        (smallEtalePushforwardAb f)).iterate (n + 1)).obj F :=
+      ((CategoryTheory.Functor.iterate (Stacks.Cobar.mnd (smallEtalePullbackAb f)
+        (smallEtalePushforwardAb f)) (n + 1))).obj F :=
     fun n => cechSheafIterateObjIso f n F with he
   have hunit : cechAug f F ≫ (e 0).hom = (smallEtaleAdjunctionAb f).unit.app F :=
     cechSheafIterateObjIso_zero_unit f F

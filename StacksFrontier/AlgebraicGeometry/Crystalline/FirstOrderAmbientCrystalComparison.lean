@@ -140,43 +140,43 @@ namespace Crystalline.GlobalCrystallineSituation
 
 namespace Thickening
 
-variable {S : GlobalCrystallineSituation.{u}} {A B : Thickening S}
-  {M : SheafOfModules.{u} (crystallineStructureSheaf S)}
+variable {S : Stacks.Crystalline.GlobalCrystallineSituation.{u}} {A B : Stacks.Crystalline.GlobalCrystallineSituation.Thickening S}
+  {M : SheafOfModules.{u} (Stacks.Crystalline.GlobalCrystallineSituation.crystallineStructureSheaf S)}
 
 /-- **Stacks Project, Tag 07IQ.**  For a crystal in `𝒪_{X/S}`-modules the comparison map
 `c_g : g^* F_{T'} ⟶ F_T` of a morphism `g : (U, T, δ) ⟶ (U', T', δ')` of `CRIS(X/S)`, read
 between sheaves of modules on the *ambient schemes*, is an isomorphism. -/
-theorem isIso_homEquiv_symm_ambientFMap (hM : IsSheafCrystal M) (g : A ⟶ B) :
+theorem _root_.Stacks.Crystalline.GlobalCrystallineSituation.Thickening.isIso_homEquiv_symm_ambientFMap (hM : Stacks.Crystalline.GlobalCrystallineSituation.IsSheafCrystal M) (g : A ⟶ B) :
     IsIso (((Scheme.Modules.pullbackPushforwardAdjunction g.targetHom.hom).homEquiv
-        (ambientSchemeModule M B) (ambientSchemeModule M A)).symm (ambientFMap M g)) :=
+        (Stacks.Crystalline.GlobalCrystallineSituation.Thickening.ambientSchemeModule M B) (Stacks.Crystalline.GlobalCrystallineSituation.Thickening.ambientSchemeModule M A)).symm (Stacks.Crystalline.GlobalCrystallineSituation.Thickening.ambientFMap M g)) :=
   Stacks.Adjunction.isIso_homEquiv_symm_comp_natIso
     (Stacks.SheafOfModules.restrictScalarsAdjunctionOfIso
-      (ringRestrictionSheafStructureIso B))
-    (SheafOfModules.pullbackPushforwardAdjunction.{u} (ringRestrictionSheafFMap g))
+      (Stacks.Crystalline.GlobalCrystallineSituation.Thickening.ringRestrictionSheafStructureIso B))
+    (SheafOfModules.pullbackPushforwardAdjunction.{u} (Stacks.Crystalline.GlobalCrystallineSituation.Thickening.ringRestrictionSheafFMap g))
     (Scheme.Modules.pullbackPushforwardAdjunction g.targetHom.hom)
     (Stacks.SheafOfModules.restrictScalarsAdjunctionOfIso
-      (ringRestrictionSheafStructureIso A))
-    (ambientSchemePushforwardIso g) (moduleFMapSheaf M g)
+      (Stacks.Crystalline.GlobalCrystallineSituation.Thickening.ringRestrictionSheafStructureIso A))
+    (Stacks.Crystalline.GlobalCrystallineSituation.Thickening.ambientSchemePushforwardIso g) (Stacks.Crystalline.GlobalCrystallineSituation.Thickening.moduleFMapSheaf M g)
     (Stacks.Sheaves.RingedPoint.restrictScalarsEquivalenceOfIso
-      (ringRestrictionSheafStructureIso B)).isEquivalence_functor
+      (Stacks.Crystalline.GlobalCrystallineSituation.Thickening.ringRestrictionSheafStructureIso B)).isEquivalence_functor
     (Stacks.Sheaves.RingedPoint.restrictScalarsEquivalenceOfIso
-      (ringRestrictionSheafStructureIso A)).isEquivalence_functor
+      (Stacks.Crystalline.GlobalCrystallineSituation.Thickening.ringRestrictionSheafStructureIso A)).isEquivalence_functor
     (Stacks.Sheaves.RingedPoint.restrictScalarsEquivalenceOfIso
-      (ringRestrictionSheafStructureIso A)).isEquivalence_inverse
+      (Stacks.Crystalline.GlobalCrystallineSituation.Thickening.ringRestrictionSheafStructureIso A)).isEquivalence_inverse
     (hM A B g)
 
 end Thickening
 
-variable {S : GlobalCrystallineSituation.{u}}
-  {M : SheafOfModules.{u} (crystallineStructureSheaf S)}
+variable {S : Stacks.Crystalline.GlobalCrystallineSituation.{u}}
+  {M : SheafOfModules.{u} (Stacks.Crystalline.GlobalCrystallineSituation.crystallineStructureSheaf S)}
 
 /-- **Stacks Project, Tag 07IQ.**  The comparison map
 `Crystalline.GlobalCrystallineSituation.ambientSchemeCrystalComparison` of a crystal in
 `𝒪_{X/S}`-modules at the projection `p₀ : T' ⟶ T` of the first-order universal thickening of
 [Stacks, Tag 07J2], read between sheaves of modules on the ambient schemes, is an isomorphism. -/
-theorem isIso_ambientSchemeCrystalComparison (hM : IsSheafCrystal M) (A : Thickening S) :
-    IsIso (ambientSchemeCrystalComparison M A) :=
-  Thickening.isIso_homEquiv_symm_ambientFMap hM (firstOrderThickeningSiteP₀ S A)
+theorem _root_.Stacks.Crystalline.GlobalCrystallineSituation.isIso_ambientSchemeCrystalComparison (hM : Stacks.Crystalline.GlobalCrystallineSituation.IsSheafCrystal M) (A : Stacks.Crystalline.GlobalCrystallineSituation.Thickening S) :
+    IsIso (Stacks.Crystalline.GlobalCrystallineSituation.ambientSchemeCrystalComparison M A) :=
+  Stacks.Crystalline.GlobalCrystallineSituation.Thickening.isIso_homEquiv_symm_ambientFMap hM (Stacks.Crystalline.GlobalCrystallineSituation.firstOrderThickeningSiteP₀ S A)
 
 end Crystalline.GlobalCrystallineSituation
 

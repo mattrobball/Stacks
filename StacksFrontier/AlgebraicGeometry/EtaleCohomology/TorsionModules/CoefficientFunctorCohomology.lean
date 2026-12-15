@@ -38,8 +38,8 @@ above are used there.
 -/
 
 attribute [local instance high]
-  AlgebraicGeometry.Scheme.hasSheafify_smallEtaleTopology
-  AlgebraicGeometry.Scheme.wEqualsLocallyBijective_smallEtaleTopology
+  Stacks.AlgebraicGeometry.Scheme.hasSheafify_smallEtaleTopology
+  Stacks.AlgebraicGeometry.Scheme.wEqualsLocallyBijective_smallEtaleTopology
 
 @[expose] public noncomputable section
 
@@ -337,7 +337,7 @@ theorem module_finite_coefficientCohomology_of_nsmul_eq_zero [IsNoetherianRing �
     let F := (etaleModuleGlobalSections.{u, r} Λ X).rightDerived q
     let φ := (F.map (TΛ.map S.f)).hom
     let ψ := (F.map (TΛ.map S.g)).hom
-    have : IsNoetherian Λ (F.obj (TΛ.obj S.X₃)) := isNoetherian_of_isNoetherianRing_of_finite _ _
+    have : _root_.IsNoetherian Λ (F.obj (TΛ.obj S.X₃)) := isNoetherian_of_isNoetherianRing_of_finite _ _
     have : Module.Finite Λ (LinearMap.range ψ) :=
       Module.Finite.iff_fg.2 (IsNoetherian.noetherian _)
     have hexr : Function.Exact φ ψ.rangeRestrict := fun x => by

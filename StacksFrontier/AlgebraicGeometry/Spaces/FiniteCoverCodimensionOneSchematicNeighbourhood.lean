@@ -44,9 +44,10 @@ the resulting finite family is fed to Steps 3 to 5
 * [Stacks Project, Tag 083S](https://stacks.math.columbia.edu/tag/083S)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
@@ -76,10 +77,11 @@ theorem exists_isOpen_subset_closure_singleton_of_mem_genericPoints {α : Type*}
     · exact absurd ⟨D, ⟨hD, hDC⟩, hyD (subset_closure (Set.mem_singleton y))⟩ hy
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] pointTopology
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **A closed set of points with dense complement contains no point of codimension zero**, on a
 locally Noetherian algebraic space.  On an affine étale chart through such a point the point
@@ -91,16 +93,16 @@ Applied to the exceptional divisor of a blowup, whose complement is dense (Stack
 what keeps the points of codimension zero out of the locus `Z` of Step 4 of Stacks 0ADE. -/
 theorem localRingDimension_ne_zero_of_mem_of_dense_compl {X : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
     (hX : IsAlgebraicSpace B S hS X)
-    (hnoeth : HasEtaleLocalProperty B S hS X (fun T : Scheme.{u} => IsLocallyNoetherian T))
+    (hnoeth : HasEtaleLocalProperty B S hS X (fun T : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsLocallyNoetherian T))
     (E : Set (points B S hS X)) (hE : IsClosed E) (hdense : Dense Eᶜ)
     (a : points B S hS X) (ha : a ∈ E) : localRingDimension B S hS a ≠ 0 := by
   intro h0
   obtain ⟨V, φ, hVaff, hφet, w, hw⟩ := exists_affine_etale_chart_at_point B S hS X hX a
   have := hVaff
   have hφet' := (isEtale_iff_presheaf_of_yoneda B S hS φ).mpr hφet
-  have hVnoeth : IsLocallyNoetherian ((BigFppfOver.toScheme B S hS).obj V) :=
+  have hVnoeth : AlgebraicGeometry.IsLocallyNoetherian ((BigFppfOver.toScheme B S hS).obj V) :=
     (exists_atlas_iff_of_representable B S hS (yoneda.obj V)
-      (fun T : Scheme.{u} => IsLocallyNoetherian T) V (Iso.refl _)).1
+      (fun T : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsLocallyNoetherian T) V (Iso.refl _)).1
       (isLocallyNoetherian_of_isLocallyOfFiniteType B S hS (isAlgebraicSpace_yoneda B S hS V) hX φ
         (isLocallyOfFiniteType_of_isEtale B S hS hX hφet') hnoeth)
   have : _root_.AlgebraicGeometry.IsNoetherian ((BigFppfOver.toScheme B S hS).obj V) := {}
@@ -143,10 +145,10 @@ theorem exists_yoneda_isFiniteLocallyFree_of_restrict {X : (BigFppfOver B S hS)�
     (hσ : σ ≫ g = q.hom ≫ p) (N : Subfunctor X) (hN : IsOpenSubspace B S hS N)
     (hpN : IsFinite B S hS (N.fromPreimage p)) :
     ∃ (Y'' : BigFppfOver B S hS) (h : yoneda.obj Y'' ⟶ (N.preimage p).toFunctor),
-      (MorphismProperty.inverseImage (@Surjective.{u} : MorphismProperty Scheme.{u})
+      (MorphismProperty.inverseImage (@AlgebraicGeometry.Surjective.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
         (BigFppfOver.toScheme B S hS)).presheaf h ∧
       (MorphismProperty.inverseImage
-        (@Stacks.Morphisms.IsFiniteLocallyFree.{u} : MorphismProperty Scheme.{u})
+        (@Stacks.Morphisms.IsFiniteLocallyFree.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
         (BigFppfOver.toScheme B S hS)).presheaf h := by
   classical
   have hUalg : IsAlgebraicSpace B S hS (yoneda.obj U) := isAlgebraicSpace_yoneda B S hS U
@@ -156,13 +158,13 @@ theorem exists_yoneda_isFiniteLocallyFree_of_restrict {X : (BigFppfOver B S hS)�
   have hYsopen : IsOpenSubspace B S hS Ys :=
     isOpenSubspace_preimage B S hS q.hom Xs X'.property Y'.property hXsopen
   set q'' := Xs.fromPreimage q.hom with hq''
-  have sqq : IsPullback q'' Ys.ι Xs.ι q.hom := Subfunctor.isPullback_preimage q.hom Xs
+  have sqq : IsPullback q'' Ys.ι Xs.ι q.hom := CategoryTheory.Subfunctor.isPullback_preimage q.hom Xs
   have hqpre := (isFiniteLocallyFree_presheaf_iff_isFiniteLocallyFree B S hS q).2 hq
   have hq''flf : (MorphismProperty.inverseImage
-      (@Stacks.Morphisms.IsFiniteLocallyFree.{u} : MorphismProperty Scheme.{u})
+      (@Stacks.Morphisms.IsFiniteLocallyFree.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf q'' :=
     (MorphismProperty.relative_isStableUnderBaseChange _).of_isPullback sqq.flip hqpre
-  have hq''surj : (MorphismProperty.inverseImage (@Surjective.{u} : MorphismProperty Scheme.{u})
+  have hq''surj : (MorphismProperty.inverseImage (@AlgebraicGeometry.Surjective.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf q'' := by
     refine presheafSurjective_of_isSurjective B S hS q'' hq''flf.rep fun z => ?_
     obtain ⟨y, hy⟩ := hqs (pointsMap B S hS _ Xs.ι z)
@@ -178,7 +180,7 @@ theorem exists_yoneda_isFiniteLocallyFree_of_restrict {X : (BigFppfOver B S hS)�
     exact s.property
   set τ := Subfunctor.lift (Ys.ι ≫ σ) hle with hτ
   have hgN : IsFinite B S hS (N.fromPreimage g) :=
-    isFinite_of_isPullback B S hS (Subfunctor.isPullback_preimage g N).flip hg
+    isFinite_of_isPullback B S hS (CategoryTheory.Subfunctor.isPullback_preimage g N).flip hg
   have hNg := isOpenSubspace_preimage B S hS g N hX hUalg hN
   have hgNalg : IsAlgebraicSpace B S hS (N.preimage g).toFunctor := hNg.1
   have hcomp : τ ≫ N.fromPreimage g = q'' ≫ N.fromPreimage p := by
@@ -229,7 +231,7 @@ scheme.
 theorem exists_isOpenSubspace_isRepresentable_of_isFinite_isSurjective_cover
     {X : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (hX : IsAlgebraicSpace B S hS X)
     (hsep : IsAbsolutelySeparated B S hS B.contains_terminal X)
-    (hnoeth : HasEtaleLocalProperty B S hS X (fun T : Scheme.{u} => IsLocallyNoetherian T))
+    (hnoeth : HasEtaleLocalProperty B S hS X (fun T : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsLocallyNoetherian T))
     (U : BigFppfOver B S hS) (g : yoneda.obj U ⟶ X) (hgfin : IsFinite B S hS g)
     (hgsurj : IsSurjective B S hS g) (x : points B S hS X)
     (hdim : localRingDimension B S hS x ≤ 1) :
@@ -246,10 +248,10 @@ theorem exists_isOpenSubspace_isRepresentable_of_isFinite_isSurjective_cover
     (isLocallyOfFiniteType_of_isFinite B S hS hUalg hX hgfin) hnoeth
   have hFcoh : IsCoherent B S hS X hX F := by
     have : Fact (HasEtaleLocalProperty B S hS (yoneda.obj U)
-      (fun T : Scheme.{u} ↦ IsLocallyNoetherian T)) := ⟨hUnoeth⟩
+      (fun T : AlgebraicGeometry.Scheme.{u} ↦ AlgebraicGeometry.IsLocallyNoetherian T)) := ⟨hUnoeth⟩
     exact isCoherent_modulePushforward_of_isFinite' B S hS gb hgfin hnoeth _
       (isCoherent_structureSheaf B S hS (yoneda.obj U) hUalg)
-  have hFqc : F.IsQuasicoherentOnSite := hFcoh.toIsQuasicoherentOnSite
+  have hFqc : (SheafOfModules.IsQuasicoherentOnSite F) := hFcoh.toIsQuasicoherentOnSite
   have := SheafOfModules.isFinitePresentationOnSite_of_isCoherentOnSite F hFcoh.toIsCoherentOnSite
   have hFft : SheafOfModules.IsFiniteTypeOnSite F := inferInstance
   have hFfin := module_finite_sections_of_isFiniteTypeOnSite F hFqc hFft
@@ -302,7 +304,7 @@ theorem exists_isOpenSubspace_isRepresentable_of_isFinite_isSurjective_cover
     rw [hNrange]
     exact ⟨Set.mem_iInter.2 hxV, Nat.find_spec (hex x)⟩
   have hsqN : ∀ k, IsPullback (N.fromPreimage (p k).hom) (N.preimage (p k).hom).ι N.ι
-      (p k).hom := fun k => Subfunctor.isPullback_preimage _ N
+      (p k).hom := fun k => CategoryTheory.Subfunctor.isPullback_preimage _ N
   -- finiteness over `N`
   have hpN : ∀ k, IsFinite B S hS (N.fromPreimage (p k).hom) := by
     intro k
@@ -325,7 +327,7 @@ theorem exists_isOpenSubspace_isRepresentable_of_isFinite_isSurjective_cover
     isAbsolutelySeparated_of_isSeparated B S hS B.contains_terminal hsep
       (isSeparated_of_mono N.ι inferInstance)
   have hnoethN : HasEtaleLocalProperty B S hS N.toFunctor
-      (fun T : Scheme.{u} => IsLocallyNoetherian T) :=
+      (fun T : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsLocallyNoetherian T) :=
     isLocallyNoetherian_of_isLocallyOfFiniteType B S hS hN.1 hX N.ι
       (isLocallyOfFiniteType_of_isEtale B S hS hX (isEtale_of_isOpenImmersion B S hS hN.2)) hnoeth
   obtain ⟨xN, hxN'⟩ := hxN
@@ -354,7 +356,7 @@ theorem exists_isOpenSubspace_isRepresentable_of_isFinite_isSurjective_cover
     rw [hz0] at hle
     have ha0 : localRingDimension B S hS a = 0 := le_antisymm hle (by simp)
     have hnoeth'' : HasEtaleLocalProperty B S hS (N.preimage (p k).hom).toFunctor
-        (fun T : Scheme.{u} => IsLocallyNoetherian T) :=
+        (fun T : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsLocallyNoetherian T) :=
       isLocallyNoetherian_of_isLocallyOfFiniteType B S hS (hX'' k) hN.1 _
         (isLocallyOfFiniteType_of_isFinite B S hS (hX'' k) hN.1 (hpN k)) hnoethN
     have hdense : Dense (E k)ᶜ := by
@@ -451,3 +453,4 @@ theorem exists_isOpenSubspace_isRepresentable_of_isFinite_isSurjective_cover
 end AlgebraicGeometry.Space
 
 end
+end Stacks

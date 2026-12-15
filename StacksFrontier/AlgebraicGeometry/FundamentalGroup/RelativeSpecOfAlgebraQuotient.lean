@@ -98,17 +98,17 @@ public theorem exists_isPullback_of_algebraQuotient {S N C : Scheme.{u}} (z : N 
   have hk : kO.left ≫ w = c ≫ z := Over.w kO
   have happ : ∀ U : S.affineOpens,
       kO.left.appLE (w ⁻¹ᵁ U.val) ((c ≫ z) ⁻¹ᵁ U.val)
-          (AdicFiniteAlgebra.preimage_le_of_comp hk U.val) =
+          (AlgebraicGeometry.AdicFiniteAlgebra.preimage_le_of_comp hk U.val) =
         P.hom.right.hom.app (op U.val) ≫ φ.right.hom.app (op U.val) := by
     intro U
     have h := pushforwardAlgebraMap_app kO U.val (preimage_le_preimage_preimage kO U.val)
     rw [hkO] at h
     exact h.symm
   have hPb : ∀ U : S.affineOpens, Function.Bijective (P.hom.right.hom.app (op U.val)) := fun U =>
-    ⟨Function.LeftInverse.injective (AdicFiniteAlgebra.iso_inv_hom_app P U.val),
-      Function.RightInverse.surjective (AdicFiniteAlgebra.iso_hom_inv_app P U.val)⟩
+    ⟨Function.LeftInverse.injective (AlgebraicGeometry.AdicFiniteAlgebra.iso_inv_hom_app P U.val),
+      Function.RightInverse.surjective (AlgebraicGeometry.AdicFiniteAlgebra.iso_hom_inv_app P U.val)⟩
   have hpb : IsPullback kO.left c w z := by
-    refine AdicFiniteAlgebra.isPullback_of_appLE z w (c ≫ z) c kO.left rfl hk
+    refine AlgebraicGeometry.AdicFiniteAlgebra.isPullback_of_appLE z w (c ≫ z) c kO.left rfl hk
       (fun U => ?_) (fun U => ?_)
     · rw [happ U]
       exact (hsurjB U).comp (hPb U).2
@@ -117,7 +117,7 @@ public theorem exists_isPullback_of_algebraQuotient {S N C : Scheme.{u}} (z : N 
       have h1 : P.hom.right.hom.app (op U.val) x ∈ RingHom.ker (φ.right.hom.app
           (op U.val)).hom := hx
       have h2 := Ideal.mem_map_of_mem (P.inv.right.hom.app (op U.val)).hom (hkerB U h1)
-      rw [AdicFiniteAlgebra.iso_inv_hom_app P U.val x] at h2
+      rw [AlgebraicGeometry.AdicFiniteAlgebra.iso_inv_hom_app P U.val x] at h2
       have h4 : B.hom.hom.app (op U.val) ≫ P.inv.right.hom.app (op U.val) = w.app U.val :=
         congrArg (fun ψ => ψ.hom.app (op U.val)) (Under.w P.inv)
       have h5 := Ideal.map_map (B.hom.hom.app (op U.val)).hom (P.inv.right.hom.app (op U.val)).hom
@@ -152,7 +152,7 @@ public theorem unit_comp_pushforward_surjective_ker {S N : Scheme.{u}} (z : N �
       (Stacks.Algebraization.idealQuotientPushforwardMap_π z.ker 1 G z
         (by rw [pow_one]))).symm.trans (Category.assoc _ _ _))
   have hπ : Function.Surjective (π.app U.val) :=
-    surjective_app_of_epi_of_isAffineOpen π U.property
+    AlgebraicGeometry.surjective_app_of_epi_of_isAffineOpen π U.property
   have hbij := Stacks.Algebraization.bijective_app_of_isIso ψ U.val
   have happ : ∀ s, ((Scheme.Modules.pullbackPushforwardAdjunction z).unit.app G ≫
       (Scheme.Modules.pushforward z).map φ.hom).app U.val s = ψ.app U.val (π.app U.val s) :=

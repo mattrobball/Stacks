@@ -53,9 +53,10 @@ input of Stacks 0D8L, for an arbitrary simplicial object `K`.
 * [Stacks Project, Tag 070K](https://stacks.math.columbia.edu/tag/070K)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 open CategoryTheory.SimplicialSiteSituation
 
 universe u
@@ -295,3 +296,4 @@ theorem isIso_derivedAbelianTotalPushforwardOverUnit_app_iff
 end CategoryTheory.SimplicialSemiRepresentable
 
 end
+end Stacks

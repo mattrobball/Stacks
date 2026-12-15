@@ -130,19 +130,19 @@ theorem isIso_map_app_ι_iff_isIso_map_ι_map_derived_app {ℰ : Type*} [Categor
         ((HomotopyCategory.Plus.ι A).obj Kh)))
     (𝟙 _) inferInstance inferInstance hcf' (IsIso.id _)
     (hf.trans (congrArg (_ ≫ ·) (Category.comp_id _).symm))
-  have he := Functor.boundedDerivedIso_hom_app F' hDp uh hres M
+  have he := CategoryTheory.Functor.boundedDerivedIso_hom_app F' hDp uh hres M
   have h₂ : DerivedCategory.Plus.ι.map (DerivedCategory.Plus.Qh.map ((mapPlus τ).app Kh) ≫
         F'.rightDerivedFunctorPlusUnith.app M) ≫
-      (Functor.boundedDerivedIso F' hDp uh hres).hom.app (DerivedCategory.Plus.Qh.obj M) =
+      (CategoryTheory.Functor.boundedDerivedIso F' hDp uh hres).hom.app (DerivedCategory.Plus.Qh.obj M) =
       DerivedCategory.Qh.map ((mapPlus τ).app Kh).hom ≫
         uh.app ((HomotopyCategory.Plus.ι C).obj M) := by
-    have h := congrArg (fun t => t ≫ (Functor.boundedDerivedIso F' hDp uh hres).hom.app
+    have h := congrArg (fun t => t ≫ (CategoryTheory.Functor.boundedDerivedIso F' hDp uh hres).hom.app
       (DerivedCategory.Plus.Qh.obj M)) (DerivedCategory.Plus.ι.map_comp
         (DerivedCategory.Plus.Qh.map ((mapPlus τ).app Kh)) (F'.rightDerivedFunctorPlusUnith.app M))
     exact h.trans ((Category.assoc _ _ _).trans (congrArg (_ ≫ ·) he))
   have h₃ := isIso_map_iff_of_comp_eq_of_isIso H (DerivedCategory.Plus.ι.map
     (DerivedCategory.Plus.Qh.map ((mapPlus τ).app Kh) ≫ F'.rightDerivedFunctorPlusUnith.app M))
-    ((Functor.boundedDerivedIso F' hDp uh hres).hom.app (DerivedCategory.Plus.Qh.obj M)) (𝟙 _)
+    ((CategoryTheory.Functor.boundedDerivedIso F' hDp uh hres).hom.app (DerivedCategory.Plus.Qh.obj M)) (𝟙 _)
     (DerivedCategory.Qh.map ((mapPlus τ).app Kh).hom ≫ uh.app ((HomotopyCategory.Plus.ι C).obj M))
     (h₂.trans (Category.id_comp _).symm)
   have hfac' := derived_fac_app F F' G G' τ (asIso G.rightDerivedFunctorPlusUnith) Kh
@@ -263,8 +263,8 @@ theorem isIso_rightDerivedFunctorPlus_map_smallEtaleDerivedBaseChangeAb_app_iff 
   have hsq := Stacks.Cohomology.BaseChange.derived_exactTransport_app
     (hF := rightAcyclic_smallEtalePushforwardAb_etaleToSheaf _ g)
     (hF' := rightAcyclic_smallEtalePushforwardAb_etaleToSheaf _ h)
-    (hG := fun _ _ => (smallEtalePullbackAb f').rightAcyclic_of_exact _)
-    (hG' := fun _ _ => (smallEtalePullbackAb e).rightAcyclic_of_exact _)
+    (hG := fun _ _ => (CategoryTheory.Functor.rightAcyclic_of_exact (smallEtalePullbackAb f') _))
+    (hG' := fun _ _ => (CategoryTheory.Functor.rightAcyclic_of_exact (smallEtalePullbackAb e) _))
     (moduleBaseChange_natTransCompat f' g h e w m) K
   exact (Stacks.Cohomology.BaseChange.isIso_map_iff_of_comp_eq_of_isIso
     (smallEtalePushforwardAb c).rightDerivedFunctorPlus _ _ _

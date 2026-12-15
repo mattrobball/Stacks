@@ -38,30 +38,32 @@ from `g`: at `y = f x` the stalk map of `g` at `x` is the stalk map of the desce
 
 @[expose] public noncomputable section
 
+namespace Stacks
 open CategoryTheory Opposite TopologicalSpace Topology
 
 universe u
 
 namespace AlgebraicGeometry.Scheme.Hom
+open scoped _root_.AlgebraicGeometry _root_.AlgebraicGeometry.Scheme _root_.AlgebraicGeometry.Scheme.Hom
 
-variable {X Y Z : Scheme.{u}} (f : X ⟶ Y) (g : X ⟶ Z)
+variable {X Y Z : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y) (g : X ⟶ Z)
 
 /-- Two restriction maps of the structure sheaf composing to a map from an open to itself
 compose to the identity. -/
-theorem presheaf_map_comp_presheaf_map_eq_id {T : Scheme.{u}} {A B : T.Opens} (a : op A ⟶ op B)
+theorem presheaf_map_comp_presheaf_map_eq_id {T : AlgebraicGeometry.Scheme.{u}} {A B : T.Opens} (a : op A ⟶ op B)
     (b : op B ⟶ op A) : T.presheaf.map a ≫ T.presheaf.map b = 𝟙 _ := by
   rw [← Functor.map_comp]
   exact (congrArg T.presheaf.map (Subsingleton.elim _ _)).trans (T.presheaf.map_id _)
 
 /-- Precomposing a round trip of restriction maps of the structure sheaf changes nothing. -/
-private theorem comp_presheaf_map_comp_presheaf_map {T : Scheme.{u}} {A B : T.Opens}
+private theorem comp_presheaf_map_comp_presheaf_map {T : AlgebraicGeometry.Scheme.{u}} {A B : T.Opens}
     {W : CommRingCat.{u}} (k : W ⟶ T.presheaf.obj (op A)) (a : op A ⟶ op B) (b : op B ⟶ op A) :
     k ≫ T.presheaf.map a ≫ T.presheaf.map b = k :=
   (congrArg (k ≫ ·) (presheaf_map_comp_presheaf_map_eq_id a b)).trans (Category.comp_id _)
 
 section Desc
 
-variable (hf : IsClosedMap f.base) [Surjective f]
+variable (hf : IsClosedMap f.base) [AlgebraicGeometry.Surjective f]
   (hg : ∀ x x' : X, f.base x = f.base x' → g.base x = g.base x')
 
 /-- The continuous map through which a map constant on the fibres of a closed surjection
@@ -122,7 +124,7 @@ def descPshHomOfConstantOnFibres : Y.toPresheafedSpace ⟶ Z.toPresheafedSpace w
 /-- The descended morphism of presheafed spaces composed with `f` is `g`. -/
 theorem toPshHom_comp_descPshHomOfConstantOnFibres :
     f.toPshHom ≫ descPshHomOfConstantOnFibres f g hf hg hiso = g.toPshHom := by
-  refine PresheafedSpace.Hom.ext _ _ (fac_descBaseOfConstantOnFibres f g hf hg) ?_
+  refine AlgebraicGeometry.PresheafedSpace.Hom.ext _ _ (fac_descBaseOfConstantOnFibres f g hf hg) ?_
   refine NatTrans.ext (funext fun U ↦ ?_)
   change descAppOfConstantOnFibres f g hf hg hiso U.unop ≫ f.app _ ≫ X.presheaf.map _ =
     g.app U.unop
@@ -139,7 +141,7 @@ theorem isLocalHom_stalkMap_descPshHomOfConstantOnFibres (y : Y) :
     exact g.prop x
   have h := key _ (toPshHom_comp_descPshHomOfConstantOnFibres f g hf hg hiso)
   have hc :=
-    PresheafedSpace.stalkMap.comp f.toPshHom (descPshHomOfConstantOnFibres f g hf hg hiso) x
+    AlgebraicGeometry.PresheafedSpace.stalkMap.comp f.toPshHom (descPshHomOfConstantOnFibres f g hf hg hiso) x
   have h' : IsLocalHom ((f.toPshHom.stalkMap x).hom.comp
       ((descPshHomOfConstantOnFibres f g hf hg hiso).stalkMap (f.base x)).hom) := by
     rw [← CommRingCat.hom_comp, ← hc]
@@ -154,7 +156,7 @@ def descOfConstantOnFibres : Y ⟶ Z where
 
 /-- The descended morphism of schemes composed with `f` is `g`. -/
 theorem fac_descOfConstantOnFibres : f ≫ descOfConstantOnFibres f g hf hg hiso = g := by
-  refine Scheme.Hom.ext (fac_descBaseOfConstantOnFibres f g hf hg) fun U ↦ ?_
+  refine AlgebraicGeometry.Scheme.Hom.ext (fac_descBaseOfConstantOnFibres f g hf hg) fun U ↦ ?_
   change (descAppOfConstantOnFibres f g hf hg hiso U ≫ f.app _) ≫ _ = _
   rw [descAppOfConstantOnFibres_comp_app]
   exact (Category.assoc _ _ _).trans (comp_presheaf_map_comp_presheaf_map _ _ _)
@@ -162,23 +164,23 @@ theorem fac_descOfConstantOnFibres : f ≫ descOfConstantOnFibres f g hf hg hiso
 end Desc
 
 /-- A surjective morphism which is an isomorphism on all sections is an epimorphism. -/
-theorem ext_of_comp_eq_comp [Surjective f] (hiso : ∀ U : Y.Opens, IsIso (f.app U))
+theorem ext_of_comp_eq_comp [AlgebraicGeometry.Surjective f] (hiso : ∀ U : Y.Opens, IsIso (f.app U))
     {h₁ h₂ : Y ⟶ Z} (e : f ≫ h₁ = f ≫ h₂) : h₁ = h₂ := by
   have hbase : h₁.base = h₂.base := by
     ext y
     obtain ⟨x, rfl⟩ := f.surjective y
     exact congrArg (fun φ : X ⟶ Z ↦ φ.base x) e
-  refine Scheme.Hom.ext hbase fun U ↦ ?_
+  refine AlgebraicGeometry.Scheme.Hom.ext hbase fun U ↦ ?_
   have := hiso (h₂ ⁻¹ᵁ U)
-  have e' := Scheme.Hom.congr_app e U
-  simp only [Scheme.Hom.comp_app] at e'
+  have e' := AlgebraicGeometry.Scheme.Hom.congr_app e U
+  simp only [AlgebraicGeometry.Scheme.Hom.comp_app] at e'
   rw [← cancel_mono (f.app (h₂ ⁻¹ᵁ U)), Category.assoc, f.naturality, reassoc_of% e']
   exact comp_presheaf_map_comp_presheaf_map (h₂.app U ≫ f.app (h₂ ⁻¹ᵁ U)) _ _
 
 /-- **Unique factorization through a contraction.** Let `f` be a closed surjection which is an
 isomorphism on all sections. A morphism constant on the fibres of `f` factors uniquely
 through `f`. -/
-theorem existsUnique_comp_eq_of_constantOnFibres (hf : IsClosedMap f.base) [Surjective f]
+theorem existsUnique_comp_eq_of_constantOnFibres (hf : IsClosedMap f.base) [AlgebraicGeometry.Surjective f]
     (hiso : ∀ U : Y.Opens, IsIso (f.app U))
     (hg : ∀ x x' : X, f.base x = f.base x' → g.base x = g.base x') :
     ∃! h : Y ⟶ Z, f ≫ h = g :=
@@ -190,8 +192,8 @@ theorem existsUnique_comp_eq_of_constantOnFibres (hf : IsClosedMap f.base) [Surj
 `f₂ : X ⟶ Y₂` be closed surjections which are isomorphisms on all sections. If they identify
 the same pairs of points of `X`, there is a unique isomorphism `e : Y₁ ≅ Y₂` with
 `f₁ ≫ e.hom = f₂`. -/
-theorem existsUnique_iso_of_fibres_eq {Y₁ Y₂ : Scheme.{u}} (f₁ : X ⟶ Y₁) (f₂ : X ⟶ Y₂)
-    (hf₁ : IsClosedMap f₁.base) (hf₂ : IsClosedMap f₂.base) [Surjective f₁] [Surjective f₂]
+theorem existsUnique_iso_of_fibres_eq {Y₁ Y₂ : AlgebraicGeometry.Scheme.{u}} (f₁ : X ⟶ Y₁) (f₂ : X ⟶ Y₂)
+    (hf₁ : IsClosedMap f₁.base) (hf₂ : IsClosedMap f₂.base) [AlgebraicGeometry.Surjective f₁] [AlgebraicGeometry.Surjective f₂]
     (hiso₁ : ∀ U : Y₁.Opens, IsIso (f₁.app U)) (hiso₂ : ∀ U : Y₂.Opens, IsIso (f₂.app U))
     (hfib : ∀ x x' : X, f₁.base x = f₁.base x' ↔ f₂.base x = f₂.base x') :
     ∃! e : Y₁ ≅ Y₂, f₁ ≫ e.hom = f₂ := by
@@ -204,3 +206,4 @@ theorem existsUnique_iso_of_fibres_eq {Y₁ Y₂ : Scheme.{u}} (f₁ : X ⟶ Y�
   · exact ext_of_comp_eq_comp f₂ hiso₂ (by rw [reassoc_of% hb, ha, Category.comp_id])
 
 end AlgebraicGeometry.Scheme.Hom
+end Stacks

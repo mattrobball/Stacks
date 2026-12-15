@@ -38,18 +38,20 @@ not one of that tag's three clauses, and the source does not state it.
 * [Stacks Project, Tag 099B](https://stacks.math.columbia.edu/tag/099B)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite AlgebraicGeometry.SheafOfModules
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite AlgebraicGeometry.SheafOfModules
 
 universe u
 
 namespace AlgebraicGeometry.RingedSite
+open scoped _root_.AlgebraicGeometry
 
 variable (X : RingedSite.{u, u, u}) [HasWeakSheafify X.J CommRingCat.{u}]
   [X.J.WEqualsLocallyBijective AddCommGrpCat.{u}] [HasSheafify X.J AddCommGrpCat.{u}]
 
-variable (f g : Presheaf.globalSections (X.O.obj ⋙ forget CommRingCat.{u}))
+variable (f g : CategoryTheory.Presheaf.globalSections (X.O.obj ⋙ forget CommRingCat.{u}))
 
 /-- **`𝒪_f ⊗_𝒪 𝒪_g = 𝒪_{f g}`**: inverting two global sections of the structure sheaf
 independently and tensoring is inverting their product. -/
@@ -71,3 +73,4 @@ def awayTensorSheafIso :
 end AlgebraicGeometry.RingedSite
 
 end
+end Stacks

@@ -58,7 +58,7 @@ theorem IsFiniteLocallyFreeOfRank.of_comp {X Y Z : Scheme.{u}} (f : X ⟶ Y) (g 
     (isFiniteLocallyFree_iff_isFinite_flat_locallyOfFinitePresentation (f ≫ g)).mp
       (IsFiniteLocallyFreeOfRank.isFiniteLocallyFree (f ≫ g) (r * s))
   have : Surjective f := surjective_of_isFiniteLocallyFreeOfRank f r hr
-  have : Flat g := flat_of_comp_of_surjective_flat f g
+  have : Flat g := AlgebraicGeometry.flat_of_comp_of_surjective_flat f g
   have : UniversallyClosed g := UniversallyClosed.of_comp_surjective f g
   have : IsProper g := { }
   have : LocallyQuasiFinite g := by

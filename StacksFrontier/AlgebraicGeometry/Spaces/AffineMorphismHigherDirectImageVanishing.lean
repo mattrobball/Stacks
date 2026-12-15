@@ -54,21 +54,23 @@ since instance search otherwise commits to a candidate at the module universe `m
 * [Stacks Project, Tag 03DW](https://stacks.math.columbia.edu/tag/03DW)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.modulePushforward_additive
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsLocallyBijective
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 attribute [local instance] AlgebraicGeometry.Space.isContinuous_smallBaseChange
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **The affine charts mapping to an étale chart of an algebraic space generate a covering sieve
 of it.**  This is the cover-density half of Stacks 04JS,
@@ -98,7 +100,7 @@ cohomology. -/
 @[stacks 073H]
 theorem isZero_rightDerived_modulePushforward_of_isAffineHom_of_isQuasicoherent (f : X ⟶ Y)
     (hf : IsAffineHom B S hS f.hom) (F : Modules.{u, u} B S hS X.obj X.property)
-    (hF : F.IsQuasicoherentOnSite) (n : ℕ) (hn : 0 < n) :
+    (hF : (SheafOfModules.IsQuasicoherentOnSite F)) (n : ℕ) (hn : 0 < n) :
     have := hasInjectiveResolutions_modules B S hS X.obj X.property
     IsZero (((modulePushforward B S hS f).rightDerived n).obj F) := by
   have := hasInjectiveResolutions_modules B S hS X.obj X.property
@@ -108,7 +110,7 @@ theorem isZero_rightDerived_modulePushforward_of_isAffineHom_of_isQuasicoherent 
   have hadd : (smallBaseChangeModulePushforward.{u, u} B S hS f hrep).Additive :=
     Stacks.SheafOfModules.pushforward_additive _
   refine IsZero.of_iso ?_
-    ((@Functor.rightDerivedIsoOfNatIso (Modules.{u, u} B S hS X.obj X.property) _ _
+    ((@CategoryTheory.Functor.rightDerivedIsoOfNatIso (Modules.{u, u} B S hS X.obj X.property) _ _
       (hasInjectiveResolutions_modules B S hS X.obj X.property)
           (Modules.{u, u} B S hS Y.obj Y.property) _ _ _ _
       (modulePushforward_additive B S hS f) hadd (modulePushforwardChartIso B S hS f hrep)
@@ -124,3 +126,4 @@ theorem isZero_rightDerived_modulePushforward_of_isAffineHom_of_isQuasicoherent 
 end AlgebraicGeometry.Space
 
 end
+end Stacks

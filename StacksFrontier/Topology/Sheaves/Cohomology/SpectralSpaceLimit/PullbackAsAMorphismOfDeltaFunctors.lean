@@ -150,8 +150,8 @@ variable (F : B ⥤ A) [F.Additive] [PreservesFiniteLimits F] [PreservesFiniteCo
 /-- The degree-`n` component of `extMapExactHom`: the additive map
 `Ext X (F G) n ⟶ Ext (Ψ X) (Ψ (F G)) n` given by acting with the exact functor `Ψ` on
 `Ext`-classes, natural in `G`. -/
-def extMapExactNatTrans (n : ℕ) :
-    (extDeltaFunctor F X).functor n ⟶ (extDeltaFunctor (F ⋙ Ψ) (Ψ.obj X)).functor n where
+def _root_.Stacks.ModuleSheafCohomology.extMapExactNatTrans (n : ℕ) :
+    (Stacks.ModuleSheafCohomology.extDeltaFunctor F X).functor n ⟶ (Stacks.ModuleSheafCohomology.extDeltaFunctor (F ⋙ Ψ) (Ψ.obj X)).functor n where
   app G := AddCommGrpCat.ofHom (Ψ.mapExtAddHom X (F.obj G) n)
   naturality {G G'} χ := by
     ext (e : Ext X (F.obj G) n)
@@ -165,8 +165,8 @@ morphism of `extDeltaFunctor F X` at a short exact sequence `S` is postcompositi
 composition of their images (`Ext.mapExactFunctor_comp`) and the `Ext`-class of a short exact
 sequence into the `Ext`-class of its image (`Ext.mapExactFunctor_extClass`); the compatibility is
 exactly those two facts. -/
-def extMapExactHom : extDeltaFunctor F X ⟶ extDeltaFunctor (F ⋙ Ψ) (Ψ.obj X) where
-  app n := extMapExactNatTrans F Ψ X n
+def _root_.Stacks.ModuleSheafCohomology.extMapExactHom : Stacks.ModuleSheafCohomology.extDeltaFunctor F X ⟶ Stacks.ModuleSheafCohomology.extDeltaFunctor (F ⋙ Ψ) (Ψ.obj X) where
+  app n := Stacks.ModuleSheafCohomology.extMapExactNatTrans F Ψ X n
   comm {S} hS n := by
     ext (e : Ext X (F.obj S.X₃) n)
     change (Ext.mapExactFunctor Ψ e).comp (hS.map_of_exact (F ⋙ Ψ)).extClass rfl =
@@ -174,8 +174,8 @@ def extMapExactHom : extDeltaFunctor F X ⟶ extDeltaFunctor (F ⋙ Ψ) (Ψ.obj 
     rw [Ext.mapExactFunctor_comp, Ext.mapExactFunctor_extClass]
 
 /-- The components of `extMapExactHom` are the action of `Ψ` on `Ext`-classes. -/
-theorem extMapExactHom_app (n : ℕ) :
-    (extMapExactHom F Ψ X).app n = extMapExactNatTrans F Ψ X n :=
+theorem _root_.Stacks.ModuleSheafCohomology.extMapExactHom_app (n : ℕ) :
+    (Stacks.ModuleSheafCohomology.extMapExactHom F Ψ X).app n = Stacks.ModuleSheafCohomology.extMapExactNatTrans F Ψ X n :=
   rfl
 
 /-- **A natural transformation of the exact functors induces a morphism of δ-functors.**  The
@@ -183,10 +183,10 @@ degree-`n` component is postcomposition with `Ext.mk₀ (θ.app G)`, and the com
 connecting morphisms is the naturality of the `Ext`-class of a short exact sequence
 (`ShortComplex.ShortExact.extClass_naturality`) applied to the morphism of short exact sequences
 that `θ` induces. -/
-def extNatTransHom {F F' : B ⥤ A} [F.Additive] [PreservesFiniteLimits F]
+def _root_.Stacks.ModuleSheafCohomology.extNatTransHom {F F' : B ⥤ A} [F.Additive] [PreservesFiniteLimits F]
     [PreservesFiniteColimits F] [F'.Additive] [PreservesFiniteLimits F']
     [PreservesFiniteColimits F'] (θ : F ⟶ F') (X : A) :
-    extDeltaFunctor F X ⟶ extDeltaFunctor F' X where
+    Stacks.ModuleSheafCohomology.extDeltaFunctor F X ⟶ Stacks.ModuleSheafCohomology.extDeltaFunctor F' X where
   app n :=
     { app := fun G => AddCommGrpCat.ofHom ((Ext.mk₀ (θ.app G)).postcomp X (add_zero n))
       naturality := fun {G G'} χ => by
@@ -222,10 +222,10 @@ variable {A : Type u} [Category.{v} A] [Abelian A] [HasExt.{v} A]
 and precompose with a map `X' ⟶ Ψ.obj X` of corepresenting objects.  This is the shape of every
 comparison arrow of Stacks 0A37: the exact functor is an inverse image of abelian sheaves and the
 map of corepresenting objects comes from the inclusion of opens. -/
-def extPullbackHom (Ψ : A ⥤ A') [Ψ.Additive] [PreservesFiniteLimits Ψ]
+def _root_.Stacks.ModuleSheafCohomology.extPullbackHom (Ψ : A ⥤ A') [Ψ.Additive] [PreservesFiniteLimits Ψ]
     [PreservesFiniteColimits Ψ] (X : A) {X' : A'} (ρ : X' ⟶ Ψ.obj X) :
-    extDeltaFunctor (𝟭 A) X ⟶ extDeltaFunctor Ψ X' :=
-  extMapExactHom (𝟭 A) Ψ X ≫ extDeltaFunctorPrecomp Ψ ρ
+    Stacks.ModuleSheafCohomology.extDeltaFunctor (𝟭 A) X ⟶ Stacks.ModuleSheafCohomology.extDeltaFunctor Ψ X' :=
+  Stacks.ModuleSheafCohomology.extMapExactHom (𝟭 A) Ψ X ≫ Stacks.ModuleSheafCohomology.extDeltaFunctorPrecomp Ψ ρ
 
 end ExtPullback
 

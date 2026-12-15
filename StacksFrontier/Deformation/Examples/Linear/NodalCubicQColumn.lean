@@ -36,6 +36,7 @@ together with the module `N' = (A'[z]/(z² + z − Y))_{α+1}` and a ring map `Q
 * [Stacks Project, Tag 0DZ2](https://stacks.math.columbia.edu/tag/0DZ2)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
 open Polynomial
@@ -242,3 +243,4 @@ def tauQ : QBase := aBaseToQBase (tau NC)
 end Deformation.Examples.ArtinSchreier
 
 end
+end Stacks

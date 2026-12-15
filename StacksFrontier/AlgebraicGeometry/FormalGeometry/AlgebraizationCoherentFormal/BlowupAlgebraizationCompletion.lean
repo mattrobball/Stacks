@@ -67,7 +67,7 @@ universe u
 namespace Stacks.Coherent
 
 /-- The inverse system underlying `f^*(𝒢_n)` is the termwise pullback `𝒢 ⋙ f^*`. -/
-theorem coherentAdicPullback_obj_functor {X Y : Scheme.{u}} [IsNoetherian X] [IsNoetherian Y]
+theorem coherentAdicPullback_obj_functor {X Y : Scheme.{u}} [AlgebraicGeometry.IsNoetherian X] [AlgebraicGeometry.IsNoetherian Y]
     (f : X ⟶ Y) (J : Y.IdealSheafData) (G : CoherentAdicSystems J) :
     ((coherentAdicPullback f J).obj G).obj = G.obj ⋙ Scheme.Modules.pullback f :=
   rfl
@@ -81,13 +81,13 @@ schemes which is an isomorphism over the complement of `V(𝒥)`. If the pullbac
 object of `Coh(Y, 𝒥)` is the completion of a coherent `𝒪_X`-module, then `(𝒢_n)` is the
 completion of a coherent `𝒪_Y`-module. -/
 theorem essImage_completionFunctor_of_essImage_coherentAdicPullback {X Y : Scheme.{u}}
-    [IsNoetherian X] [IsNoetherian Y] (J : Y.IdealSheafData) (f : X ⟶ Y) [IsProper f]
+    [AlgebraicGeometry.IsNoetherian X] [AlgebraicGeometry.IsNoetherian Y] (J : Y.IdealSheafData) (f : X ⟶ Y) [IsProper f]
     (hf : IsIso (f ∣_ J.support.compl)) (G : Stacks.Coherent.CoherentAdicSystems J)
     (h : (completionFunctor X (J.comap f)).essImage
       ((Stacks.Coherent.coherentAdicPullback f J).obj G)) :
     (completionFunctor Y J).essImage G := by
   obtain ⟨𝓕, ⟨e⟩⟩ := h
-  have : 𝓕.obj.IsCoherent := 𝓕.property
+  have : (Root.SheafOfModules.IsCoherent 𝓕.obj) := 𝓕.property
   obtain ⟨α, hα⟩ := Stacks.Coherent.exists_isKernelCokernelAnnihilatedByPower_comparisonMap J J f
     hf G 𝓕.obj e.symm
   exact essImage_of_essImage_of_isKernelCokernelAnnihilatedByPower Y J α hα ⟨_, ⟨Iso.refl _⟩⟩
@@ -134,7 +134,7 @@ private theorem isIso_completedBlowup_restrict_compl_support (S : Algebraization
   let ℐ := Stacks.LocalCohomology.specIdealSheaf S.A S.I
   let c := completionMap S
   let b := situationBlowUpToBase S
-  let bh : pullback b c ⟶ (completedSituation S).X := pullback.snd b c
+  let bh : Limits.pullback b c ⟶ (completedSituation S).X := pullback.snd b c
   let Uh : (completedSituation S).X.Opens := c ⁻¹ᵁ S.U
   let J : Uh.toScheme.IdealSheafData := (S.Yι.ker.comap S.U.ι).comap (c ∣_ S.U)
   let W : S.X.Opens := ℐ.support.compl
@@ -172,18 +172,18 @@ theorem extendsToX_of_blowup_extension (S : AlgebraizationSituation.{u})
   let ℐ := Stacks.LocalCohomology.specIdealSheaf S.A S.I
   let c := completionMap S
   let b := situationBlowUpToBase S
-  let p : pullback b c ⟶ situationBlowUp S := pullback.fst b c
-  let bh : pullback b c ⟶ (completedSituation S).X := pullback.snd b c
+  let p : Limits.pullback b c ⟶ situationBlowUp S := pullback.fst b c
+  let bh : Limits.pullback b c ⟶ (completedSituation S).X := pullback.snd b c
   have hpb : p ≫ b = bh ≫ c := pullback.condition
   have : Flat c := Flat.SpecMap_iff.mpr
     (RingHom.flat_algebraMap_iff.mpr (AdicCompletion.flat_of_isNoetherian S.I))
   have : IsAdicComplete (completedSituation S).I (completedSituation S).A :=
     AdicCompletion.isAdicComplete_self S.I (Ideal.fg_of_isNoetherianRing S.I)
-  have : IsLocallyNoetherian (pullback b c) := LocallyOfFiniteType.isLocallyNoetherian bh
-  have : CompactSpace (pullback b c : Scheme.{u}) := QuasiCompact.compactSpace_of_compactSpace bh
-  have : IsNoetherian (pullback b c) := {}
+  have : IsLocallyNoetherian (Limits.pullback b c) := LocallyOfFiniteType.isLocallyNoetherian bh
+  have : CompactSpace (Limits.pullback b c : Scheme.{u}) := QuasiCompact.compactSpace_of_compactSpace bh
+  have : AlgebraicGeometry.IsNoetherian (Limits.pullback b c) := {}
   let Uh : (completedSituation S).X.Opens := c ⁻¹ᵁ S.U
-  let U'h : (pullback b c).Opens := bh ⁻¹ᵁ Uh
+  let U'h : (Limits.pullback b c).Opens := bh ⁻¹ᵁ Uh
   let f : U'h.toScheme ⟶ Uh.toScheme := bh ∣_ Uh
   let J : Uh.toScheme.IdealSheafData := (S.Yι.ker.comap S.U.ι).comap (c ∣_ S.U)
   have hJ : J = ℐ.comap (Uh.ι ≫ c) := comap_ker_comap_completionMap S
@@ -197,15 +197,15 @@ theorem extendsToX_of_blowup_extension (S : AlgebraizationSituation.{u})
   have hExc : situationExceptionalIdeal S = ℐ.comap b := rfl
   have hL : (situationExceptionalIdeal S).comap p = L := by
     rw [hExc, ← Scheme.IdealSheafData.comap_comp, hpb, hLdef]
-  let E : (pullback b c : Scheme.{u}).IdealSheafData := (situationExceptionalIdeal S).comap p
-  have : (completionFunctor (pullback b c) E).IsEquivalence := by
+  let E : (Limits.pullback b c : Scheme.{u}).IdealSheafData := (situationExceptionalIdeal S).comap p
+  have : (completionFunctor (Limits.pullback b c) E).IsEquivalence := by
     rw [show E = L from hL]
     exact isEquivalence_completionFunctor_of_isProper (completedSituation S).A
       (completedSituation S).I bh
   let Gh := (Stacks.Coherent.coherentAdicPullback p (situationExceptionalIdeal S)).obj G
-  let 𝒢 := (completionFunctor (pullback b c) E).objPreimage Gh
-  let eG : ((completionFunctor (pullback b c) E).obj 𝒢).obj ≅ Gh.obj :=
-    (ObjectProperty.ι _).mapIso ((completionFunctor (pullback b c) E).objObjPreimageIso Gh)
+  let 𝒢 := (completionFunctor (Limits.pullback b c) E).objPreimage Gh
+  let eG : ((completionFunctor (Limits.pullback b c) E).obj 𝒢).obj ≅ Gh.obj :=
+    (ObjectProperty.ι _).mapIso ((completionFunctor (Limits.pullback b c) E).objObjPreimageIso Gh)
   -- the comparison morphism `Û' ⟶ U'`
   have hq : U'h ≤ p ⁻¹ᵁ situationBlowUpU S := by
     change bh ⁻¹ᵁ c ⁻¹ᵁ S.U ≤ p ⁻¹ᵁ b ⁻¹ᵁ S.U

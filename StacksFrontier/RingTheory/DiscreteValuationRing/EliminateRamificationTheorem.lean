@@ -48,7 +48,7 @@ universe uA uB uK uL v
 
 namespace Stacks.EliminateRamification
 
-open IsDiscreteValuationRing
+open _root_.IsDiscreteValuationRing
 
 /-- **Tag 09II, run off monomorphic Epp instances alone.**
 
@@ -72,13 +72,13 @@ theorem exists_finite_extension_isSolution_of_eppTheorem_monomorphic
     [IsDiscreteValuationRing A] [IsDiscreteValuationRing B] [Field K] [Field L]
     [Algebra A B] [Algebra A K] [Algebra A L] [Algebra B L] [Algebra K L]
     [IsScalarTower A B L] [IsScalarTower A K L]
-    [IsExtension A B] [IsFractionRing A K] [IsFractionRing B L]
+    [IsDiscreteValuationRing.IsExtension A B] [IsFractionRing A K] [IsFractionRing B L]
     [Algebra.EssFiniteType A B]
     (hMono : EppTheorem.{max uA uB uK uL, max uA uB uK uL, max uA uB uK uL, max uA uB uK uL})
     (hMonoLocal : EppTheorem.{max uK uL, max uK uL, max uK uL, max uK uL}) :
     ∃ (K₁ : Type uK) (_ : Field K₁) (_ : Algebra K K₁) (_ : Algebra A K₁)
       (_ : IsScalarTower A K K₁) (_ : Module.Finite K K₁),
-      ∃ D : IntegralClosureBaseChange.{uA, uB, uK, uL, uK, max uL uK, uK, max uL uK} A B K L K₁,
+      ∃ D : IsDiscreteValuationRing.IntegralClosureBaseChange.{uA, uB, uK, uL, uK, max uL uK, uK, max uL uK} A B K L K₁,
         D.IsSolution.{uA, uB, uK, uL, uK, max uL uK, uK, max uL uK, v} :=
   exists_finite_extension_isSolution_of_eppTheorem A B K L
     (Stacks.EppTheorem.eppTheorem_of_monomorphic hMono)
@@ -93,11 +93,11 @@ theorem exists_finite_extension_isSolution
     [IsDiscreteValuationRing A] [IsDiscreteValuationRing B] [Field K] [Field L]
     [Algebra A B] [Algebra A K] [Algebra A L] [Algebra B L] [Algebra K L]
     [IsScalarTower A B L] [IsScalarTower A K L]
-    [IsExtension A B] [IsFractionRing A K] [IsFractionRing B L]
+    [IsDiscreteValuationRing.IsExtension A B] [IsFractionRing A K] [IsFractionRing B L]
     [Algebra.EssFiniteType A B] :
     ∃ (K₁ : Type uK) (_ : Field K₁) (_ : Algebra K K₁) (_ : Algebra A K₁)
       (_ : IsScalarTower A K K₁) (_ : Module.Finite K K₁),
-      ∃ D : IntegralClosureBaseChange.{uA, uB, uK, uL, uK, max uL uK, uK, max uL uK}
+      ∃ D : IsDiscreteValuationRing.IntegralClosureBaseChange.{uA, uB, uK, uL, uK, max uL uK, uK, max uL uK}
         A B K L K₁,
         D.IsSolution.{uA, uB, uK, uL, uK, max uL uK, uK, max uL uK, v} :=
   exists_finite_extension_isSolution_of_eppTheorem_monomorphic A B K L

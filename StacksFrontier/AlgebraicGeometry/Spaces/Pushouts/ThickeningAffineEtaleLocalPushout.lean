@@ -34,13 +34,15 @@ the gluing statements of Stacks 07W0 and 07W3 reduce to.
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 attribute [local instance] BigFppfOver.hasSheafify_type
 attribute [local instance] AlgebraicGeometry.preservesPullbacks_bigFppfOverToScheme
@@ -72,16 +74,16 @@ theorem isPushout_toScheme_of_etale_of_charts
     (A : ThickeningAffineAtlas B S hS i f) {E : AlgebraicSpaces B S hS} {a : X' ⟶ E}
     {b : Y ⟶ E} (hpush : IsPushout i f a b) {qm : yoneda.obj A.P ⟶ E.obj}
     (hqmS : (MorphismProperty.presheaf (MorphismProperty.inverseImage
-      (@AlgebraicGeometry.Surjective.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.Surjective.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS))) qm)
     (hqmE : (MorphismProperty.presheaf (MorphismProperty.inverseImage
-      (@AlgebraicGeometry.Etale.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS))) qm)
     (hca : IsPullback (yoneda.map A.a) A.p' qm a.hom)
     (hcb : IsPullback (yoneda.map A.b) A.q qm b.hom)
     {W W₁ W₂ W₀ : BigFppfOver B S hS} (w : yoneda.obj W ⟶ E.obj)
     (hwE : (MorphismProperty.presheaf (MorphismProperty.inverseImage
-      (@AlgebraicGeometry.Etale.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS))) w)
     {u₁ : W₁ ⟶ W} {p₁ : yoneda.obj W₁ ⟶ X'.obj} (h₁ : IsPullback (yoneda.map u₁) p₁ w a.hom)
     {u₂ : W₂ ⟶ W} {p₂ : yoneda.obj W₂ ⟶ Y.obj} (h₂ : IsPullback (yoneda.map u₂) p₂ w b.hom)
@@ -111,7 +113,7 @@ theorem isPushout_toScheme_of_etale_of_charts
     refine (isThickeningHom_iff_isClosedImmersion_and_isSurjective B S hS _).mpr ⟨?_, ?_⟩
     · exact MorphismProperty.RespectsIso.postcomp (MorphismProperty.presheaf
         (MorphismProperty.inverseImage
-          (@_root_.AlgebraicGeometry.IsClosedImmersion.{u} : MorphismProperty Scheme.{u})
+          (@_root_.AlgebraicGeometry.IsClosedImmersion.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
           (BigFppfOver.toScheme B S hS))) e.hom.hom _ hg.isClosedImmersion
     · intro z
       obtain ⟨y, hy⟩ := pointsMap_surjective_of_isIso B S hS e.hom.hom z
@@ -129,13 +131,13 @@ theorem isPushout_toScheme_of_etale_of_charts
   set ρ : W' ⟶ W := hqmE.rep.snd w
   set π : W' ⟶ A.P := hqmE.rep.fst' w
   have hW' : IsPullback (yoneda.map π) (yoneda.map ρ) qm w := hqmE.rep.isPullback' w
-  have : Etale (Φ.map ρ) := hqmE.property w (yoneda.map π) ρ hW'
-  have : Surjective (Φ.map ρ) := hqmS.property w (yoneda.map π) ρ hW'
-  have : Etale (Φ.map π) := hwE.property qm (yoneda.map ρ) π hW'.flip
+  have : AlgebraicGeometry.Etale (Φ.map ρ) := hqmE.property w (yoneda.map π) ρ hW'
+  have : AlgebraicGeometry.Surjective (Φ.map ρ) := hqmS.property w (yoneda.map π) ρ hW'
+  have : AlgebraicGeometry.Etale (Φ.map π) := hwE.property qm (yoneda.map ρ) π hW'.flip
   -- the three base changes of the cover, in the site
-  set E₁ := pullback ρ u₁ with hE₁
-  set E₂ := pullback ρ u₂ with hE₂
-  set E₀ := pullback (pullback.snd ρ u₁) iW
+  set E₁ := Limits.pullback ρ u₁ with hE₁
+  set E₂ := Limits.pullback ρ u₂ with hE₂
+  set E₀ := Limits.pullback (pullback.snd ρ u₁) iW
   set v₁ := pullback.fst ρ u₁
   set q₁ := pullback.snd ρ u₁
   set v₂ := pullback.fst ρ u₂
@@ -216,16 +218,16 @@ theorem isPullback_appTop_of_etale_of_charts
     (A : ThickeningAffineAtlas B S hS i f) {E : AlgebraicSpaces B S hS} {a : X' ⟶ E}
     {b : Y ⟶ E} (hpush : IsPushout i f a b) {qm : yoneda.obj A.P ⟶ E.obj}
     (hqmS : (MorphismProperty.presheaf (MorphismProperty.inverseImage
-      (@AlgebraicGeometry.Surjective.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.Surjective.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS))) qm)
     (hqmE : (MorphismProperty.presheaf (MorphismProperty.inverseImage
-      (@AlgebraicGeometry.Etale.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS))) qm)
     (hca : IsPullback (yoneda.map A.a) A.p' qm a.hom)
     (hcb : IsPullback (yoneda.map A.b) A.q qm b.hom)
     {W W₁ W₂ W₀ : BigFppfOver B S hS} (w : yoneda.obj W ⟶ E.obj)
     (hwE : (MorphismProperty.presheaf (MorphismProperty.inverseImage
-      (@AlgebraicGeometry.Etale.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS))) w)
     {u₁ : W₁ ⟶ W} {p₁ : yoneda.obj W₁ ⟶ X'.obj} (h₁ : IsPullback (yoneda.map u₁) p₁ w a.hom)
     {u₂ : W₂ ⟶ W} {p₂ : yoneda.obj W₂ ⟶ Y.obj} (h₂ : IsPullback (yoneda.map u₂) p₂ w b.hom)
@@ -250,3 +252,4 @@ theorem isPullback_appTop_of_etale_of_charts
   exact ThickeningAffinePushoutSituation.sections_isPullback_of_isPushout hiW hpo ⊤
 
 end AlgebraicGeometry.Space
+end Stacks

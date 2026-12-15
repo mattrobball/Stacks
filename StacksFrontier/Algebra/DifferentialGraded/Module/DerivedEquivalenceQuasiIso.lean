@@ -114,9 +114,10 @@ the modules all live in a single universe `u`, following Tag 09JJ.
   regular bimodule and the identification of `RHom(B, -)` with restriction of scalars.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits DifferentialGradedModule
+open _root_.CategoryTheory _root_.CategoryTheory.Limits DifferentialGradedModule
 
 universe u
 
@@ -276,7 +277,7 @@ the regular `B`-module, and `DifferentialGradedModule.isCompactObject_q_regularM
 global instance. Recorded as an instance here so that the hypothesis of Tag 09S7 is found for
 `N = B`, whose underlying right module is `regularModule B` by unfolding only. -/
 instance isCompactObject_q_regular (φ : A.Hom B) :
-    IsCompactObject.{u} ((toHomotopyCategory B ⋙ (quasiIsomorphisms' B).Q).obj
+    CategoryTheory.IsCompactObject.{u} ((toHomotopyCategory B ⋙ (quasiIsomorphisms' B).Q).obj
       (Bimodule.regular φ).rightModule) :=
   isCompactObject_q_regularModule B
 
@@ -330,7 +331,7 @@ def derivedExtensionEquivalence (φ : A.Hom B)
     (hφ : ∀ k : ℤ, Function.Bijective (φ.cohomologyMap k)) :
     derivedCategory' A ≌ derivedCategory' B :=
   (derivedTensorEquivalence (Bimodule.regular φ)
-      ((ObjectProperty.isWeakTriangulatedGenerator_singleton_iff_forall_hom_eq_zero _).1
+      ((CategoryTheory.ObjectProperty.isWeakTriangulatedGenerator_singleton_iff_forall_hom_eq_zero _).1
         (isWeakTriangulatedGenerator_q_regularModule B))
       fun k => (bijective_cohomologyEndomorphismComparison_regular_iff φ k).2
         (hφ k)).changeInverse
@@ -372,3 +373,4 @@ theorem derivedExtensionEquivalence_linear (φ : A.Hom B)
 end DifferentialGraded.Bimodule
 
 end
+end Stacks

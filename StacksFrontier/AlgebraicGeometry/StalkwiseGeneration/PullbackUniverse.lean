@@ -28,15 +28,17 @@ the set of germs whose span is taken is unchanged.
 * [Stacks Project, Tag 0H78](https://stacks.math.columbia.edu/tag/0H78)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory TopologicalSpace Opposite
+open _root_.CategoryTheory _root_.TopologicalSpace Opposite
 open Stacks.Ample Stacks.ProjectiveFromSections
 open scoped Stacks.ModuleStalk Stacks.FinGenFromCover
 
 universe v u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- **A generating family of global sections of an invertible module pulls back to a generating
 family, for an index type in any universe.**  This is
@@ -49,14 +51,14 @@ that does not vanish at a point already spans the stalk there.  Only the last st
 an index type in the universe of the schemes, so it is applied to the family reindexed by
 `ULift ι`;  `ULift.down` is surjective, so the family of germs whose span is taken is the same
 set, and the spans agree. -/
-theorem generatesStalks_pullbackGlobalSections' {X Y : Scheme.{u}} (f : X ⟶ Y) (L : Y.Modules)
+theorem generatesStalks_pullbackGlobalSections' {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y) (L : Y.Modules)
     [IsInvertibleModule Y L] {ι : Type v} (s : ι → Γ(L, ⊤)) (hs : GeneratesStalks s) :
     GeneratesStalks (fun i => pullbackGlobalSections f L (s i)) := by
   refine Stacks.StalkwiseGeneration.generatesStalks_of_span_eq_top
-    (M := (Scheme.Modules.pullback f).obj L) _ fun x => ?_
+    (M := (AlgebraicGeometry.Scheme.Modules.pullback f).obj L) _ fun x => ?_
   obtain ⟨i, hi⟩ := exists_mem_nvCover_of_generatesStalks s hs (f.base x)
   have hspan := Stacks.FinGenFromCover.span_eq_top_of_mem_nonvanishingLocus
-    ((Scheme.Modules.pullback f).obj L)
+    ((AlgebraicGeometry.Scheme.Modules.pullback f).obj L)
     (fun _ : PUnit.{u + 1} => pullbackGlobalSections f L (s i)) (i := PUnit.unit)
     (Stacks.TwistPullbackPinned.mem_nonvanishingLocus_pullbackGlobalSections f L (s i) hi)
   refine eq_top_iff.mpr fun w _ => ?_
@@ -66,3 +68,4 @@ theorem generatesStalks_pullbackGlobalSections' {X Y : Scheme.{u}} (f : X ⟶ Y)
 end AlgebraicGeometry
 
 end
+end Stacks

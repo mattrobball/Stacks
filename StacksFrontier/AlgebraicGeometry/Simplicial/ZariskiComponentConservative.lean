@@ -93,12 +93,12 @@ variable {X : SimplicialObject Scheme.{u}}
 /-- On sections over an open `V` of `X_n`, the degree-`n` component of a morphism of sheaves of
 `𝒪_X`-modules is the morphism itself on sections over the object `(n, V)` of the total Zariski
 site. -/
-public theorem componentModule_forget_app (n : SimplexCategoryᵒᵖ) {F G : Modules X}
-    (α : F ⟶ G) (V : Opens ((zariskiSpace X).obj n)) :
+public theorem _root_.Stacks.AlgebraicGeometry.SimplicialScheme.componentModule_forget_app (n : SimplexCategoryᵒᵖ) {F G : Stacks.AlgebraicGeometry.SimplicialScheme.Modules X}
+    (α : F ⟶ G) (V : Opens ((Stacks.AlgebraicGeometry.SimplicialScheme.zariskiSpace X).obj n)) :
     (((SheafOfModules.forget (X.obj n).ringCatSheaf ⋙
-        PresheafOfModules.toPresheaf _).map ((componentModule X n).map α)).app (op V)) =
+        PresheafOfModules.toPresheaf _).map ((Stacks.AlgebraicGeometry.SimplicialScheme.componentModule X n).map α)).app (op V)) =
       ((SheafOfModules.forget _ ⋙ PresheafOfModules.toPresheaf _).map α).app
-        (op (⟨n, V⟩ : ZariskiOpen X)) := rfl
+        (op (⟨n, V⟩ : Stacks.AlgebraicGeometry.SimplicialScheme.ZariskiOpen X)) := rfl
 
 /-- **Joint conservativity of the component functors on the total Zariski site.** A morphism of
 sheaves of `𝒪_X`-modules on the total Zariski site of a simplicial scheme is an isomorphism if
@@ -108,24 +108,24 @@ Every object of the total Zariski site is an open subset of the scheme in a sing
 degree, and the sections of the degree-`n` component over an open of `X_n` are the sections of
 the module over that object; so invertibility of all the components is invertibility on sections
 over every object of the site. -/
-public theorem isIso_iff_forall_isIso_componentModule {F G : Modules X} (α : F ⟶ G) :
-    IsIso α ↔ ∀ n : SimplexCategoryᵒᵖ, IsIso ((componentModule X n).map α) := by
+public theorem _root_.Stacks.AlgebraicGeometry.SimplicialScheme.isIso_iff_forall_isIso_componentModule {F G : Stacks.AlgebraicGeometry.SimplicialScheme.Modules X} (α : F ⟶ G) :
+    IsIso α ↔ ∀ n : SimplexCategoryᵒᵖ, IsIso ((Stacks.AlgebraicGeometry.SimplicialScheme.componentModule X n).map α) := by
   refine ⟨fun _ n => inferInstance, fun h => ?_⟩
   refine Stacks.SheafOfModules.isIso_of_forall_isIso_forget_app α fun A => ?_
   have hn := h A.unop.degree
   have hiso : IsIso ((SheafOfModules.forget (X.obj A.unop.degree).ringCatSheaf ⋙
-      PresheafOfModules.toPresheaf _).map ((componentModule X A.unop.degree).map α)) :=
-    Functor.map_isIso _ ((componentModule X A.unop.degree).map α)
+      PresheafOfModules.toPresheaf _).map ((Stacks.AlgebraicGeometry.SimplicialScheme.componentModule X A.unop.degree).map α)) :=
+    Functor.map_isIso _ ((Stacks.AlgebraicGeometry.SimplicialScheme.componentModule X A.unop.degree).map α)
   have happ : IsIso ((((SheafOfModules.forget (X.obj A.unop.degree).ringCatSheaf ⋙
-      PresheafOfModules.toPresheaf _).map ((componentModule X A.unop.degree).map α))).app
+      PresheafOfModules.toPresheaf _).map ((Stacks.AlgebraicGeometry.SimplicialScheme.componentModule X A.unop.degree).map α))).app
         (op A.unop.toOpens)) := NatIso.isIso_app_of_isIso _ _
   exact happ
 
 /-- **The component functors on the total Zariski site are jointly conservative.** The family of
 degree-`n` component functors reflects isomorphisms. -/
-public theorem isIso_of_forall_isIso_componentModule {F G : Modules X} (α : F ⟶ G)
-    (h : ∀ n : SimplexCategoryᵒᵖ, IsIso ((componentModule X n).map α)) : IsIso α :=
-  (isIso_iff_forall_isIso_componentModule α).2 h
+public theorem _root_.Stacks.AlgebraicGeometry.SimplicialScheme.isIso_of_forall_isIso_componentModule {F G : Stacks.AlgebraicGeometry.SimplicialScheme.Modules X} (α : F ⟶ G)
+    (h : ∀ n : SimplexCategoryᵒᵖ, IsIso ((Stacks.AlgebraicGeometry.SimplicialScheme.componentModule X n).map α)) : IsIso α :=
+  (Stacks.AlgebraicGeometry.SimplicialScheme.isIso_iff_forall_isIso_componentModule α).2 h
 
 end AlgebraicGeometry.SimplicialScheme
 

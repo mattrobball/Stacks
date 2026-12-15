@@ -121,24 +121,24 @@ sheaf `𝒞_{T/W}` is finite locally free of rank `d`: the conormal sequence
 `0 ⟶ 𝒞_{T/W} ⟶ s^*Ω_{W/T} ⟶ Ω_{T/T} ⟶ 0` of Stacks 06AA is exact, `T` being smooth over itself,
 and `Ω_{T/T} = 0`, so `𝒞_{T/W} ≅ s^*Ω_{W/T}`, of rank `d`. -/
 theorem isFiniteLocallyFreeOfRank_conormalModule_of_comp_eq_id {W T : Scheme.{u}}
-    (h : W ⟶ T) [Smooth h] {d : ℕ} (hd : RelativeDimension h d) (s : T ⟶ W) [IsImmersion s]
+    (h : W ⟶ T) [Smooth h] {d : ℕ} (hd : AlgebraicGeometry.RelativeDimension h d) (s : T ⟶ W) [IsImmersion s]
     (hs : s ≫ h = 𝟙 T) :
-    SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} (conormalModule s) d := by
+    AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} (conormalModule s) d := by
   have hsm : Smooth (s ≫ h) := by rw [hs]; infer_instance
   have : FormallyUnramified (s ≫ h) := by rw [hs]; infer_instance
   have hse := Stacks.ConormalSequenceRight.conormalShortComplex_shortExact s h hsm
   have hg : (Stacks.ConormalSequenceRight.conormalShortComplex s h).g = 0 :=
-    (Scheme.Hom.isZero_relativeDifferentials_of_formallyUnramified (s ≫ h)).eq_of_tgt _ _
+    (AlgebraicGeometry.Scheme.Hom.isZero_relativeDifferentials_of_formallyUnramified (s ≫ h)).eq_of_tgt _ _
   have := hse.mono_f
   have := hse.exact.epi_f hg
   have := isIso_of_mono_of_epi (Stacks.ConormalSequenceRight.conormalShortComplex s h).f
   have : (SheafOfModules.pushforward.{u} s.toRingCatSheafHom).IsRightAdjoint :=
     (Scheme.Modules.pullbackPushforwardAdjunction s).isRightAdjoint
-  exact SheafOfModules.IsFiniteLocallyFreeOfRank.of_iso.{u, u, u}
+  exact AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.of_iso.{u, u, u}
     ((asIso (Stacks.ConormalSequenceRight.conormalShortComplex s h).f).symm ≪≫
       Stacks.Conormal.DefiningIdealBridge.conormalSheafBridge s)
     (Stacks.AlgebraicGeometry.ComponentDegrees.rankPullbackData s.base s.toRingCatSheafHom _ d
-      (Scheme.Hom.isFiniteLocallyFreeOfRank_relativeDifferentials_of_relativeDimension h hd))
+      (AlgebraicGeometry.Scheme.Hom.isFiniteLocallyFreeOfRank_relativeDifferentials_of_relativeDimension h hd))
 
 /-! ### Pushforward along an isomorphism detects heterogeneous equality -/
 
@@ -297,7 +297,7 @@ theorem BivariantClass.compFlatPullbackEqOne_of_fundamentalChowClass
     (D : BivariantClass C (gysinSystemOfInvertible C) (Δ ≫ sP) sP Δ rfl r) (pr : P ⟶ Y)
     [LocallyOfFiniteType pr] [Flat pr] (hpr : pr ≫ sY = sP) (hdiag : Δ ≫ pr = 𝟙 Y)
     (hr : AlgebraicGeometry.RelativeDimension pr r)
-    (h : ∀ {T : Scheme.{u}} (t : T ⟶ Y) [LocallyOfFiniteType t] [IsIntegral T] (k : ℤ),
+    (h : ∀ {T : Scheme.{u}} (t : T ⟶ Y) [LocallyOfFiniteType t] [AlgebraicGeometry.IsIntegral T] (k : ℤ),
       chowPushforwardOfIso C (pullback.fst Δ (pullback.fst pr t) ≫ (Δ ≫ sP)) (t ≫ sY)
           (sectionPullbackIso Δ pr hdiag t).hom
           (sectionPullbackIso_hom_comp_structureMorphism Δ pr hdiag t hpr) (k + r - r)
@@ -323,7 +323,7 @@ section Retraction
 variable {C : ChowSituation.{u}} {Z X : Scheme.{u}} {sZ : Z ⟶ C.S} [LocallyOfFiniteType sZ]
   {sX : X ⟶ C.S} [LocallyOfFiniteType sX] {i : Z ⟶ X} [IsClosedImmersion i]
   {𝒩 : VirtualNormalBundle i} {r : ℕ}
-  [SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} 𝒩.bundle r]
+  [AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} 𝒩.bundle r]
 
 /-- **`c(Z ⟶ X, 𝒩) ∘ q^* = 1` for a smooth retraction `q`.** Let `i : Z ⟶ X` be a closed
 immersion of schemes locally of finite type over the base with a virtual normal sheaf `𝒩` of
@@ -354,11 +354,11 @@ theorem IsVirtualNormalBundleClass.compFlatPullbackEqOne
       schemeDeltaDimension_le_add_of_flat C _ (t ≫ sZ) (pullback.snd q t)
         (pullbackSnd_comp_structureMorphism hq t) r (relativeDimension_pullbackSnd q hr t) hT
     -- the section `T ⟶ X ×_Z T` of the smooth projection, and the square it sits in
-    set s : T ⟶ pullback q t := pullback.lift (t ≫ i) (𝟙 T)
+    set s : T ⟶ Limits.pullback q t := pullback.lift (t ≫ i) (𝟙 T)
       (by rw [Category.assoc, hdiag, Category.comp_id, Category.id_comp]) with hs
     have hs₁ : s ≫ pullback.snd q t = 𝟙 T := pullback.lift_snd _ _ _
     have hs₂ : s ≫ pullback.fst q t = t ≫ i := pullback.lift_fst _ _ _
-    set e : T ⟶ pullback i (pullback.fst q t) := pullback.lift t s hs₂.symm with he
+    set e : T ⟶ Limits.pullback i (pullback.fst q t) := pullback.lift t s hs₂.symm with he
     have he₁ : e ≫ pullback.fst i (pullback.fst q t) = t := pullback.lift_fst _ _ _
     have he₂ : e ≫ pullback.snd i (pullback.fst q t) = s := pullback.lift_snd _ _ _
     have : IsIso e := isIso_of_isPullback_of_section i q hdiag t (IsPullback.of_hasPullback q t)
@@ -368,7 +368,7 @@ theorem IsVirtualNormalBundleClass.compFlatPullbackEqOne
     have : IsClosedImmersion s := MorphismProperty.of_isPullback sq.flip inferInstance
     have hreg : IsRegularImmersion s :=
       Stacks.AlgebraicGeometry.isRegularImmersion_of_smooth_section (pullback.snd q t) s hs₁
-    have : SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} (conormalModule s) r :=
+    have : AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} (conormalModule s) r :=
       isFiniteLocallyFreeOfRank_conormalModule_of_comp_eq_id (pullback.snd q t)
         (relativeDimension_pullbackSnd q hr t) s hs₁
     rw [virtualNormalBundleClass_cap_fundamentalChowClass C (i ≫ sX) sX i rfl 𝒩 r hc
@@ -386,7 +386,7 @@ end Retraction
 section Diagonal
 
 variable (C : ChowSituation.{u}) {Y Z : Scheme.{u}} (sY : Y ⟶ C.S) [LocallyOfFiniteType sY]
-  (g : Y ⟶ Z) [Smooth g] {d : ℕ} (hd : RelativeDimension g d)
+  (g : Y ⟶ Z) [Smooth g] {d : ℕ} (hd : AlgebraicGeometry.RelativeDimension g d)
 
 /-- **`c(Y ⟶ U, 𝒩) ∘ (ι ≫ pr)^* = 1`.** For `pr : Y ×_Z Y ⟶ Y` a smooth retraction of the
 diagonal of relative dimension `d`, such as either projection, the class
@@ -396,14 +396,14 @@ which the diagonal is closed. This is
 `Stacks.Chow.IsVirtualNormalBundleClass.compFlatPullbackEqOne` for `Δ'`, whose normal bundle has
 rank `d`, and the retraction `ι ≫ pr`. It is the hypothesis of
 `Stacks.Chow.diagonalGysinClass_compFlatPullbackEqOne_of`. -/
-theorem diagonalClosedFactorClass_compFlatPullbackEqOne (pr : pullback g g ⟶ Y) [Smooth pr]
+theorem diagonalClosedFactorClass_compFlatPullbackEqOne (pr : Limits.pullback g g ⟶ Y) [Smooth pr]
     (hpr : pr ≫ sY = pullback.fst g g ≫ sY) (hdiag : pullback.diagonal g ≫ pr = 𝟙 Y)
-    (hr : RelativeDimension pr d) :
+    (hr : AlgebraicGeometry.RelativeDimension pr d) :
     (diagonalClosedFactorClass C sY g hd).CompFlatPullbackEqOne (sY := sY)
       ((pullback.diagonal g).coborderRange.ι ≫ pr) (by rw [Category.assoc, hpr])
       (by rw [← Category.assoc, Scheme.Hom.liftCoborder_ι, hdiag])
       (by
-        simpa using RelativeDimension.comp_of_flat _ pr
+        simpa using AlgebraicGeometry.RelativeDimension.comp_of_flat _ pr
           (relativeDimension_of_isOpenImmersion (pullback.diagonal g).coborderRange.ι) hr) :=
   have := isFiniteLocallyFreeOfRank_diagonalVirtualNormalBundle g hd
   IsVirtualNormalBundleClass.compFlatPullbackEqOne
@@ -411,7 +411,7 @@ theorem diagonalClosedFactorClass_compFlatPullbackEqOne (pr : pullback g g ⟶ Y
     ((pullback.diagonal g).coborderRange.ι ≫ pr) (by rw [Category.assoc, hpr])
     (by rw [← Category.assoc, Scheme.Hom.liftCoborder_ι, hdiag])
     (by
-      simpa using RelativeDimension.comp_of_flat _ pr
+      simpa using AlgebraicGeometry.RelativeDimension.comp_of_flat _ pr
         (relativeDimension_of_isOpenImmersion (pullback.diagonal g).coborderRange.ι) hr)
 
 /-- **`Δ^! ∘ pr_1^* = 1` on cap operations.** For `g : Y ⟶ Z`

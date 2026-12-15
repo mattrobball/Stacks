@@ -42,14 +42,16 @@ cartesian monoidal structure is `AlgebraicGeometry.Space.overCartesianMonoidalCa
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 open CartesianMonoidalCategory MonoidalCategory MonObj
 
 universe u
 
 namespace AlgebraicGeometry.GroupoidInAlgebraicSpaces
+open scoped _root_.AlgebraicGeometry
 
-variable {C : BigFppfSite.{u}} {S : Scheme.{u}} {hS : C.Contains S}
+variable {C : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : C.Contains S}
   {B : AlgebraicSpaces C S hS}
 
 /-- The arrow space of a groupoid in algebraic spaces, read over the object space through the
@@ -323,3 +325,4 @@ noncomputable instance (G : GroupoidInAlgebraicSpaces C S hS B) :
   (stabilizerAction G).val
 
 end AlgebraicGeometry.GroupoidInAlgebraicSpaces
+end Stacks

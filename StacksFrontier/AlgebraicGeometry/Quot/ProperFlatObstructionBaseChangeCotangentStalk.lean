@@ -47,16 +47,18 @@ and on `W_et` the stalks of inverse images are those at the image points (Stacks
 * [Stacks Project, Tag 09DM](https://stacks.math.columbia.edu/tag/09DM)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 open Stacks.Sheaves.ToposPullback Stacks.Sheaves.ToposPushforward
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
   {X Y Z W : AlgebraicSpaces B S hS}
 
 attribute [local instance] MorphismOfTopoi.preservesFiniteLimits
@@ -334,3 +336,4 @@ end Model
 end AlgebraicGeometry.Space
 
 end
+end Stacks

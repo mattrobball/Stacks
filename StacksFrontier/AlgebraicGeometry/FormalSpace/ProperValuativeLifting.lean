@@ -105,28 +105,30 @@ ideal, together with the maximal-adic topology; this is the shape in which
 * [Stacks Project, Tag 0GDB](https://stacks.math.columbia.edu/tag/0GDB)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- Products of presheaves on the big fppf site over `S` (instance search times out without
 this shortcut). -/
 local instance hasProducts_presheaf_ProperValuativeLifting {B : BigFppfSite.{u}}
-    {S : Scheme.{u}} {hS : B.Contains S} :
+    {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S} :
     HasProducts.{0} ((BigFppfOver B S hS)ᵒᵖ ⥤ Type u) := inferInstance
 
 /-- Pullbacks of presheaves on the big fppf site over `S` (instance search times out without
 this shortcut). -/
 local instance hasPullbacks_presheaf_ProperValuativeLifting {B : BigFppfSite.{u}}
-    {S : Scheme.{u}} {hS : B.Contains S} :
+    {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S} :
     HasPullbacks ((BigFppfOver B S hS)ᵒᵖ ⥤ Type u) := inferInstance
 
 local instance (priority := high) hasPullback_presheaf_ProperValuativeLifting
-    {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+    {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
     {X Y Z : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (f : X ⟶ Z) (g : Y ⟶ Z) :
     HasLimit (cospan f g) :=
   HasLimitsOfShape.has_limit _
@@ -161,14 +163,14 @@ theorem mk_adicCompletion_le (R : Type u) [CommRing R] (I : Ideal R) :
 
 namespace Space
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-! ### Site objects attached to ring homomorphisms -/
 
 /-- The spectrum of the fraction field of a domain whose spectrum lies in the big site again
 lies in the big site, by Stacks 000R (9)(c). -/
 theorem contains_spec_fractionRing {R : Type u} [CommRing R] [IsDomain R]
-    (hR : B.Contains (Spec (.of R))) : B.Contains (Spec (.of (FractionRing R))) :=
+    (hR : B.Contains (AlgebraicGeometry.Spec (.of R))) : B.Contains (AlgebraicGeometry.Spec (.of (FractionRing R))) :=
   Scheme.size_Spec_lt_of_isLocalization B.aleph0_lt_cutoff B.cutoff_isStrongPrelimit
     (nonZeroDivisors R) (FractionRing R) hR
 
@@ -176,20 +178,20 @@ theorem contains_spec_fractionRing {R : Type u} [CommRing R] [IsDomain R]
 whose spectra lie in the big site: the spectrum of `C` is taken over `S` through `φ` and the
 given structure morphism of the spectrum of `R`. -/
 def specSiteObjectMap {R C : Type u} [CommRing R] [CommRing C] (φ : R →+* C)
-    (hR : B.Contains (Spec (.of R))) (hC : B.Contains (Spec (.of C)))
-    (a : Spec (.of R) ⟶ S) :
-    siteObject B S hS hC (Spec.map (CommRingCat.ofHom φ) ≫ a) ⟶ siteObject B S hS hR a :=
-  Over.homMk (ObjectProperty.homMk (Spec.map (CommRingCat.ofHom φ)))
+    (hR : B.Contains (AlgebraicGeometry.Spec (.of R))) (hC : B.Contains (AlgebraicGeometry.Spec (.of C)))
+    (a : AlgebraicGeometry.Spec (.of R) ⟶ S) :
+    siteObject B S hS hC (AlgebraicGeometry.Spec.map (CommRingCat.ofHom φ) ≫ a) ⟶ siteObject B S hS hR a :=
+  Over.homMk (ObjectProperty.homMk (AlgebraicGeometry.Spec.map (CommRingCat.ofHom φ)))
 
 /-- The generic point of the spectrum of a domain `R` whose spectrum lies in the big site,
 read as a field-valued point of a presheaf `X` through an `R`-point of `X`: its field is the
 fraction field of `R` and its section is the restriction of the given one. -/
 def genericFieldValuedPoint {X : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} {R : Type u} [CommRing R]
-    [IsDomain R] (hR : B.Contains (Spec (.of R))) (a : Spec (.of R) ⟶ S)
+    [IsDomain R] (hR : B.Contains (AlgebraicGeometry.Spec (.of R))) (a : AlgebraicGeometry.Spec (.of R) ⟶ S)
     (s : X.obj (op (siteObject B S hS hR a))) : FieldValuedPoint B S hS X where
   carrier := FractionRing R
   contained := contains_spec_fractionRing hR
-  toBase := Spec.map (CommRingCat.ofHom (algebraMap R (FractionRing R))) ≫ a
+  toBase := AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap R (FractionRing R))) ≫ a
   value := X.map (specSiteObjectMap (algebraMap R (FractionRing R)) hR
     (contains_spec_fractionRing hR) a).op s
 
@@ -233,11 +235,11 @@ essentially of finite type over `K` is
 type over `Spec K`. -/
 theorem exists_essFiniteType_fieldValuedPoint
     {F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (hF : IsAlgebraicSpace B S hS F)
-    (K : Type u) [Field K] (hK : B.Contains (Spec (.of K))) (b : Spec (.of K) ⟶ S)
+    (K : Type u) [Field K] (hK : B.Contains (AlgebraicGeometry.Spec (.of K))) (b : AlgebraicGeometry.Spec (.of K) ⟶ S)
     (π : F ⟶ yoneda.obj (siteObject B S hS hK b)) (hπ : IsLocallyOfFiniteType B S hS π)
     (z : points B S hS F) :
     ∃ q : FieldValuedPoint B S hS F,
-      (Spec.preimage (B.inclusion.map
+      (AlgebraicGeometry.Spec.preimage (B.inclusion.map
         (π.app (op (q.siteObject B S hS F)) q.value).left)).hom.EssFiniteType := by
   classical
   let k := siteObject B S hS hK b
@@ -251,15 +253,15 @@ theorem exists_essFiniteType_fieldValuedPoint
   have hb : yoneda.map bV = t ≫ π := yoneda.map_preimage _
   have := isMultiplicative_presheaf_etale B S hS
   have hid : (MorphismProperty.inverseImage
-      (@Etale.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf (𝟙 (yoneda.obj k)) :=
     MorphismProperty.id_mem _ _
-  have hVft : LocallyOfFiniteType ((BigFppfOver.toScheme B S hS).map bV) :=
+  have hVft : AlgebraicGeometry.LocallyOfFiniteType ((BigFppfOver.toScheme B S hS).map bV) :=
     hπ V k t (𝟙 _) bV htE hid (by simpa using hb)
-  have : QuasiCompact (Vsch.fromSpecResidueField v) := by
-    rw [quasiCompact_iff_forall_isAffineOpen]
+  have : AlgebraicGeometry.QuasiCompact (Vsch.fromSpecResidueField v) := by
+    rw [AlgebraicGeometry.quasiCompact_iff_forall_isAffineOpen]
     exact fun W _ => (Set.toFinite (Vsch.fromSpecResidueField v ⁻¹' (W : Set Vsch))).isCompact
-  have hL : B.Contains (Spec (Vsch.residueField v)) :=
+  have hL : B.Contains (AlgebraicGeometry.Spec (Vsch.residueField v)) :=
     (Scheme.size_le_of_mono_quasiCompact (Vsch.fromSpecResidueField v)).trans_lt
       V.left.property
   let aL := Vsch.fromSpecResidueField v ≫ B.inclusion.map V.hom
@@ -278,7 +280,7 @@ theorem exists_essFiniteType_fieldValuedPoint
 /-! ### The valuative step of the proof of Stacks 0AQW -/
 
 /-- The morphism of site objects over `S` given by a morphism `u` of the underlying schemes. -/
-private def siteObjectHomMk {Y Z : Scheme.{u}} (hY : B.Contains Y) (hZ : B.Contains Z)
+private def siteObjectHomMk {Y Z : AlgebraicGeometry.Scheme.{u}} (hY : B.Contains Y) (hZ : B.Contains Z)
     {a : Y ⟶ S} {b : Z ⟶ S} (u : Y ⟶ Z) (h : u ≫ b = a) :
     siteObject B S hS hY a ⟶ siteObject B S hS hZ b :=
   Over.homMk (ObjectProperty.homMk u) (by apply ObjectProperty.hom_ext; exact h)
@@ -289,13 +291,13 @@ defined on a discrete valuation ring `A` dominating `R` extends, by Stacks 0AP1,
 private theorem exists_isExtension_lift_of_lift_adicCompletion
     {X' X : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (f : X' ⟶ X)
     (R : Type u) [CommRing R] [IsDomain R] [IsDiscreteValuationRing R]
-    (hR : B.Contains (Spec (.of R))) (a : Spec (.of R) ⟶ S)
+    (hR : B.Contains (AlgebraicGeometry.Spec (.of R))) (a : AlgebraicGeometry.Spec (.of R) ⟶ S)
     (s : X.obj (op (siteObject B S hS hR a)))
     (A : Type u) [CommRing A] [IsDomain A] [IsDiscreteValuationRing A] [Algebra R A]
     [IsLocalHom (algebraMap R A)] (hinjRA : Function.Injective (algebraMap R A))
-    (hAsite : B.Contains (Spec (.of A)))
+    (hAsite : B.Contains (AlgebraicGeometry.Spec (.of A)))
     (z : yoneda.obj (siteObject B S hS hAsite
-      (Spec.map (CommRingCat.ofHom (algebraMap R A)) ≫ a)) ⟶ X')
+      (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap R A)) ≫ a)) ⟶ X')
     (hz : z ≫ f = yoneda.map (specSiteObjectMap (algebraMap R A) hR hAsite a) ≫
       yonedaEquiv.symm s) :
     ∃ (C : Type u) (_ : CommRing C) (_ : IsDomain C) (_ : IsDiscreteValuationRing C)
@@ -303,12 +305,12 @@ private theorem exists_isExtension_lift_of_lift_adicCompletion
       (_ : TopologicalSpace C) (_ : IsTopologicalRing C) (_ : IsLinearTopology C C),
       IsAdic (IsLocalRing.maximalIdeal C) ∧
         IsAdicComplete (IsLocalRing.maximalIdeal C) C ∧
-          ∃ (hC : B.Contains (Spec (.of C)))
+          ∃ (hC : B.Contains (AlgebraicGeometry.Spec (.of C)))
             (y : yoneda.obj (siteObject B S hS hC
-              (Spec.map (CommRingCat.ofHom (algebraMap R C)) ≫ a)) ⟶ X'),
+              (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap R C)) ≫ a)) ⟶ X'),
             y ≫ f = yoneda.map (specSiteObjectMap (algebraMap R C) hR hC a) ≫
               yonedaEquiv.symm s := by
-  let aA := Spec.map (CommRingCat.ofHom (algebraMap R A)) ≫ a
+  let aA := AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap R A)) ≫ a
   let aToR : siteObject B S hS hAsite aA ⟶ siteObject B S hS hR a :=
     specSiteObjectMap (algebraMap R A) hR hAsite a
   -- the completion of `A`, a complete discrete valuation ring extending `R`, by Stacks 0AP1
@@ -327,23 +329,23 @@ private theorem exists_isExtension_lift_of_lift_adicCompletion
   let : TopologicalSpace C := (IsLocalRing.maximalIdeal C).adicTopology
   let : IsTopologicalRing C := inferInstance
   let : IsLinearTopology C C := (IsLocalRing.maximalIdeal C).isLinearTopology
-  have hCsite : B.Contains (Spec (.of C)) :=
+  have hCsite : B.Contains (AlgebraicGeometry.Spec (.of C)) :=
     Scheme.size_Spec_lt_of_mk_le B.aleph0_lt_cutoff B.cutoff_isStrongPrelimit (.of C) hAsite
       (by
         simpa only [Scheme.size_Spec] using
           mk_adicCompletion_le A (IsLocalRing.maximalIdeal A))
   let cToA : siteObject B S hS hCsite
-      (Spec.map (CommRingCat.ofHom (algebraMap R C)) ≫ a) ⟶ siteObject B S hS hAsite aA :=
-    siteObjectHomMk hCsite hAsite (Spec.map (CommRingCat.ofHom (algebraMap A C))) (by
+      (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap R C)) ≫ a) ⟶ siteObject B S hS hAsite aA :=
+    siteObjectHomMk hCsite hAsite (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap A C))) (by
       dsimp only [aA]
-      rw [← Category.assoc, ← Spec.map_comp, ← CommRingCat.ofHom_comp])
+      rw [← Category.assoc, ← AlgebraicGeometry.Spec.map_comp, ← CommRingCat.ofHom_comp])
   have hcomp : cToA ≫ aToR = specSiteObjectMap (algebraMap R C) hR hCsite a := by
     apply Over.OverMorphism.ext
     apply ObjectProperty.hom_ext
-    change Spec.map (CommRingCat.ofHom (algebraMap A C)) ≫
-        Spec.map (CommRingCat.ofHom (algebraMap R A)) =
-      Spec.map (CommRingCat.ofHom (algebraMap R C))
-    rw [← Spec.map_comp, ← CommRingCat.ofHom_comp]
+    change AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap A C)) ≫
+        AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap R A)) =
+      AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap R C))
+    rw [← AlgebraicGeometry.Spec.map_comp, ← CommRingCat.ofHom_comp]
   refine ⟨C, inferInstance, inferInstance, inferInstance, inferInstance, inferInstance,
     inferInstance, inferInstance, inferInstance, rfl, inferInstance, hCsite,
     yoneda.map cToA ≫ z, ?_⟩
@@ -365,12 +367,12 @@ private theorem exists_essFiniteType_fieldValuedPoint_pullback
     (f : X' ⟶ X) (T : Set (points B S hS X)) (hf : IsLocallyOfFiniteType B S hS f)
     (hsurj : IsSurjective B S hS ((openSubspaceOfPoints B S hS X Tᶜ).fromPreimage f))
     (R : Type u) [CommRing R] [IsDomain R]
-    (hR : B.Contains (Spec (.of R))) (a : Spec (.of R) ⟶ S)
+    (hR : B.Contains (AlgebraicGeometry.Spec (.of R))) (a : AlgebraicGeometry.Spec (.of R) ⟶ S)
     (s : X.obj (op (siteObject B S hS hR a)))
     (hgen : (genericFieldValuedPoint hR a s).class B S hS X ∉ T) :
     ∃ l : FieldValuedPoint B S hS
-        (pullback (yonedaEquiv.symm (genericFieldValuedPoint hR a s).value) f),
-      (Spec.preimage (B.inclusion.map
+        (Limits.pullback (yonedaEquiv.symm (genericFieldValuedPoint hR a s).value) f),
+      (AlgebraicGeometry.Spec.preimage (B.inclusion.map
         ((pullback.fst (yonedaEquiv.symm (genericFieldValuedPoint hR a s).value) f).app
           (op (l.siteObject B S hS _)) l.value).left)).hom.EssFiniteType := by
   classical
@@ -380,7 +382,7 @@ private theorem exists_essFiniteType_fieldValuedPoint_pullback
     (mem_range_pointsMap_of_notMem_of_isSurjective f T hsurj hgen)
   -- the fibre product of the generic point with `f`, which therefore has a point
   let ξ : yoneda.obj (p.siteObject B S hS X) ⟶ X := yonedaEquiv.symm p.value
-  let P := pullback ξ f
+  let P := Limits.pullback ξ f
   have hP : IsAlgebraicSpace B S hS P :=
     isAlgebraicSpace_pullback B S hS ξ f (isAlgebraicSpace_yoneda B S hS _) hX' hX
   let j : yoneda.obj (r.siteObject B S hS X') ⟶ P :=
@@ -414,11 +416,11 @@ private theorem exists_isExtension_lift_of_isProper_of_essFiniteType
     (hX' : IsAlgebraicSpace B S hS X') (hX : IsAlgebraicSpace B S hS X)
     (f : X' ⟶ X) (hf : IsProper B S hS f)
     (R : Type u) [CommRing R] [IsDomain R] [IsDiscreteValuationRing R]
-    (hR : B.Contains (Spec (.of R))) (a : Spec (.of R) ⟶ S)
+    (hR : B.Contains (AlgebraicGeometry.Spec (.of R))) (a : AlgebraicGeometry.Spec (.of R) ⟶ S)
     (s : X.obj (op (siteObject B S hS hR a)))
     (L : Type u) [Field L] [Algebra (FractionRing R) L] [Algebra.EssFiniteType (FractionRing R) L]
-    [Algebra R L] [IsScalarTower R (FractionRing R) L] (hL : B.Contains (Spec (.of L)))
-    (g : yoneda.obj (siteObject B S hS hL (Spec.map (CommRingCat.ofHom (algebraMap R L)) ≫ a)) ⟶
+    [Algebra R L] [IsScalarTower R (FractionRing R) L] (hL : B.Contains (AlgebraicGeometry.Spec (.of L)))
+    (g : yoneda.obj (siteObject B S hS hL (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap R L)) ≫ a)) ⟶
       X')
     (hg : g ≫ f = yoneda.map (specSiteObjectMap (algebraMap R L) hR hL a) ≫
       yonedaEquiv.symm s) :
@@ -427,36 +429,36 @@ private theorem exists_isExtension_lift_of_isProper_of_essFiniteType
       (_ : TopologicalSpace C) (_ : IsTopologicalRing C) (_ : IsLinearTopology C C),
       IsAdic (IsLocalRing.maximalIdeal C) ∧
         IsAdicComplete (IsLocalRing.maximalIdeal C) C ∧
-          ∃ (hC : B.Contains (Spec (.of C)))
+          ∃ (hC : B.Contains (AlgebraicGeometry.Spec (.of C)))
             (y : yoneda.obj (siteObject B S hS hC
-              (Spec.map (CommRingCat.ofHom (algebraMap R C)) ≫ a)) ⟶ X'),
+              (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap R C)) ≫ a)) ⟶ X'),
             y ≫ f = yoneda.map (specSiteObjectMap (algebraMap R C) hR hC a) ≫
               yonedaEquiv.symm s := by
   -- a discrete valuation ring inside `L` dominating `R`, by Stacks 00PH
   obtain ⟨A, _, _, _⟩ :=
     exists_isDiscreteValuationRing_isFractionRing_of_not_isField (FractionRing R)
       (L := L) (IsDiscreteValuationRing.not_isField R)
-  have hAsite : B.Contains (Spec (.of A)) :=
+  have hAsite : B.Contains (AlgebraicGeometry.Spec (.of A)) :=
     Scheme.size_Spec_lt_of_subring B.aleph0_lt_cutoff B.cutoff_isStrongPrelimit A.toSubring hL
   have hRL : algebraMap R L = (algebraMap A L).comp (algebraMap R A) :=
     IsScalarTower.algebraMap_eq R A L
-  let aA := Spec.map (CommRingCat.ofHom (algebraMap R A)) ≫ a
-  have hbase : Spec.map (CommRingCat.ofHom (algebraMap A L)) ≫ aA =
-      Spec.map (CommRingCat.ofHom (algebraMap R L)) ≫ a := by
+  let aA := AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap R A)) ≫ a
+  have hbase : AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap A L)) ≫ aA =
+      AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap R L)) ≫ a := by
     dsimp only [aA]
-    rw [← Category.assoc, ← Spec.map_comp, ← CommRingCat.ofHom_comp, ← hRL]
+    rw [← Category.assoc, ← AlgebraicGeometry.Spec.map_comp, ← CommRingCat.ofHom_comp, ← hRL]
   -- the valuative square and its solution, by Stacks 0A40
-  let lid := siteObjectHomMk (hS := hS) hL hL (𝟙 (Spec (.of L)))
+  let lid := siteObjectHomMk (hS := hS) hL hL (𝟙 (AlgebraicGeometry.Spec (.of L)))
     ((Category.id_comp _).trans hbase.symm)
   let γ := specSiteObjectMap (hS := hS) (algebraMap A L) hAsite hL aA
   have hd : lid ≫ specSiteObjectMap (algebraMap R L) hR hL a =
       γ ≫ specSiteObjectMap (algebraMap R A) hR hAsite a := by
     apply Over.OverMorphism.ext
     apply ObjectProperty.hom_ext
-    change 𝟙 _ ≫ Spec.map (CommRingCat.ofHom (algebraMap R L)) =
-      Spec.map (CommRingCat.ofHom (algebraMap A L)) ≫
-        Spec.map (CommRingCat.ofHom (algebraMap R A))
-    rw [Category.id_comp, ← Spec.map_comp, ← CommRingCat.ofHom_comp, ← hRL]
+    change 𝟙 _ ≫ AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap R L)) =
+      AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap A L)) ≫
+        AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap R A))
+    rw [Category.id_comp, ← AlgebraicGeometry.Spec.map_comp, ← CommRingCat.ofHom_comp, ← hRL]
   let sq : ValuativeSquare f :=
     { R := A, K := L, ring_mem := hAsite, field_mem := hL, base := aA
       generic := yoneda.map lid ≫ g
@@ -500,7 +502,7 @@ theorem exists_isExtension_lift_of_isProper_of_isSurjective
     (f : X' ⟶ X) (T : Set (points B S hS X)) (hf : IsProper B S hS f)
     (hsurj : IsSurjective B S hS ((openSubspaceOfPoints B S hS X Tᶜ).fromPreimage f))
     (R : Type u) [CommRing R] [IsDomain R] [IsDiscreteValuationRing R]
-    (hR : B.Contains (Spec (.of R))) (a : Spec (.of R) ⟶ S)
+    (hR : B.Contains (AlgebraicGeometry.Spec (.of R))) (a : AlgebraicGeometry.Spec (.of R) ⟶ S)
     (s : X.obj (op (siteObject B S hS hR a)))
     (hgen : (genericFieldValuedPoint hR a s).class B S hS X ∉ T) :
     ∃ (C : Type u) (_ : CommRing C) (_ : IsDomain C) (_ : IsDiscreteValuationRing C)
@@ -508,15 +510,15 @@ theorem exists_isExtension_lift_of_isProper_of_isSurjective
       (_ : TopologicalSpace C) (_ : IsTopologicalRing C) (_ : IsLinearTopology C C),
       IsAdic (IsLocalRing.maximalIdeal C) ∧
         IsAdicComplete (IsLocalRing.maximalIdeal C) C ∧
-          ∃ (hC : B.Contains (Spec (.of C)))
+          ∃ (hC : B.Contains (AlgebraicGeometry.Spec (.of C)))
             (y : yoneda.obj (siteObject B S hS hC
-              (Spec.map (CommRingCat.ofHom (algebraMap R C)) ≫ a)) ⟶ X'),
+              (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap R C)) ≫ a)) ⟶ X'),
             y ≫ f = yoneda.map (specSiteObjectMap (algebraMap R C) hR hC a) ≫
               yonedaEquiv.symm s := by
   obtain ⟨l, hl⟩ := exists_essFiniteType_fieldValuedPoint_pullback hX' hX f T hf.2.1.1 hsurj R hR
     a s hgen
   let K := FractionRing R
-  have hK : B.Contains (Spec (.of K)) := contains_spec_fractionRing hR
+  have hK : B.Contains (AlgebraicGeometry.Spec (.of K)) := contains_spec_fractionRing hR
   let p : FieldValuedPoint B S hS X := genericFieldValuedPoint hR a s
   let ξ : yoneda.obj (p.siteObject B S hS X) ⟶ X := yonedaEquiv.symm p.value
   have hξ : ξ = yoneda.map (specSiteObjectMap (algebraMap R K) hR hK a) ≫ yonedaEquiv.symm s :=
@@ -525,27 +527,27 @@ theorem exists_isExtension_lift_of_isProper_of_isSurjective
   let L := l.carrier
   let lK : l.siteObject B S hS _ ⟶ p.siteObject B S hS X :=
     (pullback.fst ξ f).app (op (l.siteObject B S hS _)) l.value
-  let φ : K →+* L := (Spec.preimage (B.inclusion.map lK.left)).hom
+  let φ : K →+* L := (AlgebraicGeometry.Spec.preimage (B.inclusion.map lK.left)).hom
   let : Algebra K L := φ.toAlgebra
   let : Algebra.EssFiniteType K L := hl
   let : Algebra R L := (φ.comp (algebraMap R K)).toAlgebra
   let : IsScalarTower R K L := IsScalarTower.of_algebraMap_eq' rfl
-  have hφ : Spec.map (CommRingCat.ofHom φ) = B.inclusion.map lK.left := Spec.map_preimage _
-  have hbaseL : Spec.map (CommRingCat.ofHom (algebraMap R L)) ≫ a = l.toBase := by
+  have hφ : AlgebraicGeometry.Spec.map (CommRingCat.ofHom φ) = B.inclusion.map lK.left := AlgebraicGeometry.Spec.map_preimage _
+  have hbaseL : AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap R L)) ≫ a = l.toBase := by
     rw [show algebraMap R L = φ.comp (algebraMap R K) from rfl, CommRingCat.ofHom_comp,
-      Spec.map_comp, Category.assoc, hφ]
+      AlgebraicGeometry.Spec.map_comp, Category.assoc, hφ]
     exact congrArg B.inclusion.map lK.w
-  let lid : siteObject B S hS l.contained (Spec.map (CommRingCat.ofHom (algebraMap R L)) ≫ a) ⟶
+  let lid : siteObject B S hS l.contained (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap R L)) ≫ a) ⟶
       l.siteObject B S hS _ :=
-    siteObjectHomMk _ _ (𝟙 (Spec (.of L))) ((Category.id_comp _).trans hbaseL.symm)
+    siteObjectHomMk _ _ (𝟙 (AlgebraicGeometry.Spec (.of L))) ((Category.id_comp _).trans hbaseL.symm)
   have hd : lid ≫ lK ≫ specSiteObjectMap (algebraMap R K) hR hK a =
       specSiteObjectMap (algebraMap R L) hR l.contained a := by
     apply Over.OverMorphism.ext
     apply ObjectProperty.hom_ext
-    change 𝟙 _ ≫ (B.inclusion.map lK.left ≫ Spec.map (CommRingCat.ofHom (algebraMap R K))) =
-      Spec.map (CommRingCat.ofHom (algebraMap R L))
+    change 𝟙 _ ≫ (B.inclusion.map lK.left ≫ AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap R K))) =
+      AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap R L))
     rw [show algebraMap R L = φ.comp (algebraMap R K) from rfl, CommRingCat.ofHom_comp,
-      Spec.map_comp, Category.id_comp, hφ]
+      AlgebraicGeometry.Spec.map_comp, Category.id_comp, hφ]
     rfl
   have hlK : yonedaEquiv.symm l.value ≫ pullback.fst ξ f = yoneda.map lK := by
     rw [yonedaEquiv_symm_naturality_right]
@@ -562,7 +564,7 @@ end Space
 
 namespace FormalSpace
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-! ### Rig-surjectivity of a completed proper morphism -/
 
@@ -596,18 +598,18 @@ theorem formalSpectrumMap_comp_formalSpectrumToSpec {R C : Type u} [CommRing R]
     [TopologicalSpace C] {I : Ideal R} {I' : Ideal C} (hI : IsAdic I) (hI' : IsAdic I')
     (hR : TopologicalRing.IsWeaklyAdmissible R) {D : QuotientSystem B S hS R}
     {D' : QuotientSystem B S hS C} (e : ContinuousHom D D') (hIe : I.map e.toRingHom ≤ I')
-    (hRS : B.Contains (Spec (.of R))) (q : Spec (.of R) ⟶ S)
+    (hRS : B.Contains (AlgebraicGeometry.Spec (.of R))) (q : AlgebraicGeometry.Spec (.of R) ⟶ S)
     (hq : ∀ J : { I : Ideal R // TopologicalRing.IsWeakIdealOfDefinition I },
-      Spec.map (CommRingCat.ofHom (Ideal.Quotient.mk J.val)) ≫ q = D.overS J)
-    (hCS : B.Contains (Spec (.of C)))
+      AlgebraicGeometry.Spec.map (CommRingCat.ofHom (Ideal.Quotient.mk J.val)) ≫ q = D.overS J)
+    (hCS : B.Contains (AlgebraicGeometry.Spec (.of C)))
     (hq' : ∀ K : { I : Ideal C // TopologicalRing.IsWeakIdealOfDefinition I },
-      Spec.map (CommRingCat.ofHom (Ideal.Quotient.mk K.val)) ≫
-          (Spec.map (CommRingCat.ofHom e.toRingHom) ≫ q) = D'.overS K) :
+      AlgebraicGeometry.Spec.map (CommRingCat.ofHom (Ideal.Quotient.mk K.val)) ≫
+          (AlgebraicGeometry.Spec.map (CommRingCat.ofHom e.toRingHom) ≫ q) = D'.overS K) :
     formalSpectrumMap hR e ≫ formalSpectrumToSpec D hRS q hq =
-      formalSpectrumToSpec D' hCS (Spec.map (CommRingCat.ofHom e.toRingHom) ≫ q) hq' ≫
-        (Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).map
+      formalSpectrumToSpec D' hCS (AlgebraicGeometry.Spec.map (CommRingCat.ofHom e.toRingHom) ≫ q) hq' ≫
+        (CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).map
           (X := (BigAffineFppf.inclusion B S hS).obj
-            (specOver hCS (Spec.map (CommRingCat.ofHom e.toRingHom) ≫ q)))
+            (specOver hCS (AlgebraicGeometry.Spec.map (CommRingCat.ofHom e.toRingHom) ≫ q)))
           (Y := (BigAffineFppf.inclusion B S hS).obj (specOver hRS q))
           (Space.specSiteObjectMap e.toRingHom hRS hCS q) := by
   refine formalSpectrum_hom_ext D' _ fun K' => ?_
@@ -618,18 +620,18 @@ theorem formalSpectrumMap_comp_formalSpectrumToSpec {R C : Type u} [CommRing R]
     refine Ideal.map_le_iff_le_comap.mp (le_trans ?_ hn)
     rw [Ideal.map_pow]
     exact (pow_le_pow_left' hIe (n + 1)).trans (Ideal.pow_le_pow_right (Nat.le_succ n))
-  let sY := Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)
+  let sY := CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)
   let ι := BigAffineFppf.inclusion B S hS
   have hstage : ι.map (e.stageMap J K' hJ) ≫ ι.map (stageToSpec D hRS q J (hq J)) =
       ι.map (stageToSpec D' hCS _ K' (hq' K')) ≫
         Space.specSiteObjectMap e.toRingHom hRS hCS q := by
     apply Over.OverMorphism.ext
     apply ObjectProperty.hom_ext
-    change Spec.map (CommRingCat.ofHom (Ideal.quotientMap K'.val e.toRingHom hJ)) ≫
-        Spec.map (CommRingCat.ofHom (Ideal.Quotient.mk J.val)) =
-      Spec.map (CommRingCat.ofHom (Ideal.Quotient.mk K'.val)) ≫
-        Spec.map (CommRingCat.ofHom e.toRingHom)
-    rw [← Spec.map_comp, ← Spec.map_comp, ← CommRingCat.ofHom_comp, ← CommRingCat.ofHom_comp,
+    change AlgebraicGeometry.Spec.map (CommRingCat.ofHom (Ideal.quotientMap K'.val e.toRingHom hJ)) ≫
+        AlgebraicGeometry.Spec.map (CommRingCat.ofHom (Ideal.Quotient.mk J.val)) =
+      AlgebraicGeometry.Spec.map (CommRingCat.ofHom (Ideal.Quotient.mk K'.val)) ≫
+        AlgebraicGeometry.Spec.map (CommRingCat.ofHom e.toRingHom)
+    rw [← AlgebraicGeometry.Spec.map_comp, ← AlgebraicGeometry.Spec.map_comp, ← CommRingCat.ofHom_comp, ← CommRingCat.ofHom_comp,
       Ideal.quotientMap_comp_mk]
   have e1 := congrArg (· ≫ formalSpectrumToSpec D hRS q hq) (formalSpectrumMap_spec hR e J K' hJ)
   have e2 : (sY.map (ι.map (e.stageMap J K' hJ)) ≫ formalSpectrumInclusion D (OrderDual.toDual J)) ≫
@@ -637,7 +639,7 @@ theorem formalSpectrumMap_comp_formalSpectrumToSpec {R C : Type u} [CommRing R]
       sY.map (ι.map (e.stageMap J K' hJ)) ≫ sY.map (ι.map (stageToSpec D hRS q J (hq J))) :=
     (Category.assoc _ _ _).trans
       (congrArg (sY.map (ι.map (e.stageMap J K' hJ)) ≫ ·) (formalSpectrumToSpec_spec D hRS q hq J))
-  let i : ι.obj (specOver hCS (Spec.map (CommRingCat.ofHom e.toRingHom) ≫ q)) ⟶
+  let i : ι.obj (specOver hCS (AlgebraicGeometry.Spec.map (CommRingCat.ofHom e.toRingHom) ≫ q)) ⟶
       ι.obj (specOver hRS q) := Space.specSiteObjectMap e.toRingHom hRS hCS q
   have e3 : sY.map (ι.map (e.stageMap J K' hJ)) ≫ sY.map (ι.map (stageToSpec D hRS q J (hq J))) =
       sY.map (ι.map (stageToSpec D' hCS _ K' (hq' K'))) ≫ sY.map i :=
@@ -651,7 +653,7 @@ generic point of `Spec R` is the image of the point of `Spec K`, `K` the fractio
 prime ideal is the kernel `0` of `R → K`, while the maximal ideal of `R` is not zero. -/
 theorem spec_map_algebraMap_fractionRing_ne_closedPoint (R : Type u) [CommRing R] [IsDomain R]
     [IsDiscreteValuationRing R] :
-    Spec.map (CommRingCat.ofHom (algebraMap R (FractionRing R)))
+    AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap R (FractionRing R)))
         (IsLocalRing.closedPoint (FractionRing R)) ≠ IsLocalRing.closedPoint R := by
   intro h
   have hideal := congrArg PrimeSpectrum.asIdeal h
@@ -674,35 +676,35 @@ private theorem formalSpectrumToSpec_comp_sheafifiedULiftMap_eq
     [CommRing C] [TopologicalSpace C] {I : Ideal R} {I' : Ideal C} (hI : IsAdic I)
     (hI' : IsAdic I') (hR : TopologicalRing.IsWeaklyAdmissible R) {D : QuotientSystem B S hS R}
     {D' : QuotientSystem B S hS C} (e : ContinuousHom D D') (hIe : I.map e.toRingHom ≤ I')
-    (hRS : B.Contains (Spec (.of R))) (q : Spec (.of R) ⟶ S)
+    (hRS : B.Contains (AlgebraicGeometry.Spec (.of R))) (q : AlgebraicGeometry.Spec (.of R) ⟶ S)
     (hq : ∀ J : { I : Ideal R // TopologicalRing.IsWeakIdealOfDefinition I },
-      Spec.map (CommRingCat.ofHom (Ideal.Quotient.mk J.val)) ≫ q = D.overS J)
-    (hCS : B.Contains (Spec (.of C)))
+      AlgebraicGeometry.Spec.map (CommRingCat.ofHom (Ideal.Quotient.mk J.val)) ≫ q = D.overS J)
+    (hCS : B.Contains (AlgebraicGeometry.Spec (.of C)))
     (hq' : ∀ K : { I : Ideal C // TopologicalRing.IsWeakIdealOfDefinition I },
-      Spec.map (CommRingCat.ofHom (Ideal.Quotient.mk K.val)) ≫
-          (Spec.map (CommRingCat.ofHom e.toRingHom) ≫ q) = D'.overS K)
+      AlgebraicGeometry.Spec.map (CommRingCat.ofHom (Ideal.Quotient.mk K.val)) ≫
+          (AlgebraicGeometry.Spec.map (CommRingCat.ofHom e.toRingHom) ≫ q) = D'.overS K)
     (p : formalSpectrum D ⟶ Space.completionSheaf B S hS X T)
-    (g : (Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).obj
+    (g : (CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).obj
       ((BigAffineFppf.inclusion B S hS).obj (specOver hRS q)) ⟶ upliftedSheaf X hX)
     (hg : formalSpectrumToSpec D hRS q hq ≫ g = p ≫ completionToUpliftedSheaf X hX T)
-    (y : yoneda.obj (siteObject B S hS hCS (Spec.map (CommRingCat.ofHom e.toRingHom) ≫ q)) ⟶ X')
+    (y : yoneda.obj (siteObject B S hS hCS (AlgebraicGeometry.Spec.map (CommRingCat.ofHom e.toRingHom) ≫ q)) ⟶ X')
     (hy : y ≫ f = yoneda.map (Space.specSiteObjectMap e.toRingHom hRS hCS q) ≫
-      yonedaEquiv.symm (Sheaf.sectionEquiv (BigFppfOver.topology B S hS) g).down) :
+      yonedaEquiv.symm (CategoryTheory.Sheaf.sectionEquiv (BigFppfOver.topology B S hS) g).down) :
     (formalSpectrumToSpec D' hCS _ hq' ≫
-        (Sheaf.sectionEquiv (BigFppfOver.topology B S hS)).symm
+        (CategoryTheory.Sheaf.sectionEquiv (BigFppfOver.topology B S hS)).symm
           (ULift.up (yonedaEquiv y) : (upliftedSheaf X' hX').obj.obj (Opposite.op
             ((BigAffineFppf.inclusion B S hS).obj
-              (specOver hCS (Spec.map (CommRingCat.ofHom e.toRingHom) ≫ q))))) ≫
+              (specOver hCS (AlgebraicGeometry.Spec.map (CommRingCat.ofHom e.toRingHom) ≫ q))))) ≫
           (ObjectProperty.homMk (Space.sheafifiedULiftIso B S hS X' hX'.isSheaf).hom :
             upliftedSheaf X' hX' ⟶ Space.sheafifiedULift B S hS X')) ≫
         Space.sheafifiedULiftMap B S hS f =
       (formalSpectrumMap hR e ≫ p) ≫ Space.completionSheafInclusion B S hS X T := by
   let i : (BigAffineFppf.inclusion B S hS).obj
-        (specOver hCS (Spec.map (CommRingCat.ofHom e.toRingHom) ≫ q)) ⟶
+        (specOver hCS (AlgebraicGeometry.Spec.map (CommRingCat.ofHom e.toRingHom) ≫ q)) ⟶
       (BigAffineFppf.inclusion B S hS).obj (specOver hRS q) :=
     Space.specSiteObjectMap e.toRingHom hRS hCS q
   let yC : (upliftedSheaf X' hX').obj.obj (Opposite.op ((BigAffineFppf.inclusion B S hS).obj
-      (specOver hCS (Spec.map (CommRingCat.ofHom e.toRingHom) ≫ q)))) :=
+      (specOver hCS (AlgebraicGeometry.Spec.map (CommRingCat.ofHom e.toRingHom) ≫ q)))) :=
     ULift.up (yonedaEquiv y)
   let fU : upliftedSheaf X' hX' ⟶ upliftedSheaf X hX :=
     ObjectProperty.homMk (Functor.whiskerRight f uliftFunctor.{u + 1})
@@ -712,28 +714,28 @@ private theorem formalSpectrumToSpec_comp_sheafifiedULiftMap_eq
     apply ObjectProperty.hom_ext
     exact (Space.whiskerRight_comp_sheafifiedULiftIso_hom B S hS hX'.isSheaf hX.isSheaf f).symm
   have hfy : f.app _ (yonedaEquiv y) =
-      X.map i.op (Sheaf.sectionEquiv (BigFppfOver.topology B S hS) g).down := by
+      X.map i.op (CategoryTheory.Sheaf.sectionEquiv (BigFppfOver.topology B S hS) g).down := by
     have := congrArg yonedaEquiv hy
     rwa [yonedaEquiv_comp, yonedaEquiv_comp, yonedaEquiv_yoneda_map] at this
   have h1 : fU.hom.app _ yC = (upliftedSheaf X hX).obj.map i.op
-      (Sheaf.sectionEquiv (BigFppfOver.topology B S hS) g) := congrArg ULift.up hfy
-  have hleft : (Sheaf.sectionEquiv (BigFppfOver.topology B S hS)).symm yC ≫ fU =
-      (Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).map i ≫ g := by
-    refine (Sheaf.sectionEquiv_symm_comp (BigFppfOver.topology B S hS) fU yC).symm.trans ?_
-    refine (congrArg (Sheaf.sectionEquiv (BigFppfOver.topology B S hS)
+      (CategoryTheory.Sheaf.sectionEquiv (BigFppfOver.topology B S hS) g) := congrArg ULift.up hfy
+  have hleft : (CategoryTheory.Sheaf.sectionEquiv (BigFppfOver.topology B S hS)).symm yC ≫ fU =
+      (CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).map i ≫ g := by
+    refine (CategoryTheory.Sheaf.sectionEquiv_symm_comp (BigFppfOver.topology B S hS) fU yC).symm.trans ?_
+    refine (congrArg (CategoryTheory.Sheaf.sectionEquiv (BigFppfOver.topology B S hS)
       (X := (BigAffineFppf.inclusion B S hS).obj
-        (specOver hCS (Spec.map (CommRingCat.ofHom e.toRingHom) ≫ q)))
+        (specOver hCS (AlgebraicGeometry.Spec.map (CommRingCat.ofHom e.toRingHom) ≫ q)))
       (F := upliftedSheaf X hX)).symm h1).trans ?_
-    refine (Sheaf.sectionEquiv_symm_map (BigFppfOver.topology B S hS) i _).trans ?_
+    refine (CategoryTheory.Sheaf.sectionEquiv_symm_map (BigFppfOver.topology B S hS) i _).trans ?_
     exact congrArg (_ ≫ ·)
-      ((Sheaf.sectionEquiv (BigFppfOver.topology B S hS)).symm_apply_apply g)
+      ((CategoryTheory.Sheaf.sectionEquiv (BigFppfOver.topology B S hS)).symm_apply_apply g)
   have ha : (formalSpectrumToSpec D' hCS _ hq' ≫
-        (Sheaf.sectionEquiv (BigFppfOver.topology B S hS)).symm yC ≫
+        (CategoryTheory.Sheaf.sectionEquiv (BigFppfOver.topology B S hS)).symm yC ≫
           (ObjectProperty.homMk (Space.sheafifiedULiftIso B S hS X' hX'.isSheaf).hom :
             upliftedSheaf X' hX' ⟶ Space.sheafifiedULift B S hS X')) ≫
         Space.sheafifiedULiftMap B S hS f =
       formalSpectrumToSpec D' hCS _ hq' ≫
-        ((Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).map i ≫ g) ≫
+        ((CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).map i ≫ g) ≫
           ObjectProperty.homMk (Space.sheafifiedULiftIso B S hS X hX.isSheaf).hom := by
     rw [Category.assoc, Category.assoc, hiso, ← Category.assoc _ fU, hleft]
   have hb : (formalSpectrumMap hR e ≫ p) ≫ Space.completionSheafInclusion B S hS X T =
@@ -752,14 +754,14 @@ is not its closed point. -/
 private theorem genericFieldValuedPoint_class_notMem {X : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
     {R : Type u} [CommRing R] [TopologicalSpace R] [IsDomain R] [IsDiscreteValuationRing R]
     (hR : IsNoetherianCompleteLocalRing R) (T : Set (Space.points B S hS X))
-    (hRS : B.Contains (Spec (.of R))) (q : Spec (.of R) ⟶ S)
+    (hRS : B.Contains (AlgebraicGeometry.Spec (.of R))) (q : AlgebraicGeometry.Spec (.of R) ⟶ S)
     (s : X.obj (op ((BigAffineFppf.inclusion B S hS).obj (specOver hRS q))))
     (hs : PreimageSubsetClosedPoint hR T hRS q s) :
     (Space.genericFieldValuedPoint hRS q s).class B S hS X ∉ T := by
   intro hmem
   let w : Space.FieldValuedPoint B S hS (yoneda.obj (siteObject B S hS hRS q)) :=
     ⟨FractionRing R, Space.contains_spec_fractionRing hRS,
-      Spec.map (CommRingCat.ofHom (algebraMap R (FractionRing R))) ≫ q,
+      AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap R (FractionRing R))) ≫ q,
       Space.specSiteObjectMap (algebraMap R (FractionRing R)) hRS
         (Space.contains_spec_fractionRing hRS) q⟩
   have hw : Space.pointsToScheme B S hS (siteObject B S hS hRS q)
@@ -793,7 +795,7 @@ theorem isRigSurjective_completionSheafMap {X' X : (BigFppfOver B S hS)ᵒᵖ �
     IsRigSurjective B S hS (Space.completionSheafMap B S hS f T) := by
   intro R _ _ _ _ _ _ hadic hcomplete hRweak D p hp
   have hRN : IsNoetherianCompleteLocalRing R := ⟨inferInstance, inferInstance, hcomplete⟩
-  have hRS : B.Contains (Spec (.of R)) := contains_spec_of_quotientSystem hadic hcomplete D
+  have hRS : B.Contains (AlgebraicGeometry.Spec (.of R)) := contains_spec_of_quotientSystem hadic hcomplete D
   obtain ⟨q, hq⟩ := exists_specHom_compatible_overS hadic
     (IsLocalRing.maximalIdeal.isMaximal R).isPrime hcomplete D
   have hD₁ := exists_pow_le_of_isWeakIdealOfDefinition hadic
@@ -803,12 +805,12 @@ theorem isRigSurjective_completionSheafMap {X' X : (BigFppfOver B S hS)ᵒᵖ �
     (p ≫ completionToUpliftedSheaf X hX T)
   have hsub := preimageSubsetClosedPoint_of_comp_eq hRN D hD₁ hD hRS q hq hX T hT hp hg
   let s : X.obj (Opposite.op ((BigAffineFppf.inclusion B S hS).obj (specOver hRS q))) :=
-    (Sheaf.sectionEquiv (BigFppfOver.topology B S hS) g).down
+    (CategoryTheory.Sheaf.sectionEquiv (BigFppfOver.topology B S hS) g).down
   -- the valuative step: an extension `R ⊂ C` and a `C`-point of `X'` over it
   obtain ⟨C, _, _, _, _, _, _, _, _, hCadic, hCcomplete, hCS, y, hy⟩ :=
     Space.exists_isExtension_lift_of_isProper_of_isSurjective hX' hX f T hf hsurj R hRS q s
       (genericFieldValuedPoint_class_notMem hRN T hRS q s hsub)
-  let qC : Spec (.of C) ⟶ S := Spec.map (CommRingCat.ofHom (algebraMap R C)) ≫ q
+  let qC : AlgebraicGeometry.Spec (.of C) ⟶ S := AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap R C)) ≫ q
   let D' : QuotientSystem B S hS C := quotientSystemOfSpec hCS qC
   have hmle : (IsLocalRing.maximalIdeal R).map (algebraMap R C) ≤ IsLocalRing.maximalIdeal C :=
     Ideal.map_le_iff_le_comap.mpr (by rw [IsLocalRing.maximalIdeal_comap])
@@ -816,17 +818,17 @@ theorem isRigSurjective_completionSheafMap {X' X : (BigFppfOver B S hS)ᵒᵖ �
     { toRingHom := algebraMap R C
       continuous := continuous_of_isAdic_of_map_le hadic hCadic _ hmle
       overS := fun J K h => by
-        rw [← hq J, ← Category.assoc, ← Spec.map_comp, ← CommRingCat.ofHom_comp,
+        rw [← hq J, ← Category.assoc, ← AlgebraicGeometry.Spec.map_comp, ← CommRingCat.ofHom_comp,
           Ideal.quotientMap_comp_mk]
-        change _ = Spec.map (CommRingCat.ofHom (Ideal.Quotient.mk K.val)) ≫ qC
-        rw [CommRingCat.ofHom_comp, Spec.map_comp, Category.assoc] }
+        change _ = AlgebraicGeometry.Spec.map (CommRingCat.ofHom (Ideal.Quotient.mk K.val)) ≫ qC
+        rw [CommRingCat.ofHom_comp, AlgebraicGeometry.Spec.map_comp, Category.assoc] }
   -- the lift, through the cartesian completion square of Stacks 0APV
   let yC : (upliftedSheaf X' hX').obj.obj
       (Opposite.op ((BigAffineFppf.inclusion B S hS).obj (specOver hCS qC))) :=
     ULift.up (yonedaEquiv y)
   let a : formalSpectrum D' ⟶ Space.sheafifiedULift B S hS X' :=
     formalSpectrumToSpec D' hCS qC (quotientSystemOfSpec_overS hCS qC) ≫
-      (Sheaf.sectionEquiv (BigFppfOver.topology B S hS)).symm yC ≫
+      (CategoryTheory.Sheaf.sectionEquiv (BigFppfOver.topology B S hS)).symm yC ≫
         ObjectProperty.homMk (Space.sheafifiedULiftIso B S hS X' hX'.isSheaf).hom
   let b : formalSpectrum D' ⟶ Space.completionSheaf B S hS X T :=
     formalSpectrumMap hRweak e ≫ p
@@ -844,3 +846,4 @@ end FormalSpace
 end AlgebraicGeometry
 
 end
+end Stacks

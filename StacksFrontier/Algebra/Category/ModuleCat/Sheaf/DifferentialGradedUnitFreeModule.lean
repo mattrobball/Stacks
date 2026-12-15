@@ -45,13 +45,15 @@ are words, which form a presheaf of graded sets and not a sheaf.
 * [Stacks Project, Tag 0FSF](https://stacks.math.columbia.edu/tag/0FSF)
 * [Stacks Project, Tag 0FU1](https://stacks.math.columbia.edu/tag/0FU1)
 -/
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Sheaf Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.Sheaf Opposite
 
 universe t v u w v₁ u₁ v₂ u₂
 
 namespace SheafOfModules
+open scoped _root_.SheafOfModules
 
 open Stacks Stacks.SheafOfGradedSets DifferentialGradedModule unitDGAlgebra
 
@@ -63,24 +65,24 @@ variable {C : Type u} [Category.{v} C] {J : GrothendieckTopology C}
 
 variable (Osharp) in
 /-- The sheafification of the free `O`-module on a presheaf of sets. -/
-noncomputable def freePieceOf (F : Cᵒᵖ ⥤ Type t) : SheafOfModules.{t} (toRingCat J Osharp) :=
-  (PresheafOfModules.sheafification (𝟙 (toRingCat J Osharp).obj)).obj
-    (PresheafOfModules.freeObj (R := (toRingCat J Osharp).obj) F)
+noncomputable def freePieceOf (F : Cᵒᵖ ⥤ Type t) : SheafOfModules.{t} (CategoryTheory.Sheaf.toRingCat J Osharp) :=
+  (PresheafOfModules.sheafification (𝟙 (CategoryTheory.Sheaf.toRingCat J Osharp).obj)).obj
+    (PresheafOfModules.freeObj (R := (CategoryTheory.Sheaf.toRingCat J Osharp).obj) F)
 
 variable (Osharp) in
 /-- The canonical morphism from the free presheaf of modules to its sheafification. -/
 noncomputable def freeToSheaf (F : Cᵒᵖ ⥤ Type t) :
-    PresheafOfModules.freeObj (R := (toRingCat J Osharp).obj) F ⟶ (freePieceOf Osharp F).val :=
-  PresheafOfModules.toSheafify (𝟙 (toRingCat J Osharp).obj)
+    PresheafOfModules.freeObj (R := (CategoryTheory.Sheaf.toRingCat J Osharp).obj) F ⟶ (freePieceOf Osharp F).val :=
+  PresheafOfModules.toSheafify (𝟙 (CategoryTheory.Sheaf.toRingCat J Osharp).obj)
     (CategoryTheory.toSheafify J
-      (PresheafOfModules.freeObj (R := (toRingCat J Osharp).obj) F).presheaf)
+      (PresheafOfModules.freeObj (R := (CategoryTheory.Sheaf.toRingCat J Osharp).obj) F).presheaf)
 
 /-- The canonical morphism from the free presheaf of modules to its sheafification is locally
 surjective. -/
 instance (F : Cᵒᵖ ⥤ Type t) :
     PresheafOfModules.IsLocallySurjective J (freeToSheaf Osharp F) :=
   inferInstanceAs (PresheafOfModules.IsLocallySurjective J
-    (PresheafOfModules.toSheafify (𝟙 (toRingCat J Osharp).obj) _))
+    (PresheafOfModules.toSheafify (𝟙 (CategoryTheory.Sheaf.toRingCat J Osharp).obj) _))
 
 variable (Osharp) in
 /-- The canonical local sections of `freePieceOf F`, as a morphism of presheaves of sets. -/
@@ -103,25 +105,25 @@ theorem freeGen_naturality {F : Cᵒᵖ ⥤ Type t} {U V : Cᵒᵖ} (f : U ⟶ V
   (NatTrans.naturality_apply (freeGenNat Osharp F) f p).symm
 
 /-- **The morphism out of `freePieceOf F` prescribed on the canonical local sections.** -/
-noncomputable def freePieceDesc {F : Cᵒᵖ ⥤ Type t} (M : SheafOfModules.{t} (toRingCat J Osharp))
+noncomputable def freePieceDesc {F : Cᵒᵖ ⥤ Type t} (M : SheafOfModules.{t} (CategoryTheory.Sheaf.toRingCat J Osharp))
     (φ : F ⟶ M.val.presheaf ⋙ CategoryTheory.forget _) : freePieceOf Osharp F ⟶ M :=
-  ⟨(PresheafOfModules.sheafifyHomEquiv' (𝟙 (toRingCat J Osharp).obj)
+  ⟨(PresheafOfModules.sheafifyHomEquiv' (𝟙 (CategoryTheory.Sheaf.toRingCat J Osharp).obj)
       (CategoryTheory.toSheafify J
-        (PresheafOfModules.freeObj (R := (toRingCat J Osharp).obj) F).presheaf)
+        (PresheafOfModules.freeObj (R := (CategoryTheory.Sheaf.toRingCat J Osharp).obj) F).presheaf)
       M.isSheaf).symm (PresheafOfModules.freeObjDesc φ)⟩
 
 /-- The composite of `freeToSheaf F` with `freePieceDesc M φ` is the morphism out of the free
 presheaf of modules prescribed by `φ`. -/
-theorem freePieceDesc_toSheaf {F : Cᵒᵖ ⥤ Type t} (M : SheafOfModules.{t} (toRingCat J Osharp))
+theorem freePieceDesc_toSheaf {F : Cᵒᵖ ⥤ Type t} (M : SheafOfModules.{t} (CategoryTheory.Sheaf.toRingCat J Osharp))
     (φ : F ⟶ M.val.presheaf ⋙ CategoryTheory.forget _) :
     freeToSheaf Osharp F ≫ (freePieceDesc M φ).val = PresheafOfModules.freeObjDesc φ :=
   (PresheafOfModules.toPresheaf _).map_injective
     (PresheafOfModules.comp_toPresheaf_map_sheafifyHomEquiv'_symm_hom
-      (𝟙 (toRingCat J Osharp).obj) _ M.isSheaf (PresheafOfModules.freeObjDesc φ))
+      (𝟙 (CategoryTheory.Sheaf.toRingCat J Osharp).obj) _ M.isSheaf (PresheafOfModules.freeObjDesc φ))
 
 /-- `freePieceDesc M φ` sends the canonical local section attached to `p` to `φ p`. -/
 @[simp]
-theorem freePieceDesc_gen {F : Cᵒᵖ ⥤ Type t} (M : SheafOfModules.{t} (toRingCat J Osharp))
+theorem freePieceDesc_gen {F : Cᵒᵖ ⥤ Type t} (M : SheafOfModules.{t} (CategoryTheory.Sheaf.toRingCat J Osharp))
     (φ : F ⟶ M.val.presheaf ⋙ CategoryTheory.forget _) {U : Cᵒᵖ} (p : F.obj U) :
     (freePieceDesc M φ).val.app U (freeGen Osharp p) = φ.app U p := by
   have h := congrArg (fun ψ : F ⟶ M.val.presheaf ⋙ CategoryTheory.forget _ => ψ.app U p)
@@ -131,7 +133,7 @@ theorem freePieceDesc_gen {F : Cᵒᵖ ⥤ Type t} (M : SheafOfModules.{t} (toRi
 
 /-- **A morphism out of `freePieceOf F` is determined by its values on the canonical local
 sections.** -/
-theorem freePieceOf_hom_ext {F : Cᵒᵖ ⥤ Type t} {M : SheafOfModules.{t} (toRingCat J Osharp)}
+theorem freePieceOf_hom_ext {F : Cᵒᵖ ⥤ Type t} {M : SheafOfModules.{t} (CategoryTheory.Sheaf.toRingCat J Osharp)}
     {f g : freePieceOf Osharp F ⟶ M}
     (h : ∀ (U : Cᵒᵖ) (p : F.obj U),
       f.val.app U (freeGen Osharp p) = g.val.app U (freeGen Osharp p)) :
@@ -189,7 +191,7 @@ theorem freePieceMap_comp {F G H : Cᵒᵖ ⥤ Type t} (φ : F ⟶ G) (ψ : G �
 
 /-- The composite of a morphism out of `freePieceOf F` with a morphism of sheaves of modules is
 the morphism prescribed by the composite on the canonical sections. -/
-theorem freePieceDesc_comp {F : Cᵒᵖ ⥤ Type t} {M N : SheafOfModules.{t} (toRingCat J Osharp)}
+theorem freePieceDesc_comp {F : Cᵒᵖ ⥤ Type t} {M N : SheafOfModules.{t} (CategoryTheory.Sheaf.toRingCat J Osharp)}
     (φ : F ⟶ M.val.presheaf ⋙ CategoryTheory.forget _) (g : M ⟶ N) :
     freePieceDesc M φ ≫ g =
       freePieceDesc N (φ ≫ Functor.whiskerRight ((PresheafOfModules.toPresheaf _).map g.val)
@@ -213,7 +215,7 @@ variable (Osharp) in
 /-- The complex of `O`-modules with zero differential whose degree-`n` term is the
 sheafification of the free `O`-module on `P n`. -/
 noncomputable def freeOnPresheavesComplex (P : ℤ → (Cᵒᵖ ⥤ Type t)) :
-    CochainComplex (SheafOfModules.{t} (toRingCat J Osharp)) ℤ where
+    CochainComplex (SheafOfModules.{t} (CategoryTheory.Sheaf.toRingCat J Osharp)) ℤ where
   X n := freePieceOf Osharp (P n)
   d _ _ := 0
   shape _ _ _ := rfl
@@ -525,7 +527,7 @@ attribute [local instance] Stacks.TensorSheafWorld.monoidalCategory
 
 omit [HasSheafify Y.J (Type w)] in
 /-- **Goodness transports along an isomorphism**, at arbitrary universes of the two sites. -/
-theorem isGoodToposBaseChange_of_iso {A : DifferentialGradedAlgebra.{w, w} (toRingCat Y.J Y.O)}
+theorem isGoodToposBaseChange_of_iso {A : DifferentialGradedAlgebra.{w, w} (CategoryTheory.Sheaf.toRingCat Y.J Y.O)}
     {P P' : DifferentialGradedModule.{w, w, w} A} (e : P ≅ P')
     (h : IsGoodToposBaseChange.{w, v₁, u₁} P) : IsGoodToposBaseChange.{w, v₁, u₁} P' := by
   refine ⟨RelativeTensor.IsGradedFlat.of_iso
@@ -551,3 +553,4 @@ end Good
 end SheafOfModules
 
 end
+end Stacks

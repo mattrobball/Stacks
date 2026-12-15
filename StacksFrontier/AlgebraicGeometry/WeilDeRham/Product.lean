@@ -36,12 +36,12 @@ section ProdMap
 variable {X Y X' : (SmoothProjectiveScheme k).FullSubcategory}
 
 /-- `𝟙 × 𝟙 = 𝟙`. -/
-theorem prodMap_id : prodMap (𝟙 X) (𝟙 Y) = 𝟙 (prod X Y) :=
+theorem prodMap_id : prodMap (𝟙 X) (𝟙 Y) = 𝟙 (SmoothProjectiveScheme.prod X Y) :=
   prod_hom_ext (by simp) (by simp)
 
 /-- `Δ_X ≫ (f × f) = f ≫ Δ_{X'}`. -/
 @[reassoc (attr := simp)]
-theorem diag_prodMap (f : X ⟶ X') : diag X ≫ prodMap f f = f ≫ diag X' :=
+theorem diag_prodMap (f : X ⟶ X') : SmoothProjectiveScheme.diag X ≫ prodMap f f = f ≫ SmoothProjectiveScheme.diag X' :=
   prod_hom_ext (by simp) (by simp)
 
 end ProdMap
@@ -57,9 +57,9 @@ with the maps `p × p : P × P ⟶ X × X` and `q × q : P × P ⟶ Y × Y` indu
 fibre product of `X ×_k X` and `Y ×_k Y` over `Spec(k)`. -/
 theorem isPullback_prodMap_fst_snd :
     IsPullback ((toScheme k).map (prodMap (fst X Y) (fst X Y)))
-      ((toScheme k).map (prodMap (snd X Y) (snd X Y))) (prod X X).obj.hom
-      (prod Y Y).obj.hom := by
-  set P := prod X Y
+      ((toScheme k).map (prodMap (snd X Y) (snd X Y))) (SmoothProjectiveScheme.prod X X).obj.hom
+      (SmoothProjectiveScheme.prod Y Y).obj.hom := by
+  set P := SmoothProjectiveScheme.prod X Y
   have hP := isPullback_fst_snd X Y
   have hPP := isPullback_fst_snd P P
   have hXX := isPullback_fst_snd X X

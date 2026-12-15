@@ -53,6 +53,7 @@ cokernel of the abelian structure rather than a second model of it.
 
 @[expose] public section
 
+namespace Stacks
 open CategoryTheory
 
 universe u
@@ -486,3 +487,4 @@ theorem exists_associatedTriangle_iso_mappingConeTriangle (f : K ⟶ L) :
     exact Category.id_comp _
 
 end DifferentialGradedModule
+end Stacks

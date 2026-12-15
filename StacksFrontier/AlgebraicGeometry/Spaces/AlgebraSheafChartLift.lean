@@ -22,15 +22,17 @@ universal property.
 * [Stacks Project, Tag 03DX](https://stacks.math.columbia.edu/tag/03DX)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory Opposite TensorProduct
+open _root_.CategoryTheory Opposite _root_.TensorProduct
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
   {F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} {hF : IsAlgebraicSpace B S hS F}
 
 namespace AlgebraSheaf
@@ -46,8 +48,8 @@ variable {A}
 /-- **A ring map out of the sections over an affine chart is determined by its values on the
 regular functions and on the restricted sections over a larger affine chart.** -/
 theorem ringHom_ext_chart (hA : A.IsQuasicoherent) {U V : SmallEtale B S hS F}
-    (hU : IsAffine ((SmallEtale.toOver B S hS F ⋙ BigFppfOver.toScheme B S hS).obj U))
-    (hV : IsAffine ((SmallEtale.toOver B S hS F ⋙ BigFppfOver.toScheme B S hS).obj V))
+    (hU : AlgebraicGeometry.IsAffine ((SmallEtale.toOver B S hS F ⋙ BigFppfOver.toScheme B S hS).obj U))
+    (hV : AlgebraicGeometry.IsAffine ((SmallEtale.toOver B S hS F ⋙ BigFppfOver.toScheme B S hS).obj V))
     (κ : U ⟶ V) {G : Type u} [CommRing G] {ψ ψ' : A.right.obj.obj (op U) →+* G}
     (h₁ : ∀ b, ψ (A.algebraMap (op U) b) = ψ' (A.algebraMap (op U) b))
     (h₂ : ∀ a, ψ (A.right.obj.map κ.op a) = ψ' (A.right.obj.map κ.op a)) : ψ = ψ' := by
@@ -67,8 +69,8 @@ theorem ringHom_ext_chart (hA : A.IsQuasicoherent) {U V : SmallEtale B S hS F}
 regular functions on `U` and a ring map `g` out of the sections over a larger affine chart `V`,
 agreeing on `𝒪(V)`, extend to a ring map out of `𝒜(U) = 𝒪(U) ⊗_{𝒪(V)} 𝒜(V)`. -/
 theorem exists_chartLift (hA : A.IsQuasicoherent) {U V : SmallEtale B S hS F}
-    (hU : IsAffine ((SmallEtale.toOver B S hS F ⋙ BigFppfOver.toScheme B S hS).obj U))
-    (hV : IsAffine ((SmallEtale.toOver B S hS F ⋙ BigFppfOver.toScheme B S hS).obj V))
+    (hU : AlgebraicGeometry.IsAffine ((SmallEtale.toOver B S hS F ⋙ BigFppfOver.toScheme B S hS).obj U))
+    (hV : AlgebraicGeometry.IsAffine ((SmallEtale.toOver B S hS F ⋙ BigFppfOver.toScheme B S hS).obj V))
     (κ : U ⟶ V) {G : Type u} [CommRing G]
     (f : (structureSheaf B S hS F hF).obj.obj (op U) →+* G) (g : A.right.obj.obj (op V) →+* G)
     (h : ∀ r, f (chartRestrict (hF := hF) κ r) = g (A.algebraMap (op V) r)) :
@@ -160,3 +162,4 @@ end AlgebraSheaf
 end AlgebraicGeometry.Space
 
 end
+end Stacks

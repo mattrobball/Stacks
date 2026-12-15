@@ -52,9 +52,10 @@ inverse image is exact.
 * [Stacks Project, Tag 0DHA](https://stacks.math.columbia.edu/tag/0DHA)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 open scoped Simplicial
 
 universe u
@@ -117,7 +118,7 @@ def rightDerivedIsoOfDerivedIso (F : 𝒜)
   (Stacks.DerivedIndexing.rightDerivedIso (Sheaf.Γ S.totalTopology Ab.{u}) n).app (G.obj F) ≪≫
     (DerivedCategory.Plus.homologyFunctor Ab.{u} (n : ℤ)).mapIso
       ((Sheaf.Γ S.totalTopology Ab.{u}).rightDerivedFunctorPlus.mapIso
-          (G.rightDerivedFunctorPlusObjSingleIso F).symm ≪≫
+          ((Functor.rightDerivedFunctorPlusObjSingleIso G F)).symm ≪≫
         (asIso (φ.app ((DerivedCategory.Plus.singleFunctor 𝒜 0).obj F))).symm) ≪≫
     ((Stacks.DerivedIndexing.rightDerivedIso Γ n).app F).symm
 
@@ -138,3 +139,4 @@ end Descent
 end CategoryTheory.SimplicialSiteSituation
 
 end
+end Stacks

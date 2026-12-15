@@ -30,17 +30,18 @@ reduces the tangent spaces of a scheme to those of its affine opens).
   functors.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open AlgebraicGeometry CategoryTheory
+open _root_.AlgebraicGeometry _root_.CategoryTheory
 
 namespace Deformation.Artin
 
 universe u
 
-variable (A : Type u) [CommRing A] {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable (A : Type u) [CommRing A] {B : AlgebraicGeometry.BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
   (toS : Spec (.of A) ⟶ S) (hA : B.Contains (Spec (.of A)))
-  {X₁ X₀ : BigFppfOver B S hS} (g : X₁ ⟶ X₀) {x : Over X₁}
+  {X₁ X₀ : AlgebraicGeometry.BigFppfOver B S hS} (g : X₁ ⟶ X₀) {x : Over X₁}
   (hx : (Over.forget X₁).obj x = algebraOver A B S hS toS hA)
 
 /-- Composition with `g` commutes with forgetting to the site. -/
@@ -63,11 +64,11 @@ variable {g}
 
 /-- **Along a formally étale morphism of schemes, composition is bijective on lift classes.** -/
 public theorem bijective_liftClassOfOneMorphism_overMap
-    (hg : AlgebraicGeometry.FormallyEtale ((BigFppfOver.toScheme B S hS).map g))
+    (hg : AlgebraicGeometry.FormallyEtale ((AlgebraicGeometry.BigFppfOver.toScheme B S hS).map g))
     (M : SiteModule A B) :
     Function.Bijective (liftClassOfOneMorphism A B S hS toS hA (Over.forget X₁) (Over.forget X₀)
       (Over.map g) (overMap_comp_forget g) x hx M) := by
-  set T := BigFppfOver.toScheme B S hS
+  set T := AlgebraicGeometry.BigFppfOver.toScheme B S hS
   set aa := squareZeroArrow A B S hS toS hA M
   have hthk := isFirstOrderThickening_squareZeroArrow A toS hA M (hS := hS)
   have : IsAffine (T.obj (algebraOver A B S hS toS hA)) :=
@@ -130,7 +131,7 @@ public theorem bijective_liftClassOfOneMorphism_overMap
 /-- **Along a formally étale morphism of schemes the tangent map is bijective**, for any tangent
 functors of `x` and of its image. -/
 public theorem bijective_tangentMapOfOneMorphism_overMap
-    (hg : AlgebraicGeometry.FormallyEtale ((BigFppfOver.toScheme B S hS).map g))
+    (hg : AlgebraicGeometry.FormallyEtale ((AlgebraicGeometry.BigFppfOver.toScheme B S hS).map g))
     (F : TangentFunctorData A B S hS toS hA (Over.forget X₁) x hx)
     (F' : TangentFunctorData A B S hS toS hA (Over.forget X₀) ((Over.map g).obj x)
       (oneMorphism_obj_eq A B S hS toS hA _ _ (Over.map g) (overMap_comp_forget g) x hx))
@@ -152,3 +153,4 @@ public theorem bijective_tangentMapOfOneMorphism_overMap
 end Deformation.Artin
 
 end
+end Stacks

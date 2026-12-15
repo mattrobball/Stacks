@@ -71,15 +71,17 @@ is built, and Tag 04M0 is registered at the comparison equivalence; this is an i
 * [Stacks Project, Tag 04TT](https://stacks.math.columbia.edu/tag/04TT)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory Opposite
+open _root_.CategoryTheory Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     (X : AlgebraicSpaces B S hS)
 
 /-- **The component on a section of the slice morphism of a restricted section of the internal
@@ -138,3 +140,4 @@ theorem smallEtaleInternalHomChartHomEquiv_map_val_eq_homRestr
 end AlgebraicGeometry.Space
 
 end
+end Stacks

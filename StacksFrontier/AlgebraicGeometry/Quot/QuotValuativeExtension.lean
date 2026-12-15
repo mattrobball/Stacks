@@ -46,18 +46,20 @@ by a finite `A`-module `M` and `Q'` by a quotient of `M_K`, the image of `φ` is
 * [Stacks Project, Tag 07U8](https://stacks.math.columbia.edu/tag/07U8)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsLocallyBijective
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 namespace QuotSituation
 
@@ -65,7 +67,7 @@ variable (D : QuotSituation B S hS) {T' T : SchemesOver D.Y} (h : T' ⟶ T)
 
 /-- The base change `F_T` of a quasi-coherent module is quasi-coherent. -/
 theorem isQuasicoherentOnSite_baseChangeModule (T : SchemesOver D.Y) :
-    (D.baseChangeModule T).IsQuasicoherentOnSite :=
+    (SheafOfModules.IsQuasicoherentOnSite (D.baseChangeModule T)) :=
   isQuasicoherentOnSite_modulePullback_of_isQuasicoherentOnSite B S hS (D.sourceProjection T)
     D.F D.quasicoherent
 
@@ -85,33 +87,33 @@ abbrev baseChangeModuleComparison :
 the kernel of the adjoint transpose `F_T ⟶ j_*(F_{T'}/K')` of the projection
 `j^*F_T ≅ F_{T'} ⟶ F_{T'}/K'`. -/
 def extensionKernel (K : Subobject (D.baseChangeModule T')) : Subobject (D.baseChangeModule T) :=
-  (modulePullbackAdjunction B S hS (D.relativeMap h)).extensionKernel
-    (D.baseChangeModuleComparison h) K
+  (CategoryTheory.Adjunction.extensionKernel (modulePullbackAdjunction B S hS (D.relativeMap h))
+    (D.baseChangeModuleComparison h) K)
 
 /-- The adjoint transpose `F_T ⟶ j_*(F_{T'}/K')` whose image is the extended quotient. -/
 abbrev extensionMap (K : Subobject (D.baseChangeModule T')) :
     D.baseChangeModule T ⟶
       (modulePushforward B S hS (D.relativeMap h)).obj (D.quotientModule T' K) :=
-  (modulePullbackAdjunction B S hS (D.relativeMap h)).extensionMap
-    (D.baseChangeModuleComparison h) K
+  (CategoryTheory.Adjunction.extensionMap (modulePullbackAdjunction B S hS (D.relativeMap h))
+    (D.baseChangeModuleComparison h) K)
 
 /-- The extended quotient is the image of the adjoint transpose. -/
 def extensionQuotientIso (K : Subobject (D.baseChangeModule T')) :
     D.quotientModule T (D.extensionKernel h K) ≅ image (D.extensionMap h K) :=
-  (modulePullbackAdjunction B S hS (D.relativeMap h)).extensionQuotientIso
-    (D.baseChangeModuleComparison h) K
+  (CategoryTheory.Adjunction.extensionQuotientIso (modulePullbackAdjunction B S hS (D.relativeMap h))
+    (D.baseChangeModuleComparison h) K)
 
 /-- The embedding of the extended quotient into `j_*(F_{T'}/K')`. -/
 abbrev extensionQuotientι (K : Subobject (D.baseChangeModule T')) :
     D.quotientModule T (D.extensionKernel h K) ⟶
       (modulePushforward B S hS (D.relativeMap h)).obj (D.quotientModule T' K) :=
-  (modulePullbackAdjunction B S hS (D.relativeMap h)).extensionQuotientι
-    (D.baseChangeModuleComparison h) K
+  (CategoryTheory.Adjunction.extensionQuotientι (modulePullbackAdjunction B S hS (D.relativeMap h))
+    (D.baseChangeModuleComparison h) K)
 
 /-- The embedding of the extended quotient into `j_*(F_{T'}/K')` is a monomorphism. -/
 instance mono_extensionQuotientι (K : Subobject (D.baseChangeModule T')) :
     Mono (D.extensionQuotientι h K) :=
-  Adjunction.mono_extensionQuotientι _ _ _
+  CategoryTheory.Adjunction.mono_extensionQuotientι _ _ _
 
 /-- **The extended quotient pulls back to the given one.**  If the inverse image along
 `j : X_{T'} ⟶ X_T` preserves monomorphisms and the counit `j^*j_*Q' ⟶ Q'` is invertible at the
@@ -122,16 +124,16 @@ theorem quotientPullback_extensionKernel
     [IsIso ((modulePullbackAdjunction B S hS (D.relativeMap h)).counit.app
       (D.quotientModule T' K))] :
     D.quotientPullback h (D.extensionKernel h K) = K :=
-  (modulePullbackAdjunction B S hS (D.relativeMap h)).kernelSubobject_extensionKernel
-    (D.baseChangeModuleComparison h) K
+  (CategoryTheory.Adjunction.kernelSubobject_extensionKernel (modulePullbackAdjunction B S hS (D.relativeMap h))
+    (D.baseChangeModuleComparison h) K)
 
 /-- **The extended quotient is quasi-coherent** as soon as the direct image of the given
 quotient is: it is the image of a morphism between quasi-coherent modules. -/
 theorem isQuasicoherentOnSite_quotientModule_extensionKernel
     (K : Subobject (D.baseChangeModule T'))
-    (hK : ((modulePushforward B S hS (D.relativeMap h)).obj
-      (D.quotientModule T' K)).IsQuasicoherentOnSite) :
-    (D.quotientModule T (D.extensionKernel h K)).IsQuasicoherentOnSite :=
+    (hK : (SheafOfModules.IsQuasicoherentOnSite ((modulePushforward B S hS (D.relativeMap h)).obj
+      (D.quotientModule T' K)))) :
+    (SheafOfModules.IsQuasicoherentOnSite (D.quotientModule T (D.extensionKernel h K))) :=
   SheafOfModules.IsQuasicoherentOnSite.of_iso (D.extensionQuotientIso h K).symm
     (isQuasicoherentOnSite_image_unconditional B S hS _ _ (D.extensionMap h K)
       (D.isQuasicoherentOnSite_baseChangeModule T) hK)
@@ -148,3 +150,4 @@ end QuotSituation
 end AlgebraicGeometry.Space
 
 end
+end Stacks

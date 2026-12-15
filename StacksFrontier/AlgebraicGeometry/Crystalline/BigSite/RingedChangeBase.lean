@@ -47,9 +47,10 @@ and the bottom arrow is `AlgebraicGeometry.zariskiOverRingedMorphism` along `S �
 * [Stacks Project, Tag 07MG](https://stacks.math.columbia.edu/tag/07MG)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits AlgebraicGeometry
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.AlgebraicGeometry
 open Stacks.Sheaves.ToposPushforward Stacks.Sheaves.ToposPullback
 
 universe u
@@ -77,11 +78,11 @@ variable (S S' : GlobalCrystallineSituation.{u}) (f : S.S ⟶ S'.S) (g : S.X ⟶
 of `Crystalline.GlobalCrystallineSituation.changeBaseZariskiSquare` under the two adjunctions. -/
 noncomputable def changeBaseZariskiSquareInverseImage :
     ((zariskiComparison S').comp (changeBaseMorphism S S' f g h)).inverseImage ≅
-      ((zariskiOverMorphism g).comp (zariskiComparison S)).inverseImage :=
+      ((AlgebraicGeometry.zariskiOverMorphism g).comp (zariskiComparison S)).inverseImage :=
   Adjunction.leftAdjointUniq
     (((zariskiComparison S').comp (changeBaseMorphism S S' f g h)).adj.ofNatIsoRight
       (changeBaseZariskiSquare S S' f g h).symm)
-    ((zariskiOverMorphism g).comp (zariskiComparison S)).adj
+    ((AlgebraicGeometry.zariskiOverMorphism g).comp (zariskiComparison S)).adj
 
 /-- **The inverse image along `f_CRIS` of the structure sheaf of `(Y/S')_CRIS` is the structure
 sheaf of `(X/S)_CRIS`.**  Both are the inverse image of `T ↦ Γ(T, 𝒪_T)` along a route from
@@ -92,13 +93,13 @@ noncomputable def changeBaseStructureInverseImageIso :
         (crystallineZariskiRingedTopos S').O ≅
       (crystallineZariskiRingedTopos S).O :=
   (inverseImageCommRingComp (zariskiComparison S') (changeBaseMorphism S S' f g h)).app
-      (zariskiOverStructureSheaf S'.X) ≪≫
+      (AlgebraicGeometry.zariskiOverStructureSheaf S'.X) ≪≫
     pullbackCommRingSheafCongr (topology S) (changeBaseZariskiSquareInverseImage S S' f g h)
-      (zariskiOverStructureSheaf S'.X) ≪≫
-    ((inverseImageCommRingComp (zariskiOverMorphism g) (zariskiComparison S)).app
-      (zariskiOverStructureSheaf S'.X)).symm ≪≫
+      (AlgebraicGeometry.zariskiOverStructureSheaf S'.X) ≪≫
+    ((inverseImageCommRingComp (AlgebraicGeometry.zariskiOverMorphism g) (zariskiComparison S)).app
+      (AlgebraicGeometry.zariskiOverStructureSheaf S'.X)).symm ≪≫
     (inverseImageCommRingFunctor (zariskiComparison S)).mapIso
-      (zariskiOverStructureInverseImageIso g)
+      (AlgebraicGeometry.zariskiOverStructureInverseImageIso g)
 
 /-- **Stacks Project, Tag 07MG.**  The morphism of crystalline topoi
 `f_CRIS : (X/S)_CRIS ⟶ (Y/S')_CRIS` of [Stacks, Tag 07IC] as a morphism of ringed topoi -- the
@@ -106,8 +107,8 @@ top arrow of the square.  Its structure map is invertible, being the identificat
 routes to the big Zariski topos of `Y`. -/
 @[stacks 07MG "the top arrow of the square, as a morphism of ringed topoi"]
 noncomputable def changeBaseRingedMorphism :
-    RingedToposHom (crystallineZariskiRingedTopos S) (crystallineZariskiRingedTopos S') :=
-  RingedToposHom.ofInverseImageIso (X := crystallineZariskiRingedTopos S)
+    AlgebraicGeometry.RingedToposHom (crystallineZariskiRingedTopos S) (crystallineZariskiRingedTopos S') :=
+  AlgebraicGeometry.RingedToposHom.ofInverseImageIso (X := crystallineZariskiRingedTopos S)
     (Y := crystallineZariskiRingedTopos S') (changeBaseMorphism S S' f g h)
     (changeBaseStructureInverseImageIso S S' f g h)
 
@@ -118,7 +119,7 @@ theorem changeBaseRingedMorphism_toToposHom :
 /-- **The structure map of the ringed `f_CRIS` is invertible.** -/
 theorem isIso_changeBaseRingedMorphism_fSharpInverseImage :
     IsIso (changeBaseRingedMorphism S S' f g h).fSharpInverseImage :=
-  RingedToposHom.isIso_fSharpInverseImage_ofInverseImageIso
+  AlgebraicGeometry.RingedToposHom.isIso_fSharpInverseImage_ofInverseImageIso
     (X := crystallineZariskiRingedTopos S) (Y := crystallineZariskiRingedTopos S')
     (changeBaseMorphism S S' f g h) (changeBaseStructureInverseImageIso S S' f g h)
 
@@ -126,7 +127,7 @@ theorem isIso_changeBaseRingedMorphism_fSharpInverseImage :
 theorem changeBaseRingedMorphism_fSharpInverseImage :
     (changeBaseRingedMorphism S S' f g h).fSharpInverseImage =
       (changeBaseStructureInverseImageIso S S' f g h).hom :=
-  RingedToposHom.ofInverseImageIso_fSharpInverseImage
+  AlgebraicGeometry.RingedToposHom.ofInverseImageIso_fSharpInverseImage
     (X := crystallineZariskiRingedTopos S) (Y := crystallineZariskiRingedTopos S')
     (changeBaseMorphism S S' f g h) (changeBaseStructureInverseImageIso S S' f g h)
 
@@ -134,24 +135,24 @@ theorem changeBaseRingedMorphism_fSharpInverseImage :
 theorem changeBaseStructureInverseImageIso_hom :
     (changeBaseStructureInverseImageIso S S' f g h).hom =
       (inverseImageCommRingComp (zariskiComparison S')
-            (changeBaseMorphism S S' f g h)).hom.app (zariskiOverStructureSheaf S'.X) ≫
+            (changeBaseMorphism S S' f g h)).hom.app (AlgebraicGeometry.zariskiOverStructureSheaf S'.X) ≫
         (pullbackCommRingSheafCongr (topology S)
             (changeBaseZariskiSquareInverseImage S S' f g h)
-            (zariskiOverStructureSheaf S'.X)).hom ≫
-          (inverseImageCommRingComp (zariskiOverMorphism g) (zariskiComparison S)).inv.app
-              (zariskiOverStructureSheaf S'.X) ≫
+            (AlgebraicGeometry.zariskiOverStructureSheaf S'.X)).hom ≫
+          (inverseImageCommRingComp (AlgebraicGeometry.zariskiOverMorphism g) (zariskiComparison S)).inv.app
+              (AlgebraicGeometry.zariskiOverStructureSheaf S'.X) ≫
             (inverseImageCommRingFunctor (zariskiComparison S)).map
-              (zariskiOverStructureInverseImageIso g).hom :=
+              (AlgebraicGeometry.zariskiOverStructureInverseImageIso g).hom :=
   rfl
 
 /-- **The square of `f_CRIS` and the crystalline-to-Zariski comparisons, at the spelling of its
 type carried by the two composites of morphisms of ringed topoi.** -/
 noncomputable def changeBaseZariskiSquareRingedPushforward :
-    (RingedToposHom.comp (X := crystallineZariskiRingedTopos S)
-      (Y := zariskiOverRingedTopos S.X) (Z := zariskiOverRingedTopos S'.X)
-      (zariskiOverRingedMorphism g) (zariskiComparisonRinged S)).toToposHom.pushforward ≅
-    (RingedToposHom.comp (X := crystallineZariskiRingedTopos S)
-      (Y := crystallineZariskiRingedTopos S') (Z := zariskiOverRingedTopos S'.X)
+    (AlgebraicGeometry.RingedToposHom.comp (X := crystallineZariskiRingedTopos S)
+      (Y := AlgebraicGeometry.zariskiOverRingedTopos S.X) (Z := AlgebraicGeometry.zariskiOverRingedTopos S'.X)
+      (AlgebraicGeometry.zariskiOverRingedMorphism g) (zariskiComparisonRinged S)).toToposHom.pushforward ≅
+    (AlgebraicGeometry.RingedToposHom.comp (X := crystallineZariskiRingedTopos S)
+      (Y := crystallineZariskiRingedTopos S') (Z := AlgebraicGeometry.zariskiOverRingedTopos S'.X)
       (zariskiComparisonRinged S')
       (changeBaseRingedMorphism S S' f g h)).toToposHom.pushforward :=
   changeBaseZariskiSquare S S' f g h
@@ -161,14 +162,14 @@ arrow along `X ⟶ Y` commutes as a square of ringed topoi**: `U_{Y/S'} ∘ f_CR
 `f_big ∘ U_{X/S}` are 2-isomorphic as morphisms of ringed topoi, the underlying 2-isomorphism of
 topoi being `Crystalline.GlobalCrystallineSituation.changeBaseZariskiSquare`. -/
 noncomputable def changeBaseZariskiSquareRinged :
-    RingedToposHom.TwoIso.{u, u + 1, u + 1, u, u + 1, u + 1}
-      (RingedToposHom.comp (X := crystallineZariskiRingedTopos S)
-        (Y := zariskiOverRingedTopos S.X) (Z := zariskiOverRingedTopos S'.X)
-        (zariskiOverRingedMorphism g) (zariskiComparisonRinged S))
-      (RingedToposHom.comp (X := crystallineZariskiRingedTopos S)
-        (Y := crystallineZariskiRingedTopos S') (Z := zariskiOverRingedTopos S'.X)
+    AlgebraicGeometry.RingedToposHom.TwoIso.{u, u + 1, u + 1, u, u + 1, u + 1}
+      (AlgebraicGeometry.RingedToposHom.comp (X := crystallineZariskiRingedTopos S)
+        (Y := AlgebraicGeometry.zariskiOverRingedTopos S.X) (Z := AlgebraicGeometry.zariskiOverRingedTopos S'.X)
+        (AlgebraicGeometry.zariskiOverRingedMorphism g) (zariskiComparisonRinged S))
+      (AlgebraicGeometry.RingedToposHom.comp (X := crystallineZariskiRingedTopos S)
+        (Y := crystallineZariskiRingedTopos S') (Z := AlgebraicGeometry.zariskiOverRingedTopos S'.X)
         (zariskiComparisonRinged S') (changeBaseRingedMorphism S S' f g h)) :=
-  RingedToposHom.TwoIso.ofPushforwardIsoCommRing.{u, u + 1, u + 1, u, u + 1, u + 1}
+  AlgebraicGeometry.RingedToposHom.TwoIso.ofPushforwardIsoCommRing.{u, u + 1, u + 1, u, u + 1, u + 1}
     (changeBaseZariskiSquareRingedPushforward S S' f g h) (by
       have h1 : (inverseImageCommRingFunctor (changeBaseMorphism S S' f g h)).map
           (zariskiComparisonRinged S').fSharpInverseImage =
@@ -177,40 +178,40 @@ noncomputable def changeBaseZariskiSquareRinged :
         (congrArg (inverseImageCommRingFunctor (changeBaseMorphism S S' f g h)).map
           (zariskiComparisonRinged_fSharpInverseImage S')).trans
           (CategoryTheory.Functor.map_id _ _)
-      have hf : (RingedToposHom.comp (X := crystallineZariskiRingedTopos S)
-            (Y := zariskiOverRingedTopos S.X) (Z := zariskiOverRingedTopos S'.X)
-            (zariskiOverRingedMorphism g) (zariskiComparisonRinged S)).fSharpInverseImage =
-          (inverseImageCommRingComp (zariskiOverMorphism g) (zariskiComparison S)).inv.app
-              (zariskiOverStructureSheaf S'.X) ≫
+      have hf : (AlgebraicGeometry.RingedToposHom.comp (X := crystallineZariskiRingedTopos S)
+            (Y := AlgebraicGeometry.zariskiOverRingedTopos S.X) (Z := AlgebraicGeometry.zariskiOverRingedTopos S'.X)
+            (AlgebraicGeometry.zariskiOverRingedMorphism g) (zariskiComparisonRinged S)).fSharpInverseImage =
+          (inverseImageCommRingComp (AlgebraicGeometry.zariskiOverMorphism g) (zariskiComparison S)).inv.app
+              (AlgebraicGeometry.zariskiOverStructureSheaf S'.X) ≫
             (inverseImageCommRingFunctor (zariskiComparison S)).map
-              (zariskiOverStructureInverseImageIso g).hom :=
-        (RingedToposHom.comp_fSharpInverseImage_eq
-            (zariskiOverRingedMorphism g) (zariskiComparisonRinged S)).trans
-          (congrArg (fun m ↦ (inverseImageCommRingComp (zariskiOverMorphism g)
-                (zariskiComparison S)).inv.app (zariskiOverStructureSheaf S'.X) ≫ m)
+              (AlgebraicGeometry.zariskiOverStructureInverseImageIso g).hom :=
+        (AlgebraicGeometry.RingedToposHom.comp_fSharpInverseImage_eq
+            (AlgebraicGeometry.zariskiOverRingedMorphism g) (zariskiComparisonRinged S)).trans
+          (congrArg (fun m ↦ (inverseImageCommRingComp (AlgebraicGeometry.zariskiOverMorphism g)
+                (zariskiComparison S)).inv.app (AlgebraicGeometry.zariskiOverStructureSheaf S'.X) ≫ m)
             (((congrArg (fun m ↦ (inverseImageCommRingFunctor (zariskiComparison S)).map m ≫
                     (zariskiComparisonRinged S).fSharpInverseImage)
-                  (zariskiOverRingedMorphism_fSharpInverseImage g)).trans
+                  (AlgebraicGeometry.zariskiOverRingedMorphism_fSharpInverseImage g)).trans
                 (congrArg (fun m ↦ (inverseImageCommRingFunctor (zariskiComparison S)).map
-                    (zariskiOverStructureInverseImageIso g).hom ≫ m)
+                    (AlgebraicGeometry.zariskiOverStructureInverseImageIso g).hom ≫ m)
                   (zariskiComparisonRinged_fSharpInverseImage S))).trans
               (Category.comp_id _)))
-      have hg : (RingedToposHom.comp (X := crystallineZariskiRingedTopos S)
-            (Y := crystallineZariskiRingedTopos S') (Z := zariskiOverRingedTopos S'.X)
+      have hg : (AlgebraicGeometry.RingedToposHom.comp (X := crystallineZariskiRingedTopos S)
+            (Y := crystallineZariskiRingedTopos S') (Z := AlgebraicGeometry.zariskiOverRingedTopos S'.X)
             (zariskiComparisonRinged S')
             (changeBaseRingedMorphism S S' f g h)).fSharpInverseImage =
           (pullbackCommRingSheafCongr (topology S)
               (changeBaseZariskiSquareInverseImage S S' f g h)
-              (zariskiOverStructureSheaf S'.X)).hom ≫
-            (inverseImageCommRingComp (zariskiOverMorphism g) (zariskiComparison S)).inv.app
-                (zariskiOverStructureSheaf S'.X) ≫
+              (AlgebraicGeometry.zariskiOverStructureSheaf S'.X)).hom ≫
+            (inverseImageCommRingComp (AlgebraicGeometry.zariskiOverMorphism g) (zariskiComparison S)).inv.app
+                (AlgebraicGeometry.zariskiOverStructureSheaf S'.X) ≫
               (inverseImageCommRingFunctor (zariskiComparison S)).map
-                (zariskiOverStructureInverseImageIso g).hom :=
-        (RingedToposHom.comp_fSharpInverseImage_eq
+                (AlgebraicGeometry.zariskiOverStructureInverseImageIso g).hom :=
+        (AlgebraicGeometry.RingedToposHom.comp_fSharpInverseImage_eq
             (zariskiComparisonRinged S') (changeBaseRingedMorphism S S' f g h)).trans
           ((congrArg (fun m ↦ (inverseImageCommRingComp (zariskiComparison S')
                   (changeBaseMorphism S S' f g h)).inv.app
-                (zariskiOverStructureSheaf S'.X) ≫ m)
+                (AlgebraicGeometry.zariskiOverStructureSheaf S'.X) ≫ m)
               (((congrArg (fun m ↦ (inverseImageCommRingFunctor
                       (changeBaseMorphism S S' f g h)).map
                         (zariskiComparisonRinged S').fSharpInverseImage ≫ m)
@@ -237,31 +238,32 @@ It is pasted out of the ringed square of
 triangles along `X ⟶ Y ⟶ S'` and `X ⟶ S ⟶ S'`, which have the same composite. -/
 @[stacks 07MG "the square of structure morphisms is a commutative diagram of ringed topoi"]
 noncomputable def changeBaseStructureSquareRinged :
-    RingedToposHom.TwoIso.{u, u + 1, u + 1, u, u + 1, u + 1}
-      (RingedToposHom.comp (X := crystallineZariskiRingedTopos S)
-        (Y := zariskiOverRingedTopos S.S.scheme) (Z := zariskiOverRingedTopos S'.S.scheme)
-        (zariskiOverRingedMorphism f.hom) (structureMorphismRinged S))
-      (RingedToposHom.comp (X := crystallineZariskiRingedTopos S)
-        (Y := crystallineZariskiRingedTopos S') (Z := zariskiOverRingedTopos S'.S.scheme)
+    AlgebraicGeometry.RingedToposHom.TwoIso.{u, u + 1, u + 1, u, u + 1, u + 1}
+      (AlgebraicGeometry.RingedToposHom.comp (X := crystallineZariskiRingedTopos S)
+        (Y := AlgebraicGeometry.zariskiOverRingedTopos S.S.scheme) (Z := AlgebraicGeometry.zariskiOverRingedTopos S'.S.scheme)
+        (AlgebraicGeometry.zariskiOverRingedMorphism f.hom) (structureMorphismRinged S))
+      (AlgebraicGeometry.RingedToposHom.comp (X := crystallineZariskiRingedTopos S)
+        (Y := crystallineZariskiRingedTopos S') (Z := AlgebraicGeometry.zariskiOverRingedTopos S'.S.scheme)
         (structureMorphismRinged S') (changeBaseRingedMorphism S S' f g h)) :=
   -- `f_big ∘ (b_S ∘ U_{X/S}) ≅ (f_big ∘ b_S) ∘ U_{X/S} ≅ (b_{S'} ∘ g_big) ∘ U_{X/S}`
-  ((RingedToposHom.TwoIso.associator (zariskiComparisonRinged S)
-        (zariskiOverRingedMorphism (sourceToBase S)) (zariskiOverRingedMorphism f.hom)).trans
-      (RingedToposHom.TwoIso.whiskerLeft.{u, u + 1, u + 1, u, u + 1, u + 1, u, u + 1, u + 1}
+  ((AlgebraicGeometry.RingedToposHom.TwoIso.associator (zariskiComparisonRinged S)
+        (AlgebraicGeometry.zariskiOverRingedMorphism (sourceToBase S)) (AlgebraicGeometry.zariskiOverRingedMorphism f.hom)).trans
+      (AlgebraicGeometry.RingedToposHom.TwoIso.whiskerLeft.{u, u + 1, u + 1, u, u + 1, u + 1, u, u + 1, u + 1}
         (zariskiComparisonRinged S)
-        (((zariskiOverRingedMorphismComp (sourceToBase S) f.hom).trans
-            (zariskiOverRingedMorphismCongr (comp_sourceToBase (h := h)).symm)).trans
-          (zariskiOverRingedMorphismComp g (sourceToBase S')).symm))).trans
+        (((AlgebraicGeometry.zariskiOverRingedMorphismComp (sourceToBase S) f.hom).trans
+            (AlgebraicGeometry.zariskiOverRingedMorphismCongr (comp_sourceToBase (h := h)).symm)).trans
+          (AlgebraicGeometry.zariskiOverRingedMorphismComp g (sourceToBase S')).symm))).trans
     -- `≅ b_{S'} ∘ (g_big ∘ U_{X/S}) ≅ b_{S'} ∘ (U_{Y/S'} ∘ f_CRIS) ≅ (b_{S'} ∘ U_{Y/S'}) ∘ f_CRIS`
-    (((RingedToposHom.TwoIso.associator (zariskiComparisonRinged S)
-          (zariskiOverRingedMorphism g) (zariskiOverRingedMorphism (sourceToBase S'))).symm.trans
-        (RingedToposHom.TwoIso.whiskerRight (changeBaseZariskiSquareRinged S S' f g h)
-          (zariskiOverRingedMorphism (sourceToBase S')))).trans
-      (RingedToposHom.TwoIso.associator (changeBaseRingedMorphism S S' f g h)
-        (zariskiComparisonRinged S') (zariskiOverRingedMorphism (sourceToBase S'))))
+    (((AlgebraicGeometry.RingedToposHom.TwoIso.associator (zariskiComparisonRinged S)
+          (AlgebraicGeometry.zariskiOverRingedMorphism g) (AlgebraicGeometry.zariskiOverRingedMorphism (sourceToBase S'))).symm.trans
+        (AlgebraicGeometry.RingedToposHom.TwoIso.whiskerRight (changeBaseZariskiSquareRinged S S' f g h)
+          (AlgebraicGeometry.zariskiOverRingedMorphism (sourceToBase S')))).trans
+      (AlgebraicGeometry.RingedToposHom.TwoIso.associator (changeBaseRingedMorphism S S' f g h)
+        (zariskiComparisonRinged S') (AlgebraicGeometry.zariskiOverRingedMorphism (sourceToBase S'))))
 
 end ChangeBase
 
 end Crystalline.GlobalCrystallineSituation
 
 end
+end Stacks

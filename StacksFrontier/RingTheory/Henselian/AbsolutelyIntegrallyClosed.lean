@@ -48,7 +48,8 @@ Mathlib's convention for statements about `IsLocalization.AtPrime`.
 
 @[expose] public section
 
-open Polynomial
+namespace Stacks
+open _root_.Polynomial
 
 /-- For an idempotent `e`, the linear polynomials `X - C e` and `X - C (1 - e)` are coprime. -/
 theorem IsIdempotentElem.isCoprime_X_sub_C {R : Type*} [CommRing R] {e : R}
@@ -96,7 +97,7 @@ theorem idemMap_surjective_of_lifting {A : Type*} [CommRing A] (I : Ideal A)
     have hCadd : C ebar + C (1 - ebar) = (1 : (A ⧸ I)[X]) := by
       rw [← C_add, show ebar + (1 - ebar) = 1 by ring, C_1]
     linear_combination (X : (A ⧸ I)[X]) * hCadd - hCmul
-  have hcop : IsCoprime g₀ h₀ := hebar.isCoprime_X_sub_C
+  have hcop : IsCoprime g₀ h₀ := (Stacks.IsIdempotentElem.isCoprime_X_sub_C hebar)
   obtain ⟨g, h, hgm, hhm, hgh, hgmap, hhmap⟩ := hp f hfmonic g₀ h₀ hg0m hh0m hfmap hcop
   have hlin : ∀ (p : A[X]) (c : A ⧸ I), p.Monic → p.map (Ideal.Quotient.mk I) = X - C c →
       ∃ a, p = X - C a := by
@@ -259,14 +260,14 @@ theorem exists_eval_eq_zero_and_prod_one_sub_dvd_eval {A : Type*} [CommRing A] (
       set e := u a with he_def
       have he : IsIdempotentElem e := hu_idem a (by simp)
       refine ⟨e * a + (1 - e) * z', ?_, ?_⟩
-      · rw [he.eval_mul_add_one_sub_mul a z' f, hf_root a (by simp), hz'f]; ring
+      · rw [(Stacks.IsIdempotentElem.eval_mul_add_one_sub_mul he a z' f), hf_root a (by simp), hz'f]; ring
       · have hmk : Ideal.Quotient.mk I (e * a + (1 - e) * z')
             = (Ideal.Quotient.mk I e) * (Ideal.Quotient.mk I a)
               + (1 - Ideal.Quotient.mk I e) * (Ideal.Quotient.mk I z') := by
           rw [map_add, map_mul, map_mul, map_sub, map_one]
         rw [hmk]
         have hei : IsIdempotentElem (Ideal.Quotient.mk I e) := he.map (Ideal.Quotient.mk I)
-        rw [hei.eval_mul_add_one_sub_mul (Ideal.Quotient.mk I a) (Ideal.Quotient.mk I z') g₀]
+        rw [(Stacks.IsIdempotentElem.eval_mul_add_one_sub_mul hei (Ideal.Quotient.mk I a) (Ideal.Quotient.mk I z') g₀)]
         have hk := hu_kill a (by simp)
         rw [he_def] at *
         rw [hk, hz'g]
@@ -383,8 +384,8 @@ theorem lifting_property_of_surjective_idemMap {A : Type*} [CommRing A]
     · have hdeg : 0 < g₀.natDegree := by rwa [← hn]
       obtain ⟨a, hfa, hroot⟩ :=
         hA.exists_isRoot_and_isRoot_map I hsurj f hf g₀ h₀ hg₀ hh₀ hmap hcop hdeg
-      obtain ⟨f', hf', hfeq⟩ := hf.exists_eq_X_sub_C_mul_of_isRoot hfa
-      obtain ⟨g₀', hg₀', hg₀eq⟩ := hg₀.exists_eq_X_sub_C_mul_of_isRoot hroot
+      obtain ⟨f', hf', hfeq⟩ := (Polynomial.Monic.exists_eq_X_sub_C_mul_of_isRoot hf hfa)
+      obtain ⟨g₀', hg₀', hg₀eq⟩ := (Polynomial.Monic.exists_eq_X_sub_C_mul_of_isRoot hg₀ hroot)
       have hcancel : f'.map (Ideal.Quotient.mk I) = g₀' * h₀ := by
         have hreg : IsRegular (X - C (Ideal.Quotient.mk I a) : (A ⧸ I)[X]) :=
           (monic_X_sub_C _).isRegular
@@ -456,3 +457,4 @@ theorem IsAbsolutelyIntegrallyClosed.isStrictlyHenselian_atPrime
       (isAbsolutelyIntegrallyClosed_iff_exists_root _).mp
         (isAbsolutelyIntegrallyClosed_quotient B (IsLocalRing.maximalIdeal B) hB) f hf
         hirr.natDegree_pos
+end Stacks

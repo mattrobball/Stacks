@@ -42,15 +42,17 @@ as used in the proof of (4) `⇒` (3) of Stacks 0BHY.
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits TopologicalSpace
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.TopologicalSpace
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] pointTopology
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-- Pullbacks of presheaves on the big fppf site over `S` (instance search times out without
 this shortcut). -/
@@ -105,7 +107,7 @@ blowups over `Y` in the sense of Stacks 0BHX, `A` is normal and locally Noetheri
 isomorphism over `X ∖ {x₁, …, xₙ}`. -/
 def IsGoodStage {A : AlgebraicSpaces B S hS} (g : A ⟶ D.space) : Prop :=
   NormalizedBlowUpChain B S hS Y A (g ≫ ν) ∧ Space.IsNormal B S hS A.obj ∧
-    HasEtaleLocalProperty B S hS A.obj (fun T : Scheme.{u} => IsLocallyNoetherian T) ∧
+    HasEtaleLocalProperty B S hS A.obj (fun T : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsLocallyNoetherian T) ∧
       IsIso (pullback.snd g.hom D.openAwayFromPoints.ι)
 
 variable [HasSheafify (BigFppfOver.topology B S hS) (Type u)]
@@ -117,7 +119,7 @@ points over `uᵢ` ending in `Z` lifts to a good stage `g : A ⟶ X` whose base 
 neighbourhood is `Z` and whose base change to every étale `P ⟶ X` missing `xᵢ` is that of
 `g₀`. -/
 theorem exists_lift_reflTransGen (hν : IsProper B S hS ν.hom)
-    (hX : HasEtaleLocalProperty B S hS D.space.obj (fun T : Scheme.{u} => IsLocallyNoetherian T))
+    (hX : HasEtaleLocalProperty B S hS D.space.obj (fun T : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsLocallyNoetherian T))
     (i : Fin n) {U : (D.neighborhoodScheme i).Opens}
     (hU : ∀ y, y ∉ U → y = (D.neighborhood i).point)
     {A₀ : AlgebraicSpaces B S hS} {g₀ : A₀ ⟶ D.space} (hgood : D.IsGoodStage ν g₀)
@@ -130,7 +132,7 @@ theorem exists_lift_reflTransGen (hν : IsProper B S hS ν.hom)
         ∀ {P : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}, IsAlgebraicSpace B S hS P →
           ∀ (c : P ⟶ D.space.obj), IsEtale B S hS c →
             (∀ p, pointsMap B S hS P c p ≠ D.point i) →
-            ∃ e : pullback g.hom c ≅ pullback g₀.hom c,
+            ∃ e : Limits.pullback g.hom c ≅ Limits.pullback g₀.hom c,
               e.hom ≫ pullback.snd g₀.hom c = pullback.snd g.hom c := by
   induction hchain with
   | refl =>
@@ -143,7 +145,7 @@ theorem exists_lift_reflTransGen (hν : IsProper B S hS ν.hom)
     have hpres : ∀ {P : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (hP : IsAlgebraicSpace B S hS P)
         (c : P ⟶ D.space.obj), IsEtale B S hS c →
           (∀ p, pointsMap B S hS P c p ≠ D.point i) →
-          ∃ e : pullback (g₁.hom ≫ g.hom) c ≅ pullback g₀.hom c,
+          ∃ e : Limits.pullback (g₁.hom ≫ g.hom) c ≅ Limits.pullback g₀.hom c,
             e.hom ≫ pullback.snd g₀.hom c = pullback.snd (g₁.hom ≫ g.hom) c := by
       intro P hP c hc hcx
       obtain ⟨e₁, he₁⟩ := hpres' hP c hc hcx
@@ -191,3 +193,4 @@ theorem exists_lift_reflTransGen (hν : IsProper B S hS ν.hom)
 end ClosedPointNeighborhoods
 
 end AlgebraicGeometry.Space
+end Stacks

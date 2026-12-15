@@ -59,13 +59,14 @@ section of an `𝒪_X`-module is a compatible family over the étale charts, whi
 * [Stacks Project, Tag 0133](https://stacks.math.columbia.edu/tag/0133)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasBinaryProducts
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsLocallyBijective
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite Simplicial ComplexShape
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite Simplicial _root_.ComplexShape _root_.Stacks.CategoryTheory.ComplexShape
 
 universe u
 
@@ -83,17 +84,18 @@ theorem hasProduct_fin_succ_of_hasBinaryProducts {D : Type*} [Category D] [HasBi
 end CategoryTheory.Limits
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] CategoryTheory.Limits.hasProduct_fin_succ_of_hasBinaryProducts
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
   (X : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u)
 
 /-- Being an affine chart is invariant under isomorphism of charts. -/
 theorem isAffineChart_of_iso {P Q : SmallEtale B S hS X} (e : P ≅ Q)
     (hQ : IsAffineChart B S hS X Q) : IsAffineChart B S hS X P := by
-  have : IsAffine ((SmallEtale.toOver B S hS X ⋙ BigFppfOver.toScheme B S hS).obj Q) := hQ
-  exact IsAffine.of_isIso ((SmallEtale.toOver B S hS X ⋙ BigFppfOver.toScheme B S hS).map e.hom)
+  have : AlgebraicGeometry.IsAffine ((SmallEtale.toOver B S hS X ⋙ BigFppfOver.toScheme B S hS).obj Q) := hQ
+  exact AlgebraicGeometry.IsAffine.of_isIso ((SmallEtale.toOver B S hS X ⋙ BigFppfOver.toScheme B S hS).map e.hom)
 
 /-- On an algebraic space with affine intersections, the product of two affine charts in the small
 étale site is an affine chart. -/
@@ -129,53 +131,53 @@ theorem isAffineChart_cechNerve (hX : HasAffineIntersections B S hS X) {V : Smal
 
 section Cech
 
-variable (A : Type u) [CommRing A] (B : BigFppfSite.{u}) (hA : B.Contains (Spec (.of A)))
-  (X : (BigFppfOver B (Spec (.of A)) hA)ᵒᵖ ⥤ Type u) (hX : IsAlgebraicSpace B (Spec (.of A)) hA X)
+variable (A : Type u) [CommRing A] (B : BigFppfSite.{u}) (hA : B.Contains (AlgebraicGeometry.Spec (.of A)))
+  (X : (BigFppfOver B (AlgebraicGeometry.Spec (.of A)) hA)ᵒᵖ ⥤ Type u) (hX : IsAlgebraicSpace B (AlgebraicGeometry.Spec (.of A)) hA X)
 
 /-- The category of `𝒪_X`-modules on an algebraic space over an affine scheme has enough
 injectives. -/
-local instance : EnoughInjectives (Modules.{u, u} B (Spec (.of A)) hA X hX) :=
-  enoughInjectives_modules B (Spec (.of A)) hA X hX
+local instance : EnoughInjectives (Modules.{u, u} B (AlgebraicGeometry.Spec (.of A)) hA X hX) :=
+  enoughInjectives_modules B (AlgebraicGeometry.Spec (.of A)) hA X hX
 
 /-- Sheafification of abelian sheaves on the small étale site of an algebraic space over an affine
 scheme. -/
 local instance hasSheafify_smallEtaleRingedSite_spec :
-    HasSheafify (smallEtaleRingedSite B (Spec (.of A)) hA X hX).J AddCommGrpCat.{u} :=
-  inferInstanceAs (HasSheafify (SmallEtale.topology B (Spec (.of A)) hA X) AddCommGrpCat.{u})
+    HasSheafify (smallEtaleRingedSite B (AlgebraicGeometry.Spec (.of A)) hA X hX).J AddCommGrpCat.{u} :=
+  inferInstanceAs (HasSheafify (SmallEtale.topology B (AlgebraicGeometry.Spec (.of A)) hA X) AddCommGrpCat.{u})
 
 /-- On the small étale site of an algebraic space over an affine scheme, a morphism of abelian
 presheaves becomes an isomorphism after sheafification exactly when it is locally bijective. -/
 local instance :
-    (smallEtaleRingedSite B (Spec (.of A)) hA X hX).J.WEqualsLocallyBijective AddCommGrpCat.{u} :=
-  inferInstanceAs ((SmallEtale.topology B (Spec (.of A)) hA X).WEqualsLocallyBijective
+    (smallEtaleRingedSite B (AlgebraicGeometry.Spec (.of A)) hA X hX).J.WEqualsLocallyBijective AddCommGrpCat.{u} :=
+  inferInstanceAs ((SmallEtale.topology B (AlgebraicGeometry.Spec (.of A)) hA X).WEqualsLocallyBijective
     AddCommGrpCat.{u})
 
 /-- The Čech complex over `A` of an `𝒪_X`-module for an étale chart `U` of `X`, graded by `ℤ`:
 `Γ(U, 𝓜) → Γ(U ×_X U, 𝓜) → ⋯`, as `A`-modules. -/
-abbrev cechComplexOverBase (U : SmallEtale B (Spec (.of A)) hA X) :
-    Modules.{u, u} B (Spec (.of A)) hA X hX ⥤ CochainComplex (ModuleCat.{u + 1} A) ℤ :=
-  Stacks.CechTop.cechFunctorZ (C := (smallEtaleRingedSite B (Spec (.of A)) hA X hX).C)
-    (show (smallEtaleRingedSite B (Spec (.of A)) hA X hX).C from U)
-    ((Stacks.SheafOfModules.Tensor.ringSheaf (smallEtaleRingedSite B (Spec (.of A)) hA X hX).O))
+abbrev cechComplexOverBase (U : SmallEtale B (AlgebraicGeometry.Spec (.of A)) hA X) :
+    Modules.{u, u} B (AlgebraicGeometry.Spec (.of A)) hA X hX ⥤ CochainComplex (ModuleCat.{u + 1} A) ℤ :=
+  Stacks.CechTop.cechFunctorZ (C := (smallEtaleRingedSite B (AlgebraicGeometry.Spec (.of A)) hA X hX).C)
+    (show (smallEtaleRingedSite B (AlgebraicGeometry.Spec (.of A)) hA X hX).C from U)
+    ((Stacks.SheafOfModules.Tensor.ringSheaf (smallEtaleRingedSite B (AlgebraicGeometry.Spec (.of A)) hA X hX).O))
     (baseRingHom A B hA X hX)
 
 /-- Global sections of an `𝒪_X`-module, as `A`-modules along the structure morphism. -/
 abbrev globalSectionsOverSpec :
-    Modules.{u, u} B (Spec (.of A)) hA X hX ⥤ ModuleCat.{u + 1} A :=
+    Modules.{u, u} B (AlgebraicGeometry.Spec (.of A)) hA X hX ⥤ ModuleCat.{u + 1} A :=
   Stacks.CechTop.globalSectionsOverBase
-    ((Stacks.SheafOfModules.Tensor.ringSheaf (smallEtaleRingedSite B (Spec (.of A)) hA X hX).O))
+    ((Stacks.SheafOfModules.Tensor.ringSheaf (smallEtaleRingedSite B (AlgebraicGeometry.Spec (.of A)) hA X hX).O))
     (baseRingHom A B hA X hX)
 
 /-- A surjective étale chart covers the final object of the small étale site. -/
-theorem coversTop_of_isSurjective (U : SmallEtale B (Spec (.of A)) hA X)
-    (hU : IsSurjective B (Spec (.of A)) hA U.obj.hom) :
-    (smallEtaleRingedSite B (Spec (.of A)) hA X hX).J.CoversTop fun _ : Unit =>
-      (show (smallEtaleRingedSite B (Spec (.of A)) hA X hX).C from U) := fun W =>
-  (smallEtaleRingedSite B (Spec (.of A)) hA X hX).J.superset_covering
+theorem coversTop_of_isSurjective (U : SmallEtale B (AlgebraicGeometry.Spec (.of A)) hA X)
+    (hU : IsSurjective B (AlgebraicGeometry.Spec (.of A)) hA U.obj.hom) :
+    (smallEtaleRingedSite B (AlgebraicGeometry.Spec (.of A)) hA X hX).J.CoversTop fun _ : Unit =>
+      (show (smallEtaleRingedSite B (AlgebraicGeometry.Spec (.of A)) hA X hX).C from U) := fun W =>
+  (smallEtaleRingedSite B (AlgebraicGeometry.Spec (.of A)) hA X hX).J.superset_covering
     (by
       rintro Y g ⟨i, ⟨b⟩⟩
       exact ⟨(), ⟨b⟩⟩)
-    (SmallEtale.coversTop_of_isSurjective B (Spec (.of A)) hA X hX U hU W)
+    (SmallEtale.coversTop_of_isSurjective B (AlgebraicGeometry.Spec (.of A)) hA X hX U hU W)
 
 /-- **The Čech complex of a quasi-coherent module computes its cohomology.** Let `X` be an
 algebraic space over `Spec A` with affine intersections (for instance separated over `Spec A`),
@@ -183,10 +185,10 @@ let `U` be a surjective étale chart of `X` with affine scheme, let `𝓜` be a 
 `𝒪_X`-module and `𝓜 → I^•` an injective resolution. Then the Čech complex
 `Γ(U, 𝓜) → Γ(U ×_X U, 𝓜) → ⋯` and the global sections `Γ(X, I^•)`, as complexes of `A`-modules,
 both map quasi-isomorphically to a common complex. -/
-theorem exists_quasiIso_cechComplexOverBase (hsep : HasAffineIntersections B (Spec (.of A)) hA X)
-    (U : SmallEtale B (Spec (.of A)) hA X) (hUs : IsSurjective B (Spec (.of A)) hA U.obj.hom)
-    (hUa : IsAffineChart B (Spec (.of A)) hA X U)
-    (M : Modules.{u, u} B (Spec (.of A)) hA X hX) (hM : M.IsQuasicoherentOnSite)
+theorem exists_quasiIso_cechComplexOverBase (hsep : HasAffineIntersections B (AlgebraicGeometry.Spec (.of A)) hA X)
+    (U : SmallEtale B (AlgebraicGeometry.Spec (.of A)) hA X) (hUs : IsSurjective B (AlgebraicGeometry.Spec (.of A)) hA U.obj.hom)
+    (hUa : IsAffineChart B (AlgebraicGeometry.Spec (.of A)) hA X U)
+    (M : Modules.{u, u} B (AlgebraicGeometry.Spec (.of A)) hA X hX) (hM : (SheafOfModules.IsQuasicoherentOnSite M))
     (R : InjectiveResolution M) :
     ∃ (T : CochainComplex (ModuleCat.{u + 1} A) ℤ)
       (φ : ((globalSectionsOverSpec A B hA X hX).mapHomologicalComplex (up ℤ)).obj
@@ -196,34 +198,34 @@ theorem exists_quasiIso_cechComplexOverBase (hsep : HasAffineIntersections B (Sp
     (coversTop_of_isSurjective A B hA X hX U hUs)
     fun m q hq =>
       CategoryTheory.InjectiveResolution.exactAt_mapHomologicalComplex_cochainComplex _ R
-        (fun n hn => isZero_rightDerived_evaluation_of_isAffineChart B (Spec (.of A)) hA X hX M hM _
-          (isAffineChart_cechNerve B (Spec (.of A)) hA X hsep hUa m) n hn) q hq
+        (fun n hn => isZero_rightDerived_evaluation_of_isAffineChart B (AlgebraicGeometry.Spec (.of A)) hA X hX M hM _
+          (isAffineChart_cechNerve B (AlgebraicGeometry.Spec (.of A)) hA X hsep hUa m) n hn) q hq
 
 /-- **`RΓ(X, -)` over the base ring**: the unbounded total right derived functor of the global
 sections of `𝒪_X`-modules, read as `A`-modules along the structure morphism, on the derived
 category of `𝒪_X`-modules at the universe of the schemes. -/
 abbrev derivedGlobalSectionsOverBase [HasDerivedCategory (ModuleCat.{u + 1} A)] :
-    letI := modulesHasDerivedCategorySmallEtale B (Spec (.of A)) hA X hX
-    DerivedCategory (Modules.{u, u} B (Spec (.of A)) hA X hX) ⥤
+    letI := modulesHasDerivedCategorySmallEtale B (AlgebraicGeometry.Spec (.of A)) hA X hX
+    DerivedCategory (Modules.{u, u} B (AlgebraicGeometry.Spec (.of A)) hA X hX) ⥤
       DerivedCategory (ModuleCat.{u + 1} A) :=
-  letI := modulesHasDerivedCategorySmallEtale B (Spec (.of A)) hA X hX
-  letI := isGrothendieckAbelian_modules B (Spec (.of A)) hA X hX
+  letI := modulesHasDerivedCategorySmallEtale B (AlgebraicGeometry.Spec (.of A)) hA X hX
+  letI := isGrothendieckAbelian_modules B (AlgebraicGeometry.Spec (.of A)) hA X hX
   Stacks.DerivedFunctor.totalRightDerived (globalSectionsOverSpec A B hA X hX)
 
 /-- **`RΓ(X, 𝓜)` is computed by the Čech complex of a surjective affine étale chart**, for a
 quasi-coherent `𝒪_X`-module `𝓜` on an algebraic space `X` over `Spec A` with affine
 intersections (for instance separated over `Spec A`). -/
 theorem nonempty_cechComplexOverBase_iso [HasDerivedCategory (ModuleCat.{u + 1} A)]
-    (hsep : HasAffineIntersections B (Spec (.of A)) hA X)
-    (U : SmallEtale B (Spec (.of A)) hA X) (hUs : IsSurjective B (Spec (.of A)) hA U.obj.hom)
-    (hUa : IsAffineChart B (Spec (.of A)) hA X U)
-    (M : Modules.{u, u} B (Spec (.of A)) hA X hX) (hM : M.IsQuasicoherentOnSite) :
-    letI := modulesHasDerivedCategorySmallEtale B (Spec (.of A)) hA X hX
+    (hsep : HasAffineIntersections B (AlgebraicGeometry.Spec (.of A)) hA X)
+    (U : SmallEtale B (AlgebraicGeometry.Spec (.of A)) hA X) (hUs : IsSurjective B (AlgebraicGeometry.Spec (.of A)) hA U.obj.hom)
+    (hUa : IsAffineChart B (AlgebraicGeometry.Spec (.of A)) hA X U)
+    (M : Modules.{u, u} B (AlgebraicGeometry.Spec (.of A)) hA X hX) (hM : (SheafOfModules.IsQuasicoherentOnSite M)) :
+    letI := modulesHasDerivedCategorySmallEtale B (AlgebraicGeometry.Spec (.of A)) hA X hX
     Nonempty (DerivedCategory.Q.obj ((cechComplexOverBase A B hA X hX U).obj M) ≅
       (derivedGlobalSectionsOverBase A B hA X hX).obj
         ((DerivedCategory.singleFunctor _ 0).obj M)) := by
-  let := modulesHasDerivedCategorySmallEtale B (Spec (.of A)) hA X hX
-  let := isGrothendieckAbelian_modules B (Spec (.of A)) hA X hX
+  let := modulesHasDerivedCategorySmallEtale B (AlgebraicGeometry.Spec (.of A)) hA X hX
+  let := isGrothendieckAbelian_modules B (AlgebraicGeometry.Spec (.of A)) hA X hX
   let R := InjectiveResolution.of M
   obtain ⟨T, φ, ψ, hφ, hψ⟩ :=
     exists_quasiIso_cechComplexOverBase A B hA X hX hsep U hUs hUa M hM R
@@ -247,28 +249,29 @@ theorem nonempty_cechComplexOverBase_iso [HasDerivedCategory (ModuleCat.{u + 1} 
 include hX in
 /-- An algebraic space separated over `Spec A` has affine intersections. -/
 theorem hasAffineIntersections_of_isSeparated
-    (f : X ⟶ yoneda.obj (Over.mk (𝟙 (B.obj hA)))) (hf : IsSeparated B (Spec (.of A)) hA f) :
-    HasAffineIntersections B (Spec (.of A)) hA X :=
-  (isAbsolutelySeparated_iff_hasAffineIntersections B (Spec (.of A)) hA
+    (f : X ⟶ yoneda.obj (Over.mk (𝟙 (B.obj hA)))) (hf : IsSeparated B (AlgebraicGeometry.Spec (.of A)) hA f) :
+    HasAffineIntersections B (AlgebraicGeometry.Spec (.of A)) hA X :=
+  (isAbsolutelySeparated_iff_hasAffineIntersections B (AlgebraicGeometry.Spec (.of A)) hA
     (BigFppfSite.contains_terminal B) X hX).mp
-      (isAbsolutelySeparated_of_isSeparated_to_affine B (Spec (.of A)) hA
+      (isAbsolutelySeparated_of_isSeparated_to_affine B (AlgebraicGeometry.Spec (.of A)) hA
         (BigFppfSite.contains_terminal B) (Over.mk (𝟙 (B.obj hA)))
-        (inferInstanceAs (IsAffine (Spec (.of A)))) f hf)
+        (inferInstanceAs (AlgebraicGeometry.IsAffine (AlgebraicGeometry.Spec (.of A)))) f hf)
 
 include hX in
 /-- A quasi-compact algebraic space over `Spec A` has a surjective étale chart with affine
 scheme. -/
 theorem exists_isAffineChart_isSurjective
-    (f : X ⟶ yoneda.obj (Over.mk (𝟙 (B.obj hA)))) (hf : IsQuasiCompact B (Spec (.of A)) hA f) :
-    ∃ U : SmallEtale B (Spec (.of A)) hA X,
-      IsSurjective B (Spec (.of A)) hA U.obj.hom ∧ IsAffineChart B (Spec (.of A)) hA X U := by
+    (f : X ⟶ yoneda.obj (Over.mk (𝟙 (B.obj hA)))) (hf : IsQuasiCompact B (AlgebraicGeometry.Spec (.of A)) hA f) :
+    ∃ U : SmallEtale B (AlgebraicGeometry.Spec (.of A)) hA X,
+      IsSurjective B (AlgebraicGeometry.Spec (.of A)) hA U.obj.hom ∧ IsAffineChart B (AlgebraicGeometry.Spec (.of A)) hA X U := by
   obtain ⟨W, c, hW, hcs, hce⟩ :=
-    exists_isAffine_isEtale_isSurjective_chart_of_isQuasiCompact B (Spec (.of A)) hA hX f hf
-  exact ⟨⟨CostructuredArrow.mk c, presheaf_etale_of_isEtale B (Spec (.of A)) hA hce⟩,
-    isSurjective_of_presheafSurjective B (Spec (.of A)) hA c hcs, hW⟩
+    exists_isAffine_isEtale_isSurjective_chart_of_isQuasiCompact B (AlgebraicGeometry.Spec (.of A)) hA hX f hf
+  exact ⟨⟨CostructuredArrow.mk c, presheaf_etale_of_isEtale B (AlgebraicGeometry.Spec (.of A)) hA hce⟩,
+    isSurjective_of_presheafSurjective B (AlgebraicGeometry.Spec (.of A)) hA c hcs, hW⟩
 
 end Cech
 
 end AlgebraicGeometry.Space
 
 end
+end Stacks

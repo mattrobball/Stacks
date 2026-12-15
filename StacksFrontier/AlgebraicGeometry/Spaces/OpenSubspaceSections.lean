@@ -52,15 +52,17 @@ schemes, by `AlgebraicGeometry.BigFppfOver.presheaf_inverseImage_yoneda_map_iff`
 * [Stacks Project, Tag 03ZP](https://stacks.math.columbia.edu/tag/03ZP)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-! ### Finiteness of a represented morphism -/
 
@@ -110,3 +112,4 @@ theorem mem_iff_of_isOpenSubspace (V : BigFppfOver B S hS) (A : Subfunctor (yone
 end AlgebraicGeometry.Space
 
 end
+end Stacks

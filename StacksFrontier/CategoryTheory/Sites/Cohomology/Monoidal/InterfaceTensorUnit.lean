@@ -58,12 +58,12 @@ universe u
 
 attribute [local instance] HasDerivedCategory.standard
 
-variable (X : RingedSite.{u, u, u})
+variable (X : AlgebraicGeometry.RingedSite.{u, u, u})
   [HasSheafify X.J AddCommGrpCat.{u}]
   [X.J.WEqualsLocallyBijective AddCommGrpCat.{u}]
   [(Stacks.SheafOfModules.Tensor.sheafTensor.{u, u, u} X.O).Additive]
   [∀ M, ((Stacks.SheafOfModules.Tensor.sheafTensor.{u, u, u} X.O).obj M).Additive]
-  [∀ (K₁ K₂ : CochainComplex (RingedSite.Modules X) ℤ),
+  [∀ (K₁ K₂ : CochainComplex (AlgebraicGeometry.RingedSite.Modules X) ℤ),
     HomologicalComplex.HasMapBifunctor K₁ K₂ (Stacks.SheafOfModules.Tensor.sheafTensor X.O)
       (ComplexShape.up ℤ)]
 
@@ -75,14 +75,14 @@ unit for the derived tensor product the derived internal Hom is stated over,
 
 It is `Stacks.SheafOfModules.DerivedMonoidal.interfaceTensorCanonicalIso` followed by the unit
 constraint `Stacks.DerivedTensor.RingedSite.DerivedTensorProduct.leftUnitIso`. -/
-def interfaceLeftUnitIso (E : DerivedCategory (RingedSite.Modules X)) :
+def interfaceLeftUnitIso (E : DerivedCategory (AlgebraicGeometry.RingedSite.Modules X)) :
     ((Stacks.SheafOfModules.derivedTensorProductFunctor X).obj (unitObject X)).obj E ≅ E :=
   ((interfaceTensorCanonicalIso X).app (unitObject X)).app E ≪≫
     (Stacks.DerivedTensor.RingedSite.canonicalDerivedTensorProduct X.O).leftUnitIso X E
 
 /-- The unit constraint in the internal-Hom spelling, written out: the comparison of the two
 derived tensor products of the site followed by the unit constraint of [Stacks, Tag 0FPT]. -/
-theorem interfaceLeftUnitIso_hom (E : DerivedCategory (RingedSite.Modules X)) :
+theorem interfaceLeftUnitIso_hom (E : DerivedCategory (AlgebraicGeometry.RingedSite.Modules X)) :
     (interfaceLeftUnitIso X E).hom =
       (((interfaceTensorCanonicalIso X).app (unitObject X)).app E).hom ≫
         ((Stacks.DerivedTensor.RingedSite.canonicalDerivedTensorProduct X.O).leftUnitIso X E).hom :=

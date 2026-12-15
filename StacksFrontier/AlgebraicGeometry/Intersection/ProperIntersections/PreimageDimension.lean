@@ -281,7 +281,7 @@ namespace AlgebraicGeometry
 
 /-- Every irreducible component of a Noetherian scheme locally of finite type over a field
 carries a closed point lying on no other irreducible component. -/
-theorem exists_closed_point_mem_unique_irreducibleComponent (k : Type u) [Field k]
+theorem _root_.Stacks.AlgebraicGeometry.exists_closed_point_mem_unique_irreducibleComponent (k : Type u) [Field k]
     (T : Scheme.{u}) (s : T ⟶ Spec (.of k)) [LocallyOfFiniteType s] [IsNoetherian T]
     (W : Set T) (hW : W ∈ irreducibleComponents T) :
     ∃ x : T, IsClosed ({x} : Set T) ∧ x ∈ W ∧
@@ -312,31 +312,31 @@ theorem exists_closed_point_mem_unique_irreducibleComponent (k : Type u) [Field 
 
 /-- At a closed point lying on a single irreducible component, the dimension of that component
 is the Krull dimension of the local ring. -/
-theorem topologicalKrullDim_eq_ringKrullDim_stalk_of_unique_irreducibleComponent
+theorem _root_.Stacks.AlgebraicGeometry.topologicalKrullDim_eq_ringKrullDim_stalk_of_unique_irreducibleComponent
     (k : Type u) [Field k] (T : Scheme.{u}) (s : T ⟶ Spec (.of k)) [LocallyOfFiniteType s]
     (W : Set T) (hW : W ∈ irreducibleComponents T) (x : T) (hxW : x ∈ W)
     (hxclosed : IsClosed ({x} : Set T))
     (hunique : ∀ V ∈ irreducibleComponents T, x ∈ V → V = W) :
     topologicalKrullDim W = ringKrullDim (T.presheaf.stalk x) := by
-  rw [← topologicalKrullDimAt_eq_krullDimOfRing_stalk k T s x hxclosed,
-    topologicalKrullDimAt_eq_iSup_irreducibleComponents k T s x,
+  rw [← Stacks.AlgebraicGeometry.topologicalKrullDimAt_eq_krullDimOfRing_stalk k T s x hxclosed,
+    Stacks.AlgebraicGeometry.topologicalKrullDimAt_eq_iSup_irreducibleComponents k T s x,
     show {Z ∈ irreducibleComponents T | x ∈ Z} = {W} from
       Set.eq_singleton_iff_unique_mem.mpr ⟨⟨hW, hxW⟩, fun V hV => hunique V hV.1 hV.2⟩]
   simp
 
 /-- The dimension of an integral scheme locally of finite type over a field is the Krull
 dimension of its local ring at any closed point. -/
-theorem topologicalKrullDim_eq_ringKrullDim_stalk_of_isIntegral (k : Type u) [Field k]
+theorem _root_.Stacks.AlgebraicGeometry.topologicalKrullDim_eq_ringKrullDim_stalk_of_isIntegral (k : Type u) [Field k]
     (Z : Scheme.{u}) (s : Z ⟶ Spec (.of k)) [LocallyOfFiniteType s] [IsIntegral Z] (z : Z)
     (hzclosed : IsClosed ({z} : Set Z)) :
     topologicalKrullDim Z = ringKrullDim (Z.presheaf.stalk z) := by
-  rw [topologicalKrullDim_eq_topologicalKrullDimAt_of_irreducible k Z s z,
-    topologicalKrullDimAt_eq_krullDimOfRing_stalk k Z s z hzclosed]
+  rw [Stacks.AlgebraicGeometry.topologicalKrullDim_eq_topologicalKrullDimAt_of_irreducible k Z s z,
+    Stacks.AlgebraicGeometry.topologicalKrullDimAt_eq_krullDimOfRing_stalk k Z s z hzclosed]
 
 /-- The image of a closed point under an immersion into a scheme locally of finite type over a
 field is again a closed point: the singleton is locally closed, and a Jacobson space has no
 locally closed singleton that is not closed. -/
-theorem isClosed_singleton_image_of_isImmersion (k : Type u) [Field k] {T Z : Scheme.{u}}
+theorem _root_.Stacks.AlgebraicGeometry.isClosed_singleton_image_of_isImmersion (k : Type u) [Field k] {T Z : Scheme.{u}}
     (s : Z ⟶ Spec (.of k)) [LocallyOfFiniteType s] (j : T ⟶ Z) [IsImmersion j] (x : T)
     (hx : IsClosed ({x} : Set T)) : IsClosed ({j.base x} : Set Z) := by
   have : JacobsonSpace Z := LocallyOfFiniteType.jacobsonSpace s
@@ -354,7 +354,7 @@ a morphism and a pullback.  The tag itself is carried by
 this at the base change `f⁻¹(Z) ⟶ Z` of a closed immersion `f : X ⟶ Y` along a subvariety
 `Z ⊆ Y`.  No regularity of the cutting sequence is used or assumed, so the bound is more general
 than the source's in that respect: only the number of equations matters. -/
-theorem topologicalKrullDim_le_topologicalKrullDim_component_add (k : Type u) [Field k]
+theorem _root_.Stacks.AlgebraicGeometry.topologicalKrullDim_le_topologicalKrullDim_component_add (k : Type u) [Field k]
     {Z T : Scheme.{u}} (s : Z ⟶ Spec (.of k)) [LocallyOfFiniteType s] [IsIntegral Z]
     [IsNoetherian T] (j : T ⟶ Z) [IsImmersion j] (W : Set T)
     (hW : W ∈ irreducibleComponents T) (c : ℕ)
@@ -362,17 +362,17 @@ theorem topologicalKrullDim_le_topologicalKrullDim_component_add (k : Type u) [F
     topologicalKrullDim Z ≤ topologicalKrullDim W + (c : WithBot ℕ∞) := by
   have : IsLocallyNoetherian Z := LocallyOfFiniteType.isLocallyNoetherian s
   obtain ⟨x, hxclosed, hxW, hunique⟩ :=
-    exists_closed_point_mem_unique_irreducibleComponent k T (j ≫ s) W hW
-  rw [topologicalKrullDim_eq_ringKrullDim_stalk_of_isIntegral k Z s (j.base x)
-      (isClosed_singleton_image_of_isImmersion k s j x hxclosed),
-    topologicalKrullDim_eq_ringKrullDim_stalk_of_unique_irreducibleComponent k T (j ≫ s) W hW x
+    Stacks.AlgebraicGeometry.exists_closed_point_mem_unique_irreducibleComponent k T (j ≫ s) W hW
+  rw [Stacks.AlgebraicGeometry.topologicalKrullDim_eq_ringKrullDim_stalk_of_isIntegral k Z s (j.base x)
+      (Stacks.AlgebraicGeometry.isClosed_singleton_image_of_isImmersion k s j x hxclosed),
+    Stacks.AlgebraicGeometry.topologicalKrullDim_eq_ringKrullDim_stalk_of_unique_irreducibleComponent k T (j ≫ s) W hW x
       hxW hxclosed hunique]
   exact Stacks.Intersection.ringKrullDim_le_ringKrullDim_add_of_surjective
     (j.stalkMap x).hom (j.stalkMap_surjective x) c (hspan x)
 
 /-- Precomposing a ring map with an isomorphism does not change the number of generators its
 kernel needs: the kernel is carried across by the inverse isomorphism. -/
-private lemma spanFinrank_ker_comp_of_isIso {R S T : CommRingCat.{u}} (e : R ⟶ S) [IsIso e]
+private lemma _root_.Stacks.AlgebraicGeometry.spanFinrank_ker_comp_of_isIso {R S T : CommRingCat.{u}} (e : R ⟶ S) [IsIso e]
     (φ : S ⟶ T) :
     (RingHom.ker (e ≫ φ).hom).spanFinrank = (RingHom.ker φ.hom).spanFinrank := by
   let ee : R ≃+* S := (asIso e).commRingCatIsoToRingEquiv
@@ -385,20 +385,20 @@ at most `c` generators, and let `g : Z ⟶ Y` be any morphism. Then the base cha
 `pullback.fst g f : Z ×_Y X ⟶ Z` is cut out of `Z` by at most `c` equations in the local ring at
 every point: its stalk kernel is the ideal generated by the image of the stalk kernel of `f`,
 and extending an ideal along a ring map does not increase the number of generators needed. -/
-theorem spanFinrank_ker_stalkMap_pullback_fst_le {X Y Z : Scheme.{u}} [IsLocallyNoetherian Y]
+theorem _root_.Stacks.AlgebraicGeometry.spanFinrank_ker_stalkMap_pullback_fst_le {X Y Z : Scheme.{u}} [IsLocallyNoetherian Y]
     (g : Z ⟶ Y) (f : X ⟶ Y) [IsClosedImmersion f] (c : ℕ)
     (hspan : ∀ x : X, (RingHom.ker (f.stalkMap x).hom).spanFinrank ≤ c)
     (t : (pullback g f : Scheme.{u})) :
     (RingHom.ker ((pullback.fst g f).stalkMap t).hom).spanFinrank ≤ c := by
-  rw [ker_stalkMap_pullback_fst g f t]
+  rw [Stacks.AlgebraicGeometry.ker_stalkMap_pullback_fst g f t]
   refine le_trans (Ideal.spanFinrank_map_le_of_fg _ (IsNoetherian.noetherian _)) ?_
-  rw [spanFinrank_ker_comp_of_isIso]
+  rw [Stacks.AlgebraicGeometry.spanFinrank_ker_comp_of_isIso]
   exact hspan _
 
 /-- A generator bound on the stalk kernels of `j` is a generator bound on those of `e ≫ j` for an
 isomorphism `e`: the stalk map of an isomorphism is injective, so composing with it leaves the
 kernel unchanged. -/
-private lemma spanFinrank_ker_stalkMap_comp_of_isIso_le {T' T Z : Scheme.{u}} (e : T' ⟶ T)
+private lemma _root_.Stacks.AlgebraicGeometry.spanFinrank_ker_stalkMap_comp_of_isIso_le {T' T Z : Scheme.{u}} (e : T' ⟶ T)
     [IsIso e] (j : T ⟶ Z) (c : ℕ)
     (h : ∀ t : T, (RingHom.ker (j.stalkMap t).hom).spanFinrank ≤ c) (t : T') :
     (RingHom.ker ((e ≫ j).stalkMap t).hom).spanFinrank ≤ c := by
@@ -411,7 +411,7 @@ private lemma spanFinrank_ker_stalkMap_comp_of_isIso_le {T' T Z : Scheme.{u}} (e
   exact h _
 
 /-- A compact scheme locally of finite type over a field is Noetherian. -/
-private lemma isNoetherian_of_compact_ofFiniteType {k : Type u} [Field k]
+private lemma _root_.Stacks.AlgebraicGeometry.isNoetherian_of_compact_ofFiniteType {k : Type u} [Field k]
     {T : Scheme.{u}} (s : T ⟶ Spec (.of k)) [LocallyOfFiniteType s] [CompactSpace T] :
     IsNoetherian T :=
   have : IsLocallyNoetherian T := LocallyOfFiniteType.isLocallyNoetherian s
@@ -433,7 +433,7 @@ Only the bound is used by the dimension argument, and it is carried here as the 
 of rank `c`, and
 `topologicalKrullDim_le_component_pullback_add_of_isRegularImmersion` is the
 tag itself. -/
-theorem topologicalKrullDim_le_topologicalKrullDim_component_pullback_add
+theorem _root_.Stacks.AlgebraicGeometry.topologicalKrullDim_le_topologicalKrullDim_component_pullback_add
     (k : Type u) [Field k] {X Y Z : Scheme.{u}} (sY : Y ⟶ Spec (.of k))
     [LocallyOfFiniteType sY] (f : X ⟶ Y) [IsClosedImmersion f] (i : Z ⟶ Y)
     [IsClosedImmersion i] [IsIntegral Z] [CompactSpace Z] (c : ℕ)
@@ -445,11 +445,11 @@ theorem topologicalKrullDim_le_topologicalKrullDim_component_pullback_add
   have : CompactSpace ↥(pullback f i : Scheme.{u}) :=
     QuasiCompact.compactSpace_of_compactSpace (pullback.snd f i)
   have : IsNoetherian (pullback f i : Scheme.{u}) :=
-    isNoetherian_of_compact_ofFiniteType (pullback.snd f i ≫ (i ≫ sY))
-  exact topologicalKrullDim_le_topologicalKrullDim_component_add k (i ≫ sY)
+    Stacks.AlgebraicGeometry.isNoetherian_of_compact_ofFiniteType (pullback.snd f i ≫ (i ≫ sY))
+  exact Stacks.AlgebraicGeometry.topologicalKrullDim_le_topologicalKrullDim_component_add k (i ≫ sY)
     ((pullbackSymmetry f i).hom ≫ pullback.fst i f) W hW c
-    (spanFinrank_ker_stalkMap_comp_of_isIso_le _ _ c
-      (fun t => spanFinrank_ker_stalkMap_pullback_fst_le i f c hspan t))
+    (Stacks.AlgebraicGeometry.spanFinrank_ker_stalkMap_comp_of_isIso_le _ _ c
+      (fun t => Stacks.AlgebraicGeometry.spanFinrank_ker_stalkMap_pullback_fst_le i f c hspan t))
 
 /-! ### The number of equations cutting out a regular immersion -/
 
@@ -458,37 +458,37 @@ attribute [local instance] Stacks.Conormal.conormalSheafStalkModule
 
 /-- The stalk at `z` of a sheaf of modules on a scheme that is finite locally free of rank `c`
 has a basis indexed by `Fin c`, over the module structure of [Stacks, Tag 01CB]. -/
-theorem nonempty_basis_stalk_of_isFiniteLocallyFreeOfRank {Z : Scheme.{u}} (F : Z.Modules)
-    (c : ℕ) (hc : SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} F c) (z : Z) :
+theorem _root_.Stacks.AlgebraicGeometry.nonempty_basis_stalk_of_isFiniteLocallyFreeOfRank {Z : Scheme.{u}} (F : Z.Modules)
+    (c : ℕ) (hc : Stacks.AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} F c) (z : Z) :
     Nonempty (Module.Basis (Fin c) (ToType (Z.presheaf.stalk z))
       (ToType (TopCat.Presheaf.stalk (C := Ab.{u}) F.val.presheaf z))) := by
-  have hc' : SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u}
-      (R := structureSheafRing Z.toRingedSpace) F c := hc
-  have h := nonempty_stalkBasis_of_isFiniteLocallyFreeOfRank (X := Z) F c hc' z
+  have hc' : Stacks.AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u}
+      (R := Stacks.structureSheafRing Z.toRingedSpace) F c := hc
+  have h := Stacks.AlgebraicGeometry.nonempty_stalkBasis_of_isFiniteLocallyFreeOfRank (X := Z) F c hc' z
   rwa [Stacks.SheafOfModules.stalkModule_eq Z.toRingedSpace F.val z] at h
 
 /-- The stalk at `z` of a sheaf of modules on a scheme that is finite locally free of rank `c`
 is spanned by `c` elements over the local ring at `z`. -/
-theorem exists_span_range_stalk_of_isFiniteLocallyFreeOfRank {Z : Scheme.{u}} (F : Z.Modules)
-    (c : ℕ) (hc : SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} F c) (z : Z) :
+theorem _root_.Stacks.AlgebraicGeometry.exists_span_range_stalk_of_isFiniteLocallyFreeOfRank {Z : Scheme.{u}} (F : Z.Modules)
+    (c : ℕ) (hc : Stacks.AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} F c) (z : Z) :
     ∃ v : Fin c → ToType (TopCat.Presheaf.stalk (C := Ab.{u}) F.val.presheaf z),
       Submodule.span (ToType (Z.presheaf.stalk z)) (Set.range v) = ⊤ := by
-  obtain ⟨b⟩ := nonempty_basis_stalk_of_isFiniteLocallyFreeOfRank F c hc z
+  obtain ⟨b⟩ := Stacks.AlgebraicGeometry.nonempty_basis_stalk_of_isFiniteLocallyFreeOfRank F c hc z
   exact ⟨⇑b, b.span_eq⟩
 
 /-- **A regular immersion of codimension `c` is cut out by `c` equations in every local ring.**
 If the conormal sheaf of an immersion `j` into a locally Noetherian scheme is finite locally
 free of rank `c`, then the kernel of `𝒪_{coborder, j z} ⟶ 𝒪_{Z,z}` needs at most `c`
 generators. -/
-theorem spanFinrank_ker_stalkMap_liftCoborder_le_of_conormal_rank {Z X : Scheme.{u}}
+theorem _root_.Stacks.AlgebraicGeometry.spanFinrank_ker_stalkMap_liftCoborder_le_of_conormal_rank {Z X : Scheme.{u}}
     (j : Z ⟶ X) [IsImmersion j] [IsLocallyNoetherian X] (c : ℕ)
-    [hc : SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u}
+    [hc : Stacks.AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u}
       (Stacks.Conormal.conormalSheaf j) c]
     (z : Z) : (RingHom.ker (j.liftCoborder.stalkMap z).hom).spanFinrank ≤ c := by
   let : Module (ToType (Z.presheaf.stalk z))
       (RingHom.ker (j.liftCoborder.stalkMap z).hom).Cotangent :=
     Stacks.Conormal.cotangentStalkModule j z
-  obtain ⟨v, hv⟩ := exists_span_range_stalk_of_isFiniteLocallyFreeOfRank
+  obtain ⟨v, hv⟩ := Stacks.AlgebraicGeometry.exists_span_range_stalk_of_isFiniteLocallyFreeOfRank
     (Stacks.Conormal.conormalSheaf j) c hc z
   refine Stacks.Intersection.spanFinrank_ker_le_of_span_cotangent
     (j.liftCoborder.stalkMap z).hom (j.liftCoborder.stalkMap_surjective z) ?_
@@ -505,9 +505,9 @@ theorem spanFinrank_ker_stalkMap_liftCoborder_le_of_conormal_rank {Z X : Scheme.
 /-- **The number of equations cutting out a regular immersion of codimension `c`.** If the
 conormal sheaf of an immersion `j` into a locally Noetherian scheme is finite locally free of
 rank `c`, then the kernel of `𝒪_{X, j z} ⟶ 𝒪_{Z,z}` needs at most `c` generators. -/
-theorem spanFinrank_ker_stalkMap_le_of_conormal_rank {Z X : Scheme.{u}} (j : Z ⟶ X)
+theorem _root_.Stacks.AlgebraicGeometry.spanFinrank_ker_stalkMap_le_of_conormal_rank {Z X : Scheme.{u}} (j : Z ⟶ X)
     [IsImmersion j] [IsLocallyNoetherian X] (c : ℕ)
-    [SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} (Stacks.Conormal.conormalSheaf j) c]
+    [Stacks.AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} (Stacks.Conormal.conormalSheaf j) c]
     (z : Z) : (RingHom.ker (j.stalkMap z).hom).spanFinrank ≤ c := by
   have hfg : j = j.liftCoborder ≫ j.coborderRange.ι := j.liftCoborder_ι.symm
   let e : X.presheaf.stalk (j z) ≃+*
@@ -524,13 +524,13 @@ theorem spanFinrank_ker_stalkMap_le_of_conormal_rank {Z X : Scheme.{u}} (j : Z �
     rw [hmap, ← RingHom.comap_ker, Ideal.map_symm]
     rfl
   rw [hker, Ideal.spanFinrank_map_eq_of_ringEquiv]
-  exact spanFinrank_ker_stalkMap_liftCoborder_le_of_conormal_rank j c z
+  exact Stacks.AlgebraicGeometry.spanFinrank_ker_stalkMap_liftCoborder_le_of_conormal_rank j c z
 
 /-! ### The inverse image of a subvariety under a regular immersion -/
 
 /-- The inverse image of `g : Z ⟶ Y` under an immersion `f : X ⟶ Y` is the fibre product of the
 closed factor of `f` with the inverse image of `g` in the coborder neighbourhood of `f`. -/
-private noncomputable def pullbackImmersionFactorizationIso {X Y Z : Scheme.{u}} (f : X ⟶ Y)
+private noncomputable def _root_.Stacks.AlgebraicGeometry.pullbackImmersionFactorizationIso {X Y Z : Scheme.{u}} (f : X ⟶ Y)
     [IsImmersion f] (g : Z ⟶ Y) :
     (pullback f.liftCoborder (pullback.fst f.coborderRange.ι g) : Scheme.{u}) ≅
       (pullback f g : Scheme.{u}) :=
@@ -538,7 +538,7 @@ private noncomputable def pullbackImmersionFactorizationIso {X Y Z : Scheme.{u}}
     eqToIso (congrArg (fun h : X ⟶ Y => (pullback h g : Scheme.{u})) f.liftCoborder_ι)
 
 /-- An isomorphism of schemes matches up the irreducible components, preserving dimensions. -/
-private lemma exists_component_iso_dim_eq {P Q : Scheme.{u}} (e : P ≅ Q) (W : Set Q)
+private lemma _root_.Stacks.AlgebraicGeometry.exists_component_iso_dim_eq {P Q : Scheme.{u}} (e : P ≅ Q) (W : Set Q)
     (hW : W ∈ irreducibleComponents Q) :
     ∃ V : Set P, V ∈ irreducibleComponents P ∧
       topologicalKrullDim V = topologicalKrullDim W := by
@@ -550,7 +550,7 @@ private lemma exists_component_iso_dim_eq {P Q : Scheme.{u}} (e : P ≅ Q) (W : 
 
 /-- An irreducible component of a scheme that meets an open subscheme restricts to an
 irreducible component of that open subscheme, of no larger dimension. -/
-private lemma exists_component_preimage_dim_le {P Q : Scheme.{u}} (j : P ⟶ Q)
+private lemma _root_.Stacks.AlgebraicGeometry.exists_component_preimage_dim_le {P Q : Scheme.{u}} (j : P ⟶ Q)
     [IsOpenImmersion j] (W : Set Q) (hW : W ∈ irreducibleComponents Q)
     (hne : (W ∩ Set.range j.base).Nonempty) :
     ∃ V : Set P, V ∈ irreducibleComponents P ∧
@@ -561,11 +561,11 @@ private lemma exists_component_preimage_dim_le {P Q : Scheme.{u}} (j : P ⟶ Q)
 /-- A nonempty open subscheme of an irreducible scheme locally of finite type over a field has
 the dimension of the whole scheme. -/
 @[sga "3 VIB 1.5" "more general"]
-private lemma topologicalKrullDim_eq_of_isOpenImmersion (k : Type u) [Field k]
+private lemma _root_.Stacks.AlgebraicGeometry.topologicalKrullDim_eq_of_isOpenImmersion (k : Type u) [Field k]
     {U Z : Scheme.{u}} (s : Z ⟶ Spec (.of k)) [LocallyOfFiniteType s] [IrreducibleSpace Z]
     (j : U ⟶ Z) [IsOpenImmersion j] [Nonempty U] :
     topologicalKrullDim U = topologicalKrullDim Z := by
-  rw [topologicalKrullDim_eq_of_isOpen k Z s (Set.range j.base)
+  rw [Stacks.AlgebraicGeometry.topologicalKrullDim_eq_of_isOpen k Z s (Set.range j.base)
     j.isOpenEmbedding.isOpen_range (Set.range_nonempty _)]
   exact j.isEmbedding.toHomeomorph.isHomeomorph.topologicalKrullDim_eq
 
@@ -574,10 +574,10 @@ cut out by `c` equations.** Let `A` be a scheme locally of finite type over a fi
 `f : X ⟶ A` be an immersion from a quasi-compact scheme whose conormal sheaf is finite locally
 free of rank `c`, and let `i : B ⟶ A` be a closed immersion with `B` integral. Then every
 irreducible component `W` of `f⁻¹(B) = X ×_A B` satisfies `dim B ≤ dim W + c`. -/
-theorem topologicalKrullDim_le_component_pullback_add_of_conormal_rank
+theorem _root_.Stacks.AlgebraicGeometry.topologicalKrullDim_le_component_pullback_add_of_conormal_rank
     (k : Type u) [Field k] {X A B : Scheme.{u}} (sA : A ⟶ Spec (.of k))
     [LocallyOfFiniteType sA] (f : X ⟶ A) [IsImmersion f] [CompactSpace X] (c : ℕ)
-    [SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} (Stacks.Conormal.conormalSheaf f) c]
+    [Stacks.AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} (Stacks.Conormal.conormalSheaf f) c]
     (i : B ⟶ A) [IsClosedImmersion i] [IsIntegral B]
     (W : Set (pullback f i : Scheme.{u}))
     (hW : W ∈ irreducibleComponents (pullback f i : Scheme.{u})) :
@@ -587,8 +587,8 @@ theorem topologicalKrullDim_le_component_pullback_add_of_conormal_rank
   let qB : Q ⟶ B := pullback.snd f.coborderRange.ι i
   let P : Scheme.{u} := pullback qA f.liftCoborder
   let e : P ≅ (pullback f i : Scheme.{u}) :=
-    pullbackSymmetry qA f.liftCoborder ≪≫ pullbackImmersionFactorizationIso f i
-  obtain ⟨V, hV, hVdim⟩ := exists_component_iso_dim_eq e W hW
+    pullbackSymmetry qA f.liftCoborder ≪≫ Stacks.AlgebraicGeometry.pullbackImmersionFactorizationIso f i
+  obtain ⟨V, hV, hVdim⟩ := Stacks.AlgebraicGeometry.exists_component_iso_dim_eq e W hW
   obtain ⟨v, hv⟩ := hV.1.1
   have : Nonempty P := ⟨v⟩
   have : Nonempty Q := ⟨(pullback.fst qA f.liftCoborder).base v⟩
@@ -606,14 +606,14 @@ theorem topologicalKrullDim_le_component_pullback_add_of_conormal_rank
   have : CompactSpace P := (Scheme.homeoOfIso e).symm.compactSpace
   have : LocallyOfFiniteType (pullback.fst qA f.liftCoborder ≫ sQ) := inferInstance
   have : IsNoetherian P :=
-    isNoetherian_of_compact_ofFiniteType (pullback.fst qA f.liftCoborder ≫ sQ)
+    Stacks.AlgebraicGeometry.isNoetherian_of_compact_ofFiniteType (pullback.fst qA f.liftCoborder ≫ sQ)
   calc topologicalKrullDim B
-      = topologicalKrullDim Q := (topologicalKrullDim_eq_of_isOpenImmersion k sB qB).symm
+      = topologicalKrullDim Q := (Stacks.AlgebraicGeometry.topologicalKrullDim_eq_of_isOpenImmersion k sB qB).symm
     _ ≤ topologicalKrullDim V + (c : WithBot ℕ∞) :=
-        topologicalKrullDim_le_topologicalKrullDim_component_add k sQ
+        Stacks.AlgebraicGeometry.topologicalKrullDim_le_topologicalKrullDim_component_add k sQ
           (pullback.fst qA f.liftCoborder) V hV c
-          (spanFinrank_ker_stalkMap_pullback_fst_le qA f.liftCoborder c
-            (spanFinrank_ker_stalkMap_liftCoborder_le_of_conormal_rank f c))
+          (Stacks.AlgebraicGeometry.spanFinrank_ker_stalkMap_pullback_fst_le qA f.liftCoborder c
+            (Stacks.AlgebraicGeometry.spanFinrank_ker_stalkMap_liftCoborder_le_of_conormal_rank f c))
     _ = topologicalKrullDim W + (c : WithBot ℕ∞) := by rw [hVdim]
 
 /-- **Stacks Project, Tag 0AZN, part (1).** Let `f : X ⟶ Y` be an immersion of varieties over a
@@ -626,22 +626,22 @@ codimension `c`; the statement needs no regularity, only that the conormal sheaf
 of rank `c`, which a regular immersion of codimension `c` satisfies. The tag is registered on
 the statement of both bounds,
 `AlgebraicGeometry.topologicalKrullDim_component_pullback_lower_bounds`. -/
-theorem topologicalKrullDim_le_component_pullback_add_of_isRegularImmersion
+theorem _root_.Stacks.AlgebraicGeometry.topologicalKrullDim_le_component_pullback_add_of_isRegularImmersion
     (k : Type u) [Field k] {X Y : Scheme.{u}} (sX : X ⟶ Spec (.of k)) (sY : Y ⟶ Spec (.of k))
-    [IsVariety k sX] [IsVariety k sY] (f : X ⟶ Y) [IsImmersion f] (c : ℕ)
-    [SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} (Stacks.Conormal.conormalSheaf f) c]
+    [Stacks.AlgebraicGeometry.IsVariety k sX] [Stacks.AlgebraicGeometry.IsVariety k sY] (f : X ⟶ Y) [IsImmersion f] (c : ℕ)
+    [Stacks.AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} (Stacks.Conormal.conormalSheaf f) c]
     (I : Y.IdealSheafData) [IsIntegral I.subscheme]
     (W : Set (pullback f I.subschemeι : Scheme.{u}))
     (hW : W ∈ irreducibleComponents (pullback f I.subschemeι : Scheme.{u})) :
     topologicalKrullDim I.subscheme ≤ topologicalKrullDim W + (c : WithBot ℕ∞) := by
   have : CompactSpace X := QuasiCompact.compactSpace_of_compactSpace sX
-  exact topologicalKrullDim_le_component_pullback_add_of_conormal_rank
+  exact Stacks.AlgebraicGeometry.topologicalKrullDim_le_component_pullback_add_of_conormal_rank
     k sY f c I.subschemeι W hW
 
 /-! ### Affine space over a variety -/
 
 /-- Affine space on a finite index set over a field has dimension the number of coordinates. -/
-private lemma topologicalKrullDim_affineSpace_field (k : Type u) [Field k] (J : Type u)
+private lemma _root_.Stacks.AlgebraicGeometry.topologicalKrullDim_affineSpace_field (k : Type u) [Field k] (J : Type u)
     [Fintype J] :
     topologicalKrullDim (AffineSpace J (Spec (.of k))) = (Fintype.card J : WithBot ℕ∞) := by
   rw [(Scheme.homeoOfIso (AffineSpace.SpecIso J (.of k))).isHomeomorph.topologicalKrullDim_eq]
@@ -651,7 +651,7 @@ private lemma topologicalKrullDim_affineSpace_field (k : Type u) [Field k] (J : 
   simp
 
 /-- Affine space is stable under base change. -/
-private noncomputable def affineSpaceBaseChangeIso (J : Type u) {Y Z : Scheme.{u}} (g : Z ⟶ Y) :
+private noncomputable def _root_.Stacks.AlgebraicGeometry.affineSpaceBaseChangeIso (J : Type u) {Y Z : Scheme.{u}} (g : Z ⟶ Y) :
     (pullback ((AffineSpace J Y) ↘ Y) g : Scheme.{u}) ≅ AffineSpace J Z :=
   (pullbackSymmetry _ _) ≪≫
     (pullbackRightPullbackFstIso (terminal.from Y)
@@ -663,22 +663,22 @@ private noncomputable def affineSpaceBaseChangeIso (J : Type u) {Y Z : Scheme.{u
 
 /-- Affine space on a finite index set over a scheme locally of finite type over a field has the
 dimension of the base plus the number of coordinates. -/
-private lemma topologicalKrullDim_affineSpace (k : Type u) [Field k] (J : Type u) [Fintype J]
+private lemma _root_.Stacks.AlgebraicGeometry.topologicalKrullDim_affineSpace (k : Type u) [Field k] (J : Type u) [Fintype J]
     (Z : Scheme.{u}) (s : Z ⟶ Spec (.of k)) [LocallyOfFiniteType s] :
     topologicalKrullDim (AffineSpace J Z) =
       topologicalKrullDim Z + (Fintype.card J : WithBot ℕ∞) := by
   calc topologicalKrullDim (AffineSpace J Z)
       = topologicalKrullDim (pullback ((AffineSpace J (Spec (.of k))) ↘ Spec (.of k)) s :
           Scheme.{u}) :=
-        (Scheme.homeoOfIso (affineSpaceBaseChangeIso J s)).isHomeomorph.topologicalKrullDim_eq.symm
+        (Scheme.homeoOfIso (Stacks.AlgebraicGeometry.affineSpaceBaseChangeIso J s)).isHomeomorph.topologicalKrullDim_eq.symm
     _ = topologicalKrullDim (AffineSpace J (Spec (.of k))) + topologicalKrullDim Z :=
-        topologicalKrullDim_pullback k _ s
+        Stacks.AlgebraicGeometry.topologicalKrullDim_pullback k _ s
     _ = topologicalKrullDim Z + (Fintype.card J : WithBot ℕ∞) := by
-        rw [topologicalKrullDim_affineSpace_field]
+        rw [Stacks.AlgebraicGeometry.topologicalKrullDim_affineSpace_field]
         exact add_comm _ _
 
 /-- A scheme isomorphic to an integral scheme is integral. -/
-private lemma isIntegral_of_iso {A B : Scheme.{u}} (e : A ≅ B) [IsIntegral B] : IsIntegral A := by
+private lemma _root_.Stacks.AlgebraicGeometry.isIntegral_of_iso {A B : Scheme.{u}} (e : A ≅ B) [IsIntegral B] : IsIntegral A := by
   rw [isIntegral_iff_irreducibleSpace_and_isReduced]
   exact ⟨e.hom.homeomorph.irreducibleSpace_iff.mpr inferInstance,
     isReduced_of_isOpenImmersion e.hom⟩
@@ -687,34 +687,34 @@ private lemma isIntegral_of_iso {A B : Scheme.{u}} (e : A ≅ B) [IsIntegral B] 
 
 /-- The closure of a point of a scheme locally of finite type over a field has dimension a
 natural number: it is the transcendence degree of the residue field there. -/
-private lemma exists_topologicalKrullDim_closure_eq_natCast (k : Type u) [Field k]
+private lemma _root_.Stacks.AlgebraicGeometry.exists_topologicalKrullDim_closure_eq_natCast (k : Type u) [Field k]
     {T : Scheme.{u}} (s : T ⟶ Spec (.of k)) [LocallyOfFiniteType s] (x : T) :
     ∃ m : ℕ, topologicalKrullDim (closure ({x} : Set T)) = (m : WithBot ℕ∞) := by
   let : Algebra k (T.residueField x) :=
     ((Scheme.ΓSpecIso (.of k)).inv ≫ s.appTop ≫ T.Γevaluation x).hom.toAlgebra
-  have : FinTrdeg k (T.residueField x) := residueField_finTrdeg k s x
+  have : FinTrdeg k (T.residueField x) := Stacks.AlgebraicGeometry.residueField_finTrdeg k s x
   refine ⟨(Cardinal.toENat (Algebra.trdeg k (T.residueField x))).toNat, ?_⟩
-  rw [topologicalKrullDim_closure_singleton_eq_trdeg k T s x]
+  rw [Stacks.AlgebraicGeometry.topologicalKrullDim_closure_singleton_eq_trdeg k T s x]
   exact_mod_cast (ENat.natCast_toNat
     (ne_of_lt ((Cardinal.toENat_lt_top).2 (trdeg_lt_aleph0 k (T.residueField x))))).symm
 
 /-- An irreducible component of a scheme locally of finite type over a field has dimension a
 natural number. -/
-private lemma exists_topologicalKrullDim_component_eq_natCast (k : Type u) [Field k]
+private lemma _root_.Stacks.AlgebraicGeometry.exists_topologicalKrullDim_component_eq_natCast (k : Type u) [Field k]
     {T : Scheme.{u}} (s : T ⟶ Spec (.of k)) [LocallyOfFiniteType s] (W : Set T)
     (hW : W ∈ irreducibleComponents T) :
     ∃ m : ℕ, topologicalKrullDim W = (m : WithBot ℕ∞) := by
-  obtain ⟨m, hm⟩ := exists_topologicalKrullDim_closure_eq_natCast k s hW.1.genericPoint
+  obtain ⟨m, hm⟩ := Stacks.AlgebraicGeometry.exists_topologicalKrullDim_closure_eq_natCast k s hW.1.genericPoint
   refine ⟨m, ?_⟩
   rwa [hW.1.isGenericPoint_genericPoint
     (isClosed_of_mem_irreducibleComponents W hW)] at hm
 
 /-- An irreducible scheme locally of finite type over a field has dimension a natural
 number. -/
-private lemma exists_topologicalKrullDim_eq_natCast_of_irreducible (k : Type u) [Field k]
+private lemma _root_.Stacks.AlgebraicGeometry.exists_topologicalKrullDim_eq_natCast_of_irreducible (k : Type u) [Field k]
     {T : Scheme.{u}} (s : T ⟶ Spec (.of k)) [LocallyOfFiniteType s] [IrreducibleSpace T] :
     ∃ m : ℕ, topologicalKrullDim T = (m : WithBot ℕ∞) := by
-  obtain ⟨m, hm⟩ := exists_topologicalKrullDim_component_eq_natCast k s Set.univ
+  obtain ⟨m, hm⟩ := Stacks.AlgebraicGeometry.exists_topologicalKrullDim_component_eq_natCast k s Set.univ
     (by rw [irreducibleComponents_eq_singleton]; exact rfl)
   exact ⟨m, ((Homeomorph.Set.univ T).isHomeomorph.topologicalKrullDim_eq).symm.trans hm⟩
 
@@ -733,7 +733,7 @@ the empty open `U = ⊥`, where the unique morphism `∅ ⟶ 𝐀^∅_Y` is a Ko
 `AlgebraicGeometry.not_isLocalCompleteIntersectionOfRelativeDimension_of_pos`. The source's
 notion is `AlgebraicGeometry.IsLocalCompleteIntersectionMorphismOfRelativeDimension`, which this
 condition implies (`IsLocalCompleteIntersectionOfRelativeDimension.of_relativeDimension`). -/
-def IsLocalCompleteIntersectionOfRelativeDimension {X Y : Scheme.{u}} (f : X ⟶ Y) (r : ℤ) :
+def _root_.Stacks.AlgebraicGeometry.IsLocalCompleteIntersectionOfRelativeDimension {X Y : Scheme.{u}} (f : X ⟶ Y) (r : ℤ) :
     Prop :=
   (∀ x : X, ∃ (J : Type u) (_ : Fintype J) (U : X.Opens) (_ : x ∈ U)
       (i : U.toScheme ⟶ AffineSpace J Y) (hi : IsImmersion i),
@@ -745,7 +745,7 @@ def IsLocalCompleteIntersectionOfRelativeDimension {X Y : Scheme.{u}} (f : X ⟶
       letI : IsImmersion i := hi
       Stacks.AlgebraicGeometry.RegularIdealSheaf.IsKoszulRegularImmersion i →
         U.ι ≫ f = i ≫ ((AffineSpace J Y) ↘ Y) →
-          ∃ c : ℕ, SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u}
+          ∃ c : ℕ, Stacks.AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u}
             (Stacks.Conormal.conormalSheaf i) c ∧ ((Fintype.card J : ℤ) = r + c))
 
 /-- A morphism `f : X ⟶ Y` is a **local complete intersection morphism of relative dimension
@@ -761,23 +761,23 @@ smooth part and `c`, the rank of the conormal sheaf, is the codimension of the K
 part. The relative dimension is an integer, negative for a regular immersion. The projection
 `𝐀^n_Y ⟶ Y` has relative dimension `n`, by
 `AlgebraicGeometry.isLocalCompleteIntersectionMorphismOfRelativeDimension_affineSpace`. -/
-def IsLocalCompleteIntersectionMorphismOfRelativeDimension {X Y : Scheme.{u}} (f : X ⟶ Y)
+def _root_.Stacks.AlgebraicGeometry.IsLocalCompleteIntersectionMorphismOfRelativeDimension {X Y : Scheme.{u}} (f : X ⟶ Y)
     (r : ℤ) : Prop :=
   ∀ x : X, ∃ (J : Type u) (_ : Fintype J) (U : X.Opens) (_ : x ∈ U)
     (i : U.toScheme ⟶ AffineSpace J Y) (hi : IsImmersion i),
     letI : IsImmersion i := hi
     Stacks.AlgebraicGeometry.RegularIdealSheaf.IsKoszulRegularImmersion i ∧
       U.ι ≫ f = i ≫ ((AffineSpace J Y) ↘ Y) ∧
-      ∃ c : ℕ, SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u}
+      ∃ c : ℕ, Stacks.AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u}
         (Stacks.Conormal.conormalSheaf i) c ∧ (Fintype.card J : ℤ) = r + c
 
 /-- The condition `AlgebraicGeometry.IsLocalCompleteIntersectionOfRelativeDimension` implies
 `AlgebraicGeometry.IsLocalCompleteIntersectionMorphismOfRelativeDimension`: the rank condition
 it imposes on every factorization holds in particular on the chosen one. -/
-theorem IsLocalCompleteIntersectionOfRelativeDimension.of_relativeDimension
+theorem _root_.Stacks.AlgebraicGeometry.IsLocalCompleteIntersectionOfRelativeDimension.of_relativeDimension
     {X Y : Scheme.{u}} {f : X ⟶ Y} {r : ℤ}
-    (h : IsLocalCompleteIntersectionOfRelativeDimension f r) :
-    IsLocalCompleteIntersectionMorphismOfRelativeDimension f r := by
+    (h : Stacks.AlgebraicGeometry.IsLocalCompleteIntersectionOfRelativeDimension f r) :
+    Stacks.AlgebraicGeometry.IsLocalCompleteIntersectionMorphismOfRelativeDimension f r := by
   intro x
   obtain ⟨J, hJ, U, hxU, i, hi, hkos, hfac⟩ := h.1 x
   let : Fintype J := hJ
@@ -792,10 +792,10 @@ are natural numbers.
 This is the second of the two bounds of Tag 0AZN, under the hypotheses the source gives that
 bound. The tag is registered on the statement of both bounds,
 `AlgebraicGeometry.topologicalKrullDim_component_pullback_lower_bounds`. -/
-theorem IsLocalCompleteIntersectionMorphismOfRelativeDimension.exists_add_le_topologicalKrullDim
+theorem _root_.Stacks.AlgebraicGeometry.IsLocalCompleteIntersectionMorphismOfRelativeDimension.exists_add_le_topologicalKrullDim
     (k : Type u) [Field k] {X Y : Scheme.{u}} (sX : X ⟶ Spec (.of k)) (sY : Y ⟶ Spec (.of k))
-    [IsVariety k sX] [IsVariety k sY] (f : X ⟶ Y) (r : ℤ)
-    (hlci : IsLocalCompleteIntersectionMorphismOfRelativeDimension f r)
+    [Stacks.AlgebraicGeometry.IsVariety k sX] [Stacks.AlgebraicGeometry.IsVariety k sY] (f : X ⟶ Y) (r : ℤ)
+    (hlci : Stacks.AlgebraicGeometry.IsLocalCompleteIntersectionMorphismOfRelativeDimension f r)
     (I : Y.IdealSheafData) [IsIntegral I.subscheme]
     (W : Set (pullback f I.subschemeι : Scheme.{u}))
     (hW : W ∈ irreducibleComponents (pullback f I.subschemeι : Scheme.{u})) :
@@ -811,15 +811,15 @@ theorem IsLocalCompleteIntersectionMorphismOfRelativeDimension.exists_add_le_top
   have : CompactSpace T :=
     (show IsClosedImmersion (pullback.fst f I.subschemeι) from
       inferInstance).isClosedEmbedding.compactSpace
-  have : IsNoetherian T := isNoetherian_of_compact_ofFiniteType sT
-  have : IsNoetherian X := isNoetherian_of_compact_ofFiniteType sX
+  have : IsNoetherian T := Stacks.AlgebraicGeometry.isNoetherian_of_compact_ofFiniteType sT
+  have : IsNoetherian X := Stacks.AlgebraicGeometry.isNoetherian_of_compact_ofFiniteType sX
   obtain ⟨x, -, hxW, -⟩ :=
-    exists_closed_point_mem_unique_irreducibleComponent k T sT W hW
+    Stacks.AlgebraicGeometry.exists_closed_point_mem_unique_irreducibleComponent k T sT W hW
   obtain ⟨J, hJ, U, hxU, i, hi, hkos, hfac, c, hc, hcard⟩ :=
     hlci ((pullback.fst f I.subschemeι).base x)
   let : Fintype J := hJ
   have : IsImmersion i := hi
-  have : SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u}
+  have : Stacks.AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u}
     (Stacks.Conormal.conormalSheaf i) c := hc
   let o : (pullback U.ι (pullback.fst f I.subschemeι) : Scheme.{u}) ⟶ T :=
     pullback.snd U.ι (pullback.fst f I.subschemeι)
@@ -827,11 +827,11 @@ theorem IsLocalCompleteIntersectionMorphismOfRelativeDimension.exists_add_le_top
   have hxo : x ∈ Set.range o.base := by
     rw [IsOpenImmersion.range_pullbackSnd]
     simpa using hxU
-  obtain ⟨V, hV, hVle⟩ := exists_component_preimage_dim_le o W hW ⟨x, hxW, hxo⟩
+  obtain ⟨V, hV, hVle⟩ := Stacks.AlgebraicGeometry.exists_component_preimage_dim_le o W hW ⟨x, hxW, hxo⟩
   let e₁ : (pullback U.ι (pullback.fst f I.subschemeι) : Scheme.{u}) ≅
       (pullback (U.ι ≫ f) I.subschemeι : Scheme.{u}) :=
     pullbackRightPullbackFstIso f I.subschemeι U.ι
-  obtain ⟨V₁, hV₁, hV₁dim⟩ := exists_component_iso_dim_eq e₁.symm V hV
+  obtain ⟨V₁, hV₁, hV₁dim⟩ := Stacks.AlgebraicGeometry.exists_component_iso_dim_eq e₁.symm V hV
   let π : AffineSpace J Y ⟶ Y := (AffineSpace J Y) ↘ Y
   let Q : Scheme.{u} := pullback π I.subschemeι
   let q : Q ⟶ AffineSpace J Y := pullback.fst π I.subschemeι
@@ -839,25 +839,25 @@ theorem IsLocalCompleteIntersectionMorphismOfRelativeDimension.exists_add_le_top
     pullbackRightPullbackFstIso π I.subschemeι i ≪≫
       eqToIso (congrArg
         (fun a : U.toScheme ⟶ Y => (pullback a I.subschemeι : Scheme.{u})) hfac.symm)
-  obtain ⟨V₂, hV₂, hV₂dim⟩ := exists_component_iso_dim_eq e₂ V₁ hV₁
-  have : IsIntegral Q := isIntegral_of_iso (affineSpaceBaseChangeIso J I.subschemeι)
+  obtain ⟨V₂, hV₂, hV₂dim⟩ := Stacks.AlgebraicGeometry.exists_component_iso_dim_eq e₂ V₁ hV₁
+  have : IsIntegral Q := Stacks.AlgebraicGeometry.isIntegral_of_iso (Stacks.AlgebraicGeometry.affineSpaceBaseChangeIso J I.subschemeι)
   have : IsClosedImmersion q := inferInstance
   have : LocallyOfFiniteType (π ≫ sY) := inferInstance
   have : TopologicalSpace.NoetherianSpace U.toScheme :=
     U.ι.isOpenEmbedding.isInducing.noetherianSpace
   have : CompactSpace U.toScheme := inferInstance
   have hdimQ : topologicalKrullDim Q ≤ topologicalKrullDim V₂ + (c : WithBot ℕ∞) :=
-    topologicalKrullDim_le_component_pullback_add_of_conormal_rank
+    Stacks.AlgebraicGeometry.topologicalKrullDim_le_component_pullback_add_of_conormal_rank
       k (π ≫ sY) i c q V₂ hV₂
   have hdimQ' : topologicalKrullDim Q =
       topologicalKrullDim I.subscheme + (Fintype.card J : WithBot ℕ∞) := by
     calc topologicalKrullDim Q
         = topologicalKrullDim (AffineSpace J I.subscheme) :=
           (Scheme.homeoOfIso
-            (affineSpaceBaseChangeIso J I.subschemeι)).isHomeomorph.topologicalKrullDim_eq
-      _ = _ := topologicalKrullDim_affineSpace k J I.subscheme sI
-  obtain ⟨d, hd⟩ := exists_topologicalKrullDim_eq_natCast_of_irreducible k sI
-  obtain ⟨m, hm⟩ := exists_topologicalKrullDim_component_eq_natCast k sT W hW
+            (Stacks.AlgebraicGeometry.affineSpaceBaseChangeIso J I.subschemeι)).isHomeomorph.topologicalKrullDim_eq
+      _ = _ := Stacks.AlgebraicGeometry.topologicalKrullDim_affineSpace k J I.subscheme sI
+  obtain ⟨d, hd⟩ := Stacks.AlgebraicGeometry.exists_topologicalKrullDim_eq_natCast_of_irreducible k sI
+  obtain ⟨m, hm⟩ := Stacks.AlgebraicGeometry.exists_topologicalKrullDim_component_eq_natCast k sT W hW
   refine ⟨d, m, hd, hm, ?_⟩
   have key : (d : WithBot ℕ∞) + (Fintype.card J : WithBot ℕ∞) ≤
       (m : WithBot ℕ∞) + (c : WithBot ℕ∞) := by
@@ -873,10 +873,10 @@ theorem IsLocalCompleteIntersectionMorphismOfRelativeDimension.exists_add_le_top
 unsatisfiable for `r ≥ 1` (see its docstring), so this is not the source's part (2), which is
 `IsLocalCompleteIntersectionMorphismOfRelativeDimension.exists_add_le_topologicalKrullDim`; it is
 deduced from it. -/
-theorem exists_add_relativeDimension_le_topologicalKrullDim_component_pullback
+theorem _root_.Stacks.AlgebraicGeometry.exists_add_relativeDimension_le_topologicalKrullDim_component_pullback
     (k : Type u) [Field k] {X Y : Scheme.{u}} (sX : X ⟶ Spec (.of k)) (sY : Y ⟶ Spec (.of k))
-    [IsVariety k sX] [IsVariety k sY] (f : X ⟶ Y) (r : ℤ)
-    (hlci : IsLocalCompleteIntersectionOfRelativeDimension f r)
+    [Stacks.AlgebraicGeometry.IsVariety k sX] [Stacks.AlgebraicGeometry.IsVariety k sY] (f : X ⟶ Y) (r : ℤ)
+    (hlci : Stacks.AlgebraicGeometry.IsLocalCompleteIntersectionOfRelativeDimension f r)
     (I : Y.IdealSheafData) [IsIntegral I.subscheme]
     (W : Set (pullback f I.subschemeι : Scheme.{u}))
     (hW : W ∈ irreducibleComponents (pullback f I.subschemeι : Scheme.{u})) :
@@ -920,21 +920,21 @@ an inequality in `ℤ`. The two bounds are \
 exists_add_le_topologicalKrullDim`. The relative-dimension condition here replaces \
 `AlgebraicGeometry.IsLocalCompleteIntersectionOfRelativeDimension`, which imposes its rank \
 condition also over the empty open and is therefore unsatisfiable for `r ≥ 1`."]
-theorem topologicalKrullDim_component_pullback_lower_bounds
+theorem _root_.Stacks.AlgebraicGeometry.topologicalKrullDim_component_pullback_lower_bounds
     (k : Type u) [Field k] {X Y : Scheme.{u}} (sX : X ⟶ Spec (.of k)) (sY : Y ⟶ Spec (.of k))
-    [IsVariety k sX] [IsVariety k sY] (f : X ⟶ Y)
+    [Stacks.AlgebraicGeometry.IsVariety k sX] [Stacks.AlgebraicGeometry.IsVariety k sY] (f : X ⟶ Y)
     (I : Y.IdealSheafData) [IsIntegral I.subscheme]
     (W : Set (pullback f I.subschemeι : Scheme.{u}))
     (hW : W ∈ irreducibleComponents (pullback f I.subschemeι : Scheme.{u})) :
     (∀ [IsImmersion f], Stacks.AlgebraicGeometry.RegularIdealSheaf.IsRegularImmersion f →
-        ∀ (c : ℕ) [SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u}
+        ∀ (c : ℕ) [Stacks.AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u}
           (Stacks.Conormal.conormalSheaf f) c],
           topologicalKrullDim I.subscheme ≤ topologicalKrullDim W + (c : WithBot ℕ∞)) ∧
-      (∀ r : ℤ, IsLocalCompleteIntersectionMorphismOfRelativeDimension f r →
+      (∀ r : ℤ, Stacks.AlgebraicGeometry.IsLocalCompleteIntersectionMorphismOfRelativeDimension f r →
         ∃ d m : ℕ, topologicalKrullDim I.subscheme = (d : WithBot ℕ∞) ∧
           topologicalKrullDim W = (m : WithBot ℕ∞) ∧ (d : ℤ) + r ≤ (m : ℤ)) := by
   refine ⟨fun _ c => ?_, fun r hlci => ?_⟩
-  · exact topologicalKrullDim_le_component_pullback_add_of_isRegularImmersion k sX sY f c I W hW
+  · exact Stacks.AlgebraicGeometry.topologicalKrullDim_le_component_pullback_add_of_isRegularImmersion k sX sY f c I W hW
   · exact hlci.exists_add_le_topologicalKrullDim k sX sY f r I W hW
 
 /-- The two bounds of Tag 0AZN in one statement, with part (2) stated for the condition
@@ -943,22 +943,22 @@ unsatisfiable for every `r ≥ 1` (see its docstring), so the second clause is n
 part (2) and this is not the statement of Tag 0AZN, which is
 `AlgebraicGeometry.topologicalKrullDim_component_pullback_lower_bounds`; the first clause is the
 source's part (1). -/
-theorem topologicalKrullDim_component_pullback_bounds
+theorem _root_.Stacks.AlgebraicGeometry.topologicalKrullDim_component_pullback_bounds
     (k : Type u) [Field k] {X Y : Scheme.{u}} (sX : X ⟶ Spec (.of k)) (sY : Y ⟶ Spec (.of k))
-    [IsVariety k sX] [IsVariety k sY] (f : X ⟶ Y)
+    [Stacks.AlgebraicGeometry.IsVariety k sX] [Stacks.AlgebraicGeometry.IsVariety k sY] (f : X ⟶ Y)
     (I : Y.IdealSheafData) [IsIntegral I.subscheme]
     (W : Set (pullback f I.subschemeι : Scheme.{u}))
     (hW : W ∈ irreducibleComponents (pullback f I.subschemeι : Scheme.{u})) :
     (∀ [IsImmersion f], Stacks.AlgebraicGeometry.RegularIdealSheaf.IsRegularImmersion f →
-        ∀ (c : ℕ) [SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u}
+        ∀ (c : ℕ) [Stacks.AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u}
           (Stacks.Conormal.conormalSheaf f) c],
           topologicalKrullDim I.subscheme ≤ topologicalKrullDim W + (c : WithBot ℕ∞)) ∧
-      (∀ r : ℤ, IsLocalCompleteIntersectionOfRelativeDimension f r →
+      (∀ r : ℤ, Stacks.AlgebraicGeometry.IsLocalCompleteIntersectionOfRelativeDimension f r →
         ∃ d m : ℕ, topologicalKrullDim I.subscheme = (d : WithBot ℕ∞) ∧
           topologicalKrullDim W = (m : WithBot ℕ∞) ∧ (d : ℤ) + r ≤ (m : ℤ)) := by
   refine ⟨fun _ c => ?_, fun r hlci => ?_⟩
-  · exact topologicalKrullDim_le_component_pullback_add_of_isRegularImmersion k sX sY f c I W hW
-  · exact exists_add_relativeDimension_le_topologicalKrullDim_component_pullback k sX sY f r
+  · exact Stacks.AlgebraicGeometry.topologicalKrullDim_le_component_pullback_add_of_isRegularImmersion k sX sY f c I W hW
+  · exact Stacks.AlgebraicGeometry.exists_add_relativeDimension_le_topologicalKrullDim_component_pullback k sX sY f r
       hlci I W hW
 
 end AlgebraicGeometry

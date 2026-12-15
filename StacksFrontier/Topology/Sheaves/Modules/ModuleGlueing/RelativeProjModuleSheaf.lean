@@ -130,7 +130,7 @@ public theorem fibreMap_comp_of_eq (φ : 𝒜 →+*ᵍ ℬ) (hφ : ℬ₊ ≤ �
     (f' : N →ₛₗ[ψ.toRingHom] P) (χ : 𝒜 →+*ᵍ 𝒞) (hχ : 𝒞₊ ≤ 𝒜₊.map χ) (hc : χ = ψ.comp φ)
     (fχ : M →ₛₗ[χ.toRingHom] P) (hfc : ∀ m : M, fχ m = f' (f m))
     (x : ProjectiveSpectrum 𝒞) {Q : ProjectiveSpectrum 𝒜 → Prop}
-    (a : ∀ q : Subtype Q, ModuleFiber (M := M) 𝒜 q.val)
+    (a : ∀ q : Subtype Q, AlgebraicGeometry.ProjectiveSpectrum.Proj.ModuleFiber (M := M) 𝒜 q.val)
     (h₁ : Q (ProjectiveSpectrum.comapFun χ hχ x))
     (h₂ : Q (ProjectiveSpectrum.comapFun φ hφ (ProjectiveSpectrum.comapFun ψ hψ x))) :
     fibreMap χ hχ fχ x (a ⟨_, h₁⟩)
@@ -150,7 +150,7 @@ variable {s : Situation.{u}} (ℳ : SheafOfModules.LeftGradedModule.{u, u, u, u,
 over the graded ring of sections of the algebra over `W`. -/
 public noncomputable abbrev moduleChart (W : s.base.affineOpens) :
     (AlgebraicGeometry.Proj (s.sectionRingGrading W.val)).Modules :=
-  associatedModuleSheaf (s.sectionRingGrading W.val) (sectionModuleGrading ℳ W.val)
+  AlgebraicGeometry.ProjectiveSpectrum.Proj.associatedModuleSheaf (s.sectionRingGrading W.val) (sectionModuleGrading ℳ W.val)
 
 /-- Restriction of sections along an equality of opens is bijective. -/
 private theorem bijective_presheaf_map_eqToHom {Y : Scheme.{u}} (Z : Y.Modules)

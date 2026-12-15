@@ -23,6 +23,7 @@ each `i`, an ideal `J ⊆ R` with `R ⧸ J` finite over `A` killing the `R`-modu
   statement for an object of `D(R)`.
 -/
 
+namespace Stacks
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits
@@ -118,3 +119,4 @@ theorem exists_ideal_finite_quotient_smul_homologyFunctor_eq_zero
 end StacksDraft.PseudoCoherence
 
 end
+end Stacks

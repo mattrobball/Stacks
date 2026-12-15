@@ -17,17 +17,19 @@ proof of Stacks 0A1M).
 * `AlgebraicGeometry.Space.tensorPullbackComplexNatTrans_triangleOfSESδ`
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.pullbackModules_smallEtale_additive
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
   {X Y : AlgebraicSpaces B S hS}
 
 attribute [local instance] HasDerivedCategory.standard
@@ -144,3 +146,4 @@ theorem tensorPullbackComplexNatTrans_triangleOfSESδ
 end AlgebraicGeometry.Space
 
 end
+end Stacks

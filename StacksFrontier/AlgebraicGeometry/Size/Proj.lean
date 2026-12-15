@@ -51,9 +51,10 @@ not done here.
 * [Stacks Project, Tag 000R](https://stacks.math.columbia.edu/tag/000R)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open AlgebraicGeometry Cardinal CategoryTheory HomogeneousLocalization
+open _root_.AlgebraicGeometry _root_.Cardinal _root_.CategoryTheory HomogeneousLocalization
 
 universe u
 
@@ -102,7 +103,7 @@ The standard affine charts of `AlgebraicGeometry.Proj.affineOpenCover` cover `Pr
 are at most `max ℵ₀ #A` of them (`Cardinal.mk_sigma_pnat_graded_le`) and each is the spectrum
 of a degree-zero localization, which has at most `max ℵ₀ #A` elements
 (`Cardinal.mk_homogeneousLocalizationAway_le`), so Stacks 000Q gives the bound. -/
-theorem Scheme.size_Proj_le : (Proj 𝒜).size ≤ max ℵ₀ #A := by
+theorem Scheme.size_Proj_le : (size (Proj 𝒜)) ≤ max ℵ₀ #A := by
   have : Nonempty (Proj.affineOpenCover 𝒜).openCover.I₀ :=
     ⟨⟨1, (0 : A), zero_mem _⟩⟩
   refine (Scheme.size_le_of_iSup_eq_top
@@ -110,7 +111,7 @@ theorem Scheme.size_Proj_le : (Proj 𝒜).size ≤ max ℵ₀ #A := by
     (Proj.affineOpenCover 𝒜).openCover.iSup_opensRange).trans
     (max_le (Cardinal.mk_sigma_pnat_graded_le 𝒜) (ciSup_le' fun i => ?_))
   rw [← Scheme.size_congr ((Proj.affineOpenCover 𝒜).openCover.f i).isoOpensRange]
-  change (Spec (CommRingCat.of (HomogeneousLocalization.Away 𝒜 (i.2 : A)))).size ≤ max ℵ₀ #A
+  change (size (Spec (CommRingCat.of (HomogeneousLocalization.Away 𝒜 (i.2 : A))))) ≤ max ℵ₀ #A
   rw [Scheme.size_Spec]
   exact max_le (le_max_left _ _) (Cardinal.mk_homogeneousLocalizationAway_le 𝒜 _)
 
@@ -128,3 +129,4 @@ theorem BigFppfSite.contains_Proj (B : BigFppfSite.{u}) (hA : #A < B.cutoff) :
 end AlgebraicGeometry
 
 end
+end Stacks

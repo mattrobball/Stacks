@@ -172,10 +172,10 @@ Mathlib has this comparison only for points (`Order.coheight`), not for irreduci
 subsets; the order isomorphism `irreducibleSetEquivPoints` between the two, available because a
 scheme is sober and `T0`, is what identifies them. -/
 theorem codimension_closureSingleton_eq_coheight {X : Scheme.{u}} (x : X) :
-    codimension (IrreducibleCloseds.closureSingleton x) = Order.coheight x := by
-  have h : IrreducibleCloseds.closureSingleton x = irreducibleSetEquivPoints.symm x :=
+    codimension (TopologicalSpace.IrreducibleCloseds.closureSingleton x) = Order.coheight x := by
+  have h : TopologicalSpace.IrreducibleCloseds.closureSingleton x = irreducibleSetEquivPoints.symm x :=
     IrreducibleCloseds.ext (by
-      rw [IrreducibleCloseds.coe_closureSingleton, coe_irreducibleEquivPoints_symm_apply])
+      rw [TopologicalSpace.IrreducibleCloseds.coe_closureSingleton, coe_irreducibleEquivPoints_symm_apply])
   rw [codimension_eq_coheight, h]
   exact Order.coheight_orderIso irreducibleSetEquivPoints.symm x
 
@@ -184,14 +184,14 @@ ring at that point. -/
 @[ega "IV 21.6.2" "partial", sga "1 II 5.9" "partial"]
 theorem ringKrullDim_stalk_eq_codimension_closureSingleton {X : Scheme.{u}} (x : X) :
     ringKrullDim (X.presheaf.stalk x) =
-      (codimension (IrreducibleCloseds.closureSingleton x) : WithBot ℕ∞) := by
+      (codimension (TopologicalSpace.IrreducibleCloseds.closureSingleton x) : WithBot ℕ∞) := by
   rw [ringKrullDim_stalk_eq_coheight, codimension_closureSingleton_eq_coheight]
 
 /-- The codimension-one condition on a point of a scheme says exactly that its local ring has
 Krull dimension one. This is the ring-theoretic reading of the hypothesis `hcodim` of tag
 0BXL. -/
 theorem codimension_closureSingleton_eq_one_iff {X : Scheme.{u}} (x : X) :
-    codimension (IrreducibleCloseds.closureSingleton x) = 1 ↔
+    codimension (TopologicalSpace.IrreducibleCloseds.closureSingleton x) = 1 ↔
       ringKrullDim (X.presheaf.stalk x) = 1 := by
   rw [ringKrullDim_stalk_eq_codimension_closureSingleton]
   exact ⟨fun h => by rw [h]; rfl, fun h => by exact_mod_cast h⟩
@@ -213,7 +213,7 @@ subscheme. -/
 def idealOfClosedSubscheme {Z : Scheme.{u}} (i : Z ⟶ AlgebraicGeometry.Proj 𝒮)
     [IsClosedImmersion i] : Ideal S :=
   Ideal.span {a : S | ∃ (n : ℕ) (b : 𝒮 n), (b : S) = a ∧
-    pullbackGlobalSections i (twistingSheaf 𝒮 (n : ℤ)) (degreeSection 𝒮 n b) = 0}
+    pullbackGlobalSections i (ProjectiveSpectrum.Proj.twistingSheaf 𝒮 (n : ℤ)) (ProjectiveSpectrum.Proj.degreeSection 𝒮 n b) = 0}
 
 /-- Tag 05AK, part (2): a point of a scheme is embedded when it is an associated point of the
 structure sheaf which is a proper specialization of another associated point. -/
@@ -242,7 +242,7 @@ theorem isPrincipal_of_codimension_one_of_associatedPrimes_height_eq_one (R : Ty
     (i : Z ⟶ AlgebraicGeometry.Proj (MvPolynomial.homogeneousSubmodule (Fin (n + 1)) R))
     [IsClosedImmersion i] (_hno : HasNoEmbeddedPoints Z)
     (_hcodim : ∀ W ∈ irreducibleComponents Z, ∀ x : Z,
-      IsGenericPoint x W → codimension (IrreducibleCloseds.closureSingleton (i.base x)) = 1)
+      IsGenericPoint x W → codimension (TopologicalSpace.IrreducibleCloseds.closureSingleton (i.base x)) = 1)
     (hassoc : ∀ p ∈ Submodule.associatedPrimes
         (idealOfClosedSubscheme (MvPolynomial.homogeneousSubmodule (Fin (n + 1)) R) i),
       p.height = 1) :

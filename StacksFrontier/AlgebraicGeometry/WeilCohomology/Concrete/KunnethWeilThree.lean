@@ -68,7 +68,7 @@ variable (hA5 : 𝔇.KunnethAxiom) (X Y : (SmoothProjectiveScheme k).FullSubcate
 
 /-- The linear form `λ_X ⊗ λ_Y` on `H^*(X × Y) = H^*(X) ⊗ H^*(Y)` (by (A5)), in the coordinates of
 the twists: `pr₁^*a ∪ pr₂^*b ↦ λ_X(a) λ_Y(b)`. -/
-def kunnethTraceForm : 𝔇.H (prod X Y) →ₗ[F] F :=
+def kunnethTraceForm : 𝔇.H (WeilCohomology.SmoothProjectiveScheme.prod X Y) →ₗ[F] F :=
   TensorProduct.lift ((LinearMap.mul F F).compl₁₂ (𝔇.untwistTrace X d lamX)
     (𝔇.untwistTrace Y e lamY)) ∘ₗ (𝔇.kunnethEquiv hA5 X Y).symm.toLinearMap
 
@@ -85,17 +85,17 @@ theorem kunnethTraceForm_kunnethMap (a : 𝔇.H X) (b : 𝔇.H Y) :
 Künneth isomorphism of (A5): `pr₁^*a ∪ pr₂^*b ↦ λ_X(a) λ_Y(b)`, the trace maps vanishing outside
 their degree. -/
 def productTrace :
-    tateTwist F 𝔇.tate (𝔇.grade (prod X Y) (2 * ((d + e : ℕ) : ℤ))) (d + e : ℕ) →ₗ[F] F :=
-  𝔇.kunnethTraceForm hA5 X Y d e lamX lamY ∘ₗ (𝔇.grade (prod X Y) _).subtype ∘ₗ
+    tateTwist F 𝔇.tate (𝔇.grade (WeilCohomology.SmoothProjectiveScheme.prod X Y) (2 * ((d + e : ℕ) : ℤ))) (d + e : ℕ) →ₗ[F] F :=
+  𝔇.kunnethTraceForm hA5 X Y d e lamX lamY ∘ₗ (𝔇.grade (WeilCohomology.SmoothProjectiveScheme.prod X Y) _).subtype ∘ₗ
     (tateTwistCoordinates 𝔇.coord ((d + e : ℕ) : ℤ)).toLinearMap
 
 /-- `λ_X ⊗ λ_Y` on a twisted class is `kunnethTraceForm` applied to its coordinates. -/
-theorem productTrace_apply (z : tateTwist F 𝔇.tate (𝔇.grade (prod X Y) (2 * ((d + e : ℕ) : ℤ)))
+theorem productTrace_apply (z : tateTwist F 𝔇.tate (𝔇.grade (WeilCohomology.SmoothProjectiveScheme.prod X Y) (2 * ((d + e : ℕ) : ℤ)))
     (d + e : ℕ)) :
     𝔇.productTrace hA5 X Y d e lamX lamY z =
       𝔇.kunnethTraceForm hA5 X Y d e lamX lamY
-        (tateTwistCoordinates (V := 𝔇.grade (prod X Y) (2 * ((d + e : ℕ) : ℤ))) 𝔇.coord
-          ((d + e : ℕ) : ℤ) z : 𝔇.H (prod X Y)) :=
+        (tateTwistCoordinates (V := 𝔇.grade (WeilCohomology.SmoothProjectiveScheme.prod X Y) (2 * ((d + e : ℕ) : ℤ))) 𝔇.coord
+          ((d + e : ℕ) : ℤ) z : 𝔇.H (WeilCohomology.SmoothProjectiveScheme.prod X Y)) :=
   rfl
 
 /-- A trace map on a class `x` of degree `2d` is `λ` of its preimage under the coordinates. -/
@@ -111,10 +111,10 @@ private theorem untwistTrace_of_mem (X : (SmoothProjectiveScheme k).FullSubcateg
 `λ_X(a) λ_Y(b)`. -/
 theorem untwistTrace_productTrace_kunnethMap {i j : ℤ} {a : 𝔇.H X} {b : 𝔇.H Y}
     (ha : a ∈ 𝔇.grade X i) (hb : b ∈ 𝔇.grade Y j) :
-    𝔇.untwistTrace (prod X Y) (d + e) (𝔇.productTrace hA5 X Y d e lamX lamY)
+    𝔇.untwistTrace (WeilCohomology.SmoothProjectiveScheme.prod X Y) (d + e) (𝔇.productTrace hA5 X Y d e lamX lamY)
         (𝔇.kunnethMap X Y (a ⊗ₜ b)) =
       𝔇.untwistTrace X d lamX a * 𝔇.untwistTrace Y e lamY b := by
-  have hmem : 𝔇.kunnethMap X Y (a ⊗ₜ b) ∈ 𝔇.grade (prod X Y) (i + j) :=
+  have hmem : 𝔇.kunnethMap X Y (a ⊗ₜ b) ∈ 𝔇.grade (WeilCohomology.SmoothProjectiveScheme.prod X Y) (i + j) :=
     SetLike.GradedMul.mul_mem (𝔇.pull_grade _ _ _ ha) (𝔇.pull_grade _ _ _ hb)
   by_cases hij : i + j = 2 * ((d + e : ℕ) : ℤ)
   · rw [untwistTrace_of_mem _ _ _ _ _ (hij ▸ hmem), productTrace_apply,
@@ -128,25 +128,25 @@ theorem untwistTrace_productTrace_kunnethMap {i j : ℤ} {a : 𝔇.H X} {b : �
 /-- Pullback along `pr₁ × pr₁ : (X × Y)² ⟶ X × X` of `pr₁^*a` is `pr₁^*pr₁^*a`. -/
 theorem pull_prodMap_fst_fst (a : 𝔇.H X) :
     𝔇.pull (prodMap (fst X Y) (fst X Y)) (𝔇.pull (fst X X) a) =
-      𝔇.pull (fst (prod X Y) (prod X Y)) (𝔇.pull (fst X Y) a) := by
+      𝔇.pull (fst (WeilCohomology.SmoothProjectiveScheme.prod X Y) (WeilCohomology.SmoothProjectiveScheme.prod X Y)) (𝔇.pull (fst X Y) a) := by
   rw [← AlgHom.comp_apply, ← 𝔇.pull_comp, prodMap_fst, 𝔇.pull_comp, AlgHom.comp_apply]
 
 /-- Pullback along `pr₁ × pr₁ : (X × Y)² ⟶ X × X` of `pr₂^*a` is `pr₂^*pr₁^*a`. -/
 theorem pull_prodMap_fst_snd (a : 𝔇.H X) :
     𝔇.pull (prodMap (fst X Y) (fst X Y)) (𝔇.pull (snd X X) a) =
-      𝔇.pull (snd (prod X Y) (prod X Y)) (𝔇.pull (fst X Y) a) := by
+      𝔇.pull (snd (WeilCohomology.SmoothProjectiveScheme.prod X Y) (WeilCohomology.SmoothProjectiveScheme.prod X Y)) (𝔇.pull (fst X Y) a) := by
   rw [← AlgHom.comp_apply, ← 𝔇.pull_comp, prodMap_snd, 𝔇.pull_comp, AlgHom.comp_apply]
 
 /-- Pullback along `pr₂ × pr₂ : (X × Y)² ⟶ Y × Y` of `pr₁^*b` is `pr₁^*pr₂^*b`. -/
 theorem pull_prodMap_snd_fst (b : 𝔇.H Y) :
     𝔇.pull (prodMap (snd X Y) (snd X Y)) (𝔇.pull (fst Y Y) b) =
-      𝔇.pull (fst (prod X Y) (prod X Y)) (𝔇.pull (snd X Y) b) := by
+      𝔇.pull (fst (WeilCohomology.SmoothProjectiveScheme.prod X Y) (WeilCohomology.SmoothProjectiveScheme.prod X Y)) (𝔇.pull (snd X Y) b) := by
   rw [← AlgHom.comp_apply, ← 𝔇.pull_comp, prodMap_fst, 𝔇.pull_comp, AlgHom.comp_apply]
 
 /-- Pullback along `pr₂ × pr₂ : (X × Y)² ⟶ Y × Y` of `pr₂^*b` is `pr₂^*pr₂^*b`. -/
 theorem pull_prodMap_snd_snd (b : 𝔇.H Y) :
     𝔇.pull (prodMap (snd X Y) (snd X Y)) (𝔇.pull (snd Y Y) b) =
-      𝔇.pull (snd (prod X Y) (prod X Y)) (𝔇.pull (snd X Y) b) := by
+      𝔇.pull (snd (WeilCohomology.SmoothProjectiveScheme.prod X Y) (WeilCohomology.SmoothProjectiveScheme.prod X Y)) (𝔇.pull (snd X Y) b) := by
   rw [← AlgHom.comp_apply, ← 𝔇.pull_comp, prodMap_snd, 𝔇.pull_comp, AlgHom.comp_apply]
 
 /-- **The product of the pullbacks of two Künneth classes**: for homogeneous `a, b ∈ H^*(X)` and
@@ -157,11 +157,11 @@ theorem pull_kunnethMap_mul_pull_kunnethMap {j i' : ℤ} (a b : 𝔇.H X) (a' b'
     (hb : b ∈ 𝔇.grade X j) (ha' : a' ∈ 𝔇.grade Y i') :
     𝔇.pull (prodMap (fst X Y) (fst X Y)) (𝔇.kunnethMap X X (a ⊗ₜ b)) *
         𝔇.pull (prodMap (snd X Y) (snd X Y)) (𝔇.kunnethMap Y Y (a' ⊗ₜ b')) =
-      (Int.negOnePow (j * i') : ℤ) • 𝔇.kunnethMap (prod X Y) (prod X Y)
+      (Int.negOnePow (j * i') : ℤ) • 𝔇.kunnethMap (WeilCohomology.SmoothProjectiveScheme.prod X Y) (WeilCohomology.SmoothProjectiveScheme.prod X Y)
         (𝔇.kunnethMap X Y (a ⊗ₜ a') ⊗ₜ 𝔇.kunnethMap X Y (b ⊗ₜ b')) := by
-  set P := prod (prod X Y) (prod X Y)
-  have hcomm := 𝔇.graded_comm P j i' (𝔇.pull (snd (prod X Y) (prod X Y)) (𝔇.pull (fst X Y) b))
-    (𝔇.pull (fst (prod X Y) (prod X Y)) (𝔇.pull (snd X Y) a'))
+  set P := WeilCohomology.SmoothProjectiveScheme.prod (WeilCohomology.SmoothProjectiveScheme.prod X Y) (WeilCohomology.SmoothProjectiveScheme.prod X Y)
+  have hcomm := 𝔇.graded_comm P j i' (𝔇.pull (snd (WeilCohomology.SmoothProjectiveScheme.prod X Y) (WeilCohomology.SmoothProjectiveScheme.prod X Y)) (𝔇.pull (fst X Y) b))
+    (𝔇.pull (fst (WeilCohomology.SmoothProjectiveScheme.prod X Y) (WeilCohomology.SmoothProjectiveScheme.prod X Y)) (𝔇.pull (snd X Y) a'))
     (𝔇.pull_grade _ _ _ (𝔇.pull_grade _ _ _ hb)) (𝔇.pull_grade _ _ _ (𝔇.pull_grade _ _ _ ha'))
   simp only [kunnethMap_tmul, map_mul, pull_prodMap_fst_fst, pull_prodMap_fst_snd,
     pull_prodMap_snd_fst, pull_prodMap_snd_snd]
@@ -174,15 +174,15 @@ theorem pull_kunnethMap_mul_pull_kunnethMap {j i' : ℤ} (a b : 𝔇.H X) (a' b'
 theorem contractRight_productTrace_tmul {j i' j' : ℤ} {a b : 𝔇.H X} {a' b' : 𝔇.H Y}
     (hb : b ∈ 𝔇.grade X j) (ha' : a' ∈ 𝔇.grade Y i') (hb' : b' ∈ 𝔇.grade Y j') :
     DiagonalExpansion.contractRight
-        (𝔇.untwistTrace (prod X Y) (d + e) (𝔇.productTrace hA5 X Y d e lamX lamY))
-        ((𝔇.kunnethEquiv hA5 (prod X Y) (prod X Y)).symm
+        (𝔇.untwistTrace (WeilCohomology.SmoothProjectiveScheme.prod X Y) (d + e) (𝔇.productTrace hA5 X Y d e lamX lamY))
+        ((𝔇.kunnethEquiv hA5 (WeilCohomology.SmoothProjectiveScheme.prod X Y) (WeilCohomology.SmoothProjectiveScheme.prod X Y)).symm
           (𝔇.pull (prodMap (fst X Y) (fst X Y)) (𝔇.kunnethMap X X (a ⊗ₜ b)) *
             𝔇.pull (prodMap (snd X Y) (snd X Y)) (𝔇.kunnethMap Y Y (a' ⊗ₜ b')))) =
       𝔇.kunnethMap X Y (DiagonalExpansion.contractRight (𝔇.untwistTrace X d lamX) (a ⊗ₜ b) ⊗ₜ
         DiagonalExpansion.contractRight (𝔇.untwistTrace Y e lamY) (a' ⊗ₜ b')) := by
-  have hK : ∀ z, (𝔇.kunnethEquiv hA5 (prod X Y) (prod X Y)).symm
-      (𝔇.kunnethMap (prod X Y) (prod X Y) z) = z := fun z ↦
-    (𝔇.kunnethEquiv hA5 (prod X Y) (prod X Y)).symm_apply_apply z
+  have hK : ∀ z, (𝔇.kunnethEquiv hA5 (WeilCohomology.SmoothProjectiveScheme.prod X Y) (WeilCohomology.SmoothProjectiveScheme.prod X Y)).symm
+      (𝔇.kunnethMap (WeilCohomology.SmoothProjectiveScheme.prod X Y) (WeilCohomology.SmoothProjectiveScheme.prod X Y) z) = z := fun z ↦
+    (𝔇.kunnethEquiv hA5 (WeilCohomology.SmoothProjectiveScheme.prod X Y) (WeilCohomology.SmoothProjectiveScheme.prod X Y)).symm_apply_apply z
   rw [𝔇.pull_kunnethMap_mul_pull_kunnethMap X Y a b a' b' hb ha', ← map_zsmul, hK, map_zsmul,
     DiagonalExpansion.contractRight_tmul, DiagonalExpansion.contractRight_tmul,
     DiagonalExpansion.contractRight_tmul,
@@ -199,8 +199,8 @@ theorem contractRight_productTrace_tmul {j i' j' : ℤ} {a b : 𝔇.H X} {a' b' 
 `z ∈ H^*(X) ⊗ H^*(X)` against `λ_X` and of `w ∈ H^*(Y) ⊗ H^*(Y)` against `λ_Y`. -/
 theorem contractRight_productTrace_mul (z : 𝔇.H X ⊗[F] 𝔇.H X) (w : 𝔇.H Y ⊗[F] 𝔇.H Y) :
     DiagonalExpansion.contractRight
-        (𝔇.untwistTrace (prod X Y) (d + e) (𝔇.productTrace hA5 X Y d e lamX lamY))
-        ((𝔇.kunnethEquiv hA5 (prod X Y) (prod X Y)).symm
+        (𝔇.untwistTrace (WeilCohomology.SmoothProjectiveScheme.prod X Y) (d + e) (𝔇.productTrace hA5 X Y d e lamX lamY))
+        ((𝔇.kunnethEquiv hA5 (WeilCohomology.SmoothProjectiveScheme.prod X Y) (WeilCohomology.SmoothProjectiveScheme.prod X Y)).symm
           (𝔇.pull (prodMap (fst X Y) (fst X Y)) (𝔇.kunnethMap X X z) *
             𝔇.pull (prodMap (snd X Y) (snd X Y)) (𝔇.kunnethMap Y Y w))) =
       𝔇.kunnethMap X Y (DiagonalExpansion.contractRight (𝔇.untwistTrace X d lamX) z ⊗ₜ
@@ -239,9 +239,9 @@ theorem untwistTrace_coe_tateTwistCoordinates
 
 /-- `λ_X ⊗ λ_Y` on a class whose coordinates are `pr₁^*a ∪ pr₂^*b`. -/
 theorem productTrace_of_coe_tateTwistCoordinates (a : 𝔇.H X) (b : 𝔇.H Y)
-    (z : tateTwist F 𝔇.tate (𝔇.grade (prod X Y) (2 * ((d + e : ℕ) : ℤ))) (d + e : ℕ))
-    (hz : (tateTwistCoordinates (V := 𝔇.grade (prod X Y) (2 * ((d + e : ℕ) : ℤ))) 𝔇.coord
-      ((d + e : ℕ) : ℤ) z : 𝔇.H (prod X Y)) =
+    (z : tateTwist F 𝔇.tate (𝔇.grade (WeilCohomology.SmoothProjectiveScheme.prod X Y) (2 * ((d + e : ℕ) : ℤ))) (d + e : ℕ))
+    (hz : (tateTwistCoordinates (V := 𝔇.grade (WeilCohomology.SmoothProjectiveScheme.prod X Y) (2 * ((d + e : ℕ) : ℤ))) 𝔇.coord
+      ((d + e : ℕ) : ℤ) z : 𝔇.H (WeilCohomology.SmoothProjectiveScheme.prod X Y)) =
       𝔇.pull (fst X Y) a * 𝔇.pull (snd X Y) b) :
     𝔇.productTrace hA5 X Y d e lamX lamY z =
       𝔇.untwistTrace X d lamX a * 𝔇.untwistTrace Y e lamY b := by
@@ -255,7 +255,7 @@ namespace IsCohomologicalChernCharacter
 
 variable {𝔇} [CharZero F]
   {ch : ∀ X : (SmoothProjectiveScheme k).FullSubcategory,
-    VectorBundleKZero ((SmoothProjectiveScheme.toScheme k).obj X) →
+    AlgebraicGeometry.VectorBundleKZero ((SmoothProjectiveScheme.toScheme k).obj X) →
       ∀ n : ℕ, tateTwist F 𝔇.tate (𝔇.H X) n}
   (h : 𝔇.IsCohomologicalChernCharacter ch) (hA1 : 𝔇.CoproductAxiom)
   (hA3 : 𝔇.ProjectiveBundleAxiom)
@@ -267,13 +267,13 @@ compatibility with pullbacks and intersection products, `α × β` being `pr₁^
 theorem codimensionCycleClass_codimensionExteriorProduct
     (V W : (SmoothProjectiveScheme k).FullSubcategory)
     (i j : ℕ) (α : codimensionChowGroup k V.obj.hom i) (β : codimensionChowGroup k W.obj.hom j) :
-    h.codimensionCycleClass (prod V W) (i + j)
+    h.codimensionCycleClass (WeilCohomology.SmoothProjectiveScheme.prod V W) (i + j)
         (codimensionExteriorProduct k V.obj.hom W.obj.hom i j α β) =
-      tateCup 𝔇.finrank_tate (𝔇.cup (prod V W)) i j (i + j) (by ring)
+      tateCup 𝔇.finrank_tate (𝔇.cup (WeilCohomology.SmoothProjectiveScheme.prod V W)) i j (i + j) (by ring)
         (𝔇.pullTw (fst V W) i (h.codimensionCycleClass V i α))
         (𝔇.pullTw (snd V W) j (h.codimensionCycleClass W j β)) := by
   rw [codimensionExteriorProduct_eq_codimensionIntersectionProduct]
-  refine (h.codimensionCycleClass_codimensionIntersectionProduct hA1 hA3 (prod V W) i j _ _).trans
+  refine (h.codimensionCycleClass_codimensionIntersectionProduct hA1 hA3 (WeilCohomology.SmoothProjectiveScheme.prod V W) i j _ _).trans
     ?_
   rw [← h.codimensionCycleClass_codimensionGysin (fst V W) i α,
     ← h.codimensionCycleClass_codimensionGysin (snd V W) j β]
@@ -284,28 +284,28 @@ include hA1 hA3 in
 `H^*((X × Y)²)`, for `p = pr₁ × pr₁ : (X × Y)² ⟶ X × X` and `q = pr₂ × pr₂ : (X × Y)² ⟶ Y × Y`
 (read in the coordinates of the twists). -/
 theorem untwistClass_diagonalClass_prod (X Y : (SmoothProjectiveScheme k).FullSubcategory) {d e : ℕ}
-    (hX : RelativeDimension X.obj.hom d) (hY : RelativeDimension Y.obj.hom e) :
-    𝔇.untwistClass (prod X Y) (d + e)
-        (h.codimensionCycleClass (prod (prod X Y) (prod X Y)) (d + e)
-          (diagonalClass (prod X Y) (d + e))) =
+    (hX : AlgebraicGeometry.RelativeDimension X.obj.hom d) (hY : AlgebraicGeometry.RelativeDimension Y.obj.hom e) :
+    𝔇.untwistClass (WeilCohomology.SmoothProjectiveScheme.prod X Y) (d + e)
+        (h.codimensionCycleClass (WeilCohomology.SmoothProjectiveScheme.prod (WeilCohomology.SmoothProjectiveScheme.prod X Y) (WeilCohomology.SmoothProjectiveScheme.prod X Y)) (d + e)
+          (diagonalClass (WeilCohomology.SmoothProjectiveScheme.prod X Y) (d + e))) =
       𝔇.pull (prodMap (fst X Y) (fst X Y))
-          (𝔇.untwistClass X d (h.codimensionCycleClass (prod X X) d (diagonalClass X d))) *
+          (𝔇.untwistClass X d (h.codimensionCycleClass (WeilCohomology.SmoothProjectiveScheme.prod X X) d (diagonalClass X d))) *
         𝔇.pull (prodMap (snd X Y) (snd X Y))
-          (𝔇.untwistClass Y e (h.codimensionCycleClass (prod Y Y) e (diagonalClass Y e))) := by
-  have h1 : h.codimensionCycleClass (prod (prod X Y) (prod X Y)) (d + e)
-      (diagonalClass (prod X Y) (d + e)) =
+          (𝔇.untwistClass Y e (h.codimensionCycleClass (WeilCohomology.SmoothProjectiveScheme.prod Y Y) e (diagonalClass Y e))) := by
+  have h1 : h.codimensionCycleClass (WeilCohomology.SmoothProjectiveScheme.prod (WeilCohomology.SmoothProjectiveScheme.prod X Y) (WeilCohomology.SmoothProjectiveScheme.prod X Y)) (d + e)
+      (diagonalClass (WeilCohomology.SmoothProjectiveScheme.prod X Y) (d + e)) =
         𝔇.pullTw (prodShuffle X Y) ((d + e : ℕ) : ℤ)
-          (tateCup 𝔇.finrank_tate (𝔇.cup (prod (prod X X) (prod Y Y))) d e ((d + e : ℕ) : ℤ)
+          (tateCup 𝔇.finrank_tate (𝔇.cup (WeilCohomology.SmoothProjectiveScheme.prod (WeilCohomology.SmoothProjectiveScheme.prod X X) (WeilCohomology.SmoothProjectiveScheme.prod Y Y))) d e ((d + e : ℕ) : ℤ)
             (by push_cast; ring)
-            (𝔇.pullTw (fst (prod X X) (prod Y Y)) d
-              (h.codimensionCycleClass (prod X X) d (diagonalClass X d)))
-            (𝔇.pullTw (snd (prod X X) (prod Y Y)) e
-              (h.codimensionCycleClass (prod Y Y) e (diagonalClass Y e)))) :=
-    (congrArg (h.codimensionCycleClass (prod (prod X Y) (prod X Y)) (d + e))
+            (𝔇.pullTw (fst (WeilCohomology.SmoothProjectiveScheme.prod X X) (WeilCohomology.SmoothProjectiveScheme.prod Y Y)) d
+              (h.codimensionCycleClass (WeilCohomology.SmoothProjectiveScheme.prod X X) d (diagonalClass X d)))
+            (𝔇.pullTw (snd (WeilCohomology.SmoothProjectiveScheme.prod X X) (WeilCohomology.SmoothProjectiveScheme.prod Y Y)) e
+              (h.codimensionCycleClass (WeilCohomology.SmoothProjectiveScheme.prod Y Y) e (diagonalClass Y e)))) :=
+    (congrArg (h.codimensionCycleClass (WeilCohomology.SmoothProjectiveScheme.prod (WeilCohomology.SmoothProjectiveScheme.prod X Y) (WeilCohomology.SmoothProjectiveScheme.prod X Y)) (d + e))
       (diagonalClass_prod X Y hX hY)).trans
       ((h.codimensionCycleClass_codimensionGysin (prodShuffle X Y) (d + e) _).trans
         (congrArg (𝔇.pullTw (prodShuffle X Y) ((d + e : ℕ) : ℤ))
-          (h.codimensionCycleClass_codimensionExteriorProduct hA1 hA3 (prod X X) (prod Y Y) d e
+          (h.codimensionCycleClass_codimensionExteriorProduct hA1 hA3 (WeilCohomology.SmoothProjectiveScheme.prod X X) (WeilCohomology.SmoothProjectiveScheme.prod Y Y) d e
             _ _)))
   rw [h1, untwistClass, κ_pullTw, κ_tateCup, κ_pullTw, κ_pullTw, map_mul, ← AlgHom.comp_apply,
     ← AlgHom.comp_apply, ← 𝔇.pull_comp, ← 𝔇.pull_comp, prodShuffle_fst, prodShuffle_snd]
@@ -316,24 +316,24 @@ include hA1 hA3 in
 `(id ⊗ (λ_X ⊗ λ_Y))γ([Δ_{X × Y}]) = 1`. -/
 theorem traceContract_productTrace
     (hA5 : 𝔇.KunnethAxiom) (X Y : (SmoothProjectiveScheme k).FullSubcategory)
-    {d e : ℕ} (hX : RelativeDimension X.obj.hom d) (hY : RelativeDimension Y.obj.hom e)
+    {d e : ℕ} (hX : AlgebraicGeometry.RelativeDimension X.obj.hom d) (hY : AlgebraicGeometry.RelativeDimension Y.obj.hom e)
     (lamX : tateTwist F 𝔇.tate (𝔇.grade X (2 * (d : ℤ))) d →ₗ[F] F)
     (lamY : tateTwist F 𝔇.tate (𝔇.grade Y (2 * (e : ℤ))) e →ₗ[F] F)
     (hlamX : 𝔇.traceContract hA5 X d lamX
-      (h.codimensionCycleClass (prod X X) d (diagonalClass X d)) = 1)
+      (h.codimensionCycleClass (WeilCohomology.SmoothProjectiveScheme.prod X X) d (diagonalClass X d)) = 1)
     (hlamY : 𝔇.traceContract hA5 Y e lamY
-      (h.codimensionCycleClass (prod Y Y) e (diagonalClass Y e)) = 1) :
-    𝔇.traceContract hA5 (prod X Y) (d + e) (𝔇.productTrace hA5 X Y d e lamX lamY)
-        (h.codimensionCycleClass (prod (prod X Y) (prod X Y)) (d + e)
-          (diagonalClass (prod X Y) (d + e))) = 1 := by
+      (h.codimensionCycleClass (WeilCohomology.SmoothProjectiveScheme.prod Y Y) e (diagonalClass Y e)) = 1) :
+    𝔇.traceContract hA5 (WeilCohomology.SmoothProjectiveScheme.prod X Y) (d + e) (𝔇.productTrace hA5 X Y d e lamX lamY)
+        (h.codimensionCycleClass (WeilCohomology.SmoothProjectiveScheme.prod (WeilCohomology.SmoothProjectiveScheme.prod X Y) (WeilCohomology.SmoothProjectiveScheme.prod X Y)) (d + e)
+          (diagonalClass (WeilCohomology.SmoothProjectiveScheme.prod X Y) (d + e))) = 1 := by
   simp only [traceContract, LinearMap.coe_comp, Function.comp_apply,
     LinearEquiv.coe_toLinearMap] at hlamX hlamY ⊢
-  have hK : ∀ (Z : (SmoothProjectiveScheme k).FullSubcategory) (x : 𝔇.H (prod Z Z)),
+  have hK : ∀ (Z : (SmoothProjectiveScheme k).FullSubcategory) (x : 𝔇.H (WeilCohomology.SmoothProjectiveScheme.prod Z Z)),
       x = 𝔇.kunnethMap Z Z ((𝔇.kunnethEquiv hA5 Z Z).symm x) := fun Z x ↦
     ((𝔇.kunnethEquiv hA5 Z Z).apply_symm_apply x).symm
   have hXY := h.untwistClass_diagonalClass_prod hA1 hA3 X Y hX hY
   simp only [untwistClass] at hXY
-  rw [hXY, hK X (𝔇.κ (prod X X) d _), hK Y (𝔇.κ (prod Y Y) e _),
+  rw [hXY, hK X (𝔇.κ (WeilCohomology.SmoothProjectiveScheme.prod X X) d _), hK Y (𝔇.κ (WeilCohomology.SmoothProjectiveScheme.prod Y Y) e _),
     𝔇.contractRight_productTrace_mul hA5 X Y d e lamX lamY, hlamX, hlamY, kunnethMap_tmul,
     map_one, map_one, one_mul]
 
@@ -354,11 +354,11 @@ condition of (A6) for `X × Y` (`traceContract_productTrace`) and that condition
 trace map (Remark 0FIK). -/
 theorem trace_prod_toWeilData (X Y : (SmoothProjectiveScheme k).FullSubcategory) {d e : ℕ}
     (hX : IsNonemptyEquidimensional X d) (hY : IsNonemptyEquidimensional Y e)
-    (hXY : IsNonemptyEquidimensional (prod X Y) (d + e)) :
-    (h.toWeilData hA1 hA3 hA5 hA6).trace (prod X Y) (d + e) hXY =
+    (hXY : IsNonemptyEquidimensional (WeilCohomology.SmoothProjectiveScheme.prod X Y) (d + e)) :
+    (h.toWeilData hA1 hA3 hA5 hA6).trace (WeilCohomology.SmoothProjectiveScheme.prod X Y) (d + e) hXY =
       𝔇.productTrace hA5 X Y d e ((h.toWeilData hA1 hA3 hA5 hA6).trace X d hX)
         ((h.toWeilData hA1 hA3 hA5 hA6).trace Y e hY) :=
-  h.trace_unique hA1 hA3 hA4 hA5 hA7 (prod X Y) (d + e) hXY _ _
+  h.trace_unique hA1 hA3 hA4 hA5 hA7 (WeilCohomology.SmoothProjectiveScheme.prod X Y) (d + e) hXY _ _
     (h.traceContract_toWeilData_trace hA1 hA3 hA5 hA6 _ _ hXY)
     (h.traceContract_productTrace hA1 hA3 hA5 X Y hX.relativeDimension hY.relativeDimension _ _
       (h.traceContract_toWeilData_trace hA1 hA3 hA5 hA6 X d hX)
@@ -369,10 +369,10 @@ theorem coe_tateTwistCoordinates_cupTw_toWeilData
     (X Y : (SmoothProjectiveScheme k).FullSubcategory) (i j n : ℤ)
     (hij : i + j = n) (s t m : ℤ) (hst : s + t = m)
     (a : (h.toWeilData hA1 hA3 hA5 hA6).Tw X i s) (b : (h.toWeilData hA1 hA3 hA5 hA6).Tw Y j t) :
-    (tateTwistCoordinates (V := 𝔇.grade (prod X Y) n) 𝔇.coord m
-        ((h.toWeilData hA1 hA3 hA5 hA6).cupTw (prod X Y) i j n hij s t m hst
+    (tateTwistCoordinates (V := 𝔇.grade (WeilCohomology.SmoothProjectiveScheme.prod X Y) n) 𝔇.coord m
+        ((h.toWeilData hA1 hA3 hA5 hA6).cupTw (WeilCohomology.SmoothProjectiveScheme.prod X Y) i j n hij s t m hst
           ((h.toWeilData hA1 hA3 hA5 hA6).pullTw (fst X Y) i s a)
-          ((h.toWeilData hA1 hA3 hA5 hA6).pullTw (snd X Y) j t b)) : 𝔇.H (prod X Y)) =
+          ((h.toWeilData hA1 hA3 hA5 hA6).pullTw (snd X Y) j t b)) : 𝔇.H (WeilCohomology.SmoothProjectiveScheme.prod X Y)) =
       𝔇.pull (fst X Y) (tateTwistCoordinates (V := 𝔇.grade X i) 𝔇.coord s a : 𝔇.H X) *
         𝔇.pull (snd X Y) (tateTwistCoordinates (V := 𝔇.grade Y j) 𝔇.coord t b : 𝔇.H Y) :=
   (congrArg Subtype.val (tateTwistCoordinates_tateCup 𝔇.finrank_tate _ _ _ _ _ _ _)).trans

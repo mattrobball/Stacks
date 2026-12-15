@@ -332,15 +332,17 @@ costs **40** (2042 to 2082).
 * [Stacks Project, Tag 0GQA](https://stacks.math.columbia.edu/tag/0GQA)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 universe u v w v' w'
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
   (F G : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u)
   {𝒳 : Type v} [Category.{w} 𝒳] {𝒴 : Type v'} [Category.{w'} 𝒴]
   (p : 𝒳 ⥤ BigFppfOver B S hS) (q : 𝒴 ⥤ BigFppfOver B S hS)
@@ -406,13 +408,13 @@ open Stacks.Sheaves.ToposPullback Stacks.Sheaves.ToposPushforward
 attribute [local instance] hasSheafCompose_forget_ringCat
   Stacks.hasSheafCompose_forget₂_commRingCat
 
-variable (hp : p.IsFiberedInGroupoids) (hq : q.IsFiberedInGroupoids)
+variable (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p)) (hq : (CategoryTheory.Functor.IsFiberedInGroupoids q))
   (hF : IsAlgebraicSpace B S hS F) (hG : IsAlgebraicSpace B S hS G)
   (eF : StacksRepresentableCFG.EquivalenceOver p
-    (presheafOfCategories (F ⋙ typeToCat)).p)
+    (CategoryTheory.presheafOfCategories (F ⋙ typeToCat)).p)
   (eG : StacksRepresentableCFG.EquivalenceOver q
-    (presheafOfCategories (G ⋙ typeToCat)).p)
-  (f : 𝒳 ⥤ 𝒴) (hf : p.IsFibredOneMorphism q f)
+    (CategoryTheory.presheafOfCategories (G ⋙ typeToCat)).p)
+  (f : 𝒳 ⥤ 𝒴) (hf : (CategoryTheory.Functor.IsFibredOneMorphism p q f))
   (fSpace : (⟨F, hF⟩ : AlgebraicSpaces B S hS) ⟶ ⟨G, hG⟩)
   (ha : schemeChartFunctor B S hS F p eF ⋙ f ≅
     CostructuredArrow.map fSpace.hom ⋙ schemeChartFunctor B S hS G q eG)
@@ -646,7 +648,7 @@ theorem isIso_restrictedDirectImageComparison_of_bijective
     IsIso (restrictedDirectImageComparison B S hS F G p q hp hq hF hG eF eG f hf fSpace ha) := by
   have : ∀ ℱ, IsIso ((restrictedDirectImageComparison B S hS F G p q hp hq hF hG eF eG f hf
       fSpace ha).app ℱ) := fun ℱ =>
-    Sheaf.isIso_of_bijective_app _ fun U => hbij ℱ U.unop
+    CategoryTheory.Sheaf.isIso_of_bijective_app _ fun U => hbij ℱ U.unop
   exact NatIso.isIso_of_isIso_app _
 
 /-- The comparison of the two direct images of the square of Stacks 073N, as an isomorphism,
@@ -902,7 +904,7 @@ theorem restrictedDirectImageComparison_structureSheafCompatible_iff :
                 (op d.V) s)) =
           (RingedToposHom.forgetFSharp (projectionRingedToposHom B S hS F p hp hF eF)).hom.app
             (op d.U)
-            (Scheme.Γ.map (op ((BigFppfOver.toScheme B S hS).map d.g)) s) := by
+            (AlgebraicGeometry.Scheme.Γ.map (op ((BigFppfOver.toScheme B S hS).map d.g)) s) := by
   have hstr : (fMapEquivPushforwardHom_ringUniverse B S hS fSpace (structureSetSheaf B S hS
     (⟨F, hF⟩ : AlgebraicSpaces B S hS)) ((smallEtaleRingedTopos B S hS
       (⟨G, hG⟩ : AlgebraicSpaces B S hS)).forgetRing.obj
@@ -1174,7 +1176,7 @@ theorem isHomLift_comparisonChartHom
     IsHomLift.map (CostructuredArrow.proj yoneda G) (chartDiagramChartHom B S hS fSpace d)
   have : q.IsHomLift d.g ((schemeChartFunctor B S hS G q eG).map
       (chartDiagramChartHom B S hS fSpace d)) :=
-    Functor.isHomLift_map_of_comp_eq (schemeChartFunctor_comp B S hS G q eG) d.g _
+    CategoryTheory.Functor.isHomLift_map_of_comp_eq (schemeChartFunctor_comp B S hS G q eG) d.g _
   have := hab d.U.obj
   exact IsHomLift.comp_lift_id_left' q
     (q.obj (f.obj ((schemeChartFunctor B S hS F p eF).obj d.U.obj)))
@@ -1216,7 +1218,7 @@ private theorem fibredStructure_map {Z Z' : 𝒴} (m : Z ⟶ Z')
 the structure sheaf of that site. -/
 private theorem gamma_map_eq {X Y : BigFppfOver B S hS} (m : X ⟶ Y)
     (x : (BigFppfOver.structureSheaf B S hS).obj.obj (op Y)) :
-    Scheme.Γ.map (op ((BigFppfOver.toScheme B S hS).map m)) x =
+    AlgebraicGeometry.Scheme.Γ.map (op ((BigFppfOver.toScheme B S hS).map m)) x =
       (BigFppfOver.structureSheaf B S hS).obj.map m.op x :=
   rfl
 
@@ -1295,13 +1297,13 @@ private theorem structureSheafCompatible_chart_right (d : ChartDiagram B S hS F 
       (smallEtaleRingedTopos B S hS (⟨G, hG⟩ : AlgebraicSpaces B S hS)).O).obj.obj (op d.V)) :
     (RingedToposHom.forgetFSharp
           (projectionRingedToposHom B S hS F p hp hF eF)).hom.app (op d.U)
-        (Scheme.Γ.map (op ((BigFppfOver.toScheme B S hS).map d.g)) s) =
+        (AlgebraicGeometry.Scheme.Γ.map (op ((BigFppfOver.toScheme B S hS).map d.g)) s) =
       (BigFppfOver.structureSheaf B S hS).obj.map
         (eqToHom (Functor.congr_obj (restrictionFunctor_comp B S hS F p eF) d.U)).op
         ((BigFppfOver.structureSheaf B S hS).obj.map d.g.op s) :=
   Eq.trans
     (forgetFSharp_projectionRingedToposHom_app B S hS F p hp hF eF d.U
-      (Scheme.Γ.map (op ((BigFppfOver.toScheme B S hS).map d.g)) s))
+      (AlgebraicGeometry.Scheme.Γ.map (op ((BigFppfOver.toScheme B S hS).map d.g)) s))
     (congrArg (fun y ↦ (BigFppfOver.structureSheaf B S hS).obj.map
         (eqToHom (Functor.congr_obj (restrictionFunctor_comp B S hS F p eF) d.U)).op y)
       (gamma_map_eq B S hS d.g s))
@@ -1346,7 +1348,7 @@ theorem restrictedDirectImageComparison_structureSheafCompatible_chart
             (projectionRingedToposHom B S hS G q hq hG eG)).hom.app (op d.V) s)) =
       (RingedToposHom.forgetFSharp
           (projectionRingedToposHom B S hS F p hp hF eF)).hom.app (op d.U)
-        (Scheme.Γ.map (op ((BigFppfOver.toScheme B S hS).map d.g)) s) :=
+        (AlgebraicGeometry.Scheme.Γ.map (op ((BigFppfOver.toScheme B S hS).map d.g)) s) :=
   (structureSheafCompatible_chart_left B S hS F G p q hp hq hF hG eF eG f hf fSpace ha d s).trans
     ((structureSheafCompatible_chart_middle B S hS F G p q hF hG eF eG f hf fSpace ha hab d
         s).trans
@@ -1434,3 +1436,4 @@ end Comparison
 end AlgebraicGeometry.Space
 
 end
+end Stacks

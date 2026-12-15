@@ -48,22 +48,22 @@ dualizing complex by [Stacks, Tag 0BZW] (2)(b), and [Stacks, Tag 0A86] glues.
 -- global instances (see `StacksFrontier.Homology.DerivedCategory.LocallySmall`):
 -- `D(R)` for `R`-modules.
 -- `D(𝒪_X)` for a scheme.
-attribute [local instance] ModuleCat.hasDerivedCategory
-attribute [local instance] AlgebraicGeometry.Scheme.Modules.hasDerivedCategory
+attribute [local instance] Stacks.ModuleCat.hasDerivedCategory
+attribute [local instance] Stacks.AlgebraicGeometry.Scheme.Modules.hasDerivedCategory
 
 @[expose] public noncomputable section
 
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits
-open CochainComplex.DerivedExtensionScalars
+open _root_.Stacks.CochainComplex.DerivedExtensionScalars
 open scoped TensorProduct
 
 universe u
 
 /-- Extension of scalars along a ring isomorphism preserves finite limits. -/
-private theorem preservesFiniteLimits_extendScalars_of_ringEquiv {A B : Type u} [CommRing A]
+private theorem _root_.Stacks.preservesFiniteLimits_extendScalars_of_ringEquiv {A B : Type u} [CommRing A]
     [CommRing B] (e : A ≃+* B) :
     PreservesFiniteLimits (ModuleCat.extendScalars.{u, u, u} (e : A →+* B)) :=
-  extendScalars_preservesFiniteLimits_of_flat'.{u, u} _ (RingHom.Flat.of_bijective e.bijective)
+  Stacks.extendScalars_preservesFiniteLimits_of_flat'.{u, u} _ (RingHom.Flat.of_bijective e.bijective)
 
 /-! ### The ring-level input -/
 
@@ -73,30 +73,30 @@ attribute [local instance 10000] HasDerivedCategory.standard
 
 /-- The base change `A ⊗[R] k` of a finite type algebra along a map to a Noetherian ring `k` is
 Noetherian. -/
-private theorem isNoetherianRing_tensor_baseChange {R A : Type u} [CommRing R] [CommRing A]
+private theorem _root_.Stacks.Dualizing.isNoetherianRing_tensor_baseChange {R A : Type u} [CommRing R] [CommRing A]
     [Algebra R A] (k : Type u) [CommRing k] [IsNoetherianRing k] [Algebra R k]
-    (p : PolynomialPresentation (algebraMap R A)) : IsNoetherianRing (A ⊗[R] k) :=
-  have := isNoetherianRing_baseChange k p
+    (p : Stacks.Dualizing.PolynomialPresentation (algebraMap R A)) : IsNoetherianRing (A ⊗[R] k) :=
+  have := Stacks.Dualizing.isNoetherianRing_baseChange k p
   isNoetherianRing_of_ringEquiv (k ⊗[R] A) (Algebra.TensorProduct.comm R k A).toRingEquiv
 
 /-- **The fibre of `ω^•_{A/R}` along the left coprojection is dualizing.** For `R → A` flat of
 finite type between Noetherian rings and `R → k` a field, the derived base change of
 `ω^•_{A/R}` along `A → A ⊗_R k` is a dualizing complex: this is [Stacks, Tag 0BZW] (2)(b),
 transported along `A ⊗_R k ≅ k ⊗_R A`. -/
-theorem isDualizingComplex_totalDerivedExtensionScalars_includeLeft_of_field
+theorem _root_.Stacks.Dualizing.isDualizingComplex_totalDerivedExtensionScalars_includeLeft_of_field
     {R A : Type u} [CommRing R] [CommRing A] [IsNoetherianRing R] [IsNoetherianRing A]
     [Algebra R A] (k : Type u) [Field k] [Algebra R k]
-    (p : PolynomialPresentation (algebraMap R A)) (hflat : (algebraMap R A).Flat) :
-    letI : IsNoetherianRing (k ⊗[R] A) := isNoetherianRing_baseChange k p
+    (p : Stacks.Dualizing.PolynomialPresentation (algebraMap R A)) (hflat : (algebraMap R A).Flat) :
+    letI : IsNoetherianRing (k ⊗[R] A) := Stacks.Dualizing.isNoetherianRing_baseChange k p
     letI : IsNoetherianRing (A ⊗[R] k) := isNoetherianRing_of_ringEquiv (k ⊗[R] A)
       (Algebra.TensorProduct.comm R k A).toRingEquiv
-    IsDualizingComplex
+    Stacks.Dualizing.IsDualizingComplex
       ((totalDerivedExtensionScalars.{u, u, u}
           (Algebra.TensorProduct.includeLeftRingHom : A →+* A ⊗[R] k)).functor.obj
         (p.upperShriekFunctor.{u, 0}.obj
           ((DerivedCategory.singleFunctor (ModuleCat.{u} R) 0).obj (ModuleCat.of R R)))) := by
-  have : IsNoetherianRing (k ⊗[R] A) := isNoetherianRing_baseChange k p
-  have := isNoetherianRing_tensor_baseChange k p
+  have : IsNoetherianRing (k ⊗[R] A) := Stacks.Dualizing.isNoetherianRing_baseChange k p
+  have := Stacks.Dualizing.isNoetherianRing_tensor_baseChange k p
   let e : k ⊗[R] A ≃+* A ⊗[R] k := (Algebra.TensorProduct.comm R k A).toRingEquiv
   let ι : A →+* k ⊗[R] A :=
     (Algebra.TensorProduct.includeRight : A →ₐ[R] k ⊗[R] A).toRingHom
@@ -104,11 +104,11 @@ theorem isDualizingComplex_totalDerivedExtensionScalars_includeLeft_of_field
       Algebra.TensorProduct.includeLeftRingHom := by
     ext a
     simp [e, ι]
-  have hω := isDualizingComplex_derivedExtensionScalars_upperShriekFunctor_unit_of_field k p hflat
-  have := preservesFiniteLimits_extendScalars_of_ringEquiv e
-  refine isDualizingComplex_of_iso ?_ (isDualizingComplex_of_ringEquiv e _ hω)
+  have hω := Stacks.Dualizing.isDualizingComplex_derivedExtensionScalars_upperShriekFunctor_unit_of_field k p hflat
+  have := Stacks.preservesFiniteLimits_extendScalars_of_ringEquiv e
+  refine Stacks.Dualizing.isDualizingComplex_of_iso ?_ (Stacks.Dualizing.isDualizingComplex_of_ringEquiv e _ hω)
   rw [← hcomp]
-  exact ((totalDerivedExtensionScalarsIsoExtendScalarsOfModels
+  exact ((Stacks.Dualizing.totalDerivedExtensionScalarsIsoExtendScalarsOfModels
       (e : k ⊗[R] A →+* A ⊗[R] k)).app _).symm ≪≫
     (totalDerivedExtensionScalarsComp ι (e : k ⊗[R] A →+* A ⊗[R] k)).app _
 
@@ -171,23 +171,23 @@ theorem specMap_inl_fromSpec_comp :
 
 /-- The open immersion `Spec(Γ(X, U) ⊗_{Γ(Y, V)} κ(y)) ⟶ X_y` of the chart of the fibre. -/
 def incU' : Spec (ring f y hyV hUV) ⟶ f.fiber y :=
-  (isPullback_fiberι_fiberToSpecResidueField f y).lift (Spec.map (inl f y hyV hUV) ≫ hU.fromSpec)
+  (AlgebraicGeometry.isPullback_fiberι_fiberToSpecResidueField f y).lift (Spec.map (inl f y hyV hUV) ≫ hU.fromSpec)
     (Spec.map (inr f y hyV hUV)) (specMap_inl_fromSpec_comp f y hV hyV hU hUV)
 
 /-- The chart of the fibre followed by `X_y ⟶ X` is the chart of `X` over `U`. -/
 @[reassoc]
 theorem incU'_fiberι : incU' f y hV hyV hU hUV ≫ f.fiberι y =
     Spec.map (inl f y hyV hUV) ≫ hU.fromSpec :=
-  (isPullback_fiberι_fiberToSpecResidueField f y).lift_fst _ _ _
+  (AlgebraicGeometry.isPullback_fiberι_fiberToSpecResidueField f y).lift_fst _ _ _
 
 /-- The chart of the fibre followed by `X_y ⟶ Spec κ(y)` is the second coprojection. -/
 @[reassoc]
 theorem incU'_fiberToSpecResidueField :
     incU' f y hV hyV hU hUV ≫ f.fiberToSpecResidueField y = Spec.map (inr f y hyV hUV) :=
-  (isPullback_fiberι_fiberToSpecResidueField f y).lift_snd _ _ _
+  (AlgebraicGeometry.isPullback_fiberι_fiberToSpecResidueField f y).lift_snd _ _ _
 
 /-- **The chart of the fibre over `U`**, a chart of the cartesian square defining `X_y`. -/
-def chart : BaseChangeChart f (Y.fromSpecResidueField y) (f.fiberToSpecResidueField y)
+def chart : AlgebraicGeometry.BaseChangeChart f (Y.fromSpecResidueField y) (f.fiberToSpecResidueField y)
     (f.fiberι y) where
   R := Γ(Y, V)
   A := Γ(X, U)
@@ -212,7 +212,7 @@ def chart : BaseChangeChart f (Y.fromSpecResidueField y) (f.fiberToSpecResidueFi
 
 /-- The chart of the fibre is an open immersion, by [Stacks, Tag 0DJ8]. -/
 instance isOpenImmersion_incU' : IsOpenImmersion (incU' f y hV hyV hU hUV) :=
-  BaseChangeChart.isOpenImmersion_incU' (isPullback_fiberι_fiberToSpecResidueField f y)
+  AlgebraicGeometry.BaseChangeChart.isOpenImmersion_incU' (AlgebraicGeometry.isPullback_fiberι_fiberToSpecResidueField f y)
     (chart f y hV hyV hU hUV)
 
 /-- The chart square of the fibre is cartesian: the chart of `X_y` over `U` is the preimage
@@ -228,7 +228,7 @@ theorem isPullback_incU' :
     specMap_residueMap_fromSpec y hV hyV,
     ← incU'_fiberToSpecResidueField f y hV hyV hU hUV] at big
   exact big.of_bot (incU'_fiberι f y hV hyV hU hUV).symm
-    (isPullback_fiberι_fiberToSpecResidueField f y)
+    (AlgebraicGeometry.isPullback_fiberι_fiberToSpecResidueField f y)
 
 /-- Every point of the fibre over `U` lies in the chart over `U`. -/
 theorem exists_incU'_eq (x' : f.fiber y) (hx' : f.fiberι y x' ∈ U) :
@@ -292,16 +292,16 @@ theorem hasDualizingModelOn_opensRange {Z : Scheme.{u}} [IsLocallyNoetherian Z]
     (Scheme.Modules.restrictFunctorComp hW.isoSpec.inv W.ι).symm ≪≫
       Scheme.Modules.restrictFunctorCongr hfac ≪≫
       Scheme.Modules.restrictFunctorComp (Spec.map ψ) i
-  let i₁ := ((Functor.mapDerivedCategoryCompIsoOfCompIso hW.restrictIsoSpecInvCompIso ≪≫
-    Functor.mapDerivedCategoryId _).app
+  let i₁ := ((CategoryTheory.Functor.mapDerivedCategoryCompIsoOfCompIso (AlgebraicGeometry.IsAffineOpen.restrictIsoSpecInvCompIso hW) ≪≫
+    CategoryTheory.Functor.mapDerivedCategoryId _).app
       ((Scheme.Modules.restrictFunctor W.ι).mapDerivedCategory.obj L)).symm
-  let i₂ := (Functor.mapDerivedCategoryCompIsoOfCompIso (Iso.refl _) ≪≫
-    Functor.mapDerivedCategoryCongr Φ ≪≫
-    (Functor.mapDerivedCategoryCompIsoOfCompIso (Iso.refl _)).symm).app L
-  let i₄ := (Functor.mapDerivedCategoryCompIsoOfCompIso (Iso.refl _) ≪≫
-    Functor.mapDerivedCategoryCongr (Stacks.AffineTilde.tildeRestrictIso ψ) ≪≫
-    (Functor.mapDerivedCategoryCompIsoOfCompIso (Iso.refl _)).symm).app ω
-  let i₅ := (Functor.mapDerivedCategoryCompIsoOfCompIso
+  let i₂ := (CategoryTheory.Functor.mapDerivedCategoryCompIsoOfCompIso (Iso.refl _) ≪≫
+    CategoryTheory.Functor.mapDerivedCategoryCongr Φ ≪≫
+    (CategoryTheory.Functor.mapDerivedCategoryCompIsoOfCompIso (Iso.refl _)).symm).app L
+  let i₄ := (CategoryTheory.Functor.mapDerivedCategoryCompIsoOfCompIso (Iso.refl _) ≪≫
+    CategoryTheory.Functor.mapDerivedCategoryCongr (Stacks.AffineTilde.tildeRestrictIso ψ) ≪≫
+    (CategoryTheory.Functor.mapDerivedCategoryCompIsoOfCompIso (Iso.refl _)).symm).app ω
+  let i₅ := (CategoryTheory.Functor.mapDerivedCategoryCompIsoOfCompIso
     (Iso.refl (tilde.functor Γ(Z, W) ⋙ Scheme.Modules.restrictFunctor hW.isoSpec.hom))).app ω''
   refine ⟨ω'', hω'', ⟨Stacks.Injectives.isoOfTargetModelIso W.toScheme.Modules
     (Scheme.Modules.restrictFunctor W.ι)
@@ -370,12 +370,12 @@ theorem nonempty_fibreChartModelIso (h : UpperShriekStructureSheafCharts f j) (y
   let d4 : (tilde.functor A ⋙ Scheme.Modules.restrictFunctor hU.isoSpec.hom).mapDerivedCategory ⋙
       (Scheme.Modules.restrictFunctor hU.isoSpec.inv).mapDerivedCategory ≅
         (tilde.functor A).mapDerivedCategory :=
-    Functor.mapDerivedCategoryCompIsoOfCompIso (Iso.refl _) ≪≫
-      Functor.mapDerivedCategoryCongr (Functor.associator _ _ _ ≪≫
-        Functor.isoWhiskerLeft _ hU.restrictIsoSpecCompIso ≪≫ Functor.rightUnitor _)
+    CategoryTheory.Functor.mapDerivedCategoryCompIsoOfCompIso (Iso.refl _) ≪≫
+      CategoryTheory.Functor.mapDerivedCategoryCongr (Functor.associator _ _ _ ≪≫
+        Functor.isoWhiskerLeft _ (AlgebraicGeometry.IsAffineOpen.restrictIsoSpecCompIso hU) ≪≫ Functor.rightUnitor _)
   let eA : (derivedPullback iU).obj K ≅ (tilde.functor A).mapDerivedCategory.obj ω :=
     ((derivedRestrictIsoDerivedPullback iU).app K).symm ≪≫
-      ((Functor.mapDerivedCategoryCompIsoOfCompIso
+      ((CategoryTheory.Functor.mapDerivedCategoryCompIsoOfCompIso
         (Scheme.Modules.restrictFunctorComp hU.isoSpec.inv U.ι).symm).app K).symm ≪≫
       (Scheme.Modules.restrictFunctor hU.isoSpec.inv).mapDerivedCategory.mapIso e' ≪≫ d4.app ω
   exact ⟨(derivedRestrictIsoDerivedPullback ι').app _ ≪≫
@@ -384,7 +384,7 @@ theorem nonempty_fibreChartModelIso (h : UpperShriekStructureSheafCharts f j) (y
       (FibreChart.incU'_fiberι f.left y hV hyV hU hUV)) ≪≫
     ((derivedPullbackCompIso (Spec.map inl) iU).app K).symm ≪≫
     (derivedPullback (Spec.map inl)).mapIso eA ≪≫
-    (affinePullbackComparison A (FibreChart.ring f.left y hyV hUV) inl).app ω⟩
+    (AlgebraicGeometry.affinePullbackComparison A (FibreChart.ring f.left y hyV hUV) inl).app ω⟩
 
 /-- **The fibre chart carries a dualizing model.** In the situation of
 `Stacks.Duality.nonempty_fibreChartModelIso`, with `f` flat, the derived pullback of `f^!𝒪_Y` to

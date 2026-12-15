@@ -31,13 +31,13 @@ public theorem isIso_toPresheafFiber_etaleMkId_of_isSepClosed (k : Type u) [Fiel
     {A : Type*} [Category* A] [HasColimitsOfSize.{u, u} A]
     (P : (Spec (.of k)).Etaleᵒᵖ ⥤ A) :
     IsIso ((pointSmallEtale x).toPresheafFiber (Scheme.Etale.mk (𝟙 (Spec (.of k))))
-      (Over.homMk x (by change x ≫ 𝟙 _ = x; simp)) P) := by
+      (CategoryTheory.Over.homMk x (by change x ≫ 𝟙 _ = x; simp)) P) := by
   -- a morphism `t` from a point into `U`, meeting a section `s` of `U`, factors through `s`
   have hfac : ∀ (U : (Spec (.of k)).Etale) {s : Spec (.of k) ⟶ U.left} {Z : Scheme.{u}}
       [Inhabited Z] [Subsingleton Z] {t : Z ⟶ U.left} {y : Z ⟶ Spec (.of k)},
       s ≫ U.hom = 𝟙 _ → t ≫ U.hom = y → s default = t default → t = y ≫ s := by
     intro U s Z _ _ t y hs ht hp
-    have := Unramified.section_isOpenImmersion U.hom s hs
+    have := AlgebraicGeometry.Unramified.section_isOpenImmersion U.hom s hs
     have hr : Set.range t ⊆ Set.range s := by
       rintro _ ⟨z, rfl⟩
       exact ⟨default, by rw [hp, Subsingleton.elim z default]⟩
@@ -60,15 +60,15 @@ public theorem isIso_toPresheafFiber_etaleMkId_of_isSepClosed (k : Type u) [Fiel
     simpa only [Scheme.Hom.comp_apply, hx] using congrArg (· default) h
   have hinit : IsInitial (show (pointSmallEtale x).fiber.Elements from
       (pointSmallEtale x).fiber.elementsMk (Scheme.Etale.mk (𝟙 (Spec (.of k))))
-        (Over.homMk x (by
+        (CategoryTheory.Over.homMk x (by
           change x ≫ 𝟙 _ = x
           simp))) := by
     classical
     let sectionOf (U : (pointSmallEtale x).fiber.Elements) :=
-      (hsec U.obj U.val.left (Over.w U.val)).choose
+      (hsec U.obj U.val.left (CategoryTheory.Over.w U.val)).choose
     have hsection (U : (pointSmallEtale x).fiber.Elements) :
         sectionOf U ≫ U.obj.hom = 𝟙 _ ∧ x ≫ sectionOf U = U.val.left :=
-      (hsec U.obj U.val.left (Over.w U.val)).choose_spec
+      (hsec U.obj U.val.left (CategoryTheory.Over.w U.val)).choose_spec
     refine IsInitial.ofUniqueHom
       (fun U : (pointSmallEtale x).fiber.Elements ↦ Functor.Elements.homMk
         (MorphismProperty.Over.homMk (sectionOf U) (hsection U).1)

@@ -55,9 +55,10 @@ above does not use them: the conclusion holds for arbitrary presheaves `F` and `
 * [Stacks Project, Tag 04S1](https://stacks.math.columbia.edu/tag/04S1)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits Opposite
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
@@ -165,3 +166,4 @@ theorem isLocallySurjective_of_isRepresentableByAlgebraicSpaces
 end AlgebraicGeometry.Space
 
 end
+end Stacks

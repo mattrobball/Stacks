@@ -36,14 +36,16 @@ construction performed at an arbitrary point into one performed at a point in ha
 * [Stacks Project, Tag 0040](https://stacks.math.columbia.edu/tag/0040)
 -/
 
+namespace Stacks
 @[expose] public section
 
 namespace CategoryTheory.TwoFibreProductOver
+open scoped _root_.CategoryTheory
 
 universe v₁ v₂ v₃ v₄ u₁ u₂ u₃ u₄
 
-variable {𝒞 : Type u₁} [Category.{v₁} 𝒞] {𝒜 : Type u₂} [Category.{v₂} 𝒜]
-  {𝒴 : Type u₃} [Category.{v₃} 𝒴] {𝒵 : Type u₄} [Category.{v₄} 𝒵]
+variable {𝒞 : Type u₁} [CategoryTheory.Category.{v₁} 𝒞] {𝒜 : Type u₂} [CategoryTheory.Category.{v₂} 𝒜]
+  {𝒴 : Type u₃} [CategoryTheory.Category.{v₃} 𝒴] {𝒵 : Type u₄} [CategoryTheory.Category.{v₄} 𝒵]
 
 /-- **The tautological point of `𝒜 ×_{y ⋙ G, 𝒵, G} 𝒴`.** For a 1-morphism `G : 𝒴 ⥤ 𝒵` over `𝒞`
 and a functor `y : 𝒜 ⥤ 𝒴` over `𝒞`, this is the point of the 2-fibre product of `r` and `G`
@@ -56,15 +58,15 @@ def pointOfFunctor (r : 𝒜 ⥤ 𝒞) (p𝒴 : 𝒴 ⥤ 𝒞) (p𝒵 : 𝒵 ⥤
       x := a
       y := y.obj a
       hx := rfl
-      hy := Functor.congr_obj hy a
-      iso := Iso.refl _
-      vertical := IsHomLift.id
-        ((Functor.congr_obj hG (y.obj a)).trans (Functor.congr_obj hy a)) }
+      hy := CategoryTheory.Functor.congr_obj hy a
+      iso := CategoryTheory.Iso.refl _
+      vertical := CategoryTheory.IsHomLift.id
+        ((CategoryTheory.Functor.congr_obj hG (y.obj a)).trans (CategoryTheory.Functor.congr_obj hy a)) }
   map {_a _b} m :=
     { hbase := r.map m
       a := m
       b := y.map m
-      ha := IsHomLift.map r m
+      ha := CategoryTheory.IsHomLift.map r m
       hb := Functor.isHomLift_map_of_comp_eq hy (r.map m) m
       w := by simp }
   map_id a := Hom.ext' rfl (y.map_id a)
@@ -89,3 +91,4 @@ theorem pointOfFunctor_comp_structureFunctor (r : 𝒜 ⥤ 𝒞) (p𝒴 : 𝒴 �
 end CategoryTheory.TwoFibreProductOver
 
 end
+end Stacks

@@ -41,17 +41,19 @@ be cartesian squares of algebraic spaces over a scheme `S`, indexed by an fpqc c
 * [Stacks Project, Tag 07TZ](https://stacks.math.columbia.edu/tag/07TZ)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 universe u v
 
 attribute [local instance] pointTopology
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- Properness over the base of a closed subset depends on the subset only. -/
 theorem isProperOver_of_eq_set {X Y : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
@@ -104,7 +106,7 @@ theorem isProperOver_of_isFpqcCovering {I : Type v} {X Y : AlgebraicSpaces B S h
         (f' i).hom hf' _ _).1 (h i)) Q hQcl hQrange
   let Qs : AlgebraicSpaces B S hS := ⟨Q.toFunctor, hQcl.1⟩
   have hsqQ : IsPullback (Z.fromPreimage (g' i).hom) Q.ι Z.ι (g' i).hom :=
-    Subfunctor.isPullback_preimage (g' i).hom Z
+    CategoryTheory.Subfunctor.isPullback_preimage (g' i).hom Z
   have hpull : IsPullback
       (ObjectProperty.homMk (Z.fromPreimage (g' i).hom) : Qs ⟶ Zs)
       (ObjectProperty.homMk Q.ι : Qs ⟶ X' i) ι (g' i) :=
@@ -130,7 +132,7 @@ theorem hasProperSupport_of_isFpqcCovering {I : Type v} {X Y : AlgebraicSpaces B
     {X' Y' : I → AlgebraicSpaces B S hS} {g' : ∀ i, X' i ⟶ X} {f' : ∀ i, X' i ⟶ Y' i}
     {g : ∀ i, Y' i ⟶ Y} (sq : ∀ i, IsPullback (g' i) (f' i) f (g i))
     (hg : IsFpqcCovering B S hS fun i => (g i).hom)
-    (G : Modules.{u, u} B S hS X.obj X.property) (hqc : G.IsQuasicoherentOnSite)
+    (G : Modules.{u, u} B S hS X.obj X.property) (hqc : (SheafOfModules.IsQuasicoherentOnSite G))
     (hft : SheafOfModules.IsFiniteTypeOnSite G)
     (h : ∀ i, HasProperSupport B S hS (X' i).property (Y' i).property (f' i).hom
       ((isLocallyOfFiniteType_isStableUnderBaseChange B S hS).of_isPullback (sq i) hf)
@@ -147,3 +149,4 @@ theorem hasProperSupport_of_isFpqcCovering {I : Type v} {X Y : AlgebraicSpaces B
 end AlgebraicGeometry.Space
 
 end
+end Stacks

@@ -69,15 +69,17 @@ fppf site `B` of schemes is then the case `T = bigFppfSpaceSiteOfSchemeSite B S 
 * [Stacks Project, Tag 000X](https://stacks.math.columbia.edu/tag/000X)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.BigFppfSpaceSite
+open scoped _root_.AlgebraicGeometry
 
-variable {S : Scheme.{u}} (T : BigFppfSpaceSite S)
+variable {S : AlgebraicGeometry.Scheme.{u}} (T : BigFppfSpaceSite S)
 
 /-- **The topology of a big fppf site of algebraic spaces is the fppf topology** of the algebraic
 spaces over `S`: a chosen covering contains, through each point of its target, one member, and
@@ -123,12 +125,13 @@ theorem topology_eq_spaceFppfTopology :
       · rintro _ _ ⟨i⟩
         exact Presieve.ofArrows.mk i.down
     rw [GrothendieckTopology.mem_toPrecoverage_iff, hR,
-      PreZeroHypercover.presieve₀_eq_of_combinatoriallyEquivalent hCE]
+      CategoryTheory.PreZeroHypercover.presieve₀_eq_of_combinatoriallyEquivalent hCE]
     exact Precoverage.generate_mem_toGrothendieck ⟨E₁, rfl, hE₁⟩
 
 end AlgebraicGeometry.BigFppfSpaceSite
 
 namespace CategoryTheory.Adjunction
+open scoped _root_.CategoryTheory.Adjunction
 
 variable {C₁ C₂ D : Type*} [Category* C₁] [Category* C₂] [Category* D] [Abelian C₁] [Abelian C₂]
   [Abelian D] [HasInjectiveResolutions C₁] [HasInjectiveResolutions C₂]
@@ -166,10 +169,11 @@ theorem isIso_unit_app_and_isZero_rightDerived_of_iso_comp_equivalence {L : D �
 end CategoryTheory.Adjunction
 
 namespace AlgebraicGeometry.BigFppfSpaceSite
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] BigEtaleSpaceSite.bigToSmallAbelianInverseImage_additive
 
-variable {S : Scheme.{u}} (T : BigFppfSpaceSite S) (E : BigEtaleSpaceSite S)
+variable {S : AlgebraicGeometry.Scheme.{u}} (T : BigFppfSpaceSite S) (E : BigEtaleSpaceSite S)
   (h : T.schemeSite = E.fppfSite) (X : T.Spaces)
 
 /-- **`R^q a_{X,*}(a_X⁻¹F) = 0` for `q > 0`**: `R^q a_{X,*} = π_{X,*} ∘ R^q ε_{X,*}`, the
@@ -183,16 +187,17 @@ theorem isZero_rightDerived_fppfToSmallEtaleAbelianPushforward
   ((E.bigToSmallEtaleRestriction (etaleSpace T E h X)).map_isZero
     (isZero_rightDerived_fppfToBigEtale_abelianInverseImage_of T E h X
       (schemeFppfEtaleHigherVanishing E.fppfSite) F q hq)).of_iso
-    ((Functor.rightDerivedCompIso (fppfToBigEtaleAbelianPushforward T E h X)
+    ((CategoryTheory.Functor.rightDerivedCompIso (fppfToBigEtaleAbelianPushforward T E h X)
       (E.bigToSmallEtaleRestriction (etaleSpace T E h X)) q).app _)
 
 end AlgebraicGeometry.BigFppfSpaceSite
 
 namespace AlgebraicGeometry.BigFppfSpaceSite
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] BigEtaleSpaceSite.bigToSmallAbelianInverseImage_additive
 
-variable {S : Scheme.{u}} (T : BigFppfSpaceSite S) (Y : T.Spaces)
+variable {S : AlgebraicGeometry.Scheme.{u}} (T : BigFppfSpaceSite S) (Y : T.Spaces)
 
 open Space
 
@@ -201,7 +206,7 @@ big fppf site of `Y` in the sense of Stacks 0DBW. -/
 abbrev fppfTopologyOverSheafEquiv :
     Sheaf ((fppfTopology T.schemeSite S T.scheme_mem).over Y) AddCommGrpCat.{u + 1} ≌
       Sheaf (BigFppfSpaceOver.topology T Y) AddCommGrpCat.{u + 1} :=
-  sheafEquivOfTopologyEq (congrArg (·.over Y) T.topology_eq_spaceFppfTopology.symm)
+  CategoryTheory.sheafEquivOfTopologyEq (congrArg (·.over Y) T.topology_eq_spaceFppfTopology.symm)
     AddCommGrpCat.{u + 1}
 
 /-- The direct image `a_{Y,*}` of Section 0DGE is the direct image `a_{Y,*} = π_{Y,*} ∘ ε_{Y,*}`
@@ -230,7 +235,7 @@ theorem fppfSpacesEtaleAcyclic_of_space : FppfSpacesEtaleAcyclic Y := by
       (fppfToSmallEtale_abelianInverseImage_comp_restrictionIso T T.bigEtaleSpaceSite rfl Y)
   have hu' : IsIso ((fppfToSmallEtaleAbelianAdjunction T T.bigEtaleSpaceSite rfl Y).unit.app F) :=
     @NatIso.isIso_app_of_isIso _ _ _ _ _ _ _ hu F
-  exact Adjunction.isIso_unit_app_and_isZero_rightDerived_of_iso_comp_equivalence (hR' := hR')
+  exact CategoryTheory.Adjunction.isIso_unit_app_and_isZero_rightDerived_of_iso_comp_equivalence (hR' := hR')
     (fppfSpacesEtaleAbelianAdjunction Y)
     (fppfToSmallEtaleAbelianAdjunction T T.bigEtaleSpaceSite rfl Y)
     (fppfTopologyOverSheafEquiv T Y) (spacesFppfAbelianDirectImageIso T Y) F hu'
@@ -239,16 +244,18 @@ theorem fppfSpacesEtaleAcyclic_of_space : FppfSpacesEtaleAcyclic Y := by
 end AlgebraicGeometry.BigFppfSpaceSite
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 /-- **Stacks 0DGG on single sheaves for the fppf site of algebraic spaces.** For every algebraic
 space `Y` over `S` and every abelian sheaf `F` on `Y_étale`, the unit `F → a_{Y,*}a_Y⁻¹F` is an
 isomorphism and `R^q a_{Y,*}(a_Y⁻¹F) = 0` for `q > 0`: the case
 `T = bigFppfSpaceSiteOfSchemeSite B S hS` of
 `AlgebraicGeometry.BigFppfSpaceSite.fppfSpacesEtaleAcyclic_of_space`. -/
-theorem fppfSpacesEtaleAcyclic_of_algebraicSpace {B : BigFppfSite.{u}} {S : Scheme.{u}}
+theorem fppfSpacesEtaleAcyclic_of_algebraicSpace {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}}
     {hS : B.Contains S} (Y : AlgebraicSpaces B S hS) : FppfSpacesEtaleAcyclic Y :=
   (bigFppfSpaceSiteOfSchemeSite B S hS).fppfSpacesEtaleAcyclic_of_space Y
 
 end AlgebraicGeometry.Space
 
 end
+end Stacks

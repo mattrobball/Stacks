@@ -124,18 +124,20 @@ Transporting the three properties across the 2-isomorphism uses
 * [Stacks Project, Tag 06QI](https://stacks.math.columbia.edu/tag/06QI)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Functor
+open _root_.CategoryTheory _root_.CategoryTheory.Functor
 
 attribute [local implicit_reducible] CategoryTheory.BasedCategory.ofFunctor
   CategoryTheory.BasedFunctor.comp CategoryTheory.BasedFunctor.overMap
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 universe u w
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- The underlying category of an algebraic stack over `S` is fibered over the big fppf site. -/
 local instance instIsFibered_algebraicStack (𝒳 : AlgebraicStacks.{u, w} B S hS) :
@@ -153,7 +155,7 @@ noncomputable def fibreObjectStackMapRepresentedIso {U V : BigFppfOver B S hS}
         (fibreObjectFibredMap B S hS (schemeFibredCategory B S hS U) V z) ≅
       schemeStackMap.{u, w} B S hS (fiberArrow z) :=
   Bicategory.InducedBicategory.isoMk (Bicategory.InducedBicategory.isoMk
-    (Functor.TwoYoneda.liftBased_overMap_iso (V := U) z
+    (CategoryTheory.Functor.TwoYoneda.liftBased_overMap_iso (V := U) z
       (schemeFibredCategory B S hS U).isFiberedInGroupoids))
 
 /-- **2-Yoneda naturality across a 1-morphism and over an arrow of the site.** Let `f : 𝒴 ⟶ 𝒳`
@@ -170,10 +172,10 @@ noncomputable def fibreObjectStackMapCompIso
     {𝒳 𝒴 : AlgebraicStacks.{u, w} B S hS} (f : 𝒴 ⟶ 𝒳)
     {T V : BigFppfOver B S hS} (a : schemeStack.{u, w} B S hS T ⟶ 𝒳) (b : V ⟶ T)
     (z : 𝒴.val.val.p.Fiber V)
-    (e : (Functor.Fiber.mapOfComp 𝒴.val.val.p 𝒳.val.val.p
-            (CatFiberedInGroupoids.homFunctor f.hom)
-            (CatFiberedInGroupoids.homFunctor_comp_p f.hom) V).obj z ≅
-          Functor.pullbackFiber 𝒳.val.val.p
+    (e : (CategoryTheory.Functor.Fiber.mapOfComp 𝒴.val.val.p 𝒳.val.val.p
+            (CategoryTheory.CatFiberedInGroupoids.homFunctor f.hom)
+            (CategoryTheory.CatFiberedInGroupoids.homFunctor_comp_p f.hom) V).obj z ≅
+          CategoryTheory.Functor.pullbackFiber 𝒳.val.val.p
             (stackMapFibreObject B S hS T a.hom) b) :
     (Bicategory.InducedBicategory.mkHom (fibreObjectFibredMap B S hS 𝒴.val V z) :
         schemeStack.{u, w} B S hS V ⟶ 𝒴) ≫ f ≅
@@ -202,10 +204,10 @@ noncomputable def schemeMapFactorisationOfFiberImage
     (x : schemeStack.{u, w} B S hS U ⟶ 𝒳)
     {T V : BigFppfOver B S hS} (a : schemeStack.{u, w} B S hS T ⟶ 𝒳) (b : V ⟶ T)
     (z : (schemeFibredCategory B S hS U).val.p.Fiber V)
-    (e : (Functor.Fiber.mapOfComp (schemeFibredCategory B S hS U).val.p 𝒳.val.val.p
-            (CatFiberedInGroupoids.homFunctor x.hom)
-            (CatFiberedInGroupoids.homFunctor_comp_p x.hom) V).obj z ≅
-          Functor.pullbackFiber 𝒳.val.val.p
+    (e : (CategoryTheory.Functor.Fiber.mapOfComp (schemeFibredCategory B S hS U).val.p 𝒳.val.val.p
+            (CategoryTheory.CatFiberedInGroupoids.homFunctor x.hom)
+            (CategoryTheory.CatFiberedInGroupoids.homFunctor_comp_p x.hom) V).obj z ≅
+          CategoryTheory.Functor.pullbackFiber 𝒳.val.val.p
             (stackMapFibreObject B S hS T a.hom) b) :
     schemeStackMap.{u, w} B S hS (fiberArrow z) ≫ x ≅ schemeStackMap.{u, w} B S hS b ≫ a :=
   (Bicategory.whiskerRightIso (fibreObjectStackMapRepresentedIso B S hS z) x).symm ≪≫
@@ -240,7 +242,7 @@ theorem exists_single_cover_section_factorisation_of_isGerbeOver
   obtain ⟨-, h𝒰stack, -, -⟩ := id 𝒰.property
   obtain ⟨V, b, hbflat, hblfp, hbsurj, z, ⟨e⟩⟩ :=
     exists_single_cover_section_image_of_isGerbeOver 𝒳.property h𝒰stack.1 π.hom x.hom
-      (Bicategory.InducedBicategory.isoHom (f := x ≫ π) (g := 𝟙 𝒰) hx) hπ T
+      (CategoryTheory.Bicategory.InducedBicategory.isoHom (f := x ≫ π) (g := 𝟙 𝒰) hx) hπ T
       (stackMapFibreObject B S hS T a.hom)
   -- the properties of the right-hand side `schemeStackMap b ≫ a`
   have hbmapsurj : IsSurjective B S hS (schemeStackMap.{u, w} B S hS b) := by
@@ -269,10 +271,11 @@ theorem exists_single_cover_section_factorisation_of_isGerbeOver
     rw [AlgebraicStacks.pointsMap_eq_of_hom₂ B S hS θ.hom]
     exact hcompsurj
   · exact (AlgebraicStacks.isFlat_iff_of_twoIso B S hS _ _
-      (Bicategory.InducedBicategory.isoHom θ.symm)).1 hcompflat
+      (CategoryTheory.Bicategory.InducedBicategory.isoHom θ.symm)).1 hcompflat
   · exact (AlgebraicStacks.isLocallyOfFinitePresentation_iff_of_twoIso B S hS _ _
-      (Bicategory.InducedBicategory.isoHom θ.symm)).1 hcomplfp
+      (CategoryTheory.Bicategory.InducedBicategory.isoHom θ.symm)).1 hcomplfp
 
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

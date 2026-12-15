@@ -53,13 +53,13 @@ theorem exists_isZero_rightDerived_tensorPowModule {X U : Scheme.{u}} (f : X ⟶
   have : IsNoetherianRing Γ(U, ⊤) :=
     IsLocallyNoetherian.component_noetherian ⟨⊤, isAffineOpen_top U⟩
   have : IsLocallyNoetherian X := LocallyOfFiniteType.isLocallyNoetherian f
-  have : _root_.SheafOfModules.IsCoherent (unitModule X) :=
+  have : Root.SheafOfModules.IsCoherent (unitModule X) :=
     Stacks.AlgebraicGeometry.CoherentTFAE.isCoherent_unit X
   obtain ⟨d₀, hd₀⟩ := exists_isZero_Hgroup_tensorPowTwist (R := Γ(U, ⊤)) (f ≫ U.isoSpec.hom)
     (unitModule X) L hL
   refine ⟨d₀, fun d p hd hp => ?_⟩
   have h := (hd₀ d p hd hp).of_iso
-    ((_root_.Hfunctor X.ringCatSheaf ⊤ p).mapIso
+    ((Hfunctor X.ringCatSheaf ⊤ p).mapIso
       (Stacks.Algebraization.unitTensorModulesIso X (tensorPowModule X L (d : ℤ)))).symm
   exact (Stacks.Cohomology.ModuleComparison.isZero_rightDerived_evaluation_iff_isZero_hgroup
     X.ringCatSheaf ⊤ p _).2 h

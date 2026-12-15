@@ -27,20 +27,23 @@ components.
 * [Stacks Project, Tag 0AZQ](https://stacks.math.columbia.edu/tag/0AZQ)
 -/
 
+namespace Stacks
 @[expose] public section
 
 open TopologicalSpace
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
 namespace AlgebraicCycle
+open scoped _root_.AlgebraicGeometry.AlgebraicCycle
 
-variable {X : Scheme.{u}}
+variable {X : AlgebraicGeometry.Scheme.{u}}
 
 /-- Proper intersection of two cycles, read at the points carrying nonzero coefficients. -/
-theorem intersectProperly_of_forall_closure {α β : AlgebraicCycle X ℤ}
+theorem intersectProperly_of_forall_closure {α β : AlgebraicGeometry.AlgebraicCycle X ℤ}
     (h : ∀ x y : X, α x ≠ 0 → β y ≠ 0 → AlgebraicGeometry.IntersectProperly
       ⟨closure {x}, isIrreducible_singleton.closure, isClosed_closure⟩
       ⟨closure {y}, isIrreducible_singleton.closure, isClosed_closure⟩) :
@@ -57,7 +60,7 @@ theorem intersectProperly_of_forall_closure {α β : AlgebraicCycle X ℤ}
 
 /-- The pointwise reading of proper intersection: the closures of two points carrying nonzero
 coefficients intersect properly. -/
-theorem IntersectProperly.of_ne_zero {α β : AlgebraicCycle X ℤ} (h : IntersectProperly α β)
+theorem IntersectProperly.of_ne_zero {α β : AlgebraicGeometry.AlgebraicCycle X ℤ} (h : IntersectProperly α β)
     {x y : X} (hx : α x ≠ 0) (hy : β y ≠ 0) :
     AlgebraicGeometry.IntersectProperly
       ⟨closure {x}, isIrreducible_singleton.closure, isClosed_closure⟩
@@ -69,8 +72,8 @@ theorem IntersectProperly.of_ne_zero {α β : AlgebraicCycle X ℤ} (h : Interse
   h _ _ (by rwa [hgen]) (by rwa [hgen])
 
 /-- A finite sum of cycles each meeting `β` properly meets `β` properly. -/
-theorem intersectProperly_sum_left {ι : Type*} (S : Finset ι) (A : ι → AlgebraicCycle X ℤ)
-    {β : AlgebraicCycle X ℤ} (h : ∀ i ∈ S, IntersectProperly (A i) β) :
+theorem intersectProperly_sum_left {ι : Type*} (S : Finset ι) (A : ι → AlgebraicGeometry.AlgebraicCycle X ℤ)
+    {β : AlgebraicGeometry.AlgebraicCycle X ℤ} (h : ∀ i ∈ S, IntersectProperly (A i) β) :
     IntersectProperly (∑ i ∈ S, A i) β := by
   intro W V hW hV
   rw [Function.locallyFinsuppWithin.coe_sum, Finset.sum_apply] at hW
@@ -78,8 +81,8 @@ theorem intersectProperly_sum_left {ι : Type*} (S : Finset ι) (A : ι → Alge
   exact h i hi W V hAi hV
 
 /-- A cycle meeting each of finitely many cycles properly meets their sum properly. -/
-theorem intersectProperly_sum_right {ι : Type*} (S : Finset ι) (B : ι → AlgebraicCycle X ℤ)
-    {α : AlgebraicCycle X ℤ} (h : ∀ i ∈ S, IntersectProperly α (B i)) :
+theorem intersectProperly_sum_right {ι : Type*} (S : Finset ι) (B : ι → AlgebraicGeometry.AlgebraicCycle X ℤ)
+    {α : AlgebraicGeometry.AlgebraicCycle X ℤ} (h : ∀ i ∈ S, IntersectProperly α (B i)) :
     IntersectProperly α (∑ i ∈ S, B i) := by
   intro W V hW hV
   rw [Function.locallyFinsuppWithin.coe_sum, Finset.sum_apply] at hV
@@ -87,19 +90,19 @@ theorem intersectProperly_sum_right {ι : Type*} (S : Finset ι) (B : ι → Alg
   exact h i hi W V hW hBi
 
 /-- A multiple of a cycle meeting `β` properly meets `β` properly. -/
-theorem intersectProperly_zsmul_left (c : ℤ) {α β : AlgebraicCycle X ℤ}
+theorem intersectProperly_zsmul_left (c : ℤ) {α β : AlgebraicGeometry.AlgebraicCycle X ℤ}
     (h : IntersectProperly α β) : IntersectProperly (c • α) β := by
   intro W V hW hV
   exact h W V (fun h0 => hW (by simp [h0])) hV
 
 /-- A cycle meeting `β` properly meets every multiple of `β` properly. -/
-theorem intersectProperly_zsmul_right (c : ℤ) {α β : AlgebraicCycle X ℤ}
+theorem intersectProperly_zsmul_right (c : ℤ) {α β : AlgebraicGeometry.AlgebraicCycle X ℤ}
     (h : IntersectProperly α β) : IntersectProperly α (c • β) := by
   intro W V hW hV
   exact h W V hW (fun h0 => hV (by simp [h0]))
 
 /-- The sum of two cycles meeting `β` properly meets `β` properly. -/
-theorem intersectProperly_add_left {α α' β : AlgebraicCycle X ℤ} (h : IntersectProperly α β)
+theorem intersectProperly_add_left {α α' β : AlgebraicGeometry.AlgebraicCycle X ℤ} (h : IntersectProperly α β)
     (h' : IntersectProperly α' β) : IntersectProperly (α + α') β := by
   intro W V hW hV
   by_cases hα : α W.isIrreducible.genericPoint = 0
@@ -108,7 +111,7 @@ theorem intersectProperly_add_left {α α' β : AlgebraicCycle X ℤ} (h : Inter
   · exact h W V hα hV
 
 /-- The difference of two cycles meeting `β` properly meets `β` properly. -/
-theorem intersectProperly_sub_left {α α' β : AlgebraicCycle X ℤ} (h : IntersectProperly α β)
+theorem intersectProperly_sub_left {α α' β : AlgebraicGeometry.AlgebraicCycle X ℤ} (h : IntersectProperly α β)
     (h' : IntersectProperly α' β) : IntersectProperly (α - α') β := by
   intro W V hW hV
   by_cases hα : α W.isIrreducible.genericPoint = 0
@@ -118,7 +121,7 @@ theorem intersectProperly_sub_left {α α' β : AlgebraicCycle X ℤ} (h : Inter
 
 /-- A cycle meets `β` properly as soon as it meets the prime cycle of each component of `β`
 properly. -/
-theorem intersectProperly_of_forall_single [DecidableEq X] {α β : AlgebraicCycle X ℤ}
+theorem intersectProperly_of_forall_single [DecidableEq X] {α β : AlgebraicGeometry.AlgebraicCycle X ℤ}
     (h : ∀ v, β v ≠ 0 → IntersectProperly α (Function.locallyFinsuppWithin.single v (1 : ℤ))) :
     IntersectProperly α β := by
   intro W V hW hV
@@ -127,7 +130,7 @@ theorem intersectProperly_of_forall_single [DecidableEq X] {α β : AlgebraicCyc
 /-- **A cycle with finitely many components is the sum of the multiples of the prime cycles of
 its components**: `α = ∑ᵥ α(v) [closure {v}]`. On a quasi-compact scheme the finiteness
 hypothesis is automatic. -/
-theorem eq_sum_zsmul_single [DecidableEq X] {α : AlgebraicCycle X ℤ}
+theorem eq_sum_zsmul_single [DecidableEq X] {α : AlgebraicGeometry.AlgebraicCycle X ℤ}
     (hα : (Function.support α).Finite) :
     α = ∑ v ∈ hα.toFinset, α v • Function.locallyFinsuppWithin.single v (1 : ℤ) := by
   refine Function.locallyFinsuppWithin.ext fun z => ?_
@@ -145,3 +148,4 @@ end AlgebraicCycle
 end AlgebraicGeometry
 
 end
+end Stacks

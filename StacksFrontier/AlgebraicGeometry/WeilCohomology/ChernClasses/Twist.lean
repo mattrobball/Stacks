@@ -270,20 +270,20 @@ theorem chernClass_tensorObj (𝔄 : ChernSetup.{u, v, v₁, w} C S) (X : C)
     (hL : AlgebraicGeometry.SheafOfModules.IsInvertible (S.obj X).presheaf
       (S.obj X).ringCatSheaf.property L)
     (hEL : AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u}
-      (Scheme.Modules.tensorObjRingedSpace (S.obj X) E L) (r + 1))
+      (AlgebraicGeometry.Scheme.Modules.tensorObjRingedSpace (S.obj X) E L) (r + 1))
     (g : (𝔄.bundleDatum X E r hE).bundle ≅
-      (𝔄.bundleDatum X (Scheme.Modules.tensorObjRingedSpace (S.obj X) E L) r hEL).bundle)
+      (𝔄.bundleDatum X (AlgebraicGeometry.Scheme.Modules.tensorObjRingedSpace (S.obj X) E L) r hEL).bundle)
     (hg : g.hom ≫ (𝔄.bundleDatum X
-        (Scheme.Modules.tensorObjRingedSpace (S.obj X) E L) r hEL).proj =
+        (AlgebraicGeometry.Scheme.Modules.tensorObjRingedSpace (S.obj X) E L) r hEL).proj =
       (𝔄.bundleDatum X E r hE).proj)
     (htwist : 𝔄.pull g.hom
-        (𝔄.c₁ (𝔄.bundleDatum X (Scheme.Modules.tensorObjRingedSpace (S.obj X) E L) r hEL).bundle
+        (𝔄.c₁ (𝔄.bundleDatum X (AlgebraicGeometry.Scheme.Modules.tensorObjRingedSpace (S.obj X) E L) r hEL).bundle
           (𝔄.bundleDatum X
-            (Scheme.Modules.tensorObjRingedSpace (S.obj X) E L) r hEL).twistClass) =
+            (AlgebraicGeometry.Scheme.Modules.tensorObjRingedSpace (S.obj X) E L) r hEL).twistClass) =
       𝔄.c₁ (𝔄.bundleDatum X E r hE).bundle (𝔄.bundleDatum X E r hE).twistClass +
         𝔄.pull (𝔄.bundleDatum X E r hE).proj (𝔄.c₁ X (picardClassOf (S.obj X) L hL)))
     (i : ℕ) (hi : i ≤ r + 1) :
-    𝔄.chernClass X (Scheme.Modules.tensorObjRingedSpace (S.obj X) E L) r hEL i =
+    𝔄.chernClass X (AlgebraicGeometry.Scheme.Modules.tensorObjRingedSpace (S.obj X) E L) r hEL i =
       ∑ j ∈ Finset.range (i + 1), (r + 1 - i + j).choose j •
         (𝔄.chernClass X E r hE (i - j) * 𝔄.c₁ X (picardClassOf (S.obj X) L hL) ^ j) :=
   𝔄.chernClass_eq_of_bundleIso X E _ L r hE hEL hL g hg htwist i hi

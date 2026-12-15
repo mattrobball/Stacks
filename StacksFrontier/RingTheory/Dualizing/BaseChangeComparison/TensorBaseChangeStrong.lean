@@ -60,8 +60,8 @@ restriction of an internal Hom.
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Functor StacksDraft.DerivedHom
-open CochainComplex.DerivedExtensionScalars
+open CategoryTheory CategoryTheory.Functor _root_.Stacks.StacksDraft.DerivedHom
+open _root_.Stacks.CochainComplex.DerivedExtensionScalars
 open scoped ChangeOfRings
 
 attribute [local instance] HasDerivedCategory.standard
@@ -70,7 +70,7 @@ universe uR uA uM
 
 namespace Dualizing
 
-attribute [local instance] extendScalarsAdditiveOfRingHom
+attribute [local instance] Stacks.Dualizing.extendScalarsAdditiveOfRingHom
 
 variable {R : Type uR} {A : Type uA} [CommRing R] [CommRing A] (f : R →+* A)
   (F : DerivedCategory (ModuleCat.{max uR uA uM} R) ⥤
@@ -84,7 +84,7 @@ variable {R : Type uR} {A : Type uA} [CommRing R] [CommRing A] (f : R →+* A)
 /-- The naturality of the inverse of the change-of-rings isomorphism of [stacks 0E1W] in its
 covariant variable, at a morphism `(𝟙, ψ)` of `D(R)ᵒᵖ × D(A)`, stated for the internal Homs of
 `StacksDraft.DerivedHom.derivedHomAdjunctionOverRing`. -/
-private theorem restrictScalars_map_hom_map_comp_derivedHomRestrictScalarsNatIso_inv
+private theorem _root_.Stacks.Dualizing.restrictScalars_map_hom_map_comp_derivedHomRestrictScalarsNatIso_inv
     (X Y : DerivedCategory (ModuleCat.{max uR uA uM} R))
     (Z : DerivedCategory (ModuleCat.{max uR uA uM} A))
     (psi : (derivedHomAdjunctionOverRing.{uA, max uR uA uM, max uR uA uM + 1} A).tensor.obj
@@ -125,7 +125,7 @@ private theorem restrictScalars_map_hom_map_comp_derivedHomRestrictScalarsNatIso
   exact hnat
 
 /-- Composing with the component of [stacks 0E1W] and then with its inverse is the identity. -/
-private theorem comp_natIso_inv_comp_natIso_hom
+private theorem _root_.Stacks.Dualizing.comp_natIso_inv_comp_natIso_hom
     (Y : DerivedCategory (ModuleCat.{max uR uA uM} R))
     (Z : DerivedCategory (ModuleCat.{max uR uA uM} A))
     {K : DerivedCategory (ModuleCat.{max uR uA uM} R)}
@@ -140,7 +140,7 @@ private theorem comp_natIso_inv_comp_natIso_hom
 
 /-- Composing with the inverse component of [stacks 0E1W] and then with the component is the
 identity. -/
-private theorem comp_natIso_hom_comp_natIso_inv
+private theorem _root_.Stacks.Dualizing.comp_natIso_hom_comp_natIso_inv
     (Y : DerivedCategory (ModuleCat.{max uR uA uM} R))
     (Z : DerivedCategory (ModuleCat.{max uR uA uM} A))
     {K : DerivedCategory (ModuleCat.{max uR uA uM} R)}
@@ -156,7 +156,7 @@ private theorem comp_natIso_hom_comp_natIso_inv
 extension-of-scalars adjunction of [stacks 0GMT] along `f` followed by the tensor–Hom adjunction of
 [stacks 0A63] over `R`, is the transposed coevaluation of [stacks 0A63] over `A` read backwards
 through the change-of-rings isomorphism of [stacks 0E1W]. -/
-noncomputable def derivedTensorBaseChangeSection
+noncomputable def _root_.Stacks.Dualizing.derivedTensorBaseChangeSection
     (X Y : DerivedCategory (ModuleCat.{max uR uA uM} R)) :
     F.obj ((derivedHomAdjunctionOverRing.{uR, max uR uA uM, max uR uA uM + 1} R).tensor.obj
         (X, Y)) ⟶
@@ -176,7 +176,7 @@ noncomputable def derivedTensorBaseChangeSection
 /-- For `ψ : F X ⊗ᴸ_A F Y ⟶ Z` the transpose over [stacks 0GMT] of the coevaluation of
 [stacks 0A63] at `A` followed by the internal Hom of `ψ`, read backwards through [stacks 0E1W] and
 transposed over [stacks 0A63] at `R`, is the transpose over [stacks 0GMT] of `ν_{X,Y} ≫ ψ`. -/
-theorem homEquiv_derivedTensorBaseChangeSection_tensorHomUnit
+theorem _root_.Stacks.Dualizing.homEquiv_derivedTensorBaseChangeSection_tensorHomUnit
     (X Y : DerivedCategory (ModuleCat.{max uR uA uM} R))
     (Z : DerivedCategory (ModuleCat.{max uR uA uM} A))
     (psi : (derivedHomAdjunctionOverRing.{uA, max uR uA uM, max uR uA uM + 1} A).tensor.obj
@@ -194,7 +194,7 @@ theorem homEquiv_derivedTensorBaseChangeSection_tensorHomUnit
           (Stacks.DerivedHom.BaseChange.derivedHomRestrictScalarsNatIso.{uR, uA, uM} f F
             comparison).inv.app (Opposite.op Y, Z)) =
       (derivedExtensionScalarsAdjunction.{uR, uA, uM} f F comparison).homEquiv _ Z
-        (derivedTensorBaseChangeSection.{uR, uA, uM} f F comparison X Y ≫ psi) := by
+        (Stacks.Dualizing.derivedTensorBaseChangeSection.{uR, uA, uM} f F comparison X Y ≫ psi) := by
   have inner :
       (derivedExtensionScalarsAdjunction.{uR, uA, uM} f F comparison).homEquiv X _
             ((derivedHomAdjunctionOverRing.{uA, max uR uA uM, max uR uA uM + 1} A).tensorHomUnit
@@ -226,7 +226,7 @@ theorem homEquiv_derivedTensorBaseChangeSection_tensorHomUnit
                   (ModuleCat.restrictScalars.{max uR uA uM} f).mapDerivedCategory.obj Z)) := by
     rw [Adjunction.homEquiv_naturality_right]
     exact Eq.trans (Category.assoc _ _ _) (Eq.trans (congrArg (fun z => _ ≫ z)
-      (restrictScalars_map_hom_map_comp_derivedHomRestrictScalarsNatIso_inv.{uR, uA, uM} f F
+      (Stacks.Dualizing.restrictScalars_map_hom_map_comp_derivedHomRestrictScalarsNatIso_inv.{uR, uA, uM} f F
         comparison X Y Z psi))
       (Category.assoc _ _ _).symm)
   have hnu : (derivedHomAdjunctionOverRing.{uR, max uR uA uM, max uR uA uM + 1} R).homEquiv X Y _
@@ -239,7 +239,7 @@ theorem homEquiv_derivedTensorBaseChangeSection_tensorHomUnit
               (derivedHomAdjunctionOverRing.{uA, max uR uA uM,
                 max uR uA uM + 1} A).tensor.obj (F.obj X, F.obj Y))) =
       (derivedExtensionScalarsAdjunction.{uR, uA, uM} f F comparison).homEquiv _ _
-        (derivedTensorBaseChangeSection.{uR, uA, uM} f F comparison X Y) :=
+        (Stacks.Dualizing.derivedTensorBaseChangeSection.{uR, uA, uM} f F comparison X Y) :=
     (Equiv.apply_symm_apply _ _).symm
   refine Eq.trans (congrArg (fun z =>
     (derivedHomAdjunctionOverRing.{uR, max uR uA uM, max uR uA uM + 1} R).homEquiv X Y _ z)
@@ -252,7 +252,7 @@ theorem homEquiv_derivedTensorBaseChangeSection_tensorHomUnit
 /-- For `g : F X ⟶ RHom_A(F Y, Z)` the transpose of `g` over [stacks 0GMT], read backwards through
 [stacks 0E1W] and transposed over [stacks 0A63] at `R`, is the transpose over [stacks 0GMT] of
 `ν_{X,Y}` followed by the transpose of `g` over [stacks 0A63] at `A`. -/
-theorem homEquiv_derivedTensorBaseChangeSection
+theorem _root_.Stacks.Dualizing.homEquiv_derivedTensorBaseChangeSection
     (X Y : DerivedCategory (ModuleCat.{max uR uA uM} R))
     (Z : DerivedCategory (ModuleCat.{max uR uA uM} A))
     (g : F.obj X ⟶ (derivedHomAdjunctionOverRing.{uA, max uR uA uM,
@@ -262,7 +262,7 @@ theorem homEquiv_derivedTensorBaseChangeSection
           (Stacks.DerivedHom.BaseChange.derivedHomRestrictScalarsNatIso.{uR, uA, uM} f F
             comparison).inv.app (Opposite.op Y, Z)) =
       (derivedExtensionScalarsAdjunction.{uR, uA, uM} f F comparison).homEquiv _ Z
-        (derivedTensorBaseChangeSection.{uR, uA, uM} f F comparison X Y ≫
+        (Stacks.Dualizing.derivedTensorBaseChangeSection.{uR, uA, uM} f F comparison X Y ≫
           (derivedHomAdjunctionOverRing.{uA, max uR uA uM, max uR uA uM + 1} A).homEquiv
             (F.obj X) (F.obj Y) Z g) := by
   have hg := DerivedHomAdjunction.tensorHomUnit_comp_hom_map
@@ -275,21 +275,21 @@ theorem homEquiv_derivedTensorBaseChangeSection
       ((derivedExtensionScalarsAdjunction.{uR, uA, uM} f F comparison).homEquiv X _ z ≫
         (Stacks.DerivedHom.BaseChange.derivedHomRestrictScalarsNatIso.{uR, uA, uM} f F
           comparison).inv.app (Opposite.op Y, Z))) hg.symm) ?_
-  exact homEquiv_derivedTensorBaseChangeSection_tensorHomUnit.{uR, uA, uM} f F comparison X Y Z _
+  exact Stacks.Dualizing.homEquiv_derivedTensorBaseChangeSection_tensorHomUnit.{uR, uA, uM} f F comparison X Y Z _
 
 /-- Precomposition with `ν_{X,Y}` is injective. -/
-theorem derivedTensorBaseChangeSection_comp_injective
+theorem _root_.Stacks.Dualizing.derivedTensorBaseChangeSection_comp_injective
     (X Y : DerivedCategory (ModuleCat.{max uR uA uM} R))
     (Z : DerivedCategory (ModuleCat.{max uR uA uM} A))
     {h h' : (derivedHomAdjunctionOverRing.{uA, max uR uA uM, max uR uA uM + 1} A).tensor.obj
       (F.obj X, F.obj Y) ⟶ Z}
-    (hyp : derivedTensorBaseChangeSection.{uR, uA, uM} f F comparison X Y ≫ h =
-      derivedTensorBaseChangeSection.{uR, uA, uM} f F comparison X Y ≫ h') :
+    (hyp : Stacks.Dualizing.derivedTensorBaseChangeSection.{uR, uA, uM} f F comparison X Y ≫ h =
+      Stacks.Dualizing.derivedTensorBaseChangeSection.{uR, uA, uM} f F comparison X Y ≫ h') :
     h = h' := by
   have key : ∀ k : (derivedHomAdjunctionOverRing.{uA, max uR uA uM,
       max uR uA uM + 1} A).tensor.obj (F.obj X, F.obj Y) ⟶ Z,
       (derivedExtensionScalarsAdjunction.{uR, uA, uM} f F comparison).homEquiv _ Z
-          (derivedTensorBaseChangeSection.{uR, uA, uM} f F comparison X Y ≫ k) =
+          (Stacks.Dualizing.derivedTensorBaseChangeSection.{uR, uA, uM} f F comparison X Y ≫ k) =
         (derivedHomAdjunctionOverRing.{uR, max uR uA uM, max uR uA uM + 1} R).homEquiv X Y _
           ((derivedExtensionScalarsAdjunction.{uR, uA, uM} f F comparison).homEquiv X _
               (((derivedHomAdjunctionOverRing.{uA, max uR uA uM,
@@ -297,7 +297,7 @@ theorem derivedTensorBaseChangeSection_comp_injective
             (Stacks.DerivedHom.BaseChange.derivedHomRestrictScalarsNatIso.{uR, uA, uM} f F
               comparison).inv.app (Opposite.op Y, Z)) := by
     intro k
-    have hk := homEquiv_derivedTensorBaseChangeSection.{uR, uA, uM} f F comparison X Y Z
+    have hk := Stacks.Dualizing.homEquiv_derivedTensorBaseChangeSection.{uR, uA, uM} f F comparison X Y Z
       (((derivedHomAdjunctionOverRing.{uA, max uR uA uM,
         max uR uA uM + 1} A).homEquiv (F.obj X) (F.obj Y) Z).symm k)
     rw [AddEquiv.apply_symm_apply] at hk
@@ -307,54 +307,54 @@ theorem derivedTensorBaseChangeSection_comp_injective
       (key h')
   have h2 := ((derivedHomAdjunctionOverRing.{uR, max uR uA uM,
     max uR uA uM + 1} R).homEquiv X Y _).injective h1
-  have h3 := (comp_natIso_inv_comp_natIso_hom.{uR, uA, uM} f F comparison Y Z _).symm.trans
+  have h3 := (Stacks.Dualizing.comp_natIso_inv_comp_natIso_hom.{uR, uA, uM} f F comparison Y Z _).symm.trans
     ((congrArg (fun z => z ≫
         (Stacks.DerivedHom.BaseChange.derivedHomRestrictScalarsNatIso.{uR, uA, uM} f F
           comparison).hom.app (Opposite.op Y, Z)) h2).trans
-      (comp_natIso_inv_comp_natIso_hom.{uR, uA, uM} f F comparison Y Z _))
+      (Stacks.Dualizing.comp_natIso_inv_comp_natIso_hom.{uR, uA, uM} f F comparison Y Z _))
   exact ((derivedHomAdjunctionOverRing.{uA, max uR uA uM,
     max uR uA uM + 1} A).homEquiv (F.obj X) (F.obj Y) Z).symm.injective
       ((Equiv.apply_eq_iff_eq _).mp h3)
 
 /-- `ν_{X,Y}` is a section of the lax monoidal structure map: `ν ≫ μ = 𝟙`. -/
-theorem derivedTensorBaseChangeSection_comp_derivedTensorBaseChange
+theorem _root_.Stacks.Dualizing.derivedTensorBaseChangeSection_comp_derivedTensorBaseChange
     (X Y : DerivedCategory (ModuleCat.{max uR uA uM} R)) :
-    derivedTensorBaseChangeSection.{uR, uA, uM} f F comparison X Y ≫
-        derivedTensorBaseChange.{uR, uA, uM} f F comparison X Y = 𝟙 _ := by
-  have hchar := unit_comp_homEquiv_symm_derivedTensorBaseChange.{uR, uA, uM} f F comparison X Y
-  have hL := homEquiv_derivedTensorBaseChangeSection.{uR, uA, uM} f F comparison X Y
+    Stacks.Dualizing.derivedTensorBaseChangeSection.{uR, uA, uM} f F comparison X Y ≫
+        Stacks.Dualizing.derivedTensorBaseChange.{uR, uA, uM} f F comparison X Y = 𝟙 _ := by
+  have hchar := Stacks.Dualizing.unit_comp_homEquiv_symm_derivedTensorBaseChange.{uR, uA, uM} f F comparison X Y
+  have hL := Stacks.Dualizing.homEquiv_derivedTensorBaseChangeSection.{uR, uA, uM} f F comparison X Y
     (F.obj ((derivedHomAdjunctionOverRing.{uR, max uR uA uM, max uR uA uM + 1} R).tensor.obj
       (X, Y)))
     (((derivedHomAdjunctionOverRing.{uA, max uR uA uM, max uR uA uM + 1} A).homEquiv (F.obj X)
-      (F.obj Y) _).symm (derivedTensorBaseChange.{uR, uA, uM} f F comparison X Y))
+      (F.obj Y) _).symm (Stacks.Dualizing.derivedTensorBaseChange.{uR, uA, uM} f F comparison X Y))
   rw [AddEquiv.apply_symm_apply, Adjunction.homEquiv_unit, hchar] at hL
   refine ((derivedExtensionScalarsAdjunction.{uR, uA, uM} f F comparison).homEquiv _ _).injective ?_
   refine Eq.trans hL.symm ?_
   refine Eq.trans (congrArg (fun z =>
     (derivedHomAdjunctionOverRing.{uR, max uR uA uM, max uR uA uM + 1} R).homEquiv X Y _ z)
-      (comp_natIso_hom_comp_natIso_inv.{uR, uA, uM} f F comparison Y _ _)) ?_
+      (Stacks.Dualizing.comp_natIso_hom_comp_natIso_inv.{uR, uA, uM} f F comparison Y _ _)) ?_
   refine Eq.trans (AddEquiv.apply_symm_apply _ _) ?_
   simp [Adjunction.homEquiv_unit]
 
 /-- `ν_{X,Y}` is a retraction of the lax monoidal structure map: `μ ≫ ν = 𝟙`. -/
-theorem derivedTensorBaseChange_comp_derivedTensorBaseChangeSection
+theorem _root_.Stacks.Dualizing.derivedTensorBaseChange_comp_derivedTensorBaseChangeSection
     (X Y : DerivedCategory (ModuleCat.{max uR uA uM} R)) :
-    derivedTensorBaseChange.{uR, uA, uM} f F comparison X Y ≫
-        derivedTensorBaseChangeSection.{uR, uA, uM} f F comparison X Y = 𝟙 _ := by
-  refine derivedTensorBaseChangeSection_comp_injective.{uR, uA, uM} f F comparison X Y _ ?_
-  rw [← Category.assoc, derivedTensorBaseChangeSection_comp_derivedTensorBaseChange,
+    Stacks.Dualizing.derivedTensorBaseChange.{uR, uA, uM} f F comparison X Y ≫
+        Stacks.Dualizing.derivedTensorBaseChangeSection.{uR, uA, uM} f F comparison X Y = 𝟙 _ := by
+  refine Stacks.Dualizing.derivedTensorBaseChangeSection_comp_injective.{uR, uA, uM} f F comparison X Y _ ?_
+  rw [← Category.assoc, Stacks.Dualizing.derivedTensorBaseChangeSection_comp_derivedTensorBaseChange,
     Category.id_comp, Category.comp_id]
 
 /-- Derived extension of scalars along a homomorphism of commutative rings is strongly monoidal
 for the derived tensor products of the [stacks 0A63] bundles: the structure map
 `Dualizing.derivedTensorBaseChange` is an isomorphism, with inverse
 `Dualizing.derivedTensorBaseChangeSection`. -/
-instance isIso_derivedTensorBaseChange
+instance _root_.Stacks.Dualizing.isIso_derivedTensorBaseChange
     (X Y : DerivedCategory (ModuleCat.{max uR uA uM} R)) :
-    IsIso (derivedTensorBaseChange.{uR, uA, uM} f F comparison X Y) :=
-  ⟨derivedTensorBaseChangeSection.{uR, uA, uM} f F comparison X Y,
-    derivedTensorBaseChange_comp_derivedTensorBaseChangeSection.{uR, uA, uM} f F comparison X Y,
-    derivedTensorBaseChangeSection_comp_derivedTensorBaseChange.{uR, uA, uM} f F comparison X Y⟩
+    IsIso (Stacks.Dualizing.derivedTensorBaseChange.{uR, uA, uM} f F comparison X Y) :=
+  ⟨Stacks.Dualizing.derivedTensorBaseChangeSection.{uR, uA, uM} f F comparison X Y,
+    Stacks.Dualizing.derivedTensorBaseChange_comp_derivedTensorBaseChangeSection.{uR, uA, uM} f F comparison X Y,
+    Stacks.Dualizing.derivedTensorBaseChangeSection_comp_derivedTensorBaseChange.{uR, uA, uM} f F comparison X Y⟩
 
 end Dualizing
 

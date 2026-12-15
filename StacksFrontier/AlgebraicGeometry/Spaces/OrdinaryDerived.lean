@@ -75,15 +75,17 @@ of this one; the statement here needs only representability, so that one is the 
 * [Stacks Project, Tag 03ZQ](https://stacks.math.columbia.edu/tag/03ZQ)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe v u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {Y X : AlgebraicSpaces B S hS} (f : Y ⟶ X)
     (hr : yoneda.relativelyRepresentable f.hom)
 
@@ -186,7 +188,7 @@ theorem smallEtalePushforwardAb_isRightAdjoint :
       (SmallEtale.topology B S hS Y.obj)).IsRightAdjoint) := by
   let _ := (smallBaseChange_isMorphismOfSites B S hS f hr).toIsContinuous
   have : HasSheafify (SmallEtale.topology B S hS Y.obj) AddCommGrpCat.{max (u + 1) v} :=
-    GrothendieckTopology.hasSheafify_addCommGrpCat.{max (u + 1) v, u, u + 1}
+    CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat.{max (u + 1) v, u, u + 1}
       (SmallEtale.topology B S hS Y.obj)
   exact ⟨inferInstance⟩
 
@@ -242,3 +244,4 @@ theorem smallEtalePushforwardAb_faithful_of_counit_isIso
 end AlgebraicGeometry.Space
 
 end
+end Stacks

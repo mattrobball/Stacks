@@ -30,7 +30,8 @@ in a prescribed universe.
 
 @[expose] public section
 
-open CategoryTheory AlgebraicGeometry
+namespace Stacks
+open _root_.CategoryTheory _root_.AlgebraicGeometry
 
 universe u
 
@@ -41,10 +42,11 @@ enough points. -/
 @[stacks 06VX "big_etale"]
 public theorem bigEtale_hasConservativeFamily
     (B : AlgebraicGeometry.BigEtaleSite.{u}) (S : Scheme.{u}) (hS : B.Contains S) :
-    GrothendieckTopology.HasConservativeFamily.{u + 1}
+    CategoryTheory.GrothendieckTopology.HasConservativeFamily.{u + 1}
       (AlgebraicGeometry.BigEtaleOver.topology B S hS) := by
   obtain ⟨_, _⟩ := BigAffineEtale.inclusion_isSpecialCocontinuous B S hS
-  exact hasConservativeFamily_of_denseSubsite _ _ (BigAffineEtale.inclusion B S hS)
+  exact CategoryTheory.hasConservativeFamily_of_denseSubsite _ _ (BigAffineEtale.inclusion B S hS)
     (bigAffineEtale_hasConservativeFamily B S hS)
 
 end AlgebraicGeometry
+end Stacks

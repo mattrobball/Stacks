@@ -74,14 +74,14 @@ public theorem complementTildeModule_eq (M : ModuleCat.{u} A) :
 `U.Modules`. -/
 public abbrev complementUnitModuleIso :
     (Scheme.Modules.restrictFunctor (complementZeroLocus A a).ι).obj
-        (Spec (CommRingCat.of A)).unitModule ≅
-      (complementZeroLocus A a : Scheme).unitModule :=
+        (AlgebraicGeometry.Scheme.unitModule (Spec (CommRingCat.of A))) ≅
+      (AlgebraicGeometry.Scheme.unitModule (complementZeroLocus A a : Scheme)) :=
   complementTildeRingIsoUnit A a
 
 /-- The quotient projection `𝒪_{Spec A} ⟶ (A / (f)ⁿ)~`, with its source written as the structure
 sheaf of `Spec A` and its target as `AlgebraicGeometry.tilde`. -/
 public abbrev specPrincipalQuotientπ :
-    (Spec (CommRingCat.of A)).unitModule ⟶
+    (AlgebraicGeometry.Scheme.unitModule (Spec (CommRingCat.of A))) ⟶
       tilde (ModuleCat.of A (A ⧸ (Ideal.span {f} ^ n : Ideal A))) :=
   (tilde.functor (CommRingCat.of A)).map
     (ModuleCat.ofHom (Submodule.mkQ (Ideal.span {f} ^ n : Ideal A)))
@@ -89,14 +89,14 @@ public abbrev specPrincipalQuotientπ :
 /-- **At the structure sheaf the comparison of the inverse image with the restriction along an
 open immersion is the identification `ι^* 𝒪_{Spec A} ≅ 𝒪_U`.** -/
 public theorem pullbackUnitIso_inv_comp_restrictFunctorIsoPullback_inv_app :
-    (Scheme.Modules.pullbackUnitIso (complementZeroLocus A a).ι).inv ≫
+    (AlgebraicGeometry.Scheme.Modules.pullbackUnitIso (complementZeroLocus A a).ι).inv ≫
         (Scheme.Modules.restrictFunctorIsoPullback (complementZeroLocus A a).ι).inv.app
-          (Spec (CommRingCat.of A)).unitModule =
+          (AlgebraicGeometry.Scheme.unitModule (Spec (CommRingCat.of A))) =
       (complementUnitModuleIso A a).inv := by
   have h1 : (Scheme.Modules.restrictFunctorIsoPullback (complementZeroLocus A a).ι).inv.app
-        (Spec (CommRingCat.of A)).unitModule ≫ (complementUnitModuleIso A a).hom =
-      (Scheme.Modules.pullbackUnitIso (complementZeroLocus A a).ι).hom :=
-    restrictFunctorIsoPullback_inv_app_unit_comp_restrictUnitIso' (complementZeroLocus A a).ι
+        (AlgebraicGeometry.Scheme.unitModule (Spec (CommRingCat.of A))) ≫ (complementUnitModuleIso A a).hom =
+      (AlgebraicGeometry.Scheme.Modules.pullbackUnitIso (complementZeroLocus A a).ι).hom :=
+    AlgebraicGeometry.restrictFunctorIsoPullback_inv_app_unit_comp_restrictUnitIso' (complementZeroLocus A a).ι
   rw [(Iso.eq_comp_inv _).2 h1, Iso.inv_hom_id_assoc]
 
 /-- **The quotient of the structure sheaf of `U = Spec(A) ∖ V(𝔞)` by the `n`-th power of the
@@ -104,7 +104,7 @@ ideal sheaf `f 𝒪_U` is the restriction to `U` of the sheaf associated to `A /
 with the quotient projections out of the structure sheaf. -/
 public theorem exists_complementUnitQuotient_iso :
     ∃ e : idealPowerQuotient (complementPrincipalIdealSheaf A a f) n
-            (complementZeroLocus A a : Scheme).unitModule ≅
+            (AlgebraicGeometry.Scheme.unitModule (complementZeroLocus A a : Scheme)) ≅
           complementTildeModule A a (ModuleCat.of A (A ⧸ (Ideal.span {f} ^ n : Ideal A))),
       unitIdealPowerQuotientπ (complementPrincipalIdealSheaf A a f) n ≫ e.hom =
         (complementUnitModuleIso A a).inv ≫
@@ -115,39 +115,39 @@ public theorem exists_complementUnitQuotient_iso :
   obtain ⟨e₁, he₁⟩ := Stacks.Coherent.exists_functor_idealPowerQuotient_iso
     (Scheme.Modules.pullback (complementZeroLocus A a).ι) (specIdealSheaf A (Ideal.span {f}))
     ((specIdealSheaf A (Ideal.span {f})).comap (complementZeroLocus A a).ι) n
-    (Spec (CommRingCat.of A)).unitModule
+    (AlgebraicGeometry.Scheme.unitModule (Spec (CommRingCat.of A)))
     (fun {N} φ => pullback_idealPowerMultiple_comp_eq_zero_iff (complementZeroLocus A a).ι
-      (specIdealSheaf A (Ideal.span {f})) n (Spec (CommRingCat.of A)).unitModule φ)
+      (specIdealSheaf A (Ideal.span {f})) n (AlgebraicGeometry.Scheme.unitModule (Spec (CommRingCat.of A))) φ)
   have hiso : IsIso (idealPowerQuotientMap
       ((specIdealSheaf A (Ideal.span {f})).comap (complementZeroLocus A a).ι)
       ((specIdealSheaf A (Ideal.span {f})).comap (complementZeroLocus A a).ι) n n le_rfl
-      (Scheme.Modules.pullbackUnitIso (complementZeroLocus A a).ι).inv) :=
+      (AlgebraicGeometry.Scheme.Modules.pullbackUnitIso (complementZeroLocus A a).ι).inv) :=
     isIso_idealPowerQuotientMap _ n
-      (Scheme.Modules.pullbackUnitIso (complementZeroLocus A a).ι).symm
+      (AlgebraicGeometry.Scheme.Modules.pullbackUnitIso (complementZeroLocus A a).ι).symm
   refine ⟨asIso (idealPowerQuotientMap
         ((specIdealSheaf A (Ideal.span {f})).comap (complementZeroLocus A a).ι)
         ((specIdealSheaf A (Ideal.span {f})).comap (complementZeroLocus A a).ι) n n le_rfl
-        (Scheme.Modules.pullbackUnitIso (complementZeroLocus A a).ι).inv) ≪≫ e₁.symm ≪≫
+        (AlgebraicGeometry.Scheme.Modules.pullbackUnitIso (complementZeroLocus A a).ι).inv) ≪≫ e₁.symm ≪≫
       (Scheme.Modules.pullback (complementZeroLocus A a).ι).mapIso e₀ ≪≫
       ((Scheme.Modules.restrictFunctorIsoPullback (complementZeroLocus A a).ι).app
         (tilde (ModuleCat.of A (A ⧸ (Ideal.span {f} ^ n : Ideal A))))).symm, ?_⟩
   have hπ := idealPowerQuotientMap_π
     ((specIdealSheaf A (Ideal.span {f})).comap (complementZeroLocus A a).ι)
     ((specIdealSheaf A (Ideal.span {f})).comap (complementZeroLocus A a).ι) n n le_rfl
-    (Scheme.Modules.pullbackUnitIso (complementZeroLocus A a).ι).inv
+    (AlgebraicGeometry.Scheme.Modules.pullbackUnitIso (complementZeroLocus A a).ι).inv
   have he₁' : cokernel.π (C := (complementZeroLocus A a : Scheme).Modules)
           (idealPowerMultiple ((specIdealSheaf A (Ideal.span {f})).comap
             (complementZeroLocus A a).ι) n
             ((Scheme.Modules.pullback (complementZeroLocus A a).ι).obj
-              (Spec (CommRingCat.of A)).unitModule)).ι ≫ e₁.inv =
+              (AlgebraicGeometry.Scheme.unitModule (Spec (CommRingCat.of A))))).ι ≫ e₁.inv =
       (Scheme.Modules.pullback (complementZeroLocus A a).ι).map
         (cokernel.π (C := (Spec (CommRingCat.of A)).Modules)
           (idealPowerMultiple (specIdealSheaf A (Ideal.span {f})) n
-            (Spec (CommRingCat.of A)).unitModule).ι) :=
+            (AlgebraicGeometry.Scheme.unitModule (Spec (CommRingCat.of A)))).ι) :=
     (Iso.comp_inv_eq e₁).mpr he₁.symm
   have he₀' : cokernel.π (C := (Spec (CommRingCat.of A)).Modules)
           (idealPowerMultiple (specIdealSheaf A (Ideal.span {f})) n
-            (Spec (CommRingCat.of A)).unitModule).ι ≫ e₀.hom =
+            (AlgebraicGeometry.Scheme.unitModule (Spec (CommRingCat.of A)))).ι ≫ e₀.hom =
       specPrincipalQuotientπ A f n := he₀
   have hnat := (Scheme.Modules.restrictFunctorIsoPullback
     (complementZeroLocus A a).ι).inv.naturality (specPrincipalQuotientπ A f n)
@@ -156,7 +156,7 @@ public theorem exists_complementUnitQuotient_iso :
       (idealPowerQuotientMap
           ((specIdealSheaf A (Ideal.span {f})).comap (complementZeroLocus A a).ι)
           ((specIdealSheaf A (Ideal.span {f})).comap (complementZeroLocus A a).ι) n n le_rfl
-          (Scheme.Modules.pullbackUnitIso (complementZeroLocus A a).ι).inv ≫
+          (AlgebraicGeometry.Scheme.Modules.pullbackUnitIso (complementZeroLocus A a).ι).inv ≫
         e₁.inv ≫
           (Scheme.Modules.pullback (complementZeroLocus A a).ι).map e₀.hom ≫
             (Scheme.Modules.restrictFunctorIsoPullback (complementZeroLocus A a).ι).inv.app
@@ -165,7 +165,7 @@ public theorem exists_complementUnitQuotient_iso :
       ((Scheme.Modules.pullback (complementZeroLocus A a).ι).map
         (cokernel.π (C := (Spec (CommRingCat.of A)).Modules)
           (idealPowerMultiple (specIdealSheaf A (Ideal.span {f})) n
-            (Spec (CommRingCat.of A)).unitModule).ι)),
+            (AlgebraicGeometry.Scheme.unitModule (Spec (CommRingCat.of A)))).ι)),
     ← Functor.map_comp, he₀', hnat, ← Category.assoc,
     pullbackUnitIso_inv_comp_restrictFunctorIsoPullback_inv_app]
 
@@ -194,10 +194,10 @@ compatible with lowering the exponent**: for `n ≤ m` the map
 map induced by `A / (f)ᵐ ⟶ A / (f)ⁿ`. -/
 public theorem idealPowerQuotientDrop_comp_complementUnitQuotient_iso {m n : ℕ} (h : n ≤ m)
     (em : idealPowerQuotient (complementPrincipalIdealSheaf A a f) m
-          (complementZeroLocus A a : Scheme).unitModule ≅
+          (AlgebraicGeometry.Scheme.unitModule (complementZeroLocus A a : Scheme)) ≅
         complementTildeModule A a (ModuleCat.of A (A ⧸ (Ideal.span {f} ^ m : Ideal A))))
     (en : idealPowerQuotient (complementPrincipalIdealSheaf A a f) n
-          (complementZeroLocus A a : Scheme).unitModule ≅
+          (AlgebraicGeometry.Scheme.unitModule (complementZeroLocus A a : Scheme)) ≅
         complementTildeModule A a (ModuleCat.of A (A ⧸ (Ideal.span {f} ^ n : Ideal A))))
     (hem : unitIdealPowerQuotientπ (complementPrincipalIdealSheaf A a f) m ≫ em.hom =
       (complementUnitModuleIso A a).inv ≫
@@ -208,7 +208,7 @@ public theorem idealPowerQuotientDrop_comp_complementUnitQuotient_iso {m n : ℕ
         (Scheme.Modules.restrictFunctor (complementZeroLocus A a).ι).map
           (specPrincipalQuotientπ A f n)) :
     idealPowerQuotientDrop (complementPrincipalIdealSheaf A a f) h
-          (complementZeroLocus A a : Scheme).unitModule ≫ en.hom =
+          (AlgebraicGeometry.Scheme.unitModule (complementZeroLocus A a : Scheme)) ≫ en.hom =
       em.hom ≫ (Scheme.Modules.restrictFunctor (complementZeroLocus A a).ι).map
         (specPrincipalQuotientDrop A f h) := by
   have hdrop : (Scheme.Modules.restrictFunctor (complementZeroLocus A a).ι).map

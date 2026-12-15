@@ -50,14 +50,15 @@ complete one-dimensional local domain condition on the quotient, together with
 `Rig.rigPoint_tfae`, the eight equivalent descriptions of a rig point.
 -/
 
+namespace Stacks
 @[expose] public section
 
 namespace Rig
 
 section
 
-open PrimeSpectrum
-open Polynomial
+open _root_.PrimeSpectrum
+open _root_.Polynomial
 
 universe u
 
@@ -651,3 +652,4 @@ end
 end Rig
 
 end
+end Stacks

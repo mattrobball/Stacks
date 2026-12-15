@@ -35,13 +35,15 @@ together with `restrictToAffineEtale_isEquivalence`.
 
 @[expose] public section
 
-open CategoryTheory Opposite
+namespace Stacks
+open _root_.CategoryTheory Opposite
 
 universe u
 
 namespace AlgebraicGeometry.SmallAffineEtale
+open scoped _root_.AlgebraicGeometry
 
-variable (B : AlgebraicGeometry.BigEtaleSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : AlgebraicGeometry.BigEtaleSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **Stacks 04HR, cocontinuity**, as an instance: the inclusion of the small affine étale site
 into the small étale site is cocontinuous. The tree carries this only as the first component of
@@ -105,3 +107,4 @@ theorem sheafEquiv_inverse_map_hom
   rfl
 
 end AlgebraicGeometry.SmallAffineEtale
+end Stacks

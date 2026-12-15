@@ -33,14 +33,16 @@ Standard model: uses `Stacks.EtaleCohomology.etaleAbelianDerivedBaseChange`, whi
 there.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 open Stacks.EtaleCohomology
 
 universe u
 
 namespace AlgebraicGeometry.ProEtale
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] HasDerivedCategory.standard
 
@@ -48,21 +50,21 @@ attribute [local instance] isGrothendieckAbelian_proetale_ab_succ enoughInjectiv
 
 /-- The category of sheaves of `AddCommGrpCat.{u + 1}` on the small étale site of `X` is a
 Grothendieck abelian category. -/
-local instance isGrothendieckAbelian_etale_ab₄ (X : Scheme.{u}) :
+local instance isGrothendieckAbelian_etale_ab₄ (X : AlgebraicGeometry.Scheme.{u}) :
     IsGrothendieckAbelian.{u + 1} (Sheaf X.smallEtaleTopology AddCommGrpCat.{u + 1}) :=
   isGrothendieckAbelian_sheaf_smallEtale.{u, 0} X
 
 /-- The category of sheaves of `AddCommGrpCat.{u + 1}` on the small étale site of `X` has enough
 injectives. -/
-local instance enoughInjectives_etale_ab₄ (X : Scheme.{u}) :
+local instance enoughInjectives_etale_ab₄ (X : AlgebraicGeometry.Scheme.{u}) :
     EnoughInjectives (Sheaf X.smallEtaleTopology AddCommGrpCat.{u + 1}) :=
   enoughInjectives_sheaf_smallEtale.{u, 0} X
 
 /-- The image under `ε⁻¹` of a bounded below complex of injective abelian sheaves on `X_étale`
 computes the derived pro-étale direct image along a quasi-compact quasi-separated morphism
 (Stacks 09A6 and Leray's acyclicity lemma). -/
-theorem isIso_proetaleAbelianDerivedDirectImageUnit_app_epsilon {Z W : Scheme.{u}} (h : Z ⟶ W)
-    [QuasiCompact h] [QuasiSeparated h]
+theorem isIso_proetaleAbelianDerivedDirectImageUnit_app_epsilon {Z W : AlgebraicGeometry.Scheme.{u}} (h : Z ⟶ W)
+    [AlgebraicGeometry.QuasiCompact h] [AlgebraicGeometry.QuasiSeparated h]
     (I : CochainComplex (Sheaf Z.smallEtaleTopology AddCommGrpCat.{u + 1}) ℤ) (n : ℤ)
     [I.IsStrictlyGE n] [∀ k, Injective (I.X k)] :
     IsIso ((proetaleAbelianDerivedDirectImageUnit h).app ((HomotopyCategory.quotient _ _).obj
@@ -78,7 +80,7 @@ theorem isIso_proetaleAbelianDerivedDirectImageUnit_app_epsilon {Z W : Scheme.{u
 section BaseChange
 
 /-- The étale derived direct image unit is invertible at a bounded below complex of injectives. -/
-private theorem isIso_etaleAbelianDerivedDirectImageUnit_app_of_injective {A B : Scheme.{u}}
+private theorem isIso_etaleAbelianDerivedDirectImageUnit_app_of_injective {A B : AlgebraicGeometry.Scheme.{u}}
     (k : A ⟶ B) (K : CochainComplex (Sheaf A.smallEtaleTopology AddCommGrpCat.{u + 1}) ℤ) (n : ℤ)
     [K.IsStrictlyGE n] [∀ i, Injective (K.X i)] :
     IsIso ((etaleAbelianDerivedDirectImageUnit.{u, 0} k).app
@@ -88,8 +90,8 @@ private theorem isIso_etaleAbelianDerivedDirectImageUnit_app_of_injective {A B :
     (etaleAbelianDerivedDirectImage.{u, 0} k) (etaleAbelianDerivedDirectImageUnit.{u, 0} k) K
     (CochainComplex.isKInjective_of_injective K n)
 
-variable {X Y X' Y' : Scheme.{u}} (f : X ⟶ Y) (g : Y' ⟶ Y) (g' : X' ⟶ X) (f' : X' ⟶ Y')
-  (h : g' ≫ f = f' ≫ g) [QuasiCompact f] [QuasiSeparated f] [QuasiCompact f'] [QuasiSeparated f']
+variable {X Y X' Y' : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y) (g : Y' ⟶ Y) (g' : X' ⟶ X) (f' : X' ⟶ Y')
+  (h : g' ≫ f = f' ≫ g) [AlgebraicGeometry.QuasiCompact f] [AlgebraicGeometry.QuasiSeparated f] [AlgebraicGeometry.QuasiCompact f'] [AlgebraicGeometry.QuasiSeparated f']
 
 /-- **The pro-étale base change map at `ε⁻¹I` is `ε⁻¹` of the étale base change map at `I`**,
 for a bounded below complex `I` of injective abelian sheaves on `X_étale`: one is invertible if
@@ -136,12 +138,12 @@ map `g⁻¹ Rf_* ε⁻¹𝒢 ⟶ Rf'_* (g')⁻¹ ε⁻¹𝒢` of pro-étale abel
 `ε⁻¹` of the étale base change map at `𝒢`, computed on an injective resolution, which is an
 isomorphism by the proper base change theorem (Stacks 095T). -/
 theorem isIso_proetaleAbelianDerivedBaseChange_app_singleFunctor_epsilon
-    {X Y X' Y' : Scheme.{u}} (f : X ⟶ Y) [IsProper f] (g : Y' ⟶ Y) (g' : X' ⟶ X) (f' : X' ⟶ Y')
+    {X Y X' Y' : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y) [AlgebraicGeometry.IsProper f] (g : Y' ⟶ Y) (g' : X' ⟶ X) (f' : X' ⟶ Y')
     (sq : IsPullback g' f' f g) (G : Sheaf X.smallEtaleTopology AddCommGrpCat.{u + 1})
     (hG : Stacks.Torsion.torsionSheafProperty X.smallEtaleTopology G) :
     IsIso ((proetaleAbelianDerivedBaseChange f g f' g' sq.w.symm).app
       ((DerivedCategory.singleFunctor _ 0).obj ((epsilonInverseImage.{u, 0} X).obj G))) := by
-  have : IsProper f' := MorphismProperty.of_isPullback (P := @IsProper) sq ‹_›
+  have : AlgebraicGeometry.IsProper f' := MorphismProperty.of_isPullback (P := @AlgebraicGeometry.IsProper) sq ‹_›
   obtain ⟨I, i, hi, hinj, hge⟩ := CochainComplex.Plus.modelCategoryQuillen.exists_quasiIso_injective
     ((CochainComplex.singleFunctor (Sheaf X.smallEtaleTopology AddCommGrpCat.{u + 1}) 0).obj G) 0
   have : IsIso (DerivedCategory.Q.map i) := (DerivedCategory.isIso_Q_map_iff_quasiIso _ i).2 hi
@@ -153,14 +155,14 @@ theorem isIso_proetaleAbelianDerivedBaseChange_app_singleFunctor_epsilon
       (DerivedCategory.Qh.obj ((HomotopyCategory.quotient _ _).obj I))) :=
     (NatTrans.isIso_app_iff_of_iso _ e₁).1
       (isIso_etaleAbelianSheafDerivedBaseChange_of_isProper f g g' f' sq G hG)
-  have : UniversallyClosed f := IsProper.toUniversallyClosed
-  have : IsSeparated f := IsProper.toIsSeparated
-  have : UniversallyClosed f' := IsProper.toUniversallyClosed
-  have : IsSeparated f' := IsProper.toIsSeparated
-  have : QuasiCompact f := AlgebraicGeometry.instQuasiCompactOfUniversallyClosed f
-  have : QuasiSeparated f := AlgebraicGeometry.IsSeparated.instQuasiSeparated f
-  have : QuasiCompact f' := AlgebraicGeometry.instQuasiCompactOfUniversallyClosed f'
-  have : QuasiSeparated f' := AlgebraicGeometry.IsSeparated.instQuasiSeparated f'
+  have : AlgebraicGeometry.UniversallyClosed f := AlgebraicGeometry.IsProper.toUniversallyClosed
+  have : AlgebraicGeometry.IsSeparated f := AlgebraicGeometry.IsProper.toIsSeparated
+  have : AlgebraicGeometry.UniversallyClosed f' := AlgebraicGeometry.IsProper.toUniversallyClosed
+  have : AlgebraicGeometry.IsSeparated f' := AlgebraicGeometry.IsProper.toIsSeparated
+  have : AlgebraicGeometry.QuasiCompact f := AlgebraicGeometry.instQuasiCompactOfUniversallyClosed f
+  have : AlgebraicGeometry.QuasiSeparated f := AlgebraicGeometry.IsSeparated.instQuasiSeparated f
+  have : AlgebraicGeometry.QuasiCompact f' := AlgebraicGeometry.instQuasiCompactOfUniversallyClosed f'
+  have : AlgebraicGeometry.QuasiSeparated f' := AlgebraicGeometry.IsSeparated.instQuasiSeparated f'
   have hpro := (isIso_proetaleAbelianDerivedBaseChange_app_epsilon_iff f g g' f' sq.w I 0).2
     (Functor.map_isIso _ _)
   let e₂ : (DerivedCategory.singleFunctor _ 0).obj ((epsilonInverseImage.{u, 0} X).obj G) ≅
@@ -176,3 +178,4 @@ theorem isIso_proetaleAbelianDerivedBaseChange_app_singleFunctor_epsilon
 end AlgebraicGeometry.ProEtale
 
 end
+end Stacks

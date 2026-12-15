@@ -54,7 +54,7 @@ pullback is `Stacks.Cohomology.DerivedAdjunctionOnRingedSpaces.derivedPullback`.
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry TopologicalSpace
-open StrictlyPerfect RingedSpaceModuleAdjunction
+open _root_.Stacks.StrictlyPerfect _root_.Stacks.RingedSpaceModuleAdjunction
 
 namespace Stacks.Cohomology.TorAmplitude.FlatDescent
 

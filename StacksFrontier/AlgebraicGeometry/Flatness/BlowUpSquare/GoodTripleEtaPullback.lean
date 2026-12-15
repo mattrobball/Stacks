@@ -71,9 +71,10 @@ and monomorphy of `h^*I ⟶ 𝒪_Y` — are discharged here from flatness.
 * [Stacks Project, Tag 02OO](https://stacks.math.columbia.edu/tag/02OO)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits StrictlyPerfect
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.CategoryTheory.Limits StrictlyPerfect
 
 open Stacks.Cohomology.DerivedAdjunctionOnRingedSpaces (derivedPullback)
 open Stacks.Divisors.Eta (idealSheaf idealSheafι hasTorsionFreeResolutions)
@@ -176,3 +177,4 @@ def derivedEtaPullbackIso (S : ComplexAndDivisorSituation.{u, d}) {Y : Scheme.{u
 end AlgebraicGeometry.ComplexAndDivisorSituation
 
 end
+end Stacks

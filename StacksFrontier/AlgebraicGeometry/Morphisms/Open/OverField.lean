@@ -27,6 +27,7 @@ making every morphism to such a scheme universally open; it reduces to the openn
 * [Stacks Project, Tag 0383](https://stacks.math.columbia.edu/tag/0383)
 -/
 
+namespace Stacks
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits
@@ -34,21 +35,23 @@ open CategoryTheory CategoryTheory.Limits
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- Let `k` be a field and let `X` be a scheme over `k`. The structure morphism `X ⟶ Spec k` is
 universally open. -/
 @[stacks 0383]
-public theorem universallyOpen_of_field (k : Type u) [Field k] {X : Scheme.{u}}
-    (f : X ⟶ Spec (.of k)) : UniversallyOpen f :=
+public theorem universallyOpen_of_field (k : Type u) [Field k] {X : AlgebraicGeometry.Scheme.{u}}
+    (f : X ⟶ AlgebraicGeometry.Spec (.of k)) : AlgebraicGeometry.UniversallyOpen f :=
   inferInstance
 
 /-- For a field extension `K / k` and a scheme `X` over `k`, the projection `X_K ⟶ X` of the base
 change is an open map: it is a base change of the universally open `Spec K ⟶ Spec k`. -/
 public theorem isOpenMap_pullback_fst_specMap_algebraMap (k K : Type u) [Field k] [Field K]
-    [Algebra k K] {X : Scheme.{u}} (f : X ⟶ Spec (.of k)) :
-    IsOpenMap (pullback.fst f (Spec.map (CommRingCat.ofHom (algebraMap k K)))) :=
-  (pullback.fst f (Spec.map (CommRingCat.ofHom (algebraMap k K)))).isOpenMap
+    [Algebra k K] {X : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ AlgebraicGeometry.Spec (.of k)) :
+    IsOpenMap (pullback.fst f (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k K)))) :=
+  (pullback.fst f (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k K)))).isOpenMap
 
 end AlgebraicGeometry
 
 end
+end Stacks

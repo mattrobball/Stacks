@@ -34,6 +34,7 @@ Let `M` be a finite locally free module of rank `d` over a commutative ring `A` 
 
 @[expose] public section
 
+namespace Stacks
 open TensorProduct
 
 universe u v w
@@ -131,3 +132,4 @@ theorem Module.exists_away_surjective_linearCombination_of_baseChange {A : Type 
     (Module.notMem_support_iff).mp hnot
   obtain ⟨g, hg, hsub⟩ := LocalizedModule.exists_subsingleton_away (M := C) p
   exact ⟨g, hg, by rwa [φ.localizedMap_surjective_iff_subsingleton_localized_coker]⟩
+end Stacks

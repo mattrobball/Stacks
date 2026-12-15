@@ -85,7 +85,7 @@ theorem associatedPoints_fiber_subset_preimage_iff_baseChange
       rw [← Scheme.Hom.comp_apply, pullback.condition, Scheme.Hom.comp_apply,
         fiber_apply_fiberι (pullback.snd f g) s' x']
     obtain ⟨y, hy, hyι⟩ := exists_mem_associatedPoints_fiber_of_mem_relativeAssassin f F hfg
-      ((mem_relativeAssassin_pullback_iff f g F z).mp
+      ((AlgebraicGeometry.mem_relativeAssassin_pullback_iff f g F z).mp
         ((Stacks.Divisors.mem_associatedPoints_fiber_iff_mem_relativeAssassin
           (pullback.snd f g) _ s' x').mp hx')).1
     simpa [z, hyι] using h hy
@@ -93,12 +93,12 @@ theorem associatedPoints_fiber_subset_preimage_iff_baseChange
       Scheme.Pullback.Triplet.mk' (f.fiberι (g s') x) s' (fiber_apply_fiberι f (g s') x)
     obtain ⟨p, Z, hZ, hp⟩ :=
       AlgebraicGeometry.exists_isGenericPoint_mem_irreducibleComponents T.tensor
-    let z : (pullback f g : Scheme) := T.SpecTensorTo p
+    let z : (Limits.pullback f g : Scheme) := T.SpecTensorTo p
     have hzx : pullback.fst f g z = f.fiberι (g s') x := by
       simpa [z, T] using T.fst_SpecTensorTo_apply p
     have hz : z ∈ Stacks.Divisors.relativeAssassin (pullback.snd f g)
         ((Scheme.Modules.pullback (pullback.fst f g)).obj F) := by
-      rw [mem_relativeAssassin_pullback_iff]
+      rw [AlgebraicGeometry.mem_relativeAssassin_pullback_iff]
       refine ⟨hzx ▸ (Stacks.Divisors.mem_associatedPoints_fiber_iff_mem_relativeAssassin
         f F (g s') x).mp hx, ?_⟩
       have he : (⟨Scheme.Pullback.Triplet.ofPoint z,

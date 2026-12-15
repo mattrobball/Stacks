@@ -156,9 +156,10 @@ proof field that mentions the component being changed.
 * [Stacks Project, Tag 05W1](https://stacks.math.columbia.edu/tag/05W1)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
@@ -299,8 +300,8 @@ restriction.  It exchanges the two projections, and it is formed along the base 
 pair rather than along `g`, the two being equal by
 `AlgebraicGeometry.Space.FinitePartUniversalOpen.universalOpen_toBase_hom`. -/
 def ambientSwap (F : FinitePartUniversalOpen G) :
-    pullback F.universalOpen.toBase.hom G.source.hom ⟶
-      pullback G.source.hom F.objectProjection.hom :=
+    Limits.pullback F.universalOpen.toBase.hom G.source.hom ⟶
+      Limits.pullback G.source.hom F.objectProjection.hom :=
   (IsPullback.of_hasPullback G.source.hom F.objectProjection.hom).lift
     (pullback.snd F.universalOpen.toBase.hom G.source.hom)
     (pullback.fst F.universalOpen.toBase.hom G.source.hom) F.ambientSwap_cond
@@ -319,8 +320,8 @@ theorem ambientSwap_comp_snd (F : FinitePartUniversalOpen G) :
 
 /-- The inverse symmetry, exchanging the two projections in the other direction. -/
 def ambientSwapInv (F : FinitePartUniversalOpen G) :
-    pullback G.source.hom F.objectProjection.hom ⟶
-      pullback F.universalOpen.toBase.hom G.source.hom :=
+    Limits.pullback G.source.hom F.objectProjection.hom ⟶
+      Limits.pullback F.universalOpen.toBase.hom G.source.hom :=
   (IsPullback.of_hasPullback F.universalOpen.toBase.hom G.source.hom).lift
     (pullback.snd G.source.hom F.objectProjection.hom)
     (pullback.fst G.source.hom F.objectProjection.hom) F.ambientSwapInv_cond
@@ -867,7 +868,7 @@ theorem exists_openFiniteSubgroupoid_of_strongSplittingSituation
     (C : BigFppfSite.{u}) (hS : C.Contains D.S)
     (hU : C.Contains D.groupoid.objects.left)
     (hR : C.Contains D.groupoid.arrows.left)
-    (hP : C.Contains (pullback D.groupoid.source D.groupoid.target).left) :
+    (hP : C.Contains (Limits.pullback D.groupoid.source D.groupoid.target).left) :
     ∃ (U' : AlgebraicSpaces C D.S hS)
       (g : U' ⟶ (D.groupoid.realization C hS hU hR hP).objects),
       IsEtale C D.S hS g.hom ∧
@@ -882,3 +883,4 @@ theorem exists_openFiniteSubgroupoid_of_strongSplittingSituation
 end AlgebraicGeometry.Space
 
 end
+end Stacks

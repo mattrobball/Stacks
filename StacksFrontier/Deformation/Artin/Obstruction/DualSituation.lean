@@ -51,7 +51,8 @@ left out, which is what makes the resulting criterion sharpest.
 
 @[expose] public noncomputable section
 
-open AlgebraicGeometry CategoryTheory
+namespace Stacks
+open _root_.AlgebraicGeometry _root_.CategoryTheory
 
 namespace Deformation.Artin
 
@@ -68,7 +69,7 @@ public abbrev derivedCohomology (A : Type u) [CommRing A]
     DerivedCategory.homologyFunctor (ModuleCat.{u} A) n
 
 /-- A square-zero thickening of `Spec A` over `S`, represented in the big fppf site. -/
-public structure SquareZeroThickening (A : Type u) [CommRing A] (B : BigFppfSite.{u})
+public structure SquareZeroThickening (A : Type u) [CommRing A] (B : AlgebraicGeometry.BigFppfSite.{u})
     (S : Scheme.{u}) (hS : B.Contains S) (toS : Spec (.of A) ⟶ S)
     (hA : B.Contains (Spec (.of A))) (A' : Type u) [CommRing A'] where
   /-- The surjection `A' → A`. -/
@@ -80,7 +81,7 @@ public structure SquareZeroThickening (A : Type u) [CommRing A] (B : BigFppfSite
   /-- Its structure morphism to the base, inside the site. -/
   toS' : B.obj hA' ⟶ B.obj hS
   /-- The closed immersion `Spec A ⟶ Spec A'` over `S`. -/
-  arrow : algebraOver A B S hS toS hA ⟶ (Over.mk toS' : BigFppfOver B S hS)
+  arrow : algebraOver A B S hS toS hA ⟶ (Over.mk toS' : AlgebraicGeometry.BigFppfOver B S hS)
   /-- It is the morphism of spectra determined by `q`. -/
   arrow_spec : B.inclusion.map arrow.left = Spec.map (CommRingCat.ofHom q)
 
@@ -88,7 +89,7 @@ public structure SquareZeroThickening (A : Type u) [CommRing A] (B : BigFppfSite
 
 section OfTower
 
-variable (Λ A : Type u) [CommRing Λ] [CommRing A] [Algebra Λ A] (B : BigFppfSite.{u})
+variable (Λ A : Type u) [CommRing Λ] [CommRing A] [Algebra Λ A] (B : AlgebraicGeometry.BigFppfSite.{u})
   (S : Scheme.{u}) (hS : B.Contains S) (toS : Spec (.of A) ⟶ S)
   (hA : B.Contains (Spec (.of A))) (baseMap : Spec (.of Λ) ⟶ S)
   (hbase : Spec.map (CommRingCat.ofHom (algebraMap Λ A)) ≫ baseMap = toS)
@@ -133,7 +134,7 @@ end OfTower
 
 /-- The kernel of a square-zero thickening, with its canonical module structure over the
 quotient. -/
-public abbrev SquareZeroThickening.kernel {A : Type u} [CommRing A] {B : BigFppfSite.{u}}
+public abbrev SquareZeroThickening.kernel {A : Type u} [CommRing A] {B : AlgebraicGeometry.BigFppfSite.{u}}
     {S : Scheme.{u}} {hS : B.Contains S} {toS : Spec (.of A) ⟶ S}
     {hA : B.Contains (Spec (.of A))} {A' : Type u} [CommRing A']
     (D : SquareZeroThickening A B S hS toS hA A') : ModuleCat.{u} A :=
@@ -142,7 +143,7 @@ public abbrev SquareZeroThickening.kernel {A : Type u} [CommRing A] {B : BigFppf
 
 /-- A morphism of square-zero thickenings over the fixed base, together with the map on
 kernels it necessarily induces. -/
-public structure SquareZeroThickening.Hom {A : Type u} [CommRing A] {B : BigFppfSite.{u}}
+public structure SquareZeroThickening.Hom {A : Type u} [CommRing A] {B : AlgebraicGeometry.BigFppfSite.{u}}
     {S : Scheme.{u}} {hS : B.Contains S} {toS : Spec (.of A) ⟶ S}
     {hA : B.Contains (Spec (.of A))} {A₁ A₂ : Type u} [CommRing A₁] [CommRing A₂]
     (D₁ : SquareZeroThickening A B S hS toS hA A₁)
@@ -165,9 +166,9 @@ in its second derived-tensor cohomology which are functorial in the deformation 
 vanish exactly when `x` lifts. -/
 @[stacks 07YX]
 public structure DualDeformationSituation (A Λ : Type u) [CommRing A] [CommRing Λ]
-    [Algebra Λ A] (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+    [Algebra Λ A] (B : AlgebraicGeometry.BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
     [IsLocallyNoetherian S] (toS : Spec (.of A) ⟶ S) (hA : B.Contains (Spec (.of A)))
-    (X : Type v) [Category.{w} X] (p : X ⥤ BigFppfOver B S hS) where
+    (X : Type v) [Category.{w} X] (p : X ⥤ AlgebraicGeometry.BigFppfOver B S hS) where
   /-- `A` is of finite type over `Λ`. -/
   finiteType : Algebra.FiniteType Λ A
   /-- The affine open of `S` that `Spec A` maps into. -/
@@ -181,7 +182,7 @@ public structure DualDeformationSituation (A Λ : Type u) [CommRing A] [CommRing
   /-- It lies over `Spec A`. -/
   hx : p.obj x = algebraOver A B S hS toS hA
   /-- The ambient category is fibred in groupoids. -/
-  fibered : p.IsFiberedInGroupoids
+  fibered : (CategoryTheory.Functor.IsFiberedInGroupoids p)
   /-- It satisfies the Rim–Schlessinger condition (RS*). -/
   rsStar : SatisfiesRSStar B S hS p fibered
   /-- The complex controlling the deformation theory of `x`. -/
@@ -213,3 +214,4 @@ public structure DualDeformationSituation (A Λ : Type u) [CommRing A] [CommRing
       obstruction A' D = 0
 
 end Deformation.Artin
+end Stacks

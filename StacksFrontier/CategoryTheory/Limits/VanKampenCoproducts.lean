@@ -51,6 +51,7 @@ it is literally a cofan and the three set-theoretic lemmas of
 `Mathlib/CategoryTheory/Limits/Types/Coproducts.lean` apply.
 -/
 
+namespace Stacks
 @[expose] public section
 
 universe w u
@@ -168,3 +169,4 @@ theorem isUniversalColimit_of_isColimit_sheafOfTypes
 end CategoryTheory
 
 end
+end Stacks

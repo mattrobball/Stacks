@@ -39,40 +39,42 @@ two comparison functors as 1-morphisms over `S'` and records how they interact w
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.Opposite
 
 universe u w
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S S' : Scheme.{u}) (hS : B.Contains S) (hS' : B.Contains S')
+variable (B : BigFppfSite.{u}) (S S' : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S) (hS' : B.Contains S')
   (g : B.obj hS ⟶ B.obj hS')
 
 /-- Construction A of the category of elements of a presheaf `F` on the big fppf site of `S` is
 the category of elements of its lower-shriek extension `Λ_g F`. -/
 def changeBaseFibredCategoryHom (F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u) :
     changeBase B S S' hS hS' g (fibredCategory B S hS F).val ⥤ᵇ
-      (fibredCategory B S' hS' ((OverShriek.relocalizePresheafFunctor g).obj F)).val where
-  toFunctor := PresheafOfCategories.relocalizeToElements g F
-  w := PresheafOfCategories.relocalizeToElements_comp_eq g F
+      (fibredCategory B S' hS' ((CategoryTheory.OverShriek.relocalizePresheafFunctor g).obj F)).val where
+  toFunctor := CategoryTheory.PresheafOfCategories.relocalizeToElements g F
+  w := CategoryTheory.PresheafOfCategories.relocalizeToElements_comp_eq g F
 
 /-- The inverse comparison. -/
 def changeBaseFibredCategoryInv (F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u) :
-    (fibredCategory B S' hS' ((OverShriek.relocalizePresheafFunctor g).obj F)).val ⥤ᵇ
+    (fibredCategory B S' hS' ((CategoryTheory.OverShriek.relocalizePresheafFunctor g).obj F)).val ⥤ᵇ
       changeBase B S S' hS hS' g (fibredCategory B S hS F).val where
-  toFunctor := PresheafOfCategories.elementsToRelocalize g F
-  w := PresheafOfCategories.elementsToRelocalize_comp_eq g F
+  toFunctor := CategoryTheory.PresheafOfCategories.elementsToRelocalize g F
+  w := CategoryTheory.PresheafOfCategories.elementsToRelocalize_comp_eq g F
 
 /-- The comparison followed by its inverse is the identity, on the nose. -/
 theorem changeBaseFibredCategoryHom_comp_inv (F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u) :
     BasedFunctor.comp (changeBaseFibredCategoryHom B S S' hS hS' g F)
       (changeBaseFibredCategoryInv B S S' hS hS' g F) = BasedFunctor.id _ := by
-  refine BasedCategory.BasedFunctor.ext' ?_
+  refine CategoryTheory.BasedCategory.BasedFunctor.ext' ?_
   fapply CategoryTheory.Functor.ext
   · intro Z
     rfl
   · intro Z W u
-    refine PresheafOfCategories.elements_hom_ext _ _ (Over.OverMorphism.ext ?_)
+    refine CategoryTheory.PresheafOfCategories.elements_hom_ext _ _ (Over.OverMorphism.ext ?_)
     change u.base.left = 𝟙 _ ≫ u.base.left ≫ 𝟙 _
     rw [Category.id_comp, Category.comp_id]
 
@@ -80,10 +82,10 @@ theorem changeBaseFibredCategoryHom_comp_inv (F : (BigFppfOver B S hS)ᵒᵖ ⥤
 instance isEquivalence_changeBaseFibredCategoryHom (F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u) :
     Functor.IsEquivalence (changeBaseFibredCategoryHom B S S' hS hS' g F).toFunctor :=
   (CategoryTheory.Equivalence.mk
-    (PresheafOfCategories.relocalizeElementsEquivalenceOver g F).hom.functor
-    (PresheafOfCategories.relocalizeElementsEquivalenceOver g F).inv.functor
-    (PresheafOfCategories.relocalizeElementsEquivalenceOver g F).unitIso
-    (PresheafOfCategories.relocalizeElementsEquivalenceOver g F).counitIso).isEquivalence_functor
+    (CategoryTheory.PresheafOfCategories.relocalizeElementsEquivalenceOver g F).hom.functor
+    (CategoryTheory.PresheafOfCategories.relocalizeElementsEquivalenceOver g F).inv.functor
+    (CategoryTheory.PresheafOfCategories.relocalizeElementsEquivalenceOver g F).unitIso
+    (CategoryTheory.PresheafOfCategories.relocalizeElementsEquivalenceOver g F).counitIso).isEquivalence_functor
 
 /-- **The comparison is natural.** Construction A of the 1-morphism attached to `m : F ⟶ G`,
 followed by the comparison for `G`, is the comparison for `F` followed by the 1-morphism attached
@@ -93,13 +95,13 @@ theorem changeBaseFunctor_associatedMap_comp {F G : (BigFppfOver B S hS)ᵒᵖ �
     BasedFunctor.comp (changeBaseFunctor B S S' hS hS' g (associatedMap B S hS m).val.hom)
         (changeBaseFibredCategoryHom B S S' hS hS' g G) =
       BasedFunctor.comp (changeBaseFibredCategoryHom B S S' hS hS' g F)
-        (associatedMap B S' hS' ((OverShriek.relocalizePresheafFunctor g).map m)).val.hom := by
-  refine BasedCategory.BasedFunctor.ext' ?_
+        (associatedMap B S' hS' ((CategoryTheory.OverShriek.relocalizePresheafFunctor g).map m)).val.hom := by
+  refine CategoryTheory.BasedCategory.BasedFunctor.ext' ?_
   fapply CategoryTheory.Functor.ext
   · intro Z
     rfl
   · intro Z W u
-    refine PresheafOfCategories.elements_hom_ext _ _ (Over.OverMorphism.ext ?_)
+    refine CategoryTheory.PresheafOfCategories.elements_hom_ext _ _ (Over.OverMorphism.ext ?_)
     change u.base.left = 𝟙 _ ≫ u.base.left ≫ 𝟙 _
     rw [Category.id_comp, Category.comp_id]
 
@@ -107,25 +109,25 @@ theorem changeBaseFunctor_associatedMap_comp {F G : (BigFppfOver B S hS)ᵒᵖ �
 instance isEquivalence_changeBaseFibredCategoryInv (F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u) :
     Functor.IsEquivalence (changeBaseFibredCategoryInv B S S' hS hS' g F).toFunctor :=
   (CategoryTheory.Equivalence.mk
-    (PresheafOfCategories.relocalizeElementsEquivalenceOver g F).inv.functor
-    (PresheafOfCategories.relocalizeElementsEquivalenceOver g F).hom.functor
-    (PresheafOfCategories.relocalizeElementsEquivalenceOver g F).counitIso.symm
-    (PresheafOfCategories.relocalizeElementsEquivalenceOver g F).unitIso.symm).isEquivalence_functor
+    (CategoryTheory.PresheafOfCategories.relocalizeElementsEquivalenceOver g F).inv.functor
+    (CategoryTheory.PresheafOfCategories.relocalizeElementsEquivalenceOver g F).hom.functor
+    (CategoryTheory.PresheafOfCategories.relocalizeElementsEquivalenceOver g F).counitIso.symm
+    (CategoryTheory.PresheafOfCategories.relocalizeElementsEquivalenceOver g F).unitIso.symm).isEquivalence_functor
 
 /-- **The inverse comparison is natural.** -/
 theorem associatedMap_relocalize_comp_inv {F G : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
     (m : F ⟶ G) :
     BasedFunctor.comp
-        (associatedMap B S' hS' ((OverShriek.relocalizePresheafFunctor g).map m)).val.hom
+        (associatedMap B S' hS' ((CategoryTheory.OverShriek.relocalizePresheafFunctor g).map m)).val.hom
         (changeBaseFibredCategoryInv B S S' hS hS' g G) =
       BasedFunctor.comp (changeBaseFibredCategoryInv B S S' hS hS' g F)
         (changeBaseFunctor B S S' hS hS' g (associatedMap B S hS m).val.hom) := by
-  refine BasedCategory.BasedFunctor.ext' ?_
+  refine CategoryTheory.BasedCategory.BasedFunctor.ext' ?_
   fapply CategoryTheory.Functor.ext
   · intro Z
     rfl
   · intro Z W u
-    refine PresheafOfCategories.elements_hom_ext _ _ (Over.OverMorphism.ext ?_)
+    refine CategoryTheory.PresheafOfCategories.elements_hom_ext _ _ (Over.OverMorphism.ext ?_)
     change u.base.left = 𝟙 _ ≫ u.base.left ≫ 𝟙 _
     rw [Category.id_comp, Category.comp_id]
 
@@ -133,7 +135,7 @@ theorem associatedMap_relocalize_comp_inv {F G : (BigFppfOver B S hS)ᵒᵖ ⥤ 
 fibred in groupoids over the big fppf site of `S` is a 2-isomorphism between their images under
 Construction A: its components lie over identities of the site of `S`, hence over identities of
 the site of `S'`. -/
-def changeBaseHomIso {𝒜 ℬ : CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS)}
+def changeBaseHomIso {𝒜 ℬ : CategoryTheory.CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS)}
     {φ ψ : 𝒜 ⟶ ℬ} (η : φ ≅ ψ) :
     changeBaseHom B S S' hS hS' g φ ≅ changeBaseHom B S S' hS hS' g ψ :=
   Bicategory.InducedBicategory.isoMk (BasedNatIso.mkNatIso
@@ -144,7 +146,7 @@ def changeBaseHomIso {𝒜 ℬ : CatFiberedInGroupoids.{u, u, u + 1, u + 1} (Big
         hom_inv_id := congrArg (fun t => t.hom.toNatTrans.app x) η.hom_inv_id
         inv_hom_id := congrArg (fun t => t.hom.toNatTrans.app x) η.inv_hom_id })
       (fun k => η.hom.hom.toNatTrans.naturality k))
-    (fun x => (Functor.isHomLift_overMap_iff ℬ.val.p g (𝟙 (𝒜.val.p.obj x))
+    (fun x => (CategoryTheory.Functor.isHomLift_overMap_iff ℬ.val.p g (𝟙 (𝒜.val.p.obj x))
       (η.hom.hom.toNatTrans.app x) (BasedFunctor.w_obj φ.hom x)
       (BasedFunctor.w_obj ψ.hom x)).2 (η.hom.hom.isHomLift' x)))
 
@@ -154,7 +156,7 @@ section Slice
 
 /-- Two functors to a slice category which agree on objects and after forgetting to the base are
 equal. -/
-theorem _root_.CategoryTheory.Over.functor_ext_of_forget {C : Type*} [Category C] {D : Type*}
+theorem _root_.Stacks.CategoryTheory.Over.functor_ext_of_forget {C : Type*} [Category C] {D : Type*}
     [Category D] {W : D} {F₁ F₂ : C ⥤ Over W} (hobj : ∀ x, F₁.obj x = F₂.obj x)
     (hforget : F₁ ⋙ Over.forget W = F₂ ⋙ Over.forget W) : F₁ = F₂ := by
   refine CategoryTheory.Functor.ext hobj (fun x y φ => ?_)
@@ -164,7 +166,7 @@ theorem _root_.CategoryTheory.Over.functor_ext_of_forget {C : Type*} [Category C
 
 /-- An object of a slice is determined by a morphism to another object whose underlying morphism
 is an `eqToHom`. -/
-theorem _root_.CategoryTheory.Over.eq_of_left_eq_eqToHom {D : Type*} [Category D] {W : D}
+theorem _root_.Stacks.CategoryTheory.Over.eq_of_left_eq_eqToHom {D : Type*} [Category D] {W : D}
     {X Y : Over W} (a : X ⟶ Y) (h : X.left = Y.left) (ha : a.left = eqToHom h) : X = Y := by
   obtain ⟨X, ⟨⟨⟩⟩, x⟩ := X
   obtain ⟨Y, ⟨⟨⟩⟩, y⟩ := Y
@@ -182,17 +184,17 @@ by their 2-isomorphism class.** A 2-morphism between two 1-morphisms to the slic
 components over identities, and a morphism of the slice over an identity is an identity, so the
 two 1-morphisms agree on objects; they agree after forgetting to the site, being 1-morphisms over
 it. -/
-theorem eq_of_basedNatTrans_schemeFibredCategory {T : Scheme.{u}} {hT : B.Contains T}
+theorem eq_of_basedNatTrans_schemeFibredCategory {T : AlgebraicGeometry.Scheme.{u}} {hT : B.Contains T}
     {𝒜 : BasedCategory.{w, w} (BigFppfOver B T hT)} {W : BigFppfOver B T hT}
     {F₁ F₂ : 𝒜 ⥤ᵇ (schemeFibredCategory B T hT W).val} (α : BasedNatTrans F₁ F₂) :
     F₁ = F₂ := by
-  refine BasedCategory.BasedFunctor.ext' (Over.functor_ext_of_forget (fun x => ?_)
+  refine CategoryTheory.BasedCategory.BasedFunctor.ext' (CategoryTheory.Over.functor_ext_of_forget (fun x => ?_)
     (F₁.w.trans F₂.w.symm))
   have := α.isHomLift' x
   have hx := IsHomLift.fac' (schemeFibredCategory B T hT W).val.p (𝟙 (𝒜.p.obj x))
     (α.toNatTrans.app x)
   simp only [Category.id_comp, eqToHom_trans] at hx
-  exact Over.eq_of_left_eq_eqToHom (α.toNatTrans.app x)
+  exact CategoryTheory.Over.eq_of_left_eq_eqToHom (α.toNatTrans.app x)
     ((BasedFunctor.w_obj F₁ x).trans (BasedFunctor.w_obj F₂ x).symm) hx
 
 end Slice
@@ -201,13 +203,13 @@ end Slice
 `S/S'`: an element of `Λ_g F` over `W` carries a factorization `ψ : W ⟶ S` of the structure
 morphism of `W`. -/
 def relocalizeElementsStructureHom (F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u) :
-    (fibredCategory B S' hS' ((OverShriek.relocalizePresheafFunctor g).obj F)).val ⥤ᵇ
+    (fibredCategory B S' hS' ((CategoryTheory.OverShriek.relocalizePresheafFunctor g).obj F)).val ⥤ᵇ
       (schemeFibredCategory B S' hS' (Over.mk g)).val where
   toFunctor :=
     { obj := fun P => Over.mk (Over.homMk P.fiber.as.val.1 P.fiber.as.property : P.base ⟶ Over.mk g)
       map := fun {P Q} u => Over.homMk u.base (by
         apply Over.OverMorphism.ext
-        exact PresheafOfCategories.relocalizeFactorOf_map g F u)
+        exact CategoryTheory.PresheafOfCategories.relocalizeFactorOf_map g F u)
       map_id := fun _ => Over.OverMorphism.ext rfl
       map_comp := fun _ _ => Over.OverMorphism.ext rfl }
   w := rfl
@@ -220,18 +222,18 @@ theorem changeBaseFibredCategoryHom_comp_structureHom (F : (BigFppfOver B S hS)�
       { toFunctor := (fibredCategory B S hS F).val.p ⋙
           Over.iteratedSliceBackward (Over.mk g)
         w := rfl } :=
-  BasedCategory.BasedFunctor.ext' (Over.functor_ext_of_forget (fun _ => rfl) rfl)
+  CategoryTheory.BasedCategory.BasedFunctor.ext' (CategoryTheory.Over.functor_ext_of_forget (fun _ => rfl) rfl)
 
 /-- The structural 1-morphisms of lower-shriek extensions are compatible with a morphism over
 `h_{S/S'}`. -/
 theorem associatedMap_comp_structureHom {F G : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
-    (m : (OverShriek.relocalizePresheafFunctor g).obj F ⟶
-      (OverShriek.relocalizePresheafFunctor g).obj G)
-    (hm : m ≫ OverShriek.relocalizeToYoneda g G = OverShriek.relocalizeToYoneda g F) :
+    (m : (CategoryTheory.OverShriek.relocalizePresheafFunctor g).obj F ⟶
+      (CategoryTheory.OverShriek.relocalizePresheafFunctor g).obj G)
+    (hm : m ≫ CategoryTheory.OverShriek.relocalizeToYoneda g G = CategoryTheory.OverShriek.relocalizeToYoneda g F) :
     BasedFunctor.comp (associatedMap B S' hS' m).val.hom
         (relocalizeElementsStructureHom B S S' hS hS' g G) =
       relocalizeElementsStructureHom B S S' hS hS' g F := by
-  refine BasedCategory.BasedFunctor.ext' (Over.functor_ext_of_forget (fun P => ?_) rfl)
+  refine CategoryTheory.BasedCategory.BasedFunctor.ext' (CategoryTheory.Over.functor_ext_of_forget (fun P => ?_) rfl)
   have h := congrArg (fun k => (CommaMorphism.left (k.app (Opposite.op P.base) P.fiber.as)))
     hm
   simp only [NatTrans.comp_app, types_comp_apply] at h
@@ -241,3 +243,4 @@ theorem associatedMap_comp_structureHom {F G : (BigFppfOver B S hS)ᵒᵖ ⥤ Ty
   exact Over.OverMorphism.ext h
 
 end AlgebraicGeometry.Stack
+end Stacks

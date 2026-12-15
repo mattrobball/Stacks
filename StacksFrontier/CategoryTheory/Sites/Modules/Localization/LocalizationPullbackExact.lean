@@ -48,15 +48,17 @@ direct sum `⨁_{s ∈ F(V)} G(V, s)`. This file draws the two consequences for 
 * [Stacks Project, Tag 08BJ](https://stacks.math.columbia.edu/tag/08BJ)
 -/
 
+namespace Stacks
 attribute [local instance high]
   CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
   CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 namespace AlgebraicGeometry.RingedSite
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
@@ -269,3 +271,4 @@ theorem isKInjective_localization_pullbackModules
 end AlgebraicGeometry.RingedSite
 
 end
+end Stacks

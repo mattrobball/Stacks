@@ -92,13 +92,15 @@ standard covering being finite; the index type of the pairwise compatibilities i
 * [Stacks Project, Tag 0EUW](https://stacks.math.columbia.edu/tag/0EUW)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe v w u
 
 namespace AlgebraicGeometry.ExtendingFunctors
+open scoped _root_.AlgebraicGeometry
 
 /-! ### The base change of a fibre product -/
 
@@ -228,7 +230,7 @@ private lemma map_homOfLE_op_comp {C : Type*} [Category C] {Λ : Type*} [Partial
 
 section BaseChangeMaps
 
-variable {S : Scheme.{u}} {Λ : Type u} [PartialOrder Λ] [OrderBot Λ]
+variable {S : AlgebraicGeometry.Scheme.{u}} {Λ : Type u} [PartialOrder Λ] [OrderBot Λ]
   (E : Λᵒᵖ ⥤ Over S) {T : Over S} (t : T ⟶ E.obj (op (⊥ : Λ)))
 
 /-- The transition map of a base-changed system, with its source and target written as the fibre
@@ -296,7 +298,7 @@ end BaseChangeMaps
 
 section Push
 
-variable {S : Scheme.{u}} {Λ : Type u} [PartialOrder Λ] {G : (Over S)ᵒᵖ ⥤ Type w}
+variable {S : AlgebraicGeometry.Scheme.{u}} {Λ : Type u} [PartialOrder Λ] {G : (Over S)ᵒᵖ ⥤ Type w}
 
 /-- Two successive restriction maps along an inverse system indexed by the opposite of a poset
 compose to the restriction map of the composite inequality. -/
@@ -358,7 +360,7 @@ end Push
 
 section InterSystem
 
-variable {S : Scheme.{u}} {Λ : Type u} [PartialOrder Λ] [OrderBot Λ] (E : Λᵒᵖ ⥤ Over S)
+variable {S : AlgebraicGeometry.Scheme.{u}} {Λ : Type u} [PartialOrder Λ] [OrderBot Λ] (E : Λᵒᵖ ⥤ Over S)
   {T₁ T₂ : Over S} (t₁ : T₁ ⟶ E.obj (op (⊥ : Λ))) (t₂ : T₂ ⟶ E.obj (op (⊥ : Λ)))
 
 /-- The projections `baseChangeInterFst` at the stages of a system commute with the transition
@@ -421,7 +423,7 @@ end InterSystem
 
 section Interchange
 
-variable {S : Scheme.{u}}
+variable {S : AlgebraicGeometry.Scheme.{u}}
 
 /-- **The restricted sheaf condition for a standard covering written as a base change.** Let `V`
 be the limit of a directed inverse system `E` with a least stage, every stage an object of the
@@ -443,7 +445,7 @@ theorem isSheafFor_pullback_fst_of_presentation (τ : CoveringTopology)
     (haF : IsZariskiSheafOnSubcategory P F) (hbF : PreservesAffineLimitsOnSubcategory P F)
     (hcF : IsStandardAffineSheafOnSubcategory.{max w (u + 1), u, v} τ P F)
     {M : Type u} [PartialOrder M] [OrderBot M] [IsDirectedOrder M] (E : Mᵒᵖ ⥤ Over S)
-    (haff : ∀ m, IsAffine (E.obj m).left) (c : Cone E) (hc : IsLimit c)
+    (haff : ∀ m, AlgebraicGeometry.IsAffine (E.obj m).left) (c : Cone E) (hc : IsLimit c)
     (U : S.affineOpens) (gU : ∀ m, (E.obj m).left ⟶ U.val.toScheme)
     {ι : Type v} (T : ι → Over S) (s : ∀ i, T i ⟶ E.obj (op (⊥ : M)))
     (hPE : ∀ m, lfpPart P (E.obj m)) (hgU : ∀ m, gU m ≫ U.val.ι = (E.obj m).hom)
@@ -456,8 +458,8 @@ theorem isSheafFor_pullback_fst_of_presentation (τ : CoveringTopology)
   classical
   have hne : Nonempty M := ⟨⊥⟩
   have hfin : Finite ι := hTstd.finite_index
-  have hTaff : ∀ i, IsAffine (T i).left := hTstd.affine_source
-  have hbotaff : IsAffine (E.obj (op (⊥ : M))).left := haff _
+  have hTaff : ∀ i, AlgebraicGeometry.IsAffine (T i).left := hTstd.affine_source
+  have hbotaff : AlgebraicGeometry.IsAffine (E.obj (op (⊥ : M))).left := haff _
   have hTfp : ∀ i, FinitePresentation (s i).left := fun i =>
     finitePresentation_of_isStandardCovering τ hTstd i
   -- the three systems are carried to filtered colimits
@@ -477,7 +479,7 @@ theorem isSheafFor_pullback_fst_of_presentation (τ : CoveringTopology)
         (fun i => Limits.pullback.fst ((toBottom E).app m) (s i))).IsSheafFor
         (extension P F) := by
     intro m
-    have hmaff : IsAffine (E.obj m).left := haff m
+    have hmaff : AlgebraicGeometry.IsAffine (E.obj m).left := haff m
     refine isSheafFor_extension_of_isStandardCovering τ F hP1 hP2 haF hbF hcF
       (hPE m).1 hmaff U (gU m) (hgU m) (hgfp m) _ _ (fun i => ?_) ?_
     · obtain ⟨Y, hY, hYiso⟩ := exists_lfpPart_iso_baseChange hP2 E haff U gU hgU hgfp
@@ -838,3 +840,4 @@ end Interchange
 end AlgebraicGeometry.ExtendingFunctors
 
 end
+end Stacks

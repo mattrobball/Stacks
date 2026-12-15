@@ -146,7 +146,7 @@ public instance isAffineHom_relativeSpecToBase : IsAffineHom (relativeSpecToBase
   exact ⟨U, hxU, hU, isAffineOpen_preimage_relativeSpecToBase A ⟨U, hU⟩⟩
 
 /-- The relative spectrum, as an object of the category of schemes affine over the base. -/
-public noncomputable def relativeSpecAffineOver : AffineOver S :=
+public noncomputable def relativeSpecAffineOver : AlgebraicGeometry.AffineOver S :=
   ⟨Over.mk (relativeSpecToBase A), isAffineHom_relativeSpecToBase A⟩
 
 end

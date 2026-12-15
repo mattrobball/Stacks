@@ -49,6 +49,7 @@ no chosen fibre products.
 * [Stacks Project, Tag 06HJ](https://stacks.math.columbia.edu/tag/06HJ)
 -/
 
+namespace Stacks
 @[expose] public section
 
 namespace Deformation
@@ -56,7 +57,7 @@ namespace Deformation
 /-! ### Testing smoothness on small extensions -/
 
 section
-open CategoryTheory InfinitesimalLifting
+open _root_.CategoryTheory InfinitesimalLifting
 universe u v w u₁ v₁ u₂ v₂
 
 variable {Λ : Type u} {k : Type w} [CommRing Λ] [Field k] [Algebra Λ k]
@@ -227,7 +228,7 @@ end
 /-! ### Smooth morphisms of set-valued functors -/
 
 section
-open CategoryTheory
+open _root_.CategoryTheory
 universe u v w t
 
 variable {Λ : Type u} {k : Type w} [CommRing Λ] [Field k] [Algebra Λ k]
@@ -321,3 +322,4 @@ end
 end Deformation
 
 end
+end Stacks

@@ -71,9 +71,10 @@ substitution.
 * [Stacks Project, Tag 07YG](https://stacks.math.columbia.edu/tag/07YG)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite AlgebraicGeometry
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite _root_.AlgebraicGeometry
 
 universe u v w
 
@@ -109,7 +110,7 @@ variable {S W : Scheme.{u}} (q : W ⟶ S)
 /-- The first projection of the fibre product of two equal morphisms with `q` is the second,
 read through the transport. -/
 theorem pullback_fst_eqToHom {Y : Scheme.{u}} {v t : Y ⟶ S} (hv : v = t)
-    (h : pullback v q = pullback t q) :
+    (h : Limits.pullback v q = Limits.pullback t q) :
     pullback.fst v q = eqToHom h ≫ pullback.fst t q := by
   subst hv
   simp
@@ -117,7 +118,7 @@ theorem pullback_fst_eqToHom {Y : Scheme.{u}} {v t : Y ⟶ S} (hv : v = t)
 /-- The second projection of the fibre product of two equal morphisms with `q` is the second,
 read through the transport. -/
 theorem pullback_snd_eqToHom {Y : Scheme.{u}} {v t : Y ⟶ S} (hv : v = t)
-    (h : pullback v q = pullback t q) :
+    (h : Limits.pullback v q = Limits.pullback t q) :
     pullback.snd v q = eqToHom h ≫ pullback.snd t q := by
   subst hv
   simp
@@ -242,8 +243,8 @@ end Identity
 
 section AffineObject
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S} {Y : Type v}
-  [Category.{w} Y] {p : Y ⥤ BigFppfOver B S hS} {W : Scheme.{u}} (q : W ⟶ S) (𝓕 : W.Modules)
+variable {B : AlgebraicGeometry.BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S} {Y : Type v}
+  [Category.{w} Y] {p : Y ⥤ AlgebraicGeometry.BigFppfOver B S hS} {W : Scheme.{u}} (q : W ⟶ S) (𝓕 : W.Modules)
 
 /-- **`map_local` of clause (2) of Stacks 07YG for the example of Stacks 07YH**: at an identity
 morphism of affine objects, the map of obstruction modules induced by a morphism `f : M ⟶ N` of
@@ -299,3 +300,4 @@ end AffineObject
 end Deformation.Artin.SectionsSheaf
 
 end
+end Stacks

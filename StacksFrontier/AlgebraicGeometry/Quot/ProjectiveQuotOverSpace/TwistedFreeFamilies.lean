@@ -40,11 +40,13 @@ of Stacks 0DPA (Stacks 0DP7).
 * [Stacks Project, Tag 0DP7](https://stacks.math.columbia.edu/tag/0DP7)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 namespace AlgebraicGeometry.ProjectiveQuotOverSpace
+open scoped _root_.AlgebraicGeometry
 
 open ProjectiveQuot
 
@@ -81,8 +83,8 @@ theorem subobjectIsoEquiv_kernelSubobject {X X' Y : 𝒜} (e : X ≅ X') (f : X 
 theorem nonempty_cokernel_subobjectIsoEquiv_iso {X X' : 𝒜} (e : X ≅ X') (K : Subobject X) :
     Nonempty (cokernel (subobjectIsoEquiv e K).arrow ≅ cokernel K.arrow) := by
   rw [show subobjectIsoEquiv e K = kernelSubobject (e.inv ≫ cokernel.π K.arrow) by
-    rw [← subobjectIsoEquiv_kernelSubobject, kernelSubobject_cokernel_π]]
-  exact ⟨Abelian.cokernelKernelSubobjectIso _⟩
+    rw [← subobjectIsoEquiv_kernelSubobject, CategoryTheory.Limits.kernelSubobject_cokernel_π]]
+  exact ⟨CategoryTheory.Abelian.cokernelKernelSubobjectIso _⟩
 
 /-- Equal morphisms have equal kernel subobjects. -/
 theorem kernelSubobject_congr {X Y : 𝒜} {f f' : X ⟶ Y} (h : f = f') :
@@ -91,41 +93,41 @@ theorem kernelSubobject_congr {X Y : 𝒜} {f f' : X ⟶ Y} (h : f = f') :
 
 end Transport
 
-variable {n r d : ℕ} {W : Scheme.{u}} {G : (projectiveSpaceOver n W).Modules}
+variable {n r d : ℕ} {W : AlgebraicGeometry.Scheme.{u}} {G : (projectiveSpaceOver n W).Modules}
   (c : G ≅ twist (-(d : ℤ)) (freeModule n r W))
 
 /-! ### The identifications -/
 
 /-- **`(g ≫ a'')^* 𝒢 ≅ g^* a''^* 𝒢` on projective spaces**, for `g ≫ a'' = a`: the inverse of the
 composition law of pullback of modules. -/
-def pullbackCompIso {T T'' W : Scheme.{u}} (g : T ⟶ T'') (a'' : T'' ⟶ W) {a : T ⟶ W}
+def pullbackCompIso {T T'' W : AlgebraicGeometry.Scheme.{u}} (g : T ⟶ T'') (a'' : T'' ⟶ W) {a : T ⟶ W}
     (h : g ≫ a'' = a) (G : (projectiveSpaceOver n W).Modules) :
-    (Scheme.Modules.pullback (projectiveSpaceOverMap n a)).obj G ≅
-      (Scheme.Modules.pullback (projectiveSpaceOverMap n g)).obj
-        ((Scheme.Modules.pullback (projectiveSpaceOverMap n a'')).obj G) :=
+    (AlgebraicGeometry.Scheme.Modules.pullback (projectiveSpaceOverMap n a)).obj G ≅
+      (AlgebraicGeometry.Scheme.Modules.pullback (projectiveSpaceOverMap n g)).obj
+        ((AlgebraicGeometry.Scheme.Modules.pullback (projectiveSpaceOverMap n a'')).obj G) :=
   (asIso (pullbackCompCongrApp (projectiveSpaceOverMap n g) (projectiveSpaceOverMap n a'')
     ((projectiveSpaceOverMap_comp n g a'').trans (congrArg (projectiveSpaceOverMap n) h)) G)).symm
 
 /-- **The inverse image of `𝒢 ≅ 𝒪(-d)^{⊕ r}` along `ℙⁿ_T ⟶ ℙⁿ_W` is `𝒪(-d)^{⊕ r}`.** -/
-def twistedFreeIso {T : Scheme.{u}} (a : T ⟶ W) :
-    (Scheme.Modules.pullback (projectiveSpaceOverMap n a)).obj G ≅
+def twistedFreeIso {T : AlgebraicGeometry.Scheme.{u}} (a : T ⟶ W) :
+    (AlgebraicGeometry.Scheme.Modules.pullback (projectiveSpaceOverMap n a)).obj G ≅
       twist (-(d : ℤ)) (freeModule n r T) :=
-  (Scheme.Modules.pullback (projectiveSpaceOverMap n a)).mapIso c ≪≫
+  (AlgebraicGeometry.Scheme.Modules.pullback (projectiveSpaceOverMap n a)).mapIso c ≪≫
     (twistPullbackIso a (-(d : ℤ)) (freeModule n r W)).symm ≪≫
     (twistFunctor n T (-(d : ℤ))).mapIso (freeModulePullbackIso n r a)
 
 /-- **The submodules of `a^* 𝒢` and of `𝒪^{⊕ r}` on `ℙⁿ_T` correspond**: transport along
 `a^* 𝒢 ≅ 𝒪(-d)^{⊕ r}`, then untwist by `d`. -/
-def twistedFreeSubobjectEquiv {T : Scheme.{u}} (a : T ⟶ W) :
-    Subobject ((Scheme.Modules.pullback (projectiveSpaceOverMap n a)).obj G) ≃
+def twistedFreeSubobjectEquiv {T : AlgebraicGeometry.Scheme.{u}} (a : T ⟶ W) :
+    Subobject ((AlgebraicGeometry.Scheme.Modules.pullback (projectiveSpaceOverMap n a)).obj G) ≃
       Subobject (freeModule n r T) :=
   (subobjectIsoEquiv (twistedFreeIso c a)).trans
     (twistSubobjectEquiv (-(d : ℤ)) (freeModule n r T)).symm
 
 /-- Twisting the subobject `twistedFreeSubobjectEquiv c a K` of `𝒪^{⊕ r}` by `-d` gives the
 transport of `K` along `twistedFreeIso c a`. -/
-theorem twistSubobjectEquiv_twistedFreeSubobjectEquiv {T : Scheme.{u}} (a : T ⟶ W)
-    (K : Subobject ((Scheme.Modules.pullback (projectiveSpaceOverMap n a)).obj G)) :
+theorem twistSubobjectEquiv_twistedFreeSubobjectEquiv {T : AlgebraicGeometry.Scheme.{u}} (a : T ⟶ W)
+    (K : Subobject ((AlgebraicGeometry.Scheme.Modules.pullback (projectiveSpaceOverMap n a)).obj G)) :
     twistSubobjectEquiv (-(d : ℤ)) (freeModule n r T) (twistedFreeSubobjectEquiv c a K) =
       subobjectIsoEquiv (twistedFreeIso c a) K :=
   Equiv.apply_symm_apply _ _
@@ -143,9 +145,9 @@ theorem shiftPolynomial_shiftPolynomial_neg (P : Polynomial ℚ) (m : ℤ) :
 /-- **Quotients of `a^* 𝒢` are read as quotients of `𝒪^{⊕ r}`**: a quotient of `a^* 𝒢` is a flat
 family with fibrewise Hilbert polynomial `P` exactly when the corresponding quotient of
 `𝒪^{⊕ r}` is a flat family with fibrewise Hilbert polynomial `t ↦ P(t + d)`. -/
-theorem mem_hilbertFamilies_twistedFreeSubobjectEquiv_iff {T : Scheme.{u}} (a : T ⟶ W)
+theorem mem_hilbertFamilies_twistedFreeSubobjectEquiv_iff {T : AlgebraicGeometry.Scheme.{u}} (a : T ⟶ W)
     (P : Polynomial ℚ)
-    (K : Subobject ((Scheme.Modules.pullback (projectiveSpaceOverMap n a)).obj G)) :
+    (K : Subobject ((AlgebraicGeometry.Scheme.Modules.pullback (projectiveSpaceOverMap n a)).obj G)) :
     (IsFlatFamily (cokernel K.arrow) ∧ HasFibreHilbertPolynomial P (cokernel K.arrow)) ↔
       twistedFreeSubobjectEquiv c a K ∈ hilbertFamilies n r (shiftPolynomial P d) T := by
   set K₀ := twistedFreeSubobjectEquiv c a K
@@ -172,10 +174,10 @@ theorem mem_hilbertFamilies_twistedFreeSubobjectEquiv_iff {T : Scheme.{u}} (a : 
 
 /-- The composite `a^* 𝒢 ≅ g^* a''^* 𝒢 ≅ g^* 𝒪(-d)^{⊕ r}` is
 `a^* 𝒢 ≅ 𝒪(-d)^{⊕ r} ≅ g^* 𝒪(-d)^{⊕ r}`. -/
-theorem pullbackCompIso_hom_twistedFreeIso {T T'' : Scheme.{u}} (g : T ⟶ T'') (a'' : T'' ⟶ W)
+theorem pullbackCompIso_hom_twistedFreeIso {T T'' : AlgebraicGeometry.Scheme.{u}} (g : T ⟶ T'') (a'' : T'' ⟶ W)
     {a : T ⟶ W} (h : g ≫ a'' = a) :
     (pullbackCompIso g a'' h G).hom ≫
-        (Scheme.Modules.pullback (projectiveSpaceOverMap n g)).map (twistedFreeIso c a'').hom =
+        (AlgebraicGeometry.Scheme.Modules.pullback (projectiveSpaceOverMap n g)).map (twistedFreeIso c a'').hom =
       (twistedFreeIso c a).hom ≫
         (twistFunctor n T (-(d : ℤ))).map (freeModulePullbackIso n r g).inv ≫
         (twistPullbackIso g (-(d : ℤ)) (freeModule n r T'')).hom := by
@@ -183,14 +185,14 @@ theorem pullbackCompIso_hom_twistedFreeIso {T T'' : Scheme.{u}} (g : T ⟶ T'') 
   set w := (projectiveSpaceOverMap_comp n g a'').trans
     (congrArg (projectiveSpaceOverMap n) (rfl : g ≫ a'' = g ≫ a''))
   set Ψ := pullbackCompCongrApp (projectiveSpaceOverMap n g) (projectiveSpaceOverMap n a'') w
-  have hΨ : ∀ {A B} (φ : A ⟶ B), Ψ A ≫ (Scheme.Modules.pullback
+  have hΨ : ∀ {A B} (φ : A ⟶ B), Ψ A ≫ (AlgebraicGeometry.Scheme.Modules.pullback
       (projectiveSpaceOverMap n (g ≫ a''))).map φ =
-      (Scheme.Modules.pullback (projectiveSpaceOverMap n g)).map
-        ((Scheme.Modules.pullback (projectiveSpaceOverMap n a'')).map φ) ≫ Ψ B := by
+      (AlgebraicGeometry.Scheme.Modules.pullback (projectiveSpaceOverMap n g)).map
+        ((AlgebraicGeometry.Scheme.Modules.pullback (projectiveSpaceOverMap n a'')).map φ) ≫ Ψ B := by
     intro A B φ
-    have n₁ := (Scheme.Modules.pullbackComp (projectiveSpaceOverMap n g)
+    have n₁ := (AlgebraicGeometry.Scheme.Modules.pullbackComp (projectiveSpaceOverMap n g)
       (projectiveSpaceOverMap n a'')).hom.naturality φ
-    have n₂ := (Scheme.Modules.pullbackCongr w).hom.naturality φ
+    have n₂ := (AlgebraicGeometry.Scheme.Modules.pullbackCongr w).hom.naturality φ
     simp only [Functor.comp_map] at n₁
     simp only [Ψ, pullbackCompCongrApp, Category.assoc, n₂, reassoc_of% n₁]
   have hcomp := twistPullbackIso_hom_comp_of_eq g a'' (rfl : g ≫ a'' = g ≫ a'') (-(d : ℤ))
@@ -200,21 +202,21 @@ theorem pullbackCompIso_hom_twistedFreeIso {T T'' : Scheme.{u}} (g : T ⟶ T'') 
   rw [twistMap_eq_twistFunctor_map] at hcomp
   have hc := hΨ c.hom
   simp only [Ψ, pullbackCompCongrApp, Category.assoc] at hc
-  have hfree' : (Scheme.Modules.pullback (projectiveSpaceOverMap n g)).map
+  have hfree' : (AlgebraicGeometry.Scheme.Modules.pullback (projectiveSpaceOverMap n g)).map
       (freeModulePullbackIso n r a'').hom =
-      (Scheme.Modules.pullbackComp (projectiveSpaceOverMap n g)
+      (AlgebraicGeometry.Scheme.Modules.pullbackComp (projectiveSpaceOverMap n g)
           (projectiveSpaceOverMap n a'')).hom.app (freeModule n r W) ≫
-        (Scheme.Modules.pullbackCongr w).hom.app (freeModule n r W) ≫
+        (AlgebraicGeometry.Scheme.Modules.pullbackCongr w).hom.app (freeModule n r W) ≫
         (freeModulePullbackIso n r (g ≫ a'')).hom ≫ (freeModulePullbackIso n r g).inv := by
-    have hfree2 : (Scheme.Modules.pullback (projectiveSpaceOverMap n g)).map
+    have hfree2 : (AlgebraicGeometry.Scheme.Modules.pullback (projectiveSpaceOverMap n g)).map
           (freeModulePullbackIso n r a'').inv ≫
-        (Scheme.Modules.pullbackComp (projectiveSpaceOverMap n g)
+        (AlgebraicGeometry.Scheme.Modules.pullbackComp (projectiveSpaceOverMap n g)
           (projectiveSpaceOverMap n a'')).hom.app (freeModule n r W) ≫
-        (Scheme.Modules.pullbackCongr w).hom.app (freeModule n r W) =
+        (AlgebraicGeometry.Scheme.Modules.pullbackCongr w).hom.app (freeModule n r W) =
         (freeModulePullbackIso n r g).hom ≫ (freeModulePullbackIso n r (g ≫ a'')).inv := by
       rw [← freeModulePullbackIso_inv_comp (n := n) (r := r) g a'']
       simp
-    rw [← cancel_epi ((Scheme.Modules.pullback (projectiveSpaceOverMap n g)).map
+    rw [← cancel_epi ((AlgebraicGeometry.Scheme.Modules.pullback (projectiveSpaceOverMap n g)).map
       (freeModulePullbackIso n r a'').inv), reassoc_of% hfree2]
     simp [← Functor.map_comp]
   rw [pullbackCompIso, Iso.symm_hom, Iso.inv_comp_eq, asIso_hom]
@@ -223,8 +225,8 @@ theorem pullbackCompIso_hom_twistedFreeIso {T T'' : Scheme.{u}} (g : T ⟶ T'') 
   rw [reassoc_of% hc]
   congr 1
   rw [← cancel_epi ((twistPullbackIso g (-(d : ℤ))
-      ((Scheme.Modules.pullback (projectiveSpaceOverMap n a'')).obj (freeModule n r W))).hom ≫
-      (Scheme.Modules.pullback (projectiveSpaceOverMap n g)).map
+      ((AlgebraicGeometry.Scheme.Modules.pullback (projectiveSpaceOverMap n a'')).obj (freeModule n r W))).hom ≫
+      (AlgebraicGeometry.Scheme.Modules.pullback (projectiveSpaceOverMap n g)).map
         (twistPullbackIso a'' (-(d : ℤ)) (freeModule n r W)).hom)]
   simp only [Category.assoc, Iso.hom_inv_id_map_assoc]
   rw [← hnat, reassoc_of% hcomp.symm, Iso.hom_inv_id_assoc, hfree']
@@ -233,25 +235,25 @@ theorem pullbackCompIso_hom_twistedFreeIso {T T'' : Scheme.{u}} (g : T ⟶ T'') 
 /-- **The correspondence commutes with base change**: for `g : T ⟶ T''` over `W`, the
 submodule of `𝒪^{⊕ r}` on `ℙⁿ_T` corresponding to the base change of `K ⊆ a''^* 𝒢` along
 `ℙⁿ_T ⟶ ℙⁿ_{T''}` is the base change of the submodule corresponding to `K`. -/
-theorem twistedFreeSubobjectEquiv_subobjectPullback {T T'' : Scheme.{u}} (g : T ⟶ T'')
+theorem twistedFreeSubobjectEquiv_subobjectPullback {T T'' : AlgebraicGeometry.Scheme.{u}} (g : T ⟶ T'')
     (a'' : T'' ⟶ W) {a : T ⟶ W} (h : g ≫ a'' = a)
-    (K : Subobject ((Scheme.Modules.pullback (projectiveSpaceOverMap n a'')).obj G)) :
+    (K : Subobject ((AlgebraicGeometry.Scheme.Modules.pullback (projectiveSpaceOverMap n a'')).obj G)) :
     twistedFreeSubobjectEquiv c a (subobjectPullback g (pullbackCompIso g a'' h G) K) =
-      baseChange g (twistedFreeSubobjectEquiv c a'' K) := by
+      ProjectiveQuot.baseChange g (twistedFreeSubobjectEquiv c a'' K) := by
   apply (twistSubobjectEquiv (-(d : ℤ)) (freeModule n r T)).injective
   rw [twistSubobjectEquiv_twistedFreeSubobjectEquiv]
-  have hbc : baseChange g (twistedFreeSubobjectEquiv c a'' K) =
+  have hbc : ProjectiveQuot.baseChange g (twistedFreeSubobjectEquiv c a'' K) =
       subobjectPullback g (freeModulePullbackIso n r g).symm
         (twistedFreeSubobjectEquiv c a'' K) := rfl
   rw [hbc, twistSubobjectEquiv_subobjectPullback, twistSubobjectEquiv_twistedFreeSubobjectEquiv,
-    ← kernelSubobject_cokernel_π K, subobjectPullback_kernelSubobject,
+    ← CategoryTheory.Limits.kernelSubobject_cokernel_π K, subobjectPullback_kernelSubobject,
     subobjectIsoEquiv_kernelSubobject, subobjectIsoEquiv_kernelSubobject,
     subobjectPullback_kernelSubobject]
   refine kernelSubobject_congr ?_
   have key' : (pullbackCompIso g a'' h G).hom = (twistedFreeIso c a).hom ≫
       ((twistFunctor n T (-(d : ℤ))).map (freeModulePullbackIso n r g).inv ≫
         (twistPullbackIso g (-(d : ℤ)) (freeModule n r T'')).hom) ≫
-      (Scheme.Modules.pullback (projectiveSpaceOverMap n g)).map (twistedFreeIso c a'').inv := by
+      (AlgebraicGeometry.Scheme.Modules.pullback (projectiveSpaceOverMap n g)).map (twistedFreeIso c a'').inv := by
     rw [← Category.assoc, ← pullbackCompIso_hom_twistedFreeIso c g a'' h, Category.assoc,
       Iso.hom_inv_id_map, Category.comp_id]
   rw [key']
@@ -261,3 +263,4 @@ theorem twistedFreeSubobjectEquiv_subobjectPullback {T T'' : Scheme.{u}} (g : T 
 end AlgebraicGeometry.ProjectiveQuotOverSpace
 
 end
+end Stacks

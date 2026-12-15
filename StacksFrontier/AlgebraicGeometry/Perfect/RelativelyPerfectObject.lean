@@ -50,15 +50,17 @@ makes this definition. They are carried as instance arguments and are not used b
 * [Stacks Project, Definition 20.48.1 (Tag 08CG)](https://stacks.math.columbia.edu/tag/08CG)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits TopologicalSpace StrictlyPerfect
+open _root_.CategoryTheory CategoryTheory.Limits TopologicalSpace StrictlyPerfect
 
 universe d d' u
 
 namespace AlgebraicGeometry.Scheme.Hom
+open scoped _root_.AlgebraicGeometry _root_.AlgebraicGeometry.Scheme _root_.AlgebraicGeometry.Scheme.Hom
 
-variable {X S : Scheme.{u}} (f : X ⟶ S)
+variable {X S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S)
   [HasDerivedCategory.{d} (OXMod.{u, u} X.toRingedSpace)]
   [HasDerivedCategory.{d'} (OXMod.{u, u} (RingedSpace.inverseImage S.toRingedSpace f.base))]
   [∀ U : TopologicalSpace.Opens
@@ -80,7 +82,7 @@ the tensor product of sheaves of modules; see
 @[stacks 0DHZ "the notion of a relatively perfect object, for a morphism flat and \
 locally of finite presentation, generalised to an arbitrary family of certificates",
   sga "6 III 4.1" "flat, l.f.p. case"]
-public def IsPerfectRelativeTo [Flat f] [LocallyOfFinitePresentation f]
+public def IsPerfectRelativeTo [AlgebraicGeometry.Flat f] [AlgebraicGeometry.LocallyOfFinitePresentation f]
     (D : ∀ U : TopologicalSpace.Opens
         (RingedSpace.inverseImage S.toRingedSpace f.base).carrier,
       RingedSpace.CertifiedDerivedSheafTensoring.{d', u}
@@ -94,3 +96,4 @@ public def IsPerfectRelativeTo [Flat f] [LocallyOfFinitePresentation f]
 end AlgebraicGeometry.Scheme.Hom
 
 end
+end Stacks

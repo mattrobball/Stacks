@@ -65,22 +65,24 @@ The elided prefix is `AlgebraicGeometry`.
 * [Stacks Project, Tag 0BK0](https://stacks.math.columbia.edu/tag/0BK0)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite TopologicalSpace
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite _root_.TopologicalSpace
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
 variable (k : Type u) [Field k]
 
 /-- A scheme proper over a field is Noetherian. -/
-private theorem isNoetherian_of_isProper {Y : Scheme.{u}} (g : Y ⟶ Spec (.of k)) [IsProper g] :
-    IsNoetherian Y := by
-  have : CompactSpace Y := (quasiCompact_iff_compactSpace g).mp inferInstance
-  have : IsLocallyNoetherian Y := LocallyOfFiniteType.isLocallyNoetherian g
-  exact (isNoetherian_iff Y).2 ⟨inferInstance, inferInstance⟩
+private theorem isNoetherian_of_isProper {Y : AlgebraicGeometry.Scheme.{u}} (g : Y ⟶ AlgebraicGeometry.Spec (.of k)) [AlgebraicGeometry.IsProper g] :
+    AlgebraicGeometry.IsNoetherian Y := by
+  have : CompactSpace Y := (AlgebraicGeometry.quasiCompact_iff_compactSpace g).mp inferInstance
+  have : AlgebraicGeometry.IsLocallyNoetherian Y := AlgebraicGeometry.LocallyOfFiniteType.isLocallyNoetherian g
+  exact (AlgebraicGeometry.isNoetherian_iff Y).2 ⟨inferInstance, inferInstance⟩
 
 /-- **Top-degree finiteness on an open of a proper scheme over a field.** Let `g : Y ⟶ Spec k`
 be proper with `dim(Y) ≤ d`, let `U ⊆ Y` be an open and let `ℱ` be a coherent `𝒪_U`-module.
@@ -90,16 +92,16 @@ Then `H^d(U, ℱ)` is a finite-dimensional `k`-vector space.
 finite-dimensional by [Stacks, Tag 02O6], and clause (2) of [Stacks, Tag 0A3G], in the form
 `AlgebraicGeometry.finiteDimensional_cohomologyOverField_restrict_of_finiteType`, carries that
 finiteness along the restriction to `U`. -/
-theorem finiteDimensional_cohomologyOverField_of_isOpen_of_isProper {Y : Scheme.{u}}
-    (g : Y ⟶ Spec (.of k)) [IsProper g] (U : Y.Opens) (F : U.toScheme.Modules) [F.IsCoherent]
+theorem finiteDimensional_cohomologyOverField_of_isOpen_of_isProper {Y : AlgebraicGeometry.Scheme.{u}}
+    (g : Y ⟶ AlgebraicGeometry.Spec (.of k)) [AlgebraicGeometry.IsProper g] (U : Y.Opens) (F : U.toScheme.Modules) [(Root.SheafOfModules.IsCoherent F)]
     (d : ℕ) (hdim : topologicalKrullDim (Y : Type u) ≤ (d : WithBot ℕ∞)) :
     FiniteDimensional k (cohomologyOverField k (U.ι ≫ g) F d) := by
   have := isNoetherian_of_isProper k g
   have hU : IsCompact (U : Set Y) := NoetherianSpace.isCompact _
   obtain ⟨G, hGcoh, ⟨e⟩⟩ := exists_isCoherent_restrict_iso U hU F
-  have : G.IsCoherent := hGcoh
+  have : (Root.SheafOfModules.IsCoherent G) := hGcoh
   have hres : FiniteDimensional k
-      (cohomologyOverField k (U.ι ≫ g) ((Scheme.Modules.restrictFunctor U.ι).obj G) d) :=
+      (cohomologyOverField k (U.ι ≫ g) ((AlgebraicGeometry.Scheme.Modules.restrictFunctor U.ι).obj G) d) :=
     finiteDimensional_cohomologyOverField_restrict_of_finiteType k g G d hdim U hU
       (finiteDimensional_cohomologyOverField_of_isProper k g G d)
   exact Module.Finite.equiv (cohomologyOverFieldIso k (U.ι ≫ g) e d).toLinearEquiv
@@ -117,29 +119,29 @@ by
 `finiteDimensional_cohomologyOverField_of_isOpen_of_isProper` applies to `X̄`; the result is
 transported back to `X` along `Scheme.Hom.isoOpensRange`. -/
 theorem finiteDimensional_cohomologyOverField_of_isImmersion_of_isProper
-    {P X : Scheme.{u}} (p : P ⟶ Spec (.of k)) [IsProper p] (i : X ⟶ P) [IsImmersion i]
-    [QuasiCompact i] (F : X.Modules) [F.IsCoherent] (d : ℕ)
+    {P X : AlgebraicGeometry.Scheme.{u}} (p : P ⟶ AlgebraicGeometry.Spec (.of k)) [AlgebraicGeometry.IsProper p] (i : X ⟶ P) [AlgebraicGeometry.IsImmersion i]
+    [AlgebraicGeometry.QuasiCompact i] (F : X.Modules) [(Root.SheafOfModules.IsCoherent F)] (d : ℕ)
     (hdim : topologicalKrullDim (X : Type u) ≤ (d : WithBot ℕ∞)) :
     FiniteDimensional k (cohomologyOverField k (i ≫ p) F d) := by
-  have : IsLocallyNoetherian X := LocallyOfFiniteType.isLocallyNoetherian (i ≫ p)
-  have : IsProper (i.imageι ≫ p) := inferInstance
+  have : AlgebraicGeometry.IsLocallyNoetherian X := AlgebraicGeometry.LocallyOfFiniteType.isLocallyNoetherian (i ≫ p)
+  have : AlgebraicGeometry.IsProper (i.imageι ≫ p) := inferInstance
   have := isNoetherian_of_isProper k (i.imageι ≫ p)
-  have hfac : i.toImage ≫ (i.imageι ≫ p) = i ≫ p := Scheme.Hom.toImage_imageι_assoc _ _
+  have hfac : i.toImage ≫ (i.imageι ≫ p) = i ≫ p := AlgebraicGeometry.Scheme.Hom.toImage_imageι_assoc _ _
   have hdimY : topologicalKrullDim (i.image : Type u) ≤ (d : WithBot ℕ∞) :=
     (Stacks.CurveProjectiveCompletion.topologicalKrullDim_le_of_dense_isOpenImmersion k
       i.toImage (i ≫ p) (i.imageι ≫ p) hfac i.toImage.denseRange).trans hdim
-  have : ((Scheme.Modules.pushforward i.toImage.isoOpensRange.hom).obj F).IsCoherent :=
+  have : (Root.SheafOfModules.IsCoherent ((AlgebraicGeometry.Scheme.Modules.pushforward i.toImage.isoOpensRange.hom).obj F)) :=
     Stacks.AlgebraicGeometry.FiniteDirectImageCoherent.isCoherent_pushforward_of_isFinite _ F
   have key : FiniteDimensional k (cohomologyOverField k
       (i.toImage.isoOpensRange.hom ≫ (i.toImage.opensRange.ι ≫ (i.imageι ≫ p))) F d) :=
     have := finiteDimensional_cohomologyOverField_of_isOpen_of_isProper k (i.imageι ≫ p)
-      i.toImage.opensRange ((Scheme.Modules.pushforward i.toImage.isoOpensRange.hom).obj F) d
+      i.toImage.opensRange ((AlgebraicGeometry.Scheme.Modules.pushforward i.toImage.isoOpensRange.hom).obj F) d
       hdimY
     Module.Finite.equiv (cohomologyOverFieldPushforwardIso k i.toImage.isoOpensRange.hom
       (i.toImage.opensRange.ι ≫ (i.imageι ≫ p)) F d).toLinearEquiv.symm
   have hcomm : i.toImage.isoOpensRange.hom ≫
       (i.toImage.opensRange.ι ≫ (i.imageι ≫ p)) = i ≫ p := by
-    rw [← Category.assoc, Scheme.Hom.isoOpensRange_hom_ι, hfac]
+    rw [← Category.assoc, AlgebraicGeometry.Scheme.Hom.isoOpensRange_hom_ι, hfac]
   rw [hcomm] at key
   exact key
 
@@ -153,8 +155,8 @@ affine base `Spec k`) factors `f` as a quasi-compact open immersion followed by 
 morphism, and `finiteDimensional_cohomologyOverField_of_isImmersion_of_isProper` applies. -/
 @[stacks 0A3M "the full statement: for X separated and of finite type over a field k, F a \
   coherent O_X-module and d = dim X, the k-vector space H^d(X, F) is finite-dimensional"]
-theorem finiteDimensional_topCohomology_of_isSeparated {X : Scheme.{u}} (f : X ⟶ Spec (.of k))
-    [LocallyOfFiniteType f] [QuasiCompact f] [IsSeparated f] (F : X.Modules) [F.IsCoherent]
+theorem finiteDimensional_topCohomology_of_isSeparated {X : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ AlgebraicGeometry.Spec (.of k))
+    [AlgebraicGeometry.LocallyOfFiniteType f] [AlgebraicGeometry.QuasiCompact f] [AlgebraicGeometry.IsSeparated f] (F : X.Modules) [(Root.SheafOfModules.IsCoherent F)]
     (d : ℕ) (hd : topologicalKrullDim (X : Type u) = (d : WithBot ℕ∞)) :
     FiniteDimensional k (cohomologyOverField k f F d) := by
   obtain ⟨j, hj⟩ := hasCompactification_of_compactSpace_quasiSeparatedSpace f
@@ -165,3 +167,4 @@ theorem finiteDimensional_topCohomology_of_isSeparated {X : Scheme.{u}} (f : X �
 end AlgebraicGeometry
 
 end
+end Stacks

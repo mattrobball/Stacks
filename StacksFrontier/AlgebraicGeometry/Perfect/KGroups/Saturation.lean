@@ -44,13 +44,15 @@ property itself and `ObjectProperty.isoClosure_eq_self` removes it from both sid
 * [Stacks Project, Tag 05RB](https://stacks.math.columbia.edu/tag/05RB)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits StrictlyPerfect
+open _root_.CategoryTheory _root_.CategoryTheory.Limits StrictlyPerfect
 
 universe u d
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- **Perfect complexes supported on a closed subscheme form a saturated subcategory** of
 `D(O_X)`: if a binary biproduct is perfect with all its cohomology sheaves supported on `Z`,
@@ -66,9 +68,9 @@ attaches to `D_{Z, perf}(O_X)`: strictly full, saturated, triangulated. -/
   `K_0(D_{Z, perf}(O_X))` is in `StacksFrontier/AlgebraicGeometry/Perfect/KGroups/Ring.lean` \
   and the absence of a unit in general \
   in `StacksFrontier/AlgebraicGeometry/Perfect/KGroups/NoUnit.lean`"]
-instance isSaturated_supportedPerfect {X Z : Scheme.{u}} (i : Z ⟶ X)
-    [IsClosedImmersion i] [HasDerivedCategory.{d} (OXMod.{u, u} X.toRingedSpace)] :
-    ObjectProperty.IsSaturated
+instance isSaturated_supportedPerfect {X Z : AlgebraicGeometry.Scheme.{u}} (i : Z ⟶ X)
+    [AlgebraicGeometry.IsClosedImmersion i] [HasDerivedCategory.{d} (OXMod.{u, u} X.toRingedSpace)] :
+    CategoryTheory.ObjectProperty.IsSaturated
       (show ObjectProperty (DerivedCategory (OXMod.{u, u} X.toRingedSpace)) from
         fun K => RingedSpace.IsPerfect K ∧
           ∀ n : ℤ, SheafOfModules.supp
@@ -94,3 +96,4 @@ instance isSaturated_supportedPerfect {X Z : Scheme.{u}} (i : Z ⟶ X)
 end AlgebraicGeometry
 
 end
+end Stacks

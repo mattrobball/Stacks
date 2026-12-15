@@ -104,17 +104,19 @@ is the inverse image of `Supp(F)` (Stacks 07TZ), specializations of `|X|` lift t
 * [Stacks Project, Tag 03BS](https://stacks.math.columbia.edu/tag/03BS)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory TopologicalSpace
+open _root_.CategoryTheory _root_.TopologicalSpace
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] pointTopology
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **The parenthetical of Stacks 0EE4.**  A locally Noetherian algebraic space over `S` is
 decent if and only if it is quasi-separated.
@@ -125,7 +127,7 @@ Stacks 0BB6. -/
 @[stacks 0EE4 "decent iff quasi-separated"]
 theorem isDecentSpace_iff_isAbsolutelyQuasiSeparated_of_isLocallyNoetherian
     (X : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u) (hX : IsAlgebraicSpace B S hS X)
-    (hNoeth : HasEtaleLocalProperty B S hS X (fun Y : Scheme.{u} => IsLocallyNoetherian Y)) :
+    (hNoeth : HasEtaleLocalProperty B S hS X (fun Y : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsLocallyNoetherian Y)) :
     IsDecentSpace B S hS X ↔ IsAbsolutelyQuasiSeparated B S hS B.contains_terminal X :=
   ⟨isAbsolutelyQuasiSeparated_of_isLocallyNoetherian_of_isDecentSpace B S hS
       B.contains_terminal X hX hNoeth,
@@ -133,7 +135,7 @@ theorem isDecentSpace_iff_isAbsolutelyQuasiSeparated_of_isLocallyNoetherian
 
 /-! ### Finiteness and positivity of the length of the structure sheaf -/
 
-open IsLocalRing in
+open _root_.IsLocalRing in
 /-- The étale local ring of a locally Noetherian algebraic space at a geometric point is
 Noetherian, under only the étale-local hypothesis of Stacks 03E6 (local Noetherianity) rather
 than the full quasi-compact-and-quasi-separated bundle of
@@ -143,24 +145,24 @@ than the full quasi-compact-and-quasi-separated bundle of
 there is Noetherian, and the étale local ring is the strict henselization of that local ring
 (Stacks 04KF), which is Noetherian exactly when the ring it henselizes is. -/
 private theorem isNoetherianRing_etaleLocalRing_of_hasEtaleLocalProperty
-    (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+    (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     (F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u) (hF : IsAlgebraicSpace B S hS F)
-    (hNloc : HasEtaleLocalProperty B S hS F (fun T : Scheme.{u} => IsLocallyNoetherian T))
+    (hNloc : HasEtaleLocalProperty B S hS F (fun T : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsLocallyNoetherian T))
     (x : GeometricPoint B S hS F) :
     IsNoetherianRing (etaleLocalRing B S hS F x) := by
   obtain ⟨U, f, hSurj, hEtale, hUloc⟩ := hNloc
   obtain ⟨⟨V, hVU⟩⟩ := exists_pointed_smallEtaleNeighborhood B S hS F hF x f hSurj hEtale
   have hV : (bigEtaleSiteOfFppfSite B).Contains (chartScheme V.chart) := by
-    change ((BigFppfOver.toScheme B S hS).obj V.chart.obj.left).size < B.cutoff
+    change (AlgebraicGeometry.Scheme.size ((BigFppfOver.toScheme B S hS).obj V.chart.obj.left)) < B.cutoff
     rw [hVU]
     exact U.left.property
-  have hVnoeth : IsLocallyNoetherian (chartScheme V.chart) := by
-    change IsLocallyNoetherian ((BigFppfOver.toScheme B S hS).obj V.chart.obj.left)
+  have hVnoeth : AlgebraicGeometry.IsLocallyNoetherian (chartScheme V.chart) := by
+    change AlgebraicGeometry.IsLocallyNoetherian ((BigFppfOver.toScheme B S hS).obj V.chart.obj.left)
     rw [hVU]
     exact hUloc
   let R := (chartScheme V.chart).presheaf.stalk
     ((chartGeometricPoint V).hom (closedPoint (chartGeometricPoint V).residueField))
-  let T := henselizationTower R
+  let T := IsLocalRing.henselizationTower R
     (separableClosure (ResidueField R) (chartGeometricPoint V).residueField)
   have hT : IsNoetherianRing T.strictHenselization :=
     (isNoetherianRing_iff_henselizations R T.henselization T.strictHenselization
@@ -186,7 +188,7 @@ dimension zero; being also Noetherian, it is Artinian by Stacks 00KH
 (`isFiniteLength_iff_isNoetherian_isArtinian`). -/
 theorem geometricLength_structureSheafModule_ne_top_and_pos
     (X : AlgebraicSpaces B S hS)
-    (hNloc : HasEtaleLocalProperty B S hS X.obj (fun T : Scheme.{u} => IsLocallyNoetherian T))
+    (hNloc : HasEtaleLocalProperty B S hS X.obj (fun T : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsLocallyNoetherian T))
     (hdec : IsDecentSpace B S hS X.obj) (x : GeometricPoint B S hS X.obj)
     (hx : x.image ∈ genericPoints (points B S hS X.obj)) :
     geometricLength B S hS X x (structureSheafModule B S hS X) ≠ ⊤ ∧
@@ -248,7 +250,7 @@ length at `x̄` is the length of the Zariski stalk (Stacks 0EE1,
 `AlgebraicGeometry.Space.geometricLength_eq_chartZariskiLength`), which is the ordinary stalk
 (`AlgebraicGeometry.Space.chartZariskiModuleStalkStalkEquiv`). -/
 theorem geometricLength_eq_length_stalk_restrictToChart (F : Modules.{u, u} B S hS X.obj X.property)
-    [F.IsQuasicoherentOnSite] (xbar : GeometricPoint B S hS X.obj) (W : SmallEtale B S hS X.obj)
+    [(SheafOfModules.IsQuasicoherentOnSite F)] (xbar : GeometricPoint B S hS X.obj) (W : SmallEtale B S hS X.obj)
     (u : chartScheme W) (hu : chartSchemeToPoints B S hS X.obj W u = xbar.image) :
     geometricLength B S hS X xbar F =
       Module.length ((chartScheme W).presheaf.stalk u)
@@ -274,7 +276,7 @@ of the components of its support are the points of finite nonzero stalk length
 (`Stacks.Chow.exists_isGenericPoint_component_supp_iff_length`); and that stalk length is the
 length at `x̄` (`AlgebraicGeometry.Space.geometricLength_eq_length_stalk_restrictToChart`). -/
 theorem exists_isGenericPoint_supp_restrictToChart_iff_geometricLength
-    (hLN : HasEtaleLocalProperty B S hS X.obj (fun T : Scheme.{u} => IsLocallyNoetherian T))
+    (hLN : HasEtaleLocalProperty B S hS X.obj (fun T : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsLocallyNoetherian T))
     (F : Modules.{u, u} B S hS X.obj X.property) [IsCoherent B S hS X.obj X.property F]
     (W : SmallEtale B S hS X.obj) (u : chartScheme W) (xbar : GeometricPoint B S hS X.obj)
     (hu : chartSchemeToPoints B S hS X.obj W u = xbar.image) :
@@ -282,7 +284,7 @@ theorem exists_isGenericPoint_supp_restrictToChart_iff_geometricLength
         (SheafOfModules.supp (restrictToChart B S hS X.property F W) : Set (chartScheme W)),
         IsGenericPoint u (Subtype.val '' Z.val)) ↔
       geometricLength B S hS X xbar F ≠ ⊤ ∧ 0 < geometricLength B S hS X xbar F := by
-  have : IsLocallyNoetherian (chartScheme W) := isLocallyNoetherian_chartScheme B S hS X hLN W
+  have : AlgebraicGeometry.IsLocallyNoetherian (chartScheme W) := isLocallyNoetherian_chartScheme B S hS X hLN W
   have : (restrictToChart B S hS X.property F W).IsQuasicoherent :=
     isQuasicoherent_restrictToChart B S hS X F inferInstance W
   have : (restrictToChart B S hS X.property F W).IsFiniteType :=
@@ -324,7 +326,7 @@ nonzero (`AlgebraicGeometry.Space.exists_isGenericPoint_supp_restrictToChart_iff
 and a chart point above `x` exists. -/
 @[stacks 0EE4 "conditions (1), (2) and (3)"]
 theorem tfae_isGenericPoint_supp_restrictToChart_geometricLength
-    (hLN : HasEtaleLocalProperty B S hS X.obj (fun T : Scheme.{u} => IsLocallyNoetherian T))
+    (hLN : HasEtaleLocalProperty B S hS X.obj (fun T : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsLocallyNoetherian T))
     (F : Modules.{u, u} B S hS X.obj X.property) [IsCoherent B S hS X.obj X.property F]
     (x : points B S hS X.obj) :
     List.TFAE
@@ -361,7 +363,7 @@ support of the module under the map from the chart to `|X|`: this is Stacks 07TY
 hypothesis is Stacks 05VP, `AlgebraicGeometry.Space.isIso_chartStalkTensorComparison`. -/
 theorem supp_restrictToChart_eq_preimage_chartSchemeToPoints (F : Modules.{u, u} B S hS X.obj
     X.property)
-    [F.IsQuasicoherentOnSite] (W : SmallEtale B S hS X.obj) :
+    [(SheafOfModules.IsQuasicoherentOnSite F)] (W : SmallEtale B S hS X.obj) :
     SheafOfModules.supp (restrictToChart B S hS X.property F W) =
       chartSchemeToPoints B S hS X.obj W ⁻¹'
         supportOfSheaf B S hS X.obj ((SheafOfModules.toSheaf _).obj F) := by
@@ -451,7 +453,7 @@ at every chart point above `x`
 (`AlgebraicGeometry.Space.exists_isGenericPoint_supp_restrictToChart_iff_supportOfSheaf`). -/
 @[stacks 0EE4 "conditions (1) to (4), for a decent space"]
 theorem tfae_isGenericPoint_supportOfSheaf_of_isDecentSpace
-    (hLN : HasEtaleLocalProperty B S hS X.obj (fun T : Scheme.{u} => IsLocallyNoetherian T))
+    (hLN : HasEtaleLocalProperty B S hS X.obj (fun T : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsLocallyNoetherian T))
     (hdec : IsDecentSpace B S hS X.obj) (F : Modules.{u, u} B S hS X.obj X.property)
     [IsCoherent B S hS X.obj X.property F] (x : points B S hS X.obj) :
     List.TFAE
@@ -489,7 +491,7 @@ finite and nonzero**, on a decent, locally Noetherian algebraic space: (4) ⇒ (
 `AlgebraicGeometry.Space.tfae_isGenericPoint_supportOfSheaf_of_isDecentSpace`, with the component
 given in the subspace `Supp(F)`, at any geometric point above the generic point. -/
 theorem geometricLength_ne_top_and_pos_of_isGenericPoint_supportOfSheaf
-    (hLN : HasEtaleLocalProperty B S hS X.obj (fun T : Scheme.{u} => IsLocallyNoetherian T))
+    (hLN : HasEtaleLocalProperty B S hS X.obj (fun T : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsLocallyNoetherian T))
     (hdec : IsDecentSpace B S hS X.obj) (F : Modules.{u, u} B S hS X.obj X.property)
     [IsCoherent B S hS X.obj X.property F] {x : points B S hS X.obj}
     (hx : x ∈ supportOfSheaf B S hS X.obj ((SheafOfModules.toSheaf _).obj F))
@@ -509,3 +511,4 @@ end CoherentModule
 end AlgebraicGeometry.Space
 
 end
+end Stacks

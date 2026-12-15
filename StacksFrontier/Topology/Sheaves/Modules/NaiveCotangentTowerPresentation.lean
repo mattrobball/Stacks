@@ -89,7 +89,7 @@ kernel is not nilpotent.  Formal smoothness replaces it.
 
 open CategoryTheory CategoryTheory.Limits Opposite TopologicalSpace
 open Stacks.Sites.FreeAlgebra Stacks.Sites.Conormal
-open AlgebraicGeometry.SheafOfModules (stalkFunctor)
+open _root_.Stacks.AlgebraicGeometry.SheafOfModules (stalkFunctor)
 open Stacks.RelativeDifferentialStalk (algebraStalk)
 
 universe u
@@ -362,13 +362,13 @@ theorem quasiIso_towerFacComparison
   · refine (Functor.mapHomologicalComplex_obj_d _ _ _ _ _).trans
       ((congrArg (AlgebraicGeometry.SheafOfModules.stalkFunctor _ x).map
         (towerNaiveCotangentComplex_d_negOne_zero R A₁ B a₁ φ₁)).trans
-        (Functor.map_eqToHom_comp_comp_eqToHom _
+        (CategoryTheory.Functor.map_eqToHom_comp_comp_eqToHom _
           (towerNaiveCotangentComplex_X_negOne R A₁ B a₁ φ₁) _
           (towerNaiveCotangentComplex_X_zero R A₁ B a₁ φ₁)))
   · refine (Functor.mapHomologicalComplex_obj_d _ _ _ _ _).trans
       ((congrArg (AlgebraicGeometry.SheafOfModules.stalkFunctor _ x).map
         (towerNaiveCotangentComplex_d_negOne_zero R A₂ B a₂ φ₂)).trans
-        (Functor.map_eqToHom_comp_comp_eqToHom _
+        (CategoryTheory.Functor.map_eqToHom_comp_comp_eqToHom _
           (towerNaiveCotangentComplex_X_negOne R A₂ B a₂ φ₂) _
           (towerNaiveCotangentComplex_X_zero R A₂ B a₂ φ₂)))
   · refine (Functor.mapHomologicalComplex_map_f _ _ _ _).trans
@@ -377,7 +377,7 @@ theorem quasiIso_towerFacComparison
           (congrArg (fun t ↦ eqToHom (towerNaiveCotangentComplex_X_negOne R A₁ B a₁ φ₁) ≫
             t ≫ eqToHom (towerNaiveCotangentComplex_X_negOne R A₂ B a₂ φ₂).symm)
             (towerFacConormalMap_eq B A₁ A₂ φ₁ φ₂ ψ hψ)))).trans
-        (Functor.map_eqToHom_comp_comp_eqToHom _
+        (CategoryTheory.Functor.map_eqToHom_comp_comp_eqToHom _
           (towerNaiveCotangentComplex_X_negOne R A₁ B a₁ φ₁) _
           (towerNaiveCotangentComplex_X_negOne R A₂ B a₂ φ₂)))
   · refine (Functor.mapHomologicalComplex_map_f _ _ _ _).trans
@@ -386,7 +386,7 @@ theorem quasiIso_towerFacComparison
           (congrArg (fun t ↦ eqToHom (towerNaiveCotangentComplex_X_zero R A₁ B a₁ φ₁) ≫
             t ≫ eqToHom (towerNaiveCotangentComplex_X_zero R A₂ B a₂ φ₂).symm)
             (towerFacTensorMap_eq R B A₁ A₂ a₁ a₂ φ₁ φ₂ ψ hψ ha)))).trans
-        (Functor.map_eqToHom_comp_comp_eqToHom _
+        (CategoryTheory.Functor.map_eqToHom_comp_comp_eqToHom _
           (towerNaiveCotangentComplex_X_zero R A₁ B a₁ φ₁) _
           (towerNaiveCotangentComplex_X_zero R A₂ B a₂ φ₂)))
   · exact CochainComplex.eq_zero_of_d_eq_zero_of_addEquiv (u₁ := u₁) (u₀ := u₀) (v₁ := v₁)
@@ -405,7 +405,7 @@ end Fac
 /-- **The stalk of a free algebra sheaf is formally smooth over the stalk of the coefficients.**
 It is a polynomial algebra, `Stacks.Sites.FreeAlgebra.freeAlgebraSheafStalkRingEquiv` carrying it
 to `Rₓ[Eₓ]` compatibly with the coefficient inclusion. -/
-theorem formallySmooth_stalk_freeAlgebraSheaf (E : Functor (Opens T)ᵒᵖ (Type u)) (x : T) :
+theorem formallySmooth_stalk_freeAlgebraSheaf (E : CategoryTheory.Functor (Opens T)ᵒᵖ (Type u)) (x : T) :
     letI := algebraStalk (freeAlgebraSheafCoefficientMap (Opens.grothendieckTopology T) R E).hom x
     Algebra.FormallySmooth (ToType (TopCat.Presheaf.stalk R.obj x))
       (ToType (TopCat.Presheaf.stalk

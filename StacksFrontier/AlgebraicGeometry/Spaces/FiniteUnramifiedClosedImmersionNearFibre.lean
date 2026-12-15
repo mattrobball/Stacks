@@ -53,13 +53,13 @@ namespace AlgebraicGeometry.Space
 
 universe u
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : Stacks.AlgebraicGeometry.BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
 
-local notation "𝒯" => BigFppfOver.toScheme B S hS
+local notation "𝒯" => Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS
 
 /-- Two schemes over `X` and a pullback square over `X` give equal composites to the base `T`. -/
-private theorem comp_eq_comp_of_isPullback_of_comp_eq
-    {X : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} {T Y₁ Y₂ Z : BigFppfOver B S hS}
+private theorem _root_.Stacks.AlgebraicGeometry.Space.comp_eq_comp_of_isPullback_of_comp_eq
+    {X : (Stacks.AlgebraicGeometry.BigFppfOver B S hS)ᵒᵖ ⥤ Type u} {T Y₁ Y₂ Z : Stacks.AlgebraicGeometry.BigFppfOver B S hS}
     {f : X ⟶ yoneda.obj T} {g₁ : yoneda.obj Y₁ ⟶ X} {g₂ : yoneda.obj Y₂ ⟶ X}
     {a : Z ⟶ Y₁} {b : Z ⟶ Y₂} (sq : IsPullback (yoneda.map a) (yoneda.map b) g₁ g₂)
     {p₁ : Y₁ ⟶ T} {p₂ : Y₂ ⟶ T} (h₁ : g₁ ≫ f = yoneda.map p₁) (h₂ : g₂ ≫ f = yoneda.map p₂) :
@@ -68,8 +68,8 @@ private theorem comp_eq_comp_of_isPullback_of_comp_eq
 
 /-- A pair of maps to the legs of a pullback square over `X` that agree in `X` factors through the
 pullback. -/
-private theorem exists_comp_eq_of_isPullback
-    {X : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} {Y₁ Y₂ Z W : BigFppfOver B S hS}
+private theorem _root_.Stacks.AlgebraicGeometry.Space.exists_comp_eq_of_isPullback
+    {X : (Stacks.AlgebraicGeometry.BigFppfOver B S hS)ᵒᵖ ⥤ Type u} {Y₁ Y₂ Z W : Stacks.AlgebraicGeometry.BigFppfOver B S hS}
     {g₁ : yoneda.obj Y₁ ⟶ X} {g₂ : yoneda.obj Y₂ ⟶ X} {a : Z ⟶ Y₁} {b : Z ⟶ Y₂}
     (sq : IsPullback (yoneda.map a) (yoneda.map b) g₁ g₂) (u : W ⟶ Y₁) (v : W ⟶ Y₂)
     (w : yoneda.map u ≫ g₁ = yoneda.map v ≫ g₂) : ∃ e : W ⟶ Z, e ≫ a = u ∧ e ≫ b = v :=
@@ -82,9 +82,9 @@ private theorem exists_comp_eq_of_isPullback
 /-- **The comparison of fibre products over a separated base change.** For a separated morphism
 `f : X ⟶ T` from an algebraic space to a scheme and two schemes `Y₁`, `Y₂` over `X`, the morphism
 from a fibre product `Z = Y₁ ×_X Y₂` to `Y₁ ×_T Y₂` is a closed immersion of schemes. -/
-theorem isClosedImmersion_toScheme_lift_of_isSeparated
-    {X : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} {T Y₁ Y₂ Z : BigFppfOver B S hS}
-    (f : X ⟶ yoneda.obj T) (hf : IsSeparated B S hS f)
+theorem _root_.Stacks.AlgebraicGeometry.Space.isClosedImmersion_toScheme_lift_of_isSeparated
+    {X : (Stacks.AlgebraicGeometry.BigFppfOver B S hS)ᵒᵖ ⥤ Type u} {T Y₁ Y₂ Z : Stacks.AlgebraicGeometry.BigFppfOver B S hS}
+    (f : X ⟶ yoneda.obj T) (hf : Stacks.AlgebraicGeometry.Space.IsSeparated B S hS f)
     (g₁ : yoneda.obj Y₁ ⟶ X) (g₂ : yoneda.obj Y₂ ⟶ X) (a : Z ⟶ Y₁) (b : Z ⟶ Y₂)
     (sq : IsPullback (yoneda.map a) (yoneda.map b) g₁ g₂)
     (p₁ : Y₁ ⟶ T) (p₂ : Y₂ ⟶ T) (h₁ : g₁ ≫ f = yoneda.map p₁) (h₂ : g₂ ≫ f = yoneda.map p₂) :
@@ -92,7 +92,7 @@ theorem isClosedImmersion_toScheme_lift_of_isSeparated
       ((𝒯).map (pullback.lift a b (Yoneda.fullyFaithful.map_injective (by
         rw [Functor.map_comp, Functor.map_comp, ← h₁, ← h₂, ← Category.assoc, sq.w,
           Category.assoc]) : a ≫ p₁ = b ≫ p₂))) := by
-  have hab : a ≫ p₁ = b ≫ p₂ := comp_eq_comp_of_isPullback_of_comp_eq sq h₁ h₂
+  have hab : a ≫ p₁ = b ≫ p₂ := Stacks.AlgebraicGeometry.Space.comp_eq_comp_of_isPullback_of_comp_eq sq h₁ h₂
   -- the square of represented presheaves of `Y₁ ×_T Y₂`
   have hP : IsPullback (yoneda.map (pullback.fst p₁ p₂)) (yoneda.map (pullback.snd p₁ p₂))
       (g₁ ≫ f) (g₂ ≫ f) := by
@@ -135,35 +135,35 @@ space to a scheme and `π : P ⟶ X` an unramified morphism from a scheme with `
 Suppose that over `t ∈ T` every point of `P ×_X P` lies on the diagonal. Then there is an open
 neighbourhood `V` of `t` such that for every scheme `Y ⟶ X` landing over `V`, the base change
 `P ×_X Y ⟶ Y` is a closed immersion. -/
-theorem exists_isOpen_isClosedImmersion_of_isFinite_of_unramified
-    {X : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (hX : IsAlgebraicSpace B S hS X)
-    {T P : BigFppfOver B S hS} (f : X ⟶ yoneda.obj T) (hf : IsSeparated B S hS f)
+theorem _root_.Stacks.AlgebraicGeometry.Space.exists_isOpen_isClosedImmersion_of_isFinite_of_unramified
+    {X : (Stacks.AlgebraicGeometry.BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (hX : Stacks.AlgebraicGeometry.IsAlgebraicSpace B S hS X)
+    {T P : Stacks.AlgebraicGeometry.BigFppfOver B S hS} (f : X ⟶ yoneda.obj T) (hf : Stacks.AlgebraicGeometry.Space.IsSeparated B S hS f)
     (p : P ⟶ T) [_root_.AlgebraicGeometry.IsFinite ((𝒯).map p)]
     (π : yoneda.obj P ⟶ X) (hπ : π ≫ f = yoneda.map p)
-    (hun : (MorphismProperty.inverseImage @Unramified (𝒯)).presheaf π)
+    (hun : (MorphismProperty.inverseImage @Stacks.AlgebraicGeometry.Unramified (𝒯)).presheaf π)
     (t : (𝒯).obj T)
-    (hfib : ∀ {Q : BigFppfOver B S hS} (a b : Q ⟶ P) (δ : P ⟶ Q),
+    (hfib : ∀ {Q : Stacks.AlgebraicGeometry.BigFppfOver B S hS} (a b : Q ⟶ P) (δ : P ⟶ Q),
       IsPullback (yoneda.map a) (yoneda.map b) π π → δ ≫ a = 𝟙 P → δ ≫ b = 𝟙 P →
       ∀ q : (𝒯).obj Q, (𝒯).map (a ≫ p) q = t → q ∈ Set.range ((𝒯).map δ)) :
     ∃ V : ((𝒯).obj T).Opens, t ∈ V ∧
-      ∀ {Y Z : BigFppfOver B S hS} (g : yoneda.obj Y ⟶ X) (pY : Y ⟶ T),
+      ∀ {Y Z : Stacks.AlgebraicGeometry.BigFppfOver B S hS} (g : yoneda.obj Y ⟶ X) (pY : Y ⟶ T),
         g ≫ f = yoneda.map pY → ∀ (a : Z ⟶ P) (b : Z ⟶ Y),
         IsPullback (yoneda.map a) (yoneda.map b) π g →
         (∀ y, (𝒯).map pY y ∈ V) → AlgebraicGeometry.IsClosedImmersion ((𝒯).map b) := by
-  have hrep := relativelyRepresentable_of_isAlgebraicSpace (B := B) (S := S) (hS := hS) hX π
+  have hrep := Stacks.AlgebraicGeometry.Space.relativelyRepresentable_of_isAlgebraicSpace (B := B) (S := S) (hS := hS) hX π
   set Q := hrep.pullback π
   set a₀ : Q ⟶ P := hrep.fst' π
   set b₀ : Q ⟶ P := hrep.snd π
   have sq₀ : IsPullback (yoneda.map a₀) (yoneda.map b₀) π π := hrep.isPullback' π
-  obtain ⟨δ, hδa, hδb⟩ := exists_comp_eq_of_isPullback sq₀ (𝟙 P) (𝟙 P) rfl
+  obtain ⟨δ, hδa, hδb⟩ := Stacks.AlgebraicGeometry.Space.exists_comp_eq_of_isPullback sq₀ (𝟙 P) (𝟙 P) rfl
   -- the second projection is unramified, so the diagonal is an open immersion
-  have hb₀ : Unramified ((𝒯).map b₀) := hun.property π (yoneda.map a₀) b₀ sq₀
+  have hb₀ : Stacks.AlgebraicGeometry.Unramified ((𝒯).map b₀) := hun.property π (yoneda.map a₀) b₀ sq₀
   have hδ : _root_.AlgebraicGeometry.IsOpenImmersion ((𝒯).map δ) :=
-    Unramified.section_isOpenImmersion ((𝒯).map b₀) ((𝒯).map δ)
+    Stacks.AlgebraicGeometry.Unramified.section_isOpenImmersion ((𝒯).map b₀) ((𝒯).map δ)
       (by rw [← Functor.map_comp, hδb, CategoryTheory.Functor.map_id])
   -- `P ×_X P` is finite over `T`
-  have hab₀ : a₀ ≫ p = b₀ ≫ p := comp_eq_comp_of_isPullback_of_comp_eq sq₀ hπ hπ
-  have hc := isClosedImmersion_toScheme_lift_of_isSeparated f hf π π a₀ b₀ sq₀ p p hπ hπ
+  have hab₀ : a₀ ≫ p = b₀ ≫ p := Stacks.AlgebraicGeometry.Space.comp_eq_comp_of_isPullback_of_comp_eq sq₀ hπ hπ
+  have hc := Stacks.AlgebraicGeometry.Space.isClosedImmersion_toScheme_lift_of_isSeparated f hf π π a₀ b₀ sq₀ p p hπ hπ
   have hfst : _root_.AlgebraicGeometry.IsFinite ((𝒯).map (pullback.fst p p)) :=
     MorphismProperty.of_isPullback ((IsPullback.of_hasPullback p p).map (𝒯)).flip
       (inferInstance : _root_.AlgebraicGeometry.IsFinite ((𝒯).map p))
@@ -181,9 +181,9 @@ theorem exists_isOpen_isClosedImmersion_of_isFinite_of_unramified
     exact hq (hfib a₀ b₀ δ sq₀ hδa hδb q hqt)
   refine ⟨⟨Kᶜ, hK.isOpen_compl⟩, htK, ?_⟩
   intro Y Z g pY hg a b sq hV
-  have hap : a ≫ p = b ≫ pY := comp_eq_comp_of_isPullback_of_comp_eq sq hπ hg
+  have hap : a ≫ p = b ≫ pY := Stacks.AlgebraicGeometry.Space.comp_eq_comp_of_isPullback_of_comp_eq sq hπ hg
   -- properness: `Z` is closed in `P ×_T Y`, which is finite over `Y`
-  have hc' := isClosedImmersion_toScheme_lift_of_isSeparated f hf π g a b sq p pY hπ hg
+  have hc' := Stacks.AlgebraicGeometry.Space.isClosedImmersion_toScheme_lift_of_isSeparated f hf π g a b sq p pY hπ hg
   have hsnd : _root_.AlgebraicGeometry.IsFinite ((𝒯).map (pullback.snd p pY)) :=
     MorphismProperty.of_isPullback ((IsPullback.of_hasPullback p pY).map (𝒯))
       (inferInstance : _root_.AlgebraicGeometry.IsFinite ((𝒯).map p))
@@ -197,7 +197,7 @@ theorem exists_isOpen_isClosedImmersion_of_isFinite_of_unramified
     have hw : yoneda.map (u₁ ≫ a) ≫ π = yoneda.map (u₂ ≫ a) ≫ π := by
       rw [Functor.map_comp, Functor.map_comp, Category.assoc, Category.assoc, sq.w,
         ← Category.assoc, ← Category.assoc, ← Functor.map_comp, ← Functor.map_comp, hu]
-    obtain ⟨e, hea, heb⟩ := exists_comp_eq_of_isPullback sq₀ _ _ hw
+    obtain ⟨e, hea, heb⟩ := Stacks.AlgebraicGeometry.Space.exists_comp_eq_of_isPullback sq₀ _ _ hw
     have hrange : Set.range ((𝒯).map e) ⊆ Set.range ((𝒯).map δ) := by
       rintro _ ⟨w, rfl⟩
       by_contra hw'
@@ -225,11 +225,11 @@ theorem exists_isOpen_isClosedImmersion_of_isFinite_of_unramified
 an open of `T` such that every base change `P ×_X Y ⟶ Y` along a scheme `Y` over `V` is a closed
 immersion. Then for every morphism `ι : T' ⟶ T` of the site with image in `V`, the morphism
 `π' : P ×_T T' ⟶ X ×_T T'` induced by `π` is a closed immersion. -/
-theorem isClosedImmersion_of_isPullback_of_forall_mem
-    {X X' : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (hX' : IsAlgebraicSpace B S hS X')
-    {T T' P P' : BigFppfOver B S hS} (f : X ⟶ yoneda.obj T) (p : P ⟶ T)
+theorem _root_.Stacks.AlgebraicGeometry.Space.isClosedImmersion_of_isPullback_of_forall_mem
+    {X X' : (Stacks.AlgebraicGeometry.BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (hX' : Stacks.AlgebraicGeometry.IsAlgebraicSpace B S hS X')
+    {T T' P P' : Stacks.AlgebraicGeometry.BigFppfOver B S hS} (f : X ⟶ yoneda.obj T) (p : P ⟶ T)
     (π : yoneda.obj P ⟶ X) (hπ : π ≫ f = yoneda.map p) (V : ((𝒯).obj T).Opens)
-    (hV : ∀ {Y Z : BigFppfOver B S hS} (g : yoneda.obj Y ⟶ X) (pY : Y ⟶ T),
+    (hV : ∀ {Y Z : Stacks.AlgebraicGeometry.BigFppfOver B S hS} (g : yoneda.obj Y ⟶ X) (pY : Y ⟶ T),
         g ≫ f = yoneda.map pY → ∀ (a : Z ⟶ P) (b : Z ⟶ Y),
         IsPullback (yoneda.map a) (yoneda.map b) π g →
         (∀ y, (𝒯).map pY y ∈ V) → AlgebraicGeometry.IsClosedImmersion ((𝒯).map b))
@@ -238,12 +238,12 @@ theorem isClosedImmersion_of_isPullback_of_forall_mem
     (pP : P' ⟶ P) (p' : P' ⟶ T') (sqP : IsPullback pP p' p ι)
     (π' : yoneda.obj P' ⟶ X') (hπ'q : π' ≫ q = yoneda.map pP ≫ π)
     (hπ'f : π' ≫ f' = yoneda.map p') :
-    IsClosedImmersion B S hS π' := by
+    Stacks.AlgebraicGeometry.Space.IsClosedImmersion B S hS π' := by
   have htop : IsPullback (yoneda.map pP) π' π q := by
     refine IsPullback.of_bot ?_ hπ'q.symm sqX
     rw [hπ'f, hπ]
     exact sqP.map yoneda
-  refine ⟨relativelyRepresentable_of_isAlgebraicSpace (B := B) (S := S) (hS := hS) hX' π', ?_⟩
+  refine ⟨Stacks.AlgebraicGeometry.Space.relativelyRepresentable_of_isAlgebraicSpace (B := B) (S := S) (hS := hS) hX' π', ?_⟩
   intro Y Z g fst snd hsq
   have H := hsq.paste_horiz htop
   have hfst : yoneda.map (Yoneda.fullyFaithful.preimage fst ≫ pP) = fst ≫ yoneda.map pP := by

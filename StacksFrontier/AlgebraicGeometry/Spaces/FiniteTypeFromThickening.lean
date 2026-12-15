@@ -97,7 +97,7 @@ end Stacks.Thickenings
 
 namespace AlgebraicGeometry.Space
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : Stacks.AlgebraicGeometry.BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
 
 /-- A morphism to a representable presheaf on the big fppf site of `S` through which a
 finite-order thickening of the target factors, cartesianly, is locally of finite type.
@@ -106,13 +106,13 @@ Both charts of a square of étale charts of `a` are pulled back along the thicke
 results are étale over its source, and the square they form with the chart morphism is a
 cartesian morphism of thickenings whose base thickening is of finite order. The scheme-level
 Stacks 09ZW therefore carries local finite type from the upper row to the chart morphism. -/
-theorem isLocallyOfFiniteType_of_isPullback_of_isFiniteOrderThickening
-    {F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} {T b : BigFppfOver B S hS}
+theorem _root_.Stacks.AlgebraicGeometry.Space.isLocallyOfFiniteType_of_isPullback_of_isFiniteOrderThickening
+    {F : (Stacks.AlgebraicGeometry.BigFppfOver B S hS)ᵒᵖ ⥤ Type u} {T b : Stacks.AlgebraicGeometry.BigFppfOver B S hS}
     (a : F ⟶ yoneda.obj T) (m : b ⟶ T)
-    (hm : Stacks.Thickenings.IsFiniteOrderThickening ((BigFppfOver.toScheme B S hS).map m))
+    (hm : Stacks.Thickenings.IsFiniteOrderThickening ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).map m))
     (c : yoneda.obj b ⟶ F) (hcart : IsPullback c (𝟙 (yoneda.obj b)) a (yoneda.map m)) :
-    IsLocallyOfFiniteType B S hS a := by
-  have _ := preservesLimitsOfShape_walkingCospan_toScheme B S hS
+    Stacks.AlgebraicGeometry.Space.IsLocallyOfFiniteType B S hS a := by
+  have _ := Stacks.AlgebraicGeometry.Space.preservesLimitsOfShape_walkingCospan_toScheme B S hS
   intro U V α β w hα hβ hcomm
   obtain ⟨v, rfl⟩ := yoneda.map_surjective β
   -- The thickening pulled back along the chart of the source.
@@ -120,16 +120,16 @@ theorem isLocallyOfFiniteType_of_isPullback_of_isFiniteOrderThickening
   obtain ⟨p, rfl⟩ := yoneda.map_surjective fU
   have hsU : MorphismProperty.inverseImage
       (@AlgebraicGeometry.Etale.{u} : MorphismProperty Scheme.{u})
-      (BigFppfOver.toScheme B S hS) sU := hα.property c _ sU hpbU
-  have _ : Etale ((BigFppfOver.toScheme B S hS).map sU) := hsU
+      (Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS) sU := hα.property c _ sU hpbU
+  have _ : Etale ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).map sU) := hsU
   -- The thickening pulled back along the chart of the target.
   obtain ⟨V₀, sV, fV, hpbV⟩ := hβ.rep (yoneda.map m)
   obtain ⟨q, rfl⟩ := yoneda.map_surjective fV
   have hpbVsite : IsPullback q sV v m := hpbV.of_map_of_faithful yoneda
   have hqFO : Stacks.Thickenings.IsFiniteOrderThickening
-      ((BigFppfOver.toScheme B S hS).map q) :=
+      ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).map q) :=
     Stacks.Thickenings.isFiniteOrderThickening_of_isPullback
-      (IsPullback.map (BigFppfOver.toScheme B S hS) hpbVsite) hm
+      (IsPullback.map (Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS) hpbVsite) hm
   -- The morphism between the two pulled-back thickenings.
   have hca : c ≫ a = yoneda.map m := by simpa using hcart.w
   have hlift : (p ≫ w) ≫ v = sU ≫ m := by
@@ -151,16 +151,16 @@ theorem isLocallyOfFiniteType_of_isPullback_of_isFiniteOrderThickening
       exact hbig
     refine IsPullback.of_right hs ?_ hpbV.flip
     rw [← Functor.map_comp, ← Functor.map_comp, hk1]
-  have hsqsch := IsPullback.map (BigFppfOver.toScheme B S hS)
+  have hsqsch := IsPullback.map (Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS)
     (hsq.of_map_of_faithful yoneda : IsPullback k p q w)
   -- The upper row is étale over the source of the thickening, hence of finite type.
-  have hkLFT : LocallyOfFiniteType ((BigFppfOver.toScheme B S hS).map k) := by
-    have _ : LocallyOfFiniteType ((BigFppfOver.toScheme B S hS).map k ≫
-        (BigFppfOver.toScheme B S hS).map sV) := by
+  have hkLFT : LocallyOfFiniteType ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).map k) := by
+    have _ : LocallyOfFiniteType ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).map k ≫
+        (Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).map sV) := by
       rw [← Functor.map_comp, hk2]
       infer_instance
-    exact locallyOfFiniteType_of_comp ((BigFppfOver.toScheme B S hS).map k)
-      ((BigFppfOver.toScheme B S hS).map sV)
+    exact locallyOfFiniteType_of_comp ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).map k)
+      ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).map sV)
   exact (Stacks.Thickenings.locallyOfFiniteType_iff_of_isFiniteOrderThickening _ _ _ _ hqFO
     hsqsch.flip).mp hkLFT
 
@@ -171,20 +171,20 @@ Monomorphy makes the factorisation square cartesian, and a thickening of a Noeth
 scheme is of finite order, so
 `AlgebraicGeometry.Space.isLocallyOfFiniteType_of_isPullback_of_isFiniteOrderThickening`
 applies. -/
-theorem isLocallyOfFiniteType_of_mono_of_thickening_factors_of_isNoetherianRing
-    {F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} {T b : BigFppfOver B S hS}
+theorem _root_.Stacks.AlgebraicGeometry.Space.isLocallyOfFiniteType_of_mono_of_thickening_factors_of_isNoetherianRing
+    {F : (Stacks.AlgebraicGeometry.BigFppfOver B S hS)ᵒᵖ ⥤ Type u} {T b : Stacks.AlgebraicGeometry.BigFppfOver B S hS}
     (a : F ⟶ yoneda.obj T) (hmono : Mono a)
-    (hTaff : IsAffine ((BigFppfOver.toScheme B S hS).obj T))
-    (hTN : IsNoetherianRing Γ((BigFppfOver.toScheme B S hS).obj T, ⊤))
+    (hTaff : IsAffine ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj T))
+    (hTN : IsNoetherianRing Γ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj T, ⊤))
     (m : b ⟶ T)
-    (hm : Stacks.Thickenings.IsThickening ((BigFppfOver.toScheme B S hS).map m))
+    (hm : Stacks.Thickenings.IsThickening ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).map m))
     (c : yoneda.obj b ⟶ F) (hc : c ≫ a = yoneda.map m) :
-    IsLocallyOfFiniteType B S hS a := by
+    Stacks.AlgebraicGeometry.Space.IsLocallyOfFiniteType B S hS a := by
   have _ : Mono a := hmono
-  have _ : IsAffine ((BigFppfOver.toScheme B S hS).obj T) := hTaff
-  exact isLocallyOfFiniteType_of_isPullback_of_isFiniteOrderThickening B S hS a m
+  have _ : IsAffine ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj T) := hTaff
+  exact Stacks.AlgebraicGeometry.Space.isLocallyOfFiniteType_of_isPullback_of_isFiniteOrderThickening B S hS a m
     (Stacks.Thickenings.isFiniteOrderThickening_of_isThickening_of_isNoetherianRing hm hTN) c
-    (isPullback_id_of_comp_mono c a hc).flip
+    (Stacks.CategoryTheory.Limits.isPullback_id_of_comp_mono c a hc).flip
 
 end AlgebraicGeometry.Space
 

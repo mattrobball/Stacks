@@ -20,16 +20,17 @@ the quadruple the boundary map produces
 * [Stacks Project, Tag 06L5](https://stacks.math.columbia.edu/tag/06L5)
 -/
 
+namespace Stacks
 @[expose] public section
 
 namespace Deformation
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 /-! ### The conjugation relations at the re-based square-zero extension -/
 
 section CrossConj
-open CategoryTheory.Functor
+open _root_.CategoryTheory.Functor
 universe u v w u₁ v₁ u₂ v₂ u₃ v₃
 
 variable {Λ : Type u} {k : Type w} [CommRing Λ] [Field k] [Algebra Λ k]
@@ -104,7 +105,7 @@ the chosen inclusion of `g(z₀)` is strongly cocartesian, so it is enough that 
 precomposition with it: there both become the image under `g` of the chosen inclusion of `z₀`,
 the left-hand side by the comparison square of `Hε` and the defining property of `c'`. -/
 public theorem map_cross_comp_boundaryCompareSnd (f : H ⥤ F) (g : G ⥤ F)
-    {w₀ : TwoFibreProductOver (f ⋙ pF) (g ⋙ pF) pF f g}
+    {w₀ : CategoryTheory.TwoFibreProductOver (f ⋙ pF) (g ⋙ pF) pF f g}
     (QG : ChosenPushforwardsAt (g ⋙ pF) w₀.y)
     (PF : ChosenPushforwardsAt pF (f.obj w₀.x)) (PF' : ChosenPushforwardsAt pF (g.obj w₀.y))
     (hcofF : IsCofiberedInGroupoids pF) (M : FGModuleCat.{max v w} k)
@@ -217,7 +218,7 @@ The transport of the comparison is `Deformation.map_cross_comp_boundaryCompareSn
 `Deformation.map_cross_comp_boundaryCompareFst` for the second leg, and the transport of the
 conjugation is then `Deformation.conj_of_map`. -/
 public theorem transportAut_comp_boundaryCompareSnd (f : H ⥤ F) (g : G ⥤ F)
-    {w₀ : TwoFibreProductOver (f ⋙ pF) (g ⋙ pF) pF f g}
+    {w₀ : CategoryTheory.TwoFibreProductOver (f ⋙ pF) (g ⋙ pF) pF f g}
     (QG : ChosenPushforwardsAt (g ⋙ pF) w₀.y)
     (PF : ChosenPushforwardsAt pF (f.obj w₀.x)) (PF' : ChosenPushforwardsAt pF (g.obj w₀.y))
     (hcofF : IsCofiberedInGroupoids pF) (M : FGModuleCat.{max v w} k)
@@ -264,7 +265,7 @@ end CrossConj
 /-! ### The vanishing of the class of the quadruple the boundary map produces -/
 
 section BoundaryZero
-open CategoryTheory.Functor
+open _root_.CategoryTheory.Functor
 universe u v w u₁ v₁ u₂ v₂ u₃ v₃
 
 variable {Λ : Type u} {k : Type w} [CommRing Λ] [Field k] [Algebra Λ k]
@@ -296,9 +297,9 @@ public theorem tangentClassAt_boundaryObject_eq_zero_iff
     (hH : IsDeformationCategory.{u, v, w} (f ⋙ pF))
     (hG : IsDeformationCategory.{u, v, w} (g ⋙ pF))
     (hF : IsDeformationCategory.{u, v, w} pF)
-    {w₀ : TwoFibreProductOver (f ⋙ pF) (g ⋙ pF) pF f g}
+    {w₀ : CategoryTheory.TwoFibreProductOver (f ⋙ pF) (g ⋙ pF) pF f g}
     (PW : ChosenPushforwardsAt
-      (TwoFibreProductOver.structureFunctor (f ⋙ pF) (g ⋙ pF) pF f g) w₀)
+      (CategoryTheory.TwoFibreProductOver.structureFunctor (f ⋙ pF) (g ⋙ pF) pF f g) w₀)
     (QH : ChosenPushforwardsAt (f ⋙ pF) w₀.x) (QG : ChosenPushforwardsAt (g ⋙ pF) w₀.y)
     (PF : ChosenPushforwardsAt pF (f.obj w₀.x)) (M : FGModuleCat.{max v w} k)
     (α : Aut (PF.obj (squareZeroCrossUnder.{u, v, w} ((f ⋙ pF).obj w₀.x) M))) :
@@ -399,7 +400,7 @@ public theorem tangentClassAt_boundaryObject_eq_zero_iff
   refine Iff.trans hiso ?_
   constructor
   · rintro ⟨e⟩
-    have hlift : (TwoFibreProductOver.structureFunctor (f ⋙ pF) (g ⋙ pF) pF f g).IsHomLift
+    have hlift : (CategoryTheory.TwoFibreProductOver.structureFunctor (f ⋙ pF) (g ⋙ pF) pF f g).IsHomLift
         (𝟙 ((squareZeroExtensionArtinian.{u, w, max v w} Λ k).obj M)) e.hom.val := e.hom.property
     obtain ⟨eA, eB, hvA, hvB, hw0⟩ :
         ∃ (eA : (QH.obj (squareZeroCrossUnder.{u, v, w} ((f ⋙ pF).obj w₀.x) M)).val ≅
@@ -416,12 +417,12 @@ public theorem tangentClassAt_boundaryObject_eq_zero_iff
                     (boundaryCompareSnd.{u, v, w} f g (w₀.hy.trans w₀.hx.symm)
                       (isHomLift_fibreProduct_iso_hom.{u, v, w} pF f g w₀) QG PF
                       hF.predeformation.cofibered M).hom) ≫ g.map eB.hom :=
-      ⟨(TwoFibreProductOver.fst (f ⋙ pF) (g ⋙ pF) pF f g).mapIso
+      ⟨(CategoryTheory.TwoFibreProductOver.fst (f ⋙ pF) (g ⋙ pF) pF f g).mapIso
           (Functor.Fiber.fiberInclusion.mapIso e),
-        (TwoFibreProductOver.snd (f ⋙ pF) (g ⋙ pF) pF f g).mapIso
+        (CategoryTheory.TwoFibreProductOver.snd (f ⋙ pF) (g ⋙ pF) pF f g).mapIso
           (Functor.Fiber.fiberInclusion.mapIso e),
-        TwoFibreProductOver.isHomLift_a e.hom.val _ hlift,
-        TwoFibreProductOver.isHomLift_b e.hom.val _ hlift, e.hom.val.w⟩
+        CategoryTheory.TwoFibreProductOver.isHomLift_a e.hom.val _ hlift,
+        CategoryTheory.TwoFibreProductOver.isHomLift_b e.hom.val _ hlift, e.hom.val.w⟩
     have hβv : (f ⋙ pF).IsHomLift
         (𝟙 ((squareZeroExtensionArtinian.{u, w, max v w} Λ k).obj M))
         (eA.hom ≫
@@ -467,16 +468,17 @@ public theorem tangentClassAt_boundaryObject_eq_zero_iff
       have h2 := isHomLift_crossCompareSnd.{u, v, w} f g PW M QG hG.predeformation.cofibered
       exact @IsHomLift.comp_of_lift_id _ _ _ _ (g ⋙ pF) _ _ _ _ _ _ h1 h2
     refine ⟨fiberIsoOfVertical _ _
-      (TwoFibreProductOver.isoMkVertical
+      (CategoryTheory.TwoFibreProductOver.isoMkVertical
         (Functor.Fiber.fiberInclusion.mapIso β.asIso ≪≫
           crossCompareFst.{u, v, w} f g PW M QH hH.predeformation.cofibered)
         (Functor.Fiber.fiberInclusion.mapIso γ.asIso ≪≫
           crossCompareSnd.{u, v, w} f g PW M QG hG.predeformation.cofibered)
         hβv hγv ((hsqiff β.asIso.hom.val γ.asIso.hom.val _ _ rfl rfl).mpr hsq))
-      (TwoFibreProductOver.structureFunctor_isHomLift _ _ hβv)⟩
+      (CategoryTheory.TwoFibreProductOver.structureFunctor_isHomLift _ _ hβv)⟩
 
 end BoundaryZero
 
 end Deformation
 
 end
+end Stacks

@@ -146,7 +146,7 @@ noncomputable def filteredHomMap
   let eN := filteredHomComplexFiltrationStepIso A K N
   refine FilteredObject.homMk (Stacks.Cohomology.Locality.precompCM f.hom)
     (fun i => (eN i.unop).hom ≫
-      Stacks.Cohomology.Locality.precompCM ((FilteredObject.quot (op (-i.unop + 1))).map f) ≫
+      Stacks.Cohomology.Locality.precompCM ((CategoryTheory.FilteredObject.quot (op (-i.unop + 1))).map f) ≫
         (eM i.unop).inv) ?_
   intro i
   have hM := (filteredHomComplexData A K M).stepIso_hom_comp i.unop
@@ -160,7 +160,7 @@ noncomputable def filteredHomMap
   dsimp only [filteredHomFilteredComplex]
   simp only [Category.assoc, Iso.inv_hom_id_assoc]
   dsimp only [filteredHomComplexQuotientPrecomp]
-  rw [precompCM_comp, precompCM_comp, FilteredObject.quotπ_map]
+  rw [precompCM_comp, precompCM_comp, CategoryTheory.FilteredObject.quotπ_map]
 
 end
 
@@ -238,9 +238,9 @@ noncomputable def extSpectralSequence
     Σ E : CohomologicalSpectralSequence AddCommGrpCat.{w} 1,
       ∀ p q : ℤ,
         (E.page 1).X (p, q) ≅ AddCommGrpCat.of
-          (DerivedCategory.Ext
+          (CategoryTheory.DerivedCategory.Ext
             (DerivedCategory.Q.obj
-              ((FilteredObject.gr (C := (CochainComplex A ℤ)) (-p)).obj M))
+              ((CategoryTheory.FilteredObject.gr (C := (CochainComplex A ℤ)) (-p)).obj M))
             K (p + q)) := by
   let e := ShrinkHoms.equivalence.{w} A
   let eC := e.mapHomologicalComplex (ComplexShape.up ℤ)
@@ -265,24 +265,24 @@ noncomputable def extSpectralSequence
     change (ShrinkHoms.functor A).Additive
     infer_instance
   letI := eC.isEquivalence_functor
-  let eGr : ((FilteredObject.gr (-p)).obj M') ≅
-      eC.functor.obj ((FilteredObject.gr (-p)).obj M) :=
+  let eGr : ((CategoryTheory.FilteredObject.gr (-p)).obj M') ≅
+      eC.functor.obj ((CategoryTheory.FilteredObject.gr (-p)).obj M) :=
     (PreservesCokernel.iso eC.functor
-      (M.filtration.step (FilteredObject.succHom (-p)))).symm
+      ((CategoryTheory.Filtration.step M.filtration (CategoryTheory.FilteredObject.succHom (-p))))).symm
   let ext := filteredHomComplexHomologyAddEquivExt (ShrinkHoms A) K'
-    (FilteredObject.ofTop (((FilteredObject.gr (-p)).obj M'))) (p + q)
+    (CategoryTheory.FilteredObject.ofTop (((CategoryTheory.FilteredObject.gr (-p)).obj M'))) (p + q)
   let G := e.functor.mapDerivedCategory
   letI : G.IsEquivalence := mapDerivedCategory_isEquivalence e.functor
-  let xIso : G.obj (DerivedCategory.Q.obj ((FilteredObject.gr (-p)).obj M)) ≅
-      DerivedCategory.Q.obj ((FilteredObject.gr (-p)).obj M') :=
+  let xIso : G.obj (DerivedCategory.Q.obj ((CategoryTheory.FilteredObject.gr (-p)).obj M)) ≅
+      DerivedCategory.Q.obj ((CategoryTheory.FilteredObject.gr (-p)).obj M') :=
     e.functor.mapDerivedCategoryFactors.app _ ≪≫ DerivedCategory.Q.mapIso eGr.symm
   let kIso : G.obj K ≅ K' :=
     G.mapIso (DerivedCategory.Q.objObjPreimageIso K).symm ≪≫
       e.functor.mapDerivedCategoryFactors.app (DerivedCategory.Q.objPreimage K)
-  let bridge : DerivedCategory.Ext (DerivedCategory.Q.obj
-        ((FilteredObject.gr (-p)).obj M')) K' (p + q) ≃+
-      DerivedCategory.Ext (DerivedCategory.Q.obj
-        ((FilteredObject.gr (-p)).obj M)) K (p + q) :=
+  let bridge : CategoryTheory.DerivedCategory.Ext (DerivedCategory.Q.obj
+        ((CategoryTheory.FilteredObject.gr (-p)).obj M')) K' (p + q) ≃+
+      CategoryTheory.DerivedCategory.Ext (DerivedCategory.Q.obj
+        ((CategoryTheory.FilteredObject.gr (-p)).obj M)) K (p + q) :=
     ((shiftedHomMapAddEquiv G _ _ (p + q)).trans
       (shiftedHomIsoAddEquiv xIso kIso (p + q))).symm
   exact e₁ ≪≫ egr ≪≫ (ext.trans bridge).toAddCommGrpIso
@@ -341,7 +341,7 @@ theorem extSpectralSequence_map_isIso_hom_of_isIso_firstPage
     (K : DerivedCategory A) {M N : CochainComplex.Filtered A} (f : M ⟶ N)
     (h : IsIso ((extSpectralSequence_map K f).hom 1)) (r : ℤ) (hr : 1 ≤ r) :
     IsIso ((extSpectralSequence_map K f).hom r hr) :=
-  SpectralSequence.isIso_hom_of_GE (extSpectralSequence_map K f) 1 r hr h
+  CategoryTheory.SpectralSequence.isIso_hom_of_GE (extSpectralSequence_map K f) 1 r hr h
 
 /-- A first-page comparison isomorphism gives an isomorphism of the entire spectral sequence,
 including its differentials and page-turning isomorphisms. -/

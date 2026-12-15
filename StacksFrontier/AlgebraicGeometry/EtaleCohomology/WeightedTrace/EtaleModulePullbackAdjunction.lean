@@ -39,11 +39,13 @@ sheaves of `Λ`-modules as the `Λ`-linear lift of the abelian inverse image, th
 * [Stacks Project, Tag 0GKH](https://stacks.math.columbia.edu/tag/0GKH)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 namespace AlgebraicGeometry.SmallEtale
+open scoped _root_.AlgebraicGeometry
 
 universe u v r
 
@@ -91,7 +93,7 @@ end Pullback
 
 section EtaleAdjunction
 
-variable (B : BigEtaleSite.{u}) (X : Scheme.{u}) (hX : B.Contains X) (U : SmallEtale B X hX)
+variable (B : BigEtaleSite.{u}) (X : AlgebraicGeometry.Scheme.{u}) (hX : B.Contains X) (U : SmallEtale B X hX)
   (Λ : Type u) [Ring Λ]
 
 /-- **The adjunction `j_! ⊣ j^{-1}` for an étale `j`, with coefficients in a ring `Λ`.** It is
@@ -167,3 +169,4 @@ end EtaleAdjunction
 end AlgebraicGeometry.SmallEtale
 
 end
+end Stacks

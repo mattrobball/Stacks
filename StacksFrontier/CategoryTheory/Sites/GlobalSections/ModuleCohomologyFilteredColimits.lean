@@ -69,9 +69,10 @@ Stacks 03FD is not available there.
 * [Stacks Project, Tag 071H](https://stacks.math.columbia.edu/tag/071H)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 open Stacks.Cohomology.SiteModules
 
 namespace ModuleSheafCohomology
@@ -178,3 +179,4 @@ theorem isIso_colimit_post_globalModuleCohomology (p : ℕ) {I : Type w'}
 end ModuleSheafCohomology
 
 end
+end Stacks

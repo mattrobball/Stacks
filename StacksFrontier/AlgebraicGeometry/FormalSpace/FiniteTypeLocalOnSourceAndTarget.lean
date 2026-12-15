@@ -94,15 +94,17 @@ follows from `IsRepresentableEtale.comp`, `isRepresentableEtale_pullback_snd` an
 * [Stacks Project, Tag 0ANL](https://stacks.math.columbia.edu/tag/0ANL)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 namespace AlgebraicGeometry.FormalSpace
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **Stacks 0ANL, condition (2).** There is a commutative square whose source column is a
 surjective representable étale map from a formal algebraic space, whose target column is a
@@ -129,7 +131,7 @@ source whose members are locally of finite type over that member. -/
 abbrev IsLocallyOfFiniteTypeAfterTargetCover {X Y : FppfSheaf B S hS} (f : X ⟶ Y) : Prop :=
   ∃ (J : Type (u + 1)) (V : J → FppfSheaf B S hS) (v : ∀ j, V j ⟶ Y),
     IsAffineEtaleCover B S hS V v ∧
-      ∀ j, ∃ (I : Type (u + 1)) (U : I → FppfSheaf B S hS) (w : ∀ i, U i ⟶ pullback (v j) f),
+      ∀ j, ∃ (I : Type (u + 1)) (U : I → FppfSheaf B S hS) (w : ∀ i, U i ⟶ Limits.pullback (v j) f),
         IsAffineEtaleCover B S hS U w ∧
           ∀ i, IsLocallyOfFiniteType B S hS (w i ≫ pullback.fst (v j) f)
 
@@ -185,7 +187,7 @@ space; the library proves it, and the form of this implication without it is
 theorem isLocallyOfFiniteTypeAfterTargetCover_of_onEverySquare {X Y : FppfSheaf B S hS}
     (f : X ⟶ Y) (hY : IsFormalAlgebraicSpace B S hS Y)
     (h0AJ3 : ∀ (V : FppfSheaf B S hS) (v : V ⟶ Y), IsAffineFormalAlgebraicSpace B S hS V →
-      IsRepresentableEtale B S hS v → IsFormalAlgebraicSpace B S hS (pullback v f))
+      IsRepresentableEtale B S hS v → IsFormalAlgebraicSpace B S hS (Limits.pullback v f))
     (hf : IsLocallyOfFiniteTypeOnEverySquare B S hS f) :
     IsLocallyOfFiniteTypeAfterTargetCover B S hS f := by
   obtain ⟨-, J, V, v, hVaffine, hVetale, hVsurj⟩ := hY
@@ -215,7 +217,7 @@ theorem isLocallyOfFiniteTypeOnFactoredAtlas_of_afterTargetCover {X Y : FppfShea
     (f : X ⟶ Y)
     (h0AIM : ∀ (J : Type (u + 1)) (V : J → FppfSheaf B S hS) (v : ∀ j, V j ⟶ Y),
       IsAffineEtaleCover B S hS V v → ∀ (I : J → Type (u + 1))
-        (U : ∀ j, I j → FppfSheaf B S hS) (w : ∀ j i, U j i ⟶ pullback (v j) f),
+        (U : ∀ j, I j → FppfSheaf B S hS) (w : ∀ j i, U j i ⟶ Limits.pullback (v j) f),
         (∀ j, IsAffineEtaleCover B S hS (U j) (w j)) →
         IsAffineEtaleCover B S hS (fun ji : Σ j, I j ↦ U ji.1 ji.2)
           (fun ji ↦ w ji.1 ji.2 ≫ pullback.snd (v ji.1) f))
@@ -232,3 +234,4 @@ theorem isLocallyOfFiniteTypeOnFactoredAtlas_of_afterTargetCover {X Y : FppfShea
 end AlgebraicGeometry.FormalSpace
 
 end
+end Stacks

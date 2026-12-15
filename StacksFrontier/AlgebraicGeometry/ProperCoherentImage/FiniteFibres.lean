@@ -69,10 +69,11 @@ syntactically any of `IsProper ∧ IsAffineHom`, `IsProper ∧ LocallyQuasiFinit
 * [Stacks Project, Tag 01XZ](https://stacks.math.columbia.edu/tag/01XZ)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
-open AlgebraicGeometry
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
+open _root_.AlgebraicGeometry
 
 universe u
 
@@ -86,7 +87,7 @@ variable {X S : Scheme.{u}}
 quasi-coherent: the source is locally Noetherian, and there coherence is quasi-coherence
 together with finite type ([Stacks, Tag 01XZ]). -/
 theorem isQuasicoherent_of_isCoherent_of_isProper (f : X ⟶ S) [IsLocallyNoetherian S]
-    [IsProper f] (F : X.Modules) (hF : F.IsCoherent) : F.IsQuasicoherent :=
+    [IsProper f] (F : X.Modules) (hF : (Root.SheafOfModules.IsCoherent F)) : F.IsQuasicoherent :=
   have : IsLocallyNoetherian X := LocallyOfFiniteType.isLocallyNoetherian f
   ((Stacks.AlgebraicGeometry.CoherentOfFiniteType.isCoherent_iff_isQuasicoherent_and_isFiniteType
     F).mp hF).1
@@ -96,8 +97,8 @@ theorem isQuasicoherent_of_isCoherent_of_isProper (f : X ⟶ S) [IsLocallyNoethe
 quasi-coherence hypothesis discharged by `isQuasicoherent_of_isCoherent_of_isProper`, a finite
 morphism being proper. It is the common core of the three cases below. -/
 theorem isCoherent_higherDirectImage_of_isFinite (f : X ⟶ S) [IsLocallyNoetherian S] [IsFinite f]
-    (F : X.Modules) (hF : F.IsCoherent) (i : ℤ) :
-    (((Scheme.Modules.pushforward f).rightDerivedPlus i).obj F).IsCoherent :=
+    (F : X.Modules) (hF : (Root.SheafOfModules.IsCoherent F)) (i : ℤ) :
+    (Root.SheafOfModules.IsCoherent (((CategoryTheory.Functor.rightDerivedPlus (Scheme.Modules.pushforward f) i)).obj F)) :=
   have : IsProper f := inferInstance
   have : F.IsQuasicoherent := isQuasicoherent_of_isCoherent_of_isProper f F hF
   Stacks.AlgebraicGeometry.PushforwardCoherent.isCoherent_higherDirectImage_of_isFinite f F hF i
@@ -108,8 +109,8 @@ is universally closed and affine, hence integral by [Stacks, Tag 01WM]
 finite type, so it is finite by [Stacks, Tag 01WG]
 (`AlgebraicGeometry.IsFinite.iff_isIntegralHom_and_locallyOfFiniteType`). -/
 theorem isCoherent_higherDirectImage_of_isProper_of_isAffineHom (f : X ⟶ S)
-    [IsLocallyNoetherian S] [IsProper f] [IsAffineHom f] (F : X.Modules) (hF : F.IsCoherent)
-    (i : ℤ) : (((Scheme.Modules.pushforward f).rightDerivedPlus i).obj F).IsCoherent :=
+    [IsLocallyNoetherian S] [IsProper f] [IsAffineHom f] (F : X.Modules) (hF : (Root.SheafOfModules.IsCoherent F))
+    (i : ℤ) : (Root.SheafOfModules.IsCoherent (((CategoryTheory.Functor.rightDerivedPlus (Scheme.Modules.pushforward f) i)).obj F)) :=
   have : IsIntegralHom f := IsIntegralHom.iff_universallyClosed_and_isAffineHom.mpr
     ⟨inferInstance, inferInstance⟩
   have : IsFinite f := (IsFinite.iff_isIntegralHom_and_locallyOfFiniteType f).mpr
@@ -121,8 +122,8 @@ by Zariski's main theorem, [Stacks, Tag 02LS]
 (`AlgebraicGeometry.IsFinite.of_isProper_of_locallyQuasiFinite`). -/
 theorem isCoherent_higherDirectImage_of_isProper_of_locallyQuasiFinite (f : X ⟶ S)
     [IsLocallyNoetherian S] [IsProper f] [LocallyQuasiFinite f] (F : X.Modules)
-    (hF : F.IsCoherent) (i : ℤ) :
-    (((Scheme.Modules.pushforward f).rightDerivedPlus i).obj F).IsCoherent :=
+    (hF : (Root.SheafOfModules.IsCoherent F)) (i : ℤ) :
+    (Root.SheafOfModules.IsCoherent (((CategoryTheory.Functor.rightDerivedPlus (Scheme.Modules.pushforward f) i)).obj F)) :=
   have : IsFinite f := IsFinite.of_isProper_of_locallyQuasiFinite f
   isCoherent_higherDirectImage_of_isFinite f F hF i
 
@@ -130,8 +131,8 @@ theorem isCoherent_higherDirectImage_of_isProper_of_locallyQuasiFinite (f : X �
 immersion by [Stacks, Tag 04XV] (`AlgebraicGeometry.IsClosedImmersion.iff_isProper_and_mono`),
 and a closed immersion is finite. -/
 theorem isCoherent_higherDirectImage_of_isProper_of_mono (f : X ⟶ S) [IsLocallyNoetherian S]
-    [IsProper f] [Mono f] (F : X.Modules) (hF : F.IsCoherent) (i : ℤ) :
-    (((Scheme.Modules.pushforward f).rightDerivedPlus i).obj F).IsCoherent :=
+    [IsProper f] [Mono f] (F : X.Modules) (hF : (Root.SheafOfModules.IsCoherent F)) (i : ℤ) :
+    (Root.SheafOfModules.IsCoherent (((CategoryTheory.Functor.rightDerivedPlus (Scheme.Modules.pushforward f) i)).obj F)) :=
   have : IsClosedImmersion f := (IsClosedImmersion.iff_isProper_and_mono f).mpr
     ⟨inferInstance, inferInstance⟩
   have : IsFinite f := inferInstance
@@ -141,11 +142,12 @@ theorem isCoherent_higherDirectImage_of_isProper_of_mono (f : X ⟶ S) [IsLocall
 Coherence of `f_* F` is coherence of the degree-zero higher direct image, transported along
 `AlgebraicGeometry.CoherentAbelian.isCoherent_higherDirectImage_zero_iff`. -/
 theorem isCoherent_pushforward_of_isProper_of_isAffineHom (f : X ⟶ S) [IsLocallyNoetherian S]
-    [IsProper f] [IsAffineHom f] (F : X.Modules) (hF : F.IsCoherent) :
-    ((Scheme.Modules.pushforward f).obj F).IsCoherent :=
+    [IsProper f] [IsAffineHom f] (F : X.Modules) (hF : (Root.SheafOfModules.IsCoherent F)) :
+    (Root.SheafOfModules.IsCoherent ((Scheme.Modules.pushforward f).obj F)) :=
   (CoherentAbelian.isCoherent_higherDirectImage_zero_iff f F).mp
     (isCoherent_higherDirectImage_of_isProper_of_isAffineHom f F hF 0)
 
 end AlgebraicGeometry.ProperCoherentImage
 
 end
+end Stacks

@@ -55,13 +55,15 @@ needed.
 * [Stacks Project, Tag 02X2](https://stacks.math.columbia.edu/tag/02X2)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- **The slice fibre of an algebraic space is an algebraic space over the slice base.** For a
 scheme `V` of the big fppf site of `S` and a morphism `q : P ⟶ h_V` out of an algebraic space `P`
@@ -70,14 +72,14 @@ over `S`, the fibre of `q` over the tautological section of `h_V`, read on the b
 
 This is the value on an object of the quasi-inverse of the equivalence of **Stacks 04SG**. -/
 theorem isAlgebraicSpace_iteratedSliceFiber
-    (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S) (V : BigFppfOver B S hS)
+    (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S) (V : BigFppfOver B S hS)
     {P : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (q : P ⟶ yoneda.obj V)
     (hP : IsAlgebraicSpace B S hS P) :
     IsAlgebraicSpace B V.left.obj V.left.property
-      ((Over.iteratedSliceBackward V).op ⋙ OverShriek.fiber (𝟙 (yoneda.obj V)) q) := by
-  let R := OverShriek.relocalizeRestrict V.hom
+      ((Over.iteratedSliceBackward V).op ⋙ CategoryTheory.OverShriek.fiber (𝟙 (yoneda.obj V)) q) := by
+  let R := CategoryTheory.OverShriek.relocalizeRestrict V.hom
   let T : BigFppfOver B V.left.obj V.left.property := Over.mk (𝟙 _)
-  let F := (Over.iteratedSliceBackward V).op ⋙ OverShriek.fiber (𝟙 (yoneda.obj V)) q
+  let F := (Over.iteratedSliceBackward V).op ⋙ CategoryTheory.OverShriek.fiber (𝟙 (yoneda.obj V)) q
   let a : yoneda.obj T ⟶ R.obj (yoneda.obj V) :=
     { app := fun W => ↾fun _ => Over.homMk W.unop.hom
       naturality := by
@@ -119,3 +121,4 @@ theorem isAlgebraicSpace_iteratedSliceFiber
 end AlgebraicGeometry
 
 end
+end Stacks

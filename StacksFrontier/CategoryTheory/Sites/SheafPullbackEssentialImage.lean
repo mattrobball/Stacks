@@ -54,6 +54,7 @@ description of equality in a filtered colimit, and sheafification is locally bij
 * [Stacks Project, Tag 099Y](https://stacks.math.columbia.edu/tag/099Y)
 -/
 
+namespace Stacks
 @[expose] public section
 
 open CategoryTheory Limits Opposite
@@ -61,6 +62,7 @@ open CategoryTheory Limits Opposite
 universe w v₁ v₂ u₁ u₂
 
 namespace CategoryTheory.Presheaf
+open scoped _root_.CategoryTheory.Presheaf
 
 variable {C : Type u₁} [Category.{v₁} C] {D : Type u₂} [Category.{v₂} D] (u : C ⥤ D)
   (K : GrothendieckTopology D)
@@ -396,3 +398,4 @@ end Local
 end CategoryTheory.Presheaf
 
 end
+end Stacks

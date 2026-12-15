@@ -60,14 +60,16 @@ forward implication of Descent, Proposition 03DX (2), read through the compariso
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 open Stacks.SheafOfModules.Tensor (ringSheaf)
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S) (Y : AlgebraicSpaces B S hS)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S) (Y : AlgebraicSpaces B S hS)
 
 /-- The small étale site of `Y` with its morphisms raised to the universe `u + 1`. -/
 abbrev SmallEtaleLifted := ULiftHom.{u + 1} (SmallEtale B S hS Y.obj)
@@ -100,7 +102,7 @@ instance : (smallEtaleLiftedEquiv B S hS Y).inverse.IsCocontinuous
 instance isDenseSubsite_liftedComparisonFunctor :
     (liftedComparisonFunctor B S hS Y).IsDenseSubsite (smallEtaleLiftedTopology B S hS Y)
       (SpacesEtale.topology B S hS Y) :=
-  Functor.isDenseSubsite_comp _ (SmallEtale.topology B S hS Y.obj) _ _ _
+  CategoryTheory.Functor.isDenseSubsite_comp _ (SmallEtale.topology B S hS Y.obj) _ _ _
 
 /-- The comparison functor out of the lifted small étale site is cocontinuous. -/
 instance isCocontinuous_liftedComparisonFunctor :
@@ -115,10 +117,10 @@ The comparison functor is special cocontinuous and the two sites share their uni
 `Stacks.Sheaves.SpecialCocontinuous.isQuasicoherentOnSite_iff`. -/
 theorem isQuasicoherentOnSite_iff_liftedComparison
     (M : SheafOfModules.{u + 1} (ringSheaf (spacesEtaleRingedSite B S hS Y).O)) :
-    M.IsQuasicoherentOnSite ↔
-      ((Stacks.DenseSubsiteModules.moduleRestriction (smallEtaleLiftedTopology B S hS Y)
+    (Stacks.SheafOfModules.IsQuasicoherentOnSite M) ↔
+      (Stacks.SheafOfModules.IsQuasicoherentOnSite ((Stacks.DenseSubsiteModules.moduleRestriction (smallEtaleLiftedTopology B S hS Y)
         (SpacesEtale.topology B S hS Y) (liftedComparisonFunctor B S hS Y)
-        (ringSheaf (spacesEtaleRingedSite B S hS Y).O)).obj M).IsQuasicoherentOnSite :=
+        (ringSheaf (spacesEtaleRingedSite B S hS Y).O)).obj M)) :=
   Stacks.Sheaves.SpecialCocontinuous.isQuasicoherentOnSite_iff _ _ _ _ M
 
 /-- Raising the morphisms of the small étale site is continuous. -/
@@ -154,8 +156,8 @@ the same objects and morphisms in different universes,
 `Stacks.SheafOfModules.SiteTransport.isQuasicoherentOnSite_transport_iff`. -/
 theorem isQuasicoherentOnSite_iff_reading
     (M : SheafOfModules.{u + 1} (ringSheaf (spacesEtaleRingedSite B S hS Y).O)) :
-    M.IsQuasicoherentOnSite ↔
-      ((readingEquivalence B S hS Y).functor.obj M).IsQuasicoherentOnSite :=
+    (Stacks.SheafOfModules.IsQuasicoherentOnSite M) ↔
+      (Stacks.SheafOfModules.IsQuasicoherentOnSite ((readingEquivalence B S hS Y).functor.obj M)) :=
   (isQuasicoherentOnSite_iff_liftedComparison B S hS Y M).trans
     (Stacks.SheafOfModules.SiteTransport.isQuasicoherentOnSite_transport_iff.{u + 1, u + 1, u,
       u + 1, u + 1} (smallEtaleLiftedEquiv B S hS Y)
@@ -193,8 +195,8 @@ def smallEtaleModuleEquivalence :
 corresponding `𝒪_Y`-module on the small étale site is.** -/
 theorem isQuasicoherentOnSite_iff_smallEtale
     (M : SheafOfModules.{u + 1} (ringSheaf (spacesEtaleRingedSite B S hS Y).O)) :
-    M.IsQuasicoherentOnSite ↔
-      ((smallEtaleModuleEquivalence B S hS Y).functor.obj M).IsQuasicoherentOnSite := by
+    (Stacks.SheafOfModules.IsQuasicoherentOnSite M) ↔
+      (Stacks.SheafOfModules.IsQuasicoherentOnSite ((smallEtaleModuleEquivalence B S hS Y).functor.obj M)) := by
   rw [isQuasicoherentOnSite_iff_reading]
   refine ⟨fun h =>
     Stacks.SheafOfModules.CoefficientChange.isQuasicoherentOnSite_restrictCoefficients.{
@@ -223,7 +225,7 @@ identification of the lifted coordinate rings with the coordinate rings by
 `AlgebraicGeometry.Space.SmallEtale.isIso_restrictionBaseChange_affineEtaleModule`. -/
 theorem isCartesianOnAffineCharts_smallEtaleModule
     (M : SheafOfModules.{u + 1} (ringSheaf (spacesEtaleRingedSite B S hS Y).O))
-    (hM : M.IsQuasicoherentOnSite) :
+    (hM : (Stacks.SheafOfModules.IsQuasicoherentOnSite M)) :
     IsCartesianOnAffineCharts ((smallEtaleModuleEquivalence B S hS Y).functor.obj M) := by
   intro U V hU hV f
   let N := (smallEtaleModuleEquivalence B S hS Y).functor.obj M
@@ -275,3 +277,4 @@ theorem isCartesianOnAffineCharts_smallEtaleModule
   exact hbij.comp (Stacks.RingSquare.bijective_tensorMap a b α β hsq hA hB hP)
 
 end AlgebraicGeometry.Space
+end Stacks

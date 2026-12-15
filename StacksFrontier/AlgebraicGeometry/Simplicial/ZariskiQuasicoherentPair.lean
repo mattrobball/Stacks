@@ -32,28 +32,30 @@ quasi-coherent `𝒪_{X_0}`-module.
 * [Stacks Project, Tag 01BG](https://stacks.math.columbia.edu/tag/01BG)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory Opposite
+open _root_.CategoryTheory Opposite
 open scoped Simplicial
 
 universe u
 
 namespace AlgebraicGeometry.SimplicialScheme
+open scoped _root_.AlgebraicGeometry
 
-variable {X : SimplicialObject Scheme.{u}}
+variable {X : SimplicialObject AlgebraicGeometry.Scheme.{u}}
 
 /-- **Quasi-coherence on the total Zariski site through degree zero.** A sheaf of `𝒪_X`-modules
 on the total Zariski site of a simplicial scheme is quasi-coherent if and only if it is cartesian
 and its component in degree zero is a quasi-coherent `𝒪_{X_0}`-module. -/
 theorem isQuasicoherentOnSite_iff_isCartesianModule_and_zero (M : Modules X) :
-    M.IsQuasicoherentOnSite ↔
+    (SheafOfModules.IsQuasicoherentOnSite M) ↔
       IsCartesianModule X M ∧ ((componentModule X (op ⦋0⦌)).obj M).IsQuasicoherent := by
   rw [isQuasicoherentOnSite_iff_isCartesianModule_and_components]
   refine ⟨fun h => ⟨h.1, (SheafOfModules.isQuasicoherent_iff_isQuasicoherentOnSite
     ((componentModule X (op ⦋0⦌)).obj M)).2 (h.2 (op ⦋0⦌))⟩, fun h => ⟨h.1, fun k => ?_⟩⟩
   have h0 := h.2
-  have hk : ((Scheme.Modules.pullback (X.map (SimplexCategory.const ⦋0⦌ k.unop 0).op)).obj
+  have hk : ((AlgebraicGeometry.Scheme.Modules.pullback (X.map (SimplexCategory.const ⦋0⦌ k.unop 0).op)).obj
       ((componentModule X (op ⦋0⦌)).obj M)).IsQuasicoherent :=
     Stacks.AlgebraicGeometry.AffineBaseChange.isQuasicoherent_pullback _ _
   exact (SheafOfModules.isQuasicoherent_iff_isQuasicoherentOnSite
@@ -62,13 +64,13 @@ theorem isQuasicoherentOnSite_iff_isCartesianModule_and_zero (M : Modules X) :
         (h.1 _)) hk
 
 /-- The pairs of the family of modules on the degrees of `X` whose module is quasi-coherent. -/
-abbrev QuasicoherentZariskiPair (X : SimplicialObject Scheme.{u}) :=
+abbrev QuasicoherentZariskiPair (X : SimplicialObject AlgebraicGeometry.Scheme.{u}) :=
   ObjectProperty.FullSubcategory
     (fun A : (zariskiModuleFamily X).Pair =>
       (show (X.obj (op ⦋0⦌)).Modules from A.obj).IsQuasicoherent)
 
 /-- The quasi-coherent sheaves of `𝒪_X`-modules on the total Zariski site. -/
-abbrev QuasicoherentZariskiModule (X : SimplicialObject Scheme.{u}) :=
+abbrev QuasicoherentZariskiModule (X : SimplicialObject AlgebraicGeometry.Scheme.{u}) :=
   (SheafOfModules.isQuasicoherentOnSite
     (Stacks.SheafOfModules.Tensor.ringSheaf (zariskiRingedTopos X).O)).FullSubcategory
 
@@ -127,7 +129,7 @@ instance : (quasicoherentToPair X).EssSurj where
     let e : (zariskiPairFunctor X).obj M ≅ A.obj := (zariskiPairFunctor X).objObjPreimageIso A.obj
     have h0 : ((componentModule X (op ⦋0⦌)).obj M.obj).IsQuasicoherent :=
       (SheafOfModules.isQuasicoherent _).prop_of_iso
-        (SimplicialPseudoFamily.Pair.objIso e.symm) A.property
+        (CategoryTheory.SimplicialPseudoFamily.Pair.objIso e.symm) A.property
     exact ⟨⟨M.obj, (isQuasicoherentOnSite_iff_isCartesianModule_and_zero M.obj).2
       ⟨M.property, h0⟩⟩, ⟨ObjectProperty.isoMk _ e⟩⟩
 
@@ -142,3 +144,4 @@ noncomputable def quasicoherentEquivQuasicoherentPair :
 end AlgebraicGeometry.SimplicialScheme
 
 end
+end Stacks

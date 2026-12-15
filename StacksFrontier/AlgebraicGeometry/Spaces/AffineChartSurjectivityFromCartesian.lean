@@ -68,18 +68,20 @@ are scheme-level and are reused, while the overlaps are taken in the site, where
 * [Stacks Project, Tag 03DX](https://stacks.math.columbia.edu/tag/03DX)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsLocallyBijective
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite TensorProduct
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite _root_.TensorProduct
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
     {F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} {hF : IsAlgebraicSpace B S hS F}
 
 /-! ### Fibre products of charts -/
@@ -103,14 +105,14 @@ than for objects of a slice. -/
 theorem SmallEtale.isAffine_of_isPullback_charts
     {W Y Z Pb : SmallEtale B S hS F} {fst : Pb ⟶ Y} {snd : Pb ⟶ Z} {f : Y ⟶ W} {g : Z ⟶ W}
     (h : IsPullback fst snd f g)
-    (hW : IsAffine ((SmallEtale.toOver B S hS F ⋙ BigFppfOver.toScheme B S hS).obj W))
-    (hY : IsAffine ((SmallEtale.toOver B S hS F ⋙ BigFppfOver.toScheme B S hS).obj Y))
-    (hZ : IsAffine ((SmallEtale.toOver B S hS F ⋙ BigFppfOver.toScheme B S hS).obj Z)) :
-    IsAffine ((SmallEtale.toOver B S hS F ⋙ BigFppfOver.toScheme B S hS).obj Pb) := by
+    (hW : AlgebraicGeometry.IsAffine ((SmallEtale.toOver B S hS F ⋙ BigFppfOver.toScheme B S hS).obj W))
+    (hY : AlgebraicGeometry.IsAffine ((SmallEtale.toOver B S hS F ⋙ BigFppfOver.toScheme B S hS).obj Y))
+    (hZ : AlgebraicGeometry.IsAffine ((SmallEtale.toOver B S hS F ⋙ BigFppfOver.toScheme B S hS).obj Z)) :
+    AlgebraicGeometry.IsAffine ((SmallEtale.toOver B S hS F ⋙ BigFppfOver.toScheme B S hS).obj Pb) := by
   have _ := hW
   have _ := hY
   have _ := hZ
-  exact IsAffine.of_isIso (SmallEtale.isPullback_toScheme_of_isPullback_charts h).isoPullback.hom
+  exact AlgebraicGeometry.IsAffine.of_isIso (SmallEtale.isPullback_toScheme_of_isPullback_charts h).isoPullback.hom
 
 /-! ### The two geometric inputs, in the spelling of the rings of sections -/
 
@@ -126,20 +128,20 @@ by `rfl`. -/
 theorem SmallEtale.faithfullyFlat_pi_chartRing
     {W : SmallEtale B S hS F} {ι : Type*} [Finite ι] (Y : ι → SmallEtale B S hS F)
     (g : ∀ i, Y i ⟶ W)
-    (hW : IsAffine ((SmallEtale.toOver B S hS F ⋙ BigFppfOver.toScheme B S hS).obj W))
-    (hY : ∀ i, IsAffine
+    (hW : AlgebraicGeometry.IsAffine ((SmallEtale.toOver B S hS F ⋙ BigFppfOver.toScheme B S hS).obj W))
+    (hY : ∀ i, AlgebraicGeometry.IsAffine
       ((SmallEtale.toOver B S hS F ⋙ BigFppfOver.toScheme B S hS).obj (Y i)))
     (hfppf : Presieve.ofArrows
         (fun i ↦ (SmallEtale.toOver B S hS F ⋙ BigFppfOver.toScheme B S hS).obj (Y i))
         (fun i ↦ (SmallEtale.toOver B S hS F ⋙ BigFppfOver.toScheme B S hS).map (g i)) ∈
-      Scheme.fppfPrecoverage
+      AlgebraicGeometry.Scheme.fppfPrecoverage
         ((SmallEtale.toOver B S hS F ⋙ BigFppfOver.toScheme B S hS).obj W)) :
     letI : ∀ i, Algebra (chartRing B S hS F hF W) (chartRing B S hS F hF (Y i)) :=
       fun i ↦ chartAlgebra (hF := hF) (g i)
     Module.FaithfullyFlat (chartRing B S hS F hF W)
       (∀ i, chartRing B S hS F hF (Y i)) := by
   have _ := hW
-  have _ : ∀ i, IsAffine
+  have _ : ∀ i, AlgebraicGeometry.IsAffine
     ((SmallEtale.toOver B S hS F ⋙ BigFppfOver.toScheme B S hS).obj (Y i)) := hY
   let : ∀ i, Algebra
       Γ((SmallEtale.toOver B S hS F ⋙ BigFppfOver.toScheme B S hS).obj W, ⊤)
@@ -169,9 +171,9 @@ the two restrictions along the projections. -/
 theorem SmallEtale.exists_tensorEquiv_chartRing_of_isPullback
     {W Y Z Pb : SmallEtale B S hS F} {fst : Pb ⟶ Y} {snd : Pb ⟶ Z} {f : Y ⟶ W} {g : Z ⟶ W}
     (h : IsPullback fst snd f g)
-    (hW : IsAffine ((SmallEtale.toOver B S hS F ⋙ BigFppfOver.toScheme B S hS).obj W))
-    (hY : IsAffine ((SmallEtale.toOver B S hS F ⋙ BigFppfOver.toScheme B S hS).obj Y))
-    (hZ : IsAffine ((SmallEtale.toOver B S hS F ⋙ BigFppfOver.toScheme B S hS).obj Z)) :
+    (hW : AlgebraicGeometry.IsAffine ((SmallEtale.toOver B S hS F ⋙ BigFppfOver.toScheme B S hS).obj W))
+    (hY : AlgebraicGeometry.IsAffine ((SmallEtale.toOver B S hS F ⋙ BigFppfOver.toScheme B S hS).obj Y))
+    (hZ : AlgebraicGeometry.IsAffine ((SmallEtale.toOver B S hS F ⋙ BigFppfOver.toScheme B S hS).obj Z)) :
     letI := chartAlgebra (hF := hF) f
     letI := chartAlgebra (hF := hF) g
     letI := chartAlgebra (hF := hF) (fst ≫ f)
@@ -244,14 +246,14 @@ theorem isSheafFor_ofArrows_of_isPresheafCokernel_of_cartesian
     (a : K ⟶ P) (π : P.val ⟶ C) (hπ : PresheafOfModules.IsPresheafCokernel a.val π)
     (hK : IsCartesianOnAffineCharts K) (hP : IsCartesianOnAffineCharts P)
     {W : SmallEtale B S hS F}
-    (hW : IsAffine ((SmallEtale.toOver B S hS F ⋙ BigFppfOver.toScheme B S hS).obj W))
+    (hW : AlgebraicGeometry.IsAffine ((SmallEtale.toOver B S hS F ⋙ BigFppfOver.toScheme B S hS).obj W))
     {ι : Type*} [Finite ι] (Y : ι → SmallEtale B S hS F) (g : ∀ i, Y i ⟶ W)
-    (hY : ∀ i, IsAffine
+    (hY : ∀ i, AlgebraicGeometry.IsAffine
       ((SmallEtale.toOver B S hS F ⋙ BigFppfOver.toScheme B S hS).obj (Y i)))
     (hfppf : Presieve.ofArrows
         (fun i ↦ (SmallEtale.toOver B S hS F ⋙ BigFppfOver.toScheme B S hS).obj (Y i))
         (fun i ↦ (SmallEtale.toOver B S hS F ⋙ BigFppfOver.toScheme B S hS).map (g i)) ∈
-      Scheme.fppfPrecoverage
+      AlgebraicGeometry.Scheme.fppfPrecoverage
         ((SmallEtale.toOver B S hS F ⋙ BigFppfOver.toScheme B S hS).obj W)) :
     Presieve.IsSheafFor (C.presheaf ⋙ CategoryTheory.forget AddCommGrpCat.{u})
       (Presieve.ofArrows Y g) := by
@@ -262,7 +264,7 @@ theorem isSheafFor_ofArrows_of_isPresheafCokernel_of_cartesian
     ⟨fun i j ↦ pullback (g i) (g j), fun i j ↦ pullback.fst (g i) (g j),
       fun i j ↦ pullback.snd (g i) (g j), fun i j ↦ IsPullback.of_hasPullback (g i) (g j)⟩
   have hpq : ∀ i j, pr₁ i j ≫ g i = pr₂ i j ≫ g j := fun i j ↦ (hpb i j).w
-  have hPbaff : ∀ i j, IsAffine
+  have hPbaff : ∀ i j, AlgebraicGeometry.IsAffine
       ((SmallEtale.toOver B S hS F ⋙ BigFppfOver.toScheme B S hS).obj (Pb i j)) := fun i j ↦
     SmallEtale.isAffine_of_isPullback_charts (hpb i j) hW (hY i) (hY j)
   let algY : ∀ i, Algebra (chartRing B S hS F hF W) (chartRing B S hS F hF (Y i)) := fun i ↦
@@ -351,13 +353,13 @@ theorem isSeparatedFor_of_isPresheafCokernel_of_cartesian
     (a : K ⟶ P) (π : P.val ⟶ C) (hπ : PresheafOfModules.IsPresheafCokernel a.val π)
     (hK : IsCartesianOnAffineCharts K) (hP : IsCartesianOnAffineCharts P)
     (Z : SmallEtale B S hS F)
-    (hZ : IsAffine ((SmallEtale.toOver B S hS F ⋙ BigFppfOver.toScheme B S hS).obj Z))
+    (hZ : AlgebraicGeometry.IsAffine ((SmallEtale.toOver B S hS F ⋙ BigFppfOver.toScheme B S hS).obj Z))
     (T : Sieve Z) (hT : T ∈ SmallEtale.topology B S hS F Z) :
     Presieve.IsSeparatedFor (C.presheaf ⋙ CategoryTheory.forget AddCommGrpCat.{u})
       (T : Presieve Z) := by
   obtain ⟨k, V, φ, hVaff, hmem, hcov, het⟩ :=
     SmallEtale.exists_finite_affine_etale_ofArrows_le B S hS F hZ hT
-  exact Presheaf.isSeparatedFor_of_exists_isSeparatedFor_le _ T φ hmem
+  exact CategoryTheory.Presheaf.isSeparatedFor_of_exists_isSeparatedFor_le _ T φ hmem
     (isSheafFor_ofArrows_of_isPresheafCokernel_of_cartesian a π hπ hK hP hZ V φ hVaff
       (Scheme.etalePrecoverage_le_fppfPrecoverage _ het)).isSeparatedFor
 
@@ -367,10 +369,10 @@ chosen fibre product of the site, which is the form the separatedness side of th
 criterion asks for: the pairwise fibre products of a covering family of affine charts are again
 affine, so nothing is ever asked of the presheaf quotient at a non-affine chart. -/
 theorem SmallEtale.isAffine_pullback_charts {W Y Z : SmallEtale B S hS F} (f : Y ⟶ W) (g : Z ⟶ W)
-    (hW : IsAffine ((SmallEtale.toOver B S hS F ⋙ BigFppfOver.toScheme B S hS).obj W))
-    (hY : IsAffine ((SmallEtale.toOver B S hS F ⋙ BigFppfOver.toScheme B S hS).obj Y))
-    (hZ : IsAffine ((SmallEtale.toOver B S hS F ⋙ BigFppfOver.toScheme B S hS).obj Z)) :
-    IsAffine ((SmallEtale.toOver B S hS F ⋙ BigFppfOver.toScheme B S hS).obj
+    (hW : AlgebraicGeometry.IsAffine ((SmallEtale.toOver B S hS F ⋙ BigFppfOver.toScheme B S hS).obj W))
+    (hY : AlgebraicGeometry.IsAffine ((SmallEtale.toOver B S hS F ⋙ BigFppfOver.toScheme B S hS).obj Y))
+    (hZ : AlgebraicGeometry.IsAffine ((SmallEtale.toOver B S hS F ⋙ BigFppfOver.toScheme B S hS).obj Z)) :
+    AlgebraicGeometry.IsAffine ((SmallEtale.toOver B S hS F ⋙ BigFppfOver.toScheme B S hS).obj
       (CategoryTheory.Limits.pullback f g)) :=
   SmallEtale.isAffine_of_isPullback_charts (IsPullback.of_hasPullback f g) hW hY hZ
 
@@ -413,16 +415,16 @@ contains a finite covering family of affine charts which is étale, hence flat, 
 (`AlgebraicGeometry.Space.SmallEtale.exists_finite_affine_etale_ofArrows_le`). -/
 theorem exists_finite_affine_ofArrows_lift_of_epi
     {P Q : Modules.{u, u} B S hS F hF} (q : P ⟶ Q) [Epi q] (W : SmallEtale B S hS F)
-    (hW : IsAffine ((SmallEtale.toOver B S hS F ⋙ BigFppfOver.toScheme B S hS).obj W))
+    (hW : AlgebraicGeometry.IsAffine ((SmallEtale.toOver B S hS F ⋙ BigFppfOver.toScheme B S hS).obj W))
     (n : Q.val.obj (op W)) :
     ∃ (k : ℕ) (Z : Fin k → SmallEtale B S hS F) (φ : ∀ i, Z i ⟶ W),
-      (∀ i, IsAffine
+      (∀ i, AlgebraicGeometry.IsAffine
         ((SmallEtale.toOver B S hS F ⋙ BigFppfOver.toScheme B S hS).obj (Z i))) ∧
         Sieve.ofArrows Z φ ∈ SmallEtale.topology B S hS F W ∧
         Presieve.ofArrows
             (fun i ↦ (SmallEtale.toOver B S hS F ⋙ BigFppfOver.toScheme B S hS).obj (Z i))
             (fun i ↦ (SmallEtale.toOver B S hS F ⋙ BigFppfOver.toScheme B S hS).map (φ i)) ∈
-          Scheme.fppfPrecoverage
+          AlgebraicGeometry.Scheme.fppfPrecoverage
             ((SmallEtale.toOver B S hS F ⋙ BigFppfOver.toScheme B S hS).obj W) ∧
         ∀ i, ∃ s : P.val.obj (op (Z i)),
           q.val.app (op (Z i)) s = Q.val.map (φ i).op n := by
@@ -480,7 +482,7 @@ theorem surjective_val_app_of_epi_of_cartesian
     (hP : IsCartesianOnAffineCharts P)
     (hker : IsCartesianOnAffineCharts (kernel q))
     (W : SmallEtale B S hS F)
-    (hW : IsAffine ((SmallEtale.toOver B S hS F ⋙ BigFppfOver.toScheme B S hS).obj W)) :
+    (hW : AlgebraicGeometry.IsAffine ((SmallEtale.toOver B S hS F ⋙ BigFppfOver.toScheme B S hS).obj W)) :
     Function.Surjective (q.val.app (op W)) := by
   have hab' : (kernel.ι q).val ≫ q.val = 0 := by
     rw [← SheafOfModules.comp_val, kernel.condition q]
@@ -506,3 +508,4 @@ theorem surjective_val_app_of_epi_of_cartesian
 end AlgebraicGeometry.Space
 
 end
+end Stacks

@@ -69,6 +69,7 @@ none is proved here.
 * [Stacks Project, Tag 09RJ](https://stacks.math.columbia.edu/tag/09RJ)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.additive_representedTildeOfIso
 attribute [local instance] AlgebraicGeometry.Space.additive_spacesEtaleModelModulesEquiv_functor
 attribute [local instance 10000] AlgebraicGeometry.Space.modules_abelian
@@ -77,20 +78,21 @@ attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsL
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] RingedSite.hasSheafCompose_forget₂_ringCat
 
 attribute [local instance 10000] HasDerivedCategory.standard
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
-variable {A : Type u} [CommRing A] (hA : B.Contains (Spec (CommRingCat.of A)))
-  (p : Spec (CommRingCat.of A) ⟶ S)
+variable {A : Type u} [CommRing A] (hA : B.Contains (AlgebraicGeometry.Spec (CommRingCat.of A)))
+  (p : AlgebraicGeometry.Spec (CommRingCat.of A) ⟶ S)
 
 /-- **An object of `D_QCoh(𝒪_{h_{Spec A}})` is the complex of associated sheaves of a complex of
 `A`-modules.**  The comparison of Stacks 071Q carries it to `D_QCoh(𝒪_{Spec A})`, Stacks 06Z0
@@ -103,9 +105,9 @@ counterpart of
 theorem exists_representedTilde_iso_of_isQuasicoherentOnSite
     (E : DerivedCategory (Modules.{u, u} B S hS (yoneda.obj (BigFppfOver.mk B S hS hA p))
       (isAlgebraicSpace_yoneda B S hS _)))
-    (hE : ∀ n : ℤ, ((DerivedCategory.homologyFunctor
+    (hE : ∀ n : ℤ, (SheafOfModules.IsQuasicoherentOnSite ((DerivedCategory.homologyFunctor
       (Modules.{u, u} B S hS (yoneda.obj (BigFppfOver.mk B S hS hA p))
-        (isAlgebraicSpace_yoneda B S hS _)) n).obj E).IsQuasicoherentOnSite) :
+        (isAlgebraicSpace_yoneda B S hS _)) n).obj E))) :
     ∃ C : CochainComplex (ModuleCat.{u} A) ℤ,
       Nonempty (DerivedCategory.Q.obj
         (((representedTilde B S hS hA p).mapHomologicalComplex (ComplexShape.up ℤ)).obj C) ≅
@@ -114,13 +116,13 @@ theorem exists_representedTilde_iso_of_isQuasicoherentOnSite
   obtain ⟨N, hNq, ⟨eN⟩⟩ := exists_representedDerivedAssociatedModule_iso B S hS T E hE
   obtain ⟨M, ⟨eM⟩⟩ := AlgebraicGeometry.StandardModel.exists_iso_mapDerivedCategory
     (CommRingCat.of A) N hNq
-  let ε : (Spec (CommRingCat.of A)).Modules ⥤
+  let ε : (AlgebraicGeometry.Spec (CommRingCat.of A)).Modules ⥤
       Modules.{u, u} B S hS (yoneda.obj T) (isAlgebraicSpace_yoneda B S hS T) :=
     representedAssociatedModule B S hS T (isAlgebraicSpace_yoneda B S hS T)
-  have : PreservesFiniteColimits (tilde.functor (CommRingCat.of A)) :=
+  have : PreservesFiniteColimits (AlgebraicGeometry.tilde.functor (CommRingCat.of A)) :=
     Stacks.AffineTilde.preservesFiniteColimits_tildeFunctor (CommRingCat.of A)
-  have : (tilde.functor (CommRingCat.of A)).Additive := ⟨by intros; exact tilde.map_add _ _⟩
-  have : PreservesFiniteLimits (tilde.functor (CommRingCat.of A)) :=
+  have : (AlgebraicGeometry.tilde.functor (CommRingCat.of A)).Additive := ⟨by intros; exact AlgebraicGeometry.tilde.map_add _ _⟩
+  have : PreservesFiniteLimits (AlgebraicGeometry.tilde.functor (CommRingCat.of A)) :=
     AlgebraicGeometry.tilde.preservesFiniteLimits _
   have : ε.Additive := additive_representedAssociatedModule B S hS T _
   have : PreservesFiniteColimits ε :=
@@ -128,13 +130,13 @@ theorem exists_representedTilde_iso_of_isQuasicoherentOnSite
   have : PreservesFiniteLimits ε := preservesFiniteLimits_representedAssociatedModule B S hS T _
   refine ⟨DerivedCategory.Q.objPreimage M, ⟨?_⟩⟩
   exact DerivedCategory.Q.mapIso
-      ((Functor.mapHomologicalComplexCompIso (F := tilde.functor (CommRingCat.of A)) (G := ε)
+      ((Functor.mapHomologicalComplexCompIso (F := AlgebraicGeometry.tilde.functor (CommRingCat.of A)) (G := ε)
         (Iso.refl (representedTilde B S hS hA p))
         (ComplexShape.up ℤ)).app _).symm ≪≫
     (ε.mapDerivedCategoryFactors.app _).symm ≪≫
     ε.mapDerivedCategory.mapIso
-      ((((tilde.functor (CommRingCat.of A)).mapDerivedCategoryFactors).app _).symm ≪≫
-        (tilde.functor (CommRingCat.of A)).mapDerivedCategory.mapIso
+      ((((AlgebraicGeometry.tilde.functor (CommRingCat.of A)).mapDerivedCategoryFactors).app _).symm ≪≫
+        (AlgebraicGeometry.tilde.functor (CommRingCat.of A)).mapDerivedCategory.mapIso
           (DerivedCategory.Q.objObjPreimageIso M) ≪≫ eM) ≪≫ eN
 
 variable {X : AlgebraicSpaces B S hS}
@@ -153,8 +155,8 @@ no boundedness, finiteness or projectivity — and the point-tensor engine of
 theorem exists_pointTensor_iso_of_isQuasicoherentOnSite_of_iso
     (E : DerivedCategory (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf
       (spacesEtaleModelRingedTopos B S hS X).O)))
-    (hE : ∀ n : ℤ, ((DerivedCategory.homologyFunctor (Modules.{u, u} B S hS X.obj X.property) n).obj
-      ((spacesEtaleModelDerivedEquiv B S hS X).functor.obj E)).IsQuasicoherentOnSite) :
+    (hE : ∀ n : ℤ, (SheafOfModules.IsQuasicoherentOnSite ((DerivedCategory.homologyFunctor (Modules.{u, u} B S hS X.obj X.property) n).obj
+      ((spacesEtaleModelDerivedEquiv B S hS X).functor.obj E)))) :
     ∃ C : CochainComplex (ModuleCat.{u} A) ℤ,
       Nonempty (E ≅ DerivedCategory.Q.obj (((spacesEtaleModelPointTensor B S hS
         (representedTildeOfIsoPointRingHom B S hS hA p g)).mapHomologicalComplex
@@ -180,8 +182,8 @@ theorem exists_pointTensor_iso_of_isQuasicoherentOnSite_of_iso
   have : Eq.functor.Additive := Functor.additive_of_preserves_binary_products _
   have : Eq.inverse.Additive := Functor.additive_of_preserves_binary_products _
   let K := eX.functor.mapDerivedCategory.obj E
-  have hK : ∀ n : ℤ, ((DerivedCategory.homologyFunctor
-      (Modules.{u, u} B S hS X.obj X.property) n).obj K).IsQuasicoherentOnSite := hE
+  have hK : ∀ n : ℤ, (SheafOfModules.IsQuasicoherentOnSite ((DerivedCategory.homologyFunctor
+      (Modules.{u, u} B S hS X.obj X.property) n).obj K)) := hE
   have hK' := (derivedQuasicoherentPullback_iff B S hS g.inv
     (isEtale_hom_of_iso B S hS g.symm) K).2 fun n =>
       isQuasicoherentOnSite_etaleModulePullback B S hS _ _ _ (hK n)
@@ -217,8 +219,8 @@ theorem exists_pointTensor_iso_of_isQuasicoherentOnSite_of_iso
 hypothesis of Stacks 09RI is given on. -/
 theorem exists_pointTensor_iso_of_isQuasicoherentOnSite
     (K : DerivedCategory (Modules.{u, u} B S hS X.obj X.property))
-    (hK : ∀ n : ℤ, ((DerivedCategory.homologyFunctor (Modules.{u, u} B S hS X.obj X.property) n).obj
-      K).IsQuasicoherentOnSite) :
+    (hK : ∀ n : ℤ, (SheafOfModules.IsQuasicoherentOnSite ((DerivedCategory.homologyFunctor (Modules.{u, u} B S hS X.obj X.property) n).obj
+      K))) :
     ∃ C : CochainComplex (ModuleCat.{u} A) ℤ,
       Nonempty (K ≅ (spacesEtaleModelDerivedEquiv B S hS X).functor.obj
         (DerivedCategory.Q.obj (((spacesEtaleModelPointTensor B S hS
@@ -242,10 +244,10 @@ This is the form the affine leaf of Stacks 09RI needs — the hypothesis there i
 on the base of the base-changed system together with quasi-coherence of the second argument. -/
 theorem exists_pointTensor_iso_of_isQuasicoherentOnSite_of_isAffineSpace
     (hX : IsAffineSpace B S hS X.obj) (K : DerivedCategory (Modules.{u, u} B S hS X.obj X.property))
-    (hK : ∀ n : ℤ, ((DerivedCategory.homologyFunctor (Modules.{u, u} B S hS X.obj X.property) n).obj
-      K).IsQuasicoherentOnSite) :
-    ∃ (A : Type u) (_ : CommRing A) (hA : B.Contains (Spec (CommRingCat.of A)))
-      (p : Spec (CommRingCat.of A) ⟶ S)
+    (hK : ∀ n : ℤ, (SheafOfModules.IsQuasicoherentOnSite ((DerivedCategory.homologyFunctor (Modules.{u, u} B S hS X.obj X.property) n).obj
+      K))) :
+    ∃ (A : Type u) (_ : CommRing A) (hA : B.Contains (AlgebraicGeometry.Spec (CommRingCat.of A)))
+      (p : AlgebraicGeometry.Spec (CommRingCat.of A) ⟶ S)
       (g : X ≅ ⟨yoneda.obj (BigFppfOver.mk B S hS hA p), isAlgebraicSpace_yoneda B S hS _⟩)
       (C : CochainComplex (ModuleCat.{u} A) ℤ),
       Nonempty (K ≅ (spacesEtaleModelDerivedEquiv B S hS X).functor.obj
@@ -262,3 +264,4 @@ theorem exists_pointTensor_iso_of_isQuasicoherentOnSite_of_isAffineSpace
 end AlgebraicGeometry.Space
 
 end
+end Stacks

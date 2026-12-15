@@ -59,13 +59,14 @@ on all positive maximal-ideal quotients.
 
 @[expose] public section
 
+namespace Stacks
 namespace Deformation
 
 /-! ### Completion of a restricted representable functor -/
 
 section
-open CategoryTheory
-open IsLocalRing
+open _root_.CategoryTheory
+open _root_.IsLocalRing
 universe u v w
 
 
@@ -407,8 +408,8 @@ end
 /-! ### Completion of a limit-preserving functor -/
 
 section
-open CategoryTheory CategoryTheory.Limits
-open IsLocalRing
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
+open _root_.IsLocalRing
 universe u v w
 
 
@@ -853,3 +854,4 @@ public theorem adicCompletionRestrictionIso_hom_apply
 end
 
 end Deformation
+end Stacks

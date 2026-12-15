@@ -69,15 +69,17 @@ written with `𝔪_{z̄}F_{x̄}` computed over `𝒪_{Y, ȳ}`, the spelling that
 * [Stacks Project, Tag 03E6](https://stacks.math.columbia.edu/tag/03E6)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u m
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- The fibre condition of Stacks 0APR, read on geometric stalks as in Stacks 05WY part (1):
 for `X ⟶ Y ⟶ Z` and a geometric point `x̄` of `X` with images `ȳ` and `z̄`, the quotient
@@ -127,9 +129,9 @@ direction, and transitivity of flatness together with base change along
   representative of `z̄`, which is Stacks 05WY."]
 theorem isFlatOverAtGeometricPoint_and_isFlatOnFibre_iff {X Y Z : AlgebraicSpaces B S hS}
     (f : X ⟶ Y) (g : Y ⟶ Z) (F : Modules.{u, m} B S hS X.obj X.property)
-    (hX : HasEtaleLocalProperty B S hS X.obj (fun T : Scheme.{u} => IsLocallyNoetherian T))
-    (hY : HasEtaleLocalProperty B S hS Y.obj (fun T : Scheme.{u} => IsLocallyNoetherian T))
-    (hZ : HasEtaleLocalProperty B S hS Z.obj (fun T : Scheme.{u} => IsLocallyNoetherian T))
+    (hX : HasEtaleLocalProperty B S hS X.obj (fun T : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsLocallyNoetherian T))
+    (hY : HasEtaleLocalProperty B S hS Y.obj (fun T : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsLocallyNoetherian T))
+    (hZ : HasEtaleLocalProperty B S hS Z.obj (fun T : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsLocallyNoetherian T))
     (xbar : GeometricPoint B S hS X.obj)
     (hfin : Module.Finite (etaleLocalRing B S hS X.obj xbar)
       (geometricModuleStalk B S hS X xbar F))
@@ -191,3 +193,4 @@ theorem isFlatOverAtGeometricPoint_and_isFlatOnFibre_iff {X Y Z : AlgebraicSpace
 end AlgebraicGeometry.Space
 
 end
+end Stacks

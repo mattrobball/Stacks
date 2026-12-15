@@ -77,13 +77,15 @@ it, see the module documentation there.
 * [Stacks Project, Tag 03DW](https://stacks.math.columbia.edu/tag/03DW)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory Opposite
+open _root_.CategoryTheory Opposite
 
 universe u m
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 /-! ### The commutative-algebra step -/
 
@@ -128,7 +130,7 @@ theorem bijective_baseChange_of_rightExact
 
 /-! ### The base change comparison of a cokernel -/
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
     {F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} {hF : IsAlgebraicSpace B S hS F}
 
 /-- **The base change comparison of a cokernel.**  Let `φ : G ⟶ G'` and `π : G' ⟶ T` be
@@ -173,10 +175,10 @@ not used. -/
 theorem isCartesianOnAffineCharts_cokernel {G G' T : Modules.{u, m} B S hS F hF}
     (φ : G ⟶ G') (π : G' ⟶ T)
     (hπ : ∀ U : SmallEtale B S hS F,
-      IsAffine ((SmallEtale.toOver B S hS F ⋙ BigFppfOver.toScheme B S hS).obj U) →
+      AlgebraicGeometry.IsAffine ((SmallEtale.toOver B S hS F ⋙ BigFppfOver.toScheme B S hS).obj U) →
         Function.Surjective (π.val.app (op U)))
     (hex : ∀ U : SmallEtale B S hS F,
-      IsAffine ((SmallEtale.toOver B S hS F ⋙ BigFppfOver.toScheme B S hS).obj U) →
+      AlgebraicGeometry.IsAffine ((SmallEtale.toOver B S hS F ⋙ BigFppfOver.toScheme B S hS).obj U) →
         Function.Exact (φ.val.app (op U)) (π.val.app (op U)))
     (hG : IsCartesianOnAffineCharts G) (hG' : IsCartesianOnAffineCharts G') :
     IsCartesianOnAffineCharts T :=
@@ -186,3 +188,4 @@ theorem isCartesianOnAffineCharts_cokernel {G G' T : Modules.{u, m} B S hS F hF}
 end AlgebraicGeometry.Space
 
 end
+end Stacks

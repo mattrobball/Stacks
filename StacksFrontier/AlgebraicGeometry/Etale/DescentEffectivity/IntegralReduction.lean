@@ -41,13 +41,15 @@ affineness hypothesis is met by the affine open.
 
 @[expose] public section
 
+namespace Stacks
 noncomputable section
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 /-- **Effectivity of quasi-compact separated étale descent along a surjective integral morphism
 follows from effectivity along the finite surjective morphisms to affine Noetherian schemes.**
@@ -55,14 +57,14 @@ The base is covered by affine opens, over which the morphism is a limit of finit
 presented surjective morphisms, each of which has a model over a Noetherian affine
 approximation of that open. -/
 @[sga "1 IX 4.7" "more general"]
-theorem qcSepEtaleEffective_of_forall_isNoetherian_isFinite {S X : Scheme.{u}} (f : X ⟶ S)
-    [Surjective f] [IsIntegralHom f]
-    (H : ∀ (T Y : Scheme.{u}) (g : Y ⟶ T), IsAffine T → IsNoetherian T → IsFinite g →
-      Surjective g → QcSepEtaleEffective g) :
+theorem qcSepEtaleEffective_of_forall_isNoetherian_isFinite {S X : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S)
+    [AlgebraicGeometry.Surjective f] [AlgebraicGeometry.IsIntegralHom f]
+    (H : ∀ (T Y : AlgebraicGeometry.Scheme.{u}) (g : Y ⟶ T), AlgebraicGeometry.IsAffine T → AlgebraicGeometry.IsNoetherian T → AlgebraicGeometry.IsFinite g →
+      AlgebraicGeometry.Surjective g → QcSepEtaleEffective g) :
     QcSepEtaleEffective f := by
   refine qcSepEtaleEffective_of_isOpenCover f (fun U : S.affineOpens ↦ (U : S.Opens))
-    (iSup_affineOpens_eq_top S) fun U ↦ ?_
-  have : IsAffine (U : S.Opens).toScheme := U.property
+    (AlgebraicGeometry.iSup_affineOpens_eq_top S) fun U ↦ ?_
+  have : AlgebraicGeometry.IsAffine (U : S.Opens).toScheme := U.property
   refine qcSepEtaleEffective_of_forall_isFinite_finitePresentation
     (pullback.snd f (U : S.Opens).ι) fun Y g hfin hfp hsurj ↦ ?_
   have := hfin
@@ -72,3 +74,4 @@ theorem qcSepEtaleEffective_of_forall_isNoetherian_isFinite {S X : Scheme.{u}} (
 end AlgebraicGeometry
 
 end
+end Stacks

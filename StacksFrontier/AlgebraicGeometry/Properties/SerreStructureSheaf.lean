@@ -25,18 +25,20 @@ ordered, the first importing the second, so neither could serve as the other's s
 common ancestor both import is the resolution.
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory TopologicalSpace Opposite
+open _root_.CategoryTheory _root_.TopologicalSpace Opposite
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- Serre's condition `(S₁)` for the structure sheaf read as a module over itself is Serre's
 condition `(S₁)` for the scheme, because the stalk of that module is the local ring. -/
 @[ega "IV 5.7.2" "special case"]
-theorem structureSheaf_sheafHasPropertySk_one_iff (X : Scheme.{u}) [IsLocallyNoetherian X] :
+theorem structureSheaf_sheafHasPropertySk_one_iff (X : AlgebraicGeometry.Scheme.{u}) [AlgebraicGeometry.IsLocallyNoetherian X] :
     SheafHasPropertySk X (SheafOfModules.unit X.ringCatSheaf) 1 ↔ HasPropertySk X 1 := by
   rw [hasPropertySk_iff]
   have key (x : X) :
@@ -59,3 +61,4 @@ theorem structureSheaf_sheafHasPropertySk_one_iff (X : Scheme.{u}) [IsLocallyNoe
 end AlgebraicGeometry
 
 end
+end Stacks

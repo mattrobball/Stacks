@@ -89,14 +89,16 @@ affine opens and the locality of the ideal subsheaf in general.
 * [Stacks Project, Tag 07IB](https://stacks.math.columbia.edu/tag/07IB)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits AlgebraicGeometry Opposite
-open scoped AlgebraicGeometry
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.AlgebraicGeometry Opposite
+open scoped _root_.AlgebraicGeometry
 
 universe v₁ v₂ u₁ u₂ u
 
 namespace CategoryTheory.Functor
+open scoped _root_.CategoryTheory.Functor
 
 variable {C : Type u₁} [Category.{v₁} C] {D : Type u₂} [Category.{v₂} D]
 
@@ -635,7 +637,7 @@ crystalline Zariski topologies. -/
 @[stacks 07IC "cocontinuity"]
 instance changeBase_isCocontinuous :
     (changeBase S S' f g h).IsCocontinuous (topology S) (topology S') :=
-  Functor.isCocontinuous_toGrothendieck _ _ _ fun A _ p R hR ↦ by
+  CategoryTheory.Functor.isCocontinuous_toGrothendieck _ _ _ fun A _ p R hR ↦ by
     obtain ⟨E, rfl, hE⟩ := hR
     exact changeBase_functorPullback_pullback_mem_topology p E hE
 
@@ -650,12 +652,13 @@ noncomputable def changeBaseMorphism (S S' : GlobalCrystallineSituation.{u}) (f 
     MorphismOfTopoi (topos S) (topos S') where
   pushforward := (changeBase S S' f g h).sheafPushforwardCocontinuous
     (Type (u + 1)) (topology S) (topology S')
-  inverseImage := (changeBase S S' f g h).sheafPullbackCocontinuous
-    (Type (u + 1)) (topology S) (topology S')
-  adj := (changeBase S S' f g h).sheafAdjunctionPullbackCocontinuous
-    (Type (u + 1)) (topology S) (topology S')
+  inverseImage := (CategoryTheory.Functor.sheafPullbackCocontinuous (changeBase S S' f g h)
+    (Type (u + 1)) (topology S) (topology S'))
+  adj := (CategoryTheory.Functor.sheafAdjunctionPullbackCocontinuous (changeBase S S' f g h)
+    (Type (u + 1)) (topology S) (topology S'))
   preservesFiniteLimits := inferInstance
 
 end Crystalline.GlobalCrystallineSituation
 
 end
+end Stacks

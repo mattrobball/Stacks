@@ -149,7 +149,7 @@ open Stacks.ConstantSheaf
 
 universe u r
 
-variable (B : BigEtaleSite.{u}) (X : B.Scheme)
+variable (B : Stacks.AlgebraicGeometry.BigEtaleSite.{u}) (X : B.Scheme)
 
 attribute [local instance] ModuleCat.hasLimitsOfSize
 attribute [local instance] Stacks.Sites.overPost_isDenseSubsite
@@ -165,7 +165,7 @@ module universe `u + 1` contains the universes of the site, so
 `Stacks.ConstantSheaf.hasSheafify_over_moduleCat` applies with its section universe taken to be
 `u + 1`. This is the companion of
 `AlgebraicGeometry.hasWeakSheafify_smallEtaleOver_moduleCat` for the other presentation. -/
-public instance hasWeakSheafify_etaleSiteOver_moduleCat (W : X.obj.Etale) :
+public instance _root_.Stacks.AlgebraicGeometry.hasWeakSheafify_etaleSiteOver_moduleCat (W : X.obj.Etale) :
     HasWeakSheafify (X.obj.smallEtaleTopology.over W) (ModuleCat.{u + 1} Λ) :=
   letI := hasSheafify_over_moduleCat.{u + 1, u, r, u + 1} X.obj.smallEtaleTopology Λ W
   inferInstance
@@ -173,11 +173,11 @@ public instance hasWeakSheafify_etaleSiteOver_moduleCat (W : X.obj.Etale) :
 /-- The limits of the comma categories of the slice embedding exist in `ModuleCat.{u + 1} Λ`:
 the slice of the small étale site of Stacks 021B is essentially small, since that site is, so
 the comma category is too and `max (u + 1) u`-sized limits are enough. -/
-public instance hasLimitsOfShape_overPost_toEtaleSite_moduleCat
-    (V : SmallEtale B X.obj X.property)
-    (Y : (Over ((SmallEtale.toEtaleSite B X.obj X.property).obj V))ᵒᵖ) :
+public instance _root_.Stacks.AlgebraicGeometry.hasLimitsOfShape_overPost_toEtaleSite_moduleCat
+    (V : Stacks.AlgebraicGeometry.SmallEtale B X.obj X.property)
+    (Y : (Over ((Stacks.AlgebraicGeometry.SmallEtale.toEtaleSite B X.obj X.property).obj V))ᵒᵖ) :
     HasLimitsOfShape
-      (StructuredArrow Y (Over.post (X := V) (SmallEtale.toEtaleSite B X.obj X.property)).op)
+      (StructuredArrow Y (Over.post (X := V) (Stacks.AlgebraicGeometry.SmallEtale.toEtaleSite B X.obj X.property)).op)
       (ModuleCat.{u + 1} Λ) :=
   haveI := Stacks.essentiallySmall_over.{_, _, u} V
   hasLimitsOfShape_of_essentiallySmall.{u} _ _
@@ -185,7 +185,7 @@ public instance hasLimitsOfShape_overPost_toEtaleSite_moduleCat
 end Instances
 
 /-- A property closed under isomorphisms holds at `e.inverse (e.functor F)` iff it holds at `F`. -/
-private theorem prop_inverse_functor_obj_iff {C D : Type*} [Category C] [Category D] (e : C ≌ D)
+private theorem _root_.Stacks.AlgebraicGeometry.prop_inverse_functor_obj_iff {C D : Type*} [Category C] [Category D] (e : C ≌ D)
     (P : ObjectProperty C) [P.IsClosedUnderIsomorphisms] (F : C) :
     P (e.inverse.obj (e.functor.obj F)) ↔ P F :=
   P.prop_iff_of_iso (e.unitIso.app F).symm
@@ -202,17 +202,17 @@ variable (Λ : Type r) [Ring Λ]
 coefficients.** A sheaf of `Λ`-modules on Mathlib's small étale site becomes, on the slice at
 the image of `V`, the constant sheaf on a finitely generated module exactly when its restriction
 to the site of Stacks 021B does so on the slice at `V`. -/
-public theorem isConstantFGOver_sheafEquiv_inverse_iff
+public theorem _root_.Stacks.AlgebraicGeometry.SmallEtale.isConstantFGOver_sheafEquiv_inverse_iff
     (F : Sheaf X.obj.smallEtaleTopology (ModuleCat.{u + 1} Λ))
-    (V : SmallEtale B X.obj X.property) :
-    IsConstantFGOver.{u, u + 1, u + 1, r} (topology B X.obj X.property) Λ V
-        ((sheafEquiv B X.obj X.property (ModuleCat.{u + 1} Λ)).inverse.obj F) ↔
+    (V : Stacks.AlgebraicGeometry.SmallEtale B X.obj X.property) :
+    IsConstantFGOver.{u, u + 1, u + 1, r} (Stacks.AlgebraicGeometry.SmallEtale.topology B X.obj X.property) Λ V
+        ((Stacks.AlgebraicGeometry.SmallEtale.sheafEquiv B X.obj X.property (ModuleCat.{u + 1} Λ)).inverse.obj F) ↔
       IsConstantFGOver.{u, u + 1, u + 1, r} X.obj.smallEtaleTopology Λ
-        ((toEtaleSite B X.obj X.property).obj V) F :=
+        ((Stacks.AlgebraicGeometry.SmallEtale.toEtaleSite B X.obj X.property).obj V) F :=
   exists_congr fun E ↦ and_congr_right fun _ ↦
     nonempty_constantSheaf_iso_overPullback_sheafPushforward_iff
-      (topology B X.obj X.property) X.obj.smallEtaleTopology
-      (toEtaleSite B X.obj X.property) (ModuleCat.{u + 1} Λ) V E F
+      (Stacks.AlgebraicGeometry.SmallEtale.topology B X.obj X.property) X.obj.smallEtaleTopology
+      (Stacks.AlgebraicGeometry.SmallEtale.toEtaleSite B X.obj X.property) (ModuleCat.{u + 1} Λ) V E F
 
 /-- **Tag 03RW's condition on a sheaf of `Λ`-modules transports to the site of Stacks 021B.**
 The restriction along the embedding of a sheaf of `Λ`-modules on Mathlib's small étale site is
@@ -223,42 +223,42 @@ The slice conditions correspond by
 arrows by `Stacks.ConstantSheaf.IsConstantFGOver.restrict`, and
 `Stacks.Sites.forall_exists_cover_iff_of_isDenseSubsite` turns that into the comparison of the
 two covering conditions. -/
-public theorem isFiniteTypeLocallyConstant_sheafEquiv_inverse_iff
+public theorem _root_.Stacks.AlgebraicGeometry.SmallEtale.isFiniteTypeLocallyConstant_sheafEquiv_inverse_iff
     (F : Sheaf X.obj.smallEtaleTopology (ModuleCat.{u + 1} Λ)) :
-    IsFiniteTypeLocallyConstant Λ (topology B X.obj X.property)
-        ((sheafEquiv B X.obj X.property (ModuleCat.{u + 1} Λ)).inverse.obj F) ↔
+    IsFiniteTypeLocallyConstant Λ (Stacks.AlgebraicGeometry.SmallEtale.topology B X.obj X.property)
+        ((Stacks.AlgebraicGeometry.SmallEtale.sheafEquiv B X.obj X.property (ModuleCat.{u + 1} Λ)).inverse.obj F) ↔
       IsFiniteTypeLocallyConstant Λ X.obj.smallEtaleTopology F :=
   Stacks.Sites.forall_exists_cover_iff_of_isDenseSubsite
-    (topology B X.obj X.property) X.obj.smallEtaleTopology (toEtaleSite B X.obj X.property)
+    (Stacks.AlgebraicGeometry.SmallEtale.topology B X.obj X.property) X.obj.smallEtaleTopology (Stacks.AlgebraicGeometry.SmallEtale.toEtaleSite B X.obj X.property)
     (fun g h ↦ IsConstantFGOver.restrict g h) (fun g h ↦ IsConstantFGOver.restrict g h)
-    (isConstantFGOver_sheafEquiv_inverse_iff B X Λ F)
+    (Stacks.AlgebraicGeometry.SmallEtale.isConstantFGOver_sheafEquiv_inverse_iff B X Λ F)
 
 /-- **Tag 03RW's condition on a sheaf of `Λ`-modules transports to Mathlib's small étale site.**
 A sheaf of `Λ`-modules on the site of Stacks 021B is locally constant of finite type exactly
 when the sheaf on Mathlib's small étale site that corresponds to it is. -/
-public theorem isFiniteTypeLocallyConstant_sheafEquiv_functor_iff
-    (F : Sheaf (topology B X.obj X.property) (ModuleCat.{u + 1} Λ)) :
+public theorem _root_.Stacks.AlgebraicGeometry.SmallEtale.isFiniteTypeLocallyConstant_sheafEquiv_functor_iff
+    (F : Sheaf (Stacks.AlgebraicGeometry.SmallEtale.topology B X.obj X.property) (ModuleCat.{u + 1} Λ)) :
     IsFiniteTypeLocallyConstant Λ X.obj.smallEtaleTopology
-        ((sheafEquiv B X.obj X.property (ModuleCat.{u + 1} Λ)).functor.obj F) ↔
-      IsFiniteTypeLocallyConstant Λ (topology B X.obj X.property) F := by
+        ((Stacks.AlgebraicGeometry.SmallEtale.sheafEquiv B X.obj X.property (ModuleCat.{u + 1} Λ)).functor.obj F) ↔
+      IsFiniteTypeLocallyConstant Λ (Stacks.AlgebraicGeometry.SmallEtale.topology B X.obj X.property) F := by
   have : ObjectProperty.IsClosedUnderIsomorphisms
-      (fun F : Sheaf (topology B X.obj X.property) (ModuleCat.{u + 1} Λ) ↦
-        IsFiniteTypeLocallyConstant Λ (topology B X.obj X.property) F) :=
+      (fun F : Sheaf (Stacks.AlgebraicGeometry.SmallEtale.topology B X.obj X.property) (ModuleCat.{u + 1} Λ) ↦
+        IsFiniteTypeLocallyConstant Λ (Stacks.AlgebraicGeometry.SmallEtale.topology B X.obj X.property) F) :=
     isClosedUnderIsomorphisms_isFiniteTypeLocallyConstantModuleSheaf.{u, u + 1, u + 1, r}
-      (topology B X.obj X.property) Λ
-  rw [← isFiniteTypeLocallyConstant_sheafEquiv_inverse_iff B X Λ
-    ((sheafEquiv B X.obj X.property (ModuleCat.{u + 1} Λ)).functor.obj F)]
-  exact prop_inverse_functor_obj_iff _ _ F
+      (Stacks.AlgebraicGeometry.SmallEtale.topology B X.obj X.property) Λ
+  rw [← Stacks.AlgebraicGeometry.SmallEtale.isFiniteTypeLocallyConstant_sheafEquiv_inverse_iff B X Λ
+    ((Stacks.AlgebraicGeometry.SmallEtale.sheafEquiv B X.obj X.property (ModuleCat.{u + 1} Λ)).functor.obj F)]
+  exact Stacks.AlgebraicGeometry.prop_inverse_functor_obj_iff _ _ F
 
 /-- **The finite type locally constant sheaves of `Λ`-modules of the two small étale sites are
 the same category.** The equivalence of sheaf categories restricts to the two full subcategories
 because `AlgebraicGeometry.SmallEtale.isFiniteTypeLocallyConstant_sheafEquiv_functor_iff` says
 that the condition on Mathlib's site pulls back along it to the condition on the site of
 Stacks 021B. -/
-public noncomputable def finiteTypeLocallyConstantSheafEquiv :
+public noncomputable def _root_.Stacks.AlgebraicGeometry.SmallEtale.finiteTypeLocallyConstantSheafEquiv :
     ObjectProperty.FullSubcategory
-        (fun F : Sheaf (topology B X.obj X.property) (ModuleCat.{u + 1} Λ) ↦
-          IsFiniteTypeLocallyConstant Λ (topology B X.obj X.property) F) ≌
+        (fun F : Sheaf (Stacks.AlgebraicGeometry.SmallEtale.topology B X.obj X.property) (ModuleCat.{u + 1} Λ) ↦
+          IsFiniteTypeLocallyConstant Λ (Stacks.AlgebraicGeometry.SmallEtale.topology B X.obj X.property) F) ≌
       ObjectProperty.FullSubcategory
         (fun F : Sheaf X.obj.smallEtaleTopology (ModuleCat.{u + 1} Λ) ↦
           IsFiniteTypeLocallyConstant Λ X.obj.smallEtaleTopology F) :=
@@ -267,8 +267,8 @@ public noncomputable def finiteTypeLocallyConstantSheafEquiv :
         IsFiniteTypeLocallyConstant Λ X.obj.smallEtaleTopology F) :=
     isClosedUnderIsomorphisms_isFiniteTypeLocallyConstantModuleSheaf.{u, u + 1, u + 1, r}
       X.obj.smallEtaleTopology Λ
-  Equivalence.congrFullSubcategory (sheafEquiv B X.obj X.property (ModuleCat.{u + 1} Λ))
-    (funext fun F ↦ propext (isFiniteTypeLocallyConstant_sheafEquiv_functor_iff B X Λ F))
+  Equivalence.congrFullSubcategory (Stacks.AlgebraicGeometry.SmallEtale.sheafEquiv B X.obj X.property (ModuleCat.{u + 1} Λ))
+    (funext fun F ↦ propext (Stacks.AlgebraicGeometry.SmallEtale.isFiniteTypeLocallyConstant_sheafEquiv_functor_iff B X Λ F))
 
 end Modules
 
@@ -280,53 +280,53 @@ section Sets
 sets.** A sheaf of sets on Mathlib's small étale site becomes, on the slice at the image of `V`,
 the constant sheaf on a finite set exactly when its restriction to the site of Stacks 021B does
 so on the slice at `V`. -/
-public theorem isConstantFiniteOver_sheafEquiv_inverse_iff
+public theorem _root_.Stacks.AlgebraicGeometry.SmallEtale.isConstantFiniteOver_sheafEquiv_inverse_iff
     (F : Sheaf X.obj.smallEtaleTopology (Type (u + 1)))
-    (V : SmallEtale B X.obj X.property) :
-    IsConstantFiniteOver.{u, u + 1, u + 1} (topology B X.obj X.property) V
-        ((sheafEquiv B X.obj X.property (Type (u + 1))).inverse.obj F) ↔
+    (V : Stacks.AlgebraicGeometry.SmallEtale B X.obj X.property) :
+    IsConstantFiniteOver.{u, u + 1, u + 1} (Stacks.AlgebraicGeometry.SmallEtale.topology B X.obj X.property) V
+        ((Stacks.AlgebraicGeometry.SmallEtale.sheafEquiv B X.obj X.property (Type (u + 1))).inverse.obj F) ↔
       IsConstantFiniteOver.{u, u + 1, u + 1} X.obj.smallEtaleTopology
-        ((toEtaleSite B X.obj X.property).obj V) F :=
+        ((Stacks.AlgebraicGeometry.SmallEtale.toEtaleSite B X.obj X.property).obj V) F :=
   exists_congr fun E ↦ and_congr_right fun _ ↦
     nonempty_constantSheaf_iso_overPullback_sheafPushforward_iff
-      (topology B X.obj X.property) X.obj.smallEtaleTopology
-      (toEtaleSite B X.obj X.property) (Type (u + 1)) V E F
+      (Stacks.AlgebraicGeometry.SmallEtale.topology B X.obj X.property) X.obj.smallEtaleTopology
+      (Stacks.AlgebraicGeometry.SmallEtale.toEtaleSite B X.obj X.property) (Type (u + 1)) V E F
 
 /-- **Finite local constancy of a sheaf of sets transports to the site of Stacks 021B.** -/
-public theorem isFiniteLocallyConstant_sheafEquiv_inverse_iff
+public theorem _root_.Stacks.AlgebraicGeometry.SmallEtale.isFiniteLocallyConstant_sheafEquiv_inverse_iff
     (F : Sheaf X.obj.smallEtaleTopology (Type (u + 1))) :
-    IsFiniteLocallyConstant (topology B X.obj X.property)
-        ((sheafEquiv B X.obj X.property (Type (u + 1))).inverse.obj F) ↔
+    IsFiniteLocallyConstant (Stacks.AlgebraicGeometry.SmallEtale.topology B X.obj X.property)
+        ((Stacks.AlgebraicGeometry.SmallEtale.sheafEquiv B X.obj X.property (Type (u + 1))).inverse.obj F) ↔
       IsFiniteLocallyConstant X.obj.smallEtaleTopology F := by
   have h := Stacks.Sites.forall_exists_cover_iff_of_isDenseSubsite
-    (topology B X.obj X.property) X.obj.smallEtaleTopology (toEtaleSite B X.obj X.property)
-    (T := fun V ↦ IsConstantFiniteOver.{u, u + 1, u + 1} (topology B X.obj X.property) V
-      ((sheafEquiv B X.obj X.property (Type (u + 1))).inverse.obj F))
+    (Stacks.AlgebraicGeometry.SmallEtale.topology B X.obj X.property) X.obj.smallEtaleTopology (Stacks.AlgebraicGeometry.SmallEtale.toEtaleSite B X.obj X.property)
+    (T := fun V ↦ IsConstantFiniteOver.{u, u + 1, u + 1} (Stacks.AlgebraicGeometry.SmallEtale.topology B X.obj X.property) V
+      ((Stacks.AlgebraicGeometry.SmallEtale.sheafEquiv B X.obj X.property (Type (u + 1))).inverse.obj F))
     (T' := fun W ↦ IsConstantFiniteOver.{u, u + 1, u + 1} X.obj.smallEtaleTopology W F)
     (fun g hh ↦ IsConstantFiniteOver.restrict _ g hh)
     (fun g hh ↦ IsConstantFiniteOver.restrict _ g hh)
-    (isConstantFiniteOver_sheafEquiv_inverse_iff B X F)
+    (Stacks.AlgebraicGeometry.SmallEtale.isConstantFiniteOver_sheafEquiv_inverse_iff B X F)
   exact ⟨fun hF ↦ ⟨h.1 hF.exists_finite_cover⟩, fun hF ↦ ⟨h.2 hF.exists_finite_cover⟩⟩
 
 /-- **Finite local constancy of a sheaf of sets transports to Mathlib's small étale site.** -/
-public theorem isFiniteLocallyConstant_sheafEquiv_functor_iff
-    (F : Sheaf (topology B X.obj X.property) (Type (u + 1))) :
+public theorem _root_.Stacks.AlgebraicGeometry.SmallEtale.isFiniteLocallyConstant_sheafEquiv_functor_iff
+    (F : Sheaf (Stacks.AlgebraicGeometry.SmallEtale.topology B X.obj X.property) (Type (u + 1))) :
     IsFiniteLocallyConstant X.obj.smallEtaleTopology
-        ((sheafEquiv B X.obj X.property (Type (u + 1))).functor.obj F) ↔
-      IsFiniteLocallyConstant (topology B X.obj X.property) F := by
-  rw [← isFiniteLocallyConstant_sheafEquiv_inverse_iff B X
-    ((sheafEquiv B X.obj X.property (Type (u + 1))).functor.obj F)]
-  exact prop_inverse_functor_obj_iff _ _ F
+        ((Stacks.AlgebraicGeometry.SmallEtale.sheafEquiv B X.obj X.property (Type (u + 1))).functor.obj F) ↔
+      IsFiniteLocallyConstant (Stacks.AlgebraicGeometry.SmallEtale.topology B X.obj X.property) F := by
+  rw [← Stacks.AlgebraicGeometry.SmallEtale.isFiniteLocallyConstant_sheafEquiv_inverse_iff B X
+    ((Stacks.AlgebraicGeometry.SmallEtale.sheafEquiv B X.obj X.property (Type (u + 1))).functor.obj F)]
+  exact Stacks.AlgebraicGeometry.prop_inverse_functor_obj_iff _ _ F
 
 /-- **The finite locally constant sheaves of sets of the two small étale sites are the same
 category.** -/
-public noncomputable def finiteLocallyConstantSheafEquiv :
-    FiniteLocallyConstantSheaf B X ≌
+public noncomputable def _root_.Stacks.AlgebraicGeometry.SmallEtale.finiteLocallyConstantSheafEquiv :
+    Stacks.AlgebraicGeometry.FiniteLocallyConstantSheaf B X ≌
       ObjectProperty.FullSubcategory
         (fun F : Sheaf X.obj.smallEtaleTopology (Type (u + 1)) ↦
           IsFiniteLocallyConstant X.obj.smallEtaleTopology F) :=
-  Equivalence.congrFullSubcategory (sheafEquiv B X.obj X.property (Type (u + 1)))
-    (funext fun F ↦ propext (isFiniteLocallyConstant_sheafEquiv_functor_iff B X F))
+  Equivalence.congrFullSubcategory (Stacks.AlgebraicGeometry.SmallEtale.sheafEquiv B X.obj X.property (Type (u + 1)))
+    (funext fun F ↦ propext (Stacks.AlgebraicGeometry.SmallEtale.isFiniteLocallyConstant_sheafEquiv_functor_iff B X F))
 
 end Sets
 
@@ -336,7 +336,7 @@ end SmallEtale
 
 section FundamentalGroup
 
-variable [ConnectedSpace X.obj] (x : GeometricPoint X.obj)
+variable [ConnectedSpace X.obj] (x : Stacks.AlgebraicGeometry.GeometricPoint X.obj)
 
 /-- **Stacks Project, Tag 0DV5, part (3), on Mathlib's small étale site.** For a connected
 scheme `X` with a geometric point `x` and a finite ring `Λ`, the finite type locally constant
@@ -346,15 +346,15 @@ finite `Λ`-modules endowed with a commuting continuous action of `π₁(X, x)`.
 This is `AlgebraicGeometry.finiteTypeLocallyConstantModuleSheafEquivalence`, which is stated on
 the small étale site of Stacks 021B, read through
 `AlgebraicGeometry.SmallEtale.finiteTypeLocallyConstantSheafEquiv`. -/
-public noncomputable def finiteTypeLocallyConstantModuleSheafEquivalenceEtaleSite
+public noncomputable def _root_.Stacks.AlgebraicGeometry.finiteTypeLocallyConstantModuleSheafEquivalenceEtaleSite
     (Λ : Type r) [Ring Λ] [Finite Λ] :
     ObjectProperty.FullSubcategory
         (fun F : Sheaf X.obj.smallEtaleTopology (ModuleCat.{u + 1} Λ) ↦
           IsFiniteTypeLocallyConstant Λ X.obj.smallEtaleTopology F) ≌
       Stacks.GroupCohomology.FiniteTypeContinuousModule.{r, u + 1, u + 1} Λ
-        (EtaleFundamentalGroup X.obj x) :=
-  (SmallEtale.finiteTypeLocallyConstantSheafEquiv B X Λ).symm.trans
-    (finiteTypeLocallyConstantModuleSheafEquivalence B X x Λ)
+        (Stacks.AlgebraicGeometry.EtaleFundamentalGroup X.obj x) :=
+  (Stacks.AlgebraicGeometry.SmallEtale.finiteTypeLocallyConstantSheafEquiv B X Λ).symm.trans
+    (Stacks.AlgebraicGeometry.finiteTypeLocallyConstantModuleSheafEquivalence B X x Λ)
 
 /-- **Stacks Project, Tag 0DV5, part (1), on Mathlib's small étale site.** For a connected
 scheme `X` with a geometric point `x`, the finite locally constant sheaves of sets on
@@ -363,13 +363,13 @@ continuous action of `π₁(X, x)`.
 
 This is `AlgebraicGeometry.finiteLocallyConstantSetsEquivalence` read through
 `AlgebraicGeometry.SmallEtale.finiteLocallyConstantSheafEquiv`. -/
-public noncomputable def finiteLocallyConstantSetsEquivalenceEtaleSite :
+public noncomputable def _root_.Stacks.AlgebraicGeometry.finiteLocallyConstantSetsEquivalenceEtaleSite :
     ObjectProperty.FullSubcategory
         (fun F : Sheaf X.obj.smallEtaleTopology (Type (u + 1)) ↦
           IsFiniteLocallyConstant X.obj.smallEtaleTopology F) ≌
-      ContAction FintypeCat.{u + 1} (EtaleFundamentalGroup X.obj x) :=
-  (SmallEtale.finiteLocallyConstantSheafEquiv B X).symm.trans
-    (finiteLocallyConstantSetsEquivalence B X x)
+      ContAction FintypeCat.{u + 1} (Stacks.AlgebraicGeometry.EtaleFundamentalGroup X.obj x) :=
+  (Stacks.AlgebraicGeometry.SmallEtale.finiteLocallyConstantSheafEquiv B X).symm.trans
+    (Stacks.AlgebraicGeometry.finiteLocallyConstantSetsEquivalence B X x)
 
 end FundamentalGroup
 

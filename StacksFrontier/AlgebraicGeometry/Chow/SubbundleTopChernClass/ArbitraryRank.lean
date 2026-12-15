@@ -73,7 +73,7 @@ theorem isFiniteLocallyFreeOfRank_pullback_ι_of_le_rankLocus (F : X.Modules)
     (h : U ≤ rankLocus F r) :
     AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u}
       ((Scheme.Modules.pullback U.ι).obj F) r :=
-  Scheme.Modules.isFiniteLocallyFreeOfRank_pullback_of_fiberRank_eq F U r fun x hx ↦
+  AlgebraicGeometry.Scheme.Modules.isFiniteLocallyFreeOfRank_pullback_of_fiberRank_eq F U r fun x hx ↦
     (fiberRank_eq_moduleRank F x).trans (h hx)
 
 /-- In a short exact sequence `0 ⟶ 𝒩' ⟶ 𝒩 ⟶ ℰ ⟶ 0` of finite locally free modules, on an open
@@ -89,7 +89,7 @@ theorem isFiniteLocallyFreeOfRank_pullback_ι_of_shortExact (N' N E : X.Modules)
     AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u}
       ((Scheme.Modules.pullback U.ι).obj N) (r' + e) :=
   GenuineChern.isFiniteLocallyFreeOfRank_of_shortExact _
-    (Scheme.Modules.shortExact_map_pullback_of_isFiniteLocallyFree U.ι _ hseq) r' e
+    (AlgebraicGeometry.Scheme.Modules.shortExact_map_pullback_of_isFiniteLocallyFree U.ι _ hseq) r' e
     (isFiniteLocallyFreeOfRank_pullback_ι_of_le_rankLocus N' U r' hN')
     (isFiniteLocallyFreeOfRank_pullback_ι_of_le_rankLocus E U e hE)
 
@@ -238,7 +238,7 @@ theorem subbundleEmbeddingRestrict_pushforward_flatPullback_eq_topChernCap (U : 
   set γ := flatPullbackChow C (q ≫ (U.ι ≫ sX)) (U.ι ≫ sX) q rfl (r' + e)
     (dualVectorBundleToBase_relativeDimension _ (r' + e)) k
     (flatPullbackFactorsThroughRationalEquivalence_general C _ _ _ rfl _ _ k) β
-  have hS := Scheme.Modules.shortExact_map_pullback_of_isFiniteLocallyFree U.ι _ hseq
+  have hS := AlgebraicGeometry.Scheme.Modules.shortExact_map_pullback_of_isFiniteLocallyFree U.ι _ hseq
   have hA := subbundleEmbedding_pushforward_flatPullback_heq_chernCap C (U.ι ≫ sX)
     ((Scheme.Modules.pullback U.ι).obj N') ((Scheme.Modules.pullback U.ι).obj N)
     ((Scheme.Modules.pullback U.ι).obj E) r' (r' + e) e ((Scheme.Modules.pullback U.ι).map inc)

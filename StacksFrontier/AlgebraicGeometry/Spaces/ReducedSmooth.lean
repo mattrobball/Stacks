@@ -40,15 +40,17 @@ also outside the chapter range this work is scoped to.
 * [Stacks Project, Tag 02X1](https://stacks.math.columbia.edu/tag/02X1)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **Stacks 0GB3, reducedness of the source.** If a morphism of algebraic spaces over `S` is
 smooth and its target is reduced, then its source is reduced. -/
@@ -56,16 +58,17 @@ theorem isReduced_of_isSmooth
     {X Y : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
     (hX : IsAlgebraicSpace B S hS X) (hY : IsAlgebraicSpace B S hS Y)
     (f : X ⟶ Y) (hf : IsSmooth B S hS f)
-    (hred : HasEtaleLocalProperty B S hS Y (fun T : Scheme.{u} => IsReduced T)) :
-    HasEtaleLocalProperty B S hS X (fun T : Scheme.{u} => IsReduced T) := by
+    (hred : HasEtaleLocalProperty B S hS Y (fun T : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsReduced T)) :
+    HasEtaleLocalProperty B S hS X (fun T : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsReduced T) := by
   obtain ⟨V, q, hq_surj, hq_etale, hV⟩ := hred
   obtain ⟨U, p, α, hcomm, hp_surj, hp_etale⟩ :=
     exists_surjective_etale_presentation_lift B S hS hX hY f V q hq_surj hq_etale
   have hsm := hf U V p q α hp_etale hq_etale hcomm.symm
   exact ⟨U, p, hp_surj, hp_etale,
-    prop_of_smooth (fun T : Scheme.{u} => IsReduced T)
+    prop_of_smooth (fun T : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsReduced T)
       ((BigFppfOver.toScheme B S hS).map α) hsm hV⟩
 
 end AlgebraicGeometry.Space
 
 end
+end Stacks

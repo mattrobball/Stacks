@@ -68,15 +68,17 @@ site being `u` and that of the three categories `u + 1`.
 * [Stacks Project, Tag 0DTG](https://stacks.math.columbia.edu/tag/0DTG)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
-variable {C : BigFppfSite.{u}} {S : Scheme.{u}} {hS : C.Contains S}
+variable {C : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : C.Contains S}
   {B : AlgebraicSpaces C S hS}
 
 /-! ### The two legs of the cospan -/
@@ -84,9 +86,9 @@ variable {C : BigFppfSite.{u}} {S : Scheme.{u}} {hS : C.Contains S}
 /-- **The universe-enlarged fibred category of an algebraic space is fibred in sets.** Its fibres
 are the sets of sections of the underlying sheaf, as they are before the enlargement. -/
 theorem isFiberedInSets_liftedFibredCategory (X : AlgebraicSpaces C S hS) :
-    (liftedFibredCategory X).p.IsFiberedInSets := by
-  have : (fibredCategory C S hS X.obj).val.p.IsFiberedInSets :=
-    inferInstanceAs (PresheafOfCategories.discreteProjection X.obj).IsFiberedInSets
+    (CategoryTheory.Functor.IsFiberedInSets (liftedFibredCategory X).p) := by
+  have : (CategoryTheory.Functor.IsFiberedInSets (fibredCategory C S hS X.obj).val.p) :=
+    inferInstanceAs (CategoryTheory.Functor.IsFiberedInSets (CategoryTheory.PresheafOfCategories.discreteProjection X.obj))
   exact isFiberedInSets_uliftHom _
 
 /-- **In the enlarged fibred category of an algebraic space the domain of a morphism is
@@ -100,7 +102,7 @@ theorem obj_eq_of_isHomLift_lifted {X : AlgebraicSpaces C S hS}
   have := isFiberedInSets_liftedFibredCategory X
   have := h₁
   have := h₂
-  exact (Functor.IsFiberedInSets.eq_of_isHomLift (liftedFibredCategory X).p f φ₁ φ₂).choose
+  exact (CategoryTheory.Functor.IsFiberedInSets.eq_of_isHomLift (liftedFibredCategory X).p f φ₁ φ₂).choose
 
 
 /-- **The structure arrow of Stacks 044R is a 1-morphism of fibred categories.** It is strictly
@@ -108,14 +110,14 @@ over the site, and preservation of strongly cartesian morphisms is free because 
 fibred category of an algebraic space is fibred in groupoids. -/
 theorem isFibredOneMorphism_liftedQuotientStackToBase
     (H : GroupoidInAlgebraicSpaces C S hS B) :
-    Functor.IsFibredOneMorphism (quotientStack H).p (liftedFibredCategory B).p
+    CategoryTheory.Functor.IsFibredOneMorphism (quotientStack H).p (liftedFibredCategory B).p
       (liftedQuotientStackToBase H).toFunctor :=
   (isFiberedInGroupoids_liftedFibredCategory B).isFibredOneMorphism
     (liftedQuotientStackToBase H).w
 
 /-- **The enlarged 1-morphism of Stacks 0458 is a 1-morphism of fibred categories.** -/
 theorem isFibredOneMorphism_liftedAssociatedMap {X Y : AlgebraicSpaces C S hS} (a : X ⟶ Y) :
-    Functor.IsFibredOneMorphism (liftedFibredCategory X).p (liftedFibredCategory Y).p
+    CategoryTheory.Functor.IsFibredOneMorphism (liftedFibredCategory X).p (liftedFibredCategory Y).p
       (liftedAssociatedMap a).toFunctor :=
   (isFiberedInGroupoids_liftedFibredCategory Y).isFibredOneMorphism (liftedAssociatedMap a).w
 
@@ -132,7 +134,7 @@ variable (G : GroupoidInAlgebraicSpaces C S hS B) {X X' : AlgebraicSpaces C S hS
 fppf site: the 2-fibre product of the structure arrow of Stacks 044R for the groupoid read over
 its invariant target and the enlarged 1-morphism of Stacks 0458 attached to `g`. -/
 noncomputable abbrev baseChangeTwoFibreProductObj : Type (u + 1) :=
-  TwoFibreProductOver (quotientStack (invariantTargetGroupoid G XtoB φ hφB hφ)).p
+  CategoryTheory.TwoFibreProductOver (quotientStack (invariantTargetGroupoid G XtoB φ hφB hφ)).p
     (liftedFibredCategory X').p (liftedFibredCategory X).p
     (liftedQuotientStackToBase (invariantTargetGroupoid G XtoB φ hφB hφ)).toFunctor
     (liftedAssociatedMap g).toFunctor
@@ -140,14 +142,14 @@ noncomputable abbrev baseChangeTwoFibreProductObj : Type (u + 1) :=
 /-- The structure functor of the 2-fibre product `[U/R] ×_{𝒮_X} 𝒮_{X'}`. -/
 noncomputable abbrev baseChangeTwoFibreProduct :
     baseChangeTwoFibreProductObj G XtoB g φ hφB hφ ⥤ BigFppfOver C S hS :=
-  TwoFibreProductOver.structureFunctor _ _ _ _ _
+  CategoryTheory.TwoFibreProductOver.structureFunctor _ _ _ _ _
 
 /-- **Stacks 0041** for the 2-fibre product `[U/R] ×_{𝒮_X} 𝒮_{X'}`: it is fibred in groupoids,
 because the quotient stack and the two enlarged object-space stacks are and the two legs are
 strictly over the site. -/
 theorem isFiberedInGroupoids_baseChangeTwoFibreProduct :
-    (baseChangeTwoFibreProduct G XtoB g φ hφB hφ).IsFiberedInGroupoids :=
-  TwoFibreProductOver.isFiberedInGroupoids _ _ _ _ _
+    (CategoryTheory.Functor.IsFiberedInGroupoids (baseChangeTwoFibreProduct G XtoB g φ hφB hφ)) :=
+  CategoryTheory.TwoFibreProductOver.isFiberedInGroupoids _ _ _ _ _
     (isFiberedInGroupoids_quotientStack (invariantTargetGroupoid G XtoB φ hφB hφ))
     (isFiberedInGroupoids_liftedFibredCategory X')
     (isFiberedInGroupoids_liftedFibredCategory X)
@@ -157,9 +159,9 @@ theorem isFiberedInGroupoids_baseChangeTwoFibreProduct :
 /-- The 2-fibre product `[U/R] ×_{𝒮_X} 𝒮_{X'}` is a stack over the big fppf site; the public
 statements about it are consequences of this. -/
 private theorem isStack_baseChangeTwoFibreProduct_aux :
-    Functor.IsStack (baseChangeTwoFibreProduct G XtoB g φ hφB hφ)
+    CategoryTheory.Functor.IsStack (baseChangeTwoFibreProduct G XtoB g φ hφB hφ)
       (BigFppfOver.topology C S hS) :=
-  TwoFibreProductOver.isStack_structureFunctor _ _ _ _ _
+  CategoryTheory.TwoFibreProductOver.isStack_structureFunctor _ _ _ _ _
     (BigFppfOver.topology C S hS)
     (isStack_quotientStack (invariantTargetGroupoid G XtoB φ hφB hφ))
     (liftedFibredCategory_isStack X') (liftedFibredCategory_isStack X)
@@ -178,22 +180,22 @@ theorem isMorSheaf_baseChangeTwoFibreProduct (T : BigFppfOver C S hS)
     (x y : have := isFibered_baseChangeTwoFibreProduct G XtoB g φ hφB hφ
       (baseChangeTwoFibreProduct G XtoB g φ hφB hφ).Fiber T) :
     have := isFibered_baseChangeTwoFibreProduct G XtoB g φ hφB hφ
-    Functor.IsMorSheaf (baseChangeTwoFibreProduct G XtoB g φ hφB hφ)
+    CategoryTheory.Functor.IsMorSheaf (baseChangeTwoFibreProduct G XtoB g φ hφB hφ)
       (BigFppfOver.topology C S hS) T x y :=
   (isStack_baseChangeTwoFibreProduct_aux G XtoB g φ hφB hφ).isMorSheaf T x y
 
 /-- **Stacks 026G for the 2-fibre product `[U/R] ×_{𝒮_X} 𝒮_{X'}`**: it is a stack over the big
 fppf site. -/
 theorem isStack_baseChangeTwoFibreProduct :
-    Functor.IsStack (baseChangeTwoFibreProduct G XtoB g φ hφB hφ)
+    CategoryTheory.Functor.IsStack (baseChangeTwoFibreProduct G XtoB g φ hφB hφ)
       (BigFppfOver.topology C S hS) :=
   isStack_baseChangeTwoFibreProduct_aux G XtoB g φ hφB hφ
 
 /-- **Stacks 02ZI for the 2-fibre product `[U/R] ×_{𝒮_X} 𝒮_{X'}`**: it is a stack in groupoids
 over the big fppf site. -/
 theorem isStackInGroupoids_baseChangeTwoFibreProduct :
-    (baseChangeTwoFibreProduct G XtoB g φ hφB hφ).IsStackInGroupoids
-      (BigFppfOver.topology C S hS) :=
+    (CategoryTheory.Functor.IsStackInGroupoids (baseChangeTwoFibreProduct G XtoB g φ hφB hφ)
+      (BigFppfOver.topology C S hS)) :=
   (isStack_baseChangeTwoFibreProduct G XtoB g φ hφB hφ).isStackInGroupoids
     (isFiberedInGroupoids_baseChangeTwoFibreProduct G XtoB g φ hφB hφ)
 
@@ -202,3 +204,4 @@ end BaseChange
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

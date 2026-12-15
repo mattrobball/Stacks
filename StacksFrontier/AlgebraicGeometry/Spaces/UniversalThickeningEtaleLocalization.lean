@@ -130,15 +130,17 @@ of Stacks 0602 is carried as a hypothesis rather than derived from it, exactly a
 * [Stacks Project, Tag 04CO](https://stacks.math.columbia.edu/tag/04CO)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /- Lean v4.35.0: instance search for these limits on presheaves of the big fppf site times out;
 supply them directly. -/
@@ -331,7 +333,7 @@ noncomputable def conormalModuleEtaleLocalizationIso {Z' V' : AlgebraicSpaces B 
       conormalModule B S hS V' ⟨V, hV⟩ := by
   -- Being cartesian over the inclusion of `Z` identifies `V` with the inverse image `g⁻¹(Z)`.
   obtain rfl : V = Z.val.preimage g.hom := by
-    have h := Subfunctor.range_eq_preimage_of_isPullback hsq.flip
+    have h := CategoryTheory.Subfunctor.range_eq_preimage_of_isPullback hsq.flip
     rwa [Subfunctor.range_ι, Subfunctor.range_ι] at h
   -- The projection is then the canonical one, the inclusion of a subfunctor being a
   -- monomorphism.
@@ -344,3 +346,4 @@ noncomputable def conormalModuleEtaleLocalizationIso {Z' V' : AlgebraicSpaces B 
 end AlgebraicGeometry.Space
 
 end
+end Stacks

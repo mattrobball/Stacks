@@ -186,7 +186,7 @@ end Tensor
 
 section Acyclicity
 
-variable {X : RingedSite.{u, v, w}} {Y : RingedSite.{u', v', w'}}
+variable {X : AlgebraicGeometry.RingedSite.{u, v, w}} {Y : AlgebraicGeometry.RingedSite.{u', v', w'}}
   [X.J.HasSheafCompose (forget RingCat.{w})] [Y.J.HasSheafCompose (forget RingCat.{w'})]
   [X.J.HasSheafCompose (forget₂ CommRingCat.{w} RingCat.{w})]
   [Y.J.HasSheafCompose (forget₂ CommRingCat.{w'} RingCat.{w'})]
@@ -220,7 +220,7 @@ inverse image, being exact, has produced another short exact sequence with torsi
 term, and `ext_eq_zero_of_isTorsionFree_largeSite` splits it. -/
 private lemma ext_eq_zero_of_abelianPushforward (T : Sheaf Y.J AddCommGrpCat.{w'})
     (hT : ∀ U, Module.IsTorsionFree ℤ (T.obj.obj U)) (n : ℕ)
-    (a : Ext.{x} T ((abelianPushforward (X : RingedSite.{u, v, w}).J f.toToposHom).obj
+    (a : Ext.{x} T ((abelianPushforward (X : AlgebraicGeometry.RingedSite.{u, v, w}).J f.toToposHom).obj
       ((SheafOfModules.toSheaf (ringSheaf X.O)).obj I)) (n + 1)) : a = 0 := by
   let adj := abelianInverseImageAdjPushforward X.J f.toToposHom
   refine ModuleSheafCohomology.ext_eq_zero_of_resolving
@@ -229,11 +229,11 @@ private lemma ext_eq_zero_of_abelianPushforward (T : Sheaf Y.J AddCommGrpCat.{w'
     (ModuleSheafCohomology.exists_isTorsionFree_epi Y.J) _
     (ModuleSheafCohomology.ext_one_eq_zero_of_extension _ _ fun S hS hP m => ?_) n T hT a
   obtain ⟨g, hg⟩ := exists_extension_of_ext_one_eq_zero
-    (ShortComplex.ShortExact.map_of_exact hS (Sites.abelianInverseImage f.toToposHom)) _
+    (ShortComplex.ShortExact.map_of_exact hS (CategoryTheory.Sites.abelianInverseImage f.toToposHom)) _
     (fun e => ext_eq_zero_of_isTorsionFree_largeSite.{w} X.J _ I _
       (isTorsionFree_abelianInverseImage f.toToposHom S.X₃ hP) 0 e)
     ((adj.homEquiv _ _).symm m)
-  have hg' : (Sites.abelianInverseImage f.toToposHom).map S.f ≫ g =
+  have hg' : (CategoryTheory.Sites.abelianInverseImage f.toToposHom).map S.f ≫ g =
     (adj.homEquiv _ _).symm m := hg
   exact ⟨adj.homEquiv _ _ g, by
     rw [← adj.homEquiv_naturality_left, hg', Equiv.apply_symm_apply]⟩
@@ -245,15 +245,15 @@ on the nose.  This is `Stacks.Cohomology.pushforwardModulesAbelianIso` with the 
 topos's object, morphism and section universes unrelated. -/
 def pushforwardModulesAbelianIsoLargeSource :
     pushforwardModules f ⋙ SheafOfModules.toSheaf (ringSheaf Y.O) ≅
-      SheafOfModules.toSheaf (ringSheaf (X : RingedSite.{u, v, w}).O) ⋙
+      SheafOfModules.toSheaf (ringSheaf (X : AlgebraicGeometry.RingedSite.{u, v, w}).O) ⋙
         abelianPushforward X.J f.toToposHom := by
   have : HasBinaryBiproducts (SheafOfModules.{w} (ringSheaf X.O)) :=
     HasBinaryBiproducts.of_hasBinaryProducts
   have : HasZeroObject (Sheaf Y.J AddCommGrpCat.{w'}) := hasZeroObject_of_hasTerminal_object
   have : HasZeroObject (Sheaf X.J AddCommGrpCat.{w}) := hasZeroObject_of_hasTerminal_object
-  have : (Sites.abelianInverseImage f.toToposHom).PreservesZeroMorphisms :=
+  have : (CategoryTheory.Sites.abelianInverseImage f.toToposHom).PreservesZeroMorphisms :=
     Functor.preservesZeroMorphisms_of_preserves_terminal_object
-  have : (Sites.abelianInverseImage f.toToposHom).Additive :=
+  have : (CategoryTheory.Sites.abelianInverseImage f.toToposHom).Additive :=
     Functor.additive_of_preserves_binary_products _
   have : (abelianPushforward X.J f.toToposHom).Additive :=
     (abelianInverseImageAdjPushforward X.J f.toToposHom).right_adjoint_additive
@@ -285,7 +285,7 @@ end Acyclicity
 
 section SheafCohomology
 
-variable {X : RingedSite.{u, v, w}} {Y : RingedSite.{u', w', w'}}
+variable {X : AlgebraicGeometry.RingedSite.{u, v, w}} {Y : AlgebraicGeometry.RingedSite.{u', w', w'}}
   [X.J.HasSheafCompose (forget RingCat.{w})] [Y.J.HasSheafCompose (forget RingCat.{w'})]
   [X.J.HasSheafCompose (forget₂ CommRingCat.{w} RingCat.{w})]
   [Y.J.HasSheafCompose (forget₂ CommRingCat.{w'} RingCat.{w'})]
@@ -313,10 +313,10 @@ theorem isZero_sheafH'_pushforwardModules_of_injective (V : Y.C) (p : ℕ) (hp :
     IsZero (Sheaf.H'.{x, w', u'} ((SheafOfModules.toSheaf (ringSheaf Y.O)).obj
       ((pushforwardModules f).obj I)) p V) := by
   rw [AddCommGrpCat.isZero_iff_subsingleton]
-  have := Presheaf.isIso_freeAbelianSheaf_map_of_W Y.J
+  have := CategoryTheory.Presheaf.isIso_freeAbelianSheaf_map_of_W Y.J
     (toSheafify Y.J (yoneda.obj V)) (Y.J.W_toSheafify _)
   exact Stacks.Cohomology.subsingleton_ext_of_iso
-    (asIso ((Presheaf.freeAbelianSheaf Y.J).map (toSheafify Y.J (yoneda.obj V)))) p
+    (asIso ((CategoryTheory.Presheaf.freeAbelianSheaf Y.J).map (toSheafify Y.J (yoneda.obj V)))) p
     (isTotallyAcyclic_pushforwardModules_of_injective_largeSource f I
       ((presheafToSheaf Y.J (Type w')).obj (yoneda.obj V)) p hp)
 

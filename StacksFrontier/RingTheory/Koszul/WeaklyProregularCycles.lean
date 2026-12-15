@@ -34,20 +34,22 @@ Stacks 0921 that a sequence in a Noetherian ring is weakly proregular.
 
 @[expose] public section
 
-open CategoryTheory
+namespace Stacks
+open _root_.CategoryTheory
 
 universe u
 
 namespace HomologicalComplex
+open scoped _root_.HomologicalComplex
 
 /-- A map of complexes is zero on homology iff it sends cycles to zero in the opcycles. -/
 private theorem homologyMap_eq_zero_iff_iCycles_comp {R : Type u} [CommRing R] {ι : Type*}
     {c : ComplexShape ι} {K L : HomologicalComplex (ModuleCat.{u} R) c} (φ : K ⟶ L) (i : ι) :
-    homologyMap φ i = 0 ↔ K.iCycles i ≫ φ.f i ≫ L.pOpcycles i = 0 := by
-  have h1 : K.homologyπ i ≫ homologyMap φ i ≫ L.homologyι i =
+    _root_.HomologicalComplex.homologyMap φ i = 0 ↔ K.iCycles i ≫ φ.f i ≫ L.pOpcycles i = 0 := by
+  have h1 : K.homologyπ i ≫ _root_.HomologicalComplex.homologyMap φ i ≫ L.homologyι i =
       K.iCycles i ≫ φ.f i ≫ L.pOpcycles i := by
-    rw [← Category.assoc, homologyπ_naturality, Category.assoc, homology_π_ι,
-      ← Category.assoc, cyclesMap_i, Category.assoc]
+    rw [← Category.assoc, _root_.HomologicalComplex.homologyπ_naturality, Category.assoc, _root_.HomologicalComplex.homology_π_ι,
+      ← Category.assoc, _root_.HomologicalComplex.cyclesMap_i, Category.assoc]
   rw [← h1, ← cancel_epi (K.homologyπ i), ← cancel_mono (L.homologyι i)]
   simp
 
@@ -57,7 +59,7 @@ theorem homologyMap_eq_zero_of_forall_mem_range {R : Type u} [CommRing R] {ι : 
     {c : ComplexShape ι} {K L : HomologicalComplex (ModuleCat.{u} R) c} (φ : K ⟶ L) (i : ι)
     (h : ∀ x : K.X i, K.d i (c.next i) x = 0 →
       φ.f i x ∈ LinearMap.range (L.d (c.prev i) i).hom) :
-    homologyMap φ i = 0 := by
+    _root_.HomologicalComplex.homologyMap φ i = 0 := by
   rw [homologyMap_eq_zero_iff_iCycles_comp]
   ext y
   have hy : K.d i (c.next i) (K.iCycles i y) = 0 := by
@@ -71,7 +73,7 @@ theorem homologyMap_eq_zero_of_forall_mem_range' {R : Type u} [CommRing R] {ι :
     {c : ComplexShape ι} {K L : HomologicalComplex (ModuleCat.{u} R) c} (φ : K ⟶ L)
     {h i k : ι} (hhi : c.Rel h i) (hik : c.Rel i k)
     (hφ : ∀ x : K.X i, K.d i k x = 0 → φ.f i x ∈ LinearMap.range (L.d h i).hom) :
-    homologyMap φ i = 0 := by
+    _root_.HomologicalComplex.homologyMap φ i = 0 := by
   refine homologyMap_eq_zero_of_forall_mem_range φ i fun x hx => ?_
   rw [c.prev_eq' hhi]
   rw [c.next_eq' hik] at hx
@@ -82,7 +84,7 @@ every cycle of degree `i` into the image of the differential arriving in degree 
 any index related to `i`. -/
 theorem mem_range_d_of_homologyMap_eq_zero {R : Type u} [CommRing R] {ι : Type*}
     {c : ComplexShape ι} {K L : HomologicalComplex (ModuleCat.{u} R) c} (φ : K ⟶ L)
-    {h i k : ι} (hhi : c.Rel h i) (hik : c.Rel i k) (hφ : homologyMap φ i = 0)
+    {h i k : ι} (hhi : c.Rel h i) (hik : c.Rel i k) (hφ : _root_.HomologicalComplex.homologyMap φ i = 0)
     {x : K.X i} (hx : K.d i k x = 0) : φ.f i x ∈ LinearMap.range (L.d h i).hom := by
   have hzero := (homologyMap_eq_zero_iff_iCycles_comp φ i).1 hφ
   have hx' : K.d i (c.next i) x = 0 := by rwa [c.next_eq' hik]
@@ -165,3 +167,4 @@ theorem isWeaklyProregular_of_isNoetherianRing [IsNoetherianRing R] (f : Fin r �
   exact ⟨N + 1, by omega, fun j => killsKoszulHomology_of_le f hN (Nat.le_succ N) (h j)⟩
 
 end Koszul
+end Stacks

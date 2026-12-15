@@ -57,13 +57,15 @@ the closed immersion `i` induces the topology of `Z` from it.
 * [Stacks Project, Tag 02O6](https://stacks.math.columbia.edu/tag/02O6)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 open Stacks.SheafOfModules.Invertible
 open Stacks.Divisors
@@ -90,13 +92,13 @@ Tag 0BEU's data, being a consequence of `hd`, and it is discharged in
 the tag with no bound to supply. This form keeps its own registration. -/
 @[stacks 0BEU "taking the divisor's dimension bound as an argument"]
 public theorem intersectionNumber_eq_of_isEffectiveCartierDivisor
-    (k : Type u) [Field k] {X Z : Scheme.{u}} (f : X ⟶ Spec (.of k)) [IsProper f]
-    (i : Z ⟶ X) [IsClosedImmersion i] (d : ℕ)
+    (k : Type u) [Field k] {X Z : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ AlgebraicGeometry.Spec (.of k)) [AlgebraicGeometry.IsProper f]
+    (i : Z ⟶ X) [AlgebraicGeometry.IsClosedImmersion i] (d : ℕ)
     (hd : topologicalKrullDim Z ≤ (d + 1 : ℕ)) (L : Fin (d + 1) → X.Modules)
     [∀ t, SheafOfModules.IsInvertible X.presheaf X.ringCatSheaf.property (L t)]
     (Dv : Z.IdealSheafData) [hDv : IsEffectiveCartierDivisor Dv]
     (hdD : topologicalKrullDim Dv.subscheme ≤ d)
-    (hL : (Scheme.Modules.pullback i).obj (L 0) ≅ (invertibleSheaf Dv : Z.Modules)) :
+    (hL : (AlgebraicGeometry.Scheme.Modules.pullback i).obj (L 0) ≅ (invertibleSheaf Dv : Z.Modules)) :
     intersectionNumber k f i (d + 1) hd L =
       intersectionNumber k f (Dv.subschemeι ≫ i) d hdD fun t : Fin d => L t.succ :=
   intersectionNumber_eq_intersectionNumber_of_isEffectiveCartierDivisor k f i d hd L Dv hdD hL
@@ -110,14 +112,14 @@ Noetherian space; the bound is then
 `AlgebraicGeometry.topologicalKrullDim_subscheme_le_of_isEffectiveCartierDivisor`. -/
 @[ega "IV 4.1.2.1" "rare ⇒ dim(Z) < dim(Y)"]
 public theorem topologicalKrullDim_subscheme_le_of_isEffectiveCartierDivisor_of_isProper
-    (k : Type u) [Field k] {X Z : Scheme.{u}} (f : X ⟶ Spec (.of k)) [IsProper f]
-    (i : Z ⟶ X) [IsClosedImmersion i] (d : ℕ)
+    (k : Type u) [Field k] {X Z : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ AlgebraicGeometry.Spec (.of k)) [AlgebraicGeometry.IsProper f]
+    (i : Z ⟶ X) [AlgebraicGeometry.IsClosedImmersion i] (d : ℕ)
     (hd : topologicalKrullDim Z ≤ (d + 1 : ℕ)) (Dv : Z.IdealSheafData)
     [hDv : IsEffectiveCartierDivisor Dv] :
     topologicalKrullDim Dv.subscheme ≤ (d : WithBot ℕ∞) := by
-  have hln : IsLocallyNoetherian X := LocallyOfFiniteType.isLocallyNoetherian f
-  have hcpt : CompactSpace X := QuasiCompact.compactSpace_of_compactSpace f
-  have hnoe : IsNoetherian X := ⟨⟩
+  have hln : AlgebraicGeometry.IsLocallyNoetherian X := AlgebraicGeometry.LocallyOfFiniteType.isLocallyNoetherian f
+  have hcpt : CompactSpace X := AlgebraicGeometry.QuasiCompact.compactSpace_of_compactSpace f
+  have hnoe : AlgebraicGeometry.IsNoetherian X := ⟨⟩
   have hZ : TopologicalSpace.NoetherianSpace Z :=
     i.isEmbedding.toIsInducing.noetherianSpace
   exact topologicalKrullDim_subscheme_le_of_isEffectiveCartierDivisor Dv hDv d hd
@@ -140,12 +142,12 @@ since an effective Cartier divisor is nowhere dense and so loses a dimension. -/
 @[stacks 0BEU "the intersection number of a closed subscheme against invertible modules equals
 that of an effective Cartier divisor cutting out the first module's restriction"]
 public theorem intersectionNumber_eq_of_isEffectiveCartierDivisor'
-    (k : Type u) [Field k] {X Z : Scheme.{u}} (f : X ⟶ Spec (.of k)) [IsProper f]
-    (i : Z ⟶ X) [IsClosedImmersion i] (d : ℕ)
+    (k : Type u) [Field k] {X Z : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ AlgebraicGeometry.Spec (.of k)) [AlgebraicGeometry.IsProper f]
+    (i : Z ⟶ X) [AlgebraicGeometry.IsClosedImmersion i] (d : ℕ)
     (hd : topologicalKrullDim Z ≤ (d + 1 : ℕ)) (L : Fin (d + 1) → X.Modules)
     [∀ t, SheafOfModules.IsInvertible X.presheaf X.ringCatSheaf.property (L t)]
     (Dv : Z.IdealSheafData) [hDv : IsEffectiveCartierDivisor Dv]
-    (hL : (Scheme.Modules.pullback i).obj (L 0) ≅ (invertibleSheaf Dv : Z.Modules)) :
+    (hL : (AlgebraicGeometry.Scheme.Modules.pullback i).obj (L 0) ≅ (invertibleSheaf Dv : Z.Modules)) :
     intersectionNumber k f i (d + 1) hd L =
       intersectionNumber k f (Dv.subschemeι ≫ i) d
         (topologicalKrullDim_subscheme_le_of_isEffectiveCartierDivisor_of_isProper k f i d hd Dv)
@@ -155,3 +157,4 @@ public theorem intersectionNumber_eq_of_isEffectiveCartierDivisor'
 end AlgebraicGeometry
 
 end
+end Stacks

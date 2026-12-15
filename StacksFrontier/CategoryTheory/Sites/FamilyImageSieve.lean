@@ -18,6 +18,7 @@ single one globally.
   the image sieves of a jointly locally surjective family is a covering sieve.
 -/
 
+namespace Stacks
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits
@@ -25,6 +26,7 @@ open CategoryTheory CategoryTheory.Limits
 universe v u
 
 namespace CategoryTheory.Sheaf
+open scoped _root_.CategoryTheory.Sheaf
 
 /-- If the morphism out of the coproduct induced by `f i : X i ⟶ X` is locally surjective, then
 for every section `x` of `X` over `U` the supremum of the sieves on which `x` lifts along some
@@ -67,3 +69,4 @@ theorem iSup_imageSieve_mem_of_isLocallySurjective_sigmaDesc
 end CategoryTheory.Sheaf
 
 end
+end Stacks

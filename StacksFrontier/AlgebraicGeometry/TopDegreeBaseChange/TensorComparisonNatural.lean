@@ -125,12 +125,12 @@ theorem conjugateRestrict_naturality (H H' : X.Modules) (μ : H ⟶ H')
     (τ' : Scheme.Modules.restrict F (f ⁻¹ᵁ V).ι ⟶ Scheme.Modules.restrict H' (f ⁻¹ᵁ V).ι)
     (hτ : τ ≫ (Scheme.Modules.restrictFunctor (f ⁻¹ᵁ V).ι).map μ = τ') :
     ((rightDerivedPlusRestrictObjIso f V n F).inv ≫
-          ((Scheme.Modules.pushforward (f ∣_ V)).rightDerivedPlus (n : ℤ)).map τ ≫
+          ((CategoryTheory.Functor.rightDerivedPlus (Scheme.Modules.pushforward (f ∣_ V)) (n : ℤ))).map τ ≫
             (rightDerivedPlusRestrictObjIso f V n H).hom) ≫
         (Scheme.Modules.restrictFunctor V.ι).map
-          (((Scheme.Modules.pushforward f).rightDerivedPlus (n : ℤ)).map μ) =
+          (((CategoryTheory.Functor.rightDerivedPlus (Scheme.Modules.pushforward f) (n : ℤ))).map μ) =
       (rightDerivedPlusRestrictObjIso f V n F).inv ≫
-        ((Scheme.Modules.pushforward (f ∣_ V)).rightDerivedPlus (n : ℤ)).map τ' ≫
+        ((CategoryTheory.Functor.rightDerivedPlus (Scheme.Modules.pushforward (f ∣_ V)) (n : ℤ))).map τ' ≫
           (rightDerivedPlusRestrictObjIso f V n H').hom := by
   rw [← hτ, Functor.map_comp]
   simp only [Category.assoc]
@@ -144,18 +144,18 @@ variable (G G' : Y.Modules)
 theorem higherDirectImageTensorSection_naturality (ψ : G ⟶ G') (s : Γ(G, V)) :
     @CategoryStruct.comp _ _
         ((Scheme.Modules.restrictFunctor V.ι).obj
-          (((Scheme.Modules.pushforward f).rightDerivedPlus (n : ℤ)).obj F))
+          (((CategoryTheory.Functor.rightDerivedPlus (Scheme.Modules.pushforward f) (n : ℤ))).obj F))
         ((Scheme.Modules.restrictFunctor V.ι).obj
-          (((Scheme.Modules.pushforward f).rightDerivedPlus (n : ℤ)).obj
+          (((CategoryTheory.Functor.rightDerivedPlus (Scheme.Modules.pushforward f) (n : ℤ))).obj
             (((Stacks.SheafOfModules.Tensor.sheafTensor ⟨X.toRingedSpace.presheaf,
               X.toRingedSpace.IsSheaf⟩).obj F).obj ((Scheme.Modules.pullback f).obj G))))
         ((Scheme.Modules.restrictFunctor V.ι).obj
-          (((Scheme.Modules.pushforward f).rightDerivedPlus (n : ℤ)).obj
+          (((CategoryTheory.Functor.rightDerivedPlus (Scheme.Modules.pushforward f) (n : ℤ))).obj
             (((Stacks.SheafOfModules.Tensor.sheafTensor ⟨X.toRingedSpace.presheaf,
               X.toRingedSpace.IsSheaf⟩).obj F).obj ((Scheme.Modules.pullback f).obj G'))))
         (higherDirectImageTensorSection f F G n V s)
         ((Scheme.Modules.restrictFunctor V.ι).map
-          (((Scheme.Modules.pushforward f).rightDerivedPlus (n : ℤ)).map
+          (((CategoryTheory.Functor.rightDerivedPlus (Scheme.Modules.pushforward f) (n : ℤ))).map
             ((((Stacks.SheafOfModules.Tensor.sheafTensor ⟨X.toRingedSpace.presheaf,
               X.toRingedSpace.IsSheaf⟩).obj F).map ((Scheme.Modules.pullback f).map ψ))))) =
       higherDirectImageTensorSection f F G' n V (ψ.app V s) := by
@@ -172,7 +172,7 @@ theorem higherDirectImageTensorSection_naturality (ψ : G ⟶ G') (s : Γ(G, V))
 /-- **The candidate value on sections is natural in `G`.** -/
 theorem tensorTopSection_naturality (ψ : G ⟶ G') (s : Γ(G, V))
     (a : Γ(topDirectImage f F n, V)) :
-    (((Scheme.Modules.pushforward f).rightDerivedPlus (n : ℤ)).map
+    (((CategoryTheory.Functor.rightDerivedPlus (Scheme.Modules.pushforward f) (n : ℤ))).map
           ((((Stacks.SheafOfModules.Tensor.sheafTensor ⟨X.toRingedSpace.presheaf,
             X.toRingedSpace.IsSheaf⟩).obj F).map ((Scheme.Modules.pullback f).map ψ)))).app V
         (tensorTopSection f F G n V s a) =
@@ -189,7 +189,7 @@ theorem higherDirectImageTensorMap_naturality (ψ : G ⟶ G') :
       Y.toRingedSpace.IsSheaf⟩).obj (topDirectImage f F n)).map ψ) ≫
         higherDirectImageTensorMap f F G' n =
       higherDirectImageTensorMap f F G n ≫
-        ((Scheme.Modules.pushforward f).rightDerivedPlus (n : ℤ)).map
+        ((CategoryTheory.Functor.rightDerivedPlus (Scheme.Modules.pushforward f) (n : ℤ))).map
           ((((Stacks.SheafOfModules.Tensor.sheafTensor ⟨X.toRingedSpace.presheaf,
             X.toRingedSpace.IsSheaf⟩).obj F).map ((Scheme.Modules.pullback f).map ψ))) := by
   refine hom_ext_of_tensorSection fun W a t => ?_

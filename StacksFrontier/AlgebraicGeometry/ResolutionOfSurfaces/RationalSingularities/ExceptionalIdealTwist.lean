@@ -53,15 +53,17 @@ definitions with no comparison in the tree. Going through `idealTensorMulIso` av
 * [Stacks Project, Tag 02OS](https://stacks.math.columbia.edu/tag/02OS)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 open Stacks.Ample Stacks.RelativeVeryAmple
 open Stacks.AlgebraicGeometry.HyperplaneTwistSequence
 
 universe u
 
 namespace AlgebraicGeometry.BlowUpDualizing
+open scoped _root_.AlgebraicGeometry
 
 variable (A : Type u) [CommRing A] [IsLocalRing A]
 
@@ -138,3 +140,4 @@ def exceptionalIdealPowIsoTwistSheaf : (n : ℕ) →
 end AlgebraicGeometry.BlowUpDualizing
 
 end
+end Stacks

@@ -39,16 +39,18 @@ points has a field-valued representative for which this 1-morphism is quasi-comp
 * [Stacks Project, Tag 0GW1](https://stacks.math.columbia.edu/tag/0GW1)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
-  (𝒳 : CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS))
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
+  (𝒳 : CategoryTheory.CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS))
 
 /-- The 1-morphism `Spec k → 𝒳` to a category fibred in groupoids over the big fppf site of `S`
 from the category represented by the base `Spec k` of a field-valued point of it, given by the
@@ -57,7 +59,7 @@ from the category represented by the base `Spec k` of a field-valued point of it
 noncomputable def fieldValuedPointMorphism (p : FieldValuedPoint B S hS 𝒳.val) :
     schemeFibredCategory B S hS p.base ⟶ 𝒳 :=
   Bicategory.InducedBicategory.mkHom
-    (Functor.TwoYoneda.liftBased 𝒳.val.p 𝒳.isFiberedInGroupoids p.base
+    (CategoryTheory.Functor.TwoYoneda.liftBased 𝒳.val.p 𝒳.isFiberedInGroupoids p.base
       (Functor.Fiber.mk (a := p.obj) p.over))
 
 /-- A field-valued point of a category fibred in groupoids over the big fppf site of `S` *is
@@ -73,10 +75,10 @@ abbrev IsQuasiCompactFieldValuedPoint (p : FieldValuedPoint B S hS 𝒳.val) : P
       (F : (BigFppfOver B U.left.obj U.left.property)ᵒᵖ ⥤ Type u)
       (hF : IsAlgebraicSpace B U.left.obj U.left.property F),
         Nonempty (StacksRepresentableCFG.EquivalenceOver
-          (TwoFibreProductOver.fst (Over.map U.hom)
+          (CategoryTheory.TwoFibreProductOver.fst (Over.map U.hom)
             (schemeFibredCategory B S hS p.base).val.p 𝒳.val.p y
-            (CatFiberedInGroupoids.homFunctor (fieldValuedPointMorphism B S hS 𝒳 p)))
-          (presheafOfCategories (F ⋙ typeToCat)).p) →
+            (CategoryTheory.CatFiberedInGroupoids.homFunctor (fieldValuedPointMorphism B S hS 𝒳 p)))
+          (CategoryTheory.presheafOfCategories (F ⋙ typeToCat)).p) →
         Space.IsQuasiCompact B S hS
           (algebraicSpaceMap B S hS U
             ((spacesOverSmallerBaseFunctor B U.left.obj S U.left.property hS U.hom).obj
@@ -112,3 +114,4 @@ abbrev IsDecent : Prop :=
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

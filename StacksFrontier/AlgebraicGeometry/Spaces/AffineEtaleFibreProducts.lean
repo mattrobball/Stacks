@@ -39,15 +39,17 @@ unconditionally.
 * [Stacks Project, Tag 03EC](https://stacks.math.columbia.edu/tag/03EC)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     (F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u)
 
 /-- The scheme underlying an étale chart of `F` is a fibre product of the underlying schemes of
@@ -63,8 +65,8 @@ instance isAffineChart_isClosedUnderIsomorphisms :
     (IsAffineChart B S hS F).IsClosedUnderIsomorphisms :=
   ⟨fun {X Y} e hX => by
     let H := SmallEtale.toOver B S hS F ⋙ BigFppfOver.toScheme B S hS
-    let _ : IsAffine (H.obj X) := hX
-    exact IsAffine.of_isIso (H.map e.inv)⟩
+    let _ : AlgebraicGeometry.IsAffine (H.obj X) := hX
+    exact AlgebraicGeometry.IsAffine.of_isIso (H.map e.inv)⟩
 
 /-- A fibre product of two affine étale charts of `F`, formed in the étale charts, is again an
 affine chart: it is computed on the underlying schemes, and a fibre product of affine schemes is
@@ -74,15 +76,15 @@ instance isAffineChart_isClosedUnderLimitsOfShape_walkingCospan :
   let H := SmallEtale.toOver B S hS F ⋙ BigFppfOver.toScheme B S hS
   apply ObjectProperty.IsClosedUnderLimitsOfShape.mk'
   rintro X ⟨D, hD⟩
-  let _ : IsAffine (H.obj (D.obj WalkingCospan.left)) := hD _
-  let _ : IsAffine (H.obj (D.obj WalkingCospan.right)) := hD _
-  let _ : IsAffine (H.obj (D.obj WalkingCospan.one)) := hD _
+  let _ : AlgebraicGeometry.IsAffine (H.obj (D.obj WalkingCospan.left)) := hD _
+  let _ : AlgebraicGeometry.IsAffine (H.obj (D.obj WalkingCospan.right)) := hD _
+  let _ : AlgebraicGeometry.IsAffine (H.obj (D.obj WalkingCospan.one)) := hD _
   have hpb : IsPullback (H.map (limit.π D WalkingCospan.left))
       (H.map (limit.π D WalkingCospan.right))
       (H.map (D.map WalkingCospan.Hom.inl))
       (H.map (D.map WalkingCospan.Hom.inr)) :=
     IsPullback.of_isLimit_cone (isLimitOfPreserves H (limit.isLimit D))
-  exact IsAffine.of_isPullback hpb
+  exact AlgebraicGeometry.IsAffine.of_isPullback hpb
 
 namespace AffineEtale
 
@@ -100,17 +102,18 @@ instance instPreservesPullbacksToScheme :
 
 /-- The underlying morphism of schemes of a morphism of affine étale charts is étale. -/
 theorem etale_toScheme_map {U V : AffineEtale B S hS F} (f : U ⟶ V) :
-    Etale ((toScheme B S hS F).map f) :=
+    AlgebraicGeometry.Etale ((toScheme B S hS F).map f) :=
   etale_toScheme_toOver_map B S hS F ((inclusion B S hS F).map f)
 
 /-- The underlying morphism of schemes of a morphism of affine étale charts is flat, an étale
 morphism of schemes being flat. -/
 theorem flat_toScheme_map {U V : AffineEtale B S hS F} (f : U ⟶ V) :
-    Flat ((toScheme B S hS F).map f) :=
-  (Etale.iff_flat_and_formallyUnramified.mp (etale_toScheme_map B S hS F f)).1
+    AlgebraicGeometry.Flat ((toScheme B S hS F).map f) :=
+  (AlgebraicGeometry.Etale.iff_flat_and_formallyUnramified.mp (etale_toScheme_map B S hS F f)).1
 
 end AffineEtale
 
 end AlgebraicGeometry.Space
 
 end
+end Stacks

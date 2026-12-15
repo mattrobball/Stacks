@@ -44,13 +44,15 @@ whether `n` is zero.
 * [Stacks Project, Tag 05F7](https://stacks.math.columbia.edu/tag/05F7)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory TopologicalSpace
+open CategoryTheory _root_.TopologicalSpace
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- A space of finite dimension `n` has a point at which its local dimension is `n`: the
 dimension is the supremum of the local dimensions, and a supremum of extended naturals below `⊤`
@@ -61,8 +63,8 @@ private lemma exists_topologicalKrullDimAt_eq {S : Type*} [TopologicalSpace S] (
     ∃ x : S, topologicalKrullDimAt S x = (n : WithBot ℕ∞) := by
   classical
   have hsup : (⨆ x : S, topologicalKrullDimAt S x) = (n : WithBot ℕ∞) := by
-    simpa only [topologicalKrullDim_eq_iSup_localKrullDim,
-      ← topologicalKrullDimAt_eq_localKrullDim] using h
+    simpa only [Stacks.TopologicalSpace.topologicalKrullDim_eq_iSup_localKrullDim,
+      ← Stacks.TopologicalSpace.topologicalKrullDimAt_eq_localKrullDim] using h
   have hS : Nonempty S := by
     by_contra hne
     exact WithBot.coe_ne_bot
@@ -83,13 +85,13 @@ private lemma exists_topologicalKrullDimAt_eq {S : Type*} [TopologicalSpace S] (
     _ = (n : WithBot ℕ∞) := congrArg (fun k : ℕ∞ ↦ (k : WithBot ℕ∞)) (by rw [hx, hdsup])
 
 /-- The local dimension of a fibre is at least zero. -/
-private lemma zero_le_topologicalKrullDimAt_fiber {X Y : Scheme.{u}} (f : X ⟶ Y) (x : X) :
+private lemma zero_le_topologicalKrullDimAt_fiber {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y) (x : X) :
     (0 : WithBot ℕ∞) ≤ topologicalKrullDimAt (f.fiber (f x)) (f.asFiber x) := by
   rw [← WithBot.coe_unbot _ (topologicalKrullDimAt_ne_bot (X := f.fiber (f x)) (f.asFiber x))]
   exact WithBot.coe_le_coe.mpr bot_le
 
 /-- If the local dimension of a fibre is not at most `k`, it is at least `k + 1`. -/
-private lemma succ_le_topologicalKrullDimAt_fiber {X Y : Scheme.{u}} (f : X ⟶ Y) (x : X) (k : ℕ)
+private lemma succ_le_topologicalKrullDimAt_fiber {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y) (x : X) (k : ℕ)
     (h : ¬ topologicalKrullDimAt (f.fiber (f x)) (f.asFiber x) ≤ (k : WithBot ℕ∞)) :
     ((k + 1 : ℕ) : WithBot ℕ∞) ≤ topologicalKrullDimAt (f.fiber (f x)) (f.asFiber x) := by
   have hne := topologicalKrullDimAt_ne_bot (X := f.fiber (f x)) (f.asFiber x)
@@ -104,9 +106,9 @@ private lemma succ_le_topologicalKrullDimAt_fiber {X Y : Scheme.{u}} (f : X ⟶ 
 
 /-- A point of `X` lies in the image of the reduced induced subscheme on a closed set `C` exactly
 when it lies in `C`. -/
-private lemma mem_range_vanishingIdeal_subschemeι {X : Scheme.{u}} (C : Closeds X) (x : X) :
-    x ∈ Set.range (Scheme.IdealSheafData.vanishingIdeal C).subschemeι ↔ x ∈ C := by
-  rw [Scheme.IdealSheafData.range_subschemeι, Scheme.IdealSheafData.coe_support_vanishingIdeal]
+private lemma mem_range_vanishingIdeal_subschemeι {X : AlgebraicGeometry.Scheme.{u}} (C : Closeds X) (x : X) :
+    x ∈ Set.range (AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal C).subschemeι ↔ x ∈ C := by
+  rw [AlgebraicGeometry.Scheme.IdealSheafData.range_subschemeι, AlgebraicGeometry.Scheme.IdealSheafData.coe_support_vanishingIdeal]
   rfl
 
 /-- **The upper half of the proof of Tag 05F7.** If the generic fibre has dimension at most `n`,
@@ -118,22 +120,22 @@ is the complement.
 This is the half of Tag 05F7 which does not need the dimension of the generic fibre to be known
 exactly, and it is what `AlgebraicGeometry.exists_nonempty_open_fiberDimension_le` and the lower
 half of `AlgebraicGeometry.exists_nonempty_open_fiberDimension_eq` are both built from. -/
-private theorem exists_open_nhds_forall_topologicalKrullDimAt_fiber_le {X Y : Scheme.{u}}
-    (f : X ⟶ Y) [IrreducibleSpace Y] [LocallyOfFiniteType f] [QuasiCompact f] (n : ℕ) (η : Y)
-    (hη : IsGenericPoint η Set.univ) (hdim : f.fiberDimension η ≤ (n : WithBot ℕ∞)) :
-    ∃ U : Y.Opens, η ∈ U ∧ ∀ y ∈ U, f.fiberDimension y ≤ (n : WithBot ℕ∞) := by
+private theorem exists_open_nhds_forall_topologicalKrullDimAt_fiber_le {X Y : AlgebraicGeometry.Scheme.{u}}
+    (f : X ⟶ Y) [IrreducibleSpace Y] [AlgebraicGeometry.LocallyOfFiniteType f] [AlgebraicGeometry.QuasiCompact f] (n : ℕ) (η : Y)
+    (hη : IsGenericPoint η Set.univ) (hdim : (AlgebraicGeometry.Scheme.Hom.fiberDimension f η) ≤ (n : WithBot ℕ∞)) :
+    ∃ U : Y.Opens, η ∈ U ∧ ∀ y ∈ U, (AlgebraicGeometry.Scheme.Hom.fiberDimension f y) ≤ (n : WithBot ℕ∞) := by
   classical
   let d : X → WithBot ℕ∞ := fun x ↦ topologicalKrullDimAt (f.fiber (f x)) (f.asFiber x)
   -- The closed locus where the fibre has local dimension more than `n`, as a subscheme.
   let Cbad : Closeds X := ⟨{x | d x ≤ (n : WithBot ℕ∞)}ᶜ,
     (isOpen_setOf_fiberDimensionAt_le f n).isClosed_compl⟩
-  let Ibad : X.IdealSheafData := Scheme.IdealSheafData.vanishingIdeal Cbad
+  let Ibad : X.IdealSheafData := AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal Cbad
   let gbad : Ibad.subscheme ⟶ Y := Ibad.subschemeι ≫ f
   have hηnot_bad : η ∉ Set.range gbad := by
     rintro ⟨z, hz⟩
     exact (mem_range_vanishingIdeal_subschemeι Cbad _).mp ⟨z, rfl⟩
       ((Scheme.Hom.fiberDimension_le_iff f η _).mp hdim _ hz)
-  have : QuasiCompact gbad := by dsimp only [gbad]; infer_instance
+  have : AlgebraicGeometry.QuasiCompact gbad := by dsimp only [gbad]; infer_instance
   obtain ⟨U₀, hηU₀, hgbadU₀⟩ := exists_open_nhds_disjoint_range_of_quasiCompact gbad η
     (AlgebraicGeometry.mem_genericPoints_of_isGenericPoint_univ hη) hηnot_bad
   refine ⟨U₀, hηU₀, fun y hy ↦ (Scheme.Hom.fiberDimension_le_iff f y _).mpr ?_⟩
@@ -152,20 +154,20 @@ the fibres over some nonempty open subset of `Y` all have dimension at most `n`.
 The source states the equality, which needs the dimension of the generic fibre on the nose; the
 inequality is what the bound `dim(fibre) ≤ dim X - dim Y` is read off, and it is the half of the
 proof that does not use the lower bound. -/
-public theorem exists_nonempty_open_fiberDimension_le {X Y : Scheme.{u}} (f : X ⟶ Y)
-    [IrreducibleSpace Y] [LocallyOfFiniteType f] [QuasiCompact f] (n : ℕ) (η : Y)
-    (hη : IsGenericPoint η Set.univ) (hdim : f.fiberDimension η ≤ (n : WithBot ℕ∞)) :
-    ∃ V : Y.Opens, (V : Set Y).Nonempty ∧ ∀ y ∈ V, f.fiberDimension y ≤ (n : WithBot ℕ∞) := by
+public theorem exists_nonempty_open_fiberDimension_le {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y)
+    [IrreducibleSpace Y] [AlgebraicGeometry.LocallyOfFiniteType f] [AlgebraicGeometry.QuasiCompact f] (n : ℕ) (η : Y)
+    (hη : IsGenericPoint η Set.univ) (hdim : (AlgebraicGeometry.Scheme.Hom.fiberDimension f η) ≤ (n : WithBot ℕ∞)) :
+    ∃ V : Y.Opens, (V : Set Y).Nonempty ∧ ∀ y ∈ V, (AlgebraicGeometry.Scheme.Hom.fiberDimension f y) ≤ (n : WithBot ℕ∞) := by
   obtain ⟨U, hηU, hupper⟩ :=
     exists_open_nhds_forall_topologicalKrullDimAt_fiber_le f n η hη hdim
   exact ⟨U, ⟨η, hηU⟩, hupper⟩
 
 /-- The lower half of the proof of Tag 05F7: if the generic fibre has dimension `n`, then over
 some open neighbourhood of the generic point every fibre has dimension at least `n`. -/
-private theorem exists_open_nhds_forall_le_fiberDimension {X Y : Scheme.{u}} (f : X ⟶ Y)
-    [IrreducibleSpace Y] [LocallyOfFiniteType f] [QuasiCompact f] (n : ℕ) (η : Y)
-    (hη : IsGenericPoint η Set.univ) (hdim : f.fiberDimension η = (n : WithBot ℕ∞)) :
-    ∃ V : Y.Opens, η ∈ V ∧ ∀ y ∈ V, (n : WithBot ℕ∞) ≤ f.fiberDimension y := by
+private theorem exists_open_nhds_forall_le_fiberDimension {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y)
+    [IrreducibleSpace Y] [AlgebraicGeometry.LocallyOfFiniteType f] [AlgebraicGeometry.QuasiCompact f] (n : ℕ) (η : Y)
+    (hη : IsGenericPoint η Set.univ) (hdim : (AlgebraicGeometry.Scheme.Hom.fiberDimension f η) = (n : WithBot ℕ∞)) :
+    ∃ V : Y.Opens, η ∈ V ∧ ∀ y ∈ V, (n : WithBot ℕ∞) ≤ (AlgebraicGeometry.Scheme.Hom.fiberDimension f y) := by
   classical
   let d : X → WithBot ℕ∞ := fun x ↦ topologicalKrullDimAt (f.fiber (f x)) (f.asFiber x)
   obtain ⟨qη, hqη⟩ := exists_topologicalKrullDimAt_eq n hdim
@@ -185,7 +187,7 @@ private theorem exists_open_nhds_forall_le_fiberDimension {X Y : Scheme.{u}} (f 
           {x | d x ≤ ((n - 1 : ℕ) : WithBot ℕ∞)}ᶜ := by ext x; simp [h0]
       rw [hset]
       exact (isOpen_setOf_fiberDimensionAt_le f (n - 1)).isClosed_compl⟩
-  let Ilower : X.IdealSheafData := Scheme.IdealSheafData.vanishingIdeal Clower
+  let Ilower : X.IdealSheafData := AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal Clower
   let glow : Ilower.subscheme ⟶ Y := Ilower.subschemeι ≫ f
   obtain ⟨zη, hzη⟩ : xη ∈ Set.range Ilower.subschemeι := by
     rw [mem_range_vanishingIdeal_subschemeι]
@@ -201,8 +203,8 @@ private theorem exists_open_nhds_forall_le_fiberDimension {X Y : Scheme.{u}} (f 
   have hgeneric_fiber_nonempty : Nonempty (glow.fiber η) := by
     obtain ⟨z, -⟩ : zη ∈ Set.range (glow.fiberι η) := by rwa [glow.range_fiberι η]
     exact ⟨z⟩
-  have : LocallyOfFiniteType glow := by dsimp only [glow]; infer_instance
-  have : QuasiCompact glow := by dsimp only [glow]; infer_instance
+  have : AlgebraicGeometry.LocallyOfFiniteType glow := by dsimp only [glow]; infer_instance
+  have : AlgebraicGeometry.QuasiCompact glow := by dsimp only [glow]; infer_instance
   obtain ⟨V, hVnonempty, hVsurjective⟩ :=
     exists_nonempty_open_surjective_baseChange glow η hη hgeneric_fiber_nonempty
   have hηV : η ∈ V := by
@@ -212,7 +214,7 @@ private theorem exists_open_nhds_forall_le_fiberDimension {X Y : Scheme.{u}} (f 
   refine ⟨V, hηV, fun y hyV ↦ ?_⟩
   have hz : (⟨y, hyV⟩ : V) ∈ Set.range (Limits.pullback.snd glow V.ι) :=
     hVsurjective.surj ⟨y, hyV⟩
-  rw [Scheme.Pullback.range_snd] at hz
+  rw [AlgebraicGeometry.Scheme.Pullback.range_snd] at hz
   obtain ⟨z, hz⟩ := hz
   have hxy : f (Ilower.subschemeι z) = y := hz
   have hx_lower : Ilower.subschemeι z ∈ Clower :=
@@ -229,10 +231,10 @@ private theorem exists_open_nhds_forall_le_fiberDimension {X Y : Scheme.{u}} (f 
 irreducible with generic point `η`. If the generic fibre has dimension `n`, then the fibres over
 some nonempty open subset of `Y` all have dimension `n`. -/
 @[stacks 05F7, ega "IV 9.5.6" "dim X_s = n near η"]
-public theorem exists_nonempty_open_fiberDimension_eq {X Y : Scheme.{u}} (f : X ⟶ Y)
-    [IrreducibleSpace Y] [LocallyOfFiniteType f] [QuasiCompact f] (n : ℕ) (η : Y)
-    (hη : IsGenericPoint η Set.univ) (hdim : f.fiberDimension η = (n : WithBot ℕ∞)) :
-    ∃ V : Y.Opens, (V : Set Y).Nonempty ∧ ∀ y ∈ V, f.fiberDimension y = (n : WithBot ℕ∞) := by
+public theorem exists_nonempty_open_fiberDimension_eq {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y)
+    [IrreducibleSpace Y] [AlgebraicGeometry.LocallyOfFiniteType f] [AlgebraicGeometry.QuasiCompact f] (n : ℕ) (η : Y)
+    (hη : IsGenericPoint η Set.univ) (hdim : (AlgebraicGeometry.Scheme.Hom.fiberDimension f η) = (n : WithBot ℕ∞)) :
+    ∃ V : Y.Opens, (V : Set Y).Nonempty ∧ ∀ y ∈ V, (AlgebraicGeometry.Scheme.Hom.fiberDimension f y) = (n : WithBot ℕ∞) := by
   obtain ⟨U, hηU, hupper⟩ :=
     exists_open_nhds_forall_topologicalKrullDimAt_fiber_le f n η hη hdim.le
   obtain ⟨V, hηV, hlower⟩ := exists_open_nhds_forall_le_fiberDimension f n η hη hdim
@@ -243,3 +245,4 @@ public theorem exists_nonempty_open_fiberDimension_eq {X Y : Scheme.{u}} (f : X 
 end AlgebraicGeometry
 
 end
+end Stacks

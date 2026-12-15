@@ -26,6 +26,7 @@ For a profinite group these are the `p`-Sylow subgroups, which by
 * J.-P. Serre, *Galois cohomology*, I.1.4, Proposition 3.
 -/
 
+namespace Stacks
 @[expose] public section
 
 namespace IsProPGroup
@@ -85,3 +86,4 @@ theorem exists_isMaximalProPSubgroup (p : ℕ) (G : Type*) [Group G] [Topologica
   exact ⟨m, hm⟩
 
 end
+end Stacks

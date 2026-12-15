@@ -45,7 +45,7 @@ theorem isZero_rightDerived_of_square_compositeCollapseSquare (e : h ⋙ a ≅ f
     IsZero ((a.rightDerived n).obj G) :=
   (hE n hn).of_iso
     ((a.rightDerived n).mapIso eG ≪≫ (objIsoOfAcyclicImage h a hMh hh n).symm ≪≫
-      (Functor.rightDerivedIsoOfIso e n).app M ≪≫ objIsoOfAcyclicImage f x hMf hf n ≪≫
+      (CategoryTheory.Functor.rightDerivedIsoOfIso e n).app M ≪≫ objIsoOfAcyclicImage f x hMf hf n ≪≫
         (x.rightDerived n).mapIso eE)
 
 end Stacks.RightDerivedComp

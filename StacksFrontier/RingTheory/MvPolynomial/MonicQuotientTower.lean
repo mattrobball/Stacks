@@ -55,6 +55,7 @@ the tower by `Module.Finite.trans`, `Module.Free.trans` and
 * [Stacks Project, Tag 0C0G](https://stacks.math.columbia.edu/tag/0C0G)
 -/
 
+namespace Stacks
 @[expose] public section
 
 universe u
@@ -392,3 +393,4 @@ theorem MvPolynomial.finite_free_selfDual_quotient_span_range_aeval_X_of_monic
   MonicQuotientTower.finite_free_selfDual n f hf
 
 end
+end Stacks

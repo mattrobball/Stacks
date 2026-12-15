@@ -44,13 +44,14 @@ In degree zero the identification holds with no hypothesis.  Under quasi-coheren
 * [Stacks Project, Tag 03DX](https://stacks.math.columbia.edu/tag/03DX)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.modulePushforward_additive
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsLocallyBijective
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 open Stacks.SheafOfModules.Tensor (ringSheaf)
 
 noncomputable section
@@ -58,17 +59,18 @@ noncomputable section
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {X Y : AlgebraicSpaces B S hS}
 
 /-- **Over an affine chart, a quasi-coherent module is acyclic for the sections over that
 chart.** -/
 theorem acyclic_evaluation_of_isQuasicoherentOnSite (V : SmallEtale B S hS Y.obj)
     (hV : IsAffineChart B S hS Y.obj V) (M : Modules.{u, u} B S hS Y.obj Y.property)
-    (hM : M.IsQuasicoherentOnSite) :
+    (hM : (SheafOfModules.IsQuasicoherentOnSite M)) :
     have := enoughInjectives_modules B S hS Y.obj Y.property
-    Stacks.RightDerivedComp.acyclic (SheafOfModules.evaluation
+    Stacks.RightDerivedComp.acyclic (_root_.SheafOfModules.evaluation
       (ringSheaf (smallEtaleRingedSite B S hS Y.obj Y.property).O) (op V)) M :=
   have := enoughInjectives_modules B S hS Y.obj Y.property
   fun p hp =>
@@ -85,23 +87,23 @@ def chartEvaluationRightDerivedIso (f : X ⟶ Y) (F : Modules.{u, u} B S hS X.ob
     (V : SmallEtale B S hS Y.obj) (hV : IsAffineChart B S hS Y.obj V) (n : ℕ)
     (hqc : ∀ q < n,
       have := hasInjectiveResolutions_modules B S hS X.obj X.property
-      (((modulePushforward B S hS f).rightDerived q).obj F).IsQuasicoherentOnSite) :
+      (SheafOfModules.IsQuasicoherentOnSite (((modulePushforward B S hS f).rightDerived q).obj F))) :
     have := hasInjectiveResolutions_modules B S hS X.obj X.property
     have := enoughInjectives_modules B S hS Y.obj Y.property
-    ((modulePushforward B S hS f ⋙ SheafOfModules.evaluation
+    ((modulePushforward B S hS f ⋙ _root_.SheafOfModules.evaluation
           (ringSheaf (smallEtaleRingedSite B S hS Y.obj Y.property).O)
           (op V)).rightDerived n).obj F ≅
-      (SheafOfModules.evaluation
+      (_root_.SheafOfModules.evaluation
           (ringSheaf (smallEtaleRingedSite B S hS Y.obj Y.property).O) (op V)).obj
         (((modulePushforward B S hS f).rightDerived n).obj F) :=
   have := enoughInjectives_modules B S hS X.obj X.property
   have := hasInjectiveResolutions_modules B S hS X.obj X.property
   have := enoughInjectives_modules B S hS Y.obj Y.property
   (injectiveResolution F).isoRightDerivedObj (modulePushforward B S hS f ⋙
-      SheafOfModules.evaluation
+      _root_.SheafOfModules.evaluation
         (ringSheaf (smallEtaleRingedSite B S hS Y.obj Y.property).O) (op V)) n ≪≫
     Stacks.Cohomology.RightDerivedCoEdge.homologyIsoMapHomologyOfAcyclicLt
-      (SheafOfModules.evaluation
+      (_root_.SheafOfModules.evaluation
         (ringSheaf (smallEtaleRingedSite B S hS Y.obj Y.property).O) (op V))
       (Stacks.RightDerivedComp.mapCocomplex (modulePushforward B S hS f)
         (injectiveResolution F))
@@ -111,7 +113,7 @@ def chartEvaluationRightDerivedIso (f : X ⟶ Y) (F : Modules.{u, u} B S hS X.ob
       (fun q hq => Stacks.Cohomology.RightDerivedCoEdge.acyclic_of_iso _
         ((injectiveResolution F).isoRightDerivedObj (modulePushforward B S hS f) q)
         (acyclic_evaluation_of_isQuasicoherentOnSite B S hS V hV _ (hqc q hq))) ≪≫
-    (SheafOfModules.evaluation
+    (_root_.SheafOfModules.evaluation
         (ringSheaf (smallEtaleRingedSite B S hS Y.obj Y.property).O) (op V)).mapIso
       ((injectiveResolution F).isoRightDerivedObj (modulePushforward B S hS f) n).symm
 
@@ -120,3 +122,4 @@ end AlgebraicGeometry.Space
 end
 
 end
+end Stacks

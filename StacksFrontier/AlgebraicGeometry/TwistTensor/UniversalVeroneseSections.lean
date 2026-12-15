@@ -66,15 +66,15 @@ transport between them is needed.
 
 open CategoryTheory TopologicalSpace Opposite MonoidalCategory
 open AlgebraicGeometry
-open AlgebraicGeometry.Proj (degreeOpen)
+open _root_.Stacks.AlgebraicGeometry.Proj (degreeOpen)
 open AlgebraicGeometry.ProjectiveSpectrum.Proj
-open RingedSpaceModuleAdjunction
+open _root_.Stacks.RingedSpaceModuleAdjunction
 open Stacks.Ample
 open Stacks.AlgebraicGeometry.CommonDegreeTwist (restrictedTwist restrictedDegreeSection)
 open Stacks.AlgebraicGeometry.ProjChartFromRatios (mulSections VeroneseSections)
 open Stacks.AlgebraicGeometry.ProjDegreeOpenRepresents (universalTwist)
 open Stacks.AlgebraicGeometry.ProjTwistSections (degreeSection_apply)
-open AlgebraicGeometry.ProjectiveSpectrum.Proj (degreeSection degreeSectionHom)
+open _root_.Stacks.AlgebraicGeometry.ProjectiveSpectrum.Proj (degreeSection degreeSectionHom)
 open Stacks.AlgebraicGeometry.ProjTwistTensorPowDegreeOpen (twist thetaNat)
 open Stacks.AlgebraicGeometry.ThetaMul (thetaStepNat twistMulIsoVeronese thetaNat_mul
   mulSections_eq_tensorPowModuleAddIso)
@@ -314,7 +314,7 @@ theorem nonvanishingLocus_restrictedDegreeSection (n : ℕ) (f : 𝒮 (n * d)) :
       (((degreeOpen 𝒮 d).ι ⁻¹ᵁ AlgebraicGeometry.Proj.basicOpen 𝒮 (f : S) :
           (degreeOpen 𝒮 d).toScheme.Opens) : Set (degreeOpen 𝒮 d).toScheme) := by
   refine Eq.trans (Stacks.NonvanishingPullback.preimage_nonvanishingLocus
-    (degreeOpen 𝒮 d).ι (twistingSheaf 𝒮 ((n * d : ℕ) : ℤ))
+    (degreeOpen 𝒮 d).ι (ProjectiveSpectrum.Proj.twistingSheaf 𝒮 ((n * d : ℕ) : ℤ))
     (degreeSection 𝒮 (n * d) f)).symm ?_
   exact Set.ext fun z =>
     Stacks.AlgebraicGeometry.CommonDegreeTwist.mem_nonvanishingLocus_degreeSection_iff'

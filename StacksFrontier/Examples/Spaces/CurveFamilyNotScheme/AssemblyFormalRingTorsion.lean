@@ -44,7 +44,7 @@ variable (k : Type u) [Field k] [IsAlgClosed k] [Uncountable k] (h3 : ringChar k
 schemes. -/
 theorem injective_appTop_cubicToLine : Function.Injective (cubicToLine k h3).appTop := by
   have hdom := isDominant_cubicToLine k h3
-  have hstalk := ((tfae_isDominant_of_isIntegral (cubicToLine k h3)).out 1 6).1 hdom
+  have hstalk := ((AlgebraicGeometry.tfae_isDominant_of_isIntegral (cubicToLine k h3)).out 1 6).1 hdom
   set z := genericPoint (cubicBlowup k h3)
   intro r s hrs
   apply germ_injective_of_isIntegral (affineLine k) (U := ⊤) (cubicToLine k h3 z)
@@ -68,16 +68,16 @@ theorem isSMulRegular_cubicFormalRingToLine (r : Γ(affineLine k, ⊤)) (hr : r 
     IsSMulRegular (cubicFormalRing k h3)
       (((cubicFormalRingToLine k h3).appTop ≫
         (Scheme.ΓSpecIso (.of (cubicFormalRing k h3))).hom) r) := by
-  have hinj : Function.Injective (globalToFormalNeighborhood (strictTransformCentralFibre k h3)) :=
-    injective_globalToFormalNeighborhood _ (nonempty_support_strictTransformCentralFibre k h3)
+  have hinj : Function.Injective (AlgebraicGeometry.Scheme.IdealSheafData.globalToFormalNeighborhood (strictTransformCentralFibre k h3)) :=
+    AlgebraicGeometry.Scheme.IdealSheafData.injective_globalToFormalNeighborhood _ (nonempty_support_strictTransformCentralFibre k h3)
   have heq : ((cubicFormalRingToLine k h3).appTop ≫
       (Scheme.ΓSpecIso (.of (cubicFormalRing k h3))).hom) r =
-      globalToFormalNeighborhood (strictTransformCentralFibre k h3)
+      AlgebraicGeometry.Scheme.IdealSheafData.globalToFormalNeighborhood (strictTransformCentralFibre k h3)
         ((cubicToLine k h3).appTop r) := by
-    rw [cubicFormalRingToLine, formalNeighborhoodToSpec, Scheme.ΓSpecIso_naturality]
+    rw [cubicFormalRingToLine, AlgebraicGeometry.Scheme.IdealSheafData.formalNeighborhoodToSpec, Scheme.ΓSpecIso_naturality]
     simp
   refine (IsRegular.of_ne_zero ?_).left.isSMulRegular
-  rw [heq, ← map_zero (globalToFormalNeighborhood (strictTransformCentralFibre k h3)),
+  rw [heq, ← map_zero (AlgebraicGeometry.Scheme.IdealSheafData.globalToFormalNeighborhood (strictTransformCentralFibre k h3)),
     hinj.ne_iff]
   exact fun h => hr (injective_appTop_cubicToLine k h3 (h.trans (map_zero _).symm))
 

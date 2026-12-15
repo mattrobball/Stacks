@@ -336,7 +336,7 @@ theorem span_gammaTmul_eq_top (hV : IsAffineOpen V) (F G : S.Modules)
 everything.** The pure tensors span, by `span_gammaTmul_eq_top`. -/
 theorem eq_top_of_forall_gammaTmul_mem (hV : IsAffineOpen V) (F G : S.Modules)
     [F.IsQuasicoherent] [G.IsQuasicoherent]
-    (I : Submodule Γ(S, V) Γ(tensorMod F G, V))
+    (I : _root_.Submodule Γ(S, V) Γ(tensorMod F G, V))
     (h : ∀ (a : Γ(F, V)) (b : Γ(G, V)), gammaTmul F G V a b ∈ I) :
     I = ⊤ := by
   refine eq_top_iff.2 ?_
@@ -351,7 +351,7 @@ homogeneous prime of the section ring, whose homogeneous pieces are proper submo
 to an argument about a pure tensor `a ⊗ b`, and so to the two factors separately. -/
 theorem exists_gammaTmul_notMem (hV : IsAffineOpen V) (F G : S.Modules)
     [F.IsQuasicoherent] [G.IsQuasicoherent]
-    (I : Submodule Γ(S, V) Γ(tensorMod F G, V)) (hI : I ≠ ⊤) :
+    (I : _root_.Submodule Γ(S, V) Γ(tensorMod F G, V)) (hI : I ≠ ⊤) :
     ∃ (a : Γ(F, V)) (b : Γ(G, V)), gammaTmul F G V a b ∉ I := by
   by_contra hcon
   refine hI (eq_top_of_forall_gammaTmul_mem hV F G I fun a b => ?_)

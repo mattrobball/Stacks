@@ -82,9 +82,10 @@ Equality of two such morphisms is `eq_of_isSectionIdentity`.
 -/
 
 
+namespace Stacks
 @[expose] public section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits
+open _root_.AlgebraicGeometry _root_.CategoryTheory CategoryTheory.Limits
 open RingedSpaceModuleAdjunction
 open Stacks.SheafOfModules.TensorStalkRingedSpace
 open Stacks.Thickenings
@@ -459,3 +460,4 @@ theorem underlyingExtensionClass_eq_of_pushoutMap (i₁ : X ⟶ X₁) (i₂ : X 
 end AlgebraicGeometry.RingedSpaceThickening
 
 end
+end Stacks

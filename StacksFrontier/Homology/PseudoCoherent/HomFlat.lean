@@ -78,7 +78,8 @@ both module categories in the universe `max uR uS v`.
 
 @[expose] public section
 
-open CategoryTheory
+namespace Stacks
+open _root_.CategoryTheory
 open scoped TensorProduct
 
 namespace StacksDraft.PseudoCoherence
@@ -532,7 +533,7 @@ original modules, by transporting `Ext.linearEquiv₀` along `ULift.moduleEquiv`
 noncomputable def uliftExtLinearEquiv₀
     (R : Type uR) (M : Type uM) (N : Type uN)
     [CommRing R] [AddCommGroup M] [Module R M] [AddCommGroup N] [Module R N] :
-    Ext (ModuleCat.of R (ULift.{max uR uM uN w} M))
+    Abelian.Ext (ModuleCat.of R (ULift.{max uR uM uN w} M))
       (ModuleCat.of R (ULift.{max uR uM uN w} N)) 0 ≃ₗ[R] (M →ₗ[R] N) :=
   Ext.linearEquiv₀.trans (ModuleCat.homLinearEquiv.trans
     (LinearEquiv.arrowCongr ULift.moduleEquiv ULift.moduleEquiv))
@@ -652,21 +653,21 @@ theorem baseChange_ext_bijective_of_pseudoCoherent
         (∀ (n : N) (s : S), t' (ULift.up n ⊗ₜ[R] ULift.up s) =
           ULift.up (s ⊗ₜ[R] n)) → t' = t) ∧
       ∀ i : ℕ,
-        let c : Ext SM SN i →+ Ext RM E i :=
+        let c : Abelian.Ext SM SN i →+ Abelian.Ext RM E i :=
           ((Ext.mk₀ η).precomp E (zero_add i)).comp
             ((ModuleCat.restrictScalars (algebraMap R S)).mapExtAddHom SM SN i)
-        let a : (Ext RM RN i) ⊗[R] S →+ Ext RM E i :=
+        let a : (Abelian.Ext RM RN i) ⊗[R] S →+ Abelian.Ext RM E i :=
           (((Ext.mk₀ t).postcomp RM (add_zero i)).comp
             (canonicalExtTensorComparison R RM RN L i).toAddMonoidHom).comp
-              (TensorProduct.map (LinearMap.id : Ext RM RN i →ₗ[R] Ext RM RN i)
+              (TensorProduct.map (LinearMap.id : Abelian.Ext RM RN i →ₗ[R] Abelian.Ext RM RN i)
                 (ULift.moduleEquiv.symm.toLinearMap : S →ₗ[R] L)).toAddMonoidHom
-        ∃ β : (Ext RM RN i) ⊗[R] S →+ Ext SM SN i,
+        ∃ β : (Abelian.Ext RM RN i) ⊗[R] S →+ Abelian.Ext SM SN i,
           c.comp β = a ∧
-          (∀ γ : (Ext RM RN i) ⊗[R] S →+ Ext SM SN i,
+          (∀ γ : (Abelian.Ext RM RN i) ⊗[R] S →+ Abelian.Ext SM SN i,
             c.comp γ = a → γ = β) ∧
-          (∀ (e : Ext RM RN i) (s r : S),
+          (∀ (e : Abelian.Ext RM RN i) (s r : S),
             β (e ⊗ₜ[R] (r * s)) = r • β (e ⊗ₜ[R] s)) ∧
-          (∀ h : i = 0, ∀ x : (Ext RM RN 0) ⊗[R] S,
+          (∀ h : i = 0, ∀ x : (Abelian.Ext RM RN 0) ⊗[R] S,
             uliftExtLinearEquiv₀.{uS, max uS uM, max uS uN, uR} S (S ⊗[R] M) (S ⊗[R] N)
                 ((h ▸ β) x) =
               homBaseChangeComparison R S M N
@@ -721,12 +722,12 @@ theorem baseChange_ext_bijective_of_pseudoCoherent
     ext n s
     exact (ht' n.down s.down).trans (ht n.down s.down).symm
   intro i
-  let c : Ext SM SN i →+ Ext RM E i :=
+  let c : Abelian.Ext SM SN i →+ Abelian.Ext RM E i :=
     ((Ext.mk₀ η).precomp E (zero_add i)).comp (G.mapExtAddHom SM SN i)
-  let a : (Ext RM RN i) ⊗[R] S →+ Ext RM E i :=
+  let a : (Abelian.Ext RM RN i) ⊗[R] S →+ Abelian.Ext RM E i :=
     (((Ext.mk₀ t).postcomp RM (add_zero i)).comp
       (canonicalExtTensorComparison R RM RN L i).toAddMonoidHom).comp
-        (TensorProduct.map (LinearMap.id : Ext RM RN i →ₗ[R] Ext RM RN i)
+        (TensorProduct.map (LinearMap.id : Abelian.Ext RM RN i →ₗ[R] Abelian.Ext RM RN i)
           (ULift.moduleEquiv.symm.toLinearMap : S →ₗ[R] L)).toAddMonoidHom
   have hc : Function.Bijective c :=
     baseChangeComparison_bijective (algebraMap R S)
@@ -734,7 +735,7 @@ theorem baseChange_ext_bijective_of_pseudoCoherent
   let ce := AddEquiv.ofBijective c hc
   let β := ce.symm.toAddMonoidHom.comp a
   have hβ (x) : c (β x) = a x := ce.apply_symm_apply (a x)
-  have ha (x : Ext RM RN i) (s : S) : a (x ⊗ₜ[R] s) =
+  have ha (x : Abelian.Ext RM RN i) (s : S) : a (x ⊗ₜ[R] s) =
       x.comp (Ext.mk₀ (tensorElementHom R RN L (ULift.up s) ≫ t))
         (add_zero i) := by
     change (x.comp (Ext.mk₀ (tensorElementHom R RN L (ULift.up s)))
@@ -745,7 +746,7 @@ theorem baseChange_ext_bijective_of_pseudoCoherent
     apply ce.symm.bijective.comp
     apply (postcomp_iso_bijective RM te i).comp
     apply h.comp
-    exact (TensorProduct.congr (LinearEquiv.refl R (Ext RM RN i))
+    exact (TensorProduct.congr (LinearEquiv.refl R (Abelian.Ext RM RN i))
       (ULift.moduleEquiv.symm : S ≃ₗ[R] L)).bijective
   refine ⟨β, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩
   · exact AddMonoidHom.ext hβ
@@ -824,3 +825,4 @@ theorem canonicalExtTensorComparison_bijective_of_noetherian
 end BaseChange
 
 end StacksDraft.PseudoCoherence
+end Stacks

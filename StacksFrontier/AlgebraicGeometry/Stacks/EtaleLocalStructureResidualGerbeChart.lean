@@ -60,18 +60,20 @@ comparison at that point is an equivalence
 * [Stacks Project, Tag 0DU5](https://stacks.math.columbia.edu/tag/0DU5)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 open Stacks.Groupoids
 
 universe u w
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 open EtaleLocalStructure
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **Stacks 0DU5, from the quasi-compactness of the fibre of the quotient chart.** Let `𝒳` be an
 algebraic stack over `S` which is quasi-DM (Stacks 050D), and let `x ∈ |𝒳|`. Assume there are a
@@ -100,7 +102,7 @@ theorem exists_etale_quotientStack_residualGerbeMap_of_compactSpace_targetFibre
     (x : AlgebraicStacks.points B S hS 𝒳)
     (hChart : ∃ (K : ChartGroupoid B S hS 𝒳) (z : Space.points B S hS (yoneda.obj K.U)),
       AlgebraicStacks.pointsMap B S hS K.map (K.point z) = x ∧
-      CompactSpace ↑(pullback (K.groupoid.objects.left.fromSpecResidueField
+      CompactSpace ↑(Limits.pullback (K.groupoid.objects.left.fromSpecResidueField
         (Space.pointsToScheme B S hS K.U z)) K.groupoid.target.left)) :
     ∃ (𝒰 : AlgebraicStacks.{u, w} B S hS) (g : 𝒰 ⟶ 𝒳)
       (v : AlgebraicStacks.points B S hS 𝒰),
@@ -110,31 +112,31 @@ theorem exists_etale_quotientStack_residualGerbeMap_of_compactSpace_targetFibre
         ∀ (P : ObjectProperty 𝒰.val.val.obj) (Q : ObjectProperty 𝒳.val.val.obj)
           (hv : IsResidualGerbeAt B S hS 𝒰 v P)
           (hx : IsResidualGerbeAt B S hS 𝒳 (AlgebraicStacks.pointsMap B S hS g v) Q),
-          Nonempty (Functor.IsEquivalenceOver
+          Nonempty (CategoryTheory.Functor.IsEquivalenceOver
             (fullSubcategoryAlgebraicStack 𝒰 P hv.2.choose).val.val.p
             (fullSubcategoryAlgebraicStack 𝒳 Q hx.2.choose).val.val.p
-            (CatFiberedInGroupoids.homFunctor
+            (CategoryTheory.CatFiberedInGroupoids.homFunctor
               (residualGerbeMap B S hS g hv.2.choose hx.2.choose
                 (map_mem_of_isResidualGerbeAt B S hS g v _ rfl hv hx)).hom))) ∧
       (IsRepresentableByAlgebraicSpaces B S hS g.hom.hom ∧ IsEtale B S hS g) ∧
       ∃ (G : GroupoidScheme S) (hU : B.Contains G.objects.left) (hR : B.Contains G.arrows.left)
-        (hP : B.Contains (pullback G.source G.target).left),
-        IsAffine G.objects.left ∧ IsAffine G.arrows.left ∧
-        IsFinite G.source.left ∧ Flat G.source.left ∧ LocallyOfFinitePresentation G.source.left ∧
-        IsFinite G.target.left ∧ Flat G.target.left ∧ LocallyOfFinitePresentation G.target.left ∧
+        (hP : B.Contains (Limits.pullback G.source G.target).left),
+        AlgebraicGeometry.IsAffine G.objects.left ∧ AlgebraicGeometry.IsAffine G.arrows.left ∧
+        AlgebraicGeometry.IsFinite G.source.left ∧ AlgebraicGeometry.Flat G.source.left ∧ AlgebraicGeometry.LocallyOfFinitePresentation G.source.left ∧
+        AlgebraicGeometry.IsFinite G.target.left ∧ AlgebraicGeometry.Flat G.target.left ∧ AlgebraicGeometry.LocallyOfFinitePresentation G.target.left ∧
         Nonempty (StacksRepresentableCFG.EquivalenceOver
           (quotientStack (G.realization B hS hU hR hP)).p 𝒰.val.val.p) := by
   obtain ⟨K, z, hz, hcpt⟩ := hChart
-  have : IsAffine K.groupoid.objects.left := K.isAffine_U
-  have : Flat K.groupoid.source.left := K.flat_s
-  have : Flat K.groupoid.target.left := K.flat_t
-  have : LocallyOfFinitePresentation K.groupoid.source.left := K.lfp_s
-  have : LocallyOfFinitePresentation K.groupoid.target.left := K.lfp_t
+  have : AlgebraicGeometry.IsAffine K.groupoid.objects.left := K.isAffine_U
+  have : AlgebraicGeometry.Flat K.groupoid.source.left := K.flat_s
+  have : AlgebraicGeometry.Flat K.groupoid.target.left := K.flat_t
+  have : AlgebraicGeometry.LocallyOfFinitePresentation K.groupoid.source.left := K.lfp_s
+  have : AlgebraicGeometry.LocallyOfFinitePresentation K.groupoid.target.left := K.lfp_t
   have : _root_.AlgebraicGeometry.IsSeparated K.groupoid.source.left := K.separated_s
   have : _root_.AlgebraicGeometry.IsSeparated K.groupoid.target.left := K.separated_t
-  have : LocallyOfFiniteType K.groupoid.source.left := K.lft_s
-  have : LocallyOfFiniteType K.groupoid.target.left := K.lft_t
-  have : LocallyQuasiFinite K.groupoid.source.left := K.lqf_s
+  have : AlgebraicGeometry.LocallyOfFiniteType K.groupoid.source.left := K.lft_s
+  have : AlgebraicGeometry.LocallyOfFiniteType K.groupoid.target.left := K.lft_t
+  have : AlgebraicGeometry.LocallyQuasiFinite K.groupoid.source.left := K.lqf_s
   have := locallyQuasiFinite_target_of_source S K.groupoid
   obtain ⟨U'', g, u'', haffU, het, hbase, -, hall⟩ :=
     AlgebraicGeometry.Space.exists_isAffine_strongSplitting_of_compactSpace_targetFibre
@@ -169,8 +171,8 @@ theorem exists_etale_quotientStack_residualGerbeMap_of_compactSpace_targetFibre
   have := hHtf
   have := hHtl
   have := hHtfin
-  have : LocallyQuasiFinite P'.subgroupoid.source.left := inferInstance
-  have : LocallyQuasiFinite P'.subgroupoid.target.left := inferInstance
+  have : AlgebraicGeometry.LocallyQuasiFinite P'.subgroupoid.source.left := inferInstance
+  have : AlgebraicGeometry.LocallyQuasiFinite P'.subgroupoid.target.left := inferInstance
   have h𝒰DM : AlgebraicStacks.IsAbsolutelyQuasiDM B S hS B.contains_terminal 𝒰 :=
     isAbsolutelyQuasiDM_of_isLocallyQuasiFinite_source_target.{u, w} HR 𝒰 B.contains_terminal
       ⟨smallQuotientStackEquivalenceOver _⟩
@@ -180,12 +182,12 @@ theorem exists_etale_quotientStack_residualGerbeMap_of_compactSpace_targetFibre
       (GroupoidScheme.isLocallyOfFinitePresentation_realization_target B hS hPU hPR hPP)
       ((Space.isLocallyQuasiFinite_yoneda_map_iff B S hS
         (Space.schemeSiteMap B hS hPR hPU P'.subgroupoid.source)).2
-          ⟨(inferInstance : LocallyOfFiniteType P'.subgroupoid.source.left),
-            (inferInstance : LocallyQuasiFinite P'.subgroupoid.source.left)⟩)
+          ⟨(inferInstance : AlgebraicGeometry.LocallyOfFiniteType P'.subgroupoid.source.left),
+            (inferInstance : AlgebraicGeometry.LocallyQuasiFinite P'.subgroupoid.source.left)⟩)
       ((Space.isLocallyQuasiFinite_yoneda_map_iff B S hS
         (Space.schemeSiteMap B hS hPR hPU P'.subgroupoid.target)).2
-          ⟨(inferInstance : LocallyOfFiniteType P'.subgroupoid.target.left),
-            (inferInstance : LocallyQuasiFinite P'.subgroupoid.target.left)⟩)
+          ⟨(inferInstance : AlgebraicGeometry.LocallyOfFiniteType P'.subgroupoid.target.left),
+            (inferInstance : AlgebraicGeometry.LocallyQuasiFinite P'.subgroupoid.target.left)⟩)
   -- the self-product comparison at `v` is an equivalence: `P` contains the stabilizer over `u''`
   have hselfv : HasSelfProductEquivalenceAt B S hS f v := by
     have := P'.arrows_open
@@ -205,13 +207,13 @@ theorem exists_etale_quotientStack_residualGerbeMap_of_compactSpace_targetFibre
     have hu : (eqToHom P'.objects_eq.symm).left.base
         ((eqToHom R.objects_eq.symm).left.base u'') =
           (eqToHom (P'.objects_eq.trans R.objects_eq).symm).left.base u'' := by
-      rw [← Scheme.Hom.comp_apply, ← Over.comp_left, eqToHom_trans]
+      rw [← AlgebraicGeometry.Scheme.Hom.comp_apply, ← Over.comp_left, eqToHom_trans]
     have hx : GroupoidScheme.Hom.IsOverPoint B hS hPU hPR hPP
         ((eqToHom P'.objects_eq.symm).left.base ((eqToHom R.objects_eq.symm).left.base u''))
         p.base q.value := by
       intro τ
       have : Subsingleton ((Space.siteToOver B hS).obj p.base).left :=
-        inferInstanceAs (Subsingleton (Spec (CommRingCat.of q.carrier)))
+        inferInstanceAs (Subsingleton (AlgebraicGeometry.Spec (CommRingCat.of q.carrier)))
       rw [hu, ← hz'', hz₀, Subsingleton.elim τ (IsLocalRing.closedPoint q.carrier)]
       rfl
     exact hasSelfProductEquivalenceAt_of_quotientStackMap_realization B S hS P'.inclusion
@@ -231,3 +233,4 @@ theorem exists_etale_quotientStack_residualGerbeMap_of_compactSpace_targetFibre
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

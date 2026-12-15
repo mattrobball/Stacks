@@ -144,6 +144,7 @@ Nothing is defined here; the comparisons this module is about are
 * [Stacks Project, Tag 07KJ](https://stacks.math.columbia.edu/tag/07KJ)
 -/
 
+namespace Stacks
 attribute [local instance high]
   CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
   CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
@@ -153,8 +154,8 @@ attribute [local instance high]
 
 @[expose] public noncomputable section
 
-open CategoryTheory DividedPowers
-open scoped TensorProduct
+open _root_.CategoryTheory _root_.DividedPowers
+open scoped _root_.TensorProduct
 
 universe u v v' v'' w
 
@@ -171,15 +172,15 @@ variable (p : ℕ) (D : Type u) [CommRing D] (D' : Type u) [CommRing D'] [Algebr
 /-- **The comparison on a pure tensor**: `b'' ⊗ z ↦ b'' · ρ z`. -/
 public theorem baseChangeComposite_of_tmul (b'' : D'') (z : baseChangeCarrier p D D' M) :
     baseChangeComposite p D D' D'' M
-        (AdicCompletion.of (pAdicIdeal (A := D'') p)
+        (AdicCompletion.of (DividedPowers.pAdicIdeal (A := D'') p)
           (D'' ⊗[D'] baseChangeCarrier p D D' M) (b'' ⊗ₜ[D'] z)) =
       b'' • carrierMap p D D' D'' M z := by
-  let : IsAdicComplete (pAdicIdeal (A := D'') p) (baseChangeCarrier p D D'' M) :=
+  let : IsAdicComplete (DividedPowers.pAdicIdeal (A := D'') p) (baseChangeCarrier p D D'' M) :=
     isPAdicallyComplete_baseChangeCarrier p D D'' M
-  change (AdicCompletion.ofLinearEquiv (pAdicIdeal (A := D'') p)
+  change (AdicCompletion.ofLinearEquiv (DividedPowers.pAdicIdeal (A := D'') p)
       (baseChangeCarrier p D D'' M)).symm
       (adicCompletionMapLinear ((carrierMapLinear p D D' D'' M).liftBaseChange D'')
-        (pAdicIdeal (A := D'') p)
+        (DividedPowers.pAdicIdeal (A := D'') p)
         (AdicCompletion.of _ _ (b'' ⊗ₜ[D'] z))) = _
   rw [adicCompletionMapLinear_of, AdicCompletion.ofLinearEquiv_symm_of,
     LinearMap.liftBaseChange_tmul, carrierMapLinear_apply]
@@ -207,17 +208,17 @@ private theorem eval_eq_zero_of_eval_of_eq_zero {R : Type u} [CommRing R] {X : T
 /-- **The comparison of the twice base-changed module with the once base-changed one is adically
 continuous**: it does not lower the level at which an element is known. -/
 public theorem adicContinuous_baseChangeComposite :
-    SemilinearCosimplicialModule.AdicContinuous (pAdicIdeal (A := D'') p)
-      (pAdicIdeal (A := D'') p) (baseChangeComposite p D D' D'' M) := by
-  let : IsAdicComplete (pAdicIdeal (A := D'') p) (baseChangeCarrier p D D'' M) :=
+    SemilinearCosimplicialModule.AdicContinuous (DividedPowers.pAdicIdeal (A := D'') p)
+      (DividedPowers.pAdicIdeal (A := D'') p) (baseChangeComposite p D D' D'' M) := by
+  let : IsAdicComplete (DividedPowers.pAdicIdeal (A := D'') p) (baseChangeCarrier p D D'' M) :=
     isPAdicallyComplete_baseChangeCarrier p D D'' M
   intro n
   refine ⟨n, fun x hx ↦ ?_⟩
-  refine eval_eq_zero_of_eval_of_eq_zero (pAdicIdeal (A := D'') p) (pAdicIdeal_fg p D'') n ?_
-  have hof : AdicCompletion.of (pAdicIdeal (A := D'') p) (baseChangeCarrier p D D'' M)
+  refine eval_eq_zero_of_eval_of_eq_zero (DividedPowers.pAdicIdeal (A := D'') p) (pAdicIdeal_fg p D'') n ?_
+  have hof : AdicCompletion.of (DividedPowers.pAdicIdeal (A := D'') p) (baseChangeCarrier p D D'' M)
       (baseChangeComposite p D D' D'' M x) =
       adicCompletionMapLinear ((carrierMapLinear p D D' D'' M).liftBaseChange D'')
-        (pAdicIdeal (A := D'') p) x :=
+        (DividedPowers.pAdicIdeal (A := D'') p) x :=
     AdicCompletion.of_ofLinearEquiv_symm _ _
   rw [hof]
   change adicQuotientMap ((carrierMapLinear p D D' D'' M).liftBaseChange D'')
@@ -244,8 +245,8 @@ variable (p : ℕ) (D : Type u) [CommRing D] (D' : Type u) [CommRing D'] [Algebr
 level `pⁿ` is computed from the argument at level `pⁿ`, by
 `Crystalline.CompletedConnection.baseChange_val`. -/
 public theorem adicContinuous_baseChange :
-    SemilinearCosimplicialModule.AdicContinuous (pAdicIdeal (A := D') p)
-      (pAdicIdeal (A := D') p)
+    SemilinearCosimplicialModule.AdicContinuous (DividedPowers.pAdicIdeal (A := D') p)
+      (DividedPowers.pAdicIdeal (A := D') p)
       (baseChange p D D' M Omega Omega' d' psi nabla hadd' hleib' hpsi) := by
   intro n
   refine ⟨n, fun x hx ↦ ?_⟩
@@ -256,15 +257,15 @@ public theorem adicContinuous_baseChange :
 `Crystalline.adicCompletionMapₛₗ` of a map of uncompleted modules. -/
 public theorem adicContinuous_carrierMap (D'' : Type u) [CommRing D''] [Algebra D' D'']
     [Algebra D D''] [IsScalarTower D D' D''] :
-    SemilinearCosimplicialModule.AdicContinuous (pAdicIdeal (A := D') p)
-      (pAdicIdeal (A := D'') p) (carrierMap p D D' D'' M) :=
+    SemilinearCosimplicialModule.AdicContinuous (DividedPowers.pAdicIdeal (A := D') p)
+      (DividedPowers.pAdicIdeal (A := D'') p) (carrierMap p D D' D'' M) :=
   adicCompletionMapₛₗ_continuous _ _
 
 /-- **The map induced on the values of a connection is adically continuous**, being
 `Crystalline.adicCompletionMapₛₗ` of `Crystalline.CompletedConnection.baseChangeTensor`. -/
 public theorem adicContinuous_baseChangeValues :
-    SemilinearCosimplicialModule.AdicContinuous (pAdicIdeal (A := D) p)
-      (pAdicIdeal (A := D') p)
+    SemilinearCosimplicialModule.AdicContinuous (DividedPowers.pAdicIdeal (A := D) p)
+      (DividedPowers.pAdicIdeal (A := D') p)
       (baseChangeValues p D D' M Omega Omega' psi) :=
   adicCompletionMapₛₗ_continuous _ _
 
@@ -722,3 +723,4 @@ end CompletedDeRham
 end Crystalline
 
 end
+end Stacks

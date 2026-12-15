@@ -66,8 +66,8 @@ variable {X S : Scheme.{u}} (f : X ⟶ S) [LocallyOfFiniteType f]
 space, as a subspace of the discrete fibre. -/
 theorem discreteTopology_pullback_fiberι {Z : Scheme.{u}} (i : Z ⟶ X) [IsClosedImmersion i]
     (s : S) (hfin : (f ⁻¹' {s}).Finite) :
-    DiscreteTopology ↥(pullback i (f.fiberι s)) := by
-  have : DiscreteTopology (f.fiber s) := discreteTopology_fiber_of_finite_preimage f s hfin
+    DiscreteTopology ↥(Limits.pullback i (f.fiberι s)) := by
+  have : DiscreteTopology (f.fiber s) := AlgebraicGeometry.discreteTopology_fiber_of_finite_preimage f s hfin
   exact (IsClosedImmersion.isClosedEmbedding
     (fiberClosedImmersion f i s)).isEmbedding.discreteTopology
 
@@ -77,7 +77,7 @@ quasi-finite morphism with finite fibres, which make the fibre discrete so that 
 generic point. -/
 theorem familyAssociatedToClosedSubscheme_apply_coeff_of_locallyQuasiFinite
     [LocallyQuasiFinite f] {Z : Scheme.{u}} (i : Z ⟶ X) [IsClosedImmersion i] (s : S)
-    (hfin : (f ⁻¹' {s}).Finite) (ξ : ↥(pullback i (f.fiberι s))) :
+    (hfin : (f ⁻¹' {s}).Finite) (ξ : ↥(Limits.pullback i (f.fiberι s))) :
     (familyAssociatedToClosedSubscheme f i 0 s).val (fiberClosedImmersion f i s ξ) =
       componentMultiplicity (fiberClosedImmersion f i s)
         ⟨ξ, by

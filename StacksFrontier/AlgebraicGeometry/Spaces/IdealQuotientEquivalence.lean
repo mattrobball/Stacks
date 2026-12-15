@@ -27,6 +27,7 @@ multiplications only; an equivalence preserves both.
   is compatible with the projections from `Φ M`.
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.hasCokernel_modules
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
 attribute [local instance]
@@ -35,13 +36,14 @@ attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsL
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Stacks.Cohomology.SiteModules
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Stacks.Cohomology.SiteModules
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S₁ S₂ : Scheme.{u}} {hS₁ : B.Contains S₁} {hS₂ : B.Contains S₂}
+variable {B : BigFppfSite.{u}} {S₁ S₂ : AlgebraicGeometry.Scheme.{u}} {hS₁ : B.Contains S₁} {hS₂ : B.Contains S₂}
   {X₁ : (BigFppfOver B S₁ hS₁)ᵒᵖ ⥤ Type u} {hX₁ : IsAlgebraicSpace B S₁ hS₁ X₁}
   {X₂ : (BigFppfOver B S₂ hS₂)ᵒᵖ ⥤ Type u} {hX₂ : IsAlgebraicSpace B S₂ hS₂ X₂}
   {A : Type u} [CommRing A]
@@ -116,7 +118,7 @@ theorem idealQuotientπ_idealQuotientEquivalenceIso_inv :
 
 section Reindex
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
   {X : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} {hX : IsAlgebraicSpace B S hS X}
   {A R : Type u} [CommRing A] [CommRing R]
   (φ : R →+* ↥(GlobalSectionRing
@@ -179,3 +181,4 @@ end Reindex
 end AlgebraicGeometry.Space
 
 end
+end Stacks

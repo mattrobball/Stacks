@@ -68,14 +68,14 @@ models of the open subschemes and rings that occur, which the statements do not 
 -- `D(R)` for `R`-modules.
 -- `D(R)` for sheaves of modules on a small site.
 -- `D(𝒪_X)` for a scheme.
-attribute [local instance] ModuleCat.hasDerivedCategory
-attribute [local instance] SheafOfModules.hasDerivedCategory
-attribute [local instance] AlgebraicGeometry.Scheme.Modules.hasDerivedCategory
+attribute [local instance] Stacks.ModuleCat.hasDerivedCategory
+attribute [local instance] Stacks.SheafOfModules.hasDerivedCategory
+attribute [local instance] Stacks.AlgebraicGeometry.Scheme.Modules.hasDerivedCategory
 
 @[expose] public noncomputable section
 
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits CategoryTheory.ObjectProperty
-open CategoryTheory.Pretriangulated StrictlyPerfect
+open CategoryTheory.Pretriangulated _root_.Stacks.StrictlyPerfect
 
 universe u w w' t
 
@@ -93,14 +93,14 @@ whose sheafification is strictly perfect. The derived category of `R`-modules is
 locally small model `ModuleCat.hasDerivedCategory`. -/
 theorem exists_isStrictlyPerfect_iso_of_isCompactObject_spec (R : CommRingCat.{u})
     [HasDerivedCategory.{w} (Spec R).Modules]
-    (K : Stacks.Duality.quasiCoherentDerivedCategory (Spec R)) (hK : IsCompactObject.{u} K) :
-    ∃ P : CochainComplex (OXMod.{u, u} (Spec R).toRingedSpace) ℤ, IsStrictlyPerfect P ∧
+    (K : Stacks.Duality.quasiCoherentDerivedCategory (Spec R)) (hK : CategoryTheory.IsCompactObject.{u} K) :
+    ∃ P : CochainComplex (OXMod.{u, u} (Spec R).toRingedSpace) ℤ, StrictlyPerfect.IsStrictlyPerfect P ∧
       Nonempty ((DerivedCategory.Q (C := (Spec R).Modules)).obj P ≅ K.obj) := by
-  let M := (derivedTilde R).objPreimage K
-  let eM : (derivedTilde R).obj M ≅ K := (derivedTilde R).objObjPreimageIso K
-  have hM : IsCompactObject.{u} M :=
-    (isCompactObject_iff_isCompactObject_obj (derivedTilde R) M).mpr
-      (isCompactObject_of_iso eM hK)
+  let M := (AlgebraicGeometry.derivedTilde R).objPreimage K
+  let eM : (AlgebraicGeometry.derivedTilde R).obj M ≅ K := (AlgebraicGeometry.derivedTilde R).objObjPreimageIso K
+  have hM : CategoryTheory.IsCompactObject.{u} M :=
+    (CategoryTheory.isCompactObject_iff_isCompactObject_obj (AlgebraicGeometry.derivedTilde R) M).mpr
+      (CategoryTheory.isCompactObject_of_iso eM hK)
   obtain ⟨P, a, b, ha, hb, hf, hp, ⟨eP⟩⟩ :=
     (StacksDraft.Perfect.AnyModel.isPerfect_iff_isCompactObject_max.{u, u} M).mpr hM
   refine ⟨((tilde.functor R).mapHomologicalComplex (ComplexShape.up ℤ)).obj P,
@@ -113,8 +113,8 @@ theorem exists_isStrictlyPerfect_iso_of_isCompactObject_spec (R : CommRingCat.{u
     rcases h with h | h
     · exact hi (P.isZero_of_isStrictlyGE a i h)
     · exact hi (P.isZero_of_isStrictlyLE b i h)
-  · exact ((derivedTildeFactors R).app P).symm ≪≫
-      (ObjectProperty.ι _).mapIso ((derivedTilde R).mapIso eP.symm ≪≫ eM)
+  · exact ((AlgebraicGeometry.derivedTildeFactors R).app P).symm ≪≫
+      (ObjectProperty.ι _).mapIso ((AlgebraicGeometry.derivedTilde R).mapIso eP.symm ≪≫ eM)
 
 /-! ### Strictly perfect models along open immersions of schemes -/
 
@@ -131,7 +131,7 @@ every model of `D(𝒪_W)` this is an isomorphism `Q(P) ≅ Q(E|_W)`
 (`Stacks.Duality.CompactPerfect.hasStrictModel_iff_nonempty_iso`); no model is chosen. -/
 def HasStrictModel {W X : Scheme.{u}} (j : W ⟶ X) [IsOpenImmersion j]
     (E : CochainComplex X.Modules ℤ) : Prop :=
-  ∃ P : CochainComplex W.Modules ℤ, IsStrictlyPerfect (X := W.toRingedSpace) P ∧
+  ∃ P : CochainComplex W.Modules ℤ, StrictlyPerfect.IsStrictlyPerfect (X := W.toRingedSpace) P ∧
     CochainComplex.QuasiIsoRoof P (restrictComplex j E)
 
 /-- **A strictly perfect model is an isomorphism in the derived category.** In any model of
@@ -140,7 +140,7 @@ strictly perfect complex `P` (`CochainComplex.quasiIsoRoof_iff_nonempty_iso`). -
 theorem hasStrictModel_iff_nonempty_iso {W X : Scheme.{u}} (j : W ⟶ X) [IsOpenImmersion j]
     [HasDerivedCategory.{w} W.Modules] (E : CochainComplex X.Modules ℤ) :
     HasStrictModel j E ↔ ∃ P : CochainComplex W.Modules ℤ,
-      IsStrictlyPerfect (X := W.toRingedSpace) P ∧
+      StrictlyPerfect.IsStrictlyPerfect (X := W.toRingedSpace) P ∧
         Nonempty ((DerivedCategory.Q (C := W.Modules)).obj P ≅
           (DerivedCategory.Q (C := W.Modules)).obj (restrictComplex j E)) :=
   exists_congr fun P => and_congr_right fun _ =>
@@ -150,7 +150,7 @@ theorem hasStrictModel_iff_nonempty_iso {W X : Scheme.{u}} (j : W ⟶ X) [IsOpen
 strictly perfect model of `E` along `j`. -/
 theorem HasStrictModel.of_quasiIso {W X : Scheme.{u}} {j : W ⟶ X} [IsOpenImmersion j]
     {E : CochainComplex X.Modules ℤ} (P : CochainComplex W.Modules ℤ)
-    (hP : IsStrictlyPerfect (X := W.toRingedSpace) P) (q : P ⟶ restrictComplex j E)
+    (hP : StrictlyPerfect.IsStrictlyPerfect (X := W.toRingedSpace) P) (q : P ⟶ restrictComplex j E)
     (hq : QuasiIso q) :
     HasStrictModel j E :=
   ⟨P, hP, .of_quasiIso q hq⟩
@@ -169,7 +169,7 @@ theorem HasStrictModel.comp {W' W X : Scheme.{u}} (g : W' ⟶ W) (j : W ⟶ X) [
     [IsOpenImmersion j] {E : CochainComplex X.Modules ℤ} (h : HasStrictModel j E) :
     HasStrictModel (g ≫ j) E := by
   obtain ⟨P, hP, hr⟩ := h
-  exact ⟨_, Scheme.Modules.isStrictlyPerfect_restrictFunctor g hP,
+  exact ⟨_, AlgebraicGeometry.Scheme.Modules.isStrictlyPerfect_restrictFunctor g hP,
     (hr.map (Scheme.Modules.restrictFunctor g)).precomp_right_iso (restrictComplexCompIso g j E)⟩
 
 /-- `Stacks.Duality.CompactPerfect.HasStrictModel` depends on the open immersion only up to
@@ -224,8 +224,8 @@ theorem hasStrictModel_of_isPerfectComplex {X : Scheme.{u}} {E : CochainComplex 
     ∃ O : X.Opens, x ∈ O ∧ HasStrictModel O.ι E := by
   obtain ⟨O, hxO, P, hP, q, hq⟩ := hE.exists_local x
   exact ⟨O, hxO, .of_quasiIso P hP (q ≫ (restrictModulesComplexIso O E).hom)
-    ((quasiIso_iff_isIso_homologyMap _).2 fun j => isIso_homologyMap_comp _ _ j
-      ((quasiIso_iff_isIso_homologyMap q).1 hq j) (isIso_homologyMap_iso_hom _ j))⟩
+    ((quasiIso_iff_isIso_homologyMap _).2 fun j => CategoryTheory.isIso_homologyMap_comp _ _ j
+      ((quasiIso_iff_isIso_homologyMap q).1 hq j) (CategoryTheory.isIso_homologyMap_iso_hom _ j))⟩
 
 /-- **Perfectness from strictly perfect models on open subschemes.** If `K ≅ Q(E)` and near every
 point the restriction of `E` to an open subscheme has a strictly perfect model, `K` is perfect:
@@ -265,7 +265,7 @@ theorem exists_isCompactObject_iff_of_model {X : Scheme.{u}}
     (eE : (@DerivedCategory.Q _ _ _ h₁).obj E ≅ K.obj) :
     ∃ K' : @Stacks.Duality.quasiCoherentDerivedCategory X h₂,
       Nonempty ((@DerivedCategory.Q _ _ _ h₂).obj E ≅ K'.obj) ∧
-        (IsCompactObject.{t} K ↔ IsCompactObject.{t} K') := by
+        (CategoryTheory.IsCompactObject.{t} K ↔ CategoryTheory.IsCompactObject.{t} K') := by
   have : ObjectProperty.IsClosedUnderIsomorphisms (C := X.Modules)
       (SheafOfModules.isQuasicoherent X.ringCatSheaf) :=
     inferInstanceAs (SheafOfModules.isQuasicoherent X.ringCatSheaf).IsClosedUnderIsomorphisms
@@ -274,7 +274,7 @@ theorem exists_isCompactObject_iff_of_model {X : Scheme.{u}}
   have : F.Additive := StacksDraft.DerivedModel.derivedCategoryBModelEquiv_functor_additive _ h₁ h₂
   exact ⟨F.obj K, ⟨((StacksDraft.DerivedModel.modelCompQIso h₁ h₂).app E).symm ≪≫
     (StacksDraft.DerivedModel.modelEquiv h₁ h₂).functor.mapIso eE⟩,
-    isCompactObject_iff_isCompactObject_obj F K⟩
+    CategoryTheory.isCompactObject_iff_isCompactObject_obj F K⟩
 
 /-- **Whether the perfect objects of `D_QCoh(𝒪_X)` are compact does not depend on the model** of
 `D(𝒪_X)`: perfectness and compactness of an object at one model are those of its counterpart at
@@ -283,10 +283,10 @@ theorem isCompactObject_of_isPerfect_of_model {X : Scheme.{u}}
     (h₁ : HasDerivedCategory.{w} X.Modules) (h₂ : HasDerivedCategory.{w'} X.Modules)
     (H : ∀ L : @Stacks.Duality.quasiCoherentDerivedCategory X h₁,
       @Stacks.Cohomology.PerfectComplexes.IsPerfect X.toRingedSpace h₁ L.obj →
-        IsCompactObject.{t} L)
+        CategoryTheory.IsCompactObject.{t} L)
     (K : @Stacks.Duality.quasiCoherentDerivedCategory X h₂)
     (hK : @Stacks.Cohomology.PerfectComplexes.IsPerfect X.toRingedSpace h₂ K.obj) :
-    IsCompactObject.{t} K := by
+    CategoryTheory.IsCompactObject.{t} K := by
   obtain ⟨E, hE, ⟨eE⟩⟩ := hK
   obtain ⟨K', ⟨eE'⟩, hc⟩ := exists_isCompactObject_iff_of_model h₂ h₁ K eE
   exact hc.2 (H K' ⟨E, hE, ⟨eE'⟩⟩)
@@ -305,7 +305,7 @@ def derivedRestrictQIso {W X : Scheme.{u}} (j : W ⟶ X) [IsOpenImmersion j]
       (DerivedCategory.Q (C := W.Modules)).obj (restrictComplex j E) :=
   (Scheme.Modules.restrictFunctor j).mapDerivedCategoryFactors.app E
 
-attribute [local instance] Scheme.Modules.hasDerivedCategory in
+attribute [local instance] AlgebraicGeometry.Scheme.Modules.hasDerivedCategory in
 /-- **A compact object restricts, on an affine open, to an object with a strictly perfect
 model**, in any model of `D(𝒪_X)`. Compactness carries over to the locally small model
 (`Stacks.Duality.CompactPerfect.exists_isCompactObject_iff_of_model`); there restriction to the
@@ -314,11 +314,11 @@ preserves compactness, and the affine case applies. -/
 theorem hasStrictModel_of_isCompactObject {X : Scheme.{u}} [CompactSpace X]
     [QuasiSeparatedSpace X] [h : HasDerivedCategory.{w} X.Modules]
     (K : Stacks.Duality.quasiCoherentDerivedCategory X)
-    (hK : IsCompactObject.{u} K) (E : CochainComplex X.Modules ℤ)
+    (hK : CategoryTheory.IsCompactObject.{u} K) (E : CochainComplex X.Modules ℤ)
     (eE : (DerivedCategory.Q (C := X.Modules)).obj E ≅ K.obj) {V : X.Opens}
     (hV : IsAffineOpen V) : HasStrictModel V.ι E := by
   obtain ⟨K₀, ⟨eE₀⟩, hc⟩ :=
-    exists_isCompactObject_iff_of_model h (Scheme.Modules.hasDerivedCategory X) K eE
+    exists_isCompactObject_iff_of_model h (AlgebraicGeometry.Scheme.Modules.hasDerivedCategory X) K eE
   replace hK := hc.1 hK
   clear hc eE K h
   have : ∀ α : Type u, PreservesColimitsOfShape (Discrete α)
@@ -326,7 +326,7 @@ theorem hasStrictModel_of_isCompactObject {X : Scheme.{u}} [CompactSpace X]
         (Stacks.Duality.isQuasicoherent_homology_derivedPushforward_of_qcqs hV.fromSpec)) :=
     preservesColimitsOfShape_discrete_restrictedDerivedPushforward hV.fromSpec
   obtain ⟨P, hP, ⟨eP⟩⟩ := exists_isStrictlyPerfect_iso_of_isCompactObject_spec _ _
-    (isCompactObject_map_of_adjunction (restrictedDerivedRestrictAdjunction hV.fromSpec) hK)
+    (CategoryTheory.isCompactObject_map_of_adjunction (restrictedDerivedRestrictAdjunction hV.fromSpec) hK)
   have h : HasStrictModel hV.fromSpec E := (hasStrictModel_iff_nonempty_iso _ _).2
     ⟨P, hP, ⟨eP ≪≫ (derivedRestrict hV.fromSpec).mapIso eE₀.symm ≪≫
       derivedRestrictQIso hV.fromSpec E⟩⟩
@@ -336,7 +336,7 @@ theorem hasStrictModel_of_isCompactObject {X : Scheme.{u}} [CompactSpace X]
 compact object of `D_QCoh(𝒪_X)` is a perfect object of `D(𝒪_X)`, in any model of `D(𝒪_X)`. -/
 theorem _root_.Stacks.Duality.isPerfect_of_isCompactObject {X : Scheme.{u}} [CompactSpace X]
     [QuasiSeparatedSpace X] [h : HasDerivedCategory.{w} X.Modules]
-    (K : Stacks.Duality.quasiCoherentDerivedCategory X) (hK : IsCompactObject.{u} K) :
+    (K : Stacks.Duality.quasiCoherentDerivedCategory X) (hK : CategoryTheory.IsCompactObject.{u} K) :
     @Stacks.Cohomology.PerfectComplexes.IsPerfect X.toRingedSpace h K.obj := by
   let E := (DerivedCategory.Q (C := X.Modules)).objPreimage K.obj
   let eE : (DerivedCategory.Q (C := X.Modules)).obj E ≅ K.obj :=
@@ -402,7 +402,7 @@ theorem exists_bounds_of_hasStrictModel {W X : Scheme.{u}} (j : W ⟶ X) [IsOpen
 quasi-separated: on each member of a finite affine cover it has a strictly perfect model. -/
 theorem _root_.Stacks.Duality.exists_bounds_of_isCompactObject {X : Scheme.{u}} [CompactSpace X]
     [QuasiSeparatedSpace X] [HasDerivedCategory.{w} X.Modules]
-    (K : Stacks.Duality.quasiCoherentDerivedCategory X) (hK : IsCompactObject.{u} K) :
+    (K : Stacks.Duality.quasiCoherentDerivedCategory X) (hK : CategoryTheory.IsCompactObject.{u} K) :
     ∃ a b : ℤ, ∀ n : ℤ, n < a ∨ b < n →
       IsZero ((DerivedCategory.homologyFunctor X.Modules n).obj K.obj) := by
   let E := (DerivedCategory.Q (C := X.Modules)).objPreimage K.obj
@@ -418,11 +418,11 @@ theorem _root_.Stacks.Duality.exists_bounds_of_isCompactObject {X : Scheme.{u}} 
   have hle : ∀ (f : Fin m → ℤ) i, |f i| ≤ ∑ j, |f j| := fun f i =>
     Finset.single_le_sum (f := fun j => |f j|) (fun _ _ => abs_nonneg _) (Finset.mem_univ i)
   refine ⟨-∑ i, |a i|, ∑ i, |b i|, fun n hn => ?_⟩
-  refine (isZero_of_forall_isZero_stalk _ fun x => ?_).of_iso
+  refine (AlgebraicGeometry.isZero_of_forall_isZero_stalk _ fun x => ?_).of_iso
     ((DerivedCategory.homologyFunctor X.Modules n).mapIso eE.symm)
   have hx : x ∈ ⨆ i, V i := hX ▸ trivial
   obtain ⟨i, hx⟩ := TopologicalSpace.Opens.mem_iSup.1 hx
-  refine (Scheme.Modules.isZero_restrict_iff_forall_isZero_stalk (V i) _).1 (hab i n ?_) x hx
+  refine (AlgebraicGeometry.Scheme.Modules.isZero_restrict_iff_forall_isZero_stalk (V i) _).1 (hab i n ?_) x hx
   rcases hn with hn | hn
   · exact Or.inl (by linarith [hle a i, neg_abs_le (a i)])
   · exact Or.inr (by linarith [hle b i, le_abs_self (b i)])
@@ -431,7 +431,7 @@ theorem _root_.Stacks.Duality.exists_bounds_of_isCompactObject {X : Scheme.{u}} 
 quasi-separated. -/
 theorem _root_.Stacks.Duality.isBoundedBelow_of_isCompactObject {X : Scheme.{u}} [CompactSpace X]
     [QuasiSeparatedSpace X] [HasDerivedCategory.{w} X.Modules]
-    (K : Stacks.Duality.quasiCoherentDerivedCategory X) (hK : IsCompactObject.{u} K) :
+    (K : Stacks.Duality.quasiCoherentDerivedCategory X) (hK : CategoryTheory.IsCompactObject.{u} K) :
     DerivedCategoryB.IsBoundedBelow K.obj := by
   obtain ⟨a, b, h⟩ := exists_bounds_of_isCompactObject K hK
   exact ⟨a, fun n hn => h n (Or.inl hn)⟩
@@ -440,7 +440,7 @@ theorem _root_.Stacks.Duality.isBoundedBelow_of_isCompactObject {X : Scheme.{u}}
 quasi-separated. -/
 theorem _root_.Stacks.Duality.isBounded_of_isCompactObject {X : Scheme.{u}} [CompactSpace X]
     [QuasiSeparatedSpace X] [HasDerivedCategory.{w} X.Modules]
-    (K : Stacks.Duality.quasiCoherentDerivedCategory X) (hK : IsCompactObject.{u} K) :
+    (K : Stacks.Duality.quasiCoherentDerivedCategory X) (hK : CategoryTheory.IsCompactObject.{u} K) :
     DerivedCategoryB.IsBounded K.obj := by
   obtain ⟨a, b, h⟩ := exists_bounds_of_isCompactObject K hK
   exact ⟨⟨a, fun n hn => h n (Or.inl hn)⟩, ⟨b, fun n hn => h n (Or.inr hn)⟩⟩
@@ -449,7 +449,7 @@ theorem _root_.Stacks.Duality.isBounded_of_isCompactObject {X : Scheme.{u}} [Com
 quasi-separated: it is perfect. -/
 theorem _root_.Stacks.Duality.isPseudoCoherent_of_isCompactObject {X : Scheme.{u}} [CompactSpace X]
     [QuasiSeparatedSpace X] [h : HasDerivedCategory.{w} X.Modules]
-    (K : Stacks.Duality.quasiCoherentDerivedCategory X) (hK : IsCompactObject.{u} K) :
+    (K : Stacks.Duality.quasiCoherentDerivedCategory X) (hK : CategoryTheory.IsCompactObject.{u} K) :
     @AlgebraicGeometry.RingedSpace.PseudoCoherence.IsPseudoCoherent X.toRingedSpace h K.obj :=
   letI : HasDerivedCategory.{w} (OXMod.{u, u} X.toRingedSpace) := h
   Stacks.Cohomology.TorAmplitude.isPseudoCoherent_of_isPerfect _
@@ -471,8 +471,8 @@ theorem isCompactObject_of_isPerfect_spec (R : CommRingCat.{u})
     [h : HasDerivedCategory.{w} (Spec R).Modules]
     (K : Stacks.Duality.quasiCoherentDerivedCategory (Spec R))
     (hK : @Stacks.Cohomology.PerfectComplexes.IsPerfect (Spec R).toRingedSpace h K.obj) :
-    IsCompactObject.{u} K :=
-  (isCompactObject_iff_isPerfect_spec_of_model R K).2 hK
+    CategoryTheory.IsCompactObject.{u} K :=
+  (AlgebraicGeometry.isCompactObject_iff_isPerfect_spec_of_model R K).2 hK
 
 /-- **Restriction along an open immersion of schemes preserves perfectness**, in any models of
 the two derived categories. Near a point of the source, a strictly perfect model of the object on
@@ -530,7 +530,7 @@ theorem isPerfect_of_isPerfect_derivedRestrict {X : Scheme.{u}}
   exact ⟨O, hxO, @AlgebraicGeometry.RingedSpace.isPerfectComplex_of_isPerfect_representation
     _ (hO O) _ hK _ ⟨e⟩⟩
 
-attribute [local instance] Scheme.Modules.hasDerivedCategory in
+attribute [local instance] AlgebraicGeometry.Scheme.Modules.hasDerivedCategory in
 /-- **Perfect implies compact for a cover by a quasi-compact open and an affine open**, in any
 models of the derived categories. If `X = W ∪ V` with `W` quasi-compact and `V` affine, and
 perfect objects of `D_QCoh(𝒪_W)` are compact, then so are those of `D_QCoh(𝒪_X)`: at the locally
@@ -543,13 +543,13 @@ theorem isCompactObject_of_isPerfect_of_sup_affine {X : Scheme.{u}} [CompactSpac
     {V : X.Opens} (hV : IsAffineOpen V) (hcov : ∀ x : X, x ∈ W ∨ x ∈ V)
     (hWc : ∀ L : Stacks.Duality.quasiCoherentDerivedCategory W.toScheme,
       @Stacks.Cohomology.PerfectComplexes.IsPerfect W.toScheme.toRingedSpace hW' L.obj →
-        IsCompactObject.{u} L)
+        CategoryTheory.IsCompactObject.{u} L)
     (K : Stacks.Duality.quasiCoherentDerivedCategory X)
     (hK : @Stacks.Cohomology.PerfectComplexes.IsPerfect X.toRingedSpace hX K.obj) :
-    IsCompactObject.{u} K := by
+    CategoryTheory.IsCompactObject.{u} K := by
   have hWc₀ := isCompactObject_of_isPerfect_of_model hW'
-    (Scheme.Modules.hasDerivedCategory W.toScheme) hWc
-  refine isCompactObject_of_isPerfect_of_model (Scheme.Modules.hasDerivedCategory X) hX ?_ K hK
+    (AlgebraicGeometry.Scheme.Modules.hasDerivedCategory W.toScheme) hWc
+  refine isCompactObject_of_isPerfect_of_model (AlgebraicGeometry.Scheme.Modules.hasDerivedCategory X) hX ?_ K hK
   clear hWc hK K hW' hX
   intro K hK
   have : CompactSpace W.toScheme := isCompact_iff_compactSpace.mp hW
@@ -590,11 +590,11 @@ theorem isCompactObject_of_isPerfect_of_sup_affine {X : Scheme.{u}} [CompactSpac
         exact h
       exact h'
   have := DerivedPushforward.hasCoproducts_quasiCoherentDerivedCategory X
-  exact isCompactObject_of_isCompactObject_restrict adjA adjB hker K
+  exact CategoryTheory.Pretriangulated.isCompactObject_of_isCompactObject_restrict adjA adjB hker K
     (hWc₀ _ (isPerfect_derivedRestrict jA K.obj hK))
     (isCompactObject_of_isPerfect_spec _ _ (isPerfect_derivedRestrict jB K.obj hK))
 
-attribute [local instance] Scheme.Modules.hasDerivedCategory in
+attribute [local instance] AlgebraicGeometry.Scheme.Modules.hasDerivedCategory in
 /-- Perfect implies compact for a quasi-compact quasi-separated scheme covered by `m` affine
 opens, by induction on `m`, in any model of `D(𝒪_X)` whose morphisms live in `Type u`. The
 induction passes through open subschemes, whose derived categories are taken at their locally
@@ -604,12 +604,12 @@ theorem isCompactObject_of_isPerfect_of_affineCover : ∀ (m : ℕ) {X : Scheme.
     (∀ i, IsAffineOpen (V i)) → (⨆ i, V i) = ⊤ →
       ∀ K : Stacks.Duality.quasiCoherentDerivedCategory X,
         @Stacks.Cohomology.PerfectComplexes.IsPerfect X.toRingedSpace h K.obj →
-          IsCompactObject.{u} K
+          CategoryTheory.IsCompactObject.{u} K
   | 0, X, _, _, h, V, _, hcov, K, _ => by
       have hK : IsZero K := by
-        refine isZero_fullSubcategory_of_isZero_obj
+        refine CategoryTheory.ObjectProperty.isZero_fullSubcategory_of_isZero_obj
           ((DerivedCategory.isZero_iff_forall_isZero_homology _).2 fun n =>
-            isZero_of_forall_isZero_stalk _ fun x => ?_)
+            AlgebraicGeometry.isZero_of_forall_isZero_stalk _ fun x => ?_)
         have hx : x ∈ (⊤ : X.Opens) := trivial
         rw [← hcov] at hx
         simp at hx
@@ -638,7 +638,7 @@ theorem isCompactObject_of_isPerfect_of_affineCover : ∀ (m : ℕ) {X : Scheme.
       exact Fin.lastCases (motive := fun i => x ∈ V i → x ∈ W ∨ x ∈ V (Fin.last m))
         (fun h => Or.inr h) (fun j h => Or.inl (TopologicalSpace.Opens.mem_iSup.mpr ⟨j, h⟩)) i hi
 
-attribute [local instance] Scheme.Modules.hasDerivedCategory in
+attribute [local instance] AlgebraicGeometry.Scheme.Modules.hasDerivedCategory in
 /-- **[Stacks, Tag 09M1], perfect implies compact.** On a quasi-compact quasi-separated scheme a
 perfect object of `D(𝒪_X)` with quasi-coherent cohomology is a compact object of
 `D_QCoh(𝒪_X)`, in any model of `D(𝒪_X)`: at the locally small model this is the induction on an
@@ -648,8 +648,8 @@ theorem _root_.Stacks.Duality.isCompactObject_of_isPerfect {X : Scheme.{u}} [Com
     [QuasiSeparatedSpace X] [h : HasDerivedCategory.{w} X.Modules]
     (K : Stacks.Duality.quasiCoherentDerivedCategory X)
     (hK : @Stacks.Cohomology.PerfectComplexes.IsPerfect X.toRingedSpace h K.obj) :
-    IsCompactObject.{u} K := by
-  refine isCompactObject_of_isPerfect_of_model (Scheme.Modules.hasDerivedCategory X) h ?_ K hK
+    CategoryTheory.IsCompactObject.{u} K := by
+  refine isCompactObject_of_isPerfect_of_model (AlgebraicGeometry.Scheme.Modules.hasDerivedCategory X) h ?_ K hK
   clear hK K h
   intro K hK
   obtain ⟨m, V, hV, hX⟩ := exists_affineOpen_cover_fin X
@@ -662,7 +662,7 @@ theorem _root_.Stacks.Duality.isCompactObject_of_isPerfect {X : Scheme.{u}} [Com
 theorem _root_.Stacks.Duality.isCompactObject_iff_isPerfect {X : Scheme.{u}} [CompactSpace X]
     [QuasiSeparatedSpace X] [h : HasDerivedCategory.{w} X.Modules]
     (K : Stacks.Duality.quasiCoherentDerivedCategory X) :
-    IsCompactObject.{u} K ↔ @Stacks.Cohomology.PerfectComplexes.IsPerfect X.toRingedSpace h K.obj :=
+    CategoryTheory.IsCompactObject.{u} K ↔ @Stacks.Cohomology.PerfectComplexes.IsPerfect X.toRingedSpace h K.obj :=
   ⟨Stacks.Duality.isPerfect_of_isCompactObject K, Stacks.Duality.isCompactObject_of_isPerfect K⟩
 
 end PerfectCompact

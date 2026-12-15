@@ -25,13 +25,15 @@ finite sum of the form `∑ i, rᵢ * sᵢ * tᵢ` where `rᵢ, tᵢ ∈ R, sᵢ
 
 @[expose] public section
 
+namespace Stacks
 open scoped Pointwise
 
 private lemma Set.univ_mul_mul_univ_eq_range {α : Type*} [Mul α] (s : Set α) :
-    univ * s * univ = range fun t : α × s × α ↦ t.1 * t.2.1 * t.2.2 := by
-  ext; simp [mem_mul]
+    _root_.Set.univ * s * _root_.Set.univ = _root_.Set.range fun t : α × s × α ↦ t.1 * t.2.1 * t.2.2 := by
+  ext; simp [_root_.Set.mem_mul]
 
 namespace TwoSidedIdeal
+open scoped _root_.TwoSidedIdeal
 
 universe u v
 
@@ -39,22 +41,22 @@ variable {R : Type u} [Ring R]
 
 /-- A finite sum `∑ i ∈ t, xL i * y i * xR i` with each `y i ∈ s` lies in `span s`. -/
 private theorem sum_mul_mul_mem_span {ι : Type*} (s : Set R) (t : Finset ι) (xL xR : ι → R)
-    (y : ι → s) : ∑ i ∈ t, xL i * (y i : R) * xR i ∈ span s :=
-  sum_mem fun _ _ ↦ mul_mem_right _ _ _ <| mul_mem_left _ _ _ <| subset_span (y _).property
+    (y : ι → s) : ∑ i ∈ t, xL i * (y i : R) * xR i ∈ TwoSidedIdeal.span s :=
+  sum_mem fun _ _ ↦ TwoSidedIdeal.mul_mem_right _ _ _ <| TwoSidedIdeal.mul_mem_left _ _ _ <| TwoSidedIdeal.subset_span (y _).property
 
 lemma mem_span_iff_exists_fin' (s : Set R) (x : R) :
-    x ∈ span s ↔ ∃ (ι : Type u) (t : Finset ι) (xL : ι → R) (xR : ι → R) (y : ι → s),
+    x ∈ TwoSidedIdeal.span s ↔ ∃ (ι : Type u) (t : Finset ι) (xL : ι → R) (xR : ι → R) (y : ι → s),
       x = ∑ i ∈ t, xL i * (y i : R) * xR i := by
   refine ⟨fun hx ↦ ?_, ?_⟩
   · obtain ⟨a, ha⟩ := AddSubgroup.mem_closure_range_iff.1
-      (s.univ_mul_mul_univ_eq_range ▸ mem_span_iff_mem_addSubgroup_closure.1 hx)
+      ((Stacks.Set.univ_mul_mul_univ_eq_range s) ▸ TwoSidedIdeal.mem_span_iff_mem_addSubgroup_closure.1 hx)
     simp_rw [← smul_mul_assoc, Finsupp.sum] at ha
     exact ⟨_, a.support, _, _, _, ha⟩
   · rintro ⟨_, _, _, _, _, rfl⟩
     exact sum_mul_mul_mem_span ..
 
 lemma mem_span_iff_exists_fin (s : Set R) (x : R) :
-    x ∈ span s ↔ ∃ (n : ℕ) (xL : Fin n → R) (xR : Fin n → R) (y : Fin n → s),
+    x ∈ TwoSidedIdeal.span s ↔ ∃ (n : ℕ) (xL : Fin n → R) (xR : Fin n → R) (y : Fin n → s),
       x = ∑ i : Fin n, xL i * (y i : R) * xR i := by
   refine ⟨fun hx ↦ ?_, ?_⟩
   · obtain ⟨ι, t, xL, xR, y, hy⟩ := (mem_span_iff_exists_fin' s x).1 hx
@@ -66,7 +68,7 @@ lemma mem_span_iff_exists_fin (s : Set R) (x : R) :
     exact sum_mul_mul_mem_span ..
 
 lemma mem_span_ideal_iff_exists_fin (s : Ideal R) (x : R) :
-    x ∈ span s ↔ ∃ (n : ℕ) (xR : Fin n → R) (y : Fin n → s),
+    x ∈ TwoSidedIdeal.span s ↔ ∃ (n : ℕ) (xR : Fin n → R) (y : Fin n → s),
       x = ∑ i : Fin n, (y i : R) * xR i := by
   rw [mem_span_iff_exists_fin]
   exact ⟨fun ⟨n, xL, xR, y, _⟩ ↦ ⟨n, xR, fun i ↦ ⟨xL i * y i, s.mul_mem_left _ (y i).property⟩,
@@ -79,6 +81,7 @@ multipliers such that `∑ i, x i * a * y i = 1`. -/
 lemma IsSimpleRing.exists_sum_mul_mul_eq_one {R : Type*} [Ring R] [IsSimpleRing R] {a : R}
     (ha : a ≠ 0) : ∃ (n : ℕ) (x y : Fin n → R), ∑ i, x i * a * y i = 1 := by
   obtain ⟨n, x, y, z, eq⟩ := (TwoSidedIdeal.mem_span_iff_exists_fin {a} 1).1 <|
-    one_mem_of_ne_zero_mem _ ha (TwoSidedIdeal.subset_span rfl)
+    _root_.IsSimpleRing.one_mem_of_ne_zero_mem _ ha (TwoSidedIdeal.subset_span rfl)
   simp_rw [show ∀ i, (z i : R) = a from fun i ↦ (z i).property] at eq
   exact ⟨n, x, y, eq.symm⟩
+end Stacks

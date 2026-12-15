@@ -74,9 +74,10 @@ them.
 * [Stacks Project, Tag 08E7](https://stacks.math.columbia.edu/tag/08E7)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 open Stacks.Cohomology.DerivedAdjunctionOnRingedSpaces (derivedPullback)
 open CochainComplex.DerivedExtensionScalars
 
@@ -85,19 +86,20 @@ attribute [local instance 10000] HasDerivedCategory.standard
 universe u
 
 namespace AlgebraicGeometry.DerivedFibreBetti
+open scoped _root_.AlgebraicGeometry
 
 /-! ### The derived fibre of a sheafified object -/
 
 /-- Isomorphic objects of `D(𝒪_{Spec K})` have degree-`i` cohomology of the same dimension over
 `K`. -/
 private theorem finrank_homology_eq_of_iso (K : CommRingCat.{u}) (i : ℤ)
-    {A B : DerivedCategory (Spec K).Modules} (e : A ≅ B) :
-    Module.finrank K ((moduleSpecΓFunctor (R := K)).obj
-        ((DerivedCategory.homologyFunctor (Spec K).Modules i).obj A)) =
-      Module.finrank K ((moduleSpecΓFunctor (R := K)).obj
-        ((DerivedCategory.homologyFunctor (Spec K).Modules i).obj B)) :=
-  (((moduleSpecΓFunctor (R := K)).mapIso
-    ((DerivedCategory.homologyFunctor (Spec K).Modules i).mapIso e)).toLinearEquiv).finrank_eq
+    {A B : DerivedCategory (AlgebraicGeometry.Spec K).Modules} (e : A ≅ B) :
+    Module.finrank K ((AlgebraicGeometry.moduleSpecΓFunctor (R := K)).obj
+        ((DerivedCategory.homologyFunctor (AlgebraicGeometry.Spec K).Modules i).obj A)) =
+      Module.finrank K ((AlgebraicGeometry.moduleSpecΓFunctor (R := K)).obj
+        ((DerivedCategory.homologyFunctor (AlgebraicGeometry.Spec K).Modules i).obj B)) :=
+  (((AlgebraicGeometry.moduleSpecΓFunctor (R := K)).mapIso
+    ((DerivedCategory.homologyFunctor (AlgebraicGeometry.Spec K).Modules i).mapIso e)).toLinearEquiv).finrank_eq
 
 /-- **The derived fibre of `M̃` through a factorisation of `i_x`.**  Let `R` be a commutative
 ring, `x` a point of `Spec R` and `ψ : R ⟶ κ` a homomorphism into a field through whose spectrum
@@ -106,49 +108,49 @@ isomorphism `κ(x) ≅ κ`.  Then the dimension over `κ(x)` of the degree-`i` c
 derived fibre of `M̃` at `x` is the dimension over `κ` of the degree-`i` cohomology of
 `κ ⊗ᴸ_R M`. -/
 public theorem finrank_derivedFibre_of_fac (R κ : CommRingCat.{u}) (hκ : IsField (κ : Type u))
-    (x : ↥(Spec R)) (ψ : R ⟶ κ) (ι : (Spec R).residueField x ≅ κ)
-    (hfac : Spec.map ι.inv ≫ Spec.map ψ = (Spec R).fromSpecResidueField x)
+    (x : ↥(AlgebraicGeometry.Spec R)) (ψ : R ⟶ κ) (ι : (AlgebraicGeometry.Spec R).residueField x ≅ κ)
+    (hfac : AlgebraicGeometry.Spec.map ι.inv ≫ AlgebraicGeometry.Spec.map ψ = (AlgebraicGeometry.Spec R).fromSpecResidueField x)
     (M : DerivedCategory (ModuleCat.{u} R)) (i : ℤ) :
-    Module.finrank ((Spec R).residueField x)
-      ((moduleSpecΓFunctor (R := (Spec R).residueField x)).obj
-        ((DerivedCategory.homologyFunctor (Spec ((Spec R).residueField x)).Modules i).obj
-          ((derivedPullback ((Spec R).fromSpecResidueField x).toLRSHom.toShHom).obj
-            ((tilde.functor R).mapDerivedCategory.obj M)))) =
+    Module.finrank ((AlgebraicGeometry.Spec R).residueField x)
+      ((AlgebraicGeometry.moduleSpecΓFunctor (R := (AlgebraicGeometry.Spec R).residueField x)).obj
+        ((DerivedCategory.homologyFunctor (AlgebraicGeometry.Spec ((AlgebraicGeometry.Spec R).residueField x)).Modules i).obj
+          ((derivedPullback ((AlgebraicGeometry.Spec R).fromSpecResidueField x).toLRSHom.toShHom).obj
+            ((AlgebraicGeometry.tilde.functor R).mapDerivedCategory.obj M)))) =
       Module.finrank (κ : Type u)
         ((DerivedCategory.homologyFunctor (ModuleCat.{u} (κ : Type u)) i).obj
           ((totalDerivedExtensionScalars.{u, u, u} ψ.hom).functor.obj M)) := by
-  have hLfield : IsField ((Spec R).residueField x : Type u) := Field.toIsField _
+  have hLfield : IsField ((AlgebraicGeometry.Spec R).residueField x : Type u) := Field.toIsField _
   have := SpecField.isEquivalence_tildeFunctor hκ
   have := SpecField.hasLeftDerivedFunctor_pullbackOnHomotopy_SpecMap hκ hLfield ι.inv
-  have hshfac : (Spec.map ι.inv).toLRSHom.toShHom ≫ (Spec.map ψ).toLRSHom.toShHom =
-      ((Spec R).fromSpecResidueField x).toLRSHom.toShHom := by
-    simpa only [Scheme.Hom.comp_toLRSHom, LocallyRingedSpace.comp_toShHom] using
-      congrArg (fun k : Spec ((Spec R).residueField x) ⟶ Spec R => k.toLRSHom.toShHom) hfac
-  have e1 : (derivedPullback ((Spec R).fromSpecResidueField x).toLRSHom.toShHom).obj
-        ((tilde.functor R).mapDerivedCategory.obj M) ≅
-      (derivedPullback (Spec.map ι.inv).toLRSHom.toShHom).obj
-        ((derivedPullback (Spec.map ψ).toLRSHom.toShHom).obj
-          ((tilde.functor R).mapDerivedCategory.obj M)) :=
+  have hshfac : (AlgebraicGeometry.Spec.map ι.inv).toLRSHom.toShHom ≫ (AlgebraicGeometry.Spec.map ψ).toLRSHom.toShHom =
+      ((AlgebraicGeometry.Spec R).fromSpecResidueField x).toLRSHom.toShHom := by
+    simpa only [AlgebraicGeometry.Scheme.Hom.comp_toLRSHom, AlgebraicGeometry.LocallyRingedSpace.comp_toShHom] using
+      congrArg (fun k : AlgebraicGeometry.Spec ((AlgebraicGeometry.Spec R).residueField x) ⟶ AlgebraicGeometry.Spec R => k.toLRSHom.toShHom) hfac
+  have e1 : (derivedPullback ((AlgebraicGeometry.Spec R).fromSpecResidueField x).toLRSHom.toShHom).obj
+        ((AlgebraicGeometry.tilde.functor R).mapDerivedCategory.obj M) ≅
+      (derivedPullback (AlgebraicGeometry.Spec.map ι.inv).toLRSHom.toShHom).obj
+        ((derivedPullback (AlgebraicGeometry.Spec.map ψ).toLRSHom.toShHom).obj
+          ((AlgebraicGeometry.tilde.functor R).mapDerivedCategory.obj M)) :=
     (((Stacks.DerivedPullback.Composition.derivedPullbackCompIsoCanonical
-        (Spec.map ι.inv).toLRSHom.toShHom (Spec.map ψ).toLRSHom.toShHom).app
-          ((tilde.functor R).mapDerivedCategory.obj M)) ≪≫
+        (AlgebraicGeometry.Spec.map ι.inv).toLRSHom.toShHom (AlgebraicGeometry.Spec.map ψ).toLRSHom.toShHom).app
+          ((AlgebraicGeometry.tilde.functor R).mapDerivedCategory.obj M)) ≪≫
       eqToIso (congrArg
-        (fun k : (Spec ((Spec R).residueField x)).toRingedSpace ⟶ (Spec R).toRingedSpace =>
-          (derivedPullback k).obj ((tilde.functor R).mapDerivedCategory.obj M)) hshfac)).symm
-  have e2 : (derivedPullback (Spec.map ψ).toLRSHom.toShHom).obj
-        ((tilde.functor R).mapDerivedCategory.obj M) ≅
-      (tilde.functor κ).mapDerivedCategory.obj
+        (fun k : (AlgebraicGeometry.Spec ((AlgebraicGeometry.Spec R).residueField x)).toRingedSpace ⟶ (AlgebraicGeometry.Spec R).toRingedSpace =>
+          (derivedPullback k).obj ((AlgebraicGeometry.tilde.functor R).mapDerivedCategory.obj M)) hshfac)).symm
+  have e2 : (derivedPullback (AlgebraicGeometry.Spec.map ψ).toLRSHom.toShHom).obj
+        ((AlgebraicGeometry.tilde.functor R).mapDerivedCategory.obj M) ≅
+      (AlgebraicGeometry.tilde.functor κ).mapDerivedCategory.obj
         ((totalDerivedExtensionScalars.{u, u, u} ψ.hom).functor.obj M) :=
     (AlgebraicGeometry.StandardModel.affinePullbackComparison R κ ψ).app M
   have e3 : (DerivedCategory.homologyFunctor (ModuleCat.{u} (κ : Type u)) i).obj
         ((totalDerivedExtensionScalars.{u, u, u} ψ.hom).functor.obj M) ≅
-      (moduleSpecΓFunctor (R := κ)).obj
-        ((DerivedCategory.homologyFunctor (Spec κ).Modules i).obj
-          ((tilde.functor κ).mapDerivedCategory.obj
+      (AlgebraicGeometry.moduleSpecΓFunctor (R := κ)).obj
+        ((DerivedCategory.homologyFunctor (AlgebraicGeometry.Spec κ).Modules i).obj
+          ((AlgebraicGeometry.tilde.functor κ).mapDerivedCategory.obj
             ((totalDerivedExtensionScalars.{u, u, u} ψ.hom).functor.obj M))) :=
-    (tilde.toTildeΓNatIso (R := κ)).app _ ≪≫
-      (moduleSpecΓFunctor (R := κ)).mapIso
-        (derivedHomologyMapIso (tilde.functor κ) _ i)
+    (AlgebraicGeometry.tilde.toTildeΓNatIso (R := κ)).app _ ≪≫
+      (AlgebraicGeometry.moduleSpecΓFunctor (R := κ)).mapIso
+        (derivedHomologyMapIso (AlgebraicGeometry.tilde.functor κ) _ i)
   exact (finrank_homology_eq_of_iso _ i e1).trans
     ((SpecField.finrank_derivedPullback hκ hLfield ι.inv _ i).trans
       ((finrank_homology_eq_of_iso κ i e2).trans e3.toLinearEquiv.finrank_eq.symm))
@@ -159,30 +161,30 @@ public theorem finrank_derivedFibre_of_fac (R κ : CommRingCat.{u}) (hκ : IsFie
 `M`.**  The derived-fibre Betti function of `E` is `StacksDraft.Perfect.fibreBetti M i`, read on
 `Spec R` through the identification of its points with the primes of `R`. -/
 public theorem derivedFiberBetti_eq_fibreBetti (R : CommRingCat.{u})
-    (E : DerivedCategory (Spec R).Modules)
-    (hE : RingedSpace.IsPseudoCoherent (X := (Spec R).toRingedSpace) E) (i : ℤ)
+    (E : DerivedCategory (AlgebraicGeometry.Spec R).Modules)
+    (hE : RingedSpace.IsPseudoCoherent (X := (AlgebraicGeometry.Spec R).toRingedSpace) E) (i : ℤ)
     (M : DerivedCategory (ModuleCat.{u} R))
-    (e : (tilde.functor R).mapDerivedCategory.obj M ≅ E) :
-    derivedFiberBetti (Spec R) E hE i = StacksDraft.Perfect.fibreBetti.{u, u} M i := by
+    (e : (AlgebraicGeometry.tilde.functor R).mapDerivedCategory.obj M ≅ E) :
+    derivedFiberBetti (AlgebraicGeometry.Spec R) E hE i = StacksDraft.Perfect.fibreBetti.{u, u} M i := by
   funext x
   have hprime : x.asIdeal.IsPrime := x.isPrime
   refine (finrank_homology_eq_of_iso _ i
-    ((derivedPullback ((Spec R).fromSpecResidueField x).toLRSHom.toShHom).mapIso e).symm).trans ?_
+    ((derivedPullback ((AlgebraicGeometry.Spec R).fromSpecResidueField x).toLRSHom.toShHom).mapIso e).symm).trans ?_
   exact finrank_derivedFibre_of_fac R (CommRingCat.of x.asIdeal.ResidueField)
     (Field.toIsField _) x (CommRingCat.ofHom (algebraMap (R : Type u) x.asIdeal.ResidueField))
-    (Scheme.Spec.residueFieldIso R x)
-    (Scheme.Spec.map_residueFieldIso_inv_eq_fromSpecResidueField R x) M i
+    (AlgebraicGeometry.Scheme.Spec.residueFieldIso R x)
+    (AlgebraicGeometry.Scheme.Spec.map_residueFieldIso_inv_eq_fromSpecResidueField R x) M i
 
 /-- **A pseudo-coherent object of `D(𝒪_{Spec R})` has the derived-fibre Betti function of a
 pseudo-coherent object of `D(R)`.** -/
 public theorem exists_isPseudoCoherent_derivedFiberBetti_eq (R : CommRingCat.{u})
-    (E : DerivedCategory (Spec R).Modules)
-    (hE : RingedSpace.IsPseudoCoherent (X := (Spec R).toRingedSpace) E) :
+    (E : DerivedCategory (AlgebraicGeometry.Spec R).Modules)
+    (hE : RingedSpace.IsPseudoCoherent (X := (AlgebraicGeometry.Spec R).toRingedSpace) E) :
     ∃ M : DerivedCategory (ModuleCat.{u} R),
       StacksDraft.PseudoCoherence.IsPseudoCoherent M ∧
-        ∀ i : ℤ, derivedFiberBetti (Spec R) E hE i = StacksDraft.Perfect.fibreBetti.{u, u} M i := by
+        ∀ i : ℤ, derivedFiberBetti (AlgebraicGeometry.Spec R) E hE i = StacksDraft.Perfect.fibreBetti.{u, u} M i := by
   obtain ⟨M, ⟨e⟩⟩ := AlgebraicGeometry.StandardModel.exists_iso_mapDerivedCategory R E
-    (isQuasicoherentDerived_of_isPseudoCoherent (Spec R) E hE)
+    (isQuasicoherentDerived_of_isPseudoCoherent (AlgebraicGeometry.Spec R) E hE)
   refine ⟨M, ?_, fun i => derivedFiberBetti_eq_fibreBetti R E hE i M e⟩
   exact (Stacks.Thickenings.isPseudoCoherent_mapDerivedCategory_tilde_iff R M).1
     (hE.of_iso e.symm)
@@ -191,9 +193,9 @@ public theorem exists_isPseudoCoherent_derivedFiberBetti_eq (R : CommRingCat.{u}
 pseudo-coherent object of `D(𝒪_{Spec R})` is upper semi-continuous on `Spec R`. -/
 @[ega "III 7.6.9" "more general"]
 public theorem upperSemicontinuous_derivedFiberBetti_spec (R : CommRingCat.{u})
-    (E : DerivedCategory (Spec R).Modules)
-    (hE : RingedSpace.IsPseudoCoherent (X := (Spec R).toRingedSpace) E) (i : ℤ) :
-    UpperSemicontinuous (derivedFiberBetti (Spec R) E hE i) := by
+    (E : DerivedCategory (AlgebraicGeometry.Spec R).Modules)
+    (hE : RingedSpace.IsPseudoCoherent (X := (AlgebraicGeometry.Spec R).toRingedSpace) E) (i : ℤ) :
+    UpperSemicontinuous (derivedFiberBetti (AlgebraicGeometry.Spec R) E hE i) := by
   obtain ⟨M, hM, hbetti⟩ := exists_isPseudoCoherent_derivedFiberBetti_eq R E hE
   rw [hbetti i]
   exact StacksDraft.Perfect.upperSemicontinuous_fibreBetti_of_isPseudoCoherent.{u, u} M hM i
@@ -201,3 +203,4 @@ public theorem upperSemicontinuous_derivedFiberBetti_spec (R : CommRingCat.{u})
 end AlgebraicGeometry.DerivedFibreBetti
 
 end
+end Stacks

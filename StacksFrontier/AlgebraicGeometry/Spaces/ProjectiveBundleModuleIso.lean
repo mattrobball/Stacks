@@ -45,15 +45,17 @@ Let `X` be an algebraic space over `S`.
   isomorphism when the projection of the presenting chart bundle is.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-- **A morphism of the big fppf site whose morphism of schemes is an isomorphism is an
 isomorphism**: the inverse of the morphism of schemes lies over the base. -/
@@ -79,7 +81,7 @@ variable {X : AlgebraicSpaces B S hS}
 presenting chart bundle is**: the square of `π` with the presenting charts is cartesian, and being
 an isomorphism is fppf local on the target. -/
 theorem isIso_projectiveBundleProj_of_isIso_chartBundleToChart
-    (E : Modules.{u, u} B S hS X.obj X.property) [E.IsQuasicoherentOnSite]
+    (E : Modules.{u, u} B S hS X.obj X.property) [(SheafOfModules.IsQuasicoherentOnSite E)]
     (hfree : SheafOfModules.IsFiniteLocallyFreeOnSite E)
     (h : IsIso (chartBundleToChart E (presentationChart (projectiveBundlePresentation X)))) :
     IsIso (projectiveBundleProj E hfree) := by
@@ -100,8 +102,8 @@ theorem isIso_projectiveBundleProj_of_isIso_chartBundleToChart
 
 section ModuleIso
 
-variable (E E' : Modules.{u, u} B S hS X.obj X.property) [hE : E.IsQuasicoherentOnSite]
-  [hE' : E'.IsQuasicoherentOnSite] (e : E ≅ E')
+variable (E E' : Modules.{u, u} B S hS X.obj X.property) [hE : (SheafOfModules.IsQuasicoherentOnSite E)]
+  [hE' : (SheafOfModules.IsQuasicoherentOnSite E')] (e : E ≅ E')
   (hfree : SheafOfModules.IsFiniteLocallyFreeOnSite E)
   (hfree' : SheafOfModules.IsFiniteLocallyFreeOnSite E')
 
@@ -191,3 +193,4 @@ end ModuleIso
 end AlgebraicGeometry.Space
 
 end
+end Stacks

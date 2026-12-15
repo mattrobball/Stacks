@@ -24,22 +24,24 @@ relative to such a family to be effective.
 * [Stacks Project, Tag 04W6](https://stacks.math.columbia.edu/tag/04W6)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u v
 
 namespace AlgebraicGeometry.Space.QuasiCoherentDescent
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 variable {I : Type v} {X : AlgebraicSpaces B S hS} (Yi : I → AlgebraicSpaces B S hS)
   (f : ∀ i, Yi i ⟶ X)
 
 /-- **A descent datum is effective as soon as its component modules are the inverse images of one
 quasi-coherent module, compatibly with the pairwise isomorphisms.** -/
 theorem isEffective_of_forall_iso (D : DescentDatum B S hS Yi f)
-    (M : Modules.{u, u} B S hS X.obj X.property) (hM : M.IsQuasicoherentOnSite)
+    (M : Modules.{u, u} B S hS X.obj X.property) (hM : (SheafOfModules.IsQuasicoherentOnSite M))
     (θ : ∀ i, D.F i ≅ (canonicalDescentDatum B S hS Yi f M hM).F i)
     (hθ : ∀ i j, (modulePullback B S hS (pairFst B S hS Yi f i j)).map (θ i).hom ≫
         ((canonicalDescentDatum B S hS Yi f M hM).transition i j).hom =
@@ -61,3 +63,4 @@ theorem isEffective_of_isEtaleCovering (hf : ∀ i, IsEtale B S hS (f i).hom)
 end AlgebraicGeometry.Space.QuasiCoherentDescent
 
 end
+end Stacks

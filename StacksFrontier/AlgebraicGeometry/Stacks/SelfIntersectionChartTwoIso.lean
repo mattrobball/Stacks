@@ -82,15 +82,17 @@ chart is used in.
 * [Stacks Project, Tag 075W](https://stacks.math.columbia.edu/tag/075W)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 universe u w
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **The uniqueness clause of Stacks 04SW, in the 2-category of algebraic stacks.** Two
 1-morphisms of algebraic stacks whose sources and targets are represented by presheaves `F` and
@@ -102,9 +104,9 @@ is about the underlying 1-morphisms of categories fibred in groupoids, wrapped b
 theorem nonempty_twoIso_of_representingMap_eq {𝒳 𝒴 : AlgebraicStacks.{u, w} B S hS}
     (F G : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u)
     (eF : StacksRepresentableCFG.EquivalenceOver 𝒳.val.val.p
-      (presheafOfCategories (F ⋙ typeToCat)).p)
+      (CategoryTheory.presheafOfCategories (F ⋙ typeToCat)).p)
     (eG : StacksRepresentableCFG.EquivalenceOver 𝒴.val.val.p
-      (presheafOfCategories (G ⋙ typeToCat)).p)
+      (CategoryTheory.presheafOfCategories (G ⋙ typeToCat)).p)
     {f g : 𝒳 ⟶ 𝒴}
     (h : representingMap B S hS 𝒳.val 𝒴.val F G eF eG f.hom =
       representingMap B S hS 𝒳.val 𝒴.val F G eF eG g.hom) :
@@ -113,10 +115,10 @@ theorem nonempty_twoIso_of_representingMap_eq {𝒳 𝒴 : AlgebraicStacks.{u, w
   exact ⟨Bicategory.InducedBicategory.isoMk (f := f) (g := g) uq.default⟩
 
 variable {𝒴 : AlgebraicStacks.{u, w} B S hS} (U : BigFppfOver B S hS)
-  (p : schemeStack.{u, w} B S hS U ⟶ 𝒴) (P : Bicategory.TwoCommSq p p)
+  (p : schemeStack.{u, w} B S hS U ⟶ 𝒴) (P : CategoryTheory.Bicategory.TwoCommSq p p)
   (F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u)
   (eF : StacksRepresentableCFG.EquivalenceOver P.pt.val.val.p
-    (presheafOfCategories (F ⋙ typeToCat)).p)
+    (CategoryTheory.presheafOfCategories (F ⋙ typeToCat)).p)
   (R : BigFppfOver B S hS) (c : yoneda.obj R ⟶ F)
 
 /-- **A leg of a charted 2-commutative square, as a morphism of schemes.** The morphism of
@@ -181,11 +183,11 @@ morphism of representable algebraic spaces is smoothness of the morphism of sche
 (`AlgebraicGeometry.Space.holdsOnEveryEtaleChart_yoneda_map_iff`). -/
 theorem smooth_chartLeg_of_isSmooth (hF : IsAlgebraicSpace B S hS F)
     (hc : (MorphismProperty.inverseImage
-      (@AlgebraicGeometry.Etale.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf c)
     (leg : P.pt ⟶ schemeStack.{u, w} B S hS U)
     (hleg : AlgebraicStacks.IsSmooth B S hS leg) :
-    Smooth ((BigFppfOver.toScheme B S hS).map (chartLeg B S hS U p P F eF R c leg)) := by
+    AlgebraicGeometry.Smooth ((BigFppfOver.toScheme B S hS).map (chartLeg B S hS U p P F eF R c leg)) := by
   have hrep : Space.IsSmooth B S hS (representingMap B S hS P.pt.val
       (schemeStack.{u, w} B S hS U).val F (yoneda.obj U) eF (representedChart B S hS U)
       leg.hom) :=
@@ -209,18 +211,19 @@ morphisms of schemes.** Each leg is a base change of the smooth `p` (**Stacks 07
 swap), so `AlgebraicGeometry.Stack.smooth_chartLeg_of_isSmooth` applies to both. -/
 theorem smooth_chartLeg (hF : IsAlgebraicSpace B S hS F)
     (hc : (MorphismProperty.inverseImage
-      (@AlgebraicGeometry.Etale.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf c)
-    (hp : AlgebraicStacks.IsSmooth B S hS p) (hP : Bicategory.IsTwoFibreProduct P) :
-    Smooth ((BigFppfOver.toScheme B S hS).map (chartLeg B S hS U p P F eF R c P.fst)) ∧
-      Smooth ((BigFppfOver.toScheme B S hS).map
+    (hp : AlgebraicStacks.IsSmooth B S hS p) (hP : CategoryTheory.Bicategory.IsTwoFibreProduct P) :
+    AlgebraicGeometry.Smooth ((BigFppfOver.toScheme B S hS).map (chartLeg B S hS U p P F eF R c P.fst)) ∧
+      AlgebraicGeometry.Smooth ((BigFppfOver.toScheme B S hS).map
         (chartLeg B S hS U p P F eF R c P.snd)) :=
   ⟨smooth_chartLeg_of_isSmooth B S hS U p P F eF R c hF hc P.fst
       (AlgebraicStacks.isSmooth_baseChange B S hS p p P hP hp),
     smooth_chartLeg_of_isSmooth B S hS U p P F eF R c hF hc P.snd
       (AlgebraicStacks.isSmooth_baseChange B S hS p p P.swap
-        (Bicategory.isTwoFibreProduct_swap hP) hp)⟩
+        (CategoryTheory.Bicategory.isTwoFibreProduct_swap hP) hp)⟩
 
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

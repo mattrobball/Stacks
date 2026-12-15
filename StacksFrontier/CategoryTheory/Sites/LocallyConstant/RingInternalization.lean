@@ -84,7 +84,7 @@ objects does not elaborate inside the per-declaration budget.
 open scoped Stacks.SheafLimitsProd
 
 open CategoryTheory CategoryTheory.Limits CategoryTheory.Functor
-open CategoryTheory.Sites CategoryTheory.Sites.RingSheaf Opposite
+open _root_.Stacks.CategoryTheory.Sites _root_.Stacks.CategoryTheory.Sites.RingSheaf Opposite
 open Stacks.Sites.AbelianPullback (overForgetRestrictTypes)
 
 universe w
@@ -114,7 +114,7 @@ definitional identity `J.overPullback A U ⋙ sheafToPresheaf (J.over U) A =
 sheafToPresheaf J A ⋙ (whiskeringLeft _ _ A).obj (Over.forget U).op`. -/
 public def overPullbackInternalPresheafIso :
     (J.overPullback RingCat.{w} U ⋙ internalSheaf (J.over U)) ⋙
-        (sheafToPresheaf (J.over U) (Type w)).mapRing ≅
+        (CategoryTheory.Functor.mapRing (sheafToPresheaf (J.over U) (Type w))) ≅
       (sheafToPresheaf J RingCat.{w} ⋙ overForgetRestrictRing U) ⋙ presheafRing :=
   Functor.associator _ _ _ ≪≫
     Functor.isoWhiskerLeft _ (sheafToPresheafInternalIso (J.over U)).symm ≪≫
@@ -124,10 +124,11 @@ public def overPullbackInternalPresheafIso :
 `(Over.forget U).op`. This is `precompInternalIso` at that functor, preceded and followed by
 `sheafToPresheafInternalIso` on `C` itself. -/
 public def overForgetRestrictInternalIso :
-    letI : (overForgetRestrictTypes (C := C) U).Braided := .ofChosenFiniteProducts _
+    let b : (overForgetRestrictTypes (C := C) U).Braided := .ofChosenFiniteProducts _
     (sheafToPresheaf J RingCat.{w} ⋙ overForgetRestrictRing U) ⋙ presheafRing ≅
-      (internalSheaf J ⋙ (sheafToPresheaf J (Type w)).mapRing) ⋙
-        (overForgetRestrictTypes (C := C) U).mapRing := by
+      (internalSheaf J ⋙ (CategoryTheory.Functor.mapRing (sheafToPresheaf J (Type w)))) ⋙
+        (@CategoryTheory.Functor.mapRing _ _ _ _ _ _ _ _
+          (overForgetRestrictTypes (C := C) U) b) := by
   let : (overForgetRestrictTypes (C := C) U).Braided := .ofChosenFiniteProducts _
   exact Functor.associator _ _ _ ≪≫
     Functor.isoWhiskerLeft _ (precompInternalIso (Over.forget U).op) ≪≫
@@ -142,20 +143,20 @@ appears. -/
 public def overPullbackMapRingIso :
     letI : (overForgetRestrictTypes (C := C) U).Braided := .ofChosenFiniteProducts _
     letI : (J.overPullback (Type w) U).Braided := .ofChosenFiniteProducts _
-    (internalSheaf J ⋙ (sheafToPresheaf J (Type w)).mapRing) ⋙
-        (overForgetRestrictTypes (C := C) U).mapRing ≅
-      (internalSheaf J ⋙ (J.overPullback (Type w) U).mapRing) ⋙
-        (sheafToPresheaf (J.over U) (Type w)).mapRing := by
+    (internalSheaf J ⋙ (CategoryTheory.Functor.mapRing (sheafToPresheaf J (Type w)))) ⋙
+        (CategoryTheory.Functor.mapRing (overForgetRestrictTypes (C := C) U)) ≅
+      (internalSheaf J ⋙ (CategoryTheory.Functor.mapRing (J.overPullback (Type w) U))) ⋙
+        (CategoryTheory.Functor.mapRing (sheafToPresheaf (J.over U) (Type w))) := by
   let : (overForgetRestrictTypes (C := C) U).Braided := .ofChosenFiniteProducts _
   let : (J.overPullback (Type w) U).Braided := .ofChosenFiniteProducts _
   exact Functor.associator _ _ _ ≪≫
-    Functor.isoWhiskerLeft _ (Functor.mapRingCompIso
+    Functor.isoWhiskerLeft _ (CategoryTheory.Functor.mapRingCompIso
       (F := sheafToPresheaf J (Type w)) (G := overForgetRestrictTypes (C := C) U)).symm ≪≫
     Functor.isoWhiskerLeft _ (mapRingBraidedIso
       (J.overPullback (Type w) U ⋙ sheafToPresheaf (J.over U) (Type w))
       (Functor.Braided.instComp (sheafToPresheaf J (Type w))
         (overForgetRestrictTypes (C := C) U)) inferInstance) ≪≫
-    Functor.isoWhiskerLeft _ (Functor.mapRingCompIso
+    Functor.isoWhiskerLeft _ (CategoryTheory.Functor.mapRingCompIso
       (F := J.overPullback (Type w) U) (G := sheafToPresheaf (J.over U) (Type w))) ≪≫
     (Functor.associator _ _ _).symm
 
@@ -169,7 +170,7 @@ read on ring objects; that functor is fully faithful, so the comparison descends
 public def overPullbackInternalIso :
     letI : (J.overPullback (Type w) U).Braided := .ofChosenFiniteProducts _
     J.overPullback RingCat.{w} U ⋙ internalSheaf (J.over U) ≅
-      internalSheaf J ⋙ (J.overPullback (Type w) U).mapRing := by
+      internalSheaf J ⋙ (CategoryTheory.Functor.mapRing (J.overPullback (Type w) U)) := by
   let : (overForgetRestrictTypes (C := C) U).Braided := .ofChosenFiniteProducts _
   let : (J.overPullback (Type w) U).Braided := .ofChosenFiniteProducts _
   exact fullyFaithfulCancelRight _
@@ -183,7 +184,7 @@ ring objects. -/
 public def overPullbackExternalIso :
     letI : (J.overPullback (Type w) U).Braided := .ofChosenFiniteProducts _
     externalSheaf J ⋙ J.overPullback RingCat.{w} U ≅
-      (J.overPullback (Type w) U).mapRing ⋙ externalSheaf (J.over U) := by
+      (CategoryTheory.Functor.mapRing (J.overPullback (Type w) U)) ⋙ externalSheaf (J.over U) := by
   let : (J.overPullback (Type w) U).Braided := .ofChosenFiniteProducts _
   exact (Functor.rightUnitor (externalSheaf J ⋙ J.overPullback RingCat.{w} U)).symm ≪≫
     Functor.isoWhiskerLeft (externalSheaf J ⋙ J.overPullback RingCat.{w} U)
@@ -191,7 +192,7 @@ public def overPullbackExternalIso :
     Functor.isoWhiskerLeft (externalSheaf J)
       (Functor.isoWhiskerRight (overPullbackInternalIso J U) (externalSheaf (J.over U))) ≪≫
     Functor.isoWhiskerRight (externalInternalIso J)
-      ((J.overPullback (Type w) U).mapRing ⋙ externalSheaf (J.over U)) ≪≫
+      ((CategoryTheory.Functor.mapRing (J.overPullback (Type w) U)) ⋙ externalSheaf (J.over U)) ≪≫
     Functor.leftUnitor _
 
 end OverPullback
@@ -210,12 +211,13 @@ The comparison is the identity on sections; what has to be checked is that it is
 and additive, and that is the statement that the monoidal structure of `Functor.const` is
 computed sectionwise, namely `CategoryTheory.Functor.Monoidal.μ_fst` and `.μ_snd`. -/
 public def constPresheafInternalIso :
-    letI : (Functor.const Cᵒᵖ : Type w ⥤ (Cᵒᵖ ⥤ Type w)).Braided := .ofChosenFiniteProducts _
+    let b : (Functor.const Cᵒᵖ : Type w ⥤ (Cᵒᵖ ⥤ Type w)).Braided := .ofChosenFiniteProducts _
     (Functor.const Cᵒᵖ : RingCat.{w} ⥤ (Cᵒᵖ ⥤ RingCat.{w})) ⋙ presheafRing ≅
       CategoryTheory.ringTypeEquivalenceRing.inverse ⋙
-        (Functor.const Cᵒᵖ : Type w ⥤ (Cᵒᵖ ⥤ Type w)).mapRing := by
+        (@CategoryTheory.Functor.mapRing _ _ _ _ _ _ _ _
+          (Functor.const Cᵒᵖ : Type w ⥤ (Cᵒᵖ ⥤ Type w)) b) := by
   let : (Functor.const Cᵒᵖ : Type w ⥤ (Cᵒᵖ ⥤ Type w)).Braided := .ofChosenFiniteProducts _
-  refine NatIso.ofComponents (fun E => RingObjCat.mkIso (Iso.refl _) ?_ ?_ ?_ ?_) ?_
+  refine NatIso.ofComponents (fun E => CategoryTheory.RingObjCat.mkIso (Iso.refl _) ?_ ?_ ?_ ?_) ?_
   · rfl
   · let A' := CategoryTheory.ringTypeEquivalenceRing.inverse.obj E
     let R := (Functor.const Cᵒᵖ : Type w ⥤ (Cᵒᵖ ⥤ Type w))
@@ -254,12 +256,14 @@ public def constPresheafInternalIso :
 is `sheafificationInternalIso` with the equivalence between sheaves of rings and internal ring
 objects applied to its right-hand side. -/
 public def presheafToSheafInternalIso :
-    letI : (presheafToSheaf J (Type w)).Braided := .ofChosenFiniteProducts _
+    let b : (presheafToSheaf J (Type w)).Braided := .ofChosenFiniteProducts _
     presheafToSheaf J RingCat.{w} ⋙ internalSheaf J ≅
-      presheafRing ⋙ (presheafToSheaf J (Type w)).mapRing := by
-  let : (presheafToSheaf J (Type w)).Braided := .ofChosenFiniteProducts _
+      presheafRing ⋙ (@CategoryTheory.Functor.mapRing _ _ _ _ _ _ _ _
+        (presheafToSheaf J (Type w)) b) := by
+  let b : (presheafToSheaf J (Type w)).Braided := .ofChosenFiniteProducts _
   exact (Functor.isoWhiskerRight (sheafificationInternalIso J) (internalSheaf J)).symm ≪≫
-    Functor.isoWhiskerLeft (presheafRing ⋙ (presheafToSheaf J (Type w)).mapRing)
+    Functor.isoWhiskerLeft (presheafRing ⋙ (@CategoryTheory.Functor.mapRing _ _ _ _ _ _ _ _
+        (presheafToSheaf J (Type w)) b))
       (externalInternalIso J) ≪≫
     Functor.rightUnitor _
 
@@ -272,17 +276,17 @@ two halves are `constPresheafInternalIso` and `presheafToSheafInternalIso`. -/
 public def constantSheafInternalIso :
     letI : (constantSheaf J (Type w)).Braided := .ofChosenFiniteProducts _
     constantSheaf J RingCat.{w} ⋙ internalSheaf J ≅
-      CategoryTheory.ringTypeEquivalenceRing.inverse ⋙ (constantSheaf J (Type w)).mapRing := by
-  let : (presheafToSheaf J (Type w)).Braided := .ofChosenFiniteProducts _
+      CategoryTheory.ringTypeEquivalenceRing.inverse ⋙ (CategoryTheory.Functor.mapRing (constantSheaf J (Type w))) := by
+  let b : (presheafToSheaf J (Type w)).Braided := .ofChosenFiniteProducts _
   let : (Functor.const Cᵒᵖ : Type w ⥤ (Cᵒᵖ ⥤ Type w)).Braided := .ofChosenFiniteProducts _
   let : (constantSheaf J (Type w)).Braided := .ofChosenFiniteProducts _
   exact Functor.isoWhiskerLeft
       (Functor.const Cᵒᵖ : RingCat.{w} ⥤ (Cᵒᵖ ⥤ RingCat.{w}))
       (presheafToSheafInternalIso J) ≪≫
     Functor.isoWhiskerRight (constPresheafInternalIso (C := C))
-      ((presheafToSheaf J (Type w)).mapRing) ≪≫
+      (@CategoryTheory.Functor.mapRing _ _ _ _ _ _ _ _ (presheafToSheaf J (Type w)) b) ≪≫
     Functor.isoWhiskerLeft CategoryTheory.ringTypeEquivalenceRing.inverse
-      (Functor.mapRingCompIso (F := (Functor.const Cᵒᵖ : Type w ⥤ (Cᵒᵖ ⥤ Type w)))
+      (CategoryTheory.Functor.mapRingCompIso (F := (Functor.const Cᵒᵖ : Type w ⥤ (Cᵒᵖ ⥤ Type w)))
         (G := presheafToSheaf J (Type w))).symm ≪≫
     Functor.isoWhiskerLeft CategoryTheory.ringTypeEquivalenceRing.inverse
       (mapRingBraidedIso (constantSheaf J (Type w))
@@ -294,7 +298,7 @@ public def constantSheafInternalIso :
 counit of the equivalence between sheaves of rings and internal ring objects. -/
 public def constantSheafExternalIso :
     letI : (constantSheaf J (Type w)).Braided := .ofChosenFiniteProducts _
-    CategoryTheory.ringTypeEquivalenceRing.inverse ⋙ (constantSheaf J (Type w)).mapRing ⋙
+    CategoryTheory.ringTypeEquivalenceRing.inverse ⋙ (CategoryTheory.Functor.mapRing (constantSheaf J (Type w))) ⋙
         externalSheaf J ≅
       constantSheaf J RingCat.{w} := by
   let : (constantSheaf J (Type w)).Braided := .ofChosenFiniteProducts _

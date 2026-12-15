@@ -23,15 +23,17 @@ the image of `I` in `C` consists of nilpotent elements.
 * `AlgebraicGeometry.FormalSpace.WeakIdealColimitPresentation.existsUnique_stage_factor`.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.FormalSpace.WeakIdealColimitPresentation
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
   {A : Type u} [CommRing A] [TopologicalSpace A] [IsTopologicalRing A] [IsLinearTopology A A]
   {X : FppfSheaf B S hS} (P : WeakIdealColimitPresentation B S hS A X)
 
@@ -50,20 +52,20 @@ theorem mono_quotientMap (hA : TopologicalRing.IsWeaklyAdmissible A) (J : WeakId
     Mono (quotientMap B S hS A X P J) := by
   obtain ⟨_, _⟩ := weakIdeals_nonempty_isDirected (A := A) hA
   have : Mono (colimit.ι (P.diagram ⋙ BigAffineFppf.inclusion B S hS ⋙
-      Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)) J) := by
-    apply Sheaf.mono_colimit_ι_of_mono_transition
+      CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)) J) := by
+    apply CategoryTheory.Sheaf.mono_colimit_ι_of_mono_transition
     intro J K f
-    have : IsClosedImmersion ((BigFppfOver.toScheme B S hS).map
+    have : AlgebraicGeometry.IsClosedImmersion ((BigFppfOver.toScheme B S hS).map
         ((BigAffineFppf.inclusion B S hS).map (P.diagram.map f))) :=
       (weak_quotient_transition_isThickening B S hS A X P f).1
-    exact Sheaf.mono_sheafifiedYoneda_map_of_mono_underlying (BigFppfOver.topology B S hS)
+    exact CategoryTheory.Sheaf.mono_sheafifiedYoneda_map_of_mono_underlying (BigFppfOver.topology B S hS)
       (BigFppfOver.toScheme B S hS) ((BigAffineFppf.inclusion B S hS).map (P.diagram.map f))
       inferInstance
   infer_instance
 
 /-- A morphism of underlying schemes `W → Y` lifting `g : W ⟶ Z` along `f : Y ⟶ Z` comes from a
 morphism `σ : W ⟶ Y` of the big fppf category over `S` with `σ ≫ f = g`. -/
-theorem _root_.AlgebraicGeometry.BigFppfOver.exists_comp_eq_of_toScheme_comp_eq
+theorem _root_.Stacks.AlgebraicGeometry.BigFppfOver.exists_comp_eq_of_toScheme_comp_eq
     {W Y Z : BigFppfOver B S hS} (f : Y ⟶ Z) (g : W ⟶ Z)
     (h : (BigFppfOver.toScheme B S hS).obj W ⟶ (BigFppfOver.toScheme B S hS).obj Y)
     (hh : h ≫ (BigFppfOver.toScheme B S hS).map f = (BigFppfOver.toScheme B S hS).map g) :
@@ -85,17 +87,17 @@ ideal of definition of `A` killed by every ring map `A ⧸ J → C` out of a quo
 of definition. Then every morphism `h_W^# ⟶ X` factors through the stage `Spec (A ⧸ J₁)`. -/
 theorem exists_stage_factor (hA : TopologicalRing.IsWeaklyAdmissible A)
     (J₁ : WeakIdeals A) (C : CommRingCat.{u}) (W : BigFppfOver B S hS)
-    (eW : (BigFppfOver.toScheme B S hS).obj W = Spec C)
+    (eW : (BigFppfOver.toScheme B S hS).obj W = AlgebraicGeometry.Spec C)
     (hJ₁ : ∀ (M : WeakIdeals A) (ρ : A ⧸ M.val →+* C) (x : A), x ∈ J₁.val →
       ρ (Ideal.Quotient.mk M.val x) = 0)
-    (a : (Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).obj W ⟶ X) :
+    (a : (CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).obj W ⟶ X) :
     ∃ σ : W ⟶ (BigAffineFppf.inclusion B S hS).obj (P.diagram.obj J₁),
-      (Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).map σ ≫
+      (CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).map σ ≫
         quotientMap B S hS A X P J₁ = a := by
   obtain ⟨_, hdir⟩ := weakIdeals_nonempty_isDirected (A := A) hA
   let Jt := BigFppfOver.topology B S hS
   let V : BigAffineFppf B S hS := ⟨W, by
-    change IsAffine ((BigFppfOver.toScheme B S hS).obj W)
+    change AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj W)
     rw [eW]
     infer_instance⟩
   let D := P.diagram
@@ -103,9 +105,9 @@ theorem exists_stage_factor (hA : TopologicalRing.IsWeaklyAdmissible A)
     (fun _ _ f => weak_quotient_transition_isThickening B S hS A X P f) P.colimitIso V a
   obtain ⟨m, hjm, h1m⟩ := hdir.directed j J₁
   let g' : V ⟶ D.obj m := g ≫ D.map (homOfLE hjm)
-  let ψ : Spec C ⟶ Spec (.of (A ⧸ m.val)) :=
+  let ψ : AlgebraicGeometry.Spec C ⟶ AlgebraicGeometry.Spec (.of (A ⧸ m.val)) :=
     eqToHom eW.symm ≫ (BigAffineFppf.toScheme B S hS).map g' ≫ (P.quotientIso m).hom
-  let ρ : CommRingCat.of (A ⧸ m.val) ⟶ C := Spec.preimage ψ
+  let ρ : CommRingCat.of (A ⧸ m.val) ⟶ C := AlgebraicGeometry.Spec.preimage ψ
   let ρ₁ : A ⧸ J₁.val →+* C := Ideal.Quotient.lift J₁.val (ρ.hom.comp (Ideal.Quotient.mk m.val))
     (fun x hx => hJ₁ m ρ.hom x hx)
   have hρ₁ : (CommRingCat.ofHom (Ideal.Quotient.factor (show m.val ≤ J₁.val from h1m)) ≫
@@ -113,25 +115,25 @@ theorem exists_stage_factor (hA : TopologicalRing.IsWeaklyAdmissible A)
     ext x
     rfl
   let h : (BigFppfOver.toScheme B S hS).obj W ⟶ (BigAffineFppf.toScheme B S hS).obj (D.obj J₁) :=
-    eqToHom eW ≫ Spec.map (CommRingCat.ofHom ρ₁) ≫ (P.quotientIso J₁).inv
+    eqToHom eW ≫ AlgebraicGeometry.Spec.map (CommRingCat.ofHom ρ₁) ≫ (P.quotientIso J₁).inv
   have hkey : h ≫ (BigAffineFppf.toScheme B S hS).map (D.map (homOfLE h1m)) =
       (BigAffineFppf.toScheme B S hS).map g' := by
     rw [← cancel_mono (P.quotientIso m).hom, Category.assoc, P.quotientIso_natural]
     simp only [h, Category.assoc, Iso.inv_hom_id_assoc]
-    rw [← Spec.map_comp, hρ₁, Spec.map_preimage ψ]
+    rw [← AlgebraicGeometry.Spec.map_comp, hρ₁, AlgebraicGeometry.Spec.map_preimage ψ]
     simp [ψ]
   obtain ⟨σ, hσ⟩ := BigFppfOver.exists_comp_eq_of_toScheme_comp_eq
     ((BigAffineFppf.inclusion B S hS).map (D.map (homOfLE h1m)))
     ((BigAffineFppf.inclusion B S hS).map g') h hkey
-  let F := D ⋙ BigAffineFppf.inclusion B S hS ⋙ Sheaf.sheafifiedYoneda Jt
-  have hcomp : (Sheaf.sheafifiedYoneda Jt).map σ ≫ colimit.ι F J₁ =
-      (Sheaf.sheafifiedYoneda Jt).map ((BigAffineFppf.inclusion B S hS).map g) ≫
+  let F := D ⋙ BigAffineFppf.inclusion B S hS ⋙ CategoryTheory.Sheaf.sheafifiedYoneda Jt
+  have hcomp : (CategoryTheory.Sheaf.sheafifiedYoneda Jt).map σ ≫ colimit.ι F J₁ =
+      (CategoryTheory.Sheaf.sheafifiedYoneda Jt).map ((BigAffineFppf.inclusion B S hS).map g) ≫
         colimit.ι F j := by
     rw [← colimit.w F (homOfLE h1m), ← colimit.w F (homOfLE hjm)]
     simp only [F, Functor.comp_map, ← Functor.map_comp_assoc, hσ]
     rfl
-  have hfac : (Sheaf.sheafifiedYoneda Jt).map σ ≫ quotientMap B S hS A X P J₁ = a := by
-    change (Sheaf.sheafifiedYoneda Jt).map σ ≫ colimit.ι F J₁ ≫ P.colimitIso.inv = a
+  have hfac : (CategoryTheory.Sheaf.sheafifiedYoneda Jt).map σ ≫ quotientMap B S hS A X P J₁ = a := by
+    change (CategoryTheory.Sheaf.sheafifiedYoneda Jt).map σ ≫ colimit.ι F J₁ ≫ P.colimitIso.inv = a
     rwa [← Category.assoc, hcomp, Category.assoc]
   exact ⟨σ, hfac⟩
 
@@ -141,20 +143,21 @@ ring map `A ⧸ J → C` out of a quotient by a weak ideal of definition. Then e
 `h_W^# ⟶ X` factors uniquely through the stage `Spec (A ⧸ J₁)`. -/
 theorem existsUnique_stage_factor (hA : TopologicalRing.IsWeaklyAdmissible A)
     (J₁ : WeakIdeals A) (C : CommRingCat.{u}) (W : BigFppfOver B S hS)
-    (eW : (BigFppfOver.toScheme B S hS).obj W = Spec C)
+    (eW : (BigFppfOver.toScheme B S hS).obj W = AlgebraicGeometry.Spec C)
     (hJ₁ : ∀ (M : WeakIdeals A) (ρ : A ⧸ M.val →+* C) (x : A), x ∈ J₁.val →
       ρ (Ideal.Quotient.mk M.val x) = 0)
-    (a : (Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).obj W ⟶ X) :
+    (a : (CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).obj W ⟶ X) :
     ∃! σ : W ⟶ (BigAffineFppf.inclusion B S hS).obj (P.diagram.obj J₁),
-      (Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).map σ ≫
+      (CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).map σ ≫
         quotientMap B S hS A X P J₁ = a := by
   obtain ⟨σ, hσ⟩ := P.exists_stage_factor hA J₁ C W eW hJ₁ a
   have := P.mono_quotientMap hA J₁
   have : (BigFppfOver.topology B S hS).Subcanonical := bigFppfOver_subcanonical B S hS
   exact ⟨σ, hσ, fun σ' hσ' =>
-    (Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).map_injective
+    (CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).map_injective
       ((cancel_mono _).mp (hσ'.trans hσ.symm))⟩
 
 end AlgebraicGeometry.FormalSpace.WeakIdealColimitPresentation
 
 end
+end Stacks

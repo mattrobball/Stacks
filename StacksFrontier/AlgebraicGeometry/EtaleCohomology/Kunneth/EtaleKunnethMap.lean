@@ -134,7 +134,7 @@ theorem structureMap_comp (p : W ⟶ X) (f : X ⟶ S) :
 `baseChangeComp p f`**: the isomorphism of underlying functors carries the structure map of
 the composite to that of `p ≫ f`. -/
 theorem fSharpCompatible_comp (p : W ⟶ X) (f : X ⟶ S) :
-    RingedToposSiteHom.FSharpCompatible ((ringedToposHom Λ f).comp (ringedToposHom Λ p))
+    AlgebraicGeometry.RingedToposSiteHom.FSharpCompatible ((ringedToposHom Λ f).comp (ringedToposHom Λ p))
       (ringedToposHom Λ (p ≫ f)) (baseChangeComp p f) :=
   (Category.assoc _ _ _).trans (structureMap_comp Λ p f)
 
@@ -227,7 +227,7 @@ def pullbackCompIso {W : Scheme.{u}} (p : W ⟶ X) (f : X ⟶ Y) :
     pullback Λ f ⋙ pullback Λ p ≅ pullback Λ (p ≫ f) :=
   letI := Stacks.Cohomology.DerivedPullbackOnRingedTopoi.hasLeftDerivedFunctor_pullbackOnHomotopy
     (X := ringedTopos Λ W) (Y := ringedTopos Λ Y) ((ringedToposHom Λ f).comp (ringedToposHom Λ p))
-    (RingedToposSiteHom.isMorphismOfSites_comp_u _ _ (isMorphismOfSites_ringedToposHom Λ p)
+    (AlgebraicGeometry.RingedToposSiteHom.isMorphismOfSites_comp_u _ _ (isMorphismOfSites_ringedToposHom Λ p)
       (isMorphismOfSites_ringedToposHom Λ f))
   Stacks.Cohomology.DerivedPullbackCompositionOnTopoi.derivedPullbackCompIso
       (ringedToposHom Λ p) (ringedToposHom Λ f) (isMorphismOfSites_ringedToposHom Λ p)

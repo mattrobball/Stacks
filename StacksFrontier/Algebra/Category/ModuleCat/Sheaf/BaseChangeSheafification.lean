@@ -62,14 +62,14 @@ that `T ≫ a` followed by `b` factors as `u` followed by `T' ≫ d`, and that `
 the conclusion is that `a ≫ b` and `c ≫ d` agree after `T`. It exists because the categories
 this is used in have objects which agree only up to unfolding, so `rw` cannot be used on the
 goal, while an abstract category poses no such problem. -/
-lemma comp_comp_eq_comp_comp_of_comp_eq {P X Y W X' Q : D} (T : P ⟶ X) (a : X ⟶ Y) (b : Y ⟶ W)
+lemma _root_.Stacks.CategoryTheory.comp_comp_eq_comp_comp_of_comp_eq {P X Y W X' Q : D} (T : P ⟶ X) (a : X ⟶ Y) (b : Y ⟶ W)
     (c : X ⟶ X') (d : X' ⟶ W) (u : P ⟶ Q) (T' : Q ⟶ X')
     (h₁ : (T ≫ a) ≫ b = u ≫ T' ≫ d) (h₂ : u ≫ T' = T ≫ c) :
     T ≫ a ≫ b = T ≫ c ≫ d := by
   rw [← Category.assoc, h₁, ← Category.assoc, h₂, Category.assoc]
 
 /-- **A commuting square read with the two isomorphisms on the other side.** -/
-lemma Iso.comp_hom_eq_hom_comp_of_inv_comp {X Y X' Y' : D} (i : X ≅ Y) (j : X' ≅ Y')
+lemma _root_.Stacks.CategoryTheory.Iso.comp_hom_eq_hom_comp_of_inv_comp {X Y X' Y' : D} (i : X ≅ Y) (j : X' ≅ Y')
     (m : X ⟶ X') (w : Y ⟶ Y') (h : i.inv ≫ m = w ≫ j.inv) :
     m ≫ j.hom = i.hom ≫ w := by
   refine (Iso.inv_comp_eq i).mp ?_
@@ -162,7 +162,7 @@ theorem toSheaf_comp_baseChangeTranspose :
         (presheafToSheaf J AddCommGrpCat.{u}).map
           ((PresheafOfModules.toPresheaf R₀).map
             (Stacks.NoncommChangeOfRings.Presheaf.baseChangeTranspose ν ρ M)) :=
-  Iso.comp_hom_eq_hom_comp_of_inv_comp ((_root_.SheafOfModules.toSheaf R).mapIso κ)
+  CategoryTheory.Iso.comp_hom_eq_hom_comp_of_inv_comp ((_root_.SheafOfModules.toSheaf R).mapIso κ)
     ((_root_.SheafOfModules.toSheaf R').mapIso κ') m _
     (toSheaf_map_inv_comp_eq_baseChangeTranspose α α' ν ρ M Z Z' κ κ' m g hm hu)
 

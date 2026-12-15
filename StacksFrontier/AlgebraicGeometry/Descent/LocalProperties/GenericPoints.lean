@@ -22,6 +22,7 @@ components passes to the source of an open embedding.
   irreducible components along an open embedding.
 -/
 
+namespace Stacks
 @[expose] public section
 
 open Topology
@@ -59,3 +60,4 @@ theorem Set.Finite.irreducibleComponents_of_isOpenEmbedding {X Y : Type*}
   exact Finite.of_equiv (genericPoints X) (genericPoints.equiv (α := X))
 
 end
+end Stacks

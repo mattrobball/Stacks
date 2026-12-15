@@ -69,7 +69,6 @@ universe v u w z
 
 namespace Stacks.SheafOfModules.ComplexLifting
 
-open AlgebraicGeometry.SheafOfModules (ringPresheaf)
 open Stacks.Sheaves.ChangeOfRings (ringSheafMap extensionOfScalars
   extensionRestrictionAdjunction)
 

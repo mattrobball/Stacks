@@ -107,17 +107,19 @@ there, and the two statements are then the universal property of a cokernel.
 * [Stacks Project, Tag 0GMY](https://stacks.math.columbia.edu/tag/0GMY)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u m
 
 open Stacks.PresheafOfModules.InternalHom
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     (F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u) (hF : IsAlgebraicSpace B S hS F)
 
 /-- **Precomposition in the first variable of the internal Hom of `𝒪_F`-modules.**  A morphism
@@ -328,10 +330,10 @@ theorem isQuasicoherentOnSite_smallEtaleInternalHom_of_isCartesian (hab : a ≫ 
     (hb : IsColimit (CokernelCofork.ofπ b hab))
     (N : Modules.{u, max (u + 1) m} B S hS F hF)
     (h03DX : ∀ G : Modules.{u, max (u + 1) m} B S hS F hF,
-      G.IsQuasicoherentOnSite ↔ IsCartesianOnAffineCharts G)
-    (hP : (smallEtaleInternalHom B S hS F hF P N).IsQuasicoherentOnSite)
-    (hQ : (smallEtaleInternalHom B S hS F hF Q N).IsQuasicoherentOnSite) :
-    (smallEtaleInternalHom B S hS F hF M N).IsQuasicoherentOnSite :=
+      (SheafOfModules.IsQuasicoherentOnSite G) ↔ IsCartesianOnAffineCharts G)
+    (hP : (SheafOfModules.IsQuasicoherentOnSite (smallEtaleInternalHom B S hS F hF P N)))
+    (hQ : (SheafOfModules.IsQuasicoherentOnSite (smallEtaleInternalHom B S hS F hF Q N))) :
+    (SheafOfModules.IsQuasicoherentOnSite (smallEtaleInternalHom B S hS F hF M N)) :=
   (h03DX _).2 (isCartesianOnAffineCharts_smallEtaleInternalHom hab hb N
     ((h03DX _).1 hP) ((h03DX _).1 hQ))
 
@@ -340,3 +342,4 @@ end Presentation
 end AlgebraicGeometry.Space
 
 end
+end Stacks

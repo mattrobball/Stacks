@@ -16,8 +16,9 @@ which is compatible with the composition isomorphisms
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Functor
-open AlgebraicGeometry RingedSpaceModuleAdjunction
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Functor
+open _root_.AlgebraicGeometry RingedSpaceModuleAdjunction
 open Stacks.Cohomology.DerivedAdjunctionOnRingedSpaces
 open Stacks.DerivedPullback.Composition (derivedPullbackCompIsoCanonical)
 
@@ -132,3 +133,4 @@ theorem derivedPullbackCompIsoCanonical_assoc_app_locallySmall (f : X ⟶ Y) (g 
   exact (assoc_chase c₁ n₁.symm c₂ hstd' c₃ c₄' n₂).trans (Category.assoc _ _ _).symm
 
 end StacksDraft.DerivedModel
+end Stacks

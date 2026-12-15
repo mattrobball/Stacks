@@ -67,12 +67,13 @@ match up.
 * [Stacks Project, Tag 01KL](https://stacks.math.columbia.edu/tag/01KL)
 -/
 
+namespace Stacks
 @[expose] public section
 
 noncomputable section
 
 open CategoryTheory CategoryTheory.Limits TopologicalSpace
-open AlgebraicGeometry
+open _root_.AlgebraicGeometry
 
 add_to_stacks 01KL "affine_open_charts" AlgebraicGeometry.isAffineOpen_opensRange
 
@@ -476,3 +477,4 @@ end AlgebraicGeometry
 end
 
 end
+end Stacks

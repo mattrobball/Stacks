@@ -75,11 +75,13 @@ The structure `GoodDiagram` itself needs no hypothesis on the index type at all.
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+namespace Stacks
+open _root_.CategoryTheory CategoryTheory.Limits Opposite
 
 universe v u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 namespace LimitNoetherianSituation
 
@@ -89,16 +91,16 @@ variable {I : Type v} [Preorder I] [Nonempty I] [IsDirected I (· ≤ ·)]
   (D : LimitNoetherianSituation.{v, u} I)
 
 /-- The transition morphisms of a limit-Noetherian situation are affine. -/
-instance isAffineHom_system_map {i j : Iᵒᵖ} (g : i ⟶ j) : IsAffineHom (D.system.map g) :=
+instance isAffineHom_system_map {i j : Iᵒᵖ} (g : i ⟶ j) : AlgebraicGeometry.IsAffineHom (D.system.map g) :=
   D.transition_affine g
 
 /-- Every scheme of a limit-Noetherian situation is Noetherian. -/
-instance isNoetherian_system_obj (i : Iᵒᵖ) : IsNoetherian (D.system.obj i) :=
+instance isNoetherian_system_obj (i : Iᵒᵖ) : AlgebraicGeometry.IsNoetherian (D.system.obj i) :=
   D.noetherian i.unop
 
 /-- Every projection `S ⟶ S_i` out of the limit of a limit-Noetherian situation is affine. -/
 theorem isAffineHom_π [EssentiallySmall.{u} I] (i : Iᵒᵖ) :
-    IsAffineHom (D.limitCone.π.app i) := by
+    AlgebraicGeometry.IsAffineHom (D.limitCone.π.app i) := by
   have : InitiallySmall.{u} Iᵒᵖ := initiallySmall_of_essentiallySmall Iᵒᵖ
   exact isAffineHom_π_app_of_initiallySmall D.system D.limitCone D.isLimit i
 
@@ -111,22 +113,22 @@ theorem compactSpace_limitScheme [EssentiallySmall.{u} I] : CompactSpace D.limit
 theorem quasiSeparatedSpace_limitScheme [EssentiallySmall.{u} I] :
     QuasiSeparatedSpace D.limitScheme := by
   obtain ⟨i⟩ : Nonempty Iᵒᵖ := inferInstance
-  have hπ : IsAffineHom (D.limitCone.π.app i) := D.isAffineHom_π i
-  have : QuasiSeparated (D.limitCone.π.app i ≫ terminal.from (D.system.obj i)) :=
+  have hπ : AlgebraicGeometry.IsAffineHom (D.limitCone.π.app i) := D.isAffineHom_π i
+  have : AlgebraicGeometry.QuasiSeparated (D.limitCone.π.app i ≫ terminal.from (D.system.obj i)) :=
     inferInstance
-  refine (quasiSeparatedSpace_iff_quasiSeparated D.limitScheme).2 ?_
+  refine (AlgebraicGeometry.quasiSeparatedSpace_iff_quasiSeparated D.limitScheme).2 ?_
   simpa using this
 
 /-- A scheme quasi-compact over the limit of a limit-Noetherian situation is quasi-compact. -/
-theorem compactSpace_of_quasiCompact_toLimitScheme [EssentiallySmall.{u} I] {X : Scheme.{u}}
-    (f : X ⟶ D.limitScheme) [QuasiCompact f] : CompactSpace X :=
+theorem compactSpace_of_quasiCompact_toLimitScheme [EssentiallySmall.{u} I] {X : AlgebraicGeometry.Scheme.{u}}
+    (f : X ⟶ D.limitScheme) [AlgebraicGeometry.QuasiCompact f] : CompactSpace X :=
   have := D.compactSpace_limitScheme
-  QuasiCompact.compactSpace_of_compactSpace f
+  AlgebraicGeometry.QuasiCompact.compactSpace_of_compactSpace f
 
 /-- A scheme quasi-separated over the limit of a limit-Noetherian situation is
 quasi-separated. -/
 theorem quasiSeparatedSpace_of_quasiSeparated_toLimitScheme [EssentiallySmall.{u} I]
-    {X : Scheme.{u}} (f : X ⟶ D.limitScheme) [QuasiSeparated f] : QuasiSeparatedSpace X :=
+    {X : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ D.limitScheme) [AlgebraicGeometry.QuasiSeparated f] : QuasiSeparatedSpace X :=
   have := D.quasiSeparatedSpace_limitScheme
   AlgebraicGeometry.quasiSeparatedSpace_of_quasiSeparated f
 
@@ -137,11 +139,11 @@ is of finite type and the induced map `X ⟶ S ×_{S_i} W` is a closed immersion
 asserts that such a diagram exists for every quasi-separated `X ⟶ S` of finite type. -/
 structure GoodDiagram {I : Type v} [Preorder I] [Nonempty I]
     [IsDirected I (· ≤ ·)] (D : LimitNoetherianSituation.{v, u} I)
-    {X : Scheme.{u}} (f : X ⟶ D.limitScheme) where
+    {X : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ D.limitScheme) where
   /-- The stage `i` over which the model is defined. -/
   index : I
   /-- The finite-type model over `S_i`. -/
-  W : Scheme.{u}
+  W : AlgebraicGeometry.Scheme.{u}
   /-- The structure morphism `W ⟶ S_i`. -/
   modelMap : W ⟶ D.system.obj (op index)
   /-- The horizontal morphism `X ⟶ W`. -/
@@ -149,18 +151,18 @@ structure GoodDiagram {I : Type v} [Preorder I] [Nonempty I]
   /-- The square with vertical maps `f` and `modelMap` commutes. -/
   commutes : f ≫ D.limitCone.π.app (op index) = toModel ≫ modelMap
   /-- The model is locally of finite type over `S_i`. -/
-  locallyOfFiniteType : LocallyOfFiniteType modelMap
+  locallyOfFiniteType : AlgebraicGeometry.LocallyOfFiniteType modelMap
   /-- The model morphism is quasi-compact, so it is of finite type. -/
-  quasiCompact : QuasiCompact modelMap
+  quasiCompact : AlgebraicGeometry.QuasiCompact modelMap
   /-- The induced morphism from `X` to the base change of the model is a closed immersion. -/
-  isClosedImmersion : IsClosedImmersion (pullback.lift f toModel commutes)
+  isClosedImmersion : AlgebraicGeometry.IsClosedImmersion (pullback.lift f toModel commutes)
 
 namespace GoodDiagram
 
 /-- The morphism `X ⟶ S ×_{S_i} W` induced by a good diagram. -/
 noncomputable abbrev induced {I : Type v} [Preorder I] [Nonempty I]
     [IsDirected I (· ≤ ·)] {D : LimitNoetherianSituation.{v, u} I}
-    {X : Scheme.{u}} {f : X ⟶ D.limitScheme} (G : GoodDiagram D f) :
+    {X : AlgebraicGeometry.Scheme.{u}} {f : X ⟶ D.limitScheme} (G : GoodDiagram D f) :
     X ⟶ pullback (D.limitCone.π.app (op G.index)) G.modelMap :=
   pullback.lift f G.toModel G.commutes
 
@@ -169,13 +171,13 @@ end GoodDiagram
 section Construction
 
 variable {I : Type v} [Preorder I] [Nonempty I] [IsDirected I (· ≤ ·)]
-  (D : LimitNoetherianSituation.{v, u} I) {X : Scheme.{u}} {f : X ⟶ D.limitScheme}
+  (D : LimitNoetherianSituation.{v, u} I) {X : AlgebraicGeometry.Scheme.{u}} {f : X ⟶ D.limitScheme}
 
 /-- A closed immersion of `X` into the base change of a finite-type model over a stage of the
 system, compatible with `f`, yields a good diagram. -/
-theorem nonempty_goodDiagram_of_isClosedImmersion (j : I) {W : Scheme.{u}}
-    (w : W ⟶ D.system.obj (op j)) (hw₁ : LocallyOfFiniteType w) (hw₂ : QuasiCompact w)
-    (g : X ⟶ pullback (D.limitCone.π.app (op j)) w) (hg : IsClosedImmersion g)
+theorem nonempty_goodDiagram_of_isClosedImmersion (j : I) {W : AlgebraicGeometry.Scheme.{u}}
+    (w : W ⟶ D.system.obj (op j)) (hw₁ : AlgebraicGeometry.LocallyOfFiniteType w) (hw₂ : AlgebraicGeometry.QuasiCompact w)
+    (g : X ⟶ pullback (D.limitCone.π.app (op j)) w) (hg : AlgebraicGeometry.IsClosedImmersion g)
     (hgf : g ≫ pullback.fst (D.limitCone.π.app (op j)) w = f) :
     Nonempty (GoodDiagram D f) := by
   have hcomm : f ≫ D.limitCone.π.app (op j) =
@@ -196,20 +198,20 @@ descends that scheme to a finite stage of the system.
 This is the argument of the Stacks proof of Tag 0CNN; the two inputs are hypotheses because
 neither is available yet. It is **not** a proof of Tag 0CNN and carries no tag. -/
 theorem nonempty_goodDiagram_of_exists_model
-    (h01ZG : ∃ (X' : Scheme.{u}) (p : X' ⟶ D.limitScheme) (ι : X ⟶ X'),
-      FinitePresentation p ∧ IsClosedImmersion ι ∧ ι ≫ p = f)
-    (h01ZM : ∀ (X' : Scheme.{u}) (p : X' ⟶ D.limitScheme), FinitePresentation p →
-      ∃ (j : I) (W : Scheme.{u}) (w : W ⟶ D.system.obj (op j)) (_ : FinitePresentation w)
+    (h01ZG : ∃ (X' : AlgebraicGeometry.Scheme.{u}) (p : X' ⟶ D.limitScheme) (ι : X ⟶ X'),
+      FinitePresentation p ∧ AlgebraicGeometry.IsClosedImmersion ι ∧ ι ≫ p = f)
+    (h01ZM : ∀ (X' : AlgebraicGeometry.Scheme.{u}) (p : X' ⟶ D.limitScheme), FinitePresentation p →
+      ∃ (j : I) (W : AlgebraicGeometry.Scheme.{u}) (w : W ⟶ D.system.obj (op j)) (_ : FinitePresentation w)
         (e : X' ≅ pullback (D.limitCone.π.app (op j)) w),
         e.hom ≫ pullback.fst (D.limitCone.π.app (op j)) w = p) :
     Nonempty (GoodDiagram D f) := by
   obtain ⟨X', p, ι, hp, hι, hιp⟩ := h01ZG
   obtain ⟨j, W, w, hw, e, he⟩ := h01ZM X' p hp
-  have hw₁ : LocallyOfFiniteType w :=
+  have hw₁ : AlgebraicGeometry.LocallyOfFiniteType w :=
     have := hw.locallyOfFinitePresentation
     inferInstance
   refine nonempty_goodDiagram_of_isClosedImmersion D j w hw₁ hw.quasiCompact (ι ≫ e.hom) ?_ ?_
-  · have : IsClosedImmersion ι := hι
+  · have : AlgebraicGeometry.IsClosedImmersion ι := hι
     have : IsIso e.hom := inferInstance
     infer_instance
   · rw [Category.assoc, he, hιp]
@@ -219,3 +221,4 @@ end Construction
 end LimitNoetherianSituation
 
 end AlgebraicGeometry
+end Stacks

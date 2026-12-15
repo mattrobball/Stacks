@@ -26,14 +26,14 @@ triangle of the sequence to the distinguished triangle of the short exact sequen
 -/
 
 attribute [local instance high]
-  CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
-  CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
+  Stacks.CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
+  Stacks.CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
 
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry TopologicalSpace Opposite
 open Pretriangulated
-open StrictlyPerfect
+open _root_.Stacks.StrictlyPerfect
 open Stacks.Cohomology.DerivedAdjunctionOnRingedSpaces (derivedPullback derivedPushforward)
 open Stacks.Cohomology.DerivedSectionsLeray (derivedSectionsOverOpen derivedPreimageSections)
 open Stacks.DerivedTensor.RingedSite (derivedTensorProductFunctor)
@@ -87,8 +87,8 @@ triangle to the distinguished triangle of `0 → 𝒢 ⊗ f^*ℱ₁ → 𝒢 ⊗
 its first and third components.  Then there are isomorphisms
 `H^i(S, K ⊗^𝐋 ℱ) ≅ H^i(X, E ⊗^𝐋 (𝒢 ⊗ f^*ℱ))`, natural in the quasi-coherent `ℱ`, compatible with
 the connecting morphisms of short exact sequences of quasi-coherent modules. -/
-theorem exists_isos_of_model [IsNoetherian S] [LocallyOfFiniteType f]
-    (hE : RingedSpace.IsPerfect (X := X.toRingedSpace) E)
+theorem exists_isos_of_model [AlgebraicGeometry.IsNoetherian S] [LocallyOfFiniteType f]
+    (hE : AlgebraicGeometry.RingedSpace.IsPerfect (X := X.toRingedSpace) E)
     (hG : PerfectPushforward.FlatProperSupportComplex f G)
     (R : DT S ⥤ DT X) [R.CommShift ℤ] (μ : R ≅ pullbackTensorG f G)
     [(Ψ f G).PreservesZeroMorphisms]
@@ -165,9 +165,9 @@ theorem exists_isos_of_model [IsNoetherian S] [LocallyOfFiniteType f]
     have hnat :=
       (sourceCohomology f E).homologySequenceδ_naturality (hTri T hT).choose i (i + 1) rfl
     simp only [hφ₁, hφ₃] at hnat
-    simp only [Functor.homologySequenceδ_leftComp (sourceSections f E) (H0 (S := S))
+    simp only [CategoryTheory.Functor.homologySequenceδ_leftComp (sourceSections f E) (H0 (S := S))
       (DerivedCategory.triangleOfSES (hΨ T hT))] at hnat
-    simp only [Functor.homologySequenceδ_leftComp (sectionsS (S := S)) (H0 (S := S))
+    simp only [CategoryTheory.Functor.homologySequenceδ_leftComp (sectionsS (S := S)) (H0 (S := S))
       ((tensorK f E G).mapTriangle.obj hT.singleTriangle)] at hδ
     exact (Category.assoc _ _ _).trans
       ((congrArg (fun x => degreeMap f E G U hZ hZU hN R μ i

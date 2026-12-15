@@ -42,25 +42,27 @@ of schemes quasi-projective over `S` is closed under finite coproducts in `Over 
 * [Stacks Project, Tag 01SK](https://stacks.math.columbia.edu/tag/01SK)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits TopologicalSpace
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.TopologicalSpace
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
-variable {ι : Type u} [Finite ι] {S : Scheme.{u}} {Z : ι → Scheme.{u}}
+variable {ι : Type u} [Finite ι] {S : AlgebraicGeometry.Scheme.{u}} {Z : ι → AlgebraicGeometry.Scheme.{u}}
 
 /-! ### The glued module on a finite disjoint union -/
 
 /-- The module on a finite disjoint union glued from invertible modules on the summands is
 invertible. -/
-instance isInvertibleModule_moduleOnSchemeSigma (Z : ι → Scheme.{u}) (L : ∀ i, (Z i).Modules)
+instance isInvertibleModule_moduleOnSchemeSigma (Z : ι → AlgebraicGeometry.Scheme.{u}) (L : ∀ i, (Z i).Modules)
     [∀ i, Stacks.Ample.IsInvertibleModule (Z i) (L i)] :
     Stacks.Ample.IsInvertibleModule (∐ Z) (StacksTag09NE.moduleOnSchemeSigma Z L) := by
   classical
-  set X : Scheme.{u} := ∐ Z
+  set X : AlgebraicGeometry.Scheme.{u} := ∐ Z
   set Lcop : X.Modules := StacksTag09NE.moduleOnSchemeSigma Z L
   have hLoc (x : ↥X) :=
     StacksTag09NE.moduleOnSchemeSigma_exists_local_free Z L (show ↥(∐ Z) from x)
@@ -84,7 +86,7 @@ instance isInvertibleModule_moduleOnSchemeSigma (Z : ι → Scheme.{u}) (L : ∀
 /-! ### The summand inclusions of a finite disjoint union -/
 
 /-- The image of a summand of a finite disjoint union of schemes is closed. -/
-theorem isClosed_range_sigmaι (g : ι → Scheme.{u}) (i : ι) :
+theorem isClosed_range_sigmaι (g : ι → AlgebraicGeometry.Scheme.{u}) (i : ι) :
     IsClosed (Set.range (Sigma.ι g i).base) := by
   refine ⟨?_⟩
   have hcompl : (Set.range (Sigma.ι g i).base)ᶜ =
@@ -98,12 +100,12 @@ theorem isClosed_range_sigmaι (g : ι → Scheme.{u}) (i : ι) :
       rintro rfl
       exact hx ⟨z, hz⟩
     · rintro ⟨j, hji, z, hz⟩ ⟨w, hw⟩
-      exact hji (congrArg Sigma.fst ((sigmaι_eq_iff g i j w z).mp (hw.trans hz.symm))).symm
+      exact hji (congrArg Sigma.fst ((AlgebraicGeometry.sigmaι_eq_iff g i j w z).mp (hw.trans hz.symm))).symm
   rw [hcompl]
   exact isOpen_biUnion fun j _ ↦ (Sigma.ι g j).isOpenEmbedding.isOpen_range
 
 /-- The inclusion of a summand of a finite disjoint union of schemes is quasi-compact. -/
-instance quasiCompact_sigmaι (g : ι → Scheme.{u}) (i : ι) : QuasiCompact (Sigma.ι g i) := by
+instance quasiCompact_sigmaι (g : ι → AlgebraicGeometry.Scheme.{u}) (i : ι) : AlgebraicGeometry.QuasiCompact (Sigma.ι g i) := by
   refine ⟨fun V hVopen hVcompact ↦ ?_⟩
   refine ((Sigma.ι g i).isOpenEmbedding.isEmbedding.isCompact_iff).mpr ?_
   rw [Set.image_preimage_eq_inter_range]
@@ -114,42 +116,42 @@ instance quasiCompact_sigmaι (g : ι → Scheme.{u}) (i : ι) : QuasiCompact (S
 /-- For `q = Sigma.desc (fun _ => 𝟙 S) : ∐_{i} S ⟶ S` the preimage of an open `U` of `S` is the
 union of the copies of `U` in the summands. -/
 theorem preimage_sigmaConstDesc (U : S.Opens) :
-    (Sigma.desc fun _ : ι => 𝟙 S) ⁻¹ᵁ U = ⨆ i : ι, Sigma.ι (fun _ : ι => S) i ''ᵁ U := by
+    (Limits.Sigma.desc fun _ : ι => 𝟙 S) ⁻¹ᵁ U = ⨆ i : ι, Sigma.ι (fun _ : ι => S) i ''ᵁ U := by
   ext x
-  simp only [Scheme.Hom.coe_preimage, Set.mem_preimage, TopologicalSpace.Opens.iSup_mk,
+  simp only [AlgebraicGeometry.Scheme.Hom.coe_preimage, Set.mem_preimage, TopologicalSpace.Opens.iSup_mk,
     TopologicalSpace.Opens.coe_mk, Set.mem_iUnion]
   constructor
   · intro hx
     obtain ⟨j, y, rfl⟩ := StacksTag09NE.exists_component_point_of_sigma (fun _ : ι => S) x
     refine ⟨j, y, ?_, rfl⟩
-    rwa [← Scheme.Hom.comp_apply, Limits.Sigma.ι_comp_desc] at hx
+    rwa [← AlgebraicGeometry.Scheme.Hom.comp_apply, Limits.Sigma.ι_comp_desc] at hx
   · rintro ⟨j, y, hyU, rfl⟩
-    change (Sigma.ι (fun _ : ι => S) j ≫ Sigma.desc fun _ : ι => 𝟙 S) y ∈ U
+    change (Sigma.ι (fun _ : ι => S) j ≫ Limits.Sigma.desc fun _ : ι => 𝟙 S) y ∈ U
     rwa [Limits.Sigma.ι_comp_desc]
 
 /-- The morphism `∐_{i} S ⟶ S` collapsing finitely many copies of `S` is quasi-affine. -/
-instance isQuasiAffineHom_sigmaConstDesc (ι : Type u) [Finite ι] (S : Scheme.{u}) :
-    IsQuasiAffineHom (Sigma.desc fun _ : ι => 𝟙 S) := by
+instance isQuasiAffineHom_sigmaConstDesc (ι : Type u) [Finite ι] (S : AlgebraicGeometry.Scheme.{u}) :
+    IsQuasiAffineHom (Limits.Sigma.desc fun _ : ι => 𝟙 S) := by
   refine ⟨fun U hU ↦ ?_⟩
-  have : IsAffine ((Sigma.desc fun _ : ι => 𝟙 S) ⁻¹ᵁ U).toScheme := by
+  have : AlgebraicGeometry.IsAffine ((Limits.Sigma.desc fun _ : ι => 𝟙 S) ⁻¹ᵁ U).toScheme := by
     rw [preimage_sigmaConstDesc U]
-    exact IsAffineOpen.iSup_of_disjoint (fun i ↦ hU.image_of_isOpenImmersion _)
-      fun i j hij ↦ (disjoint_opensRange_sigmaι (fun _ : ι => S) i j hij).mono
+    exact AlgebraicGeometry.IsAffineOpen.iSup_of_disjoint (fun i ↦ hU.image_of_isOpenImmersion _)
+      fun i j hij ↦ (AlgebraicGeometry.disjoint_opensRange_sigmaι (fun _ : ι => S) i j hij).mono
         ((Sigma.ι (fun _ : ι => S) i).image_le_opensRange U)
         ((Sigma.ι (fun _ : ι => S) j).image_le_opensRange U)
   infer_instance
 
 /-- The morphism `∐_{i} S ⟶ S` collapsing finitely many copies of `S` is locally of finite
 type. -/
-instance locallyOfFiniteType_sigmaConstDesc (ι : Type u) [Finite ι] (S : Scheme.{u}) :
-    LocallyOfFiniteType (Sigma.desc fun _ : ι => 𝟙 S) :=
-  letI : IsZariskiLocalAtSource (@LocallyOfFiniteType.{u}) :=
-    HasRingHomProperty.instIsZariskiLocalAtSource (Q := RingHom.FiniteType)
-  IsZariskiLocalAtSource.sigmaDesc fun _ ↦ inferInstance
+instance locallyOfFiniteType_sigmaConstDesc (ι : Type u) [Finite ι] (S : AlgebraicGeometry.Scheme.{u}) :
+    AlgebraicGeometry.LocallyOfFiniteType (Limits.Sigma.desc fun _ : ι => 𝟙 S) :=
+  letI : AlgebraicGeometry.IsZariskiLocalAtSource (@AlgebraicGeometry.LocallyOfFiniteType.{u}) :=
+    AlgebraicGeometry.HasRingHomProperty.instIsZariskiLocalAtSource (Q := RingHom.FiniteType)
+  AlgebraicGeometry.IsZariskiLocalAtSource.sigmaDesc fun _ ↦ inferInstance
 
 /-- The morphism `∐_{i} S ⟶ S` collapsing finitely many copies of `S` is quasi-projective. -/
-theorem isQuasiProjective_sigmaConstDesc (ι : Type u) [Finite ι] (S : Scheme.{u}) :
-    IsQuasiProjective (Sigma.desc fun _ : ι => 𝟙 S) :=
+theorem isQuasiProjective_sigmaConstDesc (ι : Type u) [Finite ι] (S : AlgebraicGeometry.Scheme.{u}) :
+    IsQuasiProjective (Limits.Sigma.desc fun _ : ι => 𝟙 S) :=
   isQuasiProjective_of_isQuasiAffineHom _ inferInstance
 
 /-! ### The disjoint union of the morphisms, read over the disjoint union of the bases -/
@@ -158,8 +160,8 @@ omit [Finite ι] in
 /-- With `σ i : S ⟶ ∐_{i} S` the summand inclusions, `F = Sigma.desc (fun i => f i ≫ σ i)` and
 `q = Sigma.desc (fun _ => 𝟙 S)`, one has `F ≫ q = Sigma.desc f`. -/
 theorem sigmaDescToConst_comp_sigmaConstDesc (f : ∀ i, Z i ⟶ S) :
-    (Sigma.desc fun i => f i ≫ Sigma.ι (fun _ : ι => S) i) ≫
-        (Sigma.desc fun _ : ι => 𝟙 S) = Sigma.desc f := by
+    (Limits.Sigma.desc fun i => f i ≫ Sigma.ι (fun _ : ι => S) i) ≫
+        (Limits.Sigma.desc fun _ : ι => 𝟙 S) = Limits.Sigma.desc f := by
   refine Sigma.hom_ext _ _ fun i ↦ ?_
   rw [← Category.assoc, Limits.Sigma.ι_comp_desc, Limits.Sigma.ι_comp_desc, Category.assoc,
     Limits.Sigma.ι_comp_desc, Category.comp_id]
@@ -168,30 +170,30 @@ omit [Finite ι] in
 /-- On a point of the summand `Z i`, the morphism `Sigma.desc (fun j => f j ≫ σ j)` is `f i`
 followed by the inclusion `σ i` of the `i`th copy of `S`. -/
 theorem sigmaDescToConst_apply (f : ∀ i, Z i ⟶ S) (i : ι) (z : Z i) :
-    (Sigma.desc fun j => f j ≫ Sigma.ι (fun _ : ι => S) j) (Sigma.ι Z i z) =
+    (Limits.Sigma.desc fun j => f j ≫ Sigma.ι (fun _ : ι => S) j) (Sigma.ι Z i z) =
       Sigma.ι (fun _ : ι => S) i (f i z) := by
-  rw [← Scheme.Hom.comp_apply, Limits.Sigma.ι_comp_desc, Scheme.Hom.comp_apply]
+  rw [← AlgebraicGeometry.Scheme.Hom.comp_apply, Limits.Sigma.ι_comp_desc, AlgebraicGeometry.Scheme.Hom.comp_apply]
 
 /-- For `F = Sigma.desc (fun i => f i ≫ σ i)` the preimage of the open `σ i ''ᵁ W` of the `i`th
 copy of `S` is the image in `∐ Z` of the open `f i ⁻¹ᵁ W` of the summand `Z i`. -/
 theorem preimage_sigmaDescToConst_image (f : ∀ i, Z i ⟶ S) (i : ι) (W : S.Opens) :
-    (Sigma.desc fun j => f j ≫ Sigma.ι (fun _ : ι => S) j) ⁻¹ᵁ
+    (Limits.Sigma.desc fun j => f j ≫ Sigma.ι (fun _ : ι => S) j) ⁻¹ᵁ
         (Sigma.ι (fun _ : ι => S) i ''ᵁ W) = Sigma.ι Z i ''ᵁ (f i ⁻¹ᵁ W) := by
   ext x
-  simp only [Scheme.Hom.coe_preimage, Set.mem_preimage, Scheme.Hom.coe_image, Set.mem_image]
+  simp only [AlgebraicGeometry.Scheme.Hom.coe_preimage, Set.mem_preimage, AlgebraicGeometry.Scheme.Hom.coe_image, Set.mem_image]
   constructor
   · rintro ⟨w, hwW, hw⟩
     obtain ⟨j, z, rfl⟩ := StacksTag09NE.exists_component_point_of_sigma Z x
     rw [sigmaDescToConst_apply f j z] at hw
     obtain rfl : i = j :=
-      congrArg Sigma.fst ((sigmaι_eq_iff (fun _ : ι => S) i j w (f j z)).mp hw)
+      congrArg Sigma.fst ((AlgebraicGeometry.sigmaι_eq_iff (fun _ : ι => S) i j w (f j z)).mp hw)
     exact ⟨z, (Sigma.ι (fun _ : ι => S) i).isOpenEmbedding.injective hw ▸ hwW, rfl⟩
   · rintro ⟨z, hz, rfl⟩
     exact ⟨f i z, hz, (sigmaDescToConst_apply f i z).symm⟩
 
 /-- If each `f i` is quasi-compact, so is `Sigma.desc (fun i => f i ≫ σ i) : ∐ Z ⟶ ∐_{i} S`. -/
-private theorem quasiCompact_sigmaDescToConst (f : ∀ i, Z i ⟶ S) (hf : ∀ i, QuasiCompact (f i)) :
-    QuasiCompact (Sigma.desc fun i => f i ≫ Sigma.ι (fun _ : ι => S) i) :=
+private theorem quasiCompact_sigmaDescToConst (f : ∀ i, Z i ⟶ S) (hf : ∀ i, AlgebraicGeometry.QuasiCompact (f i)) :
+    AlgebraicGeometry.QuasiCompact (Limits.Sigma.desc fun i => f i ≫ Sigma.ι (fun _ : ι => S) i) :=
   Space.quasiCompact_sigmaDesc_of_finite _ fun i ↦ have := hf i; inferInstance
 
 /-- If each invertible module `L i` is ample relative to `f i : Z i ⟶ S`, then the module on `∐ Z`
@@ -200,7 +202,7 @@ theorem isRelativelyAmple_moduleOnSchemeSigma (f : ∀ i, Z i ⟶ S) (L : ∀ i,
     [∀ i, Stacks.Ample.IsInvertibleModule (Z i) (L i)]
     (hL : ∀ i, Stacks.RelativeAmple.IsRelativelyAmple (f i) (L i)) :
     Stacks.RelativeAmple.IsRelativelyAmple
-      (Sigma.desc fun i => f i ≫ Sigma.ι (fun _ : ι => S) i)
+      (Limits.Sigma.desc fun i => f i ≫ Sigma.ι (fun _ : ι => S) i)
       (StacksTag09NE.moduleOnSchemeSigma Z L) := by
   classical
   refine Stacks.RelativeAmpleLocalOnBase.isRelativelyAmple_of_forall_exists_isAmple _ _
@@ -210,13 +212,13 @@ theorem isRelativelyAmple_moduleOnSchemeSigma (f : ∀ i, Z i ⟶ S) (L : ∀ i,
     S.isBasis_affineOpens.exists_subset_of_mem_open (a := y) (Set.mem_univ y) isOpen_univ
   refine ⟨Sigma.ι (fun _ : ι => S) i ''ᵁ W, hW.image_of_isOpenImmersion _, ⟨y, hyW, rfl⟩, ?_⟩
   have hrange : Set.range ((f i ⁻¹ᵁ W).ι ≫ Sigma.ι Z i).base =
-      Set.range (((Sigma.desc fun j => f j ≫ Sigma.ι (fun _ : ι => S) j) ⁻¹ᵁ
+      Set.range (((Limits.Sigma.desc fun j => f j ≫ Sigma.ι (fun _ : ι => S) j) ⁻¹ᵁ
         (Sigma.ι (fun _ : ι => S) i ''ᵁ W)).ι).base := by
-    rw [Scheme.Opens.range_ι, preimage_sigmaDescToConst_image f i W]
-    simp [Set.range_comp, Scheme.Opens.range_ι]
+    rw [AlgebraicGeometry.Scheme.Opens.range_ι, preimage_sigmaDescToConst_image f i W]
+    simp [Set.range_comp, AlgebraicGeometry.Scheme.Opens.range_ι]
   exact Stacks.RelativeAmpleRestrictBase.isAmple_pullbackModule_of_range_eq _ _ hrange _
     ((Stacks.RelativeAmpleRestrictBase.isAmple_pullbackModule_comp_iff _ _ _).mp
-      ((Stacks.RelativeVeryAmple.isAmple_congr _ _ ((Scheme.Modules.pullback (f i ⁻¹ᵁ W).ι).mapIso
+      ((Stacks.RelativeVeryAmple.isAmple_congr _ _ ((AlgebraicGeometry.Scheme.Modules.pullback (f i ⁻¹ᵁ W).ι).mapIso
         (StacksTag09NE.pullback_moduleOnSchemeSigma Z L i).symm)).mp ((hL i).2 W hW)))
 
 /-! ### Finite disjoint unions -/
@@ -231,17 +233,17 @@ theorem isQuasiProjective_sigmaDesc (f : ∀ i, Z i ⟶ S)
     (hS : ∃ (M : S.Modules) (hM : Stacks.Ample.IsInvertibleModule S M),
       letI : Stacks.Ample.IsInvertibleModule S M := hM
       Stacks.Ample.IsAmple S M)
-    (hf : ∀ i, IsQuasiProjective (f i)) : IsQuasiProjective (Sigma.desc f) := by
+    (hf : ∀ i, IsQuasiProjective (f i)) : IsQuasiProjective (Limits.Sigma.desc f) := by
   classical
   have : CompactSpace S := compactSpace_of_exists_isAmple S hS
   choose L hLinv hLample using fun i ↦ (hf i).2
   have := hLinv
-  have hF : IsQuasiProjective (Sigma.desc fun i => f i ≫ Sigma.ι (fun _ : ι => S) i) := by
+  have hF : IsQuasiProjective (Limits.Sigma.desc fun i => f i ≫ Sigma.ι (fun _ : ι => S) i) := by
     refine ⟨⟨?_, ?_⟩, StacksTag09NE.moduleOnSchemeSigma Z L, inferInstance,
       isRelativelyAmple_moduleOnSchemeSigma f L hLample⟩
-    · let : IsZariskiLocalAtSource (@LocallyOfFiniteType.{u}) :=
-        HasRingHomProperty.instIsZariskiLocalAtSource (Q := RingHom.FiniteType)
-      exact IsZariskiLocalAtSource.sigmaDesc fun i ↦ have := (hf i).1.1; inferInstance
+    · let : AlgebraicGeometry.IsZariskiLocalAtSource (@AlgebraicGeometry.LocallyOfFiniteType.{u}) :=
+        AlgebraicGeometry.HasRingHomProperty.instIsZariskiLocalAtSource (Q := RingHom.FiniteType)
+      exact AlgebraicGeometry.IsZariskiLocalAtSource.sigmaDesc fun i ↦ have := (hf i).1.1; inferInstance
     · exact quasiCompact_sigmaDescToConst f fun i ↦ (hf i).quasiCompact
   rw [← sigmaDescToConst_comp_sigmaConstDesc f]
   exact IsQuasiProjective.comp _ _ hF (isQuasiProjective_sigmaConstDesc ι S)
@@ -251,11 +253,11 @@ descended from the structure morphisms and the summand inclusions, is the coprod
 in `Over S`. -/
 @[ega "IV 11.10.3"]
 def isColimitOverCofanMk {ι : Type u} (X : ι → Over S) :
-    IsColimit (Cofan.mk (Over.mk (Sigma.desc fun i => (X i).hom))
-      (fun i => Over.homMk (U := X i) (V := Over.mk (Sigma.desc fun j => (X j).hom))
+    IsColimit (Cofan.mk (Over.mk (Limits.Sigma.desc fun i => (X i).hom))
+      (fun i => Over.homMk (U := X i) (V := Over.mk (Limits.Sigma.desc fun j => (X j).hom))
         (Sigma.ι (fun j => (X j).left) i) (Limits.Sigma.ι_comp_desc _ i))) :=
   Cofan.IsColimit.mk _
-    (fun t ↦ Over.homMk (Sigma.desc fun i => (t.inj i).left)
+    (fun t ↦ Over.homMk (Limits.Sigma.desc fun i => (t.inj i).left)
       (Sigma.hom_ext _ _ fun i ↦ by simp))
     (fun _ _ ↦ Over.OverMorphism.ext (by simp))
     (fun _ m h ↦ Over.OverMorphism.ext (Sigma.hom_ext _ _ fun i ↦ by
@@ -265,7 +267,7 @@ def isColimitOverCofanMk {ι : Type u} (X : ι → Over S) :
 over `S` is closed under finite coproducts in the category of schemes over `S`. -/
 @[stacks 0B43 "part (4), finite disjoint unions, as closure of the category under finite \
 coproducts", ega "II 5.3.6" "special case"]
-theorem quasiProjectiveOver_prop_of_isColimit_cofan (S : Scheme.{u})
+theorem quasiProjectiveOver_prop_of_isColimit_cofan (S : AlgebraicGeometry.Scheme.{u})
     (hS : ∃ (M : S.Modules) (hM : Stacks.Ample.IsInvertibleModule S M),
       letI : Stacks.Ample.IsInvertibleModule S M := hM
       Stacks.Ample.IsAmple S M)
@@ -276,7 +278,7 @@ theorem quasiProjectiveOver_prop_of_isColimit_cofan (S : Scheme.{u})
 
 /-- Let `S` carry an ample invertible sheaf. If `g : Y ⟶ S` and `h : Z ⟶ S` are quasi-projective
 then so is the structure morphism `Y ⨿ Z ⟶ S` of their disjoint union. -/
-theorem isQuasiProjective_coprodDesc {Y Z S : Scheme.{u}} (g : Y ⟶ S) (h : Z ⟶ S)
+theorem isQuasiProjective_coprodDesc {Y Z S : AlgebraicGeometry.Scheme.{u}} (g : Y ⟶ S) (h : Z ⟶ S)
     (hS : ∃ (M : S.Modules) (hM : Stacks.Ample.IsInvertibleModule S M),
       letI : Stacks.Ample.IsInvertibleModule S M := hM
       Stacks.Ample.IsAmple S M)
@@ -284,22 +286,23 @@ theorem isQuasiProjective_coprodDesc {Y Z S : Scheme.{u}} (g : Y ⟶ S) (h : Z �
     IsQuasiProjective (coprod.desc g h) := by
   have key := isQuasiProjective_sigmaDesc
     (fun i : ULift.{u} WalkingPair =>
-      i.down.casesOn (motive := fun j => (j.casesOn Y Z : Scheme.{u}) ⟶ S) g h) hS
+      i.down.casesOn (motive := fun j => (j.casesOn Y Z : AlgebraicGeometry.Scheme.{u}) ⟶ S) g h) hS
     (fun ⟨i⟩ ↦ by cases i <;> assumption)
-  have he : (coprodIsoSigma Y Z).hom ≫ Sigma.desc (fun i : ULift.{u} WalkingPair =>
-      i.down.casesOn (motive := fun j => (j.casesOn Y Z : Scheme.{u}) ⟶ S) g h) =
+  have he : (AlgebraicGeometry.coprodIsoSigma Y Z).hom ≫ Limits.Sigma.desc (fun i : ULift.{u} WalkingPair =>
+      i.down.casesOn (motive := fun j => (j.casesOn Y Z : AlgebraicGeometry.Scheme.{u}) ⟶ S) g h) =
       coprod.desc g h := by
     refine coprod.hom_ext ?_ ?_
-    · rw [coprod.inl_desc, ← ι_left_coprodIsoSigma_inv, Category.assoc,
+    · rw [coprod.inl_desc, ← AlgebraicGeometry.ι_left_coprodIsoSigma_inv, Category.assoc,
         Iso.inv_hom_id_assoc, colimit.ι_desc]
       rfl
-    · rw [coprod.inr_desc, ← ι_right_coprodIsoSigma_inv, Category.assoc,
+    · rw [coprod.inr_desc, ← AlgebraicGeometry.ι_right_coprodIsoSigma_inv, Category.assoc,
         Iso.inv_hom_id_assoc, colimit.ι_desc]
       rfl
   rw [← he]
   exact IsQuasiProjective.of_isPullback (g := 𝟙 S)
-    (IsPullback.of_horiz_isIso (fst := (coprodIsoSigma Y Z).hom) ⟨by simp⟩) key
+    (IsPullback.of_horiz_isIso (fst := (AlgebraicGeometry.coprodIsoSigma Y Z).hom) ⟨by simp⟩) key
 
 end AlgebraicGeometry
 
 end
+end Stacks

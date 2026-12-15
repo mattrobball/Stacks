@@ -55,8 +55,8 @@ attribute [local instance 2000] HomotopyCategory.Plus.instHasPointwiseRightDeriv
 
 universe v₁ u₁ v₂ u₂ v₃ u₃ v₄ u₄ w
 
-variable {C : RingedSite.{u₁, v₁, w}} {C' : RingedSite.{u₂, v₂, w}}
-  {D : RingedSite.{u₃, v₃, w}} {D' : RingedSite.{u₄, v₄, w}}
+variable {C : AlgebraicGeometry.RingedSite.{u₁, v₁, w}} {C' : AlgebraicGeometry.RingedSite.{u₂, v₂, w}}
+  {D : AlgebraicGeometry.RingedSite.{u₃, v₃, w}} {D' : AlgebraicGeometry.RingedSite.{u₄, v₄, w}}
   [C.J.HasSheafCompose (forget RingCat.{w})] [C'.J.HasSheafCompose (forget RingCat.{w})]
   [D.J.HasSheafCompose (forget RingCat.{w})] [D'.J.HasSheafCompose (forget RingCat.{w})]
   [C.J.HasSheafCompose (forget₂ CommRingCat.{w} RingCat.{w})]
@@ -92,10 +92,10 @@ change map is invertible at `F`, then the base change map `g^*Rf_* ⟶ Rf'_*(g')
 [Stacks, Tag 0736] is invertible at `F[0]`. -/
 theorem isIso_baseChangeMap_app_single_of_rightAcyclic
     (F : SheafOfModules.{w} (Stacks.SheafOfModules.Tensor.ringSheaf C.O))
-    (hF : (pushforwardModules f.toRingedToposModulesHom).rightAcyclic F)
+    (hF : (CategoryTheory.Functor.rightAcyclic (pushforwardModules f.toRingedToposModulesHom) F))
     (hτ : IsIso ((moduleBaseChange f f' g g' comm).app F))
-    (hF' : (pushforwardModules f'.toRingedToposModulesHom).rightAcyclic
-      (g'.toRingedToposModulesHom.pullbackModules.obj F)) :
+    (hF' : (CategoryTheory.Functor.rightAcyclic (pushforwardModules f'.toRingedToposModulesHom)
+      (g'.toRingedToposModulesHom.pullbackModules.obj F))) :
     IsIso ((baseChangeMap f f' g g' comm hg hg').app
       ((DerivedCategory.Plus.singleFunctor
         (SheafOfModules.{w} (Stacks.SheafOfModules.Tensor.ringSheaf C.O)) 0).obj

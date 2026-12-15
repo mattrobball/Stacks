@@ -176,7 +176,7 @@ theorem ker_stalkMap_fiberι_comp {X S Y : Scheme.{u}} (f : X ⟶ S) (ι : Y ⟶
     [IsPreimmersion ι] (s : S) (z : (ι ≫ f).fiber s) :
     RingHom.ker ((((ι ≫ f).fiberι s) ≫ ι).stalkMap z).hom
       = RingHom.ker (ι.stalkMap ((ι ≫ f).fiberι s z)).hom
-        ⊔ f.stalkFibreIdeal (ι ((ι ≫ f).fiberι s z)) := by
+        ⊔ (AlgebraicGeometry.Scheme.Hom.stalkFibreIdeal f (ι ((ι ≫ f).fiberι s z))) := by
   have hcomp : ((((ι ≫ f).fiberι s) ≫ ι).stalkMap z)
       = ι.stalkMap ((ι ≫ f).fiberι s z) ≫ ((ι ≫ f).fiberι s).stalkMap z :=
     Scheme.Hom.stalkMap_comp _ _ _
@@ -185,10 +185,10 @@ theorem ker_stalkMap_fiberι_comp {X S Y : Scheme.{u}} (f : X ⟶ S) (ι : Y ⟶
   have hgstalk : (ι ≫ f).stalkMap ((ι ≫ f).fiberι s z)
       = f.stalkMap (ι ((ι ≫ f).fiberι s z)) ≫ ι.stalkMap ((ι ≫ f).fiberι s z) :=
     Scheme.Hom.stalkMap_comp _ _ _
-  have hfib : (ι ≫ f).stalkFibreIdeal ((ι ≫ f).fiberι s z)
+  have hfib : (AlgebraicGeometry.Scheme.Hom.stalkFibreIdeal (ι ≫ f) ((ι ≫ f).fiberι s z))
       = Ideal.map (ι.stalkMap ((ι ≫ f).fiberι s z)).hom
-        (f.stalkFibreIdeal (ι ((ι ≫ f).fiberι s z))) := by
-    rw [Scheme.Hom.stalkFibreIdeal, Scheme.Hom.stalkFibreIdeal, Ideal.map_map]
+        ((AlgebraicGeometry.Scheme.Hom.stalkFibreIdeal f (ι ((ι ≫ f).fiberι s z)))) := by
+    rw [AlgebraicGeometry.Scheme.Hom.stalkFibreIdeal, AlgebraicGeometry.Scheme.Hom.stalkFibreIdeal, Ideal.map_map]
     congr 1
     exact congrArg CommRingCat.Hom.hom hgstalk
   rw [hcomp]
@@ -197,7 +197,7 @@ theorem ker_stalkMap_fiberι_comp {X S Y : Scheme.{u}} (f : X ⟶ S) (ι : Y ⟶
       = Ideal.comap (ι.stalkMap ((ι ≫ f).fiberι s z)).hom
         (RingHom.ker (((ι ≫ f).fiberι s).stalkMap z).hom) := rfl
   refine h1.trans ?_
-  rw [(ι ≫ f).ker_stalkMap_fiberι s z, hfib,
+  rw [(AlgebraicGeometry.Scheme.Hom.ker_stalkMap_fiberι (ι ≫ f) s z), hfib,
     Ideal.comap_map_of_surjective _ hsurj, sup_comm]
   rfl
 
@@ -206,9 +206,9 @@ theorem ker_stalkMap_fiberι_comp {X S Y : Scheme.{u}} (f : X ⟶ S) (ι : Y ⟶
 theorem ker_stalkMap_fiberι_comp_subschemeι {X S : Scheme.{u}} (f : X ⟶ S)
     (I : X.IdealSheafData) (s : S) (z : (I.subschemeι ≫ f).fiber s) :
     RingHom.ker ((((I.subschemeι ≫ f).fiberι s) ≫ I.subschemeι).stalkMap z).hom
-      = I.stalkIdeal (I.subschemeι ((I.subschemeι ≫ f).fiberι s z))
-        ⊔ f.stalkFibreIdeal (I.subschemeι ((I.subschemeι ≫ f).fiberι s z)) := by
-  rw [ker_stalkMap_fiberι_comp f I.subschemeι s z, I.ker_stalkMap_subschemeι]
+      = (AlgebraicGeometry.Scheme.IdealSheafData.stalkIdeal I (I.subschemeι ((I.subschemeι ≫ f).fiberι s z)))
+        ⊔ (AlgebraicGeometry.Scheme.Hom.stalkFibreIdeal f (I.subschemeι ((I.subschemeι ≫ f).fiberι s z))) := by
+  rw [ker_stalkMap_fiberι_comp f I.subschemeι s z, (AlgebraicGeometry.Scheme.IdealSheafData.ker_stalkMap_subschemeι I)]
 
 /-! ### The radical hypothesis -/
 
@@ -218,8 +218,8 @@ component of the fibre over `s` of `V(I) ⟶ S`, then at the image `x` of `z` in
 theorem radical_stalkIdeal_sup_stalkFibreIdeal {X S : Scheme.{u}} (f : X ⟶ S)
     (I : X.IdealSheafData) (s : S) (z : (I.subschemeι ≫ f).fiber s)
     (hz : z ∈ genericPoints ((I.subschemeι ≫ f).fiber s)) :
-    (I.stalkIdeal (I.subschemeι ((I.subschemeι ≫ f).fiberι s z))
-        ⊔ f.stalkFibreIdeal (I.subschemeι ((I.subschemeι ≫ f).fiberι s z))).radical
+    ((AlgebraicGeometry.Scheme.IdealSheafData.stalkIdeal I (I.subschemeι ((I.subschemeι ≫ f).fiberι s z)))
+        ⊔ (AlgebraicGeometry.Scheme.Hom.stalkFibreIdeal f (I.subschemeι ((I.subschemeι ≫ f).fiberι s z)))).radical
       = maximalIdeal (X.presheaf.stalk (I.subschemeι ((I.subschemeι ≫ f).fiberι s z))) := by
   rw [← ker_stalkMap_fiberι_comp_subschemeι f I s z]
   exact radical_ker_eq_maximalIdeal hz
@@ -231,13 +231,13 @@ theorem radical_sup_stalkFibreIdeal_of_stalkIdeal_le {X S : Scheme.{u}} (f : X �
     (I : X.IdealSheafData) (s : S) (z : (I.subschemeι ≫ f).fiber s)
     (hz : z ∈ genericPoints ((I.subschemeι ≫ f).fiber s))
     (q : Ideal (X.presheaf.stalk (I.subschemeι ((I.subschemeι ≫ f).fiberι s z))))
-    (hIq : I.stalkIdeal (I.subschemeι ((I.subschemeι ≫ f).fiberι s z)) ≤ q)
+    (hIq : (AlgebraicGeometry.Scheme.IdealSheafData.stalkIdeal I (I.subschemeι ((I.subschemeι ≫ f).fiberι s z))) ≤ q)
     (hqm : q ≤ maximalIdeal (X.presheaf.stalk (I.subschemeι ((I.subschemeι ≫ f).fiberι s z)))) :
-    (q ⊔ f.stalkFibreIdeal (I.subschemeι ((I.subschemeι ≫ f).fiberι s z))).radical
+    (q ⊔ (AlgebraicGeometry.Scheme.Hom.stalkFibreIdeal f (I.subschemeι ((I.subschemeι ≫ f).fiberι s z)))).radical
       = maximalIdeal (X.presheaf.stalk (I.subschemeι ((I.subschemeι ≫ f).fiberι s z))) := by
   refine le_antisymm ?_ ?_
   · refine (Ideal.radical_mono
-      (sup_le hqm (f.stalkFibreIdeal_le_maximalIdeal _))).trans (le_of_eq ?_)
+      (sup_le hqm ((AlgebraicGeometry.Scheme.Hom.stalkFibreIdeal_le_maximalIdeal f _)))).trans (le_of_eq ?_)
     exact Ideal.IsPrime.radical (maximalIdeal.isMaximal _).isPrime
   · rw [← radical_stalkIdeal_sup_stalkFibreIdeal f I s z hz]
     exact Ideal.radical_mono (sup_le_sup_right hIq _)
@@ -247,8 +247,8 @@ theorem radical_sup_stalkFibreIdeal_of_stalkIdeal_le {X S : Scheme.{u}} (f : X �
 /-- At a point of the subscheme cut out by `I`, the stalk `I_x` is a proper ideal, hence contained
 in the maximal ideal. -/
 theorem stalkIdeal_le_maximalIdeal {X : Scheme.{u}} (I : X.IdealSheafData) (z : I.subscheme) :
-    I.stalkIdeal (I.subschemeι z) ≤ maximalIdeal (X.presheaf.stalk (I.subschemeι z)) := by
-  refine (I.stalkIdeal_le_ker_stalkMap_subschemeι z).trans ?_
+    (AlgebraicGeometry.Scheme.IdealSheafData.stalkIdeal I (I.subschemeι z)) ≤ maximalIdeal (X.presheaf.stalk (I.subschemeι z)) := by
+  refine ((AlgebraicGeometry.Scheme.IdealSheafData.stalkIdeal_le_ker_stalkMap_subschemeι I z)).trans ?_
   rw [← IsLocalRing.maximalIdeal_comap (I.subschemeι.stalkMap z).hom]
   exact Ideal.comap_mono bot_le
 
@@ -258,14 +258,14 @@ theorem stalkIdeal_le_maximalIdeal {X : Scheme.{u}} (I : X.IdealSheafData) (z : 
 germ at `y`, which lies in `I_y`, a proper ideal of the local ring `𝒪_{X,y}`. -/
 theorem stalkIdeal_le_comap_maximalIdeal {X : Scheme.{u}} (I : X.IdealSheafData) {x y : X}
     (h : y ⤳ x) (hy : y ∈ I.support) :
-    I.stalkIdeal x
+    (AlgebraicGeometry.Scheme.IdealSheafData.stalkIdeal I x)
       ≤ (maximalIdeal (X.presheaf.stalk y)).comap (X.presheaf.stalkSpecializes h).hom := by
   obtain ⟨z, rfl⟩ := (I.range_subschemeι ▸ hy : y ∈ Set.range I.subschemeι)
   refine iSup_le fun U ↦ Ideal.map_le_iff_le_comap.2 fun a ha ↦ ?_
   rw [Ideal.mem_comap, Ideal.mem_comap,
     Stacks.ModuleStalkSpecialization.ringGerm_stalkSpecializes_apply U.property h a]
-  exact stalkIdeal_le_maximalIdeal I z (I.germ_mem_stalkIdeal U.val
-      (h.mem_open U.val.val.is_open' U.property) ha)
+  exact stalkIdeal_le_maximalIdeal I z ((AlgebraicGeometry.Scheme.IdealSheafData.germ_mem_stalkIdeal I U.val
+      (h.mem_open U.val.val.is_open' U.property) ha))
 
 /-- **The radical hypothesis at the canonical prime of a generic point of `V(I)`.** For `y` in the
 support of `I` generalizing the image `x` of `z`, the prime of `𝒪_{X,x}` obtained by contracting
@@ -279,7 +279,7 @@ theorem radical_under_sup_stalkFibreIdeal {X S : Scheme.{u}} (f : X ⟶ S)
         (X.presheaf.stalk y) := (X.presheaf.stalkSpecializes h).hom.toAlgebra
     (((maximalIdeal (X.presheaf.stalk y)).under
           (X.presheaf.stalk (I.subschemeι ((I.subschemeι ≫ f).fiberι s z))))
-        ⊔ f.stalkFibreIdeal (I.subschemeι ((I.subschemeι ≫ f).fiberι s z))).radical
+        ⊔ (AlgebraicGeometry.Scheme.Hom.stalkFibreIdeal f (I.subschemeι ((I.subschemeι ≫ f).fiberι s z)))).radical
       = maximalIdeal (X.presheaf.stalk (I.subschemeι ((I.subschemeι ≫ f).fiberι s z))) := by
   let : Algebra (X.presheaf.stalk (I.subschemeι ((I.subschemeι ≫ f).fiberι s z)))
       (X.presheaf.stalk y) := (X.presheaf.stalkSpecializes h).hom.toAlgebra
@@ -373,13 +373,13 @@ ideal of `A` under `baseStalkHom` is `AlgebraicGeometry.Scheme.Hom.stalkFibreIde
 generated by the image of the maximal ideal of `𝒪_{Spec A, f x}`. -/
 theorem map_maximalIdeal_baseStalkHom (f : X ⟶ Spec (.of A)) (x : X)
     (hx : f x = closedPoint A) :
-    Ideal.map (baseStalkHom f x hx).hom (maximalIdeal A) = f.stalkFibreIdeal x := by
+    Ideal.map (baseStalkHom f x hx).hom (maximalIdeal A) = (AlgebraicGeometry.Scheme.Hom.stalkFibreIdeal f x) := by
   let _ := isLocalHom_baseStalkIso f x hx
   have hm : Ideal.map (baseStalkIso f x hx).hom.hom (maximalIdeal A)
       = maximalIdeal ((Spec (.of A)).presheaf.stalk (f x)) := by
     rw [← IsLocalRing.maximalIdeal_comap (baseStalkIso f x hx).hom.hom]
     exact Ideal.map_comap_of_surjective _ (bijective_baseStalkIso f x hx).2 _
-  rw [Scheme.Hom.stalkFibreIdeal, ← hm, Ideal.map_map]
+  rw [AlgebraicGeometry.Scheme.Hom.stalkFibreIdeal, ← hm, Ideal.map_map]
   rfl
 
 /-- **Essential finiteness of the local ring over the base ring.** For `f : X ⟶ Spec A` locally of

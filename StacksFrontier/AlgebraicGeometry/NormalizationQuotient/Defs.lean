@@ -170,7 +170,7 @@ public theorem normalizationModuleStalkMap_epi_iff_ringStalkMap_surjective (X : 
 /-- For a reduced ring the reduction is the ring itself, so the total ring of fractions of the
 reduction is the total ring of fractions. -/
 public noncomputable def reductionFractionRingAlgEquivSelf (A : Type u) [CommRing A]
-    [IsReduced A] :
+    [_root_.IsReduced A] :
     FractionRing (A ⧸ nilradical A) ≃ₐ[A] FractionRing A :=
   let hq : A ⧸ nilradical A ≃+* A :=
     (Ideal.quotEquivOfEq (nilradical_eq_bot_iff.2 inferInstance)).trans (RingEquiv.quotientBot A)
@@ -185,7 +185,7 @@ public noncomputable def reductionFractionRingAlgEquivSelf (A : Type u) [CommRin
 structure sheaf of the normalization is the integral closure of the local ring in its own total
 ring of fractions, the reduction being the local ring itself. -/
 public noncomputable def normalizationStalkAlgEquivIntegralClosureSelf (X : Scheme.{u})
-    [IsReduced X]
+    [AlgebraicGeometry.IsReduced X]
     (hX : ∀ U : X.Opens, IsCompact (U : Set X) → (irreducibleComponents U).Finite) (x : X) :
     letI : Algebra (X.presheaf.stalk x) (normalizationPushforwardStalk X hX x) :=
       normalizationPushforwardStalkAlgebra X hX x
@@ -193,7 +193,7 @@ public noncomputable def normalizationStalkAlgEquivIntegralClosureSelf (X : Sche
       integralClosure (X.presheaf.stalk x) (FractionRing (X.presheaf.stalk x)) :=
   letI : Algebra (X.presheaf.stalk x) (normalizationPushforwardStalk X hX x) :=
     normalizationPushforwardStalkAlgebra X hX x
-  letI : IsReduced (X.presheaf.stalk x) := AlgebraicGeometry.isReduced_stalk_of_isReduced X x
+  letI : _root_.IsReduced (X.presheaf.stalk x) := AlgebraicGeometry.isReduced_stalk_of_isReduced X x
   have hc := (reductionFractionRingAlgEquivSelf (X.presheaf.stalk x)).commutes
   letI : Algebra (X.presheaf.stalk x)
       (FractionRing (X.presheaf.stalk x ⧸ nilradical (X.presheaf.stalk x))) :=
@@ -204,11 +204,11 @@ public noncomputable def normalizationStalkAlgEquivIntegralClosureSelf (X : Sche
 
 /-- On a reduced scheme the stalk of the ring map to the normalization is injective: it is the
 inclusion of a local ring into its integral closure in its total ring of fractions. -/
-public theorem normalizationPushforwardStalk_map_injective (X : Scheme.{u}) [IsReduced X]
+public theorem normalizationPushforwardStalk_map_injective (X : Scheme.{u}) [AlgebraicGeometry.IsReduced X]
     (hX : ∀ U : X.Opens, IsCompact (U : Set X) → (irreducibleComponents U).Finite) (x : X) :
     Function.Injective (ConcreteCategory.hom
       ((TopCat.Presheaf.stalkFunctor CommRingCat x).map (Scheme.normalization X hX).c)) := by
-  let : IsReduced (X.presheaf.stalk x) := AlgebraicGeometry.isReduced_stalk_of_isReduced X x
+  let : _root_.IsReduced (X.presheaf.stalk x) := AlgebraicGeometry.isReduced_stalk_of_isReduced X x
   let : Algebra (X.presheaf.stalk x) (normalizationPushforwardStalk X hX x) :=
     normalizationPushforwardStalkAlgebra X hX x
   let A := X.presheaf.stalk x

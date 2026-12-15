@@ -88,13 +88,14 @@ fields makes restriction of derivations well-defined.
 
 @[expose] public section
 
+namespace Stacks
 namespace Deformation
 
 /-! ### Noetherian complete local algebras with fixed residue field -/
 
 section
-open CategoryTheory
-open IsLocalRing
+open _root_.CategoryTheory
+open _root_.IsLocalRing
 universe u v w
 
 /-- A Noetherian complete local `Λ`-algebra together with a specified `Λ`-algebra
@@ -212,7 +213,7 @@ end
 /-! ### Finiteness of derivations from a Noetherian local algebra -/
 
 section
-open IsLocalRing
+open _root_.IsLocalRing
 
 universe u v w
 
@@ -317,8 +318,8 @@ end
 /-! ### Surjectivity from cotangent spaces -/
 
 section
-open CategoryTheory
-open IsLocalRing
+open _root_.CategoryTheory
+open _root_.IsLocalRing
 universe u v w
 
 open CompleteLocalAlgCat
@@ -560,7 +561,7 @@ end
 /-! ### Surjectivity detected by derivations -/
 
 section
-open CategoryTheory IsLocalRing
+open _root_.CategoryTheory _root_.IsLocalRing
 universe u v w
 
 open CompleteLocalAlgCat
@@ -849,3 +850,4 @@ public theorem surjective_of_residueDerivation_comap_injective
 end
 
 end Deformation
+end Stacks

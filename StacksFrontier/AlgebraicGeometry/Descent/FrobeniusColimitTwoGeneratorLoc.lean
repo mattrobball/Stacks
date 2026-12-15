@@ -36,14 +36,16 @@ of the Zariski glueing in the essential surjectivity half of [Stacks, Tag 0EXD] 
 * [Stacks Project, Example 0EVH](https://stacks.math.columbia.edu/tag/0EVH)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 open Stacks.Frobenius Stacks.AlmostBlowUp Stacks.ProjectiveCohomology
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] MvPolynomial.gradedAlgebra
 
@@ -86,7 +88,7 @@ noncomputable def twoGeneratorFrobeniusColimitLoc :
     (exceptionalToCenter A f₁ f₂)
     (exceptionalToModification B (algebraMap A B f₁) (algebraMap A B f₂))
     (exceptionalToCenter B (algebraMap A B f₁) (algebraMap A B f₂))
-    (modificationCoeffProjMap A B f₁ f₂) (Spec.map (CommRingCat.ofHom (centerCoeffHom A B f₁ f₂)))
+    (modificationCoeffProjMap A B f₁ f₂) (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (centerCoeffHom A B f₁ f₂)))
     (projModelMap 1 (centerCoeffHom A B f₁ f₂))
     (isInCharacteristic_twoGeneratorModification A f₁ f₂ p hpA)
     (isInCharacteristic_twoGeneratorCenter A f₁ f₂ p hpA)
@@ -100,11 +102,11 @@ noncomputable def twoGeneratorFrobeniusColimitLoc :
 /-- **The comparison functor of [Stacks, Tag 0EXD] commutes with restriction along `A → B`**:
 `Loc (G M) ≅ G_B (ι^* M)`. -/
 noncomputable def twoGeneratorFrobeniusColimitLocIso
-    (M : frobeniusColimitVectorBundles (Spec (.of A)) p (isInCharacteristic_spec A p hpA)) :
+    (M : frobeniusColimitVectorBundles (AlgebraicGeometry.Spec (.of A)) p (isInCharacteristic_spec A p hpA)) :
     (twoGeneratorFrobeniusColimitLoc A f₁ f₂ p hpA B hpB).obj
         ((twoGeneratorFrobeniusColimitComparison A f₁ f₂ p hpA).obj M) ≅
       (twoGeneratorFrobeniusColimitComparison B (algebraMap A B f₁) (algebraMap A B f₂) p hpB).obj
-        ((frobeniusColimitVectorBundlesPullback p (Spec.map (CommRingCat.ofHom (algebraMap A B)))
+        ((frobeniusColimitVectorBundlesPullback p (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap A B)))
           (isInCharacteristic_spec B p hpB) (isInCharacteristic_spec A p hpA)).obj M) :=
   letI := (twoGeneratorSquare A f₁ f₂).modificationGraded
   letI := (twoGeneratorSquare B (algebraMap A B f₁) (algebraMap A B f₂)).modificationGraded
@@ -114,8 +116,8 @@ noncomputable def twoGeneratorFrobeniusColimitLocIso
     (centerToBase B (algebraMap A B f₁) (algebraMap A B f₂))
     (exceptionalToModification B (algebraMap A B f₁) (algebraMap A B f₂))
     (exceptionalToCenter B (algebraMap A B f₁) (algebraMap A B f₂))
-    (Spec.map (CommRingCat.ofHom (algebraMap A B)))
-    (modificationCoeffProjMap A B f₁ f₂) (Spec.map (CommRingCat.ofHom (centerCoeffHom A B f₁ f₂)))
+    (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap A B)))
+    (modificationCoeffProjMap A B f₁ f₂) (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (centerCoeffHom A B f₁ f₂)))
     (projModelMap 1 (centerCoeffHom A B f₁ f₂))
     (isInCharacteristic_spec A p hpA)
     (isInCharacteristic_twoGeneratorModification A f₁ f₂ p hpA)
@@ -180,7 +182,7 @@ noncomputable def twoGeneratorFrobeniusColimitLocOfHom :
 /-- **The comparison functor of [Stacks, Tag 0EXD] commutes with restriction along an `A`-algebra
 map `φ : B →ₐ[A] B'`.** -/
 noncomputable def twoGeneratorFrobeniusColimitLocOfHomIso
-    (M : frobeniusColimitVectorBundles (Spec (.of B)) p (isInCharacteristic_spec B p hpB)) :
+    (M : frobeniusColimitVectorBundles (AlgebraicGeometry.Spec (.of B)) p (isInCharacteristic_spec B p hpB)) :
     (twoGeneratorFrobeniusColimitLocOfHom A f₁ f₂ p hpB hpB' φ).obj
         ((twoGeneratorFrobeniusColimitComparison B (algebraMap A B f₁) (algebraMap A B f₂)
           p hpB).obj M) ≅
@@ -219,3 +221,4 @@ end OfHom
 end AlgebraicGeometry
 
 end
+end Stacks

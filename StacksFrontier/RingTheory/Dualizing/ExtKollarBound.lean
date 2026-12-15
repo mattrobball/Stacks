@@ -99,9 +99,10 @@ The short exact sequence is built with `ModuleCat.shortComplexOfCompEqZero` and
 * [Stacks Project, Lemma 0A7U](https://stacks.math.columbia.edu/tag/0A7U)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 open scoped Pointwise
 
@@ -301,3 +302,4 @@ theorem length_quotient_range_le_length_quotient_range_objExtPrecomp
 end Dualizing
 
 end
+end Stacks

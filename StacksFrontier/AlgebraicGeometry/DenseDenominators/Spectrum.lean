@@ -170,7 +170,7 @@ instance isIntegralHom_subSpecToBase (hQ : IsQcoh P) : IsIntegralHom (subSpecToB
 
 /-- If `Y` is reduced, `Ω` is dense and `φ` is a `Γ(Y, Ω)`-linear form on `S` with `φ 1 = 1`, the
 structure morphism of the relative spectrum of the algebra of denominators is surjective. -/
-theorem surjective_subSpecToBase [IsReduced Y] (hΩ : Dense (Ω : Set Y))
+theorem surjective_subSpecToBase [AlgebraicGeometry.IsReduced Y] (hΩ : Dense (Ω : Set Y))
     (φ : S →ₗ[Γ(Y, Ω)] Γ(Y, Ω)) (hφ : φ 1 = 1) (hQ : IsQcoh P) :
     Surjective (subSpecToBase P hQ) := by
   refine (IsZariskiLocalAtTarget.iff_of_openCover (P := @Surjective)
@@ -234,7 +234,7 @@ lemma inclS_comp_algebraMap {U : Y.Opens} (hUΩ : U ≤ Ω) :
 surjective integral morphism `a : A ⟶ Y` such that every point of `A` lying over a point of `Ω`
 has an affine open neighbourhood in `A` carrying a morphism to the spectrum of `S`, compatibly
 over `Y`. -/
-theorem exists_integralHom_surjective_specSection [IsReduced Y] (hΩd : Dense (Ω : Set Y))
+theorem exists_integralHom_surjective_specSection [AlgebraicGeometry.IsReduced Y] (hΩd : Dense (Ω : Set Y))
     (φ : S →ₗ[Γ(Y, Ω)] Γ(Y, Ω)) (hφ : φ 1 = 1) (hQ : IsQcoh P) (hΩ : IsAffineOpen Ω) :
     ∃ (A : Scheme.{u}) (a : A ⟶ Y), IsIntegralHom a ∧ Surjective a ∧
       ∀ α : A, a.base α ∈ Ω → ∃ V : A.Opens, IsAffineOpen V ∧ α ∈ V ∧

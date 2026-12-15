@@ -43,24 +43,24 @@ universe u
 
 namespace AlgebraicGeometry.Space
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : Stacks.AlgebraicGeometry.BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
 
-local notation "𝒯" => BigFppfOver.toScheme B S hS
+local notation "𝒯" => Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS
 
 /-- Pullbacks of presheaves on the big fppf site over `S` (instance search times out without this
 shortcut). -/
-local instance hasPullbacks_presheaf_RepresentableAmpleFibreNeighbourhood :
-    HasPullbacks ((BigFppfOver B S hS)ᵒᵖ ⥤ Type u) := inferInstance
+local instance _root_.Stacks.AlgebraicGeometry.Space.hasPullbacks_presheaf_RepresentableAmpleFibreNeighbourhood :
+    HasPullbacks ((Stacks.AlgebraicGeometry.BigFppfOver B S hS)ᵒᵖ ⥤ Type u) := inferInstance
 
-local instance (priority := high) hasPullback_presheaf_RepresentableAmpleFibreNeighbourhood
-    {X Y Z : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (f : X ⟶ Z) (g : Y ⟶ Z) :
+local instance (priority := high) _root_.Stacks.AlgebraicGeometry.Space.hasPullback_presheaf_RepresentableAmpleFibreNeighbourhood
+    {X Y Z : (Stacks.AlgebraicGeometry.BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (f : X ⟶ Z) (g : Y ⟶ Z) :
     HasLimit (cospan f g) :=
   HasLimitsOfShape.has_limit _
 
 /-- A cartesian square over `yoneda.map κ` with source `h_U` descends along `e : h_Z ≅ X` and
 `f₀ : Z ⟶ T` to a cartesian square of the underlying site objects. -/
-private theorem exists_isPullback_of_isPullback_yoneda {Z T K U : BigFppfOver B S hS}
-    {X : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} {f : X ⟶ yoneda.obj T} (e : yoneda.obj Z ≅ X)
+private theorem _root_.Stacks.AlgebraicGeometry.Space.exists_isPullback_of_isPullback_yoneda {Z T K U : Stacks.AlgebraicGeometry.BigFppfOver B S hS}
+    {X : (Stacks.AlgebraicGeometry.BigFppfOver B S hS)ᵒᵖ ⥤ Type u} {f : X ⟶ yoneda.obj T} (e : yoneda.obj Z ≅ X)
     (f₀ : Z ⟶ T) (hf₀ : yoneda.map f₀ = e.hom ≫ f) {j : yoneda.obj U ⟶ X} {q : U ⟶ K}
     {κ : K ⟶ T} (hsq : IsPullback j (yoneda.map q) f (yoneda.map κ)) :
     ∃ u : U ⟶ Z, yoneda.map u ≫ e.hom = j ∧ IsPullback u q f₀ κ := by
@@ -79,24 +79,24 @@ private theorem exists_isPullback_of_isPullback_yoneda {Z T K U : BigFppfOver B 
 scheme model.**  Let `f' : X' ⟶ h_T` be presented on a scheme `Z` by `e : h_Z ≅ X'` and
 `f₀ : Z ⟶ T`.  If the reading `L₀` of `L'` on `Z` is ample relative to `f₀ ∣_ V`, then the
 pullback of `L'` is ample on every base change of `f'` along `openSub T V ⟶ T`. -/
-theorem isRelativelyAmple_of_isRelativelyAmple_morphismRestrict {T Z : BigFppfOver B S hS}
-    {X' : AlgebraicSpaces B S hS} (f' : X' ⟶ representedAlgebraicSpace B S hS T)
-    (L' : Modules.{u, u} B S hS X'.obj X'.property)
-    (hL' : Stacks.SheafOfModules.IsInvertible (structurePresheaf B S hS X'.obj)
+theorem _root_.Stacks.AlgebraicGeometry.Space.isRelativelyAmple_of_isRelativelyAmple_morphismRestrict {T Z : Stacks.AlgebraicGeometry.BigFppfOver B S hS}
+    {X' : Stacks.AlgebraicGeometry.AlgebraicSpaces B S hS} (f' : X' ⟶ Stacks.AlgebraicGeometry.Space.representedAlgebraicSpace B S hS T)
+    (L' : Stacks.AlgebraicGeometry.Space.Modules.{u, u} B S hS X'.obj X'.property)
+    (hL' : Stacks.SheafOfModules.IsInvertible (Stacks.AlgebraicGeometry.Space.structurePresheaf B S hS X'.obj)
       ((Stacks.SheafOfModules.Tensor.ringSheaf
-          (smallEtaleRingedSite B S hS X'.obj X'.property).O)).property
+          (Stacks.AlgebraicGeometry.Space.smallEtaleRingedSite B S hS X'.obj X'.property).O)).property
         L')
     (e : yoneda.obj Z ≅ X'.obj) (f₀ : Z ⟶ T) (hf₀ : yoneda.map f₀ = e.hom ≫ f'.hom)
     (V : ((𝒯).obj T).Opens)
-    [Stacks.Ample.IsInvertibleModule _ (baseChangeModule B S hS L' Z e.hom)]
+    [Stacks.Ample.IsInvertibleModule _ (Stacks.AlgebraicGeometry.Space.baseChangeModule B S hS L' Z e.hom)]
     (hamp : Stacks.RelativeAmple.IsRelativelyAmple ((𝒯).map f₀ ∣_ V)
       (pullbackModule ((𝒯).map f₀ ⁻¹ᵁ V).ι
-        (baseChangeModule B S hS L' Z e.hom)))
-    ⦃X₁ : AlgebraicSpaces B S hS⦄ (p₁ : X₁ ⟶ X')
-    (f₁ : X₁ ⟶ representedAlgebraicSpace B S hS (openSub T V))
-    (hsq₁ : IsPullback p₁ f₁ f' (ObjectProperty.homMk (yoneda.map (openSubHom T V)))) :
-    IsRelativelyAmple B S hS f₁ ((modulePullback B S hS p₁).obj L') := by
-  have hsq₁' := AlgebraicSpaces.isPullback_hom B S hS hsq₁
+        (Stacks.AlgebraicGeometry.Space.baseChangeModule B S hS L' Z e.hom)))
+    ⦃X₁ : Stacks.AlgebraicGeometry.AlgebraicSpaces B S hS⦄ (p₁ : X₁ ⟶ X')
+    (f₁ : X₁ ⟶ Stacks.AlgebraicGeometry.Space.representedAlgebraicSpace B S hS (Stacks.AlgebraicGeometry.Space.openSub T V))
+    (hsq₁ : IsPullback p₁ f₁ f' (ObjectProperty.homMk (yoneda.map (Stacks.AlgebraicGeometry.Space.openSubHom T V)))) :
+    Stacks.AlgebraicGeometry.Space.IsRelativelyAmple B S hS f₁ ((Stacks.AlgebraicGeometry.Space.modulePullback B S hS p₁).obj L') := by
+  have hsq₁' := Stacks.AlgebraicGeometry.AlgebraicSpaces.isPullback_hom B S hS hsq₁
   have hf' : f'.hom = e.inv ≫ yoneda.map f₀ := by rw [hf₀, Iso.inv_hom_id_assoc]
   have hrep : yoneda.relativelyRepresentable f'.hom := by
     rw [hf']
@@ -106,12 +106,12 @@ theorem isRelativelyAmple_of_isRelativelyAmple_morphismRestrict {T Z : BigFppfOv
     hsq₁' hrep, fun T₂ U₂ g₂ p₂ q₂ htest => ?_⟩
   have hout := htest.paste_horiz hsq₁'
   -- the morphisms of the site underlying the outer square
-  let s' : T₂ ⟶ openSub T V := Yoneda.fullyFaithful.preimage g₂
+  let s' : T₂ ⟶ Stacks.AlgebraicGeometry.Space.openSub T V := Yoneda.fullyFaithful.preimage g₂
   have hs' : yoneda.map s' = g₂ := Yoneda.fullyFaithful.map_preimage g₂
-  obtain ⟨r, hpe, hsite⟩ := exists_isPullback_of_isPullback_yoneda e f₀ hf₀
-    (κ := s' ≫ openSubHom T V) (by simpa [hs'] using hout)
+  obtain ⟨r, hpe, hsite⟩ := Stacks.AlgebraicGeometry.Space.exists_isPullback_of_isPullback_yoneda e f₀ hf₀
+    (κ := s' ≫ Stacks.AlgebraicGeometry.Space.openSubHom T V) (by simpa [hs'] using hout)
   have hsch := hsite.map 𝒯
-  rw [Functor.map_comp, toScheme_map_openSubHom] at hsch
+  rw [Functor.map_comp, Stacks.AlgebraicGeometry.Space.toScheme_map_openSubHom] at hsch
   -- the square through the restriction of `f₀` to `V`
   have hright := (isPullback_morphismRestrict ((𝒯).map f₀) V).flip
   let r' := hright.lift ((𝒯).map r) ((𝒯).map q₂ ≫ (𝒯).map s') (by
@@ -121,16 +121,16 @@ theorem isRelativelyAmple_of_isRelativelyAmple_morphismRestrict {T Z : BigFppfOv
     IsPullback.of_right (by rw [hr'₁]; exact hsch) (hright.lift_snd _ _ _) hright
   have hamp₂ := Stacks.AmpleBridge.isRelativelyAmple_pullbackModule_of_isPullback hleft _ hamp
   -- identifying the module
-  obtain ⟨eb⟩ := nonempty_baseChangeModule_baseChange_of_isInvertible L' hL' Z U₂ e.hom r
+  obtain ⟨eb⟩ := Stacks.AlgebraicGeometry.Space.nonempty_baseChangeModule_baseChange_of_isInvertible L' hL' Z U₂ e.hom r
   rw [hpe] at eb
   let E : pullbackModule r' (pullbackModule ((𝒯).map f₀ ⁻¹ᵁ V).ι
-      (baseChangeModule B S hS L' Z e.hom)) ≅
-      baseChangeModule B S hS ((modulePullback B S hS p₁).obj L') U₂ p₂ :=
+      (Stacks.AlgebraicGeometry.Space.baseChangeModule B S hS L' Z e.hom)) ≅
+      Stacks.AlgebraicGeometry.Space.baseChangeModule B S hS ((Stacks.AlgebraicGeometry.Space.modulePullback B S hS p₁).obj L') U₂ p₂ :=
     (Stacks.RelativeAmpleBaseChange.pullbackModuleCompIso _ _ _).symm ≪≫
       Stacks.RelativeAmpleBaseChange.pullbackModuleCongr hr'₁ _ ≪≫ eb.symm ≪≫
-      baseChangeModuleCompIso B S hS p₁ L' U₂ p₂
+      Stacks.AlgebraicGeometry.Space.baseChangeModuleCompIso B S hS p₁ L' U₂ p₂
   have : Stacks.Ample.IsInvertibleModule ((𝒯).obj U₂)
-      (baseChangeModule B S hS ((modulePullback B S hS p₁).obj L') U₂ p₂) :=
+      (Stacks.AlgebraicGeometry.Space.baseChangeModule B S hS ((Stacks.AlgebraicGeometry.Space.modulePullback B S hS p₁).obj L') U₂ p₂) :=
     Stacks.SheafOfModules.Invertible.isInvertible_of_iso _ _ E
   exact ⟨inferInstance, (Stacks.RelativeVeryAmple.isRelativelyAmple_congr _ _ _ E).mp hamp₂⟩
 
@@ -140,16 +140,16 @@ theorem isRelativelyAmple_of_isRelativelyAmple_morphismRestrict {T Z : BigFppfOv
 `h_U = X' ×_T K` over a morphism `K ⟶ T` identified with `Spec κ(t) ⟶ T`.  If the reading of `L'`
 on `U` is ample, then there is an open neighbourhood `V` of `t` such that the pullback of `L'` is
 ample on every base change of `f'` along `openSub T V ⟶ T`. -/
-theorem exists_mem_isRelativelyAmple_of_isRepresentable {T : BigFppfOver B S hS}
+theorem _root_.Stacks.AlgebraicGeometry.Space.exists_mem_isRelativelyAmple_of_isRepresentable {T : Stacks.AlgebraicGeometry.BigFppfOver B S hS}
     [_root_.AlgebraicGeometry.IsNoetherian ((𝒯).obj T)]
-    {X' : AlgebraicSpaces B S hS} (f' : X' ⟶ representedAlgebraicSpace B S hS T)
-    (hf' : IsProper B S hS f'.hom) [X'.obj.IsRepresentable]
-    (L' : Modules.{u, u} B S hS X'.obj X'.property)
-    (hL' : Stacks.SheafOfModules.IsInvertible (structurePresheaf B S hS X'.obj)
+    {X' : Stacks.AlgebraicGeometry.AlgebraicSpaces B S hS} (f' : X' ⟶ Stacks.AlgebraicGeometry.Space.representedAlgebraicSpace B S hS T)
+    (hf' : Stacks.AlgebraicGeometry.Space.IsProper B S hS f'.hom) [X'.obj.IsRepresentable]
+    (L' : Stacks.AlgebraicGeometry.Space.Modules.{u, u} B S hS X'.obj X'.property)
+    (hL' : Stacks.SheafOfModules.IsInvertible (Stacks.AlgebraicGeometry.Space.structurePresheaf B S hS X'.obj)
       ((Stacks.SheafOfModules.Tensor.ringSheaf
-          (smallEtaleRingedSite B S hS X'.obj X'.property).O)).property
+          (Stacks.AlgebraicGeometry.Space.smallEtaleRingedSite B S hS X'.obj X'.property).O)).property
         L')
-    {K U : BigFppfOver B S hS} (κ : K ⟶ T) (j : yoneda.obj U ⟶ X'.obj) (q : U ⟶ K)
+    {K U : Stacks.AlgebraicGeometry.BigFppfOver B S hS} (κ : K ⟶ T) (j : yoneda.obj U ⟶ X'.obj) (q : U ⟶ K)
     (hsq : IsPullback j (yoneda.map q) f'.hom (yoneda.map κ))
     (t : (𝒯).obj T)
     (eK : (𝒯).obj K ≅
@@ -157,21 +157,21 @@ theorem exists_mem_isRelativelyAmple_of_isRepresentable {T : BigFppfOver B S hS}
     (heK : eK.hom ≫ ((𝒯).obj T).fromSpecResidueField t =
       (𝒯).map κ)
     (hamp : ∃ hL : Stacks.Ample.IsInvertibleModule ((𝒯).obj U)
-        (baseChangeModule B S hS L' U j), @Stacks.Ample.IsAmple _ _ hL) :
+        (Stacks.AlgebraicGeometry.Space.baseChangeModule B S hS L' U j), @Stacks.Ample.IsAmple _ _ hL) :
     ∃ V : ((𝒯).obj T).Opens, t ∈ V ∧
-      ∀ ⦃X₁ : AlgebraicSpaces B S hS⦄ (p₁ : X₁ ⟶ X')
-        (f₁ : X₁ ⟶ representedAlgebraicSpace B S hS (openSub T V)),
-        IsPullback p₁ f₁ f' (ObjectProperty.homMk (yoneda.map (openSubHom T V))) →
-        IsRelativelyAmple B S hS f₁ ((modulePullback B S hS p₁).obj L') := by
+      ∀ ⦃X₁ : Stacks.AlgebraicGeometry.AlgebraicSpaces B S hS⦄ (p₁ : X₁ ⟶ X')
+        (f₁ : X₁ ⟶ Stacks.AlgebraicGeometry.Space.representedAlgebraicSpace B S hS (Stacks.AlgebraicGeometry.Space.openSub T V)),
+        IsPullback p₁ f₁ f' (ObjectProperty.homMk (yoneda.map (Stacks.AlgebraicGeometry.Space.openSubHom T V))) →
+        Stacks.AlgebraicGeometry.Space.IsRelativelyAmple B S hS f₁ ((Stacks.AlgebraicGeometry.Space.modulePullback B S hS p₁).obj L') := by
   let Z := X'.obj.reprX
   let e : yoneda.obj Z ≅ X'.obj := X'.obj.reprW
   let f₀ : Z ⟶ T := Yoneda.fullyFaithful.preimage (e.hom ≫ f'.hom)
   have hf₀ : yoneda.map f₀ = e.hom ≫ f'.hom := Yoneda.fullyFaithful.map_preimage _
   -- `f₀` is proper
-  have hpr : IsProper B S hS (yoneda.map f₀) := by
+  have hpr : Stacks.AlgebraicGeometry.Space.IsProper B S hS (yoneda.map f₀) := by
     rw [hf₀]
-    exact isProper_of_isPullback B S hS (isAlgebraicSpace_yoneda B S hS Z) X'.property
-      (isAlgebraicSpace_yoneda B S hS T) (isAlgebraicSpace_yoneda B S hS T)
+    exact Stacks.AlgebraicGeometry.Space.isProper_of_isPullback B S hS (Stacks.AlgebraicGeometry.isAlgebraicSpace_yoneda B S hS Z) X'.property
+      (Stacks.AlgebraicGeometry.isAlgebraicSpace_yoneda B S hS T) (Stacks.AlgebraicGeometry.isAlgebraicSpace_yoneda B S hS T)
       (IsPullback.of_horiz_isIso ⟨by rw [Category.comp_id]⟩ : IsPullback e.hom (e.hom ≫ f'.hom)
         f'.hom (𝟙 _)) hf'
   have : _root_.AlgebraicGeometry.IsProper ((𝒯).map f₀) := by
@@ -183,11 +183,11 @@ theorem exists_mem_isRelativelyAmple_of_isRepresentable {T : BigFppfOver B S hS}
     exact (MorphismProperty.relative_map_iff (F := yoneda)
       (P := MorphismProperty.inverseImage
         (@_root_.AlgebraicGeometry.IsProper.{u} : MorphismProperty Scheme.{u}) 𝒯)).mp
-      ((presheaf_isProper_iff B S hS (yoneda.map f₀) (isAlgebraicSpace_yoneda B S hS Z)
-        (isAlgebraicSpace_yoneda B S hS T) (Functor.relativelyRepresentable.map yoneda f₀)).mp hpr)
-  have := isInvertibleModule_baseChangeModule L' hL' Z e.hom
+      ((Stacks.AlgebraicGeometry.Space.presheaf_isProper_iff B S hS (yoneda.map f₀) (Stacks.AlgebraicGeometry.isAlgebraicSpace_yoneda B S hS Z)
+        (Stacks.AlgebraicGeometry.isAlgebraicSpace_yoneda B S hS T) (Functor.relativelyRepresentable.map yoneda f₀)).mp hpr)
+  have := Stacks.AlgebraicGeometry.Space.isInvertibleModule_baseChangeModule L' hL' Z e.hom
   -- the fibre, as a cartesian square of schemes
-  obtain ⟨u, hue, hsite⟩ := exists_isPullback_of_isPullback_yoneda e f₀ hf₀ hsq
+  obtain ⟨u, hue, hsite⟩ := Stacks.AlgebraicGeometry.Space.exists_isPullback_of_isPullback_yoneda e f₀ hf₀ hsq
   have hsch : IsPullback ((𝒯).map u) ((𝒯).map q ≫ eK.hom) ((𝒯).map f₀)
       (((𝒯).obj T).fromSpecResidueField t) :=
     (hsite.map 𝒯).of_iso (Iso.refl _) (Iso.refl _) eK (Iso.refl _) (by simp) (by simp)
@@ -196,26 +196,26 @@ theorem exists_mem_isRelativelyAmple_of_isRepresentable {T : BigFppfOver B S hS}
   have hE : E.hom ≫ ((𝒯).map f₀).fiberι t = (𝒯).map u := hsch.isoPullback_hom_fst
   -- the fibre is ample
   obtain ⟨hLU, hampU⟩ := hamp
-  obtain ⟨eb⟩ := nonempty_baseChangeModule_baseChange_of_isInvertible L' hL' Z U e.hom u
+  obtain ⟨eb⟩ := Stacks.AlgebraicGeometry.Space.nonempty_baseChangeModule_baseChange_of_isInvertible L' hL' Z U e.hom u
   rw [hue] at eb
   have h₁ : Stacks.Ample.IsAmple ((𝒯).obj U)
-      (pullbackModule (E.hom ≫ ((𝒯).map f₀).fiberι t) (baseChangeModule B S hS L' Z e.hom)) := by
+      (pullbackModule (E.hom ≫ ((𝒯).map f₀).fiberι t) (Stacks.AlgebraicGeometry.Space.baseChangeModule B S hS L' Z e.hom)) := by
     rw [hE]
     have := hLU
     exact (Stacks.RelativeVeryAmple.isAmple_congr _ _ eb).mp hampU
   have hfib : Stacks.Ample.IsAmple (((𝒯).map f₀).fiber t)
       (pullbackModule (((𝒯).map f₀).fiberι t)
-        (baseChangeModule B S hS L' Z e.hom)) := by
+        (Stacks.AlgebraicGeometry.Space.baseChangeModule B S hS L' Z e.hom)) := by
     have hinv : Stacks.Ample.IsInvertibleModule (((𝒯).map f₀).fiber t)
         (pullbackModule (((𝒯).map f₀).fiberι t)
-          (baseChangeModule B S hS L' Z e.hom)) := inferInstance
+          (Stacks.AlgebraicGeometry.Space.baseChangeModule B S hS L' Z e.hom)) := inferInstance
     exact @Stacks.AmpleThickeningAscent.isAmple_of_isAmple_pullback_of_isIso _ _ E.hom _ _ hinv
       ((Stacks.RelativeAmpleRestrictBase.isAmple_pullbackModule_comp_iff _ _ _).mpr h₁)
   obtain ⟨V, htV, hrel⟩ :=
     Stacks.AmpleFibreNeighbourhood.exists_mem_isRelativelyAmple_of_isAmple_fibre ((𝒯).map f₀) _ t
       hfib
   exact ⟨V, htV, fun X₁ p₁ f₁ h ↦
-    isRelativelyAmple_of_isRelativelyAmple_morphismRestrict f' L' hL' e f₀ hf₀ V hrel p₁ f₁ h⟩
+    Stacks.AlgebraicGeometry.Space.isRelativelyAmple_of_isRelativelyAmple_morphismRestrict f' L' hL' e f₀ hf₀ V hrel p₁ f₁ h⟩
 
 end AlgebraicGeometry.Space
 

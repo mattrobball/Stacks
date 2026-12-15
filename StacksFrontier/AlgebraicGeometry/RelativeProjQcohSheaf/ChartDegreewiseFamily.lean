@@ -231,7 +231,7 @@ by `Stacks.AlgebraicGeometry.RelativeProjQcohSheaf.Twisting.sectionHom_apply`.
 @[expose] public noncomputable section
 
 open CategoryTheory MonoidalCategory AlgebraicGeometry Opposite
-open AlgebraicGeometry.ProjectiveSpectrum.Proj (associatedModuleSheaf)
+open _root_.Stacks.AlgebraicGeometry.ProjectiveSpectrum.Proj (associatedModuleSheaf)
 open Stacks.AlgebraicGeometry.MorphismsIntoProj (pullbackTwist toProj)
 open Stacks.AlgebraicGeometry.PullbackTwistPower
   (powContractIso pullbackShiftedIso untwist_powContractIso)
@@ -241,7 +241,7 @@ open Stacks.GradedModule (shiftedGrading)
 open Stacks.AlgebraicGeometry.RelativeProjQcohSheaf.RelationSections
   (laurentInvLaw relation_of_untwist_eq rightLaw)
 open Stacks.Monoidal (untwist)
-open RingedSpaceModuleAdjunction (opensMap)
+open _root_.Stacks.RingedSpaceModuleAdjunction (opensMap)
 open Stacks.RingedSpace (structureRingSheaf pullbackFunctor)
 
 universe u
@@ -434,7 +434,7 @@ theorem intertwines_of_sections (α : pullbackTwist (A.grading (⊤ : S.Opens)) 
       (act (baseHom A (chartHom d φ)) (situationModule 𝔐) (d : ℤ) p.1 p.2 ≫
             untwist (laurentInvLaw L (p.1 + p.2))
               (degreewise 𝔐 d φ α (p.1 + p.2))).val.app
-          ((opensMap (baseHom A (chartHom d φ)).toLRSHom.toShHom).op.obj (op ⊤))
+          ((RingedSpaceModuleAdjunction.opensMap (baseHom A (chartHom d φ)).toLRSHom.toShHom).op.obj (op ⊤))
           (AffineTensorGeneral.pullbackTmul (baseHom A (chartHom d φ))
             (RelationSections.modulePiece (situationModule 𝔐) (d : ℤ) p.1)
             (RelationSections.algebraPiece (situationAlgebra A) (d : ℤ) p.2) s t) =
@@ -444,7 +444,7 @@ theorem intertwines_of_sections (α : pullbackTwist (A.grading (⊤ : S.Opens)) 
             untwist (laurentInvLaw L (p.1 + p.2))
               (rightLaw L (baseHom A (chartHom d φ)) (d : ℤ) ψ p
                 (contractHom 𝔐 d φ α p.1))).val.app
-          ((opensMap (baseHom A (chartHom d φ)).toLRSHom.toShHom).op.obj (op ⊤))
+          ((RingedSpaceModuleAdjunction.opensMap (baseHom A (chartHom d φ)).toLRSHom.toShHom).op.obj (op ⊤))
           (AffineTensorGeneral.pullbackTmul (baseHom A (chartHom d φ))
             (RelationSections.modulePiece (situationModule 𝔐) (d : ℤ) p.1)
             (RelationSections.algebraPiece (situationAlgebra A) (d : ℤ) p.2) s t)) :

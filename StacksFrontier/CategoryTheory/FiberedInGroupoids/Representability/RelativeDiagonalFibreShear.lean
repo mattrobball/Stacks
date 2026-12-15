@@ -76,9 +76,10 @@ defined on pairs; the comparison with `CategoryTheory.Limits.pullback` is made o
 transported along.
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory CategoryTheory.Limits Opposite
 
 namespace CategoryTheory.TwoFibreProductOver.RelativeDiagonalFibre
 
@@ -86,9 +87,9 @@ open CategoryTheory.TwoFibreProductOver.DiagonalFibre
 
 universe v₁ u₁ v₂ u₂ v₃ u₃ u₄
 
-attribute [local implicit_reducible] _root_.CategoryTheory.TwoFibreProductOver.fst
-  _root_.CategoryTheory.TwoFibreProductOver.snd
-  _root_.CategoryTheory.TwoFibreProductOver.diagonal
+attribute [local implicit_reducible] fst
+  snd
+  diagonal
 
 variable {𝒞 : Type u₁} [Category.{v₁} 𝒞] {X : Type u₃} [Category.{v₃} X]
   {𝒯 : Type u₂} [Category.{v₂} 𝒯] {𝒴 : Type u₄} [Category.{v₃} 𝒴]
@@ -110,30 +111,30 @@ namespace RelVertHom
 
 /-- The inverse of a section of `relVertHomPresheaf`, as a morphism of `X`: a vertical morphism
 of a category fibred in groupoids is invertible. -/
-noncomputable def invHom (hp : p.IsFiberedInGroupoids) {a : 𝒯} (m : RelVertHom p𝒯 Y a) :
+noncomputable def invHom (hp : (Functor.IsFiberedInGroupoids p)) {a : 𝒯} (m : RelVertHom p𝒯 Y a) :
     (Y₂' Y).obj a ⟶ (Y₁' Y).obj a :=
   @CategoryTheory.inv _ _ _ _ m.val.val (VertHom.isIso hp m.val)
 
 /-- A section of `relVertHomPresheaf` followed by its inverse is the identity. -/
-@[simp] lemma comp_invHom (hp : p.IsFiberedInGroupoids) {a : 𝒯} (m : RelVertHom p𝒯 Y a) :
+@[simp] lemma comp_invHom (hp : (Functor.IsFiberedInGroupoids p)) {a : 𝒯} (m : RelVertHom p𝒯 Y a) :
     m.val.val ≫ invHom hp m = 𝟙 _ := by
   have := VertHom.isIso hp m.val
   exact IsIso.hom_inv_id m.val.val
 
 /-- The inverse of a section of `relVertHomPresheaf` followed by the section is the identity. -/
-@[simp] lemma invHom_comp (hp : p.IsFiberedInGroupoids) {a : 𝒯} (m : RelVertHom p𝒯 Y a) :
+@[simp] lemma invHom_comp (hp : (Functor.IsFiberedInGroupoids p)) {a : 𝒯} (m : RelVertHom p𝒯 Y a) :
     invHom hp m ≫ m.val.val = 𝟙 _ := by
   have := VertHom.isIso hp m.val
   exact IsIso.inv_hom_id m.val.val
 
 /-- The inverse of a section of `relVertHomPresheaf` is again vertical. -/
-lemma isHomLift_invHom (hp : p.IsFiberedInGroupoids) {a : 𝒯} (m : RelVertHom p𝒯 Y a) :
+lemma isHomLift_invHom (hp : (Functor.IsFiberedInGroupoids p)) {a : 𝒯} (m : RelVertHom p𝒯 Y a) :
     p.IsHomLift (𝟙 (p𝒯.obj a)) (invHom hp m) := by
   have := VertHom.isIso hp m.val
   exact @IsHomLift.lift_id_inv _ _ _ _ p _ _ _ (asIso m.val.val) m.val.property
 
 /-- The image under `F` of the inverse of a section cancels the image of the section. -/
-lemma map_invHom_comp (hp : p.IsFiberedInGroupoids) {a : 𝒯} (m : RelVertHom p𝒯 Y a) :
+lemma map_invHom_comp (hp : (Functor.IsFiberedInGroupoids p)) {a : 𝒯} (m : RelVertHom p𝒯 Y a) :
     F.map (invHom hp m) ≫ F.map m.val.val = 𝟙 (F.obj ((Y₂' Y).obj a)) := by
   rw [← F.map_comp, invHom_comp, F.map_id]
 
@@ -143,7 +144,7 @@ end RelVertHom
 comparison isomorphism `α` of `Y`, the composite `m'⁻¹ ≫ m` is a vertical automorphism of `x₂`
 whose image under `F` is the identity, i.e. a section of the fibre of the relative diagonal at
 the diagonal point `(x₂, x₂, id)`. -/
-noncomputable def shear (hp : p.IsFiberedInGroupoids) (hF : F ⋙ q = p) {a : 𝒯}
+noncomputable def shear (hp : (Functor.IsFiberedInGroupoids p)) (hF : F ⋙ q = p) {a : 𝒯}
     (m m' : RelVertHom p𝒯 Y a) :
     RelVertHom p𝒯 (diagPoint Y hF) a :=
   ⟨⟨RelVertHom.invHom hp m' ≫ m.val.val,
@@ -157,12 +158,12 @@ noncomputable def shear (hp : p.IsFiberedInGroupoids) (hF : F ⋙ q = p) {a : �
       exact key⟩
 
 /-- The underlying morphism of the shear of `m` by `m'` is `m'⁻¹ ≫ m`. -/
-@[simp] lemma shear_coe (hp : p.IsFiberedInGroupoids) (hF : F ⋙ q = p) {a : 𝒯}
+@[simp] lemma shear_coe (hp : (Functor.IsFiberedInGroupoids p)) (hF : F ⋙ q = p) {a : 𝒯}
     (m m' : RelVertHom p𝒯 Y a) :
     (shear hp hF m m').val.val = RelVertHom.invHom hp m' ≫ m.val.val := rfl
 
 /-- The shear of `m` by `m'`, composed with `m'` on the left, is `m` again. -/
-lemma comp_shear (hp : p.IsFiberedInGroupoids) (hF : F ⋙ q = p) {a : 𝒯}
+lemma comp_shear (hp : (Functor.IsFiberedInGroupoids p)) (hF : F ⋙ q = p) {a : 𝒯}
     (m m' : RelVertHom p𝒯 Y a) :
     m'.val.val ≫ (shear hp hF m m').val.val = m.val.val := by
   rw [shear_coe, ← Category.assoc, RelVertHom.comp_invHom, Category.id_comp]
@@ -187,7 +188,7 @@ noncomputable def unshear (hF : F ⋙ q = p) {a : 𝒯} (b : RelVertHom p𝒯 (d
     (unshear hF b m').val.val = m'.val.val ≫ b.val.val := rfl
 
 /-- Shearing the unshear of `b` by `m'` returns `b`. -/
-lemma shear_unshear (hp : p.IsFiberedInGroupoids) (hF : F ⋙ q = p) {a : 𝒯}
+lemma shear_unshear (hp : (Functor.IsFiberedInGroupoids p)) (hF : F ⋙ q = p) {a : 𝒯}
     (b : RelVertHom p𝒯 (diagPoint Y hF) a)
     (m' : RelVertHom p𝒯 Y a) :
     shear hp hF (unshear hF b m') m' = b := by
@@ -198,14 +199,14 @@ lemma shear_unshear (hp : p.IsFiberedInGroupoids) (hF : F ⋙ q = p) {a : 𝒯}
   exact (cancel_epi m'.val.val).mp h
 
 /-- Unshearing the shear of `m` by `m'` returns `m`. -/
-lemma unshear_shear (hp : p.IsFiberedInGroupoids) (hF : F ⋙ q = p) {a : 𝒯}
+lemma unshear_shear (hp : (Functor.IsFiberedInGroupoids p)) (hF : F ⋙ q = p) {a : 𝒯}
     (m m' : RelVertHom p𝒯 Y a) :
     unshear hF (shear hp hF m m') m' = m :=
   RelVertHom.ext ((unshear_coe hF _ m').trans (comp_shear hp hF m m'))
 
 /-- **The shear is compatible with restriction.** Both sides are vertical fill-ins of the same
 square against `Y₂ h`, which is strongly cartesian because `p` is fibred in groupoids. -/
-lemma shear_restrict (hq : q.IsFiberedInGroupoids) (hp : p.IsFiberedInGroupoids)
+lemma shear_restrict (hq : (Functor.IsFiberedInGroupoids q)) (hp : (Functor.IsFiberedInGroupoids p))
     (hY : Y ⋙ RelProdP p q F = p𝒯) (hF : F ⋙ q = p) {a' a : 𝒯} (h : a' ⟶ a)
     (m m' : RelVertHom p𝒯 Y a) :
     shear hp hF (RelVertHom.restrict hq hp hY hF h m) (RelVertHom.restrict hq hp hY hF h m')
@@ -228,7 +229,7 @@ lemma shear_restrict (hq : q.IsFiberedInGroupoids) (hp : p.IsFiberedInGroupoids)
 
 /-- **The shear map.** The morphism of presheaves `Isom^α(x₁, x₂) ×_𝒯 Isom^α(x₁, x₂) ⟶
 Isom^{id}(x₂, x₂)` sending a pair `(m, m')` to `m'⁻¹ ≫ m`. -/
-noncomputable def shearMap (hq : q.IsFiberedInGroupoids) (hp : p.IsFiberedInGroupoids)
+noncomputable def shearMap (hq : (Functor.IsFiberedInGroupoids q)) (hp : (Functor.IsFiberedInGroupoids p))
     (hY : Y ⋙ RelProdP p q F = p𝒯) (hF : F ⋙ q = p) :
     Presheaf.fibreProduct (terminal.from (relVertHomPresheaf hq hp hY hF))
         (terminal.from (relVertHomPresheaf hq hp hY hF)) ⟶
@@ -243,7 +244,7 @@ automorphism presheaf.** The shear map and the second projection of
 `Isom^α(x₁, x₂) ×_𝒯 Isom^α(x₁, x₂)` form a cartesian square over the structural morphisms of
 `Isom^{id}(x₂, x₂)` and `Isom^α(x₁, x₂)`: over a fixed second component the shear is a bijection
 onto the sections of `Isom^{id}(x₂, x₂)`, with inverse the unshear. -/
-theorem isPullback_shearMap (hq : q.IsFiberedInGroupoids) (hp : p.IsFiberedInGroupoids)
+theorem isPullback_shearMap (hq : (Functor.IsFiberedInGroupoids q)) (hp : (Functor.IsFiberedInGroupoids p))
     (hY : Y ⋙ RelProdP p q F = p𝒯) (hF : F ⋙ q = p) :
     IsPullback (shearMap hq hp hY hF)
       (Presheaf.fibreProductSnd (terminal.from (relVertHomPresheaf hq hp hY hF))
@@ -274,8 +275,8 @@ two arrows over `Isom^α(x₁, x₂)` are compared by the shear map: both square
 `CategoryTheory.TwoFibreProductOver.RelativeDiagonalFibre.isPullback_shearMap` have the same
 apex and the same second projection, so the two fibre products they identify are isomorphic over
 it. -/
-noncomputable def arrowIsoPullbackSndShear (hq : q.IsFiberedInGroupoids)
-    (hp : p.IsFiberedInGroupoids) (hY : Y ⋙ RelProdP p q F = p𝒯) (hF : F ⋙ q = p) :
+noncomputable def arrowIsoPullbackSndShear (hq : (Functor.IsFiberedInGroupoids q))
+    (hp : (Functor.IsFiberedInGroupoids p)) (hY : Y ⋙ RelProdP p q F = p𝒯) (hF : F ⋙ q = p) :
     Arrow.mk (pullback.snd (terminal.from (relVertHomPresheaf hq hp hY hF))
         (terminal.from (relVertHomPresheaf hq hp hY hF))) ≅
       Arrow.mk (pullback.snd
@@ -295,3 +296,4 @@ noncomputable def arrowIsoPullbackSndShear (hq : q.IsFiberedInGroupoids)
 end CategoryTheory.TwoFibreProductOver.RelativeDiagonalFibre
 
 end
+end Stacks

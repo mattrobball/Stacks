@@ -32,9 +32,10 @@ The declarations are in the namespace
 * [Stacks Project, Tag 0A76](https://stacks.math.columbia.edu/tag/0A76)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe w u
 
@@ -71,7 +72,7 @@ theorem derivedModulePushforwardSheafHomExactSupportAdjunctionAtModel_unit_app
         (Stacks.Duality.AnyModel.derivedSheafHomExactSupport.{w} S).map
           ((modulePushforward S.i).mapDerivedCategoryFactorsh.hom.app M) =
       DerivedCategory.Qh.map
-          ((Adjunction.mapHomotopyCategoryAdjunction
+          ((CategoryTheory.Adjunction.mapHomotopyCategoryAdjunction
             S.modulePushforwardSheafHomExactSupportAdjunction (ComplexShape.up ℤ)).unit.app M) ≫
         S.derivedSheafHomExactSupportComparisonAtModel.app
           (((modulePushforward S.i).mapHomotopyCategory (ComplexShape.up ℤ)).obj M) :=
@@ -88,7 +89,7 @@ theorem derivedModulePushforwardSheafHomExactSupportAdjunctionAtModel_counit_app
       (modulePushforward S.i).mapDerivedCategoryFactorsh.hom.app
           ((S.sheafHomExactSupport.mapHomotopyCategory (ComplexShape.up ℤ)).obj K) ≫
         DerivedCategory.Qh.map
-          ((Adjunction.mapHomotopyCategoryAdjunction
+          ((CategoryTheory.Adjunction.mapHomotopyCategoryAdjunction
             S.modulePushforwardSheafHomExactSupportAdjunction
               (ComplexShape.up ℤ)).counit.app K) :=
   Stacks.DerivedFunctor.derivedAdjunction_counit_app _ _ _ _ K
@@ -96,3 +97,4 @@ theorem derivedModulePushforwardSheafHomExactSupportAdjunctionAtModel_counit_app
 end RingedSpaceModuleAdjunction.ClosedQuotientMorphismOfRingedSpaces
 
 end
+end Stacks

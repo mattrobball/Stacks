@@ -73,6 +73,7 @@ Everything here is proved and nothing is assumed.  **No tag attribute is placed 
 * [Stacks Project, Lemma 60.21.1, Tag 07LF](https://stacks.math.columbia.edu/tag/07LF)
 -/
 
+namespace Stacks
 @[expose] public section
 
 universe u v w
@@ -127,3 +128,4 @@ public theorem tensorPowerDifferentialsToCompleted_unique (n : ℕ)
 end Crystalline
 
 end
+end Stacks

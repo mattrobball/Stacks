@@ -53,25 +53,28 @@ shape of the Frobenius ones, which is what makes
 * [Stacks Project, Tag 0EXE](https://stacks.math.columbia.edu/tag/0EXE)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite TopologicalSpace
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite _root_.TopologicalSpace
 open Stacks.Frobenius
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
 namespace Scheme
+open scoped _root_.AlgebraicGeometry.Scheme
 
-variable {X Y Z W : Scheme.{u}}
+variable {X Y Z W : AlgebraicGeometry.Scheme.{u}}
 
 /-- Extension of scalars along a morphism **equal to** an identity of sheaves of rings is the
 identity functor. This is `AlgebraicGeometry.frobeniusColimitPullbackIdOfEq` at an arbitrary sheaf
 of rings. -/
-noncomputable def ringPullbackIdOfEq (X : Scheme.{u})
+noncomputable def ringPullbackIdOfEq (X : AlgebraicGeometry.Scheme.{u})
     (R : Sheaf (Opens.grothendieckTopology (X : TopCat)) RingCat.{u})
-    (d : R ⟶ ((𝟙 X : X ⟶ X).ringSheafPushforward).obj R) (hd : d = 𝟙 R) :
+    (d : R ⟶ ((Hom.ringSheafPushforward (𝟙 X : X ⟶ X))).obj R) (hd : d = 𝟙 R) :
     SheafOfModules.pullback.{u} d ≅ 𝟭 (SheafOfModules.{u} R) :=
   eqToIso (congrArg (fun φ => SheafOfModules.pullback.{u} φ) hd) ≪≫
     SheafOfModules.pullbackId.{u} R
@@ -83,9 +86,9 @@ noncomputable def ringPullbackCompOfEq (f : X ⟶ Y) (g : Y ⟶ Z)
     {RX : Sheaf (Opens.grothendieckTopology (X : TopCat)) RingCat.{u}}
     {RY : Sheaf (Opens.grothendieckTopology (Y : TopCat)) RingCat.{u}}
     {RZ : Sheaf (Opens.grothendieckTopology (Z : TopCat)) RingCat.{u}}
-    (a : RZ ⟶ (g.ringSheafPushforward).obj RY) (b : RY ⟶ (f.ringSheafPushforward).obj RX)
-    (c : RZ ⟶ ((f ≫ g).ringSheafPushforward).obj RX)
-    (hc : c = a ≫ (g.ringSheafPushforward).map b) :
+    (a : RZ ⟶ ((Hom.ringSheafPushforward g)).obj RY) (b : RY ⟶ ((Hom.ringSheafPushforward f)).obj RX)
+    (c : RZ ⟶ ((Hom.ringSheafPushforward (f ≫ g))).obj RX)
+    (hc : c = a ≫ ((Hom.ringSheafPushforward g)).map b) :
     SheafOfModules.pullback.{u} a ⋙ SheafOfModules.pullback.{u} b ≅
       SheafOfModules.pullback.{u} c :=
   SheafOfModules.pullbackComp.{u} a b ≪≫
@@ -97,14 +100,14 @@ lemma ringPullbackCompOfEq_self (f : X ⟶ Y) (g : Y ⟶ Z)
     {RX : Sheaf (Opens.grothendieckTopology (X : TopCat)) RingCat.{u}}
     {RY : Sheaf (Opens.grothendieckTopology (Y : TopCat)) RingCat.{u}}
     {RZ : Sheaf (Opens.grothendieckTopology (Z : TopCat)) RingCat.{u}}
-    (a : RZ ⟶ (g.ringSheafPushforward).obj RY) (b : RY ⟶ (f.ringSheafPushforward).obj RX) :
+    (a : RZ ⟶ ((Hom.ringSheafPushforward g)).obj RY) (b : RY ⟶ ((Hom.ringSheafPushforward f)).obj RX) :
     ringPullbackCompOfEq f g a b _ rfl = SheafOfModules.pullbackComp.{u} a b := by
   simp only [ringPullbackCompOfEq]
   exact Iso.trans_refl _
 
 /-- At the identity morphism `𝟙 R` itself, the identity comparison
 `AlgebraicGeometry.Scheme.ringPullbackIdOfEq` is `SheafOfModules.pullbackId`. -/
-lemma ringPullbackIdOfEq_self (X : Scheme.{u})
+lemma ringPullbackIdOfEq_self (X : AlgebraicGeometry.Scheme.{u})
     (R : Sheaf (Opens.grothendieckTopology (X : TopCat)) RingCat.{u}) :
     ringPullbackIdOfEq X R (𝟙 R) rfl = SheafOfModules.pullbackId.{u} R := by
   simp only [ringPullbackIdOfEq]
@@ -116,15 +119,15 @@ lemma ringPullbackCompOfEq_assoc (f : X ⟶ Y) (g : Y ⟶ Z) (h : Z ⟶ W)
     {RY : Sheaf (Opens.grothendieckTopology (Y : TopCat)) RingCat.{u}}
     {RZ : Sheaf (Opens.grothendieckTopology (Z : TopCat)) RingCat.{u}}
     {RW : Sheaf (Opens.grothendieckTopology (W : TopCat)) RingCat.{u}}
-    (a : RW ⟶ (h.ringSheafPushforward).obj RZ) (b : RZ ⟶ (g.ringSheafPushforward).obj RY)
-    (c : RY ⟶ (f.ringSheafPushforward).obj RX)
-    (ab : RW ⟶ ((g ≫ h).ringSheafPushforward).obj RY)
-    (hab : ab = a ≫ (h.ringSheafPushforward).map b)
-    (bc : RZ ⟶ ((f ≫ g).ringSheafPushforward).obj RX)
-    (hbc : bc = b ≫ (g.ringSheafPushforward).map c)
-    (d : RW ⟶ ((f ≫ g ≫ h).ringSheafPushforward).obj RX)
-    (hd : d = a ≫ (h.ringSheafPushforward).map bc)
-    (hd' : d = ab ≫ ((g ≫ h).ringSheafPushforward).map c) :
+    (a : RW ⟶ ((Hom.ringSheafPushforward h)).obj RZ) (b : RZ ⟶ ((Hom.ringSheafPushforward g)).obj RY)
+    (c : RY ⟶ ((Hom.ringSheafPushforward f)).obj RX)
+    (ab : RW ⟶ ((Hom.ringSheafPushforward (g ≫ h))).obj RY)
+    (hab : ab = a ≫ ((Hom.ringSheafPushforward h)).map b)
+    (bc : RZ ⟶ ((Hom.ringSheafPushforward (f ≫ g))).obj RX)
+    (hbc : bc = b ≫ ((Hom.ringSheafPushforward g)).map c)
+    (d : RW ⟶ ((Hom.ringSheafPushforward (f ≫ g ≫ h))).obj RX)
+    (hd : d = a ≫ ((Hom.ringSheafPushforward h)).map bc)
+    (hd' : d = ab ≫ ((Hom.ringSheafPushforward (g ≫ h))).map c) :
     Functor.isoWhiskerLeft (SheafOfModules.pullback.{u} a)
           (ringPullbackCompOfEq f g b c bc hbc) ≪≫
         ringPullbackCompOfEq (f ≫ g) h a bc d hd =
@@ -142,10 +145,10 @@ lemma ringPullbackCompOfEq_assoc (f : X ⟶ Y) (g : Y ⟶ Z) (h : Z ⟶ W)
 lemma ringPullbackIdOfEq_comp (f : X ⟶ Y)
     {RX : Sheaf (Opens.grothendieckTopology (X : TopCat)) RingCat.{u}}
     {RY : Sheaf (Opens.grothendieckTopology (Y : TopCat)) RingCat.{u}}
-    (e : RY ⟶ ((𝟙 Y : Y ⟶ Y).ringSheafPushforward).obj RY) (he : e = 𝟙 RY)
-    (b : RY ⟶ (f.ringSheafPushforward).obj RX)
-    (c : RY ⟶ ((f ≫ 𝟙 Y).ringSheafPushforward).obj RX)
-    (hc : c = e ≫ ((𝟙 Y : Y ⟶ Y).ringSheafPushforward).map b)
+    (e : RY ⟶ ((Hom.ringSheafPushforward (𝟙 Y : Y ⟶ Y))).obj RY) (he : e = 𝟙 RY)
+    (b : RY ⟶ ((Hom.ringSheafPushforward f)).obj RX)
+    (c : RY ⟶ ((Hom.ringSheafPushforward (f ≫ 𝟙 Y))).obj RX)
+    (hc : c = e ≫ ((Hom.ringSheafPushforward (𝟙 Y : Y ⟶ Y))).map b)
     (hFE : SheafOfModules.pullback.{u} c = SheafOfModules.pullback.{u} b) :
     ringPullbackCompOfEq f (𝟙 Y) e b c hc ≪≫ eqToIso hFE =
       Functor.isoWhiskerRight (ringPullbackIdOfEq Y RY e he)
@@ -162,10 +165,10 @@ lemma ringPullbackIdOfEq_comp (f : X ⟶ Y)
 lemma ringPullbackCompOfEq_id (f : X ⟶ Y)
     {RX : Sheaf (Opens.grothendieckTopology (X : TopCat)) RingCat.{u}}
     {RY : Sheaf (Opens.grothendieckTopology (Y : TopCat)) RingCat.{u}}
-    (e : RX ⟶ ((𝟙 X : X ⟶ X).ringSheafPushforward).obj RX) (he : e = 𝟙 RX)
-    (a : RY ⟶ (f.ringSheafPushforward).obj RX)
-    (c : RY ⟶ ((𝟙 X ≫ f).ringSheafPushforward).obj RX)
-    (hc : c = a ≫ (f.ringSheafPushforward).map e)
+    (e : RX ⟶ ((Hom.ringSheafPushforward (𝟙 X : X ⟶ X))).obj RX) (he : e = 𝟙 RX)
+    (a : RY ⟶ ((Hom.ringSheafPushforward f)).obj RX)
+    (c : RY ⟶ ((Hom.ringSheafPushforward (𝟙 X ≫ f))).obj RX)
+    (hc : c = a ≫ ((Hom.ringSheafPushforward f)).map e)
     (hFE : SheafOfModules.pullback.{u} c = SheafOfModules.pullback.{u} a) :
     ringPullbackCompOfEq (𝟙 X) f a e c hc ≪≫ eqToIso hFE =
       Functor.isoWhiskerLeft (SheafOfModules.pullback.{u} a)
@@ -182,7 +185,7 @@ end Scheme
 
 namespace BigHOver
 
-variable (B : BigHSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigHSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **A system of sheaves of rings on the big h category over `S`**: a sheaf of rings on the opens
 of the underlying scheme of every object, and for every arrow `f : V ⟶ U` a morphism of sheaves
@@ -193,13 +196,13 @@ structure RingSheafSystem where
     Sheaf (Opens.grothendieckTopology (((toScheme B S hS).obj U) : TopCat)) RingCat.{u}
   /-- The morphism of sheaves of rings attached to an arrow. -/
   hom {V U : BigHOver B S hS} (f : V ⟶ U) :
-    ring U ⟶ (((toScheme B S hS).map f).ringSheafPushforward).obj (ring V)
+    ring U ⟶ ((AlgebraicGeometry.Scheme.Hom.ringSheafPushforward ((toScheme B S hS).map f))).obj (ring V)
   /-- The morphism attached to an identity arrow is the identity. -/
   hom_id (U : BigHOver B S hS) : hom (𝟙 U) = 𝟙 (ring U)
   /-- The morphism attached to a composite `f ≫ g` is the morphism of `g` followed by the
   pushforward along `g` of the morphism of `f`. -/
   hom_comp {W V U : BigHOver B S hS} (f : W ⟶ V) (g : V ⟶ U) :
-    hom (f ≫ g) = hom g ≫ (((toScheme B S hS).map g).ringSheafPushforward).map (hom f)
+    hom (f ≫ g) = hom g ≫ ((AlgebraicGeometry.Scheme.Hom.ringSheafPushforward ((toScheme B S hS).map g))).map (hom f)
 
 namespace RingSheafSystem
 
@@ -273,14 +276,14 @@ def modulePseudofunctor :
     (fun U => Cat.Hom.isoMk (𝓡.pullId U))
     (fun {_ _ _} f g => Cat.Hom.isoMk (𝓡.pullComp f g).symm)
     (fun {_ _ _ _} f g h =>
-      Cat.map₂_associator_of_pentagon _ _ _ _ _ _ _ _ _ _ (𝓡.pullComp_assoc f g h))
+      CategoryTheory.Cat.map₂_associator_of_pentagon _ _ _ _ _ _ _ _ _ _ (𝓡.pullComp_assoc f g h))
     (fun {b₀ b₁} f =>
-      Cat.map₂_left_unitor_of_unit (𝓡.pull (𝟙 b₀)) (𝓡.pull f) (𝓡.pull (𝟙 b₀ ≫ f))
+      CategoryTheory.Cat.map₂_left_unitor_of_unit (𝓡.pull (𝟙 b₀)) (𝓡.pull f) (𝓡.pull (𝟙 b₀ ≫ f))
         (𝓡.pullId b₀) (𝓡.pullComp (𝟙 b₀) f)
         (congrArg (fun x : b₀ ⟶ b₁ => 𝓡.pull x) (Category.id_comp f))
         (𝓡.pullId_comp f))
     (fun {b₀ b₁} f =>
-      Cat.map₂_right_unitor_of_unit (𝓡.pull f) (𝓡.pull (f ≫ 𝟙 b₁)) (𝓡.pull (𝟙 b₁))
+      CategoryTheory.Cat.map₂_right_unitor_of_unit (𝓡.pull f) (𝓡.pull (f ≫ 𝟙 b₁)) (𝓡.pull (𝟙 b₁))
         (𝓡.pullId b₁) (𝓡.pullComp f (𝟙 b₁))
         (congrArg (fun x : b₀ ⟶ b₁ => 𝓡.pull x) (Category.comp_id f))
         (𝓡.pullComp_id f))
@@ -289,7 +292,7 @@ end RingSheafSystem
 
 end BigHOver
 
-variable (B : BigHSite.{u}) (S : Scheme.{u}) (hS : B.Contains S) (p : ℕ) [Fact p.Prime]
+variable (B : BigHSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S) (p : ℕ) [Fact p.Prime]
   (hpS : IsInCharacteristic S p)
 
 /-- **The system of Frobenius colimits of the structure sheaves** on the big h category over a
@@ -311,3 +314,4 @@ theorem frobeniusColimitModulePseudofunctor_eq :
 end AlgebraicGeometry
 
 end
+end Stacks

@@ -66,9 +66,10 @@ in `X` is, and the image of the preimage of an open contained in `U` is that ope
 * [Stacks Project, Tag 01XB](https://stacks.math.columbia.edu/tag/01XB)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits Opposite TopologicalSpace
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite _root_.TopologicalSpace
 open ExtensionByZeroModules
 
 universe u
@@ -170,8 +171,9 @@ public theorem isIso_alternatingCechToDerivedComparison (f : Fin r → A)
   · have := hK q
     have := @isQuasicoherent_cokernel_d (unionScheme f) K hK q
     have := @isQuasicoherent_homology (unionScheme f) K hK q
-    exact @isZero_rightDerived_evaluation_of_isAffineOpen (unionScheme f) _ ‹_› W hW p hp
+    exact @AlgebraicGeometry.isZero_rightDerived_evaluation_of_isAffineOpen (unionScheme f) _ ‹_› W hW p hp
 
 end Koszul.DerivedSystem
 
 end
+end Stacks

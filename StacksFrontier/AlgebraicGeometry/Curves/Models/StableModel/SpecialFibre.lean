@@ -44,12 +44,12 @@ fibre of `X ⟶ Spec R` over the closed point is at-worst-nodal over its residue
 fibrewise criterion of [Stacks, Tag 0C59], and it is `X_k` over `k` through the isomorphism of
 residue fields `κ(𝔪) ≅ k`. -/
 theorem hasAtWorstNodalSingularities_specialFiber_of_isAtWorstNodal
-    (hnod : IsAtWorstNodalOfRelativeDimensionOne S.X_to_R) :
+    (hnod : AlgebraicGeometry.IsAtWorstNodalOfRelativeDimensionOne S.X_to_R) :
     letI : S.specialFiber.Over (Spec (.of S.k)) := ⟨S.specialFiberToSpec⟩
     Stacks.Curves.HasAtWorstNodalSingularities S.k S.specialFiber := by
   obtain ⟨-, -, h⟩ := (Stacks.Curves.hasAtWorstNodalFibresOfDimensionOne_iff S.X_to_R).mpr hnod
-  have := isIso_descResidueField_of_surjective (algebraMap S.R S.k) S.surjective_algebraMap
-  obtain ⟨E, -, hE⟩ := exists_iso_fiber_pullback_of_isIso_descResidueField S.X_to_R
+  have := AlgebraicGeometry.isIso_descResidueField_of_surjective (algebraMap S.R S.k) S.surjective_algebraMap
+  obtain ⟨E, -, hE⟩ := AlgebraicGeometry.exists_iso_fiber_pullback_of_isIso_descResidueField S.X_to_R
     (Spec.map (CommRingCat.ofHom (algebraMap S.R S.k)))
   have : Nonempty S.specialFiber := S.nonempty_specialFiber
   obtain ⟨-, hdim, hnodal⟩ := h _ ⟨E.inv (Classical.arbitrary _)⟩
@@ -88,21 +88,21 @@ theorem isIso_globalSections_specialFiber_of_isAtWorstNodal
 at-worst-nodal of relative dimension one, then the special fibre `X_k` is proper of dimension one
 over `k` with `H⁰(X_k, 𝒪) = k`, has at-worst-nodal singularities and the genus of `C`, has no
 rational tail, is reduced, and all its components have multiplicity one. -/
-theorem specialFiber_standing (hmin : ¬ S.X.HasExceptionalCurveOfFirstKind)
-    (hnod : IsAtWorstNodalOfRelativeDimensionOne S.X_to_R) :
+theorem specialFiber_standing (hmin : ¬ (AlgebraicGeometry.Scheme.HasExceptionalCurveOfFirstKind S.X))
+    (hnod : AlgebraicGeometry.IsAtWorstNodalOfRelativeDimensionOne S.X_to_R) :
     IsProper S.specialFiberToSpec ∧ topologicalKrullDim S.specialFiber = 1 ∧
       IsIso ((Scheme.ΓSpecIso (.of S.k)).inv ≫ S.specialFiberToSpec.appTop) ∧
       (letI : S.specialFiber.Over (Spec (.of S.k)) := ⟨S.specialFiberToSpec⟩;
         Stacks.Curves.HasAtWorstNodalSingularities S.k S.specialFiber) ∧
-      genus S.specialFiberToSpec = genus S.C_to_K ∧
+      AlgebraicGeometry.genus S.specialFiberToSpec = AlgebraicGeometry.genus S.C_to_K ∧
       (letI : S.specialFiber.Over (Spec (.of S.k)) := ⟨S.specialFiberToSpec⟩;
-        ∀ C : S.specialFiber.IdealSheafData, ¬ IsRationalTail S.k S.specialFiber C) ∧
-      IsReduced S.specialFiber ∧
+        ∀ C : S.specialFiber.IdealSheafData, ¬ AlgebraicGeometry.IsRationalTail S.k S.specialFiber C) ∧
+      AlgebraicGeometry.IsReduced S.specialFiber ∧
       ∀ Z, S.specialFiberMultiplicity Z = 1 := by
   have hdim := S.topologicalKrullDim_specialFiber S.nonempty_specialFiber
   have hglob := S.isIso_globalSections_specialFiber_of_isAtWorstNodal hnod
   have hnodal := S.hasAtWorstNodalSingularities_specialFiber_of_isAtWorstNodal hnod
-  have hred : IsReduced S.specialFiber := by
+  have hred : AlgebraicGeometry.IsReduced S.specialFiber := by
     let : S.specialFiber.Over (Spec (.of S.k)) := ⟨S.specialFiberToSpec⟩
     have : LocallyOfFiniteType (S.specialFiber ↘ Spec (.of S.k)) :=
       inferInstanceAs (LocallyOfFiniteType S.specialFiberToSpec)

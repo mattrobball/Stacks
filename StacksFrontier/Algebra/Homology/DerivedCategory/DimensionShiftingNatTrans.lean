@@ -41,6 +41,7 @@ that `H^q(η)` at `M[0]⟦s⟧` is first a monomorphism and then an epimorphism.
 * [Stacks Project, Tag 0F1J](https://stacks.math.columbia.edu/tag/0F1J)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
 open CategoryTheory Category Limits Pretriangulated DerivedCategory
@@ -48,6 +49,7 @@ open CategoryTheory Category Limits Pretriangulated DerivedCategory
 universe v u v' u'
 
 namespace CategoryTheory.NatTrans
+open scoped _root_.CategoryTheory.NatTrans
 
 variable {C : Type u} [Category.{v} C] [Abelian C] [HasDerivedCategory C]
   {D : Type u'} [Category.{v'} D] [Abelian D] [HasDerivedCategory D]
@@ -203,6 +205,7 @@ end CategoryTheory.NatTrans
 
 
 namespace CategoryTheory.NatTrans
+open scoped _root_.CategoryTheory.NatTrans
 
 variable {C : Type u} [Category.{v} C] [Abelian C] [HasDerivedCategory C]
   {D : Type u'} [Category.{v'} D] [Abelian D] [HasDerivedCategory D]
@@ -323,3 +326,4 @@ end CategoryTheory.NatTrans
 
 
 end
+end Stacks

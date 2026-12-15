@@ -94,7 +94,7 @@ attribute [local instance] HasDerivedCategory.standard
 dimension at most one** ([Stacks, Tag 02UZ]), in the spelling of derived global sections. -/
 theorem isZero_rightDerived_two_of_topologicalKrullDim_le_one {Y : Scheme.{u}}
     [NoetherianSpace Y] (hdim : topologicalKrullDim (Y : Type u) ≤ 1) (F : Y.Modules) :
-    IsZero (((moduleGlobalSections Y).rightDerived 2).obj F) := by
+    IsZero (((AlgebraicGeometry.moduleGlobalSections Y).rightDerived 2).obj F) := by
   refine Stacks.Cohomology.Affine.isZero_rightDerived_evaluation_of_isZero_Hgroup
     Y.ringCatSheaf ⊤ 2 F ?_
   rw [Stacks.Cohomology.ModuleComparison.isZero_schemeHgroupTop_iff_subsingleton_sheafH]
@@ -105,9 +105,9 @@ theorem isZero_rightDerived_two_of_topologicalKrullDim_le_one {Y : Scheme.{u}}
 exact**: an epimorphism `P ↠ Q` with `H¹(P) = 0` forces `H¹(Q) = 0`. -/
 theorem isZero_rightDerived_one_of_epi {Y : Scheme.{u}} [NoetherianSpace Y]
     (hdim : topologicalKrullDim (Y : Type u) ≤ 1) {P Q : Y.Modules} (φ : P ⟶ Q) (hφ : Epi φ)
-    (hP : IsZero (((moduleGlobalSections Y).rightDerived 1).obj P)) :
-    IsZero (((moduleGlobalSections Y).rightDerived 1).obj Q) :=
-  isZero_rightDerived_one_X₃ (moduleGlobalSections Y)
+    (hP : IsZero (((AlgebraicGeometry.moduleGlobalSections Y).rightDerived 1).obj P)) :
+    IsZero (((AlgebraicGeometry.moduleGlobalSections Y).rightDerived 1).obj Q) :=
+  isZero_rightDerived_one_X₃ (AlgebraicGeometry.moduleGlobalSections Y)
     (S := ShortComplex.mk (kernel.ι φ) φ (kernel.condition φ)) (have := hφ;
     { exact := ShortComplex.exact_kernel φ }) hP
     (isZero_rightDerived_two_of_topologicalKrullDim_le_one hdim _)
@@ -196,7 +196,7 @@ instance hasFiniteBiproducts_structureSheafRing' (Y : Scheme.{u}) :
 
 section Desc
 
-variable [IsClosedImmersion i] (hg : ∀ k, (i.appTop (g k)) = 0)
+variable [AlgebraicGeometry.IsClosedImmersion i] (hg : ∀ k, (i.appTop (g k)) = 0)
   (hgen : ∀ U : Y.affineOpens,
     RingHom.ker (i.app U.val).hom ≤ Ideal.span (Set.range fun j => globalRestrict Y (g j) U.val))
   (hsq : ∀ j k, g j * g k = 0)
@@ -245,7 +245,7 @@ theorem map_comp_generatorsDesc :
   simp [generatorsDesc, generatorsLift, structureSheafModuleHom_comp_generatorDesc]
 
 include hgen in
-omit [IsClosedImmersion i] in
+omit [AlgebraicGeometry.IsClosedImmersion i] in
 /-- The generators generate the ideal sheaf. -/
 theorem epi_generatorsLift : Epi (generatorsLift i g hg) := by
   refine Stacks.SheafOfModules.StalkEpiMono.epi_of_exists_sections _ fun U t x hx => ?_
@@ -325,17 +325,17 @@ is Noetherian of dimension at most one. If `H¹(Y, i_* 𝒪_Z ⊗ P) = 0` for an
 `H¹(Y, ℐ ⊗ P) = 0` for the ideal sheaf `ℐ` of `i`: the generators give an epimorphism
 `(i_* 𝒪_Z) ^ r ⊗ P ↠ ℐ ⊗ P`, and `H¹` is right exact on `Y`. -/
 theorem isZero_rightDerived_one_idealSheaf_tensor {Z : Scheme.{u}} (i : Z ⟶ Y)
-    [IsClosedImmersion i] [NoetherianSpace Y] (hdim : topologicalKrullDim (Y : Type u) ≤ 1)
+    [AlgebraicGeometry.IsClosedImmersion i] [NoetherianSpace Y] (hdim : topologicalKrullDim (Y : Type u) ≤ 1)
     {r : ℕ} (g : Fin r → Γ(Y, ⊤)) (hg : ∀ k, (i.appTop (g k)) = 0)
     (hgen : ∀ U : Y.affineOpens,
       RingHom.ker (i.app U.val).hom ≤
         Ideal.span (Set.range fun j => Stacks.Thickenings.globalRestrict Y (g j) U.val))
     (hsq : ∀ j k, g j * g k = 0)
-    (hP : IsZero (((moduleGlobalSections Y).rightDerived 1).obj
+    (hP : IsZero (((AlgebraicGeometry.moduleGlobalSections Y).rightDerived 1).obj
       (((Stacks.SheafOfModules.Tensor.sheafTensor.{u, u, u, u, u} Y.sheaf).flip.obj P).obj
         ((modulePushforward i.toLRSHom.toShHom).obj
           (SheafOfModules.unit (structureSheafRing Z.toSheafedSpace)))))) :
-    IsZero (((moduleGlobalSections Y).rightDerived 1).obj
+    IsZero (((AlgebraicGeometry.moduleGlobalSections Y).rightDerived 1).obj
       ((((Stacks.SheafOfModules.Tensor.sheafTensor ⟨Y.presheaf, Y.IsSheaf⟩).obj
         (idealSheaf i.toLRSHom.toShHom)).obj P))) := by
   set F := (Stacks.SheafOfModules.Tensor.sheafTensor.{u, u, u, u, u} Y.sheaf).flip.obj P
@@ -345,10 +345,10 @@ theorem isZero_rightDerived_one_idealSheaf_tensor {Z : Scheme.{u}} (i : Z ⟶ Y)
     (@Functor.map_epi _ _ _ _ F _ _ _ (generatorsDesc i g hg hgen hsq)
       (epi_generatorsDesc i g hg hgen hsq)) ?_
   let G : SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf Y.sheaf) ⥤
-      ModuleCat.{u} Γ(Y, ⊤) := (moduleGlobalSections Y).rightDerived 1
+      ModuleCat.{u} Γ(Y, ⊤) := (AlgebraicGeometry.moduleGlobalSections Y).rightDerived 1
   have : G.Additive :=
     (Stacks.DerivedIndexing.rightDerivedDeltaFunctorOfEnoughInjectives
-      (moduleGlobalSections Y)).additive 1
+      (AlgebraicGeometry.moduleGlobalSections Y)).additive 1
   exact isZero_map_biproduct (F ⋙ G) _ fun _ => hP
 
 omit [AlgebraicGeometry.SheafOfModules.IsInvertible Y.presheaf
@@ -357,12 +357,12 @@ omit [AlgebraicGeometry.SheafOfModules.IsInvertible Y.presheaf
 closed immersion `i` identifies `i_* 𝒪_Z ⊗ P` with `i_* (i^* P)`, and cohomology does not change
 along a closed immersion. -/
 theorem isZero_rightDerived_one_pushforward_tensor {Z : Scheme.{u}} (i : Z ⟶ Y)
-    [IsClosedImmersion i]
+    [AlgebraicGeometry.IsClosedImmersion i]
     [AlgebraicGeometry.SheafOfModules.IsInvertible Z.presheaf
       (structureSheafRing Z.toRingedSpace).property ((modulePullback i.toLRSHom.toShHom).obj P)]
-    (hZ : IsZero (((moduleGlobalSections Z).rightDerived 1).obj
+    (hZ : IsZero (((AlgebraicGeometry.moduleGlobalSections Z).rightDerived 1).obj
       ((modulePullback i.toLRSHom.toShHom).obj P))) :
-    IsZero (((moduleGlobalSections Y).rightDerived 1).obj
+    IsZero (((AlgebraicGeometry.moduleGlobalSections Y).rightDerived 1).obj
       (((Stacks.SheafOfModules.Tensor.sheafTensor.{u, u, u, u, u} Y.sheaf).flip.obj P).obj
         ((modulePushforward i.toLRSHom.toShHom).obj
           (SheafOfModules.unit (structureSheafRing Z.toSheafedSpace))))) := by
@@ -373,14 +373,14 @@ theorem isZero_rightDerived_one_pushforward_tensor {Z : Scheme.{u}} (i : Z ⟶ Y
   have h := ((ModuleCat.restrictScalars i.appTop.hom).map_isZero hZ).of_iso
     (Stacks.Cohomology.ClosedImmersion.cohomologyObjIsoPushforward i
       ((modulePullback i.toLRSHom.toShHom).obj P) 1)
-  exact h.of_iso (((moduleGlobalSections Y).rightDerived 1).mapIso
+  exact h.of_iso (((AlgebraicGeometry.moduleGlobalSections Y).rightDerived 1).mapIso
     (e1 ≪≫ (modulePushforward i.toLRSHom.toShHom).mapIso e2))
 
 /-- **One step of the induction.** In the situation of
 `isZero_rightDerived_one_idealSheaf_tensor`, if `H¹(Z, i^* P) = 0` then `H¹(Y, ℐ ⊗ P) = 0` and
 `H¹(Y, P) = 0`. -/
 theorem isZero_rightDerived_one_step {Z : Scheme.{u}} (i : Z ⟶ Y)
-    [IsClosedImmersion i] [NoetherianSpace Y] (hdim : topologicalKrullDim (Y : Type u) ≤ 1)
+    [AlgebraicGeometry.IsClosedImmersion i] [NoetherianSpace Y] (hdim : topologicalKrullDim (Y : Type u) ≤ 1)
     {r : ℕ} (g : Fin r → Γ(Y, ⊤)) (hg : ∀ k, (i.appTop (g k)) = 0)
     (hgen : ∀ U : Y.affineOpens,
       RingHom.ker (i.app U.val).hom ≤
@@ -388,12 +388,12 @@ theorem isZero_rightDerived_one_step {Z : Scheme.{u}} (i : Z ⟶ Y)
     (hsq : ∀ j k, g j * g k = 0)
     [AlgebraicGeometry.SheafOfModules.IsInvertible Z.presheaf
       (structureSheafRing Z.toRingedSpace).property ((modulePullback i.toLRSHom.toShHom).obj P)]
-    (hZ : IsZero (((moduleGlobalSections Z).rightDerived 1).obj
+    (hZ : IsZero (((AlgebraicGeometry.moduleGlobalSections Z).rightDerived 1).obj
       ((modulePullback i.toLRSHom.toShHom).obj P))) :
-    IsZero (((moduleGlobalSections Y).rightDerived 1).obj
+    IsZero (((AlgebraicGeometry.moduleGlobalSections Y).rightDerived 1).obj
       ((((Stacks.SheafOfModules.Tensor.sheafTensor ⟨Y.presheaf, Y.IsSheaf⟩).obj
         (idealSheaf i.toLRSHom.toShHom)).obj P))) ∧
-    IsZero (((moduleGlobalSections Y).rightDerived 1).obj P) := by
+    IsZero (((AlgebraicGeometry.moduleGlobalSections Y).rightDerived 1).obj P) := by
   have hpush := isZero_rightDerived_one_pushforward_tensor P i hZ
   have hideal := isZero_rightDerived_one_idealSheaf_tensor P i hdim g hg hgen hsq hpush
   refine ⟨hideal, ?_⟩
@@ -403,8 +403,8 @@ theorem isZero_rightDerived_one_step {Z : Scheme.{u}} (i : Z ⟶ Y)
   have : F.IsEquivalence := isEquivalence_tensorRight P
   have : F.Additive := additive_tensorRight P
   have hS := (Stacks.Cohomology.AmpleH1.shortExact_idealSheaf i).map_of_exact F
-  exact (isZero_rightDerived_one_X₂ (moduleGlobalSections Y) hS hideal hpush).of_iso
-    (((moduleGlobalSections Y).rightDerived 1).mapIso
+  exact (isZero_rightDerived_one_X₂ (AlgebraicGeometry.moduleGlobalSections Y) hS hideal hpush).of_iso
+    (((AlgebraicGeometry.moduleGlobalSections Y).rightDerived 1).mapIso
       (Stacks.SheafOfModules.Invertible.tensorProductLeftUnitor Y.presheaf
         (structureSheafRing Y.toRingedSpace).property P).symm)
 
@@ -415,8 +415,8 @@ section TowerGenerators
 open Stacks.Thickenings
 
 variable {A : Type u} [CommRing A] (I : Ideal A) {X X' : Scheme.{u}} (n : ℕ)
-  (q : X ⟶ adicThickening A I n) (q' : X' ⟶ adicThickening A I (n + 1)) (i : X ⟶ X')
-  (hcart : IsPullback i q q' (adicThickeningSucc A I n))
+  (q : X ⟶ AlgebraicGeometry.adicThickening A I n) (q' : X' ⟶ AlgebraicGeometry.adicThickening A I (n + 1)) (i : X ⟶ X')
+  (hcart : IsPullback i q q' (AlgebraicGeometry.adicThickeningSucc A I n))
 
 /-- The global functions on `X'` coming from elements of `A`. -/
 def baseFunction (a : A) : Γ(X', ⊤) :=
@@ -433,7 +433,7 @@ lemma baseFunction_eq_zero (a : A) (ha : a ∈ I ^ (n + 1 + 1)) : baseFunction I
 
 /-- `Γ(Spec -, ⊤)` inverse is natural for the map `A / Iⁿ⁺² ⟶ A / Iⁿ⁺¹` of thickenings. -/
 private theorem ΓSpecIso_inv_comp_adicThickeningSucc_appTop :
-    (Scheme.ΓSpecIso (.of (A ⧸ I ^ (n + 1 + 1)))).inv ≫ (adicThickeningSucc A I n).appTop =
+    (Scheme.ΓSpecIso (.of (A ⧸ I ^ (n + 1 + 1)))).inv ≫ (AlgebraicGeometry.adicThickeningSucc A I n).appTop =
       CommRingCat.ofHom (Ideal.Quotient.factorPow I (Nat.le_succ (n + 1))) ≫
         (Scheme.ΓSpecIso (.of (A ⧸ I ^ (n + 1)))).inv :=
   (Scheme.ΓSpecIso_inv_naturality _).symm
@@ -466,7 +466,7 @@ lemma ker_app_le_span {r : ℕ} (a : Fin r → A) (ha : Ideal.span (Set.range a)
   have : IsClosedImmersion i :=
     MorphismProperty.IsStableUnderBaseChange.of_isPullback hcart.flip inferInstance
   rw [← Scheme.Hom.ker_apply i U]
-  have hker : i.ker = (adicThickeningSucc A I n).ker.comap q' := by
+  have hker : i.ker = (AlgebraicGeometry.adicThickeningSucc A I n).ker.comap q' := by
     rw [← hcart.isoPullback_hom_fst, Scheme.Hom.ker_comp_of_isIso,
       Scheme.IdealSheafData.ker_fst_of_isClosedImmersion]
   rw [hker, Stacks.IdealSheaf.ideal_comap_appLE _ q' ⟨⊤, isAffineOpen_top _⟩ U le_top,
@@ -502,9 +502,9 @@ the images of generators of `I ^ (n + 1)` and has square zero, so `ℐ ⊗ Mₙ�
 then makes the restriction of sections surjective. -/
 theorem surjective_transitionSections_of_isZero_rightDerived_one
     (A : Type u) [CommRing A] [IsNoetherianRing A] (I : Ideal A)
-    {Xn : ℕ → Scheme.{u}} (q : ∀ n, Xn n ⟶ adicThickening A I n)
+    {Xn : ℕ → Scheme.{u}} (q : ∀ n, Xn n ⟶ AlgebraicGeometry.adicThickening A I n)
     (i : ∀ n, Xn n ⟶ Xn (n + 1))
-    (hcart : ∀ n, IsPullback (i n) (q n) (q (n + 1)) (adicThickeningSucc A I n))
+    (hcart : ∀ n, IsPullback (i n) (q n) (q (n + 1)) (AlgebraicGeometry.adicThickeningSucc A I n))
     (hnoeth : ∀ n, NoetherianSpace (Xn n))
     (hdim : ∀ n, topologicalKrullDim (Xn n : Type u) ≤ 1)
     (M : ∀ n, (Xn n).Modules) (hM : ∀ n, Stacks.Ample.IsInvertibleModule (Xn n) (M n))
@@ -518,12 +518,12 @@ theorem surjective_transitionSections_of_isZero_rightDerived_one
     Submodule.fg_iff_exists_fin_generating_family.1 (IsNoetherian.noetherian _)
   choose r a ha using hgen
   have hmem : ∀ n k, a n k ∈ I ^ (n + 1) := fun n k => ha n ▸ Ideal.subset_span ⟨k, rfl⟩
-  have step : ∀ n, IsZero (((moduleGlobalSections (Xn n)).rightDerived 1).obj (M n)) →
-      IsZero (((moduleGlobalSections (Xn (n + 1))).rightDerived 1).obj
+  have step : ∀ n, IsZero (((AlgebraicGeometry.moduleGlobalSections (Xn n)).rightDerived 1).obj (M n)) →
+      IsZero (((AlgebraicGeometry.moduleGlobalSections (Xn (n + 1))).rightDerived 1).obj
         ((((Stacks.SheafOfModules.Tensor.sheafTensor
           ⟨(Xn (n + 1)).presheaf, (Xn (n + 1)).IsSheaf⟩).obj
             (Stacks.ClosedImmersion.idealSheaf (i n).toLRSHom.toShHom)).obj (M (n + 1))))) ∧
-      IsZero (((moduleGlobalSections (Xn (n + 1))).rightDerived 1).obj (M (n + 1))) := by
+      IsZero (((AlgebraicGeometry.moduleGlobalSections (Xn (n + 1))).rightDerived 1).obj (M (n + 1))) := by
     intro n hn
     have := hnoeth (n + 1)
     have := hM (n + 1)
@@ -537,12 +537,12 @@ theorem surjective_transitionSections_of_isZero_rightDerived_one
       (fun k => baseFunction I n (q (n + 1)) (a n k))
       (fun k => appTop_baseFunction I n (q n) (q (n + 1)) (i n) (hcart n) _ (hmem n k))
       (ker_app_le_span I n (q n) (q (n + 1)) (i n) (hcart n) (a n) (ha n))
-      (fun j k => ?_) (hn.of_iso (((moduleGlobalSections (Xn n)).rightDerived 1).mapIso (θ n)))
+      (fun j k => ?_) (hn.of_iso (((AlgebraicGeometry.moduleGlobalSections (Xn n)).rightDerived 1).mapIso (θ n)))
     rw [← baseFunction_mul]
     refine baseFunction_eq_zero I n (q (n + 1)) _ ?_
     exact Ideal.pow_le_pow_right (by omega)
       (pow_add I (n + 1) (n + 1) ▸ Ideal.mul_mem_mul (hmem n j) (hmem n k))
-  have hall : ∀ n, IsZero (((moduleGlobalSections (Xn n)).rightDerived 1).obj (M n)) := by
+  have hall : ∀ n, IsZero (((AlgebraicGeometry.moduleGlobalSections (Xn n)).rightDerived 1).obj (M n)) := by
     intro n
     induction n with
     | zero => exact hvan

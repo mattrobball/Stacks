@@ -41,15 +41,17 @@ This module proves the fpqc case.
 * [Stacks Project, Tag 06ER](https://stacks.math.columbia.edu/tag/06ER)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 universe u v
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /- Lean v4.35.0: instance search for these limits on presheaves of the big fppf site times out;
 supply them directly. -/
@@ -98,20 +100,20 @@ theorem points_jointly_surjective_of_isFpqcCovering
   refine Set.eq_univ_iff_forall.mpr fun p ↦ ?_
   obtain ⟨p, rfl⟩ := Quot.exists_rep p
   let T : BigAffineFppf B S hS := ⟨p.siteObject, by
-    change IsAffine (Spec (.of p.carrier))
+    change AlgebraicGeometry.IsAffine (AlgebraicGeometry.Spec (.of p.carrier))
     infer_instance⟩
   let Vmap : p.siteObject ⟶ V := p.value
   obtain ⟨W, _, hW, hfactor⟩ := hc.2 T (yoneda.map Vmap)
   let F := BigAffineFppf.toScheme B S hS
   have hflatMem : Presieve.ofArrows
       (fun j => F.obj (W.X j)) (fun j => F.map (W.f j)) ∈
-        Scheme.precoverage (@Flat.{u}) (F.obj T) := by
-    change Presieve.map F W.presieve₀ ∈ Scheme.fpqcPrecoverage (F.obj T) at hW
-    change (Presieve.map F W.presieve₀ ∈ Scheme.qcPrecoverage (F.obj T)) ∧
-      Presieve.map F W.presieve₀ ∈ Scheme.precoverage (@Flat.{u}) (F.obj T) at hW
+        AlgebraicGeometry.Scheme.precoverage (@AlgebraicGeometry.Flat.{u}) (F.obj T) := by
+    change Presieve.map F W.presieve₀ ∈ AlgebraicGeometry.Scheme.fpqcPrecoverage (F.obj T) at hW
+    change (Presieve.map F W.presieve₀ ∈ AlgebraicGeometry.Scheme.qcPrecoverage (F.obj T)) ∧
+      Presieve.map F W.presieve₀ ∈ AlgebraicGeometry.Scheme.precoverage (@AlgebraicGeometry.Flat.{u}) (F.obj T) at hW
     simpa [PreZeroHypercover.presieve₀_map, PreZeroHypercover.presieve₀] using hW.2
-  have hjoint := (Scheme.ofArrows_mem_precoverage_iff (P := (@Flat.{u} :
-      MorphismProperty Scheme.{u}))).mp hflatMem |>.1
+  have hjoint := (AlgebraicGeometry.Scheme.ofArrows_mem_precoverage_iff (P := (@AlgebraicGeometry.Flat.{u} :
+      MorphismProperty AlgebraicGeometry.Scheme.{u}))).mp hflatMem |>.1
   obtain ⟨j, y, hy⟩ := hjoint (IsLocalRing.closedPoint p.carrier)
   obtain ⟨i, a, ha⟩ := hfactor j
   let Wsite := (BigAffineFppf.inclusion B S hS).obj (W.X j)
@@ -143,7 +145,7 @@ spaces in the sense of Stacks 03FR. -/
 theorem chart_map_isEtale
     {F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
     (U : BigFppfOver B S hS) (a : yoneda.obj U ⟶ F)
-    (ha : (MorphismProperty.inverseImage (@Etale.{u} : MorphismProperty Scheme.{u})
+    (ha : (MorphismProperty.inverseImage (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf a) :
     IsEtale B S hS a :=
   (isEtale_iff_presheaf_of_yoneda B S hS a).2 ha
@@ -159,29 +161,29 @@ theorem isFpqcCovering_yoneda_of_isCovering
     Presieve.ofArrows
       (fun i => (BigFppfOver.toScheme B S hS).obj (U i))
       (fun i => (BigFppfOver.toScheme B S hS).map (f i)) ∈
-      Scheme.fpqcPrecoverage ((BigFppfOver.toScheme B S hS).obj V) := by
+      AlgebraicGeometry.Scheme.fpqcPrecoverage ((BigFppfOver.toScheme B S hS).obj V) := by
   rcases hcover with ⟨_, _, hc⟩
   let T := BigFppfOver.toScheme B S hS
-  let Xi : I → Scheme.{u} := fun i => T.obj (U i)
+  let Xi : I → AlgebraicGeometry.Scheme.{u} := fun i => T.obj (U i)
   let gi : ∀ i, Xi i ⟶ T.obj V := fun i => T.map (f i)
   have hpoints := points_jointly_surjective_of_isFpqcCovering B S hS U V f hc
   have hsurj := scheme_family_jointly_surjective_of_points B S hS U V f hpoints
-  have hflat : ∀ i, Flat (gi i) := fun i =>
+  have hflat : ∀ i, AlgebraicGeometry.Flat (gi i) := fun i =>
     (hc.1 i) (U i) V (𝟙 (yoneda.obj (U i))) (𝟙 (yoneda.obj V)) (f i)
       (presheaf_etale_id B S hS (U i)) (presheaf_etale_id B S hS V) (by simp)
-  let : Scheme.JointlySurjective (Scheme.precoverage (@Flat.{u})) := by
+  let : AlgebraicGeometry.Scheme.JointlySurjective (AlgebraicGeometry.Scheme.precoverage (@AlgebraicGeometry.Flat.{u})) := by
     refine ⟨fun R hR x ↦ ?_⟩
     rcases hR with ⟨hjs, _⟩
-    rw [Scheme.jointlySurjectivePrecoverage,
+    rw [AlgebraicGeometry.Scheme.jointlySurjectivePrecoverage,
       Presieve.mem_comap_jointlySurjectivePrecoverage_iff] at hjs
     exact hjs x
-  let C : (T.obj V).Cover (Scheme.precoverage (@Flat.{u} : MorphismProperty Scheme.{u})) :=
-    Scheme.Cover.mkOfCovers I Xi gi hsurj hflat
-  have hqc : QuasiCompactCover C.toPreZeroHypercover := by
+  let C : (T.obj V).Cover (AlgebraicGeometry.Scheme.precoverage (@AlgebraicGeometry.Flat.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})) :=
+    AlgebraicGeometry.Scheme.Cover.mkOfCovers I Xi gi hsurj hflat
+  have hqc : AlgebraicGeometry.QuasiCompactCover C.toPreZeroHypercover := by
     refine ⟨fun {O} hO => ?_⟩
     let W : (T.obj V).affineOpens := ⟨O, hO⟩
     let hW : B.Contains W.val.toScheme := by
-      change W.val.toScheme.size < B.cutoff
+      change (AlgebraicGeometry.Scheme.size W.val.toScheme) < B.cutoff
       exact (Scheme.size_coe_opens_le (T.obj V) W.val).trans_lt V.left.property
     let j : B.inclusion.obj (B.obj hW) ⟶ B.inclusion.obj V.left := by
       change W.val.toScheme ⟶ T.obj V
@@ -189,7 +191,7 @@ theorem isFpqcCovering_yoneda_of_isCovering
     let m : B.obj hW ⟶ V.left := B.inclusion.preimage j
     let Tsite : BigFppfOver B S hS := Over.mk (m ≫ V.hom)
     let Taff : BigAffineFppf B S hS := ⟨Tsite, by
-      change IsAffine W.val.toScheme
+      change AlgebraicGeometry.IsAffine W.val.toScheme
       exact W.property⟩
     let qsite : Tsite ⟶ V := Over.homMk m (by simp [Tsite])
     have hq : T.map qsite = W.val.ι := by
@@ -201,16 +203,16 @@ theorem isFpqcCovering_yoneda_of_isCovering
       { I₀ := R.I₀
         X j := A.obj (R.X j)
         f j := A.map (R.f j) }
-    have hR' : Presieve.ofArrows Rsch.X Rsch.f ∈ Scheme.fpqcPrecoverage (A.obj Taff) := by
-      change Presieve.map A R.presieve₀ ∈ Scheme.fpqcPrecoverage (A.obj Taff) at hR
+    have hR' : Presieve.ofArrows Rsch.X Rsch.f ∈ AlgebraicGeometry.Scheme.fpqcPrecoverage (A.obj Taff) := by
+      change Presieve.map A R.presieve₀ ∈ AlgebraicGeometry.Scheme.fpqcPrecoverage (A.obj Taff) at hR
       simpa [Rsch, PreZeroHypercover.presieve₀_map, PreZeroHypercover.presieve₀] using hR
     have hparts :
-        Presieve.ofArrows Rsch.X Rsch.f ∈ Scheme.qcPrecoverage (A.obj Taff) ∧
+        Presieve.ofArrows Rsch.X Rsch.f ∈ AlgebraicGeometry.Scheme.qcPrecoverage (A.obj Taff) ∧
           Presieve.ofArrows Rsch.X Rsch.f ∈
-            Scheme.precoverage (@Flat.{u} : MorphismProperty Scheme.{u}) (A.obj Taff) :=
+            AlgebraicGeometry.Scheme.precoverage (@AlgebraicGeometry.Flat.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}) (A.obj Taff) :=
       hR'
-    have hRqc : QuasiCompactCover Rsch :=
-      (Scheme.presieve₀_mem_qcPrecoverage_iff).mp hparts.1
+    have hRqc : AlgebraicGeometry.QuasiCompactCover Rsch :=
+      (AlgebraicGeometry.Scheme.presieve₀_mem_qcPrecoverage_iff).mp hparts.1
     choose k a ha using hfactor
     let ai (j : R.I₀) : (BigAffineFppf.inclusion B S hS).obj (R.X j) ⟶ U (k j) :=
       yoneda.preimage (a j)
@@ -223,13 +225,13 @@ theorem isFpqcCovering_yoneda_of_isCovering
       exact congrArg T.map hsite
     have hcompact : IsCompactOpenCovered (fun j => (Rsch.f j).base)
         (Set.univ : Set (A.obj Taff)) :=
-      QuasiCompactCover.isCompactOpenCovered_of_isCompact Rsch
+      AlgebraicGeometry.QuasiCompactCover.isCompactOpenCovered_of_isCompact Rsch
         (U := (⊤ : (A.obj Taff).Opens)) isCompact_univ
     let rj : ∀ j, Rsch.X j → T.obj V := fun j => (Rsch.f j ≫ T.map qsite).base
     have hcompactOpen : IsCompactOpenCovered rj (Set.range (T.map qsite).base) := by
       obtain ⟨s, hs, O, hcompactO, hcover⟩ := hcompact
       refine ⟨s, hs, O, hcompactO, ?_⟩
-      simpa [rj, Scheme.Hom.comp_base, Set.image_iUnion, Set.image_image,
+      simpa [rj, AlgebraicGeometry.Scheme.Hom.comp_base, Set.image_iUnion, Set.image_image,
         Set.image_univ] using congrArg (Set.image (T.map qsite).base) hcover
     have hcompactCover : IsCompactOpenCovered (fun i => (gi i).base)
         (Set.range (T.map qsite).base) := by
@@ -239,21 +241,21 @@ theorem isFpqcCovering_yoneda_of_isCovering
       · exact fun j => (aj j).continuous
       · intro j
         funext x
-        simpa [rj, ajt, Function.comp_apply, Scheme.Hom.comp_base] using
+        simpa [rj, ajt, Function.comp_apply, AlgebraicGeometry.Scheme.Hom.comp_base] using
           (congrArg (fun k => k.base x) (hfactorScheme j)).symm
       · exact fun i => (gi i).continuous
       · rw [hq]
-        exact IsOpenImmersion.isOpen_range _
+        exact AlgebraicGeometry.IsOpenImmersion.isOpen_range _
       · exact hcompactOpen
     have hrange : Set.range (T.map qsite).base = (W.val : Set (T.obj V)) := by
       rw [hq]
-      exact Scheme.Opens.range_ι W.val
+      exact AlgebraicGeometry.Scheme.Opens.range_ι W.val
     change IsCompactOpenCovered (fun i => (gi i).base) (↑O : Set (T.obj V))
     rwa [← hrange]
   let C' := C.ofQuasiCompactCover
-  change Presieve.ofArrows Xi gi ∈ Scheme.fpqcPrecoverage (T.obj V)
-  simpa [C, C', Xi, gi, T, Scheme.fpqcPrecoverage, Scheme.propQCPrecoverage,
-    Scheme.Cover.ofQuasiCompactCover, Scheme.Cover.mkOfCovers] using C'.mem₀
+  change Presieve.ofArrows Xi gi ∈ AlgebraicGeometry.Scheme.fpqcPrecoverage (T.obj V)
+  simpa [C, C', Xi, gi, T, AlgebraicGeometry.Scheme.fpqcPrecoverage, AlgebraicGeometry.Scheme.propQCPrecoverage,
+    AlgebraicGeometry.Scheme.Cover.ofQuasiCompactCover, AlgebraicGeometry.Scheme.Cover.mkOfCovers] using C'.mem₀
 
 /-- Composing an fpqc covering of algebraic spaces over `S` with a surjective étale scheme
 atlas of each of its members gives an fpqc covering, indexed by the members paired with a
@@ -263,9 +265,9 @@ theorem etale_atlases_comp_isFpqcCovering
     (g : ∀ i, Z i ⟶ V)
     (hbase : Topology.IsCovering .fpqc B S hS (fun i => (Z i).obj) (fun i => (g i).hom))
     (U : I → BigFppfOver B S hS) (a : ∀ i, yoneda.obj (U i) ⟶ (Z i).obj)
-    (hsurj : ∀ i, (MorphismProperty.inverseImage (@Surjective.{u} : MorphismProperty Scheme.{u})
+    (hsurj : ∀ i, (MorphismProperty.inverseImage (@AlgebraicGeometry.Surjective.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf (a i))
-    (hetale : ∀ i, (MorphismProperty.inverseImage (@Etale.{u} : MorphismProperty Scheme.{u})
+    (hetale : ∀ i, (MorphismProperty.inverseImage (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf (a i)) :
     Topology.IsCovering .fpqc B S hS
       (fun p : Σ _ : I, PUnit.{v + 1} => yoneda.obj (U p.1))
@@ -311,16 +313,16 @@ private theorem exists_scheme_cover_of_atlases
     (qi : ∀ i, Ai i ⟶ representedAlgebraicSpace B S hS U)
     (hAi : Topology.IsCovering .fpqc B S hS (fun i => (Ai i).obj) (fun i => (qi i).hom))
     (Wi : I → BigFppfOver B S hS) (wi : ∀ i, yoneda.obj (Wi i) ⟶ (Ai i).obj)
-    (hsurjWi : ∀ i, (MorphismProperty.inverseImage (@Surjective.{u} : MorphismProperty Scheme.{u})
+    (hsurjWi : ∀ i, (MorphismProperty.inverseImage (@AlgebraicGeometry.Surjective.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf (wi i))
-    (hetaleWi : ∀ i, (MorphismProperty.inverseImage (@Etale.{u} : MorphismProperty Scheme.{u})
+    (hetaleWi : ∀ i, (MorphismProperty.inverseImage (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf (wi i)) :
     ∃ d : ∀ p : Σ _ : I, PUnit.{v + 1}, Wi p.1 ⟶ U,
       (∀ p, yoneda.map (d p) = wi p.1 ≫ (qi p.1).hom) ∧
       Presieve.ofArrows
         (fun p : Σ _ : I, PUnit.{v + 1} => (BigFppfOver.toScheme B S hS).obj (Wi p.1))
         (fun p => (BigFppfOver.toScheme B S hS).map (d p)) ∈
-        Scheme.fpqcPrecoverage ((BigFppfOver.toScheme B S hS).obj U) := by
+        AlgebraicGeometry.Scheme.fpqcPrecoverage ((BigFppfOver.toScheme B S hS).obj U) := by
   let d : ∀ p : Σ _ : I, PUnit.{v + 1}, Wi p.1 ⟶ U :=
     fun p => yoneda.preimage (wi p.1 ≫ (qi p.1).hom)
   have hd (p : Σ _ : I, PUnit.{v + 1}) : yoneda.map (d p) = wi p.1 ≫ (qi p.1).hom := by
@@ -335,12 +337,12 @@ private theorem presheaf_etale_comp_of_isPullback
     {X Z A : AlgebraicSpaces B S hS} (U W : BigFppfOver B S hS) (a : yoneda.obj U ⟶ X.obj)
     (g : Z ⟶ X) (q : A ⟶ representedAlgebraicSpace B S hS U) (r : A ⟶ Z)
     (hpb : IsPullback q r (ObjectProperty.homMk a : representedAlgebraicSpace B S hS U ⟶ X) g)
-    (ha : (MorphismProperty.inverseImage (@Etale.{u} : MorphismProperty Scheme.{u})
+    (ha : (MorphismProperty.inverseImage (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf a)
     (w : yoneda.obj W ⟶ A.obj)
-    (hw : (MorphismProperty.inverseImage (@Etale.{u} : MorphismProperty Scheme.{u})
+    (hw : (MorphismProperty.inverseImage (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf w) :
-    (MorphismProperty.inverseImage (@Etale.{u} : MorphismProperty Scheme.{u})
+    (MorphismProperty.inverseImage (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf (w ≫ r.hom) :=
   (isEtale_iff_presheaf_of_yoneda B S hS _).1 <| isEtale_comp B S hS
     (chart_map_isEtale B S hS W w hw)
@@ -350,17 +352,17 @@ private theorem presheaf_etale_comp_of_isPullback
 
 /-- The chart condition `AlgebraicGeometry.Space.HoldsOnEveryEtaleChart`, read as a property of
 morphisms of the category of algebraic spaces over `S`, respects isomorphisms. -/
-theorem holdsOnEveryEtaleChart_respectsIso (P : MorphismProperty Scheme.{u}) :
+theorem holdsOnEveryEtaleChart_respectsIso (P : MorphismProperty AlgebraicGeometry.Scheme.{u}) :
     MorphismProperty.RespectsIso
       (fun ⦃F G : AlgebraicSpaces B S hS⦄ (f : F ⟶ G) =>
         HoldsOnEveryEtaleChart B S hS P f.hom) := by
   let C := AlgebraicSpaces B S hS
   let Cobj : ObjectProperty ((BigFppfOver B S hS)ᵒᵖ ⥤ Type u) := IsAlgebraicSpace B S hS
   let Q : MorphismProperty C := fun {F G} f => HoldsOnEveryEtaleChart B S hS P f.hom
-  let E0 := MorphismProperty.inverseImage (@Etale.{u} : MorphismProperty Scheme.{u})
+  let E0 := MorphismProperty.inverseImage (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
     (BigFppfOver.toScheme B S hS)
   let E := E0.presheaf
-  let : MorphismProperty.RespectsIso (@Etale.{u} : MorphismProperty Scheme.{u}) :=
+  let : MorphismProperty.RespectsIso (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}) :=
     MorphismProperty.IsStableUnderBaseChange.respectsIso
   let : E0.RespectsIso := MorphismProperty.RespectsIso.inverseImage _ _
   let : E.RespectsIso := MorphismProperty.relative_respectsIso E0
@@ -390,13 +392,13 @@ on the source for the fpqc topology of schemes, then the associated property
 `AlgebraicGeometry.Space.HoldsOnEveryEtaleChart B S hS P` of morphisms of algebraic spaces over `S`
 is local on the source for the fpqc topology of algebraic spaces. -/
 theorem isLocalAtSource_fpqc_of_schemes
-    (P : MorphismProperty Scheme.{u}) (hP : IsEtaleLocalOnSourceAndTarget P)
-    [P.IsLocalAtSource Scheme.fpqcPrecoverage] :
+    (P : MorphismProperty AlgebraicGeometry.Scheme.{u}) (hP : IsEtaleLocalOnSourceAndTarget P)
+    [P.IsLocalAtSource AlgebraicGeometry.Scheme.fpqcPrecoverage] :
     MorphismProperty.IsLocalAtSource
       (fun ⦃F G : AlgebraicSpaces B S hS⦄ (f : F ⟶ G) =>
         HoldsOnEveryEtaleChart B S hS P f.hom)
       (Topology.precoverage.{u, v} .fpqc B S hS) := by
-  have hlocal : P.IsLocalAtSource Scheme.fpqcPrecoverage := ‹_›
+  have hlocal : P.IsLocalAtSource AlgebraicGeometry.Scheme.fpqcPrecoverage := ‹_›
   let C := AlgebraicSpaces B S hS
   let Q : MorphismProperty C := fun {F G} f => HoldsOnEveryEtaleChart B S hS P f.hom
   let T := BigFppfOver.toScheme B S hS
@@ -507,3 +509,4 @@ theorem isLocalAtSource_fpqc_of_schemes
 end AlgebraicGeometry.Space
 
 end
+end Stacks

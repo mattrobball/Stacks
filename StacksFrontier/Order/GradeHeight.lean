@@ -30,7 +30,9 @@ dimension of the local ring is the largest drop of the dimension function to a g
 
 @[expose] public section
 
+namespace Stacks
 namespace Order
+open scoped _root_.Order
 
 variable {α : Type*} [PartialOrder α] {δ : α → ℤ}
 
@@ -81,10 +83,10 @@ theorem exists_ltSeries_of_grade (hδ : StrictMono δ) (hcov : ∀ a b : α, a �
 minimal point, the grade is nonnegative and the height of a point is its grade. -/
 theorem height_eq_of_grade (hδ : StrictMono δ) (hcov : ∀ a b : α, a ⋖ b → δ b = δ a + 1)
     (hmin : ∀ a : α, IsMin a → δ a = 0) (hbelow : ∀ a : α, ∃ c ≤ a, IsMin c) (x : α) :
-    0 ≤ δ x ∧ height x = ((δ x).toNat : ℕ∞) := by
+    0 ≤ δ x ∧ Order.height x = ((δ x).toNat : ℕ∞) := by
   obtain ⟨c, hcx, hc⟩ := hbelow x
   have h0 : 0 ≤ δ x := hmin c hc ▸ hδ.monotone hcx
-  refine ⟨h0, le_antisymm (height_le fun p hp => ?_) ?_⟩
+  refine ⟨h0, le_antisymm (Order.height_le fun p hp => ?_) ?_⟩
   · obtain ⟨c', hc'p, hc'⟩ := hbelow p.head
     have h1 := length_le_of_grade hδ p
     have h2 : 0 ≤ δ p.head := hmin c' hc' ▸ hδ.monotone hc'p
@@ -92,16 +94,16 @@ theorem height_eq_of_grade (hδ : StrictMono δ) (hcov : ∀ a b : α, a ⋖ b �
     exact_mod_cast (show p.length ≤ (δ x).toNat by omega)
   · obtain ⟨p, hph, hpl, hpn⟩ := exists_ltSeries_of_grade hδ hcov hcx
     rw [hmin c hc, sub_zero] at hpn
-    have := length_le_height (p := p) hpl.le
+    have := Order.length_le_height (p := p) hpl.le
     exact (by exact_mod_cast (show (δ x).toNat = p.length by omega) :
       ((δ x).toNat : ℕ∞) = p.length) ▸ this
 
 /-- A chain from `x` to a point `η ≥ x` gives the lower bound `δ η - δ x` for the coheight. -/
 private theorem toNat_le_coheight_of_grade (hδ : StrictMono δ)
     (hcov : ∀ a b : α, a ⋖ b → δ b = δ a + 1) {x η : α} (hxη : x ≤ η) :
-    (((δ η - δ x).toNat : ℕ) : ℕ∞) ≤ coheight x := by
+    (((δ η - δ x).toNat : ℕ) : ℕ∞) ≤ Order.coheight x := by
   obtain ⟨p, hph, hpl, hpn⟩ := exists_ltSeries_of_grade hδ hcov hxη
-  have := length_le_coheight (p := p) hph.ge
+  have := Order.length_le_coheight (p := p) hph.ge
   exact (by exact_mod_cast (show (δ η - δ x).toNat = p.length by omega) :
     (((δ η - δ x).toNat : ℕ) : ℕ∞) = p.length) ▸ this
 
@@ -119,23 +121,23 @@ private theorem exists_isMax_length_le_of_grade (hδ : StrictMono δ)
 is no longer than `δ η - δ x` for some maximal `η ≥ x`, and such a length is attained. -/
 theorem coheight_eq_of_grade (hδ : StrictMono δ) (hcov : ∀ a b : α, a ⋖ b → δ b = δ a + 1)
     (habove : ∀ a : α, ∃ η, a ≤ η ∧ IsMax η) (x : α) :
-    coheight x = ⨆ (η : α) (_ : x ≤ η ∧ IsMax η), (((δ η - δ x).toNat : ℕ) : ℕ∞) := by
-  refine le_antisymm (coheight_le fun p hp => ?_) (iSup₂_le fun η ⟨hxη, _⟩ => ?_)
+    Order.coheight x = ⨆ (η : α) (_ : x ≤ η ∧ IsMax η), (((δ η - δ x).toNat : ℕ) : ℕ∞) := by
+  refine le_antisymm (Order.coheight_le fun p hp => ?_) (iSup₂_le fun η ⟨hxη, _⟩ => ?_)
   · obtain ⟨η, hxη, hη, h⟩ := exists_isMax_length_le_of_grade hδ habove p hp
     exact le_trans (by exact_mod_cast h) (le_iSup₂_of_le η ⟨hxη, hη⟩ le_rfl)
   · exact toNat_le_coheight_of_grade hδ hcov hxη
 
 /-- A chain from `x` to a point `η ≥ x` gives the lower bound `δ η - δ x` for the coheight. -/
 theorem le_coheight_of_grade (hδ : StrictMono δ) (hcov : ∀ a b : α, a ⋖ b → δ b = δ a + 1)
-    {x η : α} (hxη : x ≤ η) : (((δ η - δ x).toNat : ℕ) : ℕ∞) ≤ coheight x :=
+    {x η : α} (hxη : x ≤ η) : (((δ η - δ x).toNat : ℕ) : ℕ∞) ≤ Order.coheight x :=
   toNat_le_coheight_of_grade hδ hcov hxη
 
 /-- If every point lies below a maximal point and the maximal points above `x` have grade at
 most `m`, the coheight of `x` is at most `m - δ x`. -/
 theorem coheight_le_of_grade (hδ : StrictMono δ) (habove : ∀ a : α, ∃ η, a ≤ η ∧ IsMax η)
     {x : α} {m : ℤ} (hm : ∀ η, x ≤ η → IsMax η → δ η ≤ m) :
-    coheight x ≤ (((m - δ x).toNat : ℕ) : ℕ∞) := by
-  refine coheight_le fun p hp => ?_
+    Order.coheight x ≤ (((m - δ x).toNat : ℕ) : ℕ∞) := by
+  refine Order.coheight_le fun p hp => ?_
   obtain ⟨η, hxη, hη, h⟩ := exists_isMax_length_le_of_grade hδ habove p hp
   have := hm η hxη hη
   exact_mod_cast h.trans (by omega : (δ η - δ x).toNat ≤ (m - δ x).toNat)
@@ -147,11 +149,11 @@ theorem height_add_coheight_eq_iff_of_grade (hδ : StrictMono δ)
     (hcov : ∀ a b : α, a ⋖ b → δ b = δ a + 1) (hmin : ∀ a : α, IsMin a → δ a = 0)
     (hbelow : ∀ a : α, ∃ c ≤ a, IsMin c) (habove : ∀ a : α, ∃ η, a ≤ η ∧ IsMax η) (x : α)
     (m : ℕ) (hm : ∀ η, x ≤ η → IsMax η → δ η ≤ m) :
-    height x + coheight x = (m : ℕ∞) ↔ ∃ η, x ≤ η ∧ IsMax η ∧ δ η = m := by
+    Order.height x + Order.coheight x = (m : ℕ∞) ↔ ∃ η, x ≤ η ∧ IsMax η ∧ δ η = m := by
   obtain ⟨h0, hh⟩ := height_eq_of_grade hδ hcov hmin hbelow x
   have hup := coheight_le_of_grade hδ habove hm
-  obtain ⟨c, hc⟩ : ∃ c : ℕ, coheight x = c :=
-    ⟨(coheight x).toNat, (ENat.natCast_toNat (ne_top_of_le_ne_top (by simp) hup)).symm⟩
+  obtain ⟨c, hc⟩ : ∃ c : ℕ, Order.coheight x = c :=
+    ⟨(Order.coheight x).toNat, (ENat.natCast_toNat (ne_top_of_le_ne_top (by simp) hup)).symm⟩
   rw [hc] at hup
   rw [hh, hc]
   have hup' : c ≤ ((m : ℤ) - δ x).toNat := by exact_mod_cast hup
@@ -178,3 +180,4 @@ theorem height_add_coheight_eq_iff_of_grade (hδ : StrictMono δ)
     omega
 
 end Order
+end Stacks

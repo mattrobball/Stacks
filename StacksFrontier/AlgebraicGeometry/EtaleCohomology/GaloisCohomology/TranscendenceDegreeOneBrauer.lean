@@ -53,6 +53,7 @@ compares two cardinals; `PUnit` in the right universe is used for this.
   transcendence-degree-one extension as a colimit of finitely generated ones.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
 universe u v
@@ -131,3 +132,4 @@ theorem brauerGroup_eq_one_of_module_finite_of_essFiniteType_trdeg_eq_one
   exact brauerGroup_eq_one_of_essFiniteType_trdeg_eq_one k K' htr y
 
 end
+end Stacks

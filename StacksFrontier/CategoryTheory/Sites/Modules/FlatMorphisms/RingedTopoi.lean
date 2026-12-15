@@ -34,9 +34,10 @@ of that morphism's structure map.
 * [Stacks Project, Tag 04JB](https://stacks.math.columbia.edu/tag/04JB)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory CategoryTheory.Limits
 
 universe v u w v' u' w'
 
@@ -59,3 +60,4 @@ end AlgebraicGeometry.RingedToposHom
 add_to_stacks 04JB "flat morphisms of ringed sites" AlgebraicGeometry.RingedSite.Hom.IsFlat
 
 end
+end Stacks

@@ -54,13 +54,15 @@ they are proved.
 * [Stacks Project, Tag 0D3D](https://stacks.math.columbia.edu/tag/0D3D)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe w u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 variable (B : BigFppfSite.{u})
 
@@ -69,7 +71,7 @@ variable (B : BigFppfSite.{u})
 0D3D over the terminal scheme (`h0D3D`), the forgetful 1-morphism of Stacks 0D3Y from `Polarized`
 to `Spaces'_{fp, flat, proper}` is algebraic in the sense of Stacks 06CF. -/
 theorem isAlgebraicMorphism_forgetPolarizationBased_of
-    (h0D40 : (polarizedProjection B).IsStack B.topology)
+    (h0D40 : (CategoryTheory.Functor.IsStack (polarizedProjection B) B.topology))
     (h0D04 : ∀ X₀ : CartesianProperFlatSpaces B integerBase B.contains_integerBase,
       Stack.IsAlgebraicStack.{u, w} B integerBase B.contains_integerBase
         (Space.picardCFG (Space.modulePushforwardCoherence B integerBase B.contains_integerBase)
@@ -155,3 +157,4 @@ theorem isAlgebraicMorphism_forgetPolarizationBased_of_h09DS
 end AlgebraicGeometry
 
 end
+end Stacks

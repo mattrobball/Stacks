@@ -28,15 +28,17 @@ of all schemes.
 * [Stacks Project, Tag 04U9](https://stacks.math.columbia.edu/tag/04U9)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-- **The square of a strongly cartesian morphism between represented families.** Let
 `m : A ⟶ C` be a strongly cartesian morphism of algebraic spaces over varying schemes whose
@@ -86,3 +88,4 @@ theorem isPullback_toScheme_preimage_of_isStronglyCartesian
 end AlgebraicGeometry
 
 end
+end Stacks

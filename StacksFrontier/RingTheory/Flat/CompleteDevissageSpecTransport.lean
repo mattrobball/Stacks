@@ -98,6 +98,7 @@ injective.
 * [Stacks Project, Tag 05I0](https://stacks.math.columbia.edu/tag/05I0)
 -/
 
+namespace Stacks
 @[expose] public section
 
 open AlgebraicGeometry CategoryTheory TensorProduct TopologicalSpace
@@ -303,7 +304,7 @@ public noncomputable def TensorProduct.congrRingEquiv {B : Type u} [CommRing B] 
     [CommRing T] [Algebra B T] {T' : Type v'} [CommRing T'] [Algebra B T'] (Φ : T ≃+* T')
     (hΦ : ∀ b : B, Φ (algebraMap B T b) = algebraMap B T' b) (M : Type w) [AddCommGroup M]
     [Module B M] : TensorProduct B T M ≃+ TensorProduct B T' M :=
-  (TensorProduct.congr (Φ.toLinearEquivOfAlgebraMap hΦ) (LinearEquiv.refl B M)).toAddEquiv
+  (TensorProduct.congr ((RingEquiv.toLinearEquivOfAlgebraMap Φ hΦ)) (LinearEquiv.refl B M)).toAddEquiv
 
 /-- `TensorProduct.congrRingEquiv` on a generator. -/
 @[simp]
@@ -534,6 +535,7 @@ end Fiber
 /-! ### The transport of a complete dévissage -/
 
 namespace Module
+open scoped _root_.Module
 
 variable {R : Type u} {S : Type v} {N : Type w} [CommRing R] [CommRing S] [Algebra R S]
   [Algebra.FiniteType R S] [AddCommGroup N] [Module S N] [Module.Finite S N]
@@ -609,7 +611,7 @@ maps `alpha i` are literally the old ones, only the `R'`-algebra structures bein
       finiteM := D.finiteM
       initial_surjective := D.initial_surjective.comp eS.symm.surjective
       initial_finitePresentation :=
-        RingHom.FinitePresentation.comp D.initial_finitePresentation eS.symm.finitePresentation
+        RingHom.FinitePresentation.comp D.initial_finitePresentation (RingEquiv.finitePresentation eS.symm)
       transition_surjective := D.transition_surjective
       transition_finitePresentation := D.transition_finitePresentation
       left_finite := D.left_finite
@@ -624,7 +626,7 @@ maps `alpha i` are literally the old ones, only the `R'`-algebra structures bein
         have hiso : IsIso (CommRingCat.ofHom eR.symm.toRingHom) :=
           (ConcreteCategory.isIso_iff_bijective _).mpr eR.symm.bijective
         rw [hc, CommRingCat.ofHom_comp, Spec.map_comp]
-        exact GeometricallyIrreducible.postcomp _ _
+        exact AlgebraicGeometry.GeometricallyIrreducible.postcomp _ _
       initialEquiv := AddEquiv.toLinearEquiv (eN.symm.trans D.initialEquiv.toAddEquiv)
         (fun c x => by
           have h1 : eN.symm (c • x) = eS.symm c • eN.symm x := by
@@ -790,3 +792,4 @@ public theorem nonempty_completeDevissageAt_ofRingEquiv
 end Module
 
 end
+end Stacks

@@ -32,7 +32,7 @@ complexes transport between models by `CategoryTheory.DerivedCategory.transferQO
 -- This file uses the locally small derived-category models below, which are not
 -- global instances (see `StacksFrontier.Homology.DerivedCategory.LocallySmall`):
 -- `D(𝒪_X)` for a scheme.
-attribute [local instance] AlgebraicGeometry.Scheme.Modules.hasDerivedCategory
+attribute [local instance] Stacks.AlgebraicGeometry.Scheme.Modules.hasDerivedCategory
 
 @[expose] public noncomputable section
 
@@ -54,22 +54,22 @@ variable (A : Type u) [Category.{v} A] [Abelian A] [MonoidalCategory A]
   [∀ X₁ X₂ X₃ : GradedObject ℤ A, GradedObject.HasGoodTensorTensor₂₃ X₁ X₂ X₃]
   [BraidedCategory (CochainComplex A ℤ)]
   (hres : ∀ G : CochainComplex A ℤ, ∃ (P : CochainComplex A ℤ) (f : P ⟶ G),
-    CochainComplex.KFlatBifunctor.KFlat (curriedTensor A) P ∧ QuasiIso f)
+    Stacks.CochainComplex.KFlatBifunctor.KFlat (curriedTensor A) P ∧ QuasiIso f)
 
 /-- **Invertibility of the image of a complex, through K-flat complexes.** `Q K` is invertible in
 `D(A)` exactly when there are K-flat complexes `P` and `P'` with `Q P ≅ Q K` and with
 `Q (P ⊗ P')` and `Q (P' ⊗ P)` both isomorphic to `Q 𝟙`. -/
-theorem isInvertible_Q_iff [HasDerivedCategory.{w} A] (K : CochainComplex A ℤ) :
-    letI := derivedMonoidal A hres
-    IsInvertible (DerivedCategory.Q.obj K) ↔
-      ∃ P P' : CochainComplex A ℤ, CochainComplex.KFlatBifunctor.KFlat (curriedTensor A) P ∧
-        CochainComplex.KFlatBifunctor.KFlat (curriedTensor A) P' ∧
+theorem _root_.Stacks.CochainComplex.KFlatMonoidal.isInvertible_Q_iff [HasDerivedCategory.{w} A] (K : CochainComplex A ℤ) :
+    letI := Stacks.CochainComplex.KFlatMonoidal.derivedMonoidal A hres
+    Stacks.CategoryTheory.MonoidalCategory.IsInvertible (DerivedCategory.Q.obj K) ↔
+      ∃ P P' : CochainComplex A ℤ, Stacks.CochainComplex.KFlatBifunctor.KFlat (curriedTensor A) P ∧
+        Stacks.CochainComplex.KFlatBifunctor.KFlat (curriedTensor A) P' ∧
         Nonempty (DerivedCategory.Q.obj P ≅ DerivedCategory.Q.obj K) ∧
         Nonempty (DerivedCategory.Q.obj (P ⊗ P') ≅
           DerivedCategory.Q.obj (𝟙_ (CochainComplex A ℤ))) ∧
         Nonempty (DerivedCategory.Q.obj (P' ⊗ P) ≅
           DerivedCategory.Q.obj (𝟙_ (CochainComplex A ℤ))) := by
-  let := derivedMonoidal A hres
+  let := Stacks.CochainComplex.KFlatMonoidal.derivedMonoidal A hres
   constructor
   · rintro ⟨h⟩
     obtain ⟨P, f, hP, hf⟩ := hres K
@@ -78,31 +78,31 @@ theorem isInvertible_Q_iff [HasDerivedCategory.{w} A] (K : CochainComplex A ℤ)
     let eP' : DerivedCategory.Q.obj P' ≅ h.inv :=
       asIso (DerivedCategory.Q.map f') ≪≫ DerivedCategory.Q.objObjPreimageIso h.inv
     exact ⟨P, P', hP, hP', ⟨eP⟩,
-      ⟨(derivedTensorIso A hres hP hP').symm ≪≫ tensorIso eP eP' ≪≫ h.isoLeft ≪≫
-        derivedUnitIso A hres⟩,
-      ⟨(derivedTensorIso A hres hP' hP).symm ≪≫ tensorIso eP' eP ≪≫ h.isoRight ≪≫
-        derivedUnitIso A hres⟩⟩
+      ⟨(Stacks.CochainComplex.KFlatMonoidal.derivedTensorIso A hres hP hP').symm ≪≫ tensorIso eP eP' ≪≫ h.isoLeft ≪≫
+        Stacks.CochainComplex.KFlatMonoidal.derivedUnitIso A hres⟩,
+      ⟨(Stacks.CochainComplex.KFlatMonoidal.derivedTensorIso A hres hP' hP).symm ≪≫ tensorIso eP' eP ≪≫ h.isoRight ≪≫
+        Stacks.CochainComplex.KFlatMonoidal.derivedUnitIso A hres⟩⟩
   · rintro ⟨P, P', hP, hP', ⟨eP⟩, ⟨e₁⟩, ⟨e₂⟩⟩
     exact ⟨⟨DerivedCategory.Q.obj P',
-      whiskerRightIso eP.symm _ ≪≫ derivedTensorIso A hres hP hP' ≪≫ e₁ ≪≫
-        (derivedUnitIso A hres).symm,
-      whiskerLeftIso _ eP.symm ≪≫ derivedTensorIso A hres hP' hP ≪≫ e₂ ≪≫
-        (derivedUnitIso A hres).symm⟩⟩
+      whiskerRightIso eP.symm _ ≪≫ Stacks.CochainComplex.KFlatMonoidal.derivedTensorIso A hres hP hP' ≪≫ e₁ ≪≫
+        (Stacks.CochainComplex.KFlatMonoidal.derivedUnitIso A hres).symm,
+      whiskerLeftIso _ eP.symm ≪≫ Stacks.CochainComplex.KFlatMonoidal.derivedTensorIso A hres hP' hP ≪≫ e₂ ≪≫
+        (Stacks.CochainComplex.KFlatMonoidal.derivedUnitIso A hres).symm⟩⟩
 
 /-- **Invertibility of the image of a complex does not depend on the model of `D(A)`**: if `Q K`
 is invertible for one choice of `HasDerivedCategory A`, it is invertible for any other. -/
-theorem isInvertible_Q_transfer (inst₁ : HasDerivedCategory.{w} A)
+theorem _root_.Stacks.CochainComplex.KFlatMonoidal.isInvertible_Q_transfer (inst₁ : HasDerivedCategory.{w} A)
     (inst₂ : HasDerivedCategory.{w'} A) (K : CochainComplex A ℤ)
-    (h : letI := inst₁; letI := derivedMonoidal A hres
-      IsInvertible (DerivedCategory.Q.obj K)) :
-    letI := inst₂; letI := derivedMonoidal A hres
-    IsInvertible (DerivedCategory.Q.obj K) := by
+    (h : letI := inst₁; letI := Stacks.CochainComplex.KFlatMonoidal.derivedMonoidal A hres
+      Stacks.CategoryTheory.MonoidalCategory.IsInvertible (DerivedCategory.Q.obj K)) :
+    letI := inst₂; letI := Stacks.CochainComplex.KFlatMonoidal.derivedMonoidal A hres
+    Stacks.CategoryTheory.MonoidalCategory.IsInvertible (DerivedCategory.Q.obj K) := by
   obtain ⟨P, P', hP, hP', ⟨eP⟩, ⟨e₁⟩, ⟨e₂⟩⟩ :=
-    (let := inst₁; isInvertible_Q_iff A hres K).1 h
-  exact (let := inst₂; isInvertible_Q_iff A hres K).2
-    ⟨P, P', hP, hP', ⟨DerivedCategory.transferQObjIso inst₁ inst₂ _ _ eP⟩,
-      ⟨DerivedCategory.transferQObjIso inst₁ inst₂ _ _ e₁⟩,
-      ⟨DerivedCategory.transferQObjIso inst₁ inst₂ _ _ e₂⟩⟩
+    (let := inst₁; Stacks.CochainComplex.KFlatMonoidal.isInvertible_Q_iff A hres K).1 h
+  exact (let := inst₂; Stacks.CochainComplex.KFlatMonoidal.isInvertible_Q_iff A hres K).2
+    ⟨P, P', hP, hP', ⟨Stacks.CategoryTheory.DerivedCategory.transferQObjIso inst₁ inst₂ _ _ eP⟩,
+      ⟨Stacks.CategoryTheory.DerivedCategory.transferQObjIso inst₁ inst₂ _ _ e₁⟩,
+      ⟨Stacks.CategoryTheory.DerivedCategory.transferQObjIso inst₁ inst₂ _ _ e₂⟩⟩
 
 end CochainComplex.KFlatMonoidal
 
@@ -123,9 +123,9 @@ attribute [local instance] SheafOfModules.monoidalCategorySheafTensor
 the model of `D(O)`**, for the monoidal structure of [Stacks, Tag 0FPT]. -/
 theorem isInvertible_Q_transfer (inst₁ : HasDerivedCategory.{w} (Mod R))
     (inst₂ : HasDerivedCategory.{w'} (Mod R)) (K : Complexes R)
-    (h : @MonoidalCategory.IsInvertible _ _ (@derivedMonoidal C _ J R _ _ inst₁)
+    (h : @CategoryTheory.MonoidalCategory.IsInvertible _ _ (@derivedMonoidal C _ J R _ _ inst₁)
       ((@DerivedCategory.Q (Mod R) _ _ inst₁).obj K)) :
-    @MonoidalCategory.IsInvertible _ _ (@derivedMonoidal C _ J R _ _ inst₂)
+    @CategoryTheory.MonoidalCategory.IsInvertible _ _ (@derivedMonoidal C _ J R _ _ inst₂)
       ((@DerivedCategory.Q (Mod R) _ _ inst₂).obj K) :=
   CochainComplex.KFlatMonoidal.isInvertible_Q_transfer (Mod R) (exists_kFlat_resolution R)
     inst₁ inst₂ K h
@@ -138,43 +138,43 @@ variable (X : Scheme.{u})
 
 /-- **Invertibility of the image of a complex of `𝒪_X`-modules does not depend on the model of
 `D(𝒪_X)`**, for the monoidal structure `AlgebraicGeometry.Scheme.Modules.derivedMonoidal`. -/
-theorem isInvertible_Q_transfer (inst₁ : HasDerivedCategory.{w} X.Modules)
+theorem _root_.Stacks.AlgebraicGeometry.Scheme.Modules.isInvertible_Q_transfer (inst₁ : HasDerivedCategory.{w} X.Modules)
     (inst₂ : HasDerivedCategory.{w'} X.Modules) (K : CochainComplex X.Modules ℤ)
-    (h : @MonoidalCategory.IsInvertible _ _ (@derivedMonoidal X inst₁)
+    (h : @Stacks.CategoryTheory.MonoidalCategory.IsInvertible _ _ (@Stacks.AlgebraicGeometry.Scheme.Modules.derivedMonoidal X inst₁)
       ((@DerivedCategory.Q X.Modules _ _ inst₁).obj K)) :
-    @MonoidalCategory.IsInvertible _ _ (@derivedMonoidal X inst₂)
+    @Stacks.CategoryTheory.MonoidalCategory.IsInvertible _ _ (@Stacks.AlgebraicGeometry.Scheme.Modules.derivedMonoidal X inst₂)
       ((@DerivedCategory.Q X.Modules _ _ inst₂).obj K) :=
   Stacks.SheafOfModules.DerivedMonoidal.isInvertible_Q_transfer (C := X.Opens) X.sheaf
     inst₁ inst₂ K h
 
 /-- Invertibility transports along isomorphisms with images of one complex at two models. -/
-private theorem isInvertible_of_iso_Q_transfer (inst₁ : HasDerivedCategory.{w} X.Modules)
+private theorem _root_.Stacks.AlgebraicGeometry.Scheme.Modules.isInvertible_of_iso_Q_transfer (inst₁ : HasDerivedCategory.{w} X.Modules)
     (inst₂ : HasDerivedCategory.{w'} X.Modules) (K : CochainComplex X.Modules ℤ)
     (E₁ : @DerivedCategory X.Modules _ _ inst₁) (E₂ : @DerivedCategory X.Modules _ _ inst₂)
     (e₁ : (@DerivedCategory.Q X.Modules _ _ inst₁).obj K ≅ E₁)
     (e₂ : (@DerivedCategory.Q X.Modules _ _ inst₂).obj K ≅ E₂)
-    (h : @MonoidalCategory.IsInvertible _ _ (@derivedMonoidal X inst₁) E₁) :
-    @MonoidalCategory.IsInvertible _ _ (@derivedMonoidal X inst₂) E₂ :=
-  @isInvertible_of_iso _ _ (@derivedMonoidal X inst₂) _ _ e₂
-    (isInvertible_Q_transfer X inst₁ inst₂ K
-      (@isInvertible_of_iso _ _ (@derivedMonoidal X inst₁) _ _ e₁.symm h))
+    (h : @Stacks.CategoryTheory.MonoidalCategory.IsInvertible _ _ (@Stacks.AlgebraicGeometry.Scheme.Modules.derivedMonoidal X inst₁) E₁) :
+    @Stacks.CategoryTheory.MonoidalCategory.IsInvertible _ _ (@Stacks.AlgebraicGeometry.Scheme.Modules.derivedMonoidal X inst₂) E₂ :=
+  @Stacks.CategoryTheory.MonoidalCategory.isInvertible_of_iso _ _ (@Stacks.AlgebraicGeometry.Scheme.Modules.derivedMonoidal X inst₂) _ _ e₂
+    (Stacks.AlgebraicGeometry.Scheme.Modules.isInvertible_Q_transfer X inst₁ inst₂ K
+      (@Stacks.CategoryTheory.MonoidalCategory.isInvertible_of_iso _ _ (@Stacks.AlgebraicGeometry.Scheme.Modules.derivedMonoidal X inst₁) _ _ e₁.symm h))
 
 /-- **An object of `D(𝒪_X)` is invertible at the standard model exactly when it is invertible at
 the locally small model.** The two models have the same objects; an object is the image of a
 complex in both, and invertibility of such an image is model independent
 (`AlgebraicGeometry.Scheme.Modules.isInvertible_Q_transfer`). -/
-theorem isInvertible_standard_iff (E : DerivedCategory X.Modules) :
-    @MonoidalCategory.IsInvertible
+theorem _root_.Stacks.AlgebraicGeometry.Scheme.Modules.isInvertible_standard_iff (E : DerivedCategory X.Modules) :
+    @Stacks.CategoryTheory.MonoidalCategory.IsInvertible
         (@DerivedCategory X.Modules _ _ (HasDerivedCategory.standard _)) _
-        (@derivedMonoidal X (HasDerivedCategory.standard _)) E ↔
-      @MonoidalCategory.IsInvertible (DerivedCategory X.Modules) _ (derivedMonoidal X) E := by
+        (@Stacks.AlgebraicGeometry.Scheme.Modules.derivedMonoidal X (HasDerivedCategory.standard _)) E ↔
+      @Stacks.CategoryTheory.MonoidalCategory.IsInvertible (DerivedCategory X.Modules) _ (Stacks.AlgebraicGeometry.Scheme.Modules.derivedMonoidal X) E := by
   let C := DerivedCategory.Q.objPreimage E
   let e : DerivedCategory.Q.obj C ≅ E := DerivedCategory.Q.objObjPreimageIso E
   let e' : @Iso (@DerivedCategory X.Modules _ _ (HasDerivedCategory.standard _)) _
       ((@DerivedCategory.Q X.Modules _ _ (HasDerivedCategory.standard _)).obj C) E :=
-    (StacksDraft.DerivedModel.schemeModulesComparison X).inverse.mapIso e
-  exact ⟨isInvertible_of_iso_Q_transfer X _ _ C _ _ e' e,
-    isInvertible_of_iso_Q_transfer X _ _ C _ _ e e'⟩
+    (Stacks.StacksDraft.DerivedModel.schemeModulesComparison X).inverse.mapIso e
+  exact ⟨Stacks.AlgebraicGeometry.Scheme.Modules.isInvertible_of_iso_Q_transfer X _ _ C _ _ e' e,
+    Stacks.AlgebraicGeometry.Scheme.Modules.isInvertible_of_iso_Q_transfer X _ _ C _ _ e e'⟩
 
 end AlgebraicGeometry.Scheme.Modules
 

@@ -50,6 +50,7 @@ produce, and the submodule is what Noetherianity is stated for.
 * [Stacks Project, Tag 0GYS](https://stacks.math.columbia.edu/tag/0GYS)
 -/
 
+namespace Stacks
 @[expose] public section
 
 open scoped DirectSum
@@ -387,3 +388,4 @@ theorem of_mem_homogeneousSubmodule_iff (I : Ideal A) {B : ℕ → Type v}
 end AssociatedGraded
 
 end
+end Stacks

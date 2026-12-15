@@ -24,9 +24,11 @@ spectra and smooth over `B'` through `t`.
 
 @[expose] public section
 
+namespace Stacks
 open TensorProduct
 
 namespace Algebra
+open scoped _root_.Algebra
 
 universe u
 
@@ -44,7 +46,7 @@ theorem exists_smooth_chart_of_isSmoothAt
     {S₁ : Type u} [CommRing S₁] [Algebra B' S₁] [Algebra.FinitePresentation B' S₁]
     (𝔵 : Ideal S₁) [𝔵.IsPrime] (𝔷 : Ideal (S₁ ⊗[B'] C)) [𝔷.IsPrime]
     (h𝔷 : 𝔷.comap Algebra.TensorProduct.includeLeftRingHom = 𝔵)
-    (hsm : @IsSmoothAt B' (S₁ ⊗[B'] C) _ _
+    (hsm : @_root_.Algebra.IsSmoothAt B' (S₁ ⊗[B'] C) _ _
       ((Algebra.TensorProduct.includeRight.toRingHom).comp t).toAlgebra 𝔷 _) :
     ∃ (h' : S₁) (_ : h' ∉ 𝔵) (Pr : Type u) (_ : CommRing Pr)
       (α : Localization.Away h' →+* Pr) (β : C →+* Pr),
@@ -55,13 +57,13 @@ theorem exists_smooth_chart_of_isSmoothAt
   classical
   let T := S₁ ⊗[B'] C
   let tSm : B' →+* T := (Algebra.TensorProduct.includeRight.toRingHom).comp t
-  have hfpT : @FinitePresentation B' T _ _ tSm.toAlgebra := by
+  have hfpT : @_root_.Algebra.FinitePresentation B' T _ _ tSm.toAlgebra := by
     let algCT : Algebra C T := Algebra.TensorProduct.rightAlgebra
-    have hfpCT : FinitePresentation C T :=
-      FinitePresentation.equiv (Algebra.TensorProduct.commRight B' C S₁)
+    have hfpCT : _root_.Algebra.FinitePresentation C T :=
+      _root_.Algebra.FinitePresentation.equiv (Algebra.TensorProduct.commRight B' C S₁)
     have htower : @IsScalarTower B' C T t.toAlgebra.toSMul algCT.toSMul tSm.toAlgebra.toSMul :=
       @IsScalarTower.of_algebraMap_eq B' C T _ _ _ t.toAlgebra algCT tSm.toAlgebra fun _ => rfl
-    exact @FinitePresentation.trans B' C T _ _ t.toAlgebra _ tSm.toAlgebra algCT htower
+    exact @_root_.Algebra.FinitePresentation.trans B' C T _ _ t.toAlgebra _ tSm.toAlgebra algCT htower
       ht.finitePresentation hfpCT
   -- a basic open around `𝔷` on which `T` is smooth through `t`
   obtain ⟨σ, hσ, hσsm⟩ :
@@ -69,7 +71,7 @@ theorem exists_smooth_chart_of_isSmoothAt
     let := tSm.toAlgebra
     have := hfpT
     have := hsm
-    exact IsSmoothAt.exists_notMem_smooth B' 𝔷
+    exact _root_.Algebra.IsSmoothAt.exists_notMem_smooth B' 𝔷
   -- the image of `D(σ)` in `Spec S₁` is open and contains `𝔵`
   have : Algebra.HasGoingDown S₁ T := Algebra.HasGoingDown.of_flat
   have hopen : IsOpenMap (PrimeSpectrum.comap (algebraMap S₁ T)) :=
@@ -106,10 +108,10 @@ theorem exists_smooth_chart_of_isSmoothAt
       IsScalarTower.of_algebraMap_eq fun x => (congrArg (fun φ => φ x) hα).symm
     have : Algebra.Smooth T Pr := Algebra.Smooth.of_isLocalization_Away (σ * algebraMap S₁ T h')
     have : Algebra.Smooth S₁ Pr := Algebra.Smooth.comp S₁ T Pr
-    have : FormallySmooth (Localization.Away h') Pr :=
-      FormallySmooth.of_restrictScalars S₁ (Localization.Away h') Pr
-    have : FinitePresentation (Localization.Away h') Pr :=
-      FinitePresentation.of_restrict_scalars_finitePresentation S₁ _ _
+    have : _root_.Algebra.FormallySmooth (Localization.Away h') Pr :=
+      _root_.Algebra.FormallySmooth.of_restrictScalars S₁ (Localization.Away h') Pr
+    have : _root_.Algebra.FinitePresentation (Localization.Away h') Pr :=
+      _root_.Algebra.FinitePresentation.of_restrict_scalars_finitePresentation S₁ _ _
     exact ⟨inferInstance, inferInstance⟩
   · intro 𝔭'
     set 𝔭 := PrimeSpectrum.comap (algebraMap S₁ (Localization.Away h')) 𝔭'
@@ -134,13 +136,14 @@ theorem exists_smooth_chart_of_isSmoothAt
       PrimeSpectrum.comap_comp_apply, h𝔮', h𝔮]
   · let := tSm.toAlgebra
     have := hfpT
-    have hsub : (PrimeSpectrum.basicOpen σ : Set (PrimeSpectrum T)) ⊆ smoothLocus B' T :=
-      (basicOpen_subset_smoothLocus_iff_smooth).2 hσsm
+    have hsub : (PrimeSpectrum.basicOpen σ : Set (PrimeSpectrum T)) ⊆ _root_.Algebra.smoothLocus B' T :=
+      (_root_.Algebra.basicOpen_subset_smoothLocus_iff_smooth).2 hσsm
     have hsm' : Algebra.Smooth B' Pr := by
-      refine (basicOpen_subset_smoothLocus_iff_smooth).1 (subset_trans ?_ hsub)
+      refine (_root_.Algebra.basicOpen_subset_smoothLocus_iff_smooth).1 (subset_trans ?_ hsub)
       rw [PrimeSpectrum.basicOpen_mul]
       exact Set.inter_subset_left
     convert hsm'
     exact Algebra.algebra_ext _ _ fun x => by rw [IsScalarTower.algebraMap_apply B' T Pr]; rfl
 
 end Algebra
+end Stacks

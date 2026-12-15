@@ -44,6 +44,7 @@ fibre product over `S`; the fibre product `X ×_Y X` is a pullback there, not a 
 * [Stacks Project, Tag 0233](https://stacks.math.columbia.edu/tag/0233)
 -/
 
+namespace Stacks
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits Stacks.Groupoids
@@ -51,8 +52,9 @@ open CategoryTheory CategoryTheory.Limits Stacks.Groupoids
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
-variable {S : Scheme.{u}} {X Y : Over S} (f : X ⟶ Y)
+variable {S : AlgebraicGeometry.Scheme.{u}} {X Y : Over S} (f : X ⟶ Y)
 
 /-- The kernel pair of a morphism `f : X ⟶ Y` of schemes over `S`, as a pre-relation on `X`:
 the two projections of `X ×_Y X`, assembled into a single morphism to `X ×_S X`. -/
@@ -180,3 +182,4 @@ theorem groupoidSchemeOfIsEquivalenceRelation_cechPreRelation :
 end AlgebraicGeometry
 
 end
+end Stacks

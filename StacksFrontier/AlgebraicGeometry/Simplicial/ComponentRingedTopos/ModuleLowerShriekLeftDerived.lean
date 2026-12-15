@@ -49,6 +49,7 @@ term short exact (Stacks 0G6R), and the restrictions to the degrees detect monom
 * [Stacks Project, Tag 0D9T](https://stacks.math.columbia.edu/tag/0D9T)
 -/
 
+namespace Stacks
 attribute [local instance]
   CategoryTheory.SimplicialSiteSituation.componentModulesRestriction_additive
 attribute [local instance]
@@ -58,12 +59,13 @@ attribute [local instance]
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits AlgebraicGeometry
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.AlgebraicGeometry
 open Stacks.Cohomology.DerivedPushforward
 
 universe u
 
 namespace CategoryTheory.Functor
+open scoped _root_.CategoryTheory.Functor
 
 /-- **A functor presented as a finite direct sum carries a morphism to a monomorphism as soon as
 every summand does.** If `G ≅ ⨁ F` and each `F i` carries `u` to a monomorphism, then so does
@@ -306,8 +308,8 @@ theorem componentModuleLowerShriekLeftDerivedAdjunction_unit_fac (n : SimplexCat
         (S.derivedComponentModuleRestriction O n).map
           ((S.componentModuleLowerShriekLeftDerivedComparison O n).app M) =
       DerivedCategory.Qh.map
-          (((S.componentModulesLowerShriekAdjunction O n).mapHomotopyCategoryAdjunction
-            (ComplexShape.up ℤ)).unit.app M) ≫
+          (((Adjunction.mapHomotopyCategoryAdjunction (S.componentModulesLowerShriekAdjunction O n)
+            (ComplexShape.up ℤ))).unit.app M) ≫
         (S.componentModulesRestriction O n).mapDerivedCategoryFactorsh.inv.app
           (((S.componentModulesLowerShriek O n).mapHomotopyCategory (ComplexShape.up ℤ)).obj M) :=
   let := Functor.isRightDerivedFunctor_mapDerivedCategory_of_exact
@@ -322,8 +324,8 @@ theorem componentModuleLowerShriekLeftDerivedAdjunction_unit_fac (n : SimplexCat
     (S.componentModulesLowerShriek_invertsQuasiIso O n)
     DerivedCategory.Qh _ (S.componentModuleLowerShriekLeftDerivedComparison O n)
     (S.componentModulesRestriction O n).mapDerivedCategory
-  ((S.componentModulesLowerShriekAdjunction O n).mapHomotopyCategoryAdjunction
-    (ComplexShape.up ℤ)).derivedη_fac_app
+  ((Adjunction.mapHomotopyCategoryAdjunction (S.componentModulesLowerShriekAdjunction O n)
+    (ComplexShape.up ℤ))).derivedη_fac_app
     (HomotopyCategory.quasiIso (S.componentRingedTopos O n).Modules (ComplexShape.up ℤ))
     (S.componentModuleLowerShriekLeftDerivedComparison O n)
     (S.componentModulesRestriction O n).mapDerivedCategoryFactorsh.inv M
@@ -331,3 +333,4 @@ theorem componentModuleLowerShriekLeftDerivedAdjunction_unit_fac (n : SimplexCat
 end CategoryTheory.SimplicialSiteSituation
 
 end
+end Stacks

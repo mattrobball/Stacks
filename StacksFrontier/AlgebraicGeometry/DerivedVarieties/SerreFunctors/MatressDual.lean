@@ -32,7 +32,7 @@ diagonal filling condition.
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits
-open HomologicalComplex₂ (Matress reindexIso)
+open _root_.Stacks.HomologicalComplex₂ (Matress reindexIso)
 
 universe u v
 

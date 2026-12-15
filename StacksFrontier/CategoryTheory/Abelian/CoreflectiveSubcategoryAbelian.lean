@@ -45,7 +45,8 @@ is exact.  For an algebraic stack this is **Stacks 0779** (3) and the abeliannes
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+namespace Stacks
+open _root_.CategoryTheory CategoryTheory.Limits
 
 universe v₁ v₂ v₃ u₁ u₂ u₃
 
@@ -106,11 +107,12 @@ def abelianOfCoreflectionOfCompIso {C : Type u₁} [Category.{v₁} C] [Preaddit
   exact Abelian.ofCoimageImageComparisonIsIso
 
 namespace ObjectProperty
+open scoped _root_.CategoryTheory.ObjectProperty
 
 variable {C : Type u₁} [Category.{v₁} C] [Abelian C] {D : Type u₂} [Category.{v₂} D]
   [Preadditive D]
   {G : D ⥤ C} {R : C ⥤ D} (adj : G ⊣ R) [IsIso adj.unit] [PreservesFiniteColimits R]
-  {P L : ObjectProperty C} [L.IsWeakSerreClass] (hPL : P ≤ L)
+  {P L : ObjectProperty C} [(IsWeakSerreClass L)] (hPL : P ≤ L)
   (hA : ∀ F, L F → P (G.obj (R.obj F)))
 
 omit [Preadditive D] [IsIso adj.unit] in
@@ -120,14 +122,14 @@ subcategory `L`, as soon as `R` is: finite colimits of `L` are computed in `C`, 
 preserve them (`G` being a left adjoint), and the inclusion of `P` reflects them. -/
 theorem preservesFiniteColimits_coreflectorOfLeftAdjoint :
     PreservesFiniteColimits (coreflectorOfLeftAdjoint G R P L hA) := by
-  have : PreservesFiniteColimits L.ι := L.preservesFiniteColimits_ι_of_isWeakSerreClass
+  have : PreservesFiniteColimits L.ι := (preservesFiniteColimits_ι_of_isWeakSerreClass L)
   have : PreservesColimits G := adj.leftAdjoint_preservesColimits
   refine ⟨fun J _ _ => ⟨fun {K} => ⟨fun {c} hc => ?_⟩⟩⟩
   exact ⟨isColimitOfReflects P.ι (isColimitOfPreserves (L.ι ⋙ R ⋙ G) hc)⟩
 
 variable (hB : ∀ M, P M → IsIso (adj.counit.app M))
 
-omit [PreservesFiniteColimits R] [L.IsWeakSerreClass] in
+omit [PreservesFiniteColimits R] [(IsWeakSerreClass L)] in
 /-- The coreflector preserves zero morphisms, `G` and `R` doing so. -/
 theorem preservesZeroMorphisms_coreflectorOfLeftAdjoint [R.PreservesZeroMorphisms]
     [G.PreservesZeroMorphisms] :
@@ -144,11 +146,11 @@ def abelianOfCoreflectorOfLeftAdjoint [R.PreservesZeroMorphisms] [G.PreservesZer
     Abelian P.FullSubcategory :=
   haveI := preservesZeroMorphisms_coreflectorOfLeftAdjoint (G := G) (R := R) hA
   haveI := preservesFiniteColimits_coreflectorOfLeftAdjoint adj hA
-  abelianOfCoreflectionOfCompIso (ιOfLE hPL) (coreflectorOfLeftAdjoint G R P L hA)
+  abelianOfCoreflectionOfCompIso (CategoryTheory.ObjectProperty.ιOfLE hPL) (coreflectorOfLeftAdjoint G R P L hA)
     (coreflectorOfLeftAdjointCompIso adj hPL hA hB)
     (coreflectorOfLeftAdjointAdjunction adj hPL hA hB)
 
-omit [Abelian C] [Preadditive D] [PreservesFiniteColimits R] [L.IsWeakSerreClass] in
+omit [Abelian C] [Preadditive D] [PreservesFiniteColimits R] [(IsWeakSerreClass L)] in
 include hPL hB in
 /-- **The coreflector is left exact**, being a right adjoint. -/
 theorem preservesFiniteLimits_coreflectorOfLeftAdjoint :
@@ -160,3 +162,4 @@ theorem preservesFiniteLimits_coreflectorOfLeftAdjoint :
 end ObjectProperty
 
 end CategoryTheory
+end Stacks

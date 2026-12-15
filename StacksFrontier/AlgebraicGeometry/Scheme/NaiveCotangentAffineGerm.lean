@@ -139,7 +139,7 @@ end Stacks.NaiveCotangent
 
 namespace Stacks.SheafOfModules
 
-open TopCat.Presheaf Stacks.Sites.FreeAlgebra Stacks.Sites.Conormal
+open _root_.TopCat.Presheaf Stacks.Sites.FreeAlgebra Stacks.Sites.Conormal
 
 /-- **The germ at `x` of a section over `U` of a presheaf of modules.**  This is
 `TopCat.Presheaf.germ` of the underlying presheaf of abelian groups. -/

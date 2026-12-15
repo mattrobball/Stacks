@@ -37,9 +37,10 @@ variable: those respect the legs `C ⊗ᴸ (M ↠ M/IⁿM)` automatically, becau
 functor applied to the quotient maps, and naturality is exactly the statement that they do.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Pretriangulated
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.Pretriangulated
 
 attribute [local instance] HasDerivedCategory.standard
 
@@ -114,3 +115,4 @@ theorem exists_isDerivedLimitWithProjections_of_uliftAdicQuotientIso
 end Dualizing
 
 end
+end Stacks

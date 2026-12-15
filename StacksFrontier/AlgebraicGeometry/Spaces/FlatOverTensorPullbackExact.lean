@@ -38,17 +38,19 @@ Exactness is checked at the geometric points `x̄` of `X`. There the functor is 
 * [Stacks Project, Tag 03EL](https://stacks.math.columbia.edu/tag/03EL)
 -/
 
+namespace Stacks
 attribute [local instance 10000] AlgebraicGeometry.Space.modules_abelian
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits MonoidalCategory
+open _root_.CategoryTheory _root_.CategoryTheory.Limits MonoidalCategory
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
   {X Y : AlgebraicSpaces B S hS} (f : X ⟶ Y)
   (G : SheafOfModules.{u} (ringedToposStructureRingSheaf B S hS X))
 
@@ -204,3 +206,4 @@ theorem preservesFiniteLimits_tensorPullbackFunctor
 end AlgebraicGeometry.Space
 
 end
+end Stacks

@@ -113,7 +113,7 @@ end Transport
 
 section SelfIntersection
 
-variable (C : ChowSituation.{u}) [Subsingleton C.S] [IsIntegral C.S] [JacobsonSpace C.S]
+variable (C : ChowSituation.{u}) [Subsingleton C.S] [AlgebraicGeometry.IsIntegral C.S] [JacobsonSpace C.S]
   (hδ : ∀ s : C.S, IsClosed ({s} : Set C.S) → C.dimensionFunction s = 0) (G : GysinSystem C)
   {W : Scheme.{u}} (sW : W ⟶ C.S) [LocallyOfFiniteType sW] [Smooth sW] [IsSeparated sW]
 
@@ -197,8 +197,8 @@ def DiagonalClassFamily.IsoInvariant {k : Type u} [Field k] (Δ : DiagonalClassF
     [Smooth sW] (sW' : W' ⟶ (fieldChowSituation k).S) [LocallyOfFiniteType sW']
     [Smooth sW']
     (φ : W' ⟶ W) [IsIso φ]
-    (hφ : φ ≫ sW = sW') (n : ℕ) (hn : RelativeDimension sW n)
-    (hn' : RelativeDimension sW' n) (a b : ℤ) (x : chowGroup (fieldChowSituation k) sW' a)
+    (hφ : φ ≫ sW = sW') (n : ℕ) (hn : AlgebraicGeometry.RelativeDimension sW n)
+    (hn' : AlgebraicGeometry.RelativeDimension sW' n) (a b : ℤ) (x : chowGroup (fieldChowSituation k) sW' a)
     (y : chowGroup (fieldChowSituation k) sW' b),
     selfIntersectionProduct (fieldChowSituation k)
         (fieldChowSituation_dimensionFunction_of_isClosed k)
@@ -216,7 +216,7 @@ commutative. -/
 def DiagonalClassFamily.IsSymmetric {k : Type u} [Field k] (Δ : DiagonalClassFamily k) :
     Prop :=
   ∀ {W : Scheme.{u}} (sW : W ⟶ (fieldChowSituation k).S) [LocallyOfFiniteType sW] [Smooth sW]
-    (n : ℕ) (hn : RelativeDimension sW n) (a b : ℤ) (x : chowGroup (fieldChowSituation k) sW a)
+    (n : ℕ) (hn : AlgebraicGeometry.RelativeDimension sW n) (a b : ℤ) (x : chowGroup (fieldChowSituation k) sW a)
     (y : chowGroup (fieldChowSituation k) sW b),
     selfIntersectionProduct (fieldChowSituation k)
         (fieldChowSituation_dimensionFunction_of_isClosed k)
@@ -234,8 +234,8 @@ theorem DiagonalClassFamily.IsoInvariant.heq (hΔ : Δ.IsoInvariant) {W W' : Sch
     (sW : W ⟶ (fieldChowSituation k).S) [LocallyOfFiniteType sW] [Smooth sW]
     (sW' : W' ⟶ (fieldChowSituation k).S) [LocallyOfFiniteType sW'] [Smooth sW']
     (φ : W' ⟶ W) [IsIso φ]
-    (hφ : φ ≫ sW = sW') {n n' : ℕ} (hnn : n = n') (hn : RelativeDimension sW n)
-    (hn' : RelativeDimension sW' n') (a b : ℤ) (x : chowGroup (fieldChowSituation k) sW a)
+    (hφ : φ ≫ sW = sW') {n n' : ℕ} (hnn : n = n') (hn : AlgebraicGeometry.RelativeDimension sW n)
+    (hn' : AlgebraicGeometry.RelativeDimension sW' n') (a b : ℤ) (x : chowGroup (fieldChowSituation k) sW a)
     (y : chowGroup (fieldChowSituation k) sW b) :
     selfIntersectionProduct (fieldChowSituation k)
         (fieldChowSituation_dimensionFunction_of_isClosed k)
@@ -267,7 +267,7 @@ variable {X' X : Scheme.{u}} (sX' : X' ⟶ (fieldChowSituation k).S)
 for `c ∈ A_{b-s}(X' × X)` and `β ∈ CH_{-r}(X)`, the composition of `c` with the class of `β` in
 `Corrʳ(X, Spec k)` is the class in `Corr^{s+r}(X', Spec k)` of `c^*(β) = pr₁,*(c · pr₂^* β)`. -/
 theorem compositionInt_toPoint (hΔ : Δ.IsoInvariant) [IsProper sX] {a b : ℕ}
-    (hX' : RelativeDimension sX' a) (hX : RelativeDimension sX b) (s r : ℤ)
+    (hX' : AlgebraicGeometry.RelativeDimension sX' a) (hX : AlgebraicGeometry.RelativeDimension sX b) (s r : ℤ)
     (c : chowGroup (fieldChowSituation k) (prodBase sX' sX) ((b : ℤ) - s))
     (β : chowGroup (fieldChowSituation k) sX (-r)) :
     compositionInt k sX' sX (𝟙 _) Δ hX' hX (relativeDimension_identity _) s r c
@@ -359,7 +359,7 @@ theorem compositionInt_toPoint (hΔ : Δ.IsoInvariant) [IsProper sX] {a b : ℕ}
 iso-invariant family of diagonal classes, `c ∈ Corrˢ(X', X)` and `β ∈ CH_{-r}(X) ⊗ ℚ`, the
 identification `CH_{-(s+r)}(X') ⊗ ℚ = Corr^{s+r}(X', Spec k)` carries `c^*(β)` to `β ∘ c`. -/
 theorem correspondenceToPointEquiv_correspondencePullback (hΔ : Δ.IsoInvariant) [IsProper sX]
-    {a b : ℕ} (hX' : RelativeDimension sX' a) (hX : RelativeDimension sX b) (s r : ℤ)
+    {a b : ℕ} (hX' : AlgebraicGeometry.RelativeDimension sX' a) (hX : AlgebraicGeometry.RelativeDimension sX b) (s r : ℤ)
     (c : Correspondence (fieldChowSituation k) sX' sX b s)
     (β : TensorProduct ℤ ℚ (chowGroup (fieldChowSituation k) sX (-r))) :
     correspondenceToPointEquiv _ sX' (s + r)
@@ -393,7 +393,7 @@ variable {X Y : Scheme.{u}} (sX : X ⟶ (fieldChowSituation k).S)
 `Corrⁱ(Spec k, X)` with `c` is the class in `Corr^{i+s}(Spec k, Y)` of
 `c_*(α) = pr₂,*(c · pr₁^* α)`. -/
 theorem compositionInt_fromPoint (hΔ : Δ.IsoInvariant) (hΔs : Δ.IsSymmetric) [IsProper sX]
-    {a b : ℕ} (hX : RelativeDimension sX a) (hY : RelativeDimension sY b) (i s : ℤ)
+    {a b : ℕ} (hX : AlgebraicGeometry.RelativeDimension sX a) (hY : AlgebraicGeometry.RelativeDimension sY b) (i s : ℤ)
     (α : chowGroup (fieldChowSituation k) sX ((a : ℤ) - i))
     (c : chowGroup (fieldChowSituation k) (prodBase sX sY) ((b : ℤ) - s)) :
     compositionInt k (𝟙 _) sX sY Δ (relativeDimension_identity _) hX hY i s
@@ -485,8 +485,8 @@ iso-invariant and symmetric family of diagonal classes, `c ∈ Corrˢ(X, Y)` and
 `α ∈ CH^i(X) ⊗ ℚ`, the identification `CH^{i+s}(Y) ⊗ ℚ = Corr^{i+s}(Spec k, Y)` carries `c_*(α)`
 to `c ∘ α`. -/
 theorem correspondenceFromPointEquiv_correspondencePushforward (hΔ : Δ.IsoInvariant)
-    (hΔs : Δ.IsSymmetric) [IsProper sX] {a b : ℕ} (hX : RelativeDimension sX a)
-    (hY : RelativeDimension sY b) (i s : ℤ) (c : Correspondence (fieldChowSituation k) sX sY b s)
+    (hΔs : Δ.IsSymmetric) [IsProper sX] {a b : ℕ} (hX : AlgebraicGeometry.RelativeDimension sX a)
+    (hY : AlgebraicGeometry.RelativeDimension sY b) (i s : ℤ) (c : Correspondence (fieldChowSituation k) sX sY b s)
     (α : TensorProduct ℤ ℚ (chowGroup (fieldChowSituation k) sX ((a : ℤ) - i))) :
     correspondenceFromPointEquiv _ sY b (i + s)
         (correspondencePushforward k sX sY Δ hX hY s i c α) =

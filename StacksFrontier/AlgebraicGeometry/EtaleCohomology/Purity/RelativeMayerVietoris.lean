@@ -99,7 +99,7 @@ Exactness is checked at the geometric points of `X`. At a point of `U ∩ V` all
 invertible; at a point of only one of the two opens the terms belonging to the other open vanish;
 at a point outside `U ∪ V` every term vanishes. -/
 theorem shortExact_relativeCover (U V : X.Opens) (F : EtaleModules.{u, r} Λ X) :
-    (ShortComplex.biprodMayerVietoris ((openComparison Λ (inf_le_left : U ⊓ V ≤ U)).app F)
+    (CategoryTheory.ShortComplex.biprodMayerVietoris ((openComparison Λ (inf_le_left : U ⊓ V ≤ U)).app F)
       ((openComparison Λ (inf_le_right : U ⊓ V ≤ V)).app F)
       ((openComparison Λ (le_sup_left : U ≤ U ⊔ V)).app F)
       ((openComparison Λ (le_sup_right : V ≤ U ⊔ V)).app F)
@@ -155,22 +155,22 @@ theorem shortExact_relativeCover (U V : X.Opens) (F : EtaleModules.{u, r} Λ X) 
     intro A B γ hγ
     exact isIso_of_isIso_etaleModuleInverseImage_family Λ gp hcov γ hγ
   refine (hL.shortExact_iff _).2 fun x ↦ ?_
-  refine ShortComplex.shortExact_map_biprodMayerVietoris (Lf x) _ _ _ _ _ ?_
+  refine CategoryTheory.ShortComplex.shortExact_map_biprodMayerVietoris (Lf x) _ _ _ _ _ ?_
   by_cases hxU : x ∈ U
   · have _ := hcomp (le_sup_left : U ≤ U ⊔ V) x hxU
     by_cases hxV : x ∈ V
     · have _ := hcomp (inf_le_right : U ⊓ V ≤ V) x ⟨hxU, hxV⟩
-      exact ShortComplex.shortExact_biprodMayerVietoris_of_isIso_fst _ _ _ _ _
+      exact CategoryTheory.ShortComplex.shortExact_biprodMayerVietoris_of_isIso_fst _ _ _ _ _
     · have _ := hzz (inf_le_right : U ⊓ V ≤ V) x hxV
-      exact ShortComplex.shortExact_biprodMayerVietoris_of_isIso_fst _ _ _ _ _
+      exact CategoryTheory.ShortComplex.shortExact_biprodMayerVietoris_of_isIso_fst _ _ _ _ _
   · have _ := hzz (inf_le_left : U ⊓ V ≤ U) x hxU
     by_cases hxV : x ∈ V
     · have _ := hcomp (le_sup_right : V ≤ U ⊔ V) x hxV
-      exact ShortComplex.shortExact_biprodMayerVietoris_of_isIso_snd _ _ _ _ _
+      exact CategoryTheory.ShortComplex.shortExact_biprodMayerVietoris_of_isIso_snd _ _ _ _ _
     · have hxUV : x ∉ U ⊔ V := fun h => (TopologicalSpace.Opens.mem_sup.1 h).elim hxU hxV
       have _ := hzz (le_sup_left : U ≤ U ⊔ V) x hxUV
       have _ := hzz (inf_le_right : U ⊓ V ≤ V) x hxV
-      exact ShortComplex.shortExact_biprodMayerVietoris_of_isIso_fst _ _ _ _ _
+      exact CategoryTheory.ShortComplex.shortExact_biprodMayerVietoris_of_isIso_fst _ _ _ _ _
 
 end Stacks.EtaleCohomology.Purity
 

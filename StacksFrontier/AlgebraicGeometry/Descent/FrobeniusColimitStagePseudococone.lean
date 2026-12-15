@@ -72,7 +72,7 @@ namespace CategoryTheory.NatTrans
 variable {A : Type*} [Category A] {B : Type*} [Category B] {C : Type*} [Category C]
 
 /-- `θ` becomes an `eqToHom` once whiskered by `K`. -/
-def IsEqToHomAfter (K : B ⥤ C) {R R' : A ⥤ B} (θ : R ⟶ R') : Prop :=
+def _root_.Stacks.CategoryTheory.NatTrans.IsEqToHomAfter (K : B ⥤ C) {R R' : A ⥤ B} (θ : R ⟶ R') : Prop :=
   ∃ h : R ⋙ K = R' ⋙ K, Functor.whiskerRight θ K = eqToHom h
 
 namespace IsEqToHomAfter
@@ -80,24 +80,25 @@ namespace IsEqToHomAfter
 variable {K : B ⥤ C} {R R' R'' : A ⥤ B}
 
 /-- An identity becomes an identity, i.e. `eqToHom rfl`, after any functor. -/
-theorem id (R : A ⥤ B) : IsEqToHomAfter K (𝟙 R) :=
+theorem _root_.Stacks.CategoryTheory.NatTrans.IsEqToHomAfter.id (R : A ⥤ B) : Stacks.CategoryTheory.NatTrans.IsEqToHomAfter K (𝟙 R) :=
   ⟨rfl, by ext; simp⟩
 
 /-- An `eqToHom` stays an `eqToHom` after any functor. -/
-theorem eqToHom (h : R = R') : IsEqToHomAfter K (eqToHom h) := by
+theorem _root_.Stacks.CategoryTheory.NatTrans.IsEqToHomAfter.eqToHom (h : R = R') :
+    Stacks.CategoryTheory.NatTrans.IsEqToHomAfter K (_root_.CategoryTheory.eqToHom h) := by
   subst h
-  exact id R
+  exact Stacks.CategoryTheory.NatTrans.IsEqToHomAfter.id R
 
 /-- A composite of two transformations which become `eqToHom`s becomes one. -/
-theorem comp {θ : R ⟶ R'} {θ' : R' ⟶ R''} (hθ : IsEqToHomAfter K θ)
-    (hθ' : IsEqToHomAfter K θ') : IsEqToHomAfter K (θ ≫ θ') := by
+theorem _root_.Stacks.CategoryTheory.NatTrans.IsEqToHomAfter.comp {θ : R ⟶ R'} {θ' : R' ⟶ R''} (hθ : Stacks.CategoryTheory.NatTrans.IsEqToHomAfter K θ)
+    (hθ' : Stacks.CategoryTheory.NatTrans.IsEqToHomAfter K θ') : Stacks.CategoryTheory.NatTrans.IsEqToHomAfter K (θ ≫ θ') := by
   obtain ⟨h, e⟩ := hθ
   obtain ⟨h', e'⟩ := hθ'
   exact ⟨h.trans h', by rw [Functor.whiskerRight_comp, e, e', eqToHom_trans]⟩
 
 /-- Whiskering on the left preserves becoming an `eqToHom`. -/
-theorem whiskerLeft {A' : Type*} [Category A'] (G : A' ⥤ A) {θ : R ⟶ R'}
-    (hθ : IsEqToHomAfter K θ) : IsEqToHomAfter K (Functor.whiskerLeft G θ) := by
+theorem _root_.Stacks.CategoryTheory.NatTrans.IsEqToHomAfter.whiskerLeft {A' : Type*} [Category A'] (G : A' ⥤ A) {θ : R ⟶ R'}
+    (hθ : Stacks.CategoryTheory.NatTrans.IsEqToHomAfter K θ) : Stacks.CategoryTheory.NatTrans.IsEqToHomAfter K (Functor.whiskerLeft G θ) := by
   obtain ⟨h, e⟩ := hθ
   refine ⟨congrArg (G ⋙ ·) h, ?_⟩
   ext X
@@ -105,8 +106,8 @@ theorem whiskerLeft {A' : Type*} [Category A'] (G : A' ⥤ A) {θ : R ⟶ R'}
   simpa [eqToHom_app] using this
 
 /-- A transformation which becomes an `eqToHom` after `K` does so after `K ⋙ Ψ` too. -/
-theorem postcomp {C' : Type*} [Category C'] (Ψ : C ⥤ C') {θ : R ⟶ R'}
-    (hθ : IsEqToHomAfter K θ) : IsEqToHomAfter (K ⋙ Ψ) θ := by
+theorem _root_.Stacks.CategoryTheory.NatTrans.IsEqToHomAfter.postcomp {C' : Type*} [Category C'] (Ψ : C ⥤ C') {θ : R ⟶ R'}
+    (hθ : Stacks.CategoryTheory.NatTrans.IsEqToHomAfter K θ) : Stacks.CategoryTheory.NatTrans.IsEqToHomAfter (K ⋙ Ψ) θ := by
   obtain ⟨h, e⟩ := hθ
   refine ⟨congrArg (· ⋙ Ψ) h, ?_⟩
   ext X
@@ -114,31 +115,31 @@ theorem postcomp {C' : Type*} [Category C'] (Ψ : C ⥤ C') {θ : R ⟶ R'}
   simpa [eqToHom_app, eqToHom_map] using this
 
 /-- Transport along an equality of the functor applied afterwards. -/
-theorem of_eq {K' : B ⥤ C} (hK : K = K') {θ : R ⟶ R'} (hθ : IsEqToHomAfter K θ) :
-    IsEqToHomAfter K' θ := by
+theorem _root_.Stacks.CategoryTheory.NatTrans.IsEqToHomAfter.of_eq {K' : B ⥤ C} (hK : K = K') {θ : R ⟶ R'} (hθ : Stacks.CategoryTheory.NatTrans.IsEqToHomAfter K θ) :
+    Stacks.CategoryTheory.NatTrans.IsEqToHomAfter K' θ := by
   subst hK
   exact hθ
 
 /-- Whiskering on the right by `H` turns becoming an `eqToHom` after `H ⋙ K` into becoming one
 after `K`. -/
-theorem whiskerRight {B' : Type*} [Category B'] (H : B ⥤ B') {K : B' ⥤ C} {θ : R ⟶ R'}
-    (hθ : IsEqToHomAfter (H ⋙ K) θ) : IsEqToHomAfter K (Functor.whiskerRight θ H) := by
+theorem _root_.Stacks.CategoryTheory.NatTrans.IsEqToHomAfter.whiskerRight {B' : Type*} [Category B'] (H : B ⥤ B') {K : B' ⥤ C} {θ : R ⟶ R'}
+    (hθ : Stacks.CategoryTheory.NatTrans.IsEqToHomAfter (H ⋙ K) θ) : Stacks.CategoryTheory.NatTrans.IsEqToHomAfter K (Functor.whiskerRight θ H) := by
   obtain ⟨h, e⟩ := hθ
   exact ⟨h, by ext X; simpa using NatTrans.congr_app e X⟩
 
 /-- The associator becomes an `eqToHom` after any functor. -/
-theorem associator_hom {A₁ A₂ : Type*} [Category A₁] [Category A₂] (F : A ⥤ A₁)
-    (G : A₁ ⥤ A₂) (H : A₂ ⥤ B) : IsEqToHomAfter K (Functor.associator F G H).hom :=
-  id _
+theorem _root_.Stacks.CategoryTheory.NatTrans.IsEqToHomAfter.associator_hom {A₁ A₂ : Type*} [Category A₁] [Category A₂] (F : A ⥤ A₁)
+    (G : A₁ ⥤ A₂) (H : A₂ ⥤ B) : Stacks.CategoryTheory.NatTrans.IsEqToHomAfter K (Functor.associator F G H).hom :=
+  Stacks.CategoryTheory.NatTrans.IsEqToHomAfter.id _
 
 /-- The inverse associator becomes an `eqToHom` after any functor. -/
-theorem associator_inv {A₁ A₂ : Type*} [Category A₁] [Category A₂] (F : A ⥤ A₁)
-    (G : A₁ ⥤ A₂) (H : A₂ ⥤ B) : IsEqToHomAfter K (Functor.associator F G H).inv :=
-  id _
+theorem _root_.Stacks.CategoryTheory.NatTrans.IsEqToHomAfter.associator_inv {A₁ A₂ : Type*} [Category A₁] [Category A₂] (F : A ⥤ A₁)
+    (G : A₁ ⥤ A₂) (H : A₂ ⥤ B) : Stacks.CategoryTheory.NatTrans.IsEqToHomAfter K (Functor.associator F G H).inv :=
+  Stacks.CategoryTheory.NatTrans.IsEqToHomAfter.id _
 
 /-- Two natural transformations that become `eqToHom`s after a faithful functor are equal. -/
-theorem ext [K.Faithful] {θ θ' : R ⟶ R'} (hθ : IsEqToHomAfter K θ)
-    (hθ' : IsEqToHomAfter K θ') : θ = θ' := by
+theorem _root_.Stacks.CategoryTheory.NatTrans.IsEqToHomAfter.ext [K.Faithful] {θ θ' : R ⟶ R'} (hθ : Stacks.CategoryTheory.NatTrans.IsEqToHomAfter K θ)
+    (hθ' : Stacks.CategoryTheory.NatTrans.IsEqToHomAfter K θ') : θ = θ' := by
   obtain ⟨h, e⟩ := hθ
   obtain ⟨h', e'⟩ := hθ'
   ext X
@@ -155,11 +156,11 @@ variable {C : Type*} [Category C] {D : Type*} [Category D]
 /-- **The mate of an `eqToIso` followed by a `leftAdjointUniq` becomes an `eqToHom`** as soon as
 the right-adjoint replacement `e` does and the mate of the `eqToHom` does.  This is the shape of
 `AlgebraicGeometry.frobeniusPullbackStageIso`. -/
-theorem isEqToHomAfter_conjugateEquiv_eqToIso_trans_leftAdjointUniq {E : Type*} [Category E]
+theorem _root_.Stacks.CategoryTheory.Adjunction.isEqToHomAfter_conjugateEquiv_eqToIso_trans_leftAdjointUniq {E : Type*} [Category E]
     {K : C ⥤ E} {L₁ L₂ Lₘ : C ⥤ D} {R₁ R₂ Rₘ : D ⥤ C} (adj₁ : L₁ ⊣ R₁) (adjₘ : Lₘ ⊣ Rₘ)
-    (adj₂ : L₂ ⊣ R₂) (e : R₁ ≅ Rₘ) (h : L₂ = Lₘ) (he : NatTrans.IsEqToHomAfter K e.hom)
-    (hh : NatTrans.IsEqToHomAfter K (conjugateEquiv adjₘ adj₂ (eqToHom h))) :
-    NatTrans.IsEqToHomAfter K
+    (adj₂ : L₂ ⊣ R₂) (e : R₁ ≅ Rₘ) (h : L₂ = Lₘ) (he : Stacks.CategoryTheory.NatTrans.IsEqToHomAfter K e.hom)
+    (hh : Stacks.CategoryTheory.NatTrans.IsEqToHomAfter K (conjugateEquiv adjₘ adj₂ (eqToHom h))) :
+    Stacks.CategoryTheory.NatTrans.IsEqToHomAfter K
       (conjugateEquiv adj₁ adj₂
         (eqToIso h ≪≫ leftAdjointUniq adjₘ (adj₁.ofNatIsoRight e)).hom) := by
   rw [Iso.trans_hom, eqToIso.hom, ← conjugateEquiv_comp adj₁ adjₘ adj₂,
@@ -174,33 +175,33 @@ universe v₁ v₂ v₃ u₁ u₂ u₃ u₄
 
 variable {C : Type u₁} [Category.{v₁} C] {C' : Type u₂} [Category.{v₁} C']
   {D : Type u₃} [Category.{v₂} D] {D' : Type u₄} [Category.{v₃} D']
-  {F : C ⥤ C} {F' : C' ⥤ C'} (P : Pseudococone F D) (P' : Pseudococone F' D')
+  {F : C ⥤ C} {F' : C' ⥤ C'} (P : Stacks.CategoryTheory.EndoColim.Pseudococone F D) (P' : Stacks.CategoryTheory.EndoColim.Pseudococone F' D')
   (Φ : C ⥤ C') (α : F ⋙ Φ ≅ Φ ⋙ F') (Ψ : D ⥤ D')
   (β : ∀ n, P.stage n ⋙ Ψ ≅ Φ ⋙ P'.stage n)
 
 /-- **The comparison of a morphism of pseudo-cocones with the iterated comparisons.** -/
-theorem Pseudococone.map_iterObjIso_hom_comp
+theorem _root_.Stacks.CategoryTheory.EndoColim.Pseudococone.map_iterObjIso_hom_comp
     (hβ : ∀ (n : ℕ) (E : C), Ψ.map ((P.compat n).hom.app E) ≫ (β n).hom.app E =
       (β (n + 1)).hom.app (F.obj E) ≫ (P'.stage (n + 1)).map (α.hom.app E) ≫
         (P'.compat n).hom.app (Φ.obj E))
     (n : ℕ) : ∀ (k : ℕ) (E : C),
     Ψ.map (P.iterObjIso n k E).hom ≫ (β n).hom.app E =
-      (β (n + k)).hom.app ((F.endoIter k).obj E) ≫
-        (P'.stage (n + k)).map (squareIter F F' Φ α k E).inv ≫
+      (β (n + k)).hom.app (((Stacks.CategoryTheory.Functor.endoIter F k)).obj E) ≫
+        (P'.stage (n + k)).map (Stacks.CategoryTheory.EndoColim.squareIter F F' Φ α k E).inv ≫
           (P'.iterObjIso n k (Φ.obj E)).hom
   | 0, E => by
-      simp [Pseudococone.iterObjIso]
+      simp [Stacks.CategoryTheory.EndoColim.Pseudococone.iterObjIso]
   | k + 1, E => by
-      have h₁ := hβ (n + k) ((F.endoIter k).obj E)
-      have h₂ := (P'.compat (n + k)).hom.naturality (squareIter F F' Φ α k E).inv
-      have ih := Pseudococone.map_iterObjIso_hom_comp hβ n k E
+      have h₁ := hβ (n + k) (((Stacks.CategoryTheory.Functor.endoIter F k)).obj E)
+      have h₂ := (P'.compat (n + k)).hom.naturality (Stacks.CategoryTheory.EndoColim.squareIter F F' Φ α k E).inv
+      have ih := Stacks.CategoryTheory.EndoColim.Pseudococone.map_iterObjIso_hom_comp hβ n k E
       simp only [Functor.comp_map] at h₂
-      change Ψ.map ((P.compat (n + k)).hom.app ((F.endoIter k).obj E) ≫
+      change Ψ.map ((P.compat (n + k)).hom.app (((Stacks.CategoryTheory.Functor.endoIter F k)).obj E) ≫
             (P.iterObjIso n k E).hom) ≫ (β n).hom.app E =
-        (β (n + k + 1)).hom.app (F.obj ((F.endoIter k).obj E)) ≫
-          (P'.stage (n + k + 1)).map (α.hom.app ((F.endoIter k).obj E) ≫
-            F'.map (squareIter F F' Φ α k E).inv) ≫
-            (P'.compat (n + k)).hom.app ((F'.endoIter k).obj (Φ.obj E)) ≫
+        (β (n + k + 1)).hom.app (F.obj (((Stacks.CategoryTheory.Functor.endoIter F k)).obj E)) ≫
+          (P'.stage (n + k + 1)).map (α.hom.app (((Stacks.CategoryTheory.Functor.endoIter F k)).obj E) ≫
+            F'.map (Stacks.CategoryTheory.EndoColim.squareIter F F' Φ α k E).inv) ≫
+            (P'.compat (n + k)).hom.app (((Stacks.CategoryTheory.Functor.endoIter F' k)).obj (Φ.obj E)) ≫
               (P'.iterObjIso n k (Φ.obj E)).hom
       rw [Functor.map_comp, Category.assoc, ih, reassoc_of% h₁, Functor.map_comp,
         Category.assoc, reassoc_of% h₂]
@@ -274,7 +275,7 @@ end Bridge
 
 section Underlying
 
-open CategoryTheory.NatTrans
+open _root_.CategoryTheory.NatTrans
 
 variable {C : Type*} [Category C] {D : Type*} [Category D]
   {J : GrothendieckTopology C} {K : GrothendieckTopology D}
@@ -297,10 +298,10 @@ theorem pushforward_comp_underlying {F : C ⥤ D} [Functor.IsContinuous F J K]
 theorem isEqToHomAfter_whiskerRight_pushforward {F : C ⥤ D} [Functor.IsContinuous F J K]
     (φ : S ⟶ (F.sheafPushforwardContinuous RingCat.{u} J K).obj R)
     {A : Type*} [Category A] {P P' : A ⥤ _root_.SheafOfModules.{v} R} {θ : P ⟶ P'}
-    (hθ : IsEqToHomAfter (underlying.{v} R) θ) :
-    IsEqToHomAfter (underlying.{v} S)
+    (hθ : CategoryTheory.NatTrans.IsEqToHomAfter (underlying.{v} R) θ) :
+    CategoryTheory.NatTrans.IsEqToHomAfter (underlying.{v} S)
       (Functor.whiskerRight θ (_root_.SheafOfModules.pushforward.{v} φ)) :=
-  IsEqToHomAfter.whiskerRight _
+  CategoryTheory.NatTrans.IsEqToHomAfter.whiskerRight _
     ((hθ.postcomp _).of_eq (pushforward_comp_underlying φ).symm)
 
 /-- **The mate of a transport between pullbacks along equal morphisms of sheaves of rings is an
@@ -314,13 +315,13 @@ theorem isEqToHomAfter_conjugateEquiv_eqToHom_pullback {F₁ F₂ : C ⥤ D}
     [(_root_.SheafOfModules.pushforward.{v} φ₁).IsRightAdjoint]
     [(_root_.SheafOfModules.pushforward.{v} φ₂).IsRightAdjoint]
     (hL : _root_.SheafOfModules.pullback.{v} φ₁ = _root_.SheafOfModules.pullback.{v} φ₂) :
-    IsEqToHomAfter (underlying.{v} S)
+    CategoryTheory.NatTrans.IsEqToHomAfter (underlying.{v} S)
       (conjugateEquiv (_root_.SheafOfModules.pullbackPushforwardAdjunction.{v} φ₂)
         (_root_.SheafOfModules.pullbackPushforwardAdjunction.{v} φ₁) (eqToHom hL)) := by
   subst hF
   cases hφ
   rw [eqToHom_refl, conjugateEquiv_id]
-  exact IsEqToHomAfter.id _
+  exact CategoryTheory.NatTrans.IsEqToHomAfter.id _
 
 /-- The variant of
 `Stacks.SheafOfModules.isEqToHomAfter_conjugateEquiv_eqToHom_pullback` with a further adjunction
@@ -335,14 +336,14 @@ theorem isEqToHomAfter_conjugateEquiv_eqToHom_pullback_comp {F₁ F₂ : C ⥤ D
     {G : E ⥤ _root_.SheafOfModules.{v} R} (adj : L ⊣ G)
     (hL : _root_.SheafOfModules.pullback.{v} φ₁ ⋙ L =
       _root_.SheafOfModules.pullback.{v} φ₂ ⋙ L) :
-    IsEqToHomAfter (underlying.{v} S)
+    CategoryTheory.NatTrans.IsEqToHomAfter (underlying.{v} S)
       (conjugateEquiv ((_root_.SheafOfModules.pullbackPushforwardAdjunction.{v} φ₂).comp adj)
         ((_root_.SheafOfModules.pullbackPushforwardAdjunction.{v} φ₁).comp adj)
         (eqToHom hL)) := by
   subst hF
   cases hφ
   rw [eqToHom_refl, conjugateEquiv_id]
-  exact IsEqToHomAfter.id _
+  exact CategoryTheory.NatTrans.IsEqToHomAfter.id _
 
 /-- The contraction of an iterated pushforward is an identity on underlying presheaves. -/
 theorem isEqToHomAfter_pushforwardComp_hom {D' : Type*} [Category D']
@@ -350,8 +351,8 @@ theorem isEqToHomAfter_pushforwardComp_hom {D' : Type*} [Category D']
     {F : C ⥤ D} [Functor.IsContinuous F J K] [Functor.IsContinuous G K K']
     (φ : S ⟶ (F.sheafPushforwardContinuous RingCat.{u} J K).obj R)
     (ψ : R ⟶ (G.sheafPushforwardContinuous RingCat.{u} K K').obj R') :
-    IsEqToHomAfter (underlying.{v} S) (_root_.SheafOfModules.pushforwardComp.{v} φ ψ).hom :=
-  IsEqToHomAfter.id _
+    CategoryTheory.NatTrans.IsEqToHomAfter (underlying.{v} S) (_root_.SheafOfModules.pushforwardComp.{v} φ ψ).hom :=
+  CategoryTheory.NatTrans.IsEqToHomAfter.id _
 
 /-- The inverse contraction of an iterated pushforward is an identity on underlying presheaves. -/
 theorem isEqToHomAfter_pushforwardComp_inv {D' : Type*} [Category D']
@@ -359,14 +360,14 @@ theorem isEqToHomAfter_pushforwardComp_inv {D' : Type*} [Category D']
     {F : C ⥤ D} [Functor.IsContinuous F J K] [Functor.IsContinuous G K K']
     (φ : S ⟶ (F.sheafPushforwardContinuous RingCat.{u} J K).obj R)
     (ψ : R ⟶ (G.sheafPushforwardContinuous RingCat.{u} K K').obj R') :
-    IsEqToHomAfter (underlying.{v} S) (_root_.SheafOfModules.pushforwardComp.{v} φ ψ).inv :=
-  IsEqToHomAfter.id _
+    CategoryTheory.NatTrans.IsEqToHomAfter (underlying.{v} S) (_root_.SheafOfModules.pushforwardComp.{v} φ ψ).inv :=
+  CategoryTheory.NatTrans.IsEqToHomAfter.id _
 
 end Underlying
 
 section BridgeUnderlying
 
-open CategoryTheory.NatTrans
+open _root_.CategoryTheory.NatTrans
 
 variable {C : Type*} [Category C] {D₁ : Type*} [Category D₁] {D₂ : Type*} [Category D₂]
   {E : Type*} [Category E]
@@ -398,7 +399,7 @@ theorem isEqToHomAfter_conjugateEquiv_pullbackComp_trans_eqToIso_trans_symm
         (φ₁ ≫ (F₁.sheafPushforwardContinuous RingCat.{u} J K₁).map ψ₁) =
       _root_.SheafOfModules.pullback.{v} (F := F₂ ⋙ G₂)
         (φ₂ ≫ (F₂.sheafPushforwardContinuous RingCat.{u} J K₂).map ψ₂)) :
-    IsEqToHomAfter (underlying.{v} S)
+    CategoryTheory.NatTrans.IsEqToHomAfter (underlying.{v} S)
       (conjugateEquiv
         ((_root_.SheafOfModules.pullbackPushforwardAdjunction.{v} φ₂).comp
           (_root_.SheafOfModules.pullbackPushforwardAdjunction.{v} ψ₂))
@@ -424,65 +425,65 @@ variable {X Y : Scheme.{u}} (p : ℕ) [Fact p.Prime]
 
 open CategoryTheory.NatTrans Stacks.SheafOfModules in
 /-- **The mate of the stage bridge is an identity on underlying presheaves.** -/
-theorem isEqToHomAfter_conjugateEquiv_frobeniusStageExtendScalarsPullbackIso (f : X ⟶ Y)
+theorem _root_.Stacks.AlgebraicGeometry.isEqToHomAfter_conjugateEquiv_frobeniusStageExtendScalarsPullbackIso (f : X ⟶ Y)
     (hX : IsInCharacteristic X p) (hY : IsInCharacteristic Y p) (n : ℕ) :
-    IsEqToHomAfter (underlying.{u} Y.ringSheafOnOpens)
+    Stacks.CategoryTheory.NatTrans.IsEqToHomAfter (underlying.{u} (Stacks.AlgebraicGeometry.Scheme.ringSheafOnOpens Y))
       (conjugateEquiv
-        ((_root_.SheafOfModules.pullbackPushforwardAdjunction.{u} f.ringSheafOnOpensHom).comp
+        ((_root_.SheafOfModules.pullbackPushforwardAdjunction.{u} (Stacks.AlgebraicGeometry.Scheme.Hom.ringSheafOnOpensHom f)).comp
           (_root_.SheafOfModules.pullbackPushforwardAdjunction.{u}
-            (frobeniusStageStructureMap X p hX n)))
+            (Stacks.AlgebraicGeometry.frobeniusStageStructureMap X p hX n)))
         ((_root_.SheafOfModules.pullbackPushforwardAdjunction.{u}
-            (frobeniusStageStructureMap Y p hY n)).comp
+            (Stacks.AlgebraicGeometry.frobeniusStageStructureMap Y p hY n)).comp
           (_root_.SheafOfModules.pullbackPushforwardAdjunction.{u}
-            (frobeniusColimitStructureSheafHom p f hX hY)))
-        (frobeniusStageExtendScalarsPullbackIso p f hX hY n).hom) :=
+            (Stacks.AlgebraicGeometry.frobeniusColimitStructureSheafHom p f hX hY)))
+        (Stacks.AlgebraicGeometry.frobeniusStageExtendScalarsPullbackIso p f hX hY n).hom) :=
   isEqToHomAfter_conjugateEquiv_pullbackComp_trans_eqToIso_trans_symm
-    (frobeniusStageStructureMap Y p hY n) (frobeniusColimitStructureSheafHom p f hX hY)
-    f.ringSheafOnOpensHom (frobeniusStageStructureMap X p hX n) rfl
-    (heq_of_eq (frobeniusColimitι_comp_frobeniusColimitStructureSheafHom p f hX hY n))
+    (Stacks.AlgebraicGeometry.frobeniusStageStructureMap Y p hY n) (Stacks.AlgebraicGeometry.frobeniusColimitStructureSheafHom p f hX hY)
+    (Stacks.AlgebraicGeometry.Scheme.Hom.ringSheafOnOpensHom f) (Stacks.AlgebraicGeometry.frobeniusStageStructureMap X p hX n) rfl
+    (heq_of_eq (Stacks.AlgebraicGeometry.frobeniusColimitι_comp_frobeniusColimitStructureSheafHom p f hX hY n))
     (congrArg (fun φ => _root_.SheafOfModules.pullback.{u} φ)
-      (frobeniusColimitι_comp_frobeniusColimitStructureSheafHom p f hX hY n))
+      (Stacks.AlgebraicGeometry.frobeniusColimitι_comp_frobeniusColimitStructureSheafHom p f hX hY n))
 
 open CategoryTheory.NatTrans Stacks.SheafOfModules in
 /-- **The mate of the cocone compatibility of the stage functors is an identity on underlying
 presheaves.** -/
-theorem isEqToHomAfter_conjugateEquiv_frobeniusPullbackStageIso (X : Scheme.{u})
+theorem _root_.Stacks.AlgebraicGeometry.isEqToHomAfter_conjugateEquiv_frobeniusPullbackStageIso (X : Scheme.{u})
     (hX : IsInCharacteristic X p) (n : ℕ) :
-    IsEqToHomAfter (underlying.{u} X.ringSheafOnOpens)
+    Stacks.CategoryTheory.NatTrans.IsEqToHomAfter (underlying.{u} (Stacks.AlgebraicGeometry.Scheme.ringSheafOnOpens X))
       (conjugateEquiv
         (_root_.SheafOfModules.pullbackPushforwardAdjunction.{u}
-          (frobeniusStageStructureMap X p hX n))
+          (Stacks.AlgebraicGeometry.frobeniusStageStructureMap X p hX n))
         ((_root_.SheafOfModules.pullbackPushforwardAdjunction.{u}
-            (absoluteFrobenius X p hX).ringSheafOnOpensHom).comp
+            (Stacks.AlgebraicGeometry.Scheme.Hom.ringSheafOnOpensHom (absoluteFrobenius X p hX))).comp
           (_root_.SheafOfModules.pullbackPushforwardAdjunction.{u}
-            (frobeniusStageStructureMap X p hX (n + 1))))
-        (frobeniusPullbackStageIso X p hX n).hom) :=
-  Adjunction.isEqToHomAfter_conjugateEquiv_eqToIso_trans_leftAdjointUniq _ _ _ _ _
-    (IsEqToHomAfter.eqToHom (pushforward_frobeniusStage_comp X p hX n).symm)
+            (Stacks.AlgebraicGeometry.frobeniusStageStructureMap X p hX (n + 1))))
+        (Stacks.AlgebraicGeometry.frobeniusPullbackStageIso X p hX n).hom) :=
+  Stacks.CategoryTheory.Adjunction.isEqToHomAfter_conjugateEquiv_eqToIso_trans_leftAdjointUniq _ _ _ _ _
+    (Stacks.CategoryTheory.NatTrans.IsEqToHomAfter.eqToHom (Stacks.AlgebraicGeometry.pushforward_frobeniusStage_comp X p hX n).symm)
     (isEqToHomAfter_conjugateEquiv_eqToHom_pullback_comp.{u}
       (F₁ := Opens.map (absoluteFrobenius X p hX).base) (F₂ := Opens.map (𝟙 _))
-      (φ₁ := (absoluteFrobenius X p hX).ringSheafOnOpensHom)
-      (φ₂ := frobeniusSelfStructureMap X p hX) rfl
-      (heq_of_eq (toRingCatSheafHom_absoluteFrobenius X p hX)) _ _)
+      (φ₁ := (Stacks.AlgebraicGeometry.Scheme.Hom.ringSheafOnOpensHom (absoluteFrobenius X p hX)))
+      (φ₂ := Stacks.AlgebraicGeometry.frobeniusSelfStructureMap X p hX) rfl
+      (heq_of_eq (Stacks.AlgebraicGeometry.toRingCatSheafHom_absoluteFrobenius X p hX)) _ _)
 
 open CategoryTheory.NatTrans Stacks.SheafOfModules in
 /-- **The mate of the commutation of Frobenius with restriction is an identity on underlying
 presheaves.** -/
-theorem isEqToHomAfter_conjugateEquiv_frobeniusModulesPullbackIso (f : X ⟶ Y)
+theorem _root_.Stacks.AlgebraicGeometry.isEqToHomAfter_conjugateEquiv_frobeniusModulesPullbackIso (f : X ⟶ Y)
     (hX : IsInCharacteristic X p) (hY : IsInCharacteristic Y p) :
-    IsEqToHomAfter (underlying.{u} Y.ringSheafOnOpens)
+    Stacks.CategoryTheory.NatTrans.IsEqToHomAfter (underlying.{u} (Stacks.AlgebraicGeometry.Scheme.ringSheafOnOpens Y))
       (conjugateEquiv
-        ((_root_.SheafOfModules.pullbackPushforwardAdjunction.{u} f.ringSheafOnOpensHom).comp
+        ((_root_.SheafOfModules.pullbackPushforwardAdjunction.{u} (Stacks.AlgebraicGeometry.Scheme.Hom.ringSheafOnOpensHom f)).comp
           (_root_.SheafOfModules.pullbackPushforwardAdjunction.{u}
-            (absoluteFrobenius X p hX).ringSheafOnOpensHom))
+            (Stacks.AlgebraicGeometry.Scheme.Hom.ringSheafOnOpensHom (absoluteFrobenius X p hX))))
         ((_root_.SheafOfModules.pullbackPushforwardAdjunction.{u}
-            (absoluteFrobenius Y p hY).ringSheafOnOpensHom).comp
-          (_root_.SheafOfModules.pullbackPushforwardAdjunction.{u} f.ringSheafOnOpensHom))
-        (frobeniusModulesPullbackIso f p hX hY).hom) :=
+            (Stacks.AlgebraicGeometry.Scheme.Hom.ringSheafOnOpensHom (absoluteFrobenius Y p hY))).comp
+          (_root_.SheafOfModules.pullbackPushforwardAdjunction.{u} (Stacks.AlgebraicGeometry.Scheme.Hom.ringSheafOnOpensHom f)))
+        (Stacks.AlgebraicGeometry.frobeniusModulesPullbackIso f p hX hY).hom) :=
   isEqToHomAfter_conjugateEquiv_pullbackComp_trans_eqToIso_trans_symm
-    (absoluteFrobenius Y p hY).ringSheafOnOpensHom f.ringSheafOnOpensHom
-    f.ringSheafOnOpensHom (absoluteFrobenius X p hX).ringSheafOnOpensHom rfl
-    (congr_arg_heq (fun g : X ⟶ Y => g.ringSheafOnOpensHom)
+    (Stacks.AlgebraicGeometry.Scheme.Hom.ringSheafOnOpensHom (absoluteFrobenius Y p hY)) (Stacks.AlgebraicGeometry.Scheme.Hom.ringSheafOnOpensHom f)
+    (Stacks.AlgebraicGeometry.Scheme.Hom.ringSheafOnOpensHom f) (Stacks.AlgebraicGeometry.Scheme.Hom.ringSheafOnOpensHom (absoluteFrobenius X p hX)) rfl
+    (congr_arg_heq (fun g : X ⟶ Y => (Stacks.AlgebraicGeometry.Scheme.Hom.ringSheafOnOpensHom g))
       (absoluteFrobenius_naturality f p hX hY).symm) _
 
 open CategoryTheory.NatTrans Stacks.SheafOfModules in
@@ -494,87 +495,87 @@ followed by the commutation of Frobenius with restriction and the stage comparis
 By `AlgebraicGeometry.frobeniusStageBridge_natTrans_square` it suffices to check the mirrored
 equation of the mates, and each of the five mates is an identity on underlying presheaves of
 abelian groups, which is faithful. -/
-theorem frobeniusStageBridge_coherence (f : X ⟶ Y) (hX : IsInCharacteristic X p)
+theorem _root_.Stacks.AlgebraicGeometry.frobeniusStageBridge_coherence (f : X ⟶ Y) (hX : IsInCharacteristic X p)
     (hY : IsInCharacteristic Y p) (n : ℕ) :
-    Functor.whiskerRight (frobeniusPullbackStageIso Y p hY n).hom
+    Functor.whiskerRight (Stacks.AlgebraicGeometry.frobeniusPullbackStageIso Y p hY n).hom
         (_root_.SheafOfModules.pullback.{u}
-          (frobeniusColimitStructureSheafHom p f hX hY)) ≫
-        (frobeniusStageExtendScalarsPullbackIso p f hX hY n).hom =
+          (Stacks.AlgebraicGeometry.frobeniusColimitStructureSheafHom p f hX hY)) ≫
+        (Stacks.AlgebraicGeometry.frobeniusStageExtendScalarsPullbackIso p f hX hY n).hom =
       (Functor.associator _ _ _).hom ≫
         Functor.whiskerLeft (Scheme.Modules.pullback (absoluteFrobenius Y p hY))
-            (frobeniusStageExtendScalarsPullbackIso p f hX hY (n + 1)).hom ≫
+            (Stacks.AlgebraicGeometry.frobeniusStageExtendScalarsPullbackIso p f hX hY (n + 1)).hom ≫
           (Functor.associator _ _ _).inv ≫
-            Functor.whiskerRight (frobeniusModulesPullbackIso f p hX hY).hom
-                (frobeniusStageExtendScalars X p hX (n + 1)) ≫
+            Functor.whiskerRight (Stacks.AlgebraicGeometry.frobeniusModulesPullbackIso f p hX hY).hom
+                (Stacks.AlgebraicGeometry.frobeniusStageExtendScalars X p hX (n + 1)) ≫
               (Functor.associator _ _ _).hom ≫
                 Functor.whiskerLeft (Scheme.Modules.pullback f)
-                  (frobeniusPullbackStageIso X p hX n).hom :=
-  frobeniusStageBridge_natTrans_square p f hX hY n
-    (IsEqToHomAfter.ext
-      ((isEqToHomAfter_conjugateEquiv_frobeniusStageExtendScalarsPullbackIso p f hX hY n).comp
-        ((isEqToHomAfter_conjugateEquiv_frobeniusPullbackStageIso p Y hY n).whiskerLeft _))
+                  (Stacks.AlgebraicGeometry.frobeniusPullbackStageIso X p hX n).hom :=
+  Stacks.AlgebraicGeometry.frobeniusStageBridge_natTrans_square p f hX hY n
+    (Stacks.CategoryTheory.NatTrans.IsEqToHomAfter.ext
+      ((Stacks.AlgebraicGeometry.isEqToHomAfter_conjugateEquiv_frobeniusStageExtendScalarsPullbackIso p f hX hY n).comp
+        ((Stacks.AlgebraicGeometry.isEqToHomAfter_conjugateEquiv_frobeniusPullbackStageIso p Y hY n).whiskerLeft _))
       ((isEqToHomAfter_whiskerRight_pushforward _
-          (isEqToHomAfter_conjugateEquiv_frobeniusPullbackStageIso p X hX n)).comp
-        ((IsEqToHomAfter.associator_hom _ _ _).comp
-          (((isEqToHomAfter_conjugateEquiv_frobeniusModulesPullbackIso p f hX hY).whiskerLeft
+          (Stacks.AlgebraicGeometry.isEqToHomAfter_conjugateEquiv_frobeniusPullbackStageIso p X hX n)).comp
+        ((Stacks.CategoryTheory.NatTrans.IsEqToHomAfter.associator_hom _ _ _).comp
+          (((Stacks.AlgebraicGeometry.isEqToHomAfter_conjugateEquiv_frobeniusModulesPullbackIso p f hX hY).whiskerLeft
               _).comp
-            ((IsEqToHomAfter.associator_inv _ _ _).comp
+            ((Stacks.CategoryTheory.NatTrans.IsEqToHomAfter.associator_inv _ _ _).comp
               ((isEqToHomAfter_whiskerRight_pushforward _
-                  (isEqToHomAfter_conjugateEquiv_frobeniusStageExtendScalarsPullbackIso
+                  (Stacks.AlgebraicGeometry.isEqToHomAfter_conjugateEquiv_frobeniusStageExtendScalarsPullbackIso
                     p f hX hY (n + 1))).comp
-                (IsEqToHomAfter.associator_hom _ _ _)))))))
+                (Stacks.CategoryTheory.NatTrans.IsEqToHomAfter.associator_hom _ _ _)))))))
 
 /-- **The family `(frobeniusStageFunctor n, frobeniusStageFunctorPullbackIso n)` is a morphism of
 pseudococones, one step at a time**: `AlgebraicGeometry.frobeniusStageBridge_coherence` on finite
 locally free modules. -/
-theorem frobeniusStageFunctorPullbackIso_compat (f : X ⟶ Y) (hX : IsInCharacteristic X p)
-    (hY : IsInCharacteristic Y p) (n : ℕ) (E : Y.Vect) :
-    (frobeniusColimitVectorBundlesPullback p f hX hY).map
-        ((frobeniusStageFunctorIso Y p hY n).hom.app E) ≫
-      (frobeniusStageFunctorPullbackIso p f hX hY n).hom.app E =
-    (frobeniusStageFunctorPullbackIso p f hX hY (n + 1)).hom.app
-        ((frobeniusPullback Y p hY).obj E) ≫
-      (frobeniusStageFunctor X p hX (n + 1)).map ((frobeniusVectPullbackIso f p hX hY).hom.app E) ≫
-        (frobeniusStageFunctorIso X p hX n).hom.app ((Scheme.Vect.pullback f).obj E) := by
+theorem _root_.Stacks.AlgebraicGeometry.frobeniusStageFunctorPullbackIso_compat (f : X ⟶ Y) (hX : IsInCharacteristic X p)
+    (hY : IsInCharacteristic Y p) (n : ℕ) (E : (Stacks.AlgebraicGeometry.Scheme.Vect Y)) :
+    (Stacks.AlgebraicGeometry.frobeniusColimitVectorBundlesPullback p f hX hY).map
+        ((Stacks.AlgebraicGeometry.frobeniusStageFunctorIso Y p hY n).hom.app E) ≫
+      (Stacks.AlgebraicGeometry.frobeniusStageFunctorPullbackIso p f hX hY n).hom.app E =
+    (Stacks.AlgebraicGeometry.frobeniusStageFunctorPullbackIso p f hX hY (n + 1)).hom.app
+        ((Stacks.AlgebraicGeometry.frobeniusPullback Y p hY).obj E) ≫
+      (Stacks.AlgebraicGeometry.frobeniusStageFunctor X p hX (n + 1)).map ((Stacks.AlgebraicGeometry.frobeniusVectPullbackIso f p hX hY).hom.app E) ≫
+        (Stacks.AlgebraicGeometry.frobeniusStageFunctorIso X p hX n).hom.app ((Stacks.AlgebraicGeometry.Scheme.Vect.pullback f).obj E) := by
   apply (ObjectProperty.ι _).map_injective
-  have := NatTrans.congr_app (frobeniusStageBridge_coherence p f hX hY n) E.obj
+  have := NatTrans.congr_app (Stacks.AlgebraicGeometry.frobeniusStageBridge_coherence p f hX hY n) E.obj
   simp only [NatTrans.comp_app] at this
   exact this
 
 /-- The iterated Frobenius comparison `F_X^{k,*}(f^*E) ≅ f^*(F_Y^{k,*}E)` of the restriction
 along `f`. -/
-noncomputable abbrev frobeniusVectPullbackIterIso (f : X ⟶ Y) (hX : IsInCharacteristic X p)
-    (hY : IsInCharacteristic Y p) (k : ℕ) (E : Y.Vect) :
-    (frobeniusPullbackIter X p hX k).obj ((Scheme.Vect.pullback f).obj E) ≅
-      (Scheme.Vect.pullback f).obj ((frobeniusPullbackIter Y p hY k).obj E) :=
-  EndoColim.squareIter (frobeniusPullback Y p hY) (frobeniusPullback X p hX)
-    (Scheme.Vect.pullback f) (frobeniusVectPullbackIso f p hX hY) k E
+noncomputable abbrev _root_.Stacks.AlgebraicGeometry.frobeniusVectPullbackIterIso (f : X ⟶ Y) (hX : IsInCharacteristic X p)
+    (hY : IsInCharacteristic Y p) (k : ℕ) (E : (Stacks.AlgebraicGeometry.Scheme.Vect Y)) :
+    (Stacks.AlgebraicGeometry.frobeniusPullbackIter X p hX k).obj ((Stacks.AlgebraicGeometry.Scheme.Vect.pullback f).obj E) ≅
+      (Stacks.AlgebraicGeometry.Scheme.Vect.pullback f).obj ((Stacks.AlgebraicGeometry.frobeniusPullbackIter Y p hY k).obj E) :=
+  Stacks.CategoryTheory.EndoColim.squareIter (Stacks.AlgebraicGeometry.frobeniusPullback Y p hY) (Stacks.AlgebraicGeometry.frobeniusPullback X p hX)
+    (Stacks.AlgebraicGeometry.Scheme.Vect.pullback f) (Stacks.AlgebraicGeometry.frobeniusVectPullbackIso f p hX hY) k E
 
 /-- **The commutation of `AlgebraicGeometry.frobeniusStageFunctorPullbackIso` with
 `AlgebraicGeometry.frobeniusStageFunctorIterIso` and the iterated commutation of Frobenius with
 restriction.** -/
-theorem frobeniusStageFunctorPullbackIso_iterIso (f : X ⟶ Y) (hX : IsInCharacteristic X p)
-    (hY : IsInCharacteristic Y p) (n k : ℕ) (E : Y.Vect) :
-    (frobeniusColimitVectorBundlesPullback p f hX hY).map
-        ((frobeniusStageFunctorIterIso Y p hY n k).hom.app E) ≫
-      (frobeniusStageFunctorPullbackIso p f hX hY n).hom.app E =
-    (frobeniusStageFunctorPullbackIso p f hX hY (n + k)).hom.app
-        ((frobeniusPullbackIter Y p hY k).obj E) ≫
-      (frobeniusStageFunctor X p hX (n + k)).map (frobeniusVectPullbackIterIso p f hX hY k E).inv ≫
-        (frobeniusStageFunctorIterIso X p hX n k).hom.app ((Scheme.Vect.pullback f).obj E) := by
-  have := EndoColim.Pseudococone.map_iterObjIso_hom_comp
-    (frobeniusColimitVectPseudococone Y p hY) (frobeniusColimitVectPseudococone X p hX)
-    (Scheme.Vect.pullback f) (frobeniusVectPullbackIso f p hX hY)
-    (frobeniusColimitVectorBundlesPullback p f hX hY)
-    (frobeniusStageFunctorPullbackIso p f hX hY)
-    (frobeniusStageFunctorPullbackIso_compat p f hX hY) n k E
-  rwa [frobeniusColimitVectPseudococone_iterObjIso_hom,
-    frobeniusColimitVectPseudococone_iterObjIso_hom] at this
+theorem _root_.Stacks.AlgebraicGeometry.frobeniusStageFunctorPullbackIso_iterIso (f : X ⟶ Y) (hX : IsInCharacteristic X p)
+    (hY : IsInCharacteristic Y p) (n k : ℕ) (E : (Stacks.AlgebraicGeometry.Scheme.Vect Y)) :
+    (Stacks.AlgebraicGeometry.frobeniusColimitVectorBundlesPullback p f hX hY).map
+        ((Stacks.AlgebraicGeometry.frobeniusStageFunctorIterIso Y p hY n k).hom.app E) ≫
+      (Stacks.AlgebraicGeometry.frobeniusStageFunctorPullbackIso p f hX hY n).hom.app E =
+    (Stacks.AlgebraicGeometry.frobeniusStageFunctorPullbackIso p f hX hY (n + k)).hom.app
+        ((Stacks.AlgebraicGeometry.frobeniusPullbackIter Y p hY k).obj E) ≫
+      (Stacks.AlgebraicGeometry.frobeniusStageFunctor X p hX (n + k)).map (Stacks.AlgebraicGeometry.frobeniusVectPullbackIterIso p f hX hY k E).inv ≫
+        (Stacks.AlgebraicGeometry.frobeniusStageFunctorIterIso X p hX n k).hom.app ((Stacks.AlgebraicGeometry.Scheme.Vect.pullback f).obj E) := by
+  have := Stacks.CategoryTheory.EndoColim.Pseudococone.map_iterObjIso_hom_comp
+    (Stacks.AlgebraicGeometry.frobeniusColimitVectPseudococone Y p hY) (Stacks.AlgebraicGeometry.frobeniusColimitVectPseudococone X p hX)
+    (Stacks.AlgebraicGeometry.Scheme.Vect.pullback f) (Stacks.AlgebraicGeometry.frobeniusVectPullbackIso f p hX hY)
+    (Stacks.AlgebraicGeometry.frobeniusColimitVectorBundlesPullback p f hX hY)
+    (Stacks.AlgebraicGeometry.frobeniusStageFunctorPullbackIso p f hX hY)
+    (Stacks.AlgebraicGeometry.frobeniusStageFunctorPullbackIso_compat p f hX hY) n k E
+  rwa [Stacks.AlgebraicGeometry.frobeniusColimitVectPseudococone_iterObjIso_hom,
+    Stacks.AlgebraicGeometry.frobeniusColimitVectPseudococone_iterObjIso_hom] at this
 
 /-- At twist `0` the comparison on Hom-sets is the stage functor itself. -/
-theorem frobeniusStageHomMap_zero (X : Scheme.{u}) (hX : IsInCharacteristic X p) (n : ℕ)
-    {E G : X.Vect} (g : E ⟶ G) :
-    frobeniusStageHomMap X p hX n 0 g = (frobeniusStageFunctor X p hX n).map g :=
+theorem _root_.Stacks.AlgebraicGeometry.frobeniusStageHomMap_zero (X : Scheme.{u}) (hX : IsInCharacteristic X p) (n : ℕ)
+    {E G : (Stacks.AlgebraicGeometry.Scheme.Vect X)} (g : E ⟶ G) :
+    Stacks.AlgebraicGeometry.frobeniusStageHomMap X p hX n 0 g = (Stacks.AlgebraicGeometry.frobeniusStageFunctor X p hX n).map g :=
   (Category.id_comp _).trans (Category.comp_id _)
 
 section Triple
@@ -586,63 +587,63 @@ variable {XZ XM XE : Scheme.{u}} (e : XE ⟶ XZ) (d : XE ⟶ XM)
 /-- The isomorphism of the `j`-fold Frobenius pullbacks of the restrictions to `E` read as an
 isomorphism of the restrictions of the `j`-fold Frobenius pullbacks: the structural isomorphism
 at twist `0` of the triple `(F^{j,*}Ec, F^{j,*}Em)`. -/
-noncomputable def frobeniusStageTripleUntwist (j : ℕ) (Ec : XZ.Vect) (Em : XM.Vect)
-    (psi : (frobeniusPullbackIter XE p hE j).obj ((Scheme.Vect.pullback e).obj Ec) ≅
-      (frobeniusPullbackIter XE p hE j).obj ((Scheme.Vect.pullback d).obj Em)) :
-    (frobeniusPullbackIter XE p hE 0).obj
-        ((Scheme.Vect.pullback e).obj ((frobeniusPullbackIter XZ p hZ j).obj Ec)) ≅
-      (frobeniusPullbackIter XE p hE 0).obj
-        ((Scheme.Vect.pullback d).obj ((frobeniusPullbackIter XM p hM j).obj Em)) :=
-  (frobeniusVectPullbackIterIso p e hE hZ j Ec).symm ≪≫ psi ≪≫
-    frobeniusVectPullbackIterIso p d hE hM j Em
+noncomputable def _root_.Stacks.AlgebraicGeometry.frobeniusStageTripleUntwist (j : ℕ) (Ec : (Stacks.AlgebraicGeometry.Scheme.Vect XZ)) (Em : (Stacks.AlgebraicGeometry.Scheme.Vect XM))
+    (psi : (Stacks.AlgebraicGeometry.frobeniusPullbackIter XE p hE j).obj ((Stacks.AlgebraicGeometry.Scheme.Vect.pullback e).obj Ec) ≅
+      (Stacks.AlgebraicGeometry.frobeniusPullbackIter XE p hE j).obj ((Stacks.AlgebraicGeometry.Scheme.Vect.pullback d).obj Em)) :
+    (Stacks.AlgebraicGeometry.frobeniusPullbackIter XE p hE 0).obj
+        ((Stacks.AlgebraicGeometry.Scheme.Vect.pullback e).obj ((Stacks.AlgebraicGeometry.frobeniusPullbackIter XZ p hZ j).obj Ec)) ≅
+      (Stacks.AlgebraicGeometry.frobeniusPullbackIter XE p hE 0).obj
+        ((Stacks.AlgebraicGeometry.Scheme.Vect.pullback d).obj ((Stacks.AlgebraicGeometry.frobeniusPullbackIter XM p hM j).obj Em)) :=
+  (Stacks.AlgebraicGeometry.frobeniusVectPullbackIterIso p e hE hZ j Ec).symm ≪≫ psi ≪≫
+    Stacks.AlgebraicGeometry.frobeniusVectPullbackIterIso p d hE hM j Em
 
 /-- **The compatibility of the two stage-raising isomorphisms with the structural isomorphisms
 of the two triples.** It is the commutation of `AlgebraicGeometry.frobeniusStageFunctorPullbackIso`
 with `AlgebraicGeometry.frobeniusStageFunctorIterIso` at the two legs of the cospan. -/
-theorem frobeniusColimitStageTripleUntwist_comm (n j : ℕ) (Ec : XZ.Vect) (Em : XM.Vect)
-    (psi : (frobeniusPullbackIter XE p hE j).obj ((Scheme.Vect.pullback e).obj Ec) ≅
-      (frobeniusPullbackIter XE p hE j).obj ((Scheme.Vect.pullback d).obj Em)) :
-    (frobeniusColimitVectorBundlesPullback p e hE hZ).map
-        ((frobeniusStageFunctorIterIso XZ p hZ n j).hom.app Ec) ≫
-      (frobeniusStageFunctorPullbackIso p e hE hZ n).hom.app Ec ≫
-        frobeniusStageHomMap XE p hE n j psi.hom ≫
-          (frobeniusStageFunctorPullbackIso p d hE hM n).inv.app Em =
-    (frobeniusStageFunctorPullbackIso p e hE hZ (n + j)).hom.app
-          ((frobeniusPullbackIter XZ p hZ j).obj Ec) ≫
-        (frobeniusStageFunctor XE p hE (n + j)).map
-          (frobeniusStageTripleUntwist p e d hZ hM hE j Ec Em psi).hom ≫
-        (frobeniusStageFunctorPullbackIso p d hE hM (n + j)).inv.app
-          ((frobeniusPullbackIter XM p hM j).obj Em) ≫
-      (frobeniusColimitVectorBundlesPullback p d hE hM).map
-        ((frobeniusStageFunctorIterIso XM p hM n j).hom.app Em) := by
-  have hc := frobeniusStageFunctorPullbackIso_iterIso p e hE hZ n j Ec
-  have hm := frobeniusStageFunctorPullbackIso_iterIso p d hE hM n j Em
-  have hm' : (frobeniusStageFunctorPullbackIso p d hE hM (n + j)).inv.app
-        ((frobeniusPullbackIter XM p hM j).obj Em) ≫
-      (frobeniusColimitVectorBundlesPullback p d hE hM).map
-        ((frobeniusStageFunctorIterIso XM p hM n j).hom.app Em) =
-      (frobeniusStageFunctor XE p hE (n + j)).map
-          (frobeniusVectPullbackIterIso p d hE hM j Em).inv ≫
-        (frobeniusStageFunctorIterIso XE p hE n j).hom.app ((Scheme.Vect.pullback d).obj Em) ≫
-          (frobeniusStageFunctorPullbackIso p d hE hM n).inv.app Em := by
+theorem _root_.Stacks.AlgebraicGeometry.frobeniusColimitStageTripleUntwist_comm (n j : ℕ) (Ec : (Stacks.AlgebraicGeometry.Scheme.Vect XZ)) (Em : (Stacks.AlgebraicGeometry.Scheme.Vect XM))
+    (psi : (Stacks.AlgebraicGeometry.frobeniusPullbackIter XE p hE j).obj ((Stacks.AlgebraicGeometry.Scheme.Vect.pullback e).obj Ec) ≅
+      (Stacks.AlgebraicGeometry.frobeniusPullbackIter XE p hE j).obj ((Stacks.AlgebraicGeometry.Scheme.Vect.pullback d).obj Em)) :
+    (Stacks.AlgebraicGeometry.frobeniusColimitVectorBundlesPullback p e hE hZ).map
+        ((Stacks.AlgebraicGeometry.frobeniusStageFunctorIterIso XZ p hZ n j).hom.app Ec) ≫
+      (Stacks.AlgebraicGeometry.frobeniusStageFunctorPullbackIso p e hE hZ n).hom.app Ec ≫
+        Stacks.AlgebraicGeometry.frobeniusStageHomMap XE p hE n j psi.hom ≫
+          (Stacks.AlgebraicGeometry.frobeniusStageFunctorPullbackIso p d hE hM n).inv.app Em =
+    (Stacks.AlgebraicGeometry.frobeniusStageFunctorPullbackIso p e hE hZ (n + j)).hom.app
+          ((Stacks.AlgebraicGeometry.frobeniusPullbackIter XZ p hZ j).obj Ec) ≫
+        (Stacks.AlgebraicGeometry.frobeniusStageFunctor XE p hE (n + j)).map
+          (Stacks.AlgebraicGeometry.frobeniusStageTripleUntwist p e d hZ hM hE j Ec Em psi).hom ≫
+        (Stacks.AlgebraicGeometry.frobeniusStageFunctorPullbackIso p d hE hM (n + j)).inv.app
+          ((Stacks.AlgebraicGeometry.frobeniusPullbackIter XM p hM j).obj Em) ≫
+      (Stacks.AlgebraicGeometry.frobeniusColimitVectorBundlesPullback p d hE hM).map
+        ((Stacks.AlgebraicGeometry.frobeniusStageFunctorIterIso XM p hM n j).hom.app Em) := by
+  have hc := Stacks.AlgebraicGeometry.frobeniusStageFunctorPullbackIso_iterIso p e hE hZ n j Ec
+  have hm := Stacks.AlgebraicGeometry.frobeniusStageFunctorPullbackIso_iterIso p d hE hM n j Em
+  have hm' : (Stacks.AlgebraicGeometry.frobeniusStageFunctorPullbackIso p d hE hM (n + j)).inv.app
+        ((Stacks.AlgebraicGeometry.frobeniusPullbackIter XM p hM j).obj Em) ≫
+      (Stacks.AlgebraicGeometry.frobeniusColimitVectorBundlesPullback p d hE hM).map
+        ((Stacks.AlgebraicGeometry.frobeniusStageFunctorIterIso XM p hM n j).hom.app Em) =
+      (Stacks.AlgebraicGeometry.frobeniusStageFunctor XE p hE (n + j)).map
+          (Stacks.AlgebraicGeometry.frobeniusVectPullbackIterIso p d hE hM j Em).inv ≫
+        (Stacks.AlgebraicGeometry.frobeniusStageFunctorIterIso XE p hE n j).hom.app ((Stacks.AlgebraicGeometry.Scheme.Vect.pullback d).obj Em) ≫
+          (Stacks.AlgebraicGeometry.frobeniusStageFunctorPullbackIso p d hE hM n).inv.app Em := by
     rw [← Iso.app_inv, ← Iso.app_inv, Iso.inv_comp_eq]
     simp only [← Category.assoc]
     rw [Iso.eq_comp_inv]
     simpa only [Category.assoc, Iso.app_hom] using hm
-  have key : (frobeniusStageFunctor XE p hE (n + j)).map
-        (frobeniusVectPullbackIterIso p e hE hZ j Ec).inv ≫
-      (frobeniusStageFunctorIterIso XE p hE n j).hom.app ((Scheme.Vect.pullback e).obj Ec) ≫
-        frobeniusStageHomMap XE p hE n j psi.hom =
-      (frobeniusStageFunctor XE p hE (n + j)).map
-          (frobeniusStageTripleUntwist p e d hZ hM hE j Ec Em psi).hom ≫
-        (frobeniusStageFunctor XE p hE (n + j)).map
-          (frobeniusVectPullbackIterIso p d hE hM j Em).inv ≫
-        (frobeniusStageFunctorIterIso XE p hE n j).hom.app ((Scheme.Vect.pullback d).obj Em) := by
-    have hφ : (frobeniusStageTripleUntwist p e d hZ hM hE j Ec Em psi).hom ≫
-        (frobeniusVectPullbackIterIso p d hE hM j Em).inv =
-          (frobeniusVectPullbackIterIso p e hE hZ j Ec).inv ≫ psi.hom := by
-      simp [frobeniusStageTripleUntwist]
-    simp only [frobeniusStageHomMap, Iso.hom_inv_id_app_assoc]
+  have key : (Stacks.AlgebraicGeometry.frobeniusStageFunctor XE p hE (n + j)).map
+        (Stacks.AlgebraicGeometry.frobeniusVectPullbackIterIso p e hE hZ j Ec).inv ≫
+      (Stacks.AlgebraicGeometry.frobeniusStageFunctorIterIso XE p hE n j).hom.app ((Stacks.AlgebraicGeometry.Scheme.Vect.pullback e).obj Ec) ≫
+        Stacks.AlgebraicGeometry.frobeniusStageHomMap XE p hE n j psi.hom =
+      (Stacks.AlgebraicGeometry.frobeniusStageFunctor XE p hE (n + j)).map
+          (Stacks.AlgebraicGeometry.frobeniusStageTripleUntwist p e d hZ hM hE j Ec Em psi).hom ≫
+        (Stacks.AlgebraicGeometry.frobeniusStageFunctor XE p hE (n + j)).map
+          (Stacks.AlgebraicGeometry.frobeniusVectPullbackIterIso p d hE hM j Em).inv ≫
+        (Stacks.AlgebraicGeometry.frobeniusStageFunctorIterIso XE p hE n j).hom.app ((Stacks.AlgebraicGeometry.Scheme.Vect.pullback d).obj Em) := by
+    have hφ : (Stacks.AlgebraicGeometry.frobeniusStageTripleUntwist p e d hZ hM hE j Ec Em psi).hom ≫
+        (Stacks.AlgebraicGeometry.frobeniusVectPullbackIterIso p d hE hM j Em).inv =
+          (Stacks.AlgebraicGeometry.frobeniusVectPullbackIterIso p e hE hZ j Ec).inv ≫ psi.hom := by
+      simp [Stacks.AlgebraicGeometry.frobeniusStageTripleUntwist]
+    simp only [Stacks.AlgebraicGeometry.frobeniusStageHomMap, Iso.hom_inv_id_app_assoc]
     rw [← Functor.map_comp_assoc, ← hφ]
     exact Functor.map_comp_assoc _ _ _ _
   exact ((reassoc_of% hc) _).trans (congrArg (_ ≫ ·)
@@ -652,34 +653,34 @@ theorem frobeniusColimitStageTripleUntwist_comm (n j : ℕ) (Ec : XZ.Vect) (Em :
 categorical fibre product attached to `(Ec, Em, ψ)` at stage `n` and twist `j` is isomorphic to
 the one attached to `(F^{j,*}Ec, F^{j,*}Em, φ)` at stage `n + j` and twist `0`, where `φ` is `ψ`
 read through the iterated commutation of Frobenius with restriction. -/
-noncomputable def frobeniusColimitStageTripleUntwistIso (n j : ℕ) (Ec : XZ.Vect) (Em : XM.Vect)
-    (psi : (frobeniusPullbackIter XE p hE j).obj ((Scheme.Vect.pullback e).obj Ec) ≅
-      (frobeniusPullbackIter XE p hE j).obj ((Scheme.Vect.pullback d).obj Em)) :
-    frobeniusColimitStageTriple p e d hZ hM hE (n + j) 0
-        ((frobeniusPullbackIter XZ p hZ j).obj Ec) ((frobeniusPullbackIter XM p hM j).obj Em)
-        (frobeniusStageTripleUntwist p e d hZ hM hE j Ec Em psi) ≅
-      frobeniusColimitStageTriple p e d hZ hM hE n j Ec Em psi :=
-  CategoricalPullback.mkIso ((frobeniusStageFunctorIterIso XZ p hZ n j).app Ec)
-    ((frobeniusStageFunctorIterIso XM p hM n j).app Em)
-    ((frobeniusColimitStageTripleUntwist_comm p e d hZ hM hE n j Ec Em psi).trans
+noncomputable def _root_.Stacks.AlgebraicGeometry.frobeniusColimitStageTripleUntwistIso (n j : ℕ) (Ec : (Stacks.AlgebraicGeometry.Scheme.Vect XZ)) (Em : (Stacks.AlgebraicGeometry.Scheme.Vect XM))
+    (psi : (Stacks.AlgebraicGeometry.frobeniusPullbackIter XE p hE j).obj ((Stacks.AlgebraicGeometry.Scheme.Vect.pullback e).obj Ec) ≅
+      (Stacks.AlgebraicGeometry.frobeniusPullbackIter XE p hE j).obj ((Stacks.AlgebraicGeometry.Scheme.Vect.pullback d).obj Em)) :
+    Stacks.AlgebraicGeometry.frobeniusColimitStageTriple p e d hZ hM hE (n + j) 0
+        ((Stacks.AlgebraicGeometry.frobeniusPullbackIter XZ p hZ j).obj Ec) ((Stacks.AlgebraicGeometry.frobeniusPullbackIter XM p hM j).obj Em)
+        (Stacks.AlgebraicGeometry.frobeniusStageTripleUntwist p e d hZ hM hE j Ec Em psi) ≅
+      Stacks.AlgebraicGeometry.frobeniusColimitStageTriple p e d hZ hM hE n j Ec Em psi :=
+  CategoricalPullback.mkIso ((Stacks.AlgebraicGeometry.frobeniusStageFunctorIterIso XZ p hZ n j).app Ec)
+    ((Stacks.AlgebraicGeometry.frobeniusStageFunctorIterIso XM p hM n j).app Em)
+    ((Stacks.AlgebraicGeometry.frobeniusColimitStageTripleUntwist_comm p e d hZ hM hE n j Ec Em psi).trans
       ((Category.assoc _ _ _).trans (congrArg (_ ≫ ·) (Category.assoc _ _ _))).symm)
 
 /-- **Every object of the categorical fibre product of [Stacks, Tag 0EXD] is isomorphic to one
 attached to a triple of ordinary modules at twist `0`**, the three corners being quasi-compact
 and quasi-separated: `AlgebraicGeometry.exists_frobeniusColimitStageTriple_iso` followed by the
 twist-lowering isomorphism `AlgebraicGeometry.frobeniusColimitStageTripleUntwistIso`. -/
-theorem exists_frobeniusColimitStageTriple_zero_iso
+theorem _root_.Stacks.AlgebraicGeometry.exists_frobeniusColimitStageTriple_zero_iso
     [CompactSpace XZ] [QuasiSeparatedSpace XZ] [CompactSpace XM] [QuasiSeparatedSpace XM]
     [CompactSpace XE] [QuasiSeparatedSpace XE]
-    (T : CategoricalPullback (frobeniusColimitVectorBundlesPullback p e hE hZ)
-      (frobeniusColimitVectorBundlesPullback p d hE hM)) :
-    ∃ (n : ℕ) (Ec : XZ.Vect) (Em : XM.Vect)
-      (φ : (frobeniusPullbackIter XE p hE 0).obj ((Scheme.Vect.pullback e).obj Ec) ≅
-        (frobeniusPullbackIter XE p hE 0).obj ((Scheme.Vect.pullback d).obj Em)),
-      Nonempty (T ≅ frobeniusColimitStageTriple p e d hZ hM hE n 0 Ec Em φ) := by
-  obtain ⟨n, j, Ec, Em, psi, ⟨i⟩⟩ := exists_frobeniusColimitStageTriple_iso p e d hZ hM hE T
+    (T : CategoricalPullback (Stacks.AlgebraicGeometry.frobeniusColimitVectorBundlesPullback p e hE hZ)
+      (Stacks.AlgebraicGeometry.frobeniusColimitVectorBundlesPullback p d hE hM)) :
+    ∃ (n : ℕ) (Ec : (Stacks.AlgebraicGeometry.Scheme.Vect XZ)) (Em : (Stacks.AlgebraicGeometry.Scheme.Vect XM))
+      (φ : (Stacks.AlgebraicGeometry.frobeniusPullbackIter XE p hE 0).obj ((Stacks.AlgebraicGeometry.Scheme.Vect.pullback e).obj Ec) ≅
+        (Stacks.AlgebraicGeometry.frobeniusPullbackIter XE p hE 0).obj ((Stacks.AlgebraicGeometry.Scheme.Vect.pullback d).obj Em)),
+      Nonempty (T ≅ Stacks.AlgebraicGeometry.frobeniusColimitStageTriple p e d hZ hM hE n 0 Ec Em φ) := by
+  obtain ⟨n, j, Ec, Em, psi, ⟨i⟩⟩ := Stacks.AlgebraicGeometry.exists_frobeniusColimitStageTriple_iso p e d hZ hM hE T
   exact ⟨n + j, _, _, _,
-    ⟨i ≪≫ (frobeniusColimitStageTripleUntwistIso p e d hZ hM hE n j Ec Em psi).symm⟩⟩
+    ⟨i ≪≫ (Stacks.AlgebraicGeometry.frobeniusColimitStageTripleUntwistIso p e d hZ hM hE n j Ec Em psi).symm⟩⟩
 
 end Triple
 

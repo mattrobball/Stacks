@@ -71,9 +71,10 @@ proof of Stacks 04S6 in the import graph; the unconditional forms are here, abov
 -/
 
 
+namespace Stacks
 @[expose] public section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits Opposite
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
@@ -172,3 +173,4 @@ theorem isAlgebraicSpace_of_surjective_smooth_atlas_unconditional
 end AlgebraicGeometry.Space
 
 end
+end Stacks

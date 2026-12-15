@@ -337,7 +337,7 @@ lemma isSplitMono_f_app (n : SimplexCategoryᵒᵖ) : IsSplitMono (H.f.app n) :=
 
 section Construction
 
-open ShortComplex.HorseshoeAux
+open _root_.Stacks.CategoryTheory.ShortComplex.HorseshoeAux
 
 variable (P₁ : SimplicialProjectiveResolution S.X₁) (P₃ : SimplicialProjectiveResolution S.X₃)
   (hS : S.ShortExact)
@@ -478,7 +478,7 @@ theorem isZero_homology_tensor_of_acyclic (M : SimplicialObject (ModuleCat.{u} A
     have hSM := shortExact_tensor_simpKer M hM (decRedδ₀ K) (fun n => hq n.unop.len)
     have : Epi (HomologicalComplex.homologyMap
         ((alternatingFaceMapComplex (ModuleCat.{u} A)).map (M ◁ decRedδ₀ K)) 0) :=
-      ShortComplex.HorseshoeAux.epi_homologyMap_g_zero hSM
+      CategoryTheory.ShortComplex.HorseshoeAux.epi_homologyMap_g_zero hSM
     exact IsZero.of_epi (HomologicalComplex.homologyMap
       ((alternatingFaceMapComplex (ModuleCat.{u} A)).map (M ◁ decRedδ₀ K)) 0)
       (isZero_homology_tensor_decRed K M 0)
@@ -520,7 +520,7 @@ instance SimplicialProjectiveResolution.quasiIso_whiskerLeft_toConst
   have hK := hSN.acyclic_X₁ (by
     change QuasiIso ((alternatingFaceMapComplex (ModuleCat.{u} A)).map Q.toConst)
     infer_instance)
-  exact (shortExact_tensor_simpKer P.obj P.flat Q.toConst hsurj).quasiIso_g_of_acyclic_X₁
+  exact (CategoryTheory.ShortComplex.ShortExact.quasiIso_g_of_acyclic_X₁ (shortExact_tensor_simpKer P.obj P.flat Q.toConst hsurj))
     fun i => (HomologicalComplex.exactAt_iff_isZero_homology _ _).2
       (isZero_homology_tensor_of_acyclic P.obj P.flat i _ fun j => (hK j).isZero_homology)
 
@@ -742,7 +742,7 @@ private lemma homologyMap_map_comp_homologyMap_map
 /-- The connecting morphism of the long exact sequence
 `… → H_{i+1}(P₁ ⊗ P₃) → L_iΛ²(P₁) → H_i(Fil) → H_i(P₁ ⊗ P₃) → …`. -/
 def filtrationδ (i : ℕ) : (crossComplex H).homology (i + 1) ⟶ homology H.P₁ i :=
-  ((filtrationSequence_shortExact H).map_alternatingFaceMapComplex).δ (i + 1) i (by simp)
+  ((CategoryTheory.ShortComplex.ShortExact.map_alternatingFaceMapComplex (filtrationSequence_shortExact H))).δ (i + 1) i (by simp)
 
 /-- In the long exact sequence
 `… → H_{i+1}(P₁ ⊗ P₃) → L_iΛ²(P₁) → H_i(Fil) → H_i(P₁ ⊗ P₃) → …`,
@@ -766,7 +766,7 @@ lemma filtration_homologyMap_comp_δ (i : ℕ) :
       ((alternatingFaceMapComplex (ModuleCat.{u} A)).map
         (toCross H)) (i + 1) ≫
       filtrationδ H i = 0 :=
-  ((filtrationSequence_shortExact H).map_alternatingFaceMapComplex).comp_δ (i + 1) i (by simp)
+  ((CategoryTheory.ShortComplex.ShortExact.map_alternatingFaceMapComplex (filtrationSequence_shortExact H))).comp_δ (i + 1) i (by simp)
 
 /-- In the long exact sequence
 `… → H_{i+1}(P₁ ⊗ P₃) → L_iΛ²(P₁) → H_i(Fil) → H_i(P₁ ⊗ P₃) → …`,
@@ -776,21 +776,21 @@ lemma filtrationδ_comp_homologyMap (i : ℕ) :
     filtrationδ H i ≫ HomologicalComplex.homologyMap
       ((alternatingFaceMapComplex (ModuleCat.{u} A)).map
         (wedgeι H)) i = 0 :=
-  ((filtrationSequence_shortExact H).map_alternatingFaceMapComplex).δ_comp (i + 1) i (by simp)
+  ((CategoryTheory.ShortComplex.ShortExact.map_alternatingFaceMapComplex (filtrationSequence_shortExact H))).δ_comp (i + 1) i (by simp)
 
 /-- Exactness of the long exact sequence
 `… → H_{i+1}(P₁ ⊗ P₃) → L_iΛ²(P₁) → H_i(Fil) → H_i(P₁ ⊗ P₃) → …`
 at its middle terms. -/
 theorem exact_filtration_middle (i : ℕ) :
     (ShortComplex.mk _ _ (filtration_homologyMap_comp_homologyMap H i)).Exact :=
-  ((filtrationSequence_shortExact H).map_alternatingFaceMapComplex).homology_exact₂ i
+  ((CategoryTheory.ShortComplex.ShortExact.map_alternatingFaceMapComplex (filtrationSequence_shortExact H))).homology_exact₂ i
 
 /-- Exactness of the long exact sequence
 `… → H_{i+1}(P₁ ⊗ P₃) → L_iΛ²(P₁) → H_i(Fil) → H_i(P₁ ⊗ P₃) → …`
 at the target of the connecting morphism. -/
 theorem exact_filtration_right (i : ℕ) :
     (ShortComplex.mk _ _ (filtration_homologyMap_comp_δ H i)).Exact :=
-  ((filtrationSequence_shortExact H).map_alternatingFaceMapComplex).homology_exact₃
+  ((CategoryTheory.ShortComplex.ShortExact.map_alternatingFaceMapComplex (filtrationSequence_shortExact H))).homology_exact₃
     (i + 1) i (by simp)
 
 /-- Exactness of the long exact sequence
@@ -798,13 +798,13 @@ theorem exact_filtration_right (i : ℕ) :
 at the source of the connecting morphism. -/
 theorem exact_filtration_left (i : ℕ) :
     (ShortComplex.mk _ _ (filtrationδ_comp_homologyMap H i)).Exact :=
-  ((filtrationSequence_shortExact H).map_alternatingFaceMapComplex).homology_exact₁
+  ((CategoryTheory.ShortComplex.ShortExact.map_alternatingFaceMapComplex (filtrationSequence_shortExact H))).homology_exact₁
     (i + 1) i (by simp)
 
 /-- The connecting morphism of the long exact sequence
 `… → L_{i+1}Λ²(P₃) → H_i(Fil) → L_iΛ²(P₂) → L_iΛ²(P₃) → …`. -/
 def exteriorSquareδ (i : ℕ) : homology H.P₃ (i + 1) ⟶ (filtrationComplex H).homology i :=
-  ((exteriorSquareSequence_shortExact H).map_alternatingFaceMapComplex).δ (i + 1) i (by simp)
+  ((CategoryTheory.ShortComplex.ShortExact.map_alternatingFaceMapComplex (exteriorSquareSequence_shortExact H))).δ (i + 1) i (by simp)
 
 /-- In the long exact sequence
 `… → L_{i+1}Λ²(P₃) → H_i(Fil) → L_iΛ²(P₂) → L_iΛ²(P₃) → …`,
@@ -828,7 +828,7 @@ lemma exteriorSquare_homologyMap_comp_δ (i : ℕ) :
       ((alternatingFaceMapComplex (ModuleCat.{u} A)).map
         (Functor.whiskerRight H.g (exteriorSquare A))) (i + 1) ≫
       exteriorSquareδ H i = 0 :=
-  ((exteriorSquareSequence_shortExact H).map_alternatingFaceMapComplex).comp_δ (i + 1) i (by simp)
+  ((CategoryTheory.ShortComplex.ShortExact.map_alternatingFaceMapComplex (exteriorSquareSequence_shortExact H))).comp_δ (i + 1) i (by simp)
 
 /-- In the long exact sequence
 `… → L_{i+1}Λ²(P₃) → H_i(Fil) → L_iΛ²(P₂) → L_iΛ²(P₃) → …`,
@@ -838,21 +838,21 @@ lemma exteriorSquareδ_comp_homologyMap (i : ℕ) :
     exteriorSquareδ H i ≫ HomologicalComplex.homologyMap
       ((alternatingFaceMapComplex (ModuleCat.{u} A)).map
         (filtrationι H)) i = 0 :=
-  ((exteriorSquareSequence_shortExact H).map_alternatingFaceMapComplex).δ_comp (i + 1) i (by simp)
+  ((CategoryTheory.ShortComplex.ShortExact.map_alternatingFaceMapComplex (exteriorSquareSequence_shortExact H))).δ_comp (i + 1) i (by simp)
 
 /-- Exactness of the long exact sequence
 `… → L_{i+1}Λ²(P₃) → H_i(Fil) → L_iΛ²(P₂) → L_iΛ²(P₃) → …`
 at its middle terms. -/
 theorem exact_exteriorSquare_middle (i : ℕ) :
     (ShortComplex.mk _ _ (exteriorSquare_homologyMap_comp_homologyMap H i)).Exact :=
-  ((exteriorSquareSequence_shortExact H).map_alternatingFaceMapComplex).homology_exact₂ i
+  ((CategoryTheory.ShortComplex.ShortExact.map_alternatingFaceMapComplex (exteriorSquareSequence_shortExact H))).homology_exact₂ i
 
 /-- Exactness of the long exact sequence
 `… → L_{i+1}Λ²(P₃) → H_i(Fil) → L_iΛ²(P₂) → L_iΛ²(P₃) → …`
 at the target of the connecting morphism. -/
 theorem exact_exteriorSquare_right (i : ℕ) :
     (ShortComplex.mk _ _ (exteriorSquare_homologyMap_comp_δ H i)).Exact :=
-  ((exteriorSquareSequence_shortExact H).map_alternatingFaceMapComplex).homology_exact₃
+  ((CategoryTheory.ShortComplex.ShortExact.map_alternatingFaceMapComplex (exteriorSquareSequence_shortExact H))).homology_exact₃
     (i + 1) i (by simp)
 
 /-- Exactness of the long exact sequence
@@ -860,13 +860,13 @@ theorem exact_exteriorSquare_right (i : ℕ) :
 at the source of the connecting morphism. -/
 theorem exact_exteriorSquare_left (i : ℕ) :
     (ShortComplex.mk _ _ (exteriorSquareδ_comp_homologyMap H i)).Exact :=
-  ((exteriorSquareSequence_shortExact H).map_alternatingFaceMapComplex).homology_exact₁
+  ((CategoryTheory.ShortComplex.ShortExact.map_alternatingFaceMapComplex (exteriorSquareSequence_shortExact H))).homology_exact₁
     (i + 1) i (by simp)
 
 /-- The connecting morphism of the long exact sequence
 `… → H_{i+1}(Λ²P₂/Λ²P₁) → L_iΛ²(P₁) → L_iΛ²(P₂) → H_i(Λ²P₂/Λ²P₁) → …`. -/
 def quotientδ (i : ℕ) : (quotientComplex H).homology (i + 1) ⟶ homology H.P₁ i :=
-  ((quotientSequence_shortExact H).map_alternatingFaceMapComplex).δ (i + 1) i (by simp)
+  ((CategoryTheory.ShortComplex.ShortExact.map_alternatingFaceMapComplex (quotientSequence_shortExact H))).δ (i + 1) i (by simp)
 
 /-- In the long exact sequence
 `… → H_{i+1}(Λ²P₂/Λ²P₁) → L_iΛ²(P₁) → L_iΛ²(P₂) → H_i(Λ²P₂/Λ²P₁) → …`,
@@ -890,7 +890,7 @@ lemma quotient_homologyMap_comp_δ (i : ℕ) :
       ((alternatingFaceMapComplex (ModuleCat.{u} A)).map
         (cokernel.π (wedgeι H ≫ filtrationι H))) (i + 1) ≫
       quotientδ H i = 0 :=
-  ((quotientSequence_shortExact H).map_alternatingFaceMapComplex).comp_δ (i + 1) i (by simp)
+  ((CategoryTheory.ShortComplex.ShortExact.map_alternatingFaceMapComplex (quotientSequence_shortExact H))).comp_δ (i + 1) i (by simp)
 
 /-- In the long exact sequence
 `… → H_{i+1}(Λ²P₂/Λ²P₁) → L_iΛ²(P₁) → L_iΛ²(P₂) → H_i(Λ²P₂/Λ²P₁) → …`,
@@ -900,21 +900,21 @@ lemma quotientδ_comp_homologyMap (i : ℕ) :
     quotientδ H i ≫ HomologicalComplex.homologyMap
       ((alternatingFaceMapComplex (ModuleCat.{u} A)).map
         (Functor.whiskerRight H.f (exteriorSquare A))) i = 0 :=
-  ((quotientSequence_shortExact H).map_alternatingFaceMapComplex).δ_comp (i + 1) i (by simp)
+  ((CategoryTheory.ShortComplex.ShortExact.map_alternatingFaceMapComplex (quotientSequence_shortExact H))).δ_comp (i + 1) i (by simp)
 
 /-- Exactness of the long exact sequence
 `… → H_{i+1}(Λ²P₂/Λ²P₁) → L_iΛ²(P₁) → L_iΛ²(P₂) → H_i(Λ²P₂/Λ²P₁) → …`
 at its middle terms. -/
 theorem exact_quotient_middle (i : ℕ) :
     (ShortComplex.mk _ _ (quotient_homologyMap_comp_homologyMap H i)).Exact :=
-  ((quotientSequence_shortExact H).map_alternatingFaceMapComplex).homology_exact₂ i
+  ((CategoryTheory.ShortComplex.ShortExact.map_alternatingFaceMapComplex (quotientSequence_shortExact H))).homology_exact₂ i
 
 /-- Exactness of the long exact sequence
 `… → H_{i+1}(Λ²P₂/Λ²P₁) → L_iΛ²(P₁) → L_iΛ²(P₂) → H_i(Λ²P₂/Λ²P₁) → …`
 at the target of the connecting morphism. -/
 theorem exact_quotient_right (i : ℕ) :
     (ShortComplex.mk _ _ (quotient_homologyMap_comp_δ H i)).Exact :=
-  ((quotientSequence_shortExact H).map_alternatingFaceMapComplex).homology_exact₃
+  ((CategoryTheory.ShortComplex.ShortExact.map_alternatingFaceMapComplex (quotientSequence_shortExact H))).homology_exact₃
     (i + 1) i (by simp)
 
 /-- Exactness of the long exact sequence
@@ -922,13 +922,13 @@ theorem exact_quotient_right (i : ℕ) :
 at the source of the connecting morphism. -/
 theorem exact_quotient_left (i : ℕ) :
     (ShortComplex.mk _ _ (quotientδ_comp_homologyMap H i)).Exact :=
-  ((quotientSequence_shortExact H).map_alternatingFaceMapComplex).homology_exact₁
+  ((CategoryTheory.ShortComplex.ShortExact.map_alternatingFaceMapComplex (quotientSequence_shortExact H))).homology_exact₁
     (i + 1) i (by simp)
 
 /-- The connecting morphism of the long exact sequence
 `… → L_{i+1}Λ²(P₃) → H_i(P₁ ⊗ P₃) → H_i(Λ²P₂/Λ²P₁) → L_iΛ²(P₃) → …`. -/
 def crossδ (i : ℕ) : homology H.P₃ (i + 1) ⟶ (crossComplex H).homology i :=
-  ((crossSequence_shortExact H).map_alternatingFaceMapComplex).δ (i + 1) i (by simp)
+  ((CategoryTheory.ShortComplex.ShortExact.map_alternatingFaceMapComplex (crossSequence_shortExact H))).δ (i + 1) i (by simp)
 
 /-- In the long exact sequence
 `… → L_{i+1}Λ²(P₃) → H_i(P₁ ⊗ P₃) → H_i(Λ²P₂/Λ²P₁) → L_iΛ²(P₃) → …`,
@@ -952,7 +952,7 @@ lemma cross_homologyMap_comp_δ (i : ℕ) :
       ((alternatingFaceMapComplex (ModuleCat.{u} A)).map
         (quotientToExteriorSquare H)) (i + 1) ≫
       crossδ H i = 0 :=
-  ((crossSequence_shortExact H).map_alternatingFaceMapComplex).comp_δ (i + 1) i (by simp)
+  ((CategoryTheory.ShortComplex.ShortExact.map_alternatingFaceMapComplex (crossSequence_shortExact H))).comp_δ (i + 1) i (by simp)
 
 /-- In the long exact sequence
 `… → L_{i+1}Λ²(P₃) → H_i(P₁ ⊗ P₃) → H_i(Λ²P₂/Λ²P₁) → L_iΛ²(P₃) → …`,
@@ -962,21 +962,21 @@ lemma crossδ_comp_homologyMap (i : ℕ) :
     crossδ H i ≫ HomologicalComplex.homologyMap
       ((alternatingFaceMapComplex (ModuleCat.{u} A)).map
         (crossToQuotient H)) i = 0 :=
-  ((crossSequence_shortExact H).map_alternatingFaceMapComplex).δ_comp (i + 1) i (by simp)
+  ((CategoryTheory.ShortComplex.ShortExact.map_alternatingFaceMapComplex (crossSequence_shortExact H))).δ_comp (i + 1) i (by simp)
 
 /-- Exactness of the long exact sequence
 `… → L_{i+1}Λ²(P₃) → H_i(P₁ ⊗ P₃) → H_i(Λ²P₂/Λ²P₁) → L_iΛ²(P₃) → …`
 at its middle terms. -/
 theorem exact_cross_middle (i : ℕ) :
     (ShortComplex.mk _ _ (cross_homologyMap_comp_homologyMap H i)).Exact :=
-  ((crossSequence_shortExact H).map_alternatingFaceMapComplex).homology_exact₂ i
+  ((CategoryTheory.ShortComplex.ShortExact.map_alternatingFaceMapComplex (crossSequence_shortExact H))).homology_exact₂ i
 
 /-- Exactness of the long exact sequence
 `… → L_{i+1}Λ²(P₃) → H_i(P₁ ⊗ P₃) → H_i(Λ²P₂/Λ²P₁) → L_iΛ²(P₃) → …`
 at the target of the connecting morphism. -/
 theorem exact_cross_right (i : ℕ) :
     (ShortComplex.mk _ _ (cross_homologyMap_comp_δ H i)).Exact :=
-  ((crossSequence_shortExact H).map_alternatingFaceMapComplex).homology_exact₃
+  ((CategoryTheory.ShortComplex.ShortExact.map_alternatingFaceMapComplex (crossSequence_shortExact H))).homology_exact₃
     (i + 1) i (by simp)
 
 /-- Exactness of the long exact sequence
@@ -984,7 +984,7 @@ theorem exact_cross_right (i : ℕ) :
 at the source of the connecting morphism. -/
 theorem exact_cross_left (i : ℕ) :
     (ShortComplex.mk _ _ (crossδ_comp_homologyMap H i)).Exact :=
-  ((crossSequence_shortExact H).map_alternatingFaceMapComplex).homology_exact₁
+  ((CategoryTheory.ShortComplex.ShortExact.map_alternatingFaceMapComplex (crossSequence_shortExact H))).homology_exact₁
     (i + 1) i (by simp)
 
 /-- In the long exact sequences, the map `L_iΛ²(P₁) → H_i(Fil) → L_iΛ²(P₂)` is the map induced

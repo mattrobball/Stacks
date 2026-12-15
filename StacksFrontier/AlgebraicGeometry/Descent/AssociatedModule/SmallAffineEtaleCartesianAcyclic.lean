@@ -45,17 +45,19 @@ topology, `AlgebraicGeometry.SmallAffineEtale.isFlatCofinal`.
 * [Stacks Project, Tag 021B](https://stacks.math.columbia.edu/tag/021B)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 open Stacks.AffineSiteBaseChange Stacks.TerminalBaseChange Stacks.Sites.OverModules
   Stacks.ModulesOnACategory.ChaoticComparison
 
 universe u
 
 namespace AlgebraicGeometry.SmallAffineEtale
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigEtaleSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigEtaleSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **The small affine étale topology is flatly cofinal**: every covering sieve contains a finite
 covering family which is a flat covering of the underlying affine schemes. -/
@@ -82,14 +84,14 @@ module-valued cohomology over `U` vanishes. -/
 theorem isZero_rightDerived_evaluation_of_isCartesian
     (F : SheafOfModules.{u + 1} (ringsSheaf (isFlatCofinal B S hS)))
     (hF : IsCartesianPresheaf F.val) (U : SmallAffineEtale B S hS) (p : ℕ) (hp : 0 < p) :
-    letI := GrothendieckTopology.hasSheafify_addCommGrpCat.{u + 1, u, u + 1} (topology B S hS)
+    letI := CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat.{u + 1, u, u + 1} (topology B S hS)
     letI := AlgebraicGeometry.SheafOfModules.wEqualsLocallyBijective_addCommGrpCat.{u + 1, u + 1,
       u} (topology B S hS)
     letI := Stacks.Cohomology.SiteModules.moduleSheavesEnoughInjectives.{u + 1, u, u, 0}
       (ringsSheaf (isFlatCofinal B S hS))
     letI := Stacks.SheafOfModulesEvaluation.evaluation_additive.{u + 1, u, u + 1, u}
       (ringsSheaf (isFlatCofinal B S hS)) (op U)
-    IsZero (((SheafOfModules.evaluation.{u + 1} (ringsSheaf (isFlatCofinal B S hS))
+    IsZero (((_root_.SheafOfModules.evaluation.{u + 1} (ringsSheaf (isFlatCofinal B S hS))
       (op U)).rightDerived p).obj F) := by
   let hJ := isFlatCofinal B S hS
   have (y : SmallAffineEtale B S hS) :=
@@ -97,12 +99,12 @@ theorem isZero_rightDerived_evaluation_of_isCartesian
       (overRingSheaf (ringsSheaf hJ) y)
   have := Stacks.Cohomology.SiteModules.moduleSheavesEnoughInjectives.{u + 1, u, u, 0}
     (ringsSheaf hJ)
-  have := GrothendieckTopology.hasSheafify_addCommGrpCat.{u + 1, u, u + 1} (topology B S hS)
+  have := CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat.{u + 1, u, u + 1} (topology B S hS)
   have := AlgebraicGeometry.SheafOfModules.wEqualsLocallyBijective_addCommGrpCat.{u + 1, u + 1,
     u} (topology B S hS)
   have : ∀ X : SmallAffineEtale B S hS,
       HasSheafify ((topology B S hS).over X) AddCommGrpCat.{u + 1} := fun X =>
-    GrothendieckTopology.hasSheafify_addCommGrpCat.{u + 1, u, u + 1} _
+    CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat.{u + 1, u, u + 1} _
   have : ∀ X : SmallAffineEtale B S hS,
       ((topology B S hS).over X).WEqualsLocallyBijective AddCommGrpCat.{u + 1} := fun X =>
     AlgebraicGeometry.SheafOfModules.wEqualsLocallyBijective_addCommGrpCat.{u + 1, u + 1, u} _
@@ -121,3 +123,4 @@ theorem isZero_rightDerived_evaluation_of_isCartesian
 end AlgebraicGeometry.SmallAffineEtale
 
 end
+end Stacks

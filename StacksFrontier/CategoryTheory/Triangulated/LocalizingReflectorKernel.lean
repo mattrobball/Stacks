@@ -32,24 +32,26 @@ objects being quotiented away go to zero objects.
 * [Stacks Project, Tag 09LK](https://stacks.math.columbia.edu/tag/09LK)
 -/
 
+namespace Stacks
 @[expose] public section
 
 universe v u
 
 namespace CategoryTheory.ObjectProperty
+open scoped _root_.CategoryTheory _root_.CategoryTheory.ObjectProperty
 
-open Category Limits Pretriangulated
+open _root_.CategoryTheory.Category _root_.CategoryTheory.Limits _root_.CategoryTheory.Pretriangulated
 
-variable {C : Type u} [Category.{v} C] [HasZeroObject C] [HasShift C ℤ] [Preadditive C]
-  [∀ (n : ℤ), (shiftFunctor C n).Additive] [Pretriangulated C]
+variable {C : Type u} [CategoryTheory.Category.{v} C] [HasZeroObject C] [CategoryTheory.HasShift C ℤ] [CategoryTheory.Preadditive C]
+  [∀ (n : ℤ), (CategoryTheory.shiftFunctor C n).Additive] [CategoryTheory.Pretriangulated C]
 
-omit [HasZeroObject C] [HasShift C ℤ] [∀ (n : ℤ), (shiftFunctor C n).Additive]
-  [Pretriangulated C] in
+omit [HasZeroObject C] [CategoryTheory.HasShift C ℤ] [∀ (n : ℤ), (CategoryTheory.shiftFunctor C n).Additive]
+  [CategoryTheory.Pretriangulated C] in
 /-- **A reflector annihilates the subcategory it reflects away.** Let `N : ObjectProperty C`,
 let `L : C ⥤ C` carry a unit `η : 𝟭 C ⟶ L`, and let `X` be an object of `N` whose value `L X`
 is local and at which precomposition with `η.app X` is injective on the morphisms into `L X`.
 Then `L X` is a zero object. -/
-lemma isZero_of_bijective_precomp_unit (N : ObjectProperty C) {L : C ⥤ C} {η : 𝟭 C ⟶ L} {X : C}
+lemma isZero_of_bijective_precomp_unit (N : CategoryTheory.ObjectProperty C) {L : C ⥤ C} {η : 𝟭 C ⟶ L} {X : C}
     (hLX : N.rightOrthogonal (L.obj X))
     (hbij : Function.Injective fun φ : L.obj X ⟶ L.obj X ↦ η.app X ≫ φ)
     (hX : N X) : IsZero (L.obj X) := by
@@ -58,15 +60,16 @@ lemma isZero_of_bijective_precomp_unit (N : ObjectProperty C) {L : C ⥤ C} {η 
   rw [comp_id, comp_zero]
   exact hLX (η.app X) hX
 
-omit [HasZeroObject C] [HasShift C ℤ] [∀ (n : ℤ), (shiftFunctor C n).Additive]
-  [Pretriangulated C] in
+omit [HasZeroObject C] [CategoryTheory.HasShift C ℤ] [∀ (n : ℤ), (CategoryTheory.shiftFunctor C n).Additive]
+  [CategoryTheory.Pretriangulated C] in
 /-- **The reflector onto `N^⊥` annihilates `N`.** -/
-lemma isZero_reflector_obj (N : ObjectProperty C) [N.rightOrthogonal.ι.IsRightAdjoint] {X : C}
-    (hX : N X) : IsZero (N.rightOrthogonal.reflector.obj X) :=
-  isZero_of_bijective_precomp_unit N (N.rightOrthogonal.prop_reflector_obj X)
-    (N.rightOrthogonal.bijective_precomp_reflectorUnit
-      (N.rightOrthogonal.prop_reflector_obj X) X).1 hX
+lemma isZero_reflector_obj (N : CategoryTheory.ObjectProperty C) [N.rightOrthogonal.ι.IsRightAdjoint] {X : C}
+    (hX : N X) : IsZero ((reflector N.rightOrthogonal).obj X) :=
+  isZero_of_bijective_precomp_unit N ((prop_reflector_obj N.rightOrthogonal X))
+    ((bijective_precomp_reflectorUnit N.rightOrthogonal
+      ((prop_reflector_obj N.rightOrthogonal X)) X)).1 hX
 
 end CategoryTheory.ObjectProperty
 
 end
+end Stacks

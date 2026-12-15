@@ -101,16 +101,18 @@ this file claims any part of the tag.
   on an algebraic space.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 open Stacks.Sheaves.ToposPullback Stacks.Sheaves.ToposPushforward
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- The inverse image `f^{-1}𝒪_Y` of the structure sheaf of the target of a morphism of
 algebraic spaces, as a sheaf of *commutative* rings on the small étale site of the source.
@@ -143,7 +145,7 @@ structure SquareZeroExtension {X Y : AlgebraicSpaces B S hS} (f : X ⟶ Y) where
   /-- The kernel `ℐ`, as an `𝒪_X`-module. -/
   I : Modules.{u, u} B S hS X.obj X.property
   /-- `ℐ` is quasi-coherent as an `𝒪_X`-module: condition (2) of the source. -/
-  quasicoherent : I.IsQuasicoherentOnSite
+  quasicoherent : (SheafOfModules.IsQuasicoherentOnSite I)
   /-- The inclusion `ℐ ⟶ 𝒜`, on the sections over each object of the small étale site. -/
   ι (U : (SmallEtale B S hS X.obj)ᵒᵖ) : I.val.obj U →+ A.obj.obj U
   /-- The inclusion commutes with restriction. -/
@@ -288,3 +290,4 @@ theorem nonempty_squareZeroExtension {X Y : AlgebraicSpaces B S hS} (f : X ⟶ Y
 end AlgebraicGeometry.Space
 
 end
+end Stacks

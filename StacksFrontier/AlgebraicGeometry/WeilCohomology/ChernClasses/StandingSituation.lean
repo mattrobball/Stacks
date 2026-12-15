@@ -385,7 +385,7 @@ variable {C : Type w} [Category.{v₁} C] {S : C ⥤ Scheme.{u}}
 /-- A power of a first Chern class lies in the degree equal to the exponent: `c₁^A(ℒ)` lies in
 degree one and multiplication adds degrees. -/
 theorem pow_c₁_mem_grade (𝔄 : ChernSetup.{u, v, v₁, w} C S) (X : C)
-    (L : (S.obj X).picardGroup) (k : ℕ) : 𝔄.c₁ X L ^ k ∈ 𝔄.grade X k := by
+    (L : (AlgebraicGeometry.Scheme.picardGroup (S.obj X))) (k : ℕ) : 𝔄.c₁ X L ^ k ∈ 𝔄.grade X k := by
   induction k with
   | zero => simpa using 𝔄.one_mem X
   | succ k ih => rw [pow_succ]; exact 𝔄.mul_mem X k 1 ih (𝔄.c₁_mem X L)

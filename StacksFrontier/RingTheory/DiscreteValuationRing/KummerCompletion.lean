@@ -101,7 +101,7 @@ end Stacks.KummerExtension
 
 namespace Stacks.KummerExtension
 
-open IsLocalRing
+open _root_.IsLocalRing
 
 variable {A : Type*} [CommRing A] [IsDomain A] [IsDiscreteValuationRing A]
 variable (K : Type*) [Field K] [Algebra A K] [IsFractionRing A K]

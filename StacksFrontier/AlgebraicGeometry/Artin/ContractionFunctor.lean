@@ -128,17 +128,19 @@ precisely that `V ∖ Z` *is* the fibre product `(V ∖ Z) ×_V V'`, with the gi
 * [Stacks Project, Tag 0GHA](https://stacks.math.columbia.edu/tag/0GHA)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 namespace Space
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-! ### Restriction morphisms of open subspaces and of completions -/
 
@@ -375,7 +377,7 @@ attribute [local instance] Space.pointTopology
 
 namespace ContractionSituation
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-- Pullbacks of presheaves on `BigFppfOver B S hS`, given directly: instance search for them
 times out under Lean v4.35.0. -/
@@ -560,23 +562,23 @@ theorem nonempty_compatibilityWitness_map {V₂ V₁ : BigFppfOver B S hS} (φ :
   obtain ⟨w⟩ := t.compatible
   have hpb : IsPullback (pullback.fst (yoneda.map φ) w.p) (pullback.snd (yoneda.map φ) w.p)
       (yoneda.map φ) w.p := IsPullback.of_hasPullback _ _
-  have halg : IsAlgebraicSpace B S hS (pullback (yoneda.map φ) w.p) :=
+  have halg : IsAlgebraicSpace B S hS (Limits.pullback (yoneda.map φ) w.p) :=
     isAlgebraicSpace_pullback B S hS _ _ (isAlgebraicSpace_yoneda B S hS V₂)
       w.isAlgebraicSpace_V' (isAlgebraicSpace_yoneda B S hS V₁)
   -- the second projection carries the inverse image of `Z₂` into that of `t.Z`
-  have hb : Space.pointsMap B S hS (pullback (yoneda.map φ) w.p)
+  have hb : Space.pointsMap B S hS (Limits.pullback (yoneda.map φ) w.p)
         (pullback.fst (yoneda.map φ) w.p) ⁻¹' Z₂ ⊆
-      Space.pointsMap B S hS (pullback (yoneda.map φ) w.p)
+      Space.pointsMap B S hS (Limits.pullback (yoneda.map φ) w.p)
         (pullback.snd (yoneda.map φ) w.p) ⁻¹'
           (Space.pointsMap B S hS w.V' w.p ⁻¹' t.Z) :=
     (Set.preimage_mono h₂).trans (Space.preimage_pointsMap_eq_of_comm B S hS hpb.w t.Z).subset
   have hproper : Space.IsProper B S hS (pullback.fst (yoneda.map φ) w.p) := by
     have hsq : IsPullback
         (ObjectProperty.homMk (pullback.fst (yoneda.map φ) w.p) :
-          (⟨pullback (yoneda.map φ) w.p, halg⟩ : AlgebraicSpaces B S hS) ⟶
+          (⟨Limits.pullback (yoneda.map φ) w.p, halg⟩ : AlgebraicSpaces B S hS) ⟶
             ⟨yoneda.obj V₂, isAlgebraicSpace_yoneda B S hS V₂⟩)
         (ObjectProperty.homMk (pullback.snd (yoneda.map φ) w.p) :
-          (⟨pullback (yoneda.map φ) w.p, halg⟩ : AlgebraicSpaces B S hS) ⟶
+          (⟨Limits.pullback (yoneda.map φ) w.p, halg⟩ : AlgebraicSpaces B S hS) ⟶
             ⟨w.V', w.isAlgebraicSpace_V'⟩)
         (ObjectProperty.homMk (yoneda.map φ) :
           (⟨yoneda.obj V₂, isAlgebraicSpace_yoneda B S hS V₂⟩ : AlgebraicSpaces B S hS) ⟶
@@ -598,7 +600,7 @@ theorem nonempty_compatibilityWitness_map {V₂ V₁ : BigFppfOver B S hS} (φ :
   have hlift : (Space.openSubspaceOfPoints B S hS (yoneda.obj V₂) Z₂ᶜ).ι ≫ yoneda.map φ =
       (Space.openSubspaceOfPointsRestrict B S hS (yoneda.map φ) Z₂ᶜ t.Zᶜ h₁ ≫ w.j) ≫ w.p := by
     rw [Category.assoc, ← hj, hr]
-  refine ⟨{ V' := pullback (yoneda.map φ) w.p
+  refine ⟨{ V' := Limits.pullback (yoneda.map φ) w.p
             isAlgebraicSpace_V' := halg
             p := pullback.fst (yoneda.map φ) w.p
             isProper_p := hproper
@@ -674,7 +676,7 @@ theorem mapTriple_comp {V₃ V₂ V₁ : BigFppfOver B S hS} (φ : V₃ ⟶ V₂
 
 end ContractionSituation
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 open ContractionSituation in
 /-- **Stacks 0GHA.** In the situation of Stacks 0GH8 the rule `F` that sends a locally
@@ -689,17 +691,18 @@ unconditionally; adicness of the third component of a triple is the defining con
 Stacks 0AQ3, that the morphism be representable by algebraic spaces"]
 noncomputable def contractionFunctor (c : ContractionSituation B S hS) :
     (LocallyNoetherianOver B S hS)ᵒᵖ ⥤ Type (u + 1) where
-  obj V := Triple c V.unop.obj
-  map φ := ↾fun t => mapTriple c φ.unop.hom t
+  obj V := Artin.ContractionSituation.Triple c V.unop.obj
+  map φ := ↾fun t => Artin.ContractionSituation.mapTriple c φ.unop.hom t
   map_id V := by
     ext t
-    exact mapTriple_id c t
+    exact Artin.ContractionSituation.mapTriple_id c t
   map_comp φ ψ := by
     ext t
-    exact mapTriple_comp c ψ.unop.hom φ.unop.hom t
+    exact Artin.ContractionSituation.mapTriple_comp c ψ.unop.hom φ.unop.hom t
 
 end Artin
 
 end AlgebraicGeometry
 
 end
+end Stacks

@@ -7,6 +7,7 @@ public import Mathlib.Topology.Baire.Lemmas
 public import Mathlib.Topology.UniformSpace.Cauchy
 public import StacksCore.Tactic.StacksAttribute
 
+namespace Stacks
 @[expose] public section
 
 /-!
@@ -136,3 +137,4 @@ end
 end
 
 end
+end Stacks

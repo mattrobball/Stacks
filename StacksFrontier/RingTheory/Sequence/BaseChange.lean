@@ -133,8 +133,8 @@ image in `S` is regular on a base change of `M` to `S`. -/
 public theorem solution {R S M N : Type*} [CommRing R] [CommRing S] [Algebra R S]
     [Module.FaithfullyFlat R S] [AddCommGroup M] [Module R M] [AddCommGroup N] [Module R N]
     [Module S N] [IsScalarTower R S N] {f : M →ₗ[R] N} (hf : IsBaseChange S f) (rs : List R) :
-    IsRegular N (rs.map (algebraMap R S)) ↔ IsRegular M rs := by
-  rw [isRegular_iff, isRegular_iff, ← Ideal.map_ofList]
+    RingTheory.Sequence.IsRegular N (rs.map (algebraMap R S)) ↔ RingTheory.Sequence.IsRegular M rs := by
+  rw [RingTheory.Sequence.isRegular_iff, RingTheory.Sequence.isRegular_iff, ← Ideal.map_ofList]
   exact and_congr (isWeaklyRegular_map_algebraMap_iff_of_faithfullyFlat_of_isBaseChange hf rs)
     (ne_comm.trans ((hf.map_smul_top_ne_top_iff_of_faithfullyFlat R M _).trans ne_comm))
 
@@ -152,7 +152,7 @@ only if its image in `S` is `N`-regular. -/
   ega "0 15.1.14" "converse (ff case)",
   ega "0 15.2.5" "affine, faithfully flat",
   ega "0 15.1.13" "special case", sga "3 VIIB 5.5.2" "special case"]
-public theorem isRegular_map_algebraMap_iff_of_faithfullyFlat_of_isBaseChange
+public theorem _root_.Stacks.RingTheory.Sequence.isRegular_map_algebraMap_iff_of_faithfullyFlat_of_isBaseChange
     {f : M →ₗ[R] N} (hf : IsBaseChange S f) (rs : List R) :
     IsRegular N (rs.map (algebraMap R S)) ↔ IsRegular M rs :=
   Stacks.RegularSequence.FlatBaseChange.solution hf rs

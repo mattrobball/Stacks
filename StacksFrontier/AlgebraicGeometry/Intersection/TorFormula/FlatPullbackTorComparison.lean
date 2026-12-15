@@ -52,11 +52,11 @@ comparison `AlgebraicGeometry.TorFormula.pullbackTorSheafIso`. This is
 that comparison supplied. -/
 theorem schemeDeltaDimension_torSheaf_flatPullback_le (K : Type u) [Field K]
     {X Y : Scheme.{u}} (sX : X ⟶ Spec (.of K)) (sY : Y ⟶ Spec (.of K))
-    [IsVariety K sX] [IsVariety K sY] (hX : AlgebraicGeometry.IsRegular X)
+    [AlgebraicGeometry.IsVariety K sX] [AlgebraicGeometry.IsVariety K sY] (hX : AlgebraicGeometry.IsRegular X)
     (hY : AlgebraicGeometry.IsRegular Y) (f : X ⟶ Y) [Flat f] (hbase : f ≫ sY = sX) (e : ℕ)
     (he : topologicalKrullDim X = topologicalKrullDim Y + (e : WithBot ℕ∞))
-    (F G : Y.Modules) (hF : _root_.SheafOfModules.IsCoherent F)
-    (hG : _root_.SheafOfModules.IsCoherent G) (k : ℤ)
+    (F G : Y.Modules) (hF : Root.SheafOfModules.IsCoherent F)
+    (hG : Root.SheafOfModules.IsCoherent G) (k : ℤ)
     (hFk : ∀ i : ℕ,
       haveI := isCoherent_torSheaf_of_isRegular Y hY F G hF hG i
       schemeDeltaDimension (fieldChowSituation K)
@@ -64,7 +64,7 @@ theorem schemeDeltaDimension_torSheaf_flatPullback_le (K : Type u) [Field K]
     (i : ℕ) :
     haveI : IsLocallyNoetherian X := LocallyOfFiniteType.isLocallyNoetherian sX
     haveI := isCoherent_torSheaf_of_isRegular X hX ((Scheme.Modules.pullback f).obj F)
-      ((Scheme.Modules.pullback f).obj G) (isCoherent_pullback f F) (isCoherent_pullback f G) i
+      ((Scheme.Modules.pullback f).obj G) (AlgebraicGeometry.isCoherent_pullback f F) (AlgebraicGeometry.isCoherent_pullback f G) i
     schemeDeltaDimension (fieldChowSituation K)
       ((reducedSupport (torSheaf X ((Scheme.Modules.pullback f).obj F)
         ((Scheme.Modules.pullback f).obj G) i)).subschemeι ≫ sX)
@@ -86,24 +86,24 @@ comparison `f^*Torᵢ^{𝒪_Y}(ℱ, 𝒢) ≅ Torᵢ^{𝒪_X}(f^*ℱ, f^*𝒢)` 
 `AlgebraicGeometry.TorFormula.pullbackTorSheafIso`. The whole of Stacks 0B0Y is
 `Stacks.Intersection.CycleFlatPullback.flatPullback_coherentSheafCycleProduct_integerDimension`. -/
 theorem flatPullback_intersectionProductCycleGroup_eq_pullbackSheaves (K : Type u) [Field K]
-    {X Y : Scheme.{u}} (sX : X ⟶ Spec (.of K)) (sY : Y ⟶ Spec (.of K)) [IsVariety K sX]
-    [IsVariety K sY] (hX : AlgebraicGeometry.IsRegular X) (hY : AlgebraicGeometry.IsRegular Y)
+    {X Y : Scheme.{u}} (sX : X ⟶ Spec (.of K)) (sY : Y ⟶ Spec (.of K)) [AlgebraicGeometry.IsVariety K sX]
+    [AlgebraicGeometry.IsVariety K sY] (hX : AlgebraicGeometry.IsRegular X) (hY : AlgebraicGeometry.IsRegular Y)
     (f : X ⟶ Y) [Flat f] (hbase : f ≫ sY = sX) (e : ℕ)
     (he : topologicalKrullDim X = topologicalKrullDim Y + (e : WithBot ℕ∞))
-    (F G : Y.Modules) (hF : _root_.SheafOfModules.IsCoherent F)
-    (hG : _root_.SheafOfModules.IsCoherent G) (k : ℤ)
+    (F G : Y.Modules) (hF : Root.SheafOfModules.IsCoherent F)
+    (hG : Root.SheafOfModules.IsCoherent G) (k : ℤ)
     (hFk : ∀ i : ℕ,
       haveI := isCoherent_torSheaf_of_isRegular Y hY F G hF hG i
       schemeDeltaDimension (fieldChowSituation K)
         ((reducedSupport (torSheaf Y F G i)).subschemeι ≫ sY) ≤ (k : EInt)) :
-    haveI : LocallyOfFiniteType f := locallyOfFiniteType_of_isVariety_comp K sX sY f hbase
+    haveI : LocallyOfFiniteType f := AlgebraicGeometry.locallyOfFiniteType_of_isVariety_comp K sX sY f hbase
     haveI : IsLocallyNoetherian X := LocallyOfFiniteType.isLocallyNoetherian sX
     flatPullback (fieldChowSituation K) sX sY f hbase e
-        (relativeDimension_of_flat_of_isVariety K sX sY f hbase e he) k
+        (AlgebraicGeometry.relativeDimension_of_flat_of_isVariety K sX sY f hbase e he) k
         (intersectionProductCycleGroup (fieldChowSituation K) sY hY F G hF hG k hFk) =
       intersectionProductCycleGroup (fieldChowSituation K) sX hX
         ((Scheme.Modules.pullback f).obj F) ((Scheme.Modules.pullback f).obj G)
-        (isCoherent_pullback f F) (isCoherent_pullback f G) (k + (e : ℤ))
+        (AlgebraicGeometry.isCoherent_pullback f F) (AlgebraicGeometry.isCoherent_pullback f G) (k + (e : ℤ))
         (schemeDeltaDimension_torSheaf_flatPullback_le K sX sY hX hY f hbase e he
           F G hF hG k hFk) :=
   flatPullback_intersectionProductCycleGroup K sX sY hX hY f hbase e he F G hF hG k hFk

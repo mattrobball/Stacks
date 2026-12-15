@@ -33,22 +33,24 @@ contained in the whole space, so the base-change comparison applies a second tim
 * [Stacks Project, Tag 060M](https://stacks.math.columbia.edu/tag/060M)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 open scoped TensorProduct
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- Sections of a pullback over an affine open of the source are projective over the ring of
 functions on it, as soon as the sections over an affine open of the target containing their
 image are projective. -/
-lemma projective_sections_pullback_of_le {X Y : Scheme.{u}} (f : Y ⟶ X) (F : X.Modules)
-    [F.IsQuasicoherent] {U : X.Opens} (hU : IsAffineOpen U) {V : Y.Opens}
-    (hV : IsAffineOpen V) (hVU : V ≤ f ⁻¹ᵁ U) (hproj : Module.Projective Γ(X, U) Γ(F, U)) :
-    Module.Projective Γ(Y, V) Γ((Scheme.Modules.pullback f).obj F, V) := by
+lemma projective_sections_pullback_of_le {X Y : AlgebraicGeometry.Scheme.{u}} (f : Y ⟶ X) (F : X.Modules)
+    [F.IsQuasicoherent] {U : X.Opens} (hU : AlgebraicGeometry.IsAffineOpen U) {V : Y.Opens}
+    (hV : AlgebraicGeometry.IsAffineOpen V) (hVU : V ≤ f ⁻¹ᵁ U) (hproj : Module.Projective Γ(X, U) Γ(F, U)) :
+    Module.Projective Γ(Y, V) Γ((AlgebraicGeometry.Scheme.Modules.pullback f).obj F, V) := by
   let : Algebra Γ(X, U) Γ(Y, V) := (f.appLE U V hVU).hom.toAlgebra
   have : Module.Projective Γ(X, U) Γ(F, U) := hproj
   have hbc : Module.Projective Γ(Y, V) (Γ(Y, V) ⊗[Γ(X, U)] Γ(F, U)) := by
@@ -62,17 +64,17 @@ lemma projective_sections_pullback_of_le {X Y : Scheme.{u}} (f : Y ⟶ X) (F : X
 /-- **Stacks Project, Tag 060M.** The pullback of a locally projective quasi-coherent module
 along a morphism of schemes is locally projective. -/
 @[stacks 060M]
-theorem pullback_isLocallyProjective {X Y : Scheme.{u}} (f : X ⟶ Y) (G : Y.Modules)
+theorem pullback_isLocallyProjective {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y) (G : Y.Modules)
     [G.IsQuasicoherent] (hG : Scheme.Modules.IsLocallyProjective G) :
-    Scheme.Modules.IsLocallyProjective ((Scheme.Modules.pullback f).obj G) := by
-  have hFqc : ((Scheme.Modules.pullback f).obj G).IsQuasicoherent :=
+    Scheme.Modules.IsLocallyProjective ((AlgebraicGeometry.Scheme.Modules.pullback f).obj G) := by
+  have hFqc : ((AlgebraicGeometry.Scheme.Modules.pullback f).obj G).IsQuasicoherent :=
     @SheafOfModules.modulePullback_isQuasicoherent X.toRingedSpace Y.toRingedSpace
       f.toLRSHom.toShHom G (show G.IsQuasicoherent from inferInstance)
   refine isLocallyProjective_of_pullback_fpqc _ hFqc
-    (I := {p : X.Opens × Y.Opens // IsAffineOpen p.1 ∧ IsAffineOpen p.2 ∧ p.1 ≤ f ⁻¹ᵁ p.2})
-    (fun i => Spec Γ(X, i.val.1)) (fun i => i.property.1.fromSpec) ?_ ?_
-  · refine Scheme.zariskiPrecoverage_le_fpqcPrecoverage _ ?_
-    rw [Scheme.ofArrows_mem_precoverage_iff]
+    (I := {p : X.Opens × Y.Opens // AlgebraicGeometry.IsAffineOpen p.1 ∧ AlgebraicGeometry.IsAffineOpen p.2 ∧ p.1 ≤ f ⁻¹ᵁ p.2})
+    (fun i => AlgebraicGeometry.Spec Γ(X, i.val.1)) (fun i => i.property.1.fromSpec) ?_ ?_
+  · refine AlgebraicGeometry.Scheme.zariskiPrecoverage_le_fpqcPrecoverage _ ?_
+    rw [AlgebraicGeometry.Scheme.ofArrows_mem_precoverage_iff]
     refine ⟨fun x => ?_, fun i => i.property.1.isOpenImmersion_fromSpec⟩
     obtain ⟨_, ⟨W, hW, rfl⟩, hxW, -⟩ := Y.isBasis_affineOpens.exists_subset_of_mem_open
       (a := f x) (TopologicalSpace.Opens.mem_top _) (TopologicalSpace.Opens.isOpen ⊤)
@@ -89,3 +91,4 @@ theorem pullback_isLocallyProjective {X Y : Scheme.{u}} (f : X ⟶ Y) (G : Y.Mod
 end AlgebraicGeometry
 
 end
+end Stacks

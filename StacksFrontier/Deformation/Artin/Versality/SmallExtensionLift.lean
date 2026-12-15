@@ -43,9 +43,10 @@ coming from the algebra structures is part of the proof.
 * [Stacks Project, Tag 0CXL](https://stacks.math.columbia.edu/tag/0CXL)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open AlgebraicGeometry CategoryTheory TopologicalSpace
+open _root_.AlgebraicGeometry _root_.CategoryTheory TopologicalSpace
 
 attribute [local implicit_reducible] AlgebraicGeometry.Spec
   AlgebraicGeometry.Spec.locallyRingedSpaceObj AlgebraicGeometry.Spec.sheafedSpaceObj
@@ -350,3 +351,4 @@ theorem IsVersalAt.exists_lift_of_isSmallExtension_of_isHomLift (U : Over S) (uâ
 end Deformation.Artin
 
 end
+end Stacks

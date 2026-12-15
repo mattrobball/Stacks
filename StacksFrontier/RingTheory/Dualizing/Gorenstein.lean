@@ -47,7 +47,8 @@ residue field.
 
 @[expose] public section
 
-open CategoryTheory
+namespace Stacks
+open _root_.CategoryTheory
 
 attribute [local instance] HasDerivedCategory.standard
 
@@ -868,7 +869,7 @@ public theorem isGorensteinLocalRing_iff_residueField_ext_vanishing
     IsGorensteinLocalRing A ↔
       ∃ b : ℤ, ∀ i : ℤ, b < i →
         Subsingleton
-          (DerivedCategory.Ext
+          (CategoryTheory.DerivedCategory.Ext
             ((DerivedCategory.singleFunctor (ModuleCat.{u} A) 0).obj
               (ModuleCat.of A (Shrink.{u} (A ⧸ IsLocalRing.maximalIdeal A))))
             ((DerivedCategory.singleFunctor (ModuleCat.{u} A) 0).obj (ModuleCat.of A A)) i) := by
@@ -890,7 +891,7 @@ public theorem isGorensteinLocalRing_iff_residueField_ext_vanishing
   change Dualizing.IsDualizingComplex K ↔
     ∃ b : ℤ, ∀ i : ℤ, b < i →
       Subsingleton
-        (DerivedCategory.Ext
+        (CategoryTheory.DerivedCategory.Ext
           ((DerivedCategory.singleFunctor (ModuleCat.{u} A) 0).obj
             (ModuleCat.of A (Shrink.{u} (A ⧸ IsLocalRing.maximalIdeal A))))
           K i)
@@ -919,3 +920,4 @@ public theorem isGorensteinLocalRing_iff_residueField_ext_vanishing
       exact quasiIso_of_comp_right (Dualizing.homothety I) (liftedPrecomp I f)
 
 end Dualizing
+end Stacks

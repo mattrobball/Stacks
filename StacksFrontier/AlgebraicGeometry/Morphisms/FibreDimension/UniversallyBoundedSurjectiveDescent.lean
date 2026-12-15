@@ -30,19 +30,21 @@ object.
 * [Stacks Project, Tag 03J8](https://stacks.math.columbia.edu/tag/03J8)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- Let `f'` be a base change of `f` along a surjective morphism. An integer bounding the degrees
 of the fibres of `f'` also bounds the degrees of the fibres of `f`. -/
 @[stacks 03J8 "specified bound"]
-theorem boundsFiberDegrees_of_isPullback_of_surjective {X Y X' Y' : Scheme.{u}} {f : X ⟶ Y}
-    {f' : X' ⟶ Y'} {g' : X' ⟶ X} {g : Y' ⟶ Y} (sq : IsPullback g' f' f g) [Surjective g]
+theorem boundsFiberDegrees_of_isPullback_of_surjective {X Y X' Y' : AlgebraicGeometry.Scheme.{u}} {f : X ⟶ Y}
+    {f' : X' ⟶ Y'} {g' : X' ⟶ X} {g : Y' ⟶ Y} (sq : IsPullback g' f' f g) [AlgebraicGeometry.Surjective g]
     (n : ℤ) (h : BoundsFiberDegrees f' n) : BoundsFiberDegrees f n := by
   intro y
   obtain ⟨y', rfl⟩ := g.surjective y
@@ -50,24 +52,25 @@ theorem boundsFiberDegrees_of_isPullback_of_surjective {X Y X' Y' : Scheme.{u}} 
   refine ⟨r, hr, ?_⟩
   let : Algebra ↑(Y.residueField (g y')) ↑(Y'.residueField y') :=
     (g.residueFieldMap y').hom.toAlgebra
-  have hsq : IsPullback (pullback.map _ _ _ _ g' (Spec.map (g.residueFieldMap y')) g
+  have hsq : IsPullback (pullback.map _ _ _ _ g' (AlgebraicGeometry.Spec.map (g.residueFieldMap y')) g
         sq.w.symm (by simp))
       (f'.fiberToSpecResidueField y') (f.fiberToSpecResidueField (g y'))
-      (Spec.map (CommRingCat.ofHom
+      (AlgebraicGeometry.Spec.map (CommRingCat.ofHom
         (algebraMap ↑(Y.residueField (g y')) ↑(Y'.residueField y')))) :=
-    isPullback_fiberToSpecResidueField_of_isPullback sq y'
+    AlgebraicGeometry.isPullback_fiberToSpecResidueField_of_isPullback sq y'
   exact Stacks.Morphisms.isFiniteLocallyFreeOfRank_of_isPullback_of_field
     (K := ↑(Y.residueField (g y'))) (L := ↑(Y'.residueField y')) hsq r hrank
 
 /-- Let `f'` be a base change of `f` along a surjective morphism. If `f'` has universally bounded
 fibres, then so does `f`. -/
 @[stacks 03J8 "universally bounded fibres"]
-theorem hasUniversallyBoundedFibers_of_isPullback_of_surjective {X Y X' Y' : Scheme.{u}}
+theorem hasUniversallyBoundedFibers_of_isPullback_of_surjective {X Y X' Y' : AlgebraicGeometry.Scheme.{u}}
     {f : X ⟶ Y} {f' : X' ⟶ Y'} {g' : X' ⟶ X} {g : Y' ⟶ Y} (sq : IsPullback g' f' f g)
-    [Surjective g] (h : HasUniversallyBoundedFibers f') : HasUniversallyBoundedFibers f := by
+    [AlgebraicGeometry.Surjective g] (h : HasUniversallyBoundedFibers f') : HasUniversallyBoundedFibers f := by
   obtain ⟨n, hn⟩ := h
   exact ⟨n, boundsFiberDegrees_of_isPullback_of_surjective sq n hn⟩
 
 end AlgebraicGeometry
 
 end
+end Stacks

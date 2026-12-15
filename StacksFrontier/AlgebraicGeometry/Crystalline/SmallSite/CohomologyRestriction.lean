@@ -76,10 +76,11 @@ composed with the inclusion they are the original functor definitionally, which 
 * [Stacks Project, Tag 07LP](https://stacks.math.columbia.edu/tag/07LP)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits AlgebraicGeometry Opposite TopologicalSpace
-open scoped AlgebraicGeometry
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.AlgebraicGeometry Opposite TopologicalSpace
+open scoped _root_.AlgebraicGeometry
 
 universe w v u
 
@@ -218,26 +219,26 @@ variable {S : GlobalCrystallineSituation.{u}}
 The map `Γ(Cris(X/S), F) ⟶ Γ(T, F_T)` sending a global section of `F`, in the sense of Tag 06UN, to
 its value at the object `(U, T, δ)`, a section of `F_T` over all of `T`. -/
 def globalSectionsRestriction :
-    Presheaf.globalSections F → (restriction F A).obj (op ⊤) :=
-  fun s ↦ (Presheaf.globalSectionsEquivSections F s).val (op (A.restrictOpen ⊤))
+    CategoryTheory.Presheaf.globalSections F → (restriction F A).obj (op ⊤) :=
+  fun s ↦ (CategoryTheory.Presheaf.globalSectionsEquivSections F s).val (op (A.restrictOpen ⊤))
 
 /-- **The restriction of a global section of a presheaf of sets to `T` restricts further, over an
 open `W` of `T`, to its value at `(U ∩ W, W, δ|_W)`.** -/
 theorem globalSectionsRestriction_restriction_map
-    (W : A.obj.thickening.target.scheme.Opens) (s : Presheaf.globalSections F) :
+    (W : A.obj.thickening.target.scheme.Opens) (s : CategoryTheory.Presheaf.globalSections F) :
     (restriction F A).map (homOfLE (le_top : W ≤ ⊤)).op (globalSectionsRestriction F A s) =
-      (Presheaf.globalSectionsEquivSections F s).val (op (A.restrictOpen W)) :=
-  (Presheaf.globalSectionsEquivSections F s).property
+      (CategoryTheory.Presheaf.globalSectionsEquivSections F s).val (op (A.restrictOpen W)) :=
+  (CategoryTheory.Presheaf.globalSectionsEquivSections F s).property
     (CrystallineThickening.restrictOpenLE A (le_top : W ≤ ⊤)).op
 
 /-- **The restriction of a global section of a presheaf of sets to `T'`, compared along a morphism
 `f : T → T'` of `Cris(X/S)` by the `f`-map of Tag 07IP, is its value at `T`.** -/
 theorem globalSectionsRestriction_restrictionFMap {B : CrystallineThickening S} (g : A ⟶ B)
-    (s : Presheaf.globalSections F) :
+    (s : CategoryTheory.Presheaf.globalSections F) :
     (restrictionFMap F g).app (op ⊤) (globalSectionsRestriction F B s) =
-      (Presheaf.globalSectionsEquivSections F s).val
+      (CategoryTheory.Presheaf.globalSectionsEquivSections F s).val
         (op (A.restrictOpen (g.hom.targetHom.hom ⁻¹ᵁ ⊤))) :=
-  (Presheaf.globalSectionsEquivSections F s).property
+  (CategoryTheory.Presheaf.globalSectionsEquivSections F s).property
     (CrystallineThickening.restrictOpenMap g ⊤).op
 
 end GlobalSections
@@ -249,3 +250,4 @@ end Crystalline.GlobalCrystallineSituation.SmallSite
 end
 
 end
+end Stacks

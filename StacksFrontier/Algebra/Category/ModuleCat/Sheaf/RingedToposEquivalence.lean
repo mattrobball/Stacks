@@ -56,11 +56,12 @@ which the two forms of the structure map are related: the equation
 * [Stacks Project, Tag 03DM](https://stacks.math.columbia.edu/tag/03DM)
 -/
 
+namespace Stacks
 @[expose] public section
 
 noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory CategoryTheory.Limits
 open Stacks.Sheaves.ToposPushforward Stacks.Sheaves.ToposPullback
 
 universe v u w v' u' w'
@@ -191,3 +192,4 @@ end AlgebraicGeometry.RingedToposHom
 end
 
 end
+end Stacks

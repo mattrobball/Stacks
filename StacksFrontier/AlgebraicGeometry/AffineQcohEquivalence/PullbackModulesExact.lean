@@ -38,7 +38,7 @@ left adjoint to direct image over `f_* 𝒪_X`. This is the flatness of `g` asse
 
 open CategoryTheory CategoryTheory.Limits TopologicalSpace
 open AlgebraicGeometry
-open Stacks.DerivedGlueing RingedSpaceModuleAdjunction
+open Stacks.DerivedGlueing _root_.Stacks.RingedSpaceModuleAdjunction
 
 universe u
 
@@ -64,7 +64,7 @@ theorem isFlat_pushforwardRingedMap [IsAffineHom f] :
   let φ : (f.base _* X.presheaf).stalk (f.base x) ⟶ X.presheaf.stalk x :=
     (pushforwardRingedMap (X := X.toRingedSpace) f.base).hom.stalkMap x
   let _ : Algebra ((f.base _* X.presheaf).stalk (f.base x)) (X.presheaf.stalk x) := φ.hom.toAlgebra
-  have h1 := hU.isLocalization_pushforwardStalk f hsU
+  have h1 := (IsAffineOpen.isLocalization_pushforwardStalk (hU := hU) f hsU)
   have h2 : IsLocalization.AtPrime (X.presheaf.stalk x) (hV.primeIdealOf ⟨x, hxV⟩).asIdeal :=
     hV.isLocalization_stalk ⟨x, hxV⟩
   have htower : IsScalarTower Γ(X, f ⁻¹ᵁ U) ((f.base _* X.presheaf).stalk (f.base x))
@@ -80,10 +80,10 @@ theorem isFlat_pushforwardRingedMap [IsAffineHom f] :
       (hU.primeIdealOf ⟨f.base x, hsU⟩).asIdeal.primeCompl ≤
       (hV.primeIdealOf ⟨x, hxV⟩).asIdeal.primeCompl := by
     rintro _ ⟨r, hr, rfl⟩
-    refine (hV.mem_primeCompl_iff_mem_basicOpen hxV _).mpr ?_
+    refine ((IsAffineOpen.mem_primeCompl_iff_mem_basicOpen hV hxV _)).mpr ?_
     change x ∈ X.basicOpen (f.app U r)
     rw [← Scheme.preimage_basicOpen]
-    exact (hU.mem_primeCompl_iff_mem_basicOpen hsU r).mp hr
+    exact ((IsAffineOpen.mem_primeCompl_iff_mem_basicOpen hU hsU r)).mp hr
   have := IsLocalization.isLocalization_of_submonoid_le
     ((f.base _* X.presheaf).stalk (f.base x)) (X.presheaf.stalk x) _ _ hle
   have hflat : Module.Flat ((f.base _* X.presheaf).stalk (f.base x)) (X.presheaf.stalk x) :=

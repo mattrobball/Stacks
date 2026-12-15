@@ -59,8 +59,8 @@ theorem isInvariantSet_target_image_source_preimage (G : GroupoidScheme S)
     IsInvariantSet G (G.target.left.base '' (G.source.left.base ⁻¹' W)) := by
   rintro r ⟨a, haW, has⟩
   have hE := AlgebraicGeometry.PreRelation.equivalence_sourceTargetRel
-    (groupoidPreRelation G) (groupoidPreRelation_isPreEquivalenceRelation G)
-  simp [groupoidPreRelation, PreRelation.target, PreRelation.source] at hE
+    (AlgebraicGeometry.groupoidPreRelation G) (AlgebraicGeometry.groupoidPreRelation_isPreEquivalenceRelation G)
+  simp [AlgebraicGeometry.groupoidPreRelation, PreRelation.target, PreRelation.source] at hE
   obtain ⟨b, hb₁, hb₂⟩ := hE.trans ⟨r, rfl, rfl⟩
     (by simpa [has] using (show Function.SourceTargetRel G.source.left.base
       G.target.left.base (G.target.left.base a) (G.source.left.base a) from

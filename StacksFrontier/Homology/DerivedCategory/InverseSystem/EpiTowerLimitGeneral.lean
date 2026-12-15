@@ -22,9 +22,10 @@ cone, and a transport lemma moving such a triangle across isomorphisms of cone d
   across isomorphisms of the vertex and of the terms compatible with the legs and the transitions.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Pretriangulated
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.Pretriangulated
 
 universe u v w
 
@@ -60,11 +61,12 @@ theorem exists_distTriang_milnor_of_iso {X X' : ℕ → D} [HasProduct X] [HasPr
     simp only [Triangle.mk_obj₂, Triangle.mk_obj₃, Triangle.mk_mor₂, Category.assoc, Ψ,
       Pi.lift_comp_π, Preadditive.comp_sub, Preadditive.sub_comp, Pi.lift_comp_π_assoc, ht]
   · simp only [Triangle.mk_obj₃, Triangle.mk_obj₁, Triangle.mk_mor₃, Category.assoc,
-      ← Functor.map_comp, Iso.inv_hom_id, Functor.map_id, Category.comp_id]
+      ← Functor.map_comp, Iso.inv_hom_id, CategoryTheory.Functor.map_id, Category.comp_id]
 
 end CategoryTheory.Pretriangulated
 
 namespace DerivedCategory
+open scoped _root_.DerivedCategory
 
 /-- The difference map of an epimorphic tower of modules is an epimorphism. -/
 private theorem epi_pi_sub_shift_of_epi' {A : Type u} [Ring A] (X : ℕ → ModuleCat.{v} A)
@@ -195,3 +197,4 @@ theorem exists_distTriang_of_limitCone_of_epi
 end DerivedCategory
 
 end
+end Stacks

@@ -65,15 +65,17 @@ condition.
 * [Stacks Project, Tag 00HQ](https://stacks.math.columbia.edu/tag/00HQ)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open Cardinal CategoryTheory
+open _root_.Cardinal _root_.CategoryTheory
 
 namespace AlgebraicGeometry.FormalSpace
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 section Cardinality
 
@@ -167,7 +169,7 @@ private theorem exists_prime_not_le_map_of_torsionBySet_eq_bot {A : Type u} [Com
   set L := Localization.AtPrime m with hLdef
   set aL : L := algebraMap A L a with haLdef
   have hregRing : IsRegular a :=
-    isRegular_iff.mpr ⟨hregA, fun x y hxy => hregA (by simpa [mul_comm] using hxy)⟩
+    _root_.isRegular_iff.mpr ⟨hregA, fun x y hxy => hregA (by simpa [mul_comm] using hxy)⟩
   have : Module.Flat A L := IsLocalization.flat L m.primeCompl
   have hregRingL : IsRegular aL :=
     (Commute.isRegular_iff fun b => Commute.all _ b).2
@@ -448,3 +450,4 @@ end Criterion
 end AlgebraicGeometry.FormalSpace
 
 end
+end Stacks

@@ -44,15 +44,17 @@ of clause (4) of Stacks 0CZS.  The other inclusion, `|g'|⁻¹(W) ⊆ W'`, is
 * [Stacks Project, Tag 03GA](https://stacks.math.columbia.edu/tag/03GA)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **The reverse inclusion of the base-change clause.**  Let `f : X ⟶ Y` be a morphism of
 algebraic spaces over `S` which is locally of finite presentation, let `F` be a quasi-coherent
@@ -77,12 +79,12 @@ algebraic spaces through them along which the inverse image of F is finite free 
 theorem mem_etaleFiniteFreeLocus_of_isFiniteFreeNearGeometricPoint_modulePullback
     {X Y X' Y' : AlgebraicSpaces B S hS} {g' : X' ⟶ X} {f' : X' ⟶ Y'} {f : X ⟶ Y} {g : Y' ⟶ Y}
     (hpb : IsPullback g' f' f g) (F : Modules.{u, u} B S hS X.obj X.property)
-    [F.IsQuasicoherentOnSite] (hf : IsLocallyOfFinitePresentation B S hS f.hom)
+    [(SheafOfModules.IsQuasicoherentOnSite F)] (hf : IsLocallyOfFinitePresentation B S hS f.hom)
     (hfp : IsFinitePresentationOnCharts B S hS X.property F)
     (hF : IsFlatOver B S hS X.property f.hom F) (xbar' : GeometricPoint B S hS X'.obj)
     (h : IsFiniteFreeNearGeometricPoint B S hS xbar' ((modulePullback B S hS g').obj F)) :
     pointsMap B S hS X'.obj g'.hom xbar'.image ∈ etaleFiniteFreeLocus B S hS F := by
-  have : ((modulePullback B S hS g').obj F).IsQuasicoherentOnSite :=
+  have : (SheafOfModules.IsQuasicoherentOnSite ((modulePullback B S hS g').obj F)) :=
     isQuasicoherentOnSite_modulePullback_of_isQuasicoherentOnSite B S hS g' F inferInstance
   have h1 : Module.Flat (geometricFibreLocalRing B S hS f' xbar')
       (geometricFibreModuleStalk B S hS f' ((modulePullback B S hS g').obj F) xbar') :=
@@ -97,3 +99,4 @@ theorem mem_etaleFiniteFreeLocus_of_isFiniteFreeNearGeometricPoint_modulePullbac
 end AlgebraicGeometry.Space
 
 end
+end Stacks

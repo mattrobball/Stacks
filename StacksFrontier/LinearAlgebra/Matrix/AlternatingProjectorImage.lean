@@ -52,14 +52,16 @@ with its standard left action — which is the statement that the trivialised `�
 * [Stacks Project, Tag 0A2L](https://stacks.math.columbia.edu/tag/0A2L)
 -/
 
+namespace Stacks
 @[expose] public section
 
 namespace Matrix
+open scoped _root_.Matrix
 
 variable {n : Type*} [Fintype n] [DecidableEq n] {R : Type*} [CommRing R]
 
 /-- `Matrix.altProj` is the rank-one matrix `a · aᵗ` built from the alternating vector. -/
-theorem altProj_eq_vecMulVec : altProj R = vecMulVec (altVec R) (altVec R (n := n)) := by
+theorem altProj_eq_vecMulVec : altProj R = _root_.Matrix.vecMulVec (altVec R) (altVec R (n := n)) := by
   ext f g
   rw [altProj_apply]
   rfl
@@ -67,16 +69,16 @@ theorem altProj_eq_vecMulVec : altProj R = vecMulVec (altVec R) (altVec R (n := 
 /-- **Right multiplication by the alternating projector factors through the free module on the
 index type**: `M · p = (M a) aᵗ`. -/
 theorem mul_altProj_eq_vecMulVec (M : Matrix (n → n) (n → n) R) :
-    M * altProj R = vecMulVec (M *ᵥ altVec R) (altVec R) := by
-  rw [altProj_eq_vecMulVec, mul_vecMulVec]
+    M * altProj R = _root_.Matrix.vecMulVec (M *ᵥ altVec R) (altVec R) := by
+  rw [altProj_eq_vecMulVec, _root_.Matrix.mul_vecMulVec]
 
 /-- **Left multiplication acts on the image of the projector through the standard action on
 `(n → n) → R`**: `M (v aᵗ) = (M v) aᵗ`. This is the statement that, after a trivialisation, left
 multiplication on `𝓗 = Im(f ↦ f p)` is the standard representation of the matrix algebra on the
 free module. -/
 theorem mul_vecMulVec_altVec (M : Matrix (n → n) (n → n) R) (v : (n → n) → R) :
-    M * vecMulVec v (altVec R (n := n)) = vecMulVec (M *ᵥ v) (altVec R (n := n)) :=
-  mul_vecMulVec ..
+    M * _root_.Matrix.vecMulVec v (altVec R (n := n)) = _root_.Matrix.vecMulVec (M *ᵥ v) (altVec R (n := n)) :=
+  _root_.Matrix.mul_vecMulVec ..
 
 /-- The standard basis vector of `(n → n) → R` at the identity index. It pairs to `1` with the
 alternating vector, by `Matrix.altVec_id`, and that is the whole content of the splitting. -/
@@ -103,22 +105,22 @@ theorem sum_altVec_mul_altCoordVec :
 /-- **The first half of the factorisation is a split epimorphism**: the vector `v` is recovered
 from `vecMulVec v (altCoordVec R n)` by multiplying with the alternating vector. -/
 theorem mulVec_altVec_vecMulVec_altCoordVec (v : (n → n) → R) :
-    vecMulVec v (altCoordVec R n) *ᵥ altVec R = v := by
+    _root_.Matrix.vecMulVec v (altCoordVec R n) *ᵥ altVec R = v := by
   ext f
-  simp only [mulVec, dotProduct, vecMulVec_apply, mul_assoc, ← Finset.mul_sum,
+  simp only [_root_.Matrix.mulVec, dotProduct, _root_.Matrix.vecMulVec_apply, mul_assoc, ← Finset.mul_sum,
     sum_altCoordVec_mul_altVec, mul_one]
 
 /-- **The second half of the factorisation is a split monomorphism**: the vector `v` is recovered
 from `vecMulVec v (altVec R)` by multiplying with the standard basis vector. -/
 theorem mulVec_altCoordVec_vecMulVec (v : (n → n) → R) :
-    vecMulVec v (altVec R (n := n)) *ᵥ altCoordVec R n = v := by
+    _root_.Matrix.vecMulVec v (altVec R (n := n)) *ᵥ altCoordVec R n = v := by
   ext f
-  simp only [mulVec, dotProduct, vecMulVec_apply, mul_assoc, ← Finset.mul_sum,
+  simp only [_root_.Matrix.mulVec, dotProduct, _root_.Matrix.vecMulVec_apply, mul_assoc, ← Finset.mul_sum,
     sum_altVec_mul_altCoordVec, mul_one]
 
 /-- `v ↦ v aᵗ` is injective. -/
 theorem vecMulVec_altVec_injective :
-    Function.Injective fun v : (n → n) → R ↦ vecMulVec v (altVec R (n := n)) := by
+    Function.Injective fun v : (n → n) → R ↦ _root_.Matrix.vecMulVec v (altVec R (n := n)) := by
   intro v w h
   rw [← mulVec_altCoordVec_vecMulVec v, ← mulVec_altCoordVec_vecMulVec w]
   exact congrArg (· *ᵥ altCoordVec R n) h
@@ -126,7 +128,7 @@ theorem vecMulVec_altVec_injective :
 /-- `M ↦ M a` is surjective. -/
 theorem mulVec_altVec_surjective :
     Function.Surjective fun M : Matrix (n → n) (n → n) R ↦ M *ᵥ altVec R :=
-  fun v ↦ ⟨vecMulVec v (altCoordVec R n), mulVec_altVec_vecMulVec_altCoordVec v⟩
+  fun v ↦ ⟨_root_.Matrix.vecMulVec v (altCoordVec R n), mulVec_altVec_vecMulVec_altCoordVec v⟩
 
 /-! ### The mirror statements, for left multiplication
 
@@ -139,34 +141,34 @@ side. -/
 /-- **Left multiplication by the alternating projector factors through the free module on the
 index type**: `p · M = a (aᵗ M)`. -/
 theorem altProj_mul_eq_vecMulVec (M : Matrix (n → n) (n → n) R) :
-    altProj R * M = vecMulVec (altVec R (n := n)) (altVec R ᵥ* M) := by
-  rw [altProj_eq_vecMulVec, vecMulVec_mul]
+    altProj R * M = _root_.Matrix.vecMulVec (altVec R (n := n)) (altVec R ᵥ* M) := by
+  rw [altProj_eq_vecMulVec, _root_.Matrix.vecMulVec_mul]
 
 /-- **Right multiplication acts on the image of the projector through the standard right action
 on `(n → n) → R`.** -/
 theorem vecMulVec_altVec_mul (M : Matrix (n → n) (n → n) R) (v : (n → n) → R) :
-    vecMulVec (altVec R (n := n)) v * M = vecMulVec (altVec R (n := n)) (v ᵥ* M) :=
-  vecMulVec_mul ..
+    _root_.Matrix.vecMulVec (altVec R (n := n)) v * M = _root_.Matrix.vecMulVec (altVec R (n := n)) (v ᵥ* M) :=
+  _root_.Matrix.vecMulVec_mul ..
 
 /-- **The first half of the mirror factorisation is a split epimorphism**: the covector `v` is
 recovered from `vecMulVec (altCoordVec R n) v` by multiplying with the alternating vector. -/
 theorem vecMul_altVec_vecMulVec_altCoordVec (v : (n → n) → R) :
-    altVec R ᵥ* vecMulVec (altCoordVec R n) v = v := by
+    altVec R ᵥ* _root_.Matrix.vecMulVec (altCoordVec R n) v = v := by
   ext g
-  simp only [vecMul, dotProduct, vecMulVec_apply, ← mul_assoc, ← Finset.sum_mul,
+  simp only [_root_.Matrix.vecMul, dotProduct, _root_.Matrix.vecMulVec_apply, ← mul_assoc, ← Finset.sum_mul,
     sum_altVec_mul_altCoordVec, one_mul]
 
 /-- **The second half of the mirror factorisation is a split monomorphism**: the covector `v` is
 recovered from `vecMulVec (altVec R) v` by multiplying with the standard basis vector. -/
 theorem vecMul_altCoordVec_vecMulVec (v : (n → n) → R) :
-    altCoordVec R n ᵥ* vecMulVec (altVec R (n := n)) v = v := by
+    altCoordVec R n ᵥ* _root_.Matrix.vecMulVec (altVec R (n := n)) v = v := by
   ext g
-  simp only [vecMul, dotProduct, vecMulVec_apply, ← mul_assoc, ← Finset.sum_mul,
+  simp only [_root_.Matrix.vecMul, dotProduct, _root_.Matrix.vecMulVec_apply, ← mul_assoc, ← Finset.sum_mul,
     sum_altCoordVec_mul_altVec, one_mul]
 
 /-- `v ↦ a v` is injective. -/
 theorem vecMulVec_altVec_left_injective :
-    Function.Injective fun v : (n → n) → R ↦ vecMulVec (altVec R (n := n)) v := by
+    Function.Injective fun v : (n → n) → R ↦ _root_.Matrix.vecMulVec (altVec R (n := n)) v := by
   intro v w h
   rw [← vecMul_altCoordVec_vecMulVec v, ← vecMul_altCoordVec_vecMulVec w]
   exact congrArg (altCoordVec R n ᵥ* ·) h
@@ -174,8 +176,9 @@ theorem vecMulVec_altVec_left_injective :
 /-- `M ↦ aᵗ M` is surjective. -/
 theorem vecMul_altVec_surjective :
     Function.Surjective fun M : Matrix (n → n) (n → n) R ↦ altVec R ᵥ* M :=
-  fun v ↦ ⟨vecMulVec (altCoordVec R n) v, vecMul_altVec_vecMulVec_altCoordVec v⟩
+  fun v ↦ ⟨_root_.Matrix.vecMulVec (altCoordVec R n) v, vecMul_altVec_vecMulVec_altCoordVec v⟩
 
 end Matrix
 
 end
+end Stacks

@@ -47,6 +47,7 @@ needed and not proved.
 * [Stacks Project, Tag 07KL](https://stacks.math.columbia.edu/tag/07KL)
 -/
 
+namespace Stacks
 attribute [local instance high]
   CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
   CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
@@ -59,8 +60,8 @@ attribute [local instance high]
 
 @[expose] public noncomputable section
 
-open CategoryTheory AlgebraicGeometry Opposite TopologicalSpace PresheafOfModules
-open scoped AlgebraicGeometry
+open _root_.CategoryTheory _root_.AlgebraicGeometry Opposite _root_.TopologicalSpace _root_.PresheafOfModules
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
@@ -136,38 +137,38 @@ theorem dpDifferentialsOpenBaseMap_naturality {Wo Wo' : T.scheme.Opens} (i : Wo'
 def firstOrderThickeningOpenBaseApp (W : (Opens ↑T.scheme)ᵒᵖ) :
     (firstOrderThickeningPresheaf T Y (f' ≫ j)).obj W ⟶
       (firstOrderThickeningPresheaf T Y' f').obj W :=
-  sqZeroExtLift (dpDifferentialsModules T Y' f')
-    ((sqZeroExtProj (dpDifferentialsModules T Y (f' ≫ j))).app W)
-    (AddMonoidHom.mk' (fun x => (dpDifferentialsOpenBaseMap T f' j).app W.unop (sqZeroExtSnd x))
-      (fun x y => map_add _ (sqZeroExtSnd x) (sqZeroExtSnd y)))
+  PresheafOfModules.sqZeroExtLift (dpDifferentialsModules T Y' f')
+    ((PresheafOfModules.sqZeroExtProj (dpDifferentialsModules T Y (f' ≫ j))).app W)
+    (AddMonoidHom.mk' (fun x => (dpDifferentialsOpenBaseMap T f' j).app W.unop (PresheafOfModules.sqZeroExtSnd x))
+      (fun x y => map_add _ (PresheafOfModules.sqZeroExtSnd x) (PresheafOfModules.sqZeroExtSnd y)))
     (fun a b =>
-      (map_add _ (sqZeroExtFst a • sqZeroExtSnd b) (sqZeroExtFst b • sqZeroExtSnd a)).trans
+      (map_add _ (PresheafOfModules.sqZeroExtFst a • PresheafOfModules.sqZeroExtSnd b) (PresheafOfModules.sqZeroExtFst b • PresheafOfModules.sqZeroExtSnd a)).trans
         (congrArg₂ (· + ·)
           (Scheme.Modules.Hom.app_smul (dpDifferentialsOpenBaseMap T f' j)
-            (sqZeroExtFst a) (sqZeroExtSnd b))
+            (PresheafOfModules.sqZeroExtFst a) (PresheafOfModules.sqZeroExtSnd b))
           (Scheme.Modules.Hom.app_smul (dpDifferentialsOpenBaseMap T f' j)
-            (sqZeroExtFst b) (sqZeroExtSnd a))))
+            (PresheafOfModules.sqZeroExtFst b) (PresheafOfModules.sqZeroExtSnd a))))
 
 /-- The first component of the map on sections is the identity. -/
 @[simp]
 theorem firstOrderThickeningOpenBaseApp_fst (W : (Opens ↑T.scheme)ᵒᵖ)
     (x : ↑((firstOrderThickeningPresheaf T Y (f' ≫ j)).obj W)) :
-    sqZeroExtFst ((firstOrderThickeningOpenBaseApp T f' j W).hom x) = sqZeroExtFst x := rfl
+    PresheafOfModules.sqZeroExtFst ((firstOrderThickeningOpenBaseApp T f' j W).hom x) = PresheafOfModules.sqZeroExtFst x := rfl
 
 /-- The second component of the map on sections is the map on divided power differentials. -/
 @[simp]
 theorem firstOrderThickeningOpenBaseApp_snd (W : (Opens ↑T.scheme)ᵒᵖ)
     (x : ↑((firstOrderThickeningPresheaf T Y (f' ≫ j)).obj W)) :
-    sqZeroExtSnd ((firstOrderThickeningOpenBaseApp T f' j W).hom x) =
-      (dpDifferentialsOpenBaseMap T f' j).app W.unop (sqZeroExtSnd x) := rfl
+    PresheafOfModules.sqZeroExtSnd ((firstOrderThickeningOpenBaseApp T f' j W).hom x) =
+      (dpDifferentialsOpenBaseMap T f' j).app W.unop (PresheafOfModules.sqZeroExtSnd x) := rfl
 
 /-- **The map on the structure sheaves of the first-order thickenings**, as a morphism of
 presheaves of commutative rings. -/
 def firstOrderThickeningOpenBasePresheaf :
     firstOrderThickeningPresheaf T Y (f' ≫ j) ⟶ firstOrderThickeningPresheaf T Y' f' where
   app W := firstOrderThickeningOpenBaseApp T f' j W
-  naturality _ _ i := CommRingCat.hom_ext (RingHom.ext fun x => sqZeroExt_ext rfl
-    (dpDifferentialsOpenBaseMap_naturality T f' j i.unop (sqZeroExtSnd x)).symm)
+  naturality _ _ i := CommRingCat.hom_ext (RingHom.ext fun x => PresheafOfModules.sqZeroExt_ext rfl
+    (dpDifferentialsOpenBaseMap_naturality T f' j i.unop (PresheafOfModules.sqZeroExtSnd x)).symm)
 
 /-! ### The morphism of schemes -/
 
@@ -249,7 +250,7 @@ theorem firstOrderThickeningOpenBaseSchemeMap_comp_projHom :
     firstOrderThickeningOpenBaseSchemeMap T f' j ≫ firstOrderThickeningProjHom T Y (f' ≫ j) =
       firstOrderThickeningProjHom T Y' f' := by
   refine scheme_hom_ext_of_heq' rfl fun W x => ?_
-  exact heq_of_eq (sqZeroExt_ext rfl
+  exact heq_of_eq (PresheafOfModules.sqZeroExt_ext rfl
     (map_zero (ConcreteCategory.hom ((dpDifferentialsOpenBaseMap T f' j).app W.unop))))
 
 /-- **The morphism `T'_{Y'} ⟶ T'_Y` commutes with the second projections**: the map on
@@ -258,7 +259,7 @@ theorem firstOrderThickeningOpenBaseSchemeMap_comp_P₁Hom :
     firstOrderThickeningOpenBaseSchemeMap T f' j ≫ firstOrderThickeningP₁Hom T Y (f' ≫ j) =
       firstOrderThickeningP₁Hom T Y' f' := by
   refine scheme_hom_ext_of_heq' rfl fun W x => ?_
-  exact heq_of_eq (sqZeroExt_ext rfl (dpDifferentialsOpenBaseMap_sheafApp T f' j W.unop x))
+  exact heq_of_eq (PresheafOfModules.sqZeroExt_ext rfl (dpDifferentialsOpenBaseMap_sheafApp T f' j W.unop x))
 
 /-- **The map on sections `𝒪_{T'_Y} ⟶ 𝒪_{T'_{Y'}}` is a homomorphism of divided power rings**:
 it is the identity on the first summand and semilinear on the second. -/
@@ -283,10 +284,10 @@ theorem firstOrderThickeningOpenBaseApp_isDPMorphism (U : T.scheme.Opens) :
       refine (firstOrderThickeningDividedPowers_dpow_succ _ _ _ _ k (hmem x hx)).trans ?_
       refine Eq.trans ?_ (congrArg (fun z => (firstOrderThickeningOpenBaseApp T f' j (op U)).hom z)
         (firstOrderThickeningDividedPowers_dpow_succ _ _ _ _ k hx).symm)
-      exact sqZeroExt_ext rfl
+      exact PresheafOfModules.sqZeroExt_ext rfl
         (Scheme.Modules.Hom.app_smul (dpDifferentialsOpenBaseMap T f' j)
-          ((T.dividedPowers.dividedPowers (op U)).dpow k (sqZeroExtFst x))
-          (sqZeroExtSnd x)).symm
+          ((T.dividedPowers.dividedPowers (op U)).dpow k (PresheafOfModules.sqZeroExtFst x))
+          (PresheafOfModules.sqZeroExtSnd x)).symm
 
 end OpenBase
 
@@ -438,3 +439,4 @@ end GlobalCrystallineSituation
 end Crystalline
 
 end
+end Stacks

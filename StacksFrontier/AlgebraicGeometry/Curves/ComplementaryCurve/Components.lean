@@ -63,18 +63,18 @@ global one at every point.** The local dimension at a point is the dimension of 
 through it, and all components have the same dimension. -/
 theorem topologicalKrullDimAt_eq_one_of_equidimensional {k : Type u} [Field k]
     (X : Scheme.{u}) (p : X ⟶ Spec (.of k)) [LocallyOfFiniteType p]
-    (heq : Equidimensional X) (hdim : topologicalKrullDim X = 1) (x : X) :
+    (heq : TopologicalSpace.Equidimensional X) (hdim : topologicalKrullDim X = 1) (x : X) :
     topologicalKrullDimAt X x = 1 := by
   obtain ⟨Z, hZ, _, hZdim⟩ :=
-    exists_mem_irreducibleComponents_topologicalKrullDim_eq_topologicalKrullDimAt k X p x
+    AlgebraicGeometry.exists_mem_irreducibleComponents_topologicalKrullDim_eq_topologicalKrullDimAt k X p x
   have hconstant : ∀ y : X, topologicalKrullDimAt X y = topologicalKrullDim Z := by
     intro y
     obtain ⟨W, hW, _, hWdim⟩ :=
-      exists_mem_irreducibleComponents_topologicalKrullDim_eq_topologicalKrullDimAt k X p y
+      AlgebraicGeometry.exists_mem_irreducibleComponents_topologicalKrullDim_eq_topologicalKrullDimAt k X p y
     exact hWdim.symm.trans (heq W hW Z hZ)
   have hglobal : topologicalKrullDim X = topologicalKrullDim Z := by
     rw [TopologicalSpace.topologicalKrullDim_eq_iSup_localKrullDim]
-    simp_rw [← topologicalKrullDimAt_eq_localKrullDim, hconstant]
+    simp_rw [← TopologicalSpace.topologicalKrullDimAt_eq_localKrullDim, hconstant]
     exact le_antisymm (iSup_le fun _ => le_rfl) (le_iSup_of_le x le_rfl)
   exact hZdim.symm.trans (hglobal.symm.trans hdim)
 
@@ -82,11 +82,11 @@ theorem topologicalKrullDimAt_eq_one_of_equidimensional {k : Type u} [Field k]
 over a field has dimension one.** -/
 theorem topologicalKrullDim_irreducibleComponent_eq_one {k : Type u} [Field k]
     {S : Scheme.{u}} (f : S ⟶ Spec (.of k)) [LocallyOfFiniteType f]
-    (heq : Equidimensional S) (hdim : topologicalKrullDim S = 1)
+    (heq : TopologicalSpace.Equidimensional S) (hdim : topologicalKrullDim S = 1)
     (C : Set S) (hC : C ∈ irreducibleComponents S) : topologicalKrullDim C = 1 := by
   obtain ⟨x, -⟩ := hC.1.nonempty
   obtain ⟨D, hD, -, hDdim⟩ :=
-    exists_mem_irreducibleComponents_topologicalKrullDim_eq_topologicalKrullDimAt k S f x
+    AlgebraicGeometry.exists_mem_irreducibleComponents_topologicalKrullDim_eq_topologicalKrullDimAt k S f x
   exact (heq D hD C hC).symm.trans
     (hDdim.trans (topologicalKrullDimAt_eq_one_of_equidimensional S f heq hdim x))
 
@@ -97,8 +97,8 @@ irreducible subset of an ambient component, hence is all of it. -/
 theorem exists_component_subset_support_of_mem
     {k : Type u} [Field k] {X : Scheme.{u}} [X.Over (Spec (.of k))]
     [LocallyOfFiniteType (X ↘ Spec (.of k))]
-    (hXeq : Equidimensional X) (hXdim : topologicalKrullDim X = 1)
-    (I : X.IdealSheafData) (hYeq : Equidimensional I.subscheme)
+    (hXeq : TopologicalSpace.Equidimensional X) (hXdim : topologicalKrullDim X = 1)
+    (I : X.IdealSheafData) (hYeq : TopologicalSpace.Equidimensional I.subscheme)
     (hYdim : topologicalKrullDim I.subscheme = 1) {x : X}
     (hx : x ∈ (I.support : Set X)) :
     ∃ C ∈ irreducibleComponents X, x ∈ C ∧ C ⊆ (I.support : Set X) := by
@@ -147,8 +147,8 @@ private theorem isClosed_iUnion_irreducibleComponents {X : Scheme.{u}} [IsLocall
     (P : Set X → Prop) :
     IsClosed (⋃ C : {C : Set X // C ∈ irreducibleComponents X ∧ P C}, (C.val : Set X)) := by
   have hcomponents : LocallyFinite (fun C : irreducibleComponents X => (C : Set X)) := by
-    simpa using locallyFinite_irreducibleComponents_image (𝟙 X)
-  exact (locallyFinite_component_subfamily hcomponents P).isClosed_iUnion fun C =>
+    simpa using AlgebraicGeometry.locallyFinite_irreducibleComponents_image (𝟙 X)
+  exact (TopologicalSpace.locallyFinite_component_subfamily hcomponents P).isClosed_iUnion fun C =>
     isClosed_of_mem_irreducibleComponents C.val C.property.1
 
 /-- The supremum of the closures of a family of irreducible components is their union. -/
@@ -156,7 +156,7 @@ private theorem coe_iSup_closure_irreducibleComponents {X : Scheme.{u}} [IsLocal
     (P : Set X → Prop) :
     (↑(⨆ C : {C : Set X // C ∈ irreducibleComponents X ∧ P C}, Closeds.closure C.val) : Set X) =
       ⋃ C : {C : Set X // C ∈ irreducibleComponents X ∧ P C}, (C.val : Set X) :=
-  coe_iSup_closure_eq_iUnion_of_isClosed _
+  TopologicalSpace.coe_iSup_closure_eq_iUnion_of_isClosed _
     (fun C => isClosed_of_mem_irreducibleComponents C.val C.property.1)
     (isClosed_iUnion_irreducibleComponents P)
 
@@ -166,11 +166,11 @@ support.** -/
 theorem eq_union_irreducibleComponents
     {k : Type u} [Field k] {X : Scheme.{u}} [X.Over (Spec (.of k))]
     [LocallyOfFiniteType (X ↘ Spec (.of k))]
-    (hX_equidimensional : Equidimensional X)
+    (hX_equidimensional : TopologicalSpace.Equidimensional X)
     (hX_dimension : topologicalKrullDim X = 1)
     (_hX_nodal : HasAtWorstNodalSingularities k X)
-    (I : X.IdealSheafData) [IsReduced I.subscheme]
-    (hY_equidimensional : Equidimensional I.subscheme)
+    (I : X.IdealSheafData) [AlgebraicGeometry.IsReduced I.subscheme]
+    (hY_equidimensional : TopologicalSpace.Equidimensional I.subscheme)
     (hY_dimension : topologicalKrullDim I.subscheme = 1) :
     I = Scheme.IdealSheafData.vanishingIdeal
       (⨆ C : {C : Set X // C ∈ irreducibleComponents X ∧ C ⊆ (I.support : Set X)},
@@ -186,7 +186,7 @@ theorem eq_union_irreducibleComponents
     exact Set.mem_iUnion.mpr ⟨⟨C, hC, hCI⟩, hxC⟩
   calc
     I = Scheme.IdealSheafData.vanishingIdeal I.support :=
-      Scheme.IdealSheafData.eq_vanishingIdeal_of_isReduced_subscheme I I.support rfl
+      AlgebraicGeometry.Scheme.IdealSheafData.eq_vanishingIdeal_of_isReduced_subscheme I I.support rfl
     _ = Scheme.IdealSheafData.vanishingIdeal (⨆ C : Csub, Closeds.closure C.val) :=
       congrArg Scheme.IdealSheafData.vanishingIdeal (SetLike.coe_injective hsupport)
 
@@ -204,7 +204,7 @@ theorem complementaryCurveIdeal_eq_union_irreducibleComponents
         Closeds.closure C.val) := by
   classical
   intro U
-  have : IsReduced X := isReduced_of_hasAtWorstNodalSingularities k X hX_nodal
+  have : AlgebraicGeometry.IsReduced X := isReduced_of_hasAtWorstNodalSingularities k X hX_nodal
   let Zcomps := {C : Set X // C ∈ irreducibleComponents X ∧ ¬ C ⊆ (I.support : Set X)}
   have : IsLocallyNoetherian X := LocallyOfFiniteType.isLocallyNoetherian (X ↘ Spec (.of k))
   have hclosure : closure (I.supportᶜ : Set X) =
@@ -214,7 +214,7 @@ theorem complementaryCurveIdeal_eq_union_irreducibleComponents
       (closure_minimal (fun x hx => ?_) (isClosed_iUnion_irreducibleComponents _))
       (fun x hx => ?_)
     · obtain ⟨C, hC, hxC, _⟩ :=
-        exists_mem_irreducibleComponents_topologicalKrullDim_eq_topologicalKrullDimAt
+        AlgebraicGeometry.exists_mem_irreducibleComponents_topologicalKrullDim_eq_topologicalKrullDimAt
           k X (X ↘ Spec (.of k)) x
       exact Set.mem_iUnion.mpr ⟨⟨C, hC, fun hCsub => hx (hCsub hxC)⟩, hxC⟩
     · obtain ⟨C, hxC⟩ := Set.mem_iUnion.mp hx
@@ -248,18 +248,18 @@ scheme-theoretic closure of the complement of `Z`, the scheme-theoretic closure 
 of `C`, is `C` itself. -/
 theorem complementaryCurveIdeal_complementaryCurveIdeal
     {k : Type u} [Field k] {X : Scheme.{u}} [X.Over (Spec (.of k))]
-    [LocallyOfFiniteType (X ↘ Spec (.of k))] [IsReduced X]
-    (hXeq : Equidimensional X) (hXdim : topologicalKrullDim X = 1)
-    (C : X.IdealSheafData) [IsReduced C.subscheme] (hYeq : Equidimensional C.subscheme)
+    [LocallyOfFiniteType (X ↘ Spec (.of k))] [AlgebraicGeometry.IsReduced X]
+    (hXeq : TopologicalSpace.Equidimensional X) (hXdim : topologicalKrullDim X = 1)
+    (C : X.IdealSheafData) [AlgebraicGeometry.IsReduced C.subscheme] (hYeq : TopologicalSpace.Equidimensional C.subscheme)
     (hYdim : topologicalKrullDim C.subscheme = 1) :
-    complementaryCurveIdeal (complementaryCurveIdeal C) = C := by
+    AlgebraicGeometry.complementaryCurveIdeal (AlgebraicGeometry.complementaryCurveIdeal C) = C := by
   classical
   have : IsLocallyNoetherian X := LocallyOfFiniteType.isLocallyNoetherian (X ↘ Spec (.of k))
-  set J := complementaryCurveIdeal C
+  set J := AlgebraicGeometry.complementaryCurveIdeal C
   set S : Set X := (C.support : Set X)ᶜ
   -- the support of `J` is the closure of the complement of the support of `C`
   have hJsupp : (J.support : Set X) = closure S := by
-    have h := Scheme.Hom.support_ker_eq_closure_range (Scheme.Opens.ι C.support.compl)
+    have h := AlgebraicGeometry.Scheme.Hom.support_ker_eq_closure_range (Scheme.Opens.ι C.support.compl)
     rw [Scheme.Opens.range_ι] at h
     exact congrArg (fun T : Closeds X => (T : Set X)) h
   -- the closure of `S` is covered by the components meeting `S`
@@ -269,9 +269,9 @@ theorem complementaryCurveIdeal_complementaryCurveIdeal
     exact Set.mem_iUnion.mpr ⟨⟨irreducibleComponent z,
       irreducibleComponent_mem_irreducibleComponents z, z, mem_irreducibleComponent, hz⟩,
       mem_irreducibleComponent⟩
-  rw [show J = complementaryCurveIdeal C from rfl, complementaryCurveIdeal,
-    Scheme.Hom.ker_eq_vanishingIdeal_closure_range,
-    Scheme.IdealSheafData.eq_vanishingIdeal_of_isReduced_subscheme C C.support rfl]
+  rw [show J = AlgebraicGeometry.complementaryCurveIdeal C from rfl, AlgebraicGeometry.complementaryCurveIdeal,
+    AlgebraicGeometry.Scheme.Hom.ker_eq_vanishingIdeal_closure_range,
+    AlgebraicGeometry.Scheme.IdealSheafData.eq_vanishingIdeal_of_isReduced_subscheme C C.support rfl]
   congr 1
   apply SetLike.coe_injective
   rw [Closeds.coe_closure, Scheme.Opens.range_ι]

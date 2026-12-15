@@ -35,13 +35,15 @@ algebra is a multicross ring with one branch for each branch of the algebra.
 * [Stacks Project, Tag 0C1V](https://stacks.math.columbia.edu/tag/0C1V)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open IsLocalRing Stacks.Curves
+open _root_.IsLocalRing Stacks.Curves
 
 universe u v
 
 namespace Ring
+open scoped _root_.Ring
 
 /-- **If equality holds in the branch bound, the completed local algebra is the multicross
 algebra with one power-series factor for each branch.** -/
@@ -85,25 +87,25 @@ theorem adicCompletion_algEquiv_multicross_of_deltaInvariant_eq
   let : CommRing H := Dh.commRing
   let : IsLocalRing H := Dh.isLocalRing
   let : Algebra A H := Dh.algebra
-  let : IsHenselization A (ResidueField A) H := Dh.isHenselization
+  let : Stacks.IsLocalRing.IsHenselization A (ResidueField A) H := Dh.isHenselization
   let DhatH := henselizationData Ahat
   let Hhat := DhatH.carrier
   let : CommRing Hhat := DhatH.commRing
   let : IsLocalRing Hhat := DhatH.isLocalRing
   let : Algebra Ahat Hhat := DhatH.algebra
-  let : IsHenselization Ahat (ResidueField Ahat) Hhat := DhatH.isHenselization
+  let : Stacks.IsLocalRing.IsHenselization Ahat (ResidueField Ahat) Hhat := DhatH.isHenselization
   let Dsh := strictHenselizationData A
   let Sh := Dsh.carrier
   let : CommRing Sh := Dsh.commRing
   let : IsLocalRing Sh := Dsh.isLocalRing
   let : Algebra A Sh := Dsh.algebra
-  let : IsHenselization A (SeparableClosure (ResidueField A)) Sh := Dsh.isHenselization
+  let : Stacks.IsLocalRing.IsHenselization A (SeparableClosure (ResidueField A)) Sh := Dsh.isHenselization
   let DhatSh := strictHenselizationData Ahat
   let HhatSh := DhatSh.carrier
   let : CommRing HhatSh := DhatSh.commRing
   let : IsLocalRing HhatSh := DhatSh.isLocalRing
   let : Algebra Ahat HhatSh := DhatSh.algebra
-  let : IsHenselization Ahat (SeparableClosure (ResidueField Ahat)) HhatSh :=
+  let : Stacks.IsLocalRing.IsHenselization Ahat (SeparableClosure (ResidueField Ahat)) HhatSh :=
     DhatSh.isHenselization
   have hbranches :=
     calc
@@ -133,9 +135,9 @@ theorem adicCompletion_algEquiv_multicross_of_deltaInvariant_eq
   let : ∀ i, IsDiscreteValuationRing (B i) := hBDVR
   let : ∀ i, StrictlyHenselianLocalRing (B i) := hBstrict
   rcases hWedge with ⟨eRes, ⟨wEquiv⟩⟩
-  let S := wedgeSubring B eRes
+  let S := Stacks.IsLocalRing.wedgeSubring B eRes
   let : IsLocalRing S := wEquiv.isLocalRing
-  let : IsHenselization Ahat (ResidueField Ahat) Ahat := isHenselization_self Ahat
+  let : Stacks.IsLocalRing.IsHenselization Ahat (ResidueField Ahat) Ahat := isHenselization_self Ahat
   obtain ⟨eH⟩ := exists_algEquiv_of_isHenselization Ahat Hhat Ahat
     (ResidueField Ahat) (ResidueField Ahat) AlgEquiv.refl
   have hcount : numberOfBranchesOfLocalRing A = (m + 1 : ℕ∞) :=
@@ -145,7 +147,7 @@ theorem adicCompletion_algEquiv_multicross_of_deltaInvariant_eq
         rw [numberOfBranchesOfLocalRing_eq_encard_minimalPrimes]
         exact encard_minimalPrimes_eq_of_ringEquiv eH.toRingEquiv
       _ = (minimalPrimes S).encard := encard_minimalPrimes_eq_of_ringEquiv wEquiv
-      _ = (m + 1 : ℕ∞) := encard_minimalPrimes_wedgeSubring B eRes
+      _ = (m + 1 : ℕ∞) := Stacks.IsLocalRing.encard_minimalPrimes_wedgeSubring B eRes
   refine ⟨m + 1, hcount, ?_⟩
   let eResKA : ResidueField A ≃ₐ[k] ResidueField Ahat :=
     AlgEquiv.ofCommutes eK.toRingEquiv fun x => by
@@ -165,9 +167,9 @@ theorem adicCompletion_algEquiv_multicross_of_deltaInvariant_eq
       rw [hresHat.commutes]
       simp
   let ψ (i : Fin (m + 1)) : Ahat →+* B i :=
-    (wedgeProjection B eRes i).comp wEquiv.toRingHom
+    (Stacks.IsLocalRing.wedgeProjection B eRes i).comp wEquiv.toRingHom
   have hψsurj (i : Fin (m + 1)) : Function.Surjective (ψ i) :=
-    (wedgeProjection_surjective B eRes i).comp wEquiv.surjective
+    (Stacks.IsLocalRing.wedgeProjection_surjective B eRes i).comp wEquiv.surjective
   have (i : Fin (m + 1)) : IsLocalHom (ψ i) := IsLocalHom.of_surjective _ (hψsurj i)
   let (i : Fin (m + 1)) : Algebra k (B i) :=
     ((ψ i).comp (algebraMap k Ahat)).toAlgebra
@@ -248,7 +250,7 @@ theorem adicCompletion_algEquiv_multicross_of_deltaInvariant_eq
       simpa using hcoeff.symm
     exact sub_eq_zero.mp hsub
   let f : S →+* (Fin (m + 1) → PowerSeries k) :=
-    RingHom.pi fun i => (E i).toRingHom.comp (wedgeProjection B eRes i)
+    RingHom.pi fun i => (E i).toRingHom.comp (Stacks.IsLocalRing.wedgeProjection B eRes i)
   have hcompat (i : Fin m) :
       (eRes i).toRingHom.comp (κ i.castSucc).toRingHom =
         (κ (Fin.last m)).toRingHom := by
@@ -256,8 +258,8 @@ theorem adicCompletion_algEquiv_multicross_of_deltaInvariant_eq
     change eRes i (residue (B i.castSucc) (ψ i.castSucc (algebraMap k Ahat a))) =
       residue (B (Fin.last m)) (ψ (Fin.last m) (algebraMap k Ahat a))
     have hz := (wEquiv (algebraMap k Ahat a)).property
-    rw [mem_wedgeSubring] at hz
-    simpa [ψ, wedgeProjection] using hz i
+    rw [Stacks.IsLocalRing.mem_wedgeSubring] at hz
+    simpa [ψ, Stacks.IsLocalRing.wedgeProjection] using hz i
   have hcompatEq (i : Fin m) (r : ResidueField (B i.castSucc)) :
       eRes i r = (κ (Fin.last m)) ((κ i.castSucc).symm r) := by
     simpa using congrArg (fun g : k →+* ResidueField (B (Fin.last m)) =>
@@ -269,7 +271,7 @@ theorem adicCompletion_algEquiv_multicross_of_deltaInvariant_eq
   have hEqLast (x : S) (i : Fin m) :
       PowerSeries.constantCoeff (E i.castSucc (x.val i.castSucc)) =
         PowerSeries.constantCoeff (E (Fin.last m) (x.val (Fin.last m))) := by
-    have hx := (mem_wedgeSubring B eRes x.val).mp x.property i
+    have hx := (Stacks.IsLocalRing.mem_wedgeSubring B eRes x.val).mp x.property i
     calc
       PowerSeries.constantCoeff (E i.castSucc (x.val i.castSucc)) =
           (κ i.castSucc).symm (residue (B i.castSucc) (x.val i.castSucc)) :=
@@ -296,11 +298,11 @@ theorem adicCompletion_algEquiv_multicross_of_deltaInvariant_eq
     constructor
     · intro x y h
       refine Subtype.ext <| funext fun i => ?_
-      simpa [fC, f, wedgeProjection] using congrFun (congrArg Subtype.val h) i
+      simpa [fC, f, Stacks.IsLocalRing.wedgeProjection] using congrFun (congrArg Subtype.val h) i
     · intro y
       let g : ∀ i : Fin (m + 1), B i := fun i => (E i).symm (y.val i)
       have hg : g ∈ S := by
-        rw [mem_wedgeSubring]
+        rw [Stacks.IsLocalRing.mem_wedgeSubring]
         intro i
         have hy := (mem_multicross y.val).mp y.property i.castSucc (Fin.last m)
         have hyg (j : Fin (m + 1)) : (κ j).symm (residue (B j) (g j)) =
@@ -318,7 +320,7 @@ theorem adicCompletion_algEquiv_multicross_of_deltaInvariant_eq
       refine ⟨⟨g, hg⟩, ?_⟩
       apply Subtype.ext
       funext i
-      simp [fC, f, g, wedgeProjection]
+      simp [fC, f, g, Stacks.IsLocalRing.wedgeProjection]
   let fEquiv : S ≃+* multicross k (m + 1) :=
     RingEquiv.ofBijective fC hfCbij
   let e : Ahat ≃+* multicross k (m + 1) := wEquiv.trans fEquiv
@@ -353,3 +355,4 @@ theorem deltaInvariant_eq_numberOfBranches_sub_one_of_adicCompletion_algEquiv_mu
 end Ring
 
 end
+end Stacks

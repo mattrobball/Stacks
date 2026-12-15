@@ -58,13 +58,15 @@ hom-equivalences and the initiality of `A` in the under category of `A`.
 * [Stacks Project, Tag 09AC](https://stacks.math.columbia.edu/tag/09AC)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.ProEtale
+open scoped _root_.AlgebraicGeometry
 
 /-! ### Faithful flatness along a Jacobson-radical quotient -/
 
@@ -424,3 +426,4 @@ public noncomputable def indEtaleQuotientLiftBaseChangeIso
 end AlgebraicGeometry.ProEtale
 
 end
+end Stacks

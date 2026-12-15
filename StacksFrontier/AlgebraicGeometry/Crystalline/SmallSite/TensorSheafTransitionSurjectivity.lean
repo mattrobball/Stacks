@@ -244,6 +244,7 @@ same reason.
 * [Stacks Project, Tag 02KG](https://stacks.math.columbia.edu/tag/02KG)
 -/
 
+namespace Stacks
 attribute [local instance high]
   CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
   CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
@@ -253,8 +254,8 @@ attribute [local instance high]
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits AlgebraicGeometry Opposite TopologicalSpace
-open scoped AlgebraicGeometry
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.AlgebraicGeometry Opposite _root_.TopologicalSpace
+open scoped _root_.AlgebraicGeometry
 
 universe t u
 
@@ -433,7 +434,7 @@ theorem isLocallySurjective_restrictionFMap_sheafify
   have := isLocallySurjective_toSheafify P
   have := CrystallineThickening.isLocallySurjective_whiskerLeft_restrictOpenFunctor A
     (toSheafify (smallTopology S) P)
-  have := isLocallySurjective_pushforward_of_isClosedImmersion g.hom.targetHom.hom hg hsurj
+  have := AlgebraicGeometry.isLocallySurjective_pushforward_of_isClosedImmersion g.hom.targetHom.hom hg hsurj
     (Functor.whiskerLeft (CrystallineThickening.restrictOpenFunctor A).op
       (toSheafify (smallTopology S) P))
   have fac : Functor.whiskerLeft (CrystallineThickening.restrictOpenFunctor B).op
@@ -658,7 +659,7 @@ theorem epi_tensorRestrictionFMapSheaf
       (Functor.whiskerLeft (Opens.map g.hom.targetHom.hom.base).op
         (toSheafify (Opens.grothendieckTopology A.obj.thickening.target.scheme)
           (tensorRestriction A F i).presheaf)) :=
-    isLocallySurjective_pushforward_of_isClosedImmersion g.hom.targetHom.hom hg
+    AlgebraicGeometry.isLocallySurjective_pushforward_of_isClosedImmersion g.hom.targetHom.hom hg
       (CohomologyRestriction.surjective_targetHom_base_of_isIso_toX g hA hB)
       (toSheafify (Opens.grothendieckTopology A.obj.thickening.target.scheme)
         (tensorRestriction A F i).presheaf)
@@ -687,3 +688,4 @@ end Crystalline.GlobalCrystallineSituation.SmallSite
 end
 
 end
+end Stacks

@@ -38,28 +38,30 @@ conjuncts the flat local criterion extracts from Gorensteinness of its target.
 * [Stacks Project, Tag 0BJL](https://stacks.math.columbia.edu/tag/0BJL)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- Being locally Noetherian is local for syntomic coverings, every syntomic covering family
 being an fppf covering family. -/
 private instance isLocallyNoetherian_isLocal_syntomic :
-    ObjectProperty.IsLocal (fun X : Scheme.{u} => IsLocallyNoetherian X)
-      (Scheme.precoverage @Syntomic) :=
+    ObjectProperty.IsLocal (fun X : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsLocallyNoetherian X)
+      (AlgebraicGeometry.Scheme.precoverage @Syntomic) :=
   ObjectProperty.IsLocal.of_le Scheme.syntomicPrecoverage_le_fppfPrecoverage
 
 /-- For a flat morphism of schemes with Gorenstein source and locally Noetherian target, the
 local ring of the target at the image of a point of the source is Gorenstein. -/
-private theorem isGorensteinLocalRing_stalk_of_flat {Y X : Scheme.{u}} (g : Y ⟶ X) [Flat g]
-    [IsLocallyNoetherian X] (hY : IsGorenstein Y) (y : Y) :
+private theorem isGorensteinLocalRing_stalk_of_flat {Y X : AlgebraicGeometry.Scheme.{u}} (g : Y ⟶ X) [AlgebraicGeometry.Flat g]
+    [AlgebraicGeometry.IsLocallyNoetherian X] (hY : IsGorenstein Y) (y : Y) :
     Dualizing.IsGorensteinLocalRing (X.presheaf.stalk (g.base y)) := by
-  have _ : IsLocallyNoetherian Y := hY.toIsLocallyNoetherian
-  have _ := Flat.stalkMap g y
+  have _ : AlgebraicGeometry.IsLocallyNoetherian Y := hY.toIsLocallyNoetherian
+  have _ := AlgebraicGeometry.Flat.stalkMap g y
   algebraize [(g.stalkMap y).hom]
   have _ : IsLocalHom
       (algebraMap (X.presheaf.stalk (g.base y)) (Y.presheaf.stalk y)) := g.toLRSHom.prop y
@@ -69,8 +71,8 @@ private theorem isGorensteinLocalRing_stalk_of_flat {Y X : Scheme.{u}} (g : Y �
 /-- **Stacks Project, Tag 0C01.** Being Gorenstein is local for syntomic coverings. -/
 @[stacks 0C01]
 instance isGorenstein_isLocal_syntomic :
-    ObjectProperty.IsLocal (fun X : Scheme.{u} => IsGorenstein X)
-      (Scheme.precoverage @Syntomic) where
+    ObjectProperty.IsLocal (fun X : AlgebraicGeometry.Scheme.{u} => IsGorenstein X)
+      (AlgebraicGeometry.Scheme.precoverage @Syntomic) where
   of_iso {X _Y} e hX := by
     let _ : IsGorenstein X := hX
     exact isGorenstein_of_isOpenImmersion e.inv
@@ -78,15 +80,16 @@ instance isGorenstein_isLocal_syntomic :
     isGorenstein_of_isLocalCompleteIntersectionMorphism f
       (isLocalCompleteIntersectionMorphism_of_syntomic (hR.2 hf)) hX
   of_presieve {X R} hR h := by
-    have hNX : IsLocallyNoetherian X :=
-      ObjectProperty.IsLocal.of_presieve (P := fun T : Scheme.{u} => IsLocallyNoetherian T)
-        (K := Scheme.precoverage @Syntomic) hR fun {_} {_} hf => (h hf).toIsLocallyNoetherian
+    have hNX : AlgebraicGeometry.IsLocallyNoetherian X :=
+      ObjectProperty.IsLocal.of_presieve (P := fun T : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsLocallyNoetherian T)
+        (K := AlgebraicGeometry.Scheme.precoverage @Syntomic) hR fun {_} {_} hf => (h hf).toIsLocallyNoetherian
     refine { toIsLocallyNoetherian := hNX, isGorensteinLocalRing := fun x => ?_ }
     obtain ⟨Y, g, hg, y, rfl⟩ := (Presieve.mem_comap_jointlySurjectivePrecoverage_iff
-      (F := Scheme.forget.{u})).mp hR.1 x
-    have _ : Flat g := AlgebraicGeometry.flat (hR.2 hg)
+      (F := AlgebraicGeometry.Scheme.forget.{u})).mp hR.1 x
+    have _ : AlgebraicGeometry.Flat g := AlgebraicGeometry.flat (hR.2 hg)
     exact isGorensteinLocalRing_stalk_of_flat g (h hg) y
 
 end AlgebraicGeometry
 
 end
+end Stacks

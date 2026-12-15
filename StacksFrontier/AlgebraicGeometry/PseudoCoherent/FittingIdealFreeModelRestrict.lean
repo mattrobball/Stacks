@@ -72,49 +72,52 @@ assembled from:
 
 @[expose] public section
 
+namespace Stacks
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 open CategoryTheory CategoryTheory.Limits TopologicalSpace
-open scoped AlgebraicGeometry
+open scoped AlgebraicGeometry _root_.AlgebraicGeometry
 
 universe u
 
 namespace Scheme.Modules
+open scoped _root_.AlgebraicGeometry.Scheme _root_.AlgebraicGeometry.Scheme.Modules
 
 /-- **A trivialization of an `𝒪_X`-module over an open `U` restricts to a trivialization over any
 smaller open.** Restriction to `V` factors through restriction to `U`, and the restriction of a
 free module is free on the same index type. This is the `isFree` field of
 `AlgebraicGeometry.DerivedFreeModel` transported along an inclusion of opens. -/
-theorem nonempty_restrictFunctor_iso_free_of_le {X : Scheme.{u}} {U V : X.Opens} (hVU : V ≤ U)
+theorem nonempty_restrictFunctor_iso_free_of_le {X : AlgebraicGeometry.Scheme.{u}} {U V : X.Opens} (hVU : V ≤ U)
     (M : X.Modules) (I : Type u)
-    (h : Nonempty ((restrictFunctor U.ι).obj M ≅
+    (h : Nonempty ((AlgebraicGeometry.Scheme.Modules.restrictFunctor U.ι).obj M ≅
       SheafOfModules.free (R := (U.toScheme).ringCatSheaf) I)) :
-    Nonempty ((restrictFunctor V.ι).obj M ≅
+    Nonempty ((AlgebraicGeometry.Scheme.Modules.restrictFunctor V.ι).obj M ≅
       SheafOfModules.free (R := (V.toScheme).ringCatSheaf) I) := by
   obtain ⟨e⟩ := h
-  exact ⟨((restrictFunctorCongr (X.homOfLE_ι hVU)).app M).symm ≪≫
-    (restrictFunctorComp (X.homOfLE hVU) U.ι).app M ≪≫
-    (restrictFunctor (X.homOfLE hVU)).mapIso e ≪≫
+  exact ⟨((AlgebraicGeometry.Scheme.Modules.restrictFunctorCongr (X.homOfLE_ι hVU)).app M).symm ≪≫
+    (AlgebraicGeometry.Scheme.Modules.restrictFunctorComp (X.homOfLE hVU) U.ι).app M ≪≫
+    (AlgebraicGeometry.Scheme.Modules.restrictFunctor (X.homOfLE hVU)).mapIso e ≪≫
     (restrictFreeIso (X.homOfLE hVU) I).symm⟩
 
 /-- **Restriction of sheaves of modules along an open immersion preserves homology**: it is
 additive, preserves finite limits (`restrictFunctor_preservesFiniteLimits`) and, being a left
 adjoint, preserves finite colimits, hence is exact. -/
-instance restrictFunctor_preservesHomology {X Y : Scheme.{u}} (f : X ⟶ Y) [IsOpenImmersion f] :
-    (restrictFunctor f).PreservesHomology :=
-  haveI : PreservesFiniteColimits (restrictFunctor f) := inferInstance
-  Functor.preservesHomologyOfExact (restrictFunctor f)
+instance restrictFunctor_preservesHomology {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y) [AlgebraicGeometry.IsOpenImmersion f] :
+    (AlgebraicGeometry.Scheme.Modules.restrictFunctor f).PreservesHomology :=
+  haveI : PreservesFiniteColimits (AlgebraicGeometry.Scheme.Modules.restrictFunctor f) := inferInstance
+  Functor.preservesHomologyOfExact (AlgebraicGeometry.Scheme.Modules.restrictFunctor f)
 
 end Scheme.Modules
 
 namespace DerivedFreeModel
 
-variable {X : Scheme.{u}} {K : CochainComplex X.Modules ℤ} {U : X.Opens}
+variable {X : AlgebraicGeometry.Scheme.{u}} {K : CochainComplex X.Modules ℤ} {U : X.Opens}
 
 /-- The `isFree` field of a finite free model over `U`, read on a smaller open `V ≤ U`: in each
 degree the model is still free of the same rank over `V`. -/
 theorem isFree_of_le (M : DerivedFreeModel K U) {V : X.Opens} (hVU : V ≤ U) (i : ℤ) :
-    Nonempty ((Scheme.Modules.restrictFunctor V.ι).obj (M.model.X i) ≅
+    Nonempty ((AlgebraicGeometry.Scheme.Modules.restrictFunctor V.ι).obj (M.model.X i) ≅
       SheafOfModules.free (R := (V.toScheme).ringCatSheaf) (ULift.{u} (Fin (M.rank i)))) :=
   Scheme.Modules.nonempty_restrictFunctor_iso_free_of_le hVU _ _ (M.isFree i)
 
@@ -123,45 +126,46 @@ end DerivedFreeModel
 /-! ### Transporting an isomorphism over an open to a smaller open -/
 
 namespace Scheme.Modules
+open scoped _root_.AlgebraicGeometry.Scheme _root_.AlgebraicGeometry.Scheme.Modules
 
 /-- The composite of the restriction to `U` and the restriction to `V ≤ U` is the restriction to
 `V`: `Scheme.Modules.restrictFunctorComp` along `AlgebraicGeometry.Scheme.homOfLE`, whose
 composite with `U.ι` is `V.ι` by `AlgebraicGeometry.Scheme.homOfLE_ι`. -/
-noncomputable def restrictFunctorLEIso {X : Scheme.{u}} {U V : X.Opens} (hVU : V ≤ U) :
-    restrictFunctor U.ι ⋙ restrictFunctor (X.homOfLE hVU) ≅ restrictFunctor V.ι :=
-  (restrictFunctorComp (X.homOfLE hVU) U.ι).symm ≪≫ restrictFunctorCongr (X.homOfLE_ι hVU)
+noncomputable def restrictFunctorLEIso {X : AlgebraicGeometry.Scheme.{u}} {U V : X.Opens} (hVU : V ≤ U) :
+    AlgebraicGeometry.Scheme.Modules.restrictFunctor U.ι ⋙ AlgebraicGeometry.Scheme.Modules.restrictFunctor (X.homOfLE hVU) ≅ AlgebraicGeometry.Scheme.Modules.restrictFunctor V.ι :=
+  (AlgebraicGeometry.Scheme.Modules.restrictFunctorComp (X.homOfLE hVU) U.ι).symm ≪≫ AlgebraicGeometry.Scheme.Modules.restrictFunctorCongr (X.homOfLE_ι hVU)
 
 /-- The same on cochain complexes: restricting a complex to `U` and then to `V ≤ U` is restricting
 it to `V`. -/
-noncomputable def restrictComplexLEIso {X : Scheme.{u}} {U V : X.Opens} (hVU : V ≤ U)
+noncomputable def restrictComplexLEIso {X : AlgebraicGeometry.Scheme.{u}} {U V : X.Opens} (hVU : V ≤ U)
     (C : CochainComplex X.Modules ℤ) :
-    ((restrictFunctor (X.homOfLE hVU)).mapHomologicalComplex (ComplexShape.up ℤ)).obj
+    ((AlgebraicGeometry.Scheme.Modules.restrictFunctor (X.homOfLE hVU)).mapHomologicalComplex (ComplexShape.up ℤ)).obj
         (restrictComplex C U) ≅ restrictComplex C V :=
   (NatIso.mapHomologicalComplex (restrictFunctorLEIso hVU) (ComplexShape.up ℤ)).app C
 
 /-- **An isomorphism in `D(𝒪_U)` restricts to one in `D(𝒪_V)` for `V ≤ U`.** Restriction from `U`
 to `V` is exact, so it descends to the derived categories, and the composite of the two
 restrictions is the restriction to `V`. -/
-theorem isoOverOpen_of_le {X : Scheme.{u}} {U V : X.Opens} (hVU : V ≤ U)
+theorem isoOverOpen_of_le {X : AlgebraicGeometry.Scheme.{u}} {U V : X.Opens} (hVU : V ≤ U)
     {C D : CochainComplex X.Modules ℤ} (h : IsoOverOpen U C D) : IsoOverOpen V C D := by
   let := HasDerivedCategory.standard (U.toScheme).Modules
   let := HasDerivedCategory.standard (V.toScheme).Modules
   obtain ⟨e⟩ := h
   have key : ∀ A : CochainComplex X.Modules ℤ,
       DerivedCategory.Q.obj (restrictComplex A V) ≅
-        (restrictFunctor (X.homOfLE hVU)).mapDerivedCategory.obj
+        (AlgebraicGeometry.Scheme.Modules.restrictFunctor (X.homOfLE hVU)).mapDerivedCategory.obj
           (DerivedCategory.Q.obj (restrictComplex A U)) := fun A =>
     DerivedCategory.Q.mapIso (restrictComplexLEIso hVU A).symm ≪≫
-      ((restrictFunctor (X.homOfLE hVU)).mapDerivedCategoryFactors.app
+      ((AlgebraicGeometry.Scheme.Modules.restrictFunctor (X.homOfLE hVU)).mapDerivedCategoryFactors.app
         (restrictComplex A U)).symm
-  exact ⟨key C ≪≫ (restrictFunctor (X.homOfLE hVU)).mapDerivedCategory.mapIso e ≪≫
+  exact ⟨key C ≪≫ (AlgebraicGeometry.Scheme.Modules.restrictFunctor (X.homOfLE hVU)).mapDerivedCategory.mapIso e ≪≫
     (key D).symm⟩
 
 end Scheme.Modules
 
 namespace DerivedFreeModel
 
-variable {X : Scheme.{u}} {K : CochainComplex X.Modules ℤ} {U : X.Opens}
+variable {X : AlgebraicGeometry.Scheme.{u}} {K : CochainComplex X.Modules ℤ} {U : X.Opens}
 
 /-- The `derivedIso` field of a finite free model over `U`, read on a smaller open `V ≤ U`: the
 model still represents `K` over `V`. -/
@@ -172,3 +176,4 @@ theorem derivedIso_of_le (M : DerivedFreeModel K U) {V : X.Opens} (hVU : V ≤ U
 end DerivedFreeModel
 
 end AlgebraicGeometry
+end Stacks

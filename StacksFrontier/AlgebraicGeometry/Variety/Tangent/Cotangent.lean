@@ -52,9 +52,10 @@ the statements below carry no instance preamble; the actions are the ones that
 * [Stacks Project, Tag 0B2B](https://stacks.math.columbia.edu/tag/0B2B)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory TopologicalSpace Opposite
+open _root_.CategoryTheory TopologicalSpace Opposite
 open AlgebraicGeometry.SheafOfModules
 open IsLocalRing
 open Stacks.RelativeDifferentialStalkMap
@@ -63,8 +64,9 @@ open Stacks.SmoothAtJacobian (relativeDifferentialStalk relativeDifferentialStal
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
-variable {X S : Scheme.{u}} (f : X ⟶ S) (x : X)
+variable {X S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S) (x : X)
 
 /-! ### The actions on the residue field and on the stalk of differentials -/
 
@@ -233,11 +235,11 @@ theorem cotangentSpaceEquivDerivation_symm_apply
 /-- The coefficient of `ε` in a local section of `𝒪_X` pulled back along a dual-number arrow.
 The hypothesis `hU` says that the arrow factors through the open set on which the section is
 defined. -/
-noncomputable def pullbackInfinitesimalCoefficient {X S : Scheme.{u}} {f : X ⟶ S} {x : X}
+noncomputable def pullbackInfinitesimalCoefficient {X S : AlgebraicGeometry.Scheme.{u}} {f : X ⟶ S} {x : X}
     (θ : DottedTangentArrow f x) (U : X.Opens) (hU : ⊤ ≤ θ.val ⁻¹ᵁ U)
     (a : X.presheaf.obj (op U)) : X.residueField x :=
   TrivSqZeroExt.snd
-    ((Scheme.ΓSpecIso (CommRingCat.of (DualNumber (X.residueField x)))).hom.hom
+    ((AlgebraicGeometry.Scheme.ΓSpecIso (CommRingCat.of (DualNumber (X.residueField x)))).hom.hom
       ((θ.val.appLE U ⊤ hU).hom a))
 
 /-- The map on local rings determined by a dual-number arrow sends the germ at `x` of a local
@@ -245,7 +247,7 @@ section to the pullback of that section along the arrow. -/
 theorem dottedStalkHom_germ (θ : DottedTangentArrow f x)
     (U : X.Opens) (hx : x ∈ U) (hU : ⊤ ≤ θ.val ⁻¹ᵁ U) (a : X.presheaf.obj (op U)) :
     (dottedStalkHom f x θ).hom ((X.presheaf.germ U x hx).hom a) =
-      (Scheme.ΓSpecIso (CommRingCat.of (DualNumber (X.residueField x)))).hom.hom
+      (AlgebraicGeometry.Scheme.ΓSpecIso (CommRingCat.of (DualNumber (X.residueField x)))).hom.hom
         ((θ.val.appLE U ⊤ hU).hom a) := by
   have hy : θ.val (closedPoint (CommRingCat.of (DualNumber (X.residueField x)))) = x :=
     dotted_closedPoint f x θ
@@ -256,14 +258,14 @@ theorem dottedStalkHom_germ (θ : DottedTangentArrow f x)
       X.presheaf.germ U _ hyU := by
     rw [TopCat.Presheaf.stalkCongr_hom]
     exact X.presheaf.germ_stalkSpecializes hx _
-  have hinc : (eqToHom (Scheme.preimage_eq_top_of_closedPoint_mem θ.val hyU).symm).op =
+  have hinc : (eqToHom (AlgebraicGeometry.Scheme.preimage_eq_top_of_closedPoint_mem θ.val hyU).symm).op =
       (homOfLE hU).op := Subsingleton.elim _ _
   change ((X.presheaf.germ U x hx ≫
     (X.presheaf.stalkCongr (Inseparable.of_eq hy.symm)).hom ≫
-      Scheme.stalkClosedPointTo θ.val).hom a) = _
-  rw [← Category.assoc, hcongr, Scheme.germ_stalkClosedPointTo]
+      AlgebraicGeometry.Scheme.stalkClosedPointTo θ.val).hom a) = _
+  rw [← Category.assoc, hcongr, AlgebraicGeometry.Scheme.germ_stalkClosedPointTo]
   simp only [Iso.trans_hom, Functor.mapIso_hom, Iso.op_hom, eqToIso.hom]
-  rw [Scheme.Hom.appLE, hinc]
+  rw [AlgebraicGeometry.Scheme.Hom.appLE, hinc]
   simp
 
 /-- The tangent derivation attached to a dual-number arrow is the coefficient of `ε` in the
@@ -318,3 +320,4 @@ theorem tangentSpaceEquivCotangentSpace_apply_germ (θ : DottedTangentArrow f x)
 end AlgebraicGeometry
 
 end
+end Stacks

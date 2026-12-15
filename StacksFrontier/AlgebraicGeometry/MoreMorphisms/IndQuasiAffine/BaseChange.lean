@@ -28,6 +28,7 @@ a factor of an ind-quasi-affine composite is ind-quasi-affine.
 * [Stacks Project, Tag 0AP7](https://stacks.math.columbia.edu/tag/0AP7)
 -/
 
+namespace Stacks
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits
@@ -35,22 +36,23 @@ open CategoryTheory CategoryTheory.Limits
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- Ind-quasi-affine morphisms of schemes are stable under arbitrary base change. -/
 @[stacks 0AP7]
 instance isIndQuasiAffineHom_isStableUnderBaseChange :
     MorphismProperty.IsStableUnderBaseChange
-      (@IsIndQuasiAffineHom : MorphismProperty Scheme.{u}) := by
-  have hri : (AffineTargetMorphismProperty.of
-      (@IsIndQuasiAffineHom : MorphismProperty Scheme.{u})).toProperty.RespectsIso :=
-    AffineTargetMorphismProperty.respectsIso_of _
-  have := HasAffineProperty.of_isZariskiLocalAtTarget
-    (@IsIndQuasiAffineHom : MorphismProperty Scheme.{u})
-  refine HasAffineProperty.isStableUnderBaseChange
-    (AffineTargetMorphismProperty.IsStableUnderBaseChange.mk _ ?_)
+      (@IsIndQuasiAffineHom : MorphismProperty AlgebraicGeometry.Scheme.{u}) := by
+  have hri : (AlgebraicGeometry.AffineTargetMorphismProperty.of
+      (@IsIndQuasiAffineHom : MorphismProperty AlgebraicGeometry.Scheme.{u})).toProperty.RespectsIso :=
+    AlgebraicGeometry.AffineTargetMorphismProperty.respectsIso_of _
+  have := AlgebraicGeometry.HasAffineProperty.of_isZariskiLocalAtTarget
+    (@IsIndQuasiAffineHom : MorphismProperty AlgebraicGeometry.Scheme.{u})
+  refine AlgebraicGeometry.HasAffineProperty.isStableUnderBaseChange
+    (AlgebraicGeometry.AffineTargetMorphismProperty.IsStableUnderBaseChange.mk _ ?_)
   intro X Y S _ _ f g hg
   have hgP : IsIndQuasiAffineHom g := hg
-  have : IsAffineHom (pullback.snd f g) :=
+  have : AlgebraicGeometry.IsAffineHom (pullback.snd f g) :=
     MorphismProperty.IsStableUnderBaseChange.of_isPullback (IsPullback.of_hasPullback f g)
       inferInstance
   have : IsQuasiAffineHom (pullback.snd f g) := isQuasiAffineHom_of_isAffineHom _
@@ -62,3 +64,4 @@ instance isIndQuasiAffineHom_isStableUnderBaseChange :
 end AlgebraicGeometry
 
 end
+end Stacks

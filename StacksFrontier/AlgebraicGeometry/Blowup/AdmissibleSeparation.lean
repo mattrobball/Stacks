@@ -333,8 +333,8 @@ affine opens has a finite type quasi-coherent subsheaf of ideals with the same p
 private theorem exists_isFiniteType_forall_ideal_eq_top [CompactSpace X] [QuasiSeparatedSpace X]
     (K : X.IdealSheafData) {s : Set X.affineOpens} (hs : s.Finite) :
     (∀ W ∈ s, K.ideal W = ⊤) →
-      ∃ J : X.IdealSheafData, J ≤ K ∧ J.IsFiniteType ∧ ∀ W ∈ s, J.ideal W = ⊤ := by
-  have hbot : (⊥ : X.IdealSheafData).IsFiniteType := fun _ => Submodule.fg_bot
+      ∃ J : X.IdealSheafData, J ≤ K ∧ (AlgebraicGeometry.Scheme.IdealSheafData.IsFiniteType J) ∧ ∀ W ∈ s, J.ideal W = ⊤ := by
+  have hbot : (AlgebraicGeometry.Scheme.IdealSheafData.IsFiniteType (⊥ : X.IdealSheafData)) := fun _ => Submodule.fg_bot
   induction s, hs using Set.Finite.induction_on with
   | empty => exact fun _ => ⟨⊥, bot_le, hbot, by simp⟩
   | @insert W s hW hs ih =>
@@ -390,7 +390,7 @@ theorem exists_admissibleBlowup_disjoint_open_cover
   refine ⟨blowUp (I ⊔ J), blowUpToBase (I ⊔ J), chartsFromIdeal I (I ⊔ J) le_sup_left,
     chartsFromIdeal J (I ⊔ J) le_sup_right,
     isAdmissibleBlowup_blowUpToBase
-      ((finitePresentation_subschemeι_iff_isFiniteType _).mpr (hIft.sup hJft))
+      ((AlgebraicGeometry.finitePresentation_subschemeι_iff_isFiniteType _).mpr (hIft.sup hJft))
       (by rw [hsuppK]; exact disjoint_compl_right),
     disjoint_chartsFromIdeal I J (I ⊔ J) le_sup_left le_sup_right hIJnil,
     chartsFromIdeal_sup I J, ?_, ?_⟩
@@ -477,15 +477,15 @@ source's two-piece statement is the case of a two-element index type"]
 theorem exists_admissibleBlowup_pairwise_disjoint_open_cover
     (X : Scheme.{u}) [CompactSpace X] [QuasiSeparatedSpace X]
     {ι : Type*} [Finite ι] (U : ι → X.Opens) (hU : ∀ i, IsCompact (U i : Set X))
-    (hUd : Pairwise fun i j => Disjoint (U i) (U j)) :
+    (hUd : _root_.Pairwise fun i j => Disjoint (U i) (U j)) :
     ∃ (X' : Scheme.{u}) (b : X' ⟶ X) (V : ι → X'.Opens),
       IsAdmissibleBlowup (⨆ i, U i) b ∧
-        (Pairwise fun i j => Disjoint (V i) (V j)) ∧ ⨆ i, V i = ⊤ ∧
+        (_root_.Pairwise fun i j => Disjoint (V i) (V j)) ∧ ⨆ i, V i = ⊤ ∧
           ∀ i, b ⁻¹ᵁ U i ≤ V i := by
   classical
   choose I hIft hIsupp using fun i =>
     AlgebraicGeometry.exists_isFiniteType_support_eq_compl X (U i) (hU i)
-  have hKft : (⨆ i, I i).IsFiniteType := by
+  have hKft : (AlgebraicGeometry.Scheme.IdealSheafData.IsFiniteType (⨆ i, I i)) := by
     intro W
     rw [ideal_iSup_apply]
     exact Submodule.fg_iSup _ fun i => hIft i W
@@ -497,7 +497,7 @@ theorem exists_admissibleBlowup_pairwise_disjoint_open_cover
   refine ⟨blowUp (⨆ i, I i), blowUpToBase (⨆ i, I i),
     fun i => chartsFromIdeal (I i) (⨆ j, I j) (le_iSup I i),
     isAdmissibleBlowup_blowUpToBase
-      ((finitePresentation_subschemeι_iff_isFiniteType _).mpr hKft)
+      ((AlgebraicGeometry.finitePresentation_subschemeι_iff_isFiniteType _).mpr hKft)
       (by rw [hsuppK]; exact disjoint_compl_right),
     fun i j hij => disjoint_chartsFromIdeal (I i) (I j) (⨆ k, I k) (le_iSup I i) (le_iSup I j)
       (hnil i j hij),

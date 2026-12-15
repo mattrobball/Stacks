@@ -125,7 +125,7 @@ theorem bijective_transportTensorIso_inv_comp_map (P : CY ⥤ CX) (F : DY ⥤ DX
     intro A B B' g
     have h := μ.hom.naturality ((𝟙 A, g) : ((A, B) : CY × CY) ⟶ (A, B'))
     simpa [m, Functor.uncurry_obj_map] using h
-  have hP := tensorHomBijective_map_of_associative P m hl hr ha ν (eY.functor.obj K) K'
+  have hP := CategoryTheory.MonoidalCategory.tensorHomBijective_map_of_associative P m hl hr ha ν (eY.functor.obj K) K'
     (tensorHomBijective_transport eY ev hev) (eX.functor.obj T)
   let c₁ : eX.functor.obj (((transportTensor eX (curriedTensor CX)).obj T).obj (F.obj K)) ≅
       eX.functor.obj T ⊗ P.obj (eY.functor.obj K) :=

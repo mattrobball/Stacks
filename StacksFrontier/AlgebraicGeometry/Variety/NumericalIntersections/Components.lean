@@ -73,13 +73,15 @@ dimension, and a Noetherian space has finitely many irreducible components.
 * [Stacks Project, Tag 01J3](https://stacks.math.columbia.edu/tag/01J3)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory TopologicalSpace
+open _root_.CategoryTheory _root_.TopologicalSpace
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] twistedSheaf_isCoherent isCoherent_pushforward_of_isClosedImmersion
   Stacks.AlgebraicGeometry.CoherenceCriteria.structureSheaf_isCoherent
@@ -88,21 +90,21 @@ attribute [local instance] twistedSheaf_isCoherent isCoherent_pushforward_of_isC
 
 /-- The support of `i_*𝒪_Z`, for `i : Z ⟶ X` a closed subscheme of dimension `d`, has dimension
 `d`. -/
-private theorem topologicalKrullDim_supp_pushforward_unitModule {X Z : Scheme.{u}} (i : Z ⟶ X)
-    [IsClosedImmersion i] {d : ℕ} (hd : topologicalKrullDim Z = (d : WithBot ℕ∞)) :
-    topologicalKrullDim (_root_.SheafOfModules.supp
-      ((Scheme.Modules.pushforward i).obj (Stacks.Ample.unitModule Z))) = (d : WithBot ℕ∞) := by
+private theorem topologicalKrullDim_supp_pushforward_unitModule {X Z : AlgebraicGeometry.Scheme.{u}} (i : Z ⟶ X)
+    [AlgebraicGeometry.IsClosedImmersion i] {d : ℕ} (hd : topologicalKrullDim Z = (d : WithBot ℕ∞)) :
+    topologicalKrullDim (SheafOfModules.supp
+      ((AlgebraicGeometry.Scheme.Modules.pushforward i).obj (Stacks.Ample.unitModule Z))) = (d : WithBot ℕ∞) := by
   rw [Stacks.Chow.supp_pushforwardStructureSheaf i, topologicalKrullDim_range_eq i]
   exact hd
 
 /-- A `d`-dimensional integral component of the support of `i_*𝒪_Z`, for `i : Z ⟶ X` a closed
 subscheme of dimension `d`, has dimension at most `d`, so its intersection number against `d`
 invertible modules is defined. -/
-public theorem topologicalKrullDim_subscheme_le_of_topDimIntegralSubscheme {X Z : Scheme.{u}}
-    (i : Z ⟶ X) [IsClosedImmersion i] {d : ℕ}
+public theorem topologicalKrullDim_subscheme_le_of_topDimIntegralSubscheme {X Z : AlgebraicGeometry.Scheme.{u}}
+    (i : Z ⟶ X) [AlgebraicGeometry.IsClosedImmersion i] {d : ℕ}
     (hd : topologicalKrullDim Z = (d : WithBot ℕ∞))
     (W : TopDimIntegralSubscheme
-      ((Scheme.Modules.pushforward i).obj (Stacks.Ample.unitModule Z))) :
+      ((AlgebraicGeometry.Scheme.Modules.pushforward i).obj (Stacks.Ample.unitModule Z))) :
     topologicalKrullDim W.val.subscheme ≤ (d : WithBot ℕ∞) := by
   exact le_of_eq (W.property.2.2.trans (topologicalKrullDim_supp_pushforward_unitModule i hd))
 
@@ -116,32 +118,32 @@ the weighted sum of those of its components:
 @[stacks 0BES "the intersection number is the length-weighted sum of the intersection numbers
 of the top-dimensional irreducible components"]
 public theorem intersectionNumber_eq_sum_topDimComponents (k : Type u) [Field k]
-    {X Z : Scheme.{u}} (f : X ⟶ Spec (.of k)) [IsProper f] (i : Z ⟶ X) [IsClosedImmersion i]
+    {X Z : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ AlgebraicGeometry.Spec (.of k)) [AlgebraicGeometry.IsProper f] (i : Z ⟶ X) [AlgebraicGeometry.IsClosedImmersion i]
     (d : ℕ) (hd : topologicalKrullDim Z = (d : WithBot ℕ∞)) (L : Fin d → X.Modules)
     [∀ j, SheafOfModules.IsInvertible X.presheaf X.ringCatSheaf.property (L j)] :
     intersectionNumber k f i d hd.le L =
       ∑ᶠ W : TopDimIntegralSubscheme
-          ((Scheme.Modules.pushforward i).obj (Stacks.Ample.unitModule Z)),
+          ((AlgebraicGeometry.Scheme.Modules.pushforward i).obj (Stacks.Ample.unitModule Z)),
         Stacks.Chow.sheafMultiplicity
-            ((Scheme.Modules.pushforward i).obj (Stacks.Ample.unitModule Z)) W.genericPt *
+            ((AlgebraicGeometry.Scheme.Modules.pushforward i).obj (Stacks.Ample.unitModule Z)) W.genericPt *
           intersectionNumber k f W.val.subschemeι d
             (topologicalKrullDim_subscheme_le_of_topDimIntegralSubscheme i hd W) L := by
   classical
-  have hln : IsLocallyNoetherian X := LocallyOfFiniteType.isLocallyNoetherian f
-  have hcpt : CompactSpace X := QuasiCompact.compactSpace_of_compactSpace f
-  have hnoe : IsNoetherian X := ⟨⟩
-  have hZcoh : (Stacks.Ample.unitModule Z).IsCoherent :=
+  have hln : AlgebraicGeometry.IsLocallyNoetherian X := AlgebraicGeometry.LocallyOfFiniteType.isLocallyNoetherian f
+  have hcpt : CompactSpace X := AlgebraicGeometry.QuasiCompact.compactSpace_of_compactSpace f
+  have hnoe : AlgebraicGeometry.IsNoetherian X := ⟨⟩
+  have hZcoh : (Root.SheafOfModules.IsCoherent (Stacks.Ample.unitModule Z)) :=
     Stacks.AlgebraicGeometry.CurveEulerBridge.isCoherent_unit k (i ≫ f)
-  have hFcoh : ((Scheme.Modules.pushforward i).obj (Stacks.Ample.unitModule Z)).IsCoherent :=
+  have hFcoh : (Root.SheafOfModules.IsCoherent ((AlgebraicGeometry.Scheme.Modules.pushforward i).obj (Stacks.Ample.unitModule Z))) :=
     isCoherent_pushforward_of_isClosedImmersion i (Stacks.Ample.unitModule Z)
   have hfinite : Finite (TopDimIntegralSubscheme
-      ((Scheme.Modules.pushforward i).obj (Stacks.Ample.unitModule Z))) :=
+      ((AlgebraicGeometry.Scheme.Modules.pushforward i).obj (Stacks.Ample.unitModule Z))) :=
     finite_topDimIntegralSubscheme k f _
   have hft : Fintype (TopDimIntegralSubscheme
-      ((Scheme.Modules.pushforward i).obj (Stacks.Ample.unitModule Z))) := Fintype.ofFinite _
+      ((AlgebraicGeometry.Scheme.Modules.pushforward i).obj (Stacks.Ample.unitModule Z))) := Fintype.ofFinite _
   obtain ⟨P, hPdeg, hPeval⟩ :=
     exists_eulerPolynomial_sub_topDimComponents_totalDegree_lt k f L
-      ((Scheme.Modules.pushforward i).obj (Stacks.Ample.unitModule Z))
+      ((AlgebraicGeometry.Scheme.Modules.pushforward i).obj (Stacks.Ample.unitModule Z))
   rw [topologicalKrullDim_supp_pushforward_unitModule i hd] at hPdeg
   -- The coefficient of the degree-`d` monomial `n_1 ⋯ n_d` in `P` vanishes.
   have hdegle : P.totalDegree ≤ d := by
@@ -162,12 +164,12 @@ public theorem intersectionNumber_eq_sum_topDimComponents (k : Type u) [Field k]
       MvPolynomial.eval (fun j => if j ∈ T then (1 : ℚ) else 0) P =
         ((@eulerCharacteristic k _ Z (i ≫ f) inferInstance
             (twistedSheaf (Stacks.Ample.unitModule Z)
-              (fun j => (Scheme.Modules.pullback i).obj (L j))
+              (fun j => (AlgebraicGeometry.Scheme.Modules.pullback i).obj (L j))
               (fun j => if j ∈ T then 1 else 0)) inferInstance : ℤ) : ℚ) -
           ∑ W : TopDimIntegralSubscheme
-              ((Scheme.Modules.pushforward i).obj (Stacks.Ample.unitModule Z)),
+              ((AlgebraicGeometry.Scheme.Modules.pushforward i).obj (Stacks.Ample.unitModule Z)),
             (Stacks.Chow.sheafMultiplicity
-                ((Scheme.Modules.pushforward i).obj
+                ((AlgebraicGeometry.Scheme.Modules.pushforward i).obj
                   (Stacks.Ample.unitModule Z)) W.genericPt : ℚ) *
               (componentTwistEulerCharacteristic k f L W
                 (fun j => if j ∈ T then 1 else 0) : ℚ) := by
@@ -185,12 +187,12 @@ public theorem intersectionNumber_eq_sum_topDimComponents (k : Type u) [Field k]
   have hzero : ∑ T : Finset (Fin d), (-1 : ℚ) ^ (d - T.card) *
       (((@eulerCharacteristic k _ Z (i ≫ f) inferInstance
             (twistedSheaf (Stacks.Ample.unitModule Z)
-              (fun j => (Scheme.Modules.pullback i).obj (L j))
+              (fun j => (AlgebraicGeometry.Scheme.Modules.pullback i).obj (L j))
               (fun j => if j ∈ T then 1 else 0)) inferInstance : ℤ) : ℚ) -
         ∑ W : TopDimIntegralSubscheme
-            ((Scheme.Modules.pushforward i).obj (Stacks.Ample.unitModule Z)),
+            ((AlgebraicGeometry.Scheme.Modules.pushforward i).obj (Stacks.Ample.unitModule Z)),
           (Stacks.Chow.sheafMultiplicity
-              ((Scheme.Modules.pushforward i).obj
+              ((AlgebraicGeometry.Scheme.Modules.pushforward i).obj
                 (Stacks.Ample.unitModule Z)) W.genericPt : ℚ) *
             (componentTwistEulerCharacteristic k f L W
               (fun j => if j ∈ T then 1 else 0) : ℚ)) = 0 := by
@@ -200,7 +202,7 @@ public theorem intersectionNumber_eq_sum_topDimComponents (k : Type u) [Field k]
   rw [Finset.sum_sub_distrib, sub_eq_zero] at hzero
   -- Compare the two sides of the tag, after casting to `ℚ`.
   have hcomp : ∀ W : TopDimIntegralSubscheme
-      ((Scheme.Modules.pushforward i).obj (Stacks.Ample.unitModule Z)),
+      ((AlgebraicGeometry.Scheme.Modules.pushforward i).obj (Stacks.Ample.unitModule Z)),
       ((intersectionNumber k f W.val.subschemeι d
           (topologicalKrullDim_subscheme_le_of_topDimIntegralSubscheme i hd W) L : ℤ) : ℚ) =
         ∑ T : Finset (Fin d), (-1 : ℚ) ^ (d - T.card) *
@@ -212,9 +214,9 @@ public theorem intersectionNumber_eq_sum_topDimComponents (k : Type u) [Field k]
     exact Finset.sum_congr rfl fun T _ => rfl
   have hgoal : ((intersectionNumber k f i d hd.le L : ℤ) : ℚ) =
       ((∑ᶠ W : TopDimIntegralSubscheme
-          ((Scheme.Modules.pushforward i).obj (Stacks.Ample.unitModule Z)),
+          ((AlgebraicGeometry.Scheme.Modules.pushforward i).obj (Stacks.Ample.unitModule Z)),
         Stacks.Chow.sheafMultiplicity
-            ((Scheme.Modules.pushforward i).obj (Stacks.Ample.unitModule Z)) W.genericPt *
+            ((AlgebraicGeometry.Scheme.Modules.pushforward i).obj (Stacks.Ample.unitModule Z)) W.genericPt *
           intersectionNumber k f W.val.subschemeι d
             (topologicalKrullDim_subscheme_le_of_topDimIntegralSubscheme i hd W) L : ℤ) : ℚ) := by
     rw [finsum_eq_sum_of_fintype, intersectionNumber_eq_sum_eulerCharacteristic]
@@ -228,3 +230,4 @@ public theorem intersectionNumber_eq_sum_topDimComponents (k : Type u) [Field k]
 end AlgebraicGeometry
 
 end
+end Stacks

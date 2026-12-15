@@ -66,17 +66,19 @@ square of the site, which is again cartesian because that functor preserves fibr
 * [Stacks Project, Tag 05WB](https://stacks.math.columbia.edu/tag/05WB)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u w
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
-variable (𝒳 𝒴 : StackInGroupoids.{w} (BigFppfOver B S hS)
+variable (𝒳 𝒴 : CategoryTheory.StackInGroupoids.{w} (BigFppfOver B S hS)
     (BigFppfOver.topology B S hS))
   (F : 𝒳.toBasedCategory ⥤ᵇ 𝒴.toBasedCategory) (d : ℕ)
 
@@ -203,8 +205,8 @@ namespace FiniteHilbert
 the *cover* of a quintuple and the cover component of a morphism. Unlike
 `AlgebraicGeometry.Stack.finiteHilbertProjection` this is not a functor *over* the site; it is
 used to read the cover component off an isomorphism and off a commuting diagram. -/
-def sourceFunctor {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S} {d : ℕ}
-    {𝒳 𝒴 : StackInGroupoids.{w} (BigFppfOver B S hS) (BigFppfOver.topology B S hS)}
+def sourceFunctor {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S} {d : ℕ}
+    {𝒳 𝒴 : CategoryTheory.StackInGroupoids.{w} (BigFppfOver B S hS) (BigFppfOver.topology B S hS)}
     {F : 𝒳.toBasedCategory ⥤ᵇ 𝒴.toBasedCategory} :
     Object B S hS 𝒳 𝒴 F d ⥤ BigFppfOver B S hS where
   obj P := P.Z
@@ -267,8 +269,8 @@ over a base morphism is assembled componentwise, its cover component from the un
 of a cartesian square and its two stack components from the universal property of a strongly
 cartesian morphism. -/
 theorem isFiberedInGroupoids_finiteHilbertProjection :
-    (finiteHilbertProjection (B := B) (S := S) (hS := hS)
-      (𝒳 := 𝒳) (𝒴 := 𝒴) (F := F) (d := d)).IsFiberedInGroupoids := by
+    (CategoryTheory.Functor.IsFiberedInGroupoids (finiteHilbertProjection (B := B) (S := S) (hS := hS)
+      (𝒳 := 𝒳) (𝒴 := 𝒴) (F := F) (d := d))) := by
   refine ⟨FiniteHilbert.exists_lift, ?_⟩
   intro P Q R φ ψ f hf
   change R.U ⟶ Q.U at f
@@ -317,6 +319,7 @@ theorem isFiberedInGroupoids_finiteHilbertProjection :
 end AlgebraicGeometry.Stack
 
 namespace CategoryTheory.Functor.Restriction
+open scoped _root_.CategoryTheory.Functor
 
 /-- **The base component of the canonical comparison of two restrictions is the first of the two
 morphisms.** Stated for an arbitrary functor, since `CategoryTheory.Functor.Restriction` records
@@ -340,3 +343,4 @@ theorem compTo_map {𝒞 : Type*} [Category 𝒞] {𝒮 : Type*} [Category 𝒮]
 end CategoryTheory.Functor.Restriction
 
 end
+end Stacks

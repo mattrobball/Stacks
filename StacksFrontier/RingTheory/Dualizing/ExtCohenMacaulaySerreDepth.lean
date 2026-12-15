@@ -15,13 +15,15 @@ Declarations built on `StacksFrontier.RingTheory.Dualizing.ExtCohenMacaulaySerre
 * `min_two_supportDim_le_moduleDepth_ext_of_le_depth`
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory Abelian
+open _root_.CategoryTheory Abelian
 
 universe u
 
 namespace CategoryTheory.Abelian.Ext
+open scoped _root_.CategoryTheory.Abelian.Ext
 
 variable {S : Type u} [CommRing S]
 
@@ -105,7 +107,7 @@ theorem min_two_supportDim_le_moduleDepth_ext_of_le_depth [IsNoetherianRing S] [
     · have h1 : (1 : S) ∈ Module.annihilator S N := hN (hI ▸ Submodule.mem_top)
       exact absurd hnt (not_nontrivial_iff_subsingleton.mpr
         (subsingleton_of_forall_one_smul_eq_zero (S := S)
-          (Ext.smul_eq_zero_of_mem_annihilator h1)))
+          (CategoryTheory.Abelian.Ext.smul_eq_zero_of_mem_annihilator h1)))
     rcases subsingleton_or_nontrivial M with hsub | hntM
     · refine absurd hnt (not_nontrivial_iff_subsingleton.mpr
         (subsingleton_of_forall_one_smul_eq_zero (S := S) fun e => ?_))
@@ -159,3 +161,4 @@ theorem min_two_supportDim_le_moduleDepth_ext_of_le_depth [IsNoetherianRing S] [
 end Dualizing
 
 end
+end Stacks

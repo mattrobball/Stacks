@@ -123,9 +123,9 @@ factor of conclusion (b) puts them in. -/
 def cohomologyPullbackIsoTensorCohomologyRight (hsq : IsPullback h' f'' f' h) [IsAffineHom h]
     (F' : X'.Modules) (hF' : F'.IsQuasicoherent) (n : ℕ) :
     (ModuleCat.restrictScalars h'.appTop.hom).obj
-        (((moduleGlobalSections X'').rightDerived n).obj
+        (((Cohomology.AffineBase.moduleGlobalSections X'').rightDerived n).obj
           ((Scheme.Modules.pullback h').obj F')) ≅
-      ((moduleGlobalSections X').rightDerived n).obj
+      ((Cohomology.AffineBase.moduleGlobalSections X').rightDerived n).obj
         ((Functor.uncurry.obj (Stacks.SheafOfModules.Tensor.sheafTensor
             ⟨X'.toRingedSpace.presheaf, X'.toRingedSpace.IsSheaf⟩)).obj
           (F', (Scheme.Modules.pullback f').obj
@@ -133,7 +133,7 @@ def cohomologyPullbackIsoTensorCohomologyRight (hsq : IsPullback h' f'' f' h) [I
   haveI : IsAffineHom h' :=
     MorphismProperty.IsStableUnderBaseChange.of_isPullback hsq.flip inferInstance
   cohomologyPullbackIsoPushforward h' F' hF' n ≪≫
-    ((moduleGlobalSections X').rightDerived n).mapIso
+    ((Cohomology.AffineBase.moduleGlobalSections X').rightDerived n).mapIso
       (pushforwardPullbackTensorIsoRight f' h' f'' h hsq F' hF').symm
 
 end Stacks.AlgebraicGeometry.TopDegreeBaseChange

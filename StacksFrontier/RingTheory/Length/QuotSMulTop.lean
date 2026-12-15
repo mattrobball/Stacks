@@ -377,7 +377,7 @@ be a finitely generated `R`-module. -/
 @[stacks 00PF "For an arbitrary finite-dimensional vector space `V` over the fraction field in
 place of `K^{⊕ r}`, and with `dim R = 1` weakened to `Ring.KrullDimLE 1 R`. See the module
 docstring."]
-public theorem isFiniteLength_quotSMulTop_of_finiteDimensional
+public theorem _root_.Stacks.isFiniteLength_quotSMulTop_of_finiteDimensional
     {R : Type*} [CommRing R] [IsDomain R] [IsNoetherianRing R] [Ring.KrullDimLE 1 R]
     (K : Type*) [Field K] [Algebra R K] [IsFractionRing R K]
     {V : Type*} [AddCommGroup V] [Module K V] [FiniteDimensional K V]

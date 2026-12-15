@@ -103,7 +103,7 @@ theorem toQuotientPresheaf_apply_eq_iff_related {S : Scheme.{u}} {C : Type v}
           ((toQuotientPresheaf F j).app (op T) x))) = _
     rw [h₁, h₂]
     exact h₃
-  have he : Equivalence (j.Rel (T := F.obj T)) := hj (F.obj T)
+  have he : _root_.Equivalence (j.Rel (T := F.obj T)) := hj (F.obj T)
   constructor
   · intro hab
     have hquot : Function.Coequalizer.mk s t a = Function.Coequalizer.mk s t b := by

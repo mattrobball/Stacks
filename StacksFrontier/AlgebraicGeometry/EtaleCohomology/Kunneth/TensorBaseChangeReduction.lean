@@ -145,7 +145,7 @@ theorem isIso_tensorBaseChangeMap_of_isIso_singleFunctor_right (A : DerivedModul
       exact isGE_pushforward_tensor_pullback_obj Λ h e A k hA L m hL)
     hsingle F b hF
 
-open HomologicalComplex ComplexShape in
+open _root_.HomologicalComplex _root_.ComplexShape in
 /-- **The reduction in the variable `E`, along stupid truncations.** Let `K` be a K-flat complex of
 flat sheaves of `Λ̲`-modules on `X_étale` vanishing below `a`, and `F ∈ D^{≥b}`. If the canonical
 map of Tag 0F1J at `(p⁻¹(-), F)` is invertible at every term of `K` placed in any single degree, it

@@ -40,9 +40,11 @@ torsion.
 * [Stacks Project, Tag 0B3T](https://stacks.math.columbia.edu/tag/0B3T)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
 namespace exteriorPower
+open scoped _root_.exteriorPower
 
 variable {A : Type*} [CommRing A] [IsDomain A] {M M' : Type*} [AddCommGroup M] [Module A M]
   [AddCommGroup M'] [Module A M'] {r : ℕ}
@@ -155,3 +157,4 @@ public theorem bijective_dualMap_dualMap_map_of_surjective_of_ker_le_torsion (r 
 end exteriorPower
 
 end
+end Stacks

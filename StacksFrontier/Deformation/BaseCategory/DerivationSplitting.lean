@@ -50,6 +50,7 @@ the choice because multiplication by `t` only sees residues: `x - y ∈ m_A` imp
 * [Stacks Project, Tag 06T8](https://stacks.math.columbia.edu/tag/06T8)
 -/
 
+namespace Stacks
 @[expose] public section
 
 open CategoryTheory IsLocalRing
@@ -323,13 +324,13 @@ public theorem exists_derivationSplitting {Λ : Type u} {k : Type w} [CommRing �
     refine ⟨(a' : A) + sec q hq c * t, ⟨?_, ?_⟩, ?_⟩
     · have h3 : ρ (sec q hq c * t) = 0 := by
         refine Subtype.ext ?_
-        change retraction hA q hq D hD ht (sec q hq c * t) = 0
+        change DerivationSplitting.retraction hA q hq D hD ht (sec q hq c * t) = 0
         rw [retraction_apply, hDprod, sub_self]
       change ρ ((a' : A) + sec q hq c * t) = a'
       rw [map_add, hρS, h3, add_zero]
     · rw [map_add, hDprod, a'.property, zero_add]
     · intro b hb
-      have hb1 : retraction hA q hq D hD ht b = ((a' : S) : A) :=
+      have hb1 : DerivationSplitting.retraction hA q hq D hD ht b = ((a' : S) : A) :=
         congrArg (fun z : S => (z : A)) hb.1
       rw [retraction_apply, hb.2] at hb1
       rw [← hb1]
@@ -343,7 +344,7 @@ public theorem exists_derivationSplitting {Λ : Type u} {k : Type w} [CommRing �
         ArtinianLocalAlgCat.id_hom, AlgHom.id_apply] using h
     have ht0 : ρ t = 0 := by
       refine Subtype.ext ?_
-      change retraction hA q hq D hD ht t = 0
+      change DerivationSplitting.retraction hA q hq D hD ht t = 0
       exact retraction_eq_zero hA q hq D hD ht hDt
     have ha'0 : a' = 0 := by
       have h := hψσ a'
@@ -358,3 +359,4 @@ public theorem exists_derivationSplitting {Λ : Type u} {k : Type w} [CommRing �
 end Deformation
 
 end
+end Stacks

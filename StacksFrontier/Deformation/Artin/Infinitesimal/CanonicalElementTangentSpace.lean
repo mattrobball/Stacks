@@ -109,7 +109,8 @@ deformation functor of the scheme `U` and no induced `1`-morphism.
 
 @[expose] public noncomputable section
 
-open AlgebraicGeometry CategoryTheory
+namespace Stacks
+open _root_.AlgebraicGeometry _root_.CategoryTheory
 
 universe u v w
 
@@ -133,9 +134,9 @@ local instance residueCentralScalar {A k : Type u} [CommRing A] [Field k] [Algeb
 section CoeffModule
 
 variable {A : Type u} [CommRing A] {R : Type u} [CommRing R] [Algebra A R]
-  {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+  {B : AlgebraicGeometry.BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
   {toS : Spec (.of A) ⟶ S} {hA : B.Contains (Spec (.of A))}
-  {X : Type v} [Category.{w} X] {p : X ⥤ BigFppfOver B S hS} {x : X}
+  {X : Type v} [Category.{w} X] {p : X ⥤ AlgebraicGeometry.BigFppfOver B S hS} {x : X}
   {hx : p.obj x = algebraOver A B S hS toS hA}
 
 /-- Multiplication by a scalar of an `A`-algebra `R`, as an endomorphism of `R` in the module
@@ -218,10 +219,10 @@ public theorem map_coeffMulLeft_algebraMap (T : TangentFunctorData A B S hS toS 
 /-- At the base ring's own coefficient module the structure of
 `Deformation.Artin.tangentCoeffModule` is the ambient one: multiplication by `r` on `R` is
 `r • 𝟙`, and the tangent functor is `R`-linear. -/
-public theorem map_coeffMulLeft_self {R : Type u} [CommRing R] {B : BigFppfSite.{u}}
+public theorem map_coeffMulLeft_self {R : Type u} [CommRing R] {B : AlgebraicGeometry.BigFppfSite.{u}}
     {S : Scheme.{u}} {hS : B.Contains S} {toS : Spec (.of R) ⟶ S}
     {hA : B.Contains (Spec (.of R))} {X : Type v} [Category.{w} X]
-    {p : X ⥤ BigFppfOver B S hS} {x : X} {hx : p.obj x = algebraOver R B S hS toS hA}
+    {p : X ⥤ AlgebraicGeometry.BigFppfOver B S hS} {x : X} {hx : p.obj x = algebraOver R B S hS toS hA}
     (T : TangentFunctorData R B S hS toS hA p x hx)
     (hR : IsSiteModule R B (ModuleCat.of R R)) (r : R)
     (z : (T.functor.obj (⟨ModuleCat.of R R, hR⟩ : SiteModule R B) :
@@ -235,7 +236,7 @@ end CoeffModule
 
 section ResidueSquare
 
-open CategoryTheory.Limits
+open _root_.CategoryTheory.Limits
 
 variable (A k : Type u) [CommRing A] [Field k] [Algebra A k]
 
@@ -264,11 +265,11 @@ end ResidueSquare
 section ResidueTangent
 
 variable (A k : Type u) [CommRing A] [Field k] [Algebra A k]
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : AlgebraicGeometry.BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
   (toS : Spec (.of A) ⟶ S) (hA : B.Contains (Spec (.of A)))
-variable {X : Type v} [Category.{w} X] (p : X ⥤ BigFppfOver B S hS) (x : X)
+variable {X : Type v} [Category.{w} X] (p : X ⥤ AlgebraicGeometry.BigFppfOver B S hS) (x : X)
   (hx : p.obj x = algebraOver A B S hS toS hA)
-  (hp : p.IsFiberedInGroupoids) (hRS : SatisfiesRSStar B S hS p hp)
+  (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p)) (hRS : SatisfiesRSStar B S hS p hp)
   (hk : B.Contains (Spec (squareZeroRing A (ModuleCat.of A k))))
   (hAk : B.Contains (Spec (.of k)))
   (hkk : B.Contains (Spec (squareZeroRing k (ModuleCat.of k k))))
@@ -432,11 +433,11 @@ public def residueTangentEquiv :
     ((tangentFunctor A B S hS toS hA p x hx hp hRS).functor.obj
         (⟨ModuleCat.of A k, hk⟩ : SiteModule A B) : Type max (u + 1) v w) ≃ₗ[k]
       ((tangentFunctor k B S hS (Spec.map (CommRingCat.ofHom (algebraMap A k)) ≫ toS) hAk p
-          (((Functor.chosenPullbacks p).pullbackFunctor
+          (((CategoryTheory.Functor.chosenPullbacks p).pullbackFunctor
             (algebraOverMapOfRingHom (algebraMap A k) B S hS toS
               (Spec.map (CommRingCat.ofHom (algebraMap A k)) ≫ toS) hA hAk rfl)).obj
                 ⟨x, hx⟩).val
-          (((Functor.chosenPullbacks p).pullbackFunctor
+          (((CategoryTheory.Functor.chosenPullbacks p).pullbackFunctor
             (algebraOverMapOfRingHom (algebraMap A k) B S hS toS
               (Spec.map (CommRingCat.ofHom (algebraMap A k)) ≫ toS) hA hAk rfl)).obj
                 ⟨x, hx⟩).property
@@ -465,11 +466,11 @@ public theorem liftEquiv_residueTangentEquiv
         (⟨ModuleCat.of A k, hk⟩ : SiteModule A B) : Type max (u + 1) v w)) :
     letI : p.IsFibered := hp.isFibered
     (tangentFunctor k B S hS (Spec.map (CommRingCat.ofHom (algebraMap A k)) ≫ toS) hAk p
-          (((Functor.chosenPullbacks p).pullbackFunctor
+          (((CategoryTheory.Functor.chosenPullbacks p).pullbackFunctor
             (algebraOverMapOfRingHom (algebraMap A k) B S hS toS
               (Spec.map (CommRingCat.ofHom (algebraMap A k)) ≫ toS) hA hAk rfl)).obj
                 ⟨x, hx⟩).val
-          (((Functor.chosenPullbacks p).pullbackFunctor
+          (((CategoryTheory.Functor.chosenPullbacks p).pullbackFunctor
             (algebraOverMapOfRingHom (algebraMap A k) B S hS toS
               (Spec.map (CommRingCat.ofHom (algebraMap A k)) ≫ toS) hA hAk rfl)).obj
                 ⟨x, hx⟩).property
@@ -487,11 +488,11 @@ end ResidueTangent
 section CanonicalTangent
 
 variable (Λ A k : Type u) [CommRing Λ] [CommRing A] [Field k] [Algebra Λ A] [Algebra A k]
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : AlgebraicGeometry.BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
   (toS : Spec (.of A) ⟶ S) (hA : B.Contains (Spec (.of A)))
-variable {X : Type v} [Category.{w} X] (p : X ⥤ BigFppfOver B S hS) (x : X)
+variable {X : Type v} [Category.{w} X] (p : X ⥤ AlgebraicGeometry.BigFppfOver B S hS) (x : X)
   (hx : p.obj x = algebraOver A B S hS toS hA)
-  (hp : p.IsFiberedInGroupoids) (hRS : SatisfiesRSStar B S hS p hp)
+  (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p)) (hRS : SatisfiesRSStar B S hS p hp)
   (hΩ : B.Contains (Spec (squareZeroRing A (differentialsModule Λ A))))
   (hk : B.Contains (Spec (squareZeroRing A (ModuleCat.of A k))))
   (hAk : B.Contains (Spec (.of k)))
@@ -509,10 +510,10 @@ of `Spec A` at the point with residue field `k` — that is, an element of
 public def canonicalTangentMapRestrict (θ : Ω[A⁄Λ] →ₗ[A] k) :
     letI : p.IsFibered := hp.isFibered
     ((tangentFunctor k B S hS (Spec.map (CommRingCat.ofHom (algebraMap A k)) ≫ toS) hAk p
-        (((Functor.chosenPullbacks p).pullbackFunctor
+        (((CategoryTheory.Functor.chosenPullbacks p).pullbackFunctor
           (algebraOverMapOfRingHom (algebraMap A k) B S hS toS
             (Spec.map (CommRingCat.ofHom (algebraMap A k)) ≫ toS) hA hAk rfl)).obj ⟨x, hx⟩).val
-        (((Functor.chosenPullbacks p).pullbackFunctor
+        (((CategoryTheory.Functor.chosenPullbacks p).pullbackFunctor
           (algebraOverMapOfRingHom (algebraMap A k) B S hS toS
             (Spec.map (CommRingCat.ofHom (algebraMap A k)) ≫ toS) hA hAk rfl)).obj ⟨x, hx⟩).property
         hp hRS).functor.obj
@@ -537,3 +538,4 @@ public theorem canonicalTangentMapRestrict_apply (θ : Ω[A⁄Λ] →ₗ[A] k) :
 end CanonicalTangent
 
 end Deformation.Artin
+end Stacks

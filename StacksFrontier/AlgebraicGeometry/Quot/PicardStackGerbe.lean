@@ -84,15 +84,17 @@ at the pseudofunctoriality datum `AlgebraicGeometry.Space.modulePushforwardCoher
 * [Stacks Project, Tag 0D26](https://stacks.math.columbia.edu/tag/0D26)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory Opposite
+open _root_.CategoryTheory Opposite
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 namespace PicardSituation
 
@@ -105,13 +107,13 @@ attribute [local instance] picardObjectCategory
 /-- The relative Picard functor `Pic_{X/B}` as a category over the test schemes over the base:
 its category of elements, an object over `T` being an element of `Pic_{X/B}(T)`. -/
 abbrev picardFunctorFibred : BasedCategory s.SchemesOver :=
-  presheafOfGroupoids (s.picardFunctor ⋙ typeToGrpd)
+  CategoryTheory.presheafOfGroupoids (s.picardFunctor ⋙ CategoryTheory.typeToGrpd)
 
 /-- The category attached to the relative Picard functor is fibred in groupoids over the test
 schemes (Stacks 0049). -/
 theorem isFiberedInGroupoids_picardFunctorFibred :
-    s.picardFunctorFibred.p.IsFiberedInGroupoids :=
-  isFiberedInGroupoids_presheafOfGroupoids _
+    (CategoryTheory.Functor.IsFiberedInGroupoids s.picardFunctorFibred.p) :=
+  CategoryTheory.isFiberedInGroupoids_presheafOfGroupoids _
 
 /-- The relative Picard functor `Pic_{X/B}` as a category over the schemes of the big fppf site
 of `S`: an object over `U` is a morphism `b : U ⟶ B` together with an element of
@@ -172,7 +174,7 @@ element of `Pic_{X/B}(T)` is, fppf locally on `T`, the image of a Picard class. 
 @[sga "6 XIII 3.1" "partial"]
 instance isLocallySurjective_toPicardFunctor :
     Presheaf.IsLocallySurjective s.fppfTopology s.toPicardFunctor := by
-  have := GrothendieckTopology.isLocallySurjective_toSheafify_type_of_univLE s.fppfTopology
+  have := CategoryTheory.GrothendieckTopology.isLocallySurjective_toSheafify_type_of_univLE s.fppfTopology
     s.picardPresheaf
   exact (Presheaf.isLocallySurjective_iff_of_fac s.fppfTopology
     (toSheafify_plusPlusIsoSheafify_hom s.fppfTopology (Type (u + 1)) s.picardPresheaf)).2
@@ -183,7 +185,7 @@ classes with the same image in `Pic_{X/B}(T)` agree fppf locally on `T`. -/
 @[sga "6 XIII 3.1" "partial"]
 instance isLocallyInjective_toPicardFunctor :
     Presheaf.IsLocallyInjective s.fppfTopology s.toPicardFunctor := by
-  have := GrothendieckTopology.isLocallyInjective_toSheafify_type_of_univLE s.fppfTopology
+  have := CategoryTheory.GrothendieckTopology.isLocallyInjective_toSheafify_type_of_univLE s.fppfTopology
     s.picardPresheaf
   exact (Presheaf.isLocallyInjective_iff_of_fac s.fppfTopology
     (toSheafify_plusPlusIsoSheafify_hom s.fppfTopology (Type (u + 1)) s.picardPresheaf)).2
@@ -195,7 +197,7 @@ fppf topology on the schemes over the base: every element of `Pic_{X/B}(T)` is f
 class of an invertible module, and two invertible modules on `X_T` with the same image in
 `Pic_{X/B}(T)` are fppf locally isomorphic. -/
 theorem isGerbeOver_toPicardFunctorFibred :
-    IsGerbeOver s.fppfTopology s.picardFunctorFibred.p s.toPicardFunctorFibred where
+    CategoryTheory.IsGerbeOver s.fppfTopology s.picardFunctorFibred.p s.toPicardFunctorFibred where
   base_isFiberedInGroupoids := s.isFiberedInGroupoids_picardFunctorFibred
   isFiberedInGroupoids := s.isFiberedInGroupoids_picardProjection
   locally_essSurj := by
@@ -268,7 +270,7 @@ The section's assumptions on `f` (flat, proper, of finite presentation, with
 `𝒪_T ≅ f_{T,*}𝒪_{X_T}` for every `T`) are not assumed. -/
 @[stacks 0DME]
 theorem isGerbeOver_toPicardFunctorBased :
-    IsGerbeOver (BigFppfOver.topology B S hS) s.picardFunctorBasedCategory.p
+    CategoryTheory.IsGerbeOver (BigFppfOver.topology B S hS) s.picardFunctorBasedCategory.p
       s.toPicardFunctorBased.toFunctor :=
   s.isGerbeOver_toPicardFunctorFibred.comp_costructuredArrowProj
 
@@ -277,3 +279,4 @@ end PicardSituation
 end AlgebraicGeometry.Space
 
 end
+end Stacks

@@ -42,6 +42,7 @@ determinant of `(g_1, ..., g_d)`, which is invertible.
 * [Stacks Project, Tag 00T6](https://stacks.math.columbia.edu/tag/00T6)
 -/
 
+namespace Stacks
 open MvPolynomial
 
 /-- The `c x c` Jacobian determinant of `f_1, ..., f_c` with respect to the first
@@ -361,3 +362,4 @@ theorem standardSmooth_presentation_with_prescribed_generators
     rw [← haE]
     ext x
     simp only [Set.mem_range, hπXcast]
+end Stacks

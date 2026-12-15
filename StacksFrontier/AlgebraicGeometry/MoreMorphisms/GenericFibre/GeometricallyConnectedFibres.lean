@@ -59,88 +59,90 @@ generic fibre, which is connected, so each fibre is connected.
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits TopologicalSpace
+namespace Stacks
+open _root_.CategoryTheory CategoryTheory.Limits _root_.TopologicalSpace
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
 /-- The canonical comparison map from the fibre of `f ∣_ V` at a point of `V` to the fibre of
 `f` at its image in `Y`, induced by the pullback square presenting the restriction. -/
 private noncomputable def fiberAfterRestrictMap
-    {X Y : Scheme.{u}} (f : X ⟶ Y) (V : Y.Opens) (yV : V.toScheme) :
+    {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y) (V : Y.Opens) (yV : V.toScheme) :
     (f ∣_ V).fiber yV ⟶ f.fiber (V.ι yV) :=
   pullback.map (f ∣_ V) (V.toScheme.fromSpecResidueField yV)
     f (Y.fromSpecResidueField (V.ι yV)) (f ⁻¹ᵁ V).ι
-    (Spec.map (V.ι.residueFieldMap yV)) V.ι
+    (AlgebraicGeometry.Spec.map (V.ι.residueFieldMap yV)) V.ι
     (by simp)
-    (Scheme.Hom.SpecMap_residueFieldMap_fromSpecResidueField V.ι yV).symm
+    (AlgebraicGeometry.Scheme.Hom.SpecMap_residueFieldMap_fromSpecResidueField V.ι yV).symm
 
 /-- The comparison map of `fiberAfterRestrictMap` sits in a pullback square over the
 isomorphism of residue fields at a point of an open subscheme. -/
 private theorem isPullback_fiberAfterRestrictMap
-    {X Y : Scheme.{u}} (f : X ⟶ Y) (V : Y.Opens) (yV : V.toScheme) :
+    {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y) (V : Y.Opens) (yV : V.toScheme) :
     IsPullback (fiberAfterRestrictMap f V yV)
       ((f ∣_ V).fiberToSpecResidueField yV)
       (f.fiberToSpecResidueField (V.ι yV))
-      (Spec.map (V.ι.residueFieldMap yV)) :=
-  isPullback_fiberToSpecResidueField_of_isPullback
-    (isPullback_morphismRestrict f V).flip yV
+      (AlgebraicGeometry.Spec.map (V.ι.residueFieldMap yV)) :=
+  AlgebraicGeometry.isPullback_fiberToSpecResidueField_of_isPullback
+    (AlgebraicGeometry.isPullback_morphismRestrict f V).flip yV
 
 /-- Taking the spectrum of the residue field isomorphism at a point of an open subscheme gives
 an isomorphism of schemes. -/
 private instance isIso_specMap_residueFieldMap_ι
-    {Y : Scheme.{u}} (V : Y.Opens) (yV : V.toScheme) :
-    IsIso (Spec.map (V.ι.residueFieldMap yV)) :=
-  (Scheme.Spec.mapIso (asIso (V.ι.residueFieldMap yV)).op).isIso_hom
+    {Y : AlgebraicGeometry.Scheme.{u}} (V : Y.Opens) (yV : V.toScheme) :
+    IsIso (AlgebraicGeometry.Spec.map (V.ι.residueFieldMap yV)) :=
+  (AlgebraicGeometry.Scheme.Spec.mapIso (asIso (V.ι.residueFieldMap yV)).op).isIso_hom
 
 private instance isIso_fiberAfterRestrictMap
-    {X Y : Scheme.{u}} (f : X ⟶ Y) (V : Y.Opens) (yV : V.toScheme) :
+    {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y) (V : Y.Opens) (yV : V.toScheme) :
     IsIso (fiberAfterRestrictMap f V yV) :=
   (isPullback_fiberAfterRestrictMap f V yV).isIso_fst_of_isIso inferInstance
 
 /-- The arrow presenting the fibre of `f ∣_ V` over a point of `V` is isomorphic to the arrow
 presenting the fibre of `f` over its image in `Y`. -/
 private noncomputable def fiberAfterRestrictArrowIso
-    {X Y : Scheme.{u}} (f : X ⟶ Y) (V : Y.Opens) (yV : V.toScheme) :
+    {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y) (V : Y.Opens) (yV : V.toScheme) :
     Arrow.mk ((f ∣_ V).fiberToSpecResidueField yV) ≅
       Arrow.mk (f.fiberToSpecResidueField (V.ι yV)) :=
   Arrow.isoMk (asIso (fiberAfterRestrictMap f V yV))
-    (asIso (Spec.map (V.ι.residueFieldMap yV)))
+    (asIso (AlgebraicGeometry.Spec.map (V.ι.residueFieldMap yV)))
     (isPullback_fiberAfterRestrictMap f V yV).w
 
 /-- Geometric irreducibility of all fibres of a restriction `f ∣_ V` gives geometric
 irreducibility of the fibre of `f` over each point of `V`. -/
 private theorem geometricallyIrreducible_fiber_of_restrict
-    {X Y : Scheme.{u}} (f : X ⟶ Y) (V : Y.Opens) (y : Y) (hy : y ∈ V)
-    [GeometricallyIrreducible (f ∣_ V)] :
-    GeometricallyIrreducible (f.fiberToSpecResidueField (V.ι ⟨y, hy⟩)) := by
-  have hV : GeometricallyIrreducible ((f ∣_ V).fiberToSpecResidueField ⟨y, hy⟩) :=
-    (GeometricallyIrreducible.iff_geometricallyIrreducible_fiber
+    {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y) (V : Y.Opens) (y : Y) (hy : y ∈ V)
+    [AlgebraicGeometry.GeometricallyIrreducible (f ∣_ V)] :
+    AlgebraicGeometry.GeometricallyIrreducible (f.fiberToSpecResidueField (V.ι ⟨y, hy⟩)) := by
+  have hV : AlgebraicGeometry.GeometricallyIrreducible ((f ∣_ V).fiberToSpecResidueField ⟨y, hy⟩) :=
+    (AlgebraicGeometry.GeometricallyIrreducible.iff_geometricallyIrreducible_fiber
       (f := f ∣_ V)).mp inferInstance ⟨y, hy⟩
-  rw [GeometricallyIrreducible.eq_geometrically] at hV ⊢
+  rw [AlgebraicGeometry.GeometricallyIrreducible.eq_geometrically] at hV ⊢
   exact (MorphismProperty.arrow_mk_iso_iff
-    (P := geometrically (fun T : Scheme.{u} => IrreducibleSpace T))
+    (P := AlgebraicGeometry.geometrically (fun T : AlgebraicGeometry.Scheme.{u} => IrreducibleSpace T))
     (fiberAfterRestrictArrowIso f V ⟨y, hy⟩)).mp hV
 
 /-- The fibre of a restriction `f ∣_ V` over a point of `V` is geometrically connected exactly
 when the fibre of `f` over its image in `Y` is. -/
 private theorem geometricallyConnected_fiber_of_restrict
-    {X Y : Scheme.{u}} (f : X ⟶ Y) (V : Y.Opens) (y : Y) (hy : y ∈ V) :
-    GeometricallyConnected ((f ∣_ V).fiberToSpecResidueField ⟨y, hy⟩) ↔
-      GeometricallyConnected (f.fiberToSpecResidueField (V.ι ⟨y, hy⟩)) := by
-  rw [GeometricallyConnected.eq_geometrically]
+    {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y) (V : Y.Opens) (y : Y) (hy : y ∈ V) :
+    AlgebraicGeometry.GeometricallyConnected ((f ∣_ V).fiberToSpecResidueField ⟨y, hy⟩) ↔
+      AlgebraicGeometry.GeometricallyConnected (f.fiberToSpecResidueField (V.ι ⟨y, hy⟩)) := by
+  rw [AlgebraicGeometry.GeometricallyConnected.eq_geometrically]
   exact MorphismProperty.arrow_mk_iso_iff
-    (P := geometrically (fun T : Scheme.{u} => ConnectedSpace T))
+    (P := AlgebraicGeometry.geometrically (fun T : AlgebraicGeometry.Scheme.{u} => ConnectedSpace T))
     (fiberAfterRestrictArrowIso f V ⟨y, hy⟩)
 
 /-- A scheme over a field is geometrically connected exactly when its base change to a separable
 closure of the field is connected. -/
 private theorem geometricallyConnected_iff_connectedSpace_pullback_separableClosure
-    {X : Scheme.{u}} (k : Type u) [Field k] (g : X ⟶ Spec (.of k)) :
-    GeometricallyConnected g ↔
-      ConnectedSpace (pullback (C := Scheme) g
-        (Spec.map (CommRingCat.ofHom (algebraMap k (SeparableClosure k))))) := by
+    {X : AlgebraicGeometry.Scheme.{u}} (k : Type u) [Field k] (g : X ⟶ AlgebraicGeometry.Spec (.of k)) :
+    AlgebraicGeometry.GeometricallyConnected g ↔
+      ConnectedSpace (Limits.pullback (C := AlgebraicGeometry.Scheme) g
+        (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k (SeparableClosure k))))) := by
   have : IsSepClosed (SeparableClosure k) := IsSepClosure.sep_closed (k := k)
   rw [geometricallyConnected_iff_baseChange_fieldExtension k (SeparableClosure k) g,
     geometricallyConnected_iff_connectedSpace]
@@ -150,12 +152,12 @@ geometric connected components is one: both say that the base change of the fibr
 closure of the residue field is connected. -/
 @[ega "IV 4.5.2" "partial"]
 theorem geometricallyConnected_iff_numGeometricConnectedComponents_eq_one
-    {X Y : Scheme.{u}} (f : X ⟶ Y) (y : Y) :
-    GeometricallyConnected (f.fiberToSpecResidueField y) ↔
+    {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y) (y : Y) :
+    AlgebraicGeometry.GeometricallyConnected (f.fiberToSpecResidueField y) ↔
       numGeometricConnectedComponents f y = 1 := by
   let k := Y.residueField y
   let g := f.fiberToSpecResidueField y
-  let Z := pullback g (Spec.map (CommRingCat.ofHom (algebraMap k (SeparableClosure k))))
+  let Z := Limits.pullback g (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k (SeparableClosure k))))
   have hcard : ENat.card (ConnectedComponents Z) = 1 ↔ ConnectedSpace Z := by
     rw [ENat.card_eq_one_iff_unique]
     constructor
@@ -183,122 +185,122 @@ theorem geometricallyConnected_iff_numGeometricConnectedComponents_eq_one
   exact (geometricallyConnected_iff_connectedSpace_pullback_separableClosure k g).trans hcard.symm
 
 private theorem irreducibleSpace_subscheme_of_support_eq
-    {X : Scheme.{u}} (I J : X.IdealSheafData) (h : I.support = J.support) :
+    {X : AlgebraicGeometry.Scheme.{u}} (I J : X.IdealSheafData) (h : I.support = J.support) :
     IrreducibleSpace I.subscheme → IrreducibleSpace J.subscheme := by
   let e (K : X.IdealSheafData) : K.subscheme ≃ₜ ↑(K.support : Set X) := by
     refine (Homeomorph.Set.univ K.subscheme).symm.trans
       (K.subschemeι.isEmbedding.homeomorphImage Set.univ) |>.trans
       (Homeomorph.setCongr ?_)
-    rw [Set.image_univ, Scheme.IdealSheafData.range_subschemeι]
+    rw [Set.image_univ, AlgebraicGeometry.Scheme.IdealSheafData.range_subschemeι]
   intro hI
   exact ((e I).trans
     ((Homeomorph.setCongr (congrArg (fun s : Closeds X => (s : Set X)) h)).trans
       (e J).symm)).irreducibleSpace_iff.mp hI
 
 private theorem support_comap_eq_of_support_eq
-    {X Y : Scheme.{u}} (I J : Y.IdealSheafData) (f : X ⟶ Y)
+    {X Y : AlgebraicGeometry.Scheme.{u}} (I J : Y.IdealSheafData) (f : X ⟶ Y)
     (h : I.support = J.support) : (I.comap f).support = (J.comap f).support := by
-  simp only [Scheme.IdealSheafData.support_comap, h]
+  simp only [AlgebraicGeometry.Scheme.IdealSheafData.support_comap, h]
 
 private theorem geomIrred_subscheme_of_support_eq
-    {X : Scheme.{u}} (k : Type u) [Field k] (p : X ⟶ Spec (.of k))
+    {X : AlgebraicGeometry.Scheme.{u}} (k : Type u) [Field k] (p : X ⟶ AlgebraicGeometry.Spec (.of k))
     (I J : X.IdealSheafData) (h : I.support = J.support)
-    (hI : GeometricallyIrreducible (I.subschemeι ≫ p)) :
-    GeometricallyIrreducible (J.subschemeι ≫ p) := by
-  rw [GeometricallyIrreducible.eq_geometrically]
-  refine (geometrically_iff_of_isClosedUnderIsomorphisms
-    (P := fun T : Scheme.{u} => IrreducibleSpace T) (f := J.subschemeι ≫ p)).2 ?_
+    (hI : AlgebraicGeometry.GeometricallyIrreducible (I.subschemeι ≫ p)) :
+    AlgebraicGeometry.GeometricallyIrreducible (J.subschemeι ≫ p) := by
+  rw [AlgebraicGeometry.GeometricallyIrreducible.eq_geometrically]
+  refine (AlgebraicGeometry.geometrically_iff_of_isClosedUnderIsomorphisms
+    (P := fun T : AlgebraicGeometry.Scheme.{u} => IrreducibleSpace T) (f := J.subschemeι ≫ p)).2 ?_
   intro K _ q
-  let iso (K : X.IdealSheafData) : (K.comap (pullback.fst (C := Scheme) p q)).subscheme ≅
-      pullback (C := Scheme) (K.subschemeι ≫ p) q :=
-    K.comapIso (pullback.fst (C := Scheme) p q) ≪≫
-      pullbackSymmetry (pullback.fst (C := Scheme) p q) K.subschemeι ≪≫
+  let iso (K : X.IdealSheafData) : (K.comap (pullback.fst (C := AlgebraicGeometry.Scheme) p q)).subscheme ≅
+      Limits.pullback (C := AlgebraicGeometry.Scheme) (K.subschemeι ≫ p) q :=
+    K.comapIso (pullback.fst (C := AlgebraicGeometry.Scheme) p q) ≪≫
+      pullbackSymmetry (pullback.fst (C := AlgebraicGeometry.Scheme) p q) K.subschemeι ≪≫
       pullbackRightPullbackFstIso p q K.subschemeι
-  have hIext : IrreducibleSpace (I.comap (pullback.fst (C := Scheme) p q)).subscheme :=
-    (ObjectProperty.prop_of_iso (P := fun T : Scheme.{u} => IrreducibleSpace T) (iso I).symm)
-      (hI.geometrically_irreducibleSpace q (pullback.fst (C := Scheme) _ _)
-        (pullback.snd (C := Scheme) _ _) (IsPullback.of_hasPullback (C := Scheme) _ _))
-  exact (ObjectProperty.prop_of_iso (P := fun T : Scheme.{u} => IrreducibleSpace T) (iso J))
+  have hIext : IrreducibleSpace (I.comap (pullback.fst (C := AlgebraicGeometry.Scheme) p q)).subscheme :=
+    (ObjectProperty.prop_of_iso (P := fun T : AlgebraicGeometry.Scheme.{u} => IrreducibleSpace T) (iso I).symm)
+      (hI.geometrically_irreducibleSpace q (pullback.fst (C := AlgebraicGeometry.Scheme) _ _)
+        (pullback.snd (C := AlgebraicGeometry.Scheme) _ _) (IsPullback.of_hasPullback (C := AlgebraicGeometry.Scheme) _ _))
+  exact (ObjectProperty.prop_of_iso (P := fun T : AlgebraicGeometry.Scheme.{u} => IrreducibleSpace T) (iso J))
     (irreducibleSpace_subscheme_of_support_eq _ _
-      (support_comap_eq_of_support_eq I J (pullback.fst (C := Scheme) p q) h) hIext)
+      (support_comap_eq_of_support_eq I J (pullback.fst (C := AlgebraicGeometry.Scheme) p q) h) hIext)
 
 private theorem geomIrred_comap_map_of_isEmbedding
-    {A B : Scheme.{u}} (i : A ⟶ B) [QuasiCompact i] (hi : Topology.IsEmbedding i)
-    (I : A.IdealSheafData) (k : Type u) [Field k] (p : A ⟶ Spec (.of k))
-    (hI : GeometricallyIrreducible (I.subschemeι ≫ p)) :
-    GeometricallyIrreducible (((I.map i).comap i).subschemeι ≫ p) := by
+    {A B : AlgebraicGeometry.Scheme.{u}} (i : A ⟶ B) [AlgebraicGeometry.QuasiCompact i] (hi : Topology.IsEmbedding i)
+    (I : A.IdealSheafData) (k : Type u) [Field k] (p : A ⟶ AlgebraicGeometry.Spec (.of k))
+    (hI : AlgebraicGeometry.GeometricallyIrreducible (I.subschemeι ≫ p)) :
+    AlgebraicGeometry.GeometricallyIrreducible (((I.map i).comap i).subschemeι ≫ p) := by
   apply geomIrred_subscheme_of_support_eq k p I ((I.map i).comap i) ?_ hI
-  rw [Scheme.IdealSheafData.support_comap, Scheme.IdealSheafData.support_map]
+  rw [AlgebraicGeometry.Scheme.IdealSheafData.support_comap, AlgebraicGeometry.Scheme.IdealSheafData.support_map]
   ext x
   change x ∈ (I.support : Set A) ↔ x ∈ i ⁻¹' closure (i '' (I.support : Set A))
   rw [← hi.isInducing.closure_eq_preimage_closure_image]
   simp [I.support.isClosed.closure_eq]
 
 /-- The inclusion of a fibre is quasi-compact. -/
-private instance quasiCompact_fiberι {X Y : Scheme.{u}} (f : X ⟶ Y) (y : Y) :
-    QuasiCompact (f.fiberι y) := by
-  dsimp [Scheme.Hom.fiberι, Scheme.Hom.fiber]
+private instance quasiCompact_fiberι {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y) (y : Y) :
+    AlgebraicGeometry.QuasiCompact (f.fiberι y) := by
+  dsimp [AlgebraicGeometry.Scheme.Hom.fiberι, AlgebraicGeometry.Scheme.Hom.fiber]
   infer_instance
 
 /-- Base changing the closed subscheme cut out by `I` along `q` is geometrically irreducible over
 the base change of `p` exactly when the base change of its structure map is. -/
 private theorem geometricallyIrreducible_comap_subschemeι_iff
-    {S T U : Scheme.{u}} (p : S ⟶ U) (q : T ⟶ U) (I : S.IdealSheafData) :
-    GeometricallyIrreducible
+    {S T U : AlgebraicGeometry.Scheme.{u}} (p : S ⟶ U) (q : T ⟶ U) (I : S.IdealSheafData) :
+    AlgebraicGeometry.GeometricallyIrreducible
         ((I.comap (pullback.fst p q)).subschemeι ≫ pullback.snd p q) ↔
-      GeometricallyIrreducible (pullback.snd (I.subschemeι ≫ p) q) := by
+      AlgebraicGeometry.GeometricallyIrreducible (pullback.snd (I.subschemeι ≫ p) q) := by
   let i := pullback.fst p q
-  let e : (I.comap i).subscheme ≅ pullback (I.subschemeι ≫ p) q :=
+  let e : (I.comap i).subscheme ≅ Limits.pullback (I.subschemeι ≫ p) q :=
     I.comapIso i ≪≫ pullbackSymmetry i I.subschemeι ≪≫
       pullbackRightPullbackFstIso p q I.subschemeι
   have hcomm : e.hom ≫ pullback.snd (I.subschemeι ≫ p) q =
       (I.comap i).subschemeι ≫ pullback.snd p q := by
     simp [e, i]
-  rw [GeometricallyIrreducible.eq_geometrically]
+  rw [AlgebraicGeometry.GeometricallyIrreducible.eq_geometrically]
   exact MorphismProperty.arrow_mk_iso_iff
-    (P := geometrically (fun T : Scheme.{u} => IrreducibleSpace T))
+    (P := AlgebraicGeometry.geometrically (fun T : AlgebraicGeometry.Scheme.{u} => IrreducibleSpace T))
     (Arrow.isoMk e (Iso.refl _) hcomm)
 
 private theorem geomIrred_subscheme_fiber_iff
-    {X Y : Scheme.{u}} (f : X ⟶ Y) (η : Y) (I : X.IdealSheafData) :
-    GeometricallyIrreducible
+    {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y) (η : Y) (I : X.IdealSheafData) :
+    AlgebraicGeometry.GeometricallyIrreducible
         ((I.comap (f.fiberι η)).subschemeι ≫ f.fiberToSpecResidueField η) ↔
-      GeometricallyIrreducible ((I.subschemeι ≫ f).fiberToSpecResidueField η) :=
+      AlgebraicGeometry.GeometricallyIrreducible ((I.subschemeι ≫ f).fiberToSpecResidueField η) :=
   geometricallyIrreducible_comap_subschemeι_iff f (Y.fromSpecResidueField η) I
 
 private theorem geomIrred_subscheme_baseChange
-    {S T U : Scheme.{u}} (p : S ⟶ U) (q : T ⟶ U) (I : S.IdealSheafData)
-    (hI : GeometricallyIrreducible (I.subschemeι ≫ p)) :
-    GeometricallyIrreducible
+    {S T U : AlgebraicGeometry.Scheme.{u}} (p : S ⟶ U) (q : T ⟶ U) (I : S.IdealSheafData)
+    (hI : AlgebraicGeometry.GeometricallyIrreducible (I.subschemeι ≫ p)) :
+    AlgebraicGeometry.GeometricallyIrreducible
       ((I.comap (pullback.fst p q)).subschemeι ≫ pullback.snd p q) :=
   (geometricallyIrreducible_comap_subschemeι_iff p q I).mpr inferInstance
 
 private theorem geomIrred_fiberSubscheme_geometricExtension
-    {X Y : Scheme.{u}} (f : X ⟶ Y) (y : Y) (I : X.IdealSheafData)
+    {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y) (y : Y) (I : X.IdealSheafData)
     (K : Type u) [Field K] [Algebra (Y.residueField y) K]
-    (hQ : GeometricallyIrreducible ((I.subschemeι ≫ f).fiberToSpecResidueField y)) :
-    GeometricallyIrreducible
+    (hQ : AlgebraicGeometry.GeometricallyIrreducible ((I.subschemeι ≫ f).fiberToSpecResidueField y)) :
+    AlgebraicGeometry.GeometricallyIrreducible
       ((((I.comap (f.fiberι y)).comap
         (pullback.fst (f.fiberToSpecResidueField y)
-          (Spec.map (CommRingCat.ofHom
+          (AlgebraicGeometry.Spec.map (CommRingCat.ofHom
             (algebraMap (Y.residueField y) K))))).subschemeι) ≫
           pullback.snd (f.fiberToSpecResidueField y)
-            (Spec.map (CommRingCat.ofHom
+            (AlgebraicGeometry.Spec.map (CommRingCat.ofHom
               (algebraMap (Y.residueField y) K)))) := by
   have hI := (geomIrred_subscheme_fiber_iff f y I).mpr hQ
   exact geomIrred_subscheme_baseChange (f.fiberToSpecResidueField y)
-    (Spec.map (CommRingCat.ofHom (algebraMap (Y.residueField y) K)))
+    (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap (Y.residueField y) K)))
     (I.comap (f.fiberι y)) hI
 
 private theorem geomIrred_closure_subscheme_fiber
-    {X Y : Scheme.{u}} (f : X ⟶ Y) (η : Y)
+    {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y) (η : Y)
     (I : (f.fiber η).IdealSheafData)
-    (hI : GeometricallyIrreducible
+    (hI : AlgebraicGeometry.GeometricallyIrreducible
       (I.subschemeι ≫ f.fiberToSpecResidueField η)) :
-    GeometricallyIrreducible
+    AlgebraicGeometry.GeometricallyIrreducible
       (((I.map (f.fiberι η)).subschemeι ≫ f).fiberToSpecResidueField η) := by
   let J := I.map (f.fiberι η)
-  have hJ : GeometricallyIrreducible
+  have hJ : AlgebraicGeometry.GeometricallyIrreducible
       ((J.comap (f.fiberι η)).subschemeι ≫ f.fiberToSpecResidueField η) :=
     geomIrred_comap_map_of_isEmbedding (f.fiberι η)
       (f.fiberι η).isEmbedding I (Y.residueField η) (f.fiberToSpecResidueField η) hI
@@ -355,13 +357,13 @@ private theorem intersection_path_of_finite_closed_cover
 
 private theorem connected_of_intersection_paths
     {ι α : Type*} [TopologicalSpace α]
-    (s : ι → Set α) (hpre : ∀ i, IsPreconnected (s i))
+    (s : ι → Set α) (hpre : ∀ i, _root_.IsPreconnected (s i))
     (hcover : (⋃ i, s i) = Set.univ)
     (hpath : ∀ i j, Relation.ReflTransGen (fun i j => (s i ∩ s j).Nonempty) i j)
     (hne : ∃ i, (s i).Nonempty) : ConnectedSpace α := by
-  have hpreUnion : IsPreconnected (⋃ i, s i) :=
+  have hpreUnion : _root_.IsPreconnected (⋃ i, s i) :=
     IsPreconnected.iUnion_of_reflTransGen hpre hpath
-  have hpreUniv : IsPreconnected (Set.univ : Set α) := by
+  have hpreUniv : _root_.IsPreconnected (Set.univ : Set α) := by
     simpa [hcover] using hpreUnion
   have hnonempty : Nonempty α := by
     obtain ⟨i, x, hx⟩ := hne
@@ -369,19 +371,19 @@ private theorem connected_of_intersection_paths
   exact ConnectedSpace.mk (toPreconnectedSpace := ⟨hpreUniv⟩) hnonempty
 
 private theorem generic_fiber_irreducibleComponents_finite
-    {X Y : Scheme.{u}} (f : X ⟶ Y) [LocallyOfFiniteType f] [QuasiCompact f] (η : Y) :
+    {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y) [AlgebraicGeometry.LocallyOfFiniteType f] [AlgebraicGeometry.QuasiCompact f] (η : Y) :
     (irreducibleComponents (f.fiber η)).Finite := by
-  let : LocallyOfFiniteType (f.fiberToSpecResidueField η) := by
-    dsimp [Scheme.Hom.fiberToSpecResidueField, Scheme.Hom.fiber]
+  let : AlgebraicGeometry.LocallyOfFiniteType (f.fiberToSpecResidueField η) := by
+    dsimp [AlgebraicGeometry.Scheme.Hom.fiberToSpecResidueField, AlgebraicGeometry.Scheme.Hom.fiber]
     infer_instance
-  let : IsLocallyNoetherian (f.fiber η) :=
-    LocallyOfFiniteType.isLocallyNoetherian (f.fiberToSpecResidueField η)
-  let : IsNoetherian (f.fiber η) := AlgebraicGeometry.IsNoetherian.mk
-  exact finite_irreducibleComponents_of_isNoetherian
+  let : AlgebraicGeometry.IsLocallyNoetherian (f.fiber η) :=
+    AlgebraicGeometry.LocallyOfFiniteType.isLocallyNoetherian (f.fiberToSpecResidueField η)
+  let : AlgebraicGeometry.IsNoetherian (f.fiber η) := AlgebraicGeometry.IsNoetherian.mk
+  exact AlgebraicGeometry.finite_irreducibleComponents_of_isNoetherian
 
 private theorem generic_component_intersection_path
-    {X Y : Scheme.{u}} (f : X ⟶ Y) [LocallyOfFiniteType f] [QuasiCompact f]
-    (η : Y) [GeometricallyConnected (f.fiberToSpecResidueField η)]
+    {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y) [AlgebraicGeometry.LocallyOfFiniteType f] [AlgebraicGeometry.QuasiCompact f]
+    (η : Y) [AlgebraicGeometry.GeometricallyConnected (f.fiberToSpecResidueField η)]
     (C D : irreducibleComponents (f.fiber η)) :
     Relation.ReflTransGen (fun C D : irreducibleComponents (f.fiber η) =>
       (C.val ∩ D.val).Nonempty) C D := by
@@ -389,7 +391,7 @@ private theorem generic_component_intersection_path
     generic_fiber_irreducibleComponents_finite f η
   let : Finite (irreducibleComponents (f.fiber η)) := hfin.to_subtype
   have : ConnectedSpace (f.fiber η) :=
-    GeometricallyConnected.connectedSpace_of_subsingleton (f.fiberToSpecResidueField η)
+    AlgebraicGeometry.GeometricallyConnected.connectedSpace_of_subsingleton (f.fiberToSpecResidueField η)
   apply intersection_path_of_finite_closed_cover
     (fun C : irreducibleComponents (f.fiber η) => C.val)
   · intro C
@@ -408,58 +410,58 @@ private theorem generic_component_intersection_path
   · exact D.property.1.nonempty
 
 private noncomputable def genericComponentClosureIdeal
-    {X Y : Scheme.{u}} (f : X ⟶ Y) (η : Y)
+    {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y) (η : Y)
     (C : irreducibleComponents (f.fiber η)) : X.IdealSheafData :=
-  (Scheme.IdealSheafData.vanishingIdeal
+  (AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal
     ⟨C.val, isClosed_of_mem_irreducibleComponents C.val C.property⟩).map (f.fiberι η)
 
 /-- A point of `X` lies in the support of the closure ideal of a component `C` exactly when it lies
 in the closure of the image of `C`. -/
 private theorem mem_support_genericComponentClosureIdeal_iff
-    {X Y : Scheme.{u}} (f : X ⟶ Y) (η : Y) (C : irreducibleComponents (f.fiber η)) (x : X) :
+    {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y) (η : Y) (C : irreducibleComponents (f.fiber η)) (x : X) :
     x ∈ (genericComponentClosureIdeal f η C).support ↔
       x ∈ closure (f.fiberι η '' (C.val : Set (f.fiber η))) := by
   rw [genericComponentClosureIdeal]
-  show x ∈ ((Scheme.IdealSheafData.vanishingIdeal _).map (f.fiberι η)).support ↔ _
-  rw [Scheme.IdealSheafData.support_map]
-  simp only [Scheme.IdealSheafData.coe_support_vanishingIdeal]
+  show x ∈ ((AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal _).map (f.fiberι η)).support ↔ _
+  rw [AlgebraicGeometry.Scheme.IdealSheafData.support_map]
+  simp only [AlgebraicGeometry.Scheme.IdealSheafData.coe_support_vanishingIdeal]
   exact Iff.rfl
 
 private theorem genericComponentClosure_fiber_geometricallyIrreducible
-    {X Y : Scheme.{u}} (f : X ⟶ Y) (η : Y)
+    {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y) (η : Y)
     (C : irreducibleComponents (f.fiber η))
-    (hC : GeometricallyIrreducible
-      ((Scheme.IdealSheafData.vanishingIdeal
+    (hC : AlgebraicGeometry.GeometricallyIrreducible
+      ((AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal
         ⟨C.val, isClosed_of_mem_irreducibleComponents C.val C.property⟩).subschemeι ≫
         f.fiberToSpecResidueField η)) :
-    GeometricallyIrreducible
+    AlgebraicGeometry.GeometricallyIrreducible
       (((genericComponentClosureIdeal f η C).subschemeι ≫ f).fiberToSpecResidueField η) := by
   simpa [genericComponentClosureIdeal] using
     geomIrred_closure_subscheme_fiber f η
-      (Scheme.IdealSheafData.vanishingIdeal
+      (AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal
         ⟨C.val, isClosed_of_mem_irreducibleComponents C.val C.property⟩) hC
 
 private theorem exists_open_genericComponentClosure_geometricallyIrreducible
     (H : GeometricallyIrreducibleAfterShrinking.{u})
-    {X Y : Scheme.{u}} (f : X ⟶ Y) [IrreducibleSpace Y]
-    [LocallyOfFiniteType f] [QuasiCompact f] (η : Y)
+    {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y) [IrreducibleSpace Y]
+    [AlgebraicGeometry.LocallyOfFiniteType f] [AlgebraicGeometry.QuasiCompact f] (η : Y)
     (hη : IsGenericPoint η Set.univ)
     (C : irreducibleComponents (f.fiber η))
-    (hC : GeometricallyIrreducible
-      ((Scheme.IdealSheafData.vanishingIdeal
+    (hC : AlgebraicGeometry.GeometricallyIrreducible
+      ((AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal
         ⟨C.val, isClosed_of_mem_irreducibleComponents C.val C.property⟩).subschemeι ≫
         f.fiberToSpecResidueField η)) :
     ∃ V : Y.Opens, Nonempty V ∧
-      GeometricallyIrreducible
+      AlgebraicGeometry.GeometricallyIrreducible
         (((genericComponentClosureIdeal f η C).subschemeι ≫ f) ∣_ V) := by
   let I := genericComponentClosureIdeal f η C
   let q := I.subschemeι ≫ f
-  let : GeometricallyIrreducible (q.fiberToSpecResidueField η) :=
+  let : AlgebraicGeometry.GeometricallyIrreducible (q.fiberToSpecResidueField η) :=
     genericComponentClosure_fiber_geometricallyIrreducible f η C hC
   simpa [I, q] using H q inferInstance inferInstance inferInstance η hη inferInstance
 
 private theorem exists_open_fiber_covered_by_genericComponentClosures
-    {X Y : Scheme.{u}} (f : X ⟶ Y) [LocallyOfFiniteType f] [QuasiCompact f]
+    {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y) [AlgebraicGeometry.LocallyOfFiniteType f] [AlgebraicGeometry.QuasiCompact f]
     (η : Y) (hη : IsGenericPoint η Set.univ) :
     ∃ V : Y.Opens, Nonempty V ∧
       ∀ y : Y, y ∈ V → ∀ x : f.fiber y,
@@ -488,8 +490,8 @@ private theorem mem_opens_of_isGenericPoint_univ {Y : Type*} [TopologicalSpace Y
   (hη.mem_open_set_iff U.is_open').2 (by obtain ⟨y, hy⟩ := hU; exact ⟨y, Set.mem_univ y, hy⟩)
 
 private theorem exists_open_range_near_generic_point_of_nonempty_fiber
-    {Z Y : Scheme.{u}} (q : Z ⟶ Y) [IsReduced Y]
-    [LocallyOfFiniteType q] [QuasiCompact q]
+    {Z Y : AlgebraicGeometry.Scheme.{u}} (q : Z ⟶ Y) [AlgebraicGeometry.IsReduced Y]
+    [AlgebraicGeometry.LocallyOfFiniteType q] [AlgebraicGeometry.QuasiCompact q]
     (η : Y) (hη : IsGenericPoint η Set.univ)
     (hηq : Nonempty (q.fiber η)) :
     ∃ V : Y.Opens, Nonempty V ∧ ∀ y : Y, y ∈ V → ∃ z : Z, q z = y := by
@@ -499,10 +501,10 @@ private theorem exists_open_range_near_generic_point_of_nonempty_fiber
   obtain ⟨U, hUdense, hflat, hfp, _, _⟩ :=
     exists_dense_open_flat_finitePresentation q F
   let qU := q.resLE U (q ⁻¹ᵁ U) le_rfl
-  have : Flat qU := hflat
-  have : LocallyOfFinitePresentation qU := hfp.1
-  have : QuasiCompact qU := hfp.2.1
-  have : QuasiSeparated qU := hfp.2.2
+  have : AlgebraicGeometry.Flat qU := hflat
+  have : AlgebraicGeometry.LocallyOfFinitePresentation qU := hfp.1
+  have : AlgebraicGeometry.QuasiCompact qU := hfp.2.1
+  have : AlgebraicGeometry.QuasiSeparated qU := hfp.2.2
   let : AlgebraicGeometry.UniversallyOpen qU :=
     AlgebraicGeometry.UniversallyOpen.of_flat qU
   have hopen : IsOpenMap qU.base := qU.isOpenMap
@@ -512,7 +514,7 @@ private theorem exists_open_range_near_generic_point_of_nonempty_fiber
   obtain ⟨x⟩ := hηq
   let z := q.fiberι η x
   have hz : q z = η := by
-    rw [← Scheme.Hom.comp_apply, Scheme.Hom.fiber_fac]
+    rw [← AlgebraicGeometry.Scheme.Hom.comp_apply, AlgebraicGeometry.Scheme.Hom.fiber_fac]
     simp
   let xU : q ⁻¹ᵁ U := ⟨z, by change q z ∈ U; rw [hz]; exact hU⟩
   let yU : U := ⟨η, hU⟩
@@ -530,13 +532,13 @@ private theorem exists_open_range_near_generic_point_of_nonempty_fiber
     have hqU : qU.base xU = yU := hxU
     have hval : (qU xU).val = q xU.val := by
       simpa [qU] using
-        (Scheme.Hom.coe_resLE_apply (f := q) (U := U)
+        (AlgebraicGeometry.Scheme.Hom.coe_resLE_apply (f := q) (U := U)
           (V := q ⁻¹ᵁ U) (e := le_rfl) xU)
     exact hval.symm.trans ((congrArg Subtype.val hqU).trans hy)
 
 private theorem exists_open_intersection_closure_fiber_nonempty
-    {X Y : Scheme.{u}} (f : X ⟶ Y) [IsReduced Y]
-    [LocallyOfFiniteType f] [QuasiCompact f]
+    {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y) [AlgebraicGeometry.IsReduced Y]
+    [AlgebraicGeometry.LocallyOfFiniteType f] [AlgebraicGeometry.QuasiCompact f]
     (η : Y) (hη : IsGenericPoint η Set.univ)
     (C D : irreducibleComponents (f.fiber η))
     (hCD : (C.val ∩ D.val).Nonempty) :
@@ -549,10 +551,10 @@ private theorem exists_open_intersection_closure_fiber_nonempty
       f.fiberι η (Classical.choose hCD) ∈ (genericComponentClosureIdeal f η E).support :=
     (mem_support_genericComponentClosureIdeal_iff f η E _).2 (subset_closure ⟨_, hE, rfl⟩)
   have hw : f.fiberι η (Classical.choose hCD) ∈ K.support := by
-    rw [Scheme.IdealSheafData.support_sup]
+    rw [AlgebraicGeometry.Scheme.IdealSheafData.support_sup]
     exact ⟨hmem C (Classical.choose_spec hCD).1, hmem D (Classical.choose_spec hCD).2⟩
   have hrange : f.fiberι η (Classical.choose hCD) ∈ Set.range K.subschemeι := by
-    rw [Scheme.IdealSheafData.range_subschemeι]
+    rw [AlgebraicGeometry.Scheme.IdealSheafData.range_subschemeι]
     exact hw
   obtain ⟨z, hz⟩ := Set.mem_range.mp hrange
   have hηz : q z = η := by
@@ -561,8 +563,8 @@ private theorem exists_open_intersection_closure_fiber_nonempty
     exact (f.fiberHomeo η (Classical.choose hCD)).property
   have hgeneric : Nonempty (q.fiber η) := by
     exact ⟨(q.fiberHomeo η).symm ⟨z, hηz⟩⟩
-  have : LocallyOfFiniteType q := inferInstance
-  have : QuasiCompact q := inferInstance
+  have : AlgebraicGeometry.LocallyOfFiniteType q := inferInstance
+  have : AlgebraicGeometry.QuasiCompact q := inferInstance
   obtain ⟨V, hV, hrange⟩ :=
     exists_open_range_near_generic_point_of_nonempty_fiber q η hη hgeneric
   refine ⟨V, hV, ?_⟩
@@ -572,16 +574,16 @@ private theorem exists_open_intersection_closure_fiber_nonempty
 
 private theorem exists_open_geometricallyConnected_restrict_of_geometricComponents
     (H : GeometricallyIrreducibleAfterShrinking.{u})
-    {X Y : Scheme.{u}} (f : X ⟶ Y) [IrreducibleSpace Y] [IsReduced Y]
-    [LocallyOfFiniteType f] [QuasiCompact f] (η : Y)
+    {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y) [IrreducibleSpace Y] [AlgebraicGeometry.IsReduced Y]
+    [AlgebraicGeometry.LocallyOfFiniteType f] [AlgebraicGeometry.QuasiCompact f] (η : Y)
     (hη : IsGenericPoint η Set.univ)
-    [GeometricallyConnected (f.fiberToSpecResidueField η)]
+    [AlgebraicGeometry.GeometricallyConnected (f.fiberToSpecResidueField η)]
     (hcomponents : ∀ C : irreducibleComponents (f.fiber η),
-      GeometricallyIrreducible
-        ((Scheme.IdealSheafData.vanishingIdeal
+      AlgebraicGeometry.GeometricallyIrreducible
+        ((AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal
           ⟨C.val, isClosed_of_mem_irreducibleComponents C.val C.property⟩).subschemeι ≫
             f.fiberToSpecResidueField η)) :
-    ∃ V : Y.Opens, Nonempty V ∧ GeometricallyConnected (f ∣_ V) := by
+    ∃ V : Y.Opens, Nonempty V ∧ AlgebraicGeometry.GeometricallyConnected (f ∣_ V) := by
   classical
   let Cs := irreducibleComponents (f.fiber η)
   have hCs : Cs.Finite := generic_fiber_irreducibleComponents_finite f η
@@ -589,18 +591,18 @@ private theorem exists_open_geometricallyConnected_restrict_of_geometricComponen
   obtain ⟨Uc, hUcoverNe, hcovered⟩ :=
     exists_open_fiber_covered_by_genericComponentClosures f η hη
   have : ConnectedSpace (f.fiber η) :=
-    GeometricallyConnected.connectedSpace_of_subsingleton (f.fiberToSpecResidueField η)
+    AlgebraicGeometry.GeometricallyConnected.connectedSpace_of_subsingleton (f.fiberToSpecResidueField η)
   obtain ⟨Ur, hUrangeNe, hrange⟩ :=
     exists_open_range_near_generic_point_of_nonempty_fiber f η hη
       (show Nonempty (f.fiber η) from inferInstance)
   have hGIexists (C : Cs) : ∃ W : Y.Opens, Nonempty W ∧
-      GeometricallyIrreducible
+      AlgebraicGeometry.GeometricallyIrreducible
         (((genericComponentClosureIdeal f η C).subschemeι ≫ f) ∣_ W) := by
     apply exists_open_genericComponentClosure_geometricallyIrreducible H f η hη C
     simpa [genericComponentClosureIdeal] using hcomponents C
   let WGI : Cs → Y.Opens := fun C => Classical.choose (hGIexists C)
   have hWGInet (C : Cs) : Nonempty (WGI C) := (Classical.choose_spec (hGIexists C)).1
-  have hWGI (C : Cs) : GeometricallyIrreducible
+  have hWGI (C : Cs) : AlgebraicGeometry.GeometricallyIrreducible
       (((genericComponentClosureIdeal f η C).subschemeι ≫ f) ∣_ WGI C) :=
     (Classical.choose_spec (hGIexists C)).2
   have hEdgeExists (C D : Cs) (hCD : (C.val ∩ D.val).Nonempty) :
@@ -630,7 +632,7 @@ private theorem exists_open_geometricallyConnected_restrict_of_geometricComponen
     fun C => mem_opens_of_isGenericPoint_univ hη _ (hWGInet C),
     fun C D => mem_opens_of_isGenericPoint_univ hη _ (hWEdgenet C D)⟩
   refine ⟨W, ⟨⟨η, hηW⟩⟩, ?_⟩
-  rw [GeometricallyConnected.iff_geometricallyConnected_fiber]
+  rw [AlgebraicGeometry.GeometricallyConnected.iff_geometricallyConnected_fiber]
   intro yW
   let y : Y := W.ι yW
   have hy : y ∈ W := yW.property
@@ -641,8 +643,8 @@ private theorem exists_open_geometricallyConnected_restrict_of_geometricComponen
   let k := Y.residueField y
   let K := SeparableClosure k
   let g := f.fiberToSpecResidueField y
-  let q := Spec.map (CommRingCat.ofHom (algebraMap k K))
-  let Zg := pullback g q
+  let q := AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k K))
+  let Zg := Limits.pullback g q
   let J : Cs → Zg.IdealSheafData := fun C =>
     ((genericComponentClosureIdeal f η C).comap (f.fiberι y)).comap
       (pullback.fst g q)
@@ -651,33 +653,33 @@ private theorem exists_open_geometricallyConnected_restrict_of_geometricComponen
   have hclosed (C : Cs) : IsClosed (s C) := (J C).support.isClosed
   have hs (C : Cs) (z : Zg) : z ∈ s C ↔
       f.fiberι y (pullback.fst g q z) ∈ (genericComponentClosureIdeal f η C).support := by
-    simp only [s, J, Scheme.IdealSheafData.support_comap]
+    simp only [s, J, AlgebraicGeometry.Scheme.IdealSheafData.support_comap]
     rfl
   have hcover : (⋃ C : Cs, s C) = Set.univ := by
     refine Set.eq_univ_of_forall fun z => ?_
     obtain ⟨C, hC⟩ := hcovered y hyParts.1 (pullback.fst g q z)
     exact Set.mem_iUnion.mpr ⟨C, (hs C z).2 hC⟩
   have hpre (C : Cs) : _root_.IsPreconnected (s C) := by
-    have hGIy : GeometricallyIrreducible
+    have hGIy : AlgebraicGeometry.GeometricallyIrreducible
         (((genericComponentClosureIdeal f η C).subschemeι ≫ f).fiberToSpecResidueField y) := by
       let qC := (genericComponentClosureIdeal f η C).subschemeι ≫ f
-      let : GeometricallyIrreducible (qC ∣_ WGI C) := hWGI C
+      let : AlgebraicGeometry.GeometricallyIrreducible (qC ∣_ WGI C) := hWGI C
       simpa [qC] using geometricallyIrreducible_fiber_of_restrict
         qC (WGI C) y (hyParts.2.2.1 C)
     have hGIext := geomIrred_fiberSubscheme_geometricExtension f y
       (genericComponentClosureIdeal f η C) K hGIy
-    let : GeometricallyIrreducible
+    let : AlgebraicGeometry.GeometricallyIrreducible
         ((J C).subschemeι ≫ pullback.snd g q) := by
       exact hGIext
-    have : Subsingleton (Spec (.of K)) := inferInstance
-    have : Nonempty (Spec (.of K)) := inferInstance
+    have : Subsingleton (AlgebraicGeometry.Spec (.of K)) := inferInstance
+    have : Nonempty (AlgebraicGeometry.Spec (.of K)) := inferInstance
     have : IrreducibleSpace (J C).subscheme :=
-      GeometricallyIrreducible.irreducibleSpace_of_subsingleton
+      AlgebraicGeometry.GeometricallyIrreducible.irreducibleSpace_of_subsingleton
         ((J C).subschemeι ≫ pullback.snd g q)
     have hirr : IsIrreducible (s C) := by
       have h := (IrreducibleSpace.isIrreducible_univ (J C).subscheme).image
         (J C).subschemeι.base (J C).subschemeι.continuous.continuousOn
-      simpa [s, Scheme.IdealSheafData.range_subschemeι] using h
+      simpa [s, AlgebraicGeometry.Scheme.IdealSheafData.range_subschemeι] using h
     exact hirr.2.isPreconnected
   have hEdgeLift (C D : Cs) (hCD : (C.val ∩ D.val).Nonempty) :
       (s C ∩ s D).Nonempty := by
@@ -692,15 +694,15 @@ private theorem exists_open_geometricallyConnected_restrict_of_geometricComponen
       exact hw'⟩
     have hx : f.fiberι y x = KCD.subschemeι w' := by
       simp [x]
-    let : Surjective (Spec.map (CommRingCat.ofHom (algebraMap k K))) := by
-      exact (flat_and_surjective_SpecMap_iff
+    let : AlgebraicGeometry.Surjective (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k K))) := by
+      exact (AlgebraicGeometry.flat_and_surjective_SpecMap_iff
         (CommRingCat.ofHom (algebraMap k K))).mpr
           (RingHom.faithfullyFlat_algebraMap_iff.mpr inferInstance) |>.2
     obtain ⟨z, hz⟩ := (pullback.fst g q).surjective x
     have hK : KCD.subschemeι w' ∈ KCD.support := by
-      rw [← SetLike.mem_coe, ← Scheme.IdealSheafData.range_subschemeι]
+      rw [← SetLike.mem_coe, ← AlgebraicGeometry.Scheme.IdealSheafData.range_subschemeι]
       exact ⟨w', rfl⟩
-    rw [Scheme.IdealSheafData.support_sup] at hK
+    rw [AlgebraicGeometry.Scheme.IdealSheafData.support_sup] at hK
     exact ⟨z, (hs C z).2 (by rw [hz, hx]; exact hK.1), (hs D z).2 (by rw [hz, hx]; exact hK.2)⟩
   have hpath : ∀ C D : Cs, Relation.ReflTransGen
       (fun C D : Cs => (s C ∩ s D).Nonempty) C D := by
@@ -719,7 +721,7 @@ private theorem exists_open_geometricallyConnected_restrict_of_geometricComponen
     exact ⟨C, ⟨z, hzC⟩⟩
   have hconnected : ConnectedSpace Zg :=
     connected_of_intersection_paths s hpre hcover hpath hnonempty
-  have hfiberGC : GeometricallyConnected g :=
+  have hfiberGC : AlgebraicGeometry.GeometricallyConnected g :=
     (geometricallyConnected_iff_connectedSpace_pullback_separableClosure k g).mpr hconnected
   exact (geometricallyConnected_fiber_of_restrict f W y hy).mpr hfiberGC
 
@@ -751,40 +753,40 @@ private theorem etale_algebra_isReduced_of_isDomain
     (Algebra.TensorProduct.includeRight : B →ₐ[R] TensorProduct R K B) hinj
 
 private theorem isReduced_of_finite_etale_over_integral
-    {X Y : Scheme.{u}} (f : X ⟶ Y) [IsFinite f] [Etale f]
-    [IsReduced Y] [IrreducibleSpace Y] : IsReduced X := by
+    {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y) [AlgebraicGeometry.IsFinite f] [AlgebraicGeometry.Etale f]
+    [AlgebraicGeometry.IsReduced Y] [IrreducibleSpace Y] : AlgebraicGeometry.IsReduced X := by
   let 𝒰 := Y.affineCover.pullback₁ f
-  have : ∀ i : 𝒰.I₀, IsReduced (𝒰.X i) := by
+  have : ∀ i : 𝒰.I₀, AlgebraicGeometry.IsReduced (𝒰.X i) := by
     intro i
     let U := Y.affineCover.X i
     let P := 𝒰.X i
     let p : P ⟶ U := pullback.snd f (Y.affineCover.f i)
-    have : IsOpenImmersion (Y.affineCover.f i) := Y.affineCover.map_prop i
-    have : IsReduced U := isReduced_of_isOpenImmersion (Y.affineCover.f i)
+    have : AlgebraicGeometry.IsOpenImmersion (Y.affineCover.f i) := Y.affineCover.map_prop i
+    have : AlgebraicGeometry.IsReduced U := AlgebraicGeometry.isReduced_of_isOpenImmersion (Y.affineCover.f i)
     have : Nonempty (Y.affineCover.X i) := by
       classical
-      dsimp [Scheme.affineCover]
+      dsimp [AlgebraicGeometry.Scheme.affineCover]
       let V := Classical.choose (Y.local_affine i)
       let e := Classical.choice
         (Classical.choose_spec (Classical.choose_spec (Y.local_affine i)))
       exact ⟨e.hom.base ⟨i, V.property⟩⟩
     have : IrreducibleSpace U := (Y.affineCover.f i).isOpenEmbedding.irreducibleSpace
-    have : IsIntegral U := isIntegral_of_irreducibleSpace_of_isReduced U
-    have : IsAffine U := Scheme.isAffine_affineCover Y i
-    have : IsFinite p := (inferInstance : IsFinite (pullback.snd f (Y.affineCover.f i)))
-    have : IsAffineHom p := IsFinite.toIsAffineHom
-    have : IsAffine P := isAffine_of_isAffineHom p
-    have : Etale p := (inferInstance : Etale (pullback.snd f (Y.affineCover.f i)))
+    have : AlgebraicGeometry.IsIntegral U := AlgebraicGeometry.isIntegral_of_irreducibleSpace_of_isReduced U
+    have : AlgebraicGeometry.IsAffine U := AlgebraicGeometry.Scheme.isAffine_affineCover Y i
+    have : AlgebraicGeometry.IsFinite p := (inferInstance : AlgebraicGeometry.IsFinite (pullback.snd f (Y.affineCover.f i)))
+    have : AlgebraicGeometry.IsAffineHom p := AlgebraicGeometry.IsFinite.toIsAffineHom
+    have : AlgebraicGeometry.IsAffine P := AlgebraicGeometry.isAffine_of_isAffineHom p
+    have : AlgebraicGeometry.Etale p := (inferInstance : AlgebraicGeometry.Etale (pullback.snd f (Y.affineCover.f i)))
     have hEtale : (p.appTop).hom.Etale :=
-      HasRingHomProperty.appTop (P := @Etale) p ‹Etale p›
+      AlgebraicGeometry.HasRingHomProperty.appTop (P := @AlgebraicGeometry.Etale) p ‹AlgebraicGeometry.Etale p›
     let : Algebra Γ(U, ⊤) Γ(P, ⊤) := (p.appTop).hom.toAlgebra
     have : Algebra.Etale Γ(U, ⊤) Γ(P, ⊤) := hEtale.toAlgebra
     have : IsDomain Γ(U, ⊤) :=
-      (affine_isIntegral_iff Γ(U, ⊤)).mp inferInstance
+      (AlgebraicGeometry.affine_isIntegral_iff Γ(U, ⊤)).mp inferInstance
     have : _root_.IsReduced ↥Γ(P, ⊤) :=
       etale_algebra_isReduced_of_isDomain (R := ↥Γ(U, ⊤)) (B := ↥Γ(P, ⊤))
-    exact isReduced_of_isAffine_isReduced P
-  exact IsReduced.of_openCover X 𝒰
+    exact AlgebraicGeometry.isReduced_of_isAffine_isReduced P
+  exact AlgebraicGeometry.IsReduced.of_openCover X 𝒰
 
 /-- **Stacks Project, Tag 055G**, granted Tag 0559. A finite type morphism whose fibre over
 the generic point of an irreducible base is geometrically connected has geometrically connected
@@ -794,11 +796,11 @@ No tag is attached: the statement carries the hypothesis `H`, which the Stacks s
 not have. Discharging `H` turns this into Tag 055G. -/
 public theorem exists_open_geometricallyConnected_restrict
     (H : GeometricallyIrreducibleAfterShrinking.{u})
-    {X Y : Scheme.{u}} (f : X ⟶ Y) [IrreducibleSpace Y]
-    [LocallyOfFiniteType f] [QuasiCompact f] (η : Y)
+    {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y) [IrreducibleSpace Y]
+    [AlgebraicGeometry.LocallyOfFiniteType f] [AlgebraicGeometry.QuasiCompact f] (η : Y)
     (hη : IsGenericPoint η Set.univ)
-    [GeometricallyConnected (f.fiberToSpecResidueField η)] :
-    ∃ V : Y.Opens, Nonempty V ∧ GeometricallyConnected (f ∣_ V) := by
+    [AlgebraicGeometry.GeometricallyConnected (f.fiberToSpecResidueField η)] :
+    ∃ V : Y.Opens, Nonempty V ∧ AlgebraicGeometry.GeometricallyConnected (f ∣_ V) := by
   classical
   let Y₀ := Y.nilradical.subscheme
   let r : Y₀ ⟶ Y := Y.nilradical.subschemeι
@@ -808,7 +810,7 @@ public theorem exists_open_geometricallyConnected_restrict
     (inferInstance : UniversalHomeomorphism r)
       |>.universally_isHomeomorph _ _ _ IsPullback.of_id_snd
   let eRed := hrHomeo.homeomorph r
-  have : IsReduced Y₀ := isReduced_nilradical_subscheme Y
+  have : AlgebraicGeometry.IsReduced Y₀ := isReduced_nilradical_subscheme Y
   have : IrreducibleSpace Y₀ := eRed.irreducibleSpace_iff.mpr inferInstance
   let η₀ : Y₀ := eRed.symm η
   have hη₀ : IsGenericPoint η₀ Set.univ := by
@@ -827,35 +829,35 @@ public theorem exists_open_geometricallyConnected_restrict
   have hcountRed := congrFun
     (numGeometricConnectedComponents_eq_of_isPullback f f₀
       (pullback.fst f r) r hpbRed) η₀
-  have hGCη : GeometricallyConnected (f.fiberToSpecResidueField η) := inferInstance
+  have hGCη : AlgebraicGeometry.GeometricallyConnected (f.fiberToSpecResidueField η) := inferInstance
   have hcountOne : numGeometricConnectedComponents f η = 1 :=
     (geometricallyConnected_iff_numGeometricConnectedComponents_eq_one f η).mp hGCη
-  have hGCη₀ : GeometricallyConnected (f₀.fiberToSpecResidueField η₀) := by
+  have hGCη₀ : AlgebraicGeometry.GeometricallyConnected (f₀.fiberToSpecResidueField η₀) := by
     apply (geometricallyConnected_iff_numGeometricConnectedComponents_eq_one f₀ η₀).mpr
     calc
       numGeometricConnectedComponents f₀ η₀ =
           numGeometricConnectedComponents f (r η₀) := hcountRed
       _ = 1 := by rw [hrη]; exact hcountOne
-  let : LocallyOfFiniteType f₀ := inferInstance
-  let : QuasiCompact f₀ := inferInstance
+  let : AlgebraicGeometry.LocallyOfFiniteType f₀ := inferInstance
+  let : AlgebraicGeometry.QuasiCompact f₀ := inferInstance
   obtain ⟨V₀, hV₀ne, Y', g, hgSurj, hgFinite, hgEtale, hYirr, hYaff,
       hpull, hg'Surj, hg'Finite, hg'Etale, hgeneric⟩ :=
     exists_nonemptyOpen_finiteEtale_cover_geometricallyIrreducible_genericFiber f₀
   let : IrreducibleSpace Y' := hYirr
-  let : IsReduced V₀.toScheme := inferInstance
+  let : AlgebraicGeometry.IsReduced V₀.toScheme := inferInstance
   have : Nonempty (V₀ : Set Y₀) := by
     obtain ⟨y, hy⟩ := hV₀ne
     exact ⟨⟨y, hy⟩⟩
   have : IrreducibleSpace V₀.toScheme := by
     change IrreducibleSpace (V₀ : Set Y₀)
     exact V₀.is_open'.isOpenEmbedding_subtypeVal.irreducibleSpace
-  let : IsFinite g := hgFinite
-  let : Etale g := hgEtale
-  let : IsReduced Y' := isReduced_of_finite_etale_over_integral g
+  let : AlgebraicGeometry.IsFinite g := hgFinite
+  let : AlgebraicGeometry.Etale g := hgEtale
+  let : AlgebraicGeometry.IsReduced Y' := isReduced_of_finite_etale_over_integral g
   let k := g ≫ V₀.ι
   let f' := pullback.fst k f₀
-  let : LocallyOfFiniteType f' := inferInstance
-  let : QuasiCompact f' := inferInstance
+  let : AlgebraicGeometry.LocallyOfFiniteType f' := inferInstance
+  let : AlgebraicGeometry.QuasiCompact f' := inferInstance
   let η' : Y' := genericPoint Y'
   have hη' : IsGenericPoint η' Set.univ := genericPoint_spec Y'
   have hkrange : Set.range k.base = (V₀ : Set Y₀) := by
@@ -864,7 +866,7 @@ public theorem exists_open_geometricallyConnected_restrict
     · rintro ⟨z, rfl⟩
       exact (g z).property
     · intro hy
-      let : Surjective g := hgSurj
+      let : AlgebraicGeometry.Surjective g := hgSurj
       obtain ⟨z, hz⟩ := g.surjective ⟨y, hy⟩
       refine ⟨z, ?_⟩
       change V₀.ι (g z) = y
@@ -890,7 +892,7 @@ public theorem exists_open_geometricallyConnected_restrict
   have hcountCover := congrFun
     (numGeometricConnectedComponents_eq_of_isPullback f₀ f'
       (pullback.snd k f₀) k hpbCover) η'
-  have hGCη' : GeometricallyConnected (f'.fiberToSpecResidueField η') := by
+  have hGCη' : AlgebraicGeometry.GeometricallyConnected (f'.fiberToSpecResidueField η') := by
     apply (geometricallyConnected_iff_numGeometricConnectedComponents_eq_one f' η').mpr
     calc
       numGeometricConnectedComponents f' η' =
@@ -898,21 +900,21 @@ public theorem exists_open_geometricallyConnected_restrict
       _ = 1 := by rw [hηeq]; exact
         (geometricallyConnected_iff_numGeometricConnectedComponents_eq_one f₀ η₀).mp hGCη₀
   have hcomponents : ∀ C : irreducibleComponents (f'.fiber η'),
-      GeometricallyIrreducible
-        ((Scheme.IdealSheafData.vanishingIdeal
+      AlgebraicGeometry.GeometricallyIrreducible
+        ((AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal
           ⟨C.val, isClosed_of_mem_irreducibleComponents C.val C.property⟩).subschemeι ≫
             f'.fiberToSpecResidueField η') := by
     intro C
     exact hgeneric η' hη' C
-  let : GeometricallyConnected (f'.fiberToSpecResidueField η') := hGCη'
+  let : AlgebraicGeometry.GeometricallyConnected (f'.fiberToSpecResidueField η') := hGCη'
   obtain ⟨W, hWne, hWGC⟩ :=
     exists_open_geometricallyConnected_restrict_of_geometricComponents
       H f' η' hη' hcomponents
   have hkOpen : IsOpenMap k := by
     dsimp [k]
-    let : Etale g := hgEtale
+    let : AlgebraicGeometry.Etale g := hgEtale
     exact IsOpenMap.comp (f := g) (g := V₀.ι)
-      V₀.ι.isOpenMap (Scheme.Hom.isOpenMap g)
+      V₀.ι.isOpenMap (AlgebraicGeometry.Scheme.Hom.isOpenMap g)
   let U₀ : Y₀.Opens := ⟨k.base '' (W : Set Y'), hkOpen _ W.is_open'⟩
   have hU₀ne : Nonempty U₀ := by
     obtain ⟨z, hz⟩ := hWne
@@ -920,8 +922,8 @@ public theorem exists_open_geometricallyConnected_restrict
   have hcountF₀ (y : Y₀) (hy : y ∈ U₀) :
       numGeometricConnectedComponents f₀ y = 1 := by
     obtain ⟨z, hzW, hzy⟩ := hy
-    have hGCz : GeometricallyConnected (f'.fiberToSpecResidueField z) := by
-      have hfib := (GeometricallyConnected.iff_geometricallyConnected_fiber
+    have hGCz : AlgebraicGeometry.GeometricallyConnected (f'.fiberToSpecResidueField z) := by
+      have hfib := (AlgebraicGeometry.GeometricallyConnected.iff_geometricallyConnected_fiber
         (f := f' ∣_ W)).mp hWGC ⟨z, hzW⟩
       exact (geometricallyConnected_fiber_of_restrict f' W z hzW).mp hfib
     have hcntz := (geometricallyConnected_iff_numGeometricConnectedComponents_eq_one f' z).mp hGCz
@@ -938,7 +940,7 @@ public theorem exists_open_geometricallyConnected_restrict
   refine ⟨V, ?_, ?_⟩
   · obtain ⟨y, hy⟩ := hU₀ne
     exact ⟨⟨r y, ⟨y, hy, rfl⟩⟩⟩
-  rw [GeometricallyConnected.iff_geometricallyConnected_fiber]
+  rw [AlgebraicGeometry.GeometricallyConnected.iff_geometricallyConnected_fiber]
   intro yV
   let y : Y := V.ι yV
   have hy : y ∈ V := yV.property
@@ -955,7 +957,7 @@ public theorem exists_open_geometricallyConnected_restrict
       _ = 1 := hcountF₀ y₀ hy₀
   have hrestrCount := congrFun
     (numGeometricConnectedComponents_eq_of_isPullback f
-      (f ∣_ V) (f ⁻¹ᵁ V).ι V.ι (isPullback_morphismRestrict f V).flip) yV
+      (f ∣_ V) (f ⁻¹ᵁ V).ι V.ι (AlgebraicGeometry.isPullback_morphismRestrict f V).flip) yV
   apply (geometricallyConnected_iff_numGeometricConnectedComponents_eq_one (f ∣_ V) yV).mpr
   calc
     numGeometricConnectedComponents (f ∣_ V) yV =
@@ -963,3 +965,4 @@ public theorem exists_open_geometricallyConnected_restrict
     _ = 1 := hcountf
 
 end AlgebraicGeometry
+end Stacks

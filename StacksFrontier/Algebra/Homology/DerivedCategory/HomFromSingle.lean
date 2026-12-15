@@ -25,9 +25,10 @@ morphisms `𝒪[0] ⟶ E` as global sections of `H⁰(E)`.
   of degrees `≤ -1` the object `A[0]` admits only zero morphisms.
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory Limits Pretriangulated
+open _root_.CategoryTheory Limits Pretriangulated
 
 universe w v u
 
@@ -69,20 +70,21 @@ lemma Triangle.bijective_comp_mor₁ (T : Triangle D) (hT : T ∈ distTriang D) 
 end CategoryTheory.Pretriangulated
 
 namespace DerivedCategory
+open scoped _root_.DerivedCategory
 
 variable {C : Type u} [Category.{v} C] [Abelian C] [HasDerivedCategory.{w} C]
 
-open TStructure
+open _root_.DerivedCategory.TStructure
 
 /-- `H⁰` is bijective on morphisms between objects of degree zero. -/
 lemma bijective_homologyFunctor_map_of_isGE_of_isLE (A : C) (H : DerivedCategory C)
     [H.IsGE 0] [H.IsLE 0] :
-    Function.Bijective (fun z : (singleFunctor C 0).obj A ⟶ H => (homologyFunctor C 0).map z) := by
+    Function.Bijective (fun z : (_root_.DerivedCategory.singleFunctor C 0).obj A ⟶ H => (_root_.DerivedCategory.homologyFunctor C 0).map z) := by
   obtain ⟨B, ⟨e⟩⟩ := H.exists_iso_singleFunctor_obj_of_isGE_of_isLE 0
-  let φ := singleFunctorCompHomologyFunctorIso C 0
-  let ff := Functor.FullyFaithful.ofFullyFaithful (singleFunctor C 0)
-  have key : (fun z : (singleFunctor C 0).obj A ⟶ H => (homologyFunctor C 0).map z) =
-      (fun g : A ⟶ B => φ.hom.app A ≫ g ≫ φ.inv.app B ≫ (homologyFunctor C 0).map e.inv) ∘
+  let φ := _root_.DerivedCategory.singleFunctorCompHomologyFunctorIso C 0
+  let ff := Functor.FullyFaithful.ofFullyFaithful (_root_.DerivedCategory.singleFunctor C 0)
+  have key : (fun z : (_root_.DerivedCategory.singleFunctor C 0).obj A ⟶ H => (_root_.DerivedCategory.homologyFunctor C 0).map z) =
+      (fun g : A ⟶ B => φ.hom.app A ≫ g ≫ φ.inv.app B ≫ (_root_.DerivedCategory.homologyFunctor C 0).map e.inv) ∘
         ff.preimage ∘ (fun z => z ≫ e.hom) := by
     funext z
     simp only [Function.comp_apply]
@@ -92,9 +94,9 @@ lemma bijective_homologyFunctor_map_of_isGE_of_isLE (A : C) (H : DerivedCategory
       ← Functor.map_comp, Category.assoc, e.hom_inv_id, Category.comp_id]
   rw [key]
   refine Function.Bijective.comp ?_ (Function.Bijective.comp ff.homEquiv.symm.bijective ?_)
-  · refine ⟨fun g₁ g₂ hg => ?_, fun y => ⟨φ.inv.app A ≫ y ≫ (homologyFunctor C 0).map e.hom ≫
+  · refine ⟨fun g₁ g₂ hg => ?_, fun y => ⟨φ.inv.app A ≫ y ≫ (_root_.DerivedCategory.homologyFunctor C 0).map e.hom ≫
       φ.hom.app B, ?_⟩⟩
-    · have := congrArg (fun k => φ.inv.app A ≫ k ≫ (homologyFunctor C 0).map e.hom ≫
+    · have := congrArg (fun k => φ.inv.app A ≫ k ≫ (_root_.DerivedCategory.homologyFunctor C 0).map e.hom ≫
         φ.hom.app B) hg
       simpa [← Functor.map_comp] using this
     · simp [← Functor.map_comp]
@@ -109,17 +111,17 @@ theorem bijective_homologyFunctor_map_singleFunctor (A : C) (P : ObjectProperty 
     (hPle : ∀ (X : DerivedCategory C) (n : ℤ), P X → P ((t.truncLE n).obj X))
     (hPshift : ∀ (X : DerivedCategory C), P X → P (X⟦(1 : ℤ)⟧))
     (hP : ∀ (X : DerivedCategory C), P X → X.IsLE (-1) →
-      ∀ f : (singleFunctor C 0).obj A ⟶ X, f = 0)
+      ∀ f : (_root_.DerivedCategory.singleFunctor C 0).obj A ⟶ X, f = 0)
     (E : DerivedCategory C) (hE : P E) :
-    Function.Bijective (fun x : (singleFunctor C 0).obj A ⟶ E => (homologyFunctor C 0).map x) := by
-  set S := (singleFunctor C 0).obj A
+    Function.Bijective (fun x : (_root_.DerivedCategory.singleFunctor C 0).obj A ⟶ E => (_root_.DerivedCategory.homologyFunctor C 0).map x) := by
+  set S := (_root_.DerivedCategory.singleFunctor C 0).obj A
   set E₀ := (t.truncLE 0).obj E
   set ι₀ := (t.truncLEι 0).app E
   set H := (t.truncGE 0).obj E₀
   set π := (t.truncGEπ 0).app E₀
   -- Step 1: morphisms into `E` are morphisms into `τ_{≤ 0} E`.
   have h1 : Function.Bijective (fun y : S ⟶ E₀ => y ≫ ι₀) :=
-    Triangle.bijective_comp_mor₁ _ (t.triangleLEGE_distinguished 0 1 rfl E) S
+    CategoryTheory.Pretriangulated.Triangle.bijective_comp_mor₁ _ (t.triangleLEGE_distinguished 0 1 rfl E) S
       (fun f => t.zero_of_isLE_of_isGE f 0 1 (by omega) inferInstance
         (inferInstanceAs (t.IsGE ((t.truncGE 1).obj E) 1))) (fun f => by
         have : ((t.truncGE 1).obj E⟦(-1 : ℤ)⟧).IsGE 2 :=
@@ -129,7 +131,7 @@ theorem bijective_homologyFunctor_map_singleFunctor (A : C) (P : ObjectProperty 
   have hPE₀ : P E₀ := hPle E 0 hE
   have hP₁ : P ((t.truncLE (-1)).obj E₀) := hPle E₀ (-1) hPE₀
   have h2 : Function.Bijective (fun y : S ⟶ E₀ => y ≫ π) :=
-    Triangle.bijective_comp_mor₂ _ (t.triangleLEGE_distinguished (-1) 0 (by omega) E₀) S
+    CategoryTheory.Pretriangulated.Triangle.bijective_comp_mor₂ _ (t.triangleLEGE_distinguished (-1) 0 (by omega) E₀) S
       (fun f => hP _ hP₁ inferInstance f)
       (fun f => by
         have : (((t.truncLE (-1)).obj E₀)⟦(1 : ℤ)⟧).IsLE (-2) :=
@@ -137,24 +139,25 @@ theorem bijective_homologyFunctor_map_singleFunctor (A : C) (P : ObjectProperty 
         exact hP _ (hPshift _ hP₁) (t.isLE_of_le _ (-2) (-1) (by omega)) f)
   -- Step 3: `H⁰` is bijective on morphisms into the object `H` of degree zero.
   have h3 := bijective_homologyFunctor_map_of_isGE_of_isLE A H
-  have hι : IsIso ((homologyFunctor C 0).map ι₀) :=
+  have hι : IsIso ((_root_.DerivedCategory.homologyFunctor C 0).map ι₀) :=
     isIso_homologyFunctor_map_truncLTι (0 + 1) 0 (by omega) E
-  have hπ : IsIso ((homologyFunctor C 0).map π) :=
+  have hπ : IsIso ((_root_.DerivedCategory.homologyFunctor C 0).map π) :=
     isIso_homologyFunctor_map_truncGEπ 0 0 le_rfl E₀
-  have key : (fun x : S ⟶ E => (homologyFunctor C 0).map x) ∘ (fun y : S ⟶ E₀ => y ≫ ι₀) =
-      (fun g => g ≫ inv ((homologyFunctor C 0).map π) ≫ (homologyFunctor C 0).map ι₀) ∘
-        (fun z : S ⟶ H => (homologyFunctor C 0).map z) ∘ (fun y : S ⟶ E₀ => y ≫ π) := by
+  have key : (fun x : S ⟶ E => (_root_.DerivedCategory.homologyFunctor C 0).map x) ∘ (fun y : S ⟶ E₀ => y ≫ ι₀) =
+      (fun g => g ≫ inv ((_root_.DerivedCategory.homologyFunctor C 0).map π) ≫ (_root_.DerivedCategory.homologyFunctor C 0).map ι₀) ∘
+        (fun z : S ⟶ H => (_root_.DerivedCategory.homologyFunctor C 0).map z) ∘ (fun y : S ⟶ E₀ => y ≫ π) := by
     funext y
     simp
   have hrhs : Function.Bijective
-      ((fun g => g ≫ inv ((homologyFunctor C 0).map π) ≫ (homologyFunctor C 0).map ι₀) ∘
-        (fun z : S ⟶ H => (homologyFunctor C 0).map z) ∘ (fun y : S ⟶ E₀ => y ≫ π)) := by
+      ((fun g => g ≫ inv ((_root_.DerivedCategory.homologyFunctor C 0).map π) ≫ (_root_.DerivedCategory.homologyFunctor C 0).map ι₀) ∘
+        (fun z : S ⟶ H => (_root_.DerivedCategory.homologyFunctor C 0).map z) ∘ (fun y : S ⟶ E₀ => y ≫ π)) := by
     refine Function.Bijective.comp ?_ (h3.comp h2)
     refine ⟨fun g₁ g₂ hg => by simpa [cancel_mono] using hg,
-      fun y => ⟨y ≫ inv ((homologyFunctor C 0).map ι₀) ≫ (homologyFunctor C 0).map π, by simp⟩⟩
+      fun y => ⟨y ≫ inv ((_root_.DerivedCategory.homologyFunctor C 0).map ι₀) ≫ (_root_.DerivedCategory.homologyFunctor C 0).map π, by simp⟩⟩
   rw [← key] at hrhs
   exact (Function.Bijective.of_comp_iff _ h1).1 hrhs
 
 end DerivedCategory
 
 end
+end Stacks

@@ -38,15 +38,17 @@ of `Y` into the open and closed subspaces where the rank of `ℰ` is `r`, as in 
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] pointTopology
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S} {Y : AlgebraicSpaces B S hS}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S} {Y : AlgebraicSpaces B S hS}
   (M : Modules.{u, u} B S hS Y.obj Y.property)
 
 /-- The complement of a rank locus of a finite locally free module is the union of the other
@@ -104,3 +106,4 @@ theorem isFiniteLocallyFreeOfRank_modulePullback_rankSubspace
     (range_pointsMap_ι_rankSubspace M n).le
 
 end AlgebraicGeometry.Space
+end Stacks

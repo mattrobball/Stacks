@@ -53,8 +53,8 @@ open AlgebraicGeometry CategoryTheory CategoryTheory.Limits
 
 namespace Stacks.RelativeCech
 
-attribute [local instance] Stack.hasSheafify_associatedTopology_of_essentiallySmall
-  Stack.wEqualsLocallyBijective_associatedTopology_of_essentiallySmall
+attribute [local instance] AlgebraicGeometry.Stack.hasSheafify_associatedTopology_of_essentiallySmall
+  AlgebraicGeometry.Stack.wEqualsLocallyBijective_associatedTopology_of_essentiallySmall
 
 universe u v₁ v₂ v₃ w₁ w₂ w₃ a
 
@@ -65,8 +65,8 @@ variable (B : AlgebraicGeometry.BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contai
   (q : 𝒳 ⥤ AlgebraicGeometry.BigFppfOver B S hS)
   (r : 𝒴 ⥤ AlgebraicGeometry.BigFppfOver B S hS)
   (f : 𝒰 ⥤ 𝒳) (g : 𝒳 ⥤ 𝒴) (τ : AlgebraicGeometry.SiteKind)
-  (hp : p.IsFiberedInGroupoids) (hq : q.IsFiberedInGroupoids) (hr : r.IsFiberedInGroupoids)
-  (hf : p.IsFibredOneMorphism q f) (hg : q.IsFibredOneMorphism r g)
+  (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p)) (hq : (CategoryTheory.Functor.IsFiberedInGroupoids q)) (hr : (CategoryTheory.Functor.IsFiberedInGroupoids r))
+  (hf : (CategoryTheory.Functor.IsFibredOneMorphism p q f)) (hg : (CategoryTheory.Functor.IsFibredOneMorphism q r g))
 
 include hp hq hr hf hg in
 /-- **Stacks 072E.** Let `f : 𝒰 ⥤ 𝒳` and `g : 𝒳 ⥤ 𝒴` be `1`-morphisms of categories fibred in

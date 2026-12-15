@@ -12,7 +12,9 @@ states the existence and uniqueness theorems for both odd and even variables.
 
 @[expose] public section
 
+namespace Stacks
 namespace DividedPowers.TateResolution
+open scoped _root_.DividedPowers
 
 attribute [local implicit_reducible] TwistedModule
 
@@ -558,3 +560,4 @@ public theorem existsUnique_gradedDerivation_evenVariableAlgebra
   exact evenPolynomialDifferential_unique 𝒜 γ dA d hd f dExt' h'.2.1 h'.2.2.1
 
 end DividedPowers.TateResolution
+end Stacks

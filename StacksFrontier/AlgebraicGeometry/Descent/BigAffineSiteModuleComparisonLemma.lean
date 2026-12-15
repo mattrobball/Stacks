@@ -77,15 +77,17 @@ free section universe `w`; nothing here replaces it.
 * [Stacks Project, Tag 03DL](https://stacks.math.columbia.edu/tag/03DL)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- The affine objects of the big fppf site over `S` form an essentially small category, which
 `AlgebraicGeometry.essentiallySmall_bigAffineFppf` proves; recorded here as an instance, which
@@ -170,3 +172,4 @@ public theorem bigAffineFppf_isRestrictedAssociatedModule_of_canonicalMap_isIso
 end AlgebraicGeometry
 
 end
+end Stacks

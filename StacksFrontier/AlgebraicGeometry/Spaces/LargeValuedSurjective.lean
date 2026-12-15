@@ -71,15 +71,17 @@ identity is the point looked for. The algebraic-space axioms are never used.
 * [Stacks Project, Tag 04EX](https://stacks.math.columbia.edu/tag/04EX)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe w u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- A morphism of presheaves on the big fppf site of `S` with values in a universe `max w u`
 independent of the universe `u` of the schemes is *surjective* when the induced map on their
@@ -94,7 +96,7 @@ it is representable relative to the universe-lifted Yoneda embedding and the mor
 underlying every represented base change of it has `P`. This is
 `AlgebraicGeometry.Space.HasSchemeProperty` with the scheme-valued points taken to be the
 morphisms out of `CategoryTheory.uliftYoneda.{w}.obj U`. -/
-abbrev HasSchemePropertyULift (P : MorphismProperty Scheme.{u})
+abbrev HasSchemePropertyULift (P : MorphismProperty AlgebraicGeometry.Scheme.{u})
     {F G : (BigFppfOver B S hS)ᵒᵖ ⥤ Type (max w u)} (a : F ⟶ G) : Prop :=
   (MorphismProperty.inverseImage P (BigFppfOver.toScheme B S hS)).relative (uliftYoneda.{w}) a
 
@@ -106,10 +108,10 @@ immersion. -/
 abbrev IsRepresentableThickeningULift
     {F G : (BigFppfOver B S hS)ᵒᵖ ⥤ Type (max w u)} (a : F ⟶ G) : Prop :=
   HasSchemePropertyULift.{w} B S hS
-    (@Stacks.Thickenings.IsThickening.{u} : MorphismProperty Scheme.{u}) a
+    (@Stacks.Thickenings.IsThickening.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}) a
 
 variable (F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type (max w u))
-variable (P : ObjectProperty Scheme.{u}) [P.IsLocal Scheme.etalePrecoverage]
+variable (P : ObjectProperty AlgebraicGeometry.Scheme.{u}) [P.IsLocal AlgebraicGeometry.Scheme.etalePrecoverage]
 
 /-- A presheaf on the big fppf site of `S` with values in a universe `max w u` independent of
 the universe `u` of the schemes *has an étale-local property `P` of schemes* when it admits a
@@ -119,9 +121,9 @@ morphisms out of `CategoryTheory.uliftYoneda.{w}.obj U`. -/
 abbrev HasEtaleLocalPropertyULift : Prop :=
   ∃ (U : BigFppfOver B S hS) (f : (uliftYoneda.{w}).obj U ⟶ F),
     HasSchemePropertyULift.{w} B S hS
-      (@_root_.AlgebraicGeometry.Surjective.{u} : MorphismProperty Scheme.{u}) f ∧
+      (@_root_.AlgebraicGeometry.Surjective.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}) f ∧
     HasSchemePropertyULift.{w} B S hS
-      (@_root_.AlgebraicGeometry.Etale.{u} : MorphismProperty Scheme.{u}) f ∧
+      (@_root_.AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}) f ∧
     P ((BigFppfOver.toScheme B S hS).obj U)
 
 /-- Compatible points of the two middle terms of a cartesian square of presheaves on the big
@@ -177,3 +179,4 @@ theorem exists_point_of_isPullbackULift
 end AlgebraicGeometry.Space
 
 end
+end Stacks

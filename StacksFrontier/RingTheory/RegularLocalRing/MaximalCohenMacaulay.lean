@@ -52,6 +52,7 @@ Lift a basis of `M / xM` over `R / xR` to elements `v i` of `M`. The induced map
 has all coefficients divisible by `x`, so the kernel `K` satisfies `K ≤ xK` and hence vanishes.
 -/
 
+namespace Stacks
 @[expose] public section
 
 open IsLocalRing
@@ -2077,3 +2078,4 @@ public theorem isMaximalCohenMacaulay_of_exists_isRegular (R : Type*) [CommRing 
   exact_mod_cast Module.le_depth_of_isRegular (maximalIdeal R) hmem hreg
 
 end
+end Stacks

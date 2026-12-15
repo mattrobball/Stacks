@@ -29,6 +29,7 @@ source uses it only for `g ≥ 2`.
 
 @[expose] public section
 
+namespace Stacks
 namespace AlgebraicGeometry.SemistableReduction
 
 /-- The genus-dependent degree bound used in the semistable reduction theorem.
@@ -39,3 +40,4 @@ public noncomputable def semistableReductionDegreeBound (g : ℕ) : ℕ :=
   (2 * g - 2) * (ℓ ^ (2 * g)).factorial
 
 end AlgebraicGeometry.SemistableReduction
+end Stacks

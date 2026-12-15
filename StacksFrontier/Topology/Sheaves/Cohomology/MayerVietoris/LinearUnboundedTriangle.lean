@@ -60,7 +60,7 @@ The long exact cohomology sequence obtained from this triangle is
 
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits Opposite TopologicalSpace
 open CategoryTheory.Pretriangulated
-open RingedSpaceModuleAdjunction
+open _root_.Stacks.RingedSpaceModuleAdjunction
 open Stacks.Cohomology.GlobalKunneth (baseRing)
 open Stacks.Cohomology.LinearDerivedSections
 

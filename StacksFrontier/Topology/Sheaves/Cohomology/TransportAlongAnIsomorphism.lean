@@ -30,7 +30,7 @@ only on the isomorphism class of their argument.
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry TopologicalSpace
-open StrictlyPerfect RingedSpaceModuleAdjunction
+open _root_.Stacks.StrictlyPerfect _root_.Stacks.RingedSpaceModuleAdjunction
 open Stacks.Cohomology.DerivedAdjunctionOnRingedSpaces (derivedPullback)
 open Stacks.Cohomology.DerivedPullbackAlongIso (derivedPullbackHomInvIso)
 

@@ -57,6 +57,7 @@ polynomial's numerator by `X` always lands it in `A`.
 * [Stacks Project, Tag 0DJC](https://stacks.math.columbia.edu/tag/0DJC)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits
@@ -64,6 +65,7 @@ open CategoryTheory CategoryTheory.Limits
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 variable (k K : Type u) [Field k] [Field K] [Algebra k K]
 
@@ -265,44 +267,44 @@ theorem isLocalization_away_pinchedX :
 
 [Stacks Project, Tag 0DJC](https://stacks.math.columbia.edu/tag/0DJC) -/
 def pinchedPuncturedChart :
-    Spec (.of (LaurentPolynomial K)) ⟶ Spec (.of (pinchedPolynomialRing k K)) :=
-  Spec.map (CommRingCat.ofHom (pinchedToLaurent k K))
+    AlgebraicGeometry.Spec (.of (LaurentPolynomial K)) ⟶ AlgebraicGeometry.Spec (.of (pinchedPolynomialRing k K)) :=
+  AlgebraicGeometry.Spec.map (CommRingCat.ofHom (pinchedToLaurent k K))
 
 /-- The affine part of the normalization map, `Spec K[X] ⟶ Spec A`, induced by the inclusion
 `A ⊆ K[X]`.
 
 [Stacks Project, Tag 0DJC](https://stacks.math.columbia.edu/tag/0DJC) -/
 def pinchedNormalizationAffineChart :
-    Spec (.of (Polynomial K)) ⟶ Spec (.of (pinchedPolynomialRing k K)) :=
-  Spec.map (CommRingCat.ofHom (Subring.subtype (pinchedPolynomialRing k K)))
+    AlgebraicGeometry.Spec (.of (Polynomial K)) ⟶ AlgebraicGeometry.Spec (.of (pinchedPolynomialRing k K)) :=
+  AlgebraicGeometry.Spec.map (CommRingCat.ofHom (Subring.subtype (pinchedPolynomialRing k K)))
 
 /-- The punctured chart is an open immersion, being the spectrum of a localization of the
 pinched coordinate ring away from the coordinate `X`.
 
 [Stacks Project, Tag 0DJC](https://stacks.math.columbia.edu/tag/0DJC) -/
 instance isOpenImmersion_pinchedPuncturedChart :
-    IsOpenImmersion (pinchedPuncturedChart k K) := by
+    AlgebraicGeometry.IsOpenImmersion (pinchedPuncturedChart k K) := by
   let : Algebra (pinchedPolynomialRing k K) (LaurentPolynomial K) :=
     (pinchedToLaurent k K).toAlgebra
   have : IsLocalization.Away (pinchedX k K) (LaurentPolynomial K) :=
     isLocalization_away_pinchedX k K
-  exact IsOpenImmersion.of_isLocalization (pinchedX k K)
+  exact AlgebraicGeometry.IsOpenImmersion.of_isLocalization (pinchedX k K)
 
 /-- The affine normalization chart is a finite morphism when `K/k` is finite.
 
 [Stacks Project, Tag 0DJC](https://stacks.math.columbia.edu/tag/0DJC) -/
 instance isFinite_pinchedNormalizationAffineChart [Module.Finite k K] :
-    IsFinite (pinchedNormalizationAffineChart k K) := by
-  change IsFinite (Spec.map (CommRingCat.ofHom
+    AlgebraicGeometry.IsFinite (pinchedNormalizationAffineChart k K) := by
+  change AlgebraicGeometry.IsFinite (AlgebraicGeometry.Spec.map (CommRingCat.ofHom
     (algebraMap (pinchedPolynomialRing k K) (Polynomial K))))
-  exact (IsFinite.SpecMap_iff _).mpr (RingHom.finite_algebraMap.mpr inferInstance)
+  exact (AlgebraicGeometry.IsFinite.SpecMap_iff _).mpr (RingHom.finite_algebraMap.mpr inferInstance)
 
 /-- The affine normalization chart is surjective: an integral extension with injective
 structure map induces a surjection on spectra.
 
 [Stacks Project, Tag 0DJC](https://stacks.math.columbia.edu/tag/0DJC) -/
 instance surjective_pinchedNormalizationAffineChart [Module.Finite k K] :
-    Surjective (pinchedNormalizationAffineChart k K) :=
+    AlgebraicGeometry.Surjective (pinchedNormalizationAffineChart k K) :=
   ⟨RingHom.IsIntegral.comap_surjective
     ((RingHom.finite_algebraMap.mpr (pinchedPolynomialRing.instModuleFinite k K)).to_isIntegral)
     Subtype.val_injective⟩
@@ -313,13 +315,13 @@ theorem projectiveLinePuncturedChart_comp_pinchedNormalizationAffineChart :
     projectiveLinePuncturedChart K ≫ pinchedNormalizationAffineChart k K =
       pinchedPuncturedChart k K := by
   simp only [projectiveLinePuncturedChart, pinchedNormalizationAffineChart,
-    pinchedPuncturedChart, ← Spec.map_comp]
+    pinchedPuncturedChart, ← AlgebraicGeometry.Spec.map_comp]
   rfl
 
 /-- The pinched point of `Spec A`: the image of the origin of the affine line over `K`.
 
 [Stacks Project, Tag 0DJC](https://stacks.math.columbia.edu/tag/0DJC) -/
-def pinchedOrigin : Spec (.of (pinchedPolynomialRing k K)) :=
+def pinchedOrigin : AlgebraicGeometry.Spec (.of (pinchedPolynomialRing k K)) :=
   PrimeSpectrum.comap (Subring.subtype (pinchedPolynomialRing k K)) (affineLineOrigin K)
 
 /-- The pinched point is cut out by the contraction of the ideal `(X)` of `K[X]`. -/
@@ -373,7 +375,7 @@ theorem pinchedPuncturedChart_range [Module.Finite k K] :
 /-- The affine line over a field has Krull dimension one: the Krull dimension of a spectrum is
 the Krull dimension of the ring, and `dim K[X] = dim K + 1 = 1`. -/
 theorem topologicalKrullDim_spec_polynomial :
-    topologicalKrullDim (Spec (.of (Polynomial K))) = 1 := by
+    topologicalKrullDim (AlgebraicGeometry.Spec (.of (Polynomial K))) = 1 := by
   change topologicalKrullDim (PrimeSpectrum (Polynomial K)) = 1
   rw [PrimeSpectrum.topologicalKrullDim_eq_ringKrullDim,
     Polynomial.ringKrullDim_of_isNoetherianRing, ringKrullDim_eq_zero_of_field]
@@ -382,10 +384,11 @@ theorem topologicalKrullDim_spec_polynomial :
 /-- The pinched affine model has dimension one, since it is the target of a finite surjective
 map from the affine line. -/
 theorem topologicalKrullDim_spec_pinchedPolynomialRing [Module.Finite k K] :
-    topologicalKrullDim (Spec (.of (pinchedPolynomialRing k K))) = 1 :=
+    topologicalKrullDim (AlgebraicGeometry.Spec (.of (pinchedPolynomialRing k K))) = 1 :=
   (topologicalKrullDim_eq_of_isIntegralHom_of_surjective
     (pinchedNormalizationAffineChart k K)).symm.trans (topologicalKrullDim_spec_polynomial K)
 
 end AlgebraicGeometry
 
 end
+end Stacks

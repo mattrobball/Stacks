@@ -104,7 +104,7 @@ variable {C : Type u} [Category.{v} C] {J : GrothendieckTopology C} {R : Sheaf J
 carries a global presentation of `M`.  Membership depends only on the source, and is downward
 closed because a global presentation restricts along any morphism. -/
 def presentedSieve (M : SheafOfModules.{t} R) (x : C) : Sieve x where
-  arrows Y _ := (M.over Y).HasGlobalPresentation
+  arrows Y _ := (Stacks.SheafOfModules.HasGlobalPresentation (M.over Y))
   downward_closed hf g := hasGlobalPresentation_overMap M g hf
 
 /-- The pullback of `presentedSieve M x` along any morphism `g : y ⟶ x` is `presentedSieve M y`:
@@ -123,13 +123,13 @@ theorem presentedSieve_mem_of_hom (M : SheafOfModules.{t} R) {x y : C} (g : y �
 quasi-coherent as soon as, for every object `x` of the site, the arrows into `x` whose source
 carries a global presentation form a covering sieve. -/
 theorem isQuasicoherentOnSite_of_presentedSieve_mem (M : SheafOfModules.{t} R)
-    (h : ∀ x : C, presentedSieve M x ∈ J x) : M.IsQuasicoherentOnSite where
+    (h : ∀ x : C, presentedSieve M x ∈ J x) : (Stacks.SheafOfModules.IsQuasicoherentOnSite M) where
   locally_hasGlobalPresentation x := by
-    refine ⟨Σ y : C, {g : y ⟶ x // (M.over y).HasGlobalPresentation},
+    refine ⟨Σ y : C, {g : y ⟶ x // (Stacks.SheafOfModules.HasGlobalPresentation (M.over y))},
       fun i => i.1, fun i => i.2.val, ?_, fun i => i.2.property⟩
     refine J.superset_covering (fun Y g hg => ?_) (h x)
     exact Sieve.ofArrows_mk _ _ (⟨Y, g, hg⟩ :
-      Σ y : C, {g : y ⟶ x // (M.over y).HasGlobalPresentation})
+      Σ y : C, {g : y ⟶ x // (Stacks.SheafOfModules.HasGlobalPresentation (M.over y))})
 
 end Stacks.SheafOfModules
 
@@ -137,17 +137,17 @@ namespace AlgebraicGeometry.Stack
 
 universe u v w
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : Stacks.AlgebraicGeometry.BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
 
 /-- A 1-morphism of categories fibred in groupoids over the big fppf category is continuous and
 cocontinuous for the associated topologies. -/
-private theorem isContinuous_and_isCocontinuous_associatedTopology
+private theorem _root_.Stacks.AlgebraicGeometry.Stack.isContinuous_and_isCocontinuous_associatedTopology
     {𝒵 : Type v} [Category.{w} 𝒵] {𝒳 : Type v} [Category.{w} 𝒳]
-    (p : 𝒵 ⥤ BigFppfOver B S hS) (q : 𝒳 ⥤ BigFppfOver B S hS)
-    (hp : p.IsFiberedInGroupoids) (hq : q.IsFiberedInGroupoids)
+    (p : 𝒵 ⥤ Stacks.AlgebraicGeometry.BigFppfOver B S hS) (q : 𝒳 ⥤ Stacks.AlgebraicGeometry.BigFppfOver B S hS)
+    (hp : (Stacks.CategoryTheory.Functor.IsFiberedInGroupoids p)) (hq : (Stacks.CategoryTheory.Functor.IsFiberedInGroupoids q))
     (F : 𝒵 ⥤ 𝒳) (hF : F ⋙ q = p) (τ : GrothendieckTopology B.Schemes) :
-    F.IsContinuous (associatedTopology B S hS p τ) (associatedTopology B S hS q τ) ∧
-      F.IsCocontinuous (associatedTopology B S hS p τ) (associatedTopology B S hS q τ) :=
+    F.IsContinuous (Stacks.AlgebraicGeometry.Stack.associatedTopology B S hS p τ) (Stacks.AlgebraicGeometry.Stack.associatedTopology B S hS q τ) ∧
+      F.IsCocontinuous (Stacks.AlgebraicGeometry.Stack.associatedTopology B S hS p τ) (Stacks.AlgebraicGeometry.Stack.associatedTopology B S hS q τ) :=
   have := hp.isFibered
   have := hq.isFibered
   (hq.isFibredOneMorphism hF).isContinuous_and_isCocontinuous_inheritedTopology
@@ -161,43 +161,43 @@ the slice at `F z`.
 
 The slice `𝒵/z ⥤ 𝒳/F z` of a 1-morphism is an equivalence of sites by Stacks 06W0, and the
 inverse image restricted to `𝒵/z` *is* the reindexing of `M` restricted to `𝒳/F z` along it. -/
-theorem hasGlobalPresentation_of_modulePullback
+theorem _root_.Stacks.AlgebraicGeometry.Stack.hasGlobalPresentation_of_modulePullback
     {𝒵 : Type v} [Category.{w} 𝒵] {𝒳 : Type v} [Category.{w} 𝒳]
-    (p : 𝒵 ⥤ BigFppfOver B S hS) (q : 𝒳 ⥤ BigFppfOver B S hS)
-    (hp : p.IsFiberedInGroupoids) (hq : q.IsFiberedInGroupoids)
+    (p : 𝒵 ⥤ Stacks.AlgebraicGeometry.BigFppfOver B S hS) (q : 𝒳 ⥤ Stacks.AlgebraicGeometry.BigFppfOver B S hS)
+    (hp : (Stacks.CategoryTheory.Functor.IsFiberedInGroupoids p)) (hq : (Stacks.CategoryTheory.Functor.IsFiberedInGroupoids q))
     (F : 𝒵 ⥤ 𝒳) (hF : F ⋙ q = p)
     (τ : GrothendieckTopology B.Schemes) (hτ : τ ≤ B.topology)
-    (M : SheafOfModules.{u} (ringStructureSheafCore B S hS q hq τ hτ)) (z : 𝒵)
-    (h : (((modulePullback B S hS p q hp hq F hF τ hτ).obj M).over z).HasGlobalPresentation) :
-    (M.over (F.obj z)).HasGlobalPresentation := by
+    (M : SheafOfModules.{u} (Stacks.AlgebraicGeometry.Stack.ringStructureSheafCore B S hS q hq τ hτ)) (z : 𝒵)
+    (h : (Stacks.SheafOfModules.HasGlobalPresentation (((Stacks.AlgebraicGeometry.Stack.modulePullback B S hS p q hp hq F hF τ hτ).obj M).over z))) :
+    (Stacks.SheafOfModules.HasGlobalPresentation (M.over (F.obj z))) := by
   obtain ⟨hcont, hcocont⟩ :=
-    isContinuous_and_isCocontinuous_associatedTopology B S hS p q hp hq F hF τ
+    Stacks.AlgebraicGeometry.Stack.isContinuous_and_isCocontinuous_associatedTopology B S hS p q hp hq F hF τ
   subst hF
   have hsl : (Over.post (X := z) F).IsEquivalence := by
     have h1 : (Over.post (X := F.obj z) (q ⋙ Over.forget (B.obj hS))).IsEquivalence :=
-      isEquivalence_overPost B S hS q hq (F.obj z)
+      Stacks.AlgebraicGeometry.Stack.isEquivalence_overPost B S hS q hq (F.obj z)
     have h3 : (Over.post (X := z) F ⋙
         Over.post (q ⋙ Over.forget (B.obj hS))).IsEquivalence := by
       rw [← Over.post_comp]
-      exact isEquivalence_overPost B S hS (F ⋙ q) hp z
+      exact Stacks.AlgebraicGeometry.Stack.isEquivalence_overPost B S hS (F ⋙ q) hp z
     exact Functor.isEquivalence_of_comp_right (Over.post (X := z) F)
       (Over.post (q ⋙ Over.forget (B.obj hS)))
   let e : Over z ≌ Over (F.obj z) := (Over.post (X := z) F).asEquivalence
-  have hec : e.functor.IsContinuous ((associatedTopology B S hS (F ⋙ q) τ).over z)
-      ((associatedTopology B S hS q τ).over (F.obj z)) :=
-    Functor.isContinuous_overPost _ _ F z
-  have hecc : e.functor.IsCocontinuous ((associatedTopology B S hS (F ⋙ q) τ).over z)
-      ((associatedTopology B S hS q τ).over (F.obj z)) :=
+  have hec : e.functor.IsContinuous ((Stacks.AlgebraicGeometry.Stack.associatedTopology B S hS (F ⋙ q) τ).over z)
+      ((Stacks.AlgebraicGeometry.Stack.associatedTopology B S hS q τ).over (F.obj z)) :=
+    Stacks.CategoryTheory.Functor.isContinuous_overPost _ _ F z
+  have hecc : e.functor.IsCocontinuous ((Stacks.AlgebraicGeometry.Stack.associatedTopology B S hS (F ⋙ q) τ).over z)
+      ((Stacks.AlgebraicGeometry.Stack.associatedTopology B S hS q τ).over (F.obj z)) :=
     inferInstanceAs ((Over.post (X := z) F).IsCocontinuous
-      ((associatedTopology B S hS (F ⋙ q) τ).over z)
-      ((associatedTopology B S hS q τ).over (F.obj z)))
-  have hei : e.inverse.IsContinuous ((associatedTopology B S hS q τ).over (F.obj z))
-      ((associatedTopology B S hS (F ⋙ q) τ).over z) :=
+      ((Stacks.AlgebraicGeometry.Stack.associatedTopology B S hS (F ⋙ q) τ).over z)
+      ((Stacks.AlgebraicGeometry.Stack.associatedTopology B S hS q τ).over (F.obj z)))
+  have hei : e.inverse.IsContinuous ((Stacks.AlgebraicGeometry.Stack.associatedTopology B S hS q τ).over (F.obj z))
+      ((Stacks.AlgebraicGeometry.Stack.associatedTopology B S hS (F ⋙ q) τ).over z) :=
     e.toAdjunction.isContinuous_of_isCocontinuous _ _
   exact Stacks.SheafOfModules.hasGlobalPresentation_of_reindex
-    (J := (associatedTopology B S hS q τ).over (F.obj z))
-    (J' := (associatedTopology B S hS (F ⋙ q) τ).over z) e
-    ((ringStructureSheafCore B S hS q hq τ hτ).over (F.obj z)) (M.over (F.obj z)) h
+    (J := (Stacks.AlgebraicGeometry.Stack.associatedTopology B S hS q τ).over (F.obj z))
+    (J' := (Stacks.AlgebraicGeometry.Stack.associatedTopology B S hS (F ⋙ q) τ).over z) e
+    ((Stacks.AlgebraicGeometry.Stack.ringStructureSheafCore B S hS q hq τ hτ).over (F.obj z)) (M.over (F.obj z)) h
 
 /-- **Quasi-coherence of the inverse image covers every image object.**  If the inverse image
 `F^{-1}M` of a sheaf of modules along a 1-morphism `F : 𝒵 ⥤ 𝒳` of categories fibred in groupoids
@@ -208,32 +208,32 @@ Quasi-coherence of `F^{-1}M` supplies a covering of `z` on whose members `F^{-1}
 presented; its image under `F` covers `F z`, because `F` is continuous for the two inherited
 topologies, and the restrictions of `M` at the image objects are globally presented by
 `AlgebraicGeometry.Stack.hasGlobalPresentation_of_modulePullback`. -/
-theorem presentedSieve_image_mem
+theorem _root_.Stacks.AlgebraicGeometry.Stack.presentedSieve_image_mem
     {𝒵 : Type v} [Category.{w} 𝒵] {𝒳 : Type v} [Category.{w} 𝒳]
-    (p : 𝒵 ⥤ BigFppfOver B S hS) (q : 𝒳 ⥤ BigFppfOver B S hS)
-    (hp : p.IsFiberedInGroupoids) (hq : q.IsFiberedInGroupoids)
+    (p : 𝒵 ⥤ Stacks.AlgebraicGeometry.BigFppfOver B S hS) (q : 𝒳 ⥤ Stacks.AlgebraicGeometry.BigFppfOver B S hS)
+    (hp : (Stacks.CategoryTheory.Functor.IsFiberedInGroupoids p)) (hq : (Stacks.CategoryTheory.Functor.IsFiberedInGroupoids q))
     (F : 𝒵 ⥤ 𝒳) (hF : F ⋙ q = p)
     (τ : GrothendieckTopology B.Schemes) (hτ : τ ≤ B.topology)
-    (M : SheafOfModules.{u} (ringStructureSheafCore B S hS q hq τ hτ))
-    (hN : ((modulePullback B S hS p q hp hq F hF τ hτ).obj M).IsQuasicoherentOnSite)
+    (M : SheafOfModules.{u} (Stacks.AlgebraicGeometry.Stack.ringStructureSheafCore B S hS q hq τ hτ))
+    (hN : (Stacks.SheafOfModules.IsQuasicoherentOnSite ((Stacks.AlgebraicGeometry.Stack.modulePullback B S hS p q hp hq F hF τ hτ).obj M)))
     (z : 𝒵) :
     Stacks.SheafOfModules.presentedSieve M (F.obj z) ∈
-      associatedTopology B S hS q τ (F.obj z) := by
-  have hcont := (isContinuous_and_isCocontinuous_associatedTopology B S hS p q hp hq F hF τ).1
+      Stacks.AlgebraicGeometry.Stack.associatedTopology B S hS q τ (F.obj z) := by
+  have hcont := (Stacks.AlgebraicGeometry.Stack.isContinuous_and_isCocontinuous_associatedTopology B S hS p q hp hq F hF τ).1
   obtain ⟨I, V, β, hcov, hpres⟩ := hN.locally_hasGlobalPresentation z
-  refine (associatedTopology B S hS q τ).superset_covering ?_
-    ((CoverPreserving.of_isContinuous F (associatedTopology B S hS p τ)
-      (associatedTopology B S hS q τ)).cover_preserve hcov)
+  refine (Stacks.AlgebraicGeometry.Stack.associatedTopology B S hS q τ).superset_covering ?_
+    ((CoverPreserving.of_isContinuous F (Stacks.AlgebraicGeometry.Stack.associatedTopology B S hS p τ)
+      (Stacks.AlgebraicGeometry.Stack.associatedTopology B S hS q τ)).cover_preserve hcov)
   rintro Z u ⟨A, c, g, hc, rfl⟩
   obtain ⟨i, b, rfl⟩ := (Sieve.mem_ofArrows_iff _ _ _).mp hc
   exact Stacks.SheafOfModules.hasGlobalPresentation_overMap M (g ≫ F.map b)
-    (hasGlobalPresentation_of_modulePullback B S hS p q hp hq F hF τ hτ M (V i) (hpres i))
+    (Stacks.AlgebraicGeometry.Stack.hasGlobalPresentation_of_modulePullback B S hS p q hp hq F hF τ hτ M (V i) (hpres i))
 
 /-- A morphism of the total category of a category fibred in groupoids whose image factors
 through the image of a lift factors through that lift: every lift of a base morphism is strongly
 cartesian over it. -/
-private theorem nonempty_hom_of_isHomLift {𝒮 : Type*} [Category 𝒮] {𝒞 : Type*} [Category 𝒞]
-    (pp : 𝒮 ⥤ 𝒞) (hpp : pp.IsFiberedInGroupoids) {x zz : 𝒮} (α : zz ⟶ x)
+private theorem _root_.Stacks.AlgebraicGeometry.Stack.nonempty_hom_of_isHomLift {𝒮 : Type*} [Category 𝒮] {𝒞 : Type*} [Category 𝒞]
+    (pp : 𝒮 ⥤ 𝒞) (hpp : (Stacks.CategoryTheory.Functor.IsFiberedInGroupoids pp)) {x zz : 𝒮} (α : zz ⟶ x)
     {V : 𝒞} (mm : V ⟶ pp.obj x) (hlift : pp.IsHomLift mm α)
     {y : 𝒮} (g : y ⟶ x) (v : pp.obj y ⟶ V) (hv : pp.map g = v ≫ mm) :
     Nonempty (y ⟶ zz) := by
@@ -246,20 +246,20 @@ private theorem nonempty_hom_of_isHomLift {𝒮 : Type*} [Category 𝒮] {𝒞 :
 
 section Descent
 
-variable {Jdx : Type v} {𝒳 : Stack.AlgebraicStacks.{u, w} B S hS}
-  (𝒵 : Jdx → Stack.AlgebraicStacks.{u, w} B S hS) (f : ∀ j, 𝒵 j ⟶ 𝒳)
+variable {Jdx : Type v} {𝒳 : Stacks.AlgebraicGeometry.Stack.AlgebraicStacks.{u, w} B S hS}
+  (𝒵 : Jdx → Stacks.AlgebraicGeometry.Stack.AlgebraicStacks.{u, w} B S hS) (f : ∀ j, 𝒵 j ⟶ 𝒳)
   (τ : GrothendieckTopology B.Schemes) (hτ : τ ≤ B.topology)
 
 /-- The inverse image `f_j^{-1}` of sheaves of modules along the `j`-th member of a family of
 1-morphisms of algebraic stacks, on the site of the indicated topology. -/
-noncomputable abbrev familyModulePullback (j : Jdx) :
-    SheafOfModules.{u} (ringStructureSheafCore B S hS 𝒳.val.val.p
+noncomputable abbrev _root_.Stacks.AlgebraicGeometry.Stack.familyModulePullback (j : Jdx) :
+    SheafOfModules.{u} (Stacks.AlgebraicGeometry.Stack.ringStructureSheafCore B S hS 𝒳.val.val.p
         𝒳.val.isFiberedInGroupoids τ hτ) ⥤
-      SheafOfModules.{u} (ringStructureSheafCore B S hS (𝒵 j).val.val.p
+      SheafOfModules.{u} (Stacks.AlgebraicGeometry.Stack.ringStructureSheafCore B S hS (𝒵 j).val.val.p
         (𝒵 j).val.isFiberedInGroupoids τ hτ) :=
-  modulePullback B S hS (𝒵 j).val.val.p 𝒳.val.val.p (𝒵 j).val.isFiberedInGroupoids
-    𝒳.val.isFiberedInGroupoids (CatFiberedInGroupoids.homFunctor (f j).hom)
-    (CatFiberedInGroupoids.homFunctor_comp_p (f j).hom) τ hτ
+  Stacks.AlgebraicGeometry.Stack.modulePullback B S hS (𝒵 j).val.val.p 𝒳.val.val.p (𝒵 j).val.isFiberedInGroupoids
+    𝒳.val.isFiberedInGroupoids (Stacks.CategoryTheory.CatFiberedInGroupoids.homFunctor (f j).hom)
+    (Stacks.CategoryTheory.CatFiberedInGroupoids.homFunctor_comp_p (f j).hom) τ hτ
 
 /-- **Descent of quasi-coherence along a family of 1-morphisms with locally liftable objects.**
 Let `f j : 𝒵 j ⟶ 𝒳` be a family of 1-morphisms of algebraic stacks over `S` and let `M` be a
@@ -274,36 +274,36 @@ are supplied by `AlgebraicGeometry.Stack.exists_etaleCovering_family_fibre_lift`
 surjective smooth family and by
 `AlgebraicGeometry.Stack.exists_fppfCovering_family_fibre_lift` for a jointly surjective flat and
 locally finitely presented one. -/
-theorem isQuasicoherentOnSite_of_familyFibreLift
-    (M : SheafOfModules.{u} (ringStructureSheafCore B S hS 𝒳.val.val.p
+theorem _root_.Stacks.AlgebraicGeometry.Stack.isQuasicoherentOnSite_of_familyFibreLift
+    (M : SheafOfModules.{u} (Stacks.AlgebraicGeometry.Stack.ringStructureSheafCore B S hS 𝒳.val.val.p
       𝒳.val.isFiberedInGroupoids τ hτ))
-    (hM : ∀ j, ((familyModulePullback B S hS 𝒵 f τ hτ j).obj M).IsQuasicoherentOnSite)
-    (hlift : ∀ (U : BigFppfOver B S hS) (y : 𝒳.val.val.p.Fiber U),
+    (hM : ∀ j, (Stacks.SheafOfModules.IsQuasicoherentOnSite ((Stacks.AlgebraicGeometry.Stack.familyModulePullback B S hS 𝒵 f τ hτ j).obj M)))
+    (hlift : ∀ (U : Stacks.AlgebraicGeometry.BigFppfOver B S hS) (y : 𝒳.val.val.p.Fiber U),
       ∃ (I : Type (u + 1)) (W : I → B.Schemes) (m : ∀ i, W i ⟶ U.left) (a : I → Jdx),
-        Sieve.ofArrows (fun i => (Over.mk (m i ≫ U.hom) : BigFppfOver B S hS))
+        Sieve.ofArrows (fun i => (Over.mk (m i ≫ U.hom) : Stacks.AlgebraicGeometry.BigFppfOver B S hS))
               (fun i => (Over.homMk (m i) : Over.mk (m i ≫ U.hom) ⟶ U))
             ∈ τ.over (B.obj hS) U ∧
           ∀ i, ∃ (z : (𝒵 (a i)).val.val.obj)
-            (α : (CatFiberedInGroupoids.homFunctor (f (a i)).hom).obj z ⟶ y.val),
+            (α : (Stacks.CategoryTheory.CatFiberedInGroupoids.homFunctor (f (a i)).hom).obj z ⟶ y.val),
             𝒳.val.val.p.IsHomLift
               (Over.homMk (m i) rfl :
-                (Over.mk (m i ≫ U.hom) : BigFppfOver B S hS) ⟶ U) α) :
-    M.IsQuasicoherentOnSite := by
+                (Over.mk (m i ≫ U.hom) : Stacks.AlgebraicGeometry.BigFppfOver B S hS) ⟶ U) α) :
+    (Stacks.SheafOfModules.IsQuasicoherentOnSite M) := by
   refine Stacks.SheafOfModules.isQuasicoherentOnSite_of_presentedSieve_mem M fun x => ?_
   have hfib : 𝒳.val.val.p.IsFibered := 𝒳.val.isFiberedInGroupoids.isFibered
   obtain ⟨I, W, m, a, hR, hl⟩ := hlift (𝒳.val.val.p.obj x) (Functor.Fiber.mk rfl)
-  refine (associatedTopology B S hS 𝒳.val.val.p τ).transitive
-    (Functor.functorPullback_mem_inheritedTopology 𝒳.val.val.p (τ.over (B.obj hS)) x hR) _
+  refine (Stacks.AlgebraicGeometry.Stack.associatedTopology B S hS 𝒳.val.val.p τ).transitive
+    (Stacks.CategoryTheory.Functor.functorPullback_mem_inheritedTopology 𝒳.val.val.p (τ.over (B.obj hS)) x hR) _
     fun y g hg => ?_
   rw [Stacks.SheafOfModules.presentedSieve_pullback]
   obtain ⟨i, v, hv⟩ := (Sieve.mem_ofArrows_iff _ _ _).mp hg
   obtain ⟨z, α, hα⟩ := hl i
-  obtain ⟨c⟩ := nonempty_hom_of_isHomLift 𝒳.val.val.p 𝒳.val.isFiberedInGroupoids α _ hα g v hv
+  obtain ⟨c⟩ := Stacks.AlgebraicGeometry.Stack.nonempty_hom_of_isHomLift 𝒳.val.val.p 𝒳.val.isFiberedInGroupoids α _ hα g v hv
   exact Stacks.SheafOfModules.presentedSieve_mem_of_hom M c
-    (presentedSieve_image_mem B S hS (𝒵 (a i)).val.val.p 𝒳.val.val.p
+    (Stacks.AlgebraicGeometry.Stack.presentedSieve_image_mem B S hS (𝒵 (a i)).val.val.p 𝒳.val.val.p
       (𝒵 (a i)).val.isFiberedInGroupoids 𝒳.val.isFiberedInGroupoids
-      (CatFiberedInGroupoids.homFunctor (f (a i)).hom)
-      (CatFiberedInGroupoids.homFunctor_comp_p (f (a i)).hom) τ hτ M (hM (a i)) z)
+      (Stacks.CategoryTheory.CatFiberedInGroupoids.homFunctor (f (a i)).hom)
+      (Stacks.CategoryTheory.CatFiberedInGroupoids.homFunctor_comp_p (f (a i)).hom) τ hτ M (hM (a i)) z)
 
 /-- **Stacks 07AZ, part (1).**  Let `f j : 𝒵 j ⟶ 𝒳` be a family of smooth 1-morphisms of
 algebraic stacks over `S` which is jointly surjective, that is `|𝒳| = ⋃ j, |f j|(|𝒵 j|)` for the
@@ -314,20 +314,20 @@ Joint surjectivity turns every object of `𝒳` into one covered, étale-locally
 objects of the members of the family; quasi-coherence of the inverse images presents `M` globally
 on a covering of each of those images, and quasi-coherence is local. -/
 @[stacks 07AZ "part (1): the smooth family on the étale site"]
-theorem isQuasicoherentOnSite_of_isSmooth_jointlySurjective
-    (hsmooth : ∀ j, AlgebraicStacks.IsSmooth B S hS (f j))
-    (hjs : (Set.univ : Set (AlgebraicStacks.points B S hS 𝒳)) =
-      ⋃ j, Set.range (AlgebraicStacks.pointsMap B S hS (f j)))
-    (M : SheafOfModules.{u} (ringStructureSheafCore B S hS 𝒳.val.val.p
+theorem _root_.Stacks.AlgebraicGeometry.Stack.isQuasicoherentOnSite_of_isSmooth_jointlySurjective
+    (hsmooth : ∀ j, Stacks.AlgebraicGeometry.Stack.AlgebraicStacks.IsSmooth B S hS (f j))
+    (hjs : (Set.univ : Set (Stacks.AlgebraicGeometry.Stack.AlgebraicStacks.points B S hS 𝒳)) =
+      ⋃ j, Set.range (Stacks.AlgebraicGeometry.Stack.AlgebraicStacks.pointsMap B S hS (f j)))
+    (M : SheafOfModules.{u} (Stacks.AlgebraicGeometry.Stack.ringStructureSheafCore B S hS 𝒳.val.val.p
       𝒳.val.isFiberedInGroupoids (B.baseTopology .etale)
       (B.baseTopology_le_topology .etale)))
-    (hM : ∀ j, ((familyModulePullback B S hS 𝒵 f (B.baseTopology .etale)
-      (B.baseTopology_le_topology .etale) j).obj M).IsQuasicoherentOnSite) :
-    M.IsQuasicoherentOnSite := by
-  refine isQuasicoherentOnSite_of_familyFibreLift B S hS 𝒵 f _ _ M hM fun U y => ?_
+    (hM : ∀ j, (Stacks.SheafOfModules.IsQuasicoherentOnSite ((Stacks.AlgebraicGeometry.Stack.familyModulePullback B S hS 𝒵 f (B.baseTopology .etale)
+      (B.baseTopology_le_topology .etale) j).obj M))) :
+    (Stacks.SheafOfModules.IsQuasicoherentOnSite M) := by
+  refine Stacks.AlgebraicGeometry.Stack.isQuasicoherentOnSite_of_familyFibreLift B S hS 𝒵 f _ _ M hM fun U y => ?_
   obtain ⟨I, W, e, a, hetale, hcov, hl⟩ :=
-    exists_etaleCovering_family_fibre_lift B S hS f hsmooth hjs U y
-  exact ⟨I, W, e, a, mem_etaleOverTopology_of_family B S hS W e hetale hcov, hl⟩
+    Stacks.AlgebraicGeometry.Stack.exists_etaleCovering_family_fibre_lift B S hS f hsmooth hjs U y
+  exact ⟨I, W, e, a, Stacks.AlgebraicGeometry.mem_etaleOverTopology_of_family B S hS W e hetale hcov, hl⟩
 
 /-- **Stacks 07AZ, part (2).**  Let `f j : 𝒵 j ⟶ 𝒳` be a family of 1-morphisms of algebraic
 stacks over `S` which are each flat and locally of finite presentation and which is jointly
@@ -338,20 +338,20 @@ This is the argument of part (1) with "smooth" replaced by "flat and locally of 
 presentation" and the étale covering of **Stacks 06XH** by the fppf covering of
 **Stacks 07AN**. -/
 @[stacks 07AZ "part (2): the flat, locally finitely presented family on the fppf site"]
-theorem isQuasicoherentOnSite_of_isFlat_isLfp_jointlySurjective
-    (hflat : ∀ j, AlgebraicStacks.IsFlat B S hS (f j))
-    (hlfp : ∀ j, AlgebraicStacks.IsLocallyOfFinitePresentation B S hS (f j))
-    (hjs : (Set.univ : Set (AlgebraicStacks.points B S hS 𝒳)) =
-      ⋃ j, Set.range (AlgebraicStacks.pointsMap B S hS (f j)))
-    (M : SheafOfModules.{u} (ringStructureSheafCore B S hS 𝒳.val.val.p
+theorem _root_.Stacks.AlgebraicGeometry.Stack.isQuasicoherentOnSite_of_isFlat_isLfp_jointlySurjective
+    (hflat : ∀ j, Stacks.AlgebraicGeometry.Stack.AlgebraicStacks.IsFlat B S hS (f j))
+    (hlfp : ∀ j, Stacks.AlgebraicGeometry.Stack.AlgebraicStacks.IsLocallyOfFinitePresentation B S hS (f j))
+    (hjs : (Set.univ : Set (Stacks.AlgebraicGeometry.Stack.AlgebraicStacks.points B S hS 𝒳)) =
+      ⋃ j, Set.range (Stacks.AlgebraicGeometry.Stack.AlgebraicStacks.pointsMap B S hS (f j)))
+    (M : SheafOfModules.{u} (Stacks.AlgebraicGeometry.Stack.ringStructureSheafCore B S hS 𝒳.val.val.p
       𝒳.val.isFiberedInGroupoids B.topology le_rfl))
-    (hM : ∀ j, ((familyModulePullback B S hS 𝒵 f B.topology le_rfl j).obj
-      M).IsQuasicoherentOnSite) :
-    M.IsQuasicoherentOnSite := by
-  refine isQuasicoherentOnSite_of_familyFibreLift B S hS 𝒵 f _ _ M hM fun U y => ?_
+    (hM : ∀ j, (Stacks.SheafOfModules.IsQuasicoherentOnSite ((Stacks.AlgebraicGeometry.Stack.familyModulePullback B S hS 𝒵 f B.topology le_rfl j).obj
+      M))) :
+    (Stacks.SheafOfModules.IsQuasicoherentOnSite M) := by
+  refine Stacks.AlgebraicGeometry.Stack.isQuasicoherentOnSite_of_familyFibreLift B S hS 𝒵 f _ _ M hM fun U y => ?_
   obtain ⟨I, W, m, a, hflat', hlfp', hcov, hl⟩ :=
-    exists_fppfCovering_family_fibre_lift B S hS f hflat hlfp hjs U y
-  exact ⟨I, W, m, a, mem_topology_of_family B S hS W m hflat' hlfp' hcov, hl⟩
+    Stacks.AlgebraicGeometry.Stack.exists_fppfCovering_family_fibre_lift B S hS f hflat hlfp hjs U y
+  exact ⟨I, W, m, a, Stacks.AlgebraicGeometry.mem_topology_of_family B S hS W m hflat' hlfp' hcov, hl⟩
 
 end Descent
 

@@ -75,13 +75,15 @@ reason the vanishing holds for cycles, not only for their classes. The source's 
 * [Stacks Project, Tag 0EDN](https://stacks.math.columbia.edu/tag/0EDN)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory TopologicalSpace
+open _root_.CategoryTheory _root_.TopologicalSpace
 
 universe v u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] pointTopology
 
@@ -489,7 +491,7 @@ section ProjectiveBundle
 variable (D : BaseSpaceDimensionSituation.{u})
     {X : (BigFppfOver D.site D.base D.base_mem)ᵒᵖ ⥤ Type u} (sX : X ⟶ D.space)
     (hX : D.IsGood sX) (E : Modules.{u, u} D.site D.base D.base_mem X hX.1)
-    [E.IsQuasicoherentOnSite] (hfree : SheafOfModules.IsFiniteLocallyFreeOnSite E) (n : ℕ)
+    [(SheafOfModules.IsQuasicoherentOnSite E)] (hfree : SheafOfModules.IsFiniteLocallyFreeOnSite E) (n : ℕ)
     (hr : RingedSite.IsFiniteLocallyFreeOfRank
       (smallEtaleRingedSite D.site D.base D.base_mem X hX.1) E (n + 1))
 
@@ -578,3 +580,4 @@ end ProjectiveBundle
 end AlgebraicGeometry.Space
 
 end
+end Stacks

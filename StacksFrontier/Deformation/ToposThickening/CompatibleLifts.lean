@@ -55,10 +55,11 @@ compositions are placed before the morphism of ringed topoi, because
 * [Stacks Project, Tag 08MC](https://stacks.math.columbia.edu/tag/08MC)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
-open AlgebraicGeometry (RingedSite RingedToposHom)
+open _root_.CategoryTheory CategoryTheory.Limits
+open _root_.Stacks.AlgebraicGeometry (RingedSite RingedToposHom)
 
 universe v u w v' u' w'
 
@@ -164,3 +165,4 @@ add_to_stacks 08MC "ideal_action_compatible" idealActionMap_naturality
 end Deformation.ToposThickening
 
 end
+end Stacks

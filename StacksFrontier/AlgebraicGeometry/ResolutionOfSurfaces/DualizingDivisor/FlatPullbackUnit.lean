@@ -29,19 +29,21 @@ image.
 -- This file uses the locally small derived-category models below, which are not
 -- global instances (see `StacksFrontier.Homology.DerivedCategory.LocallySmall`):
 -- `D(𝒪_X)` for a scheme.
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Scheme.Modules.hasDerivedCategory
 
 @[expose] public section
 
-open CategoryTheory Stacks.Duality
+open _root_.CategoryTheory Stacks.Duality
 
 universe u
 
 attribute [local instance] AlgebraicGeometry.preservesFiniteLimits_modulesPullback_of_flat
 
 namespace AlgebraicGeometry.DualizingDivisor
+open scoped _root_.AlgebraicGeometry
 
-variable {X Y : Scheme.{u}} (g : X ⟶ Y) [Flat g]
+variable {X Y : AlgebraicGeometry.Scheme.{u}} (g : X ⟶ Y) [AlgebraicGeometry.Flat g]
 
 /-- **`Lg^*(𝒪_Y[0]) ≅ 𝒪_X[0]` for a flat morphism `g`**: derived pullback along a flat morphism is
 degreewise pullback, and `g^*𝒪_Y = 𝒪_X`. -/
@@ -49,7 +51,7 @@ noncomputable def quasiCoherentDerivedPullbackUnitIso :
     (quasiCoherentDerivedPullback' g).obj (unitQC Y) ≅ unitQC X :=
   (ObjectProperty.fullyFaithfulι _).preimageIso
     ((derivedPullbackMapDerivedIso g).app _ ≪≫
-      ((Scheme.Modules.pullback g).mapDerivedCategorySingleFunctor 0).app _ ≪≫
+      ((AlgebraicGeometry.Scheme.Modules.pullback g).mapDerivedCategorySingleFunctor 0).app _ ≪≫
       (DerivedCategory.singleFunctor X.Modules 0).mapIso (Scheme.Modules.pullbackUnitIso g))
 
 /-- **Flat derived pullback commutes with cohomology sheaves**: `H^i(Lg^*K) ≅ g^*H^i(K)`. -/
@@ -57,22 +59,22 @@ noncomputable def homologyQuasiCoherentDerivedPullbackIso (K : quasiCoherentDeri
     (i : ℤ) :
     (DerivedCategory.homologyFunctor X.Modules i).obj
         ((quasiCoherentDerivedPullback' g).obj K).obj ≅
-      (Scheme.Modules.pullback g).obj ((DerivedCategory.homologyFunctor Y.Modules i).obj K.obj) :=
+      (AlgebraicGeometry.Scheme.Modules.pullback g).obj ((DerivedCategory.homologyFunctor Y.Modules i).obj K.obj) :=
   (DerivedCategory.homologyFunctor X.Modules i).mapIso
       ((derivedPullbackMapDerivedIso g).app K.obj) ≪≫
     (StacksDraft.PseudoCoherence.mapDerivedCategoryCompHomologyFunctorIso
-      (Scheme.Modules.pullback g) i).app K.obj
+      (AlgebraicGeometry.Scheme.Modules.pullback g) i).app K.obj
 
 section Iso
 
-variable {X Y : Scheme.{u}} (e : X ⟶ Y) [IsIso e] [CompactSpace Y]
+variable {X Y : AlgebraicGeometry.Scheme.{u}} (e : X ⟶ Y) [IsIso e] [CompactSpace Y]
 
 /-- Derived direct image along an isomorphism, as an equivalence `D_QCoh(𝒪_X) ≌ D_QCoh(𝒪_Y)`
 (`Stacks.Duality.quasiCoherentDerivedPushforwardEquivalenceOfIsIso`). -/
 noncomputable abbrev pushforwardEquivalenceOfIsIso :
-    haveI : CompactSpace X := QuasiCompact.compactSpace_of_compactSpace e
+    haveI : CompactSpace X := AlgebraicGeometry.QuasiCompact.compactSpace_of_compactSpace e
     quasiCoherentDerivedCategory X ≌ quasiCoherentDerivedCategory Y :=
-  haveI : CompactSpace X := QuasiCompact.compactSpace_of_compactSpace e
+  haveI : CompactSpace X := AlgebraicGeometry.QuasiCompact.compactSpace_of_compactSpace e
   quasiCoherentDerivedPushforwardEquivalenceOfIsIso e
     (isQuasicoherent_homology_derivedPushforward_of_qcqs e)
     (isQuasicoherent_homology_derivedPushforward_of_qcqs (inv e))
@@ -103,7 +105,7 @@ theorem hasTrivialTwistedInverseImage_of_isIso : HasTrivialTwistedInverseImage e
 the equivalence `Re_*`. -/
 theorem nonempty_iso_unitQC_of_pullback_of_isIso (M : quasiCoherentDerivedCategory Y)
     (h : (quasiCoherentDerivedPullback' e).obj M ≅ unitQC X) : Nonempty (M ≅ unitQC Y) := by
-  have : CompactSpace X := QuasiCompact.compactSpace_of_compactSpace e
+  have : CompactSpace X := AlgebraicGeometry.QuasiCompact.compactSpace_of_compactSpace e
   let E := pushforwardEquivalenceOfIsIso e
   let i : quasiCoherentDerivedPullback' e ≅ E.inverse :=
     Adjunction.leftAdjointUniq (quasiCoherentDerivedAdjunction e
@@ -117,3 +119,4 @@ end Iso
 end AlgebraicGeometry.DualizingDivisor
 
 end
+end Stacks

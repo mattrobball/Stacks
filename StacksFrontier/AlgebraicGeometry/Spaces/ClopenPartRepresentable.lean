@@ -88,14 +88,16 @@ Nothing here carries the tag 082H.
 * [Stacks Project, Tag 082H](https://stacks.math.columbia.edu/tag/082H)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 
 namespace CategoryTheory.MorphismProperty
+open scoped _root_.CategoryTheory.MorphismProperty
 
 /-- **The relative form of a morphism property passes through a monomorphism.** If `f ≫ i`
 satisfies `P.relative F` and `i` is a monomorphism, then so does `f`: the representing object
@@ -139,7 +141,7 @@ theorem isEtale_of_comp_mono {F G H : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (f 
     [Mono i] (h : IsEtale B S hS (f ≫ i)) : IsEtale B S hS f := by
   have := respectsIso_inverseImage_etale B S hS
   intro U φ hφ
-  refine MorphismProperty.relative_of_comp_mono yoneda _ (φ ≫ f) i ?_
+  refine CategoryTheory.MorphismProperty.relative_of_comp_mono yoneda _ (φ ≫ f) i ?_
   rw [Category.assoc]
   exact h U φ hφ
 
@@ -155,7 +157,7 @@ theorem presheafEtale_of_isEtale_yoneda {G : (BigFppfOver B S hS)ᵒᵖ ⥤ Type
     haveI : MorphismProperty.ContainsIdentities (@Etale.{u} : MorphismProperty Scheme.{u}) :=
       MorphismProperty.IsMultiplicative.toContainsIdentities
     MorphismProperty.ContainsIdentities.inverseImage (BigFppfOver.toScheme B S hS)
-  have h0 := h U (𝟙 (yoneda.obj U)) (MorphismProperty.presheaf_of_isIso _ (𝟙 (yoneda.obj U)))
+  have h0 := h U (𝟙 (yoneda.obj U)) (CategoryTheory.MorphismProperty.presheaf_of_isIso _ (𝟙 (yoneda.obj U)))
   rwa [Category.id_comp] at h0
 
 /-! ### The kernel pair of a relatively representable atlas -/
@@ -255,3 +257,4 @@ theorem exists_iso_yoneda_lift_openSubspaceOfPoints_range
 end AlgebraicGeometry.Space
 
 end
+end Stacks

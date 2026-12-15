@@ -115,10 +115,11 @@ comparison group are unconstrained.
 * [Stacks Project, Tag 0GQ7](https://stacks.math.columbia.edu/tag/0GQ7)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Pretriangulated ZeroObject
-open AlgebraicGeometry (RingedSite RingedToposHom)
+open _root_.CategoryTheory CategoryTheory.Limits _root_.CategoryTheory.Pretriangulated ZeroObject
+open _root_.Stacks.AlgebraicGeometry (RingedSite RingedToposHom)
 open AlgebraicGeometry.RingedSpaceThickening
 open Stacks.Sheaves.Differentials (underlyingRingSheaf)
 open Stacks.Sheaves.ToposPushforward (inverseImageCommRingFunctor)
@@ -483,7 +484,7 @@ variable [X.J.HasSheafCompose (forget CommRingCat.{u})]
   [(forget CommRingCat.{u}).ReflectsIsomorphisms]
   {D : Type u₃} [Category.{v₃} D] [HasZeroObject D] [HasShift D ℤ] [Preadditive D]
   [∀ n : ℤ, (shiftFunctor D n).Additive] [Pretriangulated D]
-  {single : SheafOfModules.{u} (underlyingRingSheaf X.O) ⥤ D}
+  {single : SheafOfModules.{u} (Sheaves.Differentials.underlyingRingSheaf X.O) ⥤ D}
   [single.Full] [single.Faithful] [single.Additive]
 
 /-- The compatibility obstruction read on `Ext¹`: the obstruction `idealObstructionClass` of the
@@ -559,3 +560,4 @@ end Fibre
 end Deformation.ToposThickening.RingedToposExtensionProblem
 
 end
+end Stacks

@@ -38,22 +38,24 @@ of the local ring map there ([Stacks, Tag 039N] and [Stacks, Tag 039L]).
 * [Stacks Project, Tag 039N](https://stacks.math.columbia.edu/tag/039N)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- A morphism locally of finite presentation which is étale at every point lying over an open
 subset of the target restricts to an étale morphism over that open. -/
-public lemma etale_morphismRestrict_of_forall_etaleAt {X Y : Scheme.{u}} (f : X ⟶ Y)
-    [LocallyOfFinitePresentation f] (U : Y.Opens)
+public lemma etale_morphismRestrict_of_forall_etaleAt {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y)
+    [AlgebraicGeometry.LocallyOfFinitePresentation f] (U : Y.Opens)
     (h : ∀ x : X, f x ∈ U → EtaleAt f x) :
-    Etale (f ∣_ U) :=
+    AlgebraicGeometry.Etale (f ∣_ U) :=
   (etale_iff_forall_etaleAt (f ∣_ U)).mpr fun z =>
-    (etaleAt_iff_of_isPullback (isPullback_morphismRestrict f U).flip
+    (etaleAt_iff_of_isPullback (AlgebraicGeometry.isPullback_morphismRestrict f U).flip
       (Or.inr inferInstance) z).mp (h ((f ⁻¹ᵁ U).ι z) z.property)
 
 /-- For a finite type algebra over a Noetherian ring, the morphism of spectra is étale at a
@@ -61,12 +63,12 @@ prime exactly when the algebra is étale at that prime in the sense of `Algebra.
 public lemma etaleAt_specMap_iff_isEtaleAt {A B : Type u} [CommRing A] [CommRing B]
     [Algebra A B] [IsNoetherianRing A] [Algebra.FiniteType A B]
     (q : Ideal B) [hq : q.IsPrime] :
-    EtaleAt (Spec.map (CommRingCat.ofHom (algebraMap A B)))
-        (show ↥(Spec (CommRingCat.of B)) from (⟨q, hq⟩ : PrimeSpectrum B)) ↔
+    EtaleAt (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap A B)))
+        (show ↥(AlgebraicGeometry.Spec (CommRingCat.of B)) from (⟨q, hq⟩ : PrimeSpectrum B)) ↔
       Algebra.IsEtaleAt A q := by
   have _ : IsNoetherianRing B := Algebra.FiniteType.isNoetherianRing A B
-  have _ : LocallyOfFiniteType (Spec.map (CommRingCat.ofHom (algebraMap A B))) :=
-    HasRingHomProperty.Spec_iff.mpr (RingHom.finiteType_algebraMap.mpr inferInstance)
+  have _ : AlgebraicGeometry.LocallyOfFiniteType (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap A B))) :=
+    AlgebraicGeometry.HasRingHomProperty.Spec_iff.mpr (RingHom.finiteType_algebraMap.mpr inferInstance)
   let p : Ideal A := Ideal.comap (algebraMap A B) q
   have _ : p.IsPrime := inferInstanceAs (Ideal.comap (algebraMap A B) q).IsPrime
   have _ : q.LiesOver p := ⟨rfl⟩
@@ -77,7 +79,7 @@ public lemma etaleAt_specMap_iff_isEtaleAt {A B : Type u} [CommRing A] [CommRing
   rw [← isEtaleAt_iff_etaleAt, Algebra.isEtaleAt_iff_isEtaleLocalHom p q]
   -- Each of the three conditions defining `RingHom.IsEtaleLocalHom` respects isomorphisms of
   -- arrows, and the stalk map is isomorphic to the localized algebra map.
-  have e := Scheme.arrowStalkMapSpecIso (CommRingCat.ofHom (algebraMap A B))
+  have e := AlgebraicGeometry.Scheme.arrowStalkMapSpecIso (CommRingCat.ofHom (algebraMap A B))
     (⟨q, hq⟩ : PrimeSpectrum B)
   exact and_congr (RingHom.Flat.respectsIso.arrow_mk_iso_iff e)
     (and_congr (RingHom.FormallyUnramified.respectsIso.arrow_mk_iso_iff e)
@@ -91,14 +93,14 @@ public lemma etale_specMap_restrict_puncturedSpectrum_of_isEtaleAt
     [IsNoetherianRing A] [Module.Finite A B]
     (h : ∀ q : Ideal B, ∀ _ : q.IsPrime,
       Ideal.comap (algebraMap A B) q ≠ IsLocalRing.maximalIdeal A → Algebra.IsEtaleAt A q) :
-    Etale (Spec.map (CommRingCat.ofHom (algebraMap A B)) ∣_ Stacks.puncturedSpectrum A) := by
+    AlgebraicGeometry.Etale (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap A B)) ∣_ Stacks.puncturedSpectrum A) := by
   have _ : Algebra.FinitePresentation A B :=
     Algebra.FinitePresentation.of_finiteType.mp inferInstance
-  have _ : LocallyOfFinitePresentation (Spec.map (CommRingCat.ofHom (algebraMap A B))) :=
-    HasRingHomProperty.Spec_iff.mpr (RingHom.finitePresentation_algebraMap.mpr inferInstance)
+  have _ : AlgebraicGeometry.LocallyOfFinitePresentation (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap A B))) :=
+    AlgebraicGeometry.HasRingHomProperty.Spec_iff.mpr (RingHom.finitePresentation_algebraMap.mpr inferInstance)
   refine etale_morphismRestrict_of_forall_etaleAt _ _ fun q hq => ?_
   have _ : q.asIdeal.IsPrime := q.isPrime
-  have hpt : (show ↥(Spec (CommRingCat.of B)) from
+  have hpt : (show ↥(AlgebraicGeometry.Spec (CommRingCat.of B)) from
       (⟨q.asIdeal, q.isPrime⟩ : PrimeSpectrum B)) = q := rfl
   rw [← hpt, etaleAt_specMap_iff_isEtaleAt]
   exact h q.asIdeal q.isPrime fun hcontra =>
@@ -107,3 +109,4 @@ public lemma etale_specMap_restrict_puncturedSpectrum_of_isEtaleAt
 end AlgebraicGeometry
 
 end
+end Stacks

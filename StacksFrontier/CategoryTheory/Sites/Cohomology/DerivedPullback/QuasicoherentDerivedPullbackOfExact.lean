@@ -31,7 +31,7 @@ universe w
 
 attribute [local instance] HasDerivedCategory.standard
 
-variable {X Y : RingedSite.{w, w, w}}
+variable {X Y : AlgebraicGeometry.RingedSite.{w, w, w}}
   [X.J.HasSheafCompose (forget RingCat.{w})] [Y.J.HasSheafCompose (forget RingCat.{w})]
   [X.J.HasSheafCompose (forget₂ CommRingCat.{w} RingCat.{w})]
   [Y.J.HasSheafCompose (forget₂ CommRingCat.{w} RingCat.{w})]
@@ -39,7 +39,7 @@ variable {X Y : RingedSite.{w, w, w}}
   [Y.J.HasSheafCompose (forget AddCommGrpCat.{w})]
   [HasSheafify X.J AddCommGrpCat.{w}] [X.J.WEqualsLocallyBijective AddCommGrpCat.{w}]
   [HasSheafify Y.J AddCommGrpCat.{w}] [Y.J.WEqualsLocallyBijective AddCommGrpCat.{w}]
-  (f : RingedToposHom X Y)
+  (f : AlgebraicGeometry.RingedToposHom X Y)
 
 section Exact
 
@@ -53,7 +53,7 @@ def homologyDerivedPullbackObjIso
     (DerivedCategory.homologyFunctor _ q).obj
         ((DerivedPullbackOfToposHom.derivedPullback f).obj K) ≅
       f.toModulesHom.pullbackModules.obj ((DerivedCategory.homologyFunctor _ q).obj K) :=
-  letI := RingedToposHom.pullbackModules_preservesFiniteColimits f
+  letI := AlgebraicGeometry.RingedToposHom.pullbackModules_preservesFiniteColimits f
   homologyObjIsoOfIsoAdjunctionBoundedBelowDescent f.toModulesHom.pullbackModules
     (derivedPullbackNatIso f) K q
 
@@ -70,7 +70,7 @@ theorem derivedCategoryB_isQuasicoherentOnSite_derivedPullback_of_exact
         (Stacks.SheafOfModules.Tensor.ringSheaf X.O))
       ((DerivedPullbackOfToposHom.derivedPullback f).obj K) := fun q ↦
   SheafOfModules.IsQuasicoherentOnSite.of_iso (homologyDerivedPullbackObjIso f K q).symm
-    (RingedToposHom.isQuasicoherentOnSite_pullbackModules f _ (hK q))
+    (AlgebraicGeometry.RingedToposHom.isQuasicoherentOnSite_pullbackModules f _ (hK q))
 
 end Exact
 
@@ -86,7 +86,7 @@ theorem derivedCategoryB_isQuasicoherentOnSite_of_derivedPullback
     DerivedCategoryB.derivedCategoryB
       (SheafOfModules.isQuasicoherentOnSite.{w, w, w, w}
         (Stacks.SheafOfModules.Tensor.ringSheaf Y.O)) K := fun q ↦
-  (RingedToposHom.isQuasicoherentOnSite_iff_pullbackModules f _).2
+  (AlgebraicGeometry.RingedToposHom.isQuasicoherentOnSite_iff_pullbackModules f _).2
     (SheafOfModules.IsQuasicoherentOnSite.of_iso (homologyDerivedPullbackObjIso f K q) (hK q))
 
 end Stacks.Cohomology.CohomologicalDescent.OfRingedToposHom

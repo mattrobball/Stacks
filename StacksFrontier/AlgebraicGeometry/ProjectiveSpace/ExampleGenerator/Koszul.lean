@@ -72,7 +72,7 @@ The derived category is the locally small model of
 -- This file uses the locally small derived-category models below, which are not
 -- global instances (see `StacksFrontier.Homology.DerivedCategory.LocallySmall`):
 -- `D(R)` for sheaves of modules on a small site.
-attribute [local instance] SheafOfModules.hasDerivedCategory
+attribute [local instance] Stacks.SheafOfModules.hasDerivedCategory
 
 @[expose] public noncomputable section
 
@@ -82,7 +82,7 @@ open Stacks.AlgebraicGeometry.ProjTrivialization
 open Stacks.AlgebraicGeometry.ProjPolyChart
 open Stacks.AlgebraicGeometry.ProjKoszulComplex
 open Stacks.TriangulatedGenerators
-open StacksDraft.StupidTruncation
+open _root_.Stacks.StacksDraft.StupidTruncation
 open HomologicalComplex
 
 namespace Stacks.AlgebraicGeometry.ExampleGenerator
@@ -103,7 +103,7 @@ local instance hasFiniteBiproducts_mods : HasFiniteBiproducts (Mods A n) :=
 
 /-- `𝒪_X(d)`, read in degree zero of the derived category of `𝒪_X`-modules. -/
 def twist (d : ℤ) : DerivedCategory (Mods A n) :=
-  (DerivedCategory.singleFunctor (Mods A n) 0).obj (twistingSheaf (polyGrading A n) d)
+  (DerivedCategory.singleFunctor (Mods A n) 0).obj (ProjectiveSpectrum.Proj.twistingSheaf (polyGrading A n) d)
 
 /-- **The object `E = 𝒪_X ⊕ 𝒪_X(-1) ⊕ ⋯ ⊕ 𝒪_X(-n)`** of [Stacks, Tag 0A9V], in degree zero of
 the derived category of `𝒪_X`-modules. -/
@@ -163,7 +163,7 @@ def stupidFiltrationZeroIso (a : ℤ) :
       (asIso (stupidTruncLEι (koszulComplex A n a) 0))).symm ≪≫
     DerivedCategory.Q.mapIso ((single (Mods A n) (.up ℤ) 0).mapIso
       (biproductUniqueIso (koszulFamily A n a 0) ≪≫
-        eqToIso (congrArg (twistingSheaf (polyGrading A n)) (add_zero a))))
+        eqToIso (congrArg (ProjectiveSpectrum.Proj.twistingSheaf (polyGrading A n)) (add_zero a))))
 
 /-- **The top of the stupid filtration of the Koszul complex is zero.** The complex is
 concentrated in degrees `≤ n+1`, so `σ^{≤n+1}` of it is the whole complex, which is acyclic by
@@ -175,7 +175,7 @@ theorem isZero_stupidFiltration_top (a : ℤ) :
     asIso ((koszulComplex A n a).πStupidTrunc
       (ComplexShape.embeddingUpIntLE ((n : ℤ) + 1)))
   have hac : IsZero (DerivedCategory.Q.obj (koszulComplex A n a)) :=
-    DerivedCategory.isZero_Q_obj_of_acyclic _ (acyclic_koszulComplex A n a)
+    CategoryTheory.DerivedCategory.isZero_Q_obj_of_acyclic _ (acyclic_koszulComplex A n a)
   have h : IsZero (DerivedCategory.Q.obj
       ((koszulComplex A n a).stupidTrunc
         (ComplexShape.embeddingUpIntLE (((n + 1 : ℕ) : ℤ))))) := by
@@ -244,8 +244,8 @@ theorem isWeakTriangulatedGenerator_twistSum_of_twists
     (hvanish : ∀ K : DerivedCategory (Mods A n),
       (∀ (m : ℕ) (i : ℤ) (f : (shiftFunctor (DerivedCategory (Mods A n)) i).obj
         (twist A n (-(m : ℤ))) ⟶ K), f = 0) → IsZero K) :
-    (ObjectProperty.singleton (twistSum A n)).IsWeakTriangulatedGenerator := by
-  rw [ObjectProperty.isWeakTriangulatedGenerator_iff]
+    (CategoryTheory.ObjectProperty.IsWeakTriangulatedGenerator (ObjectProperty.singleton (twistSum A n))) := by
+  rw [CategoryTheory.ObjectProperty.isWeakTriangulatedGenerator_iff]
   intro K hK
   by_contra hc
   simp only [not_exists, not_and, not_not] at hc

@@ -91,23 +91,25 @@ place where the absence of this equivalence was blocking a registration.
 * [Stacks Project, Tag 09C5](https://stacks.math.columbia.edu/tag/09C5)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.ProEtale.constantCoefficientRingMap_isLocallyInjective
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u r w
 
 namespace AlgebraicGeometry.ProEtale
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] SheafOfModules.hasSheafify_commRingCat
   Stacks.hasSheafCompose_forget₂_commRingCat
   SheafOfModules.wEqualsLocallyBijective_commRingCat
-  GrothendieckTopology.hasSheafify_addCommGrpCat
+  CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat
   SheafOfModules.wEqualsLocallyBijective_addCommGrpCat
 
-variable (X : Scheme.{u}) (Λ : Type r) [CommRing Λ]
+variable (X : AlgebraicGeometry.Scheme.{u}) (Λ : Type r) [CommRing Λ]
 
 /-! ### The sheafification unit -/
 
@@ -116,17 +118,17 @@ of `Λ`-modules is a sheaf: restriction of scalars along `ULift.ringEquiv` does 
 underlying presheaf of abelian groups, which is the given sheaf composed with the forgetful
 functor. -/
 theorem isSheaf_modulePresheafOverConstantCoefficients
-    (F : Sheaf (Scheme.ProEt.topology X) (ModuleCat.{max (u + 1) r w} Λ)) :
-    Presheaf.IsSheaf (Scheme.ProEt.topology X)
+    (F : Sheaf (AlgebraicGeometry.Scheme.ProEt.topology X) (ModuleCat.{max (u + 1) r w} Λ)) :
+    Presheaf.IsSheaf (AlgebraicGeometry.Scheme.ProEt.topology X)
       ((modulePresheafOverConstantCoefficientsFunctor.{u, r, w} X Λ).obj F).presheaf := by
-  change Presheaf.IsSheaf (Scheme.ProEt.topology X)
+  change Presheaf.IsSheaf (AlgebraicGeometry.Scheme.ProEt.topology X)
     (F.obj ⋙ forget₂ (ModuleCat.{max (u + 1) r w} Λ) AddCommGrpCat.{max (u + 1) r w})
   exact GrothendieckTopology.HasSheafCompose.isSheaf F.obj F.property
 
 /-- The unit of the sheafification adjunction for presheaves of modules is an isomorphism at the
 presheaf of modules attached to a sheaf of `Λ`-modules, that presheaf being a sheaf already. -/
 instance isIso_modulePresheafOverConstantCoefficients_unit
-    (F : Sheaf (Scheme.ProEt.topology X) (ModuleCat.{max (u + 1) r w} Λ)) :
+    (F : Sheaf (AlgebraicGeometry.Scheme.ProEt.topology X) (ModuleCat.{max (u + 1) r w} Λ)) :
     IsIso ((PresheafOfModules.sheafificationAdjunction.{max (u + 1) r w}
       (constantCoefficientRingMap.{u, r, w} X Λ)).unit.app
         ((modulePresheafOverConstantCoefficientsFunctor.{u, r, w} X Λ).obj F)) := by
@@ -178,7 +180,7 @@ theorem constantCoefficientRingMap_app_eq (U : X.ProEtᵒᵖ) :
           ((terminalIsTerminal (C := X.ProEt)).op.to U)).hom.comp
         ((toCoefficientSections.{u, r, w} X Λ).comp
           (ULift.ringEquiv.{r, max (u + 1) w} (R := Λ)).toRingHom) := by
-  have hnat := (toSheafify (Scheme.ProEt.topology X)
+  have hnat := (toSheafify (AlgebraicGeometry.Scheme.ProEt.topology X)
       ((Functor.const X.ProEtᵒᵖ).obj
         (CommRingCat.of (ULift.{max (u + 1) w} Λ)))).naturality
     ((terminalIsTerminal (C := X.ProEt)).op.to U)
@@ -282,7 +284,7 @@ presheaf of modules is already a sheaf, followed by
 `AlgebraicGeometry.ProEtale.toCoefficientModuleSheafCompModulePresheafIso`; it descends along the
 fully faithful presheaf-level reading. -/
 def coefficientModuleSheafUnitIsoApp
-    (F : Sheaf (Scheme.ProEt.topology X) (ModuleCat.{max (u + 1) r w} Λ)) :
+    (F : Sheaf (AlgebraicGeometry.Scheme.ProEt.topology X) (ModuleCat.{max (u + 1) r w} Λ)) :
     (toCoefficientModuleSheaf.{u, r, w} X Λ).obj
         ((moduleSheafOverConstantCoefficientsFunctor.{u, r, w} X Λ).obj F) ≅ F :=
   ((modulePresheafOverConstantCoefficientsFunctorFullyFaithful.{u, r, w} X Λ).preimageIso
@@ -334,7 +336,7 @@ instance moduleSheafOverConstantCoefficientsFunctor_isEquivalence :
 
 /-- **The unit of the equivalence**, as a natural isomorphism. -/
 def constantCoefficientsUnitIso :
-    𝟭 (Sheaf (Scheme.ProEt.topology X) (ModuleCat.{max (u + 1) r w} Λ)) ≅
+    𝟭 (Sheaf (AlgebraicGeometry.Scheme.ProEt.topology X) (ModuleCat.{max (u + 1) r w} Λ)) ≅
       moduleSheafOverConstantCoefficientsFunctor.{u, r, w} X Λ ⋙
         toCoefficientModuleSheaf.{u, r, w} X Λ :=
   asIso (constantCoefficientsAdjunction.{u, r, w} X Λ).unit
@@ -361,9 +363,10 @@ constant action. -/
 def coefficientModuleSheafEquivalence :
     RingedSite.Modules.{u + 1, u, max (u + 1) r w}
         (constantCoefficientRingedSite.{u, r, w} X Λ) ≌
-      Sheaf (Scheme.ProEt.topology X) (ModuleCat.{max (u + 1) r w} Λ) :=
+      Sheaf (AlgebraicGeometry.Scheme.ProEt.topology X) (ModuleCat.{max (u + 1) r w} Λ) :=
   (toCoefficientModuleSheaf.{u, r, w} X Λ).asEquivalence
 
 end AlgebraicGeometry.ProEtale
 
 end
+end Stacks

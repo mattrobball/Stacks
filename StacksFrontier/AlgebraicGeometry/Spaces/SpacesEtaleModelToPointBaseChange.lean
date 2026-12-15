@@ -42,13 +42,15 @@ isomorphism is the uniqueness of left adjoints.
 * [Stacks Project, Tag 09RJ](https://stacks.math.columbia.edu/tag/09RJ)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] AlgebraicGeometry.RingedSite.hasSheafCompose_forget₂_ringCat
 
@@ -141,7 +143,7 @@ def toPointPullbackCompIso :
 
 namespace Space
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
   {X X' : AlgebraicSpaces B S hS} (g : X' ⟶ X)
 
 /-- Base change along `g : X' ⟶ X` carries the terminal object of the model of the spaces-étale
@@ -217,7 +219,7 @@ theorem fSharp_spacesEtaleModelGlobalHom_apply (r : A) :
         ((isTerminal_spacesEtaleModelTerminal B S hS X').from
           ((smallModelBaseChange B S hS g).obj (spacesEtaleModelTerminal B S hS X))).op y) =
       globalFunctionsMap B S hS t₃ (Shrink.ringEquiv.{u, u + 1} _ y) :=
-    shrinkCommRingPresheaf_map_apply.{u, u + 1} _ _ _
+    CategoryTheory.shrinkCommRingPresheaf_map_apply.{u, u + 1} _ _ _
   refine ((Shrink.ringEquiv.{u, u + 1} _).apply_symm_apply _).trans ?_
   refine Eq.trans ?_ e₃.symm
   refine Eq.trans ?_ (congrArg (globalFunctionsMap B S hS _) e₂).symm
@@ -255,3 +257,4 @@ end Space
 end AlgebraicGeometry
 
 end
+end Stacks

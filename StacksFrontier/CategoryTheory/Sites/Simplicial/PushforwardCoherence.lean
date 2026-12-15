@@ -55,9 +55,10 @@ apply directly to whatever transport the caller has.
 * [Stacks Project, Tag 09WF](https://stacks.math.columbia.edu/tag/09WF)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory Functor CategoryTheory.SimplicialSiteSituation
+open _root_.CategoryTheory Functor CategoryTheory.SimplicialSiteSituation
 
 universe w v₁ v₂ u₁ u₂ u
 
@@ -134,7 +135,7 @@ theorem Functor.sheafPushforwardContinuousComp'_assoc
     isoWhiskerLeft (c.sheafPushforwardContinuous A J₂ J₃)
           (sheafPushforwardContinuousComp' (eqToIso hab) A J₀ J₁ J₂) ≪≫
         sheafPushforwardContinuousComp' (eqToIso hT) A J₀ J₂ J₃ ≪≫ eqToIso hpf =
-      (associator _ _ _).symm ≪≫
+      (Functor.associator _ _ _).symm ≪≫
         isoWhiskerRight (sheafPushforwardContinuousComp' (eqToIso hbc) A J₁ J₂ J₃)
             (a.sheafPushforwardContinuous A J₀ J₁) ≪≫
           sheafPushforwardContinuousComp' (eqToIso hT') A J₀ J₁ J₃ := by
@@ -454,3 +455,4 @@ end SimplicialSiteSituation
 end CategoryTheory
 
 end
+end Stacks

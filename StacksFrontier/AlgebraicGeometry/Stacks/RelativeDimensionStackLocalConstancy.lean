@@ -46,15 +46,17 @@ the relative dimension of Stacks 0DRL is defined.
 * [Stacks Project, Tag 0DRQ](https://stacks.math.columbia.edu/tag/0DRQ)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 universe u w
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 attribute [local instance] Space.pointTopology pointTopology
 
@@ -90,7 +92,7 @@ private noncomputable def reflEquivOfAlgebraicSpace
     (Y : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u) (hY : IsAlgebraicSpace B S hS Y) :
     StacksRepresentableCFG.EquivalenceOver
       (algebraicSpaceStack.{u, w} B S hS Y hY).val.val.p
-      (presheafOfCategories (Y ⋙ typeToCat)).p :=
+      (CategoryTheory.presheafOfCategories (Y ⋙ typeToCat)).p :=
   StacksRepresentableCFG.EquivalenceOver.refl _
 
 /-- The morphism of algebraic spaces induced (Stacks 04SW) by a 1-morphism between the algebraic
@@ -175,8 +177,8 @@ private theorem exists_chart_aux
     {U : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (hU : IsAlgebraicSpace B S hS U)
     (bch : algebraicSpaceStack.{u, w} B S hS U hU ⟶ 𝒳)
     (hbsm : AlgebraicStacks.IsSmooth B S hS bch)
-    (W : Bicategory.TwoCommSq bch f) (hW : Bicategory.IsTwoFibreProduct W)
-    (hWc : Bicategory.IsTwoFibreProduct (Bicategory.TwoCommSq.underlying (F := Subtype.val) W))
+    (W : CategoryTheory.Bicategory.TwoCommSq bch f) (hW : CategoryTheory.Bicategory.IsTwoFibreProduct W)
+    (hWc : CategoryTheory.Bicategory.IsTwoFibreProduct (CategoryTheory.Bicategory.TwoCommSq.underlying (F := Subtype.val) W))
     (t₀ : Space.points B S hS T) (u₀ : Space.points B S hS U)
     (hu₀ : pointsMap B S hS (fibredCategory B S hS U).val
         (fibredCategory B S hS U).property 𝒳.val.property bch.hom.hom
@@ -199,7 +201,7 @@ private theorem exists_chart_aux
     AlgebraicStacks.isLocallyOfFiniteType_baseChange B S hS f bch W hW hf
   have hWsnd : AlgebraicStacks.IsSmooth B S hS W.snd :=
     AlgebraicStacks.isSmooth_baseChange B S hS bch f W.swap
-      (Bicategory.isTwoFibreProduct_swap hW) hbsm
+      (CategoryTheory.Bicategory.isTwoFibreProduct_swap hW) hbsm
   have hTN : IsLocallyNoetherianStack.{u, w} B S hS (algebraicSpaceStack.{u, w} B S hS T hT) :=
     AlgebraicStacks.isLocallyNoetherian_of_isLocallyOfFiniteType B S hS f hf h𝒳
   have hUN : IsLocallyNoetherianStack.{u, w} B S hS (algebraicSpaceStack.{u, w} B S hS U hU) :=
@@ -210,7 +212,7 @@ private theorem exists_chart_aux
   have hWrep : IsRepresentableByAlgebraicSpace B S hS W.pt.val :=
     isRepresentableByAlgebraicSpace_of_isTwoFibreProduct.{u, u, u + 1} B S hS
       (fibredCategory B S hS T) 𝒳.val (fibredCategory B S hS U) f.hom bch.hom
-      (Bicategory.TwoCommSq.underlying (F := Subtype.val) W) hWc
+      (CategoryTheory.Bicategory.TwoCommSq.underlying (F := Subtype.val) W) hWc
       (isRepresentableByAlgebraicSpaces_of_isAlgebraicStack.{u, w} B S hS 𝒳.property hTrep f.hom)
       (isRepresentableByAlgebraicSpace_fibredCategory B S hS U hU)
   obtain ⟨Z, hZ, ⟨eZ⟩⟩ := id hWrep
@@ -322,7 +324,7 @@ private theorem exists_chart_hasRelativeDimensionAt_iff_relativeDimensionAt
   exact exists_chart_aux B S hS hT 𝒳 h𝒳 f hf hU bch hbsm
     (twoFibreProductSquareAlgebraicStacks B S hS bch f)
     (isTwoFibreProduct_twoFibreProductSquareAlgebraicStacks B S hS bch f)
-    (CatFiberedInGroupoids.isTwoFibreProduct_twoFibreProductSquare.{u, u, u + 1, u + 1}
+    (CategoryTheory.CatFiberedInGroupoids.isTwoFibreProduct_twoFibreProductSquare.{u, u, u + 1, u + 1}
       bch.hom f.hom)
     t₀ u₀ hu₀
 
@@ -513,3 +515,4 @@ end Main
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

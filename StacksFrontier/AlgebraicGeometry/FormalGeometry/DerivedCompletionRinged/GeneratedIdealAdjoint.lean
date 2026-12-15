@@ -36,17 +36,19 @@ the objects derived complete along `ℐ` has a left adjoint, the Čech completio
 * [Stacks Project, Tag 0FPT](https://stacks.math.columbia.edu/tag/0FPT)
 -/
 
+namespace Stacks
 attribute [local instance high]
   CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
   CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Pretriangulated Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.Pretriangulated Opposite
 
 universe u
 
 namespace AlgebraicGeometry.RingedSite
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] hasMapBifunctor
 
@@ -56,7 +58,7 @@ attribute [local instance] HasDerivedCategory.standard
 attribute [local instance] linearCatCenterRingSheaf
 
 variable (X : RingedSite.{u, u, u}) [HasWeakSheafify X.J CommRingCat.{u}] {r : ℕ}
-  (f : Fin r → Presheaf.globalSections (X.O.obj ⋙ forget CommRingCat.{u}))
+  (f : Fin r → CategoryTheory.Presheaf.globalSections (X.O.obj ⋙ forget CommRingCat.{u}))
 
 /-- **The commutativity constraint of the derived tensor product**, `A ⊗^𝐋_𝒪 B ≅ B ⊗^𝐋_𝒪 A`, for
 the packaging of the derived tensor product indexed by the ringed site rather than by its
@@ -195,3 +197,4 @@ end AlgebraicGeometry.RingedSite
 
 end
 
+end Stacks

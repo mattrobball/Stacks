@@ -69,6 +69,7 @@ structure on `M`, and so is stated separately.
 * [Stacks Project, Tag 01DD](https://stacks.math.columbia.edu/tag/01DD)
 -/
 
+namespace Stacks
 @[expose] public section
 
 open CategoryTheory
@@ -272,3 +273,4 @@ theorem moduleCat_hasFunctorialInjectiveEmbeddings' :
 end Functorial
 
 end
+end Stacks

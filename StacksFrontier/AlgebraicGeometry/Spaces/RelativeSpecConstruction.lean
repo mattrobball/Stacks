@@ -51,15 +51,17 @@ made.
 * [Stacks Project, Tag 03WG](https://stacks.math.columbia.edu/tag/03WG)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite Cardinal
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite _root_.Cardinal
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 section Assembly
 
@@ -71,7 +73,7 @@ variable {X : AlgebraicSpaces B S hS} (A : AlgebraSheaf.{u, u} B S hS X.obj X.pr
 include hAq in
 /-- The chart reading at an affine chart is injective
 (`AlgebraicGeometry.Space.algebraHom_ext_of_chartEval`). -/
-theorem injective_chartEval_of_isAffine (V : SmallEtale B S hS X.obj) [hV : IsAffine
+theorem injective_chartEval_of_isAffine (V : SmallEtale B S hS X.obj) [hV : AlgebraicGeometry.IsAffine
     (chartScheme V)]
     {T : BigFppfOver B S hS} (v : T ⟶ V.obj.left) (x : X.obj.obj (op T))
     (hxv : yonedaEquiv.symm x = yoneda.map v ≫ V.obj.hom) :
@@ -84,7 +86,7 @@ affine over `X`.** -/
 theorem isAlgebraicSpace_and_presheaf_isAffineHom_relativeSpecPoints :
     IsAlgebraicSpace B S hS (relativeSpecPoints B S hS A) ∧
       (MorphismProperty.inverseImage (@_root_.AlgebraicGeometry.IsAffineHom.{u} :
-        MorphismProperty Scheme.{u}) (BigFppfOver.toScheme B S hS)).presheaf
+        MorphismProperty AlgebraicGeometry.Scheme.{u}) (BigFppfOver.toScheme B S hS)).presheaf
           (relativeSpecPointsπ B S hS A) := by
   obtain ⟨U, a, hs, he⟩ := X.property.exists_atlas
   let Uc : SmallEtale B S hS X.obj := ⟨CostructuredArrow.mk a, he⟩
@@ -97,20 +99,20 @@ theorem isAlgebraicSpace_and_presheaf_isAffineHom_relativeSpecPoints :
   let Vc : SmallEtale B S hS X.obj :=
     etaleChartOfIsEtale B S hS (yoneda.map u ≫ Uc.obj.hom)
       (isEtale_yoneda_map_comp_of_isOpenImmersion B S hS Uc u)
-  have : IsAffine (chartScheme Vc) := hVaff
+  have : AlgebraicGeometry.IsAffine (chartScheme Vc) := hVaff
   refine ⟨affineChartSpec B S hS A hA Vc,
     affineChartSpecToPoints B S hS A hA Vc (exists_chartEval_eq B S hS A hAq Vc),
     affineChartSpecHom B S hS A hA Vc,
     isPullback_affineChartSpec B S hS A hA Vc (injective_chartEval_of_isAffine B S hS A hAq Vc)
       (exists_chartEval_eq B S hS A hAq Vc), ?_, ?_⟩
-  · change IsAffine (Spec (A.right.obj.obj (op Vc)))
+  · change AlgebraicGeometry.IsAffine (AlgebraicGeometry.Spec (A.right.obj.obj (op Vc)))
     infer_instance
-  · change (Spec (A.right.obj.obj (op Vc))).size ≤ _
+  · change (AlgebraicGeometry.Scheme.size (AlgebraicGeometry.Spec (A.right.obj.obj (op Vc)))) ≤ _
     rw [Scheme.size_Spec]
     refine max_le_max le_rfl ?_
     let W : (chartScheme Uc).affineOpens :=
       ⟨((BigFppfOver.toScheme B S hS).map u).opensRange,
-        isAffineOpen_opensRange ((BigFppfOver.toScheme B S hS).map u)⟩
+        AlgebraicGeometry.isAffineOpen_opensRange ((BigFppfOver.toScheme B S hS).map u)⟩
     obtain ⟨k, hk⟩ := hV' W
     calc #(A.right.obj.obj (op Vc))
         = #(A.right.obj.obj (op ((chartOpens B S hS Uc).obj
@@ -127,7 +129,7 @@ identification the chart reading of the universal point is `𝒜(V) ≅ Γ(Spec 
 theorem bijective_relativeSpecUniversalMapApp_of_isAffine
     (hP : IsAlgebraicSpace B S hS (relativeSpecPoints B S hS A))
     (hπ : yoneda.relativelyRepresentable (relativeSpecPointsπ B S hS A))
-    (V : SmallEtale B S hS X.obj) [IsAffine (chartScheme V)] :
+    (V : SmallEtale B S hS X.obj) [AlgebraicGeometry.IsAffine (chartScheme V)] :
     Function.Bijective (relativeSpecUniversalMapApp B S hS A hP hπ V).hom := by
   have hpb := isPullback_affineChartSpec B S hS A hA V
     (injective_chartEval_of_isAffine B S hS A hAq V) (exists_chartEval_eq B S hS A hAq V)
@@ -151,7 +153,7 @@ theorem bijective_relativeSpecUniversalMapApp_of_isAffine
   have key : (relativeSpecUniversalPoint B S hS A hπ V).chartEval B S hS V (hπ.snd V.obj.hom)
       (relativeSpecUniversalPoint_pt B S hS A hπ V) ≫
         ((BigFppfOver.toScheme B S hS).map ε.inv).appTop =
-      (Scheme.ΓSpecIso (A.right.obj.obj (op V))).inv := by
+      (AlgebraicGeometry.Scheme.ΓSpecIso (A.right.obj.obj (op V))).inv := by
     rw [← RelativeSpecPoint.chartEval_map B S hS V ε.inv _ _ _
       (by rw [hpt, hε₂]; exact yonedaEquiv_symm_affineChartSpecPt B S hS A hA V),
       ← affineChartSpecPoint_chartEval B S hS A hA V (exists_chartEval_eq B S hS A hAq V)]
@@ -164,7 +166,7 @@ theorem bijective_relativeSpecUniversalMapApp_of_isAffine
       rw [key]
       infer_instance
     have : IsIso (((BigFppfOver.toScheme B S hS).map ε.inv).appTop) :=
-      inferInstanceAs (IsIso (Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map ε.inv).op))
+      inferInstanceAs (IsIso (AlgebraicGeometry.Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map ε.inv).op))
     exact IsIso.of_isIso_comp_right _ (((BigFppfOver.toScheme B S hS).map ε.inv).appTop)
   unfold relativeSpecUniversalMapApp
   exact ConcreteCategory.bijective_of_isIso _
@@ -194,7 +196,7 @@ theorem isIso_relativeSpecUniversalMap
     (hπ : yoneda.relativelyRepresentable (relativeSpecPointsπ B S hS A)) :
     IsIso (relativeSpecUniversalMap B S hS A hP hπ) :=
   AlgebraSheaf.isIso_of_bijective_affineChartDiagram B S hS (𝟙 X) _ fun d hU _ => by
-    have : IsAffine (chartScheme d.U) := hU
+    have : AlgebraicGeometry.IsAffine (chartScheme d.U) := hU
     exact bijective_relativeSpecUniversalMapApp_of_isAffine B S hS A hA hAq hP hπ d.U
 
 /-- **The direct image of the structure sheaf of the relative spectrum is `𝒜`.** -/
@@ -212,3 +214,4 @@ end Assembly
 end AlgebraicGeometry.Space
 
 end
+end Stacks

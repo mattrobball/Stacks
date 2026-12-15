@@ -70,13 +70,15 @@ injective on sections, being split by the retractions of the admissible short ex
 * [Stacks Project, Tag 0FSA](https://stacks.math.columbia.edu/tag/0FSA)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Sheaf
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.Sheaf
 
 universe t m v u
 
 namespace SheafOfModules.DifferentialGradedModule
+open scoped _root_.SheafOfModules
 
 open Stacks Stacks.SheafOfGradedSets
 
@@ -98,13 +100,13 @@ omit [(⊥ : GrothendieckTopology C).HasSheafCompose (forget₂ CommRingCat.{t} 
 sections of the free module, which have a basis of closed homogeneous elements. -/
 theorem leftOrthogonal_sectionModule_shift_freeDGModule
     (S : SheafOfGradedSets.{m} (⊥ : GrothendieckTopology C)) (U : Cᵒᵖ) :
-    (_root_.DifferentialGradedModule.acyclic' (A.sectionAlgebra U)).leftOrthogonal
-      ((_root_.DifferentialGradedModule.toHomotopyCategory (A.sectionAlgebra U)).obj
+    (Stacks.DifferentialGradedModule.acyclic' (A.sectionAlgebra U)).leftOrthogonal
+      ((Stacks.DifferentialGradedModule.toHomotopyCategory (A.sectionAlgebra U)).obj
         ((shift (freeDGModule S A)).sectionModule U)) := by
   obtain ⟨e⟩ := nonempty_sectionModule_shifted_iso (freeDGModule S A)
     (shiftPackage (freeDGModule S A)) U
-  exact _root_.DifferentialGradedModule.leftOrthogonal_acyclic_of_iso _ e.symm
-    (_root_.DifferentialGradedModule.leftOrthogonal_acyclic'_of_isClosedBasis
+  exact Stacks.DifferentialGradedModule.leftOrthogonal_acyclic_of_iso _ e.symm
+    (Stacks.DifferentialGradedModule.leftOrthogonal_acyclic'_of_isClosedBasis
       ((isClosedBasis_freeSectionGenerator S A U).shift 1))
 
 /-- **One step of the tower keeps the sections K-projective.** The sections of a twisted
@@ -115,14 +117,14 @@ theorem leftOrthogonal_sectionModule_twistedExtension
     (P : DifferentialGradedModule.{t, m, m} A)
     (c : GradedGeneratorFamily S (GradedModule.ofDifferentialGraded P))
     (hc : ∀ (n : ℤ) (U : Cᵒᵖ) (s : S.sheaf.obj.obj U) (hs : S.HasDegree U s n),
-      homSections (P.complex.d n (n + 1)) U (c.app n U s hs) = 0) (U : Cᵒᵖ)
-    (hP : (_root_.DifferentialGradedModule.acyclic' (A.sectionAlgebra U)).leftOrthogonal
-      ((_root_.DifferentialGradedModule.toHomotopyCategory (A.sectionAlgebra U)).obj
+      Root.SheafOfModules.homSections (P.complex.d n (n + 1)) U (c.app n U s hs) = 0) (U : Cᵒᵖ)
+    (hP : (Stacks.DifferentialGradedModule.acyclic' (A.sectionAlgebra U)).leftOrthogonal
+      ((Stacks.DifferentialGradedModule.toHomotopyCategory (A.sectionAlgebra U)).obj
         (P.sectionModule U))) :
-    (_root_.DifferentialGradedModule.acyclic' (A.sectionAlgebra U)).leftOrthogonal
-      ((_root_.DifferentialGradedModule.toHomotopyCategory (A.sectionAlgebra U)).obj
+    (Stacks.DifferentialGradedModule.acyclic' (A.sectionAlgebra U)).leftOrthogonal
+      ((Stacks.DifferentialGradedModule.toHomotopyCategory (A.sectionAlgebra U)).obj
         ((twistedExtension S P c hc).sectionModule U)) :=
-  _root_.DifferentialGradedModule.leftOrthogonal_acyclic_of_isAdmissibleShortExact _
+  Stacks.DifferentialGradedModule.leftOrthogonal_acyclic_of_isAdmissibleShortExact _
     (sectionMap (twistedExtensionInclusion S P c hc) U)
     (sectionMap (twistedExtensionProjection S P c hc) U)
     ((twistedExtension_isAdmissibleShortExact S P c hc).sectionMap U) hP
@@ -234,14 +236,14 @@ theorem leftOrthogonal_sectionModule_of_isColimit_nat
     {P : ℕ ⥤ DifferentialGradedModule.{t, m, m} A} {c : Cocone P} (hc : IsColimit c)
     (Q : ℕ → DifferentialGradedModule.{t, m, m} A) (q : ∀ i, P.obj (i + 1) ⟶ Q i)
     (hses : ∀ i, IsAdmissibleShortExact (P.map (homOfLE (Nat.le_succ i))) (q i)) (U : Cᵒᵖ)
-    (h0 : (_root_.DifferentialGradedModule.acyclic' (A.sectionAlgebra U)).leftOrthogonal
-      ((_root_.DifferentialGradedModule.toHomotopyCategory (A.sectionAlgebra U)).obj
+    (h0 : (Stacks.DifferentialGradedModule.acyclic' (A.sectionAlgebra U)).leftOrthogonal
+      ((Stacks.DifferentialGradedModule.toHomotopyCategory (A.sectionAlgebra U)).obj
         ((P.obj 0).sectionModule U)))
-    (hQ : ∀ i, (_root_.DifferentialGradedModule.acyclic' (A.sectionAlgebra U)).leftOrthogonal
-      ((_root_.DifferentialGradedModule.toHomotopyCategory (A.sectionAlgebra U)).obj
+    (hQ : ∀ i, (Stacks.DifferentialGradedModule.acyclic' (A.sectionAlgebra U)).leftOrthogonal
+      ((Stacks.DifferentialGradedModule.toHomotopyCategory (A.sectionAlgebra U)).obj
         ((Q i).sectionModule U))) :
-    (_root_.DifferentialGradedModule.acyclic' (A.sectionAlgebra U)).leftOrthogonal
-      ((_root_.DifferentialGradedModule.toHomotopyCategory (A.sectionAlgebra U)).obj
+    (Stacks.DifferentialGradedModule.acyclic' (A.sectionAlgebra U)).leftOrthogonal
+      ((Stacks.DifferentialGradedModule.toHomotopyCategory (A.sectionAlgebra U)).obj
         (c.pt.sectionModule U)) := by
   classical
   have hsesU := fun i ↦ (hses i).sectionMap U
@@ -278,7 +280,7 @@ theorem leftOrthogonal_sectionModule_of_isColimit_nat
           (sectionMap (P.map (homOfLE (le_max_right i i'))) U).toFun y',
           (map_add _ _ _).trans (congrArg₂ (· + ·) (sectionMap_ι_app_map c _ U y)
             (sectionMap_ι_app_map c _ U y'))⟩
-  exact _root_.DifferentialGradedModule.General.leftOrthogonal_acyclic_of_admissibleFiltration
+  exact Stacks.DifferentialGradedModule.General.leftOrthogonal_acyclic_of_admissibleFiltration
     (fun i ↦ (P.obj i).sectionModule U) (fun i ↦ (Q i).sectionModule U)
     emb (fun i ↦ sectionMap (P.map (homOfLE (Nat.le_succ i))) U)
     (fun i ↦ sectionMap (q i) U) hemb (fun i x ↦ sectionMap_ι_app_map c _ U x)
@@ -296,15 +298,15 @@ homomorphism to `M` extending `τ`, and annihilates every class of `Hⁿ(P)` whi
 theorem exists_towerStep_sectionwise {M P : DifferentialGradedModule.{t, m, m} A} (τ : P ⟶ M)
     (hP : (RelativeTensor.IsGradedFlat (GradedModule.ofDifferentialGraded P) ∧
       RelativeTensor.IsKFlat P) ∧
-      ∀ U : Cᵒᵖ, (_root_.DifferentialGradedModule.acyclic' (A.sectionAlgebra U)).leftOrthogonal
-        ((_root_.DifferentialGradedModule.toHomotopyCategory (A.sectionAlgebra U)).obj
+      ∀ U : Cᵒᵖ, (Stacks.DifferentialGradedModule.acyclic' (A.sectionAlgebra U)).leftOrthogonal
+        ((Stacks.DifferentialGradedModule.toHomotopyCategory (A.sectionAlgebra U)).obj
           (P.sectionModule U))) :
     ∃ (Q : DifferentialGradedModule.{t, m, m} A) (σ : Q ⟶ M) (i : P ⟶ Q)
       (Q' : DifferentialGradedModule.{t, m, m} A) (q : Q ⟶ Q'),
       ((RelativeTensor.IsGradedFlat (GradedModule.ofDifferentialGraded Q) ∧
           RelativeTensor.IsKFlat Q) ∧
-        ∀ U : Cᵒᵖ, (_root_.DifferentialGradedModule.acyclic' (A.sectionAlgebra U)).leftOrthogonal
-          ((_root_.DifferentialGradedModule.toHomotopyCategory (A.sectionAlgebra U)).obj
+        ∀ U : Cᵒᵖ, (Stacks.DifferentialGradedModule.acyclic' (A.sectionAlgebra U)).leftOrthogonal
+          ((Stacks.DifferentialGradedModule.toHomotopyCategory (A.sectionAlgebra U)).obj
             (Q.sectionModule U))) ∧
       i ≫ σ = τ ∧
       (∀ (n : ℤ) (Z : SheafOfModules.{m} (Stacks.SheafOfModules.Tensor.ringSheaf Osharp))
@@ -312,8 +314,8 @@ theorem exists_towerStep_sectionwise {M P : DifferentialGradedModule.{t, m, m} A
           g ≫ HomologicalComplex.homologyMap τ.toHomologicalComplex n = 0 →
             g ≫ HomologicalComplex.homologyMap i.toHomologicalComplex n = 0) ∧
       IsAdmissibleShortExact i q ∧
-      ∀ U : Cᵒᵖ, (_root_.DifferentialGradedModule.acyclic' (A.sectionAlgebra U)).leftOrthogonal
-        ((_root_.DifferentialGradedModule.toHomotopyCategory (A.sectionAlgebra U)).obj
+      ∀ U : Cᵒᵖ, (Stacks.DifferentialGradedModule.acyclic' (A.sectionAlgebra U)).leftOrthogonal
+        ((Stacks.DifferentialGradedModule.toHomotopyCategory (A.sectionAlgebra U)).obj
           (Q'.sectionModule U)) :=
   ⟨towerStep τ, towerStepMap τ, towerStepInclusion τ,
     shift (freeDGModule (boundaryPairs τ.toHomologicalComplex) A),
@@ -343,15 +345,15 @@ theorem exists_flat_quasiIso_sectionwise (M : DifferentialGradedModule.{t, m, m}
       QuasiIso f.toHomologicalComplex ∧
       RelativeTensor.IsGradedFlat (GradedModule.ofDifferentialGraded Q) ∧
       RelativeTensor.IsKFlat Q ∧
-      ∀ U : Cᵒᵖ, (_root_.DifferentialGradedModule.acyclic' (A.sectionAlgebra U)).leftOrthogonal
-        ((_root_.DifferentialGradedModule.toHomotopyCategory (A.sectionAlgebra U)).obj
+      ∀ U : Cᵒᵖ, (Stacks.DifferentialGradedModule.acyclic' (A.sectionAlgebra U)).leftOrthogonal
+        ((Stacks.DifferentialGradedModule.toHomotopyCategory (A.sectionAlgebra U)).obj
           (Q.sectionModule U)) := by
   classical
   let Stage := {p : Σ P : DifferentialGradedModule.{t, m, m} A, P ⟶ M //
     (RelativeTensor.IsGradedFlat (GradedModule.ofDifferentialGraded p.1) ∧
       RelativeTensor.IsKFlat p.1) ∧
-    ∀ U : Cᵒᵖ, (_root_.DifferentialGradedModule.acyclic' (A.sectionAlgebra U)).leftOrthogonal
-      ((_root_.DifferentialGradedModule.toHomotopyCategory (A.sectionAlgebra U)).obj
+    ∀ U : Cᵒᵖ, (Stacks.DifferentialGradedModule.acyclic' (A.sectionAlgebra U)).leftOrthogonal
+      ((Stacks.DifferentialGradedModule.toHomotopyCategory (A.sectionAlgebra U)).obj
         (p.1.sectionModule U))}
   have step : ∀ r : Stage, ∃ (r' : Stage) (i : r.val.1 ⟶ r'.val.1)
       (Q' : DifferentialGradedModule.{t, m, m} A) (q : r'.val.1 ⟶ Q'),
@@ -361,8 +363,8 @@ theorem exists_flat_quasiIso_sectionwise (M : DifferentialGradedModule.{t, m, m}
           g ≫ HomologicalComplex.homologyMap r.val.2.toHomologicalComplex n = 0 →
             g ≫ HomologicalComplex.homologyMap i.toHomologicalComplex n = 0) ∧
       IsAdmissibleShortExact i q ∧
-      ∀ U : Cᵒᵖ, (_root_.DifferentialGradedModule.acyclic' (A.sectionAlgebra U)).leftOrthogonal
-        ((_root_.DifferentialGradedModule.toHomotopyCategory (A.sectionAlgebra U)).obj
+      ∀ U : Cᵒᵖ, (Stacks.DifferentialGradedModule.acyclic' (A.sectionAlgebra U)).leftOrthogonal
+        ((Stacks.DifferentialGradedModule.toHomotopyCategory (A.sectionAlgebra U)).obj
           (Q'.sectionModule U)) := by
     rintro ⟨⟨P, τ⟩, hP⟩
     obtain ⟨Q, σ, i, Q', q, hQ, hcomm, hkill, hses, hQ'⟩ := exists_towerStep_sectionwise τ hP
@@ -410,8 +412,8 @@ def chaoticSectionGoodModuleData :
   GoodModuleData.ofExistsGood
     (fun P ↦ RelativeTensor.IsGradedFlat (GradedModule.ofDifferentialGraded P) ∧
       RelativeTensor.IsKFlat P ∧
-      ∀ U : Cᵒᵖ, (_root_.DifferentialGradedModule.acyclic' (A.sectionAlgebra U)).leftOrthogonal
-        ((_root_.DifferentialGradedModule.toHomotopyCategory (A.sectionAlgebra U)).obj
+      ∀ U : Cᵒᵖ, (Stacks.DifferentialGradedModule.acyclic' (A.sectionAlgebra U)).leftOrthogonal
+        ((Stacks.DifferentialGradedModule.toHomotopyCategory (A.sectionAlgebra U)).obj
           (P.sectionModule U)))
     (fun hP ↦ hP.2.1)
     (fun M ↦ by
@@ -430,10 +432,11 @@ differential graded modules over the section algebra. -/
     (chaoticSectionGoodModuleData A).IsGood =
       fun P ↦ RelativeTensor.IsGradedFlat (GradedModule.ofDifferentialGraded P) ∧
         RelativeTensor.IsKFlat P ∧
-        ∀ U : Cᵒᵖ, (_root_.DifferentialGradedModule.acyclic' (A.sectionAlgebra U)).leftOrthogonal
-          ((_root_.DifferentialGradedModule.toHomotopyCategory (A.sectionAlgebra U)).obj
+        ∀ U : Cᵒᵖ, (Stacks.DifferentialGradedModule.acyclic' (A.sectionAlgebra U)).leftOrthogonal
+          ((Stacks.DifferentialGradedModule.toHomotopyCategory (A.sectionAlgebra U)).obj
             (P.sectionModule U)) := rfl
 
 end SheafOfModules.DifferentialGradedModule
 
 end
+end Stacks

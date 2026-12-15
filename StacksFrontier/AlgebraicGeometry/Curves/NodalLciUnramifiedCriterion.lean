@@ -105,7 +105,7 @@ namespace AlgebraicGeometry
 /-- **The residue field of the closed subscheme cut out by an ideal sheaf at a point is the
 residue field of the ambient scheme at its image**, as an extension of the residue field of the
 image of that point in the base. -/
-noncomputable def subschemeResidueFieldAlgEquiv
+noncomputable def _root_.Stacks.AlgebraicGeometry.subschemeResidueFieldAlgEquiv
     {X S : Scheme.{u}} (f : X ⟶ S) (I : X.IdealSheafData) (z : I.subscheme) :
     letI : Algebra (S.residueField ((I.subschemeι ≫ f).base z))
         (X.residueField (I.subschemeι.base z)) :=
@@ -120,7 +120,7 @@ noncomputable def subschemeResidueFieldAlgEquiv
   letI : Algebra (S.residueField ((I.subschemeι ≫ f).base z)) (I.subscheme.residueField z) :=
     ((I.subschemeι ≫ f).residueFieldMap z).hom.toAlgebra
   AlgEquiv.ofCommutes (RingEquiv.ofBijective _
-      (Scheme.Hom.bijective_residueFieldMap I.subschemeι z)) fun a => by
+      (Stacks.AlgebraicGeometry.Scheme.Hom.bijective_residueFieldMap I.subschemeι z)) fun a => by
     change (I.subschemeι.residueFieldMap z).hom
         ((f.residueFieldMap (I.subschemeι.base z)).hom a) =
       ((I.subschemeι ≫ f).residueFieldMap z).hom a
@@ -130,7 +130,7 @@ noncomputable def subschemeResidueFieldAlgEquiv
 /-- **A scheme locally of finite type over a field whose local rings are fields with finite
 separable residue field extensions is unramified over that field.** -/
 @[sga "3 XI 1.3" "(ii)"]
-theorem unramified_of_isField_stalk_of_finite_of_isSeparable
+theorem _root_.Stacks.AlgebraicGeometry.unramified_of_isField_stalk_of_finite_of_isSeparable
     (k : Type u) [Field k] {Z : Scheme.{u}} (g : Z ⟶ AlgebraicGeometry.Spec (.of k))
     [LocallyOfFiniteType g]
     (hfield : ∀ z : Z, IsField (Z.presheaf.stalk z))
@@ -144,17 +144,17 @@ theorem unramified_of_isField_stalk_of_finite_of_isSeparable
           (Z.residueField z) := (g.residueFieldMap z).hom.toAlgebra
       Algebra.IsSeparable ((AlgebraicGeometry.Spec (.of k)).residueField (g.base z))
         (Z.residueField z)) :
-    Unramified g := by
+    Stacks.AlgebraicGeometry.Unramified g := by
   refine ⟨fun z => ?_⟩
   have hA : IsField ((AlgebraicGeometry.Spec (.of k)).presheaf.stalk (g.base z)) :=
-    isField_stalk_of_isMax (x := g.base z) fun b _ => (Subsingleton.elim b _).le
+    Stacks.AlgebraicGeometry.isField_stalk_of_isMax (x := g.base z) fun b _ => (Subsingleton.elim b _).le
   have hmax : Ideal.map (g.stalkMap z).hom
       (IsLocalRing.maximalIdeal ((AlgebraicGeometry.Spec (.of k)).presheaf.stalk (g.base z))) =
       IsLocalRing.maximalIdeal (Z.presheaf.stalk z) := by
     rw [IsLocalRing.isField_iff_maximalIdeal_eq.mp hA,
       IsLocalRing.isField_iff_maximalIdeal_eq.mp (hfield z), Ideal.map_bot]
   have h₇ := And.intro hmax (And.intro (hfin z) (hsep z))
-  exact ((unramifiedAt_tfae g z).out 7 1).mp h₇
+  exact ((Stacks.AlgebraicGeometry.unramifiedAt_tfae g z).out 7 1).mp h₇
 
 end AlgebraicGeometry
 
@@ -166,7 +166,7 @@ namespace Stacks.Curves
 closed.** -/
 theorem smoothAt_of_not_isClosed (k : Type u) [Field k] {X : Scheme.{u}}
     (f : X ⟶ AlgebraicGeometry.Spec (.of k)) [LocallyOfFiniteType f]
-    (hred : AlgebraicGeometry.IsReduced X) (hgeom : GeometricallyReduced f)
+    (hred : AlgebraicGeometry.IsReduced X) (hgeom : AlgebraicGeometry.GeometricallyReduced f)
     (hdim : topologicalKrullDim X ≤ 1) {x : X} (hx : ¬ IsClosed ({x} : Set X)) :
     InfinitesimalLifting.SmoothAt f x := by
   have := hred
@@ -175,15 +175,15 @@ theorem smoothAt_of_not_isClosed (k : Type u) [Field k] {X : Scheme.{u}}
     closure_singleton_mem_irreducibleComponents_of_not_isClosed hdim hx
   exact InfinitesimalLifting.formallySmooth_stalkMap_smoothAt f x
     (Scheme.Hom.mem_smoothLocus.mp
-      ((smoothLocus_iff_isGeometricallyReducedAt_genericPoint f x hgen).mpr
-        ((geometricallyReduced_iff_forall_isGeometricallyReducedAt f).mp hgeom x)))
+      ((AlgebraicGeometry.smoothLocus_iff_isGeometricallyReducedAt_genericPoint f x hgen).mpr
+        ((AlgebraicGeometry.geometricallyReduced_iff_forall_isGeometricallyReducedAt f).mp hgeom x)))
 
 /-- **At every point of an at-worst-nodal curve the structure morphism is smooth or the point is
 a node.** -/
 theorem smoothAt_or_isNode_of_hasAtWorstNodalSingularities (k : Type u) [Field k]
     (X : Scheme.{u}) [X.Over (AlgebraicGeometry.Spec (.of k))]
     [LocallyOfFiniteType (X ↘ AlgebraicGeometry.Spec (.of k))]
-    (hequi : Equidimensional X) (hdim : topologicalKrullDim X = 1)
+    (hequi : TopologicalSpace.Equidimensional X) (hdim : topologicalKrullDim X = 1)
     (hnodal : HasAtWorstNodalSingularities k X) (x : X) :
     InfinitesimalLifting.SmoothAt (X ↘ AlgebraicGeometry.Spec (.of k)) x ∨ IsNode k X x := by
   by_cases hx : IsClosed ({x} : Set X)
@@ -196,17 +196,17 @@ theorem smoothAt_or_isNode_of_hasAtWorstNodalSingularities (k : Type u) [Field k
 theorem isNode_of_mem_range_relativeSingularIdeal (k : Type u) [Field k]
     (X : Scheme.{u}) [X.Over (AlgebraicGeometry.Spec (.of k))]
     [LocallyOfFiniteType (X ↘ AlgebraicGeometry.Spec (.of k))]
-    (hequi : Equidimensional X) (hdim : topologicalKrullDim X = 1)
+    (hequi : TopologicalSpace.Equidimensional X) (hdim : topologicalKrullDim X = 1)
     (hnodal : HasAtWorstNodalSingularities k X) {x : X}
     (hx : x ∈ Set.range
-      (relativeSingularIdeal (X ↘ AlgebraicGeometry.Spec (.of k))).subschemeι) :
+      (AlgebraicGeometry.relativeSingularIdeal (X ↘ AlgebraicGeometry.Spec (.of k))).subschemeι) :
     IsNode k X x := by
-  have hRD : RelativeDimension (X ↘ AlgebraicGeometry.Spec (.of k)) 1 :=
+  have hRD : AlgebraicGeometry.RelativeDimension (X ↘ AlgebraicGeometry.Spec (.of k)) 1 :=
     relativeDimension_one_of_equidimensional k _ hequi hdim
   have : Flat (X ↘ AlgebraicGeometry.Spec (.of k)) := inferInstance
   have : LocallyOfFinitePresentation (X ↘ AlgebraicGeometry.Spec (.of k)) := inferInstance
   have hns : ¬ InfinitesimalLifting.SmoothAt (X ↘ AlgebraicGeometry.Spec (.of k)) x := by
-    refine (mem_fittingIdeal_relativeDifferentials_iff_not_smoothAt
+    refine (AlgebraicGeometry.mem_fittingIdeal_relativeDifferentials_iff_not_smoothAt
       (X ↘ AlgebraicGeometry.Spec (.of k)) 1 hRD x).mp ?_
     rw [Nat.cast_one]
     exact hx
@@ -219,9 +219,9 @@ theorem isNode_of_mem_range_relativeSingularIdeal (k : Type u) [Field k]
 theorem hasAtWorstNodalSingularities_of_isLocalCompleteIntersectionOverField
     (k : Type u) [Field k] (X : Scheme.{u}) [X.Over (AlgebraicGeometry.Spec (.of k))]
     [LocallyOfFiniteType (X ↘ AlgebraicGeometry.Spec (.of k))]
-    (hequi : Equidimensional X) (hdim : topologicalKrullDim X = 1)
-    (hlci : IsLocalCompleteIntersectionOverField (X ↘ AlgebraicGeometry.Spec (.of k)))
-    (hZ : Unramified ((relativeSingularIdeal (X ↘ AlgebraicGeometry.Spec (.of k))).subschemeι ≫
+    (hequi : TopologicalSpace.Equidimensional X) (hdim : topologicalKrullDim X = 1)
+    (hlci : AlgebraicGeometry.IsLocalCompleteIntersectionOverField (X ↘ AlgebraicGeometry.Spec (.of k)))
+    (hZ : AlgebraicGeometry.Unramified ((AlgebraicGeometry.relativeSingularIdeal (X ↘ AlgebraicGeometry.Spec (.of k))).subschemeι ≫
       (X ↘ AlgebraicGeometry.Spec (.of k)))) :
     HasAtWorstNodalSingularities k X := by
   intro x hx
@@ -235,7 +235,7 @@ theorem hasAtWorstNodalSingularities_of_isLocalCompleteIntersectionOverField
         (X ↘ AlgebraicGeometry.Spec (.of k)).appTop ≫
         X.presheaf.germ ⊤ x (by simp)).hom).toAlgebra
     have hsepk : Algebra.IsSeparable k (X.residueField x) :=
-      (isSeparable_residueField_base_iff k (X ↘ AlgebraicGeometry.Spec (.of k)) x).mp hsep
+      (AlgebraicGeometry.isSeparable_residueField_base_iff k (X ↘ AlgebraicGeometry.Spec (.of k)) x).mp hsep
     have hc₅ := And.intro (Algebra.IsTranscendentalSeparable.of_isSeparable k (X.residueField x))
       (And.intro hdepth hfit)
     exact ((isNode_tfae_of_isClosed k X hdim x hx).out 5 1).mp hc₅
@@ -246,12 +246,12 @@ theorem hasAtWorstNodalSingularities_of_isLocalCompleteIntersectionOverField
 theorem isLocalCompleteIntersectionOverField_of_hasAtWorstNodalSingularities
     (k : Type u) [Field k] (X : Scheme.{u}) [X.Over (AlgebraicGeometry.Spec (.of k))]
     [LocallyOfFiniteType (X ↘ AlgebraicGeometry.Spec (.of k))]
-    (hequi : Equidimensional X) (hdim : topologicalKrullDim X = 1)
+    (hequi : TopologicalSpace.Equidimensional X) (hdim : topologicalKrullDim X = 1)
     (hnodal : HasAtWorstNodalSingularities k X) :
-    IsLocalCompleteIntersectionOverField (X ↘ AlgebraicGeometry.Spec (.of k)) := by
-  refine ((localCompleteIntersection_tfae k X
+    AlgebraicGeometry.IsLocalCompleteIntersectionOverField (X ↘ AlgebraicGeometry.Spec (.of k)) := by
+  refine ((AlgebraicGeometry.localCompleteIntersection_tfae k X
     (X ↘ AlgebraicGeometry.Spec (.of k))).out 3 1).mp fun x => ?_
-  refine (isCompleteIntersection_stalk_iff_isCompleteIntersectionRing k
+  refine (AlgebraicGeometry.isCompleteIntersection_stalk_iff_isCompleteIntersectionRing k
     (X ↘ AlgebraicGeometry.Spec (.of k)) x).mpr ?_
   rcases smoothAt_or_isNode_of_hasAtWorstNodalSingularities k X hequi hdim hnodal x with hsm | hn
   · let := isRegularLocalRing_stalk_of_smoothAt k
@@ -263,15 +263,15 @@ theorem isLocalCompleteIntersectionOverField_of_hasAtWorstNodalSingularities
 theorem unramified_relativeSingularIdeal_of_hasAtWorstNodalSingularities
     (k : Type u) [Field k] (X : Scheme.{u}) [X.Over (AlgebraicGeometry.Spec (.of k))]
     [LocallyOfFiniteType (X ↘ AlgebraicGeometry.Spec (.of k))]
-    (hequi : Equidimensional X) (hdim : topologicalKrullDim X = 1)
+    (hequi : TopologicalSpace.Equidimensional X) (hdim : topologicalKrullDim X = 1)
     (hnodal : HasAtWorstNodalSingularities k X) :
-    Unramified ((relativeSingularIdeal (X ↘ AlgebraicGeometry.Spec (.of k))).subschemeι ≫
+    AlgebraicGeometry.Unramified ((AlgebraicGeometry.relativeSingularIdeal (X ↘ AlgebraicGeometry.Spec (.of k))).subschemeι ≫
       (X ↘ AlgebraicGeometry.Spec (.of k))) := by
   set f : X ⟶ AlgebraicGeometry.Spec (.of k) := X ↘ AlgebraicGeometry.Spec (.of k)
-  set I := relativeSingularIdeal f
+  set I := AlgebraicGeometry.relativeSingularIdeal f
   have hnodez : ∀ z : I.subscheme, IsNode k X (I.subschemeι.base z) := fun z =>
     isNode_of_mem_range_relativeSingularIdeal k X hequi hdim hnodal ⟨z, rfl⟩
-  have hfitz : ∀ z : I.subscheme, IdealSheafData.stalk I (I.subschemeι.base z) =
+  have hfitz : ∀ z : I.subscheme, AlgebraicGeometry.IdealSheafData.stalk I (I.subschemeι.base z) =
       IsLocalRing.maximalIdeal (X.presheaf.stalk (I.subschemeι.base z)) := by
     intro z
     have hc₄ := ((isNode_tfae_of_isClosed k X hdim _ (hnodez z).1).out 1 4).mp (hnodez z)
@@ -287,30 +287,30 @@ theorem unramified_relativeSingularIdeal_of_hasAtWorstNodalSingularities
       Algebra ((AlgebraicGeometry.Spec (.of k)).residueField ((I.subschemeι ≫ f).base z))
         (I.subscheme.residueField z) := fun z =>
     ((I.subschemeι ≫ f).residueFieldMap z).hom.toAlgebra
-  refine unramified_of_isField_stalk_of_finite_of_isSeparable k _ (fun z => ?_) (fun z => ?_)
+  refine AlgebraicGeometry.unramified_of_isField_stalk_of_finite_of_isSeparable k _ (fun z => ?_) (fun z => ?_)
     (fun z => ?_)
   · have e : I.subscheme.presheaf.stalk z ≃+*
         IsLocalRing.ResidueField (X.presheaf.stalk (I.subschemeι.base z)) :=
-      (IdealSheafData.subschemeStalkQuotEquiv I z).symm.trans
+      (AlgebraicGeometry.IdealSheafData.subschemeStalkQuotEquiv I z).symm.trans
         (Ideal.quotEquivOfEq (hfitz z))
     exact e.toMulEquiv.isField (Field.toIsField _)
   · have : Module.Finite
         ((AlgebraicGeometry.Spec (.of k)).residueField ((I.subschemeι ≫ f).base z))
         (X.residueField (I.subschemeι.base z)) :=
-      (finite_residueField_base_iff k f (I.subschemeι.base z)).mpr
-        (residueField_finite_of_closed_point k f _ (hnodez z).1)
-    exact Module.Finite.equiv (subschemeResidueFieldAlgEquiv f I z).toLinearEquiv
+      (AlgebraicGeometry.finite_residueField_base_iff k f (I.subschemeι.base z)).mpr
+        (AlgebraicGeometry.residueField_finite_of_closed_point k f _ (hnodez z).1)
+    exact Module.Finite.equiv (AlgebraicGeometry.subschemeResidueFieldAlgEquiv f I z).toLinearEquiv
   · have := isTranscendentalSeparable_residueField_of_isNode k X hdim _ (hnodez z)
     have : Module.Finite k (X.residueField (I.subschemeι.base z)) :=
-      residueField_finite_of_closed_point k f _ (hnodez z).1
+      AlgebraicGeometry.residueField_finite_of_closed_point k f _ (hnodez z).1
     have hsepk : Algebra.IsSeparable k (X.residueField (I.subschemeι.base z)) :=
       Stacks.AlgebraicGeometry.ProperSectionsGeom.isSeparable_of_isTranscendentalSeparable k _
     have hsepR : Algebra.IsSeparable
         ((AlgebraicGeometry.Spec (.of k)).residueField ((I.subschemeι ≫ f).base z))
         (X.residueField (I.subschemeι.base z)) :=
-      (isSeparable_residueField_base_iff k f (I.subschemeι.base z)).mpr hsepk
+      (AlgebraicGeometry.isSeparable_residueField_base_iff k f (I.subschemeι.base z)).mpr hsepk
     exact Algebra.IsSeparable.of_algHom _ (X.residueField (I.subschemeι.base z))
-      (subschemeResidueFieldAlgEquiv f I z).symm.toAlgHom
+      (AlgebraicGeometry.subschemeResidueFieldAlgEquiv f I z).symm.toAlgHom
 
 /-! ### Tag 0C4E -/
 
@@ -319,10 +319,10 @@ theorem unramified_relativeSingularIdeal_of_hasAtWorstNodalSingularities
 theorem hasAtWorstNodalSingularities_iff_lci_and_unramified_relativeSingularIdeal
     (k : Type u) [Field k] (X : Scheme.{u}) [X.Over (AlgebraicGeometry.Spec (.of k))]
     [LocallyOfFiniteType (X ↘ AlgebraicGeometry.Spec (.of k))]
-    (hequi : Equidimensional X) (hdim : topologicalKrullDim X = 1) :
+    (hequi : TopologicalSpace.Equidimensional X) (hdim : topologicalKrullDim X = 1) :
     HasAtWorstNodalSingularities k X ↔
-      (IsLocalCompleteIntersectionOverField (X ↘ AlgebraicGeometry.Spec (.of k)) ∧
-        Unramified ((relativeSingularIdeal
+      (AlgebraicGeometry.IsLocalCompleteIntersectionOverField (X ↘ AlgebraicGeometry.Spec (.of k)) ∧
+        AlgebraicGeometry.Unramified ((AlgebraicGeometry.relativeSingularIdeal
             (X ↘ AlgebraicGeometry.Spec (.of k))).subschemeι ≫
           (X ↘ AlgebraicGeometry.Spec (.of k)))) :=
   ⟨fun h => ⟨isLocalCompleteIntersectionOverField_of_hasAtWorstNodalSingularities k X hequi hdim h,

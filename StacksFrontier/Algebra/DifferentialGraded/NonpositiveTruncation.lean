@@ -96,9 +96,10 @@ conclusion in terms of that one.
   quasi-isomorphism into an equivalence of derived categories.
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe w v u
 
@@ -519,3 +520,4 @@ theorem exists_hom_nonpositive_bijective_cohomologyMap (C : DGCategory.{w, v, u}
 end DGCategory
 
 end
+end Stacks

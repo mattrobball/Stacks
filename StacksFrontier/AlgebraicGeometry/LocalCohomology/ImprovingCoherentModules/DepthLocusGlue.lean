@@ -75,9 +75,10 @@ union of the corresponding closed sets is the global `Z`.
 * [Stacks Project, Tag 0A80](https://stacks.math.columbia.edu/tag/0A80)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory TopologicalSpace
+open _root_.CategoryTheory _root_.TopologicalSpace
 
 universe u
 
@@ -117,6 +118,7 @@ public theorem StableUnderSpecialization.exists_isClosed_image_subset
     exact Set.mem_iUnion₂.mpr ⟨C, hC, subset_closure (Set.mem_image_of_mem f hzC)⟩
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-! ### The low-depth locus inside one affine open -/
 
@@ -127,8 +129,8 @@ least one as soon as some point of `T` is an immediate specialization of it.  Th
 affine open `U` there is a closed `W ⊆ T` containing every point of `T ∩ U` at which `G` has
 depth below two. -/
 public theorem exists_isClosed_subset_depth_lt_two_of_isAffineOpen
-    (X : Scheme.{u}) [IsNoetherian X] (T : Set X) (hT : StableUnderSpecialization T)
-    (G : X.Modules) [G.IsCoherent] (hdual : LocallyHasDualizingComplex X)
+    (X : AlgebraicGeometry.Scheme.{u}) [AlgebraicGeometry.IsNoetherian X] (T : Set X) (hT : StableUnderSpecialization T)
+    (G : X.Modules) [(Root.SheafOfModules.IsCoherent G)] (hdual : LocallyHasDualizingComplex X)
     (hdepth : ∀ x z : X, x ∉ T → z ∈ T → TopologicalSpace.IsImmediateSpecialization x z →
       (1 : ℕ∞) ≤ Module.depth (X.presheaf.stalk x)
         (IsLocalRing.maximalIdeal (X.presheaf.stalk x))
@@ -138,14 +140,14 @@ public theorem exists_isClosed_subset_depth_lt_two_of_isAffineOpen
       Module.depth (X.presheaf.stalk x) (IsLocalRing.maximalIdeal (X.presheaf.stalk x))
           (TopCat.Presheaf.stalk (C := Ab.{u}) G.val.presheaf x) < 2 → x ∈ W := by
   classical
-  let : IsNoetherianRing Γ(X, U.val) := IsLocallyNoetherian.component_noetherian U
-  let : IsOpenImmersion U.property.fromSpec := U.property.isOpenImmersion_fromSpec
-  let : G.IsQuasicoherent := _root_.isQuasicoherent_of_isCoherent G
-  let : G.IsFiniteType := SheafOfModules.IsCoherent.isFiniteType
+  let : IsNoetherianRing Γ(X, U.val) := AlgebraicGeometry.IsLocallyNoetherian.component_noetherian U
+  let : AlgebraicGeometry.IsOpenImmersion U.property.fromSpec := U.property.isOpenImmersion_fromSpec
+  let : G.IsQuasicoherent := isQuasicoherent_of_isCoherent G
+  let : G.IsFiniteType := Root.SheafOfModules.IsCoherent.isFiniteType
   have hMfin : Module.Finite Γ(X, U.val) Γ(G, U.val) :=
     moduleFinite_sections_on_affine G U.val U.property
   have hemb : Topology.IsOpenEmbedding U.property.fromSpec.base :=
-    Scheme.Hom.isOpenEmbedding U.property.fromSpec
+    AlgebraicGeometry.Scheme.Hom.isOpenEmbedding U.property.fromSpec
   have hmem : ∀ p : PrimeSpectrum Γ(X, U.val), U.property.fromSpec.base p ∈ U.val := by
     intro p
     have h : U.property.fromSpec.base p ∈ Set.range U.property.fromSpec.base := Set.mem_range_self p
@@ -160,7 +162,7 @@ public theorem exists_isClosed_subset_depth_lt_two_of_isAffineOpen
           (LocalizedModule p.asIdeal.primeCompl Γ(G, U.val)) := by
     intro p
     have h := depth_stalk_eq_depth_localizedModule G U.property (hmem p)
-    rw [U.property.primeIdealOf_fromSpec p (hmem p)] at h
+    rw [(IsAffineOpen.primeIdealOf_fromSpec U.property p (hmem p))] at h
     exact h
   obtain ⟨omega, homega⟩ := hdual U
   obtain ⟨d, hd⟩ := Dualizing.exists_height_le_of_isDualizingComplex homega
@@ -173,7 +175,7 @@ public theorem exists_isClosed_subset_depth_lt_two_of_isAffineOpen
         exact hdepth (U.property.fromSpec.base p) (U.property.fromSpec.base q) hp hq
           (hpq.map_of_isOpenEmbedding hemb))
   obtain ⟨W, hWclosed, hWT, hWmem⟩ :=
-    hT.exists_isClosed_image_subset hemb.continuous hZclosed fun p hp => hZT hp
+    (Stacks.StableUnderSpecialization.exists_isClosed_image_subset hT hemb.continuous hZclosed) fun p hp => hZT hp
   refine ⟨W, hWclosed, hWT, fun x hx hxU hdep => ?_⟩
   obtain ⟨p, rfl⟩ : ∃ p, U.property.fromSpec.base p = x :=
     ⟨_, U.property.fromSpec_primeIdealOf ⟨x, hxU⟩⟩
@@ -187,8 +189,8 @@ specialization and let `G` be a coherent `𝒪_X`-module whose depth at a point 
 least one as soon as some point of `T` is an immediate specialization of it.  Then there is a
 closed `Z ⊆ T` containing every point of `T` at which `G` has depth below two. -/
 public theorem exists_isClosed_subset_depth_lt_two
-    (X : Scheme.{u}) [IsNoetherian X] (T : Set X) (hT : StableUnderSpecialization T)
-    (G : X.Modules) [G.IsCoherent] (hdual : LocallyHasDualizingComplex X)
+    (X : AlgebraicGeometry.Scheme.{u}) [AlgebraicGeometry.IsNoetherian X] (T : Set X) (hT : StableUnderSpecialization T)
+    (G : X.Modules) [(Root.SheafOfModules.IsCoherent G)] (hdual : LocallyHasDualizingComplex X)
     (hdepth : ∀ x z : X, x ∉ T → z ∈ T → TopologicalSpace.IsImmediateSpecialization x z →
       (1 : ℕ∞) ≤ Module.depth (X.presheaf.stalk x)
         (IsLocalRing.maximalIdeal (X.presheaf.stalk x))
@@ -217,14 +219,14 @@ under specialization and let `F` be a coherent `𝒪_X`-module such that `depth(
 some point of `T` is an immediate specialization of `x ∉ T`.  Then `F` admits a depth-two
 extension along `T`. -/
 public theorem exists_isDepthTwoExtension_of_stableUnderSpecialization
-    (X : Scheme.{u}) [IsNoetherian X] (T : Set X) (hT : StableUnderSpecialization T)
-    (F : X.Modules) [F.IsCoherent] (hdual : LocallyHasDualizingComplex X)
+    (X : AlgebraicGeometry.Scheme.{u}) [AlgebraicGeometry.IsNoetherian X] (T : Set X) (hT : StableUnderSpecialization T)
+    (F : X.Modules) [(Root.SheafOfModules.IsCoherent F)] (hdual : LocallyHasDualizingComplex X)
     (hdepth : ∀ x z : X, x ∉ T → z ∈ T → TopologicalSpace.IsImmediateSpecialization x z →
       (1 : ℕ∞) ≤ Module.depth (X.presheaf.stalk x)
         (IsLocalRing.maximalIdeal (X.presheaf.stalk x))
         (TopCat.Presheaf.stalk (C := Ab.{u}) F.val.presheaf x)) :
     ∃ (G : X.Modules) (φ : F ⟶ G), IsDepthTwoExtension T φ := by
-  have hF'coh : (depthOneQuotient X T hT F).IsCoherent := (depthOneQuotient_spec X T hT F).1
+  have hF'coh : (Root.SheafOfModules.IsCoherent (depthOneQuotient X T hT F)) := (depthOneQuotient_spec X T hT F).1
   have := hF'coh
   have hdepth' : ∀ x z : X, x ∉ T → z ∈ T → TopologicalSpace.IsImmediateSpecialization x z →
       (1 : ℕ∞) ≤ Module.depth (X.presheaf.stalk x)
@@ -249,3 +251,4 @@ public theorem exists_isDepthTwoExtension_of_stableUnderSpecialization
 end AlgebraicGeometry
 
 end
+end Stacks

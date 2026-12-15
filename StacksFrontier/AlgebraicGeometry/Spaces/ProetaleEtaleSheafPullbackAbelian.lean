@@ -44,34 +44,37 @@ of `ε_*`, so that it does not depend on a model of `ε⁻¹`.
 * [Stacks Project, Tag 00YT](https://stacks.math.columbia.edu/tag/00YT)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u v
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 namespace Scheme
+open scoped _root_.AlgebraicGeometry.Scheme
 
-variable (X : Scheme.{u})
+variable (X : AlgebraicGeometry.Scheme.{u})
 
 /-- The pointwise left Kan extensions along the inclusion of the small étale category exist for
 abelian presheaves: the comma categories are essentially small in the coefficient universe. -/
 instance hasPointwiseLeftKanExtension_etaleToProetale_addCommGrp
     (P : X.Etaleᵒᵖ ⥤ AddCommGrpCat.{max (u + 1) v}) :
-    X.etaleToProetale.op.HasPointwiseLeftKanExtension P := fun Y => by
+    (etaleToProetale X).op.HasPointwiseLeftKanExtension P := fun Y => by
   have := hasColimitsOfShape_of_essentiallySmall.{max (u + 1) v}
-    (CostructuredArrow X.etaleToProetale.op Y) AddCommGrpCat.{max (u + 1) v}
+    (CostructuredArrow (etaleToProetale X).op Y) AddCommGrpCat.{max (u + 1) v}
   infer_instance
 
 /-- The pointwise left Kan extensions along the inclusion of the small étale category exist for
 presheaves of sets. -/
 instance hasPointwiseLeftKanExtension_etaleToProetale_type
     (P : X.Etaleᵒᵖ ⥤ Type (max (u + 1) v)) :
-    X.etaleToProetale.op.HasPointwiseLeftKanExtension P := fun Y => by
+    (etaleToProetale X).op.HasPointwiseLeftKanExtension P := fun Y => by
   have := hasColimitsOfShape_of_essentiallySmall.{max (u + 1) v}
-    (CostructuredArrow X.etaleToProetale.op Y) (Type (max (u + 1) v))
+    (CostructuredArrow (etaleToProetale X).op Y) (Type (max (u + 1) v))
   infer_instance
 
 /-- The forgetful functor of abelian groups preserves the colimits computing the left Kan
@@ -79,11 +82,11 @@ extension along the inclusion of the small étale category: the comma categories
 the inclusion preserving finite limits. -/
 instance preservesColimitsOfShape_costructuredArrow_etaleToProetale_forget
     (Y : X.ProEtᵒᵖ) :
-    PreservesColimitsOfShape (CostructuredArrow X.etaleToProetale.op Y)
+    PreservesColimitsOfShape (CostructuredArrow (etaleToProetale X).op Y)
       (CategoryTheory.forget AddCommGrpCat.{max (u + 1) v}) := by
-  have : RepresentablyFlat X.etaleToProetale := flat_of_preservesFiniteLimits _
-  have : IsFiltered (CostructuredArrow X.etaleToProetale.op Y) :=
-    IsFiltered.of_equivalence (structuredArrowOpEquivalence X.etaleToProetale Y.unop)
+  have : RepresentablyFlat (etaleToProetale X) := flat_of_preservesFiniteLimits _
+  have : IsFiltered (CostructuredArrow (etaleToProetale X).op Y) :=
+    IsFiltered.of_equivalence (structuredArrowOpEquivalence (etaleToProetale X) Y.unop)
   have : PreservesFilteredColimitsOfSize.{u, u + 1}
       (CategoryTheory.forget AddCommGrpCat.{max (u + 1) v}) :=
     preservesFilteredColimitsOfSize_of_univLE.{max (u + 1) v, max (u + 1) v, u, u + 1} _
@@ -94,56 +97,56 @@ abelian étale sheaf `ℱ` is the inverse image of the sheaf of sets underlying 
 image of abelian sheaves is an arbitrary left adjoint of `ε_*`. -/
 def proetaleUnderlyingSetIso
     {L : Sheaf X.smallEtaleTopology AddCommGrpCat.{max (u + 1) v} ⥤
-      Sheaf (Scheme.ProEt.topology X) AddCommGrpCat.{max (u + 1) v}}
-    (adj : L ⊣ X.etaleToProetale.sheafPushforwardContinuous AddCommGrpCat.{max (u + 1) v}
-      X.smallEtaleTopology (Scheme.ProEt.topology X))
+      Sheaf (AlgebraicGeometry.Scheme.ProEt.topology X) AddCommGrpCat.{max (u + 1) v}}
+    (adj : L ⊣ (etaleToProetale X).sheafPushforwardContinuous AddCommGrpCat.{max (u + 1) v}
+      X.smallEtaleTopology (AlgebraicGeometry.Scheme.ProEt.topology X))
     (F : Sheaf X.smallEtaleTopology AddCommGrpCat.{max (u + 1) v}) :
-    (sheafCompose (Scheme.ProEt.topology X)
+    (sheafCompose (AlgebraicGeometry.Scheme.ProEt.topology X)
         (CategoryTheory.forget AddCommGrpCat.{max (u + 1) v})).obj
         (L.obj F) ≅
-      (Functor.sheafPullbackConstruction.sheafPullback X.etaleToProetale (Type (max (u + 1) v))
-        X.smallEtaleTopology (Scheme.ProEt.topology X)).obj
+      (Functor.sheafPullbackConstruction.sheafPullback (etaleToProetale X) (Type (max (u + 1) v))
+        X.smallEtaleTopology (AlgebraicGeometry.Scheme.ProEt.topology X)).obj
         ((sheafCompose X.smallEtaleTopology
             (CategoryTheory.forget AddCommGrpCat.{max (u + 1) v})).obj F) :=
   haveI := ProEtale.hasSheafify_proetale.{u, v} X
-  (sheafCompose (Scheme.ProEt.topology X)
+  (sheafCompose (AlgebraicGeometry.Scheme.ProEt.topology X)
       (CategoryTheory.forget AddCommGrpCat.{max (u + 1) v})).mapIso
-      (((X.etaleToProetale.sheafAdjunctionContinuous AddCommGrpCat.{max (u + 1) v}
-        X.smallEtaleTopology (Scheme.ProEt.topology X)).leftAdjointUniq adj).app F).symm ≪≫
-    (X.etaleToProetale.sheafPullbackSheafComposeIso AddCommGrpCat.{max (u + 1) v}
-      X.smallEtaleTopology (Scheme.ProEt.topology X)
+      ((((etaleToProetale X).sheafAdjunctionContinuous AddCommGrpCat.{max (u + 1) v}
+        X.smallEtaleTopology (AlgebraicGeometry.Scheme.ProEt.topology X)).leftAdjointUniq adj).app F).symm ≪≫
+    ((CategoryTheory.Functor.sheafPullbackSheafComposeIso (etaleToProetale X) AddCommGrpCat.{max (u + 1) v})
+      X.smallEtaleTopology (AlgebraicGeometry.Scheme.ProEt.topology X)
           (CategoryTheory.forget AddCommGrpCat.{max (u + 1) v})
       F).symm ≪≫
-    ((X.etaleToProetale.sheafAdjunctionContinuous (Type (max (u + 1) v)) X.smallEtaleTopology
-      (Scheme.ProEt.topology X)).leftAdjointUniq
-        (Functor.sheafPullbackConstruction.sheafAdjunctionContinuous X.etaleToProetale
-          (Type (max (u + 1) v)) X.smallEtaleTopology (Scheme.ProEt.topology X))).app _
+    (((etaleToProetale X).sheafAdjunctionContinuous (Type (max (u + 1) v)) X.smallEtaleTopology
+      (AlgebraicGeometry.Scheme.ProEt.topology X)).leftAdjointUniq
+        (Functor.sheafPullbackConstruction.sheafAdjunctionContinuous (etaleToProetale X)
+          (Type (max (u + 1) v)) X.smallEtaleTopology (AlgebraicGeometry.Scheme.ProEt.topology X))).app _
 
 /-- The unit of the chosen adjunction `ε⁻¹ ⊣ ε_*` on abelian sheaves is an isomorphism: after
 passing to underlying sheaves of sets it is the unit for sheaves of sets, which is an
 isomorphism by Stacks 099T, followed by the comparison isomorphism of Stacks 00YT. -/
 private lemma isIso_sheafAdjunctionContinuous_unit_addCommGrp :
     haveI := ProEtale.hasSheafify_proetale.{u, v} X
-    IsIso (X.etaleToProetale.sheafAdjunctionContinuous AddCommGrpCat.{max (u + 1) v}
-      X.smallEtaleTopology (Scheme.ProEt.topology X)).unit :=
+    IsIso ((etaleToProetale X).sheafAdjunctionContinuous AddCommGrpCat.{max (u + 1) v}
+      X.smallEtaleTopology (AlgebraicGeometry.Scheme.ProEt.topology X)).unit :=
   haveI := ProEtale.hasSheafify_proetale.{u, v} X
   by
   have hT := Scheme.isIso_unit_of_etaleToProetale.{u, v} X
-    (X.etaleToProetale.sheafAdjunctionContinuous (Type (max (u + 1) v)) X.smallEtaleTopology
-      (Scheme.ProEt.topology X))
-  suffices ∀ F, IsIso ((X.etaleToProetale.sheafAdjunctionContinuous
-      AddCommGrpCat.{max (u + 1) v} X.smallEtaleTopology (Scheme.ProEt.topology X)).unit.app F) from
+    ((etaleToProetale X).sheafAdjunctionContinuous (Type (max (u + 1) v)) X.smallEtaleTopology
+      (AlgebraicGeometry.Scheme.ProEt.topology X))
+  suffices ∀ F, IsIso (((etaleToProetale X).sheafAdjunctionContinuous
+      AddCommGrpCat.{max (u + 1) v} X.smallEtaleTopology (AlgebraicGeometry.Scheme.ProEt.topology X)).unit.app F) from
     NatIso.isIso_of_isIso_app _
   intro F
-  have h := X.etaleToProetale.unit_comp_pushforward_map_sheafPullbackSheafComposeHom
-    AddCommGrpCat.{max (u + 1) v} X.smallEtaleTopology (Scheme.ProEt.topology X)
+  have h := (CategoryTheory.Functor.unit_comp_pushforward_map_sheafPullbackSheafComposeHom (etaleToProetale X)
+    AddCommGrpCat.{max (u + 1) v}) X.smallEtaleTopology (AlgebraicGeometry.Scheme.ProEt.topology X)
     (CategoryTheory.forget AddCommGrpCat.{max (u + 1) v}) F
   have : IsIso ((sheafCompose X.smallEtaleTopology
       (CategoryTheory.forget AddCommGrpCat.{max (u + 1) v})).map
-      ((X.etaleToProetale.sheafAdjunctionContinuous AddCommGrpCat.{max (u + 1) v}
-        X.smallEtaleTopology (Scheme.ProEt.topology X)).unit.app F) ≫
-      (X.etaleToProetale.sheafComposeSheafPushforwardIso AddCommGrpCat.{max (u + 1) v}
-        X.smallEtaleTopology (Scheme.ProEt.topology X)
+      (((etaleToProetale X).sheafAdjunctionContinuous AddCommGrpCat.{max (u + 1) v}
+        X.smallEtaleTopology (AlgebraicGeometry.Scheme.ProEt.topology X)).unit.app F) ≫
+      ((CategoryTheory.Functor.sheafComposeSheafPushforwardIso (etaleToProetale X) AddCommGrpCat.{max (u + 1) v})
+        X.smallEtaleTopology (AlgebraicGeometry.Scheme.ProEt.topology X)
         (CategoryTheory.forget AddCommGrpCat.{max (u + 1) v})).inv.app _) := by
     rw [← h]
     infer_instance
@@ -156,28 +159,28 @@ a scheme `X`, the adjunction map `ℱ ⟶ ε_*ε⁻¹ℱ` is an isomorphism, for
 `ε⁻¹` of `ε_*`. -/
 theorem isIso_unit_of_etaleToProetale_addCommGrp
     {L : Sheaf X.smallEtaleTopology AddCommGrpCat.{max (u + 1) v} ⥤
-      Sheaf (Scheme.ProEt.topology X) AddCommGrpCat.{max (u + 1) v}}
-    (adj : L ⊣ X.etaleToProetale.sheafPushforwardContinuous AddCommGrpCat.{max (u + 1) v}
-      X.smallEtaleTopology (Scheme.ProEt.topology X)) :
+      Sheaf (AlgebraicGeometry.Scheme.ProEt.topology X) AddCommGrpCat.{max (u + 1) v}}
+    (adj : L ⊣ (etaleToProetale X).sheafPushforwardContinuous AddCommGrpCat.{max (u + 1) v}
+      X.smallEtaleTopology (AlgebraicGeometry.Scheme.ProEt.topology X)) :
     IsIso adj.unit :=
   haveI := ProEtale.hasSheafify_proetale.{u, v} X
   by
   have := isIso_sheafAdjunctionContinuous_unit_addCommGrp.{u, v} X
   exact CategoryTheory.Adjunction.isIso_unit_of_iso adj
     (Functor.isoWhiskerRight
-        ((X.etaleToProetale.sheafAdjunctionContinuous AddCommGrpCat.{max (u + 1) v}
-          X.smallEtaleTopology (Scheme.ProEt.topology X)).leftAdjointUniq adj).symm _ ≪≫
-      (asIso (X.etaleToProetale.sheafAdjunctionContinuous AddCommGrpCat.{max (u + 1) v}
-        X.smallEtaleTopology (Scheme.ProEt.topology X)).unit).symm)
+        (((etaleToProetale X).sheafAdjunctionContinuous AddCommGrpCat.{max (u + 1) v}
+          X.smallEtaleTopology (AlgebraicGeometry.Scheme.ProEt.topology X)).leftAdjointUniq adj).symm _ ≪≫
+      (asIso ((etaleToProetale X).sheafAdjunctionContinuous AddCommGrpCat.{max (u + 1) v}
+        X.smallEtaleTopology (AlgebraicGeometry.Scheme.ProEt.topology X)).unit).symm)
 
 variable {I : Type u} [SmallCategory I] [IsCofiltered I] (Y : I ⥤ X.ProEt) (c : Cone Y)
-  (hc : IsLimit ((Scheme.ProEt.forget X ⋙ Over.forget X).mapCone c))
-  [∀ {i j : I} (f : i ⟶ j), IsAffineHom (Y.map f).left] [∀ i : I, CompactSpace (Y.obj i).left]
+  (hc : IsLimit ((AlgebraicGeometry.Scheme.ProEt.forget X ⋙ Over.forget X).mapCone c))
+  [∀ {i j : I} (f : i ⟶ j), AlgebraicGeometry.IsAffineHom (Y.map f).left] [∀ i : I, CompactSpace (Y.obj i).left]
   [∀ i : I, QuasiSeparatedSpace (Y.obj i).left]
   {L : Sheaf X.smallEtaleTopology AddCommGrpCat.{max (u + 1) v} ⥤
-    Sheaf (Scheme.ProEt.topology X) AddCommGrpCat.{max (u + 1) v}}
-  (adj : L ⊣ X.etaleToProetale.sheafPushforwardContinuous AddCommGrpCat.{max (u + 1) v}
-    X.smallEtaleTopology (Scheme.ProEt.topology X))
+    Sheaf (AlgebraicGeometry.Scheme.ProEt.topology X) AddCommGrpCat.{max (u + 1) v}}
+  (adj : L ⊣ (etaleToProetale X).sheafPushforwardContinuous AddCommGrpCat.{max (u + 1) v}
+    X.smallEtaleTopology (AlgebraicGeometry.Scheme.ProEt.topology X))
   (F : Sheaf X.smallEtaleTopology AddCommGrpCat.{max (u + 1) v})
 
 include hc in
@@ -212,3 +215,4 @@ end Scheme
 end AlgebraicGeometry
 
 end
+end Stacks

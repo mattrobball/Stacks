@@ -29,13 +29,15 @@ order along this isomorphism.
 * [Stacks Project, Tag 0EQV](https://stacks.math.columbia.edu/tag/0EQV)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open IsLocalRing
+open _root_.IsLocalRing
 
 universe u
 
 namespace Ring
+open scoped _root_.Ring
 
 variable {A O : Type u} [CommRing A] [CommRing O] (φ : A →+* O) (hφ : Function.Surjective φ)
     (p : Ideal O) [p.IsPrime] (P : Ideal A) [P.IsPrime] (hP : P = p.comap φ)
@@ -97,3 +99,4 @@ theorem minimalPrimeOrd_eq_heightOneOrd (hdim : ringKrullDim A = 2) (p : minimal
 end Ring
 
 end
+end Stacks

@@ -58,7 +58,7 @@ which holds because the norm of an element of the base field is its degree-th po
 
 @[expose] public section
 
-open IsLocalRing AlgebraicGeometry
+open IsLocalRing _root_.Stacks.AlgebraicGeometry
 
 universe u v
 
@@ -165,7 +165,7 @@ preparation of the family `a` and two indices `i`, `j`, this is
 `((-1) ^ (e_i e_j) ū_i ^ e_j ū_j ^ (-e_i)) ^ m_𝔮`,  `m_𝔮 = length_{B_𝔮}(B_𝔮/π_𝔮 B_𝔮)`,
 
 a unit of the residue field of `B_𝔮`. -/
-noncomputable def preparationSymbolFactor (P : TameSymbolPreparation a B) (q : Ideal B)
+noncomputable def preparationSymbolFactor (P : AlgebraicGeometry.TameSymbolPreparation a B) (q : Ideal B)
     [q.IsMaximal] (i j : Fin r) : (ResidueField (Localization.AtPrime q))ˣ :=
   ((-1) ^ (P.exponent q i * P.exponent q j) *
       Units.map (residue (Localization.AtPrime q)).toMonoidHom (P.factorUnit q i) ^
@@ -175,7 +175,7 @@ noncomputable def preparationSymbolFactor (P : TameSymbolPreparation a B) (q : I
     (Ring.ord (Localization.AtPrime q) (P.parameter q)).toNat
 
 /-- The local factor is the value any tame symbol on `B_𝔮` takes on the two prepared elements. -/
-theorem preparationSymbolFactor_eq_tameSymbol (P : TameSymbolPreparation a B) (q : Ideal B)
+theorem preparationSymbolFactor_eq_tameSymbol (P : AlgebraicGeometry.TameSymbolPreparation a B) (q : Ideal B)
     [q.IsMaximal] [IsNoetherianRing (Localization.AtPrime q)]
     [Ring.KrullDimLE 1 (Localization.AtPrime q)]
     (symb : RegularTameSymbol (Localization.AtPrime q)) (i j : Fin r)
@@ -188,7 +188,7 @@ theorem preparationSymbolFactor_eq_tameSymbol (P : TameSymbolPreparation a B) (q
 /-- **Stacks 0EAR at one maximal ideal.** The local factor of the formula (0EAQ) does not depend
 on the preparation: two preparations of the same family over the same extension choose different
 parameters, units and exponents, and give the same factor. -/
-theorem preparationSymbolFactor_eq_of_preparations (P P' : TameSymbolPreparation a B)
+theorem preparationSymbolFactor_eq_of_preparations (P P' : AlgebraicGeometry.TameSymbolPreparation a B)
     (q : Ideal B) [q.IsMaximal] (i j : Fin r) :
     preparationSymbolFactor P q i j = preparationSymbolFactor P' q i j := by
   refine factorizationResidue_pow_ord_eq
@@ -210,7 +210,7 @@ variable {A : Type u} [CommRing A] [IsLocalRing A] {B : Type v} [CommRing B] [Al
 
 /-- **The right-hand side of the formula (0EAQ).** The product over the maximal ideals of the
 extension of the residue-field norms of the local factors. -/
-noncomputable def preparationSymbolValue (P : TameSymbolPreparation a B) (i j : Fin r) :
+noncomputable def preparationSymbolValue (P : AlgebraicGeometry.TameSymbolPreparation a B) (i j : Fin r) :
     (ResidueField A)ˣ :=
   ∏ q : MaximalSpectrum B,
     Units.map (Algebra.norm (ResidueField A) :
@@ -220,7 +220,7 @@ noncomputable def preparationSymbolValue (P : TameSymbolPreparation a B) (i j : 
 /-- **Stacks 0EAR for a fixed extension.** The formula (0EAQ) does not depend on the chosen local
 parameters, units or exponents: two preparations of the same family over the same finite extension
 give the same element of `κ(𝔪)^*`. -/
-theorem preparationSymbolValue_eq_of_preparations (P P' : TameSymbolPreparation a B)
+theorem preparationSymbolValue_eq_of_preparations (P P' : AlgebraicGeometry.TameSymbolPreparation a B)
     (i j : Fin r) : preparationSymbolValue P i j = preparationSymbolValue P' i j :=
   Finset.prod_congr rfl fun q _ =>
     congrArg _ (preparationSymbolFactor_eq_of_preparations P P' q.asIdeal i j)

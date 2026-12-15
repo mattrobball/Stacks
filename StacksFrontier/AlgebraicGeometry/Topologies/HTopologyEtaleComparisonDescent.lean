@@ -35,15 +35,17 @@ site. Finite presentation is not used.
 * [Stacks Project, Tag 0GF0](https://stacks.math.columbia.edu/tag/0GF0)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigHSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigHSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
   (F : Sheaf (SmallEtale.topology (hAssociatedBigEtaleSite B) S hS) (Type (u + 1)))
 
 /-- **Descent along proper surjections gives the proper half of the h sheaf condition.** If
@@ -54,8 +56,8 @@ morphism of finite presentation of the big h category over `S`, by
 presentation is not used. -/
 public theorem smallEtaleInverseImage_isProperFinitePresentationSheaf_of_descent
     (h0GF0 : ∀ {X Y : (hAssociatedBigEtaleSite B).Scheme} (f : X ⟶ Y)
-      [Surjective ((hAssociatedBigEtaleSite B).inclusion.map f)]
-      [IsProper ((hAssociatedBigEtaleSite B).inclusion.map f)],
+      [AlgebraicGeometry.Surjective ((hAssociatedBigEtaleSite B).inclusion.map f)]
+      [AlgebraicGeometry.IsProper ((hAssociatedBigEtaleSite B).inclusion.map f)],
       (smallEtaleSheafDescentFunctor (hAssociatedBigEtaleSite B) f).IsEquivalence) :
     BigHOver.IsProperFinitePresentationSheaf B S hS
       ((bigEtaleToSmallEtaleMorphism (hAssociatedBigEtaleSite B) S hS).inverseImage.obj
@@ -75,8 +77,8 @@ The single input `h0GF0` is the conclusion of Stacks 0GF0 on the underlying cate
 site. -/
 public theorem smallEtaleInverseImage_isSheaf_h_of_descent
     (h0GF0 : ∀ {X Y : (hAssociatedBigEtaleSite B).Scheme} (f : X ⟶ Y)
-      [Surjective ((hAssociatedBigEtaleSite B).inclusion.map f)]
-      [IsProper ((hAssociatedBigEtaleSite B).inclusion.map f)],
+      [AlgebraicGeometry.Surjective ((hAssociatedBigEtaleSite B).inclusion.map f)]
+      [AlgebraicGeometry.IsProper ((hAssociatedBigEtaleSite B).inclusion.map f)],
       (smallEtaleSheafDescentFunctor (hAssociatedBigEtaleSite B) f).IsEquivalence) :
     Presieve.IsSheaf (BigHOver.topology B S hS)
         ((bigEtaleToSmallEtaleMorphism (hAssociatedBigEtaleSite B) S hS).inverseImage.obj
@@ -91,3 +93,4 @@ public theorem smallEtaleInverseImage_isSheaf_h_of_descent
 end AlgebraicGeometry
 
 end
+end Stacks

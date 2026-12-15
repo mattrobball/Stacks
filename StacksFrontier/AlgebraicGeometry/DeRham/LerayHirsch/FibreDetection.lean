@@ -46,14 +46,16 @@ homomorphism is faithfully flat. The local Nakayama criterion
 `AlgebraicGeometry.DeRhamLerayHirsch.isIso_of_forall_isZero_derivedFibreHomology` then concludes.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Pretriangulated ZeroObject
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.Pretriangulated ZeroObject
 open CochainComplex.DerivedExtensionScalars
 
 universe u
 
 namespace AlgebraicGeometry.DerivedFibreDetection
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance 2000] HasDerivedCategory.standard
 
@@ -108,7 +110,7 @@ end Field
 /-- **A vanishing derived pullback kills the derived fibre at the image of every point.** If
 `Lf^* E = 0` for a morphism of schemes `f : X ⟶ Y`, then for every point `x` of `X` the derived
 fibre `E_{f x} ⊗ᴸ κ(f x)` has no cohomology. -/
-theorem isZero_residueFibreHomology_of_isZero_derivedPullback {X Y : Scheme.{u}} (f : X ⟶ Y)
+theorem isZero_residueFibreHomology_of_isZero_derivedPullback {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y)
     (E : DerivedCategory Y.Modules)
     (h : IsZero ((Stacks.Cohomology.DerivedAdjunctionOnRingedSpaces.derivedPullback
       f.toLRSHom.toShHom).obj E)) (x : X) (y : Y) (hxy : f x = y) (i : ℤ) :
@@ -136,7 +138,7 @@ theorem isZero_residueFibreHomology_of_isZero_derivedPullback {X Y : Scheme.{u}}
 /-! ### Detection -/
 
 /-- **A perfect object whose derived pullback to every point vanishes is zero.** -/
-theorem isZero_of_forall_isZero_derivedPullback {Y : Scheme.{u}} (C : DerivedCategory Y.Modules)
+theorem isZero_of_forall_isZero_derivedPullback {Y : AlgebraicGeometry.Scheme.{u}} (C : DerivedCategory Y.Modules)
     (hC : Stacks.Cohomology.PerfectComplexes.IsPerfect (X := Y.toRingedSpace) C)
     (h : ∀ y : Y, IsZero ((Stacks.Cohomology.DerivedAdjunctionOnRingedSpaces.derivedPullback
       (Y.fromSpecResidueField y).toLRSHom.toShHom).obj C)) :
@@ -150,14 +152,14 @@ theorem isZero_of_forall_isZero_derivedPullback {Y : Scheme.{u}} (C : DerivedCat
     (fun y i => isZero_residueFibreHomology_of_isZero_derivedPullback
       (Y.fromSpecResidueField y) C (h y)
       (IsLocalRing.closedPoint (Y.residueField y))
-      y (Scheme.fromSpecResidueField_apply y _) i)
+      y (AlgebraicGeometry.Scheme.fromSpecResidueField_apply y _) i)
   have h0 : IsZero T.invRotate.obj₁ :=
     (Functor.map_isZero (shiftFunctor (DerivedCategory Y.Modules) (-1 : ℤ)) (isZero_zero _))
   exact h0.of_iso (asIso T.invRotate.mor₁).symm
 
 /-- **A morphism of perfect objects is an isomorphism as soon as its derived pullback to every
 point is.** -/
-theorem isIso_of_forall_isIso_derivedPullback {Y : Scheme.{u}}
+theorem isIso_of_forall_isIso_derivedPullback {Y : AlgebraicGeometry.Scheme.{u}}
     {A B : DerivedCategory Y.Modules} (a : A ⟶ B)
     (hA : Stacks.Cohomology.PerfectComplexes.IsPerfect (X := Y.toRingedSpace) A)
     (hB : Stacks.Cohomology.PerfectComplexes.IsPerfect (X := Y.toRingedSpace) B)
@@ -177,3 +179,4 @@ theorem isIso_of_forall_isIso_derivedPullback {Y : Scheme.{u}}
 end AlgebraicGeometry.DerivedFibreDetection
 
 end
+end Stacks

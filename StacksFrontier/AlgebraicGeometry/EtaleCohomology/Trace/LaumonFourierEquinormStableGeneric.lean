@@ -33,7 +33,7 @@ representation `τ` of the family, read at the rational point over `t = c`, appl
 
 @[expose] public noncomputable section
 
-open CategoryTheory AlgebraicGeometry AlgebraicGeometry.SmallEtale Matrix Stacks.Frobenius
+open CategoryTheory AlgebraicGeometry _root_.Stacks.AlgebraicGeometry.SmallEtale Matrix Stacks.Frobenius
 
 universe u
 
@@ -52,21 +52,21 @@ public theorem norm_eq_rpow_mul_neg_of_isRoot_contragredient {G : Type*} [Group 
   ring
 
 /-- The `(x, t)`-plane `Spec R[X]` is small if `Spec R` is. -/
-public theorem schemeSizeBelow_spec_polynomial_of_spec (B : BigEtaleSite.{u}) {R : Type u}
-    [CommRing R] (h : schemeSizeBelow B.cutoff (Spec (.of R))) :
-    schemeSizeBelow B.cutoff (Spec (.of (Polynomial R))) :=
-  (schemeSizeBelow_spec_iff B.aleph0_lt_cutoff _).2 (Polynomial.cardinalMk_le_max.trans_lt
-    (max_lt ((schemeSizeBelow_spec_iff B.aleph0_lt_cutoff _).1 h) B.aleph0_lt_cutoff))
+public theorem schemeSizeBelow_spec_polynomial_of_spec (B : AlgebraicGeometry.BigEtaleSite.{u}) {R : Type u}
+    [CommRing R] (h : AlgebraicGeometry.schemeSizeBelow B.cutoff (Spec (.of R))) :
+    AlgebraicGeometry.schemeSizeBelow B.cutoff (Spec (.of (Polynomial R))) :=
+  (AlgebraicGeometry.schemeSizeBelow_spec_iff B.aleph0_lt_cutoff _).2 (Polynomial.cardinalMk_le_max.trans_lt
+    (max_lt ((AlgebraicGeometry.schemeSizeBelow_spec_iff B.aleph0_lt_cutoff _).1 h) B.aleph0_lt_cutoff))
 
 /-- The section `t ↦ (t, t)` of the first projection of the `(x, t)`-plane fixes geometric
 points. -/
 public theorem laumonFamilyPr₁_map_specMap_evalRingHom_X {k' : Type u} [Field k']
-    (x' : GeometricPoint (Spec (.of (Polynomial k')))) :
+    (x' : AlgebraicGeometry.GeometricPoint (Spec (.of (Polynomial k')))) :
     (x'.map (Spec.map (CommRingCat.ofHom
       (Polynomial.evalRingHom (Polynomial.X : Polynomial k'))))).map (laumonFamilyPr₁ k') = x' := by
-  rw [← GeometricPoint.map_comp, laumonFourier_specMap_evalRingHom_X_comp_pr₁]
+  rw [← AlgebraicGeometry.GeometricPoint.map_comp, laumonFourier_specMap_evalRingHom_X_comp_pr₁]
   cases x'
-  simp only [GeometricPoint.map, Category.comp_id]
+  simp only [AlgebraicGeometry.GeometricPoint.map, Category.comp_id]
 
 /-- **Equal absolute values of the Fourier family for `σ` which stays absolutely irreducible,
 from the generic lisse locus** (Laumon; Kedlaya, *Fourier transforms and p-adic Weil II*,
@@ -120,12 +120,12 @@ public theorem laumonFourierEquinormStableInput_of_inputs''
     (charP_of_injective_algebraMap (algebraMap k k').injective p) ‹CharP k' p'›
   classical
   -- a point `z̄` of the `(x, t)`-plane over `x̄'` and the pullback `σ₁` of `σ` to `𝔸¹_{k'}`
-  have hS : schemeSizeBelow B.cutoff (Spec (.of (Polynomial (Polynomial k')))) :=
+  have hS : AlgebraicGeometry.schemeSizeBelow B.cutoff (Spec (.of (Polynomial (Polynomial k')))) :=
     schemeSizeBelow_spec_polynomial_of_spec B hX'
-  let zz : GeometricPoint (Spec (.of (Polynomial (Polynomial k')))) :=
+  let zz : AlgebraicGeometry.GeometricPoint (Spec (.of (Polynomial (Polynomial k')))) :=
     x'.map (Spec.map (CommRingCat.ofHom (Polynomial.evalRingHom (Polynomial.X : Polynomial k'))))
   have hz : (zz.map (laumonFamilyPr₁ k')).map (Spec.map (CommRingCat.ofHom
-      (Polynomial.mapRingHom (algebraMap k k'))) ≫ inv e) = x := by
+      (Polynomial.mapRingHom (algebraMap k k'))) ≫ CategoryTheory.inv e) = x := by
     rwa [show zz.map (laumonFamilyPr₁ k') = x' from laumonFamilyPr₁_map_specMap_evalRingHom_X x']
   obtain ⟨pz⟩ := Stacks.ArtinSchreier.nonempty_finiteEtaleFiber_cover k'
     (laumonFourierKernel k' n₀ a) zz
@@ -150,7 +150,7 @@ public theorem laumonFourierEquinormStableInput_of_inputs''
     (hr _ (dvd_mul_left _ _)) hpb
   -- the rational point `v` of `V'` over `t = c`
   obtain ⟨v, hvcl, hbij, hvX⟩ := exists_laumonPoint_of_eval_ne_zero jV' hjV' _ hrange c hPc
-  let xV : GeometricPoint V'.obj := geometricPointAt V'.obj v
+  let xV : AlgebraicGeometry.GeometricPoint V'.obj := geometricPointAt V'.obj v
   -- the representation `τ` of the lisse family `G_V`
   obtain ⟨r, ρ, hρ, φ, ψ₀, N', hφψ, hψφ, mτ, τ, P, Q, hτc, hPQ, hQP, hα, hτ⟩ :=
     exists_restrictScalarsRep_of_isLisse B V' xV _ E
@@ -160,8 +160,8 @@ public theorem laumonFourierEquinormStableInput_of_inputs''
     (Polynomial.C a * Polynomial.X ^ n₀) (zz.map (laumonFamilyPr₁ k'))
   have hirr₁ : ∀ (K' : Type) [Field K'] [IsAlgClosed K'] [Algebra E K']
       (W : Submodule K' (Fin m → K')),
-      (∀ g, ∀ w ∈ W, (characterTwist (σ.comp (hz ▸ (etaleFundamentalGroupMap
-        (Spec.map (CommRingCat.ofHom (Polynomial.mapRingHom (algebraMap k k'))) ≫ inv e)
+      (∀ g, ∀ w ∈ W, (characterTwist (σ.comp (hz ▸ (AlgebraicGeometry.etaleFundamentalGroupMap
+        (Spec.map (CommRingCat.ofHom (Polynomial.mapRingHom (algebraMap k k'))) ≫ CategoryTheory.inv e)
           (zz.map (laumonFamilyPr₁ k'))).toMonoidHom))
         (Stacks.ArtinSchreier.artinSchreierCharacter k' (Polynomial k')
           (Polynomial.C a * Polynomial.X ^ n₀)
@@ -194,8 +194,8 @@ public theorem laumonFourierEquinormStableInput_of_inputs''
   refine coefficientHigherDirectImageStalkLinearInput B ℓ k' U' V' g' jg' fV vc
     (AlgebraicClosure (V'.obj.residueField v)) p (n' * residueDegree fV v) hcardv _ ?_
   intro Y _ i fY _ _ _ hpbY jY hY
-  have : IsNoetherian (Stacks.ArtinSchreier.specObject (Polynomial (Polynomial k')) B hS).obj :=
-    inferInstanceAs (IsNoetherian (Spec (.of (Polynomial (Polynomial k')))))
+  have : AlgebraicGeometry.IsNoetherian (Stacks.ArtinSchreier.specObject (Polynomial (Polynomial k')) B hS).obj :=
+    inferInstanceAs (AlgebraicGeometry.IsNoetherian (Spec (.of (Polynomial (Polynomial k')))))
   obtain ⟨hfinY, heqb⟩ := hY (LAdicSheaf.CoefficientSheaf.inverseImage jU
     (laumonFourierFamilySheaf k' B hS b (ψ.compAddMonoidHom (Algebra.trace k k').toAddMonoidHom)
       n₀ a zz pz _ hσ₁)) 1 E (algebraMap_conjIntegralSubring_algebraMap _ _)

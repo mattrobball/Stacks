@@ -150,19 +150,21 @@ of the morphism read on global sections by `rfl`; the component statement is the
 * [Stacks Project, Tag 0GN7](https://stacks.math.columbia.edu/tag/0GN7)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite TopologicalSpace
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite _root_.TopologicalSpace
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-! ### Pulling sections back along an open immersion -/
 
 /-- The whole of the source of an open immersion lies over any open containing its image. -/
-public theorem top_le_preimage_of_opensRange_le {X Y : Scheme.{u}} (g : X ⟶ Y)
-    [IsOpenImmersion g] {U : Y.Opens} (h : g.opensRange ≤ U) : (⊤ : X.Opens) ≤ g ⁻¹ᵁ U :=
+public theorem top_le_preimage_of_opensRange_le {X Y : AlgebraicGeometry.Scheme.{u}} (g : X ⟶ Y)
+    [AlgebraicGeometry.IsOpenImmersion g] {U : Y.Opens} (h : g.opensRange ≤ U) : (⊤ : X.Opens) ≤ g ⁻¹ᵁ U :=
   fun x _ => h ⟨x, rfl⟩
 
 /-- **Pulling a section of a module back along an open immersion is bijective on its open
@@ -176,14 +178,14 @@ along the isomorphism of `Over S` from `g` to `V.ι` supplied by
 [Stacks, Tag 03DS] along that isomorphism is an isomorphism, and by
 `AlgebraicGeometry.pullbackSectionsMap_pullbackSectionHom` it carries the one pullback of
 sections to the other. -/
-public theorem isIso_pullbackSectionHom_of_opensRange_eq {S T : Scheme.{u}} (F : S.Modules)
-    (g : T ⟶ S) [IsOpenImmersion g] (V : S.Opens) (hV : g.opensRange = V) :
+public theorem isIso_pullbackSectionHom_of_opensRange_eq {S T : AlgebraicGeometry.Scheme.{u}} (F : S.Modules)
+    (g : T ⟶ S) [AlgebraicGeometry.IsOpenImmersion g] (V : S.Opens) (hV : g.opensRange = V) :
     IsIso (pullbackSectionHom g F V ⊤ (top_le_preimage_of_opensRange_le g hV.le)) := by
   have hrange : Set.range g.base = Set.range V.ι.base := by
-    rw [← Scheme.Hom.coe_opensRange, ← Scheme.Hom.coe_opensRange, hV, Scheme.Opens.opensRange_ι]
+    rw [← AlgebraicGeometry.Scheme.Hom.coe_opensRange, ← AlgebraicGeometry.Scheme.Hom.coe_opensRange, hV, AlgebraicGeometry.Scheme.Opens.opensRange_ι]
   let e : Over.mk g ≅ Over.mk V.ι :=
-    Over.isoMk (IsOpenImmersion.isoOfRangeEq g V.ι hrange)
-      (IsOpenImmersion.isoOfRangeEq_hom_fac g V.ι hrange)
+    Over.isoMk (AlgebraicGeometry.IsOpenImmersion.isoOfRangeEq g V.ι hrange)
+      (AlgebraicGeometry.IsOpenImmersion.isoOfRangeEq_hom_fac g V.ι hrange)
   have hcomp :
       pullbackSectionHom (Over.mk V.ι).hom F V ⊤ (@Scheme.Opens.top_le_ι_preimage S V V le_rfl) ≫
           pullbackSectionsMap F e.hom =
@@ -205,7 +207,7 @@ public theorem isIso_pullbackSectionHom_of_opensRange_eq {S T : Scheme.{u}} (F :
 
 namespace SmallZariski
 
-variable (B : BigZariskiSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigZariskiSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-! ### The object of the site chosen over an open -/
 
@@ -249,11 +251,11 @@ public theorem commStructureIso_hom_app (V : S.Opens) :
   have hle : (chosenObjHom B S hS V).opensRange ≤ V := (opensRange_chosenObjHom B S hS V).le
   have key : (smallZariskiCommStructureIso B S hS).hom.app (op V) =
       S.presheaf.map (homOfLE hle).op ≫
-        (IsOpenImmersion.ΓIsoTop (chosenObjHom B S hS V)).inv :=
+        (AlgebraicGeometry.IsOpenImmersion.ΓIsoTop (chosenObjHom B S hS V)).inv :=
     congrArg (fun (k : Γ(S, V) ⟶ Γ(S, (chosenObjHom B S hS V).opensRange)) =>
-        k ≫ (IsOpenImmersion.ΓIsoTop (chosenObjHom B S hS V)).inv)
+        k ≫ (AlgebraicGeometry.IsOpenImmersion.ΓIsoTop (chosenObjHom B S hS V)).inv)
       (congrArg S.presheaf.map (Subsingleton.elim _ _))
-  rw [key, openImmersion_ΓIsoTop_inv, Scheme.Hom.map_appLE]
+  rw [key, openImmersion_ΓIsoTop_inv, AlgebraicGeometry.Scheme.Hom.map_appLE]
 
 /-- **The structure-sheaf comparison of the small Zariski site, on sections over an open `V` of
 `S`.**  `AlgebraicGeometry.SmallZariski.commStructureIso_hom_app` in `RingCat`, which is where
@@ -580,3 +582,4 @@ end SmallZariski
 end AlgebraicGeometry
 
 end
+end Stacks

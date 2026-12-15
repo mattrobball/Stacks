@@ -15,6 +15,7 @@ induced by the faces of the nerve, the last face is the face of the nerve follow
 along the pullback of `r̄`, and the décalage itself is the flat base change along the face `0`.
 -/
 
+namespace Stacks
 @[expose] public section
 
 open scoped TensorProduct
@@ -494,3 +495,4 @@ end NerveDatum
 end AlgebraicGeometry.Stack.GroupoidLift
 
 end
+end Stacks

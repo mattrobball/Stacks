@@ -52,8 +52,8 @@ The quotient `Pic(X)/n Pic(X)` is written as the quotient by the range of
 -/
 
 attribute [local instance high]
-  AlgebraicGeometry.Scheme.hasSheafify_smallEtaleTopology
-  AlgebraicGeometry.Scheme.wEqualsLocallyBijective_smallEtaleTopology
+  Stacks.AlgebraicGeometry.Scheme.hasSheafify_smallEtaleTopology
+  Stacks.AlgebraicGeometry.Scheme.wEqualsLocallyBijective_smallEtaleTopology
 
 @[expose] public noncomputable section
 
@@ -82,7 +82,7 @@ theorem ker_kummerδ_one :
 
 /-- An additive equivalence carries the image of multiplication by `n` onto the image of
 multiplication by `n`. -/
-theorem _root_.AddSubgroup.map_range_nsmulAddMonoidHom {A B : Type*} [AddCommGroup A]
+theorem _root_.Stacks.AddSubgroup.map_range_nsmulAddMonoidHom {A B : Type*} [AddCommGroup A]
     [AddCommGroup B] (e : A ≃+ B) (n : ℕ) :
     (nsmulAddMonoidHom n : A →+ A).range.map (e : A →+ B) =
       (nsmulAddMonoidHom n : B →+ B).range := by
@@ -153,7 +153,7 @@ attribute [local instance]
   Stacks.EtaleCohomology.isGrothendieckAbelian_sheaf_smallEtale_objectUniverse
 
 variable {k : Type u} [Field k] [IsAlgClosed k] {X : Scheme.{u}} (f : X ⟶ Spec (.of k))
-  [IsCurve k f] [Smooth f] {n : ℕ} (hn : IsUnit (n : k))
+  [AlgebraicGeometry.IsCurve k f] [Smooth f] {n : ℕ} (hn : IsUnit (n : k))
 
 include f hn in
 /-- **`H²_étale(X, μ_n) ≅ Pic(X)/n Pic(X)` on a smooth curve over an algebraically closed

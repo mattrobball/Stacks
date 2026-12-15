@@ -40,7 +40,7 @@ open _root_.AlgebraicGeometry
 /-- A pullback square over `ρ` and `inc ≫ m` gives a pullback square over the base change of `m`. -/
 private theorem exists_isPullback_lift {Q W W' E Zi : Scheme.{u}} (m : Q ⟶ W) (ρ : W' ⟶ W)
     (inc : Zi ⟶ Q) {v : E ⟶ W'} {q : E ⟶ Zi} (h : IsPullback v q ρ (inc ≫ m)) :
-    ∃ u : E ⟶ pullback m ρ, u ≫ pullback.fst m ρ = q ≫ inc ∧ u ≫ pullback.snd m ρ = v ∧
+    ∃ u : E ⟶ Limits.pullback m ρ, u ≫ pullback.fst m ρ = q ≫ inc ∧ u ≫ pullback.snd m ρ = v ∧
       IsPullback u q (pullback.fst m ρ) inc := by
   have hu := pullback.lift_fst (q ≫ inc) v (by rw [Category.assoc, h.w])
   have hv := pullback.lift_snd (q ≫ inc) v (by rw [Category.assoc, h.w])

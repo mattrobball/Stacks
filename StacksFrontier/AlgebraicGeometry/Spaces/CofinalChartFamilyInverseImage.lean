@@ -111,15 +111,17 @@ is the identity functor, so the chart `V i` itself carries a section of `h_{V i}
 * [Stacks Project, Tag 04KL](https://stacks.math.columbia.edu/tag/04KL)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe w' u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-! ### The sheaf represented by an étale chart -/
 
@@ -219,7 +221,7 @@ theorem isLocallySurjective_sigmaDesc_inverseImage_smallEtaleChartSheaf
     [HasCoproduct fun i => g.inverseImage.obj (smallEtaleChartSheaf B S hS Y (V i))]
     {Z : Sheaf (SmallEtale.topology B S hS X.obj) (Type u)} (hZ : IsTerminal Z)
     (c : ∀ i, g.inverseImage.obj (smallEtaleChartSheaf B S hS Y (V i)) ⟶ Z) :
-    Sheaf.IsLocallySurjective (Sigma.desc c) :=
+    Sheaf.IsLocallySurjective (Limits.Sigma.desc c) :=
   Stacks.Topos.isLocallySurjective_sigmaDesc_of_jointlyLocallyInhabited _ hZ c
     (jointlyLocallyInhabited_inverseImage_smallEtaleChartSheaf B S hS g V hV)
 
@@ -235,7 +237,7 @@ theorem isLocallySurjective_sigmaDesc_finalSheaf_inverseImage_smallEtaleChartShe
     [HasCoproduct fun i => g.inverseImage.obj (smallEtaleChartSheaf B S hS Y (V i))]
     (c : ∀ i, g.inverseImage.obj (smallEtaleChartSheaf B S hS Y (V i)) ⟶
       Sheaf.terminal (SmallEtale.topology B S hS X.obj) Types.isTerminalPUnit) :
-    Sheaf.IsLocallySurjective (Sigma.desc c) :=
+    Sheaf.IsLocallySurjective (Limits.Sigma.desc c) :=
   isLocallySurjective_sigmaDesc_inverseImage_smallEtaleChartSheaf B S hS g V hV
     (Sheaf.isTerminalTerminal _ Types.isTerminalPUnit) c
 
@@ -252,7 +254,7 @@ theorem isLocallySurjective_sigmaDesc_inverseImage_smallEtaleChartSheaf_ringedTo
       ψ.toToposHom.inverseImage.obj (smallEtaleChartSheaf B S hS Y (V i))]
     {Z : Sheaf (SmallEtale.topology B S hS X.obj) (Type u)} (hZ : IsTerminal Z)
     (c : ∀ i, ψ.toToposHom.inverseImage.obj (smallEtaleChartSheaf B S hS Y (V i)) ⟶ Z) :
-    Sheaf.IsLocallySurjective (Sigma.desc c) :=
+    Sheaf.IsLocallySurjective (Limits.Sigma.desc c) :=
   isLocallySurjective_sigmaDesc_inverseImage_smallEtaleChartSheaf B S hS ψ.toToposHom V hV hZ c
 
 /-! ### The cofinality, without a coproduct -/
@@ -325,7 +327,7 @@ theorem exists_hom_of_chartHoms_twoIso_of_coversTop
             (schemeSpace T : AlgebraicSpaces B S hS) ⟶ Y))))
     (U : BigFppfOver B S hS) (b : yoneda.obj U ⟶ X.obj) (hb : IsEtale B S hS b)
     (hsurj : (MorphismProperty.inverseImage
-      (@AlgebraicGeometry.Surjective.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.Surjective.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf b) :
     ∃ l : X.obj ⟶ Y.obj, ∀ (T : BigFppfOver B S hS) (hT : IsAffineOver B S hS T) (r : T ⟶ U)
       (hrb : IsEtale B S hS (yoneda.map r ≫ b))
@@ -376,7 +378,7 @@ theorem SmallEtale.exists_coversTop_punit (F : (BigFppfOver B S hS)ᵒᵖ ⥤ Ty
     ∃ U : SmallEtale B S hS F,
       (SmallEtale.topology B S hS F).CoversTop fun _ : PUnit.{u + 1} => U := by
   obtain ⟨U, a, hasurj, haet⟩ := hF.exists_atlas
-  refine ⟨⟨CostructuredArrow.mk a, haet⟩, GrothendieckTopology.coversTop_punit
+  refine ⟨⟨CostructuredArrow.mk a, haet⟩, CategoryTheory.GrothendieckTopology.coversTop_punit
     (SmallEtale.coversTop_of_isSurjective B S hS F hF _ ?_)⟩
   exact (presheafSurjective_iff_isSurjective_yoneda B S hS F hF U a).1 hasurj
 
@@ -400,3 +402,4 @@ theorem hasSomeChartSection_id_smallEtaleChartSheaf (V : I → SmallEtale B S hS
 end AlgebraicGeometry.Space
 
 end
+end Stacks

@@ -50,9 +50,10 @@ ringed topoi `f_ψ ∘ f_φ ≅ f_{ψ ≫ φ}` in the sense of Stacks 04IC. It i
 * [Stacks Project, Tag 03D6](https://stacks.math.columbia.edu/tag/03D6)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits AlgebraicGeometry
+open _root_.CategoryTheory CategoryTheory.Limits AlgebraicGeometry
 open Stacks.Sheaves.ToposPullback Stacks.Sheaves.ToposPushforward
 open Stacks.Sheaves.RingedToposModules (fSharpSet fSharpSetComp pushforwardModules
   pushforwardModulesCompIso)
@@ -154,3 +155,4 @@ theorem moduleSheaf_transitionPushforwardModulesCompIso_hom {l m n : SimplexCate
 end CategoryTheory.SimplicialSiteSituation
 
 end
+end Stacks

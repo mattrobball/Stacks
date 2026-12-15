@@ -35,4 +35,4 @@ object functor. The index runs over `ℤ`, as in the source.
 
 @[expose] public section
 
-add_to_stacks 05U4 CategoryTheory.Functor.rightDerivedPlus
+add_to_stacks 05U4 Stacks.CategoryTheory.Functor.rightDerivedPlus

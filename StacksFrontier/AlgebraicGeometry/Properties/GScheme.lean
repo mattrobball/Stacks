@@ -52,16 +52,18 @@ statement for a local ring.
 
 @[expose] public section
 
-open TopologicalSpace IsLocalRing
+namespace Stacks
+open _root_.TopologicalSpace _root_.IsLocalRing
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- A scheme is a G-scheme if every point has an affine open neighbourhood whose ring of
 sections is a G-ring. -/
 @[stacks 0HA3]
-public def IsGScheme (X : Scheme.{u}) : Prop :=
+public def IsGScheme (X : AlgebraicGeometry.Scheme.{u}) : Prop :=
   ∀ x : X, ∃ U : X.affineOpens, x ∈ U.val ∧ IsGRing Γ(X, U)
 
 /-- The G-ring property is invariant under ring isomorphisms. -/
@@ -76,7 +78,7 @@ private lemma isGRing_of_ringEquiv' {A B : Type u} [CommRing A] [CommRing B] (e 
 
 /-- If the ring of sections on an affine open is a G-ring, then so is the local ring at each of
 its points. -/
-private lemma isGRing_stalk_of_affine {X : Scheme.{u}} (U : X.affineOpens)
+private lemma isGRing_stalk_of_affine {X : AlgebraicGeometry.Scheme.{u}} (U : X.affineOpens)
     (hU : IsGRing Γ(X, U)) {x : X} (hxU : x ∈ U.val) :
     IsGRing (X.presheaf.stalk x) := by
   let := X.presheaf.algebra_section_stalk ⟨x, hxU⟩
@@ -87,9 +89,9 @@ private lemma isGRing_stalk_of_affine {X : Scheme.{u}} (U : X.affineOpens)
 
 /-- If every local ring of a locally Noetherian scheme is a G-ring, then so is the ring of
 sections on every affine open. -/
-private lemma isGRing_affine_of_stalk (X : Scheme.{u}) [IsLocallyNoetherian X]
+private lemma isGRing_affine_of_stalk (X : AlgebraicGeometry.Scheme.{u}) [AlgebraicGeometry.IsLocallyNoetherian X]
     (hX : ∀ x : X, IsGRing (X.presheaf.stalk x)) (U : X.affineOpens) : IsGRing Γ(X, U) := by
-  have : IsNoetherianRing Γ(X, U) := IsLocallyNoetherian.component_noetherian U
+  have : IsNoetherianRing Γ(X, U) := AlgebraicGeometry.IsLocallyNoetherian.component_noetherian U
   refine ⟨inferInstance, fun p _ ↦ ?_⟩
   let z : PrimeSpectrum Γ(X, U) := ⟨p, inferInstance⟩
   let x : X := U.property.fromSpec z
@@ -107,10 +109,10 @@ private lemma isGRing_affine_of_stalk (X : Scheme.{u}) [IsLocallyNoetherian X]
 
 /-- On a locally Noetherian scheme, if the local ring at `y` is a G-ring, then so is the local
 ring at every generalization `x` of `y`: it is a localization of the local ring at `y`. -/
-private lemma isGRing_stalk_of_specializes (X : Scheme.{u}) [IsLocallyNoetherian X] {x y : X}
+private lemma isGRing_stalk_of_specializes (X : AlgebraicGeometry.Scheme.{u}) [AlgebraicGeometry.IsLocallyNoetherian X] {x y : X}
     (hxy : x ⤳ y) (hy : IsGRing (X.presheaf.stalk y)) : IsGRing (X.presheaf.stalk x) := by
   obtain ⟨V, hyV⟩ : ∃ V : X.affineOpens, y ∈ V.val := by
-    rw [← Opens.mem_iSup, iSup_affineOpens_eq_top]; trivial
+    rw [← Opens.mem_iSup, AlgebraicGeometry.iSup_affineOpens_eq_top]; trivial
   have hxV : x ∈ V.val := hxy.mem_open V.val.is_open' hyV
   let px := (V.property.primeIdealOf ⟨x, hxV⟩).asIdeal
   let py := (V.property.primeIdealOf ⟨y, hyV⟩).asIdeal
@@ -148,31 +150,31 @@ private lemma isGRing_stalk_of_specializes (X : Scheme.{u}) [IsLocallyNoetherian
 
 /-- The pivot condition: a scheme is a G-scheme if and only if it is locally Noetherian and all
 of its local rings are G-rings. -/
-private lemma isGScheme_iff_stalk (X : Scheme.{u}) :
-    IsGScheme X ↔ IsLocallyNoetherian X ∧ ∀ x : X, IsGRing (X.presheaf.stalk x) := by
+private lemma isGScheme_iff_stalk (X : AlgebraicGeometry.Scheme.{u}) :
+    IsGScheme X ↔ AlgebraicGeometry.IsLocallyNoetherian X ∧ ∀ x : X, IsGRing (X.presheaf.stalk x) := by
   classical
   constructor
   · intro h
-    refine ⟨(isLocallyNoetherian_iff_of_iSup_eq_top (S := fun x ↦ (h x).choose)
+    refine ⟨(AlgebraicGeometry.isLocallyNoetherian_iff_of_iSup_eq_top (S := fun x ↦ (h x).choose)
       (eq_top_iff.mpr fun x _ ↦ Opens.mem_iSup.mpr ⟨x, (h x).choose_spec.1⟩)).2
         fun x ↦ (h x).choose_spec.2.1, fun x ↦ ?_⟩
     exact isGRing_stalk_of_affine _ (h x).choose_spec.2 (h x).choose_spec.1
   · rintro ⟨_, hstalk⟩ x
     obtain ⟨U, hxU⟩ : ∃ U : X.affineOpens, x ∈ U.val := by
-      rw [← Opens.mem_iSup, iSup_affineOpens_eq_top]; trivial
+      rw [← Opens.mem_iSup, AlgebraicGeometry.iSup_affineOpens_eq_top]; trivial
     exact ⟨U, hxU, isGRing_affine_of_stalk X hstalk U⟩
 
 /-- A scheme is a G-scheme if and only if it is locally Noetherian and the map from each local
 ring to its completion is regular, if and only if it is locally Noetherian and the map from the
 local ring at each closed point to its completion is regular. -/
 @[stacks 0HA4]
-theorem isGScheme_tfae (X : Scheme.{u}) :
+theorem isGScheme_tfae (X : AlgebraicGeometry.Scheme.{u}) :
     List.TFAE [
       IsGScheme X,
-      IsLocallyNoetherian X ∧ ∀ x : X,
+      AlgebraicGeometry.IsLocallyNoetherian X ∧ ∀ x : X,
         IsRegularRingHom (algebraMap (X.presheaf.stalk x)
           (AdicCompletion (maximalIdeal (X.presheaf.stalk x)) (X.presheaf.stalk x))),
-      IsLocallyNoetherian X ∧ ∀ x : X, x ∈ closedPoints X →
+      AlgebraicGeometry.IsLocallyNoetherian X ∧ ∀ x : X, x ∈ closedPoints X →
         IsRegularRingHom (algebraMap (X.presheaf.stalk x)
           (AdicCompletion (maximalIdeal (X.presheaf.stalk x)) (X.presheaf.stalk x)))] := by
   tfae_have 1 → 2 := by
@@ -193,65 +195,65 @@ section Cover
 
 /-- The local ring of an open subscheme at a point is the local ring of the ambient scheme at
 that point, so the one is a G-ring exactly when the other is. -/
-private lemma isGRing_restrict_stalk_iff {X : Scheme.{u}} (U : X.Opens) (x : U) :
+private lemma isGRing_restrict_stalk_iff {X : AlgebraicGeometry.Scheme.{u}} (U : X.Opens) (x : U) :
     IsGRing (U.toScheme.presheaf.stalk x) ↔ IsGRing (X.presheaf.stalk x.val) :=
   ⟨isGRing_of_ringEquiv' (U.stalkIso x).commRingCatIsoToRingEquiv,
     isGRing_of_ringEquiv' (U.stalkIso x).commRingCatIsoToRingEquiv.symm⟩
 
 /-- Every open subscheme of a scheme satisfying the pivot condition satisfies it. -/
-private lemma isGScheme_restrict_of_stalk {X : Scheme.{u}} [IsLocallyNoetherian X]
+private lemma isGScheme_restrict_of_stalk {X : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsLocallyNoetherian X]
     (hstalk : ∀ x : X, IsGRing (X.presheaf.stalk x)) (U : X.Opens) : IsGScheme U.toScheme :=
   (isGScheme_iff_stalk U.toScheme).mpr
     ⟨inferInstance, fun x ↦ (isGRing_restrict_stalk_iff U x).mpr (hstalk x.val)⟩
 
 /-- The G-ring property of every affine coordinate ring is the pivot condition. -/
-private lemma forall_affineOpen_isGRing_iff (X : Scheme.{u}) :
+private lemma forall_affineOpen_isGRing_iff (X : AlgebraicGeometry.Scheme.{u}) :
     (∀ U : X.affineOpens, IsGRing Γ(X, U)) ↔
-      IsLocallyNoetherian X ∧ ∀ x : X, IsGRing (X.presheaf.stalk x) := by
+      AlgebraicGeometry.IsLocallyNoetherian X ∧ ∀ x : X, IsGRing (X.presheaf.stalk x) := by
   refine ⟨fun h ↦ (isGScheme_iff_stalk X).mp fun x ↦ ?_,
     fun ⟨_, hstalk⟩ ↦ isGRing_affine_of_stalk X hstalk⟩
   obtain ⟨U, hxU⟩ : ∃ U : X.affineOpens, x ∈ U.val := by
-    rw [← Opens.mem_iSup, iSup_affineOpens_eq_top]; trivial
+    rw [← Opens.mem_iSup, AlgebraicGeometry.iSup_affineOpens_eq_top]; trivial
   exact ⟨U, hxU, h U⟩
 
 /-- The G-ring property of the coordinate rings of one affine open covering is the pivot
 condition. -/
-private lemma exists_affine_cover_isGRing_iff (X : Scheme.{u}) :
+private lemma exists_affine_cover_isGRing_iff (X : AlgebraicGeometry.Scheme.{u}) :
     (∃ (I : Type u) (U : I → X.affineOpens),
         (⨆ i, (U i).val) = ⊤ ∧ ∀ i, IsGRing Γ(X, U i)) ↔
-      IsLocallyNoetherian X ∧ ∀ x : X, IsGRing (X.presheaf.stalk x) := by
+      AlgebraicGeometry.IsLocallyNoetherian X ∧ ∀ x : X, IsGRing (X.presheaf.stalk x) := by
   constructor
   · rintro ⟨I, U, hcover, hG⟩
-    refine ⟨(isLocallyNoetherian_iff_of_iSup_eq_top hcover).2 fun i ↦ (hG i).1, fun x ↦ ?_⟩
+    refine ⟨(AlgebraicGeometry.isLocallyNoetherian_iff_of_iSup_eq_top hcover).2 fun i ↦ (hG i).1, fun x ↦ ?_⟩
     obtain ⟨i, hxi⟩ := Opens.mem_iSup.mp
       (show x ∈ (⨆ i, (U i).val : X.Opens) by simp [hcover])
     exact isGRing_stalk_of_affine (U i) (hG i) hxi
   · rintro ⟨_, hstalk⟩
-    exact ⟨X.affineOpens, id, iSup_affineOpens_eq_top X, isGRing_affine_of_stalk X hstalk⟩
+    exact ⟨X.affineOpens, id, AlgebraicGeometry.iSup_affineOpens_eq_top X, isGRing_affine_of_stalk X hstalk⟩
 
 /-- Having an open covering by G-schemes is the pivot condition. -/
-private lemma exists_open_cover_isGScheme_iff (X : Scheme.{u}) :
+private lemma exists_open_cover_isGScheme_iff (X : AlgebraicGeometry.Scheme.{u}) :
     (∃ (I : Type u) (U : I → X.Opens),
         (⨆ i, U i) = ⊤ ∧ ∀ i, IsGScheme (U i).toScheme) ↔
-      IsLocallyNoetherian X ∧ ∀ x : X, IsGRing (X.presheaf.stalk x) := by
+      AlgebraicGeometry.IsLocallyNoetherian X ∧ ∀ x : X, IsGRing (X.presheaf.stalk x) := by
   constructor
   · rintro ⟨I, U, hcover, hG⟩
     have hi i := (isGScheme_iff_stalk (U i).toScheme).mp (hG i)
     let 𝒰 := X.openCoverOfIsOpenCover U hcover
-    have hNoethEach : ∀ i : 𝒰.I₀, IsLocallyNoetherian (𝒰.X i) := fun i ↦ by
-      simpa [𝒰, Scheme.openCoverOfIsOpenCover] using (hi i).1
-    refine ⟨(isLocallyNoetherian_iff_openCover 𝒰).2 hNoethEach, fun x ↦ ?_⟩
+    have hNoethEach : ∀ i : 𝒰.I₀, AlgebraicGeometry.IsLocallyNoetherian (𝒰.X i) := fun i ↦ by
+      simpa [𝒰, AlgebraicGeometry.Scheme.openCoverOfIsOpenCover] using (hi i).1
+    refine ⟨(AlgebraicGeometry.isLocallyNoetherian_iff_openCover 𝒰).2 hNoethEach, fun x ↦ ?_⟩
     obtain ⟨i, hxi⟩ := Opens.mem_iSup.mp (show x ∈ (⨆ i, U i : X.Opens) by simp [hcover])
     exact (isGRing_restrict_stalk_iff (U i) ⟨x, hxi⟩).mp ((hi i).2 ⟨x, hxi⟩)
   · rintro ⟨_, hstalk⟩
-    exact ⟨X.affineOpens, fun U ↦ (U : X.Opens), iSup_affineOpens_eq_top X,
+    exact ⟨X.affineOpens, fun U ↦ (U : X.Opens), AlgebraicGeometry.iSup_affineOpens_eq_top X,
       fun U ↦ isGScheme_restrict_of_stalk hstalk U⟩
 
 /-- A scheme is a G-scheme if and only if the ring of sections on every affine open is a G-ring,
 if and only if it is a G-ring on the members of one affine open covering, if and only if the
 scheme has an open covering by open subschemes which are G-schemes. -/
 @[stacks 0HA5 "equivalent conditions (1)–(4)"]
-theorem isGScheme_tfae_cover (X : Scheme.{u}) :
+theorem isGScheme_tfae_cover (X : AlgebraicGeometry.Scheme.{u}) :
     List.TFAE [
       IsGScheme X,
       ∀ U : X.affineOpens, IsGRing Γ(X, U),
@@ -260,7 +262,7 @@ theorem isGScheme_tfae_cover (X : Scheme.{u}) :
       ∃ (I : Type u) (U : I → X.Opens),
         (⨆ i, U i) = ⊤ ∧ ∀ i, IsGScheme (U i).toScheme] := by
   refine List.tfae_of_forall
-    (b := IsLocallyNoetherian X ∧ ∀ x : X, IsGRing (X.presheaf.stalk x)) ?_
+    (b := AlgebraicGeometry.IsLocallyNoetherian X ∧ ∀ x : X, IsGRing (X.presheaf.stalk x)) ?_
   intro P hP
   simp only [List.mem_cons, List.not_mem_nil] at hP
   rcases hP with rfl | rfl | rfl | rfl | hP
@@ -272,7 +274,7 @@ theorem isGScheme_tfae_cover (X : Scheme.{u}) :
 
 /-- Every open subscheme of a G-scheme is a G-scheme. -/
 @[stacks 0HA5 "open subschemes"]
-theorem IsGScheme.restrict {X : Scheme.{u}} (hX : IsGScheme X) (U : X.Opens) :
+theorem IsGScheme.restrict {X : AlgebraicGeometry.Scheme.{u}} (hX : IsGScheme X) (U : X.Opens) :
     IsGScheme U.toScheme := by
   obtain ⟨_, hstalk⟩ := (isGScheme_iff_stalk X).mp hX
   exact isGScheme_restrict_of_stalk hstalk U
@@ -280,3 +282,4 @@ theorem IsGScheme.restrict {X : Scheme.{u}} (hX : IsGScheme X) (U : X.Opens) :
 end Cover
 
 end AlgebraicGeometry
+end Stacks

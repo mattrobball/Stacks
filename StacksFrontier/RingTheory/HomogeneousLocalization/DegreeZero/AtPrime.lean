@@ -66,7 +66,7 @@ component lies outside `𝔭`; a homogeneous component `c_j ∉ 𝔭` then gives
 
 namespace Stacks.GradedModule.DegreeZeroAtPrime
 
-open HomogeneousLocalization
+open _root_.HomogeneousLocalization
 
 section LiftOfLE
 
@@ -211,7 +211,7 @@ public theorem solution {σ τ A M : Type*} [CommRing A] [SetLike σ A] [AddSubg
     (hℳ : ∀ (i : ℕ) (j : ℤ) (a : A) (y : M), a ∈ 𝒜 i → y ∈ ℳ j → a • y ∈ ℳ (i + j)) (𝔭 : Ideal A)
     [𝔭.IsPrime] (h𝔭 : 𝔭.IsHomogeneous 𝒜) {f : A} {m : ℕ} (hf : f ∈ 𝒜 m) (hm : 0 < m) (hf𝔭 : f ∉ 𝔭)
     (𝔭' : Ideal (Away 𝒜 f)) [𝔭'.IsPrime]
-    (h𝔭' : ∀ z : NumDenSameDeg 𝒜 (Submonoid.powers f), mk z ∈ 𝔭' ↔ (z.num : A) ∈ 𝔭) :
+    (h𝔭' : ∀ z : NumDenSameDeg 𝒜 (Submonoid.powers f), HomogeneousLocalization.mk z ∈ 𝔭' ↔ (z.num : A) ∈ 𝔭) :
     letI : Module (Away 𝒜 f) (LocalizedModule (Submonoid.powers f) M) :=
       Module.compHom _ (algebraMap (Away 𝒜 f) (Localization (Submonoid.powers f)))
     letI : Module (Away 𝒜 f) (LocalizedModule 𝔭.primeCompl M) :=
@@ -239,12 +239,12 @@ public theorem solution {σ τ A M : Type*} [CommRing A] [SetLike σ A] [AddSubg
   -- the two scalar actions, on fractions
   have hval₁ :
     ∀ z : NumDenSameDeg 𝒜 (Submonoid.powers f),
-      algebraMap (Away 𝒜 f) (Localization (Submonoid.powers f)) (mk z) =
+      algebraMap (Away 𝒜 f) (Localization (Submonoid.powers f)) (HomogeneousLocalization.mk z) =
         Localization.mk (z.num : A) ⟨(z.den : A), z.den_mem⟩ := by
     intro z; simp
   have hval₂ :
     ∀ z : NumDenSameDeg 𝒜 (Submonoid.powers f),
-      ((algebraMap (AtPrime 𝒜 𝔭) (Localization 𝔭.primeCompl)).comp (mapId 𝒜 hle)) (mk z) =
+      ((algebraMap (AtPrime 𝒜 𝔭) (Localization 𝔭.primeCompl)).comp (mapId 𝒜 hle)) (HomogeneousLocalization.mk z) =
         Localization.mk (z.num : A) ⟨(z.den : A), hle z.den_mem⟩ := by
     intro z; rfl
   have hψ₁ :
@@ -296,7 +296,7 @@ public theorem solution {σ τ A M : Type*} [CommRing A] [SetLike σ A] [AddSubg
   -- the scalar `c^(m+1)/f^j ∉ 𝔭'` attached to a homogeneous `c ∉ 𝔭` of degree `j`
   have hscalar : ∀ (j : ℕ) (c : A), c ∈ 𝒜 j → c ∉ 𝔭 →
       ∃ (hc : c ^ (m + 1) ∈ 𝒜 (j * (m + 1))) (hfj : f ^ j ∈ 𝒜 (j * (m + 1))),
-        (mk ⟨j * (m + 1), ⟨c ^ (m + 1), hc⟩, ⟨f ^ j, hfj⟩, j, rfl⟩ : Away 𝒜 f) ∉ 𝔭' := by
+        (HomogeneousLocalization.mk ⟨j * (m + 1), ⟨c ^ (m + 1), hc⟩, ⟨f ^ j, hfj⟩, j, rfl⟩ : Away 𝒜 f) ∉ 𝔭' := by
     intro j c hcj hc𝔭
     refine ⟨by simpa [mul_comm] using SetLike.pow_mem_graded (m + 1) hcj,
       by simpa using SetLike.pow_mem_graded j hf, ?_⟩
@@ -312,8 +312,8 @@ public theorem solution {σ τ A M : Type*} [CommRing A] [SetLike σ A] [AddSubg
     obtain ⟨w, rfl⟩ := mk_surjective r
     change
       LocalizedModule.liftOfLE _ _ hle
-          ((mk w : Away 𝒜 f) • (z : LocalizedModule (Submonoid.powers f) M)) =
-        (mk w : Away 𝒜 f) •
+          ((HomogeneousLocalization.mk w : Away 𝒜 f) • (z : LocalizedModule (Submonoid.powers f) M)) =
+        (HomogeneousLocalization.mk w : Away 𝒜 f) •
           LocalizedModule.liftOfLE _ _ hle (z : LocalizedModule (Submonoid.powers f) M)
     rw [hsmul₁, hsmul₂, hval₁, hval₂, liftOfLE_smul_mk]
   · -- every scalar outside `𝔭'` acts invertibly on `M_(𝔭)`
@@ -369,10 +369,10 @@ public theorem solution {σ τ A M : Type*} [CommRing A] [SetLike σ A] [AddSubg
     refine
       ⟨⟨⟨LocalizedModule.mk ((g : A) ^ m • y₀) (⟨f ^ i, i, rfl⟩ : Submonoid.powers f),
             Submodule.subset_span ⟨i * (m + 1), _, _, hgnum, hfi, rfl⟩⟩,
-          ⟨mk ⟨i * (m + 1), ⟨(g : A) ^ (m + 1), hgm⟩, ⟨f ^ i, hfi⟩, i, rfl⟩, hg𝔭'⟩⟩,
+          ⟨HomogeneousLocalization.mk ⟨i * (m + 1), ⟨(g : A) ^ (m + 1), hgm⟩, ⟨f ^ i, hfi⟩, i, rfl⟩, hg𝔭'⟩⟩,
         Subtype.ext ?_⟩
     change
-      (mk ⟨i * (m + 1), ⟨(g : A) ^ (m + 1), hgm⟩, ⟨f ^ i, hfi⟩, i, rfl⟩ : Away 𝒜 f) •
+      (HomogeneousLocalization.mk ⟨i * (m + 1), ⟨(g : A) ^ (m + 1), hgm⟩, ⟨f ^ i, hfi⟩, i, rfl⟩ : Away 𝒜 f) •
           (y : LocalizedModule 𝔭.primeCompl M) =
         LocalizedModule.liftOfLE _ _ hle
           (LocalizedModule.mk ((g : A) ^ m • y₀) (⟨f ^ i, i, rfl⟩ : Submonoid.powers f))
@@ -409,11 +409,11 @@ public theorem solution {σ τ A M : Type*} [CommRing A] [SetLike σ A] [AddSubg
     set c := (DirectSum.decompose 𝒜 (u : A) j : A) with hcdef
     have hcj : c ∈ 𝒜 j := (DirectSum.decompose 𝒜 (u : A) j).property
     obtain ⟨hcm, hfj, hc𝔭'⟩ := hscalar j c hcj hj
-    refine ⟨⟨mk ⟨j * (m + 1), ⟨c ^ (m + 1), hcm⟩, ⟨f ^ j, hfj⟩, j, rfl⟩, hc𝔭'⟩, Subtype.ext ?_⟩
+    refine ⟨⟨HomogeneousLocalization.mk ⟨j * (m + 1), ⟨c ^ (m + 1), hcm⟩, ⟨f ^ j, hfj⟩, j, rfl⟩, hc𝔭'⟩, Subtype.ext ?_⟩
     change
-      (mk ⟨j * (m + 1), ⟨c ^ (m + 1), hcm⟩, ⟨f ^ j, hfj⟩, j, rfl⟩ : Away 𝒜 f) •
+      (HomogeneousLocalization.mk ⟨j * (m + 1), ⟨c ^ (m + 1), hcm⟩, ⟨f ^ j, hfj⟩, j, rfl⟩ : Away 𝒜 f) •
           (z : LocalizedModule (Submonoid.powers f) M) =
-        (mk ⟨j * (m + 1), ⟨c ^ (m + 1), hcm⟩, ⟨f ^ j, hfj⟩, j, rfl⟩ : Away 𝒜 f) •
+        (HomogeneousLocalization.mk ⟨j * (m + 1), ⟨c ^ (m + 1), hcm⟩, ⟨f ^ j, hfj⟩, j, rfl⟩ : Away 𝒜 f) •
           (z' : LocalizedModule (Submonoid.powers f) M)
     rw [hsmul₁, hsmul₁, hval₁, hz₁, hz₂, LocalizedModule.mk_smul_mk, LocalizedModule.mk_smul_mk]
     refine LocalizedModule.mk_eq.mpr ⟨1, ?_⟩
@@ -521,7 +521,7 @@ degree-zero localization `A⁰_f` consisting of the fractions `a/fⁿ` with `a �
 the `A⁰_f`-module `M_(f)` of degree-zero fractions `y/fⁿ` at `𝔭'`. -/
 @[stacks 00JR "The module equality `M_(𝔭) = (M_(f))_{𝔭'}`; the ring equality
 `S_(𝔭) = (S_(f))_{𝔭'}` is `AlgebraicGeometry.ProjectiveSpectrum.Proj.isLocalization_atPrime`."]
-public theorem isLocalizedModule_atPrime {σ τ A M : Type*} [CommRing A] [SetLike σ A]
+public theorem _root_.Stacks.HomogeneousLocalization.isLocalizedModule_atPrime {σ τ A M : Type*} [CommRing A] [SetLike σ A]
     [AddSubgroupClass σ A] [AddCommGroup M] [Module A M] [SetLike τ M] [AddSubmonoidClass τ M]
     (𝒜 : ℕ → σ) [GradedRing 𝒜] (ℳ : ℤ → τ) [DirectSum.Decomposition ℳ]
     (hℳ : ∀ (i : ℕ) (j : ℤ) (a : A) (y : M), a ∈ 𝒜 i → y ∈ ℳ j → a • y ∈ ℳ (i + j)) (𝔭 : Ideal A)

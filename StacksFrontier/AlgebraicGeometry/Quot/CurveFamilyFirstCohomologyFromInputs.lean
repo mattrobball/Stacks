@@ -43,24 +43,26 @@ proved in this development.
 * [Stacks Project, Tag 0CTM](https://stacks.math.columbia.edu/tag/0CTM)
 -/
 
+namespace Stacks
 attribute [local instance 10000] AlgebraicGeometry.Space.modules_abelian
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsLocallyBijective
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 variable {B : BigFppfSite.{u}} {hZ : B.Contains integerBase}
 
 namespace CurveFamily
 
 /-- `A[0] ⊕ M[-1]` has no cohomology above degree `1`. -/
-theorem _root_.DerivedCategory.isLE_one_biprod_singleFunctor_zero_one {C : Type*} [Category C]
+theorem _root_.Stacks.DerivedCategory.isLE_one_biprod_singleFunctor_zero_one {C : Type*} [Category C]
     [Abelian C] [HasDerivedCategory C] (A M : C) :
     ((DerivedCategory.singleFunctor C 0).obj A ⊞
       (DerivedCategory.singleFunctor C 1).obj M).IsLE 1 := by
@@ -125,3 +127,4 @@ end CurveFamily
 end AlgebraicGeometry
 
 end
+end Stacks

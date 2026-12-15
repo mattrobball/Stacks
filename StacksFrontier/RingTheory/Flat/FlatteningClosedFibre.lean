@@ -43,13 +43,15 @@ The `R`-algebra structure on `B ⊗[A] R` is `Algebra.TensorProduct.rightAlgebra
 
 @[expose] public section
 
-open AlgebraicGeometry IsLocalRing
+namespace Stacks
+open _root_.AlgebraicGeometry IsLocalRing
 
-open scoped TensorProduct
+open scoped _root_.TensorProduct
 
 universe u v w x y
 
 namespace Module
+open scoped _root_.Module
 
 /-- The inclusion `B ⊗[A] D → B ⊗[A] L` for an `A`-subalgebra `D` of `L`. -/
 private noncomputable abbrev subTensor {A B : Type*} [CommRing A] [CommRing B] [Algebra A B]
@@ -67,7 +69,7 @@ private theorem subTensor_injective {A B : Type*} [CommRing A] [CommRing B] [Alg
 geometrically integral fibres, because it embeds in `B ⊗[A] K` for the fraction field `K` of a
 universe-`u` copy of `D`. -/
 private theorem isDomain_tensor_subalgebra {A B : Type u} [CommRing A] [CommRing B] [Algebra A B]
-    [Module.Flat A B] [GeometricallyIntegral (Spec.map (CommRingCat.ofHom (algebraMap A B)))]
+    [Module.Flat A B] [AlgebraicGeometry.GeometricallyIntegral (Spec.map (CommRingCat.ofHom (algebraMap A B)))]
     {L : Type y} [Field L] [Algebra A L] (D : Subalgebra A L) [Small.{u} D] :
     IsDomain (B ⊗[A] D) := by
   have : IsDomain (Shrink.{u} D) :=
@@ -124,7 +126,7 @@ flatness `B ⊗[A] D` embeds both in `B ⊗[A] L` and in `B ⊗[A] K` for the fr
 small copy of `D`, which is a domain. -/
 theorem isDomain_tensorProduct_of_geometricallyIntegral {A B : Type u} [CommRing A]
     [CommRing B] [Algebra A B] [Module.Flat A B]
-    [GeometricallyIntegral (Spec.map (CommRingCat.ofHom (algebraMap A B)))]
+    [AlgebraicGeometry.GeometricallyIntegral (Spec.map (CommRingCat.ofHom (algebraMap A B)))]
     (L : Type y) [Field L] [Algebra A L] : IsDomain (B ⊗[A] L) := by
   have : Nontrivial (B ⊗[A] L) := by
     have : IsDomain (B ⊗[A] (Algebra.adjoin A ((∅ : Finset L) : Set L))) :=
@@ -157,7 +159,7 @@ universe, the extension of the maximal ideal of `R` to `B ⊗[A] R` is prime: th
 `Module.isDomain_tensorProduct_of_geometricallyIntegral`. -/
 theorem closedFiberIdeal_tensorProduct_isPrime {A B : Type u} [CommRing A] [CommRing B]
     [Algebra A B] [Module.Flat A B]
-    [GeometricallyIntegral (Spec.map (CommRingCat.ofHom (algebraMap A B)))]
+    [AlgebraicGeometry.GeometricallyIntegral (Spec.map (CommRingCat.ofHom (algebraMap A B)))]
     (R : Type y) [CommRing R] [IsLocalRing R] [Algebra A R] :
     letI : Algebra R (B ⊗[A] R) := Algebra.TensorProduct.rightAlgebra
     (Algebra.closedFiberIdeal R (B ⊗[A] R)).IsPrime := by
@@ -383,3 +385,4 @@ theorem bijective_baseChange_closedFiber_tensorProduct {A : Type u} {B : Type v}
   exact bijective_baseChange_of_tower _ _ α hα
 
 end Module
+end Stacks

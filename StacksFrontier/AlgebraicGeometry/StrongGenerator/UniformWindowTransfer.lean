@@ -96,7 +96,7 @@ theorem exists_uniform_retractClosure_extensionProductIter_of_triangEnvelope
         ).binaryProductsClosure.extensionProductIter n).retractClosure (Y i) := by
   -- The level `n₀` and the half-width `m₀`, read off the single object `diag`.
   obtain ⟨n₀, hn₀⟩ := ((ObjectProperty.singleton box).prop_triangEnvelope_iff diag).1 hdiag
-  rw [ObjectProperty.triangEnvelopeIter_eq_iSup_retractClosure_extensionProductIter,
+  rw [CategoryTheory.ObjectProperty.triangEnvelopeIter_eq_iSup_retractClosure_extensionProductIter,
     ObjectProperty.prop_iSup_iff] at hn₀
   obtain ⟨m₀, hm₀⟩ := hn₀
   set t : ℕ := max c.natAbs d.natAbs

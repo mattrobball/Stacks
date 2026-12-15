@@ -49,9 +49,10 @@ the canonical comparison chain map `NL(α) ⟶ NL_{𝒪₁/𝒪_{ℬ₁}}`.
 * [Stacks Project, Tag 08TY](https://stacks.math.columbia.edu/tag/08TY)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 open Stacks.Sites.FreeAlgebra
 
 universe t v u w
@@ -96,7 +97,7 @@ abbrev xiSeq : (Stacks.SheafOfModules.presentationConormalSequence.{v, u, max u 
 `Ext¹_{𝒪₁}(NL(α), g_*𝒢₂)` of the homomorphism `ξ : ℐ/ℐ² ⟶ g_*𝒢₂` out of the conormal sheaf of
 the presentation `α : ℰ ⟶ 𝒪₁`. -/
 def presentationObstructionClass :
-    DerivedCategory.Ext (DerivedCategory.Q.obj (presentationNL D))
+    CategoryTheory.DerivedCategory.Ext (DerivedCategory.Q.obj (presentationNL D))
       ((DerivedCategory.singleFunctor _ 0).obj (pushedIdeal D)) 1 :=
   Stacks.SheafOfModules.presentationConormalExtClass.{v, u, max u v w, t} J D.front.OB D.front.O
     D.front.f (pairPresheaf D) (pairAlpha D) (pushedIdeal D) (xiSeq D)
@@ -131,7 +132,7 @@ abbrev presentationNLIso :
 Step 1 of the source's proof, read in `Ext¹_{𝒪₁}(NL_{𝒪₁/𝒪_{ℬ₁}}, g_*𝒢₂)` through the
 canonical identification `NL(α) ≅ NL_{𝒪₁/𝒪_{ℬ₁}}` of Stacks 08TY. -/
 def obstructionClass :
-    DerivedCategory.Ext (DerivedCategory.Q.obj (frontNL D))
+    CategoryTheory.DerivedCategory.Ext (DerivedCategory.Q.obj (frontNL D))
       ((DerivedCategory.singleFunctor _ 0).obj (pushedIdeal D)) 1 :=
   (presentationNLIso D).inv ≫ presentationObstructionClass D
 
@@ -151,3 +152,4 @@ theorem obstructionClass_eq_zero_iff :
 end Deformation.ToposThickening.FirstOrderLiftDiagram
 
 end
+end Stacks

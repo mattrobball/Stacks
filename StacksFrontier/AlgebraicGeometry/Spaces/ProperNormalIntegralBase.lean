@@ -48,43 +48,45 @@ field of `W` — the residue field at its generic point —
 * [Stacks Project, Tag 0AB1](https://stacks.math.columbia.edu/tag/0AB1)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] pointTopology
 
 /-- **The residue field at the generic point of an integral affine scheme is a fraction field of
 its global functions**, through the canonical morphism `Spec κ(η) ⟶ T`. -/
-theorem isFractionRing_appTop_fromSpecResidueField_genericPoint (T : Scheme.{u}) [IsAffine T]
-    [IsIntegral T] :
+theorem isFractionRing_appTop_fromSpecResidueField_genericPoint (T : AlgebraicGeometry.Scheme.{u}) [AlgebraicGeometry.IsAffine T]
+    [AlgebraicGeometry.IsIntegral T] :
     letI := (T.fromSpecResidueField (genericPoint T)).appTop.hom.toAlgebra
-    IsFractionRing Γ(T, ⊤) Γ(Spec (T.residueField (genericPoint T)), ⊤) := by
+    IsFractionRing Γ(T, ⊤) Γ(AlgebraicGeometry.Spec (T.residueField (genericPoint T)), ⊤) := by
   let := (T.fromSpecResidueField (genericPoint T)).appTop.hom.toAlgebra
   have : Nonempty (⊤ : T.Opens) := ⟨⟨genericPoint T, trivial⟩⟩
   have hfrac : IsFractionRing Γ(T, ⊤) T.functionField :=
-    functionField_isFractionRing_of_isAffineOpen T ⊤ (isAffineOpen_top T)
+    AlgebraicGeometry.functionField_isFractionRing_of_isAffineOpen T ⊤ (AlgebraicGeometry.isAffineOpen_top T)
   have hres : Function.Bijective (T.residue (genericPoint T)).hom := by
     refine ⟨?_, IsLocalRing.residue_surjective⟩
     exact (IsLocalRing.residue T.functionField).injective
-  let e : T.functionField ≃ₐ[Γ(T, ⊤)] Γ(Spec (T.residueField (genericPoint T)), ⊤) :=
+  let e : T.functionField ≃ₐ[Γ(T, ⊤)] Γ(AlgebraicGeometry.Spec (T.residueField (genericPoint T)), ⊤) :=
     AlgEquiv.ofCommutes ((RingEquiv.ofBijective _ hres).trans
-        (Scheme.ΓSpecIso (T.residueField (genericPoint T))).symm.commRingCatIsoToRingEquiv)
+        (AlgebraicGeometry.Scheme.ΓSpecIso (T.residueField (genericPoint T))).symm.commRingCatIsoToRingEquiv)
       fun a => by
-        change (Scheme.ΓSpecIso (T.residueField (genericPoint T))).inv.hom
+        change (AlgebraicGeometry.Scheme.ΓSpecIso (T.residueField (genericPoint T))).inv.hom
             ((T.residue (genericPoint T)).hom ((T.germToFunctionField ⊤).hom a)) =
           (T.fromSpecResidueField (genericPoint T)).appTop.hom a
-        simp only [Scheme.fromSpecResidueField, Scheme.Hom.comp_appTop, Scheme.fromSpecStalk_appTop,
-          Scheme.germToFunctionField]
+        simp only [AlgebraicGeometry.Scheme.fromSpecResidueField, AlgebraicGeometry.Scheme.Hom.comp_appTop, AlgebraicGeometry.Scheme.fromSpecStalk_appTop,
+          AlgebraicGeometry.Scheme.germToFunctionField]
         exact congrArg (fun φ => φ.hom ((T.presheaf.germ ⊤ (genericPoint T) trivial).hom a))
-          (Scheme.ΓSpecIso_inv_naturality (T.residue (genericPoint T)))
+          (AlgebraicGeometry.Scheme.ΓSpecIso_inv_naturality (T.residue (genericPoint T)))
   exact IsFractionRing.of_algEquiv e
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-- **The normal integral affine étale charts of a normal integral algebraic space cover every
 étale chart.**  Every point of an étale chart lies in an affine open of it, which is again an
@@ -93,12 +95,12 @@ variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
 `AlgebraicGeometry.Space.exists_isAffineOpen_isNormal_isIntegral_of_isAffine_etaleChart`). -/
 theorem generate_isNormal_isIntegral_mem_topology {Y : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
     (hY : IsAlgebraicSpace B S hS Y)
-    (hnormal : HasEtaleLocalProperty B S hS Y (fun T : Scheme.{u} ↦ IsNormal T))
+    (hnormal : HasEtaleLocalProperty B S hS Y (fun T : AlgebraicGeometry.Scheme.{u} ↦ IsNormal T))
     (hintegral : IsIntegralSpace B S hS Y) (U : SmallEtale B S hS Y) :
     Sieve.generate (fun (V : SmallEtale B S hS Y) (_ : V ⟶ U) =>
-      IsAffine ((BigFppfOver.toScheme B S hS).obj ((SmallEtale.toOver B S hS Y).obj V)) ∧
+      AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj ((SmallEtale.toOver B S hS Y).obj V)) ∧
       IsNormal ((BigFppfOver.toScheme B S hS).obj ((SmallEtale.toOver B S hS Y).obj V)) ∧
-      IsIntegral ((BigFppfOver.toScheme B S hS).obj ((SmallEtale.toOver B S hS Y).obj V))) ∈
+      AlgebraicGeometry.IsIntegral ((BigFppfOver.toScheme B S hS).obj ((SmallEtale.toOver B S hS Y).obj V))) ∈
         SmallEtale.topology B S hS Y U := by
   refine smallEtale_sieve_of_pointwise_covering B S hS Y U _ fun z => ?_
   obtain ⟨T₀, ι₀, hT₀, w₀, hw₀⟩ := exists_affine_chart_at B S hS Y U z
@@ -106,8 +108,8 @@ theorem generate_isNormal_isIntegral_mem_topology {Y : (BigFppfOver B S hS)ᵒ�
     exists_isAffineOpen_isNormal_isIntegral_of_isAffine_etaleChart B S hS hY hnormal hintegral
       T₀.obj.left hT₀ T₀.obj.hom T₀.property w₀
   refine ⟨openChart B S hS Y T₀ O, openChartInclusion B S hS Y T₀ O ≫ ι₀, ?_, ?_⟩
-  · exact Sieve.le_generate _ _ _ (show IsAffine O.toScheme ∧ IsNormal O.toScheme ∧
-      IsIntegral O.toScheme from ⟨hOaff, hOn, hOi⟩)
+  · exact Sieve.le_generate _ _ _ (show AlgebraicGeometry.IsAffine O.toScheme ∧ IsNormal O.toScheme ∧
+      AlgebraicGeometry.IsIntegral O.toScheme from ⟨hOaff, hOn, hOi⟩)
   refine ⟨(⟨w₀, hwO⟩ : O.toScheme), ?_⟩
   rw [Functor.map_comp, Functor.map_comp]
   change ((BigFppfOver.toScheme B S hS).map ((SmallEtale.toOver B S hS Y).map ι₀))
@@ -126,8 +128,8 @@ the structure map `𝒪_Y ⟶ f_* 𝒪_X` of Stacks 03G8 is an isomorphism.
 See the module documentation for the argument. -/
 theorem isIso_fSharp_of_isNormal_of_isIntegralSpace {X Y : AlgebraicSpaces B S hS} (f : X ⟶ Y)
     (hf : IsProper B S hS f.hom) (hYint : IsIntegralSpace B S hS Y.obj)
-    (hYnormal : HasEtaleLocalProperty B S hS Y.obj (fun T : Scheme.{u} => IsNormal T))
-    (hXred : HasEtaleLocalProperty B S hS X.obj (fun T : Scheme.{u} => IsReduced T))
+    (hYnormal : HasEtaleLocalProperty B S hS Y.obj (fun T : AlgebraicGeometry.Scheme.{u} => IsNormal T))
+    (hXred : HasEtaleLocalProperty B S hS X.obj (fun T : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsReduced T))
     {ξ : points B S hS Y.obj} (hξ : IsGenericPoint ξ Set.univ)
     (hgen : ∀ x ∈ genericPoints (points B S hS X.obj), pointsMap B S hS X.obj f.hom x = ξ)
     (h6 : Function.Bijective (globalFunctionsMap B S hS (pullback.snd f
@@ -159,10 +161,10 @@ theorem isIso_fSharp_of_isNormal_of_isIntegralSpace {X Y : AlgebraicSpaces B S h
   rintro V - ⟨hVaff, hVn, hVi⟩
   let Vo := (SmallEtale.toOver B S hS Y.obj).obj V
   let Vsch := (BigFppfOver.toScheme B S hS).obj Vo
-  have : IsAffine Vsch := hVaff
-  have : IsIntegral Vsch := hVi
+  have : AlgebraicGeometry.IsAffine Vsch := hVaff
+  have : AlgebraicGeometry.IsIntegral Vsch := hVi
   have : IsIntegrallyClosed Γ(Vsch, ⊤) :=
-    (isNormal_iff_forall_affineOpen_normal Vsch).mp hVn ⟨⊤, isAffineOpen_top Vsch⟩
+    (isNormal_iff_forall_affineOpen_normal Vsch).mp hVn ⟨⊤, AlgebraicGeometry.isAffineOpen_top Vsch⟩
       ⟨⟨genericPoint Vsch, trivial⟩⟩
   let q := schemeResidueFieldPoint B S hS Vo (genericPoint Vsch)
   let ι : q.siteObject B S hS (yoneda.obj Vo) ⟶ Vo := q.value
@@ -175,9 +177,9 @@ theorem isIso_fSharp_of_isNormal_of_isIntegralSpace {X Y : AlgebraicSpaces B S h
     exact isFractionRing_appTop_fromSpecResidueField_genericPoint Vsch
   have hι : ∀ z, (BigFppfOver.toScheme B S hS).map ι z = genericPoint Vsch := fun z => by
     rw [hιmap]
-    exact Scheme.fromSpecResidueField_apply _ _
+    exact AlgebraicGeometry.Scheme.fromSpecResidueField_apply _ _
   have : Nonempty ((BigFppfOver.toScheme B S hS).obj (q.siteObject B S hS (yoneda.obj Vo))) :=
-    inferInstanceAs (Nonempty (Spec (CommRingCat.of (Vsch.residueField (genericPoint Vsch)))))
+    inferInstanceAs (Nonempty (AlgebraicGeometry.Spec (CommRingCat.of (Vsch.residueField (genericPoint Vsch)))))
   let qx := FieldValuedPoint.map B S hS (yoneda.obj Vo) V.obj.hom q
   have hqclass : qx.class B S hS Y.obj = ξ := by
     rw [← pointsMap_class]
@@ -206,3 +208,4 @@ theorem isIso_fSharp_of_isNormal_of_isIntegralSpace {X Y : AlgebraicSpaces B S h
 end AlgebraicGeometry.Space
 
 end
+end Stacks

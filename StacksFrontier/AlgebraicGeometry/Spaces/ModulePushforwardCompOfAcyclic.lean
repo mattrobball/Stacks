@@ -45,19 +45,21 @@ Stacks 072Z (`AlgebraicGeometry.Space.isTotallyAcyclic_modulePushforward_of_inje
 * [Stacks Project, Tag 072Z](https://stacks.math.columbia.edu/tag/072Z)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.modulePushforward_additive
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsLocallyBijective
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Stacks.Topos.AbelianPushforward
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Stacks.Topos.AbelianPushforward
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 attribute [local instance] AlgebraicGeometry.Space.enoughInjectives_sheaf_smallEtale
   AlgebraicGeometry.Space.hasExt_sheaf_smallEtale
@@ -131,7 +133,7 @@ theorem acyclic_modulePushforward_of_isTotallyAcyclic (f : X ⟶ Y)
       ((modulePushforward B S hS f).mapHomotopyCategoryPlus ⋙ DerivedCategory.Plus.Qh)
     inferInstance
   refine (Stacks.RightDerivedComp.rightAcyclic_iff_acyclic (modulePushforward B S hS f) N).1 ?_
-  refine Functor.le_rightAcyclic (modulePushforward B S hS f)
+  refine CategoryTheory.Functor.le_rightAcyclic (modulePushforward B S hS f)
     (fun M => Stacks.Cohomology.IsTotallyAcyclic (smallEtaleRingedSite B S hS X.obj X.property).J
       ((SheafOfModules.toSheaf _).obj M))
     (fun M => ⟨Injective.under M, isTotallyAcyclic_toSheaf_of_injective (Injective.under M),
@@ -158,7 +160,7 @@ def modulePushforwardRightDerivedCompIso (a : X ⟶ Y) (b : Y ⟶ Z)
   have := modulePushforward_additive B S hS a
   have := modulePushforward_additive B S hS b
   have := modulePushforward_additive B S hS (a ≫ b)
-  (Functor.rightDerivedIsoOfNatIso (modulePushforwardCompIso B S hS a b).symm p).app N ≪≫
+  (CategoryTheory.Functor.rightDerivedIsoOfNatIso (modulePushforwardCompIso B S hS a b).symm p).app N ≪≫
     Stacks.RightDerivedComp.objIsoOfAcyclicImage (modulePushforward B S hS a)
       (modulePushforward B S hS b) hN
       (fun I hI =>
@@ -173,3 +175,4 @@ theorem higherDirectImageCompOfAcyclic (f : X ⟶ Y) : HigherDirectImageCompOfAc
 end AlgebraicGeometry.Space
 
 end
+end Stacks

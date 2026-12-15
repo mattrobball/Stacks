@@ -24,8 +24,8 @@ claim about all factors of a tensor product.
 
 namespace Stacks.EppTheorem
 
-open IsLocalRing IsDiscreteValuationRing
-open scoped TensorProduct
+open _root_.IsLocalRing _root_.IsDiscreteValuationRing
+open scoped _root_.TensorProduct
 
 universe u v
 
@@ -293,7 +293,7 @@ private theorem isExtension_of_injective_of_isLocalHom
     {A B : Type*} [CommRing A] [IsDomain A] [IsDiscreteValuationRing A]
     [CommRing B] [IsDomain B] [IsDiscreteValuationRing B] [Algebra A B]
     (hinj : Function.Injective (algebraMap A B)) (hloc : IsLocalHom (algebraMap A B)) :
-    IsExtension A B :=
+    IsDiscreteValuationRing.IsExtension A B :=
   { toFaithfulSMul := (faithfulSMul_iff_algebraMap_injective A B).mpr hinj
     toIsLocalHom := hloc }
 
@@ -302,13 +302,13 @@ private theorem exists_cohenRing_factorization
     (A B : Type u) [CommRing A] [IsDomain A] [IsCohenRing A]
     [CommRing B] [IsDomain B] [IsDiscreteValuationRing B]
     [IsAdicComplete (IsLocalRing.maximalIdeal B) B]
-    [Algebra A B] [IsExtension A B]
+    [Algebra A B] [IsDiscreteValuationRing.IsExtension A B]
     [PerfectField (ResidueField A)]
     (p : ℕ) (hp : p.Prime) [CharP (ResidueField A) p]
     (hA : IsLocalRing.maximalIdeal A = Ideal.span {(p : A)}) :
     ∃ (C : Type u) (_ : CommRing C) (_ : IsDomain C) (_ : IsCohenRing C)
       (_ : Algebra A C) (_ : Algebra C B) (_ : IsScalarTower A C B)
-      (_ : IsExtension A C) (_ : IsExtension C B),
+      (_ : IsDiscreteValuationRing.IsExtension A C) (_ : IsDiscreteValuationRing.IsExtension C B),
       Irreducible (algebraMap A C (p : A)) ∧
         Function.Surjective (ResidueField.map (algebraMap C B)) := by
   have : CharP (ResidueField B) p := charP_of_injective_algebraMap
@@ -327,13 +327,13 @@ private theorem exists_cohenRing_factorization
   have hfinj : Function.Injective f := injective_of_uniformizer_ne_zero f hpA
     (by simpa only [map_natCast] using hpC.ne_zero)
   let : Algebra A C := f.toAlgebra
-  have : IsExtension A C := isExtension_of_injective_of_isLocalHom hfinj hfloc
-  have hweak : IsWeaklyUnramified A C :=
-    isWeaklyUnramified_of_irreducible_algebraMap A C (p : A)
+  have : IsDiscreteValuationRing.IsExtension A C := isExtension_of_injective_of_isLocalHom hfinj hfloc
+  have hweak : IsDiscreteValuationRing.IsWeaklyUnramified A C :=
+    IsDiscreteValuationRing.isWeaklyUnramified_of_irreducible_algebraMap A C (p : A)
       (by simpa only [map_natCast] using hpC)
   have hfs : RingHom.FormallySmoothNAdic.{u} (algebraMap A C)
       (IsLocalRing.maximalIdeal C) :=
-    (formallySmooth_iff_weaklyUnramified_and_isTranscendentalSeparable A C).mpr
+    (IsDiscreteValuationRing.formallySmooth_iff_weaklyUnramified_and_isTranscendentalSeparable A C).mpr
       ⟨hweak, Algebra.isTranscendentalSeparable_of_perfectField _ _⟩
   obtain ⟨g, hgf, hgres⟩ := exists_lift_to_residueField (algebraMap A C)
     (IsLocalRing.maximalIdeal C) hfs (algebraMap A B) (e.toRingHom.comp (residue C)) (by
@@ -354,7 +354,7 @@ private theorem exists_cohenRing_factorization
   let : Algebra C B := g.toAlgebra
   have : IsScalarTower A C B := IsScalarTower.of_algebraMap_eq
     (fun a ↦ (congrArg (fun h : A →+* B ↦ h a) hgf).symm)
-  have : IsExtension C B := isExtension_of_injective_of_isLocalHom hginj hgloc
+  have : IsDiscreteValuationRing.IsExtension C B := isExtension_of_injective_of_isLocalHom hginj hgloc
   have hres : Function.Surjective (ResidueField.map (algebraMap C B)) := by
     change Function.Surjective (ResidueField.map g)
     rw [residueField_map_eq_of_residue_comp_eq g e.toRingHom hgres]
@@ -372,7 +372,7 @@ private theorem exists_finite_extension_isWeakSolution_of_cohenTower_fractionRin
     [Field K] [Field L]
     [Algebra A C] [Algebra C B] [Algebra A B] [Algebra A K] [Algebra A L] [Algebra B L]
     [Algebra K L] [IsScalarTower A C B] [IsScalarTower A B L] [IsScalarTower A K L]
-    [IsExtension A C] [IsExtension C B] [IsExtension A B]
+    [IsDiscreteValuationRing.IsExtension A C] [IsDiscreteValuationRing.IsExtension C B] [IsDiscreteValuationRing.IsExtension A B]
     [IsFractionRing A K] [IsFractionRing B L]
     [CharP (ResidueField A) p] [ExpChar (ResidueField B) p] [PerfectField (ResidueField A)]
     [IsAdicComplete (IsLocalRing.maximalIdeal A) A]
@@ -382,7 +382,7 @@ private theorem exists_finite_extension_isWeakSolution_of_cohenTower_fractionRin
     (hepp : EppCondition A B p) :
     ∃ (K₁ : Type u) (_ : Field K₁) (_ : Algebra K K₁) (_ : Algebra A K₁)
       (_ : IsScalarTower A K K₁) (_ : Module.Finite K K₁),
-      ∃ D : IntegralClosureBaseChange.{u, u, u, u, u, u, u, u} A B K L K₁,
+      ∃ D : IsDiscreteValuationRing.IntegralClosureBaseChange.{u, u, u, u, u, u, u, u} A B K L K₁,
         D.IsWeakSolution := by
   let E := FractionRing C
   let : Algebra C L := ((algebraMap B L).comp (algebraMap C B)).toAlgebra
@@ -418,7 +418,7 @@ theorem exists_finite_extension_isWeakSolution_of_cohenRing_proved
     [Field K] [Field L]
     [Algebra A B] [Algebra A K] [Algebra A L] [Algebra B L] [Algebra K L]
     [IsScalarTower A B L] [IsScalarTower A K L]
-    [IsExtension A B] [IsFractionRing A K] [IsFractionRing B L]
+    [IsDiscreteValuationRing.IsExtension A B] [IsFractionRing A K] [IsFractionRing B L]
     [IsAdicComplete (IsLocalRing.maximalIdeal B) B]
     [PerfectField (ResidueField A)] [CharP (ResidueField A) p]
     [ExpChar (ResidueField B) p]
@@ -426,7 +426,7 @@ theorem exists_finite_extension_isWeakSolution_of_cohenRing_proved
     (hepp : EppCondition A B p) :
     ∃ (K₁ : Type u) (_ : Field K₁) (_ : Algebra K K₁) (_ : Algebra A K₁)
       (_ : IsScalarTower A K K₁) (_ : Module.Finite K K₁),
-      ∃ D : IntegralClosureBaseChange.{u, u, u, u, u, u, u, u} A B K L K₁,
+      ∃ D : IsDiscreteValuationRing.IntegralClosureBaseChange.{u, u, u, u, u, u, u, u} A B K L K₁,
         D.IsWeakSolution := by
   obtain ⟨C, _, _, _, _, _, _, _, _, hpC, hres⟩ :=
     exists_cohenRing_factorization A B p Fact.out hA
@@ -458,11 +458,11 @@ private theorem exists_powerSeries_factorization
     (k B : Type u) [Field k] [PerfectField k]
     [CommRing B] [IsDomain B] [IsDiscreteValuationRing B]
     [IsAdicComplete (IsLocalRing.maximalIdeal B) B]
-    [Algebra (PowerSeries k) B] [IsExtension (PowerSeries k) B] :
+    [Algebra (PowerSeries k) B] [IsDiscreteValuationRing.IsExtension (PowerSeries k) B] :
     let C := PowerSeries (ResidueField B)
     ∃ (_ : Algebra (PowerSeries k) C) (_ : Algebra C B)
       (_ : IsScalarTower (PowerSeries k) C B)
-      (_ : IsExtension (PowerSeries k) C) (_ : IsExtension C B),
+      (_ : IsDiscreteValuationRing.IsExtension (PowerSeries k) C) (_ : IsDiscreteValuationRing.IsExtension C B),
       Irreducible (algebraMap (PowerSeries k) C PowerSeries.X) ∧
         Function.Surjective (ResidueField.map (algebraMap C B)) := by
   let A := PowerSeries k
@@ -479,19 +479,19 @@ private theorem exists_powerSeries_factorization
   have hfloc : IsLocalHom f := ((local_hom_tfae f).out 1 3).mpr hmap.le
   let : Algebra A C := f.toAlgebra
   have hfinj : Function.Injective f := PowerSeries.map_injective ψ ψ.injective
-  have : IsExtension A C := isExtension_of_injective_of_isLocalHom hfinj hfloc
+  have : IsDiscreteValuationRing.IsExtension A C := isExtension_of_injective_of_isLocalHom hfinj hfloc
   have hXC : Irreducible (PowerSeries.X : C) := PowerSeries.irreducible_X
   have hπC : Irreducible (algebraMap A C PowerSeries.X) := by
     change Irreducible (f PowerSeries.X)
     rw [hFX]
     exact hXC
-  have hweak : IsWeaklyUnramified A C :=
-    isWeaklyUnramified_of_irreducible_algebraMap A C PowerSeries.X hπC
+  have hweak : IsDiscreteValuationRing.IsWeaklyUnramified A C :=
+    IsDiscreteValuationRing.isWeaklyUnramified_of_irreducible_algebraMap A C PowerSeries.X hπC
   have : PerfectField (ResidueField A) :=
     PerfectField.of_ringEquiv (PowerSeries.residueFieldOfPowerSeries (k := k)).symm
   have hfs : RingHom.FormallySmoothNAdic.{u} (algebraMap A C)
       (IsLocalRing.maximalIdeal C) :=
-    (formallySmooth_iff_weaklyUnramified_and_isTranscendentalSeparable A C).mpr
+    (IsDiscreteValuationRing.formallySmooth_iff_weaklyUnramified_and_isTranscendentalSeparable A C).mpr
       ⟨hweak, Algebra.isTranscendentalSeparable_of_perfectField _ _⟩
   obtain ⟨g, hgf, hg⟩ := exists_lift_to_residueField (algebraMap A C)
     (IsLocalRing.maximalIdeal C) hfs (algebraMap A B)
@@ -527,7 +527,7 @@ private theorem exists_powerSeries_factorization
   let : Algebra C B := g.toAlgebra
   have : IsScalarTower A C B := IsScalarTower.of_algebraMap_eq
     (fun a ↦ (congrArg (fun h : A →+* B ↦ h a) hgf).symm)
-  have : IsExtension C B := isExtension_of_injective_of_isLocalHom hginj hgloc
+  have : IsDiscreteValuationRing.IsExtension C B := isExtension_of_injective_of_isLocalHom hginj hgloc
   have hres : Function.Surjective (ResidueField.map (algebraMap C B)) := by
     change Function.Surjective (ResidueField.map g)
     rw [residueField_map_eq_of_residue_comp_eq g _ hgres]
@@ -547,14 +547,14 @@ theorem exists_finite_extension_isWeakSolution_of_powerSeries_proved
     [Algebra (PowerSeries k) B] [Algebra (PowerSeries k) K]
     [Algebra (PowerSeries k) L] [Algebra B L] [Algebra K L]
     [IsScalarTower (PowerSeries k) B L] [IsScalarTower (PowerSeries k) K L]
-    [IsExtension (PowerSeries k) B]
+    [IsDiscreteValuationRing.IsExtension (PowerSeries k) B]
     [IsFractionRing (PowerSeries k) K] [IsFractionRing B L]
     [ExpChar (ResidueField B) p]
     (hepp : EppCondition (PowerSeries k) B p) :
     ∃ (K₁ : Type u) (_ : Field K₁) (_ : Algebra K K₁)
       (_ : Algebra (PowerSeries k) K₁)
       (_ : IsScalarTower (PowerSeries k) K K₁) (_ : Module.Finite K K₁),
-      ∃ D : IntegralClosureBaseChange.{u, u, u, u, u, u, u, u}
+      ∃ D : IsDiscreteValuationRing.IntegralClosureBaseChange.{u, u, u, u, u, u, u, u}
         (PowerSeries k) B K L K₁, D.IsWeakSolution := by
   let A := PowerSeries k
   let C := PowerSeries (ResidueField B)
@@ -744,13 +744,13 @@ theorem exists_finite_extension_isWeakSolution_of_complete_equalCharacteristic_p
     [Field K] [Field L]
     [Algebra A B] [Algebra A K] [Algebra A L] [Algebra B L] [Algebra K L]
     [IsScalarTower A B L] [IsScalarTower A K L]
-    [IsExtension A B] [IsFractionRing A K] [IsFractionRing B L]
+    [IsDiscreteValuationRing.IsExtension A B] [IsFractionRing A K] [IsFractionRing B L]
     [CharP (ResidueField A) p] [ExpChar (ResidueField B) p]
     (hpA : (p : A) = 0) (π : A) (hπ : Irreducible π)
     (hepp : EppCondition A B p) :
     ∃ (F : Type u) (_ : Field F) (_ : Algebra K F) (_ : Algebra A F)
       (_ : IsScalarTower A K F) (_ : Module.Finite K F),
-      ∃ D : IntegralClosureBaseChange.{u, u, u, u, u, u, u, u} A B K L F,
+      ∃ D : IsDiscreteValuationRing.IntegralClosureBaseChange.{u, u, u, u, u, u, u, u} A B K L F,
         D.IsWeakSolution ∧ ∃ (n : ℕ) (ρ : F),
           ρ ^ p ^ n = algebraMap K F (algebraMap A K π) ∧
           minpoly K ρ = Polynomial.X ^ p ^ n -
@@ -768,10 +768,10 @@ theorem exists_finite_extension_isWeakSolution_of_complete_equalCharacteristic_p
   let : CharP (ResidueField R) p :=
     charP_of_injective_ringHom (f := e.symm.toRingHom) e.symm.injective p
   let : Algebra R A := φ.toAlgebra
-  have : IsExtension R A := isExtension_of_injective_of_isLocalHom hφinj hφloc
+  have : IsDiscreteValuationRing.IsExtension R A := isExtension_of_injective_of_isLocalHom hφinj hφloc
   let : Algebra R B := ((algebraMap A B).comp φ).toAlgebra
   have : IsScalarTower R A B := IsScalarTower.of_algebraMap_eq fun _ ↦ rfl
-  have : IsExtension R B := IsExtension.trans R A B
+  have : IsDiscreteValuationRing.IsExtension R B := IsDiscreteValuationRing.IsExtension.trans R A B
   let : Algebra R K := ((algebraMap A K).comp φ).toAlgebra
   have : IsScalarTower R A K := IsScalarTower.of_algebraMap_eq fun _ ↦ rfl
   let : Algebra R L := ((algebraMap A L).comp φ).toAlgebra
@@ -861,21 +861,21 @@ theorem exists_finite_extension_isWeakSolution_of_complete_mixedCharacteristic_p
     [Field K] [Field L]
     [Algebra A B] [Algebra A K] [Algebra A L] [Algebra B L] [Algebra K L]
     [IsScalarTower A B L] [IsScalarTower A K L]
-    [IsExtension A B] [IsFractionRing A K] [IsFractionRing B L]
+    [IsDiscreteValuationRing.IsExtension A B] [IsFractionRing A K] [IsFractionRing B L]
     [CharP (ResidueField A) p] [ExpChar (ResidueField B) p]
     (hpA : (p : A) ≠ 0) (hepp : EppCondition A B p) :
     ∃ (F : Type u) (_ : Field F) (_ : Algebra K F) (_ : Algebra A F)
       (_ : IsScalarTower A K F) (_ : Module.Finite K F),
-      ∃ D : IntegralClosureBaseChange.{u, u, u, u, u, u, u, u} A B K L F,
+      ∃ D : IsDiscreteValuationRing.IntegralClosureBaseChange.{u, u, u, u, u, u, u, u} A B K L F,
         D.IsWeakSolution := by
   obtain ⟨R, _, _, _, φ, hφinj, hφloc, hRperf, hRmax, e, hφres⟩ :=
     exists_cohenRing_perfectCore_subring A p hpA
   let : PerfectField (ResidueField R) := hRperf
   let : Algebra R A := φ.toAlgebra
-  have : IsExtension R A := isExtension_of_injective_of_isLocalHom hφinj hφloc
+  have : IsDiscreteValuationRing.IsExtension R A := isExtension_of_injective_of_isLocalHom hφinj hφloc
   let : Algebra R B := ((algebraMap A B).comp φ).toAlgebra
   have : IsScalarTower R A B := IsScalarTower.of_algebraMap_eq fun _ ↦ rfl
-  have : IsExtension R B := IsExtension.trans R A B
+  have : IsDiscreteValuationRing.IsExtension R B := IsDiscreteValuationRing.IsExtension.trans R A B
   let : Algebra R K := ((algebraMap A K).comp φ).toAlgebra
   have : IsScalarTower R A K := IsScalarTower.of_algebraMap_eq fun _ ↦ rfl
   let : Algebra R L := ((algebraMap A L).comp φ).toAlgebra

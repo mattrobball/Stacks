@@ -44,13 +44,15 @@ morphism, which holds because such a morphism is closed with dense image.
 * [Stacks Project, Tag 0BRA](https://stacks.math.columbia.edu/tag/0BRA)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory TopologicalSpace
+open _root_.CategoryTheory _root_.TopologicalSpace
 
 universe u v
 
 namespace PrimeSpectrum
+open scoped _root_.PrimeSpectrum
 
 /-- **A ring map all of whose `p`-th powers lie in the base is injective on spectra**, provided
 `p` vanishes in the target and the kernel is contained in the nilradical.  Every element `b`
@@ -60,7 +62,7 @@ theorem injective_comap_of_forall_pow_mem_range {A : Type u} {B : Type v}
     [CommRing A] [CommRing B] [Algebra A B] {p : ℕ} (hp : p.Prime)
     (hchar : (p : B) = 0) (hker : RingHom.ker (algebraMap A B) ≤ nilradical A)
     (hpow : ∀ b : B, b ^ p ∈ (algebraMap A B).range) :
-    Function.Injective (comap (algebraMap A B)) := by
+    Function.Injective (PrimeSpectrum.comap (algebraMap A B)) := by
   have hgen : Algebra.adjoin A {x : B | ∃ n > 0, x ^ p ^ n ∈ (algebraMap A B).range ∧
       p ^ n • x ∈ (algebraMap A B).range} = ⊤ := by
     refine eq_top_iff.mpr fun b _ => Algebra.subset_adjoin ⟨1, Nat.one_pos, ?_, ?_⟩
@@ -123,14 +125,15 @@ theorem pow_mem_range_of_algEquiv_adjoinRoot {K L : Type u} [Field K] [Field L] 
       exact mul_mem ihx ihy
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
-variable {X Y : Scheme.{u}}
+variable {X Y : AlgebraicGeometry.Scheme.{u}}
 
 /-- The two spellings of the function field extension of a dominant morphism of integral
 schemes agree: `AlgebraicGeometry.functionFieldMap` indexes the comparison of stalks of the
 target by an `Inseparable`, `AlgebraicGeometry.Scheme.Hom.functionFieldMap` by the underlying
 `Specializes`. -/
-theorem functionFieldMap_eq_hom (f : Y ⟶ X) [IsIntegral X] [IsIntegral Y] [IsDominant f] :
+theorem functionFieldMap_eq_hom (f : Y ⟶ X) [AlgebraicGeometry.IsIntegral X] [AlgebraicGeometry.IsIntegral Y] [AlgebraicGeometry.IsDominant f] :
     functionFieldMap f = (Scheme.Hom.functionFieldMap f).hom :=
   rfl
 
@@ -139,12 +142,12 @@ powers in the sections of `X`.**  The section `b` is integral over `A = Γ(X, U)
 finite, so `b ^ p` is too; it lies in the function field `K` of `X` by hypothesis, and `A` is
 integrally closed in `K` by [Stacks, Tag 033L], so `b ^ p` comes from `A`. -/
 theorem pow_mem_range_appLE_of_forall_pow_mem_range (f : Y ⟶ X)
-    [IsIntegral X] [IsIntegral Y] [IsNormal X] [IsFinite f] [IsDominant f] {p : ℕ}
+    [AlgebraicGeometry.IsIntegral X] [AlgebraicGeometry.IsIntegral Y] [IsNormal X] [AlgebraicGeometry.IsFinite f] [AlgebraicGeometry.IsDominant f] {p : ℕ}
     (hpow : ∀ l : ↑Y.functionField, l ^ p ∈ (functionFieldMap f).range)
-    (U : X.Opens) (hU : IsAffineOpen U) [Nonempty U] [Nonempty (f ⁻¹ᵁ U)]
+    (U : X.Opens) (hU : AlgebraicGeometry.IsAffineOpen U) [Nonempty U] [Nonempty (f ⁻¹ᵁ U)]
     (b : Γ(Y, f ⁻¹ᵁ U)) :
     b ^ p ∈ (f.appLE U (f ⁻¹ᵁ U) le_rfl).hom.range := by
-  have hV : IsAffineOpen (f ⁻¹ᵁ U) := hU.preimage f
+  have hV : AlgebraicGeometry.IsAffineOpen (f ⁻¹ᵁ U) := hU.preimage f
   let : Algebra Γ(X, U) Γ(Y, f ⁻¹ᵁ U) := (f.appLE U (f ⁻¹ᵁ U) le_rfl).hom.toAlgebra
   have halg : algebraMap Γ(X, U) Γ(Y, f ⁻¹ᵁ U) = (f.appLE U (f ⁻¹ᵁ U) le_rfl).hom := rfl
   let : Algebra X.functionField Y.functionField :=
@@ -157,17 +160,17 @@ theorem pow_mem_range_appLE_of_forall_pow_mem_range (f : Y ⟶ X)
     refine IsScalarTower.of_algebraMap_eq' ?_
     have h : X.germToFunctionField U ≫ Scheme.Hom.functionFieldMap f =
         f.appLE U (f ⁻¹ᵁ U) le_rfl ≫ Y.germToFunctionField (f ⁻¹ᵁ U) :=
-      f.germ_functionFieldMap le_rfl _ _
+      (Scheme.Hom.germ_functionFieldMap f le_rfl _ _)
     exact congrArg CommRingCat.Hom.hom h
   have : IsFractionRing Γ(X, U) X.functionField :=
-    functionField_isFractionRing_of_isAffineOpen X U hU
+    AlgebraicGeometry.functionField_isFractionRing_of_isAffineOpen X U hU
   have : IsFractionRing Γ(Y, f ⁻¹ᵁ U) Y.functionField :=
-    functionField_isFractionRing_of_isAffineOpen Y (f ⁻¹ᵁ U) hV
+    AlgebraicGeometry.functionField_isFractionRing_of_isAffineOpen Y (f ⁻¹ᵁ U) hV
   have : IsIntegrallyClosed Γ(X, U) :=
     (isNormal_iff_forall_affineOpen_normal X).mp ‹IsNormal X› ⟨U, hU⟩ ‹Nonempty U›
   have hfin : (f.appLE U (f ⁻¹ᵁ U) le_rfl).hom.Finite := by
-    rw [Scheme.Hom.appLE_eq_app]
-    exact IsFinite.finite_app f U hU
+    rw [AlgebraicGeometry.Scheme.Hom.appLE_eq_app]
+    exact AlgebraicGeometry.IsFinite.finite_app f U hU
   have : Module.Finite Γ(X, U) Γ(Y, f ⁻¹ᵁ U) :=
     RingHom.finite_algebraMap.mp (by rw [halg]; exact hfin)
   have : FaithfulSMul X.functionField Y.functionField :=
@@ -211,7 +214,7 @@ injective by `PrimeSpectrum.injective_comap_of_forall_pow_mem_range`, whose gene
 hypothesis is `AlgebraicGeometry.pow_mem_range_appLE_of_forall_pow_mem_range`; a finite dominant
 morphism is surjective, so the fibre is nonempty. -/
 theorem exists_preimage_singleton_of_forall_pow_mem_range (f : Y ⟶ X)
-    [IsIntegral X] [IsIntegral Y] [IsNormal X] [IsFinite f] [IsDominant f] {p : ℕ}
+    [AlgebraicGeometry.IsIntegral X] [AlgebraicGeometry.IsIntegral Y] [IsNormal X] [AlgebraicGeometry.IsFinite f] [AlgebraicGeometry.IsDominant f] {p : ℕ}
     (hp : p.Prime) (hchar : (p : ↑Y.functionField) = 0)
     (hpow : ∀ l : ↑Y.functionField, l ^ p ∈ (functionFieldMap f).range) (x : X) :
     ∃ y : Y, f ⁻¹' {x} = {y} := by
@@ -220,7 +223,7 @@ theorem exists_preimage_singleton_of_forall_pow_mem_range (f : Y ⟶ X)
   have hzx : f.base z = x := hz
   obtain ⟨U, hU, hxU, -⟩ :=
     Opens.isBasis_iff_nbhd.mp X.isBasis_affineOpens (Opens.mem_top x)
-  have hV : IsAffineOpen (f ⁻¹ᵁ U) := hU.preimage f
+  have hV : AlgebraicGeometry.IsAffineOpen (f ⁻¹ᵁ U) := hU.preimage f
   have hmem : ∀ w, f.base w = x → w ∈ f ⁻¹ᵁ U := fun w hw => show f.base w ∈ U from hw ▸ hxU
   have hyV := hmem y hy
   have hzV := hmem z hzx
@@ -229,11 +232,11 @@ theorem exists_preimage_singleton_of_forall_pow_mem_range (f : Y ⟶ X)
   let : Algebra Γ(X, U) Γ(Y, f ⁻¹ᵁ U) := (f.appLE U (f ⁻¹ᵁ U) le_rfl).hom.toAlgebra
   have halg : algebraMap Γ(X, U) Γ(Y, f ⁻¹ᵁ U) = (f.appLE U (f ⁻¹ᵁ U) le_rfl).hom := rfl
   have : IsFractionRing Γ(Y, f ⁻¹ᵁ U) Y.functionField :=
-    functionField_isFractionRing_of_isAffineOpen Y (f ⁻¹ᵁ U) hV
+    AlgebraicGeometry.functionField_isFractionRing_of_isAffineOpen Y (f ⁻¹ᵁ U) hV
   have hcharB : ((p : ℕ) : Γ(Y, f ⁻¹ᵁ U)) = 0 :=
     IsFractionRing.injective Γ(Y, f ⁻¹ᵁ U) Y.functionField
       (by rw [map_natCast, map_zero]; exact hchar)
-  have htfae := ((tfae_isDominant_of_isIntegral f).out 1 4).mp ‹IsDominant f›
+  have htfae := ((tfae_isDominant_of_isIntegral f).out 1 4).mp ‹AlgebraicGeometry.IsDominant f›
   have hinjAB : Function.Injective (algebraMap Γ(X, U) Γ(Y, f ⁻¹ᵁ U)) :=
     htfae ⟨f ⁻¹ᵁ U, hV⟩ ⟨U, hU⟩ inferInstance inferInstance le_rfl
   have hker : RingHom.ker (algebraMap Γ(X, U) Γ(Y, f ⁻¹ᵁ U)) ≤ nilradical Γ(X, U) := by
@@ -244,7 +247,7 @@ theorem exists_preimage_singleton_of_forall_pow_mem_range (f : Y ⟶ X)
   have hcomap : ∀ (w : Y) (hw : w ∈ f ⁻¹ᵁ U),
       PrimeSpectrum.comap (f.appLE U (f ⁻¹ᵁ U) le_rfl).hom (hV.primeIdealOf ⟨w, hw⟩) =
         hU.primeIdealOf ⟨f.base w, hw⟩ := fun w hw =>
-    IsAffineOpen.comap_primeIdealOf_appLE U hU (f ⁻¹ᵁ U) hV le_rfl hw
+    AlgebraicGeometry.IsAffineOpen.comap_primeIdealOf_appLE U hU (f ⁻¹ᵁ U) hV le_rfl hw
   have hpt : hV.primeIdealOf ⟨z, hzV⟩ = hV.primeIdealOf ⟨y, hyV⟩ := by
     refine hspec ?_
     show PrimeSpectrum.comap (algebraMap Γ(X, U) Γ(Y, f ⁻¹ᵁ U)) _ =
@@ -259,7 +262,7 @@ the extension of function fields as `L ≅ K[T]⧸(Tᵖ - a)` in characteristic 
 `pow_mem_range_of_algEquiv_adjoinRoot` puts every `p`-th power of `L` in `K`; that is the
 hypothesis of `AlgebraicGeometry.exists_preimage_singleton_of_forall_pow_mem_range`. -/
 theorem exists_preimage_singleton_of_algEquiv_adjoinRoot (f : Y ⟶ X)
-    [IsIntegral X] [IsIntegral Y] [IsNormal X] [IsFinite f] [IsDominant f] {p : ℕ}
+    [AlgebraicGeometry.IsIntegral X] [AlgebraicGeometry.IsIntegral Y] [IsNormal X] [AlgebraicGeometry.IsFinite f] [AlgebraicGeometry.IsDominant f] {p : ℕ}
     (hp : p.Prime) (hchar : (p : ↑X.functionField) = 0) :
     letI : Algebra ↑X.functionField ↑Y.functionField := (functionFieldMap f).toAlgebra
     ∀ (a : ↑X.functionField)
@@ -278,7 +281,7 @@ theorem exists_preimage_singleton_of_algEquiv_adjoinRoot (f : Y ⟶ X)
 `AlgebraicGeometry.pushforwardStalkEquivOfPreimageSingleton` consumes: the fibre of `f` through
 a point `y` of `Y` is `{y}`. -/
 theorem preimage_singleton_eq_of_algEquiv_adjoinRoot (f : Y ⟶ X)
-    [IsIntegral X] [IsIntegral Y] [IsNormal X] [IsFinite f] [IsDominant f] {p : ℕ}
+    [AlgebraicGeometry.IsIntegral X] [AlgebraicGeometry.IsIntegral Y] [IsNormal X] [AlgebraicGeometry.IsFinite f] [AlgebraicGeometry.IsDominant f] {p : ℕ}
     (hp : p.Prime) (hchar : (p : ↑X.functionField) = 0) :
     letI : Algebra ↑X.functionField ↑Y.functionField := (functionFieldMap f).toAlgebra
     ∀ (a : ↑X.functionField)
@@ -297,3 +300,4 @@ theorem preimage_singleton_eq_of_algEquiv_adjoinRoot (f : Y ⟶ X)
 end AlgebraicGeometry
 
 end
+end Stacks

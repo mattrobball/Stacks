@@ -76,17 +76,19 @@ declaration here consumes it.  Both are passed explicitly, as in
 * [Stacks Project, Tag 03IQ](https://stacks.math.columbia.edu/tag/03IQ)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] pointTopology
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- The subspace `T = W \ U` of an algebraic space `W` cut out by an open subspace `U`: the
 reduced closed subspace of `W` on the complement of the point set of `U`.  The complement is
@@ -111,7 +113,7 @@ theorem hasEtaleLocalProperty_isReduced_openComplementReducedSubspace
     {W : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (hW : IsAlgebraicSpace B S hS W)
     (U : Subfunctor W) (hU : IsOpenSubspace B S hS U) :
     HasEtaleLocalProperty B S hS (openComplementReducedSubspace B S hS hW U hU).toFunctor
-      (fun Y : Scheme.{u} => IsReduced Y) :=
+      (fun Y : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsReduced Y) :=
   hasEtaleLocalProperty_isReduced_reducedClosedSubspace B S hS W hW _ _
 
 /-- **Stacks 08GM.** The pair `(U ⊂ W, f : V ⟶ W)` is an *elementary distinguished square*
@@ -134,3 +136,4 @@ structure IsElementaryDistinguishedSquare'
 end AlgebraicGeometry.Space
 
 end
+end Stacks

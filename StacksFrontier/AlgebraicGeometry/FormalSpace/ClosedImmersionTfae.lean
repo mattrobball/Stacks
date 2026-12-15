@@ -106,15 +106,17 @@ That one morphism therefore generates a covering sieve, over which the section l
 * [Stacks Project, Tag 0GHY](https://stacks.math.columbia.edu/tag/0GHY)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 namespace AlgebraicGeometry.FormalSpace
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-! ### Affine coverings of an object of the site -/
 
@@ -125,8 +127,8 @@ private theorem ofArrows_mem_topology_of_flat_lfp
     {U : BigFppfOver B S hS} {I : Type u} (V : I → BigFppfOver B S hS) (v : ∀ i, V i ⟶ U)
     (hcov : ∀ x : (BigFppfOver.toScheme B S hS).obj U,
       ∃ i, x ∈ Set.range ((BigFppfOver.toScheme B S hS).map (v i)).base)
-    (hflat : ∀ i, Flat ((BigFppfOver.toScheme B S hS).map (v i)))
-    (hlfp : ∀ i, LocallyOfFinitePresentation ((BigFppfOver.toScheme B S hS).map (v i))) :
+    (hflat : ∀ i, AlgebraicGeometry.Flat ((BigFppfOver.toScheme B S hS).map (v i)))
+    (hlfp : ∀ i, AlgebraicGeometry.LocallyOfFinitePresentation ((BigFppfOver.toScheme B S hS).map (v i))) :
     Sieve.ofArrows V v ∈ BigFppfOver.topology B S hS U := by
   rw [GrothendieckTopology.mem_over_iff, Sieve.overEquiv_ofArrows]
   let E : PreZeroHypercover.{u + 1} U.left :=
@@ -138,7 +140,7 @@ private theorem ofArrows_mem_topology_of_flat_lfp
   rw [Sieve.ofArrows, ← heq]
   apply B.generate_mem_topology_of_isFppfCovering E
   rw [IsFppfCovering, Precoverage.mem_comap_iff, heq, Presieve.map_ofArrows,
-    Scheme.fppfPrecoverage, Scheme.ofArrows_mem_precoverage_iff]
+    AlgebraicGeometry.Scheme.fppfPrecoverage, AlgebraicGeometry.Scheme.ofArrows_mem_precoverage_iff]
   exact ⟨fun t => hcov t, fun i => ⟨hflat i, hlfp i⟩⟩
 
 /-- A jointly surjective family of flat morphisms locally of finite presentation of the big
@@ -152,7 +154,7 @@ of the trivial covering sieve with affine source, flat and locally of finite pre
 `AlgebraicGeometry.BigFppfOver.exists_affine_mem_of_mem_topology`. -/
 private theorem exists_affine_covering (U : BigFppfOver B S hS) :
     ∃ (I : Type u) (V : I → BigFppfOver B S hS) (v : ∀ i, V i ⟶ U),
-      (∀ i, IsAffine ((BigFppfOver.toScheme B S hS).obj (V i))) ∧
+      (∀ i, AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj (V i))) ∧
         Sieve.ofArrows V v ∈ BigFppfOver.topology B S hS U := by
   classical
   choose V v hVaff hVmem hflat hlfp hrange using fun x =>
@@ -168,11 +170,11 @@ private theorem isLocallySurjective_sigmaDesc_yonedaSheaf
     {U : BigFppfOver B S hS} {I : Type u} (V : I → BigFppfOver B S hS) (v : ∀ i, V i ⟶ U)
     (hT : Sieve.ofArrows V v ∈ BigFppfOver.topology B S hS U) :
     letI : HasColimitsOfSize.{u + 1, u + 1} (FppfSheaf B S hS) := Sheaf.instHasColimitsOfSize
-    Sheaf.IsLocallySurjective (Sigma.desc (fun i : ULift.{u + 1} I =>
+    Sheaf.IsLocallySurjective (Limits.Sigma.desc (fun i : ULift.{u + 1} I =>
       (⟨(uliftYoneda.{u + 1}).map (v i.down)⟩ :
         yonedaSheaf B S hS (V i.down) ⟶ yonedaSheaf B S hS U))) := by
   let : HasColimitsOfSize.{u + 1, u + 1} (FppfSheaf B S hS) := Sheaf.instHasColimitsOfSize
-  rw [Sheaf.isLocallySurjective_sigmaDesc_iff]
+  rw [CategoryTheory.Sheaf.isLocallySurjective_sigmaDesc_iff]
   intro W s
   refine ⟨Sieve.pullback s.down (Sieve.ofArrows V v),
     (BigFppfOver.topology B S hS).pullback_stable _ hT, ?_⟩
@@ -189,7 +191,7 @@ The affine objects of the site covering the point generate a covering sieve, hen
 of sheaves onto the point; over each member the base change of `X ×_Y T ⟶ T` is the base change
 of `f` along the composite affine point, and the descent step assembles them. -/
 theorem isClosedImmersion_pullback_snd_of_forall_affine {X Y : FppfSheaf B S hS} (f : X ⟶ Y)
-    (h : ∀ (T : BigFppfOver B S hS), IsAffine ((BigFppfOver.toScheme B S hS).obj T) →
+    (h : ∀ (T : BigFppfOver B S hS), AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj T) →
       ∀ (g : yonedaSheaf B S hS T ⟶ Y), IsClosedImmersion B S hS (pullback.snd f g))
     (T : BigFppfOver B S hS) (g : yonedaSheaf B S hS T ⟶ Y) :
     IsClosedImmersion B S hS (pullback.snd f g) := by
@@ -220,7 +222,7 @@ hypothesis that `X` and `Y` are formal algebraic spaces is needed. -/
 @[stacks 0GHY "conditions (1) and (3)"]
 theorem isClosedImmersion_iff_forall_affine {X Y : FppfSheaf B S hS} (f : X ⟶ Y) :
     IsClosedImmersion B S hS f ↔
-      ∀ (T : BigFppfOver B S hS), IsAffine ((BigFppfOver.toScheme B S hS).obj T) →
+      ∀ (T : BigFppfOver B S hS), AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj T) →
         ∀ (g : yonedaSheaf B S hS T ⟶ Y),
           IsClosedImmersion B S hS (pullback.snd f g) :=
   ⟨fun hf T _ g => isClosedImmersion_pullback_snd B S hS f hf T g,
@@ -258,10 +260,10 @@ underlying morphism of schemes is étale: the base change along the identity of 
 the chart itself. -/
 private theorem etale_of_relative_uliftYoneda_map {U V : BigFppfOver B S hS} (γ : U ⟶ V)
     (h : (MorphismProperty.inverseImage
-      (@AlgebraicGeometry.Etale.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).relative (uliftYoneda.{u + 1})
       ((uliftYoneda.{u + 1}).map γ)) :
-    Etale ((BigFppfOver.toScheme B S hS).map γ) :=
+    AlgebraicGeometry.Etale ((BigFppfOver.toScheme B S hS).map γ) :=
   h.property (𝟙 ((uliftYoneda.{u + 1}).obj V)) (𝟙 ((uliftYoneda.{u + 1}).obj U)) γ
     (IsPullback.of_horiz_isIso ⟨by simp⟩)
 
@@ -277,13 +279,13 @@ property which is étale local on the source and target and holds for identities
 of a chart square of such an isomorphism are étale charts of a representable presheaf, hence
 étale morphisms of the site, and the square identifies the chart morphism as a morphism
 between them; étale-local cancellation across that square gives the property. -/
-private theorem holdsOnEveryEtaleChartULift_of_isIso {P : MorphismProperty Scheme.{u}}
-    (hP : IsEtaleLocalOnSourceAndTarget P) (hid : ∀ X : Scheme.{u}, P (𝟙 X))
+private theorem holdsOnEveryEtaleChartULift_of_isIso {P : MorphismProperty AlgebraicGeometry.Scheme.{u}}
+    (hP : IsEtaleLocalOnSourceAndTarget P) (hid : ∀ X : AlgebraicGeometry.Scheme.{u}, P (𝟙 X))
     {F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type (u + 1)} {U₀ : BigFppfOver B S hS}
     (e : F ⟶ (uliftYoneda.{u + 1}).obj U₀) [IsIso e] :
     Space.HoldsOnEveryEtaleChartULift.{u + 1} B S hS P e := by
   have _ : ((MorphismProperty.inverseImage
-      (@AlgebraicGeometry.Etale.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).relative (uliftYoneda.{u + 1})).RespectsIso :=
     (MorphismProperty.relative_isStableUnderBaseChange _
       (F := uliftYoneda.{u + 1})).respectsIso
@@ -293,10 +295,10 @@ private theorem holdsOnEveryEtaleChartULift_of_isIso {P : MorphismProperty Schem
   have hfac : h ≫ β = α :=
     (ULiftYoneda.fullyFaithful (BigFppfOver B S hS)).map_injective
       (by rw [Functor.map_comp, hβ, hα, hsq])
-  have hEα : Etale ((BigFppfOver.toScheme B S hS).map α) :=
+  have hEα : AlgebraicGeometry.Etale ((BigFppfOver.toScheme B S hS).map α) :=
     etale_of_relative_uliftYoneda_map B S hS α
       (by rw [hα]; exact MorphismProperty.RespectsIso.postcomp _ e a ha)
-  have hEβ : Etale ((BigFppfOver.toScheme B S hS).map β) :=
+  have hEβ : AlgebraicGeometry.Etale ((BigFppfOver.toScheme B S hS).map β) :=
     etale_of_relative_uliftYoneda_map B S hS β (by rwa [hβ])
   refine hP.of_commSq_etale ((BigFppfOver.toScheme B S hS).map α)
     ((BigFppfOver.toScheme B S hS).map β) (𝟙 _) _ hEα hEβ (hid _) ?_
@@ -316,10 +318,10 @@ abbrev HasFlatClosedImmersionCover {X Y : FppfSheaf B S hS} (f : X ⟶ Y) : Prop
     IsSurjective B S hS g ∧
     Space.HasPropertyULift.{u + 1} B S hS
       (fun _ _ a ↦ Space.HoldsOnEveryEtaleChartULift.{u + 1} B S hS
-        (@AlgebraicGeometry.Flat.{u} : MorphismProperty Scheme.{u}) a.hom) g.hom hrep ∧
+        (@AlgebraicGeometry.Flat.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}) a.hom) g.hom hrep ∧
     Space.HasPropertyULift.{u + 1} B S hS
       (fun _ _ a ↦ Space.HoldsOnEveryEtaleChartULift.{u + 1} B S hS
-        (@AlgebraicGeometry.LocallyOfFinitePresentation.{u} : MorphismProperty Scheme.{u})
+        (@AlgebraicGeometry.LocallyOfFinitePresentation.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
           a.hom) g.hom hrep ∧
     IsClosedImmersion B S hS (pullback.snd f g)
 
@@ -332,7 +334,7 @@ private theorem schemePointULift_eq_of_dominates {U : BigFppfOver B S hS}
   obtain ⟨f, hf⟩ := h
   have hsub : Subsingleton ((BigFppfOver.toScheme B S hS).obj
       (q.siteObject B S hS ((uliftYoneda.{u + 1}).obj U))) :=
-    inferInstanceAs (Subsingleton (Spec (CommRingCat.of q.carrier)))
+    inferInstanceAs (Subsingleton (AlgebraicGeometry.Spec (CommRingCat.of q.carrier)))
   have hval : p.value.down = f ≫ q.value.down := congrArg ULift.down hf.symm
   change (BigFppfOver.toScheme B S hS).map p.value.down (IsLocalRing.closedPoint p.carrier) =
     (BigFppfOver.toScheme B S hS).map q.value.down (IsLocalRing.closedPoint q.carrier)
@@ -361,14 +363,14 @@ alias schemePointULift_eq_of_class_eq' := schemePointULift_eq_of_class_eq
 
 private theorem relative_etale_id (U : BigFppfOver B S hS) :
     (MorphismProperty.inverseImage
-      (@AlgebraicGeometry.Etale.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).relative (uliftYoneda.{u + 1})
       (𝟙 ((uliftYoneda.{u + 1}).obj U)) := by
   refine ⟨Functor.relativelyRepresentable.of_isIso (uliftYoneda.{u + 1}) _, ?_⟩
   intro A C g fst snd hpb
   have : IsIso ((uliftYoneda.{u + 1}).map snd) := hpb.isIso_snd_of_isIso
   have : IsIso snd := (ULiftYoneda.fullyFaithful _).isIso_of_isIso_map snd
-  change Etale ((BigFppfOver.toScheme B S hS).map snd)
+  change AlgebraicGeometry.Etale ((BigFppfOver.toScheme B S hS).map snd)
   infer_instance
 
 /-- Every point of the scheme underlying an object `U` of the site is the scheme point of a
@@ -405,7 +407,7 @@ private theorem mem_range_of_isSurjectiveULift {U W : BigFppfOver B S hS}
     {P : (BigFppfOver B S hS)ᵒᵖ ⥤ Type (u + 1)} {π : P ⟶ (uliftYoneda.{u + 1}).obj U}
     (hπ : Space.IsSurjectiveULift.{u + 1} B S hS π) {a : (uliftYoneda.{u + 1}).obj W ⟶ P}
     (hsa : (MorphismProperty.inverseImage
-      (@AlgebraicGeometry.Surjective.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.Surjective.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).relative (uliftYoneda.{u + 1}) a)
     {k : W ⟶ U} (hk : (uliftYoneda.{u + 1}).map k = a ≫ π)
     (x : (BigFppfOver.toScheme B S hS).obj U) :
@@ -424,7 +426,7 @@ private theorem mem_range_of_isSurjectiveULift {U W : BigFppfOver B S hS}
     (schemePointULift_eq_of_class_eq B S hS hwc).trans hpx
   set n : hsa.rep.pullback ζ ⟶ R := hsa.rep.snd ζ
   set b : hsa.rep.pullback ζ ⟶ W := hsa.rep.fst' ζ with hb
-  have hnsurj : Surjective ((BigFppfOver.toScheme B S hS).map n) := hsa.property_snd ζ
+  have hnsurj : AlgebraicGeometry.Surjective ((BigFppfOver.toScheme B S hS).map n) := hsa.property_snd ζ
   have hwsq : (uliftYoneda.{u + 1}).map b ≫ a = (uliftYoneda.{u + 1}).map n ≫ ζ := by
     rw [hb, hsa.rep.map_fst' ζ]
     exact hsa.rep.w ζ
@@ -434,7 +436,7 @@ private theorem mem_range_of_isSurjectiveULift {U W : BigFppfOver B S hS}
   obtain ⟨t, ht⟩ := hnsurj.surj (IsLocalRing.closedPoint w.carrier)
   refine ⟨(BigFppfOver.toScheme B S hS).map b t, ?_⟩
   show (BigFppfOver.toScheme B S hS).map k ((BigFppfOver.toScheme B S hS).map b t) = x
-  rw [← Scheme.Hom.comp_apply, ← Functor.map_comp, hbk, Functor.map_comp]
+  rw [← AlgebraicGeometry.Scheme.Hom.comp_apply, ← Functor.map_comp, hbk, Functor.map_comp]
   change (BigFppfOver.toScheme B S hS).map c ((BigFppfOver.toScheme B S hS).map n t) = x
   rw [ht]
   exact hcx
@@ -447,10 +449,10 @@ theorem isLocallySurjective_of_isSurjective_of_flat
     (hsurj : IsSurjective B S hS g)
     (hflat : Space.HasPropertyULift.{u + 1} B S hS
       (fun _ _ a ↦ Space.HoldsOnEveryEtaleChartULift.{u + 1} B S hS
-        (@AlgebraicGeometry.Flat.{u} : MorphismProperty Scheme.{u}) a.hom) g.hom hrep)
+        (@AlgebraicGeometry.Flat.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}) a.hom) g.hom hrep)
     (hlfp : Space.HasPropertyULift.{u + 1} B S hS
       (fun _ _ a ↦ Space.HoldsOnEveryEtaleChartULift.{u + 1} B S hS
-        (@AlgebraicGeometry.LocallyOfFinitePresentation.{u} : MorphismProperty Scheme.{u})
+        (@AlgebraicGeometry.LocallyOfFinitePresentation.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
           a.hom) g.hom hrep) :
     Sheaf.IsLocallySurjective g := by
   classical
@@ -462,13 +464,13 @@ theorem isLocallySurjective_of_isSurjective_of_flat
     rw [hξ]
     exact uliftYonedaEquiv.{u + 1}.apply_symm_apply y
   obtain ⟨W, a, hsa, hea⟩ := (hrep U ξ).exists_atlas
-  set π : pullback ξ g.hom ⟶ (uliftYoneda.{u + 1}).obj U := pullback.fst ξ g.hom with hπ
+  set π : Limits.pullback ξ g.hom ⟶ (uliftYoneda.{u + 1}).obj U := pullback.fst ξ g.hom with hπ
   obtain ⟨k, hk⟩ := exists_map_uliftYoneda_eq B S hS (a ≫ π)
   have hsq : (uliftYoneda.{u + 1}).map k ≫ 𝟙 ((uliftYoneda.{u + 1}).obj U) = a ≫ π := by
     rw [Category.comp_id, hk]
-  have hFlat : Flat ((BigFppfOver.toScheme B S hS).map k) :=
+  have hFlat : AlgebraicGeometry.Flat ((BigFppfOver.toScheme B S hS).map k) :=
     hflat U ξ W U a (𝟙 ((uliftYoneda.{u + 1}).obj U)) k hea (relative_etale_id B S hS U) hsq
-  have hLfp : LocallyOfFinitePresentation ((BigFppfOver.toScheme B S hS).map k) :=
+  have hLfp : AlgebraicGeometry.LocallyOfFinitePresentation ((BigFppfOver.toScheme B S hS).map k) :=
     hlfp U ξ W U a (𝟙 ((uliftYoneda.{u + 1}).obj U)) k hea (relative_etale_id B S hS U) hsq
   have hcov : Sieve.ofArrows (fun _ : PUnit.{u + 1} => W) (fun _ => k) ∈
       BigFppfOver.topology B S hS U :=
@@ -540,7 +542,7 @@ theorem isClosedImmersion_of_hasFlatClosedImmersionCover {X Y : FppfSheaf B S hS
     isLocallySurjective_of_isSurjective_of_flat B S hS hrep hsurj hflat hlfp
   refine isClosedImmersion_of_locallySurjectiveFamily B S hS PUnit.{u + 2}
     (fun _ ↦ Z) (fun _ ↦ c) ?_ (fun _ ↦ hci)
-  rw [Sheaf.isLocallySurjective_sigmaDesc_iff]
+  rw [CategoryTheory.Sheaf.isLocallySurjective_sigmaDesc_iff]
   intro V s
   refine ⟨Presheaf.imageSieve c.hom s,
     Presheaf.imageSieve_mem (BigFppfOver.topology B S hS) c.hom s, ?_⟩
@@ -561,3 +563,4 @@ theorem isClosedImmersion_iff_hasFlatClosedImmersionCover {X Y : FppfSheaf B S h
 end AlgebraicGeometry.FormalSpace
 
 end
+end Stacks

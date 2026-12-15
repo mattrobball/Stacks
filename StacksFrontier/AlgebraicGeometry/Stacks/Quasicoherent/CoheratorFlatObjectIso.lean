@@ -31,17 +31,19 @@ corrected flat base change property of **Stacks 0762**.
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u w
 
 namespace AlgebraicGeometry.Stack.AlgebraicStacks
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] FlatFppf.hasSheafify_fppf_addCommGrpCat
   FlatFppf.wEqualsLocallyBijective_fppf_addCommGrpCat
 
 variable (B : BigFppfSite.{u}) (E : BigEtaleSite.{u}) (h : E.cutoff = B.cutoff)
-  (S : Scheme.{u}) (hS : B.Contains S) (𝒳 : AlgebraicStacks.{u, w} B S hS)
+  (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S) (𝒳 : AlgebraicStacks.{u, w} B S hS)
 
 /-- **Stacks 0GQK.** Let `x` be an object of an algebraic stack `𝒳` lying over a scheme `U` such
 that `x : U → 𝒳` is flat, and let `𝓕` be in `LQCoh^fbc(𝒪_𝒳)`.  Then `Q(𝓕)|_{U_ét} = 𝓕|_{U_ét}`:
@@ -60,3 +62,4 @@ theorem isIso_restrict_coheratorAdjunction_counit (F : Stack.fppfModules B S hS 
     (isParasitic_kernel_and_cokernel_coheratorAdjunction_counit B S hS 𝒳 E h F hF).2 x hx
 
 end AlgebraicGeometry.Stack.AlgebraicStacks
+end Stacks

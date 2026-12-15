@@ -15,6 +15,7 @@ A module which is finite locally free of some rank `r`, in the sense of
   projective.
 -/
 
+namespace Stacks
 @[expose] public section
 
 universe u
@@ -39,3 +40,4 @@ public theorem Module.IsFiniteLocallyFreeOfRank.finite_and_projective {R : Type 
   (Module.isFiniteLocallyFree_iff_finite_projective R M).mp h.isFiniteLocallyFree
 
 end
+end Stacks

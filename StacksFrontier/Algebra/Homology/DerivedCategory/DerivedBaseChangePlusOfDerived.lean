@@ -84,7 +84,7 @@ theorem isIso_derived_app_iff_isIso_derivedBaseChangePlus_app (K : DerivedCatego
     rw [e]
     exact CategoryTheory.Functor.map_id _ _
   have hcomp : DerivedCategory.Plus.Qh.map
-        ((Functor.mapHomotopyCategoryPlusNatTrans τ).app Kh) ≫
+        ((CategoryTheory.Functor.mapHomotopyCategoryPlusNatTrans τ).app Kh) ≫
       DerivedCategory.Plus.Qh.map ((Functor.mapHomotopyCategoryPlusCompIso
         (Iso.refl (G' ⋙ F'))).inv.app Kh) ≫
       F'.rightDerivedFunctorPlusUnith.app (G'.mapHomotopyCategoryPlus.obj Kh) =
@@ -96,7 +96,7 @@ theorem isIso_derived_app_iff_isIso_derivedBaseChangePlus_app (K : DerivedCatego
       (DerivedCategory.Plus.Qh.obj Kh)) ↔
       IsIso (DerivedCategory.Plus.Qh.map ((mapPlus τ).app Kh) ≫
         F'.rightDerivedFunctorPlusUnith.app (G'.mapHomotopyCategoryPlus.obj Kh)) := by
-    rw [← isIso_comp_left_iff (G.mapDerivedCategoryPlus.map (F.rightDerivedFunctorPlusUnith.app Kh))
+    rw [← isIso_comp_left_iff ((CategoryTheory.Functor.mapDerivedCategoryPlus G).map (F.rightDerivedFunctorPlusUnith.app Kh))
       ((Stacks.Cohomology.DerivedBaseChangePlus.derivedBaseChangePlus F F' G G' τ).app
         (DerivedCategory.Plus.Qh.obj Kh)), hfac, isIso_comp_left_iff, isIso_comp_left_iff,
       ← hcomp, ← Category.assoc, ← Category.assoc, isIso_comp_right_iff, Category.assoc]

@@ -47,21 +47,23 @@ Mathlib's `CategoryTheory.constantSheaf`.
 * [Stacks Project, Tag 03AH](https://stacks.math.columbia.edu/tag/03AH)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
 namespace CategoryTheory
+open scoped _root_.CategoryTheory
 
 universe w v u
 
-variable {C : Type u} [Category.{v} C] (J : GrothendieckTopology C) (G : Type w) [Group G]
-  [HasWeakSheafify J GrpCat.{w}]
+variable {C : Type u} [CategoryTheory.Category.{v} C] (J : CategoryTheory.GrothendieckTopology C) (G : Type w) [Group G]
+  [CategoryTheory.HasWeakSheafify J GrpCat.{w}]
 
 /-- The constant sheaf of groups with value `G`: the sheafification of the constant presheaf
 `G` in `GrpCat`, regarded as a sheaf of groups through the forgetful functor. -/
 def constantSheafOfGroups : SheafOfGroups.{w} (C := C) J where
-  presheaf := ((constantSheaf J GrpCat.{w}).obj (GrpCat.of G)).obj ⋙ forget GrpCat.{w}
-  isSheaf := ((sheafCompose J (forget GrpCat.{w})).obj
-    ((constantSheaf J GrpCat.{w}).obj (GrpCat.of G))).property
+  presheaf := ((CategoryTheory.constantSheaf J GrpCat.{w}).obj (GrpCat.of G)).obj ⋙ CategoryTheory.forget GrpCat.{w}
+  isSheaf := ((CategoryTheory.sheafCompose J (CategoryTheory.forget GrpCat.{w})).obj
+    ((CategoryTheory.constantSheaf J GrpCat.{w}).obj (GrpCat.of G))).property
   group := fun _ => by dsimp; infer_instance
   map_mul := fun _ _ _ => by simp
 
@@ -69,18 +71,19 @@ def constantSheafOfGroups : SheafOfGroups.{w} (C := C) J where
 groups with value `G` over an object, given by the unit of sheafification. -/
 def constantSheafOfGroupsUnit (V : Cᵒᵖ) :
     G →* (constantSheafOfGroups J G).presheaf.obj V :=
-  ((toSheafify J ((Functor.const Cᵒᵖ).obj (GrpCat.of G))).app V).hom
+  ((CategoryTheory.toSheafify J ((CategoryTheory.Functor.const Cᵒᵖ).obj (GrpCat.of G))).app V).hom
 
 /-- The constant sheaf of groups with value `G` on the localized site `C/U`, namely the
 restriction of `CategoryTheory.constantSheafOfGroups` along `CategoryTheory.Over.forget`. -/
 def constantSheafOfGroupsOver (U : C) :
-    SheafOfGroups.{w} (C := Over U) (J.over U) where
-  presheaf := (Over.forget U).op ⋙ (constantSheafOfGroups J G).presheaf
+    SheafOfGroups.{w} (C := CategoryTheory.Over U) (J.over U) where
+  presheaf := (CategoryTheory.Over.forget U).op ⋙ (constantSheafOfGroups J G).presheaf
   isSheaf := ((J.overPullback (Type w) U).obj
     ⟨(constantSheafOfGroups J G).presheaf, (constantSheafOfGroups J G).isSheaf⟩).property
   group := fun _ => (constantSheafOfGroups J G).group _
-  map_mul := fun f a b => (constantSheafOfGroups J G).map_mul ((Over.forget U).op.map f) a b
+  map_mul := fun f a b => (constantSheafOfGroups J G).map_mul ((CategoryTheory.Over.forget U).op.map f) a b
 
 end CategoryTheory
 
 end
+end Stacks

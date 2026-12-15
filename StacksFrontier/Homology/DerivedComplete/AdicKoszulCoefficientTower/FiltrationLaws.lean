@@ -15,9 +15,10 @@ differential and with the power transitions, and the stupid truncations of the u
 complex.
 -/
 
+namespace Stacks
 noncomputable section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.MonoidalCategory
+open _root_.CategoryTheory _root_.CategoryTheory.Limits CategoryTheory.MonoidalCategory
 
 universe u v
 
@@ -503,16 +504,16 @@ private theorem stupidTruncProjection_comm (K : CochainComplex (ModuleCat.{v} A)
         change p + ((j - p).toNat : ℤ) = j
         rw [Int.toNat_of_nonneg (by omega)]
         omega
-      rw [K.stupidTrunc_d_eq _ hi hj]
+      rw [(HomologicalComplex.stupidTrunc_d_eq K _ hi hj)]
       simp [stupidTruncProjection, hpi, hpj, Category.assoc]
-    · exact (K.isZero_X_stupidTrunc_embeddingUpIntGE p i (lt_of_not_ge hpi)).eq_of_src _ _
+    · exact ((HomologicalComplex.isZero_X_stupidTrunc_embeddingUpIntGE K p i (lt_of_not_ge hpi))).eq_of_src _ _
   · rw [K.shape i j hij, (K.stupidTrunc _).shape i j hij, comp_zero, zero_comp]
 
 private theorem stupidTruncProjection_section (K : CochainComplex (ModuleCat.{v} A) ℤ)
     (p j : ℤ) : stupidTruncProjection K p j ≫ stupidTruncSection K p j = 𝟙 _ := by
   by_cases hpj : p ≤ j
   · simp [stupidTruncProjection, stupidTruncSection, hpj]
-  · exact (K.isZero_X_stupidTrunc_embeddingUpIntGE p j (lt_of_not_ge hpj)).eq_of_src _ _
+  · exact ((HomologicalComplex.isZero_X_stupidTrunc_embeddingUpIntGE K p j (lt_of_not_ge hpj))).eq_of_src _ _
 
 private theorem stupidTruncSection_projection_of_le (K : CochainComplex (ModuleCat.{v} A) ℤ)
     (p j : ℤ) (hpj : p ≤ j) :
@@ -531,7 +532,7 @@ private theorem stupidTruncInclusion_projection (K : CochainComplex (ModuleCat.{
       stupidTruncProjection K q j := by
   by_cases hpj : p ≤ j
   · rw [stupidTruncSection_projection_of_le K p j hpj, Category.comp_id]
-  · exact (K.isZero_X_stupidTrunc_embeddingUpIntGE q j (by omega)).eq_of_src _ _
+  · exact ((HomologicalComplex.isZero_X_stupidTrunc_embeddingUpIntGE K q j (by omega))).eq_of_src _ _
 
 private theorem stupidTruncInclusion_comm (K : CochainComplex (ModuleCat.{v} A) ℤ)
     (p q i j : ℤ) (hpq : p ≤ q) :
@@ -758,3 +759,4 @@ private theorem gradedComponentTerm_comm {r : ℕ} (f : Fin r → A) (p : ℤ) (
 end KoszulCoefficientTower
 
 end
+end Stacks

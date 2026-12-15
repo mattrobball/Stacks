@@ -58,6 +58,7 @@ does not split `M ⊗_k E` into copies of `M ⊗_k L` but uses flatness of `R �
 * [Stacks, Tag 0CUB](https://stacks.math.columbia.edu/tag/0CUB)
 -/
 
+namespace Stacks
 @[expose] public section
 
 open TensorProduct
@@ -530,3 +531,4 @@ theorem IsWeaklyAssociatedPrime.comap_tensorProduct_field {k K R M : Type*} [Fie
         (by rw [Ideal.comap_comap, ← IsScalarTower.algebraMap_eq, hQp]) hG hx
 
 end
+end Stacks

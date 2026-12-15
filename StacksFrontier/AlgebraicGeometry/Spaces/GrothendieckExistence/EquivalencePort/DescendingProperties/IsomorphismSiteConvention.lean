@@ -15,7 +15,9 @@ public import StacksFrontier.AlgebraicGeometry.Spaces.DescendingProperties.Isomo
 public import StacksFrontier.AlgebraicGeometry.Spaces.GrothendieckExistence.EquivalencePort.Limits.DescendingMorphismPropertiesSiteConvention
 import all StacksFrontier.AlgebraicGeometry.Spaces.GrothendieckExistence.EquivalencePort.Limits.DescendingMorphismPropertiesSiteConvention
 
+namespace Stacks
 namespace AlgebraicGeometry.Space.MorphismDescentSituation.C1573
+open scoped _root_.AlgebraicGeometry
 end AlgebraicGeometry.Space.MorphismDescentSituation.C1573
 
 /-!
@@ -29,23 +31,24 @@ form the absolute Noetherian approximation of Stacks 07SU consumes.
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 section Criterion
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
   {X Y : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
 
 end Criterion
 
 namespace MorphismDescentSystem
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
-  {hZ : B.Contains (⊤_ Scheme.{u})} {I : Type u} [Preorder I] [IsDirected I (· ≤ ·)]
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
+  {hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u})} {I : Type u} [Preorder I] [IsDirected I (· ≤ ·)]
   (D : MorphismDescentSystem B S hS hZ I)
 
 end MorphismDescentSystem
@@ -60,9 +63,9 @@ chapter's convention of Section 70.2 (tag 07SD), and is also stated under
 
 namespace MorphismDescentSituation
 
-open _root_.AlgebraicGeometry.Space.MorphismDescentSituation.C1573
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
-  {hZ : B.Contains (⊤_ Scheme.{u})} {I : Type u} [Preorder I] [IsDirected I (· ≤ ·)]
+open _root_.Stacks.AlgebraicGeometry.Space.MorphismDescentSituation.C1573
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
+  {hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u})} {I : Type u} [Preorder I] [IsDirected I (· ≤ ·)]
   (D : MorphismDescentSituation B S hS hZ I)
 
 /-- The descent of isomorphisms for a situation whose affine charts at the distinguished stage
@@ -115,11 +118,13 @@ end AlgebraicGeometry.Space
 
 
 namespace AlgebraicGeometry.Space.MorphismDescentSystem
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
-  {hZ : B.Contains (⊤_ Scheme.{u})} {I : Type u} [Preorder I] [IsDirected I (· ≤ ·)]
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
+  {hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u})} {I : Type u} [Preorder I] [IsDirected I (· ≤ ·)]
   (D : MorphismDescentSystem B S hS hZ I)
 
 end AlgebraicGeometry.Space.MorphismDescentSystem
 
 end
+end Stacks

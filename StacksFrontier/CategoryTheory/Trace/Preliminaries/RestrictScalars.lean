@@ -41,7 +41,7 @@ comparison of diagonal entries across it is what produces the factor `#G`.
 
 open scoped MonoidAlgebra
 
-open CategoryTheory.FilteredDerived
+open _root_.Stacks.CategoryTheory.FilteredDerived
 
 universe u v w
 

@@ -26,11 +26,13 @@ quotients, the lifting lemma and the local Cartier theorem.
 * `AlgebraicGeometry.isReduced_of_grpObj_of_charZero`.
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
@@ -43,8 +45,8 @@ group object structure on `f : G ⟶ Spec k` over `Spec k`, for `k` a field of c
   sga "3 VIA 6.9" "partial",
   sga "3 VIIA 8.5.1" "more general",
   sga "3 VIII 7.1" "more general"]
-theorem isReduced_of_grpObj_of_charZero (k : Type u) [Field k] [CharZero k] (G : Scheme.{u})
-    (f : G ⟶ Spec (CommRingCat.of k)) [GrpObj (Over.mk f)] : IsReduced G :=
+theorem isReduced_of_grpObj_of_charZero (k : Type u) [Field k] [CharZero k] (G : AlgebraicGeometry.Scheme.{u})
+    (f : G ⟶ AlgebraicGeometry.Spec (CommRingCat.of k)) [GrpObj (Over.mk f)] : AlgebraicGeometry.IsReduced G :=
   isReduced_of_forall_isReduced_stalk_unit_of_irreducible (Grp.mk (Over.mk f))
     fun Ω _ _ _ H h₁ h₂ hrat => by
       have := h₁
@@ -54,3 +56,4 @@ theorem isReduced_of_grpObj_of_charZero (k : Type u) [Field k] [CharZero k] (G :
 end AlgebraicGeometry
 
 end
+end Stacks

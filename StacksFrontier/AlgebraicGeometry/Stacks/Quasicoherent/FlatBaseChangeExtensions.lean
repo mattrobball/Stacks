@@ -91,13 +91,15 @@ costs several times the default heartbeat budget.
 * [Stacks Project, Tag 06WC](https://stacks.math.columbia.edu/tag/06WC)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u v w
 
 namespace CategoryTheory.ShortComplex
+open scoped _root_.CategoryTheory.ShortComplex
 
 universe uA vA uA' vA'
 
@@ -131,7 +133,7 @@ theorem isIso_app_of_shortExact (Φ Ψ : A ⥤ A') [Φ.Additive] [Ψ.Additive]
       mono_f := hmono
       epi_g := Limits.epi_of_isColimit_cofork hcok }
   have hΨ : (T.map Ψ).ShortExact := hT.map Ψ
-  exact isIso₂_of_shortExact_of_isIso₁₃' (mapNatTrans T η) hΦ hΨ h₁ h₃
+  exact CategoryTheory.ShortComplex.isIso₂_of_shortExact_of_isIso₁₃' (CategoryTheory.ShortComplex.mapNatTrans T η) hΦ hΨ h₁ h₃
 
 end CategoryTheory.ShortComplex
 
@@ -139,7 +141,7 @@ namespace AlgebraicGeometry.Stack
 
 variable (B : BigFppfSite.{u}) (E : BigEtaleSite.{u}) (h : E.cutoff = B.cutoff)
   (S : Scheme.{u}) (hS : B.Contains S)
-  {𝒳 : Type v} [Category.{w} 𝒳] (p : 𝒳 ⥤ BigFppfOver B S hS) (hp : p.IsFiberedInGroupoids)
+  {𝒳 : Type v} [Category.{w} 𝒳] (p : 𝒳 ⥤ BigFppfOver B S hS) (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p))
   (τ : GrothendieckTopology B.Schemes) (hτ : τ ≤ B.topology)
 
 /-- The functor of sites underlying the restriction of **Stacks 06W1** at an object `z` of `𝒳`:
@@ -255,7 +257,7 @@ theorem hasFlatBaseChangeProperty_X₂_of_shortExact
     (h₁ : HasFlatBaseChangeProperty B E h S hS p hp τ hτ T.X₁)
     (h₃ : HasFlatBaseChangeProperty B E h S hS p hp τ hτ T.X₃) :
     HasFlatBaseChangeProperty B E h S hS p hp τ hτ T.X₂ := fun {_ _} φ hflat =>
-  ShortComplex.isIso_app_of_shortExact
+  CategoryTheory.ShortComplex.isIso_app_of_shortExact
     (flatBaseChangeComparisonSource B E h S hS p hp τ hτ φ)
     (restrictModuleToSmallEtaleFunctor.{u, v, w, u} B E h S hS p hp τ hτ _)
     (restrictModulePullbackComparisonNatTrans B E h S hS p hp τ hτ φ) hT
@@ -264,3 +266,4 @@ theorem hasFlatBaseChangeProperty_X₂_of_shortExact
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

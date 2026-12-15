@@ -41,6 +41,7 @@ Finite presentation is Stacks 03DL (7), `SheafOfModules.IsFinitePresentationOnSi
   **Stacks 08KV (b).**
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.moduleChartSections
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify_over
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasWeakSheafify_over
@@ -48,15 +49,16 @@ attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsL
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.Opposite
 
 attribute [local instance] AlgebraicGeometry.Space.isContinuous_smallBaseChange
 
 universe u
 
 namespace AlgebraicGeometry.Space.PushoutModules
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
     {X X' Y : AlgebraicSpaces B S hS} (i : X ⟶ X') (f : X ⟶ Y) [HasPushout i f]
     {V' : AlgebraicSpaces B S hS} (g : V' ⟶ pushout i f)
     (hi : IsThickeningHom B S hS i) (hf : IsAffineHom B S hS f.hom)
@@ -74,8 +76,8 @@ theorem isFiniteType_modulePullback {Z Z' : AlgebraicSpaces B S hS} (k : Z' ⟶ 
 finite module. -/
 theorem module_finite_sections_of_isFiniteType {Z : AlgebraicSpaces B S hS}
     (M : Modules.{u, u} B S hS Z.obj
-        Z.property) (hq : M.IsQuasicoherentOnSite) (hM : M.IsFiniteType)
-    (W : SmallEtale B S hS Z.obj) (hW : IsAffine (chartScheme W)) :
+        Z.property) (hq : (SheafOfModules.IsQuasicoherentOnSite M)) (hM : M.IsFiniteType)
+    (W : SmallEtale B S hS Z.obj) (hW : AlgebraicGeometry.IsAffine (chartScheme W)) :
     Module.Finite (chartRing B S hS Z.obj Z.property W) (M.val.obj (op W)) :=
   module_finite_sections_of_isCartesianOnAffineCharts_of_isFiniteTypeOnSite M
     (isCartesianOnAffineCharts_of_isQuasicoherentOnSite B S hS Z.obj Z.property M hq)
@@ -88,8 +90,8 @@ theorem module_finite_sections_of_restrict (M : Modules.{u, u} B S hS V'.obj V'.
     (hM : FlatQuasicoherentOver g M)
     (hG : ((modulePullback B S hS (targetRestriction i f g)).obj M).IsFiniteType)
     (hF : ((modulePullback B S hS (ambientRestriction i f g)).obj M).IsFiniteType)
-    (d : ChartDiagram B S hS V'.obj (pushout i f).obj g.hom) (hU : IsAffine (chartScheme d.U))
-    (hV : IsAffine (chartScheme d.V)) :
+    (d : ChartDiagram B S hS V'.obj (pushout i f).obj g.hom) (hU : AlgebraicGeometry.IsAffine (chartScheme d.U))
+    (hV : AlgebraicGeometry.IsAffine (chartScheme d.V)) :
     Module.Finite (chartRing B S hS V'.obj V'.property d.U) (M.val.obj (op d.U)) := by
   have hWV := isAffine_smallBaseChange_obj B S hS _ (rep_targetRestriction i f g hi hf)
     (isAffineHom_targetRestriction i f g hi hf) d.U hU
@@ -114,7 +116,7 @@ theorem module_finite_sections_of_restrict (M : Modules.{u, u} B S hS V'.obj V'.
     (rep_commonToTarget i f g hf) (rep_targetRestriction i f g hi hf)
     (rep_commonToAmbient i f g hi) (rep_ambientRestriction i f g hi hf)
     (rep_commonTargetComp i f g hi hf) (rep_commonAmbientComp i f g hi hf) d.U
-    ((TripleGluing.restrictFunctor (squareOverlap (commonToTarget i f g)
+    ((CategoryTheory.TripleGluing.restrictFunctor (squareOverlap (commonToTarget i f g)
       (targetRestriction i f g) (commonToAmbient i f g) (ambientRestriction i f g)
       (commonToAmbient_comp_eq i f g))).obj M) hqG hqF hWV hWU' hWU hcube
     (module_finite_sections_of_isFiniteType _ hqG hG _ hWV)
@@ -127,14 +129,14 @@ private theorem exists_cover_of_forall_affine_chartDiagram
     (U : (smallEtaleRingedSite B S hS V'.obj V'.property).C)
     (P : (smallEtaleRingedSite B S hS V'.obj V'.property).C → Prop)
     (hP : ∀ d : ChartDiagram B S hS V'.obj (pushout i f).obj g.hom,
-      IsAffine (chartScheme d.U) → IsAffine (chartScheme d.V) → P d.U) :
+      AlgebraicGeometry.IsAffine (chartScheme d.U) → AlgebraicGeometry.IsAffine (chartScheme d.V) → P d.U) :
     ∃ (I : Type (u + 1)) (V : I → (smallEtaleRingedSite B S hS V'.obj V'.property).C) (k : ∀ i,
         V i ⟶ U),
       Sieve.ofArrows V k ∈ (smallEtaleRingedSite B S hS V'.obj V'.property).J U ∧ ∀ i, P (V i) := by
   refine ⟨Σ Z : SmallEtale B S hS V'.obj, {k : Z ⟶ U //
-      IsAffine ((SmallEtale.toOver B S hS V'.obj ⋙ BigFppfOver.toScheme B S hS).obj Z) ∧
+      AlgebraicGeometry.IsAffine ((SmallEtale.toOver B S hS V'.obj ⋙ BigFppfOver.toScheme B S hS).obj Z) ∧
       ∃ d : ChartDiagram B S hS V'.obj (pushout i f).obj g.hom, ∃ _ : d.U = Z,
-        IsAffine ((SmallEtale.toOver B S hS (pushout i f).obj ⋙
+        AlgebraicGeometry.IsAffine ((SmallEtale.toOver B S hS (pushout i f).obj ⋙
           BigFppfOver.toScheme B S hS).obj d.V) ∧ True},
     fun x => x.1, fun x => x.2.val, ?_, fun x => ?_⟩
   · refine GrothendieckTopology.superset_covering _ ?_
@@ -164,10 +166,10 @@ include hi hf in
 theorem isFiniteType_iff_restrict_of_hasPushout (M : Modules.{u, u} B S hS V'.obj V'.property)
     (hM : FlatQuasicoherentOver g M) :
     M.IsFiniteType ↔
-      ((TripleGluing.restrictFunctor (squareOverlap (commonToTarget i f g)
+      ((CategoryTheory.TripleGluing.restrictFunctor (squareOverlap (commonToTarget i f g)
         (targetRestriction i f g) (commonToAmbient i f g) (ambientRestriction i f g)
         (commonToAmbient_comp_eq i f g))).obj M).target.IsFiniteType ∧
-      ((TripleGluing.restrictFunctor (squareOverlap (commonToTarget i f g)
+      ((CategoryTheory.TripleGluing.restrictFunctor (squareOverlap (commonToTarget i f g)
         (targetRestriction i f g) (commonToAmbient i f g) (ambientRestriction i f g)
         (commonToAmbient_comp_eq i f g))).obj M).ambient.IsFiniteType :=
   ⟨fun h => ⟨isFiniteType_modulePullback _ M h, isFiniteType_modulePullback _ M h⟩,
@@ -189,13 +191,13 @@ theorem isFiniteType_iff_restrict :
       (M : (FlatQuasicoherentOver g).FullSubcategory),
       M.obj.IsFiniteType ↔
         (((FlatQuasicoherentTriple i f g).lift ((FlatQuasicoherentOver g).ι ⋙
-          (TripleGluing.restrictFunctor (squareOverlap (commonToTarget i f g)
+          (CategoryTheory.TripleGluing.restrictFunctor (squareOverlap (commonToTarget i f g)
             (targetRestriction i f g) (commonToAmbient i f g) (ambientRestriction i f g)
             (commonToAmbient_comp_eq i f g))))
           fun M => flatQuasicoherentTriple_restrict i f g M.obj
             M.property).obj M).obj.target.IsFiniteType ∧
         (((FlatQuasicoherentTriple i f g).lift ((FlatQuasicoherentOver g).ι ⋙
-          (TripleGluing.restrictFunctor (squareOverlap (commonToTarget i f g)
+          (CategoryTheory.TripleGluing.restrictFunctor (squareOverlap (commonToTarget i f g)
             (targetRestriction i f g) (commonToAmbient i f g) (ambientRestriction i f g)
             (commonToAmbient_comp_eq i f g))))
           fun M => flatQuasicoherentTriple_restrict i f g M.obj
@@ -217,8 +219,8 @@ theorem module_finitePresentation_sections_of_restrict
       ((modulePullback B S hS (targetRestriction i f g)).obj M))
     (hF : SheafOfModules.IsFinitePresentationOnSite
       ((modulePullback B S hS (ambientRestriction i f g)).obj M))
-    (d : ChartDiagram B S hS V'.obj (pushout i f).obj g.hom) (hU : IsAffine (chartScheme d.U))
-    (hV : IsAffine (chartScheme d.V)) :
+    (d : ChartDiagram B S hS V'.obj (pushout i f).obj g.hom) (hU : AlgebraicGeometry.IsAffine (chartScheme d.U))
+    (hV : AlgebraicGeometry.IsAffine (chartScheme d.V)) :
     Module.FinitePresentation (chartRing B S hS V'.obj V'.property d.U) (M.val.obj (op d.U)) := by
   have hWV := isAffine_smallBaseChange_obj B S hS _ (rep_targetRestriction i f g hi hf)
     (isAffineHom_targetRestriction i f g hi hf) d.U hU
@@ -237,12 +239,12 @@ theorem module_finitePresentation_sections_of_restrict
     (cubeAmbientDiagram i f g hi hf d) hWU' hXV).1 (hT.2.2.2 _)
   have hflat := (isFlatOverOnChartDiagram_iff_flat_sections B S hS g M hM.1 d hU hV).1 (hM.2 d)
   have hσ : (chartDiagramRestrict B S hS g d).FinitePresentation := by
-    have _ : IsAffine ((BigFppfOver.toScheme B S hS).obj
+    have _ : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj
       ((SmallEtale.toOver B S hS V'.obj).obj d.U)) := hU
-    have _ : IsAffine ((BigFppfOver.toScheme B S hS).obj
+    have _ : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj
       ((SmallEtale.toOver B S hS (pushout i f).obj).obj d.V)) := hV
     change ((BigFppfOver.toScheme B S hS).map d.g).appTop.hom.FinitePresentation
-    exact HasRingHomProperty.appTop (P := @LocallyOfFinitePresentation) _
+    exact AlgebraicGeometry.HasRingHomProperty.appTop (P := @AlgebraicGeometry.LocallyOfFinitePresentation) _
       (locallyOfFinitePresentation_chartDiagram B S hS hg d)
   have hcube := isMilnorCube_chart i f g hi hf d hU hV
   have hbij := bijective_squareUnit_app_of_isMilnorCube (commonToTarget i f g)
@@ -257,7 +259,7 @@ theorem module_finitePresentation_sections_of_restrict
     (rep_targetRestriction i f g hi hf) (rep_commonToAmbient i f g hi)
     (rep_ambientRestriction i f g hi hf) (rep_commonTargetComp i f g hi hf)
     (rep_commonAmbientComp i f g hi hf) d.U
-    ((TripleGluing.restrictFunctor (squareOverlap (commonToTarget i f g)
+    ((CategoryTheory.TripleGluing.restrictFunctor (squareOverlap (commonToTarget i f g)
       (targetRestriction i f g) (commonToAmbient i f g) (ambientRestriction i f g)
       (commonToAmbient_comp_eq i f g))).obj M) hT.1 hT.2.2.1 hWV hWU' hWU hcube
     (module_finitePresentation_sections_of_isFinitePresentationOnSite _ hT.1 hG _ hWV)
@@ -290,11 +292,11 @@ theorem isFinitePresentationOnSite_iff_restrict_of_hasPushout
     (hM : FlatQuasicoherentOver g M) :
     SheafOfModules.IsFinitePresentationOnSite M ↔
       SheafOfModules.IsFinitePresentationOnSite
-        ((TripleGluing.restrictFunctor (squareOverlap (commonToTarget i f g)
+        ((CategoryTheory.TripleGluing.restrictFunctor (squareOverlap (commonToTarget i f g)
           (targetRestriction i f g) (commonToAmbient i f g) (ambientRestriction i f g)
           (commonToAmbient_comp_eq i f g))).obj M).target ∧
       SheafOfModules.IsFinitePresentationOnSite
-        ((TripleGluing.restrictFunctor (squareOverlap (commonToTarget i f g)
+        ((CategoryTheory.TripleGluing.restrictFunctor (squareOverlap (commonToTarget i f g)
           (targetRestriction i f g) (commonToAmbient i f g) (ambientRestriction i f g)
           (commonToAmbient_comp_eq i f g))).obj M).ambient :=
   ⟨fun h => ⟨isFinitePresentationOnSite_modulePullback B S hS _ M h,
@@ -321,13 +323,13 @@ theorem isFinitePresentationOnSite_iff_restrict :
       (SheafOfModules.IsFinitePresentationOnSite M.obj ↔
         SheafOfModules.IsFinitePresentationOnSite
           (((FlatQuasicoherentTriple i f g).lift ((FlatQuasicoherentOver g).ι ⋙
-            (TripleGluing.restrictFunctor (squareOverlap (commonToTarget i f g)
+            (CategoryTheory.TripleGluing.restrictFunctor (squareOverlap (commonToTarget i f g)
               (targetRestriction i f g) (commonToAmbient i f g) (ambientRestriction i f g)
               (commonToAmbient_comp_eq i f g))))
             fun M => flatQuasicoherentTriple_restrict i f g M.obj M.property).obj M).obj.target ∧
         SheafOfModules.IsFinitePresentationOnSite
           (((FlatQuasicoherentTriple i f g).lift ((FlatQuasicoherentOver g).ι ⋙
-            (TripleGluing.restrictFunctor (squareOverlap (commonToTarget i f g)
+            (CategoryTheory.TripleGluing.restrictFunctor (squareOverlap (commonToTarget i f g)
               (targetRestriction i f g) (commonToAmbient i f g) (ambientRestriction i f g)
               (commonToAmbient_comp_eq i f g))))
             fun M => flatQuasicoherentTriple_restrict i f g M.obj
@@ -339,3 +341,4 @@ theorem isFinitePresentationOnSite_iff_restrict :
 end AlgebraicGeometry.Space.PushoutModules
 
 end
+end Stacks

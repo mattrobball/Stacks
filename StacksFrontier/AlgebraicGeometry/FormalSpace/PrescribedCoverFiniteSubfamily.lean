@@ -61,15 +61,17 @@ registration.
 * [Stacks Project, Tag 0ANG](https://stacks.math.columbia.edu/tag/0ANG)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.FormalSpace
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **A finite subfamily of a prescribed covering of an affine formal algebraic space.** Let
 `U₀` be an affine formal algebraic space over `S` and let `{Wᵢ ⟶ U₀}` be a covering as in
@@ -105,3 +107,4 @@ theorem exists_finite_subfamily_isAffineEtaleCover_of_isAffineFormalAlgebraicSpa
 end AlgebraicGeometry.FormalSpace
 
 end
+end Stacks

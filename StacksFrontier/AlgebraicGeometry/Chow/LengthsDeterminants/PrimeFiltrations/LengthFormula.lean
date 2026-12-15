@@ -49,7 +49,9 @@ nonzero fraction is expressed by `Ring.ordFrac`.
 
 noncomputable section
 
+namespace Stacks
 namespace Module.FiniteLength
+open scoped _root_.Module
 
 universe u v w
 
@@ -762,3 +764,4 @@ theorem length_coker_eq_order_determinant_scalar
             linear_combination -hsquareZ + hcoeff * B
 
 end Module.FiniteLength
+end Stacks

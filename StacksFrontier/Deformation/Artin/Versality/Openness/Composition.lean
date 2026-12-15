@@ -30,12 +30,13 @@ predeformation categories is again smooth on predeformation categories (Tag 07XU
 
 @[expose] public section
 
+namespace Stacks
 namespace Deformation.Artin
 
 /-! ### Composition of smooth morphisms on predeformation categories -/
 
 noncomputable section
-open AlgebraicGeometry CategoryTheory
+open _root_.AlgebraicGeometry _root_.CategoryTheory
 
 universe u v₁ v₂ v₃ w₁ w₂ w₃
 
@@ -166,7 +167,7 @@ private theorem mapPredeformationCategory_comp
         (mapPredeformationCategory iΛ qX qY F hF x₀ hx₀).toBasedFunctor
         (mapPredeformationCategory iΛ qY qZ G hG (F.obj x₀)
           (imageBasePoint iΛ qX qY F hF x₀ hx₀)).toBasedFunctor := by
-  apply BasedCategory.BasedFunctor.ext'
+  apply CategoryTheory.BasedCategory.BasedFunctor.ext'
   have hcompObj : (F ⋙ G).obj x₀ = G.obj (F.obj x₀) := rfl
   cases hcompObj
   let Cx := predeformationCategory iΛ qX x₀ hx₀
@@ -289,13 +290,13 @@ private theorem mapPredeformationCategory_comp
 smooth on predeformation categories. -/
 @[stacks 07XU]
 public theorem isSmoothOnPredeformationCategories_comp
-    (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+    (B : AlgebraicGeometry.BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
     {X : Type v₁} [Category.{w₁} X]
     {Y : Type v₂} [Category.{w₂} Y]
     {Z : Type v₃} [Category.{w₃} Z]
-    (pX : X ⥤ BigFppfOver B S hS)
-    (pY : Y ⥤ BigFppfOver B S hS)
-    (pZ : Z ⥤ BigFppfOver B S hS)
+    (pX : X ⥤ AlgebraicGeometry.BigFppfOver B S hS)
+    (pY : Y ⥤ AlgebraicGeometry.BigFppfOver B S hS)
+    (pZ : Z ⥤ AlgebraicGeometry.BigFppfOver B S hS)
     (F : X ⥤ Y) (G : Y ⥤ Z)
     (hF : F ⋙ pY = pX) (hG : G ⋙ pZ = pY)
     (hSmoothF : IsSmoothOnPredeformationCategories B S hS pX pY F hF)
@@ -331,3 +332,4 @@ public theorem isSmoothOnPredeformationCategories_comp
 end
 
 end Deformation.Artin
+end Stacks

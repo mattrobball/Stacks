@@ -30,7 +30,7 @@ comparison the proof of [Stacks, Tag 01O1] rests on.
 @[expose] public noncomputable section
 
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits Opposite TopologicalSpace
-open RingedSpaceModuleAdjunction
+open _root_.Stacks.RingedSpaceModuleAdjunction
 open AlgebraicGeometry.ProjectiveSpectrum.Proj
 open Stacks.RingedSpace
 open Stacks.AlgebraicGeometry.RelativeProj
@@ -65,7 +65,7 @@ variable {S : Scheme.{u}} {A : SheafGradedAlgebra.{u} S} (D : TwistData A) (d : 
 /-- The chart identification `chart^*𝒪(m) ≅ 𝒪_{Proj Γ(U, 𝒜)}(m)` in inverse-image form. -/
 def chartPieceIso (m : ℤ) :
     (Scheme.Modules.pullback ((relativeProj A).chart U hU)).obj (D.algebra.piece m) ≅
-      twistingSheaf (A.grading U) m :=
+      ProjectiveSpectrum.Proj.twistingSheaf (A.grading U) m :=
   let := D.chartData.chart_isOpenImmersion U hU
   ((Scheme.Modules.restrictFunctorIsoPullback ((relativeProj A).chart U hU)).app
       (D.algebra.piece m)).symm ≪≫ D.chartData.chartIso U hU m
@@ -217,12 +217,12 @@ theorem chartAbsIso_pullbackSection_of {Y : Scheme.{u}}
         (Scheme.Modules.pullbackSection ((relativeProj A).chart U hU)
           (D.algebra.piece ((n * d : ℕ) : ℤ)) V ⊤ h3 s)) =
       Scheme.Modules.pullbackSection (toProj (A.grading U) φ)
-        (twistingSheaf (A.grading U) ((n * d : ℕ) : ℤ)) ⊤ ⊤ h2
+        (ProjectiveSpectrum.Proj.twistingSheaf (A.grading U) ((n * d : ℕ) : ℤ)) ⊤ ⊤ h2
         (AlgebraicGeometry.ProjectiveSpectrum.Proj.degreeSection (A.grading U) (n * d) y) :=
     (Scheme.Modules.pullbackSection_naturality (toProj (A.grading U) φ)
       (chartPieceIso D U hU ((n * d : ℕ) : ℤ)).hom ⊤ ⊤ h2 _).trans
       (congrArg (Scheme.Modules.pullbackSection (toProj (A.grading U) φ)
-        (twistingSheaf (A.grading U) ((n * d : ℕ) : ℤ)) ⊤ ⊤ h2) hs)
+        (ProjectiveSpectrum.Proj.twistingSheaf (A.grading U) ((n * d : ℕ) : ℤ)) ⊤ ⊤ h2) hs)
   -- step 4: split `toProj φ = φ ≫ ι`
   have h4 : (⊤ : Y.Opens) ≤ φ ⁻¹ᵁ (⊤ : (AlgebraicGeometry.Proj.degreeOpen
       (A.grading U) d).toScheme.Opens) := fun _ _ => trivial
@@ -231,15 +231,15 @@ theorem chartAbsIso_pullbackSection_of {Y : Scheme.{u}}
         (⊤ : (AlgebraicGeometry.Proj (A.grading U)).Opens) := fun _ _ => trivial
   have k4 : (((Scheme.Modules.pullbackComp φ
         (AlgebraicGeometry.Proj.degreeOpen (A.grading U) d).ι).app
-          (twistingSheaf (A.grading U) ((n * d : ℕ) : ℤ))).symm).hom.app ⊤
+          (ProjectiveSpectrum.Proj.twistingSheaf (A.grading U) ((n * d : ℕ) : ℤ))).symm).hom.app ⊤
       (Scheme.Modules.pullbackSection (toProj (A.grading U) φ)
-        (twistingSheaf (A.grading U) ((n * d : ℕ) : ℤ)) ⊤ ⊤ h2
+        (ProjectiveSpectrum.Proj.twistingSheaf (A.grading U) ((n * d : ℕ) : ℤ)) ⊤ ⊤ h2
         (AlgebraicGeometry.ProjectiveSpectrum.Proj.degreeSection (A.grading U) (n * d) y)) =
       Scheme.Modules.pullbackSection φ
         ((Scheme.Modules.pullback (AlgebraicGeometry.Proj.degreeOpen (A.grading U) d).ι).obj
-          (twistingSheaf (A.grading U) ((n * d : ℕ) : ℤ))) ⊤ ⊤ h4
+          (ProjectiveSpectrum.Proj.twistingSheaf (A.grading U) ((n * d : ℕ) : ℤ))) ⊤ ⊤ h4
         (Scheme.Modules.pullbackSection (AlgebraicGeometry.Proj.degreeOpen (A.grading U) d).ι
-          (twistingSheaf (A.grading U) ((n * d : ℕ) : ℤ)) ⊤ ⊤ h5
+          (ProjectiveSpectrum.Proj.twistingSheaf (A.grading U) ((n * d : ℕ) : ℤ)) ⊤ ⊤ h5
           (AlgebraicGeometry.ProjectiveSpectrum.Proj.degreeSection (A.grading U) (n * d) y)) := by
     exact pullbackComp_symm_hom_pullbackSection _ _ _ _ _ _ h5 h4 h2 _
   -- step 5: the comparison of the twists with the tensor powers
@@ -247,9 +247,9 @@ theorem chartAbsIso_pullbackSection_of {Y : Scheme.{u}}
         (ProjTwistTensorPowDegreeOpen.thetaNat (A.grading U) d n).symm).hom.app ⊤
       (Scheme.Modules.pullbackSection φ
         ((Scheme.Modules.pullback (AlgebraicGeometry.Proj.degreeOpen (A.grading U) d).ι).obj
-          (twistingSheaf (A.grading U) ((n * d : ℕ) : ℤ))) ⊤ ⊤ h4
+          (ProjectiveSpectrum.Proj.twistingSheaf (A.grading U) ((n * d : ℕ) : ℤ))) ⊤ ⊤ h4
         (Scheme.Modules.pullbackSection (AlgebraicGeometry.Proj.degreeOpen (A.grading U) d).ι
-          (twistingSheaf (A.grading U) ((n * d : ℕ) : ℤ)) ⊤ ⊤ h5
+          (ProjectiveSpectrum.Proj.twistingSheaf (A.grading U) ((n * d : ℕ) : ℤ)) ⊤ ⊤ h5
           (AlgebraicGeometry.ProjectiveSpectrum.Proj.degreeSection (A.grading U) (n * d) y))) =
       Scheme.Modules.pullbackSection φ
         (natTensorPow (universalTwist (A.grading U) d) n) ⊤ ⊤ h4
@@ -339,7 +339,7 @@ theorem twistTwisting_sectionHom (n : ℤ) (V : (Opens S.toRingedSpace.carrier)�
     (twistTwisting D d r hg rfl).sectionHom n V a =
       ((twistRecognition D d r hg).hom.app n).val.app _
         (pullbackUnit (ringedSpaceHom r) (D.algebra.piece (n * d))
-          ((opensMap (ringedSpaceHom (relativeProj A).toBase)).op.obj V)
+          ((RingedSpaceModuleAdjunction.opensMap (ringedSpaceHom (relativeProj A).toBase)).op.obj V)
           ((D.psiTranspose (n * d)).val.app _
             (pullbackUnit (ringedSpaceHom (relativeProj A).toBase) (A.piece (n * d)) V a))) := by
   refine congrArg (fun z => ((twistRecognition D d r hg).hom.app n).val.app _ z) ?_
@@ -350,7 +350,7 @@ theorem twistTwisting_sectionHom (n : ℤ) (V : (Opens S.toRingedSpace.carrier)�
     (Stacks.PullbackCompMonoidal.comparison_pullbackUnit
       (ringedSpaceHom (relativeProj A).toBase) (ringedSpaceHom r) _ V a)).trans ?_
   exact pullbackUnit_naturality (ringedSpaceHom r) (D.psiTranspose (n * (d : ℤ)))
-    ((opensMap (ringedSpaceHom (relativeProj A).toBase)).op.obj V)
+    ((RingedSpaceModuleAdjunction.opensMap (ringedSpaceHom (relativeProj A).toBase)).op.obj V)
     (pullbackUnit (ringedSpaceHom (relativeProj A).toBase) (A.piece (n * d)) V a)
 
 /-! ### The chart-wise Veronese family of the twisting -/
@@ -412,7 +412,7 @@ theorem veroneseSections_chartTwistingOf (n : ℕ)
     (chartTwistingOf D d U r hg) (Twisting.heq_congrBase _ _).symm (n : ℤ)
     (op (U.ι ''ᵁ (⊤ : Opens U.toScheme.toRingedSpace.carrier)))
     ((x : (A.restrict U.ι).sectionRing (⊤ : U.toScheme.Opens)) (n * d))
-    (eqToHom (congrArg (fun g => (opensMap (ringedSpaceHom g)).op.obj
+    (eqToHom (congrArg (fun g => (RingedSpaceModuleAdjunction.opensMap (ringedSpaceHom g)).op.obj
       (op (U.ι ''ᵁ (⊤ : Opens U.toScheme.toRingedSpace.carrier)))) (chartBase_ι U r).symm))
   refine (congrArg (fun z => ((laurent ((pullbackFunctor (ringedSpaceHom
       ((r ≫ (relativeProj A).toBase) ⁻¹ᵁ U).ι)).obj
@@ -431,7 +431,7 @@ theorem veroneseSections_chartTwistingOf (n : ℕ)
       (((laurent ((pullbackFunctor (ringedSpaceHom
       ((r ≫ (relativeProj A).toBase) ⁻¹ᵁ U).ι)).obj
         (twistLine D d r))).piece (n : ℤ)).val.restrictₛₗ
-      (eqToHom (congrArg (fun g => (opensMap (ringedSpaceHom g)).op.obj
+      (eqToHom (congrArg (fun g => (RingedSpaceModuleAdjunction.opensMap (ringedSpaceHom g)).op.obj
         (op (U.ι ''ᵁ (⊤ : Opens U.toScheme.toRingedSpace.carrier)))) (chartBase_ι U r).symm))
       (((twistTwisting D d r hg rfl).pullback ((r ≫ (relativeProj A).toBase) ⁻¹ᵁ U).ι).sectionHom
         (n : ℤ) (op (U.ι ''ᵁ (⊤ : Opens U.toScheme.toRingedSpace.carrier))) z))) hx).trans ?_
@@ -442,7 +442,7 @@ theorem veroneseSections_chartTwistingOf (n : ℕ)
       (((laurent ((pullbackFunctor (ringedSpaceHom
       ((r ≫ (relativeProj A).toBase) ⁻¹ᵁ U).ι)).obj
         (twistLine D d r))).piece (n : ℤ)).val.restrictₛₗ
-      (eqToHom (congrArg (fun g => (opensMap (ringedSpaceHom g)).op.obj
+      (eqToHom (congrArg (fun g => (RingedSpaceModuleAdjunction.opensMap (ringedSpaceHom g)).op.obj
         (op (U.ι ''ᵁ (⊤ : Opens U.toScheme.toRingedSpace.carrier)))) (chartBase_ι U r).symm)) z))
     (h2.trans (congrArg _ (h3.trans (congrArg _ (congrArg _ h4)))))).trans ?_
   refine (restrictₛₗ_three_eq_map _ _ _ _ (homOfLE hW).op _).trans ?_

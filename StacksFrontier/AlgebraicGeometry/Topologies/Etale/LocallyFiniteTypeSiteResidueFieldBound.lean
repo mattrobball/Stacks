@@ -38,11 +38,13 @@ input (3) holds outright.
 
 @[expose] public noncomputable section
 
-open CategoryTheory AlgebraicGeometry
+namespace Stacks
+open _root_.CategoryTheory _root_.AlgebraicGeometry
 
 universe u
 
 namespace AlgebraicGeometry.Scheme
+open scoped _root_.AlgebraicGeometry.Scheme
 
 /-- **A field isomorphic to a finite or separably closed field has `n`-cohomological dimension at
 most one**, for every positive `n`. -/
@@ -129,3 +131,4 @@ theorem residueFieldVanishingBound_of_ringKrullDim_eq_zero {S : Scheme.{u}} (A :
   exact residueFieldVanishingBound_of_forall_ne A hk e hn fun s hs => absurd (hall s) hs
 
 end AlgebraicGeometry.Scheme
+end Stacks

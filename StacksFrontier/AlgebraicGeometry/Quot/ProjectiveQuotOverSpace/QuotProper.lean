@@ -25,11 +25,13 @@ over `B` (Stacks 0DPB).
 * [Stacks Project, Tag 0DPB](https://stacks.math.columbia.edu/tag/0DPB)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 namespace AlgebraicGeometry.ProjectiveQuotOverSpace
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
@@ -61,3 +63,4 @@ theorem isProperAlgebraicSpaceOver_hilbertPolynomialQuot_productSpace
 end AlgebraicGeometry.ProjectiveQuotOverSpace
 
 end
+end Stacks

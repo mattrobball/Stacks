@@ -224,7 +224,7 @@ variable {A : Type u₁} {B : Type u₂} [Category.{v₁} A] [Category.{v₂} B]
 by a transformation of exact functors**: the unbounded one, which preserves boundedness
 below. -/
 def mapDerivedCategoryPlusNatTrans (τ : T ⟶ S) :
-    T.mapDerivedCategoryPlus ⟶ S.mapDerivedCategoryPlus where
+    (CategoryTheory.Functor.mapDerivedCategoryPlus T) ⟶ (CategoryTheory.Functor.mapDerivedCategoryPlus S) where
   app K := ObjectProperty.homMk ((mapDerivedNatTrans τ).app K.obj)
   naturality _ _ f := by
     ext

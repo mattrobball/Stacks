@@ -13,11 +13,13 @@ inverse image of abelian sheaves `CategoryTheory.Sites.abelianInverseImage`.
 @[expose] public section
 
 -- Internal algebraic objects in sheaves of sets are taken for the `⨯` products.
+namespace Stacks
 open scoped Stacks.SheafLimitsProd
 
 namespace CategoryTheory.Sites
+open scoped _root_.CategoryTheory
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.MonoidalCategory
+open CategoryTheory _root_.CategoryTheory CategoryTheory.Limits CategoryTheory.MonoidalCategory
 open CategoryTheory.CartesianMonoidalCategory
 
 universe v u v' u' w w'
@@ -44,3 +46,4 @@ theorem isEquivalence_abelianInverseImage_of_isEquivalence [f.inverseImage.IsEqu
   infer_instance
 
 end CategoryTheory.Sites
+end Stacks

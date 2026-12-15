@@ -39,6 +39,7 @@ of presheaves of modules has to cross between them.
   summands, which is what every computation with it needs.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
 open CategoryTheory
@@ -46,6 +47,7 @@ open CategoryTheory
 universe u
 
 namespace AddCommGrpCat
+open scoped _root_.AddCommGrpCat
 
 /-- The free module over the integers on a type, read as an abelian group: the finitely supported
 families of integers indexed by that type. -/
@@ -125,3 +127,4 @@ def freeIsoFreeIntModule : AddCommGrpCat.free.{u} ≅ freeIntModule.{u} :=
 end AddCommGrpCat
 
 end
+end Stacks

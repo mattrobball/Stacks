@@ -15,11 +15,12 @@ obstruction classes along surjections of thickenings.
 This module is a helper and carries no `@[stacks]` attribute.
 -/
 
+namespace Stacks
 attribute [local instance 10000] AlgebraicGeometry.Space.modules_abelian
 
 @[expose] public noncomputable section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits Deformation.Artin
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.CategoryTheory.Limits Deformation.Artin
 open Stacks.Sheaves.ToposPushforward (pushforwardCommRingFunctor)
 
 attribute [local instance 2000] CategoryTheory.instHasWeakSheafifyOfHasSheafify
@@ -91,3 +92,4 @@ theorem nonempty_chartObstructionData
 end AlgebraicGeometry.Space.CoherentSituation
 
 end
+end Stacks

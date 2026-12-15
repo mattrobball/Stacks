@@ -110,7 +110,7 @@ theorem isIso_derivedSheafHomCounit_of_tensorHomBijective
     (h : IsIso c) :
     IsIso (derivedSheafHomCounit Rc K M) := by
   let := derivedMonoidalStructure Rc
-  exact (MonoidalCategory.isIso_iff_of_tensorHomBijective
+  exact (CategoryTheory.MonoidalCategory.isIso_iff_of_tensorHomBijective
     (derivedSheafHomCounit Rc K M) c
     (tensorHomBijective_derivedSheafHomCounit Rc K M) hc).2 h
 
@@ -137,7 +137,7 @@ theorem isIso_derivedSheafHomothety_of_whiskerRight_comp
     (h : IsIso a) :
     IsIso (derivedSheafHomothety Rc K) := by
   let := derivedMonoidalStructure Rc
-  exact (MonoidalCategory.isIso_iff_of_whiskerRight_comp_eq_leftUnitor c
+  exact (CategoryTheory.MonoidalCategory.isIso_iff_of_whiskerRight_comp_eq_leftUnitor c
     (derivedSheafHomCounit Rc K K) hc
     (tensorHomBijective_derivedSheafHomCounit Rc K K) ha
     (whiskerRight_derivedSheafHomothety_comp Rc K)).1 h
@@ -159,7 +159,7 @@ choosing. -/
 theorem isIso_derivedSheafHomCounit_of_whiskerRight_comp
     (K M : DerivedCategory (StructureSheafModules Rc))
     {L H : DerivedCategory (StructureSheafModules Rc)}
-    (hL : letI := derivedMonoidalStructure Rc; MonoidalCategory.IsInvertible L)
+    (hL : letI := derivedMonoidalStructure Rc; CategoryTheory.MonoidalCategory.IsInvertible L)
     (u : letI := derivedMonoidalStructure Rc; K ⊗ L ≅ M)
     (c : letI := derivedMonoidalStructure Rc; H ⊗ K ⟶ K)
     (hc : letI := derivedMonoidalStructure Rc
@@ -194,7 +194,7 @@ theorem isIso_derivedSheafHomothety_iff_tensorHomBijective_tensorUnit
         Function.Bijective fun b : Z ⟶ 𝟙_ (DerivedCategory (StructureSheafModules Rc)) =>
           b ▷ K ≫ (λ_ K).hom := by
   let := derivedMonoidalStructure Rc
-  exact MonoidalCategory.isIso_iff_tensorHomBijective_tensorUnit
+  exact CategoryTheory.MonoidalCategory.isIso_iff_tensorHomBijective_tensorUnit
     (derivedSheafHomCounit Rc K K) (tensorHomBijective_derivedSheafHomCounit Rc K K)
     (whiskerRight_derivedSheafHomothety_comp Rc K)
 

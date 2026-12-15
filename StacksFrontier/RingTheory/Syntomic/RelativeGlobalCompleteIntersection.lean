@@ -41,6 +41,7 @@ prime `𝔮`, `Algebra.Presentation.flat_localization_quotient_relation` for `i 
 * [Stacks 00SL](https://stacks.math.columbia.edu/tag/00SL), Definition 10.136.1
 -/
 
+namespace Stacks
 @[expose] public section
 
 /-! ### The fibres -/
@@ -50,7 +51,7 @@ prime `𝔮`, `Algebra.Presentation.flat_localization_quotient_relation` for `i 
 every prime `p` of `R` the fibre `κ(p) ⊗_R S` is a global complete intersection over `κ(p)`. -/
 theorem Algebra.Presentation.IsRelativeGlobalCompleteIntersection.isGlobalCompleteIntersection_fiber
     {R S : Type*} [CommRing R] [CommRing S] [Algebra R S] {n c : ℕ}
-    {P : Algebra.Presentation R S (Fin n) (Fin c)} (hP : P.IsRelativeGlobalCompleteIntersection)
+    {P : Algebra.Presentation R S (Fin n) (Fin c)} (hP : (IsRelativeGlobalCompleteIntersection P))
     (p : Ideal R) [p.IsPrime] :
     IsGlobalCompleteIntersection p.ResidueField (p.Fiber S) := by
   rcases subsingleton_or_nontrivial (p.Fiber S) with h | h
@@ -66,6 +67,7 @@ theorem Algebra.Presentation.IsRelativeGlobalCompleteIntersection.isGlobalComple
 /-! ### The local rings of a presented algebra -/
 
 namespace Algebra.Generators
+open scoped _root_.Algebra _root_.Algebra.Generators
 
 variable {R S : Type*} [CommRing R] [CommRing S] [Algebra R S] {ι : Type*}
   (P : Algebra.Generators R S ι) (q : Ideal S) [q.IsPrime]
@@ -85,7 +87,7 @@ noncomputable def toLocalizationQuotient :
 noncomputable def localizationAtPrimeAlgEquiv :
     Localization.AtPrime q ≃ₐ[R] Localization.AtPrime (q.comap (algebraMap P.Ring S)) ⧸
       P.ker.map (algebraMap P.Ring (Localization.AtPrime (q.comap (algebraMap P.Ring S)))) :=
-  letI := (P.toLocalizationQuotient q).toAlgebra
+  letI := ((Generators.toLocalizationQuotient P q)).toAlgebra
   have hsurj := P.algebraMap_surjective
   have hmap : (q.comap (algebraMap P.Ring S)).primeCompl.map (algebraMap P.Ring S) =
       q.primeCompl := by
@@ -98,7 +100,7 @@ noncomputable def localizationAtPrimeAlgEquiv :
     refine IsLocalization.of_surjective _ _ (algebraMap P.Ring S) hsurj _
       Ideal.Quotient.mk_surjective (RingHom.ext fun x ↦ ?_) ?_
     · exact (RingHom.liftOfSurjective_comp_apply _ hsurj _ x :
-        P.toLocalizationQuotient q (algebraMap P.Ring S x) = _).symm
+        (Generators.toLocalizationQuotient P q (algebraMap P.Ring S x)) = _).symm
     · rw [Ideal.mk_ker]
       rfl
   have : IsScalarTower R S (Localization.AtPrime (q.comap (algebraMap P.Ring S)) ⧸
@@ -118,16 +120,16 @@ end Algebra.Generators
 `S_𝔮` is flat over `R` for every prime `𝔮` of `S`. -/
 theorem Algebra.Presentation.flat_localization_atPrime {R S : Type*} [CommRing R] [CommRing S]
     [Algebra R S] {ι : Type*} [Finite ι] {c : ℕ} (P : Algebra.Presentation R S ι (Fin c))
-    [P.IsRelativeGlobalCompleteIntersection] (q : Ideal S) [q.IsPrime] :
+    [(IsRelativeGlobalCompleteIntersection P)] (q : Ideal S) [q.IsPrime] :
     Module.Flat R (Localization.AtPrime q) := by
   have hker : P.ker.map (algebraMap P.Ring (Localization.AtPrime (q.comap (algebraMap P.Ring S)))) =
       Ideal.ofList (((List.ofFn P.relation).map
         (algebraMap P.Ring (Localization.AtPrime (q.comap (algebraMap P.Ring S))))).take c) := by
     rw [List.take_of_length_le (by simp), ← Ideal.map_ofList, ← P.span_range_relation_eq_ker]
     exact congrArg _ (congrArg Ideal.span (Set.ext fun x ↦ (List.mem_ofFn' _ x).symm))
-  have := P.flat_localization_quotient_relation q c
+  have := (flat_localization_quotient_relation P q c)
   rw [← hker] at this
-  exact Module.Flat.of_linearEquiv (P.localizationAtPrimeAlgEquiv q).toLinearEquiv
+  exact Module.Flat.of_linearEquiv ((Generators.localizationAtPrimeAlgEquiv P.toGenerators q)).toLinearEquiv
 
 /-- A relative global complete intersection is syntomic: if `S = R[x_1, …, x_n]/(f_1, …, f_c)`
 is a relative global complete intersection over `R`, then `R → S` is flat, of finite
@@ -142,9 +144,10 @@ theorem Algebra.Syntomic.of_isRelativeGlobalCompleteIntersection (R S : Type*) [
   obtain ⟨n, c, P, hP⟩ := ‹Algebra.IsRelativeGlobalCompleteIntersection R S›.out
   have : Module.Flat R S :=
     Module.flat_of_isLocalized_maximal S S (fun q _ ↦ Localization.AtPrime q)
-      (fun q _ ↦ Algebra.linearMap S _) fun q _ ↦ P.flat_localization_atPrime q
+      (fun q _ ↦ Algebra.linearMap S _) fun q _ ↦ (Presentation.flat_localization_atPrime P q)
   exact { finitePresentation := P.finitePresentation_of_isFinite
           isLocalCompleteIntersection_fiber := fun p _ ↦
             (hP.isGlobalCompleteIntersection_fiber p).isLocalCompleteIntersection }
 
 end
+end Stacks

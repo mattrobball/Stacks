@@ -69,7 +69,7 @@ universe u
 
 attribute [local instance] HasDerivedCategory.standard
 
-open AlgebraicGeometry.RingedSpace.KFlatDerivedPullback (Modules)
+open _root_.Stacks.AlgebraicGeometry.RingedSpace.KFlatDerivedPullback (Modules)
 open Stacks.Cohomology.DerivedAdjunctionOnRingedSpaces (derivedPullback
   derivedPullbackComparison pullbackOnHomotopy)
 open Stacks.Cohomology.KFlatDerivedPullback (derivedPullback_commShift
@@ -133,7 +133,7 @@ theorem derivedPullbackNatTrans_commShift :
   let : NatTrans.CommShift (derivedPullbackNatTransAssoc f) ℤ := by
     unfold derivedPullbackNatTransAssoc
     infer_instance
-  exact NatTrans.commShift_of_eq (derivedPullbackNatTransAssoc_eq f).symm
+  exact CategoryTheory.NatTrans.commShift_of_eq (derivedPullbackNatTransAssoc_eq f).symm
 
 end Stacks.Cohomology.DerivedPullbackTensor
 

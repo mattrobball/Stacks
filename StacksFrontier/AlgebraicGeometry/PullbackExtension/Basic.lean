@@ -127,7 +127,7 @@ specialised to a particular twisting module, so it earns nothing there.
 @[expose] public noncomputable section
 
 open AlgebraicGeometry CategoryTheory MonoidalCategory
-open RingedSpaceModuleAdjunction
+open _root_.Stacks.RingedSpaceModuleAdjunction
 open Stacks.Ample Stacks.AmpleTheory
 open Stacks.SectionExtensionNoAmple
 open Stacks.SectionExtension (resTop)

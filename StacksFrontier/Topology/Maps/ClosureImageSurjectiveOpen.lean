@@ -17,6 +17,7 @@ preimage of the closure of `A`, so the image of `closure A` under `π` is contai
   `π '' closure A ⊆ (π ∘ q) '' T`.
 -/
 
+namespace Stacks
 @[expose] public section
 
 /-- For a surjective open continuous map `q : X → Y`, a closed subset `T ⊆ X` containing
@@ -35,3 +36,4 @@ theorem IsOpenMap.image_closure_subset_image_of_preimage_subset
     (by rw [← hopen.preimage_closure_eq_closure_preimage hcont]; exact hy)
 
 end
+end Stacks

@@ -45,7 +45,7 @@ does not involve the resolution.
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite AlgebraicGeometry RingedSpaceModuleAdjunction
+open CategoryTheory CategoryTheory.Limits Opposite AlgebraicGeometry _root_.Stacks.RingedSpaceModuleAdjunction
 
 universe u
 
@@ -63,18 +63,18 @@ variable {C : Type*} [Category* C] [Abelian C] [HasDerivedCategory C]
 and `n + 1 = n'`, the map `H^n(G(gr^pM)) ⟶ H^{n'}(G(gr^{p + 1}M))` induced by `G` of the
 connecting morphism `gr^pM ⟶ gr^{p + 1}M[1]` of the distinguished triangle of
 `0 ⟶ gr^{p + 1}M ⟶ F^pM/F^{p + 2}M ⟶ gr^pM ⟶ 0`. -/
-def derivedGrConnecting (M : Filtered C) (p n n' : ℤ) (h : n + 1 = n') :
+def _root_.Stacks.CochainComplex.Filtered.derivedGrConnecting (M : Stacks.CochainComplex.Filtered C) (p n n' : ℤ) (h : n + 1 = n') :
     (DerivedCategory.homologyFunctor D n).obj
-        (G.obj (DerivedCategory.Q.obj ((FilteredObject.gr p).obj M))) ⟶
+        (G.obj (DerivedCategory.Q.obj ((Stacks.CategoryTheory.FilteredObject.gr p).obj M))) ⟶
       (DerivedCategory.homologyFunctor D n').obj
-        (G.obj (DerivedCategory.Q.obj ((FilteredObject.gr (p + 1)).obj M))) :=
+        (G.obj (DerivedCategory.Q.obj ((Stacks.CategoryTheory.FilteredObject.gr (p + 1)).obj M))) :=
   (DerivedCategory.homologyFunctor D 0).shiftMap
     (G.map (DerivedCategory.triangleOfSESδ (M.grShortComplex_shortExact p)) ≫
       (G.commShiftIso (1 : ℤ)).hom.app _) n n' (by omega)
 
 /-- `shiftMap` turns a commuting square with vertical maps `g⟦1⟧'` and `f` into a commuting
 square. -/
-private theorem shiftMap_comp_eq_comp_shiftMap {A : Type*} [Category* A] {E : Type*} [Category* E]
+private theorem _root_.Stacks.CochainComplex.Filtered.shiftMap_comp_eq_comp_shiftMap {A : Type*} [Category* A] {E : Type*} [Category* E]
     [HasShift E ℤ] (F : E ⥤ A) [F.ShiftSequence ℤ] {X Y X' Y' : E} (a : X ⟶ Y⟦(1 : ℤ)⟧)
     (g : Y ⟶ Y') (f : X ⟶ X') (b : X' ⟶ Y'⟦(1 : ℤ)⟧) (h : a ≫ g⟦(1 : ℤ)⟧' = f ≫ b)
     (n n' : ℤ) (hn : 1 + n = n') :
@@ -82,19 +82,19 @@ private theorem shiftMap_comp_eq_comp_shiftMap {A : Type*} [Category* A] {E : Ty
   rw [← F.shiftMap_comp, ← F.shiftMap_comp', h]
 
 /-- `derivedGrConnecting` is natural in the filtered complex. -/
-theorem derivedGrConnecting_naturality {M N : Filtered C} (φ : M ⟶ N) (p n n' : ℤ)
+theorem _root_.Stacks.CochainComplex.Filtered.derivedGrConnecting_naturality {M N : Stacks.CochainComplex.Filtered C} (φ : M ⟶ N) (p n n' : ℤ)
     (h : n + 1 = n') :
-    derivedGrConnecting G M p n n' h ≫ (DerivedCategory.homologyFunctor D n').map
-        (G.map (DerivedCategory.Q.map ((FilteredObject.gr (p + 1)).map φ))) =
+    Stacks.CochainComplex.Filtered.derivedGrConnecting G M p n n' h ≫ (DerivedCategory.homologyFunctor D n').map
+        (G.map (DerivedCategory.Q.map ((Stacks.CategoryTheory.FilteredObject.gr (p + 1)).map φ))) =
       (DerivedCategory.homologyFunctor D n).map
-          (G.map (DerivedCategory.Q.map ((FilteredObject.gr p).map φ))) ≫
-        derivedGrConnecting G N p n n' h := by
+          (G.map (DerivedCategory.Q.map ((Stacks.CategoryTheory.FilteredObject.gr p).map φ))) ≫
+        Stacks.CochainComplex.Filtered.derivedGrConnecting G N p n n' h := by
   have hnat := DerivedCategory.triangleOfSESδ_naturality (M.grShortComplex_shortExact p)
-    (N.grShortComplex_shortExact p) (grShortComplexMap φ p)
+    (N.grShortComplex_shortExact p) (Stacks.CochainComplex.Filtered.grShortComplexMap φ p)
   have hG : G.map (DerivedCategory.triangleOfSESδ (M.grShortComplex_shortExact p)) ≫
         (G.commShiftIso (1 : ℤ)).hom.app _ ≫
-        (G.map (DerivedCategory.Q.map ((FilteredObject.gr (p + 1)).map φ)))⟦(1 : ℤ)⟧' =
-      G.map (DerivedCategory.Q.map ((FilteredObject.gr p).map φ)) ≫
+        (G.map (DerivedCategory.Q.map ((Stacks.CategoryTheory.FilteredObject.gr (p + 1)).map φ)))⟦(1 : ℤ)⟧' =
+      G.map (DerivedCategory.Q.map ((Stacks.CategoryTheory.FilteredObject.gr p).map φ)) ≫
         G.map (DerivedCategory.triangleOfSESδ (N.grShortComplex_shortExact p)) ≫
         (G.commShiftIso (1 : ℤ)).hom.app _ := by
     rw [← Functor.commShiftIso_hom_naturality, ← Functor.map_comp_assoc,
@@ -102,19 +102,19 @@ theorem derivedGrConnecting_naturality {M N : Filtered C} (φ : M ⟶ N) (p n n'
     exact congrArg (fun x => G.map x ≫ _) hnat
   change (DerivedCategory.homologyFunctor D 0).shiftMap _ n n' _ ≫
       ((DerivedCategory.homologyFunctor D 0).shift n').map
-        (G.map (DerivedCategory.Q.map ((FilteredObject.gr (p + 1)).map φ))) =
+        (G.map (DerivedCategory.Q.map ((Stacks.CategoryTheory.FilteredObject.gr (p + 1)).map φ))) =
     ((DerivedCategory.homologyFunctor D 0).shift n).map
-        (G.map (DerivedCategory.Q.map ((FilteredObject.gr p).map φ))) ≫
+        (G.map (DerivedCategory.Q.map ((Stacks.CategoryTheory.FilteredObject.gr p).map φ))) ≫
       (DerivedCategory.homologyFunctor D 0).shiftMap _ n n' _
-  exact shiftMap_comp_eq_comp_shiftMap _ _ _ _ _ ((Category.assoc _ _ _).trans hG) _ _ _
+  exact Stacks.CochainComplex.Filtered.shiftMap_comp_eq_comp_shiftMap _ _ _ _ _ ((Category.assoc _ _ _).trans hG) _ _ _
 
 /-- **The snake connecting morphism of `H` applied to the graded short exact sequence is
 `derivedGrConnecting`**, read through a comparison `σ : Q ∘ H ⟶ G ∘ Q` commuting with the
 shift, for `H` additive and `H` of the graded short exact sequence of `M` short exact. -/
-theorem shortExact_δ_comp_natTrans (H : C ⥤ D)
+theorem _root_.Stacks.CochainComplex.Filtered.shortExact_δ_comp_natTrans (H : C ⥤ D)
     [H.Additive]
     (σ : H.mapHomologicalComplex (ComplexShape.up ℤ) ⋙ DerivedCategory.Q ⟶
-      DerivedCategory.Q ⋙ G) [NatTrans.CommShift σ ℤ] (M : Filtered C) (p n n' : ℤ)
+      DerivedCategory.Q ⋙ G) [NatTrans.CommShift σ ℤ] (M : Stacks.CochainComplex.Filtered C) (p n n' : ℤ)
     (h : n + 1 = n')
     (hΨS : ((M.grShortComplex p).map (H.mapHomologicalComplex (ComplexShape.up ℤ))).ShortExact) :
     hΨS.δ n n' (by simp; omega) ≫
@@ -122,9 +122,9 @@ theorem shortExact_δ_comp_natTrans (H : C ⥤ D)
           (DerivedCategory.homologyFunctor D n').map (σ.app (M.grShortComplex p).X₁) =
       (DerivedCategory.homologyFunctorFactors D n).inv.app _ ≫
         (DerivedCategory.homologyFunctor D n).map (σ.app (M.grShortComplex p).X₃) ≫
-          derivedGrConnecting G M p n n' h := by
-  have hsnake := DerivedCategory.homologySequenceδ_triangleOfSES hΨS n n' (by simp; omega)
-  have hsq := DerivedCategory.triangleOfSESδ_comp_natTrans_map_of_mapHomologicalComplex G
+          Stacks.CochainComplex.Filtered.derivedGrConnecting G M p n n' h := by
+  have hsnake := Stacks.DerivedCategory.homologySequenceδ_triangleOfSES hΨS n n' (by simp; omega)
+  have hsq := Stacks.DerivedCategory.triangleOfSESδ_comp_natTrans_map_of_mapHomologicalComplex G
     (M.grShortComplex_shortExact p) H σ hΨS
   have hsnake' : hΨS.δ n n' (by simp; omega) ≫
       (DerivedCategory.homologyFunctorFactors D n').inv.app _ =
@@ -138,8 +138,8 @@ theorem shortExact_δ_comp_natTrans (H : C ⥤ D)
         (by omega) ≫
         (DerivedCategory.homologyFunctor D n').map (σ.app (M.grShortComplex p).X₁) =
       (DerivedCategory.homologyFunctor D n).map (σ.app (M.grShortComplex p).X₃) ≫
-        derivedGrConnecting G M p n n' h :=
-    shiftMap_comp_eq_comp_shiftMap _ _ _ _ _ hsq n n' (by omega)
+        Stacks.CochainComplex.Filtered.derivedGrConnecting G M p n n' h :=
+    Stacks.CochainComplex.Filtered.shiftMap_comp_eq_comp_shiftMap _ _ _ _ _ hsq n n' (by omega)
   exact ((Category.assoc _ _ _).symm.trans (congrArg (· ≫ _) hsnake')).trans
     ((Category.assoc _ _ _).trans (congrArg (_ ≫ ·) hδ))
 
@@ -210,8 +210,8 @@ map `R^nf_*gr^pK ⟶ R^{n'}f_*gr^{p + 1}K`, `n + 1 = n'`, induced by the connect
 abbrev higherDirectImageGrConnecting
     (K : CochainComplex.Filtered (SheafOfModules.{u} (structureSheafRing X))) (p n n' : ℤ)
     (h : n + 1 = n') :
-    higherDirectImage (derivedPushforward f) ((FilteredObject.gr p).obj K) n ⟶
-      higherDirectImage (derivedPushforward f) ((FilteredObject.gr (p + 1)).obj K) n' :=
+    higherDirectImage (derivedPushforward f) ((CategoryTheory.FilteredObject.gr p).obj K) n ⟶
+      higherDirectImage (derivedPushforward f) ((CategoryTheory.FilteredObject.gr (p + 1)).obj K) n' :=
   CochainComplex.Filtered.derivedGrConnecting (derivedPushforward f) K p n n' h
 
 /-- `H^n(f_*gr^pJ) ≅ R^nf_*gr^pK` for a filtered K-injective resolution `J` of `K`: the cohomology
@@ -220,14 +220,14 @@ quasi-isomorphism `gr^pK ⟶ gr^pJ`. -/
 def pushforwardGrHomologyIso
     {K : CochainComplex.Filtered (SheafOfModules.{u} (structureSheafRing X))}
     (R : FilteredKInjectiveResolution X K) (p n : ℤ) :
-    ((pushforwardComplexFunctor f).obj ((FilteredObject.gr p).obj R.obj)).homology n ≅
-      higherDirectImage (derivedPushforward f) ((FilteredObject.gr p).obj K) n :=
+    ((pushforwardComplexFunctor f).obj ((CategoryTheory.FilteredObject.gr p).obj R.obj)).homology n ≅
+      higherDirectImage (derivedPushforward f) ((CategoryTheory.FilteredObject.gr p).obj K) n :=
   have := R.isKInjective_gr p
   have := R.quasiIso_gr p
   (higherDirectImageIsoPushforwardHomology f (derivedPushforward f) (derivedPushforwardUnit f)
-      ((FilteredObject.gr p).obj R.obj) n).symm ≪≫
+      ((CategoryTheory.FilteredObject.gr p).obj R.obj) n).symm ≪≫
     ((DerivedCategory.homologyFunctor _ n).mapIso ((derivedPushforward f).mapIso
-      (asIso (DerivedCategory.Q.map ((FilteredObject.gr p).map R.map))))).symm
+      (asIso (DerivedCategory.Q.map ((CategoryTheory.FilteredObject.gr p).map R.map))))).symm
 
 /-- `pushforwardGrHomologyIso` followed by `R^nf_*` of the quasi-isomorphism `gr^pK ⟶ gr^pJ` is
 the comparison `pushforwardToHigherDirectImage` at `gr^pJ`. -/
@@ -236,9 +236,9 @@ lemma pushforwardGrHomologyIso_hom_comp
     {K : CochainComplex.Filtered (SheafOfModules.{u} (structureSheafRing X))}
     (R : FilteredKInjectiveResolution X K) (p n : ℤ) :
     (pushforwardGrHomologyIso f R p n).hom ≫
-        higherDirectImageMap (derivedPushforward f) ((FilteredObject.gr p).map R.map) n =
+        higherDirectImageMap (derivedPushforward f) ((CategoryTheory.FilteredObject.gr p).map R.map) n =
       (pushforwardToHigherDirectImage f (derivedPushforward f) (derivedPushforwardUnit f) n).app
-        ((FilteredObject.gr p).obj R.obj) := by
+        ((CategoryTheory.FilteredObject.gr p).obj R.obj) := by
   have := R.quasiIso_gr p
   have := R.isKInjective_gr p
   simp only [pushforwardGrHomologyIso, higherDirectImageIsoPushforwardHomology, Iso.trans_hom,
@@ -264,14 +264,14 @@ theorem pushforward_grConnecting
     (shortExact_pushforward_grShortComplex f R.obj R.injective_step p)
   have hnat := CochainComplex.Filtered.derivedGrConnecting_naturality (derivedPushforward f)
     R.map p n n' h
-  have e₁ := pushforwardToHigherDirectImage_app_eq f ((FilteredObject.gr (p + 1)).obj R.obj) n'
-  have e₃ := pushforwardToHigherDirectImage_app_eq f ((FilteredObject.gr p).obj R.obj) n
+  have e₁ := pushforwardToHigherDirectImage_app_eq f ((CategoryTheory.FilteredObject.gr (p + 1)).obj R.obj) n'
+  have e₃ := pushforwardToHigherDirectImage_app_eq f ((CategoryTheory.FilteredObject.gr p).obj R.obj) n
   have := R.quasiIso_gr p
   have := R.quasiIso_gr (p + 1)
   have := R.isKInjective_gr p
   have := R.isKInjective_gr (p + 1)
   rw [← cancel_mono (higherDirectImageMap (derivedPushforward f)
-    ((FilteredObject.gr (p + 1)).map R.map) n'), Category.assoc, Category.assoc,
+    ((CategoryTheory.FilteredObject.gr (p + 1)).map R.map) n'), Category.assoc, Category.assoc,
     pushforwardGrHomologyIso_hom_comp, higherDirectImageGrConnecting, hnat,
     pushforwardGrHomologyIso_hom_comp_assoc, e₁, e₃]
   exact key

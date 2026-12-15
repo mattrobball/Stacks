@@ -32,6 +32,7 @@ Two deliberate deviations from the source:
 * `minimal_cover_card_le` (Stacks 090E): the cardinality bound `#X' ≤ 2 ^ (2 ^ κ)`.
 -/
 
+namespace Stacks
 @[expose] public section
 
 open Function Set
@@ -82,3 +83,4 @@ theorem minimal_cover_card_le
             ((Cardinal.mk_range_eq s hs.injective).trans_le hX))
 
 end
+end Stacks

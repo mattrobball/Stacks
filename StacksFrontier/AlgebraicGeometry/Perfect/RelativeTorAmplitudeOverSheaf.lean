@@ -36,14 +36,16 @@ no derived functor of a composite of restrictions of scalars is formed.
 * [Stacks Project, Tag 08CG](https://stacks.math.columbia.edu/tag/08CG)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits TopologicalSpace StrictlyPerfect
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.TopologicalSpace StrictlyPerfect
 open StacksDraft.TorAmplitude
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance 10000] HasDerivedCategory.standard
 
@@ -65,7 +67,7 @@ local instance (priority := 10000) preservesFiniteColimits_restrictScalars_any''
     PreservesFiniteColimits (ModuleCat.restrictScalars.{u} φ) :=
   StacksDraft.PseudoCoherence.restrictScalars_preservesFiniteColimits φ
 
-variable {X S : Scheme.{u}} (f : X ⟶ S)
+variable {X S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S)
 
 /-- **The relative stalk complex of a representative is the derived stalk read over the base.**
 For `K` representing `E`, the stalk complex of `K` at `x` read over `𝒪_{S, f x}` is, in the
@@ -154,3 +156,4 @@ theorem hasFiniteTorDimension_derivedScalarRestriction_iff (E : DerivedCategory 
 end AlgebraicGeometry
 
 end
+end Stacks

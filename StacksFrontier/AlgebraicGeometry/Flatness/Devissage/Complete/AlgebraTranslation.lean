@@ -77,9 +77,10 @@ direction the source uses is `Module.nonempty_completeDevissageAt_of_completeDev
 * [Stacks Project, Tag 05I0](https://stacks.math.columbia.edu/tag/05I0)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
@@ -149,6 +150,7 @@ public def DevissageChain.toCompleteDevissage {S : Scheme.{u}} [IsAffine S] {s :
 end AlgebraicGeometry
 
 namespace Module
+open scoped _root_.Module
 
 /-- **Stacks Project, Tag 05I0, item (1).**
 
@@ -230,3 +232,4 @@ public theorem nonempty_completeDevissage_of_nonemptyCompleteDevissage {X S : Sc
 end Module
 
 end
+end Stacks

@@ -51,55 +51,55 @@ theorem isPullback_fiber (t : T) :
       T.fromSpecResidueField t ≫ a := Spec.map_preimage _
   exact h ▸ (IsPullback.of_hasPullback fT (T.fromSpecResidueField t)).paste_horiz hT
 
-variable [IsCurve k f] [GeometricallyIrreducible f] [Smooth f] [IsProper f]
+variable [AlgebraicGeometry.IsCurve k f] [AlgebraicGeometry.GeometricallyIrreducible f] [Smooth f] [IsProper f]
 
-omit [GeometricallyIrreducible f] [Smooth f] [IsProper f] in
+omit [AlgebraicGeometry.GeometricallyIrreducible f] [Smooth f] [IsProper f] in
 include hT in
 /-- A base change of a curve is surjective onto the base. -/
 theorem surjective_of_isPullback : Surjective fT := by
-  have : IsIntegral X := inferInstance
+  have : AlgebraicGeometry.IsIntegral X := inferInstance
   have : Surjective f := ⟨fun y => by
     obtain ⟨x⟩ := (inferInstance : Nonempty X)
     exact ⟨x, Subsingleton.elim (α := Spec (.of k)) _ _⟩⟩
   exact MorphismProperty.of_isPullback hT inferInstance
 
-omit [IsCurve k f] [IsProper f] in
+omit [AlgebraicGeometry.IsCurve k f] [IsProper f] in
 include hT in
 /-- Every fibre `X_t` of a base change of a curve is an integral scheme. -/
-theorem isIntegral_fiber (t : T) : IsIntegral (fT.fiber t) :=
+theorem isIntegral_fiber (t : T) : AlgebraicGeometry.IsIntegral (fT.fiber t) :=
   let := residueAlgebra a t
   Stacks.AbelMap.isIntegral_of_isPullback (K := T.residueField t) f _ _
     (isPullback_fiber f a gT fT hT t)
 
 variable (L : XT.Modules) [SheafOfModules.IsInvertible XT.sheaf.obj XT.ringCatSheaf.property L]
-  (s : Γ(L, ⊤)) (hs : ∀ t : T, pullbackGlobalSections (fT.fiberι t) L s ≠ 0)
+  (s : Γ(L, ⊤)) (hs : ∀ t : T, AlgebraicGeometry.pullbackGlobalSections (fT.fiberι t) L s ≠ 0)
 
-omit [IsCurve k f] [IsProper f] in
+omit [AlgebraicGeometry.IsCurve k f] [IsProper f] in
 include hT hs in
 /-- **The fibres of the zero scheme of a fibrewise nonvanishing section are effective Cartier
 divisors**, the fibres being integral. -/
 theorem isEffectiveCartierDivisor_comap_fiberι (t : T) :
-    IsEffectiveCartierDivisor ((zeroScheme XT L s).comap (fT.fiberι t)) :=
+    IsEffectiveCartierDivisor ((AlgebraicGeometry.zeroScheme XT L s).comap (fT.fiberι t)) :=
   have := isIntegral_fiber f a gT fT hT t
-  isEffectiveCartierDivisor_comap_zeroScheme_of_ne_zero (fT.fiberι t) L s (hs t)
+  AlgebraicGeometry.isEffectiveCartierDivisor_comap_zeroScheme_of_ne_zero (fT.fiberι t) L s (hs t)
 
-omit [IsCurve k f] [GeometricallyIrreducible f] [IsProper f] in
+omit [AlgebraicGeometry.IsCurve k f] [AlgebraicGeometry.GeometricallyIrreducible f] [IsProper f] in
 include hT in
 /-- A base change of a curve is flat. -/
 theorem flat_of_isPullback : Flat fT := MorphismProperty.of_isPullback hT inferInstance
 
-omit [IsCurve k f] [GeometricallyIrreducible f] [IsProper f] in
+omit [AlgebraicGeometry.IsCurve k f] [AlgebraicGeometry.GeometricallyIrreducible f] [IsProper f] in
 include hT in
 /-- A base change of a curve is locally of finite presentation. -/
 theorem locallyOfFinitePresentation_of_isPullback : LocallyOfFinitePresentation fT :=
   MorphismProperty.of_isPullback hT inferInstance
 
-omit [IsCurve k f] [GeometricallyIrreducible f] [Smooth f] in
+omit [AlgebraicGeometry.IsCurve k f] [AlgebraicGeometry.GeometricallyIrreducible f] [Smooth f] in
 include hT in
 /-- A base change of a curve is proper. -/
 theorem isProper_of_isPullback : IsProper fT := MorphismProperty.of_isPullback hT inferInstance
 
-omit [GeometricallyIrreducible f] [IsProper f] in
+omit [AlgebraicGeometry.GeometricallyIrreducible f] [IsProper f] in
 include hT in
 /-- A base change of a curve is smooth of relative dimension one. -/
 theorem smoothOfRelativeDimension_one_of_isPullback : SmoothOfRelativeDimension 1 fT :=
@@ -107,26 +107,26 @@ theorem smoothOfRelativeDimension_one_of_isPullback : SmoothOfRelativeDimension 
     AlgebraicGeometry.smoothOfRelativeDimension_one_of_isCurve k f
   (smoothOfRelativeDimension_isStableUnderBaseChange 1).of_isPullback hT inferInstance
 
-omit [IsCurve k f] [IsProper f] in
+omit [AlgebraicGeometry.IsCurve k f] [IsProper f] in
 include hT hs in
 /-- **The zero scheme of a fibrewise nonvanishing section is a relative effective Cartier
 divisor** ([Stacks, Tag 062Y]). -/
 theorem isRelativeEffectiveCartierDivisor_zeroScheme :
-    IsRelativeEffectiveCartierDivisor fT (zeroScheme XT L s) :=
+    IsRelativeEffectiveCartierDivisor fT (AlgebraicGeometry.zeroScheme XT L s) :=
   have := flat_of_isPullback f a gT fT hT
   have := locallyOfFinitePresentation_of_isPullback f a gT fT hT
   Stacks.Divisors.isRelativeEffectiveCartierDivisor_of_isLocallyPrincipal_of_fibres fT _
-    (isLocallyPrincipal_zeroScheme XT L s)
+    (AlgebraicGeometry.isLocallyPrincipal_zeroScheme XT L s)
     (isEffectiveCartierDivisor_comap_fiberι f a gT fT hT L s hs)
 
 include hT hs in
 /-- **The zero scheme of a fibrewise nonvanishing section is finite locally free over the
 base** ([Stacks, Tag 0B9D]). -/
 theorem isFiniteLocallyFree_zeroScheme :
-    Stacks.Morphisms.IsFiniteLocallyFree ((zeroScheme XT L s).subschemeι ≫ fT) :=
+    Stacks.Morphisms.IsFiniteLocallyFree ((AlgebraicGeometry.zeroScheme XT L s).subschemeι ≫ fT) :=
   have := smoothOfRelativeDimension_one_of_isPullback f a gT fT hT
   have := isProper_of_isPullback f a gT fT hT
-  (isFiniteLocallyFree_iff_isRelativeEffectiveCartierDivisor_of_isProper fT _).2
+  (AlgebraicGeometry.isFiniteLocallyFree_iff_isRelativeEffectiveCartierDivisor_of_isProper fT _).2
     (isRelativeEffectiveCartierDivisor_zeroScheme f a gT fT hT L s hs)
 
 include hT hs in
@@ -135,9 +135,9 @@ include hT hs in
 over `κ(t)` (Riemann-Roch on the integral curve `X_t`). -/
 theorem isFiniteLocallyFreeOfRank_comap_fiberι (t : T) (d : ℕ)
     (hχ : (Module.finrank (T.residueField t) (fibreCohomology fT L t 0) : ℤ) -
-      Module.finrank (T.residueField t) (fibreCohomology fT L t 1) = d + 1 - genus f) :
+      Module.finrank (T.residueField t) (fibreCohomology fT L t 1) = d + 1 - AlgebraicGeometry.genus f) :
     Stacks.Morphisms.IsFiniteLocallyFreeOfRank
-      (((zeroScheme XT L s).comap (fT.fiberι t)).subschemeι ≫ fT.fiberToSpecResidueField t) d := by
+      (((AlgebraicGeometry.zeroScheme XT L s).comap (fT.fiberι t)).subschemeι ≫ fT.fiberToSpecResidueField t) d := by
   let := residueAlgebra a t
   let K : Type u := T.residueField t
   let fZ : fT.fiber t ⟶ Spec (.of K) := fT.fiberToSpecResidueField t
@@ -152,28 +152,28 @@ theorem isFiniteLocallyFreeOfRank_comap_fiberι (t : T) (d : ℕ)
   have : SheafOfModules.IsInvertible (fT.fiber t).presheaf (fT.fiber t).ringCatSheaf.property Lt :=
     inferInstanceAs (SheafOfModules.IsInvertible (fT.fiber t).sheaf.obj
       (fT.fiber t).ringCatSheaf.property Lt)
-  set D := (zeroScheme XT L s).comap (fT.fiberι t)
+  set D := (AlgebraicGeometry.zeroScheme XT L s).comap (fT.fiberι t)
   have hD : IsEffectiveCartierDivisor D :=
     isEffectiveCartierDivisor_comap_fiberι f a gT fT hT L s hs t
-  have hdeg : invertibleCurveDegree K fZ hdim Lt = d := by
-    rw [invertibleCurveDegree_eq_sub_of_isZero K fZ hdim Lt
-      (isZero_cohomologyOverField_of_two_le' K fZ hdim Lt)
-      (isZero_cohomologyOverField_of_two_le' K fZ hdim _),
-      finrank_cohomologyOverField_unit_zero_eq_one fZ,
-      ← genus_eq_finrank_cohomologyOverField_unit_one' K fZ, genus_baseChange k K _ fZ f hZ]
+  have hdeg : AlgebraicGeometry.invertibleCurveDegree K fZ hdim Lt = d := by
+    rw [AlgebraicGeometry.invertibleCurveDegree_eq_sub_of_isZero K fZ hdim Lt
+      (AlgebraicGeometry.isZero_cohomologyOverField_of_two_le' K fZ hdim Lt)
+      (AlgebraicGeometry.isZero_cohomologyOverField_of_two_le' K fZ hdim _),
+      AlgebraicGeometry.finrank_cohomologyOverField_unit_zero_eq_one fZ,
+      ← AlgebraicGeometry.genus_eq_finrank_cohomologyOverField_unit_one' K fZ, AlgebraicGeometry.genus_baseChange k K _ fZ f hZ]
     change (Module.finrank (T.residueField t) (fibreCohomology fT L t 0) : ℤ) -
       Module.finrank (T.residueField t) (fibreCohomology fT L t 1) - _ = _
     rw [hχ]
     ring
-  have hst : (Stacks.Divisors.sectionsOfTop Lt (pullbackGlobalSections (fT.fiberι t) L s)).eval
+  have hst : (Stacks.Divisors.sectionsOfTop Lt (AlgebraicGeometry.pullbackGlobalSections (fT.fiberι t) L s)).eval
       (op ⊤) ≠ 0 := by
     rw [Stacks.Divisors.sectionsOfTop_eval_top]
     exact hs t
-  have hdegΓ := invertibleCurveDegree_eq_finrank_globalSections_zeroScheme K fZ hdim Lt _ hst D
+  have hdegΓ := AlgebraicGeometry.invertibleCurveDegree_eq_finrank_globalSections_zeroScheme K fZ hdim Lt _ hst D
     (by
       rw [Stacks.Divisors.sectionsOfTop_eval_top]
       exact Stacks.Divisors.zeroScheme_pullback (fT.fiberι t) L s)
-  have hrank := isFiniteLocallyFreeOfRank_divisorSubscheme K fZ hdim D
+  have hrank := AlgebraicGeometry.isFiniteLocallyFreeOfRank_divisorSubscheme K fZ hdim D
   let : Algebra K Γ(D.subscheme, ⊤) :=
     ((Scheme.ΓSpecIso (.of K)).inv ≫ (D.subschemeι ≫ fZ).appTop).hom.toAlgebra
   rw [hdeg] at hdegΓ
@@ -207,13 +207,13 @@ include hT hs in
 `T`. -/
 theorem isFiniteLocallyFreeOfRank_zeroScheme (d : ℕ)
     (hχ : ∀ t : T, (Module.finrank (T.residueField t) (fibreCohomology fT L t 0) : ℤ) -
-      Module.finrank (T.residueField t) (fibreCohomology fT L t 1) = d + 1 - genus f) :
-    Stacks.Morphisms.IsFiniteLocallyFreeOfRank ((zeroScheme XT L s).subschemeι ≫ fT) d := by
+      Module.finrank (T.residueField t) (fibreCohomology fT L t 1) = d + 1 - AlgebraicGeometry.genus f) :
+    Stacks.Morphisms.IsFiniteLocallyFreeOfRank ((AlgebraicGeometry.zeroScheme XT L s).subschemeι ≫ fT) d := by
   have := isFiniteLocallyFree_zeroScheme f a gT fT hT L s hs
   refine isFiniteLocallyFreeOfRank_of_fibres _ d fun t => ?_
   have hsq : IsPullback (fT.fiberι t) (fT.fiberToSpecResidueField t) fT
       (T.fromSpecResidueField t) := IsPullback.of_hasPullback _ _
-  obtain ⟨q, hq⟩ := exists_isPullback_subschemeι_baseChange hsq (zeroScheme XT L s)
+  obtain ⟨q, hq⟩ := AlgebraicGeometry.exists_isPullback_subschemeι_baseChange hsq (AlgebraicGeometry.zeroScheme XT L s)
   exact ⟨_, _, q, hq, isFiniteLocallyFreeOfRank_comap_fiberι f a gT fT hT L s hs t d (hχ t)⟩
 
 end Stacks.PicardCurve

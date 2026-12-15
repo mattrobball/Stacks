@@ -65,9 +65,10 @@ they generate then contains the whole of `I₂^(d*n)`.
 * [Stacks Project, Tag 0GAL](https://stacks.math.columbia.edu/tag/0GAL)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 namespace Rig
 
@@ -211,3 +212,4 @@ end Engine
 end Rig
 
 end
+end Stacks

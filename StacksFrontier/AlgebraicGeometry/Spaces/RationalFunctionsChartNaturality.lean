@@ -29,17 +29,19 @@ evaluation from the other, and pulling the coordinate of an affine-line-valued p
 * [Stacks Project, Tag 0EMP](https://stacks.math.columbia.edu/tag/0EMP)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] pointTopology
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {X : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (hX : IsAlgebraicSpace B S hS X)
 
 /-- Evaluation of a rational function on a chart depends only on the morphism to `X`, not on
@@ -69,3 +71,4 @@ theorem evalSiteRingHom_naturality {W W' : BigFppfOver B S hS} {m : yoneda.obj W
 end AlgebraicGeometry.Space
 
 end
+end Stacks

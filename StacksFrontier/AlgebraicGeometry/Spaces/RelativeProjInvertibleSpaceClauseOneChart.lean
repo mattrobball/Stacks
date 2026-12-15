@@ -13,7 +13,7 @@ public import StacksFrontier.AlgebraicGeometry.Spaces.RelativeProjTwistDescent.P
 
 open CategoryTheory Opposite TopologicalSpace
 open AlgebraicGeometry
-open AlgebraicGeometry.Scheme.Modules (pullbackSection)
+open _root_.Stacks.AlgebraicGeometry.Scheme.Modules (pullbackSection)
 open Stacks.AlgebraicGeometry.RelativeProjBridge
 open Stacks.AlgebraicGeometry.RelativeProj
 open Stacks.AlgebraicGeometry.RelativeProjQcohSheaf
@@ -21,7 +21,7 @@ open Stacks.AlgebraicGeometry.CoherentMulSections (powCompare)
 open Stacks.AmpleProjectiveImmersion (tensorPowerModule)
 open Stacks.AlgebraicGeometry.ModuleLimits (pullbackComp_inv_val_app_pullbackSection canHom
   canHom_val_app_pullbackSection doublePullbackSection hom_ext_of_doublePullbackSection)
-open AlgebraicGeometry.Space (pullbackAdjointPsi)
+open _root_.Stacks.AlgebraicGeometry.Space (pullbackAdjointPsi)
 
 universe u
 
@@ -59,44 +59,44 @@ theorem thetaOnSection_val_app_pullbackSection (n : ℤ) (O : (relativeProj A).s
     (h : W ≤ (g ≫ P.globalMorphism (relativeProj A)) ⁻¹ᵁ O)
     (hV : W ≤ P.coveringOpen.ι ''ᵁ O') (z : ((twD A).algebra.piece n).val.obj (op O)) :
     (P.thetaOnSection g hg n).val.app (op W)
-        (pullbackSection (g ≫ P.globalMorphism (relativeProj A))
+        (AlgebraicGeometry.Scheme.Modules.pullbackSection (g ≫ P.globalMorphism (relativeProj A))
           ((twD A).algebra.piece n) O W h z) =
       (tensorPowerModule T P.L n).val.map (homOfLE hV).op
         ((P.theta.app n).val.app (op O')
-          (pullbackSection (P.globalMorphism (relativeProj A))
+          (AlgebraicGeometry.Scheme.Modules.pullbackSection (P.globalMorphism (relativeProj A))
             ((twD A).algebra.piece n) O O' hO' z)) := by
   have e1 : ((Scheme.Modules.pullbackComp g (P.globalMorphism (relativeProj A))).inv.app
         ((twD A).algebra.piece n)).val.app (op W)
-        (pullbackSection (g ≫ P.globalMorphism (relativeProj A))
+        (AlgebraicGeometry.Scheme.Modules.pullbackSection (g ≫ P.globalMorphism (relativeProj A))
           ((twD A).algebra.piece n) O W h z) =
-      pullbackSection g ((Stacks.Conormal.gradedPullback
+      AlgebraicGeometry.Scheme.Modules.pullbackSection g ((Stacks.Conormal.gradedPullback
           (P.globalMorphism (relativeProj A)) (twD A).algebra).piece n) O' W hW
-        (pullbackSection (P.globalMorphism (relativeProj A))
+        (AlgebraicGeometry.Scheme.Modules.pullbackSection (P.globalMorphism (relativeProj A))
           ((twD A).algebra.piece n) O O' hO' z) :=
     pullbackComp_inv_val_app_pullbackSection g (P.globalMorphism (relativeProj A))
       ((twD A).algebra.piece n) O O' W hO' hW h z
   have e2 := Scheme.Modules.pullbackSection_naturality g (P.theta.app n) O' W hW
-    (pullbackSection (P.globalMorphism (relativeProj A)) ((twD A).algebra.piece n) O O' hO' z)
+    (AlgebraicGeometry.Scheme.Modules.pullbackSection (P.globalMorphism (relativeProj A)) ((twD A).algebra.piece n) O O' hO' z)
   have e3 : ((Scheme.Modules.pullback g).map
         ((Scheme.Modules.restrictFunctorIsoPullback P.coveringOpen.ι).hom.app
           (tensorPowerModule T P.L n)) ≫
       (Scheme.Modules.pullbackComp g P.coveringOpen.ι).hom.app (tensorPowerModule T P.L n) ≫
       (Scheme.Modules.pullbackCongr hg).hom.app (tensorPowerModule T P.L n) ≫
       (Scheme.Modules.pullbackId T).hom.app (tensorPowerModule T P.L n)).val.app (op W)
-        (pullbackSection g
+        (AlgebraicGeometry.Scheme.Modules.pullbackSection g
           ((Stacks.AlgebraicGeometry.ProjChartGradedTriple.laurentOn P.L P.coveringOpen).piece n)
           O' W hW
           ((P.theta.app n).val.app (op O')
-            (pullbackSection (P.globalMorphism (relativeProj A))
+            (AlgebraicGeometry.Scheme.Modules.pullbackSection (P.globalMorphism (relativeProj A))
               ((twD A).algebra.piece n) O O' hO' z))) =
       (tensorPowerModule T P.L n).val.map (homOfLE hV).op
         ((P.theta.app n).val.app (op O')
-          (pullbackSection (P.globalMorphism (relativeProj A))
+          (AlgebraicGeometry.Scheme.Modules.pullbackSection (P.globalMorphism (relativeProj A))
             ((twD A).algebra.piece n) O O' hO' z)) :=
     AlgebraicGeometry.Space.sectionPieceChain_val_app_pullbackSection g hg
       (tensorPowerModule T P.L n) O' W hW hV
       ((P.theta.app n).val.app (op O')
-        (pullbackSection (P.globalMorphism (relativeProj A))
+        (AlgebraicGeometry.Scheme.Modules.pullbackSection (P.globalMorphism (relativeProj A))
           ((twD A).algebra.piece n) O O' hO' z))
   change ((Scheme.Modules.pullback g).map
         ((Scheme.Modules.restrictFunctorIsoPullback P.coveringOpen.ι).hom.app
@@ -107,7 +107,7 @@ theorem thetaOnSection_val_app_pullbackSection (n : ℤ) (O : (relativeProj A).s
       (((Scheme.Modules.pullback g).map (P.theta.app n)).val.app (op W)
         (((Scheme.Modules.pullbackComp g (P.globalMorphism (relativeProj A))).inv.app
             ((twD A).algebra.piece n)).val.app (op W)
-          (pullbackSection (g ≫ P.globalMorphism (relativeProj A))
+          (AlgebraicGeometry.Scheme.Modules.pullbackSection (g ≫ P.globalMorphism (relativeProj A))
             ((twD A).algebra.piece n) O W h z))) = _
   rw [e1, e2]
   exact e3
@@ -128,27 +128,27 @@ theorem pullbackAdjointPsi_val_app_pullbackSection {X Y : Scheme.{u}} (A : Sheaf
     (hW' : W ≤ ι ⁻¹ᵁ ((relativeProj A).toBase ⁻¹ᵁ V))
     (a : (A.piece (n : ℤ)).val.obj (op V)) :
     (AlgebraicGeometry.Space.pullbackAdjointPsi A ι f hf n).val.app (op W)
-        (pullbackSection f (A.piece (n : ℤ)) V W hW a) =
-      pullbackSection ι ((GradedPowerMap.twD A).algebra.piece (n : ℤ))
+        (AlgebraicGeometry.Scheme.Modules.pullbackSection f (A.piece (n : ℤ)) V W hW a) =
+      AlgebraicGeometry.Scheme.Modules.pullbackSection ι ((GradedPowerMap.twD A).algebra.piece (n : ℤ))
         ((relativeProj A).toBase ⁻¹ᵁ V) W hW' (GradedPowerMap.psiU A n V a) := by
   have e1 := Scheme.Modules.pullbackSection_congr hf (A.piece (n : ℤ)) V W hW hW' a
   have e2 : ((Scheme.Modules.pullbackComp ι (relativeProj A).toBase).inv.app
         (A.piece (n : ℤ))).val.app (op W)
-        (pullbackSection (ι ≫ (relativeProj A).toBase) (A.piece (n : ℤ)) V W hW' a) =
-      pullbackSection ι ((Scheme.Modules.pullback (relativeProj A).toBase).obj
+        (AlgebraicGeometry.Scheme.Modules.pullbackSection (ι ≫ (relativeProj A).toBase) (A.piece (n : ℤ)) V W hW' a) =
+      AlgebraicGeometry.Scheme.Modules.pullbackSection ι ((Scheme.Modules.pullback (relativeProj A).toBase).obj
           (A.piece (n : ℤ))) ((relativeProj A).toBase ⁻¹ᵁ V) W hW'
-        (pullbackSection (relativeProj A).toBase (A.piece (n : ℤ)) V
+        (AlgebraicGeometry.Scheme.Modules.pullbackSection (relativeProj A).toBase (A.piece (n : ℤ)) V
           ((relativeProj A).toBase ⁻¹ᵁ V) le_rfl a) :=
     pullbackComp_inv_val_app_pullbackSection ι (relativeProj A).toBase (A.piece (n : ℤ)) V
       ((relativeProj A).toBase ⁻¹ᵁ V) W le_rfl hW' hW' a
   have e3 := Scheme.Modules.pullbackSection_naturality ι
     (((Scheme.Modules.pullbackPushforwardAdjunction (relativeProj A).toBase).homEquiv _ _).symm
       ((GradedPowerMap.twD A).ψ n)) ((relativeProj A).toBase ⁻¹ᵁ V) W hW'
-    (pullbackSection (relativeProj A).toBase (A.piece (n : ℤ)) V
+    (AlgebraicGeometry.Scheme.Modules.pullbackSection (relativeProj A).toBase (A.piece (n : ℤ)) V
       ((relativeProj A).toBase ⁻¹ᵁ V) le_rfl a)
   have e4 : (((Scheme.Modules.pullbackPushforwardAdjunction (relativeProj A).toBase).homEquiv _
           _).symm ((GradedPowerMap.twD A).ψ n)).val.app (op ((relativeProj A).toBase ⁻¹ᵁ V))
-        (pullbackSection (relativeProj A).toBase (A.piece (n : ℤ)) V
+        (AlgebraicGeometry.Scheme.Modules.pullbackSection (relativeProj A).toBase (A.piece (n : ℤ)) V
           ((relativeProj A).toBase ⁻¹ᵁ V) le_rfl a) =
       GradedPowerMap.psiU A n V a := by
     have h := Stacks.AlgebraicGeometry.ModuleLimits.homEquiv_val_app (relativeProj A).toBase
@@ -162,7 +162,7 @@ theorem pullbackAdjointPsi_val_app_pullbackSection {X Y : Scheme.{u}} (A : Sheaf
       (((Scheme.Modules.pullbackComp ι (relativeProj A).toBase).inv.app
           (A.piece (n : ℤ))).val.app (op W)
         (((Scheme.Modules.pullbackCongr hf).hom.app (A.piece (n : ℤ))).val.app (op W)
-          (pullbackSection f (A.piece (n : ℤ)) V W hW a))) = _
+          (AlgebraicGeometry.Scheme.Modules.pullbackSection f (A.piece (n : ℤ)) V W hW a))) = _
   rw [e1, e2, e3, e4]
 
 namespace GradedPowerMap
@@ -220,11 +220,11 @@ theorem pullbackAdjointPsi_comp_thetaOnSection (d : ℕ)
   -- the value of `θ` on the pullback-unit section, from clause (1) on sections
   have hsh : ((Stacks.Conormal.gradedPullback (P.globalMorphism (relativeProj A))
           (twD A).algebra).piece (d : ℤ)).val.map (homOfLE hO').op
-        (pullbackSection (P.globalMorphism (relativeProj A)) ((twD A).algebra.piece (d : ℤ))
+        (AlgebraicGeometry.Scheme.Modules.pullbackSection (P.globalMorphism (relativeProj A)) ((twD A).algebra.piece (d : ℤ))
           ((relativeProj A).toBase ⁻¹ᵁ V)
           (P.globalMorphism (relativeProj A) ⁻¹ᵁ ((relativeProj A).toBase ⁻¹ᵁ V)) le_rfl
           (GradedPowerMap.psiU A d V a)) =
-      pullbackSection (P.globalMorphism (relativeProj A)) ((twD A).algebra.piece (d : ℤ))
+      AlgebraicGeometry.Scheme.Modules.pullbackSection (P.globalMorphism (relativeProj A)) ((twD A).algebra.piece (d : ℤ))
         ((relativeProj A).toBase ⁻¹ᵁ V) (P.toBase ⁻¹ᵁ V) hO' (GradedPowerMap.psiU A d V a) :=
     Stacks.AlgebraicGeometry.ModuleLimits.pullbackSection_shrink
       (P.globalMorphism (relativeProj A)) ((twD A).algebra.piece (d : ℤ))
@@ -232,11 +232,11 @@ theorem pullbackAdjointPsi_comp_thetaOnSection (d : ℕ)
       (P.globalMorphism (relativeProj A) ⁻¹ᵁ ((relativeProj A).toBase ⁻¹ᵁ V))
       (P.toBase ⁻¹ᵁ V) le_rfl hO' hO' (GradedPowerMap.psiU A d V a)
   have hnat := PresheafOfModules.naturality_apply (P.theta.app (d : ℤ)).val (homOfLE hO').op
-    (pullbackSection (P.globalMorphism (relativeProj A)) ((twD A).algebra.piece (d : ℤ))
+    (AlgebraicGeometry.Scheme.Modules.pullbackSection (P.globalMorphism (relativeProj A)) ((twD A).algebra.piece (d : ℤ))
       ((relativeProj A).toBase ⁻¹ᵁ V)
       (P.globalMorphism (relativeProj A) ⁻¹ᵁ ((relativeProj A).toBase ⁻¹ᵁ V)) le_rfl
       (GradedPowerMap.psiU A d V a))
-  have hself : pullbackSection (P.globalMorphism (relativeProj A))
+  have hself : AlgebraicGeometry.Scheme.Modules.pullbackSection (P.globalMorphism (relativeProj A))
         ((twD A).algebra.piece (d : ℤ)) ((relativeProj A).toBase ⁻¹ᵁ V)
         (P.globalMorphism (relativeProj A) ⁻¹ᵁ ((relativeProj A).toBase ⁻¹ᵁ V)) le_rfl
         (GradedPowerMap.psiU A d V a) =
@@ -264,7 +264,7 @@ theorem pullbackAdjointPsi_comp_thetaOnSection (d : ℕ)
   -- assemble
   have hR : (((Scheme.Modules.pullbackPushforwardAdjunction f).homEquiv _ _).symm
         (P.ψ d)).val.app (op (f ⁻¹ᵁ V))
-        (pullbackSection f (A.piece (d : ℤ)) V (f ⁻¹ᵁ V) le_rfl a) = P.value d V a := by
+        (AlgebraicGeometry.Scheme.Modules.pullbackSection f (A.piece (d : ℤ)) V (f ⁻¹ᵁ V) le_rfl a) = P.value d V a := by
     have h := Stacks.AlgebraicGeometry.ModuleLimits.homEquiv_val_app f
       (((Scheme.Modules.pullbackPushforwardAdjunction f).homEquiv _ _).symm (P.ψ d)) V a
     rw [Equiv.apply_symm_apply] at h
@@ -272,11 +272,11 @@ theorem pullbackAdjointPsi_comp_thetaOnSection (d : ℕ)
   change (P.thetaOnSection g hg (d : ℤ)).val.app (op (f ⁻¹ᵁ V))
         ((AlgebraicGeometry.Space.pullbackAdjointPsi A
             (g ≫ P.globalMorphism (relativeProj A)) f hf d).val.app (op (f ⁻¹ᵁ V))
-          (pullbackSection f (A.piece (d : ℤ)) V (f ⁻¹ᵁ V) le_rfl a)) =
+          (AlgebraicGeometry.Scheme.Modules.pullbackSection f (A.piece (d : ℤ)) V (f ⁻¹ᵁ V) le_rfl a)) =
       (powCompare P.L d).hom.val.app (op (f ⁻¹ᵁ V))
         ((((Scheme.Modules.pullbackPushforwardAdjunction f).homEquiv _ _).symm
             (P.ψ d)).val.app (op (f ⁻¹ᵁ V))
-          (pullbackSection f (A.piece (d : ℤ)) V (f ⁻¹ᵁ V) le_rfl a))
+          (AlgebraicGeometry.Scheme.Modules.pullbackSection f (A.piece (d : ℤ)) V (f ⁻¹ᵁ V) le_rfl a))
   rw [hA1, hA2, hR, ← hsh, hnat, hself]
   change (tensorPowerModule T P.L (d : ℤ)).val.map (homOfLE hV).op
       ((tensorPowerModule T P.L (d : ℤ)).val.map
@@ -317,22 +317,22 @@ theorem pullback_map_pullbackAdjointPsi_comp_canHom {X Y Z : Scheme.{u}}
     exact h2
   have hL1 := Scheme.Modules.pullbackSection_naturality c (pullbackAdjointPsi A ι fX hfX n)
     (fX ⁻¹ᵁ V) (c ⁻¹ᵁ (fX ⁻¹ᵁ V)) le_rfl
-    (pullbackSection fX (A.piece (n : ℤ)) V (fX ⁻¹ᵁ V) le_rfl a)
+    (AlgebraicGeometry.Scheme.Modules.pullbackSection fX (A.piece (n : ℤ)) V (fX ⁻¹ᵁ V) le_rfl a)
   have hL2 := pullbackAdjointPsi_val_app_pullbackSection A ι fX hfX n V (fX ⁻¹ᵁ V) le_rfl hw a
   have hL3 : (canHom c ι ι' hι' ((GradedPowerMap.twD A).algebra.piece (n : ℤ))).val.app
         (op (c ⁻¹ᵁ (fX ⁻¹ᵁ V)))
-        (pullbackSection c ((Scheme.Modules.pullback ι).obj
+        (AlgebraicGeometry.Scheme.Modules.pullbackSection c ((Scheme.Modules.pullback ι).obj
             ((GradedPowerMap.twD A).algebra.piece (n : ℤ))) (fX ⁻¹ᵁ V) (c ⁻¹ᵁ (fX ⁻¹ᵁ V)) le_rfl
-          (pullbackSection ι ((GradedPowerMap.twD A).algebra.piece (n : ℤ))
+          (AlgebraicGeometry.Scheme.Modules.pullbackSection ι ((GradedPowerMap.twD A).algebra.piece (n : ℤ))
             ((relativeProj A).toBase ⁻¹ᵁ V) (fX ⁻¹ᵁ V) hw (GradedPowerMap.psiU A n V a))) =
-      pullbackSection ι' ((GradedPowerMap.twD A).algebra.piece (n : ℤ))
+      AlgebraicGeometry.Scheme.Modules.pullbackSection ι' ((GradedPowerMap.twD A).algebra.piece (n : ℤ))
         ((relativeProj A).toBase ⁻¹ᵁ V) (c ⁻¹ᵁ (fX ⁻¹ᵁ V)) h3 (GradedPowerMap.psiU A n V a) :=
     canHom_val_app_pullbackSection c ι ι' hι'
       ((GradedPowerMap.twD A).algebra.piece (n : ℤ)) ((relativeProj A).toBase ⁻¹ᵁ V)
       (fX ⁻¹ᵁ V) (c ⁻¹ᵁ (fX ⁻¹ᵁ V)) hw le_rfl h3 (GradedPowerMap.psiU A n V a)
   have hR1 : (canHom c fX fZ hfZ (A.piece (n : ℤ))).val.app (op (c ⁻¹ᵁ (fX ⁻¹ᵁ V)))
         (doublePullbackSection c fX (A.piece (n : ℤ)) V a) =
-      pullbackSection fZ (A.piece (n : ℤ)) V (c ⁻¹ᵁ (fX ⁻¹ᵁ V)) h2 a :=
+      AlgebraicGeometry.Scheme.Modules.pullbackSection fZ (A.piece (n : ℤ)) V (c ⁻¹ᵁ (fX ⁻¹ᵁ V)) h2 a :=
     canHom_val_app_pullbackSection c fX fZ hfZ (A.piece (n : ℤ)) V (fX ⁻¹ᵁ V)
       (c ⁻¹ᵁ (fX ⁻¹ᵁ V)) le_rfl le_rfl h2 a
   have hR2 := pullbackAdjointPsi_val_app_pullbackSection A ι' fZ hfZ' n V

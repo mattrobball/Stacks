@@ -100,7 +100,7 @@ universe v u
 
 namespace Stacks.EtaleCohomology.QcqsLimitCohomology
 
-open AlgebraicGeometry Stacks.EtaleCohomology.AffineLimitCohomology
+open _root_.AlgebraicGeometry Stacks.EtaleCohomology.AffineLimitCohomology
 open CategoryTheory.Sites.InverseSystem
 
 /-! ### Affine opens as objects of the small affine etale site -/
@@ -117,7 +117,7 @@ entry point for the quasi-compact case. -/
 def objOfAffineOpen (U : S.Opens) (hU : AlgebraicGeometry.IsAffineOpen U) :
     AlgebraicGeometry.SmallAffineEtale B S hS :=
   haveI : IsAffine (U : Scheme.{u}) := hU
-  haveI hc : B.Contains (U : Scheme.{u}) := Scheme.size_lt_of_isOpenImmersion U.ι hS
+  haveI hc : B.Contains (U : Scheme.{u}) := AlgebraicGeometry.Scheme.size_lt_of_isOpenImmersion U.ι hS
   ⟨⟨Over.mk (B.inclusion.preimage (X := B.obj (U : Scheme.{u}) hc) (Y := B.obj S hS) U.ι), by
       change AlgebraicGeometry.Etale (B.inclusion.map (B.inclusion.preimage _))
       rw [Functor.map_preimage]

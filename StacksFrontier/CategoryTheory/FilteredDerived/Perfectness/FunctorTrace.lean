@@ -42,7 +42,8 @@ computes `Tr_A(g⁻¹ ∘ f)` from the trace over `A[G]`.
 
 @[expose] public noncomputable section
 
-open CategoryTheory Limits
+namespace Stacks
+open _root_.CategoryTheory Limits
 open scoped BigOperators
 
 universe u v u' w
@@ -385,3 +386,4 @@ theorem perfectDerivedTrace_functor (K : PerfectDerivedCategory.{u, max u v} R)
 end Functor
 
 end CategoryTheory.FilteredDerived
+end Stacks

@@ -81,8 +81,8 @@ variable {X Y : Scheme.{u}} (f : X ⟶ Y)
 
 /-- **The topos pushforward of sheaves of commutative rings along `f` is restriction along the
 inverse image of opens**, componentwise `Stacks.Sheaves.ToposPullback.restrictionCommRingIso`. -/
-def zariskiPushforwardCommRingIso :
-    pushforwardCommRingFunctor.{u, u, u, u, u, u} f.zariskiRingedToposHom.toToposHom ≅
+def _root_.Stacks.AlgebraicGeometry.Scheme.Hom.zariskiPushforwardCommRingIso :
+    pushforwardCommRingFunctor.{u, u, u, u, u, u} (Stacks.AlgebraicGeometry.Scheme.Hom.zariskiRingedToposHom f).toToposHom ≅
       TopCat.Sheaf.pushforward CommRingCat.{u} f.base :=
   NatIso.ofComponents
     (fun O ↦ restrictionCommRingIso (Opens.grothendieckTopology ↥Y)
@@ -92,42 +92,42 @@ def zariskiPushforwardCommRingIso :
 
 /-- The inverse image of sheaves of commutative rings on spaces is left adjoint to the topos
 pushforward along `f`. -/
-def inverseImageSheafAdjunction :
+def _root_.Stacks.AlgebraicGeometry.Scheme.Hom.inverseImageSheafAdjunction :
     TopCat.Sheaf.pullback CommRingCat.{u} f.base ⊣
-      pushforwardCommRingFunctor.{u, u, u, u, u, u} f.zariskiRingedToposHom.toToposHom :=
+      pushforwardCommRingFunctor.{u, u, u, u, u, u} (Stacks.AlgebraicGeometry.Scheme.Hom.zariskiRingedToposHom f).toToposHom :=
   (TopCat.Sheaf.pullbackPushforwardAdjunction CommRingCat.{u} f.base).ofNatIsoRight
-    (zariskiPushforwardCommRingIso f).symm
+    (Stacks.AlgebraicGeometry.Scheme.Hom.zariskiPushforwardCommRingIso f).symm
 
 /-- **The two inverse images of `𝒪_Y` agree**: the topos inverse image of sheaves of commutative
 rings along `f` and the inverse image of sheaves on spaces, both left adjoint to restriction
 along the inverse image of opens. -/
-def inverseImageSheafIso :
-    (inverseImageCommRingFunctor.{u, u, u, u, u, u} f.zariskiRingedToposHom.toToposHom).obj
-        Y.zariskiRingedTopos.O ≅
+def _root_.Stacks.AlgebraicGeometry.Scheme.Hom.inverseImageSheafIso :
+    (inverseImageCommRingFunctor.{u, u, u, u, u, u} (Stacks.AlgebraicGeometry.Scheme.Hom.zariskiRingedToposHom f).toToposHom).obj
+        (Stacks.AlgebraicGeometry.Scheme.zariskiRingedTopos Y).O ≅
       inverseImageSheaf f.toLRSHom.toShHom :=
-  ((commRingImageAdjunction f.zariskiRingedToposHom.toToposHom).leftAdjointUniq
-    (inverseImageSheafAdjunction f)).app Y.sheaf
+  ((commRingImageAdjunction (Stacks.AlgebraicGeometry.Scheme.Hom.zariskiRingedToposHom f).toToposHom).leftAdjointUniq
+    (Stacks.AlgebraicGeometry.Scheme.Hom.inverseImageSheafAdjunction f)).app Y.sheaf
 
 /-- **The identification of the two inverse images carries the structure map of the morphism of
 Zariski ringed topoi to the structure map `f^{-1}𝒪_Y ⟶ 𝒪_X` of the morphism of ringed spaces.**
 Both are adjuncts of `f^♯`. -/
-theorem inverseImageSheafIso_hom_fSharpInverseImage :
-    (inverseImageSheafIso f).hom ≫ inverseImageStructureMap f.toLRSHom.toShHom =
-      f.zariskiRingedToposHom.fSharpInverseImage := by
-  have h := Adjunction.leftAdjointUniq_hom_app_comp_homEquiv_symm
-    (commRingImageAdjunction f.zariskiRingedToposHom.toToposHom) (inverseImageSheafAdjunction f)
-    f.zariskiRingedToposHom.fSharp
-  have h2 : (inverseImageSheafAdjunction f).homEquiv _ _
-      (inverseImageStructureMap f.toLRSHom.toShHom) = f.zariskiRingedToposHom.fSharp := by
+theorem _root_.Stacks.AlgebraicGeometry.Scheme.Hom.inverseImageSheafIso_hom_fSharpInverseImage :
+    (Stacks.AlgebraicGeometry.Scheme.Hom.inverseImageSheafIso f).hom ≫ inverseImageStructureMap f.toLRSHom.toShHom =
+      (Stacks.AlgebraicGeometry.Scheme.Hom.zariskiRingedToposHom f).fSharpInverseImage := by
+  have h := Stacks.CategoryTheory.Adjunction.leftAdjointUniq_hom_app_comp_homEquiv_symm
+    (commRingImageAdjunction (Stacks.AlgebraicGeometry.Scheme.Hom.zariskiRingedToposHom f).toToposHom) (Stacks.AlgebraicGeometry.Scheme.Hom.inverseImageSheafAdjunction f)
+    (Stacks.AlgebraicGeometry.Scheme.Hom.zariskiRingedToposHom f).fSharp
+  have h2 : (Stacks.AlgebraicGeometry.Scheme.Hom.inverseImageSheafAdjunction f).homEquiv _ _
+      (inverseImageStructureMap f.toLRSHom.toShHom) = (Stacks.AlgebraicGeometry.Scheme.Hom.zariskiRingedToposHom f).fSharp := by
     refine (Adjunction.homEquiv_ofNatIsoRight_apply
       (TopCat.Sheaf.pullbackPushforwardAdjunction CommRingCat.{u} f.base)
-      (zariskiPushforwardCommRingIso f).symm
+      (Stacks.AlgebraicGeometry.Scheme.Hom.zariskiPushforwardCommRingIso f).symm
       (inverseImageStructureMap f.toLRSHom.toShHom)).trans ?_
-    refine (congrArg (fun t ↦ t ≫ (zariskiPushforwardCommRingIso f).symm.hom.app X.sheaf)
+    refine (congrArg (fun t ↦ t ≫ (Stacks.AlgebraicGeometry.Scheme.Hom.zariskiPushforwardCommRingIso f).symm.hom.app X.sheaf)
       (Stacks.Sheaves.RingedSpaceDifferentials.homEquiv_inverseImageStructureMap
         f.toLRSHom.toShHom)).trans ?_
     rfl
-  have h3 : ((inverseImageSheafAdjunction f).homEquiv _ _).symm f.zariskiRingedToposHom.fSharp =
+  have h3 : ((Stacks.AlgebraicGeometry.Scheme.Hom.inverseImageSheafAdjunction f).homEquiv _ _).symm (Stacks.AlgebraicGeometry.Scheme.Hom.zariskiRingedToposHom f).fSharp =
       inverseImageStructureMap f.toLRSHom.toShHom := by
     rw [← h2]
     exact Equiv.symm_apply_apply _ _
@@ -137,34 +137,34 @@ theorem inverseImageSheafIso_hom_fSharpInverseImage :
 /-- **`NL_{𝒪_X/f^{-1}𝒪_Y}` for the morphism of Zariski ringed topoi of `f`**, with module sections
 in `Type z` joined with `Type u`: the naive cotangent complex of the structure map of
 `AlgebraicGeometry.Scheme.Hom.zariskiRingedToposHom f` in inverse-image form. -/
-def toposNaiveCotangentComplex :
+def _root_.Stacks.AlgebraicGeometry.Scheme.Hom.toposNaiveCotangentComplex :
     CochainComplex (_root_.SheafOfModules.{max u z} (Stacks.SheafOfModules.Tensor.ringSheaf
-      X.zariskiRingedTopos.O)) ℤ :=
-  Stacks.SheafOfModules.naiveCotangentComplex.{u, u, u, z} X.zariskiRingedTopos.J
-    ((inverseImageCommRingFunctor.{u, u, u, u, u, u} f.zariskiRingedToposHom.toToposHom).obj
-      Y.zariskiRingedTopos.O)
-    X.zariskiRingedTopos.O f.zariskiRingedToposHom.fSharpInverseImage
+      (Stacks.AlgebraicGeometry.Scheme.zariskiRingedTopos X).O)) ℤ :=
+  Stacks.SheafOfModules.naiveCotangentComplex.{u, u, u, z} (Stacks.AlgebraicGeometry.Scheme.zariskiRingedTopos X).J
+    ((inverseImageCommRingFunctor.{u, u, u, u, u, u} (Stacks.AlgebraicGeometry.Scheme.Hom.zariskiRingedToposHom f).toToposHom).obj
+      (Stacks.AlgebraicGeometry.Scheme.zariskiRingedTopos Y).O)
+    (Stacks.AlgebraicGeometry.Scheme.zariskiRingedTopos X).O (Stacks.AlgebraicGeometry.Scheme.Hom.zariskiRingedToposHom f).fSharpInverseImage
 
 /-- **The topos model of `NL_{X/Y}` is `NL_{X/Y}`**, at any module universe: the chain map of
 Stacks 08TX attached to the identification
 `AlgebraicGeometry.Scheme.Hom.inverseImageSheafIso` of the two inverse images of `𝒪_Y` and the
 identity of `𝒪_X`, which is an isomorphism. -/
-def toposNaiveCotangentComplexIso :
-    toposNaiveCotangentComplex.{z} f ≅
+def _root_.Stacks.AlgebraicGeometry.Scheme.Hom.toposNaiveCotangentComplexIso :
+    Stacks.AlgebraicGeometry.Scheme.Hom.toposNaiveCotangentComplex.{z} f ≅
       Stacks.SheafOfModules.naiveCotangentComplex.{u, u, u, z}
-        X.zariskiRingedTopos.J (inverseImageSheaf f.toLRSHom.toShHom) X.zariskiRingedTopos.O
+        (Stacks.AlgebraicGeometry.Scheme.zariskiRingedTopos X).J (inverseImageSheaf f.toLRSHom.toShHom) (Stacks.AlgebraicGeometry.Scheme.zariskiRingedTopos X).O
         (inverseImageStructureMap f.toLRSHom.toShHom) :=
-  Stacks.SheafOfModules.naiveCotangentComplexIsoOfBase.{z, u} X.zariskiRingedTopos.J _ _
-    X.zariskiRingedTopos.O f.zariskiRingedToposHom.fSharpInverseImage
-    (inverseImageStructureMap f.toLRSHom.toShHom) (inverseImageSheafIso f)
-    (inverseImageSheafIso_hom_fSharpInverseImage f).symm
+  Stacks.SheafOfModules.naiveCotangentComplexIsoOfBase.{z, u} (Stacks.AlgebraicGeometry.Scheme.zariskiRingedTopos X).J _ _
+    (Stacks.AlgebraicGeometry.Scheme.zariskiRingedTopos X).O (Stacks.AlgebraicGeometry.Scheme.Hom.zariskiRingedToposHom f).fSharpInverseImage
+    (inverseImageStructureMap f.toLRSHom.toShHom) (Stacks.AlgebraicGeometry.Scheme.Hom.inverseImageSheafIso f)
+    (Stacks.AlgebraicGeometry.Scheme.Hom.inverseImageSheafIso_hom_fSharpInverseImage f).symm
 
 /-- `NL_{X/Y}` of Stacks 0D0H (`AlgebraicGeometry.Scheme.naiveCotangentComplex`), written on
 the Zariski ringed topos of `X`. -/
-theorem naiveCotangentComplex_eq_zariski :
-    Scheme.naiveCotangentComplex f =
+theorem _root_.Stacks.AlgebraicGeometry.Scheme.Hom.naiveCotangentComplex_eq_zariski :
+    Stacks.AlgebraicGeometry.Scheme.naiveCotangentComplex f =
       Stacks.SheafOfModules.naiveCotangentComplex.{u, u, u, u}
-        X.zariskiRingedTopos.J (inverseImageSheaf f.toLRSHom.toShHom) X.zariskiRingedTopos.O
+        (Stacks.AlgebraicGeometry.Scheme.zariskiRingedTopos X).J (inverseImageSheaf f.toLRSHom.toShHom) (Stacks.AlgebraicGeometry.Scheme.zariskiRingedTopos X).O
         (inverseImageStructureMap f.toLRSHom.toShHom) :=
   rfl
 
@@ -172,9 +172,9 @@ theorem naiveCotangentComplex_eq_zariski :
 `Type u` to module sections in `Type (u + 1)`.  It is stated without a type ascription: elaborating
 the general isomorphism against the spelled-out type exhausts the elaborator's budget, while
 checking the two types defeq afterwards does not. -/
-def zariskiNaiveCotangentComplexULiftIso :=
+def _root_.Stacks.AlgebraicGeometry.Scheme.Hom.zariskiNaiveCotangentComplexULiftIso :=
   Stacks.SheafOfModules.naiveCotangentComplexULiftIso.{u, u, u, u, u + 1}
-    X.zariskiRingedTopos.J (inverseImageSheaf f.toLRSHom.toShHom) X.zariskiRingedTopos.O
+    (Stacks.AlgebraicGeometry.Scheme.zariskiRingedTopos X).J (inverseImageSheaf f.toLRSHom.toShHom) (Stacks.AlgebraicGeometry.Scheme.zariskiRingedTopos X).O
     (inverseImageStructureMap f.toLRSHom.toShHom)
 
 /-- **The topos model of `NL_{X/Y}` with module sections in `Type (u + 1)` is the universe lift
@@ -182,11 +182,11 @@ of `NL_{X/Y}`**: `AlgebraicGeometry.Scheme.Hom.toposNaiveCotangentComplexIso` at
 followed by `AlgebraicGeometry.Scheme.Hom.zariskiNaiveCotangentComplexULiftIso`, which identifies
 the naive cotangent complex with module sections in `Type (u + 1)` with the universe lift of the
 one with module sections in `Type u`. -/
-def toposNaiveCotangentComplexULiftIso :
-    toposNaiveCotangentComplex.{u + 1} f ≅
-      ((_root_.SheafOfModules.uliftFunctor.{u, u, u, u, u + 1}).mapHomologicalComplex
-        (ComplexShape.up ℤ)).obj (Scheme.naiveCotangentComplex f) :=
-  toposNaiveCotangentComplexIso.{u + 1} f ≪≫ zariskiNaiveCotangentComplexULiftIso f
+def _root_.Stacks.AlgebraicGeometry.Scheme.Hom.toposNaiveCotangentComplexULiftIso :
+    Stacks.AlgebraicGeometry.Scheme.Hom.toposNaiveCotangentComplex.{u + 1} f ≅
+      ((Stacks.SheafOfModules.uliftFunctor.{u, u, u, u, u + 1}).mapHomologicalComplex
+        (ComplexShape.up ℤ)).obj (Stacks.AlgebraicGeometry.Scheme.naiveCotangentComplex f) :=
+  Stacks.AlgebraicGeometry.Scheme.Hom.toposNaiveCotangentComplexIso.{u + 1} f ≪≫ Stacks.AlgebraicGeometry.Scheme.Hom.zariskiNaiveCotangentComplexULiftIso f
 
 end AlgebraicGeometry.Scheme.Hom
 

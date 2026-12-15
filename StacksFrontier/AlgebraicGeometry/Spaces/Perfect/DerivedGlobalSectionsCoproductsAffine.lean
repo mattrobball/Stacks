@@ -50,6 +50,7 @@ and it reduces unbounded families to bounded below ones
 * [Stacks Project, Tag 03M1](https://stacks.math.columbia.edu/tag/03M1)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.modulePushforward_additive
 attribute [local instance] AlgebraicGeometry.Space.qcohDerivedProp_isTriangulated
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
@@ -58,11 +59,12 @@ attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsL
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Pretriangulated Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.Pretriangulated Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] HasDerivedCategory.standard
 -- The locally small model's instances are for small sites; they leave universes undetermined
@@ -70,7 +72,7 @@ attribute [local instance] HasDerivedCategory.standard
 attribute [-instance] SheafOfModules.hasCoproducts_derivedCategory
 attribute [local instance] hasCoproducts_derivedCategory_modules
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **Quasi-coherent `𝒪_X`-modules form a weak Serre subcategory** (Stacks 03M1, clauses (3) and
 (4)), at the module universe of the structure rings and with no hypothesis. -/
@@ -128,11 +130,11 @@ theorem isIso_sigmaComparison_rightDerived_pushforwardGlobalSections_of_isAffine
     Stacks.Perfect.CechAugmentation.isTriangulated_of_isRightDerivedFunctor F RF α
   have hcomp : ∀ I : CochainComplex (Modules.{u, u} B S hS Y.obj Y.property) ℤ, I.IsKInjective →
       IsIso (α.app ((HomotopyCategory.quotient _ (ComplexShape.up ℤ)).obj I)) := fun I hI ↦
-    (Functor.hasPointwiseRightDerivedFunctor_and_isIso_app_of_exists_quasiIso_isKInjective
+    (CategoryTheory.Functor.hasPointwiseRightDerivedFunctor_and_isIso_app_of_exists_quasiIso_isKInjective
       (F.mapHomotopyCategory (ComplexShape.up ℤ) ⋙ DerivedCategory.Qh) hres).2
         DerivedCategory.Qh RF α I hI
   -- the higher derived functors of `F` vanish on quasi-coherent modules
-  have hvan : ∀ M : Modules.{u, u} B S hS Y.obj Y.property, M.IsQuasicoherentOnSite →
+  have hvan : ∀ M : Modules.{u, u} B S hS Y.obj Y.property, (SheafOfModules.IsQuasicoherentOnSite M) →
       ∀ n : ℕ, 0 < n → IsZero ((F.rightDerived n).obj M) := fun M hM n hn ↦
     (isZero_rightDerived_sectionsFunctor_of_isAffineChart B S hS Y.obj Y.property M hM _ hUaff n
         hn).of_iso
@@ -153,15 +155,15 @@ theorem isIso_sigmaComparison_rightDerived_pushforwardGlobalSections_of_isAffine
       Stacks.Sites.sheafOfModules_sections_preserves_coproducts _ _ _
         (isQuasiCompactObject_of_isAffine B S hS Y.obj _ hUaff) J
     have : PreservesColimitsOfShape (Discrete J) F := preservesColimitsOfShape_of_natIso eF.symm
-    exact isIso_sigmaComparison_of_preservesColimit _ M inferInstance
+    exact CategoryTheory.Limits.isIso_sigmaComparison_of_preservesColimit _ M inferInstance
   -- quasi-coherence, `D_QCoh` and the instances on direct sums
   let 𝒜 := SheafOfModules.isQuasicoherentOnSite.{u + 1, u, u, u}
     ((Stacks.SheafOfModules.Tensor.ringSheaf (smallEtaleRingedSite B S hS Y.obj Y.property).O))
   have hWS := isWeakSerre_quasicoherentSheaves_ringUniverse B S hS Y
   let P := qcohDerivedProp B S hS Y
   have hsumq : ∀ M : J → Modules.{u, u} B S hS Y.obj Y.property, (∀ j,
-      (M j).IsQuasicoherentOnSite) →
-      (∐ M).IsQuasicoherentOnSite := fun M hM ↦
+      (SheafOfModules.IsQuasicoherentOnSite (M j))) →
+      (SheafOfModules.IsQuasicoherentOnSite (∐ M)) := fun M hM ↦
     isQuasicoherentOnSite_of_isColimit_cofan B S hS Y.obj Y.property _ (colimit.isColimit _) hM
   have : P.IsClosedUnderColimitsOfShape (Discrete J) :=
     isClosedUnderCoproducts_quasicoherentDerivedCategory B S hS Y.obj Y.property J hsumq
@@ -193,8 +195,8 @@ theorem isIso_sigmaComparison_rightDerived_pushforwardGlobalSections_of_isAffine
       Stacks.DerivedFunctor.Coproducts.isIso_sigmaComparison_singleFunctor_of_rightDerived
         F RF α hres a M (hsum M)
         (fun n hn ↦ ⟨fun j ↦ hvan _ (hM j) n hn, hvan _ (hsumq M hM) n hn⟩)
-  have hRF : ∀ M : Modules.{u, u} B S hS Y.obj Y.property, M.IsQuasicoherentOnSite →
-      ∀ p : ℤ, ((1 : ℕ) : ℤ) ≤ p → IsZero ((F.rightDerivedPlus p).obj M) := by
+  have hRF : ∀ M : Modules.{u, u} B S hS Y.obj Y.property, (SheafOfModules.IsQuasicoherentOnSite M) →
+      ∀ p : ℤ, ((1 : ℕ) : ℤ) ≤ p → IsZero (((CategoryTheory.Functor.rightDerivedPlus F p)).obj M) := by
     intro M hM p hp
     obtain ⟨n, rfl⟩ : ∃ n : ℕ, p = n := ⟨p.toNat, by omega⟩
     exact (hvan M hM n (by omega)).of_iso (CategoryTheory.rightDerivedPlusObjIso F M n)
@@ -221,8 +223,9 @@ theorem isIso_sigmaComparison_rightDerived_pushforwardGlobalSections_of_isAffine
     preservesColimit_of_preserves_colimit_cocone
       (isColimitOfPreserves P.ι (colimit.isColimit (Discrete.functor K')))
       (isColimitOfPreserves (P.ι ⋙ RF) (colimit.isColimit (Discrete.functor K')))
-  exact isIso_sigmaComparison_of_preservesColimit RF K ((hdiag K').2 h₃)
+  exact CategoryTheory.Limits.isIso_sigmaComparison_of_preservesColimit RF K ((hdiag K').2 h₃)
 
 end AlgebraicGeometry.Space
 
 end
+end Stacks

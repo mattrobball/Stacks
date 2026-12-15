@@ -55,7 +55,7 @@ theorem derivedSheafHomTensorEquiv_naturality_source
     derivedSheafHomTensorEquiv Rc A' B Z (u ≫ h) =
       ((derivedTensor Rc).map u).app B ≫ derivedSheafHomTensorEquiv Rc A B Z h := by
   rw [derivedSheafHomTensorEquiv_eq Rc A' B Z, derivedSheafHomTensorEquiv_eq Rc A B Z,
-    RingedSite.derivedCurryHomEquiv_naturality_source (ringedSite Rc) u h]
+    AlgebraicGeometry.RingedSite.derivedCurryHomEquiv_naturality_source (ringedSite Rc) u h]
 
 end Stacks.SheafOfModules
 

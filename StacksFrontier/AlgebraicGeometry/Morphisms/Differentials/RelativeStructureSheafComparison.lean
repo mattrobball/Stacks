@@ -48,16 +48,19 @@ presheaf-level left Kan extension along `(Opens.map f.base).op` are filtered.
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits TopologicalSpace
+namespace Stacks
+open _root_.CategoryTheory CategoryTheory.Limits TopologicalSpace
   RingedSpaceModuleAdjunction
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
 namespace Scheme.Hom
+open scoped _root_.AlgebraicGeometry.Scheme _root_.AlgebraicGeometry.Scheme.Hom
 
-variable {X Y : Scheme.{u}} (f : X ⟶ Y)
+variable {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y)
 
 /-- The morphism of sheaves of commutative rings `𝒪_Y ⟶ f_*𝒪_X` attached to a morphism of
 schemes. -/
@@ -70,7 +73,7 @@ target, formed in sheaves of commutative rings. -/
 noncomputable def relativeStructureSheafMapCommRingCat :
     (TopCat.Sheaf.pullback CommRingCat.{u} f.base).obj Y.sheaf ⟶ X.sheaf :=
   ((TopCat.Sheaf.pullbackPushforwardAdjunction CommRingCat.{u} f.base).homEquiv _ _).symm
-    f.toCommRingCatSheafHom
+    (Hom.toCommRingCatSheafHom f)
 
 /-- The comparison between the inverse image of `𝒪_Y` formed in sheaves of rings and the inverse
 image formed in sheaves of commutative rings. -/
@@ -86,7 +89,7 @@ noncomputable def inverseImageRingSheafComparison :
 functor `CommRingCat ⥤ RingCat`. -/
 lemma inverseImageRingSheafComparison_hom :
     (inverseImageRingSheafComparison f).hom =
-      Functor.sheafPullbackSheafComposeHom (Opens.map f.base) CommRingCat.{u}
+      CategoryTheory.Functor.sheafPullbackSheafComposeHom (Opens.map f.base) CommRingCat.{u}
         (Opens.grothendieckTopology (Y.carrier : TopCat.{u}))
         (Opens.grothendieckTopology (X.carrier : TopCat.{u}))
         (forget₂ CommRingCat.{u} RingCat.{u}) Y.sheaf :=
@@ -105,13 +108,13 @@ theorem inverseImageRingSheafComparison_codomain :
 composed with the identification of pushforwards, is `toRingCatSheafHom f`. -/
 theorem sheafCompose_map_toCommRingCatSheafHom :
     (sheafCompose (Opens.grothendieckTopology (Y.carrier : TopCat.{u}))
-          (forget₂ CommRingCat.{u} RingCat.{u})).map f.toCommRingCatSheafHom ≫
-        (Functor.sheafComposeSheafPushforwardIso (Opens.map f.base) CommRingCat.{u}
+          (forget₂ CommRingCat.{u} RingCat.{u})).map (Hom.toCommRingCatSheafHom f) ≫
+        (CategoryTheory.Functor.sheafComposeSheafPushforwardIso (Opens.map f.base) CommRingCat.{u}
           (Opens.grothendieckTopology (Y.carrier : TopCat.{u}))
           (Opens.grothendieckTopology (X.carrier : TopCat.{u}))
           (forget₂ CommRingCat.{u} RingCat.{u})).inv.app X.sheaf =
       f.toRingCatSheafHom := by
-  simp only [Functor.sheafComposeSheafPushforwardIso, Iso.refl_inv]
+  simp only [CategoryTheory.Functor.sheafComposeSheafPushforwardIso, Iso.refl_inv]
   rfl
 
 /-- The comparison carries the relative structure sheaf map formed in sheaves of commutative
@@ -120,12 +123,12 @@ theorem inverseImageRingSheafComparison_hom_comp :
     (inverseImageRingSheafComparison f).hom ≫
         (sheafCompose (Opens.grothendieckTopology (X.carrier : TopCat.{u}))
           (forget₂ CommRingCat.{u} RingCat.{u})).map
-            f.relativeStructureSheafMapCommRingCat =
-      f.relativeStructureSheafMap := by
+            (Hom.relativeStructureSheafMapCommRingCat f) =
+      (relativeStructureSheafMap f) := by
   have h1 : (inverseImageRingSheafComparison f).hom ≫
       (sheafCompose (Opens.grothendieckTopology (X.carrier : TopCat.{u}))
-        (forget₂ CommRingCat.{u} RingCat.{u})).map f.relativeStructureSheafMapCommRingCat =
-      Functor.sheafPullbackSheafComposeHom (Opens.map f.base) CommRingCat.{u}
+        (forget₂ CommRingCat.{u} RingCat.{u})).map (Hom.relativeStructureSheafMapCommRingCat f) =
+      CategoryTheory.Functor.sheafPullbackSheafComposeHom (Opens.map f.base) CommRingCat.{u}
           (Opens.grothendieckTopology (Y.carrier : TopCat.{u}))
           (Opens.grothendieckTopology (X.carrier : TopCat.{u}))
           (forget₂ CommRingCat.{u} RingCat.{u}) Y.sheaf ≫
@@ -134,7 +137,7 @@ theorem inverseImageRingSheafComparison_hom_comp :
           ((((Opens.map f.base).sheafAdjunctionContinuous CommRingCat.{u}
               (Opens.grothendieckTopology (Y.carrier : TopCat.{u}))
               (Opens.grothendieckTopology (X.carrier : TopCat.{u}))).homEquiv
-            Y.sheaf X.sheaf).symm f.toCommRingCatSheafHom) := rfl
+            Y.sheaf X.sheaf).symm (Hom.toCommRingCatSheafHom f)) := rfl
   have h3 : (((Opens.map f.base).sheafAdjunctionContinuous RingCat.{u}
         (Opens.grothendieckTopology (Y.carrier : TopCat.{u}))
         (Opens.grothendieckTopology (X.carrier : TopCat.{u}))).homEquiv
@@ -142,15 +145,16 @@ theorem inverseImageRingSheafComparison_hom_comp :
           (forget₂ CommRingCat.{u} RingCat.{u})).obj Y.sheaf)
         ((sheafCompose (Opens.grothendieckTopology (X.carrier : TopCat.{u}))
           (forget₂ CommRingCat.{u} RingCat.{u})).obj X.sheaf)).symm
-        f.toRingCatSheafHom = f.relativeStructureSheafMap := rfl
+        f.toRingCatSheafHom = (relativeStructureSheafMap f) := rfl
   exact h1.trans
-    (((Functor.sheafPullbackSheafComposeHom_comp_sheafCompose_map (Opens.map f.base)
+    (((CategoryTheory.Functor.sheafPullbackSheafComposeHom_comp_sheafCompose_map (Opens.map f.base)
         CommRingCat.{u} (Opens.grothendieckTopology (Y.carrier : TopCat.{u}))
         (Opens.grothendieckTopology (X.carrier : TopCat.{u}))
         (forget₂ CommRingCat.{u} RingCat.{u}) Y.sheaf X.sheaf
-        f.toCommRingCatSheafHom).trans
+        (Hom.toCommRingCatSheafHom f)).trans
       (congrArg _ (sheafCompose_map_toCommRingCatSheafHom f))).trans h3)
 
 end Scheme.Hom
 
 end AlgebraicGeometry
+end Stacks

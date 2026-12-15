@@ -70,7 +70,7 @@ universe t s u v w
 /-- The forgetful functor from commutative rings to rings preserves limits of every size: it
 creates limits, and a limit of commutative rings exists exactly when the limit of the
 underlying types does. -/
-theorem preservesLimitsOfSize_forget₂_commRingCat_ringCat :
+theorem _root_.Stacks.AlgebraicGeometry.preservesLimitsOfSize_forget₂_commRingCat_ringCat :
     PreservesLimitsOfSize.{t, s} (forget₂ CommRingCat.{w} RingCat.{w}) :=
   { preservesLimitsOfShape := fun {J} _ ↦
       { preservesLimit := fun {F} ↦
@@ -186,7 +186,7 @@ universe w v u
 
 /-- The free ring on one generator corepresents the underlying-set functor on rings: a ring
 homomorphism out of `FreeRing PUnit` is exactly the image of the generator. -/
-noncomputable def RingCat.forgetCorepresentableBy :
+noncomputable def _root_.Stacks.RingCat.forgetCorepresentableBy :
     (forget RingCat.{w}).CorepresentableBy (RingCat.of (FreeRing PUnit.{w + 1})) where
   homEquiv :=
     { toFun := fun f ↦ f.hom (FreeRing.of PUnit.unit)
@@ -204,8 +204,8 @@ noncomputable def RingCat.forgetCorepresentableBy :
 /-- The forgetful functor `RingCat.{w} ⥤ Type w` is corepresentable, by the free ring on one
 generator. This is the `RingCat` member of Mathlib's family of corepresentability results for
 the forgetful functors of the algebraic categories. -/
-instance RingCat.forget_isCorepresentable : (forget RingCat.{w}).IsCorepresentable :=
-  RingCat.forgetCorepresentableBy.isCorepresentable
+instance _root_.Stacks.RingCat.forget_isCorepresentable : (forget RingCat.{w}).IsCorepresentable :=
+  Stacks.RingCat.forgetCorepresentableBy.isCorepresentable
 
 end
 

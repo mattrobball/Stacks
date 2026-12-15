@@ -375,9 +375,9 @@ def postCompSingleHomologyNatTrans (n : ℤ) :
     DerivedCategory.singleFunctor A 0 ⋙ (RS ⋙ L.mapDerivedCategory) ⋙
         DerivedCategory.homologyFunctor A' n ⟶
       (DerivedCategory.singleFunctor A 0 ⋙ RS ⋙ DerivedCategory.homologyFunctor A n) ⋙ L where
-  app X := (L.mapDerivedCategoryHomologyIso n).hom.app
+  app X := ((CategoryTheory.Functor.mapDerivedCategoryHomologyIso L n)).hom.app
     (RS.obj ((DerivedCategory.singleFunctor A 0).obj X))
-  naturality _ _ f := (L.mapDerivedCategoryHomologyIso n).hom.naturality
+  naturality _ _ f := ((CategoryTheory.Functor.mapDerivedCategoryHomologyIso L n)).hom.naturality
     (RS.map ((DerivedCategory.singleFunctor A 0).map f))
 
 end Sides

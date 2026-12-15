@@ -106,7 +106,7 @@ attribute [local instance] AlgebraicGeometry.modulesLinear baseSectionsAlgebra
 
 /-! ### Finiteness after a base change of rings -/
 
-open scoped TensorProduct in
+open scoped _root_.TensorProduct in
 /-- **Finiteness after a base change of rings, from a surjection on pure tensors.** Let `H` be a
 finite `R₀`-module, let `M` be an `R₀`-module carrying a distinguished element `m₁` and an
 `R`-action `act` for which every element of `M` is `act c m₁` for some `c`, and let
@@ -196,7 +196,7 @@ section Situation
 
 variable {X₀ Y₀ : Scheme.{u}} (g : X₀ ⟶ Y₀) [IsProper g] [IsAffine Y₀] (d : ℕ)
   (hvan : ∀ i : ℤ, (d : ℤ) < i → ∀ G : X₀.Modules, G.IsQuasicoherent →
-      IsZero (((Scheme.Modules.pushforward g).rightDerivedPlus i).obj G))
+      IsZero (((CategoryTheory.Functor.rightDerivedPlus (Scheme.Modules.pushforward g) i)).obj G))
 
 /-- The top-degree base-change situation of `g` at the identity square. -/
 def situation : TopDegreeBaseChangeSituation.{u} where
@@ -246,17 +246,17 @@ include hF₀ in
 theorem topDegreeCohomology_situation :
     (situation g d hvan).topDegreeCohomology (qcohObj F₀ hF₀) =
       (ModuleCat.restrictScalars g.appTop.hom).obj
-        (((moduleGlobalSections X₀).rightDerived d).obj F₀) := by
+        (((Cohomology.AffineBase.moduleGlobalSections X₀).rightDerived d).obj F₀) := by
   change (ModuleCat.restrictScalars
       (algebraMap (Γ(Y₀, ⊤) : Type u) Γ((Over.mk (g ≫ Y₀.isoSpec.hom)).left, ⊤))).obj
-      (((moduleGlobalSections X₀).rightDerived d).obj F₀) = _
+      (((Cohomology.AffineBase.moduleGlobalSections X₀).rightDerived d).obj F₀) = _
   rw [algebraMap_over_isoSpec g]
 
 include hF₀ in
 /-- For `Y₀` locally Noetherian and `F₀` coherent, the top-degree cohomology of
 `situation g d hvan` at `F₀` is a finite module over the affine base ring. -/
 theorem moduleFinite_topDegreeCohomology [IsLocallyNoetherian Y₀]
-    [hc : _root_.SheafOfModules.IsCoherent F₀] :
+    [hc : Root.SheafOfModules.IsCoherent F₀] :
     Module.Finite ((situation g d hvan).affineBaseRing)
       ((situation g d hvan).topDegreeCohomology (qcohObj F₀ hF₀)) := by
   rw [topDegreeCohomology_situation]
@@ -492,12 +492,12 @@ variable {X₀ X Y : Scheme.{u}} [IsAffine Y] (h : X ⟶ X₀) (f : X ⟶ Y) [Is
 open Stacks.AlgebraicGeometry.TopDegreeBaseChange in
 /-- **[Stacks, Tag 089W] carries multiplication by a function pulled back from `Y`.** -/
 theorem cohomologyIsoPushforward_smul_appTop (r : (Γ(Y, ⊤) : Type u))
-    (z : ((((moduleGlobalSections X).rightDerived d).obj F) : Type u)) :
+    (z : ((((Cohomology.AffineBase.moduleGlobalSections X).rightDerived d).obj F) : Type u)) :
     letI : Linear (Γ(Y, ⊤) : Type u) X.Modules :=
       AlgebraicGeometry.modulesLinear (Γ(Y, ⊤) : Type u)
         (Over.mk (f ≫ Y.isoSpec.hom) : Over (Spec (CommRingCat.of (Γ(Y, ⊤) : Type u))))
     (cohomologyIsoPushforward h F d).hom.hom ((f.appTop).hom r • z) =
-      (((moduleGlobalSections X₀).rightDerived d).map
+      (((Cohomology.AffineBase.moduleGlobalSections X₀).rightDerived d).map
         ((Scheme.Modules.pushforward h).map (r • 𝟙 F))).hom
           ((cohomologyIsoPushforward h F d).hom.hom z) := by
   let : Linear (Γ(Y, ⊤) : Type u) X.Modules :=
@@ -654,14 +654,14 @@ end TensorComparison
 
 section Comparison
 
-open scoped TensorProduct
+open scoped _root_.TensorProduct
 open Stacks.Cohomology.AffineComparison
 open Stacks.AlgebraicGeometry.TopDegreeBaseChange
 open Stacks.SheafOfModules.TensorPower
 
 variable {X₀ Y₀ X Y : Scheme.{u}} (g : X₀ ⟶ Y₀) [IsProper g] [IsAffine Y₀] (d : ℕ)
   (hvan : ∀ i : ℤ, (d : ℤ) < i → ∀ G : X₀.Modules, G.IsQuasicoherent →
-    IsZero (((Scheme.Modules.pushforward g).rightDerivedPlus i).obj G))
+    IsZero (((CategoryTheory.Functor.rightDerivedPlus (Scheme.Modules.pushforward g) i)).obj G))
   (F₀ : X₀.Modules) (hF₀ : F₀.IsQuasicoherent)
   [IsAffine Y] (h : X ⟶ X₀) [IsAffineHom h] (f : X ⟶ Y) (u : Y ⟶ Y₀)
   (sq : IsPullback h f g u) (F : X.Modules) [F.IsQuasicoherent]
@@ -677,12 +677,12 @@ def baseChangeTensorIso :
             (algebraMap ((situation g d hvan).affineBaseRing)
               Γ(((situation g d hvan).affineBaseOver).left, ⊤))).obj
         ((ModuleCat.restrictScalars h.appTop.hom).obj
-          (((moduleGlobalSections X).rightDerived d).obj F)) :=
+          (((Cohomology.AffineBase.moduleGlobalSections X).rightDerived d).obj F)) :=
   ((situation g d hvan).topDegreeTensorCohomologyIso (qcohObj F₀ hF₀)).app (baseModule u) ≪≫
     (ModuleCat.restrictScalars
         (algebraMap ((situation g d hvan).affineBaseRing)
           Γ(((situation g d hvan).affineBaseOver).left, ⊤))).mapIso
-      ((((moduleGlobalSections X₀).rightDerived d).mapIso
+      ((((Cohomology.AffineBase.moduleGlobalSections X₀).rightDerived d).mapIso
           (pushforwardIsoTensorTilde g h f u sq F₀ hF₀ F e).symm) ≪≫
         (cohomologyIsoPushforward h F d).symm)
 
@@ -696,7 +696,7 @@ theorem baseChangeTensorIso_hom :
         (ModuleCat.restrictScalars
             (algebraMap ((situation g d hvan).affineBaseRing)
               Γ(((situation g d hvan).affineBaseOver).left, ⊤))).map
-          ((((moduleGlobalSections X₀).rightDerived d).map
+          ((((Cohomology.AffineBase.moduleGlobalSections X₀).rightDerived d).map
               (pushforwardIsoTensorTilde g h f u sq F₀ hF₀ F e).inv) ≫
             (cohomologyIsoPushforward h F d).inv) := rfl
 
@@ -717,7 +717,7 @@ theorem baseChangeTensorIso_smul (c : (Γ(Y, ⊤) : Type u)) :
             (algebraMap ((situation g d hvan).affineBaseRing)
               Γ(((situation g d hvan).affineBaseOver).left, ⊤))).map
           ((ModuleCat.restrictScalars h.appTop.hom).map
-            (((moduleGlobalSections X).rightDerived d).map (c • 𝟙 F))) := by
+            (((Cohomology.AffineBase.moduleGlobalSections X).rightDerived d).map (c • 𝟙 F))) := by
   let : Linear (Γ(Y, ⊤) : Type u) X.Modules :=
     AlgebraicGeometry.modulesLinear (Γ(Y, ⊤) : Type u)
       (Over.mk (f ≫ Y.isoSpec.hom) : Over (Spec (CommRingCat.of (Γ(Y, ⊤) : Type u))))
@@ -730,7 +730,7 @@ theorem baseChangeTensorIso_smul (c : (Γ(Y, ⊤) : Type u)) :
         (algebraMap ((situation g d hvan).affineBaseRing)
           Γ(((situation g d hvan).affineBaseOver).left, ⊤)))
       (comp_comm
-        (map_comm ((moduleGlobalSections X₀).rightDerived d)
+        (map_comm ((Cohomology.AffineBase.moduleGlobalSections X₀).rightDerived d)
           (comm_inv (pushforwardIsoTensorTilde g h f u sq F₀ hF₀ F e)
             (pushforwardIsoTensorTilde_smul g h f u sq F₀ hF₀ F e c)))
         (comm_inv (cohomologyIsoPushforward h F d)
@@ -740,14 +740,14 @@ end Comparison
 
 section Main
 
-open scoped TensorProduct
+open scoped _root_.TensorProduct
 open Stacks.Cohomology.AffineComparison
 open Stacks.AlgebraicGeometry.TopDegreeBaseChange
 
 variable {X₀ Y₀ X Y : Scheme.{u}} (g : X₀ ⟶ Y₀) [IsProper g] [IsAffine Y₀]
   [IsLocallyNoetherian Y₀] (d : ℕ)
   (hvan : ∀ i : ℤ, (d : ℤ) < i → ∀ G : X₀.Modules, G.IsQuasicoherent →
-    IsZero (((Scheme.Modules.pushforward g).rightDerivedPlus i).obj G))
+    IsZero (((CategoryTheory.Functor.rightDerivedPlus (Scheme.Modules.pushforward g) i)).obj G))
   (F₀ : X₀.Modules) (hF₀ : F₀.IsQuasicoherent)
   [IsAffine Y] (h : X ⟶ X₀) (f : X ⟶ Y) (u : Y ⟶ Y₀) (sq : IsPullback h f g u)
   (F : X.Modules) (e : F ≅ (Scheme.Modules.pullback h).obj F₀)
@@ -759,9 +759,9 @@ quasi-coherent and coherent, and let `u : Y ⟶ Y₀` be any morphism from an af
 for the base change `X = X₀ ×_{Y₀} Y` and `F = h^* F₀`, the module `H ᵈ (X, F)` is a finite
 `Γ(Y, ⊤)`-module. -/
 theorem moduleFinite_cohomology_of_isPullback_of_isQuasicoherent
-    [_root_.SheafOfModules.IsCoherent F₀] :
+    [Root.SheafOfModules.IsCoherent F₀] :
     Module.Finite Γ(Y, ⊤) ((ModuleCat.restrictScalars f.appTop.hom).obj
-      (((moduleGlobalSections X).rightDerived d).obj F)) := by
+      (((Cohomology.AffineBase.moduleGlobalSections X).rightDerived d).obj F)) := by
   have : IsAffineHom h := MorphismProperty.of_isPullback sq.flip inferInstance
   have : ((Scheme.Modules.pullback h).obj F₀).IsQuasicoherent :=
     @AlgebraicGeometry.SheafOfModules.modulePullback_isQuasicoherent _ _
@@ -787,11 +787,11 @@ theorem moduleFinite_cohomology_of_isPullback_of_isQuasicoherent
       (x ⊗ₜ[(situation g d hvan).affineBaseRing] m)
     have hsm := (rightDerived_map_baseSmul_hom
         (Over.mk (f ≫ Y.isoSpec.hom) : Over (Spec (CommRingCat.of (Γ(Y, ⊤) : Type u))))
-        F d c (show ((((moduleGlobalSections X).rightDerived d).obj F) : Type u) from
+        F d c (show ((((Cohomology.AffineBase.moduleGlobalSections X).rightDerived d).obj F) : Type u) from
           (baseChangeTensorIso g d hvan F₀ hF₀ h f u sq F e).hom.hom
             (x ⊗ₜ[(situation g d hvan).affineBaseRing] m))).trans
       (congrArg (fun t : (Γ(X, ⊤) : Type u) =>
-        t • (show ((((moduleGlobalSections X).rightDerived d).obj F) : Type u) from
+        t • (show ((((Cohomology.AffineBase.moduleGlobalSections X).rightDerived d).obj F) : Type u) from
           (baseChangeTensorIso g d hvan F₀ hF₀ h f u sq F e).hom.hom
             (x ⊗ₜ[(situation g d hvan).affineBaseRing] m)))
         (ΓSpecIso_inv_comp_overMk_appTop_apply f c))
@@ -799,11 +799,11 @@ theorem moduleFinite_cohomology_of_isPullback_of_isQuasicoherent
       (algebraMap ((situation g d hvan).affineBaseRing)
         Γ(((situation g d hvan).affineBaseOver).left, ⊤))
       ((ModuleCat.restrictScalars h.appTop.hom).map
-        (((moduleGlobalSections X).rightDerived d).map (c • 𝟙 F)))
+        (((Cohomology.AffineBase.moduleGlobalSections X).rightDerived d).map (c • 𝟙 F)))
       ((baseChangeTensorIso g d hvan F₀ hF₀ h f u sq F e).hom.hom
         (x ⊗ₜ[(situation g d hvan).affineBaseRing] m))
     have hres₂ := ModuleCat.restrictScalars.map_apply h.appTop.hom
-      (((moduleGlobalSections X).rightDerived d).map (c • 𝟙 F))
+      (((Cohomology.AffineBase.moduleGlobalSections X).rightDerived d).map (c • 𝟙 F))
       ((baseChangeTensorIso g d hvan F₀ hF₀ h f u sq F e).hom.hom
         (x ⊗ₜ[(situation g d hvan).affineBaseRing] m))
     exact happ.trans (hres₁.trans (hres₂.trans hsm))
@@ -822,14 +822,14 @@ theorem moduleFinite_cohomology_of_isPullback
     {X₀ Y₀ X Y : Scheme.{u}} (g : X₀ ⟶ Y₀) [IsProper g] [IsAffine Y₀]
     [IsLocallyNoetherian Y₀] (d : ℕ)
     (hvan : ∀ i : ℤ, (d : ℤ) < i → ∀ G : X₀.Modules, G.IsQuasicoherent →
-      IsZero (((Scheme.Modules.pushforward g).rightDerivedPlus i).obj G))
-    (F₀ : X₀.Modules) [_root_.SheafOfModules.IsCoherent F₀]
+      IsZero (((CategoryTheory.Functor.rightDerivedPlus (Scheme.Modules.pushforward g) i)).obj G))
+    (F₀ : X₀.Modules) [Root.SheafOfModules.IsCoherent F₀]
     [IsAffine Y] (h : X ⟶ X₀) (f : X ⟶ Y) (u : Y ⟶ Y₀) (sq : IsPullback h f g u)
     (F : X.Modules) (e : F ≅ (Scheme.Modules.pullback h).obj F₀) :
     Module.Finite Γ(Y, ⊤) ((ModuleCat.restrictScalars f.appTop.hom).obj
-      (((moduleGlobalSections X).rightDerived d).obj F)) :=
+      (((Cohomology.AffineBase.moduleGlobalSections X).rightDerived d).obj F)) :=
   moduleFinite_cohomology_of_isPullback_of_isQuasicoherent g d hvan F₀
-    (_root_.isQuasicoherent_of_isCoherent F₀) h f u sq F e
+    (isQuasicoherent_of_isCoherent F₀) h f u sq F e
 
 end Statement
 

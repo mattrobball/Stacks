@@ -60,13 +60,15 @@ from, so tagging the transported copy would claim more than the source does.
 * [Stacks Project, Tag 04BL](https://stacks.math.columbia.edu/tag/04BL)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open AlgebraicGeometry CategoryTheory
+open _root_.AlgebraicGeometry _root_.CategoryTheory
 
 universe u
 
 namespace AlgebraicGeometry.Scheme.Hom
+open scoped _root_.AlgebraicGeometry.Scheme _root_.AlgebraicGeometry.Scheme.Hom
 
 variable {X S : Scheme.{u}} (f : X ⟶ S)
 
@@ -230,3 +232,4 @@ theorem isQuasicoherent_relativeDifferentials :
 end AlgebraicGeometry.Scheme.Hom
 
 end
+end Stacks

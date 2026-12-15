@@ -66,7 +66,7 @@ of the two `A`-linear structures beyond linearity of the two functors is needed.
 @[expose] public noncomputable section
 
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits TopologicalSpace
-open ExtensionByZeroModules
+open _root_.Stacks.ExtensionByZeroModules
 open Stacks.SchemeCohomology (ringedSpace hom)
 open Stacks.Cohomology.DerivedAdjunctionOnRingedSpaces (derivedPullback)
 open Stacks.Cohomology.PerfectComplexes (IsPerfect)
@@ -94,7 +94,7 @@ theorem isPerfect_derivedRestrict (E : DerivedCategory X.Modules)
     AlgebraicGeometry.RingedSpace.KFlatDerivedPullback.isPerfect_derivedPullback (hom g) E hE
   have e : (derivedPullback (hom g)).obj E ≅
       (Scheme.Modules.restrictFunctor g).mapDerivedCategory.obj E :=
-    ((Scheme.Modules.derivedRestrictIsoDerivedPullback g).app E).symm
+    ((AlgebraicGeometry.Scheme.Modules.derivedRestrictIsoDerivedPullback g).app E).symm
   exact Stacks.Cohomology.PerfectComplexTriangles.isPerfect_of_iso.{u, u + 1} e h1
 
 /-- **Restriction along an open immersion of schemes pulls back the support.** If every
@@ -105,8 +105,8 @@ This is `Stacks.DerivedQCoh.cohomologySupportedOn_derivedRestrict` for an arbitr
 immersion rather than the inclusion of an open subscheme; the comparison of the stalks is
 Mathlib's `AlgebraicGeometry.Scheme.Modules.restrictStalkNatIso`. -/
 theorem cohomologySupportedOn_derivedRestrictFunctor (T : Set X)
-    (E : DerivedCategory X.Modules) (hE : CohomologySupportedOn X.ringCatSheaf T E) :
-    CohomologySupportedOn Y.ringCatSheaf (⇑g.base ⁻¹' T)
+    (E : DerivedCategory X.Modules) (hE : AlgebraicGeometry.CohomologySupportedOn X.ringCatSheaf T E) :
+    AlgebraicGeometry.CohomologySupportedOn Y.ringCatSheaf (⇑g.base ⁻¹' T)
       ((Scheme.Modules.restrictFunctor g).mapDerivedCategory.obj E) := by
   intro i y hy
   refine IsZero.of_iso (hE i (g.base y) hy) ?_
@@ -136,8 +136,8 @@ end Restriction
 /-- **The support condition is stable under shifting.** The cohomology sheaves of `E⟦m⟧` are
 those of `E`, reindexed by `m`. -/
 theorem cohomologySupportedOn_shift {X : Scheme.{u}} (T : Set X)
-    (E : DerivedCategory X.Modules) (hE : CohomologySupportedOn X.ringCatSheaf T E) (m : ℤ) :
-    CohomologySupportedOn X.ringCatSheaf T (E⟦m⟧) := by
+    (E : DerivedCategory X.Modules) (hE : AlgebraicGeometry.CohomologySupportedOn X.ringCatSheaf T E) (m : ℤ) :
+    AlgebraicGeometry.CohomologySupportedOn X.ringCatSheaf T (E⟦m⟧) := by
   intro i x hx
   refine IsZero.of_iso (hE (m + i) x hx) ?_
   exact (Scheme.Modules.toPresheaf X ⋙
@@ -159,7 +159,7 @@ def derivedJStarIsoDerivedRestrict (X : Scheme.{u}) (U : X.Opens) :
       (Scheme.Modules.restrictFunctor U.ι).mapDerivedCategory :=
   (Stacks.Cohomology.DerivedOpenImmersion.derivedPullbackOpenRestrictionIso
       (ringedSpace X) U).symm ≪≫
-    (Scheme.Modules.derivedRestrictIsoDerivedPullback U.ι).symm
+    (AlgebraicGeometry.Scheme.Modules.derivedRestrictIsoDerivedPullback U.ι).symm
 
 /-! ### Transporting a vanishing statement along a linear functor with a retraction -/
 

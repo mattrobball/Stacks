@@ -48,35 +48,35 @@ universe u r
 namespace Stacks.EtaleCohomology
 
 attribute [local instance] HasDerivedCategory.standard moduleCat_hasLimitsOfSize
-  SmallEtale.hasWeakSheafify_over_moduleCat_ring
-  SmallEtale.isRightAdjoint_smallEtalePushforward_moduleCat_ring
+  AlgebraicGeometry.SmallEtale.hasWeakSheafify_over_moduleCat_ring
+  AlgebraicGeometry.SmallEtale.isRightAdjoint_smallEtalePushforward_moduleCat_ring
 
 section
 
-variable (B : BigEtaleSite.{u}) (X : B.Scheme) (Λ : Type r) [CommRing Λ] [IsNoetherianRing Λ]
+variable (B : AlgebraicGeometry.BigEtaleSite.{u}) (X : B.Scheme) (Λ : Type r) [CommRing Λ] [IsNoetherianRing Λ]
 
 /-- **A constructible sheaf of `Λ`-modules on Mathlib's small étale site** (Stacks 03RW (3)): its
 transport to the small étale site of Stacks 021B is constructible. -/
 def IsBigSiteConstructibleEtaleModule : ObjectProperty (EtaleModules.{u, r} Λ X.obj) :=
-  fun F => IsConstructibleModuleSheaf B X Λ ((etaleModulesToSmallEtale B X Λ).obj F)
+  fun F => AlgebraicGeometry.IsConstructibleModuleSheaf B X Λ ((etaleModulesToSmallEtale B X Λ).obj F)
 
 /-- **Stacks 03RZ (3) on Mathlib's small étale site**: the constructible sheaves of `Λ`-modules
 form a weak Serre subcategory, because they are the inverse image of the constructible sheaves on
 the small étale site of Stacks 021B under an equivalence. -/
 theorem isWeakSerreClass_isBigSiteConstructibleEtaleModule :
-    (IsBigSiteConstructibleEtaleModule B X Λ).IsWeakSerreClass := by
-  have := SmallEtale.isWeakSerreClass_isConstructibleModuleSheaf.{u, r} B X Λ
-  exact ObjectProperty.isWeakSerreClass_of_iff
-    (fun F : Sheaf (SmallEtale.topology B X.obj X.property) (ModuleCat.{max (u + 1) r} Λ) =>
-      IsConstructibleModuleSheaf B X Λ F)
+    (CategoryTheory.ObjectProperty.IsWeakSerreClass (IsBigSiteConstructibleEtaleModule B X Λ)) := by
+  have := AlgebraicGeometry.SmallEtale.isWeakSerreClass_isConstructibleModuleSheaf.{u, r} B X Λ
+  exact CategoryTheory.ObjectProperty.isWeakSerreClass_of_iff
+    (fun F : Sheaf (AlgebraicGeometry.SmallEtale.topology B X.obj X.property) (ModuleCat.{max (u + 1) r} Λ) =>
+      AlgebraicGeometry.IsConstructibleModuleSheaf B X Λ F)
     (etaleModulesToSmallEtale B X Λ) (fun _ => Iff.rfl)
 
 end
 
 section Reduction
 
-variable (B : BigEtaleSite.{u}) {X Y : B.Scheme} (f : X.obj ⟶ Y.obj)
-  (j : CompactificationOf (Over.mk f)) (Λ : Type r) [CommRing Λ] [IsNoetherianRing Λ]
+variable (B : AlgebraicGeometry.BigEtaleSite.{u}) {X Y : B.Scheme} (f : X.obj ⟶ Y.obj)
+  (j : AlgebraicGeometry.CompactificationOf (Over.mk f)) (Λ : Type r) [CommRing Λ] [IsNoetherianRing Λ]
 
 omit [IsNoetherianRing Λ] in
 /-- The cohomology sheaves of `Rj_! K` are the extensions by zero of those of `K`: extension by
@@ -88,8 +88,8 @@ theorem nonempty_homology_etaleModuleDerivedExtensionByZero_iso
       (etaleModuleExtensionByZero.{u, r} Λ j.immersion).obj
         ((DerivedCategory.Plus.homologyFunctor _ q).obj K)) :=
   ⟨(DerivedCategory.Plus.homologyFunctor _ q).mapIso
-      ((etaleModuleExtensionByZero.{u, r} Λ
-        j.immersion).rightDerivedFunctorPlusIsoMapDerivedCategoryPlus.app K) ≪≫
+      ((CategoryTheory.Functor.rightDerivedFunctorPlusIsoMapDerivedCategoryPlus (etaleModuleExtensionByZero.{u, r} Λ
+        j.immersion)).app K) ≪≫
     (StacksDraft.PseudoCoherence.mapDerivedCategoryCompHomologyFunctorIso
       (etaleModuleExtensionByZero.{u, r} Λ j.immersion) q).app (DerivedCategory.Plus.ι.obj K)⟩
 
@@ -122,7 +122,7 @@ theorem isConstructibleEtaleModule_homology_derivedLowerShriek_of_sheaf
   have hP : P.IsClosedUnderIsomorphisms :=
     ⟨fun e ⟨F, h₁, h₂, ⟨e'⟩⟩ => ⟨F, h₁, h₂, ⟨e.symm ≪≫ e'⟩⟩⟩
   have h :=
-    (etaleModuleDirectImage.{u, r} Λ j.toBase).derivedCategoryBPlus_rightDerivedFunctorPlus_obj
+    (CategoryTheory.Functor.derivedCategoryBPlus_rightDerivedFunctorPlus_obj (etaleModuleDirectImage.{u, r} Λ j.toBase)
       P (IsBigSiteConstructibleEtaleModule B Y Λ)
       (fun M ⟨F, h₁, h₂, ⟨e⟩⟩ p =>
         (IsBigSiteConstructibleEtaleModule B Y Λ).prop_of_iso
@@ -130,7 +130,7 @@ theorem isConstructibleEtaleModule_homology_derivedLowerShriek_of_sheaf
           (hcore F h₁ h₂ p))
       ((etaleModuleDerivedExtensionByZero.{u, r} Λ j.immersion).obj K)
       (fun q => ⟨_, (hK q).1, (hK q).2, nonempty_homology_etaleModuleDerivedExtensionByZero_iso
-        B f j Λ K q⟩)
+        B f j Λ K q⟩))
   exact h.2 n
 
 end Reduction

@@ -39,25 +39,27 @@ them without unfolding.
 * [Stacks Project, Tag 06ZL](https://stacks.math.columbia.edu/tag/06ZL)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory Opposite
+open _root_.CategoryTheory Opposite
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- A presheaf of modules is *parasitic* when its sections vanish on every object of the site
 which is flat over the base scheme. -/
 @[stacks 06ZL "part (1)"]
-public abbrev IsParasitic (S : Scheme.{u}) {C : Type (u + 1)} [Category.{u} C]
+public abbrev IsParasitic (S : AlgebraicGeometry.Scheme.{u}) {C : Type (u + 1)} [Category.{u} C]
     (toOver : C ⥤ Over S) {𝒪 : Cᵒᵖ ⥤ RingCat.{u}} (F : PresheafOfModules.{u} 𝒪) : Prop :=
-  ∀ X : C, Flat (toOver.obj X).hom → Subsingleton (F.obj (op X))
+  ∀ X : C, AlgebraicGeometry.Flat (toOver.obj X).hom → Subsingleton (F.obj (op X))
 
 /-- A presheaf of modules is *parasitic for a topology* when its sections vanish on every
 member of every covering family of the base scheme. -/
 @[stacks 06ZL "part (2)"]
-public abbrev IsParasiticFor (S : Scheme.{u}) {C : Type (u + 1)} [Category.{u} C]
+public abbrev IsParasiticFor (S : AlgebraicGeometry.Scheme.{u}) {C : Type (u + 1)} [Category.{u} C]
     (toOver : C ⥤ Over S) (isCovering : Covering C → Prop)
     {𝒪 : Cᵒᵖ ⥤ RingCat.{u}} (F : PresheafOfModules.{u} 𝒪) : Prop :=
   ∀ E : Covering C, IsIso (toOver.obj E.1).hom → isCovering E →
@@ -66,3 +68,4 @@ public abbrev IsParasiticFor (S : Scheme.{u}) {C : Type (u + 1)} [Category.{u} C
 end AlgebraicGeometry
 
 end
+end Stacks

@@ -50,16 +50,18 @@ pullbacks is involved, which is what makes the functor laws hold on the nose.
 
 @[expose] public section
 
+namespace Stacks
 open CategoryTheory Limits
 
 universe u
 
 namespace AlgebraicGeometry.Scheme
+open scoped _root_.AlgebraicGeometry _root_.AlgebraicGeometry.Scheme
 
 attribute [local simp] pullback.lift_fst pullback.lift_snd pullback.lift_fst_assoc
   pullback.lift_snd_assoc
 
-variable {S : Scheme.{u}} (X : Over S)
+variable {S : AlgebraicGeometry.Scheme.{u}} (X : Over S)
 
 /-- The canonical morphism `X ×_S T' ⟶ X ×_S T` over a morphism `h : T' ⟶ T` of `S`-schemes. -/
 noncomputable def baseChangeMap {T T' : Over S} (h : T' ⟶ T) :
@@ -273,6 +275,7 @@ theorem topologicalKrullDim_left_eq_of_representableBy
     (R' : F.RepresentableBy G') : topologicalKrullDim G.left = topologicalKrullDim G'.left := by
   let e : G.left ≅ G'.left := (Over.forget S).mapIso (R.uniqueUpToIso R')
   exact IsHomeomorph.topologicalKrullDim_eq _
-    (TopCat.homeoOfIso (Scheme.forgetToTop.mapIso e)).isHomeomorph
+    (TopCat.homeoOfIso (AlgebraicGeometry.Scheme.forgetToTop.mapIso e)).isHomeomorph
 
 end AlgebraicGeometry.Scheme
+end Stacks

@@ -36,14 +36,16 @@ of this statement by `let e : N ≃ₗ[S] _ := e₀`, so that the local-ring str
 module structure on the stalk are the ones instance search finds here.
 -/
 
+namespace Stacks
 @[expose] public section
 
-open AlgebraicGeometry CategoryTheory RingedSpaceModuleAdjunction
+open _root_.AlgebraicGeometry _root_.CategoryTheory RingedSpaceModuleAdjunction
 open scoped TensorProduct
 
 universe u
 
 namespace SheafOfModules
+open scoped _root_.SheafOfModules
 
 /-- **Stacks Project, Tag 056J.** The support of the pullback of a module of finite type
 along a morphism of schemes is the inverse image of its support. -/
@@ -76,3 +78,4 @@ theorem supp_pullback {X Y : Scheme.{u}} (f : Y ⟶ X) (F : X.Modules) [F.IsFini
 end SheafOfModules
 
 end
+end Stacks

@@ -65,9 +65,10 @@ target.
 * [Stacks Project, Tag 0E9I](https://stacks.math.columbia.edu/tag/0E9I)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits TopologicalSpace Opposite
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.TopologicalSpace Opposite
 
 universe u
 
@@ -273,7 +274,7 @@ private lemma notMem_msupp_of_isZero_stalkAb (M : X.Modules) (x : X)
 
 /-- A point at which a coherent module has depth at least one is not an associated point. -/
 private lemma notMem_associatedPoints_of_one_le_depth (H : X.Modules)
-    [SheafOfModules.IsCoherent H] (x : X)
+    [Root.SheafOfModules.IsCoherent H] (x : X)
     (hdepth :
       letI : Module (X.presheaf.stalk x)
           (TopCat.Presheaf.stalk (C := Ab.{u}) H.val.presheaf x) :=
@@ -289,7 +290,7 @@ private lemma notMem_associatedPoints_of_one_le_depth (H : X.Modules)
       (TopCat.Presheaf.stalk (C := Ab.{u}) H.val.presheaf x) :=
     PresheafOfModules.instModuleCarrierStalkCommRingCatCarrierAbPresheafOpensCarrier
       (R := X.presheaf) H.val x
-  let : H.IsFiniteType := SheafOfModules.IsCoherent.isFiniteType
+  let : H.IsFiniteType := Root.SheafOfModules.IsCoherent.isFiniteType
   let : Module.Finite (X.presheaf.stalk x)
       (TopCat.Presheaf.stalk (C := Ab.{u}) H.val.presheaf x) :=
     SheafOfModules.finite_stalk X.sheaf H x
@@ -339,7 +340,7 @@ private lemma exists_opens_isZero_stalkAb_cokernel {F G H : X.Modules} (φ : F �
 /-- **Hartogs.** The unit of the restriction adjunction along an open subset is an isomorphism
 at a coherent module whose stalks have depth at least two off that open subset. -/
 private theorem isIso_restrictAdjunction_unit_of_two_le_depth [IsLocallyNoetherian X] (W : X.Opens)
-    (M : X.Modules) [M.IsCoherent]
+    (M : X.Modules) [(Root.SheafOfModules.IsCoherent M)]
     (hdepth : ∀ x : X, x ∉ (W : Set X) →
       letI : Module (X.presheaf.stalk x)
           (TopCat.Presheaf.stalk (C := Ab.{u}) M.val.presheaf x) :=
@@ -366,7 +367,7 @@ private theorem isIso_restrictAdjunction_unit_of_two_le_depth [IsLocallyNoetheri
 
 /-- If each of two maps out of `F` kills the kernel of the other, the second factors through
 the coimage of the first by a monomorphism. -/
-private theorem _root_.CategoryTheory.Abelian.exists_mono_of_kernel_ι_comp_eq_zero {C : Type*}
+private theorem _root_.Stacks.CategoryTheory.Abelian.exists_mono_of_kernel_ι_comp_eq_zero {C : Type*}
     [Category C] [Abelian C] {F G H : C} (φ : F ⟶ G) (ψ : F ⟶ H)
     (hψ : kernel.ι φ ≫ ψ = 0) (hφ : kernel.ι ψ ≫ φ = 0) :
     ∃ b : Abelian.coimage φ ⟶ H, Abelian.coimage.π φ ≫ b = ψ ∧ Mono b := by
@@ -446,7 +447,7 @@ private lemma existsUnique_iso_of_restrict (W : X.Opens) {F G H Q : X.Modules}
 /-- A coherent map unchanged outside `T` and having depth at least two on `T`. -/
 public def IsDepthTwoExtension {X : Scheme.{u}} (T : Set X)
     {F G : X.Modules} (φ : F ⟶ G) : Prop :=
-  G.IsCoherent ∧
+  (Root.SheafOfModules.IsCoherent G) ∧
     (∀ x : X, x ∉ T →
       IsIso (AlgebraicGeometry.SheafOfModules.stalkMap X.ringCatSheaf x φ)) ∧
     (∀ x : X, x ∈ T →
@@ -460,19 +461,19 @@ public def IsDepthTwoExtension {X : Scheme.{u}} (T : Set X)
 /-- Two depth-two extensions of a module along a subset are isomorphic by a unique isomorphism
 compatible with the two maps. -/
 public theorem depthTwoExtension_unique
-    (X : Scheme.{u}) [IsNoetherian X]
+    (X : Scheme.{u}) [AlgebraicGeometry.IsNoetherian X]
     (T : Set X)
     (F G H : X.Modules) (φ : F ⟶ G) (ψ : F ⟶ H)
     (hφ : IsDepthTwoExtension T φ) (hψ : IsDepthTwoExtension T ψ) :
     ∃! e : G ≅ H, φ ≫ e.hom = ψ := by
-  have hGc : G.IsCoherent := hφ.1
-  have hHc : H.IsCoherent := hψ.1
+  have hGc : (Root.SheafOfModules.IsCoherent G) := hφ.1
+  have hHc : (Root.SheafOfModules.IsCoherent H) := hψ.1
   have hGq : G.IsQuasicoherent :=
     (Stacks.AlgebraicGeometry.CoherentTFAE.isQuasicoherent_isFiniteType_of_isCoherent G).1
   have hHq : H.IsQuasicoherent :=
     (Stacks.AlgebraicGeometry.CoherentTFAE.isQuasicoherent_isFiniteType_of_isCoherent H).1
-  have hGf : G.IsFiniteType := SheafOfModules.IsCoherent.isFiniteType
-  have hHf : H.IsFiniteType := SheafOfModules.IsCoherent.isFiniteType
+  have hGf : G.IsFiniteType := Root.SheafOfModules.IsCoherent.isFiniteType
+  have hHf : H.IsFiniteType := Root.SheafOfModules.IsCoherent.isFiniteType
   have hφiso : ∀ x : X, x ∉ T → IsIso ((stalkAb X x).map φ) := fun x hx =>
     isIso_stalkAb_of_isIso_stalkMap φ x (hφ.2.1 x hx)
   have hψiso : ∀ x : X, x ∉ T → IsIso ((stalkAb X x).map ψ) := fun x hx =>
@@ -481,7 +482,7 @@ public theorem depthTwoExtension_unique
     notMem_associatedPoints_of_one_le_depth G x (le_trans (by norm_num) (hφ.2.2 x hx))
   have hHass : ∀ x : X, x ∈ T → x ∉ Stacks.Divisors.associatedPoints H := fun x hx =>
     notMem_associatedPoints_of_one_le_depth H x (le_trans (by norm_num) (hψ.2.2 x hx))
-  obtain ⟨b, hqb, hmonob⟩ := Abelian.exists_mono_of_kernel_ι_comp_eq_zero φ ψ
+  obtain ⟨b, hqb, hmonob⟩ := CategoryTheory.Abelian.exists_mono_of_kernel_ι_comp_eq_zero φ ψ
     (kernel_ι_comp_eq_zero_of_notMem_associatedPoints T φ ψ hφiso hHass)
     (kernel_ι_comp_eq_zero_of_notMem_associatedPoints T ψ φ hψiso hGass)
   have hqa : Abelian.coimage.π φ ≫ Abelian.factorThruCoimage φ = φ := Abelian.coimage.fac φ
@@ -512,3 +513,4 @@ public theorem depthTwoExtension_unique
 end AlgebraicGeometry
 
 end
+end Stacks

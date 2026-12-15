@@ -47,6 +47,7 @@ negation or the identity and so is preserved by any ring homomorphism.
 * [Stacks Project, Tag 09PN](https://stacks.math.columbia.edu/tag/09PN)
 -/
 
+namespace Stacks
 @[expose] public section
 
 namespace DividedPowers.TateResolution
@@ -388,3 +389,4 @@ end OddGrade
 end DividedPowers.TateResolution
 
 end
+end Stacks

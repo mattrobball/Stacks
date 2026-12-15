@@ -58,21 +58,23 @@ the boundary fails, and no `IsLocalization` or `IsRightDerivedFunctor` instance 
 the boundary is found.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits TopologicalSpace Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.TopologicalSpace Opposite
 open Stacks.Cohomology (sectionsFunctor)
 open Stacks.Cohomology.ModuleSections (derivedModuleGlobalSections)
 open Stacks.Cohomology.SiteCohomologyPresheaf (totalRightDerivedMapDerivedCategoryIso)
-open StacksDraft.PseudoCoherence (mapDerivedCategoryCompHomologyFunctorIso)
+open _root_.Stacks.StacksDraft.PseudoCoherence (mapDerivedCategoryCompHomologyFunctorIso)
 
 universe u
 
 attribute [local instance 10000] HasDerivedCategory.standard
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
-variable (X : Scheme.{u})
+variable (X : AlgebraicGeometry.Scheme.{u})
 
 variable (RΓ : DerivedCategory X.Modules ⥤ DerivedCategory (ModuleCat.{u} Γ(X, ⊤)))
   (α : (sectionsFunctor X ⊤).mapHomotopyCategory (ComplexShape.up ℤ) ⋙ DerivedCategory.Qh ⟶
@@ -126,3 +128,4 @@ theorem isZero_homology_derivedModuleGlobalSections_iff (Z : DerivedCategory X.M
 end AlgebraicGeometry
 
 end
+end Stacks

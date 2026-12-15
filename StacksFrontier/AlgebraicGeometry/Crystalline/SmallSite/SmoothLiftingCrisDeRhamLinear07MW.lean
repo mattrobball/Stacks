@@ -62,6 +62,7 @@ itself is not proved here, and no tag attribute is placed.
 * [Stacks Project, Tag 07LM](https://stacks.math.columbia.edu/tag/07LM)
 -/
 
+namespace Stacks
 attribute [local instance high]
   CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
   CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
@@ -78,9 +79,9 @@ attribute [local instance] SheafOfModules.hasDerivedCategory
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits AlgebraicGeometry Opposite TopologicalSpace
-open AlgebraicGeometry.Scheme.Hom
-open scoped AlgebraicGeometry
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.AlgebraicGeometry Opposite _root_.TopologicalSpace
+open _root_.AlgebraicGeometry.Scheme.Hom
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
@@ -90,7 +91,7 @@ namespace Crystalline.GlobalCrystallineSituation.SmallSite.Situation07MW
 
 variable {S : GlobalCrystallineSituation.{u}} (T : Situation07MW S)
   [HasDerivedCategory.{u + 1} (ModuleSheaf S)]
-  {F : SheafOfModules.{u} (structureSheaf S)} (hF : F.IsQuasicoherentOnSite)
+  {F : SheafOfModules.{u} (structureSheaf S)} (hF : (Stacks.SheafOfModules.IsQuasicoherentOnSite F))
 
 omit [HasDerivedCategory (ModuleSheaf S)] in
 /-- The twisted de Rham complex extended over `ℤ`, read as a complex of sheaves of `A`-modules, is
@@ -112,14 +113,14 @@ omit [HasDerivedCategory (ModuleSheaf S)] in
 `A`-modules. -/
 def derivedTwistedComplexIso [HasDerivedCategory (BaseModuleSheaf S)]
     [HasDerivedCategory (CrystallineThickening.AmbientModuleSheaf T.crystallineThickening)]
-    [HasDerivedCategory (TwistedModules T.toBase)] :
-    (CrystallineThickening.linearAmbientRestriction
-        T.crystallineThickening).mapDerivedCategoryPlus.obj (linearDeRhamPlus hF) ≅
-      T.toAmbientModuleSheaf.mapDerivedCategoryPlus.obj
-        (plusObjectOfCochainComplex T.toBase (T.moduleWithConnection hF).complex) := by
-  refine (CrystallineThickening.linearAmbientRestriction
-      T.crystallineThickening).mapDerivedCategoryPlusFactorsh.app _ ≪≫ ?_ ≪≫
-    (T.toAmbientModuleSheaf.mapDerivedCategoryPlusFactorsh.app _).symm
+    [HasDerivedCategory (AlgebraicGeometry.Scheme.Hom.TwistedModules T.toBase)] :
+    (CategoryTheory.Functor.mapDerivedCategoryPlus (CrystallineThickening.linearAmbientRestriction
+        T.crystallineThickening)).obj (linearDeRhamPlus hF) ≅
+      (CategoryTheory.Functor.mapDerivedCategoryPlus T.toAmbientModuleSheaf).obj
+        (AlgebraicGeometry.Scheme.Hom.plusObjectOfCochainComplex T.toBase (T.moduleWithConnection hF).complex) := by
+  refine (CategoryTheory.Functor.mapDerivedCategoryPlusFactorsh (CrystallineThickening.linearAmbientRestriction
+      T.crystallineThickening)).app _ ≪≫ ?_ ≪≫
+    ((CategoryTheory.Functor.mapDerivedCategoryPlusFactorsh T.toAmbientModuleSheaf).app _).symm
   exact DerivedCategory.Plus.Qh.mapIso (ObjectProperty.isoMk _
     ((HomotopyCategory.quotient _ _).mapIso (T.twistedComplexExtendIso hF)))
 
@@ -133,7 +134,7 @@ the right hand side being formed with the canonical integrable connection of par
 `moduleWithConnection hF`. -/
 theorem nonempty_iso_derivedBaseGlobalSections_of_isIso
     [HasDerivedCategory (ModuleCat.{u + 1} Γ(S.S.scheme, ⊤))]
-    [HasDerivedCategory (TwistedModules T.toBase)]
+    [HasDerivedCategory (AlgebraicGeometry.Scheme.Hom.TwistedModules T.toBase)]
     [HasDerivedCategory (Sheaf (smallTopology S) AddCommGrpCat.{u + 1})]
     [haveI := instHasSheafifyOpensAddCommGrpCat S;
       HasDerivedCategory (Sheaf (opensTopology S) AddCommGrpCat.{u + 1})]
@@ -144,7 +145,7 @@ theorem nonempty_iso_derivedBaseGlobalSections_of_isIso
       T.crystallineThickening.obj.thickening.target.scheme) AddCommGrpCat.{u + 1})]
     (h : IsIso (crystallineToAmbientDeRham hF T.crystallineThickening)) :
     Nonempty (moduleULiftDerivedGlobalSections S F ≅
-      derivedBaseGlobalSections T.toBase (T.moduleWithConnection hF).complex) := by
+      AlgebraicGeometry.Scheme.Hom.derivedBaseGlobalSections T.toBase (T.moduleWithConnection hF).complex) := by
   let := HasDerivedCategory.standard (BaseModuleSheaf S)
   let := HasDerivedCategory.standard
     (CrystallineThickening.AmbientModuleSheaf T.crystallineThickening)
@@ -165,7 +166,7 @@ for every crystal in quasi-coherent modules `F` the map of [Stacks, Equation 07L
 connection being the one of part (2). -/
 theorem deRhamComparison07MW_of_isIso
     [HasDerivedCategory (ModuleCat.{u + 1} Γ(S.S.scheme, ⊤))]
-    [HasDerivedCategory (TwistedModules T.toBase)]
+    [HasDerivedCategory (AlgebraicGeometry.Scheme.Hom.TwistedModules T.toBase)]
     [HasDerivedCategory (Sheaf (smallTopology S) AddCommGrpCat.{u + 1})]
     [haveI := instHasSheafifyOpensAddCommGrpCat S;
       HasDerivedCategory (Sheaf (opensTopology S) AddCommGrpCat.{u + 1})]
@@ -174,7 +175,7 @@ theorem deRhamComparison07MW_of_isIso
          T.crystallineThickening.obj.thickening.target.scheme;
       HasDerivedCategory (Sheaf (Opens.grothendieckTopology
       T.crystallineThickening.obj.thickening.target.scheme) AddCommGrpCat.{u + 1})]
-    (h : ∀ (F : SheafOfModules.{u} (structureSheaf S)) (hF : F.IsQuasicoherentOnSite),
+    (h : ∀ (F : SheafOfModules.{u} (structureSheaf S)) (hF : (Stacks.SheafOfModules.IsQuasicoherentOnSite F)),
       IsIso (crystallineToAmbientDeRham hF T.crystallineThickening)) :
     T.DeRhamComparison07MW :=
   fun F hF => ⟨T.moduleWithConnection hF,
@@ -185,3 +186,4 @@ end Crystalline.GlobalCrystallineSituation.SmallSite.Situation07MW
 end
 
 end
+end Stacks

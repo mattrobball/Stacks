@@ -26,11 +26,13 @@ functors, so `M ↦ g_* M~` preserves colimits.
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u w
 
 namespace CategoryTheory.Adjunction
+open scoped _root_.CategoryTheory.Adjunction
 
 /-- The unit followed by the transpose of `f` is `f`. -/
 lemma unit_app_comp_map_map_comp_counit_app {C D : Type*} [Category* C] [Category* D]
@@ -44,6 +46,7 @@ lemma unit_app_comp_map_map_comp_counit_app {C D : Type*} [Category* C] [Categor
 end CategoryTheory.Adjunction
 
 namespace PresheafOfModules
+open scoped _root_.PresheafOfModules
 
 variable {C : Type*} [Category* C] {D : Type*} [Category* D] {Φ : C ⥤ D}
   {R : Dᵒᵖ ⥤ RingCat.{u}} {R₀ : Cᵒᵖ ⥤ RingCat.{u}} (φ : R₀ ⟶ Φ.op ⋙ R)
@@ -63,6 +66,7 @@ theorem pushforward_preservesColimitsOfSize :
 end PresheafOfModules
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] FibredSite.hasWeakSheafify_associatedTopology
   FibredSite.wEqualsLocallyBijective_associatedTopology
@@ -71,7 +75,7 @@ local notation "𝒪[" Y "]" => AlgebraicStacks.fppfStructureRingSheaf _ _ _ Y
 local notation "𝒪c[" Y "]" => AlgebraicStacks.fppfStructureSheaf _ _ _ Y
 local notation "J[" Y "]" => AlgebraicStacks.fppfSiteTopology _ _ _ Y
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
   {U : BigFppfOver B S hS} {𝒳 : AlgebraicStacks.{u, w} B S hS}
   (g : schemeStack.{u, w} B S hS U ⟶ 𝒳) (hg : AlgebraicStacks.IsAffineHom B S hS g)
 
@@ -153,7 +157,7 @@ theorem tildePushforwardSheafifyUnit_comp (M : ModuleCat.{u} (schemeGlobalRing U
     tildePushforwardSheafifyUnit g hg M ≫
       (PresheafOfModules.toPresheaf 𝒪[𝒳].obj).map ((tildePushforwardComparison g hg).app M).val =
       (PresheafOfModules.toPresheaf 𝒪[𝒳].obj).map (tildePushforwardUnitApp g hg M) := by
-  have h := Adjunction.unit_app_comp_map_map_comp_counit_app
+  have h := CategoryTheory.Adjunction.unit_app_comp_map_map_comp_counit_app
     (Stacks.SheafOfModules.TensorSheafification.sheafifyAdjunction (𝒪c[𝒳]).obj
       (AlgebraicStacks.isSheaf_structureRingPresheaf B S hS 𝒳))
     (A := (affinePresheafPushforward g hg).obj ((tildePresheafFunctor.{u, w} U).obj M))
@@ -227,3 +231,4 @@ instance preservesColimits_tildeFunctor_comp_affinePushforward :
   preservesColimits_of_natIso (tildePushforwardModelIso g hg)
 
 end AlgebraicGeometry.Stack
+end Stacks

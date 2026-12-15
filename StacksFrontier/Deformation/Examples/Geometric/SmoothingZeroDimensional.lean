@@ -51,10 +51,11 @@ it is an identification of `k`-schemes rather than of bare schemes.
 * [The Stacks Project, Tag 0E7R](https://stacks.math.columbia.edu/tag/0E7R)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits CommRingCat
-open scoped TensorProduct
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CommRingCat
+open scoped _root_.TensorProduct
 
 universe u
 
@@ -130,7 +131,7 @@ public theorem exists_flat_finite_projective_smoothing_of_finiteDimensional
       Smooth (g.fiberToSpecResidueField
         (⟨⊥, Ideal.isPrime_bot⟩ : PrimeSpectrum (PowerSeries k))) ∧
       ∃ e : Spec (.of A) ≅
-          pullback g (Spec.map (ofHom (PowerSeries.constantCoeff (R := k)))),
+          Limits.pullback g (Spec.map (ofHom (PowerSeries.constantCoeff (R := k)))),
         e.hom ≫ pullback.snd g
             (Spec.map (ofHom (PowerSeries.constantCoeff (R := k)))) =
           Spec.map (ofHom (algebraMap k A)) := by
@@ -204,3 +205,4 @@ public theorem exists_flat_finite_projective_smoothing_of_finiteDimensional
 end Deformation.Examples.Smoothing
 
 end
+end Stacks

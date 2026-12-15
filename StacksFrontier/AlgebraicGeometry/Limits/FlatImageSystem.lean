@@ -111,11 +111,13 @@ index.
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe v u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-! ### Flatness as a morphism property -/
 
@@ -123,16 +125,16 @@ section FlatProperty
 
 /-- Flatness transfers across an isomorphism of squares. -/
 private lemma flat_of_isomorphic_square
-    {A B A' B' : Scheme.{u}} (f : A ⟶ B) (g : A' ⟶ B')
+    {A B A' B' : AlgebraicGeometry.Scheme.{u}} (f : A ⟶ B) (g : A' ⟶ B')
     (α : A ⟶ A') (β : B ⟶ B') [IsIso α] [IsIso β]
-    (h : f ≫ β = α ≫ g) [Flat g] : Flat f := by
-  have : MorphismProperty.RespectsIso (@Flat : MorphismProperty Scheme.{u}) :=
+    (h : f ≫ β = α ≫ g) [AlgebraicGeometry.Flat g] : AlgebraicGeometry.Flat f := by
+  have : MorphismProperty.RespectsIso (@AlgebraicGeometry.Flat : MorphismProperty AlgebraicGeometry.Scheme.{u}) :=
     MorphismProperty.IsStableUnderBaseChange.respectsIso
-  have hg : Flat (α ≫ g) := MorphismProperty.RespectsIso.precomp
-    (@Flat : MorphismProperty Scheme.{u}) α g inferInstance
-  have hf : Flat (f ≫ β) := h ▸ hg
+  have hg : AlgebraicGeometry.Flat (α ≫ g) := MorphismProperty.RespectsIso.precomp
+    (@AlgebraicGeometry.Flat : MorphismProperty AlgebraicGeometry.Scheme.{u}) α g inferInstance
+  have hf : AlgebraicGeometry.Flat (f ≫ β) := h ▸ hg
   exact (MorphismProperty.cancel_right_of_respectsIso
-    (P := (@Flat : MorphismProperty Scheme.{u})) f β).mp hf
+    (P := (@AlgebraicGeometry.Flat : MorphismProperty AlgebraicGeometry.Scheme.{u})) f β).mp hf
 
 end FlatProperty
 
@@ -157,8 +159,8 @@ stated here as a predicate so that the results depending on it carry it as a hyp
 than an open goal.  It is an instance of the statement of Tag 01ZM part (1), so proving that
 tag discharges it. -/
 def HasFinitePresentationModels : Prop :=
-  ∀ {J : Type u} [Category.{u} J] [IsCofiltered J] (D : J ⥤ Scheme.{u})
-    [∀ {i j : J} (a : i ⟶ j), IsAffineHom (D.map a)]
+  ∀ {J : Type u} [Category.{u} J] [IsCofiltered J] (D : J ⥤ AlgebraicGeometry.Scheme.{u})
+    [∀ {i j : J} (a : i ⟶ j), AlgebraicGeometry.IsAffineHom (D.map a)]
     [∀ i : J, CompactSpace (D.obj i)] [∀ i : J, QuasiSeparatedSpace (D.obj i)]
     (c : Cone D), IsLimit c → ∀ (X : Over c.pt), FinitePresentation X.hom →
       ∃ (i : J) (Xᵢ : Over (D.obj i)), FinitePresentation Xᵢ.hom ∧
@@ -188,7 +190,7 @@ section ImageFlat
 
 /-- A square of base changes induced by a cartesian square is cartesian. -/
 lemma isPullback_induced_baseChange
-    {S B W Z Y X : Scheme.{u}} (s : S ⟶ B) (m : W ⟶ B)
+    {S B W Z Y X : AlgebraicGeometry.Scheme.{u}} (s : S ⟶ B) (m : W ⟶ B)
     (p : Y ⟶ S) (y : Y ⟶ W) (q : Z ⟶ W)
     (a : X ⟶ Z) (f : X ⟶ Y)
     (hy : p ≫ s = y ≫ m) (hx : a ≫ q = f ≫ y)
@@ -240,12 +242,12 @@ variable {I : Type v} [Preorder I] [Nonempty I] [IsDirected I (· ≤ ·)]
 the new model.  This is the replacement of the initial diagram described in Remark 0CNS: the
 image system of `ofStage G j` is the restriction of that of `G` to the tail above `j`. -/
 noncomputable def GoodDiagram.ofStage {D : LimitNoetherianSituation.{v, u} I}
-    [FinallySmall.{u} I] {X : Scheme.{u}} {p : X ⟶ D.limitScheme} [QuasiCompact p]
+    [FinallySmall.{u} I] {X : AlgebraicGeometry.Scheme.{u}} {p : X ⟶ D.limitScheme} [AlgebraicGeometry.QuasiCompact p]
     (G : GoodDiagram D p) (j : Over (op G.index)) : GoodDiagram D p := by
   let q := GoodDiagram.stageMap G j
   let b := q.imageι ≫ pullback.fst (D.system.map j.hom) G.modelMap
   have hb : p ≫ D.limitCone.π.app j.left = q.toImage ≫ b := by
-    simp only [b, ← Category.assoc, Scheme.Hom.toImage_imageι]
+    simp only [b, ← Category.assoc, AlgebraicGeometry.Scheme.Hom.toImage_imageι]
     exact (pullback.lift_fst _ _ _).symm
   let l := pullback.lift p q.toImage hb
   let a : pullback (D.limitCone.π.app j.left) b ⟶
@@ -256,32 +258,32 @@ noncomputable def GoodDiagram.ofStage {D : LimitNoetherianSituation.{v, u} I}
         change pullback.fst _ _ ≫ D.limitCone.π.app (op G.index) =
           pullback.snd _ _ ≫ b ≫ D.system.map j.hom
         rw [← pullback.condition_assoc, D.limitCone.w j.hom])
-  let _ : IsAffineHom (D.limitCone.π.app j.left) := isAffineHom_π_of_finallySmall D j.left
-  let _ : IsAffineHom (D.limitCone.π.app (op G.index)) :=
+  let _ : AlgebraicGeometry.IsAffineHom (D.limitCone.π.app j.left) := isAffineHom_π_of_finallySmall D j.left
+  let _ : AlgebraicGeometry.IsAffineHom (D.limitCone.π.app (op G.index)) :=
     isAffineHom_π_of_finallySmall D (op G.index)
-  let _ : IsAffineHom (pullback.snd (D.limitCone.π.app j.left) b) :=
+  let _ : AlgebraicGeometry.IsAffineHom (pullback.snd (D.limitCone.π.app j.left) b) :=
     MorphismProperty.of_isPullback
       (IsPullback.of_hasPullback (D.limitCone.π.app j.left) b)
       (isAffineHom_π_of_finallySmall D j.left)
-  let _ : IsAffineHom q.imageι := inferInstance
-  let _ : IsAffineHom (pullback.snd (D.system.map j.hom) G.modelMap) :=
+  let _ : AlgebraicGeometry.IsAffineHom q.imageι := inferInstance
+  let _ : AlgebraicGeometry.IsAffineHom (pullback.snd (D.system.map j.hom) G.modelMap) :=
     MorphismProperty.of_isPullback
       (IsPullback.of_hasPullback (D.system.map j.hom) G.modelMap)
       (D.transition_affine j.hom)
-  have : IsAffineHom (a ≫ pullback.snd _ _) := by
+  have : AlgebraicGeometry.IsAffineHom (a ≫ pullback.snd _ _) := by
     rw [pullback.lift_snd]
     infer_instance
-  have : IsAffineHom a := IsAffineHom.of_comp a (pullback.snd _ _)
+  have : AlgebraicGeometry.IsAffineHom a := AlgebraicGeometry.IsAffineHom.of_comp a (pullback.snd _ _)
   have hla : l ≫ a = G.induced := by
     apply pullback.hom_ext
     · simp only [l, a, Category.assoc, pullback.lift_fst]
     · simp only [l, a, Category.assoc, pullback.lift_snd]
       rw [← Category.assoc, pullback.lift_snd, ← Category.assoc,
-        Scheme.Hom.toImage_imageι]
+        AlgebraicGeometry.Scheme.Hom.toImage_imageι]
       exact pullback.lift_snd _ _ _
-  have : IsClosedImmersion (l ≫ a) := hla ▸ G.isClosedImmersion
-  let _ : LocallyOfFiniteType G.modelMap := G.locallyOfFiniteType
-  let _ : QuasiCompact G.modelMap := G.quasiCompact
+  have : AlgebraicGeometry.IsClosedImmersion (l ≫ a) := hla ▸ G.isClosedImmersion
+  let _ : AlgebraicGeometry.LocallyOfFiniteType G.modelMap := G.locallyOfFiniteType
+  let _ : AlgebraicGeometry.QuasiCompact G.modelMap := G.quasiCompact
   exact {
     index := unop j.left
     W := q.image
@@ -290,7 +292,7 @@ noncomputable def GoodDiagram.ofStage {D : LimitNoetherianSituation.{v, u} I}
     commutes := hb
     locallyOfFiniteType := inferInstance
     quasiCompact := inferInstance
-    isClosedImmersion := IsClosedImmersion.of_comp l a }
+    isClosedImmersion := AlgebraicGeometry.IsClosedImmersion.of_comp l a }
 
 /-- `AlgebraicGeometry.LimitNoetherianSituation.GoodDiagram.ofStage` for an index carrying no
 smallness hypothesis: the same replacement of the initial diagram, with the affineness of the
@@ -298,12 +300,12 @@ projections out of the limit taken from
 `AlgebraicGeometry.EventualLimit.isAffineHom_π_app`, which is universe polymorphic in the index,
 instead of from `AlgebraicGeometry.isAffineHom_π_of_finallySmall`. -/
 noncomputable def GoodDiagram.ofStageSmallnessFree {D : LimitNoetherianSituation.{v, u} I}
-    {X : Scheme.{u}} {p : X ⟶ D.limitScheme} [QuasiCompact p]
+    {X : AlgebraicGeometry.Scheme.{u}} {p : X ⟶ D.limitScheme} [AlgebraicGeometry.QuasiCompact p]
     (G : GoodDiagram D p) (j : Over (op G.index)) : GoodDiagram D p := by
   let q := GoodDiagram.stageMap G j
   let b := q.imageι ≫ pullback.fst (D.system.map j.hom) G.modelMap
   have hb : p ≫ D.limitCone.π.app j.left = q.toImage ≫ b := by
-    simp only [b, ← Category.assoc, Scheme.Hom.toImage_imageι]
+    simp only [b, ← Category.assoc, AlgebraicGeometry.Scheme.Hom.toImage_imageι]
     exact (pullback.lift_fst _ _ _).symm
   let l := pullback.lift p q.toImage hb
   let a : pullback (D.limitCone.π.app j.left) b ⟶
@@ -314,33 +316,33 @@ noncomputable def GoodDiagram.ofStageSmallnessFree {D : LimitNoetherianSituation
         change pullback.fst _ _ ≫ D.limitCone.π.app (op G.index) =
           pullback.snd _ _ ≫ b ≫ D.system.map j.hom
         rw [← pullback.condition_assoc, D.limitCone.w j.hom])
-  have hπ : ∀ i : Iᵒᵖ, IsAffineHom (D.limitCone.π.app i) := fun i =>
+  have hπ : ∀ i : Iᵒᵖ, AlgebraicGeometry.IsAffineHom (D.limitCone.π.app i) := fun i =>
     EventualLimit.isAffineHom_π_app D.system D.limitCone D.isLimit i
-  let _ : IsAffineHom (D.limitCone.π.app j.left) := hπ j.left
-  let _ : IsAffineHom (D.limitCone.π.app (op G.index)) := hπ (op G.index)
-  let _ : IsAffineHom (pullback.snd (D.limitCone.π.app j.left) b) :=
+  let _ : AlgebraicGeometry.IsAffineHom (D.limitCone.π.app j.left) := hπ j.left
+  let _ : AlgebraicGeometry.IsAffineHom (D.limitCone.π.app (op G.index)) := hπ (op G.index)
+  let _ : AlgebraicGeometry.IsAffineHom (pullback.snd (D.limitCone.π.app j.left) b) :=
     MorphismProperty.of_isPullback
       (IsPullback.of_hasPullback (D.limitCone.π.app j.left) b)
       (hπ j.left)
-  let _ : IsAffineHom q.imageι := inferInstance
-  let _ : IsAffineHom (pullback.snd (D.system.map j.hom) G.modelMap) :=
+  let _ : AlgebraicGeometry.IsAffineHom q.imageι := inferInstance
+  let _ : AlgebraicGeometry.IsAffineHom (pullback.snd (D.system.map j.hom) G.modelMap) :=
     MorphismProperty.of_isPullback
       (IsPullback.of_hasPullback (D.system.map j.hom) G.modelMap)
       (D.transition_affine j.hom)
-  have : IsAffineHom (a ≫ pullback.snd _ _) := by
+  have : AlgebraicGeometry.IsAffineHom (a ≫ pullback.snd _ _) := by
     rw [pullback.lift_snd]
     infer_instance
-  have : IsAffineHom a := IsAffineHom.of_comp a (pullback.snd _ _)
+  have : AlgebraicGeometry.IsAffineHom a := AlgebraicGeometry.IsAffineHom.of_comp a (pullback.snd _ _)
   have hla : l ≫ a = G.induced := by
     apply pullback.hom_ext
     · simp only [l, a, Category.assoc, pullback.lift_fst]
     · simp only [l, a, Category.assoc, pullback.lift_snd]
       rw [← Category.assoc, pullback.lift_snd, ← Category.assoc,
-        Scheme.Hom.toImage_imageι]
+        AlgebraicGeometry.Scheme.Hom.toImage_imageι]
       exact pullback.lift_snd _ _ _
-  have : IsClosedImmersion (l ≫ a) := hla ▸ G.isClosedImmersion
-  let _ : LocallyOfFiniteType G.modelMap := G.locallyOfFiniteType
-  let _ : QuasiCompact G.modelMap := G.quasiCompact
+  have : AlgebraicGeometry.IsClosedImmersion (l ≫ a) := hla ▸ G.isClosedImmersion
+  let _ : AlgebraicGeometry.LocallyOfFiniteType G.modelMap := G.locallyOfFiniteType
+  let _ : AlgebraicGeometry.QuasiCompact G.modelMap := G.quasiCompact
   exact {
     index := unop j.left
     W := q.image
@@ -349,7 +351,7 @@ noncomputable def GoodDiagram.ofStageSmallnessFree {D : LimitNoetherianSituation
     commutes := hb
     locallyOfFiniteType := inferInstance
     quasiCompact := inferInstance
-    isClosedImmersion := IsClosedImmersion.of_comp l a }
+    isClosedImmersion := AlgebraicGeometry.IsClosedImmersion.of_comp l a }
 
 end LimitNoetherianSituation
 
@@ -362,7 +364,7 @@ variable {I : Type v} [Preorder I] [Nonempty I] [IsDirected I (· ≤ ·)]
 section Model
 
 variable {D : LimitNoetherianSituation.{v, u} I}
-  {X Y : Scheme.{u}} {pX : X ⟶ D.limitScheme} {pY : Y ⟶ D.limitScheme}
+  {X Y : AlgebraicGeometry.Scheme.{u}} {pX : X ⟶ D.limitScheme} {pY : Y ⟶ D.limitScheme}
 
 /-- The good diagram for `X` obtained from a model `Z ⟶ H.W` of `f : X ⟶ Y` over the model of a
 good diagram `H` for `Y`: its model is `Z ⟶ H.W ⟶ S_i`. -/
@@ -383,13 +385,13 @@ noncomputable def GoodDiagram.ofModel
   have hpb := isPullback_induced_baseChange
     (D.limitCone.π.app (op H.index)) H.modelMap pY H.toModel Z.hom
     a f H.commutes ha hp
-  have hclosed : IsClosedImmersion (pullback.lift pX a hm) := by
+  have hclosed : AlgebraicGeometry.IsClosedImmersion (pullback.lift pX a hm) := by
     have hs := MorphismProperty.of_isPullback hpb.flip H.isClosedImmersion
     simpa only [hf] using hs
-  let _ : LocallyOfFinitePresentation Z.hom := hZ.1
-  let _ : QuasiCompact Z.hom := hZ.2.1
-  let _ : LocallyOfFiniteType H.modelMap := H.locallyOfFiniteType
-  let _ : QuasiCompact H.modelMap := H.quasiCompact
+  let _ : AlgebraicGeometry.LocallyOfFinitePresentation Z.hom := hZ.1
+  let _ : AlgebraicGeometry.QuasiCompact Z.hom := hZ.2.1
+  let _ : AlgebraicGeometry.LocallyOfFiniteType H.modelMap := H.locallyOfFiniteType
+  let _ : AlgebraicGeometry.QuasiCompact H.modelMap := H.quasiCompact
   exact {
     index := H.index
     W := Z.left
@@ -442,8 +444,8 @@ lemma isPullback_stageMap_model
     ← Category.assoc, hf] using h
 
 /-- The stage transition attached to a flat model is flat. -/
-private lemma flat_modelStageMap (H : GoodDiagram D pY) (Z : Over H.W) [Flat Z.hom]
-    (j : Over (op H.index)) : Flat (modelStageMap H Z j) :=
+private lemma flat_modelStageMap (H : GoodDiagram D pY) (Z : Over H.W) [AlgebraicGeometry.Flat Z.hom]
+    (j : Over (op H.index)) : AlgebraicGeometry.Flat (modelStageMap H Z j) :=
   MorphismProperty.of_isPullback (isPullback_modelStageMap H Z j).flip inferInstance
 
 end Model
@@ -454,7 +456,7 @@ namespace LimitNoetherianSituation
 
 variable {I : Type v} [Preorder I] [Nonempty I] [IsDirected I (· ≤ ·)]
   {D : LimitNoetherianSituation.{v, u} I}
-  {X Y : Scheme.{u}} {pX : X ⟶ D.limitScheme} {pY : Y ⟶ D.limitScheme}
+  {X Y : AlgebraicGeometry.Scheme.{u}} {pX : X ⟶ D.limitScheme} {pY : Y ⟶ D.limitScheme}
 
 /-! ### The morphism of image systems attached to a model -/
 
@@ -555,13 +557,13 @@ lemma modelImageMap_natural {j k : Over (op H.index)} (a : j ⟶ k) :
     _ = (gj ≫ GoodDiagram.imageTransition H a) ≫ bk.imageι := (Category.assoc _ _ _).symm
 
 /-- The inclusion of the image at a stage is a base change of the stage map of a flat model. -/
-private lemma isPullback_modelImageMap_imageι [QuasiCompact pY] [Flat Z.hom]
+private lemma isPullback_modelImageMap_imageι [AlgebraicGeometry.QuasiCompact pY] [AlgebraicGeometry.Flat Z.hom]
     (j : Over (op H.index)) :
     IsPullback (GoodDiagram.stageMap (GoodDiagram.ofModel f hf H Z hZ e) j).imageι
       (modelImageMap f hf H Z hZ e j) (modelStageMap H Z j)
       (GoodDiagram.stageMap H j).imageι :=
-  have : Flat (modelStageMap H Z j) := flat_modelStageMap H Z j
-  have : QuasiCompact (GoodDiagram.stageMap H j) := GoodDiagram.quasiCompact_stageMap H j
+  have : AlgebraicGeometry.Flat (modelStageMap H Z j) := flat_modelStageMap H Z j
+  have : AlgebraicGeometry.QuasiCompact (GoodDiagram.stageMap H j) := GoodDiagram.quasiCompact_stageMap H j
   isPullback_image_of_flat (p := modelStageMap H Z j) (q := GoodDiagram.stageMap H j)
     ((isPullback_stageMap_model f hf H Z hZ e j).flip)
     (modelImageMap f hf H Z hZ e j)
@@ -569,23 +571,23 @@ private lemma isPullback_modelImageMap_imageι [QuasiCompact pY] [Flat Z.hom]
 
 /-- The stage morphisms attached to a flat model are flat, for an index carrying no smallness
 hypothesis; this is the flat base change of the scheme-theoretic image. -/
-private lemma flat_modelImageMap_smallnessFree [QuasiCompact pY]
-    (hflat : Flat Z.hom) (j : Over (op H.index)) :
-    Flat (modelImageMap f hf H Z hZ e j) :=
-  have : Flat Z.hom := hflat
+private lemma flat_modelImageMap_smallnessFree [AlgebraicGeometry.QuasiCompact pY]
+    (hflat : AlgebraicGeometry.Flat Z.hom) (j : Over (op H.index)) :
+    AlgebraicGeometry.Flat (modelImageMap f hf H Z hZ e j) :=
+  have : AlgebraicGeometry.Flat Z.hom := hflat
   MorphismProperty.of_isPullback (isPullback_modelImageMap_imageι f hf H Z hZ e j)
     (flat_modelStageMap H Z j)
 
 /-- The squares attached to a flat model are cartesian, for an index carrying no smallness
 hypothesis; the argument pastes two flat base-change squares. -/
-private lemma isPullback_modelImageMap_transition_smallnessFree [QuasiCompact pY]
-    (hflat : Flat Z.hom) {j k : Over (op H.index)} (a : j ⟶ k) :
+private lemma isPullback_modelImageMap_transition_smallnessFree [AlgebraicGeometry.QuasiCompact pY]
+    (hflat : AlgebraicGeometry.Flat Z.hom) {j k : Over (op H.index)} (a : j ⟶ k) :
     IsPullback
       (GoodDiagram.imageTransition (GoodDiagram.ofModel f hf H Z hZ e) a)
       (modelImageMap f hf H Z hZ e j)
       (modelImageMap f hf H Z hZ e k)
       (GoodDiagram.imageTransition H a) := by
-  have : Flat Z.hom := hflat
+  have : AlgebraicGeometry.Flat Z.hom := hflat
   have hj := isPullback_modelImageMap_imageι f hf H Z hZ e j
   have hk := isPullback_modelImageMap_imageι f hf H Z hZ e k
   have houter := hj.paste_horiz (isPullback_modelStageMap_transition f hf H Z hZ e a)
@@ -744,9 +746,9 @@ for each pair, are compared on a late tail by isomorphisms of systems commuting 
 morphisms. -/
 private lemma exists_eventual_model_comparison
     (D : LimitNoetherianSituation.{v, u} I)
-    {X Y : Scheme.{u}} {pX : X ⟶ D.limitScheme} {pY : Y ⟶ D.limitScheme}
-    [QuasiSeparated pX] [LocallyOfFiniteType pX] [QuasiCompact pX]
-    [QuasiSeparated pY] [LocallyOfFiniteType pY] [QuasiCompact pY]
+    {X Y : AlgebraicGeometry.Scheme.{u}} {pX : X ⟶ D.limitScheme} {pY : Y ⟶ D.limitScheme}
+    [AlgebraicGeometry.QuasiSeparated pX] [AlgebraicGeometry.LocallyOfFiniteType pX] [AlgebraicGeometry.QuasiCompact pX]
+    [AlgebraicGeometry.QuasiSeparated pY] [AlgebraicGeometry.LocallyOfFiniteType pY] [AlgebraicGeometry.QuasiCompact pY]
     (f : X ⟶ Y) (GX GM : GoodDiagram D pX) (GY H : GoodDiagram D pY)
     (i₀ : I) (hX : GX.index ≤ i₀) (hY : GY.index ≤ i₀)
     (F : MorphismAt D f GX GY i₀ hX hY)
@@ -802,16 +804,16 @@ The morphisms of the image systems of a flat morphism of finite presentation are
 sufficiently late stage. -/
 theorem eventually_flat_morphismAt_of_hasFinitePresentationModels'
     (D : LimitNoetherianSituation.{v, u} I)
-    {X Y : Scheme.{u}} {pX : X ⟶ D.limitScheme} {pY : Y ⟶ D.limitScheme}
+    {X Y : AlgebraicGeometry.Scheme.{u}} {pX : X ⟶ D.limitScheme} {pY : Y ⟶ D.limitScheme}
     (f : X ⟶ Y) (hf : f ≫ pY = pX)
-    [QuasiSeparated pX] [LocallyOfFiniteType pX] [QuasiCompact pX]
-    [QuasiSeparated pY] [LocallyOfFiniteType pY] [QuasiCompact pY]
-    [Flat f] (hfp : FinitePresentation f)
+    [AlgebraicGeometry.QuasiSeparated pX] [AlgebraicGeometry.LocallyOfFiniteType pX] [AlgebraicGeometry.QuasiCompact pX]
+    [AlgebraicGeometry.QuasiSeparated pY] [AlgebraicGeometry.LocallyOfFiniteType pY] [AlgebraicGeometry.QuasiCompact pY]
+    [AlgebraicGeometry.Flat f] (hfp : FinitePresentation f)
     (GX : GoodDiagram D pX) (GY : GoodDiagram D pY)
     (i₀ : I) (hX : GX.index ≤ i₀) (hY : GY.index ≤ i₀)
     (F : MorphismAt D f GX GY i₀ hX hY) :
     ∃ (i₃ : I) (_ : i₀ ≤ i₃),
-      ∀ (j : Over (op i₀)), i₃ ≤ unop j.left → Flat (F.maps.app j) := by
+      ∀ (j : Over (op i₀)), i₃ ≤ unop j.left → AlgebraicGeometry.Flat (F.maps.app j) := by
   obtain ⟨jY, Z, hZ, hflat, e⟩ := exists_flat_model_imageSystem D f hfp GY
   obtain ⟨e⟩ := e
   let H := GoodDiagram.ofStageSmallnessFree GY jY
@@ -825,13 +827,13 @@ theorem eventually_flat_morphismAt_of_hasFinitePresentationModels'
   have hc := hcmp j₁ hj
   let _ : IsIso (FX.maps.app j₁) := hc.1
   let _ : IsIso (FY.maps.app j₁) := hc.2.1
-  have hg : Flat ((MorphismAt.restrict D f GM H kH M).maps.app j₁) := by
-    change Flat (M.maps.app jH)
+  have hg : AlgebraicGeometry.Flat ((MorphismAt.restrict D f GM H kH M).maps.app j₁) := by
+    change AlgebraicGeometry.Flat (M.maps.app jH)
     exact flat_modelImageMap_smallnessFree f hf H Z hZ e hflat jH
-  let _ : Flat ((MorphismAt.restrict D f GM H kH M).maps.app j₁) := hg
-  have hh : Flat ((MorphismAt.restrict D f GX GY k₀ F).maps.app j₁) :=
+  let _ : AlgebraicGeometry.Flat ((MorphismAt.restrict D f GM H kH M).maps.app j₁) := hg
+  have hh : AlgebraicGeometry.Flat ((MorphismAt.restrict D f GX GY k₀ F).maps.app j₁) :=
     flat_of_isomorphic_square _ _ (FX.maps.app j₁) (FY.maps.app j₁) hc.2.2
-  change Flat (F.maps.app ((Over.map ((homOfLE k₀).op)).obj j₁)) at hh
+  change AlgebraicGeometry.Flat (F.maps.app ((Over.map ((homOfLE k₀).op)).obj j₁)) at hh
   rwa [overMap_overAt k₀ j (h₁₂.trans hj)] at hh
 
 /-- **Stacks Project, Tag 0CNT, cartesian transition squares**.
@@ -840,11 +842,11 @@ On a sufficiently late tail every transition square of the morphism of image sys
 morphism of finite presentation is cartesian. -/
 theorem eventually_isPullback_morphismAt_of_hasFinitePresentationModels'
     (D : LimitNoetherianSituation.{v, u} I)
-    {X Y : Scheme.{u}} {pX : X ⟶ D.limitScheme} {pY : Y ⟶ D.limitScheme}
+    {X Y : AlgebraicGeometry.Scheme.{u}} {pX : X ⟶ D.limitScheme} {pY : Y ⟶ D.limitScheme}
     (f : X ⟶ Y) (hf : f ≫ pY = pX)
-    [QuasiSeparated pX] [LocallyOfFiniteType pX] [QuasiCompact pX]
-    [QuasiSeparated pY] [LocallyOfFiniteType pY] [QuasiCompact pY]
-    [Flat f] (hfp : FinitePresentation f)
+    [AlgebraicGeometry.QuasiSeparated pX] [AlgebraicGeometry.LocallyOfFiniteType pX] [AlgebraicGeometry.QuasiCompact pX]
+    [AlgebraicGeometry.QuasiSeparated pY] [AlgebraicGeometry.LocallyOfFiniteType pY] [AlgebraicGeometry.QuasiCompact pY]
+    [AlgebraicGeometry.Flat f] (hfp : FinitePresentation f)
     (GX : GoodDiagram D pX) (GY : GoodDiagram D pY)
     (i₀ : I) (hX : GX.index ≤ i₀) (hY : GY.index ≤ i₀)
     (F : MorphismAt D f GX GY i₀ hX hY) :
@@ -919,11 +921,11 @@ The square relating a flat morphism of finite presentation to each sufficiently 
 the image systems is cartesian. -/
 theorem eventually_isPullback_limit_morphismAt_of_hasFinitePresentationModels'
     (D : LimitNoetherianSituation.{v, u} I)
-    {X Y : Scheme.{u}} {pX : X ⟶ D.limitScheme} {pY : Y ⟶ D.limitScheme}
+    {X Y : AlgebraicGeometry.Scheme.{u}} {pX : X ⟶ D.limitScheme} {pY : Y ⟶ D.limitScheme}
     (f : X ⟶ Y) (hf : f ≫ pY = pX)
-    [QuasiSeparated pX] [LocallyOfFiniteType pX] [QuasiCompact pX]
-    [QuasiSeparated pY] [LocallyOfFiniteType pY] [QuasiCompact pY]
-    [Flat f] (hfp : FinitePresentation f)
+    [AlgebraicGeometry.QuasiSeparated pX] [AlgebraicGeometry.LocallyOfFiniteType pX] [AlgebraicGeometry.QuasiCompact pX]
+    [AlgebraicGeometry.QuasiSeparated pY] [AlgebraicGeometry.LocallyOfFiniteType pY] [AlgebraicGeometry.QuasiCompact pY]
+    [AlgebraicGeometry.Flat f] (hfp : FinitePresentation f)
     (GX : GoodDiagram D pX) (GY : GoodDiagram D pY)
     (i₀ : I) (hX : GX.index ≤ i₀) (hY : GY.index ≤ i₀)
     (F : MorphismAt D f GX GY i₀ hX hY) :
@@ -959,16 +961,16 @@ The morphisms of the image systems of a flat morphism of finite presentation are
 sufficiently late stage. -/
 theorem eventually_flat_morphismAt_of_hasFinitePresentationModels
     (D : LimitNoetherianSituation.{v, u} I)
-    {X Y : Scheme.{u}} {pX : X ⟶ D.limitScheme} {pY : Y ⟶ D.limitScheme}
+    {X Y : AlgebraicGeometry.Scheme.{u}} {pX : X ⟶ D.limitScheme} {pY : Y ⟶ D.limitScheme}
     (f : X ⟶ Y) (hf : f ≫ pY = pX)
-    [QuasiSeparated pX] [LocallyOfFiniteType pX] [QuasiCompact pX]
-    [QuasiSeparated pY] [LocallyOfFiniteType pY] [QuasiCompact pY]
-    [Flat f] (hfp : FinitePresentation f)
+    [AlgebraicGeometry.QuasiSeparated pX] [AlgebraicGeometry.LocallyOfFiniteType pX] [AlgebraicGeometry.QuasiCompact pX]
+    [AlgebraicGeometry.QuasiSeparated pY] [AlgebraicGeometry.LocallyOfFiniteType pY] [AlgebraicGeometry.QuasiCompact pY]
+    [AlgebraicGeometry.Flat f] (hfp : FinitePresentation f)
     (GX : GoodDiagram D pX) (GY : GoodDiagram D pY)
     (i₀ : I) (hX : GX.index ≤ i₀) (hY : GY.index ≤ i₀)
     (F : MorphismAt D f GX GY i₀ hX hY) :
     ∃ (i₃ : I) (_ : i₀ ≤ i₃),
-      ∀ (j : Over (op i₀)), i₃ ≤ unop j.left → Flat (F.maps.app j) :=
+      ∀ (j : Over (op i₀)), i₃ ≤ unop j.left → AlgebraicGeometry.Flat (F.maps.app j) :=
   eventually_flat_morphismAt_of_hasFinitePresentationModels'
     D f hf hfp GX GY i₀ hX hY F
 
@@ -979,11 +981,11 @@ On a sufficiently late tail every transition square of the morphism of image sys
 morphism of finite presentation is cartesian. -/
 theorem eventually_isPullback_morphismAt_of_hasFinitePresentationModels
     (D : LimitNoetherianSituation.{v, u} I)
-    {X Y : Scheme.{u}} {pX : X ⟶ D.limitScheme} {pY : Y ⟶ D.limitScheme}
+    {X Y : AlgebraicGeometry.Scheme.{u}} {pX : X ⟶ D.limitScheme} {pY : Y ⟶ D.limitScheme}
     (f : X ⟶ Y) (hf : f ≫ pY = pX)
-    [QuasiSeparated pX] [LocallyOfFiniteType pX] [QuasiCompact pX]
-    [QuasiSeparated pY] [LocallyOfFiniteType pY] [QuasiCompact pY]
-    [Flat f] (hfp : FinitePresentation f)
+    [AlgebraicGeometry.QuasiSeparated pX] [AlgebraicGeometry.LocallyOfFiniteType pX] [AlgebraicGeometry.QuasiCompact pX]
+    [AlgebraicGeometry.QuasiSeparated pY] [AlgebraicGeometry.LocallyOfFiniteType pY] [AlgebraicGeometry.QuasiCompact pY]
+    [AlgebraicGeometry.Flat f] (hfp : FinitePresentation f)
     (GX : GoodDiagram D pX) (GY : GoodDiagram D pY)
     (i₀ : I) (hX : GX.index ≤ i₀) (hY : GY.index ≤ i₀)
     (F : MorphismAt D f GX GY i₀ hX hY) :
@@ -1004,11 +1006,11 @@ The square relating a flat morphism of finite presentation to each sufficiently 
 the image systems is cartesian. -/
 theorem eventually_isPullback_limit_morphismAt_of_hasFinitePresentationModels
     (D : LimitNoetherianSituation.{v, u} I)
-    {X Y : Scheme.{u}} {pX : X ⟶ D.limitScheme} {pY : Y ⟶ D.limitScheme}
+    {X Y : AlgebraicGeometry.Scheme.{u}} {pX : X ⟶ D.limitScheme} {pY : Y ⟶ D.limitScheme}
     (f : X ⟶ Y) (hf : f ≫ pY = pX)
-    [QuasiSeparated pX] [LocallyOfFiniteType pX] [QuasiCompact pX]
-    [QuasiSeparated pY] [LocallyOfFiniteType pY] [QuasiCompact pY]
-    [Flat f] (hfp : FinitePresentation f)
+    [AlgebraicGeometry.QuasiSeparated pX] [AlgebraicGeometry.LocallyOfFiniteType pX] [AlgebraicGeometry.QuasiCompact pX]
+    [AlgebraicGeometry.QuasiSeparated pY] [AlgebraicGeometry.LocallyOfFiniteType pY] [AlgebraicGeometry.QuasiCompact pY]
+    [AlgebraicGeometry.Flat f] (hfp : FinitePresentation f)
     (GX : GoodDiagram D pX) (GY : GoodDiagram D pY)
     (i₀ : I) (hX : GX.index ≤ i₀) (hY : GY.index ≤ i₀)
     (F : MorphismAt D f GX GY i₀ hX hY) :
@@ -1026,3 +1028,4 @@ end Main
 end LimitNoetherianSituation
 
 end AlgebraicGeometry
+end Stacks

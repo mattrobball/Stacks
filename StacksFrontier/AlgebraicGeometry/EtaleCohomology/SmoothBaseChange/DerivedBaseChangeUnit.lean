@@ -93,10 +93,10 @@ theorem smallEtaleDerivedBaseChangeAb_eq_derivedMate :
 theorem map_derivedUnit_comp_smallEtaleDerivedBaseChangeAb_app
     (M : DerivedCategory.Plus (Sheaf (smallEtaleTopology S) Ab.{u + 1})) :
     (smallEtalePullbackAb f').rightDerivedFunctorPlus.map
-        ((smallEtaleAdjunctionAb g).rightDerivedFunctorPlus.unit.app M) ≫
+        ((CategoryTheory.Adjunction.rightDerivedFunctorPlus (smallEtaleAdjunctionAb g)).unit.app M) ≫
       (smallEtaleDerivedBaseChangeAb f' g h e w).app
         ((smallEtalePullbackAb g).rightDerivedFunctorPlus.obj M) =
-    (smallEtaleAdjunctionAb h).rightDerivedFunctorPlus.unit.app
+    (CategoryTheory.Adjunction.rightDerivedFunctorPlus (smallEtaleAdjunctionAb h)).unit.app
         ((smallEtalePullbackAb f').rightDerivedFunctorPlus.obj M) ≫
       (smallEtalePushforwardAb h).rightDerivedFunctorPlus.map
         ((smallEtaleDerivedPullbackSquareIso f' g h e w).hom.app M) :=

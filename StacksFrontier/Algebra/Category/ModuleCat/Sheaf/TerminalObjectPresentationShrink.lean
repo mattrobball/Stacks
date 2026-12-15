@@ -44,10 +44,10 @@ variable {C : Type u} [Category.{v} C] {J : GrothendieckTopology C} {R : Sheaf J
 by global sections at the universe of the sections (Stacks 03DE (6)).** The global sections are
 small, so the presentation shrinks to a `SheafOfModules.Presentation`, a cokernel of a map between
 free modules on types in the universe of the sections. -/
-theorem isPresentedByGlobalSections_of_hasGlobalPresentation_of_isTerminal {T : C}
-    (hT : IsTerminal T) {M : SheafOfModules.{r} R} (h : M.HasGlobalPresentation) :
-    M.IsPresentedByGlobalSections := by
-  have := fun N : SheafOfModules.{r} R => small_sections_of_isTerminal hT N
+theorem _root_.Stacks.Root.SheafOfModules.isPresentedByGlobalSections_of_hasGlobalPresentation_of_isTerminal {T : C}
+    (hT : IsTerminal T) {M : SheafOfModules.{r} R} (h : (Stacks.SheafOfModules.HasGlobalPresentation M)) :
+    (Stacks.SheafOfModules.IsPresentedByGlobalSections M) := by
+  have := fun N : SheafOfModules.{r} R => Stacks.SheafOfModules.small_sections_of_isTerminal hT N
   obtain ⟨P⟩ := h.nonempty_presentation_of_small_sections
   exact ⟨_, _, free _, free _, ιFree, ιFree, ⟨isColimitFreeCofan _⟩, ⟨isColimitFreeCofan _⟩,
     _, _, _, ⟨P.isColimit⟩⟩

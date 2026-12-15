@@ -38,33 +38,33 @@ universe u
 
 namespace Stacks.EtaleCohomology
 
-attribute [local instance] SmallEtale.isRightAdjointPushforward_moduleCat
-  SmallEtale.hasWeakSheafifyOver_moduleCat moduleCat_hasLimitsOfSize
+attribute [local instance] AlgebraicGeometry.SmallEtale.isRightAdjointPushforward_moduleCat
+  AlgebraicGeometry.SmallEtale.hasWeakSheafifyOver_moduleCat moduleCat_hasLimitsOfSize
 
 variable (Λ : Type) [CommRing Λ]
 
 /-- `AlgebraicGeometry.SmallEtale.isRightAdjointPushforward_moduleCat` at the coefficient universe
 `u + 1` of `EtaleModules.{u, 0} Λ`, where instance search cannot solve `max (u + 1) ?w = u + 1`. -/
-private instance isRightAdjointPushforward_moduleCat_succ (B : BigEtaleSite.{u}) {S T : B.Scheme}
+private instance isRightAdjointPushforward_moduleCat_succ (B : AlgebraicGeometry.BigEtaleSite.{u}) {S T : B.Scheme}
     (f : T ⟶ S) :
     ((AlgebraicGeometry.smallEtaleBaseChange B f).sheafPushforwardContinuous (ModuleCat.{u + 1} Λ)
-      (SmallEtale.topology B S.obj S.property)
-      (SmallEtale.topology B T.obj T.property)).IsRightAdjoint :=
-  SmallEtale.isRightAdjointPushforward_moduleCat.{u, u + 1, 0} B Λ f
+      (AlgebraicGeometry.SmallEtale.topology B S.obj S.property)
+      (AlgebraicGeometry.SmallEtale.topology B T.obj T.property)).IsRightAdjoint :=
+  AlgebraicGeometry.SmallEtale.isRightAdjointPushforward_moduleCat.{u, u + 1, 0} B Λ f
 
 /-- `AlgebraicGeometry.SmallEtale.hasWeakSheafifyOver_moduleCat` at the coefficient universe
 `u + 1`. -/
-private instance hasWeakSheafifyOver_moduleCat_succ (B : BigEtaleSite.{u}) (T : B.Scheme)
-    (V : SmallEtale B T.obj T.property) :
-    HasWeakSheafify ((SmallEtale.topology B T.obj T.property).over V) (ModuleCat.{u + 1} Λ) :=
-  SmallEtale.hasWeakSheafifyOver_moduleCat.{u, u + 1, 0} B Λ T V
+private instance hasWeakSheafifyOver_moduleCat_succ (B : AlgebraicGeometry.BigEtaleSite.{u}) (T : B.Scheme)
+    (V : AlgebraicGeometry.SmallEtale B T.obj T.property) :
+    HasWeakSheafify ((AlgebraicGeometry.SmallEtale.topology B T.obj T.property).over V) (ModuleCat.{u + 1} Λ) :=
+  AlgebraicGeometry.SmallEtale.hasWeakSheafifyOver_moduleCat.{u, u + 1, 0} B Λ T V
 
 /-- **Sheaves of `Λ`-modules are sheaves of `Shrink Λ`-modules**: restriction of scalars along
 `Shrink.ringEquiv`, sheaf by sheaf, is an equivalence `EtaleModules.{u, 0} Λ X ≌
 EtaleModules.{u, u + 1} (Shrink.{u + 1} Λ) X`; both have coefficients in `ModuleCat.{u + 1}`. -/
 abbrev etaleModuleShrinkEquivalence (X : Scheme.{u}) :
     EtaleModules.{u, 0} Λ X ≌ EtaleModules.{u, u + 1} (Shrink.{u + 1} Λ) X :=
-  Sheaf.coefficientEquivalence X.smallEtaleTopology
+  CategoryTheory.Sheaf.coefficientEquivalence X.smallEtaleTopology
     (ModuleCat.restrictScalarsShrinkEquivalence.{0, u + 1, u + 1} Λ)
 
 /-- The change of coefficients along `Shrink` is additive, being an equivalence. -/
@@ -88,8 +88,8 @@ theorem isConstructibleEtaleModule_shrink_iff [IsNoetherianRing Λ] (X : Scheme.
     IsConstructibleEtaleModule (Shrink.{u + 1} Λ)
         ((etaleModuleShrinkEquivalence Λ X).functor.obj F) ↔
       IsConstructibleEtaleModule Λ F :=
-  ⟨fun h ↦ isConstructibleModuleSheaf_of_shrink _ Λ _ _ h,
-    fun h ↦ isConstructibleModuleSheaf_shrink _ Λ _ _ h⟩
+  ⟨fun h ↦ AlgebraicGeometry.isConstructibleModuleSheaf_of_shrink _ Λ _ _ h,
+    fun h ↦ AlgebraicGeometry.isConstructibleModuleSheaf_shrink _ Λ _ _ h⟩
 
 /-! ### The derived lower shriek -/
 
@@ -144,7 +144,7 @@ theorem nonempty_iso_etaleModuleDerivedDirectImageUnbounded_shrink {X Y : Scheme
 /-- **The derived lower shriek commutes with the change of coefficients along `Shrink`**, at every
 object: `Rf_! = Rf̄_* ∘ j_!` with `j_!` exact, and both factors commute with it. -/
 theorem nonempty_iso_derivedLowerShriekUnbounded_shrink {X Y : Scheme.{u}} {f : X ⟶ Y}
-    (j : CompactificationOf (Over.mk f)) (K : DerivedCategory (EtaleModules.{u, 0} Λ X)) :
+    (j : AlgebraicGeometry.CompactificationOf (Over.mk f)) (K : DerivedCategory (EtaleModules.{u, 0} Λ X)) :
     Nonempty ((etaleModuleShrinkEquivalence Λ Y).functor.mapDerivedCategory.obj
         ((derivedLowerShriekUnbounded.{u, 0} f j Λ).obj K) ≅
       (derivedLowerShriekUnbounded.{u, u + 1} f j (Shrink.{u + 1} Λ)).obj
@@ -170,7 +170,7 @@ theorem nonempty_iso_derivedLowerShriekUnbounded_shrink {X Y : Scheme.{u}} {f : 
 of `Shrink Λ`-modules placed in degree zero has constructible cohomology sheaves, then so does
 `Rf_!(F[0])`. -/
 theorem isConstructibleEtaleComplex_derivedLowerShriekUnbounded_single_of_shrink
-    [IsNoetherianRing Λ] {X Y : Scheme.{u}} {f : X ⟶ Y} (j : CompactificationOf (Over.mk f))
+    [IsNoetherianRing Λ] {X Y : Scheme.{u}} {f : X ⟶ Y} (j : AlgebraicGeometry.CompactificationOf (Over.mk f))
     (F : EtaleModules.{u, 0} Λ X)
     (h : IsConstructibleEtaleComplex (Shrink.{u + 1} Λ)
       ((derivedLowerShriekUnbounded.{u, u + 1} f j (Shrink.{u + 1} Λ)).obj

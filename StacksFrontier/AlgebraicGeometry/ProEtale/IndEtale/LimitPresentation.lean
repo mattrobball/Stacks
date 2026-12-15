@@ -36,11 +36,13 @@ vertex `V`.
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.ProEtale
+open scoped _root_.AlgebraicGeometry
 
 /-- An isomorphism of rings is ind-étale. -/
 lemma indEtale_of_isIso {R T : CommRingCat.{u}} (e : R ⟶ T) [IsIso e] :
@@ -50,19 +52,19 @@ lemma indEtale_of_isIso {R T : CommRingCat.{u}} (e : R ⟶ T) [IsIso e] :
 /-- **Proposition 097Z for a morphism of affine schemes.** A weakly étale morphism `f : V ⟶ U`
 of affine schemes is refined by a surjective weakly étale morphism `q : W ⟶ V` from an affine
 scheme such that `q ≫ f` is ind-étale on global sections. -/
-theorem exists_surjective_weaklyEtale_indEtale_appTop {U V : Scheme.{u}} [IsAffine U]
-    [IsAffine V] (f : V ⟶ U) [WeaklyEtale f] :
-    ∃ (W : Scheme.{u}) (q : W ⟶ V), IsAffine W ∧ Surjective q ∧ WeaklyEtale q ∧
+theorem exists_surjective_weaklyEtale_indEtale_appTop {U V : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsAffine U]
+    [AlgebraicGeometry.IsAffine V] (f : V ⟶ U) [AlgebraicGeometry.WeaklyEtale f] :
+    ∃ (W : AlgebraicGeometry.Scheme.{u}) (q : W ⟶ V), AlgebraicGeometry.IsAffine W ∧ AlgebraicGeometry.Surjective q ∧ AlgebraicGeometry.WeaklyEtale q ∧
       MorphismProperty.ind.{u} CommRingCat.etale (q ≫ f).appTop := by
   obtain ⟨B', hB', g, hgff, hindV, hindU⟩ :=
     exists_faithfullyFlat_indEtale_extension f.appTop.hom (weaklyEtale_appTop_of_isAffine f)
   let : CommRing B' := hB'
-  let q : Spec (CommRingCat.of B') ⟶ V :=
+  let q : AlgebraicGeometry.Spec (CommRingCat.of B') ⟶ V :=
     Stacks.Smooth.homEquivOfIsAffine.symm
-      (CommRingCat.ofHom g ≫ (Scheme.ΓSpecIso (CommRingCat.of B')).inv)
-  have hq : q.appTop = CommRingCat.ofHom g ≫ (Scheme.ΓSpecIso (CommRingCat.of B')).inv :=
+      (CommRingCat.ofHom g ≫ (AlgebraicGeometry.Scheme.ΓSpecIso (CommRingCat.of B')).inv)
+  have hq : q.appTop = CommRingCat.ofHom g ≫ (AlgebraicGeometry.Scheme.ΓSpecIso (CommRingCat.of B')).inv :=
     Stacks.Smooth.homEquivOfIsAffine.apply_symm_apply _
-  have hiso := indEtale_of_isIso (Scheme.ΓSpecIso (CommRingCat.of B')).inv
+  have hiso := indEtale_of_isIso (AlgebraicGeometry.Scheme.ΓSpecIso (CommRingCat.of B')).inv
   have hindq : MorphismProperty.ind.{u} CommRingCat.etale q.appTop := by
     rw [hq]
     exact CommRingCat.ind_etale_comp _ _
@@ -71,103 +73,104 @@ theorem exists_surjective_weaklyEtale_indEtale_appTop {U V : Scheme.{u}} [IsAffi
     rw [hq]
     exact RingHom.FaithfullyFlat.stableUnderComposition _ _ hgff
       (RingHom.FaithfullyFlat.of_bijective (ConcreteCategory.bijective_of_isIso
-        (Scheme.ΓSpecIso (CommRingCat.of B')).inv))
-  have hsurj : Surjective q :=
-    ((Flat.flat_and_surjective_iff_faithfullyFlat_of_isAffine q).mpr hffr).2
-  have hwq : WeaklyEtale q :=
-    (MorphismProperty.arrow_mk_iso_iff (P := @WeaklyEtale) (arrowIsoSpecΓOfIsAffine q)).mpr
+        (AlgebraicGeometry.Scheme.ΓSpecIso (CommRingCat.of B')).inv))
+  have hsurj : AlgebraicGeometry.Surjective q :=
+    ((AlgebraicGeometry.Flat.flat_and_surjective_iff_faithfullyFlat_of_isAffine q).mpr hffr).2
+  have hwq : AlgebraicGeometry.WeaklyEtale q :=
+    (MorphismProperty.arrow_mk_iso_iff (P := @AlgebraicGeometry.WeaklyEtale) (AlgebraicGeometry.arrowIsoSpecΓOfIsAffine q)).mpr
       (weaklyEtale_specMap_of_ind_etale _ ((MorphismProperty.ind_iff_ind_underMk _).mp hindq))
   refine ⟨_, q, inferInstance, hsurj, hwq, ?_⟩
-  rw [Scheme.Hom.comp_appTop, hq, ← Category.assoc]
+  rw [AlgebraicGeometry.Scheme.Hom.comp_appTop, hq, ← Category.assoc]
   exact CommRingCat.ind_etale_comp _ _
     ((MorphismProperty.ind_iff_ind_underMk _).mpr hindU) hiso
 
 /-- **An ind-étale morphism of affine schemes is a limit of étale ones.** If `f : V ⟶ S` is a
 morphism of affine schemes which is ind-étale on global sections, then `V` is the limit of a
 cofiltered system of affine schemes étale over `S`, compatibly with `f`. -/
-theorem exists_isLimit_of_indEtale_appTop {S V : Scheme.{u}} [IsAffine S] [IsAffine V]
+theorem exists_isLimit_of_indEtale_appTop {S V : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsAffine S] [AlgebraicGeometry.IsAffine V]
     (f : V ⟶ S) (hf : MorphismProperty.ind.{u} CommRingCat.etale f.appTop) :
-    ∃ (A : Type u) (_ : SmallCategory A) (_ : IsCofiltered A) (D : A ⥤ Scheme.{u})
+    ∃ (A : Type u) (_ : SmallCategory A) (_ : IsCofiltered A) (D : A ⥤ AlgebraicGeometry.Scheme.{u})
       (d : D ⟶ (Functor.const A).obj S) (p : (Functor.const A).obj V ⟶ D),
-      (∀ a, IsAffine (D.obj a)) ∧ (∀ a, Etale (d.app a)) ∧ (∀ a, p.app a ≫ d.app a = f) ∧
+      (∀ a, AlgebraicGeometry.IsAffine (D.obj a)) ∧ (∀ a, AlgebraicGeometry.Etale (d.app a)) ∧ (∀ a, p.app a ≫ d.app a = f) ∧
         Nonempty (IsLimit (Cone.mk V p)) := by
   rw [MorphismProperty.ind_iff_ind_underMk] at hf
   obtain ⟨J, _, _, pres, hpres⟩ := hf
-  let D : Jᵒᵖ ⥤ Scheme.{u} := (pres.diag ⋙ Under.forget Γ(S, ⊤)).op ⋙ Scheme.Spec
+  let D : Jᵒᵖ ⥤ AlgebraicGeometry.Scheme.{u} := (pres.diag ⋙ Under.forget Γ(S, ⊤)).op ⋙ AlgebraicGeometry.Scheme.Spec
   let d : D ⟶ (Functor.const Jᵒᵖ).obj S :=
-    { app a := Spec.map (pres.diag.obj a.unop).hom ≫ S.isoSpec.inv
+    { app a := AlgebraicGeometry.Spec.map (pres.diag.obj a.unop).hom ≫ S.isoSpec.inv
       naturality {a b} g := by
         dsimp [D]
-        rw [Category.comp_id, ← Category.assoc, ← Spec.map_comp, Under.w] }
+        rw [Category.comp_id, ← Category.assoc, ← AlgebraicGeometry.Spec.map_comp, Under.w] }
   let p : (Functor.const Jᵒᵖ).obj V ⟶ D :=
-    { app a := V.isoSpec.hom ≫ Spec.map (pres.ι.app a.unop).right
+    { app a := V.isoSpec.hom ≫ AlgebraicGeometry.Spec.map (pres.ι.app a.unop).right
       naturality {a b} g := by
         dsimp [D]
-        rw [Category.id_comp, Category.assoc, ← Spec.map_comp, ← Under.comp_right,
+        rw [Category.id_comp, Category.assoc, ← AlgebraicGeometry.Spec.map_comp, ← Under.comp_right,
           pres.ι.naturality g.unop]
         simp }
-  have hL : IsLimit (Scheme.Spec.mapCone
+  have hL : IsLimit (AlgebraicGeometry.Scheme.Spec.mapCone
       ((Under.forget Γ(S, ⊤)).mapCocone (Cocone.mk _ pres.ι)).op) :=
-    isLimitOfPreserves Scheme.Spec (isColimitOfPreserves (Under.forget Γ(S, ⊤))
+    isLimitOfPreserves AlgebraicGeometry.Scheme.Spec (isColimitOfPreserves (Under.forget Γ(S, ⊤))
       pres.isColimit).op
   refine ⟨Jᵒᵖ, inferInstance, inferInstance, D, d, p,
-    fun a ↦ inferInstanceAs (IsAffine (Spec _)), fun a ↦ ?_, fun a ↦ ?_,
+    fun a ↦ inferInstanceAs (AlgebraicGeometry.IsAffine (AlgebraicGeometry.Spec _)), fun a ↦ ?_, fun a ↦ ?_,
     ⟨IsLimit.ofIsoLimit hL (Cone.ext V.isoSpec.symm fun a ↦ ?_)⟩⟩
-  · have : Etale (Spec.map (pres.diag.obj a.unop).hom) :=
-      HasRingHomProperty.Spec_iff.mpr (hpres a.unop)
-    have : MorphismProperty.RespectsIso (@Etale : MorphismProperty Scheme.{u}) :=
+  · have : AlgebraicGeometry.Etale (AlgebraicGeometry.Spec.map (pres.diag.obj a.unop).hom) :=
+      AlgebraicGeometry.HasRingHomProperty.Spec_iff.mpr (hpres a.unop)
+    have : MorphismProperty.RespectsIso (@AlgebraicGeometry.Etale : MorphismProperty AlgebraicGeometry.Scheme.{u}) :=
       MorphismProperty.IsStableUnderBaseChange.respectsIso
-    change Etale (Spec.map (pres.diag.obj a.unop).hom ≫ S.isoSpec.inv)
-    rwa [MorphismProperty.cancel_right_of_respectsIso (@Etale)]
-  · change (V.isoSpec.hom ≫ Spec.map (pres.ι.app a.unop).right) ≫
-      Spec.map (pres.diag.obj a.unop).hom ≫ S.isoSpec.inv = f
-    rw [Category.assoc, ← Spec.map_comp_assoc, Under.w (pres.ι.app a.unop)]
-    simp [Scheme.isoSpec_hom_naturality_assoc]
+    change AlgebraicGeometry.Etale (AlgebraicGeometry.Spec.map (pres.diag.obj a.unop).hom ≫ S.isoSpec.inv)
+    rwa [MorphismProperty.cancel_right_of_respectsIso (@AlgebraicGeometry.Etale)]
+  · change (V.isoSpec.hom ≫ AlgebraicGeometry.Spec.map (pres.ι.app a.unop).right) ≫
+      AlgebraicGeometry.Spec.map (pres.diag.obj a.unop).hom ≫ S.isoSpec.inv = f
+    rw [Category.assoc, ← AlgebraicGeometry.Spec.map_comp_assoc, Under.w (pres.ι.app a.unop)]
+    simp [AlgebraicGeometry.Scheme.isoSpec_hom_naturality_assoc]
   · exact (V.isoSpec.inv_hom_id_assoc _).symm
 
 /-- **A limit of étale affine schemes is ind-étale.** If an affine scheme `V` over an affine
 scheme `S` is the limit of a cofiltered system of affine schemes étale over `S`, compatibly with
 the structure morphisms, then `V ⟶ S` is ind-étale on global sections. -/
-theorem indEtale_appTop_of_isLimit {S V : Scheme.{u}} [IsAffine S] [IsAffine V] (f : V ⟶ S)
-    {A : Type u} [SmallCategory A] [IsCofiltered A] (D : A ⥤ Scheme.{u})
+theorem indEtale_appTop_of_isLimit {S V : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsAffine S] [AlgebraicGeometry.IsAffine V] (f : V ⟶ S)
+    {A : Type u} [SmallCategory A] [IsCofiltered A] (D : A ⥤ AlgebraicGeometry.Scheme.{u})
     (d : D ⟶ (Functor.const A).obj S) (p : (Functor.const A).obj V ⟶ D)
-    [∀ a, IsAffine (D.obj a)] (hd : ∀ a, Etale (d.app a)) (hpd : ∀ a, p.app a ≫ d.app a = f)
+    [∀ a, AlgebraicGeometry.IsAffine (D.obj a)] (hd : ∀ a, AlgebraicGeometry.Etale (d.app a)) (hpd : ∀ a, p.app a ≫ d.app a = f)
     (hc : IsLimit (Cone.mk V p)) :
     MorphismProperty.ind.{u} CommRingCat.etale f.appTop := by
   rw [MorphismProperty.ind_iff_ind_underMk]
   change ObjectProperty.ind.{u} (fun C : Under Γ(S, ⊤) ↦ C.hom.hom.Etale) _
   rw [CommRingCat.ind_under_iff_exists_factorization _ etale_under_le_finitePresentation]
   intro T hT φ
-  let a : V ⟶ Spec T.right :=
-    Stacks.Smooth.homEquivOfIsAffine.symm ((Scheme.ΓSpecIso T.right).hom ≫ φ.right)
-  have ha : a.appTop = (Scheme.ΓSpecIso T.right).hom ≫ φ.right :=
+  let a : V ⟶ AlgebraicGeometry.Spec T.right :=
+    Stacks.Smooth.homEquivOfIsAffine.symm ((AlgebraicGeometry.Scheme.ΓSpecIso T.right).hom ≫ φ.right)
+  have ha : a.appTop = (AlgebraicGeometry.Scheme.ΓSpecIso T.right).hom ≫ φ.right :=
     Stacks.Smooth.homEquivOfIsAffine.apply_symm_apply _
-  let t : Spec T.right ⟶ S := Spec.map T.hom ≫ S.isoSpec.inv
-  have : LocallyOfFinitePresentation (Spec.map T.hom) :=
-    HasRingHomProperty.Spec_iff.mpr hT
+  let t : AlgebraicGeometry.Spec T.right ⟶ S := AlgebraicGeometry.Spec.map T.hom ≫ S.isoSpec.inv
+  have : AlgebraicGeometry.LocallyOfFinitePresentation (AlgebraicGeometry.Spec.map T.hom) :=
+    AlgebraicGeometry.HasRingHomProperty.Spec_iff.mpr hT
   have hat : a ≫ t = f := by
-    refine ext_of_isAffine ?_
-    rw [Scheme.Hom.comp_appTop, Scheme.Hom.comp_appTop, Stacks.Modules.isoSpec_inv_appTop, ha]
+    refine AlgebraicGeometry.ext_of_isAffine ?_
+    rw [AlgebraicGeometry.Scheme.Hom.comp_appTop, AlgebraicGeometry.Scheme.Hom.comp_appTop, Stacks.Modules.isoSpec_inv_appTop, ha]
     simp only [Category.assoc]
-    rw [Scheme.ΓSpecIso_naturality_assoc, Iso.inv_hom_id_assoc]
+    rw [AlgebraicGeometry.Scheme.ΓSpecIso_naturality_assoc, Iso.inv_hom_id_assoc]
     exact Under.w φ
-  obtain ⟨i, g, hg₁, hg₂⟩ := Scheme.exists_π_app_comp_eq_of_locallyOfFinitePresentation D d t
+  obtain ⟨i, g, hg₁, hg₂⟩ := AlgebraicGeometry.Scheme.exists_π_app_comp_eq_of_locallyOfFinitePresentation D d t
     (Cone.mk V p) hc a (by ext i; simp [hpd, hat])
   have := hd i
-  have : IsAffine (((Functor.const A).obj S).obj i) := inferInstanceAs (IsAffine S)
+  have : AlgebraicGeometry.IsAffine (((Functor.const A).obj S).obj i) := inferInstanceAs (AlgebraicGeometry.IsAffine S)
   refine ⟨Under.mk (d.app i).appTop,
-    Under.homMk ((Scheme.ΓSpecIso T.right).inv ≫ g.appTop) ?_,
-    Under.homMk (p.app i).appTop ?_, ?_, HasRingHomProperty.iff_of_isAffine.mp (hd i)⟩
+    Under.homMk ((AlgebraicGeometry.Scheme.ΓSpecIso T.right).inv ≫ g.appTop) ?_,
+    Under.homMk (p.app i).appTop ?_, ?_, AlgebraicGeometry.HasRingHomProperty.iff_of_isAffine.mp (hd i)⟩
   · dsimp
-    rw [← hg₂, Scheme.Hom.comp_appTop, Scheme.Hom.comp_appTop, Stacks.Modules.isoSpec_inv_appTop]
+    rw [← hg₂, AlgebraicGeometry.Scheme.Hom.comp_appTop, AlgebraicGeometry.Scheme.Hom.comp_appTop, Stacks.Modules.isoSpec_inv_appTop]
     simp only [← Category.assoc]
     congr 1
-    rw [Iso.eq_inv_comp, ← Category.assoc, ← Scheme.ΓSpecIso_naturality, Category.assoc,
+    rw [Iso.eq_inv_comp, ← Category.assoc, ← AlgebraicGeometry.Scheme.ΓSpecIso_naturality, Category.assoc,
       Iso.hom_inv_id, Category.comp_id]
   · dsimp
-    rw [← Scheme.Hom.comp_appTop, hpd]
+    rw [← AlgebraicGeometry.Scheme.Hom.comp_appTop, hpd]
   · ext : 1
-    change ((Scheme.ΓSpecIso T.right).inv ≫ g.appTop) ≫ (p.app i).appTop = φ.right
-    rw [Category.assoc, ← Scheme.Hom.comp_appTop, hg₁, ha, Iso.inv_hom_id_assoc]
+    change ((AlgebraicGeometry.Scheme.ΓSpecIso T.right).inv ≫ g.appTop) ≫ (p.app i).appTop = φ.right
+    rw [Category.assoc, ← AlgebraicGeometry.Scheme.Hom.comp_appTop, hg₁, ha, Iso.inv_hom_id_assoc]
 
 end AlgebraicGeometry.ProEtale
+end Stacks

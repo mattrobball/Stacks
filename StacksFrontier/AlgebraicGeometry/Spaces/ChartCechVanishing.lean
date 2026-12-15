@@ -127,16 +127,18 @@ not already proved.
 * [Stacks Project, Tag 03ED](https://stacks.math.columbia.edu/tag/03ED)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 open Stacks.CechSite
 
 universe v u
 
 namespace AlgebraicGeometry.Space.SmallEtale
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     (F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u)
 
 /-! ### Covering sieves are jointly surjective -/
@@ -152,8 +154,8 @@ theorem exists_mem_arrows_mem_range {V : SmallEtale B S hS F} {R : Sieve V}
   obtain ⟨Rp, hRp, hle⟩ := (mem_topology_iff B S hS F).mp hR
   obtain ⟨E, rfl, hE⟩ := (mem_precoverage_iff B S hS F).mp hRp
   have hcov : (E.map (toOver B S hS F ⋙ BigFppfOver.toScheme B S hS)).presieve₀ ∈
-      Scheme.etalePrecoverage (chartScheme V) := hE.2
-  obtain ⟨i, hi⟩ := ((Scheme.ofArrows_mem_precoverage_iff (P := @Etale)).mp hcov).1 x
+      AlgebraicGeometry.Scheme.etalePrecoverage (chartScheme V) := hE.2
+  obtain ⟨i, hi⟩ := ((AlgebraicGeometry.Scheme.ofArrows_mem_precoverage_iff (P := @AlgebraicGeometry.Etale)).mp hcov).1 x
   exact ⟨E.X i, E.f i, hle _ _ (Presieve.ofArrows.mk i), hi⟩
 
 /-- **A family of étale charts generating a covering sieve is jointly surjective on the
@@ -168,7 +170,7 @@ theorem iUnion_range_eq_univ_of_sieve₀_mem_topology {W : SmallEtale B S hS F}
   obtain ⟨i⟩ := hf'
   obtain ⟨y, hy⟩ := hx
   refine Set.mem_iUnion.2 ⟨i, (toOver B S hS F ⋙ BigFppfOver.toScheme B S hS).map h y, ?_⟩
-  rw [← Scheme.Hom.comp_apply, ← Functor.map_comp]
+  rw [← AlgebraicGeometry.Scheme.Hom.comp_apply, ← Functor.map_comp]
   exact hy
 
 /-! ### The covering family, lifted into the slice at the covered chart -/
@@ -194,15 +196,15 @@ downstairs.**  Its image under `AlgebraicGeometry.Space.SmallEtale.sliceToOver` 
 schemes over the affine scheme `chartScheme W` which is finite, has affine members, is jointly
 surjective and consists of étale morphisms — a standard étale covering in the sense of
 [Stacks, Tag 03X9]. -/
-theorem isStandardCovering_sliceHypercover_map (hW : IsAffine (chartScheme W))
+theorem isStandardCovering_sliceHypercover_map (hW : AlgebraicGeometry.IsAffine (chartScheme W))
     (E : PreZeroHypercover.{u} W) (hfin : Finite E.I₀)
-    (haff : ∀ i, IsAffine (chartScheme (E.X i)))
+    (haff : ∀ i, AlgebraicGeometry.IsAffine (chartScheme (E.X i)))
     (hcov : E.sieve₀ ∈ topology B S hS F W) :
-    letI : IsAffine ((sliceToOver B S hS F W).obj (Over.mk (𝟙 W))).left := hW
+    letI : AlgebraicGeometry.IsAffine ((sliceToOver B S hS F W).obj (Over.mk (𝟙 W))).left := hW
     IsStandardCovering .etale
       (fun i ↦ (((sliceHypercover B S hS F W E).map (sliceToOver B S hS F W)).X i).left)
       (fun i ↦ (((sliceHypercover B S hS F W E).map (sliceToOver B S hS F W)).f i).left) :=
-  let : IsAffine ((sliceToOver B S hS F W).obj (Over.mk (𝟙 W))).left := hW
+  let : AlgebraicGeometry.IsAffine ((sliceToOver B S hS F W).obj (Over.mk (𝟙 W))).left := hW
   { finite_index := hfin
     affine_source := haff
     jointly_surjective := iUnion_range_eq_univ_of_sieve₀_mem_topology B S hS F E hcov
@@ -221,9 +223,9 @@ This is [Stacks, Tag 03FJ] case (a),
 complex is built from come from the terminal object of the slice and the fibre products of the
 site. -/
 theorem isZero_cechCohomology_succ_of_associatedPresheafIso
-    (hW : IsAffine (chartScheme W))
+    (hW : AlgebraicGeometry.IsAffine (chartScheme W))
     (E : PreZeroHypercover.{u} W) (hfin : Finite E.I₀)
-    (haff : ∀ i, IsAffine (chartScheme (E.X i)))
+    (haff : ∀ i, AlgebraicGeometry.IsAffine (chartScheme (E.X i)))
     (hcov : E.sieve₀ ∈ topology B S hS F W)
     (M : (chartScheme W).Modules) [M.IsQuasicoherent]
     (P : (SmallEtale B S hS F)ᵒᵖ ⥤ AddCommGrpCat.{u})
@@ -233,9 +235,9 @@ theorem isZero_cechCohomology_succ_of_associatedPresheafIso
     letI : HasFiniteLimits (Over W) := hasFiniteLimits_of_hasTerminal_and_pullbacks
     IsZero (cechCohomology E P p) := by
   let : HasFiniteLimits (Over W) := hasFiniteLimits_of_hasTerminal_and_pullbacks
-  let : IsAffine (chartScheme W) := hW
+  let : AlgebraicGeometry.IsAffine (chartScheme W) := hW
   let : HasFiniteLimits (Over (Over.mk (𝟙 W))) := hasFiniteLimits_of_hasTerminal_and_pullbacks
-  let : IsAffine ((sliceToOver B S hS F W).obj (Over.mk (𝟙 W))).left := hW
+  let : AlgebraicGeometry.IsAffine ((sliceToOver B S hS F W).obj (Over.mk (𝟙 W))).left := hW
   let : HasFiniteLimits (Over ((sliceToOver B S hS F W).obj (Over.mk (𝟙 W)))) :=
     hasFiniteLimits_of_hasTerminal_and_pullbacks
   let hpW : ∀ (n : ℕ)
@@ -282,9 +284,9 @@ theorem isZero_cechCohomology_succ_of_associatedPresheafIso
 /-- **The Čech vanishing for the abelian presheaf underlying an `𝒪_F`-module**, granted that the
 restriction of the module to the slice at the affine chart `W` is isomorphic to some `Mᵃ`. -/
 theorem isZero_cechCohomology_succ_of_essSurj_at {hF : IsAlgebraicSpace B S hS F}
-    (hW : IsAffine (chartScheme W))
+    (hW : AlgebraicGeometry.IsAffine (chartScheme W))
     (E : PreZeroHypercover.{u} W) (hfin : Finite E.I₀)
-    (haff : ∀ i, IsAffine (chartScheme (E.X i)))
+    (haff : ∀ i, AlgebraicGeometry.IsAffine (chartScheme (E.X i)))
     (hcov : E.sieve₀ ∈ topology B S hS F W)
     (K : Modules.{u, u} B S hS F hF)
     (hEss : ∃ (M : (chartScheme W).Modules) (_ : M.IsQuasicoherent)
@@ -311,3 +313,4 @@ end AlgebraicGeometry.Space.SmallEtale
 
 end
 
+end Stacks

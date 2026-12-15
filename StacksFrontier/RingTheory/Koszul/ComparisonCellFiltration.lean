@@ -79,14 +79,16 @@ has degree `n + 2 m`, the same multiplication carries `(-1)^((n + 2 m) α)`. The
   acyclic modules.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory
-open scoped DirectSum ExteriorAlgebra
+open _root_.CategoryTheory
+open scoped _root_.DirectSum _root_.ExteriorAlgebra
 
 universe u v
 
 namespace DividedPowers.TateResolution
+open scoped _root_.DividedPowers
 
 namespace EvenVariableAlgebra
 
@@ -512,3 +514,4 @@ theorem leftOrthogonal_acyclic_comparisonRestrictedModule (f : R) {N t : ℕ} (h
 end Koszul
 
 end
+end Stacks

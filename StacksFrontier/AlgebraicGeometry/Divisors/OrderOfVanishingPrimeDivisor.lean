@@ -39,21 +39,23 @@ meromorphic section of `L`, through `AlgebraicGeometry.meromorphicSectionSheafIs
 * [Stacks Project, Tag 01X5](https://stacks.math.columbia.edu/tag/01X5)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory Opposite TopologicalSpace
+open _root_.CategoryTheory Opposite _root_.TopologicalSpace
 open Stacks.SheafOfModules.TensorStalkRingedSpace
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- Let `X` be a locally Noetherian integral scheme, `L` an invertible sheaf of `𝒪_X`-modules
 and `Z` a prime divisor of `X`, with generic point `ξ`. Then `t` has a coordinate in the function
 field with respect to some generator of `L_ξ`, and the order of that coordinate is one and the
 same integer for every generator of `L_ξ`; packaged with the quasi-coherence of `L`. -/
 theorem nonempty_orderOfVanishingData_primeDivisor
-    (X : Scheme.{u}) [IsLocallyNoetherian X] [IsIntegral X] (L : X.Modules)
+    (X : AlgebraicGeometry.Scheme.{u}) [AlgebraicGeometry.IsLocallyNoetherian X] [AlgebraicGeometry.IsIntegral X] (L : X.Modules)
     [AlgebraicGeometry.SheafOfModules.IsInvertible X.sheaf.obj X.ringCatSheaf.property L]
     (Z : PrimeDivisor X)
     (t : (constantGenericStalkModuleSheaf X L).val.obj (op ⊤)) :
@@ -87,7 +89,7 @@ theorem nonempty_orderOfVanishingData_primeDivisor
 integer, and its characterization as the order of the coordinate of `t` with respect to any
 generator of `L` at the generic point of `Z`. -/
 def orderOfVanishingDataAtPrimeDivisor
-    (X : Scheme.{u}) [IsLocallyNoetherian X] [IsIntegral X] (L : X.Modules)
+    (X : AlgebraicGeometry.Scheme.{u}) [AlgebraicGeometry.IsLocallyNoetherian X] [AlgebraicGeometry.IsIntegral X] (L : X.Modules)
     [AlgebraicGeometry.SheafOfModules.IsInvertible X.sheaf.obj X.ringCatSheaf.property L]
     (Z : PrimeDivisor X)
     (t : (constantGenericStalkModuleSheaf X L).val.obj (op ⊤)) :
@@ -117,7 +119,7 @@ def orderOfVanishingDataAtPrimeDivisor
 `AlgebraicGeometry.orderOfVanishingDataAtPrimeDivisor`, the order of the coordinate of `t` with
 respect to any generator of `L` at the generic point of `Z`. -/
 def orderOfVanishingAtPrimeDivisor
-    (X : Scheme.{u}) [IsLocallyNoetherian X] [IsIntegral X] (L : X.Modules)
+    (X : AlgebraicGeometry.Scheme.{u}) [AlgebraicGeometry.IsLocallyNoetherian X] [AlgebraicGeometry.IsIntegral X] (L : X.Modules)
     [AlgebraicGeometry.SheafOfModules.IsInvertible X.sheaf.obj X.ringCatSheaf.property L]
     (Z : PrimeDivisor X)
     (t : (constantGenericStalkModuleSheaf X L).val.obj (op ⊤)) : ℤ :=
@@ -126,3 +128,4 @@ def orderOfVanishingAtPrimeDivisor
 end AlgebraicGeometry
 
 end
+end Stacks

@@ -42,9 +42,10 @@ isomorphism, so base change is well defined on isomorphism classes.
 
 @[expose] public section
 
+namespace Stacks
 namespace Deformation.Artin
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe v₁ v₂ u₁ u₂
 
@@ -58,7 +59,7 @@ public abbrev LiftAlong (p : X ⥤ C) (x : X) {V : C} (a : p.obj x ⟶ V) :=
 /-- Isomorphism classes of lifts of `x` along `a`, isomorphism being taken in the category of
 lifts, that is by an arrow lying over the identity of `V`. -/
 public abbrev LiftAlongClasses (p : X ⥤ C) (x : X) {V : C} (a : p.obj x ⟶ V) :=
-  Quotient (isIsomorphicSetoid (LiftAlong p x a))
+  _root_.Quotient (isIsomorphicSetoid (LiftAlong p x a))
 
 /-- The isomorphism class of a lift. -/
 public def liftAlongClassMk {p : X ⥤ C} {x : X} {V : C} {a : p.obj x ⟶ V}
@@ -127,7 +128,7 @@ public lemma liftAlongMk_hom {z : X} (hz : p.obj z = V) (g : x ⟶ z)
 isomorphism of lifts. -/
 public def liftAlongIsoMk {s t : LiftAlong p x a} (e : s.val.right ≅ t.val.right)
     (he : p.IsHomLift (𝟙 V) e.hom) (hw : s.val.hom ≫ e.hom = t.val.hom) : s ≅ t := by
-  refine Functor.Fiber.isoMk (Under.isoMk e hw) ?_
+  refine CategoryTheory.Functor.Fiber.isoMk (Under.isoMk e hw) ?_
   apply IsHomLift.of_fac' (Under.post (X := x) p) (𝟙 (Under.mk a))
     (Under.isoMk e hw).hom s.property t.property
   apply Under.UnderMorphism.ext
@@ -157,11 +158,11 @@ public lemma liftAlongClassMk_eq_of_cartesian {g : V' ⟶ V} {w : X}
   have ht : p.IsHomLift a' t.val.hom := liftAlong_isHomLift p x' a' t
   let sF : p.Fiber V' := ⟨s.val.right, liftAlong_base_obj p x' a' s⟩
   let tF : p.Fiber V' := ⟨t.val.right, liftAlong_base_obj p x' a' t⟩
-  let e : sF ≅ tF := Functor.fiberIsoOfCartesian g χ χ' hsc hsc'
+  let e : sF ≅ tF := CategoryTheory.Functor.fiberIsoOfCartesian g χ χ' hsc hsc'
   let E : s.val.right ≅ t.val.right := Functor.Fiber.fiberInclusion.mapIso e
   have hE : p.IsHomLift (𝟙 V') E.hom := e.hom.property
   have hEfac : E.hom ≫ χ' = χ :=
-    Functor.fiberIsoOfCartesian_hom_fac (z := sF) (z' := tF) g χ χ' hsc hsc'
+    CategoryTheory.Functor.fiberIsoOfCartesian_hom_fac (z := sF) (z' := tF) g χ χ' hsc hsc'
   have hcomp : p.IsHomLift a' (s.val.hom ≫ E.hom) :=
     IsHomLift.comp_lift_id_right' p a' s.val.hom V' E.hom
   have hw : s.val.hom ≫ E.hom = t.val.hom := by
@@ -253,3 +254,4 @@ public lemma liftAlongClassMk_baseChange_comp {x₁ x₂ : X} {V₁ V₂ : C}
 end BaseChange
 
 end Deformation.Artin
+end Stacks

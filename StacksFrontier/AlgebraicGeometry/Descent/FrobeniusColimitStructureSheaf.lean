@@ -75,6 +75,7 @@ not be the characteristic, is covered by `Stacks.Frobenius.primePowerEndomorphis
 * [Stacks Project, Tag 03SM](https://stacks.math.columbia.edu/tag/03SM)
 -/
 
+namespace Stacks
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits Opposite
@@ -202,8 +203,9 @@ end RingSheaf
 end CategoryTheory.Limits
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
-variable (X : Scheme.{u}) (p : ℕ) [Fact p.Prime] (hX : IsInCharacteristic X p)
+variable (X : AlgebraicGeometry.Scheme.{u}) (p : ℕ) [Fact p.Prime] (hX : IsInCharacteristic X p)
 
 /-! ### Frobenius on the structure sheaf -/
 
@@ -250,19 +252,20 @@ noncomputable def frobeniusRingCatSheafHom : X.ringCatSheaf ⟶ X.ringCatSheaf :
 structure sheaf along the Frobenius endomorphism which raises sections to their `p`-th
 powers. -/
 noncomputable def frobeniusColimitStructureSheaf : TopCat.Sheaf RingCat.{u} X :=
-  ringSheafEndoColimit (frobeniusRingCatSheafHom X p hX)
+  CategoryTheory.Limits.ringSheafEndoColimit (frobeniusRingCatSheafHom X p hX)
 
 /-- The endomorphism of `colim_F 𝒪_X` induced by Frobenius. -/
 noncomputable def frobeniusColimitStructureSheafMap :
     frobeniusColimitStructureSheaf X p hX ⟶ frobeniusColimitStructureSheaf X p hX :=
-  ringSheafEndoColimitMap (frobeniusRingCatSheafHom X p hX)
+  CategoryTheory.Limits.ringSheafEndoColimitMap (frobeniusRingCatSheafHom X p hX)
 
 /-- **Frobenius acts invertibly on `colim_F 𝒪_X`.** The endomorphism of the Frobenius colimit
 of the structure sheaf induced by Frobenius is an isomorphism of sheaves of rings. -/
 theorem isIso_frobeniusColimitStructureSheafMap :
     IsIso (frobeniusColimitStructureSheafMap X p hX) :=
-  isIso_ringSheafEndoColimitMap _
+  CategoryTheory.Limits.isIso_ringSheafEndoColimitMap _
 
 end AlgebraicGeometry
 
 end
+end Stacks

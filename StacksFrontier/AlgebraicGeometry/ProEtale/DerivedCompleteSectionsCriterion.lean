@@ -49,24 +49,26 @@ images of the elements of `I`, which act on the sections as the elements themsel
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite DerivedCompleteRecurrence
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite DerivedCompleteRecurrence
 open scoped IsMulCommutative
 
 universe u w
 
 namespace AlgebraicGeometry.ProEtale
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] HasDerivedCategory.standard
   SheafOfModules.hasSheafify_commRingCat
   Stacks.hasSheafCompose_forget₂_commRingCat
   SheafOfModules.wEqualsLocallyBijective_commRingCat
-  GrothendieckTopology.hasSheafify_addCommGrpCat
+  CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat
   SheafOfModules.wEqualsLocallyBijective_addCommGrpCat
 
-variable {X : Scheme.{u}} {Λ : Type (max (u + 1) w)} [CommRing Λ] {I : Ideal Λ}
+variable {X : AlgebraicGeometry.Scheme.{u}} {Λ : Type (max (u + 1) w)} [CommRing Λ] {I : Ideal Λ}
 
 /-- The ring of sections of the constant coefficient ring sheaf over `V` is commutative. -/
-private theorem isMulCommutative_ringSheaf_obj (X : Scheme.{u}) (Λ : Type (max (u + 1) w))
+private theorem isMulCommutative_ringSheaf_obj (X : AlgebraicGeometry.Scheme.{u}) (Λ : Type (max (u + 1) w))
     [CommRing Λ] (V : X.ProEtᵒᵖ) :
     IsMulCommutative ((Stacks.SheafOfModules.Tensor.ringSheaf
       (constantCoefficientRingedSite.{u, max (u + 1) w, w} X Λ).O).obj.obj V) := by
@@ -76,8 +78,8 @@ private theorem isMulCommutative_ringSheaf_obj (X : Scheme.{u}) (Λ : Type (max 
 /-- **A sheaf of `Λ`-modules with vanishing reduction modulo `I`.** If `P ⊗_Λ Λ/I = 0`, then
 `I·P = P` for the sheaf of `\underline{Λ}`-modules defined by `P`. -/
 theorem idealPowerProduct_eq_top_of_isZero_extendScalars [IsNoetherianRing Λ]
-    (P : Sheaf (Scheme.ProEt.topology X) (ModuleCat.{max (u + 1) w} Λ))
-    (hP : IsZero ((Stacks.ModuleSheaf.extendScalars (Scheme.ProEt.topology X)
+    (P : Sheaf (AlgebraicGeometry.Scheme.ProEt.topology X) (ModuleCat.{max (u + 1) w} Λ))
+    (hP : IsZero ((Stacks.ModuleSheaf.extendScalars (AlgebraicGeometry.Scheme.ProEt.topology X)
       (Ideal.Quotient.mk I)).obj P)) :
     RingedSite.idealPowerProductOfSize.{u + 1, u, w} _
         (constantCoefficientIdealSheaf.{u, max (u + 1) w, w} X Λ I)
@@ -92,7 +94,7 @@ theorem idealPowerProduct_eq_top_of_isZero_extendScalars [IsNoetherianRing Λ]
   let s : Λ → (R.obj ⋙ forget RingCat).sections := fun l =>
     ⟨fun V => coefficientSectionsMap.{u, max (u + 1) w, w} X Λ V.unop l,
       fun f => coefficientSectionsMap_restrict X Λ f.unop l⟩
-  have hE : ∀ (l : Λ) (P' : Sheaf (Scheme.ProEt.topology X) (ModuleCat.{max (u + 1) w} Λ)),
+  have hE : ∀ (l : Λ) (P' : Sheaf (AlgebraicGeometry.Scheme.ProEt.topology X) (ModuleCat.{max (u + 1) w} Λ)),
       E.functor.map (l • 𝟙 P') =
         (Stacks.SheafOfModules.globalSectionToEnd R (s l)).asHom.app
           (E.functor.obj P') := fun l P' => by
@@ -125,7 +127,7 @@ theorem idealPowerProduct_eq_top_of_isZero_extendScalars [IsNoetherianRing Λ]
     exact ((Stacks.SheafOfModules.globalSectionToEnd R (s l)).asHom.naturality ε.hom).symm.trans
       ((congrArg (ε.hom ≫ ·) (hs l hl)).trans comp_zero)
   obtain ⟨G', ⟨eG⟩⟩ := Stacks.ModuleSheaf.essImage_restrictScalars_of_smul_id_eq_zero I G hG
-  let adj := Stacks.ModuleSheaf.extendRestrictScalarsAdj (Scheme.ProEt.topology X)
+  let adj := Stacks.ModuleSheaf.extendRestrictScalarsAdj (AlgebraicGeometry.Scheme.ProEt.topology X)
     (Ideal.Quotient.mk I)
   have hφ : ∀ φ : P ⟶ G, φ = 0 := fun φ => by
     rw [← cancel_mono eG.inv, zero_comp, ← (adj.homEquiv P G').apply_symm_apply (φ ≫ eG.inv),
@@ -149,7 +151,7 @@ If the sections of a sheaf `P` of `Λ`-modules on `X_proét` over every affine w
 object are derived complete `Λ`-modules, then the sheaf of `\underline{Λ}`-modules defined by
 `P`, placed in degree zero, is derived complete along `I·\underline{Λ}`. -/
 theorem isDerivedComplete_single_of_isDerivedCompleteModule [IsNoetherianRing Λ]
-    (P : Sheaf (Scheme.ProEt.topology X) (ModuleCat.{max (u + 1) w} Λ))
+    (P : Sheaf (AlgebraicGeometry.Scheme.ProEt.topology X) (ModuleCat.{max (u + 1) w} Λ))
     (hP : ∀ W : X.ProEt, Scheme.ProEt.IsAffineWContractible W →
       IsDerivedCompleteModule I (P.obj.obj (op W))) :
     RingedSite.IsDerivedComplete.{u + 1, u, max (u + 1) w, w}
@@ -168,7 +170,7 @@ theorem isDerivedComplete_single_of_isDerivedCompleteModule [IsNoetherianRing Λ
         (constantCoefficientRingedSite.{u, max (u + 1) w, w} X Λ).O).obj.obj (op W)))) :=
     Stacks.DerivedProducts.hasProductsOfShape_derivedCategory
   let G := (constantCoefficientModuleEquiv.{u, max (u + 1) w, w} X Λ).functor.obj P
-  let M := (SheafOfModules.evaluation _ (op W)).obj G
+  let M := (_root_.SheafOfModules.evaluation _ (op W)).obj G
   obtain ⟨K, -, hK⟩ := exists_isRadical_ideal_isDerivedCompleteAt _
     ((DerivedCategory.singleFunctor _ 0).obj M)
   let e := moduleSheafOverConstantCoefficientsSectionsEquiv X P W
@@ -190,3 +192,4 @@ theorem isDerivedComplete_single_of_isDerivedCompleteModule [IsNoetherianRing Λ
   exact (isDerivedCompleteAt_single_iff_bijective_recurrence M g).mp ((hK g).mp (hle hg'))
 
 end AlgebraicGeometry.ProEtale
+end Stacks

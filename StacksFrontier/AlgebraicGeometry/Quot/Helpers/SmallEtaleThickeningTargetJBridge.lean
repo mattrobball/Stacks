@@ -37,10 +37,11 @@ Stacks 08WA). This module is a helper and carries no `@[stacks]` attribute.
 * [Stacks Project, Tag 08WA](https://stacks.math.columbia.edu/tag/08WA)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
-open AlgebraicGeometry (RingedSite RingedToposHom)
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
+open _root_.Stacks.AlgebraicGeometry (RingedSite RingedToposHom)
 open Stacks.Sheaves.RingedToposModules.RingedToposHom (pullbackModules)
 
 universe v u v₁ u₁ v₂ u₂ w vS uS wS vS' uS' wS' vT uT wT vT' uT' wT'
@@ -256,3 +257,4 @@ theorem idealSquareCompatible_of_cube (φ : RingedToposHom Y₂ Y₁) (hj : D.j 
 end Deformation.ToposThickening.ThickeningTargetMorphism
 
 end
+end Stacks

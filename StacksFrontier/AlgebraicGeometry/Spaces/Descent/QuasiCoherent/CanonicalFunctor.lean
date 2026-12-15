@@ -84,11 +84,13 @@ The module universe is the universe of the structure rings, because
 * [Stacks Project, Tag 03LU](https://stacks.math.columbia.edu/tag/03LU)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 namespace CategoryTheory.Iso
+open scoped _root_.CategoryTheory.Iso
 
 universe v₁ u₁ v₂ u₂
 
@@ -109,8 +111,9 @@ end CategoryTheory.Iso
 universe u v
 
 namespace AlgebraicGeometry.Space.QuasiCoherentDescent
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 variable {I : Type v} {X : AlgebraicSpaces B S hS}
 
 /-- The canonical comparison of the two inverse images of a module along two morphisms with
@@ -132,7 +135,7 @@ theorem canonicalComparisonIso_app {A P Q R : AlgebraicSpaces B S hS} (a : P ⟶
     (M : Modules.{u, u} B S hS A.obj A.property) :
     (canonicalComparisonIso B S hS a b fi fj h).app M = canonicalComparison a b fi fj h M := by
   rw [canonicalComparison_eq]
-  exact Iso.trans_eqToIso_symm_app (modulePullbackCompIso B S hS a fi)
+  exact CategoryTheory.Iso.trans_eqToIso_symm_app (modulePullbackCompIso B S hS a fi)
     (congrArg (modulePullback B S hS) h) (modulePullbackCompIso B S hS b fj) M
 
 /-- The canonical comparison of the two inverse images of a module is natural in the module. -/
@@ -158,7 +161,7 @@ written out, so that the statement is the compatibility field of
 `AlgebraicGeometry.Space.QuasiCoherentDescent.DescentDatum.Hom` on the nose: the two descent
 data enter only through their projections, exactly as they do in that field. -/
 theorem canonicalDescentDatum_naturality (M N : Modules.{u, u} B S hS X.obj X.property)
-    (hM : M.IsQuasicoherentOnSite) (hN : N.IsQuasicoherentOnSite) (φ : M ⟶ N)
+    (hM : (SheafOfModules.IsQuasicoherentOnSite M)) (hN : (SheafOfModules.IsQuasicoherentOnSite N)) (φ : M ⟶ N)
     (a : ∀ i, (canonicalDescentDatum B S hS Y f M hM).F i ⟶
       (canonicalDescentDatum B S hS Y f N hN).F i)
     (ha : ∀ i, a i = (modulePullback B S hS (f i)).map φ) (i j : I) :
@@ -173,7 +176,7 @@ theorem canonicalDescentDatum_naturality (M N : Modules.{u, u} B S hS X.obj X.pr
 /-- The morphism of canonical descent data induced by a morphism of quasi-coherent
 `𝒪_X`-modules: the inverse image of that morphism along each member of the family. -/
 def canonicalDescentHom (M N : Modules.{u, u} B S hS X.obj X.property)
-    (hM : M.IsQuasicoherentOnSite) (hN : N.IsQuasicoherentOnSite) (φ : M ⟶ N) :
+    (hM : (SheafOfModules.IsQuasicoherentOnSite M)) (hN : (SheafOfModules.IsQuasicoherentOnSite N)) (φ : M ⟶ N) :
     canonicalDescentDatum B S hS Y f M hM ⟶
       canonicalDescentDatum B S hS Y f N hN :=
   DescentDatum.Hom.mk (fun i => (modulePullback B S hS (f i)).map φ)
@@ -185,14 +188,14 @@ quasi-coherent modules is the inverse image of that morphism along the `i`-th me
 family. -/
 @[simp]
 theorem canonicalDescentHom_app (M N : Modules.{u, u} B S hS X.obj X.property)
-    (hM : M.IsQuasicoherentOnSite) (hN : N.IsQuasicoherentOnSite) (φ : M ⟶ N) (i : I) :
+    (hM : (SheafOfModules.IsQuasicoherentOnSite M)) (hN : (SheafOfModules.IsQuasicoherentOnSite N)) (φ : M ⟶ N) (i : I) :
     (canonicalDescentHom B S hS Y f M N hM hN φ).app i =
       (modulePullback B S hS (f i)).map φ :=
   rfl
 
 /-- The morphism of canonical descent data induced by an identity is an identity. -/
 theorem canonicalDescentHom_id (M : Modules.{u, u} B S hS X.obj X.property)
-    (hM : M.IsQuasicoherentOnSite) :
+    (hM : (SheafOfModules.IsQuasicoherentOnSite M)) :
     canonicalDescentHom B S hS Y f M M hM hM (𝟙 M) =
       𝟙 (canonicalDescentDatum B S hS Y f M hM) :=
   DescentDatum.Hom.ext fun i => (modulePullback B S hS (f i)).map_id M
@@ -200,8 +203,8 @@ theorem canonicalDescentHom_id (M : Modules.{u, u} B S hS X.obj X.property)
 /-- The morphism of canonical descent data induced by a composite is the composite of the
 induced morphisms. -/
 theorem canonicalDescentHom_comp (M N P : Modules.{u, u} B S hS X.obj X.property)
-    (hM : M.IsQuasicoherentOnSite) (hN : N.IsQuasicoherentOnSite)
-    (hP : P.IsQuasicoherentOnSite) (φ : M ⟶ N) (ψ : N ⟶ P) :
+    (hM : (SheafOfModules.IsQuasicoherentOnSite M)) (hN : (SheafOfModules.IsQuasicoherentOnSite N))
+    (hP : (SheafOfModules.IsQuasicoherentOnSite P)) (φ : M ⟶ N) (ψ : N ⟶ P) :
     canonicalDescentHom B S hS Y f M P hM hP (φ ≫ ψ) =
       canonicalDescentHom B S hS Y f M N hM hN φ ≫
         canonicalDescentHom B S hS Y f N P hN hP ψ :=
@@ -263,3 +266,4 @@ theorem isEffective_iff_essImage (D : DescentDatum B S hS Y f) :
 end AlgebraicGeometry.Space.QuasiCoherentDescent
 
 end
+end Stacks

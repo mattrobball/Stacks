@@ -73,18 +73,18 @@ omit [IsLocallyNoetherian X] in
 /-- For `K` a pseudo-coherent object of `D(𝒪_X)` and `U` an affine open, the derived sections
 `RΓ(U, K)` form a pseudo-coherent object of `D(Γ(X, U))`. -/
 public theorem isPseudoCoherent_derivedSections_of_isPseudoCoherent
-    (hK : RingedSpace.IsPseudoCoherent (X := X.toRingedSpace) K) :
+    (hK : AlgebraicGeometry.RingedSpace.IsPseudoCoherent (X := X.toRingedSpace) K) :
     StacksDraft.PseudoCoherence.IsPseudoCoherent
       ((derivedSections (structureSheafRing X.toRingedSpace) U.val).obj K) :=
-  (isPseudoCoherent_derivedRestrictModules_iff_derivedSections K
-      (isQuasicoherentDerived_of_isPseudoCoherent X K hK) U.property).1
+  (AlgebraicGeometry.isPseudoCoherent_derivedRestrictModules_iff_derivedSections K
+      (AlgebraicGeometry.isQuasicoherentDerived_of_isPseudoCoherent X K hK) U.property).1
     (AlgebraicGeometry.RingedSpace.isPseudoCoherent_derivedRestrictModules K hK U.val)
 
 /-- For `X` locally Noetherian, `ℐ` a quasi-coherent sheaf of ideals, `K` a pseudo-coherent
 object of `D(𝒪_X)` and `U` an affine open, with `A = Γ(X, U)` and `I = ℐ(U)`, the tower
 `n ↦ H^q(RΓ(U, K) ⊗^𝐋_A A/Iⁿ⁺¹)` of `A`-modules is Mittag-Leffler in every degree `q`. -/
 public theorem isMittagLefflerCategorical_derivedReduction_derivedSections_of_isAffineOpen
-    (hK : RingedSpace.IsPseudoCoherent (X := X.toRingedSpace) K) (q : ℤ)
+    (hK : AlgebraicGeometry.RingedSpace.IsPseudoCoherent (X := X.toRingedSpace) K) (q : ℤ)
     (T : CochainComplex.DerivedTensor.DerivedTensorProduct Γ(X, U.val)) :
     IsMittagLefflerCategorical
       ((NoetherianAdicCompletion.idealPowerQuotientSystem (𝓘.ideal U) ⋙
@@ -102,7 +102,7 @@ object of `D(𝒪_X)` and `U` an affine open, with `A = Γ(X, U)` and `I = ℐ(U
 isomorphism of `A`-modules `H^q(U, K^∧) ≅ lim_n H^q(RΓ(U, K) ⊗^𝐋_A A/Iⁿ⁺¹)`, where `K^∧` is the
 derived `ℐ`-adic completion of `K`. -/
 public theorem nonempty_iso_homology_derivedSections_derivedCompletion_limit_derivedReduction
-    (hK : RingedSpace.IsPseudoCoherent (X := X.toRingedSpace) K) (q : ℤ)
+    (hK : AlgebraicGeometry.RingedSpace.IsPseudoCoherent (X := X.toRingedSpace) K) (q : ℤ)
     (T : CochainComplex.DerivedTensor.DerivedTensorProduct Γ(X, U.val)) :
     Nonempty ((DerivedCategory.homologyFunctor (ModuleCat.{u} Γ(X, U.val)) q).obj
         ((derivedSections (structureSheafRing X.toRingedSpace) U.val).obj

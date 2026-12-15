@@ -56,33 +56,35 @@ below it.
 * [Stacks Project, Tag 04FT](https://stacks.math.columbia.edu/tag/04FT)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory CategoryTheory.Limits Opposite
 
 universe u v
 
 namespace AlgebraicGeometry.SmallEtale
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigEtaleSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigEtaleSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- Every morphism of the small étale site is étale as a morphism of schemes. -/
 public theorem etale_toScheme_map {U V : SmallEtale B S hS} (f : U ⟶ V) :
-    Etale ((SmallEtale.toScheme B S hS).map f) := by
-  have : Etale ((SmallEtale.toScheme B S hS).map f ≫ B.inclusion.map V.obj.hom) := by
+    AlgebraicGeometry.Etale ((SmallEtale.toScheme B S hS).map f) := by
+  have : AlgebraicGeometry.Etale ((SmallEtale.toScheme B S hS).map f ≫ B.inclusion.map V.obj.hom) := by
     rw [SmallEtale.toScheme_map_comp]
     exact U.property
-  exact Etale.of_comp _ (B.inclusion.map V.obj.hom)
+  exact AlgebraicGeometry.Etale.of_comp _ (B.inclusion.map V.obj.hom)
 
 /-- A Zariski open of an object of the small étale site, viewed as an object of the small
 étale site. -/
 public abbrev openObject (U : SmallEtale B S hS)
     (W : ((SmallEtale.toScheme B S hS).obj U).Opens) : SmallEtale B S hS := by
-  let V : B.Scheme := ⟨(↑W : Scheme),
+  let V : B.Scheme := ⟨(↑W : AlgebraicGeometry.Scheme),
     lt_of_le_of_lt (Scheme.size_coe_opens_le _ W) U.obj.left.property⟩
   let i : V ⟶ U.obj.left := B.inclusion.preimage W.ι
   refine ⟨Over.mk (i ≫ U.obj.hom), ?_⟩
-  change Etale (B.inclusion.map (i ≫ U.obj.hom))
+  change AlgebraicGeometry.Etale (B.inclusion.map (i ≫ U.obj.hom))
   rw [Functor.map_comp, B.inclusion.map_preimage]
   infer_instance
 
@@ -96,7 +98,7 @@ public def openObjectι (U : SmallEtale B S hS)
 public theorem openObjectι_map (U : SmallEtale B S hS)
     (W : ((SmallEtale.toScheme B S hS).obj U).Opens) :
     (SmallEtale.toScheme B S hS).map (openObjectι B S hS U W) = W.ι := by
-  let V : B.Scheme := ⟨(↑W : Scheme),
+  let V : B.Scheme := ⟨(↑W : AlgebraicGeometry.Scheme),
     lt_of_le_of_lt (Scheme.size_coe_opens_le _ W) U.obj.left.property⟩
   let fscheme : B.inclusion.obj V ⟶ B.inclusion.obj U.obj.left := W.ι
   change B.inclusion.map (B.inclusion.preimage fscheme) = fscheme
@@ -105,7 +107,7 @@ public theorem openObjectι_map (U : SmallEtale B S hS)
 /-- The inclusion of a Zariski open is an open immersion of schemes. -/
 public instance isOpenImmersion_openObjectι (U : SmallEtale B S hS)
     (W : ((SmallEtale.toScheme B S hS).obj U).Opens) :
-    IsOpenImmersion ((SmallEtale.toScheme B S hS).map (openObjectι B S hS U W)) := by
+    AlgebraicGeometry.IsOpenImmersion ((SmallEtale.toScheme B S hS).map (openObjectι B S hS U W)) := by
   rw [openObjectι_map]
   infer_instance
 
@@ -115,7 +117,7 @@ public theorem openObjectι_range (U : SmallEtale B S hS)
     (W : ((SmallEtale.toScheme B S hS).obj U).Opens) :
     Set.range ((SmallEtale.toScheme B S hS).map (openObjectι B S hS U W)).base = W := by
   rw [openObjectι_map]
-  exact Scheme.Opens.range_ι W
+  exact AlgebraicGeometry.Scheme.Opens.range_ι W
 
 /-- The open image of the inclusion of a Zariski open is that open. -/
 @[simp]
@@ -129,19 +131,19 @@ morphism of the small étale site. -/
 public def openObjectHomOfLE (U : SmallEtale B S hS)
     {W W' : ((SmallEtale.toScheme B S hS).obj U).Opens} (h : W ≤ W') :
     openObject B S hS U W ⟶ openObject B S hS U W' := by
-  refine ⟨Over.homMk (B.inclusion.preimage (Scheme.homOfLE _ h)) ?_⟩
+  refine ⟨Over.homMk (B.inclusion.preimage (AlgebraicGeometry.Scheme.homOfLE _ h)) ?_⟩
   apply B.inclusion.map_injective
   change B.inclusion.map (_ ≫ (_ ≫ _)) = B.inclusion.map (_ ≫ _)
   simp only [Functor.map_comp, Functor.map_preimage]
   rw [← Category.assoc]
-  exact congrArg (fun f => f ≫ B.inclusion.map U.obj.hom) (Scheme.homOfLE_ι _ h)
+  exact congrArg (fun f => f ≫ B.inclusion.map U.obj.hom) (AlgebraicGeometry.Scheme.homOfLE_ι _ h)
 
 /-- The inclusion of one Zariski open in another is the corresponding open immersion of
 schemes. -/
 @[simp]
 public theorem openObjectHomOfLE_map (U : SmallEtale B S hS)
     {W W' : ((SmallEtale.toScheme B S hS).obj U).Opens} (h : W ≤ W') :
-    (SmallEtale.toScheme B S hS).map (openObjectHomOfLE B S hS U h) = Scheme.homOfLE _ h :=
+    (SmallEtale.toScheme B S hS).map (openObjectHomOfLE B S hS U h) = AlgebraicGeometry.Scheme.homOfLE _ h :=
   B.inclusion.map_preimage _
 
 /-- Inclusions of Zariski opens compose. -/
@@ -156,7 +158,7 @@ public theorem openObjectHomOfLE_comp (U : SmallEtale B S hS)
   change (SmallEtale.toScheme B S hS).map (openObjectHomOfLE B S hS U h ≫
     openObjectHomOfLE B S hS U k) =
       (SmallEtale.toScheme B S hS).map (openObjectHomOfLE B S hS U (h.trans k))
-  simp only [Functor.map_comp, openObjectHomOfLE_map, Scheme.homOfLE_homOfLE]
+  simp only [Functor.map_comp, openObjectHomOfLE_map, AlgebraicGeometry.Scheme.homOfLE_homOfLE]
 
 /-- The inclusion of a Zariski open in itself is the identity. -/
 @[simp]
@@ -168,7 +170,7 @@ public theorem openObjectHomOfLE_refl (U : SmallEtale B S hS)
   apply B.inclusion.map_injective
   change (SmallEtale.toScheme B S hS).map (openObjectHomOfLE B S hS U (le_refl W)) =
     (SmallEtale.toScheme B S hS).map (𝟙 _)
-  rw [openObjectHomOfLE_map, CategoryTheory.Functor.map_id, Scheme.homOfLE_rfl]
+  rw [openObjectHomOfLE_map, CategoryTheory.Functor.map_id, AlgebraicGeometry.Scheme.homOfLE_rfl]
   rfl
 
 /-- A Zariski open on which a section restricts to zero, represented by an open immersion in
@@ -177,7 +179,7 @@ public def IsZeroOpen (F : Sheaf (SmallEtale.topology B S hS) AddCommGrpCat.{v})
     (U : SmallEtale B S hS) (s : F.obj.obj (op U))
     (W : ((SmallEtale.toScheme B S hS).obj U).Opens) : Prop :=
   ∃ (V : SmallEtale B S hS) (f : V ⟶ U),
-    IsOpenImmersion ((SmallEtale.toScheme B S hS).map f) ∧
+    AlgebraicGeometry.IsOpenImmersion ((SmallEtale.toScheme B S hS).map f) ∧
       (W : Set ((SmallEtale.toScheme B S hS).obj U)) =
         Set.range ((SmallEtale.toScheme B S hS).map f).base ∧
       F.obj.map f.op s = 0
@@ -208,12 +210,12 @@ private theorem restrict_zero_of_image_subset
     F.obj.map k.op s = 0 := by
   classical
   obtain ⟨V₀, f₀, hf₀, hrange, hzero⟩ := hW
-  let _ : IsOpenImmersion ((SmallEtale.toScheme B S hS).map f₀) := hf₀
-  let qScheme := IsOpenImmersion.lift ((SmallEtale.toScheme B S hS).map f₀)
+  let _ : AlgebraicGeometry.IsOpenImmersion ((SmallEtale.toScheme B S hS).map f₀) := hf₀
+  let qScheme := AlgebraicGeometry.IsOpenImmersion.lift ((SmallEtale.toScheme B S hS).map f₀)
     ((SmallEtale.toScheme B S hS).map k) (by rw [← hrange]; exact hk)
   have hqfac : qScheme ≫ (SmallEtale.toScheme B S hS).map f₀ =
       (SmallEtale.toScheme B S hS).map k :=
-    IsOpenImmersion.lift_fac _ _ _
+    AlgebraicGeometry.IsOpenImmersion.lift_fac _ _ _
   let qbase := B.inclusion.preimage (show
     B.inclusion.obj V.obj.left ⟶ B.inclusion.obj V₀.obj.left from qScheme)
   have hqmap : B.inclusion.map qbase = qScheme := B.inclusion.map_preimage _
@@ -273,7 +275,7 @@ public theorem map_eq_zero_iff_le_zeroOpen
     (F : Sheaf (SmallEtale.topology B S hS) AddCommGrpCat.{v})
     (U : SmallEtale B S hS) (s : F.obj.obj (op U))
     (V : SmallEtale B S hS) (f : V ⟶ U)
-    [IsOpenImmersion ((SmallEtale.toScheme B S hS).map f)] :
+    [AlgebraicGeometry.IsOpenImmersion ((SmallEtale.toScheme B S hS).map f)] :
     F.obj.map f.op s = 0 ↔
       ((SmallEtale.toScheme B S hS).map f).opensRange ≤ zeroOpen B S hS F U s := by
   constructor
@@ -281,7 +283,7 @@ public theorem map_eq_zero_iff_le_zeroOpen
     apply le_sSup
     refine ⟨V, f, inferInstance, ?_, hs⟩
     ext x
-    simp [Scheme.Hom.opensRange]
+    simp [AlgebraicGeometry.Scheme.Hom.opensRange]
   · intro h
     classical
     let E : PreZeroHypercover.{u + 1} V := {
@@ -298,10 +300,10 @@ public theorem map_eq_zero_iff_le_zeroOpen
         BigEtaleOver.toScheme]
     have hEtale : IsEtaleCovering ⟨V.obj.left, Ebase⟩ := by
       change (Ebase.map B.inclusion).presieve₀ ∈
-        Scheme.etalePrecoverage (B.inclusion.obj (G.obj V))
+        AlgebraicGeometry.Scheme.etalePrecoverage (B.inclusion.obj (G.obj V))
       have hcover :
           (∀ x, ∃ i, x ∈ Set.range ((Ebase.map B.inclusion).f i)) ∧
-            ∀ i, Etale ((Ebase.map B.inclusion).f i) := by
+            ∀ i, AlgebraicGeometry.Etale ((Ebase.map B.inclusion).f i) := by
         constructor
         · intro x
           have hx0 : ((SmallEtale.toScheme B S hS).map f).base x ∈
@@ -316,32 +318,32 @@ public theorem map_eq_zero_iff_le_zeroOpen
           · rw [hmapEi i, openObjectι_map]
             rfl
         · intro i
-          have hg : IsOpenImmersion ((Ebase.map B.inclusion).f i) := by
+          have hg : AlgebraicGeometry.IsOpenImmersion ((Ebase.map B.inclusion).f i) := by
             rw [hmapEi i]
             exact isOpenImmersion_openObjectι B S hS V _
           let _ := hg
           infer_instance
-      simpa only [Scheme.etalePrecoverage] using
-        (Scheme.presieve₀_mem_precoverage_iff (P := @Etale)
+      simpa only [AlgebraicGeometry.Scheme.etalePrecoverage] using
+        (AlgebraicGeometry.Scheme.presieve₀_mem_precoverage_iff (P := @AlgebraicGeometry.Etale)
           (Ebase.map B.inclusion)).2 hcover
     obtain ⟨R, hR, hcomb⟩ := B.exists_covering_rep ⟨V.obj.left, Ebase⟩ hEtale
     rcases R with ⟨Rtarget, Rfam⟩
     have htarget : V.obj.left = Rtarget := hcomb.1
     cases htarget
     have hRpre : (Rfam.map B.inclusion).presieve₀ ∈
-        Scheme.etalePrecoverage (B.inclusion.obj V.obj.left) := hR.1
+        AlgebraicGeometry.Scheme.etalePrecoverage (B.inclusion.obj V.obj.left) := hR.1
     have hRprops :
         (∀ x, ∃ i, x ∈ Set.range ((Rfam.map B.inclusion).f i)) ∧
-          ∀ i, Etale ((Rfam.map B.inclusion).f i) := by
-      simpa only [Scheme.etalePrecoverage] using
-        (Scheme.presieve₀_mem_precoverage_iff (P := @Etale)
+          ∀ i, AlgebraicGeometry.Etale ((Rfam.map B.inclusion).f i) := by
+      simpa only [AlgebraicGeometry.Scheme.etalePrecoverage] using
+        (AlgebraicGeometry.Scheme.presieve₀_mem_precoverage_iff (P := @AlgebraicGeometry.Etale)
           (Rfam.map B.inclusion)).1 hRpre
     let Rsmall : PreZeroHypercover.{u + 1} V := {
       I₀ := Rfam.I₀
       X i := ⟨Over.mk (Rfam.f i ≫ V.obj.hom), by
-        change Etale (B.inclusion.map (Rfam.f i) ≫ B.inclusion.map V.obj.hom)
-        let _ : Etale (B.inclusion.map (Rfam.f i)) := hRprops.2 i
-        exact Etale.etale_comp _ _⟩
+        change AlgebraicGeometry.Etale (B.inclusion.map (Rfam.f i) ≫ B.inclusion.map V.obj.hom)
+        let _ : AlgebraicGeometry.Etale (B.inclusion.map (Rfam.f i)) := hRprops.2 i
+        exact AlgebraicGeometry.Etale.etale_comp _ _⟩
       f i := ⟨Over.homMk (Rfam.f i) (by rfl)⟩
     }
     have hRsmall : SmallEtale.IsCovering B S hS ⟨V, Rsmall⟩ := by
@@ -404,14 +406,14 @@ public def factorThroughOpenObject
     (W : ((SmallEtale.toScheme B S hS).obj U).Opens)
     (hW : Set.range ((SmallEtale.toScheme B S hS).map f).base ⊆ W) :
     V ⟶ openObject B S hS U W := by
-  let Vbase := B.obj (↑W : Scheme)
+  let Vbase := B.obj (↑W : AlgebraicGeometry.Scheme)
     (lt_of_le_of_lt (Scheme.size_coe_opens_le _ W) U.obj.left.property)
-  let l : (SmallEtale.toScheme B S hS).obj V ⟶ (↑W : Scheme) :=
-    IsOpenImmersion.lift W.ι ((SmallEtale.toScheme B S hS).map f)
-      (by simpa only [Scheme.Opens.range_ι] using hW)
+  let l : (SmallEtale.toScheme B S hS).obj V ⟶ (↑W : AlgebraicGeometry.Scheme) :=
+    AlgebraicGeometry.IsOpenImmersion.lift W.ι ((SmallEtale.toScheme B S hS).map f)
+      (by simpa only [AlgebraicGeometry.Scheme.Opens.range_ι] using hW)
   have hlfac : l ≫ W.ι = (SmallEtale.toScheme B S hS).map f :=
-    IsOpenImmersion.lift_fac W.ι ((SmallEtale.toScheme B S hS).map f)
-      (by simpa only [Scheme.Opens.range_ι] using hW)
+    AlgebraicGeometry.IsOpenImmersion.lift_fac W.ι ((SmallEtale.toScheme B S hS).map f)
+      (by simpa only [AlgebraicGeometry.Scheme.Opens.range_ι] using hW)
   let lbase : B.inclusion.obj V.obj.left ⟶ B.inclusion.obj Vbase := l
   let gbase : V.obj.left ⟶ Vbase := B.inclusion.preimage lbase
   have hOver : gbase ≫ (openObject B S hS U W).obj.hom = V.obj.hom := by
@@ -437,13 +439,13 @@ public theorem factorThroughOpenObject_fac
     (W : ((SmallEtale.toScheme B S hS).obj U).Opens)
     (hW : Set.range ((SmallEtale.toScheme B S hS).map f).base ⊆ W) :
     factorThroughOpenObject B S hS V U f W hW ≫ openObjectι B S hS U W = f := by
-  let Vbase : B.Scheme := ⟨(↑W : Scheme),
+  let Vbase : B.Scheme := ⟨(↑W : AlgebraicGeometry.Scheme),
     lt_of_le_of_lt (Scheme.size_coe_opens_le _ W) U.obj.left.property⟩
   let fscheme : B.inclusion.obj Vbase ⟶ B.inclusion.obj U.obj.left := W.ι
   have hW' : Set.range ((SmallEtale.toScheme B S hS).map f).base ⊆ Set.range W.ι.base := by
-    simpa only [Scheme.Opens.range_ι] using hW
+    simpa only [AlgebraicGeometry.Scheme.Opens.range_ι] using hW
   let lbase : B.inclusion.obj V.obj.left ⟶ B.inclusion.obj Vbase :=
-    IsOpenImmersion.lift W.ι ((SmallEtale.toScheme B S hS).map f) hW'
+    AlgebraicGeometry.IsOpenImmersion.lift W.ι ((SmallEtale.toScheme B S hS).map f) hW'
   apply (SmallEtale.inclusion B S hS).map_injective
   apply Over.OverMorphism.ext
   apply B.inclusion.map_injective
@@ -451,7 +453,7 @@ public theorem factorThroughOpenObject_fac
       (B.inclusion.preimage lbase ≫ B.inclusion.preimage fscheme) =
     B.inclusion.map f.hom.left
   rw [Functor.map_comp, B.inclusion.map_preimage, B.inclusion.map_preimage]
-  exact IsOpenImmersion.lift_fac W.ι ((SmallEtale.toScheme B S hS).map f) hW'
+  exact AlgebraicGeometry.IsOpenImmersion.lift_fac W.ι ((SmallEtale.toScheme B S hS).map f) hW'
 
 private theorem exists_covering_family_of_surjective_etale
     (V W : SmallEtale B S hS) (q : V ⟶ W)
@@ -460,32 +462,32 @@ private theorem exists_covering_family_of_surjective_etale
       E.presieve₀ = Presieve.singleton q ∧
         SmallEtale.IsCovering B S hS ⟨W, E⟩ := by
   classical
-  have hetale : Etale ((SmallEtale.toScheme B S hS).map q) := etale_toScheme_map B S hS q
+  have hetale : AlgebraicGeometry.Etale ((SmallEtale.toScheme B S hS).map q) := etale_toScheme_map B S hS q
   let qB := ((SmallEtale.inclusion B S hS).map q).left
   let C₀ : Covering B.Scheme := ⟨W.obj.left, PreZeroHypercover.singleton qB⟩
   have hEt : IsEtaleCovering C₀ := by
     change (PreZeroHypercover.singleton (B.inclusion.map qB)).presieve₀ ∈
-      Scheme.etalePrecoverage (B.inclusion.obj W.obj.left)
+      AlgebraicGeometry.Scheme.etalePrecoverage (B.inclusion.obj W.obj.left)
     rw [PreZeroHypercover.presieve₀_singleton]
     change Presieve.singleton (B.inclusion.map qB) ∈
-      Scheme.precoverage (@Etale) (B.inclusion.obj W.obj.left)
-    rw [Scheme.singleton_mem_precoverage_iff (P := @Etale)]
+      AlgebraicGeometry.Scheme.precoverage (@AlgebraicGeometry.Etale) (B.inclusion.obj W.obj.left)
+    rw [AlgebraicGeometry.Scheme.singleton_mem_precoverage_iff (P := @AlgebraicGeometry.Etale)]
     exact ⟨hsurj, hetale⟩
   obtain ⟨C₁, hC₁, hcomb⟩ := B.exists_covering_rep C₀ hEt
   obtain ⟨htarget, hcomb⟩ := hcomb
   rcases C₁ with ⟨T₁, E₁⟩
   cases htarget
   have hC₁et : (E₁.map B.inclusion).presieve₀ ∈
-      Scheme.etalePrecoverage (B.inclusion.obj W.obj.left) := hC₁.1
-  have hC₁maps : ∀ i, Etale (B.inclusion.map (E₁.f i)) :=
-    ((Scheme.ofArrows_mem_precoverage_iff (P := @Etale)).mp hC₁et).2
+      AlgebraicGeometry.Scheme.etalePrecoverage (B.inclusion.obj W.obj.left) := hC₁.1
+  have hC₁maps : ∀ i, AlgebraicGeometry.Etale (B.inclusion.map (E₁.f i)) :=
+    ((AlgebraicGeometry.Scheme.ofArrows_mem_precoverage_iff (P := @AlgebraicGeometry.Etale)).mp hC₁et).2
   let E : PreZeroHypercover W := {
     I₀ := E₁.I₀
     X := fun i => ⟨Over.mk (E₁.f i ≫ W.obj.hom), by
-      change Etale (B.inclusion.map (E₁.f i ≫ W.obj.hom))
+      change AlgebraicGeometry.Etale (B.inclusion.map (E₁.f i ≫ W.obj.hom))
       rw [Functor.map_comp]
-      let _ : Etale (B.inclusion.map (E₁.f i)) := hC₁maps i
-      let _ : Etale (B.inclusion.map W.obj.hom) := W.property
+      let _ : AlgebraicGeometry.Etale (B.inclusion.map (E₁.f i)) := hC₁maps i
+      let _ : AlgebraicGeometry.Etale (B.inclusion.map W.obj.hom) := W.property
       infer_instance⟩
     f := fun i => ObjectProperty.homMk (Over.homMk (E₁.f i) (by simp)) }
   have hEMap :
@@ -518,7 +520,7 @@ private theorem exists_covering_family_of_surjective_etale
               (E.map (SmallEtale.inclusion B S hS))).symm]
       _ = E₁.presieve₀ := by rw [hEMap]
       _ = C₀.2.presieve₀ :=
-        (PreZeroHypercover.presieve₀_eq_of_combinatoriallyEquivalent hcomb).symm
+        (CategoryTheory.PreZeroHypercover.presieve₀_eq_of_combinatoriallyEquivalent hcomb).symm
       _ = ((PreZeroHypercover.singleton q).map (SmallEtale.inclusion B S hS)).presieve₀.map
           (Over.forget (B.obj S hS)) := by
             rw [← hqMap]
@@ -566,8 +568,8 @@ public theorem map_eq_zero_iff_range_subset_zeroOpen
     rfl
   constructor
   · intro hσ
-    let _ : Etale fS := etale_toScheme_map B S hS f
-    let _ : UniversallyOpen fS := inferInstance
+    let _ : AlgebraicGeometry.Etale fS := etale_toScheme_map B S hS f
+    let _ : AlgebraicGeometry.UniversallyOpen fS := inferInstance
     let W : T.Opens := ⟨Set.range fS.base, fS.isOpenMap.isOpen_range⟩
     have hW : Set.range fS.base ⊆ W := Set.Subset.rfl
     let Q := factorThroughOpenObject B S hS V U f W hW
@@ -585,7 +587,7 @@ public theorem map_eq_zero_iff_range_subset_zeroOpen
     have hsurj : Function.Surjective ((SmallEtale.toScheme B S hS).map Q).base := by
       intro y
       obtain ⟨x, hx⟩ : y.val ∈ Set.range fS.base := y.property
-      exact ⟨x, Subtype.ext ((congrArg (fun g : Scheme.Hom _ _ => g.base x) hqfacW).trans hx)⟩
+      exact ⟨x, Subtype.ext ((congrArg (fun g : AlgebraicGeometry.Scheme.Hom _ _ => g.base x) hqfacW).trans hx)⟩
     have hQzero : (F.obj.map Q.op).hom ((F.obj.map j.op).hom σ) = 0 :=
       (heq Q j hfac).symm.trans hσ
     have hJzero := eq_zero_of_surjective_etale_restriction B S hS F V
@@ -595,9 +597,9 @@ public theorem map_eq_zero_iff_range_subset_zeroOpen
     rintro _ ⟨a, rfl⟩
     have hpoint : (((SmallEtale.toScheme B S hS).map j).base
         (((SmallEtale.toScheme B S hS).map Q).base a)) = fS.base a := by
-      have hpoint := congrArg (fun g : Scheme.Hom _ _ => g.base a) hqfac
-      simpa only [Scheme.Hom.comp_base, TopCat.coe_comp,
-        Function.comp_apply, Scheme.Hom.comp_apply] using hpoint
+      have hpoint := congrArg (fun g : AlgebraicGeometry.Scheme.Hom _ _ => g.base a) hqfac
+      simpa only [AlgebraicGeometry.Scheme.Hom.comp_base, TopCat.coe_comp,
+        Function.comp_apply, AlgebraicGeometry.Scheme.Hom.comp_apply] using hpoint
     exact hJrange (⟨((SmallEtale.toScheme B S hS).map Q).base a, hpoint⟩ :
       fS.base a ∈ ((SmallEtale.toScheme B S hS).map j).opensRange)
   · intro himage
@@ -611,7 +613,7 @@ public theorem map_eq_zero_iff_range_subset_zeroOpen
         change Set.range ((SmallEtale.toScheme B S hS).map j).base ⊆ (Z : Set T)
         rw [openObjectι_map]
         change Set.range Z.ι ⊆ (Z : Set T)
-        rw [Scheme.Opens.range_ι]
+        rw [AlgebraicGeometry.Scheme.Opens.range_ι]
       exact (map_eq_zero_iff_le_zeroOpen
         B S hS F U σ (openObject B S hS U W) j).2 hWle
     rw [heq Q j hfac, hJzero, map_zero]
@@ -677,3 +679,4 @@ public theorem supportSection_map_subset
 end AlgebraicGeometry.SmallEtale
 
 end
+end Stacks

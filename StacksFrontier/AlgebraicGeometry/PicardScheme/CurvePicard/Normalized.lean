@@ -43,13 +43,13 @@ namespace Stacks.PicardFunctor
 
 open Stacks.PicardCurve
 
-variable (B : BigFppfSite.{u}) {X S : Scheme.{u}} (hX : B.Contains X) (hS : B.Contains S)
+variable (B : AlgebraicGeometry.BigFppfSite.{u}) {X S : Scheme.{u}} (hX : B.Contains X) (hS : B.Contains S)
   (f : B.obj hX ⟶ B.obj hS)
 
 /-! ### The group structure of the Picard functor is natural -/
 
 /-- The restriction maps of the Picard functor are additive. -/
-theorem picardFunctor_map_add {T T' : BigFppfOver B S hS} (g : T' ⟶ T)
+theorem picardFunctor_map_add {T T' : AlgebraicGeometry.BigFppfOver B S hS} (g : T' ⟶ T)
     (ξ η : (picardFunctor B hX hS f).obj (op T)) :
     (picardFunctor B hX hS f).map g.op (ξ + η) =
       (picardFunctor B hX hS f).map g.op ξ + (picardFunctor B hX hS f).map g.op η := by
@@ -64,20 +64,20 @@ theorem picardFunctor_map_add {T T' : BigFppfOver B S hS} (g : T' ⟶ T)
   exact map_add ((picardAddFunctor B hX hS f).map g.op).hom _ _
 
 /-- The base object of the site over `S`. -/
-abbrev baseObj : BigFppfOver B S hS := Over.mk (𝟙 (B.obj hS))
+abbrev baseObj : AlgebraicGeometry.BigFppfOver B S hS := Over.mk (𝟙 (B.obj hS))
 
 /-- The structure morphism of a test scheme, as a morphism to the base object. -/
-abbrev toBaseObj (T : BigFppfOver B S hS) : T ⟶ baseObj B hS := Over.homMk T.hom
+abbrev toBaseObj (T : AlgebraicGeometry.BigFppfOver B S hS) : T ⟶ baseObj B hS := Over.homMk T.hom
 
 /-- The restriction of a section over the base to a test scheme. -/
 abbrev restrictBase (g : (picardFunctor B hX hS f).obj (op (baseObj B hS)))
-    (T : BigFppfOver B S hS) : (picardFunctor B hX hS f).obj (op T) :=
+    (T : AlgebraicGeometry.BigFppfOver B S hS) : (picardFunctor B hX hS f).obj (op T) :=
   (picardFunctor B hX hS f).map (toBaseObj B hS T).op g
 
 /-- Pulling back the restriction of a section over the base to `T` along `φ : T' ⟶ T` gives its
 restriction to `T'`. -/
 theorem map_restrictBase (g : (picardFunctor B hX hS f).obj (op (baseObj B hS)))
-    {T T' : BigFppfOver B S hS} (φ : T' ⟶ T) :
+    {T T' : AlgebraicGeometry.BigFppfOver B S hS} (φ : T' ⟶ T) :
     (picardFunctor B hX hS f).map φ.op (restrictBase B hX hS f g T) =
       restrictBase B hX hS f g T' := by
   rw [restrictBase, ← Functor.map_comp_apply]
@@ -86,7 +86,7 @@ theorem map_restrictBase (g : (picardFunctor B hX hS f).obj (op (baseObj B hS)))
 
 /-- Translation by a section over the base, at one test scheme. -/
 def translateApp (g : (picardFunctor B hX hS f).obj (op (baseObj B hS)))
-    (T : BigFppfOver B S hS) :
+    (T : AlgebraicGeometry.BigFppfOver B S hS) :
     (picardFunctor B hX hS f).obj (op T) ≅ (picardFunctor B hX hS f).obj (op T) where
   hom := TypeCat.ofHom fun ξ => restrictBase B hX hS f g T + ξ
   inv := TypeCat.ofHom fun ξ => -restrictBase B hX hS f g T + ξ
@@ -107,12 +107,12 @@ def translate (g : (picardFunctor B hX hS f).obj (op (baseObj B hS))) :
 /-- At a test scheme `T`, translation by `g` sends `ξ` to the sum of the restriction of `g` to
 `T` and `ξ`. -/
 theorem translate_hom_app (g : (picardFunctor B hX hS f).obj (op (baseObj B hS)))
-    (T : BigFppfOver B S hS) (ξ : (picardFunctor B hX hS f).obj (op T)) :
+    (T : AlgebraicGeometry.BigFppfOver B S hS) (ξ : (picardFunctor B hX hS f).obj (op T)) :
     (translate B hX hS f g).hom.app (op T) ξ = restrictBase B hX hS f g T + ξ :=
   rfl
 
 variable (σ : S ⟶ X) (hσ : σ ≫ B.inclusion.map f = 𝟙 S)
-  (hOiso : ∀ U : BigFppfOver B S hS, IsIso (baseChangeProj B hX hS f U).toLRSHom.toHom.c)
+  (hOiso : ∀ U : AlgebraicGeometry.BigFppfOver B S hS, IsIso (baseChangeProj B hX hS f U).toLRSHom.toHom.c)
 
 /-! ### The normalized subfunctor -/
 
@@ -130,18 +130,18 @@ def normalizedSubfunctor [IsProper (B.inclusion.map f)] : Subfunctor (picardFunc
 
 section Curve
 
-variable {k : Type u} [Field k] (B : BigFppfSite.{u}) {X : Scheme.{u}} (hX : B.Contains X)
+variable {k : Type u} [Field k] (B : AlgebraicGeometry.BigFppfSite.{u}) {X : Scheme.{u}} (hX : B.Contains X)
   (hk : B.Contains (Spec (.of k))) (f : B.obj hX ⟶ B.obj hk)
   (σ : Spec (.of k) ⟶ X) (hσ : σ ≫ B.inclusion.map f = 𝟙 (Spec (.of k)))
-  (hOiso : ∀ U : BigFppfOver B (Spec (.of k)) hk,
+  (hOiso : ∀ U : AlgebraicGeometry.BigFppfOver B (Spec (.of k)) hk,
     IsIso (baseChangeProj B hX hk f U).toLRSHom.toHom.c)
-  [IsProper (B.inclusion.map f)] [X.IsSeparated] [IsNoetherian X]
+  [IsProper (B.inclusion.map f)] [X.IsSeparated] [AlgebraicGeometry.IsNoetherian X]
   (hdim : topologicalKrullDim X ≤ 1)
 
 include hdim in
 /-- The locus of a test scheme over which a point of the Picard functor is normalized is
 open. -/
-theorem isOpen_normalizedLocus (T : BigFppfOver B (Spec (.of k)) hk)
+theorem isOpen_normalizedLocus (T : AlgebraicGeometry.BigFppfOver B (Spec (.of k)) hk)
     (ξ : (picardFunctor B hX hk f).obj (op T)) :
     IsOpen {t | fibreRank B hX hk f σ hσ hOiso T ξ t 1 = 0 ∧
       fibreRank B hX hk f σ hσ hOiso T ξ t 0 = 1} := by
@@ -154,14 +154,14 @@ theorem isOpen_normalizedLocus (T : BigFppfOver B (Spec (.of k)) hk)
   exact h
 
 /-- **The open of `T` over which a point of the Picard functor is normalized.** -/
-def normalizedLocus (T : BigFppfOver B (Spec (.of k)) hk)
+def normalizedLocus (T : AlgebraicGeometry.BigFppfOver B (Spec (.of k)) hk)
     (ξ : (picardFunctor B hX hk f).obj (op T)) :
-    ((BigFppfOver.toScheme B (Spec (.of k)) hk).obj T).Opens :=
+    ((AlgebraicGeometry.BigFppfOver.toScheme B (Spec (.of k)) hk).obj T).Opens :=
   ⟨_, isOpen_normalizedLocus B hX hk f σ hσ hOiso hdim T ξ⟩
 
 /-- **The fibrewise form of Tag 0B9V**: the pullback of a point `ξ` of the Picard functor along
 `h : T' ⟶ T` is normalized exactly when `h` lands in the normalized locus of `ξ`. -/
-theorem map_mem_normalizedSubfunctor_iff {T T' : BigFppfOver B (Spec (.of k)) hk} (h : T' ⟶ T)
+theorem map_mem_normalizedSubfunctor_iff {T T' : AlgebraicGeometry.BigFppfOver B (Spec (.of k)) hk} (h : T' ⟶ T)
     (ξ : (picardFunctor B hX hk f).obj (op T)) :
     (picardFunctor B hX hk f).map h.op ξ ∈
         (normalizedSubfunctor B hX hk f σ hσ hOiso).obj (op T') ↔
@@ -178,7 +178,7 @@ abbrev translateSubfunctor (g : (picardFunctor B hX hk f).obj (op (baseObj B hk)
 
 /-- The open-locus property of the translates of the normalized subfunctor. -/
 theorem map_mem_translateSubfunctor_iff (g : (picardFunctor B hX hk f).obj (op (baseObj B hk)))
-    {T T' : BigFppfOver B (Spec (.of k)) hk} (h : T' ⟶ T)
+    {T T' : AlgebraicGeometry.BigFppfOver B (Spec (.of k)) hk} (h : T' ⟶ T)
     (ξ : (picardFunctor B hX hk f).obj (op T)) :
     (picardFunctor B hX hk f).map h.op ξ ∈
         (translateSubfunctor B hX hk f σ hσ hOiso g).obj (op T') ↔

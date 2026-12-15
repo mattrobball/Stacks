@@ -52,6 +52,7 @@ point, so that it is the algebra structure on the residue field used by
 * [Stacks Project, Tag 037L](https://stacks.math.columbia.edu/tag/037L)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits IsLocalRing
@@ -60,94 +61,95 @@ open scoped TensorProduct
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- The local ring of an irreducible scheme at its generic point has Krull dimension zero: no
 point generalizes the generic point strictly. -/
-theorem krullDimLE_zero_stalk_genericPoint (T : Scheme.{u}) [IrreducibleSpace T] :
+theorem krullDimLE_zero_stalk_genericPoint (T : AlgebraicGeometry.Scheme.{u}) [IrreducibleSpace T] :
     Ring.KrullDimLE 0 (T.presheaf.stalk (genericPoint T)) := by
-  refine krullDimLE_of_coheight_le (Order.coheight_eq_zero.mpr fun b _ => ?_).le
+  refine AlgebraicGeometry.krullDimLE_of_coheight_le (Order.coheight_eq_zero.mpr fun b _ => ?_).le
   exact (genericPoint_spec T).specializes trivial
 
 variable (K Ω : Type u) [Field K] [Field Ω] [Algebra K Ω]
 
 /-- The local ring of the spectrum of a field `Ω` at its point is `Ω` itself, as a `K`-algebra
 for any field `K` below `Ω`. -/
-def stalkSpecFieldAlgEquiv (y : Spec (.of Ω)) :
-    letI := stalkAlgebraOver K (Spec.map (CommRingCat.ofHom (algebraMap K Ω))) y
-    Ω ≃ₐ[K] (Spec (.of Ω)).presheaf.stalk y :=
-  letI := stalkAlgebraOver K (Spec.map (CommRingCat.ofHom (algebraMap K Ω))) y
+def stalkSpecFieldAlgEquiv (y : AlgebraicGeometry.Spec (.of Ω)) :
+    letI := stalkAlgebraOver K (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap K Ω))) y
+    Ω ≃ₐ[K] (AlgebraicGeometry.Spec (.of Ω)).presheaf.stalk y :=
+  letI := stalkAlgebraOver K (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap K Ω))) y
   AlgEquiv.ofCommutes (RingEquiv.ofBijective
-    ((Scheme.ΓSpecIso (.of Ω)).inv ≫ (Spec (.of Ω)).presheaf.germ ⊤ y trivial).hom
+    ((AlgebraicGeometry.Scheme.ΓSpecIso (.of Ω)).inv ≫ (AlgebraicGeometry.Spec (.of Ω)).presheaf.germ ⊤ y trivial).hom
     ⟨RingHom.injective _, fieldBaseStalkAlgebraMap_surjective (Subsingleton.elim _ _)⟩)
     fun a => by
-      have h : CommRingCat.ofHom (algebraMap K Ω) ≫ (Scheme.ΓSpecIso (.of Ω)).inv ≫
-          (Spec (.of Ω)).presheaf.germ ⊤ y trivial = (Scheme.ΓSpecIso (.of K)).inv ≫
-            (Spec.map (CommRingCat.ofHom (algebraMap K Ω))).appTop ≫
-              (Spec (.of Ω)).presheaf.germ ⊤ y trivial := by
-        rw [← Category.assoc, ← Category.assoc, Scheme.ΓSpecIso_inv_naturality]
+      have h : CommRingCat.ofHom (algebraMap K Ω) ≫ (AlgebraicGeometry.Scheme.ΓSpecIso (.of Ω)).inv ≫
+          (AlgebraicGeometry.Spec (.of Ω)).presheaf.germ ⊤ y trivial = (AlgebraicGeometry.Scheme.ΓSpecIso (.of K)).inv ≫
+            (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap K Ω))).appTop ≫
+              (AlgebraicGeometry.Spec (.of Ω)).presheaf.germ ⊤ y trivial := by
+        rw [← Category.assoc, ← Category.assoc, AlgebraicGeometry.Scheme.ΓSpecIso_inv_naturality]
       exact congrArg (fun φ => φ.hom a) h
 
 /-- Evaluating at `x` the pullback of a global function along `f` is evaluating its germ at
 `f x`, carried along the map on local rings. -/
-theorem Γevaluation_appTop_eq_residue_stalkMap {X Y : Scheme.{u}} (f : X ⟶ Y) (x : X)
+theorem Γevaluation_appTop_eq_residue_stalkMap {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y) (x : X)
     (a : Γ(Y, ⊤)) :
     X.Γevaluation x (f.appTop a) =
       X.residue x (f.stalkMap x (Y.presheaf.germ ⊤ (f x) trivial a)) :=
-  (congrArg (X.residue x).hom (Scheme.Hom.germ_stalkMap_apply f ⊤ x trivial a)).symm
+  (congrArg (X.residue x).hom (AlgebraicGeometry.Scheme.Hom.germ_stalkMap_apply f ⊤ x trivial a)).symm
 
 /-- The base change of a geometrically irreducible scheme along a field extension is
 irreducible. -/
-instance irreducibleSpace_pullback_specMap_algebraMap {W : Scheme.{u}}
-    (s : W ⟶ Spec (.of K)) [GeometricallyIrreducible s] :
-    IrreducibleSpace (pullback s (Spec.map (CommRingCat.ofHom (algebraMap K Ω))) : Scheme.{u}) :=
-  pullback_of_geometrically ‹GeometricallyIrreducible s›.geometrically_irreducibleSpace Ω _
+instance irreducibleSpace_pullback_specMap_algebraMap {W : AlgebraicGeometry.Scheme.{u}}
+    (s : W ⟶ AlgebraicGeometry.Spec (.of K)) [AlgebraicGeometry.GeometricallyIrreducible s] :
+    IrreducibleSpace (pullback s (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap K Ω))) : AlgebraicGeometry.Scheme.{u}) :=
+  AlgebraicGeometry.pullback_of_geometrically ‹AlgebraicGeometry.GeometricallyIrreducible s›.geometrically_irreducibleSpace Ω _
 
 /-- The local ring of `W_Ω` at its generic point is the localization of `K(W) ⊗_K 𝒪_{Spec Ω, y}`
 at the prime under its maximal ideal, `y` being the image of the generic point, through a map
 restricting on the second factor to the map on local rings of the projection to `Spec Ω`. -/
 @[ega "IV 4.2.4" "(ii), special case"]
-theorem exists_tensorProduct_presentation_stalk_genericPoint {W : Scheme.{u}}
-    (s : W ⟶ Spec (.of K)) [IsIntegral W] [GeometricallyIrreducible s] :
+theorem exists_tensorProduct_presentation_stalk_genericPoint {W : AlgebraicGeometry.Scheme.{u}}
+    (s : W ⟶ AlgebraicGeometry.Spec (.of K)) [AlgebraicGeometry.IsIntegral W] [AlgebraicGeometry.GeometricallyIrreducible s] :
     letI := stalkAlgebraOver K s (genericPoint W)
-    letI := stalkAlgebraOver K (Spec.map (CommRingCat.ofHom (algebraMap K Ω)))
-      (pullback.snd s (Spec.map (CommRingCat.ofHom (algebraMap K Ω)))
-        (genericPoint (pullback s (Spec.map (CommRingCat.ofHom (algebraMap K Ω))) : Scheme.{u})))
-    ∃ ψ : W.presheaf.stalk (genericPoint W) ⊗[K] (Spec (.of Ω)).presheaf.stalk
-        (pullback.snd s (Spec.map (CommRingCat.ofHom (algebraMap K Ω)))
-          (genericPoint (pullback s (Spec.map (CommRingCat.ofHom (algebraMap K Ω))) :
-            Scheme.{u}))) →+*
-        (pullback s (Spec.map (CommRingCat.ofHom (algebraMap K Ω))) : Scheme.{u}).presheaf.stalk
-          (genericPoint (pullback s (Spec.map (CommRingCat.ofHom (algebraMap K Ω))) :
-            Scheme.{u})),
-      (∀ b, ψ (1 ⊗ₜ b) = ((pullback.snd s (Spec.map (CommRingCat.ofHom (algebraMap K Ω)))).stalkMap
-          (genericPoint (pullback s (Spec.map (CommRingCat.ofHom (algebraMap K Ω))) :
-            Scheme.{u}))).hom b) ∧
+    letI := stalkAlgebraOver K (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap K Ω)))
+      (pullback.snd s (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap K Ω)))
+        (genericPoint (pullback s (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap K Ω))) : AlgebraicGeometry.Scheme.{u})))
+    ∃ ψ : W.presheaf.stalk (genericPoint W) ⊗[K] (AlgebraicGeometry.Spec (.of Ω)).presheaf.stalk
+        (pullback.snd s (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap K Ω)))
+          (genericPoint (pullback s (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap K Ω))) :
+            AlgebraicGeometry.Scheme.{u}))) →+*
+        (pullback s (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap K Ω))) : AlgebraicGeometry.Scheme.{u}).presheaf.stalk
+          (genericPoint (pullback s (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap K Ω))) :
+            AlgebraicGeometry.Scheme.{u})),
+      (∀ b, ψ (1 ⊗ₜ b) = ((pullback.snd s (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap K Ω)))).stalkMap
+          (genericPoint (pullback s (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap K Ω))) :
+            AlgebraicGeometry.Scheme.{u}))).hom b) ∧
       (letI := ψ.toAlgebra; IsLocalization.AtPrime
-        ((pullback s (Spec.map (CommRingCat.ofHom (algebraMap K Ω))) : Scheme.{u}).presheaf.stalk
-          (genericPoint (pullback s (Spec.map (CommRingCat.ofHom (algebraMap K Ω))) :
-            Scheme.{u}))) (Ideal.comap ψ (maximalIdeal _))) := by
-  set g := Spec.map (CommRingCat.ofHom (algebraMap K Ω))
-  set ξ := genericPoint (pullback s g : Scheme.{u})
+        ((pullback s (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap K Ω))) : AlgebraicGeometry.Scheme.{u}).presheaf.stalk
+          (genericPoint (pullback s (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap K Ω))) :
+            AlgebraicGeometry.Scheme.{u}))) (Ideal.comap ψ (maximalIdeal _))) := by
+  set g := AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap K Ω))
+  set ξ := genericPoint (pullback s g : AlgebraicGeometry.Scheme.{u})
   have hx : pullback.fst s g ξ = genericPoint W := map_genericPoint_of_isDominant _
   obtain ⟨ψ₀, -, h₂, hloc₀⟩ := exists_isLocalization_atPrime_stalk_pullback_tensorProduct K s g ξ
   obtain ⟨ψ, hψ, hloc⟩ := exists_tensor_stalk_transport₂ K s g _ _ _ _ hx rfl ψ₀ hloc₀
   refine ⟨ψ, fun b => ?_, hloc⟩
-  rw [hψ, map_one, map_one, one_mul, stalkCongr_hom_self, ← h₂]
+  rw [hψ, map_one, map_one, one_mul, Root.AlgebraicGeometry.stalkCongr_hom_self, ← h₂]
   rfl
 
 /-- For `W` integral and geometrically irreducible over `K`, the ring `K(W) ⊗_K 𝒪_{Spec Ω, y}` has
 prime nilradical: by [Stacks, Tag 054Q] its function field is geometrically irreducible over
 `K`, and `𝒪_{Spec Ω, y}` is the field `Ω`. -/
-theorem isPrime_nilradical_stalk_tensorProduct {W : Scheme.{u}}
-    (s : W ⟶ Spec (.of K)) [IsIntegral W] [GeometricallyIrreducible s] (y : Spec (.of Ω)) :
+theorem isPrime_nilradical_stalk_tensorProduct {W : AlgebraicGeometry.Scheme.{u}}
+    (s : W ⟶ AlgebraicGeometry.Spec (.of K)) [AlgebraicGeometry.IsIntegral W] [AlgebraicGeometry.GeometricallyIrreducible s] (y : AlgebraicGeometry.Spec (.of Ω)) :
     letI := stalkAlgebraOver K s (genericPoint W)
-    letI := stalkAlgebraOver K (Spec.map (CommRingCat.ofHom (algebraMap K Ω))) y
+    letI := stalkAlgebraOver K (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap K Ω))) y
     (nilradical (W.presheaf.stalk (genericPoint W) ⊗[K]
-      (Spec (.of Ω)).presheaf.stalk y)).IsPrime := by
+      (AlgebraicGeometry.Spec (.of Ω)).presheaf.stalk y)).IsPrime := by
   let := stalkAlgebraOver K s (genericPoint W)
-  let := stalkAlgebraOver K (Spec.map (CommRingCat.ofHom (algebraMap K Ω))) y
+  let := stalkAlgebraOver K (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap K Ω))) y
   let : Algebra K (W.residueField (genericPoint W)) :=
-    ((Scheme.ΓSpecIso (.of K)).inv ≫ s.appTop ≫ W.Γevaluation (genericPoint W)).hom.toAlgebra
+    ((AlgebraicGeometry.Scheme.ΓSpecIso (.of K)).inv ≫ s.appTop ≫ W.Γevaluation (genericPoint W)).hom.toAlgebra
   have hgi : Algebra.IsGeometricallyIrreducible K (W.residueField (genericPoint W)) :=
     ((geometricallyIrreducible_tfae_functionField K W s (genericPoint W)
       (genericPoint_spec W)).out 1 2).mp ‹_›
@@ -167,29 +169,29 @@ theorem isPrime_nilradical_stalk_tensorProduct {W : Scheme.{u}}
 integral geometrically irreducible schemes over a field `K` and `Ω/K` a field extension. A
 `K`-algebra isomorphism `K(W) ≃ K(W')` induces an isomorphism of the residue fields of `W_Ω` and
 `W'_Ω` at their generic points which is compatible with the two maps from `Ω`. -/
-theorem exists_residueField_genericPoint_ringEquiv {W W' : Scheme.{u}}
-    (s : W ⟶ Spec (.of K)) (s' : W' ⟶ Spec (.of K)) [IsIntegral W] [IsIntegral W']
-    [GeometricallyIrreducible s] [GeometricallyIrreducible s']
+theorem exists_residueField_genericPoint_ringEquiv {W W' : AlgebraicGeometry.Scheme.{u}}
+    (s : W ⟶ AlgebraicGeometry.Spec (.of K)) (s' : W' ⟶ AlgebraicGeometry.Spec (.of K)) [AlgebraicGeometry.IsIntegral W] [AlgebraicGeometry.IsIntegral W']
+    [AlgebraicGeometry.GeometricallyIrreducible s] [AlgebraicGeometry.GeometricallyIrreducible s']
     (e : letI := stalkAlgebraOver K s (genericPoint W)
       letI := stalkAlgebraOver K s' (genericPoint W')
       W.presheaf.stalk (genericPoint W) ≃ₐ[K] W'.presheaf.stalk (genericPoint W')) :
-    ∃ Φ : (pullback s (Spec.map (CommRingCat.ofHom (algebraMap K Ω))) : Scheme.{u}).residueField
-        (genericPoint (pullback s (Spec.map (CommRingCat.ofHom (algebraMap K Ω))) : Scheme.{u})) ≃+*
-      (pullback s' (Spec.map (CommRingCat.ofHom (algebraMap K Ω))) : Scheme.{u}).residueField
-        (genericPoint (pullback s' (Spec.map (CommRingCat.ofHom (algebraMap K Ω))) : Scheme.{u})),
-      ∀ ω : Ω, Φ (Scheme.Γevaluation _ _
-          ((pullback.snd s (Spec.map (CommRingCat.ofHom (algebraMap K Ω)))).appTop
-            ((Scheme.ΓSpecIso (.of Ω)).inv ω))) =
-        Scheme.Γevaluation _ _
-          ((pullback.snd s' (Spec.map (CommRingCat.ofHom (algebraMap K Ω)))).appTop
-            ((Scheme.ΓSpecIso (.of Ω)).inv ω)) := by
-  set g := Spec.map (CommRingCat.ofHom (algebraMap K Ω))
-  set ξ := genericPoint (pullback s g : Scheme.{u})
-  set ξ' := genericPoint (pullback s' g : Scheme.{u})
+    ∃ Φ : (pullback s (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap K Ω))) : AlgebraicGeometry.Scheme.{u}).residueField
+        (genericPoint (pullback s (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap K Ω))) : AlgebraicGeometry.Scheme.{u})) ≃+*
+      (pullback s' (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap K Ω))) : AlgebraicGeometry.Scheme.{u}).residueField
+        (genericPoint (pullback s' (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap K Ω))) : AlgebraicGeometry.Scheme.{u})),
+      ∀ ω : Ω, Φ (AlgebraicGeometry.Scheme.Γevaluation _ _
+          ((pullback.snd s (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap K Ω)))).appTop
+            ((AlgebraicGeometry.Scheme.ΓSpecIso (.of Ω)).inv ω))) =
+        AlgebraicGeometry.Scheme.Γevaluation _ _
+          ((pullback.snd s' (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap K Ω)))).appTop
+            ((AlgebraicGeometry.Scheme.ΓSpecIso (.of Ω)).inv ω)) := by
+  set g := AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap K Ω))
+  set ξ := genericPoint (pullback s g : AlgebraicGeometry.Scheme.{u})
+  set ξ' := genericPoint (pullback s' g : AlgebraicGeometry.Scheme.{u})
   obtain ⟨ψ, hψ, hloc⟩ := exists_tensorProduct_presentation_stalk_genericPoint K Ω s
   obtain ⟨ψ', hψ', hloc'⟩ := exists_tensorProduct_presentation_stalk_genericPoint K Ω s'
-  have := krullDimLE_zero_stalk_genericPoint (pullback s g : Scheme.{u})
-  have := krullDimLE_zero_stalk_genericPoint (pullback s' g : Scheme.{u})
+  have := krullDimLE_zero_stalk_genericPoint (pullback s g : AlgebraicGeometry.Scheme.{u})
+  have := krullDimLE_zero_stalk_genericPoint (pullback s' g : AlgebraicGeometry.Scheme.{u})
   let := stalkAlgebraOver K s (genericPoint W)
   let := stalkAlgebraOver K s' (genericPoint W')
   let := stalkAlgebraOver K g (pullback.snd s g ξ)
@@ -201,13 +203,13 @@ theorem exists_residueField_genericPoint_ringEquiv {W W' : Scheme.{u}}
     hloc hloc' (isPrime_nilradical_stalk_tensorProduct K Ω s _) θ
   refine ⟨Φ, fun ω => ?_⟩
   rw [Γevaluation_appTop_eq_residue_stalkMap, Γevaluation_appTop_eq_residue_stalkMap]
-  have h1 : ((pullback.snd s g).stalkMap ξ).hom ((Spec (.of Ω)).presheaf.germ ⊤
-      (pullback.snd s g ξ) trivial ((Scheme.ΓSpecIso (.of Ω)).inv.hom ω)) =
+  have h1 : ((pullback.snd s g).stalkMap ξ).hom ((AlgebraicGeometry.Spec (.of Ω)).presheaf.germ ⊤
+      (pullback.snd s g ξ) trivial ((AlgebraicGeometry.Scheme.ΓSpecIso (.of Ω)).inv.hom ω)) =
       ψ (1 ⊗ₜ stalkSpecFieldAlgEquiv K Ω (pullback.snd s g ξ) ω) := by
     rw [hψ]
     rfl
-  have h1' : ((pullback.snd s' g).stalkMap ξ').hom ((Spec (.of Ω)).presheaf.germ ⊤
-      (pullback.snd s' g ξ') trivial ((Scheme.ΓSpecIso (.of Ω)).inv.hom ω)) =
+  have h1' : ((pullback.snd s' g).stalkMap ξ').hom ((AlgebraicGeometry.Spec (.of Ω)).presheaf.germ ⊤
+      (pullback.snd s' g ξ') trivial ((AlgebraicGeometry.Scheme.ΓSpecIso (.of Ω)).inv.hom ω)) =
       ψ' (1 ⊗ₜ stalkSpecFieldAlgEquiv K Ω (pullback.snd s' g ξ') ω) := by
     rw [hψ']
     rfl
@@ -219,7 +221,7 @@ theorem exists_residueField_genericPoint_ringEquiv {W W' : Scheme.{u}}
 /-- A morphism `h : T ⟶ T'` over a scheme `S` which is surjective on the local ring at `x`
 induces an isomorphism of residue fields `κ(h x) ≃ κ(x)` compatible with the global functions
 of `S`. -/
-theorem exists_residueField_ringEquiv_of_surjective_stalkMap {T T' S : Scheme.{u}}
+theorem exists_residueField_ringEquiv_of_surjective_stalkMap {T T' S : AlgebraicGeometry.Scheme.{u}}
     (t : T ⟶ S) (t' : T' ⟶ S) (h : T ⟶ T') (hh : h ≫ t' = t) (x : T) (x' : T')
     (hx : h x = x') (hsurj : Function.Surjective (h.stalkMap x).hom) :
     ∃ Φ : T'.residueField x' ≃+* T.residueField x,
@@ -230,12 +232,13 @@ theorem exists_residueField_ringEquiv_of_surjective_stalkMap {T T' S : Scheme.{u
     obtain ⟨z, rfl⟩ := T.residue_surjective x y
     obtain ⟨w, rfl⟩ := hsurj z
     exact ⟨T'.residue (h x) w, by
-      rw [← CommRingCat.comp_apply, Scheme.residue_residueFieldMap, CommRingCat.comp_apply]⟩
+      rw [← CommRingCat.comp_apply, AlgebraicGeometry.Scheme.residue_residueFieldMap, CommRingCat.comp_apply]⟩
   have hb : Function.Bijective (h.residueFieldMap x).hom := ⟨RingHom.injective _, hs⟩
   refine ⟨RingEquiv.ofBijective (h.residueFieldMap x).hom hb, fun a => ?_⟩
-  rw [RingEquiv.ofBijective_apply, Scheme.Γevaluation_naturality_apply, Scheme.Hom.comp_appTop,
+  rw [RingEquiv.ofBijective_apply, AlgebraicGeometry.Scheme.Γevaluation_naturality_apply, AlgebraicGeometry.Scheme.Hom.comp_appTop,
     CommRingCat.comp_apply]
 
 end AlgebraicGeometry
 
 end
+end Stacks

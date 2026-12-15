@@ -43,15 +43,17 @@ section.
 * [Stacks Project, Tag 06CR](https://stacks.math.columbia.edu/tag/06CR)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
   {P V : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
 
 /-- Pullbacks of presheaves on the big fppf site over `S`, given directly: instance search for
@@ -110,3 +112,4 @@ theorem isOpenImmersion_of_isEtale_of_section
 end AlgebraicGeometry.Space
 
 end
+end Stacks

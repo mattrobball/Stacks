@@ -193,7 +193,7 @@ abbrev CohomologyVanishesAboveOne : Prop :=
   ∀ {X₀ Y₀ : Scheme.{u}} (g : X₀ ⟶ Y₀), IsProper g → IsAffine Y₀ →
     (∀ s : Y₀, topologicalKrullDim (g.fiber s) ≤ ((1 : ℕ) : WithBot ℕ∞)) →
     ∀ i : ℤ, ((1 : ℕ) : ℤ) < i → ∀ F : X₀.Modules, F.IsQuasicoherent →
-      IsZero (((moduleGlobalSections X₀).rightDerivedPlus i).obj F)
+      IsZero (((CategoryTheory.Functor.rightDerivedPlus (Cohomology.AffineBase.moduleGlobalSections X₀) i)).obj F)
 
 /-- **[Stacks, Tag 0E7H] part (3).** For a proper morphism onto an affine scheme all of whose
 fibres have dimension at most one, the cohomology of a quasi-coherent module vanishes outside
@@ -207,7 +207,7 @@ theorem isZero_cohomology_of_affine_of_fiber_dimension_le_one
     (hcoh : CohomologyVanishesAboveOne.{u}) {X Y : Scheme.{u}} (f : X ⟶ Y) [IsProper f]
     [IsAffine Y] (hdim : ∀ y : Y, topologicalKrullDim (f.fiber y) ≤ ((1 : ℕ) : WithBot ℕ∞))
     (F : X.Modules) [F.IsQuasicoherent] (p : ℤ) (hp : 1 < p) :
-    IsZero (((moduleGlobalSections X).rightDerivedPlus p).obj F) :=
+    IsZero (((CategoryTheory.Functor.rightDerivedPlus (Cohomology.AffineBase.moduleGlobalSections X) p)).obj F) :=
   hcoh f ‹IsProper f› ‹IsAffine Y› hdim p (by exact_mod_cast hp) F ‹F.IsQuasicoherent›
 
 /-- **[Stacks, Tag 0E7H] part (1).** For a proper morphism all of whose fibres have dimension at
@@ -221,7 +221,7 @@ theorem isZero_rightDerivedPlus_pushforward_of_fiber_dimension_le_one
     (hcoh : CohomologyVanishesAboveOne.{u}) {X Y : Scheme.{u}} (f : X ⟶ Y) [IsProper f]
     (hdim : ∀ y : Y, topologicalKrullDim (f.fiber y) ≤ ((1 : ℕ) : WithBot ℕ∞))
     (F : X.Modules) [F.IsQuasicoherent] (p : ℤ) (hp : 1 < p) :
-    IsZero (((Scheme.Modules.pushforward f).rightDerivedPlus p).obj F) :=
+    IsZero (((CategoryTheory.Functor.rightDerivedPlus (Scheme.Modules.pushforward f) p)).obj F) :=
   AlgebraicGeometry.isZero_of_forall_isZero_stalk _ fun y =>
     isZero_stalk_rightDerivedPlus_of_cohomology_vanishing f y 1 (hdim y) hcoh F p
       (by exact_mod_cast hp)
@@ -237,14 +237,14 @@ zero point. -/
 theorem isZero_rightDerived_of_isColimit_cofan (X : Scheme.{u})
     [CompactSpace (X : Type u)] [QuasiSeparatedSpace (X : Type u)] (q : ℕ) {I : Type u}
     {N : X.Modules} (c : Cofan fun _ : I => N) (hc : IsColimit c)
-    (h : IsZero (((moduleGlobalSections X).rightDerived q).obj N)) :
-    IsZero (((moduleGlobalSections X).rightDerived q).obj c.pt) := by
+    (h : IsZero (((Cohomology.AffineBase.moduleGlobalSections X).rightDerived q).obj N)) :
+    IsZero (((Cohomology.AffineBase.moduleGlobalSections X).rightDerived q).obj c.pt) := by
   have hpres : PreservesColimitsOfShape (Discrete I)
-      ((moduleGlobalSections X).rightDerived q) :=
+      ((Cohomology.AffineBase.moduleGlobalSections X).rightDerived q) :=
     preservesColimitsOfShape_discrete_rightDerived_moduleGlobalSections X q I
   have : PreservesColimit (Discrete.functor fun _ : I => N)
-      ((moduleGlobalSections X).rightDerived q) := hpres.preservesColimit
-  have hc' : IsColimit (((moduleGlobalSections X).rightDerived q).mapCocone c) :=
+      ((Cohomology.AffineBase.moduleGlobalSections X).rightDerived q) := hpres.preservesColimit
+  have hc' : IsColimit (((Cohomology.AffineBase.moduleGlobalSections X).rightDerived q).mapCocone c) :=
     isColimitOfPreserves _ hc
   exact (IsZero.iff_id_eq_zero _).2 (hc'.hom_ext fun _ => h.eq_of_src _ _)
 
@@ -258,9 +258,9 @@ This is the appeal to [Stacks, Tag 01FF] in the last sentence of the proof of
 `SheafOfModules.unit`. -/
 theorem isZero_rightDerived_free_of_isZero_unit (X : Scheme.{u})
     [CompactSpace (X : Type u)] [QuasiSeparatedSpace (X : Type u)] (q : ℕ) (I : Type u)
-    (h : IsZero (((moduleGlobalSections X).rightDerived q).obj
+    (h : IsZero (((Cohomology.AffineBase.moduleGlobalSections X).rightDerived q).obj
       (SheafOfModules.unit X.ringCatSheaf))) :
-    IsZero (((moduleGlobalSections X).rightDerived q).obj
+    IsZero (((Cohomology.AffineBase.moduleGlobalSections X).rightDerived q).obj
       (SheafOfModules.free (R := X.ringCatSheaf) I)) :=
   isZero_rightDerived_of_isColimit_cofan X q (SheafOfModules.freeCofan (R := X.ringCatSheaf) I)
     (SheafOfModules.isColimitFreeCofan I) h
@@ -268,8 +268,8 @@ theorem isZero_rightDerived_free_of_isZero_unit (X : Scheme.{u})
 /-- Vanishing of `Hⁿ(X, 𝒩)` is the same in the `ℕ`-indexed and the `ℤ`-indexed models. -/
 private theorem isZero_rightDerived_iff_rightDerivedPlus (X : Scheme.{u}) (q : ℕ)
     {N : X.Modules} :
-    IsZero (((moduleGlobalSections X).rightDerived q).obj N) ↔
-      IsZero (((moduleGlobalSections X).rightDerivedPlus (q : ℤ)).obj N) :=
+    IsZero (((Cohomology.AffineBase.moduleGlobalSections X).rightDerived q).obj N) ↔
+      IsZero (((CategoryTheory.Functor.rightDerivedPlus (Cohomology.AffineBase.moduleGlobalSections X) (q : ℤ))).obj N) :=
   ⟨fun h => IsZero.of_iso h ((Stacks.DerivedIndexing.rightDerivedIso _ q).app N).symm,
     fun h => IsZero.of_iso h ((Stacks.DerivedIndexing.rightDerivedIso _ q).app N)⟩
 
@@ -282,15 +282,15 @@ The vanishing of `H²(X, 𝒜)` makes `H¹(X, ℬ) ⟶ H¹(X, 𝒞)` an epimorph
 degree of vanishing — and an epimorphism out of a zero object has a zero target. -/
 theorem isZero_rightDerivedPlus_one_of_shortExact {X : Scheme.{u}}
     {S : ShortComplex X.Modules} (hS : S.ShortExact)
-    (hX₂ : IsZero (((moduleGlobalSections X).rightDerivedPlus 1).obj S.X₂))
-    (hX₁ : IsZero (((moduleGlobalSections X).rightDerivedPlus 2).obj S.X₁)) :
-    IsZero (((moduleGlobalSections X).rightDerivedPlus 1).obj S.X₃) := by
-  have hX₁' : IsZero (((moduleGlobalSections X).rightDerivedPlus (((1 : ℕ) : ℤ) + 1)).obj S.X₁) :=
+    (hX₂ : IsZero (((CategoryTheory.Functor.rightDerivedPlus (Cohomology.AffineBase.moduleGlobalSections X) 1)).obj S.X₂))
+    (hX₁ : IsZero (((CategoryTheory.Functor.rightDerivedPlus (Cohomology.AffineBase.moduleGlobalSections X) 2)).obj S.X₁)) :
+    IsZero (((CategoryTheory.Functor.rightDerivedPlus (Cohomology.AffineBase.moduleGlobalSections X) 1)).obj S.X₃) := by
+  have hX₁' : IsZero (((CategoryTheory.Functor.rightDerivedPlus (Cohomology.AffineBase.moduleGlobalSections X) (((1 : ℕ) : ℤ) + 1))).obj S.X₁) :=
     hX₁
   obtain ⟨-, hepi⟩ :=
-    exact_and_epi_map_rightDerived_of_isZero (moduleGlobalSections X) hS 1 hX₁'
+    exact_and_epi_map_rightDerived_of_isZero (Cohomology.AffineBase.moduleGlobalSections X) hS 1 hX₁'
   exact (isZero_rightDerived_iff_rightDerivedPlus X 1).1
-    (IsZero.of_epi (((moduleGlobalSections X).rightDerived 1).map S.g)
+    (IsZero.of_epi (((Cohomology.AffineBase.moduleGlobalSections X).rightDerived 1).map S.g)
       ((isZero_rightDerived_iff_rightDerivedPlus X 1).2 hX₂))
 
 /-- **The last paragraph of the proof of [Stacks, Tag 0E7H].** Let `X` be a quasi-compact
@@ -316,12 +316,12 @@ base has a rational singularity rather than by [Stacks, Tag 0E7G]. -/
 theorem isZero_rightDerivedPlus_one_of_generatingSections {X : Scheme.{u}}
     [CompactSpace (X : Type u)] [QuasiSeparatedSpace (X : Type u)] (F : X.Modules)
     [F.IsQuasicoherent] (σ : SheafOfModules.GeneratingSections F)
-    (hunit : IsZero (((moduleGlobalSections X).rightDerivedPlus 1).obj
+    (hunit : IsZero (((CategoryTheory.Functor.rightDerivedPlus (Cohomology.AffineBase.moduleGlobalSections X) 1)).obj
       (SheafOfModules.unit X.ringCatSheaf)))
     (h₂ : ∀ G : X.Modules, G.IsQuasicoherent →
-      IsZero (((moduleGlobalSections X).rightDerivedPlus 2).obj G)) :
-    IsZero (((moduleGlobalSections X).rightDerivedPlus 1).obj F) := by
-  have hfree : IsZero (((moduleGlobalSections X).rightDerivedPlus 1).obj
+      IsZero (((CategoryTheory.Functor.rightDerivedPlus (Cohomology.AffineBase.moduleGlobalSections X) 2)).obj G)) :
+    IsZero (((CategoryTheory.Functor.rightDerivedPlus (Cohomology.AffineBase.moduleGlobalSections X) 1)).obj F) := by
+  have hfree : IsZero (((CategoryTheory.Functor.rightDerivedPlus (Cohomology.AffineBase.moduleGlobalSections X) 1)).obj
       (SheafOfModules.free (R := X.ringCatSheaf) σ.I)) :=
     (isZero_rightDerived_iff_rightDerivedPlus X 1).1
       (isZero_rightDerived_free_of_isZero_unit X 1 σ.I
@@ -343,10 +343,10 @@ cohomology of quasi-coherent modules discharged by part (3). -/
 theorem isZero_cohomology_one_of_generatingSections_of_fiber_dimension_le_one
     (hcoh : CohomologyVanishesAboveOne.{u}) {X Y : Scheme.{u}} (f : X ⟶ Y) [IsProper f]
     [IsAffine Y] (hdim : ∀ y : Y, topologicalKrullDim (f.fiber y) ≤ ((1 : ℕ) : WithBot ℕ∞))
-    (hunit : IsZero (((moduleGlobalSections X).rightDerivedPlus 1).obj
+    (hunit : IsZero (((CategoryTheory.Functor.rightDerivedPlus (Cohomology.AffineBase.moduleGlobalSections X) 1)).obj
       (SheafOfModules.unit X.ringCatSheaf)))
     (F : X.Modules) [F.IsQuasicoherent] (σ : SheafOfModules.GeneratingSections F) :
-    IsZero (((moduleGlobalSections X).rightDerivedPlus 1).obj F) := by
+    IsZero (((CategoryTheory.Functor.rightDerivedPlus (Cohomology.AffineBase.moduleGlobalSections X) 1)).obj F) := by
   have _ : CompactSpace (X : Type u) := QuasiCompact.compactSpace_of_compactSpace f
   have _ : QuasiSeparatedSpace (X : Type u) := quasiSeparatedSpace_of_quasiSeparated f
   exact isZero_rightDerivedPlus_one_of_generatingSections F σ hunit

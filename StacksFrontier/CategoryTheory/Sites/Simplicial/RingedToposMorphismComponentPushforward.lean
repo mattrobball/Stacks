@@ -55,9 +55,10 @@ components being automatic for additive functors.
 * [Stacks Project, Tag 09WH](https://stacks.math.columbia.edu/tag/09WH)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits AlgebraicGeometry
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.AlgebraicGeometry
 
 universe u
 
@@ -172,9 +173,9 @@ def componentPushforwardModulesToSheafIso :
       Functor.isoWhiskerLeft (SheafOfModules.toSheaf
           ((Stacks.SheafOfModules.Tensor.ringSheaf (J := (C.situation.componentRingedTopos O n).J))
             (C.situation.componentRingedTopos O n).O))
-        ((h.hom.hom.app (Opposite.op n)).toFunctor.sheafPushforwardCocontinuousForgetIso
+        ((Functor.sheafPushforwardCocontinuousForgetIso (w := (h.hom.hom.app (Opposite.op n)).toFunctor)
           (topologyOfCoverings (C.coverage (Opposite.op n)))
-          (topologyOfCoverings (C'.coverage (Opposite.op n)))).symm)
+          (topologyOfCoverings (C'.coverage (Opposite.op n))))).symm)
 
 end CocontinuousSimplicialSite.RingedMorphism
 
@@ -260,3 +261,4 @@ end CocontinuousSimplicialSite.Morphism
 end CategoryTheory
 
 end
+end Stacks

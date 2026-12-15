@@ -159,10 +159,10 @@ rather than constructed. -/
 public theorem isIso_of_tmul_eq_twistDegreeZeroMap (ψ : 𝒜 →+*ᵍ ℬ) (hf : f ∈ 𝒜 1) (t : ℤ)
     (e : (ModuleCat.extendScalars (Away.map ψ f)).obj
           (ModuleCat.of (Away 𝒜 f)
-            (GradedModuleDegreeZeroLocalization 𝒜 (twistGrading (S := A) 𝒜 t) f)) ⟶
+            (GradedModuleDegreeZeroLocalization 𝒜 (ProjectiveSpectrum.Proj.twistGrading (S := A) 𝒜 t) f)) ⟶
         ModuleCat.of (Away ℬ (ψ f))
-          (GradedModuleDegreeZeroLocalization ℬ (twistGrading (S := B) ℬ t) (ψ f)))
-    (he : ∀ z : GradedModuleDegreeZeroLocalization 𝒜 (twistGrading (S := A) 𝒜 t) f,
+          (GradedModuleDegreeZeroLocalization ℬ (ProjectiveSpectrum.Proj.twistGrading (S := B) ℬ t) (ψ f)))
+    (he : ∀ z : GradedModuleDegreeZeroLocalization 𝒜 (ProjectiveSpectrum.Proj.twistGrading (S := A) 𝒜 t) f,
       e ((1 : Away ℬ (ψ f)) ⊗ₜ[Away 𝒜 f, Away.map ψ f] z) =
         twistDegreeZeroMap 𝒜 ℬ ψ f t z) :
     IsIso e := by

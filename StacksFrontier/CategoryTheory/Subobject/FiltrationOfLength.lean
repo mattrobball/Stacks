@@ -43,31 +43,33 @@ a monotone family `F : Fin (r + 1) → Subobject E` with `F 0 = ⊥`, `F r = ⊤
   monotone chain of subobjects from `⊥` to `⊤` whose successive quotients are in `P`.
 -/
 
+namespace Stacks
 @[expose] public section
 
 universe v v' u u'
 
 namespace CategoryTheory.ObjectProperty
+open scoped _root_.CategoryTheory _root_.CategoryTheory.ObjectProperty
 
-open Limits Subobject
+open _root_.CategoryTheory.Limits _root_.CategoryTheory.Subobject
 
-variable {C : Type u} [Category.{v} C] [HasZeroMorphisms C] [HasCokernels C]
+variable {C : Type u} [CategoryTheory.Category.{v} C] [HasZeroMorphisms C] [HasCokernels C]
 
 /-- An object `E` has a *filtration of length `r` with successive quotients in `P`*: `E` is zero
 when `r = 0`, and for `r + 1` it has a subobject `ι : A ⟶ E` whose quotient `cokernel ι` is in
 `P` and such that `A` has a filtration of length `r`. Unfolded, this is a chain
 `0 = E_0 ⊂ E_1 ⊂ ⋯ ⊂ E_r = E` with every `E_i / E_{i-1}` in `P`. -/
-inductive HasFiltrationOfLength (P : ObjectProperty C) : ℕ → C → Prop
+inductive HasFiltrationOfLength (P : CategoryTheory.ObjectProperty C) : ℕ → C → Prop
   | zero {E : C} : IsZero E → HasFiltrationOfLength P 0 E
-  | succ {r : ℕ} {A E : C} (ι : A ⟶ E) [Mono ι] :
+  | succ {r : ℕ} {A E : C} (ι : A ⟶ E) [CategoryTheory.Mono ι] :
       HasFiltrationOfLength P r A → P (cokernel ι) → HasFiltrationOfLength P (r + 1) E
 
-variable {P : ObjectProperty C}
+variable {P : CategoryTheory.ObjectProperty C}
 
 /-- **Invariance under isomorphism.** If `E ≅ E'` and `E` has a filtration of length `r` with
 quotients in `P`, so does `E'`, when `P` is closed under isomorphisms. -/
 theorem HasFiltrationOfLength.of_iso [P.IsClosedUnderIsomorphisms] {r : ℕ} {E E' : C}
-    (e : E ≅ E') (h : P.HasFiltrationOfLength r E) : P.HasFiltrationOfLength r E' := by
+    (e : E ≅ E') (h : (CategoryTheory.ObjectProperty.HasFiltrationOfLength P r E)) : (CategoryTheory.ObjectProperty.HasFiltrationOfLength P r E') := by
   cases h with
   | zero hE => exact .zero (hE.of_iso e.symm)
   | succ ι hA hq => exact .succ (ι ≫ e.hom) hA (P.prop_of_iso (cokernelCompIsIso e.hom ι).symm hq)
@@ -77,11 +79,11 @@ cokernels, and let `G` carry objects in `P` to objects in `Q`, a property closed
 isomorphisms. Then `G` carries a filtration of `E` of length `r` with quotients in `P` to a
 filtration of `G E` of length `r` with quotients in `Q`: the image of `ι : A ⟶ E` is a
 monomorphism `G A ⟶ G E` whose cokernel is `G (cokernel ι)`. -/
-theorem HasFiltrationOfLength.map {D : Type u'} [Category.{v'} D] [HasZeroMorphisms D]
-    [HasCokernels D] {Q : ObjectProperty D} [Q.IsClosedUnderIsomorphisms] (G : C ⥤ D)
+theorem HasFiltrationOfLength.map {D : Type u'} [CategoryTheory.Category.{v'} D] [HasZeroMorphisms D]
+    [HasCokernels D] {Q : CategoryTheory.ObjectProperty D} [Q.IsClosedUnderIsomorphisms] (G : C ⥤ D)
     [G.PreservesZeroMorphisms] [G.PreservesMonomorphisms]
     [PreservesColimitsOfShape WalkingParallelPair G] (hPQ : ∀ X, P X → Q (G.obj X))
-    {r : ℕ} {E : C} (h : P.HasFiltrationOfLength r E) : Q.HasFiltrationOfLength r (G.obj E) := by
+    {r : ℕ} {E : C} (h : (CategoryTheory.ObjectProperty.HasFiltrationOfLength P r E)) : (CategoryTheory.ObjectProperty.HasFiltrationOfLength Q r (G.obj E)) := by
   induction h with
   | zero hE => exact .zero (G.map_isZero hE)
   | succ ι _ hq ih =>
@@ -93,8 +95,8 @@ quotients in `P`, a property closed under isomorphisms, then there is a monotone
 `F (i + 1) / F i` is in `P`. -/
 theorem HasFiltrationOfLength.exists_subobject [HasZeroObject C] [P.IsClosedUnderIsomorphisms]
     {r : ℕ} {E : C}
-    (h : P.HasFiltrationOfLength r E) :
-    ∃ (F : Fin (r + 1) → Subobject E) (hF : Monotone F), F 0 = ⊥ ∧ F (Fin.last r) = ⊤ ∧
+    (h : (CategoryTheory.ObjectProperty.HasFiltrationOfLength P r E)) :
+    ∃ (F : Fin (r + 1) → CategoryTheory.Subobject E) (hF : Monotone F), F 0 = ⊥ ∧ F (Fin.last r) = ⊤ ∧
       ∀ i : Fin r, P (cokernel (ofLE (F i.castSucc) (F i.succ) (hF i.castSucc_le_succ))) := by
   induction h with
   | zero hE =>
@@ -102,7 +104,7 @@ theorem HasFiltrationOfLength.exists_subobject [HasZeroObject C] [P.IsClosedUnde
       fun i => i.elim0⟩
   | @succ r A E ι _ _ hq ih =>
     obtain ⟨F, hF, h0, hr, hP⟩ := ih
-    let G : Fin (r + 1 + 1) → Subobject E := fun j =>
+    let G : Fin (r + 1 + 1) → CategoryTheory.Subobject E := fun j =>
       if hj : (j : ℕ) < r + 1 then mk ((F ⟨j, hj⟩).arrow ≫ ι) else ⊤
     have hGlt : ∀ (j : Fin (r + 1 + 1)) (hj : (j : ℕ) < r + 1),
         G j = mk ((F ⟨j, hj⟩).arrow ≫ ι) := fun j hj => dite_eq_left hj
@@ -127,7 +129,7 @@ theorem HasFiltrationOfLength.exists_subobject [HasZeroObject C] [P.IsClosedUnde
         have h₁ : G i.castSucc = mk ((F i'.castSucc).arrow ≫ ι) := hGlt _ hic
         have h₂ : G i.succ = mk ((F i'.succ).arrow ≫ ι) := hGlt _ his
         refine P.prop_of_iso
-          (?_ ≪≫ (cokernelOfLEIsoOfEq _ (hle _ _ i'.castSucc_le_succ) h₁ h₂).symm) (hP i')
+          (?_ ≪≫ (CategoryTheory.Subobject.cokernelOfLEIsoOfEq _ (hle _ _ i'.castSucc_le_succ) h₁ h₂).symm) (hP i')
         refine (cokernel.mapIso _ (ofLE (F i'.castSucc) (F i'.succ) (hF i'.castSucc_le_succ))
           (underlyingIso _) (underlyingIso _) ?_).symm
         rw [ofLE_mk_le_mk_of_comm (ofLE _ _ (hF i'.castSucc_le_succ)) (by rw [ofLE_arrow_assoc])]
@@ -139,14 +141,15 @@ theorem HasFiltrationOfLength.exists_subobject [HasZeroObject C] [P.IsClosedUnde
             Fin.ext (by simpa using hir)]
         have h₂ : G i.succ = ⊤ := by
           rw [show i.succ = Fin.last (r + 1) from Fin.ext (by simp [hir]), hGlast]
-        have : IsIso (F (Fin.last r)).arrow := by
+        have : CategoryTheory.IsIso (F (Fin.last r)).arrow := by
           rw [hr]
           infer_instance
-        refine P.prop_of_iso (?_ ≪≫ (cokernelOfLEIsoOfEq _ le_top h₁ h₂).symm) hq
-        refine (cokernel.mapIso _ ι (underlyingIso _ ≪≫ asIso (F (Fin.last r)).arrow)
-          (asIso (⊤ : Subobject E).arrow) ?_).symm
+        refine P.prop_of_iso (?_ ≪≫ (CategoryTheory.Subobject.cokernelOfLEIsoOfEq _ le_top h₁ h₂).symm) hq
+        refine (cokernel.mapIso _ ι (underlyingIso _ ≪≫ CategoryTheory.asIso (F (Fin.last r)).arrow)
+          (CategoryTheory.asIso (⊤ : CategoryTheory.Subobject E).arrow) ?_).symm
         simp [ofLE_arrow, underlyingIso_hom_comp_eq_mk]
 
 end CategoryTheory.ObjectProperty
 
 end
+end Stacks

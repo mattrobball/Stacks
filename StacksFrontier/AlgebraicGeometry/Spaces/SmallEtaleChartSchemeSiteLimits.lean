@@ -32,15 +32,17 @@ over the underlying scheme. This is condition (2) of [Stacks, Tag 00WV] for the 
 * [Stacks Project, Tag 04M0](https://stacks.math.columbia.edu/tag/04M0)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space.SmallEtale
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     (F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u) (X : SmallEtale B S hS F)
 
 /-- The schemes over the scheme underlying a chart have finite limits. -/
@@ -67,8 +69,9 @@ noncomputable instance preservesFiniteLimits_sliceToOver :
 end AlgebraicGeometry.Space.SmallEtale
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     (F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u)
 
 /-- The slice of the small étale site of an algebraic space at a chart has finite limits. -/
@@ -79,3 +82,4 @@ theorem hasFiniteLimits_overChart (U : SmallEtale B S hS F) :
 end AlgebraicGeometry.Space
 
 end
+end Stacks

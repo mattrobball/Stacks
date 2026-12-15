@@ -24,6 +24,7 @@ under finite biproducts.
 * `TopCat.Sheaf.isFlasque_biproduct`: a finite biproduct of flasque sheaves is flasque.
 -/
 
+namespace Stacks
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits TopologicalSpace Opposite
@@ -31,6 +32,7 @@ open CategoryTheory CategoryTheory.Limits TopologicalSpace Opposite
 universe u
 
 namespace TopCat.Sheaf
+open scoped _root_.TopCat _root_.TopCat.Sheaf
 
 variable {Y : TopCat.{u}}
 
@@ -122,3 +124,4 @@ end Biproducts
 end TopCat.Sheaf
 
 end
+end Stacks

@@ -40,6 +40,7 @@ This is Stacks Lemma 10.15.5, tag 07DQ.
 
 @[expose] public section
 
+namespace Stacks
 open Matrix
 
 variable {R : Type*} [CommRing R] {n m : ℕ}
@@ -325,3 +326,5 @@ theorem ab_bottom_block (hmn : m₀ + 1 ≤ n) (A : Matrix (Fin n) (Fin (m₀ + 
     (A * (topBlock hmn A).adjugate) i j
       = (-1) ^ (m₀ - (j : ℕ)) * (minorMat hmn A i j).det := by
   rw [ab_eq_det_updateRow A i j (topBlock hmn A), det_updateRow_eq hmn A i j]
+end
+end Stacks

@@ -38,36 +38,36 @@ variable (k : Type u) [Field k] {X : Scheme.{u}} (f : X ⟶ Spec (.of k))
 /-- `𝐏(V)` and `Proj k[T₀, …, Tₙ]` are isomorphic as `k`-schemes, for a basis of `V`. -/
 def projectiveSpaceOfModuleOverIso {V : Type u} [AddCommGroup V] [Module k V] {n : ℕ}
     (b : Module.Basis (Fin (n + 1)) k V) :
-    (projectiveSpaceOfModule k V).asOver (Spec (.of k)) ≅ projOver k (n := n) :=
-  Over.isoMk (projectiveSpaceOfModuleIsoProjMvPolynomial b)
-    (projectiveSpaceOfModuleIsoProjMvPolynomial_hom_comp_toSpecZero b)
+    (AlgebraicGeometry.projectiveSpaceOfModule k V).asOver (Spec (.of k)) ≅ projOver k (n := n) :=
+  Over.isoMk (AlgebraicGeometry.projectiveSpaceOfModuleIsoProjMvPolynomial b)
+    (AlgebraicGeometry.projectiveSpaceOfModuleIsoProjMvPolynomial_hom_comp_toSpecZero b)
 
-variable [IsAlgClosed k] [IsCurve k f] [IsProjectiveVariety k f] [Smooth f]
+variable [IsAlgClosed k] [AlgebraicGeometry.IsCurve k f] [AlgebraicGeometry.IsProjectiveVariety k f] [Smooth f]
   (D : X.IdealSheafData) [Stacks.Divisors.IsEffectiveCartierDivisor D]
 
-omit [IsAlgClosed k] [IsProjectiveVariety k f] [Smooth f] in
+omit [IsAlgClosed k] [AlgebraicGeometry.IsProjectiveVariety k f] [Smooth f] in
 include k f in
 /-- The underlying space of the curve `X` has Krull dimension at most `1`. -/
 theorem topologicalKrullDim_le_one : topologicalKrullDim X ≤ 1 :=
-  (IsCurve.topologicalKrullDim_eq_one (k := k) (f := f)).le
+  (AlgebraicGeometry.IsCurve.topologicalKrullDim_eq_one (k := k) (f := f)).le
 
-omit [IsAlgClosed k] [IsCurve k f] [Smooth f] in
+omit [IsAlgClosed k] [AlgebraicGeometry.IsCurve k f] [Smooth f] in
 /-- The space `H⁰(X, 𝒪_X(D))` of global sections of `𝒪_X(D)` has dimension at least `1`. -/
 theorem one_le_finrank_globalSections :
-    1 ≤ Module.finrank k (cohomologyOverField k f
+    1 ≤ Module.finrank k (AlgebraicGeometry.cohomologyOverField k f
       (Stacks.Divisors.modulesInvertibleSheaf D) 0) := by
   have : IsLocallyNoetherian X := LocallyOfFiniteType.isLocallyNoetherian f
-  have : (Stacks.Divisors.modulesInvertibleSheaf D).IsCoherent :=
+  have : (Root.SheafOfModules.IsCoherent (Stacks.Divisors.modulesInvertibleSheaf D)) :=
     Stacks.AlgebraicGeometry.CoherenceCriteria.isCoherent_of_isInvertible X _
-  have hfd := finiteDimensional_cohomologyOverField_of_isProper k f
+  have hfd := AlgebraicGeometry.finiteDimensional_cohomologyOverField_of_isProper k f
     (Stacks.Divisors.modulesInvertibleSheaf D) 0
-  let e := (cohomologyOverFieldZeroIsoSections k f
+  let e := (AlgebraicGeometry.cohomologyOverFieldZeroIsoSections k f
     (Stacks.Divisors.modulesInvertibleSheaf D)).toLinearEquiv
   rw [Nat.one_le_iff_ne_zero, Ne, Module.finrank_eq_zero_iff_of_free,
     not_subsingleton_iff_nontrivial]
   refine ⟨⟨e.symm ((Stacks.Divisors.canonicalSections D).eval (op ⊤)), 0, ?_⟩⟩
   intro h
-  exact canonicalSections_eval_top_ne_zero D ‹_› (e.symm.injective (h.trans e.symm.map_zero.symm))
+  exact AlgebraicGeometry.canonicalSections_eval_top_ne_zero D ‹_› (e.symm.injective (h.trans e.symm.map_zero.symm))
 
 end Stacks.LinearSystemScheme
 

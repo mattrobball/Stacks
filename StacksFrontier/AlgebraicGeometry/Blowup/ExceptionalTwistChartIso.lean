@@ -33,7 +33,7 @@ isomorphism over the chart.
 @[expose] public noncomputable section
 
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits
-open AlgebraicGeometry.ProjectiveSpectrum.Proj (twistingSheaf)
+open _root_.Stacks.AlgebraicGeometry.ProjectiveSpectrum.Proj (twistingSheaf)
 open Stacks.AlgebraicGeometry.ProjDegreeOne (twistingSheafOverBasicOpenDegreeOneIsoUnit)
 
 universe u

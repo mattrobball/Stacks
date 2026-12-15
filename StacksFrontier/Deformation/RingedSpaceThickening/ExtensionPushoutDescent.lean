@@ -106,14 +106,15 @@ the image of `b`.
 * [Stacks Project, Tag 08KS](https://stacks.math.columbia.edu/tag/08KS)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits Opposite TopologicalSpace
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite _root_.TopologicalSpace
 open RingedSpaceModuleAdjunction
 open Stacks.SheafOfModules.TensorStalkRingedSpace
 open Stacks.ClosedImmersion (exists_idealSheaf_section_of_app_eq_zero
   injective_idealSheafι_val_app)
-open RingedSpaceModuleAdjunction (structureSheafModuleHom)
+open _root_.Stacks.RingedSpaceModuleAdjunction (structureSheafModuleHom)
 open Stacks.Cohomology.Generators (toTensorSheafSection_restrict toTensorSheafSection_smul_left
   toTensorSheafSection_smul_right)
 open Stacks.Thickenings
@@ -183,7 +184,7 @@ attribute [local instance] sectionsModuleOverSpace sectionsModuleOverBase
 /-- The structure map `i^♯` of a thickening on local sections. -/
 noncomputable def iSharpApp (i : X ⟶ X') (V : Opens X'.carrier)
     (s : X'.presheaf.obj (op V)) :
-    ((structureSheafRing X).obj.obj (op ((opensMap i).obj V)) : Type u) :=
+    ((structureSheafRing X).obj.obj (op ((RingedSpaceModuleAdjunction.opensMap i).obj V)) : Type u) :=
   (structureSheafHom i).hom.app (op V) s
 
 /-- `i^♯` respects differences of local sections. -/
@@ -195,7 +196,7 @@ theorem iSharpApp_sub (i : X ⟶ X') (V : Opens X'.carrier) (s s' : X'.presheaf.
 theorem iSharpApp_naturality (i : X ⟶ X') {V W : Opens X'.carrier} (g : W ⟶ V)
     (s : X'.presheaf.obj (op V)) :
     iSharpApp i W (X'.presheaf.map g.op s) =
-      (structureSheafRing X).obj.map ((opensMap i).map g).op (iSharpApp i V s) :=
+      (structureSheafRing X).obj.map ((RingedSpaceModuleAdjunction.opensMap i).map g).op (iSharpApp i V s) :=
   ConcreteCategory.congr_hom ((structureSheafHom i).hom.naturality g.op) s
 
 /-- The image in `𝒪_{X'}` of a local section of the ideal of a thickening `i : X ⟶ X'`. -/
@@ -520,7 +521,7 @@ theorem sqZeroProj_locallySurjective (hi : IsFirstOrderThickening i) :
   rintro W g ⟨a₀, ha₀⟩
   set a : (S.O.obj (op W) : Type u) := a₀ with hadef
   have ha : iSharpApp S.hom W a =
-      (structureSheafRing X).obj.map ((opensMap i).map g).op (iSharpApp i V s) := ha₀
+      (structureSheafRing X).obj.map ((RingedSpaceModuleAdjunction.opensMap i).map g).op (iSharpApp i V s) := ha₀
   set s' : X'.presheaf.obj (op W) := X'.presheaf.map g.op s with hs'
   have hzero : iSharpApp i W (s' - S.hSharpApp W a) = 0 := by
     rw [iSharpApp_sub, S.iSharpApp_hSharpApp, ha, hs', iSharpApp_naturality, sub_self]
@@ -1188,7 +1189,7 @@ theorem idealIncl_smul_pushforward (N : SheafOfModules.{u} (structureSheafRing X
     idealIncl i V m • k = 0 := by
   have h : idealIncl i V m • k =
       iSharpApp i V (idealIncl i V m) •
-        (show N.val.obj (op ((opensMap i).obj V)) from k) := rfl
+        (show N.val.obj (op ((RingedSpaceModuleAdjunction.opensMap i).obj V)) from k) := rfl
   rw [h, iSharpApp_idealIncl, zero_smul]
   rfl
 
@@ -1529,3 +1530,4 @@ end PushoutDescentData
 end AlgebraicGeometry.RingedSpaceThickening
 
 end
+end Stacks

@@ -29,6 +29,7 @@ Noetherian hypothesis unnecessary.
 * [Stacks Project, Tag 00LI](https://stacks.math.columbia.edu/tag/00LI)
 -/
 
+namespace Stacks
 @[expose] public section
 
 /-- Over a local ring, depth at least one rules out the maximal ideal being an associated prime
@@ -57,3 +58,4 @@ public lemma maximalIdeal_not_isAssociatedPrimeStacks_of_one_le_depth
   exact (IsLocalRing.maximalIdeal.isMaximal R).ne_top htop
 
 end
+end Stacks

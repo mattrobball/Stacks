@@ -52,15 +52,17 @@ the statement commits to no particular spelling of the composite morphism of sub
 * [Stacks Project, Tag 06BF](https://stacks.math.columbia.edu/tag/06BF)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory Opposite
+open _root_.CategoryTheory Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
   {X X' : AlgebraicSpaces B S hS} (Z : ClosedSubspaces B S hS X.obj)
   (Z' : ClosedSubspaces B S hS X'.obj) (g : X ⟶ X')
   (V : BigFppfOver B S hS) (hF : IsAlgebraicSpace B S hS (yoneda.obj V))
@@ -132,3 +134,4 @@ theorem modulePullback_idealSheafMap_comp_chartDefiningIdealSheafIso
 end AlgebraicGeometry.Space
 
 end
+end Stacks

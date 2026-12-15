@@ -119,7 +119,7 @@ namespace Stacks.FundamentalGroup.InfinitesimalLift
 
 open Stacks.Algebraization
 
-variable {X Z : Scheme.{u}} (i : Z ⟶ X) [IsClosedImmersion i] (A : FiniteEtaleOver Z)
+variable {X Z : Scheme.{u}} (i : Z ⟶ X) [IsClosedImmersion i] (A : AlgebraicGeometry.FiniteEtaleOver Z)
   (V : X.Opens) (hV : Set.range i.base ⊆ V)
 
 /-! ### The formal cover read over an open neighbourhood -/
@@ -168,7 +168,7 @@ public abbrev openModule (n : ℕ) : V.toScheme.Modules :=
 /-- The transition morphism `(Cₙ₊₁ ⟶ V)_* 𝒪 ⟶ (Cₙ ⟶ V)_* 𝒪`. -/
 public abbrev openModuleStep (n : ℕ) : openModule i A V hV (n + 1) ⟶ openModule i A V hV n :=
   AlgebraSheaf.underlyingModuleMap
-    (AdicFiniteAlgebra.pushforwardAlgebraHomOfEq (toOpen i A V hV n) (toOpen i A V hV (n + 1))
+    (AlgebraicGeometry.AdicFiniteAlgebra.pushforwardAlgebraHomOfEq (toOpen i A V hV n) (toOpen i A V hV (n + 1))
       (step i A n) (step_toOpen i A V hV n))
 
 /-- The module `(Cₙ ⟶ V)_* 𝒪_{Cₙ}` is quasi-coherent. -/
@@ -251,7 +251,7 @@ public theorem exists_factor (n : ℕ) :
   have hd : cokernel.π (C := V.toScheme.Modules) (idealPowerMultiple K 1 G).ι ≫ d = D.p n :=
     cokernel.π_desc (C := V.toScheme.Modules) _ _ _
   have hdiso : IsIso d :=
-    AdicFiniteAlgebra.isIso_cokernelDesc_of_affine K 1 G (openModule i A V hV n) (D.p n) d hd
+    AlgebraicGeometry.AdicFiniteAlgebra.isIso_cokernelDesc_of_affine K 1 G (openModule i A V hV n) (D.p n) d hd
       (D.surjective n) (fun U s hs => by simpa only [pow_one] using D.mem_of_eq_zero n U s hs)
   let Qi := idealQuotientPushforwardIso K 1 G z hK
   have hQi : cokernel.π (C := V.toScheme.Modules) (idealPowerMultiple K 1 G).ι ≫ Qi.hom =

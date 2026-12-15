@@ -29,12 +29,13 @@ the extension with **no flatness hypothesis**.
 * [Stacks Project, Tag 0D9S](https://stacks.math.columbia.edu/tag/0D9S)
 -/
 
+namespace Stacks
 attribute [local instance]
   CategoryTheory.SimplicialSiteSituation.hasLeftDerivedFunctor_transitionPullbackOnHomotopy
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits AlgebraicGeometry
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.AlgebraicGeometry
 open Stacks.Cohomology.DerivedPushforward
 open scoped Simplicial
 
@@ -98,3 +99,4 @@ end SimplicialDerivedModuleSystem
 end CategoryTheory.SimplicialSiteSituation
 
 end
+end Stacks

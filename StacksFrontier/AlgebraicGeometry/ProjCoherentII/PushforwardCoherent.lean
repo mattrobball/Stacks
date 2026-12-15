@@ -74,8 +74,8 @@ gives Noetherianity of `Y` and
 `Stacks.AlgebraicGeometry.FiniteDirectImageCoherent.isCoherent_pushforward_of_isFinite` applies,
 an isomorphism being finite. -/
 public theorem isCoherent_pushforward_of_isIso {X Y : Scheme.{u}} (g : X ⟶ Y) [IsIso g]
-    [IsLocallyNoetherian X] (F : X.Modules) (hF : _root_.SheafOfModules.IsCoherent F) :
-    _root_.SheafOfModules.IsCoherent ((Scheme.Modules.pushforward g).obj F) := by
+    [IsLocallyNoetherian X] (F : X.Modules) (hF : Root.SheafOfModules.IsCoherent F) :
+    Root.SheafOfModules.IsCoherent ((Scheme.Modules.pushforward g).obj F) := by
   have := hF
   have : IsLocallyNoetherian Y :=
     isLocallyNoetherian_of_isOpenImmersion (CategoryTheory.inv g)
@@ -97,9 +97,9 @@ isomorphism `i : X ≅ X' = Proj S⁽ᵈ⁾` of [Stacks, Tag 0B5J] is a coherent
 Noetherianity is assumed of `S` only: it makes `X` a Noetherian scheme by [Stacks, Tag 0B5Q], and
 `X' ≅ X` inherits that, so nothing has to be known about the Veronese subring `S⁽ᵈ⁾`. -/
 public theorem isCoherent_veronesePushforward [IsNoetherianRing S] (d : ℕ) (hd : 0 < d)
-    (F : (AlgebraicGeometry.Proj 𝒮).Modules) (hF : _root_.SheafOfModules.IsCoherent F) :
+    (F : (AlgebraicGeometry.Proj 𝒮).Modules) (hF : Root.SheafOfModules.IsCoherent F) :
     letI := veroneseGradingGradedRing 𝒮 d hd
-    _root_.SheafOfModules.IsCoherent (veronesePushforward 𝒮 d hd F) :=
+    Root.SheafOfModules.IsCoherent (veronesePushforward 𝒮 d hd F) :=
   let := veroneseGradingGradedRing 𝒮 d hd
   have : IsIso (veroneseProjIso 𝒮 d hd).hom := (veroneseProjIso 𝒮 d hd).isIso_hom
   _root_.Stacks.AlgebraicGeometry.isCoherent_pushforward_of_isIso

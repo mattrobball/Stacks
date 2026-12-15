@@ -32,8 +32,8 @@ which the cup product lives, and proves that it commutes with pullback along com
 -/
 
 attribute [local instance high]
-  CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
-  CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
+  Stacks.CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
+  Stacks.CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
 
 @[expose] public noncomputable section
 
@@ -54,14 +54,14 @@ realization of de Rham cohomology by derived global sections of modules: logarit
 differentiation in the abelian-sheaf realization, read through the comparison of the two
 realizations (Tag 01F1). -/
 def deRhamFirstChernClassPicard (p : X ⟶ S) :
-    X.picardGroup →+ AlgebraicGeometry.SheafOfModules.deRhamCohomology (Scheme.Hom.deRhamAlgebras p)
-      (AlgebraicGeometry.SheafOfModules.deRhamDifferential (Scheme.Hom.deRhamAlgebras p)) 2 :=
+    (AlgebraicGeometry.Scheme.picardGroup X) →+ AlgebraicGeometry.SheafOfModules.deRhamCohomology (AlgebraicGeometry.Scheme.Hom.deRhamAlgebras p)
+      (AlgebraicGeometry.SheafOfModules.deRhamDifferential (AlgebraicGeometry.Scheme.Hom.deRhamAlgebras p)) 2 :=
   (AlgebraicGeometry.SheafOfModules.deRhamCohomologyAbelianIsoDeRhamCohomology
-      (Scheme.Hom.deRhamAlgebras p)
-      (AlgebraicGeometry.SheafOfModules.deRhamDifferential (Scheme.Hom.deRhamAlgebras p))
+      (AlgebraicGeometry.Scheme.Hom.deRhamAlgebras p)
+      (AlgebraicGeometry.SheafOfModules.deRhamDifferential (AlgebraicGeometry.Scheme.Hom.deRhamAlgebras p))
       2).hom.hom.comp
-    ((AlgebraicGeometry.SheafOfModules.deRhamFirstChernClassAbelian (Scheme.Hom.deRhamAlgebras p)
-      (AlgebraicGeometry.SheafOfModules.deRhamDifferential (Scheme.Hom.deRhamAlgebras p))).comp
+    ((AlgebraicGeometry.SheafOfModules.deRhamFirstChernClassAbelian (AlgebraicGeometry.Scheme.Hom.deRhamAlgebras p)
+      (AlgebraicGeometry.SheafOfModules.deRhamDifferential (AlgebraicGeometry.Scheme.Hom.deRhamAlgebras p))).comp
       (Stacks.GluePicard.picardModelAddEquiv X.toRingedSpace).toAddMonoidHom)
 
 /-- **The de Rham first Chern class commutes with pullback** ([Stacks, Tag 0FMD]): for a
@@ -74,7 +74,7 @@ theorem deRhamPullbackSquare_deRhamFirstChernClassPicard (L : X.Modules)
       deRhamFirstChernClassPicard f' (Stacks.WeilCohomology.picardClassOf X'
         ((Scheme.Modules.pullback g').obj L)
         (Stacks.WeilCohomology.isInvertible_pullback_obj g' L hL)) := by
-  have h0 := Scheme.Hom.deRhamFirstChernClassAbelian_schemePullbackClassHom g' f f' g w
+  have h0 := AlgebraicGeometry.Scheme.Hom.deRhamFirstChernClassAbelian_schemePullbackClassHom g' f f' g w
     (Stacks.WeilCohomology.picardClassOf X L hL)
   have h1 : Stacks.Picard.schemePullbackClassHom g' (Stacks.WeilCohomology.picardClassOf X L hL) =
       Stacks.WeilCohomology.picardClassOf X' ((Scheme.Modules.pullback g').obj L)
@@ -84,8 +84,8 @@ theorem deRhamPullbackSquare_deRhamFirstChernClassPicard (L : X.Modules)
   simp only [deRhamFirstChernClassPicard, AddMonoidHom.comp_apply, AddCommGrpCat.hom_comp,
     Iso.hom_inv_id_apply]
   exact congrArg _ ((congrArg (fun c =>
-    AlgebraicGeometry.SheafOfModules.deRhamFirstChernClassAbelian (Scheme.Hom.deRhamAlgebras f')
-      (AlgebraicGeometry.SheafOfModules.deRhamDifferential (Scheme.Hom.deRhamAlgebras f'))
+    AlgebraicGeometry.SheafOfModules.deRhamFirstChernClassAbelian (AlgebraicGeometry.Scheme.Hom.deRhamAlgebras f')
+      (AlgebraicGeometry.SheafOfModules.deRhamDifferential (AlgebraicGeometry.Scheme.Hom.deRhamAlgebras f'))
       (Stacks.GluePicard.picardModelAddEquiv X'.toRingedSpace c)) h1).symm.trans h0).symm
 
 end Stacks.DeRhamBaseChange

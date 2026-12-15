@@ -27,11 +27,12 @@ This module is a helper and carries no `@[stacks]` attribute.
 * `AlgebraicGeometry.Space.CoherentSituation.chartTangentEquiv`: the tangent identification.
 -/
 
+namespace Stacks
 attribute [local instance 10000] AlgebraicGeometry.Space.modules_abelian
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 open Stacks.Sheaves.ToposPushforward (pushforwardCommRingFunctor pushforwardModuleFunctor)
 open Deformation.ToposThickening
 
@@ -42,12 +43,13 @@ attribute [local instance 5000] Abelian.has_kernels Abelian.has_cokernels
 universe u
 
 namespace AlgebraicGeometry.Space.CoherentSituation
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] pointTopology
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S} {D : CoherentSituation B S hS}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S} {D : CoherentSituation B S hS}
   (hY : IsTerminal D.Y)
-  {A : Type u} [CommRing A] {toS : Spec (.of A) ⟶ S} {hA : B.Contains (Spec (.of A))}
+  {A : Type u} [CommRing A] {toS : AlgebraicGeometry.Spec (.of A) ⟶ S} {hA : B.Contains (AlgebraicGeometry.Spec (.of A))}
   {x : CoherentObject D}
   (hx : (coherentCFG D).val.p.obj x = Deformation.Artin.algebraOver A B S hS toS hA)
   (M : Deformation.Artin.SiteModule A B)
@@ -86,7 +88,7 @@ theorem thickeningTestSchemeMap_comp_thickeningTestRetraction
 
 section Transport
 
-variable [IsAffine ((BigFppfOver.toScheme B S hS).obj x.T.left)]
+variable [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj x.T.left)]
   [HasExt.{u + 1} (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf
     (smallEtaleRingedTopos B S hS (D.relativeSquareSituation.space x.T)).O))]
   [HasExt.{u + 1} (Modules.{u, u} B S hS (D.space x.T).obj (D.space x.T).property)]
@@ -129,7 +131,7 @@ theorem tangentExtTransport_comp_mk₀ (z : Abelian.Ext.{u + 1} (objectToposModu
   refine (AddEquiv.apply_symm_apply _ _).trans (Eq.trans ?_ (congrArg (fun w => Abelian.Ext.comp w
     (Abelian.Ext.mk₀ (D.extCoefficientModuleMap x (D.chartRingEquiv x hx) fMN.hom)) (add_zero 1))
     (AddEquiv.apply_symm_apply _ _)).symm)
-  exact Abelian.Ext.comp_mk₀_comp_mk₀_of_comp_eq z _ _ _ _
+  exact CategoryTheory.Abelian.Ext.comp_mk₀_comp_mk₀_of_comp_eq z _ _ _ _
     ((eq_whisker (thickeningCoefficientMap_thickeningTestSchemeMap_eq hY hx
         (Deformation.Artin.squareZeroModuleThickeningHom (S := S) (hS := hS) (toS := toS)
           (hA := hA) fMN)) _).trans <|
@@ -139,7 +141,7 @@ theorem tangentExtTransport_comp_mk₀ (z : Abelian.Ext.{u + 1} (objectToposModu
 
 end Transport
 
-variable [IsAffine ((BigFppfOver.toScheme B S hS).obj x.T.left)] (hflat : IsFlat B S hS D.f.hom)
+variable [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj x.T.left)] (hflat : IsFlat B S hS D.f.hom)
 
 /-- **The difference from the trivial lift, on `X_A`**: the bijection between the classes of
 lifts of `ℱ` to `X_{A[M]}` and `Ext¹_{X_A}(ℱ, ℱ ⊗ f^*M̃)`. -/
@@ -190,3 +192,4 @@ def chartTangentEquiv :
 end AlgebraicGeometry.Space.CoherentSituation
 
 end
+end Stacks

@@ -75,7 +75,7 @@ locally quasi-finite (base change) and quasi-compact (its source is quasi-compac
 quasi-separated), so it has finitely many points over the unique point of `Z`, which are all the
 points of the fibre; and every point of `X` over the image point lifts to the fibre. The case of
 interest is `Z` the spectrum of a field. -/
-theorem finite_preimage_of_compactSpace_pullback {X Y Z : Scheme.{u}} (f : X ⟶ Y)
+theorem _root_.Stacks.AlgebraicGeometry.Scheme.Hom.finite_preimage_of_compactSpace_pullback {X Y Z : Scheme.{u}} (f : X ⟶ Y)
     [LocallyQuasiFinite f] [QuasiSeparatedSpace Z] [Subsingleton Z] (y : Z ⟶ Y)
     [CompactSpace ↑(pullback y f)] (p : Z) :
     (f ⁻¹' {y p}).Finite := by
@@ -101,46 +101,46 @@ of the object scheme over which the fibre `Spec κ(u) ×_{U, t} R` of the target
 the set of arrows with source and target `u` is finite — it lies in `t⁻¹(u)`, which is finite by
 `AlgebraicGeometry.Scheme.Hom.finite_preimage_of_compactSpace_pullback` — and the source is
 quasi-finite at every point. -/
-noncomputable def ofCompactSpaceTargetFibre {S : Scheme.{u}} (G : GroupoidScheme S)
+noncomputable def _root_.Stacks.AlgebraicGeometry.Space.StrongSplittingSituation.ofCompactSpaceTargetFibre {S : Scheme.{u}} (G : GroupoidScheme S)
     (u : G.objects.left) [AlgebraicGeometry.IsSeparated G.source.left]
     [AlgebraicGeometry.IsSeparated G.target.left]
     [LocallyOfFiniteType G.source.left] [LocallyOfFiniteType G.target.left]
     [LocallyQuasiFinite G.source.left] [LocallyQuasiFinite G.target.left]
     [CompactSpace ↑(pullback (G.objects.left.fromSpecResidueField u) G.target.left)] :
-    StrongSplittingSituation.{u} where
+    Stacks.AlgebraicGeometry.Space.StrongSplittingSituation.{u} where
   S := S
   groupoid := G
   u := u
   stabilizer_finite := by
-    refine (G.target.left.finite_preimage_of_compactSpace_pullback
-      (G.objects.left.fromSpecResidueField u) (IsLocalRing.closedPoint _)).subset ?_
+    refine ((Stacks.AlgebraicGeometry.Scheme.Hom.finite_preimage_of_compactSpace_pullback G.target.left
+      (G.objects.left.fromSpecResidueField u) (IsLocalRing.closedPoint _))).subset ?_
     rintro r ⟨-, hr⟩
     rw [Set.mem_preimage, Set.mem_singleton_iff, hr]
     exact (Scheme.fromSpecResidueField_apply _ _).symm
   source_quasiFiniteAt r _ :=
-    (forall_quasiFiniteAt_iff G.source.left).2 ⟨inferInstance, inferInstance⟩ r
+    (Stacks.AlgebraicGeometry.forall_quasiFiniteAt_iff G.source.left).2 ⟨inferInstance, inferInstance⟩ r
 
 /-- **Situation 04RL from a quasi-compact fibre of the source.** As
 `AlgebraicGeometry.Space.StrongSplittingSituation.ofCompactSpaceTargetFibre`, with the fibre
 `Spec κ(u) ×_{U, s} R` of the source quasi-compact instead. -/
-noncomputable def ofCompactSpaceSourceFibre {S : Scheme.{u}} (G : GroupoidScheme S)
+noncomputable def _root_.Stacks.AlgebraicGeometry.Space.StrongSplittingSituation.ofCompactSpaceSourceFibre {S : Scheme.{u}} (G : GroupoidScheme S)
     (u : G.objects.left) [AlgebraicGeometry.IsSeparated G.source.left]
     [AlgebraicGeometry.IsSeparated G.target.left]
     [LocallyOfFiniteType G.source.left] [LocallyOfFiniteType G.target.left]
     [LocallyQuasiFinite G.source.left]
     [CompactSpace ↑(pullback (G.objects.left.fromSpecResidueField u) G.source.left)] :
-    StrongSplittingSituation.{u} where
+    Stacks.AlgebraicGeometry.Space.StrongSplittingSituation.{u} where
   S := S
   groupoid := G
   u := u
   stabilizer_finite := by
-    refine (G.source.left.finite_preimage_of_compactSpace_pullback
-      (G.objects.left.fromSpecResidueField u) (IsLocalRing.closedPoint _)).subset ?_
+    refine ((Stacks.AlgebraicGeometry.Scheme.Hom.finite_preimage_of_compactSpace_pullback G.source.left
+      (G.objects.left.fromSpecResidueField u) (IsLocalRing.closedPoint _))).subset ?_
     rintro r ⟨hr, -⟩
     rw [Set.mem_preimage, Set.mem_singleton_iff, hr]
     exact (Scheme.fromSpecResidueField_apply _ _).symm
   source_quasiFiniteAt r _ :=
-    (forall_quasiFiniteAt_iff G.source.left).2 ⟨inferInstance, inferInstance⟩ r
+    (Stacks.AlgebraicGeometry.forall_quasiFiniteAt_iff G.source.left).2 ⟨inferInstance, inferInstance⟩ r
 
 end AlgebraicGeometry.Space.StrongSplittingSituation
 
@@ -267,28 +267,28 @@ end Stacks.Groupoids.GroupoidScheme
 namespace AlgebraicGeometry.GroupoidScheme
 
 variable {S : Scheme.{u}} {H : Stacks.Groupoids.GroupoidScheme S} {U' U'' : Over S}
-  {g : U' ⟶ H.objects} (R' : Restriction H g) {j : U'' ⟶ R'.groupoid.objects}
-  (R'' : Restriction R'.groupoid j) (R''' : Restriction H (j ≫ R'.hom.mapObjects))
+  {g : U' ⟶ H.objects} (R' : Stacks.AlgebraicGeometry.GroupoidScheme.Restriction H g) {j : U'' ⟶ R'.groupoid.objects}
+  (R'' : Stacks.AlgebraicGeometry.GroupoidScheme.Restriction R'.groupoid j) (R''' : Stacks.AlgebraicGeometry.GroupoidScheme.Restriction H (j ≫ R'.hom.mapObjects))
 
 /-- A realization of `G|_{U''}` along the composite `U'' ⟶ U' ⟶ U` is strongly split over a
 point of `U''` whenever a realization of the two-step restriction `(G|_{U'})|_{U''}` is: the
 comparison of the two restrictions is an isomorphism on arrows and the equality on objects
 (Stacks 04MW), and a strong splitting transports along it. -/
-theorem isStronglySplitAt_of_iteratedRestriction' (u'' : U''.left)
+theorem _root_.Stacks.AlgebraicGeometry.GroupoidScheme.isStronglySplitAt_of_iteratedRestriction' (u'' : U''.left)
     (h : Stacks.Groupoids.GroupoidScheme.IsStronglySplitAt R''.groupoid
       ((eqToHom R''.objects_eq.symm).left.base u'')) :
     Stacks.Groupoids.GroupoidScheme.IsStronglySplitAt R'''.groupoid
       ((eqToHom R'''.objects_eq.symm).left.base u'') := by
-  have key : (eqToHom (iteratedRestriction_objects_eq R' R'' R''')).left.base
+  have key : (eqToHom (Stacks.AlgebraicGeometry.GroupoidScheme.iteratedRestriction_objects_eq R' R'' R''')).left.base
       ((eqToHom R''.objects_eq.symm).left.base u'') =
       (eqToHom R'''.objects_eq.symm).left.base u'' := by
     simpa only [Over.comp_left, Scheme.Hom.comp_apply] using
       congrArg (fun k : U'' ⟶ R'''.groupoid.objects => k.left.base u'')
-        (eqToHom_trans R''.objects_eq.symm (iteratedRestriction_objects_eq R' R'' R'''))
+        (eqToHom_trans R''.objects_eq.symm (Stacks.AlgebraicGeometry.GroupoidScheme.iteratedRestriction_objects_eq R' R'' R'''))
   rw [← key]
   exact h.elim fun P =>
-    ⟨P.transport (iteratedRestrictionHom R' R'' R''')
-      (iteratedRestriction_objects_eq R' R'' R''') rfl⟩
+    ⟨P.transport (Stacks.AlgebraicGeometry.GroupoidScheme.iteratedRestrictionHom R' R'' R''')
+      (Stacks.AlgebraicGeometry.GroupoidScheme.iteratedRestriction_objects_eq R' R'' R''') rfl⟩
 
 end AlgebraicGeometry.GroupoidScheme
 
@@ -299,8 +299,8 @@ open Stacks.Groupoids
 /-- The source and target of a restriction of a groupoid scheme along a flat, locally finitely
 presented morphism are flat and locally of finite presentation when those of the groupoid
 are. -/
-theorem restriction_flat_locallyOfFinitePresentation {S : Scheme.{u}} (G : GroupoidScheme S)
-    {U' : Over S} (g : U' ⟶ G.objects) (R : AlgebraicGeometry.GroupoidScheme.Restriction G g)
+theorem _root_.Stacks.AlgebraicGeometry.Space.restriction_flat_locallyOfFinitePresentation {S : Scheme.{u}} (G : GroupoidScheme S)
+    {U' : Over S} (g : U' ⟶ G.objects) (R : Stacks.AlgebraicGeometry.GroupoidScheme.Restriction G g)
     [Flat g.left] [LocallyOfFinitePresentation g.left]
     [Flat G.source.left] [LocallyOfFinitePresentation G.source.left] :
     Flat R.groupoid.source.left ∧ LocallyOfFinitePresentation R.groupoid.source.left ∧
@@ -309,10 +309,10 @@ theorem restriction_flat_locallyOfFinitePresentation {S : Scheme.{u}} (G : Group
       [P.IsStableUnderComposition], P G.source.left → P g.left →
       P R.groupoid.source.left ∧ P R.groupoid.target.left := by
     intro P _ _ hs hg
-    have hc := AlgebraicGeometry.overFibreProduct_comp (pullback.snd g G.target) G.source
-      (AlgebraicGeometry.overFibreProduct_snd _ G.target hg) hs
-    exact ⟨AlgebraicGeometry.restriction_source_mem G _ R P hc,
-      AlgebraicGeometry.restriction_target_mem G _ R P hc⟩
+    have hc := Stacks.AlgebraicGeometry.overFibreProduct_comp (pullback.snd g G.target) G.source
+      (Stacks.AlgebraicGeometry.overFibreProduct_snd _ G.target hg) hs
+    exact ⟨Stacks.AlgebraicGeometry.restriction_source_mem G _ R P hc,
+      Stacks.AlgebraicGeometry.restriction_target_mem G _ R P hc⟩
   obtain ⟨h1, h2⟩ := h @Flat inferInstance inferInstance
   obtain ⟨h3, h4⟩ := h @LocallyOfFinitePresentation inferInstance inferInstance
   exact ⟨h1, h3, h2, h4⟩
@@ -333,9 +333,9 @@ holds and Stacks 04RZ applies. Stacks 04RZ delivers the splitting on the two-ste
 `(R|_{U'})|_{U''}`; it is transported to the restriction along the composite by
 `AlgebraicGeometry.GroupoidScheme.isStronglySplitAt_of_iteratedRestriction'`. The shape of `P` is
 `Stacks.Groupoids.GroupoidScheme.StrongSplitting.isAffine_isFinite_flat`. -/
-theorem exists_isAffine_strongSplitting_of_compactSpace_targetFibre {S : Scheme.{u}}
+theorem _root_.Stacks.AlgebraicGeometry.Space.exists_isAffine_strongSplitting_of_compactSpace_targetFibre {S : Scheme.{u}}
     (G : GroupoidScheme S) (u : G.objects.left)
-    (C : AlgebraicGeometry.BigFppfSite.{u}) (hS : C.Contains S)
+    (C : Stacks.AlgebraicGeometry.BigFppfSite.{u}) (hS : C.Contains S)
     (hU : C.Contains G.objects.left) (hR : C.Contains G.arrows.left)
     (hP : C.Contains (pullback G.source G.target).left)
     (hK : C.Contains (Spec (G.objects.left.residueField u)))
@@ -348,7 +348,7 @@ theorem exists_isAffine_strongSplitting_of_compactSpace_targetFibre {S : Scheme.
     ∃ (U'' : Over S) (g : U'' ⟶ G.objects) (u'' : U''.left),
       IsAffine U''.left ∧ Etale g.left ∧ g.left.base u'' = u ∧
       IsIso (g.left.residueFieldMap u'') ∧
-      ∀ R : AlgebraicGeometry.GroupoidScheme.Restriction G g,
+      ∀ R : Stacks.AlgebraicGeometry.GroupoidScheme.Restriction G g,
         (Flat R.groupoid.source.left ∧ LocallyOfFinitePresentation R.groupoid.source.left ∧
           Flat R.groupoid.target.left ∧ LocallyOfFinitePresentation R.groupoid.target.left) ∧
         ∃ P : GroupoidScheme.StrongSplitting R.groupoid
@@ -358,7 +358,7 @@ theorem exists_isAffine_strongSplitting_of_compactSpace_targetFibre {S : Scheme.
           LocallyOfFinitePresentation P.subgroupoid.source.left ∧
           AlgebraicGeometry.IsFinite P.subgroupoid.target.left ∧ Flat P.subgroupoid.target.left ∧
           LocallyOfFinitePresentation P.subgroupoid.target.left := by
-  let D := StrongSplittingSituation.ofCompactSpaceTargetFibre G u
+  let D := Stacks.AlgebraicGeometry.Space.StrongSplittingSituation.ofCompactSpaceTargetFibre G u
   have : IsAffine D.groupoid.objects.left := inferInstanceAs (IsAffine G.objects.left)
   have : Flat D.groupoid.source.left := inferInstanceAs (Flat G.source.left)
   have : LocallyOfFinitePresentation D.groupoid.source.left :=
@@ -374,14 +374,14 @@ theorem exists_isAffine_strongSplitting_of_compactSpace_targetFibre {S : Scheme.
   have : Etale (j ≫ E.restriction.hom.mapObjects).left := het
   have : Flat (j ≫ E.restriction.hom.mapObjects).left :=
     (Etale.iff_flat_and_formallyUnramified.1 het).1
-  obtain ⟨k1, k2, k3, k4⟩ := restriction_flat_locallyOfFinitePresentation D.groupoid
+  obtain ⟨k1, k2, k3, k4⟩ := Stacks.AlgebraicGeometry.Space.restriction_flat_locallyOfFinitePresentation D.groupoid
     (j ≫ E.restriction.hom.mapObjects) R
   have : IsAffine R.groupoid.objects.left := by
     rw [R.objects_eq]
     exact haff
-  obtain ⟨P⟩ := AlgebraicGeometry.GroupoidScheme.isStronglySplitAt_of_iteratedRestriction'
-    E.restriction (AlgebraicGeometry.GroupoidScheme.restrict E.restriction.groupoid j) R u''
-    (hsplit (AlgebraicGeometry.GroupoidScheme.restrict E.restriction.groupoid j))
+  obtain ⟨P⟩ := Stacks.AlgebraicGeometry.GroupoidScheme.isStronglySplitAt_of_iteratedRestriction'
+    E.restriction (Stacks.AlgebraicGeometry.GroupoidScheme.restrict E.restriction.groupoid j) R u''
+    (hsplit (Stacks.AlgebraicGeometry.GroupoidScheme.restrict E.restriction.groupoid j))
   exact ⟨⟨k1, k2, k3, k4⟩, P, P.isAffine_isFinite_flat⟩
 
 end AlgebraicGeometry.Space

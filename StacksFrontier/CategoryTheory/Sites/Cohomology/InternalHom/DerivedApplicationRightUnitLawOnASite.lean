@@ -114,9 +114,10 @@ statement becomes unconditional.
 * [Stacks Project, Tag 0FPU](https://stacks.math.columbia.edu/tag/0FPU)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.MonoidalCategory AlgebraicGeometry
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.MonoidalCategory _root_.AlgebraicGeometry
   Opposite
 open Stacks.SheafOfModules.Tensor (sheafTensor tensorComplex)
 open Stacks.Cohomology.ModuleSections
@@ -448,3 +449,4 @@ end Monoidal
 end AlgebraicGeometry.RingedSite
 
 end
+end Stacks

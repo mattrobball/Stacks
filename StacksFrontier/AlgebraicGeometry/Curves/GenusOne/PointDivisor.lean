@@ -64,9 +64,10 @@ maximal ideal.
 * [Stacks Project, Tag 0B8Y](https://stacks.math.columbia.edu/tag/0B8Y)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory TopologicalSpace Opposite IsLocalRing
+open _root_.CategoryTheory _root_.TopologicalSpace Opposite _root_.IsLocalRing
 open Stacks.ModuleStalk
 open Stacks.GradedSections (powSections)
 open Stacks.SectionProduct (globalSection)
@@ -79,6 +80,7 @@ open Stacks.AlgebraicGeometry.ProjChartFromRatios (secOf)
 universe u
 
 namespace AlgebraicGeometry.GenusOne
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] Stacks.SheafOfModules.monoidalCategoryPresheafOfModules
   Stacks.SheafOfModules.symmetricCategoryPresheafOfModules
@@ -99,7 +101,7 @@ theorem addVal_eq_of_span_eq_maximalIdeal_pow {R : Type*} [CommRing R] [IsDomain
     Ideal.span_singleton_eq_span_singleton] at h
   rw [(IsDiscreteValuationRing.addVal_eq_iff_associated r (ϖ ^ n)).mpr h, hϖ.addVal_pow]
 
-variable {X : Scheme.{u}}
+variable {X : AlgebraicGeometry.Scheme.{u}}
 
 /-- **`𝒪_X(D)` is an invertible module in the spelling of the section ring**, for an effective
 Cartier divisor `D`. -/
@@ -153,26 +155,26 @@ theorem stalkOrd_Γgerm_eq_of_map_germ_ideal_zeroScheme (M : X.Modules)
   rw [← h ⟨U, hU⟩ hxU, hideal, Ideal.map_span, Set.image_singleton]
 
 variable {x : X} (hx : IsClosed ({x} : Set X)) (n : ℕ)
-  [IsEffectiveCartierDivisor (Scheme.IdealSheafData.vanishingIdeal (⟨{x}, hx⟩ : Closeds X) ^ n)]
+  [IsEffectiveCartierDivisor (AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal (⟨{x}, hx⟩ : Closeds X) ^ n)]
 
 /-- **The canonical section of `𝒪_X(n · x)`, as a degree-one element of the section ring**
 `Γ_*(X, 𝒪_X(n · x))`: the canonical section `1_{n · x}` read as a global section of the first
 tensor power. -/
 def pointSection :
     powSections (modulesInvertibleSheaf
-      (Scheme.IdealSheafData.vanishingIdeal (⟨{x}, hx⟩ : Closeds X) ^ n)) 1 :=
+      (AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal (⟨{x}, hx⟩ : Closeds X) ^ n)) 1 :=
   secOf _ (twistOneSection
-    (modulesInvertibleSheaf (Scheme.IdealSheafData.vanishingIdeal (⟨{x}, hx⟩ : Closeds X) ^ n))
-    (canonicalSection (Scheme.IdealSheafData.vanishingIdeal (⟨{x}, hx⟩ : Closeds X) ^ n)))
+    (modulesInvertibleSheaf (AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal (⟨{x}, hx⟩ : Closeds X) ^ n))
+    (canonicalSection (AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal (⟨{x}, hx⟩ : Closeds X) ^ n)))
 
 omit [IsEffectiveCartierDivisor
-  (Scheme.IdealSheafData.vanishingIdeal (⟨{x}, hx⟩ : Closeds X) ^ n)] in
+  (AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal (⟨{x}, hx⟩ : Closeds X) ^ n)] in
 /-- The global section of `pointSection` is the canonical section, read in the first tensor
 power. -/
 theorem globalSection_pointSection :
     globalSection X _ (pointSection hx n) = twistOneSection
-      (modulesInvertibleSheaf (Scheme.IdealSheafData.vanishingIdeal (⟨{x}, hx⟩ : Closeds X) ^ n))
-      (canonicalSection (Scheme.IdealSheafData.vanishingIdeal (⟨{x}, hx⟩ : Closeds X) ^ n)) :=
+      (modulesInvertibleSheaf (AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal (⟨{x}, hx⟩ : Closeds X) ^ n))
+      (canonicalSection (AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal (⟨{x}, hx⟩ : Closeds X) ^ n)) :=
   Stacks.AlgebraicGeometry.ProjChartFromRatios.globalSection_secOf _ _
 
 /-- **The canonical section of `𝒪_X(n · x)` vanishes exactly at `x`**, for `n ≥ 1`: its
@@ -180,7 +182,7 @@ nonvanishing locus in the section ring is `X ∖ {x}`. -/
 theorem coe_nonvanishingOpen_pointSection (hn : 0 < n) :
     (Stacks.NonvanishingOpen.nonvanishingOpen X
         (natTensorPow (modulesInvertibleSheaf
-          (Scheme.IdealSheafData.vanishingIdeal (⟨{x}, hx⟩ : Closeds X) ^ n)) 1)
+          (AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal (⟨{x}, hx⟩ : Closeds X) ^ n)) 1)
         (globalSection X _ (pointSection hx n)) : Set X) = ({x} : Set X)ᶜ := by
   rw [globalSection_pointSection]
   exact (congrArg (fun U : X.Opens => (U : Set X))
@@ -192,7 +194,7 @@ theorem coe_nonvanishingOpen_pointSection (hn : 0 < n) :
 theorem mem_nonvanishingOpen_pointSection (hn : 0 < n) :
     ∀ y : X, y ≠ x → y ∈ Stacks.NonvanishingOpen.nonvanishingOpen X
       (natTensorPow (modulesInvertibleSheaf
-        (Scheme.IdealSheafData.vanishingIdeal (⟨{x}, hx⟩ : Closeds X) ^ n)) 1)
+        (AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal (⟨{x}, hx⟩ : Closeds X) ^ n)) 1)
       (globalSection X _ (pointSection hx n)) := fun y hy => by
   rw [← SetLike.mem_coe, coe_nonvanishingOpen_pointSection hx n hn]
   exact hy
@@ -201,7 +203,7 @@ theorem mem_nonvanishingOpen_pointSection (hn : 0 < n) :
 theorem notMem_nonvanishingOpen_pointSection (hn : 0 < n) :
     x ∉ Stacks.NonvanishingOpen.nonvanishingOpen X
       (natTensorPow (modulesInvertibleSheaf
-        (Scheme.IdealSheafData.vanishingIdeal (⟨{x}, hx⟩ : Closeds X) ^ n)) 1)
+        (AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal (⟨{x}, hx⟩ : Closeds X) ^ n)) 1)
       (globalSection X _ (pointSection hx n)) := by
   rw [← SetLike.mem_coe, coe_nonvanishingOpen_pointSection hx n hn]
   exact fun h => h rfl
@@ -212,9 +214,9 @@ whose germ at `x` is `𝔪_x ^ n`. -/
 theorem sectionOrd_pointSection [IsDomain (X.presheaf.stalk x)]
     [IsDiscreteValuationRing (X.presheaf.stalk x)] :
     Stacks.StalkOrder.sectionOrd x (modulesInvertibleSheaf
-      (Scheme.IdealSheafData.vanishingIdeal (⟨{x}, hx⟩ : Closeds X) ^ n)) (pointSection hx n) =
+      (AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal (⟨{x}, hx⟩ : Closeds X) ^ n)) (pointSection hx n) =
       n := by
-  set D := Scheme.IdealSheafData.vanishingIdeal (⟨{x}, hx⟩ : Closeds X) ^ n with hD
+  set D := AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal (⟨{x}, hx⟩ : Closeds X) ^ n with hD
   set L := modulesInvertibleSheaf D
   unfold Stacks.StalkOrder.sectionOrd Stacks.StalkOrder.sectionGerm
   rw [globalSection_pointSection]
@@ -225,42 +227,42 @@ theorem sectionOrd_pointSection [IsDomain (X.presheaf.stalk x)]
   rw [h1, ← LinearEquiv.coe_toLinearMap,
     Stacks.StalkOrder.stalkOrd_map_of_bijective _ (LinearEquiv.bijective _)]
   refine stalkOrd_Γgerm_eq_of_map_germ_ideal_zeroScheme L (canonicalSection D) fun U hxU => ?_
-  rw [Stacks.Divisors.zeroScheme_canonicalSection', hD, Scheme.IdealSheafData.ideal_pow,
+  rw [Stacks.Divisors.zeroScheme_canonicalSection', hD, AlgebraicGeometry.Scheme.IdealSheafData.ideal_pow,
     Pi.pow_apply, Ideal.map_pow, map_germ_ideal_vanishingIdeal_singleton hx U hxU]
 
 /-- **The residue field at a rational point is the base field.** For a scheme `X` over a field
 `k` with a section `p` of the structure morphism, every element of the local ring at the point of
 `p` agrees with a constant modulo the maximal ideal. -/
-theorem exists_sub_Γgerm_mem_maximalIdeal {k : Type u} [Field k] (f : X ⟶ Spec (.of k))
-    (p : Spec (.of k) ⟶ X) (hp : p ≫ f = 𝟙 _) (v : X.presheaf.stalk (point p)) :
+theorem exists_sub_Γgerm_mem_maximalIdeal {k : Type u} [Field k] (f : X ⟶ AlgebraicGeometry.Spec (.of k))
+    (p : AlgebraicGeometry.Spec (.of k) ⟶ X) (hp : p ≫ f = 𝟙 _) (v : X.presheaf.stalk (point p)) :
     ∃ c : k, v - (X.presheaf.Γgerm (point p)).hom (globalSectionsHom f c) ∈
       maximalIdeal (X.presheaf.stalk (point p)) := by
   set φ := p.stalkMap (closedPoint k)
-  set c : k := (stalkClosedPointIso (.of k)).hom.hom (φ.hom v)
+  set c : k := (AlgebraicGeometry.stalkClosedPointIso (.of k)).hom.hom (φ.hom v)
   refine ⟨c, ?_⟩
   -- the stalk map of `p` sends the germ of a constant to the germ of the constant
-  have hgerm : ∀ a : Γ(Spec (.of k), ⊤),
+  have hgerm : ∀ a : Γ(AlgebraicGeometry.Spec (.of k), ⊤),
       φ.hom ((X.presheaf.Γgerm (point p)).hom (f.appTop a)) =
-        ((Spec (.of k)).presheaf.Γgerm (closedPoint k)).hom a := by
+        ((AlgebraicGeometry.Spec (.of k)).presheaf.Γgerm (closedPoint k)).hom a := by
     intro a
     have h3 : p.appTop (f.appTop a) = a := by
       have h4 : (p ≫ f).appTop a = a := by rw [hp]; rfl
       exact h4
-    exact (Scheme.Hom.germ_stalkMap_apply p ⊤ (closedPoint k) trivial (f.appTop a)).trans
-      (congrArg ((Spec (.of k)).presheaf.Γgerm (closedPoint k)).hom h3)
+    exact (AlgebraicGeometry.Scheme.Hom.germ_stalkMap_apply p ⊤ (closedPoint k) trivial (f.appTop a)).trans
+      (congrArg ((AlgebraicGeometry.Spec (.of k)).presheaf.Γgerm (closedPoint k)).hom h3)
   -- every element of the stalk of `Spec k` is a constant
-  have hc : ((Spec (.of k)).presheaf.Γgerm (closedPoint k)).hom
-      ((Scheme.ΓSpecIso (.of k)).inv.hom c) = φ.hom v := by
-    have e1 := congrArg (fun g => g.hom ((Scheme.ΓSpecIso (.of k)).inv.hom c))
-      (ΓSpecIso_hom_stalkClosedPointIso_inv (.of k))
+  have hc : ((AlgebraicGeometry.Spec (.of k)).presheaf.Γgerm (closedPoint k)).hom
+      ((AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).inv.hom c) = φ.hom v := by
+    have e1 := congrArg (fun g => g.hom ((AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).inv.hom c))
+      (AlgebraicGeometry.ΓSpecIso_hom_stalkClosedPointIso_inv (.of k))
     simp only [CommRingCat.hom_comp, RingHom.comp_apply] at e1
-    refine Eq.trans (b := (stalkClosedPointIso (.of k)).inv.hom
-      ((Scheme.ΓSpecIso (.of k)).hom.hom ((Scheme.ΓSpecIso (.of k)).inv.hom c))) e1.symm ?_
+    refine Eq.trans (b := (AlgebraicGeometry.stalkClosedPointIso (.of k)).inv.hom
+      ((AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).hom.hom ((AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).inv.hom c))) e1.symm ?_
     simp [c]
   have hzero : φ.hom (v - (X.presheaf.Γgerm (point p)).hom (globalSectionsHom f c)) = 0 := by
     rw [map_sub, sub_eq_zero]
     exact ((hgerm _).trans hc).symm
-  have := (Spec (.of k)).isLocalRing (closedPoint k)
+  have := (AlgebraicGeometry.Spec (.of k)).isLocalRing (closedPoint k)
   by_contra hmem
   have hu : IsUnit (v - (X.presheaf.Γgerm (point p)).hom (globalSectionsHom f c)) := by
     simpa only [mem_maximalIdeal, mem_nonunits_iff, not_not] using hmem
@@ -269,3 +271,4 @@ theorem exists_sub_Γgerm_mem_maximalIdeal {k : Type u} [Field k] (f : X ⟶ Spe
 end AlgebraicGeometry.GenusOne
 
 end
+end Stacks

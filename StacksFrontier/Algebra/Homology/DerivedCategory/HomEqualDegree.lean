@@ -36,6 +36,7 @@ target into `n` both vanish, so `HomologicalComplex.iCycles` of the source and
 says precisely that `HomologicalComplex.cyclesMap g n` is zero.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
 open CategoryTheory Category Limits
@@ -43,6 +44,7 @@ open CategoryTheory Category Limits
 universe w v u
 
 namespace DerivedCategory
+open scoped _root_.DerivedCategory
 
 variable {C : Type u} [Category.{v} C] [Abelian C] [HasDerivedCategory.{w} C]
 
@@ -79,24 +81,24 @@ covers the case of a strict gap `n₀ < n₁`; this is the equal-degree case, wh
 `Hⁿ` is exactly what is needed. -/
 theorem eq_zero_of_isLE_of_isGE_of_homologyFunctor_map_eq_zero
     {X Y : DerivedCategory C} (n : ℤ) [X.IsLE n] [Y.IsGE n] (f : X ⟶ Y)
-    (hf : (homologyFunctor C n).map f = 0) : f = 0 := by
+    (hf : (_root_.DerivedCategory.homologyFunctor C n).map f = 0) : f = 0 := by
   obtain ⟨K, hK, ⟨eX⟩⟩ := X.exists_iso_Q_obj_of_isLE n
   obtain ⟨L, hL, ⟨eY⟩⟩ := Y.exists_iso_Q_obj_of_isGE n
   have := hK
   have := hL
   have key : eX.inv ≫ f ≫ eY.hom = 0 := by
-    obtain ⟨K', hK', s, hs, g, hfac⟩ := right_fac_of_isStrictlyLE (eX.inv ≫ f ≫ eY.hom) n
+    obtain ⟨K', hK', s, hs, g, hfac⟩ := _root_.DerivedCategory.right_fac_of_isStrictlyLE (eX.inv ≫ f ≫ eY.hom) n
     have := hK'
     have := hs
-    have hQg : Q.map g = Q.map s ≫ eX.inv ≫ f ≫ eY.hom := by
+    have hQg : _root_.DerivedCategory.Q.map g = _root_.DerivedCategory.Q.map s ≫ eX.inv ≫ f ≫ eY.hom := by
       rw [hfac, IsIso.hom_inv_id_assoc]
-    have h1 : (homologyFunctor C n).map (Q.map g) = 0 := by
+    have h1 : (_root_.DerivedCategory.homologyFunctor C n).map (_root_.DerivedCategory.Q.map g) = 0 := by
       rw [hQg, Functor.map_comp, Functor.map_comp, Functor.map_comp, hf]
       simp
-    have h2 := homologyFunctorFactors_hom_naturality g n
+    have h2 := _root_.DerivedCategory.homologyFunctorFactors_hom_naturality g n
     rw [h1, zero_comp] at h2
     have hg : HomologicalComplex.homologyMap g n = 0 :=
-      (cancel_epi ((homologyFunctorFactors C n).hom.app K')).1
+      (cancel_epi ((_root_.DerivedCategory.homologyFunctorFactors C n).hom.app K')).1
         (h2.symm.trans comp_zero.symm)
     rw [hfac, eq_zero_of_isStrictlyLE_of_isStrictlyGE_of_homologyMap_eq_zero n g hg,
       Functor.map_zero, comp_zero]
@@ -108,7 +110,7 @@ theorem eq_zero_of_isLE_of_isGE_of_homologyFunctor_map_eq_zero
 `Hⁿ` are equal. -/
 theorem eq_of_isLE_of_isGE_of_homologyFunctor_map_eq
     {X Y : DerivedCategory C} (n : ℤ) [X.IsLE n] [Y.IsGE n] (f g : X ⟶ Y)
-    (h : (homologyFunctor C n).map f = (homologyFunctor C n).map g) : f = g := by
+    (h : (_root_.DerivedCategory.homologyFunctor C n).map f = (_root_.DerivedCategory.homologyFunctor C n).map g) : f = g := by
   rw [← sub_eq_zero]
   refine eq_zero_of_isLE_of_isGE_of_homologyFunctor_map_eq_zero n _ ?_
   rw [Functor.map_sub, h, sub_self]
@@ -116,9 +118,10 @@ theorem eq_of_isLE_of_isGE_of_homologyFunctor_map_eq
 /-- **`Hⁿ` is injective on morphisms from `D^{≤ n}` to `D^{≥ n}`.** -/
 theorem injective_homologyFunctor_map_of_isLE_of_isGE
     (X Y : DerivedCategory C) (n : ℤ) [X.IsLE n] [Y.IsGE n] :
-    Function.Injective fun f : X ⟶ Y => (homologyFunctor C n).map f :=
+    Function.Injective fun f : X ⟶ Y => (_root_.DerivedCategory.homologyFunctor C n).map f :=
   fun _ _ h => eq_of_isLE_of_isGE_of_homologyFunctor_map_eq n _ _ h
 
 end DerivedCategory
 
 end
+end Stacks

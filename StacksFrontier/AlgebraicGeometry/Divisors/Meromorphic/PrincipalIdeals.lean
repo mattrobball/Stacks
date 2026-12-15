@@ -33,7 +33,9 @@ is principal.
 
 @[expose] public section
 
+namespace Stacks
 namespace Ideal
+open scoped _root_.Ideal
 
 private theorem associatedPrime_map_quotient {R : Type*} [CommRing R] {I p : Ideal R}
     (hp : p ∈ associatedPrimes R (R ⧸ I)) :
@@ -184,3 +186,4 @@ theorem isPrincipal_of_noEmbeddedAssociatedPrimes_of_minimalPrimes_height_eq_one
   exact @finset_inf_principal R _ (UniqueFactorizationMonoid.toGCDMonoid R) _ t id hpri
 
 end Ideal
+end Stacks

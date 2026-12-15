@@ -72,9 +72,10 @@ adjunctions built from them record the `based` spelling of their source and targ
 * [Stacks Project, Tag 06TM](https://stacks.math.columbia.edu/tag/06TM)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Functor
+open _root_.CategoryTheory _root_.CategoryTheory.Functor
 
 universe v₀ v₁ v₂ v₃ v₄ u₀ u₁ u₂ u₃ u₄
 
@@ -270,9 +271,9 @@ theorem pushforwardIso_hcomp {𝒵 : CatFiberedInGroupoids.{v₀, v₁, u₀, u�
       ((homFunctorOp g) ⋙
         (homFunctorOp k)).HasRightKanExtension F] :
     pushforwardIso A (Bicategory.whiskerRight t h ≫ Bicategory.whiskerLeft g s) ≪≫
-        ranCompIso (homFunctorOp g)
+        Functor.ranCompIso (homFunctorOp g)
           (homFunctorOp k) A =
-      ranCompIso (homFunctorOp f)
+      Functor.ranCompIso (homFunctorOp f)
           (homFunctorOp h) A ≪≫
         Functor.isoWhiskerRight (pushforwardIso A t)
           ((homFunctorOp h).ran (H := A)) ≪≫
@@ -335,3 +336,4 @@ end RightKanExtension
 end CategoryTheory.CatFiberedInGroupoids
 
 end
+end Stacks

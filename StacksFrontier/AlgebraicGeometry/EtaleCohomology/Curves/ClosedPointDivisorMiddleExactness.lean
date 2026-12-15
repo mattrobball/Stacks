@@ -56,7 +56,7 @@ attribute [local instance]
 
 /-- A point of codimension one on a curve is a closed point. -/
 theorem isClosed_singleton_of_coheight_eq_one {k : Type u} [Field k] {X : Scheme.{u}}
-    (g : X ⟶ Spec (.of k)) [IsCurve k g] {x : X} (hx : coheight x = 1) :
+    (g : X ⟶ Spec (.of k)) [AlgebraicGeometry.IsCurve k g] {x : X} (hx : coheight x = 1) :
     IsClosed ({x} : Set X) := by
   rw [← closure_subset_iff_isClosed]
   intro z hz
@@ -70,8 +70,8 @@ theorem isClosed_singleton_of_coheight_eq_one {k : Type u} [Field k] {X : Scheme
     have h := Order.coheight_add_one_le hlt
     rwa [hx, one_add_one_eq_two] at h
   have hle : (coheight z : WithBot ℕ∞) ≤ 1 :=
-    (coheight_le_topologicalKrullDim z).trans_eq
-      (IsCurve.topologicalKrullDim_eq_one (k := k) (f := g))
+    (AlgebraicGeometry.coheight_le_topologicalKrullDim z).trans_eq
+      (AlgebraicGeometry.IsCurve.topologicalKrullDim_eq_one (k := k) (f := g))
   have hle' : coheight z ≤ (1 : ℕ∞) := by exact_mod_cast hle
   exact absurd (le_trans h2 hle') (by decide)
 
@@ -80,7 +80,7 @@ theorem isClosed_singleton_of_coheight_eq_one {k : Type u} [Field k] {X : Scheme
 /-- Every point of `Z` over `x` is the image of a point of the fibre `Z ×_X Spec κ(x)`. -/
 theorem exists_pullback_fst_fromSpecResidueField_eq {X Z : Scheme.{u}} (q : Z ⟶ X) {x : X}
     {z : Z} (hz : q.base z = x) :
-    ∃ p : ↥(pullback q (X.fromSpecResidueField x)),
+    ∃ p : ↥(Limits.pullback q (X.fromSpecResidueField x)),
       (pullback.fst q (X.fromSpecResidueField x)).base p = z := by
   change z ∈ Set.range _
   rw [Scheme.Pullback.range_fst, Scheme.range_fromSpecResidueField]
@@ -135,8 +135,8 @@ end closedPointDivisorSheaf
 /-- The `x`-component of the second map of Stacks 03RI vanishes only if every order of vanishing
 on the fibre over `x` does. -/
 theorem forall_etaleGenericFibreOrdOfPoint_eq_zero_of_eq_zero {X : Scheme.{u}}
-    [AlgebraicGeometry.IsIntegral X] [IsNormal X] (U : X.Etale) [IsLocallyNoetherian U.left]
-    (x : X) (a : Additive ((Γ(pullback U.hom (genericPointInclusion X), ⊤))ˣ))
+    [AlgebraicGeometry.IsIntegral X] [AlgebraicGeometry.IsNormal X] (U : X.Etale) [IsLocallyNoetherian U.left]
+    (x : X) (a : Additive ((Γ(Limits.pullback U.hom (genericPointInclusion X), ⊤))ˣ))
     (h : integerSkyscraperDivisorOfPoint.{u, v} U x a = 0)
     (p : ((smallEtaleBaseChange (X.fromSpecResidueField x)).obj U).left) :
     etaleGenericFibreOrdOfPoint U
@@ -157,13 +157,13 @@ theorem forall_etaleGenericFibreOrdOfPoint_eq_zero_of_eq_zero {X : Scheme.{u}}
 /-- **A section of `j_* 𝐆_{m,η}` over an integral étale `X`-scheme whose order of vanishing is
 zero at every codimension-one point is the restriction of an invertible global function.** -/
 theorem exists_units_appTop_eq_of_forall_genericFibreOrd_eq_zero {X U : Scheme.{u}}
-    [AlgebraicGeometry.IsIntegral X] [IsNormal X] [AlgebraicGeometry.IsIntegral U]
+    [AlgebraicGeometry.IsIntegral X] [AlgebraicGeometry.IsNormal X] [AlgebraicGeometry.IsIntegral U]
     [IsLocallyNoetherian U] (q : U ⟶ X) [Etale q]
-    (a : (Γ(pullback q (genericPointInclusion X), ⊤))ˣ)
+    (a : (Γ(Limits.pullback q (genericPointInclusion X), ⊤))ˣ)
     (h : ∀ y : U, coheight y = 1 → genericFibreOrd q y (Additive.ofMul a) = 0) :
     ∃ s : (Γ(U, ⊤))ˣ,
       Units.map (pullback.fst q (genericPointInclusion X)).appTop.hom.toMonoidHom s = a := by
-  have : IsNormal U := isNormal_of_etale q
+  have : AlgebraicGeometry.IsNormal U := AlgebraicGeometry.isNormal_of_etale q
   have hiso := isIso_genericFibreToFunctionField q
   have hord : ∀ y : U, coheight y = 1 →
       Scheme.ord ((Units.map (genericFibreToFunctionField q).hom.toMonoidHom a :
@@ -181,14 +181,14 @@ theorem exists_units_appTop_eq_of_forall_genericFibreOrd_eq_zero {X U : Scheme.{
 /-- **On an étale scheme over a curve, a section of `j_* 𝐆_{m,η}` killed by the second map of
 Stacks 03RI has order of vanishing zero at every codimension-one point.** -/
 private theorem etaleGenericFibreOrdOfPoint_eq_zero_of_closedPointDivisorSheafSection_eq_zero
-    {k : Type u} [Field k] {X : Scheme.{u}} (g : X ⟶ Spec (.of k)) [IsCurve k g] [IsNormal X]
+    {k : Type u} [Field k] {X : Scheme.{u}} (g : X ⟶ Spec (.of k)) [AlgebraicGeometry.IsCurve k g] [AlgebraicGeometry.IsNormal X]
     (V : X.Etale) [IsLocallyNoetherian V.left] [NoetherianSpace V.left]
-    (b : (Γ(pullback V.hom (genericPointInclusion X), ⊤))ˣ)
+    (b : (Γ(Limits.pullback V.hom (genericPointInclusion X), ⊤))ˣ)
     (h : closedPointDivisorSheafSection.{u, v} V (Additive.ofMul b) = 0) (y : V.left)
     (hy : coheight y = 1) : etaleGenericFibreOrdOfPoint V y (Additive.ofMul b) = 0 := by
   have : Etale V.hom := V.prop
   have hcl : IsClosed ({V.hom.base y} : Set X) :=
-    isClosed_singleton_of_coheight_eq_one g ((coheight_eq_of_etale V.hom y).trans hy)
+    isClosed_singleton_of_coheight_eq_one g ((AlgebraicGeometry.coheight_eq_of_etale V.hom y).trans hy)
   obtain ⟨p, hp⟩ := exists_pullback_fst_fromSpecResidueField_eq (X := X) V.hom (z := y) rfl
   have hcomp : closedPointDivisorSections.{u, v} V (Additive.ofMul b) ⟨V.hom.base y, hcl⟩ = 0 :=
     closedPointDivisorSheaf.eq_zero_of_sheafSectionOfDirectSum_eq_zero.{u, v} X V _
@@ -204,14 +204,14 @@ private theorem etaleGenericFibreOrdOfPoint_eq_zero_of_closedPointDivisorSheafSe
 /-- **A section of `j_* 𝐆_{m,η}` over an étale scheme over a smooth curve that is killed by the
 second map of Stacks 03RI is étale locally the restriction of an invertible global function.** -/
 theorem imageSieve_multiplicativeDirectImageComparison_mem_of_isCurve {k : Type u} [Field k]
-    {X : Scheme.{u}} (g : X ⟶ Spec (.of k)) [IsCurve k g] [Smooth g] (U : X.Etale)
+    {X : Scheme.{u}} (g : X ⟶ Spec (.of k)) [AlgebraicGeometry.IsCurve k g] [Smooth g] (U : X.Etale)
     (a : ToType (((genericPointDirectImage.{u, v} X).obj
       (Stacks.Kummer.multiplicativeSheaf.{u, v} (Spec X.functionField))).obj.obj (op U)))
     (hd : (divisorSequenceSecondMapOfCurve.{u, v} g).hom.app (op U) a = 0) :
     Presheaf.imageSieve
         (multiplicativeDirectImageComparison.{u, v} (genericPointInclusion X)).hom a ∈
       X.smallEtaleTopology U := by
-  have : IsNormal X := isNormal_of_isCurve_of_smooth g
+  have : AlgebraicGeometry.IsNormal X := isNormal_of_isCurve_of_smooth g
   have : IsLocallyNoetherian X := isLocallyNoetherian_of_isCurve g
   have : Etale U.hom := U.prop
   have key : ∀ w : U.left, ∃ (W : X.AffineEtale)
@@ -278,7 +278,7 @@ the divisor map `j_* 𝐆_{m,η} ⟶ ⨁_{x ∈ X_0} (i_x)_* 𝐙` is the image 
 @[stacks 03RI "the exactness in the middle of the sequence for a smooth curve over a field: a
 section of j_* G_m killed by the divisor map is étale locally an invertible global function"]
 theorem exact_divisorSequenceOfCurve {k : Type u} [Field k] {X : Scheme.{u}}
-    (g : X ⟶ Spec (.of k)) [IsCurve k g] [Smooth g] :
+    (g : X ⟶ Spec (.of k)) [AlgebraicGeometry.IsCurve k g] [Smooth g] :
     (ShortComplex.mk
       (multiplicativeDirectImageComparison.{u, u + 1} (genericPointInclusion X))
       (divisorSequenceSecondMapOfCurve.{u, u + 1} g)
@@ -297,7 +297,7 @@ is a short exact sequence of étale sheaves on `X`. -/
 @[stacks 03RI "the fundamental exact sequence for a smooth curve over a field, as a short exact
 sequence of étale sheaves"]
 theorem shortExact_divisorSequenceOfCurve {k : Type u} [Field k] {X : Scheme.{u}}
-    (g : X ⟶ Spec (.of k)) [IsCurve k g] [Smooth g] :
+    (g : X ⟶ Spec (.of k)) [AlgebraicGeometry.IsCurve k g] [Smooth g] :
     (ShortComplex.mk
       (multiplicativeDirectImageComparison.{u, u + 1} (genericPointInclusion X))
       (divisorSequenceSecondMapOfCurve.{u, u + 1} g)

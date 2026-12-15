@@ -67,22 +67,24 @@ start of an induction — so tagging it would weaken the statement.
 * [Stacks Project, Tag 03MD](https://stacks.math.columbia.edu/tag/03MD)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- Open immersions of schemes, tested after every represented base change, contain the
 identities and are stable under composition. -/
 theorem isMultiplicative_presheaf_isOpenImmersion :
     MorphismProperty.IsMultiplicative
       ((MorphismProperty.inverseImage
-        (@_root_.AlgebraicGeometry.IsOpenImmersion.{u} : MorphismProperty Scheme.{u})
+        (@_root_.AlgebraicGeometry.IsOpenImmersion.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
         (BigFppfOver.toScheme B S hS)).presheaf) := by
   exact MorphismProperty.relative_isMultiplicative _
 
@@ -129,7 +131,7 @@ theorem isIso_lift_range_pointsMap_of_isOpenImmersion
   have hVg : IsOpenImmersion B S hS (V.ι ≫ g) :=
     MorphismProperty.comp_mem _ V.ι g hV.2 hg
   have hjoi : IsOpenImmersion B S hS j :=
-    MorphismProperty.presheaf_of_comp_mono _ (f := j) (m := U.ι) (hj ▸ hVg)
+    CategoryTheory.MorphismProperty.presheaf_of_comp_mono _ (f := j) (m := U.ι) (hj ▸ hVg)
   have hιinj : Function.Injective (pointsMap B S hS U.toFunctor U.ι) :=
     pointsMap_injective_of_mono B S hS U.ι
   have hsurj : IsSurjective B S hS j := by
@@ -174,7 +176,7 @@ applied to the open immersion `T' ×_T X ⟶ X`, the subspace `V'` being represe
 quasi-affine over the affine `T'`
 (`AlgebraicGeometry.Space.isRepresentable_of_isQuasiAffineHom_openSubspace`). -/
 theorem isOpenSubspace_isQuasiCompactSpace_isRepresentable_image_of_isOpenImmersion
-    {T' T : BigFppfOver B S hS} (hT' : IsAffine ((BigFppfOver.toScheme B S hS).obj T'))
+    {T' T : BigFppfOver B S hS} (hT' : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj T'))
     {t : T' ⟶ T}
     (ht : _root_.AlgebraicGeometry.IsOpenImmersion ((BigFppfOver.toScheme B S hS).map t))
     (hX : IsAlgebraicSpace B S hS X) (f : X ⟶ yoneda.obj T)
@@ -203,3 +205,4 @@ theorem isOpenSubspace_isQuasiCompactSpace_isRepresentable_image_of_isOpenImmers
 end AlgebraicGeometry.Space
 
 end
+end Stacks

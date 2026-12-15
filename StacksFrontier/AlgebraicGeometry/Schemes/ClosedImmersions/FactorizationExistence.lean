@@ -29,7 +29,7 @@ morphism `f : Y ⟶ X` whose canonical map `f^* J ⟶ 𝒪_Y` vanishes factors t
 @[expose] public section
 
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits Opposite TopologicalSpace
-open RingedSpaceModuleAdjunction
+open _root_.Stacks.RingedSpaceModuleAdjunction
 
 universe u
 

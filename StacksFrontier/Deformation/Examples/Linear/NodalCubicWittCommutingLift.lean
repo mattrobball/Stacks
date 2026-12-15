@@ -163,6 +163,7 @@ proposed route to a refutation, together with the vocabulary that route needs.
 * [Stacks Project, Tag 0DZ2](https://stacks.math.columbia.edu/tag/0DZ2)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
 namespace Deformation.Examples.ArtinSchreier
@@ -351,3 +352,4 @@ theorem not_exists_mul_self_add_eq_inl_ncY :
 end Deformation.Examples.ArtinSchreier
 
 end
+end Stacks

@@ -135,13 +135,13 @@ theorem isFiniteTildeOn_of_finite_specModule (F : X.Modules) (U : X.Opens)
 
 /-- **(1) ⇒ (2).** A coherent module is quasi-coherent and of finite type. Both halves hold on
 any ringed space, by [Stacks, Tag 01BW]. -/
-theorem isQuasicoherent_isFiniteType_of_isCoherent (F : X.Modules) [F.IsCoherent] :
+theorem isQuasicoherent_isFiniteType_of_isCoherent (F : X.Modules) [(Root.SheafOfModules.IsCoherent F)] :
     F.IsQuasicoherent ∧ F.IsFiniteType :=
-  ⟨isQuasicoherent_of_isCoherent F, SheafOfModules.IsCoherent.isFiniteType⟩
+  ⟨isQuasicoherent_of_isCoherent F, Root.SheafOfModules.IsCoherent.isFiniteType⟩
 
 /-- **(1) ⇒ (3).** A coherent module is of finite presentation; this is [Stacks, Tag 01BW] (1)
 on any ringed space. -/
-theorem isFinitePresentation_of_isCoherent' (F : X.Modules) [F.IsCoherent] :
+theorem isFinitePresentation_of_isCoherent' (F : X.Modules) [(Root.SheafOfModules.IsCoherent F)] :
     F.IsFinitePresentation :=
   isFinitePresentation_of_isCoherent F
 

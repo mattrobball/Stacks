@@ -661,7 +661,7 @@ See the module docstring.",
   sga "4 VIII 4.1" "(i)–(iv)",
   ega "IV 18.5.13" "a'') existence half",
   ega "IV 18.5.9" "(ii)", ega "IV 18.5.11" "a), a'), b)"]
-public theorem HenselianLocalRing.TFAE_factorization_etale_quasiFinite
+public theorem _root_.Stacks.HenselianLocalRing.TFAE_factorization_etale_quasiFinite
     (R : Type u) [CommRing R] [IsLocalRing R] :
     List.TFAE
       [HenselianLocalRing R,

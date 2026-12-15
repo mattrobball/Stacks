@@ -43,11 +43,13 @@ Nothing here carries a `stacks` attribute.
 * [Stacks Project, Tag 0D5A](https://stacks.math.columbia.edu/tag/0D5A)
 -/
 
+namespace Stacks
 public section
 
 universe u w
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 variable (B : BigFppfSite.{u}) (hZ : B.Contains integerBase)
   (h : Stack.IsAlgebraicStack.{u, w} B integerBase hZ (curvesFiberedCategory B hZ).val)
@@ -94,3 +96,4 @@ theorem isSmoothOverIntegers_stable_and_stableOfGenus_of_h2_h3
 end AlgebraicGeometry
 
 end
+end Stacks

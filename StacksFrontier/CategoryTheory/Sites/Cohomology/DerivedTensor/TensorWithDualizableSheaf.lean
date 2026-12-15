@@ -53,7 +53,7 @@ variable {C : Type u} [SmallCategory.{u} C] {J : GrothendieckTopology C}
   (R : Sheaf J CommRingCat.{u})
 variable [HasSheafify J AddCommGrpCat.{u}] [J.WEqualsLocallyBijective AddCommGrpCat.{u}]
 
-variable {R} (E : Mod R) [HasRightDual E]
+variable {R} (E : SheafOfModules.DerivedMonoidal.Mod R) [HasRightDual E]
 
 open BraidedCategory (tensorLeftIsoTensorRight)
 
@@ -92,13 +92,13 @@ theorem isFlat_of_hasRightDual :
 
 universe d
 
-variable [HasDerivedCategory.{d} (Mod R)]
+variable [HasDerivedCategory.{d} (SheafOfModules.DerivedMonoidal.Mod R)]
 
 /-- `ℰ` placed in degree zero, as a cochain complex. -/
-abbrev singleComplex (M : Mod R) : CochainComplex (Mod R) ℤ :=
-  (CochainComplex.singleFunctor (Mod R) 0).obj M
+abbrev singleComplex (M : SheafOfModules.DerivedMonoidal.Mod R) : CochainComplex (SheafOfModules.DerivedMonoidal.Mod R) ℤ :=
+  (CochainComplex.singleFunctor (SheafOfModules.DerivedMonoidal.Mod R) 0).obj M
 
-omit [HasDerivedCategory.{d} (Mod R)] in
+omit [HasDerivedCategory.{d} (SheafOfModules.DerivedMonoidal.Mod R)] in
 /-- `ℰ[0]` is K-flat, `ℰ` being flat. -/
 theorem kFlat_singleComplex_of_hasRightDual :
     Stacks.SheafOfModules.KFlat R (singleComplex E) :=
@@ -154,12 +154,12 @@ def tensorRightSingleIso :
     (derivedTensorProductFunctor R).flip.obj (DerivedCategory.Q.obj (singleComplex E)) ≅
       (tensorRight E).mapDerivedCategory :=
   Localization.liftNatIso DerivedCategory.Q
-    (HomologicalComplex.quasiIso (Mod R) (ComplexShape.up ℤ)) _ _ _ _
+    (HomologicalComplex.quasiIso (SheafOfModules.DerivedMonoidal.Mod R) (ComplexShape.up ℤ)) _ _ _ _
     (tensorRightSingleIsoQ E)
 
 /-- On the image `Q(K)` of a cochain complex `K`, the component of `tensorRightSingleIso E` is the
 component at `K` of `tensorRightSingleIsoQ E`. -/
-theorem tensorRightSingleIso_hom_app_Q (K : CochainComplex (Mod R) ℤ) :
+theorem tensorRightSingleIso_hom_app_Q (K : CochainComplex (SheafOfModules.DerivedMonoidal.Mod R) ℤ) :
     (tensorRightSingleIso E).hom.app (DerivedCategory.Q.obj K) =
       (tensorRightSingleIsoQ E).hom.app K := by
   simp [tensorRightSingleIso, Localization.liftNatIso, Localization.liftNatTrans_app]
@@ -170,7 +170,7 @@ theorem tensorRightSingleIso_hom_app_Q (K : CochainComplex (Mod R) ℤ) :
 modules placed in degree zero to their tensor product placed in degree zero: the canonical map of
 [Stacks, Tag 06YU] to the total tensor complex, followed by the identification
 `Tot(ℱ[0] ⊗ 𝒢[0]) = (ℱ ⊗ 𝒢)[0]`. It is an isomorphism when `𝒢` is flat. -/
-def derivedTensorSingleToTensor (F G : Mod R) :
+def derivedTensorSingleToTensor (F G : SheafOfModules.DerivedMonoidal.Mod R) :
     ((derivedTensorProductFunctor R).obj (DerivedCategory.Q.obj (singleComplex F))).obj
         (DerivedCategory.Q.obj (singleComplex G)) ⟶
       DerivedCategory.Q.obj (singleComplex (F ⊗ G)) :=
@@ -179,15 +179,15 @@ def derivedTensorSingleToTensor (F G : Mod R) :
       (Stacks.SheafOfModules.Tensor.sheafTensor R) (singleComplex F) G).hom ≫
       ((tensorRight G).mapCochainComplexSingleFunctor 0).hom.app F)
 
-omit [HasDerivedCategory.{d} (Mod R)] in
+omit [HasDerivedCategory.{d} (SheafOfModules.DerivedMonoidal.Mod R)] in
 /-- The counit of the adjunction induced on complexes, at a single complex. -/
-theorem mapHomologicalComplex_counit_app_single (M : Mod R) :
+theorem mapHomologicalComplex_counit_app_single (M : SheafOfModules.DerivedMonoidal.Mod R) :
     ((tensorRight E).mapHomologicalComplex (ComplexShape.up ℤ)).map
         (((tensorRight Eᘁ).mapCochainComplexSingleFunctor 0).inv.app M) ≫
-      (((tensorRightAdjunction E Eᘁ).mapHomologicalComplex (ComplexShape.up ℤ)).counit.app
+      (((CategoryTheory.Adjunction.mapHomologicalComplex (tensorRightAdjunction E Eᘁ) (ComplexShape.up ℤ))).counit.app
         (singleComplex M)) =
       ((tensorRight E).mapCochainComplexSingleFunctor 0).hom.app (M ⊗ Eᘁ) ≫
-        (CochainComplex.singleFunctor (Mod R) 0).map
+        (CochainComplex.singleFunctor (SheafOfModules.DerivedMonoidal.Mod R) 0).map
           ((tensorRightAdjunction E Eᘁ).counit.app M) := by
   refine HomologicalComplex.hom_ext _ _ fun i => ?_
   by_cases h : i = 0
@@ -195,7 +195,7 @@ theorem mapHomologicalComplex_counit_app_single (M : Mod R) :
     simp only [CochainComplex.singleFunctor, Functor.comp_obj,
       Functor.flip_obj_obj, curriedTensor_obj_obj,
       Functor.mapHomologicalComplex_obj_X, singleComplex, Functor.id_obj,
-      Functor.mapCochainComplexSingleFunctor, Adjunction.mapHomologicalComplex,
+      Functor.mapCochainComplexSingleFunctor, CategoryTheory.Adjunction.mapHomologicalComplex,
       NatTrans.mapHomologicalComplex, Adjunction.mkOfUnitCounit_counit, HomologicalComplex.comp_f,
       Functor.mapHomologicalComplex_map_f,
       HomologicalComplex.singleMapHomologicalComplex_inv_app_self, Functor.flip_obj_map,
@@ -210,14 +210,14 @@ theorem mapHomologicalComplex_counit_app_single (M : Mod R) :
 
 /-- The counit of the adjunction induced on derived categories, on the image of a complex: the
 degreewise counit, read through the comparisons of the two functors with their definitions. -/
-theorem mapDerivedCategory_counit_app_Q (K : CochainComplex (Mod R) ℤ) :
-    (tensorRightAdjunction E Eᘁ).mapDerivedCategory.counit.app (DerivedCategory.Q.obj K) =
+theorem mapDerivedCategory_counit_app_Q (K : CochainComplex (SheafOfModules.DerivedMonoidal.Mod R) ℤ) :
+    (CategoryTheory.Adjunction.mapDerivedCategory (tensorRightAdjunction E Eᘁ)).counit.app (DerivedCategory.Q.obj K) =
       (tensorRight E).mapDerivedCategory.map
           ((tensorRight Eᘁ).mapDerivedCategoryFactors.hom.app K) ≫
         (tensorRight E).mapDerivedCategoryFactors.hom.app
           (((tensorRight Eᘁ).mapHomologicalComplex (ComplexShape.up ℤ)).obj K) ≫
         DerivedCategory.Q.map
-          (((tensorRightAdjunction E Eᘁ).mapHomologicalComplex (ComplexShape.up ℤ)).counit.app
+          (((CategoryTheory.Adjunction.mapHomologicalComplex (tensorRightAdjunction E Eᘁ) (ComplexShape.up ℤ))).counit.app
             K) := by
   simp only [CategoryTheory.Adjunction.mapDerivedCategory, Adjunction.localization_counit_app]
   rfl
@@ -226,13 +226,13 @@ theorem mapDerivedCategory_counit_app_Q (K : CochainComplex (Mod R) ℤ) :
 morphism `ψ : Y ⟶ (ℳ ⊗ ℰ')[0]` is determined by, and every morphism `Y ⊗^𝐋 ℰ[0] ⟶ ℳ[0]` is, the
 composite of `ψ ⊗ ℰ[0]`, the canonical map `(ℳ ⊗ ℰ')[0] ⊗^𝐋 ℰ[0] ⟶ ((ℳ ⊗ ℰ') ⊗ ℰ)[0]` and
 `1 ⊗ ε : (ℳ ⊗ ℰ') ⊗ ℰ ⟶ ℳ`, the counit of `- ⊗ ℰ ⊣ - ⊗ ℰ'`. -/
-theorem bijective_tensorRightSingle_comp_counit (Y : DerivedCategory (Mod R)) (M : Mod R) :
+theorem bijective_tensorRightSingle_comp_counit (Y : DerivedCategory (SheafOfModules.DerivedMonoidal.Mod R)) (M : SheafOfModules.DerivedMonoidal.Mod R) :
     Function.Bijective (fun ψ : Y ⟶ DerivedCategory.Q.obj (singleComplex (M ⊗ Eᘁ)) =>
       ((derivedTensorProductFunctor R).map ψ).app (DerivedCategory.Q.obj (singleComplex E)) ≫
         derivedTensorSingleToTensor (M ⊗ Eᘁ) E ≫
-          DerivedCategory.Q.map ((CochainComplex.singleFunctor (Mod R) 0).map
+          DerivedCategory.Q.map ((CochainComplex.singleFunctor (SheafOfModules.DerivedMonoidal.Mod R) 0).map
             ((tensorRightAdjunction E Eᘁ).counit.app M))) := by
-  let adjD := (tensorRightAdjunction E Eᘁ).mapDerivedCategory
+  let adjD := (CategoryTheory.Adjunction.mapDerivedCategory (tensorRightAdjunction E Eᘁ))
   let θ := tensorRightSingleIso E
   let ι : DerivedCategory.Q.obj (singleComplex (M ⊗ Eᘁ)) ⟶
       (tensorRight Eᘁ).mapDerivedCategory.obj (DerivedCategory.Q.obj (singleComplex M)) :=
@@ -240,7 +240,7 @@ theorem bijective_tensorRightSingle_comp_counit (Y : DerivedCategory (Mod R)) (M
       (tensorRight Eᘁ).mapDerivedCategoryFactors.inv.app (singleComplex M)
   have hι : IsIso ι := by dsimp [ι]; infer_instance
   have key : derivedTensorSingleToTensor (M ⊗ Eᘁ) E ≫
-        DerivedCategory.Q.map ((CochainComplex.singleFunctor (Mod R) 0).map
+        DerivedCategory.Q.map ((CochainComplex.singleFunctor (SheafOfModules.DerivedMonoidal.Mod R) 0).map
           ((tensorRightAdjunction E Eᘁ).counit.app M)) =
       θ.hom.app (DerivedCategory.Q.obj (singleComplex (M ⊗ Eᘁ))) ≫
         (tensorRight E).mapDerivedCategory.map ι ≫

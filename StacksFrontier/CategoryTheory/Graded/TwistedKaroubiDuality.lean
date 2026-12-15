@@ -34,9 +34,10 @@ duality `h(X)(d)` of `h(X)` in `M_k`.
 * [Stacks Project, Tag 0FGI](https://stacks.math.columbia.edu/tag/0FGI)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory MonoidalCategory
+open _root_.CategoryTheory MonoidalCategory
 
 namespace CategoryTheory.GradedCategory.TwistedKaroubi
 
@@ -110,3 +111,4 @@ theorem exactPairingOfObj_evaluation_val (X Y : C) [ExactPairing X Y] {d : ℤ}
 end CategoryTheory.GradedCategory.TwistedKaroubi
 
 end
+end Stacks

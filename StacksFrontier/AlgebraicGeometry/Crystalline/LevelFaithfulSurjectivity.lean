@@ -135,6 +135,7 @@ four items of [Stacks, Tag 07JG].
 * [Stacks Project, Tag 07KH](https://stacks.math.columbia.edu/tag/07KH)
 -/
 
+namespace Stacks
 attribute [local instance high]
   CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
   CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
@@ -144,7 +145,7 @@ attribute [local instance high]
 
 @[expose] public section
 
-open CategoryTheory Opposite AlgebraicGeometry Simplicial
+open _root_.CategoryTheory Opposite _root_.AlgebraicGeometry Simplicial
 
 universe u uI
 
@@ -184,7 +185,7 @@ theorem surjective_wholeSpaceSystem_module_level_map
       (((wholeSpaceSystem S hp).obj (op ⦋n⦌)).map (homOfLE (Nat.le_succ e))).op) :=
   CohomologyRestriction.surjective_presheaf_map_of_isIso_toX F _ hF hM
     (isClosedImmersion_targetHom_inverse_map hp _
-      (_root_.Crystalline.surjective_hom_hom_affineLevelSystem_map _ _ n (Nat.le_succ e)))
+      (surjective_hom_hom_affineLevelSystem_map _ _ n (Nat.le_succ e)))
     (isWholeSpaceSystem_wholeSpaceSystem S hp n e)
     (isWholeSpaceSystem_wholeSpaceSystem S hp n (e + 1))
 
@@ -274,3 +275,5 @@ theorem LevelReduction07JG.faithful_functor07JG_of_isLevel
     (R.toLevelComparison07JG.faithful_functor_of_isLevel hp hL hlqc hsurj hdet)
 
 end Crystalline.GlobalCrystallineSituation.SmallSite
+end
+end Stacks

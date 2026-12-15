@@ -173,8 +173,8 @@ morphism of schemes: two arrows of `Over U` with the same left component, whose 
 `Over.mk c` and `Over.mk c'`, differ by the transport along `c = c'`. -/
 theorem pullbackSectionsMap_congr_source {A₀ : Scheme.{u}} (Y : Over U) (j : A₀ ⟶ Y.left)
     {c c' : A₀ ⟶ U} (hc : j ≫ Y.hom = c) (hc' : j ≫ Y.hom = c') :
-    pullbackSectionsMap 𝓕 (Over.homMk j hc' : Over.mk c' ⟶ Y) =
-      pullbackSectionsMap 𝓕 (Over.homMk j hc : Over.mk c ⟶ Y) ≫
+    AlgebraicGeometry.pullbackSectionsMap 𝓕 (Over.homMk j hc' : Over.mk c' ⟶ Y) =
+      AlgebraicGeometry.pullbackSectionsMap 𝓕 (Over.homMk j hc : Over.mk c ⟶ Y) ≫
         ((Scheme.Modules.pullbackCongr (hc.symm.trans hc')).hom.app 𝓕).app ⊤ := by
   subst hc
   subst hc'
@@ -196,11 +196,11 @@ restricting along `n`, and base changing along `k`. -/
 theorem baseChangeIso_hom_comp_restriction {A : Over W} {A' : Over W'}
     (n : (Over.map k).obj A' ⟶ A)
     (m : (Over.map (k ≫ g)).obj A' ⟶ (Over.map g).obj A) (hm : m.left = n.left) :
-    (quasiCoherentPresheafFunctor U 𝓕).map m.op ≫
+    (AlgebraicGeometry.quasiCoherentPresheafFunctor U 𝓕).map m.op ≫
         ((quasiCoherentPresheafBaseChangeIso 𝓕 (Over.mk (k ≫ g))).hom.app (op A') ≫
           (pullbackCompSectionsIso 𝓕 g k A').inv) =
       (quasiCoherentPresheafBaseChangeIso 𝓕 (Over.mk g)).hom.app (op A) ≫
-        (quasiCoherentPresheafFunctor W ((Scheme.Modules.pullback g).obj 𝓕)).map n.op ≫
+        (AlgebraicGeometry.quasiCoherentPresheafFunctor W ((Scheme.Modules.pullback g).obj 𝓕)).map n.op ≫
         (quasiCoherentPresheafBaseChangeIso ((Scheme.Modules.pullback g).obj 𝓕)
           (Over.mk k)).hom.app (op A') := by
   have hw := over_map_hom_w g k n
@@ -212,10 +212,10 @@ theorem baseChangeIso_hom_comp_restriction {A : Over W} {A' : Over W'}
       (Over.homMk n.left hw2 :
         (Over.map g).obj ((Over.map k).obj A') ⟶ (Over.map g).obj A) :=
     Over.OverMorphism.ext rfl
-  have h5 : (quasiCoherentPresheafFunctor U 𝓕).map m.op ≫
+  have h5 : (AlgebraicGeometry.quasiCoherentPresheafFunctor U 𝓕).map m.op ≫
         (sectionsTopIso ((Scheme.Modules.pullbackCongr
           (Category.assoc A'.hom k g).symm).app 𝓕)).hom =
-      (quasiCoherentPresheafFunctor U 𝓕).map ((Over.map g).map n).op := by
+      (AlgebraicGeometry.quasiCoherentPresheafFunctor U 𝓕).map ((Over.map g).map n).op := by
     rw [e1, e2]
     exact (pullbackSectionsMap_congr_source 𝓕 ((Over.map g).obj A) n.left hw hw2).symm
   have hnat := (quasiCoherentPresheafBaseChangeIso 𝓕 (Over.mk g)).hom.naturality n.op
@@ -239,8 +239,8 @@ along `k ≫ g`, followed by the composition isomorphism of the pullback pseudof
 backwards, so that it lands in the value of the presheaf of Stacks 03DS of the twofold pullback
 `k^*(g^*𝓕)` -- which is where base changing along `g` and then along `k` lands. -/
 noncomputable def baseChangeCompIso (A' : Over W') :
-    (quasiCoherentPresheafFunctor U 𝓕).obj (op ((Over.map (k ≫ g)).obj A')) ≅
-      (quasiCoherentPresheafFunctor (Over.mk k).left
+    (AlgebraicGeometry.quasiCoherentPresheafFunctor U 𝓕).obj (op ((Over.map (k ≫ g)).obj A')) ≅
+      (AlgebraicGeometry.quasiCoherentPresheafFunctor (Over.mk k).left
         ((Scheme.Modules.pullback (Over.mk k).hom).obj
           ((Scheme.Modules.pullback g).obj 𝓕))).obj (op A') :=
   (quasiCoherentPresheafBaseChangeIso 𝓕 (Over.mk (k ≫ g))).app (op A') ≪≫
@@ -251,9 +251,9 @@ read as the single isomorphism `Stacks.Sites.baseChangeCompIso`. -/
 theorem baseChangeCompIso_hom_comp_restriction {A : Over W} {A' : Over W'}
     (n : (Over.map k).obj A' ⟶ A)
     (m : (Over.map (k ≫ g)).obj A' ⟶ (Over.map g).obj A) (hm : m.left = n.left) :
-    (quasiCoherentPresheafFunctor U 𝓕).map m.op ≫ (baseChangeCompIso 𝓕 g k A').hom =
+    (AlgebraicGeometry.quasiCoherentPresheafFunctor U 𝓕).map m.op ≫ (baseChangeCompIso 𝓕 g k A').hom =
       (quasiCoherentPresheafBaseChangeIso 𝓕 (Over.mk g)).hom.app (op A) ≫
-        (quasiCoherentPresheafFunctor W ((Scheme.Modules.pullback g).obj 𝓕)).map n.op ≫
+        (AlgebraicGeometry.quasiCoherentPresheafFunctor W ((Scheme.Modules.pullback g).obj 𝓕)).map n.op ≫
         (quasiCoherentPresheafBaseChangeIso ((Scheme.Modules.pullback g).obj 𝓕)
           (Over.mk k)).hom.app (op A') :=
   baseChangeIso_hom_comp_restriction 𝓕 g k n m hm
@@ -266,11 +266,11 @@ private theorem baseChangeCompIso_inv_restriction_aux {A : Over W} {A' : Over W'
     (e' : (Over.mk (k ≫ g) : Over U) ⟶ (Over.map (k ≫ g)).obj A')
     (q : (Over.mk (k ≫ g) : Over U) ⟶ (Over.map g).obj A) (hq : q = e' ≫ m') :
     (quasiCoherentPresheafBaseChangeIso 𝓕 (Over.mk g)).hom.app (op A) ≫
-        ((quasiCoherentPresheafFunctor W ((Scheme.Modules.pullback g).obj 𝓕)).map n.op ≫
+        ((AlgebraicGeometry.quasiCoherentPresheafFunctor W ((Scheme.Modules.pullback g).obj 𝓕)).map n.op ≫
           (quasiCoherentPresheafBaseChangeIso ((Scheme.Modules.pullback g).obj 𝓕)
             (Over.mk k)).hom.app (op A')) ≫
-        ((baseChangeCompIso 𝓕 g k A').inv ≫ (quasiCoherentPresheafFunctor U 𝓕).map e'.op) =
-      (quasiCoherentPresheafFunctor U 𝓕).map q.op := by
+        ((baseChangeCompIso 𝓕 g k A').inv ≫ (AlgebraicGeometry.quasiCoherentPresheafFunctor U 𝓕).map e'.op) =
+      (AlgebraicGeometry.quasiCoherentPresheafFunctor U 𝓕).map q.op := by
   have core := baseChangeCompIso_hom_comp_restriction 𝓕 g k n m' hm'
   simp only [Category.assoc] at core ⊢
   rw [← reassoc_of% core, Iso.hom_inv_id_assoc, hq, op_comp, Functor.map_comp]
@@ -289,11 +289,11 @@ theorem baseChangeCompIso_inv_restriction {A : Over W} {A' : Over W'}
     (m : (Over.mk (k ≫ g) : Over U) ⟶ Over.mk g)
     (hm : m.left ≫ e.left = e'.left ≫ n.left) :
     (quasiCoherentPresheafBaseChangeIso 𝓕 (Over.mk g)).hom.app (op A) ≫
-        ((quasiCoherentPresheafFunctor W ((Scheme.Modules.pullback g).obj 𝓕)).map n.op ≫
+        ((AlgebraicGeometry.quasiCoherentPresheafFunctor W ((Scheme.Modules.pullback g).obj 𝓕)).map n.op ≫
           (quasiCoherentPresheafBaseChangeIso ((Scheme.Modules.pullback g).obj 𝓕)
             (Over.mk k)).hom.app (op A')) ≫
-        ((baseChangeCompIso 𝓕 g k A').inv ≫ (quasiCoherentPresheafFunctor U 𝓕).map e'.op) =
-      (quasiCoherentPresheafFunctor U 𝓕).map (m ≫ e).op := by
+        ((baseChangeCompIso 𝓕 g k A').inv ≫ (AlgebraicGeometry.quasiCoherentPresheafFunctor U 𝓕).map e'.op) =
+      (AlgebraicGeometry.quasiCoherentPresheafFunctor U 𝓕).map (m ≫ e).op := by
   have hw := over_map_hom_w g k n
   exact baseChangeCompIso_inv_restriction_aux 𝓕 g k n (Over.homMk n.left hw) rfl e' (m ≫ e)
     (Over.OverMorphism.ext hm)

@@ -41,11 +41,13 @@ All names are in the namespace `CategoryTheory.Functor`.
 * [Stacks Project, Tag 07K7](https://stacks.math.columbia.edu/tag/07K7)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 namespace CategoryTheory.Functor
+open scoped _root_.CategoryTheory.Functor
 
 universe w v₁ v₂ u₁ u₂
 
@@ -175,16 +177,16 @@ theorem isIso_app_of_rightAcyclic_of_isZero_rightDerived (F : A ⥤ B) [F.Additi
   have : (F.mapHomotopyCategoryPlus ⋙ DerivedCategory.Plus.Qh).HasRightDerivedFunctor
       (HomotopyCategory.Plus.quasiIso A) :=
     Stacks.Cohomology.CompactExtensionByZero.hasRightDerivedFunctorPlus F
-  have hJ' : ∀ i : ℤ, F.rightAcyclic (J.X i) := fun i =>
+  have hJ' : ∀ i : ℤ, (rightAcyclic F (J.X i)) := fun i =>
     (CategoryTheory.rightAcyclic_iff_isZero_rightDerived F (J.X i)).2 (hJ i)
-  have hmono (X : A) : ∃ (Y : A) (i : X ⟶ Y) (_ : Mono i), F.rightAcyclic Y :=
+  have hmono (X : A) : ∃ (Y : A) (i : X ⟶ Y) (_ : Mono i), (rightAcyclic F Y) :=
     Stacks.Cohomology.CompactExtensionByZero.exists_mono_rightAcyclic F X
   have hn (X : A) : IsZero ((DerivedCategory.Plus.homologyFunctor B n).obj
       (F.rightDerivedFunctorPlus.obj ((DerivedCategory.Plus.singleFunctor A 0).obj X))) := by
-    change IsZero ((F.rightDerivedPlus (n : ℤ)).obj X)
+    change IsZero (((rightDerivedPlus F (n : ℤ))).obj X)
     exact (hvanish X).of_iso (CategoryTheory.rightDerivedPlusObjIso F X n)
   have h := Functor.hasRightDerivedFunctor_of_isZero_rightDerived
-    F F.rightDerivedFunctorPlus F.rightDerivedFunctorPlusUnith F.rightAcyclic
+    F F.rightDerivedFunctorPlus F.rightDerivedFunctorPlusUnith (rightAcyclic F)
     (Stacks.Cohomology.CompactExtensionByZero.rightAcyclic_iff_computesRightDerived F) hmono n hn
   have hex := h.1
   have hA : ∀ K : CochainComplex A ℤ, ∃ (I : CochainComplex A ℤ) (f : K ⟶ I),
@@ -204,3 +206,4 @@ theorem isIso_app_of_rightAcyclic_of_isZero_rightDerived (F : A ⥤ B) [F.Additi
 end CategoryTheory.Functor
 
 end
+end Stacks

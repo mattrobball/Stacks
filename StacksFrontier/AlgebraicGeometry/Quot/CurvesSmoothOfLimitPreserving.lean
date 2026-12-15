@@ -36,13 +36,15 @@ therefore unregistered.
 * [Stacks Project, Tag 0E79](https://stacks.math.columbia.edu/tag/0E79)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory Deformation Deformation.Examples
+open _root_.CategoryTheory Deformation Deformation.Examples
 
 universe u w
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 variable (B : BigFppfSite.{u}) (hZ : B.Contains integerBase)
 
@@ -54,7 +56,7 @@ classifying `X` lies in the open substack where `Curves → Spec ℤ` is smooth 
 over `𝒞_Λ` is unobstructed. -/
 theorem smoothLocus_property_curvesSmallPoint_iff_of_isLimitPreserving
     {Λ k : Type u} [CommRing Λ] [Field k] [Algebra Λ k]
-    (X : Over (Spec (.of k))) [IsProper X.hom] (hk : B.Contains (Spec (.of k)))
+    (X : Over (AlgebraicGeometry.Spec (.of k))) [AlgebraicGeometry.IsProper X.hom] (hk : B.Contains (AlgebraicGeometry.Spec (.of k)))
     (hdim : topologicalKrullDim X.left ≤ 1)
     (h : Stack.IsAlgebraicStack.{u, w} B integerBase hZ (curvesFiberedCategory B hZ).val)
     (hlim : Deformation.Artin.IsLimitPreserving.{u, u, u, u + 1, u + 1} B integerBase hZ
@@ -64,7 +66,7 @@ theorem smoothLocus_property_curvesSmallPoint_iff_of_isLimitPreserving
       (Stack.structureMorphism B integerBase hZ (curvesAlgebraicStack B hZ h)) W)
     [IsLocalRing Λ] [IsNoetherianRing Λ] [IsHausdorff (IsLocalRing.maximalIdeal Λ) Λ]
     (hsurj : Function.Surjective (algebraMap Λ k))
-    (hflat : ∀ f : Spec (.of Λ) ⟶ integerBase, Flat f) :
+    (hflat : ∀ f : AlgebraicGeometry.Spec (.of Λ) ⟶ integerBase, AlgebraicGeometry.Flat f) :
     W.property (curvesSmallPoint B hZ X hk hdim) ↔
       IsSmooth (baseProjection (schemeDeformationCategoryProjection (Λ := Λ) X)) :=
   smoothLocus_property_curvesSmallPoint_iff B hZ X hk hdim h
@@ -77,7 +79,7 @@ the algebraicity of the stack of curves (Stacks 0D5A) and `hlim` its limit prese
 where `Curves → Spec ℤ` is smooth exactly when `Def_X` over `𝒞_Λ` is unobstructed. -/
 theorem smoothLocus_property_curvesSmallPoint_iff_of_isCohenRing_of_isLimitPreserving
     {Λ k : Type u} [CommRing Λ] [Field k] [Algebra Λ k]
-    (X : Over (Spec (.of k))) [IsProper X.hom] (hk : B.Contains (Spec (.of k)))
+    (X : Over (AlgebraicGeometry.Spec (.of k))) [AlgebraicGeometry.IsProper X.hom] (hk : B.Contains (AlgebraicGeometry.Spec (.of k)))
     (hdim : topologicalKrullDim X.left ≤ 1)
     (h : Stack.IsAlgebraicStack.{u, w} B integerBase hZ (curvesFiberedCategory B hZ).val)
     (hlim : Deformation.Artin.IsLimitPreserving.{u, u, u, u + 1, u + 1} B integerBase hZ
@@ -140,3 +142,4 @@ theorem isSmoothOverIntegers_stableOfGenus_of_isLimitPreserving
 end AlgebraicGeometry
 
 end
+end Stacks

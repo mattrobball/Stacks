@@ -97,9 +97,10 @@ needed anywhere.
 * [Stacks Project, Tag 0GAI](https://stacks.math.columbia.edu/tag/0GAI)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory Stacks.LocalCohomology.UniformityIII
+open _root_.CategoryTheory Stacks.LocalCohomology.UniformityIII
 
 universe u v
 
@@ -232,7 +233,7 @@ of `P ⧸ a` to every `P ⧸ a`-module. For a rig-smooth `P ⧸ a` this holds fo
 (`exists_extAnnihilated_of_isRigSmooth`). -/
 public abbrev ExtAnnihilated (a : Ideal (completedPolynomialAlgebra I r)) (c : ℕ) : Prop :=
   ∀ x ∈ I ^ c, ∀ (N : ModuleCat.{u} (quotientObj A I r a).carrier)
-    (ξ : DerivedCategory.Ext
+    (ξ : CategoryTheory.DerivedCategory.Ext
       (DerivedCategory.Q.obj (completedNaiveCotangentComplex (quotientObj A I r a)
         (quotientPresentation A I r a)).cochainComplex)
       ((DerivedCategory.singleFunctor
@@ -283,7 +284,7 @@ public theorem exists_extAnnihilator_of_isRigSmooth {A : Type u} [CommRing A]
     [IsNoetherianRing A] {I : Ideal A} (B : AdicFiniteTypeAlgebra.{u, v} A I)
     (Pres : CompletedPolynomialPresentation I B) (hB : IsRigSmooth B) :
     ∃ c₀ : ℕ, ∀ c ≥ c₀, ∀ x ∈ I ^ c, ∀ (N : ModuleCat.{max u v} B.carrier)
-      (ξ : DerivedCategory.Ext
+      (ξ : CategoryTheory.DerivedCategory.Ext
         (DerivedCategory.Q.obj (completedNaiveCotangentComplex B Pres).cochainComplex)
         ((DerivedCategory.singleFunctor (ModuleCat.{max u v} B.carrier) 0).obj N) 1),
       (algebraMap A B.carrier x) • ξ = 0 := by
@@ -382,3 +383,4 @@ end Comparison
 end Rig.PerturbedPresentation
 
 end
+end Stacks

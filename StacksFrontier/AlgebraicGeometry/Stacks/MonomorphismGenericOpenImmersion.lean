@@ -110,15 +110,17 @@ assumed.
 * [Stacks Project, Tag 0DS3](https://stacks.math.columbia.edu/tag/0DS3)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 universe u w
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **Stacks 0DS2** (Morphisms of Algebraic Stacks, Lemma 107.5.21). Let `m : 𝒯 ⟶ 𝒳` be a
 monomorphism of algebraic stacks over `S` which is locally of finite type, with `𝒳` Jacobson,
@@ -315,3 +317,4 @@ theorem exists_openSubstack_isOpenImmersion_subset_irreducibleComponent'
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

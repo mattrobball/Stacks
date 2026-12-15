@@ -36,7 +36,8 @@ of affine schemes étale over `S`.
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits AlgebraicGeometry
+namespace Stacks
+open _root_.CategoryTheory CategoryTheory.Limits _root_.AlgebraicGeometry
 
 universe u u₁ v₁ w₁ u₂ v₂
 
@@ -129,7 +130,7 @@ public theorem finite_refinement_smallAffineEtale
       E.sieve₀ ∈ AlgebraicGeometry.SmallAffineEtale.topology B S hS X := by
   let K := AlgebraicGeometry.SmallAffineEtale.precoverage B S hS
   let := AlgebraicGeometry.hasPullbacks_smallAffineEtale B S hS
-  exact finite_refinement_saturate K (by
+  exact CategoryTheory.finite_refinement_saturate K (by
     intro X R hR
     obtain ⟨E, hEq, hCov⟩ := (AlgebraicGeometry.SmallAffineEtale.mem_precoverage_iff B S hS).mp hR
     exact ⟨E, hCov.2, hEq⟩) ((K.mem_toGrothendieck_iff).mp hR)
@@ -192,7 +193,7 @@ scheme has enough points. -/
 @[stacks 06VX "small_affine_etale"]
 public theorem smallAffineEtale_hasConservativeFamily
     (B : AlgebraicGeometry.BigEtaleSite.{u}) (S : Scheme.{u}) (hS : B.Contains S) :
-    GrothendieckTopology.HasConservativeFamily.{u}
+    CategoryTheory.GrothendieckTopology.HasConservativeFamily.{u}
       (AlgebraicGeometry.SmallAffineEtale.topology B S hS) := by
   let C := AlgebraicGeometry.SmallAffineEtale B S hS
   let J := AlgebraicGeometry.SmallAffineEtale.topology B S hS
@@ -229,9 +230,10 @@ public theorem smallAffineEtale_hasConservativeFamily
     · exact (Sieve.overEquiv X).le_iff_le.mp (by rwa [hEq])
     · rwa [K.mem_over_iff, hEq]
   have : GrothendieckTopology.HasEnoughPoints.{u} K :=
-    GrothendieckTopology.hasEnoughPoints_of_coversTop_of_exists_finite_refinement
+    CategoryTheory.GrothendieckTopology.hasEnoughPoints_of_coversTop_of_exists_finite_refinement
       (J := K) (U := fun X : C₀ => X) hTop hRefine
-  exact hasConservativeFamily_of_denseSubsite K J G
-    (GrothendieckTopology.HasConservativeFamily.of_hasEnoughPoints K)
+  exact CategoryTheory.hasConservativeFamily_of_denseSubsite K J G
+    (CategoryTheory.GrothendieckTopology.HasConservativeFamily.of_hasEnoughPoints K)
 
 end AlgebraicGeometry
+end Stacks

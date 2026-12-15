@@ -55,13 +55,14 @@ universe-polymorphic ones leaving universe constraints unsolved.
 * [Stacks Project, Tag 0GYV](https://stacks.math.columbia.edu/tag/0GYV)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Stack.FlatFppf.additive_affineFppfModuleRestrictionSucc
 attribute [local instance]
   AlgebraicGeometry.Stack.FlatFppf.isDenseSubsite_affineInclusion_fppfTopology
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 open Stacks.Cohomology.HypercohomologyEdge
 open Stacks.ModulesOnACategory.PullbackQuasiCoherentBaseChange
 open Stacks.ModulesOnACategory.QuasiCoherentEquivalence
@@ -70,6 +71,7 @@ open Stacks.ModulesOnACategory.ChaoticComparison
 universe u w
 
 namespace CategoryTheory.Functor
+open scoped _root_.CategoryTheory.Functor
 
 variable {A A' : Type*} [Category* A] [Category* A'] [Abelian A] [Abelian A']
   [HasDerivedCategory A] [HasDerivedCategory A'] (R : A ⥤ A') [R.Additive]
@@ -107,20 +109,20 @@ comparison between the degreewise images of a composite. -/
 theorem isUniversalArrow_Qh_map_comp_mapDerivedCategoryFactorsh_inv_iff
     {K : CochainComplex A' ℤ} {L : CochainComplex A ℤ}
     (r : K ⟶ (R.mapHomologicalComplex (ComplexShape.up ℤ)).obj L) :
-    R.mapDerivedCategory.IsUniversalArrow
+    (IsUniversalArrow R.mapDerivedCategory
         (DerivedCategory.Qh.map ((HomotopyCategory.quotient _ (ComplexShape.up ℤ)).map r) ≫
           DerivedCategory.Qh.map (𝟙 _) ≫
           R.mapDerivedCategoryFactorsh.inv.app
-            ((HomotopyCategory.quotient _ (ComplexShape.up ℤ)).obj L)) ↔
-      R.mapDerivedCategory.IsUniversalArrow
-        (DerivedCategory.Q.map r ≫ R.mapDerivedCategoryFactors.inv.app L) := by
+            ((HomotopyCategory.quotient _ (ComplexShape.up ℤ)).obj L))) ↔
+      (IsUniversalArrow R.mapDerivedCategory
+        (DerivedCategory.Q.map r ≫ R.mapDerivedCategoryFactors.inv.app L)) := by
   have hid₀ : DerivedCategory.Qh.map ((HomotopyCategory.quotient _ (ComplexShape.up ℤ)).map r) ≫
       DerivedCategory.Qh.map (𝟙 _) ≫ R.mapDerivedCategoryFactorsh.inv.app
         ((HomotopyCategory.quotient _ (ComplexShape.up ℤ)).obj L) =
       DerivedCategory.Qh.map ((HomotopyCategory.quotient _ (ComplexShape.up ℤ)).map r) ≫
         R.mapDerivedCategoryFactorsh.inv.app
           ((HomotopyCategory.quotient _ (ComplexShape.up ℤ)).obj L) :=
-    congrArg (_ ≫ ·) ((congrArg (· ≫ _) (Functor.map_id _ _)).trans (Category.id_comp _))
+    congrArg (_ ≫ ·) ((congrArg (· ≫ _) (CategoryTheory.Functor.map_id _ _)).trans (Category.id_comp _))
   rw [hid₀]
   refine IsUniversalArrow.iff_of_iso ((DerivedCategory.quotientCompQhIso A').app K)
     ((DerivedCategory.quotientCompQhIso A).app L) ?_
@@ -129,12 +131,12 @@ theorem isUniversalArrow_Qh_map_comp_mapDerivedCategoryFactorsh_inv_iff
   have hn := (DerivedCategory.quotientCompQhIso A').hom.naturality r
   have hβ : R.mapDerivedCategory.map ((DerivedCategory.quotientCompQhIso A).inv.app L) ≫
       R.mapDerivedCategory.map ((DerivedCategory.quotientCompQhIso A).hom.app L) = 𝟙 _ := by
-    rw [← Functor.map_comp, Iso.inv_hom_id_app, Functor.map_id]
+    rw [← Functor.map_comp, Iso.inv_hom_id_app, CategoryTheory.Functor.map_id]
   have hid : DerivedCategory.Qh.map
       ((R.mapHomotopyCategoryFactors (ComplexShape.up ℤ)).hom.app L) = 𝟙 _ :=
     (congrArg DerivedCategory.Qh.map
       (Stacks.Cohomology.HypercohomologyEdge.mapHomotopyCategoryFactors_hom_app R L)).trans
-      (Functor.map_id _ _)
+      (CategoryTheory.Functor.map_id _ _)
   have hn' : DerivedCategory.Qh.map ((HomotopyCategory.quotient _ (ComplexShape.up ℤ)).map r) ≫
       DerivedCategory.Qh.map ((R.mapHomotopyCategoryFactors (ComplexShape.up ℤ)).hom.app L) ≫
         (DerivedCategory.quotientCompQhIso A').hom.app
@@ -147,13 +149,14 @@ theorem isUniversalArrow_Qh_map_comp_mapDerivedCategoryFactorsh_inv_iff
 end CategoryTheory.Functor
 
 namespace AlgebraicGeometry.Stack.FlatFppf
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] hasSheafify_fppfAssociatedTopology_succ
   wEqualsLocallyBijective_fppfAssociatedTopology_succ
 
 attribute [local instance] Stacks.hasSheafCompose_forget₂_commRingCat
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
   (𝒳 : AlgebraicStacks.{u, w} B S hS)
 
 section Evaluation
@@ -169,7 +172,7 @@ def affineFppfModuleRestrictionSuccEvaluationIsoApp (x : AffineCategory B S hS �
     (affineFppfModuleRestrictionSucc B S hS 𝒳 ⋙ epsilonPushforward.{u + 1}
         (Stacks.SheafOfModules.Tensor.ringSheaf (affineFppfRingedSite B S hS 𝒳).O) ⋙
         PresheafOfModules.evaluation _ (op x)).obj M ≅
-      (SheafOfModules.evaluation (ambientRingStructureSheaf B S hS 𝒳) (op x.obj)).obj M :=
+      (_root_.SheafOfModules.evaluation (ambientRingStructureSheaf B S hS 𝒳) (op x.obj)).obj M :=
   ModuleCat.restrictScalarsId'App
       (NatTrans.app
         (𝟙 (Stacks.SheafOfModules.Tensor.ringSheaf (affineFppfRingedSite B S hS 𝒳).O).obj)
@@ -225,7 +228,7 @@ def affineFppfModuleRestrictionSuccEvaluationIso (x : AffineCategory B S hS 𝒳
     affineFppfModuleRestrictionSucc B S hS 𝒳 ⋙ epsilonPushforward.{u + 1}
         (Stacks.SheafOfModules.Tensor.ringSheaf (affineFppfRingedSite B S hS 𝒳).O) ⋙
         PresheafOfModules.evaluation _ (op x) ≅
-      SheafOfModules.evaluation (ambientRingStructureSheaf B S hS 𝒳) (op x.obj) :=
+      _root_.SheafOfModules.evaluation (ambientRingStructureSheaf B S hS 𝒳) (op x.obj) :=
   NatIso.ofComponents (affineFppfModuleRestrictionSuccEvaluationIsoApp B S hS 𝒳 x)
     (fun _ => by ext; rfl)
 
@@ -276,11 +279,11 @@ private theorem isIso_derivedSectionsBaseChange_iff_isUniversalArrow {x x' : �
     (a : x ⟶ x')
     (K : DerivedCategory (SheafOfModules.{u + 1} (ambientRingStructureSheaf B S hS 𝒳))) :
     IsIso (derivedSectionsBaseChange B S hS 𝒳 a K) ↔
-      (Stacks.ModulesOnACategory.PullbackPreservesQuasiCoherent.dRestrictScalars
-        ((ambientRingStructureSheaf B S hS 𝒳).obj.map a.op)).IsUniversalArrow
+      (CategoryTheory.Functor.IsUniversalArrow (Stacks.ModulesOnACategory.PullbackPreservesQuasiCoherent.dRestrictScalars
+        ((ambientRingStructureSheaf B S hS 𝒳).obj.map a.op)))
         ((derivedSectionsRestrict.{_, _, _, u + 1, u + 1} (ambientRingStructureSheaf B S hS 𝒳)
           a).app K) :=
-  (Functor.isUniversalArrow_iff_isIso (dBaseChangeAdj.{u, u + 1}
+  (CategoryTheory.Functor.isUniversalArrow_iff_isIso (dBaseChangeAdj.{u, u + 1}
     ((ambientRingStructureSheaf B S hS 𝒳).obj.map a.op)
     (ambientRingStructureSheaf_mul_comm B S hS 𝒳 x')
     (ambientRingStructureSheaf_mul_comm B S hS 𝒳 x)) _).symm
@@ -294,15 +297,15 @@ theorem isIso_derivedSectionsBaseChange_quotient_iff
     [I.IsKInjective] {x x' : 𝒳.val.val.obj} (a : x ⟶ x') :
     IsIso (derivedSectionsBaseChange B S hS 𝒳 a (DerivedCategory.Qh.obj
         ((HomotopyCategory.quotient _ (ComplexShape.up ℤ)).obj I))) ↔
-      (ModuleCat.restrictScalars.{u + 1}
+      (CategoryTheory.Functor.IsUniversalArrow (ModuleCat.restrictScalars.{u + 1}
           ((ambientRingStructureSheaf B S hS 𝒳).obj.map
-            a.op).hom).mapDerivedCategory.IsUniversalArrow
+            a.op).hom).mapDerivedCategory)
         (DerivedCategory.Q.map ((NatTrans.mapHomologicalComplex
             (sectionsRestrict (ambientRingStructureSheaf B S hS 𝒳) a) (ComplexShape.up ℤ)).app I) ≫
           (ModuleCat.restrictScalars.{u + 1}
             ((ambientRingStructureSheaf B S hS 𝒳).obj.map
               a.op).hom).mapDerivedCategoryFactors.inv.app
-            (((SheafOfModules.evaluation (ambientRingStructureSheaf B S hS 𝒳)
+            (((_root_.SheafOfModules.evaluation (ambientRingStructureSheaf B S hS 𝒳)
               (op x)).mapHomologicalComplex (ComplexShape.up ℤ)).obj I)) := by
   let O := ambientRingStructureSheaf B S hS 𝒳
   let X := (HomotopyCategory.quotient (SheafOfModules.{u + 1} O) (ComplexShape.up ℤ)).obj I
@@ -312,7 +315,7 @@ theorem isIso_derivedSectionsBaseChange_quotient_iff
           (ComplexShape.up ℤ))).app X) := fun y =>
     Stacks.Cohomology.Localization.derivedUnit_isIsoOnKInjective _ _ _ I
   refine (isIso_derivedSectionsBaseChange_iff_isUniversalArrow B S hS 𝒳 a _).trans ?_
-  refine (Functor.IsUniversalArrow.iff_of_iso
+  refine (CategoryTheory.Functor.IsUniversalArrow.iff_of_iso
     (G := Stacks.ModulesOnACategory.PullbackPreservesQuasiCoherent.dRestrictScalars
       (O.obj.map a.op))
     (g := (homotopySectionsRestrict O a).app X) (@asIso _ _ _ _ _ (hu x'))
@@ -327,13 +330,13 @@ theorem isIso_derivedSectionsBaseChange_quotient_iff
         DerivedCategory.Qh.map (𝟙 _) ≫
         (ModuleCat.restrictScalars.{u + 1} (O.obj.map a.op).hom).mapDerivedCategoryFactorsh.inv.app
           ((HomotopyCategory.quotient _ (ComplexShape.up ℤ)).obj
-            (((SheafOfModules.evaluation.{u + 1} O (op x)).mapHomologicalComplex
+            (((_root_.SheafOfModules.evaluation.{u + 1} O (op x)).mapHomologicalComplex
               (ComplexShape.up ℤ)).obj I)) :=
       rfl
     rw [e0]
-    exact Functor.isUniversalArrow_Qh_map_comp_mapDerivedCategoryFactorsh_inv_iff
+    exact CategoryTheory.Functor.isUniversalArrow_Qh_map_comp_mapDerivedCategoryFactorsh_inv_iff
       (ModuleCat.restrictScalars.{u + 1} (O.obj.map a.op).hom)
-      (L := ((SheafOfModules.evaluation.{u + 1} O (op x)).mapHomologicalComplex
+      (L := ((_root_.SheafOfModules.evaluation.{u + 1} O (op x)).mapHomologicalComplex
         (ComplexShape.up ℤ)).obj I)
       ((NatTrans.mapHomologicalComplex (sectionsRestrict O a) (ComplexShape.up ℤ)).app I)
 
@@ -360,7 +363,7 @@ theorem isIso_derivedSectionsBaseChange_quotient_iff_isIso_comparison
       ((affineFppfModuleRestrictionSucc B S hS 𝒳 ⋙ epsilonPushforward.{u + 1}
         (Stacks.SheafOfModules.Tensor.ringSheaf (affineFppfRingedSite B S hS 𝒳).O) ⋙
         PresheafOfModules.evaluation _ (op y)).mapHomologicalComplex (ComplexShape.up ℤ)).obj I ≅
-      ((SheafOfModules.evaluation.{u + 1} (ambientRingStructureSheaf B S hS 𝒳)
+      ((_root_.SheafOfModules.evaluation.{u + 1} (ambientRingStructureSheaf B S hS 𝒳)
         (op y.obj)).mapHomologicalComplex (ComplexShape.up ℤ)).obj I := fun y =>
     HomologicalComplex.Hom.isoOfComponents
       (fun i => (affineFppfModuleRestrictionSuccEvaluationIso B S hS 𝒳 y).app (I.X i))
@@ -369,11 +372,11 @@ theorem isIso_derivedSectionsBaseChange_quotient_iff_isIso_comparison
   refine (isIso_derivedSectionsBaseChange_quotient_iff B S hS 𝒳 I a.hom).trans
     (Iff.trans ?_ (Stacks.ModulesOnACategory.QuasiCoherentRestrictScalars.isIso_comparison_Q_iff
       _ _ _).symm)
-  refine (Functor.IsUniversalArrow.iff_of_iso
+  refine (CategoryTheory.Functor.IsUniversalArrow.iff_of_iso
     (G := (ModuleCat.restrictScalars.{u + 1}
       ((ambientRingStructureSheaf B S hS 𝒳).obj.map a.hom.op).hom).mapDerivedCategory)
     (DerivedCategory.Q.mapIso (c x')) (DerivedCategory.Q.mapIso (c x)) ?_).symm
-  exact Functor.map_comp_app_comp_map_map_eq DerivedCategory.Q DerivedCategory.Q
+  exact CategoryTheory.Functor.map_comp_app_comp_map_map_eq DerivedCategory.Q DerivedCategory.Q
     ((ModuleCat.restrictScalars.{u + 1}
       ((ambientRingStructureSheaf B S hS 𝒳).obj.map a.hom.op).hom).mapHomologicalComplex
         (ComplexShape.up ℤ))
@@ -393,7 +396,7 @@ theorem isIso_derivedSectionsBaseChange_iff_of_iso
       IsIso (derivedSectionsBaseChange B S hS 𝒳 a K') := by
   refine (isIso_derivedSectionsBaseChange_iff_isUniversalArrow B S hS 𝒳 a K).trans
     (Iff.trans ?_ (isIso_derivedSectionsBaseChange_iff_isUniversalArrow B S hS 𝒳 a K').symm)
-  exact Functor.IsUniversalArrow.iff_of_iso
+  exact CategoryTheory.Functor.IsUniversalArrow.iff_of_iso
     ((derivedSections.{_, _, _, u + 1, u + 1} _ x').mapIso e)
     ((derivedSections.{_, _, _, u + 1, u + 1} _ x).mapIso e)
     ((derivedSectionsRestrict.{_, _, _, u + 1, u + 1} _ a).naturality e.hom).symm
@@ -492,3 +495,4 @@ end Ambient
 end AlgebraicGeometry.Stack.FlatFppf
 
 end
+end Stacks

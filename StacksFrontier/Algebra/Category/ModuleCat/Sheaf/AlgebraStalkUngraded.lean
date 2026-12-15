@@ -168,14 +168,16 @@ equal-universe case and nothing the source says is narrowed.
 * [Stacks Project, Section 17.21](https://stacks.math.columbia.edu/tag/01CF)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite TopologicalSpace CategoryTheory.Sheaf
+open _root_.CategoryTheory CategoryTheory.Limits Opposite TopologicalSpace _root_.CategoryTheory.Sheaf
 open DirectSum
 
 universe u
 
 namespace SheafOfModules
+open scoped _root_.SheafOfModules
 
 /-! ### The stalk of a coproduct of sheaves of modules -/
 
@@ -191,12 +193,12 @@ only reachable by a search that exceeds the default `synthInstance` budget once 
 a variable rather than `ℕ`; recording the conclusion at this shape makes the search immediate for
 every statement below. -/
 instance hasCoproduct {ι : Type u}
-    (P : ι → SheafOfModules.{u} (toRingCat (Opens.grothendieckTopology ↥X) Osharp)) :
+    (P : ι → SheafOfModules.{u} (CategoryTheory.Sheaf.toRingCat (Opens.grothendieckTopology ↥X) Osharp)) :
     HasCoproduct P :=
   inferInstance
 
 variable {ι : Type u} [DecidableEq ι]
-  (P : ι → SheafOfModules.{u} (toRingCat (Opens.grothendieckTopology ↥X) Osharp))
+  (P : ι → SheafOfModules.{u} (CategoryTheory.Sheaf.toRingCat (Opens.grothendieckTopology ↥X) Osharp))
   (x : ↥X)
 
 /-- **The comparison map from the direct sum of the stalks to the stalk of the coproduct.** On
@@ -221,10 +223,10 @@ cofan. With the index type in `Type u` the shape `Discrete ι` is already of the
 stated at, so no size change is needed. -/
 noncomputable def isColimitStalkObjCofan :
     IsColimit ((AlgebraicGeometry.SheafOfModules.stalkFunctor
-      (toRingCat (Opens.grothendieckTopology ↥X) Osharp) x).mapCocone
+      (CategoryTheory.Sheaf.toRingCat (Opens.grothendieckTopology ↥X) Osharp) x).mapCocone
         (Cofan.mk (∐ P) (Sigma.ι P))) := by
   letI : PreservesColimits (AlgebraicGeometry.SheafOfModules.stalkFunctor
-      (toRingCat (Opens.grothendieckTopology ↥X) Osharp) x) :=
+      (CategoryTheory.Sheaf.toRingCat (Opens.grothendieckTopology ↥X) Osharp) x) :=
     AlgebraicGeometry.SheafOfModules.stalkFunctor_preservesColimits _ _
   exact isColimitOfPreserves _ (coproductIsCoproduct P)
 
@@ -234,14 +236,14 @@ noncomputable def isColimitStalkObjCofan :
 `CategoryTheory.Discrete.natIso` reconciles the two spellings of the diagram of stalks. -/
 noncomputable def stalkObjCoprodDirectSumIso :
     AlgebraicGeometry.SheafOfModules.stalkObj
-        (toRingCat (Opens.grothendieckTopology ↥X) Osharp) x (∐ P) ≅
+        (CategoryTheory.Sheaf.toRingCat (Opens.grothendieckTopology ↥X) Osharp) x (∐ P) ≅
       ModuleCat.of ↑(TopCat.Presheaf.stalk
-        (toRingCat (Opens.grothendieckTopology ↥X) Osharp).obj x)
+        (CategoryTheory.Sheaf.toRingCat (Opens.grothendieckTopology ↥X) Osharp).obj x)
         (⨁ (i : ι), ↑(TopCat.Presheaf.stalk (P i).val.presheaf x)) :=
   IsColimit.coconePointsIsoOfNatIso (isColimitStalkObjCofan P x)
     (ModuleCat.coproductCoconeIsColimit
       (fun i : ι => AlgebraicGeometry.SheafOfModules.stalkObj
-        (toRingCat (Opens.grothendieckTopology ↥X) Osharp) x (P i)))
+        (CategoryTheory.Sheaf.toRingCat (Opens.grothendieckTopology ↥X) Osharp) x (P i)))
     (Discrete.natIso fun _ => Iso.refl _)
 
 /-- The inverse of `stalkObjCoprodDirectSumIso` on the `i`-th summand is the stalk map of the
@@ -253,7 +255,7 @@ theorem stalkObjCoprodDirectSumIso_inv_of (i : ι)
   have h := IsColimit.comp_coconePointsIsoOfNatIso_inv (isColimitStalkObjCofan P x)
     (ModuleCat.coproductCoconeIsColimit
       (fun i : ι => AlgebraicGeometry.SheafOfModules.stalkObj
-        (toRingCat (Opens.grothendieckTopology ↥X) Osharp) x (P i)))
+        (CategoryTheory.Sheaf.toRingCat (Opens.grothendieckTopology ↥X) Osharp) x (P i)))
     (Discrete.natIso fun _ => Iso.refl _) ⟨i⟩
   exact congrArg (fun f : _ ⟶ _ => ModuleCat.Hom.hom f t) h
 
@@ -322,7 +324,7 @@ end Coproduct
 section NatCoproduct
 
 variable {X : TopCat.{u}} {Osharp : Sheaf (Opens.grothendieckTopology ↥X) CommRingCat.{u}}
-variable (Q : ℕ → SheafOfModules.{u} (toRingCat (Opens.grothendieckTopology ↥X) Osharp))
+variable (Q : ℕ → SheafOfModules.{u} (CategoryTheory.Sheaf.toRingCat (Opens.grothendieckTopology ↥X) Osharp))
   (x : ↥X)
 
 /-- `SheafOfModules.stalkCoprodComparison` for an `ℕ`-indexed family. -/
@@ -346,27 +348,27 @@ theorem natStalkCoprodComparison_of (n : ℕ)
 `max 0 u = u`. -/
 noncomputable def natIsColimitStalkObjCofan :
     IsColimit ((AlgebraicGeometry.SheafOfModules.stalkFunctor
-      (toRingCat (Opens.grothendieckTopology ↥X) Osharp) x).mapCocone
+      (CategoryTheory.Sheaf.toRingCat (Opens.grothendieckTopology ↥X) Osharp) x).mapCocone
         (Cofan.mk (∐ Q) (Sigma.ι Q))) := by
   letI : PreservesColimits (AlgebraicGeometry.SheafOfModules.stalkFunctor
-      (toRingCat (Opens.grothendieckTopology ↥X) Osharp) x) :=
+      (CategoryTheory.Sheaf.toRingCat (Opens.grothendieckTopology ↥X) Osharp) x) :=
     AlgebraicGeometry.SheafOfModules.stalkFunctor_preservesColimits _ _
   letI : PreservesColimitsOfSize.{0, 0} (AlgebraicGeometry.SheafOfModules.stalkFunctor
-      (toRingCat (Opens.grothendieckTopology ↥X) Osharp) x) :=
+      (CategoryTheory.Sheaf.toRingCat (Opens.grothendieckTopology ↥X) Osharp) x) :=
     preservesColimitsOfSize_shrink.{0, u, 0, u} _
   exact isColimitOfPreserves _ (coproductIsCoproduct Q)
 
 /-- `SheafOfModules.stalkObjCoprodDirectSumIso` for an `ℕ`-indexed family. -/
 noncomputable def natStalkObjCoprodDirectSumIso :
     AlgebraicGeometry.SheafOfModules.stalkObj
-        (toRingCat (Opens.grothendieckTopology ↥X) Osharp) x (∐ Q) ≅
+        (CategoryTheory.Sheaf.toRingCat (Opens.grothendieckTopology ↥X) Osharp) x (∐ Q) ≅
       ModuleCat.of ↑(TopCat.Presheaf.stalk
-        (toRingCat (Opens.grothendieckTopology ↥X) Osharp).obj x)
+        (CategoryTheory.Sheaf.toRingCat (Opens.grothendieckTopology ↥X) Osharp).obj x)
         (⨁ (n : ℕ), ↑(TopCat.Presheaf.stalk (Q n).val.presheaf x)) :=
   IsColimit.coconePointsIsoOfNatIso (natIsColimitStalkObjCofan Q x)
     (ModuleCat.coproductCoconeIsColimit
       (fun n : ℕ => AlgebraicGeometry.SheafOfModules.stalkObj
-        (toRingCat (Opens.grothendieckTopology ↥X) Osharp) x (Q n)))
+        (CategoryTheory.Sheaf.toRingCat (Opens.grothendieckTopology ↥X) Osharp) x (Q n)))
     (Discrete.natIso fun _ => Iso.refl _)
 
 /-- `SheafOfModules.stalkObjCoprodDirectSumIso_inv_of` for an `ℕ`-indexed family. -/
@@ -377,7 +379,7 @@ theorem natStalkObjCoprodDirectSumIso_inv_of (n : ℕ)
   have h := IsColimit.comp_coconePointsIsoOfNatIso_inv (natIsColimitStalkObjCofan Q x)
     (ModuleCat.coproductCoconeIsColimit
       (fun n : ℕ => AlgebraicGeometry.SheafOfModules.stalkObj
-        (toRingCat (Opens.grothendieckTopology ↥X) Osharp) x (Q n)))
+        (CategoryTheory.Sheaf.toRingCat (Opens.grothendieckTopology ↥X) Osharp) x (Q n)))
     (Discrete.natIso fun _ => Iso.refl _) ⟨n⟩
   exact congrArg (fun f : _ ⟶ _ => ModuleCat.Hom.hom f t) h
 
@@ -426,8 +428,8 @@ end NatCoproduct
 section Symmetric
 
 variable {X : TopCat.{u}} {Osharp : Sheaf (Opens.grothendieckTopology ↥X) CommRingCat.{u}}
-  {M : SheafOfModules.{u} (toRingCat (Opens.grothendieckTopology ↥X) Osharp)}
-  (A : GradedAlgebra.{u, u} (toRingCat (Opens.grothendieckTopology ↥X) Osharp))
+  {M : SheafOfModules.{u} (CategoryTheory.Sheaf.toRingCat (Opens.grothendieckTopology ↥X) Osharp)}
+  (A : GradedAlgebra.{u, u} (CategoryTheory.Sheaf.toRingCat (Opens.grothendieckTopology ↥X) Osharp))
   (gen : M ⟶ A.piece 1) (hA : GradedAlgebra.IsSymmetricAlgebra A gen)
 
 /-- **The comparison isomorphism of the ungraded symmetric assertion of Tag 01CH**: for a
@@ -550,9 +552,10 @@ end SheafOfModules
 /-! ### The comparison for a package of the three algebras, and on a ringed space -/
 
 namespace SheafOfModules.TensorExteriorSymmetricAlgebras
+open scoped _root_.SheafOfModules
 
 variable {X : TopCat.{u}} {Osharp : Sheaf (Opens.grothendieckTopology ↥X) CommRingCat.{u}}
-  {G : SheafOfModules.{u} (toRingCat (Opens.grothendieckTopology ↥X) Osharp)}
+  {G : SheafOfModules.{u} (CategoryTheory.Sheaf.toRingCat (Opens.grothendieckTopology ↥X) Osharp)}
 
 /-- **Tag 01CH, ungraded symmetric assertion, for a package of the three algebras of Section
 17.21.** The stalk of the sheaf of modules `symmetricAlgebraSheaf` underlying `Sym(G)` is the
@@ -570,15 +573,16 @@ noncomputable def symmetricAlgebraStalkEquiv
 end SheafOfModules.TensorExteriorSymmetricAlgebras
 
 namespace SheafOfModules
+open scoped _root_.SheafOfModules
 
-open AlgebraicGeometry RingedSpaceModuleAdjunction
+open _root_.AlgebraicGeometry RingedSpaceModuleAdjunction
 
 /-- **Tag 01CH, ungraded symmetric assertion, on a ringed space**, for the chosen package
 `SheafOfModules.ringedSpaceAlgebras` of the three algebras of Section 17.21: the stalk of the
 symmetric algebra of a sheaf of modules on a ringed space is the symmetric algebra of the stalk.
 This is the form Section 17.21 states its lemmas in. -/
 noncomputable def ringedSpaceSymmetricAlgebraStalkEquiv (Y : RingedSpace.{u, u})
-    (G : SheafOfModules.{u} (toRingCat (Opens.grothendieckTopology ↥Y.carrier) Y.sheaf))
+    (G : SheafOfModules.{u} (CategoryTheory.Sheaf.toRingCat (Opens.grothendieckTopology ↥Y.carrier) Y.sheaf))
     (x : ↥Y.carrier) :
     ↑(TopCat.Presheaf.stalk (ringedSpaceAlgebras Y G).symmetricAlgebraSheaf.val.presheaf x)
         ≃ₗ[↑(TopCat.Presheaf.stalk Y.sheaf.obj x)]
@@ -589,3 +593,4 @@ noncomputable def ringedSpaceSymmetricAlgebraStalkEquiv (Y : RingedSpace.{u, u})
 end SheafOfModules
 
 end
+end Stacks

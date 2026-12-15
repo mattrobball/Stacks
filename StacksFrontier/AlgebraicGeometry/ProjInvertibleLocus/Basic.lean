@@ -129,8 +129,8 @@ of `AlgebraicGeometry.ProjectiveSpectrum.Proj.twistGrading`; it is
 `Stacks.GradedModule.lid_mem_twistGrading`, the two gradings being definitionally equal. -/
 theorem twistMultiplication_preserves_grading (a b i : ℤ) (z : S ⊗[S] S)
     (hz : z ∈ Stacks.GradedModule.tensorGrading
-      (twistGrading (S := S) 𝒮 a) (twistGrading (S := S) 𝒮 b) i) :
-    (TensorProduct.lid S S).toLinearMap z ∈ twistGrading (S := S) 𝒮 (a + b) i :=
+      (ProjectiveSpectrum.Proj.twistGrading (S := S) 𝒮 a) (ProjectiveSpectrum.Proj.twistGrading (S := S) 𝒮 b) i) :
+    (TensorProduct.lid S S).toLinearMap z ∈ ProjectiveSpectrum.Proj.twistGrading (S := S) 𝒮 (a + b) i :=
   Stacks.GradedModule.lid_mem_twistGrading 𝒮 a b i z hz
 
 /-- The canonical multiplication map `𝒪(a) ⊗ 𝒪(b) → 𝒪(a+b)` on `Proj S`: the associated-sheaf
@@ -138,18 +138,18 @@ tensor map followed by the sheaf map induced by multiplication `S(a) ⊗ S(b) �
 noncomputable def twistMultiplicationMap (a b : ℤ) :
     (((Stacks.SheafOfModules.Tensor.sheafTensor ⟨(((AlgebraicGeometry.Proj
       𝒮).toRingedSpace)).presheaf, (((AlgebraicGeometry.Proj
-      𝒮).toRingedSpace)).IsSheaf⟩).obj ((twistingSheaf 𝒮 a))).obj ((twistingSheaf 𝒮 b))) ⟶
-        twistingSheaf 𝒮 (a + b) := by
+      𝒮).toRingedSpace)).IsSheaf⟩).obj ((ProjectiveSpectrum.Proj.twistingSheaf 𝒮 a))).obj ((ProjectiveSpectrum.Proj.twistingSheaf 𝒮 b))) ⟶
+        ProjectiveSpectrum.Proj.twistingSheaf 𝒮 (a + b) := by
   letI := tensorGrading_decomposition (S := S) 𝒮
-    (twistGrading (S := S) 𝒮 a) (twistGrading (S := S) 𝒮 b)
+    (ProjectiveSpectrum.Proj.twistGrading (S := S) 𝒮 a) (ProjectiveSpectrum.Proj.twistGrading (S := S) 𝒮 b)
   letI := tensorGrading_gradedSMul (S := S) 𝒮
-    (twistGrading (S := S) 𝒮 a) (twistGrading (S := S) 𝒮 b)
+    (ProjectiveSpectrum.Proj.twistGrading (S := S) 𝒮 a) (ProjectiveSpectrum.Proj.twistGrading (S := S) 𝒮 b)
   exact associatedModuleSheafTensorMap 𝒮
-      (twistGrading (S := S) 𝒮 a) (twistGrading (S := S) 𝒮 b) ≫
+      (ProjectiveSpectrum.Proj.twistGrading (S := S) 𝒮 a) (ProjectiveSpectrum.Proj.twistGrading (S := S) 𝒮 b) ≫
     associatedModuleSheafMap 𝒮
       (Stacks.GradedModule.tensorGrading
-        (twistGrading (S := S) 𝒮 a) (twistGrading (S := S) 𝒮 b))
-      (twistGrading (S := S) 𝒮 (a + b))
+        (ProjectiveSpectrum.Proj.twistGrading (S := S) 𝒮 a) (ProjectiveSpectrum.Proj.twistGrading (S := S) 𝒮 b))
+      (ProjectiveSpectrum.Proj.twistGrading (S := S) 𝒮 (a + b))
       (TensorProduct.lid S S).toLinearMap
       (twistMultiplication_preserves_grading 𝒮 a b)
 
@@ -161,8 +161,8 @@ add_to_stacks 01MO twistMultiplicationMap
 invertible, and the canonical multiplication maps between them restrict to isomorphisms. -/
 def IsGoodOpen (d : ℕ) (U : (AlgebraicGeometry.Proj 𝒮).Opens) : Prop :=
   (∀ n : ℤ,
-    SheafOfModules.IsInvertible U.toScheme.presheaf U.toScheme.ringCatSheaf.property
-      ((Scheme.Modules.pullback U.ι).obj (twistingSheaf 𝒮 ((d : ℤ) * n)))) ∧
+    Stacks.SheafOfModules.IsInvertible U.toScheme.presheaf U.toScheme.ringCatSheaf.property
+      ((Scheme.Modules.pullback U.ι).obj (ProjectiveSpectrum.Proj.twistingSheaf 𝒮 ((d : ℤ) * n)))) ∧
   (∀ n m : ℤ,
     IsIso ((Scheme.Modules.restrictFunctor U.ι).map
       (twistMultiplicationMap 𝒮 ((d : ℤ) * n) ((d : ℤ) * m))))
@@ -194,11 +194,11 @@ restriction to the standard open `D₊(pq)`: it is trivialized there by `(p/q)^n
 on `d` is needed. -/
 theorem isInvertible_pullback_twistingSheaf_basicOpen_mul (hp : p ∈ 𝒮 (e + d)) (hq : q ∈ 𝒮 e)
     (n : ℤ) :
-    SheafOfModules.IsInvertible
+    Stacks.SheafOfModules.IsInvertible
       (AlgebraicGeometry.Proj.basicOpen 𝒮 (p * q)).toScheme.presheaf
       (AlgebraicGeometry.Proj.basicOpen 𝒮 (p * q)).toScheme.ringCatSheaf.property
       ((Scheme.Modules.pullback (AlgebraicGeometry.Proj.basicOpen 𝒮 (p * q)).ι).obj
-        (twistingSheaf 𝒮 ((d : ℤ) * n))) :=
+        (ProjectiveSpectrum.Proj.twistingSheaf 𝒮 ((d : ℤ) * n))) :=
   isInvertible_pullback_of_iso_unit _ _
     (ratioOverIsoUnit 𝒮 hp hq (mul_comm (n : ℤ) (d : ℤ)))
 

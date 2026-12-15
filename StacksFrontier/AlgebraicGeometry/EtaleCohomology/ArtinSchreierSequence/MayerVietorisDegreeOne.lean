@@ -58,7 +58,7 @@ theorem coverSequence_shortExact : (coverSequence U V).ShortExact :=
 
 /-- A class pulled back along `S.g` that vanishes is the connecting class of some map. -/
 private theorem exists_extClass_comp_mk₀_eq {C : Type*} [Category* C] [Abelian C] [HasExt.{w} C]
-    {S : ShortComplex C} (hS : S.ShortExact) {F : C} (y : Ext S.X₃ F 1)
+    {S : ShortComplex C} (hS : S.ShortExact) {F : C} (y : Abelian.Ext S.X₃ F 1)
     (hy : (Ext.mk₀ S.g).comp y (zero_add 1) = 0) :
     ∃ s : S.X₁ ⟶ F, hS.extClass.comp (Ext.mk₀ s) (add_zero 1) = y := by
   obtain ⟨x₁, hx₁⟩ := Ext.contravariant_sequence_exact₃ hS F y hy (show 1 + 0 = 1 from rfl)
@@ -97,7 +97,7 @@ theorem coverDelta_apply (s : (coverSequence U V).X₁ ⟶ F) :
 
 /-- **Every class of `H¹(X, F)` is a Mayer–Vietoris coboundary** when
 `Ext¹(j_{U!} ℤ ⊕ j_{V!} ℤ, F) = 0`. -/
-theorem exists_coverDelta_eq (h : Subsingleton (Ext.{w} (coverSequence U V).X₂ F 1))
+theorem exists_coverDelta_eq (h : Subsingleton (Abelian.Ext.{w} (coverSequence U V).X₂ F 1))
     (y : Sheaf.H.{w} F 1) : ∃ s, coverDelta U V hUV F s = y := by
   obtain ⟨s, hs⟩ := exists_extClass_comp_mk₀_eq (coverSequence_shortExact U V hUV) y (h.elim _ _)
   exact ⟨s, (coverDelta_apply U V hUV F s).trans hs⟩
@@ -156,11 +156,11 @@ omit [HasExt.{w} (Sheaf X.smallEtaleTopology AddCommGrpCat.{u + 1})] in
 /-- **Every class of `H¹(Y, F')` is a coboundary of the inverse image of the Mayer–Vietoris
 sequence** when `Ext¹(g^{-1}(j_{U!} ℤ ⊕ j_{V!} ℤ), F') = 0`. -/
 theorem exists_coverDeltaInverseImage_eq
-    (h : Subsingleton (Ext.{w} ((etaleAbelianInverseImage.{u, 0} g).obj (coverSequence U V).X₂)
+    (h : Subsingleton (Abelian.Ext.{w} ((etaleAbelianInverseImage.{u, 0} g).obj (coverSequence U V).X₂)
       F' 1))
     (y : Sheaf.H.{w} F' 1) : ∃ t, coverDeltaInverseImage U V hUV g F' t = y := by
   let ι := (etaleAbelianInverseImageConstantIso.{u, 0} g).app (AddCommGrpCat.of (ULift ℤ))
-  let y' : Ext.{w} ((etaleAbelianInverseImage.{u, 0} g).obj (coverSequence U V).X₃) F' 1 :=
+  let y' : Abelian.Ext.{w} ((etaleAbelianInverseImage.{u, 0} g).obj (coverSequence U V).X₃) F' 1 :=
     (Ext.mk₀ ι.hom).comp y (zero_add 1)
   obtain ⟨t, hx₁⟩ := exists_extClass_comp_mk₀_eq (coverSequence_map_shortExact U V hUV g) y'
     (h.elim _ _)

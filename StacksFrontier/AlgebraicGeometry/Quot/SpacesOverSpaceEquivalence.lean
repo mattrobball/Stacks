@@ -52,15 +52,17 @@ As in Stacks 0D1E, everything is relative to the base scheme `S` of the big fppf
 * [Stacks Project, Tag 0E93](https://stacks.math.columbia.edu/tag/0E93)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 namespace AlgebraicGeometry.SpacesOverSpace
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S) (T : AlgebraicSpaces B S hS)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S) (T : AlgebraicSpaces B S hS)
 
 /-- Being of finite presentation, as a property of morphisms of algebraic spaces over `S`. -/
 abbrev finitePresentationProperty : MorphismProperty (AlgebraicSpaces B S hS) :=
@@ -133,3 +135,4 @@ theorem spacesOverSpace_isEquivalence :
 end AlgebraicGeometry.SpacesOverSpace
 
 end
+end Stacks

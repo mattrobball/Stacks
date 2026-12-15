@@ -150,7 +150,7 @@ def twistedUnit (k : Y ⟶ T) (p : Y ⟶ X) (F : X.Modules) (b : Γ(T, ⊤)) :
     F ⟶ (Scheme.Modules.pushforward p).obj ((Scheme.Modules.pullback p).obj F) :=
   (Scheme.Modules.pullbackPushforwardAdjunction p).unit.app F ≫
     (Scheme.Modules.pushforward p).map
-      ((Scheme.smulEnd Y ((k.appLE ⊤ ⊤ (le_preimage_top k ⊤)).hom b)).asHom.app _)
+      ((AlgebraicGeometry.Scheme.smulEnd Y ((k.appLE ⊤ ⊤ (le_preimage_top k ⊤)).hom b)).asHom.app _)
 
 /-- On sections over `U`, the twisted unit sends `x` to `b • p^* x`. -/
 theorem twistedUnit_app (k : Y ⟶ T) (p : Y ⟶ X) (F : X.Modules) (b : Γ(T, ⊤)) (U : X.Opens)
@@ -336,7 +336,7 @@ the trace of `f` is multiplication by `f(b)`. -/
 theorem twistedUnit_comp_trace (f : letI := baseAlgebra q; Γ(T, ⊤) →ₗ[Γ(S, ⊤)] Γ(S, ⊤))
     (b : Γ(T, ⊤)) :
     twistedUnit k p F b ≫ trace H F f =
-      (Scheme.smulEnd X ((iX.appLE ⊤ ⊤ (le_preimage_top iX ⊤)).hom (f b))).asHom.app F := by
+      (AlgebraicGeometry.Scheme.smulEnd X ((iX.appLE ⊤ ⊤ (le_preimage_top iX ⊤)).hom (f b))).asHom.app F := by
   let := baseAlgebra q
   ext U x
   let := baseModule iX F U
@@ -411,16 +411,16 @@ variable {A B C : Type*} [Category* A] [Category* B] [Category* C]
 omit [EnoughInjectives B] in
 /-- The forward map of `rightDerivedFunctorPlusObjSingleIso F X hX`, written out as a
 composite. -/
-theorem rightDerivedFunctorPlusObjSingleIso_hom (X : A) (hX : F.rightAcyclic X)
+theorem rightDerivedFunctorPlusObjSingleIso_hom (X : A) (hX : (CategoryTheory.Functor.rightAcyclic F X))
     [IsIso (F.rightDerivedFunctorPlusUnith.app ((HomotopyCategory.Plus.singleFunctor A 0).obj X))] :
     (rightDerivedFunctorPlusObjSingleIso F X hX).hom =
-      F.rightDerivedFunctorPlus.map ((Functor.singleFunctorPlusIsoCompQh (A := A) 0).hom.app X) ≫
+      F.rightDerivedFunctorPlus.map ((CategoryTheory.Functor.singleFunctorPlusIsoCompQh (A := A) 0).hom.app X) ≫
         inv (F.rightDerivedFunctorPlusUnith.app ((HomotopyCategory.Plus.singleFunctor A 0).obj X)) ≫
-        F.mapSingleFunctorCompQhIso.hom.app X := rfl
+        (CategoryTheory.Functor.mapSingleFunctorCompQhIso F).hom.app X := rfl
 
 omit [EnoughInjectives B] in
 /-- At an `F`-acyclic object `X`, the unit of `RF` is invertible at `X[0]`. -/
-private theorem isIso_rightDerivedFunctorPlusUnith_app_single (X : A) (hX : F.rightAcyclic X) :
+private theorem isIso_rightDerivedFunctorPlusUnith_app_single (X : A) (hX : (CategoryTheory.Functor.rightAcyclic F X)) :
     IsIso (F.rightDerivedFunctorPlusUnith.app
       ((HomotopyCategory.Plus.singleFunctor A 0).obj X)) := by
   have hX' : IsIso (((F.mapHomotopyCategoryPlus ⋙ DerivedCategory.Plus.Qh).totalRightDerivedUnit
@@ -444,17 +444,17 @@ omit [EnoughInjectives B] in
 /-- The isomorphism `rightDerivedFunctorPlusObjSingleIso` is natural in the `F`-acyclic
 object. -/
 theorem rightDerivedFunctorPlusObjSingleIso_hom_naturality {X X' : A} (φ : X ⟶ X')
-    (hX : F.rightAcyclic X) (hX' : F.rightAcyclic X') :
+    (hX : (CategoryTheory.Functor.rightAcyclic F X)) (hX' : (CategoryTheory.Functor.rightAcyclic F X')) :
     F.rightDerivedFunctorPlus.map ((DerivedCategory.Plus.singleFunctor A 0).map φ) ≫
         (rightDerivedFunctorPlusObjSingleIso F X' hX').hom =
       (rightDerivedFunctorPlusObjSingleIso F X hX).hom ≫
         (DerivedCategory.Plus.singleFunctor B 0).map (F.map φ) := by
   have := isIso_rightDerivedFunctorPlusUnith_app_single F X hX
   have := isIso_rightDerivedFunctorPlusUnith_app_single F X' hX'
-  have hα := (Functor.singleFunctorPlusIsoCompQh (A := A) 0).hom.naturality φ
+  have hα := (CategoryTheory.Functor.singleFunctorPlusIsoCompQh (A := A) 0).hom.naturality φ
   have hu := F.rightDerivedFunctorPlusUnith.naturality
     ((HomotopyCategory.Plus.singleFunctor A 0).map φ)
-  have hβ := (F.mapSingleFunctorCompQhIso).hom.naturality φ
+  have hβ := ((CategoryTheory.Functor.mapSingleFunctorCompQhIso F)).hom.naturality φ
   have hu' : F.rightDerivedFunctorPlus.map
         (DerivedCategory.Plus.Qh.map ((HomotopyCategory.Plus.singleFunctor A 0).map φ)) ≫
       inv (F.rightDerivedFunctorPlusUnith.app ((HomotopyCategory.Plus.singleFunctor A 0).obj X')) =
@@ -472,11 +472,11 @@ theorem rightDerivedFunctorPlusObjSingleIso_hom_naturality {X X' : A} (φ : X �
 /-- The isomorphism `rightDerivedPlusCollapseIso`, `R⁺(F ⋙ G) X ≅ R⁺G (F X)` for an `F`-acyclic
 `X`, is natural in `X`. -/
 theorem rightDerivedPlusCollapseIso_hom_naturality
-    (hFG : ∀ I : A, Injective I → G.rightAcyclic (F.obj I)) {X X' : A} (φ : X ⟶ X')
-    (hX : F.rightAcyclic X) (hX' : F.rightAcyclic X') (n : ℤ) :
-    ((F ⋙ G).rightDerivedPlus n).map φ ≫ (rightDerivedPlusCollapseIso F G hFG X' hX' n).hom =
-      (rightDerivedPlusCollapseIso F G hFG X hX n).hom ≫ (G.rightDerivedPlus n).map (F.map φ) := by
-  simp only [Functor.rightDerivedPlus, Functor.comp_map, rightDerivedPlusCollapseIso,
+    (hFG : ∀ I : A, Injective I → (CategoryTheory.Functor.rightAcyclic G (F.obj I))) {X X' : A} (φ : X ⟶ X')
+    (hX : (CategoryTheory.Functor.rightAcyclic F X)) (hX' : (CategoryTheory.Functor.rightAcyclic F X')) (n : ℤ) :
+    ((CategoryTheory.Functor.rightDerivedPlus (F ⋙ G) n)).map φ ≫ (rightDerivedPlusCollapseIso F G hFG X' hX' n).hom =
+      (rightDerivedPlusCollapseIso F G hFG X hX n).hom ≫ ((CategoryTheory.Functor.rightDerivedPlus G n)).map (F.map φ) := by
+  simp only [CategoryTheory.Functor.rightDerivedPlus, Functor.comp_map, rightDerivedPlusCollapseIso,
     Functor.mapIso_hom, Iso.trans_hom, Iso.app_hom, ← Functor.map_comp]
   congr 1
   have hc := (Stacks.Cohomology.DerivedPushforwardSections.compIso F G hFG).hom.naturality
@@ -489,8 +489,8 @@ theorem rightDerivedPlusCollapseIso_hom_naturality
 /-- The isomorphism `rightDerivedCollapseIso`, `Rⁿ(F ⋙ G) X ≅ RⁿG (F X)` for an `F`-acyclic `X`,
 is natural in `X`. -/
 theorem rightDerivedCollapseIso_hom_naturality
-    (hFG : ∀ I : A, Injective I → G.rightAcyclic (F.obj I)) {X X' : A} (φ : X ⟶ X')
-    (hX : F.rightAcyclic X) (hX' : F.rightAcyclic X') (n : ℕ) :
+    (hFG : ∀ I : A, Injective I → (CategoryTheory.Functor.rightAcyclic G (F.obj I))) {X X' : A} (φ : X ⟶ X')
+    (hX : (CategoryTheory.Functor.rightAcyclic F X)) (hX' : (CategoryTheory.Functor.rightAcyclic F X')) (n : ℕ) :
     ((F ⋙ G).rightDerived n).map φ ≫ (rightDerivedCollapseIso F G hFG X' hX' n).hom =
       (rightDerivedCollapseIso F G hFG X hX n).hom ≫ (G.rightDerived n).map (F.map φ) := by
   simp only [rightDerivedCollapseIso, Iso.trans_hom, Iso.symm_hom, Iso.app_hom, Iso.app_inv,
@@ -653,19 +653,19 @@ theorem smul_cohomologyIsoPushforward_inv [IsAffineHom p] (G : Y.Modules) [G.IsQ
         ((moduleGlobalSections Y).rightDerived n).obj G) =
       (cohomologyIsoPushforward p G n).inv.hom
         ((((moduleGlobalSections X).rightDerived n).map
-          ((Scheme.Modules.pushforward p).map ((Scheme.smulEnd Y r).asHom.app G))).hom w) := by
+          ((Scheme.Modules.pushforward p).map ((AlgebraicGeometry.Scheme.smulEnd Y r).asHom.app G))).hom w) := by
   have hnat := cohomologyIsoPushforward_hom_naturality p (F := G) (F' := G)
-    ((Scheme.smulEnd Y r).asHom.app G) n
+    ((AlgebraicGeometry.Scheme.smulEnd Y r).asHom.app G) n
   have hinv : (cohomologyIsoPushforward p G n).inv ≫
       (ModuleCat.restrictScalars p.appTop.hom).map
-        (((moduleGlobalSections Y).rightDerived n).map ((Scheme.smulEnd Y r).asHom.app G)) =
+        (((moduleGlobalSections Y).rightDerived n).map ((AlgebraicGeometry.Scheme.smulEnd Y r).asHom.app G)) =
       ((moduleGlobalSections X).rightDerived n).map
-          ((Scheme.Modules.pushforward p).map ((Scheme.smulEnd Y r).asHom.app G)) ≫
+          ((Scheme.Modules.pushforward p).map ((AlgebraicGeometry.Scheme.smulEnd Y r).asHom.app G)) ≫
         (cohomologyIsoPushforward p G n).inv := by
     rw [Iso.inv_comp_eq, ← Category.assoc, ← hnat, Category.assoc, Iso.hom_inv_id,
       Category.comp_id]
   refine Eq.trans ?_ (congrArg (fun h => h.hom w) hinv)
-  exact (Scheme.rightDerived_sectionsFunctor_map_smulEnd_apply Y r n G _).symm
+  exact (AlgebraicGeometry.Scheme.rightDerived_sectionsFunctor_map_smulEnd_apply Y r n G _).symm
 
 /-- The pullback of a class, multiplied by a function `b` on `T`, is the cohomology of the
 twisted unit applied to the class. -/
@@ -811,7 +811,7 @@ theorem cohomologyBaseChangeInv_cohomologyBaseChangeLinearMap_tmul
     intro j
     rw [← LinearMap.comp_apply, ← ModuleCat.hom_comp, ← Functor.map_comp,
       twistedUnit_comp_trace]
-    exact Scheme.rightDerived_sectionsFunctor_map_smulEnd_apply X _ n F _
+    exact AlgebraicGeometry.Scheme.rightDerived_sectionsFunctor_map_smulEnd_apply X _ n F _
   rw [cohomologyBaseChangeInv_apply, h0, Finset.sum_congr rfl fun j _ => by rw [h1 j],
     ← Finset.sum_congr rfl fun j _ => TensorProduct.smul_tmul (f j b) (e j) x,
     ← TensorProduct.sum_tmul, he]

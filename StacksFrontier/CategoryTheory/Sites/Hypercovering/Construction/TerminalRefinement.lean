@@ -69,7 +69,7 @@ variable {C : Type u} [Category.{v} C] [HasEqualizers C] [HasPullbacks C]
 and nonempty, and products of pairs are available. -/
 instance hasProductsOfShape_simplexPowerIndex (k : ℕ) (m : SimplexCategoryᵒᵖ) :
     HasProductsOfShape ((simplexPowerIndex.{max w u v} k).obj m.unop) C :=
-  hasProductsOfShape_of_finite_of_elem _ _ (nonempty_simplexPowerIndex_obj k m.unop).some
+  Limits.hasProductsOfShape_of_finite_of_elem _ _ (nonempty_simplexPowerIndex_obj k m.unop).some
 
 /-- The products over the coordinates of `C[k]` exist in `SR(C)`: products of pairs of
 semi-representable objects exist, and the index sets are finite and nonempty, so no terminal
@@ -77,14 +77,14 @@ object -- which `SR(C)` has only when `C` does -- is needed. -/
 instance hasProductsOfShape_simplexPowerIndex_formalCoproduct (k : ℕ) (m : SimplexCategoryᵒᵖ) :
     HasProductsOfShape ((simplexPowerIndex.{max w u v} k).obj m.unop)
       (FormalCoproduct.{max w u v} C) :=
-  hasProductsOfShape_of_finite_of_elem _ _ (nonempty_simplexPowerIndex_obj k m.unop).some
+  Limits.hasProductsOfShape_of_finite_of_elem _ _ (nonempty_simplexPowerIndex_obj k m.unop).some
 
 /-- The products over the coordinates of `C[k]` exist in `SR(C, *)`. -/
 instance hasProductsOfShape_simplexPowerIndex_formalCoproduct_over (k : ℕ)
     (m : SimplexCategoryᵒᵖ) :
     HasProductsOfShape ((simplexPowerIndex.{max w u v} k).obj m.unop)
       (FormalCoproduct.{max w u v} (Over (⊤_ (Cᵒᵖ ⥤ Type (max w u v))))) :=
-  hasProductsOfShape_of_finite_of_elem _ _ (nonempty_simplexPowerIndex_obj k m.unop).some
+  Limits.hasProductsOfShape_of_finite_of_elem _ _ (nonempty_simplexPowerIndex_obj k m.unop).some
 
 /-- **The Yoneda embedding of semi-representable objects preserves the products that the
 refinement of [Stacks, Tag 01GJ] is built from.** -/

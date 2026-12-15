@@ -127,7 +127,7 @@ def CohomologyVanishingQuasiCompactOpenInAffine : Prop :=
     (∀ a : A, IsNoetherianRing (A.presheaf.stalk a)) →
     (∀ a : A, Ring.KrullDimLE 1 (A.presheaf.stalk a)) →
       ∀ (G : T.Modules), G.IsQuasicoherent → ∀ n : ℕ, 0 < n →
-        IsZero (((moduleGlobalSections T).rightDerivedPlus (n : ℤ)).obj G)
+        IsZero (((CategoryTheory.Functor.rightDerivedPlus (Cohomology.AffineBase.moduleGlobalSections T) (n : ℤ))).obj G)
 
 /-! ### Tag 09N8 from the absolute hypothesis -/
 

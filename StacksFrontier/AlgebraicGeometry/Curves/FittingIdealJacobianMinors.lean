@@ -138,7 +138,7 @@ theorem fittingIdeal_kaehlerDifferential_eq_minorIdeal_jacobian {R : Type u} {S 
           fun (j : Fin m) => ((1 : S) ⊗ₜ[P.toExtension.Ring]
             (D R P.toExtension.Ring) (P.relation j))))
         = Set.range fun (j : Fin m) (i : Fin n) => A i j :=
-      congrArg Set.range (funext fun j => hEapply (P.relation j))
+      congrArg Set.range (_root_.funext fun j => hEapply (P.relation j))
     rw [hker, range_cotangentComplex_eq_span_tmul_D P.relation P.span_range_relation_eq_ker,
       Submodule.map_span, ← Set.range_comp]
     exact congrArg (Submodule.span S) hsetE

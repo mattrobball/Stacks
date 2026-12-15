@@ -41,9 +41,10 @@ applies.
 * [Stacks Project, Tag 07X1](https://stacks.math.columbia.edu/tag/07X1)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory TensorProduct
+open _root_.CategoryTheory _root_.TensorProduct
 
 universe u v₁ u₁
 
@@ -396,3 +397,4 @@ end Criterion
 end Deformation
 
 end
+end Stacks

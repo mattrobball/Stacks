@@ -62,13 +62,15 @@ at the standard derived category throughout.
 * [Stacks Project, Tag 05TE](https://stacks.math.columbia.edu/tag/05TE)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits ComplexShape
+open _root_.CategoryTheory _root_.CategoryTheory.Limits ComplexShape
 
 universe v v' u u'
 
 namespace CochainComplex.CartanEilenbergResolution
+open scoped _root_.CochainComplex
 
 variable {A : Type u} {B : Type u'} [Category.{v} A] [Category.{v'} B] [Abelian A] [Abelian B]
 
@@ -85,13 +87,13 @@ attribute [local instance] CategoryTheory.Functor.commShiftRightDerivedFunctorPl
 `RF : D⁺(𝒜) ⥤ D⁺(ℬ)` and the degree-`q` homology functor of `D⁺(ℬ)`.  The outer two are additive
 for every `q`, and `RF` is additive because it is triangulated, [Stacks, Tag 0159]; so the
 degree is irrelevant.  Named because instance search does not find it on its own. -/
-instance additive_rightDerivedPlus (q : ℤ) : (F.rightDerivedPlus q).Additive := by
+instance additive_rightDerivedPlus (q : ℤ) : ((CategoryTheory.Functor.rightDerivedPlus F q)).Additive := by
   change (DerivedCategory.Plus.singleFunctor A 0 ⋙ F.rightDerivedFunctorPlus ⋙
     DerivedCategory.Plus.homologyFunctor B q).Additive
   infer_instance
 
 variable {K : CochainComplex A ℤ} (hK : CochainComplex.plus A K)
-  (I : K.CartanEilenbergResolution)
+  (I : (CartanEilenbergResolution K))
 
 include hK in
 /-- **The rows of `F` applied to a Cartan-Eilenberg resolution compute `R^q F`.**  The complex
@@ -110,10 +112,11 @@ theorem nonempty_rowHomologyIso_rightDerivedPlus
     Nonempty (HomologicalComplex₃.rowHomology
         (((F.mapHomologicalComplex (ComplexShape.up ℤ)).mapHomologicalComplex
           (ComplexShape.up ℤ)).obj I.bicomplex) q ≅
-      ((F.rightDerivedPlus q).mapHomologicalComplex (ComplexShape.up ℤ)).obj K) := by
+      (((CategoryTheory.Functor.rightDerivedPlus F q)).mapHomologicalComplex (ComplexShape.up ℤ)).obj K) := by
   obtain ⟨e, he⟩ := (exists_homologyIso_rightDerivedPlus F hK I).1 q
   exact ⟨HomologicalComplex.Hom.isoOfComponents e fun p p' _ => (he p p').symm⟩
 
 end CochainComplex.CartanEilenbergResolution
 
 end
+end Stacks

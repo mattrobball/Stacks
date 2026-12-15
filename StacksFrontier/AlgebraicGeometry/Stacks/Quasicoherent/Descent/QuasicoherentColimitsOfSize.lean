@@ -141,23 +141,25 @@ taken at the fppf topology — friction, not an obstruction.)
 * [Stacks Project, Tag 03DX](https://stacks.math.columbia.edu/tag/03DX)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe uK vK u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 namespace BigFppfOver
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **Stacks 03DV at the big fppf site of `S`**, as a hypothesis: the associated module of a
 quasi-coherent `𝒪_S`-module is quasi-coherent on `(Sch/S)_fppf`. -/
 public abbrev AssociatedModuleIsQuasicoherent : Prop :=
   ∀ M : (SheafOfModules.isQuasicoherent S.ringCatSheaf).FullSubcategory,
-    ((associatedModuleQcoh B S hS).obj M).IsQuasicoherentOnSite
+    (SheafOfModules.IsQuasicoherentOnSite ((associatedModuleQcoh B S hS).obj M))
 
 /-- **Stacks 03DX (1) at the big fppf site of `S`**, as a hypothesis: every quasi-coherent
 module on `(Sch/S)_fppf` is isomorphic to an `𝓕^a` for a quasi-coherent `𝒪_S`-module `𝓕`. -/
@@ -184,7 +186,7 @@ public theorem isClosedUnderColimitsOfShape_isQuasicoherentOnSite
       (structureSheaf B S hS)).IsClosedUnderColimitsOfShape K := by
   have := hasColimitsOfShape_isQuasicoherent S K
   have := preservesColimitsOfShape_associatedModuleQcoh B S hS K
-  exact SheafOfModules.isClosedUnderColimitsOfShape_isQuasicoherentOnSite
+  exact Root.SheafOfModules.isClosedUnderColimitsOfShape_isQuasicoherentOnSite
     (associatedModuleQcoh B S hS) K hF hsurj
 
 /-- **Stacks 0GNC (1)** for `τ = fppf`, over the same hypotheses: a direct sum of quasi-coherent
@@ -252,9 +254,9 @@ end BigFppfOver
 
 namespace FibredSite
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
   {𝒳 : Type (u + 1)} [Category.{u} 𝒳] [EssentiallySmall.{u} 𝒳]
-  (p : 𝒳 ⥤ BigFppfOver B S hS) (hp : p.IsFiberedInGroupoids)
+  (p : 𝒳 ⥤ BigFppfOver B S hS) (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p))
 
 /-- **Stacks 06WN (1), the existence half**, for the fppf topology and over the closure of
 quasi-coherence under colimits.  Quasi-coherent modules on the associated fppf site of an
@@ -293,3 +295,4 @@ end FibredSite
 end AlgebraicGeometry
 
 end
+end Stacks

@@ -64,7 +64,7 @@ them in order for the statement to be typed.
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits TopologicalSpace Opposite
-open ExtensionByZeroModules
+open _root_.Stacks.ExtensionByZeroModules
 
 universe w u
 
@@ -126,7 +126,7 @@ theorem isIso_of_isIso_jStar_mapDerivedCategory_map {ι : Type*} (U : ι → Ope
   rw [DerivedCategory.isIso_iff]
   intro n
   refine isIso_of_isIso_jStar_map_of_iSup_eq_top O U hU _ fun i => ?_
-  exact ((jStar (U i) O).isIso_mapDerivedCategory_map_iff f).mp (h i) n
+  exact ((CategoryTheory.Functor.isIso_mapDerivedCategory_map_iff (jStar (U i) O) f)).mp (h i) n
 
 end Stacks.Cohomology
 

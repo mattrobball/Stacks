@@ -54,6 +54,7 @@ and direct images are available on both sides:
 * [Stacks Project, Tag 073M](https://stacks.math.columbia.edu/tag/073M)
 -/
 
+namespace Stacks
 attribute [local instance high]
   CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
   CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
@@ -66,9 +67,10 @@ attribute [local instance] AlgebraicGeometry.Stack.liftedAffineEtaleHom_fsharp_i
 
 @[expose] public noncomputable section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 open Stacks.Cohomology.SubsiteQuasiCoherentEquivalence
 
@@ -76,10 +78,10 @@ universe u v w t
 
 section
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
-  {𝒳 : Type v} [Category.{w} 𝒳] (p : 𝒳 ⥤ BigFppfOver B S hS) (hp : p.IsFiberedInGroupoids)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
+  {𝒳 : Type v} [Category.{w} 𝒳] (p : 𝒳 ⥤ BigFppfOver B S hS) (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p))
   (F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u) (hF : IsAlgebraicSpace B S hS F)
-  (e : StacksRepresentableCFG.EquivalenceOver p (presheafOfCategories (F ⋙ typeToCat)).p)
+  (e : StacksRepresentableCFG.EquivalenceOver p (CategoryTheory.presheafOfCategories (F ⋙ typeToCat)).p)
 
 /-- **The middle step of Stacks 0H0K**: on the 0GZS subcategories, the direct image `f_*` along
 the morphism `f : X↑ ⟶ Y↑` of `AlgebraicGeometry.Stack.liftedAffineEtaleHom` (the affine étale
@@ -154,8 +156,8 @@ end
 is represented by an algebraic space (Stacks 04SV), there is an algebraic space `F` representing
 it with `QC(𝒳)` equivalent to `D_QCoh(O_F)`, by
 `AlgebraicGeometry.Stack.representableQuasiCoherentDerivedEquivalence`. -/
-theorem nonempty_quasiCoherentDerived_equivalence (B : BigFppfSite.{u}) (S : Scheme.{u})
-    (hS : B.Contains S) (𝒳 : CatFiberedInGroupoids.{u, v, u + 1, w} (BigFppfOver B S hS))
+theorem nonempty_quasiCoherentDerived_equivalence (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u})
+    (hS : B.Contains S) (𝒳 : CategoryTheory.CatFiberedInGroupoids.{u, v, u + 1, w} (BigFppfOver B S hS))
     (h : IsRepresentableByAlgebraicSpace B S hS 𝒳) :
     ∃ (F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u) (hF : IsAlgebraicSpace B S hS F),
       Nonempty (quasiCoherentDerived.{u, w, v, t} B S hS 𝒳.based.p ≌
@@ -167,3 +169,4 @@ theorem nonempty_quasiCoherentDerived_equivalence (B : BigFppfSite.{u}) (S : Sch
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

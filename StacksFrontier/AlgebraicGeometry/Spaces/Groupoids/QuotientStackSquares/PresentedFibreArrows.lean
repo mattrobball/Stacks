@@ -76,17 +76,19 @@ by different paths, and `rw` matches syntactically.
 * [Stacks Project, Tag 04ZN](https://stacks.math.columbia.edu/tag/04ZN)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory Opposite CategoryTheory.Pseudofunctor
+open _root_.CategoryTheory Opposite CategoryTheory.Pseudofunctor
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
 open AlgebraicGeometry.GroupoidInAlgebraicSpaces
 
-variable {C : BigFppfSite.{u}} {S : Scheme.{u}} {hS : C.Contains S}
+variable {C : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : C.Contains S}
   {B : AlgebraicSpaces C S hS} {G G' : GroupoidInAlgebraicSpaces C S hS B}
 
 /-! ### Stacks 044X (2) for the pointwise groupoid fibration -/
@@ -100,32 +102,32 @@ likewise; the first factor is full and faithful by Stacks 003Z (1) because an eq
 the second by `AlgebraicGeometry.Stack.fullyFaithful_fiberFunctor_toQuotientStack`. -/
 theorem full_and_faithful_fiberFunctor_pointwiseToQuotientStack
     (G : GroupoidInAlgebraicSpaces C S hS B) (T : BigFppfOver C S hS) :
-    (Functor.fiberFunctorOfCompEq
+    (CategoryTheory.Functor.fiberFunctorOfCompEq
         (isFibredOneMorphism_pointwiseToQuotientStack G).comp_eq T).Full ∧
-      (Functor.fiberFunctorOfCompEq
+      (CategoryTheory.Functor.fiberFunctorOfCompEq
         (isFibredOneMorphism_pointwiseToQuotientStack G).comp_eq T).Faithful := by
   obtain ⟨hff⟩ := fullyFaithful_fiberFunctor_toQuotientStack G T
-  have h2f : (Functor.fiberFunctorOfCompEq
+  have h2f : (CategoryTheory.Functor.fiberFunctorOfCompEq
     (isFibredOneMorphism_toQuotientStack G).comp_eq T).Full := hff.full
-  have h2ff : (Functor.fiberFunctorOfCompEq
+  have h2ff : (CategoryTheory.Functor.fiberFunctorOfCompEq
     (isFibredOneMorphism_toQuotientStack G).comp_eq T).Faithful := hff.faithful
   have hff1 := (quotientPrestackEquivalence G).fullyFaithfulFunctor
   have := hff1.full
   have := hff1.faithful
-  obtain ⟨h1f₀, h1ff₀⟩ := (Functor.IsFiberedInGroupoids.full_and_faithful_iff_forall_fiber
-    (presheafOfGroupoids (evaluationGroupoidFunctor G.toGroupoidInFunctors)).p
+  obtain ⟨h1f₀, h1ff₀⟩ := (CategoryTheory.Functor.IsFiberedInGroupoids.full_and_faithful_iff_forall_fiber
+    (CategoryTheory.presheafOfGroupoids (evaluationGroupoidFunctor G.toGroupoidInFunctors)).p
     (quotientPrestack G).p
-    (isFiberedInGroupoids_presheafOfGroupoids _)
+    (CategoryTheory.isFiberedInGroupoids_presheafOfGroupoids _)
     (isFiberedInGroupoids_quotientPrestack G)
     (quotientPrestackEquivalence G).functor (quotientPrestackEquivalence_comp G)).mp
     ⟨inferInstance, inferInstance⟩ T
-  have h1f : (Functor.fiberFunctorOfCompEq (quotientPrestackEquivalence_comp G) T).Full := h1f₀
-  have h1ff : (Functor.fiberFunctorOfCompEq (quotientPrestackEquivalence_comp G) T).Faithful :=
+  have h1f : (CategoryTheory.Functor.fiberFunctorOfCompEq (quotientPrestackEquivalence_comp G) T).Full := h1f₀
+  have h1ff : (CategoryTheory.Functor.fiberFunctorOfCompEq (quotientPrestackEquivalence_comp G) T).Faithful :=
     h1ff₀
-  have heq : Functor.fiberFunctorOfCompEq
+  have heq : CategoryTheory.Functor.fiberFunctorOfCompEq
         (isFibredOneMorphism_pointwiseToQuotientStack G).comp_eq T =
-      Functor.fiberFunctorOfCompEq (quotientPrestackEquivalence_comp G) T ⋙
-        Functor.fiberFunctorOfCompEq (isFibredOneMorphism_toQuotientStack G).comp_eq T := rfl
+      CategoryTheory.Functor.fiberFunctorOfCompEq (quotientPrestackEquivalence_comp G) T ⋙
+        CategoryTheory.Functor.fiberFunctorOfCompEq (isFibredOneMorphism_toQuotientStack G).comp_eq T := rfl
   rw [heq]
   exact ⟨Functor.Full.comp _ _, Functor.Faithful.comp _ _⟩
 
@@ -134,19 +136,19 @@ quotient stack**: the faithful half of Stacks 044X (2), in the shape the proof o
 it — a morphism of `R'`-points is pinned down by the transition isomorphism it induces. -/
 theorem pointwiseToQuotientStack_map_inj
     (G : GroupoidInAlgebraicSpaces C S hS B) (T : BigFppfOver C S hS)
-    {z₁ z₂ : (presheafOfGroupoids (evaluationGroupoidFunctor G.toGroupoidInFunctors)).obj}
+    {z₁ z₂ : (CategoryTheory.presheafOfGroupoids (evaluationGroupoidFunctor G.toGroupoidInFunctors)).obj}
     (ψ₁ ψ₂ : z₁ ⟶ z₂)
-    (h₁ : (presheafOfGroupoids (evaluationGroupoidFunctor G.toGroupoidInFunctors)).p.IsHomLift
+    (h₁ : (CategoryTheory.presheafOfGroupoids (evaluationGroupoidFunctor G.toGroupoidInFunctors)).p.IsHomLift
       (𝟙 T) ψ₁)
-    (h₂ : (presheafOfGroupoids (evaluationGroupoidFunctor G.toGroupoidInFunctors)).p.IsHomLift
+    (h₂ : (CategoryTheory.presheafOfGroupoids (evaluationGroupoidFunctor G.toGroupoidInFunctors)).p.IsHomLift
       (𝟙 T) ψ₂)
     (h : (pointwiseToQuotientStack G).map ψ₁ = (pointwiseToQuotientStack G).map ψ₂) :
     ψ₁ = ψ₂ := by
   have hfaith := (full_and_faithful_fiberFunctor_pointwiseToQuotientStack G T).2
   have := h₁
   have := h₂
-  let P := presheafOfGroupoids (evaluationGroupoidFunctor G.toGroupoidInFunctors)
-  let FF := Functor.fiberFunctorOfCompEq
+  let P := CategoryTheory.presheafOfGroupoids (evaluationGroupoidFunctor G.toGroupoidInFunctors)
+  let FF := CategoryTheory.Functor.fiberFunctorOfCompEq
     (isFibredOneMorphism_pointwiseToQuotientStack G).comp_eq T
   let M₁ : Functor.Fiber.mk (IsHomLift.domain_eq P.p (𝟙 T) ψ₁) ⟶
       Functor.Fiber.mk (IsHomLift.codomain_eq P.p (𝟙 T) ψ₁) :=
@@ -178,12 +180,12 @@ theorem exists_evaluationArrow
     (evaluationGroupoidFunctor G.toGroupoidInFunctors ⋙ Grpd.forgetToCat).toPseudofunctor' T
   have hK : (Functor.Fiber.inducedFunctor hc).Full := inferInstance
   have hKP : (Functor.Fiber.inducedFunctor
-      (p := (presheafOfGroupoids (evaluationGroupoidFunctor G.toGroupoidInFunctors)).p) hc).Full :=
+      (p := (CategoryTheory.presheafOfGroupoids (evaluationGroupoidFunctor G.toGroupoidInFunctors)).p) hc).Full :=
     hK
   have hFF := (full_and_faithful_fiberFunctor_pointwiseToQuotientStack G T).1
   have hcomp : (Functor.Fiber.inducedFunctor
-      (p := (presheafOfGroupoids (evaluationGroupoidFunctor G.toGroupoidInFunctors)).p) hc ⋙
-      Functor.fiberFunctorOfCompEq
+      (p := (CategoryTheory.presheafOfGroupoids (evaluationGroupoidFunctor G.toGroupoidInFunctors)).p) hc ⋙
+      CategoryTheory.Functor.fiberFunctorOfCompEq
         (isFibredOneMorphism_pointwiseToQuotientStack G).comp_eq T).Full :=
     Functor.Full.comp _ _
   have := hm
@@ -230,7 +232,7 @@ theorem functorialityComparison_obj_iso_hom (φ : Hom G G')
 /-- The components of the 2-isomorphism of Stacks 046Q and of its inverse compose to the
 identity. -/
 theorem quotientStackMap_commutes_hom_inv_app (φ : Hom G G')
-    (z : (presheafOfGroupoids (evaluationGroupoidFunctor G.toGroupoidInFunctors)).obj) :
+    (z : (CategoryTheory.presheafOfGroupoids (evaluationGroupoidFunctor G.toGroupoidInFunctors)).obj) :
     (quotientStackMap_commutes φ).hom.toNatTrans.app z ≫
         (quotientStackMap_commutes φ).inv.toNatTrans.app z = 𝟙 _ :=
   NatTrans.congr_app
@@ -239,7 +241,7 @@ theorem quotientStackMap_commutes_hom_inv_app (φ : Hom G G')
 /-- **Stacks 046Q read on the pointwise presentations**: the naturality of the 2-isomorphism of
 Stacks 046Q, in the shape where both composites are spelled out. -/
 theorem quotientStackMap_commutes_naturality (φ : Hom G G')
-    {z₁ z₂ : (presheafOfGroupoids (evaluationGroupoidFunctor G.toGroupoidInFunctors)).obj}
+    {z₁ z₂ : (CategoryTheory.presheafOfGroupoids (evaluationGroupoidFunctor G.toGroupoidInFunctors)).obj}
     (ψ : z₁ ⟶ z₂) :
     (pointwiseToQuotientStack G').map ((quotientPointwiseMap φ).map ψ) ≫
         (quotientStackMap_commutes φ).hom.toNatTrans.app z₂ =
@@ -298,3 +300,4 @@ theorem squarePointwise (φ : Hom G G')
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

@@ -46,11 +46,12 @@ of `StacksFrontier.Deformation.Artin.Versality.FormalObjectApproximation` to mor
 * `exists_finiteType_versal_approximation_univ`
 -/
 
+namespace Stacks
 universe u v w uC vC uD vD uX vX uY vY
 
 @[expose] public noncomputable section
 
-open AlgebraicGeometry CategoryTheory IsLocalRing
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.IsLocalRing
 
 attribute [local implicit_reducible] CategoryTheory.BasedCategory.ofFunctor
 attribute [local implicit_reducible] CategoryTheory.Functor.Fiber
@@ -73,7 +74,7 @@ end Realization
 private theorem exists_finiteType_versal_approximation_aux_univ
     (B : AlgebraicGeometry.BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
     [IsLocallyNoetherian S]
-    (𝒳 : CatFiberedInGroupoids.{u, max u v, u + 1, max (u + 1) v w}
+    (𝒳 : CategoryTheory.CatFiberedInGroupoids.{u, max u v, u + 1, max (u + 1) v w}
       (AlgebraicGeometry.BigFppfOver B S hS))
     (ξ : Deformation.Artin.FormalObject B S hS 𝒳.val.p)
     (heffective : Deformation.Artin.FormalObject.IsEffective B S hS 𝒳.val.p
@@ -166,10 +167,10 @@ private theorem exists_finiteType_versal_approximation_aux_univ
     have hbases : Yobj.base = Rbase := hbase xR
     exact formalBase_toS_closedPoint_congr hbases step
   have hxR : 𝒳.val.p.obj xR.obj.obj =
-      siteObject B S hS hcontains Rbase.toS := by
-    simpa [siteObject, Deformation.Artin.baseOver, Rbase] using
+      AlgebraicGeometry.siteObject B S hS hcontains Rbase.toS := by
+    simpa [AlgebraicGeometry.siteObject, Deformation.Artin.baseOver, Rbase] using
       Deformation.Artin.chosenBase_eq B S hS 𝒳.val.p xR.obj
-  let xInput : 𝒳.val.p.Fiber (siteObject B S hS hcontains Rbase.toS) :=
+  let xInput : 𝒳.val.p.Fiber (AlgebraicGeometry.siteObject B S hS hcontains Rbase.toS) :=
     ⟨xR.obj.obj, hxR⟩
   let : IsNoetherianRing Rbase.R := Rbase.noetherian
   let : IsAdicComplete (maximalIdeal Rbase.R) Rbase.R := Rbase.complete
@@ -188,7 +189,7 @@ private theorem exists_finiteType_versal_approximation_aux_univ
   let := hIso
   let eξAN : ξ.level 1 ≅ xAN.val :=
     ((Deformation.Artin.FormalObject.evaluation 1).mapIso formalEquiv) ≪≫ eYRN ≪≫ asIso e
-  let V := siteObject B S hS hA fA
+  let V := AlgebraicGeometry.siteObject B S hS hA fA
   let U : Over S := (Over.post B.inclusion).obj V
   let u₀ : U.left := ⟨mA, hmA.isPrime⟩
   have hbasePoint : Deformation.Artin.basePoint U u₀ = s :=
@@ -222,7 +223,7 @@ private theorem exists_finiteType_versal_approximation_aux_univ
     StructureSheaf.IsLocalization.to_stalk (CommRingCat.of A)
       (⟨mA, hmA.isPrime⟩ : PrimeSpectrum A)
   have hL : B.Contains (Spec (.of L)) :=
-    Scheme.size_Spec_lt_of_isLocalization B.aleph0_lt_cutoff
+    AlgebraicGeometry.Scheme.size_Spec_lt_of_isLocalization B.aleph0_lt_cutoff
       B.cutoff_isStrongPrelimit mA.primeCompl L hA
   have hC : B.Contains (Spec (.of C)) :=
     contains_spec_adicCompletion B hL (maximalIdeal L)
@@ -234,10 +235,10 @@ private theorem exists_finiteType_versal_approximation_aux_univ
   let : QuasiCompact U.hom := hquasiA
   let Cbase := completedFormalBase U u₀ hu₀
   have hCn (n : ℕ) : B.Contains (Cbase.truncation n) :=
-    Scheme.size_Spec_lt_of_finiteType B.aleph0_lt_cutoff
+    AlgebraicGeometry.Scheme.size_Spec_lt_of_finiteType B.aleph0_lt_cutoff
       B.cutoff_isStrongPrelimit C (C ⧸ maximalIdeal C ^ (n + 1)) hC
   have hgCbase : g ≫ U.hom = Cbase.toS := Category.assoc _ _ _
-  let VC := siteObject B S hS hC Cbase.toS
+  let VC := AlgebraicGeometry.siteObject B S hS hC Cbase.toS
   let iC : VC ⟶ V := Over.homMk
     (ObjectProperty.homMk (X := B.obj hC) (Y := B.obj hA) g) (by
       apply ObjectProperty.hom_ext
@@ -250,7 +251,7 @@ private theorem exists_finiteType_versal_approximation_aux_univ
   have hxC : 𝒳.val.p.obj xC = Deformation.Artin.baseOver B S hS Cbase hC :=
    domain_eq_of_isHomLift 𝒳.val.p iC rC hrC
   -- The first infinitesimal neighbourhood of the completion at `u₀`, inside the site.
-  let iCN : siteObject B S hS (hCn 1) (Cbase.truncationToS 1) ⟶ VC :=
+  let iCN : AlgebraicGeometry.siteObject B S hS (hCn 1) (Cbase.truncationToS 1) ⟶ VC :=
     Over.homMk (ObjectProperty.homMk
       (AlgebraicGeometry.adicThickeningι C (maximalIdeal C) 1)) (by rfl)
   let eAC := completedLocalizationQuotientEquiv mA L 2
@@ -273,8 +274,8 @@ private theorem exists_finiteType_versal_approximation_aux_univ
       Cbase.truncationToS 1 := by
     rw [hCbaseT]
     exact comp_assoc_eq_comp_assoc _ _ _ _ heAC U.hom
-  let eCQ : siteObject B S hS (hCn 1) (Cbase.truncationToS 1) ≅
-      siteObject B S hS hAN
+  let eCQ : AlgebraicGeometry.siteObject B S hS (hCn 1) (Cbase.truncationToS 1) ≅
+      AlgebraicGeometry.siteObject B S hS hAN
         (Spec.map (CommRingCat.ofHom (Ideal.Quotient.mk (mA ^ 2))) ≫ fA) :=
     siteObjectIsoOfSpecIso (hCn 1) hAN (Cbase.truncationToS 1)
       (Spec.map (CommRingCat.ofHom (Ideal.Quotient.mk (mA ^ 2))) ≫ fA) eSpecCQ hCQw
@@ -405,7 +406,7 @@ private theorem exists_finiteType_versal_approximation_aux_univ
       AlgebraicGeometry.adicThickeningι Yp.base.R (maximalIdeal Yp.base.R) 1 ≫ Yp.base.toS
     rw [← Category.assoc, hι₁, Category.assoc, hYpToS]
   let g₁ : Deformation.Artin.truncationOver B S hS Yp.base Yp.contains 1 ≅
-      siteObject B S hS (hCn 1) (Cbase.truncationToS 1) :=
+      AlgebraicGeometry.siteObject B S hS (hCn 1) (Cbase.truncationToS 1) :=
     Over.isoMk (ObjectProperty.isoMk _ (asIso γ₁)) (by
       apply ObjectProperty.hom_ext
       exact hcomm₁)
@@ -639,7 +640,7 @@ finite-type neighbourhood, versal at a finite type point with the same residue f
 public theorem exists_finiteType_versal_approximation_univ
     (B : AlgebraicGeometry.BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
     [IsLocallyNoetherian S]
-    (𝒳 : CatFiberedInGroupoids.{u, max u v, u + 1, max (u + 1) v w}
+    (𝒳 : CategoryTheory.CatFiberedInGroupoids.{u, max u v, u + 1, max (u + 1) v w}
       (AlgebraicGeometry.BigFppfOver B S hS))
     (ξ : Deformation.Artin.FormalObject B S hS 𝒳.val.p)
     (heffective : Deformation.Artin.FormalObject.IsEffective B S hS 𝒳.val.p
@@ -686,3 +687,4 @@ public theorem exists_finiteType_versal_approximation_univ
 end Deformation.Artin
 
 end
+end Stacks

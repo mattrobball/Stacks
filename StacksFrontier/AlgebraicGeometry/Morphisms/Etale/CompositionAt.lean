@@ -36,15 +36,17 @@ points.
 * [Stacks Project, Tag 0B0E](https://stacks.math.columbia.edu/tag/0B0E)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory TopologicalSpace
+open _root_.CategoryTheory _root_.TopologicalSpace
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
-variable {X Y Z : Scheme.{u}}
+variable {X Y Z : AlgebraicGeometry.Scheme.{u}}
 
 /-- **Étaleness at a point is preserved by composition.** If `f` is étale at `x` and `g` is étale
 at `f x`, then `f ≫ g` is étale at `x`. -/
@@ -53,7 +55,7 @@ public theorem etaleAt_comp (f : X ⟶ Y) (g : Y ⟶ Z) {x : X} (hf : EtaleAt f 
   obtain ⟨U, hxU, hU⟩ := (etaleAt_iff_exists_open f x).mp hf
   obtain ⟨W, hfxW, hW⟩ := (etaleAt_iff_exists_open g (f.base x)).mp hg
   let A : U.toScheme.Opens := (U.ι ≫ f) ⁻¹ᵁ W
-  have : Etale ((A.ι ≫ U.ι) ≫ f ≫ g) := by
+  have : AlgebraicGeometry.Etale ((A.ι ≫ U.ι) ≫ f ≫ g) := by
     rw [show (A.ι ≫ U.ι) ≫ f ≫ g = (U.ι ≫ f).resLE W A le_rfl ≫ W.ι ≫ g by simp]
     infer_instance
   exact etaleAt_of_open_precomp (A.ι ≫ U.ι) (f ≫ g) ⟨⟨x, hxU⟩, hfxW⟩
@@ -62,3 +64,4 @@ public theorem etaleAt_comp (f : X ⟶ Y) (g : Y ⟶ Z) {x : X} (hf : EtaleAt f 
 end AlgebraicGeometry
 
 end
+end Stacks

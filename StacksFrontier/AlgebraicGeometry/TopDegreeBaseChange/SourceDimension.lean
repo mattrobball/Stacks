@@ -49,7 +49,7 @@ underlying space is Noetherian of dimension at most `d`, `H^i(Z, ℱ) = 0` for `
 theorem isZero_rightDerivedPlus_moduleGlobalSections_of_topologicalKrullDim_le
     (Z : Scheme.{u}) [NoetherianSpace Z] (F : Z.Modules) {d i : ℕ}
     (hdim : topologicalKrullDim Z ≤ (d : WithBot ℕ∞)) (hi : d < i) :
-    IsZero (((moduleGlobalSections Z).rightDerivedPlus (i : ℤ)).obj F) := by
+    IsZero (((CategoryTheory.Functor.rightDerivedPlus (Cohomology.AffineBase.moduleGlobalSections Z) (i : ℤ))).obj F) := by
   refine (isZero_rightDerivedPlus_moduleGlobalSections_iff_isZero_Hgroup Z F i).mpr ?_
   refine
     (Stacks.Cohomology.ModuleComparison.isZero_rightDerivedSections_iff_isZero_cohomologyPresheaf
@@ -68,7 +68,7 @@ theorem isZero_rightDerivedPlus_pushforward_of_topologicalKrullDim_le
     {X Y : Scheme.{u}} (f : X ⟶ Y) [QuasiCompact f] [QuasiSeparated f] [NoetherianSpace X]
     {d : ℕ} (hdim : topologicalKrullDim X ≤ (d : WithBot ℕ∞)) (F : X.Modules)
     [F.IsQuasicoherent] (i : ℤ) (hi : (d : ℤ) < i) :
-    IsZero (((Scheme.Modules.pushforward f).rightDerivedPlus i).obj F) := by
+    IsZero (((CategoryTheory.Functor.rightDerivedPlus (Scheme.Modules.pushforward f) i)).obj F) := by
   obtain ⟨n, rfl⟩ : ∃ n : ℕ, i = (n : ℤ) := ⟨i.toNat, by omega⟩
   refine AlgebraicGeometry.isZero_of_forall_isZero_stalk _ fun y => ?_
   obtain ⟨V, hV, hyV, -⟩ := Opens.isBasis_iff_nbhd.mp Y.isBasis_affineOpens

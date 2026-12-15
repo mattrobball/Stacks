@@ -40,8 +40,8 @@ finite, arranged so that no Brauer group appears:
 -/
 
 attribute [local instance high]
-  CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
-  CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
+  Stacks.CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
+  Stacks.CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
 
 @[expose] public noncomputable section
 
@@ -56,22 +56,22 @@ variable {k : Type u} [Field k] [Fintype k] (Y : Over (Spec (.of k)))
 /-- **The Frobenius on the Picard group of `Y_{k̄}`**: pullback along `id_Y × Spec(F)`, `F` the
 Frobenius `x ↦ x ^ q` of the algebraic closure. -/
 def frobeniusPicardHom :
-    ofScheme (SchemeOver.baseChange k (AlgebraicClosure k) Y) →+
-      ofScheme (SchemeOver.baseChange k (AlgebraicClosure k) Y) :=
+    ofScheme (AlgebraicGeometry.SchemeOver.baseChange k (AlgebraicClosure k) Y) →+
+      ofScheme (AlgebraicGeometry.SchemeOver.baseChange k (AlgebraicClosure k) Y) :=
   schemePullbackClassHom
     (galoisTwist k (AlgebraicClosure k) Y
       (FiniteField.frobeniusAlgEquivOfAlgebraic k (AlgebraicClosure k)))
 
 /-- `frobeniusPicardHom Y` sends a class `z` to its pullback along the Galois twist of `Y_{k̄}` by
 the Frobenius of `k̄/k`. -/
-theorem frobeniusPicardHom_apply (z : ofScheme (SchemeOver.baseChange k (AlgebraicClosure k) Y)) :
+theorem frobeniusPicardHom_apply (z : ofScheme (AlgebraicGeometry.SchemeOver.baseChange k (AlgebraicClosure k) Y)) :
     frobeniusPicardHom Y z = schemePullbackClass
       (galoisTwist k (AlgebraicClosure k) Y
         (FiniteField.frobeniusAlgEquivOfAlgebraic k (AlgebraicClosure k))) z := rfl
 
-variable [IsProper Y.hom] [Smooth Y.hom] [GeometricallyIrreducible Y.hom] [IsCurve k Y.hom]
+variable [IsProper Y.hom] [Smooth Y.hom] [AlgebraicGeometry.GeometricallyIrreducible Y.hom] [AlgebraicGeometry.IsCurve k Y.hom]
 
-omit [Fintype k] [IsProper Y.hom] [GeometricallyIrreducible Y.hom] in
+omit [Fintype k] [IsProper Y.hom] [AlgebraicGeometry.GeometricallyIrreducible Y.hom] in
 /-- The curve `Y` acquires a rational point over some finite stage `E ⊆ k̄`: the image of
 the residue field of a closed point. -/
 private theorem exists_finiteDimensional_stageOver_section :
@@ -79,14 +79,14 @@ private theorem exists_finiteDimensional_stageOver_section :
       ∃ pt : Spec (.of E) ⟶ (stageOver Y E).left, pt ≫ (stageOver Y E).hom = 𝟙 _ := by
   have : CompactSpace Y.left := QuasiCompact.compactSpace_of_compactSpace Y.hom
   obtain ⟨x, -, hx⟩ := (isClosed_univ (X := Y.left)).exists_closed_singleton Set.univ_nonempty
-  let : Algebra k (Y.left.residueField x) := (fieldToResidue Y.hom x).hom.toAlgebra
+  let : Algebra k (Y.left.residueField x) := (AlgebraicGeometry.fieldToResidue Y.hom x).hom.toAlgebra
   have : Module.Finite k (Y.left.residueField x) :=
     Module.finite_of_finrank_pos (Stacks.EtaleCohomology.residueDegree_pos Y.hom x hx)
   let φ : Y.left.residueField x →ₐ[k] AlgebraicClosure k := IsAlgClosed.lift
   set E : IntermediateField k (AlgebraicClosure k) := φ.fieldRange
   let σE : Y.left.residueField x ⟶ CommRingCat.of E :=
     CommRingCat.ofHom φ.equivFieldRange.toAlgHom.toRingHom
-  have hσE : fieldToResidue Y.hom x ≫ σE = CommRingCat.ofHom (algebraMap k E) := by
+  have hσE : AlgebraicGeometry.fieldToResidue Y.hom x ≫ σE = CommRingCat.ofHom (algebraMap k E) := by
     ext c
     exact congrArg Subtype.val (φ.equivFieldRange.toAlgHom.commutes c)
   exact ⟨E, LinearEquiv.finiteDimensional φ.equivFieldRange.toLinearEquiv,
@@ -96,9 +96,9 @@ private theorem exists_finiteDimensional_stageOver_section :
 
 /-- A smooth geometrically irreducible curve is geometrically integral. -/
 private theorem geometricallyIntegral_of_smooth_of_geometricallyIrreducible
-    {X S : Scheme.{u}} (f : X ⟶ S) [Smooth f] [GeometricallyIrreducible f] :
-    GeometricallyIntegral f :=
-  have := geometricallyReduced_of_smooth f
+    {X S : Scheme.{u}} (f : X ⟶ S) [Smooth f] [AlgebraicGeometry.GeometricallyIrreducible f] :
+    AlgebraicGeometry.GeometricallyIntegral f :=
+  have := AlgebraicGeometry.geometricallyReduced_of_smooth f
   .of_geometricallyReduced_of_geometricallyIrreducible f
 
 omit [Fintype k] in
@@ -110,16 +110,16 @@ private theorem finite_setOf_isOfFinAddOrder_stageOver [Finite k]
   have : Finite E := Module.finite_of_finite k
   have := geometricallyIntegral_of_smooth_of_geometricallyIrreducible Y.hom
   set pE : (stageOver Y E).left ⟶ Spec (.of E) := (stageOver Y E).hom
-  have : IsProper pE := inferInstanceAs (IsProper (pullback.snd Y.hom (spectrumMap k E)))
-  have : Smooth pE := inferInstanceAs (Smooth (pullback.snd Y.hom (spectrumMap k E)))
-  have : GeometricallyIntegral pE :=
-    inferInstanceAs (GeometricallyIntegral (pullback.snd Y.hom (spectrumMap k E)))
-  have : IsIntegral (stageOver Y E).left := GeometricallyIntegral.isIntegral_of_subsingleton pE
-  have : IsCurve E pE :=
+  have : IsProper pE := inferInstanceAs (IsProper (pullback.snd Y.hom (AlgebraicGeometry.spectrumMap k E)))
+  have : Smooth pE := inferInstanceAs (Smooth (pullback.snd Y.hom (AlgebraicGeometry.spectrumMap k E)))
+  have : AlgebraicGeometry.GeometricallyIntegral pE :=
+    inferInstanceAs (AlgebraicGeometry.GeometricallyIntegral (pullback.snd Y.hom (AlgebraicGeometry.spectrumMap k E)))
+  have : AlgebraicGeometry.IsIntegral (stageOver Y E).left := GeometricallyIntegral.isIntegral_of_subsingleton pE
+  have : AlgebraicGeometry.IsCurve E pE :=
     { topologicalKrullDim_eq_one :=
-        (topologicalKrullDim_baseChange k E (pullback.fst Y.hom (spectrumMap k E)) pE Y.hom
-          (IsPullback.of_hasPullback Y.hom (spectrumMap k E))).trans
-          (IsCurve.topologicalKrullDim_eq_one Y.hom) }
+        (AlgebraicGeometry.topologicalKrullDim_baseChange k E (pullback.fst Y.hom (AlgebraicGeometry.spectrumMap k E)) pE Y.hom
+          (IsPullback.of_hasPullback Y.hom (AlgebraicGeometry.spectrumMap k E))).trans
+          (AlgebraicGeometry.IsCurve.topologicalKrullDim_eq_one Y.hom) }
   exact finite_setOf_isOfFinAddOrder pE
 
 /-- **The Frobenius-fixed torsion classes of `Pic(Y_{k̄})` form a finite set**, for a smooth proper
@@ -136,9 +136,9 @@ theorem finite_setOf_frobenius_fixed_isOfFinAddOrder :
   have : CompactSpace (stageOver Y E).left := compactSpace_stage Y E
   have : QuasiSeparatedSpace (stageOver Y E).left := quasiSeparatedSpace_stage Y E
   have hbij := bijOn_schemePullbackClass_galoisFixedClasses E K (stageOver Y E)
-    (isIso_appTop_stage Y (isIso_globalSections_of_geometricallyIntegral k Y.hom) E) pt hpt
+    (isIso_appTop_stage Y (AlgebraicGeometry.isIso_globalSections_of_geometricallyIntegral k Y.hom) E) pt hpt
   set e := stageBaseChangeIso Y E
-  let pr := pullback.fst (stageOver Y E).hom (spectrumMap E K)
+  let pr := pullback.fst (stageOver Y E).hom (AlgebraicGeometry.spectrumMap E K)
   refine ((finite_setOf_isOfFinAddOrder_stageOver Y E).image fun w =>
     schemePullbackClass e.hom (schemePullbackClass pr w)).subset ?_
   rintro z ⟨hzσ, hz⟩
@@ -172,11 +172,11 @@ of the hypothesis `hfix` of `Stacks.Picard.eq_zero_of_smul_eigen_of_weilPairing`
 theorem exists_natCard_ker_frobeniusPicardHom_sub_id_le (ℓ : ℕ) (hℓ : ℓ ≠ 0) :
     ∃ C : ℕ, ∀ n, Nat.card (torsionByRestrict (frobeniusPicardHom Y) ((ℓ : ℤ) ^ n) -
       AddMonoidHom.id (Submodule.torsionBy ℤ
-        (ofScheme (SchemeOver.baseChange k (AlgebraicClosure k) Y)) ((ℓ : ℤ) ^ n))).ker ≤ C := by
+        (ofScheme (AlgebraicGeometry.SchemeOver.baseChange k (AlgebraicClosure k) Y)) ((ℓ : ℤ) ^ n))).ker ≤ C := by
   have := (finite_setOf_frobenius_fixed_isOfFinAddOrder Y).to_subtype
   refine ⟨Nat.card {z | frobeniusPicardHom Y z = z ∧ IsOfFinAddOrder z}, fun n => ?_⟩
   refine Nat.card_le_card_of_injective
-    (fun a => ⟨(a.val : ofScheme (SchemeOver.baseChange k (AlgebraicClosure k) Y)), ?_, ?_⟩)
+    (fun a => ⟨(a.val : ofScheme (AlgebraicGeometry.SchemeOver.baseChange k (AlgebraicClosure k) Y)), ?_, ?_⟩)
     fun a b h => Subtype.ext (Subtype.ext (congrArg Subtype.val h :))
   · have h := (AddMonoidHom.mem_ker).1 a.property
     have h3 : torsionByRestrict (frobeniusPicardHom Y) ((ℓ : ℤ) ^ n) a.val = a.val :=
@@ -185,8 +185,8 @@ theorem exists_natCard_ker_frobeniusPicardHom_sub_id_le (ℓ : ℕ) (hℓ : ℓ 
   · refine isOfFinAddOrder_iff_nsmul_eq_zero.2 ⟨ℓ ^ n, pow_pos (Nat.pos_of_ne_zero hℓ) n, ?_⟩
     have h := (Submodule.mem_torsionBy_iff _ _).1 a.val.property
     generalize ((a.val : Submodule.torsionBy ℤ
-        (ofScheme (SchemeOver.baseChange k (AlgebraicClosure k) Y)) ((ℓ : ℤ) ^ n)) :
-          ofScheme (SchemeOver.baseChange k (AlgebraicClosure k) Y)) = x at h ⊢
+        (ofScheme (AlgebraicGeometry.SchemeOver.baseChange k (AlgebraicClosure k) Y)) ((ℓ : ℤ) ^ n)) :
+          ofScheme (AlgebraicGeometry.SchemeOver.baseChange k (AlgebraicClosure k) Y)) = x at h ⊢
     rwa [← Nat.cast_pow, natCast_zsmul] at h
 
 end Stacks.Picard

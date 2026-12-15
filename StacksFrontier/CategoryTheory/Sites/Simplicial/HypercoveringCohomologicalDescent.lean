@@ -151,24 +151,24 @@ variable {ι : Type*} {A : Type*} [Category A] [Preadditive A] {B : Type*} [Cate
 
 /-- The unit of the adjunction induced degreewise on categories of homological complexes is
 invertible as soon as the unit of the original adjunction is: it is that unit in every degree. -/
-theorem isIso_mapHomologicalComplexAdjunction_unit_app (adj : G ⊣ F) [IsIso adj.unit]
+theorem _root_.Stacks.CategoryTheory.Adjunction.isIso_mapHomologicalComplexAdjunction_unit_app (adj : G ⊣ F) [IsIso adj.unit]
     (c : ComplexShape ι) (L : HomologicalComplex B c) :
-    IsIso ((mapHomologicalComplexAdjunction adj c).unit.app L) := by
-  have : ∀ n : ι, IsIso (((mapHomologicalComplexAdjunction adj c).unit.app L).f n) :=
+    IsIso ((Stacks.CategoryTheory.Adjunction.mapHomologicalComplexAdjunction adj c).unit.app L) := by
+  have : ∀ n : ι, IsIso (((Stacks.CategoryTheory.Adjunction.mapHomologicalComplexAdjunction adj c).unit.app L).f n) :=
     fun n => inferInstanceAs (IsIso (adj.unit.app (L.X n)))
   exact HomologicalComplex.Hom.isIso_of_components _
 
 /-- The unit of the adjunction induced on homotopy categories is invertible as soon as the unit
 of the original adjunction is: every object of the homotopy category is the class of a complex,
 and there the unit is the class of the degreewise unit. -/
-theorem isIso_mapHomotopyCategoryAdjunction_unit_app (adj : G ⊣ F) [IsIso adj.unit]
+theorem _root_.Stacks.CategoryTheory.Adjunction.isIso_mapHomotopyCategoryAdjunction_unit_app (adj : G ⊣ F) [IsIso adj.unit]
     (c : ComplexShape ι) (X : HomotopyCategory B c) :
-    IsIso ((mapHomotopyCategoryAdjunction adj c).unit.app X) := by
+    IsIso ((Stacks.CategoryTheory.Adjunction.mapHomotopyCategoryAdjunction adj c).unit.app X) := by
   obtain ⟨L, hL⟩ := HomotopyCategory.quotient_obj_surjective X
   subst hL
-  have := isIso_mapHomologicalComplexAdjunction_unit_app adj c L
+  have := Stacks.CategoryTheory.Adjunction.isIso_mapHomologicalComplexAdjunction_unit_app adj c L
   exact inferInstanceAs (IsIso ((HomotopyCategory.quotient B c).map
-    ((mapHomologicalComplexAdjunction adj c).unit.app L)))
+    ((Stacks.CategoryTheory.Adjunction.mapHomologicalComplexAdjunction adj c).unit.app L)))
 
 end
 
@@ -178,78 +178,78 @@ namespace CategoryTheory.SimplicialSiteSituation.Augmentation
 
 attribute [local instance] HasDerivedCategory.standard
 
-variable (S : SimplicialSiteSituation.{u}) (D : Cat.{u, u}) (K : GrothendieckTopology D)
-  (a : Augmentation S D K)
+variable (S : Stacks.CategoryTheory.SimplicialSiteSituation.{u}) (D : Cat.{u, u}) (K : GrothendieckTopology D)
+  (a : Stacks.CategoryTheory.SimplicialSiteSituation.Augmentation S D K)
 
 /-! ### The adjoint pair `a⁻¹ ⊣ a_*` on abelian sheaves -/
 
 /-- The inverse image of abelian sheaves along the total augmentation is left adjoint to its
 direct image, both being read off the geometric adjunction of the morphism of topoi of
 Stacks 0D70. -/
-def abelianTotalAdjunction :
-    totalInverseImageAb S D K a ⊣ abelianTotalPushforward S D K a :=
+def _root_.Stacks.CategoryTheory.SimplicialSiteSituation.Augmentation.abelianTotalAdjunction :
+    Stacks.CategoryTheory.SimplicialSiteSituation.Augmentation.totalInverseImageAb S D K a ⊣ Stacks.CategoryTheory.SimplicialSiteSituation.Augmentation.abelianTotalPushforward S D K a :=
   Stacks.Topos.AbelianPushforward.abelianInverseImageAdjPushforward S.totalTopology
-    (totalMorphismOfTopoi S D K a)
+    (Stacks.CategoryTheory.SimplicialSiteSituation.Augmentation.totalMorphismOfTopoi S D K a)
 
 /-- The inverse image of abelian sheaves along the total augmentation is additive, being a left
 adjoint between abelian categories. -/
-instance additive_totalInverseImageAb : (totalInverseImageAb S D K a).Additive :=
-  (abelianTotalAdjunction S D K a).left_adjoint_additive
+instance _root_.Stacks.CategoryTheory.SimplicialSiteSituation.Augmentation.additive_totalInverseImageAb : (Stacks.CategoryTheory.SimplicialSiteSituation.Augmentation.totalInverseImageAb S D K a).Additive :=
+  (Stacks.CategoryTheory.SimplicialSiteSituation.Augmentation.abelianTotalAdjunction S D K a).left_adjoint_additive
 
 /-- The inverse image of abelian sheaves along the total augmentation is left exact; this is the
 left-exactness half of Stacks 04JC. -/
-instance preservesFiniteLimits_totalInverseImageAb :
-    PreservesFiniteLimits (totalInverseImageAb S D K a) :=
-  Sites.abelianInverseImage_preservesFiniteLimits (totalMorphismOfTopoi S D K a)
+instance _root_.Stacks.CategoryTheory.SimplicialSiteSituation.Augmentation.preservesFiniteLimits_totalInverseImageAb :
+    PreservesFiniteLimits (Stacks.CategoryTheory.SimplicialSiteSituation.Augmentation.totalInverseImageAb S D K a) :=
+  Stacks.CategoryTheory.Sites.abelianInverseImage_preservesFiniteLimits (Stacks.CategoryTheory.SimplicialSiteSituation.Augmentation.totalMorphismOfTopoi S D K a)
 
 /-- The inverse image of abelian sheaves along the total augmentation is right exact; this is the
 right-exactness half of Stacks 04JC. -/
-instance preservesFiniteColimits_totalInverseImageAb :
-    PreservesFiniteColimits (totalInverseImageAb S D K a) :=
-  Sites.abelianInverseImage_preservesFiniteColimits (totalMorphismOfTopoi S D K a)
+instance _root_.Stacks.CategoryTheory.SimplicialSiteSituation.Augmentation.preservesFiniteColimits_totalInverseImageAb :
+    PreservesFiniteColimits (Stacks.CategoryTheory.SimplicialSiteSituation.Augmentation.totalInverseImageAb S D K a) :=
+  Stacks.CategoryTheory.Sites.abelianInverseImage_preservesFiniteColimits (Stacks.CategoryTheory.SimplicialSiteSituation.Augmentation.totalMorphismOfTopoi S D K a)
 
 /-! ### The derived direct image `R a_*` -/
 
 /-- The direct image of abelian sheaves along the total augmentation, applied degreewise and
 followed by localization: a right derived functor of this functor is `R a_*`. -/
-abbrev homotopyTotalPushforward :
+abbrev _root_.Stacks.CategoryTheory.SimplicialSiteSituation.Augmentation.homotopyTotalPushforward :
     HomotopyCategory (Sheaf S.totalTopology AddCommGrpCat.{u}) (ComplexShape.up ℤ) ⥤
       DerivedCategory (Sheaf K AddCommGrpCat.{u}) :=
-  (abelianTotalPushforward S D K a).mapHomotopyCategory (ComplexShape.up ℤ) ⋙ DerivedCategory.Qh
+  (Stacks.CategoryTheory.SimplicialSiteSituation.Augmentation.abelianTotalPushforward S D K a).mapHomotopyCategory (ComplexShape.up ℤ) ⋙ DerivedCategory.Qh
 
 /-- K-injective resolutions compute the derived direct image pointwise: abelian sheaves on the
 total site form a Grothendieck abelian category, so every complex admits a quasi-isomorphism
 into a K-injective one. -/
 @[sga "4½ Etat_0 4.2.3" "clause a), special case"]
-instance hasPointwiseRightDerivedFunctor_homotopyTotalPushforward :
-    (homotopyTotalPushforward S D K a).HasPointwiseRightDerivedFunctor
+instance _root_.Stacks.CategoryTheory.SimplicialSiteSituation.Augmentation.hasPointwiseRightDerivedFunctor_homotopyTotalPushforward :
+    (Stacks.CategoryTheory.SimplicialSiteSituation.Augmentation.homotopyTotalPushforward S D K a).HasPointwiseRightDerivedFunctor
       (HomotopyCategory.quasiIso (Sheaf S.totalTopology AddCommGrpCat.{u})
         (ComplexShape.up ℤ)) :=
-  (Functor.hasPointwiseRightDerivedFunctor_and_isIso_app_of_exists_quasiIso_isKInjective.{u,
-      u + 1, u + 1, u + 1, u + 1, u + 1} (homotopyTotalPushforward S D K a)
+  (Stacks.CategoryTheory.Functor.hasPointwiseRightDerivedFunctor_and_isIso_app_of_exists_quasiIso_isKInjective.{u,
+      u + 1, u + 1, u + 1, u + 1, u + 1} (Stacks.CategoryTheory.SimplicialSiteSituation.Augmentation.homotopyTotalPushforward S D K a)
     Stacks.Cohomology.Localization.enoughKInjectives).1
 
 /-- The derived direct image along the total augmentation exists, with no hypothesis beyond the
 augmentation. -/
-instance hasRightDerivedFunctor_homotopyTotalPushforward :
-    (homotopyTotalPushforward S D K a).HasRightDerivedFunctor
+instance _root_.Stacks.CategoryTheory.SimplicialSiteSituation.Augmentation.hasRightDerivedFunctor_homotopyTotalPushforward :
+    (Stacks.CategoryTheory.SimplicialSiteSituation.Augmentation.homotopyTotalPushforward S D K a).HasRightDerivedFunctor
       (HomotopyCategory.quasiIso (Sheaf S.totalTopology AddCommGrpCat.{u})
         (ComplexShape.up ℤ)) :=
   Functor.hasRightDerivedFunctor_of_hasPointwiseRightDerivedFunctor _ _
 
 /-- `R a_*`: the derived direct image along the total augmentation, on unbounded derived
 categories. -/
-abbrev derivedTotalPushforward :
+abbrev _root_.Stacks.CategoryTheory.SimplicialSiteSituation.Augmentation.derivedTotalPushforward :
     DerivedCategory (Sheaf S.totalTopology AddCommGrpCat.{u}) ⥤
       DerivedCategory (Sheaf K AddCommGrpCat.{u}) :=
-  (homotopyTotalPushforward S D K a).totalRightDerived DerivedCategory.Qh
+  (Stacks.CategoryTheory.SimplicialSiteSituation.Augmentation.homotopyTotalPushforward S D K a).totalRightDerived DerivedCategory.Qh
     (HomotopyCategory.quasiIso (Sheaf S.totalTopology AddCommGrpCat.{u}) (ComplexShape.up ℤ))
 
 /-- The canonical comparison `a_*L ⟶ R a_* L` from the degreewise direct image. -/
-abbrev derivedTotalPushforwardUnit :
-    homotopyTotalPushforward S D K a ⟶
-      DerivedCategory.Qh ⋙ derivedTotalPushforward S D K a :=
-  (homotopyTotalPushforward S D K a).totalRightDerivedUnit DerivedCategory.Qh
+abbrev _root_.Stacks.CategoryTheory.SimplicialSiteSituation.Augmentation.derivedTotalPushforwardUnit :
+    Stacks.CategoryTheory.SimplicialSiteSituation.Augmentation.homotopyTotalPushforward S D K a ⟶
+      DerivedCategory.Qh ⋙ Stacks.CategoryTheory.SimplicialSiteSituation.Augmentation.derivedTotalPushforward S D K a :=
+  (Stacks.CategoryTheory.SimplicialSiteSituation.Augmentation.homotopyTotalPushforward S D K a).totalRightDerivedUnit DerivedCategory.Qh
     (HomotopyCategory.quasiIso (Sheaf S.totalTopology AddCommGrpCat.{u}) (ComplexShape.up ℤ))
 
 /-! ### The derived inverse image `a⁻¹` -/
@@ -257,14 +257,14 @@ abbrev derivedTotalPushforwardUnit :
 /-- The inverse image of abelian sheaves along the total augmentation, applied degreewise and
 followed by localization: a left derived functor of this functor is `a⁻¹` on derived
 categories. -/
-abbrev homotopyTotalInverseImage :
+abbrev _root_.Stacks.CategoryTheory.SimplicialSiteSituation.Augmentation.homotopyTotalInverseImage :
     HomotopyCategory (Sheaf K AddCommGrpCat.{u}) (ComplexShape.up ℤ) ⥤
       DerivedCategory (Sheaf S.totalTopology AddCommGrpCat.{u}) :=
-  (totalInverseImageAb S D K a).mapHomotopyCategory (ComplexShape.up ℤ) ⋙ DerivedCategory.Qh
+  (Stacks.CategoryTheory.SimplicialSiteSituation.Augmentation.totalInverseImageAb S D K a).mapHomotopyCategory (ComplexShape.up ℤ) ⋙ DerivedCategory.Qh
 
 /-- Every complex is its own resolution by the class of all objects, so that class is a
 resolving datum for the quasi-isomorphisms. -/
-theorem hasTopResolutions (X : HomotopyCategory (Sheaf K AddCommGrpCat.{u})
+theorem _root_.Stacks.CategoryTheory.SimplicialSiteSituation.Augmentation.hasTopResolutions (X : HomotopyCategory (Sheaf K AddCommGrpCat.{u})
       (ComplexShape.up ℤ)) :
     ∃ (Y : HomotopyCategory (Sheaf K AddCommGrpCat.{u}) (ComplexShape.up ℤ))
       (_ : (⊤ : ObjectProperty _) Y) (s : Y ⟶ X),
@@ -272,126 +272,126 @@ theorem hasTopResolutions (X : HomotopyCategory (Sheaf K AddCommGrpCat.{u})
   ⟨X, trivial, 𝟙 X, MorphismProperty.id_mem _ _⟩
 
 /-- The degreewise inverse image inverts every quasi-isomorphism, `a⁻¹` being exact. -/
-theorem inverseImageInverts {X Y : HomotopyCategory (Sheaf K AddCommGrpCat.{u})
+theorem _root_.Stacks.CategoryTheory.SimplicialSiteSituation.Augmentation.inverseImageInverts {X Y : HomotopyCategory (Sheaf K AddCommGrpCat.{u})
       (ComplexShape.up ℤ)} (s : X ⟶ Y)
     (hs : HomotopyCategory.quasiIso (Sheaf K AddCommGrpCat.{u}) (ComplexShape.up ℤ) s)
     (_ : (⊤ : ObjectProperty _) X) (_ : (⊤ : ObjectProperty _) Y) :
-    IsIso ((homotopyTotalInverseImage S D K a).map s) :=
+    IsIso ((Stacks.CategoryTheory.SimplicialSiteSituation.Augmentation.homotopyTotalInverseImage S D K a).map s) :=
   Stacks.DerivedFunctor.HigherDerivedOfExact.mapHomotopyCategory_inverts_quasiIso
-    (totalInverseImageAb S D K a) _ hs
+    (Stacks.CategoryTheory.SimplicialSiteSituation.Augmentation.totalInverseImageAb S D K a) _ hs
 
 /-- The derived inverse image is computed by the identity resolutions. -/
-instance hasPointwiseLeftDerivedFunctor_homotopyTotalInverseImage :
-    (homotopyTotalInverseImage S D K a).HasPointwiseLeftDerivedFunctor
+instance _root_.Stacks.CategoryTheory.SimplicialSiteSituation.Augmentation.hasPointwiseLeftDerivedFunctor_homotopyTotalInverseImage :
+    (Stacks.CategoryTheory.SimplicialSiteSituation.Augmentation.homotopyTotalInverseImage S D K a).HasPointwiseLeftDerivedFunctor
       (HomotopyCategory.quasiIso (Sheaf K AddCommGrpCat.{u}) (ComplexShape.up ℤ)) :=
-  LeftDerivedByResolutions.hasPointwiseLeftDerivedFunctor_of_resolutions _ ⊤
-    (hasTopResolutions D K) _ (fun s hs hX hY => inverseImageInverts S D K a s hs hX hY)
+  Stacks.CategoryTheory.LeftDerivedByResolutions.hasPointwiseLeftDerivedFunctor_of_resolutions _ ⊤
+    (Stacks.CategoryTheory.SimplicialSiteSituation.Augmentation.hasTopResolutions D K) _ (fun s hs hX hY => Stacks.CategoryTheory.SimplicialSiteSituation.Augmentation.inverseImageInverts S D K a s hs hX hY)
 
 /-- The derived inverse image along the total augmentation exists, with no hypothesis beyond the
 augmentation. -/
-instance hasLeftDerivedFunctor_homotopyTotalInverseImage :
-    (homotopyTotalInverseImage S D K a).HasLeftDerivedFunctor
+instance _root_.Stacks.CategoryTheory.SimplicialSiteSituation.Augmentation.hasLeftDerivedFunctor_homotopyTotalInverseImage :
+    (Stacks.CategoryTheory.SimplicialSiteSituation.Augmentation.homotopyTotalInverseImage S D K a).HasLeftDerivedFunctor
       (HomotopyCategory.quasiIso (Sheaf K AddCommGrpCat.{u}) (ComplexShape.up ℤ)) :=
   Functor.hasLeftDerivedFunctor_of_hasPointwiseLeftDerivedFunctor _ _
 
 /-- `a⁻¹` on unbounded derived categories. -/
-abbrev derivedTotalInverseImage :
+abbrev _root_.Stacks.CategoryTheory.SimplicialSiteSituation.Augmentation.derivedTotalInverseImage :
     DerivedCategory (Sheaf K AddCommGrpCat.{u}) ⥤
       DerivedCategory (Sheaf S.totalTopology AddCommGrpCat.{u}) :=
-  (homotopyTotalInverseImage S D K a).totalLeftDerived DerivedCategory.Qh
+  (Stacks.CategoryTheory.SimplicialSiteSituation.Augmentation.homotopyTotalInverseImage S D K a).totalLeftDerived DerivedCategory.Qh
     (HomotopyCategory.quasiIso (Sheaf K AddCommGrpCat.{u}) (ComplexShape.up ℤ))
 
 /-- The canonical comparison from `a⁻¹` on derived categories to the degreewise inverse image. -/
-abbrev derivedTotalInverseImageComparison :
-    DerivedCategory.Qh ⋙ derivedTotalInverseImage S D K a ⟶ homotopyTotalInverseImage S D K a :=
-  (homotopyTotalInverseImage S D K a).totalLeftDerivedCounit DerivedCategory.Qh
+abbrev _root_.Stacks.CategoryTheory.SimplicialSiteSituation.Augmentation.derivedTotalInverseImageComparison :
+    DerivedCategory.Qh ⋙ Stacks.CategoryTheory.SimplicialSiteSituation.Augmentation.derivedTotalInverseImage S D K a ⟶ Stacks.CategoryTheory.SimplicialSiteSituation.Augmentation.homotopyTotalInverseImage S D K a :=
+  (Stacks.CategoryTheory.SimplicialSiteSituation.Augmentation.homotopyTotalInverseImage S D K a).totalLeftDerivedCounit DerivedCategory.Qh
     (HomotopyCategory.quasiIso (Sheaf K AddCommGrpCat.{u}) (ComplexShape.up ℤ))
 
 /-- **The derived inverse image is the degreewise inverse image.** Its canonical comparison is
 invertible at every complex, because `a⁻¹` is exact and therefore already inverts the
 quasi-isomorphisms. -/
-instance isIso_derivedTotalInverseImageComparison_app
+instance _root_.Stacks.CategoryTheory.SimplicialSiteSituation.Augmentation.isIso_derivedTotalInverseImageComparison_app
     (X : HomotopyCategory (Sheaf K AddCommGrpCat.{u}) (ComplexShape.up ℤ)) :
-    IsIso ((derivedTotalInverseImageComparison S D K a).app X) :=
-  LeftDerivedByResolutions.isIso_app_of_resolutions _ ⊤ (hasTopResolutions D K) _
-    (fun s hs hX hY => inverseImageInverts S D K a s hs hX hY) DerivedCategory.Qh _ _ X trivial
+    IsIso ((Stacks.CategoryTheory.SimplicialSiteSituation.Augmentation.derivedTotalInverseImageComparison S D K a).app X) :=
+  Stacks.CategoryTheory.LeftDerivedByResolutions.isIso_app_of_resolutions _ ⊤ (Stacks.CategoryTheory.SimplicialSiteSituation.Augmentation.hasTopResolutions D K) _
+    (fun s hs hX hY => Stacks.CategoryTheory.SimplicialSiteSituation.Augmentation.inverseImageInverts S D K a s hs hX hY) DerivedCategory.Qh _ _ X trivial
 
 /-! ### The derived adjunction and its unit -/
 
 /-- The adjoint pair `a⁻¹ ⊣ a_*` read degreewise on the unbounded homotopy categories. -/
-abbrev homotopyTotalAdjunction :
-    (totalInverseImageAb S D K a).mapHomotopyCategory (ComplexShape.up ℤ) ⊣
-      (abelianTotalPushforward S D K a).mapHomotopyCategory (ComplexShape.up ℤ) :=
-  Adjunction.mapHomotopyCategoryAdjunction (abelianTotalAdjunction S D K a) (ComplexShape.up ℤ)
+abbrev _root_.Stacks.CategoryTheory.SimplicialSiteSituation.Augmentation.homotopyTotalAdjunction :
+    (Stacks.CategoryTheory.SimplicialSiteSituation.Augmentation.totalInverseImageAb S D K a).mapHomotopyCategory (ComplexShape.up ℤ) ⊣
+      (Stacks.CategoryTheory.SimplicialSiteSituation.Augmentation.abelianTotalPushforward S D K a).mapHomotopyCategory (ComplexShape.up ℤ) :=
+  Stacks.CategoryTheory.Adjunction.mapHomotopyCategoryAdjunction (Stacks.CategoryTheory.SimplicialSiteSituation.Augmentation.abelianTotalAdjunction S D K a) (ComplexShape.up ℤ)
 
 /-- The derived inverse image stays a left derived functor after composition with the derived
 direct image: its comparison is invertible everywhere, hence so is its image under any
 functor. -/
-instance comp_isLeftDerivedFunctor :
-    (derivedTotalInverseImage S D K a ⋙ derivedTotalPushforward S D K a).IsLeftDerivedFunctor
-      ((Functor.associator DerivedCategory.Qh (derivedTotalInverseImage S D K a)
-          (derivedTotalPushforward S D K a)).inv ≫
-        Functor.whiskerRight (derivedTotalInverseImageComparison S D K a)
-          (derivedTotalPushforward S D K a))
+instance _root_.Stacks.CategoryTheory.SimplicialSiteSituation.Augmentation.comp_isLeftDerivedFunctor :
+    (Stacks.CategoryTheory.SimplicialSiteSituation.Augmentation.derivedTotalInverseImage S D K a ⋙ Stacks.CategoryTheory.SimplicialSiteSituation.Augmentation.derivedTotalPushforward S D K a).IsLeftDerivedFunctor
+      ((Functor.associator DerivedCategory.Qh (Stacks.CategoryTheory.SimplicialSiteSituation.Augmentation.derivedTotalInverseImage S D K a)
+          (Stacks.CategoryTheory.SimplicialSiteSituation.Augmentation.derivedTotalPushforward S D K a)).inv ≫
+        Functor.whiskerRight (Stacks.CategoryTheory.SimplicialSiteSituation.Augmentation.derivedTotalInverseImageComparison S D K a)
+          (Stacks.CategoryTheory.SimplicialSiteSituation.Augmentation.derivedTotalPushforward S D K a))
       (HomotopyCategory.quasiIso (Sheaf K AddCommGrpCat.{u}) (ComplexShape.up ℤ)) :=
-  LeftDerivedByResolutions.isLeftDerivedFunctor_postcomp_of_resolutions _ ⊤
-    (hasTopResolutions D K) _ (fun s hs hX hY => inverseImageInverts S D K a s hs hX hY)
+  Stacks.CategoryTheory.LeftDerivedByResolutions.isLeftDerivedFunctor_postcomp_of_resolutions _ ⊤
+    (Stacks.CategoryTheory.SimplicialSiteSituation.Augmentation.hasTopResolutions D K) _ (fun s hs hX hY => Stacks.CategoryTheory.SimplicialSiteSituation.Augmentation.inverseImageInverts S D K a s hs hX hY)
     DerivedCategory.Qh _ _ _
 
 /-- The derived direct image stays a right derived functor after composition with the derived
 inverse image: its comparison is invertible on the K-injective complexes, hence so is its image
 under any functor. -/
-instance comp_isRightDerivedFunctor :
-    (derivedTotalPushforward S D K a ⋙ derivedTotalInverseImage S D K a).IsRightDerivedFunctor
-      (Functor.whiskerRight (derivedTotalPushforwardUnit S D K a)
-          (derivedTotalInverseImage S D K a) ≫
-        (Functor.associator DerivedCategory.Qh (derivedTotalPushforward S D K a)
-          (derivedTotalInverseImage S D K a)).hom)
+instance _root_.Stacks.CategoryTheory.SimplicialSiteSituation.Augmentation.comp_isRightDerivedFunctor :
+    (Stacks.CategoryTheory.SimplicialSiteSituation.Augmentation.derivedTotalPushforward S D K a ⋙ Stacks.CategoryTheory.SimplicialSiteSituation.Augmentation.derivedTotalInverseImage S D K a).IsRightDerivedFunctor
+      (Functor.whiskerRight (Stacks.CategoryTheory.SimplicialSiteSituation.Augmentation.derivedTotalPushforwardUnit S D K a)
+          (Stacks.CategoryTheory.SimplicialSiteSituation.Augmentation.derivedTotalInverseImage S D K a) ≫
+        (Functor.associator DerivedCategory.Qh (Stacks.CategoryTheory.SimplicialSiteSituation.Augmentation.derivedTotalPushforward S D K a)
+          (Stacks.CategoryTheory.SimplicialSiteSituation.Augmentation.derivedTotalInverseImage S D K a)).hom)
       (HomotopyCategory.quasiIso (Sheaf S.totalTopology AddCommGrpCat.{u})
         (ComplexShape.up ℤ)) := by
   refine Stacks.Cohomology.Localization.rightDerived_of_kInjectives _ _ _ (fun I hI => ?_)
   have := Stacks.Cohomology.Localization.derivedUnit_isIsoOnKInjective
-    (homotopyTotalPushforward S D K a) (derivedTotalPushforward S D K a)
-    (derivedTotalPushforwardUnit S D K a) I
+    (Stacks.CategoryTheory.SimplicialSiteSituation.Augmentation.homotopyTotalPushforward S D K a) (Stacks.CategoryTheory.SimplicialSiteSituation.Augmentation.derivedTotalPushforward S D K a)
+    (Stacks.CategoryTheory.SimplicialSiteSituation.Augmentation.derivedTotalPushforwardUnit S D K a) I
   rw [NatTrans.comp_app, Functor.whiskerRight_app, Functor.associator_hom_app, Category.comp_id]
   infer_instance
 
 /-- **The derived adjunction `a⁻¹ ⊣ R a_*`** on unbounded derived categories, Maltsiniotis'
 derived adjunction of the degreewise pair. -/
-def derivedTotalAdjunction :
-    derivedTotalInverseImage S D K a ⊣ derivedTotalPushforward S D K a :=
-  (homotopyTotalAdjunction S D K a).derived
+def _root_.Stacks.CategoryTheory.SimplicialSiteSituation.Augmentation.derivedTotalAdjunction :
+    Stacks.CategoryTheory.SimplicialSiteSituation.Augmentation.derivedTotalInverseImage S D K a ⊣ Stacks.CategoryTheory.SimplicialSiteSituation.Augmentation.derivedTotalPushforward S D K a :=
+  (Stacks.CategoryTheory.SimplicialSiteSituation.Augmentation.homotopyTotalAdjunction S D K a).derived
     (HomotopyCategory.quasiIso (Sheaf K AddCommGrpCat.{u}) (ComplexShape.up ℤ))
     (HomotopyCategory.quasiIso (Sheaf S.totalTopology AddCommGrpCat.{u}) (ComplexShape.up ℤ))
-    (derivedTotalInverseImageComparison S D K a) (derivedTotalPushforwardUnit S D K a)
+    (Stacks.CategoryTheory.SimplicialSiteSituation.Augmentation.derivedTotalInverseImageComparison S D K a) (Stacks.CategoryTheory.SimplicialSiteSituation.Augmentation.derivedTotalPushforwardUnit S D K a)
 
 /-- The canonical map `E ⟶ R a_* a⁻¹ E`, the unit of the derived adjunction. -/
-abbrev derivedAugmentationUnit :
+abbrev _root_.Stacks.CategoryTheory.SimplicialSiteSituation.Augmentation.derivedAugmentationUnit :
     𝟭 (DerivedCategory (Sheaf K AddCommGrpCat.{u})) ⟶
-      derivedTotalInverseImage S D K a ⋙ derivedTotalPushforward S D K a :=
-  (derivedTotalAdjunction S D K a).unit
+      Stacks.CategoryTheory.SimplicialSiteSituation.Augmentation.derivedTotalInverseImage S D K a ⋙ Stacks.CategoryTheory.SimplicialSiteSituation.Augmentation.derivedTotalPushforward S D K a :=
+  (Stacks.CategoryTheory.SimplicialSiteSituation.Augmentation.derivedTotalAdjunction S D K a).unit
 
 /-- The derived unit is the underived one: after the two canonical comparisons, the leg of
 `E ⟶ R a_* a⁻¹ E` at the class of a complex `L` is the degreewise unit `L ⟶ a_*a⁻¹L`. -/
-theorem derivedAugmentationUnit_fac_app
+theorem _root_.Stacks.CategoryTheory.SimplicialSiteSituation.Augmentation.derivedAugmentationUnit_fac_app
     (X : HomotopyCategory (Sheaf K AddCommGrpCat.{u}) (ComplexShape.up ℤ)) :
-    (derivedAugmentationUnit S D K a).app (DerivedCategory.Qh.obj X) ≫
-        (derivedTotalPushforward S D K a).map
-          ((derivedTotalInverseImageComparison S D K a).app X) =
-      DerivedCategory.Qh.map ((homotopyTotalAdjunction S D K a).unit.app X) ≫
-        (derivedTotalPushforwardUnit S D K a).app
-          (((totalInverseImageAb S D K a).mapHomotopyCategory (ComplexShape.up ℤ)).obj X) :=
-  (homotopyTotalAdjunction S D K a).derivedη_fac_app
+    (Stacks.CategoryTheory.SimplicialSiteSituation.Augmentation.derivedAugmentationUnit S D K a).app (DerivedCategory.Qh.obj X) ≫
+        (Stacks.CategoryTheory.SimplicialSiteSituation.Augmentation.derivedTotalPushforward S D K a).map
+          ((Stacks.CategoryTheory.SimplicialSiteSituation.Augmentation.derivedTotalInverseImageComparison S D K a).app X) =
+      DerivedCategory.Qh.map ((Stacks.CategoryTheory.SimplicialSiteSituation.Augmentation.homotopyTotalAdjunction S D K a).unit.app X) ≫
+        (Stacks.CategoryTheory.SimplicialSiteSituation.Augmentation.derivedTotalPushforwardUnit S D K a).app
+          (((Stacks.CategoryTheory.SimplicialSiteSituation.Augmentation.totalInverseImageAb S D K a).mapHomotopyCategory (ComplexShape.up ℤ)).obj X) :=
+  (Stacks.CategoryTheory.SimplicialSiteSituation.Augmentation.homotopyTotalAdjunction S D K a).derivedη_fac_app
     (HomotopyCategory.quasiIso (Sheaf K AddCommGrpCat.{u}) (ComplexShape.up ℤ))
-    (derivedTotalInverseImageComparison S D K a) (derivedTotalPushforwardUnit S D K a) X
+    (Stacks.CategoryTheory.SimplicialSiteSituation.Augmentation.derivedTotalInverseImageComparison S D K a) (Stacks.CategoryTheory.SimplicialSiteSituation.Augmentation.derivedTotalPushforwardUnit S D K a) X
 
 /-- The second input of Stacks 0D8G: the inverse image of a K-injective complex of abelian
 sheaves on the augmentation site computes the derived direct image, that is, the canonical map
 `a_*a⁻¹I ⟶ R a_*a⁻¹I` is an isomorphism for every K-injective `I`. -/
-def InverseImageComputesDerivedPushforward : Prop :=
+def _root_.Stacks.CategoryTheory.SimplicialSiteSituation.Augmentation.InverseImageComputesDerivedPushforward : Prop :=
   ∀ I : CochainComplex (Sheaf K AddCommGrpCat.{u}) ℤ, I.IsKInjective →
-    IsIso ((derivedTotalPushforwardUnit S D K a).app
-      (((totalInverseImageAb S D K a).mapHomotopyCategory (ComplexShape.up ℤ)).obj
+    IsIso ((Stacks.CategoryTheory.SimplicialSiteSituation.Augmentation.derivedTotalPushforwardUnit S D K a).app
+      (((Stacks.CategoryTheory.SimplicialSiteSituation.Augmentation.totalInverseImageAb S D K a).mapHomotopyCategory (ComplexShape.up ℤ)).obj
         ((HomotopyCategory.quotient (Sheaf K AddCommGrpCat.{u}) (ComplexShape.up ℤ)).obj I)))
 
 /-- **The canonical map `E ⟶ R a_* a⁻¹ E` is an isomorphism**, granted two inputs: that the
@@ -403,29 +403,29 @@ simplicial site of a hypercovering and the second is the derived content of the 
 computation of `R a_*a⁻¹` on an injective sheaf. What the proof contributes is the reduction of
 the unbounded statement to the K-injective complexes and the identification of the derived unit
 with the underived one. -/
-theorem isIso_derivedAugmentationUnit (hunit : IsIso (abelianTotalAdjunction S D K a).unit)
-    (hacyclic : InverseImageComputesDerivedPushforward S D K a) :
-    IsIso (derivedAugmentationUnit S D K a) := by
+theorem _root_.Stacks.CategoryTheory.SimplicialSiteSituation.Augmentation.isIso_derivedAugmentationUnit (hunit : IsIso (Stacks.CategoryTheory.SimplicialSiteSituation.Augmentation.abelianTotalAdjunction S D K a).unit)
+    (hacyclic : Stacks.CategoryTheory.SimplicialSiteSituation.Augmentation.InverseImageComputesDerivedPushforward S D K a) :
+    IsIso (Stacks.CategoryTheory.SimplicialSiteSituation.Augmentation.derivedAugmentationUnit S D K a) := by
   have := hunit
   refine Stacks.Cohomology.Localization.natTrans_isIso_of_kInjectives _ (fun I hI => ?_)
   have := hacyclic I hI
   set X := (HomotopyCategory.quotient (Sheaf K AddCommGrpCat.{u}) (ComplexShape.up ℤ)).obj I
-  have : IsIso ((homotopyTotalAdjunction S D K a).unit.app X) :=
-    Adjunction.isIso_mapHomotopyCategoryAdjunction_unit_app _ _ _
-  have hcomp : IsIso ((derivedAugmentationUnit S D K a).app (DerivedCategory.Qh.obj X) ≫
-      (derivedTotalPushforward S D K a).map
-        ((derivedTotalInverseImageComparison S D K a).app X)) := by
-    rw [derivedAugmentationUnit_fac_app]
+  have : IsIso ((Stacks.CategoryTheory.SimplicialSiteSituation.Augmentation.homotopyTotalAdjunction S D K a).unit.app X) :=
+    Stacks.CategoryTheory.Adjunction.isIso_mapHomotopyCategoryAdjunction_unit_app _ _ _
+  have hcomp : IsIso ((Stacks.CategoryTheory.SimplicialSiteSituation.Augmentation.derivedAugmentationUnit S D K a).app (DerivedCategory.Qh.obj X) ≫
+      (Stacks.CategoryTheory.SimplicialSiteSituation.Augmentation.derivedTotalPushforward S D K a).map
+        ((Stacks.CategoryTheory.SimplicialSiteSituation.Augmentation.derivedTotalInverseImageComparison S D K a).app X)) := by
+    rw [Stacks.CategoryTheory.SimplicialSiteSituation.Augmentation.derivedAugmentationUnit_fac_app]
     infer_instance
-  exact IsIso.of_isIso_comp_right _ ((derivedTotalPushforward S D K a).map
-    ((derivedTotalInverseImageComparison S D K a).app X))
+  exact IsIso.of_isIso_comp_right _ ((Stacks.CategoryTheory.SimplicialSiteSituation.Augmentation.derivedTotalPushforward S D K a).map
+    ((Stacks.CategoryTheory.SimplicialSiteSituation.Augmentation.derivedTotalInverseImageComparison S D K a).app X))
 
 end CategoryTheory.SimplicialSiteSituation.Augmentation
 
 namespace Stacks.CategoryTheory.Hypercovering
 
 open CategoryTheory CategoryTheory.SimplicialSemiRepresentable
-open CategoryTheory.SimplicialSiteSituation
+open _root_.CategoryTheory.SimplicialSiteSituation
 
 attribute [local instance] HasDerivedCategory.standard
 
@@ -439,7 +439,7 @@ def hypercoveringSituation : SimplicialSiteSituation.{u} :=
 /-- The augmentation `a` of Stacks 0D8B attached to a hypercovering: the one given by the
 degree-zero localization functor `j_0 : C/K_0 ⥤ C`. -/
 def hypercoveringAugmentation :
-    Augmentation (hypercoveringSituation J H) (Cat.of C) J.toGrothendieck :=
+    CategoryTheory.SimplicialSiteSituation.Augmentation (hypercoveringSituation J H) (Cat.of C) J.toGrothendieck :=
   situationAugmentation J.toGrothendieck H.toSimplicialObject
 
 /-- The form of Stacks 0D8G taking both of its inputs as hypotheses. For a site `C` with
@@ -465,14 +465,14 @@ discharged, which carries the Stacks 0D8G registration, is
 `CategoryTheory.SimplicialSemiRepresentable`
 `.isIso_derivedAugmentationUnit_app_of_hypercovering_unconditional`. -/
 theorem isIso_derivedAugmentationUnit_app_of_hypercovering
-    (hunit : IsIso (Augmentation.abelianTotalAdjunction (hypercoveringSituation J H) (Cat.of C)
+    (hunit : IsIso (CategoryTheory.SimplicialSiteSituation.Augmentation.abelianTotalAdjunction (hypercoveringSituation J H) (Cat.of C)
       J.toGrothendieck (hypercoveringAugmentation J H)).unit)
-    (hacyclic : Augmentation.InverseImageComputesDerivedPushforward
+    (hacyclic : CategoryTheory.SimplicialSiteSituation.Augmentation.InverseImageComputesDerivedPushforward
       (hypercoveringSituation J H) (Cat.of C) J.toGrothendieck (hypercoveringAugmentation J H))
     (E : DerivedCategory (Sheaf J.toGrothendieck AddCommGrpCat.{u})) :
-    IsIso ((Augmentation.derivedAugmentationUnit (hypercoveringSituation J H) (Cat.of C)
+    IsIso ((CategoryTheory.SimplicialSiteSituation.Augmentation.derivedAugmentationUnit (hypercoveringSituation J H) (Cat.of C)
       J.toGrothendieck (hypercoveringAugmentation J H)).app E) :=
-  have := Augmentation.isIso_derivedAugmentationUnit _ _ _ _ hunit hacyclic
+  have := CategoryTheory.SimplicialSiteSituation.Augmentation.isIso_derivedAugmentationUnit _ _ _ _ hunit hacyclic
   NatIso.isIso_app_of_isIso _ E
 
 end Stacks.CategoryTheory.Hypercovering

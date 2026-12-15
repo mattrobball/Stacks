@@ -73,9 +73,10 @@ localization enters only later, through
 * [Stacks Project, Tag 09IL](https://stacks.math.columbia.edu/tag/09IL)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open scoped TensorProduct
+open scoped _root_.TensorProduct
 
 universe u
 
@@ -219,3 +220,4 @@ theorem isScalarTower_integralClosureCompositumOfBase :
 end Compositum
 
 end
+end Stacks

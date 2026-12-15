@@ -37,10 +37,11 @@ The elided prefix is `StacksDraft.DerivedCoyoneda`.
 * [Stacks Project, Tag 0AVH](https://stacks.math.columbia.edu/tag/0AVH)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
-open CochainComplex CochainComplex.HomComplex
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
+open _root_.CochainComplex CochainComplex.HomComplex
 
 universe w v u
 
@@ -203,3 +204,4 @@ end Main
 end StacksDraft.DerivedCoyoneda
 
 end
+end Stacks

@@ -87,11 +87,12 @@ direct limit.
 * [Stacks Project, Tag 09PV](https://stacks.math.columbia.edu/tag/09PV)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
 namespace StacksDraft.Rodicio
 
-open CategoryTheory DividedPowers.TateResolution
+open _root_.CategoryTheory DividedPowers.TateResolution
 
 universe u
 
@@ -311,3 +312,4 @@ public theorem injective_mapQ_maximalIdeal_of_finite_projectiveDimension
 end StacksDraft.Rodicio
 
 end
+end Stacks

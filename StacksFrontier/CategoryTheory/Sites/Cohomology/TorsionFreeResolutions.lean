@@ -39,9 +39,10 @@ there; the statement here specialises to it.
 * [Stacks Project, Tag 0D6J](https://stacks.math.columbia.edu/tag/0D6J)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory CategoryTheory.Limits
 open scoped ZeroObject
 
 universe w v u
@@ -71,3 +72,4 @@ theorem exists_isTorsionFree_resolution_of_isLE
 end CategoryTheory
 
 end
+end Stacks

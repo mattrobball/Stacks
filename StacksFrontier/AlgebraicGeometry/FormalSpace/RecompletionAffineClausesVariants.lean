@@ -16,15 +16,17 @@ their own so that that module stays unchanged. A primed name `X'` is a variant o
 * `hasSomeSurjectivePresentation_completionAlong'`
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.FormalSpace
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **Clause (2) of Stacks 0GVV.** Let `S` be a scheme, let `X` be a McQuillan affine formal
 algebraic space over `S`, let `i : X_red ⟶ X` be a reduction of `X` and let `T ⊆ |X_red|` be
@@ -65,3 +67,4 @@ theorem hasSomeSurjectivePresentation_completionAlong' {X Xred : FppfSheaf B S h
 end AlgebraicGeometry.FormalSpace
 
 end
+end Stacks

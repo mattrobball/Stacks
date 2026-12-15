@@ -47,15 +47,17 @@ clause (1) of the tag at a scheme point.
 * [Stacks Project, Tag 03LU](https://stacks.math.columbia.edu/tag/03LU)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-- **The bridge between the two spellings of the morphism of schemes underlying a morphism of the
 site**: `SmallEtale.schemeHom` over the associated big étale site, applied to the underlying
@@ -73,7 +75,7 @@ theorem quasicoherentPullbackMap_hom_eq {V U : BigFppfOver B S hS} (g : V ⟶ U)
     {M N : (SheafOfModules.isQuasicoherent
       ((BigFppfOver.toScheme B S hS).obj U).ringCatSheaf).FullSubcategory} (φ : M ⟶ N) :
     (quasicoherentPullbackMap B S hS g φ).hom =
-      (Scheme.Modules.pullback ((BigFppfOver.toScheme B S hS).map g)).map φ.hom :=
+      (AlgebraicGeometry.Scheme.Modules.pullback ((BigFppfOver.toScheme B S hS).map g)).map φ.hom :=
   rfl
 
 /-- The contraction `h^*(g^*M) ≅ (h ≫ g)^*M` is, on the underlying modules, the contraction of
@@ -83,7 +85,7 @@ theorem quasicoherentPullbackCompIso_hom_hom_eq {W V U : BigFppfOver B S hS} (h 
     (g : V ⟶ U) (M : (SheafOfModules.isQuasicoherent
       ((BigFppfOver.toScheme B S hS).obj U).ringCatSheaf).FullSubcategory) :
     (quasicoherentPullbackCompIso B S hS h g M).hom.hom =
-      (Scheme.Modules.pullbackComp ((BigFppfOver.toScheme B S hS).map h)
+      (AlgebraicGeometry.Scheme.Modules.pullbackComp ((BigFppfOver.toScheme B S hS).map h)
         ((BigFppfOver.toScheme B S hS).map g)).hom.app M.obj :=
   rfl
 
@@ -94,7 +96,7 @@ theorem quasicoherentPullbackCompIso_inv_hom_eq {W V U : BigFppfOver B S hS} (h 
     (g : V ⟶ U) (M : (SheafOfModules.isQuasicoherent
       ((BigFppfOver.toScheme B S hS).obj U).ringCatSheaf).FullSubcategory) :
     (quasicoherentPullbackCompIso B S hS h g M).inv.hom =
-      (Scheme.Modules.pullbackComp ((BigFppfOver.toScheme B S hS).map h)
+      (AlgebraicGeometry.Scheme.Modules.pullbackComp ((BigFppfOver.toScheme B S hS).map h)
         ((BigFppfOver.toScheme B S hS).map g)).inv.app M.obj :=
   rfl
 
@@ -130,13 +132,13 @@ theorem hom_eq_of_eq_quasicoherentPullbackCompIso {W V V' U : BigFppfOver B S hS
         (quasicoherentPullbackCompIso B S hS c' y N).inv ≫
           quasicoherentPullbackMap B S hS c' t) :
     σ.hom =
-      (Scheme.Modules.pullbackComp ((BigFppfOver.toScheme B S hS).map τ)
+      (AlgebraicGeometry.Scheme.Modules.pullbackComp ((BigFppfOver.toScheme B S hS).map τ)
           ((BigFppfOver.toScheme B S hS).map c)).hom.app N.obj ≫
-        eqToHom (congrArg (fun k => (Scheme.Modules.pullback k).obj N.obj)
+        eqToHom (congrArg (fun k => (AlgebraicGeometry.Scheme.Modules.pullback k).obj N.obj)
           (toScheme_map_comp_eq_of_comp_eq e)) ≫
-        (Scheme.Modules.pullbackComp ((BigFppfOver.toScheme B S hS).map c')
+        (AlgebraicGeometry.Scheme.Modules.pullbackComp ((BigFppfOver.toScheme B S hS).map c')
           ((BigFppfOver.toScheme B S hS).map y)).inv.app N.obj ≫
-        (Scheme.Modules.pullback ((BigFppfOver.toScheme B S hS).map c')).map t.hom := by
+        (AlgebraicGeometry.Scheme.Modules.pullback ((BigFppfOver.toScheme B S hS).map c')).map t.hom := by
   subst hσ
   exact quasicoherentPullbackCompIso_hom_comp_eqToHom_comp_inv_comp_map_hom τ c c' y e N t
 
@@ -144,6 +146,7 @@ end AlgebraicGeometry.Space
 
 
 namespace AlgebraicGeometry.Space.RelativeProjSituation.InvertibleTwistingRestriction
+open scoped _root_.AlgebraicGeometry
 
 open Stacks.AlgebraicGeometry.RelativeProjBridge
 open Stacks.AlgebraicGeometry.RelativeProj
@@ -185,7 +188,7 @@ modules `…RelativeProjSituation.fibrePsiQcohHom` is, on the underlying modules
 theorem quasicoherentPullbackMap_chartSection_fibrePsiQcohHom_hom :
     (quasicoherentPullbackMap s.site s.base s.containsBase
         ((ofUnitalHom s f L ψ).chartSection x hx) (s.fibrePsiQcohHom W (x ≫ f.hom) d)).hom =
-      (Scheme.Modules.pullback ((BigFppfOver.toScheme s.site s.base s.containsBase).map
+      (AlgebraicGeometry.Scheme.Modules.pullback ((BigFppfOver.toScheme s.site s.base s.containsBase).map
           ((ofUnitalHom s f L ψ).chartSection x hx))).map
         (s.psiChartSchemeHomOfAdjoint W (x ≫ f.hom) d) :=
   rfl
@@ -233,7 +236,7 @@ theorem quasicoherentPullbackMap_fibrePsiQcohHom_hom_comp_chartTheta :
           (𝟙 ((BigFppfOver.toScheme s.site s.base s.containsBase).obj W))
           (toScheme_map_chartSection_comp_fibreToBase s f L ψ x hx)
           ((s.relativeProjPoints.algebra W (x ≫ f.hom)).piece (d : ℤ)) ≫
-        ((Scheme.Modules.pullbackPushforwardAdjunction
+        ((AlgebraicGeometry.Scheme.Modules.pullbackPushforwardAdjunction
             (𝟙 ((BigFppfOver.toScheme s.site s.base s.containsBase).obj W))).homEquiv _ _).symm
           ((toGradedPowerMap ((ofUnitalHom s f L ψ).twisting W x)).ψ d) ≫
         (Stacks.AlgebraicGeometry.CoherentMulSections.powCompare
@@ -247,3 +250,4 @@ theorem quasicoherentPullbackMap_fibrePsiQcohHom_hom_comp_chartTheta :
 end AlgebraicGeometry.Space.RelativeProjSituation.InvertibleTwistingRestriction
 
 end
+end Stacks

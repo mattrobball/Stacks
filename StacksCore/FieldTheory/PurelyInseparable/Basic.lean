@@ -10,6 +10,7 @@ import StacksCore.Tactic.StacksAttribute
 
 @[expose] public section
 
+namespace Stacks
 add_to_stacks 030M "Second part of 1" separableClosure.isPurelyInseparable
 add_to_stacks 09HG IsPurelyInseparable.trans
 add_to_stacks 030K "uniqueness" eq_separableClosure
@@ -19,7 +20,7 @@ add_to_stacks 030J "purely inseparable" IsPurelyInseparable
 add_to_stacks 030J "normal" Normal
 add_to_stacks 030J "Galois" IsGalois
 
-open IntermediateField
+open _root_.IntermediateField
 
 /-- **Stacks 09HI**.
 A finite purely inseparable extension `E/F` of characteristic exponent `p` admits a tower of
@@ -51,7 +52,7 @@ theorem IsPurelyInseparable.exists_tower
     simp_rw [eq_top_iff, IsMemLE.le_iff_mem_imp_mem, mem_top, true_implies, not_forall] at hf
     obtain ⟨x, hx⟩ := hf
     obtain ⟨n, hn⟩ := IsPurelyInseparable.pow_mem F' p x
-    rw [range_algebraMap, Subalgebra.mem_toSubring, mem_toSubalgebra] at hn
+    rw [Stacks.IntermediateField.range_algebraMap, Subalgebra.mem_toSubring, mem_toSubalgebra] at hn
     classical
     let m := Nat.find (p := fun m ↦ x ^ p ^ m ∈ F') ⟨n, hn⟩
     have hm : x ^ p ^ m ∈ F' := Nat.find_spec (p := fun m ↦ x ^ p ^ m ∈ F') _
@@ -103,4 +104,5 @@ theorem IsPurelyInseparable.exists_tower_finrank_eq
   have := expChar_of_injective_algebraMap (algebraMap F E).injective p
   obtain ⟨n, x, hx, hxp⟩ := exists_tower F E p
   exact ⟨n, x, hx, fun i ↦ ⟨(hxp i).1, (hxp i).2,
-    finrank_adjoin_simple_eq_of_pow_mem p (hxp i).1 (hxp i).2⟩⟩
+    Stacks.IntermediateField.finrank_adjoin_simple_eq_of_pow_mem p (hxp i).1 (hxp i).2⟩⟩
+end Stacks

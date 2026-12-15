@@ -81,7 +81,7 @@ theorem isRegularSection_sectionPow' (s : L.sections)
     (hs : Mono (L.unitHomEquiv.symm s)) (k : ℕ) :
     Mono ((tensorPowerModule' L ((1 * k : ℕ) : ℤ)).unitHomEquiv.symm
       (sectionPow' L (sectionsDegreeOne L (s.eval (op ⊤))) k)) := by
-  have hECD : Stacks.Divisors.IsEffectiveCartierDivisor (zeroScheme X L (s.eval (op ⊤))) :=
+  have hECD : Stacks.Divisors.IsEffectiveCartierDivisor (AlgebraicGeometry.zeroScheme X L (s.eval (op ⊤))) :=
     (AlgebraicGeometry.isEffectiveCartierDivisor_zeroScheme_iff_isRegularSection X L s).2 hs
   have h := AlgebraicGeometry.zeroScheme_sectionPow'_degreeOne L (s.eval (op ⊤)) k
   refine (AlgebraicGeometry.isEffectiveCartierDivisor_zeroScheme_iff_isRegularSection X _ _).1 ?_
@@ -90,8 +90,8 @@ theorem isRegularSection_sectionPow' (s : L.sections)
 /-- **The zero scheme of a positive power of a section is homeomorphic to the zero scheme of
 the section.** The two ideal sheaves differ by a power, and a power has the same support. -/
 def zeroSchemeSectionPowHomeo (s : L.sections) (k : ℕ) (hk : k ≠ 0) :
-    (zeroScheme X L (s.eval (op ⊤))).subscheme ≃ₜ
-      (zeroScheme X (tensorPowerModule' L ((1 * k : ℕ) : ℤ))
+    (AlgebraicGeometry.zeroScheme X L (s.eval (op ⊤))).subscheme ≃ₜ
+      (AlgebraicGeometry.zeroScheme X (tensorPowerModule' L ((1 * k : ℕ) : ℤ))
         ((sectionPow' L (sectionsDegreeOne L (s.eval (op ⊤))) k).eval (op ⊤))).subscheme :=
   subschemeHomeoOfSupportEq
     (((congrArg Scheme.IdealSheafData.support

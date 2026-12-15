@@ -54,15 +54,17 @@ sections of `𝓕^a` over an object `T → S` of `S_τ` are its sections over `T
 * [Stacks Project, Tag 00XT](https://stacks.math.columbia.edu/tag/00XT)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits TopologicalSpace
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.TopologicalSpace
 
 universe u
 
 namespace AlgebraicGeometry.SmallFlatSite
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S) (κ : FlatSiteKind)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S) (κ : FlatSiteKind)
 
 /-! ### The topology, read on the big site -/
 
@@ -311,3 +313,4 @@ noncomputable def associatedModuleIsoRestriction :
 end AlgebraicGeometry.SmallFlatSite
 
 end
+end Stacks

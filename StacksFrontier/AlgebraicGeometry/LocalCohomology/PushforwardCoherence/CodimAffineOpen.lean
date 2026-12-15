@@ -28,10 +28,11 @@ ambient space is enlarged along an open embedding.
 * [Stacks Project, Tag 02I2](https://stacks.math.columbia.edu/tag/02I2)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open AlgebraicGeometry Topology TopologicalSpace
-open TopologicalSpace.IrreducibleCloseds (closureSingleton coe_closureSingleton)
+open AlgebraicGeometry _root_.Topology _root_.TopologicalSpace
+open _root_.Stacks.TopologicalSpace.IrreducibleCloseds (closureSingleton coe_closureSingleton)
 
 universe u
 
@@ -128,3 +129,4 @@ theorem topCodim_closureSingleton_eq_height_primeIdealOf {X : Scheme.{u}} {V : X
 end AlgebraicGeometry
 
 end
+end Stacks

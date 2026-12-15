@@ -51,15 +51,17 @@ is their limit as schemes.
 * [Stacks Project, Tag 0D32](https://stacks.math.columbia.edu/tag/0D32)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
   {I : Type u} [Preorder I] [IsDirected I (· ≤ ·)]
   {E : Iᵒᵖ ⥤ (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
 
@@ -73,7 +75,7 @@ theorem isRepresentable_obj_of_isAffineHom_map
     (hEaff : ∀ {i j : Iᵒᵖ} (g : i ⟶ j), IsAffineHom B S hS (E.map g))
     {i₀ : I} (hrep : (E.obj (op i₀)).IsRepresentable) {j : Iᵒᵖ} (g : j ⟶ op i₀) :
     (E.obj j).IsRepresentable :=
-  Functor.isRepresentable_of_relativelyRepresentable_of_target_isRepresentable (E.map g)
+  CategoryTheory.Functor.isRepresentable_of_relativelyRepresentable_of_target_isRepresentable (E.map g)
     (relativelyRepresentable_of_isAffineHom B S hS
       (X := (⟨E.obj j, hE j.unop⟩ : AlgebraicSpaces B S hS))
       (Y := (⟨E.obj (op i₀), hE i₀⟩ : AlgebraicSpaces B S hS))
@@ -88,7 +90,7 @@ private theorem nonempty_pullback_baseChangeModule_iso {X X' : AlgebraicSpaces B
           (smallEtaleRingedSite B S hS X.obj X.property).O)).property N)
     {U U' : BigFppfOver B S hS} (p : yoneda.obj U ⟶ X.obj) (r : U' ⟶ U)
     (pU : yoneda.obj U' ⟶ X'.obj) (h : yoneda.map r ≫ p = pU ≫ f.hom) :
-    Nonempty ((Scheme.Modules.pullback ((BigFppfOver.toScheme B S hS).map r)).obj
+    Nonempty ((AlgebraicGeometry.Scheme.Modules.pullback ((BigFppfOver.toScheme B S hS).map r)).obj
       (baseChangeModule B S hS N U p) ≅
         baseChangeModule B S hS ((modulePullback B S hS f).obj N) U' pU) := by
   obtain ⟨e⟩ := nonempty_baseChangeModule_baseChange_of_isInvertible N hN U U' p r
@@ -107,7 +109,7 @@ theorem exists_le_isRelativelyAmple_of_isRelativelyAmple_limit {V : BigFppfOver 
     (hE : ∀ j : I, IsAlgebraicSpace B S hS (E.obj (op j)))
     (hEaff : ∀ {i j : Iᵒᵖ} (g : i ⟶ j), IsAffineHom B S hS (E.map g))
     (hs : ∀ j : I, IsProper B S hS (s.app (op j)))
-    (hV : IsAffine ((BigFppfOver.toScheme B S hS).obj V))
+    (hV : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj V))
     {cE : Cone E} (hcE : IsLimit cE) (hlim : IsAlgebraicSpace B S hS cE.pt)
     (i₀ : I) (hrep : (E.obj (op i₀)).IsRepresentable)
     (hpres : ∀ W : Over (op i₀) ⥤ BigFppfOver B S hS,
@@ -139,7 +141,7 @@ theorem exists_le_isRelativelyAmple_of_isRelativelyAmple_limit {V : BigFppfOver 
   have _ : (((Functor.const Iᵒᵖ).obj (yoneda.obj V)).obj (op i₀)).IsRepresentable :=
     inferInstanceAs (yoneda.obj V).IsRepresentable
   have hlimrep : cE.pt.IsRepresentable :=
-    Functor.isRepresentable_of_relativelyRepresentable_of_target_isRepresentable
+    CategoryTheory.Functor.isRepresentable_of_relativelyRepresentable_of_target_isRepresentable
       (cE.π.app (op i₀) ≫ s.app (op i₀)) hamp.1
   let Z : BigFppfOver B S hS := cE.pt.reprX
   let eZ : yoneda.obj Z ≅ cE.pt := cE.pt.reprW
@@ -173,7 +175,7 @@ theorem exists_le_isRelativelyAmple_of_isRelativelyAmple_limit {V : BigFppfOver 
     have := hpres W ⟨eW⟩
     isLimitOfPreserves (BigFppfOver.toScheme B S hS) hcW
   -- the stages are quasi-compact, quasi-separated schemes with affine transition morphisms
-  let D : Over (op i₀) ⥤ Scheme.{u} := W ⋙ BigFppfOver.toScheme B S hS
+  let D : Over (op i₀) ⥤ AlgebraicGeometry.Scheme.{u} := W ⋙ BigFppfOver.toScheme B S hS
   have hDaff : ∀ {X Y : Over (op i₀)} (g : X ⟶ Y),
       _root_.AlgebraicGeometry.IsAffineHom (D.map g) := fun {X Y} g => by
     refine isAffineHom_toScheme_map_of_isAffineHom B S hS (W.map g) ?_
@@ -194,10 +196,10 @@ theorem exists_le_isRelativelyAmple_of_isRelativelyAmple_limit {V : BigFppfOver 
       (isProper_of_isIso B S hS _) (hs X.left.unop)
   have hDqc : ∀ X : Over (op i₀), CompactSpace (D.obj X) := fun X => by
     obtain ⟨σ, hσ⟩ := hDproper X
-    exact QuasiCompact.compactSpace_of_compactSpace ((BigFppfOver.toScheme B S hS).map σ)
+    exact AlgebraicGeometry.QuasiCompact.compactSpace_of_compactSpace ((BigFppfOver.toScheme B S hS).map σ)
   have hDqs : ∀ X : Over (op i₀), QuasiSeparatedSpace (D.obj X) := fun X => by
     obtain ⟨σ, hσ⟩ := hDproper X
-    exact quasiSeparatedSpace_of_quasiSeparated ((BigFppfOver.toScheme B S hS).map σ)
+    exact AlgebraicGeometry.quasiSeparatedSpace_of_quasiSeparated ((BigFppfOver.toScheme B S hS).map σ)
   -- the module on the scheme of the stage `i₀`
   let j₀ : Over (op i₀) := Over.mk (𝟙 (op i₀))
   let p₀ : yoneda.obj (W.obj j₀) ⟶ E.obj (op i₀) := eW.hom.app j₀
@@ -223,17 +225,17 @@ theorem exists_le_isRelativelyAmple_of_isRelativelyAmple_limit {V : BigFppfOver 
     (X' := ⟨cE.pt, hlim⟩) (U := W.obj j₀) (U' := Z)
     (ObjectProperty.homMk (cE.π.app (op i₀))) N hN p₀ (cW.π.app j₀) eZ.hom hcomp
   have hpullinv : Stacks.Ample.IsInvertibleModule ((BigFppfOver.toScheme B S hS).obj Z)
-      ((Scheme.Modules.pullback ((BigFppfOver.toScheme B S hS).map (cW.π.app j₀))).obj M) :=
+      ((AlgebraicGeometry.Scheme.Modules.pullback ((BigFppfOver.toScheme B S hS).map (cW.π.app j₀))).obj M) :=
     Stacks.SheafOfModules.Invertible.isInvertible_of_iso _ _ e.symm
   have : AlgebraicGeometry.SheafOfModules.IsInvertible
       ((BigFppfOver.toScheme B S hS).mapCone cW).pt.toRingedSpace.presheaf
       (structureSheafRing ((BigFppfOver.toScheme B S hS).mapCone cW).pt.toRingedSpace).property
-      ((Scheme.Modules.pullback (((BigFppfOver.toScheme B S hS).mapCone cW).π.app j₀)).obj M) :=
+      ((AlgebraicGeometry.Scheme.Modules.pullback (((BigFppfOver.toScheme B S hS).mapCone cW).π.app j₀)).obj M) :=
     hpullinv
   have : AlgebraicGeometry.SheafOfModules.IsInvertible (D.obj j₀).toRingedSpace.presheaf
       (structureSheafRing (D.obj j₀).toRingedSpace).property M := hM
   have hample : Scheme.Modules.IsAmple ((BigFppfOver.toScheme B S hS).mapCone cW).pt
-      ((Scheme.Modules.pullback
+      ((AlgebraicGeometry.Scheme.Modules.pullback
         (((BigFppfOver.toScheme B S hS).mapCone cW).π.app j₀)).obj M) :=
     (Stacks.AmpleBridge.isAmple_iff_isAmple _ _).1
       ((Stacks.RelativeVeryAmple.isAmple_congr _ _ e).2 hampZ)
@@ -263,7 +265,7 @@ theorem exists_le_isRelativelyAmple_of_isRelativelyAmple_limit {V : BigFppfOver 
     change yoneda.map (W.map g) ≫ eW.hom.app j₀ = (eW.app j').hom ≫ E.map g.left at this
     rw [← hgl]
     exact this
-  obtain ⟨e'⟩ : Nonempty ((Scheme.Modules.pullback (D.map g)).obj M ≅
+  obtain ⟨e'⟩ : Nonempty ((AlgebraicGeometry.Scheme.Modules.pullback (D.map g)).obj M ≅
       baseChangeModule B S hS N' (W.obj j') (eW.app j').hom) :=
     nonempty_pullback_baseChangeModule_iso (X := ⟨E.obj (op i₀), hE i₀⟩)
     (X' := ⟨E.obj (op j'.left.unop), hE j'.left.unop⟩)
@@ -275,7 +277,7 @@ theorem exists_le_isRelativelyAmple_of_isRelativelyAmple_limit {V : BigFppfOver 
     isInvertibleModule_baseChangeModule
       (X := ⟨E.obj (op j'.left.unop), hE j'.left.unop⟩) N' hN' (W.obj j') ((eW.app j').hom)
   have hpullinv' : Stacks.Ample.IsInvertibleModule (D.obj j')
-      ((Scheme.Modules.pullback (D.map g)).obj M) :=
+      ((AlgebraicGeometry.Scheme.Modules.pullback (D.map g)).obj M) :=
     Stacks.SheafOfModules.Invertible.isInvertible_of_iso _ _ e'.symm
   have hamp' : Stacks.Ample.IsAmple (D.obj j')
       (baseChangeModule B S hS (X := ⟨E.obj (op j'.left.unop), hE j'.left.unop⟩) N' (W.obj j')
@@ -290,3 +292,4 @@ theorem exists_le_isRelativelyAmple_of_isRelativelyAmple_limit {V : BigFppfOver 
 end AlgebraicGeometry.Space
 
 end
+end Stacks

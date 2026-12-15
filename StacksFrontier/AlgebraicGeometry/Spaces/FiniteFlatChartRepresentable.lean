@@ -41,40 +41,42 @@ closed subscheme of an affine scheme, then `X` is representable.
 * [Stacks Project, Tag 03JI](https://stacks.math.columbia.edu/tag/03JI)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 open Stacks.Groupoids Stacks.Morphisms
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-! ### The affine-orbit condition -/
 
 /-- Let `s, t : R ⟶ U` be morphisms of schemes with `s` finite locally free, and let
 `i : U ⟶ Y` be an immersion with `Y` affine. Then for every point `u` of `U` the set
 `t(s⁻¹({u}))` is contained in an affine open of `U`. -/
-theorem exists_isAffineOpen_image_preimage_singleton_of_isImmersion {R U Y : Scheme.{u}}
-    [IsAffine Y] (s t : R ⟶ U) (i : U ⟶ Y) [IsImmersion i]
+theorem exists_isAffineOpen_image_preimage_singleton_of_isImmersion {R U Y : AlgebraicGeometry.Scheme.{u}}
+    [AlgebraicGeometry.IsAffine Y] (s t : R ⟶ U) (i : U ⟶ Y) [AlgebraicGeometry.IsImmersion i]
     (hs : IsFiniteLocallyFree s) (u : U) :
-    ∃ W : U.Opens, IsAffineOpen W ∧ t.base '' (s.base ⁻¹' {u}) ⊆ (W : Set U) := by
+    ∃ W : U.Opens, AlgebraicGeometry.IsAffineOpen W ∧ t.base '' (s.base ⁻¹' {u}) ⊆ (W : Set U) := by
   obtain ⟨hsfin, -, -⟩ :=
     (isFiniteLocallyFree_iff_isFinite_flat_locallyOfFinitePresentation s).mp hs
-  have _ : IsFinite s := hsfin
+  have _ : AlgebraicGeometry.IsFinite s := hsfin
   exact exists_isAffineOpen_of_isImmersion_of_isAffine i
     ((s.finite_preimage_singleton u).image _)
 
 /-! ### Representing the quotient sheaf of a pre-relation -/
 
 /-- The affine-orbit condition only depends on the source and target maps. -/
-private theorem orbit_condition_congr {S : Scheme.{u}} {R U : Over S} {s s' t t' : R ⟶ U}
+private theorem orbit_condition_congr {S : AlgebraicGeometry.Scheme.{u}} {R U : Over S} {s s' t t' : R ⟶ U}
     (hs : s = s') (ht : t = t')
     (h : ∀ Z : Set U.left, IsClosed Z → Z.Nonempty →
-      ∃ u ∈ Z, ∃ W : U.left.Opens, IsAffineOpen W ∧
+      ∃ u ∈ Z, ∃ W : U.left.Opens, AlgebraicGeometry.IsAffineOpen W ∧
         t.left.base '' (s.left.base ⁻¹' {u}) ⊆ (W : Set U.left)) :
     ∀ Z : Set U.left, IsClosed Z → Z.Nonempty →
-      ∃ u ∈ Z, ∃ W : U.left.Opens, IsAffineOpen W ∧
+      ∃ u ∈ Z, ∃ W : U.left.Opens, AlgebraicGeometry.IsAffineOpen W ∧
         t'.left.base '' (s'.left.base ⁻¹' {u}) ⊆ (W : Set U.left) := by
   subst hs ht
   exact h
@@ -88,7 +90,7 @@ belonging to `B` and a morphism `π : U ⟶ M` such that the restricted functor 
 is a sheaf for the big fppf topology of `S` and represents the quotient sheaf of `j`,
 compatibly with `π`. -/
 @[sga "3 V 4.1" "more general"]
-theorem exists_represents_quotientSheaf_of_extendsRelation_of_affineOrbits {S : Scheme.{u}}
+theorem exists_represents_quotientSheaf_of_extendsRelation_of_affineOrbits {S : AlgebraicGeometry.Scheme.{u}}
     {R U : Over S} (j : PreRelation R U) (G : GroupoidScheme S) (hExt : ExtendsRelation j G)
     [IsFiniteLocallyFree j.source.left] [IsFiniteLocallyFree j.target.left]
     [IsEquivalenceRelation j.target j.source]
@@ -96,7 +98,7 @@ theorem exists_represents_quotientSheaf_of_extendsRelation_of_affineOrbits {S : 
     (hR : B.Contains R.left)
     [HasSheafify (BigFppfOver.topology B S hS) (Type u)]
     (horbit : ∀ Z : Set U.left, IsClosed Z → Z.Nonempty →
-      ∃ u ∈ Z, ∃ W : U.left.Opens, IsAffineOpen W ∧
+      ∃ u ∈ Z, ∃ W : U.left.Opens, AlgebraicGeometry.IsAffineOpen W ∧
         j.target.left.base '' (j.source.left.base ⁻¹' {u}) ⊆ (W : Set U.left)) :
     ∃ (M : Over S) (π : U ⟶ M), B.Contains M.left ∧
       ∃ hM : Presheaf.IsSheaf (BigFppfOver.topology B S hS)
@@ -124,7 +126,7 @@ theorem exists_represents_quotientSheaf_of_extendsRelation_of_affineOrbits {S : 
 
 namespace Space
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-! ### Representability of the quotient -/
 
@@ -145,7 +147,7 @@ theorem exists_iso_yoneda_of_finiteFlat_relation_of_affineOrbits
     [IsFiniteLocallyFree j.source.left] [IsFiniteLocallyFree j.target.left]
     [IsEquivalenceRelation j.target j.source]
     (horbit : ∀ Y : Set ((BigFppfOver.toScheme B S hS).obj Z), IsClosed Y → Y.Nonempty →
-      ∃ u ∈ Y, ∃ W : ((BigFppfOver.toScheme B S hS).obj Z).Opens, IsAffineOpen W ∧
+      ∃ u ∈ Y, ∃ W : ((BigFppfOver.toScheme B S hS).obj Z).Opens, AlgebraicGeometry.IsAffineOpen W ∧
         ((BigFppfOver.toScheme B S hS).map t).base ''
             (((BigFppfOver.toScheme B S hS).map s).base ⁻¹' {u}) ⊆
           (W : Set ((BigFppfOver.toScheme B S hS).obj Z)))
@@ -183,7 +185,7 @@ theorem exists_iso_yoneda_of_surjectiveEtale_atlas_of_finiteFlat
     [IsFiniteLocallyFree j.source.left] [IsFiniteLocallyFree j.target.left]
     [IsEquivalenceRelation j.target j.source]
     (horbit : ∀ Y : Set ((BigFppfOver.toScheme B S hS).obj Z), IsClosed Y → Y.Nonempty →
-      ∃ u ∈ Y, ∃ W : ((BigFppfOver.toScheme B S hS).obj Z).Opens, IsAffineOpen W ∧
+      ∃ u ∈ Y, ∃ W : ((BigFppfOver.toScheme B S hS).obj Z).Opens, AlgebraicGeometry.IsAffineOpen W ∧
         ((BigFppfOver.toScheme B S hS).map t).base ''
             (((BigFppfOver.toScheme B S hS).map s).base ⁻¹' {u}) ⊆
           (W : Set ((BigFppfOver.toScheme B S hS).obj Z)))
@@ -191,10 +193,10 @@ theorem exists_iso_yoneda_of_surjectiveEtale_atlas_of_finiteFlat
     (f : yoneda.obj Z ⟶ V)
     (hR : IsPullback (yoneda.map s) (yoneda.map t) f f)
     (hsurj : (MorphismProperty.presheaf (MorphismProperty.inverseImage
-      (@_root_.AlgebraicGeometry.Surjective.{u} : MorphismProperty Scheme.{u})
+      (@_root_.AlgebraicGeometry.Surjective.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS))) f)
     (hetale : (MorphismProperty.presheaf (MorphismProperty.inverseImage
-      (@_root_.AlgebraicGeometry.Etale.{u} : MorphismProperty Scheme.{u})
+      (@_root_.AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS))) f) :
     ∃ (V₀ : BigFppfOver B S hS) (π₀ : Z ⟶ V₀) (e : V ≅ yoneda.obj V₀),
       f ≫ e.hom = yoneda.map π₀ := by
@@ -218,17 +220,17 @@ theorem exists_iso_yoneda_of_kernelPair_of_finiteLocallyFree_of_isImmersion
     {Z R : BigFppfOver B S hS} (s t : R ⟶ Z)
     (hsFLF : IsFiniteLocallyFree ((BigFppfOver.toScheme B S hS).map s))
     (htFLF : IsFiniteLocallyFree ((BigFppfOver.toScheme B S hS).map t))
-    {Y : Scheme.{u}} [IsAffine Y]
+    {Y : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsAffine Y]
     (i : (BigFppfOver.toScheme B S hS).obj Z ⟶ Y)
     [_root_.AlgebraicGeometry.IsImmersion i]
     {V : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (hV : IsAlgebraicSpace B S hS V)
     (f : yoneda.obj Z ⟶ V)
     (hR : IsPullback (yoneda.map s) (yoneda.map t) f f)
     (hsurj : (MorphismProperty.presheaf (MorphismProperty.inverseImage
-      (@_root_.AlgebraicGeometry.Surjective.{u} : MorphismProperty Scheme.{u})
+      (@_root_.AlgebraicGeometry.Surjective.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS))) f)
     (hetale : (MorphismProperty.presheaf (MorphismProperty.inverseImage
-      (@_root_.AlgebraicGeometry.Etale.{u} : MorphismProperty Scheme.{u})
+      (@_root_.AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS))) f) :
     ∃ (V₀ : BigFppfOver B S hS) (π₀ : Z ⟶ V₀) (e : V ≅ yoneda.obj V₀),
       f ≫ e.hom = yoneda.map π₀ := by
@@ -257,19 +259,19 @@ locally free in the relative sense of `CategoryTheory.MorphismProperty.presheaf`
 admits an immersion into an affine scheme, is representable. -/
 theorem isRepresentable_of_surjectiveEtale_finiteLocallyFree_of_isImmersion
     [HasSheafify (BigFppfOver.topology B S hS) (Type u)]
-    {Z : BigFppfOver B S hS} {Y : Scheme.{u}} [IsAffine Y]
+    {Z : BigFppfOver B S hS} {Y : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsAffine Y]
     (i : (BigFppfOver.toScheme B S hS).obj Z ⟶ Y)
     [_root_.AlgebraicGeometry.IsImmersion i]
     {V : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (hV : IsAlgebraicSpace B S hS V)
     (f : yoneda.obj Z ⟶ V)
     (hflf : (MorphismProperty.presheaf (MorphismProperty.inverseImage
-      (@IsFiniteLocallyFree.{u} : MorphismProperty Scheme.{u})
+      (@IsFiniteLocallyFree.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS))) f)
     (hsurj : (MorphismProperty.presheaf (MorphismProperty.inverseImage
-      (@_root_.AlgebraicGeometry.Surjective.{u} : MorphismProperty Scheme.{u})
+      (@_root_.AlgebraicGeometry.Surjective.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS))) f)
     (hetale : (MorphismProperty.presheaf (MorphismProperty.inverseImage
-      (@_root_.AlgebraicGeometry.Etale.{u} : MorphismProperty Scheme.{u})
+      (@_root_.AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS))) f) :
     V.IsRepresentable := by
   set hf := hflf.rep with hfdef
@@ -280,7 +282,7 @@ theorem isRepresentable_of_surjectiveEtale_finiteLocallyFree_of_isImmersion
   have hsFLF : IsFiniteLocallyFree ((BigFppfOver.toScheme B S hS).map (hf.fst' f)) := by
     rw [← hsym, CategoryTheory.Functor.map_comp]
     exact MorphismProperty.RespectsIso.precomp
-      (@IsFiniteLocallyFree.{u} : MorphismProperty Scheme.{u})
+      (@IsFiniteLocallyFree.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       ((BigFppfOver.toScheme B S hS).map (hf.symmetry hf)) _ htFLF
   obtain ⟨V₀, π₀, e, -⟩ := exists_iso_yoneda_of_kernelPair_of_finiteLocallyFree_of_isImmersion
     B S hS (hf.fst' f) (hf.snd f) hsFLF htFLF i hV f (hf.isPullback' f) hsurj hetale
@@ -291,3 +293,4 @@ end Space
 end AlgebraicGeometry
 
 end
+end Stacks

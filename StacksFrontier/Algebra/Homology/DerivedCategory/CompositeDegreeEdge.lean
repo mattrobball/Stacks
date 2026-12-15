@@ -59,11 +59,11 @@ theorem isZero_rightDerived_obj_map_of_isZero [PreservesFiniteLimits F] (X : A) 
   let t : CategoryTheory.Triangulated.TStructure (DerivedCategory.Plus B) :=
     DerivedCategory.Plus.TStructure.t
   let K := F.rightDerivedFunctorPlus.obj ((DerivedCategory.Plus.singleFunctor A 0).obj X)
-  have hK0 : K.IsGE 0 := Functor.isGE_rightDerivedFunctorPlus_obj F _ 0
+  have hK0 : K.IsGE 0 := CategoryTheory.Functor.isGE_rightDerivedFunctorPlus_obj F _ 0
   let Gd := G.rightDerivedFunctorPlus ⋙ DerivedCategory.Plus.ι
   have hGE : ∀ (L : DerivedCategory.Plus B) (a : ℤ), L.IsGE a → (Gd.obj L).IsGE a := by
     intro L a hL
-    have := Functor.isGE_rightDerivedFunctorPlus_obj G L a
+    have := CategoryTheory.Functor.isGE_rightDerivedFunctorPlus_obj G L a
     change (DerivedCategory.Plus.ι.obj (G.rightDerivedFunctorPlus.obj L)).IsGE a
     infer_instance
   let T := (t.triangleLEGE 0 1 rfl).obj K
@@ -102,7 +102,7 @@ theorem isZero_rightDerived_obj_map_of_isZero [PreservesFiniteLimits F] (X : A) 
     change ((t.truncLE 0).obj K).IsLE 0
     infer_instance
   obtain ⟨M, ⟨e⟩⟩ := Stacks.BoundedCohomologicalDimension.exists_iso_plus_singleFunctor_obj T.obj₁ 0
-  have hM : IsZero ((G.rightDerivedPlus (n : ℤ)).obj M) := by
+  have hM : IsZero (((CategoryTheory.Functor.rightDerivedPlus G (n : ℤ))).obj M) := by
     simpa using (isZero_homology_rightDerivedFunctorPlus_single_iff G M n 0).1
       (h₁.of_iso ((DerivedCategory.homologyFunctor E n).mapIso (Gd.mapIso e)).symm)
   have heM : M ≅ F.obj X :=
@@ -114,7 +114,7 @@ theorem isZero_rightDerived_obj_map_of_isZero [PreservesFiniteLimits F] (X : A) 
       ((Stacks.DerivedIndexing.rightDerivedIso F 0).app X).symm ≪≫
       F.rightDerivedZeroIsoSelf.app X
   rw [Stacks.DerivedIndexing.isZero_rightDerived_obj_iff]
-  exact hM.of_iso ((G.rightDerivedPlus _).mapIso heM).symm
+  exact hM.of_iso (((CategoryTheory.Functor.rightDerivedPlus G _)).mapIso heM).symm
 
 end Stacks.CompositeDegreeVanishing
 

@@ -105,15 +105,17 @@ be about one isomorphism.
 * [Stacks Project, Tag 01BG](https://stacks.math.columbia.edu/tag/01BG)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.BigFppfOver
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-! ### The comparison isomorphism, factor by factor -/
 
@@ -212,7 +214,7 @@ public theorem associatedModule_map_transitionIso_pullback
     (e₂ : (associatedModule B (objScheme B S hS T₂) (contains_objScheme B S hS T₂)).obj F₂ ≅
       (objRestrict B S hS T₂).obj G) :
     (associatedModule B (objScheme B S hS Z') (contains_objScheme B S hS Z')).map
-        ((Scheme.Modules.pullback (objHom B (objScheme B S hS Z)
+        ((AlgebraicGeometry.Scheme.Modules.pullback (objHom B (objScheme B S hS Z)
           (contains_objScheme B S hS Z) (Over.mk g.left))).map
           (transitionIso B S hS G g₁ g₂ hF₁ e₁ hF₂ e₂).hom) =
       (localAssociatedModuleComparison B S hS G g _
@@ -251,7 +253,7 @@ public theorem pullback_transitionIso
     {F₂ : (objScheme B S hS T₂).Modules} (hF₂ : F₂.IsQuasicoherent)
     (e₂ : (associatedModule B (objScheme B S hS T₂) (contains_objScheme B S hS T₂)).obj F₂ ≅
       (objRestrict B S hS T₂).obj G) :
-    (Scheme.Modules.pullback (objHom B (objScheme B S hS Z)
+    (AlgebraicGeometry.Scheme.Modules.pullback (objHom B (objScheme B S hS Z)
           (contains_objScheme B S hS Z) (Over.mk g.left))).map
         (transitionIso B S hS G g₁ g₂ hF₁ e₁ hF₂ e₂).hom =
       (transitionIso B S hS G g g
@@ -291,17 +293,17 @@ public theorem pullHom_transitionIso_of_comparison_comp
     {F₂ : (objScheme B S hS T₂).Modules} (hF₂ : F₂.IsQuasicoherent)
     (e₂ : (associatedModule B (objScheme B S hS T₂) (contains_objScheme B S hS T₂)).obj F₂ ≅
       (objRestrict B S hS T₂).obj G)
-    (μ₁ : (Scheme.Modules.pullback (objHom B (objScheme B S hS Z)
+    (μ₁ : (AlgebraicGeometry.Scheme.Modules.pullback (objHom B (objScheme B S hS Z)
           (contains_objScheme B S hS Z) (Over.mk g.left))).obj
-        ((Scheme.Modules.pullback (objHom B (objScheme B S hS T₁)
+        ((AlgebraicGeometry.Scheme.Modules.pullback (objHom B (objScheme B S hS T₁)
           (contains_objScheme B S hS T₁) (Over.mk g₁.left))).obj F₁) ≅
-      (Scheme.Modules.pullback (objHom B (objScheme B S hS T₁)
+      (AlgebraicGeometry.Scheme.Modules.pullback (objHom B (objScheme B S hS T₁)
         (contains_objScheme B S hS T₁) (Over.mk (g ≫ g₁).left))).obj F₁)
-    (μ₂ : (Scheme.Modules.pullback (objHom B (objScheme B S hS Z)
+    (μ₂ : (AlgebraicGeometry.Scheme.Modules.pullback (objHom B (objScheme B S hS Z)
           (contains_objScheme B S hS Z) (Over.mk g.left))).obj
-        ((Scheme.Modules.pullback (objHom B (objScheme B S hS T₂)
+        ((AlgebraicGeometry.Scheme.Modules.pullback (objHom B (objScheme B S hS T₂)
           (contains_objScheme B S hS T₂) (Over.mk g₂.left))).obj F₂) ≅
-      (Scheme.Modules.pullback (objHom B (objScheme B S hS T₂)
+      (AlgebraicGeometry.Scheme.Modules.pullback (objHom B (objScheme B S hS T₂)
         (contains_objScheme B S hS T₂) (Over.mk (g ≫ g₂).left))).obj F₂)
     (h₁ : localAssociatedModuleComparison B S hS G g _
           (localAssociatedModuleComparison B S hS G g₁ F₁ e₁) =
@@ -313,7 +315,7 @@ public theorem pullHom_transitionIso_of_comparison_comp
         (associatedModule B (objScheme B S hS Z')
             (contains_objScheme B S hS Z')).mapIso μ₂ ≪≫
           localAssociatedModuleComparison B S hS G (g ≫ g₂) F₂ e₂) :
-    μ₁.inv ≫ (Scheme.Modules.pullback (objHom B (objScheme B S hS Z)
+    μ₁.inv ≫ (AlgebraicGeometry.Scheme.Modules.pullback (objHom B (objScheme B S hS Z)
           (contains_objScheme B S hS Z) (Over.mk g.left))).map
           (transitionIso B S hS G g₁ g₂ hF₁ e₁ hF₂ e₂).hom ≫ μ₂.hom =
       (transitionIso B S hS G (g ≫ g₁) (g ≫ g₂) hF₁ e₁ hF₂ e₂).hom := by
@@ -337,7 +339,7 @@ public theorem pullback_transitionIso_self
     {F : (objScheme B S hS T).Modules} (hF : F.IsQuasicoherent)
     (e : (associatedModule B (objScheme B S hS T) (contains_objScheme B S hS T)).obj F ≅
       (objRestrict B S hS T).obj G) :
-    (Scheme.Modules.pullback (objHom B (objScheme B S hS Z)
+    (AlgebraicGeometry.Scheme.Modules.pullback (objHom B (objScheme B S hS Z)
           (contains_objScheme B S hS Z) (Over.mk g.left))).map
         (transitionIso B S hS G g₀ g₀ hF e hF e).hom = 𝟙 _ := by
   rw [transitionIso_self, CategoryTheory.Functor.map_id]
@@ -359,13 +361,13 @@ public theorem pullback_transitionIso_trans
     {F₃ : (objScheme B S hS T₃).Modules} (hF₃ : F₃.IsQuasicoherent)
     (e₃ : (associatedModule B (objScheme B S hS T₃) (contains_objScheme B S hS T₃)).obj F₃ ≅
       (objRestrict B S hS T₃).obj G) :
-    (Scheme.Modules.pullback (objHom B (objScheme B S hS Z)
+    (AlgebraicGeometry.Scheme.Modules.pullback (objHom B (objScheme B S hS Z)
             (contains_objScheme B S hS Z) (Over.mk g.left))).map
           (transitionIso B S hS G g₁ g₂ hF₁ e₁ hF₂ e₂).hom ≫
-        (Scheme.Modules.pullback (objHom B (objScheme B S hS Z)
+        (AlgebraicGeometry.Scheme.Modules.pullback (objHom B (objScheme B S hS Z)
             (contains_objScheme B S hS Z) (Over.mk g.left))).map
           (transitionIso B S hS G g₂ g₃ hF₂ e₂ hF₃ e₃).hom =
-      (Scheme.Modules.pullback (objHom B (objScheme B S hS Z)
+      (AlgebraicGeometry.Scheme.Modules.pullback (objHom B (objScheme B S hS Z)
           (contains_objScheme B S hS Z) (Over.mk g.left))).map
         (transitionIso B S hS G g₁ g₃ hF₁ e₁ hF₃ e₃).hom := by
   rw [← Functor.map_comp, transitionIso_trans]
@@ -373,3 +375,4 @@ public theorem pullback_transitionIso_trans
 end AlgebraicGeometry.BigFppfOver
 
 end
+end Stacks

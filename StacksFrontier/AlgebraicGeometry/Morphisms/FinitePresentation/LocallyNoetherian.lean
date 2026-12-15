@@ -29,9 +29,11 @@ part, finite type is represented by `LocallyOfFiniteType` and `QuasiCompact`.
 
 @[expose] public section
 
+namespace Stacks
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
-open CategoryTheory LocallyOfFiniteType
+open CategoryTheory _root_.AlgebraicGeometry.LocallyOfFiniteType
 
 universe u
 
@@ -49,10 +51,11 @@ add_to_sga "3 V 6.1" "partial"
 /-- **Stacks Project, Tag 01TX, part (2).** A morphism of finite type over a locally Noetherian
 scheme is of finite presentation. -/
 @[stacks 01TX "part (2)"]
-theorem finitePresentation_of_finiteType {X S : Scheme.{u}} (f : X ⟶ S)
-    [IsLocallyNoetherian S] [LocallyOfFiniteType f] [QuasiCompact f] :
+theorem finitePresentation_of_finiteType {X S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S)
+    [AlgebraicGeometry.IsLocallyNoetherian S] [AlgebraicGeometry.LocallyOfFiniteType f] [AlgebraicGeometry.QuasiCompact f] :
     AlgebraicGeometry.FinitePresentation f :=
   ⟨inferInstance, inferInstance, by
     let _ := isLocallyNoetherian f; infer_instance⟩
 
 end AlgebraicGeometry
+end Stacks

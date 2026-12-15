@@ -38,7 +38,7 @@ for `X` of constant dimension `d`, which is Stacks 0FGI.
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.GradedCategory CategoryTheory.Limits MonoidalCategory Opposite
+open CategoryTheory _root_.Stacks.CategoryTheory.GradedCategory CategoryTheory.Limits MonoidalCategory Opposite
 
 universe u
 
@@ -64,11 +64,11 @@ theorem nonempty_hasRightDual_h_of
   refine SmoothProjectiveScheme.induction_relativeDimension
     (fun X => Nonempty (HasRightDual ((h k).obj (op X)))) ?_ ?_ hdim X
   · rintro X Y e ⟨hX⟩
-    exact nonempty_hasRightDual_of_retract (Retract.ofIso ((h k).mapIso e.op))
+    exact CategoryTheory.nonempty_hasRightDual_of_retract (Retract.ofIso ((h k).mapIso e.op))
   · rintro X Y c hc ⟨hX⟩ ⟨hY⟩
     let : HasBinaryBiproduct ((h k).obj (op X)) ((h k).obj (op Y)) := hasBinaryBiproduct_h X Y
-    let : HasRightDual ((h k).obj (op X) ⊞ (h k).obj (op Y)) := hasRightDualBiprod
-    exact nonempty_hasRightDual_of_retract (Retract.ofIso (hCoprodIsoBiprod hc))
+    let : HasRightDual ((h k).obj (op X) ⊞ (h k).obj (op Y)) := CategoryTheory.hasRightDualBiprod
+    exact CategoryTheory.nonempty_hasRightDual_of_retract (Retract.ofIso (hCoprodIsoBiprod hc))
 
 /-- The motive `h(X)` of every smooth projective scheme over `k` has a left dual. -/
 theorem nonempty_hasRightDual_h (X : (SmoothProjectiveScheme k).FullSubcategory) :

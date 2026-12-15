@@ -47,16 +47,18 @@ reason recorded in `StacksFrontier.AlgebraicGeometry.Etale.FShriekModuleLift`.
 * [Stacks Project, Tag 0F5F](https://stacks.math.columbia.edu/tag/0F5F)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 namespace AlgebraicGeometry.SmallEtale
+open scoped _root_.AlgebraicGeometry
 
 universe u v r
 
 variable (B : BigEtaleSite.{u}) (Λ : Type r) [Ring Λ] {X Y : B.Scheme} (f : X ⟶ Y)
-  [LocallyOfFiniteType (B.inclusion.map f)] [LocallyQuasiFinite (B.inclusion.map f)]
+  [AlgebraicGeometry.LocallyOfFiniteType (B.inclusion.map f)] [AlgebraicGeometry.LocallyQuasiFinite (B.inclusion.map f)]
 
 /-- The upper shriek `f^! : Mod(Y_étale, Λ) ⥤ Mod(X_étale, Λ)` with coefficients in a ring `Λ`:
 the `Λ`-linear lift of the upper shriek of abelian étale sheaves. -/
@@ -94,3 +96,4 @@ public def fUpperShriekModForgetIso :
 end AlgebraicGeometry.SmallEtale
 
 end
+end Stacks

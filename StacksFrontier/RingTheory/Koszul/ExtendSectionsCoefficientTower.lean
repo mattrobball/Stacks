@@ -48,7 +48,8 @@ the signs `(-1)^{t + |S| + 1} (-1)^{#{s ∈ S, s < i}}` of `coefficientKoszulDif
 
 @[expose] public noncomputable section
 
-open CategoryTheory Opposite Stacks
+namespace Stacks
+open _root_.CategoryTheory Opposite Stacks
 open scoped TensorProduct
 
 universe u
@@ -393,7 +394,7 @@ theorem tensorSynth_coord_lofR_sw (t p : ℤ) (k : K.X p) (T : Finset (Fin r)) :
 
 /-- **The synthesis inverts the coordinates on the elements of degree `t`.** -/
 theorem tensorSynth_coord_of_mem (t : ℤ) {w : KTensor f n K}
-    (hw : w ∈ _root_.DifferentialGradedModule.absTensorGrading (absBase K) (stageAlg f n) t) :
+    (hw : w ∈ DifferentialGradedModule.absTensorGrading (absBase K) (stageAlg f n) t) :
     tensorSynth f n K t (tensorCoord f n K t w) = w := by
   classical
   induction hw using Submodule.span_induction with
@@ -421,10 +422,10 @@ theorem tensorSynth_coord_of_mem (t : ℤ) {w : KTensor f n K}
 /-- The synthesis has degree `t`. -/
 theorem tensorSynth_mem (t : ℤ) (y : coefficientKoszulTerm (r := r) K t) :
     tensorSynth f n K t y ∈
-      _root_.DifferentialGradedModule.absTensorGrading (absBase K) (stageAlg f n) t := by
+      DifferentialGradedModule.absTensorGrading (absBase K) (stageAlg f n) t := by
   rw [tensorSynth_apply]
   refine Submodule.sum_mem _ fun S _ => ?_
-  have h := _root_.DifferentialGradedModule.absTmul_mem (absBase K) (stageAlg f n) (t + S.card)
+  have h := DifferentialGradedModule.absTmul_mem (absBase K) (stageAlg f n) (t + S.card)
     (-(S.card : ℤ)) _ _ (lofR_mem K _ (y S)) (sw_mem f n S)
   rwa [show t + (S.card : ℤ) + -(S.card : ℤ) = t by ring] at h
 
@@ -462,15 +463,15 @@ theorem coefficientKoszulDifferential_apply (t : ℤ) (y : coefficientKoszulTerm
 /-- **The coordinates intertwine the differentials**, on the pure tensor of an element of `Kᵖ`
 with an ordered wedge. -/
 theorem tensorCoord_d_lofR_sw (t p : ℤ) (k : K.X p) (T : Finset (Fin r)) :
-    tensorCoord f n K (t + 1) (_root_.DifferentialGradedModule.absTensorDifferential (absBase K)
+    tensorCoord f n K (t + 1) (DifferentialGradedModule.absTensorDifferential (absBase K)
         (stageAlg f n) (lofR K p k ⊗ₜ[R] sw f n T)) =
       (coefficientKoszulDifferential f n K t).hom
         (tensorCoord f n K t (lofR K p k ⊗ₜ[R] sw f n T)) := by
   classical
-  have hd : _root_.DifferentialGradedModule.absTensorDifferential (absBase K) (stageAlg f n)
+  have hd : DifferentialGradedModule.absTensorDifferential (absBase K) (stageAlg f n)
       (lofR K p k ⊗ₜ[R] sw f n T) = (absBase K).d (lofR K p k) ⊗ₜ[R] sw f n T +
         (p.negOnePow : ℤ) • (lofR K p k ⊗ₜ[R] (stageAlg f n).d (sw f n T)) :=
-    _root_.DifferentialGradedModule.absTensorDifferential_tmul (absBase K) (stageAlg f n) p
+    DifferentialGradedModule.absTensorDifferential_tmul (absBase K) (stageAlg f n) p
       ⟨lofR K p k, lofR_mem K p k⟩ (sw f n T)
   rw [hd, stageAlg_d_sw, TensorProduct.tmul_sum, map_add, map_zsmul, map_sum]
   funext S
@@ -535,11 +536,11 @@ private theorem linearMap_ext_lofR_sw {M : Type*} [AddCommGroup M] [Module R M]
 /-- **The coordinates intertwine the differentials**: the total differential of
 `(⊕ₙ Kⁿ) ⊗_R K_{n+1}` becomes the differential `coefficientKoszulDifferential` of 091Z. -/
 theorem tensorCoord_d (t : ℤ) (w : KTensor f n K) :
-    tensorCoord f n K (t + 1) (_root_.DifferentialGradedModule.absTensorDifferential (absBase K)
+    tensorCoord f n K (t + 1) (DifferentialGradedModule.absTensorDifferential (absBase K)
         (stageAlg f n) w) =
       (coefficientKoszulDifferential f n K t).hom (tensorCoord f n K t w) :=
   LinearMap.congr_fun (linearMap_ext_lofR_sw f n K (g := (tensorCoord f n K (t + 1)).comp
-      (_root_.DifferentialGradedModule.absTensorDifferential (absBase K) (stageAlg f n)))
+      (DifferentialGradedModule.absTensorDifferential (absBase K) (stageAlg f n)))
       (h := (coefficientKoszulDifferential f n K t).hom.comp (tensorCoord f n K t))
       fun p k T => tensorCoord_d_lofR_sw f n K t p k T) w
 
@@ -611,17 +612,17 @@ end Coordinates
 section Sections
 
 open Stacks.ChaoticSite Stacks.ChaoticSite.AbsoluteExtension KoszulCoefficientTower
-  _root_.SheafOfModules.DifferentialGradedModule
+  _root_.Stacks.SheafOfModules.DifferentialGradedModule
 
-attribute [local instance] _root_.SheafOfModules.GradedAlgebra.sectionsGOne
-  _root_.SheafOfModules.GradedAlgebra.sectionsGMul _root_.SheafOfModules.GradedAlgebra.sectionsGRing
+attribute [local instance] SheafOfModules.GradedAlgebra.sectionsGOne
+  SheafOfModules.GradedAlgebra.sectionsGMul SheafOfModules.GradedAlgebra.sectionsGRing
   Stacks.uliftIntAlgebra
 
 variable {R : Type u} [CommRing R] {r : ℕ} (f : Fin r → R)
 
 /-- **The sheaf `ℬ` of Proposition 0GZK**, `n ↦ K_{n+1}`, read over the underlying sheaf of rings
 of the constant sheaf of commutative rings. -/
-abbrev liftedPowAlg : _root_.SheafOfModules.DifferentialGradedAlgebra.{u, u}
+abbrev liftedPowAlg : SheafOfModules.DifferentialGradedAlgebra.{u, u}
     (Stacks.SheafOfModules.Tensor.ringSheaf
       (Stacks.PresheafOfModules.constCommRingSheaf (C := LiftedNat.{u}) R)) :=
   liftedPowSheafAlgebra f
@@ -728,10 +729,10 @@ end Sections
 section Tower
 
 open Stacks.ChaoticSite Stacks.ChaoticSite.AbsoluteExtension KoszulCoefficientTower
-  _root_.SheafOfModules.DifferentialGradedModule
+  _root_.Stacks.SheafOfModules.DifferentialGradedModule
 
-attribute [local instance] _root_.SheafOfModules.GradedAlgebra.sectionsGOne
-  _root_.SheafOfModules.GradedAlgebra.sectionsGMul _root_.SheafOfModules.GradedAlgebra.sectionsGRing
+attribute [local instance] SheafOfModules.GradedAlgebra.sectionsGOne
+  SheafOfModules.GradedAlgebra.sectionsGMul SheafOfModules.GradedAlgebra.sectionsGRing
   Stacks.uliftIntAlgebra
 
 variable {R : Type u} [CommRing R] {r : ℕ} (f : Fin r → R)
@@ -919,3 +920,4 @@ end Tower
 
 
 end Koszul
+end Stacks

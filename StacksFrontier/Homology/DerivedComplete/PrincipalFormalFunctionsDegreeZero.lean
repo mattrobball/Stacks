@@ -62,7 +62,7 @@ quotient sheaves `F/fⁿF` of Stacks 0BLD. For `K = RΓ(U, F)` the two differ by
 public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits CategoryTheory.Pretriangulated DerivedCategory
-  PrincipalTorsionTower
+  _root_.Stacks.PrincipalTorsionTower
 
 attribute [local instance] HasDerivedCategory.standard
 

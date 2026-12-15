@@ -13,11 +13,13 @@ over it, so it only depends on the object up to isomorphism.
 * `CategoryTheory.GrothendieckTopology.IsWeaklyContractible.of_iso`
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory Limits Opposite
+open _root_.CategoryTheory Limits Opposite
 
 namespace CategoryTheory.GrothendieckTopology
+open scoped _root_.CategoryTheory.GrothendieckTopology
 
 universe v u
 
@@ -27,8 +29,8 @@ variable {C : Type u} [Category.{v} C] [Small.{v} C] (J : GrothendieckTopology C
 omit [Small.{v} C] [HasSheafify J (Type v)] in
 /-- **Weak contractibility is invariant under isomorphism.** A section over the second object is
 transported to the first, lifted there, and the lift transported back. -/
-theorem IsWeaklyContractible.of_iso {X Y : C} (e : X ≅ Y) (h : J.IsWeaklyContractible X) :
-    J.IsWeaklyContractible Y := by
+theorem IsWeaklyContractible.of_iso {X Y : C} (e : X ≅ Y) (h : (IsWeaklyContractible J X)) :
+    (IsWeaklyContractible J Y) := by
   intro F G φ hφ s
   obtain ⟨t, ht⟩ := h F G φ hφ (G.obj.map e.hom.op s)
   have ht' : φ.hom.app (op X) t = G.obj.map e.hom.op s := ht
@@ -42,3 +44,4 @@ theorem IsWeaklyContractible.of_iso {X Y : C} (e : X ≅ Y) (h : J.IsWeaklyContr
 end CategoryTheory.GrothendieckTopology
 
 end
+end Stacks

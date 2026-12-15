@@ -22,19 +22,21 @@ quasi-compact open, and every quasi-compact open is retrocompact.
 
 @[expose] public section
 
+namespace Stacks
 open CategoryTheory Limits
 
 namespace AlgebraicGeometry.Scheme
+open scoped _root_.AlgebraicGeometry _root_.AlgebraicGeometry.Scheme
 
 /-- Let `X` be a quasi-separated scheme, i.e. `X ⟶ Spec ℤ` (the morphism to the terminal
 scheme) is quasi-separated. The intersection of any two quasi-compact opens `U`, `V` of `X` is a
 quasi-compact open of `X`. -/
 @[stacks 054D "first assertion; Stacks' quasi-separated scheme is a quasi-separated \
   morphism to the terminal scheme"]
-theorem isCompact_inter_of_quasiSeparated (X : Scheme) [QuasiSeparated (terminal.from X)]
+theorem isCompact_inter_of_quasiSeparated (X : AlgebraicGeometry.Scheme) [AlgebraicGeometry.QuasiSeparated (terminal.from X)]
     {U V : Set X} (hU : IsOpen U) (hU' : IsCompact U) (hV : IsOpen V) (hV' : IsCompact V) :
     IsOpen (U ∩ V) ∧ IsCompact (U ∩ V) := by
-  have : QuasiSeparatedSpace X := (quasiSeparatedSpace_iff_quasiSeparated X).2 inferInstance
+  have : QuasiSeparatedSpace X := (AlgebraicGeometry.quasiSeparatedSpace_iff_quasiSeparated X).2 inferInstance
   exact ⟨hU.inter hV, QuasiSeparatedSpace.inter_isCompact U V hU hU' hV hV'⟩
 
 /-- Let `X` be a quasi-separated scheme, i.e. `X ⟶ Spec ℤ` (the morphism to the terminal
@@ -42,8 +44,9 @@ scheme) is quasi-separated. Every quasi-compact open `U` of `X` is retrocompact 
 intersection with every quasi-compact open of `X` is quasi-compact. -/
 @[stacks 054D "second assertion; Stacks' quasi-separated scheme is a quasi-separated \
   morphism to the terminal scheme"]
-theorem isRetrocompact_of_quasiSeparated (X : Scheme) [QuasiSeparated (terminal.from X)]
+theorem isRetrocompact_of_quasiSeparated (X : AlgebraicGeometry.Scheme) [AlgebraicGeometry.QuasiSeparated (terminal.from X)]
     {U : Set X} (hU : IsOpen U) (hU' : IsCompact U) : IsRetrocompact U :=
   fun _ hV' hV ↦ (isCompact_inter_of_quasiSeparated X hU hU' hV hV').2
 
 end AlgebraicGeometry.Scheme
+end Stacks

@@ -122,14 +122,16 @@ global sections, and it is not assumed here.
 * [Stacks Project, Tag 08JB](https://stacks.math.columbia.edu/tag/08JB)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 open scoped IsMulCommutative
 
 universe u
 
 namespace AlgebraicGeometry.RingedSite
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] HasDerivedCategory.standard
 
@@ -241,7 +243,7 @@ end Products
 section VanishingLocus
 
 variable (X : RingedSite.{u, u, u}) [HasWeakSheafify X.J CommRingCat.{u}] (U : X.C)
-  (h : Presheaf.globalSections (X.O.obj ⋙ forget CommRingCat.{u}))
+  (h : CategoryTheory.Presheaf.globalSections (X.O.obj ⋙ forget CommRingCat.{u}))
 
 /-- **[Stacks, Tag 0998], restriction stability of the vanishing locus.** If the global section
 `f` of `𝒪` lies in the vanishing locus of `K`, then its restriction `f|_U` lies in the vanishing
@@ -272,7 +274,7 @@ section Descent
 
 variable (X : RingedSite.{u, u, u}) [HasWeakSheafify X.J CommRingCat.{u}]
   [HasSheafify X.J AddCommGrpCat.{u}]
-  (h : Presheaf.globalSections (X.O.obj ⋙ forget CommRingCat.{u}))
+  (h : CategoryTheory.Presheaf.globalSections (X.O.obj ⋙ forget CommRingCat.{u}))
 
 attribute [local instance] linearCatCenterRingSheaf
   isMulCommutative_ringSheaf_over linearCatCenterOver
@@ -405,3 +407,4 @@ end Descent
 end AlgebraicGeometry.RingedSite
 
 end
+end Stacks

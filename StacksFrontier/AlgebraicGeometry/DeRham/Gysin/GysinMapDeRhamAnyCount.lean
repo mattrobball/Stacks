@@ -108,18 +108,18 @@ variable {X Z S : Scheme.{u}}
 
 attribute [local instance 10000] HasDerivedCategory.standard
 
-attribute [local instance] isQuasicoherent_relativeDifferentialForms
+attribute [local instance] Stacks.AlgebraicGeometry.Scheme.Hom.isQuasicoherent_relativeDifferentialForms
 
 /-- Cancelling an isomorphism appended and removed at the end of a composite, at abstract
 categories. -/
-private lemma cancel_tail_formal {C₀ D₀ : Type*} [Category* C₀] [Category* D₀] (W : D₀ ⥤ C₀)
+private lemma _root_.Stacks.AlgebraicGeometry.Scheme.Hom.cancel_tail_formal {C₀ D₀ : Type*} [Category* C₀] [Category* D₀] (W : D₀ ⥤ C₀)
     {A B C D : C₀} {P Q : D₀} (x : A ⟶ B) (y : B ⟶ C) (z : C ⟶ D) (t : D ⟶ W.obj Q)
     (e : P ≅ Q) :
     x ≫ y ≫ z ≫ t = ((x ≫ y) ≫ z ≫ t ≫ W.map e.inv) ≫ W.map e.hom := by
   simp only [Category.assoc, ← W.map_comp, Iso.inv_hom_id, W.map_id, Category.comp_id]
 
 /-- Pasting a square onto the end of another, at an abstract category. -/
-private lemma square_paste_formal {C₀ : Type*} [Category* C₀] {E F G F' G' M M' : C₀}
+private lemma _root_.Stacks.AlgebraicGeometry.Scheme.Hom.square_paste_formal {C₀ : Type*} [Category* C₀] {E F G F' G' M M' : C₀}
     (u : E ⟶ F) (a : F ⟶ M) (m : M ⟶ M') (w : E ⟶ G) (a' : G ⟶ M') (b : M ⟶ F')
     (l : F' ⟶ G') (b' : M' ⟶ G') (key : u ≫ a ≫ m = w ≫ a') (nat : b ≫ l = m ≫ b') :
     u ≫ (a ≫ b) ≫ l = w ≫ a' ≫ b' := by
@@ -127,14 +127,14 @@ private lemma square_paste_formal {C₀ : Type*} [Category* C₀] {E F G F' G' M
 
 /-- Rewriting the first factor of a composite as a composite and reassociating, at an abstract
 category. -/
-private lemma comp_eq_of_assoc_formal {C₀ : Type*} [Category* C₀] {A B C D : C₀}
+private lemma _root_.Stacks.AlgebraicGeometry.Scheme.Hom.comp_eq_of_assoc_formal {C₀ : Type*} [Category* C₀] {A B C D : C₀}
     (u : A ⟶ B) (a : B ⟶ C) (m : C ⟶ D) (rhs : A ⟶ D) (k : A ⟶ C) (h : u ≫ a ≫ m = rhs)
     (hk : k = u ≫ a) : k ≫ m = rhs := by
   rw [hk, Category.assoc, h]
 
 /-- The chase assembling the square for the Gysin map from its precomposition with
 restriction of forms, at an abstract category. -/
-private lemma cancel_square_formal {C₀ : Type*} [Category* C₀] {A B C D B' C' : C₀}
+private lemma _root_.Stacks.AlgebraicGeometry.Scheme.Hom.cancel_square_formal {C₀ : Type*} [Category* C₀] {A B C D B' C' : C₀}
     (r : A ⟶ B) (g : B ⟶ C) (l : C ⟶ D) (d : B ⟶ C') (y : C' ⟶ D) (k : A ⟶ C)
     (x : A ⟶ B') (r' : B' ⟶ C') (z : B' ⟶ D) {rhs : A ⟶ D} (h1 : r ≫ g = k)
     (h2 : k ≫ l = rhs) (h3 : r ≫ d = x ≫ r') (h4 : r' ≫ y = z) (h5 : x ≫ z = rhs) :
@@ -142,7 +142,7 @@ private lemma cancel_square_formal {C₀ : Type*} [Category* C₀] {A B C D B' C
   rw [← Category.assoc, h1, h2, ← Category.assoc, h3, Category.assoc, h4, h5]
 
 /-- Splitting the last factor and reassociating, at an abstract category. -/
-private lemma whisker_assoc_formal {C₀ : Type*} [Category* C₀] {A B C D : C₀}
+private lemma _root_.Stacks.AlgebraicGeometry.Scheme.Hom.whisker_assoc_formal {C₀ : Type*} [Category* C₀] {A B C D : C₀}
     (x : A ⟶ B) (z : B ⟶ D) (a : B ⟶ C) (b : C ⟶ D) {a' : B ⟶ C} {n : A ⟶ C}
     (hz : z = a ≫ b) (ha : a = a') (hn : x ≫ a' = n) : x ≫ z = n ≫ b := by
   rw [hz, ha, ← Category.assoc, hn]
@@ -152,28 +152,28 @@ spelling**, for any number of equations: `AlgebraicGeometry.Scheme.Hom.formFract
 `Stacks.Perfect.FractionClass.classMapToSupport` followed by the component of
 `Stacks.Perfect.GysinLocalCohomology.supportCohomologySheafFunctorIso`, which moves the direct
 image past the cohomology sheaf. -/
-theorem formFractionClass_eq_classMapToSupport (π : X ⟶ S) {c : ℕ} (f : Fin c → Γ(X, ⊤))
-    (q : ℤ) [(relativeDifferentialForms π q).IsQuasicoherent] :
-    formFractionClass π f q =
-      Stacks.Perfect.FractionClass.classMapToSupport f (relativeDifferentialForms π q)
+theorem _root_.Stacks.AlgebraicGeometry.Scheme.Hom.formFractionClass_eq_classMapToSupport (π : X ⟶ S) {c : ℕ} (f : Fin c → Γ(X, ⊤))
+    (q : ℤ) [(Stacks.AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms π q).IsQuasicoherent] :
+    Stacks.AlgebraicGeometry.Scheme.Hom.formFractionClass π f q =
+      Stacks.Perfect.FractionClass.classMapToSupport f (Stacks.AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms π q)
           (isClosed_equationsClosedSet f) subset_rfl ≫
         (Stacks.Perfect.GysinLocalCohomology.supportCohomologySheafFunctorIso
-          (isClosed_equationsClosedSet f) (c : ℤ)).hom.app (relativeDifferentialForms π q) := by
+          (isClosed_equationsClosedSet f) (c : ℤ)).hom.app (Stacks.AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms π q) := by
   rw [Stacks.Perfect.SupportedEndoForgetDegreewise.supportCohomologySheafFunctorIso_hom_app_eq]
   exact (Stacks.Perfect.FractionClass.classMapToSupport_comp_supportCohomologyToPushforward f
-    (relativeDifferentialForms π q)).symm
+    (Stacks.AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms π q)).symm
 
 /-- `formFractionClass_eq_classMapToSupport` read on the underlying abelian sheaves. -/
-theorem abelianSheaf_map_formFractionClass (π : X ⟶ S) {c : ℕ} (f : Fin c → Γ(X, ⊤))
-    (q : ℤ) [(relativeDifferentialForms π q).IsQuasicoherent] :
-    (abelianSheaf X).map (formFractionClass π f q) =
+theorem _root_.Stacks.AlgebraicGeometry.Scheme.Hom.abelianSheaf_map_formFractionClass (π : X ⟶ S) {c : ℕ} (f : Fin c → Γ(X, ⊤))
+    (q : ℤ) [(Stacks.AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms π q).IsQuasicoherent] :
+    (abelianSheaf X).map (Stacks.AlgebraicGeometry.Scheme.Hom.formFractionClass π f q) =
       (abelianSheaf X).map
-          (Stacks.Perfect.FractionClass.classMapToSupport f (relativeDifferentialForms π q)
+          (Stacks.Perfect.FractionClass.classMapToSupport f (Stacks.AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms π q)
             (isClosed_equationsClosedSet f) subset_rfl) ≫
         (abelianSheaf X).map
           ((Stacks.Perfect.GysinLocalCohomology.supportCohomologySheafFunctorIso
-            (isClosed_equationsClosedSet f) (c : ℤ)).hom.app (relativeDifferentialForms π q)) :=
-  (congrArg (abelianSheaf X).map (formFractionClass_eq_classMapToSupport π f q)).trans
+            (isClosed_equationsClosedSet f) (c : ℤ)).hom.app (Stacks.AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms π q)) :=
+  (congrArg (abelianSheaf X).map (Stacks.AlgebraicGeometry.Scheme.Hom.formFractionClass_eq_classMapToSupport π f q)).trans
     ((abelianSheaf X).map_comp _ _)
 
 /-- **The two abelian actions of `i_*ℋ ⁿ_T` correspond under the comparison of the two places at
@@ -183,7 +183,7 @@ required to be `𝒪_X`-linear — the component of
 `Stacks.Perfect.GysinAbelianSquare.supportCohomologySheafAbelianMap` to
 `Stacks.Perfect.GysinAbelianSquare.pushforwardLocalCohomologyAbelianMap`.  This holds by
 construction: the first action is the second conjugated by that component. -/
-theorem supportCohomologySheafFunctorIso_comp_pushforwardLocalCohomologyAbelianMap
+theorem _root_.Stacks.AlgebraicGeometry.Scheme.Hom.supportCohomologySheafFunctorIso_comp_pushforwardLocalCohomologyAbelianMap
     {T : Set X} (hT : IsClosed T) (n : ℕ) {F G : X.Modules}
     (ψ : (abelianSheaf X).obj F ⟶ (abelianSheaf X).obj G) :
     (abelianSheaf X).map
@@ -198,7 +198,7 @@ theorem supportCohomologySheafFunctorIso_comp_pushforwardLocalCohomologyAbelianM
     Stacks.Perfect.GysinAbelianSquare.supportCohomologySheafForgetIso,
     pushforwardLocalCohomologyAbelianMap, Iso.trans_hom, Iso.trans_inv, NatTrans.comp_app,
     Functor.isoWhiskerRight_hom, Functor.isoWhiskerRight_inv, Functor.whiskerRight_app]
-  exact cancel_tail_formal (abelianSheaf X) _ _ _ _
+  exact Stacks.AlgebraicGeometry.Scheme.Hom.cancel_tail_formal (abelianSheaf X) _ _ _ _
     ((Stacks.Perfect.GysinLocalCohomology.supportCohomologySheafFunctorIso hT (n : ℤ)).app G)
 
 /-- **Steps (i)–(iii) of the proof of [Stacks, Tag 0G85], for any number of equations.**  The
@@ -210,103 +210,103 @@ Leibniz rule for the class map, proved for every `c` — fed the Gysin numerator
 `Stacks.Perfect.GysinFractionDeRham.sectionsHom_d_smul_gysinWedgeHom`, and carried to the Gysin
 map's spelling by `formFractionClass_eq_classMapToSupport` and
 `supportCohomologySheafFunctorIso_comp_pushforwardLocalCohomologyAbelianMap`. -/
-theorem gysinFraction_comm_deRham (π : X ⟶ S) {c : ℕ} (f : Fin c → Γ(X, ⊤)) (p : ℕ) :
+theorem _root_.Stacks.AlgebraicGeometry.Scheme.Hom.gysinFraction_comm_deRham (π : X ⟶ S) {c : ℕ} (f : Fin c → Γ(X, ⊤)) (p : ℕ) :
     abHom (Stacks.Perfect.GysinFractionDeRham.gysinWedgePresheafHom π f p) ≫
-        (abelianSheaf X).map (formFractionClass π f ((p + c : ℕ) : ℤ)) ≫
+        (abelianSheaf X).map (Stacks.AlgebraicGeometry.Scheme.Hom.formFractionClass π f ((p + c : ℕ) : ℤ)) ≫
           pushforwardLocalCohomologyAbelianMap (isClosed_equationsClosedSet f) c
-            (deRhamDifferentialAbHom π (p + c)) =
+            (Stacks.AlgebraicGeometry.Scheme.Hom.deRhamDifferentialAbHom π (p + c)) =
       abHom (Stacks.Perfect.GysinFractionDeRham.gysinNumeratorPresheafHom π f p) ≫
-        (abelianSheaf X).map (formFractionClass π f ((p + c + 1 : ℕ) : ℤ)) := by
+        (abelianSheaf X).map (Stacks.AlgebraicGeometry.Scheme.Hom.formFractionClass π f ((p + c + 1 : ℕ) : ℤ)) := by
   have key := Stacks.Perfect.AbelianCechClassPassage.classMapToSupport_comm_of_smul f
-    (deRhamDifferentialPresheafHom π (p + c))
+    (Stacks.AlgebraicGeometry.Scheme.Hom.deRhamDifferentialPresheafHom π (p + c))
     (Stacks.Perfect.GysinFractionDeRham.gysinWedgePresheafHom π f p)
     (Stacks.Perfect.GysinFractionDeRham.gysinNumeratorPresheafHom π f p)
     (fun V v y hv =>
       Stacks.Perfect.GysinFractionDeRham.sectionsHom_d_smul_gysinWedgeHom π f p V v hv y)
     (isClosed_equationsClosedSet f) subset_rfl
-  rw [abelianSheaf_map_formFractionClass, abelianSheaf_map_formFractionClass]
-  exact square_paste_formal _ _ _ _ _ _ _ _ key
-    (supportCohomologySheafFunctorIso_comp_pushforwardLocalCohomologyAbelianMap
-      (isClosed_equationsClosedSet f) c (deRhamDifferentialAbHom π (p + c)))
+  rw [Stacks.AlgebraicGeometry.Scheme.Hom.abelianSheaf_map_formFractionClass, Stacks.AlgebraicGeometry.Scheme.Hom.abelianSheaf_map_formFractionClass]
+  exact Stacks.AlgebraicGeometry.Scheme.Hom.square_paste_formal _ _ _ _ _ _ _ _ key
+    (Stacks.AlgebraicGeometry.Scheme.Hom.supportCohomologySheafFunctorIso_comp_pushforwardLocalCohomologyAbelianMap
+      (isClosed_equationsClosedSet f) c (Stacks.AlgebraicGeometry.Scheme.Hom.deRhamDifferentialAbHom π (p + c)))
 
 /-- The Gysin formula followed by a degree transport of its target is the wedge factor, the
 corresponding transport of the de Rham term, and the fraction class in the transported degree. -/
-theorem gysinFormulaHom_comp_eqToHom (π : X ⟶ S) {c : ℕ} (f : Fin c → Γ(X, ⊤)) {m n : ℤ}
-    (h : m + (c : ℤ) = n) [(relativeDifferentialForms π (m + (c : ℤ))).IsQuasicoherent]
-    [(relativeDifferentialForms π n).IsQuasicoherent] :
-    gysinFormulaHom π f m ≫
+theorem _root_.Stacks.AlgebraicGeometry.Scheme.Hom.gysinFormulaHom_comp_eqToHom (π : X ⟶ S) {c : ℕ} (f : Fin c → Γ(X, ⊤)) {m n : ℤ}
+    (h : m + (c : ℤ) = n) [(Stacks.AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms π (m + (c : ℤ))).IsQuasicoherent]
+    [(Stacks.AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms π n).IsQuasicoherent] :
+    Stacks.AlgebraicGeometry.Scheme.Hom.gysinFormulaHom π f m ≫
         eqToHom (congrArg
-          (fun k : ℤ => pushforwardLocalCohomology f (relativeDifferentialForms π k))
+          (fun k : ℤ => Stacks.AlgebraicGeometry.Scheme.Hom.pushforwardLocalCohomology f (Stacks.AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms π k))
           h) =
-      (gysinWedgeHom π f m ≫ eqToHom (congrArg (relativeDifferentialForms π) h)) ≫
-        formFractionClass π f n := by
+      (Stacks.AlgebraicGeometry.Scheme.Hom.gysinWedgeHom π f m ≫ eqToHom (congrArg (Stacks.AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms π) h)) ≫
+        Stacks.AlgebraicGeometry.Scheme.Hom.formFractionClass π f n := by
   subst h
   simp only [eqToHom_refl, Category.comp_id]
   rfl
 
 /-- The degree equality `(p + 1) + c = p + c + 1` relating the targets of the two horizontal
 arrows of the square of [Stacks, Tag 0G85], for an arbitrary number `c` of equations. -/
-theorem gysinAnyTargetDegree_eq (c p : ℕ) :
+theorem _root_.Stacks.AlgebraicGeometry.Scheme.Hom.gysinAnyTargetDegree_eq (c p : ℕ) :
     ((p + 1 : ℕ) : ℤ) + (c : ℤ) = ((p + c + 1 : ℕ) : ℤ) := by
   push_cast; ring
 
 /-- The wedge factor in degree `p + 1` followed by the degree transport, read on underlying
 abelian presheaves, is the wedge factor followed by
 `AlgebraicGeometry.Scheme.Hom.deRhamReindexPresheafHom`. -/
-theorem mapPresheaf_gysinWedgeHom_comp_eqToHom_eq (π : X ⟶ S) {c : ℕ} (f : Fin c → Γ(X, ⊤))
+theorem _root_.Stacks.AlgebraicGeometry.Scheme.Hom.mapPresheaf_gysinWedgeHom_comp_eqToHom_eq (π : X ⟶ S) {c : ℕ} (f : Fin c → Γ(X, ⊤))
     (p : ℕ) :
-    Scheme.Modules.Hom.mapPresheaf (gysinWedgeHom π f ((p + 1 : ℕ) : ℤ) ≫
-        eqToHom (congrArg (relativeDifferentialForms π) (gysinAnyTargetDegree_eq c p))) =
-      Scheme.Modules.Hom.mapPresheaf (gysinWedgeHom π f ((p + 1 : ℕ) : ℤ)) ≫
-        deRhamReindexPresheafHom π (show p + 1 + c = p + c + 1 by omega) :=
-  (mapPresheaf_comp _ _).trans
-    (whisker_eq _ (deRhamReindexPresheafHom_eq_mapPresheaf π _).symm)
+    Scheme.Modules.Hom.mapPresheaf (Stacks.AlgebraicGeometry.Scheme.Hom.gysinWedgeHom π f ((p + 1 : ℕ) : ℤ) ≫
+        eqToHom (congrArg (Stacks.AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms π) (Stacks.AlgebraicGeometry.Scheme.Hom.gysinAnyTargetDegree_eq c p))) =
+      Scheme.Modules.Hom.mapPresheaf (Stacks.AlgebraicGeometry.Scheme.Hom.gysinWedgeHom π f ((p + 1 : ℕ) : ℤ)) ≫
+        Stacks.AlgebraicGeometry.Scheme.Hom.deRhamReindexPresheafHom π (show p + 1 + c = p + c + 1 by omega) :=
+  (Stacks.AlgebraicGeometry.Scheme.Hom.mapPresheaf_comp _ _).trans
+    (whisker_eq _ (Stacks.AlgebraicGeometry.Scheme.Hom.deRhamReindexPresheafHom_eq_mapPresheaf π _).symm)
 
 /-- `mapPresheaf_gysinWedgeHom_comp_eqToHom_eq` read on the underlying abelian sheaves. -/
-theorem abelianSheaf_map_gysinWedgeHom_comp_eqToHom_eq (π : X ⟶ S) {c : ℕ}
+theorem _root_.Stacks.AlgebraicGeometry.Scheme.Hom.abelianSheaf_map_gysinWedgeHom_comp_eqToHom_eq (π : X ⟶ S) {c : ℕ}
     (f : Fin c → Γ(X, ⊤)) (p : ℕ) :
-    (abelianSheaf X).map (gysinWedgeHom π f ((p + 1 : ℕ) : ℤ) ≫
-        eqToHom (congrArg (relativeDifferentialForms π) (gysinAnyTargetDegree_eq c p))) =
-      abHom (Scheme.Modules.Hom.mapPresheaf (gysinWedgeHom π f ((p + 1 : ℕ) : ℤ)) ≫
-        deRhamReindexPresheafHom π (show p + 1 + c = p + c + 1 by omega)) :=
+    (abelianSheaf X).map (Stacks.AlgebraicGeometry.Scheme.Hom.gysinWedgeHom π f ((p + 1 : ℕ) : ℤ) ≫
+        eqToHom (congrArg (Stacks.AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms π) (Stacks.AlgebraicGeometry.Scheme.Hom.gysinAnyTargetDegree_eq c p))) =
+      abHom (Scheme.Modules.Hom.mapPresheaf (Stacks.AlgebraicGeometry.Scheme.Hom.gysinWedgeHom π f ((p + 1 : ℕ) : ℤ)) ≫
+        Stacks.AlgebraicGeometry.Scheme.Hom.deRhamReindexPresheafHom π (show p + 1 + c = p + c + 1 by omega)) :=
   (Stacks.Perfect.AbelianFraction.abelianSheaf_map _).trans
-    (congrArg abHom (mapPresheaf_gysinWedgeHom_comp_eqToHom_eq π f p))
+    (congrArg abHom (Stacks.AlgebraicGeometry.Scheme.Hom.mapPresheaf_gysinWedgeHom_comp_eqToHom_eq π f p))
 
 /-- The de Rham differential followed by the reindexed wedge factor is the Gysin numerator
 `Stacks.Perfect.GysinFractionDeRham.gysinNumeratorPresheafHom`, by definition. -/
-theorem abHom_gysinNumeratorPresheafHom_eq (π : X ⟶ S) {c : ℕ} (f : Fin c → Γ(X, ⊤))
+theorem _root_.Stacks.AlgebraicGeometry.Scheme.Hom.abHom_gysinNumeratorPresheafHom_eq (π : X ⟶ S) {c : ℕ} (f : Fin c → Γ(X, ⊤))
     (p : ℕ) :
-    deRhamDifferentialAbHom π p ≫
-        abHom (Scheme.Modules.Hom.mapPresheaf (gysinWedgeHom π f ((p + 1 : ℕ) : ℤ)) ≫
-          deRhamReindexPresheafHom π (show p + 1 + c = p + c + 1 by omega)) =
+    Stacks.AlgebraicGeometry.Scheme.Hom.deRhamDifferentialAbHom π p ≫
+        abHom (Scheme.Modules.Hom.mapPresheaf (Stacks.AlgebraicGeometry.Scheme.Hom.gysinWedgeHom π f ((p + 1 : ℕ) : ℤ)) ≫
+          Stacks.AlgebraicGeometry.Scheme.Hom.deRhamReindexPresheafHom π (show p + 1 + c = p + c + 1 by omega)) =
       abHom (Stacks.Perfect.GysinFractionDeRham.gysinNumeratorPresheafHom π f p) := rfl
 
 /-- The reindexed Gysin formula in degree `p + 1`, read on the underlying abelian sheaves, split
 into the reindexed wedge factor and the fraction class. -/
-theorem abelianSheaf_map_gysinFormulaHom_comp_eqToHom (π : X ⟶ S) {c : ℕ}
+theorem _root_.Stacks.AlgebraicGeometry.Scheme.Hom.abelianSheaf_map_gysinFormulaHom_comp_eqToHom (π : X ⟶ S) {c : ℕ}
     (f : Fin c → Γ(X, ⊤)) (p : ℕ) :
-    (abelianSheaf X).map (gysinFormulaHom π f ((p + 1 : ℕ) : ℤ) ≫
+    (abelianSheaf X).map (Stacks.AlgebraicGeometry.Scheme.Hom.gysinFormulaHom π f ((p + 1 : ℕ) : ℤ) ≫
         eqToHom (congrArg
-          (fun k : ℤ => pushforwardLocalCohomology f (relativeDifferentialForms π k))
-          (gysinAnyTargetDegree_eq c p))) =
-      (abelianSheaf X).map (gysinWedgeHom π f ((p + 1 : ℕ) : ℤ) ≫
-          eqToHom (congrArg (relativeDifferentialForms π) (gysinAnyTargetDegree_eq c p))) ≫
-        (abelianSheaf X).map (formFractionClass π f ((p + c + 1 : ℕ) : ℤ)) :=
+          (fun k : ℤ => Stacks.AlgebraicGeometry.Scheme.Hom.pushforwardLocalCohomology f (Stacks.AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms π k))
+          (Stacks.AlgebraicGeometry.Scheme.Hom.gysinAnyTargetDegree_eq c p))) =
+      (abelianSheaf X).map (Stacks.AlgebraicGeometry.Scheme.Hom.gysinWedgeHom π f ((p + 1 : ℕ) : ℤ) ≫
+          eqToHom (congrArg (Stacks.AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms π) (Stacks.AlgebraicGeometry.Scheme.Hom.gysinAnyTargetDegree_eq c p))) ≫
+        (abelianSheaf X).map (Stacks.AlgebraicGeometry.Scheme.Hom.formFractionClass π f ((p + c + 1 : ℕ) : ℤ)) :=
   (congrArg (abelianSheaf X).map
-      (gysinFormulaHom_comp_eqToHom π f (gysinAnyTargetDegree_eq c p))).trans
+      (Stacks.AlgebraicGeometry.Scheme.Hom.gysinFormulaHom_comp_eqToHom π f (Stacks.AlgebraicGeometry.Scheme.Hom.gysinAnyTargetDegree_eq c p))).trans
     ((abelianSheaf X).map_comp _ _)
 
 /-- **The square of [Stacks, Tag 0G85] for the Gysin formula, for any number of equations**: the
 Gysin formula followed by the action of `i_*ℋ ᶜ_Z` on `d` is the fraction class of the Gysin
 numerator in degree `p + 1`. -/
-theorem abelianSheaf_map_gysinFormulaHom_comm (π : X ⟶ S) {c : ℕ} (f : Fin c → Γ(X, ⊤))
+theorem _root_.Stacks.AlgebraicGeometry.Scheme.Hom.abelianSheaf_map_gysinFormulaHom_comm (π : X ⟶ S) {c : ℕ} (f : Fin c → Γ(X, ⊤))
     (p : ℕ) :
-    (abelianSheaf X).map (gysinFormulaHom π f (p : ℤ)) ≫
+    (abelianSheaf X).map (Stacks.AlgebraicGeometry.Scheme.Hom.gysinFormulaHom π f (p : ℤ)) ≫
         pushforwardLocalCohomologyAbelianMap (isClosed_equationsClosedSet f) c
-          (deRhamDifferentialAbHom π (p + c)) =
+          (Stacks.AlgebraicGeometry.Scheme.Hom.deRhamDifferentialAbHom π (p + c)) =
       abHom (Stacks.Perfect.GysinFractionDeRham.gysinNumeratorPresheafHom π f p) ≫
-        (abelianSheaf X).map (formFractionClass π f ((p + c + 1 : ℕ) : ℤ)) :=
-  comp_eq_of_assoc_formal _ _ _ _ _ (gysinFraction_comm_deRham π f p)
+        (abelianSheaf X).map (Stacks.AlgebraicGeometry.Scheme.Hom.formFractionClass π f ((p + c + 1 : ℕ) : ℤ)) :=
+  Stacks.AlgebraicGeometry.Scheme.Hom.comp_eq_of_assoc_formal _ _ _ _ _ (Stacks.AlgebraicGeometry.Scheme.Hom.gysinFraction_comm_deRham π f p)
     ((abelianSheaf X).map_comp _ _)
 
 /-- **Stacks Project, Tag 0G85.**  The Gysin map `γ^p_{f₁, …, f_c}` of [Stacks, Tag 0G83] is
@@ -327,49 +327,49 @@ where the Gysin map becomes the Gysin formula, and there it is
 The hypotheses are exactly those of `gysinMap`: `i` a closed immersion cut out by
 `f : Fin c → Γ(X, ⊤)`, with `c` arbitrary — `c = 0` included. -/
 @[stacks 0G85]
-theorem gysinMap_comm_deRham (i : Z ⟶ X) [IsClosedImmersion i] (π : X ⟶ S) {c : ℕ}
+theorem _root_.Stacks.AlgebraicGeometry.Scheme.Hom.gysinMap_comm_deRham (i : Z ⟶ X) [IsClosedImmersion i] (π : X ⟶ S) {c : ℕ}
     (f : Fin c → Γ(X, ⊤)) (p : ℕ) (hcut : Stacks.Gysin.IsCutOutByEquations i f) :
-    (abelianSheaf X).map (gysinMap i π f p hcut) ≫
+    (abelianSheaf X).map (Stacks.AlgebraicGeometry.Scheme.Hom.gysinMap i π f p hcut) ≫
         pushforwardLocalCohomologyAbelianMap (isClosed_equationsClosedSet f) c
-          (deRhamDifferentialAbHom π (p + c)) =
-      pushforwardDeRhamDifferentialAbHom i π p ≫
-        (abelianSheaf X).map (gysinMap i π f (p + 1) hcut ≫
+          (Stacks.AlgebraicGeometry.Scheme.Hom.deRhamDifferentialAbHom π (p + c)) =
+      Stacks.AlgebraicGeometry.Scheme.Hom.pushforwardDeRhamDifferentialAbHom i π p ≫
+        (abelianSheaf X).map (Stacks.AlgebraicGeometry.Scheme.Hom.gysinMap i π f (p + 1) hcut ≫
           eqToHom (congrArg
-            (fun k : ℤ => pushforwardLocalCohomology f (relativeDifferentialForms π k))
-            (gysinAnyTargetDegree_eq c p))) := by
-  have hepi := epi_abelianSheaf_formRestriction i π p
-  refine (cancel_epi ((abelianSheaf X).map (formRestriction i π (p : ℤ)))).mp ?_
-  have h1 : (abelianSheaf X).map (formRestriction i π (p : ℤ)) ≫
-      (abelianSheaf X).map (gysinMap i π f p hcut) =
-        (abelianSheaf X).map (gysinFormulaHom π f (p : ℤ)) :=
+            (fun k : ℤ => Stacks.AlgebraicGeometry.Scheme.Hom.pushforwardLocalCohomology f (Stacks.AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms π k))
+            (Stacks.AlgebraicGeometry.Scheme.Hom.gysinAnyTargetDegree_eq c p))) := by
+  have hepi := Stacks.AlgebraicGeometry.Scheme.Hom.epi_abelianSheaf_formRestriction i π p
+  refine (cancel_epi ((abelianSheaf X).map (Stacks.AlgebraicGeometry.Scheme.Hom.formRestriction i π (p : ℤ)))).mp ?_
+  have h1 : (abelianSheaf X).map (Stacks.AlgebraicGeometry.Scheme.Hom.formRestriction i π (p : ℤ)) ≫
+      (abelianSheaf X).map (Stacks.AlgebraicGeometry.Scheme.Hom.gysinMap i π f p hcut) =
+        (abelianSheaf X).map (Stacks.AlgebraicGeometry.Scheme.Hom.gysinFormulaHom π f (p : ℤ)) :=
     ((abelianSheaf X).map_comp _ _).symm.trans
-      (congrArg (abelianSheaf X).map (formRestriction_comp_gysinMap i π f p hcut))
-  have h3 : (abelianSheaf X).map (formRestriction i π ((p + 1 : ℕ) : ℤ)) ≫
-      (abelianSheaf X).map (gysinMap i π f (p + 1) hcut ≫
+      (congrArg (abelianSheaf X).map (Stacks.AlgebraicGeometry.Scheme.Hom.formRestriction_comp_gysinMap i π f p hcut))
+  have h3 : (abelianSheaf X).map (Stacks.AlgebraicGeometry.Scheme.Hom.formRestriction i π ((p + 1 : ℕ) : ℤ)) ≫
+      (abelianSheaf X).map (Stacks.AlgebraicGeometry.Scheme.Hom.gysinMap i π f (p + 1) hcut ≫
           eqToHom (congrArg
-            (fun k : ℤ => pushforwardLocalCohomology f (relativeDifferentialForms π k))
-            (gysinAnyTargetDegree_eq c p))) =
-        (abelianSheaf X).map (gysinFormulaHom π f ((p + 1 : ℕ) : ℤ) ≫
+            (fun k : ℤ => Stacks.AlgebraicGeometry.Scheme.Hom.pushforwardLocalCohomology f (Stacks.AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms π k))
+            (Stacks.AlgebraicGeometry.Scheme.Hom.gysinAnyTargetDegree_eq c p))) =
+        (abelianSheaf X).map (Stacks.AlgebraicGeometry.Scheme.Hom.gysinFormulaHom π f ((p + 1 : ℕ) : ℤ) ≫
           eqToHom (congrArg
-            (fun k : ℤ => pushforwardLocalCohomology f (relativeDifferentialForms π k))
-            (gysinAnyTargetDegree_eq c p))) :=
+            (fun k : ℤ => Stacks.AlgebraicGeometry.Scheme.Hom.pushforwardLocalCohomology f (Stacks.AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms π k))
+            (Stacks.AlgebraicGeometry.Scheme.Hom.gysinAnyTargetDegree_eq c p))) :=
     ((abelianSheaf X).map_comp _ _).symm.trans (congrArg (abelianSheaf X).map (by
-      rw [← Category.assoc, formRestriction_comp_gysinMap]))
-  exact cancel_square_formal _ _ _ _ _ _ _ _ _ h1 (abelianSheaf_map_gysinFormulaHom_comm π f p)
-    (formRestriction_comm_deRhamDifferentialAbHom i π p) h3
-    (whisker_assoc_formal _ _ _ _ (abelianSheaf_map_gysinFormulaHom_comp_eqToHom π f p)
-      (abelianSheaf_map_gysinWedgeHom_comp_eqToHom_eq π f p)
-      (abHom_gysinNumeratorPresheafHom_eq π f p))
+      rw [← Category.assoc, Stacks.AlgebraicGeometry.Scheme.Hom.formRestriction_comp_gysinMap]))
+  exact Stacks.AlgebraicGeometry.Scheme.Hom.cancel_square_formal _ _ _ _ _ _ _ _ _ h1 (Stacks.AlgebraicGeometry.Scheme.Hom.abelianSheaf_map_gysinFormulaHom_comm π f p)
+    (Stacks.AlgebraicGeometry.Scheme.Hom.formRestriction_comm_deRhamDifferentialAbHom i π p) h3
+    (Stacks.AlgebraicGeometry.Scheme.Hom.whisker_assoc_formal _ _ _ _ (Stacks.AlgebraicGeometry.Scheme.Hom.abelianSheaf_map_gysinFormulaHom_comp_eqToHom π f p)
+      (Stacks.AlgebraicGeometry.Scheme.Hom.abelianSheaf_map_gysinWedgeHom_comp_eqToHom_eq π f p)
+      (Stacks.AlgebraicGeometry.Scheme.Hom.abHom_gysinNumeratorPresheafHom_eq π f p))
 
 /-- **At a nonempty family the right-hand vertical arrow is the base's.**  For `c = d + 1` the
 action of `i_*ℋ ᶜ_Z` on the de Rham differential used in `gysinMap_comm_deRham` is
 `AlgebraicGeometry.Scheme.Hom.gysinTargetDeRhamMap`, the right-hand vertical arrow of
 `AlgebraicGeometry.Scheme.Hom.GysinMapCommutesWithDeRham`, by definition. -/
-theorem pushforwardLocalCohomologyAbelianMap_eq_gysinTargetDeRhamMap (π : X ⟶ S) {d : ℕ}
+theorem _root_.Stacks.AlgebraicGeometry.Scheme.Hom.pushforwardLocalCohomologyAbelianMap_eq_gysinTargetDeRhamMap (π : X ⟶ S) {d : ℕ}
     (f : Fin (d + 1) → Γ(X, ⊤)) (q : ℕ) :
     pushforwardLocalCohomologyAbelianMap (isClosed_equationsClosedSet f) (d + 1)
-        (deRhamDifferentialAbHom π q) =
-      gysinTargetDeRhamMap π f q := rfl
+        (Stacks.AlgebraicGeometry.Scheme.Hom.deRhamDifferentialAbHom π q) =
+      Stacks.AlgebraicGeometry.Scheme.Hom.gysinTargetDeRhamMap π f q := rfl
 
 end AlgebraicGeometry.Scheme.Hom
 

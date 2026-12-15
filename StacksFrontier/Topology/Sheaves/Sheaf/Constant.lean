@@ -50,6 +50,7 @@ sheafification is for the Grothendieck topology `Opens.grothendieckTopology X` o
 
 @[expose] public section
 
+namespace Stacks
 open CategoryTheory TopCat TopologicalSpace Opposite
 
 /-- The constant presheaf on a topological space `X` with value `A : C`,
@@ -89,3 +90,4 @@ noncomputable def constantSheafOnSpace_eq_constantSheaf (X : TopCat) (C : Type*)
       (constantSheaf (Opens.grothendieckTopology X) C).obj A :=
   Iso.refl _
 
+end Stacks

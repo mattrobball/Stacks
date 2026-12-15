@@ -121,31 +121,31 @@ This is `SheafOfModules.exteriorGradedQuotientHom` at the transitivity sequence
 (`AlgebraicGeometry.Scheme.Hom.shortExact_relativeDifferentialsShortComplex`).
 
 Costs 6,700 heartbeats against the default budget of 200,000. -/
-def relativeDifferentialsExteriorGradedQuotientHom [Smooth f] (k m : ℕ) :
+def _root_.Stacks.AlgebraicGeometry.Scheme.Hom.relativeDifferentialsExteriorGradedQuotientHom [Smooth f] (k m : ℕ) :
     ((Stacks.SheafOfModules.Tensor.sheafTensor.{u, u, u, u, u} X.toRingedSpace.sheaf).obj
-          ((_root_.SheafOfModules.ringedSpaceAlgebras X.toRingedSpace
-            (relativeDifferentialsShortComplex f g).X₁).exteriorPower k)).obj
-        ((_root_.SheafOfModules.ringedSpaceAlgebras X.toRingedSpace
-          (relativeDifferentialsShortComplex f g).X₃).exterior.piece ((m + 1 : ℕ) : ℤ)) ⟶
-      cokernel (_root_.SheafOfModules.prodWedgeHom
-        (_root_.SheafOfModules.ringedSpaceAlgebras X.toRingedSpace
-          (relativeDifferentialsShortComplex f g).X₁)
-        (_root_.SheafOfModules.ringedSpaceAlgebras X.toRingedSpace
-          (relativeDifferentialsShortComplex f g).X₂)
-        (_root_.SheafOfModules.ringedSpaceAlgebras X.toRingedSpace
-          (relativeDifferentialsShortComplex f g).X₂)
-        (relativeDifferentialsShortComplex f g).f
-        (𝟙 (relativeDifferentialsShortComplex f g).X₂) (k + 1) m) :=
-  have hSE : (relativeDifferentialsShortComplex f g).ShortExact :=
-    shortExact_relativeDifferentialsShortComplex f g
+          ((Stacks.SheafOfModules.ringedSpaceAlgebras X.toRingedSpace
+            (Stacks.AlgebraicGeometry.Scheme.Hom.relativeDifferentialsShortComplex f g).X₁).exteriorPower k)).obj
+        ((Stacks.SheafOfModules.ringedSpaceAlgebras X.toRingedSpace
+          (Stacks.AlgebraicGeometry.Scheme.Hom.relativeDifferentialsShortComplex f g).X₃).exterior.piece ((m + 1 : ℕ) : ℤ)) ⟶
+      cokernel (Stacks.SheafOfModules.prodWedgeHom
+        (Stacks.SheafOfModules.ringedSpaceAlgebras X.toRingedSpace
+          (Stacks.AlgebraicGeometry.Scheme.Hom.relativeDifferentialsShortComplex f g).X₁)
+        (Stacks.SheafOfModules.ringedSpaceAlgebras X.toRingedSpace
+          (Stacks.AlgebraicGeometry.Scheme.Hom.relativeDifferentialsShortComplex f g).X₂)
+        (Stacks.SheafOfModules.ringedSpaceAlgebras X.toRingedSpace
+          (Stacks.AlgebraicGeometry.Scheme.Hom.relativeDifferentialsShortComplex f g).X₂)
+        (Stacks.AlgebraicGeometry.Scheme.Hom.relativeDifferentialsShortComplex f g).f
+        (𝟙 (Stacks.AlgebraicGeometry.Scheme.Hom.relativeDifferentialsShortComplex f g).X₂) (k + 1) m) :=
+  have hSE : (Stacks.AlgebraicGeometry.Scheme.Hom.relativeDifferentialsShortComplex f g).ShortExact :=
+    Stacks.AlgebraicGeometry.Scheme.Hom.shortExact_relativeDifferentialsShortComplex f g
       (Stacks.Smooth.formallySmoothScheme_of_smooth f)
-  _root_.SheafOfModules.exteriorGradedQuotientHom
-    (_root_.SheafOfModules.ringedSpaceAlgebras X.toRingedSpace
-      (relativeDifferentialsShortComplex f g).X₁)
-    (_root_.SheafOfModules.ringedSpaceAlgebras X.toRingedSpace
-      (relativeDifferentialsShortComplex f g).X₃)
-    (_root_.SheafOfModules.ringedSpaceAlgebras X.toRingedSpace
-      (relativeDifferentialsShortComplex f g).X₂)
+  Stacks.SheafOfModules.exteriorGradedQuotientHom
+    (Stacks.SheafOfModules.ringedSpaceAlgebras X.toRingedSpace
+      (Stacks.AlgebraicGeometry.Scheme.Hom.relativeDifferentialsShortComplex f g).X₁)
+    (Stacks.SheafOfModules.ringedSpaceAlgebras X.toRingedSpace
+      (Stacks.AlgebraicGeometry.Scheme.Hom.relativeDifferentialsShortComplex f g).X₃)
+    (Stacks.SheafOfModules.ringedSpaceAlgebras X.toRingedSpace
+      (Stacks.AlgebraicGeometry.Scheme.Hom.relativeDifferentialsShortComplex f g).X₂)
     hSE.exact hSE.epi_g k m
 
 /-- **The comparison onto `gr^kΩ^n_{X/S}`, followed by the inclusion of the graded piece into
@@ -159,15 +159,15 @@ names the short exactness of the transitivity sequence, and
 `SheafOfModules.exteriorGradedQuotientHom`, and the implicit arguments it carries along are the
 algebras of the de Rham complex. Costs 119,668 heartbeats against the default budget of
 200,000. -/
-theorem relativeDifferentialsExteriorGradedComparison_comp_arrow [Smooth f] (k m : ℕ) :
-    relativeDifferentialsExteriorGradedComparison f g k m ≫
-        (Subobject.arrow (imageSubobject (_root_.SheafOfModules.exteriorGradedHom
-          (_root_.SheafOfModules.ringedSpaceAlgebras X.toRingedSpace
-            (relativeDifferentialsShortComplex f g).X₁)
-          (_root_.SheafOfModules.ringedSpaceAlgebras X.toRingedSpace
-            (relativeDifferentialsShortComplex f g).X₂)
-          (relativeDifferentialsShortComplex f g).f k m))) =
-      relativeDifferentialsExteriorGradedQuotientHom f g k m :=
+theorem _root_.Stacks.AlgebraicGeometry.Scheme.Hom.relativeDifferentialsExteriorGradedComparison_comp_arrow [Smooth f] (k m : ℕ) :
+    Stacks.AlgebraicGeometry.Scheme.Hom.relativeDifferentialsExteriorGradedComparison f g k m ≫
+        (Subobject.arrow (imageSubobject (Stacks.SheafOfModules.exteriorGradedHom
+          (Stacks.SheafOfModules.ringedSpaceAlgebras X.toRingedSpace
+            (Stacks.AlgebraicGeometry.Scheme.Hom.relativeDifferentialsShortComplex f g).X₁)
+          (Stacks.SheafOfModules.ringedSpaceAlgebras X.toRingedSpace
+            (Stacks.AlgebraicGeometry.Scheme.Hom.relativeDifferentialsShortComplex f g).X₂)
+          (Stacks.AlgebraicGeometry.Scheme.Hom.relativeDifferentialsShortComplex f g).f k m))) =
+      Stacks.AlgebraicGeometry.Scheme.Hom.relativeDifferentialsExteriorGradedQuotientHom f g k m :=
   rfl
 
 /-- **The comparison of [Stacks, Section 0FMK] at the source Section 50.12 writes, read into the
@@ -183,27 +183,27 @@ identification of [Stacks, Tag 01CI]
 (`AlgebraicGeometry.Scheme.Hom.relativeDifferentialsPullbackGradedQuotientHom_eq`).
 
 Costs 8,386 heartbeats against the default budget of 200,000. -/
-def relativeDifferentialsPullbackGradedQuotientHom [Smooth f] (k m : ℕ) :
+def _root_.Stacks.AlgebraicGeometry.Scheme.Hom.relativeDifferentialsPullbackGradedQuotientHom [Smooth f] (k m : ℕ) :
     (Functor.uncurry.obj (Stacks.SheafOfModules.Tensor.sheafTensor X.toRingedSpace.sheaf)).obj
-        ((Scheme.Modules.pullback f).obj (relativeDifferentialForms g (k : ℤ)),
-          (_root_.SheafOfModules.ringedSpaceAlgebras X.toRingedSpace
-            (relativeDifferentialsShortComplex f g).X₃).exterior.piece ((m + 1 : ℕ) : ℤ)) ⟶
-      cokernel (_root_.SheafOfModules.prodWedgeHom
-        (_root_.SheafOfModules.ringedSpaceAlgebras X.toRingedSpace
-          (relativeDifferentialsShortComplex f g).X₁)
-        (_root_.SheafOfModules.ringedSpaceAlgebras X.toRingedSpace
-          (relativeDifferentialsShortComplex f g).X₂)
-        (_root_.SheafOfModules.ringedSpaceAlgebras X.toRingedSpace
-          (relativeDifferentialsShortComplex f g).X₂)
-        (relativeDifferentialsShortComplex f g).f
-        (𝟙 (relativeDifferentialsShortComplex f g).X₂) (k + 1) m) :=
-  relativeDifferentialsPullbackGradedComparison f g k m ≫
-    (Subobject.arrow (imageSubobject (_root_.SheafOfModules.exteriorGradedHom
-      (_root_.SheafOfModules.ringedSpaceAlgebras X.toRingedSpace
-        (relativeDifferentialsShortComplex f g).X₁)
-      (_root_.SheafOfModules.ringedSpaceAlgebras X.toRingedSpace
-        (relativeDifferentialsShortComplex f g).X₂)
-      (relativeDifferentialsShortComplex f g).f k m)))
+        ((Scheme.Modules.pullback f).obj (Stacks.AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms g (k : ℤ)),
+          (Stacks.SheafOfModules.ringedSpaceAlgebras X.toRingedSpace
+            (Stacks.AlgebraicGeometry.Scheme.Hom.relativeDifferentialsShortComplex f g).X₃).exterior.piece ((m + 1 : ℕ) : ℤ)) ⟶
+      cokernel (Stacks.SheafOfModules.prodWedgeHom
+        (Stacks.SheafOfModules.ringedSpaceAlgebras X.toRingedSpace
+          (Stacks.AlgebraicGeometry.Scheme.Hom.relativeDifferentialsShortComplex f g).X₁)
+        (Stacks.SheafOfModules.ringedSpaceAlgebras X.toRingedSpace
+          (Stacks.AlgebraicGeometry.Scheme.Hom.relativeDifferentialsShortComplex f g).X₂)
+        (Stacks.SheafOfModules.ringedSpaceAlgebras X.toRingedSpace
+          (Stacks.AlgebraicGeometry.Scheme.Hom.relativeDifferentialsShortComplex f g).X₂)
+        (Stacks.AlgebraicGeometry.Scheme.Hom.relativeDifferentialsShortComplex f g).f
+        (𝟙 (Stacks.AlgebraicGeometry.Scheme.Hom.relativeDifferentialsShortComplex f g).X₂) (k + 1) m) :=
+  Stacks.AlgebraicGeometry.Scheme.Hom.relativeDifferentialsPullbackGradedComparison f g k m ≫
+    (Subobject.arrow (imageSubobject (Stacks.SheafOfModules.exteriorGradedHom
+      (Stacks.SheafOfModules.ringedSpaceAlgebras X.toRingedSpace
+        (Stacks.AlgebraicGeometry.Scheme.Hom.relativeDifferentialsShortComplex f g).X₁)
+      (Stacks.SheafOfModules.ringedSpaceAlgebras X.toRingedSpace
+        (Stacks.AlgebraicGeometry.Scheme.Hom.relativeDifferentialsShortComplex f g).X₂)
+      (Stacks.AlgebraicGeometry.Scheme.Hom.relativeDifferentialsShortComplex f g).f k m)))
 
 /-- **The quotient reading of the comparison at the pullback source is the quotient reading at the
 wedge source, precomposed with [Stacks, Tag 01CI].** Both sides are
@@ -211,10 +211,10 @@ wedge source, precomposed with [Stacks, Tag 01CI].** Both sides are
 inclusion of the graded piece, grouped the two ways, so associativity is the whole proof — but
 seeing that the two groupings are of the same three factors unfolds the comparison at the de Rham
 binders. Costs 86,553 heartbeats against the default budget of 200,000. -/
-theorem relativeDifferentialsPullbackGradedQuotientHom_eq [Smooth f] (k m : ℕ) :
-    relativeDifferentialsPullbackGradedQuotientHom f g k m =
-      (relativeDifferentialsPullbackExteriorIso f g k m).hom ≫
-        relativeDifferentialsExteriorGradedQuotientHom f g k m :=
+theorem _root_.Stacks.AlgebraicGeometry.Scheme.Hom.relativeDifferentialsPullbackGradedQuotientHom_eq [Smooth f] (k m : ℕ) :
+    Stacks.AlgebraicGeometry.Scheme.Hom.relativeDifferentialsPullbackGradedQuotientHom f g k m =
+      (Stacks.AlgebraicGeometry.Scheme.Hom.relativeDifferentialsPullbackExteriorIso f g k m).hom ≫
+        Stacks.AlgebraicGeometry.Scheme.Hom.relativeDifferentialsExteriorGradedQuotientHom f g k m :=
   Category.assoc _ _ _
 
 /-- **The quotient reading of the comparison of [Stacks, Section 0FMK] is a monomorphism**, for
@@ -226,10 +226,10 @@ This is what lets a square against the differentials be checked *after* reading 
 quotient, where the wedge product is written: the reading loses nothing.
 
 Costs 4,485 heartbeats against the default budget of 200,000. -/
-theorem mono_relativeDifferentialsPullbackGradedQuotientHom [Smooth f] (k m : ℕ) :
-    Mono (relativeDifferentialsPullbackGradedQuotientHom f g k m) :=
+theorem _root_.Stacks.AlgebraicGeometry.Scheme.Hom.mono_relativeDifferentialsPullbackGradedQuotientHom [Smooth f] (k m : ℕ) :
+    Mono (Stacks.AlgebraicGeometry.Scheme.Hom.relativeDifferentialsPullbackGradedQuotientHom f g k m) :=
   Stacks.CategoryTheory.mono_comp_of_isIso _ _
-    (isIso_relativeDifferentialsPullbackGradedComparison f g k m) (Subobject.arrow_mono _)
+    (Stacks.AlgebraicGeometry.Scheme.Hom.isIso_relativeDifferentialsPullbackGradedComparison f g k m) (Subobject.arrow_mono _)
 
 end AlgebraicGeometry.Scheme.Hom
 
@@ -246,9 +246,9 @@ for implicit-argument unification identifies the two spellings, so that `HasImag
 attribute [local implicit_reducible] Stacks.SheafOfModules.Tensor.ringSheaf
 
 variable {X : TopCat.{u}} {Osharp : Sheaf (Opens.grothendieckTopology ↥X) CommRingCat.{u}}
-  {F H : _root_.SheafOfModules.{u} (Sheaf.toRingCat (Opens.grothendieckTopology ↥X) Osharp)}
-  (AF : TensorExteriorSymmetricAlgebras (Opens.grothendieckTopology ↥X) F)
-  (A : TensorExteriorSymmetricAlgebras (Opens.grothendieckTopology ↥X) H)
+  {F H : _root_.SheafOfModules.{u} (Stacks.CategoryTheory.Sheaf.toRingCat (Opens.grothendieckTopology ↥X) Osharp)}
+  (AF : Stacks.SheafOfModules.TensorExteriorSymmetricAlgebras (Opens.grothendieckTopology ↥X) F)
+  (A : Stacks.SheafOfModules.TensorExteriorSymmetricAlgebras (Opens.grothendieckTopology ↥X) H)
 
 /-- **The graded piece of the wedge filtration, reached from the quotient of two steps named by
 equations, reads into `⋀ⁿH/F^{k+1}⋀ⁿH` as the inclusion of the larger step**: for `W ≤ N` two
@@ -269,20 +269,20 @@ Nothing is assumed of the morphism `iF`; this is a statement about the wedge fil
 `⋀ⁿH` and not about any splitting.
 
 Costs 9,834 heartbeats against the default budget of 200,000. -/
-theorem π_cokernelOfLEIsoExteriorGraded_hom_comp_arrow_of_eq (iF : F ⟶ H) (k m : ℕ)
+theorem _root_.Stacks.SheafOfModules.π_cokernelOfLEIsoExteriorGraded_hom_comp_arrow_of_eq (iF : F ⟶ H) (k m : ℕ)
     {P Q : Subobject (A.exteriorPower (k + 1 + m))} (h : P ≤ Q)
-    (hW : P = imageSubobject (prodWedgeHom AF A A iF (𝟙 H) (k + 1) m))
-    (hN : Q = imageSubobject (prodWedgeHom AF A A iF (𝟙 H) k (1 + m) ≫
+    (hW : P = imageSubobject (Stacks.SheafOfModules.prodWedgeHom AF A A iF (𝟙 H) (k + 1) m))
+    (hN : Q = imageSubobject (Stacks.SheafOfModules.prodWedgeHom AF A A iF (𝟙 H) k (1 + m) ≫
       eqToHom (congrArg A.exterior.piece (add_assoc (k : ℤ) (1 : ℤ) (m : ℤ)).symm))) :
     cokernel.π (Subobject.ofLE P Q h) ≫
         (Stacks.GradedPieceImage.cokernelOfLEIsoOfEq' h
-            (imageSubobject_prodWedgeHom_succ_le AF A iF k m) hW hN).hom ≫
-          (cokernelOfLEIsoExteriorGraded AF A iF k m).hom ≫
-            (imageSubobject (exteriorGradedHom AF A iF k m)).arrow =
-      Q.arrow ≫ cokernel.π (prodWedgeHom AF A A iF (𝟙 H) (k + 1) m) := by
+            (Stacks.SheafOfModules.imageSubobject_prodWedgeHom_succ_le AF A iF k m) hW hN).hom ≫
+          (Stacks.SheafOfModules.cokernelOfLEIsoExteriorGraded AF A iF k m).hom ≫
+            (imageSubobject (Stacks.SheafOfModules.exteriorGradedHom AF A iF k m)).arrow =
+      Q.arrow ≫ cokernel.π (Stacks.SheafOfModules.prodWedgeHom AF A A iF (𝟙 H) (k + 1) m) := by
   refine Eq.trans (Stacks.GradedPieceImage.π_cokernelOfLEIsoOfEq'_hom_assoc ..) ?_
   refine Eq.trans (whisker_eq _
-    (_root_.SheafOfModules.π_cokernelOfLEIsoExteriorGraded_hom_comp_arrow AF A iF k m)) ?_
+    (Stacks.SheafOfModules.π_cokernelOfLEIsoExteriorGraded_hom_comp_arrow AF A iF k m)) ?_
   exact Subobject.ofLE_arrow_assoc _ _
 
 end SheafOfModules
@@ -325,31 +325,31 @@ def stepXToExteriorFiltration (k m : ℕ) :
         (AlgebraicGeometry.SheafOfModules.underlyingRingHom
           (φ := AlgebraicGeometry.inverseImageStructureMap (f ≫ g)))).obj
         (_root_.CategoryTheory.Subobject.underlying.obj
-          (Scheme.Hom.relativeDifferentialsExteriorFiltration f g (k + 1 + m) k)) :=
+          (AlgebraicGeometry.Scheme.Hom.relativeDifferentialsExteriorFiltration f g (k + 1 + m) k)) :=
   haveI := Stacks.GradedPieceImage.mono_iso_inv
     ((AlgebraicGeometry.SheafOfModules.deRhamComplex
-        (Scheme.Hom.deRhamAlgebras (f ≫ g))
+        (AlgebraicGeometry.Scheme.Hom.deRhamAlgebras (f ≫ g))
         (AlgebraicGeometry.SheafOfModules.deRhamDifferential
-          (Scheme.Hom.deRhamAlgebras (f ≫ g)))).extendXIso
+          (AlgebraicGeometry.Scheme.Hom.deRhamAlgebras (f ≫ g)))).extendXIso
       ComplexShape.embeddingUpNat (i := k + 1 + m) (i' := ((k + 1 + m : ℕ) : ℤ)) rfl)
   (Subobject.underlyingIso
       (((deRhamSmoothFiltration f g).filtration.ι.app (op (k : ℤ))).f
         ((k + 1 + m : ℕ) : ℤ))).inv ≫
     Subobject.ofLE _ _ (mk_ι_app_f_eq f g k (k + 1 + m) (by omega)).le ≫
-      (_root_.CategoryTheory.Subobject.mapObjIso
+      (CategoryTheory.Subobject.mapObjIso
           ((AlgebraicGeometry.SheafOfModules.deRhamComplex
-              (Scheme.Hom.deRhamAlgebras (f ≫ g))
+              (AlgebraicGeometry.Scheme.Hom.deRhamAlgebras (f ≫ g))
               (AlgebraicGeometry.SheafOfModules.deRhamDifferential
-                (Scheme.Hom.deRhamAlgebras (f ≫ g)))).extendXIso
+                (AlgebraicGeometry.Scheme.Hom.deRhamAlgebras (f ≫ g)))).extendXIso
             ComplexShape.embeddingUpNat (i := k + 1 + m) (i' := ((k + 1 + m : ℕ) : ℤ)) rfl).inv
           ((AlgebraicGeometry.SheafOfModules.exteriorPowerSubobjectRestriction
-              (Scheme.Hom.deRhamAlgebras (f ≫ g)) (k + 1 + m)).obj
-            (Scheme.Hom.relativeDifferentialsExteriorFiltration f g (k + 1 + m) k))).hom ≫
+              (AlgebraicGeometry.Scheme.Hom.deRhamAlgebras (f ≫ g)) (k + 1 + m)).obj
+            (AlgebraicGeometry.Scheme.Hom.relativeDifferentialsExteriorFiltration f g (k + 1 + m) k))).hom ≫
         (Stacks.GradedPieceImage.mapSubobjectsObjIso
           (_root_.SheafOfModules.restrictScalars.{u}
             (AlgebraicGeometry.SheafOfModules.underlyingRingHom
               (φ := AlgebraicGeometry.inverseImageStructureMap (f ≫ g))))
-          (Scheme.Hom.relativeDifferentialsExteriorFiltration f g (k + 1 + m) k)).hom
+          (AlgebraicGeometry.Scheme.Hom.relativeDifferentialsExteriorFiltration f g (k + 1 + m) k)).hom
 
 end Stacks.DeRhamSmooth
 

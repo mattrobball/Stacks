@@ -50,6 +50,7 @@ give `ℤ`-indexed ones through the equivalence `Discrete (ULift.{w} ℤ) ≌ Di
   `DerivedCategory.Q` and `DerivedCategory.singleFunctor`.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits
@@ -71,6 +72,7 @@ public lemma preservesColimitsOfShape_discrete_shrink {C : Type u} [Category.{v}
 end CategoryTheory.Limits
 
 namespace CochainComplex
+open scoped _root_.CochainComplex
 
 section ZeroDifferential
 
@@ -179,3 +181,4 @@ end Derived
 end CochainComplex
 
 end
+end Stacks

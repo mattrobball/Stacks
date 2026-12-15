@@ -98,14 +98,14 @@ end GroupObject
 
 /-! ### The presheaf of degree-zero subgroups -/
 
-variable {k : Type u} [Field k] (B : BigFppfSite.{u}) {X : Scheme.{u}} (hX : B.Contains X)
+variable {k : Type u} [Field k] (B : AlgebraicGeometry.BigFppfSite.{u}) {X : Scheme.{u}} (hX : B.Contains X)
   (hk : B.Contains (Spec (.of k))) (f : B.obj hX ⟶ B.obj hk)
   (σ : Spec (.of k) ⟶ X) (hσ : σ ≫ B.inclusion.map f = 𝟙 (Spec (.of k)))
-  [IsCurve k (B.inclusion.map f)] [IsProjectiveVariety k (B.inclusion.map f)]
-  [Smooth (B.inclusion.map f)] [GeometricallyIrreducible (B.inclusion.map f)]
+  [AlgebraicGeometry.IsCurve k (B.inclusion.map f)] [AlgebraicGeometry.IsProjectiveVariety k (B.inclusion.map f)]
+  [Smooth (B.inclusion.map f)] [AlgebraicGeometry.GeometricallyIrreducible (B.inclusion.map f)]
 
 /-- The restriction maps of the Picard functor, as homomorphisms. -/
-def picardMapAddHom {T T' : BigFppfOver B (Spec (.of k)) hk} (g : T' ⟶ T) :
+def picardMapAddHom {T T' : AlgebraicGeometry.BigFppfOver B (Spec (.of k)) hk} (g : T' ⟶ T) :
     (picardFunctor B hX hk f).obj (op T) →+ (picardFunctor B hX hk f).obj (op T') where
   toFun := (picardFunctor B hX hk f).map g.op
   map_zero' := picardFunctor_map_zero B hX hk f g
@@ -113,7 +113,7 @@ def picardMapAddHom {T T' : BigFppfOver B (Spec (.of k)) hk} (g : T' ⟶ T) :
 
 /-- **The degree-zero subgroup of a value of the Picard functor**: the points of degree zero on
 every fibre. -/
-def fibreDegreeZeroAddSubgroup (T : BigFppfOver B (Spec (.of k)) hk) :
+def fibreDegreeZeroAddSubgroup (T : AlgebraicGeometry.BigFppfOver B (Spec (.of k)) hk) :
     AddSubgroup ((picardFunctor B hX hk f).obj (op T)) where
   carrier := {ξ | ∀ t, curveFibreDegree B hX hk f σ hσ T ξ t = 0}
   add_mem' {ξ ζ} hξ hζ t := by
@@ -124,7 +124,7 @@ def fibreDegreeZeroAddSubgroup (T : BigFppfOver B (Spec (.of k)) hk) :
     rw [curveFibreDegree, fibreDegree_neg, ← curveFibreDegree, hξ, neg_zero]
 
 /-- A point lies in the degree-zero subgroup if and only if it has degree zero on every fibre. -/
-theorem mem_degreeZeroAddSubgroup {T : BigFppfOver B (Spec (.of k)) hk}
+theorem mem_degreeZeroAddSubgroup {T : AlgebraicGeometry.BigFppfOver B (Spec (.of k)) hk}
     (ξ : (picardFunctor B hX hk f).obj (op T)) :
     ξ ∈ fibreDegreeZeroAddSubgroup B hX hk f σ hσ T ↔
       ∀ t, curveFibreDegree B hX hk f σ hσ T ξ t = 0 :=
@@ -132,7 +132,7 @@ theorem mem_degreeZeroAddSubgroup {T : BigFppfOver B (Spec (.of k)) hk}
 
 /-- The restriction maps of the Picard functor send points of degree zero to points of degree
 zero. -/
-theorem picardFunctor_map_mem_degreeZeroAddSubgroup {T T' : BigFppfOver B (Spec (.of k)) hk}
+theorem picardFunctor_map_mem_degreeZeroAddSubgroup {T T' : AlgebraicGeometry.BigFppfOver B (Spec (.of k)) hk}
     (g : T' ⟶ T) {ξ : (picardFunctor B hX hk f).obj (op T)}
     (hξ : ξ ∈ fibreDegreeZeroAddSubgroup B hX hk f σ hσ T) :
     (picardFunctor B hX hk f).map g.op ξ ∈ fibreDegreeZeroAddSubgroup B hX hk f σ hσ T' := by
@@ -141,14 +141,14 @@ theorem picardFunctor_map_mem_degreeZeroAddSubgroup {T T' : BigFppfOver B (Spec 
   exact hξ _
 
 /-- The restriction maps between degree-zero subgroups. -/
-def fibreDegreeZeroMap {T T' : BigFppfOver B (Spec (.of k)) hk} (g : T' ⟶ T) :
+def fibreDegreeZeroMap {T T' : AlgebraicGeometry.BigFppfOver B (Spec (.of k)) hk} (g : T' ⟶ T) :
     fibreDegreeZeroAddSubgroup B hX hk f σ hσ T →+ fibreDegreeZeroAddSubgroup B hX hk f σ hσ T' :=
   ((picardMapAddHom B hX hk f g).comp
     (fibreDegreeZeroAddSubgroup B hX hk f σ hσ T).subtype).codRestrict _
       fun ξ => picardFunctor_map_mem_degreeZeroAddSubgroup B hX hk f σ hσ g ξ.property
 
 /-- **The presheaf of degree-zero subgroups of the Picard functor**, read multiplicatively. -/
-def fibreDegreeZeroGrpFunctor : (BigFppfOver B (Spec (.of k)) hk)ᵒᵖ ⥤ GrpCat.{u + 1} where
+def fibreDegreeZeroGrpFunctor : (AlgebraicGeometry.BigFppfOver B (Spec (.of k)) hk)ᵒᵖ ⥤ GrpCat.{u + 1} where
   obj T := GrpCat.of (Multiplicative (fibreDegreeZeroAddSubgroup B hX hk f σ hσ T.unop))
   map {T T'} g := GrpCat.ofHom (fibreDegreeZeroMap B hX hk f σ hσ g.unop).toMultiplicative
   map_id T := by
@@ -175,27 +175,27 @@ section Representable
 
 variable [(picardFunctor B hX hk f).IsRepresentable]
 
-omit [GeometricallyIrreducible (B.inclusion.map f)] in
+omit [AlgebraicGeometry.GeometricallyIrreducible (B.inclusion.map f)] in
 /-- A morphism into `Pic^d_{X/k}`, followed by the inclusion, classifies a point of degree `d`. -/
-theorem curveFibreDegree_picardHomEquiv_comp_ι {d : ℤ} {T : BigFppfOver B (Spec (.of k)) hk}
+theorem curveFibreDegree_picardHomEquiv_comp_ι {d : ℤ} {T : AlgebraicGeometry.BigFppfOver B (Spec (.of k)) hk}
     (ψ : T ⟶ picardSchemeDegreeComponent B hX hk f σ hσ d) :
     ∀ t, curveFibreDegree B hX hk f σ hσ T
       (picardHomEquiv B hX hk f (ψ ≫ picardSchemeDegreeComponentι B hX hk f σ hσ d)) t = d :=
   (exists_comp_picardSchemeDegreeComponentι_iff B hX hk f σ hσ _ d).1 ⟨ψ, rfl⟩
 
 /-- The morphism into `Pic⁰_{X/k}` classifying a point of degree zero. -/
-def degreeZeroLift {T : BigFppfOver B (Spec (.of k)) hk} (ξ : (picardFunctor B hX hk f).obj (op T))
+def degreeZeroLift {T : AlgebraicGeometry.BigFppfOver B (Spec (.of k)) hk} (ξ : (picardFunctor B hX hk f).obj (op T))
     (hξ : ∀ t, curveFibreDegree B hX hk f σ hσ T ξ t = 0) :
     T ⟶ picardSchemeDegreeComponent B hX hk f σ hσ 0 :=
   ((exists_comp_picardSchemeDegreeComponentι_iff B hX hk f σ hσ
     ((picardHomEquiv B hX hk f).symm ξ) 0).2
     (by rw [Equiv.apply_symm_apply]; exact hξ)).choose
 
-omit [GeometricallyIrreducible (B.inclusion.map f)] in
+omit [AlgebraicGeometry.GeometricallyIrreducible (B.inclusion.map f)] in
 /-- The morphism into `Pic⁰_{X/k}` classifying a point of degree zero, followed by the inclusion
 into `Pic_{X/k}`, is the morphism classifying that point. -/
 @[reassoc]
-theorem degreeZeroLift_ι {T : BigFppfOver B (Spec (.of k)) hk}
+theorem degreeZeroLift_ι {T : AlgebraicGeometry.BigFppfOver B (Spec (.of k)) hk}
     (ξ : (picardFunctor B hX hk f).obj (op T))
     (hξ : ∀ t, curveFibreDegree B hX hk f σ hσ T ξ t = 0) :
     degreeZeroLift B hX hk f σ hσ ξ hξ ≫ picardSchemeDegreeComponentι B hX hk f σ hσ 0 =
@@ -251,7 +251,7 @@ attribute [local instance] CartesianMonoidalCategory.ofHasFiniteProducts
   Functor.Monoidal.ofChosenFiniteProducts in
 /-- **`Pic⁰_{X/k}` as a group scheme over `k`.** -/
 def picardDegreeZeroGrp : Grp (Over (B.inclusion.obj (B.obj hk))) :=
-  haveI := preservesFiniteProducts_overPost_bigFppfInclusion B (Spec (.of k)) hk
+  haveI := AlgebraicGeometry.preservesFiniteProducts_overPost_bigFppfInclusion B (Spec (.of k)) hk
   letI := degreeZeroGrpObj B hX hk f σ hσ
   (Over.post B.inclusion).mapGrp.obj (Grp.mk (picardSchemeDegreeComponent B hX hk f σ hσ 0))
 
@@ -260,7 +260,7 @@ attribute [local instance] CartesianMonoidalCategory.ofHasFiniteProducts
 /-- The inclusion of `Pic⁰_{X/k}` into the Picard group scheme, as a homomorphism of group
 schemes over `k`. -/
 def picardDegreeZeroGrpι : picardDegreeZeroGrp B hX hk f σ hσ ⟶ picardGrp B hX hk f :=
-  haveI := preservesFiniteProducts_overPost_bigFppfInclusion B (Spec (.of k)) hk
+  haveI := AlgebraicGeometry.preservesFiniteProducts_overPost_bigFppfInclusion B (Spec (.of k)) hk
   letI := picardGrpObj B hX hk f
   letI := degreeZeroGrpObj B hX hk f σ hσ
   haveI := isMonHom_picardDegreeComponentι B hX hk f σ hσ
@@ -274,7 +274,7 @@ theorem picardDegreeZeroGrpι_hom_left :
 
 /-- **Stacks Project, Tag 0BA0, clause (3), the open half: `Pic⁰_{X/k}` is an open subgroup scheme
 of the Picard group scheme.** -/
-def picardDegreeZeroSubgroup : OpenSubgroupScheme (picardGrp B hX hk f) :=
+def picardDegreeZeroSubgroup : AlgebraicGeometry.OpenSubgroupScheme (picardGrp B hX hk f) :=
   ⟨picardDegreeZeroGrp B hX hk f σ hσ, picardDegreeZeroGrpι B hX hk f σ hσ, by
     rw [picardDegreeZeroGrpι_hom_left]
     exact (inferInstance : IsOpenImmersion (picardDegreeLocus B hX hk f σ hσ 0).ι)⟩
@@ -303,7 +303,7 @@ theorem isClosedImmersion_picardDegreeZeroSubgroup_ι :
 /-- **Stacks Project, Tag 0BA0, clause (3), the closed half: `Pic⁰_{X/k}` is a closed subgroup
 scheme of the Picard group scheme**, on the same carrier and inclusion as
 `Stacks.PicardFunctor.picardDegreeZeroSubgroup`. -/
-def picardDegreeZeroClosedSubgroup : ClosedSubgroupScheme (picardGrp B hX hk f) :=
+def picardDegreeZeroClosedSubgroup : AlgebraicGeometry.ClosedSubgroupScheme (picardGrp B hX hk f) :=
   (picardDegreeZeroSubgroup B hX hk f σ hσ).toClosedSubgroupScheme (by
     rw [range_picardDegreeZeroSubgroup_ι]
     exact (isClopen_picardDegreeLocus B hX hk f σ hσ 0).isClosed)

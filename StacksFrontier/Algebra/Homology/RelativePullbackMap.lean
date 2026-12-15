@@ -184,10 +184,10 @@ theorem mapOf_eq_mapOf {X : 𝒳} {N : 𝒳'} (u : X ⟶ H.obj N)
   let β : J.cocomplex ⟶ J'.cocomplex := InjectiveResolution.desc (𝟙 N) J' J
   have hinj : ∀ i, Injective (((H.mapHomologicalComplex _).obj J'.cocomplex).X i) := fun i =>
     RightDerivedEdge.injective_mapHomologicalComplex_obj H J'.cocomplex J'.injective i
-  have hhom := InjectiveResolution.homologyMap_mapHomologicalComplex_map_eq
+  have hhom := CategoryTheory.InjectiveResolution.homologyMap_mapHomologicalComplex_map_eq
     (I := I') (K := (H.mapHomologicalComplex _).obj J'.cocomplex) P
     (α ≫ c ≫ (H.mapHomologicalComplex _).map β) c' (by
-      refine InjectiveResolution.ι_comp_ext _ _ ?_
+      refine CategoryTheory.InjectiveResolution.ι_comp_ext _ _ ?_
       change aug I' ≫ α.f 0 ≫ c.f 0 ≫ H.map (β.f 0) = aug I' ≫ c'.f 0
       rw [reassoc_of% aug_comp_desc_id_f_zero I I', reassoc_of% hc, hc', ← H.map_comp,
         aug_comp_desc_id_f_zero J' J]) n

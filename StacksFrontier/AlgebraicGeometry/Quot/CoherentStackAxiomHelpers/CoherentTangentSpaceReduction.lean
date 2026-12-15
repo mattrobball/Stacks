@@ -36,17 +36,19 @@ flatness of `X_{k[V]}` over `Spec k[V]` that Stacks 08VW asks for.
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe e u
 
 namespace AlgebraicGeometry.Space.CoherentSituation
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] pointTopology
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S} (D : CoherentSituation B S hS)
-  (hY : IsTerminal D.Y) {k : Type u} [Field k] (toS : Spec (.of k) ⟶ S)
-  (hk : B.Contains (Spec (.of k))) (x₀ : CoherentObject D)
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S} (D : CoherentSituation B S hS)
+  (hY : IsTerminal D.Y) {k : Type u} [Field k] (toS : AlgebraicGeometry.Spec (.of k) ⟶ S)
+  (hk : B.Contains (AlgebraicGeometry.Spec (.of k))) (x₀ : CoherentObject D)
   (hx : (coherentCFG D).val.p.obj x₀ = Deformation.Artin.algebraOver k B S hS toS hk)
 
 /-- **A class of lifts of `x₀` to `k[M]` gives a class of lifts of its module to `X_{k[M]}`.** -/
@@ -109,7 +111,7 @@ functor `G` on finite dimensional vector spaces, naturally in `V` (pullback of l
 `Spec k[V'] ⟶ Spec k[V]`), injectively at `V = k`, with `G(k)` finite dimensional.  Then the
 tangent spaces of `Coh_{X/Y}` (axiom [3] of Artin's criterion) are finite dimensional. -/
 theorem hasFiniteDimensionalTangentSpaces_coherentCFG_of_liftClassInjection
-    (H : ∀ (k : Type u) [Field k] (toS : Spec (.of k) ⟶ S) (hk : B.Contains (Spec (.of k)))
+    (H : ∀ (k : Type u) [Field k] (toS : AlgebraicGeometry.Spec (.of k) ⟶ S) (hk : B.Contains (AlgebraicGeometry.Spec (.of k)))
       (x₀ : CoherentObject D)
       (hx : (coherentCFG D).val.p.obj x₀ = Deformation.Artin.algebraOver k B S hS toS hk),
       ∃ (G : FGModuleCat.{u} k ⥤ ModuleCat.{e} k) (_ : G.Additive) (_ : G.Linear k)
@@ -127,9 +129,9 @@ theorem hasFiniteDimensionalTangentSpaces_coherentCFG_of_liftClassInjection
     Stack.HasFiniteDimensionalTangentSpaces B S hS (coherentCFG D) := by
   intro k _ i₀ x₀ hx₀ _ _ s _ Λ _ _ _ iΛ _ hbase hx Dd hD
   have hp := (coherentCFG D).property
-  have hb : B.inclusion.obj ((coherentCFG D).val.p.obj x₀).left = Spec (.of k) :=
+  have hb : B.inclusion.obj ((coherentCFG D).val.p.obj x₀).left = AlgebraicGeometry.Spec (.of k) :=
     congrArg Comma.left hx₀
-  have hk : B.Contains (Spec (.of k)) := hb ▸ ((coherentCFG D).val.p.obj x₀).left.property
+  have hk : B.Contains (AlgebraicGeometry.Spec (.of k)) := hb ▸ ((coherentCFG D).val.p.obj x₀).left.property
   have hxo : (coherentCFG D).val.p.obj x₀ = Deformation.Artin.algebraOver k B S hS i₀ hk :=
     BigFppfOver.obj_injective_post_inclusion B S hS hx₀
   obtain ⟨G, _, _, _, T, hT, hTinj⟩ := H k i₀ hk x₀ hxo
@@ -160,3 +162,4 @@ theorem hasFiniteDimensionalTangentSpaces_coherentCFG_of_liftClassInjection
     exact (c _).injective (D.squareZeroLiftClassMap_injective hY i₀ hk x₀ hxo _ (hTinj hzz))
 
 end AlgebraicGeometry.Space.CoherentSituation
+end Stacks

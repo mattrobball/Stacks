@@ -49,7 +49,8 @@ accept it. Reindexing an arbitrary finite family into that universe is
 
 @[expose] public section
 
-open CategoryTheory
+namespace Stacks
+open _root_.CategoryTheory
 
 universe u w
 
@@ -196,3 +197,4 @@ public noncomputable def piDeformationFunctor
   w := rfl
 
 end Deformation.Examples
+end Stacks

@@ -43,11 +43,13 @@ with an isomorphism is normally discharged.
 * [Stacks Project, Tag 0132](https://stacks.math.columbia.edu/tag/0132)
 -/
 
+namespace Stacks
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits
 
 namespace HomologicalComplex
+open scoped _root_.HomologicalComplex
 
 variable {ι ι' : Type*} {c : ComplexShape ι} {c' : ComplexShape ι'}
 
@@ -67,3 +69,4 @@ theorem quasiIso_extendFunctor_map {C : Type*} [Category* C] [Preadditive C] [Ha
 end HomologicalComplex
 
 end
+end Stacks

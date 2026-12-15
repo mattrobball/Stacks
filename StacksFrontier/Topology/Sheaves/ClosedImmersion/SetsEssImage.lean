@@ -52,11 +52,11 @@ end Stacks
 
 /-- For `Z ⊆ X` closed, a sheaf of sets `G` on `X` lies in the essential image of
 `i_* : Sh(Z) → Sh(X)` iff its stalk `G_x` is a singleton at every point `x ∉ Z`. -/
-theorem essImage_pushforward00AF_iff (X : TopCat.{u}) {Z : Set X} (hZ : IsClosed Z)
+theorem _root_.Stacks.essImage_pushforward00AF_iff (X : TopCat.{u}) {Z : Set X} (hZ : IsClosed Z)
     (G : TopCat.Sheaf (Type u) X) :
-    (pushforward00AF X Z).essImage G ↔ ∀ x : X, x ∉ Z → StalkIsSingleton X G x := by
+    (Stacks.pushforward00AF X Z).essImage G ↔ ∀ x : X, x ∉ Z → Stacks.StalkIsSingleton X G x := by
   refine ⟨fun ⟨F, ⟨e⟩⟩ x hx =>
-    StalkIsSingleton.of_iso X _ G e x (pushforward_stalkIsSingleton_of_notMem X hZ F x hx),
+    Stacks.StalkIsSingleton.of_iso X _ G e x (Stacks.pushforward_stalkIsSingleton_of_notMem X hZ F x hx),
     fun h => ?_⟩
   refine Stacks.ClosedImmersion.closedSupport_essImage_of_terminal_stalks X Z hZ
     Stacks.typesAlgStructure.{u} Stacks.typesAlgStructureWithFinal G fun x hx => ?_
@@ -69,9 +69,9 @@ theorem essImage_pushforward00AF_iff (X : TopCat.{u}) {Z : Set X} (hZ : IsClosed
 exactly of the sheaves `G` with `G_x = {*}` for all `x ∈ X \ Z`. -/
 @[stacks 00AF "Full faithfulness holds for any subset `Z`; closedness is used for the
   essential image."]
-theorem pushforward00AF_fullyFaithful_and_essImage_iff (X : TopCat.{u}) {Z : Set X}
+theorem _root_.Stacks.pushforward00AF_fullyFaithful_and_essImage_iff (X : TopCat.{u}) {Z : Set X}
     (hZ : IsClosed Z) :
-    (pushforward00AF X Z).Full ∧ (pushforward00AF X Z).Faithful ∧
+    (Stacks.pushforward00AF X Z).Full ∧ (Stacks.pushforward00AF X Z).Faithful ∧
       ∀ G : TopCat.Sheaf (Type u) X,
-        (pushforward00AF X Z).essImage G ↔ ∀ x : X, x ∉ Z → StalkIsSingleton X G x :=
-  ⟨pushforward_full X Z, pushforward_faithful X Z, essImage_pushforward00AF_iff X hZ⟩
+        (Stacks.pushforward00AF X Z).essImage G ↔ ∀ x : X, x ∉ Z → Stacks.StalkIsSingleton X G x :=
+  ⟨Stacks.pushforward_full X Z, Stacks.pushforward_faithful X Z, Stacks.essImage_pushforward00AF_iff X hZ⟩

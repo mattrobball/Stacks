@@ -624,20 +624,20 @@ noncomputable def tensorDualToEndomorphism
         (dualSheaf 𝒪 h𝒪 F) ⟶ sheafHom 𝒪 h𝒪 F F :=
   ((Tensor.sheafificationForgetAdjunction
     ⟨𝒪, Presheaf.isSheaf_of_isSheaf_comp _ 𝒪 (forget₂ CommRingCat RingCat) h𝒪⟩).homEquiv
-    ((_root_.PresheafOfModules.tensorObj (O := 𝒪) (F.val) ((dualSheaf 𝒪 h𝒪 F).val)))
+    ((PresheafOfModules.tensorObj (O := 𝒪) (F.val) ((dualSheaf 𝒪 h𝒪 F).val)))
     (sheafHom 𝒪 h𝒪 F F)).symm (endPresheaf 𝒪 h𝒪 F)
 
 /-- A local pure tensor, viewed in the tensor product sheaf through the sheafification unit. -/
 noncomputable def toTensorSheafSection
     (F G : SheafOfModules.{max u v} (Stacks.SheafOfModules.TensorSheafification.structureSheaf 𝒪
       h𝒪)) (V : Cᵒᵖ)
-    (t : ((_root_.PresheafOfModules.tensorObj (O := 𝒪) (F.val) (G.val))).obj V) :
+    (t : ((PresheafOfModules.tensorObj (O := 𝒪) (F.val) (G.val))).obj V) :
     (((Stacks.SheafOfModules.Tensor.sheafTensor.{u, v, max u v, max u v, max u v}
       ⟨𝒪, Presheaf.isSheaf_of_isSheaf_comp _ 𝒪 (forget₂ CommRingCat RingCat) h𝒪⟩).obj F).obj
         G).val.obj V :=
   ((Tensor.sheafificationForgetAdjunction
     ⟨𝒪, Presheaf.isSheaf_of_isSheaf_comp _ 𝒪 (forget₂ CommRingCat RingCat) h𝒪⟩).unit.app
-    ((_root_.PresheafOfModules.tensorObj (O := 𝒪) (F.val) (G.val)))).app V t
+    ((PresheafOfModules.tensorObj (O := 𝒪) (F.val) (G.val)))).app V t
 
 /-- The canonical morphism `F ⊗ F^∨ ⟶ SheafHom(F, F)` composed with the sheafification unit is
 `Stacks.SheafOfModules.endPresheaf`. -/
@@ -646,7 +646,7 @@ theorem unit_comp_tensorDualToEndomorphism_val
       (Stacks.SheafOfModules.TensorSheafification.structureSheaf 𝒪 h𝒪)) :
     (Tensor.sheafificationForgetAdjunction
       ⟨𝒪, Presheaf.isSheaf_of_isSheaf_comp _ 𝒪 (forget₂ CommRingCat RingCat) h𝒪⟩).unit.app
-        (_root_.PresheafOfModules.tensorObj (O := 𝒪) F.val (dualSheaf 𝒪 h𝒪 F).val) ≫
+        (PresheafOfModules.tensorObj (O := 𝒪) F.val (dualSheaf 𝒪 h𝒪 F).val) ≫
       (tensorDualToEndomorphism 𝒪 h𝒪 F).val = endPresheaf 𝒪 h𝒪 F :=
   (Adjunction.homEquiv_unit _ _ _ _).symm.trans (Equiv.apply_symm_apply _ _)
 

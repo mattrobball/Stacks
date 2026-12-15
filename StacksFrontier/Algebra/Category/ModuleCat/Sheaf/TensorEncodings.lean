@@ -43,7 +43,7 @@ theorem isSheaf_structureRingPresheaf (O : Sheaf J CommRingCat.{w}) :
 /-- `Stacks.SheafOfModules.Tensor.ringSheaf` and
 `CategoryTheory.Sheaf.toRingCat` are the same sheaf of rings. -/
 theorem ringSheaf_eq_toRingCat (O : Sheaf J CommRingCat.{w}) :
-    Stacks.SheafOfModules.Tensor.ringSheaf O = Sheaf.toRingCat J O :=
+    Stacks.SheafOfModules.Tensor.ringSheaf O = CategoryTheory.Sheaf.toRingCat J O :=
   rfl
 
 omit [J.HasSheafCompose (forget₂ CommRingCat.{w} RingCat.{w})] in

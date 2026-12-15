@@ -31,7 +31,8 @@ other is cancellation of dominance in a composition.
 
 @[expose] public section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits
+namespace Stacks
+open _root_.AlgebraicGeometry CategoryTheory CategoryTheory.Limits
 
 universe u
 
@@ -77,3 +78,4 @@ theorem isDominant_iff_baseChange_fieldExtension
     exact IsDominant.of_comp (pullback.fst (f ≫ pY) g) f
 
 end AlgebraicGeometry
+end Stacks

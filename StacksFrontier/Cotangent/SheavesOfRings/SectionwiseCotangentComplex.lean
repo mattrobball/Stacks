@@ -75,13 +75,15 @@ those into an isomorphism of complexes, and moves `H^i` across the exact functor
 * [Stacks Project, Tag 08PN](https://stacks.math.columbia.edu/tag/08PN)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite Simplicial
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite Simplicial
 
 universe u v w s t
 
 namespace CategoryTheory.Sheaf
+open scoped _root_.CategoryTheory.Sheaf
 
 variable {C : Type u} [Category.{v} C] (J : GrothendieckTopology C)
 variable {A B : Sheaf J CommRingCat.{max u v w}} (f : A ⟶ B)
@@ -292,3 +294,4 @@ theorem sectionwiseCotangentCohomology_eq (i : ℤ) :
 end CategoryTheory.Sheaf
 
 end
+end Stacks

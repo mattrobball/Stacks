@@ -39,7 +39,7 @@ universe u v w x y z
 
 namespace Stacks.Discriminant
 
-open scoped TensorProduct
+open scoped _root_.TensorProduct
 
 /-- Over a finite subalgebra `C` of the base through which `B` is quasi-finite of finite type,
 Zariski's main theorem gives a finite-open factorization of `A → B` whose intermediate algebra

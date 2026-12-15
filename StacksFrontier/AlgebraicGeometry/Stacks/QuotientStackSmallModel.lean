@@ -47,17 +47,19 @@ differ in the morphism universe. Every ingredient of its proof is universe-heter
 same argument is repeated here at that generality.
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory Opposite
+open _root_.CategoryTheory Opposite
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 universe u w v t v' t'
 
 section Transport
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **One direction of Stacks 03YQ for algebraic stacks, with unrelated universes.** A category
 over the big fppf site of `S` equivalent over that site to an algebraic stack is an algebraic
@@ -68,30 +70,30 @@ common pair of universes, with the same proof. -/
 theorem isAlgebraicStack_of_equivalence'
     {𝒳 : BasedCategory.{v, t} (BigFppfOver B S hS)}
     {𝒴 : BasedCategory.{v', t'} (BigFppfOver B S hS)}
-    (e : BasedCategory.Equivalence 𝒳 𝒴)
+    (e : CategoryTheory.BasedCategory.Equivalence 𝒳 𝒴)
     (h𝒳 : IsAlgebraicStack.{u, w} B S hS 𝒳) :
     IsAlgebraicStack.{u, w} B S hS 𝒴 := by
   obtain ⟨hfib, hst, hdiag, U, f, -, hprops⟩ := h𝒳
-  have hfib' : 𝒴.p.IsFiberedInGroupoids :=
-    (BasedCategory.isFiberedInGroupoids_iff_of_equivalence e).1 hfib
-  have hst' : 𝒴.p.IsStack (BigFppfOver.topology B S hS) :=
-    (BasedCategory.isStack_iff_of_equivalence e (BigFppfOver.topology B S hS)).1 hst.1
+  have hfib' : (CategoryTheory.Functor.IsFiberedInGroupoids 𝒴.p) :=
+    (CategoryTheory.BasedCategory.isFiberedInGroupoids_iff_of_equivalence e).1 hfib
+  have hst' : (CategoryTheory.Functor.IsStack 𝒴.p (BigFppfOver.topology B S hS)) :=
+    (CategoryTheory.BasedCategory.isStack_iff_of_equivalence e (BigFppfOver.topology B S hS)).1 hst.1
   have hinv : Functor.IsEquivalence e.inverse.toFunctor :=
     e.symm.equiv.isEquivalence_functor
   have hidU :
       Functor.IsEquivalence (BasedFunctor.id (schemeFibredCategory B S hS U).val).toFunctor :=
     inferInstanceAs (Functor.IsEquivalence (𝟭 (schemeFibredCategory B S hS U).val.obj))
   -- condition (3) of Stacks 045G for `𝒳`, from its diagonal clause
-  have h₃ : IsRepresentableFromSchemes B S hS (CatFiberedInGroupoids.mk 𝒳 hfib) :=
+  have h₃ : IsRepresentableFromSchemes B S hS (CategoryTheory.CatFiberedInGroupoids.mk 𝒳 hfib) :=
     (isAlgebraicSpaceIsomPresheaf_iff_isRepresentableFromSchemes B S hS
-        (CatFiberedInGroupoids.mk 𝒳 hfib)).1
+        (CategoryTheory.CatFiberedInGroupoids.mk 𝒳 hfib)).1
       ((hasRepresentableDiagonal_iff_isAlgebraicSpaceIsomPresheaf B S hS
-        (CatFiberedInGroupoids.mk 𝒳 hfib)).1 hdiag)
+        (CategoryTheory.CatFiberedInGroupoids.mk 𝒳 hfib)).1 hdiag)
   -- the same condition for `𝒴`: compose a scheme-valued 1-morphism with the quasi-inverse
-  have h₃' : IsRepresentableFromSchemes B S hS (CatFiberedInGroupoids.mk 𝒴 hfib') :=
+  have h₃' : IsRepresentableFromSchemes B S hS (CategoryTheory.CatFiberedInGroupoids.mk 𝒴 hfib') :=
     fun V x => (isRepresentableByAlgebraicSpaces_iff_of_equivalence_target B S hS
-      (𝒳 := schemeFibredCategory B S hS V) (𝒴' := CatFiberedInGroupoids.mk 𝒴 hfib')
-      (𝒴 := CatFiberedInGroupoids.mk 𝒳 hfib)
+      (𝒳 := schemeFibredCategory B S hS V) (𝒴' := CategoryTheory.CatFiberedInGroupoids.mk 𝒴 hfib')
+      (𝒴 := CategoryTheory.CatFiberedInGroupoids.mk 𝒳 hfib)
       (BasedFunctor.comp x e.inverse) x e.inverse (Iso.refl _)).1
       (h₃ V (BasedFunctor.comp x e.inverse))
   -- the unit of `e`, whiskered by the atlas of `𝒳`
@@ -99,23 +101,23 @@ theorem isAlgebraicStack_of_equivalence'
       BasedFunctor.comp (BasedFunctor.comp f e.functor) e.inverse :=
     BasedNatIso.mkNatIso
       (Functor.isoWhiskerLeft f.toFunctor
-        (BasedFunctor.toFunctorIso e.functor e.inverse e.unitIso).symm)
+        (CategoryTheory.BasedFunctor.toFunctorIso e.functor e.inverse e.unitIso).symm)
       (fun a => e.unitIso.inv.isHomLift (f.w_obj a))
   refine ⟨hfib', ⟨hst', hst'.isStackInGroupoids hfib'⟩,
     (hasRepresentableDiagonal_iff_isAlgebraicSpaceIsomPresheaf B S hS
-        (CatFiberedInGroupoids.mk 𝒴 hfib')).2
+        (CategoryTheory.CatFiberedInGroupoids.mk 𝒴 hfib')).2
       ((isAlgebraicSpaceIsomPresheaf_iff_isRepresentableFromSchemes B S hS
-        (CatFiberedInGroupoids.mk 𝒴 hfib')).2 h₃'),
+        (CategoryTheory.CatFiberedInGroupoids.mk 𝒴 hfib')).2 h₃'),
     U, BasedFunctor.comp f e.functor, h₃' U (BasedFunctor.comp f e.functor), ?_⟩
   exact relativeProperty_of_equivalences B S hS
     (Space.surjectiveMorphismProperty B S hS ⊓ Space.smoothMorphismProperty B S hS)
-    (𝒳' := schemeFibredCategory B S hS U) (𝒴' := CatFiberedInGroupoids.mk 𝒴 hfib')
-    (𝒳 := schemeFibredCategory B S hS U) (𝒴 := CatFiberedInGroupoids.mk 𝒳 hfib)
+    (𝒳' := schemeFibredCategory B S hS U) (𝒴' := CategoryTheory.CatFiberedInGroupoids.mk 𝒴 hfib')
+    (𝒳 := schemeFibredCategory B S hS U) (𝒴 := CategoryTheory.CatFiberedInGroupoids.mk 𝒳 hfib)
     (BasedFunctor.comp f e.functor) f (BasedFunctor.id _) e.inverse α hprops
 
 end Transport
 
-variable {C : BigFppfSite.{u}} {S : Scheme.{u}} {hS : C.Contains S}
+variable {C : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : C.Contains S}
 
 section Smallness
 
@@ -135,13 +137,13 @@ theorem small_fiber_hom_quotientStack (G : GroupoidInAlgebraicSpaces C S hS A)
   let g : Over T := Over.mk (𝟙 T)
   let i : g ≅ (Over.iteratedSliceBackward T).obj ((Over.iteratedSliceForward T).obj g) :=
     (Over.iteratedSliceEquiv T).unitIso.app g
-  let cx : (quotientStack G).p.pullbackFiber x (𝟙 T) ⟶ x :=
+  let cx : (CategoryTheory.Functor.pullbackFiber (quotientStack G).p x (𝟙 T)) ⟶ x :=
     Functor.Fiber.homMk _ T (Functor.IsPreFibered.pullbackMap x.property (𝟙 T))
-  let cy : (quotientStack G).p.pullbackFiber y (𝟙 T) ⟶ y :=
+  let cy : (CategoryTheory.Functor.pullbackFiber (quotientStack G).p y (𝟙 T)) ⟶ y :=
     Functor.Fiber.homMk _ T (Functor.IsPreFibered.pullbackMap y.property (𝟙 T))
   have hcx : IsIso cx := hgpd.all_isIso cx
   have hcy : IsIso cy := hgpd.all_isIso cy
-  let j : (x ⟶ y) → ((quotientStack G).p.isomPresheaf x y).obj (op g) :=
+  let j : (x ⟶ y) → ((CategoryTheory.Functor.isomPresheaf (quotientStack G).p x y)).obj (op g) :=
     fun m => ⟨cx ≫ m ≫ inv cy, hgpd.all_isIso _⟩
   have hj : Function.Injective j := by
     intro m₁ m₂ h
@@ -149,7 +151,7 @@ theorem small_fiber_hom_quotientStack (G : GroupoidInAlgebraicSpaces C S hS A)
     rwa [cancel_epi, cancel_mono] at h'
   exact small_of_injective (f := fun m =>
     e (op ((Over.iteratedSliceForward T).obj g))
-      ((((quotientStack G).p.isomPresheaf x y).mapIso i.symm.op).toEquiv (j m)))
+      ((((CategoryTheory.Functor.isomPresheaf (quotientStack G).p x y)).mapIso i.symm.op).toEquiv (j m)))
     ((e _).injective.comp ((Iso.toEquiv _).injective.comp hj))
 
 /-- **The hom types of the quotient stack are `u`-small.** A morphism `a ⟶ b` of `[U/R]` is the
@@ -162,7 +164,7 @@ theorem small_hom_quotientStack (G : GroupoidInAlgebraicSpaces C S hS A)
   let p := (quotientStack G).p
   let γ : (p.obj x ⟶ p.obj y) → Type (u + 1) := fun f =>
     (Functor.Fiber.mk (rfl : p.obj x = p.obj x) : p.Fiber (p.obj x)) ⟶
-      p.pullbackFiber (Functor.Fiber.mk (rfl : p.obj y = p.obj y)) f
+      (CategoryTheory.Functor.pullbackFiber p (Functor.Fiber.mk (rfl : p.obj y = p.obj y)) f)
   have hγ : ∀ f, Small.{u} (γ f) := fun f => small_fiber_hom_quotientStack G _ _
   exact @small_of_surjective (Σ f, γ f) (x ⟶ y) inferInstance (fun φ =>
     Functor.Fiber.fiberInclusion.map φ.2 ≫
@@ -225,7 +227,7 @@ noncomputable def smallQuotientStack
     (G : GroupoidInAlgebraicSpaces C S hS (baseSpace C S hS))
     (hG : GroupoidInAlgebraicSpaces.IsSmooth C S hS G) : AlgebraicStacks.{u, w} C S hS :=
   have h := isAlgebraicStack_of_equivalence'.{u, w} C S hS
-    (smallQuotientStackEquivalenceOver G).toBasedEquivalence
+    (CategoryTheory.StacksRepresentableCFG.EquivalenceOver.toBasedEquivalence (smallQuotientStackEquivalenceOver G))
     (isAlgebraicStack_quotientStack_of_isSmooth_unconditional.{u, w} hG)
   ⟨⟨smallQuotientStackBased G, h.1⟩, h⟩
 
@@ -271,3 +273,4 @@ theorem smallQuotientStackPresentation_equivalence_hom_functor
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

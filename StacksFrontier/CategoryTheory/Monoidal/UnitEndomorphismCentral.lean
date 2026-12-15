@@ -58,11 +58,13 @@ equivalence alone, and the results below hold in any monoidal category with zero
 bilinearity hypothesis on the tensor product.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
 namespace CategoryTheory.MonoidalCategory
+open scoped _root_.CategoryTheory _root_.CategoryTheory.MonoidalCategory
 
-open CategoryTheory MonoidalCategory
+open CategoryTheory _root_.CategoryTheory MonoidalCategory
 
 universe v u
 
@@ -160,3 +162,4 @@ theorem eq_zero_of_mono_unit_comp_eq_zero [Limits.HasZeroMorphisms C] {L : C}
 end CategoryTheory.MonoidalCategory
 
 end
+end Stacks

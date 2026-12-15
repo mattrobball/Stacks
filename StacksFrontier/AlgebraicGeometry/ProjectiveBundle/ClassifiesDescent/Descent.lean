@@ -310,9 +310,9 @@ of `(𝟙 S) ⁻¹ᵁ W = W`. -/
 public theorem pullbackSection_pullbackId_inv {S : Scheme.{u}} (M : S.Modules) (W : S.Opens)
     (m : Γ(M, W)) :
     ((Scheme.Modules.pullbackId S).inv.app M).val.app (op W) m
-      = Scheme.Modules.pullbackSection (𝟙 S) M W W le_rfl m := by
+      = AlgebraicGeometry.Scheme.Modules.pullbackSection (𝟙 S) M W W le_rfl m := by
   have hop : (homOfLE (le_rfl : W ≤ (𝟙 S) ⁻¹ᵁ W)).op = 𝟙 (op W) := Subsingleton.elim _ _
-  have hsec : Scheme.Modules.pullbackSection (𝟙 S) M W W le_rfl m
+  have hsec : AlgebraicGeometry.Scheme.Modules.pullbackSection (𝟙 S) M W W le_rfl m
       = ((Scheme.Modules.pullbackPushforwardAdjunction (𝟙 S)).unit.app M).val.app (op W) m := by
     refine Eq.trans (congrArg (fun k => ((Scheme.Modules.pullback (𝟙 S)).obj M).val.map k
         (((Scheme.Modules.pullbackPushforwardAdjunction (𝟙 S)).unit.app M).val.app (op W) m))
@@ -331,7 +331,7 @@ public theorem pullbackSection_pullbackId_inv {S : Scheme.{u}} (M : S.Modules) (
       hsec).trans hunit).symm) ?_
   exact congrArg (fun k : (Scheme.Modules.pullback (𝟙 S)).obj M ⟶
         (Scheme.Modules.pullback (𝟙 S)).obj M =>
-      k.val.app (op W) (Scheme.Modules.pullbackSection (𝟙 S) M W W le_rfl m))
+      k.val.app (op W) (AlgebraicGeometry.Scheme.Modules.pullbackSection (𝟙 S) M W W le_rfl m))
     ((Scheme.Modules.pullbackId S).hom_inv_id_app M)
 
 /-- Splitting a section pulled back along a composite, via the inverse comparison. -/
@@ -339,19 +339,19 @@ private theorem pullbackComp_inv_pullbackSection_aux {Y Z W : Scheme.{u}} (f : Y
     (M : W.Modules) (U : W.Opens) (T : Z.Opens) (V : Y.Opens) (hg : T ≤ g ⁻¹ᵁ U)
     (hf : V ≤ f ⁻¹ᵁ T) (h : V ≤ (f ≫ g) ⁻¹ᵁ U) (a : Γ(M, U)) :
     ((Scheme.Modules.pullbackComp f g).inv.app M).val.app (op V)
-        (Scheme.Modules.pullbackSection (f ≫ g) M U V h a)
-      = Scheme.Modules.pullbackSection f ((Scheme.Modules.pullback g).obj M) T V hf
-          (Scheme.Modules.pullbackSection g M U T hg a) :=
+        (AlgebraicGeometry.Scheme.Modules.pullbackSection (f ≫ g) M U V h a)
+      = AlgebraicGeometry.Scheme.Modules.pullbackSection f ((Scheme.Modules.pullback g).obj M) T V hf
+          (AlgebraicGeometry.Scheme.Modules.pullbackSection g M U T hg a) :=
   (congrArg
       (fun z : Γ((Scheme.Modules.pullback (f ≫ g)).obj M, V) =>
         ((Scheme.Modules.pullbackComp f g).inv.app M).val.app (op V) z)
-      (Scheme.Modules.pullbackSection_comp f g M U T V hg hf h a)).symm.trans
+      (AlgebraicGeometry.Scheme.Modules.pullbackSection_comp f g M U T V hg hf h a)).symm.trans
     (congrArg
       (fun φ : (Scheme.Modules.pullback f).obj ((Scheme.Modules.pullback g).obj M) ⟶
           (Scheme.Modules.pullback f).obj ((Scheme.Modules.pullback g).obj M) =>
         φ.val.app (op V)
-          (Scheme.Modules.pullbackSection f ((Scheme.Modules.pullback g).obj M) T V hf
-            (Scheme.Modules.pullbackSection g M U T hg a)))
+          (AlgebraicGeometry.Scheme.Modules.pullbackSection f ((Scheme.Modules.pullback g).obj M) T V hf
+            (AlgebraicGeometry.Scheme.Modules.pullbackSection g M U T hg a)))
       ((Scheme.Modules.pullbackComp f g).hom_inv_id_app M))
 
 /-- **A factorisation `g ≫ p = q` carried across the two comparisons it induces and then along a
@@ -371,13 +371,13 @@ public theorem pullbackSection_pullbackCongrComp_inv_map {S T P : Scheme.{u}} (g
     ((Scheme.Modules.pullbackCongr hgp).inv.app M ≫
         (Scheme.Modules.pullbackComp g p).inv.app M ≫
           (Scheme.Modules.pullback g).map t).val.app (op V)
-        (Scheme.Modules.pullbackSection q M U V hq m)
-      = Scheme.Modules.pullbackSection g N (p ⁻¹ᵁ U) V hg
+        (AlgebraicGeometry.Scheme.Modules.pullbackSection q M U V hq m)
+      = AlgebraicGeometry.Scheme.Modules.pullbackSection g N (p ⁻¹ᵁ U) V hg
           (t.val.app (op (p ⁻¹ᵁ U))
-            (Scheme.Modules.pullbackSection p M U (p ⁻¹ᵁ U) le_rfl m)) := by
+            (AlgebraicGeometry.Scheme.Modules.pullbackSection p M U (p ⁻¹ᵁ U) le_rfl m)) := by
   have hcongr : ((Scheme.Modules.pullbackCongr hgp).inv.app M).val.app (op V)
-      (Scheme.Modules.pullbackSection q M U V hq m)
-        = Scheme.Modules.pullbackSection (g ≫ p) M U V hg m := by
+      (AlgebraicGeometry.Scheme.Modules.pullbackSection q M U V hq m)
+        = AlgebraicGeometry.Scheme.Modules.pullbackSection (g ≫ p) M U V hg m := by
     subst hgp
     rfl
   have hcomp := pullbackComp_inv_pullbackSection_aux g p M U (p ⁻¹ᵁ U) V le_rfl hg hg m
@@ -387,8 +387,8 @@ public theorem pullbackSection_pullbackCongrComp_inv_map {S T P : Scheme.{u}} (g
   refine Eq.trans (SheafOfModules.comp_val_app_apply _ _ (op V) _) ?_
   refine Eq.trans (congrArg
     (fun z => ((Scheme.Modules.pullback g).map t).val.app (op V) z) hcomp) ?_
-  exact Scheme.Modules.pullbackSection_naturality g t (p ⁻¹ᵁ U) V hg
-    (Scheme.Modules.pullbackSection p M U (p ⁻¹ᵁ U) le_rfl m)
+  exact AlgebraicGeometry.Scheme.Modules.pullbackSection_naturality g t (p ⁻¹ᵁ U) V hg
+    (AlgebraicGeometry.Scheme.Modules.pullbackSection p M U (p ⁻¹ᵁ U) le_rfl m)
 
 /-- **The three structural comparisons supplied by a section `σ ≫ p = 𝟙 S`, followed by a
 morphism out of `p^*M`, on a section.** At `m : Γ(M, W)` the composite is the pullback along `σ`
@@ -405,9 +405,9 @@ public theorem pullbackSection_sectionComparisons_map {S P : Scheme.{u}} (p : P 
         (Scheme.Modules.pullbackCongr hσ).inv.app M ≫
           (Scheme.Modules.pullbackComp σ p).inv.app M ≫
             (Scheme.Modules.pullback σ).map t).val.app (op W) m
-      = Scheme.Modules.pullbackSection σ N (p ⁻¹ᵁ W) W hW
+      = AlgebraicGeometry.Scheme.Modules.pullbackSection σ N (p ⁻¹ᵁ W) W hW
           (t.val.app (op (p ⁻¹ᵁ W))
-            (Scheme.Modules.pullbackSection p M W (p ⁻¹ᵁ W) le_rfl m)) := by
+            (AlgebraicGeometry.Scheme.Modules.pullbackSection p M W (p ⁻¹ᵁ W) le_rfl m)) := by
   refine Eq.trans (SheafOfModules.comp_val_app_apply _ _ (op W) m) ?_
   refine Eq.trans (congrArg (fun z => ((Scheme.Modules.pullbackCongr hσ).inv.app M ≫
       (Scheme.Modules.pullbackComp σ p).inv.app M ≫
@@ -432,15 +432,15 @@ public theorem pullbackSection_compCongr_map {S P T : Scheme.{u}} (c : T ⟶ S) 
     (hW : W ≤ σ ⁻¹ᵁ U) (hV : V ≤ c ⁻¹ᵁ W) (hτ : V ≤ τ ⁻¹ᵁ U) (a : Γ(M, U)) :
     ((Scheme.Modules.pullbackComp c σ).hom.app M ≫
           (Scheme.Modules.pullbackCongr hcs).hom.app M).val.app (op V)
-        (Scheme.Modules.pullbackSection c ((Scheme.Modules.pullback σ).obj M) W V hV
-          (Scheme.Modules.pullbackSection σ M U W hW a))
-      = Scheme.Modules.pullbackSection τ M U V hτ a := by
+        (AlgebraicGeometry.Scheme.Modules.pullbackSection c ((Scheme.Modules.pullback σ).obj M) W V hV
+          (AlgebraicGeometry.Scheme.Modules.pullbackSection σ M U W hW a))
+      = AlgebraicGeometry.Scheme.Modules.pullbackSection τ M U V hτ a := by
   refine Eq.trans (SheafOfModules.comp_val_app_apply _ _ (op V) _) ?_
   refine Eq.trans (congrArg
     (fun z => ((Scheme.Modules.pullbackCongr hcs).hom.app M).val.app (op V) z)
-    (Scheme.Modules.pullbackSection_comp c σ M U W V hW hV
+    (AlgebraicGeometry.Scheme.Modules.pullbackSection_comp c σ M U W V hW hV
       (hV.trans (c.preimage_mono hW)) a)) ?_
-  exact Scheme.Modules.pullbackSection_congr hcs M U V (hV.trans (c.preimage_mono hW)) hτ a
+  exact AlgebraicGeometry.Scheme.Modules.pullbackSection_congr hcs M U V (hV.trans (c.preimage_mono hW)) hτ a
 
 /-- **The composite comparison turned around, on a section pulled back along the composite.**
 `AlgebraicGeometry.Scheme.Modules.pullbackSection_comp` is stated with the `hom` of
@@ -453,9 +453,9 @@ public theorem pullbackComp_inv_pullbackSection {Y Z W : Scheme.{u}} (f : Y ⟶ 
     (M : W.Modules) (U : W.Opens) (T : Z.Opens) (V : Y.Opens) (hg : T ≤ g ⁻¹ᵁ U)
     (hf : V ≤ f ⁻¹ᵁ T) (h : V ≤ (f ≫ g) ⁻¹ᵁ U) (a : Γ(M, U)) :
     ((Scheme.Modules.pullbackComp f g).inv.app M).val.app (op V)
-        (Scheme.Modules.pullbackSection (f ≫ g) M U V h a)
-      = Scheme.Modules.pullbackSection f ((Scheme.Modules.pullback g).obj M) T V hf
-          (Scheme.Modules.pullbackSection g M U T hg a) :=
+        (AlgebraicGeometry.Scheme.Modules.pullbackSection (f ≫ g) M U V h a)
+      = AlgebraicGeometry.Scheme.Modules.pullbackSection f ((Scheme.Modules.pullback g).obj M) T V hf
+          (AlgebraicGeometry.Scheme.Modules.pullbackSection g M U T hg a) :=
   pullbackComp_inv_pullbackSection_aux f g M U T V hg hf h a
 
 /-- **Pulling a global section back to an open is restricting its pullback.** The two
@@ -470,9 +470,9 @@ is `Stacks.ProjectiveFromSections.resT` of a global section. -/
 public theorem pullbackSection_top_eq_resT {Y Z : Scheme.{u}} (f : Y ⟶ Z) (M : Z.Modules)
     (U : Y.Opens) (hU : U ≤ f ⁻¹ᵁ (⊤ : Z.Opens)) (ht : (⊤ : Y.Opens) ≤ f ⁻¹ᵁ (⊤ : Z.Opens))
     (a : Γ(M, (⊤ : Z.Opens))) :
-    Scheme.Modules.pullbackSection f M ⊤ U hU a =
+    AlgebraicGeometry.Scheme.Modules.pullbackSection f M ⊤ U hU a =
       Stacks.ProjectiveFromSections.resT U
-        (Scheme.Modules.pullbackSection f M ⊤ ⊤ ht a) :=
+        (AlgebraicGeometry.Scheme.Modules.pullbackSection f M ⊤ ⊤ ht a) :=
   (Stacks.Chow.GenuineChern.map_map_homOfLE ((Scheme.Modules.pullback f).obj M)
     (le_top : U ≤ ⊤) ht _).symm
 
@@ -488,7 +488,7 @@ public theorem pullbackDegreeSection_eq_pullbackSection {Y : Scheme.{u}} {ι' : 
       Stacks.AlgebraicGeometry.MorphismsIntoProj.toProj 𝒜 φ ⁻¹ᵁ
         (⊤ : (AlgebraicGeometry.Proj 𝒜).Opens)) :
     Stacks.AlgebraicGeometry.ProjChartAlphaInstance.pullbackDegreeSection 𝒜 φ f =
-      Scheme.Modules.pullbackSection
+      AlgebraicGeometry.Scheme.Modules.pullbackSection
         (Stacks.AlgebraicGeometry.MorphismsIntoProj.toProj 𝒜 φ)
         (AlgebraicGeometry.ProjectiveSpectrum.Proj.twistingSheaf 𝒜 (d : ℤ)) ⊤ ⊤ ht
         (AlgebraicGeometry.ProjectiveSpectrum.Proj.degreeSection 𝒜 d f) :=
@@ -508,9 +508,9 @@ public theorem TautologicalDatum.pullbackQuotientMap_val_app (D : TautologicalDa
     (σ : X ⟶ projectiveBundle X F) (hσ : σ ≫ projectiveBundleToBase X F = 𝟙 X)
     (W : X.Opens) (hW : W ≤ σ ⁻¹ᵁ (projectiveBundleToBase X F ⁻¹ᵁ W)) (m : Γ(F, W)) :
     (D.pullbackQuotientMap σ hσ).val.app (op W) m =
-      Scheme.Modules.pullbackSection σ D.twist (projectiveBundleToBase X F ⁻¹ᵁ W) W hW
+      AlgebraicGeometry.Scheme.Modules.pullbackSection σ D.twist (projectiveBundleToBase X F ⁻¹ᵁ W) W hW
         (D.univ.val.app (op (projectiveBundleToBase X F ⁻¹ᵁ W))
-          (Scheme.Modules.pullbackSection (projectiveBundleToBase X F) F W
+          (AlgebraicGeometry.Scheme.Modules.pullbackSection (projectiveBundleToBase X F) F W
             (projectiveBundleToBase X F ⁻¹ᵁ W) le_rfl m)) :=
   pullbackSection_sectionComparisons_map (projectiveBundleToBase X F) σ hσ D.univ W hW m
 
@@ -535,16 +535,16 @@ public theorem tautologicalDatumUniv_val_app (W : X.Opens)
     (hb : projectiveBundleToBase X F ⁻¹ᵁ W ≤
       (bundlePresentationIso F).inv ⁻¹ᵁ ((symGradedBundle F).toBase ⁻¹ᵁ W)) (m : Γ(F, W)) :
     (tautologicalDatumUniv F).val.app (op (projectiveBundleToBase X F ⁻¹ᵁ W))
-        (Scheme.Modules.pullbackSection (projectiveBundleToBase X F) F W
+        (AlgebraicGeometry.Scheme.Modules.pullbackSection (projectiveBundleToBase X F) F W
           (projectiveBundleToBase X F ⁻¹ᵁ W) le_rfl m)
-      = Scheme.Modules.pullbackSection (bundlePresentationIso F).inv
+      = AlgebraicGeometry.Scheme.Modules.pullbackSection (bundlePresentationIso F).inv
           (Stacks.ProjectiveBundleSplitting.tautologicalTwist F
             (isQuasicoherentPieces_of_isQuasicoherent F))
           ((symGradedBundle F).toBase ⁻¹ᵁ W) (projectiveBundleToBase X F ⁻¹ᵁ W) hb
           ((Stacks.ProjectiveBundleSplitting.tautologicalMap F
               (isQuasicoherentPieces_of_isQuasicoherent F)).val.app
             (op ((symGradedBundle F).toBase ⁻¹ᵁ W))
-            (Scheme.Modules.pullbackSection (symGradedBundle F).toBase F W
+            (AlgebraicGeometry.Scheme.Modules.pullbackSection (symGradedBundle F).toBase F W
               ((symGradedBundle F).toBase ⁻¹ᵁ W) le_rfl m)) :=
   pullbackSection_pullbackCongrComp_inv_map (bundlePresentationIso F).inv
     (symGradedBundle F).toBase (projectiveBundleToBase X F)
@@ -570,19 +570,19 @@ public theorem pullbackQuotientMap_tautologicalDatum_val_app
     (hb : projectiveBundleToBase X F ⁻¹ᵁ W ≤
       (bundlePresentationIso F).inv ⁻¹ᵁ ((symGradedBundle F).toBase ⁻¹ᵁ W)) (m : Γ(F, W)) :
     ((tautologicalDatum F).pullbackQuotientMap σ hσ).val.app (op W) m =
-      Scheme.Modules.pullbackSection σ (tautologicalDatumTwist F)
+      AlgebraicGeometry.Scheme.Modules.pullbackSection σ (tautologicalDatumTwist F)
         (projectiveBundleToBase X F ⁻¹ᵁ W) W hW
-        (Scheme.Modules.pullbackSection (bundlePresentationIso F).inv
+        (AlgebraicGeometry.Scheme.Modules.pullbackSection (bundlePresentationIso F).inv
           (Stacks.ProjectiveBundleSplitting.tautologicalTwist F
             (isQuasicoherentPieces_of_isQuasicoherent F))
           ((symGradedBundle F).toBase ⁻¹ᵁ W) (projectiveBundleToBase X F ⁻¹ᵁ W) hb
           ((Stacks.ProjectiveBundleSplitting.tautologicalMap F
               (isQuasicoherentPieces_of_isQuasicoherent F)).val.app
             (op ((symGradedBundle F).toBase ⁻¹ᵁ W))
-            (Scheme.Modules.pullbackSection (symGradedBundle F).toBase F W
+            (AlgebraicGeometry.Scheme.Modules.pullbackSection (symGradedBundle F).toBase F W
               ((symGradedBundle F).toBase ⁻¹ᵁ W) le_rfl m))) :=
   ((tautologicalDatum F).pullbackQuotientMap_val_app σ hσ W hW m).trans
-    (congrArg (fun z => Scheme.Modules.pullbackSection σ (tautologicalDatumTwist F)
+    (congrArg (fun z => AlgebraicGeometry.Scheme.Modules.pullbackSection σ (tautologicalDatumTwist F)
         (projectiveBundleToBase X F ⁻¹ᵁ W) W hW z)
       (tautologicalDatumUniv_val_app W hb m))
 
@@ -626,7 +626,7 @@ public theorem pullbackIsoUnitOfOverIsoUnit_hom_pullback_map_unitSection (V : X.
       = ofPushforwardUnit V.ι ((trivializedQuotientHom V q e).val.app (op V) x) := by
   refine Eq.trans (congrArg
     (fun z => (pullbackIsoUnitOfOverIsoUnit V L e).hom.val.app (op (V.ι ⁻¹ᵁ V)) z)
-    (Scheme.Modules.unit_app_val_app_naturality V.ι q V x)) ?_
+    (AlgebraicGeometry.Scheme.Modules.unit_app_val_app_naturality V.ι q V x)) ?_
   refine Eq.trans (SheafOfModules.comp_val_app_apply _ _ (op (V.ι ⁻¹ᵁ V)) _) ?_
   refine Eq.trans (congrArg
     (fun z => (restrictIsoUnitOfOverIsoUnit V L e).hom.val.app (op (V.ι ⁻¹ᵁ V)) z)

@@ -39,13 +39,15 @@ over that basis, `AlgebraicGeometry.Scheme.BasisGluingData`.
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits TopologicalSpace
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.TopologicalSpace
 
 universe u
 
 namespace AlgebraicGeometry.FiniteEtaleGluing
+open scoped _root_.AlgebraicGeometry
 
-variable {X : Scheme.{u}} (U : X.Opens) (E : FiniteEtaleOver U.toScheme)
+variable {X : AlgebraicGeometry.Scheme.{u}} (U : X.Opens) (E : FiniteEtaleOver U.toScheme)
 
 /-- The part of an open `W` lying over `U`, as an open of `W`. -/
 abbrev part (W : X.Opens) : W.toScheme.Opens := W.ι ⁻¹ᵁ U
@@ -64,11 +66,11 @@ variable {U}
 
 /-- The inclusion of the part over `U` of a smaller open into that of a larger one. -/
 def partMap {V W : X.Opens} (h : V ≤ W) : (part U V).toScheme ⟶ (part U W).toScheme :=
-  IsOpenImmersion.lift (part U W).ι ((part U V).ι ≫ X.homOfLE h) (by
+  AlgebraicGeometry.IsOpenImmersion.lift (part U W).ι ((part U V).ι ≫ X.homOfLE h) (by
     rintro _ ⟨p, rfl⟩
-    rw [Scheme.Opens.range_ι]
+    rw [AlgebraicGeometry.Scheme.Opens.range_ι]
     change W.ι ((X.homOfLE h) ((part U V).ι p)) ∈ U
-    rw [← Scheme.Hom.comp_apply, Scheme.homOfLE_ι]
+    rw [← AlgebraicGeometry.Scheme.Hom.comp_apply, AlgebraicGeometry.Scheme.homOfLE_ι]
     exact p.property)
 
 /-- `partMap h` followed by the inclusion of the part of `W` over `U` is the inclusion of the part
@@ -76,21 +78,21 @@ of `V` over `U` followed by the inclusion `V ⟶ W`. -/
 @[reassoc (attr := simp)]
 lemma partMap_ι {V W : X.Opens} (h : V ≤ W) :
     partMap h ≫ (part U W).ι = (part U V).ι ≫ X.homOfLE h :=
-  IsOpenImmersion.lift_fac _ _ _
+  AlgebraicGeometry.IsOpenImmersion.lift_fac _ _ _
 
 /-- `partMap h` is compatible with the restrictions of the inclusions `V ⟶ X` and `W ⟶ X` over
 `U`. -/
 @[reassoc (attr := simp)]
 lemma partMap_restrict {V W : X.Opens} (h : V ≤ W) :
     partMap (U := U) h ≫ (W.ι ∣_ U) = V.ι ∣_ U := by
-  rw [← cancel_mono U.ι, Category.assoc, morphismRestrict_ι, morphismRestrict_ι,
-    partMap_ι_assoc, Scheme.homOfLE_ι]
+  rw [← cancel_mono U.ι, Category.assoc, AlgebraicGeometry.morphismRestrict_ι, AlgebraicGeometry.morphismRestrict_ι,
+    partMap_ι_assoc, AlgebraicGeometry.Scheme.homOfLE_ι]
 
 /-- The maps `partMap` compose along a chain of inclusions `V ≤ W ≤ Z`. -/
 lemma partMap_trans {V W Z : X.Opens} (h : V ≤ W) (h' : W ≤ Z) :
     partMap (U := U) h ≫ partMap h' = partMap (h.trans h') := by
   rw [← cancel_mono (part U Z).ι, Category.assoc, partMap_ι, partMap_ι_assoc, partMap_ι,
-    Scheme.homOfLE_homOfLE]
+    AlgebraicGeometry.Scheme.homOfLE_homOfLE]
 
 variable {E}
 
@@ -140,7 +142,7 @@ lemma partHom_comp {V W Z : X.Opens} (h : V ≤ W) (h' : W ≤ Z) (DV : Ext U E 
     (DZ : Ext U E Z) (m : DV.F.left ⟶ DW.F.left) (hm : m ≫ DW.F.hom = DV.F.hom ≫ X.homOfLE h)
     (m' : DW.F.left ⟶ DZ.F.left) (hm' : m' ≫ DZ.F.hom = DW.F.hom ≫ X.homOfLE h') :
     partHom (h.trans h') DV DZ (m ≫ m') (by
-      rw [Category.assoc, hm', reassoc_of% hm, Scheme.homOfLE_homOfLE]) =
+      rw [Category.assoc, hm', reassoc_of% hm, AlgebraicGeometry.Scheme.homOfLE_homOfLE]) =
       partHom h DV DW m hm ≫ partHom h' DW DZ m' hm' := by
   apply pullback.hom_ext
   · simp only [partHom, pullback.map, Category.assoc, pullback.lift_fst, pullback.lift_fst_assoc]
@@ -154,7 +156,7 @@ lemma Compat.comp {V W Z : X.Opens} {h : V ≤ W} {h' : W ≤ Z} {DV : Ext U E V
     {hm' : m' ≫ DZ.F.hom = DW.F.hom ≫ X.homOfLE h'}
     (c : Compat h DV DW m hm) (c' : Compat h' DW DZ m' hm') :
     Compat (h.trans h') DV DZ (m ≫ m') (by
-      rw [Category.assoc, hm', reassoc_of% hm, Scheme.homOfLE_homOfLE]) := by
+      rw [Category.assoc, hm', reassoc_of% hm, AlgebraicGeometry.Scheme.homOfLE_homOfLE]) := by
   unfold Compat at c c' ⊢
   rw [partHom_comp h h' DV DW DZ m hm m' hm', Category.assoc, c', c]
 
@@ -246,13 +248,13 @@ lemma exists_compat {V W : X.Opens} (h : V ≤ W) (DV : Ext U E V) (DW : Ext U E
 
 /-- The inclusion of the part of `U` over `U` is the restriction of `U.ι` over `U`. -/
 lemma part_self_ι : (part U U).ι = U.ι ∣_ U := by
-  rw [← cancel_mono U.ι, morphismRestrict_ι]
+  rw [← cancel_mono U.ι, AlgebraicGeometry.morphismRestrict_ι]
 
 /-- The inclusion of the part of `U` over `U` into `U` is an isomorphism. -/
 instance : IsIso (part U U).ι :=
-  isIso_of_isOpenImmersion_of_opensRange_eq_top _ (by
-    rw [Scheme.Opens.opensRange_ι]
-    exact Scheme.Opens.ι_preimage_self U)
+  AlgebraicGeometry.isIso_of_isOpenImmersion_of_opensRange_eq_top _ (by
+    rw [AlgebraicGeometry.Scheme.Opens.opensRange_ι]
+    exact AlgebraicGeometry.Scheme.Opens.ι_preimage_self U)
 
 variable (E) in
 /-- `E` is an extension of itself over `U`. -/
@@ -323,15 +325,15 @@ theorem exists_extension (hloc : ∀ x : X, ∃ W : X.Opens, x ∈ W ∧ Nonempt
     obtain ⟨W, hxW, hW⟩ := hloc x
     exact Opens.mem_iSup.mpr ⟨⟨W, hW⟩, hxW⟩
   let e (W : basis U E) : Arrow.mk (D.proj W) ≅ Arrow.mk (f ∣_ W.val) :=
-    Arrow.isoMk ((hpb W).flip.isoIsPullback _ _ (isPullback_morphismRestrict f W.val).flip)
+    Arrow.isoMk ((hpb W).flip.isoIsPullback _ _ (AlgebraicGeometry.isPullback_morphismRestrict f W.val).flip)
       (Iso.refl _) (by simp)
-  have glue (P : MorphismProperty Scheme.{u}) (hP : IsZariskiLocalAtTarget P)
+  have glue (P : MorphismProperty AlgebraicGeometry.Scheme.{u}) (hP : AlgebraicGeometry.IsZariskiLocalAtTarget P)
       (h : ∀ W : basis U E, P (chosen W).F.hom) : P f :=
-    IsZariskiLocalAtTarget.of_iSup_eq_top (P := P) (fun W : basis U E ↦ W.val) hcov fun W ↦
+    AlgebraicGeometry.IsZariskiLocalAtTarget.of_iSup_eq_top (P := P) (fun W : basis U E ↦ W.val) hcov fun W ↦
       (@MorphismProperty.arrow_mk_iso_iff _ _ P hP.toRespects _ _ _ _ _ _ (e W)).mp (h W)
-  have hfin : IsFinite f := glue @IsFinite Stacks.Morphisms.isFinite_isZariskiLocalAtTarget
+  have hfin : AlgebraicGeometry.IsFinite f := glue @AlgebraicGeometry.IsFinite Stacks.Morphisms.isFinite_isZariskiLocalAtTarget
     fun W ↦ (chosen W).F.prop.1
-  have het : Etale f := glue @Etale (HasRingHomProperty.instIsZariskiLocalAtTarget _
+  have het : AlgebraicGeometry.Etale f := glue @AlgebraicGeometry.Etale (AlgebraicGeometry.HasRingHomProperty.instIsZariskiLocalAtTarget _
     (Q := RingHom.Etale)) fun W ↦ (chosen W).F.prop.2
   let Fg : FiniteEtaleOver X := MorphismProperty.Over.mk (P := finiteEtale) (Q := ⊤) f ⟨hfin, het⟩
   let W₀ : basis U E := ⟨U, ⟨Ext.self E⟩⟩
@@ -354,3 +356,4 @@ theorem exists_extension (hloc : ∀ x : X, ∃ W : X.Opens, x ∈ W ∧ Nonempt
   rw [Category.assoc, hi₂, hi₁]
 
 end AlgebraicGeometry.FiniteEtaleGluing
+end Stacks

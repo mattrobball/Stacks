@@ -82,7 +82,7 @@ public theorem exists_algHom_apply_germ_eq_zero_iff_notMem_basicOpen
         ε ((ν.base _* Y.presheaf).germ U x hxU s) = 0 ↔ y ∉ Y.basicOpen s := by
   subst hxy
   let := directImageStalkFieldAlgebra ν hX (ν.base y)
-  let : Algebra k (Y.presheaf.stalk y) := (fieldToStalk (Y ↘ Spec (.of k)) y).hom.toAlgebra
+  let : Algebra k (Y.presheaf.stalk y) := (AlgebraicGeometry.fieldToStalk (Y ↘ Spec (.of k)) y).hom.toAlgebra
   obtain ⟨eκ⟩ := nonempty_residueField_stalk_algEquiv_of_isClosed k Y y hy
   have hφ : ∀ (U : X.Opens) (hxU : ν.base y ∈ U) (s : Γ(Y, ν ⁻¹ᵁ U)),
       (TopCat.Presheaf.stalkPushforward CommRingCat.{u} ν.base Y.presheaf y).hom

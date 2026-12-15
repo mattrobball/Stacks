@@ -37,13 +37,15 @@ conditions hold for the composite of the inclusion with
 * [Stacks Project, Tag 01MY](https://stacks.math.columbia.edu/tag/01MY)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory HomogeneousLocalization TopologicalSpace
+open _root_.CategoryTheory _root_.HomogeneousLocalization TopologicalSpace
 open Stacks.AlgebraicGeometry.ProjShared Stacks.AlgebraicGeometry.ProjTwistChain
 open Stacks.AlgebraicGeometry.ProjTwistCompare
 
 namespace AlgebraicGeometry.ProjectiveSpaceOfModule
+open scoped _root_.AlgebraicGeometry
 
 universe u v
 
@@ -70,20 +72,21 @@ public theorem mapDomain_ι_comp_map (g : LinearMap.GeneralLinearGroup k V) :
   set ψ := SymPow.gradedSymAlgMap (g : V →ₗ[k] V) with hψ
   set D := mapDomain A A ψ with hD
   have hopen : ∀ (f : SymmetricAlgebra k V) (d : ℕ), f ∈ A d → 0 < d →
-      (D.ι ≫ map k V g) ⁻¹ᵁ Proj.basicOpen A f = D.ι ⁻¹ᵁ Proj.basicOpen A (ψ f) := by
+      (D.ι ≫ map k V g) ⁻¹ᵁ AlgebraicGeometry.Proj.basicOpen A f = D.ι ⁻¹ᵁ AlgebraicGeometry.Proj.basicOpen A (ψ f) := by
     intro f d hf hd
-    rw [Scheme.Hom.comp_preimage, map, Proj.map_preimage_basicOpen]
+    rw [AlgebraicGeometry.Scheme.Hom.comp_preimage, map, AlgebraicGeometry.Proj.map_preimage_basicOpen]
   refine eq_mapHom A A ψ (D.ι ≫ map k V g) hopen ?_
   intro f d hf hd
-  rw [← Scheme.Hom.appLE_comp_appLE D.ι (map k V g)
-    (Proj.basicOpen A f) (Proj.basicOpen A (ψ f)) (D.ι ⁻¹ᵁ Proj.basicOpen A (ψ f))
-    (by rw [map, Proj.map_preimage_basicOpen]) le_rfl]
+  rw [← AlgebraicGeometry.Scheme.Hom.appLE_comp_appLE D.ι (map k V g)
+    (AlgebraicGeometry.Proj.basicOpen A f) (AlgebraicGeometry.Proj.basicOpen A (ψ f)) (D.ι ⁻¹ᵁ AlgebraicGeometry.Proj.basicOpen A (ψ f))
+    (by rw [map, AlgebraicGeometry.Proj.map_preimage_basicOpen]) le_rfl]
   simpa [map, ψ] using
-    Proj.awayToSection_comp_appLE_assoc (SymPow.gradedSymAlgMap (g : V →ₗ[k] V))
+    AlgebraicGeometry.Proj.awayToSection_comp_appLE_assoc (SymPow.gradedSymAlgMap (g : V →ₗ[k] V))
       (irrelevant_le_map_gradedSymAlgMap k V g) hf
-      (Scheme.Hom.appLE D.ι (Proj.basicOpen A (ψ f))
-        (D.ι ⁻¹ᵁ Proj.basicOpen A (ψ f)) le_rfl)
+      (AlgebraicGeometry.Scheme.Hom.appLE D.ι (AlgebraicGeometry.Proj.basicOpen A (ψ f))
+        (D.ι ⁻¹ᵁ AlgebraicGeometry.Proj.basicOpen A (ψ f)) le_rfl)
 
 end AlgebraicGeometry.ProjectiveSpaceOfModule
 
 end
+end Stacks

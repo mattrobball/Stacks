@@ -34,7 +34,7 @@ the module structure, which holds for every finite `Λ`.
 
 open CategoryTheory CategoryTheory.Limits
 open AlgebraicGeometry AlgebraicGeometry.Scheme
-open CategoryTheory.FilteredDerived Stacks.Frobenius
+open _root_.Stacks.CategoryTheory.FilteredDerived Stacks.Frobenius
 
 attribute [local instance] HasDerivedCategory.standard
 
@@ -54,7 +54,7 @@ include hT in
 /-- **Proper base change along `Y_k̄ ⟶ Y`, at a bounded below complex of injectives.** -/
 theorem baseChangeQuasiIsoAt_fieldBaseChange_of_isProper
     (J : CochainComplex.Plus (EtaleModules.{u, 0} Λ Z.left)) (hJ : ∀ n, Injective (J.obj.X n)) :
-    Functor.BaseChangeQuasiIsoAt
+    CategoryTheory.Functor.BaseChangeQuasiIsoAt
       (etaleModuleDirectImage.{u, 0} Λ (fieldBaseChangeMap i kbar))
       (etaleModuleDirectImage.{u, 0} Λ i.left)
       (etaleModuleInverseImage.{u, 0} Λ (fieldBaseChangeProj Y kbar))
@@ -100,7 +100,7 @@ theorem perfectDerivedTrace_frobeniusRestrictionCohomologyEndo_directImage_of_is
 
 section Compactification
 
-variable [Finite Λ] {X : Scheme.{u}} (f : X ⟶ Spec (.of k)) (j : CompactificationOf (Over.mk f))
+variable [Finite Λ] {X : Scheme.{u}} (f : X ⟶ Spec (.of k)) (j : AlgebraicGeometry.CompactificationOf (Over.mk f))
 
 /-- The structure morphism of a compactification, as a morphism of schemes over `k` to `Spec k`. -/
 abbrev compactificationToPoint : Over.mk j.toBase ⟶ Over.mk (𝟙 (Spec (.of k))) :=
@@ -152,7 +152,7 @@ theorem nonempty_derivedLowerShriekUnboundedIsoDirectImage
   have : I.obj.IsKInjective := CochainComplex.isKInjective_of_injective I.obj b
   -- `Rj_!(Q K) ≅ Q(j_! K)`, through an injective resolution of `K`
   have : EnoughInjectives (EtaleModules.{u, 0} Λ X) := etaleModules_enoughInjectives.{u, 0} Λ X
-  obtain ⟨R, ρ, hρ, hR, -, -⟩ := Functor.exists_twist_lift_of_injectiveResolution
+  obtain ⟨R, ρ, hρ, hR, -, -⟩ := CategoryTheory.Functor.exists_twist_lift_of_injectiveResolution
     (𝟭 (EtaleModules.{u, 0} Λ X)) K (𝟙 _)
   obtain ⟨c, _⟩ := R.property
   have := hR
@@ -194,7 +194,7 @@ variable [Finite Λ] [IsAlgClosed kbar] [CharP kbar p] {X : Scheme.{u}} (f : X �
 
 include hT in
 /-- **Independence of the compactification, one direction.** -/
-theorem canonicalTraceFormula_of_compactification (j₁ j₂ : CompactificationOf (Over.mk f))
+theorem canonicalTraceFormula_of_compactification (j₁ j₂ : AlgebraicGeometry.CompactificationOf (Over.mk f))
     (K : CochainComplex.Plus (EtaleModules.{u, 0} Λ X))
     (h : CanonicalTraceFormula Λ kbar p q hcard f j₁ K) :
     CanonicalTraceFormula Λ kbar p q hcard f j₂ K := by
@@ -203,10 +203,10 @@ theorem canonicalTraceFormula_of_compactification (j₁ j₂ : CompactificationO
     etaleModules_enoughInjectives.{u, 0} Λ j₁.space
   have : EnoughInjectives (EtaleModules.{u, 0} Λ j₂.space) :=
     etaleModules_enoughInjectives.{u, 0} Λ j₂.space
-  obtain ⟨I₁, ψ₁, hψ₁, hI₁, -, -⟩ := Functor.exists_twist_lift_of_injectiveResolution
+  obtain ⟨I₁, ψ₁, hψ₁, hI₁, -, -⟩ := CategoryTheory.Functor.exists_twist_lift_of_injectiveResolution
     (𝟭 (EtaleModules.{u, 0} Λ j₁.space))
     ((etaleModuleExtensionByZero.{u, 0} Λ j₁.immersion).mapCochainComplexPlus.obj K) (𝟙 _)
-  obtain ⟨I₂, ψ₂, hψ₂, hI₂, -, -⟩ := Functor.exists_twist_lift_of_injectiveResolution
+  obtain ⟨I₂, ψ₂, hψ₂, hI₂, -, -⟩ := CategoryTheory.Functor.exists_twist_lift_of_injectiveResolution
     (𝟭 (EtaleModules.{u, 0} Λ j₂.space))
     ((etaleModuleExtensionByZero.{u, 0} Λ j₂.immersion).mapCochainComplexPlus.obj K) (𝟙 _)
   obtain ⟨hiff₁, htr₁⟩ := canonicalCompactSupportLefschetzNumber_eq_directImage Λ hT kbar p q hcard
@@ -244,7 +244,7 @@ theorem canonicalTraceFormula_of_compactification (j₁ j₂ : CompactificationO
 include hT in
 /-- **The trace formula does not depend on the compactification**, in any dimension: it holds
 for `K` through one compactification of `X` over `k` exactly when it holds through any other. -/
-theorem canonicalTraceFormula_iff_of_compactifications (j₁ j₂ : CompactificationOf (Over.mk f))
+theorem canonicalTraceFormula_iff_of_compactifications (j₁ j₂ : AlgebraicGeometry.CompactificationOf (Over.mk f))
     (K : CochainComplex.Plus (EtaleModules.{u, 0} Λ X)) :
     CanonicalTraceFormula Λ kbar p q hcard f j₁ K ↔ CanonicalTraceFormula Λ kbar p q hcard f j₂ K :=
   ⟨canonicalTraceFormula_of_compactification Λ hT kbar p q hcard f j₁ j₂ K,

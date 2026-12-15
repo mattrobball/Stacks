@@ -20,6 +20,7 @@ public import StacksFrontier.Algebra.Homology.KFlat
 
 @[expose] public section
 
+namespace Stacks
 set_option backward.isDefEq.respectTransparency false
 /-!
 # Tor-amplitude under faithfully flat base change
@@ -1157,3 +1158,4 @@ public noncomputable def homotopyEquivExtendDownNat
     exact h.homotopyInvHomId.extend ComplexShape.embeddingDownNat
 
 end StacksDraft.TorAmplitude.FaithfullyFlat
+end Stacks

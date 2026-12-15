@@ -139,155 +139,155 @@ end Stacks
 
 namespace AlgebraicGeometry.Space
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
-  {X Y : AlgebraicSpaces B S hS} (p : X ⟶ Y)
+variable (B : Stacks.AlgebraicGeometry.BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+  {X Y : Stacks.AlgebraicGeometry.AlgebraicSpaces B S hS} (p : X ⟶ Y)
 
 /-- Flatness of an `𝒪_X`-module over `p⁻¹𝒪_Y`, the module read over the inverse image of the
 structure sheaf of `Y` through the structure map of the small étale ringed topos morphism of `p`,
 is flatness of its stalks at the geometric points (Stacks 05VC). -/
-theorem isFlat_restrictScalars_iff_forall_isFlatModuleStalk (G : Modules.{u, u} B S hS X.obj
+theorem _root_.Stacks.AlgebraicGeometry.Space.isFlat_restrictScalars_iff_forall_isFlatModuleStalk (G : Stacks.AlgebraicGeometry.Space.Modules.{u, u} B S hS X.obj
     X.property) :
-    AlgebraicGeometry.SheafOfModules.IsFlat
+    Stacks.AlgebraicGeometry.SheafOfModules.IsFlat
         ((SheafOfModules.restrictScalars
-          ((sheafCompose (smallEtaleRingedTopos B S hS X).J
+          ((sheafCompose (Stacks.AlgebraicGeometry.Space.smallEtaleRingedTopos B S hS X).J
             (forget₂ CommRingCat.{u} RingCat.{u})).map
-            (smallEtaleRingedToposHom B S hS p).fSharpInverseImage)).obj G) ↔
-      ∀ x : GeometricPoint B S hS X.obj,
-        Stacks.IsFlatModuleStalk (etaleSitePoint B S hS X.obj x X.property) _
+            (Stacks.AlgebraicGeometry.Space.smallEtaleRingedToposHom B S hS p).fSharpInverseImage)).obj G) ↔
+      ∀ x : Stacks.AlgebraicGeometry.Space.GeometricPoint B S hS X.obj,
+        Stacks.IsFlatModuleStalk (Stacks.AlgebraicGeometry.Space.etaleSitePoint B S hS X.obj x X.property) _
           ((SheafOfModules.restrictScalars
-            ((sheafCompose (smallEtaleRingedTopos B S hS X).J
+            ((sheafCompose (Stacks.AlgebraicGeometry.Space.smallEtaleRingedTopos B S hS X).J
               (forget₂ CommRingCat.{u} RingCat.{u})).map
-              (smallEtaleRingedToposHom B S hS p).fSharpInverseImage)).obj G) :=
+              (Stacks.AlgebraicGeometry.Space.smallEtaleRingedToposHom B S hS p).fSharpInverseImage)).obj G) :=
   Stacks.isFlat_iff_forall_isFlatModuleStalk_of_weakSheafify _
-    (isConservativeFamilyOfPoints_etaleSitePoint B S hS X.obj X.property) _ _
+    (Stacks.AlgebraicGeometry.Space.isConservativeFamilyOfPoints_etaleSitePoint B S hS X.obj X.property) _ _
 
 /-- The stalk at a geometric point `x̄` of `p⁻¹𝒪_Y` is the étale local ring `𝒪_{Y, ȳ}` at the image
 point: the stalk of the inverse image is the stalk at the image point (Stacks 04K0), read through
 the comparison of Stacks 05VQ. -/
-noncomputable def inverseImageStalkRingEquiv (x : GeometricPoint B S hS X.obj) :
-    ((etaleSitePoint B S hS X.obj x X.property).presheafFiber (A := CommRingCat.{u})).obj
+noncomputable def _root_.Stacks.AlgebraicGeometry.Space.inverseImageStalkRingEquiv (x : Stacks.AlgebraicGeometry.Space.GeometricPoint B S hS X.obj) :
+    ((Stacks.AlgebraicGeometry.Space.etaleSitePoint B S hS X.obj x X.property).presheafFiber (A := CommRingCat.{u})).obj
         ((Stacks.Sheaves.ToposPushforward.inverseImageCommRingFunctor
-          (smallEtaleRingedToposHom B S hS p).toToposHom).obj
-            (smallEtaleRingedTopos B S hS Y).O).obj ≃+*
-      etaleLocalRing B S hS Y.obj (geometricPointMap p.hom x) :=
-  ((smallEtaleInverseImageFiberRingIso B S hS p x).app
-      (smallEtaleRingedTopos B S hS Y).O).symm.commRingCatIsoToRingEquiv.trans
-    (pointStalkRingEquiv B S hS Y (geometricPointMap p.hom x))
+          (Stacks.AlgebraicGeometry.Space.smallEtaleRingedToposHom B S hS p).toToposHom).obj
+            (Stacks.AlgebraicGeometry.Space.smallEtaleRingedTopos B S hS Y).O).obj ≃+*
+      Stacks.AlgebraicGeometry.Space.etaleLocalRing B S hS Y.obj (Stacks.AlgebraicGeometry.Space.geometricPointMap p.hom x) :=
+  ((Stacks.AlgebraicGeometry.Space.smallEtaleInverseImageFiberRingIso B S hS p x).app
+      (Stacks.AlgebraicGeometry.Space.smallEtaleRingedTopos B S hS Y).O).symm.commRingCatIsoToRingEquiv.trans
+    (Stacks.AlgebraicGeometry.Space.pointStalkRingEquiv B S hS Y (Stacks.AlgebraicGeometry.Space.geometricPointMap p.hom x))
 
 /-- The stalk of the structure map `p⁻¹𝒪_Y ⟶ 𝒪_X` at `x̄` is the canonical map
 `𝒪_{Y, ȳ} ⟶ 𝒪_{X, x̄}` of Stacks 04NG, through the comparisons of Stacks 05VQ. -/
-theorem pointStalkRingEquiv_presheafFiber_map_fSharpInverseImage
-    (x : GeometricPoint B S hS X.obj)
-    (a : ((etaleSitePoint B S hS X.obj x X.property).presheafFiber (A := CommRingCat.{u})).obj
+theorem _root_.Stacks.AlgebraicGeometry.Space.pointStalkRingEquiv_presheafFiber_map_fSharpInverseImage
+    (x : Stacks.AlgebraicGeometry.Space.GeometricPoint B S hS X.obj)
+    (a : ((Stacks.AlgebraicGeometry.Space.etaleSitePoint B S hS X.obj x X.property).presheafFiber (A := CommRingCat.{u})).obj
         ((Stacks.Sheaves.ToposPushforward.inverseImageCommRingFunctor
-          (smallEtaleRingedToposHom B S hS p).toToposHom).obj
-            (smallEtaleRingedTopos B S hS Y).O).obj) :
-    pointStalkRingEquiv B S hS X x
-        ((((etaleSitePoint B S hS X.obj x X.property).presheafFiber (A := CommRingCat.{u})).map
-          (smallEtaleRingedToposHom B S hS p).fSharpInverseImage.hom).hom a) =
-      etaleLocalRingMap X.property p.hom x (inverseImageStalkRingEquiv B S hS p x a) := by
-  have hsplit : ((etaleSitePoint B S hS X.obj x X.property).presheafFiber
-      (A := CommRingCat.{u})).map (smallEtaleRingedToposHom B S hS p).fSharpInverseImage.hom =
-      ((smallEtaleInverseImageFiberRingIso B S hS p x).app
-        (smallEtaleRingedTopos B S hS Y).O).inv ≫ etaleLocalRingMapAsStalkMap B S hS p x := by
-    rw [etaleLocalRingMapAsStalkMap_eq]
-    exact (((smallEtaleInverseImageFiberRingIso B S hS p x).app
-      (smallEtaleRingedTopos B S hS Y).O).inv_hom_id_assoc _).symm
+          (Stacks.AlgebraicGeometry.Space.smallEtaleRingedToposHom B S hS p).toToposHom).obj
+            (Stacks.AlgebraicGeometry.Space.smallEtaleRingedTopos B S hS Y).O).obj) :
+    Stacks.AlgebraicGeometry.Space.pointStalkRingEquiv B S hS X x
+        ((((Stacks.AlgebraicGeometry.Space.etaleSitePoint B S hS X.obj x X.property).presheafFiber (A := CommRingCat.{u})).map
+          (Stacks.AlgebraicGeometry.Space.smallEtaleRingedToposHom B S hS p).fSharpInverseImage.hom).hom a) =
+      Stacks.AlgebraicGeometry.Space.etaleLocalRingMap X.property p.hom x (Stacks.AlgebraicGeometry.Space.inverseImageStalkRingEquiv B S hS p x a) := by
+  have hsplit : ((Stacks.AlgebraicGeometry.Space.etaleSitePoint B S hS X.obj x X.property).presheafFiber
+      (A := CommRingCat.{u})).map (Stacks.AlgebraicGeometry.Space.smallEtaleRingedToposHom B S hS p).fSharpInverseImage.hom =
+      ((Stacks.AlgebraicGeometry.Space.smallEtaleInverseImageFiberRingIso B S hS p x).app
+        (Stacks.AlgebraicGeometry.Space.smallEtaleRingedTopos B S hS Y).O).inv ≫ Stacks.AlgebraicGeometry.Space.etaleLocalRingMapAsStalkMap B S hS p x := by
+    rw [Stacks.AlgebraicGeometry.Space.etaleLocalRingMapAsStalkMap_eq]
+    exact (((Stacks.AlgebraicGeometry.Space.smallEtaleInverseImageFiberRingIso B S hS p x).app
+      (Stacks.AlgebraicGeometry.Space.smallEtaleRingedTopos B S hS Y).O).inv_hom_id_assoc _).symm
   rw [hsplit]
-  change pointStalkRingEquiv B S hS X x ((pointStalkRingEquiv B S hS X x).symm
-    (etaleLocalRingMap X.property p.hom x (inverseImageStalkRingEquiv B S hS p x a))) = _
+  change Stacks.AlgebraicGeometry.Space.pointStalkRingEquiv B S hS X x ((Stacks.AlgebraicGeometry.Space.pointStalkRingEquiv B S hS X x).symm
+    (Stacks.AlgebraicGeometry.Space.etaleLocalRingMap X.property p.hom x (Stacks.AlgebraicGeometry.Space.inverseImageStalkRingEquiv B S hS p x a))) = _
   exact RingEquiv.apply_symm_apply _ _
 
 /-- The identification of the stalk with the geometric stalk is semilinear along the comparison of
 Stacks 05VQ. -/
-theorem fiberStalkAddEquiv_smul (G : Modules.{u, u} B S hS X.obj X.property)
-    (x : GeometricPoint B S hS X.obj)
-    (b : ((etaleSitePoint B S hS X.obj x X.property).presheafFiber (A := CommRingCat.{u})).obj
-      (smallEtaleRingedTopos B S hS X).O.obj)
-    (m : Stacks.moduleStalk (etaleSitePoint B S hS X.obj x X.property)
-      (smallEtaleRingedTopos B S hS X).O G) :
-    fiberStalkAddEquiv B S hS X x G (b • m) =
-      pointStalkRingEquiv B S hS X x b • fiberStalkAddEquiv B S hS X x G m := by
-  change geometricModuleStalkAddEquiv B S hS X x G
-      ((Stacks.moduleStalkLargeLinearEquiv (etaleSitePoint B S hS X.obj x X.property)
-        (smallEtaleRingedTopos B S hS X).O G).symm (b • m)) = _
-  rw [LinearEquiv.map_smul, geometricModuleStalkAddEquiv_smul]
+theorem _root_.Stacks.AlgebraicGeometry.Space.fiberStalkAddEquiv_smul (G : Stacks.AlgebraicGeometry.Space.Modules.{u, u} B S hS X.obj X.property)
+    (x : Stacks.AlgebraicGeometry.Space.GeometricPoint B S hS X.obj)
+    (b : ((Stacks.AlgebraicGeometry.Space.etaleSitePoint B S hS X.obj x X.property).presheafFiber (A := CommRingCat.{u})).obj
+      (Stacks.AlgebraicGeometry.Space.smallEtaleRingedTopos B S hS X).O.obj)
+    (m : Stacks.moduleStalk (Stacks.AlgebraicGeometry.Space.etaleSitePoint B S hS X.obj x X.property)
+      (Stacks.AlgebraicGeometry.Space.smallEtaleRingedTopos B S hS X).O G) :
+    Stacks.AlgebraicGeometry.Space.fiberStalkAddEquiv B S hS X x G (b • m) =
+      Stacks.AlgebraicGeometry.Space.pointStalkRingEquiv B S hS X x b • Stacks.AlgebraicGeometry.Space.fiberStalkAddEquiv B S hS X x G m := by
+  change Stacks.AlgebraicGeometry.Space.geometricModuleStalkAddEquiv B S hS X x G
+      ((Stacks.moduleStalkLargeLinearEquiv (Stacks.AlgebraicGeometry.Space.etaleSitePoint B S hS X.obj x X.property)
+        (Stacks.AlgebraicGeometry.Space.smallEtaleRingedTopos B S hS X).O G).symm (b • m)) = _
+  rw [LinearEquiv.map_smul, Stacks.AlgebraicGeometry.Space.geometricModuleStalkAddEquiv_smul]
   rfl
 
 /-- The stalk at `x̄` of an `𝒪_X`-module read over `p⁻¹𝒪_Y` is its geometric stalk `G_{x̄}`. -/
-noncomputable def restrictScalarsStalkGeometricAddEquiv (G : Modules.{u, u} B S hS X.obj X.property)
-    (x : GeometricPoint B S hS X.obj) :
-    Stacks.moduleStalk (etaleSitePoint B S hS X.obj x X.property)
+noncomputable def _root_.Stacks.AlgebraicGeometry.Space.restrictScalarsStalkGeometricAddEquiv (G : Stacks.AlgebraicGeometry.Space.Modules.{u, u} B S hS X.obj X.property)
+    (x : Stacks.AlgebraicGeometry.Space.GeometricPoint B S hS X.obj) :
+    Stacks.moduleStalk (Stacks.AlgebraicGeometry.Space.etaleSitePoint B S hS X.obj x X.property)
         ((Stacks.Sheaves.ToposPushforward.inverseImageCommRingFunctor
-          (smallEtaleRingedToposHom B S hS p).toToposHom).obj (smallEtaleRingedTopos B S hS Y).O)
+          (Stacks.AlgebraicGeometry.Space.smallEtaleRingedToposHom B S hS p).toToposHom).obj (Stacks.AlgebraicGeometry.Space.smallEtaleRingedTopos B S hS Y).O)
         ((SheafOfModules.restrictScalars
-          ((sheafCompose (smallEtaleRingedTopos B S hS X).J
+          ((sheafCompose (Stacks.AlgebraicGeometry.Space.smallEtaleRingedTopos B S hS X).J
             (forget₂ CommRingCat.{u} RingCat.{u})).map
-            (smallEtaleRingedToposHom B S hS p).fSharpInverseImage)).obj G) ≃+
-      geometricModuleStalk B S hS X x G :=
-  (Stacks.moduleStalkRestrictScalarsAddEquiv (etaleSitePoint B S hS X.obj x X.property)
-    (smallEtaleRingedToposHom B S hS p).fSharpInverseImage G).trans
-    (fiberStalkAddEquiv B S hS X x G)
+            (Stacks.AlgebraicGeometry.Space.smallEtaleRingedToposHom B S hS p).fSharpInverseImage)).obj G) ≃+
+      Stacks.AlgebraicGeometry.Space.geometricModuleStalk B S hS X x G :=
+  (Stacks.moduleStalkRestrictScalarsAddEquiv (Stacks.AlgebraicGeometry.Space.etaleSitePoint B S hS X.obj x X.property)
+    (Stacks.AlgebraicGeometry.Space.smallEtaleRingedToposHom B S hS p).fSharpInverseImage G).trans
+    (Stacks.AlgebraicGeometry.Space.fiberStalkAddEquiv B S hS X x G)
 
 /-- `AlgebraicGeometry.Space.restrictScalarsStalkGeometricAddEquiv` is semilinear along
 `AlgebraicGeometry.Space.inverseImageStalkRingEquiv`, the geometric stalk being a module over
 `𝒪_{Y, ȳ}` through the map of Stacks 04NG. -/
-theorem restrictScalarsStalkGeometricAddEquiv_smul (G : Modules.{u, u} B S hS X.obj X.property)
-    (x : GeometricPoint B S hS X.obj)
-    (a : ((etaleSitePoint B S hS X.obj x X.property).presheafFiber (A := CommRingCat.{u})).obj
+theorem _root_.Stacks.AlgebraicGeometry.Space.restrictScalarsStalkGeometricAddEquiv_smul (G : Stacks.AlgebraicGeometry.Space.Modules.{u, u} B S hS X.obj X.property)
+    (x : Stacks.AlgebraicGeometry.Space.GeometricPoint B S hS X.obj)
+    (a : ((Stacks.AlgebraicGeometry.Space.etaleSitePoint B S hS X.obj x X.property).presheafFiber (A := CommRingCat.{u})).obj
       ((Stacks.Sheaves.ToposPushforward.inverseImageCommRingFunctor
-          (smallEtaleRingedToposHom B S hS p).toToposHom).obj
-        (smallEtaleRingedTopos B S hS Y).O).obj)
-    (l : Stacks.moduleStalk (etaleSitePoint B S hS X.obj x X.property)
+          (Stacks.AlgebraicGeometry.Space.smallEtaleRingedToposHom B S hS p).toToposHom).obj
+        (Stacks.AlgebraicGeometry.Space.smallEtaleRingedTopos B S hS Y).O).obj)
+    (l : Stacks.moduleStalk (Stacks.AlgebraicGeometry.Space.etaleSitePoint B S hS X.obj x X.property)
         ((Stacks.Sheaves.ToposPushforward.inverseImageCommRingFunctor
-          (smallEtaleRingedToposHom B S hS p).toToposHom).obj (smallEtaleRingedTopos B S hS Y).O)
+          (Stacks.AlgebraicGeometry.Space.smallEtaleRingedToposHom B S hS p).toToposHom).obj (Stacks.AlgebraicGeometry.Space.smallEtaleRingedTopos B S hS Y).O)
         ((SheafOfModules.restrictScalars
-          ((sheafCompose (smallEtaleRingedTopos B S hS X).J
+          ((sheafCompose (Stacks.AlgebraicGeometry.Space.smallEtaleRingedTopos B S hS X).J
             (forget₂ CommRingCat.{u} RingCat.{u})).map
-            (smallEtaleRingedToposHom B S hS p).fSharpInverseImage)).obj G)) :
-    letI : Module (etaleLocalRing B S hS Y.obj (geometricPointMap p.hom x))
-        (geometricModuleStalk B S hS X x G) :=
-      Module.compHom _ (etaleLocalRingMap X.property p.hom x)
-    restrictScalarsStalkGeometricAddEquiv B S hS p G x (a • l) =
-      inverseImageStalkRingEquiv B S hS p x a •
-        restrictScalarsStalkGeometricAddEquiv B S hS p G x l := by
-  refine (congrArg (fiberStalkAddEquiv B S hS X x G)
-    (Stacks.moduleStalkRestrictScalarsAddEquiv_smul (etaleSitePoint B S hS X.obj x X.property)
-      (smallEtaleRingedToposHom B S hS p).fSharpInverseImage G a l)).trans ?_
-  exact (fiberStalkAddEquiv_smul B S hS G x _ _).trans
-    ((congrArg (· • restrictScalarsStalkGeometricAddEquiv B S hS p G x l)
-      (pointStalkRingEquiv_presheafFiber_map_fSharpInverseImage B S hS p x a)).trans rfl)
+            (Stacks.AlgebraicGeometry.Space.smallEtaleRingedToposHom B S hS p).fSharpInverseImage)).obj G)) :
+    letI : Module (Stacks.AlgebraicGeometry.Space.etaleLocalRing B S hS Y.obj (Stacks.AlgebraicGeometry.Space.geometricPointMap p.hom x))
+        (Stacks.AlgebraicGeometry.Space.geometricModuleStalk B S hS X x G) :=
+      Module.compHom _ (Stacks.AlgebraicGeometry.Space.etaleLocalRingMap X.property p.hom x)
+    Stacks.AlgebraicGeometry.Space.restrictScalarsStalkGeometricAddEquiv B S hS p G x (a • l) =
+      Stacks.AlgebraicGeometry.Space.inverseImageStalkRingEquiv B S hS p x a •
+        Stacks.AlgebraicGeometry.Space.restrictScalarsStalkGeometricAddEquiv B S hS p G x l := by
+  refine (congrArg (Stacks.AlgebraicGeometry.Space.fiberStalkAddEquiv B S hS X x G)
+    (Stacks.moduleStalkRestrictScalarsAddEquiv_smul (Stacks.AlgebraicGeometry.Space.etaleSitePoint B S hS X.obj x X.property)
+      (Stacks.AlgebraicGeometry.Space.smallEtaleRingedToposHom B S hS p).fSharpInverseImage G a l)).trans ?_
+  exact (Stacks.AlgebraicGeometry.Space.fiberStalkAddEquiv_smul B S hS G x _ _).trans
+    ((congrArg (· • Stacks.AlgebraicGeometry.Space.restrictScalarsStalkGeometricAddEquiv B S hS p G x l)
+      (Stacks.AlgebraicGeometry.Space.pointStalkRingEquiv_presheafFiber_map_fSharpInverseImage B S hS p x a)).trans rfl)
 
 /-- **Relative flatness at a geometric point, on both sides.** The stalk at `x̄` of an
 `𝒪_X`-module read over `p⁻¹𝒪_Y` is flat over the stalk of `p⁻¹𝒪_Y` exactly when the geometric
 stalk `G_{x̄}` is flat over the étale local ring `𝒪_{Y, ȳ}` (condition (2) of Stacks 05VU). -/
-theorem isFlatModuleStalk_restrictScalars_iff (G : Modules.{u, u} B S hS X.obj X.property)
-    (x : GeometricPoint B S hS X.obj) :
-    Stacks.IsFlatModuleStalk (etaleSitePoint B S hS X.obj x X.property)
+theorem _root_.Stacks.AlgebraicGeometry.Space.isFlatModuleStalk_restrictScalars_iff (G : Stacks.AlgebraicGeometry.Space.Modules.{u, u} B S hS X.obj X.property)
+    (x : Stacks.AlgebraicGeometry.Space.GeometricPoint B S hS X.obj) :
+    Stacks.IsFlatModuleStalk (Stacks.AlgebraicGeometry.Space.etaleSitePoint B S hS X.obj x X.property)
         ((Stacks.Sheaves.ToposPushforward.inverseImageCommRingFunctor
-          (smallEtaleRingedToposHom B S hS p).toToposHom).obj (smallEtaleRingedTopos B S hS Y).O)
+          (Stacks.AlgebraicGeometry.Space.smallEtaleRingedToposHom B S hS p).toToposHom).obj (Stacks.AlgebraicGeometry.Space.smallEtaleRingedTopos B S hS Y).O)
         ((SheafOfModules.restrictScalars
-          ((sheafCompose (smallEtaleRingedTopos B S hS X).J
+          ((sheafCompose (Stacks.AlgebraicGeometry.Space.smallEtaleRingedTopos B S hS X).J
             (forget₂ CommRingCat.{u} RingCat.{u})).map
-            (smallEtaleRingedToposHom B S hS p).fSharpInverseImage)).obj G) ↔
-      IsFlatOverAtGeometricPoint B S hS p G x := by
-  let : Module (etaleLocalRing B S hS Y.obj (geometricPointMap p.hom x))
-      (geometricModuleStalk B S hS X x G) :=
-    Module.compHom _ (etaleLocalRingMap X.property p.hom x)
+            (Stacks.AlgebraicGeometry.Space.smallEtaleRingedToposHom B S hS p).fSharpInverseImage)).obj G) ↔
+      Stacks.AlgebraicGeometry.Space.IsFlatOverAtGeometricPoint B S hS p G x := by
+  let : Module (Stacks.AlgebraicGeometry.Space.etaleLocalRing B S hS Y.obj (Stacks.AlgebraicGeometry.Space.geometricPointMap p.hom x))
+      (Stacks.AlgebraicGeometry.Space.geometricModuleStalk B S hS X x G) :=
+    Module.compHom _ (Stacks.AlgebraicGeometry.Space.etaleLocalRingMap X.property p.hom x)
   constructor
   · intro h
     have := h
     exact Stacks.Flatness.EssFPLocalCriterion.flat_of_ringEquiv_of_addEquiv
-      (inverseImageStalkRingEquiv B S hS p x).symm
-      (restrictScalarsStalkGeometricAddEquiv B S hS p G x).symm
+      (Stacks.AlgebraicGeometry.Space.inverseImageStalkRingEquiv B S hS p x).symm
+      (Stacks.AlgebraicGeometry.Space.restrictScalarsStalkGeometricAddEquiv B S hS p G x).symm
       (Stacks.addEquiv_symm_smul_of_smul _ _
-        (restrictScalarsStalkGeometricAddEquiv_smul B S hS p G x))
+        (Stacks.AlgebraicGeometry.Space.restrictScalarsStalkGeometricAddEquiv_smul B S hS p G x))
   · intro h
-    have : Module.Flat (etaleLocalRing B S hS Y.obj (geometricPointMap p.hom x))
-        (geometricModuleStalk B S hS X x G) := h
+    have : Module.Flat (Stacks.AlgebraicGeometry.Space.etaleLocalRing B S hS Y.obj (Stacks.AlgebraicGeometry.Space.geometricPointMap p.hom x))
+        (Stacks.AlgebraicGeometry.Space.geometricModuleStalk B S hS X x G) := h
     exact Stacks.Flatness.EssFPLocalCriterion.flat_of_ringEquiv_of_addEquiv
-      (inverseImageStalkRingEquiv B S hS p x) (restrictScalarsStalkGeometricAddEquiv B S hS p G x)
-      (restrictScalarsStalkGeometricAddEquiv_smul B S hS p G x)
+      (Stacks.AlgebraicGeometry.Space.inverseImageStalkRingEquiv B S hS p x) (Stacks.AlgebraicGeometry.Space.restrictScalarsStalkGeometricAddEquiv B S hS p G x)
+      (Stacks.AlgebraicGeometry.Space.restrictScalarsStalkGeometricAddEquiv_smul B S hS p G x)
 
 /-- **Flatness over the target, chartwise and in the ringed topos.** For a morphism
 `p : X ⟶ Y` of algebraic spaces and a quasi-coherent `𝒪_X`-module `G`, the chartwise flatness of
@@ -295,17 +295,17 @@ theorem isFlatModuleStalk_restrictScalars_iff (G : Modules.{u, u} B S hS X.obj X
 structure map of the morphism of small étale ringed topoi of Stacks 03G8, is flat in the sense of
 ringed topoi: tensoring with it is exact. Both sides are flatness of the geometric stalks
 (Stacks 05VU and Stacks 05VC). -/
-theorem isFlatOver_iff_isFlat_restrictScalars (G : Modules.{u, u} B S hS X.obj X.property)
-    [G.IsQuasicoherentOnSite] :
-    IsFlatOver B S hS X.property p.hom G ↔
-      AlgebraicGeometry.SheafOfModules.IsFlat
+theorem _root_.Stacks.AlgebraicGeometry.Space.isFlatOver_iff_isFlat_restrictScalars (G : Stacks.AlgebraicGeometry.Space.Modules.{u, u} B S hS X.obj X.property)
+    [(Stacks.SheafOfModules.IsQuasicoherentOnSite G)] :
+    Stacks.AlgebraicGeometry.Space.IsFlatOver B S hS X.property p.hom G ↔
+      Stacks.AlgebraicGeometry.SheafOfModules.IsFlat
         ((SheafOfModules.restrictScalars
-          ((sheafCompose (smallEtaleRingedTopos B S hS X).J
+          ((sheafCompose (Stacks.AlgebraicGeometry.Space.smallEtaleRingedTopos B S hS X).J
             (forget₂ CommRingCat.{u} RingCat.{u})).map
-            (smallEtaleRingedToposHom B S hS p).fSharpInverseImage)).obj G) := by
-  rw [isFlatOver_iff_forall_isFlatOverAtGeometricPoint B S hS p G,
-    isFlat_restrictScalars_iff_forall_isFlatModuleStalk B S hS p G]
-  exact forall_congr' fun x => (isFlatModuleStalk_restrictScalars_iff B S hS p G x).symm
+            (Stacks.AlgebraicGeometry.Space.smallEtaleRingedToposHom B S hS p).fSharpInverseImage)).obj G) := by
+  rw [Stacks.AlgebraicGeometry.Space.isFlatOver_iff_forall_isFlatOverAtGeometricPoint B S hS p G,
+    Stacks.AlgebraicGeometry.Space.isFlat_restrictScalars_iff_forall_isFlatModuleStalk B S hS p G]
+  exact forall_congr' fun x => (Stacks.AlgebraicGeometry.Space.isFlatModuleStalk_restrictScalars_iff B S hS p G x).symm
 
 end AlgebraicGeometry.Space
 

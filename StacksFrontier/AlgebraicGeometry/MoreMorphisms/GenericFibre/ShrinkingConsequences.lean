@@ -45,20 +45,22 @@ Tag 0554, which Tags 055A and 055B were also stated conditionally on, is dischar
 `AlgebraicGeometry.irreducibleComponentsLowerBoundAfterShrinking`.
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory Topology TopologicalSpace
+open _root_.CategoryTheory _root_.Topology _root_.TopologicalSpace
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- **Stacks Project, Tag 055A.** The number of geometrically irreducible components of the
 fibres of a finite type morphism is constant on a nonempty open subset of the closure of any
 point of the target. -/
 @[stacks 055A]
-theorem exists_open_geometricIrreducibleComponentCount_constant {X Y : Scheme.{u}} (f : X ⟶ Y)
-    [LocallyOfFiniteType f] [QuasiCompact f] (y : Y) :
+theorem exists_open_geometricIrreducibleComponentCount_constant {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y)
+    [AlgebraicGeometry.LocallyOfFiniteType f] [AlgebraicGeometry.QuasiCompact f] (y : Y) :
     ∃ V : Opens (↑(closure ({y} : Set Y))), Nonempty V ∧
       ∃ n : ℕ∞, ∀ z : V, geometricIrreducibleComponentCount f z.val.val = n :=
   exists_open_geometricIrreducibleComponentCount_eq
@@ -67,7 +69,7 @@ theorem exists_open_geometricIrreducibleComponentCount_constant {X Y : Scheme.{u
 /-- **Stacks Project, Tag 055B.** Every level set of the number of geometrically irreducible
 components of the fibres of a morphism of finite presentation is locally constructible. -/
 @[stacks 055B, ega "IV 9.7.9" "n(s) (irreducible)", sga "4 XIV 1.11" "special case"]
-theorem isLocallyConstructible_level_geometricIrreducibleComponentCount {X Y : Scheme.{u}}
+theorem isLocallyConstructible_level_geometricIrreducibleComponentCount {X Y : AlgebraicGeometry.Scheme.{u}}
     (f : X ⟶ Y) (hf : FinitePresentation f) (n : ℕ∞) :
     IsLocallyConstructible {y : Y | geometricIrreducibleComponentCount f y = n} :=
   isLocallyConstructible_geometricIrreducibleComponentCount_fiber
@@ -101,8 +103,8 @@ whose fibre over `y` is geometrically reduced, the locus `X⁰` is a neighbourho
 connected component of that fibre meeting the section. -/
 @[stacks 055Q, ega "IV 15.6.5" "nbhd of X⁰_y", ega "IV 15.6.4" "special case"]
 theorem locus_mem_nhdsSet_fiberComponent (D : ConnectedAlongSection.{u})
-    (hfp : FinitePresentation D.f) [Flat D.f] (y : D.Y)
-    (hgr : GeometricallyReduced (D.f.fiberToSpecResidueField y)) :
+    (hfp : FinitePresentation D.f) [AlgebraicGeometry.Flat D.f] (y : D.Y)
+    (hgr : AlgebraicGeometry.GeometricallyReduced (D.f.fiberToSpecResidueField y)) :
     D.locus ∈ nhdsSet (D.f.fiberι y '' D.fiberComponent y) :=
   locus_mem_nhdsSet_fiberComponent_of_fiber geometricallyIrreducibleAfterShrinking D hfp y hgr
 
@@ -153,3 +155,4 @@ theorem exists_finite_over_smooth : Statement057K.{u} :=
 end AlgebraicGeometry
 
 end
+end Stacks

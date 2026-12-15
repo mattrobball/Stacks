@@ -37,11 +37,13 @@ the declarations and imports of an alternative version of that module which othe
 this library use beside the version kept there.
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory Functor
+open _root_.CategoryTheory Functor
 
 namespace CategoryTheory.Adjunction
+open scoped _root_.CategoryTheory.Adjunction
 
 universe v₀ v₁ v₂ v₃ v₄ v₅ u₀ u₁ u₂ u₃ u₄ u₅
 
@@ -329,9 +331,9 @@ theorem pasteSquare_comp {C₀ : Type*} {C₁ : Type*} {C₂ : Type*} [Category*
   have e₂ := NatTrans.congr_app (congrArg Iso.hom hs) (E₂.obj M)
   have n := s₁.hom.naturality (ρ₂.hom.app M)
   simp only [Iso.trans_hom, NatTrans.comp_app, isoWhiskerRight_hom, whiskerRight_app,
-    isoWhiskerLeft_hom, whiskerLeft_app, comp_obj, comp_map] at e₁ e₂ n
+    isoWhiskerLeft_hom, whiskerLeft_app, comp_obj, Functor.comp_map] at e₁ e₂ n
   simp only [Iso.trans_hom, NatTrans.comp_app, isoWhiskerRight_hom, whiskerRight_app,
-    isoWhiskerLeft_hom, whiskerLeft_app, pasteSquare_hom_app, comp_obj, comp_map,
+    isoWhiskerLeft_hom, whiskerLeft_app, pasteSquare_hom_app, comp_obj, Functor.comp_map,
     Category.assoc]
   rw [← I₀.map_comp, e₁, I₀.map_comp, I₀.map_comp, reassoc_of% e₂, ← reassoc_of% n,
     Q₁.map_comp, Category.assoc]
@@ -362,7 +364,7 @@ theorem unitLaw_of_compLaw {A : Type u₀} {B : Type u₁} [Category.{v₀} A] [
   have nρ := ρ.hom.naturality (γP.hom.app M)
   have nγ := γP.hom.naturality (γP.hom.app M)
   simp only [Iso.trans_hom, NatTrans.comp_app, isoWhiskerRight_hom, whiskerRight_app,
-    isoWhiskerLeft_hom, whiskerLeft_app, comp_obj, comp_map, id_obj, id_map,
+    isoWhiskerLeft_hom, whiskerLeft_app, comp_obj, Functor.comp_map, id_obj, Functor.id_map,
     rightUnitor_hom_app, leftUnitor_hom_app, Category.comp_id] at e₁ e₂ e₃ e₄ nρ nγ
   simp only [Iso.trans_hom, NatTrans.comp_app, isoWhiskerRight_hom, whiskerRight_app,
     isoWhiskerLeft_hom, whiskerLeft_app, comp_obj, id_obj, rightUnitor_hom_app,
@@ -376,7 +378,7 @@ theorem unitLaw_of_compLaw {A : Type u₀} {B : Type u₁} [Category.{v₀} A] [
     rw [← cancel_epi (cQ.hom.app (E.obj M)), ← h₁, e₄]
   have n₁ := γQ.hom.naturality (ρ.hom.app M ≫ E.map (γP.hom.app M))
   have n₂ := γQ.hom.naturality (γQ.hom.app (E.obj M))
-  simp only [id_obj, id_map] at n₁ n₂
+  simp only [id_obj, Functor.id_map] at n₁ n₂
   rw [← cancel_epi (γQ.hom.app (Q.obj (E.obj M)))]
   exact n₁.symm.trans ((congrArg (· ≫ γQ.hom.app (E.obj M)) h₂).trans n₂)
 
@@ -385,3 +387,4 @@ end Paste
 end CategoryTheory.Functor
 
 end
+end Stacks

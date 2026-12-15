@@ -41,6 +41,7 @@ a degreewise-surjective quasi-isomorphism is again a two-term complex of finite 
 modules, which is what makes the induced isomorphism available.
 -/
 
+namespace Stacks
 namespace TwoTermComplex
 
 /-! ### Two-term complexes and their determinant lines -/
@@ -341,3 +342,4 @@ end
 end
 
 end TwoTermComplex
+end Stacks

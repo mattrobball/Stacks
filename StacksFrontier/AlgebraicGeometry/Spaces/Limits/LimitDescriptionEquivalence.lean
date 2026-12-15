@@ -31,17 +31,19 @@ to the inverse systems over `(B_i)` produced by Stacks 0CP9 from a diagram as in
 * [Stacks Project, Tag 0CPA](https://stacks.math.columbia.edu/tag/0CPA)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 namespace GoodDiagram
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
   {I : Type u} [Preorder I] [Nonempty I] [IsDirectedOrder I]
 
 /-- **Stacks 0CPB**, granted the input `h07SU` of the staged Stacks 0CP7. In Situation 0CP6, let
@@ -58,11 +60,11 @@ theorem limitDescriptions_of_noetherianApproximation
     {X : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (pX : X ⟶ D.limitCone.pt)
     (hX : IsAlgebraicSpace B S hS X)
     (hXqs : IsQuasiSeparated B S hS pX) (hXft : IsFiniteType B S hS pX)
-    (h07SU : ∀ Z : (BigFppfOver B (⊤_ Scheme.{u}) B.contains_terminal)ᵒᵖ ⥤ Type u,
-      IsAlgebraicSpace B (⊤_ Scheme.{u}) B.contains_terminal Z →
-        IsQuasiCompactSpace B (⊤_ Scheme.{u}) B.contains_terminal Z →
-        IsAbsolutelyQuasiSeparated B (⊤_ Scheme.{u}) B.contains_terminal B.contains_terminal Z →
-          HasNoetherianApproximation B (⊤_ Scheme.{u}) B.contains_terminal B.contains_terminal Z) :
+    (h07SU : ∀ Z : (BigFppfOver B (⊤_ AlgebraicGeometry.Scheme.{u}) B.contains_terminal)ᵒᵖ ⥤ Type u,
+      IsAlgebraicSpace B (⊤_ AlgebraicGeometry.Scheme.{u}) B.contains_terminal Z →
+        IsQuasiCompactSpace B (⊤_ AlgebraicGeometry.Scheme.{u}) B.contains_terminal Z →
+        IsAbsolutelyQuasiSeparated B (⊤_ AlgebraicGeometry.Scheme.{u}) B.contains_terminal B.contains_terminal Z →
+          HasNoetherianApproximation B (⊤_ AlgebraicGeometry.Scheme.{u}) B.contains_terminal B.contains_terminal Z) :
     (Nonempty (GoodDiagram B S hS B.contains_terminal D pX) ∧
       ∀ G : GoodDiagram B S hS B.contains_terminal D pX, Nonempty (IsLimit (imageCone G))) ∧
     (∀ {Y : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} {pY : Y ⟶ D.limitCone.pt} (f : X ⟶ Y),
@@ -92,3 +94,4 @@ end GoodDiagram
 end AlgebraicGeometry.Space
 
 end
+end Stacks

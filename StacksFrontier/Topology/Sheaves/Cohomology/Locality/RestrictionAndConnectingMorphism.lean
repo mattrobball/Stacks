@@ -80,12 +80,12 @@ connecting morphisms through `CategoryTheory.NatTrans.rightDerived τ`. -/
 theorem delta_natTrans {Q₁ Q₂ : B ⥤ D} [Q₁.Additive] [Q₂.Additive] (τ : Q₁ ⟶ Q₂) (n : ℕ) :
     H.delta Q₁ n ≫ (NatTrans.rightDerived τ (n + 1)).app S.X₁ =
       (NatTrans.rightDerived τ n).app S.X₃ ≫ H.delta Q₂ n := by
-  have hδ : (H.shortExact_mapSequence Q₁).δ n (n + 1) (ComplexShape.up_rel_succ n) ≫
+  have hδ : (H.shortExact_mapSequence Q₁).δ n (n + 1) (CategoryTheory.ComplexShape.up_rel_succ n) ≫
       HomologicalComplex.homologyMap
         ((NatTrans.mapHomologicalComplex τ (ComplexShape.up ℕ)).app H.J₁.cocomplex) (n + 1) =
       HomologicalComplex.homologyMap
           ((NatTrans.mapHomologicalComplex τ (ComplexShape.up ℕ)).app H.J₃.cocomplex) n ≫
-        (H.shortExact_mapSequence Q₂).δ n (n + 1) (ComplexShape.up_rel_succ n) :=
+        (H.shortExact_mapSequence Q₂).δ n (n + 1) (CategoryTheory.ComplexShape.up_rel_succ n) :=
     HomologicalComplex.HomologySequence.δ_naturality
       { τ₁ := (NatTrans.mapHomologicalComplex τ (ComplexShape.up ℕ)).app H.J₁.cocomplex
         τ₂ := (NatTrans.mapHomologicalComplex τ (ComplexShape.up ℕ)).app H.J₂.cocomplex
@@ -93,12 +93,12 @@ theorem delta_natTrans {Q₁ Q₂ : B ⥤ D} [Q₁.Additive] [Q₂.Additive] (τ
         comm₁₂ := ((NatTrans.mapHomologicalComplex τ (ComplexShape.up ℕ)).naturality H.f).symm
         comm₂₃ := ((NatTrans.mapHomologicalComplex τ (ComplexShape.up ℕ)).naturality H.g).symm }
       (H.shortExact_mapSequence Q₁) (H.shortExact_mapSequence Q₂) n (n + 1)
-      (ComplexShape.up_rel_succ n)
-  rw [rightDerived_app_eq_conj τ H.J₁ (n + 1), rightDerived_app_eq_conj τ H.J₃ n]
+      (CategoryTheory.ComplexShape.up_rel_succ n)
+  rw [CategoryTheory.rightDerived_app_eq_conj τ H.J₁ (n + 1), CategoryTheory.rightDerived_app_eq_conj τ H.J₃ n]
   dsimp only [delta]
   rw [Category.assoc, Category.assoc, Iso.inv_hom_id_assoc, Category.assoc, Category.assoc,
     Iso.inv_hom_id_assoc, ← Category.assoc
-      ((H.shortExact_mapSequence Q₁).δ n (n + 1) (ComplexShape.up_rel_succ n)), hδ,
+      ((H.shortExact_mapSequence Q₁).δ n (n + 1) (CategoryTheory.ComplexShape.up_rel_succ n)), hδ,
     Category.assoc]
 
 end Stacks.Cohomology.RightDerivedDelta.Horseshoe

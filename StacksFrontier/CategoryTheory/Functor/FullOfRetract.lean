@@ -34,13 +34,15 @@ quantifiers over data (an index type and an isomorphism, for instance) without f
 package it.
 -/
 
+namespace Stacks
 @[expose] public section
 
 universe v v' u u'
 
 namespace CategoryTheory.Functor
+open scoped _root_.CategoryTheory _root_.CategoryTheory.Functor
 
-variable {C : Type u} [Category.{v} C] {D : Type u'} [Category.{v'} D] (G : C ⥤ D)
+variable {C : Type u} [CategoryTheory.Category.{v} C] {D : Type u'} [CategoryTheory.Category.{v'} D] (G : C ⥤ D)
 
 /-- **Surjectivity of `G.map` on a Hom-set passes to retracts.** If `M` is a retract of `M₀` and
 `N` is a retract of `N₀`, then every morphism `G.obj M ⟶ G.obj N` is in the image of `G.map` as
@@ -48,7 +50,7 @@ soon as every morphism `G.obj M₀ ⟶ G.obj N₀` is.
 
 The lift of `ψ` is `i_M ≫ f₀ ≫ r_N`, where `f₀` lifts the conjugate `G.map r_M ≫ ψ ≫ G.map i_N`
 of `ψ`; the two retraction identities cancel the conjugation. -/
-theorem exists_map_eq_of_retract {M N M₀ N₀ : C} (hM : Retract M M₀) (hN : Retract N N₀)
+theorem exists_map_eq_of_retract {M N M₀ N₀ : C} (hM : CategoryTheory.Retract M M₀) (hN : CategoryTheory.Retract N N₀)
     (h : ∀ ψ : G.obj M₀ ⟶ G.obj N₀, ∃ f : M₀ ⟶ N₀, G.map f = ψ)
     (ψ : G.obj M ⟶ G.obj N) : ∃ f : M ⟶ N, G.map f = ψ := by
   obtain ⟨f₀, hf₀⟩ := h (G.map hM.r ≫ ψ ≫ G.map hN.i)
@@ -63,7 +65,7 @@ every object is a retract.**
 and `h` is fullness at a pair of objects satisfying `P`. Fullness at an arbitrary pair is then
 `CategoryTheory.Functor.exists_map_eq_of_retract`. -/
 theorem full_of_retract (P : C → Prop)
-    (hret : ∀ M : C, ∃ M₀ : C, P M₀ ∧ Nonempty (Retract M M₀))
+    (hret : ∀ M : C, ∃ M₀ : C, P M₀ ∧ Nonempty (CategoryTheory.Retract M M₀))
     (h : ∀ M₀ N₀ : C, P M₀ → P N₀ →
       ∀ ψ : G.obj M₀ ⟶ G.obj N₀, ∃ f : M₀ ⟶ N₀, G.map f = ψ) :
     G.Full where
@@ -75,3 +77,4 @@ theorem full_of_retract (P : C → Prop)
 end CategoryTheory.Functor
 
 end
+end Stacks

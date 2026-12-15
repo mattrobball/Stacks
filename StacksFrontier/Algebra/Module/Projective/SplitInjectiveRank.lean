@@ -16,9 +16,11 @@ hence zero.
 * `Module.bijective_of_retraction_of_rankAtStalk_eq`.
 -/
 
+namespace Stacks
 @[expose] public section
 
 namespace Module
+open scoped _root_.Module
 
 variable {R P Q : Type*} [CommRing R] [AddCommGroup P] [Module R P] [AddCommGroup Q]
   [Module R Q]
@@ -27,7 +29,7 @@ variable {R P Q : Type*} [CommRing R] [AddCommGroup P] [Module R P] [AddCommGrou
 bijective.** -/
 theorem bijective_of_retraction_of_rankAtStalk_eq [Module.Finite R P] [Module.Projective R P]
     [Module.Finite R Q] [Module.Projective R Q] (s : P →ₗ[R] Q) (ρ : Q →ₗ[R] P)
-    (hρ : ρ ∘ₗ s = LinearMap.id) (hrank : rankAtStalk (R := R) P = rankAtStalk (R := R) Q) :
+    (hρ : ρ ∘ₗ s = LinearMap.id) (hrank : Module.rankAtStalk (R := R) P = Module.rankAtStalk (R := R) Q) :
     Function.Bijective s := by
   have hρs : ∀ p, ρ (s p) = p := fun p => LinearMap.congr_fun hρ p
   let K := LinearMap.ker ρ
@@ -52,15 +54,15 @@ theorem bijective_of_retraction_of_rankAtStalk_eq [Module.Finite R P] [Module.Pr
   have hKfin : Module.Finite R K :=
     Module.Finite.of_surjective πK (fun k => ⟨ιK k, LinearMap.congr_fun hπι k⟩)
   have hKproj : Module.Projective R K := Module.Projective.of_split ιK πK hπι
-  have hrk := rankAtStalk_prod (R := R) P K
-  rw [← rankAtStalk_eq_of_equiv e, ← hrank] at hrk
-  have hK0 : rankAtStalk (R := R) K = 0 := by
+  have hrk := Module.rankAtStalk_prod (R := R) P K
+  rw [← Module.rankAtStalk_eq_of_equiv e, ← hrank] at hrk
+  have hK0 : Module.rankAtStalk (R := R) K = 0 := by
     funext p
     have := congrFun hrk p
     simp only [Pi.add_apply] at this
     simp only [Pi.zero_apply]
     omega
-  have hKsub : Subsingleton K := (rankAtStalk_eq_zero_iff_subsingleton).1 hK0
+  have hKsub : Subsingleton K := (Module.rankAtStalk_eq_zero_iff_subsingleton).1 hK0
   have hρinj : Function.Injective ρ := by
     intro a b hab
     have : a - b ∈ K := by simp [K, hab]
@@ -72,3 +74,4 @@ theorem bijective_of_retraction_of_rankAtStalk_eq [Module.Finite R P] [Module.Pr
 end Module
 
 end
+end Stacks

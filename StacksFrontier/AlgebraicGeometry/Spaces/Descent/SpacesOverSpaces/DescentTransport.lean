@@ -39,13 +39,15 @@ the move operation under a morphism of descent data.
 
 @[expose] public section
 
+namespace Stacks
 noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe v u
 
 namespace CategoryTheory.Over
+open scoped _root_.CategoryTheory.Over
 
 /-- `CategoryTheory.Over.map` is faithful. -/
 lemma map_injective {C : Type*} [Category C] {R Y : C} (f : Y ⟶ R) {A E : Over Y}
@@ -55,8 +57,9 @@ lemma map_injective {C : Type*} [Category C] {R Y : C} (f : Y ⟶ R) {A E : Over
 end CategoryTheory.Over
 
 namespace AlgebraicGeometry.Space.Descent
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-- A map of spaces over `Y` composed with the structure map of its target is the structure map
 of its source. -/
@@ -86,9 +89,9 @@ lemma gluing_hom_snd_structureMap (D : DescentData f hT hX) (i j : ι) :
 /-- The move operation of a descent datum: a point of the `i`-th space over a point of
 `X i ×_T X j` is carried to a point of the `j`-th space by the gluing isomorphism. -/
 def transport (D : DescentData f hT hX) :
-    FamilyTransport (fun i ↦ (Over.map (f i)).obj (D.obj i)) (fun i ↦ Over.mk (f i))
+    CategoryTheory.FamilyTransport (fun i ↦ (Over.map (f i)).obj (D.obj i)) (fun i ↦ Over.mk (f i))
       (fun i ↦ structureMap (f i) (D.obj i)) :=
-  familyTransportOfGluing _ D.gluing D.cocycle
+  CategoryTheory.familyTransportOfGluing _ D.gluing D.cocycle
 
 /-- The move operation of a descent datum carries `v` over `y` to the second component of the
 gluing isomorphism applied to the pair `(v, y)`. -/
@@ -148,3 +151,4 @@ end DescentData
 end AlgebraicGeometry.Space.Descent
 
 end
+end Stacks

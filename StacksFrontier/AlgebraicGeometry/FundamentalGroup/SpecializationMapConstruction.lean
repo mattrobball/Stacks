@@ -31,15 +31,17 @@ separably closed residue field `κ(s)^{sep}` of `A` to the algebraically closed 
 * [Stacks Project, Tag 0BTW](https://stacks.math.columbia.edu/tag/0BTW)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits IsLocalRing
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.IsLocalRing
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
-variable {X S : Scheme.{u}}
+variable {X S : AlgebraicGeometry.Scheme.{u}}
 
 /-- **Stacks Project, Tag 0BUP.** Let `f : X ⟶ S` be a proper morphism with geometrically
 connected fibres, let `s' ⇝ s` be a specialization of points of `S`, let `s̄'` and `s̄` be
@@ -59,8 +61,8 @@ continuous homomorphism `π₁(X_{s̄'}) → π₁(X_{s̄})` which is the compos
 the factorization `φ : s̄' → Spec A`, so this is stated as existence. The equality \
 `π₁(X_A) = π₁(X_{s̄})` is proved from Stacks 0A48, 0BTW and 0A49 by \
 `AlgebraicGeometry.isEquivalence_finiteEtaleBaseChange_fiberOverGeometricPointMap`."]
-theorem exists_continuousMonoidHom_isSpecializationMap (f : X ⟶ S) [IsProper f]
-    [GeometricallyConnected f] (s' s : GeometricPoint S)
+theorem exists_continuousMonoidHom_isSpecializationMap (f : X ⟶ S) [AlgebraicGeometry.IsProper f]
+    [AlgebraicGeometry.GeometricallyConnected f] (s' s : GeometricPoint S)
     (hspec : s'.hom (closedPoint s'.residueField) ⤳ s.hom (closedPoint s.residueField))
     (x' : GeometricPoint (fiberOverGeometricPoint f s'))
     (x : GeometricPoint (fiberOverGeometricPoint f s)) :
@@ -73,3 +75,4 @@ theorem exists_continuousMonoidHom_isSpecializationMap (f : X ⟶ S) [IsProper f
 end AlgebraicGeometry
 
 end
+end Stacks

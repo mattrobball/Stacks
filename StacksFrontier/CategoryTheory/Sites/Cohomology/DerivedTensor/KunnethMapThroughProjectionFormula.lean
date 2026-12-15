@@ -101,12 +101,12 @@ theorem kunnethMap_eq_projection_tensorBaseChangeMap
         TW.map (ep.hom.app M ×ₘ ep.hom.app N))
     (E : DX) (K : DY) :
     kunnethMap TS TW adjf adjg adjc pPull qPull μc ep eq E K =
-      adjunctionTensorMap adjf TS TX μf E (gPush.obj K) ≫
+      CategoryTheory.adjunctionTensorMap adjf TS TX μf E (gPush.obj K) ≫
         fPush.map (tensorBaseChangeMap adjg adjp fPull qPull β TX TW μp E K) ≫
           (conjugateIsoEquiv (adjf.comp adjp) adjc ep.symm).hom.app _ := by
   apply (adjc.homEquiv _ _).symm.injective
   conv_rhs => rw [← Category.assoc]
-  have hx : fPull.map (adjunctionTensorMap adjf TS TX μf E (gPush.obj K) ≫
+  have hx : fPull.map (CategoryTheory.adjunctionTensorMap adjf TS TX μf E (gPush.obj K) ≫
       fPush.map (tensorBaseChangeMap adjg adjp fPull qPull β TX TW μp E K)) ≫
         adjf.counit.app (pPush.obj (TW.obj (pPull.obj E, qPull.obj K))) =
       (μf.app (fPush.obj E, gPush.obj K) ≫
@@ -115,7 +115,7 @@ theorem kunnethMap_eq_projection_tensorBaseChangeMap
     have hn := adjf.counit.naturality (tensorBaseChangeMap adjg adjp fPull qPull β TX TW μp E K)
     dsimp at hn
     rw [Functor.map_comp, Category.assoc, hn, ← Category.assoc,
-      map_adjunctionTensorMap_comp_counit]
+      CategoryTheory.map_adjunctionTensorMap_comp_counit]
   rw [homEquiv_symm_comp_conjugate, hx]
   simp only [Functor.map_comp, Category.assoc]
   rw [map_tensorBaseChangeMap_comp_counit]

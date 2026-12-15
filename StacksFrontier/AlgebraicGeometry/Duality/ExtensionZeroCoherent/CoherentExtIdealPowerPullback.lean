@@ -116,7 +116,7 @@ and the latter annihilates `ξ'` by hypothesis. It is the diagram chase of the i
 the core case of [Stacks, Tag 0G2H], isolated from the geometry that produces `S₁` and `φ`. -/
 theorem mk₀_τ₃_comp_extClass_comp_eq_zero {S₁ S₂ : ShortComplex C} (h₁ : S₁.ShortExact)
     (h₂ : S₂.ShortExact) (φ : S₁ ⟶ S₂) {G : C} {i n : ℕ} (hn : 1 + i = n)
-    (ξ' : Ext.{w} S₂.X₁ G i) (hξ' : (Ext.mk₀ φ.τ₁).comp ξ' (zero_add i) = 0) :
+    (ξ' : Abelian.Ext.{w} S₂.X₁ G i) (hξ' : (Ext.mk₀ φ.τ₁).comp ξ' (zero_add i) = 0) :
     (Ext.mk₀ φ.τ₃).comp (h₂.extClass.comp ξ' hn) (zero_add n) = 0 := by
   rw [← Ext.comp_assoc (Ext.mk₀ φ.τ₃) h₂.extClass ξ' (zero_add 1) hn (by lia),
     ← ShortComplex.ShortExact.extClass_naturality h₁ h₂ φ,
@@ -296,7 +296,7 @@ This is `Stacks.ExtEffacement.mk₀_τ₃_comp_extClass_comp_eq_zero` for the mo
 whose first component factors through the inclusion of `𝓘^n E ⊓ ker α`. -/
 theorem mk₀_submoduleι_comp_extClass_comp_eq_zero [HasExt.{w} X.Modules] {G : X.Modules}
     (hS : (ShortComplex.mk (kerInclusion α) α (kerInclusion_comp α)).ShortExact)
-    {i : ℕ} (ξ' : Ext.{w} (kerMod α) G i)
+    {i : ℕ} (ξ' : Abelian.Ext.{w} (kerMod α) G i)
     (hξ' : (Ext.mk₀ (submoduleHomOfLE (inf_le_right :
       Stacks.Algebraization.idealPowerMultiple I n E ⊓ SheafOfModules.Submodule.ker α ≤
         SheafOfModules.Submodule.ker α))).comp ξ' (zero_add i) = 0) :

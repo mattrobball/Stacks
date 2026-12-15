@@ -79,27 +79,27 @@ variable {X : Type*} [TopologicalSpace X]
 `n`.** This is `IsNowhereDense.topologicalKrullDim_le_of_le_natCast_succ` read between two
 subsets of a common ambient space: the nowhere-density hypothesis is taken inside `Y`, and the
 dimension of `A` is the same whether it is read in `Y` or in `X`. -/
-public theorem topologicalKrullDim_le_of_isNowhereDense_subspace {Y A : Set X}
+public theorem _root_.Stacks.topologicalKrullDim_le_of_isNowhereDense_subspace {Y A : Set X}
     [NoetherianSpace Y] (hAY : A ⊆ Y) (hclosed : IsClosed A)
     (hnd : IsNowhereDense ((Subtype.val : Y → X) ⁻¹' A)) (n : ℕ)
     (hY : topologicalKrullDim Y ≤ ((n + 1 : ℕ) : WithBot ℕ∞)) :
     topologicalKrullDim A ≤ ((n : ℕ) : WithBot ℕ∞) := by
-  rw [← topologicalKrullDim_preimage_val Y A hAY]
-  exact hnd.topologicalKrullDim_le_of_le_natCast_succ
-    (hclosed.preimage continuous_subtypeVal) n hY
+  rw [← Stacks.topologicalKrullDim_preimage_val Y A hAY]
+  exact (Stacks.IsNowhereDense.topologicalKrullDim_le_of_le_natCast_succ hnd
+    (hclosed.preimage continuous_subtypeVal) n hY)
 
 /-- **A subset nowhere dense in a subspace of dimension at most `0` is empty.** A nowhere dense
 closed subset has dimension at least one less, and the only element of `WithBot ℕ∞` that is
 below `0` after adding one is `-∞`, which is the dimension of the empty space alone. -/
-public theorem eq_empty_of_isNowhereDense_subspace_of_topologicalKrullDim_nonpos {Y A : Set X}
+public theorem _root_.Stacks.eq_empty_of_isNowhereDense_subspace_of_topologicalKrullDim_nonpos {Y A : Set X}
     [NoetherianSpace Y] (hAY : A ⊆ Y) (hclosed : IsClosed A)
     (hnd : IsNowhereDense ((Subtype.val : Y → X) ⁻¹' A))
     (hY : topologicalKrullDim Y ≤ ((0 : ℕ) : WithBot ℕ∞)) :
     A = ∅ := by
   have hle : topologicalKrullDim A + 1 ≤ ((0 : ℕ) : WithBot ℕ∞) := by
-    rw [← topologicalKrullDim_preimage_val Y A hAY]
+    rw [← Stacks.topologicalKrullDim_preimage_val Y A hAY]
     exact le_trans
-      (hnd.topologicalKrullDim_add_one_le (hclosed.preimage continuous_subtypeVal)) hY
+      ((Stacks.IsNowhereDense.topologicalKrullDim_add_one_le hnd (hclosed.preimage continuous_subtypeVal))) hY
   have hlt : topologicalKrullDim A < ((0 : ℕ) : WithBot ℕ∞) :=
     ENat.WithBot.add_one_le_natCast_iff.mp hle
   have hbot : topologicalKrullDim A = ⊥ := by
@@ -108,7 +108,7 @@ public theorem eq_empty_of_isNowhereDense_subspace_of_topologicalKrullDim_nonpos
     · obtain ⟨e, he⟩ := WithBot.ne_bot_iff_exists.mp h
       rw [← he] at hlt
       simp at hlt
-  exact Set.isEmpty_coe_sort.mp ((topologicalKrullDim_eq_bot_iff_isEmpty (A : Set X)).mp hbot)
+  exact Set.isEmpty_coe_sort.mp ((Stacks.topologicalKrullDim_eq_bot_iff_isEmpty (A : Set X)).mp hbot)
 
 end Topology
 

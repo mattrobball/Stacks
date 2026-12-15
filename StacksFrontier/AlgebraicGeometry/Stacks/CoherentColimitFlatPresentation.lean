@@ -31,15 +31,17 @@ proof of Stacks 0GRF.
 * [Stacks Project, Tag 0GPS](https://stacks.math.columbia.edu/tag/0GPS)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u t
 
 namespace AlgebraicGeometry.Stack.SelfIntersection
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
   (𝒳 : AlgebraicStacks.{u, t} B S hS)
   (F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u) (hF : IsAlgebraicSpace B S hS F)
   (f : algebraicSpaceStack.{u, t} B S hS F hF ⟶ 𝒳)
@@ -56,7 +58,7 @@ instance isClosedUnderIsomorphisms_coherentModules {A : AlgebraicSpaces B S hS}
 `𝒪_𝒳`-module** (the "vice versa" of Stacks 0GRC): the inverse of the equivalence
 `QCoh(𝒪_𝒳) ≌ QCoh(U, R, s, t, c)` sends `Coh(U, R, s, t, c)` into `Coh(𝒪_𝒳)`. -/
 theorem coherentQuasicoherent_inverse_obj
-    (h𝒳 : HasPropertyOnSomeSchemeAtlas B S hS (fun T : Scheme.{u} ↦ IsLocallyNoetherian T) 𝒳)
+    (h𝒳 : HasPropertyOnSomeSchemeAtlas B S hS (fun T : AlgebraicGeometry.Scheme.{u} ↦ AlgebraicGeometry.IsLocallyNoetherian T) 𝒳)
     (hlfp : AlgebraicStacks.IsLocallyOfFinitePresentation B S hS f)
     (hflat : AlgebraicStacks.IsFlat B S hS f) (hsurj : IsSurjective B S hS f)
     (N : Space.QuasicoherentModule B S hS (flatPresentationGroupoid B S hS 𝒳 F hF f))
@@ -82,10 +84,10 @@ quasi-compact and quasi-separated.  Then every quasi-coherent `𝒪_𝒳`-module
 presentation indexed by a small filtered category whose colimit maps are monomorphisms and whose
 terms are coherent: the image under Stacks 0GRC of the presentation of Stacks 0GPS. -/
 theorem exists_colimitPresentation_mono_coherent_of_flatPresentation
-    (h𝒳 : HasPropertyOnSomeSchemeAtlas B S hS (fun T : Scheme.{u} ↦ IsLocallyNoetherian T) 𝒳)
+    (h𝒳 : HasPropertyOnSomeSchemeAtlas B S hS (fun T : AlgebraicGeometry.Scheme.{u} ↦ AlgebraicGeometry.IsLocallyNoetherian T) 𝒳)
     (hlfp : AlgebraicStacks.IsLocallyOfFinitePresentation B S hS f)
     (hflat : AlgebraicStacks.IsFlat B S hS f) (hsurj : IsSurjective B S hS f)
-    (hZ : B.Contains (⊤_ Scheme.{u}))
+    (hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u}))
     (objects_noetherian :
       Space.IsNoetherian B S hS hZ (flatPresentationGroupoid B S hS 𝒳 F hF f).objects.obj)
     (arrows_noetherian :
@@ -117,10 +119,10 @@ theorem exists_colimitPresentation_mono_coherent_of_flatPresentation
 flat presentation with Noetherian groupoid**, in the form `ObjectProperty.ind.{u}` of
 `AlgebraicGeometry.Stack.coherentQuasicoherent`. -/
 theorem ind_coherentQuasicoherent_of_flatPresentation
-    (h𝒳 : HasPropertyOnSomeSchemeAtlas B S hS (fun T : Scheme.{u} ↦ IsLocallyNoetherian T) 𝒳)
+    (h𝒳 : HasPropertyOnSomeSchemeAtlas B S hS (fun T : AlgebraicGeometry.Scheme.{u} ↦ AlgebraicGeometry.IsLocallyNoetherian T) 𝒳)
     (hlfp : AlgebraicStacks.IsLocallyOfFinitePresentation B S hS f)
     (hflat : AlgebraicStacks.IsFlat B S hS f) (hsurj : IsSurjective B S hS f)
-    (hZ : B.Contains (⊤_ Scheme.{u}))
+    (hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u}))
     (objects_noetherian :
       Space.IsNoetherian B S hS hZ (flatPresentationGroupoid B S hS 𝒳 F hF f).objects.obj)
     (arrows_noetherian :
@@ -142,3 +144,4 @@ theorem ind_coherentQuasicoherent_of_flatPresentation
 end AlgebraicGeometry.Stack.SelfIntersection
 
 end
+end Stacks

@@ -122,15 +122,17 @@ one that avoids the direct image altogether.
   quasi-coherence on the two sites, which is what separates this file from 03MB.
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory Opposite
+open _root_.CategoryTheory Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-! ### The chart ideal sheaf is monotone in the sheaf of ideals -/
 
@@ -152,7 +154,7 @@ theorem idealSheafDataOfChart_mono (X : AlgebraicSpaces B S hS)
     (hN₂ : IsCartesianOnAffineCharts N₂.toSheafOfModules) (h : N₁ ≤ N₂)
     (A : SmallEtale B S hS X.obj) :
     idealSheafDataOfChart B S hS X N₁ hN₁ A ≤ idealSheafDataOfChart B S hS X N₂ hN₂ A :=
-  Scheme.IdealSheafData.le_def.2 fun W => openChartIdeal_mono B S hS X N₁ N₂ h A W.val
+  AlgebraicGeometry.Scheme.IdealSheafData.le_def.2 fun W => openChartIdeal_mono B S hS X N₁ N₂ h A W.val
 
 /-! ### The sheaf of ideals of a closed subspace of a represented algebraic space -/
 
@@ -307,7 +309,7 @@ theorem le_of_schemeSpaceIdeal_le (Z W : ClosedSubspaces B S hS (yoneda.obj V))
     (h : schemeSpaceIdeal B S hS V W ≤ schemeSpaceIdeal B S hS V Z) : Z.val ≤ W.val := by
   refine le_of_forall_ker_le B S hS (schemeSpace V) Z W fun A => ?_
   exact (ker_rep_snd_eq_comap_schemeSpaceIdeal B S hS V W A).trans_le
-    ((Scheme.IdealSheafData.comap_mono _ h).trans
+    ((AlgebraicGeometry.Scheme.IdealSheafData.comap_mono _ h).trans
       (ker_rep_snd_eq_comap_schemeSpaceIdeal B S hS V Z A).ge)
 
 /-- **Distinct closed subspaces of `h_V` cut out distinct sheaves of ideals of `𝒪_V`.** -/
@@ -333,7 +335,7 @@ theorem exists_schemeSpaceIdeal_eq (I : ((BigFppfOver.toScheme B S hS).obj V).Id
     rw [← hε]
     infer_instance
   have hker : ((BigFppfOver.toScheme B S hS).map j).ker = I := by
-    rw [← hε, Scheme.Hom.ker_comp_of_isIso, Scheme.IdealSheafData.ker_subschemeι]
+    rw [← hε, AlgebraicGeometry.Scheme.Hom.ker_comp_of_isIso, AlgebraicGeometry.Scheme.IdealSheafData.ker_subschemeι]
   exact ⟨⟨Subfunctor.range (yoneda.map j), isClosedSubspace_range_yoneda_map B S hS j hci⟩,
     (schemeSpaceIdeal_eq_ker_of_range_eq B S hS V _ j rfl).trans hker⟩
 
@@ -372,3 +374,4 @@ theorem schemeSpaceIdealOrderIso_apply (Z : ClosedSubspaces B S hS (yoneda.obj V
 end AlgebraicGeometry.Space
 
 end
+end Stacks

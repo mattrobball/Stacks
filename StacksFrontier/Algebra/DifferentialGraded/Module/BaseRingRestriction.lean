@@ -59,7 +59,8 @@ underlying map.
 
 @[expose] public noncomputable section
 
-open CategoryTheory
+namespace Stacks
+open _root_.CategoryTheory
 
 universe u u' v w
 
@@ -481,3 +482,4 @@ theorem restrictBaseHomotopyEquiv_inverse :
 end homotopy
 
 end DifferentialGradedModule
+end Stacks

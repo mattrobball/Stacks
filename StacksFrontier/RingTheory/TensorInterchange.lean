@@ -51,6 +51,7 @@ complexes.
 * [Stacks Project, Tag 08RF](https://stacks.math.columbia.edu/tag/08RF)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.MonoidalCategory TensorProduct
@@ -58,6 +59,7 @@ open CategoryTheory CategoryTheory.MonoidalCategory TensorProduct
 universe u
 
 namespace ModuleCat
+open scoped _root_.ModuleCat
 
 variable (R : Type u) [CommRing R] (S : Type u) [CommRing S] [Algebra R S]
 
@@ -164,7 +166,7 @@ variable {P' : Type u} [AddCommGroup P'] [Module R P'] [Module S P'] [IsScalarTo
 map `u : P' →ₗ[S] P`. -/
 def tensorRightTensorRightMap (u : P' →ₗ[S] P) :
     tensorRightTensorRight R S P' T ⟶ tensorRightTensorRight R S P T :=
-  Functor.whiskerRight ((tensoringRight (ModuleCat.{u} S)).map (ofHom u))
+  Functor.whiskerRight ((tensoringRight (ModuleCat.{u} S)).map (_root_.ModuleCat.ofHom u))
     (ModuleCat.restrictScalars (algebraMap R S) ⋙ tensorRight T)
 
 /-- The natural transformation `- ⊗[S] (P' ⊗[R] T) ⟶ - ⊗[S] (P ⊗[R] T)` induced by an `S`-linear
@@ -172,7 +174,7 @@ map `u : P' →ₗ[S] P`. -/
 def tensorRightTensorProductMap (u : P' →ₗ[S] P) :
     tensorRightTensorProduct R S P' T ⟶ tensorRightTensorProduct R S P T :=
   Functor.whiskerRight ((tensoringRight (ModuleCat.{u} S)).map
-      (ofHom (AlgebraTensorModule.map u (LinearMap.id (R := R) (M := (T : Type u))))))
+      (_root_.ModuleCat.ofHom (AlgebraTensorModule.map u (LinearMap.id (R := R) (M := (T : Type u))))))
     (ModuleCat.restrictScalars (algebraMap R S))
 
 omit [Module R P] [IsScalarTower R S P] [Module R P'] [IsScalarTower R S P'] in
@@ -247,3 +249,4 @@ theorem tensorRightTensorRightMap_comp_tensorRightAssoc_mapHomologicalComplex (u
 end ModuleCat
 
 end
+end Stacks

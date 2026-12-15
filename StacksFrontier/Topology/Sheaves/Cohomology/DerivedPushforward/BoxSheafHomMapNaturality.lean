@@ -73,7 +73,7 @@ theorem curryPair_targetNatural :
 /-- **The bijection of [Stacks, Tag 08DI] is natural in the target.** For
 `x : C ⟶ R𝓗om(A, B)` and `k : B ⟶ B'`, the transpose of `x ≫ R𝓗om(A, k)` is the transpose of
 `x` followed by `k`. -/
-theorem sheafHomEvalEquiv_comp_map {C A B B' : DerivedCategory (Mod Z.sheaf)}
+theorem sheafHomEvalEquiv_comp_map {C A B B' : DerivedCategory (SheafOfModules.DerivedMonoidal.Mod Z.sheaf)}
     (x : C ⟶ sheafHomObj Z A B) (k : B ⟶ B') :
     sheafHomEvalEquiv Z C A B'
         (x ≫ ((Stacks.SheafOfModules.derivedSheafHom Z.sheaf).obj (op A)).map k) =
@@ -85,8 +85,8 @@ theorem sheafHomEvalEquiv_comp_map {C A B B' : DerivedCategory (Mod Z.sheaf)}
 /-- **Evaluation is natural in the target.** For `k : B ⟶ B'`,
 
 `(R𝓗om(A, k) ⊗ A) ≫ ev_{A, B'} = ev_{A, B} ≫ k`. -/
-theorem tensorMap_map_comp_sheafHomEval (A : DerivedCategory (Mod Z.sheaf))
-    {B B' : DerivedCategory (Mod Z.sheaf)} (k : B ⟶ B') :
+theorem tensorMap_map_comp_sheafHomEval (A : DerivedCategory (SheafOfModules.DerivedMonoidal.Mod Z.sheaf))
+    {B B' : DerivedCategory (SheafOfModules.DerivedMonoidal.Mod Z.sheaf)} (k : B ⟶ B') :
     tensorMap Z (((Stacks.SheafOfModules.derivedSheafHom Z.sheaf).obj (op A)).map k) (𝟙 A) ≫
         sheafHomEval Z A B' =
       sheafHomEval Z A B ≫ k := by
@@ -98,8 +98,8 @@ theorem tensorMap_map_comp_sheafHomEval (A : DerivedCategory (Mod Z.sheaf))
   exact h
 
 /-- **The transpose of `R𝓗om(A, k)` is evaluation followed by `k`.** -/
-theorem sheafHomEvalEquiv_map (A : DerivedCategory (Mod Z.sheaf))
-    {B B' : DerivedCategory (Mod Z.sheaf)} (k : B ⟶ B') :
+theorem sheafHomEvalEquiv_map (A : DerivedCategory (SheafOfModules.DerivedMonoidal.Mod Z.sheaf))
+    {B B' : DerivedCategory (SheafOfModules.DerivedMonoidal.Mod Z.sheaf)} (k : B ⟶ B') :
     sheafHomEvalEquiv Z _ A B'
         (((Stacks.SheafOfModules.derivedSheafHom Z.sheaf).obj (op A)).map k) =
       sheafHomEval Z A B ≫ k :=
@@ -109,9 +109,9 @@ theorem sheafHomEvalEquiv_map (A : DerivedCategory (Mod Z.sheaf))
 `x : A' ⟶ A''` and `y : B' ⟶ B''`,
 
 `(R𝓗om(A, x) ⊗ R𝓗om(B, y)) ≫ c_{A, A'', B, B''} = c_{A, A', B, B'} ≫ R𝓗om(A ⊗ B, x ⊗ y)`. -/
-theorem sheafHomTensorMap_naturality_target (A : DerivedCategory (Mod Z.sheaf))
-    {A' A'' : DerivedCategory (Mod Z.sheaf)} (B : DerivedCategory (Mod Z.sheaf))
-    {B' B'' : DerivedCategory (Mod Z.sheaf)} (x : A' ⟶ A'') (y : B' ⟶ B'') :
+theorem sheafHomTensorMap_naturality_target (A : DerivedCategory (SheafOfModules.DerivedMonoidal.Mod Z.sheaf))
+    {A' A'' : DerivedCategory (SheafOfModules.DerivedMonoidal.Mod Z.sheaf)} (B : DerivedCategory (SheafOfModules.DerivedMonoidal.Mod Z.sheaf))
+    {B' B'' : DerivedCategory (SheafOfModules.DerivedMonoidal.Mod Z.sheaf)} (x : A' ⟶ A'') (y : B' ⟶ B'') :
     tensorMap Z (((Stacks.SheafOfModules.derivedSheafHom Z.sheaf).obj (op A)).map x)
         (((Stacks.SheafOfModules.derivedSheafHom Z.sheaf).obj (op B)).map y) ≫
         sheafHomTensorMap Z A A'' B B'' =
@@ -140,8 +140,8 @@ variable {Z W : RingedSpace.{u, u}} (h : W ⟶ Z)
 This is `Stacks.Cohomology.DerivedInternalHomPullback.Transpose.homComparison_naturality_target` at
 the data the comparison is built from, at the spelling of
 `StacksFrontier.Topology.Sheaves.Cohomology.DerivedPushforward.KunnethMapForExt`. -/
-theorem pullbackSheafHomMap_naturality_target (A : DerivedCategory (Mod Z.sheaf))
-    {B B' : DerivedCategory (Mod Z.sheaf)} (k : B ⟶ B') :
+theorem pullbackSheafHomMap_naturality_target (A : DerivedCategory (SheafOfModules.DerivedMonoidal.Mod Z.sheaf))
+    {B B' : DerivedCategory (SheafOfModules.DerivedMonoidal.Mod Z.sheaf)} (k : B ⟶ B') :
     (derivedPullbackFunctor h).map
         (((Stacks.SheafOfModules.derivedSheafHom Z.sheaf).obj (op A)).map k) ≫
         pullbackSheafHomMap h A B' =
@@ -177,9 +177,9 @@ where `φ ⊠ ψ = Lp^*φ ⊗ Lq^*ψ`. Both constituents of the comparison are n
 `pullbackSheafHomMap_naturality_target` for the two pullback comparisons of
 [Stacks, Tag 08I3], and `sheafHomTensorMap_naturality_target` for the comparison of
 [Stacks, Tag 0FXP]. -/
-theorem boxSheafHomMap_naturality_target (K : DerivedCategory (Mod X.sheaf))
-    {K' K'' : DerivedCategory (Mod X.sheaf)} (M : DerivedCategory (Mod Y.sheaf))
-    {M' M'' : DerivedCategory (Mod Y.sheaf)} (φ : K' ⟶ K'') (ψ : M' ⟶ M'') :
+theorem boxSheafHomMap_naturality_target (K : DerivedCategory (SheafOfModules.DerivedMonoidal.Mod X.sheaf))
+    {K' K'' : DerivedCategory (SheafOfModules.DerivedMonoidal.Mod X.sheaf)} (M : DerivedCategory (SheafOfModules.DerivedMonoidal.Mod Y.sheaf))
+    {M' M'' : DerivedCategory (SheafOfModules.DerivedMonoidal.Mod Y.sheaf)} (φ : K' ⟶ K'') (ψ : M' ⟶ M'') :
     tensorMap W
         ((derivedPullbackFunctor p).map
           (((Stacks.SheafOfModules.derivedSheafHom X.sheaf).obj (op K)).map φ))

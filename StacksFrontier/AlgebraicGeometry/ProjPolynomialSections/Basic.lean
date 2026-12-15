@@ -114,7 +114,7 @@ universe u
 
 attribute [local instance] MvPolynomial.gradedAlgebra
 
-variable {S : Scheme.{u}} (𝒜 : GradedAlgebra S) (n : ℕ)
+variable {S : Scheme.{u}} (𝒜 : RelativeProj.GradedAlgebra S) (n : ℕ)
 
 /-- The restriction homomorphism of the structure sheaf along an inclusion of opens. -/
 public abbrev resHom {U V : S.Opens} (h : U ≤ V) : ↥Γ(S, V) →+* ↥Γ(S, U) :=
@@ -294,7 +294,7 @@ include hp in
 /-- **`Proj_S(𝒜) ≅ ℙⁿ_S` over `S`**, for a graded algebra whose section rings over the affine
 opens of the base are polynomial rings in `n + 1` variables, compatibly. -/
 public theorem exists_schemeIso :
-    ∃ e : relativeProj 𝒜 ≅ projectiveSpaceOver n S,
+    ∃ e : RelativeProjGlue.relativeProj 𝒜 ≅ projectiveSpaceOver n S,
       e.hom ≫ pullback.fst (terminal.from S)
         (terminal.from (projectiveSpaceAtUniverse.{u} n)) = relativeProjToBase 𝒜 :=
   IntegralCharts.exists_schemeIso hp.toIntegralCharts fun U => hp.isIso_chart U

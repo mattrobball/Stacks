@@ -69,25 +69,25 @@ public theorem neighbourhoodSectionsCompleteAmplePowers_zeroScheme_of_depth
     (k : Type u) [Field k] {X : Scheme.{u}} (g : X ⟶ Spec (.of k)) [IsProper g]
     (L : X.Modules) [Stacks.Ample.IsInvertibleModule X L]
     (hL : AlgebraicGeometry.Scheme.Modules.IsAmple X L) (s : Γ(L, ⊤))
-    (hdepth : DepthAddDimGtOneOutsideSupport X (zeroScheme X L s)) :
-    NeighbourhoodSectionsCompleteAmplePowers (zeroScheme X L s) := by
+    (hdepth : DepthAddDimGtOneOutsideSupport X (AlgebraicGeometry.zeroScheme X L s)) :
+    NeighbourhoodSectionsCompleteAmplePowers (AlgebraicGeometry.zeroScheme X L s) := by
   have hLs : Stacks.Ample.IsAmple X L :=
     (Stacks.PowerFamilyBridge.modulesIsAmple_iff_isAmple X L).mp hL
   obtain ⟨L₀, hL₀, hample, N, hN⟩ :=
     Stacks.Algebraization.SectionRingCone.sectionsCompleteAmplePowers_zeroScheme_of_depth k g L hL
       s hdepth
   have := hL₀
-  have : IsNoetherian X := isNoetherian_of_isProper_of_isAmple k g L hL
+  have : AlgebraicGeometry.IsNoetherian X := isNoetherian_of_isProper_of_isAmple k g L hL
   have : Stacks.Ample.IsInvertibleModule X L₀ :=
     Stacks.InvertibleBridge.stacksIsInvertible_of_algebraicGeometryIsInvertible
   refine ⟨L₀, hL₀, hample, N, fun m hm => ?_⟩
   set G := Stacks.Ample.tensorPowModule X L₀ (m : ℤ)
-  have : G.IsCoherent :=
+  have : (Root.SheafOfModules.IsCoherent G) :=
     Stacks.AlgebraicGeometry.RelativeSerreVanishing.isCoherent_tensorPowModule L₀ _
   have : AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFree.{u, u, u} G :=
     Stacks.Algebraization.isFiniteLocallyFree_tensorPowModule L₀ _
   have hGX :
-      Stacks.Algebraization.IsInfinitesimalSectionsComplete (zeroScheme X L s).subschemeι G :=
+      Stacks.Algebraization.IsInfinitesimalSectionsComplete (AlgebraicGeometry.zeroScheme X L s).subschemeι G :=
     Stacks.Algebraization.isInfinitesimalSectionsComplete_of_iso _
       (Stacks.PowerFamilyBridge.invertibleTensorPowerModuleIso X L₀ (m : ℤ)) (hN m hm)
   have hG :=
@@ -107,9 +107,9 @@ public theorem finiteEtaleColimitFullyFaithful_zeroScheme_of_depth
     (k : Type u) [Field k] {X : Scheme.{u}} (g : X ⟶ Spec (.of k)) [IsProper g]
     (L : X.Modules) [Stacks.Ample.IsInvertibleModule X L]
     (hL : AlgebraicGeometry.Scheme.Modules.IsAmple X L) (s : Γ(L, ⊤))
-    (hdepth : DepthAddDimGtTwoOutsideSupport X (zeroScheme X L s)) :
-    FiniteEtaleColimitFullyFaithful X (zeroScheme X L s) := by
-  have : IsNoetherian X := isNoetherian_of_isProper_of_isAmple k g L hL
+    (hdepth : DepthAddDimGtTwoOutsideSupport X (AlgebraicGeometry.zeroScheme X L s)) :
+    FiniteEtaleColimitFullyFaithful X (AlgebraicGeometry.zeroScheme X L s) := by
+  have : AlgebraicGeometry.IsNoetherian X := isNoetherian_of_isProper_of_isAmple k g L hL
   exact finiteEtaleColimitFullyFaithful_of_completionFullyFaithfulComplete X _
     (completionFullyFaithfulComplete_of_neighbourhoodSectionsCompleteAmplePowers _
       (neighbourhoodSectionsCompleteAmplePowers_zeroScheme_of_depth k g L hL s

@@ -47,15 +47,17 @@ identification and several of the implications between the conditions of Stacks 
 * [Stacks Project, Tag 03WG](https://stacks.math.columbia.edu/tag/03WG)
 * [Stacks Project, Tag 03WI](https://stacks.math.columbia.edu/tag/03WI)
 -/
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
     {X Y : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
 
 /-- Affineness of a morphism of algebraic spaces over `S` is the general
@@ -67,7 +69,7 @@ theorem isAffineHom_iff_holdsOnAffineBaseChange (f : X ⟶ Y) :
   refine ⟨fun h Z hZ g ↦ ?_, fun h Z g ↦ ?_⟩
   · obtain ⟨W, p, q, hpb⟩ := h ⟨Z, hZ⟩ g
     have := W.property
-    exact ⟨W.obj, q, p, hpb, W.property, isAffineHom_of_isAffine _⟩
+    exact ⟨W.obj, q, p, hpb, W.property, AlgebraicGeometry.isAffineHom_of_isAffine _⟩
   · obtain ⟨W, p, q, hpb, hW, -⟩ := h Z.obj Z.property g
     exact ⟨⟨W, hW⟩, q, p, hpb⟩
 
@@ -84,7 +86,7 @@ theorem IsAffineHom.of_isPullback {X' Y' : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u
 are affine morphisms of schemes is affine. -/
 theorem isAffineHom_of_presheaf {f : X ⟶ Y}
     (hf : (MorphismProperty.inverseImage
-      (@_root_.AlgebraicGeometry.IsAffineHom.{u} : MorphismProperty Scheme.{u})
+      (@_root_.AlgebraicGeometry.IsAffineHom.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf f) :
     IsAffineHom B S hS f :=
   (isAffineHom_iff_holdsOnAffineBaseChange f).2
@@ -92,7 +94,7 @@ theorem isAffineHom_of_presheaf {f : X ⟶ Y}
       (fun p hp hZ ↦ by
         have := hp
         have := hZ
-        exact isAffine_of_isAffineHom p) hf)
+        exact AlgebraicGeometry.isAffine_of_isAffineHom p) hf)
 
 /-- The base change of an affine morphism of algebraic spaces over `S` along an étale morphism
 from an affine object of the site is represented by an affine object of the site. -/
@@ -134,19 +136,19 @@ and the base change of `f` along `g` is representable with affine represented ba
 then `f` is representable with affine represented base changes. -/
 theorem presheaf_isAffineHom_of_surjectiveEtaleChart
     (hdesc : IsEffectiveDescentAlongSurjectiveEtale B S hS
-      (@_root_.AlgebraicGeometry.IsAffineHom.{u} : MorphismProperty Scheme.{u}))
+      (@_root_.AlgebraicGeometry.IsAffineHom.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}))
     (hX : IsAlgebraicSpace B S hS X) (hY : IsAlgebraicSpace B S hS Y) {f : X ⟶ Y}
     {V : BigFppfOver B S hS} {g : yoneda.obj V ⟶ Y}
     (hs : IsSurjective B S hS g) (he : IsEtale B S hS g)
     (hV : (MorphismProperty.inverseImage
-      (@_root_.AlgebraicGeometry.IsAffineHom.{u} : MorphismProperty Scheme.{u})
+      (@_root_.AlgebraicGeometry.IsAffineHom.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf (pullback.snd f g)) :
     yoneda.relativelyRepresentable f ∧
       (MorphismProperty.inverseImage
-        (@_root_.AlgebraicGeometry.IsAffineHom.{u} : MorphismProperty Scheme.{u})
+        (@_root_.AlgebraicGeometry.IsAffineHom.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
         (BigFppfOver.toScheme B S hS)).presheaf f := by
   have : MorphismProperty.RespectsIso
-      (@_root_.AlgebraicGeometry.IsAffineHom.{u} : MorphismProperty Scheme.{u}) :=
+      (@_root_.AlgebraicGeometry.IsAffineHom.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}) :=
     MorphismProperty.IsStableUnderBaseChange.respectsIso
   have hf := presheaf_of_surjectiveEtaleChart hdesc hX.isSheaf hY.isSheaf
     (presheafSurjective_of_isSurjective B S hS g
@@ -157,3 +159,4 @@ theorem presheaf_isAffineHom_of_surjectiveEtaleChart
 end AlgebraicGeometry.Space
 
 end
+end Stacks

@@ -125,7 +125,7 @@ trivialization `twistingSheafOverBasicOpenIsoUnit` at `d = 1`, with the exponent
 rewritten to `n`. -/
 @[ega "II 3.2.5" "special case"]
 public def twistingSheafOverBasicOpenDegreeOneIsoUnit (f : S) (hf : f ∈ 𝒮 1) (n : ℤ) :
-    (twistingSheaf 𝒮 n).over (ProjectiveSpectrum.basicOpen 𝒮 f) ≅
+    (ProjectiveSpectrum.Proj.twistingSheaf 𝒮 n).over (ProjectiveSpectrum.basicOpen 𝒮 f) ≅
       SheafOfModules.unit ((projRingSheaf 𝒮).over (ProjectiveSpectrum.basicOpen 𝒮 f)) :=
   (show n * ((1 : ℕ) : ℤ) = n by simp) ▸ twistingSheafOverBasicOpenIsoUnit 𝒮 hf n
 
@@ -133,7 +133,7 @@ public def twistingSheafOverBasicOpenDegreeOneIsoUnit (f : S) (hf : f ∈ 𝒮 1
 over its degree-zero part. -/
 public theorem isLocallyTrivial_twistingSheaf
     (h : Algebra.adjoin (𝒮 0) ((𝒮 1 : Set S)) = ⊤) (n : ℤ) :
-    Stacks.SheafOfModules.Invertible.IsLocallyTrivial (twistingSheaf 𝒮 n) :=
+    Stacks.SheafOfModules.Invertible.IsLocallyTrivial (ProjectiveSpectrum.Proj.twistingSheaf 𝒮 n) :=
   ⟨↥(𝒮 1), fun f ↦ ProjectiveSpectrum.basicOpen 𝒮 (f : S),
     coversTop_basicOpen_degreeOne 𝒮 h,
     fun f ↦ ⟨twistingSheafOverBasicOpenDegreeOneIsoUnit 𝒮 (f : S) f.property n⟩⟩
@@ -145,12 +145,12 @@ public theorem isFiniteLocallyFreeOfRank_one_twistingSheaf
     Stacks.SheafOfModules.Invertible.IsFiniteLocallyFreeOfRank
       (C := Opens (ProjectiveSpectrum.top 𝒮))
       (J := Opens.grothendieckTopology (ProjectiveSpectrum.top 𝒮))
-      (R := projRingSheaf 𝒮) (twistingSheaf 𝒮 n) 1 :=
+      (R := projRingSheaf 𝒮) (ProjectiveSpectrum.Proj.twistingSheaf 𝒮 n) 1 :=
   have := isLocallyTrivial_twistingSheaf 𝒮 h n
   Stacks.SheafOfModules.Invertible.isFiniteLocallyFreeOfRank_one_of_isLocallyTrivial
     (C := Opens (ProjectiveSpectrum.top 𝒮))
     (J := Opens.grothendieckTopology (ProjectiveSpectrum.top 𝒮))
-    (R := projRingSheaf 𝒮) (twistingSheaf 𝒮 n)
+    (R := projRingSheaf 𝒮) (ProjectiveSpectrum.Proj.twistingSheaf 𝒮 n)
 
 /-- **Every twisting sheaf on `Proj 𝒮` is invertible** when `𝒮` is generated in degree one over
 its degree-zero part. -/
@@ -158,7 +158,7 @@ public theorem isInvertible_twistingSheaf
     (h : Algebra.adjoin (𝒮 0) ((𝒮 1 : Set S)) = ⊤) (n : ℤ) :
     Stacks.SheafOfModules.IsInvertible
       (ProjectiveSpectrum.Proj.structureSheaf 𝒮).obj (projRingSheaf 𝒮).property
-      (twistingSheaf 𝒮 n) :=
+      (ProjectiveSpectrum.Proj.twistingSheaf 𝒮 n) :=
   Stacks.SheafOfModules.isInvertible_of_coversTop_iso_unit _ _ _
     (coversTop_basicOpen_degreeOne 𝒮 h)
     (fun f ↦ twistingSheafOverBasicOpenDegreeOneIsoUnit 𝒮 (f : S) f.property n)
@@ -183,7 +183,7 @@ public theorem isFiniteLocallyFreeOfRank_one_blowUpTwist (n : ℤ) :
     Stacks.SheafOfModules.Invertible.IsFiniteLocallyFreeOfRank
       (C := Opens (ProjectiveSpectrum.top (reesGrading I)))
       (J := Opens.grothendieckTopology (ProjectiveSpectrum.top (reesGrading I)))
-      (R := projRingSheaf (reesGrading I)) (twistingSheaf (reesGrading I) n) 1 :=
+      (R := projRingSheaf (reesGrading I)) (AlgebraicGeometry.ProjectiveSpectrum.Proj.twistingSheaf (reesGrading I) n) 1 :=
   isFiniteLocallyFreeOfRank_one_twistingSheaf _ (adjoin_reesGradingZero_reesGrading_one_eq_top I) n
 
 /-- **Every twist on the affine blowup is invertible**: every twisting sheaf `𝒪(n)` on
@@ -191,7 +191,7 @@ public theorem isFiniteLocallyFreeOfRank_one_blowUpTwist (n : ℤ) :
 public theorem isInvertible_blowUpTwist (n : ℤ) :
     Stacks.SheafOfModules.IsInvertible
       (ProjectiveSpectrum.Proj.structureSheaf (reesGrading I)).obj
-      (projRingSheaf (reesGrading I)).property (twistingSheaf (reesGrading I) n) :=
+      (projRingSheaf (reesGrading I)).property (AlgebraicGeometry.ProjectiveSpectrum.Proj.twistingSheaf (reesGrading I) n) :=
   isInvertible_twistingSheaf _ (adjoin_reesGradingZero_reesGrading_one_eq_top I) n
 
 end Stacks.Blowup

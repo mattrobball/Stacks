@@ -61,7 +61,7 @@ namespace ProjectiveSpectrum
 universe u w t
 
 /-- The grading action used for a naturally graded ring acting on an integer-graded module. -/
-local instance instVAddNatInt : VAdd ℕ ℤ where
+local instance _root_.Stacks.ProjectiveSpectrum.instVAddNatInt : VAdd ℕ ℤ where
   vadd n z := (n : ℤ) + z
 
 variable {S : Type u} {σ : Type w} {τ : Type t} [CommRing S]
@@ -71,26 +71,26 @@ variable {S : Type u} {σ : Type w} {τ : Type t} [CommRing S]
 
 /-- The unit of a localization, read as the image of `1` under the localization map of the
 regular module. -/
-private theorem mkLinearMap_one (f : S) :
+private theorem _root_.Stacks.ProjectiveSpectrum.mkLinearMap_one (f : S) :
     (LocalizedModule.mkLinearMap (Submonoid.powers f) S 1) = (1 : Localization.Away f) :=
   OreLocalization.one_def.symm
 
 /-- For the regular module, the restriction map `M_f → M_g` of localized modules is the
 restriction map `A_f → A_g` of localizations. -/
-theorem localizedMap_eq_localizedRingMap (f g : S)
+theorem _root_.Stacks.ProjectiveSpectrum.localizedMap_eq_localizedRingMap (f g : S)
     (hf : ∃ d : ℕ, 0 < d ∧ f ∈ 𝒜 d) (hg : ∃ d : ℕ, 0 < d ∧ g ∈ 𝒜 d)
     (hfg : ProjectiveSpectrum.basicOpen 𝒜 g ≤ ProjectiveSpectrum.basicOpen 𝒜 f)
     (z : LocalizedModule.Away f S) :
-    (moduleRestrictionMaps 𝒜 𝒨 f g hf hg hfg).localizedMap z =
-      localizedRingMap 𝒜 f g hf hg hfg z := by
+    (Stacks.ProjectiveSpectrum.moduleRestrictionMaps 𝒜 𝒨 f g hf hg hfg).localizedMap z =
+      Stacks.ProjectiveSpectrum.localizedRingMap 𝒜 f g hf hg hfg z := by
   let := Module.compHom (R := Localization.Away g) (S := Localization.Away f)
-    (LocalizedModule.Away (R := S) g S) (localizedRingMap 𝒜 f g hf hg hfg).toRingHom
+    (LocalizedModule.Away (R := S) g S) (Stacks.ProjectiveSpectrum.localizedRingMap 𝒜 f g hf hg hfg).toRingHom
   have h1 : z = z • (LocalizedModule.mkLinearMap (Submonoid.powers f) S 1) := by
-    rw [mkLinearMap_one]
+    rw [Stacks.ProjectiveSpectrum.mkLinearMap_one]
     exact (mul_one z).symm
-  rw [h1, LinearMap.map_smul, (moduleRestrictionMaps 𝒜 𝒨 f g hf hg hfg).map_mk 1,
-    mkLinearMap_one, mkLinearMap_one]
-  exact (mul_one _).trans (congrArg (localizedRingMap 𝒜 f g hf hg hfg) (mul_one z)).symm
+  rw [h1, LinearMap.map_smul, (Stacks.ProjectiveSpectrum.moduleRestrictionMaps 𝒜 𝒨 f g hf hg hfg).map_mk 1,
+    Stacks.ProjectiveSpectrum.mkLinearMap_one, Stacks.ProjectiveSpectrum.mkLinearMap_one]
+  exact (mul_one _).trans (congrArg (Stacks.ProjectiveSpectrum.localizedRingMap 𝒜 f g hf hg hfg) (mul_one z)).symm
 
 end ProjectiveSpectrum
 
@@ -107,16 +107,16 @@ variable {A : Type u} {σ : Type u} [CommRing A] [SetLike σ A] [AddSubgroupClas
 
 /-- `ψ f` is homogeneous of positive degree as soon as `f` is. -/
 theorem exists_psi_mem {d : ℕ} (hf : f ∈ 𝒜 d) (hd : 0 < d) :
-    ∃ e : ℕ, 0 < e ∧ psi 𝒜 f ∈ grading 𝒜 e :=
+    ∃ e : ℕ, 0 < e ∧ psi 𝒜 f ∈ Truncation.grading 𝒜 e :=
   ⟨d, hd, GradedRingHom.map_mem (psi 𝒜) hf⟩
 
 /-- `ψ` carries an inclusion of standard opens of `P` to one of standard opens of `L`. -/
 theorem basicOpen_psi_le {d e : ℕ} (hf : f ∈ 𝒜 d) (hd : 0 < d) (hg : g ∈ 𝒜 e) (he : 0 < e)
     (hfg : ProjectiveSpectrum.basicOpen 𝒜 g ≤ ProjectiveSpectrum.basicOpen 𝒜 f) :
-    ProjectiveSpectrum.basicOpen (grading 𝒜) (psi 𝒜 g) ≤
-      ProjectiveSpectrum.basicOpen (grading 𝒜) (psi 𝒜 f) := by
-  change AlgebraicGeometry.Proj.basicOpen (grading 𝒜) (psi 𝒜 g) ≤
-    AlgebraicGeometry.Proj.basicOpen (grading 𝒜) (psi 𝒜 f)
+    ProjectiveSpectrum.basicOpen (Truncation.grading 𝒜) (psi 𝒜 g) ≤
+      ProjectiveSpectrum.basicOpen (Truncation.grading 𝒜) (psi 𝒜 f) := by
+  change AlgebraicGeometry.Proj.basicOpen (Truncation.grading 𝒜) (psi 𝒜 g) ≤
+    AlgebraicGeometry.Proj.basicOpen (Truncation.grading 𝒜) (psi 𝒜 f)
   rw [← pi_preimage_basicOpen 𝒜 f d hf hd, ← pi_preimage_basicOpen 𝒜 g e hg he]
   exact fun x hx => hfg hx
 
@@ -124,10 +124,10 @@ theorem basicOpen_psi_le {d e : ℕ} (hf : f ∈ 𝒜 d) (hd : 0 < d) (hg : g �
 
 /-- Restriction maps of the structure sheaf of `L` only depend on their source and target. -/
 private theorem presheaf_map_hom_congr
-    {X Y : ((AlgebraicGeometry.Proj (grading 𝒜)).Opens)ᵒᵖ} (a b : X ⟶ Y)
-    (x : (AlgebraicGeometry.Proj (grading 𝒜)).presheaf.obj X) :
-    ((AlgebraicGeometry.Proj (grading 𝒜)).presheaf.map a).hom x =
-      ((AlgebraicGeometry.Proj (grading 𝒜)).presheaf.map b).hom x := by
+    {X Y : ((AlgebraicGeometry.Proj (Truncation.grading 𝒜)).Opens)ᵒᵖ} (a b : X ⟶ Y)
+    (x : (AlgebraicGeometry.Proj (Truncation.grading 𝒜)).presheaf.obj X) :
+    ((AlgebraicGeometry.Proj (Truncation.grading 𝒜)).presheaf.map a).hom x =
+      ((AlgebraicGeometry.Proj (Truncation.grading 𝒜)).presheaf.map b).hom x := by
   rw [Subsingleton.elim a b]
 
 /-- The degreewise inclusion commutes with restriction between two standard opens, read in the
@@ -141,7 +141,7 @@ theorem coneTwistAwayHom_degreeZeroRingMap (m : ℕ) {d e : ℕ} (hf : f ∈ �
       (op (ProjectiveSpectrum.basicOpen 𝒜 f))) :
     coneTwistAwayHom 𝒜 m e hg he
         (((ProjectiveSpectrum.Proj.twistingSheaf 𝒜 (m : ℤ)).val.map (homOfLE hfg).op).hom s) =
-      ProjectiveSpectrum.degreeZeroRingMap (grading 𝒜) (psi 𝒜 f) (psi 𝒜 g)
+      ProjectiveSpectrum.degreeZeroRingMap (Truncation.grading 𝒜) (psi 𝒜 f) (psi 𝒜 g)
         (exists_psi_mem 𝒜 hf hd) (exists_psi_mem 𝒜 hg he)
         (basicOpen_psi_le 𝒜 hf hd hg he hfg) (coneTwistAwayHom 𝒜 m d hf hd s) := by
   refine awayToLocalization_injective 𝒜 e hg ?_
@@ -166,23 +166,23 @@ of `B` with the restriction map of `𝒪_L`. -/
 theorem awayToSection_degreeZeroRingMap_psi {d e : ℕ} (hf : f ∈ 𝒜 d) (hd : 0 < d) (hg : g ∈ 𝒜 e)
     (he : 0 < e)
     (hfg : ProjectiveSpectrum.basicOpen 𝒜 g ≤ ProjectiveSpectrum.basicOpen 𝒜 f)
-    (z : HomogeneousLocalization.Away (grading 𝒜) (psi 𝒜 f)) :
-    (AlgebraicGeometry.Proj.awayToSection (grading 𝒜) (psi 𝒜 g)).hom
-        (ProjectiveSpectrum.degreeZeroRingMap (grading 𝒜) (psi 𝒜 f) (psi 𝒜 g)
+    (z : HomogeneousLocalization.Away (Truncation.grading 𝒜) (psi 𝒜 f)) :
+    (AlgebraicGeometry.Proj.awayToSection (Truncation.grading 𝒜) (psi 𝒜 g)).hom
+        (ProjectiveSpectrum.degreeZeroRingMap (Truncation.grading 𝒜) (psi 𝒜 f) (psi 𝒜 g)
           (exists_psi_mem 𝒜 hf hd) (exists_psi_mem 𝒜 hg he)
           (basicOpen_psi_le 𝒜 hf hd hg he hfg) z) =
-      ((AlgebraicGeometry.Proj (grading 𝒜)).presheaf.map
+      ((AlgebraicGeometry.Proj (Truncation.grading 𝒜)).presheaf.map
           (homOfLE (basicOpen_psi_le 𝒜 hf hd hg he hfg)).op).hom
-        ((AlgebraicGeometry.Proj.awayToSection (grading 𝒜) (psi 𝒜 f)).hom z) := by
-  have h := ProjectiveSpectrum.basicOpenIsoAway_restrict (grading 𝒜) (psi 𝒜 f) (psi 𝒜 g) d e
+        ((AlgebraicGeometry.Proj.awayToSection (Truncation.grading 𝒜) (psi 𝒜 f)).hom z) := by
+  have h := ProjectiveSpectrum.basicOpenIsoAway_restrict (Truncation.grading 𝒜) (psi 𝒜 f) (psi 𝒜 g) d e
     (GradedRingHom.map_mem (psi 𝒜) hf) hd (GradedRingHom.map_mem (psi 𝒜) hg) he
     (basicOpen_psi_le 𝒜 hf hd hg he hfg)
   rw [AlgebraicGeometry.Proj.basicOpenIsoAway_hom,
     AlgebraicGeometry.Proj.basicOpenIsoAway_hom] at h
   exact congrArg (fun φ : CommRingCat.of
-    (HomogeneousLocalization.Away (grading 𝒜) (psi 𝒜 f)) ⟶
-      Γ(AlgebraicGeometry.Proj (grading 𝒜),
-        AlgebraicGeometry.Proj.basicOpen (grading 𝒜) (psi 𝒜 g)) =>
+    (HomogeneousLocalization.Away (Truncation.grading 𝒜) (psi 𝒜 f)) ⟶
+      Γ(AlgebraicGeometry.Proj (Truncation.grading 𝒜),
+        AlgebraicGeometry.Proj.basicOpen (Truncation.grading 𝒜) (psi 𝒜 g)) =>
     CommRingCat.Hom.hom φ z) h
 
 /-- The local degreewise inclusion commutes with restriction to a smaller standard open. -/
@@ -195,42 +195,42 @@ theorem coneTwistApp_restrict (m : ℕ) {d e : ℕ} (hf : f ∈ 𝒜 d) (hd : 0 
       (op (ProjectiveSpectrum.basicOpen 𝒜 f))) :
     (coneTwistApp 𝒜 m e hg he).hom
         (((ProjectiveSpectrum.Proj.twistingSheaf 𝒜 (m : ℤ)).val.map (homOfLE hfg).op).hom s) =
-      ((Stacks.Morphisms.pushforwardStructureSheaf (pi 𝒜)).val.map (homOfLE hfg).op).hom
+      ((Stacks.Morphisms.pushforwardStructureSheaf (ProjAndSpecTruncation.pi 𝒜)).val.map (homOfLE hfg).op).hom
         ((coneTwistApp 𝒜 m d hf hd).hom s) := by
   have hψfg := basicOpen_psi_le 𝒜 hf hd hg he hfg
-  have hcomp : ∀ {X Y Z : ((AlgebraicGeometry.Proj (grading 𝒜)).Opens)ᵒᵖ} (a : X ⟶ Y) (b : Y ⟶ Z)
-      (x : (AlgebraicGeometry.Proj (grading 𝒜)).presheaf.obj X),
-      ((AlgebraicGeometry.Proj (grading 𝒜)).presheaf.map b).hom
-          (((AlgebraicGeometry.Proj (grading 𝒜)).presheaf.map a).hom x) =
-        ((AlgebraicGeometry.Proj (grading 𝒜)).presheaf.map (a ≫ b)).hom x := by
+  have hcomp : ∀ {X Y Z : ((AlgebraicGeometry.Proj (Truncation.grading 𝒜)).Opens)ᵒᵖ} (a : X ⟶ Y) (b : Y ⟶ Z)
+      (x : (AlgebraicGeometry.Proj (Truncation.grading 𝒜)).presheaf.obj X),
+      ((AlgebraicGeometry.Proj (Truncation.grading 𝒜)).presheaf.map b).hom
+          (((AlgebraicGeometry.Proj (Truncation.grading 𝒜)).presheaf.map a).hom x) =
+        ((AlgebraicGeometry.Proj (Truncation.grading 𝒜)).presheaf.map (a ≫ b)).hom x := by
     intro X Y Z a b x
-    rw [(AlgebraicGeometry.Proj (grading 𝒜)).presheaf.map_comp]
+    rw [(AlgebraicGeometry.Proj (Truncation.grading 𝒜)).presheaf.map_comp]
     rfl
   have hL : (coneTwistApp 𝒜 m e hg he).hom
         (((ProjectiveSpectrum.Proj.twistingSheaf 𝒜 (m : ℤ)).val.map (homOfLE hfg).op).hom s) =
-      ((AlgebraicGeometry.Proj (grading 𝒜)).presheaf.map ((homOfLE hψfg).op ≫
+      ((AlgebraicGeometry.Proj (Truncation.grading 𝒜)).presheaf.map ((homOfLE hψfg).op ≫
           (eqToHom (pi_preimage_basicOpen 𝒜 g e hg he)).op)).hom
-        ((AlgebraicGeometry.Proj.awayToSection (grading 𝒜) (psi 𝒜 f)).hom
+        ((AlgebraicGeometry.Proj.awayToSection (Truncation.grading 𝒜) (psi 𝒜 f)).hom
           (coneTwistAwayHom 𝒜 m d hf hd s)) := by
     refine (coneTwistApp_apply 𝒜 m e hg he _).trans ?_
-    refine Eq.trans (congrArg (fun w => ((AlgebraicGeometry.Proj (grading 𝒜)).presheaf.map
+    refine Eq.trans (congrArg (fun w => ((AlgebraicGeometry.Proj (Truncation.grading 𝒜)).presheaf.map
         (eqToHom (pi_preimage_basicOpen 𝒜 g e hg he)).op).hom
-        ((AlgebraicGeometry.Proj.awayToSection (grading 𝒜) (psi 𝒜 g)).hom w))
+        ((AlgebraicGeometry.Proj.awayToSection (Truncation.grading 𝒜) (psi 𝒜 g)).hom w))
       (coneTwistAwayHom_degreeZeroRingMap 𝒜 m hf hd hg he hfg s)) ?_
     rw [awayToSection_degreeZeroRingMap_psi 𝒜 hf hd hg he hfg]
     exact hcomp _ _ _
-  have hR : ((Stacks.Morphisms.pushforwardStructureSheaf (pi 𝒜)).val.map (homOfLE hfg).op).hom
+  have hR : ((Stacks.Morphisms.pushforwardStructureSheaf (ProjAndSpecTruncation.pi 𝒜)).val.map (homOfLE hfg).op).hom
         ((coneTwistApp 𝒜 m d hf hd).hom s) =
-      ((AlgebraicGeometry.Proj (grading 𝒜)).presheaf.map
+      ((AlgebraicGeometry.Proj (Truncation.grading 𝒜)).presheaf.map
           ((eqToHom (pi_preimage_basicOpen 𝒜 f d hf hd)).op ≫
-            ((Opens.map (pi 𝒜).base).map (homOfLE hfg)).op)).hom
-        ((AlgebraicGeometry.Proj.awayToSection (grading 𝒜) (psi 𝒜 f)).hom
+            ((Opens.map (ProjAndSpecTruncation.pi 𝒜).base).map (homOfLE hfg)).op)).hom
+        ((AlgebraicGeometry.Proj.awayToSection (Truncation.grading 𝒜) (psi 𝒜 f)).hom
           (coneTwistAwayHom 𝒜 m d hf hd s)) := by
     refine Eq.trans (congrArg
-      ((Stacks.Morphisms.pushforwardStructureSheaf (pi 𝒜)).val.map (homOfLE hfg).op).hom
+      ((Stacks.Morphisms.pushforwardStructureSheaf (ProjAndSpecTruncation.pi 𝒜)).val.map (homOfLE hfg).op).hom
       (coneTwistApp_apply 𝒜 m d hf hd s)) ?_
     exact hcomp (eqToHom (pi_preimage_basicOpen 𝒜 f d hf hd)).op
-      ((Opens.map (pi 𝒜).base).map (homOfLE hfg)).op _
+      ((Opens.map (ProjAndSpecTruncation.pi 𝒜).base).map (homOfLE hfg)).op _
   refine hL.trans (Eq.trans ?_ hR.symm)
   exact presheaf_map_hom_congr 𝒜 _ _ _
 
@@ -243,9 +243,9 @@ theorem coneTwistApp_degree_indep (m : ℕ) {d d' : ℕ} (hf : f ∈ 𝒜 d) (hd
     coneTwistApp 𝒜 m d hf hd = coneTwistApp 𝒜 m d' hf' hd' := by
   refine ConcreteCategory.hom_ext _ _ fun s => (coneTwistApp_apply 𝒜 m d hf hd s).trans
     (Eq.trans ?_ (coneTwistApp_apply 𝒜 m d' hf' hd' s).symm)
-  refine Eq.trans (congrArg (fun w => ((AlgebraicGeometry.Proj (grading 𝒜)).presheaf.map
+  refine Eq.trans (congrArg (fun w => ((AlgebraicGeometry.Proj (Truncation.grading 𝒜)).presheaf.map
       (eqToHom (pi_preimage_basicOpen 𝒜 f d hf hd)).op).hom
-      ((AlgebraicGeometry.Proj.awayToSection (grading 𝒜) (psi 𝒜 f)).hom w))
+      ((AlgebraicGeometry.Proj.awayToSection (Truncation.grading 𝒜) (psi 𝒜 f)).hom w))
     (awayGradingEquivSectionsTwist_symm_degree_indep 𝒜 hf hd hf' hd' m s)) ?_
   exact presheaf_map_hom_congr 𝒜 _ _ _
 
@@ -260,7 +260,7 @@ degree for it chosen. -/
 def coneTwistStandardOpenApp (m : ℕ) (p : PositiveElem 𝒜) :
     (ProjectiveSpectrum.Proj.twistingSheaf 𝒜 (m : ℤ)).val.obj
         (op (positiveBasicOpen 𝒜 p)) ⟶
-      (Stacks.Morphisms.pushforwardStructureSheaf (pi 𝒜)).val.obj
+      (Stacks.Morphisms.pushforwardStructureSheaf (ProjAndSpecTruncation.pi 𝒜)).val.obj
         (op (positiveBasicOpen 𝒜 p)) :=
   coneTwistApp 𝒜 m (Classical.choose p.property) (Classical.choose_spec p.property).2
     (Classical.choose_spec p.property).1
@@ -269,7 +269,7 @@ def coneTwistStandardOpenApp (m : ℕ) (p : PositiveElem 𝒜) :
 positive-degree standard opens, together with their compatibility with restriction. -/
 def coneTwistStandardOpenHomData (m : ℕ) :
     StandardOpenHomData 𝒜 (ProjectiveSpectrum.Proj.twistGrading (S := A) 𝒜 (m : ℤ))
-      (Stacks.Morphisms.pushforwardStructureSheaf (pi 𝒜)) where
+      (Stacks.Morphisms.pushforwardStructureSheaf (ProjAndSpecTruncation.pi 𝒜)) where
   app := coneTwistStandardOpenApp 𝒜 m
   app_restrict p q h s :=
     coneTwistApp_restrict 𝒜 m (Classical.choose_spec p.property).2
@@ -283,9 +283,9 @@ elements. -/
 O_P-modules, for the truncation cone and a nonnegative degree m"]
 def coneTwistHom (m : ℕ) :
     ProjectiveSpectrum.Proj.twistingSheaf 𝒜 (m : ℤ) ⟶
-      Stacks.Morphisms.pushforwardStructureSheaf (pi 𝒜) :=
+      Stacks.Morphisms.pushforwardStructureSheaf (ProjAndSpecTruncation.pi 𝒜) :=
   homOfStandardOpenHomData 𝒜 (ProjectiveSpectrum.Proj.twistGrading (S := A) 𝒜 (m : ℤ))
-    (Stacks.Morphisms.pushforwardStructureSheaf (pi 𝒜)) (coneTwistStandardOpenHomData 𝒜 m)
+    (Stacks.Morphisms.pushforwardStructureSheaf (ProjAndSpecTruncation.pi 𝒜)) (coneTwistStandardOpenHomData 𝒜 m)
 
 /-- A morphism out of the `m`-th twist which is the morphism glued from standard-open data
 takes, on the standard open of a positive-degree homogeneous element, the value of the data there.
@@ -328,7 +328,7 @@ negative one. -/
 @[stacks 0EKG "the inclusion of each homogeneous piece of the nonnegative twist algebra in \
 pi_* O_L, for the truncation cone"]
 def coneIota : ∀ n : ℤ, nonnegTwistingSheaf 𝒜 n ⟶
-    Stacks.Morphisms.pushforwardStructureSheaf (pi 𝒜)
+    Stacks.Morphisms.pushforwardStructureSheaf (ProjAndSpecTruncation.pi 𝒜)
   | (m : ℕ) => coneTwistHom 𝒜 m
   | .negSucc k =>
     (isZero_nonnegTwistingSheaf 𝒜 (Int.negSucc_lt_zero k)).to_ _

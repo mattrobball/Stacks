@@ -29,22 +29,24 @@ to the image of `i` as the fibred category of `i^op ⋙ F`.
 * [Stacks Project, Tag 02XV](https://stacks.math.columbia.edu/tag/02XV)
 -/
 
+namespace Stacks
 @[expose] public section
 
 namespace CategoryTheory
+open scoped _root_.CategoryTheory
 
 universe v₁ u₁ v₂ u₂ v₃ u₃
 
-open Opposite Pseudofunctor
-open scoped Pseudofunctor.CoGrothendieck
+open Opposite _root_.CategoryTheory.Pseudofunctor
+open scoped _root_.CategoryTheory.Pseudofunctor.CoGrothendieck
 
 namespace PresheafOfCategories
 
-attribute [local implicit_reducible] Functor.toPseudofunctor'
-  pseudofunctorOfIsLocallyDiscrete Quiver.Hom.toLoc
+attribute [local implicit_reducible] CategoryTheory.Functor.toPseudofunctor'
+  CategoryTheory.pseudofunctorOfIsLocallyDiscrete Quiver.Hom.toLoc
 
-variable {𝒞 : Type u₁} [Category.{v₁} 𝒞] {𝒟 : Type u₃} [Category.{v₃} 𝒟]
-  (i : 𝒞 ⥤ 𝒟) (F : 𝒟ᵒᵖ ⥤ Cat.{v₂, u₂})
+variable {𝒞 : Type u₁} [CategoryTheory.Category.{v₁} 𝒞] {𝒟 : Type u₃} [CategoryTheory.Category.{v₃} 𝒟]
+  (i : 𝒞 ⥤ 𝒟) (F : 𝒟ᵒᵖ ⥤ CategoryTheory.Cat.{v₂, u₂})
 
 /-- **The fibred category of a restricted presheaf of categories maps to that of the presheaf.**
 On objects it is `(T, x) ↦ (i T, x)` and on morphisms `(g, φ) ↦ (i g, φ)`, both well typed
@@ -72,3 +74,4 @@ end PresheafOfCategories
 end CategoryTheory
 
 end
+end Stacks

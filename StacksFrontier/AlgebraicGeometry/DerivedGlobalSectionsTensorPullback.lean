@@ -35,9 +35,10 @@ the one along `j` built from `φ` is the map along `j ≫ i`.
 * [Stacks Project, Tag 0DID](https://stacks.math.columbia.edu/tag/0DID)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite TopologicalSpace
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite _root_.TopologicalSpace
 open RingedSpaceModuleAdjunction
 open Stacks.Cohomology.DerivedAdjunctionOnRingedSpaces
   (derivedPushforward derivedPullback derivedAdjunction)
@@ -45,11 +46,12 @@ open Stacks.Cohomology.DerivedAdjunctionOnRingedSpaces
 universe u
 
 namespace AlgebraicGeometry.LerayOver
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] HasDerivedCategory.standard
 
 /-- The derived tensor product `- ⊗^L -` on `D(𝒪_X)` of [Stacks, Tag 06YU]. -/
-def tensor (X : Scheme.{u}) :
+def tensor (X : AlgebraicGeometry.Scheme.{u}) :
     DerivedCategory (SheafOfModules.{u} (structureSheafRing X.toRingedSpace)) ⥤
       DerivedCategory (SheafOfModules.{u} (structureSheafRing X.toRingedSpace)) ⥤
         DerivedCategory (SheafOfModules.{u} (structureSheafRing X.toRingedSpace)) :=
@@ -189,7 +191,7 @@ end Abstract
 
 section Pullback
 
-variable {X X' : Scheme.{u}} (g : X' ⟶ X)
+variable {X X' : AlgebraicGeometry.Scheme.{u}} (g : X' ⟶ X)
 
 /-- **The pullback-tensor comparison of [Stacks, Tag 079U]**,
 `Lg^*(G ⊗^L E) ⟶ Lg^* G ⊗^L Lg^* E`. -/
@@ -236,7 +238,7 @@ end Pullback
 
 section Composite
 
-variable {X X' X'' : Scheme.{u}} (i : X' ⟶ X) (j : X'' ⟶ X')
+variable {X X' X'' : AlgebraicGeometry.Scheme.{u}} (i : X' ⟶ X) (j : X'' ⟶ X')
 
 /-- **The pullback-tensor comparison is compatible with composition**
 ([Stacks, Tag 079U] and [Stacks, Tag 0D5S]). -/
@@ -308,9 +310,9 @@ end Composite
 
 section Map
 
-variable {A B : Type u} [CommRing A] [CommRing B] (φ : A →+* B) {X X' : Scheme.{u}}
-  (f : X ⟶ Spec (CommRingCat.of A)) (f' : X' ⟶ Spec (CommRingCat.of B)) (g : X' ⟶ X)
-  (w : g ≫ f = f' ≫ Spec.map (CommRingCat.ofHom φ))
+variable {A B : Type u} [CommRing A] [CommRing B] (φ : A →+* B) {X X' : AlgebraicGeometry.Scheme.{u}}
+  (f : X ⟶ AlgebraicGeometry.Spec (CommRingCat.of A)) (f' : X' ⟶ AlgebraicGeometry.Spec (CommRingCat.of B)) (g : X' ⟶ X)
+  (w : g ≫ f = f' ≫ AlgebraicGeometry.Spec.map (CommRingCat.ofHom φ))
 
 /-- **The map `RΓ_A(X, G ⊗^L E) ⟶ RΓ_B(X', K' ⊗^L Lg^* E)` determined by `β : Lg^* G ⟶ K'`**:
 pull derived global sections back along `g`, identify `Lg^*(G ⊗^L E)` with
@@ -365,7 +367,7 @@ end Map
 
 section PullbackComp
 
-variable {X X' X'' : Scheme.{u}} (i : X' ⟶ X) (j : X'' ⟶ X') (h : X'' ⟶ X) (hh : j ≫ i = h)
+variable {X X' X'' : AlgebraicGeometry.Scheme.{u}} (i : X' ⟶ X) (j : X'' ⟶ X') (h : X'' ⟶ X) (hh : j ≫ i = h)
 
 /-- `Lj^* Li^* E ⟶ Lh^* E` for `h = j ≫ i`, the composition isomorphism of derived pullbacks. -/
 def pullbackCompMap
@@ -386,12 +388,12 @@ section MapComp
 
 variable {A B C : Type u} [CommRing A] [CommRing B] [CommRing C] (ψ : A →+* B) (χ : B →+* C)
   (ψ' : A →+* C) (hψ' : ψ' = χ.comp ψ)
-  {X X' X'' : Scheme.{u}} (f : X ⟶ Spec (CommRingCat.of A)) (f' : X' ⟶ Spec (CommRingCat.of B))
-  (f'' : X'' ⟶ Spec (CommRingCat.of C)) (i : X' ⟶ X) (j : X'' ⟶ X') (h : X'' ⟶ X)
+  {X X' X'' : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ AlgebraicGeometry.Spec (CommRingCat.of A)) (f' : X' ⟶ AlgebraicGeometry.Spec (CommRingCat.of B))
+  (f'' : X'' ⟶ AlgebraicGeometry.Spec (CommRingCat.of C)) (i : X' ⟶ X) (j : X'' ⟶ X') (h : X'' ⟶ X)
   (hh : j ≫ i = h)
-  (wi : i ≫ f = f' ≫ Spec.map (CommRingCat.ofHom ψ))
-  (wj : j ≫ f' = f'' ≫ Spec.map (CommRingCat.ofHom χ))
-  (wh : h ≫ f = f'' ≫ Spec.map (CommRingCat.ofHom ψ'))
+  (wi : i ≫ f = f' ≫ AlgebraicGeometry.Spec.map (CommRingCat.ofHom ψ))
+  (wj : j ≫ f' = f'' ≫ AlgebraicGeometry.Spec.map (CommRingCat.ofHom χ))
+  (wh : h ≫ f = f'' ≫ AlgebraicGeometry.Spec.map (CommRingCat.ofHom ψ'))
 
 /-- **The transition map** `RΓ_B(X', K' ⊗^L Li^* E) ⟶ RΓ_C(X'', K'' ⊗^L Lh^* E)` determined by
 `φ : Lj^* K' ⟶ K''`, for `h = j ≫ i`. -/
@@ -440,3 +442,4 @@ end MapComp
 end AlgebraicGeometry.LerayOver
 
 end
+end Stacks

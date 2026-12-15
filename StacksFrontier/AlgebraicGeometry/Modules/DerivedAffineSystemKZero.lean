@@ -63,7 +63,7 @@ variable {𝒜 : Type*} [Category 𝒜] [Abelian 𝒜]
 
 /-- A telescoping identity in an abelian group: if `t₀ = k₀` and `tⱼ₊₁ = kⱼ₊₁ + kⱼ`, the
 alternating sum of the `tⱼ` for `j ≤ N` is `(-1)ᴺ k_N`. -/
-theorem sum_range_neg_one_pow_zsmul_telescope {G : Type*} [AddCommGroup G] (t k : ℕ → G)
+theorem _root_.Stacks.KZero.sum_range_neg_one_pow_zsmul_telescope {G : Type*} [AddCommGroup G] (t k : ℕ → G)
     (h0 : t 0 = k 0) (hs : ∀ j, t (j + 1) = k (j + 1) + k j) (N : ℕ) :
     ∑ j ∈ Finset.range (N + 1), (-1 : ℤ) ^ j • t j = (-1 : ℤ) ^ N • k N := by
   induction N with
@@ -74,32 +74,32 @@ theorem sum_range_neg_one_pow_zsmul_telescope {G : Type*} [AddCommGroup G] (t k 
 
 /-- For an exact sequence `X₁ → X₂ → X₃`, the class of `X₂` is the sum of the classes of the images
 of the two maps. -/
-private theorem mk_eq_image_add_image_of_exact (S : ShortComplex 𝒜) (hS : S.Exact) :
-    mk 𝒜 S.X₂ = mk 𝒜 (Abelian.image S.f) + mk 𝒜 (Abelian.image S.g) := by
-  rw [mk_eq_kernel_add_image S.g, ← mk_image_eq_mk_kernel _ hS]
+private theorem _root_.Stacks.KZero.mk_eq_image_add_image_of_exact (S : ShortComplex 𝒜) (hS : S.Exact) :
+    Stacks.KZero.mk 𝒜 S.X₂ = Stacks.KZero.mk 𝒜 (Abelian.image S.f) + Stacks.KZero.mk 𝒜 (Abelian.image S.g) := by
+  rw [Stacks.KZero.mk_eq_kernel_add_image S.g, ← Stacks.KZero.mk_image_eq_mk_kernel _ hS]
 
 /-- **The Euler characteristic of a long exact sequence vanishes.** For a long exact sequence
 `⋯ → Aⱼ →aⱼ Bⱼ →bⱼ Cⱼ →dⱼ₋₁ Aⱼ₋₁ → ⋯ → A₀ → B₀ → C₀ → 0` in an abelian category with
 `C_{N+1} = 0`, the alternating sum `∑_{j ≤ N} (-1)ʲ ([Aⱼ] - [Bⱼ] + [Cⱼ])` vanishes in `K₀`. -/
-theorem sum_range_neg_one_pow_zsmul_eq_zero {A B C : ℕ → 𝒜} (a : ∀ j, A j ⟶ B j)
+theorem _root_.Stacks.KZero.sum_range_neg_one_pow_zsmul_eq_zero {A B C : ℕ → 𝒜} (a : ∀ j, A j ⟶ B j)
     (b : ∀ j, B j ⟶ C j) (d : ∀ j, C (j + 1) ⟶ A j) (hab : ∀ j, a j ≫ b j = 0)
     (hbd : ∀ j, b (j + 1) ≫ d j = 0) (hda : ∀ j, d j ≫ a j = 0)
     (h₂ : ∀ j, (ShortComplex.mk _ _ (hab j)).Exact)
     (h₃ : ∀ j, (ShortComplex.mk _ _ (hbd j)).Exact)
     (h₁ : ∀ j, (ShortComplex.mk _ _ (hda j)).Exact) [Epi (b 0)] (N : ℕ)
     (hN : IsZero (C (N + 1))) :
-    ∑ j ∈ Finset.range (N + 1), (-1 : ℤ) ^ j • (mk 𝒜 (A j) - mk 𝒜 (B j) + mk 𝒜 (C j)) = 0 := by
-  have hC0 : mk 𝒜 (C 0) = mk 𝒜 (Abelian.image (b 0)) := by
-    rw [mk_eq_image_add_cokernel (b 0), mk_eq_zero_of_isZero (isZero_cokernel_of_epi _),
+    ∑ j ∈ Finset.range (N + 1), (-1 : ℤ) ^ j • (Stacks.KZero.mk 𝒜 (A j) - Stacks.KZero.mk 𝒜 (B j) + Stacks.KZero.mk 𝒜 (C j)) = 0 := by
+  have hC0 : Stacks.KZero.mk 𝒜 (C 0) = Stacks.KZero.mk 𝒜 (Abelian.image (b 0)) := by
+    rw [Stacks.KZero.mk_eq_image_add_cokernel (b 0), Stacks.KZero.mk_eq_zero_of_isZero (isZero_cokernel_of_epi _),
       add_zero]
-  rw [sum_range_neg_one_pow_zsmul_telescope _ (fun j => mk 𝒜 (Abelian.image (d j)))
-    (by rw [mk_eq_image_add_image_of_exact _ (h₁ 0), mk_eq_image_add_image_of_exact _ (h₂ 0), hC0]
+  rw [Stacks.KZero.sum_range_neg_one_pow_zsmul_telescope _ (fun j => Stacks.KZero.mk 𝒜 (Abelian.image (d j)))
+    (by rw [Stacks.KZero.mk_eq_image_add_image_of_exact _ (h₁ 0), Stacks.KZero.mk_eq_image_add_image_of_exact _ (h₂ 0), hC0]
         abel)
     (fun j => by
-      rw [mk_eq_image_add_image_of_exact _ (h₁ (j + 1)),
-        mk_eq_image_add_image_of_exact _ (h₂ (j + 1)), mk_eq_image_add_image_of_exact _ (h₃ j)]
+      rw [Stacks.KZero.mk_eq_image_add_image_of_exact _ (h₁ (j + 1)),
+        Stacks.KZero.mk_eq_image_add_image_of_exact _ (h₂ (j + 1)), Stacks.KZero.mk_eq_image_add_image_of_exact _ (h₃ j)]
       abel) N,
-    mk_eq_zero_of_isZero (hN.of_epi (Abelian.factorThruImage (d N))), smul_zero]
+    Stacks.KZero.mk_eq_zero_of_isZero (hN.of_epi (Abelian.factorThruImage (d N))), smul_zero]
 
 end KZero
 
@@ -108,14 +108,14 @@ namespace Stacks.Chow
 variable {X : Scheme.{u}}
 
 /-- A coherent `𝒪_X`-module supported in a set `T`, as an object of `Coh_T(X)`. -/
-def coherentSupportedInMk {T : Set X} (M : X.Modules) (hM : _root_.SheafOfModules.IsCoherent M)
+def coherentSupportedInMk {T : Set X} (M : X.Modules) (hM : Root.SheafOfModules.IsCoherent M)
     (hT : SheafOfModules.supp M ⊆ T) : (coherentSupportedIn T).FullSubcategory :=
   ⟨⟨M, ⟨hM.isFiniteType, hM.kernel_isFiniteType⟩⟩, hT⟩
 
 /-- The underlying `𝒪_X`-module of `coherentSupportedInMk M`. -/
 @[simp]
 lemma coherentSupportedInMk_obj_obj {T : Set X} (M : X.Modules)
-    (hM : _root_.SheafOfModules.IsCoherent M) (hT : SheafOfModules.supp M ⊆ T) :
+    (hM : Root.SheafOfModules.IsCoherent M) (hT : SheafOfModules.supp M ⊆ T) :
     (coherentSupportedInMk M hM hT).obj.obj = M :=
   rfl
 
@@ -132,9 +132,9 @@ theorem sum_range_neg_one_pow_zsmul_supportedCoherentKZero_eq_zero {W : Closeds 
     (hda : ∀ j, d j ≫ a j = 0) (h₂ : ∀ j, (ShortComplex.mk _ _ (hab j)).Exact)
     (h₃ : ∀ j, (ShortComplex.mk _ _ (hbd j)).Exact)
     (h₁ : ∀ j, (ShortComplex.mk _ _ (hda j)).Exact) (hb : Epi (b 0))
-    (hA : ∀ j, _root_.SheafOfModules.IsCoherent (A j))
-    (hB : ∀ j, _root_.SheafOfModules.IsCoherent (B j))
-    (hC : ∀ j, _root_.SheafOfModules.IsCoherent (C j))
+    (hA : ∀ j, Root.SheafOfModules.IsCoherent (A j))
+    (hB : ∀ j, Root.SheafOfModules.IsCoherent (B j))
+    (hC : ∀ j, Root.SheafOfModules.IsCoherent (C j))
     (hsA : ∀ j, SheafOfModules.supp (A j) ⊆ W) (hsB : ∀ j, SheafOfModules.supp (B j) ⊆ W)
     (hsC : ∀ j, SheafOfModules.supp (C j) ⊆ W) (N : ℕ) (hN : IsZero (C (N + 1))) :
     ∑ j ∈ Finset.range (N + 1), (-1 : ℤ) ^ j •
@@ -180,7 +180,7 @@ end Stacks.Chow
 
 namespace Stacks.SemilinearArrowFunctor
 
-open Modules Chow SimplicialProjectiveResolution
+open Modules _root_.Stacks.AlgebraicGeometry.Modules Chow SimplicialProjectiveResolution
 
 variable {Y : Scheme.{u}} [IsLocallyNoetherian Y] {F' F : Y.Modules} [F'.IsQuasicoherent]
   [F.IsQuasicoherent] [F'.IsFiniteType] [F.IsFiniteType] (f : F' ⟶ F)

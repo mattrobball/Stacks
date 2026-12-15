@@ -79,49 +79,49 @@ variable {X : Scheme.{u}}
 /-! ### The ideal multiple without `I`-torsion -/
 
 /-- A coherent module is quasi-coherent. -/
-private instance isQuasicoherent_of_isCoherent (F : X.Modules) [F.IsCoherent] :
+private instance isQuasicoherent_of_isCoherent (F : X.Modules) [(Root.SheafOfModules.IsCoherent F)] :
     F.IsQuasicoherent :=
   (Stacks.AlgebraicGeometry.CoherentTFAE.isQuasicoherent_isFiniteType_of_isCoherent F).1
 
 /-- On a Noetherian scheme the ascending chain of subsheaves of `I`-power torsion of a coherent
 module becomes constant: there is an `n` beyond which the sections of the annihilator subsheaf
 over every affine open no longer depend on the exponent. This is a form of [Stacks, Tag 01Y8]. -/
-theorem exists_eventually_constant_idealPowerAnnihilator [IsNoetherian X] (I : X.IdealSheafData)
-    (F : X.Modules) [F.IsCoherent] :
+theorem exists_eventually_constant_idealPowerAnnihilator [AlgebraicGeometry.IsNoetherian X] (I : X.IdealSheafData)
+    (F : X.Modules) [(Root.SheafOfModules.IsCoherent F)] :
     ∃ n : ℕ, ∀ N : ℕ, n ≤ N → ∀ U : X.affineOpens,
-      (idealPowerAnnihilator I.unitSubmodule F N).toSubmodule.obj (op U.val) =
-        (idealPowerAnnihilator I.unitSubmodule F n).toSubmodule.obj (op U.val) := by
-  obtain ⟨n, hn⟩ := exists_eventually_constant_quasicoherentSubmodules X F
-    (fun k => idealPowerAnnihilator I.unitSubmodule F k)
+      (AlgebraicGeometry.idealPowerAnnihilator (AlgebraicGeometry.Scheme.IdealSheafData.unitSubmodule I) F N).toSubmodule.obj (op U.val) =
+        (AlgebraicGeometry.idealPowerAnnihilator (AlgebraicGeometry.Scheme.IdealSheafData.unitSubmodule I) F n).toSubmodule.obj (op U.val) := by
+  obtain ⟨n, hn⟩ := AlgebraicGeometry.exists_eventually_constant_quasicoherentSubmodules X F
+    (fun k => AlgebraicGeometry.idealPowerAnnihilator (AlgebraicGeometry.Scheme.IdealSheafData.unitSubmodule I) F k)
     (fun _ => inferInstance)
-    (fun _ _ h => SheafOfModules.Submodule.le_iff.2 (idealPowerAnnihilator_monotone _ F h))
+    (fun _ _ h => SheafOfModules.Submodule.le_iff.2 (AlgebraicGeometry.idealPowerAnnihilator_monotone _ F h))
   exact ⟨n, fun N hN U => congrArg (fun P => P.toSubmodule.obj (op U.val)) (hn N hN)⟩
 
 /-- On a Noetherian scheme a sufficiently high ideal multiple of a coherent module meets *every*
 subsheaf of `I`-power torsion in zero, tested on the sections over each affine open. -/
-theorem exists_idealPow_smul_inf_annihilator_eq_bot [IsNoetherian X] (I : X.IdealSheafData)
-    (F : X.Modules) [F.IsCoherent] :
+theorem exists_idealPow_smul_inf_annihilator_eq_bot [AlgebraicGeometry.IsNoetherian X] (I : X.IdealSheafData)
+    (F : X.Modules) [(Root.SheafOfModules.IsCoherent F)] :
     ∃ m : ℕ, ∀ (N : ℕ) (U : X.affineOpens),
       (I.ideal U ^ m • (⊤ : Submodule Γ(X, U.val) Γ(F, U.val))) ⊓
-          (idealPowerAnnihilator I.unitSubmodule F N).toSubmodule.obj (op U.val) =
+          (AlgebraicGeometry.idealPowerAnnihilator (AlgebraicGeometry.Scheme.IdealSheafData.unitSubmodule I) F N).toSubmodule.obj (op U.val) =
         ⊥ := by
   obtain ⟨n, hn⟩ := exists_eventually_constant_idealPowerAnnihilator I F
-  obtain ⟨m, hm⟩ := exists_idealPow_smul_inf_idealPowerAnnihilator_eq_bot_of_stabilizes
-    F I.unitSubmodule n hn
-  exact ⟨m, fun N U => by simpa only [I.unitSubmodule_obj_affine U] using hm N U⟩
+  obtain ⟨m, hm⟩ := AlgebraicGeometry.exists_idealPow_smul_inf_idealPowerAnnihilator_eq_bot_of_stabilizes
+    F (AlgebraicGeometry.Scheme.IdealSheafData.unitSubmodule I) n hn
+  exact ⟨m, fun N U => by simpa only [(AlgebraicGeometry.Scheme.IdealSheafData.unitSubmodule_obj_affine I U)] using hm N U⟩
 
 /-- On a Noetherian scheme a coherent module `F` has an ideal multiple `I ^ m • F` with no
 `I`-torsion at all. -/
-theorem exists_noIdealTorsion_idealPowerMultiple [IsNoetherian X] (I : X.IdealSheafData)
-    (F : X.Modules) [F.IsCoherent] :
-    ∃ m : ℕ, NoIdealTorsion I (idealPowerMultiple I m F).toModules := by
+theorem exists_noIdealTorsion_idealPowerMultiple [AlgebraicGeometry.IsNoetherian X] (I : X.IdealSheafData)
+    (F : X.Modules) [(Root.SheafOfModules.IsCoherent F)] :
+    ∃ m : ℕ, NoIdealTorsion I (AlgebraicGeometry.SheafOfModules.Submodule.toModules (idealPowerMultiple I m F)) := by
   obtain ⟨m, hm⟩ := exists_idealPow_smul_inf_annihilator_eq_bot I F
   refine ⟨m, fun U y hy => Subtype.ext <| (Submodule.eq_bot_iff _).1 (hm 1 U) y.val ⟨?_, ?_⟩⟩
   · rw [← idealPowerMultiple_obj_affine_of_isQuasicoherent I m F U]
     exact y.property
-  · refine (mem_idealPowerAnnihilator_affine_iff I.unitSubmodule F 1 U.property _).2 fun b hb => ?_
+  · refine (AlgebraicGeometry.mem_idealPowerAnnihilator_affine_iff (AlgebraicGeometry.Scheme.IdealSheafData.unitSubmodule I) F 1 U.property _).2 fun b hb => ?_
     rw [pow_one] at hb
-    exact congrArg Subtype.val (hy b (by rw [← I.unitSubmodule_obj_affine U]; exact hb))
+    exact congrArg Subtype.val (hy b (by rw [← (AlgebraicGeometry.Scheme.IdealSheafData.unitSubmodule_obj_affine I U)]; exact hb))
 
 /-! ### The canonical map for a coherent module -/
 
@@ -140,29 +140,29 @@ lemma idealPowerMultiple_obj_idealComplement_eq_top (I : X.IdealSheafData) (n : 
 /-- On a Noetherian scheme, for a sheaf of ideals whose first power is of finite type and a
 coherent `𝒪_X`-module `F`, every section of `F` over `X ∖ V(I)` is the value on the unit section
 of a morphism `I ^ n • 𝒪_X ⟶ F`. -/
-theorem canonicalMapToSections_surjective_of_isCoherent [IsNoetherian X] (I : X.IdealSheafData)
-    (F : X.Modules) [F.IsCoherent]
-    [((idealPowerMultiple I 1 (unitModule X)).toModules).IsFiniteType] :
+theorem canonicalMapToSections_surjective_of_isCoherent [AlgebraicGeometry.IsNoetherian X] (I : X.IdealSheafData)
+    (F : X.Modules) [(Root.SheafOfModules.IsCoherent F)]
+    [((AlgebraicGeometry.SheafOfModules.Submodule.toModules (idealPowerMultiple I 1 (unitModule X)))).IsFiniteType] :
     Function.Surjective (canonicalMapToSections I F).val := by
   rw [canonicalMapToSections_surjective_iff]
   intro s
   obtain ⟨m, hm⟩ := exists_noIdealTorsion_idealPowerMultiple I F
-  have : ((idealPowerMultiple I m F).toModules).IsQuasicoherent :=
+  have : ((AlgebraicGeometry.SheafOfModules.Submodule.toModules (idealPowerMultiple I m F))).IsQuasicoherent :=
     isQuasicoherent_idealPowerMultiple I m F
   have hsurj := canonicalMapToSections_surjective_of_noIdealTorsion I
-    (idealPowerMultiple I m F).toModules hm
+    (AlgebraicGeometry.SheafOfModules.Submodule.toModules (idealPowerMultiple I m F)) hm
   rw [canonicalMapToSections_surjective_iff] at hsurj
   obtain ⟨n, φ, hφ⟩ :=
     hsurj ⟨s, Submodule.eq_top_iff'.1 (idealPowerMultiple_obj_idealComplement_eq_top I m F) s⟩
-  exact ⟨n, φ ≫ (idealPowerMultiple I m F).ιModules, congrArg Subtype.val hφ⟩
+  exact ⟨n, φ ≫ (AlgebraicGeometry.SheafOfModules.Submodule.ιModules (idealPowerMultiple I m F)), congrArg Subtype.val hφ⟩
 
 /-- On a Noetherian scheme, for a sheaf of ideals whose first power is of finite type and a
 coherent `𝒪_X`-module `F`, the canonical map
 `colim_n Hom(I ^ n • 𝒪_X, F) → Γ(F, X ∖ V(I))`
 is a bijection: the second clause of [Stacks, Tag 01YB] for a coherent module. -/
-theorem canonicalMapToSections_bijective_of_isCoherent [IsNoetherian X] (I : X.IdealSheafData)
-    (F : X.Modules) [F.IsCoherent]
-    [((idealPowerMultiple I 1 (unitModule X)).toModules).IsFiniteType] :
+theorem canonicalMapToSections_bijective_of_isCoherent [AlgebraicGeometry.IsNoetherian X] (I : X.IdealSheafData)
+    (F : X.Modules) [(Root.SheafOfModules.IsCoherent F)]
+    [((AlgebraicGeometry.SheafOfModules.Submodule.toModules (idealPowerMultiple I 1 (unitModule X)))).IsFiniteType] :
     Function.Bijective (canonicalMapToSections I F).val :=
   ⟨canonicalMapToSections_injective I F,
     canonicalMapToSections_surjective_of_isCoherent I F⟩

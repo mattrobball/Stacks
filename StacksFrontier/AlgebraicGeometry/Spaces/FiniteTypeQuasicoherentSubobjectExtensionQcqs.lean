@@ -49,22 +49,24 @@ sections of the submodule over the composite charts.
 * [Stacks Project, Tag 0829](https://stacks.math.columbia.edu/tag/0829)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasWeakSheafify_over
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsLocallyBijective_over
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **Every quasi-compact and quasi-separated algebraic space has the extension property**, by
 the induction principle of Stacks 08GP. -/
-theorem extensionProperty_of_isQuasiCompactSpace (hZ : B.Contains (⊤_ Scheme.{u}))
+theorem extensionProperty_of_isQuasiCompactSpace (hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u}))
     (X : AlgebraicSpaces B S hS) (hXqc : IsQuasiCompactSpace B S hS X.obj)
     (hXqs : IsAbsolutelyQuasiSeparated B S hS hZ X.obj) :
     ExtensionProperty B S hS X := by
@@ -81,16 +83,16 @@ theorem extensionProperty_of_isQuasiCompactSpace (hZ : B.Contains (⊤_ Scheme.{
 quasi-coherent `𝒪_U`-submodule of finite type.  Then there is a quasi-coherent submodule
 `𝒢' ⊆ ℱ` of finite type with `𝒢'|_U = 𝒢`. -/
 @[stacks 0853]
-theorem exists_etaleSubmodule_extension (hZ : B.Contains (⊤_ Scheme.{u}))
+theorem exists_etaleSubmodule_extension (hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u}))
     (X : AlgebraicSpaces B S hS) (hXqc : IsQuasiCompactSpace B S hS X.obj)
     (hXqs : IsAbsolutelyQuasiSeparated B S hS hZ X.obj)
     (U : Subfunctor X.obj) (hU : IsOpenSubspace B S hS U)
     (hUqc : IsQuasiCompactSpace B S hS U.toFunctor)
-    (F : Modules.{u, u} B S hS X.obj X.property) (hF : F.IsQuasicoherentOnSite)
+    (F : Modules.{u, u} B S hS X.obj X.property) (hF : (SheafOfModules.IsQuasicoherentOnSite F))
     (G : ((etaleModulePullback.{u, u} B S hS (openSubspaceHom B S hS U hU)
       (isEtale_openSubspaceHom B S hS U hU)).obj F).Submodule)
-    (hGq : G.toSheafOfModules.IsQuasicoherentOnSite) (hGf : G.toSheafOfModules.IsFiniteType) :
-    ∃ G' : F.Submodule, G'.toSheafOfModules.IsQuasicoherentOnSite ∧
+    (hGq : (SheafOfModules.IsQuasicoherentOnSite G.toSheafOfModules)) (hGf : G.toSheafOfModules.IsFiniteType) :
+    ∃ G' : F.Submodule, (SheafOfModules.IsQuasicoherentOnSite G'.toSheafOfModules) ∧
       G'.toSheafOfModules.IsFiniteType ∧
       etaleSubmoduleRestrict B S hS _ (isEtale_openSubspaceHom B S hS U hU) G' = G :=
   extensionProperty_of_isQuasiCompactSpace B S hS hZ X hXqc hXqs F hF U hU hUqc G hGq hGf
@@ -98,3 +100,4 @@ theorem exists_etaleSubmodule_extension (hZ : B.Contains (⊤_ Scheme.{u}))
 end AlgebraicGeometry.Space
 
 end
+end Stacks

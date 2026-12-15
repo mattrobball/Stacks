@@ -86,11 +86,13 @@ attribute is attached to anything in this file.
 
 @[expose] public section
 
+namespace Stacks
 open CategoryTheory CategoryTheory.Limits TopologicalSpace
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 variable {R : Type u} [CommRing R]
 
@@ -110,127 +112,127 @@ lemma IsChartedSubalgebra.mono {A B : Subalgebra ℤ R} (hAB : A ≤ B) (hB : B.
     {r : Fin n → R} (h : IsChartedSubalgebra A r) : IsChartedSubalgebra B r :=
   ⟨hB, fun l ↦ hAB (h.mem l), fun l ↦ (h.numerators l).mono hAB⟩
 
-variable {W : Scheme.{u}} {f : W ⟶ Spec (.of R)} [IsOpenImmersion f] {n : ℕ} {r : Fin n → R}
+variable {W : AlgebraicGeometry.Scheme.{u}} {f : W ⟶ AlgebraicGeometry.Spec (.of R)} [AlgebraicGeometry.IsOpenImmersion f] {n : ℕ} {r : Fin n → R}
   {A : Subalgebra ℤ R}
 
 /-- The standard open of a member of the family inside `Spec A` has the standard open of the
 same element inside `Spec R` as its inverse image. -/
 lemma IsChartedSubalgebra.preimage_basicOpen (h : IsChartedSubalgebra A r) (l : Fin n) :
-    Spec.map (CommRingCat.ofHom (A.val : A →+* R)) ⁻¹ᵁ
-        (PrimeSpectrum.basicOpen (⟨r l, h.mem l⟩ : A) : (Spec (.of A)).Opens) =
-      (PrimeSpectrum.basicOpen (r l) : (Spec (.of R)).Opens) :=
-  SpecMap_preimage_basicOpen _ _
+    AlgebraicGeometry.Spec.map (CommRingCat.ofHom (A.val : A →+* R)) ⁻¹ᵁ
+        (PrimeSpectrum.basicOpen (⟨r l, h.mem l⟩ : A) : (AlgebraicGeometry.Spec (.of A)).Opens) =
+      (PrimeSpectrum.basicOpen (r l) : (AlgebraicGeometry.Spec (.of R)).Opens) :=
+  AlgebraicGeometry.SpecMap_preimage_basicOpen _ _
 
 /-- A point lies in the standard open of a member of the family in `Spec R` iff its image lies in
 the standard open of the same element in `Spec A`. -/
 private lemma IsChartedSubalgebra.mem_basicOpen_iff (h : IsChartedSubalgebra A r) (l : Fin n)
-    {z : Spec (.of R)} :
-    z ∈ (PrimeSpectrum.basicOpen (r l) : (Spec (.of R)).Opens) ↔
-      Spec.map (CommRingCat.ofHom (A.val : A →+* R)) z ∈
-        (PrimeSpectrum.basicOpen (⟨r l, h.mem l⟩ : A) : (Spec (.of A)).Opens) :=
+    {z : AlgebraicGeometry.Spec (.of R)} :
+    z ∈ (PrimeSpectrum.basicOpen (r l) : (AlgebraicGeometry.Spec (.of R)).Opens) ↔
+      AlgebraicGeometry.Spec.map (CommRingCat.ofHom (A.val : A →+* R)) z ∈
+        (PrimeSpectrum.basicOpen (⟨r l, h.mem l⟩ : A) : (AlgebraicGeometry.Spec (.of A)).Opens) :=
   (SetLike.ext_iff.mp (h.preimage_basicOpen l) z).symm
 
 /-- The inclusion of a standard open lying inside the image of `f`, lifted through `f`. -/
-noncomputable def chartLift (f : W ⟶ Spec (.of R)) [IsOpenImmersion f] {n : ℕ} {r : Fin n → R}
-    (hrU : ∀ l, (PrimeSpectrum.basicOpen (r l) : (Spec (.of R)).Opens) ≤ f.opensRange)
+noncomputable def chartLift (f : W ⟶ AlgebraicGeometry.Spec (.of R)) [AlgebraicGeometry.IsOpenImmersion f] {n : ℕ} {r : Fin n → R}
+    (hrU : ∀ l, (PrimeSpectrum.basicOpen (r l) : (AlgebraicGeometry.Spec (.of R)).Opens) ≤ f.opensRange)
     (l : Fin n) :
-    Scheme.Opens.toScheme (X := Spec (.of R)) (PrimeSpectrum.basicOpen (r l)) ⟶ W :=
-  IsOpenImmersion.lift f (Scheme.Opens.ι _) (by
+    AlgebraicGeometry.Scheme.Opens.toScheme (X := AlgebraicGeometry.Spec (.of R)) (PrimeSpectrum.basicOpen (r l)) ⟶ W :=
+  AlgebraicGeometry.IsOpenImmersion.lift f (AlgebraicGeometry.Scheme.Opens.ι _) (by
     rintro y ⟨z, rfl⟩
     exact hrU l z.property)
 
 /-- A lifted chart followed by `f` is the inclusion of the standard open `D(r l)` into `Spec R`. -/
-lemma chartLift_comp (f : W ⟶ Spec (.of R)) [IsOpenImmersion f] {n : ℕ} {r : Fin n → R}
-    (hrU : ∀ l, (PrimeSpectrum.basicOpen (r l) : (Spec (.of R)).Opens) ≤ f.opensRange)
+lemma chartLift_comp (f : W ⟶ AlgebraicGeometry.Spec (.of R)) [AlgebraicGeometry.IsOpenImmersion f] {n : ℕ} {r : Fin n → R}
+    (hrU : ∀ l, (PrimeSpectrum.basicOpen (r l) : (AlgebraicGeometry.Spec (.of R)).Opens) ≤ f.opensRange)
     (l : Fin n) :
     chartLift f hrU l ≫ f =
-      Scheme.Opens.ι (X := Spec (.of R)) (PrimeSpectrum.basicOpen (r l)) :=
-  IsOpenImmersion.lift_fac _ _ _
+      AlgebraicGeometry.Scheme.Opens.ι (X := AlgebraicGeometry.Spec (.of R)) (PrimeSpectrum.basicOpen (r l)) :=
+  AlgebraicGeometry.IsOpenImmersion.lift_fac _ _ _
 
 /-- A lifted chart is an open immersion. -/
-instance isOpenImmersion_chartLift (f : W ⟶ Spec (.of R)) [IsOpenImmersion f] {n : ℕ}
+instance isOpenImmersion_chartLift (f : W ⟶ AlgebraicGeometry.Spec (.of R)) [AlgebraicGeometry.IsOpenImmersion f] {n : ℕ}
     {r : Fin n → R}
-    (hrU : ∀ l, (PrimeSpectrum.basicOpen (r l) : (Spec (.of R)).Opens) ≤ f.opensRange)
-    (l : Fin n) : IsOpenImmersion (chartLift f hrU l) := by
-  have hι : IsOpenImmersion (Scheme.Opens.ι (X := Spec (.of R))
+    (hrU : ∀ l, (PrimeSpectrum.basicOpen (r l) : (AlgebraicGeometry.Spec (.of R)).Opens) ≤ f.opensRange)
+    (l : Fin n) : AlgebraicGeometry.IsOpenImmersion (chartLift f hrU l) := by
+  have hι : AlgebraicGeometry.IsOpenImmersion (AlgebraicGeometry.Scheme.Opens.ι (X := AlgebraicGeometry.Spec (.of R))
       (PrimeSpectrum.basicOpen (r l))) := by
-    rw [← basicOpenIsoSpecAway_hom_SpecMap (R := CommRingCat.of R)]
+    rw [← AlgebraicGeometry.basicOpenIsoSpecAway_hom_SpecMap (R := CommRingCat.of R)]
     infer_instance
-  have h : IsOpenImmersion (chartLift f hrU l ≫ f) := by
+  have h : AlgebraicGeometry.IsOpenImmersion (chartLift f hrU l ≫ f) := by
     rw [chartLift_comp]
     exact hι
-  exact IsOpenImmersion.of_comp _ f
+  exact AlgebraicGeometry.IsOpenImmersion.of_comp _ f
 
 /-- A lifted chart composed with the canonical factorization is the composite
 `D(r l) ⟶ Spec R ⟶ Spec A` of `AlgebraicGeometry.basicOpen_ι_comp_SpecMap_eq`. -/
-lemma chartLift_comp_SpecMap_val (A : Subalgebra ℤ R) (f : W ⟶ Spec (.of R)) [IsOpenImmersion f]
+lemma chartLift_comp_SpecMap_val (A : Subalgebra ℤ R) (f : W ⟶ AlgebraicGeometry.Spec (.of R)) [AlgebraicGeometry.IsOpenImmersion f]
     {n : ℕ} {r : Fin n → R}
-    (hrU : ∀ l, (PrimeSpectrum.basicOpen (r l) : (Spec (.of R)).Opens) ≤ f.opensRange)
+    (hrU : ∀ l, (PrimeSpectrum.basicOpen (r l) : (AlgebraicGeometry.Spec (.of R)).Opens) ≤ f.opensRange)
     (l : Fin n) :
-    chartLift f hrU l ≫ f ≫ Spec.map (CommRingCat.ofHom (A.val : A →+* R)) =
-      Scheme.Opens.ι (X := Spec (.of R)) (PrimeSpectrum.basicOpen (r l)) ≫
-        Spec.map (CommRingCat.ofHom (A.val : A →+* R)) := by
+    chartLift f hrU l ≫ f ≫ AlgebraicGeometry.Spec.map (CommRingCat.ofHom (A.val : A →+* R)) =
+      AlgebraicGeometry.Scheme.Opens.ι (X := AlgebraicGeometry.Spec (.of R)) (PrimeSpectrum.basicOpen (r l)) ≫
+        AlgebraicGeometry.Spec.map (CommRingCat.ofHom (A.val : A →+* R)) := by
   rw [← Category.assoc, chartLift_comp]
 
 /-- For a charted subalgebra `A`, a lifted chart followed by `f` and the canonical map
 `Spec R ⟶ Spec A` is an open immersion. -/
 lemma IsChartedSubalgebra.isOpenImmersion_chartLift_comp (h : IsChartedSubalgebra A r)
-    (hrU : ∀ l, (PrimeSpectrum.basicOpen (r l) : (Spec (.of R)).Opens) ≤ f.opensRange)
+    (hrU : ∀ l, (PrimeSpectrum.basicOpen (r l) : (AlgebraicGeometry.Spec (.of R)).Opens) ≤ f.opensRange)
     (l : Fin n) :
-    IsOpenImmersion (chartLift f hrU l ≫ f ≫
-      Spec.map (CommRingCat.ofHom (A.val : A →+* R))) := by
+    AlgebraicGeometry.IsOpenImmersion (chartLift f hrU l ≫ f ≫
+      AlgebraicGeometry.Spec.map (CommRingCat.ofHom (A.val : A →+* R))) := by
   rw [chartLift_comp_SpecMap_val]
   exact (h.numerators l).isOpenImmersion_basicOpen_ι_comp_SpecMap_val (h.mem l)
 
 /-- Each point of `W` is carried by `f` into one of the charted standard opens. -/
-lemma exists_mem_basicOpen (f : W ⟶ Spec (.of R)) [IsOpenImmersion f] {n : ℕ} {r : Fin n → R}
-    (hcover : f.opensRange ≤ ⨆ l, (PrimeSpectrum.basicOpen (r l) : (Spec (.of R)).Opens))
+lemma exists_mem_basicOpen (f : W ⟶ AlgebraicGeometry.Spec (.of R)) [AlgebraicGeometry.IsOpenImmersion f] {n : ℕ} {r : Fin n → R}
+    (hcover : f.opensRange ≤ ⨆ l, (PrimeSpectrum.basicOpen (r l) : (AlgebraicGeometry.Spec (.of R)).Opens))
     (x : W) :
-    ∃ l, f x ∈ (PrimeSpectrum.basicOpen (r l) : (Spec (.of R)).Opens) :=
-  Opens.mem_iSup.mp (hcover (Scheme.Hom.mem_opensRange.mpr ⟨x, rfl⟩))
+    ∃ l, f x ∈ (PrimeSpectrum.basicOpen (r l) : (AlgebraicGeometry.Spec (.of R)).Opens) :=
+  Opens.mem_iSup.mp (hcover (AlgebraicGeometry.Scheme.Hom.mem_opensRange.mpr ⟨x, rfl⟩))
 
 /-- **The canonical factorization through a charted subalgebra is injective.**  Two points with
 the same image have their `f`-images in one charted standard open, where the chart is
 injective. -/
 lemma IsChartedSubalgebra.injective_comp_SpecMap_val (h : IsChartedSubalgebra A r)
-    (hcover : f.opensRange ≤ ⨆ l, (PrimeSpectrum.basicOpen (r l) : (Spec (.of R)).Opens)) :
-    Function.Injective (f ≫ Spec.map (CommRingCat.ofHom (A.val : A →+* R))) := by
+    (hcover : f.opensRange ≤ ⨆ l, (PrimeSpectrum.basicOpen (r l) : (AlgebraicGeometry.Spec (.of R)).Opens)) :
+    Function.Injective (f ≫ AlgebraicGeometry.Spec.map (CommRingCat.ofHom (A.val : A →+* R))) := by
   intro x y hxy
   obtain ⟨l, hxl⟩ := exists_mem_basicOpen f hcover x
-  have hgxy : Spec.map (CommRingCat.ofHom (A.val : A →+* R)) (f x) =
-      Spec.map (CommRingCat.ofHom (A.val : A →+* R)) (f y) := hxy
-  have hyl : f y ∈ (PrimeSpectrum.basicOpen (r l) : (Spec (.of R)).Opens) := by
+  have hgxy : AlgebraicGeometry.Spec.map (CommRingCat.ofHom (A.val : A →+* R)) (f x) =
+      AlgebraicGeometry.Spec.map (CommRingCat.ofHom (A.val : A →+* R)) (f y) := hxy
+  have hyl : f y ∈ (PrimeSpectrum.basicOpen (r l) : (AlgebraicGeometry.Spec (.of R)).Opens) := by
     refine (h.mem_basicOpen_iff l).mpr ?_
     rw [← hgxy]
     exact (h.mem_basicOpen_iff l).mp hxl
   have hoi := (h.numerators l).isOpenImmersion_basicOpen_ι_comp_SpecMap_val (h.mem l)
-  have hpq : (⟨f x, hxl⟩ : Scheme.Opens.toScheme (X := Spec (.of R))
+  have hpq : (⟨f x, hxl⟩ : AlgebraicGeometry.Scheme.Opens.toScheme (X := AlgebraicGeometry.Spec (.of R))
       (PrimeSpectrum.basicOpen (r l))) = ⟨f y, hyl⟩ :=
-    (Scheme.Hom.isOpenEmbedding (Scheme.Opens.ι (X := Spec (.of R))
+    (AlgebraicGeometry.Scheme.Hom.isOpenEmbedding (AlgebraicGeometry.Scheme.Opens.ι (X := AlgebraicGeometry.Spec (.of R))
       (PrimeSpectrum.basicOpen (r l)) ≫
-      Spec.map (CommRingCat.ofHom (A.val : A →+* R)))).injective hgxy
+      AlgebraicGeometry.Spec.map (CommRingCat.ofHom (A.val : A →+* R)))).injective hgxy
   exact f.isOpenEmbedding.injective (congrArg Subtype.val hpq)
 
 /-- **A charted subalgebra is an open model.**  The canonical factorization `W ⟶ Spec A` is an
 open immersion: it is injective, and on each lifted chart it is the chart itself. -/
 lemma IsChartedSubalgebra.isOpenImmersion_comp_SpecMap_val (h : IsChartedSubalgebra A r)
-    (hrU : ∀ l, (PrimeSpectrum.basicOpen (r l) : (Spec (.of R)).Opens) ≤ f.opensRange)
-    (hcover : f.opensRange ≤ ⨆ l, (PrimeSpectrum.basicOpen (r l) : (Spec (.of R)).Opens)) :
-    IsOpenImmersion (f ≫ Spec.map (CommRingCat.ofHom (A.val : A →+* R))) := by
-  refine IsOpenImmersion.of_forall_source_exists _
+    (hrU : ∀ l, (PrimeSpectrum.basicOpen (r l) : (AlgebraicGeometry.Spec (.of R)).Opens) ≤ f.opensRange)
+    (hcover : f.opensRange ≤ ⨆ l, (PrimeSpectrum.basicOpen (r l) : (AlgebraicGeometry.Spec (.of R)).Opens)) :
+    AlgebraicGeometry.IsOpenImmersion (f ≫ AlgebraicGeometry.Spec.map (CommRingCat.ofHom (A.val : A →+* R))) := by
+  refine AlgebraicGeometry.IsOpenImmersion.of_forall_source_exists _
     (h.injective_comp_SpecMap_val hcover) fun x ↦ ?_
   obtain ⟨l, hxl⟩ := exists_mem_basicOpen f hcover x
   refine ⟨_, chartLift f hrU l, inferInstance, ?_, h.isOpenImmersion_chartLift_comp hrU l⟩
-  refine Scheme.Hom.mem_opensRange.mpr ⟨⟨f x, hxl⟩, ?_⟩
+  refine AlgebraicGeometry.Scheme.Hom.mem_opensRange.mpr ⟨⟨f x, hxl⟩, ?_⟩
   refine f.isOpenEmbedding.injective ?_
-  exact congrArg (fun k : Scheme.Opens.toScheme (X := Spec (.of R))
-    (PrimeSpectrum.basicOpen (r l)) ⟶ Spec (.of R) ↦ k ⟨f x, hxl⟩) (chartLift_comp f hrU l)
+  exact congrArg (fun k : AlgebraicGeometry.Scheme.Opens.toScheme (X := AlgebraicGeometry.Spec (.of R))
+    (PrimeSpectrum.basicOpen (r l)) ⟶ AlgebraicGeometry.Spec (.of R) ↦ k ⟨f x, hxl⟩) (chartLift_comp f hrU l)
 
 /-- A charted subalgebra is a finite-type open model in the sense of
 `Stacks.FiniteTypeOpenModel.IsOpenModel`. -/
 lemma IsChartedSubalgebra.isFiniteTypeOpenModel (h : IsChartedSubalgebra A r)
-    (hrU : ∀ l, (PrimeSpectrum.basicOpen (r l) : (Spec (.of R)).Opens) ≤ f.opensRange)
-    (hcover : f.opensRange ≤ ⨆ l, (PrimeSpectrum.basicOpen (r l) : (Spec (.of R)).Opens)) :
+    (hrU : ∀ l, (PrimeSpectrum.basicOpen (r l) : (AlgebraicGeometry.Spec (.of R)).Opens) ≤ f.opensRange)
+    (hcover : f.opensRange ≤ ⨆ l, (PrimeSpectrum.basicOpen (r l) : (AlgebraicGeometry.Spec (.of R)).Opens)) :
     Stacks.FiniteTypeOpenModel.IsOpenModel f A :=
   ⟨h.fg, _, h.isOpenImmersion_comp_SpecMap_val hrU hcover, rfl⟩
 
@@ -242,23 +244,24 @@ with a *compatible* choice of charting family along an inverse system, the image
 factorizations are inverse images of one another, which is the cartesianness the glued system
 requires. -/
 theorem IsChartedSubalgebra.opensRange_comp_SpecMap_val (h : IsChartedSubalgebra A r)
-    (hrU : ∀ l, (PrimeSpectrum.basicOpen (r l) : (Spec (.of R)).Opens) ≤ f.opensRange)
-    (hcover : f.opensRange ≤ ⨆ l, (PrimeSpectrum.basicOpen (r l) : (Spec (.of R)).Opens)) :
+    (hrU : ∀ l, (PrimeSpectrum.basicOpen (r l) : (AlgebraicGeometry.Spec (.of R)).Opens) ≤ f.opensRange)
+    (hcover : f.opensRange ≤ ⨆ l, (PrimeSpectrum.basicOpen (r l) : (AlgebraicGeometry.Spec (.of R)).Opens)) :
     haveI := h.isOpenImmersion_comp_SpecMap_val hrU hcover
-    (f ≫ Spec.map (CommRingCat.ofHom (A.val : A →+* R))).opensRange =
-      (⨆ l, PrimeSpectrum.basicOpen (⟨r l, h.mem l⟩ : A) : (Spec (.of A)).Opens) := by
+    (f ≫ AlgebraicGeometry.Spec.map (CommRingCat.ofHom (A.val : A →+* R))).opensRange =
+      (⨆ l, PrimeSpectrum.basicOpen (⟨r l, h.mem l⟩ : A) : (AlgebraicGeometry.Spec (.of A)).Opens) := by
   have hg := h.isOpenImmersion_comp_SpecMap_val hrU hcover
   refine le_antisymm (fun y hy ↦ ?_) (iSup_le fun l y hy ↦ ?_)
-  · obtain ⟨x, rfl⟩ := Scheme.Hom.mem_opensRange.mp hy
+  · obtain ⟨x, rfl⟩ := AlgebraicGeometry.Scheme.Hom.mem_opensRange.mp hy
     obtain ⟨l, hxl⟩ := exists_mem_basicOpen f hcover x
     exact Opens.mem_iSup.mpr ⟨l, (h.mem_basicOpen_iff l).mp hxl⟩
   · have himg := (h.numerators l).opensRange_basicOpen_ι_comp_SpecMap_val (h.mem l)
     have hoi := (h.numerators l).isOpenImmersion_basicOpen_ι_comp_SpecMap_val (h.mem l)
     rw [← himg] at hy
-    obtain ⟨z, rfl⟩ := Scheme.Hom.mem_opensRange.mp hy
-    refine Scheme.Hom.mem_opensRange.mpr ⟨chartLift f hrU l z, ?_⟩
-    exact congrArg (fun k : Scheme.Opens.toScheme (X := Spec (.of R))
-      (PrimeSpectrum.basicOpen (r l)) ⟶ Spec (.of A) ↦ k z)
+    obtain ⟨z, rfl⟩ := AlgebraicGeometry.Scheme.Hom.mem_opensRange.mp hy
+    refine AlgebraicGeometry.Scheme.Hom.mem_opensRange.mpr ⟨chartLift f hrU l z, ?_⟩
+    exact congrArg (fun k : AlgebraicGeometry.Scheme.Opens.toScheme (X := AlgebraicGeometry.Spec (.of R))
+      (PrimeSpectrum.basicOpen (r l)) ⟶ AlgebraicGeometry.Spec (.of A) ↦ k z)
       (chartLift_comp_SpecMap_val A f hrU l)
 
 end AlgebraicGeometry
+end Stacks

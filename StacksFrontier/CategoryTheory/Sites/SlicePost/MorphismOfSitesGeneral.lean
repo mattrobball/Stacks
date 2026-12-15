@@ -85,9 +85,10 @@ that splits into preservation of the terminal object and of fibre products.
 * [Stacks Project, Tag 03CF](https://stacks.math.columbia.edu/tag/03CF)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory Opposite Limits
+open _root_.CategoryTheory Opposite Limits
 
 namespace CategoryTheory
 
@@ -176,8 +177,8 @@ def StructuredArrow.isTerminalMk (F : A ⥤ B) {X : A} (hX : IsTerminal X)
 categories over the opposite functor: `StructuredArrow W F` has a terminal object, hence is
 connected, and `CostructuredArrow F.op (op W)` is its opposite. -/
 theorem isConnected_costructuredArrow_op_of_isTerminal (F : A ⥤ B) {X : A} (hX : IsTerminal X)
-    (hFX : IsTerminal (F.obj X)) (Y : Bᵒᵖ) : IsConnected (CostructuredArrow F.op Y) := by
-  have : IsConnected (StructuredArrow Y.unop F) :=
+    (hFX : IsTerminal (F.obj X)) (Y : Bᵒᵖ) : CategoryTheory.IsConnected (CostructuredArrow F.op Y) := by
+  have : CategoryTheory.IsConnected (StructuredArrow Y.unop F) :=
     have : Nonempty (StructuredArrow Y.unop F) := ⟨StructuredArrow.mk (hFX.from Y.unop)⟩
     zigzag_isConnected fun j₁ j₂ =>
       Zigzag.trans (Zigzag.of_hom ((StructuredArrow.isTerminalMk F hX hFX Y.unop).from j₁))
@@ -189,7 +190,7 @@ categories `CostructuredArrow F.op Y` are connected: the pointwise formula for t
 extension computes its value at `Y` as a colimit of the constant singleton diagram over
 `CostructuredArrow F.op Y`. -/
 noncomputable def Functor.isTerminal_lan_obj_constPUnit (F : A ⥤ B)
-    (hc : ∀ Y : Bᵒᵖ, IsConnected (CostructuredArrow F.op Y)) :
+    (hc : ∀ Y : Bᵒᵖ, CategoryTheory.IsConnected (CostructuredArrow F.op Y)) :
     IsTerminal (F.op.lan.obj ((Functor.const Aᵒᵖ).obj (PUnit.{u + 1} : Type u))) := by
   have hobj : ∀ Y : Bᵒᵖ,
       IsTerminal ((F.op.lan.obj ((Functor.const Aᵒᵖ).obj (PUnit.{u + 1} : Type u))).obj Y) := by
@@ -253,7 +254,7 @@ variable {D : Type u} [SmallCategory D] (K : GrothendieckTopology D)
 followed by `Over.forget`, and `Over.forget` preserves connected limits. -/
 @[sga "4 IV 5.3" "special case"]
 theorem preservesLimitsOfShape_sheafPullback_overForget (U : D) (T : Type w) [Category.{w'} T]
-    [IsConnected T] :
+    [CategoryTheory.IsConnected T] :
     PreservesLimitsOfShape T ((Over.forget U).sheafPullback (Type u) (K.over U) K) := by
   have : PreservesLimitsOfShape T
       (sheafFunctorToOver (U := U) K ⋙ Over.forget _) := inferInstance
@@ -261,7 +262,7 @@ theorem preservesLimitsOfShape_sheafPullback_overForget (U : D) (T : Type w) [Ca
 
 /-- `j_{U!}` reflects connected limits, for the same reason: `Over.forget` creates them. -/
 theorem reflectsLimitsOfShape_sheafPullback_overForget (U : D) (T : Type w) [Category.{w'} T]
-    [IsConnected T] :
+    [CategoryTheory.IsConnected T] :
     ReflectsLimitsOfShape T ((Over.forget U).sheafPullback (Type u) (K.over U) K) := by
   have : ReflectsLimitsOfShape T
       (sheafFunctorToOver (U := U) K ⋙ Over.forget _) := inferInstance
@@ -285,8 +286,8 @@ that `u_s` is left exact by hypothesis. -/
   left-exactness hypotheses."]
 theorem Functor.isMorphismOfSites_overPost_of_isMorphismOfSites {C : Type u} [SmallCategory C]
     {D : Type u} [SmallCategory D] (J : GrothendieckTopology C) (K : GrothendieckTopology D)
-    (u : C ⥤ D) (V : C) (h : u.IsMorphismOfSites J K) :
-    (Over.post (X := V) u).IsMorphismOfSites (J.over V) (K.over (u.obj V)) := by
+    (u : C ⥤ D) (V : C) (h : (IsMorphismOfSites u J K)) :
+    (IsMorphismOfSites (Over.post (X := V) u) (J.over V) (K.over (u.obj V))) := by
   have := h.isContinuous
   have := h.preservesFiniteLimits
   have := Functor.isContinuous_overPost_of_isContinuous J K u V
@@ -314,3 +315,4 @@ theorem Functor.isMorphismOfSites_overPost_of_isMorphismOfSites {C : Type u} [Sm
 end CategoryTheory
 
 end
+end Stacks

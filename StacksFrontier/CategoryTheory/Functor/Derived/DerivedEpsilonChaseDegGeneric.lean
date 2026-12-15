@@ -52,9 +52,10 @@ equations themselves are cheap, but identifying the resulting conclusion with an
 statement of the same proposition is the check that diverges, and it diverges at either spelling.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 namespace StacksDraft.ComparisonSquare
 
@@ -113,3 +114,4 @@ theorem mapHomologicalComplexCompIso_cocycle_trans_pasted (c : ComplexShape ℤ)
 end StacksDraft.ComparisonSquare
 
 end
+end Stacks

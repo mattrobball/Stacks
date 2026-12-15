@@ -63,7 +63,7 @@ an isomorphism of rings.
 @[expose] public noncomputable section
 
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits Opposite TopologicalSpace
-open RingedSpaceModuleAdjunction
+open _root_.Stacks.RingedSpaceModuleAdjunction
 
 universe u
 
@@ -71,8 +71,8 @@ namespace AlgebraicGeometry
 
 /-- The inclusion of an open subset of a ringed space is flat: its germ maps are the
 isomorphisms `𝒪_{X, x} ⟶ (𝒪_X|_U)_x`, and a bijective ring homomorphism is flat. -/
-theorem isFlat_ofRestrict (X : RingedSpace.{u, u}) (U : Opens X.carrier) :
-    AlgebraicGeometry.IsFlat (X.ofRestrict U.isOpenEmbedding) := by
+theorem _root_.Stacks.AlgebraicGeometry.isFlat_ofRestrict (X : RingedSpace.{u, u}) (U : Opens X.carrier) :
+    Stacks.AlgebraicGeometry.IsFlat (X.ofRestrict U.isOpenEmbedding) := by
   intro x
   have : IsIso ((X.ofRestrict U.isOpenEmbedding).hom.stalkMap x) :=
     AlgebraicGeometry.PresheafedSpace.ofRestrict_stalkMap_isIso _ _ x
@@ -149,7 +149,7 @@ theorem isZero_supportedSectionsOnClosed_modulePushforward (X : RingedSpace.{u, 
     (G : _root_.SheafOfModules.{u} (structureSheafRing (X.restrict U.isOpenEmbedding))) :
     IsZero ((supportedSectionsOnClosedFunctor X Z hZ).obj
       ((modulePushforward (X.ofRestrict U.isOpenEmbedding)).obj G)) := by
-  have hv : IsZero ((modulePushforward (RingedSpace.inverseImageProjection X
+  have hv : IsZero ((modulePushforward (AlgebraicGeometry.RingedSpace.inverseImageProjection X
       (ClosedImmersionSheaves.closedSubsetInclusion Z))).obj
         ((supportedSectionsOnClosedFunctor X Z hZ).obj
           ((modulePushforward (X.ofRestrict U.isOpenEmbedding)).obj G))) :=
@@ -158,7 +158,7 @@ theorem isZero_supportedSectionsOnClosed_modulePushforward (X : RingedSpace.{u, 
         (isZero_supportedSectionsSheaf_modulePushforward X Z hZ U hUZ G)
   have := (fullyFaithfulModulePushforwardClosedSubset X Z hZ).faithful
   refine (IsZero.iff_id_eq_zero _).2 (Functor.map_injective
-    (modulePushforward (RingedSpace.inverseImageProjection X
+    (modulePushforward (AlgebraicGeometry.RingedSpace.inverseImageProjection X
       (ClosedImmersionSheaves.closedSubsetInclusion Z))) ?_)
   rw [CategoryTheory.Functor.map_id, CategoryTheory.Functor.map_zero]
   exact hv.eq_of_src _ _
@@ -186,7 +186,7 @@ theorem isZero_derivedSupportedSections_derivedPushforward
       (_root_.SheafOfModules.{u} (structureSheafRing (X.restrict U.isOpenEmbedding)))
       (ComplexShape.up ℤ))]
     (RH : DerivedCategory (_root_.SheafOfModules.{u} (structureSheafRing X)) ⥤
-      DerivedCategory (_root_.SheafOfModules.{u} (structureSheafRing (RingedSpace.inverseImage X
+      DerivedCategory (_root_.SheafOfModules.{u} (structureSheafRing (AlgebraicGeometry.RingedSpace.inverseImage X
         (ClosedImmersionSheaves.closedSubsetInclusion Z)))))
     (αH : (supportedSectionsOnClosedFunctor X Z hZ).mapHomotopyCategory (ComplexShape.up ℤ) ⋙
         DerivedCategory.Qh ⟶ DerivedCategory.Qh ⋙ RH)
@@ -200,7 +200,7 @@ theorem isZero_derivedSupportedSections_derivedPushforward
   have hjI : CochainComplex.IsKInjective
       (((modulePushforward (X.ofRestrict U.isOpenEmbedding)).mapHomologicalComplex
         (ComplexShape.up ℤ)).obj I) :=
-    isKInjective_modulePushforward_of_isFlat _ (isFlat_ofRestrict X U) I hI
+    isKInjective_modulePushforward_of_isFlat _ (AlgebraicGeometry.isFlat_ofRestrict X U) I hI
   have hqiso : IsIso (DerivedCategory.Qh.map
       ((HomotopyCategory.quotient _ (ComplexShape.up ℤ)).map q)) :=
     Localization.inverts DerivedCategory.Qh _ _

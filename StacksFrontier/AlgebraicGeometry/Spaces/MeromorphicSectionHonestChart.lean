@@ -79,19 +79,21 @@ itself, Stacks 0EQU at a chart attached to a prime divisor.
 * [Stacks Project, Tag 0B8Q](https://stacks.math.columbia.edu/tag/0B8Q)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasWeakSheafify_commRingCat
 
 @[expose] public noncomputable section
 
-open CategoryTheory Opposite TensorProduct
+open _root_.CategoryTheory Opposite _root_.TensorProduct
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] chartMeromorphicAlgebra
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S) (X : AlgebraicSpaces B S hS)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S) (X : AlgebraicSpaces B S hS)
 
 /-- **A meromorphic section of an invertible module is an honest section over some nonempty
 chart.**  Let `X` be an algebraic space over `S` satisfying hypotheses (a) and (b) of
@@ -127,10 +129,10 @@ theorem exists_nonempty_chart_eval_eq_toMeromorphicSectionValue
     (SmallEtale.mem_topology_iff_exists_mem_range B S hS X.obj T).1 hT x₁
   -- Step 3: an affine open of its scheme through `x₂`.
   obtain ⟨O, hOaff, hx₂O⟩ :
-      ∃ O : (chartScheme V₂).Opens, IsAffineOpen O ∧ x₂ ∈ O := by
+      ∃ O : (chartScheme V₂).Opens, AlgebraicGeometry.IsAffineOpen O ∧ x₂ ∈ O := by
     obtain ⟨O, hO⟩ := TopologicalSpace.Opens.mem_iSup.mp
       (show x₂ ∈ ⨆ O : (chartScheme V₂).affineOpens, (O : (chartScheme V₂).Opens) from
-        (iSup_affineOpens_eq_top (chartScheme V₂)).ge trivial)
+        (AlgebraicGeometry.iSup_affineOpens_eq_top (chartScheme V₂)).ge trivial)
     exact ⟨O.val, O.property, hO⟩
   -- The six charts, isomorphisms and morphisms below are introduced with `let` rather than
   -- `set`: none of their defining equations is used, and `set` additionally rewrites the
@@ -150,7 +152,7 @@ theorem exists_nonempty_chart_eval_eq_toMeromorphicSectionValue
       W) := ht.trans (hsec _)
   obtain ⟨a₀, ha₀⟩ := (hbij W ((incl ≫ k₂) ≫ b)).2 t
   -- Step 4: the coefficient is a fraction over the affine chart.
-  have hWaff : IsAffine (chartScheme W) := hOaff
+  have hWaff : AlgebraicGeometry.IsAffine (chartScheme W) := hOaff
   let : Algebra ((structurePresheaf B S hS X.obj).obj (op W))
       ((meromorphicFunctionSheaf B S hS X.obj X.property).obj.obj (op W)) :=
     ((toMeromorphicFunctionSheaf B S hS X.obj X.property).hom.app (op W)).hom.toAlgebra
@@ -163,7 +165,7 @@ theorem exists_nonempty_chart_eval_eq_toMeromorphicSectionValue
   have hqnzd : σ qq.val ∈ nonZeroDivisors Γ(chartScheme V₂, O) := by
     rw [← MulEquivClass.map_nonZeroDivisors σ]
     exact ⟨qq.val, qq.property, rfl⟩
-  have hDqle : (chartScheme V₂).basicOpen (σ qq.val) ≤ O := Scheme.basicOpen_le _ _
+  have hDqle : (chartScheme V₂).basicOpen (σ qq.val) ≤ O := AlgebraicGeometry.Scheme.basicOpen_le _ _
   let W' : SmallEtale B S hS X.obj :=
     openChart B S hS X.obj V₂ ((chartScheme V₂).basicOpen (σ qq.val))
   let j : W' ⟶ W := openChartHomOfLE B S hS X.obj V₂ hDqle
@@ -212,3 +214,4 @@ theorem exists_nonempty_chart_eval_eq_toMeromorphicSectionValue
 end AlgebraicGeometry.Space
 
 end
+end Stacks

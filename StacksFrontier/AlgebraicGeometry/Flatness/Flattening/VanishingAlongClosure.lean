@@ -43,9 +43,11 @@ kernel of `R → κ(p)` is `p`, which is `Ideal.ker_algebraMap_residueField`.
 * [Stacks Project, Tag 083L](https://stacks.math.columbia.edu/tag/083L)
 -/
 
+namespace Stacks
 @[expose] public section
 
 namespace Module
+open scoped _root_.Module
 
 universe u v w x
 
@@ -115,3 +117,4 @@ theorem rTensor_residueField_eq_zero_of_comap_mem_closure
 end Module
 
 end
+end Stacks

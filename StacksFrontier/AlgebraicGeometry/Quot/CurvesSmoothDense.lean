@@ -75,13 +75,15 @@ of curves, these give the statements of the second section.
 * [Stacks Project, Tag 0D5A](https://stacks.math.columbia.edu/tag/0D5A)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u w
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 variable (B : BigFppfSite.{u}) (hZ : B.Contains integerBase)
   (h : Stack.IsAlgebraicStack.{u, w} B integerBase hZ (curvesFiberedCategory B hZ).val)
@@ -143,7 +145,7 @@ the closure of `|Curves^{smooth}|`. The smoothing `Y ⟶ Spec k⟦t⟧` of Stack
 curves through it over the closed point whose generic fibre is smooth, and the generic point of
 `Spec k⟦t⟧` specializes to the closed point. -/
 theorem pointsWithin_closure_curvesSmooth_of_scheme_of_equivalence {k : Type u} [Field k]
-    (hk : B.Contains (Spec (.of k))) (X : Over (Spec (.of k))) [IsProper X.hom]
+    (hk : B.Contains (AlgebraicGeometry.Spec (.of k))) (X : Over (AlgebraicGeometry.Spec (.of k))) [AlgebraicGeometry.IsProper X.hom]
     (hdim : topologicalKrullDim X.left ≤ 1) (hlci : IsLocalCompleteIntersectionMorphism X.hom)
     (hfin : (X.hom.smoothLocus : Set X.left)ᶜ.Finite) :
     Stack.pointsWithin 𝒳
@@ -156,14 +158,14 @@ theorem pointsWithin_closure_curvesSmooth_of_scheme_of_equivalence {k : Type u} 
   obtain ⟨Y, g, hflat, hproj, hsm, e, he⟩ :=
     Deformation.Examples.Smoothing.exists_flat_isProjective_smoothing_of_isProper k X.hom hsyn hdim
       hfin
-  have : IsProper g := IsProjective.isProper hproj
-  have : Flat g := hflat
-  have hV : B.Contains (Spec (.of (PowerSeries k))) := BigFppfSite.contains_spec_powerSeries B hk
+  have : AlgebraicGeometry.IsProper g := IsProjective.isProper hproj
+  have : AlgebraicGeometry.Flat g := hflat
+  have hV : B.Contains (AlgebraicGeometry.Spec (.of (PowerSeries k))) := BigFppfSite.contains_spec_powerSeries B hk
   have hY : B.Contains Y := Scheme.size_lt_of_locallyOfFiniteType_of_quasiCompact g hV
-  let s : Spec (.of k) ⟶ Spec (.of (PowerSeries k)) :=
-    Spec.map (CommRingCat.ofHom (PowerSeries.constantCoeff (R := k)))
+  let s : AlgebraicGeometry.Spec (.of k) ⟶ AlgebraicGeometry.Spec (.of (PowerSeries k)) :=
+    AlgebraicGeometry.Spec.map (CommRingCat.ofHom (PowerSeries.constantCoeff (R := k)))
   let y₀ := curveFamilyOfFiberDimensionLE B hZ (integerSiteMap B hZ hY hV g) hflat
-    (inferInstanceAs (IsProper g)) (inferInstanceAs (LocallyOfFinitePresentation g))
+    (inferInstanceAs (AlgebraicGeometry.IsProper g)) (inferInstanceAs (AlgebraicGeometry.LocallyOfFinitePresentation g))
     (fun x => topologicalKrullDimAt_fiber_le_one_of_specialFibre X.hom hdim g e he x)
   -- the special fibre
   have hcart₂ : IsPullback (e.hom ≫ pullback.fst g s) X.hom g s :=
@@ -176,7 +178,7 @@ theorem pointsWithin_closure_curvesSmooth_of_scheme_of_equivalence {k : Type u} 
         (e.hom ≫ pullback.fst g s))
       cartesian := isPullback_schemeSpaceMap_integerSiteMap hcart₂ }
   -- the generic fibre
-  let η : Spec (.of (PowerSeries k)) := ⟨⊥, inferInstance⟩
+  let η : AlgebraicGeometry.Spec (.of (PowerSeries k)) := ⟨⊥, inferInstance⟩
   have hK := BigFppfSite.residueField_spec_contains B hV η
   have hYη : B.Contains (g.fiber η) :=
     Scheme.size_lt_of_locallyOfFiniteType_of_quasiCompact (g.fiberToSpecResidueField η) hK
@@ -184,12 +186,12 @@ theorem pointsWithin_closure_curvesSmooth_of_scheme_of_equivalence {k : Type u} 
     (fiberDimension_le_one_of_specialFibre X.hom hdim g e he η).trans (by simp)
   let x₁ := curveFamilyOfProperFlatMorphism B hZ
     (integerSiteMap B hZ hYη hK (g.fiberToSpecResidueField η))
-    (inferInstanceAs (Flat (g.fiberToSpecResidueField η)))
-    (MorphismProperty.IsStableUnderBaseChange.of_isPullback (P := @IsProper)
-      (IsPullback.of_hasPullback g _) ‹IsProper g›)
-    (inferInstanceAs (LocallyOfFinitePresentation (g.fiberToSpecResidueField η))) hdimη
+    (inferInstanceAs (AlgebraicGeometry.Flat (g.fiberToSpecResidueField η)))
+    (MorphismProperty.IsStableUnderBaseChange.of_isPullback (P := @AlgebraicGeometry.IsProper)
+      (IsPullback.of_hasPullback g _) ‹AlgebraicGeometry.IsProper g›)
+    (inferInstanceAs (AlgebraicGeometry.LocallyOfFinitePresentation (g.fiberToSpecResidueField η))) hdimη
   let m₁ : x₁ ⟶ y₀ :=
-    { baseMap := integerSiteMap B hZ hK hV ((Spec (.of (PowerSeries k))).fromSpecResidueField η)
+    { baseMap := integerSiteMap B hZ hK hV ((AlgebraicGeometry.Spec (.of (PowerSeries k))).fromSpecResidueField η)
       totalMap := schemeSpaceMap (integerSiteMap B hZ hYη hY (g.fiberι η))
       cartesian := isPullback_schemeSpaceMap_integerSiteMap (IsPullback.of_hasPullback g _) }
   have hx₁ : (curvesOpenSubstackOfIsOpenCurvesLocus B hZ (isOpenCurvesLocus_isSmoothFamily B hZ)
@@ -202,7 +204,7 @@ theorem pointsWithin_closure_curvesSmooth_of_scheme_of_equivalence {k : Type u} 
   refine Stack.pointsWithin_closure_of_isHomLift_of_specializes _ hy₀ m₁.baseMap m₂.baseMap
     (E.functor.map m₁) (E.functor.map m₂) ?_ ?_
   · exact fun v₂ _ => ⟨η, ⟨IsLocalRing.closedPoint _,
-      (Spec (.of (PowerSeries k))).fromSpecResidueField_apply η _⟩,
+      (AlgebraicGeometry.Spec (.of (PowerSeries k))).fromSpecResidueField_apply η _⟩,
       (PrimeSpectrum.le_iff_specializes η v₂).1 bot_le⟩
   · exact fun q φ => (Stack.OpenSubstack.mem_pointSet_iff B integerBase hZ _ _).2
       ⟨q, Stack.OpenSubstack.prop_of_hom B integerBase hZ _ φ hx₁, rfl⟩
@@ -298,7 +300,7 @@ intersection over `k` and smooth over `k` except at finitely many points. Then e
 `x₀` over the closed point whose generic fibre is smooth, and the generic point of `Spec k⟦t⟧`
 specializes to the closed point. -/
 theorem pointsWithin_closure_curvesSmooth_of_scheme {k : Type u} [Field k]
-    (hk : B.Contains (Spec (.of k))) (X : Over (Spec (.of k))) [IsProper X.hom]
+    (hk : B.Contains (AlgebraicGeometry.Spec (.of k))) (X : Over (AlgebraicGeometry.Spec (.of k))) [AlgebraicGeometry.IsProper X.hom]
     (hdim : topologicalKrullDim X.left ≤ 1) (hlci : IsLocalCompleteIntersectionMorphism X.hom)
     (hfin : (X.hom.smoothLocus : Set X.left)ᶜ.Finite) :
     Stack.pointsWithin (curvesAlgebraicStack B hZ h)
@@ -352,3 +354,4 @@ theorem isOpen_dense_pointSet_curvesSmooth_in_lciPlus :
 end AlgebraicGeometry
 
 end
+end Stacks

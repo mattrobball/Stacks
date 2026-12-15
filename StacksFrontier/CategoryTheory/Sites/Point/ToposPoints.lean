@@ -21,7 +21,8 @@ of `Sh(C)`, and the stalk of `f⁻¹ F` at `q` is the stalk of `F` at the compos
 
 @[expose] public section
 
-open CategoryTheory
+namespace Stacks
+open _root_.CategoryTheory
 
 universe w v u v' u'
 
@@ -50,3 +51,4 @@ theorem stalk_inverseImage (f : MorphismOfTopoi (Sheaf K (Type w)) (Sheaf J (Typ
   rfl
 
 end MorphismOfTopoi
+end Stacks

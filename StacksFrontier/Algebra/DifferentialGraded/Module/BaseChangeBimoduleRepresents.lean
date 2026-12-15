@@ -45,9 +45,10 @@ only nonzero term is `R`-linearly isomorphic to `S`.
   of flat modules is K-flat.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u
 
@@ -112,3 +113,4 @@ theorem isIso_derivedTensorBimoduleCounit_app_of_kFlat
 end DifferentialGraded.Bimodule
 
 end
+end Stacks

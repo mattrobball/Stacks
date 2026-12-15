@@ -38,9 +38,10 @@ presentation because it is an open immersion, quasi-compact and quasi-separated.
 * [Stacks Project, Tag 0DI7](https://stacks.math.columbia.edu/tag/0DI7)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite AlgebraicGeometry
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite _root_.AlgebraicGeometry
 open RingedSpaceModuleAdjunction
 
 attribute [local instance] HasDerivedCategory.standard
@@ -74,3 +75,4 @@ theorem exists_homDescent_example :
 end AlgebraicGeometry.RelativeDescentSituation
 
 end
+end Stacks

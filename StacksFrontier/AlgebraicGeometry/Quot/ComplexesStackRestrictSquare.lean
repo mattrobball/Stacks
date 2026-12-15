@@ -53,15 +53,17 @@ algebraicity is invariant under equivalence over the site (Stacks 03YQ), the cla
 * [Stacks Project, Tag 04X4](https://stacks.math.columbia.edu/tag/04X4)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u z
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-- **The 1-morphism `𝒮_Y ⟶ (Sch/S)_fppf`.** A test scheme `(T, T ⟶ Y)` goes to `T` with its
 structure morphism to the final object `S/S` of the site; a morphism of test schemes goes to its
@@ -142,9 +144,9 @@ By Remark 0DLI the first is the 2-fibre product `Complexes_{X/Y} ×_{𝒮_Y} �
 `Complexes_{X/Y} ⟶ 𝒮_Y ⟵ 𝒮_U` is equivalent corner by corner to `𝒴 ⟶ (Sch/T) ⟵ (Sch/U)`, the
 middle corner because `Y` is final. The hypothesis that `U ⟶ T` is an open immersion is not
 used. -/
-theorem isAlgebraicStack_restrictSquare_of_baseChange {T : Scheme.{u}} (hT : B.Contains T)
+theorem isAlgebraicStack_restrictSquare_of_baseChange {T : AlgebraicGeometry.Scheme.{u}} (hT : B.Contains T)
     (D : ComplexesSituation B T hT) (hY : Nonempty (IsTerminal D.Y))
-    (𝒴 : CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B T hT))
+    (𝒴 : CategoryTheory.CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B T hT))
     (e : StacksRepresentableCFG.EquivalenceOver 𝒴.val.p (complexesBasedCategory D).p)
     (U : BigFppfOver B T hT) (_hU : AlgebraicGeometry.IsOpenImmersion (B.inclusion.map U.hom))
     (g : (schemeSpaceFunctor B T hT).obj U ⟶ D.Y)
@@ -153,32 +155,32 @@ theorem isAlgebraicStack_restrictSquare_of_baseChange {T : Scheme.{u}} (hT : B.C
     Stack.IsAlgebraicStack.{u, z} B T hT (Stack.restrictSquare B T hT 𝒴 U).pt.val := by
   obtain ⟨hY⟩ := hY
   -- the square of Remark 0DLI, read in the 2-category of categories fibred in groupoids
-  let 𝒳 : CatFiberedInGroupoids.{u, u + 1, u + 1, u + 1} (BigFppfOver B T hT) :=
-    CatFiberedInGroupoids.mk (complexesBasedCategory D) (complexesFunctor_isFiberedInGroupoids D)
-  let 𝒳' : CatFiberedInGroupoids.{u, u + 1, u + 1, u + 1} (BigFppfOver B T hT) :=
-    CatFiberedInGroupoids.mk (complexesBasedCategory (D.baseChange g))
+  let 𝒳 : CategoryTheory.CatFiberedInGroupoids.{u, u + 1, u + 1, u + 1} (BigFppfOver B T hT) :=
+    CategoryTheory.CatFiberedInGroupoids.mk (complexesBasedCategory D) (complexesFunctor_isFiberedInGroupoids D)
+  let 𝒳' : CategoryTheory.CatFiberedInGroupoids.{u, u + 1, u + 1, u + 1} (BigFppfOver B T hT) :=
+    CategoryTheory.CatFiberedInGroupoids.mk (complexesBasedCategory (D.baseChange g))
       (complexesFunctor_isFiberedInGroupoids (D.baseChange g))
   let qC : 𝒳 ⟶ baseFibredCategory D.Y := Bicategory.InducedBicategory.mkHom (complexesToBase D)
-  let P : Bicategory.TwoCommSq qC (baseFibredMap D.Y g) :=
+  let P : CategoryTheory.Bicategory.TwoCommSq qC (baseFibredMap D.Y g) :=
     { pt := 𝒳'
       fst := Bicategory.InducedBicategory.mkHom (D.complexesBaseChangeMap g)
       snd := Bicategory.InducedBicategory.mkHom (complexesToBase (D.baseChange g))
       iso := Bicategory.InducedBicategory.isoMk (D.baseChangeSquare g).iso }
-  have hP : Bicategory.IsTwoFibreProduct P :=
-    Bicategory.isTwoFibreProduct_of_underlying (D.baseChangeSquare_isTwoFibreProduct g)
+  have hP : CategoryTheory.Bicategory.IsTwoFibreProduct P :=
+    CategoryTheory.Bicategory.isTwoFibreProduct_of_underlying (D.baseChangeSquare_isTwoFibreProduct g)
   -- so `Complexes_{X_U/U}` is equivalent to the canonical 2-fibre product over `𝒮_Y`
-  have hQ := CatFiberedInGroupoids.isTwoFibreProduct_twoFibreProductSquare.{u, u + 1, u + 1, u + 1}
+  have hQ := CategoryTheory.CatFiberedInGroupoids.isTwoFibreProduct_twoFibreProductSquare.{u, u + 1, u + 1, u + 1}
     qC (baseFibredMap D.Y g)
-  have hL := Bicategory.isEquivalence_of_isTwoFibreProduct hP hQ
-    (CatFiberedInGroupoids.preHomTwoFibreProductSquare.{u, u + 1, u + 1, u + 1} qC
+  have hL := CategoryTheory.Bicategory.isEquivalence_of_isTwoFibreProduct hP hQ
+    (CategoryTheory.CatFiberedInGroupoids.preHomTwoFibreProductSquare.{u, u + 1, u + 1, u + 1} qC
       (baseFibredMap D.Y g) P)
   have halgQ : Stack.IsAlgebraicStack.{u, z} B T hT
-      (CatFiberedInGroupoids.twoFibreProductSquare.{u, u + 1, u + 1, u + 1} qC
+      (CategoryTheory.CatFiberedInGroupoids.twoFibreProductSquare.{u, u + 1, u + 1, u + 1} qC
         (baseFibredMap D.Y g)).pt.val :=
     (Stack.isAlgebraicStack_iff_of_isEquivalence B T hT
-      (CatFiberedInGroupoids.liftTwoFibreProductSquare.{u, u + 1, u + 1, u + 1} qC
+      (CategoryTheory.CatFiberedInGroupoids.liftTwoFibreProductSquare.{u, u + 1, u + 1, u + 1} qC
         (baseFibredMap D.Y g) P).hom 𝒳'.property
-      (CatFiberedInGroupoids.twoFibreProductSquare.{u, u + 1, u + 1, u + 1} qC
+      (CategoryTheory.CatFiberedInGroupoids.twoFibreProductSquare.{u, u + 1, u + 1, u + 1} qC
         (baseFibredMap D.Y g)).pt.property hL).1 halg
   -- the two cospans are equivalent corner by corner
   let ea := e.symm
@@ -196,20 +198,21 @@ theorem isAlgebraicStack_restrictSquare_of_baseChange {T : Scheme.{u}} (hT : B.C
     (Stack.schemeFibredCategoryMap B T hT (Stack.homTopOver B T hT U)).hom.w
   let α := overTopOverIsoOfCompForgetEq _ _ hα
   let β := overTopOverIsoOfCompForgetEq _ _ hβ
-  have hM := TwoFibreProductOver.isEquivalence_mapCorners ea eb ec
+  have hM := CategoryTheory.TwoFibreProductOver.isEquivalence_mapCorners ea eb ec
     (Stack.toTopOver B T hT 𝒴).hom.w
     (Stack.schemeFibredCategoryMap B T hT (Stack.homTopOver B T hT U)).hom.w α β
     (overTopOverIsoOfCompForgetEq_isHomLift _ _ hα)
     (overTopOverIsoOfCompForgetEq_isHomLift _ _ hβ)
   exact Stack.isAlgebraicStack_of_equivalenceOver B T hT
     (StacksRepresentableCFG.equivalenceOverOfIsEquivalence
-      (CatFiberedInGroupoids.twoFibreProductSquare.{u, u + 1, u + 1, u + 1} qC
+      (CategoryTheory.CatFiberedInGroupoids.twoFibreProductSquare.{u, u + 1, u + 1, u + 1} qC
         (baseFibredMap D.Y g)).pt.property
       (Stack.restrictSquare B T hT 𝒴 U).pt.property _
-      (TwoFibreProductOver.mapCorners_comp_structureFunctor ..) hM) halgQ
+      (CategoryTheory.TwoFibreProductOver.mapCorners_comp_structureFunctor ..) hM) halgQ
 
 end ComplexesSituation
 
 end AlgebraicGeometry.Space
 
 end
+end Stacks

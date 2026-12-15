@@ -55,24 +55,26 @@ The library's `RingedSite` form of [Stacks, Tag 0734],
 * [Stacks Project, Tag 015N](https://stacks.math.columbia.edu/tag/015N)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u m w
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance]
   hasSheafify_fppfAssociatedTopology_succ wEqualsLocallyBijective_fppfAssociatedTopology_succ
 
 attribute [local instance 2000] HomotopyCategory.Plus.instHasPointwiseRightDerivedFunctorQuasiIso
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
   {𝒳 : Type (u + 1)} [Category.{u} 𝒳] {𝒴 : Type (u + 1)} [Category.{u} 𝒴]
   {𝒵 : Type (u + 1)} [Category.{u} 𝒵]
   (p : 𝒳 ⥤ BigFppfOver B S hS) (q : 𝒴 ⥤ BigFppfOver B S hS) (r : 𝒵 ⥤ BigFppfOver B S hS)
-  (hp : p.IsFiberedInGroupoids) (hq : q.IsFiberedInGroupoids) (hr : r.IsFiberedInGroupoids)
+  (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p)) (hq : (CategoryTheory.Functor.IsFiberedInGroupoids q)) (hr : (CategoryTheory.Functor.IsFiberedInGroupoids r))
   (f : 𝒳 ⥤ 𝒴) (hf : f ⋙ q = p) (g : 𝒴 ⥤ 𝒵) (hg : g ⋙ r = q) (hfg : (f ⋙ g) ⋙ r = p)
 
 /-- **The inverse image along a composite is the composite of the inverse images**, for modules
@@ -193,29 +195,29 @@ theorem exists_relativeLeraySpectralSequence_fppfModuleSheafPushforward
     ∃ E : CohomologicalSpectralSequence
         (SheafOfModules.{u + 1} (FibredSite.ringStructureSheafCore B S hS r hr .fppf)) 0,
       (∀ a b : ℤ, Nonempty ((E.page 2 zero_le_two).X (a, b) ≅
-        ((fppfModuleSheafPushforward B S hS q r hq hr g hg).rightDerivedPlus a).obj
+        ((CategoryTheory.Functor.rightDerivedPlus (fppfModuleSheafPushforward B S hS q r hq hr g hg) a)).obj
           ((DerivedCategory.Plus.homologyFunctor
             (SheafOfModules.{u + 1} (FibredSite.ringStructureSheafCore B S hS q hq .fppf)) b).obj
               ((fppfModuleSheafPushforward B S hS p q hp hq f hf).rightDerivedFunctorPlus.obj
                 K)))) ∧
-      SpectralSequence.AbutsTo E (fun n =>
+      CategoryTheory.SpectralSequence.AbutsTo E (fun n =>
         (DerivedCategory.Plus.homologyFunctor
           (SheafOfModules.{u + 1} (FibredSite.ringStructureSheafCore B S hS r hr .fppf)) n).obj
             ((fppfModuleSheafPushforward B S hS p r hp hr (f ⋙ g) hfg).rightDerivedFunctorPlus.obj
               K)) := by
   have hacyclic : ∀ I : SheafOfModules.{u + 1}
       (FibredSite.ringStructureSheafCore B S hS p hp .fppf), Injective I →
-      (fppfModuleSheafPushforward B S hS q r hq hr g hg).rightAcyclic
-        ((fppfModuleSheafPushforward B S hS p q hp hq f hf).obj I) := fun I hI =>
+      (CategoryTheory.Functor.rightAcyclic (fppfModuleSheafPushforward B S hS q r hq hr g hg)
+        ((fppfModuleSheafPushforward B S hS p q hp hq f hf).obj I)) := fun I hI =>
     have := injective_moduleSheafPushforward_obj B S hS p q hp hq f hf I hI
     Stacks.BoundedBelowEdge.rightAcyclic_of_injective _ _
-  obtain ⟨L, hL⟩ := Functor.exists_abutsTo_homology_rightDerivedFunctorPlus_comp
+  obtain ⟨L, hL⟩ := CategoryTheory.Functor.exists_abutsTo_homology_rightDerivedFunctorPlus_comp
     (fppfModuleSheafPushforward B S hS p q hp hq f hf)
     (fppfModuleSheafPushforward B S hS q r hq hr g hg) hacyclic K
   obtain ⟨E, -, h2, habuts⟩ :=
     hL _ (fun _ _ => rfl) _ (fun _ _ _ => rfl) _ (fun _ _ _ => rfl)
   exact ⟨E, h2, habuts.of_nonempty_iso fun n => ⟨(DerivedCategory.Plus.homologyFunctor _ n).mapIso
-    ((Functor.rightDerivedFunctorPlusNatIso
+    ((CategoryTheory.Functor.rightDerivedFunctorPlusNatIso
       (moduleSheafPushforwardCompIso B S hS p q r hp hq hr f hf g hg hfg)).app K).symm⟩⟩
 
 end Leray
@@ -233,9 +235,9 @@ def fppfModulesPullbackCompIso :
       fppfModulesPullback B S hS g ⋙ fppfModulesPullback B S hS f :=
   modulePullbackCompIso.{u, u} B S hS 𝒳.val.val.p 𝒴.val.val.p 𝒵.val.val.p
     𝒳.val.isFiberedInGroupoids 𝒴.val.isFiberedInGroupoids 𝒵.val.isFiberedInGroupoids
-    (CatFiberedInGroupoids.homFunctor f.hom) (CatFiberedInGroupoids.homFunctor_comp_p f.hom)
-    (CatFiberedInGroupoids.homFunctor g.hom) (CatFiberedInGroupoids.homFunctor_comp_p g.hom)
-    (CatFiberedInGroupoids.homFunctor_comp_p (f ≫ g).hom)
+    (CategoryTheory.CatFiberedInGroupoids.homFunctor f.hom) (CategoryTheory.CatFiberedInGroupoids.homFunctor_comp_p f.hom)
+    (CategoryTheory.CatFiberedInGroupoids.homFunctor g.hom) (CategoryTheory.CatFiberedInGroupoids.homFunctor_comp_p g.hom)
+    (CategoryTheory.CatFiberedInGroupoids.homFunctor_comp_p (f ≫ g).hom)
 
 variable {B S hS f g}
 
@@ -261,7 +263,7 @@ theorem injective_obj_of_fppfModulesPullback_adjunction
     Injective (Pf.obj I) :=
   have := preservesFiniteLimits_modulePullback.{u, u + 1, u, u, u + 1, u} B S hS 𝒳.val.val.p
     𝒴.val.val.p 𝒳.val.isFiberedInGroupoids 𝒴.val.isFiberedInGroupoids
-    (CatFiberedInGroupoids.homFunctor f.hom) (CatFiberedInGroupoids.homFunctor_comp_p f.hom)
+    (CategoryTheory.CatFiberedInGroupoids.homFunctor f.hom) (CategoryTheory.CatFiberedInGroupoids.homFunctor_comp_p f.hom)
     B.topology le_rfl
   injective_obj_of_preservesFiniteLimits_adjunction adjf I hI
 
@@ -270,3 +272,4 @@ end AlgebraicStacks
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

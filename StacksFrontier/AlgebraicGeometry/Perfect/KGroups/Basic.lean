@@ -50,17 +50,19 @@ sheaves, whence `supp H^n(E₂) ⊆ supp H^n(E₁) ∪ supp H^n(E₃)`.
 
 @[expose] public section
 
-open CategoryTheory StrictlyPerfect
+namespace Stacks
+open _root_.CategoryTheory StrictlyPerfect
 
 universe u d
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- The strictly full subcategory of perfect derived objects whose every cohomology sheaf
 is set-theoretically supported on a closed subscheme. -/
 @[stacks 0FDN "supported_perfect_definition"]
-public abbrev supportedPerfectDerivedCategory {X Z : Scheme.{u}} (i : Z ⟶ X)
-    [IsClosedImmersion i] [HasDerivedCategory.{d} (OXMod.{u} X.toRingedSpace)] :=
+public abbrev supportedPerfectDerivedCategory {X Z : AlgebraicGeometry.Scheme.{u}} (i : Z ⟶ X)
+    [AlgebraicGeometry.IsClosedImmersion i] [HasDerivedCategory.{d} (OXMod.{u} X.toRingedSpace)] :=
   ObjectProperty.FullSubcategory (fun K : DerivedCategory (OXMod.{u} X.toRingedSpace) =>
     RingedSpace.IsPerfect K ∧
       ∀ n : ℤ, SheafOfModules.supp
@@ -69,17 +71,18 @@ public abbrev supportedPerfectDerivedCategory {X Z : Scheme.{u}} (i : Z ⟶ X)
 
 end AlgebraicGeometry
 
-open CategoryTheory.Limits
+open _root_.CategoryTheory.Limits
 open scoped ZeroObject
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- **Supported perfect objects form a strictly full subcategory.** Perfectness only depends on
 the isomorphism class, and an isomorphism of derived objects induces an isomorphism of each
 cohomology sheaf, which has no effect on its support. -/
 @[stacks 0FDN "strict fullness of the supported perfect subcategory"]
-instance isClosedUnderIsomorphisms_supportedPerfect {X Z : Scheme.{u}} (i : Z ⟶ X)
-    [IsClosedImmersion i] [HasDerivedCategory.{d} (OXMod.{u, u} X.toRingedSpace)] :
+instance isClosedUnderIsomorphisms_supportedPerfect {X Z : AlgebraicGeometry.Scheme.{u}} (i : Z ⟶ X)
+    [AlgebraicGeometry.IsClosedImmersion i] [HasDerivedCategory.{d} (OXMod.{u, u} X.toRingedSpace)] :
     ObjectProperty.IsClosedUnderIsomorphisms
       (show ObjectProperty (DerivedCategory (OXMod.{u, u} X.toRingedSpace)) from
         fun K => RingedSpace.IsPerfect K ∧
@@ -100,8 +103,8 @@ Saturation, the remaining adjective of the source, is
 `AlgebraicGeometry.isSaturated_supportedPerfect`; its perfect half is Tag 08CS. -/
 @[stacks 0FDN "triangulatedness of the supported perfect subcategory",
   sga "6 I 5.8.4" "5.8.4 a), special case"]
-instance isTriangulated_supportedPerfect {X Z : Scheme.{u}} (i : Z ⟶ X)
-    [IsClosedImmersion i] [HasDerivedCategory.{d} (OXMod.{u, u} X.toRingedSpace)] :
+instance isTriangulated_supportedPerfect {X Z : AlgebraicGeometry.Scheme.{u}} (i : Z ⟶ X)
+    [AlgebraicGeometry.IsClosedImmersion i] [HasDerivedCategory.{d} (OXMod.{u, u} X.toRingedSpace)] :
     ObjectProperty.IsTriangulated
       (show ObjectProperty (DerivedCategory (OXMod.{u, u} X.toRingedSpace)) from
         fun K => RingedSpace.IsPerfect K ∧
@@ -128,3 +131,4 @@ instance isTriangulated_supportedPerfect {X Z : Scheme.{u}} (i : Z ⟶ X)
             (Set.union_subset (h₁.2 n) (h₃.2 n))⟩)
 
 end AlgebraicGeometry
+end Stacks

@@ -339,7 +339,7 @@ private lemma awayNumeratorBaseChangeMap_surjective
       obtain ⟨m, q₂, rfl⟩ := h₂
       let q₁' := (multiplyPowMap 𝒜 f d n m hf).baseChange R' q₁
       let q₂' : R' ⊗[R] 𝒜 ((n + m) • d) :=
-        cast (congrArg (fun k : ℕ => R' ⊗[R] 𝒜 (k • d)) (Nat.add_comm m n))
+        _root_.cast (congrArg (fun k : ℕ => R' ⊗[R] 𝒜 (k • d)) (Nat.add_comm m n))
           ((multiplyPowMap 𝒜 f d m n hf).baseChange R' q₂)
       refine ⟨n + m, q₁' + q₂', ?_⟩
       rw [map_add]
@@ -347,7 +347,7 @@ private lemma awayNumeratorBaseChangeMap_surjective
       have h₂' := awayNumeratorBaseChangeMap_mul_pow (R' := R') 𝒜 f d m n hf q₂
       have hcast {i j : ℕ} (h : i = j) (q : R' ⊗[R] 𝒜 (i • d)) :
           awayNumeratorBaseChangeMap 𝒜 f d j hf
-            (cast (congrArg (fun k : ℕ => R' ⊗[R] 𝒜 (k • d)) h) q) =
+            (_root_.cast (congrArg (fun k : ℕ => R' ⊗[R] 𝒜 (k • d)) h) q) =
           awayNumeratorBaseChangeMap 𝒜 f d i hf q := by
         cases h
         rfl
@@ -900,7 +900,7 @@ private lemma twistNumeratorBaseChangeMap_surjective
       let q₁' : R' ⊗[R] 𝒜 E :=
         (twistMultiplyPowMap 𝒜 f d e l hf).baseChange R' q₁
       let q₂' : R' ⊗[R] 𝒜 E :=
-        cast (congrArg (fun a : ℕ => R' ⊗[R] 𝒜 a) hej.symm)
+        _root_.cast (congrArg (fun a : ℕ => R' ⊗[R] 𝒜 a) hej.symm)
           ((twistMultiplyPowMap 𝒜 f d j k hf).baseChange R' q₂)
       have hcast {a b c h : ℕ} (hab : a = b) (hch : c = h)
           (hc : (c : ℤ) = (a * d : ℕ) + n)
@@ -908,7 +908,7 @@ private lemma twistNumeratorBaseChangeMap_surjective
           (q : R' ⊗[R] 𝒜 c) :
           twistNumeratorBaseChangeMap 𝒜 f d n a c hc q =
           twistNumeratorBaseChangeMap 𝒜 f d n b h hh
-            (cast (congrArg (fun t : ℕ => R' ⊗[R] 𝒜 t) hch) q) := by
+            (_root_.cast (congrArg (fun t : ℕ => R' ⊗[R] 𝒜 t) hch) q) := by
         cases hab
         cases hch
         rfl

@@ -43,9 +43,10 @@ site. No hypothesis is placed on `Y`.
 * [Stacks Project, Tag 0AJE](https://stacks.math.columbia.edu/tag/0AJE)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe w v u
 
@@ -110,7 +111,7 @@ theorem mono_of_relative_isClosedImmersion
       (@AlgebraicGeometry.IsClosedImmersion.{u} : MorphismProperty Scheme.{u})
       (BigFppfOver.toScheme B S hS)).relative (uliftYoneda.{u + 1}) f) :
     Mono f := by
-  refine mono_of_relative_monomorphisms_uliftYoneda f
+  refine CategoryTheory.mono_of_relative_monomorphisms_uliftYoneda f
     (show (MorphismProperty.monomorphisms _).relative (uliftYoneda.{u + 1}) f from ?_)
   apply MorphismProperty.relative_monotone (P := MorphismProperty.inverseImage
     (@AlgebraicGeometry.IsClosedImmersion.{u} : MorphismProperty Scheme.{u})
@@ -137,7 +138,7 @@ theorem exists_factor_of_isSchemeTheoreticallyDominant
   let ff := ULiftYoneda.fullyFaithful (C := BigFppfOver B S hS)
   obtain ⟨T, q, p, hp⟩ := hz.rep a
   obtain ⟨l, -, hlq⟩ :=
-    exists_lift_of_isPullback_uliftYoneda hp (uliftYoneda.map b) g hab.symm
+    CategoryTheory.exists_lift_of_isPullback_uliftYoneda hp (uliftYoneda.map b) g hab.symm
   have : AlgebraicGeometry.IsClosedImmersion (F.map q) := hz.property a p q hp
   have : IsIso (F.map q) := IsClosedImmersion.isIso_iff_ker_eq_bot.mpr <| le_bot_iff.mp <|
     (Scheme.Hom.le_ker_comp _ _).trans_eq (by rw [← F.map_comp, hlq, hg.ker_eq_bot])
@@ -222,12 +223,12 @@ theorem exists_invariantImage_relation
         rw [reassoc_of% hlz, hp.w]
         simp only [H.map_comp, Category.assoc]
         rfl
-  obtain ⟨d, hd, -⟩ := exists_lift_of_isPullback_uliftYoneda hp (H.map b ≫ y) (a ≫ q) hw
+  obtain ⟨d, hd, -⟩ := CategoryTheory.exists_lift_of_isPullback_uliftYoneda hp (H.map b ≫ y) (a ≫ q) hw
   obtain ⟨t, ht⟩ := exists_factor_of_isSchemeTheoreticallyDominant B S hS z hz b hb y (d ≫ l) (by
     simpa only [H.map_comp, Functor.map_comp, Category.assoc, hlz] using hd.symm)
   have hR' : IsPullback (H.map t ≫ z) (H.map r) f (z ≫ f) := ht ▸ hR
   have : Mono z := mono_of_relative_isClosedImmersion B S hS z hz
-  exact ⟨R, t, r, hR', isPullback_of_comp_fst_mono hR', inferInstance⟩
+  exact ⟨R, t, r, hR', CategoryTheory.isPullback_of_comp_fst_mono hR', inferInstance⟩
 
 /-- If the representable thickening `s : h_U ⟶ Y` factors as `a ≫ z` through the representable
 closed immersion `z : h_Z ⟶ Y`, then `z` is itself a representable thickening. -/
@@ -250,7 +251,7 @@ theorem relative_isThickening_of_factor
   refine ⟨hz.rep, fun T R g p q hp ↦ ⟨hz.property g p q hp, ?_⟩⟩
   obtain ⟨W, v, w, hw⟩ := hs.rep g
   have hv := (hs.property g w v hw).2
-  obtain ⟨c, -, hc⟩ := exists_lift_of_isPullback_uliftYoneda hp (w ≫ H.map a) v (by
+  obtain ⟨c, -, hc⟩ := CategoryTheory.exists_lift_of_isPullback_uliftYoneda hp (w ≫ H.map a) v (by
     simpa only [H, Category.assoc, ha] using hw.w)
   have hcF : F.map c ≫ F.map q = F.map v := by rw [← F.map_comp, hc]
   intro x
@@ -262,3 +263,4 @@ end Space
 end AlgebraicGeometry
 
 end
+end Stacks

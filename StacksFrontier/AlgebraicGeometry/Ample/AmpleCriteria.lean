@@ -51,7 +51,7 @@ Tag 01CB and is independent of everything in this file.
 attribute [local implicit_reducible] Stacks.SheafOfModules.TensorSheafification.structureSheaf
 
 open CategoryTheory MonoidalCategory
-open AlgebraicGeometry.SheafOfModules (IsInvertible
+open _root_.Stacks.AlgebraicGeometry.SheafOfModules (IsInvertible
   isInvertible_iff_tensorLeftFunctor_isEquivalence)
 
 universe v u w

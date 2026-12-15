@@ -32,24 +32,26 @@ receiving a morphism from `X` that restricts to every `cᵢ`.
 * [Stacks Project, Tag 0E8A](https://stacks.math.columbia.edu/tag/0E8A)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u v
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 open Descent
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
   {ι : Type v} {S₀ : BigFppfOver B S hS} {W : ι → BigFppfOver B S hS} {φ : ∀ i, W i ⟶ S₀}
   {X : AlgebraicSpaces B S hS} {fX : X ⟶ schemeSpace S₀}
   {X' : ι → AlgebraicSpaces B S hS} {pX : ∀ i, X' i ⟶ X} {fX' : ∀ i, X' i ⟶ schemeSpace (W i)}
   (hpX : ∀ i, IsPullback (pX i) (fX' i) fX (schemeSpaceMap (φ i)))
   {Y : ι → AlgebraicSpaces B S hS} {gY : ∀ i, Y i ⟶ schemeSpace (W i)}
   {c : ∀ i, X' i ⟶ Y i} (hc : ∀ i, c i ≫ gY i = fX' i)
-  {Ψ : ∀ i j, pullback ((gY i).hom ≫ (schemeSpaceMap (φ i)).hom) (schemeSpaceMap (φ j)).hom ⟶
+  {Ψ : ∀ i j, Limits.pullback ((gY i).hom ≫ (schemeSpaceMap (φ i)).hom) (schemeSpaceMap (φ j)).hom ⟶
     (Y j).obj}
 
 /-- The point of `X'ⱼ` corresponding to a point `x` of `X'ᵢ` and a point `b` of `Wⱼ` with the same
@@ -103,7 +105,7 @@ theorem baseChangeMove_baseChangeMove {i j k : ι} {Z : (BigFppfOver B S hS)ᵒ�
 theorem transitionMove_congr {U : ι → (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
     {T : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} {f : ∀ i, U i ⟶ T}
     {V : ι → (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} {g : ∀ i, V i ⟶ U i}
-    {Φ : ∀ i j, pullback (g i ≫ f i) (f j) ⟶ V j} {i j : ι}
+    {Φ : ∀ i j, Limits.pullback (g i ≫ f i) (f j) ⟶ V j} {i j : ι}
     {Z : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} {a a' : Z ⟶ V i} {b b' : Z ⟶ U j}
     (ha : a = a') (hb : b = b') (h : a ≫ g i ≫ f i = b ≫ f j) (h' : a' ≫ g i ≫ f i = b' ≫ f j) :
     transitionMove f g Φ a b h = transitionMove f g Φ a' b' h' := by
@@ -170,8 +172,8 @@ theorem transitionMove_transitionMove_of_isIso_structureSharp
     fun i => (schemeSpaceMap (φ i)).hom with hF
   set G : ∀ i, (Y i).obj ⟶ (schemeSpace (W i)).obj := fun i => (gY i).hom with hG
   -- the triple overlap
-  let V₁ := pullback (φ i) (φ j)
-  let V := pullback (pullback.fst (φ i) (φ j) ≫ φ i) (φ k)
+  let V₁ := Limits.pullback (φ i) (φ j)
+  let V := Limits.pullback (pullback.fst (φ i) (φ j) ≫ φ i) (φ k)
   let tᵢ : V ⟶ W i := pullback.fst _ _ ≫ pullback.fst (φ i) (φ j)
   let tⱼ : V ⟶ W j := pullback.fst _ _ ≫ pullback.snd (φ i) (φ j)
   let tₖ : V ⟶ W k := pullback.snd _ _
@@ -369,3 +371,4 @@ theorem exists_glued_contraction_of_transitions
 end AlgebraicGeometry.Space
 
 end
+end Stacks

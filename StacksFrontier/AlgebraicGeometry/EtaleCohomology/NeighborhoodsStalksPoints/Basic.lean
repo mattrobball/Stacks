@@ -33,6 +33,7 @@ the étale neighborhoods of an ordinary point of a scheme.
 * [Stacks Project, Tag 03PO](https://stacks.math.columbia.edu/tag/03PO)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
 open CategoryTheory AlgebraicGeometry
@@ -127,3 +128,4 @@ end GeometricPoint
 end AlgebraicGeometry
 
 end
+end Stacks

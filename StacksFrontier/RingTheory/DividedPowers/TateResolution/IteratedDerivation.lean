@@ -42,6 +42,7 @@ Koszul signs cancel, and the cross term dies because `d x` has odd degree and so
 * [Stacks Project, Tag 09PU](https://stacks.math.columbia.edu/tag/09PU)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
 namespace DividedPowers.TateResolution
@@ -273,3 +274,4 @@ public theorem differential_sq_dpow
 end DividedPowers.TateResolution
 
 end
+end Stacks

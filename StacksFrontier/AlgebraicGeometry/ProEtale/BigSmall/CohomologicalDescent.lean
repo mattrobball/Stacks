@@ -66,16 +66,18 @@ along the canonical isomorphism with the image of a representing complex.
 * [Stacks Project, Tag 0F6A](https://stacks.math.columbia.edu/tag/0F6A)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 open Stacks.Topos.AbelianPushforward
 
 universe u
 
 namespace AlgebraicGeometry.ProEtale
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigProetaleSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigProetaleSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- The inverse image `π_S^{-1}` of abelian sheaves along the projection from the big
 pro-étale topos over `S` to the small pro-étale topos of `S`.
@@ -84,7 +86,7 @@ See [Stacks Project, Tag 0F6A](https://stacks.math.columbia.edu/tag/0F6A). -/
 public abbrev projectionAbelianInverseImage :
     Sheaf (SmallProetale.topology B S hS) AddCommGrpCat.{u + 1} ⥤
       Sheaf (BigProetaleOver.topology B S hS) AddCommGrpCat.{u + 1} :=
-  Sites.abelianInverseImage (bigProetaleToSmallProetaleMorphism B S hS)
+  CategoryTheory.Sites.abelianInverseImage (bigProetaleToSmallProetaleMorphism B S hS)
 
 /-- The direct image `π_{S,*}` of abelian sheaves along the projection from the big pro-étale
 topos over `S` to the small pro-étale topos of `S`; it is restriction to the small site.
@@ -201,7 +203,7 @@ public def derivedProjectionAdjunction :
   let : CatCommSq (G.mapHomologicalComplex (ComplexShape.up ℤ))
       DerivedCategory.Q DerivedCategory.Q G.mapDerivedCategory :=
     ⟨G.mapDerivedCategoryFactors.symm⟩
-  exact (Adjunction.mapHomologicalComplexAdjunction (projectionAbelianAdjunction B S hS)
+  exact (CategoryTheory.Adjunction.mapHomologicalComplexAdjunction (projectionAbelianAdjunction B S hS)
     (ComplexShape.up ℤ)).localization
       DerivedCategory.Q (HomologicalComplex.quasiIso _ (ComplexShape.up ℤ))
       DerivedCategory.Q (HomologicalComplex.quasiIso _ (ComplexShape.up ℤ)) _ _
@@ -216,13 +218,13 @@ public theorem proetaleCohomologicalDescent
   let F := projectionAbelianInverseImage B S hS
   let G := projectionAbelianDirectImage B S hS
   let adj := projectionAbelianAdjunction B S hS
-  let adjC := Adjunction.mapHomologicalComplexAdjunction adj (ComplexShape.up ℤ)
+  let adjC := CategoryTheory.Adjunction.mapHomologicalComplexAdjunction adj (ComplexShape.up ℤ)
   have : IsIso adj.unit := projectionAbelianAdjunction_unit_isIso B S hS
   have hterm (P : CochainComplex
       (Sheaf (SmallProetale.topology B S hS) AddCommGrpCat.{u + 1}) ℤ) :
       IsIso (adjC.unit.app P) := by
     have : ∀ i, IsIso ((adjC.unit.app P).f i) := fun i => by
-      dsimp [adjC, Adjunction.mapHomologicalComplexAdjunction]
+      dsimp [adjC, CategoryTheory.Adjunction.mapHomologicalComplexAdjunction]
       infer_instance
     exact HomologicalComplex.Hom.isIso_of_components _
   let P : CochainComplex
@@ -259,3 +261,4 @@ end Derived
 end AlgebraicGeometry.ProEtale
 
 end
+end Stacks

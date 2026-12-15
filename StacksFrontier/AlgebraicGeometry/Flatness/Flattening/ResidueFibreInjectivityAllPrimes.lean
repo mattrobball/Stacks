@@ -66,13 +66,15 @@ those lifts.
 * [Stacks Project, Tag 05U9](https://stacks.math.columbia.edu/tag/05U9)
 -/
 
+namespace Stacks
 @[expose] public section
 
 universe u₁ u₂ u₃ u₄ u₅
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
-open TensorProduct
+open _root_.TensorProduct
 
 /-- Conjugating a map by linear equivalences on both sides does not change injectivity of
 its tensorings. -/
@@ -411,3 +413,4 @@ theorem rTensor_residueField_injective_of_claims
 end AlgebraicGeometry
 
 end
+end Stacks

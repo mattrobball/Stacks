@@ -198,7 +198,7 @@ section Node
 
 open Stacks.AlgebraicGeometry.NormalizationQuotient Stacks.NormalizationStalkAmbient
 
-variable (k : Type u) [Field k] [IsAlgClosed k] (X : Scheme.{u}) [IsReduced X]
+variable (k : Type u) [Field k] [IsAlgClosed k] (X : Scheme.{u}) [AlgebraicGeometry.IsReduced X]
   [X.Over (Spec (.of k))] [LocallyOfFiniteType (X ↘ Spec (.of k))]
 
 /-- **The left-to-right direction of Tag 0E68 on the stalk of the direct image at a node.** At a
@@ -214,35 +214,35 @@ direction, with the node data likewise derived from `IsNode` rather than assumed
 theorem exists_branchResidues_existsUnique_extend_normalizationStalk_of_isNode
     (hfin : ∀ U : X.Opens, IsCompact (U : Set X) → (irreducibleComponents U).Finite)
     (hdim : topologicalKrullDim X = 1) (x : X) (hnode : IsNode k X x) :
-    letI : Algebra k (X.presheaf.stalk x) := (fieldToStalk (X ↘ Spec (.of k)) x).hom.toAlgebra
-    letI := directImageStalkAlgebra (Scheme.normalization X hfin) x
-    letI := directImageStalkFieldAlgebra (Scheme.normalization X hfin) (X ↘ Spec (.of k)) x
-    ∃ ε₁ ε₂ : (((Scheme.normalization X hfin).base _*
-        (Scheme.normalizationScheme X hfin).presheaf).stalk x) →ₐ[k] k,
+    letI : Algebra k (X.presheaf.stalk x) := (AlgebraicGeometry.fieldToStalk (X ↘ Spec (.of k)) x).hom.toAlgebra
+    letI := directImageStalkAlgebra (AlgebraicGeometry.Scheme.normalization X hfin) x
+    letI := directImageStalkFieldAlgebra (AlgebraicGeometry.Scheme.normalization X hfin) (X ↘ Spec (.of k)) x
+    ∃ ε₁ ε₂ : (((AlgebraicGeometry.Scheme.normalization X hfin).base _*
+        (AlgebraicGeometry.Scheme.normalizationScheme X hfin).presheaf).stalk x) →ₐ[k] k,
       ε₁ ≠ ε₂ ∧
         (∀ a : X.presheaf.stalk x,
             ε₁ (algebraMap (X.presheaf.stalk x) _ a) =
               ε₂ (algebraMap (X.presheaf.stalk x) _ a)) ∧
           ∀ D : Derivation k (X.presheaf.stalk x) (X.presheaf.stalk x),
             ∃! D' : Derivation k
-                (((Scheme.normalization X hfin).base _*
-                  (Scheme.normalizationScheme X hfin).presheaf).stalk x)
-                (((Scheme.normalization X hfin).base _*
-                  (Scheme.normalizationScheme X hfin).presheaf).stalk x),
+                (((AlgebraicGeometry.Scheme.normalization X hfin).base _*
+                  (AlgebraicGeometry.Scheme.normalizationScheme X hfin).presheaf).stalk x)
+                (((AlgebraicGeometry.Scheme.normalization X hfin).base _*
+                  (AlgebraicGeometry.Scheme.normalizationScheme X hfin).presheaf).stalk x),
               (∀ a : X.presheaf.stalk x,
                   D' (algebraMap (X.presheaf.stalk x) _ a) =
                     algebraMap (X.presheaf.stalk x) _ (D a)) ∧
                 NodalVectorFields.Fixes ε₁ D' ∧ NodalVectorFields.Fixes ε₂ D' := by
-  let : Algebra k (X.presheaf.stalk x) := (fieldToStalk (X ↘ Spec (.of k)) x).hom.toAlgebra
-  let := directImageStalkAlgebra (Scheme.normalization X hfin) x
-  let := directImageStalkFieldAlgebra (Scheme.normalization X hfin) (X ↘ Spec (.of k)) x
+  let : Algebra k (X.presheaf.stalk x) := (AlgebraicGeometry.fieldToStalk (X ↘ Spec (.of k)) x).hom.toAlgebra
+  let := directImageStalkAlgebra (AlgebraicGeometry.Scheme.normalization X hfin) x
+  let := directImageStalkFieldAlgebra (AlgebraicGeometry.Scheme.normalization X hfin) (X ↘ Spec (.of k)) x
   have : IsNoetherianRing (X.presheaf.stalk x) :=
-    (isNagataRing_stalk_of_locallyOfFiniteType k (X ↘ Spec (.of k)) x).isNoetherianRing
+    (AlgebraicGeometry.isNagataRing_stalk_of_locallyOfFiniteType k (X ↘ Spec (.of k)) x).isNoetherianRing
   obtain ⟨hnodal, ε₁, ε₂, hres, hne⟩ :=
     isNodalAlgebra_stalk_and_exists_branch_residues_of_isNode k X hdim x hnode
   exact exists_branchResidues_existsUnique_extend_of_algEquiv
     (A := X.presheaf.stalk x)
-    (fun c => algebraMap_directImageStalkFieldAlgebra (Scheme.normalization X hfin)
+    (fun c => algebraMap_directImageStalkFieldAlgebra (AlgebraicGeometry.Scheme.normalization X hfin)
       (X ↘ Spec (.of k)) x c)
     (normalizationStalkAlgEquivIntegralClosureSelf X hfin x) ε₁ ε₂ hne hres
     (fun D => existsUnique_extend_integralClosure_of_isNodalAlgebra k (X.presheaf.stalk x)

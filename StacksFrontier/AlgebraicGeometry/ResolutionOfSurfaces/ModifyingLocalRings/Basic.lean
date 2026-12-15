@@ -52,14 +52,16 @@ agree, but the interfaces do not.
 
 @[expose] public section
 
+namespace Stacks
 open CategoryTheory TopologicalSpace
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- The open complement of a finite family of closed points. -/
-def rangeComplementOfClosedPoints {S : Scheme.{u}} {n : ℕ} (s : Fin n → S)
+def rangeComplementOfClosedPoints {S : AlgebraicGeometry.Scheme.{u}} {n : ℕ} (s : Fin n → S)
     (hs : ∀ i, IsClosed ({s i} : Set S)) : S.Opens :=
   ⟨(Set.range s)ᶜ, by
     rw [Set.range_eq_iUnion]
@@ -69,7 +71,7 @@ def rangeComplementOfClosedPoints {S : Scheme.{u}} {n : ℕ} (s : Fin n → S)
 `0BFU`. -/
 structure FinitePresentationAwayPointsSituation where
   /-- The base scheme. -/
-  S : Scheme.{u}
+  S : AlgebraicGeometry.Scheme.{u}
   /-- The number of distinguished closed points. -/
   n : ℕ
   /-- The distinguished points. -/
@@ -80,16 +82,16 @@ structure FinitePresentationAwayPointsSituation where
   points_closed : ∀ i, IsClosed ({points i} : Set S)
   /-- The inclusion of their open complement is quasi-compact. -/
   complement_quasiCompact :
-    QuasiCompact (rangeComplementOfClosedPoints points points_closed).ι
+    AlgebraicGeometry.QuasiCompact (rangeComplementOfClosedPoints points points_closed).ι
 
 /-- The property of a morphism to `S` that it is of finite presentation and becomes an
 isomorphism after base change to `U`. -/
-abbrev IsFinitePresentationAway {S : Scheme.{u}} (U : S.Opens) :
+abbrev IsFinitePresentationAway {S : AlgebraicGeometry.Scheme.{u}} (U : S.Opens) :
     ObjectProperty (Over S) := fun X ↦
   FinitePresentation X.hom ∧ IsIso ((Over.pullback U.ι).obj X).hom
 
 /-- The category of finitely presented morphisms to `S` which are isomorphisms over `U`. -/
-abbrev FinitePresentationAway {S : Scheme.{u}} (U : S.Opens) :=
+abbrev FinitePresentationAway {S : AlgebraicGeometry.Scheme.{u}} (U : S.Opens) :=
   (IsFinitePresentationAway U).FullSubcategory
 
 namespace FinitePresentationAwayPointsSituation
@@ -100,7 +102,7 @@ abbrev complement (D : FinitePresentationAwayPointsSituation.{u}) : D.S.Opens :=
 
 /-- The spectrum of the local ring at the `i`th distinguished point. -/
 noncomputable abbrev localScheme (D : FinitePresentationAwayPointsSituation.{u})
-    (i : Fin D.n) : Scheme.{u} := Spec (.of (D.S.presheaf.stalk (D.points i)))
+    (i : Fin D.n) : AlgebraicGeometry.Scheme.{u} := AlgebraicGeometry.Spec (.of (D.S.presheaf.stalk (D.points i)))
 
 /-- The complement of the closed point in the spectrum of the `i`th local ring. -/
 noncomputable def puncturedLocalScheme (D : FinitePresentationAwayPointsSituation.{u})
@@ -142,14 +144,14 @@ noncomputable def finitePresentationAwayPointsBaseChange
         Over.pullback (D.S.fromSpecStalk (D.points i))).obj X) := by
     intro i X
     let : MorphismProperty.IsStableUnderBaseChangeAlong
-        (@LocallyOfFinitePresentation) (D.S.fromSpecStalk (D.points i)) :=
+        (@AlgebraicGeometry.LocallyOfFinitePresentation) (D.S.fromSpecStalk (D.points i)) :=
       ⟨fun sq h =>
         AlgebraicGeometry.locallyOfFinitePresentation_isStableUnderBaseChange.of_isPullback sq h⟩
     let : MorphismProperty.IsStableUnderBaseChangeAlong
-        (@QuasiCompact) (D.S.fromSpecStalk (D.points i)) :=
+        (@AlgebraicGeometry.QuasiCompact) (D.S.fromSpecStalk (D.points i)) :=
       ⟨fun sq h => AlgebraicGeometry.quasiCompact_isStableUnderBaseChange.of_isPullback sq h⟩
     let : MorphismProperty.IsStableUnderBaseChangeAlong
-        (@QuasiSeparated) (D.S.fromSpecStalk (D.points i)) :=
+        (@AlgebraicGeometry.QuasiSeparated) (D.S.fromSpecStalk (D.points i)) :=
       ⟨fun sq h => AlgebraicGeometry.quasiSeparated_isStableUnderBaseChange.of_isPullback sq h⟩
     constructor
     · rcases X.property.1 with ⟨hlfp, hqc, hqs⟩
@@ -164,7 +166,7 @@ noncomputable def finitePresentationAwayPointsBaseChange
         rintro ⟨j, hj⟩
         have hspec : g x ⤳ D.points i := by
           have hr : g x ∈ Set.range (D.S.fromSpecStalk (D.points i)) := ⟨x, rfl⟩
-          rw [Scheme.range_fromSpecStalk] at hr
+          rw [AlgebraicGeometry.Scheme.range_fromSpecStalk] at hr
           simpa [g] using hr
         have hspec' : D.points j ⤳ D.points i := by simpa [hj] using hspec
         have hmem : D.points i ∈ ({D.points j} : Set D.S) :=
@@ -172,7 +174,7 @@ noncomputable def finitePresentationAwayPointsBaseChange
         have hji : j = i := D.points_injective (by simpa using hmem.symm)
         subst j
         have hmap : g x = g (IsLocalRing.closedPoint (D.S.presheaf.stalk (D.points i))) :=
-          hj.symm.trans (Scheme.fromSpecStalk_closedPoint (x := D.points i)).symm
+          hj.symm.trans (AlgebraicGeometry.Scheme.fromSpecStalk_closedPoint (x := D.points i)).symm
         exact hx (g.isEmbedding.injective hmap)
       let q := g.resLE D.complement V hV
       have hcomp : q ≫ D.complement.ι = V.ι ≫ g := by dsimp [q]; simp
@@ -214,3 +216,4 @@ noncomputable def finitePresentationAwayPointsBaseChange
           ObjectProperty.liftCompιIso _ _ (hG i) }
 
 end AlgebraicGeometry
+end Stacks

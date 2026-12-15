@@ -26,6 +26,7 @@ additive functors to abelian groups, one of which is corepresented, is additive.
   abelian groups.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
 open CategoryTheory Opposite
@@ -57,6 +58,7 @@ def preadditiveCoyonedaIsoOfForget {C : Type u} [Category.{v} C] [Preadditive C]
 end CategoryTheory
 
 namespace SheafOfModules
+open scoped _root_.SheafOfModules
 
 variable {C : Type uC} [Category.{vC} C] {D : Type uD} [Category.{vD} D]
   (f : C ⥤ D) (J : GrothendieckTopology C) (K : GrothendieckTopology D)
@@ -85,3 +87,4 @@ def directImageOfEqSectionsIso {T : Sheaf J RingCat.{r}}
 end SheafOfModules
 
 end
+end Stacks

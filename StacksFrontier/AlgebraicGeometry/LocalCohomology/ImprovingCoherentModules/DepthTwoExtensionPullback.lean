@@ -30,13 +30,15 @@ morphism of Noetherian schemes, along the inverse image of the subset.
 * [Stacks Project, Tag 0EI3](https://stacks.math.columbia.edu/tag/0EI3)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits TopologicalSpace Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.TopologicalSpace Opposite
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- The pullback of a depth-two extension along a Cohen–Macaulay morphism of Noetherian schemes
 is a depth-two extension along the inverse image of the subset.
@@ -45,13 +47,13 @@ The hypothesis `hfib`, that the fibres of `f` are locally Noetherian, is the one
 `AlgebraicGeometry.Scheme.Hom.IsCohenMacaulay` is stated; it follows from `[IsNoetherian Y]` by
 `AlgebraicGeometry.isLocallyNoetherian_fiber`. -/
 public theorem depthTwoExtension_pullback
-    {X Y : Scheme.{u}} [IsNoetherian X] [IsNoetherian Y]
+    {X Y : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsNoetherian X] [AlgebraicGeometry.IsNoetherian Y]
     (T : Set X) (F G : X.Modules) (φ : F ⟶ G)
     (hφ : IsDepthTwoExtension T φ)
-    (f : Y ⟶ X) (hfib : ∀ x : X, IsLocallyNoetherian (f.fiber x))
-    (hcm : f.IsCohenMacaulay hfib) :
-    IsDepthTwoExtension (f ⁻¹' T) ((Scheme.Modules.pullback f).map φ) := by
-  have hGc : G.IsCoherent := hφ.1
+    (f : Y ⟶ X) (hfib : ∀ x : X, AlgebraicGeometry.IsLocallyNoetherian (f.fiber x))
+    (hcm : (Scheme.Hom.IsCohenMacaulay f hfib)) :
+    IsDepthTwoExtension (f ⁻¹' T) ((AlgebraicGeometry.Scheme.Modules.pullback f).map φ) := by
+  have hGc : (Root.SheafOfModules.IsCoherent G) := hφ.1
   refine ⟨isCoherent_pullback f G, ?_, ?_⟩
   · intro y hy
     have hyT : f.base y ∉ T := by simpa using hy
@@ -66,13 +68,13 @@ public theorem depthTwoExtension_pullback
     let S := Y.presheaf.stalk y
     let M := TopCat.Presheaf.stalk (C := Ab.{u}) G.val.presheaf (f.base y)
     let N := TopCat.Presheaf.stalk (C := Ab.{u})
-      ((Scheme.Modules.pullback f).obj G).val.presheaf y
+      ((AlgebraicGeometry.Scheme.Modules.pullback f).obj G).val.presheaf y
     let :=
       PresheafOfModules.instModuleCarrierStalkCommRingCatCarrierAbPresheafOpensCarrier
         (R := X.presheaf) G.val (f.base y)
     let :=
       PresheafOfModules.instModuleCarrierStalkCommRingCatCarrierAbPresheafOpensCarrier
-        (R := Y.presheaf) ((Scheme.Modules.pullback f).obj G).val y
+        (R := Y.presheaf) ((AlgebraicGeometry.Scheme.Modules.pullback f).obj G).val y
     let : Algebra R S := (f.stalkMap y).hom.toAlgebra
     have hyT : f.base y ∈ T := by simpa using hy
     have hdepth : 2 ≤ Module.depth R (IsLocalRing.maximalIdeal R) M := hφ.2.2 (f.base y) hyT
@@ -94,3 +96,4 @@ public theorem depthTwoExtension_pullback
 end AlgebraicGeometry
 
 end
+end Stacks

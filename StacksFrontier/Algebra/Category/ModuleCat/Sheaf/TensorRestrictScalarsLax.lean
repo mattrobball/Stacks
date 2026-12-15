@@ -54,11 +54,11 @@ from `PresheafOfModules.ringedSpaceOfSheaf` of it by unification.
 
 @[expose] public section
 
-attribute [local implicit_reducible] PresheafOfModules.tensorObj
+attribute [local implicit_reducible] Stacks.PresheafOfModules.tensorObj
 
 open CategoryTheory Opposite TensorProduct TopologicalSpace
 open Stacks.SheafOfModules.TensorStalkRingedSpace
-open PresheafOfModules (ringedSpaceOfSheaf)
+open _root_.Stacks.PresheafOfModules (ringedSpaceOfSheaf)
 
 universe u
 

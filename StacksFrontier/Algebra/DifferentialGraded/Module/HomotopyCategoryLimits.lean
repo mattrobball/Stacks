@@ -53,6 +53,7 @@ independent of the chosen finset.
 
 @[expose] public section
 
+namespace Stacks
 open CategoryTheory CategoryTheory.Limits
 
 namespace DifferentialGradedModule
@@ -403,3 +404,4 @@ instance hasCoproducts_homotopyCategory (A : DifferentialGradedAlgebra.{u, v} R)
   hasCoproducts_of_colimit_cofans quotientCofan quotientCofan_isColimit
 
 end DifferentialGradedModule
+end Stacks

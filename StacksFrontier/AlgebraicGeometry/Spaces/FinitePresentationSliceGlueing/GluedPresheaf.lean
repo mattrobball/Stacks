@@ -31,9 +31,10 @@ over a terminal object, identifies its two restrictions with the two presheaves 
 compatibly over `V` and naturally in the glueing datum.
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe v u
 
@@ -298,7 +299,7 @@ noncomputable def gluedOver : Over (yoneda.obj Z : Cᵒᵖ ⥤ Type v) :=
 presheaves glued: a section of the glued presheaf over an object `X` lying over `U` has a first
 component over `U ⨯ X`, and the graph of `X ⟶ U` carries it back to a section over `X`. -/
 noncomputable def gluedRestrictLeftHom (jU : U ⟶ Z) :
-    pullback (gluedToTerminal hU hW hV φ hZ) (yoneda.map jU) ⟶ A.left where
+    Limits.pullback (gluedToTerminal hU hW hV φ hZ) (yoneda.map jU) ⟶ A.left where
   app X := ↾fun z => A.left.map (prod.lift
       ((pullback.snd (gluedToTerminal hU hW hV φ hZ) (yoneda.map jU)).app X z) (𝟙 X.unop)).op
     (((pullback.fst (gluedToTerminal hU hW hV φ hZ) (yoneda.map jU)).app X z).val.1)
@@ -464,7 +465,7 @@ theorem gluedOver_hom : (gluedOver hU hW hV φ hZ).hom = gluedToTerminal hU hW h
 /-- The comparison from the restriction to `U` of the glued presheaf, read on sections: it reads
 off the first component of the compatible pair and carries it back along the graph. -/
 theorem gluedRestrictLeftHom_app_apply (jU : U ⟶ Z) (X : Cᵒᵖ)
-    (z : (pullback (gluedToTerminal hU hW hV φ hZ) (yoneda.map jU)).obj X) :
+    (z : (Limits.pullback (gluedToTerminal hU hW hV φ hZ) (yoneda.map jU)).obj X) :
     (gluedRestrictLeftHom hU hW hV φ hZ jU).app X z =
       A.left.map (prod.lift
           ((pullback.snd (gluedToTerminal hU hW hV φ hZ) (yoneda.map jU)).app X z)
@@ -476,7 +477,7 @@ theorem gluedRestrictLeftHom_app_apply (jU : U ⟶ Z) (X : Cᵒᵖ)
 by the morphism on the first projection and leaves the second projection unchanged. -/
 private theorem pullback_map_fst_snd_apply {D : Type u} [Category.{v} D]
     {F E : Dᵒᵖ ⥤ Type v} (j : E ⟶ F) {G H : Over F}
-    (f : G ⟶ H) (X : Dᵒᵖ) (z : (pullback G.hom j).obj X) :
+    (f : G ⟶ H) (X : Dᵒᵖ) (z : (Limits.pullback G.hom j).obj X) :
     (pullback.fst H.hom j).app X (((Over.pullback j).map f).left.app X z) =
         f.left.app X ((pullback.fst G.hom j).app X z) ∧
       (pullback.snd H.hom j).app X (((Over.pullback j).map f).left.app X z) =
@@ -488,7 +489,7 @@ private theorem pullback_map_fst_snd_apply {D : Type u} [Category.{v} D]
 off the second component of the compatible pair and carries it back along the graph. -/
 theorem gluedRestrictRightIso_hom_left_app {jU : U ⟶ Z} {jW : W ⟶ Z}
     (hVp : IsPullback iU iW jU jW) (X : Cᵒᵖ)
-    (z : (pullback (gluedToTerminal hU hW hV φ hZ) (yoneda.map jW)).obj X) :
+    (z : (Limits.pullback (gluedToTerminal hU hW hV φ hZ) (yoneda.map jW)).obj X) :
     (gluedRestrictRightIso hU hW hV φ hZ hVp).hom.left.app X z =
       Bb.left.map (prod.lift
           ((pullback.snd (gluedToTerminal hU hW hV φ hZ) (yoneda.map jW)).app X z)
@@ -506,7 +507,7 @@ theorem gluedRestrictRightIso_hom_left_app {jU : U ⟶ Z} {jW : W ⟶ Z}
 takes the first projection of a section of the base change of `A` to the first projection of its
 image under the given identification. -/
 theorem glueingRestrictIso_hom_app_apply (T : C)
-    (z : (pullback A.hom (yoneda.map iU)).obj (op (V ⨯ T))) :
+    (z : (Limits.pullback A.hom (yoneda.map iU)).obj (op (V ⨯ T))) :
     (glueingRestrictIso hU hW hV φ).hom.app (op T)
         ((pullback.fst A.hom (yoneda.map iU)).app (op (V ⨯ T)) z) =
       (pullback.fst Bb.hom (yoneda.map iW)).app (op (V ⨯ T))
@@ -530,7 +531,7 @@ theorem pullback_fst_app_hom_left {T : C} (p : T ⟶ V) (a : A.left.obj (op (U �
     (b : Bb.left.obj (op (W ⨯ T)))
     (hab : A.left.map (prod.map iU (𝟙 T)).op a =
       (glueingRestrictIso hU hW hV φ).inv.app (op T) (Bb.left.map (prod.map iW (𝟙 T)).op b))
-    (z : (pullback A.hom (yoneda.map iU)).obj (op T))
+    (z : (Limits.pullback A.hom (yoneda.map iU)).obj (op T))
     (hz : (pullback.fst A.hom (yoneda.map iU)).app (op T) z =
       A.left.map (prod.lift (p ≫ iU) (𝟙 T)).op a) :
     (pullback.fst Bb.hom (yoneda.map iW)).app (op T) (φ.hom.left.app (op T) z) =
@@ -540,21 +541,21 @@ theorem pullback_fst_app_hom_left {T : C} (p : T ⟶ V) (a : A.left.obj (op (U �
   have hlU : prod.lift p (𝟙 T) ≫ prod.map iU (𝟙 T) = prod.lift (p ≫ iU) (𝟙 T) := by simp
   have hlW : prod.lift p (𝟙 T) ≫ prod.map iW (𝟙 T) = prod.lift (p ≫ iW) (𝟙 T) := by simp
   have hnatA : (pullback.fst A.hom (yoneda.map iU)).app (op T)
-        ((pullback A.hom (yoneda.map iU)).map (prod.lift p (𝟙 T)).op y) =
+        ((Limits.pullback A.hom (yoneda.map iU)).map (prod.lift p (𝟙 T)).op y) =
       A.left.map (prod.lift p (𝟙 T)).op
         ((pullback.fst A.hom (yoneda.map iU)).app (op (V ⨯ T)) y) :=
     NatTrans.naturality_apply (pullback.fst A.hom (yoneda.map iU)) (prod.lift p (𝟙 T)).op y
-  have hzy : z = (pullback A.hom (yoneda.map iU)).map (prod.lift p (𝟙 T)).op y := by
+  have hzy : z = (Limits.pullback A.hom (yoneda.map iU)).map (prod.lift p (𝟙 T)).op y := by
     refine (bijective_pullback_fst_app iU hU hV A p).injective ?_
     rw [hz, hnatA, hy]
     simp only [← Functor.map_comp_apply, ← op_comp, hlU]
   have hnatφ : φ.hom.left.app (op T)
-        ((pullback A.hom (yoneda.map iU)).map (prod.lift p (𝟙 T)).op y) =
-      (pullback Bb.hom (yoneda.map iW)).map (prod.lift p (𝟙 T)).op
+        ((Limits.pullback A.hom (yoneda.map iU)).map (prod.lift p (𝟙 T)).op y) =
+      (Limits.pullback Bb.hom (yoneda.map iW)).map (prod.lift p (𝟙 T)).op
         (φ.hom.left.app (op (V ⨯ T)) y) :=
     NatTrans.naturality_apply φ.hom.left (prod.lift p (𝟙 T)).op y
   have hnatB : (pullback.fst Bb.hom (yoneda.map iW)).app (op T)
-        ((pullback Bb.hom (yoneda.map iW)).map (prod.lift p (𝟙 T)).op
+        ((Limits.pullback Bb.hom (yoneda.map iW)).map (prod.lift p (𝟙 T)).op
           (φ.hom.left.app (op (V ⨯ T)) y)) =
       Bb.left.map (prod.lift p (𝟙 T)).op
         ((pullback.fst Bb.hom (yoneda.map iW)).app (op (V ⨯ T))
@@ -703,3 +704,4 @@ end SubterminalGlueing
 end CategoryTheory
 
 end
+end Stacks

@@ -33,7 +33,7 @@ component and of the component into the total site are cocontinuous.
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry Opposite
-open CategoryTheory.SimplicialSiteSituation CategoryTheory.SimplicialSemiRepresentable
+open _root_.Stacks.CategoryTheory.SimplicialSiteSituation _root_.Stacks.CategoryTheory.SimplicialSemiRepresentable
 open Stacks.Cohomology.CohomologicalDescent Stacks.Cohomology
 
 universe u

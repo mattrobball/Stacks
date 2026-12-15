@@ -109,13 +109,15 @@ stated.
 * [Stacks Project, Tag 06G4](https://stacks.math.columbia.edu/tag/06G4)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 namespace GoodDiagram
 
@@ -124,13 +126,13 @@ section SystemMorphisms
 /-- Pullbacks of presheaves on the big fppf site over `S` (instance search times out without
 this shortcut). -/
 local instance (priority := high) hasPullback_presheaf_DescendingFiniteTypeMorphism
-    {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+    {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
     {X Y Z : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (f : X ⟶ Z) (g : Y ⟶ Z) :
     HasLimit (cospan f g) :=
   HasLimitsOfShape.has_limit _
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
-    {hZ : B.Contains (⊤_ Scheme.{u})} {I : Type u} [Preorder I] [Nonempty I]
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
+    {hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u})} {I : Type u} [Preorder I] [Nonempty I]
     [IsDirectedOrder I] {D : NoetherianLimitSystem B S hS hZ I}
     {X Y : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} {pX : X ⟶ D.limitCone.pt}
     {pY : Y ⟶ D.limitCone.pt}
@@ -195,7 +197,7 @@ it contains the image of `X` because `Y_{i''}` contains the image of `Y`; so it 
 lemma exists_comp_stageImage_ι (GX : GoodDiagram B S hS hZ D pX)
     (GY : GoodDiagram B S hS hZ D pY) (f : X ⟶ Y) (j : Over (op GX.index))
     (k : Over (op GY.index))
-    (q : (imageSystem GX).obj j ⟶ pullback (D.system.map k.hom) GY.modelMap)
+    (q : (imageSystem GX).obj j ⟶ Limits.pullback (D.system.map k.hom) GY.modelMap)
     (hq : (imageCone GX).π.app j ≫ q = f ≫ stageMap GY k) :
     ∃ m : (imageSystem GX).obj j ⟶ (imageSystem GY).obj k,
       m ≫ (stageImage GY k).ι = q := by
@@ -207,7 +209,7 @@ lemma exists_comp_stageImage_ι (GX : GoodDiagram B S hS hZ D pX)
     have hy : q.app U (((imageCone GX).π.app j).app U y) =
         (stageMap GY k).app U (f.app U y) := by
       simpa using
-        congrArg (fun m : X ⟶ pullback (D.system.map k.hom) GY.modelMap => m.app U y) hq
+        congrArg (fun m : X ⟶ Limits.pullback (D.system.map k.hom) GY.modelMap => m.app U y) hq
     change q.app U (((imageCone GX).π.app j).app U y) ∈ (stageImage GY k).obj U
     rw [hy]
     exact range_le_schemeTheoreticImageSubfunctor B S hS (stageMap GY k) U ⟨_, rfl⟩
@@ -272,7 +274,7 @@ theorem exists_systemMorphism_of_stage_map (GX : GoodDiagram B S hS hZ D pX)
       (Over.map (homOfLE hiX).op).map v ≫ aa j' = aa j :=
     (Over.forget (op GX.index)).map_injective (Subsingleton.elim _ _)
   let q (j : Over (op i₀)) : (imageSystem GX).obj ((Over.map (homOfLE hiX).op).obj j) ⟶
-      pullback (D.system.map ((Over.map (homOfLE hiY).op).obj j).hom) GY.modelMap :=
+      Limits.pullback (D.system.map ((Over.map (homOfLE hiY).op).obj j).hom) GY.modelMap :=
     pullback.lift ((stageImage GX ((Over.map (homOfLE hiX).op).obj j)).ι ≫ pullback.fst _ _)
       ((imageSystem GX).map (aa j) ≫ t) (by
         simp only [Category.assoc, ht, imageSystem_map_ι_assoc, stageTargetMap_fst_assoc,
@@ -469,3 +471,4 @@ end GoodDiagram
 end AlgebraicGeometry.Space
 
 end
+end Stacks

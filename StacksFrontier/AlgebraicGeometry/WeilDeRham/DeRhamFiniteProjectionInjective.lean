@@ -47,7 +47,7 @@ is**: `DeRhamWeil.pullbackPiece f n` is `Scheme.Hom.deRhamCohomologyPullback` co
 comparison isomorphism of the two realizations of de Rham cohomology. -/
 theorem injective_pullbackPiece_of_injective {X Y : (SmoothProjectiveScheme k).FullSubcategory}
     (f : X ⟶ Y) (n : ℤ)
-    (h : Function.Injective (Scheme.Hom.deRhamCohomologyPullback ((toScheme k).map f) Y.obj.hom
+    (h : Function.Injective (AlgebraicGeometry.Scheme.Hom.deRhamCohomologyPullback ((toScheme k).map f) Y.obj.hom
       X.obj.hom (𝟙 _) (DeRhamWeil.square_w f) n).hom) :
     Function.Injective (DeRhamWeil.pullbackPiece f n) := by
   intro x y hxy
@@ -68,7 +68,7 @@ theorem deRham_finiteProjectionInjective [IsAlgClosed k] [CharZero k] :
   have := hirr
   obtain ⟨f₀, hf, -, -, -, e, -, -, hinj⟩ :=
     exists_isFinite_syntomic_toProjectiveSpace_deRhamCohomologyTrace (k := k)
-      (X := (toScheme k).obj X) X.obj.hom (isProjective X) d hd
+      (X := (toScheme k).obj X) X.obj.hom (SmoothProjectiveScheme.isProjective X) d hd
   let f : X ⟶ projectiveSpace k d := homMk f₀ hf
   refine ⟨f, fun a ha h0 => ?_⟩
   obtain ⟨x, rfl⟩ := (DirectSum.mem_rangeGrading k _ _ a).1 ha

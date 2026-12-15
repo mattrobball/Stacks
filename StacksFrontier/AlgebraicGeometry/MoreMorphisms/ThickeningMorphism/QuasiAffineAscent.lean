@@ -548,7 +548,7 @@ Noetherianness together with quasi-compactness; both are carried because the sou
 them. -/
 @[stacks 0B7K, ega "II 5.1.10" "(vi), special case"]
 theorem isQuasiAffine_iff_of_isNoetherian {Z X : Scheme.{u}} (i : Z ⟶ X) [IsClosedImmersion i]
-    [Surjective i] [IsNoetherian Z] [IsNoetherian X] :
+    [Surjective i] [AlgebraicGeometry.IsNoetherian Z] [AlgebraicGeometry.IsNoetherian X] :
     X.IsQuasiAffine ↔ Z.IsQuasiAffine :=
   have hi : IsThickening i := ⟨inferInstance, Surjective.surj⟩
   ⟨fun hX => isQuasiAffine_of_isQuasiAffine_ambient hi hX,
@@ -574,7 +574,7 @@ limit argument of [Stacks Project, Tag 09MW], in
 theorem isQuasiAffineHom_right_of_left_of_isLocallyNoetherian {X X' S S' : Scheme.{u}}
     {i : X ⟶ X'} {j : S ⟶ S'} (hi : IsThickening i) (hj : IsThickening j)
     (φ : Arrow.mk i ⟶ Arrow.mk j) [hX' : IsLocallyNoetherian X']
-    (h : IsQuasiAffineHom φ.left) : IsQuasiAffineHom φ.right := by
+    (h : AlgebraicGeometry.IsQuasiAffineHom φ.left) : AlgebraicGeometry.IsQuasiAffineHom φ.right := by
   have : IsLocallyNoetherian (Arrow.mk i).right := hX'
   refine ⟨fun U' hU' ↦ ?_⟩
   have hQA : Scheme.IsQuasiAffine (φ.left ⁻¹ᵁ (j ⁻¹ᵁ U')) :=
@@ -599,7 +599,7 @@ statement. The source statement is
 theorem isQuasiAffineHom_left_iff_right_of_isLocallyNoetherian {X X' S S' : Scheme.{u}}
     {i : X ⟶ X'} {j : S ⟶ S'} (hi : IsThickening i) (hj : IsThickening j)
     (φ : Arrow.mk i ⟶ Arrow.mk j) [IsLocallyNoetherian X'] :
-    IsQuasiAffineHom φ.left ↔ IsQuasiAffineHom φ.right :=
+    AlgebraicGeometry.IsQuasiAffineHom φ.left ↔ AlgebraicGeometry.IsQuasiAffineHom φ.right :=
   ⟨isQuasiAffineHom_right_of_left_of_isLocallyNoetherian hi hj φ,
     isQuasiAffineHom_left_of_right hi hj φ⟩
 

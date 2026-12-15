@@ -16,6 +16,7 @@ equivalence itself is `isIntegralElemOverIdeal_iff_isIntegralElem`, in
   ideal `I ⊆ R` along `φ : R →+* S`, then `C s · X` is integral over the Rees algebra of `I`.
 -/
 
+namespace Stacks
 @[expose] public section
 
 /-- The forward direction of `isIntegralElemOverIdeal_iff_isIntegralElem`, under its earlier name:
@@ -24,3 +25,4 @@ use `isIntegralElem_of_isIntegralOverIdeal`. -/
 alias isIntegralElem_of_isIntegralElemOverIdeal := isIntegralElem_of_isIntegralOverIdeal
 
 end
+end Stacks

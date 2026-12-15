@@ -126,7 +126,7 @@ noncomputable def localizationToposMorphism (X : RingedTopos.{u}) (F : X.Topos) 
   adj := (elementProjection X F).sheafAdjunctionCocontinuous
     (Type u) (elementTopology X F) X.J
   preservesFiniteLimits :=
-    Functor.preservesFiniteLimits_sheafPushforwardContinuous
+    CategoryTheory.Functor.preservesFiniteLimits_sheafPushforwardContinuous
       (elementTopology X F) X.J (elementProjection X F) (Type u)
 
 /-- **Stacks 04J4**, the geometric morphism of the relocalization. A morphism of sheaves

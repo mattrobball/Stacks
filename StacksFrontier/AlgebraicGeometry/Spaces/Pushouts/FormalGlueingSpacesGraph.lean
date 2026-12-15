@@ -35,13 +35,15 @@ components are closed immersions comes from a space over `Q`.
 * [Stacks Project, Tag 0AF6](https://stacks.math.columbia.edu/tag/0AF6)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 /-- The graph criterion for a functor that reflects isomorphisms. Let `p₁ : Q ⟶ A` and
 `p₂ : Q ⟶ Bb` be a pair of morphisms, let `k : T ⟶ Q`, and let `φ : F.obj A ⟶ F.obj Bb`.
@@ -126,7 +128,7 @@ private theorem exists_lift_comma {E A₀ Bb₀ T₀ : Type*} [Category E] [Cate
   exact ⟨wl, wr, BinaryFan.IsLimit.hom_ext hQR (key p₁ ul ur hu hwl₁ hwr₁)
     (key p₂ vl vr hv hwl₂ hwr₂), hwl₁, hwr₁, hwl₂, hwr₂⟩
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- Restriction along `g` of a morphism of `Over X` is the base change of that morphism along
 the projection: the square comparing the two first projections is cartesian. -/
@@ -147,12 +149,12 @@ theorem isSeparated_of_isPullback {X Y X' Y' : (BigFppfOver B S hS)ᵒᵖ ⥤ Ty
     (hf : IsSeparated B S hS f) : IsSeparated B S hS b := by
   have hbc := isClosedImmersion_isStableUnderBaseChange B S hS
   have : (MorphismProperty.presheaf (MorphismProperty.inverseImage
-      (@AlgebraicGeometry.IsClosedImmersion.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.IsClosedImmersion.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS))).RespectsIso :=
     MorphismProperty.IsStableUnderBaseChange.respectsIso
   exact (MorphismProperty.IsStableUnderBaseChange.diagonal
     (P := MorphismProperty.presheaf (MorphismProperty.inverseImage
-      (@AlgebraicGeometry.IsClosedImmersion.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.IsClosedImmersion.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)))).of_isPullback hpb hf
 
 namespace FormalGlueingSituation
@@ -277,3 +279,4 @@ end FormalGlueingSituation
 end AlgebraicGeometry.Space
 
 end
+end Stacks

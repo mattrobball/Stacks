@@ -73,35 +73,37 @@ is a bijection between the charts of the two spaces.
 * [Stacks Project, Tag 0E09](https://stacks.math.columbia.edu/tag/0E09)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
   {X Y : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
 
 /-- The tautological section of the restriction of `Y` to `T`, attached to a section of `Y`
 over an object `T ⟶ S` of the big fppf site. -/
-noncomputable def restrictedSection (Y : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u) {T : Scheme.{u}}
+noncomputable def restrictedSection (Y : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u) {T : AlgebraicGeometry.Scheme.{u}}
     (hT : B.Contains T) (g : B.obj hT ⟶ B.obj hS) (v : Y.obj (op (Over.mk g))) :
-    yoneda.obj (Over.mk (𝟙 (B.obj hT))) ⟶ (OverShriek.relocalizeRestrict g).obj Y :=
-  yonedaEquiv.symm (show ((OverShriek.relocalizeRestrict g).obj Y).obj
+    yoneda.obj (Over.mk (𝟙 (B.obj hT))) ⟶ (CategoryTheory.OverShriek.relocalizeRestrict g).obj Y :=
+  yonedaEquiv.symm (show ((CategoryTheory.OverShriek.relocalizeRestrict g).obj Y).obj
     (op (Over.mk (𝟙 (B.obj hT)))) from v)
 
 /-- The fibre of `f : X ⟶ Y` over a section of `Y` over an object `T ⟶ S` of the big fppf
 site, as a presheaf on the big fppf site of `T`. -/
-noncomputable def restrictedFibre (f : X ⟶ Y) {T : Scheme.{u}} (hT : B.Contains T)
+noncomputable def restrictedFibre (f : X ⟶ Y) {T : AlgebraicGeometry.Scheme.{u}} (hT : B.Contains T)
     (g : B.obj hT ⟶ B.obj hS) (v : Y.obj (op (Over.mk g))) :
     (BigFppfOver B T hT)ᵒᵖ ⥤ Type u :=
-  pullback ((OverShriek.relocalizeRestrict g).map f) (restrictedSection B S hS Y hT g v)
+  pullback ((CategoryTheory.OverShriek.relocalizeRestrict g).map f) (restrictedSection B S hS Y hT g v)
 
 /-- The fibre over a section is an algebraic space over `T`. -/
 theorem isAlgebraicSpace_restrictedFibre (f : X ⟶ Y) (hX : IsAlgebraicSpace B S hS X)
-    (hY : IsAlgebraicSpace B S hS Y) {T : Scheme.{u}} (hT : B.Contains T)
+    (hY : IsAlgebraicSpace B S hS Y) {T : AlgebraicGeometry.Scheme.{u}} (hT : B.Contains T)
     (g : B.obj hT ⟶ B.obj hS) (v : Y.obj (op (Over.mk g))) :
     IsAlgebraicSpace B T hT (restrictedFibre B S hS f hT g v) :=
   isAlgebraicSpace_pullback_mkId
@@ -110,13 +112,13 @@ theorem isAlgebraicSpace_restrictedFibre (f : X ⟶ Y) (hX : IsAlgebraicSpace B 
 
 section Comparison
 
-variable (f : X ⟶ Y) {T T' : Scheme.{u}} (hT : B.Contains T) (hT' : B.Contains T')
+variable (f : X ⟶ Y) {T T' : AlgebraicGeometry.Scheme.{u}} (hT : B.Contains T) (hT' : B.Contains T')
   (g : B.obj hT ⟶ B.obj hS) (m : B.obj hT' ⟶ B.obj hT) (v : Y.obj (op (Over.mk g)))
 
 /-- The terminal object of the big fppf site of `T'`, viewed over `T`. -/
 private def terminalIso :
     yoneda.obj (Over.mk (𝟙 (B.obj hT'))) ≅
-      (OverShriek.relocalizeRestrict m).obj (yoneda.obj (Over.mk (𝟙 (B.obj hT)))) :=
+      (CategoryTheory.OverShriek.relocalizeRestrict m).obj (yoneda.obj (Over.mk (𝟙 (B.obj hT)))) :=
   NatIso.ofComponents
     (fun W => Equiv.toIso
       { toFun := fun _ => Over.homMk (W.unop.hom ≫ m) (by simp)
@@ -127,7 +129,7 @@ private def terminalIso :
 
 private theorem terminalIso_hom_comp_restrictedSection :
     (terminalIso B hT hT' m).hom ≫
-        (OverShriek.relocalizeRestrict m).map (restrictedSection B S hS Y hT g v) =
+        (CategoryTheory.OverShriek.relocalizeRestrict m).map (restrictedSection B S hS Y hT g v) =
       restrictedSection B S hS Y hT' (m ≫ g) (Y.map (Over.homMk m rfl).op v) := by
   ext W h
   change Y.map ((Over.map g).map (Over.homMk (W.unop.hom ≫ m) (by simp) :
@@ -145,35 +147,35 @@ restriction preserves fibre products, and it carries the tautological section of
 to the tautological section over `T'`. -/
 private noncomputable def restrictedFibreRestrictIso :
     restrictedFibre B S hS f hT' (m ≫ g) (Y.map (Over.homMk m rfl).op v) ≅
-      (OverShriek.relocalizeRestrict m).obj (restrictedFibre B S hS f hT g v) := by
+      (CategoryTheory.OverShriek.relocalizeRestrict m).obj (restrictedFibre B S hS f hT g v) := by
   letI : PreservesLimitsOfShape WalkingCospan
-      (OverShriek.relocalizeRestrict m :
+      (CategoryTheory.OverShriek.relocalizeRestrict m :
         ((BigFppfOver B T hT)ᵒᵖ ⥤ Type u) ⥤ ((BigFppfOver B T' hT')ᵒᵖ ⥤ Type u)) :=
-    ((OverShriek.relocalizeAdjunction m).rightAdjoint_preservesLimits).preservesLimitsOfShape
-  have h₁ : (OverShriek.relocalizeRestrict m).map ((OverShriek.relocalizeRestrict g).map f) ≫
-        𝟙 ((OverShriek.relocalizeRestrict m).obj ((OverShriek.relocalizeRestrict g).obj Y)) =
-      𝟙 ((OverShriek.relocalizeRestrict m).obj ((OverShriek.relocalizeRestrict g).obj X)) ≫
-        (OverShriek.relocalizeRestrict m).map ((OverShriek.relocalizeRestrict g).map f) := by
+    ((CategoryTheory.OverShriek.relocalizeAdjunction m).rightAdjoint_preservesLimits).preservesLimitsOfShape
+  have h₁ : (CategoryTheory.OverShriek.relocalizeRestrict m).map ((CategoryTheory.OverShriek.relocalizeRestrict g).map f) ≫
+        𝟙 ((CategoryTheory.OverShriek.relocalizeRestrict m).obj ((CategoryTheory.OverShriek.relocalizeRestrict g).obj Y)) =
+      𝟙 ((CategoryTheory.OverShriek.relocalizeRestrict m).obj ((CategoryTheory.OverShriek.relocalizeRestrict g).obj X)) ≫
+        (CategoryTheory.OverShriek.relocalizeRestrict m).map ((CategoryTheory.OverShriek.relocalizeRestrict g).map f) := by
     simp
-  have h₂ : ((terminalIso B hT hT' m).hom ≫ (OverShriek.relocalizeRestrict m).map
+  have h₂ : ((terminalIso B hT hT' m).hom ≫ (CategoryTheory.OverShriek.relocalizeRestrict m).map
           (restrictedSection B S hS Y hT g v)) ≫
-        𝟙 ((OverShriek.relocalizeRestrict m).obj ((OverShriek.relocalizeRestrict g).obj Y)) =
-      (terminalIso B hT hT' m).hom ≫ (OverShriek.relocalizeRestrict m).map
+        𝟙 ((CategoryTheory.OverShriek.relocalizeRestrict m).obj ((CategoryTheory.OverShriek.relocalizeRestrict g).obj Y)) =
+      (terminalIso B hT hT' m).hom ≫ (CategoryTheory.OverShriek.relocalizeRestrict m).map
         (restrictedSection B S hS Y hT g v) := by
     simp
   have hIso := pullback.map_isIso
-    ((OverShriek.relocalizeRestrict m).map ((OverShriek.relocalizeRestrict g).map f))
+    ((CategoryTheory.OverShriek.relocalizeRestrict m).map ((CategoryTheory.OverShriek.relocalizeRestrict g).map f))
     ((terminalIso B hT hT' m).hom ≫
-      (OverShriek.relocalizeRestrict m).map (restrictedSection B S hS Y hT g v))
-    ((OverShriek.relocalizeRestrict m).map ((OverShriek.relocalizeRestrict g).map f))
-    ((OverShriek.relocalizeRestrict m).map (restrictedSection B S hS Y hT g v))
+      (CategoryTheory.OverShriek.relocalizeRestrict m).map (restrictedSection B S hS Y hT g v))
+    ((CategoryTheory.OverShriek.relocalizeRestrict m).map ((CategoryTheory.OverShriek.relocalizeRestrict g).map f))
+    ((CategoryTheory.OverShriek.relocalizeRestrict m).map (restrictedSection B S hS Y hT g v))
     (𝟙 _) (terminalIso B hT hT' m).hom (𝟙 _) h₁ h₂
   refine ?_ ≪≫ @asIso _ _ _ _ _ hIso ≪≫
-    (PreservesPullback.iso (OverShriek.relocalizeRestrict m)
-      ((OverShriek.relocalizeRestrict g).map f) (restrictedSection B S hS Y hT g v)).symm
+    (PreservesPullback.iso (CategoryTheory.OverShriek.relocalizeRestrict m)
+      ((CategoryTheory.OverShriek.relocalizeRestrict g).map f) (restrictedSection B S hS Y hT g v)).symm
   exact pullback.congrHom
-    (show (OverShriek.relocalizeRestrict (m ≫ g)).map f =
-      (OverShriek.relocalizeRestrict m).map ((OverShriek.relocalizeRestrict g).map f) from rfl)
+    (show (CategoryTheory.OverShriek.relocalizeRestrict (m ≫ g)).map f =
+      (CategoryTheory.OverShriek.relocalizeRestrict m).map ((CategoryTheory.OverShriek.relocalizeRestrict g).map f) from rfl)
     (terminalIso_hom_comp_restrictedSection B S hS hT hT' g m v).symm
 
 end Comparison
@@ -184,7 +186,7 @@ private theorem isEtale_comp_iso {F G H : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
     (e : G ≅ H) (hf : IsEtale B S hS f) : IsEtale B S hS (f ≫ e.hom) := by
   intro V φ hφ
   have hQ : (MorphismProperty.presheaf (MorphismProperty.inverseImage
-      (@AlgebraicGeometry.Etale.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS))).RespectsIso := inferInstance
   simpa only [Category.assoc] using
     MorphismProperty.RespectsIso.postcomp _ e.hom (φ ≫ f) (hf V φ hφ)
@@ -193,10 +195,10 @@ private theorem isEtale_comp_iso {F G H : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
 by Stacks 0DMS it is a condition on the étale scheme charts, and composition with the
 isomorphism matches up the charts of the two spaces. -/
 theorem isGeometricallyReduced_congr_iso (k : Type u) [Field k] (B : BigFppfSite.{u})
-    (hk : B.Contains (Spec (.of k)))
-    {F G : (BigFppfOver B (Spec (.of k)) hk)ᵒᵖ ⥤ Type u}
-    (hF : IsAlgebraicSpace B (Spec (.of k)) hk F)
-    (hG : IsAlgebraicSpace B (Spec (.of k)) hk G) (e : F ≅ G) :
+    (hk : B.Contains (AlgebraicGeometry.Spec (.of k)))
+    {F G : (BigFppfOver B (AlgebraicGeometry.Spec (.of k)) hk)ᵒᵖ ⥤ Type u}
+    (hF : IsAlgebraicSpace B (AlgebraicGeometry.Spec (.of k)) hk F)
+    (hG : IsAlgebraicSpace B (AlgebraicGeometry.Spec (.of k)) hk G) (e : F ≅ G) :
     IsGeometricallyReduced k B hk F hF ↔ IsGeometricallyReduced k B hk G hG := by
   rw [isGeometricallyReduced_iff_forall_etaleChart k B hk F hF,
     isGeometricallyReduced_iff_forall_etaleChart k B hk G hG]
@@ -212,7 +214,7 @@ geometrically reduced over `k` exactly when the fibre over the restricted sectio
 over a field extension `K/k`, is geometrically reduced over `K`. -/
 private theorem isGeometricallyReduced_restrictedFibre_fieldExtension
     (k K : Type u) [Field k] [Field K] [Algebra k K]
-    (hk : B.Contains (Spec (.of k))) (hK : B.Contains (Spec (.of K)))
+    (hk : B.Contains (AlgebraicGeometry.Spec (.of k))) (hK : B.Contains (AlgebraicGeometry.Spec (.of K)))
     (g : B.obj hk ⟶ B.obj hS) (v : Y.obj (op (Over.mk g))) :
     IsGeometricallyReduced k B hk (restrictedFibre B S hS f hk g v)
         (isAlgebraicSpace_restrictedFibre B S hS f hX hY hk g v) ↔
@@ -230,7 +232,7 @@ private theorem isGeometricallyReduced_restrictedFibre_fieldExtension
 morphism of field spectra of the site. -/
 private theorem isGeometricallyReduced_restrictedFibre_congr
     (k K : Type u) [Field k] [Field K] [Algebra k K]
-    (hk : B.Contains (Spec (.of k))) (hK : B.Contains (Spec (.of K)))
+    (hk : B.Contains (AlgebraicGeometry.Spec (.of k))) (hK : B.Contains (AlgebraicGeometry.Spec (.of K)))
     (g : B.obj hk ⟶ B.obj hS) (g' : B.obj hK ⟶ B.obj hS)
     (hg : fieldExtensionMap B k K hk hK ≫ g = g')
     (v : Y.obj (op (Over.mk g))) (v' : Y.obj (op (Over.mk g')))
@@ -247,7 +249,7 @@ end FieldExtension
 section BaseChange
 
 variable (f : X ⟶ Y) {Y' : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (g : Y' ⟶ Y)
-  {T : Scheme.{u}} (hT : B.Contains T) (gT : B.obj hT ⟶ B.obj hS)
+  {T : AlgebraicGeometry.Scheme.{u}} (hT : B.Contains T) (gT : B.obj hT ⟶ B.obj hS)
   (v : Y'.obj (op (Over.mk gT)))
 
 /-- **The fibre of a base change is a fibre of the original morphism.** The fibre of
@@ -257,34 +259,34 @@ noncomputable def restrictedFibreBaseChangeIso :
     restrictedFibre B S hS (pullback.snd f g) hT gT v ≅
       restrictedFibre B S hS f hT gT (g.app (op (Over.mk gT)) v) := by
   letI : PreservesLimitsOfShape WalkingCospan
-      (OverShriek.relocalizeRestrict gT :
+      (CategoryTheory.OverShriek.relocalizeRestrict gT :
         ((BigFppfOver B S hS)ᵒᵖ ⥤ Type u) ⥤ ((BigFppfOver B T hT)ᵒᵖ ⥤ Type u)) :=
-    ((OverShriek.relocalizeAdjunction gT).rightAdjoint_preservesLimits).preservesLimitsOfShape
-  have hσ : restrictedSection B S hS Y' hT gT v ≫ (OverShriek.relocalizeRestrict gT).map g =
+    ((CategoryTheory.OverShriek.relocalizeAdjunction gT).rightAdjoint_preservesLimits).preservesLimitsOfShape
+  have hσ : restrictedSection B S hS Y' hT gT v ≫ (CategoryTheory.OverShriek.relocalizeRestrict gT).map g =
       restrictedSection B S hS Y hT gT (g.app (op (Over.mk gT)) v) := by
     ext W h
     exact NatTrans.naturality_apply g ((Over.map gT).map h).op v
-  have h₁ : (OverShriek.relocalizeRestrict gT).map (pullback.snd f g) ≫
-        𝟙 ((OverShriek.relocalizeRestrict gT).obj Y') =
-      (PreservesPullback.iso (OverShriek.relocalizeRestrict gT) f g).hom ≫
-        pullback.snd ((OverShriek.relocalizeRestrict gT).map f)
-          ((OverShriek.relocalizeRestrict gT).map g) := by
+  have h₁ : (CategoryTheory.OverShriek.relocalizeRestrict gT).map (pullback.snd f g) ≫
+        𝟙 ((CategoryTheory.OverShriek.relocalizeRestrict gT).obj Y') =
+      (PreservesPullback.iso (CategoryTheory.OverShriek.relocalizeRestrict gT) f g).hom ≫
+        pullback.snd ((CategoryTheory.OverShriek.relocalizeRestrict gT).map f)
+          ((CategoryTheory.OverShriek.relocalizeRestrict gT).map g) := by
     rw [Category.comp_id,
-      PreservesPullback.iso_hom_snd (OverShriek.relocalizeRestrict gT) f g]
+      PreservesPullback.iso_hom_snd (CategoryTheory.OverShriek.relocalizeRestrict gT) f g]
   have h₂ : restrictedSection B S hS Y' hT gT v ≫
-        𝟙 ((OverShriek.relocalizeRestrict gT).obj Y') =
+        𝟙 ((CategoryTheory.OverShriek.relocalizeRestrict gT).obj Y') =
       𝟙 (yoneda.obj (Over.mk (𝟙 (B.obj hT)))) ≫ restrictedSection B S hS Y' hT gT v := by
     simp
   have hIso := pullback.map_isIso
-    ((OverShriek.relocalizeRestrict gT).map (pullback.snd f g))
+    ((CategoryTheory.OverShriek.relocalizeRestrict gT).map (pullback.snd f g))
     (restrictedSection B S hS Y' hT gT v)
-    (pullback.snd ((OverShriek.relocalizeRestrict gT).map f)
-      ((OverShriek.relocalizeRestrict gT).map g))
+    (pullback.snd ((CategoryTheory.OverShriek.relocalizeRestrict gT).map f)
+      ((CategoryTheory.OverShriek.relocalizeRestrict gT).map g))
     (restrictedSection B S hS Y' hT gT v)
-    (PreservesPullback.iso (OverShriek.relocalizeRestrict gT) f g).hom (𝟙 _) (𝟙 _) h₁ h₂
+    (PreservesPullback.iso (CategoryTheory.OverShriek.relocalizeRestrict gT) f g).hom (𝟙 _) (𝟙 _) h₁ h₂
   exact @asIso _ _ _ _ _ hIso ≪≫
-    pullbackLeftPullbackSndIso ((OverShriek.relocalizeRestrict gT).map f)
-      ((OverShriek.relocalizeRestrict gT).map g)
+    pullbackLeftPullbackSndIso ((CategoryTheory.OverShriek.relocalizeRestrict gT).map f)
+      ((CategoryTheory.OverShriek.relocalizeRestrict gT).map g)
       (restrictedSection B S hS Y' hT gT v) ≪≫
     pullback.congrHom rfl hσ
 
@@ -297,14 +299,14 @@ variable (f : X ⟶ Y) (hX : IsAlgebraicSpace B S hS X) (hY : IsAlgebraicSpace B
 /-- The fibre of `f : X ⟶ Y` over a field-valued point `p` of `Y`, as a presheaf on the big
 fppf site of the field of definition of `p`. -/
 noncomputable def fibreOverFieldValuedPoint (p : FieldValuedPoint B S hS Y) :
-    (BigFppfOver B (Spec (.of p.carrier)) p.contained)ᵒᵖ ⥤ Type u :=
+    (BigFppfOver B (AlgebraicGeometry.Spec (.of p.carrier)) p.contained)ᵒᵖ ⥤ Type u :=
   restrictedFibre B S hS f p.contained ⟨p.toBase⟩ p.value
 
 include hX hY
 
 /-- The fibre over a field-valued point is an algebraic space over the field. -/
 theorem isAlgebraicSpace_fibreOverFieldValuedPoint (p : FieldValuedPoint B S hS Y) :
-    IsAlgebraicSpace B (Spec (.of p.carrier)) p.contained
+    IsAlgebraicSpace B (AlgebraicGeometry.Spec (.of p.carrier)) p.contained
       (fibreOverFieldValuedPoint B S hS f p) :=
   isAlgebraicSpace_restrictedFibre B S hS f hX hY p.contained _ _
 
@@ -323,12 +325,12 @@ private theorem isGeometricallyReducedFibre_iff_of_dominates
       IsGeometricallyReducedFibre B S hS f hX hY s := by
   obtain ⟨f₀, hf₀⟩ := h
   let _ : Algebra p.carrier s.carrier :=
-    (Spec.preimage (B.inclusion.map f₀.left)).hom.toAlgebra
+    (AlgebraicGeometry.Spec.preimage (B.inclusion.map f₀.left)).hom.toAlgebra
   have hm : fieldExtensionMap B p.carrier s.carrier p.contained s.contained = f₀.left := by
     apply B.inclusion.map_injective
     rw [map_fieldExtensionMap]
-    change Spec.map (CommRingCat.ofHom (Spec.preimage (B.inclusion.map f₀.left)).hom) = _
-    rw [CommRingCat.ofHom_hom, Spec.map_preimage]
+    change AlgebraicGeometry.Spec.map (CommRingCat.ofHom (AlgebraicGeometry.Spec.preimage (B.inclusion.map f₀.left)).hom) = _
+    rw [CommRingCat.ofHom_hom, AlgebraicGeometry.Spec.map_preimage]
   have hg : fieldExtensionMap B p.carrier s.carrier p.contained s.contained ≫
       (⟨p.toBase⟩ : B.obj p.contained ⟶ B.obj hS) = ⟨s.toBase⟩ := by
     rw [hm]
@@ -415,12 +417,12 @@ theorem exists_dominates_perfectField (F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u
     (p : FieldValuedPoint B S hS F) :
     ∃ q : FieldValuedPoint B S hS F, PerfectField q.carrier ∧
       FieldValuedPoint.Dominates B S hS F q p := by
-  have hkbar : B.Contains (Spec (.of (AlgebraicClosure p.carrier))) :=
+  have hkbar : B.Contains (AlgebraicGeometry.Spec (.of (AlgebraicClosure p.carrier))) :=
     Scheme.size_Spec_lt_of_mk_le_max B.aleph0_lt_cutoff B.cutoff_isStrongPrelimit p.contained
       ((Algebra.IsAlgebraic.cardinalMk_le_max p.carrier (AlgebraicClosure p.carrier)).trans_eq
         (max_comm _ _))
-  let φ : Spec (.of (AlgebraicClosure p.carrier)) ⟶ Spec (.of p.carrier) :=
-    Spec.map (CommRingCat.ofHom (algebraMap p.carrier (AlgebraicClosure p.carrier)))
+  let φ : AlgebraicGeometry.Spec (.of (AlgebraicClosure p.carrier)) ⟶ AlgebraicGeometry.Spec (.of p.carrier) :=
+    AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap p.carrier (AlgebraicClosure p.carrier)))
   let m : (Over.mk (⟨φ ≫ p.toBase⟩ : B.obj hkbar ⟶ B.obj hS) : BigFppfOver B S hS) ⟶
       p.siteObject := Over.homMk (⟨φ⟩ : B.obj hkbar ⟶ B.obj p.contained) (by ext; rfl)
   exact ⟨{ carrier := AlgebraicClosure p.carrier
@@ -447,8 +449,8 @@ theorem isGeometricallyReducedFibre_tfae (f : X ⟶ Y) (hX : IsAlgebraicSpace B 
         ∀ p : FieldValuedPoint B S hS Y, p.class B S hS Y = y →
           IsGeometricallyReducedFibre B S hS f hX hY p,
         ∀ p : FieldValuedPoint B S hS Y, p.class B S hS Y = y →
-          HasEtaleLocalProperty B (Spec (.of p.carrier)) p.contained
-            (fibreOverFieldValuedPoint B S hS f p) (fun T : Scheme.{u} => IsReduced T) ] := by
+          HasEtaleLocalProperty B (AlgebraicGeometry.Spec (.of p.carrier)) p.contained
+            (fibreOverFieldValuedPoint B S hS f p) (fun T : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsReduced T) ] := by
   tfae_have 1 → 2 := by
     rintro ⟨p, hp, hred⟩ q hq
     exact (isGeometricallyReducedFibre_iff_of_class_eq B S hS f hX hY
@@ -488,8 +490,8 @@ theorem isGeometricallyReducedFibreAt_iff_forall_isReduced (f : X ⟶ Y)
     (y : points B S hS Y) :
     IsGeometricallyReducedFibreAt B S hS f hX hY y ↔
       ∀ p : FieldValuedPoint B S hS Y, p.class B S hS Y = y →
-        HasEtaleLocalProperty B (Spec (.of p.carrier)) p.contained
-          (fibreOverFieldValuedPoint B S hS f p) (fun T : Scheme.{u} => IsReduced T) :=
+        HasEtaleLocalProperty B (AlgebraicGeometry.Spec (.of p.carrier)) p.contained
+          (fibreOverFieldValuedPoint B S hS f p) (fun T : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsReduced T) :=
   (isGeometricallyReducedFibre_tfae B S hS f hX hY y).out 1 3
 
 end Reduced
@@ -497,3 +499,4 @@ end Reduced
 end AlgebraicGeometry.Space
 
 end
+end Stacks

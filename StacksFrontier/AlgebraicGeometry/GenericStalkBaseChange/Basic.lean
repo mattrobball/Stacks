@@ -57,7 +57,7 @@ universe u
 
 namespace Stacks.AlgebraicGeometry.GenericStalkBaseChange
 
-variable {X : Scheme.{u}} [IsIntegral X]
+variable {X : Scheme.{u}} [AlgebraicGeometry.IsIntegral X]
 
 /-- On a nonempty affine open of an integral scheme the prime of the generic point is the zero
 ideal, so the sections not vanishing at the generic point are exactly the nonzerodivisors. -/

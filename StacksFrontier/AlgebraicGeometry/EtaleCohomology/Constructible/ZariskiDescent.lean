@@ -55,13 +55,15 @@ directory.
 * [Stacks Project, Tag 03RW](https://stacks.math.columbia.edu/tag/03RW)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u w v t r
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 variable (B : BigEtaleSite.{u})
 
@@ -85,14 +87,14 @@ public theorem isStratifiedSheaf_of_openCover_of_immersionStable (X : B.Scheme)
     (P : ∀ T : B.Scheme, Sheaf (SmallEtale.topology B T.obj T.property) D → Prop)
     (hPIso : ∀ (T : B.Scheme) {F G : Sheaf (SmallEtale.topology B T.obj T.property) D},
       (F ≅ G) → P T F → P T G)
-    (hPImmersion : ∀ (T T' : B.Scheme) (g : T' ⟶ T), IsImmersion (B.inclusion.map g) →
+    (hPImmersion : ∀ (T T' : B.Scheme) (g : T' ⟶ T), AlgebraicGeometry.IsImmersion (B.inclusion.map g) →
       ∀ G : Sheaf (SmallEtale.topology B T.obj T.property) D, P T G →
         P T' (((smallEtaleBaseChange B g).sheafPullback D
           (SmallEtale.topology B T.obj T.property)
           (SmallEtale.topology B T'.obj T'.property)).obj G))
     (F : Sheaf (SmallEtale.topology B X.obj X.property) D)
     {I : Type*} (U : I → B.Scheme) (j : ∀ k, U k ⟶ X)
-    (hj : ∀ k, IsOpenImmersion (B.inclusion.map (j k)))
+    (hj : ∀ k, AlgebraicGeometry.IsOpenImmersion (B.inclusion.map (j k)))
     (hcover : Set.univ = ⋃ k, Set.range (B.inclusion.map (j k)).base)
     (hlocal : ∀ k, IsStratifiedSheaf B (U k) P
       (((smallEtaleBaseChange B (j k)).sheafPullback D
@@ -125,7 +127,7 @@ to every `U k` is constructible is constructible. -/
 public theorem isConstructibleFiniteSheaf_of_openCover (X : B.Scheme)
     (F : Sheaf (SmallEtale.topology B X.obj X.property) D)
     {I : Type*} (U : I → B.Scheme) (j : ∀ k, U k ⟶ X)
-    (hj : ∀ k, IsOpenImmersion (B.inclusion.map (j k)))
+    (hj : ∀ k, AlgebraicGeometry.IsOpenImmersion (B.inclusion.map (j k)))
     (hcover : Set.univ = ⋃ k, Set.range (B.inclusion.map (j k)).base)
     (hlocal : ∀ k, IsConstructibleFiniteSheaf B (U k)
       (((smallEtaleBaseChange B (j k)).sheafPullback D
@@ -141,7 +143,7 @@ public theorem isConstructibleFiniteSheaf_of_openCover (X : B.Scheme)
     intro T F G e h
     exact Stacks.ConstantSheaf.isFiniteLocallyConstant_congr
       (SmallEtale.topology B T.obj T.property) e (hF := h)
-  have hPImmersion : ∀ (T T' : B.Scheme) (g : T' ⟶ T), IsImmersion (B.inclusion.map g) →
+  have hPImmersion : ∀ (T T' : B.Scheme) (g : T' ⟶ T), AlgebraicGeometry.IsImmersion (B.inclusion.map g) →
       ∀ G : Sheaf (SmallEtale.topology B T.obj T.property) D,
       Stacks.ConstantSheaf.IsFiniteLocallyConstant (FD := FD) (CD := CD)
         (SmallEtale.topology B T.obj T.property) G →
@@ -165,7 +167,7 @@ restriction of a constructible sheaf to an open subscheme, which needs no coveri
 public theorem isConstructibleFiniteSheaf_iff_forall_restrict (X : B.Scheme)
     (F : Sheaf (SmallEtale.topology B X.obj X.property) D)
     {I : Type*} (U : I → B.Scheme) (j : ∀ k, U k ⟶ X)
-    (hj : ∀ k, IsOpenImmersion (B.inclusion.map (j k)))
+    (hj : ∀ k, AlgebraicGeometry.IsOpenImmersion (B.inclusion.map (j k)))
     (hcover : Set.univ = ⋃ k, Set.range (B.inclusion.map (j k)).base) :
     IsConstructibleFiniteSheaf B X F ↔
       ∀ k, IsConstructibleFiniteSheaf B (U k)
@@ -195,7 +197,7 @@ restriction to every `U k` is constructible is constructible. -/
 public theorem isConstructibleModuleSheaf_of_openCover (X : B.Scheme)
     (F : Sheaf (SmallEtale.topology B X.obj X.property) (ModuleCat.{w} R))
     {I : Type*} (U : I → B.Scheme) (j : ∀ k, U k ⟶ X)
-    (hj : ∀ k, IsOpenImmersion (B.inclusion.map (j k)))
+    (hj : ∀ k, AlgebraicGeometry.IsOpenImmersion (B.inclusion.map (j k)))
     (hcover : Set.univ = ⋃ k, Set.range (B.inclusion.map (j k)).base)
     (hlocal : ∀ k, IsConstructibleModuleSheaf B (U k) R
       (((smallEtaleBaseChange B (j k)).sheafPullback (ModuleCat.{w} R)
@@ -211,7 +213,7 @@ public theorem isConstructibleModuleSheaf_of_openCover (X : B.Scheme)
     intro T F G e h
     exact Stacks.ConstantSheaf.isFiniteTypeLocallyConstant_congr
       (SmallEtale.topology B T.obj T.property) R e h
-  have hPImmersion : ∀ (T T' : B.Scheme) (g : T' ⟶ T), IsImmersion (B.inclusion.map g) →
+  have hPImmersion : ∀ (T T' : B.Scheme) (g : T' ⟶ T), AlgebraicGeometry.IsImmersion (B.inclusion.map g) →
       ∀ G : Sheaf (SmallEtale.topology B T.obj T.property) (ModuleCat.{w} R),
       Stacks.ConstantSheaf.IsFiniteTypeLocallyConstant R
         (SmallEtale.topology B T.obj T.property) G →
@@ -236,7 +238,7 @@ restriction of a constructible sheaf to an open subscheme, which needs no coveri
 public theorem isConstructibleModuleSheaf_iff_forall_restrict (X : B.Scheme)
     (F : Sheaf (SmallEtale.topology B X.obj X.property) (ModuleCat.{w} R))
     {I : Type*} (U : I → B.Scheme) (j : ∀ k, U k ⟶ X)
-    (hj : ∀ k, IsOpenImmersion (B.inclusion.map (j k)))
+    (hj : ∀ k, AlgebraicGeometry.IsOpenImmersion (B.inclusion.map (j k)))
     (hcover : Set.univ = ⋃ k, Set.range (B.inclusion.map (j k)).base) :
     IsConstructibleModuleSheaf B X R F ↔
       ∀ k, IsConstructibleModuleSheaf B (U k) R
@@ -251,3 +253,4 @@ end Modules
 end AlgebraicGeometry
 
 end
+end Stacks

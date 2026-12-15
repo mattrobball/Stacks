@@ -41,18 +41,20 @@ afterwards.
 
 @[expose] public section
 
+namespace Stacks
 open CategoryTheory CategoryTheory.Limits
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
-variable {X' X S' S : Scheme.{u}}
+variable {X' X S' S : AlgebraicGeometry.Scheme.{u}}
 
 /-- The canonical morphism between the base changes along a morphism `l : T ⟶ S'`, induced by a
 commutative square. -/
 noncomputable def etaleBaseChangeMap (f' : X' ⟶ S') (g' : X' ⟶ X)
-    (g : S' ⟶ S) (f : X ⟶ S) (h : g' ≫ f = f' ≫ g) {T : Scheme.{u}} (l : T ⟶ S') :
+    (g : S' ⟶ S) (f : X ⟶ S) (h : g' ≫ f = f' ≫ g) {T : AlgebraicGeometry.Scheme.{u}} (l : T ⟶ S') :
     pullback f' l ⟶ pullback f (l ≫ g) :=
   pullback.map _ _ _ _ g' (𝟙 _) g h.symm (by simp)
 
@@ -66,14 +68,14 @@ noncomputable def stalkBaseChangeMap (f' : X' ⟶ S') (g' : X' ⟶ X)
 /-- The morphism between the base changes along an arbitrary morphism to the base, induced by a
 commutative square with étale horizontal morphisms, is étale. -/
 lemma etale_etaleBaseChangeMap (f' : X' ⟶ S') (g' : X' ⟶ X)
-    (g : S' ⟶ S) (f : X ⟶ S) (h : g' ≫ f = f' ≫ g) {T : Scheme.{u}} (l : T ⟶ S')
-    [Etale g'] [Etale g] : Etale (etaleBaseChangeMap f' g' g f h l) := by
-  have _ : MorphismProperty.IsStableUnderComposition @Etale :=
+    (g : S' ⟶ S) (f : X ⟶ S) (h : g' ≫ f = f' ≫ g) {T : AlgebraicGeometry.Scheme.{u}} (l : T ⟶ S')
+    [AlgebraicGeometry.Etale g'] [AlgebraicGeometry.Etale g] : AlgebraicGeometry.Etale (etaleBaseChangeMap f' g' g f h l) := by
+  have _ : MorphismProperty.IsStableUnderComposition @AlgebraicGeometry.Etale :=
     MorphismProperty.IsMultiplicative.toIsStableUnderComposition
   let k : X' ⟶ pullback f g := pullback.lift g' f' h
   have hkf : k ≫ pullback.fst f g = g' := pullback.lift_fst _ _ _
   have hks : f' = k ≫ pullback.snd f g := (pullback.lift_snd _ _ _).symm
-  have hk : Etale k := MorphismProperty.of_postcomp @Etale (W' := @Etale) k
+  have hk : AlgebraicGeometry.Etale k := MorphismProperty.of_postcomp @AlgebraicGeometry.Etale (W' := @AlgebraicGeometry.Etale) k
     (pullback.fst f g) inferInstance (by rwa [hkf])
   let a : pullback f' l ⟶ pullback (pullback.snd f g) l :=
     pullback.map f' l (pullback.snd f g) l k (𝟙 _) (𝟙 _) hks (Category.id_comp _).symm
@@ -84,8 +86,8 @@ lemma etale_etaleBaseChangeMap (f' : X' ⟶ S') (g' : X' ⟶ X)
         ← Category.assoc, pullback.lift_fst, Category.assoc, hkf]
     · rw [pullback.lift_snd, Category.assoc, pullbackLeftPullbackSndIso_hom_snd,
         pullback.lift_snd]]
-  exact MorphismProperty.comp_mem @Etale _ _
-    (MorphismProperty.pullbackMap hk (inferInstance : Etale (𝟙 _)) hks (Category.id_comp _).symm)
+  exact MorphismProperty.comp_mem @AlgebraicGeometry.Etale _ _
+    (MorphismProperty.pullbackMap hk (inferInstance : AlgebraicGeometry.Etale (𝟙 _)) hks (Category.id_comp _).symm)
     inferInstance
 
 /-- **Stacks Project, Tag 05H2.** The morphism between the base changes to the spectrum of a
@@ -93,7 +95,8 @@ local ring, induced by a commutative square with étale horizontal morphisms, is
 @[stacks 05H2]
 lemma etale_stalkBaseChangeMap (f' : X' ⟶ S') (g' : X' ⟶ X)
     (g : S' ⟶ S) (f : X ⟶ S) (h : g' ≫ f = f' ≫ g) (s' : S')
-    [Etale g'] [Etale g] : Etale (stalkBaseChangeMap f' g' g f h s') :=
+    [AlgebraicGeometry.Etale g'] [AlgebraicGeometry.Etale g] : AlgebraicGeometry.Etale (stalkBaseChangeMap f' g' g f h s') :=
   etale_etaleBaseChangeMap f' g' g f h (S'.fromSpecStalk s')
 
 end AlgebraicGeometry
+end Stacks

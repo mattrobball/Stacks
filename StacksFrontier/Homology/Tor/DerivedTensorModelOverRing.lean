@@ -66,9 +66,10 @@ extension of the resulting comparison off the K-flat complexes, neither of which
 * [Stacks Project, Tag 0BYI](https://stacks.math.columbia.edu/tag/0BYI)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory
+open _root_.CategoryTheory
 open CochainComplex.DerivedTensor
 
 universe u
@@ -91,7 +92,7 @@ tensor comparison field of `StacksDraft.DerivedHom.derivedHomAdjunction`, and fo
 `CochainComplex.DerivedTensor.derivedTensor_comparison`. Only `L` is required to be K-flat,
 because neither comparison asks more. -/
 public def derivedTensorOverRing_iso_modelTensor_of_kFlat
-    (K L : CochainComplex (ModuleCat.{u} R) ℤ) (hL : L.KFlat) :
+    (K L : CochainComplex (ModuleCat.{u} R) ℤ) (hL : (Stacks.CochainComplex.KFlat L)) :
     (derivedHomAdjunctionOverRing.{u, u, u + 1} R).tensor.obj
         (DerivedCategory.Q.obj K, DerivedCategory.Q.obj L) ≅
       (DerivedInternalHom.Model.tensor R).obj
@@ -124,3 +125,4 @@ public theorem nonempty_derivedTensorOverRing_iso_modelTensor
 end StacksDraft.DerivedHom
 
 end
+end Stacks

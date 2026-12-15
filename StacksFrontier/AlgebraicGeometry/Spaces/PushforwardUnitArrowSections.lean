@@ -65,15 +65,17 @@ that equivalence at a general sheaf together with naturality of the unit.
 * [Stacks Project, Tag 03LP](https://stacks.math.columbia.edu/tag/03LP)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe w w' u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {X U : AlgebraicSpaces B S hS} (τ : U ⟶ X) (hτ : IsEtale B S hS τ.hom)
 
 /-- **The counit of the base-change adjunction is the second projection of the product.**  For
@@ -121,3 +123,4 @@ theorem map_counit_comp_prodIsoApp_inv {A : Type w} [Category.{w'} A]
 end AlgebraicGeometry.Space
 
 end
+end Stacks

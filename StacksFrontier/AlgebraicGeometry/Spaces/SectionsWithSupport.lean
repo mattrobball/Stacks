@@ -89,19 +89,21 @@ the tag with a note naming the part of the section it formalizes.
 * [Stacks Project, Tag 0A4L](https://stacks.math.columbia.edu/tag/0A4L)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe v u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] pointTopology
 
 section Subsheaf
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     (X : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u)
 
 /-! ### Sections with support in a subset of the points -/
@@ -408,7 +410,7 @@ end Subsheaf
 
 section ClosedImmersion
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {Z X : AlgebraicSpaces B S hS}
 
 /-- The direct image of abelian sheaves along a morphism of algebraic spaces with representable
@@ -529,3 +531,4 @@ end ClosedImmersion
 end AlgebraicGeometry.Space
 
 end
+end Stacks

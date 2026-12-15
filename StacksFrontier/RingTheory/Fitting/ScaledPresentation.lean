@@ -96,15 +96,15 @@ variable {R : Type u} [CommRing R]
 
 /-- Scaling a matrix by `f` multiplies its ideal of `r × r` minors by `(f)^r`, because every
 `r × r` minor of `f • A` is `f ^ r` times the corresponding minor of `A`. -/
-theorem minorIdeal_smul {l o : Type*} (A : Matrix l o R) (f : R) (r : ℕ) :
-    minorIdeal (f • A) r = Ideal.span {f} ^ r * minorIdeal A r := by
+theorem _root_.Stacks.minorIdeal_smul {l o : Type*} (A : Matrix l o R) (f : R) (r : ℕ) :
+    Stacks.minorIdeal (f • A) r = Ideal.span {f} ^ r * Stacks.minorIdeal A r := by
   have hdet : ∀ (g : Fin r → l) (h : Fin r → o),
       ((f • A).submatrix g h).det = f ^ r * (A.submatrix g h).det := by
     intro g h
     have hsub : (f • A).submatrix g h = f • A.submatrix g h := rfl
     rw [hsub, Matrix.det_smul, Fintype.card_fin]
   refine le_antisymm ?_ ?_
-  · rw [minorIdeal, Ideal.span_le]
+  · rw [Stacks.minorIdeal, Ideal.span_le]
     rintro x ⟨g, h, rfl⟩
     rw [hdet g h]
     exact Ideal.mul_mem_mul
@@ -116,7 +116,7 @@ theorem minorIdeal_smul {l o : Type*} (A : Matrix l o R) (f : R) (r : ℕ) :
     obtain ⟨c, rfl⟩ := ha
     rw [mul_comm (f ^ r) c, mul_assoc]
     refine Ideal.mul_mem_left _ _ ?_
-    rw [minorIdeal] at hb
+    rw [Stacks.minorIdeal] at hb
     induction hb using Submodule.span_induction with
     | mem x hx =>
       obtain ⟨g, h, rfl⟩ := hx
@@ -128,38 +128,38 @@ theorem minorIdeal_smul {l o : Type*} (A : Matrix l o R) (f : R) (r : ℕ) :
 /-- Every entry of a matrix is one of its `1 × 1` minors, hence lies in the ideal they generate.
 The membership form of `Stacks.Curves.minorIdeal_one`, which identifies that ideal with the span
 of the entries. -/
-theorem mem_minorIdeal_one {l o : Type*} (A : Matrix l o R) (i : l) (j : o) :
-    A i j ∈ minorIdeal A 1 := by
+theorem _root_.Stacks.mem_minorIdeal_one {l o : Type*} (A : Matrix l o R) (i : l) (j : o) :
+    A i j ∈ Stacks.minorIdeal A 1 := by
   rw [Stacks.Curves.minorIdeal_one]
   exact Ideal.subset_span ⟨i, j, rfl⟩
 
 /-! ### The Fitting ideals of a module presented by a scaled matrix -/
 
 /-- The column span of a matrix, the submodule of relations imposed by a presentation. -/
-abbrev Matrix.columnSpan {n : ℕ} {J : Type*} (A : Matrix (Fin n) J R) : Submodule R (Fin n → R) :=
+abbrev _root_.Stacks.Matrix.columnSpan {n : ℕ} {J : Type*} (A : Matrix (Fin n) J R) : Submodule R (Fin n → R) :=
   Submodule.span R (Set.range fun j : J => fun i : Fin n => A i j)
 
 /-- The column span of a matrix is the image of the linear map it defines. -/
-theorem Matrix.columnSpan_eq_range_mulVecLin {n : ℕ} {J : Type*} [Fintype J]
-    (A : Matrix (Fin n) J R) : A.columnSpan = LinearMap.range A.mulVecLin :=
+theorem _root_.Stacks.Matrix.columnSpan_eq_range_mulVecLin {n : ℕ} {J : Type*} [Fintype J]
+    (A : Matrix (Fin n) J R) : (Stacks.Matrix.columnSpan A) = LinearMap.range A.mulVecLin :=
   (Matrix.range_mulVecLin A).symm
 
 /-- **Stacks Project, Tag 0ESU**, the Fitting ideals of a scaled presentation.
 If `A = f • B` is an `n`-row presentation matrix of `𝓕` and `B` presents `𝓕'`, then
 `Fit_k(𝓕) = (f)^{n-k} Fit_k(𝓕')`. -/
 @[stacks 0ESU "the Fitting ideals of a presentation matrix divided by f"]
-theorem fittingIdeal_quotient_span_smul {n : ℕ} {J : Type*} (B : Matrix (Fin n) J R) (f : R)
+theorem _root_.Stacks.fittingIdeal_quotient_span_smul {n : ℕ} {J : Type*} (B : Matrix (Fin n) J R) (f : R)
     (k : ℕ) :
-    fittingIdeal (M := (Fin n → R) ⧸ (f • B).columnSpan) (k : ℤ) =
-      Ideal.span {f} ^ (n - k) * fittingIdeal (M := (Fin n → R) ⧸ B.columnSpan) (k : ℤ) := by
-  rw [fittingIdeal_eq_minorIdeal_of_presentation (f • B) k (LinearEquiv.refl _ _),
-    fittingIdeal_eq_minorIdeal_of_presentation B k (LinearEquiv.refl _ _), minorIdeal_smul]
+    Stacks.fittingIdeal (M := (Fin n → R) ⧸ (Stacks.Matrix.columnSpan (f • B))) (k : ℤ) =
+      Ideal.span {f} ^ (n - k) * Stacks.fittingIdeal (M := (Fin n → R) ⧸ (Stacks.Matrix.columnSpan B)) (k : ℤ) := by
+  rw [Stacks.fittingIdeal_eq_minorIdeal_of_presentation (f • B) k (LinearEquiv.refl _ _),
+    Stacks.fittingIdeal_eq_minorIdeal_of_presentation B k (LinearEquiv.refl _ _), Stacks.minorIdeal_smul]
 
 /-! ### The two canonical short exact sequences -/
 
 namespace Stacks.ScaledPresentation
 
-open Matrix
+open _root_.Matrix
 
 /-- The module `Rⁿ / A Rⁿ` presented by a square matrix `A`. -/
 abbrev Cokernel {n : ℕ} (A : Matrix (Fin n) (Fin n) R) : Type u :=

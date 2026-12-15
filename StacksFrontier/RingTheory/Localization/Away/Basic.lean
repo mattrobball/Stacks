@@ -25,11 +25,13 @@ records the module localizations of items 1 and 2 and the characterization of `A
 
 @[expose] public section
 
+namespace Stacks
 add_to_stacks 02C5 "Items 1 and 2: for an `A`-module `M`, the localization `M_𝔭` at a prime `𝔭`
 is `LocalizedModule 𝔭.primeCompl M`, and the localization `M_f` with respect to `f ∈ A` is
 `LocalizedModule (Submonoid.powers f) M`." LocalizedModule
 
 namespace IsLocalization.Away
+open scoped _root_.IsLocalization _root_.IsLocalization.Away
 
 variable {R : Type*} [CommRing R] (f : R) (S : Type*) [CommRing S] [Algebra R S]
 
@@ -53,3 +55,4 @@ end IsLocalization.Away
 theorem Localization.Away.subsingleton_iff_isNilpotent {R : Type*} [CommRing R] (f : R) :
     Subsingleton (Localization.Away f) ↔ IsNilpotent f :=
   IsLocalization.Away.subsingleton_iff_isNilpotent f _
+end Stacks

@@ -120,10 +120,10 @@ On the class of a cycle this is
 `Stacks.Chow.flatPullbackSnd_eq_fundamentalCycle_exteriorProduct`, the existing carrier of the
 same clause on cycles, read modulo rational equivalence. -/
 theorem chowGroupDegreeEquiv_flatPullbackChowSnd_eq_chowExteriorProduct (C : ChowSituation.{u})
-    [Subsingleton C.S] [IsIntegral C.S] [JacobsonSpace C.S]
+    [Subsingleton C.S] [AlgebraicGeometry.IsIntegral C.S] [JacobsonSpace C.S]
     (hδ : ∀ s : C.S, IsClosed ({s} : Set C.S) → C.dimensionFunction s = 0)
     {X T : Scheme.{u}} (sX : X ⟶ C.S) [LocallyOfFiniteType sX] (sT : T ⟶ C.S)
-    [LocallyOfFiniteType sT] [IsIntegral X] (d : ℕ)
+    [LocallyOfFiniteType sT] [AlgebraicGeometry.IsIntegral X] (d : ℕ)
     (hrel : AlgebraicGeometry.RelativeDimension (pullback.snd sX sT) d)
     (hd : relativeDimension C.dimensionFunction sX (genericPoint X) = (d : ℤ)) (k : ℤ)
     (hfac : FlatPullbackFactorsThroughRationalEquivalence C (pullback.fst sX sT ≫ sX) sT
@@ -163,9 +163,9 @@ product with `[X]` by
 here: they are the ones Stacks 0B78 already discharges for the class, and in particular the
 compatibility with the Gysin map is inherited from it. -/
 theorem isExteriorProductBivariantClass_flatPullbackBivariantClass (C : ChowSituation.{u})
-    [Subsingleton C.S] [IsIntegral C.S] [JacobsonSpace C.S]
+    [Subsingleton C.S] [AlgebraicGeometry.IsIntegral C.S] [JacobsonSpace C.S]
     (hδ : ∀ s : C.S, IsClosed ({s} : Set C.S) → C.dimensionFunction s = 0) (G : GysinSystem C)
-    {X : Scheme.{u}} (sX : X ⟶ C.S) [LocallyOfFiniteType sX] [Flat sX] [IsIntegral X] (d : ℕ)
+    {X : Scheme.{u}} (sX : X ⟶ C.S) [LocallyOfFiniteType sX] [Flat sX] [AlgebraicGeometry.IsIntegral X] (d : ℕ)
     (hfr : AlgebraicGeometry.RelativeDimension sX d)
     (hd : relativeDimension C.dimensionFunction sX (genericPoint X) = (d : ℤ))
     (hfp : FlatPullbackDescends C) (hRG : ProperPushforwardFlatPullbackBaseChange C)

@@ -100,15 +100,15 @@ degree-`n` fractions over the image of `V`. -/
 public def absTwistIso (hχφ : ∀ a, χ (φ a) = a)
     [IsOpenImmersion (Proj.map φ (irrelevant_le_map_of_inverse φ χ hφχ))] (n : ℤ) :
     (Scheme.Modules.restrictFunctor (Proj.map φ (irrelevant_le_map_of_inverse φ χ hφχ))).obj
-      (twistingSheaf 𝒜 n) ≅
-      twistingSheaf ℬ n :=
+      (ProjectiveSpectrum.Proj.twistingSheaf 𝒜 n) ≅
+      ProjectiveSpectrum.Proj.twistingSheaf ℬ n :=
   have hθ := isIso_twistMap_of_inverse φ χ hφχ hχφ n
   haveI : IsIso (((Scheme.Modules.restrictAdjunction
       (Proj.map φ (irrelevant_le_map_of_inverse φ χ hφχ))).homEquiv _ _).symm
       (Stacks.ProjTwistComparison.pushforwardTwistMap φ
         (irrelevant_le_map_of_inverse φ χ hφχ) n)) := by
     have h := Stacks.AlgebraicGeometry.TwistChartLocality.homEquiv_symm_eq_restrict
-      (Proj.map φ (irrelevant_le_map_of_inverse φ χ hφχ)) (twistingSheaf 𝒜 n) (twistingSheaf ℬ n)
+      (Proj.map φ (irrelevant_le_map_of_inverse φ χ hφχ)) (ProjectiveSpectrum.Proj.twistingSheaf 𝒜 n) (ProjectiveSpectrum.Proj.twistingSheaf ℬ n)
       (Stacks.ProjTwistComparison.pushforwardTwistMap φ (irrelevant_le_map_of_inverse φ χ hφχ) n)
     have h' : ((Scheme.Modules.restrictAdjunction
         (Proj.map φ (irrelevant_le_map_of_inverse φ χ hφχ))).homEquiv _ _).symm
@@ -132,11 +132,11 @@ public theorem absTwistIso_hom_app_apply (hχφ : ∀ a, χ (φ a) = a)
     [IsOpenImmersion (Proj.map φ (irrelevant_le_map_of_inverse φ χ hφχ))] (n : ℤ)
     (V : (AlgebraicGeometry.Proj ℬ).Opens)
     (x : Γ((Scheme.Modules.restrictFunctor
-      (Proj.map φ (irrelevant_le_map_of_inverse φ χ hφχ))).obj (twistingSheaf 𝒜 n), V))
+      (Proj.map φ (irrelevant_le_map_of_inverse φ χ hφχ))).obj (ProjectiveSpectrum.Proj.twistingSheaf 𝒜 n), V))
     (y : V) :
     ((absTwistIso φ χ hφχ hχφ n).hom.app V x).val y =
       Stacks.ProjTwistComparison.fibreMap φ (irrelevant_le_map_of_inverse φ χ hφχ) y.val
-        ((x : (twistingSheaf 𝒜 n).val.obj
+        ((x : (ProjectiveSpectrum.Proj.twistingSheaf 𝒜 n).val.obj
           (op (Proj.map φ (irrelevant_le_map_of_inverse φ χ hφχ) ''ᵁ V))).val
             ⟨_, ⟨y.val, y.property, rfl⟩⟩) := by
   have h : (absTwistIso φ χ hφχ hχφ n).hom =
@@ -144,7 +144,7 @@ public theorem absTwistIso_hom_app_apply (hχφ : ∀ a, χ (φ a) = a)
         (Stacks.ProjTwistComparison.pushforwardTwistMap φ
           (irrelevant_le_map_of_inverse φ χ hφχ) n) ≫
       (Scheme.Modules.restrictAdjunction
-        (Proj.map φ (irrelevant_le_map_of_inverse φ χ hφχ))).counit.app (twistingSheaf ℬ n) :=
+        (Proj.map φ (irrelevant_le_map_of_inverse φ χ hφχ))).counit.app (ProjectiveSpectrum.Proj.twistingSheaf ℬ n) :=
     Adjunction.homEquiv_counit _ _ _ _
   rw [h]
   rfl
@@ -153,7 +153,7 @@ public theorem absTwistIso_hom_app_apply (hχφ : ∀ a, χ (φ a) = a)
 public theorem absTwistIso_hom_val_app_apply (hχφ : ∀ a, χ (φ a) = a)
     [IsOpenImmersion (Proj.map φ (irrelevant_le_map_of_inverse φ χ hφχ))] (n : ℤ)
     (V : (AlgebraicGeometry.Proj ℬ).Opens)
-    (x : (twistingSheaf 𝒜 n).val.obj
+    (x : (ProjectiveSpectrum.Proj.twistingSheaf 𝒜 n).val.obj
       (op (Proj.map φ (irrelevant_le_map_of_inverse φ χ hφχ) ''ᵁ V))) (y : V) :
     ((absTwistIso φ χ hφχ hχφ n).hom.val.app (op V) x).val y =
       Stacks.ProjTwistComparison.fibreMap φ (irrelevant_le_map_of_inverse φ χ hφχ) y.val
@@ -238,7 +238,7 @@ variable (D : TwistData A)
 of `S`, the restriction of `𝒪_{Proj_S(A)}(n)` to `Proj_S(A')` is the twist of `Γ(U, A')`. -/
 public def transportChartIso (U : S.Opens) (hU : IsAffineOpen U) (n : ℤ) :
     Scheme.Modules.restrict ((restrictAlgebra f D.algebra).piece n)
-        ((relativeProj A').chart U hU) ≅ twistingSheaf (A'.grading U) n :=
+        ((relativeProj A').chart U hU) ≅ ProjectiveSpectrum.Proj.twistingSheaf (A'.grading U) n :=
   restrictChain _ _ _ _ (hchart U hU) (D.algebra.piece n) ≪≫
     (Scheme.Modules.restrictFunctor (isoChartMap σ χ hσχ U)).mapIso (D.chartData.chartIso U hU n) ≪≫
     absTwistIso _ _ (hσχ U) (hχσ U) n

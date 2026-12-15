@@ -49,12 +49,14 @@ actions agree on `R`, which is `ModuleCat.imageAction_algebraMap`.
 
 @[expose] public section
 
+namespace Stacks
 namespace ModuleCat
+open scoped _root_.ModuleCat
 
 universe u
 
-open CategoryTheory CategoryTheory.Limits
-open scoped ModuleCat.Algebra TensorProduct MonoidalCategory
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
+open scoped ModuleCat.Algebra TensorProduct MonoidalCategory _root_.ModuleCat.MonoidalCategory
 
 variable (R A B : Type u) [CommRing R] [CommRing A] [CommRing B]
   [Algebra R A] [Algebra R B]
@@ -769,3 +771,4 @@ public lemma tensorFunctorEquivalence_functorIso :
       ((tensorFunctorEquivalence R A B).functor ≅ moduleTensorFunctorLift R A B) := ⟨Iso.refl _⟩
 
 end ModuleCat
+end Stacks

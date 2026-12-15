@@ -71,9 +71,10 @@ stated for the `ℤ`-indexed `CategoryTheory.Functor.rightDerivedPlus`, while
 * [Stacks Project, Tag 01NR](https://stacks.math.columbia.edu/tag/01NR)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 open Stacks.Ample Stacks.RelativeVeryAmple
 open Stacks.AlgebraicGeometry.HyperplaneTwistSequence
 open Stacks.Cohomology.FormalFunctions (cohomologyDeltaFunctor)
@@ -88,6 +89,7 @@ attribute [local instance 2000] HasDerivedCategory.standard
 universe u
 
 namespace AlgebraicGeometry.BlowUpDualizing
+open scoped _root_.AlgebraicGeometry
 
 variable (A : Type u) [CommRing A] [IsLocalRing A]
 
@@ -97,25 +99,25 @@ quasi-coherent.** The restriction is coherent by [Stacks, Tag 0EBF]
 twisting sheaf is quasi-coherent because it is invertible; and the tensor product of two
 quasi-coherent modules is quasi-coherent by [Stacks, Tag 01CE]. -/
 theorem isQuasicoherent_curveTwist_pullback [IsNoetherianRing A]
-    (ωX : (blowUpScheme A).Modules) (hωX : ωX.IsCoherent) (n : ℤ) :
-    (curveTwist A ((Scheme.Modules.pullback (exceptionalImmersion A)).obj ωX)
+    (ωX : (blowUpScheme A).Modules) (hωX : (Root.SheafOfModules.IsCoherent ωX)) (n : ℤ) :
+    (curveTwist A ((AlgebraicGeometry.Scheme.Modules.pullback (exceptionalImmersion A)).obj ωX)
       n).IsQuasicoherent :=
-  let : IsLocallyNoetherian (exceptionalCurve A) := isLocallyNoetherian_exceptionalCurve A
+  let : AlgebraicGeometry.IsLocallyNoetherian (exceptionalCurve A) := isLocallyNoetherian_exceptionalCurve A
   let := hωX
-  let : ((Scheme.Modules.pullback (exceptionalImmersion A)).obj ωX).IsCoherent :=
+  let : (Root.SheafOfModules.IsCoherent ((AlgebraicGeometry.Scheme.Modules.pullback (exceptionalImmersion A)).obj ωX)) :=
     isCoherent_pullback (exceptionalImmersion A) ωX
   @AlgebraicGeometry.tensorSheaf_isQuasicoherent (exceptionalCurve A).toRingedSpace _ _
-    (_root_.isQuasicoherent_of_isCoherent
-      ((Scheme.Modules.pullback (exceptionalImmersion A)).obj ωX))
+    (isQuasicoherent_of_isCoherent
+      ((AlgebraicGeometry.Scheme.Modules.pullback (exceptionalImmersion A)).obj ωX))
     (Stacks.AmpleGlobalGeneration.isQuasicoherent_tensorPowModule (curveTwistNegOne A) (-n))
 
 /-- **The centre of the blowup is an ideal sheaf of finite type.** `Spec(A)` is locally
 Noetherian, so the ideal cut out on an affine open is an ideal of a Noetherian ring, hence
 finitely generated. This is the hypothesis of
 `AlgebraicGeometry.isRelativelyAmple_blowUpTwist`. -/
-theorem isFiniteType_centre [IsNoetherianRing A] : (centre A).IsFiniteType := fun U =>
-  have : IsNoetherianRing Γ(Spec (.of A), U.val) :=
-    IsLocallyNoetherian.component_noetherian U
+theorem isFiniteType_centre [IsNoetherianRing A] : (Scheme.IdealSheafData.IsFiniteType (centre A)) := fun U =>
+  have : IsNoetherianRing Γ(AlgebraicGeometry.Spec (.of A), U.val) :=
+    AlgebraicGeometry.IsLocallyNoetherian.component_noetherian U
   Ideal.fg_of_isNoetherianRing _
 
 /-- `ℱ(n) ≅ ℱ ⊗ 𝒪_X(1)^{⊗ n}` for `n ≥ 0`: the twist of this chapter, written with the `n`-th
@@ -137,13 +139,13 @@ direction that reflects a zero object, turns the vanishing in degree `1` into th
 `H¹(X, ω_X(n))`. -/
 theorem exists_isZero_firstCohomology_schemeTwist [IsNoetherianRing A]
     (ωX : (blowUpScheme A).Modules)
-    (hωX : letI : IsLocallyNoetherian (blowUpScheme A) := isLocallyNoetherian_blowUpScheme A
+    (hωX : letI : AlgebraicGeometry.IsLocallyNoetherian (blowUpScheme A) := isLocallyNoetherian_blowUpScheme A
       Stacks.Duality.IsDualizingModule ωX) :
     ∃ n₀ : ℕ, ∀ n : ℕ, n₀ ≤ n →
       IsZero (((cohomologyDeltaFunctor (blowUpScheme A)).functor 1).obj
         (schemeTwist A ωX n)) := by
-  let : IsLocallyNoetherian (blowUpScheme A) := isLocallyNoetherian_blowUpScheme A
-  have : ωX.IsCoherent := hωX.1
+  let : AlgebraicGeometry.IsLocallyNoetherian (blowUpScheme A) := isLocallyNoetherian_blowUpScheme A
+  have : (Root.SheafOfModules.IsCoherent ωX) := hωX.1
   obtain ⟨n₀, hn₀⟩ := exists_isZero_rightDerivedPlus_pushforward_tensorPowModule
     (blowUpToBase (centre A)) ωX (blowUpTwist (centre A) 1)
     (isRelativelyAmple_blowUpTwist (centre A) (isFiniteType_centre A))
@@ -151,11 +153,11 @@ theorem exists_isZero_firstCohomology_schemeTwist [IsNoetherianRing A]
   have : (schemeTwist A ωX (n : ℤ)).IsQuasicoherent :=
     Stacks.AlgebraicGeometry.RelativeAmpleTwistVanishing.isQuasicoherent_tensorPowTwist
       ωX (twistNegOne A) (-(n : ℤ))
-  have hpush : IsZero (((Scheme.Modules.pushforward (blowUpToBase (centre A))).rightDerivedPlus
-      ((1 : ℕ) : ℤ)).obj (schemeTwist A ωX (n : ℤ))) :=
+  have hpush : IsZero (((CategoryTheory.Functor.rightDerivedPlus (AlgebraicGeometry.Scheme.Modules.pushforward (blowUpToBase (centre A)))
+      ((1 : ℕ) : ℤ))).obj (schemeTwist A ωX (n : ℤ))) :=
     IsZero.of_iso (hn₀ n 1 hn Nat.one_pos)
-      (((Scheme.Modules.pushforward (blowUpToBase (centre A))).rightDerivedPlus
-        ((1 : ℕ) : ℤ)).mapIso (schemeTwistNatIso A ωX n))
+      (((CategoryTheory.Functor.rightDerivedPlus (AlgebraicGeometry.Scheme.Modules.pushforward (blowUpToBase (centre A)))
+        ((1 : ℕ) : ℤ))).mapIso (schemeTwistNatIso A ωX n))
   exact (Stacks.DerivedIndexing.isZero_rightDerived_obj_iff
       (moduleGlobalSections (blowUpScheme A)) 1 _).mpr
     (isZero_cohomology_of_isZero_rightDerivedPlus_pushforward (blowUpToBase (centre A))
@@ -164,3 +166,4 @@ theorem exists_isZero_firstCohomology_schemeTwist [IsNoetherianRing A]
 end AlgebraicGeometry.BlowUpDualizing
 
 end
+end Stacks

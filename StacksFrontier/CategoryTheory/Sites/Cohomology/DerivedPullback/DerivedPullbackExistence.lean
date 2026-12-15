@@ -102,14 +102,14 @@ universe u
 
 attribute [local instance] HasDerivedCategory.standard
 
-variable {X Y : RingedSite.{u, u, u}}
+variable {X Y : AlgebraicGeometry.RingedSite.{u, u, u}}
   [X.J.HasSheafCompose (forget₂ CommRingCat.{u} RingCat.{u})]
   [Y.J.HasSheafCompose (forget₂ CommRingCat.{u} RingCat.{u})]
   [HasSheafify X.J AddCommGrpCat.{u}]
   [X.J.WEqualsLocallyBijective AddCommGrpCat.{u}]
   [HasSheafify Y.J AddCommGrpCat.{u}]
   [Y.J.WEqualsLocallyBijective AddCommGrpCat.{u}]
-  (f : RingedToposSiteHom X Y) (hmos : f.u.IsMorphismOfSites Y.J X.J)
+  (f : AlgebraicGeometry.RingedToposSiteHom X Y) (hmos : (CategoryTheory.Functor.IsMorphismOfSites f.u Y.J X.J))
 
 include hmos in
 /-- **Degreewise pullback inverts the quasi-isomorphisms between K-flat complexes with flat
@@ -122,7 +122,7 @@ It reduces to Tag 0G6R by the splicing argument of
 Tag 0G6R is now unconditional. -/
 theorem pullbackInvertsQuasiIso_isKFlat : PullbackInvertsQuasiIso f (IsKFlat (Y := Y)) :=
   pullbackInvertsQuasiIso_isKFlat_of_pullbackPreservesShortExact f
-    (RingedToposSiteHom.pullbackPreservesShortExact f) hmos
+    (AlgebraicGeometry.RingedToposSiteHom.pullbackPreservesShortExact f) hmos
 
 include hmos in
 /-- **The derived pullback exists.**  Degreewise pullback followed by localization has an

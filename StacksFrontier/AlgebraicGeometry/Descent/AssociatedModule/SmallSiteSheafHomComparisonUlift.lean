@@ -141,33 +141,33 @@ namespace AlgebraicGeometry.RingedSite
 
 open Stacks.SheafOfModules.InternalHomUlift
 
-variable (X : AlgebraicGeometry.RingedSite.{u, v, w})
+variable (X : Stacks.AlgebraicGeometry.RingedSite.{u, v, w})
 
 /-- The sectionwise universe lift of sheaves of modules on a ringed site, raising the module
 universe `m` to `max u v m`, the universe in which the internal Hom of Stacks 03EM lives. -/
-abbrev moduleUliftForInternalHom :
+abbrev _root_.Stacks.AlgebraicGeometry.RingedSite.moduleUliftForInternalHom :
     SheafOfModules.{m} (Stacks.SheafOfModules.Tensor.ringSheaf X.O) ⥤
       SheafOfModules.{max u v m} (Stacks.SheafOfModules.Tensor.ringSheaf X.O) :=
   Stacks.SheafOfModules.moduleULift.{max u v, m} (Stacks.SheafOfModules.Tensor.ringSheaf X.O)
 
 /-- The internal Hom sheaf of the universe lifts of two sheaves of modules is the internal Hom
 sheaf of the sheaves themselves. -/
-def internalHomSheafUliftIso
+def _root_.Stacks.AlgebraicGeometry.RingedSite.internalHomSheafUliftIso
     (A B : SheafOfModules.{m} (Stacks.SheafOfModules.Tensor.ringSheaf X.O)) :
-    internalHomSheaf X ((moduleUliftForInternalHom X).obj A) ((moduleUliftForInternalHom X).obj B) ≅
-      internalHomSheaf X A B :=
+    Stacks.AlgebraicGeometry.RingedSite.internalHomSheaf X ((Stacks.AlgebraicGeometry.RingedSite.moduleUliftForInternalHom X).obj A) ((Stacks.AlgebraicGeometry.RingedSite.moduleUliftForInternalHom X).obj B) ≅
+      Stacks.AlgebraicGeometry.RingedSite.internalHomSheaf X A B :=
   (SheafOfModules.fullyFaithfulForget (Stacks.SheafOfModules.Tensor.ringSheaf X.O)).preimageIso
     (internalHomUliftIso (O := X.O.obj) A.val B.val)
 
 /-- The comparison of `AlgebraicGeometry.RingedSite.internalHomSheafUliftIso` is natural in the
 second variable: postcomposition with a morphism commutes with it. -/
-theorem internalHomPost_internalHomSheafUliftIso
+theorem _root_.Stacks.AlgebraicGeometry.RingedSite.internalHomPost_internalHomSheafUliftIso
     (A : SheafOfModules.{m} (Stacks.SheafOfModules.Tensor.ringSheaf X.O))
     {B B' : SheafOfModules.{m} (Stacks.SheafOfModules.Tensor.ringSheaf X.O)} (f : B ⟶ B') :
-    internalHomPost X (A := (moduleUliftForInternalHom X).obj A)
-          ((moduleUliftForInternalHom X).map f) ≫
-        (internalHomSheafUliftIso X A B').hom =
-      (internalHomSheafUliftIso X A B).hom ≫ internalHomPost X (A := A) f :=
+    Stacks.AlgebraicGeometry.RingedSite.internalHomPost X (A := (Stacks.AlgebraicGeometry.RingedSite.moduleUliftForInternalHom X).obj A)
+          ((Stacks.AlgebraicGeometry.RingedSite.moduleUliftForInternalHom X).map f) ≫
+        (Stacks.AlgebraicGeometry.RingedSite.internalHomSheafUliftIso X A B').hom =
+      (Stacks.AlgebraicGeometry.RingedSite.internalHomSheafUliftIso X A B).hom ≫ Stacks.AlgebraicGeometry.RingedSite.internalHomPost X (A := A) f :=
   rfl
 
 end AlgebraicGeometry.RingedSite
@@ -215,15 +215,15 @@ variable {C : Type u} [Category.{v} C] {J : GrothendieckTopology C}
 omit [J.WEqualsLocallyBijective AddCommGrpCat.{max m t}]
   [HasWeakSheafify J AddCommGrpCat.{max m t}] in
 /-- The universe lift of the sheafification unit is natural. -/
-theorem uliftSheafifyUnit_naturality {P Q : PresheafOfModules.{m} R₀} (f : P ⟶ Q) :
-    uliftMap.{_, _, _, _, t} f ≫ uliftSheafifyUnit.{_, _, _, _, t} α Q =
-      uliftSheafifyUnit.{_, _, _, _, t} α P ≫
-        uliftMap.{_, _, _, _, t} ((SheafOfModules.forget R ⋙ restrictScalars α).map
+theorem _root_.Stacks.PresheafOfModules.uliftSheafifyUnit_naturality {P Q : PresheafOfModules.{m} R₀} (f : P ⟶ Q) :
+    Stacks.PresheafOfModules.uliftMap.{_, _, _, _, t} f ≫ Stacks.PresheafOfModules.uliftSheafifyUnit.{_, _, _, _, t} α Q =
+      Stacks.PresheafOfModules.uliftSheafifyUnit.{_, _, _, _, t} α P ≫
+        Stacks.PresheafOfModules.uliftMap.{_, _, _, _, t} ((SheafOfModules.forget R ⋙ restrictScalars α).map
           ((sheafification.{m} α).map f)) :=
-  (((uliftFunctor.{_, _, _, _, t}).map_comp _ _).symm.trans
-    (congrArg (uliftFunctor.{_, _, _, _, t}).map
+  (((Stacks.PresheafOfModules.uliftFunctor.{_, _, _, _, t}).map_comp _ _).symm.trans
+    (congrArg (Stacks.PresheafOfModules.uliftFunctor.{_, _, _, _, t}).map
       ((sheafificationAdjunction.{m} α).unit.naturality f))).trans
-    ((uliftFunctor.{_, _, _, _, t}).map_comp _ _)
+    ((Stacks.PresheafOfModules.uliftFunctor.{_, _, _, _, t}).map_comp _ _)
 
 end PresheafOfModules
 
@@ -241,7 +241,7 @@ def uliftSheafificationUnit (P : PresheafOfModules.{m} (ringSheaf R).obj) :
     PresheafOfModules.uliftObj.{_, _, _, _, t} P ⟶
       (_root_.SheafOfModules.forget (ringSheaf R) ⋙
           PresheafOfModules.restrictScalars (𝟙 (ringSheaf R).obj)).obj
-        (_root_.SheafOfModules.uliftObj.{_, _, _, _, t} ((sheafification.{_, _, _, m} R).obj P)) :=
+        (uliftObj.{_, _, _, _, t} ((sheafification.{_, _, _, m} R).obj P)) :=
   PresheafOfModules.uliftMap.{_, _, _, _, t} ((sheafificationAdjunction.{_, _, _, m} R).unit.app P)
 
 omit [J.WEqualsLocallyBijective AddCommGrpCat.{max m t}]
@@ -253,7 +253,7 @@ lemma uliftSheafifyUnit_comp_sheafificationIso_hom_app
     PresheafOfModules.uliftSheafifyUnit.{_, _, _, _, t} (𝟙 (ringSheaf R).obj) P ≫
         (_root_.SheafOfModules.forget (ringSheaf R) ⋙
             PresheafOfModules.restrictScalars (𝟙 (ringSheaf R).obj)).map
-          ((_root_.SheafOfModules.uliftFunctor.{_, _, _, _, t}).map
+          ((uliftFunctor.{_, _, _, _, t}).map
             ((sheafificationIso.{_, _, _, m} R).hom.app P)) =
       uliftSheafificationUnit.{_, _, _, _, t} R P := by
   ext U x
@@ -280,7 +280,7 @@ theorem uliftSheafificationUnit_naturality {P Q : PresheafOfModules.{m} (ringShe
 lift of the sealed sheafification. -/
 def sheafificationULiftHom (P : PresheafOfModules.{m} (ringSheaf R).obj) :
     (sheafification R).obj (PresheafOfModules.uliftObj.{_, _, _, _, t} P) ⟶
-      _root_.SheafOfModules.uliftObj.{_, _, _, _, t} ((sheafification.{_, _, _, m} R).obj P) :=
+      uliftObj.{_, _, _, _, t} ((sheafification.{_, _, _, m} R).obj P) :=
   ((sheafificationAdjunction R).homEquiv _ _).symm (uliftSheafificationUnit.{_, _, _, _, t} R P)
 
 /-- `Stacks.SheafOfModules.Tensor.sheafificationULiftHom` is Mathlib's comparison
@@ -291,7 +291,7 @@ lemma sheafificationIso_hom_app_comp_sheafificationULiftHom
     (sheafificationIso R).hom.app (PresheafOfModules.uliftObj.{_, _, _, _, t} P) ≫
         sheafificationULiftHom.{_, _, _, _, t} R P =
       PresheafOfModules.sheafifyULiftHom.{_, _, _, _, t} (𝟙 (ringSheaf R).obj) P ≫
-        (_root_.SheafOfModules.uliftFunctor.{_, _, _, _, t}).map
+        (uliftFunctor.{_, _, _, _, t}).map
           ((sheafificationIso.{_, _, _, m} R).hom.app P) := by
   refine PresheafOfModules.sheafification_hom_ext ?_
   rw [Functor.map_comp, ← Category.assoc, unit_comp_sheafificationIso_hom_app,
@@ -309,7 +309,7 @@ instance isIso_sheafificationULiftHom (P : PresheafOfModules.{m} (ringSheaf R).o
       sheafificationULiftHom.{_, _, _, _, t} R P) := by
     rw [sheafificationIso_hom_app_comp_sheafificationULiftHom]
     exact IsIso.comp_isIso' (PresheafOfModules.isIso_sheafifyULiftHom.{_, _, _, _, t} _ P)
-      ((_root_.SheafOfModules.uliftFunctor.{_, _, _, _, t}).mapIso
+      ((uliftFunctor.{_, _, _, _, t}).mapIso
         ((sheafificationIso.{_, _, _, m} R).app P)).isIso_hom
   exact IsIso.of_isIso_comp_left ((sheafificationIso R).hom.app _) _
 
@@ -320,7 +320,7 @@ namespace AlgebraicGeometry.RingedSite
 open Stacks.SheafOfModules.UliftTensor
 
 
-variable (X : AlgebraicGeometry.RingedSite.{u + 1, u, u})
+variable (X : Stacks.AlgebraicGeometry.RingedSite.{u + 1, u, u})
   [X.J.HasSheafCompose (forget₂ CommRingCat.{u} RingCat.{u})]
   [HasWeakSheafify X.J AddCommGrpCat.{u}] [X.J.WEqualsLocallyBijective AddCommGrpCat.{u}]
   [HasWeakSheafify X.J AddCommGrpCat.{u + 1}]
@@ -329,171 +329,171 @@ variable (X : AlgebraicGeometry.RingedSite.{u + 1, u, u})
 /-- The sectionwise universe lift of the `𝒪`-modules of a ringed site whose objects lie one
 universe above its morphisms and its structure rings, into the universe in which the internal
 Hom of Stacks 03EM of two of them lives. -/
-abbrev moduleUliftSmallSite :
+abbrev _root_.Stacks.AlgebraicGeometry.RingedSite.moduleUliftSmallSite :
     SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf X.O) ⥤
       SheafOfModules.{u + 1} (Stacks.SheafOfModules.Tensor.ringSheaf X.O) :=
-  moduleUliftForInternalHom X
+  Stacks.AlgebraicGeometry.RingedSite.moduleUliftForInternalHom X
 
 variable (F : SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf X.O))
 
 /-- Tensoring on the right by `𝓕`, on the `𝒪`-modules of the site. -/
-abbrev tensorRightModules :
+abbrev _root_.Stacks.AlgebraicGeometry.RingedSite.tensorRightModules :
     SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf X.O) ⥤
       SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf X.O) :=
   (Stacks.SheafOfModules.Tensor.sheafTensor.{u + 1, u, u, u, u} X.O).flip.obj F
 
 /-- Tensoring on the right by the universe lift of `𝓕`, one universe up. -/
-abbrev tensorRightModulesLift :
+abbrev _root_.Stacks.AlgebraicGeometry.RingedSite.tensorRightModulesLift :
     SheafOfModules.{u + 1} (Stacks.SheafOfModules.Tensor.ringSheaf X.O) ⥤
       SheafOfModules.{u + 1} (Stacks.SheafOfModules.Tensor.ringSheaf X.O) :=
   (Stacks.SheafOfModules.Tensor.sheafTensor.{u + 1, u, u, u + 1, u + 1} X.O).flip.obj
-    ((moduleUliftSmallSite X).obj F)
+    ((Stacks.AlgebraicGeometry.RingedSite.moduleUliftSmallSite X).obj F)
 
 /-- The sealed sheafification adjunction `Stacks.SheafOfModules.Tensor.sheafificationAdjunction`
 for presheaves of modules on the site, at the raised module universe: the last factor of the
 tensor product of sheaves of modules. -/
-abbrev liftSheafifyAdjunction :=
+abbrev _root_.Stacks.AlgebraicGeometry.RingedSite.liftSheafifyAdjunction :=
   Stacks.SheafOfModules.Tensor.sheafificationAdjunction.{_, _, _, u + 1} X.O
 
 /-- The presheaf-level comparison from the objectwise tensor product of the lifts to the lift of
 the tensor product sheaf: the lift of the objectwise tensor product followed by the lift of the
 sealed sheafification unit. -/
-def tensorLiftPresheafHom (M : SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf X.O)) :
-    PresheafOfModules.tensorObj (PresheafOfModules.uliftObj.{_, _, _, _, u + 1} M.val)
-        (PresheafOfModules.uliftObj.{_, _, _, _, u + 1} F.val) ⟶
+def _root_.Stacks.AlgebraicGeometry.RingedSite.tensorLiftPresheafHom (M : SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf X.O)) :
+    Stacks.PresheafOfModules.tensorObj (Stacks.PresheafOfModules.uliftObj.{_, _, _, _, u + 1} M.val)
+        (Stacks.PresheafOfModules.uliftObj.{_, _, _, _, u + 1} F.val) ⟶
       (SheafOfModules.forget (Stacks.SheafOfModules.Tensor.ringSheaf X.O) ⋙
           PresheafOfModules.restrictScalars
             (𝟙 (Stacks.SheafOfModules.Tensor.ringSheaf X.O).obj)).obj
-        (SheafOfModules.uliftObj.{_, _, _, _, u + 1}
+        (Stacks.SheafOfModules.uliftObj.{_, _, _, _, u + 1}
           ((Stacks.SheafOfModules.Tensor.sheafification.{_, _, _, u} X.O).obj
-            (PresheafOfModules.tensorObj M.val F.val))) :=
+            (Stacks.PresheafOfModules.tensorObj M.val F.val))) :=
   (tensorUliftIso.{u + 1, u, u, u, u + 1} M.val F.val).hom ≫
     Stacks.SheafOfModules.Tensor.uliftSheafificationUnit.{_, _, _, _, u + 1} X.O
-      (PresheafOfModules.tensorObj M.val F.val)
+      (Stacks.PresheafOfModules.tensorObj M.val F.val)
 
 /-- The comparison `𝓜^lift ⊗ 𝓕^lift ⟶ (𝓜 ⊗ 𝓕)^lift`, the transpose of
 `AlgebraicGeometry.RingedSite.tensorLiftPresheafHom` across the sheafification adjunction. -/
-def tensorLiftModulesNatTrans :
-    moduleUliftSmallSite X ⋙ tensorRightModulesLift X F ⟶
-      tensorRightModules X F ⋙ moduleUliftSmallSite X where
-  app M := ((liftSheafifyAdjunction X).homEquiv _ _).symm (tensorLiftPresheafHom X F M)
+def _root_.Stacks.AlgebraicGeometry.RingedSite.tensorLiftModulesNatTrans :
+    Stacks.AlgebraicGeometry.RingedSite.moduleUliftSmallSite X ⋙ Stacks.AlgebraicGeometry.RingedSite.tensorRightModulesLift X F ⟶
+      Stacks.AlgebraicGeometry.RingedSite.tensorRightModules X F ⋙ Stacks.AlgebraicGeometry.RingedSite.moduleUliftSmallSite X where
+  app M := ((Stacks.AlgebraicGeometry.RingedSite.liftSheafifyAdjunction X).homEquiv _ _).symm (Stacks.AlgebraicGeometry.RingedSite.tensorLiftPresheafHom X F M)
   naturality {M N} g := by
-    have e₃ : ((PresheafOfModules.tensorBifunctor X.O.obj).flip.obj
-            (PresheafOfModules.uliftObj.{_, _, _, _, u + 1} F.val)).map
-            (PresheafOfModules.uliftMap.{_, _, _, _, u + 1} g.val) ≫
+    have e₃ : ((Stacks.PresheafOfModules.tensorBifunctor X.O.obj).flip.obj
+            (Stacks.PresheafOfModules.uliftObj.{_, _, _, _, u + 1} F.val)).map
+            (Stacks.PresheafOfModules.uliftMap.{_, _, _, _, u + 1} g.val) ≫
           ((tensorUliftIso.{u + 1, u, u, u, u + 1} N.val F.val).hom ≫
             Stacks.SheafOfModules.Tensor.uliftSheafificationUnit.{_, _, _, _, u + 1} X.O
-              (PresheafOfModules.tensorObj N.val F.val)) =
+              (Stacks.PresheafOfModules.tensorObj N.val F.val)) =
         ((tensorUliftIso.{u + 1, u, u, u, u + 1} M.val F.val).hom ≫
             Stacks.SheafOfModules.Tensor.uliftSheafificationUnit.{_, _, _, _, u + 1} X.O
-              (PresheafOfModules.tensorObj M.val F.val)) ≫
-          PresheafOfModules.uliftMap.{_, _, _, _, u + 1}
+              (Stacks.PresheafOfModules.tensorObj M.val F.val)) ≫
+          Stacks.PresheafOfModules.uliftMap.{_, _, _, _, u + 1}
             ((SheafOfModules.forget (Stacks.SheafOfModules.Tensor.ringSheaf X.O) ⋙
                 PresheafOfModules.restrictScalars
                   (𝟙 (Stacks.SheafOfModules.Tensor.ringSheaf X.O).obj)).map
               ((Stacks.SheafOfModules.Tensor.sheafification.{_, _, _, u} X.O).map
-                (((PresheafOfModules.tensorBifunctor X.O.obj).flip.obj F.val).map g.val))) := by
+                (((Stacks.PresheafOfModules.tensorBifunctor X.O.obj).flip.obj F.val).map g.val))) := by
       refine (Category.assoc _ _ _).symm.trans ?_
       refine (congrArg (fun z => z ≫
           Stacks.SheafOfModules.Tensor.uliftSheafificationUnit.{_, _, _, _, u + 1} X.O
-            (PresheafOfModules.tensorObj N.val F.val))
+            (Stacks.PresheafOfModules.tensorObj N.val F.val))
         (tensorUliftIso_naturality.{u + 1, u, u, u, u + 1} g.val F.val)).trans ?_
       refine (Category.assoc _ _ _).trans ?_
       exact (congrArg (fun z => (tensorUliftIso.{u + 1, u, u, u, u + 1} M.val F.val).hom ≫ z)
           (Stacks.SheafOfModules.Tensor.uliftSheafificationUnit_naturality X.O
-            (((PresheafOfModules.tensorBifunctor X.O.obj).flip.obj F.val).map g.val))).trans
+            (((Stacks.PresheafOfModules.tensorBifunctor X.O.obj).flip.obj F.val).map g.val))).trans
           (Category.assoc _ _ _).symm
-    have e₁ := Adjunction.homEquiv_naturality_left_symm (adj := liftSheafifyAdjunction X)
-      (((PresheafOfModules.tensorBifunctor X.O.obj).flip.obj
-          (PresheafOfModules.uliftObj.{_, _, _, _, u + 1} F.val)).map
-        (PresheafOfModules.uliftMap.{_, _, _, _, u + 1} g.val))
-      (tensorLiftPresheafHom X F N)
-    have e₂ := Adjunction.homEquiv_naturality_right_symm (adj := liftSheafifyAdjunction X)
-      (tensorLiftPresheafHom X F M) ((moduleUliftSmallSite X).map ((tensorRightModules X F).map g))
+    have e₁ := Adjunction.homEquiv_naturality_left_symm (adj := Stacks.AlgebraicGeometry.RingedSite.liftSheafifyAdjunction X)
+      (((Stacks.PresheafOfModules.tensorBifunctor X.O.obj).flip.obj
+          (Stacks.PresheafOfModules.uliftObj.{_, _, _, _, u + 1} F.val)).map
+        (Stacks.PresheafOfModules.uliftMap.{_, _, _, _, u + 1} g.val))
+      (Stacks.AlgebraicGeometry.RingedSite.tensorLiftPresheafHom X F N)
+    have e₂ := Adjunction.homEquiv_naturality_right_symm (adj := Stacks.AlgebraicGeometry.RingedSite.liftSheafifyAdjunction X)
+      (Stacks.AlgebraicGeometry.RingedSite.tensorLiftPresheafHom X F M) ((Stacks.AlgebraicGeometry.RingedSite.moduleUliftSmallSite X).map ((Stacks.AlgebraicGeometry.RingedSite.tensorRightModules X F).map g))
     exact e₁.symm.trans ((congrArg _ e₃).trans e₂)
 
 omit [X.J.HasSheafCompose (forget₂ CommRingCat RingCat)] in
 /-- Each component of `AlgebraicGeometry.RingedSite.tensorLiftModulesNatTrans` factors as the
 sealed sheafification of the presheaf-level comparison followed by
 `Stacks.SheafOfModules.Tensor.sheafificationULiftHom`. -/
-theorem tensorLiftModulesNatTrans_app
+theorem _root_.Stacks.AlgebraicGeometry.RingedSite.tensorLiftModulesNatTrans_app
     (M : SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf X.O)) :
-    (tensorLiftModulesNatTrans X F).app M =
+    (Stacks.AlgebraicGeometry.RingedSite.tensorLiftModulesNatTrans X F).app M =
       (Stacks.SheafOfModules.Tensor.sheafification X.O).map
           (tensorUliftIso.{u + 1, u, u, u, u + 1} M.val F.val).hom ≫
         Stacks.SheafOfModules.Tensor.sheafificationULiftHom.{_, _, _, _, u + 1} X.O
-          (PresheafOfModules.tensorObj M.val F.val) :=
-  (Adjunction.homEquiv_naturality_left_symm (adj := liftSheafifyAdjunction X)
+          (Stacks.PresheafOfModules.tensorObj M.val F.val) :=
+  (Adjunction.homEquiv_naturality_left_symm (adj := Stacks.AlgebraicGeometry.RingedSite.liftSheafifyAdjunction X)
     (tensorUliftIso.{u + 1, u, u, u, u + 1} M.val F.val).hom
     (Stacks.SheafOfModules.Tensor.uliftSheafificationUnit.{_, _, _, _, u + 1} X.O
-      (PresheafOfModules.tensorObj M.val F.val)))
+      (Stacks.PresheafOfModules.tensorObj M.val F.val)))
 
 /-- Each component of `AlgebraicGeometry.RingedSite.tensorLiftModulesNatTrans` is an
 isomorphism. -/
-instance isIso_tensorLiftModulesNatTrans_app
+instance _root_.Stacks.AlgebraicGeometry.RingedSite.isIso_tensorLiftModulesNatTrans_app
     (M : SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf X.O)) :
-    IsIso ((tensorLiftModulesNatTrans X F).app M) := by
-  rw [tensorLiftModulesNatTrans_app]
+    IsIso ((Stacks.AlgebraicGeometry.RingedSite.tensorLiftModulesNatTrans X F).app M) := by
+  rw [Stacks.AlgebraicGeometry.RingedSite.tensorLiftModulesNatTrans_app]
   exact IsIso.comp_isIso'
     (((Stacks.SheafOfModules.Tensor.sheafification X.O).mapIso
       (tensorUliftIso.{u + 1, u, u, u, u + 1} M.val F.val)).isIso_hom)
     (Stacks.SheafOfModules.Tensor.isIso_sheafificationULiftHom.{_, _, _, _, u + 1} X.O
-      (PresheafOfModules.tensorObj M.val F.val))
+      (Stacks.PresheafOfModules.tensorObj M.val F.val))
 
 /-- `AlgebraicGeometry.RingedSite.tensorLiftModulesNatTrans` is a natural isomorphism. -/
-instance isIso_tensorLiftModulesNatTrans : IsIso (tensorLiftModulesNatTrans X F) :=
+instance _root_.Stacks.AlgebraicGeometry.RingedSite.isIso_tensorLiftModulesNatTrans : IsIso (Stacks.AlgebraicGeometry.RingedSite.tensorLiftModulesNatTrans X F) :=
   NatIso.isIso_of_isIso_app _
 
 /-- The universe lift commutes with the tensor product, as an isomorphism of functors: the
 tensor product of the lifts is the lift of the tensor product. -/
-def tensorLiftModulesNatIso :
-    moduleUliftSmallSite X ⋙ tensorRightModulesLift X F ≅
-      tensorRightModules X F ⋙ moduleUliftSmallSite X :=
-  asIso (tensorLiftModulesNatTrans X F)
+def _root_.Stacks.AlgebraicGeometry.RingedSite.tensorLiftModulesNatIso :
+    Stacks.AlgebraicGeometry.RingedSite.moduleUliftSmallSite X ⋙ Stacks.AlgebraicGeometry.RingedSite.tensorRightModulesLift X F ≅
+      Stacks.AlgebraicGeometry.RingedSite.tensorRightModules X F ⋙ Stacks.AlgebraicGeometry.RingedSite.moduleUliftSmallSite X :=
+  asIso (Stacks.AlgebraicGeometry.RingedSite.tensorLiftModulesNatTrans X F)
 
 variable [EssentiallySmall.{u} X.C]
 
 /-- The universe lift carries the descended internal Hom to the internal Hom, as an isomorphism
 of functors of the second variable. -/
-def internalHomSheafSmallLiftNatIso :
-    moduleUliftSmallSite X ⋙
+def _root_.Stacks.AlgebraicGeometry.RingedSite.internalHomSheafSmallLiftNatIso :
+    Stacks.AlgebraicGeometry.RingedSite.moduleUliftSmallSite X ⋙
         Stacks.SheafOfModules.InternalHom.internalHomSecondFunctor.{u, u + 1, u, u}
-          X.J X.O ((moduleUliftSmallSite X).obj F) ≅
-      internalHomSheafSmallFunctor.{u} X F ⋙ moduleUliftSmallSite X :=
+          X.J X.O ((Stacks.AlgebraicGeometry.RingedSite.moduleUliftSmallSite X).obj F) ≅
+      Stacks.AlgebraicGeometry.RingedSite.internalHomSheafSmallFunctor.{u} X F ⋙ Stacks.AlgebraicGeometry.RingedSite.moduleUliftSmallSite X :=
   NatIso.ofComponents
-    (fun B => internalHomSheafUliftIso X F B ≪≫ (internalHomSheafSmallIso.{u} X F B).symm)
+    (fun B => Stacks.AlgebraicGeometry.RingedSite.internalHomSheafUliftIso X F B ≪≫ (Stacks.AlgebraicGeometry.RingedSite.internalHomSheafSmallIso.{u} X F B).symm)
     (fun {B B'} f => by
-      have h := moduleULift_map_internalHomSheafSmallFunctor_map.{u} X F f
-      have k := internalHomPost_internalHomSheafUliftIso X F f
-      have h' := congrArg (fun z => ((internalHomSheafUliftIso X F B).hom ≫
-        (internalHomSheafSmallIso.{u} X F B).inv) ≫ z) h
-      change internalHomPost X ((moduleUliftSmallSite X).map f) ≫
-            ((internalHomSheafUliftIso X F B').hom ≫
-              (internalHomSheafSmallIso.{u} X F B').inv) =
-          ((internalHomSheafUliftIso X F B).hom ≫
-              (internalHomSheafSmallIso.{u} X F B).inv) ≫
-            (moduleUliftSmallSite X).map ((internalHomSheafSmallFunctor.{u} X F).map f)
+      have h := Stacks.AlgebraicGeometry.RingedSite.moduleULift_map_internalHomSheafSmallFunctor_map.{u} X F f
+      have k := Stacks.AlgebraicGeometry.RingedSite.internalHomPost_internalHomSheafUliftIso X F f
+      have h' := congrArg (fun z => ((Stacks.AlgebraicGeometry.RingedSite.internalHomSheafUliftIso X F B).hom ≫
+        (Stacks.AlgebraicGeometry.RingedSite.internalHomSheafSmallIso.{u} X F B).inv) ≫ z) h
+      change Stacks.AlgebraicGeometry.RingedSite.internalHomPost X ((Stacks.AlgebraicGeometry.RingedSite.moduleUliftSmallSite X).map f) ≫
+            ((Stacks.AlgebraicGeometry.RingedSite.internalHomSheafUliftIso X F B').hom ≫
+              (Stacks.AlgebraicGeometry.RingedSite.internalHomSheafSmallIso.{u} X F B').inv) =
+          ((Stacks.AlgebraicGeometry.RingedSite.internalHomSheafUliftIso X F B).hom ≫
+              (Stacks.AlgebraicGeometry.RingedSite.internalHomSheafSmallIso.{u} X F B).inv) ≫
+            (Stacks.AlgebraicGeometry.RingedSite.moduleUliftSmallSite X).map ((Stacks.AlgebraicGeometry.RingedSite.internalHomSheafSmallFunctor.{u} X F).map f)
       rw [← Category.assoc, k]
       refine Eq.trans ?_ h'.symm
-      exact (congrArg (fun z => (internalHomSheafUliftIso X F B).hom ≫ z)
-          (Iso.inv_hom_id_assoc (internalHomSheafSmallIso.{u} X F B)
-            (internalHomPost X f ≫ (internalHomSheafSmallIso.{u} X F B').inv)).symm).trans
+      exact (congrArg (fun z => (Stacks.AlgebraicGeometry.RingedSite.internalHomSheafUliftIso X F B).hom ≫ z)
+          (Iso.inv_hom_id_assoc (Stacks.AlgebraicGeometry.RingedSite.internalHomSheafSmallIso.{u} X F B)
+            (Stacks.AlgebraicGeometry.RingedSite.internalHomPost X f ≫ (Stacks.AlgebraicGeometry.RingedSite.internalHomSheafSmallIso.{u} X F B').inv)).symm).trans
         (Category.assoc _ _ _).symm)
 
 /-- Stacks 03EO at the module universe of the schemes: on a ringed site which is essentially small
 at `u` and whose objects lie in `Type (u + 1)` while its morphisms and the sections of its
 structure sheaf lie in `Type u`, tensoring on the right by `𝓕` is left adjoint to the internal
 Hom with source `𝓕`, on the `𝒪`-modules with sections in `u`. -/
-def sheafTensorRightInternalHomSmallAdjunction :
-    tensorRightModules X F ⊣ internalHomSheafSmallFunctor.{u} X F :=
+def _root_.Stacks.AlgebraicGeometry.RingedSite.sheafTensorRightInternalHomSmallAdjunction :
+    Stacks.AlgebraicGeometry.RingedSite.tensorRightModules X F ⊣ Stacks.AlgebraicGeometry.RingedSite.internalHomSheafSmallFunctor.{u} X F :=
   Adjunction.restrictFullyFaithful
     (Stacks.SheafOfModules.InternalHom.FreeUniverse.sheafTensorRightHomAdjunction X.O
-      ((moduleUliftSmallSite X).obj F))
+      ((Stacks.AlgebraicGeometry.RingedSite.moduleUliftSmallSite X).obj F))
     (Stacks.SheafOfModules.moduleULiftFullyFaithful.{u + 1, u}
       (Stacks.SheafOfModules.Tensor.ringSheaf X.O))
     (Stacks.SheafOfModules.moduleULiftFullyFaithful.{u + 1, u}
       (Stacks.SheafOfModules.Tensor.ringSheaf X.O))
-    (tensorLiftModulesNatIso X F) (internalHomSheafSmallLiftNatIso X F)
+    (Stacks.AlgebraicGeometry.RingedSite.tensorLiftModulesNatIso X F) (Stacks.AlgebraicGeometry.RingedSite.internalHomSheafSmallLiftNatIso X F)
 
 end AlgebraicGeometry.RingedSite
 

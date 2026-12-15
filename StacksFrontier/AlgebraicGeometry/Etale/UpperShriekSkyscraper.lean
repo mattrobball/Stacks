@@ -37,16 +37,18 @@ right adjoint to the same functor.
 * [Stacks Project, Tag 04FM](https://stacks.math.columbia.edu/tag/04FM)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u v
 
 namespace AlgebraicGeometry.SmallEtale
+open scoped _root_.AlgebraicGeometry
 
 variable (B : BigEtaleSite.{u}) {X Y : B.Scheme} (f : X ⟶ Y)
-  [LocallyOfFiniteType (B.inclusion.map f)] [LocallyQuasiFinite (B.inclusion.map f)]
+  [AlgebraicGeometry.LocallyOfFiniteType (B.inclusion.map f)] [AlgebraicGeometry.LocallyQuasiFinite (B.inclusion.map f)]
   (s : GeometricPoint Y.obj)
 
 /-- **Stacks 0F59, part (2).** For a locally quasi-finite morphism `f : X ⟶ Y` and a geometric
@@ -57,10 +59,10 @@ in the abelian group `A`. -/
 public def fUpperShriekSkyscraperIso :
     etaleSkyscraperFunctor B Y.obj Y.property s AddCommGrpCat.{max (u + 1) v} ⋙
         fUpperShriekFunctor.{u, v} B f ≅
-      Adjunction.piFamily (fun x : GeometricFiberPoint B f s =>
+      CategoryTheory.Adjunction.piFamily (fun x : GeometricFiberPoint B f s =>
         etaleSkyscraperFunctor B X.obj X.property (x.toGeometricPoint B f s)
           AddCommGrpCat.{max (u + 1) v}) :=
-  Adjunction.rightAdjointIsoPiFamily _ _
+  CategoryTheory.Adjunction.rightAdjointIsoPiFamily _ _
     (fun x : GeometricFiberPoint B f s =>
       etaleStalkSkyscraperAdjunction B X.obj X.property (x.toGeometricPoint B f s)
         AddCommGrpCat.{max (u + 1) v})
@@ -82,3 +84,4 @@ public def fUpperShriekSkyscraperObjIso (M : AddCommGrpCat.{max (u + 1) v}) :
 end AlgebraicGeometry.SmallEtale
 
 end
+end Stacks

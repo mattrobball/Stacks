@@ -257,9 +257,9 @@ variable [CharZero F] [CharZero F']
   (hA1 : 𝔇.CoproductAxiom) (hA3 : 𝔇.ProjectiveBundleAxiom) (hA1' : 𝔇'.CoproductAxiom)
   (hA3' : 𝔇'.ProjectiveBundleAxiom)
   {ch : ∀ X : (SmoothProjectiveScheme k).FullSubcategory,
-    VectorBundleKZero ((toScheme k).obj X) → ∀ n : ℕ, tateTwist F 𝔇.tate (𝔇.H X) n}
+    AlgebraicGeometry.VectorBundleKZero ((toScheme k).obj X) → ∀ n : ℕ, tateTwist F 𝔇.tate (𝔇.H X) n}
   {ch' : ∀ X : (SmoothProjectiveScheme k').FullSubcategory,
-    VectorBundleKZero ((toScheme k').obj X) → ∀ n : ℕ, tateTwist F' 𝔇'.tate (𝔇'.H X) n}
+    AlgebraicGeometry.VectorBundleKZero ((toScheme k').obj X) → ∀ n : ℕ, tateTwist F' 𝔇'.tate (𝔇'.H X) n}
   (h : 𝔇.IsCohomologicalChernCharacter ch) (h' : 𝔇'.IsCohomologicalChernCharacter ch')
 
 omit [CharZero F'] in
@@ -274,7 +274,7 @@ omit [CharZero F'] in
 /-- The degree `n` part of `exp(c₁^H(ℒ))`, read in `H^*(X)`: `(1/n!) c₁^H(ℒ)ⁿ`. -/
 theorem coe_coeff_expFirstChernClass (𝔇 : FirstChernClassData k F) (hA1 : 𝔇.CoproductAxiom)
     (hA3 : 𝔇.ProjectiveBundleAxiom) (X : (SmoothProjectiveScheme k).FullSubcategory)
-    (L : ((toScheme k).obj X).picardGroup) (n : ℕ) :
+    (L : (AlgebraicGeometry.Scheme.picardGroup ((toScheme k).obj X))) (n : ℕ) :
     ((PowerSeries.coeff n (Weak.expFirstChernClass (𝔇.toChernSetup hA1 hA3) X L) : 𝔇.A X) :
       𝔇.H X) = algebraMap ℚ F ((n.factorial : ℚ)⁻¹) • ((𝔇.c₁A X L : 𝔇.A X) : 𝔇.H X) ^ n := by
   refine (congrArg (fun z : 𝔇.A X => (z : 𝔇.H X))
@@ -286,9 +286,9 @@ theorem coe_coeff_expFirstChernClass (𝔇 : FirstChernClassData k F) (hA1 : �
 `n` part of `ch^{H'}((X_{k'} → X)^*α)` is `μⁿ` times the image of the degree `n` part of
 `ch^H(α)`, for every `n`. -/
 def ChernCharacterCompat (X : (SmoothProjectiveScheme k).FullSubcategory)
-    (α : VectorBundleKZero ((toScheme k).obj X)) : Prop :=
+    (α : AlgebraicGeometry.VectorBundleKZero ((toScheme k).obj X)) : Prop :=
   ∀ n : ℕ, ((PowerSeries.coeff n (h'.lift ((fieldBaseChange k k').obj X)
-        (VectorBundleKZero.pullbackRingHom (fieldBaseChangeProj X) α)) :
+        (AlgebraicGeometry.VectorBundleKZero.pullbackRingHom (fieldBaseChangeProj X) α)) :
         𝔇'.A _) : 𝔇'.H _) =
     B.tateScale ^ n • B.cohHom X
       (PowerSeries.coeff n (h.lift X α) : 𝔇.A X)
@@ -301,7 +301,7 @@ theorem chernCharacterCompat_zero (X : (SmoothProjectiveScheme k).FullSubcategor
 omit [CharZero F] [CharZero F'] in
 /-- The compatibility is additive. -/
 theorem chernCharacterCompat_add {X : (SmoothProjectiveScheme k).FullSubcategory}
-    {α β : VectorBundleKZero ((toScheme k).obj X)}
+    {α β : AlgebraicGeometry.VectorBundleKZero ((toScheme k).obj X)}
     (hα : B.ChernCharacterCompat h h' X α)
     (hβ : B.ChernCharacterCompat h h' X β) :
     B.ChernCharacterCompat h h' X (α + β) := fun n => by
@@ -310,7 +310,7 @@ theorem chernCharacterCompat_add {X : (SmoothProjectiveScheme k).FullSubcategory
 omit [CharZero F] [CharZero F'] in
 /-- The compatibility holds for finite sums. -/
 theorem chernCharacterCompat_sum {X : (SmoothProjectiveScheme k).FullSubcategory} {ι : Type*}
-    (s : Finset ι) {α : ι → VectorBundleKZero ((toScheme k).obj X)}
+    (s : Finset ι) {α : ι → AlgebraicGeometry.VectorBundleKZero ((toScheme k).obj X)}
     (hα : ∀ i ∈ s, B.ChernCharacterCompat h h' X (α i)) :
     B.ChernCharacterCompat h h' X (∑ i ∈ s, α i) := by
   classical
@@ -337,9 +337,9 @@ theorem chernCharacterCompat_classOf_invertible (X : (SmoothProjectiveScheme k).
     (hL : AlgebraicGeometry.SheafOfModules.IsInvertible ((toScheme k).obj X).presheaf
       ((toScheme k).obj X).ringCatSheaf.property L) :
     B.ChernCharacterCompat h h' X
-      (VectorBundleKZero.classOf _ L) := fun n => by
+      (AlgebraicGeometry.VectorBundleKZero.classOf _ L) := fun n => by
   have := hL
-  rw [VectorBundleKZero.pullbackRingHom_classOf _ L
+  rw [AlgebraicGeometry.VectorBundleKZero.pullbackRingHom_classOf _ L
       (isFiniteLocallyFree_of_rank (r := 1) inferInstance),
     h'.lift_classOf hA1' hA3' _ _ (isInvertible_pullback_obj _ L hL),
     h.lift_classOf hA1 hA3 X L hL,
@@ -349,24 +349,24 @@ theorem chernCharacterCompat_classOf_invertible (X : (SmoothProjectiveScheme k).
 
 /-- `K₀` pullbacks along `X_{k'} → X` are natural. -/
 theorem pullbackRingHom_fieldBaseChangeProj_comm {X Y : (SmoothProjectiveScheme k).FullSubcategory}
-    (f : X ⟶ Y) (α : VectorBundleKZero ((toScheme k).obj Y)) :
-    VectorBundleKZero.pullbackRingHom ((toScheme k').map ((fieldBaseChange k k').map f))
-        (VectorBundleKZero.pullbackRingHom (fieldBaseChangeProj Y) α) =
-      VectorBundleKZero.pullbackRingHom (fieldBaseChangeProj X)
-        (VectorBundleKZero.pullbackRingHom ((toScheme k).map f) α) := by
-  rw [← VectorBundleKZero.pullbackRingHom_comp_apply,
-    ← VectorBundleKZero.pullbackRingHom_comp_apply, fieldBaseChange_map_comp_proj]
+    (f : X ⟶ Y) (α : AlgebraicGeometry.VectorBundleKZero ((toScheme k).obj Y)) :
+    AlgebraicGeometry.VectorBundleKZero.pullbackRingHom ((toScheme k').map ((fieldBaseChange k k').map f))
+        (AlgebraicGeometry.VectorBundleKZero.pullbackRingHom (fieldBaseChangeProj Y) α) =
+      AlgebraicGeometry.VectorBundleKZero.pullbackRingHom (fieldBaseChangeProj X)
+        (AlgebraicGeometry.VectorBundleKZero.pullbackRingHom ((toScheme k).map f) α) := by
+  rw [← AlgebraicGeometry.VectorBundleKZero.pullbackRingHom_comp_apply,
+    ← AlgebraicGeometry.VectorBundleKZero.pullbackRingHom_comp_apply, fieldBaseChange_map_comp_proj]
 
 omit [CharZero F] [CharZero F'] in
 /-- The degree `n` part of `ch^H`, pulled back. -/
 theorem pull_coe_coeff_cohomologicalChernCharacter {𝔈 : FirstChernClassData k F}
     {χ : ∀ X : (SmoothProjectiveScheme k).FullSubcategory,
-      VectorBundleKZero ((toScheme k).obj X) → ∀ n : ℕ, tateTwist F 𝔈.tate (𝔈.H X) n}
+      AlgebraicGeometry.VectorBundleKZero ((toScheme k).obj X) → ∀ n : ℕ, tateTwist F 𝔈.tate (𝔈.H X) n}
     (hχ : 𝔈.IsCohomologicalChernCharacter χ) {X Y : (SmoothProjectiveScheme k).FullSubcategory}
-    (f : X ⟶ Y) (α : VectorBundleKZero ((toScheme k).obj Y)) (n : ℕ) :
+    (f : X ⟶ Y) (α : AlgebraicGeometry.VectorBundleKZero ((toScheme k).obj Y)) (n : ℕ) :
     𝔈.pull f ((PowerSeries.coeff n (hχ.lift Y α) : 𝔈.A Y) : 𝔈.H Y) =
       ((PowerSeries.coeff n (hχ.lift X
-        (VectorBundleKZero.pullbackRingHom ((toScheme k).map f) α)) : 𝔈.A X) : 𝔈.H X) := by
+        (AlgebraicGeometry.VectorBundleKZero.pullbackRingHom ((toScheme k).map f) α)) : 𝔈.A X) : 𝔈.H X) := by
   rw [← hχ.map_lift, PowerSeries.coeff_map]
   rfl
 
@@ -378,9 +378,9 @@ theorem chernCharacterCompat_of_pull {ι : Type*} [Finite ι]
     {X : (SmoothProjectiveScheme k).FullSubcategory}
     {P : ι → (SmoothProjectiveScheme k).FullSubcategory} (p : ∀ i, P i ⟶ X)
     (hinj : Function.Injective fun a : 𝔇.A X => fun i => 𝔇.pullA (p i) a)
-    {α : VectorBundleKZero ((toScheme k).obj X)}
+    {α : AlgebraicGeometry.VectorBundleKZero ((toScheme k).obj X)}
     (hc : ∀ i, B.ChernCharacterCompat h h' (P i)
-      (VectorBundleKZero.pullbackRingHom ((toScheme k).map (p i)) α)) :
+      (AlgebraicGeometry.VectorBundleKZero.pullbackRingHom ((toScheme k).map (p i)) α)) :
     B.ChernCharacterCompat h h' X α := fun n => by
   rw [← sub_eq_zero]
   refine eq_zero_of_forall_pull_fieldBaseChange B p hinj
@@ -400,13 +400,13 @@ theorem chernCharacterCompat_classOf_of_rank (X : (SmoothProjectiveScheme k).Ful
     (E : ((toScheme k).obj X).Modules) (r : ℕ)
     (hE : AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} E r) :
     B.ChernCharacterCompat h h' X
-      (VectorBundleKZero.classOf _ E) := by
+      (AlgebraicGeometry.VectorBundleKZero.classOf _ E) := by
   obtain ⟨P, p, -, hinj, hfil⟩ := (𝔇.toChernSetup hA1 hA3).exists_injective_hasInvertibleFiltration
     X Unit (fun _ => E) (fun _ => r) fun _ => hE
   obtain ⟨-, L, hL, hsum⟩ := (hfil ()).exists_classOf_eq_sum
   refine B.chernCharacterCompat_of_pull h h' (fun _ : Unit => p)
     (fun a b hab => hinj (congrFun hab ())) fun _ => ?_
-  rw [VectorBundleKZero.pullbackRingHom_classOf _ E (isFiniteLocallyFree_of_rank hE), hsum]
+  rw [AlgebraicGeometry.VectorBundleKZero.pullbackRingHom_classOf _ E (isFiniteLocallyFree_of_rank hE), hsum]
   exact B.chernCharacterCompat_sum h h' _ fun j _ =>
     B.chernCharacterCompat_classOf_invertible hA1 hA3 hA1' hA3' h h' P (L j) (hL j)
 
@@ -418,11 +418,11 @@ theorem chernCharacterCompat_classOf (X : (SmoothProjectiveScheme k).FullSubcate
     (E : ((toScheme k).obj X).Modules)
     (hE : Stacks.FiniteLocallyFree.IsFiniteLocallyFree.{u, u, u} E) :
     B.ChernCharacterCompat h h' X
-      (VectorBundleKZero.classOf _ E) := by
+      (AlgebraicGeometry.VectorBundleKZero.classOf _ E) := by
   obtain ⟨ι, _, P, p, r, -, hrank, hinj⟩ := (𝔇.toChernSetup hA1 hA3).exists_clopenRankPieces X E
     ((Stacks.FiniteLocallyFree.isFiniteLocallyFree_iff_algebraicGeometry E).mp hE)
   refine B.chernCharacterCompat_of_pull h h' p hinj fun i => ?_
-  rw [VectorBundleKZero.pullbackRingHom_classOf _ E hE]
+  rw [AlgebraicGeometry.VectorBundleKZero.pullbackRingHom_classOf _ E hE]
   exact B.chernCharacterCompat_classOf_of_rank hA1 hA3 hA1' hA3' h h' (P i) _ (r i)
     (hrank i)
 
@@ -433,21 +433,21 @@ the proof of Tag 0FVT reducing the comparison of `γ` and `γ'` to Chern classes
 degree `n` part of `ch^H(α)`, `μ` relating the coordinates of `F'(1)` (`tateScale`). -/
 theorem coe_coeff_cohomologicalChernCharacter_pullback
     (X : (SmoothProjectiveScheme k).FullSubcategory)
-    (α : VectorBundleKZero ((toScheme k).obj X)) (n : ℕ) :
+    (α : AlgebraicGeometry.VectorBundleKZero ((toScheme k).obj X)) (n : ℕ) :
     ((PowerSeries.coeff n (h'.lift ((fieldBaseChange k k').obj X)
-        (VectorBundleKZero.pullbackRingHom (fieldBaseChangeProj X) α)) :
+        (AlgebraicGeometry.VectorBundleKZero.pullbackRingHom (fieldBaseChangeProj X) α)) :
         𝔇'.A _) : 𝔇'.H _) =
     B.tateScale ^ n • B.cohHom X
       (PowerSeries.coeff n (h.lift X α) : 𝔇.A X) := by
-  let φ : VectorBundleKZero ((toScheme k).obj X) →+ 𝔇'.H ((fieldBaseChange k k').obj X) :=
+  let φ : AlgebraicGeometry.VectorBundleKZero ((toScheme k).obj X) →+ 𝔇'.H ((fieldBaseChange k k').obj X) :=
     AddMonoidHom.mk' (fun α => ((PowerSeries.coeff n (h'.lift ((fieldBaseChange k k').obj X)
-        (VectorBundleKZero.pullbackRingHom (fieldBaseChangeProj X) α)) : 𝔇'.A _) : 𝔇'.H _))
+        (AlgebraicGeometry.VectorBundleKZero.pullbackRingHom (fieldBaseChangeProj X) α)) : 𝔇'.A _) : 𝔇'.H _))
       fun a b => by simp only [map_add, Subalgebra.coe_add]
-  let ψ : VectorBundleKZero ((toScheme k).obj X) →+ 𝔇'.H ((fieldBaseChange k k').obj X) :=
+  let ψ : AlgebraicGeometry.VectorBundleKZero ((toScheme k).obj X) →+ 𝔇'.H ((fieldBaseChange k k').obj X) :=
     AddMonoidHom.mk' (fun α => B.tateScale ^ n • B.cohHom X
       (PowerSeries.coeff n (h.lift X α) : 𝔇.A X))
       fun a b => by simp only [map_add, Subalgebra.coe_add, smul_add]
-  have hφψ : φ = ψ := VectorBundleKZero.addHom_ext fun M hM =>
+  have hφψ : φ = ψ := AlgebraicGeometry.VectorBundleKZero.addHom_ext fun M hM =>
     B.chernCharacterCompat_classOf hA1 hA3 hA1' hA3' h h' X M hM n
   exact DFunLike.congr_fun hφψ α
 
@@ -456,9 +456,9 @@ include hA1 hA3 hA1' hA3' in
 `ch^{H'}((X_{k'} → X)^*a)` is `μⁿ` times the image of the degree `n` part of `ch^H(a)`. -/
 theorem coe_coeff_rationalCohomologicalChernCharacter_pullback
     (X : (SmoothProjectiveScheme k).FullSubcategory)
-    (a : ℚ ⊗[ℤ] VectorBundleKZero ((toScheme k).obj X)) (n : ℕ) :
+    (a : ℚ ⊗[ℤ] AlgebraicGeometry.VectorBundleKZero ((toScheme k).obj X)) (n : ℕ) :
     ((PowerSeries.coeff n (h'.rationalLift ((fieldBaseChange k k').obj X)
-        ((VectorBundleKZero.pullback (fieldBaseChangeProj X)).toIntLinearMap.baseChange ℚ a)) :
+        ((AlgebraicGeometry.VectorBundleKZero.pullback (fieldBaseChangeProj X)).toIntLinearMap.baseChange ℚ a)) :
         𝔇'.A _) : 𝔇'.H _) =
     B.tateScale ^ n • B.cohHom X (PowerSeries.coeff n (h.rationalLift X a) : 𝔇.A X) := by
   induction a using TensorProduct.inductionOn with
@@ -468,9 +468,9 @@ theorem coe_coeff_rationalCohomologicalChernCharacter_pullback
       PowerSeries.coeff_smul, PowerSeries.coeff_smul,
       FirstChernClassData.rat_smul_A, FirstChernClassData.rat_smul_A, Subalgebra.coe_smul,
       Subalgebra.coe_smul, B.cohHom_smul, AddMonoidHom.coe_toIntLinearMap,
-      VectorBundleKZero.pullback_eq_pullbackRingHom _ α]
+      AlgebraicGeometry.VectorBundleKZero.pullback_eq_pullbackRingHom _ α]
     change algebraMap ℚ F' q • ((PowerSeries.coeff n (h'.lift ((fieldBaseChange k k').obj X)
-        (VectorBundleKZero.pullbackRingHom (fieldBaseChangeProj X) α)) :
+        (AlgebraicGeometry.VectorBundleKZero.pullbackRingHom (fieldBaseChangeProj X) α)) :
           𝔇'.A ((fieldBaseChange k k').obj X)) : 𝔇'.H ((fieldBaseChange k k').obj X)) = _
     rw [B.coe_coeff_cohomologicalChernCharacter_pullback hA1 hA3 hA1' hA3' h h' X α n,
       eq_ratCast (algebraMap ℚ F), map_ratCast,
@@ -502,7 +502,7 @@ theorem twistHom_cycleClass (X : (SmoothProjectiveScheme k).FullSubcategory) (i 
   apply (𝔇'.κ ((fieldBaseChange k k').obj X) (i : ℤ)).injective
   rw [B.κ_twistHom_natCast X i, h.codimensionCycleClass_apply, h'.codimensionCycleClass_apply,
     codimensionClass_chowCodimBaseChange]
-  obtain ⟨a, ha⟩ := (rationalChernCharacterAlgEquiv (isRegular_of_smooth_over_field X.obj.hom)
+  obtain ⟨a, ha⟩ := (rationalChernCharacterAlgEquiv (AlgebraicGeometry.isRegular_of_smooth_over_field X.obj.hom)
     (exists_bounds_relativeDimension_fieldChowSituation k X.obj.hom)).surjective
       (smoothChowEquiv X.obj.hom (codimensionToRationalChow k X.obj.hom i α))
   rw [← ha, rationalChowRingBaseChange_rationalChernCharacterEquiv,

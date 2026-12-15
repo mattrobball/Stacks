@@ -48,7 +48,8 @@ essentially surjective, which is what transports a pullback square back.
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 namespace Deformation.Examples.FiniteProjectiveRepresentation
 
@@ -593,3 +594,4 @@ public theorem isDeformationCategory_deformationCategory
     (FiniteProjectiveRepresentation.specialFiber (Λ := Λ) V ρ₀) residueFieldBaseIso
 
 end Deformation.Examples.FiniteProjectiveRepresentation
+end Stacks

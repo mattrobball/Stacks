@@ -72,6 +72,7 @@ collapse proved here they give `Crystalline.rightDerivedPushforwardSectionsIsoRi
 * [Stacks Project, Tag 079B](https://stacks.math.columbia.edu/tag/079B)
 -/
 
+namespace Stacks
 attribute [local instance high]
   CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
   CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
@@ -81,7 +82,7 @@ attribute [local instance high]
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 namespace Crystalline
 
@@ -207,7 +208,7 @@ def rightDerivedLevelLimitIso (T : FiniteLevelSystem X)
       ((lim : Rlim.InvSystemAb.{max u v (w + 1)} ⥤ Ab.{max u v (w + 1)}).rightDerived n).obj
         ((sheafFiniteLevelSectionsFunctor T).obj 𝓖) :=
   Stacks.RightDerivedComp.objIsoOfAcyclicImage (sheafFiniteLevelSectionsFunctor T) lim
-    (fun m hm => Functor.isZero_rightDerived_of_exact _ _ m hm)
+    (fun m hm => CategoryTheory.Functor.isZero_rightDerived_of_exact _ _ m hm)
     (fun Z hZ => haveI := hZ; acyclic_lim_sheafFiniteLevelSections_of_injective T Z) n
 
 /-- **The higher derived level limits of a sheaf with surjective level restrictions vanish**:
@@ -232,3 +233,4 @@ theorem isZero_rightDerivedLevelLimit_of_surjective (T : FiniteLevelSystem X)
 end Crystalline
 
 end
+end Stacks

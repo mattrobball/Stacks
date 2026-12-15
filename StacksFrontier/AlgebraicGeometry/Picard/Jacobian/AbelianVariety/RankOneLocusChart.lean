@@ -28,8 +28,8 @@ of `Stacks.PicardFunctor.smoothOfRelativeDimension_of_representsOpen`.
 -/
 
 attribute [local instance high]
-  CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
-  CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
+  Stacks.CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
+  Stacks.CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
 
 @[expose] public noncomputable section
 
@@ -54,7 +54,7 @@ theorem exists_comp_ι_eq_iff_range_subset {Y Z : Scheme.{u}} (U : Z.Opens) (φ 
     exact ⟨IsOpenImmersion.lift U.ι φ (by rwa [U.range_ι]),
       IsOpenImmersion.lift_fac _ _ _⟩
 
-variable (B : BigFppfSite.{u}) {k : Type u} [Field k] {X : Scheme.{u}} (hX : B.Contains X)
+variable (B : AlgebraicGeometry.BigFppfSite.{u}) {k : Type u} [Field k] {X : Scheme.{u}} (hX : B.Contains X)
   (hk : B.Contains (Spec (.of k))) (f : X ⟶ Spec (.of k))
 
 /-- **The rank-one locus of [Stacks, Tag 0B9V] is a represented open chart of the Picard scheme,
@@ -64,61 +64,61 @@ represent `Pic_{X/k}` on the big fppf site and `H` represent `Hilb^g_{X/k}`. The
 `j : W ⟶ P` such that `j` represents `F`, and such that every point of `P` lies on a field-valued
 point whose class is carried into `F` by adding a `k`-point. -/
 theorem exists_rankOneChart
-    [IsSepClosed k] [IsCurve k f] [IsProjectiveVariety k f] [Smooth f]
-    {P H : BigFppfOver B (Spec (.of k)) hk}
+    [IsSepClosed k] [AlgebraicGeometry.IsCurve k f] [AlgebraicGeometry.IsProjectiveVariety k f] [Smooth f]
+    {P H : AlgebraicGeometry.BigFppfOver B (Spec (.of k)) hk}
     (R : (picardFunctor B hX hk (ObjectProperty.homMk f)).RepresentableBy P)
     (hH : Stacks.Hilbert.RepresentsHilbertFunctorOfRank (Over.mk f)
-      ((BigFppfOver.toOver B (Spec (.of k)) hk).obj H) (genus f)) :
-    ∃ (F : ∀ T : BigFppfOver B (Spec (.of k)) hk,
+      ((AlgebraicGeometry.BigFppfOver.toOver B (Spec (.of k)) hk).obj H) (AlgebraicGeometry.genus f)) :
+    ∃ (F : ∀ T : AlgebraicGeometry.BigFppfOver B (Spec (.of k)) hk,
         Set ((picardFunctor B hX hk (ObjectProperty.homMk f)).obj (op T)))
-      (W : BigFppfOver B (Spec (.of k)) hk) (i : W ⟶ H) (j : W ⟶ P),
-      IsOpenImmersion ((BigFppfOver.toScheme B (Spec (.of k)) hk).map i) ∧
-      (∀ (T : BigFppfOver B (Spec (.of k)) hk)
+      (W : AlgebraicGeometry.BigFppfOver B (Spec (.of k)) hk) (i : W ⟶ H) (j : W ⟶ P),
+      IsOpenImmersion ((AlgebraicGeometry.BigFppfOver.toScheme B (Spec (.of k)) hk).map i) ∧
+      (∀ (T : AlgebraicGeometry.BigFppfOver B (Spec (.of k)) hk)
           (c : (picardFunctor B hX hk (ObjectProperty.homMk f)).obj (op T)),
-        ∃ U : ((BigFppfOver.toScheme B (Spec (.of k)) hk).obj T).Opens,
-          ∀ {T' : BigFppfOver B (Spec (.of k)) hk} (h : T' ⟶ T),
+        ∃ U : ((AlgebraicGeometry.BigFppfOver.toScheme B (Spec (.of k)) hk).obj T).Opens,
+          ∀ {T' : AlgebraicGeometry.BigFppfOver B (Spec (.of k)) hk} (h : T' ⟶ T),
             (picardFunctor B hX hk (ObjectProperty.homMk f)).map h.op c ∈ F T' ↔
-              Set.range ((BigFppfOver.toScheme B (Spec (.of k)) hk).map h) ⊆ (U : Set _)) ∧
+              Set.range ((AlgebraicGeometry.BigFppfOver.toScheme B (Spec (.of k)) hk).map h) ⊆ (U : Set _)) ∧
       R.homEquiv j ∈ F W ∧
-      (∀ {T : BigFppfOver B (Spec (.of k)) hk}
+      (∀ {T : AlgebraicGeometry.BigFppfOver B (Spec (.of k)) hk}
           (c : (picardFunctor B hX hk (ObjectProperty.homMk f)).obj (op T)), c ∈ F T →
         ∃ t : T ⟶ W, R.homEquiv (t ≫ j) = c) ∧
-      (∀ {T : BigFppfOver B (Spec (.of k)) hk} (t t' : T ⟶ W), t ≫ j = t' ≫ j → t = t') ∧
-      (∀ p : (BigFppfOver.toScheme B (Spec (.of k)) hk).obj P,
-        ∃ (T : BigFppfOver B (Spec (.of k)) hk) (x : T ⟶ P)
-          (t : ((BigFppfOver.toOver B (Spec (.of k)) hk).obj T).left)
+      (∀ {T : AlgebraicGeometry.BigFppfOver B (Spec (.of k)) hk} (t t' : T ⟶ W), t ≫ j = t' ≫ j → t = t') ∧
+      (∀ p : (AlgebraicGeometry.BigFppfOver.toScheme B (Spec (.of k)) hk).obj P,
+        ∃ (T : AlgebraicGeometry.BigFppfOver B (Spec (.of k)) hk) (x : T ⟶ P)
+          (t : ((AlgebraicGeometry.BigFppfOver.toOver B (Spec (.of k)) hk).obj T).left)
           (r : Over.mk (𝟙 (B.obj hk)) ⟶ P),
-          ((BigFppfOver.toOver B (Spec (.of k)) hk).map x).left t = p ∧
+          ((AlgebraicGeometry.BigFppfOver.toOver B (Spec (.of k)) hk).map x).left t = p ∧
             ∀ v : T ⟶ Over.mk (𝟙 (B.obj hk)),
               R.homEquiv x + (picardFunctor B hX hk (ObjectProperty.homMk f)).map v.op
                 (R.homEquiv r) ∈ F T) := by
   classical
   have hPerfBC := fun {X S : Scheme.{u}} (f : X ⟶ S) hf E hE G hG =>
-    isPerfect_derivedPushforward_tensor_and_isIso_tensorFlatBaseChangeMap f hf E hE G hG
+    AlgebraicGeometry.isPerfect_derivedPushforward_tensor_and_isIso_tensorFlatBaseChangeMap f hf E hE G hG
   have hRankOpen := fun {Z : Scheme.{u}} (E : DerivedCategory Z.Modules) hE i r {Y : Scheme.{u}}
       (h : Y ⟶ Z) =>
-    Scheme.Modules.factorsThrough_singleDegreeRankOpen_iff_derivedPullback E i r hE h
+    AlgebraicGeometry.Scheme.Modules.factorsThrough_singleDegreeRankOpen_iff_derivedPullback E i r hE h
   have : IsProper f := inferInstance
-  have : Nonempty X := (inferInstance : IsIntegral X).nonempty
-  obtain ⟨σ, hσ, -⟩ := exists_section_of_isSepClosed f
-  let Φ := BigFppfOver.toOver B (Spec (.of k)) hk
+  have : Nonempty X := (inferInstance : AlgebraicGeometry.IsIntegral X).nonempty
+  obtain ⟨σ, hσ, -⟩ := AlgebraicGeometry.exists_section_of_isSepClosed f
+  let Φ := AlgebraicGeometry.BigFppfOver.toOver B (Spec (.of k)) hk
   let κ := fun T => kernelToPicardFunctor B hX hk f σ hσ T
   have hκ : ∀ T, Function.Bijective (κ T) := bijective_kernelToPicardFunctor B hX hk f σ hσ
-  have hnat : ∀ {T U : BigFppfOver B (Spec (.of k)) hk} (g : T ⟶ U) (c : kernelAt f σ hσ (Φ.obj U)),
+  have hnat : ∀ {T U : AlgebraicGeometry.BigFppfOver B (Spec (.of k)) hk} (g : T ⟶ U) (c : kernelAt f σ hσ (Φ.obj U)),
       (picardFunctor B hX hk (ObjectProperty.homMk f)).map g.op (κ U c) =
         κ T (kernelMap f σ hσ (Φ.map g) c) := fun g c =>
     (kernelToPicardFunctor_naturality B hX hk f σ hσ g c).symm
-  let F : ∀ T : BigFppfOver B (Spec (.of k)) hk,
+  let F : ∀ T : AlgebraicGeometry.BigFppfOver B (Spec (.of k)) hk,
       Set ((picardFunctor B hX hk (ObjectProperty.homMk f)).obj (op T)) :=
     fun T => κ T '' rankOneLocus f σ hσ (Φ.obj T)
-  have hmemF : ∀ {T : BigFppfOver B (Spec (.of k)) hk} (c : kernelAt f σ hσ (Φ.obj T)),
+  have hmemF : ∀ {T : AlgebraicGeometry.BigFppfOver B (Spec (.of k)) hk} (c : kernelAt f σ hσ (Φ.obj T)),
       κ T c ∈ F T ↔ c ∈ rankOneLocus f σ hσ (Φ.obj T) := fun _ =>
     (hκ _).1.mem_set_image
   obtain ⟨-, hopenr⟩ := rankOneLocus_isSubfunctor_and_representable f σ hσ hPerfBC hRankOpen
   obtain ⟨Wo, hW⟩ := rankOneLocus_representable_by_open_of_hilbert f σ hσ hPerfBC hRankOpen hH
-  obtain ⟨Wb, i, hio, hir, hilift⟩ := exists_restrict_bigFppfOver H Wo
+  obtain ⟨Wb, i, hio, hir, hilift⟩ := AlgebraicGeometry.exists_restrict_bigFppfOver H Wo
   have := hio
-  have : Mono i := (BigFppfOver.toScheme B (Spec (.of k)) hk).mono_of_mono_map inferInstance
+  have : Mono i := (AlgebraicGeometry.BigFppfOver.toScheme B (Spec (.of k)) hk).mono_of_mono_map inferInstance
   let u₀ := universalClass f σ hσ hH
   -- classes of morphisms into `H` factoring through `W` lie in the rank-one locus
   have hfac : ∀ {T : Over (Spec (.of k))} (m : T ⟶ Φ.obj H),
@@ -129,7 +129,7 @@ theorem exists_rankOneChart
     have h := (e ⟨m, hm⟩).property
     rwa [he] at h
   obtain ⟨j, hjdef⟩ := R.homEquiv.surjective (κ Wb (kernelMap f σ hσ (Φ.map i) u₀))
-  have hj : ∀ {T : BigFppfOver B (Spec (.of k)) hk} (t : T ⟶ Wb),
+  have hj : ∀ {T : AlgebraicGeometry.BigFppfOver B (Spec (.of k)) hk} (t : T ⟶ Wb),
       R.homEquiv (t ≫ j) = κ T (kernelMap f σ hσ (Φ.map (t ≫ i)) u₀) := by
     intro T t
     have e2 : kernelMap f σ hσ (Φ.map (t ≫ i)) u₀ =
@@ -139,7 +139,7 @@ theorem exists_rankOneChart
     exact (R.homEquiv_comp t j).trans
       ((congrArg _ hjdef).trans ((hnat t _).trans (congrArg (κ T) e2.symm)))
   obtain ⟨l, hl⟩ := (exists_comp_ι_eq_iff_range_subset Wo (Φ.map i).left).2 hir.le
-  have hiW : ∀ {T : BigFppfOver B (Spec (.of k)) hk} (t : T ⟶ Wb),
+  have hiW : ∀ {T : AlgebraicGeometry.BigFppfOver B (Spec (.of k)) hk} (t : T ⟶ Wb),
       ∃ h : (Φ.obj T).left ⟶ Wo.toScheme, h ≫ Wo.ι = (Φ.map (t ≫ i)).left := by
     intro T t
     refine ⟨(Φ.map t).left ≫ l, ?_⟩
@@ -160,10 +160,10 @@ theorem exists_rankOneChart
     obtain ⟨e, he⟩ := hW (Φ.obj T)
     obtain ⟨⟨m, hm⟩, hme⟩ := e.surjective ⟨c', hc'⟩
     obtain ⟨m', hm'⟩ : ∃ m' : T ⟶ H, Φ.map m' = m :=
-      ⟨_, (BigFppfOver.fullyFaithfulToOver B (Spec (.of k)) hk).map_preimage m⟩
-    have hrm : Set.range ((BigFppfOver.toScheme B (Spec (.of k)) hk).map m') ⊆
+      ⟨_, (AlgebraicGeometry.BigFppfOver.fullyFaithfulToOver B (Spec (.of k)) hk).map_preimage m⟩
+    have hrm : Set.range ((AlgebraicGeometry.BigFppfOver.toScheme B (Spec (.of k)) hk).map m') ⊆
         (Wo : Set (Φ.obj H).left) := by
-      have h2 : (BigFppfOver.toScheme B (Spec (.of k)) hk).map m' = m.left :=
+      have h2 : (AlgebraicGeometry.BigFppfOver.toScheme B (Spec (.of k)) hk).map m' = m.left :=
         congrArg Over.Hom.left hm'
       rw [h2]
       exact (exists_comp_ι_eq_iff_range_subset Wo m.left).1 hm
@@ -177,15 +177,15 @@ theorem exists_rankOneChart
     obtain ⟨e, he⟩ := hW (Φ.obj T)
     have h2 : e ⟨Φ.map (t ≫ i), hiW t⟩ = e ⟨Φ.map (t' ≫ i), hiW t'⟩ :=
       Subtype.ext (by rwa [he ⟨Φ.map (t ≫ i), hiW t⟩, he ⟨Φ.map (t' ≫ i), hiW t'⟩])
-    exact (cancel_mono i).1 ((BigFppfOver.fullyFaithfulToOver B (Spec (.of k)) hk).map_injective
+    exact (cancel_mono i).1 ((AlgebraicGeometry.BigFppfOver.fullyFaithfulToOver B (Spec (.of k)) hk).map_injective
       (congrArg Subtype.val (e.injective h2)))
   · -- the translates cover
     intro p
-    let Y := (BigFppfOver.toScheme B (Spec (.of k)) hk).obj P
-    have hK := BigFppfSite.residueField_spec_contains B P.left.property p
+    let Y := (AlgebraicGeometry.BigFppfOver.toScheme B (Spec (.of k)) hk).obj P
+    have hK := AlgebraicGeometry.BigFppfSite.residueField_spec_contains B P.left.property p
     let α : Spec (.of (Y.residueField p)) ⟶ Spec (.of k) :=
       Y.fromSpecResidueField p ≫ B.inclusion.map P.hom
-    let T : BigFppfOver B (Spec (.of k)) hk :=
+    let T : AlgebraicGeometry.BigFppfOver B (Spec (.of k)) hk :=
       Over.mk (ObjectProperty.homMk α : B.obj hK ⟶ B.obj hk)
     let x : T ⟶ P := Over.homMk (ObjectProperty.homMk (Y.fromSpecResidueField p)) rfl
     obtain ⟨c', hc'⟩ := (hκ T).2 (R.homEquiv x)
@@ -205,7 +205,7 @@ theorem exists_rankOneChart
         (e3.trans (congrArg₂ (· + ·) ((hnat v r₀).symm.trans e1.symm) hc')).symm
     refine key ▸ (hmemF _).2 ?_
     have e4 : kernelMap f σ hσ (Φ.map v) r₀ =
-        (RigidifiedPicard.picardFunctor f σ hσ).map
+        (AlgebraicGeometry.RigidifiedPicard.picardFunctor f σ hσ).map
           (Over.homMk α (Category.comp_id α) : Over.mk α ⟶ Over.mk (𝟙 (Spec (.of k)))).op r₀ :=
       congrArg (fun m => kernelMap f σ hσ m r₀) hv
     exact (congrArg (· + c' ∈ rankOneLocus f σ hσ (Φ.obj T)) e4).mpr hr₀

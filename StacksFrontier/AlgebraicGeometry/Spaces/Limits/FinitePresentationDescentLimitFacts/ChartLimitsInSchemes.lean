@@ -23,9 +23,10 @@ Essential surjectivity in its private `LimitFacts` form, the two ways of supplyi
 for systems whose affine chart systems have their limits computed in schemes.
 -/
 
+namespace Stacks
 @[expose] public section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
@@ -349,7 +350,7 @@ private theorem exists_model_of_finitePresentation_aux
   have htChart := hChart tm jt at' hjt
   let Wn := Cn.U.obj
   let wn := Cn.toStage
-  let Rn := pullback sm Cn.toChart
+  let Rn := Limits.pullback sm Cn.toChart
   let sn : Rn ⟶ Wn := pullback.snd sm Cn.toChart
   let br : Rn ⟶ Rm := pullback.fst sm Cn.toChart
   let rn := yoneda.map sn ≫ wn
@@ -443,7 +444,7 @@ private noncomputable def limitFacts_of_indexBound : LimitFacts B S hS D where
     let E := affineStageChartOverDiagramOfLimitFacts B S hS D i₀ U₀ q₀ hAff
     let c := affineStageChartConeOfLimitFacts B S hS D i₀ U₀ q₀ hAff U p q h
     let hc := affineStageChartConeIsLimitOfLimitFacts B S hS D i₀ U₀ q₀ hAff U p q h
-    let : IsConnected (Over i₀) := IsCofiltered.isConnected _
+    let : CategoryTheory.IsConnected (Over i₀) := IsCofiltered.isConnected _
     have hE : ∀ j,
         IsAffine ((AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj (E.obj j).left) :=
       fun j => (affineStageChartOfLimitFacts B S hS D i₀ U₀ q₀ hAff j).U.property
@@ -602,3 +603,4 @@ end ChartLimitInterface
 end AlgebraicGeometry.Space
 
 end
+end Stacks

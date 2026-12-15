@@ -68,37 +68,39 @@ the descent compatibility, equation (04TG) of the source.
 -/
 
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 namespace AlgebraicGeometry.Stack.SelfIntersection
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
-variable {𝒰 𝒳 : CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS)}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
+variable {𝒰 𝒳 : CategoryTheory.CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS)}
 variable {f : 𝒰.val ⥤ᵇ 𝒳.val}
 variable {U R : AlgebraicSpaces B S hS}
 variable
   (eU : StacksRepresentableCFG.EquivalenceOver
-    𝒰.val.p (presheafOfCategories (U.obj ⋙ typeToCat)).p)
+    𝒰.val.p (CategoryTheory.presheafOfCategories (U.obj ⋙ typeToCat)).p)
   (eR : StacksRepresentableCFG.EquivalenceOver
     (relation B S hS 𝒰 𝒳 f).val.p
-    (presheafOfCategories (R.obj ⋙ typeToCat)).p)
+    (CategoryTheory.presheafOfCategories (R.obj ⋙ typeToCat)).p)
 
 /-! ### Restriction of the chosen representatives -/
 
 /-- The canonical restriction morphism of the split fibration of the object space: over
 `g : V ⟶ W` it carries the restricted section to the section. -/
 def splitRestrict {V W : BigFppfOver B S hS} (g : V ⟶ W) (a : U.obj.obj (op W)) :
-    (⟨V, Discrete.mk (U.obj.map g.op a)⟩ : (presheafOfCategories (U.obj ⋙ typeToCat)).obj) ⟶
+    (⟨V, Discrete.mk (U.obj.map g.op a)⟩ : (CategoryTheory.presheafOfCategories (U.obj ⋙ typeToCat)).obj) ⟶
       ⟨W, Discrete.mk a⟩ :=
   ⟨g, 𝟙 _⟩
 
 /-- The canonical restriction morphism lies over the morphism of the site it restricts along. -/
 theorem isHomLift_splitRestrict {V W : BigFppfOver B S hS} (g : V ⟶ W) (a : U.obj.obj (op W)) :
-    (presheafOfCategories (U.obj ⋙ typeToCat)).p.IsHomLift g (splitRestrict (U := U) g a) :=
+    (CategoryTheory.presheafOfCategories (U.obj ⋙ typeToCat)).p.IsHomLift g (splitRestrict (U := U) g a) :=
   CategoryTheory.IsHomLift.of_fac' _ g (splitRestrict (U := U) g a) rfl rfl
     ((Category.comp_id g).symm.trans (Category.id_comp _).symm)
 
@@ -139,7 +141,7 @@ theorem isStronglyCartesian_fRestrict {V W : BigFppfOver B S hS} (g : V ⟶ W)
 
 /-- Two morphisms of the source over one morphism of the site, with the same endpoints, are
 equal. -/
-theorem sourceHom_unique (hsetU : 𝒰.val.p.IsFiberedInSetoids)
+theorem sourceHom_unique (hsetU : (CategoryTheory.Functor.IsFiberedInSetoids 𝒰.val.p))
     {V W : BigFppfOver B S hS} (g : V ⟶ W) {x y : 𝒰.val.obj} (κ κ' : x ⟶ y)
     (h : 𝒰.val.p.IsHomLift g κ) (h' : 𝒰.val.p.IsHomLift g κ') : κ = κ' :=
   have : 𝒰.val.p.IsFibered := hsetU.isFiberedInGroupoids.isFibered
@@ -147,14 +149,14 @@ theorem sourceHom_unique (hsetU : 𝒰.val.p.IsFiberedInSetoids)
 
 /-- The composition law of the underlying groupoid in presheaves is the composition law built
 from the self-intersection. -/
-theorem toGroupoidInFunctors_comp (hsetU : 𝒰.val.p.IsFiberedInSetoids) :
+theorem toGroupoidInFunctors_comp (hsetU : (CategoryTheory.Functor.IsFiberedInSetoids 𝒰.val.p)) :
     (selfIntersectionGroupoid eU eR hsetU).toGroupoidInFunctors.comp =
       compositionLaw eU eR hsetU :=
   toGroupoidInFunctors_ofComposable_comp U R _ _ _ _
 
 /-- Composition in the underlying groupoid in presheaves is the composition law, with the two
 sections composed read through equalities. -/
-theorem compositionLaw_app_compose (hsetU : 𝒰.val.p.IsFiberedInSetoids)
+theorem compositionLaw_app_compose (hsetU : (CategoryTheory.Functor.IsFiberedInSetoids 𝒰.val.p))
     (T : (BigFppfOver B S hS)ᵒᵖ) {A A' A₂ A₂' : R.obj.obj T} (hA : A = A₂) (hA' : A' = A₂')
     (h : (relationSourceMap eU eR).app T A = (relationTargetMap eU eR).app T A')
     (h₂ : (relationSourceMap eU eR).app T A₂ = (relationTargetMap eU eR).app T A₂') :
@@ -170,7 +172,7 @@ theorem compositionLaw_app_compose (hsetU : 𝒰.val.p.IsFiberedInSetoids)
 
 /-- The composition law on two sections attached to fibre morphisms, read through the attachment
 of a section of the arrow space to a morphism of a fibre of the target. -/
-theorem compositionLaw_app_arrowOfFiberHom (hsetU : 𝒰.val.p.IsFiberedInSetoids)
+theorem compositionLaw_app_arrowOfFiberHom (hsetU : (CategoryTheory.Functor.IsFiberedInSetoids 𝒰.val.p))
     {W : BigFppfOver B S hS} (x y z : U.obj.obj (op W))
     (g : (Functor.Fiber.mk (fObj_over (f := f) eU y) : 𝒳.val.p.Fiber W) ⟶
       Functor.Fiber.mk (fObj_over (f := f) eU x))
@@ -185,7 +187,7 @@ theorem compositionLaw_app_arrowOfFiberHom (hsetU : 𝒰.val.p.IsFiberedInSetoid
     (sectionOfObj_composition_composableOfFiberHoms eU eR x y z g fh)
 
 /-- The section attached to the identity fibre morphism is the identity arrow. -/
-theorem arrowOfFiberHom_id (hsetU : 𝒰.val.p.IsFiberedInSetoids)
+theorem arrowOfFiberHom_id (hsetU : (CategoryTheory.Functor.IsFiberedInSetoids 𝒰.val.p))
     {W : BigFppfOver B S hS} (a : U.obj.obj (op W)) :
     arrowOfFiberHom eU eR a a (𝟙 (Functor.Fiber.mk (fObj_over (f := f) eU a))) =
       (selfIntersectionGroupoid eU eR hsetU).toGroupoidInFunctors.identity (op W) a := by
@@ -216,7 +218,7 @@ theorem arrowOfFiberHom_id (hsetU : 𝒰.val.p.IsFiberedInSetoids)
 
 /-- A fibre morphism coming from a vertical morphism of the source between the chosen
 representatives of one section attaches the identity arrow. -/
-theorem arrowOfFiberHom_eq_identity (hsetU : 𝒰.val.p.IsFiberedInSetoids)
+theorem arrowOfFiberHom_eq_identity (hsetU : (CategoryTheory.Functor.IsFiberedInSetoids 𝒰.val.p))
     {W : BigFppfOver B S hS} (a b : U.obj.obj (op W)) (hab : b = a)
     (ψ : representingObj eU b ⟶ representingObj eU a)
     (hψ : 𝒰.val.p.IsHomLift (𝟙 W) ψ)
@@ -317,12 +319,12 @@ theorem arrowOfFiberHom_restrict {V W : BigFppfOver B S hS} (g : V ⟶ W)
       ha := isHomLift_representingObjRestrict eU g b
       hb := isHomLift_representingObjRestrict eU g a
       w := (fRestrict_comp_transportFiberHom eU g a b α).symm }
-  (PresheafOfCategories.sectionOfObj_map eR
+  (CategoryTheory.PresheafOfCategories.sectionOfObj_map eR
     (rfl : (relation B S hS 𝒰 𝒳 f).val.p.obj (relationOfFiberHom eU a b α) = W)
     (rfl : (relation B S hS 𝒰 𝒳 f).val.p.obj
       (relationOfFiberHom eU (U.obj.map g.op a) (U.obj.map g.op b)
         (transportFiberHom eU g a b α)) = V)
-    g φ (TwoFibreProductOver.structureFunctor_isHomLift φ g
+    g φ (CategoryTheory.TwoFibreProductOver.structureFunctor_isHomLift φ g
       (isHomLift_representingObjRestrict eU g b))).symm
 
 /-! ### The sections named by the morphisms of the pointwise groupoid fibration -/
@@ -330,21 +332,21 @@ theorem arrowOfFiberHom_restrict {V W : BigFppfOver B S hS} (g : V ⟶ W)
 /-- The pointwise groupoid fibration of the self-intersection groupoid: the category fibred in
 groupoids over the big fppf site attached to the presheaf of groupoids obtained by evaluating the
 self-intersection groupoid at every object of the site. -/
-noncomputable abbrev pointwiseFibration (hsetU : 𝒰.val.p.IsFiberedInSetoids) :
+noncomputable abbrev pointwiseFibration (hsetU : (CategoryTheory.Functor.IsFiberedInSetoids 𝒰.val.p)) :
     BasedCategory (BigFppfOver B S hS) :=
-  presheafOfGroupoids (Stack.evaluationGroupoidFunctor
+  CategoryTheory.presheafOfGroupoids (Stack.evaluationGroupoidFunctor
     (selfIntersectionGroupoid eU eR hsetU).toGroupoidInFunctors)
 
 /-- The section of the arrow space that a morphism of the pointwise groupoid fibration names: an
 arrow of an evaluated groupoid *is* a section of the arrow space with prescribed endpoints. -/
-noncomputable def pointwiseSection (hsetU : 𝒰.val.p.IsFiberedInSetoids)
+noncomputable def pointwiseSection (hsetU : (CategoryTheory.Functor.IsFiberedInSetoids 𝒰.val.p))
     {X Y : (pointwiseFibration eU eR hsetU).obj} (u : X ⟶ Y) : R.obj.obj (op X.base) :=
   ((selfIntersectionGroupoid eU eR hsetU).toGroupoidInFunctors.evaluationArrowEquiv
     (op X.base) X.fiber (U.obj.map u.base.op Y.fiber) u.fiber).val
 
 /-- The source of the section named by a morphism of the pointwise groupoid fibration is the
 point the morphism starts at. -/
-theorem relationSourceMap_pointwiseSection (hsetU : 𝒰.val.p.IsFiberedInSetoids)
+theorem relationSourceMap_pointwiseSection (hsetU : (CategoryTheory.Functor.IsFiberedInSetoids 𝒰.val.p))
     {X Y : (pointwiseFibration eU eR hsetU).obj} (u : X ⟶ Y) :
     (relationSourceMap eU eR).app (op X.base) (pointwiseSection eU eR hsetU u) = X.fiber :=
   ((selfIntersectionGroupoid eU eR hsetU).toGroupoidInFunctors.evaluationArrowEquiv
@@ -352,7 +354,7 @@ theorem relationSourceMap_pointwiseSection (hsetU : 𝒰.val.p.IsFiberedInSetoid
 
 /-- The target of the section named by a morphism of the pointwise groupoid fibration is the
 restriction, along the morphism of the site, of the point the morphism ends at. -/
-theorem relationTargetMap_pointwiseSection (hsetU : 𝒰.val.p.IsFiberedInSetoids)
+theorem relationTargetMap_pointwiseSection (hsetU : (CategoryTheory.Functor.IsFiberedInSetoids 𝒰.val.p))
     {X Y : (pointwiseFibration eU eR hsetU).obj} (u : X ⟶ Y) :
     (relationTargetMap eU eR).app (op X.base) (pointwiseSection eU eR hsetU u) =
       U.obj.map u.base.op Y.fiber :=
@@ -370,7 +372,7 @@ theorem evaluationArrowEquiv_comp_eqToHom {D : Type (u + 1)} [Category.{u} D]
   rw [eqToHom_refl, Category.comp_id]
 
 /-- The section named by an identity is the identity arrow. -/
-theorem pointwiseSection_id (hsetU : 𝒰.val.p.IsFiberedInSetoids)
+theorem pointwiseSection_id (hsetU : (CategoryTheory.Functor.IsFiberedInSetoids 𝒰.val.p))
     (X : (pointwiseFibration eU eR hsetU).obj) :
     pointwiseSection eU eR hsetU (𝟙 X) =
       (selfIntersectionGroupoid eU eR hsetU).toGroupoidInFunctors.identity (op X.base) X.fiber :=
@@ -398,7 +400,7 @@ theorem compose_congr {D : Type (u + 1)} [Category.{u} D]
 
 /-- The section named by a morphism of the pointwise groupoid fibration, restricted along the
 morphism of the site of a second one, is composable with the section the second one names. -/
-theorem pointwiseSection_composable (hsetU : 𝒰.val.p.IsFiberedInSetoids)
+theorem pointwiseSection_composable (hsetU : (CategoryTheory.Functor.IsFiberedInSetoids 𝒰.val.p))
     {X Y Z : (pointwiseFibration eU eR hsetU).obj} (u : X ⟶ Y) (v : Y ⟶ Z) :
     (relationSourceMap eU eR).app (op X.base)
         (R.obj.map u.base.op (pointwiseSection eU eR hsetU v)) =
@@ -423,7 +425,7 @@ theorem evaluationArrowEquiv_comp_catEqToHom {D : Type (u + 1)} [Category.{u} D]
 
 /-- The section named by a composite is the composite of the two sections named, the second
 restricted along the morphism of the site of the first. -/
-theorem pointwiseSection_comp (hsetU : 𝒰.val.p.IsFiberedInSetoids)
+theorem pointwiseSection_comp (hsetU : (CategoryTheory.Functor.IsFiberedInSetoids 𝒰.val.p))
     {X Y Z : (pointwiseFibration eU eR hsetU).obj} (u : X ⟶ Y) (v : Y ⟶ Z) :
     pointwiseSection eU eR hsetU (u ≫ v) =
       (selfIntersectionGroupoid eU eR hsetU).toGroupoidInFunctors.compose (op X.base)
@@ -446,7 +448,7 @@ theorem pointwiseSection_comp (hsetU : 𝒰.val.p.IsFiberedInSetoids)
 /-- The fibre morphism of the target that a morphism of the pointwise groupoid fibration names:
 the arrow of the relation it names, read through the hom-set bijection of the pointwise
 groupoid. -/
-noncomputable def pointwiseFiberHom (hsetU : 𝒰.val.p.IsFiberedInSetoids)
+noncomputable def pointwiseFiberHom (hsetU : (CategoryTheory.Functor.IsFiberedInSetoids 𝒰.val.p))
     {X Y : (pointwiseFibration eU eR hsetU).obj} (u : X ⟶ Y) :
     (Functor.Fiber.mk (fObj_over (f := f) eU (U.obj.map u.base.op Y.fiber)) :
         𝒳.val.p.Fiber X.base) ⟶
@@ -457,7 +459,7 @@ noncomputable def pointwiseFiberHom (hsetU : 𝒰.val.p.IsFiberedInSetoids)
 
 /-- The fibre morphism named by a morphism of the pointwise groupoid fibration names back the
 section that morphism names. -/
-theorem arrowOfFiberHom_pointwiseFiberHom (hsetU : 𝒰.val.p.IsFiberedInSetoids)
+theorem arrowOfFiberHom_pointwiseFiberHom (hsetU : (CategoryTheory.Functor.IsFiberedInSetoids 𝒰.val.p))
     {X Y : (pointwiseFibration eU eR hsetU).obj} (u : X ⟶ Y) :
     arrowOfFiberHom eU eR X.fiber (U.obj.map u.base.op Y.fiber)
         (pointwiseFiberHom eU eR hsetU u) =
@@ -481,7 +483,7 @@ theorem fiberHomIso_comp {W : BigFppfOver B S hS} (a b c : U.obj.obj (op W))
 /-- The value on morphisms of the 1-morphism from the pointwise groupoid fibration to `𝒳`: the
 inverse of the isomorphism of the target that the named arrow of the relation gives, followed by
 the canonical morphism between the chosen representatives. -/
-noncomputable def toStackOfPointwiseGroupoidMap (hsetU : 𝒰.val.p.IsFiberedInSetoids)
+noncomputable def toStackOfPointwiseGroupoidMap (hsetU : (CategoryTheory.Functor.IsFiberedInSetoids 𝒰.val.p))
     {X Y : (pointwiseFibration eU eR hsetU).obj} (u : X ⟶ Y) :
     f.toFunctor.obj (representingObj eU X.fiber) ⟶
       f.toFunctor.obj (representingObj eU Y.fiber) :=
@@ -490,7 +492,7 @@ noncomputable def toStackOfPointwiseGroupoidMap (hsetU : 𝒰.val.p.IsFiberedInS
 
 /-- Any fibre morphism naming the section named by `u`, and any morphism of the source over the
 morphism of the site `u` lies over, compute the value of the 1-morphism on `u`. -/
-theorem toStackOfPointwiseGroupoidMap_eq (hsetU : 𝒰.val.p.IsFiberedInSetoids)
+theorem toStackOfPointwiseGroupoidMap_eq (hsetU : (CategoryTheory.Functor.IsFiberedInSetoids 𝒰.val.p))
     {X Y : (pointwiseFibration eU eR hsetU).obj} (u : X ⟶ Y) (b : U.obj.obj (op X.base))
     (θ : (Functor.Fiber.mk (fObj_over (f := f) eU b) : 𝒳.val.p.Fiber X.base) ⟶
       Functor.Fiber.mk (fObj_over (f := f) eU X.fiber))
@@ -513,7 +515,7 @@ theorem toStackOfPointwiseGroupoidMap_eq (hsetU : 𝒰.val.p.IsFiberedInSetoids)
   rfl
 
 /-- The value on morphisms lies over the morphism of the site. -/
-theorem isHomLift_toStackOfPointwiseGroupoidMap (hsetU : 𝒰.val.p.IsFiberedInSetoids)
+theorem isHomLift_toStackOfPointwiseGroupoidMap (hsetU : (CategoryTheory.Functor.IsFiberedInSetoids 𝒰.val.p))
     {X Y : (pointwiseFibration eU eR hsetU).obj} (u : X ⟶ Y) :
     𝒳.val.p.IsHomLift u.base (toStackOfPointwiseGroupoidMap eU eR hsetU u) :=
   CategoryTheory.Functor.isHomLift_comp_of_isHomLift_id 𝒳.val.p _ _ u.base
@@ -523,7 +525,7 @@ theorem isHomLift_toStackOfPointwiseGroupoidMap (hsetU : 𝒰.val.p.IsFiberedInS
     (isHomLift_fRestrict eU u.base Y.fiber)
 
 /-- The value on morphisms preserves identities. -/
-theorem toStackOfPointwiseGroupoidMap_id (hsetU : 𝒰.val.p.IsFiberedInSetoids)
+theorem toStackOfPointwiseGroupoidMap_id (hsetU : (CategoryTheory.Functor.IsFiberedInSetoids 𝒰.val.p))
     (X : (pointwiseFibration eU eR hsetU).obj) :
     toStackOfPointwiseGroupoidMap eU eR hsetU (𝟙 X) =
       𝟙 (f.toFunctor.obj (representingObj eU X.fiber)) := by
@@ -545,14 +547,14 @@ theorem toStackOfPointwiseGroupoidMap_id (hsetU : 𝒰.val.p.IsFiberedInSetoids)
     ⟨fRestrict (f := f) eU (𝟙 X.base) X.fiber, hvert⟩).inv_hom_id
 
 /-- The value on morphisms, as defined. -/
-theorem toStackOfPointwiseGroupoidMap_def (hsetU : 𝒰.val.p.IsFiberedInSetoids)
+theorem toStackOfPointwiseGroupoidMap_def (hsetU : (CategoryTheory.Functor.IsFiberedInSetoids 𝒰.val.p))
     {X Y : (pointwiseFibration eU eR hsetU).obj} (u : X ⟶ Y) :
     toStackOfPointwiseGroupoidMap eU eR hsetU u =
       (fiberHomIso eU X.fiber (U.obj.map u.base.op Y.fiber)
         (pointwiseFiberHom eU eR hsetU u)).inv ≫ fRestrict eU u.base Y.fiber := rfl
 
 /-- The value on morphisms preserves composition. -/
-theorem toStackOfPointwiseGroupoidMap_comp (hsetU : 𝒰.val.p.IsFiberedInSetoids)
+theorem toStackOfPointwiseGroupoidMap_comp (hsetU : (CategoryTheory.Functor.IsFiberedInSetoids 𝒰.val.p))
     {X Y Z : (pointwiseFibration eU eR hsetU).obj} (u : X ⟶ Y) (v : Y ⟶ Z) :
     toStackOfPointwiseGroupoidMap eU eR hsetU (u ≫ v) =
       toStackOfPointwiseGroupoidMap eU eR hsetU u ≫
@@ -635,7 +637,7 @@ theorem toStackOfPointwiseGroupoidMap_comp (hsetU : 𝒰.val.p.IsFiberedInSetoid
 /-- The 1-morphism from the pointwise groupoid fibration of the self-intersection groupoid to
 the algebraic stack, as a functor: on objects the image under `f` of the chosen representative,
 on morphisms the value above. -/
-noncomputable def toStackOfPointwiseGroupoidFunctor (hsetU : 𝒰.val.p.IsFiberedInSetoids) :
+noncomputable def toStackOfPointwiseGroupoidFunctor (hsetU : (CategoryTheory.Functor.IsFiberedInSetoids 𝒰.val.p)) :
     (pointwiseFibration eU eR hsetU).obj ⥤ 𝒳.val.obj where
   obj X := f.toFunctor.obj (representingObj eU X.fiber)
   map u := toStackOfPointwiseGroupoidMap eU eR hsetU u
@@ -644,7 +646,7 @@ noncomputable def toStackOfPointwiseGroupoidFunctor (hsetU : 𝒰.val.p.IsFibere
 
 /-- The 1-morphism from the pointwise groupoid fibration of the self-intersection groupoid to
 `𝒳`, as a 1-morphism over the big fppf site. -/
-noncomputable def toStackOfPointwiseGroupoid (hsetU : 𝒰.val.p.IsFiberedInSetoids) :
+noncomputable def toStackOfPointwiseGroupoid (hsetU : (CategoryTheory.Functor.IsFiberedInSetoids 𝒰.val.p)) :
     BasedFunctor (pointwiseFibration eU eR hsetU) 𝒳.val where
   toFunctor := toStackOfPointwiseGroupoidFunctor eU eR hsetU
   w := CategoryTheory.Functor.ext (fun X => fObj_over eU X.fiber) (fun _ _ u =>
@@ -653,7 +655,7 @@ noncomputable def toStackOfPointwiseGroupoid (hsetU : 𝒰.val.p.IsFiberedInSeto
 
 /-- The value of the 1-morphism on a morphism naming an identity arrow is the image under `f` of
 a morphism of the source. -/
-theorem toStackOfPointwiseGroupoidMap_eq_map (hsetU : 𝒰.val.p.IsFiberedInSetoids)
+theorem toStackOfPointwiseGroupoidMap_eq_map (hsetU : (CategoryTheory.Functor.IsFiberedInSetoids 𝒰.val.p))
     {X Y : (pointwiseFibration eU eR hsetU).obj} (u : X ⟶ Y)
     (hab : U.obj.map u.base.op Y.fiber = X.fiber)
     (hid : pointwiseSection eU eR hsetU u =
@@ -682,17 +684,17 @@ the section it names, for an arbitrary identification of the object it lies over
 noncomputable def representingObjIsoOfSection (z : 𝒰.val.obj) {W : BigFppfOver B S hS}
     (h : 𝒰.val.p.obj z = W) :
     (Functor.Fiber.mk
-        (representingObj_over eU (PresheafOfCategories.sectionOfObj eU z h)) :
+        (representingObj_over eU (CategoryTheory.PresheafOfCategories.sectionOfObj eU z h)) :
         𝒰.val.p.Fiber W) ≅ Functor.Fiber.mk h :=
-  PresheafOfCategories.fiberIsoOfSectionOfObj_eq eU
-    (representingObj_over eU (PresheafOfCategories.sectionOfObj eU z h)) h
-    (sectionOfObj_representingObj eU (PresheafOfCategories.sectionOfObj eU z h))
+  CategoryTheory.PresheafOfCategories.fiberIsoOfSectionOfObj_eq eU
+    (representingObj_over eU (CategoryTheory.PresheafOfCategories.sectionOfObj eU z h)) h
+    (sectionOfObj_representingObj eU (CategoryTheory.PresheafOfCategories.sectionOfObj eU z h))
 
 /-- The comparison isomorphism of the target between the image under `f` of the chosen
 representative of the section an object names and the image under `f` of that object. -/
 noncomputable def representingComparisonIso (z : 𝒰.val.obj) {W : BigFppfOver B S hS}
     (h : 𝒰.val.p.obj z = W) :
-    f.toFunctor.obj (representingObj eU (PresheafOfCategories.sectionOfObj eU z h)) ≅
+    f.toFunctor.obj (representingObj eU (CategoryTheory.PresheafOfCategories.sectionOfObj eU z h)) ≅
       f.toFunctor.obj z :=
   f.toFunctor.mapIso (Functor.Fiber.fiberInclusion.mapIso (representingObjIsoOfSection eU z h))
 
@@ -725,7 +727,7 @@ theorem isHomLift_extendsFApp (z : 𝒰.val.obj) :
 
 /-- The composite of the 1-morphism with the canonical inclusion of the object space is the
 given 1-morphism, up to a vertical 2-isomorphism. -/
-noncomputable def extendsF (hsetU : 𝒰.val.p.IsFiberedInSetoids) :
+noncomputable def extendsF (hsetU : (CategoryTheory.Functor.IsFiberedInSetoids 𝒰.val.p)) :
     eU.hom.functor ⋙ Stack.pointwiseObjectInclusion (selfIntersectionGroupoid eU eR hsetU) ⋙
         (toStackOfPointwiseGroupoid eU eR hsetU).toFunctor ≅ f.toFunctor :=
   NatIso.ofComponents (fun z => extendsFApp eU z) (by
@@ -767,9 +769,9 @@ noncomputable def extendsF (hsetU : 𝒰.val.p.IsFiberedInSetoids) :
           (representingObjIsoOfSection eU z (Functor.congr_obj eU.hom.w z).symm).hom) :=
       (representingObjIsoOfSection eU z (Functor.congr_obj eU.hom.w z).symm).hom.property
     have hφ : 𝒰.val.p.IsHomLift (eU.hom.functor.map φ).base φ := by
-      have : (presheafOfCategories (U.obj ⋙ typeToCat)).p.IsHomLift
+      have : (CategoryTheory.presheafOfCategories (U.obj ⋙ typeToCat)).p.IsHomLift
           (eU.hom.functor.map φ).base (eU.hom.functor.map φ) :=
-        CategoryTheory.IsHomLift.map (presheafOfCategories (U.obj ⋙ typeToCat)).p
+        CategoryTheory.IsHomLift.map (CategoryTheory.presheafOfCategories (U.obj ⋙ typeToCat)).p
           (eU.hom.functor.map φ)
       exact CategoryTheory.Functor.isHomLift_of_isHomLift_map eU.hom.w _ φ
     have h1 : 𝒰.val.p.IsHomLift (eU.hom.functor.map φ).base
@@ -804,29 +806,29 @@ noncomputable def evaluationArrowOfEq {D : Type (u + 1)} [Category.{u} D]
 /-- The arrow of the pointwise groupoid fibration that an arrow of the relation names: the
 vertical arrow from the section named by its source to the section named by its target whose own
 section of the arrow space is the one the arrow of the relation names. -/
-noncomputable def descentArrow (hsetU : 𝒰.val.p.IsFiberedInSetoids)
+noncomputable def descentArrow (hsetU : (CategoryTheory.Functor.IsFiberedInSetoids 𝒰.val.p))
     (r : (relation B S hS 𝒰 𝒳 f).val.obj) {W : BigFppfOver B S hS}
     (hr : (relation B S hS 𝒰 𝒳 f).val.p.obj r = W) :
-    (⟨W, PresheafOfCategories.sectionOfObj eU r.y (relation_obj_y hr)⟩ :
+    (⟨W, CategoryTheory.PresheafOfCategories.sectionOfObj eU r.y (relation_obj_y hr)⟩ :
         (pointwiseFibration eU eR hsetU).obj) ⟶
-      ⟨W, PresheafOfCategories.sectionOfObj eU r.x (relation_obj_x hr)⟩ where
+      ⟨W, CategoryTheory.PresheafOfCategories.sectionOfObj eU r.x (relation_obj_x hr)⟩ where
   base := 𝟙 W
   fiber :=
     ((selfIntersectionGroupoid eU eR hsetU).toGroupoidInFunctors.evaluationArrowEquiv (op W)
-        (PresheafOfCategories.sectionOfObj eU r.y (relation_obj_y hr))
-        (PresheafOfCategories.sectionOfObj eU r.x (relation_obj_x hr))).symm
-      ⟨PresheafOfCategories.sectionOfObj eR r hr,
+        (CategoryTheory.PresheafOfCategories.sectionOfObj eU r.y (relation_obj_y hr))
+        (CategoryTheory.PresheafOfCategories.sectionOfObj eU r.x (relation_obj_x hr))).symm
+      ⟨CategoryTheory.PresheafOfCategories.sectionOfObj eR r hr,
         relationSourceMap_sectionOfObj eU eR r hr, relationTargetMap_sectionOfObj eU eR r hr⟩ ≫
       evaluationArrowOfEq (selfIntersectionGroupoid eU eR hsetU).toGroupoidInFunctors (op W)
         (U.obj.map_id_apply (op W)
-          (PresheafOfCategories.sectionOfObj eU r.x (relation_obj_x hr))).symm
+          (CategoryTheory.PresheafOfCategories.sectionOfObj eU r.x (relation_obj_x hr))).symm
 
 /-- The section named by that arrow is the section the arrow of the relation names. -/
-theorem pointwiseSection_descentArrow (hsetU : 𝒰.val.p.IsFiberedInSetoids)
+theorem pointwiseSection_descentArrow (hsetU : (CategoryTheory.Functor.IsFiberedInSetoids 𝒰.val.p))
     (r : (relation B S hS 𝒰 𝒳 f).val.obj) {W : BigFppfOver B S hS}
     (hr : (relation B S hS 𝒰 𝒳 f).val.p.obj r = W) :
     pointwiseSection eU eR hsetU (descentArrow eU eR hsetU r hr) =
-      PresheafOfCategories.sectionOfObj eR r hr :=
+      CategoryTheory.PresheafOfCategories.sectionOfObj eR r hr :=
   (evaluationArrowEquiv_comp_eqToHom
       (selfIntersectionGroupoid eU eR hsetU).toGroupoidInFunctors (op W) _ _).trans
     (congrArg Subtype.val (Equiv.apply_symm_apply _ _))
@@ -849,7 +851,7 @@ theorem comp_cancel_inv_hom {C : Type (u + 1)} [Category.{u} C] {P Q T V Y : C} 
 /-- Equation (04TG): the arrow of the pointwise groupoid fibration that an arrow `(x, y, α)` of
 the relation names is carried by the 1-morphism, after the vertical comparison with `f`, to the
 inverse of the defining isomorphism `α`. -/
-theorem descent_compatible (hsetU : 𝒰.val.p.IsFiberedInSetoids)
+theorem descent_compatible (hsetU : (CategoryTheory.Functor.IsFiberedInSetoids 𝒰.val.p))
     (r : (relation B S hS 𝒰 𝒳 f).val.obj) :
     (representingComparisonIso eU r.y (relation_obj_y rfl)).inv ≫
         (toStackOfPointwiseGroupoid eU eR hsetU).toFunctor.map
@@ -858,7 +860,7 @@ theorem descent_compatible (hsetU : 𝒰.val.p.IsFiberedInSetoids)
   have hriso : 𝒳.val.p.IsHomLift (𝟙 r.base) r.iso.hom := r.vertical
   have hA : 𝒳.val.p.IsHomLift (𝟙 r.base)
       (f.toFunctor.map (representingObjRestrict eU (𝟙 r.base)
-        (PresheafOfCategories.sectionOfObj eU r.x (relation_obj_x rfl)))) :=
+        (CategoryTheory.PresheafOfCategories.sectionOfObj eU r.x (relation_obj_x rfl)))) :=
     isHomLift_fRestrict eU (𝟙 r.base) _
   have hBx := isHomLift_representingComparisonIso (f := f) eU r.x (relation_obj_x rfl)
   have hByinv : 𝒳.val.p.IsHomLift (𝟙 r.base)
@@ -867,7 +869,7 @@ theorem descent_compatible (hsetU : 𝒰.val.p.IsFiberedInSetoids)
       (isHomLift_representingComparisonIso eU r.y (relation_obj_y rfl))
   have hΘ : 𝒳.val.p.IsHomLift (𝟙 r.base)
       (f.toFunctor.map (representingObjRestrict eU (𝟙 r.base)
-          (PresheafOfCategories.sectionOfObj eU r.x (relation_obj_x rfl))) ≫
+          (CategoryTheory.PresheafOfCategories.sectionOfObj eU r.x (relation_obj_x rfl))) ≫
         (representingComparisonIso eU r.x (relation_obj_x rfl)).hom ≫ r.iso.hom ≫
           (representingComparisonIso eU r.y (relation_obj_y rfl)).inv) :=
     CategoryTheory.Functor.isHomLift_comp_of_isHomLift_id 𝒳.val.p _ _ (𝟙 r.base) hA
@@ -876,7 +878,7 @@ theorem descent_compatible (hsetU : 𝒰.val.p.IsFiberedInSetoids)
           hByinv))
   have ha : 𝒰.val.p.IsHomLift (𝟙 r.base)
       (representingObjRestrict eU (𝟙 r.base)
-          (PresheafOfCategories.sectionOfObj eU r.x (relation_obj_x rfl)) ≫
+          (CategoryTheory.PresheafOfCategories.sectionOfObj eU r.x (relation_obj_x rfl)) ≫
         Functor.Fiber.fiberInclusion.map
           (representingObjIsoOfSection eU r.x (relation_obj_x rfl)).hom) :=
     CategoryTheory.Functor.isHomLift_comp_of_isHomLift_id 𝒰.val.p _ _ (𝟙 r.base)
@@ -884,36 +886,36 @@ theorem descent_compatible (hsetU : 𝒰.val.p.IsFiberedInSetoids)
       (representingObjIsoOfSection eU r.x (relation_obj_x rfl)).hom.property
   have hw :
       f.toFunctor.map (representingObjRestrict eU (𝟙 r.base)
-            (PresheafOfCategories.sectionOfObj eU r.x (relation_obj_x rfl)) ≫
+            (CategoryTheory.PresheafOfCategories.sectionOfObj eU r.x (relation_obj_x rfl)) ≫
           Functor.Fiber.fiberInclusion.map
             (representingObjIsoOfSection eU r.x (relation_obj_x rfl)).hom) ≫ r.iso.hom =
       (f.toFunctor.map (representingObjRestrict eU (𝟙 r.base)
-          (PresheafOfCategories.sectionOfObj eU r.x (relation_obj_x rfl))) ≫
+          (CategoryTheory.PresheafOfCategories.sectionOfObj eU r.x (relation_obj_x rfl))) ≫
         (representingComparisonIso eU r.x (relation_obj_x rfl)).hom ≫ r.iso.hom ≫
           (representingComparisonIso eU r.y (relation_obj_y rfl)).inv) ≫
         f.toFunctor.map (Functor.Fiber.fiberInclusion.map
           (representingObjIsoOfSection eU r.y (relation_obj_y rfl)).hom) :=
     Eq.trans (congrArg (fun k => k ≫ r.iso.hom) (f.toFunctor.map_comp
       (representingObjRestrict eU (𝟙 r.base)
-        (PresheafOfCategories.sectionOfObj eU r.x (relation_obj_x rfl)))
+        (CategoryTheory.PresheafOfCategories.sectionOfObj eU r.x (relation_obj_x rfl)))
       (Functor.Fiber.fiberInclusion.map
         (representingObjIsoOfSection eU r.x (relation_obj_x rfl)).hom)))
       (comp_cancel_inv_hom _ _ _ (representingComparisonIso eU r.y (relation_obj_y rfl)))
   have hθ : arrowOfFiberHom eU eR
-        (PresheafOfCategories.sectionOfObj eU r.y (relation_obj_y rfl))
+        (CategoryTheory.PresheafOfCategories.sectionOfObj eU r.y (relation_obj_y rfl))
         (U.obj.map (𝟙 r.base).op
-          (PresheafOfCategories.sectionOfObj eU r.x (relation_obj_x rfl))) ⟨_, hΘ⟩ =
+          (CategoryTheory.PresheafOfCategories.sectionOfObj eU r.x (relation_obj_x rfl))) ⟨_, hΘ⟩ =
       pointwiseSection eU eR hsetU (descentArrow eU eR hsetU r rfl) := by
     refine Eq.trans ?_ (pointwiseSection_descentArrow eU eR hsetU r rfl).symm
-    exact PresheafOfCategories.sectionOfObj_eq_of_hom eR
+    exact CategoryTheory.PresheafOfCategories.sectionOfObj_eq_of_hom eR
       (z := relationOfFiberHom eU
-        (PresheafOfCategories.sectionOfObj eU r.y (relation_obj_y rfl))
+        (CategoryTheory.PresheafOfCategories.sectionOfObj eU r.y (relation_obj_y rfl))
         (U.obj.map (𝟙 r.base).op
-          (PresheafOfCategories.sectionOfObj eU r.x (relation_obj_x rfl))) ⟨_, hΘ⟩)
+          (CategoryTheory.PresheafOfCategories.sectionOfObj eU r.x (relation_obj_x rfl))) ⟨_, hΘ⟩)
       (z' := r) (W := r.base) rfl rfl
       { hbase := 𝟙 r.base
         a := representingObjRestrict eU (𝟙 r.base)
-              (PresheafOfCategories.sectionOfObj eU r.x (relation_obj_x rfl)) ≫
+              (CategoryTheory.PresheafOfCategories.sectionOfObj eU r.x (relation_obj_x rfl)) ≫
             Functor.Fiber.fiberInclusion.map
               (representingObjIsoOfSection eU r.x (relation_obj_x rfl)).hom
         b := Functor.Fiber.fiberInclusion.map
@@ -921,23 +923,24 @@ theorem descent_compatible (hsetU : 𝒰.val.p.IsFiberedInSetoids)
         ha := ha
         hb := (representingObjIsoOfSection eU r.y (relation_obj_y rfl)).hom.property
         w := hw }
-      (TwoFibreProductOver.structureFunctor_isHomLift _ (𝟙 r.base) ha)
+      (CategoryTheory.TwoFibreProductOver.structureFunctor_isHomLift _ (𝟙 r.base) ha)
   change (representingComparisonIso eU r.y (relation_obj_y rfl)).inv ≫
       toStackOfPointwiseGroupoidMap eU eR hsetU (descentArrow eU eR hsetU r rfl) ≫
       (representingComparisonIso eU r.x (relation_obj_x rfl)).hom = r.iso.inv
   rw [toStackOfPointwiseGroupoidMap_eq eU eR hsetU (descentArrow eU eR hsetU r rfl)
     (U.obj.map (𝟙 r.base).op
-      (PresheafOfCategories.sectionOfObj eU r.x (relation_obj_x rfl))) ⟨_, hΘ⟩ hθ
+      (CategoryTheory.PresheafOfCategories.sectionOfObj eU r.x (relation_obj_x rfl))) ⟨_, hΘ⟩ hθ
     (representingObjRestrict eU (𝟙 r.base)
-      (PresheafOfCategories.sectionOfObj eU r.x (relation_obj_x rfl)))
+      (CategoryTheory.PresheafOfCategories.sectionOfObj eU r.x (relation_obj_x rfl)))
     (isHomLift_representingObjRestrict eU (𝟙 r.base) _)]
   exact iso_descent_cancel
-    (fiberHomIso eU (PresheafOfCategories.sectionOfObj eU r.x (relation_obj_x rfl))
+    (fiberHomIso eU (CategoryTheory.PresheafOfCategories.sectionOfObj eU r.x (relation_obj_x rfl))
       (U.obj.map (𝟙 r.base).op
-        (PresheafOfCategories.sectionOfObj eU r.x (relation_obj_x rfl))) ⟨_, hA⟩)
+        (CategoryTheory.PresheafOfCategories.sectionOfObj eU r.x (relation_obj_x rfl))) ⟨_, hA⟩)
     (representingComparisonIso eU r.x (relation_obj_x rfl)) r.iso
     (representingComparisonIso eU r.y (relation_obj_y rfl)) _ (Iso.ext rfl)
 
 end AlgebraicGeometry.Stack.SelfIntersection
 
 end
+end Stacks

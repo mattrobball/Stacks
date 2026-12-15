@@ -80,7 +80,7 @@ spelling `Stacks.SheafOfModules.pullbackGenerator` produces and the one Tag 09NY
 @[expose] public section
 
 open AlgebraicGeometry CategoryTheory Opposite TopologicalSpace
-open Stacks.SheafOfModules RingedSpaceModuleAdjunction
+open Stacks.SheafOfModules _root_.Stacks.RingedSpaceModuleAdjunction
 
 universe u
 

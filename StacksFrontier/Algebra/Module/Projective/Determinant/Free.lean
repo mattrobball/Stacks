@@ -46,6 +46,7 @@ ring in scope, where the two bases have length `n` but the rank is `0`.
 * [Stacks Project, Section 15.124 (Tag 0FJI)](https://stacks.math.columbia.edu/tag/0FJI)
 -/
 
+namespace Stacks
 namespace ProjectiveDeterminant
 
 universe u v w
@@ -182,3 +183,4 @@ public theorem basisHom_apply (b : Module.Basis (Fin n) R M)
 end
 
 end ProjectiveDeterminant
+end Stacks

@@ -58,16 +58,18 @@ the evaluation functor, instead of comparing the two kernels directly.
 * [Stacks Project, Tag 01QO](https://stacks.math.columbia.edu/tag/01QO)
 -/
 
+namespace Stacks
 @[expose] public section
 
 noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite TopologicalSpace AlgebraicGeometry
+open CategoryTheory CategoryTheory.Limits Opposite TopologicalSpace _root_.AlgebraicGeometry
 open Stacks.AlgebraicGeometry.IdealPower
 
 universe u
 
 namespace SheafOfModules.Submodule
+open scoped _root_.SheafOfModules _root_.SheafOfModules.Submodule
 
 variable {C : Type*} [Category C] {J : GrothendieckTopology C} {R : Sheaf J RingCat}
   {M : SheafOfModules R}
@@ -80,13 +82,14 @@ public lemma toSubmodule_top : (⊤ : M.Submodule).toSubmodule = ⊤ := by
 end SheafOfModules.Submodule
 
 namespace AlgebraicGeometry.Scheme.Modules
+open scoped _root_.AlgebraicGeometry.Scheme _root_.AlgebraicGeometry.Scheme.Modules
 
 variable {X : Scheme.{u}}
 
 /-- A section lies in a subsheaf of a sheaf of modules on a scheme as soon as its restriction to
 every affine open inside the domain does. -/
 private theorem mem_of_restrict_mem_affineOpens {M : X.Modules} (P : M.Submodule)
-    {V : (Opens X)ᵒᵖ} (s : M.val.obj V)
+    {V : (Scheme.Opens X)ᵒᵖ} (s : M.val.obj V)
     (h : ∀ (W : X.affineOpens) (hWV : W.val ≤ V.unop),
       M.val.map (homOfLE hWV).op s ∈ P.toSubmodule.obj (op W.val)) :
     s ∈ P.toSubmodule.obj V := by
@@ -104,7 +107,7 @@ public theorem submodule_eq_of_obj_affineOpens_eq {M : X.Modules} (N P : M.Submo
     (h : ∀ U : X.affineOpens, N.toSubmodule.obj (op U) = P.toSubmodule.obj (op U)) : N = P := by
   have key : ∀ (A B : M.Submodule),
       (∀ U : X.affineOpens, A.toSubmodule.obj (op U) = B.toSubmodule.obj (op U)) →
-      ∀ (V : (Opens X)ᵒᵖ) (s : M.val.obj V), s ∈ A.toSubmodule.obj V →
+      ∀ (V : (Scheme.Opens X)ᵒᵖ) (s : M.val.obj V), s ∈ A.toSubmodule.obj V →
         s ∈ B.toSubmodule.obj V := fun A B hAB V s hs =>
     mem_of_restrict_mem_affineOpens B s fun W _ => by
       rw [← hAB W]
@@ -162,7 +165,7 @@ public noncomputable def kernelSubmodule {F G : X.Modules} (f : F ⟶ G) : F.Sub
 
 /-- Membership in the kernel subsheaf is the vanishing of the morphism on the section. -/
 @[simp]
-public lemma mem_kernelSubmodule {F G : X.Modules} (f : F ⟶ G) (V : (Opens X)ᵒᵖ)
+public lemma mem_kernelSubmodule {F G : X.Modules} (f : F ⟶ G) (V : (Scheme.Opens X)ᵒᵖ)
     (s : F.val.obj V) :
     s ∈ (kernelSubmodule f).toSubmodule.obj V ↔ (f.val.app V).hom s = 0 :=
   Iff.rfl
@@ -228,7 +231,7 @@ namespace AlgebraicGeometry
 
 variable {X : Scheme.{u}}
 
-open AlgebraicGeometry.Scheme.Modules
+open AlgebraicGeometry.Scheme.Modules _root_.AlgebraicGeometry.Scheme.Modules
 
 /-- The kernel subsheaf of the canonical map `𝒪_X ⟶ i_* 𝒪_Z` for the closed subscheme `Z` cut
 out by the ideal data `I` has, over an affine open `U`, exactly the sections `I(U)`. -/
@@ -296,3 +299,4 @@ end AlgebraicGeometry
 end
 
 end
+end Stacks

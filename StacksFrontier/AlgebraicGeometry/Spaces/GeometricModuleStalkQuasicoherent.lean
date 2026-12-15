@@ -51,15 +51,17 @@ criterion for germs.
 * [Stacks Project, Tag 03DX](https://stacks.math.columbia.edu/tag/03DX)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite TensorProduct
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite _root_.TensorProduct
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
   (X : AlgebraicSpaces B S hS) (x : GeometricPoint B S hS X.obj)
 
 /-- **Every element of the étale local ring is a germ** of a regular function on some small
@@ -248,7 +250,7 @@ neighbourhood `V` refining `U`. -/
 theorem exists_isAffine_mem_range_rTensor (N : SmallEtaleNeighborhood x)
     (z : etaleLocalRing B S hS X.obj x ⊗[chartRing B S hS X.obj X.property N.chart]
       (G.val.obj (op N.chart))) :
-    ∃ (M : SmallEtaleNeighborhood x) (f : M ⟶ N), IsAffine (chartScheme M.chart) ∧
+    ∃ (M : SmallEtaleNeighborhood x) (f : M ⟶ N), AlgebraicGeometry.IsAffine (chartScheme M.chart) ∧
       letI := chartAlgebra (hF := X.property) f.hom
       z ∈ LinearMap.range (LinearMap.rTensor (G.val.obj (op N.chart))
         (etaleLocalRingGermLinear X x f)) := by
@@ -296,8 +298,8 @@ theorem exists_isAffine_mem_range_rTensor (N : SmallEtaleNeighborhood x)
 /-- **The geometric stalk of a quasi-coherent module is the base change of its sections over an
 affine neighbourhood**: for `G` quasi-coherent and `U` affine, the comparison
 `𝒪_{X, x̄} ⊗_{𝒪(U)} G(U) ⟶ G_{x̄}` is bijective. -/
-theorem bijective_geometricModuleStalkTensorMap (hG : G.IsQuasicoherentOnSite)
-    (N : SmallEtaleNeighborhood x) (hN : IsAffine (chartScheme N.chart)) :
+theorem bijective_geometricModuleStalkTensorMap (hG : (SheafOfModules.IsQuasicoherentOnSite G))
+    (N : SmallEtaleNeighborhood x) (hN : AlgebraicGeometry.IsAffine (chartScheme N.chart)) :
     Function.Bijective (geometricModuleStalkTensorMap X x G N) := by
   classical
   have := isCofiltered_smallEtaleNeighborhood B S hS X.obj X.property x
@@ -333,8 +335,8 @@ theorem bijective_geometricModuleStalkTensorMap (hG : G.IsQuasicoherentOnSite)
 
 /-- **`𝒪_{X, x̄} ⊗_{𝒪(U)} G(U) ≅ G_{x̄}`** for a quasi-coherent `G` and an affine small étale
 neighbourhood `U` of `x̄`, as modules over the étale local ring `𝒪_{X, x̄}`. -/
-noncomputable def geometricModuleStalkTensorEquiv (hG : G.IsQuasicoherentOnSite)
-    (N : SmallEtaleNeighborhood x) (hN : IsAffine (chartScheme N.chart)) :
+noncomputable def geometricModuleStalkTensorEquiv (hG : (SheafOfModules.IsQuasicoherentOnSite G))
+    (N : SmallEtaleNeighborhood x) (hN : AlgebraicGeometry.IsAffine (chartScheme N.chart)) :
     etaleLocalRing B S hS X.obj x ⊗[chartRing B S hS X.obj X.property N.chart] (G.val.obj
         (op N.chart))
       ≃ₗ[etaleLocalRing B S hS X.obj x] geometricModuleStalk B S hS X x G :=
@@ -342,8 +344,8 @@ noncomputable def geometricModuleStalkTensorEquiv (hG : G.IsQuasicoherentOnSite)
 
 /-- The comparison isomorphism sends `a ⊗ s` to `a • s_{x̄}`. -/
 @[simp]
-theorem geometricModuleStalkTensorEquiv_tmul (hG : G.IsQuasicoherentOnSite)
-    (N : SmallEtaleNeighborhood x) (hN : IsAffine (chartScheme N.chart))
+theorem geometricModuleStalkTensorEquiv_tmul (hG : (SheafOfModules.IsQuasicoherentOnSite G))
+    (N : SmallEtaleNeighborhood x) (hN : AlgebraicGeometry.IsAffine (chartScheme N.chart))
     (a : etaleLocalRing B S hS X.obj x) (s : G.val.obj (op N.chart)) :
     geometricModuleStalkTensorEquiv X x G hG N hN (a ⊗ₜ s) =
       a • geometricModuleStalkGerm B S hS X x G N s :=
@@ -354,3 +356,4 @@ end Bijective
 end AlgebraicGeometry.Space
 
 end
+end Stacks

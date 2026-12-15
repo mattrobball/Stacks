@@ -50,13 +50,15 @@ graded algebras with the same module universe.
 * [Stacks Project, Tag 000H](https://stacks.math.columbia.edu/tag/000H)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory Opposite
+open _root_.CategoryTheory Opposite
 
 universe t a b w v u
 
 namespace SheafOfModules.GradedAlgebra
+open scoped _root_.SheafOfModules
 
 variable {C : Type u} [Category.{v} C] {J : GrothendieckTopology C} {R : Sheaf J RingCat.{t}}
 
@@ -302,3 +304,4 @@ end Small
 end SheafOfModules.GradedAlgebra
 
 end
+end Stacks

@@ -76,7 +76,7 @@ universe v u
 
 namespace Stacks.EtaleCohomology.AffineLimitCohomology
 
-open AlgebraicGeometry CategoryTheory.Sites.InverseSystem
+open _root_.AlgebraicGeometry CategoryTheory.Sites.InverseSystem
 open Stacks.EtaleCohomology.BaseChangeAlgebraSystem
 
 attribute [local instance] isCocontinuous_smallAffineEtaleInclusion

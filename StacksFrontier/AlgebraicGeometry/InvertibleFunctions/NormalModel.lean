@@ -25,13 +25,15 @@ replacing `Xbar` with its normalization. This file is their composition, which i
 * [Stacks Project, Tag 04L4](https://stacks.math.columbia.edu/tag/04L4)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- **Stacks Project, Tag 04L4.** Let `k` be an algebraically closed field, let `Xbar` be a
 proper variety over `k`, and let `X` be a normal open subscheme of `Xbar`. Then the group of
@@ -42,13 +44,14 @@ over `k` and is normal, and over the normal open `X` the normalization morphism 
 isomorphism; so the statement follows from the case of a normal ambient variety. -/
 @[stacks 04L4]
 theorem fg_units_quotient_of_isOpenImmersion_into_properVariety
-    (k : Type u) [Field k] [IsAlgClosed k] {X Xbar : Scheme.{u}}
-    (f : Xbar ⟶ Spec (.of k)) [IsProperVariety k f]
-    (i : X ⟶ Xbar) [IsOpenImmersion i] [IsNormal X] :
-    let φ : k →+* Γ(X, ⊤) := ((Scheme.ΓSpecIso (.of k)).inv ≫ (i ≫ f).appTop).hom
+    (k : Type u) [Field k] [IsAlgClosed k] {X Xbar : AlgebraicGeometry.Scheme.{u}}
+    (f : Xbar ⟶ AlgebraicGeometry.Spec (.of k)) [IsProperVariety k f]
+    (i : X ⟶ Xbar) [AlgebraicGeometry.IsOpenImmersion i] [IsNormal X] :
+    let φ : k →+* Γ(X, ⊤) := ((AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).inv ≫ (i ≫ f).appTop).hom
     Group.FG (Units Γ(X, ⊤) ⧸ (Units.map φ.toMonoidHom).range) :=
   fg_units_quotient_of_exists_normal_model k f i (exists_normal_properVariety_model k f i)
 
 end AlgebraicGeometry
 
 end
+end Stacks

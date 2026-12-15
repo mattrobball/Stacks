@@ -53,18 +53,20 @@ are its colimit cocone.
 * [Stacks Project, Tag 08QX](https://stacks.math.columbia.edu/tag/08QX)
 -/
 
+namespace Stacks
 attribute [local instance high]
   CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
   CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Pretriangulated Opposite
-open TopologicalSpace
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.Pretriangulated Opposite
+open _root_.TopologicalSpace
 
 universe u
 
 namespace CommAlgCat
+open scoped _root_.CommAlgCat
 
 attribute [local instance] HasDerivedCategory.standard
 
@@ -94,6 +96,7 @@ theorem quasiIso_cotangentComplexAbMap_displaySquare₂_of_isZero
 end CommAlgCat
 
 namespace TopCat.Presheaf
+open scoped _root_.TopCat _root_.TopCat.Presheaf
 
 variable {X : TopCat.{u}}
 
@@ -101,12 +104,12 @@ variable {X : TopCat.{u}}
 injective. -/
 theorem isLocallyInjective_of_injective_stalkFunctor_map
     {P Q : X.Presheaf AddCommGrpCat.{u}} (ψ : P ⟶ Q)
-    (h : ∀ x : X, Function.Injective ((stalkFunctor AddCommGrpCat.{u} x).map ψ)) :
+    (h : ∀ x : X, Function.Injective ((_root_.TopCat.Presheaf.stalkFunctor AddCommGrpCat.{u} x).map ψ)) :
     CategoryTheory.Presheaf.IsLocallyInjective (Opens.grothendieckTopology X) ψ := by
   constructor
   intro U s t hst x hx
   have hgerm : P.germ U.unop x hx s = P.germ U.unop x hx t := h x (by
-    rw [stalkFunctor_map_germ_apply, stalkFunctor_map_germ_apply]
+    rw [_root_.TopCat.Presheaf.stalkFunctor_map_germ_apply, _root_.TopCat.Presheaf.stalkFunctor_map_germ_apply]
     exact congrArg _ hst)
   obtain ⟨W, hxW, iU, iV, e⟩ := P.germ_eq x hx hx s t hgerm
   refine ⟨W, iU, ?_, hxW⟩
@@ -116,16 +119,16 @@ theorem isLocallyInjective_of_injective_stalkFunctor_map
 sheafification. -/
 theorem W_of_bijective_stalkFunctor_map
     {P Q : X.Presheaf AddCommGrpCat.{u}} (ψ : P ⟶ Q)
-    (h : ∀ x : X, Function.Bijective ((stalkFunctor AddCommGrpCat.{u} x).map ψ)) :
+    (h : ∀ x : X, Function.Bijective ((_root_.TopCat.Presheaf.stalkFunctor AddCommGrpCat.{u} x).map ψ)) :
     (Opens.grothendieckTopology X).W ψ := by
   rw [GrothendieckTopology.W_iff_isLocallyBijective]
   exact ⟨isLocallyInjective_of_injective_stalkFunctor_map ψ fun x => (h x).1,
-    (locally_surjective_iff_surjective_on_stalks ψ).2 fun x => (h x).2⟩
+    (_root_.TopCat.Presheaf.locally_surjective_iff_surjective_on_stalks ψ).2 fun x => (h x).2⟩
 
 /-- The stalk functor at `x` on presheaves of abelian groups, as a functor on
 `(Opens X)ᵒᵖ ⥤ AddCommGrpCat`. -/
 noncomputable abbrev stalkAb (x : X) : ((Opens X)ᵒᵖ ⥤ AddCommGrpCat.{u}) ⥤ AddCommGrpCat.{u} :=
-  stalkFunctor AddCommGrpCat.{u} x
+  _root_.TopCat.Presheaf.stalkFunctor AddCommGrpCat.{u} x
 
 /-- Taking stalks of presheaves of abelian groups is left exact. -/
 instance (x : X) : PreservesFiniteLimits (stalkAb x) := by
@@ -148,6 +151,7 @@ instance (x : X) : (stalkAb x).PreservesZeroMorphisms := by
 end TopCat.Presheaf
 
 namespace CategoryTheory.Sheaf
+open scoped _root_.CategoryTheory.Sheaf
 
 universe v w
 
@@ -216,6 +220,7 @@ theorem quasiIso_of_sectionwise_homology
 end CategoryTheory.Sheaf
 
 namespace CategoryTheory.Sheaf
+open scoped _root_.CategoryTheory.Sheaf
 
 section Stalk
 
@@ -527,3 +532,5 @@ theorem quasiIso_towerCotangentChangeOfBase_of_isZero_stalk
 end Tower
 
 end CategoryTheory.Sheaf
+end
+end Stacks

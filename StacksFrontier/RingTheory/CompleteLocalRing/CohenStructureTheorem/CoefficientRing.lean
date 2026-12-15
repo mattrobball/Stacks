@@ -87,7 +87,7 @@ map of residue fields surjective.
 
 namespace Stacks.CompleteLocalRing.CohenStructure
 
-open IsLocalRing
+open _root_.IsLocalRing
 
 /-! ### A complete ring is the inverse limit of its adic quotients -/
 
@@ -440,7 +440,7 @@ because it is either isomorphic to `Λ` or has nilpotent maximal ideal, and its 
 that of `R` by construction. -/
 private theorem exists_isCoefficientRing_of_hasCoefficientRingHom (R : Type u) [CommRing R]
     [IsLocalRing R] (h : HasCoefficientRingHom R) :
-    ∃ Λ : LocalSubring R, Λ.IsCoefficientRing := by
+    ∃ Λ : LocalSubring R, (LocalSubring.IsCoefficientRing Λ) := by
   obtain ⟨Λ, _, _, _, hcase, -, hmax, f, hnu, hsurj⟩ := h
   set c : ℕ := ringChar (ResidueField R) with hc
   set S := f.range with hSdef
@@ -670,12 +670,12 @@ open Stacks.CompleteLocalRing.CohenStructure
   hypothesis so that part (1) keeps the source's generality, and its `R ≅ Λ[[x_1, …, x_n]]/I` \
   is stated as the existence of a surjection `MvPowerSeries (Fin n) Λ →+* R` with kernel `I`. \
   See the module docstring.", ega "0 19.8.8" "(i)"]
-public theorem IsLocalRing.exists_isCoefficientRing_and_exists_surjective_mvPowerSeries
+public theorem _root_.Stacks.IsLocalRing.exists_isCoefficientRing_and_exists_surjective_mvPowerSeries
     (R : Type u) [CommRing R] [IsLocalRing R] [IsAdicComplete (maximalIdeal R) R] :
-    (∃ Λ : LocalSubring R, Λ.IsCoefficientRing) ∧
+    (∃ Λ : LocalSubring R, (Stacks.LocalSubring.IsCoefficientRing Λ)) ∧
       ((maximalIdeal R).FG →
         ∃ (n : ℕ) (Λ : Type u) (_ : CommRing Λ) (_ : IsDomain Λ),
-          (IsField Λ ∨ IsCohenRing Λ) ∧
+          (IsField Λ ∨ Stacks.IsCohenRing Λ) ∧
             ∃ f : MvPowerSeries (Fin n) Λ →+* R, Function.Surjective f) :=
   ⟨exists_isCoefficientRing_of_hasCoefficientRingHom R (hasCoefficientRingHom R),
     fun hFG => exists_surjective_mvPowerSeries_of_hasCoefficientRingHom R hFG
@@ -686,6 +686,6 @@ local ring `(R, 𝔪)` has a coefficient ring, and if `𝔪` is finitely generat
 quotient of `Λ[[x_1, …, x_n]]` with `Λ` a field or a Cohen ring. The section's opening notion, \
 Definition 0324 of a complete local ring, is also registered under 0323, on \
 `IsCompleteLocalRing`."]
-  IsLocalRing.exists_isCoefficientRing_and_exists_surjective_mvPowerSeries
+  Stacks.IsLocalRing.exists_isCoefficientRing_and_exists_surjective_mvPowerSeries
 
 end

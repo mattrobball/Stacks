@@ -88,6 +88,7 @@ by `IsLocalRing.maximalIdeal_comap`.
 
 @[expose] public section
 
+namespace Stacks
 open IsLocalRing
 
 variable {R : Type*} [CommRing R] [IsLocalRing R]
@@ -113,3 +114,4 @@ public structure LocalSubring.IsCoefficientRing (Λ : LocalSubring R) : Prop whe
   comap_maximalIdeal_eq_span_ringChar :
     (maximalIdeal R).comap Λ.toSubring.subtype
       = Ideal.span {(ringChar (ResidueField R) : Λ.toSubring)}
+end Stacks

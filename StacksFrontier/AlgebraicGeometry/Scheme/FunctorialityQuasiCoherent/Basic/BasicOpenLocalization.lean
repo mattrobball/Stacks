@@ -24,27 +24,29 @@ For a quasi-coherent sheaf of modules `M` on a scheme `X`, an affine open `U` an
 * [Stacks Project, Tag 01LC](https://stacks.math.columbia.edu/tag/01LC)
 -/
 
+namespace Stacks
 attribute [local instance high]
   CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
   CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
 
 @[expose] public section
 
-open CategoryTheory
-open AlgebraicGeometry
+open _root_.CategoryTheory
+open _root_.AlgebraicGeometry
 
 universe u
 
 
 namespace AlgebraicGeometry
 
-open CategoryTheory Limits
+open _root_.CategoryTheory Limits
 
 section BasicOpenPresentationDescent
 
-open CategoryTheory Limits TopologicalSpace Topology
+open _root_.CategoryTheory Limits TopologicalSpace _root_.Topology
 
 namespace Scheme.Modules
+open scoped _root_.AlgebraicGeometry.Scheme _root_.AlgebraicGeometry.Scheme.Modules
 
 variable {X : Scheme.{u}}
 
@@ -821,10 +823,12 @@ private theorem isLocalizedModule_basicOpen (M : X.Modules) [M.IsQuasicoherent]
     IsLocalizedModule (Submonoid.powers f) (restrictBasicOpenₗ M f) :=
   have := isQuasicoherent_pullback_fromSpec M hU
   isLocalizedModule_basicOpen_of_hP1 M hU
-    (isIso_fromTildeΓ_of_isQuasicoherent ((Scheme.Modules.pullback hU.fromSpec).obj M)) f
+    (AlgebraicGeometry.Scheme.Modules.isIso_fromTildeΓ_of_isQuasicoherent ((Scheme.Modules.pullback hU.fromSpec).obj M)) f
 
 end Scheme.Modules
 
 end BasicOpenPresentationDescent
 
 end AlgebraicGeometry
+end
+end Stacks

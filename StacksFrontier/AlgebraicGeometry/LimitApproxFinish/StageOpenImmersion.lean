@@ -67,11 +67,13 @@ the index universe breaks the synthesis that the colimit hypothesis rests on.
 
 @[expose] public section
 
+namespace Stacks
 open CategoryTheory CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 variable {K : Type u} [Category.{u} K] {F : K ⥤ CommRingCat.{u}} {R : CommRingCat.{u}}
   (τ : F ⟶ (Functor.const K).obj R) {B : CommRingCat.{u}} (s : B ⟶ R)
@@ -85,8 +87,8 @@ This is Tag 01Z9 applied to the cartesian square `Stacks.FibreProduct.isPullback
 lemma isOpenImmersion_spec_fibreProduct_of_app_eq {n : ℕ} (g : Fin n → B) (i : K)
     (f : Fin n → F.obj i) (hf : ∀ l, τ.app i (f l) = s (g l))
     (hloc : ∀ l, Function.Bijective (Localization.awayMap s.hom (g l))) :
-    IsOpenImmersion ((⨆ l, PrimeSpectrum.basicOpen (f l) : (Spec (F.obj i)).Opens).ι ≫
-      Spec.map (Stacks.FibreProduct.snd s (τ.app i))) := by
+    AlgebraicGeometry.IsOpenImmersion ((⨆ l, PrimeSpectrum.basicOpen (f l) : (AlgebraicGeometry.Spec (F.obj i)).Opens).ι ≫
+      AlgebraicGeometry.Spec.map (Stacks.FibreProduct.snd s (τ.app i))) := by
   have hcart : IsPullback
       (CommRingCat.ofHom (Stacks.FibreProduct.fst s (τ.app i)).hom)
       (CommRingCat.ofHom (Stacks.FibreProduct.snd s (τ.app i)).hom)
@@ -110,9 +112,10 @@ the hypothesis of `AlgebraicGeometry.isOpenImmersion_spec_fibreProduct_of_app_eq
 lemma exists_stage_isOpenImmersion_spec_fibreProduct (hτ : IsColimit (Cocone.mk R τ)) {n : ℕ}
     (g : Fin n → B) (hloc : ∀ l, Function.Bijective (Localization.awayMap s.hom (g l))) :
     ∃ (i : K) (f : Fin n → F.obj i), (∀ l, τ.app i (f l) = s (g l)) ∧
-      IsOpenImmersion ((⨆ l, PrimeSpectrum.basicOpen (f l) : (Spec (F.obj i)).Opens).ι ≫
-        Spec.map (Stacks.FibreProduct.snd s (τ.app i))) := by
+      AlgebraicGeometry.IsOpenImmersion ((⨆ l, PrimeSpectrum.basicOpen (f l) : (AlgebraicGeometry.Spec (F.obj i)).Opens).ι ≫
+        AlgebraicGeometry.Spec.map (Stacks.FibreProduct.snd s (τ.app i))) := by
   obtain ⟨i, f, hf⟩ := Stacks.FibreProduct.exists_app_eq_fin hτ fun l ↦ s (g l)
   exact ⟨i, f, hf, isOpenImmersion_spec_fibreProduct_of_app_eq τ s g i f hf hloc⟩
 
 end AlgebraicGeometry
+end Stacks

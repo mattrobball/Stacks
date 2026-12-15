@@ -86,6 +86,7 @@ in under a second. It is the same crossing that
 * [Stacks Project, Tag 0D9E](https://stacks.math.columbia.edu/tag/0D9E)
 -/
 
+namespace Stacks
 attribute [local instance]
   CategoryTheory.SimplicialSiteSituation.componentModulesRestriction_additive
 attribute [local instance]
@@ -97,7 +98,7 @@ attribute [local instance]
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits AlgebraicGeometry
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.AlgebraicGeometry
 open Stacks.SheafOfModules.Tensor
 open Stacks.Sheaves.RingedToposModules
 
@@ -244,3 +245,4 @@ def moduleProjectionTargetIso (K : DerivedCategory (S.totalRingedTopos O).Module
 end CategoryTheory.SimplicialSiteSituation
 
 end
+end Stacks

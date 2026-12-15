@@ -46,8 +46,8 @@ equality. The derived categories are the standard models, which is where the map
 -/
 
 attribute [local instance high]
-  CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
-  CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
+  Stacks.CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
+  Stacks.CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
 
 @[expose] public noncomputable section
 
@@ -61,7 +61,7 @@ attribute [-instance] CategoryTheory.catToReflQuiver
 
 -- The statements mix the `Modules` and `ModuleSheaves` spellings of the categories of modules,
 -- which agree only at default transparency; these make them agree for unification.
-attribute [local implicit_reducible] AlgebraicGeometry.RingedSpace.inverseImage
+attribute [local implicit_reducible] Stacks.AlgebraicGeometry.RingedSpace.inverseImage
 
 namespace Stacks.DeRham.BlowupTriangle
 
@@ -71,11 +71,11 @@ situation `(f : X ⟶ S, ℒ)`, the map `θ = ξ'[-2] : Ω^•_{X/S}[-2] ⟶ Ω^
 abbrev untwistedChern (D : Stacks.LineBundle.Situation.{u}) :
     (DerivedCategory.Q.obj (deRhamCochainComplex D.f))⟦(-2 : ℤ)⟧ ⟶
       DerivedCategory.Q.obj (deRhamCochainComplex D.f) :=
-  (AlgebraicGeometry.SheafOfModules.deRhamClassMorphism (Scheme.Hom.deRhamAlgebras D.f)
-      (AlgebraicGeometry.SheafOfModules.deRhamDifferential (Scheme.Hom.deRhamAlgebras D.f)) 2
+  (AlgebraicGeometry.SheafOfModules.deRhamClassMorphism (AlgebraicGeometry.Scheme.Hom.deRhamAlgebras D.f)
+      (AlgebraicGeometry.SheafOfModules.deRhamDifferential (AlgebraicGeometry.Scheme.Hom.deRhamAlgebras D.f)) 2
       (AlgebraicGeometry.SheafOfModules.deRhamCohomologyFirstChernClass (X := D.X.toRingedSpace)
-        (Scheme.Hom.deRhamAlgebras D.f)
-        (AlgebraicGeometry.SheafOfModules.deRhamDifferential (Scheme.Hom.deRhamAlgebras D.f)) D.L
+        (AlgebraicGeometry.Scheme.Hom.deRhamAlgebras D.f)
+        (AlgebraicGeometry.SheafOfModules.deRhamDifferential (AlgebraicGeometry.Scheme.Hom.deRhamAlgebras D.f)) D.L
         (Stacks.SheafOfModules.IsInvertible.ofAlgebraicGeometry _ _ D.L D.invertible)))⟦(-2 : ℤ)⟧' ≫
     (shiftFunctorCompIsoId _ (2 : ℤ) (-2) (by norm_num)).hom.app _
 
@@ -181,9 +181,9 @@ theorem smooth_blowupMap_comp_and_exceptional [Smooth f] [Smooth (i ≫ f)] :
 /-- The de Rham complex of log poles is defined for the exceptional divisor of the blowup of a
 scheme smooth over `S` along a closed subscheme smooth over `S`. -/
 theorem hasLogPolesDeRhamComplex_exceptional [Smooth f] [Smooth (i ≫ f)] :
-    (blowupMap i ≫ f).HasLogPolesDeRhamComplex (Stacks.Blowup.exceptionalIdeal i.ker) := by
+    (AlgebraicGeometry.Scheme.Hom.HasLogPolesDeRhamComplex (blowupMap i ≫ f) (Stacks.Blowup.exceptionalIdeal i.ker)) := by
   obtain ⟨h₁, h₂⟩ := smooth_blowupMap_comp_and_exceptional f i
-  have := @Scheme.Hom.hasLogPolesDeRhamComplex_of_smooth _ _ _ (blowupMap i ≫ f) (𝟙 S)
+  have := @AlgebraicGeometry.Scheme.Hom.hasLogPolesDeRhamComplex_of_smooth _ _ _ (blowupMap i ≫ f) (𝟙 S)
     (Stacks.Blowup.exceptionalIdeal i.ker) inferInstance h₁ h₂
   simpa using this
 

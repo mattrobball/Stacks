@@ -39,11 +39,13 @@ its long exact sequences need, at the level of complexes:
 
 @[expose] public noncomputable section
 
-open CategoryTheory Category Limits
+namespace Stacks
+open _root_.CategoryTheory Category Limits
 
 universe w₁ w₂ w₃ t₁ t₂
 
 namespace CategoryTheory.Functor
+open scoped _root_.CategoryTheory.Functor
 
 attribute [local instance] CategoryTheory.Limits.comp_preservesFiniteLimits
   CategoryTheory.Limits.comp_preservesFiniteColimits
@@ -180,7 +182,7 @@ def mapAlongExactAddHom {Z K : CochainComplex C₁ ℤ} {Z' L : CochainComplex C
 lemma mapAlongExactAddHom_apply {Z K : CochainComplex C₁ ℤ} {Z' L : CochainComplex C₂ ℤ}
     (z : Z' ⟶ (F.mapHomologicalComplex _).obj Z) (κ : (F.mapHomologicalComplex _).obj K ⟶ L)
     (n : ℤ) (x : ShiftedHom (DerivedCategory.Q.obj Z) (DerivedCategory.Q.obj K) n) :
-    F.mapAlongExactAddHom z κ n x = F.mapAlongExact z κ x := rfl
+    (Functor.mapAlongExactAddHom F z κ n x) = (Functor.mapAlongExact F z κ x) := rfl
 
 /-- **Transporting along two exact functors in succession** is transporting along any exact
 functor `H` isomorphic to their composite, with the composite comparison maps. -/
@@ -191,11 +193,11 @@ lemma mapAlongExact_mapAlongExact (G : C₂ ⥤ C₃) (H : C₁ ⥤ C₃)
     (z : Z' ⟶ (F.mapHomologicalComplex _).obj Z) (κ : (F.mapHomologicalComplex _).obj K ⟶ L)
     (z' : Z'' ⟶ (G.mapHomologicalComplex _).obj Z') (κ' : (G.mapHomologicalComplex _).obj L ⟶ M)
     {n : ℤ} (x : ShiftedHom (DerivedCategory.Q.obj Z) (DerivedCategory.Q.obj K) n) :
-    G.mapAlongExact z' κ' (F.mapAlongExact z κ x) =
-      H.mapAlongExact (z' ≫ (G.mapHomologicalComplex _).map z ≫
+    (Functor.mapAlongExact G z' κ' ((Functor.mapAlongExact F z κ x))) =
+      (Functor.mapAlongExact H (z' ≫ (G.mapHomologicalComplex _).map z ≫
           (NatIso.mapHomologicalComplex e (ComplexShape.up ℤ)).hom.app Z)
         ((NatIso.mapHomologicalComplex e (ComplexShape.up ℤ)).inv.app K ≫
-          (G.mapHomologicalComplex _).map κ ≫ κ') x := by
+          (G.mapHomologicalComplex _).map κ ≫ κ') x) := by
   have hZ : (mapDerivedCategoryIsoComp F G H e).hom.app (DerivedCategory.Q.obj Z) =
       H.mapDerivedCategoryFactors.hom.app Z ≫
         DerivedCategory.Q.map ((NatIso.mapHomologicalComplex e (ComplexShape.up ℤ)).inv.app Z) ≫
@@ -229,7 +231,7 @@ lemma mapAlongExact_comp_Q_map {Z K : CochainComplex C₁ ℤ} {Z' L L' : Cochai
     (z : Z' ⟶ (F.mapHomologicalComplex _).obj Z) (κ : (F.mapHomologicalComplex _).obj K ⟶ L)
     (g : L ⟶ L') {n : ℤ}
     (x : ShiftedHom (DerivedCategory.Q.obj Z) (DerivedCategory.Q.obj K) n) :
-    F.mapAlongExact z κ x ≫ (DerivedCategory.Q.map g)⟦n⟧' = F.mapAlongExact z (κ ≫ g) x := by
+    (Functor.mapAlongExact F z κ x) ≫ (DerivedCategory.Q.map g)⟦n⟧' = (Functor.mapAlongExact F z (κ ≫ g) x) := by
   simp [mapAlongExact, ShiftedHom.mapAlong]
 
 /-- **Transporting is natural in the source complex.** -/
@@ -237,8 +239,8 @@ lemma mapAlongExact_Q_map {Z K K' : CochainComplex C₁ ℤ} {Z' L : CochainComp
     (z : Z' ⟶ (F.mapHomologicalComplex _).obj Z) (g : K ⟶ K')
     (κ : (F.mapHomologicalComplex _).obj K' ⟶ L) {n : ℤ}
     (x : ShiftedHom (DerivedCategory.Q.obj Z) (DerivedCategory.Q.obj K) n) :
-    F.mapAlongExact z κ (x ≫ (DerivedCategory.Q.map g)⟦n⟧') =
-      F.mapAlongExact z ((F.mapHomologicalComplex _).map g ≫ κ) x := by
+    (Functor.mapAlongExact F z κ (x ≫ (DerivedCategory.Q.map g)⟦n⟧')) =
+      (Functor.mapAlongExact F z ((F.mapHomologicalComplex _).map g ≫ κ) x) := by
   simp only [mapAlongExact, ShiftedHom.mapAlong_def, Functor.map_comp, assoc]
   rw [reassoc_of% (F.mapDerivedCategory.commShiftIso_hom_naturality (DerivedCategory.Q.map g) n),
     ← Functor.map_comp_assoc (shiftFunctor _ n), F.mapDerivedCategoryFactors_hom_naturality g]
@@ -254,8 +256,8 @@ lemma mapAlongExact_comp_triangleOfSESδ {Z : CochainComplex C₁ ℤ} {Z' : Coc
     (hS : S.ShortExact) {S' : ShortComplex (CochainComplex C₂ ℤ)} (hS' : S'.ShortExact)
     (ψ : S.map (F.mapHomologicalComplex _) ⟶ S') {n m : ℤ} (h : 1 + n = m)
     (x : ShiftedHom (DerivedCategory.Q.obj Z) (DerivedCategory.Q.obj S.X₃) n) :
-    F.mapAlongExact z ψ.τ₁ (x.comp (DerivedCategory.triangleOfSESδ hS) h) =
-      (F.mapAlongExact z ψ.τ₃ x).comp (DerivedCategory.triangleOfSESδ hS') h := by
+    (Functor.mapAlongExact F z ψ.τ₁ (x.comp (DerivedCategory.triangleOfSESδ hS) h)) =
+      ((Functor.mapAlongExact F z ψ.τ₃ x)).comp (DerivedCategory.triangleOfSESδ hS') h := by
   refine ShiftedHom.mapAlong_comp _ _ _ _ x _ _ ?_ h
   have hn := DerivedCategory.triangleOfSESδ_naturality
     (hS.map_of_exact (F.mapHomologicalComplex (ComplexShape.up ℤ))) hS' ψ
@@ -270,11 +272,11 @@ transporting the shifted morphism of an `Ext`-class `e` with the single-complex 
 shifted morphism of `z₀ ∘ F(e) ∘ κ₀`. -/
 lemma mapAlongExact_single_hom [HasExt.{t₁} C₁] [HasExt.{t₂} C₂] {X Y : C₁} {X' Y' : C₂}
     (z₀ : X' ⟶ F.obj X) (κ₀ : F.obj Y ⟶ Y') {n : ℕ} (e : Abelian.Ext X Y n) :
-    F.mapAlongExact
+    (Functor.mapAlongExact F
         ((HomologicalComplex.single C₂ (ComplexShape.up ℤ) 0).map z₀ ≫
           (F.mapCochainComplexSingleFunctor 0).inv.app X)
         ((F.mapCochainComplexSingleFunctor 0).hom.app Y ≫
-          (HomologicalComplex.single C₂ (ComplexShape.up ℤ) 0).map κ₀) e.hom =
+          (HomologicalComplex.single C₂ (ComplexShape.up ℤ) 0).map κ₀) e.hom) =
       ((Abelian.Ext.mk₀ z₀).comp ((e.mapExactFunctor F).comp (Abelian.Ext.mk₀ κ₀) (add_zero n))
         (zero_add n)).hom := by
   rw [Abelian.Ext.comp_hom, Abelian.Ext.comp_hom, Abelian.Ext.mapExactFunctor_hom,
@@ -325,9 +327,9 @@ lemma mapAlongExact_shiftedHomShiftAddEquiv {Z K : CochainComplex C₁ ℤ}
     {Z' L : CochainComplex C₂ ℤ} (z : Z' ⟶ (F.mapHomologicalComplex _).obj Z)
     (κ : (F.mapHomologicalComplex _).obj K ⟶ L) (a b c : ℤ) (h : b + a = c)
     (x : ShiftedHom (DerivedCategory.Q.obj Z) (DerivedCategory.Q.obj (K⟦b⟧)) a) :
-    F.mapAlongExact z κ (shiftedHomShiftAddEquiv Z K a b c h x) =
+    (Functor.mapAlongExact F z κ (shiftedHomShiftAddEquiv Z K a b c h x)) =
       shiftedHomShiftAddEquiv Z' L a b c h
-        (F.mapAlongExact z (((F.mapHomologicalComplex _).commShiftIso b).hom.app K ≫ κ⟦b⟧') x) := by
+        ((Functor.mapAlongExact F z (((F.mapHomologicalComplex _).commShiftIso b).hom.app K ≫ κ⟦b⟧') x)) := by
   rw [shiftedHomShiftAddEquiv_apply, shiftedHomShiftAddEquiv_apply, mapAlongExact,
     ShiftedHom.mapAlong_shiftTargetAddEquiv]
   congr 1
@@ -430,3 +432,4 @@ lemma Pretriangulated.Triangle.shiftedHom_comp_mor₃_comp_mor₁ (T : Triangle 
     comp_distTriang_mor_zero₃₁ T hT, Functor.map_zero, zero_comp, comp_zero]
 
 end CategoryTheory
+end Stacks

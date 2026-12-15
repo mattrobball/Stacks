@@ -47,7 +47,7 @@ section RestrictionPiece
 
 variable {X Y Y' : Scheme.{u}} (f : X ⟶ Y) (h : Y' ⟶ Y) {I J I' J' : Type u}
   (UX : I → X.Opens) (UY : J → Y.Opens) (a : I → J) (ha : ∀ i, UX i ≤ f ⁻¹ᵁ UY (a i))
-  (UX' : I' → (pullback f h).Opens) (UY' : J' → Y'.Opens) (a' : I' → J')
+  (UX' : I' → (Limits.pullback f h).Opens) (UY' : J' → Y'.Opens) (a' : I' → J')
   (ha' : ∀ i', UX' i' ≤ pullback.snd f h ⁻¹ᵁ UY' (a' i')) (i : I) (i' : I')
   (hX : UX' i' ≤ pullback.fst f h ⁻¹ᵁ UX i) (hY : UY' (a' i') ≤ h ⁻¹ᵁ UY (a i))
   {T : Scheme.{u}} (s : T ⟶ (UY' (a' i') : Scheme.{u}))
@@ -62,8 +62,8 @@ theorem restrictionPieceTest_comp_ι :
 
 /-- The comparison `X'_{i'} ×_{V'} T ⟶ X_i ×_V T` of the base changes of the two pieces. -/
 def restrictionPieceComparison :
-    pullback (pieceMap (pullback.snd f h) UX' UY' a' ha' i') s ⟶
-      pullback (pieceMap f UX UY a ha i) (restrictionPieceTest h UY a UY' a' i i' hY s) :=
+    Limits.pullback (pieceMap (pullback.snd f h) UX' UY' a' ha' i') s ⟶
+      Limits.pullback (pieceMap f UX UY a ha i) (restrictionPieceTest h UY a UY' a' i i' hY s) :=
   pullback.lift (pullback.fst _ _ ≫ (pullback.fst f h).resLE (UX i) (UX' i') hX)
     (pullback.snd _ _) (by
       have e₁ : pieceMap f UX UY a ha i ≫ (UY (a i)).ι = (UX i).ι ≫ f := pieceMap_comp_ι _ _ _ _ _ _
@@ -125,7 +125,7 @@ variable (C : ChowSituation.{u}) {X Y Y' : Scheme.{u}} (sX : X ⟶ C.S) [Locally
   (sY : Y ⟶ C.S) [LocallyOfFiniteType sY] (f : X ⟶ Y) [LocallyOfFiniteType f]
   (hf : f ≫ sY = sX) (h : Y' ⟶ Y) [LocallyOfFiniteType h] (p : ℤ) {I J I' J' : Type u}
   (UX : I → X.Opens) (UY : J → Y.Opens) (a : I → J) (ha : ∀ i, UX i ≤ f ⁻¹ᵁ UY (a i))
-  (UX' : I' → (pullback f h).Opens) (UY' : J' → Y'.Opens) (a' : I' → J')
+  (UX' : I' → (Limits.pullback f h).Opens) (UY' : J' → Y'.Opens) (a' : I' → J')
   (ha' : ∀ i', UX' i' ≤ pullback.snd f h ⁻¹ᵁ UY' (a' i')) (i : I) (i' : I')
   (hX : UX' i' ≤ pullback.fst f h ⁻¹ᵁ UX i) (hY : UY' (a' i') ≤ h ⁻¹ᵁ UY (a i))
   {T : Scheme.{u}} (s : T ⟶ (UY' (a' i') : Scheme.{u})) [LocallyOfFiniteType s]
@@ -198,58 +198,58 @@ section Geometry
 
 variable {Z X X' : Scheme.{u}} (i : Z ⟶ X) [IsClosedImmersion i] (h : X' ⟶ X)
   [LocallyConnectedSpace Z] [LocallyConnectedSpace X] [LocallyConnectedSpace X']
-  [LocallyConnectedSpace ↥(pullback i h)]
+  [LocallyConnectedSpace ↥(Limits.pullback i h)]
 
 /-- The open `W'' = W'_{k'} ∩ h⁻¹(W_k)` of `X'` attached to a connected component `Z'_{k'}` of
 `Z' = Z ×_X X'`, where `Z_k` is the connected component of `Z` below `Z'_{k'}`. -/
-def midAmbient (k' : _root_.ConnectedComponents ↥(pullback i h)) : X'.Opens :=
+def midAmbient (k' : _root_.ConnectedComponents ↥(Limits.pullback i h)) : X'.Opens :=
   componentAmbient (pullback.snd i h) k' ⊓
     h ⁻¹ᵁ componentAmbient i ((pullback.fst i h).continuous.connectedComponentsMap k')
 
 /-- The preimage of `W''` in `Z'` is the connected component `Z'_{k'}`. -/
-theorem preimage_midAmbient (k' : _root_.ConnectedComponents ↥(pullback i h)) :
-    pullback.snd i h ⁻¹ᵁ midAmbient i h k' = (pullback i h).connectedComponentOpens k' := by
+theorem preimage_midAmbient (k' : _root_.ConnectedComponents ↥(Limits.pullback i h)) :
+    pullback.snd i h ⁻¹ᵁ midAmbient i h k' = (AlgebraicGeometry.Scheme.connectedComponentOpens (Limits.pullback i h) k') := by
   refine le_antisymm (fun z hz => (preimage_componentAmbient (pullback.snd i h) k').le hz.1)
     fun z hz => ⟨(preimage_componentAmbient (pullback.snd i h) k').ge hz, ?_⟩
   change (pullback.snd i h ≫ h).base z ∈ componentAmbient i _
   rw [← pullback.condition]
   exact (preimage_componentAmbient i _).ge
-    ((pullback.fst i h).connectedComponentOpens_le_preimage k' hz)
+    ((AlgebraicGeometry.Scheme.Hom.connectedComponentOpens_le_preimage (pullback.fst i h) k' hz))
 
 /-- The connected component `Z'_{k'}` lies in the preimage of `W''`. -/
-theorem le_preimage_midAmbient (k' : _root_.ConnectedComponents ↥(pullback i h)) :
-    (pullback i h).connectedComponentOpens k' ≤ pullback.snd i h ⁻¹ᵁ midAmbient i h k' :=
+theorem le_preimage_midAmbient (k' : _root_.ConnectedComponents ↥(Limits.pullback i h)) :
+    (AlgebraicGeometry.Scheme.connectedComponentOpens (Limits.pullback i h) k') ≤ pullback.snd i h ⁻¹ᵁ midAmbient i h k' :=
   (preimage_midAmbient i h k').ge
 
 /-- The closed immersion `Z'_{k'} ⟶ W''`. -/
-abbrev midPiece (k' : _root_.ConnectedComponents ↥(pullback i h)) :
-    ((pullback i h).connectedComponentOpens k' : Scheme.{u}) ⟶ (midAmbient i h k' : Scheme.{u}) :=
-  pieceMap (pullback.snd i h) (pullback i h).connectedComponentOpens (midAmbient i h) id
+abbrev midPiece (k' : _root_.ConnectedComponents ↥(Limits.pullback i h)) :
+    ((AlgebraicGeometry.Scheme.connectedComponentOpens (Limits.pullback i h) k') : Scheme.{u}) ⟶ (midAmbient i h k' : Scheme.{u}) :=
+  pieceMap (pullback.snd i h) (AlgebraicGeometry.Scheme.connectedComponentOpens (Limits.pullback i h)) (midAmbient i h) id
     (le_preimage_midAmbient i h) k'
 
 /-- `Z'_{k'}` is the base change of `Z' ⟶ X'` along the open immersion `W'' ⟶ X'`. -/
-theorem isPullback_midPiece (k' : _root_.ConnectedComponents ↥(pullback i h)) :
-    IsPullback (midPiece i h k') ((pullback i h).connectedComponentOpens k').ι
+theorem isPullback_midPiece (k' : _root_.ConnectedComponents ↥(Limits.pullback i h)) :
+    IsPullback (midPiece i h k') ((AlgebraicGeometry.Scheme.connectedComponentOpens (Limits.pullback i h) k')).ι
       (midAmbient i h k').ι (pullback.snd i h) :=
   Stacks.Thickenings.isPullback_resLE_of_preimage_eq (pullback.snd i h) (preimage_midAmbient i h k')
 
 /-- `Z'_{k'} ⟶ W''` is a closed immersion. -/
-instance isClosedImmersion_midPiece (k' : _root_.ConnectedComponents ↥(pullback i h)) :
+instance isClosedImmersion_midPiece (k' : _root_.ConnectedComponents ↥(Limits.pullback i h)) :
     IsClosedImmersion (midPiece i h k') :=
   MorphismProperty.of_isPullback (P := @IsClosedImmersion) (isPullback_midPiece i h k').flip
     inferInstance
 
 /-- The inclusion `W'' ⟶ W'_{k'}`. -/
-abbrev midIncl (k' : _root_.ConnectedComponents ↥(pullback i h)) :
+abbrev midIncl (k' : _root_.ConnectedComponents ↥(Limits.pullback i h)) :
     (midAmbient i h k' : Scheme.{u}) ⟶ (componentAmbient (pullback.snd i h) k' : Scheme.{u}) :=
   X'.homOfLE inf_le_left
 
 /-- The square of `Z'_{k'} ⟶ W''` over `Z'_{k'} ⟶ W'_{k'}` is cartesian. -/
-theorem isPullback_midA (k' : _root_.ConnectedComponents ↥(pullback i h)) :
+theorem isPullback_midA (k' : _root_.ConnectedComponents ↥(Limits.pullback i h)) :
     IsPullback (midPiece i h k') (𝟙 _) (midIncl i h k') (componentPiece (pullback.snd i h) k') := by
   refine IsPullback.of_bot ?_ ?_ (isPullback_componentPiece (pullback.snd i h) k')
-  · have e₁ : 𝟙 _ ≫ ((pullback i h).connectedComponentOpens k').ι =
-        ((pullback i h).connectedComponentOpens k').ι := Category.id_comp _
+  · have e₁ : 𝟙 _ ≫ ((AlgebraicGeometry.Scheme.connectedComponentOpens (Limits.pullback i h) k')).ι =
+        ((AlgebraicGeometry.Scheme.connectedComponentOpens (Limits.pullback i h) k')).ι := Category.id_comp _
     have e₂ : midIncl i h k' ≫ (componentAmbient (pullback.snd i h) k').ι =
         (midAmbient i h k').ι := Scheme.homOfLE_ι _ _
     rw [e₁, e₂]
@@ -257,51 +257,51 @@ theorem isPullback_midA (k' : _root_.ConnectedComponents ↥(pullback i h)) :
   · have e₂ : midIncl i h k' ≫ (componentAmbient (pullback.snd i h) k').ι =
         (midAmbient i h k').ι := Scheme.homOfLE_ι _ _
     have e₃ : midPiece i h k' ≫ (midAmbient i h k').ι =
-        ((pullback i h).connectedComponentOpens k').ι ≫ pullback.snd i h :=
+        ((AlgebraicGeometry.Scheme.connectedComponentOpens (Limits.pullback i h) k')).ι ≫ pullback.snd i h :=
       pieceMap_comp_ι _ _ _ _ _ _
     have e₄ : componentPiece (pullback.snd i h) k' ≫ (componentAmbient (pullback.snd i h) k').ι =
-        ((pullback i h).connectedComponentOpens k').ι ≫ pullback.snd i h :=
+        ((AlgebraicGeometry.Scheme.connectedComponentOpens (Limits.pullback i h) k')).ι ≫ pullback.snd i h :=
       pieceMap_comp_ι _ _ _ _ _ _
     rw [← cancel_mono (componentAmbient (pullback.snd i h) k').ι, Category.assoc, e₂,
       Category.id_comp, e₃, e₄]
 
 /-- The morphism `Z'_{k'} ⟶ Z_k` of components. -/
-abbrev midSource (k' : _root_.ConnectedComponents ↥(pullback i h)) :
-    ((pullback i h).connectedComponentOpens k' : Scheme.{u}) ⟶
-      (Z.connectedComponentOpens ((pullback.fst i h).continuous.connectedComponentsMap k') :
+abbrev midSource (k' : _root_.ConnectedComponents ↥(Limits.pullback i h)) :
+    ((AlgebraicGeometry.Scheme.connectedComponentOpens (Limits.pullback i h) k') : Scheme.{u}) ⟶
+      ((AlgebraicGeometry.Scheme.connectedComponentOpens Z ((pullback.fst i h).continuous.connectedComponentsMap k')) :
         Scheme.{u}) :=
-  (pullback.fst i h).resLE _ _ ((pullback.fst i h).connectedComponentOpens_le_preimage k')
+  (pullback.fst i h).resLE _ _ ((AlgebraicGeometry.Scheme.Hom.connectedComponentOpens_le_preimage (pullback.fst i h) k'))
 
 /-- The morphism `W'' ⟶ W_k` of ambient opens. -/
-abbrev midTarget (k' : _root_.ConnectedComponents ↥(pullback i h)) :
+abbrev midTarget (k' : _root_.ConnectedComponents ↥(Limits.pullback i h)) :
     (midAmbient i h k' : Scheme.{u}) ⟶
       (componentAmbient i ((pullback.fst i h).continuous.connectedComponentsMap k') :
         Scheme.{u}) :=
   h.resLE _ _ inf_le_right
 
 /-- The square of `Z'_{k'} ⟶ W''` over `Z_k ⟶ W_k` is cartesian. -/
-theorem isPullback_midB (k' : _root_.ConnectedComponents ↥(pullback i h)) :
+theorem isPullback_midB (k' : _root_.ConnectedComponents ↥(Limits.pullback i h)) :
     IsPullback (midPiece i h k') (midSource i h k') (midTarget i h k')
       (componentPiece i ((pullback.fst i h).continuous.connectedComponentsMap k')) := by
   refine IsPullback.of_bot ?_ ?_ (isPullback_componentPiece i _)
-  · have e₁ : midSource i h k' ≫ (Z.connectedComponentOpens _).ι =
-        ((pullback i h).connectedComponentOpens k').ι ≫ pullback.fst i h :=
+  · have e₁ : midSource i h k' ≫ ((AlgebraicGeometry.Scheme.connectedComponentOpens Z _)).ι =
+        ((AlgebraicGeometry.Scheme.connectedComponentOpens (Limits.pullback i h) k')).ι ≫ pullback.fst i h :=
       Scheme.Hom.resLE_comp_ι _ _
     have e₂ : midTarget i h k' ≫ (componentAmbient i _).ι = (midAmbient i h k').ι ≫ h :=
       Scheme.Hom.resLE_comp_ι _ _
     rw [e₁, e₂]
     exact (isPullback_midPiece i h k').paste_vert (IsPullback.of_hasPullback i h).flip
-  · have e₁ : midSource i h k' ≫ (Z.connectedComponentOpens _).ι =
-        ((pullback i h).connectedComponentOpens k').ι ≫ pullback.fst i h :=
+  · have e₁ : midSource i h k' ≫ ((AlgebraicGeometry.Scheme.connectedComponentOpens Z _)).ι =
+        ((AlgebraicGeometry.Scheme.connectedComponentOpens (Limits.pullback i h) k')).ι ≫ pullback.fst i h :=
       Scheme.Hom.resLE_comp_ι _ _
     have e₂ : midTarget i h k' ≫ (componentAmbient i _).ι = (midAmbient i h k').ι ≫ h :=
       Scheme.Hom.resLE_comp_ι _ _
     have e₃ : midPiece i h k' ≫ (midAmbient i h k').ι =
-        ((pullback i h).connectedComponentOpens k').ι ≫ pullback.snd i h :=
+        ((AlgebraicGeometry.Scheme.connectedComponentOpens (Limits.pullback i h) k')).ι ≫ pullback.snd i h :=
       pieceMap_comp_ι _ _ _ _ _ _
     have e₄ : componentPiece i ((pullback.fst i h).continuous.connectedComponentsMap k') ≫
         (componentAmbient i ((pullback.fst i h).continuous.connectedComponentsMap k')).ι =
-        (Z.connectedComponentOpens ((pullback.fst i h).continuous.connectedComponentsMap k')).ι ≫
+        ((AlgebraicGeometry.Scheme.connectedComponentOpens Z ((pullback.fst i h).continuous.connectedComponentsMap k'))).ι ≫
           i := pieceMap_comp_ι _ _ _ _ _ _
     rw [← cancel_mono (componentAmbient i _).ι, Category.assoc, e₂, reassoc_of% e₃,
       Category.assoc, e₄, reassoc_of% e₁, pullback.condition]
@@ -312,19 +312,19 @@ section Bundles
 
 variable {Z X X' : Scheme.{u}} {i : Z ⟶ X} [IsClosedImmersion i] (h : X' ⟶ X)
   [LocallyConnectedSpace Z] [LocallyConnectedSpace X] [LocallyConnectedSpace X']
-  [LocallyConnectedSpace ↥(pullback i h)] (𝒩 : VirtualNormalBundle i)
+  [LocallyConnectedSpace ↥(Limits.pullback i h)] (𝒩 : VirtualNormalBundle i)
 
 /-- The virtual normal bundle `g^*𝒩` of Stacks 0FBJ for `Z' = Z ×_X X' ⟶ X'`. -/
 abbrev baseChangePullback : VirtualNormalBundle (pullback.snd i h) :=
   𝒩.baseChangeAlong (IsPullback.of_hasPullback i h).flip
 
 /-- The virtual normal bundle `𝒩''` of `Z'_{k'} ⟶ W''`. -/
-abbrev midBundle (k' : _root_.ConnectedComponents ↥(pullback i h)) :
+abbrev midBundle (k' : _root_.ConnectedComponents ↥(Limits.pullback i h)) :
     VirtualNormalBundle (midPiece i h k') :=
   ((𝒩.baseChangePullback h).restrictComponent k').baseChangeAlong (isPullback_midA i h k')
 
 /-- `𝒩''` compares to `𝒩|_{Z_k}` over the square of `Z'_{k'} ⟶ W''` over `Z_k ⟶ W_k`. -/
-def midComparison (k' : _root_.ConnectedComponents ↥(pullback i h)) :
+def midComparison (k' : _root_.ConnectedComponents ↥(Limits.pullback i h)) :
     Comparison (isPullback_midB i h k')
       (𝒩.restrictComponent ((pullback.fst i h).continuous.connectedComponentsMap k'))
       (𝒩.midBundle h k') :=
@@ -352,41 +352,41 @@ variable {Z X X' : Scheme.{u}} {i : Z ⟶ X} [IsClosedImmersion i] (h : X' ⟶ X
   [LocallyOfFiniteType h] (𝒩 : VirtualNormalBundle i) (C : ChowSituation.{u}) (sX : X ⟶ C.S)
   [LocallyOfFiniteType sX] (sZ : Z ⟶ C.S) [LocallyOfFiniteType sZ] (hZ : i ≫ sX = sZ)
   [IsLocallyNoetherian Z] [IsLocallyNoetherian X] [IsLocallyNoetherian X']
-  [IsLocallyNoetherian (pullback i h)]
+  [IsLocallyNoetherian (Limits.pullback i h)]
 
 omit [LocallyOfFiniteType h] in
 /-- **The rank of `g^*𝒩` on a component `Z'_{k'}`** is the rank of `𝒩` on the component of `Z`
 below it: the comparison of `𝒩''` with `𝒩|_{Z_k}` is an isomorphism of the duals. -/
-theorem componentRank_baseChangePullback (k' : _root_.ConnectedComponents ↥(pullback i h)) :
+theorem componentRank_baseChangePullback (k' : _root_.ConnectedComponents ↥(Limits.pullback i h)) :
     (𝒩.baseChangePullback h).componentRank k' =
       𝒩.componentRank ((pullback.fst i h).continuous.connectedComponentsMap k') := by
   obtain ⟨x', rfl⟩ := ConnectedComponents.surjective_coe k'
   have := (𝒩.midComparison h (ConnectedComponents.mk x')).isIso
-  have hsrc : SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u}
+  have hsrc : AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u}
       ((Scheme.Modules.pullback (midSource i h (ConnectedComponents.mk x'))).obj
         (dualSheaf (𝒩.restrictComponent
           ((pullback.fst i h).continuous.connectedComponentsMap
             (ConnectedComponents.mk x'))).bundle))
       (𝒩.componentRank ((pullback.fst i h).continuous.connectedComponentsMap
         (ConnectedComponents.mk x'))) :=
-    SheafOfModules.IsFiniteLocallyFreeOfRank.of_iso.{u, u, u}
+    AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.of_iso.{u, u, u}
       ((Stacks.ProjectiveBundleQuotients.pullbackIso _).app _).symm
       (isFiniteLocallyFreeOfRank_modulePullback _ _ _
         (isFiniteLocallyFreeOfRank_dualSheaf _ _ inferInstance))
-  have htgt : SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u}
+  have htgt : AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u}
       (dualSheaf (𝒩.midBundle h (ConnectedComponents.mk x')).bundle)
       ((𝒩.baseChangePullback h).componentRank (ConnectedComponents.mk x')) :=
     isFiniteLocallyFreeOfRank_dualSheaf _ _
       (isFiniteLocallyFreeOfRank_modulePullback _ _ _ inferInstance)
   have e := asIso (𝒩.midComparison h (ConnectedComponents.mk x')).map
-  exact Scheme.Modules.isFiniteLocallyFreeOfRank_unique _ htgt
-    (SheafOfModules.IsFiniteLocallyFreeOfRank.of_iso.{u, u, u} e hsrc) ⟨x', rfl⟩
+  exact AlgebraicGeometry.Scheme.Modules.isFiniteLocallyFreeOfRank_unique _ htgt
+    (AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.of_iso.{u, u, u} e hsrc) ⟨x', rfl⟩
 
 /-- The restriction of `g^*𝒩` to `Z'_{k'}` is finite locally free of the rank of `𝒩` on the
 component of `Z` below `Z'_{k'}`. -/
 instance isFiniteLocallyFreeOfRank_restrictComponent_baseChangePullback
-    (k' : _root_.ConnectedComponents ↥(pullback i h)) :
-    SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u}
+    (k' : _root_.ConnectedComponents ↥(Limits.pullback i h)) :
+    AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u}
       ((𝒩.baseChangePullback h).restrictComponent k').bundle
       (𝒩.componentRank ((pullback.fst i h).continuous.connectedComponentsMap k')) := by
   rw [← 𝒩.componentRank_baseChangePullback h k']
@@ -394,8 +394,8 @@ instance isFiniteLocallyFreeOfRank_restrictComponent_baseChangePullback
 
 /-- The bundle of `𝒩''` is finite locally free of the rank of `𝒩` on the component of `Z`
 below `Z'_{k'}`. -/
-instance isFiniteLocallyFreeOfRank_midBundle (k' : _root_.ConnectedComponents ↥(pullback i h)) :
-    SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} (𝒩.midBundle h k').bundle
+instance isFiniteLocallyFreeOfRank_midBundle (k' : _root_.ConnectedComponents ↥(Limits.pullback i h)) :
+    AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} (𝒩.midBundle h k').bundle
       (𝒩.componentRank ((pullback.fst i h).continuous.connectedComponentsMap k')) :=
   isFiniteLocallyFreeOfRank_modulePullback _ _ _
     (𝒩.isFiniteLocallyFreeOfRank_restrictComponent_baseChangePullback h k')
@@ -403,35 +403,35 @@ instance isFiniteLocallyFreeOfRank_midBundle (k' : _root_.ConnectedComponents �
 /-- **The degree `p` parts of `c(Z' ⟶ X', 𝒩')` and of `res(c(Z ⟶ X, 𝒩))` agree on
 `Z'_{k'} ⟶ W''`**: both are `c(Z'_{k'} ⟶ W'', 𝒩'')` when `p` is the rank `r` of `𝒩` on the
 component `Z_k` below `Z'_{k'}`, and zero otherwise. -/
-theorem midRestriction_degreeClass (p : ℤ) (k' : _root_.ConnectedComponents ↥(pullback i h)) :
+theorem midRestriction_degreeClass (p : ℤ) (k' : _root_.ConnectedComponents ↥(Limits.pullback i h)) :
     bivariantPieceRestrictionOfInvertible C (pullback.fst i h ≫ sZ) (h ≫ sX) (pullback.snd i h)
         (pullbackSnd_comp_structureMorphism_eq C sZ sX i hZ h) p
-        (pullback i h).connectedComponentOpens (midAmbient i h) id (le_preimage_midAmbient i h) k'
+        (AlgebraicGeometry.Scheme.connectedComponentOpens (Limits.pullback i h)) (midAmbient i h) id (le_preimage_midAmbient i h) k'
         ((𝒩.baseChangePullback h).degreeClass C (h ≫ sX) (pullback.fst i h ≫ sZ)
           (pullbackSnd_comp_structureMorphism_eq C sZ sX i hZ h) p) =
       bivariantPieceRestrictionOfInvertible C (pullback.fst i h ≫ sZ) (h ≫ sX) (pullback.snd i h)
         (pullbackSnd_comp_structureMorphism_eq C sZ sX i hZ h) p
-        (pullback i h).connectedComponentOpens (midAmbient i h) id (le_preimage_midAmbient i h) k'
+        (AlgebraicGeometry.Scheme.connectedComponentOpens (Limits.pullback i h)) (midAmbient i h) id (le_preimage_midAmbient i h) k'
         (bivariantRestrictionOfInvertible C sZ sX i hZ h p (𝒩.degreeClass C sX sZ hZ p)) := by
   refine BivariantClass.ext C _ _ _ _ _ _ fun s _ n β => ?_
   change bivariantPieceRestrictionCap C (gysinSystemOfInvertible C) (pullback.fst i h ≫ sZ)
       (h ≫ sX) (pullback.snd i h) (pullbackSnd_comp_structureMorphism_eq C sZ sX i hZ h) p
-      (pullback i h).connectedComponentOpens (midAmbient i h) id (le_preimage_midAmbient i h) k'
+      (AlgebraicGeometry.Scheme.connectedComponentOpens (Limits.pullback i h)) (midAmbient i h) id (le_preimage_midAmbient i h) k'
       _ s n β =
     bivariantPieceRestrictionCap C (gysinSystemOfInvertible C) (pullback.fst i h ≫ sZ) (h ≫ sX)
       (pullback.snd i h) (pullbackSnd_comp_structureMorphism_eq C sZ sX i hZ h) p
-      (pullback i h).connectedComponentOpens (midAmbient i h) id (le_preimage_midAmbient i h) k'
+      (AlgebraicGeometry.Scheme.connectedComponentOpens (Limits.pullback i h)) (midAmbient i h) id (le_preimage_midAmbient i h) k'
       _ s n β
   rw [bivariantPieceRestrictionCap_grow C (gysinSystemOfInvertible C) (pullback.fst i h ≫ sZ)
       (h ≫ sX) (pullback.snd i h) (pullbackSnd_comp_structureMorphism_eq C sZ sX i hZ h) p
-      (pullback i h).connectedComponentOpens (componentAmbient (pullback.snd i h)) id
+      (AlgebraicGeometry.Scheme.connectedComponentOpens (Limits.pullback i h)) (componentAmbient (pullback.snd i h)) id
       (le_preimage_componentAmbient (pullback.snd i h)) (midAmbient i h) id
       (le_preimage_midAmbient i h) k' inf_le_left s,
     bivariantPieceRestrictionCap_bivariantRestrictionOfInvertible C sZ sX i hZ h p
-      Z.connectedComponentOpens (componentAmbient i) id (le_preimage_componentAmbient i)
-      (pullback i h).connectedComponentOpens (midAmbient i h) id (le_preimage_midAmbient i h)
+      (AlgebraicGeometry.Scheme.connectedComponentOpens Z) (componentAmbient i) id (le_preimage_componentAmbient i)
+      (AlgebraicGeometry.Scheme.connectedComponentOpens (Limits.pullback i h)) (midAmbient i h) id (le_preimage_midAmbient i h)
       ((pullback.fst i h).continuous.connectedComponentsMap k') k'
-      ((pullback.fst i h).connectedComponentOpens_le_preimage k') inf_le_right s,
+      ((AlgebraicGeometry.Scheme.Hom.connectedComponentOpens_le_preimage (pullback.fst i h) k')) inf_le_right s,
     ← componentFamily_cap, ← componentFamily_cap]
   by_cases hp : (𝒩.componentRank ((pullback.fst i h).continuous.connectedComponentsMap k') : ℤ) = p
   · subst hp
@@ -456,12 +456,12 @@ theorem midRestriction_degreeClass (p : ℤ) (k' : _root_.ConnectedComponents �
         rw [e]
         infer_instance
       exact locallyOfFiniteType_of_comp _ (componentAmbient (pullback.snd i h) k').ι
-    have := isOpenImmersion_restrictionPieceComparison i h Z.connectedComponentOpens
+    have := isOpenImmersion_restrictionPieceComparison i h (AlgebraicGeometry.Scheme.connectedComponentOpens Z)
       (componentAmbient i) id (le_preimage_componentAmbient i)
-      (pullback i h).connectedComponentOpens (midAmbient i h) id (le_preimage_midAmbient i h)
+      (AlgebraicGeometry.Scheme.connectedComponentOpens (Limits.pullback i h)) (midAmbient i h) id (le_preimage_midAmbient i h)
       ((pullback.fst i h).continuous.connectedComponentsMap k') k'
-      ((pullback.fst i h).connectedComponentOpens_le_preimage k') inf_le_right s
-    have := isIso_growComparison (pullback.snd i h) (pullback i h).connectedComponentOpens
+      ((AlgebraicGeometry.Scheme.Hom.connectedComponentOpens_le_preimage (pullback.fst i h) k')) inf_le_right s
+    have := isIso_growComparison (pullback.snd i h) (AlgebraicGeometry.Scheme.connectedComponentOpens (Limits.pullback i h))
       (componentAmbient (pullback.snd i h)) id (le_preimage_componentAmbient (pullback.snd i h))
       (midAmbient i h) id (le_preimage_midAmbient i h) k' inf_le_left s
     have hZ'' := baseChange_structure (isPullback_midPiece i h k') C (h ≫ sX)
@@ -469,14 +469,14 @@ theorem midRestriction_degreeClass (p : ℤ) (k' : _root_.ConnectedComponents �
     have eA := (Comparison.ofBaseChange (isPullback_midA i h k')
       ((𝒩.baseChangePullback h).restrictComponent k')).virtualNormalClass_cap_eq_chowGroupRestrict'
       C ((componentAmbient (pullback.snd i h) k').ι ≫ (h ≫ sX))
-      (((pullback i h).connectedComponentOpens k').ι ≫ (pullback.fst i h ≫ sZ))
+      (((AlgebraicGeometry.Scheme.connectedComponentOpens (Limits.pullback i h) k')).ι ≫ (pullback.fst i h ≫ sZ))
       (baseChange_structure (isPullback_componentPiece (pullback.snd i h) k') C (h ≫ sX)
         (pullback.fst i h ≫ sZ) (pullbackSnd_comp_structureMorphism_eq C sZ sX i hZ h))
       (𝒩.componentRank ((pullback.fst i h).continuous.connectedComponentsMap k'))
       ((midAmbient i h k').ι ≫ (h ≫ sX))
-      (((pullback i h).connectedComponentOpens k').ι ≫ (pullback.fst i h ≫ sZ))
+      (((AlgebraicGeometry.Scheme.connectedComponentOpens (Limits.pullback i h) k')).ι ≫ (pullback.fst i h ≫ sZ))
       (Scheme.homOfLE_ι_assoc _ _ _) (Category.id_comp _) hZ'' s (s ≫ midIncl i h k') rfl
-      (growComparison (pullback.snd i h) (pullback i h).connectedComponentOpens
+      (growComparison (pullback.snd i h) (AlgebraicGeometry.Scheme.connectedComponentOpens (Limits.pullback i h))
         (componentAmbient (pullback.snd i h)) id (le_preimage_componentAmbient (pullback.snd i h))
         (midAmbient i h) id (le_preimage_midAmbient i h) k' inf_le_left s)
       ((growComparison_fst _ _ _ _ _ _ _ _ _ _ _).trans (Category.comp_id _).symm)
@@ -485,17 +485,17 @@ theorem midRestriction_degreeClass (p : ℤ) (k' : _root_.ConnectedComponents �
         (midAmbient i h) id k' inf_le_left s) n β
     have eB := (𝒩.midComparison h k').virtualNormalClass_cap_eq_chowGroupRestrict' C
       ((componentAmbient i ((pullback.fst i h).continuous.connectedComponentsMap k')).ι ≫ sX)
-      ((Z.connectedComponentOpens ((pullback.fst i h).continuous.connectedComponentsMap k')).ι ≫ sZ)
+      (((AlgebraicGeometry.Scheme.connectedComponentOpens Z ((pullback.fst i h).continuous.connectedComponentsMap k'))).ι ≫ sZ)
       (baseChange_structure (isPullback_componentPiece i _) C sX sZ hZ)
       (𝒩.componentRank ((pullback.fst i h).continuous.connectedComponentsMap k'))
       ((midAmbient i h k').ι ≫ (h ≫ sX))
-      (((pullback i h).connectedComponentOpens k').ι ≫ (pullback.fst i h ≫ sZ))
+      (((AlgebraicGeometry.Scheme.connectedComponentOpens (Limits.pullback i h) k')).ι ≫ (pullback.fst i h ≫ sZ))
       (Scheme.Hom.resLE_comp_ι_assoc _ _ _) (Scheme.Hom.resLE_comp_ι_assoc _ _ _) hZ'' s
       (s ≫ midTarget i h k') rfl
-      (restrictionPieceComparison i h Z.connectedComponentOpens (componentAmbient i) id
-        (le_preimage_componentAmbient i) (pullback i h).connectedComponentOpens (midAmbient i h) id
+      (restrictionPieceComparison i h (AlgebraicGeometry.Scheme.connectedComponentOpens Z) (componentAmbient i) id
+        (le_preimage_componentAmbient i) (AlgebraicGeometry.Scheme.connectedComponentOpens (Limits.pullback i h)) (midAmbient i h) id
         (le_preimage_midAmbient i h) ((pullback.fst i h).continuous.connectedComponentsMap k') k'
-        ((pullback.fst i h).connectedComponentOpens_le_preimage k') inf_le_right s)
+        ((AlgebraicGeometry.Scheme.Hom.connectedComponentOpens_le_preimage (pullback.fst i h) k')) inf_le_right s)
       (restrictionPieceComparison_fst _ _ _ _ _ _ _ _ _ _ _ _ _ _ _)
       (restrictionPieceComparison_snd _ _ _ _ _ _ _ _ _ _ _ _ _ _ _)
       (restrictionPieceComparison_comp_structure C sZ i h _ _ _ _ _ _ _ _ _ _ _ _ s)
@@ -520,14 +520,14 @@ theorem completedClass_baseChange :
     completedBivariantSequenceOfInvertible_completedClass]
   refine (bivariantPieceEquivOfInvertible C (pullback.fst i h ≫ sZ) (h ≫ sX) (pullback.snd i h)
     (pullbackSnd_comp_structureMorphism_eq C sZ sX i hZ h) p
-    (pullback i h).connectedComponentOpens (componentAmbient (pullback.snd i h)) id
+    (AlgebraicGeometry.Scheme.connectedComponentOpens (Limits.pullback i h)) (componentAmbient (pullback.snd i h)) id
     (le_preimage_componentAmbient (pullback.snd i h))
-    (pullback i h).isClopenDecomposition_connectedComponentOpens).injective
+    (AlgebraicGeometry.Scheme.isClopenDecomposition_connectedComponentOpens (Limits.pullback i h))).injective
     (funext fun k' => ?_)
   exact bivariantPieceRestriction_eq_of_shrink C (gysinSystemOfInvertible C)
     (pullback.fst i h ≫ sZ) (h ≫ sX) (pullback.snd i h)
     (pullbackSnd_comp_structureMorphism_eq C sZ sX i hZ h) p
-    (pullback i h).connectedComponentOpens (componentAmbient (pullback.snd i h)) id
+    (AlgebraicGeometry.Scheme.connectedComponentOpens (Limits.pullback i h)) (componentAmbient (pullback.snd i h)) id
     (le_preimage_componentAmbient (pullback.snd i h)) (midAmbient i h) id
     (le_preimage_midAmbient i h) k' (gysinSystemOfInvertible_isNaturalUnderOpenImmersion C) _ _
     (𝒩.midRestriction_degreeClass h C sX sZ hZ p k')

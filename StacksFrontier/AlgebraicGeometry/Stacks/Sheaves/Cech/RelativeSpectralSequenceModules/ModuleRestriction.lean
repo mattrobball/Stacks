@@ -45,7 +45,7 @@ universe u vᵤ vₓ wᵤ wₓ a v₁ w₁ v₂ w₂ r
 
 section ModuleRightKan
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 universe vC vD uC uD rR m
 variable {C : Type uC} [Category.{vC} C] {D : Type uD} [Category.{vD} D]
   (f : C ⥤ D) (R : Dᵒᵖ ⥤ RingCat.{rR})
@@ -360,7 +360,7 @@ variable (B : AlgebraicGeometry.BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contai
 /-- The inverse image of an injective sheaf of modules along a faithful 1-morphism whose source has
 equalizers is again injective. -/
 lemma moduleRestriction_preservesInjectives
-    (hq : q.IsFiberedInGroupoids) (hu : (f ⋙ q).IsFiberedInGroupoids)
+    (hq : (CategoryTheory.Functor.IsFiberedInGroupoids q)) (hu : (CategoryTheory.Functor.IsFiberedInGroupoids (f ⋙ q)))
     [f.Faithful] [HasEqualizers U]
     (I : SheafOfModules.{max u vᵤ vₓ wᵤ wₓ a}
       (AlgebraicGeometry.Stack.ringStructureSheafCore B S hS q hq (B.baseTopology τ)
@@ -387,7 +387,7 @@ lemma moduleRestriction_preservesInjectives
 /-- The inverse image of sheaves of modules along a 1-morphism of categories fibred in groupoids is
 exact. -/
 lemma moduleRestriction_exact
-    (hq : q.IsFiberedInGroupoids) (hu : (f ⋙ q).IsFiberedInGroupoids) :
+    (hq : (CategoryTheory.Functor.IsFiberedInGroupoids q)) (hu : (CategoryTheory.Functor.IsFiberedInGroupoids (f ⋙ q))) :
     let F := AlgebraicGeometry.Stack.modulePullback.{u, vᵤ, wᵤ, max u vᵤ vₓ wᵤ wₓ a, vₓ, wₓ}
       B S hS (f ⋙ q) q hu hq f rfl (B.baseTopology τ) (B.baseTopology_le_topology τ)
     PreservesFiniteLimits F ∧ PreservesFiniteColimits F := by

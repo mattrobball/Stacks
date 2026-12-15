@@ -126,10 +126,10 @@ unramifiedness (Lemma 00UO, `Algebra.formallyUnramified_iff`), which is the cond
 `Algebra.GUnramified` (Definition 00UT) are formal unramifiedness together with finite type
 resp. finite presentation, so the literal reading of the lemma would be structure eta. See the
 module docstring.", ega "IV 17.3.2" "(ii) unramified", ega "IV 17.4.2" "affine case: a) ⇔ c)"]
-public theorem Algebra.unramified_iff_and_gUnramified_iff (R S : Type*) [CommRing R] [CommRing S]
+public theorem _root_.Stacks.Algebra.unramified_iff_and_gUnramified_iff (R S : Type*) [CommRing R] [CommRing S]
     [Algebra R S] :
     (Algebra.Unramified R S ↔ Algebra.FiniteType R S ∧ Subsingleton Ω[S⁄R]) ∧
-      (Algebra.GUnramified R S ↔ Algebra.FinitePresentation R S ∧ Subsingleton Ω[S⁄R]) := by
+      (Stacks.Algebra.GUnramified R S ↔ Algebra.FinitePresentation R S ∧ Subsingleton Ω[S⁄R]) := by
   refine ⟨⟨fun h => ⟨h.finiteType, (Algebra.formallyUnramified_iff R S).mp h.formallyUnramified⟩,
       fun h => ⟨(Algebra.formallyUnramified_iff R S).mpr h.2, h.1⟩⟩,
     ⟨fun h => ⟨h.finitePresentation, (Algebra.formallyUnramified_iff R S).mp h.formallyUnramified⟩,
@@ -186,7 +186,7 @@ already cuts out a finitely presented algebra with vanishing differentials surje
 
 namespace Stacks.Unramified.PermanenceProperties
 
-open Algebra TensorProduct
+open _root_.Algebra TensorProduct
 
 
 
@@ -634,31 +634,31 @@ public theorem solution :
     -- (1) base change
     (∀ {R : Type u} {S : Type v} [CommRing R] [CommRing S] [Algebra R S] (R' : Type w)
         [CommRing R'] [Algebra R R'], (Unramified R S → Unramified R' (R' ⊗[R] S)) ∧
-          (GUnramified R S → GUnramified R' (R' ⊗[R] S))) ∧
+          (Stacks.Algebra.GUnramified R S → Stacks.Algebra.GUnramified R' (R' ⊗[R] S))) ∧
     -- (2) composition
     (∀ {R : Type u} {S : Type v} {T : Type w} [CommRing R] [CommRing S] [CommRing T] [Algebra R S]
         [Algebra S T] [Algebra R T] [IsScalarTower R S T],
         (Unramified R S → Unramified S T → Unramified R T) ∧
-          (GUnramified R S → GUnramified S T → GUnramified R T)) ∧
+          (Stacks.Algebra.GUnramified R S → Stacks.Algebra.GUnramified S T → Stacks.Algebra.GUnramified R T)) ∧
     -- (3) a principal localization
     (∀ {R : Type u} [CommRing R] (f : R) (Rf : Type v) [CommRing Rf] [Algebra R Rf]
-        [IsLocalization.Away f Rf], GUnramified R Rf ∧ Unramified R Rf) ∧
+        [IsLocalization.Away f Rf], Stacks.Algebra.GUnramified R Rf ∧ Unramified R Rf) ∧
     -- (4) a quotient
     (∀ {R : Type u} [CommRing R] (I : Ideal R),
-        Unramified R (R ⧸ I) ∧ (I.FG → GUnramified R (R ⧸ I))) ∧
+        Unramified R (R ⧸ I) ∧ (I.FG → Stacks.Algebra.GUnramified R (R ⧸ I))) ∧
     -- (5) an étale map
     (∀ {R : Type u} {S : Type v} [CommRing R] [CommRing S] [Algebra R S] [Etale R S],
-        GUnramified R S ∧ Unramified R S) ∧
+        Stacks.Algebra.GUnramified R S ∧ Unramified R S) ∧
     -- (6) the stalk of the differentials at the prime vanishes
     (∀ {R : Type u} {S : Type v} [CommRing R] [CommRing S] [Algebra R S] (q : Ideal S) [q.IsPrime],
         Subsingleton (LocalizedModule q.primeCompl Ω[S⁄R]) →
           (FiniteType R S → ∃ g ∉ q, Unramified R (Localization.Away g)) ∧
-            (FinitePresentation R S → ∃ g ∉ q, GUnramified R (Localization.Away g))) ∧
+            (FinitePresentation R S → ∃ g ∉ q, Stacks.Algebra.GUnramified R (Localization.Away g))) ∧
     -- (7) the fibre of the differentials at the prime vanishes
     (∀ {R : Type u} {S : Type v} [CommRing R] [CommRing S] [Algebra R S] (q : Ideal S) [q.IsPrime],
         Subsingleton (q.Fiber Ω[S⁄R]) →
           (FiniteType R S → ∃ g ∉ q, Unramified R (Localization.Away g)) ∧
-            (FinitePresentation R S → ∃ g ∉ q, GUnramified R (Localization.Away g))) ∧
+            (FinitePresentation R S → ∃ g ∉ q, Stacks.Algebra.GUnramified R (Localization.Away g))) ∧
     -- (8) the stalk of the differentials of the fibre over `𝔭` vanishes
     (∀ {R : Type u} {S : Type v} [CommRing R] [CommRing S] [Algebra R S] (p : Ideal R) [p.IsPrime]
         (q : Ideal (p.Fiber S)) [q.IsPrime],
@@ -668,7 +668,7 @@ public theorem solution :
                 Unramified R (Localization.Away g)) ∧
             (FinitePresentation R S → ∃ g : S,
               Algebra.TensorProduct.includeRight (R := R) (A := p.ResidueField) g ∉ q ∧
-                GUnramified R (Localization.Away g))) ∧
+                Stacks.Algebra.GUnramified R (Localization.Away g))) ∧
     -- (9) the fibre at `q` of the differentials of the fibre over `𝔭` vanishes
     (∀ {R : Type u} {S : Type v} [CommRing R] [CommRing S] [Algebra R S] (p : Ideal R) [p.IsPrime]
         (q : Ideal (p.Fiber S)) [q.IsPrime],
@@ -678,22 +678,22 @@ public theorem solution :
                 Unramified R (Localization.Away g)) ∧
             (FinitePresentation R S → ∃ g : S,
               Algebra.TensorProduct.includeRight (R := R) (A := p.ResidueField) g ∉ q ∧
-                GUnramified R (Localization.Away g))) ∧
+                Stacks.Algebra.GUnramified R (Localization.Away g))) ∧
     -- (10) descent along a cover of `Spec S` by principal opens
     (∀ {R : Type u} {S : Type v} [CommRing R] [CommRing S] [Algebra R S] (s : Set S),
         Ideal.span s = ⊤ →
         ((∀ g ∈ s, Unramified R (Localization.Away g)) → Unramified R S) ∧
-          ((∀ g ∈ s, GUnramified R (Localization.Away g)) → GUnramified R S)) ∧
+          ((∀ g ∈ s, Stacks.Algebra.GUnramified R (Localization.Away g)) → Stacks.Algebra.GUnramified R S)) ∧
     -- (11) unramified at every prime
     (∀ {R : Type u} {S : Type v} [CommRing R] [CommRing S] [Algebra R S],
         ((∀ (q : Ideal S) [q.IsPrime], ∃ g ∉ q, Unramified R (Localization.Away g)) →
             Unramified R S) ∧
-          ((∀ (q : Ideal S) [q.IsPrime], ∃ g ∉ q, GUnramified R (Localization.Away g)) →
-            GUnramified R S)) ∧
+          ((∀ (q : Ideal S) [q.IsPrime], ∃ g ∉ q, Stacks.Algebra.GUnramified R (Localization.Away g)) →
+            Stacks.Algebra.GUnramified R S)) ∧
     -- (12) a G-unramified map is a base change of one over a finite type `ℤ`-algebra
-    (∀ {R : Type u} [CommRing R] {S : Type v} [CommRing S] [Algebra R S], GUnramified R S →
+    (∀ {R : Type u} [CommRing R] {S : Type v} [CommRing S] [Algebra R S], Stacks.Algebra.GUnramified R S →
         ∃ (R₀ : Subring R) (S₀ : Type u) (_ : CommRing S₀) (_ : Algebra R₀ S₀),
-          FiniteType ℤ R₀ ∧ GUnramified R₀ S₀ ∧ Nonempty (S ≃ₐ[R] R ⊗[R₀] S₀)) ∧
+          FiniteType ℤ R₀ ∧ Stacks.Algebra.GUnramified R₀ S₀ ∧ Nonempty (S ≃ₐ[R] R ⊗[R₀] S₀)) ∧
     -- (13) an unramified map is a quotient of a base change of one over a finite type `ℤ`-algebra
     (∀ {R : Type u} [CommRing R] {S : Type v} [CommRing S] [Algebra R S], Unramified R S →
         ∃ (R₀ : Subring R) (S₀ : Type u) (_ : CommRing S₀) (_ : Algebra R₀ S₀)
@@ -747,7 +747,7 @@ public theorem solution :
         (s := {g | Unramified R (Localization.Away g)})
         (span_setOf_eq_top fun q hq ↦ have := hq; H q) fun g hg ↦ hg,
       fun H ↦ gUnramified_of_span_eq_top
-        (s := {g | GUnramified R (Localization.Away g)})
+        (s := {g | Stacks.Algebra.GUnramified R (Localization.Away g)})
         (span_setOf_eq_top fun q hq ↦ have := hq; H q) fun g hg ↦ hg⟩
   -- (12) a G-unramified map is a base change of one over a finite type `Z`-algebra
   · exact exists_finiteType_int_baseChange_of_gUnramified
@@ -926,35 +926,35 @@ second component. The conjuncts share the universe variables `u`, `v`, `w`, and 
 exported under its own name; a proof should cite those names. Items (8) and (9) quantify over a
 prime of the fibre `κ(𝔭) ⊗_R S` rather than over a prime of `S` lying over `𝔭`. See the module
 docstring."]
-public theorem Algebra.unramified_and_gUnramified_properties :
+public theorem _root_.Stacks.Algebra.unramified_and_gUnramified_properties :
     -- (1) base change
     (∀ {R : Type u} {S : Type v} [CommRing R] [CommRing S] [Algebra R S] (R' : Type w)
         [CommRing R'] [Algebra R R'], (Unramified R S → Unramified R' (R' ⊗[R] S)) ∧
-          (GUnramified R S → GUnramified R' (R' ⊗[R] S))) ∧
+          (Stacks.Algebra.GUnramified R S → Stacks.Algebra.GUnramified R' (R' ⊗[R] S))) ∧
     -- (2) composition
     (∀ {R : Type u} {S : Type v} {T : Type w} [CommRing R] [CommRing S] [CommRing T] [Algebra R S]
         [Algebra S T] [Algebra R T] [IsScalarTower R S T],
         (Unramified R S → Unramified S T → Unramified R T) ∧
-          (GUnramified R S → GUnramified S T → GUnramified R T)) ∧
+          (Stacks.Algebra.GUnramified R S → Stacks.Algebra.GUnramified S T → Stacks.Algebra.GUnramified R T)) ∧
     -- (3) a principal localization
     (∀ {R : Type u} [CommRing R] (f : R) (Rf : Type v) [CommRing Rf] [Algebra R Rf]
-        [IsLocalization.Away f Rf], GUnramified R Rf ∧ Unramified R Rf) ∧
+        [IsLocalization.Away f Rf], Stacks.Algebra.GUnramified R Rf ∧ Unramified R Rf) ∧
     -- (4) a quotient
     (∀ {R : Type u} [CommRing R] (I : Ideal R),
-        Unramified R (R ⧸ I) ∧ (I.FG → GUnramified R (R ⧸ I))) ∧
+        Unramified R (R ⧸ I) ∧ (I.FG → Stacks.Algebra.GUnramified R (R ⧸ I))) ∧
     -- (5) an étale map
     (∀ {R : Type u} {S : Type v} [CommRing R] [CommRing S] [Algebra R S] [Etale R S],
-        GUnramified R S ∧ Unramified R S) ∧
+        Stacks.Algebra.GUnramified R S ∧ Unramified R S) ∧
     -- (6) the stalk of the differentials at the prime vanishes
     (∀ {R : Type u} {S : Type v} [CommRing R] [CommRing S] [Algebra R S] (q : Ideal S) [q.IsPrime],
         Subsingleton (LocalizedModule q.primeCompl Ω[S⁄R]) →
           (FiniteType R S → ∃ g ∉ q, Unramified R (Localization.Away g)) ∧
-            (FinitePresentation R S → ∃ g ∉ q, GUnramified R (Localization.Away g))) ∧
+            (FinitePresentation R S → ∃ g ∉ q, Stacks.Algebra.GUnramified R (Localization.Away g))) ∧
     -- (7) the fibre of the differentials at the prime vanishes
     (∀ {R : Type u} {S : Type v} [CommRing R] [CommRing S] [Algebra R S] (q : Ideal S) [q.IsPrime],
         Subsingleton (q.Fiber Ω[S⁄R]) →
           (FiniteType R S → ∃ g ∉ q, Unramified R (Localization.Away g)) ∧
-            (FinitePresentation R S → ∃ g ∉ q, GUnramified R (Localization.Away g))) ∧
+            (FinitePresentation R S → ∃ g ∉ q, Stacks.Algebra.GUnramified R (Localization.Away g))) ∧
     -- (8) the stalk of the differentials of the fibre over `𝔭` vanishes
     (∀ {R : Type u} {S : Type v} [CommRing R] [CommRing S] [Algebra R S] (p : Ideal R) [p.IsPrime]
         (q : Ideal (p.Fiber S)) [q.IsPrime],
@@ -964,7 +964,7 @@ public theorem Algebra.unramified_and_gUnramified_properties :
                 Unramified R (Localization.Away g)) ∧
             (FinitePresentation R S → ∃ g : S,
               Algebra.TensorProduct.includeRight (R := R) (A := p.ResidueField) g ∉ q ∧
-                GUnramified R (Localization.Away g))) ∧
+                Stacks.Algebra.GUnramified R (Localization.Away g))) ∧
     -- (9) the fibre at `q` of the differentials of the fibre over `𝔭` vanishes
     (∀ {R : Type u} {S : Type v} [CommRing R] [CommRing S] [Algebra R S] (p : Ideal R) [p.IsPrime]
         (q : Ideal (p.Fiber S)) [q.IsPrime],
@@ -974,22 +974,22 @@ public theorem Algebra.unramified_and_gUnramified_properties :
                 Unramified R (Localization.Away g)) ∧
             (FinitePresentation R S → ∃ g : S,
               Algebra.TensorProduct.includeRight (R := R) (A := p.ResidueField) g ∉ q ∧
-                GUnramified R (Localization.Away g))) ∧
+                Stacks.Algebra.GUnramified R (Localization.Away g))) ∧
     -- (10) descent along a cover of `Spec S` by principal opens
     (∀ {R : Type u} {S : Type v} [CommRing R] [CommRing S] [Algebra R S] (s : Set S),
         Ideal.span s = ⊤ →
         ((∀ g ∈ s, Unramified R (Localization.Away g)) → Unramified R S) ∧
-          ((∀ g ∈ s, GUnramified R (Localization.Away g)) → GUnramified R S)) ∧
+          ((∀ g ∈ s, Stacks.Algebra.GUnramified R (Localization.Away g)) → Stacks.Algebra.GUnramified R S)) ∧
     -- (11) unramified at every prime
     (∀ {R : Type u} {S : Type v} [CommRing R] [CommRing S] [Algebra R S],
         ((∀ (q : Ideal S) [q.IsPrime], ∃ g ∉ q, Unramified R (Localization.Away g)) →
             Unramified R S) ∧
-          ((∀ (q : Ideal S) [q.IsPrime], ∃ g ∉ q, GUnramified R (Localization.Away g)) →
-            GUnramified R S)) ∧
+          ((∀ (q : Ideal S) [q.IsPrime], ∃ g ∉ q, Stacks.Algebra.GUnramified R (Localization.Away g)) →
+            Stacks.Algebra.GUnramified R S)) ∧
     -- (12) a G-unramified map is a base change of one over a finite type `ℤ`-algebra
-    (∀ {R : Type u} [CommRing R] {S : Type v} [CommRing S] [Algebra R S], GUnramified R S →
+    (∀ {R : Type u} [CommRing R] {S : Type v} [CommRing S] [Algebra R S], Stacks.Algebra.GUnramified R S →
         ∃ (R₀ : Subring R) (S₀ : Type u) (_ : CommRing S₀) (_ : Algebra R₀ S₀),
-          FiniteType ℤ R₀ ∧ GUnramified R₀ S₀ ∧ Nonempty (S ≃ₐ[R] R ⊗[R₀] S₀)) ∧
+          FiniteType ℤ R₀ ∧ Stacks.Algebra.GUnramified R₀ S₀ ∧ Nonempty (S ≃ₐ[R] R ⊗[R₀] S₀)) ∧
     -- (13) an unramified map is a quotient of a base change of one over a finite type `ℤ`-algebra
     (∀ {R : Type u} [CommRing R] {S : Type v} [CommRing S] [Algebra R S], Unramified R S →
         ∃ (R₀ : Subring R) (S₀ : Type u) (_ : CommRing S₀) (_ : Algebra R₀ S₀)
@@ -1005,10 +1005,10 @@ statement is the other half of the item, with finite type replaced by finite pre
 `Algebra.Unramified.baseChange`.",
   ega "IV 17.3.3" "(iii) unramified, affine",
   ega "IV 17.1.3" "(iii) unram., affine", sga "1 I 3.5" "(iii), affine case"]
-public theorem Algebra.GUnramified.baseChange (R : Type u) [CommRing R] (A : Type v) [CommRing A]
-    [Algebra R A] (B : Type w) [CommRing B] [Algebra R B] [GUnramified R A] :
-    GUnramified B (B ⊗[R] A) :=
-  (unramified_and_gUnramified_properties.{u, v, w}.1 (R := R) (S := A) B).2 ‹GUnramified R A›
+public theorem _root_.Stacks.Algebra.GUnramified.baseChange (R : Type u) [CommRing R] (A : Type v) [CommRing A]
+    [Algebra R A] (B : Type w) [CommRing B] [Algebra R B] [Stacks.Algebra.GUnramified R A] :
+    Stacks.Algebra.GUnramified B (B ⊗[R] A) :=
+  (Stacks.Algebra.unramified_and_gUnramified_properties.{u, v, w}.1 (R := R) (S := A) B).2 ‹Stacks.Algebra.GUnramified R A›
 
 /-- **The composition of G-unramified ring maps is G-unramified** (Stacks 00UV (2)); item (2) of
 `Algebra.unramified_and_gUnramified_properties`. This is `Algebra.Unramified.comp`, whose statement
@@ -1018,11 +1018,11 @@ is the other half of the item, with finite type replaced by finite presentation.
 `Algebra.Unramified.comp`.",
   ega "IV 17.3.3" "(ii) unramified, affine",
   ega "IV 17.1.3" "(ii) unram., affine", sga "1 I 3.5" "(ii), affine case"]
-public theorem Algebra.GUnramified.comp (R : Type u) [CommRing R] (A : Type v) [CommRing A]
+public theorem _root_.Stacks.Algebra.GUnramified.comp (R : Type u) [CommRing R] (A : Type v) [CommRing A]
     [Algebra R A] (B : Type w) [CommRing B] [Algebra R B] [Algebra A B] [IsScalarTower R A B]
-    [GUnramified R A] [GUnramified A B] : GUnramified R B :=
-  (unramified_and_gUnramified_properties.{u, v, w}.2.1 (R := R) (S := A) (T := B)).2
-    ‹GUnramified R A› ‹GUnramified A B›
+    [Stacks.Algebra.GUnramified R A] [Stacks.Algebra.GUnramified A B] : Stacks.Algebra.GUnramified R B :=
+  (Stacks.Algebra.unramified_and_gUnramified_properties.{u, v, w}.2.1 (R := R) (S := A) (T := B)).2
+    ‹Stacks.Algebra.GUnramified R A› ‹Stacks.Algebra.GUnramified A B›
 
 /-- **A principal localization `R → R_r` is G-unramified** (Stacks 00UV (3)), stated for an
 arbitrary model `A` of `R_r`; item (3) of `Algebra.unramified_and_gUnramified_properties`. This is
@@ -1031,25 +1031,25 @@ finite type replaced by finite presentation. -/
 @[stacks 00UV "Item (3), the `G-unramified` version, exported from
 `Algebra.unramified_and_gUnramified_properties`; the `unramified` version is Mathlib's
 `Algebra.Unramified.of_isLocalization_Away`."]
-public theorem Algebra.GUnramified.of_isLocalization_Away {R : Type u} [CommRing R] {A : Type v}
-    [CommRing A] [Algebra R A] (r : R) [IsLocalization.Away r A] : GUnramified R A :=
-  (unramified_and_gUnramified_properties.{u, v, 0}.2.2.1 r A).1
+public theorem _root_.Stacks.Algebra.GUnramified.of_isLocalization_Away {R : Type u} [CommRing R] {A : Type v}
+    [CommRing A] [Algebra R A] (r : R) [IsLocalization.Away r A] : Stacks.Algebra.GUnramified R A :=
+  (Stacks.Algebra.unramified_and_gUnramified_properties.{u, v, 0}.2.2.1 r A).1
 
 /-- **A quotient `R → R ⧸ I` is unramified** (Stacks 00UV (4), first sentence); item (4) of
 `Algebra.unramified_and_gUnramified_properties`. -/
 @[stacks 00UV "Item (4), first sentence, exported from
 `Algebra.unramified_and_gUnramified_properties`."]
-public theorem Algebra.Unramified.quotient {R : Type u} [CommRing R] (I : Ideal R) :
+public theorem _root_.Stacks.Algebra.Unramified.quotient {R : Type u} [CommRing R] (I : Ideal R) :
     Unramified R (R ⧸ I) :=
-  (unramified_and_gUnramified_properties.{u, 0, 0}.2.2.2.1 I).1
+  (Stacks.Algebra.unramified_and_gUnramified_properties.{u, 0, 0}.2.2.2.1 I).1
 
 /-- **A quotient `R → R ⧸ I` by a finitely generated ideal is G-unramified** (Stacks 00UV (4),
 second sentence); item (4) of `Algebra.unramified_and_gUnramified_properties`. -/
 @[stacks 00UV "Item (4), second sentence, exported from
 `Algebra.unramified_and_gUnramified_properties`."]
-public theorem Algebra.GUnramified.quotient_of_fg {R : Type u} [CommRing R] {I : Ideal R}
-    (hI : I.FG) : GUnramified R (R ⧸ I) :=
-  (unramified_and_gUnramified_properties.{u, 0, 0}.2.2.2.1 I).2 hI
+public theorem _root_.Stacks.Algebra.GUnramified.quotient_of_fg {R : Type u} [CommRing R] {I : Ideal R}
+    (hI : I.FG) : Stacks.Algebra.GUnramified R (R ⧸ I) :=
+  (Stacks.Algebra.unramified_and_gUnramified_properties.{u, 0, 0}.2.2.2.1 I).2 hI
 
 /-- **An étale ring map is G-unramified** (Stacks 00UV (5)); item (5) of
 `Algebra.unramified_and_gUnramified_properties`. This is `Algebra.Etale.instUnramified`, whose
@@ -1057,51 +1057,51 @@ statement is the other half of the item, with finite type replaced by finite pre
 @[stacks 00UV "Item (5), the `G-unramified` version, exported from
 `Algebra.unramified_and_gUnramified_properties`; the `unramified` version is Mathlib's
 `Algebra.Etale.instUnramified`."]
-public theorem Algebra.GUnramified.of_etale {R : Type u} [CommRing R] {S : Type v} [CommRing S]
-    [Algebra R S] [Etale R S] : GUnramified R S :=
-  (unramified_and_gUnramified_properties.{u, v, 0}.2.2.2.2.1 (R := R) (S := S)).1
+public theorem _root_.Stacks.Algebra.GUnramified.of_etale {R : Type u} [CommRing R] {S : Type v} [CommRing S]
+    [Algebra R S] [Etale R S] : Stacks.Algebra.GUnramified R S :=
+  (Stacks.Algebra.unramified_and_gUnramified_properties.{u, v, 0}.2.2.2.2.1 (R := R) (S := S)).1
 
 /-- **A finite type ring map whose differentials have vanishing stalk at a prime `q` is unramified
 at `q`** (Stacks 00UV (6)): there is a `g ∉ q` with `R → S_g` unramified. Item (6) of
 `Algebra.unramified_and_gUnramified_properties`. -/
 @[stacks 00UV "Item (6), the `unramified` version, exported from
 `Algebra.unramified_and_gUnramified_properties`."]
-public theorem Algebra.exists_unramified_away_of_subsingleton_localizedModule {R : Type u}
+public theorem _root_.Stacks.Algebra.exists_unramified_away_of_subsingleton_localizedModule {R : Type u}
     [CommRing R] {S : Type v} [CommRing S] [Algebra R S] [FiniteType R S] (q : Ideal S)
     [q.IsPrime] (hq : Subsingleton (LocalizedModule q.primeCompl Ω[S⁄R])) :
     ∃ g ∉ q, Unramified R (Localization.Away g) :=
-  (unramified_and_gUnramified_properties.{u, v, 0}.2.2.2.2.2.1 q hq).1 inferInstance
+  (Stacks.Algebra.unramified_and_gUnramified_properties.{u, v, 0}.2.2.2.2.2.1 q hq).1 inferInstance
 
 /-- **A finite presentation ring map whose differentials have vanishing stalk at a prime `q` is
 G-unramified at `q`** (Stacks 00UV (6)): there is a `g ∉ q` with `R → S_g` G-unramified. Item (6)
 of `Algebra.unramified_and_gUnramified_properties`. -/
 @[stacks 00UV "Item (6), the `G-unramified` version, exported from
 `Algebra.unramified_and_gUnramified_properties`."]
-public theorem Algebra.exists_gUnramified_away_of_subsingleton_localizedModule {R : Type u}
+public theorem _root_.Stacks.Algebra.exists_gUnramified_away_of_subsingleton_localizedModule {R : Type u}
     [CommRing R] {S : Type v} [CommRing S] [Algebra R S] [FinitePresentation R S] (q : Ideal S)
     [q.IsPrime] (hq : Subsingleton (LocalizedModule q.primeCompl Ω[S⁄R])) :
-    ∃ g ∉ q, GUnramified R (Localization.Away g) :=
-  (unramified_and_gUnramified_properties.{u, v, 0}.2.2.2.2.2.1 q hq).2 inferInstance
+    ∃ g ∉ q, Stacks.Algebra.GUnramified R (Localization.Away g) :=
+  (Stacks.Algebra.unramified_and_gUnramified_properties.{u, v, 0}.2.2.2.2.2.1 q hq).2 inferInstance
 
 /-- **A finite type ring map whose differentials have vanishing fibre at a prime `q` is unramified
 at `q`** (Stacks 00UV (7)): there is a `g ∉ q` with `R → S_g` unramified. Item (7) of
 `Algebra.unramified_and_gUnramified_properties`. -/
 @[stacks 00UV "Item (7), the `unramified` version, exported from
 `Algebra.unramified_and_gUnramified_properties`."]
-public theorem Algebra.exists_unramified_away_of_subsingleton_fiber {R : Type u} [CommRing R]
+public theorem _root_.Stacks.Algebra.exists_unramified_away_of_subsingleton_fiber {R : Type u} [CommRing R]
     {S : Type v} [CommRing S] [Algebra R S] [FiniteType R S] (q : Ideal S) [q.IsPrime]
     (hq : Subsingleton (q.Fiber Ω[S⁄R])) : ∃ g ∉ q, Unramified R (Localization.Away g) :=
-  (unramified_and_gUnramified_properties.{u, v, 0}.2.2.2.2.2.2.1 q hq).1 inferInstance
+  (Stacks.Algebra.unramified_and_gUnramified_properties.{u, v, 0}.2.2.2.2.2.2.1 q hq).1 inferInstance
 
 /-- **A finite presentation ring map whose differentials have vanishing fibre at a prime `q` is
 G-unramified at `q`** (Stacks 00UV (7)): there is a `g ∉ q` with `R → S_g` G-unramified. Item (7)
 of `Algebra.unramified_and_gUnramified_properties`. -/
 @[stacks 00UV "Item (7), the `G-unramified` version, exported from
 `Algebra.unramified_and_gUnramified_properties`."]
-public theorem Algebra.exists_gUnramified_away_of_subsingleton_fiber {R : Type u} [CommRing R]
+public theorem _root_.Stacks.Algebra.exists_gUnramified_away_of_subsingleton_fiber {R : Type u} [CommRing R]
     {S : Type v} [CommRing S] [Algebra R S] [FinitePresentation R S] (q : Ideal S) [q.IsPrime]
-    (hq : Subsingleton (q.Fiber Ω[S⁄R])) : ∃ g ∉ q, GUnramified R (Localization.Away g) :=
-  (unramified_and_gUnramified_properties.{u, v, 0}.2.2.2.2.2.2.1 q hq).2 inferInstance
+    (hq : Subsingleton (q.Fiber Ω[S⁄R])) : ∃ g ∉ q, Stacks.Algebra.GUnramified R (Localization.Away g) :=
+  (Stacks.Algebra.unramified_and_gUnramified_properties.{u, v, 0}.2.2.2.2.2.2.1 q hq).2 inferInstance
 
 /-- **A finite type ring map whose fibre over `p` has differentials with vanishing stalk at a prime
 `q` of that fibre is unramified at `q`** (Stacks 00UV (8)): there is a `g` in `S` whose image in
@@ -1109,13 +1109,13 @@ public theorem Algebra.exists_gUnramified_away_of_subsingleton_fiber {R : Type u
 `Algebra.unramified_and_gUnramified_properties`. -/
 @[stacks 00UV "Item (8), the `unramified` version, exported from
 `Algebra.unramified_and_gUnramified_properties`."]
-public theorem Algebra.exists_unramified_away_of_subsingleton_localizedModule_of_fiber
+public theorem _root_.Stacks.Algebra.exists_unramified_away_of_subsingleton_localizedModule_of_fiber
     {R : Type u} [CommRing R] {S : Type v} [CommRing S] [Algebra R S] [FiniteType R S]
     (p : Ideal R) [p.IsPrime] (q : Ideal (p.Fiber S)) [q.IsPrime]
     (hq : Subsingleton (LocalizedModule q.primeCompl Ω[p.Fiber S⁄p.ResidueField])) :
     ∃ g : S, Algebra.TensorProduct.includeRight (R := R) (A := p.ResidueField) g ∉ q ∧
       Unramified R (Localization.Away g) :=
-  (unramified_and_gUnramified_properties.{u, v, 0}.2.2.2.2.2.2.2.1 p q hq).1 inferInstance
+  (Stacks.Algebra.unramified_and_gUnramified_properties.{u, v, 0}.2.2.2.2.2.2.2.1 p q hq).1 inferInstance
 
 /-- **A finite presentation ring map whose fibre over `p` has differentials with vanishing stalk at
 a prime `q` of that fibre is G-unramified at `q`** (Stacks 00UV (8)): there is a `g` in `S` whose
@@ -1123,13 +1123,13 @@ image in `κ(p) ⊗_R S` avoids `q` and with `R → S_g` G-unramified. Item (8) 
 `Algebra.unramified_and_gUnramified_properties`. -/
 @[stacks 00UV "Item (8), the `G-unramified` version, exported from
 `Algebra.unramified_and_gUnramified_properties`."]
-public theorem Algebra.exists_gUnramified_away_of_subsingleton_localizedModule_of_fiber
+public theorem _root_.Stacks.Algebra.exists_gUnramified_away_of_subsingleton_localizedModule_of_fiber
     {R : Type u} [CommRing R] {S : Type v} [CommRing S] [Algebra R S] [FinitePresentation R S]
     (p : Ideal R) [p.IsPrime] (q : Ideal (p.Fiber S)) [q.IsPrime]
     (hq : Subsingleton (LocalizedModule q.primeCompl Ω[p.Fiber S⁄p.ResidueField])) :
     ∃ g : S, Algebra.TensorProduct.includeRight (R := R) (A := p.ResidueField) g ∉ q ∧
-      GUnramified R (Localization.Away g) :=
-  (unramified_and_gUnramified_properties.{u, v, 0}.2.2.2.2.2.2.2.1 p q hq).2 inferInstance
+      Stacks.Algebra.GUnramified R (Localization.Away g) :=
+  (Stacks.Algebra.unramified_and_gUnramified_properties.{u, v, 0}.2.2.2.2.2.2.2.1 p q hq).2 inferInstance
 
 /-- **A finite type ring map whose fibre over `p` has differentials with vanishing fibre at a prime
 `q` of that fibre is unramified at `q`** (Stacks 00UV (9)): there is a `g` in `S` whose image in
@@ -1137,13 +1137,13 @@ public theorem Algebra.exists_gUnramified_away_of_subsingleton_localizedModule_o
 `Algebra.unramified_and_gUnramified_properties`. -/
 @[stacks 00UV "Item (9), the `unramified` version, exported from
 `Algebra.unramified_and_gUnramified_properties`."]
-public theorem Algebra.exists_unramified_away_of_subsingleton_fiber_of_fiber {R : Type u}
+public theorem _root_.Stacks.Algebra.exists_unramified_away_of_subsingleton_fiber_of_fiber {R : Type u}
     [CommRing R] {S : Type v} [CommRing S] [Algebra R S] [FiniteType R S] (p : Ideal R)
     [p.IsPrime] (q : Ideal (p.Fiber S)) [q.IsPrime]
     (hq : Subsingleton (q.Fiber Ω[p.Fiber S⁄p.ResidueField])) :
     ∃ g : S, Algebra.TensorProduct.includeRight (R := R) (A := p.ResidueField) g ∉ q ∧
       Unramified R (Localization.Away g) :=
-  (unramified_and_gUnramified_properties.{u, v, 0}.2.2.2.2.2.2.2.2.1 p q hq).1 inferInstance
+  (Stacks.Algebra.unramified_and_gUnramified_properties.{u, v, 0}.2.2.2.2.2.2.2.2.1 p q hq).1 inferInstance
 
 /-- **A finite presentation ring map whose fibre over `p` has differentials with vanishing fibre at
 a prime `q` of that fibre is G-unramified at `q`** (Stacks 00UV (9)): there is a `g` in `S` whose
@@ -1151,75 +1151,75 @@ image in `κ(p) ⊗_R S` avoids `q` and with `R → S_g` G-unramified. Item (9) 
 `Algebra.unramified_and_gUnramified_properties`. -/
 @[stacks 00UV "Item (9), the `G-unramified` version, exported from
 `Algebra.unramified_and_gUnramified_properties`."]
-public theorem Algebra.exists_gUnramified_away_of_subsingleton_fiber_of_fiber {R : Type u}
+public theorem _root_.Stacks.Algebra.exists_gUnramified_away_of_subsingleton_fiber_of_fiber {R : Type u}
     [CommRing R] {S : Type v} [CommRing S] [Algebra R S] [FinitePresentation R S] (p : Ideal R)
     [p.IsPrime] (q : Ideal (p.Fiber S)) [q.IsPrime]
     (hq : Subsingleton (q.Fiber Ω[p.Fiber S⁄p.ResidueField])) :
     ∃ g : S, Algebra.TensorProduct.includeRight (R := R) (A := p.ResidueField) g ∉ q ∧
-      GUnramified R (Localization.Away g) :=
-  (unramified_and_gUnramified_properties.{u, v, 0}.2.2.2.2.2.2.2.2.1 p q hq).2 inferInstance
+      Stacks.Algebra.GUnramified R (Localization.Away g) :=
+  (Stacks.Algebra.unramified_and_gUnramified_properties.{u, v, 0}.2.2.2.2.2.2.2.2.1 p q hq).2 inferInstance
 
 /-- **Being unramified is local on the target**: if `s ⊆ S` generates the unit ideal and `R → S_g`
 is unramified for every `g ∈ s`, then `R → S` is unramified (Stacks 00UV (10)); item (10) of
 `Algebra.unramified_and_gUnramified_properties`. -/
 @[stacks 00UV "Item (10), the `unramified` version, exported from
 `Algebra.unramified_and_gUnramified_properties`."]
-public theorem Algebra.Unramified.of_span_eq_top {R : Type u} [CommRing R] {S : Type v}
+public theorem _root_.Stacks.Algebra.Unramified.of_span_eq_top {R : Type u} [CommRing R] {S : Type v}
     [CommRing S] [Algebra R S] {s : Set S} (hs : Ideal.span s = ⊤)
     (H : ∀ g ∈ s, Unramified R (Localization.Away g)) : Unramified R S :=
-  (unramified_and_gUnramified_properties.{u, v, 0}.2.2.2.2.2.2.2.2.2.1 s hs).1 H
+  (Stacks.Algebra.unramified_and_gUnramified_properties.{u, v, 0}.2.2.2.2.2.2.2.2.2.1 s hs).1 H
 
 /-- **Being G-unramified is local on the target**: if `s ⊆ S` generates the unit ideal and
 `R → S_g` is G-unramified for every `g ∈ s`, then `R → S` is G-unramified (Stacks 00UV (10));
 item (10) of `Algebra.unramified_and_gUnramified_properties`. -/
 @[stacks 00UV "Item (10), the `G-unramified` version, exported from
 `Algebra.unramified_and_gUnramified_properties`."]
-public theorem Algebra.GUnramified.of_span_eq_top {R : Type u} [CommRing R] {S : Type v}
+public theorem _root_.Stacks.Algebra.GUnramified.of_span_eq_top {R : Type u} [CommRing R] {S : Type v}
     [CommRing S] [Algebra R S] {s : Set S} (hs : Ideal.span s = ⊤)
-    (H : ∀ g ∈ s, GUnramified R (Localization.Away g)) : GUnramified R S :=
-  (unramified_and_gUnramified_properties.{u, v, 0}.2.2.2.2.2.2.2.2.2.1 s hs).2 H
+    (H : ∀ g ∈ s, Stacks.Algebra.GUnramified R (Localization.Away g)) : Stacks.Algebra.GUnramified R S :=
+  (Stacks.Algebra.unramified_and_gUnramified_properties.{u, v, 0}.2.2.2.2.2.2.2.2.2.1 s hs).2 H
 
 /-- **A ring map unramified at every prime of the target is unramified** (Stacks 00UV (11));
 item (11) of `Algebra.unramified_and_gUnramified_properties`. -/
 @[stacks 00UV "Item (11), the `unramified` version, exported from
 `Algebra.unramified_and_gUnramified_properties`."]
-public theorem Algebra.Unramified.of_forall_prime {R : Type u} [CommRing R] {S : Type v}
+public theorem _root_.Stacks.Algebra.Unramified.of_forall_prime {R : Type u} [CommRing R] {S : Type v}
     [CommRing S] [Algebra R S]
     (H : ∀ (q : Ideal S) [q.IsPrime], ∃ g ∉ q, Unramified R (Localization.Away g)) :
     Unramified R S :=
-  unramified_and_gUnramified_properties.{u, v, 0}.2.2.2.2.2.2.2.2.2.2.1.1 H
+  Stacks.Algebra.unramified_and_gUnramified_properties.{u, v, 0}.2.2.2.2.2.2.2.2.2.2.1.1 H
 
 /-- **A ring map G-unramified at every prime of the target is G-unramified** (Stacks 00UV (11));
 item (11) of `Algebra.unramified_and_gUnramified_properties`. -/
 @[stacks 00UV "Item (11), the `G-unramified` version, exported from
 `Algebra.unramified_and_gUnramified_properties`."]
-public theorem Algebra.GUnramified.of_forall_prime {R : Type u} [CommRing R] {S : Type v}
+public theorem _root_.Stacks.Algebra.GUnramified.of_forall_prime {R : Type u} [CommRing R] {S : Type v}
     [CommRing S] [Algebra R S]
-    (H : ∀ (q : Ideal S) [q.IsPrime], ∃ g ∉ q, GUnramified R (Localization.Away g)) :
-    GUnramified R S :=
-  unramified_and_gUnramified_properties.{u, v, 0}.2.2.2.2.2.2.2.2.2.2.1.2 H
+    (H : ∀ (q : Ideal S) [q.IsPrime], ∃ g ∉ q, Stacks.Algebra.GUnramified R (Localization.Away g)) :
+    Stacks.Algebra.GUnramified R S :=
+  Stacks.Algebra.unramified_and_gUnramified_properties.{u, v, 0}.2.2.2.2.2.2.2.2.2.2.1.2 H
 
 /-- **A G-unramified ring map is a base change of a G-unramified map over a finite type
 `ℤ`-algebra** (Stacks 00UV (12)): there are a subring `R₀ ⊆ R` of finite type over `ℤ` and a
 G-unramified `R₀`-algebra `S₀` with `S ≃ R ⊗_{R₀} S₀` as `R`-algebras. Item (12) of
 `Algebra.unramified_and_gUnramified_properties`. -/
 @[stacks 00UV "Item (12), exported from `Algebra.unramified_and_gUnramified_properties`."]
-public theorem Algebra.GUnramified.exists_finiteType_int_baseChange {R : Type u} [CommRing R]
-    {S : Type v} [CommRing S] [Algebra R S] [GUnramified R S] :
+public theorem _root_.Stacks.Algebra.GUnramified.exists_finiteType_int_baseChange {R : Type u} [CommRing R]
+    {S : Type v} [CommRing S] [Algebra R S] [Stacks.Algebra.GUnramified R S] :
     ∃ (R₀ : Subring R) (S₀ : Type u) (_ : CommRing S₀) (_ : Algebra R₀ S₀),
-      FiniteType ℤ R₀ ∧ GUnramified R₀ S₀ ∧ Nonempty (S ≃ₐ[R] R ⊗[R₀] S₀) :=
-  unramified_and_gUnramified_properties.{u, v, 0}.2.2.2.2.2.2.2.2.2.2.2.1 inferInstance
+      FiniteType ℤ R₀ ∧ Stacks.Algebra.GUnramified R₀ S₀ ∧ Nonempty (S ≃ₐ[R] R ⊗[R₀] S₀) :=
+  Stacks.Algebra.unramified_and_gUnramified_properties.{u, v, 0}.2.2.2.2.2.2.2.2.2.2.2.1 inferInstance
 
 /-- **An unramified ring map is a quotient of a base change of an unramified map over a finite type
 `ℤ`-algebra** (Stacks 00UV (13)): there are a subring `R₀ ⊆ R` of finite type over `ℤ` and an
 unramified `R₀`-algebra `S₀` with a surjection `R ⊗_{R₀} S₀ → S` of `R`-algebras. Item (13) of
 `Algebra.unramified_and_gUnramified_properties`. -/
 @[stacks 00UV "Item (13), exported from `Algebra.unramified_and_gUnramified_properties`."]
-public theorem Algebra.Unramified.exists_finiteType_int_surjective {R : Type u} [CommRing R]
+public theorem _root_.Stacks.Algebra.Unramified.exists_finiteType_int_surjective {R : Type u} [CommRing R]
     {S : Type v} [CommRing S] [Algebra R S] [Unramified R S] :
     ∃ (R₀ : Subring R) (S₀ : Type u) (_ : CommRing S₀) (_ : Algebra R₀ S₀)
       (f : (R ⊗[R₀] S₀) →ₐ[R] S),
       FiniteType ℤ R₀ ∧ Unramified R₀ S₀ ∧ Function.Surjective f :=
-  unramified_and_gUnramified_properties.{u, v, 0}.2.2.2.2.2.2.2.2.2.2.2.2 inferInstance
+  Stacks.Algebra.unramified_and_gUnramified_properties.{u, v, 0}.2.2.2.2.2.2.2.2.2.2.2.2 inferInstance
 
 end

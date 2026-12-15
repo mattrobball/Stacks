@@ -67,7 +67,7 @@ universe u v w r
 
 namespace Stacks.ModuleSheaf
 
-open AlgebraicGeometry.ProEtale (adicQuotientModuleSystem ofHom_comp_adicQuotient_transitionMap)
+open _root_.Stacks.AlgebraicGeometry.ProEtale (adicQuotientModuleSystem ofHom_comp_adicQuotient_transitionMap)
 
 variable {C : Type u} [Category.{v} C] (J : GrothendieckTopology C) [HasTerminal C]
   (Λ : Type r) [CommRing Λ] [IsNoetherianRing Λ] (I : Ideal Λ)
@@ -90,7 +90,7 @@ theorem isMittagLeffler_isoTower_constantAdicQuotientTower
       ((M : Type (max u v w)) ⧸ (I ^ n • ⊤ : Submodule Λ (M : Type (max u v w)))))
     (hMcompl : Module.Finite (AdicCompletion I Λ)
       (AdicCompletion I (M : Type (max u v w)))) :
-    (Functor.isoTower (constantAdicQuotientTower J Λ I M) (constantAdicQuotientTower J Λ I M)
+    (CategoryTheory.Functor.isoTower (constantAdicQuotientTower J Λ I M) (constantAdicQuotientTower J Λ I M)
       (epi_constantAdicQuotientTower_map J Λ I M)
       (descendsIsos_constantAdicQuotientTower_self J Λ I M)).IsMittagLeffler := by
   have := hMcompl
@@ -130,7 +130,7 @@ theorem nonempty_natIso_constantAdicQuotientTower_of_isConstant
       (AdicCompletion I (M : Type (max u v w))))
     (hMiso : ∀ n : ℕ, Nonempty ((constantAdicQuotientTower J Λ I M).obj (op n) ≅ Q.obj (op n))) :
     Nonempty (constantAdicQuotientTower J Λ I M ≅ Q) :=
-  Functor.nonempty_natIso_of_isMittagLeffler_isoTower (constantAdicQuotientTower J Λ I M) Q
+  CategoryTheory.Functor.nonempty_natIso_of_isMittagLeffler_isoTower (constantAdicQuotientTower J Λ I M) Q
     (epi_constantAdicQuotientTower_map J Λ I M)
     (descendsIsos_constantAdicQuotientTower_self J Λ I M)
     (descendsIsos_constantAdicQuotientTower J Λ I M F Q q hq)

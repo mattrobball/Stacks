@@ -65,12 +65,13 @@ finitely many sections of `ℐ_d` over `T` whose readings generate `ℱ'`.
 * [Stacks Project, Tag 085L](https://stacks.math.columbia.edu/tag/085L)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasWeakSheafify_over
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsLocallyBijective_over
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite TensorProduct
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite _root_.TensorProduct
 open Stacks.AlgebraicGeometry.RelativeProj
 open Stacks.AlgebraicGeometry.RelativeProjQcohSheaf
 open Stacks.AlgebraicGeometry.RelativeProjBaseChangeTwist
@@ -78,8 +79,9 @@ open Stacks.AlgebraicGeometry.RelativeProjBaseChangeTwist
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
-variable {X : Scheme.{u}} [IsAffine X]
+variable {X : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsAffine X]
 
 /-- **Over an affine scheme a global section of the image of a morphism of quasi-coherent
 modules is the image of a global section**: the corestriction to the image is an epimorphism of
@@ -90,12 +92,12 @@ theorem exists_app_top_eq_of_mem_imageSubmodule {M N : X.Modules} [M.IsQuasicohe
   have : ((imageSubmodule p).toSheafOfModules : X.Modules).IsQuasicoherent :=
     isQuasicoherent_imageSubmodule p
   obtain ⟨c, hc⟩ := surjective_app_of_epi_of_isAffineOpen (toImageSubmodule p)
-    (isAffineOpen_top X) ⟨x, hx⟩
+    (AlgebraicGeometry.isAffineOpen_top X) ⟨x, hx⟩
   refine ⟨c, ?_⟩
   have h := congrArg (fun χ : M ⟶ N => χ.app ⊤ c) (toImageSubmodule_comp_subι p)
   exact h.symm.trans (congrArg Subtype.val hc)
 
-omit [IsAffine X] in
+omit [AlgebraicGeometry.IsAffine X] in
 /-- **The global sections of a submodule `A` lie in those of `B` as soon as a set generating them
 does.** -/
 theorem obj_top_le_of_span_eq_top {M : X.Modules} {A B : M.Submodule}
@@ -119,16 +121,17 @@ theorem obj_top_le_of_span_eq_top {M : X.Modules} {A B : M.Submodule}
 end AlgebraicGeometry
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S} {X : AlgebraicSpaces B S hS}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S} {X : AlgebraicSpaces B S hS}
 
 /-- **Over an affine étale chart `V = (T, v)` the global sections of `v^*G` are the unit sections
 of `G(V)`**, for `G` quasi-coherent: the unit section is the base-change comparison
 `Γ(T) ⊗_{𝒪(V)} G(V) ⟶ Γ(T, v^*G)` of Descent 03DX (2), whose coefficient map is bijective,
 precomposed with `g ↦ 1 ⊗ g`. -/
 theorem bijective_modulePullbackUnitSection_selfOpensChartDiagram_top (V : SmallEtale B S hS X.obj)
-    (hV : IsAffine ((BigFppfOver.toScheme B S hS).obj V.obj.left))
-    (G : Modules.{u, u} B S hS X.obj X.property) (hG : G.IsQuasicoherentOnSite) :
+    (hV : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj V.obj.left))
+    (G : Modules.{u, u} B S hS X.obj X.property) (hG : (SheafOfModules.IsQuasicoherentOnSite G)) :
     Function.Bijective (modulePullbackUnitSection B S hS (pointHom V.obj.hom) G
       (selfOpensChartDiagram V ⊤)) := by
   let := chartDiagramAlgebra B S hS (pointHom V.obj.hom) (selfOpensChartDiagram V ⊤)
@@ -188,8 +191,8 @@ theorem chartOpenReading_heq_modulePullbackUnitSection
 quasi-coherent submodule of finite type** of the target: it is isomorphic to the source. -/
 theorem isQuasicoherentOnSite_and_isFiniteType_monoRangeSubmodule
     {G P : Modules.{u, u} B S hS X.obj X.property} (φ : G ⟶
-        P) [Mono φ] (hq : G.IsQuasicoherentOnSite)
-    (hf : G.IsFiniteTypeOnSite) :
+        P) [Mono φ] (hq : (SheafOfModules.IsQuasicoherentOnSite G))
+    (hf : (SheafOfModules.IsFiniteTypeOnSite G)) :
     SheafOfModules.IsQuasicoherentOnSite
         (Stacks.SheafOfModules.ImageSubsheaf.monoRangeSubmodule φ).toSheafOfModules ∧
       SheafOfModules.IsFiniteType
@@ -231,8 +234,8 @@ theorem mem_of_heq_zariskiImage {x : M.val.obj (op ⊤)}
 /-- **Over an affine scheme point, a global section of the Zariski image of `φ : G ⟶ N` is a
 value of `φ`** on a global section, for `G` and `N` quasi-coherent; stated for any submodule `K`
 identified with that image. -/
-theorem exists_heq_of_mem_zariskiImage (hT : IsAffine ((BigFppfOver.toScheme B S hS).obj T))
-    (hG : G.IsQuasicoherentOnSite) (hN : N.IsQuasicoherentOnSite) {x : M.val.obj (op ⊤)}
+theorem exists_heq_of_mem_zariskiImage (hT : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj T))
+    (hG : (SheafOfModules.IsQuasicoherentOnSite G)) (hN : (SheafOfModules.IsQuasicoherentOnSite N)) {x : M.val.obj (op ⊤)}
     (hx : x ∈ K.toSubmodule.obj (op ⊤)) :
     ∃ c : G.val.obj (op ((selfOpensFunctor B S hS T).obj ⊤)),
       HEq x (φ.val.app (op ((selfOpensFunctor B S hS T).obj ⊤)) c) := by
@@ -248,6 +251,7 @@ end ZariskiImage
 end AlgebraicGeometry.Space
 
 namespace AlgebraicGeometry.Space.RelativeProjSituation
+open scoped _root_.AlgebraicGeometry
 
 open Stacks.AlgebraicGeometry.RelativeProjGradedIdeal
 
@@ -302,8 +306,8 @@ theorem mem_pointZariskiImageSubmodule_of_heq_chartOpenReading {d : ℤ}
 are the readings of the sections of `ℱ` over `V`**, for `ℱ` quasi-coherent, up to the two
 spellings of the sections of `(v^*𝒜)_d`. -/
 theorem exists_heq_chartOpenReading_of_mem_pointZariskiImageSubmodule
-    (hV : IsAffine ((BigFppfOver.toScheme s.site s.base s.containsBase).obj V.obj.left)) {d : ℤ}
-    (ℱ : (s.algebra.piece d).Submodule) (hℱ : ℱ.toSheafOfModules.IsQuasicoherentOnSite)
+    (hV : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme s.site s.base s.containsBase).obj V.obj.left)) {d : ℤ}
+    (ℱ : (s.algebra.piece d).Submodule) (hℱ : (SheafOfModules.IsQuasicoherentOnSite ℱ.toSheafOfModules))
     {x : ((s.shrink.pointAlgebra V.obj.left V.obj.hom).piece d).val.obj (op ⊤)}
     (hx : x ∈ (s.pointZariskiImageSubmodule (T := V.obj.left) V.obj.hom ℱ).toSubmodule.obj
       (op ⊤)) :
@@ -326,7 +330,7 @@ theorem exists_heq_chartOpenReading_of_mem_pointZariskiImageSubmodule
 `ℱ' ⊆ (v^*𝒜)_d` lies in the image `𝒢` of `v^*ℱ` as soon as a set generating its global sections
 consists of readings of sections of `ℱ` over `V`. -/
 theorem le_pointZariskiImageSubmodule_of_span_eq_top
-    (hV : IsAffine ((BigFppfOver.toScheme s.site s.base s.containsBase).obj V.obj.left)) {d : ℤ}
+    (hV : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme s.site s.base s.containsBase).obj V.obj.left)) {d : ℤ}
     (ℱ' : ((s.shrink.pointAlgebra V.obj.left V.obj.hom).piece d).Submodule)
     (hℱ'q : ℱ'.toSheafOfModules.IsQuasicoherent) (ℱ : (s.algebra.piece d).Submodule)
     (gens : Set Γ((show ((BigFppfOver.toScheme s.shrink.site s.shrink.base
@@ -337,7 +341,7 @@ theorem le_pointZariskiImageSubmodule_of_span_eq_top
       chartOpenReading s.shrink.algebra V ⊤ d
         ((s.smallAlgebraPieceIso d).inv.val.app (op V) b) = ℱ'.ι.val.app (op ⊤) w) :
     ℱ' ≤ s.pointZariskiImageSubmodule (T := V.obj.left) V.obj.hom ℱ := by
-  have : IsAffine ((BigFppfOver.toScheme s.site s.base s.containsBase).obj V.obj.left) := hV
+  have : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme s.site s.base s.containsBase).obj V.obj.left) := hV
   have := hℱ'q
   refine Scheme.Modules.submodule_le_of_obj_top_le
     (obj_top_le_of_span_eq_top gens hgens fun w hw => ?_)
@@ -348,7 +352,7 @@ theorem le_pointZariskiImageSubmodule_of_span_eq_top
 finite type `ℱ' ⊆ (v^*𝒜)_d` has a finite set of global sections such that `ℱ'` lies in the image
 `𝒢` of `v^*ℱ` for every `ℱ` whose sections over `V` read to all of them. -/
 theorem exists_finset_le_pointZariskiImageSubmodule
-    (hV : IsAffine ((BigFppfOver.toScheme s.site s.base s.containsBase).obj V.obj.left)) {d : ℤ}
+    (hV : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme s.site s.base s.containsBase).obj V.obj.left)) {d : ℤ}
     (ℱ' : ((s.shrink.pointAlgebra V.obj.left V.obj.hom).piece d).Submodule)
     (hℱ'q : ℱ'.toSheafOfModules.IsQuasicoherent)
     (hℱ'f : SheafOfModules.IsFiniteType.{u, u, u} ℱ'.toSheafOfModules) :
@@ -359,14 +363,14 @@ theorem exists_finset_le_pointZariskiImageSubmodule
             ((s.smallAlgebraPieceIso d).inv.val.app (op V) b) = w) →
           ℱ' ≤ s.pointZariskiImageSubmodule (T := V.obj.left) V.obj.hom ℱ := by
   classical
-  have : IsAffine ((BigFppfOver.toScheme s.shrink.site s.shrink.base s.shrink.containsBase).obj
+  have : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme s.shrink.site s.shrink.base s.shrink.containsBase).obj
     V.obj.left) := hV
   have hfin :=
     @Stacks.AlgebraicGeometry.FiniteTypeSubmodule.module_finite_sections_of_isFiniteType_restrict
       ((BigFppfOver.toScheme s.shrink.site s.shrink.base s.shrink.containsBase).obj V.obj.left)
       (show ((BigFppfOver.toScheme s.shrink.site s.shrink.base s.shrink.containsBase).obj
-        V.obj.left).Modules from ℱ'.toSheafOfModules) hℱ'q ⊤ (isAffineOpen_top _)
-      (@Stacks.AlgebraicGeometry.CoherentTFAE.isFiniteType_restrict _ _ (⊤ : Scheme.Opens _).ι _
+        V.obj.left).Modules from ℱ'.toSheafOfModules) hℱ'q ⊤ (AlgebraicGeometry.isAffineOpen_top _)
+      (@Stacks.AlgebraicGeometry.CoherentTFAE.isFiniteType_restrict _ _ (⊤ : AlgebraicGeometry.Scheme.Opens _).ι _
         ℱ'.toSheafOfModules hℱ'f)
   obtain ⟨S, hS⟩ := hfin.fg_top
   refine ⟨S.image (fun x => ℱ'.ι.val.app (op ⊤) x), fun w hw => ?_, fun ℱ h => ?_⟩
@@ -381,17 +385,17 @@ carried into `ℐ_d` by the comparison of the re-presented algebra. -/
 theorem pointZariskiImageSubmodule_le_twistKer
     {Z : (BigFppfOver s.site s.base s.containsBase)ᵒᵖ ⥤ Type u} {i : Z ⟶ s.relativeProjFunctor}
     (hi : IsClosedImmersion s.site s.base s.containsBase i)
-    (hV : IsAffine ((BigFppfOver.toScheme s.site s.base s.containsBase).obj V.obj.left))
+    (hV : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme s.site s.base s.containsBase).obj V.obj.left))
     [_root_.AlgebraicGeometry.IsClosedImmersion (s.fibreClosedImmersion hi V.obj.left V.obj.hom)]
-    [QuasiCompact (relativeProj (s.shrink.pointAlgebra V.obj.left V.obj.hom)).toBase] {d : ℕ}
-    (ℱ : (s.algebra.piece (d : ℤ)).Submodule) (hℱ : ℱ.toSheafOfModules.IsQuasicoherentOnSite)
+    [AlgebraicGeometry.QuasiCompact (relativeProj (s.shrink.pointAlgebra V.obj.left V.obj.hom)).toBase] {d : ℕ}
+    (ℱ : (s.algebra.piece (d : ℤ)).Submodule) (hℱ : (SheafOfModules.IsQuasicoherentOnSite ℱ.toSheafOfModules))
     (h : ∀ b ∈ ℱ.obj (op V), s.IsChartEquation hi d V
       ((s.smallAlgebraPieceIso (d : ℤ)).inv.val.app (op V) b)) :
     s.pointZariskiImageSubmodule (T := V.obj.left) V.obj.hom ℱ ≤
       (twistKerGradedIdeal (s.shrink.pointAlgebra V.obj.left V.obj.hom)
         (Stacks.AlgebraicGeometry.GluedTwistAlgebra.twistDataOfGradedAlgebra _)
         (s.fibreClosedImmersion hi V.obj.left V.obj.hom)).piece (d : ℤ) := by
-  have : IsAffine ((BigFppfOver.toScheme s.site s.base s.containsBase).obj V.obj.left) := hV
+  have : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme s.site s.base s.containsBase).obj V.obj.left) := hV
   have := s.isQuasicoherent_pointZariskiImageSubmodule (T := V.obj.left) V.obj.hom ℱ hℱ
   refine Scheme.Modules.submodule_le_of_obj_top_le fun x hx => ?_
   obtain ⟨g, hg⟩ := s.exists_heq_chartOpenReading_of_mem_pointZariskiImageSubmodule V hV ℱ hℱ hx
@@ -421,17 +425,17 @@ theorem exists_finiteType_le_pointZariskiImageSubmodule
     (hi : IsClosedImmersion s.site s.base s.containsBase i)
     (hπ : IsQuasiCompact s.site s.base s.containsBase s.relativeProjπ)
     (V : SmallEtale s.shrink.site s.shrink.base s.shrink.containsBase s.shrink.space.obj)
-    (hV : IsAffine ((BigFppfOver.toScheme s.site s.base s.containsBase).obj V.obj.left))
+    (hV : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme s.site s.base s.containsBase).obj V.obj.left))
     [hiV : _root_.AlgebraicGeometry.IsClosedImmersion
         (s.fibreClosedImmersion hi V.obj.left V.obj.hom)]
-    [hπV : QuasiCompact (relativeProj (s.shrink.pointAlgebra V.obj.left V.obj.hom)).toBase] {d : ℕ}
+    [hπV : AlgebraicGeometry.QuasiCompact (relativeProj (s.shrink.pointAlgebra V.obj.left V.obj.hom)).toBase] {d : ℕ}
     (ℱ' : ((s.shrink.pointAlgebra V.obj.left V.obj.hom).piece (d : ℤ)).Submodule)
     (hℱ'q : ℱ'.toSheafOfModules.IsQuasicoherent)
     (hℱ'f : SheafOfModules.IsFiniteType.{u, u, u} ℱ'.toSheafOfModules)
     (hℱ'K : ℱ' ≤ (twistKerGradedIdeal (s.shrink.pointAlgebra V.obj.left V.obj.hom)
       (Stacks.AlgebraicGeometry.GluedTwistAlgebra.twistDataOfGradedAlgebra _)
       (s.fibreClosedImmersion hi V.obj.left V.obj.hom)).piece (d : ℤ)) :
-    ∃ (ℱ : (s.algebra.piece (d : ℤ)).Submodule) (_ : ℱ.toSheafOfModules.IsQuasicoherentOnSite),
+    ∃ (ℱ : (s.algebra.piece (d : ℤ)).Submodule) (_ : (SheafOfModules.IsQuasicoherentOnSite ℱ.toSheafOfModules)),
       SheafOfModules.IsFiniteType ℱ.toSheafOfModules ∧
         ℱ' ≤ s.pointZariskiImageSubmodule (T := V.obj.left) V.obj.hom ℱ ∧
           s.pointZariskiImageSubmodule (T := V.obj.left) V.obj.hom ℱ ≤
@@ -439,7 +443,7 @@ theorem exists_finiteType_le_pointZariskiImageSubmodule
               (Stacks.AlgebraicGeometry.GluedTwistAlgebra.twistDataOfGradedAlgebra _)
               (s.fibreClosedImmersion hi V.obj.left V.obj.hom)).piece (d : ℤ) := by
   classical
-  have : IsAffine ((BigFppfOver.toScheme s.site s.base s.containsBase).obj V.obj.left) := hV
+  have : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme s.site s.base s.containsBase).obj V.obj.left) := hV
   have := hℱ'q
   have := hℱ'f
   obtain ⟨gens, hgens, hgensle⟩ :=
@@ -477,7 +481,7 @@ theorem exists_finiteType_le_pointZariskiImageSubmodule
   obtain ⟨hℱq, hℱf⟩ := @isQuasicoherentOnSite_and_isFiniteType_monoRangeSubmodule s.site s.base
     s.containsBase s.space _ _ φ0 hφ0 hNq hNf
   obtain ⟨ℱ, hℱq, hℱf, hmem⟩ : ∃ ℱ : (s.algebra.piece (d : ℤ)).Submodule,
-      ℱ.toSheafOfModules.IsQuasicoherentOnSite ∧ SheafOfModules.IsFiniteType ℱ.toSheafOfModules ∧
+      (SheafOfModules.IsQuasicoherentOnSite ℱ.toSheafOfModules) ∧ SheafOfModules.IsFiniteType ℱ.toSheafOfModules ∧
         ∀ b : (s.algebra.piece (d : ℤ)).val.obj (op V),
           b ∈ ℱ.obj (op V) ↔ ∃ m, φ0.val.app (op V) m = b := ⟨_, hℱq, hℱf, fun _ => Iff.rfl⟩
   refine ⟨ℱ, hℱq, hℱf, hgensle ℱ fun w hw => ?_,
@@ -490,3 +494,4 @@ theorem exists_finiteType_le_pointZariskiImageSubmodule
 end AlgebraicGeometry.Space.RelativeProjSituation
 
 end
+end Stacks

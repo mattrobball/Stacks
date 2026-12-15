@@ -136,6 +136,7 @@ injectivity on spectra follows from it rather than in parallel with it.
 epimorphism of rings, tensor square, tower of algebras, field, prime spectrum, residue field
 -/
 
+namespace Stacks
 @[expose] public section
 
 universe u v
@@ -202,6 +203,7 @@ theorem CommRingCat.epi_tfae {R S : Type u} [CommRing R] [CommRing S] [Algebra R
   tfae_finish
 
 namespace Algebra.IsEpi
+open scoped _root_.Algebra _root_.Algebra.IsEpi
 
 /-- **An epimorphism of rings stays one over a larger base** (Stacks 04VR). If `A → B → C`
 are ring maps, `A → C` being the composite, and `A → C` is an epimorphism, then `B → C` is
@@ -218,7 +220,7 @@ theorem tower_top {A B C : Type*} [CommRing A] [CommRing B] [CommRing C]
     [Algebra A B] [Algebra A C] [Algebra B C] [IsScalarTower A B C] [Algebra.IsEpi A C] :
     Algebra.IsEpi B C :=
   (Algebra.isEpi_iff_forall_one_tmul_eq B C).mpr fun c ↦
-    congrArg (TensorProduct.mapOfCompatibleSMul B A B C C)
+    congrArg (_root_.Algebra.TensorProduct.mapOfCompatibleSMul B A B C C)
       ((Algebra.isEpi_iff_forall_one_tmul_eq A C).mp ‹Algebra.IsEpi A C› c)
 
 /-- An epimorphism of rings `k → S` out of a field `k` is surjective; equivalently, `S = k` or
@@ -239,7 +241,7 @@ theorem surjective_algebraMap_of_field {k S : Type*} [Field k] [Ring S] [Algebra
   have hφ1 : φ (1 : S) = 1 := by simpa using LinearMap.congr_fun hφ 1
   refine fun s ↦ ⟨φ s, ?_⟩
   simpa [hφ1, Algebra.algebraMap_eq_smul_one] using
-    congrArg (fun x ↦ TensorProduct.lid k S (φ.rTensor S x))
+    congrArg (fun x ↦ _root_.Algebra.TensorProduct.lid k S (φ.rTensor S x))
       ((Algebra.isEpi_iff_forall_one_tmul_eq k S).mp ‹Algebra.IsEpi k S› s).symm
 
 end Algebra.IsEpi
@@ -299,6 +301,7 @@ private theorem surjective_of_ringHom_ext {k : Type u} {L : Type v} [Field k] [C
 end Cancellation
 
 namespace PrimeSpectrum
+open scoped _root_.PrimeSpectrum
 
 section
 
@@ -352,7 +355,7 @@ prime `𝔮 ⊆ S` lying over a prime `𝔭 ⊆ R` the canonical residue field e
 epimorphisms. See the module docstring."]
 theorem comap_injective_and_residueFieldMap_bijective_of_isEpi
     {R S : Type*} [CommRing R] [CommRing S] [Algebra R S] [Algebra.IsEpi R S] :
-    Function.Injective (comap (algebraMap R S)) ∧
+    Function.Injective (PrimeSpectrum.comap (algebraMap R S)) ∧
       ∀ (p : Ideal R) [p.IsPrime] (q : Ideal S) [q.IsPrime] (h : p = q.comap (algebraMap R S)),
         Function.Bijective (Ideal.ResidueField.map p q (algebraMap R S) h) := by
   refine ⟨fun q₁ q₂ hq ↦ ?_, fun p _ q _ h ↦
@@ -764,3 +767,4 @@ theorem faithfullyFlat_epimorphism_isIso
   exact hσbij.comp (TensorProduct.rid R S).bijective
 
 end
+end Stacks

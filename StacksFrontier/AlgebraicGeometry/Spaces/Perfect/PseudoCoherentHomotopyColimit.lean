@@ -73,6 +73,7 @@ truncations and the derived colimit — is read at the given model directly.
 * [Stacks Project, Tag 0CRK](https://stacks.math.columbia.edu/tag/0CRK)
 -/
 
+namespace Stacks
 attribute [local instance 10000] AlgebraicGeometry.Space.modules_abelian
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify_over
@@ -83,14 +84,15 @@ attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsL
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Pretriangulated StacksDraft.DerivedModel
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.Pretriangulated StacksDraft.DerivedModel
 
 universe w w₁ w₂ u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
-  (hZ : B.Contains (⊤_ Scheme.{u}))
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
+  (hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u}))
 
 attribute [local instance] pointTopology smallEtaleRingedSite_hasSheafify
   smallEtaleRingedSite_wEqualsLocallyBijective smallEtaleRingedSite_hasSheafify_over
@@ -123,7 +125,7 @@ theorem isQuasiCompact_ι_openSubspacesOrderIso_symm_compl_univ :
     ⟨(Set.univ : Set (points B S hS X))ᶜ, isClosed_univ.isOpen_compl⟩ with hU
   have hP := isAlgebraicSpace_pullback B S hS g U.val.ι hZ' U.property.1 hX
   refine isQuasiCompactSpace_of_compactSpace_points B S hS hP ?_
-  have : IsEmpty (points B S hS (pullback g U.val.ι)) := ⟨fun p => by
+  have : IsEmpty (points B S hS (Limits.pullback g U.val.ι)) := ⟨fun p => by
     have hr : Set.range (pointsMap B S hS U.val.toFunctor U.val.ι) =
         (Set.univ : Set (points B S hS X))ᶜ :=
       range_openSubspacesOrderIso_symm B S hS X hX Set.univ isClosed_univ
@@ -164,7 +166,7 @@ theorem isHomotopyColimitWith_of_eventually_isIso_homology_modules
     (hc : ∀ n, F.map (homOfLE (Nat.le_succ n)) ≫ c (n + 1) = c n)
     (hiso : ∀ i : ℤ, ∃ N : ℕ, ∀ n : ℕ, N ≤ n →
       IsIso ((DerivedCategory.homologyFunctor (Modules.{u, u} B S hS X hX) i).map (c n))) :
-    IsHomotopyColimitWith F K c := by
+    CategoryTheory.Pretriangulated.IsHomotopyColimitWith F K c := by
   have := isGrothendieckAbelian_modules B S hS X hX
   have : HasColimitsOfShape ℕ (Modules.{u, u} B S hS X hX) :=
     hasColimitsOfShape_of_equivalence (AsSmall.equiv.{0, 0, u}).symm
@@ -173,11 +175,11 @@ theorem isHomotopyColimitWith_of_eventually_isIso_homology_modules
       (AsSmall.equiv.{0, 0, u}).symm
   obtain ⟨C, p, q, hT⟩ :=
     distinguished_cocone_triangle (Stacks.CountableCoproducts.oneSubShift F)
-  have hone : Stacks.CountableCoproducts.oneSubShift F ≫ Sigma.desc c = 0 := by
+  have hone : Stacks.CountableCoproducts.oneSubShift F ≫ Limits.Sigma.desc c = 0 := by
     refine Sigma.hom_ext _ _ fun n => ?_
     rw [← Category.assoc, Stacks.CountableCoproducts.ι_oneSubShift, Preadditive.sub_comp,
       Category.assoc, Sigma.ι_comp_desc, Sigma.ι_comp_desc, hc, sub_self, comp_zero]
-  obtain ⟨b, hb⟩ := Triangle.yoneda_exact₂ _ hT (Sigma.desc c) hone
+  obtain ⟨b, hb⟩ := Triangle.yoneda_exact₂ _ hT (Limits.Sigma.desc c) hone
   have hpb : ∀ n, Sigma.ι F.obj n ≫ p ≫ b = c n := fun n => by
     have := congrArg (fun φ => Sigma.ι F.obj n ≫ φ) hb
     simpa using this.symm
@@ -190,7 +192,7 @@ theorem isHomotopyColimitWith_of_eventually_isIso_homology_modules
         (Modules.{u, u} B S hS X hX)
         (J := ULift.{u} ℕ) i
       preservesColimitsOfShape_of_equiv (Discrete.equivalence Equiv.ulift) _
-    obtain ⟨e, he⟩ := exists_iso_colimit_of_isHomotopyColimit F H p q hT
+    obtain ⟨e, he⟩ := CategoryTheory.Pretriangulated.exists_iso_colimit_of_isHomotopyColimit F H p q hT
     obtain ⟨N, hN⟩ := hiso i
     let cK : Cocone (F ⋙ H) :=
       { pt := H.obj K
@@ -219,7 +221,7 @@ theorem isHomotopyColimitWith_of_eventually_isIso_homology_modules
     have : IsIso (colimit.desc (F ⋙ H) cK) :=
       inferInstanceAs (IsIso ((colimit.isColimit (F ⋙ H)).coconePointUniqueUpToIso hcK).hom)
     exact (isIso_comp_left_iff e.hom (H.map b)).1 (by rw [hfac]; infer_instance)
-  exact (IsHomotopyColimitWith.of_iso ⟨p, q, hT, fun _ => rfl⟩ (asIso b)).congr_coprojections
+  exact (CategoryTheory.Pretriangulated.IsHomotopyColimitWith.of_iso ⟨p, q, hT, fun _ => rfl⟩ (asIso b)).congr_coprojections
     fun n => by simpa using hpb n
 
 /-- **Approximation of a pseudo-coherent object by a perfect one**, at any model of `D(𝒪_X)`.
@@ -403,7 +405,7 @@ theorem isPseudoCoherent_iff_exists_isHomotopyColimitWith
         (∀ n, (smallEtaleRingedSite B S hS X hX).IsPerfect (F.obj n)) ∧
           (∀ n : ℕ,
             IsIso ((DerivedCategory.TStructure.t.truncGE (-((n : ℤ) + 1))).map (c n))) ∧
-            IsHomotopyColimitWith F K c := by
+            CategoryTheory.Pretriangulated.IsHomotopyColimitWith F K c := by
   have := hasColimitsOfShape_discrete_nat_derivedCategory_modules B S hS X hX
   constructor
   · intro hpc
@@ -444,3 +446,4 @@ theorem isPseudoCoherent_iff_exists_isHomotopyColimitWith
 end AlgebraicGeometry.Space
 
 end
+end Stacks

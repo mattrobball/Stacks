@@ -102,15 +102,17 @@ spaces because the universal property of Stacks 0602 is stated at them, are prod
   formally étale.
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-! ### The étale extension of a chart across a first-order thickening -/
 
@@ -141,7 +143,7 @@ theorem exists_etaleExtension_of_chart {X U W' V : AlgebraicSpaces B S hS}
     Stacks.Spaces.UniversalThickening.etaleExtendsAlongFirstOrderThickening B S hS W hW v hv
   obtain ⟨e, he⟩ : ∃ e : (W.preimage g.hom).toFunctor ≅ V.obj,
       e.hom ≫ v = W.fromPreimage g.hom :=
-    ⟨(Subfunctor.isPullback_preimage g.hom W).isoIsPullback _ _ hsq,
+    ⟨(CategoryTheory.Subfunctor.isPullback_preimage g.hom W).isoIsPullback _ _ hsq,
       IsPullback.isoIsPullback_hom_fst _ _ _ _⟩
   have hφFE : FormallyEtale φ.hom :=
     ((isEtale_iff_isLocallyOfFinitePresentation_and_formallyEtale B S hS
@@ -349,8 +351,8 @@ morphism `h : Z' ⟶ Y'` of clause (1) of Stacks 06BF carries `Z` into `Y`, whic
 `AlgebraicGeometry.Space.universalThickeningCompMap_restrict`. -/
 theorem le_universalThickeningCompFibreSubspace :
     Z ≤ (universalThickeningCompFibreSubspace B S hS i hZ hY hfac).val :=
-  have P := Subfunctor.isPullback_preimage (universalThickeningCompMap B S hS i hZ hY hfac).hom Y
-  Subfunctor.le_of_comp_eq_ι
+  have P := CategoryTheory.Subfunctor.isPullback_preimage (universalThickeningCompMap B S hS i hZ hY hfac).hom Y
+  CategoryTheory.Subfunctor.le_of_comp_eq_ι
     (P.lift i Z.ι (universalThickeningCompMap_restrict B S hS i hZ hY hfac).symm)
     (P.lift_snd _ _ _)
 
@@ -416,3 +418,4 @@ theorem exists_compatibleEtaleLocalization_of_fibreChart {V : AlgebraicSpaces B 
 end AlgebraicGeometry.Space
 
 end
+end Stacks

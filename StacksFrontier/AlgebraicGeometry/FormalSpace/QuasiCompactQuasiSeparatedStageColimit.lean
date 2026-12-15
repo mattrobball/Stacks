@@ -48,15 +48,17 @@ comparison of sheafification with universe lifting — is not needed.
 * [Stacks Project, Tag 0AJE](https://stacks.math.columbia.edu/tag/0AJE)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open Opposite CategoryTheory CategoryTheory.Limits
+open Opposite _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 namespace AlgebraicGeometry.FormalSpace
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 section Colimit
 
@@ -201,7 +203,7 @@ theorem injective_app_of_colimit_ι_comp
   intro a b hab
   let E := stageSubsheafDiagram B S hS c Z z hle
   obtain ⟨-, -, hbij, -⟩ :=
-    Sheaf.injective_and_bijective_colimit_post_sheafSections (BigFppfOver.topology B S hS) E W
+    CategoryTheory.Sheaf.injective_and_bijective_colimit_post_sheafSections (BigFppfOver.topology B S hS) E W
   have hpost := hbij (isQuasiCompactObject_over_of_compact_scheme B S hS W)
     (fun i j g => mono_stageSubsheafDiagram_map B S hS c Z z hle g)
   set G := E ⋙ (sheafSections (BigFppfOver.topology B S hS) (Type (u + 1))).obj (op W)
@@ -272,3 +274,4 @@ end Colimit
 end AlgebraicGeometry.FormalSpace
 
 end
+end Stacks

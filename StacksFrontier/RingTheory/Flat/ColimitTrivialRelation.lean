@@ -99,6 +99,7 @@ Morphisms of a preorder viewed as a category form a subsingleton, which is what 
 maps produced by `Concrete.isColimit_exists_of_rep_eq` be identified.
 -/
 
+namespace Stacks
 universe u
 
 open CategoryTheory Limits
@@ -113,6 +114,7 @@ public theorem Preorder.exists_forall_le_of_fintype {Λ : Type u} [Preorder Λ] 
   exact ⟨z, fun i => hz _ (Finset.mem_image_of_mem f (Finset.mem_univ i))⟩
 
 namespace Module
+open scoped _root_.Module
 
 /-- Transition maps of a diagram in a concrete category compose, whatever the chosen composite. -/
 private theorem map_map_apply {C : Type*} [Category C] {FC : C → C → Type*} {CC : C → Type*}
@@ -291,7 +293,7 @@ public theorem IsTrivialRelation.sum_tmul_eq_zero {R : Type*} [CommRing R] {I : 
     _ = 0 := by simp [hzero]
 
 /-- Every element of `I ⊗[R] M` is a combination of a generating family of `I`. -/
-public theorem _root_.TensorProduct.exists_sum_tmul_of_span_eq {R M : Type*} [CommRing R]
+public theorem _root_.Stacks.TensorProduct.exists_sum_tmul_of_span_eq {R M : Type*} [CommRing R]
     [AddCommGroup M] [Module R M] {I : Ideal R} {n : ℕ} (a : Fin n → I)
     (hspan : Ideal.span (Set.range fun k => (a k : R)) = I) (t : ↥I ⊗[R] M) :
     ∃ v : Fin n → M, t = ∑ k, (a k) ⊗ₜ[R] (v k) := by
@@ -371,7 +373,7 @@ public theorem sum_tmul_eq_zero_of_mem_ker_rTensor
     {p : ℕ} (w : Fin p → Fin n → M)
     (hwspan : ∀ v : Fin n → M, (∑ k, (a k : R) • v k = 0) →
       ∃ b : Fin p → S, ∀ k, v k = ∑ q, b q • w q k)
-    (htriv : ∀ q, IsTrivialRelation (fun k => (α k : R')) (fun k => f (w q k)))
+    (htriv : ∀ q, _root_.Module.IsTrivialRelation (fun k => (α k : R')) (fun k => f (w q k)))
     (t : ↥I ⊗[R] M) (ht : t ∈ LinearMap.ker (I.subtype.rTensor M)) :
     Φ t = 0 := by
   exact sum_tmul_eq_zero_of_vanishing_syzygies (S' := S') a hspan f α Φ hΦ w hwspan
@@ -461,7 +463,7 @@ This is `Module.IsTrivialRelation.sum_tmul_eq_zero` with the extra family `β` a
 the syzygy condition says the relation `(α, u)` is trivial. The extra family is what makes the
 certificate *unconditional* — see `Ideal.exists_tmul_vanishing_certificate`, where it is produced
 from nothing but the vanishing itself, at the cost of the `β_b` being unknown elements of `J`. -/
-public theorem _root_.Ideal.sum_tmul_eq_zero_of_vanishing_certificate
+public theorem _root_.Stacks.Ideal.sum_tmul_eq_zero_of_vanishing_certificate
     {A : Type*} [CommRing A] {X : Type*} [AddCommGroup X] [Module A X] (J : Ideal A)
     {n n' m : ℕ} (α : Fin n → ↥J) (u : Fin n → X) (β : Fin n' → ↥J) (Y : Fin m → X)
     (c : Fin n → Fin m → A) (d : Fin n' → Fin m → A)
@@ -504,7 +506,7 @@ generated, so `I` is first replaced by a finitely generated submodule containing
 the element already vanishes (`TensorProduct.eq_zero_of_fg_of_subtype_eq_zero`), and the generators
 of that submodule are the extra family `g`. Being finitary, the certificate descends along a
 filtered colimit; that is `Ideal.exists_hom_tmul_eq_zero_of_isColimit`. -/
-public theorem _root_.Ideal.exists_tmul_vanishing_certificate
+public theorem _root_.Stacks.Ideal.exists_tmul_vanishing_certificate
     {R : Type*} [CommRing R] {N : Type*} [AddCommGroup N] [Module R N] (I : Ideal R)
     {n : ℕ} (p : Fin n → R) (hp : ∀ k, p k ∈ I) (y : Fin n → N)
     (h : ∑ k, (⟨p k, hp k⟩ : ↥I) ⊗ₜ[R] y k = (0 : ↥I ⊗[R] N)) :
@@ -571,7 +573,7 @@ certificate of `Ideal.exists_tmul_vanishing_certificate` is produced from the va
 each of its finitely many witnesses and finitely many equations descends. The price is the extra
 family `g` of that certificate, whose members are unknown elements of `I`; it is for their sake
 that the ideal at the stage `j` has to be the whole inverse image `I_j`, not the image of `I_i`. -/
-public theorem _root_.Ideal.exists_hom_tmul_eq_zero_of_isColimit
+public theorem _root_.Stacks.Ideal.exists_hom_tmul_eq_zero_of_isColimit
     {R M : Type u} [CommRing R] [AddCommGroup M] [Module R M]
     {Λ : Type u} [Preorder Λ] [Nonempty Λ] [IsDirected Λ (· ≤ ·)]
     {A : Λ ⥤ CommRingCat.{u}} {N : Λ ⥤ AddCommGrpCat.{u}}
@@ -594,7 +596,7 @@ public theorem _root_.Ideal.exists_hom_tmul_eq_zero_of_isColimit
   classical
   -- the finitary certificate of the vanishing, over `R`
   obtain ⟨n', m, g, hgI, Y, c, d, h1, h2, h3⟩ :=
-    I.exists_tmul_vanishing_certificate (fun k => ((p k : R))) (fun k => (p k).property) u hzero
+    (Stacks.Ideal.exists_tmul_vanishing_certificate I (fun k => ((p k : R))) (fun k => (p k).property) u hzero)
   -- lift every witness of the certificate to a common stage `j₁ ≥ i`
   choose jg _hjg gg hgg using fun b : Fin n' => Concrete.exists_hom_ι_eq_of_isColimit A hR (g b) i
   choose jY _hjY yy hyy using fun l : Fin m => Concrete.exists_hom_ι_eq_of_isColimit N hM (Y l) i
@@ -681,10 +683,10 @@ public theorem _root_.Ideal.exists_hom_tmul_eq_zero_of_isColimit
     rw [show ((ρ.app j).hom (A.map g₁ (G b))) = (ρ.app j (A.map g₁ (G b)) : R) from rfl, hv]
     exact hgI b
   refine ⟨j, hh, hmem, ?_⟩
-  refine (I.comap (ρ.app j).hom).sum_tmul_eq_zero_of_vanishing_certificate
+  refine (Stacks.Ideal.sum_tmul_eq_zero_of_vanishing_certificate (I.comap (ρ.app j).hom)
     (fun k => ⟨A.map hh (a k), hmem k⟩) (fun k => N.map hh (w k))
     (fun b => ⟨A.map g₁ (G b), hmemG b⟩) (fun l => N.map g₁ (YY l))
-    (fun k l => A.map g₁ (C k l)) (fun b l => A.map g₁ (D b l)) ?_ ?_ ?_
+    (fun k l => A.map g₁ (C k l)) (fun b l => A.map g₁ (D b l))) ?_ ?_ ?_
   · intro k
     have key : N.map g₁ (N.map h₁ (w k)) = N.map g₁ (∑ l, C k l • YY l) := by
       rw [← map_map_apply N (f1 k) (homOfLE (hq1 k)) g₁ (N.map h₁ (w k)), hf1 k,
@@ -744,7 +746,7 @@ public theorem sum_tmul_eq_zero_of_mem_ker_rTensor'
 the analogue for `Ideal.exists_hom_tmul_eq_zero_of_isColimit` of
 `Module.IsTrivialRelation.mapOfSystem'`: it is what lets the finitely many stages produced for
 finitely many syzygies be replaced by a single stage dominating them all. -/
-public theorem _root_.Ideal.tmul_eq_zero_of_mapOfSystem
+public theorem _root_.Stacks.Ideal.tmul_eq_zero_of_mapOfSystem
     {R : Type u} [CommRing R] {Λ : Type u} [Preorder Λ]
     {A : Λ ⥤ CommRingCat.{u}} {N : Λ ⥤ AddCommGrpCat.{u}}
     (mod : ∀ i, Module (A.obj i) (N.obj i))
@@ -802,3 +804,4 @@ public theorem _root_.Ideal.tmul_eq_zero_of_mapOfSystem
   exact (map_map_apply A h g h' (a k)).symm
 
 end Module
+end Stacks

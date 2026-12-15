@@ -25,6 +25,7 @@ does for a group scheme pulled back along a morphism of base schemes.
   is the form in which a pseudo-torsor property transports.
 -/
 
+namespace Stacks
 @[expose] public section
 
 open CategoryTheory CartesianMonoidalCategory MonoidalCategory MonObj
@@ -32,6 +33,7 @@ open CategoryTheory CartesianMonoidalCategory MonoidalCategory MonObj
 universe v w
 
 namespace CategoryTheory.Functor.LaxMonoidal
+open scoped _root_.CategoryTheory.Functor _root_.CategoryTheory.Functor.LaxMonoidal
 
 /-- The module structure on `F.obj X` over a monoid structure `M'` on `F.obj M` obtained from a
 module structure on `X` over `M`, given that the unit and multiplication of `M'` are the images
@@ -123,3 +125,4 @@ lemma mapModObj_leftSMul {C D : Type*} [Category.{v} C] [CartesianMonoidalCatego
 end CategoryTheory.Functor.LaxMonoidal
 
 end
+end Stacks

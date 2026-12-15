@@ -35,41 +35,41 @@ the same trace, on the ℓ-adic and on the rational stalks.
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits AlgebraicGeometry AlgebraicGeometry.SmallEtale Opposite
+open CategoryTheory CategoryTheory.Limits AlgebraicGeometry _root_.Stacks.AlgebraicGeometry.SmallEtale Opposite
 
 universe u
 
 namespace Stacks.EtaleCohomology
 
-variable (B : BigEtaleSite.{u}) {X Y : B.Scheme} (f : X ⟶ Y) {ℓ : ℕ} [Fact ℓ.Prime]
+variable (B : AlgebraicGeometry.BigEtaleSite.{u}) {X Y : B.Scheme} (f : X ⟶ Y) {ℓ : ℕ} [Fact ℓ.Prime]
   [∀ (n : ℕ) (S T : B.Scheme) (f : T ⟶ S),
-    ((smallEtaleBaseChange B f).sheafPushforwardContinuous
+    ((AlgebraicGeometry.smallEtaleBaseChange B f).sheafPushforwardContinuous
       (ModuleCat.{u + 1} (ZMod (ℓ ^ (n + 1))))
-      (SmallEtale.topology B S.obj S.property)
-      (SmallEtale.topology B T.obj T.property)).IsRightAdjoint]
-  [∀ (n : ℕ) (T : B.Scheme) (V : SmallEtale B T.obj T.property),
-    HasWeakSheafify ((SmallEtale.topology B T.obj T.property).over V)
+      (topology B S.obj S.property)
+      (topology B T.obj T.property)).IsRightAdjoint]
+  [∀ (n : ℕ) (T : B.Scheme) (V : AlgebraicGeometry.SmallEtale B T.obj T.property),
+    HasWeakSheafify ((topology B T.obj T.property).over V)
       (ModuleCat.{u + 1} (ZMod (ℓ ^ (n + 1))))]
-  [∀ (n : ℕ) (T : B.Scheme), HasWeakSheafify (SmallEtale.topology B T.obj T.property)
+  [∀ (n : ℕ) (T : B.Scheme), HasWeakSheafify (topology B T.obj T.property)
     (ModuleCat.{u + 1} (ZMod (ℓ ^ (n + 1))))]
-  [IsNoetherian X.obj] [IsNoetherian Y.obj]
+  [AlgebraicGeometry.IsNoetherian X.obj] [AlgebraicGeometry.IsNoetherian Y.obj]
 
 /-- **The level-`n` stalks of `f⁻¹F` and of `F` intertwine the actions of an endomorphism of the
 geometric point.** -/
 public theorem finiteLevelStalkEnd_inverseImageFiniteLevelStalkIso_hom (F : LAdicSheaf B Y ℓ)
-    (x : GeometricPoint X.obj) (a : GeometricPoint.Hom x x) (n : ℕ) :
+    (x : AlgebraicGeometry.GeometricPoint X.obj) (a : AlgebraicGeometry.GeometricPoint.Hom x x) (n : ℕ) :
     finiteLevelStalkEnd B X ℓ (LAdicSheaf.inverseImage f F) a n ≫
         (inverseImageFiniteLevelStalkIso B f F x n).hom =
       (inverseImageFiniteLevelStalkIso B f F x n).hom ≫
         finiteLevelStalkEnd B Y ℓ F (a.mapHom (B.inclusion.map f)) n :=
   let : HasProducts.{u} (ModuleCat.{u + 1} (ZMod (ℓ ^ (n + 1)))) :=
     ⟨fun _ => ModuleCat.hasLimitsOfShape⟩
-  geometricPointStalkMap_comp_etaleStalkSmallEtalePullObjIso_hom B f x _ a (F.level n)
+  AlgebraicGeometry.geometricPointStalkMap_comp_etaleStalkSmallEtalePullObjIso_hom B f x _ a (F.level n)
 
 /-- **The ℓ-adic stalks of `f⁻¹F` and of `F` intertwine the actions of an endomorphism of the
 geometric point.** -/
-public theorem inverseImageStalkEquiv_stalkEnd (F : LAdicSheaf B Y ℓ) (x : GeometricPoint X.obj)
-    (a : GeometricPoint.Hom x x) (v : LAdicSheaf.stalk B X ℓ (LAdicSheaf.inverseImage f F) x) :
+public theorem inverseImageStalkEquiv_stalkEnd (F : LAdicSheaf B Y ℓ) (x : AlgebraicGeometry.GeometricPoint X.obj)
+    (a : AlgebraicGeometry.GeometricPoint.Hom x x) (v : LAdicSheaf.stalk B X ℓ (LAdicSheaf.inverseImage f F) x) :
     inverseImageStalkEquiv B f F x (LAdicSheaf.stalkEnd B X ℓ (LAdicSheaf.inverseImage f F) a v) =
       LAdicSheaf.stalkEnd B Y ℓ F (a.mapHom (B.inclusion.map f))
         (inverseImageStalkEquiv B f F x v) :=
@@ -78,7 +78,7 @@ public theorem inverseImageStalkEquiv_stalkEnd (F : LAdicSheaf B Y ℓ) (x : Geo
 
 /-- The same, as an identity of `ℤ_ℓ`-linear maps. -/
 public theorem inverseImageStalkEquiv_comp_stalkEnd (F : LAdicSheaf B Y ℓ)
-    (x : GeometricPoint X.obj) (a : GeometricPoint.Hom x x) :
+    (x : AlgebraicGeometry.GeometricPoint X.obj) (a : AlgebraicGeometry.GeometricPoint.Hom x x) :
     (inverseImageStalkEquiv B f F x).toLinearMap ∘ₗ
         LAdicSheaf.stalkEnd B X ℓ (LAdicSheaf.inverseImage f F) a =
       LAdicSheaf.stalkEnd B Y ℓ F (a.mapHom (B.inclusion.map f)) ∘ₗ
@@ -86,7 +86,7 @@ public theorem inverseImageStalkEquiv_comp_stalkEnd (F : LAdicSheaf B Y ℓ)
   LinearMap.ext (inverseImageStalkEquiv_stalkEnd B f F x a)
 
 /-- The rational stalks of `f⁻¹F` at `x̄` and of `F` at `f(x̄)`. -/
-public def rationalInverseImageStalkEquiv (F : LAdicSheaf B Y ℓ) (x : GeometricPoint X.obj) :
+public def rationalInverseImageStalkEquiv (F : LAdicSheaf B Y ℓ) (x : AlgebraicGeometry.GeometricPoint X.obj) :
     LAdicSheaf.rationalStalkLeft B X ℓ (LAdicSheaf.inverseImage f F) x ≃ₗ[Padic ℓ]
       LAdicSheaf.rationalStalkLeft B Y ℓ F (x.map (B.inclusion.map f)) :=
   (inverseImageStalkEquiv B f F x).baseChange (PadicInt ℓ) (Padic ℓ) _ _
@@ -94,7 +94,7 @@ public def rationalInverseImageStalkEquiv (F : LAdicSheaf B Y ℓ) (x : Geometri
 /-- **The rational stalks of `f⁻¹F` and of `F` intertwine the actions of an endomorphism of the
 geometric point.** -/
 public theorem rationalInverseImageStalkEquiv_rationalStalkEnd (F : LAdicSheaf B Y ℓ)
-    (x : GeometricPoint X.obj) (a : GeometricPoint.Hom x x) :
+    (x : AlgebraicGeometry.GeometricPoint X.obj) (a : AlgebraicGeometry.GeometricPoint.Hom x x) :
     (rationalInverseImageStalkEquiv B f F x).toLinearMap ∘ₗ
         LAdicSheaf.rationalStalkEnd B X ℓ (LAdicSheaf.inverseImage f F) a =
       LAdicSheaf.rationalStalkEnd B Y ℓ F (a.mapHom (B.inclusion.map f)) ∘ₗ
@@ -107,8 +107,8 @@ public theorem rationalInverseImageStalkEquiv_rationalStalkEnd (F : LAdicSheaf B
 
 /-- **The endomorphism of the geometric point has the same trace on the rational stalk of `f⁻¹F`
 at `x̄` as on that of `F` at `f(x̄)`.** -/
-public theorem trace_inverseImage_rationalStalkEnd (F : LAdicSheaf B Y ℓ) (x : GeometricPoint X.obj)
-    (a : GeometricPoint.Hom x x) :
+public theorem trace_inverseImage_rationalStalkEnd (F : LAdicSheaf B Y ℓ) (x : AlgebraicGeometry.GeometricPoint X.obj)
+    (a : AlgebraicGeometry.GeometricPoint.Hom x x) :
     LinearMap.trace (Padic ℓ) _
         (LAdicSheaf.rationalStalkEnd B X ℓ (LAdicSheaf.inverseImage f F) a) =
       LinearMap.trace (Padic ℓ) _

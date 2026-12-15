@@ -42,8 +42,8 @@ attribute [local instance] Sheaf.monoidalCategory isMonoidal_W_etaleModules
   HasDerivedCategory.standard
 
 variable (k : Type u) [Field k] [Fintype k] (Λ : Type) [CommRing Λ] [Finite Λ] (ψ : AddChar k Λ)
-  (B : BigEtaleSite.{u})
-  (p₀ : (finiteEtaleFiberFunctor (affineLineOrigin k)).obj (cover k (Polynomial k) Polynomial.X))
+  (B : AlgebraicGeometry.BigEtaleSite.{u})
+  (p₀ : (AlgebraicGeometry.finiteEtaleFiberFunctor (affineLineOrigin k)).obj (cover k (Polynomial k) Polynomial.X))
 
 local notation "𝔸f" => affineLineStructureMap k
 
@@ -55,7 +55,7 @@ theorem isExactTensorRight_fourierKernel :
 
 /-- **The Fourier transform** `Φ(K) = R pr₂!(pr₁⁻¹ K ⊗ μ⁻¹ L_ψ)` on `D⁺(𝔸¹_k, Λ)`, through a
 compactification `j` of `𝔸¹_k` over `Spec k`. -/
-abbrev fourierTransform (j : CompactificationOf (Over.mk 𝔸f)) :
+abbrev fourierTransform (j : AlgebraicGeometry.CompactificationOf (Over.mk 𝔸f)) :
     DerivedCategory.Plus (EtaleModules.{u, 0} Λ (Spec (.of (Polynomial k)))) ⥤
       DerivedCategory.Plus (EtaleModules.{u, 0} Λ (Spec (.of (Polynomial k)))) :=
   integralTransform Λ 𝔸f 𝔸f j ((etaleModuleInverseImage.{u, 0} Λ (affineLineMul k)).obj
@@ -74,8 +74,8 @@ include ψ in
 stalks, `Q_Δ = {x + u = 0}`: the kernel of the composite transform is `s⁻¹ L_ψ`, `s = t(x + u)`,
 which has no compactly supported cohomology off `Q_Δ` and is trivial on `Q_Δ`. -/
 theorem nonempty_fourierTransform_comp_iso (hψ : ∑ a : k, ψ a = 0)
-    (hq : IsUnit (Fintype.card k : Λ)) (j : CompactificationOf (Over.mk 𝔸f))
-    (jQ : CompactificationOf (Over.mk (tripleProduct₂₃ 𝔸f 𝔸f 𝔸f ≫ pullback.snd 𝔸f 𝔸f)))
+    (hq : IsUnit (Fintype.card k : Λ)) (j : AlgebraicGeometry.CompactificationOf (Over.mk 𝔸f))
+    (jQ : AlgebraicGeometry.CompactificationOf (Over.mk (tripleProduct₂₃ 𝔸f 𝔸f 𝔸f ≫ pullback.snd 𝔸f 𝔸f)))
     (F : EtaleModules.{u, 0} Λ (Spec (.of (Polynomial k))))
     (hF : ∀ (Ω : Type u) [Field Ω] [IsAlgClosed Ω] (w : Spec (.of Ω) ⟶ Spec (.of (Polynomial k))),
       Finite ((etaleModuleGlobalSections.{u, 0} Λ (Spec (.of Ω))).obj
@@ -105,14 +105,14 @@ theorem nonempty_fourierTransform_comp_iso (hψ : ∑ a : k, ψ a = 0)
     isExactTensorRight_of_isLocallyFreeEtaleModule (isLocallyFreeEtaleModule_inverseImage Λ _
       (isLocallyFreeEtaleModule_affineLineArtinSchreierSheaf k Λ ψ B p₀))
   -- compactness of the products
-  have : LocallyOfFiniteType 𝔸f := locallyOfFiniteType_specPolynomial k
+  have : LocallyOfFiniteType 𝔸f := AlgebraicGeometry.locallyOfFiniteType_specPolynomial k
   have : CompactSpace ↥(tripleProduct 𝔸f 𝔸f 𝔸f) :=
     QuasiCompact.compactSpace_of_compactSpace (fourierTripleCoords k)
   have : QuasiSeparatedSpace ↥(tripleProduct 𝔸f 𝔸f 𝔸f) :=
     quasiSeparatedSpace_of_quasiSeparated (fourierTripleCoords k)
-  have : CompactSpace ↥(pullback 𝔸f 𝔸f) :=
+  have : CompactSpace ↥(Limits.pullback 𝔸f 𝔸f) :=
     QuasiCompact.compactSpace_of_compactSpace (pullback.snd 𝔸f 𝔸f)
-  have : QuasiSeparatedSpace ↥(pullback 𝔸f 𝔸f) :=
+  have : QuasiSeparatedSpace ↥(Limits.pullback 𝔸f 𝔸f) :=
     quasiSeparatedSpace_of_quasiSeparated (pullback.snd 𝔸f 𝔸f)
   have : QuasiCompact q₃ := quasiCompact_of_compactSpace q₃
   -- the composite transform and its kernel

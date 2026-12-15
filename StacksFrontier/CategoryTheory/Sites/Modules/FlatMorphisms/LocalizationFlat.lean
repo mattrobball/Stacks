@@ -41,9 +41,10 @@ development.
 * [Stacks Project, Tag 04JB](https://stacks.math.columbia.edu/tag/04JB)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 namespace AlgebraicGeometry.RingedSite
 
@@ -75,3 +76,4 @@ theorem isFlat_localizationRingedToposHom :
 end AlgebraicGeometry.RingedSite
 
 end
+end Stacks

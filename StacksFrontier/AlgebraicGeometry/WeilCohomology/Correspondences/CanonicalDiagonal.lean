@@ -153,7 +153,7 @@ theorem coborderRange_eq_preimage_of_isIso :
 inverse of `φ`, when `Φ` carries `i'` to `i` through `φ`. -/
 private theorem exists_pullback_iso_of_comp_eq {P P' Y Y' T : Scheme.{u}} (i : Y ⟶ P)
     (i' : Y' ⟶ P') (φ : Y' ⟶ Y) (Φ : P' ⟶ P) [IsIso φ] [IsIso Φ] (h : i' ≫ Φ = φ ≫ i)
-    (t : T ⟶ P') : ∃ e : pullback i (t ≫ Φ) ⟶ pullback i' t, IsIso e ∧
+    (t : T ⟶ P') : ∃ e : Limits.pullback i (t ≫ Φ) ⟶ Limits.pullback i' t, IsIso e ∧
       e ≫ pullback.snd _ _ = pullback.snd _ _ ∧ e ≫ pullback.fst _ _ = pullback.fst _ _ ≫ inv φ :=
   ⟨pullback.map _ _ _ _ (inv φ) (𝟙 _) (inv Φ) 
     (by rw [IsIso.eq_inv_comp, ← Category.assoc, ← h, Category.assoc, IsIso.hom_inv_id,
@@ -192,7 +192,7 @@ theorem isPullback_liftCoborder_of_isIso :
 /-- The comparison `U' ×_{P'} T ⟶ U ×_P T` of the restrictions of a test scheme `t : T ⟶ P'` to
 the open subschemes in which `i'` and `i` are closed, induced by `Φ`. -/
 abbrev coborderRangeTestMap {T : Scheme.{u}} (t : T ⟶ P') :
-    pullback i'.coborderRange.ι t ⟶ pullback i.coborderRange.ι (t ≫ Φ) :=
+    Limits.pullback i'.coborderRange.ι t ⟶ Limits.pullback i.coborderRange.ι (t ≫ Φ) :=
   pullback.map _ _ _ _ (coborderRangeIsoOfIsIso i i' φ Φ h).hom (𝟙 T) Φ
     (coborderRangeIsoOfIsIso_hom_ι i i' φ Φ h).symm (by rw [Category.id_comp])
 
@@ -236,8 +236,8 @@ bundles of the same rank whose surjections onto the conormal sheaf are isomorphi
 same class of Stacks 0FBK: their duals are identified compatibly with the surjections. -/
 theorem virtualNormalGysinClass_eq_of_isIso_surjection (𝒩 𝒩' : VirtualNormalBundle i)
     [IsIso 𝒩.surjection] [IsIso 𝒩'.surjection] (r : ℕ)
-    [SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} 𝒩.bundle r]
-    [SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} 𝒩'.bundle r] :
+    [AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} 𝒩.bundle r]
+    [AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} 𝒩'.bundle r] :
     virtualNormalBundleClass C sZ sX i hi 𝒩 r = virtualNormalBundleClass C sZ sX i hi 𝒩' r :=
   virtualNormalGysinClass_eq_of_dualIso C sZ sX i hi 𝒩 𝒩'
     (asIso 𝒩'.surjection ≪≫ (asIso 𝒩.surjection).symm)
@@ -249,7 +249,7 @@ theorem virtualNormalGysinClass_eq_of_isIso_surjection (𝒩 𝒩' : VirtualNorm
 ambient scheme only up to equality. -/
 theorem virtualNormalGysinClass_cap_heq_of_structure_eq {sX' : X ⟶ C.S} [LocallyOfFiniteType sX']
     (h : sX = sX') (hi' : i ≫ sX' = sZ) (𝒩 : VirtualNormalBundle i) (r : ℕ)
-    [SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} 𝒩.bundle r] {T : Scheme.{u}}
+    [AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} 𝒩.bundle r] {T : Scheme.{u}}
     (t : T ⟶ X) [LocallyOfFiniteType t] (k : ℤ) (α : chowGroup C (t ≫ sX) k)
     (α' : chowGroup C (t ≫ sX') k) (hα : α ≍ α') :
     (virtualNormalBundleClass C sZ sX i hi 𝒩 r).cap t k α ≍
@@ -264,16 +264,16 @@ section Crux
 
 variable (C : ChowSituation.{u}) {Y Y' Z : Scheme.{u}} (sY : Y ⟶ C.S) [LocallyOfFiniteType sY]
   (sY' : Y' ⟶ C.S) [LocallyOfFiniteType sY'] (g : Y ⟶ Z) [Smooth g] (g' : Y' ⟶ Z) [Smooth g']
-  {d : ℕ} (hd : RelativeDimension g d) (hd' : RelativeDimension g' d)
-  (φ : Y' ⟶ Y) [IsIso φ] (Φ : pullback g' g' ⟶ pullback g g) [IsIso Φ]
+  {d : ℕ} (hd : AlgebraicGeometry.RelativeDimension g d) (hd' : AlgebraicGeometry.RelativeDimension g' d)
+  (φ : Y' ⟶ Y) [IsIso φ] (Φ : Limits.pullback g' g' ⟶ Limits.pullback g g) [IsIso Φ]
   (hΔ : pullback.diagonal g' ≫ Φ = φ ≫ pullback.diagonal g)
   (hΦ : Φ ≫ (pullback.fst g g ≫ sY) = pullback.fst g' g' ≫ sY')
 
 omit [LocallyOfFiniteType sY] [LocallyOfFiniteType sY'] [Smooth g] [Smooth g'] [IsIso Φ] in
 include hΦ in
 /-- An isomorphism `Y ×_{Y ×_Z Y} T ≅ Y' ×_{Y' ×_Z Y'} T` over `T` is one over the base. -/
-theorem diagonal_testIso_comp_structure {T : Scheme.{u}} (t : T ⟶ pullback g' g')
-    (e : pullback (pullback.diagonal g) (t ≫ Φ) ⟶ pullback (pullback.diagonal g') t)
+theorem diagonal_testIso_comp_structure {T : Scheme.{u}} (t : T ⟶ Limits.pullback g' g')
+    (e : Limits.pullback (pullback.diagonal g) (t ≫ Φ) ⟶ Limits.pullback (pullback.diagonal g') t)
     (he : e ≫ pullback.snd _ _ = pullback.snd _ _) :
     e ≫ (pullback.fst (pullback.diagonal g') t ≫
         (pullback.diagonal g' ≫ (pullback.fst g' g' ≫ sY'))) =
@@ -285,7 +285,7 @@ omit [LocallyOfFiniteType sY] [LocallyOfFiniteType sY'] [Smooth g] [Smooth g'] i
 include hΔ hΦ in
 /-- The comparison `U' ×_{P'} T ⟶ U ×_P T` of the restrictions of a test scheme to the open
 subschemes in which the two diagonals are closed is a morphism over the base. -/
-theorem diagonal_coborderRangeTestMap_comp_structure {T : Scheme.{u}} (t : T ⟶ pullback g' g') :
+theorem diagonal_coborderRangeTestMap_comp_structure {T : Scheme.{u}} (t : T ⟶ Limits.pullback g' g') :
     coborderRangeTestMap _ _ φ Φ hΔ t ≫
         (pullback.fst (pullback.diagonal g).coborderRange.ι (t ≫ Φ) ≫
           ((pullback.diagonal g).coborderRange.ι ≫ (pullback.fst g g ≫ sY))) =
@@ -296,7 +296,7 @@ theorem diagonal_coborderRangeTestMap_comp_structure {T : Scheme.{u}} (t : T ⟶
 include hΦ in
 /-- The flat pullback to the open subscheme in which the diagonal is closed is transported along
 an isomorphism carrying one diagonal to the other. -/
-theorem diagonalOpenPullbackClass_cap_heq_of_isIso {T : Scheme.{u}} (t : T ⟶ pullback g' g')
+theorem diagonalOpenPullbackClass_cap_heq_of_isIso {T : Scheme.{u}} (t : T ⟶ Limits.pullback g' g')
     [LocallyOfFiniteType t] (k : ℤ) (α : chowGroup C (t ≫ (pullback.fst g' g' ≫ sY')) k) :
     (diagonalOpenPullbackClass C sY g).cap (t ≫ Φ) k
         (chowGroupCongr C (by rw [Category.assoc, hΦ]) k α) ≍
@@ -385,7 +385,7 @@ theorem diagonalClosedFactorClass_cap_eq_of_isIso {T : Scheme.{u}}
   have hstr := diagonal_coborderRangeIso_comp_structure C sY sY' g g' φ Φ hΔ hΦ
   have : IsIso (((diagonalVirtualNormalBundle g).baseChange _ _ φ _ sq).surjection) :=
     VirtualNormalBundle.isIso_baseChange_surjection _ _ φ _ sq _
-  have : SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u}
+  have : AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u}
       ((diagonalVirtualNormalBundle g).baseChange _ _ φ _ sq).bundle d :=
     isFiniteLocallyFreeOfRank_modulePullback φ _ d inferInstance
   have hC : diagonalClosedFactorClass C sY' g' hd' =
@@ -421,9 +421,9 @@ structure morphisms over the base. Then for a test scheme `t : T ⟶ Y' ×_Z Y'`
 `Δ_{g'}^! ∩ α` is the cap `Δ_g^! ∩ α` against `t ≫ Φ`, read through any isomorphism
 `e : Y ×_{Y ×_Z Y} T ≅ Y' ×_{Y' ×_Z Y'} T` over `T`. This is the base-change clause of Stacks 0FBK
 for the cartesian square formed by the two diagonals, `φ` and `Φ`. -/
-theorem diagonalGysinClass_cap_eq_of_isIso {T : Scheme.{u}} (t : T ⟶ pullback g' g')
+theorem diagonalGysinClass_cap_eq_of_isIso {T : Scheme.{u}} (t : T ⟶ Limits.pullback g' g')
     [LocallyOfFiniteType t]
-    (e : pullback (pullback.diagonal g) (t ≫ Φ) ⟶ pullback (pullback.diagonal g') t) [IsIso e]
+    (e : Limits.pullback (pullback.diagonal g) (t ≫ Φ) ⟶ Limits.pullback (pullback.diagonal g') t) [IsIso e]
     (he : e ≫ pullback.snd _ _ = pullback.snd _ _) (k : ℤ)
     (α : chowGroup C (t ≫ (pullback.fst g' g' ≫ sY')) k) :
     (diagonalGysinClass C sY' g' hd').cap t k α =
@@ -499,7 +499,7 @@ isomorphisms `φ₁ : A' ⟶ A` and `φ₂ : B' ⟶ B` over the base, the coeffi
 `φ₁_* α × φ₂_* β` at the image of a point `z` of `A' ×_S B'` under `φ₁ × φ₂` is the coefficient of
 `α × β` at `z`. -/
 theorem exteriorProductCoeff_pullbackMap (n m : ℤ) (α : CycleGroup C sA' n)
-    (β : CycleGroup C sB' m) (z : (pullback sA' sB' : Scheme.{u})) :
+    (β : CycleGroup C sB' m) (z : (Limits.pullback sA' sB' : Scheme.{u})) :
     exteriorProductCoeff C sA sB n m (properPushforward C sA' sA φ₁ h₁ n α)
         (properPushforward C sB' sB φ₂ h₂ m β)
         ((pullback.map sA' sB' sA sB φ₁ φ₂ (𝟙 C.S) (by simp [h₁]) (by simp [h₂])).base z) =
@@ -552,7 +552,7 @@ theorem properPushforward_pullbackMap_exteriorProduct (n m : ℤ) (α : CycleGro
 /-- **Stacks 0FBV, naturality with respect to isomorphisms, on Chow groups**: for isomorphisms
 `φ₁ : A' ⟶ A` and `φ₂ : B' ⟶ B` over the base, `(φ₁ × φ₂)_*(α × β) = φ₁_* α × φ₂_* β`. -/
 theorem chowPushforwardOfIso_pullbackMap_chowExteriorProduct_tmul [Subsingleton C.S]
-    [IsIntegral C.S] [JacobsonSpace C.S]
+    [AlgebraicGeometry.IsIntegral C.S] [JacobsonSpace C.S]
     (hδ : ∀ s : C.S, IsClosed ({s} : Set C.S) → C.dimensionFunction s = 0) (n m : ℤ)
     (α : chowGroup C sA' n) (β : chowGroup C sB' m) :
     chowPushforwardOfIso C (pullback.fst sA' sB' ≫ sA') (pullback.fst sA sB ≫ sA)
@@ -577,11 +577,11 @@ end ExteriorProductIso
 
 section SelfIntersection
 
-variable (C : ChowSituation.{u}) [Subsingleton C.S] [IsIntegral C.S] [JacobsonSpace C.S]
+variable (C : ChowSituation.{u}) [Subsingleton C.S] [AlgebraicGeometry.IsIntegral C.S] [JacobsonSpace C.S]
   (hδ : ∀ s : C.S, IsClosed ({s} : Set C.S) → C.dimensionFunction s = 0) (G : GysinSystem C)
   {W : Scheme.{u}} (sW : W ⟶ C.S) [LocallyOfFiniteType sW]
 
-omit [Subsingleton C.S] [IsIntegral C.S] [JacobsonSpace C.S] [LocallyOfFiniteType sW] in
+omit [Subsingleton C.S] [AlgebraicGeometry.IsIntegral C.S] [JacobsonSpace C.S] [LocallyOfFiniteType sW] in
 /-- The identification `W ×_{W ×_k W} (W ×_k W) ≅ W ×_W W ≅ W` underlying the self-intersection
 product is the first projection. -/
 theorem pullbackDiagonalMapIdIso_hom_fst_id :
@@ -668,20 +668,20 @@ end SelfIntersection
 
 section Symmetry
 
-variable (C : ChowSituation.{u}) [Subsingleton C.S] [IsIntegral C.S] [JacobsonSpace C.S]
+variable (C : ChowSituation.{u}) [Subsingleton C.S] [AlgebraicGeometry.IsIntegral C.S] [JacobsonSpace C.S]
   (hδ : ∀ s : C.S, IsClosed ({s} : Set C.S) → C.dimensionFunction s = 0)
   {W : Scheme.{u}} (sW : W ⟶ C.S) [LocallyOfFiniteType sW] [Smooth sW] {n : ℕ}
-  (hn : RelativeDimension sW n)
+  (hn : AlgebraicGeometry.RelativeDimension sW n)
 
-omit [Subsingleton C.S] [IsIntegral C.S] [JacobsonSpace C.S] in
+omit [Subsingleton C.S] [AlgebraicGeometry.IsIntegral C.S] [JacobsonSpace C.S] in
 /-- **The Gysin class of the diagonal is invariant under an automorphism fixing the diagonal**, on
 a test scheme `t : T ⟶ W ×_k W` along which the diagonal pulls back isomorphically to `T`: if
 `Φ` is an automorphism of `W ×_k W` over the base with `Δ ≫ Φ = Δ`, lifted to an automorphism
 `w` of `T`, then `Δ^!` caps a class and its pushforward along `w` to the same class on `W`. -/
-theorem diagonalGysinClass_cap_heq_of_automorphism (Φ : pullback sW sW ⟶ pullback sW sW)
+theorem diagonalGysinClass_cap_heq_of_automorphism (Φ : Limits.pullback sW sW ⟶ Limits.pullback sW sW)
     [IsIso Φ] (hΔ : pullback.diagonal sW ≫ Φ = pullback.diagonal sW)
     (hΦ : Φ ≫ (pullback.fst sW sW ≫ sW) = pullback.fst sW sW ≫ sW) {T : Scheme.{u}}
-    (t : T ⟶ pullback sW sW) [LocallyOfFiniteType t]
+    (t : T ⟶ Limits.pullback sW sW) [LocallyOfFiniteType t]
     [IsIso (pullback.fst (pullback.diagonal sW) t)] (w : T ⟶ T) [IsIso w] (hw : w ≫ t = t ≫ Φ)
     (hwb : w ≫ (t ≫ (pullback.fst sW sW ≫ sW)) = t ≫ (pullback.fst sW sW ≫ sW))
     {k k' : ℤ} (hk : k' = k) (X : chowGroup C (t ≫ (pullback.fst sW sW ≫ sW)) k)
@@ -823,7 +823,7 @@ def canonicalDiagonalClassFamily : DiagonalClassFamily k :=
       (diagonalGysinClass (fieldChowSituation k) sW sW hn)
 
 variable {k} {W : Scheme.{u}} (sW : W ⟶ (fieldChowSituation k).S) [LocallyOfFiniteType sW]
-  [Smooth sW] {n : ℕ} (hn : RelativeDimension sW n)
+  [Smooth sW] {n : ℕ} (hn : AlgebraicGeometry.RelativeDimension sW n)
 
 /-- The canonical diagonal class caps as `Stacks.Chow.diagonalGysinClass` does. The two values lie
 in the Chow groups of `W ×_{W ×_k W} T` over `Spec k` through `s_W` and through the equal

@@ -60,7 +60,7 @@ private theorem homeomorph_fiber_apply {X Y : Scheme.{u}} (f : X ⟶ Y) (y : Y) 
 /-- A proper dominant morphism onto an integral scheme has a point above the generic point of the
 target whose residue field is finite over the residue field of the generic point. -/
 theorem exists_point_eq_genericPoint_and_finite_residueField {X Y : Scheme.{u}} (f : X ⟶ Y)
-    [IsProper f] [IsDominant f] [IsIntegral Y] :
+    [IsProper f] [IsDominant f] [AlgebraicGeometry.IsIntegral Y] :
     ∃ x : X, f.base x = genericPoint Y ∧
       letI := (f.residueFieldMap x).hom.toAlgebra
       Module.Finite (Y.residueField (f.base x)) (X.residueField x) := by
@@ -76,7 +76,7 @@ theorem exists_point_eq_genericPoint_and_finite_residueField {X Y : Scheme.{u}} 
       exact Set.mem_range_self y
     exact hmem
   refine ⟨f.fiberι (genericPoint Y) y, hxη, ?_⟩
-  refine (isClosed_asFiber_iff_finite_residueField f (f.fiberι (genericPoint Y) y)).mp ?_
+  refine (AlgebraicGeometry.isClosed_asFiber_iff_finite_residueField f (f.fiberι (genericPoint Y) y)).mp ?_
   have hset : f.base ⁻¹' {genericPoint Y} =
       f.base ⁻¹' {f.base (f.fiberι (genericPoint Y) y)} := by rw [hxη]
   simpa only [Set.image_singleton, homeomorph_fiber_apply f (genericPoint Y) y hset] using
@@ -88,7 +88,7 @@ theorem exists_point_eq_genericPoint_and_finite_residueField {X Y : Scheme.{u}} 
 /-- A point whose residue field is finite over the residue field of its image has the same
 relative dimension over the base as that image. -/
 theorem relativeDimension_eq_of_finite_residueField {S X Y : Scheme.{u}}
-    (δ : DimensionFunction S) (sY : Y ⟶ S) [LocallyOfFiniteType sY] (f : X ⟶ Y)
+    (δ : TopologicalSpace.DimensionFunction S) (sY : Y ⟶ S) [LocallyOfFiniteType sY] (f : X ⟶ Y)
     [LocallyOfFiniteType f] (x : X)
     (hx : letI := (f.residueFieldMap x).hom.toAlgebra
       Module.Finite (Y.residueField (f.base x)) (X.residueField x)) :
@@ -107,7 +107,7 @@ theorem relativeDimension_eq_of_finite_residueField {S X Y : Scheme.{u}}
 delta-dimension `k` is the prime cycle of the image of the generic point of `Z`, with
 coefficient one. -/
 theorem cycleAssociatedToClosedSubscheme_eq_single (C : ChowSituation.{u}) {X Z : Scheme.{u}}
-    (p : X ⟶ C.S) [LocallyOfFiniteType p] (i : Z ⟶ X) [IsClosedImmersion i] [IsIntegral Z]
+    (p : X ⟶ C.S) [LocallyOfFiniteType p] (i : Z ⟶ X) [IsClosedImmersion i] [AlgebraicGeometry.IsIntegral Z]
     (k : ℤ) (hk : relativeDimension C.dimensionFunction p (i.base (genericPoint Z)) = k) :
     (cycleAssociatedToClosedSubscheme C p i k).val =
       @Function.locallyFinsuppWithin.single X _ ℤ (Classical.decEq X) _
@@ -138,9 +138,9 @@ integral closed subscheme `Z ⊆ X` with `f_*[Z]_k = m[Y]_k` for some `m > 0`. -
 theorem exists_properPushforward_eq_nsmul_fundamentalCycle (C : ChowSituation.{u})
     {X Y : Scheme.{u}} (sX : X ⟶ C.S) [LocallyOfFiniteType sX] (sY : Y ⟶ C.S)
     [LocallyOfFiniteType sY] (f : X ⟶ Y) [IsProper f] [IsDominant f] (hf : f ≫ sY = sX)
-    [IsIntegral Y] (k : ℤ)
+    [AlgebraicGeometry.IsIntegral Y] (k : ℤ)
     (hk : relativeDimension C.dimensionFunction sY (genericPoint Y) = k) :
-    ∃ (W : X.IdealSheafData) (hW : IsIntegral W.subscheme) (m : ℕ), m ≠ 0 ∧
+    ∃ (W : X.IdealSheafData) (hW : AlgebraicGeometry.IsIntegral W.subscheme) (m : ℕ), m ≠ 0 ∧
       letI := hW
       properPushforward C sX sY f hf k
           (cycleAssociatedToClosedSubscheme C sX W.subschemeι k) =
@@ -152,7 +152,7 @@ theorem exists_properPushforward_eq_nsmul_fundamentalCycle (C : ChowSituation.{u
   have hxdim : relativeDimension C.dimensionFunction sX x = k := by
     rw [← hf, relativeDimension_eq_of_finite_residueField C.dimensionFunction sY f x hxfin, hxη]
     exact hk
-  have hW : IsIntegral (integralComponentAt x).subscheme := isIntegral_integralComponentAt x
+  have hW : AlgebraicGeometry.IsIntegral (integralComponentAt x).subscheme := isIntegral_integralComponentAt x
   let := hW
   have hgen : (integralComponentAt x).subschemeι.base
       (genericPoint (integralComponentAt x).subscheme) = x :=

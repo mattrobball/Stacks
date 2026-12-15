@@ -87,9 +87,11 @@ irreducible morphism.
 
 @[expose] public section
 
+namespace Stacks
 open CategoryTheory CategoryTheory.Limits CommRingCat
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
@@ -105,7 +107,7 @@ Normality is necessary, not a convenience of the proof: over the non-normal cubi
 degrees `1` and `2`. -/
 public theorem exists_algEquiv_image_eq_of_irreducibleComponentsBaseChangeMap_eq
     (k K : Type u) [Field k] [Field K] [Algebra k K] [Normal k K]
-    (X : Over (Spec (.of k)))
+    (X : Over (AlgebraicGeometry.Spec (.of k)))
     (Z W : (galoisActionOnGeometricIrreducibleComponents k K X).V)
     (h : irreducibleComponentsBaseChangeMap k K X Z =
       irreducibleComponentsBaseChangeMap k K X W) :
@@ -127,9 +129,9 @@ public theorem exists_algEquiv_image_eq_of_irreducibleComponentsBaseChangeMap_eq
 public theorem baseChangeComparison_comp_fst
     (k E K : Type u) [Field k] [Field E] [Field K]
     [Algebra k E] [Algebra E K] [Algebra k K] [IsScalarTower k E K]
-    (X : Scheme.{u}) (f : X ⟶ Spec (.of k)) :
-    baseChangeComparison k E K X f ≫ pullback.fst f (Spec.map (ofHom (algebraMap k E))) =
-      pullback.fst f (Spec.map (ofHom (algebraMap k K))) :=
+    (X : AlgebraicGeometry.Scheme.{u}) (f : X ⟶ AlgebraicGeometry.Spec (.of k)) :
+    baseChangeComparison k E K X f ≫ pullback.fst f (AlgebraicGeometry.Spec.map (ofHom (algebraMap k E))) =
+      pullback.fst f (AlgebraicGeometry.Spec.map (ofHom (algebraMap k K))) :=
   pullback.lift_fst _ _ _
 
 /-- The comparison map of a tower `k → E → K` exhibits the base change along `K` as the base
@@ -137,21 +139,21 @@ change of the base change along `E` by `Spec K ⟶ Spec E`. -/
 public theorem isPullback_baseChangeComparison
     (k E K : Type u) [Field k] [Field E] [Field K]
     [Algebra k E] [Algebra E K] [Algebra k K] [IsScalarTower k E K]
-    (X : Scheme.{u}) (f : X ⟶ Spec (.of k)) :
+    (X : AlgebraicGeometry.Scheme.{u}) (f : X ⟶ AlgebraicGeometry.Spec (.of k)) :
     IsPullback (baseChangeComparison k E K X f)
-      (pullback.snd f (Spec.map (ofHom (algebraMap k K))))
-      (pullback.snd f (Spec.map (ofHom (algebraMap k E))))
-      (Spec.map (ofHom (algebraMap E K))) := by
-  have halg : Spec.map (ofHom (algebraMap E K)) ≫ Spec.map (ofHom (algebraMap k E)) =
-      Spec.map (ofHom (algebraMap k K)) := by
-    rw [← Spec.map_comp]
+      (pullback.snd f (AlgebraicGeometry.Spec.map (ofHom (algebraMap k K))))
+      (pullback.snd f (AlgebraicGeometry.Spec.map (ofHom (algebraMap k E))))
+      (AlgebraicGeometry.Spec.map (ofHom (algebraMap E K))) := by
+  have halg : AlgebraicGeometry.Spec.map (ofHom (algebraMap E K)) ≫ AlgebraicGeometry.Spec.map (ofHom (algebraMap k E)) =
+      AlgebraicGeometry.Spec.map (ofHom (algebraMap k K)) := by
+    rw [← AlgebraicGeometry.Spec.map_comp]
     congr 1
     ext x
     exact (IsScalarTower.algebraMap_apply k E K x).symm
   refine IsPullback.of_right ?_ (pullback.lift_snd _ _ _)
-    (IsPullback.of_hasPullback f (Spec.map (ofHom (algebraMap k E))))
+    (IsPullback.of_hasPullback f (AlgebraicGeometry.Spec.map (ofHom (algebraMap k E))))
   rw [halg, baseChangeComparison_comp_fst]
-  exact IsPullback.of_hasPullback f (Spec.map (ofHom (algebraMap k K)))
+  exact IsPullback.of_hasPullback f (AlgebraicGeometry.Spec.map (ofHom (algebraMap k K)))
 
 /-- For a tower `k → E → K` of fields in which `E` is separably closed in `K`, taking images
 along the comparison map `X_K ⟶ X_E` is a bijection from the irreducible components of `X_K` to
@@ -165,21 +167,21 @@ public theorem bijOn_image_baseChangeComparison
     (k E K : Type u) [Field k] [Field E] [Field K]
     [Algebra k E] [Algebra E K] [Algebra k K] [IsScalarTower k E K]
     (hsc : separableClosure E K = ⊥)
-    (X : Scheme.{u}) (f : X ⟶ Spec (.of k)) :
+    (X : AlgebraicGeometry.Scheme.{u}) (f : X ⟶ AlgebraicGeometry.Spec (.of k)) :
     Set.BijOn (fun Z ↦ (baseChangeComparison k E K X f).base '' Z)
       (irreducibleComponents
-        (pullback (C := Scheme.{u}) f (Spec.map (ofHom (algebraMap k K)))))
+        (pullback (C := AlgebraicGeometry.Scheme.{u}) f (AlgebraicGeometry.Spec.map (ofHom (algebraMap k K)))))
       (irreducibleComponents
-        (pullback (C := Scheme.{u}) f (Spec.map (ofHom (algebraMap k E))))) := by
-  have hgi : GeometricallyIrreducible (Spec.map (ofHom (algebraMap E K))) :=
+        (pullback (C := AlgebraicGeometry.Scheme.{u}) f (AlgebraicGeometry.Spec.map (ofHom (algebraMap k E))))) := by
+  have hgi : AlgebraicGeometry.GeometricallyIrreducible (AlgebraicGeometry.Spec.map (ofHom (algebraMap E K))) :=
     (separableClosure.eq_bot_iff_geometricallyIrreducible E K).mp hsc
   have hsq := (isPullback_baseChangeComparison k E K X f).flip
-  have : GeometricallyIrreducible (baseChangeComparison k E K X f) :=
-    MorphismProperty.of_isPullback (P := @GeometricallyIrreducible) hsq hgi
-  have : UniversallyOpen (baseChangeComparison k E K X f) :=
-    MorphismProperty.of_isPullback (P := @UniversallyOpen) hsq inferInstance
+  have : AlgebraicGeometry.GeometricallyIrreducible (baseChangeComparison k E K X f) :=
+    MorphismProperty.of_isPullback (P := @AlgebraicGeometry.GeometricallyIrreducible) hsq hgi
+  have : AlgebraicGeometry.UniversallyOpen (baseChangeComparison k E K X f) :=
+    MorphismProperty.of_isPullback (P := @AlgebraicGeometry.UniversallyOpen) hsq inferInstance
   let b := baseChangeComparison k E K X f
-  let e := Scheme.Hom.irreducibleComponentsEquiv b b.isOpenMap
+  let e := AlgebraicGeometry.Scheme.Hom.irreducibleComponentsEquiv b b.isOpenMap
   exact Set.InvOn.bijOn (f' := (b.base ⁻¹' ·))
     ⟨fun _ hZ => congrArg Subtype.val (e.symm_apply_apply ⟨_, hZ⟩),
       fun _ _ => Set.image_preimage_eq _ b.surjective⟩
@@ -201,11 +203,11 @@ Normality of `E/k` is necessary: for `k = ℚ` and `K = ℚ(2 ^ (1 / 3))` we hav
 public theorem exists_algEquiv_image_baseChangeComparison_eq
     (k K : Type u) [Field k] [Field K] [Algebra k K]
     [Normal k ↥(separableClosure k K)]
-    (X : Over (Spec (.of k)))
+    (X : Over (AlgebraicGeometry.Spec (.of k)))
     (Z W : irreducibleComponents
-      (pullback (C := Scheme.{u}) X.hom (Spec.map (ofHom (algebraMap k K)))))
-    (h : (pullback.fst X.hom (Spec.map (ofHom (algebraMap k K)))).base '' Z.val =
-      (pullback.fst X.hom (Spec.map (ofHom (algebraMap k K)))).base '' W.val) :
+      (pullback (C := AlgebraicGeometry.Scheme.{u}) X.hom (AlgebraicGeometry.Spec.map (ofHom (algebraMap k K)))))
+    (h : (pullback.fst X.hom (AlgebraicGeometry.Spec.map (ofHom (algebraMap k K)))).base '' Z.val =
+      (pullback.fst X.hom (AlgebraicGeometry.Spec.map (ofHom (algebraMap k K)))).base '' W.val) :
     ∃ σ : ↥(separableClosure k K) ≃ₐ[k] ↥(separableClosure k K),
       ((galoisActionOnBaseChange k ↥(separableClosure k K) X).ρ (MulOpposite.op σ)).asHom.base ''
           ((baseChangeComparison k ↥(separableClosure k K) K X.left X.hom).base '' Z.val) =
@@ -215,15 +217,15 @@ public theorem exists_algEquiv_image_baseChangeComparison_eq
   refine exists_algEquiv_image_eq_of_irreducibleComponentsBaseChangeMap_eq
     k ↥(separableClosure k K) X
     ⟨_, hbij.mapsTo Z.property⟩ ⟨_, hbij.mapsTo W.property⟩ (Subtype.ext ?_)
-  change (pullback.fst X.hom (Spec.map (ofHom (algebraMap k ↥(separableClosure k K))))).base ''
+  change (pullback.fst X.hom (AlgebraicGeometry.Spec.map (ofHom (algebraMap k ↥(separableClosure k K))))).base ''
       ((baseChangeComparison k ↥(separableClosure k K) K X.left X.hom).base '' Z.val) =
-    (pullback.fst X.hom (Spec.map (ofHom (algebraMap k ↥(separableClosure k K))))).base ''
+    (pullback.fst X.hom (AlgebraicGeometry.Spec.map (ofHom (algebraMap k ↥(separableClosure k K))))).base ''
       ((baseChangeComparison k ↥(separableClosure k K) K X.left X.hom).base '' W.val)
-  have hcomp : ∀ V : Set (pullback (C := Scheme.{u}) X.hom
-        (Spec.map (ofHom (algebraMap k K)))),
-      (pullback.fst X.hom (Spec.map (ofHom (algebraMap k ↥(separableClosure k K))))).base ''
+  have hcomp : ∀ V : Set (pullback (C := AlgebraicGeometry.Scheme.{u}) X.hom
+        (AlgebraicGeometry.Spec.map (ofHom (algebraMap k K)))),
+      (pullback.fst X.hom (AlgebraicGeometry.Spec.map (ofHom (algebraMap k ↥(separableClosure k K))))).base ''
           ((baseChangeComparison k ↥(separableClosure k K) K X.left X.hom).base '' V) =
-        (pullback.fst X.hom (Spec.map (ofHom (algebraMap k K)))).base '' V := by
+        (pullback.fst X.hom (AlgebraicGeometry.Spec.map (ofHom (algebraMap k K)))).base '' V := by
     intro V
     rw [← Set.image_comp]
     exact congrArg (· '' V) (congrArg (fun g : _ ⟶ X.left => (g.base : _ → X.left))
@@ -231,3 +233,4 @@ public theorem exists_algEquiv_image_baseChangeComparison_eq
   rw [hcomp, hcomp, h]
 
 end AlgebraicGeometry
+end Stacks

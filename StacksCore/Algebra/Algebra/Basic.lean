@@ -11,6 +11,7 @@ the endomorphism it induces.
 
 @[expose] public section
 
+namespace Stacks
 universe u v
 
 /-- If `b` acts invertibly on a module and `a ∣ b`, then `a` acts invertibly as well. -/
@@ -21,3 +22,4 @@ theorem Module.isUnit_algebraMap_end_of_dvd {R : Type u} [CommSemiring R] {N : T
   obtain ⟨c, rfl⟩ := h
   rw [map_mul] at hb
   exact (((Commute.all a c).map (algebraMap R (Module.End R N))).isUnit_mul_iff.mp hb).1
+end Stacks

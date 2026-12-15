@@ -27,15 +27,17 @@ sheaf of ideals `𝒦` killing `𝒬`.
 * [Stacks Project, Tag 0GUZ](https://stacks.math.columbia.edu/tag/0GUZ)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {Y X U : AlgebraicSpaces B S hS} (π : Y ⟶ X) (g : U ⟶ X) (hg : IsEtale B S hS g.hom)
     (F : Modules.{u, u} B S hS X.obj X.property)
 
@@ -155,3 +157,4 @@ theorem epi_etaleModulePullback_map_comp_counit_of_killed
 end AlgebraicGeometry.Space
 
 end
+end Stacks

@@ -82,6 +82,7 @@ morphism, being one locally on the target.
 * [Stacks Project, Lemma 60.25.4, Tag 07Q9](https://stacks.math.columbia.edu/tag/07Q9)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits
@@ -91,6 +92,7 @@ open scoped TensorProduct
 universe u v w
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-! ### Chains of `α_p`-extensions -/
 
@@ -177,7 +179,7 @@ end AlphaPChain
 /-- `f : X' ⟶ X` has a **chain normal form**: for every ring `C` identified with `Γ(X, ⊤)` there
 are a chain of `α_p`-extensions over `C` and an isomorphism of its last ring with `Γ(X', ⊤)`
 under which `f.appTop` becomes the structure map of the chain. -/
-def HasAlphaPChainNormalForm (p : ℕ) {X' X : Scheme.{u}} (f : X' ⟶ X) : Prop :=
+def HasAlphaPChainNormalForm (p : ℕ) {X' X : AlgebraicGeometry.Scheme.{u}} (f : X' ⟶ X) : Prop :=
   ∀ (C : CommRingCat.{u}) (φ : Γ(X, ⊤) ≅ C),
     ∃ (n : ℕ) (ch : AlphaPChain p C n) (e : Γ(X', ⊤) ≅ ch.top),
       f.appTop ≫ e.hom = φ.hom ≫ ch.toTop
@@ -186,7 +188,7 @@ def HasAlphaPChainNormalForm (p : ℕ) {X' X : Scheme.{u}} (f : X' ⟶ X) : Prop
 with the sections of its target.  The identification of the cover with its local model
 `Spec(D[z]/(z ^ p - d)) ⟶ Spec(D)` is transported along `D ≅ Γ(X, ⊤) ≅ C`, which carries `d` to
 an element `c ∈ C` and `D[z]/(z ^ p - d)` to `C[z]/(z ^ p - c)`. -/
-theorem exists_alphaPAlgebra_iso_of_isAlphaPCover {p : ℕ} {Y X : Scheme.{u}} {a : Y ⟶ X}
+theorem exists_alphaPAlgebra_iso_of_isAlphaPCover {p : ℕ} {Y X : AlgebraicGeometry.Scheme.{u}} {a : Y ⟶ X}
     (ha : IsAlphaPCover p a) (C : CommRingCat.{u}) (φ : Γ(X, ⊤) ≅ C) :
     ∃ (c : C) (ψ : Γ(Y, ⊤) ≅ CommRingCat.of (alphaPAlgebra p C c)),
       a.appTop ≫ ψ.hom = φ.hom ≫ CommRingCat.ofHom (algebraMap C (alphaPAlgebra p C c)) := by
@@ -194,16 +196,16 @@ theorem exists_alphaPAlgebra_iso_of_isAlphaPCover {p : ℕ} {Y X : Scheme.{u}} {
   let := hD
   let ψ₀ : CommRingCat.of D ⟶ CommRingCat.of (alphaPAlgebra p D d) :=
     CommRingCat.ofHom ((Ideal.Quotient.mk _).comp Polynomial.C)
-  let α : CommRingCat.of D ≅ Γ(X, ⊤) := (Scheme.ΓSpecIso _).symm ≪≫ Scheme.Γ.mapIso i.op
+  let α : CommRingCat.of D ≅ Γ(X, ⊤) := (AlgebraicGeometry.Scheme.ΓSpecIso _).symm ≪≫ AlgebraicGeometry.Scheme.Γ.mapIso i.op
   let β : CommRingCat.of (alphaPAlgebra p D d) ≅ Γ(Y, ⊤) :=
-    (Scheme.ΓSpecIso _).symm ≪≫ Scheme.Γ.mapIso j.op
+    (AlgebraicGeometry.Scheme.ΓSpecIso _).symm ≪≫ AlgebraicGeometry.Scheme.Γ.mapIso j.op
   have hαβ : α.hom ≫ a.appTop = ψ₀ ≫ β.hom := by
-    have h' := congrArg Scheme.Hom.appTop h
-    simp only [Scheme.Hom.comp_appTop] at h'
+    have h' := congrArg AlgebraicGeometry.Scheme.Hom.appTop h
+    simp only [AlgebraicGeometry.Scheme.Hom.comp_appTop] at h'
     unfold alphaPCoverMap at h'
-    change ((Scheme.ΓSpecIso _).inv ≫ i.hom.appTop) ≫ a.appTop =
-      ψ₀ ≫ ((Scheme.ΓSpecIso _).inv ≫ j.hom.appTop)
-    rw [Category.assoc, h', ← Category.assoc, ← Scheme.ΓSpecIso_inv_naturality, Category.assoc]
+    change ((AlgebraicGeometry.Scheme.ΓSpecIso _).inv ≫ i.hom.appTop) ≫ a.appTop =
+      ψ₀ ≫ ((AlgebraicGeometry.Scheme.ΓSpecIso _).inv ≫ j.hom.appTop)
+    rw [Category.assoc, h', ← Category.assoc, ← AlgebraicGeometry.Scheme.ΓSpecIso_inv_naturality, Category.assoc]
   have key : a.appTop ≫ β.inv = α.inv ≫ ψ₀ := by
     rw [← cancel_epi α.hom, ← Category.assoc, hαβ]
     simp
@@ -226,25 +228,25 @@ theorem exists_alphaPAlgebra_iso_of_isAlphaPCover {p : ℕ} {Y X : Scheme.{u}} {
   simp [σ]
 
 /-- The identity has a chain normal form, with the empty chain. -/
-theorem hasAlphaPChainNormalForm_id (p : ℕ) (X : Scheme.{u}) :
+theorem hasAlphaPChainNormalForm_id (p : ℕ) (X : AlgebraicGeometry.Scheme.{u}) :
     HasAlphaPChainNormalForm p (𝟙 X) := fun C φ =>
   ⟨0, .nil C, φ, by simp⟩
 
 /-- A chain normal form survives postcomposition with an isomorphism: the identification of the
 sections of the target is pulled back along it. -/
-theorem HasAlphaPChainNormalForm.comp_isIso {p : ℕ} {W X' X : Scheme.{u}} {u : W ⟶ X'}
+theorem HasAlphaPChainNormalForm.comp_isIso {p : ℕ} {W X' X : AlgebraicGeometry.Scheme.{u}} {u : W ⟶ X'}
     (hu : HasAlphaPChainNormalForm p u) (e : X' ⟶ X) [IsIso e] :
     HasAlphaPChainNormalForm p (u ≫ e) := by
   intro C φ
   have : IsIso e.appTop := inferInstanceAs (IsIso (e.app ⊤))
   obtain ⟨n, ch, E, hE⟩ := hu C ((asIso e.appTop).symm ≪≫ φ)
   refine ⟨n, ch, E, ?_⟩
-  rw [Scheme.Hom.comp_appTop, Category.assoc, hE, Iso.trans_hom, Iso.symm_hom, asIso_inv,
+  rw [AlgebraicGeometry.Scheme.Hom.comp_appTop, Category.assoc, hE, Iso.trans_hom, Iso.symm_hom, asIso_inv,
     Category.assoc, IsIso.hom_inv_id_assoc]
 
 /-- A chain normal form survives postcomposition with an `α_p`-cover: the cover is the first
 stage of the new chain, by `exists_alphaPAlgebra_iso_of_isAlphaPCover`. -/
-theorem HasAlphaPChainNormalForm.comp_isAlphaPCover {p : ℕ} {W X' X : Scheme.{u}} {u : W ⟶ X'}
+theorem HasAlphaPChainNormalForm.comp_isAlphaPCover {p : ℕ} {W X' X : AlgebraicGeometry.Scheme.{u}} {u : W ⟶ X'}
     (hu : HasAlphaPChainNormalForm p u) {a : X' ⟶ X} (ha : IsAlphaPCover p a) :
     HasAlphaPChainNormalForm p (u ≫ a) := by
   intro C φ
@@ -258,9 +260,9 @@ theorem HasAlphaPChainNormalForm.comp_isAlphaPCover {p : ℕ} {W X' X : Scheme.{
 /-- **A composition of `α_p`-covers has a chain normal form.**  Postcomposing with the
 composition preserves chain normal forms, by induction along it; the identity of the source has
 the empty chain. -/
-theorem hasAlphaPChainNormalForm_of_isAlphaPCoverComposite {p : ℕ} {X' X : Scheme.{u}}
+theorem hasAlphaPChainNormalForm_of_isAlphaPCoverComposite {p : ℕ} {X' X : AlgebraicGeometry.Scheme.{u}}
     {f : X' ⟶ X} (hf : IsAlphaPCoverComposite p f) : HasAlphaPChainNormalForm p f := by
-  suffices H : ∀ {W : Scheme.{u}} (u : W ⟶ X'), HasAlphaPChainNormalForm p u →
+  suffices H : ∀ {W : AlgebraicGeometry.Scheme.{u}} (u : W ⟶ X'), HasAlphaPChainNormalForm p u →
       HasAlphaPChainNormalForm p (u ≫ f) by
     simpa using H (𝟙 X') (hasAlphaPChainNormalForm_id p X')
   induction hf with
@@ -275,7 +277,7 @@ theorem hasAlphaPChainNormalForm_of_isAlphaPCoverComposite {p : ℕ} {X' X : Sch
 `f : X' ⟶ X` a composition of `α_p`-covers there are a chain over `Γ(X, ⊤)` and an isomorphism of
 `Γ(X', ⊤)` with its last ring under which `f.appTop` is the structure map of the chain.  (When `X`
 is affine so is `X'`, by `isAffine_source_of_isAlphaPCoverComposite`.) -/
-theorem exists_alphaPChain_of_isAlphaPCoverComposite {p : ℕ} {X' X : Scheme.{u}}
+theorem exists_alphaPChain_of_isAlphaPCoverComposite {p : ℕ} {X' X : AlgebraicGeometry.Scheme.{u}}
     {f : X' ⟶ X} (hf : IsAlphaPCoverComposite p f) :
     ∃ (n : ℕ) (ch : AlphaPChain p Γ(X, ⊤) n) (e : Γ(X', ⊤) ≅ ch.top),
       f.appTop ≫ e.hom = ch.toTop := by
@@ -286,7 +288,7 @@ theorem exists_alphaPChain_of_isAlphaPCoverComposite {p : ℕ} {X' X : Scheme.{u
 theorem AlphaPChain.hasFiniteBasis_of_iso {p : ℕ} (hp : p ≠ 0) {R S : CommRingCat.{u}}
     (g : R ⟶ S) {n : ℕ} (ch : AlphaPChain p R n) (e : S ≅ ch.top)
     (he : g ≫ e.hom = ch.toTop) : HasFiniteBasis g.hom (p ^ n) := by
-  refine _root_.AlgebraicGeometry.hasFiniteBasis_of_iso _ _ (RingEquiv.refl _)
+  refine AlgebraicGeometry.hasFiniteBasis_of_iso _ _ (RingEquiv.refl _)
     e.commRingCatIsoToRingEquiv ?_ _ (ch.hasFiniteBasis_toTop hp)
   ext r
   exact congrArg (fun k : R ⟶ ch.top => k r) he
@@ -295,58 +297,58 @@ theorem AlphaPChain.hasFiniteBasis_of_iso {p : ℕ} (hp : p ≠ 0) {R S : CommRi
 ring: `Spec(R_n) ⟶ Spec(C)` is the composite of the local models `Spec(R_{i+1}) ⟶ Spec(R_i)`. -/
 theorem AlphaPChain.isAlphaPCoverComposite_spec_toTop {p : ℕ} :
     ∀ {C : CommRingCat.{u}} {n : ℕ} (ch : AlphaPChain p C n), (p : C) = 0 →
-      IsAlphaPCoverComposite p (Spec.map ch.toTop)
-  | _, _, nil C, _ => .of_isIso _ (inferInstanceAs (IsIso (Spec.map (𝟙 C))))
+      IsAlphaPCoverComposite p (AlgebraicGeometry.Spec.map ch.toTop)
+  | _, _, nil C, _ => .of_isIso _ (inferInstanceAs (IsIso (AlgebraicGeometry.Spec.map (𝟙 C))))
   | C, _, cons c rest, hp => by
     have hp' : (p : alphaPAlgebra p C c) = 0 := by
       simpa using congrArg (algebraMap C (alphaPAlgebra p C c)) hp
     have hα : IsAlphaPCover p (alphaPCoverMap p C c) :=
       ⟨C, inferInstance, hp, c, Iso.refl _, Iso.refl _, by simp⟩
-    rw [show Spec.map (cons c rest).toTop = Spec.map rest.toTop ≫ alphaPCoverMap p C c from
-      Spec.map_comp _ _]
+    rw [show AlgebraicGeometry.Spec.map (cons c rest).toTop = AlgebraicGeometry.Spec.map rest.toTop ≫ alphaPCoverMap p C c from
+      AlgebraicGeometry.Spec.map_comp _ _]
     exact isAlphaPCoverComposite_comp p (rest.isAlphaPCoverComposite_spec_toTop hp')
       (by simpa using IsAlphaPCoverComposite.comp hα (.of_isIso (𝟙 _) inferInstance))
 
 /-- **Conversely, a chain normal form between affine schemes makes a composition of
 `α_p`-covers**, when `p` vanishes on the target: `f` is then identified with the spectrum of the
 structure map of the chain. -/
-theorem isAlphaPCoverComposite_of_alphaPChain {p : ℕ} {X' X : Scheme.{u}} [IsAffine X]
-    [IsAffine X'] {f : X' ⟶ X} (hp : (p : Γ(X, ⊤)) = 0) {n : ℕ} (ch : AlphaPChain p Γ(X, ⊤) n)
+theorem isAlphaPCoverComposite_of_alphaPChain {p : ℕ} {X' X : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsAffine X]
+    [AlgebraicGeometry.IsAffine X'] {f : X' ⟶ X} (hp : (p : Γ(X, ⊤)) = 0) {n : ℕ} (ch : AlphaPChain p Γ(X, ⊤) n)
     (e : Γ(X', ⊤) ≅ ch.top) (he : f.appTop ≫ e.hom = ch.toTop) :
     IsAlphaPCoverComposite p f := by
-  have hsq : f ≫ X.isoSpec.hom = (X'.isoSpec.hom ≫ Spec.map e.inv) ≫ Spec.map ch.toTop := by
-    rw [Category.assoc, ← Spec.map_comp, (Iso.comp_inv_eq _).mpr he.symm,
-      Scheme.isoSpec_hom_naturality]
-  exact isAlphaPCoverComposite_of_iso p f _ (X'.isoSpec ≪≫ Scheme.Spec.mapIso e.symm.op)
+  have hsq : f ≫ X.isoSpec.hom = (X'.isoSpec.hom ≫ AlgebraicGeometry.Spec.map e.inv) ≫ AlgebraicGeometry.Spec.map ch.toTop := by
+    rw [Category.assoc, ← AlgebraicGeometry.Spec.map_comp, (Iso.comp_inv_eq _).mpr he.symm,
+      AlgebraicGeometry.Scheme.isoSpec_hom_naturality]
+  exact isAlphaPCoverComposite_of_iso p f _ (X'.isoSpec ≪≫ AlgebraicGeometry.Scheme.Spec.mapIso e.symm.op)
     X.isoSpec hsq (ch.isAlphaPCoverComposite_spec_toTop hp)
 
 /-! ### Restriction to smaller opens, and the basis -/
 
 /-- Restricting a morphism to an open `W` of the target is the base change, along the inclusion
 `W ⟶ U`, of its restriction to a larger open `U`. -/
-theorem isPullback_morphismRestrict_homOfLE {X' X : Scheme.{u}} (f : X' ⟶ X) {W U : X.Opens}
+theorem isPullback_morphismRestrict_homOfLE {X' X : AlgebraicGeometry.Scheme.{u}} (f : X' ⟶ X) {W U : X.Opens}
     (hWU : W ≤ U) :
     IsPullback (X'.homOfLE (f.preimage_mono hWU)) (f ∣_ W) (f ∣_ U) (X.homOfLE hWU) := by
-  refine IsPullback.of_right ?_ (morphismRestrict_homOfLE f W U hWU).symm
-    (isPullback_morphismRestrict f U).flip
-  rw [Scheme.homOfLE_ι, Scheme.homOfLE_ι]
-  exact (isPullback_morphismRestrict f W).flip
+  refine IsPullback.of_right ?_ (AlgebraicGeometry.morphismRestrict_homOfLE f W U hWU).symm
+    (AlgebraicGeometry.isPullback_morphismRestrict f U).flip
+  rw [AlgebraicGeometry.Scheme.homOfLE_ι, AlgebraicGeometry.Scheme.homOfLE_ι]
+  exact (AlgebraicGeometry.isPullback_morphismRestrict f W).flip
 
 /-- **A composition of `α_p`-covers over an open `U` restricts to one over every affine open
 `W ⊆ U`**: the restriction is a base change along `W ⟶ U`. -/
-theorem IsAlphaPCoverComposite.morphismRestrict_of_le {p : ℕ} {X' X : Scheme.{u}}
-    {f : X' ⟶ X} {W U : X.Opens} (hWU : W ≤ U) (hW : IsAffineOpen W)
+theorem IsAlphaPCoverComposite.morphismRestrict_of_le {p : ℕ} {X' X : AlgebraicGeometry.Scheme.{u}}
+    {f : X' ⟶ X} {W U : X.Opens} (hWU : W ≤ U) (hW : AlgebraicGeometry.IsAffineOpen W)
     (hU : IsAlphaPCoverComposite p (f ∣_ U)) : IsAlphaPCoverComposite p (f ∣_ W) :=
-  have : IsAffine W := hW
+  have : AlgebraicGeometry.IsAffine W := hW
   IsAlphaPCoverComposite.of_isPullback (isPullback_morphismRestrict_homOfLE f hWU) p hU
 
 /-- **Every neighbourhood of every point of the target of an iterated `α_p`-cover contains an
 affine open neighbourhood over which the cover is a composition of `α_p`-covers.**  The point has
 some neighbourhood `U` over which the cover is such a composition; an affine open inside
 `U ∩ N` around the point is one too, by `IsAlphaPCoverComposite.morphismRestrict_of_le`. -/
-theorem exists_isAffineOpen_isAlphaPCoverComposite {p : ℕ} {X' X : Scheme.{u}} {f : X' ⟶ X}
+theorem exists_isAffineOpen_isAlphaPCoverComposite {p : ℕ} {X' X : AlgebraicGeometry.Scheme.{u}} {f : X' ⟶ X}
     (hf : IsIteratedAlphaPCover p f) {x : X} {N : X.Opens} (hx : x ∈ N) :
-    ∃ W : X.Opens, IsAffineOpen W ∧ x ∈ W ∧ W ≤ N ∧ IsAlphaPCoverComposite p (f ∣_ W) := by
+    ∃ W : X.Opens, AlgebraicGeometry.IsAffineOpen W ∧ x ∈ W ∧ W ≤ N ∧ IsAlphaPCoverComposite p (f ∣_ W) := by
   obtain ⟨U, hxU, hU⟩ := hf.2 x
   obtain ⟨W, hW, hxW, hWle⟩ :=
     TopologicalSpace.Opens.isBasis_iff_nbhd.mp X.isBasis_affineOpens
@@ -356,26 +358,26 @@ theorem exists_isAffineOpen_isAlphaPCoverComposite {p : ℕ} {X' X : Scheme.{u}}
 
 /-- **The affine opens over which an iterated `α_p`-cover is a composition of `α_p`-covers form a
 basis of the topology of the target.** -/
-theorem isBasis_isAlphaPCoverComposite {p : ℕ} {X' X : Scheme.{u}} {f : X' ⟶ X}
+theorem isBasis_isAlphaPCoverComposite {p : ℕ} {X' X : AlgebraicGeometry.Scheme.{u}} {f : X' ⟶ X}
     (hf : IsIteratedAlphaPCover p f) :
     TopologicalSpace.Opens.IsBasis
-      {W : X.Opens | IsAffineOpen W ∧ IsAlphaPCoverComposite p (f ∣_ W)} := by
+      {W : X.Opens | AlgebraicGeometry.IsAffineOpen W ∧ IsAlphaPCoverComposite p (f ∣_ W)} := by
   refine TopologicalSpace.Opens.isBasis_iff_nbhd.mpr fun {N x} hx => ?_
   obtain ⟨W, hW, hxW, hWN, hc⟩ := exists_isAffineOpen_isAlphaPCoverComposite hf hx
   exact ⟨W, ⟨hW, hc⟩, hxW, hWN⟩
 
 /-- The sections of a restriction over the whole of its source and target are the sections over
 the open set it restricts to. -/
-theorem app_comp_topIso_inv {X' X : Scheme.{u}} (f : X' ⟶ X) (U : X.Opens) :
+theorem app_comp_topIso_inv {X' X : AlgebraicGeometry.Scheme.{u}} (f : X' ⟶ X) (U : X.Opens) :
     f.app U ≫ (f ⁻¹ᵁ U).topIso.inv = U.topIso.inv ≫ (f ∣_ U).appTop := by
-  rw [← Scheme.Hom.resLE_eq_morphismRestrict]
-  simp only [Scheme.Hom.appTop, Scheme.Hom.resLE_app_top, Scheme.Hom.appLE_eq_app]
+  rw [← AlgebraicGeometry.Scheme.Hom.resLE_eq_morphismRestrict]
+  simp only [AlgebraicGeometry.Scheme.Hom.appTop, AlgebraicGeometry.Scheme.Hom.resLE_app_top, AlgebraicGeometry.Scheme.Hom.appLE_eq_app]
   rw [← Category.assoc, Iso.inv_hom_id, Category.id_comp]
 
 /-- **The chain normal form over an open of the target.**  If the restriction of `f` to an open
 `W` is a composition of `α_p`-covers, there are a chain over `Γ(X, W)` and an isomorphism of
 `Γ(X', f ⁻¹ᵁ W)` with its last ring under which `f.app W` is the structure map of the chain. -/
-theorem exists_alphaPChain_app_of_isAlphaPCoverComposite {p : ℕ} {X' X : Scheme.{u}}
+theorem exists_alphaPChain_app_of_isAlphaPCoverComposite {p : ℕ} {X' X : AlgebraicGeometry.Scheme.{u}}
     {f : X' ⟶ X} {W : X.Opens} (hW : IsAlphaPCoverComposite p (f ∣_ W)) :
     ∃ (n : ℕ) (ch : AlphaPChain p Γ(X, W) n) (e : Γ(X', f ⁻¹ᵁ W) ≅ ch.top),
       f.app W ≫ e.hom = ch.toTop := by
@@ -388,13 +390,13 @@ theorem exists_alphaPChain_app_of_isAlphaPCoverComposite {p : ℕ} {X' X : Schem
 target of an iterated `α_p`-cover `f` contains an affine open `W ∋ x`, with affine preimage, over
 which `f` has a chain normal form: `Γ(X', f ⁻¹ᵁ W)` is, as a `Γ(X, W)`-algebra, the last ring of a
 chain of `α_p`-extensions over `Γ(X, W)`. -/
-theorem exists_isAffineOpen_alphaPChain {p : ℕ} {X' X : Scheme.{u}} {f : X' ⟶ X}
+theorem exists_isAffineOpen_alphaPChain {p : ℕ} {X' X : AlgebraicGeometry.Scheme.{u}} {f : X' ⟶ X}
     (hf : IsIteratedAlphaPCover p f) {x : X} {N : X.Opens} (hx : x ∈ N) :
-    ∃ W : X.Opens, IsAffineOpen W ∧ IsAffineOpen (f ⁻¹ᵁ W) ∧ x ∈ W ∧ W ≤ N ∧
+    ∃ W : X.Opens, AlgebraicGeometry.IsAffineOpen W ∧ AlgebraicGeometry.IsAffineOpen (f ⁻¹ᵁ W) ∧ x ∈ W ∧ W ≤ N ∧
       ∃ (n : ℕ) (ch : AlphaPChain p Γ(X, W) n) (e : Γ(X', f ⁻¹ᵁ W) ≅ ch.top),
         f.app W ≫ e.hom = ch.toTop := by
   obtain ⟨W, hW, hxW, hWN, hc⟩ := exists_isAffineOpen_isAlphaPCoverComposite hf hx
-  have : IsAffine W := hW
+  have : AlgebraicGeometry.IsAffine W := hW
   exact ⟨W, hW, isAffine_source_of_isAlphaPCoverComposite p hc, hxW, hWN,
     exists_alphaPChain_app_of_isAlphaPCoverComposite hc⟩
 
@@ -402,15 +404,15 @@ theorem exists_isAffineOpen_alphaPChain {p : ℕ} {X' X : Scheme.{u}} {f : X' �
 
 /-- **An iterated `α_p`-cover is an affine morphism**: every point of the target has an affine
 open neighbourhood with affine preimage, by `exists_isAffineOpen_alphaPChain`. -/
-theorem isAffineHom_of_isIteratedAlphaPCover {p : ℕ} {X' X : Scheme.{u}} {f : X' ⟶ X}
-    (hf : IsIteratedAlphaPCover p f) : IsAffineHom f :=
-  isAffineHom_of_forall_exists_isAffineOpen f fun _ =>
+theorem isAffineHom_of_isIteratedAlphaPCover {p : ℕ} {X' X : AlgebraicGeometry.Scheme.{u}} {f : X' ⟶ X}
+    (hf : IsIteratedAlphaPCover p f) : AlgebraicGeometry.IsAffineHom f :=
+  AlgebraicGeometry.isAffineHom_of_forall_exists_isAffineOpen f fun _ =>
     let ⟨W, hW, hW', hxW, _⟩ := exists_isAffineOpen_alphaPChain hf (N := ⊤) trivial
     ⟨W, hxW, hW, hW'⟩
 
 /-- A basis of the sections over an open set is a basis of the sections of the restriction over
 the whole of its source and target; the converse of `hasFiniteBasis_app_of_morphismRestrict`. -/
-theorem hasFiniteBasis_morphismRestrict_of_app {X' X : Scheme.{u}} (f : X' ⟶ X) (U : X.Opens)
+theorem hasFiniteBasis_morphismRestrict_of_app {X' X : AlgebraicGeometry.Scheme.{u}} (f : X' ⟶ X) (U : X.Opens)
     (n : ℕ) (h : HasFiniteBasis (f.app U).hom n) : HasFiniteBasis (f ∣_ U).appTop.hom n := by
   apply hasFiniteBasis_of_iso _ _ U.topIso.commRingCatIsoToRingEquiv
     (f ⁻¹ᵁ U).topIso.commRingCatIsoToRingEquiv ?_ n h
@@ -431,18 +433,18 @@ constant degree `q` and the sections of `f` over an affine open `W` containing a
 of rank `m` over the sections of `W`, then `q = m`.  Both ranks are computed again over a smaller
 affine open `V ∋ x` inside `W` and inside the open `U` that `HasConstantDegree` provides, where
 they are ranks of one free module over a nonzero ring. -/
-theorem eq_of_hasConstantDegree_of_hasFiniteBasis {X' X : Scheme.{u}} {f : X' ⟶ X}
-    [IsAffineHom f] {q : ℕ} (hq : HasConstantDegree f q) {W : X.Opens} (hW : IsAffineOpen W)
+theorem eq_of_hasConstantDegree_of_hasFiniteBasis {X' X : AlgebraicGeometry.Scheme.{u}} {f : X' ⟶ X}
+    [AlgebraicGeometry.IsAffineHom f] {q : ℕ} (hq : HasConstantDegree f q) {W : X.Opens} (hW : AlgebraicGeometry.IsAffineOpen W)
     {x : X} (hxW : x ∈ W) {m : ℕ} (hm : HasFiniteBasis (f.app W).hom m) : q = m := by
   obtain ⟨U, hU, hxU, hfree, hrank⟩ := hq x
   obtain ⟨V, hV, hxV, hVle⟩ :=
     TopologicalSpace.Opens.isBasis_iff_nbhd.mp X.isBasis_affineOpens
       (show x ∈ U ⊓ W from ⟨hxU, hxW⟩)
-  have : IsAffine U := hU
-  have : IsAffine W := hW
-  have : IsAffine V := hV
-  have : IsAffine (f ⁻¹ᵁ U) := hU.preimage f
-  have : IsAffine (f ⁻¹ᵁ W) := hW.preimage f
+  have : AlgebraicGeometry.IsAffine U := hU
+  have : AlgebraicGeometry.IsAffine W := hW
+  have : AlgebraicGeometry.IsAffine V := hV
+  have : AlgebraicGeometry.IsAffine (f ⁻¹ᵁ U) := hU.preimage f
+  have : AlgebraicGeometry.IsAffine (f ⁻¹ᵁ W) := hW.preimage f
   have hqU : HasFiniteBasis (f.app U).hom q := by
     have : Nonempty U := ⟨⟨x, hxU⟩⟩
     let := (f.app U).hom.toAlgebra
@@ -455,7 +457,7 @@ theorem eq_of_hasConstantDegree_of_hasFiniteBasis {X' X : Scheme.{u}} {f : X' �
     HasFiniteBasis.of_isPullback_appTop
       (isPullback_morphismRestrict_homOfLE f (hVle.trans inf_le_right)) m
       (hasFiniteBasis_morphismRestrict_of_app f W m hm)
-  have : Nonempty (↑(⊤ : (V : Scheme.{u}).Opens)) := ⟨⟨⟨x, hxV⟩, trivial⟩⟩
+  have : Nonempty (↑(⊤ : (V : AlgebraicGeometry.Scheme.{u}).Opens)) := ⟨⟨⟨x, hxV⟩, trivial⟩⟩
   let := (f ∣_ V).appTop.hom.toAlgebra
   obtain ⟨b⟩ := hVq
   obtain ⟨b'⟩ := hVm
@@ -465,9 +467,9 @@ theorem eq_of_hasConstantDegree_of_hasFiniteBasis {X' X : Scheme.{u}} {f : X' �
 `α_p`-cover is `p ^ n`.**  The chain makes the sections over `W` free of rank `p ^ n`, and the
 degree is locally constant (`eq_of_hasConstantDegree_of_hasFiniteBasis`), an iterated
 `α_p`-cover being an affine morphism. -/
-theorem eq_pow_of_hasConstantDegree_of_alphaPChain {p : ℕ} (hp : p ≠ 0) {X' X : Scheme.{u}}
+theorem eq_pow_of_hasConstantDegree_of_alphaPChain {p : ℕ} (hp : p ≠ 0) {X' X : AlgebraicGeometry.Scheme.{u}}
     {f : X' ⟶ X} (hf : IsIteratedAlphaPCover p f) {q : ℕ} (hq : HasConstantDegree f q)
-    {W : X.Opens} (hW : IsAffineOpen W) (hne : (W : Set X).Nonempty) {n : ℕ}
+    {W : X.Opens} (hW : AlgebraicGeometry.IsAffineOpen W) (hne : (W : Set X).Nonempty) {n : ℕ}
     (ch : AlphaPChain p Γ(X, W) n) (e : Γ(X', f ⁻¹ᵁ W) ≅ ch.top)
     (he : f.app W ≫ e.hom = ch.toTop) : q = p ^ n := by
   have := isAffineHom_of_isIteratedAlphaPCover hf
@@ -480,9 +482,9 @@ neighbourhood `N` of every point `x` of the target contains an affine open `W �
 preimage, over which `Γ(X', f ⁻¹ᵁ W)` is the last ring of a chain of `n` successive
 `α_p`-extensions `R_{i+1} = R_i[z]/(z ^ p - c_i)` of `R_0 = Γ(X, W)`, and `q = p ^ n`. -/
 theorem exists_alphaPChain_and_eq_pow_of_hasConstantDegree {p : ℕ} (hp : p ≠ 0)
-    {X' X : Scheme.{u}} {f : X' ⟶ X} (hf : IsIteratedAlphaPCover p f) {q : ℕ}
+    {X' X : AlgebraicGeometry.Scheme.{u}} {f : X' ⟶ X} (hf : IsIteratedAlphaPCover p f) {q : ℕ}
     (hq : HasConstantDegree f q) {x : X} {N : X.Opens} (hx : x ∈ N) :
-    ∃ W : X.Opens, IsAffineOpen W ∧ IsAffineOpen (f ⁻¹ᵁ W) ∧ x ∈ W ∧ W ≤ N ∧
+    ∃ W : X.Opens, AlgebraicGeometry.IsAffineOpen W ∧ AlgebraicGeometry.IsAffineOpen (f ⁻¹ᵁ W) ∧ x ∈ W ∧ W ≤ N ∧
       ∃ (n : ℕ) (ch : AlphaPChain p Γ(X, W) n) (e : Γ(X', f ⁻¹ᵁ W) ≅ ch.top),
         f.app W ≫ e.hom = ch.toTop ∧ q = p ^ n := by
   obtain ⟨W, hW, hW', hxW, hWN, n, ch, e, he⟩ := exists_isAffineOpen_alphaPChain hf hx
@@ -492,3 +494,4 @@ theorem exists_alphaPChain_and_eq_pow_of_hasConstantDegree {p : ℕ} (hp : p ≠
 end AlgebraicGeometry
 
 end
+end Stacks

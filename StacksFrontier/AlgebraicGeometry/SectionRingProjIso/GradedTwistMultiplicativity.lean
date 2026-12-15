@@ -62,7 +62,7 @@ has one spelling of the tensor product on both sides; see that file for details.
 @[expose] public noncomputable section
 
 open AlgebraicGeometry CategoryTheory TopologicalSpace
-open RingedSpaceModuleAdjunction
+open _root_.Stacks.RingedSpaceModuleAdjunction
 open Stacks.RingedSpace
 open Stacks.Ample (IsInvertibleModule)
 open Stacks.AmpleFiniteAvoidance (grading)
@@ -98,9 +98,9 @@ variable {X : Scheme.{u}} (L : X.Modules) [IsInvertibleModule X L]
 sheaves of modules takes: the factoring of the canonical morphism of [Stacks, Tag 01PZ] through
 [Stacks, Tag 01MU]'s open `W₁`, as morphisms of ringed spaces. -/
 theorem shHom_goodLift_comp_ι :
-    (goodLift L hL).toLRSHom.toShHom ≫ (goodOpen (grading L)).ι.toLRSHom.toShHom =
+    (goodLift L hL).toLRSHom.toShHom ≫ (goodOpen (AmpleFiniteAvoidance.grading L)).ι.toLRSHom.toShHom =
       (projHomOfIsAmple L hL).toLRSHom.toShHom :=
-  congrArg (fun φ : X ⟶ AlgebraicGeometry.Proj (grading L) => φ.toLRSHom.toShHom)
+  congrArg (fun φ : X ⟶ AlgebraicGeometry.Proj (AmpleFiniteAvoidance.grading L) => φ.toLRSHom.toShHom)
     (goodLift_comp_ι L hL)
 
 /-- **`r^* = (goodLift)^* ∘ (W₁ ⟶ Proj A)^*` on sheaves of modules.** The canonical morphism of
@@ -109,10 +109,10 @@ immersion, and pullback is multiplicative
 (`RingedSpaceModuleAdjunction.modulePullbackComp`). -/
 def pullbackProjHomIsoComp :
     modulePullback (projHomOfIsAmple L hL).toLRSHom.toShHom ≅
-      modulePullback (goodOpen (grading L)).ι.toLRSHom.toShHom ⋙
+      modulePullback (goodOpen (AmpleFiniteAvoidance.grading L)).ι.toLRSHom.toShHom ⋙
         modulePullback (goodLift L hL).toLRSHom.toShHom :=
   eqToIso (congrArg modulePullback (shHom_goodLift_comp_ι L hL).symm) ≪≫
-    modulePullbackComp (goodLift L hL).toLRSHom.toShHom (goodOpen (grading L)).ι.toLRSHom.toShHom
+    modulePullbackComp (goodLift L hL).toLRSHom.toShHom (goodOpen (AmpleFiniteAvoidance.grading L)).ι.toLRSHom.toShHom
 
 /-! ### The hypothesis of the graded comparison, discharged -/
 
@@ -127,8 +127,8 @@ multiplication is an isomorphism
 splits the pullback along `r` accordingly; a functor carries isomorphisms to isomorphisms. -/
 theorem isIso_pullback_mulSheaf_integerTwistAlgebra (i j : ℤ) :
     IsIso ((pullbackFunctor (projHomOfIsAmple L hL).toLRSHom.toShHom).map
-      (SheafOfModules.GradedAlgebra.mulSheaf (integerTwistAlgebra (grading L)) i j)) := by
-  have := isIso_pullbackGoodOpen_mulSheaf_integerTwistAlgebra (grading L) i j
+      (SheafOfModules.GradedAlgebra.mulSheaf (integerTwistAlgebra (AmpleFiniteAvoidance.grading L)) i j)) := by
+  have := isIso_pullbackGoodOpen_mulSheaf_integerTwistAlgebra (AmpleFiniteAvoidance.grading L) i j
   exact (NatIso.isIso_map_iff (pullbackProjHomIsoComp L hL) _).mpr
     (Functor.map_isIso (modulePullback _) _)
 
@@ -171,8 +171,8 @@ theorem heq_pbTwistGradedAlgebra_mul_comm (i j : ℤ) (W : (Opens ↥X)ᵒᵖ)
     HEq (((pbTwistGradedAlgebra L hL).mul i j).app W a b)
       (((pbTwistGradedAlgebra L hL).mul j i).app W b a) :=
   Stacks.RingedSpace.pullbackGradedAlgebra_mul_comm_of_comm
-    (projHomOfIsAmple L hL).toLRSHom.toShHom (integerTwistAlgebra (grading L))
-    (Stacks.AlgebraicGeometry.ProjConeTwist.heq_twistMul_comm (grading L)) i j W a b
+    (projHomOfIsAmple L hL).toLRSHom.toShHom (integerTwistAlgebra (AmpleFiniteAvoidance.grading L))
+    (Stacks.AlgebraicGeometry.ProjConeTwist.heq_twistMul_comm (AmpleFiniteAvoidance.grading L)) i j W a b
 
 /-- **`r^*(⨁_{n ∈ ℤ} 𝒪_{Proj A}(n))` as a sheaf of commutative `𝒪_X`-algebras**, which is the
 form in which a relative spectrum over `X` can be taken of it.

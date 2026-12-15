@@ -163,13 +163,13 @@ flatness is a proposition and not a class.
 -/
 
 attribute [local instance]
-  CategoryTheory.SimplicialSiteSituation.componentModulesRestriction_additive
+  Stacks.CategoryTheory.SimplicialSiteSituation.componentModulesRestriction_additive
 attribute [local instance]
-  CategoryTheory.SimplicialSiteSituation.componentModulesRestriction_preservesFiniteColimits
+  Stacks.CategoryTheory.SimplicialSiteSituation.componentModulesRestriction_preservesFiniteColimits
 attribute [local instance]
-  CategoryTheory.SimplicialSiteSituation.componentModulesRestriction_preservesFiniteLimits
+  Stacks.CategoryTheory.SimplicialSiteSituation.componentModulesRestriction_preservesFiniteLimits
 attribute [local instance]
-  CategoryTheory.SimplicialSiteSituation.hasLeftDerivedFunctor_transitionPullbackOnHomotopy
+  Stacks.CategoryTheory.SimplicialSiteSituation.hasLeftDerivedFunctor_transitionPullbackOnHomotopy
 
 @[expose] public noncomputable section
 
@@ -194,11 +194,11 @@ theorem sheafOfModules_hasExactCountableDirectSums {C : Type u} [Category.{u} C]
 end Stacks.SheafOfModules
 
 attribute [local instance] HasDerivedCategory.standard
-  CategoryTheory.SimplicialSiteSituation.hasWeakSheafifyComponent
+  Stacks.CategoryTheory.SimplicialSiteSituation.hasWeakSheafifyComponent
 
 namespace CategoryTheory.SimplicialSiteSituation
 
-variable (S : SimplicialSiteSituation.{u}) (O : Sheaf S.totalTopology CommRingCat.{u})
+variable (S : Stacks.CategoryTheory.SimplicialSiteSituation.{u}) (O : Sheaf S.totalTopology CommRingCat.{u})
   [∀ (m n : SimplexCategory) (φ : m ⟶ n),
     (pullbackOnHomotopy (S.transitionRingedToposHom O φ)).HasLeftDerivedFunctor
       (targetQuasiIso (S.componentRingedTopos O m))]
@@ -206,41 +206,41 @@ variable (S : SimplicialSiteSituation.{u}) (O : Sheaf S.totalTopology CommRingCa
 
 /-- The term of the realization complex in one simplicial degree: the extension by derived
 lower shriek of the object of the system in that degree. -/
-noncomputable def moduleRealizationTerm (T : SimplicialDerivedModuleSystem S O)
+noncomputable def _root_.Stacks.CategoryTheory.SimplicialSiteSituation.moduleRealizationTerm (T : Stacks.CategoryTheory.SimplicialSiteSituation.SimplicialDerivedModuleSystem S O)
     (n : SimplexCategory) : DerivedCategory (S.totalRingedTopos O).Modules :=
   (S.componentModuleLowerShriekDerived O n (hflat n)).obj (T.obj n)
 
 attribute [local implicit_reducible]
-  CategoryTheory.SimplicialSiteSituation.moduleRealizationTerm
+  Stacks.CategoryTheory.SimplicialSiteSituation.moduleRealizationTerm
 
 variable {S O}
 
 /-- The transition of the realization complex along a simplex map: the transpose, under
 `Lg_{n!} ⊣ Lg_n^*`, of the inverse of the transition of the system, followed by the unit and the
 derived transition of Stacks 0D9P. -/
-noncomputable def moduleRealizationTermMap (T : SimplicialDerivedModuleSystem S O)
+noncomputable def _root_.Stacks.CategoryTheory.SimplicialSiteSituation.moduleRealizationTermMap (T : Stacks.CategoryTheory.SimplicialSiteSituation.SimplicialDerivedModuleSystem S O)
     (hT : T.Cartesian) {m n : SimplexCategory} (φ : m ⟶ n) :
-    moduleRealizationTerm S O hflat T n ⟶ moduleRealizationTerm S O hflat T m := by
+    Stacks.CategoryTheory.SimplicialSiteSituation.moduleRealizationTerm S O hflat T n ⟶ Stacks.CategoryTheory.SimplicialSiteSituation.moduleRealizationTerm S O hflat T m := by
   have := hT φ
   exact ((S.componentModuleLowerShriekDerivedAdjunction O n (hflat n)).homEquiv _ _).symm
     (inv (T.map φ) ≫ (S.derivedTransitionPullback O φ).map
         ((S.componentModuleLowerShriekDerivedAdjunction O m (hflat m)).unit.app (T.obj m)) ≫
-      (S.derivedComponentModuleTransition O φ).app (moduleRealizationTerm S O hflat T m))
+      (S.derivedComponentModuleTransition O φ).app (Stacks.CategoryTheory.SimplicialSiteSituation.moduleRealizationTerm S O hflat T m))
 
 /-- The transpose of the transition of the realization complex. -/
-theorem moduleRealizationTermMap_homEquiv (T : SimplicialDerivedModuleSystem S O)
+theorem _root_.Stacks.CategoryTheory.SimplicialSiteSituation.moduleRealizationTermMap_homEquiv (T : Stacks.CategoryTheory.SimplicialSiteSituation.SimplicialDerivedModuleSystem S O)
     (hT : T.Cartesian) {m n : SimplexCategory} (φ : m ⟶ n) :
     (S.componentModuleLowerShriekDerivedAdjunction O n (hflat n)).homEquiv _ _
-        (moduleRealizationTermMap hflat T hT φ) =
+        (Stacks.CategoryTheory.SimplicialSiteSituation.moduleRealizationTermMap hflat T hT φ) =
       @inv _ _ _ _ (T.map φ) (hT φ) ≫
         (S.derivedTransitionPullback O φ).map
           ((S.componentModuleLowerShriekDerivedAdjunction O m (hflat m)).unit.app (T.obj m)) ≫
-        (S.derivedComponentModuleTransition O φ).app (moduleRealizationTerm S O hflat T m) := by
-  simp only [moduleRealizationTermMap, Equiv.apply_symm_apply]
+        (S.derivedComponentModuleTransition O φ).app (Stacks.CategoryTheory.SimplicialSiteSituation.moduleRealizationTerm S O hflat T m) := by
+  simp only [Stacks.CategoryTheory.SimplicialSiteSituation.moduleRealizationTermMap, Equiv.apply_symm_apply]
 
 /-- The inverse of the transition of a cartesian system along a composite, read through the
 canonical comparison of derived pullbacks. -/
-theorem moduleSystem_inv_map_comp (T : SimplicialDerivedModuleSystem S O) (hT : T.Cartesian)
+theorem _root_.Stacks.CategoryTheory.SimplicialSiteSituation.moduleSystem_inv_map_comp (T : Stacks.CategoryTheory.SimplicialSiteSituation.SimplicialDerivedModuleSystem S O) (hT : T.Cartesian)
     {l m n : SimplexCategory} (ψ : l ⟶ m) (φ : m ⟶ n) :
     @inv _ _ _ _ (T.map (ψ ≫ φ)) (hT (ψ ≫ φ)) =
       @inv _ _ _ _ (T.map φ) (hT φ) ≫
@@ -259,22 +259,22 @@ theorem moduleSystem_inv_map_comp (T : SimplicialDerivedModuleSystem S O) (hT : 
   exact (IsIso.inv_hom_id _).trans key.symm
 
 /-- The transition of the realization complex is contravariantly functorial. -/
-theorem moduleRealizationTermMap_comp (T : SimplicialDerivedModuleSystem S O)
+theorem _root_.Stacks.CategoryTheory.SimplicialSiteSituation.moduleRealizationTermMap_comp (T : Stacks.CategoryTheory.SimplicialSiteSituation.SimplicialDerivedModuleSystem S O)
     (hT : T.Cartesian) {l m n : SimplexCategory} (ψ : l ⟶ m) (φ : m ⟶ n) :
-    moduleRealizationTermMap hflat T hT (ψ ≫ φ) =
-      moduleRealizationTermMap hflat T hT φ ≫ moduleRealizationTermMap hflat T hT ψ := by
+    Stacks.CategoryTheory.SimplicialSiteSituation.moduleRealizationTermMap hflat T hT (ψ ≫ φ) =
+      Stacks.CategoryTheory.SimplicialSiteSituation.moduleRealizationTermMap hflat T hT φ ≫ Stacks.CategoryTheory.SimplicialSiteSituation.moduleRealizationTermMap hflat T hT ψ := by
   have hnat := (S.derivedTransitionCompComparison O ψ φ).naturality
     ((S.componentModuleLowerShriekDerivedAdjunction O l (hflat l)).unit.app (T.obj l))
   have hnat' := (S.derivedComponentModuleTransition O φ).naturality
-    (moduleRealizationTermMap hflat T hT ψ)
+    (Stacks.CategoryTheory.SimplicialSiteSituation.moduleRealizationTermMap hflat T hT ψ)
   simp only [Functor.comp_map] at hnat hnat'
   refine ((S.componentModuleLowerShriekDerivedAdjunction O n (hflat n)).homEquiv _ _).injective ?_
-  rw [moduleRealizationTermMap_homEquiv hflat T hT (ψ ≫ φ), moduleSystem_inv_map_comp T hT ψ φ,
-    Adjunction.homEquiv_naturality_right, moduleRealizationTermMap_homEquiv hflat T hT φ]
+  rw [Stacks.CategoryTheory.SimplicialSiteSituation.moduleRealizationTermMap_homEquiv hflat T hT (ψ ≫ φ), Stacks.CategoryTheory.SimplicialSiteSituation.moduleSystem_inv_map_comp T hT ψ φ,
+    Adjunction.homEquiv_naturality_right, Stacks.CategoryTheory.SimplicialSiteSituation.moduleRealizationTermMap_homEquiv hflat T hT φ]
   simp only [Category.assoc]
   congr 1
   rw [← hnat', ← Functor.map_comp_assoc, ← Adjunction.homEquiv_unit,
-    moduleRealizationTermMap_homEquiv hflat T hT ψ]
+    Stacks.CategoryTheory.SimplicialSiteSituation.moduleRealizationTermMap_homEquiv hflat T hT ψ]
   simp only [Functor.map_comp, Category.assoc]
   congr 1
   rw [← S.derivedComponentModuleTransition_comp]
@@ -282,28 +282,28 @@ theorem moduleRealizationTermMap_comp (T : SimplicialDerivedModuleSystem S O)
 
 /-- The transpose of the transition of the realization: a morphism from the object of the system
 in degree `m` to the restriction in degree `m` of the realization in degree `n`. -/
-noncomputable def moduleRealizationComponentInclusion (T : SimplicialDerivedModuleSystem S O)
+noncomputable def _root_.Stacks.CategoryTheory.SimplicialSiteSituation.moduleRealizationComponentInclusion (T : Stacks.CategoryTheory.SimplicialSiteSituation.SimplicialDerivedModuleSystem S O)
     (hT : T.Cartesian) {m n : SimplexCategory} (φ : n ⟶ m) :
     T.obj m ⟶ (S.derivedComponentModuleRestriction O m).obj
-      (moduleRealizationTerm S O hflat T n) :=
+      (Stacks.CategoryTheory.SimplicialSiteSituation.moduleRealizationTerm S O hflat T n) :=
   (S.componentModuleLowerShriekDerivedAdjunction O m (hflat m)).homEquiv _ _
-    (moduleRealizationTermMap hflat T hT φ)
+    (Stacks.CategoryTheory.SimplicialSiteSituation.moduleRealizationTermMap hflat T hT φ)
 
 /-- The transposes of the transitions of the realization compose. -/
-theorem moduleRealizationComponentInclusion_comp (T : SimplicialDerivedModuleSystem S O)
+theorem _root_.Stacks.CategoryTheory.SimplicialSiteSituation.moduleRealizationComponentInclusion_comp (T : Stacks.CategoryTheory.SimplicialSiteSituation.SimplicialDerivedModuleSystem S O)
     (hT : T.Cartesian) {l n m : SimplexCategory} (ψ : l ⟶ n) (φ : n ⟶ m) :
-    moduleRealizationComponentInclusion hflat T hT φ ≫
-        (S.derivedComponentModuleRestriction O m).map (moduleRealizationTermMap hflat T hT ψ) =
-      moduleRealizationComponentInclusion hflat T hT (ψ ≫ φ) := by
+    Stacks.CategoryTheory.SimplicialSiteSituation.moduleRealizationComponentInclusion hflat T hT φ ≫
+        (S.derivedComponentModuleRestriction O m).map (Stacks.CategoryTheory.SimplicialSiteSituation.moduleRealizationTermMap hflat T hT ψ) =
+      Stacks.CategoryTheory.SimplicialSiteSituation.moduleRealizationComponentInclusion hflat T hT (ψ ≫ φ) := by
   refine Eq.trans ((S.componentModuleLowerShriekDerivedAdjunction O m
-    (hflat m)).homEquiv_naturality_right (moduleRealizationTermMap hflat T hT φ)
-      (moduleRealizationTermMap hflat T hT ψ)).symm ?_
+    (hflat m)).homEquiv_naturality_right (Stacks.CategoryTheory.SimplicialSiteSituation.moduleRealizationTermMap hflat T hT φ)
+      (Stacks.CategoryTheory.SimplicialSiteSituation.moduleRealizationTermMap hflat T hT ψ)).symm ?_
   exact congrArg ((S.componentModuleLowerShriekDerivedAdjunction O m (hflat m)).homEquiv _ _)
-    (moduleRealizationTermMap_comp hflat T hT ψ φ).symm
+    (Stacks.CategoryTheory.SimplicialSiteSituation.moduleRealizationTermMap_comp hflat T hT ψ φ).symm
 
 /-- Derived lower shriek of modules from a simplicial component is additive: it is the functor
 of derived categories induced by a functor which Stacks 0D74 makes exact. -/
-local instance moduleLowerShriekDerived_additive (n : SimplexCategory) :
+local instance _root_.Stacks.CategoryTheory.SimplicialSiteSituation.moduleLowerShriekDerived_additive (n : SimplexCategory) :
     (S.componentModuleLowerShriekDerived O n (hflat n)).Additive := by
   have h := S.exactFunctor_componentModuleLowerShriek' O n (hflat n)
   let : PreservesFiniteLimits
@@ -324,12 +324,12 @@ local instance moduleLowerShriekDerived_additive (n : SimplexCategory) :
 
 /-- Derived restriction to a simplicial degree is additive, restriction of sheaves of modules
 being exact. -/
-local instance derivedComponentModuleRestriction_additive (n : SimplexCategory) :
+local instance _root_.Stacks.CategoryTheory.SimplicialSiteSituation.derivedComponentModuleRestriction_additive (n : SimplexCategory) :
     (S.derivedComponentModuleRestriction O n).Additive :=
   inferInstanceAs ((S.componentModulesRestriction O n).mapDerivedCategory).Additive
 
 /-- Derived lower shriek of modules from a simplicial component commutes with the shift. -/
-local instance moduleLowerShriekDerived_commShift (n : SimplexCategory) :
+local instance _root_.Stacks.CategoryTheory.SimplicialSiteSituation.moduleLowerShriekDerived_commShift (n : SimplexCategory) :
     (S.componentModuleLowerShriekDerived O n (hflat n)).CommShift ℤ := by
   have h := S.exactFunctor_componentModuleLowerShriek' O n (hflat n)
   letI : PreservesFiniteLimits
@@ -351,10 +351,10 @@ local instance moduleLowerShriekDerived_commShift (n : SimplexCategory) :
 /-- **The realization in a simplicial degree, shifted, is the derived lower shriek of the
 shift.** This is the comparison that moves the shift of the source of a positively shifted
 morphism between terms of the realization across the adjunction. -/
-noncomputable def moduleRealizationTermShiftIso (T : SimplicialDerivedModuleSystem S O)
+noncomputable def _root_.Stacks.CategoryTheory.SimplicialSiteSituation.moduleRealizationTermShiftIso (T : Stacks.CategoryTheory.SimplicialSiteSituation.SimplicialDerivedModuleSystem S O)
     (n : SimplexCategory) (t : ℤ) :
     (shiftFunctor (DerivedCategory (S.totalRingedTopos O).Modules) t).obj
-        (moduleRealizationTerm S O hflat T n) ≅
+        (Stacks.CategoryTheory.SimplicialSiteSituation.moduleRealizationTerm S O hflat T n) ≅
       (S.componentModuleLowerShriekDerived O n (hflat n)).obj
         ((shiftFunctor (DerivedCategory (S.componentRingedTopos O n).Modules) t).obj
           (T.obj n)) :=
@@ -367,29 +367,29 @@ of the objects of the system, all of them isomorphic to one object of the system
 system is cartesian; so the source's hypothesis (3) on the system gives the vanishing here.
 
 This is one of the two inputs the Postnikov system of Stacks 0D83 asks for. -/
-theorem moduleRealizationTerm_hom_zero_of_biproduct (T : SimplicialDerivedModuleSystem S O)
+theorem _root_.Stacks.CategoryTheory.SimplicialSiteSituation.moduleRealizationTerm_hom_zero_of_biproduct (T : Stacks.CategoryTheory.SimplicialSiteSituation.SimplicialDerivedModuleSystem S O)
     (hT : T.Cartesian)
     (hHom : ∀ (k : SimplexCategory) (t : ℕ), 0 < t →
       ∀ f : (shiftFunctor (DerivedCategory (S.componentRingedTopos O k).Modules)
         (t : ℤ)).obj (T.obj k) ⟶ T.obj k, f = 0)
     (i j : SimplexCategory) (t : ℕ) (ht : 0 < t)
     (f : (shiftFunctor (DerivedCategory (S.totalRingedTopos O).Modules) (t : ℤ)).obj
-        (moduleRealizationTerm S O hflat T i) ⟶ moduleRealizationTerm S O hflat T j) :
+        (Stacks.CategoryTheory.SimplicialSiteSituation.moduleRealizationTerm S O hflat T i) ⟶ Stacks.CategoryTheory.SimplicialSiteSituation.moduleRealizationTerm S O hflat T j) :
     f = 0 := by
   let : Fintype (j ⟶ i) := Fintype.ofFinite (j ⟶ i)
-  exact hom_eq_zero_of_shifted_leftAdjoint_biproduct
+  exact Stacks.CategoryTheory.hom_eq_zero_of_shifted_leftAdjoint_biproduct
     (S.componentModuleLowerShriekDerivedAdjunction O i (hflat i))
     (fun φ : j ⟶ i => (S.derivedTransitionPullback O φ).obj (T.obj j))
     (T.obj i) (t : ℤ) (S.derivedModuleSumFormula O j i (hflat j) (T.obj j))
     (fun φ => by
       let := hT φ
       exact asIso (T.map φ))
-    (hHom i t ht) (moduleRealizationTermShiftIso hflat T i (t : ℤ)) f
+    (hHom i t ht) (Stacks.CategoryTheory.SimplicialSiteSituation.moduleRealizationTermShiftIso hflat T i (t : ℤ)) f
 
 /-- Restriction of sheaves of modules to a simplicial degree preserves countable direct sums: it
 is a left adjoint, by
 `CategoryTheory.SimplicialSiteSituation.componentModuleRestrictionAdjunction`. -/
-local instance componentModulesRestriction_preservesCountableCoproducts (n : SimplexCategory) :
+local instance _root_.Stacks.CategoryTheory.SimplicialSiteSituation.componentModulesRestriction_preservesCountableCoproducts (n : SimplexCategory) :
     PreservesColimitsOfShape (Discrete ℕ) (S.componentModulesRestriction O n) := by
   let : PreservesColimitsOfSize.{u, u} (S.componentModulesRestriction O n) :=
     (S.componentModuleRestrictionAdjunction
@@ -405,10 +405,10 @@ omit [∀ (m n : SimplexCategory) (φ : m ⟶ n),
 /-- **Derived restriction to a simplicial degree preserves countable direct sums.** Restriction
 of sheaves of modules is exact and preserves countable direct sums, and both the total and the
 component module categories have exact countable direct sums. -/
-theorem derivedComponentModuleRestriction_preservesCountableCoproducts (n : SimplexCategory) :
+theorem _root_.Stacks.CategoryTheory.SimplicialSiteSituation.derivedComponentModuleRestriction_preservesCountableCoproducts (n : SimplexCategory) :
     PreservesColimitsOfShape (Discrete ℕ) (S.derivedComponentModuleRestriction O n) :=
   by
-  refine mapDerivedCategory_preservesCountableCoproducts ?_ ?_
+  refine Stacks.CategoryTheory.mapDerivedCategory_preservesCountableCoproducts ?_ ?_
     (S.componentModulesRestriction O n)
   · exact Stacks.SheafOfModules.sheafOfModules_hasExactCountableDirectSums _
   · exact Stacks.SheafOfModules.sheafOfModules_hasExactCountableDirectSums _
@@ -416,7 +416,7 @@ theorem derivedComponentModuleRestriction_preservesCountableCoproducts (n : Simp
 /-- **Derived pullback along the transition of an identity simplex map is the identity
 functor.** Degreewise pullback along that transition is the identity by the unit law of
 Stacks 09WF for modules, and along a flat transition nothing is derived. -/
-noncomputable def derivedTransitionPullbackIdIso (n : SimplexCategory) :
+noncomputable def _root_.Stacks.CategoryTheory.SimplicialSiteSituation.derivedTransitionPullbackIdIso (n : SimplexCategory) :
     S.derivedTransitionPullback O (𝟙 n) ≅
       𝟭 (DerivedCategory (S.componentRingedTopos O n).Modules) := by
   letI : PreservesFiniteLimits (S.transitionRingedToposHom O (𝟙 n)).toModulesHom.pullbackModules :=
@@ -424,25 +424,25 @@ noncomputable def derivedTransitionPullbackIdIso (n : SimplexCategory) :
       (S.exactFunctor_transitionPullbackModules' O (𝟙 n) (hflat n n (𝟙 n)))).1
   letI : PreservesFiniteColimits
       (S.transitionRingedToposHom O (𝟙 n)).toModulesHom.pullbackModules :=
-    AlgebraicGeometry.RingedToposHom.pullbackModules_preservesFiniteColimits
+    Stacks.AlgebraicGeometry.RingedToposHom.pullbackModules_preservesFiniteColimits
       (S.transitionRingedToposHom O (𝟙 n))
-  refine ?_ ≪≫ derivedNatIso (S.transitionRingedToposHom O (𝟙 n)).toModulesHom.pullbackModules
+  refine ?_ ≪≫ Stacks.CategoryTheory.derivedNatIso (S.transitionRingedToposHom O (𝟙 n)).toModulesHom.pullbackModules
     (𝟭 ((S.componentRingedTopos O n).Modules)) (S.transitionPullbackModulesIdToposIso O n) ≪≫
-    derivedIdIso
+    Stacks.CategoryTheory.derivedIdIso
   exact S.derivedTransitionPullbackIsoMapDerivedCategory O (𝟙 n) (hflat n n (𝟙 n))
 
 include hflat in
 /-- Derived pullback along the transition of an identity simplex map is faithful, being
 isomorphic to the identity functor. -/
-theorem derivedTransitionPullbackId_faithful (n : SimplexCategory) :
+theorem _root_.Stacks.CategoryTheory.SimplicialSiteSituation.derivedTransitionPullbackId_faithful (n : SimplexCategory) :
     (S.derivedTransitionPullback O (𝟙 n)).Faithful :=
-  Functor.Faithful.of_iso (derivedTransitionPullbackIdIso hflat n).symm
+  Functor.Faithful.of_iso (Stacks.CategoryTheory.SimplicialSiteSituation.derivedTransitionPullbackIdIso hflat n).symm
 
 /-- **The transition of a cartesian system along an identity simplex map is pinned by the
 cocycle condition.** Stacks 0D9N imposes no identity law, but for a cartesian system the
 cocycle condition at the pair `(𝟙, 𝟙)` identifies the image of `K_𝟙` under `Lf_𝟙^*` with the
 canonical comparison of derived pullbacks. -/
-theorem map_derivedTransitionPullback_map_id (T : SimplicialDerivedModuleSystem S O)
+theorem _root_.Stacks.CategoryTheory.SimplicialSiteSituation.map_derivedTransitionPullback_map_id (T : Stacks.CategoryTheory.SimplicialSiteSituation.SimplicialDerivedModuleSystem S O)
     (hT : T.Cartesian) (n : SimplexCategory) :
     (S.derivedTransitionPullback O (𝟙 n)).map (T.map (𝟙 n)) =
       (S.derivedTransitionCompComparison O (𝟙 n) (𝟙 n)).app (T.obj n) := by
@@ -452,7 +452,7 @@ theorem map_derivedTransitionPullback_map_id (T : SimplicialDerivedModuleSystem 
 
 /-- The same for the derived transitions of Stacks 0D9P, whose identity law is known: their
 image under `Lf_𝟙^*` is the canonical comparison of derived pullbacks as well. -/
-theorem map_derivedComponentModuleTransition_id (n : SimplexCategory)
+theorem _root_.Stacks.CategoryTheory.SimplicialSiteSituation.map_derivedComponentModuleTransition_id (n : SimplexCategory)
     (K : DerivedCategory (S.totalRingedTopos O).Modules) :
     (S.derivedTransitionPullback O (𝟙 n)).map
         ((S.derivedComponentModuleTransition O (𝟙 n)).app K) =
@@ -469,14 +469,14 @@ comparison of derived pullbacks composed with the unit, by
 `CategoryTheory.SimplicialSiteSituation.map_derivedTransitionPullback_map_id`,
 `…map_derivedComponentModuleTransition_id` and the naturality of that comparison. No unit law
 for the comparison itself is needed, and none is available. -/
-theorem moduleRealizationTermMap_id (T : SimplicialDerivedModuleSystem S O) (hT : T.Cartesian)
-    (n : SimplexCategory) : moduleRealizationTermMap hflat T hT (𝟙 n) = 𝟙 _ := by
+theorem _root_.Stacks.CategoryTheory.SimplicialSiteSituation.moduleRealizationTermMap_id (T : Stacks.CategoryTheory.SimplicialSiteSituation.SimplicialDerivedModuleSystem S O) (hT : T.Cartesian)
+    (n : SimplexCategory) : Stacks.CategoryTheory.SimplicialSiteSituation.moduleRealizationTermMap hflat T hT (𝟙 n) = 𝟙 _ := by
   have hiso := hT (𝟙 n)
-  let := derivedTransitionPullbackId_faithful hflat n
+  let := Stacks.CategoryTheory.SimplicialSiteSituation.derivedTransitionPullbackId_faithful hflat n
   have hstar : (S.derivedTransitionPullback O (𝟙 n)).map
         ((S.componentModuleLowerShriekDerivedAdjunction O n (hflat n)).unit.app (T.obj n)) ≫
       (S.derivedComponentModuleTransition O (𝟙 n)).app
-        (moduleRealizationTerm S O hflat T n) =
+        (Stacks.CategoryTheory.SimplicialSiteSituation.moduleRealizationTerm S O hflat T n) =
       T.map (𝟙 n) ≫
         (S.componentModuleLowerShriekDerivedAdjunction O n (hflat n)).unit.app (T.obj n) := by
     refine (S.derivedTransitionPullback O (𝟙 n)).map_injective ?_
@@ -486,14 +486,14 @@ theorem moduleRealizationTermMap_id (T : SimplicialDerivedModuleSystem S O) (hT 
       ((S.derivedTransitionPullback O (𝟙 n)).map
         ((S.componentModuleLowerShriekDerivedAdjunction O n (hflat n)).unit.app
           (T.obj n))) ≫ k)
-      (map_derivedComponentModuleTransition_id n (moduleRealizationTerm S O hflat T n))) ?_
+      (Stacks.CategoryTheory.SimplicialSiteSituation.map_derivedComponentModuleTransition_id n (Stacks.CategoryTheory.SimplicialSiteSituation.moduleRealizationTerm S O hflat T n))) ?_
     refine Eq.trans ?_ (congrArg (fun k => k ≫ (S.derivedTransitionPullback O (𝟙 n)).map
       ((S.componentModuleLowerShriekDerivedAdjunction O n (hflat n)).unit.app (T.obj n)))
-      (map_derivedTransitionPullback_map_id T hT n)).symm
+      (Stacks.CategoryTheory.SimplicialSiteSituation.map_derivedTransitionPullback_map_id T hT n)).symm
     exact (S.derivedTransitionCompComparison O (𝟙 n) (𝟙 n)).naturality
       ((S.componentModuleLowerShriekDerivedAdjunction O n (hflat n)).unit.app (T.obj n))
   refine ((S.componentModuleLowerShriekDerivedAdjunction O n (hflat n)).homEquiv _ _).injective ?_
-  refine Eq.trans (moduleRealizationTermMap_homEquiv hflat T hT (𝟙 n)) ?_
+  refine Eq.trans (Stacks.CategoryTheory.SimplicialSiteSituation.moduleRealizationTermMap_homEquiv hflat T hT (𝟙 n)) ?_
   refine Eq.trans ?_ ((S.componentModuleLowerShriekDerivedAdjunction O n
     (hflat n)).homEquiv_id (T.obj n)).symm
   refine Eq.trans (congrArg (fun k => @inv _ _ _ _ (T.map (𝟙 n)) hiso ≫ k) hstar) ?_
@@ -502,25 +502,25 @@ theorem moduleRealizationTermMap_id (T : SimplicialDerivedModuleSystem S O) (hT 
 /-- **The realization of a cartesian system as a simplicial object of the derived category of
 `O`-modules on the total site**: in degree `n` the derived lower shriek of the object of the
 system, and along a simplex map the transpose of the inverse of the transition of the system. -/
-noncomputable def moduleRealizationSimplicial (T : SimplicialDerivedModuleSystem S O)
+noncomputable def _root_.Stacks.CategoryTheory.SimplicialSiteSituation.moduleRealizationSimplicial (T : Stacks.CategoryTheory.SimplicialSiteSituation.SimplicialDerivedModuleSystem S O)
     (hT : T.Cartesian) :
     SimplicialObject (DerivedCategory (S.totalRingedTopos O).Modules) where
-  obj n := moduleRealizationTerm S O hflat T n.unop
-  map φ := moduleRealizationTermMap hflat T hT φ.unop
-  map_id n := moduleRealizationTermMap_id hflat T hT n.unop
-  map_comp φ ψ := moduleRealizationTermMap_comp hflat T hT ψ.unop φ.unop
+  obj n := Stacks.CategoryTheory.SimplicialSiteSituation.moduleRealizationTerm S O hflat T n.unop
+  map φ := Stacks.CategoryTheory.SimplicialSiteSituation.moduleRealizationTermMap hflat T hT φ.unop
+  map_id n := Stacks.CategoryTheory.SimplicialSiteSituation.moduleRealizationTermMap_id hflat T hT n.unop
+  map_comp φ ψ := Stacks.CategoryTheory.SimplicialSiteSituation.moduleRealizationTermMap_comp hflat T hT ψ.unop φ.unop
 
-attribute [local implicit_reducible] CategoryTheory.simplexCopower
-  CategoryTheory.simplexCopowerAugmented
-  CategoryTheory.SimplicialSiteSituation.moduleRealizationSimplicial
+attribute [local implicit_reducible] Stacks.CategoryTheory.simplexCopower
+  Stacks.CategoryTheory.simplexCopowerAugmented
+  Stacks.CategoryTheory.SimplicialSiteSituation.moduleRealizationSimplicial
 
 /-- **The complex whose totalization realizes the system**: the alternating face map complex of
 Stacks 09WI of the realization. Its differentials compose to zero because it comes from a
 simplicial object. -/
-noncomputable def moduleRealizationComplex (T : SimplicialDerivedModuleSystem S O)
+noncomputable def _root_.Stacks.CategoryTheory.SimplicialSiteSituation.moduleRealizationComplex (T : Stacks.CategoryTheory.SimplicialSiteSituation.SimplicialDerivedModuleSystem S O)
     (hT : T.Cartesian) :
     ChainComplex (DerivedCategory (S.totalRingedTopos O).Modules) ℕ :=
-  (AlgebraicTopology.alternatingFaceMapComplex _).obj (moduleRealizationSimplicial hflat T hT)
+  (AlgebraicTopology.alternatingFaceMapComplex _).obj (Stacks.CategoryTheory.SimplicialSiteSituation.moduleRealizationSimplicial hflat T hT)
 
 /-- **The Postnikov system of the module realization.** The complex whose term in
 degree `n` is the derived lower shriek `Lg_{n!} K_n` of the object of the system in degree `n`,
@@ -531,18 +531,18 @@ vanish by `CategoryTheory.SimplicialSiteSituation.moduleRealizationTerm_hom_zero
 
 This is the construction step of Stacks 0D9T: the object `K` of `D(O)` the tag produces is the
 totalization of this Postnikov system. -/
-theorem nonempty_sequentialPostnikovSystem_moduleRealizationComplex
-    (T : SimplicialDerivedModuleSystem S O) (hT : T.Cartesian)
+theorem _root_.Stacks.CategoryTheory.SimplicialSiteSituation.nonempty_sequentialPostnikovSystem_moduleRealizationComplex
+    (T : Stacks.CategoryTheory.SimplicialSiteSituation.SimplicialDerivedModuleSystem S O) (hT : T.Cartesian)
     (hHom : ∀ (k : SimplexCategory) (t : ℕ), 0 < t →
       ∀ f : (shiftFunctor (DerivedCategory (S.componentRingedTopos O k).Modules)
         (t : ℤ)).obj (T.obj k) ⟶ T.obj k, f = 0) :
-    Nonempty (Triangulated.SequentialPostnikovSystem
-      (fun n : ℕ => moduleRealizationTerm S O hflat T ⦋n⦌)
-      (fun n : ℕ => (moduleRealizationComplex hflat T hT).d (n + 1) n)) :=
-  Triangulated.nonempty_sequentialPostnikovSystem _ _
-    (fun n => (moduleRealizationComplex hflat T hT).d_comp_d (n + 2) (n + 1) n)
+    Nonempty (Stacks.CategoryTheory.Triangulated.SequentialPostnikovSystem
+      (fun n : ℕ => Stacks.CategoryTheory.SimplicialSiteSituation.moduleRealizationTerm S O hflat T ⦋n⦌)
+      (fun n : ℕ => (Stacks.CategoryTheory.SimplicialSiteSituation.moduleRealizationComplex hflat T hT).d (n + 1) n)) :=
+  Stacks.CategoryTheory.Triangulated.nonempty_sequentialPostnikovSystem _ _
+    (fun n => (Stacks.CategoryTheory.SimplicialSiteSituation.moduleRealizationComplex hflat T hT).d_comp_d (n + 2) (n + 1) n)
     (fun i j t ht f =>
-      moduleRealizationTerm_hom_zero_of_biproduct hflat T hT hHom ⦋i⦌ ⦋j⦌ t ht f)
+      Stacks.CategoryTheory.SimplicialSiteSituation.moduleRealizationTerm_hom_zero_of_biproduct hflat T hT hHom ⦋i⦌ ⦋j⦌ t ht f)
 
 omit [∀ (m n : SimplexCategory) (φ : m ⟶ n),
     (pullbackOnHomotopy (S.transitionRingedToposHom O φ)).HasLeftDerivedFunctor
@@ -550,9 +550,9 @@ omit [∀ (m n : SimplexCategory) (φ : m ⟶ n),
 /-- **The derived category of modules on the total site has countable direct sums.** Sheaves of
 modules have exact countable direct sums, and Stacks 0A5L carries that to the derived
 category. -/
-theorem derivedTotalModules_hasCountableCoproducts :
+theorem _root_.Stacks.CategoryTheory.SimplicialSiteSituation.derivedTotalModules_hasCountableCoproducts :
     HasCountableCoproducts (DerivedCategory (S.totalRingedTopos O).Modules) := by
-  refine derivedCategory_hasCountableCoproducts _ ?_
+  refine Stacks.derivedCategory_hasCountableCoproducts _ ?_
   exact Stacks.SheafOfModules.sheafOfModules_hasExactCountableDirectSums _
 
 /-- **The module realization has a totalization.** The realization complex carries a sequential
@@ -560,19 +560,19 @@ Postnikov system, and the system `n ↦ Yₙ⟦n⟧` of that Postnikov system ha
 countable direct sums being available in the derived category of the total site.
 
 This is the object `K` of `D(O)` whose existence Stacks 0D9T asserts. -/
-theorem exists_moduleRealization (T : SimplicialDerivedModuleSystem S O) (hT : T.Cartesian)
+theorem _root_.Stacks.CategoryTheory.SimplicialSiteSituation.exists_moduleRealization (T : Stacks.CategoryTheory.SimplicialSiteSituation.SimplicialDerivedModuleSystem S O) (hT : T.Cartesian)
     (hHom : ∀ (k : SimplexCategory) (t : ℕ), 0 < t →
       ∀ f : (shiftFunctor (DerivedCategory (S.componentRingedTopos O k).Modules)
         (t : ℤ)).obj (T.obj k) ⟶ T.obj k, f = 0) :
-    ∃ (P : Triangulated.SequentialPostnikovSystem
-        (fun n : ℕ => moduleRealizationTerm S O hflat T ⦋n⦌)
-        (fun n : ℕ => (moduleRealizationComplex hflat T hT).d (n + 1) n))
+    ∃ (P : Stacks.CategoryTheory.Triangulated.SequentialPostnikovSystem
+        (fun n : ℕ => Stacks.CategoryTheory.SimplicialSiteSituation.moduleRealizationTerm S O hflat T ⦋n⦌)
+        (fun n : ℕ => (Stacks.CategoryTheory.SimplicialSiteSituation.moduleRealizationComplex hflat T hT).d (n + 1) n))
       (K : DerivedCategory (S.totalRingedTopos O).Modules),
-      letI := derivedTotalModules_hasCountableCoproducts (S := S) (O := O)
-      Pretriangulated.IsHomotopyColimit P.sequence K := by
-  let := derivedTotalModules_hasCountableCoproducts (S := S) (O := O)
-  obtain ⟨P⟩ := nonempty_sequentialPostnikovSystem_moduleRealizationComplex hflat T hT hHom
-  obtain ⟨K, hK⟩ := Triangulated.exists_isHomotopyColimit P.sequence
+      letI := Stacks.CategoryTheory.SimplicialSiteSituation.derivedTotalModules_hasCountableCoproducts (S := S) (O := O)
+      Stacks.CategoryTheory.Pretriangulated.IsHomotopyColimit P.sequence K := by
+  let := Stacks.CategoryTheory.SimplicialSiteSituation.derivedTotalModules_hasCountableCoproducts (S := S) (O := O)
+  obtain ⟨P⟩ := Stacks.CategoryTheory.SimplicialSiteSituation.nonempty_sequentialPostnikovSystem_moduleRealizationComplex hflat T hT hHom
+  obtain ⟨K, hK⟩ := Stacks.CategoryTheory.Triangulated.exists_isHomotopyColimit P.sequence
   exact ⟨P, K, hK⟩
 
 /-- **The comparison of the copower of the object of the system in degree `m` with the
@@ -581,24 +581,24 @@ transpose of the transition of the realization along `φ`.
 
 It is a map of simplicial objects by
 `CategoryTheory.SimplicialSiteSituation.moduleRealizationComponentInclusion_comp`. -/
-noncomputable def moduleRealizationComponentComparison
-    (T : SimplicialDerivedModuleSystem S O) (hT : T.Cartesian) (m : SimplexCategory) :
-    simplexCopower (T.obj m) m ⟶
-      moduleRealizationSimplicial hflat T hT ⋙ S.derivedComponentModuleRestriction O m where
-  app n := Limits.Sigma.desc fun φ => moduleRealizationComponentInclusion hflat T hT φ
+noncomputable def _root_.Stacks.CategoryTheory.SimplicialSiteSituation.moduleRealizationComponentComparison
+    (T : Stacks.CategoryTheory.SimplicialSiteSituation.SimplicialDerivedModuleSystem S O) (hT : T.Cartesian) (m : SimplexCategory) :
+    Stacks.CategoryTheory.simplexCopower (T.obj m) m ⟶
+      Stacks.CategoryTheory.SimplicialSiteSituation.moduleRealizationSimplicial hflat T hT ⋙ S.derivedComponentModuleRestriction O m where
+  app n := Limits.Sigma.desc fun φ => Stacks.CategoryTheory.SimplicialSiteSituation.moduleRealizationComponentInclusion hflat T hT φ
   naturality _ _ ψ := by
     refine Limits.Sigma.hom_ext _ _ fun φ => ?_
-    simp only [simplexCopower, Limits.Sigma.ι_comp_desc_assoc, Limits.Sigma.ι_comp_desc,
+    simp only [Stacks.CategoryTheory.simplexCopower, Limits.Sigma.ι_comp_desc_assoc, Limits.Sigma.ι_comp_desc,
       Functor.comp_map,
-      moduleRealizationSimplicial]
-    exact (moduleRealizationComponentInclusion_comp hflat T hT ψ.unop φ).symm
+      Stacks.CategoryTheory.SimplicialSiteSituation.moduleRealizationSimplicial]
+    exact (Stacks.CategoryTheory.SimplicialSiteSituation.moduleRealizationComponentInclusion_comp hflat T hT ψ.unop φ).symm
 
 /-- The `φ`th summand of the comparison is the transpose of the transition along `φ`. -/
-theorem moduleRealizationComponentComparison_ι (T : SimplicialDerivedModuleSystem S O)
+theorem _root_.Stacks.CategoryTheory.SimplicialSiteSituation.moduleRealizationComponentComparison_ι (T : Stacks.CategoryTheory.SimplicialSiteSituation.SimplicialDerivedModuleSystem S O)
     (hT : T.Cartesian) {m : SimplexCategory} {n : SimplexCategoryᵒᵖ} (φ : n.unop ⟶ m) :
     Limits.Sigma.ι (fun _ : n.unop ⟶ m => T.obj m) φ ≫
-        (moduleRealizationComponentComparison hflat T hT m).app n =
-      moduleRealizationComponentInclusion hflat T hT φ :=
+        (Stacks.CategoryTheory.SimplicialSiteSituation.moduleRealizationComponentComparison hflat T hT m).app n =
+      Stacks.CategoryTheory.SimplicialSiteSituation.moduleRealizationComponentInclusion hflat T hT φ :=
   Limits.Sigma.ι_comp_desc _ _
 
 variable (S O)
@@ -615,7 +615,7 @@ canonical maps, read on derived categories. It is the module-coefficient counter
 `…derivedModuleSumFormula` — being built from
 `CategoryTheory.derivedCompBiproductIso`, which carries no summand description — does not
 supply it. -/
-def DerivedModuleSumFormulaSummand : Prop :=
+def _root_.Stacks.CategoryTheory.SimplicialSiteSituation.DerivedModuleSumFormulaSummand : Prop :=
   ∀ {n m : SimplexCategory} (φ : n ⟶ m)
     (X : DerivedCategory (S.componentRingedTopos O n).Modules),
     letI : Fintype (n ⟶ m) := Fintype.ofFinite (n ⟶ m)
@@ -635,23 +635,23 @@ the system followed by the `φ`th summand inclusion, so the comparison is the co
 isomorphisms: reindexing the copower by the transitions of the system, which are invertible
 because it is cartesian, the identification of the coproduct with the direct sum, and the
 direct-sum formula. -/
-theorem moduleRealizationComponentComparison_isIso
-    (hsummand : DerivedModuleSumFormulaSummand S O hflat)
-    (T : SimplicialDerivedModuleSystem S O) (hT : T.Cartesian) (m : SimplexCategory) :
-    IsIso (moduleRealizationComponentComparison hflat T hT m) := by
+theorem _root_.Stacks.CategoryTheory.SimplicialSiteSituation.moduleRealizationComponentComparison_isIso
+    (hsummand : Stacks.CategoryTheory.SimplicialSiteSituation.DerivedModuleSumFormulaSummand S O hflat)
+    (T : Stacks.CategoryTheory.SimplicialSiteSituation.SimplicialDerivedModuleSystem S O) (hT : T.Cartesian) (m : SimplexCategory) :
+    IsIso (Stacks.CategoryTheory.SimplicialSiteSituation.moduleRealizationComponentComparison hflat T hT m) := by
   rw [NatTrans.isIso_iff_isIso_app]
   intro n
   have (φ : n.unop ⟶ m) : IsIso (T.map φ) := hT φ
   let : Fintype (n.unop ⟶ m) := Fintype.ofFinite (n.unop ⟶ m)
-  have he : (moduleRealizationComponentComparison hflat T hT m).app n =
+  have he : (Stacks.CategoryTheory.SimplicialSiteSituation.moduleRealizationComponentComparison hflat T hT m).app n =
       ((Limits.Sigma.mapIso fun φ : n.unop ⟶ m => (asIso (T.map φ)).symm) ≪≫
         (Limits.biproduct.isoCoproduct
           (fun φ : n.unop ⟶ m =>
             (S.derivedTransitionPullback O φ).obj (T.obj n.unop))).symm ≪≫
         (S.derivedModuleSumFormula O n.unop m (hflat n.unop) (T.obj n.unop)).symm).hom := by
     refine Limits.Sigma.hom_ext _ _ fun φ => ?_
-    rw [moduleRealizationComponentComparison_ι]
-    have hL := moduleRealizationTermMap_homEquiv hflat T hT φ
+    rw [Stacks.CategoryTheory.SimplicialSiteSituation.moduleRealizationComponentComparison_ι]
+    have hL := Stacks.CategoryTheory.SimplicialSiteSituation.moduleRealizationTermMap_homEquiv hflat T hT φ
     have hS := hsummand φ (T.obj n.unop)
     simp only [Iso.trans_hom, Iso.symm_hom, Limits.biproduct.isoCoproduct_inv] at hS ⊢
     simp only [Limits.Sigma.ι_mapIso_hom_assoc, Limits.Sigma.ι_comp_desc_assoc]

@@ -34,13 +34,15 @@ of the base field.
 
 @[expose] public section
 
+namespace Stacks
 open CategoryTheory CategoryTheory.Limits
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
-variable {k : Type u} [Field k] {X : Scheme.{u}}
+variable {k : Type u} [Field k] {X : AlgebraicGeometry.Scheme.{u}}
 
 /- `AlgebraicGeometry.IsRationalPoint`, in
 `StacksFrontier/AlgebraicGeometry/Variety/Projective/RationalPointHyperplane.lean`, has the same
@@ -50,38 +52,39 @@ no quantification over extensions of `k` and no normality of any local ring. -/
 /-- A scheme `X ⟶ Spec k` is geometrically normal at `x` if, after every field extension
 `K / k`, the local ring at every point of the base change lying over `x` is normal. -/
 @[stacks 038M "part (1)", ega "IV 6.7.6", ega "IV 6.7.8"]
-public def IsGeometricallyNormalAt (f : X ⟶ Spec (.of k)) (x : X) : Prop :=
+public def IsGeometricallyNormalAt (f : X ⟶ AlgebraicGeometry.Spec (.of k)) (x : X) : Prop :=
   ∀ (K : Type u) [Field K] [Algebra k K]
-    (x' : (pullback f (Spec.map (CommRingCat.ofHom (algebraMap k K))) : Scheme.{u})),
-    (pullback.fst f (Spec.map (CommRingCat.ofHom (algebraMap k K)))).base x' = x →
+    (x' : (pullback f (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k K))) : AlgebraicGeometry.Scheme.{u})),
+    (pullback.fst f (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k K)))).base x' = x →
       IsNormalRing
-        ((pullback f (Spec.map (CommRingCat.ofHom (algebraMap k K)))).presheaf.stalk x')
+        ((pullback f (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k K)))).presheaf.stalk x')
 
 /-- A scheme over `k` is geometrically normal if it is geometrically normal at every point. -/
 @[stacks 038M "part (2)", ega "IV 6.7.6"]
-public def IsGeometricallyNormal (f : X ⟶ Spec (.of k)) : Prop :=
+public def IsGeometricallyNormal (f : X ⟶ AlgebraicGeometry.Spec (.of k)) : Prop :=
   ∀ x : X, IsGeometricallyNormalAt f x
 
 /-- The defining condition for geometric normality at a point. -/
 @[simp]
-public theorem isGeometricallyNormalAt_iff (f : X ⟶ Spec (.of k)) (x : X) :
+public theorem isGeometricallyNormalAt_iff (f : X ⟶ AlgebraicGeometry.Spec (.of k)) (x : X) :
     IsGeometricallyNormalAt f x ↔
       ∀ (K : Type u) [Field K] [Algebra k K]
-        (x' : (pullback f (Spec.map (CommRingCat.ofHom (algebraMap k K))) : Scheme.{u})),
-        (pullback.fst f (Spec.map (CommRingCat.ofHom (algebraMap k K)))).base x' = x →
+        (x' : (pullback f (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k K))) : AlgebraicGeometry.Scheme.{u})),
+        (pullback.fst f (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k K)))).base x' = x →
           IsNormalRing
-            ((pullback f (Spec.map (CommRingCat.ofHom (algebraMap k K)))).presheaf.stalk x') :=
+            ((pullback f (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k K)))).presheaf.stalk x') :=
   Iff.rfl
 
 /-- A scheme is geometrically normal exactly when it is geometrically normal at every point. -/
 @[simp]
-public theorem isGeometricallyNormal_iff (f : X ⟶ Spec (.of k)) :
+public theorem isGeometricallyNormal_iff (f : X ⟶ AlgebraicGeometry.Spec (.of k)) :
     IsGeometricallyNormal f ↔ ∀ x : X, IsGeometricallyNormalAt f x :=
   Iff.rfl
 
 /-- Geometric normality implies geometric normality at each point. -/
-public theorem IsGeometricallyNormal.at {f : X ⟶ Spec (.of k)}
+public theorem IsGeometricallyNormal.at {f : X ⟶ AlgebraicGeometry.Spec (.of k)}
     (hf : IsGeometricallyNormal f) (x : X) : IsGeometricallyNormalAt f x :=
   hf x
 
 end AlgebraicGeometry
+end Stacks

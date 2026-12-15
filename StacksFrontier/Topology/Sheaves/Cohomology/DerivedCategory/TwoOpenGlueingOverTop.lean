@@ -31,7 +31,7 @@ the ambient open `⊤`.
 @[expose] public noncomputable section
 
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits TopologicalSpace
-open ExtensionByZeroModules RingedSpaceModuleAdjunction
+open _root_.Stacks.ExtensionByZeroModules _root_.Stacks.RingedSpaceModuleAdjunction
 open Stacks.Cohomology.GlueingComplexes Stacks.Cohomology.DerivedOpenImmersion
 
 namespace Stacks.DerivedGlueing

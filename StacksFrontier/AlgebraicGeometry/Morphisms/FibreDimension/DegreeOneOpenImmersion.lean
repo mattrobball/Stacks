@@ -52,15 +52,17 @@ which the fibre is taken is the residue field at the point of `X ×_Y X` under c
 * [Stacks Project, Tag 03WU](https://stacks.math.columbia.edu/tag/03WU)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
-variable {X Y : Scheme.{u}} (f : X ⟶ Y)
+variable {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y)
 
 /-- The relative diagonal of an étale morphism whose fibre degrees are bounded by one is
 surjective.
@@ -72,32 +74,32 @@ residue field of `X ×_Y X` at `z`. The fibre of the first projection over the r
 on the number of points of every field-valued base change. That fibre contains a point over `z`
 and a point over the image of `x` under the diagonal, so those two points of `X ×_Y X`
 agree. -/
-theorem surjective_diagonal_of_boundsFiberDegrees_one [Etale f]
+theorem surjective_diagonal_of_boundsFiberDegrees_one [AlgebraicGeometry.Etale f]
     (h : BoundsFiberDegrees f ((1 : ℕ) : ℤ)) :
-    Surjective (pullback.diagonal f) := by
+    AlgebraicGeometry.Surjective (pullback.diagonal f) := by
   have hbc : BoundsFiberDegrees (pullback.fst f f) ((1 : ℕ) : ℤ) :=
     MorphismProperty.IsStableUnderBaseChange.of_isPullback
-      (P := fun {_ _ : Scheme.{u}} (p : _ ⟶ _) ↦ BoundsFiberDegrees p ((1 : ℕ) : ℤ))
+      (P := fun {_ _ : AlgebraicGeometry.Scheme.{u}} (p : _ ⟶ _) ↦ BoundsFiberDegrees p ((1 : ℕ) : ℤ))
       (IsPullback.of_hasPullback f f).flip h
   have hcard := ((etale_boundsFiberDegrees_tfae (pullback.fst f f) 1).out 1 2).mp hbc
   refine ⟨fun z ↦ ?_⟩
   have hcp : ((pullback f f).fromSpecResidueField z) (IsLocalRing.closedPoint _) = z :=
-    Scheme.fromSpecResidueField_apply z _
+    AlgebraicGeometry.Scheme.fromSpecResidueField_apply z _
   have hgc : ((pullback f f).fromSpecResidueField z ≫ pullback.fst f f)
       (IsLocalRing.closedPoint _) = pullback.fst f f z :=
-    (Scheme.Hom.comp_apply _ _ _).trans (congrArg (fun y ↦ (pullback.fst f f) y) hcp)
+    (AlgebraicGeometry.Scheme.Hom.comp_apply _ _ _).trans (congrArg (fun y ↦ (pullback.fst f f) y) hcp)
   have hsub : Subsingleton (pullback ((pullback f f).fromSpecResidueField z ≫
-      pullback.fst f f) (pullback.fst f f) : Scheme.{u}) :=
+      pullback.fst f f) (pullback.fst f f) : AlgebraicGeometry.Scheme.{u}) :=
     Cardinal.le_one_iff_subsingleton.mp (by
       exact_mod_cast hcard _ ((pullback f f).fromSpecResidueField z ≫ pullback.fst f f))
-  obtain ⟨p₁, -, hp₁⟩ := Scheme.Pullback.exists_preimage_pullback
+  obtain ⟨p₁, -, hp₁⟩ := AlgebraicGeometry.Scheme.Pullback.exists_preimage_pullback
     (f := (pullback f f).fromSpecResidueField z ≫ pullback.fst f f)
     (g := pullback.fst f f) (IsLocalRing.closedPoint _) z hgc
-  obtain ⟨p₂, -, hp₂⟩ := Scheme.Pullback.exists_preimage_pullback
+  obtain ⟨p₂, -, hp₂⟩ := AlgebraicGeometry.Scheme.Pullback.exists_preimage_pullback
     (f := (pullback f f).fromSpecResidueField z ≫ pullback.fst f f)
     (g := pullback.fst f f) (IsLocalRing.closedPoint _)
     (pullback.diagonal f (pullback.fst f f z))
-    (by rw [hgc, ← Scheme.Hom.comp_apply, pullback.diagonal_fst]; rfl)
+    (by rw [hgc, ← AlgebraicGeometry.Scheme.Hom.comp_apply, pullback.diagonal_fst]; rfl)
   refine ⟨pullback.fst f f z, ?_⟩
   rw [← hp₂, Subsingleton.elim p₂ p₁]
   exact hp₁
@@ -108,15 +110,16 @@ degrees are bounded by one is an open immersion.
 This is Tag 025G applied to the universal injectivity which
 `AlgebraicGeometry.surjective_diagonal_of_boundsFiberDegrees_one` provides. -/
 @[sga "1 I 5.1" "sufficiency"]
-theorem isOpenImmersion_of_boundsFiberDegrees_one [Etale f]
+theorem isOpenImmersion_of_boundsFiberDegrees_one [AlgebraicGeometry.Etale f]
     (h : BoundsFiberDegrees f ((1 : ℕ) : ℤ)) :
-    IsOpenImmersion f := by
-  have hui : UniversallyInjective f :=
-    (UniversallyInjective.iff_diagonal f).mpr
+    AlgebraicGeometry.IsOpenImmersion f := by
+  have hui : AlgebraicGeometry.UniversallyInjective f :=
+    (AlgebraicGeometry.UniversallyInjective.iff_diagonal f).mpr
       (surjective_diagonal_of_boundsFiberDegrees_one f h)
-  have hand : UniversallyInjective f ∧ Etale f := ⟨hui, inferInstance⟩
+  have hand : AlgebraicGeometry.UniversallyInjective f ∧ AlgebraicGeometry.Etale f := ⟨hui, inferInstance⟩
   exact ((tfae_isOpenImmersion f).out 2 1).mp hand
 
 end AlgebraicGeometry
 
 end
+end Stacks

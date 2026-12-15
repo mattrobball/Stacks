@@ -66,17 +66,19 @@ for the colimit, clause (4) of Definition 0AIM, is a hypothesis here and is prov
 * [Stacks Project, Tag 0GVN](https://stacks.math.columbia.edu/tag/0GVN)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 namespace AlgebraicGeometry.FormalSpace
+open scoped _root_.AlgebraicGeometry
 
 open AlgebraicGeometry.FormalSpace.DependentProduct
 
 universe u
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **A chart system is cartesian over its base diagram.** If each square of `α k : G k ⟶ E`
 against the colimit cocones is cartesian, then each square of `α k` over a transition morphism
@@ -110,9 +112,9 @@ theorem isThickening_chartSystem_map
     (hsq : ∀ (k : I) (i : Λ),
       IsPullback (colimit.ι (G k) i) ((α k).app i) (colimMap (α k)) (colimit.ι E i))
     (k : I) ⦃i j : Λ⦄ (g : i ⟶ j) :
-    MorphismProperty.relative (Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS))
+    MorphismProperty.relative (CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS))
       (MorphismProperty.inverseImage
-        (@Stacks.Thickenings.IsThickening : MorphismProperty Scheme.{u})
+        (@Stacks.Thickenings.IsThickening : MorphismProperty AlgebraicGeometry.Scheme.{u})
         (BigFppfOver.toScheme B S hS)) ((G k).map g) :=
   (relative_sheafifiedYoneda_iff_uliftYoneda' B S hS _ ((G k).map g)).mpr
     ((MorphismProperty.relative_isStableUnderBaseChange _).of_isPullback
@@ -140,30 +142,30 @@ is again a colimit cocone
 theorem exists_iso_colimit_baseChangeDiagram
     {Λ : Type (u + 1)} [Preorder Λ] [Nonempty Λ] [IsDirected Λ (· ≤ ·)]
     (E : Λ ⥤ FppfSheaf B S hS) {V : FppfSheaf B S hS} (v : V ⟶ colimit E) :
-    ∃ e : V ≅ colimit (Limits.baseChangeDiagram (colimit.cocone E) v),
-      colimMap (Limits.baseChangeπ (colimit.cocone E) v) = e.inv ≫ v ∧
-      ∀ i : Λ, IsPullback (colimit.ι (Limits.baseChangeDiagram (colimit.cocone E) v) i)
-        ((Limits.baseChangeπ (colimit.cocone E) v).app i)
-        (colimMap (Limits.baseChangeπ (colimit.cocone E) v)) (colimit.ι E i) := by
+    ∃ e : V ≅ colimit (CategoryTheory.Limits.baseChangeDiagram (colimit.cocone E) v),
+      colimMap (CategoryTheory.Limits.baseChangeπ (colimit.cocone E) v) = e.inv ≫ v ∧
+      ∀ i : Λ, IsPullback (colimit.ι (CategoryTheory.Limits.baseChangeDiagram (colimit.cocone E) v) i)
+        ((CategoryTheory.Limits.baseChangeπ (colimit.cocone E) v).app i)
+        (colimMap (CategoryTheory.Limits.baseChangeπ (colimit.cocone E) v)) (colimit.ι E i) := by
   have hu : IsUniversalColimit (colimit.cocone E) :=
-    Limits.sheaf_filteredColimit_isUniversalColimit (BigFppfOver.topology B S hS) E
-  have hinv : ∀ i : Λ, colimit.ι (Limits.baseChangeDiagram (colimit.cocone E) v) i ≫
-      (Limits.coconePointIsoColimitBaseChange (colimit.cocone E) v hu).inv =
-      (Limits.baseChangeCocone (colimit.cocone E) v).ι.app i := fun i ↦
+    CategoryTheory.Limits.sheaf_filteredColimit_isUniversalColimit (BigFppfOver.topology B S hS) E
+  have hinv : ∀ i : Λ, colimit.ι (CategoryTheory.Limits.baseChangeDiagram (colimit.cocone E) v) i ≫
+      (CategoryTheory.Limits.coconePointIsoColimitBaseChange (colimit.cocone E) v hu).inv =
+      (CategoryTheory.Limits.baseChangeCocone (colimit.cocone E) v).ι.app i := fun i ↦
     IsColimit.comp_coconePointUniqueUpToIso_inv
-      (Limits.isColimitBaseChangeCocone (colimit.cocone E) v hu) (colimit.isColimit _) i
-  have hmap : colimMap (Limits.baseChangeπ (colimit.cocone E) v) =
-      (Limits.coconePointIsoColimitBaseChange (colimit.cocone E) v hu).inv ≫ v := by
+      (CategoryTheory.Limits.isColimitBaseChangeCocone (colimit.cocone E) v hu) (colimit.isColimit _) i
+  have hmap : colimMap (CategoryTheory.Limits.baseChangeπ (colimit.cocone E) v) =
+      (CategoryTheory.Limits.coconePointIsoColimitBaseChange (colimit.cocone E) v hu).inv ≫ v := by
     refine colimit.hom_ext (fun i ↦ ?_)
     rw [ι_colimMap, ← Category.assoc, hinv i]
     exact pullback.condition (f := colimit.ι E i) (g := v)
-  refine ⟨Limits.coconePointIsoColimitBaseChange (colimit.cocone E) v hu, hmap, fun i ↦ ?_⟩
-  refine (Limits.isPullback_baseChangeCocone_ι (colimit.cocone E) v i).of_iso (Iso.refl _)
-    (Limits.coconePointIsoColimitBaseChange (colimit.cocone E) v hu) (Iso.refl _) (Iso.refl _)
+  refine ⟨CategoryTheory.Limits.coconePointIsoColimitBaseChange (colimit.cocone E) v hu, hmap, fun i ↦ ?_⟩
+  refine (CategoryTheory.Limits.isPullback_baseChangeCocone_ι (colimit.cocone E) v i).of_iso (Iso.refl _)
+    (CategoryTheory.Limits.coconePointIsoColimitBaseChange (colimit.cocone E) v hu) (Iso.refl _) (Iso.refl _)
     ?_ ?_ ?_ ?_
   · rw [Iso.refl_hom, Category.id_comp]
     exact IsColimit.comp_coconePointUniqueUpToIso_hom
-      (Limits.isColimitBaseChangeCocone (colimit.cocone E) v hu) (colimit.isColimit _) i
+      (CategoryTheory.Limits.isColimitBaseChangeCocone (colimit.cocone E) v hu) (colimit.isColimit _) i
   · simp
   · simp [hmap]
   · simp
@@ -250,7 +252,7 @@ theorem isFormalAtlas_colimMap_of_chartSystem
     (i₀ : Λ)
     (hcov : letI : HasColimitsOfSize.{u + 1, u + 1} (FppfSheaf B S hS) :=
         Sheaf.instHasColimitsOfSize
-      Sheaf.IsLocallySurjective (Sigma.desc (fun k ↦ (α k).app i₀)))
+      Sheaf.IsLocallySurjective (Limits.Sigma.desc (fun k ↦ (α k).app i₀)))
     (hrep : letI : HasColimitsOfSize.{u + 1, u + 1} (FppfSheaf B S hS) :=
         Sheaf.instHasColimitsOfSize
       ∀ k : I, Space.IsRepresentableByAlgebraicSpacesULift.{u + 1} B S hS
@@ -261,7 +263,7 @@ theorem isFormalAtlas_colimMap_of_chartSystem
   let _ : HasColimitsOfSize.{u + 1, u + 1} (FppfSheaf B S hS) := Sheaf.instHasColimitsOfSize
   -- the charts cover every stage above `i₀`: local surjectivity ascends along the thickening
   have hcovUp : ∀ n : Λ, i₀ ≤ n →
-      Sheaf.IsLocallySurjective (Sigma.desc (fun k ↦ (α k).app n)) := fun n hn ↦
+      Sheaf.IsLocallySurjective (Limits.Sigma.desc (fun k ↦ (α k).app n)) := fun n hn ↦
     isLocallySurjective_sigmaDesc_of_isRepresentableThickening B S hS
       (E.map (homOfLE hn)) (hthick (homOfLE hn)) (fun k ↦ (α k).app i₀)
       (fun k ↦ (α k).app n) (fun k ↦ (G k).map (homOfLE hn))
@@ -276,9 +278,9 @@ theorem isFormalAtlas_colimMap_of_chartSystem
   have hstage : ∀ n : Λ, i₀ ≤ n →
       colimit.ι E n ≫ eZ.inv ≫ k = colimit.ι E n ≫ eZ.inv ≫ l := by
     intro n hn
-    have hepi : Epi (Sigma.desc (fun m ↦ (α m).app n)) :=
+    have hepi : Epi (Limits.Sigma.desc (fun m ↦ (α m).app n)) :=
       (Sheaf.isLocallySurjective_iff_epi _).mp (hcovUp n hn)
-    refine (cancel_epi (Sigma.desc (fun m ↦ (α m).app n))).1 (Sigma.hom_ext _ _ (fun m ↦ ?_))
+    refine (cancel_epi (Limits.Sigma.desc (fun m ↦ (α m).app n))).1 (Sigma.hom_ext _ _ (fun m ↦ ?_))
     simpa using congrArg (colimit.ι (G m) n ≫ ·) (hζkl m)
   have hcolim : eZ.inv ≫ k = eZ.inv ≫ l := by
     refine colimit.hom_ext (fun i ↦ ?_)
@@ -329,7 +331,7 @@ theorem isFormalAlgebraicSpace_of_chartSystem_of_stageCover
     (i₀ : Λ)
     (hcov : letI : HasColimitsOfSize.{u + 1, u + 1} (FppfSheaf B S hS) :=
         Sheaf.instHasColimitsOfSize
-      Sheaf.IsLocallySurjective (Sigma.desc (fun k ↦ (α k).app i₀)))
+      Sheaf.IsLocallySurjective (Limits.Sigma.desc (fun k ↦ (α k).app i₀)))
     (hrep : letI : HasColimitsOfSize.{u + 1, u + 1} (FppfSheaf B S hS) :=
         Sheaf.instHasColimitsOfSize
       ∀ k : I, Space.IsRepresentableByAlgebraicSpacesULift.{u + 1} B S hS
@@ -401,7 +403,7 @@ theorem isFormalAlgebraicSpace_of_colimit_closedImmersions_of_chartSystem
     (i₀ : Λ)
     (hcov : letI : HasColimitsOfSize.{u + 1, u + 1} (FppfSheaf B S hS) :=
         Sheaf.instHasColimitsOfSize
-      Sheaf.IsLocallySurjective (Sigma.desc (fun k ↦ (α k).app i₀)))
+      Sheaf.IsLocallySurjective (Limits.Sigma.desc (fun k ↦ (α k).app i₀)))
     (hrep : letI : HasColimitsOfSize.{u + 1, u + 1} (FppfSheaf B S hS) :=
         Sheaf.instHasColimitsOfSize
       ∀ k : I, Space.IsRepresentableByAlgebraicSpacesULift.{u + 1} B S hS
@@ -450,14 +452,14 @@ private theorem exists_chartSystem_of_stageAtlas
     (hpet : ∀ k, IsRepresentableEtale B S hS (p k))
     (hcov₀ : letI : HasColimitsOfSize.{u + 1, u + 1} (FppfSheaf B S hS) :=
         Sheaf.instHasColimitsOfSize
-      Sheaf.IsLocallySurjective (Sigma.desc p)) :
+      Sheaf.IsLocallySurjective (Limits.Sigma.desc p)) :
     letI : HasColimitsOfSize.{u + 1, u + 1} (FppfSheaf B S hS) := Sheaf.instHasColimitsOfSize
     ∃ (G : K → (Λ ⥤ FppfSheaf B S hS)) (α : ∀ k, G k ⟶ E),
       (∀ (k : K) (i : Λ), IsAffineFormalAlgebraicSpace B S hS ((G k).obj i)) ∧
       (∀ (k : K) (i : Λ), IsRepresentableEtale B S hS ((α k).app i)) ∧
       (∀ (k : K) (i : Λ), IsPullback (colimit.ι (G k) i) ((α k).app i)
         (colimMap (α k)) (colimit.ι E i)) ∧
-      Sheaf.IsLocallySurjective (Sigma.desc (fun k ↦ (α k).app i₀)) ∧
+      Sheaf.IsLocallySurjective (Limits.Sigma.desc (fun k ↦ (α k).app i₀)) ∧
       (∀ k : K, Space.IsRepresentableByAlgebraicSpacesULift.{u + 1} B S hS
         (colimMap (α k)).hom) := by
   classical
@@ -478,15 +480,15 @@ private theorem exists_chartSystem_of_stageAtlas
   -- own base changes to the stages, cartesianly; those base changes are the chart diagram
   choose ebc hcolimMap hsq using fun k : K ↦ exists_iso_colimit_baseChangeDiagram B S hS E
     (liftAlongBase B S hS (colimit.ι E i₀) (p k))
-  have hpb := fun (k : K) (i : Λ) ↦ Limits.isPullback_baseChangeCocone_ι (colimit.cocone E)
+  have hpb := fun (k : K) (i : Λ) ↦ CategoryTheory.Limits.isPullback_baseChangeCocone_ι (colimit.cocone E)
     (liftAlongBase B S hS (colimit.ι E i₀) (p k)) i
   have hαet : ∀ (k : K) (i : Λ), IsRepresentableEtale B S hS
-      ((Limits.baseChangeπ (colimit.cocone E)
+      ((CategoryTheory.Limits.baseChangeπ (colimit.cocone E)
         (liftAlongBase B S hS (colimit.ι E i₀) (p k))).app i) := fun k i ↦
     isRepresentableEtale_of_isPullback B S hS (hpb k i) (hvet k)
   -- each stage of a chart diagram is an *affine* formal algebraic space, by Stacks 0DE8
   have hGaff : ∀ (k : K) (j : Λ), IsAffineFormalAlgebraicSpace B S hS
-      ((Limits.baseChangeDiagram (colimit.cocone E)
+      ((CategoryTheory.Limits.baseChangeDiagram (colimit.cocone E)
         (liftAlongBase B S hS (colimit.ι E i₀) (p k))).obj j) := by
     intro k j
     refine isAffineFormalAlgebraicSpace_of_iso B S hS
@@ -495,7 +497,7 @@ private theorem exists_chartSystem_of_stageAtlas
       (hYaff k) (hpet k) hthickAff).2 j
   -- the representability clause of Definition 0AIM: each chart colimit *is* the chart
   have hrep : ∀ k : K, Space.IsRepresentableByAlgebraicSpacesULift.{u + 1} B S hS
-      (colimMap (Limits.baseChangeπ (colimit.cocone E)
+      (colimMap (CategoryTheory.Limits.baseChangeπ (colimit.cocone E)
         (liftAlongBase B S hS (colimit.ι E i₀) (p k)))).hom := by
     intro k
     rw [hcolimMap k]
@@ -508,29 +510,29 @@ private theorem exists_chartSystem_of_stageAtlas
       Function.Injective ((colimit.ι E i₀).hom.app (Opposite.op A)) := fun A ↦
     (mono_iff_injective _).1 ((NatTrans.mono_iff_mono_app _).1
       (mono_of_isRepresentableThickeningULift B S hS (hι i₀)) (Opposite.op A))
-  have hεex : ∀ k : K, ∃ e : Y k ≅ (Limits.baseChangeDiagram (colimit.cocone E)
+  have hεex : ∀ k : K, ∃ e : Y k ≅ (CategoryTheory.Limits.baseChangeDiagram (colimit.cocone E)
         (liftAlongBase B S hS (colimit.ι E i₀) (p k))).obj i₀,
-      e.hom ≫ (Limits.baseChangeπ (colimit.cocone E)
+      e.hom ≫ (CategoryTheory.Limits.baseChangeπ (colimit.cocone E)
         (liftAlongBase B S hS (colimit.ι E i₀) (p k))).app i₀ = p k := by
     intro k
     exact ⟨_, (isPullback_liftAlongSection B S hS hinj (p := p k)).isoIsPullback_hom_snd _ _
       (hpb k i₀)⟩
   choose ε hε using hεex
-  have hcov : Sheaf.IsLocallySurjective (Sigma.desc (fun k : K ↦
-      (Limits.baseChangeπ (colimit.cocone E)
+  have hcov : Sheaf.IsLocallySurjective (Limits.Sigma.desc (fun k : K ↦
+      (CategoryTheory.Limits.baseChangeπ (colimit.cocone E)
         (liftAlongBase B S hS (colimit.ι E i₀) (p k))).app i₀)) := by
     rw [Sheaf.isLocallySurjective_iff_epi]
-    have hep : Epi (Sigma.desc p) := (Sheaf.isLocallySurjective_iff_epi _).mp hcov₀
-    refine epi_of_epi_fac (f := Sigma.desc (fun k : K ↦ (ε k).hom ≫
-      Sigma.ι (fun m : K ↦ (Limits.baseChangeDiagram (colimit.cocone E)
+    have hep : Epi (Limits.Sigma.desc p) := (Sheaf.isLocallySurjective_iff_epi _).mp hcov₀
+    refine epi_of_epi_fac (f := Limits.Sigma.desc (fun k : K ↦ (ε k).hom ≫
+      Sigma.ι (fun m : K ↦ (CategoryTheory.Limits.baseChangeDiagram (colimit.cocone E)
         (liftAlongBase B S hS (colimit.ι E i₀) (p m))).obj i₀) k))
-      (h := Sigma.desc p) ?_
+      (h := Limits.Sigma.desc p) ?_
     refine Sigma.hom_ext _ _ (fun k ↦ ?_)
     rw [← Category.assoc, Sigma.ι_comp_desc, Category.assoc, Sigma.ι_comp_desc, Sigma.ι_comp_desc]
     exact hε k
-  exact ⟨fun k ↦ Limits.baseChangeDiagram (colimit.cocone E)
+  exact ⟨fun k ↦ CategoryTheory.Limits.baseChangeDiagram (colimit.cocone E)
       (liftAlongBase B S hS (colimit.ι E i₀) (p k)),
-    fun k ↦ Limits.baseChangeπ (colimit.cocone E)
+    fun k ↦ CategoryTheory.Limits.baseChangeπ (colimit.cocone E)
       (liftAlongBase B S hS (colimit.ι E i₀) (p k)),
     hGaff, hαet, hsq, hcov, hrep⟩
 
@@ -606,3 +608,4 @@ theorem isFormalAlgebraicSpace_of_colimit_of_setTheoretic
 end AlgebraicGeometry.FormalSpace
 
 end
+end Stacks

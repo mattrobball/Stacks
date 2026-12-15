@@ -50,13 +50,15 @@ scheme-level statement.
 * [Stacks Project, Tag 02KM](https://stacks.math.columbia.edu/tag/02KM)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u v w
 
 namespace AlgebraicGeometry.TwistedDoubledOrigin
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] Polynomial.algebra
 
@@ -90,18 +92,18 @@ theorem etale_polynomial_of_isSeparable [FiniteDimensional k K] [Algebra.IsSepar
 /-- **The chart of the twisted doubled origin is étale over the base.** The affine line over a
 finite separable extension is étale over the affine line over the ground field. -/
 theorem etale_coverMap [FiniteDimensional k K] [Algebra.IsSeparable k K] :
-    Etale (coverMap k K) := by
-  rw [coverMap, HasRingHomProperty.Spec_iff (P := @Etale)]
+    AlgebraicGeometry.Etale (coverMap k K) := by
+  rw [coverMap, AlgebraicGeometry.HasRingHomProperty.Spec_iff (P := @AlgebraicGeometry.Etale)]
   change (algebraMap (Polynomial k) (Polynomial K)).Etale
   rw [RingHom.etale_algebraMap]
   exact etale_polynomial_of_isSeparable k K
 
 /-- The chart is a finite morphism over the base: `K[x]` is a finite `k[x]`-module, being the
 base change of the finite extension `K/k`. -/
-theorem isFinite_coverMap [FiniteDimensional k K] : IsFinite (coverMap k K) := by
+theorem isFinite_coverMap [FiniteDimensional k K] : AlgebraicGeometry.IsFinite (coverMap k K) := by
   have : Module.Finite (Polynomial k) (TensorProduct k (Polynomial k) K) :=
     Module.Finite.base_change k (Polynomial k) K
-  rw [coverMap, IsFinite.SpecMap_iff]
+  rw [coverMap, AlgebraicGeometry.IsFinite.SpecMap_iff]
   change (algebraMap (Polynomial k) (Polynomial K)).Finite
   rw [RingHom.finite_algebraMap]
   exact Module.Finite.equiv (polynomialCoefficientEquiv k K).symm.toLinearEquiv
@@ -115,7 +117,7 @@ together with the identification of `X' = S' ×_S X` with two copies of the char
 puncture — is
 `AlgebraicGeometry.TwistedDoubledOrigin.surjective_isFinite_etale_and_baseChange_isScheme`. -/
 theorem surjective_isFinite_etale_coverMap [FiniteDimensional k K] [IsGalois k K] :
-    Surjective (coverMap k K) ∧ IsFinite (coverMap k K) ∧ Etale (coverMap k K) :=
+    AlgebraicGeometry.Surjective (coverMap k K) ∧ AlgebraicGeometry.IsFinite (coverMap k K) ∧ AlgebraicGeometry.Etale (coverMap k K) :=
   ⟨(coverMap_fppf k K).2.2, isFinite_coverMap k K, etale_coverMap k K⟩
 
 /-! ### The structure morphism of the quotient -/
@@ -160,7 +162,7 @@ theorem isEtale_quotientBaseMap [FiniteDimensional k K] [IsGalois k K]
   classical
   set T₀ := BigFppfOver.toScheme B (base k) hS
   set P := MorphismProperty.inverseImage
-    (@Etale.{u} : MorphismProperty Scheme.{u}) T₀
+    (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}) T₀
   have hPresp : P.presheaf.RespectsIso :=
     (MorphismProperty.relative_isStableUnderBaseChange (F := yoneda) P).respectsIso
   -- the chart of the quotient
@@ -172,7 +174,7 @@ theorem isEtale_quotientBaseMap [FiniteDimensional k K] [IsGalois k K]
       (𝟙 ((Over.post B.inclusion).obj (coverSiteObject k K B hS))))
   have hq_surj := surjective_toQuotientSheaf_twistedRelation k K hdegree σ hσ B hS
   have hq_etale := etale_toQuotientSheaf_twistedRelation k K hdegree σ hσ B hS
-  have hUetale : Etale (T₀.map (toBaseSiteObject k B hS U)) := etale_coverMap k K
+  have hUetale : AlgebraicGeometry.Etale (T₀.map (toBaseSiteObject k B hS U)) := etale_coverMap k K
   -- the terminal identification
   have hterm₁ := isTerminal_yoneda_baseSiteObject k B hS
   set e : Stacks.Groupoids.points (Over.post (X := B.obj hS) B.inclusion) (baseOverBase k) ≅
@@ -184,18 +186,18 @@ theorem isEtale_quotientBaseMap [FiniteDimensional k K] [IsGalois k K]
   set p₁ := hq_etale.rep.fst' φ
   set p₂ := hq_etale.rep.snd φ
   have hsq : IsPullback (yoneda.map p₁) (yoneda.map p₂) q φ := hq_etale.rep.isPullback' φ
-  have h₂surj : Surjective (T₀.map p₂) := hq_surj.property φ (yoneda.map p₁) p₂ hsq
-  have h₂etale : Etale (T₀.map p₂) := hq_etale.property φ (yoneda.map p₁) p₂ hsq
-  have h₁etale : Etale (T₀.map p₁) := hφ.property q (yoneda.map p₂) p₁ hsq.flip
+  have h₂surj : AlgebraicGeometry.Surjective (T₀.map p₂) := hq_surj.property φ (yoneda.map p₁) p₂ hsq
+  have h₂etale : AlgebraicGeometry.Etale (T₀.map p₂) := hq_etale.property φ (yoneda.map p₁) p₂ hsq
+  have h₁etale : AlgebraicGeometry.Etale (T₀.map p₁) := hφ.property q (yoneda.map p₂) p₁ hsq.flip
   -- structure morphisms are compatible with morphisms of the site
   have hw : ∀ {A C : BigFppfOver B (base k) hS} (f : A ⟶ C),
       f ≫ toBaseSiteObject k B hS C = toBaseSiteObject k B hS A :=
     fun f => Over.OverMorphism.ext (Over.w f)
   -- `W ⟶ S` is étale, being `W ⟶ U ⟶ S`; as `W ⟶ T` is surjective étale, so is `T ⟶ S`
-  have hTetale : Etale (T₀.map (toBaseSiteObject k B hS T)) := by
-    have : Etale (T₀.map p₂ ≫ T₀.map (toBaseSiteObject k B hS T)) := by
+  have hTetale : AlgebraicGeometry.Etale (T₀.map (toBaseSiteObject k B hS T)) := by
+    have : AlgebraicGeometry.Etale (T₀.map p₂ ≫ T₀.map (toBaseSiteObject k B hS T)) := by
       rw [← T₀.map_comp, hw p₂, ← hw p₁, T₀.map_comp]
-      exact MorphismProperty.comp_mem (@Etale.{u}) _ _ h₁etale hUetale
+      exact MorphismProperty.comp_mem (@AlgebraicGeometry.Etale.{u}) _ _ h₁etale hUetale
     exact Stacks.Etale.etale_of_comp_surjective_etale (T₀.map p₂)
       (T₀.map (toBaseSiteObject k B hS T))
   -- transport along the terminal identification
@@ -210,3 +212,4 @@ theorem isEtale_quotientBaseMap [FiniteDimensional k K] [IsGalois k K]
 end AlgebraicGeometry.TwistedDoubledOrigin
 
 end
+end Stacks

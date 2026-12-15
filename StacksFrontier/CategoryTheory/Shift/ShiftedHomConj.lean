@@ -25,9 +25,11 @@ interacts with composition of shifted morphisms.
 
 @[expose] public noncomputable section
 
+namespace Stacks
 open CategoryTheory
 
 namespace CategoryTheory.ShiftedHom
+open scoped _root_.CategoryTheory.ShiftedHom
 
 variable {C D : Type*} [Category* C] [Category* D] [HasShift C ℤ] [HasShift D ℤ]
   (Φ : C ⥤ D) [Φ.CommShift ℤ]
@@ -47,7 +49,7 @@ theorem conj_map_comp {X Y₃ Y₁ : C} {X' Z₃ Z₁ : D} (ε : Φ.obj X ≅ X'
     (shiftFunctorAdd' D a i j h).inv.naturality σ₁.inv
   rw [ShiftedHom.map_comp, hδ]
   simp only [ShiftedHom.comp, Category.assoc, Functor.map_comp]
-  rw [reassoc_of% hn, ← Functor.map_comp, Iso.inv_hom_id, Functor.map_id, Category.comp_id]
+  rw [reassoc_of% hn, ← Functor.map_comp, Iso.inv_hom_id, CategoryTheory.Functor.map_id, Category.comp_id]
 
 variable [Preadditive C] [Preadditive D] [Φ.Additive] [∀ i : ℤ, (shiftFunctor D i).Additive]
 
@@ -88,3 +90,4 @@ theorem conjMapAddEquiv_comp_mk₀ (hΦ : Φ.FullyFaithful) {X Y Y₂ : C} {X' Y
   simp only [← Functor.map_comp, hg]
 
 end CategoryTheory.ShiftedHom
+end Stacks

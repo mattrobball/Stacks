@@ -144,13 +144,13 @@ instance supportModuleProperty_isSerreClass (A : Type u) [CommRing A]
 instance supportModuleProperty_ι_preservesFiniteLimits (A : Type u) [CommRing A]
     (T : Set (PrimeSpectrum A)) :
     PreservesFiniteLimits (supportModuleProperty A T : ObjectProperty (ModuleCat.{v} A)).ι :=
-  ObjectProperty.preservesFiniteLimits_ι_of_isWeakSerreClass _
+  CategoryTheory.ObjectProperty.preservesFiniteLimits_ι_of_isWeakSerreClass _
 
 /-- The inclusion of the modules supported in `T` preserves finite colimits. -/
 instance supportModuleProperty_ι_preservesFiniteColimits (A : Type u) [CommRing A]
     (T : Set (PrimeSpectrum A)) :
     PreservesFiniteColimits (supportModuleProperty A T : ObjectProperty (ModuleCat.{v} A)).ι :=
-  ObjectProperty.preservesFiniteColimits_ι_of_isWeakSerreClass _
+  CategoryTheory.ObjectProperty.preservesFiniteColimits_ι_of_isWeakSerreClass _
 
 /-- If a module is a colimit of a discrete diagram of modules whose supports are contained in `T`,
 then its support is contained in `T`. -/

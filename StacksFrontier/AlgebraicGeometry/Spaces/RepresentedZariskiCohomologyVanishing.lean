@@ -36,25 +36,27 @@ functor.
 * [Stacks Project, Tag 0D39](https://stacks.math.columbia.edu/tag/0D39)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsLocallyBijective
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite TopologicalSpace
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite _root_.TopologicalSpace
 open Stacks.Cohomology.SiteModules (globalSectionsFunctor)
 open Stacks.SheafOfModules.Tensor (ringSheaf)
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-- The group of sections over an open of a sheaf of modules on a scheme is the underlying group
 of its module of sections, naturally. -/
-def secFIsoEvaluationForget (X : Scheme.{u}) (V : X.Opens) :
-    secF X.ringCatSheaf V ≅ SheafOfModules.evaluation X.ringCatSheaf (op V) ⋙
+def secFIsoEvaluationForget (X : AlgebraicGeometry.Scheme.{u}) (V : X.Opens) :
+    secF X.ringCatSheaf V ≅ _root_.SheafOfModules.evaluation X.ringCatSheaf (op V) ⋙
       forget₂ (ModuleCat (X.ringCatSheaf.obj.obj (op V))) AddCommGrpCat :=
   NatIso.ofComponents (fun _ => Iso.refl _) (fun _ => rfl)
 
@@ -63,7 +65,7 @@ does.**  Let `𝒩` be a quasi-coherent module on the small étale site of `h_U`
 `Hⁿ(U, 𝒩|_{U_Zar}) = 0` then `Hⁿ(h_U, 𝒩) = 0`. -/
 theorem isZero_rightDerived_globalSections_of_isZero_Hgroup (U : BigFppfOver B S hS)
     (N : Modules.{u, u} B S hS (yoneda.obj U) (isAlgebraicSpace_yoneda B S hS U))
-    (hN : N.IsQuasicoherentOnSite) (n : ℕ)
+    (hN : (SheafOfModules.IsQuasicoherentOnSite N)) (n : ℕ)
     (h : IsZero (Hgroup ((BigFppfOver.toScheme B S hS).obj U).ringCatSheaf ⊤ n
       (zariskiModule U N))) :
     have := hasInjectiveResolutions_modules B S hS (yoneda.obj U) (isAlgebraicSpace_yoneda B S hS U)
@@ -72,20 +74,20 @@ theorem isZero_rightDerived_globalSections_of_isZero_Hgroup (U : BigFppfOver B S
   have := hasInjectiveResolutions_modules B S hS (yoneda.obj U) (isAlgebraicSpace_yoneda B S hS U)
   refine isZero_rightDerived_globalSections_represented_of_isZero B S hS U N hN n ?_
   -- The Zariski cohomology of `ε_* 𝒩`, read in modules of sections.
-  have hZ : IsZero (((SheafOfModules.evaluation.{u}
+  have hZ : IsZero (((_root_.SheafOfModules.evaluation.{u}
       (chartScheme (idEtaleChart B S hS U)).ringCatSheaf (op ⊤)).rightDerived n).obj
         ((representedZariskiDirectImage B S hS U).obj N)) := by
     have e₁ : (representedZariskiDirectImage B S hS U).obj N ≅ zariskiModule U N :=
       (restrictToChartSchemeIdEtaleChartIso B S hS U N ≪≫ selfOpensPushforwardIso B S hS U N).symm
-    refine IsZero.of_iso ?_ ((((SheafOfModules.evaluation.{u}
+    refine IsZero.of_iso ?_ ((((_root_.SheafOfModules.evaluation.{u}
       (chartScheme (idEtaleChart B S hS U)).ringCatSheaf (op ⊤)).rightDerived n).mapIso e₁))
     have h' : IsZero ((forget₂ (ModuleCat _) AddCommGrpCat).obj
-        (((SheafOfModules.evaluation.{u} (chartScheme (idEtaleChart B S hS U)).ringCatSheaf
+        (((_root_.SheafOfModules.evaluation.{u} (chartScheme (idEtaleChart B S hS U)).ringCatSheaf
           (op ⊤)).rightDerived n).obj (zariskiModule U N))) :=
-      h.of_iso (((Functor.rightDerivedCompIso (SheafOfModules.evaluation.{u}
+      h.of_iso (((CategoryTheory.Functor.rightDerivedCompIso (_root_.SheafOfModules.evaluation.{u}
           (chartScheme (idEtaleChart B S hS U)).ringCatSheaf (op ⊤)) (forget₂ _ AddCommGrpCat)
             n).app (zariskiModule U N)).symm ≪≫
-        ((Functor.rightDerivedIsoOfNatIso
+        ((CategoryTheory.Functor.rightDerivedIsoOfNatIso
           (secFIsoEvaluationForget ((BigFppfOver.toScheme B S hS).obj U) ⊤) n).app
           (zariskiModule U N)).symm)
     rw [AddCommGrpCat.isZero_iff_subsingleton] at h'
@@ -95,3 +97,4 @@ theorem isZero_rightDerived_globalSections_of_isZero_Hgroup (U : BigFppfOver B S
 end AlgebraicGeometry.Space
 
 end
+end Stacks

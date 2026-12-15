@@ -29,7 +29,7 @@ universe u
 
 namespace Stacks.BombieriStepanov
 
-variable {X : Scheme.{u}} [IsIntegral X] [IsLocallyNoetherian X] {x : X} (hx : coheight x = 1)
+variable {X : Scheme.{u}} [AlgebraicGeometry.IsIntegral X] [IsLocallyNoetherian X] {x : X} (hx : coheight x = 1)
 
 include hx
 

@@ -161,7 +161,7 @@ end StalkModules
 
 section StalkQuotients
 
-open TensorProduct
+open _root_.TensorProduct
 
 private def tensorQuotientEquiv {A B M : Type*} [CommRing A] [CommRing B]
     [Algebra A B] [AddCommGroup M] [Module A M]
@@ -242,7 +242,7 @@ end StalkQuotients
 
 section FiberParameters
 
-open TensorProduct
+open _root_.TensorProduct
 
 private lemma injective_of_localization_of_isLocalHom {A B : Type*}
     [CommRing A] [CommRing B] [Algebra A B]
@@ -296,16 +296,16 @@ private lemma ker_tensor_localization {R A B C : Type*}
 
 private lemma pullback_fst_stalkMap_ker {X Y S : Scheme.{u}}
     (f : X ⟶ S) (g : Y ⟶ S) [SurjectiveOnStalks g]
-    (x : (pullback f g).carrier) :
+    (x : (Limits.pullback f g).carrier) :
     let h : (pullback.fst f g ≫ f) x = (pullback.snd f g ≫ g) x :=
-      congrArg (fun k : pullback f g ⟶ S ↦ k x) pullback.condition
+      congrArg (fun k : Limits.pullback f g ⟶ S ↦ k x) pullback.condition
     RingHom.ker ((pullback.fst f g).stalkMap x).hom =
       (RingHom.ker (eqToHom (congrArg S.presheaf.stalk h) ≫
         g.stalkMap (pullback.snd f g x)).hom).map
           (f.stalkMap (pullback.fst f g x)).hom := by
   dsimp only
   let h : (pullback.fst f g ≫ f) x = (pullback.snd f g ≫ g) x :=
-    congrArg (fun k : pullback f g ⟶ S ↦ k x) pullback.condition
+    congrArg (fun k : Limits.pullback f g ⟶ S ↦ k x) pullback.condition
   let R := S.presheaf.stalk ((pullback.fst f g ≫ f) x)
   let A := X.presheaf.stalk (pullback.fst f g x)
   let B := Y.presheaf.stalk (pullback.snd f g x)
@@ -318,7 +318,7 @@ private lemma pullback_fst_stalkMap_ker {X Y S : Scheme.{u}}
       (ConcreteCategory.bijective_of_isIso (eqToHom (congrArg S.presheaf.stalk h))).2
   obtain ⟨φ, hφl, hφr, T, hT⟩ :=
     AlgebraicGeometry.BaseChangeStalk.pullback_stalk_isLocalization f g x
-  change A ⊗[R] B →+* (pullback f g).presheaf.stalk x at φ
+  change A ⊗[R] B →+* (Limits.pullback f g).presheaf.stalk x at φ
   change φ.comp (Algebra.TensorProduct.includeLeftRingHom : A →+* A ⊗[R] B) =
     ((pullback.fst f g).stalkMap x).hom at hφl
   have : IsLocalHom (φ.comp (Algebra.TensorProduct.includeLeftRingHom : A →+* A ⊗[R] B)) := by
@@ -327,7 +327,7 @@ private lemma pullback_fst_stalkMap_ker {X Y S : Scheme.{u}}
   have hk := ker_tensor_localization (R := R) (A := A) (B := B) hβ φ T hT
   rwa [hφl] at hk
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits
+open AlgebraicGeometry CategoryTheory _root_.CategoryTheory.Limits
 
 private lemma isField_stalk_spec_field (k : Type u) [Field k]
     (p : Spec (.of k)) : IsField ((Spec (.of k)).presheaf.stalk p) := by
@@ -550,7 +550,7 @@ end LocalizedStalks
 section ClosureStalks
 
 private lemma ker_stalkMap_eq_prime_of_genericPoint
-    {X Y : Scheme.{u}} [IsIntegral Y] (i : Y ⟶ X) [IsPreimmersion i]
+    {X Y : Scheme.{u}} [AlgebraicGeometry.IsIntegral Y] (i : Y ⟶ X) [IsPreimmersion i]
     (x : Y) (p : PrimeSpectrum (X.presheaf.stalk (i x)))
     (hp : X.fromSpecStalk (i x) p = i (genericPoint Y)) :
     RingHom.ker (i.stalkMap x).hom = p.asIdeal := by
@@ -574,7 +574,7 @@ end ClosureStalks
 
 section PullbackKernels
 
-open TensorProduct
+open _root_.TensorProduct
 
 private lemma ker_stalkMap_comp {X Y S : Scheme.{u}} (i : X ⟶ Y) (f : Y ⟶ S)
     (x : X) :
@@ -585,9 +585,9 @@ private lemma ker_stalkMap_comp {X Y S : Scheme.{u}} (i : X ⟶ Y) (f : Y ⟶ S)
 
 lemma pullback_stalkMap_ker {X Y S : Scheme.{u}}
     (f : X ⟶ S) (g : Y ⟶ S) [SurjectiveOnStalks f] [SurjectiveOnStalks g]
-    (x : (pullback f g).carrier) :
+    (x : (Limits.pullback f g).carrier) :
     let h : (pullback.fst f g ≫ f) x = (pullback.snd f g ≫ g) x :=
-      congrArg (fun k : pullback f g ⟶ S ↦ k x) pullback.condition
+      congrArg (fun k : Limits.pullback f g ⟶ S ↦ k x) pullback.condition
     RingHom.ker ((pullback.fst f g ≫ f).stalkMap x).hom =
       RingHom.ker (f.stalkMap (pullback.fst f g x)).hom ⊔
       RingHom.ker (eqToHom (congrArg S.presheaf.stalk h) ≫
@@ -604,7 +604,7 @@ lemma pullback_stalkMap_ker {X Y S : Scheme.{u}}
   exact (Ideal.comap_map_of_surjective' _ hsurj _).trans (sup_comm _ _)
 
 lemma ker_stalkMap_congr_eq_prime_of_genericPoint
-    {X Y : Scheme.{u}} [IsIntegral Y] (i : Y ⟶ X) [IsPreimmersion i]
+    {X Y : Scheme.{u}} [AlgebraicGeometry.IsIntegral Y] (i : Y ⟶ X) [IsPreimmersion i]
     (x : Y) (z : X) (hz : z = i x) (p : PrimeSpectrum (X.presheaf.stalk z))
     (hp : X.fromSpecStalk z p = i (genericPoint Y)) :
     RingHom.ker (eqToHom (congrArg X.presheaf.stalk hz) ≫ i.stalkMap x).hom =

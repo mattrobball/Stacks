@@ -56,11 +56,11 @@ def sheafHomHomologyOpenSubspaceIso
     (L M : CochainComplex (_root_.SheafOfModules.{u} (structureSheafRing X)) ℤ) (n : ℤ) :
     (openSubspaceEquiv U).functor.obj
         ((_root_.SheafOfModules.overFunctor.{u} (structureSheafRing X) U).obj
-          ((RingedSite.sheafHomComplex (ringedSite X.sheaf) L M).obj.homology n)) ≅
-      (RingedSite.sheafHomComplex (ringedSite (openSubspace U).sheaf)
+          ((AlgebraicGeometry.RingedSite.sheafHomComplex (ringedSite X.sheaf) L M).obj.homology n)) ≅
+      (AlgebraicGeometry.RingedSite.sheafHomComplex (ringedSite (openSubspace U).sheaf)
         (openSubspaceRestrictComplex U L) (openSubspaceRestrictComplex U M)).obj.homology n :=
   (openSubspaceEquiv U).functor.mapIso
-      (RingedSite.sheafHomHomologyOverIso (ringedSite X.sheaf) U L M n) ≪≫
+      (AlgebraicGeometry.RingedSite.sheafHomHomologyOverIso (ringedSite X.sheaf) U L M n) ≪≫
     ((openSubspacePushHomologyIso U n).app _).symm ≪≫
     (HomologicalComplex.homologyFunctor _ (ComplexShape.up ℤ) n).mapIso
       (sheafHomComplexOpenSubspaceIso U _ _)
@@ -70,7 +70,7 @@ theorem sheafHomHomologyOpenSubspaceIso_hom
     (L M : CochainComplex (_root_.SheafOfModules.{u} (structureSheafRing X)) ℤ) (n : ℤ) :
     (sheafHomHomologyOpenSubspaceIso U L M n).hom =
       (openSubspaceEquiv U).functor.map
-          (RingedSite.sheafHomHomologyOverIso (ringedSite X.sheaf) U L M n).hom ≫
+          (AlgebraicGeometry.RingedSite.sheafHomHomologyOverIso (ringedSite X.sheaf) U L M n).hom ≫
         (openSubspacePushHomologyIso U n).inv.app _ ≫
         HomologicalComplex.homologyMap (sheafHomComplexOpenSubspaceIso U _ _).hom n :=
   rfl
@@ -92,17 +92,17 @@ theorem sheafHomHomologyOpenSubspaceIso_natural
     (f : L' ⟶ L) (g : M ⟶ M') (n : ℤ) :
     (openSubspaceEquiv U).functor.map
         ((_root_.SheafOfModules.overFunctor.{u} (structureSheafRing X) U).map
-          (HomologicalComplex.homologyMap (RingedSite.homMap (ringedSite X.sheaf) f g) n)) ≫
+          (HomologicalComplex.homologyMap (AlgebraicGeometry.RingedSite.homMap (ringedSite X.sheaf) f g) n)) ≫
         (sheafHomHomologyOpenSubspaceIso U L' M' n).hom =
       (sheafHomHomologyOpenSubspaceIso U L M n).hom ≫
         HomologicalComplex.homologyMap
-          (RingedSite.homMap (ringedSite (openSubspace U).sheaf)
+          (AlgebraicGeometry.RingedSite.homMap (ringedSite (openSubspace U).sheaf)
             (openSubspaceRestrictComplexMap U f) (openSubspaceRestrictComplexMap U g)) n := by
-  have h₁ := RingedSite.sheafHomHomologyOverIso_natural (ringedSite X.sheaf) U f g n
+  have h₁ := AlgebraicGeometry.RingedSite.sheafHomHomologyOverIso_natural (ringedSite X.sheaf) U f g n
   let T := (_root_.SheafOfModules.overFunctor.{u} (structureSheafRing X) U).mapHomologicalComplex
     (ComplexShape.up ℤ)
   have h₂ := (openSubspacePushHomologyIso U n).inv.naturality
-    (RingedSite.homMap ((ringedSite X.sheaf).over U) (T.map f) (T.map g))
+    (AlgebraicGeometry.RingedSite.homMap ((ringedSite X.sheaf).over U) (T.map f) (T.map g))
   have h₃ := congrArg (fun ψ => HomologicalComplex.homologyMap ψ n)
     (sheafHomComplexOpenSubspaceIso_natural U (T.map f) (T.map g))
   simp only [HomologicalComplex.homologyMap_comp] at h₃

@@ -190,19 +190,21 @@ unconditionally.  The other two are not.
 * [Stacks Project, Tag 080E](https://stacks.math.columbia.edu/tag/080E)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.hasCokernel_modules
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] pointTopology
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 variable {A X A' X'' : AlgebraicSpaces B S hS} (f : X ⟶ A) (b : A' ⟶ A)
   (Z : ClosedSubspaces B S hS A.obj) (b'' : X'' ⟶ X)
@@ -403,7 +405,7 @@ theorem isIso_fromPreimage_exceptionalPreimageComplement_of_isBlowupAlong
     congrArg (·.hom) hki
   have hPalg : IsAlgebraicSpace B S hS (U.val.preimage i.hom).toFunctor :=
     isAlgebraicSpace_of_iso B S hS
-      (Subfunctor.isPullback_preimage i.hom U.val).isoPullback.symm
+      (CategoryTheory.Subfunctor.isPullback_preimage i.hom U.val).isoPullback.symm
       (isAlgebraicSpace_pullback B S hS U.val.ι i.hom U.property.1 X''.property
         (strictTransformPullback B S hS f b).property)
   set P : AlgebraicSpaces B S hS := ⟨(U.val.preimage i.hom).toFunctor, hPalg⟩ with hP
@@ -597,3 +599,4 @@ end Constructed
 end AlgebraicGeometry.Space
 
 end
+end Stacks

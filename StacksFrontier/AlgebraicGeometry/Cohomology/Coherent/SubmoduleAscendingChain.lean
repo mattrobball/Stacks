@@ -58,9 +58,10 @@ as a section of `N₂`.
 * [Stacks Project, Tag 01Y8](https://stacks.math.columbia.edu/tag/01Y8)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits Opposite TopologicalSpace
+open _root_.AlgebraicGeometry _root_.CategoryTheory CategoryTheory.Limits Opposite TopologicalSpace
 
 universe u
 
@@ -76,23 +77,23 @@ variable {X : Scheme.{u}} {F : X.Modules}
 `SheafOfModules.Submodule.homOfLE` has the generic `SheafOfModules X.ringCatSheaf` as the type of
 both ends, and no instance registered for `X.Modules` applies to that spelling. -/
 noncomputable def homOfLEModules {N₁ N₂ : F.Submodule} (h : N₁ ≤ N₂) :
-    N₁.asModules ⟶ N₂.asModules :=
-  SheafOfModules.Submodule.homOfLE h
+    (asModules N₁) ⟶ (asModules N₂) :=
+  Root.SheafOfModules.Submodule.homOfLE h
 
 /-- The inclusion between two comparable submodules of `F`, followed by the inclusion of the
 larger into `F`, is the inclusion of the smaller. -/
 lemma homOfLEModules_ιModules {N₁ N₂ : F.Submodule} (h : N₁ ≤ N₂) :
-    homOfLEModules h ≫ N₂.ιModules = N₁.ιModules :=
+    homOfLEModules h ≫ (ιModules N₂) = (ιModules N₁) :=
   SheafOfModules.Submodule.homOfLE_ι h
 
 /-- The subobject of `F` presented by a submodule of `F`. -/
 noncomputable def toSubobject (N : F.Submodule) : Subobject F :=
-  Subobject.mk N.ιModules
+  Subobject.mk (ιModules N)
 
 /-- The underlying object of the subobject presented by `N` is `N` itself. -/
 noncomputable def underlyingIsoToSubobject (N : F.Submodule) :
-    ((toSubobject N : X.Modules)) ≅ N.asModules :=
-  Subobject.underlyingIso N.ιModules
+    ((toSubobject N : X.Modules)) ≅ (asModules N) :=
+  Subobject.underlyingIso (ιModules N)
 
 /-- A submodule contained in another presents a smaller subobject. -/
 lemma toSubobject_le_toSubobject {N₁ N₂ : F.Submodule} (h : N₁ ≤ N₂) :
@@ -102,20 +103,20 @@ lemma toSubobject_le_toSubobject {N₁ N₂ : F.Submodule} (h : N₁ ≤ N₂) :
 /-- A morphism of the two embedded submodules compatible with their inclusions into `F` forces
 the containment of the submodules: on sections it carries a section of `N₁` to the same section
 of `F`, now exhibited as a section of `N₂`. -/
-lemma le_of_hom_comp_ιModules {N₁ N₂ : F.Submodule} (k : N₁.asModules ⟶ N₂.asModules)
-    (hk : k ≫ N₂.ιModules = N₁.ιModules) : N₁ ≤ N₂ := by
+lemma le_of_hom_comp_ιModules {N₁ N₂ : F.Submodule} (k : (asModules N₁) ⟶ (asModules N₂))
+    (hk : k ≫ (ιModules N₂) = (ιModules N₁)) : N₁ ≤ N₂ := by
   intro V y hy
-  have h1 := congrArg (fun φ : N₁.asModules ⟶ F => (φ.val.app V).hom
-    (show (N₁.asModules).val.obj V from ⟨y, hy⟩)) hk
+  have h1 := congrArg (fun φ : (asModules N₁) ⟶ F => (φ.val.app V).hom
+    (show ((asModules N₁)).val.obj V from ⟨y, hy⟩)) hk
   let z : N₂.obj V := (ModuleCat.Hom.hom (k.val.app V))
-    (show (N₁.asModules).val.obj V from ⟨y, hy⟩)
+    (show ((asModules N₁)).val.obj V from ⟨y, hy⟩)
   have h2 : (z : F.val.obj V) = y := h1
   exact h2 ▸ z.property
 
 /-- The presentation of a submodule as a subobject is an order embedding. -/
 lemma toSubobject_le_toSubobject_iff {N₁ N₂ : F.Submodule} :
     toSubobject N₁ ≤ toSubobject N₂ ↔ N₁ ≤ N₂ :=
-  ⟨fun h => le_of_hom_comp_ιModules (Subobject.ofMkLEMk N₁.ιModules N₂.ιModules h)
+  ⟨fun h => le_of_hom_comp_ιModules (Subobject.ofMkLEMk (ιModules N₁) (ιModules N₂) h)
     (Subobject.ofMkLEMk_comp h), toSubobject_le_toSubobject⟩
 
 /-- Distinct submodules present distinct subobjects. -/
@@ -142,8 +143,8 @@ quasi-coherent submodules of a coherent sheaf of modules eventually becomes cons
 This is the subobject form `AlgebraicGeometry.exists_eventually_constant_quasicoherentSubobjects`
 read through the order embedding
 `AlgebraicGeometry.SheafOfModules.Submodule.toSubobject_le_toSubobject_iff`. -/
-theorem exists_eventually_constant_quasicoherentSubmodules (X : Scheme.{u}) [IsNoetherian X]
-    (F : X.Modules) [F.IsCoherent] (N : ℕ → F.Submodule)
+theorem exists_eventually_constant_quasicoherentSubmodules (X : Scheme.{u}) [AlgebraicGeometry.IsNoetherian X]
+    (F : X.Modules) [(Root.SheafOfModules.IsCoherent F)] (N : ℕ → F.Submodule)
     (hN : ∀ n, (N n).toSheafOfModules.IsQuasicoherent) (hmono : Monotone N) :
     ∃ n, ∀ m, n ≤ m → N m = N n := by
   obtain ⟨n, hn⟩ := exists_eventually_constant_quasicoherentSubobjects X F
@@ -155,3 +156,4 @@ theorem exists_eventually_constant_quasicoherentSubmodules (X : Scheme.{u}) [IsN
 end AlgebraicGeometry
 
 end
+end Stacks

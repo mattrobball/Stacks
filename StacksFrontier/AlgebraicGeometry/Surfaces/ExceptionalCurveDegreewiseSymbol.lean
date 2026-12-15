@@ -121,31 +121,33 @@ All four of the things degree-one generation needs are now in the development.
 * [Stacks Project, Tag 0C4T](https://stacks.math.columbia.edu/tag/0C4T)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory Stacks.Divisors
+open _root_.CategoryTheory Stacks.Divisors
 
 universe u
 
 namespace AlgebraicGeometry.Scheme.IdealSheafData
+open scoped _root_.AlgebraicGeometry _root_.AlgebraicGeometry.Scheme _root_.AlgebraicGeometry.Scheme.IdealSheafData
 
-variable {X : Scheme.{u}} (D : X.IdealSheafData)
+variable {X : AlgebraicGeometry.Scheme.{u}} (D : X.IdealSheafData)
 
 /-! ### Restriction of a function on a thickening to the exceptional curve -/
 
 /-- Restricting along `I ≤ J` and then along `J ≤ K` is restricting along `I ≤ K`. -/
 private theorem appTop_inclusion_appTop {I J K : X.IdealSheafData} (h₁ : I ≤ J) (h₂ : J ≤ K)
     (x : Γ(I.subscheme, ⊤)) :
-    (inclusion h₂).appTop.hom ((inclusion h₁).appTop.hom x) =
-      (inclusion (h₁.trans h₂)).appTop.hom x := by
-  rw [← inclusion_comp h₁ h₂, Scheme.Hom.comp_appTop]
+    (AlgebraicGeometry.Scheme.IdealSheafData.inclusion h₂).appTop.hom ((AlgebraicGeometry.Scheme.IdealSheafData.inclusion h₁).appTop.hom x) =
+      (AlgebraicGeometry.Scheme.IdealSheafData.inclusion (h₁.trans h₂)).appTop.hom x := by
+  rw [← AlgebraicGeometry.Scheme.IdealSheafData.inclusion_comp h₁ h₂, AlgebraicGeometry.Scheme.Hom.comp_appTop]
   rfl
 
 /-- Restriction of a global function on the `(n + 1)`-st infinitesimal thickening of `D` to the
 subscheme `E` cut out by `D` itself, induced by the inclusion `D ^ (n + 1) ≤ D` of ideal
 sheaves. -/
 public def thickeningResidue (n : ℕ) : Γ(thickening D n, ⊤) →+* Γ(D.subscheme, ⊤) :=
-  (inclusion (pow_succ_le_self D n)).appTop.hom
+  (AlgebraicGeometry.Scheme.IdealSheafData.inclusion (pow_succ_le_self D n)).appTop.hom
 
 /-- Restricting to `E` after restricting between thickenings restricts to `E`. -/
 public theorem thickeningResidue_thickeningRestrictionLE {i j : ℕ} (h : i ≤ j)
@@ -168,15 +170,15 @@ public theorem thickeningResidue_formalNeighborhoodProjection (n : ℕ)
 public theorem thickeningResidue_zero_injective :
     Function.Injective (thickeningResidue D 0) :=
   Function.LeftInverse.injective
-    (g := (inclusion (le_of_eq (pow_one D).symm)).appTop.hom) fun z => by
-      rw [thickeningResidue, appTop_inclusion_appTop, inclusion_id]
+    (g := (AlgebraicGeometry.Scheme.IdealSheafData.inclusion (le_of_eq (pow_one D).symm)).appTop.hom) fun z => by
+      rw [thickeningResidue, appTop_inclusion_appTop, AlgebraicGeometry.Scheme.IdealSheafData.inclusion_id]
       rfl
 
 /-- Restriction from the first thickening to `E` is onto, for the same reason. -/
 public theorem thickeningResidue_zero_surjective :
     Function.Surjective (thickeningResidue D 0) := fun y =>
-  ⟨(inclusion (le_of_eq (pow_one D).symm)).appTop.hom y, by
-    rw [thickeningResidue, appTop_inclusion_appTop, inclusion_id]
+  ⟨(AlgebraicGeometry.Scheme.IdealSheafData.inclusion (le_of_eq (pow_one D).symm)).appTop.hom y, by
+    rw [thickeningResidue, appTop_inclusion_appTop, AlgebraicGeometry.Scheme.IdealSheafData.inclusion_id]
     rfl⟩
 
 /-! ### The residue homomorphism -/
@@ -264,7 +266,7 @@ public def residueEquivZero (hE : IsExceptionalCurveOfFirstKind D k e) :
 different degrees are values of one construction, so a statement relating them is possible at
 all. -/
 public def gradedPsi (hE : IsExceptionalCurveOfFirstKind D k e) (n : ℕ) :
-    Γ((Scheme.Modules.pullback D.subschemeι).obj (negativeTwist (D ^ (n + 1))),
+    Γ((AlgebraicGeometry.Scheme.Modules.pullback D.subschemeι).obj (negativeTwist (D ^ (n + 1))),
         (⊤ : D.subscheme.Opens)) →+ Γ(thickening D (n + 1), ⊤) :=
   haveI : Stacks.Divisors.IsEffectiveCartierDivisor D := hE.1
   gradedSectionsHom D n
@@ -314,7 +316,7 @@ public theorem gradedPsi_smul_scalar (hE : IsExceptionalCurveOfFirstKind D k e) 
     gradedPsi hE n (formalNeighborhoodScalar D k e c • y) =
       formalNeighborhoodProjection D (n + 1) c * gradedPsi hE n y := by
   have h2 := gradedPsi_smul hE n (formalNeighborhoodProjection D (n + 1) c)
-    (@id Γ((Scheme.Modules.pullback D.subschemeι).obj (negativeTwist (D ^ (n + 1))),
+    (@id Γ((AlgebraicGeometry.Scheme.Modules.pullback D.subschemeι).obj (negativeTwist (D ^ (n + 1))),
       (⊤ : D.subscheme.Opens)) y)
   rwa [← symm_formalNeighborhoodScalar D k e c (n + 1)] at h2
 
@@ -467,3 +469,4 @@ end ExceptionalMonomialData
 end AlgebraicGeometry.Scheme.IdealSheafData
 
 end
+end Stacks

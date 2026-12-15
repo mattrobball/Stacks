@@ -22,7 +22,7 @@ homotopy equivalent to `𝒪_Y[0]`, then `Tot(Γ(Y, E) ⊗_R Γ(Y, F))` is homot
 
 open CategoryTheory CategoryTheory.Limits CategoryTheory.MonoidalCategory AlgebraicGeometry
 open Opposite TopologicalSpace Stacks.SheafOfModules.DerivedMonoidal Stacks.AssociatedSheaf
-open StrictlyPerfect
+open _root_.Stacks.StrictlyPerfect
 
 universe u
 
@@ -65,7 +65,7 @@ public theorem finite_coproduct_of_isZero {R : Type u} [CommRing R] {ι : Type}
   let G : s → ModuleCat.{u} R := fun j => F j
   have : Module.Finite R (∐ G : ModuleCat R) :=
     Module.Finite.equiv (ModuleCat.coprodIsoDirectSum G).symm.toLinearEquiv
-  let f : (∐ G : ModuleCat R) ⟶ ∐ F := Sigma.desc (fun j => Sigma.ι F j)
+  let f : (∐ G : ModuleCat R) ⟶ ∐ F := Limits.Sigma.desc (fun j => Sigma.ι F j)
   have : Epi f := ⟨fun g h heq => Sigma.hom_ext _ _ fun j => by
     by_cases hj : j ∈ s
     · simpa only [f, Category.assoc, Sigma.ι_comp_desc_assoc] using

@@ -25,6 +25,7 @@ Tags covered: 04IP.
 
 @[expose] public section
 
+namespace Stacks
 open CategoryTheory
 
 universe u v
@@ -74,3 +75,4 @@ noncomputable def toposLocalizationMorphism (F : Sheaf J (Type (max u v)))
   leftAdj := Over.forget F
   rightAdj := Over.star F
   adj := Over.forgetAdjStar F
+end Stacks

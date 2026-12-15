@@ -455,7 +455,7 @@ theorem complexChernBounded_of_termwiseDual (ρ ρ' : ℤ →₀ ℕ)
       (P'.X n) (ρ (-n)) := fun n ↦
     isFiniteLocallyFreeOfRank_of_iso_dualSheaf (hP (-n)) (e n)
   obtain rfl : ρ' = Finsupp.equivMapDomain (Equiv.neg ℤ) ρ := Finsupp.ext fun n ↦
-    Scheme.Modules.isFiniteLocallyFreeOfRank_unique (P'.X n) (hP' n) (hdual n) y
+    AlgebraicGeometry.Scheme.Modules.isFiniteLocallyFreeOfRank_unique (P'.X n) (hP' n) (hdual n) y
   -- both sides as ordered products over the support of `ρ` and its reflection
   have hsupp : ∀ n ∉ ρ.support.image (fun m : ℤ ↦ -m),
       (Finsupp.equivMapDomain (Equiv.neg ℤ) ρ) n = 0 := by
@@ -607,7 +607,7 @@ theorem complexRankClass_of_termwiseDual (hP : IsLocallyBoundedFiniteLocallyFree
     rw [← hmem, complexRank_apply,
       ← Stacks.FiniteLocallyFree.Reduced.fiberRank_restrict
         (complexRankLocus hP ρ.down).ι (P'.X n) y]
-    exact Scheme.Modules.fiberRank_eq_of_isFiniteLocallyFreeOfRank _ _ y
+    exact AlgebraicGeometry.Scheme.Modules.fiberRank_eq_of_isFiniteLocallyFreeOfRank _ _ y
   calc (∑ᶠ n : ℤ, (n.negOnePow : ℤ) * (σ n : ℤ))
       = ∑ᶠ n : ℤ, (((-n).negOnePow : ℤ) * (ρ.down (-n) : ℤ)) := by
         refine finsum_congr fun n ↦ ?_
@@ -644,7 +644,7 @@ theorem complexPowerSum_of_termwiseDual (hP : IsLocallyBoundedFiniteLocallyFree 
     rw [TotalChowClass.signScaleRingHom_apply, complexChern_of_termwiseDual C sY hP hP' e,
       TotalChowClass.homComponent_signScale]
   rw [complexPowerSum, complexPowerSum, h0, h1,
-    ← map_newtonPowerSum (TotalChowClass.signScaleRingHom (C := C) (sY := sY)),
+    ← AlgebraicGeometry.map_newtonPowerSum (TotalChowClass.signScaleRingHom (C := C) (sY := sY)),
     TotalChowClass.signScaleRingHom_apply]
 
 /-- **The sign rule degreewise for the power sums**, as the source states it:

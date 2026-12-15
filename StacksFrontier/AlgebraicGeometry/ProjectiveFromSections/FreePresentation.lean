@@ -172,19 +172,19 @@ variable {X Y : Scheme.{u}} (h : Y ⟶ X)
 canonical map out of the pullback of the unit module. -/
 private theorem pullbackObjUnitToUnit_comp_ιFree_comp_inv (N : ℕ) (i : ULift.{u} (Fin N)) :
     SheafOfModules.pullbackObjUnitToUnit h.toRingCatSheafHom ≫
-        SheafOfModules.ιFree i ≫ (Grassmannian.pullbackFreeIso h N).inv =
+        SheafOfModules.ιFree i ≫ (AlgebraicGeometry.Grassmannian.pullbackFreeIso h N).inv =
       (Scheme.Modules.pullback h).map (SheafOfModules.ιFree i) := by
   calc
     SheafOfModules.pullbackObjUnitToUnit h.toRingCatSheafHom ≫
-          SheafOfModules.ιFree i ≫ (Grassmannian.pullbackFreeIso h N).inv =
+          SheafOfModules.ιFree i ≫ (AlgebraicGeometry.Grassmannian.pullbackFreeIso h N).inv =
         (SheafOfModules.pullbackObjUnitToUnit h.toRingCatSheafHom ≫
-          SheafOfModules.ιFree i) ≫ (Grassmannian.pullbackFreeIso h N).inv :=
+          SheafOfModules.ιFree i) ≫ (AlgebraicGeometry.Grassmannian.pullbackFreeIso h N).inv :=
       (Category.assoc _ _ _).symm
     _ = ((Scheme.Modules.pullback h).map (SheafOfModules.ιFree i) ≫
-          (Grassmannian.pullbackFreeIso h N).hom) ≫
-          (Grassmannian.pullbackFreeIso h N).inv :=
-      congrArg (fun m ↦ m ≫ (Grassmannian.pullbackFreeIso h N).inv)
-        (Grassmannian.pullback_map_ιFree_comp_pullbackFreeIso_hom h N i).symm
+          (AlgebraicGeometry.Grassmannian.pullbackFreeIso h N).hom) ≫
+          (AlgebraicGeometry.Grassmannian.pullbackFreeIso h N).inv :=
+      congrArg (fun m ↦ m ≫ (AlgebraicGeometry.Grassmannian.pullbackFreeIso h N).inv)
+        (AlgebraicGeometry.Grassmannian.pullback_map_ιFree_comp_pullbackFreeIso_hom h N i).symm
     _ = (Scheme.Modules.pullback h).map (SheafOfModules.ιFree i) := by simp
 
 /-- The section of the pullback cut out by the `i`-th summand of the pulled-back free
@@ -193,15 +193,15 @@ private theorem pullbackObjUnitToUnit_comp_pullbackFreeIso_inv_comp (M : X.Modul
     (q : SheafOfModules.free (R := X.ringCatSheaf) (ULift.{u} (Fin N)) ⟶ M)
     (i : ULift.{u} (Fin N)) :
     SheafOfModules.pullbackObjUnitToUnit h.toRingCatSheafHom ≫
-        SheafOfModules.ιFree i ≫ (Grassmannian.pullbackFreeIso h N).inv ≫
+        SheafOfModules.ιFree i ≫ (AlgebraicGeometry.Grassmannian.pullbackFreeIso h N).inv ≫
           (Scheme.Modules.pullback h).map q =
       (Scheme.Modules.pullback h).map (SheafOfModules.ιFree i ≫ q) := by
   calc
     SheafOfModules.pullbackObjUnitToUnit h.toRingCatSheafHom ≫
-          SheafOfModules.ιFree i ≫ (Grassmannian.pullbackFreeIso h N).inv ≫
+          SheafOfModules.ιFree i ≫ (AlgebraicGeometry.Grassmannian.pullbackFreeIso h N).inv ≫
             (Scheme.Modules.pullback h).map q =
         (SheafOfModules.pullbackObjUnitToUnit h.toRingCatSheafHom ≫
-            SheafOfModules.ιFree i ≫ (Grassmannian.pullbackFreeIso h N).inv) ≫
+            SheafOfModules.ιFree i ≫ (AlgebraicGeometry.Grassmannian.pullbackFreeIso h N).inv) ≫
           (Scheme.Modules.pullback h).map q := by
       rw [Category.assoc, Category.assoc]
     _ = (Scheme.Modules.pullback h).map (SheafOfModules.ιFree i) ≫
@@ -231,32 +231,32 @@ private theorem unitToPushforwardObjUnit_comp_pushforward_map (M : X.Modules) (N
     (i : ULift.{u} (Fin N)) :
     SheafOfModules.unitToPushforwardObjUnit h.toRingCatSheafHom ≫
         (Scheme.Modules.pushforward h).map
-          (SheafOfModules.ιFree i ≫ (Grassmannian.pullbackFreeIso h N).inv ≫
+          (SheafOfModules.ιFree i ≫ (AlgebraicGeometry.Grassmannian.pullbackFreeIso h N).inv ≫
             (Scheme.Modules.pullback h).map q) =
       (SheafOfModules.ιFree i ≫ q) ≫
         (Scheme.Modules.pullbackPushforwardAdjunction h).unit.app M := by
   calc
     SheafOfModules.unitToPushforwardObjUnit h.toRingCatSheafHom ≫
           (Scheme.Modules.pushforward h).map
-            (SheafOfModules.ιFree i ≫ (Grassmannian.pullbackFreeIso h N).inv ≫
+            (SheafOfModules.ιFree i ≫ (AlgebraicGeometry.Grassmannian.pullbackFreeIso h N).inv ≫
               (Scheme.Modules.pullback h).map q) =
         ((Scheme.Modules.pullbackPushforwardAdjunction h).unit.app
               (SheafOfModules.unit X.ringCatSheaf) ≫
             (Scheme.Modules.pushforward h).map
               (SheafOfModules.pullbackObjUnitToUnit h.toRingCatSheafHom)) ≫
           (Scheme.Modules.pushforward h).map
-            (SheafOfModules.ιFree i ≫ (Grassmannian.pullbackFreeIso h N).inv ≫
+            (SheafOfModules.ιFree i ≫ (AlgebraicGeometry.Grassmannian.pullbackFreeIso h N).inv ≫
               (Scheme.Modules.pullback h).map q) :=
       congrArg
         (fun m ↦ m ≫ (Scheme.Modules.pushforward h).map
-          (SheafOfModules.ιFree i ≫ (Grassmannian.pullbackFreeIso h N).inv ≫
+          (SheafOfModules.ιFree i ≫ (AlgebraicGeometry.Grassmannian.pullbackFreeIso h N).inv ≫
             (Scheme.Modules.pullback h).map q))
         (unitToPushforwardObjUnit_eq h)
     _ = (Scheme.Modules.pullbackPushforwardAdjunction h).unit.app
             (SheafOfModules.unit X.ringCatSheaf) ≫
           (Scheme.Modules.pushforward h).map
             (SheafOfModules.pullbackObjUnitToUnit h.toRingCatSheafHom ≫
-              SheafOfModules.ιFree i ≫ (Grassmannian.pullbackFreeIso h N).inv ≫
+              SheafOfModules.ιFree i ≫ (AlgebraicGeometry.Grassmannian.pullbackFreeIso h N).inv ≫
                 (Scheme.Modules.pullback h).map q) := by
       rw [Category.assoc, ← Functor.map_comp]
     _ = (Scheme.Modules.pullbackPushforwardAdjunction h).unit.app

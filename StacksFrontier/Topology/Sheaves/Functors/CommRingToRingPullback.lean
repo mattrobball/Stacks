@@ -41,9 +41,11 @@ imports.
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits TopologicalSpace
+namespace Stacks
+open _root_.CategoryTheory CategoryTheory.Limits TopologicalSpace
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
@@ -74,8 +76,9 @@ instance (priority := 10000) hasSheafCompose_opensGrothendieckTopology_forget₂
 end AlgebraicGeometry
 
 namespace TopCat.Sheaf
+open scoped _root_.TopCat _root_.TopCat.Sheaf
 
-open AlgebraicGeometry
+open AlgebraicGeometry _root_.AlgebraicGeometry
 
 universe u
 
@@ -90,7 +93,7 @@ noncomputable def pullbackForget₂Iso :
           S) ≅
       (sheafCompose (Opens.grothendieckTopology Z) (forget₂ CommRingCat.{u} RingCat.{u})).obj
         ((TopCat.Sheaf.pullback CommRingCat.{u} i).obj S) :=
-  Functor.sheafPullbackSheafComposeIso (Opens.map i) CommRingCat.{u}
+  CategoryTheory.Functor.sheafPullbackSheafComposeIso (Opens.map i) CommRingCat.{u}
     (Opens.grothendieckTopology W) (Opens.grothendieckTopology Z)
     (forget₂ CommRingCat.{u} RingCat.{u}) S
 
@@ -98,9 +101,10 @@ noncomputable def pullbackForget₂Iso :
 `CategoryTheory.Functor.sheafPullbackSheafComposeHom`. -/
 lemma pullbackForget₂Iso_hom :
     (pullbackForget₂Iso i S).hom =
-      Functor.sheafPullbackSheafComposeHom (Opens.map i) CommRingCat.{u}
+      CategoryTheory.Functor.sheafPullbackSheafComposeHom (Opens.map i) CommRingCat.{u}
         (Opens.grothendieckTopology W) (Opens.grothendieckTopology Z)
         (forget₂ CommRingCat.{u} RingCat.{u}) S :=
   rfl
 
 end TopCat.Sheaf
+end Stacks

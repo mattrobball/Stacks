@@ -39,7 +39,7 @@ open Stacks.RingTheory.PrincipalDivisorDepth
 open scoped Pointwise
 
 attribute [local instance] HasDerivedCategory.standard
-  Dualizing.hasProductsOfShape_nat_derivedCategory
+  Stacks.Dualizing.hasProductsOfShape_nat_derivedCategory
 
 universe u
 

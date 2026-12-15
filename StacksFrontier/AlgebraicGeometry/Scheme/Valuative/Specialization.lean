@@ -36,9 +36,11 @@ under specialization.
 
 @[expose] public section
 
+namespace Stacks
 open CategoryTheory TopologicalSpace IsLocalRing
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
@@ -144,27 +146,27 @@ public lemma exists_valuation_ring_of_specializes (S : AlgebraicGeometry.Scheme.
 
 /-- Over an affine target, a specialization-stable image of a morphism from a quasi-compact
 scheme is closed. -/
-private theorem closedRange_of_compact_affineTarget {X S : Scheme} (f : X ⟶ S)
-    [CompactSpace X] [IsAffine S]
+private theorem closedRange_of_compact_affineTarget {X S : AlgebraicGeometry.Scheme} (f : X ⟶ S)
+    [CompactSpace X] [AlgebraicGeometry.IsAffine S]
     (hstable : StableUnderSpecialization (Set.range (f : X → S))) :
     IsClosed (Set.range (f : X → S)) := by
   let e := S.isoSpec.hom
-  let eh : S ≃ₜ Spec Γ(S, ⊤) := TopCat.homeoOfIso (asIso S.isoSpec.hom.base)
-  have hE : Set.range (f ≫ e : X → Spec Γ(S, ⊤)) = eh '' Set.range (f : X → S) :=
+  let eh : S ≃ₜ AlgebraicGeometry.Spec Γ(S, ⊤) := TopCat.homeoOfIso (asIso S.isoSpec.hom.base)
+  have hE : Set.range (f ≫ e : X → AlgebraicGeometry.Spec Γ(S, ⊤)) = eh '' Set.range (f : X → S) :=
     Set.range_comp eh f
-  have hstable' : StableUnderSpecialization (Set.range (f ≫ e : X → Spec Γ(S, ⊤))) := by
+  have hstable' : StableUnderSpecialization (Set.range (f ≫ e : X → AlgebraicGeometry.Spec Γ(S, ⊤))) := by
     rw [hE]
     exact eh.isClosedMap.specializingMap.stableUnderSpecialization_image hstable
-  obtain ⟨R, g, hg⟩ := (compactSpace_iff_exists (X := X)).mp inferInstance
-  have hEq : Set.range (g ≫ (f ≫ e) : Spec R → Spec Γ(S, ⊤)) =
-      Set.range (f ≫ e : X → Spec Γ(S, ⊤)) :=
-    hg.range_comp (f ≫ e : X → Spec Γ(S, ⊤))
-  obtain ⟨φ, hφ⟩ := Spec.homEquiv.symm.surjective (g ≫ (f ≫ e))
-  have hphi : g ≫ (f ≫ e) = Spec.map φ := by simpa [Spec.homEquiv] using hφ.symm
+  obtain ⟨R, g, hg⟩ := (AlgebraicGeometry.compactSpace_iff_exists (X := X)).mp inferInstance
+  have hEq : Set.range (g ≫ (f ≫ e) : AlgebraicGeometry.Spec R → AlgebraicGeometry.Spec Γ(S, ⊤)) =
+      Set.range (f ≫ e : X → AlgebraicGeometry.Spec Γ(S, ⊤)) :=
+    hg.range_comp (f ≫ e : X → AlgebraicGeometry.Spec Γ(S, ⊤))
+  obtain ⟨φ, hφ⟩ := AlgebraicGeometry.Spec.homEquiv.symm.surjective (g ≫ (f ≫ e))
+  have hphi : g ≫ (f ≫ e) = AlgebraicGeometry.Spec.map φ := by simpa [AlgebraicGeometry.Spec.homEquiv] using hφ.symm
   have Hraw : @StableUnderSpecialization (PrimeSpectrum Γ(S, ⊤)) PrimeSpectrum.zariskiTopology
       (Set.range (PrimeSpectrum.comap φ.hom)) := by
     rwa [← hEq, hphi] at hstable'
-  have hc : IsClosed (Set.range (f ≫ e : X → Spec Γ(S, ⊤))) := by
+  have hc : IsClosed (Set.range (f ≫ e : X → AlgebraicGeometry.Spec Γ(S, ⊤))) := by
     rw [← hEq, hphi]
     exact PrimeSpectrum.isClosed_range_of_stableUnderSpecialization φ.hom Hraw
   rw [hE] at hc
@@ -172,28 +174,28 @@ private theorem closedRange_of_compact_affineTarget {X S : Scheme} (f : X ⟶ S)
 
 /-- The image of a quasi-compact morphism of schemes which is stable under specialization is
 closed. -/
-private theorem closedRange_of_quasiCompact_stable {X S : Scheme} (f : X ⟶ S)
-    [QuasiCompact f] (hstable : StableUnderSpecialization (Set.range (f : X → S))) :
+private theorem closedRange_of_quasiCompact_stable {X S : AlgebraicGeometry.Scheme} (f : X ⟶ S)
+    [AlgebraicGeometry.QuasiCompact f] (hstable : StableUnderSpecialization (Set.range (f : X → S))) :
     IsClosed (Set.range (f : X → S)) := by
-  rw [TopologicalSpace.IsOpenCover.isClosed_iff_coe_preimage (iSup_affineOpens_eq_top S)]
+  rw [TopologicalSpace.IsOpenCover.isClosed_iff_coe_preimage (AlgebraicGeometry.iSup_affineOpens_eq_top S)]
   intro U
   let U' : S.Opens := U.val
   let V : X.Opens := f ⁻¹ᵁ U'
-  have hU : IsAffineOpen U' := U.property
+  have hU : AlgebraicGeometry.IsAffineOpen U' := U.property
   let : CompactSpace V.toScheme :=
     isCompact_iff_compactSpace.mp (f.isCompact_preimage hU.isCompact)
-  let : IsAffine U' := hU
+  let : AlgebraicGeometry.IsAffine U' := hU
   have hrange : Set.range (f ∣_ U' : V.toScheme → U') =
       (U'.ι : U' → S) ⁻¹' Set.range (f : X → S) := by
     ext y
     change (∃ x : V.toScheme, (f ∣_ U') x = y) ↔ ∃ x : X, f x = U'.ι y
     constructor
     · rintro ⟨x, hx⟩
-      exact ⟨x.val, (morphismRestrict_base_coe f U' x).symm.trans (congrArg U'.ι hx)⟩
+      exact ⟨x.val, (AlgebraicGeometry.morphismRestrict_base_coe f U' x).symm.trans (congrArg U'.ι hx)⟩
     · rintro ⟨x, hx⟩
       have hxU : f x ∈ U' := by rw [hx]; exact y.property
       exact ⟨⟨x, hxU⟩, U'.ι.isOpenEmbedding.injective
-        ((morphismRestrict_base_coe f U' ⟨x, hxU⟩).trans hx)⟩
+        ((AlgebraicGeometry.morphismRestrict_base_coe f U' ⟨x, hxU⟩).trans hx)⟩
   have hstableU : StableUnderSpecialization
       (Set.range (f ∣_ U' : V.toScheme → U')) := by
     rw [hrange]; exact hstable.preimage U'.ι.continuous
@@ -205,9 +207,10 @@ private theorem closedRange_of_quasiCompact_stable {X S : Scheme} (f : X ⟶ S)
 is stable under specialization. -/
 @[stacks 05JL]
 public theorem isClosed_range_iff_stableUnderSpecialization
-    {X S : Scheme.{u}} (f : X ⟶ S) [QuasiCompact f] :
+    {X S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S) [AlgebraicGeometry.QuasiCompact f] :
     IsClosed (Set.range (f : X → S)) ↔
       StableUnderSpecialization (Set.range (f : X → S)) :=
   ⟨IsClosed.stableUnderSpecialization, closedRange_of_quasiCompact_stable f⟩
 
 end AlgebraicGeometry
+end Stacks

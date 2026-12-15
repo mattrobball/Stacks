@@ -122,15 +122,17 @@ quasi-affine ones locally of finite type over the chart.
 * [Stacks Project, Tag 0H2A](https://stacks.math.columbia.edu/tag/0H2A)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 namespace AlgebraicGeometry.Stack.AlgebraicStacks
+open scoped _root_.AlgebraicGeometry
 
 universe u w
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-! ### Topological input -/
 
@@ -171,7 +173,7 @@ private theorem isClosedMap_of_isClosedMap_family {A C : Type*} [TopologicalSpac
 /-- The two maps on points out of the apex of a 2-commutative square of algebraic stacks over `S`
 commute with its two legs: a 2-morphism does not change the induced map on points. -/
 private theorem pointsMap_comm_of_twoCommSq {𝒳 𝒴 𝒵 : Stack.AlgebraicStacks.{u, w} B S hS}
-    {g : 𝒵 ⟶ 𝒴} {f : 𝒳 ⟶ 𝒴} (P : Bicategory.TwoCommSq g f) (x : points B S hS P.pt) :
+    {g : 𝒵 ⟶ 𝒴} {f : 𝒳 ⟶ 𝒴} (P : CategoryTheory.Bicategory.TwoCommSq g f) (x : points B S hS P.pt) :
     pointsMap B S hS g (pointsMap B S hS P.fst x) =
       pointsMap B S hS f (pointsMap B S hS P.snd x) := by
   have h := pointsMap_eq_of_hom₂ B S hS P.iso.hom
@@ -183,7 +185,7 @@ cospan `(g, f)` of algebraic stacks over `S` has closed first projection, then t
 of Stacks 04T2 has too. -/
 private theorem isClosed_twoFibreProductSquare_of_isTwoFibreProduct
     {𝒳 𝒴 𝒵 : Stack.AlgebraicStacks.{u, w} B S hS} {g : 𝒵 ⟶ 𝒴} {f : 𝒳 ⟶ 𝒴}
-    (P : Bicategory.TwoCommSq g f) (hP : Bicategory.IsTwoFibreProduct P)
+    (P : CategoryTheory.Bicategory.TwoCommSq g f) (hP : CategoryTheory.Bicategory.IsTwoFibreProduct P)
     (h : IsClosed B S hS P.fst) :
     IsClosed B S hS (Stack.twoFibreProductSquareAlgebraicStacks B S hS g f).fst :=
   Stack.isClosedMap_pointsMap_fst_congr B S hS P.underlying
@@ -206,7 +208,7 @@ private theorem isClosed_baseChange_comp_iff
   have hP := Stack.isTwoFibreProduct_twoFibreProductSquareAlgebraicStacks B S hS g f
   set Q := Stack.twoFibreProductSquareAlgebraicStacks B S hS k P.fst with hQdef
   have hQ := Stack.isTwoFibreProduct_twoFibreProductSquareAlgebraicStacks B S hS k P.fst
-  have hpaste := Bicategory.isTwoFibreProduct_pasteFst P hP Q hQ
+  have hpaste := CategoryTheory.Bicategory.isTwoFibreProduct_pasteFst P hP Q hQ
   constructor
   · exact fun h => isClosed_twoFibreProductSquare_of_isTwoFibreProduct B S hS
       (P.pasteFst Q) hpaste h
@@ -259,7 +261,7 @@ private theorem isClosed_baseChange_of_iso {𝒳 𝒴 𝒵 : Stack.AlgebraicStac
     IsClosed B S hS (Stack.twoFibreProductSquareAlgebraicStacks B S hS g' f).fst :=
   isClosed_twoFibreProductSquare_of_isTwoFibreProduct B S hS
     ((Stack.twoFibreProductSquareAlgebraicStacks B S hS g f).reindexFst θ)
-    (Bicategory.isTwoFibreProduct_reindexFst θ
+    (CategoryTheory.Bicategory.isTwoFibreProduct_reindexFst θ
       (Stack.isTwoFibreProduct_twoFibreProductSquareAlgebraicStacks B S hS g f)) h
 
 /-! ### Descending closedness along a smooth surjective base change -/
@@ -268,8 +270,8 @@ private theorem isClosed_baseChange_of_iso {𝒳 𝒴 𝒵 : Stack.AlgebraicStac
 surjective on points and the first projection of a 2-fibre product of `(g, f)` is closed, then
 `f` is closed. -/
 private theorem isClosed_of_isClosed_fst {𝒳 𝒴 𝒵 : Stack.AlgebraicStacks.{u, w} B S hS}
-    {g : 𝒵 ⟶ 𝒴} {f : 𝒳 ⟶ 𝒴} (P : Bicategory.TwoCommSq g f)
-    (hP : Bicategory.IsTwoFibreProduct P)
+    {g : 𝒵 ⟶ 𝒴} {f : 𝒳 ⟶ 𝒴} (P : CategoryTheory.Bicategory.TwoCommSq g f)
+    (hP : CategoryTheory.Bicategory.IsTwoFibreProduct P)
     (hopen : @IsOpenMap _ _ (Stack.pointTopology B S hS 𝒵.val)
       (Stack.pointTopology B S hS 𝒴.val) (pointsMap B S hS g))
     (hsurj : Stack.IsSurjective B S hS g) (hfst : IsClosed B S hS P.fst) :
@@ -300,7 +302,7 @@ private theorem isClosed_of_isClosed_smooth_cover
     (hclosed : ∀ i, IsClosed B S hS
       (Stack.twoFibreProductSquareAlgebraicStacks B S hS (g i) f).fst) :
     IsClosed B S hS f := by
-  let P : ∀ i, Bicategory.TwoCommSq (g i) f :=
+  let P : ∀ i, CategoryTheory.Bicategory.TwoCommSq (g i) f :=
     fun i => Stack.twoFibreProductSquareAlgebraicStacks B S hS (g i) f
   let _ := Stack.pointTopology B S hS 𝒳.val
   let _ := Stack.pointTopology B S hS 𝒴.val
@@ -352,15 +354,15 @@ private theorem affineChartHom_toScheme (U : BigFppfOver B S hS)
 /-- An affine open chart of a scheme of the site is affine. -/
 private theorem isAffine_affineChart (U : BigFppfOver B S hS)
     (i : ((BigFppfOver.toScheme B S hS).obj U).affineOpens) :
-    IsAffine ((BigFppfOver.toScheme B S hS).obj (affineChart U i)) := i.property
+    AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj (affineChart U i)) := i.property
 
 /-- The inclusion of an affine open chart is smooth, being an open immersion. -/
 private theorem smooth_affineChartHom (U : BigFppfOver B S hS)
     (i : ((BigFppfOver.toScheme B S hS).obj U).affineOpens) :
-    Smooth ((BigFppfOver.toScheme B S hS).map (affineChartHom U i)) := by
+    AlgebraicGeometry.Smooth ((BigFppfOver.toScheme B S hS).map (affineChartHom U i)) := by
   rw [affineChartHom_toScheme]
   exact (inferInstance :
-    Smooth (i : ((BigFppfOver.toScheme B S hS).obj U).Opens).ι)
+    AlgebraicGeometry.Smooth (i : ((BigFppfOver.toScheme B S hS).obj U).Opens).ι)
 
 end Charts
 
@@ -414,7 +416,7 @@ private theorem isClosed_baseChange_of_forall_affineChart
 scheme of the site is closed, then so is every base change of `f` to a scheme of the site. -/
 private theorem isClosed_baseChange_of_forall_affine
     {𝒳 𝒴 : Stack.AlgebraicStacks.{u, w} B S hS} (f : 𝒳 ⟶ 𝒴)
-    (h : ∀ (U : BigFppfOver B S hS), IsAffine ((BigFppfOver.toScheme B S hS).obj U) →
+    (h : ∀ (U : BigFppfOver B S hS), AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj U) →
       ∀ (g : Stack.schemeStack.{u, w} B S hS U ⟶ 𝒴),
         IsClosed B S hS (Stack.twoFibreProductSquareAlgebraicStacks B S hS g f).fst)
     (T : BigFppfOver B S hS) (g : Stack.schemeStack.{u, w} B S hS T ⟶ 𝒴) :
@@ -479,7 +481,7 @@ theorem universallyClosed_tfae {𝒳 𝒴 : Stack.AlgebraicStacks.{u, w} B S hS}
       [UniversallyClosed B S hS f,
         ∀ (U : BigFppfOver B S hS) (g : Stack.schemeStack.{u, w} B S hS U ⟶ 𝒴),
           IsClosed B S hS (Stack.twoFibreProductSquareAlgebraicStacks B S hS g f).fst,
-        ∀ (U : BigFppfOver B S hS), IsAffine ((BigFppfOver.toScheme B S hS).obj U) →
+        ∀ (U : BigFppfOver B S hS), AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj U) →
           ∀ (g : Stack.schemeStack.{u, w} B S hS U ⟶ 𝒴),
             IsClosed B S hS (Stack.twoFibreProductSquareAlgebraicStacks B S hS g f).fst,
         ∃ (F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u) (hF : IsAlgebraicSpace B S hS F)
@@ -504,7 +506,7 @@ theorem universallyClosed_tfae {𝒳 𝒴 : Stack.AlgebraicStacks.{u, w} B S hS}
         (yoneda.obj U) (yoneda.obj U) (isAlgebraicSpace_yoneda B S hS U)
         (isAlgebraicSpace_yoneda B S hS U)
         (StacksRepresentableCFG.EquivalenceOver.refl _)
-        (PresheafOfCategories.sliceElementsEquivalenceOver U) e a hesm hasm
+        (CategoryTheory.PresheafOfCategories.sliceElementsEquivalenceOver U) e a hesm hasm
     · exact universallyClosed_baseChange_of_isTwoFibreProduct B S hS
         (Stack.twoFibreProductSquareAlgebraicStacks B S hS (e ≫ a) f)
         (Stack.isTwoFibreProduct_twoFibreProductSquareAlgebraicStacks B S hS (e ≫ a) f) hf
@@ -550,29 +552,29 @@ theorem isClosed_baseChange_of_isImmersion
 morphism to that scheme is affine and locally of finite type, hence quasi-compact, so the size
 bound of the base carries over. -/
 theorem contains_affineSpaceChart (U : BigFppfOver B S hS) (n : ℕ) :
-    B.Contains (AffineSpace (ULift.{u} (Fin n)) ((BigFppfOver.toScheme B S hS).obj U)) :=
+    B.Contains (AlgebraicGeometry.AffineSpace (ULift.{u} (Fin n)) ((BigFppfOver.toScheme B S hS).obj U)) :=
   Scheme.size_lt_of_locallyOfFiniteType_of_quasiCompact
-    (AffineSpace (ULift.{u} (Fin n)) ((BigFppfOver.toScheme B S hS).obj U) ↘
+    (AlgebraicGeometry.AffineSpace (ULift.{u} (Fin n)) ((BigFppfOver.toScheme B S hS).obj U) ↘
       (BigFppfOver.toScheme B S hS).obj U) U.left.property
 
 /-- Affine `n`-space over a scheme of the site, as an object of the site over `S`. -/
 noncomputable def affineSpaceChart (U : BigFppfOver B S hS) (n : ℕ) :
     BigFppfOver B S hS :=
-  Over.mk (⟨(AffineSpace (ULift.{u} (Fin n)) ((BigFppfOver.toScheme B S hS).obj U) ↘
+  Over.mk (⟨(AlgebraicGeometry.AffineSpace (ULift.{u} (Fin n)) ((BigFppfOver.toScheme B S hS).obj U) ↘
       (BigFppfOver.toScheme B S hS).obj U) ≫ B.inclusion.map U.hom⟩ :
     B.obj (contains_affineSpaceChart B S hS U n) ⟶ B.obj hS)
 
 /-- The projection of affine `n`-space over a scheme of the site, as a morphism of the site. -/
 noncomputable def affineSpaceChartHom (U : BigFppfOver B S hS) (n : ℕ) :
     affineSpaceChart B S hS U n ⟶ U :=
-  Over.homMk ⟨AffineSpace (ULift.{u} (Fin n)) ((BigFppfOver.toScheme B S hS).obj U) ↘
+  Over.homMk ⟨AlgebraicGeometry.AffineSpace (ULift.{u} (Fin n)) ((BigFppfOver.toScheme B S hS).obj U) ↘
     (BigFppfOver.toScheme B S hS).obj U⟩ (by rfl)
 
 /-- The morphism of schemes underlying the projection of an affine-space chart is the projection
 of affine `n`-space. -/
 theorem affineSpaceChartHom_toScheme (U : BigFppfOver B S hS) (n : ℕ) :
     (BigFppfOver.toScheme B S hS).map (affineSpaceChartHom B S hS U n) =
-      (AffineSpace (ULift.{u} (Fin n)) ((BigFppfOver.toScheme B S hS).obj U) ↘
+      (AlgebraicGeometry.AffineSpace (ULift.{u} (Fin n)) ((BigFppfOver.toScheme B S hS).obj U) ↘
         (BigFppfOver.toScheme B S hS).obj U) := rfl
 
 /-- **A morphism of the site locally of finite presentation induces a 1-morphism of the
@@ -581,7 +583,7 @@ smooth local on the source-and-target (Stacks 06FC), so the universal smooth-dia
 Stacks 06Q2 follows from the existential one, and the latter follows from the relative property
 of Stacks 03YK at a represented source and target (Stacks 03XP, part (1)). -/
 theorem isLocallyOfFinitePresentation_schemeStackMap {U V : BigFppfOver B S hS} (g : U ⟶ V)
-    (hg : LocallyOfFinitePresentation ((BigFppfOver.toScheme B S hS).map g)) :
+    (hg : AlgebraicGeometry.LocallyOfFinitePresentation ((BigFppfOver.toScheme B S hS).map g)) :
     IsLocallyOfFinitePresentation B S hS (Stack.schemeStackMap.{u, w} B S hS g) := by
   let P : MorphismProperty ((BigFppfOver B S hS)ᵒᵖ ⥤ Type u) :=
     fun _ _ h => Space.IsLocallyOfFinitePresentation B S hS h
@@ -613,7 +615,7 @@ used: the clause is the restriction of universal closedness to those bases. -/
 theorem isClosed_baseChange_affine_isLocallyOfFinitePresentation_of_universallyClosed
     {𝒳 𝒴 : Stack.AlgebraicStacks.{u, w} B S hS} (f : 𝒳 ⟶ 𝒴)
     (hf : UniversallyClosed B S hS f) :
-    ∀ (Z : BigFppfOver B S hS), IsAffine ((BigFppfOver.toScheme B S hS).obj Z) →
+    ∀ (Z : BigFppfOver B S hS), AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj Z) →
       ∀ (g : Stack.schemeStack.{u, w} B S hS Z ⟶ 𝒴),
         IsLocallyOfFinitePresentation B S hS g →
           IsClosed B S hS (Stack.twoFibreProductSquareAlgebraicStacks B S hS g f).fst :=
@@ -651,7 +653,7 @@ smooth hence locally of finite presentation by Stacks 0DNP. So (2) applies to it
 @[stacks 0H2A "(2) implies (3)"]
 theorem exists_chart_forall_isClosed_baseChange_affineSpaceChart_of_isClosed_affine_lfp
     {𝒳 𝒴 : Stack.AlgebraicStacks.{u, w} B S hS} (f : 𝒳 ⟶ 𝒴)
-    (h : ∀ (Z : BigFppfOver B S hS), IsAffine ((BigFppfOver.toScheme B S hS).obj Z) →
+    (h : ∀ (Z : BigFppfOver B S hS), AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj Z) →
       ∀ (g : Stack.schemeStack.{u, w} B S hS Z ⟶ 𝒴),
         IsLocallyOfFinitePresentation B S hS g →
           IsClosed B S hS (Stack.twoFibreProductSquareAlgebraicStacks B S hS g f).fst) :
@@ -668,7 +670,7 @@ theorem exists_chart_forall_isClosed_baseChange_affineSpaceChart_of_isClosed_aff
     refine isLocallyOfFinitePresentation_schemeStackMap B S hS _ ?_
     rw [affineSpaceChartHom_toScheme]
     have : Finite (ULift.{u, 0} (Fin n)) := Finite.of_equiv _ Equiv.ulift.symm
-    have hsm : Smooth (𝔸(ULift.{u, 0} (Fin n); (BigFppfOver.toScheme B S hS).obj V) ↘
+    have hsm : AlgebraicGeometry.Smooth (𝔸(ULift.{u, 0} (Fin n); (BigFppfOver.toScheme B S hS).obj V) ↘
         (BigFppfOver.toScheme B S hS).obj V) := inferInstance
     exact AlgebraicGeometry.instLocallyOfFinitePresentationOfSmooth (hf := hsm)
   refine isClosed_baseChange_of_forall_affineChart B S hS f (affineSpaceChart B S hS V n) _
@@ -695,7 +697,7 @@ private theorem schemeStackMap_comp {U V W : BigFppfOver B S hS} (a : U ⟶ V) (
     Stack.schemeStackMap.{u, w} B S hS a ≫ Stack.schemeStackMap.{u, w} B S hS b =
       Stack.schemeStackMap.{u, w} B S hS (a ≫ b) :=
   Bicategory.InducedBicategory.hom_ext (Bicategory.InducedBicategory.hom_ext
-    (BasedCategory.BasedFunctor.ext' (Over.mapComp_eq a b).symm))
+    (CategoryTheory.BasedCategory.BasedFunctor.ext' (Over.mapComp_eq a b).symm))
 
 /-- **An immersion of the site induces an immersion of the represented algebraic stacks.** Being
 an immersion is stable under base change for morphisms of algebraic spaces and is fppf local on
@@ -719,8 +721,8 @@ theorem isImmersion_schemeStackMap {U V : BigFppfOver B S hS} (g : U ⟶ V)
 the site, compatible with the two structure morphisms to `S`, as a morphism of the site. -/
 noncomputable def affineSpaceChartLift {Z W : BigFppfOver B S hS} {n : ℕ}
     (i : (BigFppfOver.toScheme B S hS).obj Z ⟶
-      AffineSpace (ULift.{u} (Fin n)) ((BigFppfOver.toScheme B S hS).obj W))
-    (hi : i ≫ (AffineSpace (ULift.{u} (Fin n)) ((BigFppfOver.toScheme B S hS).obj W) ↘
+      AlgebraicGeometry.AffineSpace (ULift.{u} (Fin n)) ((BigFppfOver.toScheme B S hS).obj W))
+    (hi : i ≫ (AlgebraicGeometry.AffineSpace (ULift.{u} (Fin n)) ((BigFppfOver.toScheme B S hS).obj W) ↘
         (BigFppfOver.toScheme B S hS).obj W) ≫ B.inclusion.map W.hom =
       B.inclusion.map Z.hom) :
     Z ⟶ affineSpaceChart B S hS W n :=
@@ -730,8 +732,8 @@ noncomputable def affineSpaceChartLift {Z W : BigFppfOver B S hS} {n : ℕ}
 `.affineSpaceChartLift` is the morphism of schemes it was built from. -/
 theorem affineSpaceChartLift_toScheme {Z W : BigFppfOver B S hS} {n : ℕ}
     (i : (BigFppfOver.toScheme B S hS).obj Z ⟶
-      AffineSpace (ULift.{u} (Fin n)) ((BigFppfOver.toScheme B S hS).obj W))
-    (hi : i ≫ (AffineSpace (ULift.{u} (Fin n)) ((BigFppfOver.toScheme B S hS).obj W) ↘
+      AlgebraicGeometry.AffineSpace (ULift.{u} (Fin n)) ((BigFppfOver.toScheme B S hS).obj W))
+    (hi : i ≫ (AlgebraicGeometry.AffineSpace (ULift.{u} (Fin n)) ((BigFppfOver.toScheme B S hS).obj W) ↘
         (BigFppfOver.toScheme B S hS).obj W) ≫ B.inclusion.map W.hom =
       B.inclusion.map Z.hom) :
     (BigFppfOver.toScheme B S hS).map (affineSpaceChartLift B S hS i hi) = i := rfl
@@ -754,7 +756,7 @@ theorem isClosed_baseChange_schemeStackMap_of_forall_isClosed_baseChange_affineS
       (Stack.schemeStackMap.{u, w} B S hS (affineSpaceChartHom B S hS W n)) f).fst)
     {Z : BigFppfOver B S hS} (p : Z ⟶ W)
     (hZ : ((BigFppfOver.toScheme B S hS).obj Z).IsQuasiAffine)
-    (hp : LocallyOfFiniteType ((BigFppfOver.toScheme B S hS).map p)) :
+    (hp : AlgebraicGeometry.LocallyOfFiniteType ((BigFppfOver.toScheme B S hS).map p)) :
     IsClosed B S hS (Stack.twoFibreProductSquareAlgebraicStacks B S hS
       (Stack.schemeStackMap.{u, w} B S hS p) f).fst := by
   obtain ⟨n, i, hi, hcomp⟩ :=
@@ -792,10 +794,10 @@ locally of finite presentation, and base changing twice is base changing once. -
 theorem isClosed_baseChange_affine_isLocallyOfFinitePresentation_baseChange
     {𝒳 𝒴 𝒴' : Stack.AlgebraicStacks.{u, w} B S hS} (f : 𝒳 ⟶ 𝒴) (b : 𝒴' ⟶ 𝒴)
     (hb : IsLocallyOfFinitePresentation B S hS b)
-    (h : ∀ (Z : BigFppfOver B S hS), IsAffine ((BigFppfOver.toScheme B S hS).obj Z) →
+    (h : ∀ (Z : BigFppfOver B S hS), AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj Z) →
       ∀ (g : Stack.schemeStack.{u, w} B S hS Z ⟶ 𝒴), IsLocallyOfFinitePresentation B S hS g →
         IsClosed B S hS (Stack.twoFibreProductSquareAlgebraicStacks B S hS g f).fst)
-    (Z : BigFppfOver B S hS) (hZ : IsAffine ((BigFppfOver.toScheme B S hS).obj Z))
+    (Z : BigFppfOver B S hS) (hZ : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj Z))
     (g : Stack.schemeStack.{u, w} B S hS Z ⟶ 𝒴') (hg : IsLocallyOfFinitePresentation B S hS g) :
     IsClosed B S hS (Stack.twoFibreProductSquareAlgebraicStacks B S hS g
       (Stack.twoFibreProductSquareAlgebraicStacks B S hS b f).fst).fst :=
@@ -817,13 +819,13 @@ unconditional implication, for a quasi-compact `f` as in the source, is
 theorem universallyClosed_of_forall_schemeStack_target_of_isClosed_affine_lfp
     (hred : ∀ (V : BigFppfOver B S hS) (𝒲 : Stack.AlgebraicStacks.{u, w} B S hS)
       (f' : 𝒲 ⟶ Stack.schemeStack.{u, w} B S hS V),
-        (∀ (Z : BigFppfOver B S hS), IsAffine ((BigFppfOver.toScheme B S hS).obj Z) →
+        (∀ (Z : BigFppfOver B S hS), AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj Z) →
           ∀ (g : Stack.schemeStack.{u, w} B S hS Z ⟶ Stack.schemeStack.{u, w} B S hS V),
             IsLocallyOfFinitePresentation B S hS g →
               IsClosed B S hS (Stack.twoFibreProductSquareAlgebraicStacks B S hS g f').fst) →
         UniversallyClosed B S hS f')
     {𝒳 𝒴 : Stack.AlgebraicStacks.{u, w} B S hS} (f : 𝒳 ⟶ 𝒴)
-    (h : ∀ (Z : BigFppfOver B S hS), IsAffine ((BigFppfOver.toScheme B S hS).obj Z) →
+    (h : ∀ (Z : BigFppfOver B S hS), AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj Z) →
       ∀ (g : Stack.schemeStack.{u, w} B S hS Z ⟶ 𝒴), IsLocallyOfFinitePresentation B S hS g →
         IsClosed B S hS (Stack.twoFibreProductSquareAlgebraicStacks B S hS g f).fst) :
     UniversallyClosed B S hS f := by
@@ -836,3 +838,4 @@ theorem universallyClosed_of_forall_schemeStack_target_of_isClosed_affine_lfp
 end AlgebraicGeometry.Stack.AlgebraicStacks
 
 end
+end Stacks

@@ -84,9 +84,10 @@ nor `simp` fires.
 * [Stacks Project, Tag 01BS](https://stacks.math.columbia.edu/tag/01BS)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 open Stacks.Frobenius
 
 universe v v₂ u u₂
@@ -109,7 +110,7 @@ lemma eq_of_eqToHom_conj_eq {P P' Q Q' : C} (a : P = P') (b : Q = Q') {x y : P �
 /-- A transported morphism between iterates of an endofunctor is heterogeneously equal to the
 morphism it transports. -/
 lemma endoHomCast_heq {F : C ⥤ C} {E G : C} {m n m' n' : ℕ} (hm : m = m') (hn : n = n')
-    (f : (F.endoIter m).obj E ⟶ (F.endoIter n).obj G) : HEq (endoHomCast hm hn f) f :=
+    (f : ((Functor.endoIter F m)).obj E ⟶ ((Functor.endoIter F n)).obj G) : HEq (endoHomCast hm hn f) f :=
   cast_heq _ f
 
 /-- **Two presentations whose raises to a common level are heterogeneously equal, agree.** The
@@ -117,8 +118,8 @@ levels the two raises land at are equal and not definitionally equal, so the equ
 `CategoryTheory.EndoColim.HomRep.Agree` asks for is one between transported morphisms; `HEq`
 records it without naming the transports. -/
 lemma EndoColim.HomRep.agree_of_heq {F : C ⥤ C} {A B : EndoColim F} {k l : ℕ}
-    {f : (F.endoIter (B.stage + k)).obj A.obj ⟶ (F.endoIter (A.stage + k)).obj B.obj}
-    {g : (F.endoIter (B.stage + l)).obj A.obj ⟶ (F.endoIter (A.stage + l)).obj B.obj}
+    {f : ((Functor.endoIter F (B.stage + k))).obj A.obj ⟶ ((Functor.endoIter F (A.stage + k))).obj B.obj}
+    {g : ((Functor.endoIter F (B.stage + l))).obj A.obj ⟶ ((Functor.endoIter F (A.stage + l))).obj B.obj}
     (j i : ℕ) (hji : k + j = l + i) (h : HEq (endoRaise f j) (endoRaise g i)) :
     HomRep.Agree (⟨k, f⟩ : HomRep A B) ⟨l, g⟩ :=
   ⟨j, i, hji, eq_of_heq (((endoHomCast_heq _ _ _).trans h).trans (endoHomCast_heq _ _ _).symm)⟩
@@ -135,35 +136,36 @@ adjoints, followed by the transition morphism.** This is the compatibility of th
 isomorphisms `Hom(E, R^j L^j G) ≅ Hom(L^j E, L^j G)` with the transition morphisms of the diagram
 of Stacks Tag 0EXB. -/
 lemma Adjunction.homEquiv_endoIter_map {L R : C ⥤ C} (adj : L ⊣ R) (i : ℕ) {E G : C}
-    (f : (L.endoIter i).obj E ⟶ (L.endoIter i).obj G) :
-    (adj.endoIter (i + 1)).homEquiv E ((L.endoIter (i + 1)).obj G) (L.map f) =
-      (adj.endoIter i).homEquiv E ((L.endoIter i).obj G) f ≫
-        ((R.endoIter i).map (adj.unit.app ((L.endoIter i).obj G)) ≫
-          eqToHom (R.endoIter_obj_obj i ((L.endoIter (i + 1)).obj G))) := by
-  have hnat : adj.unit.app ((L.endoIter i).obj E) ≫ R.map (L.map f) =
-      f ≫ adj.unit.app ((L.endoIter i).obj G) := (adj.unit.naturality f).symm
+    (f : ((Functor.endoIter L i)).obj E ⟶ ((Functor.endoIter L i)).obj G) :
+    ((Adjunction.endoIter adj (i + 1))).homEquiv E (((Functor.endoIter L (i + 1))).obj G) (L.map f) =
+      ((Adjunction.endoIter adj i)).homEquiv E (((Functor.endoIter L i)).obj G) f ≫
+        (((Functor.endoIter R i)).map (adj.unit.app (((Functor.endoIter L i)).obj G)) ≫
+          eqToHom ((Functor.endoIter_obj_obj R i (((Functor.endoIter L (i + 1))).obj G)))) := by
+  have hnat : adj.unit.app (((Functor.endoIter L i)).obj E) ≫ R.map (L.map f) =
+      f ≫ adj.unit.app (((Functor.endoIter L i)).obj G) := (adj.unit.naturality f).symm
   have key := Functor.endoIter_map_comp_eqToHom_comp R i
-    (adj.unit.app ((L.endoIter i).obj E)) (L.map f)
-    (adj.unit.app ((L.endoIter i).obj E) ≫ R.map (L.map f)) rfl (by simp) rfl
-    (R.endoIter_obj_obj i ((L.endoIter (i + 1)).obj G))
+    (adj.unit.app (((Functor.endoIter L i)).obj E)) (L.map f)
+    (adj.unit.app (((Functor.endoIter L i)).obj E) ≫ R.map (L.map f)) rfl (by simp) rfl
+    ((Functor.endoIter_obj_obj R i (((Functor.endoIter L (i + 1))).obj G)))
   rw [hnat, Functor.map_comp, eqToHom_refl, Category.comp_id] at key
-  have hL : (adj.endoIter (i + 1)).homEquiv E ((L.endoIter (i + 1)).obj G) (L.map f) =
-      (adj.endoIter (i + 1)).unit.app E ≫ (R.endoIter (i + 1)).map (L.map f) := rfl
-  have hR : (adj.endoIter i).homEquiv E ((L.endoIter i).obj G) f =
-      (adj.endoIter i).unit.app E ≫ (R.endoIter i).map f := rfl
+  have hL : ((Adjunction.endoIter adj (i + 1))).homEquiv E (((Functor.endoIter L (i + 1))).obj G) (L.map f) =
+      ((Adjunction.endoIter adj (i + 1))).unit.app E ≫ ((Functor.endoIter R (i + 1))).map (L.map f) := rfl
+  have hR : ((Adjunction.endoIter adj i)).homEquiv E (((Functor.endoIter L i)).obj G) f =
+      ((Adjunction.endoIter adj i)).unit.app E ≫ ((Functor.endoIter R i)).map f := rfl
   refine hL.trans (Eq.trans ?_ (congrArg (fun q ↦ q ≫
-    ((R.endoIter i).map (adj.unit.app ((L.endoIter i).obj G)) ≫
-      eqToHom (R.endoIter_obj_obj i ((L.endoIter (i + 1)).obj G)))) hR.symm))
-  refine Eq.trans (congrArg (fun q ↦ q ≫ (R.endoIter (i + 1)).map (L.map f))
+    (((Functor.endoIter R i)).map (adj.unit.app (((Functor.endoIter L i)).obj G)) ≫
+      eqToHom ((Functor.endoIter_obj_obj R i (((Functor.endoIter L (i + 1))).obj G))))) hR.symm))
+  refine Eq.trans (congrArg (fun q ↦ q ≫ ((Functor.endoIter R (i + 1))).map (L.map f))
     (Adjunction.endoIter_unit_app_succ adj i E)) ?_
   refine (Category.assoc _ _ _).trans (Eq.trans ?_ (Category.assoc _ _ _).symm)
-  exact congrArg (fun q ↦ (adj.endoIter i).unit.app E ≫ q) (key.trans (Category.assoc _ _ _))
+  exact congrArg (fun q ↦ ((Adjunction.endoIter adj i)).unit.app E ≫ q) (key.trans (Category.assoc _ _ _))
 
 end CategoryTheory
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
-variable (X : Scheme.{u}) (p : ℕ) [Fact p.Prime] (hX : IsInCharacteristic X p)
+variable (X : AlgebraicGeometry.Scheme.{u}) (p : ℕ) [Fact p.Prime] (hX : IsInCharacteristic X p)
 
 /-! ### The adjunction isomorphisms and the transition morphisms of the diagram -/
 
@@ -172,25 +174,25 @@ adjunction**: a morphism of the `j`-fold extensions of scalars along Frobenius, 
 more and read as a morphism into the `j + 1`-st term of the diagram, is the same morphism read
 into the `j`-th term followed by the transition morphism. -/
 lemma homEquiv_frobeniusRestrictExtendIter_map (j : ℕ)
-    (E G : _root_.SheafOfModules.{u} X.ringSheafOnOpens)
-    (f : ((frobeniusExtendScalars X p hX).endoIter j).obj E ⟶
-      ((frobeniusExtendScalars X p hX).endoIter j).obj G) :
+    (E G : _root_.SheafOfModules.{u} (AlgebraicGeometry.Scheme.ringSheafOnOpens X))
+    (f : ((CategoryTheory.Functor.endoIter (frobeniusExtendScalars X p hX) j)).obj E ⟶
+      ((CategoryTheory.Functor.endoIter (frobeniusExtendScalars X p hX) j)).obj G) :
     homEquiv_frobeniusRestrictExtendIter X p hX (j + 1) E G
         ((frobeniusExtendScalars X p hX).map f) =
       homEquiv_frobeniusRestrictExtendIter X p hX j E G f ≫
         frobeniusRestrictExtendIterMap X p hX j G :=
-  Adjunction.homEquiv_endoIter_map (frobeniusExtendScalarsAdjunction X p hX) j f
+  CategoryTheory.Adjunction.homEquiv_endoIter_map (frobeniusExtendScalarsAdjunction X p hX) j f
 
 /-- **Arbitrarily many transition morphisms of the diagram of Stacks Tag 0EXB, read through the
 adjunctions**: raising a morphism of the `j`-fold extensions of scalars along Frobenius `m` times
 and reading it into the `j + m`-th term of the diagram is reading it into the `j`-th term and
 following it with the transition from `j` to `j + m`. -/
 lemma homEquiv_frobeniusRestrictExtendIter_endoRaise (j m : ℕ)
-    (E G : _root_.SheafOfModules.{u} X.ringSheafOnOpens)
-    (f : ((frobeniusExtendScalars X p hX).endoIter j).obj E ⟶
-      ((frobeniusExtendScalars X p hX).endoIter j).obj G) :
+    (E G : _root_.SheafOfModules.{u} (AlgebraicGeometry.Scheme.ringSheafOnOpens X))
+    (f : ((CategoryTheory.Functor.endoIter (frobeniusExtendScalars X p hX) j)).obj E ⟶
+      ((CategoryTheory.Functor.endoIter (frobeniusExtendScalars X p hX) j)).obj G) :
     homEquiv_frobeniusRestrictExtendIter X p hX (j + m) E G
-        (endoRaise (F := frobeniusExtendScalars X p hX) f m) =
+        (CategoryTheory.endoRaise (F := frobeniusExtendScalars X p hX) f m) =
       homEquiv_frobeniusRestrictExtendIter X p hX j E G f ≫
         (frobeniusRestrictExtendDiagram X p hX G).map (homOfLE (Nat.le_add_right j m)) := by
   induction m with
@@ -217,7 +219,7 @@ lemma homEquiv_frobeniusRestrictExtendIter_endoRaise (j m : ℕ)
               (homOfLE (Nat.le_add_right (j + m) 1))).symm.trans
             (congrArg (frobeniusRestrictExtendDiagram X p hX G).map (Subsingleton.elim _ _)))
       refine Eq.trans (homEquiv_frobeniusRestrictExtendIter_map X p hX (j + m) E G
-        (endoRaise (F := frobeniusExtendScalars X p hX) f m)) ?_
+        (CategoryTheory.endoRaise (F := frobeniusExtendScalars X p hX) f m)) ?_
       refine Eq.trans (congrArg (fun q ↦ q ≫ frobeniusRestrictExtendIterMap X p hX (j + m) G)
         ih) ?_
       exact (Category.assoc _ _ _).trans
@@ -227,56 +229,56 @@ lemma homEquiv_frobeniusRestrictExtendIter_endoRaise (j m : ℕ)
 of the index category, the raised morphism being transported to the level that morphism lands
 at. -/
 lemma homEquiv_frobeniusRestrictExtendIter_endoHomCast_endoRaise (j m N : ℕ) (hN : j + m = N)
-    (E G : _root_.SheafOfModules.{u} X.ringSheafOnOpens)
-    (f : ((frobeniusExtendScalars X p hX).endoIter j).obj E ⟶
-      ((frobeniusExtendScalars X p hX).endoIter j).obj G) (a : j ⟶ N) :
+    (E G : _root_.SheafOfModules.{u} (AlgebraicGeometry.Scheme.ringSheafOnOpens X))
+    (f : ((CategoryTheory.Functor.endoIter (frobeniusExtendScalars X p hX) j)).obj E ⟶
+      ((CategoryTheory.Functor.endoIter (frobeniusExtendScalars X p hX) j)).obj G) (a : j ⟶ N) :
     homEquiv_frobeniusRestrictExtendIter X p hX N E G
-        (endoHomCast (F := frobeniusExtendScalars X p hX) hN hN
-          (endoRaise (F := frobeniusExtendScalars X p hX) f m)) =
+        (CategoryTheory.endoHomCast (F := frobeniusExtendScalars X p hX) hN hN
+          (CategoryTheory.endoRaise (F := frobeniusExtendScalars X p hX) f m)) =
       homEquiv_frobeniusRestrictExtendIter X p hX j E G f ≫
         (frobeniusRestrictExtendDiagram X p hX G).map a := by
   subst hN
-  rw [endoHomCast_rfl, Subsingleton.elim a (homOfLE (Nat.le_add_right j m))]
+  rw [CategoryTheory.endoHomCast_rfl, Subsingleton.elim a (homOfLE (Nat.le_add_right j m))]
   exact homEquiv_frobeniusRestrictExtendIter_endoRaise X p hX j m E G f
 
 /-! ### Raising at the level of `Vect(X)` and at the level of all modules -/
 
 /-- **Raising a morphism of the `j`-fold Frobenius pullbacks of finite locally free modules is
 raising the morphism of the `j`-fold extensions of scalars it underlies.** -/
-lemma frobeniusPullbackIterHom_endoRaise (c m : ℕ) {E G : X.Vect}
+lemma frobeniusPullbackIterHom_endoRaise (c m : ℕ) {E G : (AlgebraicGeometry.Scheme.Vect X)}
     (f : (frobeniusPullbackIter X p hX c).obj E ⟶ (frobeniusPullbackIter X p hX c).obj G) :
     frobeniusPullbackIterHom X p hX (c + m)
-        (endoRaise (F := frobeniusPullback X p hX) f m) =
-      endoRaise (F := frobeniusExtendScalars X p hX)
+        (CategoryTheory.endoRaise (F := frobeniusPullback X p hX) f m) =
+      CategoryTheory.endoRaise (F := frobeniusExtendScalars X p hX)
         (frobeniusPullbackIterHom X p hX c f) m := by
   induction m with
   | zero => rfl
   | succ m ih =>
       refine Eq.trans ?_ (congrArg (fun q ↦ (frobeniusExtendScalars X p hX).map q) ih)
-      exact Functor.map_eqToHom_conj_eq (pullback_absoluteFrobenius_eq X p hX)
+      exact CategoryTheory.Functor.map_eqToHom_conj_eq (pullback_absoluteFrobenius_eq X p hX)
         (ι_frobeniusPullbackIter_obj X p hX (c + m) E)
         (ι_frobeniusPullbackIter_obj X p hX (c + m) G)
-        (endoRaise (F := frobeniusPullback X p hX) f m).hom
+        (CategoryTheory.endoRaise (F := frobeniusPullback X p hX) f m).hom
         (ι_frobeniusPullbackIter_obj X p hX (c + m + 1) E)
         (ι_frobeniusPullbackIter_obj X p hX (c + m + 1) G)
 
 /-- Reading a morphism of the `j`-fold Frobenius pullbacks as a morphism of the `j`-fold
 extensions of scalars loses nothing. -/
-lemma frobeniusPullbackIterHom_injective (c : ℕ) {E G : X.Vect}
+lemma frobeniusPullbackIterHom_injective (c : ℕ) {E G : (AlgebraicGeometry.Scheme.Vect X)}
     {f g : (frobeniusPullbackIter X p hX c).obj E ⟶ (frobeniusPullbackIter X p hX c).obj G}
     (h : frobeniusPullbackIterHom X p hX c f = frobeniusPullbackIterHom X p hX c g) : f = g :=
-  ObjectProperty.hom_ext _ (eq_of_eqToHom_conj_eq
+  ObjectProperty.hom_ext _ (CategoryTheory.eq_of_eqToHom_conj_eq
     (ι_frobeniusPullbackIter_obj X p hX c E) (ι_frobeniusPullbackIter_obj X p hX c G) h)
 
 /-- **Two morphisms of Frobenius pullbacks of finite locally free modules whose underlying
 morphisms of modules are heterogeneously equal are heterogeneously equal.** -/
-lemma heq_of_frobeniusPullbackIterHom_heq {c c' : ℕ} (hc : c = c') {E G : X.Vect}
+lemma heq_of_frobeniusPullbackIterHom_heq {c c' : ℕ} (hc : c = c') {E G : (AlgebraicGeometry.Scheme.Vect X)}
     (f : (frobeniusPullbackIter X p hX c).obj E ⟶ (frobeniusPullbackIter X p hX c).obj G)
     (g : (frobeniusPullbackIter X p hX c').obj E ⟶ (frobeniusPullbackIter X p hX c').obj G)
-    {f' : ((frobeniusExtendScalars X p hX).endoIter c).obj E.obj ⟶
-      ((frobeniusExtendScalars X p hX).endoIter c).obj G.obj}
-    {g' : ((frobeniusExtendScalars X p hX).endoIter c').obj E.obj ⟶
-      ((frobeniusExtendScalars X p hX).endoIter c').obj G.obj}
+    {f' : ((CategoryTheory.Functor.endoIter (frobeniusExtendScalars X p hX) c)).obj E.obj ⟶
+      ((CategoryTheory.Functor.endoIter (frobeniusExtendScalars X p hX) c)).obj G.obj}
+    {g' : ((CategoryTheory.Functor.endoIter (frobeniusExtendScalars X p hX) c')).obj E.obj ⟶
+      ((CategoryTheory.Functor.endoIter (frobeniusExtendScalars X p hX) c')).obj G.obj}
     (hf : frobeniusPullbackIterHom X p hX c f = f')
     (hg : frobeniusPullbackIterHom X p hX c' g = g') (h : HEq f' g') : HEq f g := by
   subst hc; subst hf; subst hg
@@ -290,7 +292,7 @@ lemma heq_of_frobeniusPullbackIterHom_heq {c c' : ℕ} (hc : c = c') {E G : X.Ve
 noncomputable def isColimitCoyonedaMapCoconeFrobeniusStageRestrict [CompactSpace X]
     [QuasiSeparatedSpace X] (n : ℕ) (E : X.Modules)
     (hE : SheafOfModules.IsFiniteLocallyFree.{u, u, u} E)
-    (G : _root_.SheafOfModules.{u} X.ringSheafOnOpens)
+    (G : _root_.SheafOfModules.{u} (AlgebraicGeometry.Scheme.ringSheafOnOpens X))
     (hcolim : IsColimit (frobeniusStageRestrictCocone X p hX n G)) :
     IsColimit ((coyoneda.obj (op E)).mapCocone (frobeniusStageRestrictCocone X p hX n G)) := by
   have hfilt : PreservesFilteredColimitsOfSize.{u, u} (coyoneda.obj (op E)) :=
@@ -316,12 +318,12 @@ types; the level can be raised to pass `c` because the legs of a cocone are comp
 transitions. -/
 theorem exists_frobeniusStageModuleHomMap_eq [CompactSpace X] [QuasiSeparatedSpace X] (n : ℕ)
     (E : X.Modules) (hE : SheafOfModules.IsFiniteLocallyFree.{u, u, u} E)
-    (G : _root_.SheafOfModules.{u} X.ringSheafOnOpens)
+    (G : _root_.SheafOfModules.{u} (AlgebraicGeometry.Scheme.ringSheafOnOpens X))
     (hcolim : IsColimit (frobeniusStageRestrictCocone X p hX n G))
     (w : (frobeniusStageExtendScalars X p hX n).obj E ⟶
       (frobeniusStageExtendScalars X p hX n).obj G) (c : ℕ) :
-    ∃ N, c ≤ N ∧ ∃ f : ((frobeniusExtendScalars X p hX).endoIter N).obj E ⟶
-      ((frobeniusExtendScalars X p hX).endoIter N).obj G,
+    ∃ N, c ≤ N ∧ ∃ f : ((CategoryTheory.Functor.endoIter (frobeniusExtendScalars X p hX) N)).obj E ⟶
+      ((CategoryTheory.Functor.endoIter (frobeniusExtendScalars X p hX) N)).obj G,
       frobeniusStageModuleHomMap X p hX n N f = w := by
   have hc := isColimitCoyonedaMapCoconeFrobeniusStageRestrict X p hX n E hE G hcolim
   obtain ⟨j, y, hy⟩ := Types.jointly_surjective_of_isColimit hc
@@ -331,7 +333,7 @@ theorem exists_frobeniusStageModuleHomMap_eq [CompactSpace X] [QuasiSeparatedSpa
     (y ≫ (frobeniusRestrictExtendDiagram X p hX G).map (homOfLE (Nat.le_add_left j c))), ?_⟩
   refine (frobeniusStageExtendScalarsAdjunction X p hX n).homEquiv E _ |>.injective ?_
   refine Eq.trans ?_ hy
-  refine Eq.trans ?_ ((Limits.coyoneda_mapCocone_ι_app_apply
+  refine Eq.trans ?_ ((CategoryTheory.Limits.coyoneda_mapCocone_ι_app_apply
     (frobeniusStageRestrictCocone X p hX n G) E j y).symm)
   refine Eq.trans (homEquiv_comp_frobeniusStageRestrictLeg X p hX n (c + j) E G _).symm ?_
   refine Eq.trans (congrArg (fun q ↦ q ≫ frobeniusStageRestrictLeg X p hX n (c + j) G)
@@ -351,16 +353,16 @@ are only propositionally equal, so the conclusion is recorded as a `HEq`. -/
 theorem exists_heq_endoRaise_of_frobeniusStageModuleHomMap_eq [CompactSpace X]
     [QuasiSeparatedSpace X] (n : ℕ) (E : X.Modules)
     (hE : SheafOfModules.IsFiniteLocallyFree.{u, u, u} E)
-    (G : _root_.SheafOfModules.{u} X.ringSheafOnOpens)
+    (G : _root_.SheafOfModules.{u} (AlgebraicGeometry.Scheme.ringSheafOnOpens X))
     (hcolim : IsColimit (frobeniusStageRestrictCocone X p hX n G)) (c d : ℕ)
-    (f : ((frobeniusExtendScalars X p hX).endoIter c).obj E ⟶
-      ((frobeniusExtendScalars X p hX).endoIter c).obj G)
-    (g : ((frobeniusExtendScalars X p hX).endoIter d).obj E ⟶
-      ((frobeniusExtendScalars X p hX).endoIter d).obj G)
+    (f : ((CategoryTheory.Functor.endoIter (frobeniusExtendScalars X p hX) c)).obj E ⟶
+      ((CategoryTheory.Functor.endoIter (frobeniusExtendScalars X p hX) c)).obj G)
+    (g : ((CategoryTheory.Functor.endoIter (frobeniusExtendScalars X p hX) d)).obj E ⟶
+      ((CategoryTheory.Functor.endoIter (frobeniusExtendScalars X p hX) d)).obj G)
     (h : frobeniusStageModuleHomMap X p hX n c f = frobeniusStageModuleHomMap X p hX n d g) :
     ∃ m m' : ℕ, c + m = d + m' ∧
-      HEq (endoRaise (F := frobeniusExtendScalars X p hX) f m)
-        (endoRaise (F := frobeniusExtendScalars X p hX) g m') := by
+      HEq (CategoryTheory.endoRaise (F := frobeniusExtendScalars X p hX) f m)
+        (CategoryTheory.endoRaise (F := frobeniusExtendScalars X p hX) g m') := by
   have hc := isColimitCoyonedaMapCoconeFrobeniusStageRestrict X p hX n E hE G hcolim
   have hleg : ((coyoneda.obj (op E)).mapCocone
         (frobeniusStageRestrictCocone X p hX n G)).ι.app c
@@ -376,17 +378,17 @@ theorem exists_heq_endoRaise_of_frobeniusStageModuleHomMap_eq [CompactSpace X]
   obtain ⟨m, rfl⟩ := Nat.exists_eq_add_of_le (leOfHom a)
   obtain ⟨m', hm'⟩ := Nat.exists_eq_add_of_le (leOfHom b)
   refine ⟨m, m', hm', ?_⟩
-  have hcast : endoHomCast (F := frobeniusExtendScalars X p hX) rfl rfl
-        (endoRaise (F := frobeniusExtendScalars X p hX) f m) =
-      endoHomCast (F := frobeniusExtendScalars X p hX) hm'.symm hm'.symm
-        (endoRaise (F := frobeniusExtendScalars X p hX) g m') :=
+  have hcast : CategoryTheory.endoHomCast (F := frobeniusExtendScalars X p hX) rfl rfl
+        (CategoryTheory.endoRaise (F := frobeniusExtendScalars X p hX) f m) =
+      CategoryTheory.endoHomCast (F := frobeniusExtendScalars X p hX) hm'.symm hm'.symm
+        (CategoryTheory.endoRaise (F := frobeniusExtendScalars X p hX) g m') :=
     (homEquiv_frobeniusRestrictExtendIter X p hX (c + m) E G).injective
       ((homEquiv_frobeniusRestrictExtendIter_endoHomCast_endoRaise X p hX c m (c + m) rfl
           E G f a).trans
         (hab.trans (homEquiv_frobeniusRestrictExtendIter_endoHomCast_endoRaise X p hX d m'
           (c + m) hm'.symm E G g b).symm))
-  exact ((endoHomCast_heq (F := frobeniusExtendScalars X p hX) rfl rfl _).symm.trans
-    (heq_of_eq hcast)).trans (endoHomCast_heq _ _ _)
+  exact ((CategoryTheory.endoHomCast_heq (F := frobeniusExtendScalars X p hX) rfl rfl _).symm.trans
+    (heq_of_eq hcast)).trans (CategoryTheory.endoHomCast_heq _ _ _)
 
 /-! ### Surjectivity and injectivity of the comparison on Hom-sets, on `Vect(X)` -/
 
@@ -396,9 +398,9 @@ morphism `S_n ℰ ⟶ S_n 𝒢` of finite locally free `colim_F 𝒪_X`-modules 
 `AlgebraicGeometry.frobeniusStageHomMap` of a morphism of the `n + k`-fold Frobenius pullbacks,
 for some `k`. -/
 theorem exists_frobeniusStageHomMap_eq [CompactSpace X] [QuasiSeparatedSpace X]
-    (hcolim : ∀ (n : ℕ) (G : _root_.SheafOfModules.{u} X.ringSheafOnOpens),
+    (hcolim : ∀ (n : ℕ) (G : _root_.SheafOfModules.{u} (AlgebraicGeometry.Scheme.ringSheafOnOpens X)),
       IsColimit (frobeniusStageRestrictCocone X p hX n G))
-    (n : ℕ) (E G : X.Vect)
+    (n : ℕ) (E G : (AlgebraicGeometry.Scheme.Vect X))
     (w : (frobeniusStageFunctor X p hX n).obj E ⟶ (frobeniusStageFunctor X p hX n).obj G) :
     ∃ (k : ℕ) (f : (frobeniusPullbackIter X p hX (n + k)).obj E ⟶
       (frobeniusPullbackIter X p hX (n + k)).obj G),
@@ -412,7 +414,7 @@ theorem exists_frobeniusStageHomMap_eq [CompactSpace X] [QuasiSeparatedSpace X]
   refine ObjectProperty.hom_ext _ ((frobeniusStageHomMap_hom X p hX n (n + k) _).trans ?_)
   refine Eq.trans (congrArg (fun q ↦ frobeniusStageModuleHomMap X p hX n (n + k)
       (E := E.obj) (G := G.obj) q) ?_) hf
-  exact eqToHom_comp_eqToHom_conj_comp_eqToHom
+  exact CategoryTheory.eqToHom_comp_eqToHom_conj_comp_eqToHom
     (ι_frobeniusPullbackIter_obj X p hX (n + k) E)
     (ι_frobeniusPullbackIter_obj X p hX (n + k) G) f
 
@@ -422,16 +424,16 @@ presentations of morphisms `(ℰ, n) ⟶ (𝒢, n)` with the same image under
 `AlgebraicGeometry.frobeniusStageHomMap` agree in the sense of
 `CategoryTheory.EndoColim.HomRep.Agree`. -/
 theorem agree_of_frobeniusStageHomMap_eq [CompactSpace X] [QuasiSeparatedSpace X]
-    (hcolim : ∀ (n : ℕ) (G : _root_.SheafOfModules.{u} X.ringSheafOnOpens),
+    (hcolim : ∀ (n : ℕ) (G : _root_.SheafOfModules.{u} (AlgebraicGeometry.Scheme.ringSheafOnOpens X)),
       IsColimit (frobeniusStageRestrictCocone X p hX n G))
-    (n k l : ℕ) (E G : X.Vect)
+    (n k l : ℕ) (E G : (AlgebraicGeometry.Scheme.Vect X))
     (f : (frobeniusPullbackIter X p hX (n + k)).obj E ⟶
       (frobeniusPullbackIter X p hX (n + k)).obj G)
     (g : (frobeniusPullbackIter X p hX (n + l)).obj E ⟶
       (frobeniusPullbackIter X p hX (n + l)).obj G)
     (hfg : frobeniusStageHomMap X p hX n (n + k) f = frobeniusStageHomMap X p hX n (n + l) g) :
-    EndoColim.HomRep.Agree
-      (⟨k, f⟩ : EndoColim.HomRep (⟨E, n⟩ : frobeniusColimitVectModel X p hX) ⟨G, n⟩) ⟨l, g⟩ := by
+    CategoryTheory.EndoColim.HomRep.Agree
+      (⟨k, f⟩ : CategoryTheory.EndoColim.HomRep (⟨E, n⟩ : frobeniusColimitVectModel X p hX) ⟨G, n⟩) ⟨l, g⟩ := by
   have hmod : frobeniusStageModuleHomMap X p hX n (n + k)
         (frobeniusPullbackIterHom X p hX (n + k) f) =
       frobeniusStageModuleHomMap X p hX n (n + l)
@@ -442,7 +444,7 @@ theorem agree_of_frobeniusStageHomMap_eq [CompactSpace X] [QuasiSeparatedSpace X
     E.obj E.property G.obj (hcolim n G.obj) (n + k) (n + l)
     (frobeniusPullbackIterHom X p hX (n + k) f)
     (frobeniusPullbackIterHom X p hX (n + l) g) hmod
-  refine EndoColim.HomRep.agree_of_heq m m' (by omega) ?_
+  refine CategoryTheory.EndoColim.HomRep.agree_of_heq m m' (by omega) ?_
   exact heq_of_frobeniusPullbackIterHom_heq X p hX (by omega) _ _
     (frobeniusPullbackIterHom_endoRaise X p hX (n + k) m f)
     (frobeniusPullbackIterHom_endoRaise X p hX (n + l) m' g) hheq
@@ -456,7 +458,7 @@ itself carries. **This is not the unconditional faithfulness of the comparison f
 needs that identification and does not have it. -/
 theorem faithful_frobeniusColimitVectComparison_of_isColimit [CompactSpace X]
     [QuasiSeparatedSpace X]
-    (hcolim : ∀ (n : ℕ) (G : _root_.SheafOfModules.{u} X.ringSheafOnOpens),
+    (hcolim : ∀ (n : ℕ) (G : _root_.SheafOfModules.{u} (AlgebraicGeometry.Scheme.ringSheafOnOpens X)),
       IsColimit (frobeniusStageRestrictCocone X p hX n G)) :
     (frobeniusColimitVectComparison X p hX).Faithful :=
   faithful_frobeniusColimitVectComparison_of_stageHomMap X p hX
@@ -470,7 +472,7 @@ itself carries. **This is not the unconditional fullness of the comparison funct
 that identification and does not have it. -/
 theorem full_frobeniusColimitVectComparison_of_isColimit [CompactSpace X]
     [QuasiSeparatedSpace X]
-    (hcolim : ∀ (n : ℕ) (G : _root_.SheafOfModules.{u} X.ringSheafOnOpens),
+    (hcolim : ∀ (n : ℕ) (G : _root_.SheafOfModules.{u} (AlgebraicGeometry.Scheme.ringSheafOnOpens X)),
       IsColimit (frobeniusStageRestrictCocone X p hX n G)) :
     (frobeniusColimitVectComparison X p hX).Full :=
   full_frobeniusColimitVectComparison_of_stageHomMap X p hX
@@ -480,3 +482,4 @@ theorem full_frobeniusColimitVectComparison_of_isColimit [CompactSpace X]
 end AlgebraicGeometry
 
 end
+end Stacks

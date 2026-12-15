@@ -58,11 +58,13 @@ dualizing sheaf of a nodal family of schemes over an affine base (Stacks 0E6P, 0
 * [Stacks Project, Tag 0D2S](https://stacks.math.columbia.edu/tag/0D2S)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 namespace AlgebraicGeometry.C1590Private
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
@@ -73,10 +75,10 @@ Every proper, flat, finitely presented morphism of schemes `q : Z ⟶ U` to an a
 is at-worst-nodal of relative dimension one carries an invertible module `ω` whose restriction to
 every fibre `Z_u` is the dualizing sheaf of `Z_u` over `κ(u)` (Stacks 0E6P, 0E6Q, 0E6R). -/
 def HasNodalRelativeDualizingSheaf : Prop :=
-  ∀ ⦃Z U : Scheme.{u}⦄ (q : Z ⟶ U) [IsAffine U] [IsProper q] [Flat q]
-    [LocallyOfFinitePresentation q], IsAtWorstNodalOfRelativeDimensionOne q →
+  ∀ ⦃Z U : AlgebraicGeometry.Scheme.{u}⦄ (q : Z ⟶ U) [AlgebraicGeometry.IsAffine U] [AlgebraicGeometry.IsProper q] [AlgebraicGeometry.Flat q]
+    [AlgebraicGeometry.LocallyOfFinitePresentation q], IsAtWorstNodalOfRelativeDimensionOne q →
     ∃ (ω : Z.Modules) (_ : SheafOfModules.IsInvertible Z.presheaf Z.ringCatSheaf.property ω),
-      ∀ u : U, Nonempty ((Scheme.Modules.pullback (q.fiberι u)).obj ω ≅
+      ∀ u : U, Nonempty ((AlgebraicGeometry.Scheme.Modules.pullback (q.fiberι u)).obj ω ≅
         Stacks.Duality.dualizingSheafOverField (k := U.residueField u)
           (q.fiberToSpecResidueField u))
 
@@ -90,7 +92,7 @@ theorem exists_isOpen_hasStableFibresAt_of_isAffine (hω : HasNodalRelativeDuali
     {G : CurveFamily B hZ} (hG : IsPrestableCurveFamily B hZ G) {U Z : BigFppfOver B integerBase hZ}
     {φ : U ⟶ G.base} {q : Z ⟶ U} {p : schemeSpace Z ⟶ G.total}
     (hsq : IsPullback p (schemeSpaceMap q) G.toBase (schemeSpaceMap φ))
-    [IsAffine ((BigFppfOver.toScheme B integerBase hZ).obj U)]
+    [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B integerBase hZ).obj U)]
     (u : (BigFppfOver.toScheme B integerBase hZ).obj U)
     (hu : HasStableFibresAt G ((BigFppfOver.toScheme B integerBase hZ).map φ u)) :
     ∃ N : ((BigFppfOver.toScheme B integerBase hZ).obj U).Opens, u ∈ N ∧
@@ -98,10 +100,10 @@ theorem exists_isOpen_hasStableFibresAt_of_isAffine (hω : HasNodalRelativeDuali
   let T := BigFppfOver.toScheme B integerBase hZ
   have : PreservesLimitsOfShape WalkingCospan T :=
     Space.preservesLimitsOfShape_walkingCospan_toScheme B integerBase hZ
-  have : Flat (T.map q) := G.flat_toScheme_map_of_isPullback hsq
-  have : LocallyOfFinitePresentation (T.map q) :=
+  have : AlgebraicGeometry.Flat (T.map q) := G.flat_toScheme_map_of_isPullback hsq
+  have : AlgebraicGeometry.LocallyOfFinitePresentation (T.map q) :=
     G.locallyOfFinitePresentation_toScheme_map_of_isPullback hsq
-  have : IsProper (T.map q) := G.isProper_toScheme_map_of_isPullback_schemeSpaceMap hsq
+  have : AlgebraicGeometry.IsProper (T.map q) := G.isProper_toScheme_map_of_isPullback_schemeSpaceMap hsq
   have hnod : IsAtWorstNodalOfRelativeDimensionOne (T.map q) :=
     (Space.holdsOnEveryEtaleChart_yoneda_map_iff B integerBase hZ
       isAtWorstNodalOfRelativeDimensionOne_isEtaleLocalOnSourceAndTarget q).1
@@ -130,7 +132,7 @@ theorem exists_isOpen_hasStableFibresAt_of_isAffine (hω : HasNodalRelativeDuali
   have hfibT : ∀ u', IsPullback (T.map (pullback.fst q (ρ u'))) (T.map (pullback.snd q (ρ u')))
       (T.map q) ((T.obj U).fromSpecResidueField u') := fun u' =>
     (IsPullback.of_hasPullback q (ρ u')).map T
-  let e : ∀ u', T.obj (pullback q (ρ u')) ≅ (T.map q).fiber u' := fun u' => (hfibT u').isoPullback
+  let e : ∀ u', T.obj (Limits.pullback q (ρ u')) ≅ (T.map q).fiber u' := fun u' => (hfibT u').isoPullback
   have he : ∀ u', (e u').hom ≫ (T.map q).fiberToSpecResidueField u' =
       T.map (pullback.snd q (ρ u')) := fun u' => (hfibT u').isoPullback_hom_snd
   have hst : ∀ u', HasStableFibresAt G (T.map φ u') ↔
@@ -142,9 +144,9 @@ theorem exists_isOpen_hasStableFibresAt_of_isAffine (hω : HasNodalRelativeDuali
         (isStableCurveOver_of_iso (e u') (he u') h)⟩
   -- the fibres of the chart are proper nodal curves with `H⁰ = κ(u)`
   have hfib : ∀ u' : T.obj U, topologicalKrullDim ((T.map q).fiber u') = 1 ∧
-      IsIso ((Scheme.ΓSpecIso ((T.obj U).residueField u')).inv ≫
+      IsIso ((AlgebraicGeometry.Scheme.ΓSpecIso ((T.obj U).residueField u')).inv ≫
         ((T.map q).fiberToSpecResidueField u').appTop) ∧
-      (let : ((T.map q).fiber u').Over (Spec ((T.obj U).residueField u')) :=
+      (let : ((T.map q).fiber u').Over (AlgebraicGeometry.Spec ((T.obj U).residueField u')) :=
           ⟨(T.map q).fiberToSpecResidueField u'⟩;
         Stacks.Curves.HasAtWorstNodalSingularities ((T.obj U).residueField u')
           ((T.map q).fiber u')) := by
@@ -170,15 +172,15 @@ theorem exists_isOpen_hasStableFibresAt_of_chart (hω : HasNodalRelativeDualizin
     ∃ N : ((BigFppfOver.toScheme B integerBase hZ).obj U).Opens, u ∈ N ∧
       ∀ u' ∈ N, HasStableFibresAt G ((BigFppfOver.toScheme B integerBase hZ).map φ u') := by
   let T := BigFppfOver.toScheme B integerBase hZ
-  obtain ⟨A, hA, huA, -⟩ := exists_isAffineOpen_mem_and_subset (X := T.obj U) (x := u) (U := ⊤)
+  obtain ⟨A, hA, huA, -⟩ := AlgebraicGeometry.exists_isAffineOpen_mem_and_subset (X := T.obj U) (x := u) (U := ⊤)
     trivial
-  have : IsAffine A.toScheme := hA
+  have : AlgebraicGeometry.IsAffine A.toScheme := hA
   have hAc : B.Contains A.toScheme := B.contains_of_mono A.ι U.left.property
   -- the chart restricted to `A`
   let ι : BigFppfOver.siteObjectOver B integerBase hZ U hAc A.ι ⟶ U :=
     BigFppfOver.siteMapOver B integerBase hZ U hAc A.ι
-  have : IsAffine (T.obj (BigFppfOver.siteObjectOver B integerBase hZ U hAc A.ι)) :=
-    inferInstanceAs (IsAffine A.toScheme)
+  have : AlgebraicGeometry.IsAffine (T.obj (BigFppfOver.siteObjectOver B integerBase hZ U hAc A.ι)) :=
+    inferInstanceAs (AlgebraicGeometry.IsAffine A.toScheme)
   obtain ⟨N, huN, hN⟩ := exists_isOpen_hasStableFibresAt_of_isAffine hω hG
     (isPullback_schemeSpaceMap_pullback_fst_comp hsq ι)
     (⟨u, huA⟩ : A.toScheme) hu
@@ -199,7 +201,7 @@ theorem exists_isOpen_hasStableFibresAt (h0E6F : HasEtaleLocalSchemeCharts B hZ)
       ∀ s' ∈ N, HasStableFibresAt G s' := by
   let T := BigFppfOver.toScheme B integerBase hZ
   obtain ⟨U, Z, φ, q, p, hφ, ⟨u, hu⟩, hsq⟩ := h0E6F G s
-  have : Etale (T.map φ) := hφ
+  have : AlgebraicGeometry.Etale (T.map φ) := hφ
   obtain ⟨N, huN, hN⟩ := exists_isOpen_hasStableFibresAt_of_chart hω hG hsq u (hu ▸ hs)
   refine ⟨⟨T.map φ '' N, (T.map φ).isOpenMap _ N.is_open'⟩, ⟨u, huN, hu⟩, ?_⟩
   rintro _ ⟨u', hu', rfl⟩
@@ -232,7 +234,7 @@ theorem toScheme_map_value_map_fieldValuedPoint {F G : CurveFamily B hZ} (a : F 
         ((BigFppfOver.toScheme B integerBase hZ).map t.value
           (IsLocalRing.closedPoint t.carrier)) := by
   have hx : x = IsLocalRing.closedPoint t.carrier :=
-    Subsingleton.elim (α := Spec (CommRingCat.of t.carrier)) _ _
+    Subsingleton.elim (α := AlgebraicGeometry.Spec (CommRingCat.of t.carrier)) _ _
   subst hx
   rfl
 
@@ -307,3 +309,4 @@ theorem isOpenCurvesLocus_isStableCurveFamily_of
 end AlgebraicGeometry.C1590Private
 
 end
+end Stacks

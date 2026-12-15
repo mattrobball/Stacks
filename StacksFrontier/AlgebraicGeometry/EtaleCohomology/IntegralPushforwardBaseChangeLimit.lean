@@ -60,13 +60,15 @@ needed to pass isomorphy through it.
 * [Stacks Project, Tag 09Z1](https://stacks.math.columbia.edu/tag/09Z1)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe v w u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 variable (B : BigEtaleSite.{u})
 
@@ -89,7 +91,7 @@ public structure FiniteBaseChangeStage (g : Y' ⟶ Y) where
   /-- The upper horizontal morphism `g' : X' ⟶ X`. -/
   across : upperBase ⟶ upper
   /-- The right vertical morphism is finite. -/
-  isFinite : IsFinite (B.inclusion.map down)
+  isFinite : AlgebraicGeometry.IsFinite (B.inclusion.map down)
   /-- The square is cartesian. -/
   isPullback : IsPullback (B.inclusion.map across) (B.inclusion.map downBase)
     (B.inclusion.map down) (B.inclusion.map g)
@@ -180,3 +182,4 @@ end Integral
 end AlgebraicGeometry
 
 end
+end Stacks

@@ -51,6 +51,7 @@ differentials raising degree by one.
 
 @[expose] public section
 
+namespace Stacks
 open CategoryTheory CategoryTheory.Limits MonoidalCategory
 
 universe v u
@@ -260,3 +261,4 @@ theorem strictlyPerfect_tensorObj
   refine biproduct.hom_ext' _ _ fun p => ?_
   have := Finset.mem_Icc.mp p.property
   exact (isZero_tensor_of_isZero_right (hF0 (j - p) (by omega))).eq_of_src _ _
+end Stacks

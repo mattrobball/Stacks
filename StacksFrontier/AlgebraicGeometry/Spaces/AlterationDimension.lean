@@ -26,15 +26,17 @@ Noetherian.  Then `dim Y ≤ dim X`.  An alteration is quasi-finite at the gener
 * [Stacks Project, Tag 0AD5](https://stacks.math.columbia.edu/tag/0AD5)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {X Y : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
 
 /-- **An alteration does not raise the dimension.**  For an alteration `f : Y ⟶ X` with `X`
@@ -43,7 +45,7 @@ locally Noetherian, `dim Y ≤ dim X`: the transcendence degree of `f` at the ge
 `dim Y` by `dim X` plus that transcendence degree. -/
 theorem dimension_le_of_isAlteration (hX : IsAlgebraicSpace B S hS X)
     (hY : IsAlgebraicSpace B S hS Y)
-    (hXN : HasEtaleLocalProperty B S hS X (fun T : Scheme.{u} => IsLocallyNoetherian T))
+    (hXN : HasEtaleLocalProperty B S hS X (fun T : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsLocallyNoetherian T))
     (f : Y ⟶ X) (hf : IsAlteration B S hS f) :
     dimension B S hS Y hY ≤ dimension B S hS X hX := by
   have hYint := hf.isIntegralSpace_source
@@ -73,3 +75,4 @@ theorem dimension_le_of_isAlteration (hX : IsAlgebraicSpace B S hS X)
 end AlgebraicGeometry.Space
 
 end
+end Stacks

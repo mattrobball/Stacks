@@ -120,69 +120,69 @@ variable {S : Scheme.{u}} {G₁ G₂ : GroupoidScheme S}
 
 /-- The vanishing ideal sheaf of the closure of the image on arrows of a morphism of groupoid
 schemes: its closed subscheme is the reduced induced structure on that closure. -/
-noncomputable def reducedClosureArrowImage (F : GroupoidScheme.Hom G₁ G₂) :
+noncomputable def _root_.Stacks.AlgebraicGeometry.reducedClosureArrowImage (F : GroupoidScheme.Hom G₁ G₂) :
     G₂.arrows.left.IdealSheafData :=
   Scheme.IdealSheafData.vanishingIdeal (Closeds.closure (Set.range F.mapArrows.left.base))
 
 /-- The closed subscheme cut out by `AlgebraicGeometry.reducedClosureArrowImage` is reduced: it
 is the reduced induced structure on the closure of the image on arrows. -/
-instance isReduced_subscheme_reducedClosureArrowImage (F : GroupoidScheme.Hom G₁ G₂) :
-    IsReduced (reducedClosureArrowImage F).subscheme :=
-  Scheme.IdealSheafData.isReduced_subscheme_vanishingIdeal _
+instance _root_.Stacks.AlgebraicGeometry.isReduced_subscheme_reducedClosureArrowImage (F : GroupoidScheme.Hom G₁ G₂) :
+    IsReduced (Stacks.AlgebraicGeometry.reducedClosureArrowImage F).subscheme :=
+  Stacks.AlgebraicGeometry.Scheme.IdealSheafData.isReduced_subscheme_vanishingIdeal _
 
 /-- `AlgebraicGeometry.reducedClosureArrowImage` is supported on the closure of the image. -/
-theorem support_reducedClosureArrowImage (F : GroupoidScheme.Hom G₁ G₂) :
-    ((reducedClosureArrowImage F).support : Set G₂.arrows.left) =
+theorem _root_.Stacks.AlgebraicGeometry.support_reducedClosureArrowImage (F : GroupoidScheme.Hom G₁ G₂) :
+    ((Stacks.AlgebraicGeometry.reducedClosureArrowImage F).support : Set G₂.arrows.left) =
       closure (Set.range F.mapArrows.left.base) :=
   Scheme.IdealSheafData.coe_support_vanishingIdeal _
 
 /-- The closed immersion of `AlgebraicGeometry.reducedClosureArrowImage` has image the closure
 of the image on arrows. -/
-theorem range_subschemeι_reducedClosureArrowImage (F : GroupoidScheme.Hom G₁ G₂) :
-    Set.range (reducedClosureArrowImage F).subschemeι =
+theorem _root_.Stacks.AlgebraicGeometry.range_subschemeι_reducedClosureArrowImage (F : GroupoidScheme.Hom G₁ G₂) :
+    Set.range (Stacks.AlgebraicGeometry.reducedClosureArrowImage F).subschemeι =
       closure (Set.range F.mapArrows.left.base) :=
-  Scheme.IdealSheafData.range_subschemeι_vanishingIdeal _
+  Stacks.AlgebraicGeometry.Scheme.IdealSheafData.range_subschemeι_vanishingIdeal _
 
 /-- The reduced closure of the image on arrows, as a scheme over the base. -/
-noncomputable def reducedClosureArrows (F : GroupoidScheme.Hom G₁ G₂) : Over S :=
-  Over.mk ((reducedClosureArrowImage F).subschemeι ≫ G₂.arrows.hom)
+noncomputable def _root_.Stacks.AlgebraicGeometry.reducedClosureArrows (F : GroupoidScheme.Hom G₁ G₂) : Over S :=
+  Over.mk ((Stacks.AlgebraicGeometry.reducedClosureArrowImage F).subschemeι ≫ G₂.arrows.hom)
 
 /-- The reduced closure of the image on arrows is a reduced scheme. -/
-instance isReduced_reducedClosureArrows (F : GroupoidScheme.Hom G₁ G₂) :
-    IsReduced (reducedClosureArrows F).left :=
-  isReduced_subscheme_reducedClosureArrowImage F
+instance _root_.Stacks.AlgebraicGeometry.isReduced_reducedClosureArrows (F : GroupoidScheme.Hom G₁ G₂) :
+    IsReduced (Stacks.AlgebraicGeometry.reducedClosureArrows F).left :=
+  Stacks.AlgebraicGeometry.isReduced_subscheme_reducedClosureArrowImage F
 
 /-- The closed immersion of the reduced closure of the image into the arrow scheme of the
 target, as a morphism of schemes over the base. -/
-noncomputable def reducedClosureArrowsι (F : GroupoidScheme.Hom G₁ G₂) :
-    reducedClosureArrows F ⟶ G₂.arrows :=
-  Over.homMk (reducedClosureArrowImage F).subschemeι rfl
+noncomputable def _root_.Stacks.AlgebraicGeometry.reducedClosureArrowsι (F : GroupoidScheme.Hom G₁ G₂) :
+    Stacks.AlgebraicGeometry.reducedClosureArrows F ⟶ G₂.arrows :=
+  Over.homMk (Stacks.AlgebraicGeometry.reducedClosureArrowImage F).subschemeι rfl
 
 /-- The closed immersion of the reduced closure of the image is a monomorphism of schemes over
 the base. -/
-instance mono_reducedClosureArrowsι (F : GroupoidScheme.Hom G₁ G₂) :
-    Mono (reducedClosureArrowsι F) :=
-  have : Mono (reducedClosureArrowsι F).left :=
-    (inferInstance : Mono (reducedClosureArrowImage F).subschemeι)
+instance _root_.Stacks.AlgebraicGeometry.mono_reducedClosureArrowsι (F : GroupoidScheme.Hom G₁ G₂) :
+    Mono (Stacks.AlgebraicGeometry.reducedClosureArrowsι F) :=
+  have : Mono (Stacks.AlgebraicGeometry.reducedClosureArrowsι F).left :=
+    (inferInstance : Mono (Stacks.AlgebraicGeometry.reducedClosureArrowImage F).subschemeι)
   Over.mono_of_mono_left _
 
 /-- The source map of the target groupoid restricted to the reduced closure of the image. -/
-noncomputable def reducedClosureSource (F : GroupoidScheme.Hom G₁ G₂) :
-    reducedClosureArrows F ⟶ G₂.objects :=
-  reducedClosureArrowsι F ≫ G₂.source
+noncomputable def _root_.Stacks.AlgebraicGeometry.reducedClosureSource (F : GroupoidScheme.Hom G₁ G₂) :
+    Stacks.AlgebraicGeometry.reducedClosureArrows F ⟶ G₂.objects :=
+  Stacks.AlgebraicGeometry.reducedClosureArrowsι F ≫ G₂.source
 
 /-- The target map of the target groupoid restricted to the reduced closure of the image. -/
-noncomputable def reducedClosureTarget (F : GroupoidScheme.Hom G₁ G₂) :
-    reducedClosureArrows F ⟶ G₂.objects :=
-  reducedClosureArrowsι F ≫ G₂.target
+noncomputable def _root_.Stacks.AlgebraicGeometry.reducedClosureTarget (F : GroupoidScheme.Hom G₁ G₂) :
+    Stacks.AlgebraicGeometry.reducedClosureArrows F ⟶ G₂.objects :=
+  Stacks.AlgebraicGeometry.reducedClosureArrowsι F ≫ G₂.target
 
 /-- The morphism from the composable pairs of arrows of the reduced closure of the image to the
 composable pairs of arrows of the target groupoid. -/
-noncomputable def reducedClosureComposable (F : GroupoidScheme.Hom G₁ G₂) :
-    pullback (reducedClosureSource F) (reducedClosureTarget F) ⟶
+noncomputable def _root_.Stacks.AlgebraicGeometry.reducedClosureComposable (F : GroupoidScheme.Hom G₁ G₂) :
+    pullback (Stacks.AlgebraicGeometry.reducedClosureSource F) (Stacks.AlgebraicGeometry.reducedClosureTarget F) ⟶
       pullback G₂.source G₂.target :=
-  pullback.map _ _ G₂.source G₂.target (reducedClosureArrowsι F) (reducedClosureArrowsι F)
-    (𝟙 G₂.objects) (by simp [reducedClosureSource]) (by simp [reducedClosureTarget])
+  pullback.map _ _ G₂.source G₂.target (Stacks.AlgebraicGeometry.reducedClosureArrowsι F) (Stacks.AlgebraicGeometry.reducedClosureArrowsι F)
+    (𝟙 G₂.objects) (by simp [Stacks.AlgebraicGeometry.reducedClosureSource]) (by simp [Stacks.AlgebraicGeometry.reducedClosureTarget])
 
 namespace GroupoidScheme
 
@@ -191,20 +191,20 @@ namespace GroupoidScheme
 /-- A morphism over the base into the arrow scheme of the target whose image lies in the closure
 of the image on arrows factors through the reduced closure of that image, provided its source is
 reduced. -/
-theorem exists_lift_to_reducedClosureArrows (F : GroupoidScheme.Hom G₁ G₂) {T : Over S}
+theorem _root_.Stacks.AlgebraicGeometry.GroupoidScheme.exists_lift_to_reducedClosureArrows (F : GroupoidScheme.Hom G₁ G₂) {T : Over S}
     [IsReduced T.left] (f : T ⟶ G₂.arrows)
     (hf : Set.range f.left.base ⊆ closure (Set.range F.mapArrows.left.base)) :
-    ∃ e : T ⟶ reducedClosureArrows F, e ≫ reducedClosureArrowsι F = f := by
-  obtain ⟨e, he⟩ := (Scheme.IdealSheafData.exists_lift_subschemeι_iff_range_subset_support
-    (reducedClosureArrowImage F) f.left).mpr
-      (by rw [support_reducedClosureArrowImage]; exact hf)
+    ∃ e : T ⟶ Stacks.AlgebraicGeometry.reducedClosureArrows F, e ≫ Stacks.AlgebraicGeometry.reducedClosureArrowsι F = f := by
+  obtain ⟨e, he⟩ := (Stacks.AlgebraicGeometry.Scheme.IdealSheafData.exists_lift_subschemeι_iff_range_subset_support
+    (Stacks.AlgebraicGeometry.reducedClosureArrowImage F) f.left).mpr
+      (by rw [Stacks.AlgebraicGeometry.support_reducedClosureArrowImage]; exact hf)
   refine ⟨Over.homMk e ?_, Over.OverMorphism.ext he⟩
-  change e ≫ (reducedClosureArrowImage F).subschemeι ≫ G₂.arrows.hom = T.hom
+  change e ≫ (Stacks.AlgebraicGeometry.reducedClosureArrowImage F).subschemeι ≫ G₂.arrows.hom = T.hom
   rw [← Category.assoc, he, Over.w]
 
 /-- The identity section of the target groupoid lands in the image on arrows, because the
 morphism is the identity on objects and carries identities to identities. -/
-private theorem range_identity_subset_closure_range_mapArrows (F : GroupoidScheme.Hom G₁ G₂)
+private theorem _root_.Stacks.AlgebraicGeometry.GroupoidScheme.range_identity_subset_closure_range_mapArrows (F : GroupoidScheme.Hom G₁ G₂)
     (hobjects : G₁.objects = G₂.objects) (hmapObjects : F.mapObjects = eqToHom hobjects) :
     Set.range G₂.identity.left.base ⊆ closure (Set.range F.mapArrows.left.base) := by
   rintro y ⟨x, rfl⟩
@@ -227,21 +227,21 @@ private theorem range_identity_subset_closure_range_mapArrows (F : GroupoidSchem
 
 /-- The identity section of the target groupoid factors through the reduced closure of the
 image on arrows. -/
-theorem exists_identity_lift_to_reducedClosure {k : Type u} [Field k]
+theorem _root_.Stacks.AlgebraicGeometry.GroupoidScheme.exists_identity_lift_to_reducedClosure {k : Type u} [Field k]
     (F : GroupoidScheme.Hom G₁ G₂) (hobjects : G₁.objects = G₂.objects)
     (hfield : G₁.objects.left = Spec (.of k))
     (hmapObjects : F.mapObjects = eqToHom hobjects) :
-    ∃ e : G₂.objects ⟶ reducedClosureArrows F,
-      e ≫ reducedClosureArrowsι F = G₂.identity := by
+    ∃ e : G₂.objects ⟶ Stacks.AlgebraicGeometry.reducedClosureArrows F,
+      e ≫ Stacks.AlgebraicGeometry.reducedClosureArrowsι F = G₂.identity := by
   have hfield₂ : G₂.objects.left = Spec (.of k) :=
     (congrArg Over.left hobjects.symm).trans hfield
   have : IsReduced G₂.objects.left :=
     hfield₂ ▸ (inferInstance : IsReduced (Spec (CommRingCat.of k)))
-  exact exists_lift_to_reducedClosureArrows F G₂.identity
-    (range_identity_subset_closure_range_mapArrows F hobjects hmapObjects)
+  exact Stacks.AlgebraicGeometry.GroupoidScheme.exists_lift_to_reducedClosureArrows F G₂.identity
+    (Stacks.AlgebraicGeometry.GroupoidScheme.range_identity_subset_closure_range_mapArrows F hobjects hmapObjects)
 
 /-- The inverse of the target groupoid maps the closure of the image on arrows into itself. -/
-private theorem mapsTo_inverse_closure_range_mapArrows (F : GroupoidScheme.Hom G₁ G₂) :
+private theorem _root_.Stacks.AlgebraicGeometry.GroupoidScheme.mapsTo_inverse_closure_range_mapArrows (F : GroupoidScheme.Hom G₁ G₂) :
     Set.MapsTo G₂.inverse.left.base (closure (Set.range F.mapArrows.left.base))
       (closure (Set.range F.mapArrows.left.base)) := by
   refine Set.MapsTo.closure (s := Set.range F.mapArrows.left.base) ?_
@@ -253,135 +253,135 @@ private theorem mapsTo_inverse_closure_range_mapArrows (F : GroupoidScheme.Hom G
 
 /-- The inverse of the target groupoid, restricted to the reduced closure of the image on
 arrows, factors through that reduced closure. -/
-theorem exists_inverse_lift_to_reducedClosure (F : GroupoidScheme.Hom G₁ G₂) :
-    ∃ e : reducedClosureArrows F ⟶ reducedClosureArrows F,
-      e ≫ reducedClosureArrowsι F = reducedClosureArrowsι F ≫ G₂.inverse :=
-  exists_lift_to_reducedClosureArrows F (reducedClosureArrowsι F ≫ G₂.inverse) (by
+theorem _root_.Stacks.AlgebraicGeometry.GroupoidScheme.exists_inverse_lift_to_reducedClosure (F : GroupoidScheme.Hom G₁ G₂) :
+    ∃ e : Stacks.AlgebraicGeometry.reducedClosureArrows F ⟶ Stacks.AlgebraicGeometry.reducedClosureArrows F,
+      e ≫ Stacks.AlgebraicGeometry.reducedClosureArrowsι F = Stacks.AlgebraicGeometry.reducedClosureArrowsι F ≫ G₂.inverse :=
+  Stacks.AlgebraicGeometry.GroupoidScheme.exists_lift_to_reducedClosureArrows F (Stacks.AlgebraicGeometry.reducedClosureArrowsι F ≫ G₂.inverse) (by
     rintro y ⟨x, rfl⟩
-    exact mapsTo_inverse_closure_range_mapArrows F
-      ((range_subschemeι_reducedClosureArrowImage F) ▸ Set.mem_range_self x))
+    exact Stacks.AlgebraicGeometry.GroupoidScheme.mapsTo_inverse_closure_range_mapArrows F
+      ((Stacks.AlgebraicGeometry.range_subschemeι_reducedClosureArrowImage F) ▸ Set.mem_range_self x))
 
 /-- A fibre product in the over category over an object whose underlying scheme is the spectrum
 of a perfect field, of two reduced schemes, is reduced. -/
 @[sga "3 VIA 0.2" "Binary products"]
-private theorem isReduced_overPullback_of_perfectField {k : Type u} [Field k] [PerfectField k]
+private theorem _root_.Stacks.AlgebraicGeometry.GroupoidScheme.isReduced_overPullback_of_perfectField {k : Type u} [Field k] [PerfectField k]
     {X Y Z : Over S} (f : X ⟶ Z) (g : Y ⟶ Z) (hZ : Z.left = Spec (.of k))
     [IsReduced X.left] [IsReduced Y.left] : IsReduced (pullback f g).left := by
   have hred : IsReduced (pullback (f.left ≫ eqToHom hZ) (g.left ≫ eqToHom hZ)) :=
-    isReduced_pullback_over_perfectField _ _
+    Stacks.AlgebraicGeometry.isReduced_pullback_over_perfectField _ _
   exact ObjectProperty.prop_of_iso IsReduced
-    (((overFibreProduct_isPullback f g).comp_isIso (eqToHom hZ)).isoPullback).symm hred
+    (((Stacks.CategoryTheory.IsPullback.comp_isIso (Stacks.AlgebraicGeometry.overFibreProduct_isPullback f g) (eqToHom hZ))).isoPullback).symm hred
 
 /-- The first projection of the composable pairs commutes with the inclusion of the reduced
 closure. -/
-private theorem reducedClosureComposable_fst (F : GroupoidScheme.Hom G₁ G₂) :
-    reducedClosureComposable F ≫ pullback.fst G₂.source G₂.target =
-      pullback.fst (reducedClosureSource F) (reducedClosureTarget F) ≫
-        reducedClosureArrowsι F := pullback.lift_fst _ _ _
+private theorem _root_.Stacks.AlgebraicGeometry.GroupoidScheme.reducedClosureComposable_fst (F : GroupoidScheme.Hom G₁ G₂) :
+    Stacks.AlgebraicGeometry.reducedClosureComposable F ≫ pullback.fst G₂.source G₂.target =
+      pullback.fst (Stacks.AlgebraicGeometry.reducedClosureSource F) (Stacks.AlgebraicGeometry.reducedClosureTarget F) ≫
+        Stacks.AlgebraicGeometry.reducedClosureArrowsι F := pullback.lift_fst _ _ _
 
 /-- The second projection of the composable pairs commutes with the inclusion of the reduced
 closure. -/
-private theorem reducedClosureComposable_snd (F : GroupoidScheme.Hom G₁ G₂) :
-    reducedClosureComposable F ≫ pullback.snd G₂.source G₂.target =
-      pullback.snd (reducedClosureSource F) (reducedClosureTarget F) ≫
-        reducedClosureArrowsι F := pullback.lift_snd _ _ _
+private theorem _root_.Stacks.AlgebraicGeometry.GroupoidScheme.reducedClosureComposable_snd (F : GroupoidScheme.Hom G₁ G₂) :
+    Stacks.AlgebraicGeometry.reducedClosureComposable F ≫ pullback.snd G₂.source G₂.target =
+      pullback.snd (Stacks.AlgebraicGeometry.reducedClosureSource F) (Stacks.AlgebraicGeometry.reducedClosureTarget F) ≫
+        Stacks.AlgebraicGeometry.reducedClosureArrowsι F := pullback.lift_snd _ _ _
 
 /-- Composition in the target groupoid, restricted to the pairs of composable arrows lying in
 the reduced closure of the image on arrows, factors through that reduced closure. -/
-theorem exists_comp_lift_to_reducedClosure {k : Type u} [Field k] [PerfectField k]
+theorem _root_.Stacks.AlgebraicGeometry.GroupoidScheme.exists_comp_lift_to_reducedClosure {k : Type u} [Field k] [PerfectField k]
     (F : GroupoidScheme.Hom G₁ G₂) (hobjects : G₁.objects = G₂.objects)
     (hfield : G₁.objects.left = Spec (.of k))
     (hmapObjects : F.mapObjects = eqToHom hobjects) :
-    ∃ e : pullback (reducedClosureSource F) (reducedClosureTarget F) ⟶ reducedClosureArrows F,
-      e ≫ reducedClosureArrowsι F = reducedClosureComposable F ≫ G₂.comp := by
+    ∃ e : pullback (Stacks.AlgebraicGeometry.reducedClosureSource F) (Stacks.AlgebraicGeometry.reducedClosureTarget F) ⟶ Stacks.AlgebraicGeometry.reducedClosureArrows F,
+      e ≫ Stacks.AlgebraicGeometry.reducedClosureArrowsι F = Stacks.AlgebraicGeometry.reducedClosureComposable F ≫ G₂.comp := by
   have hfield₂ : G₂.objects.left = Spec (.of k) :=
     (congrArg Over.left hobjects.symm).trans hfield
-  have : IsReduced (pullback (reducedClosureSource F) (reducedClosureTarget F)).left :=
-    isReduced_overPullback_of_perfectField _ _ hfield₂
-  have hmem {T : Over S} (m : T ⟶ reducedClosureArrows F) (p : T.left) :
-      (m ≫ reducedClosureArrowsι F).left.base p ∈ closure (Set.range F.mapArrows.left.base) := by
-    rw [← range_subschemeι_reducedClosureArrowImage F]
+  have : IsReduced (pullback (Stacks.AlgebraicGeometry.reducedClosureSource F) (Stacks.AlgebraicGeometry.reducedClosureTarget F)).left :=
+    Stacks.AlgebraicGeometry.GroupoidScheme.isReduced_overPullback_of_perfectField _ _ hfield₂
+  have hmem {T : Over S} (m : T ⟶ Stacks.AlgebraicGeometry.reducedClosureArrows F) (p : T.left) :
+      (m ≫ Stacks.AlgebraicGeometry.reducedClosureArrowsι F).left.base p ∈ closure (Set.range F.mapArrows.left.base) := by
+    rw [← Stacks.AlgebraicGeometry.range_subschemeι_reducedClosureArrowImage F]
     exact ⟨m.left.base p, rfl⟩
-  refine exists_lift_to_reducedClosureArrows F (reducedClosureComposable F ≫ G₂.comp) ?_
+  refine Stacks.AlgebraicGeometry.GroupoidScheme.exists_lift_to_reducedClosureArrows F (Stacks.AlgebraicGeometry.reducedClosureComposable F ≫ G₂.comp) ?_
   rintro z ⟨p, rfl⟩
-  refine comp_mapsTo_closure_range_mapArrows (k := k) F hobjects hfield hmapObjects ⟨?_, ?_⟩
+  refine Stacks.AlgebraicGeometry.comp_mapsTo_closure_range_mapArrows (k := k) F hobjects hfield hmapObjects ⟨?_, ?_⟩
   · have := hmem (pullback.fst _ _) p
-    rwa [← reducedClosureComposable_fst F] at this
+    rwa [← Stacks.AlgebraicGeometry.GroupoidScheme.reducedClosureComposable_fst F] at this
   · have := hmem (pullback.snd _ _) p
-    rwa [← reducedClosureComposable_snd F] at this
+    rwa [← Stacks.AlgebraicGeometry.GroupoidScheme.reducedClosureComposable_snd F] at this
 
 /-! ### The groupoid structure on the reduced closure -/
 
 /-- A groupoid structure on the reduced closure of the image on arrows of a morphism of groupoid
 schemes, together with the closed immersion into the target as a morphism of groupoid schemes
 and the identifications of the components of both. -/
-structure ReducedClosureImage (F : GroupoidScheme.Hom G₁ G₂) where
+structure _root_.Stacks.AlgebraicGeometry.GroupoidScheme.ReducedClosureImage (F : GroupoidScheme.Hom G₁ G₂) where
   /-- The groupoid scheme carried by the reduced closure of the image. -/
   groupoid : GroupoidScheme S
   /-- Its scheme of objects is that of the target. -/
   objects_eq : groupoid.objects = G₂.objects
   /-- Its scheme of arrows is the reduced closure of the image. -/
-  arrows_eq : groupoid.arrows = reducedClosureArrows F
+  arrows_eq : groupoid.arrows = Stacks.AlgebraicGeometry.reducedClosureArrows F
   /-- The canonical morphism to the target groupoid. -/
   hom : GroupoidScheme.Hom groupoid G₂
   /-- Its map on objects is the identity. -/
   mapObjects_eq : hom.mapObjects = eqToHom objects_eq
   /-- Its map on arrows is the closed immersion of the reduced closure. -/
-  mapArrows_eq : hom.mapArrows = eqToHom arrows_eq ≫ reducedClosureArrowsι F
+  mapArrows_eq : hom.mapArrows = eqToHom arrows_eq ≫ Stacks.AlgebraicGeometry.reducedClosureArrowsι F
 
 /-- The reduced closure of the image on arrows of a morphism of groupoid schemes over a perfect
 field which is the identity on objects admits a groupoid structure for which the closed
 immersion into the target is a morphism of groupoid schemes. -/
 @[sga "3 VIA 0.2" "special case"]
-theorem nonempty_reducedClosureImage {k : Type u} [Field k] [PerfectField k]
+theorem _root_.Stacks.AlgebraicGeometry.GroupoidScheme.nonempty_reducedClosureImage {k : Type u} [Field k] [PerfectField k]
     (F : GroupoidScheme.Hom G₁ G₂) (hobjects : G₁.objects = G₂.objects)
     (hfield : G₁.objects.left = Spec (.of k))
-    (hmapObjects : F.mapObjects = eqToHom hobjects) : Nonempty (ReducedClosureImage F) := by
+    (hmapObjects : F.mapObjects = eqToHom hobjects) : Nonempty (Stacks.AlgebraicGeometry.GroupoidScheme.ReducedClosureImage F) := by
   obtain ⟨idH, hIdI⟩ :=
-    exists_identity_lift_to_reducedClosure (k := k) F hobjects hfield hmapObjects
-  obtain ⟨invH, hInvI⟩ := exists_inverse_lift_to_reducedClosure F
+    Stacks.AlgebraicGeometry.GroupoidScheme.exists_identity_lift_to_reducedClosure (k := k) F hobjects hfield hmapObjects
+  obtain ⟨invH, hInvI⟩ := Stacks.AlgebraicGeometry.GroupoidScheme.exists_inverse_lift_to_reducedClosure F
   obtain ⟨compH, hCompI⟩ :=
-    exists_comp_lift_to_reducedClosure (k := k) F hobjects hfield hmapObjects
-  have hS : reducedClosureSource F = reducedClosureArrowsι F ≫ G₂.source := rfl
-  have hT : reducedClosureTarget F = reducedClosureArrowsι F ≫ G₂.target := rfl
-  have hcompose {T : Over S} (a b : T ⟶ reducedClosureArrows F) {x y : T ⟶ G₂.arrows}
-      (ha : a ≫ reducedClosureArrowsι F = x) (hb : b ≫ reducedClosureArrowsι F = y)
-      (w : a ≫ reducedClosureSource F = b ≫ reducedClosureTarget F)
+    Stacks.AlgebraicGeometry.GroupoidScheme.exists_comp_lift_to_reducedClosure (k := k) F hobjects hfield hmapObjects
+  have hS : Stacks.AlgebraicGeometry.reducedClosureSource F = Stacks.AlgebraicGeometry.reducedClosureArrowsι F ≫ G₂.source := rfl
+  have hT : Stacks.AlgebraicGeometry.reducedClosureTarget F = Stacks.AlgebraicGeometry.reducedClosureArrowsι F ≫ G₂.target := rfl
+  have hcompose {T : Over S} (a b : T ⟶ Stacks.AlgebraicGeometry.reducedClosureArrows F) {x y : T ⟶ G₂.arrows}
+      (ha : a ≫ Stacks.AlgebraicGeometry.reducedClosureArrowsι F = x) (hb : b ≫ Stacks.AlgebraicGeometry.reducedClosureArrowsι F = y)
+      (w : a ≫ Stacks.AlgebraicGeometry.reducedClosureSource F = b ≫ Stacks.AlgebraicGeometry.reducedClosureTarget F)
       (w' : x ≫ G₂.source = y ≫ G₂.target) :
-      (pullback.lift a b w ≫ compH) ≫ reducedClosureArrowsι F = G₂.compose x y w' := by
+      (pullback.lift a b w ≫ compH) ≫ Stacks.AlgebraicGeometry.reducedClosureArrowsι F = G₂.compose x y w' := by
     subst ha hb
-    have hfac : pullback.lift a b w ≫ reducedClosureComposable F =
-        pullback.lift (a ≫ reducedClosureArrowsι F) (b ≫ reducedClosureArrowsι F) w' := by
+    have hfac : pullback.lift a b w ≫ Stacks.AlgebraicGeometry.reducedClosureComposable F =
+        pullback.lift (a ≫ Stacks.AlgebraicGeometry.reducedClosureArrowsι F) (b ≫ Stacks.AlgebraicGeometry.reducedClosureArrowsι F) w' := by
       apply pullback.hom_ext
-      · rw [Category.assoc, reducedClosureComposable_fst F, ← Category.assoc, pullback.lift_fst,
+      · rw [Category.assoc, Stacks.AlgebraicGeometry.GroupoidScheme.reducedClosureComposable_fst F, ← Category.assoc, pullback.lift_fst,
           pullback.lift_fst]
-      · rw [Category.assoc, reducedClosureComposable_snd F, ← Category.assoc, pullback.lift_snd,
+      · rw [Category.assoc, Stacks.AlgebraicGeometry.GroupoidScheme.reducedClosureComposable_snd F, ← Category.assoc, pullback.lift_snd,
           pullback.lift_snd]
     rw [Category.assoc, hCompI, ← Category.assoc, hfac]
     rfl
-  have hidArrow : ∀ {T : Over S} (f : T ⟶ reducedClosureArrows F),
-      (f ≫ reducedClosureSource F ≫ idH) ≫ reducedClosureArrowsι F =
-        (f ≫ reducedClosureArrowsι F) ≫ G₂.source ≫ G₂.identity := by
+  have hidArrow : ∀ {T : Over S} (f : T ⟶ Stacks.AlgebraicGeometry.reducedClosureArrows F),
+      (f ≫ Stacks.AlgebraicGeometry.reducedClosureSource F ≫ idH) ≫ Stacks.AlgebraicGeometry.reducedClosureArrowsι F =
+        (f ≫ Stacks.AlgebraicGeometry.reducedClosureArrowsι F) ≫ G₂.source ≫ G₂.identity := by
     intro T f
     rw [hS]
     simp only [Category.assoc, hIdI]
-  have htgtArrow : ∀ {T : Over S} (f : T ⟶ reducedClosureArrows F),
-      (f ≫ reducedClosureTarget F ≫ idH) ≫ reducedClosureArrowsι F =
-        (f ≫ reducedClosureArrowsι F) ≫ G₂.target ≫ G₂.identity := by
+  have htgtArrow : ∀ {T : Over S} (f : T ⟶ Stacks.AlgebraicGeometry.reducedClosureArrows F),
+      (f ≫ Stacks.AlgebraicGeometry.reducedClosureTarget F ≫ idH) ≫ Stacks.AlgebraicGeometry.reducedClosureArrowsι F =
+        (f ≫ Stacks.AlgebraicGeometry.reducedClosureArrowsι F) ≫ G₂.target ≫ G₂.identity := by
     intro T f
     rw [hT]
     simp only [Category.assoc, hIdI]
-  have hinvArrow : ∀ {T : Over S} (f : T ⟶ reducedClosureArrows F),
-      (f ≫ invH) ≫ reducedClosureArrowsι F =
-        (f ≫ reducedClosureArrowsι F) ≫ G₂.inverse := by
+  have hinvArrow : ∀ {T : Over S} (f : T ⟶ Stacks.AlgebraicGeometry.reducedClosureArrows F),
+      (f ≫ invH) ≫ Stacks.AlgebraicGeometry.reducedClosureArrowsι F =
+        (f ≫ Stacks.AlgebraicGeometry.reducedClosureArrowsι F) ≫ G₂.inverse := by
     intro T f
     simp only [Category.assoc, hInvI]
   refine ⟨
     { groupoid :=
         { objects := G₂.objects
-          arrows := reducedClosureArrows F
-          source := reducedClosureSource F
-          target := reducedClosureTarget F
+          arrows := Stacks.AlgebraicGeometry.reducedClosureArrows F
+          source := Stacks.AlgebraicGeometry.reducedClosureSource F
+          target := Stacks.AlgebraicGeometry.reducedClosureTarget F
           comp := compH
           identity := idH
           inverse := invH
@@ -394,76 +394,76 @@ theorem nonempty_reducedClosureImage {k : Type u} [Field k] [PerfectField k]
           target_inverse := by
             rw [hT, hS, ← Category.assoc, hInvI, Category.assoc, G₂.target_inverse]
           source_comp := by
-            change compH ≫ reducedClosureArrowsι F ≫ G₂.source =
-              pullback.snd (reducedClosureSource F) (reducedClosureTarget F) ≫
-                reducedClosureArrowsι F ≫ G₂.source
+            change compH ≫ Stacks.AlgebraicGeometry.reducedClosureArrowsι F ≫ G₂.source =
+              pullback.snd (Stacks.AlgebraicGeometry.reducedClosureSource F) (Stacks.AlgebraicGeometry.reducedClosureTarget F) ≫
+                Stacks.AlgebraicGeometry.reducedClosureArrowsι F ≫ G₂.source
             rw [← Category.assoc, hCompI, Category.assoc, G₂.source_comp, ← Category.assoc,
-              reducedClosureComposable_snd F, Category.assoc]
+              Stacks.AlgebraicGeometry.GroupoidScheme.reducedClosureComposable_snd F, Category.assoc]
           target_comp := by
-            change compH ≫ reducedClosureArrowsι F ≫ G₂.target =
-              pullback.fst (reducedClosureSource F) (reducedClosureTarget F) ≫
-                reducedClosureArrowsι F ≫ G₂.target
+            change compH ≫ Stacks.AlgebraicGeometry.reducedClosureArrowsι F ≫ G₂.target =
+              pullback.fst (Stacks.AlgebraicGeometry.reducedClosureSource F) (Stacks.AlgebraicGeometry.reducedClosureTarget F) ≫
+                Stacks.AlgebraicGeometry.reducedClosureArrowsι F ≫ G₂.target
             rw [← Category.assoc, hCompI, Category.assoc, G₂.target_comp, ← Category.assoc,
-              reducedClosureComposable_fst F, Category.assoc]
+              Stacks.AlgebraicGeometry.GroupoidScheme.reducedClosureComposable_fst F, Category.assoc]
           left_identity := fun T f w => by
-            refine (cancel_mono (reducedClosureArrowsι F)).1 ?_
-            have w₀ : ((f ≫ reducedClosureArrowsι F) ≫ G₂.target ≫ G₂.identity) ≫
-                G₂.source = (f ≫ reducedClosureArrowsι F) ≫ G₂.target := by
+            refine (cancel_mono (Stacks.AlgebraicGeometry.reducedClosureArrowsι F)).1 ?_
+            have w₀ : ((f ≫ Stacks.AlgebraicGeometry.reducedClosureArrowsι F) ≫ G₂.target ≫ G₂.identity) ≫
+                G₂.source = (f ≫ Stacks.AlgebraicGeometry.reducedClosureArrowsι F) ≫ G₂.target := by
               simp only [Category.assoc, G₂.source_identity, Category.comp_id]
-            rw [hcompose (f ≫ reducedClosureTarget F ≫ idH) f (htgtArrow f) rfl w w₀]
-            exact G₂.left_identity T (f ≫ reducedClosureArrowsι F) w₀
+            rw [hcompose (f ≫ Stacks.AlgebraicGeometry.reducedClosureTarget F ≫ idH) f (htgtArrow f) rfl w w₀]
+            exact G₂.left_identity T (f ≫ Stacks.AlgebraicGeometry.reducedClosureArrowsι F) w₀
           right_identity := fun T f w => by
-            refine (cancel_mono (reducedClosureArrowsι F)).1 ?_
-            have w₀ : (f ≫ reducedClosureArrowsι F) ≫ G₂.source =
-                ((f ≫ reducedClosureArrowsι F) ≫ G₂.source ≫ G₂.identity) ≫
+            refine (cancel_mono (Stacks.AlgebraicGeometry.reducedClosureArrowsι F)).1 ?_
+            have w₀ : (f ≫ Stacks.AlgebraicGeometry.reducedClosureArrowsι F) ≫ G₂.source =
+                ((f ≫ Stacks.AlgebraicGeometry.reducedClosureArrowsι F) ≫ G₂.source ≫ G₂.identity) ≫
                   G₂.target := by
               simp only [Category.assoc, G₂.target_identity, Category.comp_id]
-            rw [hcompose f (f ≫ reducedClosureSource F ≫ idH) rfl (hidArrow f) w w₀]
-            exact G₂.right_identity T (f ≫ reducedClosureArrowsι F) w₀
+            rw [hcompose f (f ≫ Stacks.AlgebraicGeometry.reducedClosureSource F ≫ idH) rfl (hidArrow f) w w₀]
+            exact G₂.right_identity T (f ≫ Stacks.AlgebraicGeometry.reducedClosureArrowsι F) w₀
           left_inverse := fun T f w => by
-            refine (cancel_mono (reducedClosureArrowsι F)).1 ?_
-            have w₀ : ((f ≫ reducedClosureArrowsι F) ≫ G₂.inverse) ≫ G₂.source =
-                (f ≫ reducedClosureArrowsι F) ≫ G₂.target := by
+            refine (cancel_mono (Stacks.AlgebraicGeometry.reducedClosureArrowsι F)).1 ?_
+            have w₀ : ((f ≫ Stacks.AlgebraicGeometry.reducedClosureArrowsι F) ≫ G₂.inverse) ≫ G₂.source =
+                (f ≫ Stacks.AlgebraicGeometry.reducedClosureArrowsι F) ≫ G₂.target := by
               simp only [Category.assoc, G₂.source_inverse]
             rw [hcompose (f ≫ invH) f (hinvArrow f) rfl w w₀]
-            exact (G₂.left_inverse T (f ≫ reducedClosureArrowsι F) w₀).trans
+            exact (G₂.left_inverse T (f ≫ Stacks.AlgebraicGeometry.reducedClosureArrowsι F) w₀).trans
               (hidArrow f).symm
           right_inverse := fun T f w => by
-            refine (cancel_mono (reducedClosureArrowsι F)).1 ?_
-            have w₀ : (f ≫ reducedClosureArrowsι F) ≫ G₂.source =
-                ((f ≫ reducedClosureArrowsι F) ≫ G₂.inverse) ≫ G₂.target := by
+            refine (cancel_mono (Stacks.AlgebraicGeometry.reducedClosureArrowsι F)).1 ?_
+            have w₀ : (f ≫ Stacks.AlgebraicGeometry.reducedClosureArrowsι F) ≫ G₂.source =
+                ((f ≫ Stacks.AlgebraicGeometry.reducedClosureArrowsι F) ≫ G₂.inverse) ≫ G₂.target := by
               simp only [Category.assoc, G₂.target_inverse]
             rw [hcompose f (f ≫ invH) rfl (hinvArrow f) w w₀]
-            exact (G₂.right_inverse T (f ≫ reducedClosureArrowsι F) w₀).trans
+            exact (G₂.right_inverse T (f ≫ Stacks.AlgebraicGeometry.reducedClosureArrowsι F) w₀).trans
               (htgtArrow f).symm
           assoc := fun T f g h wfg wgh w₁ w₂ => by
-            refine (cancel_mono (reducedClosureArrowsι F)).1 ?_
-            have wfg' : (f ≫ reducedClosureArrowsι F) ≫ G₂.source =
-                (g ≫ reducedClosureArrowsι F) ≫ G₂.target := by
+            refine (cancel_mono (Stacks.AlgebraicGeometry.reducedClosureArrowsι F)).1 ?_
+            have wfg' : (f ≫ Stacks.AlgebraicGeometry.reducedClosureArrowsι F) ≫ G₂.source =
+                (g ≫ Stacks.AlgebraicGeometry.reducedClosureArrowsι F) ≫ G₂.target := by
               simpa only [Category.assoc, ← hS, ← hT] using wfg
-            have wgh' : (g ≫ reducedClosureArrowsι F) ≫ G₂.source =
-                (h ≫ reducedClosureArrowsι F) ≫ G₂.target := by
+            have wgh' : (g ≫ Stacks.AlgebraicGeometry.reducedClosureArrowsι F) ≫ G₂.source =
+                (h ≫ Stacks.AlgebraicGeometry.reducedClosureArrowsι F) ≫ G₂.target := by
               simpa only [Category.assoc, ← hS, ← hT] using wgh
             have hfg := hcompose f g rfl rfl wfg wfg'
             have hgh := hcompose g h rfl rfl wgh wgh'
-            have w₁' : G₂.compose (f ≫ reducedClosureArrowsι F)
-                (g ≫ reducedClosureArrowsι F) wfg' ≫ G₂.source =
-                (h ≫ reducedClosureArrowsι F) ≫ G₂.target := by
+            have w₁' : G₂.compose (f ≫ Stacks.AlgebraicGeometry.reducedClosureArrowsι F)
+                (g ≫ Stacks.AlgebraicGeometry.reducedClosureArrowsι F) wfg' ≫ G₂.source =
+                (h ≫ Stacks.AlgebraicGeometry.reducedClosureArrowsι F) ≫ G₂.target := by
               rw [← hfg]; simpa only [Category.assoc, ← hS, ← hT] using w₁
-            have w₂' : (f ≫ reducedClosureArrowsι F) ≫ G₂.source =
-                G₂.compose (g ≫ reducedClosureArrowsι F)
-                  (h ≫ reducedClosureArrowsι F) wgh' ≫ G₂.target := by
+            have w₂' : (f ≫ Stacks.AlgebraicGeometry.reducedClosureArrowsι F) ≫ G₂.source =
+                G₂.compose (g ≫ Stacks.AlgebraicGeometry.reducedClosureArrowsι F)
+                  (h ≫ Stacks.AlgebraicGeometry.reducedClosureArrowsι F) wgh' ≫ G₂.target := by
               rw [← hgh]; simpa only [Category.assoc, ← hS, ← hT] using w₂
             rw [hcompose _ h hfg rfl w₁ w₁', hcompose f _ rfl hgh w₂ w₂']
-            exact G₂.assoc T (f ≫ reducedClosureArrowsι F) (g ≫ reducedClosureArrowsι F)
-              (h ≫ reducedClosureArrowsι F) wfg' wgh' w₁' w₂' }
+            exact G₂.assoc T (f ≫ Stacks.AlgebraicGeometry.reducedClosureArrowsι F) (g ≫ Stacks.AlgebraicGeometry.reducedClosureArrowsι F)
+              (h ≫ Stacks.AlgebraicGeometry.reducedClosureArrowsι F) wfg' wgh' w₁' w₂' }
       objects_eq := rfl
       arrows_eq := rfl
       hom :=
         { mapObjects := 𝟙 G₂.objects
-          mapArrows := reducedClosureArrowsι F
-          map_source := (Category.comp_id (reducedClosureSource F)).symm
-          map_target := (Category.comp_id (reducedClosureTarget F)).symm
+          mapArrows := Stacks.AlgebraicGeometry.reducedClosureArrowsι F
+          map_source := (Category.comp_id (Stacks.AlgebraicGeometry.reducedClosureSource F)).symm
+          map_target := (Category.comp_id (Stacks.AlgebraicGeometry.reducedClosureTarget F)).symm
           map_identity := by rw [Category.id_comp]; exact hIdI.symm
           map_comp := fun T f g w w' => hcompose f g rfl rfl w w' }
       mapObjects_eq := rfl
@@ -473,81 +473,81 @@ theorem nonempty_reducedClosureImage {k : Type u} [Field k] [PerfectField k]
 groupoid schemes over a perfect field which is the identity on objects carries a groupoid
 structure for which the closed immersion into the target is a morphism of groupoid schemes. -/
 @[stacks 04Q8 "construction", sga "3 VIA 0.2" "special case"]
-noncomputable def reducedClosureImage {k : Type u} [Field k] [PerfectField k]
+noncomputable def _root_.Stacks.AlgebraicGeometry.GroupoidScheme.reducedClosureImage {k : Type u} [Field k] [PerfectField k]
     (F : GroupoidScheme.Hom G₁ G₂) (hobjects : G₁.objects = G₂.objects)
     (hfield : G₁.objects.left = Spec (.of k))
-    (hmapObjects : F.mapObjects = eqToHom hobjects) : ReducedClosureImage F :=
-  Classical.choice (nonempty_reducedClosureImage F hobjects hfield hmapObjects)
+    (hmapObjects : F.mapObjects = eqToHom hobjects) : Stacks.AlgebraicGeometry.GroupoidScheme.ReducedClosureImage F :=
+  Classical.choice (Stacks.AlgebraicGeometry.GroupoidScheme.nonempty_reducedClosureImage F hobjects hfield hmapObjects)
 
 /-- The groupoid scheme whose arrows are the reduced closure of the image on arrows. -/
-noncomputable def reducedClosureGroupoid {k : Type u} [Field k] [PerfectField k]
+noncomputable def _root_.Stacks.AlgebraicGeometry.GroupoidScheme.reducedClosureGroupoid {k : Type u} [Field k] [PerfectField k]
     (F : GroupoidScheme.Hom G₁ G₂) (hobjects : G₁.objects = G₂.objects)
     (hfield : G₁.objects.left = Spec (.of k))
     (hmapObjects : F.mapObjects = eqToHom hobjects) : GroupoidScheme S :=
-  (reducedClosureImage F hobjects hfield hmapObjects).groupoid
+  (Stacks.AlgebraicGeometry.GroupoidScheme.reducedClosureImage F hobjects hfield hmapObjects).groupoid
 
 /-- The canonical morphism from the reduced-closure groupoid to the target groupoid. -/
-noncomputable def reducedClosureInclusion {k : Type u} [Field k] [PerfectField k]
+noncomputable def _root_.Stacks.AlgebraicGeometry.GroupoidScheme.reducedClosureInclusion {k : Type u} [Field k] [PerfectField k]
     (F : GroupoidScheme.Hom G₁ G₂) (hobjects : G₁.objects = G₂.objects)
     (hfield : G₁.objects.left = Spec (.of k))
     (hmapObjects : F.mapObjects = eqToHom hobjects) :
-    GroupoidScheme.Hom (reducedClosureGroupoid F hobjects hfield hmapObjects) G₂ :=
-  (reducedClosureImage F hobjects hfield hmapObjects).hom
+    GroupoidScheme.Hom (Stacks.AlgebraicGeometry.GroupoidScheme.reducedClosureGroupoid F hobjects hfield hmapObjects) G₂ :=
+  (Stacks.AlgebraicGeometry.GroupoidScheme.reducedClosureImage F hobjects hfield hmapObjects).hom
 
 /-- **Stacks Project, Tag 04Q8.** The reduced-closure groupoid has the same scheme of objects
 as the target groupoid. -/
 @[stacks 04Q8 "object scheme"]
-theorem reducedClosureGroupoid_objects {k : Type u} [Field k] [PerfectField k]
+theorem _root_.Stacks.AlgebraicGeometry.GroupoidScheme.reducedClosureGroupoid_objects {k : Type u} [Field k] [PerfectField k]
     (F : GroupoidScheme.Hom G₁ G₂) (hobjects : G₁.objects = G₂.objects)
     (hfield : G₁.objects.left = Spec (.of k))
     (hmapObjects : F.mapObjects = eqToHom hobjects) :
-    (reducedClosureGroupoid F hobjects hfield hmapObjects).objects = G₂.objects :=
-  (reducedClosureImage F hobjects hfield hmapObjects).objects_eq
+    (Stacks.AlgebraicGeometry.GroupoidScheme.reducedClosureGroupoid F hobjects hfield hmapObjects).objects = G₂.objects :=
+  (Stacks.AlgebraicGeometry.GroupoidScheme.reducedClosureImage F hobjects hfield hmapObjects).objects_eq
 
 /-- **Stacks Project, Tag 04Q8.** The scheme of arrows of the reduced-closure groupoid is the
 reduced closure of the image on arrows. -/
 @[stacks 04Q8 "arrow scheme"]
-theorem reducedClosureGroupoid_arrows {k : Type u} [Field k] [PerfectField k]
+theorem _root_.Stacks.AlgebraicGeometry.GroupoidScheme.reducedClosureGroupoid_arrows {k : Type u} [Field k] [PerfectField k]
     (F : GroupoidScheme.Hom G₁ G₂) (hobjects : G₁.objects = G₂.objects)
     (hfield : G₁.objects.left = Spec (.of k))
     (hmapObjects : F.mapObjects = eqToHom hobjects) :
-    (reducedClosureGroupoid F hobjects hfield hmapObjects).arrows = reducedClosureArrows F :=
-  (reducedClosureImage F hobjects hfield hmapObjects).arrows_eq
+    (Stacks.AlgebraicGeometry.GroupoidScheme.reducedClosureGroupoid F hobjects hfield hmapObjects).arrows = Stacks.AlgebraicGeometry.reducedClosureArrows F :=
+  (Stacks.AlgebraicGeometry.GroupoidScheme.reducedClosureImage F hobjects hfield hmapObjects).arrows_eq
 
 /-- **Stacks Project, Tag 04Q8.** The canonical morphism from the reduced-closure groupoid is
 the identity on objects. -/
 @[stacks 04Q8 "inclusion on objects"]
-theorem reducedClosureInclusion_mapObjects {k : Type u} [Field k] [PerfectField k]
+theorem _root_.Stacks.AlgebraicGeometry.GroupoidScheme.reducedClosureInclusion_mapObjects {k : Type u} [Field k] [PerfectField k]
     (F : GroupoidScheme.Hom G₁ G₂) (hobjects : G₁.objects = G₂.objects)
     (hfield : G₁.objects.left = Spec (.of k))
     (hmapObjects : F.mapObjects = eqToHom hobjects) :
-    (reducedClosureInclusion F hobjects hfield hmapObjects).mapObjects =
-      eqToHom (reducedClosureGroupoid_objects F hobjects hfield hmapObjects) :=
-  (reducedClosureImage F hobjects hfield hmapObjects).mapObjects_eq
+    (Stacks.AlgebraicGeometry.GroupoidScheme.reducedClosureInclusion F hobjects hfield hmapObjects).mapObjects =
+      eqToHom (Stacks.AlgebraicGeometry.GroupoidScheme.reducedClosureGroupoid_objects F hobjects hfield hmapObjects) :=
+  (Stacks.AlgebraicGeometry.GroupoidScheme.reducedClosureImage F hobjects hfield hmapObjects).mapObjects_eq
 
 /-- The canonical morphism from the reduced-closure groupoid is, on arrows, the closed
 immersion of the reduced closure of the image. -/
-theorem reducedClosureInclusion_mapArrows {k : Type u} [Field k] [PerfectField k]
+theorem _root_.Stacks.AlgebraicGeometry.GroupoidScheme.reducedClosureInclusion_mapArrows {k : Type u} [Field k] [PerfectField k]
     (F : GroupoidScheme.Hom G₁ G₂) (hobjects : G₁.objects = G₂.objects)
     (hfield : G₁.objects.left = Spec (.of k))
     (hmapObjects : F.mapObjects = eqToHom hobjects) :
-    (reducedClosureInclusion F hobjects hfield hmapObjects).mapArrows =
-      eqToHom (reducedClosureGroupoid_arrows F hobjects hfield hmapObjects) ≫
-        reducedClosureArrowsι F :=
-  (reducedClosureImage F hobjects hfield hmapObjects).mapArrows_eq
+    (Stacks.AlgebraicGeometry.GroupoidScheme.reducedClosureInclusion F hobjects hfield hmapObjects).mapArrows =
+      eqToHom (Stacks.AlgebraicGeometry.GroupoidScheme.reducedClosureGroupoid_arrows F hobjects hfield hmapObjects) ≫
+        Stacks.AlgebraicGeometry.reducedClosureArrowsι F :=
+  (Stacks.AlgebraicGeometry.GroupoidScheme.reducedClosureImage F hobjects hfield hmapObjects).mapArrows_eq
 
 /-- **Stacks Project, Tag 04Q8.** On arrows the canonical morphism from the reduced-closure
 groupoid is the closed immersion of the reduced closure of the image. -/
 @[stacks 04Q8 "inclusion on arrows"]
-theorem reducedClosureInclusion_mapArrows_left {k : Type u} [Field k] [PerfectField k]
+theorem _root_.Stacks.AlgebraicGeometry.GroupoidScheme.reducedClosureInclusion_mapArrows_left {k : Type u} [Field k] [PerfectField k]
     (F : GroupoidScheme.Hom G₁ G₂) (hobjects : G₁.objects = G₂.objects)
     (hfield : G₁.objects.left = Spec (.of k))
     (hmapObjects : F.mapObjects = eqToHom hobjects) :
-    (reducedClosureInclusion F hobjects hfield hmapObjects).mapArrows.left =
+    (Stacks.AlgebraicGeometry.GroupoidScheme.reducedClosureInclusion F hobjects hfield hmapObjects).mapArrows.left =
       eqToHom (congrArg Over.left
-        (reducedClosureGroupoid_arrows F hobjects hfield hmapObjects)) ≫
-        (reducedClosureArrowImage F).subschemeι := by
-  rw [reducedClosureInclusion_mapArrows, Over.comp_left, Over.eqToHom_left]
+        (Stacks.AlgebraicGeometry.GroupoidScheme.reducedClosureGroupoid_arrows F hobjects hfield hmapObjects)) ≫
+        (Stacks.AlgebraicGeometry.reducedClosureArrowImage F).subschemeι := by
+  rw [Stacks.AlgebraicGeometry.GroupoidScheme.reducedClosureInclusion_mapArrows, Over.comp_left, Over.eqToHom_left]
   rfl
 
 end GroupoidScheme

@@ -79,7 +79,7 @@ variable, for presheaves and for sheaves — and each is carried by the declarat
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite AlgebraicGeometry
+open CategoryTheory CategoryTheory.Limits Opposite _root_.Stacks.AlgebraicGeometry
 
 namespace Stacks.SheafOfModules.InternalHom
 

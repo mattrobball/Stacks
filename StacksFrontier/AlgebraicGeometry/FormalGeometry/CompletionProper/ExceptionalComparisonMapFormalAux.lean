@@ -444,8 +444,8 @@ public lemma idealPowerQuotientDrop_comp {X : Scheme.{u}} (I : X.IdealSheafData)
 The ideal sheaf of the statement is the inverse-image ideal sheaf, by
 `Stacks.Coherent.baseIdealSheaf_toSpecGlobalSections`. -/
 public lemma exists_cohomologyTowerEquiv
-    {X Y : Scheme.{u}} [IsAffine Y] [IsNoetherian Y] (f : X ⟶ Y) [IsProper f]
-    (J : Y.IdealSheafData) (F : X.Modules) [F.IsCoherent] :
+    {X Y : Scheme.{u}} [IsAffine Y] [AlgebraicGeometry.IsNoetherian Y] (f : X ⟶ Y) [IsProper f]
+    (J : Y.IdealSheafData) (F : X.Modules) [(Root.SheafOfModules.IsCoherent F)] :
     ∃ e : AdicCompletion (J.ideal ⟨⊤, isAffineOpen_top Y⟩)
           (Stacks.Cohomology.FormalFunctions.cohomologyOverBase (Γ(Y, ⊤) : Type u)
             (toSpecGlobalSections f) 0 F) ≃ₗ[Γ(Y, ⊤)]
@@ -472,7 +472,7 @@ public lemma exists_cohomologyTowerEquiv
   obtain ⟨e, he⟩ := Stacks.Cohomology.FormalFunctions.exists_formalFunctionsEquiv_of_02O8
     (Γ(Y, ⊤) : Type u) (toSpecGlobalSections f) (isProper_toSpecGlobalSections f)
     (J.ideal ⟨⊤, isAffineOpen_top Y⟩) F
-    (AlgebraicGeometry.CoherentAbelian.stacksIsCoherent_of_isCoherent ‹F.IsCoherent›) 0
+    (AlgebraicGeometry.CoherentAbelian.stacksIsCoherent_of_isCoherent ‹(Root.SheafOfModules.IsCoherent F)›) 0
     Stacks.FormalFunctions.isReesFinite_cohomologyIdealPowerSystem
   exact ⟨e, he⟩
 
@@ -593,8 +593,8 @@ sections of the completion.** The `𝒥(Y)`-adic completion of `Γ(Y, f_*𝓕)` 
 sections of the direct images of the terms of the completion of `𝓕`, by the comparison assembled
 from the projections. -/
 public lemma exists_pushforwardCompletionSectionsEquiv
-    {X Y : Scheme.{u}} [IsAffine Y] [IsNoetherian Y] (f : X ⟶ Y) [IsProper f]
-    (J : Y.IdealSheafData) (F : X.Modules) [F.IsCoherent] :
+    {X Y : Scheme.{u}} [IsAffine Y] [AlgebraicGeometry.IsNoetherian Y] (f : X ⟶ Y) [IsProper f]
+    (J : Y.IdealSheafData) (F : X.Modules) [(Root.SheafOfModules.IsCoherent F)] :
     letI : IsLocallyNoetherian X := LocallyOfFiniteType.isLocallyNoetherian f
     ∃ e : AdicCompletion (J.ideal ⟨⊤, isAffineOpen_top Y⟩)
             ((Stacks.Algebraization.affineSectionFunctor
@@ -697,10 +697,10 @@ base.** Only the computation rule of the comparison against the completion proje
 so the statement applies to the comparison morphism of
 `Stacks.Coherent.pushforwardCompletionComparison`. -/
 public lemma isIso_limMap_affineSections_of_completionProjection_comp
-    {X Y : Scheme.{u}} [IsAffine Y] [IsNoetherian Y] (f : X ⟶ Y) [IsProper f]
-    (J : Y.IdealSheafData) (F : X.Modules) [F.IsCoherent] :
+    {X Y : Scheme.{u}} [IsAffine Y] [AlgebraicGeometry.IsNoetherian Y] (f : X ⟶ Y) [IsProper f]
+    (J : Y.IdealSheafData) (F : X.Modules) [(Root.SheafOfModules.IsCoherent F)] :
     letI : IsLocallyNoetherian X := LocallyOfFiniteType.isLocallyNoetherian f
-    letI : ((Scheme.Modules.pushforward f).obj F).IsCoherent :=
+    letI : (Root.SheafOfModules.IsCoherent ((Scheme.Modules.pushforward f).obj F)) :=
       AlgebraicGeometry.ProperCoherenceWitness.isCoherent_pushforward f F
     ∀ c : ((Stacks.Algebraization.completionFunctor Y J).obj
           ⟨(Scheme.Modules.pushforward f).obj F, inferInstance⟩).obj ⟶
@@ -714,7 +714,7 @@ public lemma isIso_limMap_affineSections_of_completionProjection_comp
         (Stacks.Algebraization.affineSectionFunctor
           (⟨⊤, isAffineOpen_top Y⟩ : Y.affineOpens)))) := by
   let : IsLocallyNoetherian X := LocallyOfFiniteType.isLocallyNoetherian f
-  let : ((Scheme.Modules.pushforward f).obj F).IsCoherent :=
+  let : (Root.SheafOfModules.IsCoherent ((Scheme.Modules.pushforward f).obj F)) :=
     AlgebraicGeometry.ProperCoherenceWitness.isCoherent_pushforward f F
   intro c hc
   let : IsNoetherianRing (Γ(Y, ⊤) : Type u) :=
@@ -777,16 +777,16 @@ base.** The comparison `(f_*𝓕)^ ⟶ f_*(𝓕^)` of
 `Stacks.Coherent.pushforwardCompletionComparison` becomes an isomorphism after taking the limit
 of the global sections. -/
 public theorem isIso_limMap_affineSections_pushforwardCompletionComparison
-    {X Y : Scheme.{u}} [IsAffine Y] [IsNoetherian Y] (f : X ⟶ Y) [IsProper f]
-    (J : Y.IdealSheafData) (F : X.Modules) [F.IsCoherent] :
+    {X Y : Scheme.{u}} [IsAffine Y] [AlgebraicGeometry.IsNoetherian Y] (f : X ⟶ Y) [IsProper f]
+    (J : Y.IdealSheafData) (F : X.Modules) [(Root.SheafOfModules.IsCoherent F)] :
     letI : IsLocallyNoetherian X := LocallyOfFiniteType.isLocallyNoetherian f
-    letI : ((Scheme.Modules.pushforward f).obj F).IsCoherent :=
+    letI : (Root.SheafOfModules.IsCoherent ((Scheme.Modules.pushforward f).obj F)) :=
       AlgebraicGeometry.ProperCoherenceWitness.isCoherent_pushforward f F
     IsIso (limMap (Functor.whiskerRight (pushforwardCompletionComparison f J F)
       (Stacks.Algebraization.affineSectionFunctor
         (⟨⊤, isAffineOpen_top Y⟩ : Y.affineOpens)))) := by
   let : IsLocallyNoetherian X := LocallyOfFiniteType.isLocallyNoetherian f
-  let : ((Scheme.Modules.pushforward f).obj F).IsCoherent :=
+  let : (Root.SheafOfModules.IsCoherent ((Scheme.Modules.pushforward f).obj F)) :=
     AlgebraicGeometry.ProperCoherenceWitness.isCoherent_pushforward f F
   exact isIso_limMap_affineSections_of_completionProjection_comp f J F
     (pushforwardCompletionComparison f J F) (pushforwardCompletionComponent_π f J F)

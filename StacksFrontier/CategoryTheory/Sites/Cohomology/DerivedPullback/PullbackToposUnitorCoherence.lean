@@ -146,7 +146,7 @@ section Comparison
 
 universe v₂ u₂ w₂ v₃ u₃ w₃
 
-variable {X : RingedSite.{u₂, v₂, w₂}} {Y : RingedSite.{u₃, v₃, w₃}}
+variable {X : AlgebraicGeometry.RingedSite.{u₂, v₂, w₂}} {Y : AlgebraicGeometry.RingedSite.{u₃, v₃, w₃}}
   [X.J.HasSheafCompose (forget₂ CommRingCat.{w₂} RingCat.{w₂})]
   [Y.J.HasSheafCompose (forget₂ CommRingCat.{w₃} RingCat.{w₃})]
   [X.J.HasSheafCompose (forget RingCat.{w₂})] [Y.J.HasSheafCompose (forget RingCat.{w₃})]
@@ -315,11 +315,11 @@ section UnitComparison
 
 universe u₄
 
-variable {X Y : RingedSite.{u₄, u₄, u₄}}
+variable {X Y : AlgebraicGeometry.RingedSite.{u₄, u₄, u₄}}
   [X.J.HasSheafCompose (forget₂ CommRingCat.{u₄} RingCat.{u₄})]
   [Y.J.HasSheafCompose (forget₂ CommRingCat.{u₄} RingCat.{u₄})]
   [HasSheafify X.J AddCommGrpCat.{u₄}] [X.J.WEqualsLocallyBijective AddCommGrpCat.{u₄}]
-  (f : RingedToposSiteHom X Y)
+  (f : AlgebraicGeometry.RingedToposSiteHom X Y)
 
 omit [X.J.HasSheafCompose (forget₂ CommRingCat.{u₄} RingCat.{u₄})]
   [Y.J.HasSheafCompose (forget₂ CommRingCat.{u₄} RingCat.{u₄})] in
@@ -350,7 +350,7 @@ section SiteMorphism
 
 universe u
 
-variable {X Y : RingedSite.{u, u, u}}
+variable {X Y : AlgebraicGeometry.RingedSite.{u, u, u}}
   [X.J.HasSheafCompose (forget₂ CommRingCat.{u} RingCat.{u})]
   [Y.J.HasSheafCompose (forget₂ CommRingCat.{u} RingCat.{u})]
   [HasSheafify X.J AddCommGrpCat.{u}] [X.J.WEqualsLocallyBijective AddCommGrpCat.{u}]
@@ -365,7 +365,7 @@ variable {X Y : RingedSite.{u, u, u}}
   [∀ (A B : CochainComplex (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf Y.O)) ℤ),
     HomologicalComplex.HasMapBifunctor A B
       (Stacks.SheafOfModules.Tensor.sheafTensor.{u, u, u, u, u} Y.O) (ComplexShape.up ℤ)]
-  (f : RingedToposSiteHom X Y)
+  (f : AlgebraicGeometry.RingedToposSiteHom X Y)
 
 /-! ## Two restatements, in the spelling of the derived development -/
 
@@ -458,9 +458,9 @@ sites* — in particular
 `AlgebraicGeometry.RingedSite.sectionsFunctor_map_pushforward_map`, which says that the direct
 image is the identity on sections — applies verbatim to the `f_*` that the chain of Stacks 03EL
 leaves standing. -/
-lemma modulesHomOfSiteHom_toToposHom (hmos : f.u.IsMorphismOfSites Y.J X.J) :
+lemma modulesHomOfSiteHom_toToposHom (hmos : (CategoryTheory.Functor.IsMorphismOfSites f.u Y.J X.J)) :
     (modulesHomOfSiteHom f hmos).toToposHom =
-      (RingedSite.Hom.ofRingedToposSiteHom f hmos).toposHom :=
+      (AlgebraicGeometry.RingedSite.Hom.ofRingedToposSiteHom f hmos).toposHom :=
   rfl
 
 omit [X.J.HasSheafCompose (forget₂ CommRingCat.{u} RingCat.{u})]
@@ -480,8 +480,8 @@ omit [X.J.HasSheafCompose (forget₂ CommRingCat.{u} RingCat.{u})]
 /-- The continuous functor of the associated morphism of ringed sites is the continuous functor one
 started with. True by definition; recorded because the object `f.u(U)` over which the sections of a
 direct image live is spelled through it. -/
-lemma ofRingedToposSiteHom_u (hmos : f.u.IsMorphismOfSites Y.J X.J) :
-    (RingedSite.Hom.ofRingedToposSiteHom f hmos).u = f.u :=
+lemma ofRingedToposSiteHom_u (hmos : (CategoryTheory.Functor.IsMorphismOfSites f.u Y.J X.J)) :
+    (AlgebraicGeometry.RingedSite.Hom.ofRingedToposSiteHom f hmos).u = f.u :=
   rfl
 
 /-! ## The module-level comparison for the site-presented pullback -/
@@ -494,7 +494,7 @@ It is the comparison of Stacks 03EL for the four-field pullback of Stacks 03D6,
 once, and in each tensor factor of the target. This is the summandwise content of
 `Stacks.Sheaves.DerivedPullback.pullbackToposTensorTotalIso`, by
 `ι_pullbackToposTensorTotalIso_hom`. -/
-def pullbackToposTensorMap (hmos : f.u.IsMorphismOfSites Y.J X.J)
+def pullbackToposTensorMap (hmos : (CategoryTheory.Functor.IsMorphismOfSites f.u Y.J X.J))
     (A B : SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf Y.O)) :
     f.pullbackTopos.obj
         (((Stacks.SheafOfModules.Tensor.sheafTensor.{u, u, u, u, u} Y.O).obj A).obj B) ⟶
@@ -520,7 +520,7 @@ source spelled with the degrees of the pullback complexes, and a composite whose
 the two spellings is one in which `rw` cannot find the associativity pattern — the unifier has
 to decide the equality of the two spellings of the seam object, and deciding it means unfolding
 the sheaf tensor product. -/
-def pullbackToposTensorMapDeg (hmos : f.u.IsMorphismOfSites Y.J X.J)
+def pullbackToposTensorMapDeg (hmos : (CategoryTheory.Functor.IsMorphismOfSites f.u Y.J X.J))
     (K L : CochainComplex
       (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf Y.O)) ℤ) (p q : ℤ) :
     f.pullbackTopos.obj
@@ -551,14 +551,14 @@ omit [(Stacks.SheafOfModules.Tensor.sheafTensor.{u, u, u, u, u} X.O).Additive]
     HomologicalComplex.HasMapBifunctor A B
       (Stacks.SheafOfModules.Tensor.sheafTensor.{u, u, u, u, u} Y.O) (ComplexShape.up ℤ)] in
 /-- The degreewise comparison is the module-level comparison at the modules of that bidegree. -/
-lemma pullbackToposTensorMapDeg_eq (hmos : f.u.IsMorphismOfSites Y.J X.J)
+lemma pullbackToposTensorMapDeg_eq (hmos : (CategoryTheory.Functor.IsMorphismOfSites f.u Y.J X.J))
     (K L : CochainComplex
       (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf Y.O)) ℤ) (p q : ℤ) :
     pullbackToposTensorMapDeg f hmos K L p q =
       pullbackToposTensorMap f hmos (K.X p) (L.X q) :=
   rfl
 
-private lemma pullbackToposTensorTotalIso_hom_f (hmos : f.u.IsMorphismOfSites Y.J X.J)
+private lemma pullbackToposTensorTotalIso_hom_f (hmos : (CategoryTheory.Functor.IsMorphismOfSites f.u Y.J X.J))
     (K L : CochainComplex
       (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf Y.O)) ℤ) (n : ℤ) :
     (pullbackToposTensorTotalIso f hmos K L).hom.f n =
@@ -576,7 +576,7 @@ summand of bidegree `(p, q)` by the module-level comparison.**
 
 This is the analogue for the site-presented pullback of
 `Stacks.Sheaves.DerivedPullback.ι_pullbackTensorTotalIso_hom`. -/
-theorem ι_pullbackToposTensorTotalIso_hom (hmos : f.u.IsMorphismOfSites Y.J X.J)
+theorem ι_pullbackToposTensorTotalIso_hom (hmos : (CategoryTheory.Functor.IsMorphismOfSites f.u Y.J X.J))
     (K L : CochainComplex
       (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf Y.O)) ℤ)
     (p q n : ℤ) (hpq : p + q = n) :
@@ -625,7 +625,7 @@ of Stacks 0944 at `K = 𝒪_D[n]`. It is proved by
 `StacksFrontier.CategoryTheory.Sites.Cohomology.DerivedPullback.PullbackToposRightUnitorCoherence`;
 the same coherence for this library's own comparison and unit comparison is
 `Stacks.SheafOfModules.RingedToposPullback.rightUnitality`. -/
-def PullbackToposRightUnitorCoherence (hmos : f.u.IsMorphismOfSites Y.J X.J) : Prop :=
+def PullbackToposRightUnitorCoherence (hmos : (CategoryTheory.Functor.IsMorphismOfSites f.u Y.J X.J)) : Prop :=
   ∀ A : SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf Y.O),
     pullbackToposTensorMap f hmos A
           (SheafOfModules.unit (Stacks.SheafOfModules.Tensor.ringSheaf Y.O)) ≫

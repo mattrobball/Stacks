@@ -70,19 +70,21 @@ proof, so it appears here as a hypothesis.
 * [Stacks Project, Tag 04MU](https://stacks.math.columbia.edu/tag/04MU)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory TopologicalSpace
+open _root_.CategoryTheory _root_.TopologicalSpace
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- **The local rings of a scheme of dimension at most one have Krull dimension at most one.**
 The dimension of a scheme is the supremum of the Krull dimensions of its local rings
 ([Stacks, Tag 04MU], `AlgebraicGeometry.topologicalKrullDim_eq_iSup_krullDimOfRing_stalk`), so
 each of them is bounded by it. -/
-public theorem krullDimLE_one_stalk_of_topologicalKrullDim_le_one (X : Scheme.{u})
+public theorem krullDimLE_one_stalk_of_topologicalKrullDim_le_one (X : AlgebraicGeometry.Scheme.{u})
     (hX : topologicalKrullDim X ≤ 1) (x : X) : Ring.KrullDimLE 1 (X.presheaf.stalk x) :=
   Ring.krullDimLE_iff.mpr <| le_trans
     (le_iSup (fun y : X => ringKrullDim (X.presheaf.stalk y)) x)
@@ -96,12 +98,12 @@ hypotheses on the local rings of `W` come from local Noetherianness of `X` and f
 `krullDimLE_one_stalk_of_topologicalKrullDim_le_one` for the open subscheme, whose dimension is
 bounded by that of `X`. Affineness then transports back along the open immersion `W.ι`. -/
 @[ega "IV 21.12.9" "more general"]
-public theorem isAffineOpen_of_le_isAffineOpen_of_isCompact {X : Scheme.{u}}
-    [IsLocallyNoetherian X] (hdim : topologicalKrullDim X ≤ 1) {W U : X.Opens}
-    (hW : IsAffineOpen W) (hUW : U ≤ W) (hU : IsCompact (U : Set X)) : IsAffineOpen U := by
-  have : IsAffine W.toScheme := hW
+public theorem isAffineOpen_of_le_isAffineOpen_of_isCompact {X : AlgebraicGeometry.Scheme.{u}}
+    [AlgebraicGeometry.IsLocallyNoetherian X] (hdim : topologicalKrullDim X ≤ 1) {W U : X.Opens}
+    (hW : AlgebraicGeometry.IsAffineOpen W) (hUW : U ≤ W) (hU : IsCompact (U : Set X)) : AlgebraicGeometry.IsAffineOpen U := by
+  have : AlgebraicGeometry.IsAffine W.toScheme := hW
   have himage : W.ι ''ᵁ (W.ι ⁻¹ᵁ U) = U := by
-    rw [Scheme.Hom.image_preimage_eq_opensRange_inf, Scheme.Opens.opensRange_ι,
+    rw [AlgebraicGeometry.Scheme.Hom.image_preimage_eq_opensRange_inf, AlgebraicGeometry.Scheme.Opens.opensRange_ι,
       inf_eq_right.mpr hUW]
   have hcpt : IsCompact ((W.ι ⁻¹ᵁ U : W.toScheme.Opens) : Set W.toScheme) := by
     refine (W.isOpenEmbedding.isEmbedding.isCompact_iff (f := (W.ι.base : W.toScheme → X))).mpr ?_
@@ -109,7 +111,7 @@ public theorem isAffineOpen_of_le_isAffineOpen_of_isCompact {X : Scheme.{u}}
         = (U : Set X) := congrArg (fun V : X.Opens => (V : Set X)) himage
     rw [this]
     exact hU
-  have hpre : IsAffineOpen (W.ι ⁻¹ᵁ U) :=
+  have hpre : AlgebraicGeometry.IsAffineOpen (W.ι ⁻¹ᵁ U) :=
     isAffineOpen_of_isCompact_of_krullDimLE_one (fun _ => inferInstance)
       (fun y => krullDimLE_one_stalk_of_topologicalKrullDim_le_one W.toScheme
         ((topologicalKrullDim_subspace_le X (W : Set X)).trans hdim) y) _ hcpt
@@ -119,16 +121,16 @@ public theorem isAffineOpen_of_le_isAffineOpen_of_isCompact {X : Scheme.{u}}
 scheme of dimension at most one is affine**, provided it is quasi-compact. This is
 `isAffineOpen_of_le_isAffineOpen_of_isCompact` at the open `j.opensRange`, which is compact as
 the image of a compact space, together with the identification of `X` with that open. -/
-public theorem isAffine_of_isOpenImmersion_le_isAffineOpen {X Y : Scheme.{u}}
-    [IsLocallyNoetherian Y] (hdim : topologicalKrullDim Y ≤ 1) (j : X ⟶ Y) [IsOpenImmersion j]
-    [CompactSpace X] {W : Y.Opens} (hW : IsAffineOpen W) (hle : j.opensRange ≤ W) :
-    IsAffine X := by
+public theorem isAffine_of_isOpenImmersion_le_isAffineOpen {X Y : AlgebraicGeometry.Scheme.{u}}
+    [AlgebraicGeometry.IsLocallyNoetherian Y] (hdim : topologicalKrullDim Y ≤ 1) (j : X ⟶ Y) [AlgebraicGeometry.IsOpenImmersion j]
+    [CompactSpace X] {W : Y.Opens} (hW : AlgebraicGeometry.IsAffineOpen W) (hle : j.opensRange ≤ W) :
+    AlgebraicGeometry.IsAffine X := by
   have hrange : IsCompact ((j.opensRange : Y.Opens) : Set Y) := by
     simpa using isCompact_range (f := (j.base : X → Y)) (by fun_prop)
-  have haff : IsAffineOpen j.opensRange :=
+  have haff : AlgebraicGeometry.IsAffineOpen j.opensRange :=
     isAffineOpen_of_le_isAffineOpen_of_isCompact hdim hW hle hrange
-  have : IsAffine (j.opensRange).toScheme := haff
-  exact IsAffine.of_isIso (IsOpenImmersion.isoOfRangeEq j (j.opensRange).ι (by simp)).hom
+  have : AlgebraicGeometry.IsAffine (j.opensRange).toScheme := haff
+  exact AlgebraicGeometry.IsAffine.of_isIso (AlgebraicGeometry.IsOpenImmersion.isoOfRangeEq j (j.opensRange).ι (by simp)).hom
 
 /-- **The step [Stacks, Tag 0A27] takes with [Stacks, Tag 09N9].** Let `Y` be a curve over `k`,
 let `j : X ⟶ Y` be an open immersion with `X` quasi-compact, and let `x` be a point of `Y`
@@ -137,10 +139,10 @@ outside the image of `j`. If `Y ∖ {x}` is an affine open, then `X` is an affin
 In the source `Y = X̄` is the compactification, `x = x₁` is one of the finitely many points of
 the complement, and the affineness of `Y ∖ {x}` is the inner claim of the tag. -/
 public theorem isAffine_of_isOpenImmersion_of_isAffineOpen_compl_singleton (k : Type u) [Field k]
-    {X Y : Scheme.{u}} {g : Y ⟶ Spec (.of k)} [IsCurve k g] (j : X ⟶ Y) [IsOpenImmersion j]
+    {X Y : AlgebraicGeometry.Scheme.{u}} {g : Y ⟶ AlgebraicGeometry.Spec (.of k)} [IsCurve k g] (j : X ⟶ Y) [AlgebraicGeometry.IsOpenImmersion j]
     [CompactSpace X] {x : Y} (hx : x ∉ Set.range j.base) {U : Y.Opens}
-    (hU : (U : Set Y) = ({x} : Set Y)ᶜ) (hUaff : IsAffineOpen U) : IsAffine X := by
-  have : IsLocallyNoetherian Y := LocallyOfFiniteType.isLocallyNoetherian g
+    (hU : (U : Set Y) = ({x} : Set Y)ᶜ) (hUaff : AlgebraicGeometry.IsAffineOpen U) : AlgebraicGeometry.IsAffine X := by
+  have : AlgebraicGeometry.IsLocallyNoetherian Y := AlgebraicGeometry.LocallyOfFiniteType.isLocallyNoetherian g
   refine isAffine_of_isOpenImmersion_le_isAffineOpen
     (IsCurve.topologicalKrullDim_eq_one g).le j hUaff ?_
   intro y hy
@@ -166,21 +168,21 @@ source: the existence of the compactification `j` with its properties is [Stacks
 the affineness of `Y ∖ {x}` is the inner claim of [Stacks, Tag 0A27]. No attribute is attached:
 with those as hypotheses this is not the tag. -/
 public theorem isAffine_or_exists_isClosedImmersion_of_compactification (k : Type u) [Field k]
-    {X Y : Scheme.{u}} {f : X ⟶ Spec (.of k)} {g : Y ⟶ Spec (.of k)} [IsCurve k f] [IsCurve k g]
-    (j : X ⟶ Y) [IsOpenImmersion j] (hj : j ≫ g = f)
-    (hY : ∃ (n : ℕ) (i : Y ⟶ projectiveSpaceOver n (Spec (.of k))),
-      IsClosedImmersion i ∧ i ≫ (projectiveSpaceOver n (Spec (.of k)) ↘ Spec (.of k)) = g)
+    {X Y : AlgebraicGeometry.Scheme.{u}} {f : X ⟶ AlgebraicGeometry.Spec (.of k)} {g : Y ⟶ AlgebraicGeometry.Spec (.of k)} [IsCurve k f] [IsCurve k g]
+    (j : X ⟶ Y) [AlgebraicGeometry.IsOpenImmersion j] (hj : j ≫ g = f)
+    (hY : ∃ (n : ℕ) (i : Y ⟶ projectiveSpaceOver n (AlgebraicGeometry.Spec (.of k))),
+      AlgebraicGeometry.IsClosedImmersion i ∧ i ≫ (projectiveSpaceOver n (AlgebraicGeometry.Spec (.of k)) ↘ AlgebraicGeometry.Spec (.of k)) = g)
     (hinner : ∀ y : Y, y ∉ Set.range j.base →
-      ∃ U : Y.Opens, (U : Set Y) = ({y} : Set Y)ᶜ ∧ IsAffineOpen U) :
-    IsAffine X ∨ ∃ (n : ℕ) (i : X ⟶ projectiveSpaceOver n (Spec (.of k))),
-      IsClosedImmersion i ∧ i ≫ (projectiveSpaceOver n (Spec (.of k)) ↘ Spec (.of k)) = f := by
-  have : CompactSpace X := QuasiCompact.compactSpace_of_compactSpace f
+      ∃ U : Y.Opens, (U : Set Y) = ({y} : Set Y)ᶜ ∧ AlgebraicGeometry.IsAffineOpen U) :
+    AlgebraicGeometry.IsAffine X ∨ ∃ (n : ℕ) (i : X ⟶ projectiveSpaceOver n (AlgebraicGeometry.Spec (.of k))),
+      AlgebraicGeometry.IsClosedImmersion i ∧ i ≫ (projectiveSpaceOver n (AlgebraicGeometry.Spec (.of k)) ↘ AlgebraicGeometry.Spec (.of k)) = f := by
+  have : CompactSpace X := AlgebraicGeometry.QuasiCompact.compactSpace_of_compactSpace f
   by_cases hsurj : ∀ y : Y, y ∈ Set.range j.base
   · right
     have hepi : Epi j.base := by
       rw [TopCat.epi_iff_surjective]
       exact fun y => hsurj y
-    have : IsIso j := (isIso_iff_isOpenImmersion_and_epi_base j).mpr ⟨inferInstance, hepi⟩
+    have : IsIso j := (AlgebraicGeometry.isIso_iff_isOpenImmersion_and_epi_base j).mpr ⟨inferInstance, hepi⟩
     exact exists_isClosedImmersion_projectiveSpaceOver_of_iso (asIso j) hj hY
   · left
     obtain ⟨y, hy⟩ := not_forall.mp hsurj
@@ -190,3 +192,4 @@ public theorem isAffine_or_exists_isClosedImmersion_of_compactification (k : Typ
 end AlgebraicGeometry
 
 end
+end Stacks

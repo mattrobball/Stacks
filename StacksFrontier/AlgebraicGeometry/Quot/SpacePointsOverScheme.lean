@@ -45,15 +45,17 @@ space lives on `(Sch/U)_fppf`.
 * [Stacks Project, Tag 04XB](https://stacks.math.columbia.edu/tag/04XB)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
   {U : BigFppfOver B S hS} {H : AlgebraicSpaces B S hS}
   (p : H ⟶ (schemeSpaceFunctor B S hS).obj U)
 
@@ -80,11 +82,11 @@ the sections of `H` over `T`. A section of the extension is a factorization `ψ 
 structure morphism of `T` with a section of `H` over `T →ψ U` lying over `ψ`; it goes to that
 section, restricted along the identity of `T`. -/
 def overSchemePointsRelocalizeEquiv (T : (BigFppfOver B S hS)ᵒᵖ) :
-    ((OverShriek.relocalizePresheafFunctor U.hom).obj
+    ((CategoryTheory.OverShriek.relocalizePresheafFunctor U.hom).obj
         (overSchemePoints p)).obj T ≃ H.obj.obj T where
   toFun y := H.obj.map (smallerBaseFactorHom B U.left.obj S U.left.property hS U.hom
-    (OverShriek.relocalizeFactors U.hom _ y)).op y.val.2.val
-  invFun t := OverShriek.relocalizeMk U.hom (overSchemePoints p) (p.hom.app T t).left
+    (CategoryTheory.OverShriek.relocalizeFactors U.hom _ y)).op y.val.2.val
+  invFun t := CategoryTheory.OverShriek.relocalizeMk U.hom (overSchemePoints p) (p.hom.app T t).left
     ⟨H.obj.map (smallerBaseFactorHomInv B U.left.obj S U.left.property hS U.hom
       (Over.w (p.hom.app T t))).op t, overSchemePoints_restrict_mem p T t⟩
     (Over.w (p.hom.app T t))
@@ -102,7 +104,7 @@ def overSchemePointsRelocalizeEquiv (T : (BigFppfOver B S hS)ᵒᵖ) :
     let e : (Over.mk (p.hom.app T (H.obj.map fh.op s.val)).left : Over U.left) ⟶ Over.mk ψ :=
       Over.homMk (𝟙 _) ((Category.id_comp ψ).trans hψ'.symm)
     apply Subtype.ext
-    refine Eq.trans ?_ (OverShriek.sigmaMk_eq_self _ s e rfl)
+    refine Eq.trans ?_ (CategoryTheory.OverShriek.sigmaMk_eq_self _ s e rfl)
     refine congrArg (Sigma.mk _) (Subtype.ext ?_)
     refine (Functor.map_comp_apply H.obj fh.op _ s.val).symm.trans
       (congrArg (fun k => H.obj.map k s.val) (Quiver.Hom.unop_inj (Over.OverMorphism.ext ?_)))
@@ -127,7 +129,7 @@ def overSchemePointsRelocalizeEquiv (T : (BigFppfOver B S hS)ᵒᵖ) :
 /-- **The lower-shriek extension to `S` of the points of `H` over `U` is `H`**, through the
 bijections `AlgebraicGeometry.Space.overSchemePointsRelocalizeEquiv`. -/
 def overSchemePointsRelocalizeIso :
-    (OverShriek.relocalizePresheafFunctor U.hom).obj (overSchemePoints p) ≅ H.obj :=
+    (CategoryTheory.OverShriek.relocalizePresheafFunctor U.hom).obj (overSchemePoints p) ≅ H.obj :=
   NatIso.ofComponents (fun T => (overSchemePointsRelocalizeEquiv p T).toIso)
     (by
       intro T T' f
@@ -144,7 +146,7 @@ def overSchemePointsRelocalizeIso :
 `U` that a section carries. -/
 theorem overSchemePointsRelocalizeIso_hom_comp :
     (overSchemePointsRelocalizeIso p).hom ≫ p.hom =
-      OverShriek.relocalizeToYoneda U.hom (overSchemePoints p) := by
+      CategoryTheory.OverShriek.relocalizeToYoneda U.hom (overSchemePoints p) := by
   ext T ⟨⟨ψ, s⟩, hψ⟩
   have hψ0 : ψ ≫ U.hom = T.unop.hom := hψ
   let fh := smallerBaseFactorHom B U.left.obj S U.left.property hS U.hom hψ0
@@ -172,11 +174,11 @@ theorem prop_algebraicSpaceMap_overSchemePoints
       ((spacesOverSmallerBaseFunctor B U.left.obj S U.left.property hS U.hom).obj
         ⟨overSchemePoints p, isAlgebraicSpace_overSchemePoints p⟩)) := by
   refine (Stack.prop_algebraicSpaceMap_iff B S hS P U _ _).2 ?_
-  let i : (⟨(OverShriek.relocalizePresheafFunctor U.hom).obj (overSchemePoints p),
+  let i : (⟨(CategoryTheory.OverShriek.relocalizePresheafFunctor U.hom).obj (overSchemePoints p),
       isAlgebraicSpace_viewOver B U.left.obj S U.left.property hS U.hom _
         (isAlgebraicSpace_overSchemePoints p)⟩ : AlgebraicSpaces B S hS) ≅ H :=
     ObjectProperty.isoMk _ (overSchemePointsRelocalizeIso p)
-  have hw : i.hom ≫ p = ObjectProperty.homMk (OverShriek.relocalizeToYoneda U.hom
+  have hw : i.hom ≫ p = ObjectProperty.homMk (CategoryTheory.OverShriek.relocalizeToYoneda U.hom
       (overSchemePoints p)) :=
     ObjectProperty.hom_ext _ (overSchemePointsRelocalizeIso_hom_comp p)
   have key := (P.cancel_left_of_respectsIso i.hom p).2 hp
@@ -185,3 +187,4 @@ theorem prop_algebraicSpaceMap_overSchemePoints
 end AlgebraicGeometry.Space
 
 end
+end Stacks

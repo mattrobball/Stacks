@@ -38,15 +38,17 @@ a unique isomorphism compatible with the factorizations of `G`.
 
 @[expose] public section
 
+namespace Stacks
 universe u₃ v₃
 
 namespace CategoryTheory.ObjectProperty.SerreClassLocalization
+open scoped _root_.CategoryTheory _root_.CategoryTheory.ObjectProperty _root_.CategoryTheory.ObjectProperty.SerreClassLocalization
 
-open Limits
+open _root_.CategoryTheory.Limits
 
-variable {C D : Type*} [Category* C] [Category* D] [Abelian C]
-  (L : C ⥤ D) (P : ObjectProperty C) [P.IsSerreClass] [L.IsLocalization P.isoModSerre]
-  [Preadditive D] [L.Additive]
+variable {C D : Type*} [Category* C] [Category* D] [CategoryTheory.Abelian C]
+  (L : C ⥤ D) (P : CategoryTheory.ObjectProperty C) [P.IsSerreClass] [L.IsLocalization P.isoModSerre]
+  [CategoryTheory.Preadditive D] [L.Additive]
 
 add_to_stacks 02MS "`F` is exact: it preserves finite limits"
   CategoryTheory.ObjectProperty.SerreClassLocalization.preservesFiniteLimits
@@ -64,23 +66,23 @@ include L P in
 /-- **Stacks 02MS**, `A/C` is abelian: there is an abelian structure on `D` whose preadditive
 structure is the given one. -/
 @[stacks 02MS "`A/C` is abelian, with its given preadditive structure"]
-theorem exists_abelian : ∃ h : Abelian D, h.toPreadditive = ‹Preadditive D› :=
-  ⟨abelian L P, rfl⟩
+theorem exists_abelian : ∃ h : CategoryTheory.Abelian D, h.toPreadditive = ‹CategoryTheory.Preadditive D› :=
+  ⟨CategoryTheory.ObjectProperty.SerreClassLocalization.abelian L P, rfl⟩
 
-omit [Preadditive D] [L.Additive] in
+omit [CategoryTheory.Preadditive D] [L.Additive] in
 include P in
 /-- **Stacks 02MS**, the quotient functor `F : A ⥤ A/C` is essentially surjective. -/
 @[stacks 02MS "`F` is essentially surjective"]
 theorem essSurj : L.EssSurj :=
-  Localization.essSurj L P.isoModSerre
+  CategoryTheory.Localization.essSurj L P.isoModSerre
 
 /-- **Stacks 02MS**, the kernel of the quotient functor `F : A ⥤ A/C` is exactly `C`. -/
 @[stacks 02MS "`Ker F = C`"]
 theorem kernel_eq : L.kernel = P := by
   ext X
-  exact isZero_obj_iff L P X
+  exact CategoryTheory.ObjectProperty.SerreClassLocalization.isZero_obj_iff L P X
 
-variable {B : Type*} [Category* B] [Abelian B]
+variable {B : Type*} [Category* B] [CategoryTheory.Abelian B]
 
 /-- **Stacks 02MS**, the universal property, existence: an exact `G : A ⥤ B` whose kernel contains
 `C` factors as `G ≅ F ⋙ H` through an exact `H : A/C ⥤ B`. -/
@@ -93,24 +95,24 @@ theorem exists_exact_lift (G : C ⥤ B) [PreservesFiniteLimits G] [PreservesFini
     preservesFiniteLimits_of_natIso e.symm
   have : PreservesFiniteColimits (L ⋙ liftOfLeKernel L P G hG) :=
     preservesFiniteColimits_of_natIso e.symm
-  exact ⟨_, (preservesFiniteLimits_comp_iff L P _).1 inferInstance,
-    (preservesFiniteColimits_comp_iff L P _).1 inferInstance, ⟨e⟩⟩
+  exact ⟨_, (CategoryTheory.ObjectProperty.SerreClassLocalization.preservesFiniteLimits_comp_iff L P _).1 inferInstance,
+    (CategoryTheory.ObjectProperty.SerreClassLocalization.preservesFiniteColimits_comp_iff L P _).1 inferInstance, ⟨e⟩⟩
 
-omit [Preadditive D] [L.Additive] [Abelian B] in
+omit [CategoryTheory.Preadditive D] [L.Additive] [CategoryTheory.Abelian B] in
 include P in
 /-- **Stacks 02MS**, the universal property, uniqueness: two factorizations `e₁ : F ⋙ H₁ ≅ G` and
 `e₂ : F ⋙ H₂ ≅ G` are related by a unique isomorphism `φ : H₁ ≅ H₂` with `F ⋙ φ` followed by `e₂`
 equal to `e₁`. -/
 @[stacks 02MS "universal property, uniqueness of `H` up to a unique compatible isomorphism"]
 theorem existsUnique_iso_of_comp_iso {G : C ⥤ B} (H₁ H₂ : D ⥤ B) (e₁ : L ⋙ H₁ ≅ G)
-    (e₂ : L ⋙ H₂ ≅ G) : ∃! φ : H₁ ≅ H₂, Functor.isoWhiskerLeft L φ ≪≫ e₂ = e₁ := by
-  let hL := Localization.fullyFaithfulWhiskeringLeft L P.isoModSerre B
+    (e₂ : L ⋙ H₂ ≅ G) : ∃! φ : H₁ ≅ H₂, CategoryTheory.Functor.isoWhiskerLeft L φ ≪≫ e₂ = e₁ := by
+  let hL := CategoryTheory.Localization.fullyFaithfulWhiskeringLeft L P.isoModSerre B
   refine ⟨hL.preimageIso (e₁ ≪≫ e₂.symm), ?_, fun φ hφ ↦ ?_⟩
   · ext X
     have h := congrArg (fun τ ↦ τ.app X) (hL.map_preimage (e₁.hom ≫ e₂.inv))
     dsimp at h
     simp [h]
-  · refine Iso.ext (hL.map_injective ?_)
+  · refine CategoryTheory.Iso.ext (hL.map_injective ?_)
     rw [hL.preimageIso_hom, hL.map_preimage]
     ext X
     change φ.hom.app (L.obj X) = e₁.hom.app X ≫ e₂.inv.app X
@@ -123,16 +125,17 @@ theorem existsUnique_iso_of_comp_iso {G : C ⥤ B} (H₁ H₂ : D ⥤ B) (e₁ :
 compatible with the factorizations. -/
 @[stacks 02MS]
 theorem exists_abelian_and_universal :
-    (∃ h : Abelian D, h.toPreadditive = ‹Preadditive D›) ∧
+    (∃ h : CategoryTheory.Abelian D, h.toPreadditive = ‹CategoryTheory.Preadditive D›) ∧
       (PreservesFiniteLimits L ∧ PreservesFiniteColimits L) ∧ L.EssSurj ∧ L.kernel = P ∧
-      ∀ {B : Type u₃} [Category.{v₃} B] [Abelian B] (G : C ⥤ B) [PreservesFiniteLimits G]
+      ∀ {B : Type u₃} [CategoryTheory.Category.{v₃} B] [CategoryTheory.Abelian B] (G : C ⥤ B) [PreservesFiniteLimits G]
         [PreservesFiniteColimits G], P ≤ G.kernel →
         (∃ H : D ⥤ B, PreservesFiniteLimits H ∧ PreservesFiniteColimits H ∧
           Nonempty (L ⋙ H ≅ G)) ∧
         ∀ (H₁ H₂ : D ⥤ B) (e₁ : L ⋙ H₁ ≅ G) (e₂ : L ⋙ H₂ ≅ G),
-          ∃! φ : H₁ ≅ H₂, Functor.isoWhiskerLeft L φ ≪≫ e₂ = e₁ :=
-  ⟨exists_abelian L P, ⟨preservesFiniteLimits L P, preservesFiniteColimits L P⟩, essSurj L P,
+          ∃! φ : H₁ ≅ H₂, CategoryTheory.Functor.isoWhiskerLeft L φ ≪≫ e₂ = e₁ :=
+  ⟨exists_abelian L P, ⟨CategoryTheory.ObjectProperty.SerreClassLocalization.preservesFiniteLimits L P, CategoryTheory.ObjectProperty.SerreClassLocalization.preservesFiniteColimits L P⟩, essSurj L P,
     kernel_eq L P, fun G _ _ hG ↦
       ⟨exists_exact_lift L P G hG, fun H₁ H₂ e₁ e₂ ↦ existsUnique_iso_of_comp_iso L P H₁ H₂ e₁ e₂⟩⟩
 
 end CategoryTheory.ObjectProperty.SerreClassLocalization
+end Stacks

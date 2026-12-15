@@ -39,9 +39,10 @@ shows by Stacks 0F9R that they are flat and locally of finite presentation, that
 * [Stacks Project, Tag 0F9U](https://stacks.math.columbia.edu/tag/0F9U)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
@@ -49,7 +50,7 @@ namespace BeauvilleLaszlo.Space
 
 /-- **The canonical square of a glueing pair commutes**: `U' → U → X` and `U' → X' → X` agree. -/
 theorem canonical_comm {R R' : Type u} [CommRing R] [CommRing R'] (g : R →+* R') (f : R)
-    (B : BigFppfSite.{u})
+    (B : AlgebraicGeometry.BigFppfSite.{u})
     (hU' : B.Contains (Spec (.of (Localization.Away (g f)))))
     (hU : B.Contains (Spec (.of (Localization.Away f))))
     (hX' : B.Contains (Spec (.of R'))) (hX : B.Contains (Spec (.of R))) :
@@ -68,10 +69,10 @@ theorem canonical_comm {R R' : Type u} [CommRing R] [CommRing R'] (g : R →+* R
 
 section General
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : AlgebraicGeometry.BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
 
 /-- The fibre product of a separated affine chart with itself is affine. -/
-theorem IsSeparatedAffineChart.isAffineSpace_of_isPullback {X Y P : AlgebraicSpaces B S hS}
+theorem IsSeparatedAffineChart.isAffineSpace_of_isPullback {X Y P : AlgebraicGeometry.AlgebraicSpaces B S hS}
     {φ : X ⟶ Y} (hφ : IsSeparatedAffineChart φ) {fst snd : P ⟶ X}
     (sq : IsPullback fst snd φ φ) : AlgebraicGeometry.Space.IsAffineSpace B S hS P.obj := by
   have hX := hφ.isAffineSpace_source
@@ -97,14 +98,14 @@ theorem isPullback_map_pullback_of_isPullback {C D : Type*} [Category C] [Catego
 /-- The algebraic space of the terminal object of the big fppf site over `S` is terminal among
 algebraic spaces over `S`. -/
 noncomputable def isTerminal_schemeSpace_terminal :
-    IsTerminal (schemeSpace (Over.mk (𝟙 (B.obj hS)))) :=
+    IsTerminal (AlgebraicGeometry.schemeSpace (Over.mk (𝟙 (B.obj hS)))) :=
   have ht : IsTerminal (yoneda.obj (Over.mk (𝟙 (B.obj hS)))) :=
     IsTerminal.isTerminalObj yoneda _ Over.mkIdTerminal
   IsTerminal.ofUniqueHom (fun A => ObjectProperty.homMk (ht.from A.obj))
     (fun _ _ => ObjectProperty.hom_ext _ (ht.hom_ext _ _))
 
 /-- **A product of affine algebraic spaces over an affine base is affine.** -/
-theorem isAffineSpace_product [IsAffine S] {T T' : AlgebraicSpaces B S hS}
+theorem isAffineSpace_product [IsAffine S] {T T' : AlgebraicGeometry.AlgebraicSpaces B S hS}
     (hT : AlgebraicGeometry.Space.IsAffineSpace B S hS T.obj)
     (hT' : AlgebraicGeometry.Space.IsAffineSpace B S hS T'.obj) :
     AlgebraicGeometry.Space.IsAffineSpace B S hS
@@ -112,7 +113,7 @@ theorem isAffineSpace_product [IsAffine S] {T T' : AlgebraicSpaces B S hS}
   have sq := IsPullback.of_is_product
     (AlgebraicGeometry.AlgebraicSpaces.isLimitBinaryFanProduct B S hS T T')
     (isTerminal_schemeSpace_terminal (B := B) (hS := hS))
-  have : IsAffine ((BigFppfOver.toScheme B S hS).obj (Over.mk (𝟙 (B.obj hS)))) :=
+  have : IsAffine ((AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj (Over.mk (𝟙 (B.obj hS)))) :=
     inferInstanceAs (IsAffine S)
   exact isAffineSpace_of_isPullback_of_isSeparated sq hT hT' (Iso.refl _) inferInstance
 
@@ -122,7 +123,7 @@ end General
 
 section Components
 
-variable (B : BigFppfSite.{u}) {U' U X' : Scheme.{u}} {hU' : B.Contains U'}
+variable (B : AlgebraicGeometry.BigFppfSite.{u}) {U' U X' : Scheme.{u}} {hU' : B.Contains U'}
   {hU : B.Contains U} {hX' : B.Contains X'}
   {gU : B.obj hU' ⟶ B.obj hU} {gX' : B.obj hU' ⟶ B.obj hX'}
   {D E T : GlueingData B U' U X' hU' hU hX' gU gX'} (a : D ⟶ T) (b : E ⟶ T)
@@ -153,10 +154,10 @@ end Components
 section Glueable
 
 variable {R R' : Type u} [CommRing R] [CommRing R'] (g : R →+* R') (f : R)
-  (B : BigFppfSite.{u}) (hX : B.Contains (Spec (.of R)))
+  (B : AlgebraicGeometry.BigFppfSite.{u}) (hX : B.Contains (Spec (.of R)))
 
 /-- Glueability of an algebraic space over `Spec R` is invariant under isomorphism. -/
-theorem isGlueableAlgebraicSpace_of_iso_ringHom {Y Y' : AlgebraicSpaces B (Spec (.of R)) hX}
+theorem isGlueableAlgebraicSpace_of_iso_ringHom {Y Y' : AlgebraicGeometry.AlgebraicSpaces B (Spec (.of R)) hX}
     (e : Y ≅ Y') (hY : AlgebraicGeometry.Space.IsGlueableAlgebraicSpace g f B hX Y) :
     AlgebraicGeometry.Space.IsGlueableAlgebraicSpace g f B hX Y' := by
   intro W p hW hp
@@ -166,8 +167,8 @@ theorem isGlueableAlgebraicSpace_of_iso_ringHom {Y Y' : AlgebraicSpaces B (Spec 
 
 /-- **An affine algebraic space flat over an affine glueable one is glueable** (the case of a flat
 morphism of the closure property of Stacks 0F9P). -/
-theorem isGlueableAlgebraicSpace_of_isFlat (hglue : _root_.BeauvilleLaszlo.IsGlueingPair g f)
-    {P W : AlgebraicSpaces B (Spec (.of R)) hX} (m : P ⟶ W)
+theorem isGlueableAlgebraicSpace_of_isFlat (hglue : IsGlueingPair g f)
+    {P W : AlgebraicGeometry.AlgebraicSpaces B (Spec (.of R)) hX} (m : P ⟶ W)
     (hP : AlgebraicGeometry.Space.IsAffineSpace B (Spec (.of R)) hX P.obj)
     (hW : AlgebraicGeometry.Space.IsAffineSpace B (Spec (.of R)) hX W.obj)
     (hWg : AlgebraicGeometry.Space.IsGlueableAlgebraicSpace g f B hX W)
@@ -177,9 +178,9 @@ theorem isGlueableAlgebraicSpace_of_isFlat (hglue : _root_.BeauvilleLaszlo.IsGlu
   obtain ⟨W₀, hW₀, ⟨eW⟩⟩ := hW
   let μ : P₀ ⟶ W₀ := Yoneda.fullyFaithful.preimage (eP.inv ≫ m.hom ≫ eW.hom)
   have hμ : yoneda.map μ = eP.inv ≫ m.hom ≫ eW.hom := Yoneda.fullyFaithful.map_preimage _
-  have hflat : Flat ((BigFppfOver.toScheme B (Spec (.of R)) hX).map μ) := by
+  have hflat : Flat ((AlgebraicGeometry.BigFppfOver.toScheme B (Spec (.of R)) hX).map μ) := by
     refine (AlgebraicGeometry.Space.holdsOnEveryEtaleChart_yoneda_map_iff B (Spec (.of R)) hX
-      Flat.isEtaleLocalOnSourceAndTarget μ).1 ?_
+      AlgebraicGeometry.Flat.isEtaleLocalOnSourceAndTarget μ).1 ?_
     rw [hμ]
     have hR := AlgebraicGeometry.Space.holdsOnEveryEtaleChart_respectsIso_presheaf B
       (Spec (.of R)) hX (@Flat.{u})
@@ -200,7 +201,7 @@ end Glueable
 section Relation
 
 variable {R R' : Type u} [CommRing R] [CommRing R'] (g : R →+* R') (f : R)
-  (B : BigFppfSite.{u})
+  (B : AlgebraicGeometry.BigFppfSite.{u})
   (hU' : B.Contains (Spec (.of (Localization.Away (g f)))))
   (hU : B.Contains (Spec (.of (Localization.Away f))))
   (hX' : B.Contains (Spec (.of R')))
@@ -213,7 +214,7 @@ noncomputable abbrev canonicalSpec := canonicalGlueingFunctorSpec g f B hU' hU h
 
 /-- Flatness of the two members of a kernel pair of a separated affine chart. -/
 theorem flat_of_isPullback_chart {S : Scheme.{u}} {hS : B.Contains S}
-    {W' T' Z' : AlgebraicSpaces B S hS} {a b : W' ⟶ T'} {φ' : T' ⟶ Z'}
+    {W' T' Z' : AlgebraicGeometry.AlgebraicSpaces B S hS} {a b : W' ⟶ T'} {φ' : T' ⟶ Z'}
     (hk : IsPullback a b φ' φ') (hφ : IsSeparatedAffineChart φ') :
     (AlgebraicGeometry.Space.IsFlat B S hS a.hom ∧
       AlgebraicGeometry.Space.IsLocallyOfFinitePresentation B S hS a.hom) ∧
@@ -233,11 +234,11 @@ theorem flat_of_isPullback_chart {S : Scheme.{u}} {hS : B.Contains S}
 variable {Z : GlueingData B (Spec (.of (Localization.Away (g f))))
       (Spec (.of (Localization.Away f))) (Spec (.of R')) hU' hU hX'
       (canGU g f B hU' hU) (canGX' g f B hU' hX')}
-    {T : AlgebraicSpaces B (Spec (.of R)) hX}
+    {T : AlgebraicGeometry.AlgebraicSpaces B (Spec (.of R)) hX}
 
 /-- The kernel-pair condition of the relation of Stacks 0F9U on the three legs. -/
 def RelationLegs (q : (canonicalSpec g f B hU' hU hX' hX).functor.obj T ⟶ Z)
-    {W : AlgebraicSpaces B (Spec (.of R)) hX} (p₀ p₁ : W ⟶ T) : Prop :=
+    {W : AlgebraicGeometry.AlgebraicSpaces B (Spec (.of R)) hX} (p₀ p₁ : W ⟶ T) : Prop :=
   IsPullback ((baseChange B _ _ hU hX (canJU f B hU hX)).map p₀)
       ((baseChange B _ _ hU hX (canJU f B hU hX)).map p₁)
       ((canonicalSpec g f B hU' hU hX' hX).overUIso.inv.app T ≫
@@ -278,14 +279,14 @@ theorem chartLegs_of (q : (canonicalSpec g f B hU' hU hX' hX).functor.obj T ⟶ 
 
 /-- **Stacks 0F9U, steps 4–5: the relation.** The kernel pair of `q`, realized as the image of
 an affine glueable `W` with two morphisms to `T`. -/
-theorem exists_relation_data (hglue : _root_.BeauvilleLaszlo.IsGlueingPair g f)
+theorem exists_relation_data (hglue : IsGlueingPair g f)
     (hTa : AlgebraicGeometry.Space.IsAffineSpace B (Spec (.of R)) hX T.obj)
     (hTg : AlgebraicGeometry.Space.IsGlueableAlgebraicSpace g f B hX T)
     (q : (canonicalSpec g f B hU' hU hX' hX).functor.obj T ⟶ Z)
     (hqU : IsSeparatedAffineChart ((overU B _ _ _ hU' hU hX' _ _).map q))
     (hqM : IsSeparatedAffineChart ((overU' B _ _ _ hU' hU hX' _ _).map q))
     (hqX : IsSeparatedAffineChart ((overX' B _ _ _ hU' hU hX' _ _).map q)) :
-    ∃ (W : AlgebraicSpaces B (Spec (.of R)) hX) (p₀ p₁ : W ⟶ T)
+    ∃ (W : AlgebraicGeometry.AlgebraicSpaces B (Spec (.of R)) hX) (p₀ p₁ : W ⟶ T)
       (eW : (canonicalSpec g f B hU' hU hX' hX).functor.obj W ≅ glueingDataPullback B q q),
       AlgebraicGeometry.Space.IsAffineSpace B (Spec (.of R)) hX W.obj ∧
       AlgebraicGeometry.Space.IsGlueableAlgebraicSpace g f B hX W ∧
@@ -316,12 +317,12 @@ theorem exists_relation_data (hglue : _root_.BeauvilleLaszlo.IsGlueingPair g f)
 
 /-- **Stacks 0F9U, step 6: the projections of the relation are flat and locally of finite
 presentation** (Stacks 0F9R). -/
-theorem relation_flat (hglue : _root_.BeauvilleLaszlo.IsGlueingPair g f)
+theorem relation_flat (hglue : IsGlueingPair g f)
     (hTa : AlgebraicGeometry.Space.IsAffineSpace B (Spec (.of R)) hX T.obj)
     (hTg : AlgebraicGeometry.Space.IsGlueableAlgebraicSpace g f B hX T)
     (q : (canonicalSpec g f B hU' hU hX' hX).functor.obj T ⟶ Z)
     (hc : ChartLegs g f B hU' hU hX' hX q)
-    {W : AlgebraicSpaces B (Spec (.of R)) hX} (p₀ p₁ : W ⟶ T)
+    {W : AlgebraicGeometry.AlgebraicSpaces B (Spec (.of R)) hX} (p₀ p₁ : W ⟶ T)
     (hWa : AlgebraicGeometry.Space.IsAffineSpace B (Spec (.of R)) hX W.obj)
     (hk : RelationLegs g f B hU' hU hX' hX q p₀ p₁) :
     (AlgebraicGeometry.Space.IsFlat B (Spec (.of R)) hX p₀.hom ∧
@@ -337,11 +338,11 @@ theorem relation_flat (hglue : _root_.BeauvilleLaszlo.IsGlueingPair g f)
       hX' hX p₁ hWa hTa hTg hU₁ hM₁ hX₁⟩
 
 /-- **Stacks 0F9U, step 7: the relation is a closed subspace of `T ⨯ T`** (Stacks 0F9R). -/
-theorem relation_isClosedImmersion (hglue : _root_.BeauvilleLaszlo.IsGlueingPair g f)
+theorem relation_isClosedImmersion (hglue : IsGlueingPair g f)
     (hTa : AlgebraicGeometry.Space.IsAffineSpace B (Spec (.of R)) hX T.obj)
     (q : (canonicalSpec g f B hU' hU hX' hX).functor.obj T ⟶ Z)
     (hc : ChartLegs g f B hU' hU hX' hX q)
-    {W : AlgebraicSpaces B (Spec (.of R)) hX} (p₀ p₁ : W ⟶ T)
+    {W : AlgebraicGeometry.AlgebraicSpaces B (Spec (.of R)) hX} (p₀ p₁ : W ⟶ T)
     (hWa : AlgebraicGeometry.Space.IsAffineSpace B (Spec (.of R)) hX W.obj)
     (hk : RelationLegs g f B hU' hU hX' hX q p₀ p₁) :
     AlgebraicGeometry.Space.IsClosedImmersion B (Spec (.of R)) hX (prod.lift p₀.hom p₁.hom) :=
@@ -358,11 +359,11 @@ theorem relation_isClosedImmersion (hglue : _root_.BeauvilleLaszlo.IsGlueingPair
 
 /-- **Stacks 0F9U, step 8: the relation is an equivalence relation**, reflected along the
 affine equivalence of Stacks 0F9Q from the kernel pair of `q`. -/
-theorem relation_isEquivalenceRelation (hglue : _root_.BeauvilleLaszlo.IsGlueingPair g f)
+theorem relation_isEquivalenceRelation (hglue : IsGlueingPair g f)
     (hTa : AlgebraicGeometry.Space.IsAffineSpace B (Spec (.of R)) hX T.obj)
     (hTg : AlgebraicGeometry.Space.IsGlueableAlgebraicSpace g f B hX T)
     (q : (canonicalSpec g f B hU' hU hX' hX).functor.obj T ⟶ Z)
-    {W : AlgebraicSpaces B (Spec (.of R)) hX} (p₀ p₁ : W ⟶ T)
+    {W : AlgebraicGeometry.AlgebraicSpaces B (Spec (.of R)) hX} (p₀ p₁ : W ⟶ T)
     (eW : (canonicalSpec g f B hU' hU hX' hX).functor.obj W ≅ glueingDataPullback B q q)
     (hWa : AlgebraicGeometry.Space.IsAffineSpace B (Spec (.of R)) hX W.obj)
     (hWg : AlgebraicGeometry.Space.IsGlueableAlgebraicSpace g f B hX W)
@@ -395,26 +396,26 @@ theorem relation_isEquivalenceRelation (hglue : _root_.BeauvilleLaszlo.IsGlueing
         (glueingDataPullbackFst B q q)).isLimit (isPullback_glueingDataPullback B q q)
   -- the fibre product `W ×_T W` is affine and glueable
   obtain ⟨T₁, hT₁, ⟨eT⟩⟩ := hTa
-  have : IsAffine ((BigFppfOver.toScheme B _ hX).obj T₁) := hT₁
+  have : IsAffine ((AlgebraicGeometry.BigFppfOver.toScheme B _ hX).obj T₁) := hT₁
   have sq := IsPullback.of_hasPullback p₁ p₀
   have hQa := isAffineSpace_of_isPullback_of_isSeparated sq hWa hWa
     (ObjectProperty.isoMk _ eT) inferInstance
   have hQg := isGlueableAlgebraicSpace_of_isFlat g f B hX hglue (pullback.snd p₁ p₀) hQa hWa hWg
     (MorphismProperty.of_isPullback (P := AlgebraicGeometry.Space.flatProperty B _ hX) sq hp₁f)
-  let Q₀ : (affineGlueableSpaces g f B hX).FullSubcategory := ⟨pullback p₁ p₀, hQa, hQg⟩
+  let Q₀ : (affineGlueableSpaces g f B hX).FullSubcategory := ⟨Limits.pullback p₁ p₀, hQa, hQg⟩
   have hQ : IsPullback (ObjectProperty.homMk (pullback.fst p₁ p₀) : Q₀ ⟶ W₀)
       (ObjectProperty.homMk (pullback.snd p₁ p₀) : Q₀ ⟶ W₀) p₁C p₀C :=
     IsPullback.of_map (ObjectProperty.ι _) (ObjectProperty.hom_ext _ pullback.condition) sq
   have : HasPullback p₁C p₀C := hQ.hasPullback
-  let eC := EquivalenceRelation.reflect F eW.symm p₀C p₁C e'
+  let eC := CategoryTheory.EquivalenceRelation.reflect F eW.symm p₀C p₁C e'
   let F' := ObjectProperty.ι (affineGlueableSpaces g f B hX) ⋙
-    ObjectProperty.ι (fun F => IsAlgebraicSpace B (Spec (.of R)) hX F)
+    ObjectProperty.ι (fun F => AlgebraicGeometry.IsAlgebraicSpace B (Spec (.of R)) hX F)
   have hpb : IsPullback (F'.map (pullback.fst p₁C p₀C)) (F'.map (pullback.snd p₁C p₀C))
       (F'.map p₁C) (F'.map p₀C) :=
     isPullback_map_pullback_of_isPullback F' hQ (sq.map (ObjectProperty.ι _))
   have : Mono (prod.lift p₀.hom p₁.hom) :=
     AlgebraicGeometry.Space.mono_of_isClosedImmersion B _ hX _ hci
-  exact isEquivalenceRelation_map_of_isPullback F' eC hpb
+  exact CategoryTheory.isEquivalenceRelation_map_of_isPullback F' eC hpb
     (show JointlyMono₂ p₀.hom p₁.hom from jointlyMono₂_of_mono_prodLift p₀.hom p₁.hom)
 
 end Relation
@@ -422,3 +423,4 @@ end Relation
 end BeauvilleLaszlo.Space
 
 end
+end Stacks

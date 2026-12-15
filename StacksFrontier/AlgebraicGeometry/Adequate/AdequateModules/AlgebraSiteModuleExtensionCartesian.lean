@@ -114,7 +114,7 @@ private theorem map_tmul_eq_smul_of_map_one_tmul {R S W T : Type*} [CommRing R] 
     e (s ⊗ₜ[R] w) = s • t := by
   rw [← h, ← map_smul, TensorProduct.smul_tmul', smul_eq_mul, mul_one]
 
-variable {τ : CoveringTopology} {A : CommRingCat.{u}} (B : BigSite τ (Spec A))
+variable {τ : AlgebraicGeometry.CoveringTopology} {A : CommRingCat.{u}} (B : BigSite τ (Spec A))
 
 /-- The restriction maps of the presheaf of rings of the algebra site agree with the structure
 maps of `A` on `A`: they are the underlying ring maps of morphisms of `A`-algebras. -/
@@ -123,12 +123,12 @@ public theorem algebraSiteRings_map_commutes {X Y : (algebraSite B)ᵒᵖ} (f : 
     ((algebraSiteRings B).map f).hom
         (algebraMap (A : Type u)
           (((AdequateFunctor.siteAlgebraInclusion (A : Type u)
-            (schemeSizeBelow B.cutoff)).obj X.unop.unop : CommAlgCat.{u} A) : Type u) a) =
+            (AlgebraicGeometry.schemeSizeBelow B.cutoff)).obj X.unop.unop : CommAlgCat.{u} A) : Type u) a) =
       algebraMap (A : Type u)
         (((AdequateFunctor.siteAlgebraInclusion (A : Type u)
-          (schemeSizeBelow B.cutoff)).obj Y.unop.unop : CommAlgCat.{u} A) : Type u) a :=
+          (AlgebraicGeometry.schemeSizeBelow B.cutoff)).obj Y.unop.unop : CommAlgCat.{u} A) : Type u) a :=
   ((AdequateFunctor.siteAlgebraInclusion (A : Type u)
-    (schemeSizeBelow B.cutoff)).map f.unop.unop).hom.commutes a
+    (AlgebraicGeometry.schemeSizeBelow B.cutoff)).map f.unop.unop).hom.commutes a
 
 /-- **The module extensions are cartesian.**  The base-change comparison agrees on pure tensors
 with the cancellation isomorphism `Stacks.Adequate.algebraMapCancelBaseChange` of the tower
@@ -139,8 +139,8 @@ public theorem isIso_restrictionBaseChange_moduleExtension (M : ModuleCat.{max u
       (R := algebraSiteRings B)
       ((AdequateFunctor.moduleExtensionFunctorOn
         (AdequateFunctor.siteAlgebraInclusion (A : Type u)
-          (schemeSizeBelow B.cutoff))).obj M) f) := by
-  set ι := AdequateFunctor.siteAlgebraInclusion (A : Type u) (schemeSizeBelow B.cutoff)
+          (AlgebraicGeometry.schemeSizeBelow B.cutoff))).obj M) f) := by
+  set ι := AdequateFunctor.siteAlgebraInclusion (A : Type u) (AlgebraicGeometry.schemeSizeBelow B.cutoff)
   let : Algebra ((ι.obj X.unop.unop : CommAlgCat.{u} A) : Type u)
       ((ι.obj Y.unop.unop : CommAlgCat.{u} A) : Type u) :=
     ((algebraSiteRings B).map f).hom.toAlgebra

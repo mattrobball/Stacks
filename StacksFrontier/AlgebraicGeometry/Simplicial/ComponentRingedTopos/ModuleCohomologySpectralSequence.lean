@@ -112,9 +112,10 @@ Coefficients sit at the site universe, as for the resolution of Stacks 0D9B.
 * [Stacks Project, Tag 015E](https://stacks.math.columbia.edu/tag/015E)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 open scoped Simplicial
 
 universe u
@@ -438,7 +439,7 @@ public theorem exists_sectionsSpectralSequence_rowHomology
   have hfin := D.sectionsBicomplex_finite_diagonals K hK
   let _ : (D.sectionsBicomplex K).HasTotal (ComplexShape.up ℤ) :=
     HomologicalComplex₂.hasTotal_of_finite _ (ComplexShape.up ℤ) hfin
-  let T := (D.sectionsBicomplex K).totalFiltration₁
+  let T := (HomologicalComplex₂.totalFiltration₁ (D.sectionsBicomplex K))
   let Fil : ∀ (_p n : ℤ), Subobject (T.X.X n) := fun p n =>
     Subobject.mk ((T.filtration.ι.app (op p)).f n)
   let Zc : ∀ (_r _p n : ℤ), Subobject (T.X.X n) := fun r p n =>
@@ -456,11 +457,11 @@ public theorem exists_sectionsSpectralSequence_rowHomology
     fun _ _ _ => rfl
   obtain ⟨E, e, -, hδ, -, -, -⟩ :=
     CochainComplex.exists_cohomologicalSpectralSequence T Fil hFil Zc hZc Dc hDc
-  obtain ⟨-, ⟨β, hβ⟩, -⟩ := (D.sectionsBicomplex K).exists_iso_pages_totalFiltration₁
-    Fil hFil Zc hZc Dc hDc E e hδ
+  obtain ⟨-, ⟨β, hβ⟩, -⟩ := (HomologicalComplex₂.exists_iso_pages_totalFiltration₁ (D.sectionsBicomplex K)
+    Fil hFil Zc hZc Dc hDc E e hδ)
   have hAbuts : SpectralSequence.AbutsTo E (fun n => T.X.homology n) :=
     CochainComplex.Filtered.abutsTo_of_isDegreewiseFinite T Fil hFil Zc hZc Dc hDc E e
-      ((D.sectionsBicomplex K).isDegreewiseFinite_totalFiltration₁ hfin)
+      ((HomologicalComplex₂.isDegreewiseFinite_totalFiltration₁ (D.sectionsBicomplex K) hfin))
   exact ⟨E, β, hβ, hAbuts⟩
 
 /-! ### The rows of the bicomplex as a functor of the module -/
@@ -476,7 +477,7 @@ public def sectionsComplexFunctor :
     ((CochainComplex.opEquivalence _).functor.obj (op D.resolutionCochainComplex))
   map f := (NatTrans.mapHomologicalComplex (preadditiveYoneda.map f) (ComplexShape.up ℤ)).app _
   map_id M := by
-    rw [Functor.map_id, NatTrans.mapHomologicalComplex_id]
+    rw [CategoryTheory.Functor.map_id, NatTrans.mapHomologicalComplex_id]
     rfl
   map_comp f g := by
     rw [Functor.map_comp, NatTrans.mapHomologicalComplex_comp]
@@ -629,7 +630,7 @@ public def moduleCohomologySpectralSequencePageOneIso (p : ℕ) (q : ℤ) :
     moduleCohomologySpectralSequence S O ⋙
         CategoryTheory.SpectralSequence.pageFunctor AddCommGrpCat.{u} _ 1 1 le_rfl ⋙
           HomologicalComplex.eval AddCommGrpCat.{u} _ ((p : ℤ), q) ≅
-      (componentModuleRestriction S O ⦋p⦌).mapDerivedCategoryPlus ⋙
+      (Functor.mapDerivedCategoryPlus (componentModuleRestriction S O ⦋p⦌)) ⋙
         (SheafOfModules.toSheaf (componentRingSheaf S O ⦋p⦌) ⋙
           Sheaf.Γ (S.componentTopology ⦋p⦌) AddCommGrpCat.{u}).rightDerivedFunctorPlus ⋙
           DerivedCategory.Plus.homologyFunctor AddCommGrpCat.{u} q :=
@@ -691,7 +692,7 @@ public theorem exists_sectionsSpectralSequence :
       (∀ (p : ℕ) (q : ℤ), Nonempty (E ⋙
           CategoryTheory.SpectralSequence.pageFunctor AddCommGrpCat.{u} _ 1 1 le_rfl ⋙
             HomologicalComplex.eval AddCommGrpCat.{u} _ ((p : ℤ), q) ≅
-        (componentModuleRestriction S O ⦋p⦌).mapDerivedCategoryPlus ⋙
+        (Functor.mapDerivedCategoryPlus (componentModuleRestriction S O ⦋p⦌)) ⋙
           (SheafOfModules.toSheaf (componentRingSheaf S O ⦋p⦌) ⋙
             Sheaf.Γ (S.componentTopology ⦋p⦌) AddCommGrpCat.{u}).rightDerivedFunctorPlus ⋙
             DerivedCategory.Plus.homologyFunctor AddCommGrpCat.{u} q)) ∧
@@ -714,3 +715,4 @@ end Derived
 end CategoryTheory.SimplicialSiteSituation
 
 end
+end Stacks

@@ -78,8 +78,8 @@ def tensorLeftBraidAssoc [BraidedCategory C] (L : C) :
 braided monoidal category: both are parametrized right adjoints of `L ⊗ (K ⊗ T)` and
 `(K ⊗ L) ⊗ T`, which the braiding and associator identify. -/
 def ihomIhomIsoBifunctor [BraidedCategory C] (L : C) :
-    internalHom (C := C) ⋙ (Functor.whiskeringLeft C C C).obj (ihom L) ≅
-      (MonoidalCategory.tensorRight L).op ⋙ internalHom (C := C) :=
+    MonoidalClosed.internalHom (C := C) ⋙ (Functor.whiskeringLeft C C C).obj (ihom L) ≅
+      (MonoidalCategory.tensorRight L).op ⋙ MonoidalClosed.internalHom (C := C) :=
   parametrizedRightAdjointUniq
     (parametrizedOfNatIsoLeft
       (parametrizedCompTarget internalHomAdjunction₂ (ihom.adjunction L))
@@ -88,14 +88,14 @@ def ihomIhomIsoBifunctor [BraidedCategory C] (L : C) :
 
 /-- `R𝓗om(-, R𝓗om(L, Z)) ≅ R𝓗om(- ⊗ L, Z)`, natural in the contravariant variable. -/
 def dualIntoIhomIso [BraidedCategory C] (L Z : C) :
-    dualInto ((ihom L).obj Z) ≅ (MonoidalCategory.tensorRight L).op ⋙ dualInto Z :=
+    CategoryTheory.MonoidalClosed.dualInto ((ihom L).obj Z) ≅ (MonoidalCategory.tensorRight L).op ⋙ CategoryTheory.MonoidalClosed.dualInto Z :=
   NatIso.ofComponents (fun K => ((ihomIhomIsoBifunctor L).app K).app Z)
     (fun φ => NatTrans.congr_app ((ihomIhomIsoBifunctor L).hom.naturality φ) Z)
 
 /-- `R𝓗om(-, ω ⊗ N) ≅ R𝓗om(-, ω) ⊗ N` for an invertible `N`, natural in the contravariant
 variable. -/
-def dualIntoTensorRightIso (ω : C) {N : C} (h : HasInverse N) :
-    dualInto (ω ⊗ N) ≅ dualInto ω ⋙ MonoidalCategory.tensorRight N :=
+def dualIntoTensorRightIso (ω : C) {N : C} (h : CategoryTheory.MonoidalCategory.HasInverse N) :
+    CategoryTheory.MonoidalClosed.dualInto (ω ⊗ N) ≅ CategoryTheory.MonoidalClosed.dualInto ω ⋙ MonoidalCategory.tensorRight N :=
   NatIso.ofComponents (fun K => ((ihomTensorRightCommBifunctor h).app K).app ω)
     (fun φ => NatTrans.congr_app ((ihomTensorRightCommBifunctor h).hom.naturality φ) ω)
 
@@ -115,18 +115,18 @@ variable {C : Type u₁} [Category.{v₁} C] [MonoidalCategory C] [MonoidalClose
 `R𝓗om(P R𝓗om(-, ω_Y'), ω_X') ≅ R𝓗om(P R𝓗om(-, ω_Y), ω_X)`
 
 as functors. -/
-def dualConjTwistIso (P : D ⥤ C) {N : D} (hN : HasInverse N)
+def dualConjTwistIso (P : D ⥤ C) {N : D} (hN : CategoryTheory.MonoidalCategory.HasInverse N)
     (μ : MonoidalCategory.tensorRight N ⋙ P ≅ P ⋙ MonoidalCategory.tensorRight (P.obj N))
     {ωY ωY' : D} (ε : ωY ≅ ωY' ⊗ N) {ωX ωX' : C} (κ : ωX' ≅ (ihom (P.obj N)).obj ωX) :
-    dualConj (dualInto ωX') (dualInto ωY') P ≅ dualConj (dualInto ωX) (dualInto ωY) P :=
-  Functor.isoWhiskerLeft ((dualInto ωY').rightOp ⋙ P.op)
+    CategoryTheory.dualConj (CategoryTheory.MonoidalClosed.dualInto ωX') (CategoryTheory.MonoidalClosed.dualInto ωY') P ≅ CategoryTheory.dualConj (CategoryTheory.MonoidalClosed.dualInto ωX) (CategoryTheory.MonoidalClosed.dualInto ωY) P :=
+  Functor.isoWhiskerLeft ((CategoryTheory.MonoidalClosed.dualInto ωY').rightOp ⋙ P.op)
       (dualIntoMapIso κ ≪≫ dualIntoIhomIso (P.obj N) ωX) ≪≫
-    Functor.isoWhiskerLeft (dualInto ωY').rightOp
-      (Functor.isoWhiskerRight (NatIso.op μ) (dualInto ωX)) ≪≫
+    Functor.isoWhiskerLeft (CategoryTheory.MonoidalClosed.dualInto ωY').rightOp
+      (Functor.isoWhiskerRight (NatIso.op μ) (CategoryTheory.MonoidalClosed.dualInto ωX)) ≪≫
     Functor.isoWhiskerRight
-      ((Functor.rightOpComp (dualInto ωY') (MonoidalCategory.tensorRight N)).symm ≪≫
+      ((Functor.rightOpComp (CategoryTheory.MonoidalClosed.dualInto ωY') (MonoidalCategory.tensorRight N)).symm ≪≫
         natIsoRightOp (dualIntoMapIso ε ≪≫ dualIntoTensorRightIso ωY' hN).symm)
-      (P.op ⋙ dualInto ωX)
+      (P.op ⋙ CategoryTheory.MonoidalClosed.dualInto ωX)
 
 end Abstract
 
@@ -154,14 +154,14 @@ variable [IsLocallyNoetherian Y] {ωY ωY' : Std Y}
 /-- For dualizing complexes `ω_Y`, `ω_Y'` the object `R𝓗om(ω_Y', ω_Y)` is invertible
 ([Stacks, Tag 0ATP]); a chosen inverse. -/
 def dualizingHomHasInverse (hωY : IsDualizing ωY) (hωY' : IsDualizing ωY') :
-    HasInverse ((ihom ωY').obj ωY) :=
+    CategoryTheory.MonoidalCategory.HasInverse ((ihom ωY').obj ωY) :=
   Classical.choice (isInvertible_derivedSheafHom_of_isDualizingComplex ωY' ωY hωY' hωY)
 
 /-- `ω_Y ≅ ω_Y' ⊗ R𝓗om(ω_Y', ω_Y)` for dualizing complexes, the evaluation of
 [Stacks, Tag 0ATP] followed by the symmetry. -/
 def dualizingHomTensorIso (hωY : IsDualizing ωY) (hωY' : IsDualizing ωY') :
     ωY ≅ ωY' ⊗ (ihom ωY').obj ωY :=
-  (@asIso _ _ _ _ (RingedSite.derivedSheafHomCounit (Stacks.SheafOfModules.ringedSite Y.sheaf)
+  (@asIso _ _ _ _ (AlgebraicGeometry.RingedSite.derivedSheafHomCounit (Stacks.SheafOfModules.ringedSite Y.sheaf)
     ωY' ωY) (isIso_derivedSheafHomCounit_of_isDualizingComplex ωY' ωY hωY' hωY)).symm ≪≫
     β_ _ _
 

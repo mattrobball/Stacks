@@ -73,17 +73,17 @@ The target is arbitrary because the inductive step of the second proof of Stacks
 Tag 04DZ reaches the surjective case only after restricting the target to the open image of `U`,
 which is not affine. -/
 def EssSurjEtalePullbackSurjectiveBounded (n : ℕ) : Prop :=
-  ∀ {X Y : Scheme.{u}} (f : X ⟶ Y), UniversalHomeomorphism f →
+  ∀ {X Y : Scheme.{u}} (f : X ⟶ Y), AlgebraicGeometry.UniversalHomeomorphism f →
     ∀ (U : Scheme.{u}) (p : U ⟶ X), Etale p → IsAffine U → IsAffineHom p → Surjective p →
-      BoundsFiberDegrees p (n : ℤ) →
-        ∃ (V : Scheme.{u}) (q : V ⟶ Y) (_ : Etale q) (e : pullback q f ≅ U),
+      AlgebraicGeometry.BoundsFiberDegrees p (n : ℤ) →
+        ∃ (V : Scheme.{u}) (q : V ⟶ Y) (_ : Etale q) (e : Limits.pullback q f ≅ U),
           e.hom ≫ p = pullback.snd q f
 
 variable {X Y : Scheme.{u}}
 
 /-- The open subscheme of `Y` which corresponds, under a universal homeomorphism `f : X ⟶ Y`, to
 the open image of a morphism `p` étale over `X`. -/
-private def imageOpens (f : X ⟶ Y) [UniversalHomeomorphism f] {U : Scheme.{u}} (p : U ⟶ X)
+private def imageOpens (f : X ⟶ Y) [AlgebraicGeometry.UniversalHomeomorphism f] {U : Scheme.{u}} (p : U ⟶ X)
     [Etale p] : Y.Opens :=
   ⟨f.base '' Set.range p.base,
     (EtaleCohomology.isHomeomorph_base_of_universalHomeomorphism f).isOpenMap _
@@ -91,7 +91,7 @@ private def imageOpens (f : X ⟶ Y) [UniversalHomeomorphism f] {U : Scheme.{u}}
 
 /-- The inverse image of `Stacks.Etale.imageOpens` is the open image of `p`, because `f` is
 injective on points. -/
-private lemma coe_preimage_imageOpens (f : X ⟶ Y) [UniversalHomeomorphism f] {U : Scheme.{u}}
+private lemma coe_preimage_imageOpens (f : X ⟶ Y) [AlgebraicGeometry.UniversalHomeomorphism f] {U : Scheme.{u}}
     (p : U ⟶ X) [Etale p] :
     ((f ⁻¹ᵁ imageOpens f p : X.Opens) : Set X) = Set.range p.base :=
   Set.preimage_image_eq _
@@ -127,9 +127,9 @@ theorem essSurjAffineEtalePullbackBounded_of_surjectiveBounded (n : ℕ)
     exact huu
   have hsqU : IsPullback (𝟙 U) pT p (f ⁻¹ᵁ T).ι :=
     IsPullback.of_horiz_isIso_mono ⟨by rw [Category.id_comp, hpT]⟩
-  have hpTdeg : BoundsFiberDegrees pT (n : ℤ) :=
+  have hpTdeg : AlgebraicGeometry.BoundsFiberDegrees pT (n : ℤ) :=
     MorphismProperty.IsStableUnderBaseChange.of_isPullback
-      (P := fun {_ _ : Scheme.{u}} (k : _ ⟶ _) ↦ BoundsFiberDegrees k (n : ℤ)) hsqU hdeg
+      (P := fun {_ _ : Scheme.{u}} (k : _ ⟶ _) ↦ AlgebraicGeometry.BoundsFiberDegrees k (n : ℤ)) hsqU hdeg
   obtain ⟨V, q, hq, e, he⟩ := h (f ∣_ T) (universalHomeomorphism_morphismRestrict f T) U pT
     hpTet hU hpTaff hpTsurj hpTdeg
   have hsq : IsPullback (pullback.fst q (f ∣_ T))

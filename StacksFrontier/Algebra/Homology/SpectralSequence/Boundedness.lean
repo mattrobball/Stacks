@@ -22,6 +22,7 @@ many nonzero terms in each total degree on some page has an infinity page at eve
 
 @[expose] public section
 
+namespace Stacks
 section
 
 /-
@@ -33,7 +34,7 @@ We define when such a spectral sequence is regular, coregular, bounded, bounded
 below, and bounded above.
 -/
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory CategoryTheory.Limits
 
 variable {C : Type*} [Category C] [Abelian C] {r₀ : ℤ}
 
@@ -100,61 +101,62 @@ The first two rest on `Z_add_one_eq_iff` and `B_add_one_eq_iff`, valid for any s
 `B_{r+1} = B_r` exactly when the differential into it does.
 -/
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory CategoryTheory.Limits
 
 namespace CategoryTheory.SpectralSequence
+open scoped _root_.CategoryTheory.SpectralSequence
 
 variable {C : Type*} [Category C] [Abelian C] {ι : Type*} {c : ℤ → ComplexShape ι} {r₀ : ℤ}
   (E : SpectralSequence C c r₀) (pq : ι)
 
 /-- `Z_{r+1} = Z_r` if and only if the differential of `E_r` out of `pq` vanishes. -/
 lemma Z_add_one_eq_iff (r : ℤ) (hr : r₀ ≤ r) :
-    E.Z pq (r + 1) = E.Z pq r ↔ (E.page r).d pq ((c r).next pq) = 0 := by
+    (CategoryTheory.SpectralSequence.Z E pq (r + 1)) = (CategoryTheory.SpectralSequence.Z E pq r) ↔ (E.page r).d pq ((c r).next pq) = 0 := by
   constructor
   · intro h
-    rw [E.Z_add_one pq r hr, Subobject.pullback_kernelSubobject] at h
-    have htop : kernelSubobject (E.q pq r hr ≫ (E.page r).d pq ((c r).next pq)) = ⊤ :=
-      Subobject.map_obj_injective (E.Z pq r).arrow
+    rw [(Z_add_one E pq r hr), Subobject.pullback_kernelSubobject] at h
+    have htop : kernelSubobject ((CategoryTheory.SpectralSequence.q E pq r hr) ≫ (E.page r).d pq ((c r).next pq)) = ⊤ :=
+      Subobject.map_obj_injective ((CategoryTheory.SpectralSequence.Z E pq r)).arrow
         (by rw [h, Subobject.map_top, Subobject.mk_arrow])
-    have hzero : E.q pq r hr ≫ (E.page r).d pq ((c r).next pq) = 0 := by
-      rw [← cancel_epi (⊤ : Subobject (E.Z pq r : C)).arrow, comp_zero, ← htop,
+    have hzero : (CategoryTheory.SpectralSequence.q E pq r hr) ≫ (E.page r).d pq ((c r).next pq) = 0 := by
+      rw [← cancel_epi (⊤ : Subobject ((CategoryTheory.SpectralSequence.Z E pq r) : C)).arrow, comp_zero, ← htop,
         kernelSubobject_arrow_comp]
-    exact (cancel_epi (E.q pq r hr)).1 (by rw [hzero, comp_zero])
+    exact (cancel_epi ((CategoryTheory.SpectralSequence.q E pq r hr))).1 (by rw [hzero, comp_zero])
   · intro h
-    have : E.HasEdgeEpiAt pq r := ⟨hr, fun pq' => by
+    have : (HasEdgeEpiAt E pq r) := ⟨hr, fun pq' => by
       by_cases hrel : (c r).Rel pq pq'
       · rwa [← (c r).next_eq' hrel]
       · exact (E.page r).shape _ _ hrel⟩
-    exact E.Z_add_one_of_hasEdgeEpiAt pq r
+    exact (Z_add_one_of_hasEdgeEpiAt E pq r)
 
 /-- `B_{r+1} = B_r` if and only if the differential of `E_r` into `pq` vanishes. -/
 lemma B_add_one_eq_iff (r : ℤ) (hr : r₀ ≤ r) :
-    E.B pq (r + 1) = E.B pq r ↔ (E.page r).d ((c r).prev pq) pq = 0 := by
+    (B E pq (r + 1)) = (B E pq r) ↔ (E.page r).d ((c r).prev pq) pq = 0 := by
   constructor
   · intro h
-    rw [E.B_add_one pq r hr, ← E.map_kernelSubobject_q pq r hr] at h
-    have h' := Abelian.Subobject.pullback_obj_injective_of_epi (E.q pq r hr)
-      ((Subobject.map_obj_injective (E.Z pq r).arrow h).trans (Subobject.pullback_bot _).symm)
+    rw [(B_add_one E pq r hr), ← (map_kernelSubobject_q E pq r hr)] at h
+    have h' := Abelian.Subobject.pullback_obj_injective_of_epi ((CategoryTheory.SpectralSequence.q E pq r hr))
+      ((Subobject.map_obj_injective ((CategoryTheory.SpectralSequence.Z E pq r)).arrow h).trans (Subobject.pullback_bot _).symm)
     rw [← Subobject.bot_factors_iff_zero, ← h']
     simpa using imageSubobject_factors_comp_self ((E.page r).d ((c r).prev pq) pq) (𝟙 _)
   · intro h
-    have : E.HasEdgeMonoAt pq r := ⟨hr, fun pq' => by
+    have : (HasEdgeMonoAt E pq r) := ⟨hr, fun pq' => by
       by_cases hrel : (c r).Rel pq' pq
       · rwa [← (c r).prev_eq' hrel]
       · exact (E.page r).shape _ _ hrel⟩
-    exact E.B_add_one_of_hasEdgeMonoAt pq r
+    exact (B_add_one_of_hasEdgeMonoAt E pq r)
 
 /-- A position that vanishes on the page `E_{r₀}` vanishes on every later page. -/
 private lemma isZero_page_X_of_isZero (r : ℤ) (hr : r₀ ≤ r) (h : IsZero ((E.page r₀).X pq)) :
     IsZero ((E.page r).X pq) :=
-  (IsZero.of_epi (cokernel.π _) (IsZero.of_mono (E.Z pq r).arrow h)).of_iso
-    (E.pageIsoSubquotient pq r hr)
+  (IsZero.of_epi (cokernel.π _) (IsZero.of_mono ((CategoryTheory.SpectralSequence.Z E pq r)).arrow h)).of_iso
+    ((pageIsoSubquotient E pq r hr))
 
 end CategoryTheory.SpectralSequence
 
 namespace CohomologicalSpectralSequence
 
-open SpectralSequence
+open SpectralSequence _root_.Stacks.CategoryTheory.SpectralSequence
 
 variable {C : Type*} [Category C] [Abelian C] {r₀ : ℤ} (E : CohomologicalSpectralSequence C r₀)
 
@@ -173,32 +175,32 @@ private lemma eq_of_succ_eq_above {α : Type*} (b : ℤ) (f : ℤ → α)
 eventually constant. -/
 @[stacks 0BDV "(1)"]
 theorem isRegularChainComplex_iff_Z_eventually_constant :
-    IsRegularChainComplex E ↔ ∀ p q : ℤ, ∃ b : ℤ, ∀ r, b ≤ r → E.Z (p, q) r = E.Z (p, q) b := by
+    IsRegularChainComplex E ↔ ∀ p q : ℤ, ∃ b : ℤ, ∀ r, b ≤ r → (CategoryTheory.SpectralSequence.Z E (p, q) r) = (CategoryTheory.SpectralSequence.Z E (p, q) b) := by
   refine ⟨fun hReg p q ↦ ?_, fun hZ p q ↦ ?_⟩
   · obtain ⟨b, hb⟩ := hReg p q
     refine ⟨max r₀ b, eq_of_succ_eq_above _ _ fun r hr ↦ ?_⟩
-    rw [E.Z_add_one_eq_iff (p, q) r (le_of_max_le_left hr),
+    rw [(CategoryTheory.SpectralSequence.Z_add_one_eq_iff E (p, q) r (le_of_max_le_left hr)),
       ComplexShape.next_eq' _ (j := (p + r, q + (1 - r))) rfl]
     exact hb r (le_of_max_le_left hr) (le_of_max_le_right hr)
   · obtain ⟨b, hb⟩ := hZ p q
     refine ⟨b, fun r hr hbr ↦ ?_⟩
     rw [← ComplexShape.next_eq' (ComplexShape.up' ((r, 1 - r) : ℤ × ℤ)) (i := (p, q))
-        (j := (p + r, q + (1 - r))) rfl, ← E.Z_add_one_eq_iff (p, q) r hr, hb r hbr,
+        (j := (p + r, q + (1 - r))) rfl, ← (CategoryTheory.SpectralSequence.Z_add_one_eq_iff E (p, q) r hr), hb r hbr,
       hb (r + 1) (by lia)]
 
 /-- Part (2): the spectral sequence is coregular iff for all `p, q` the boundaries `B_r^{p,q}`
 are eventually constant. -/
 @[stacks 0BDV "(2)"]
 theorem isCoregular_iff_B_eventually_constant :
-    IsCoregular E ↔ ∀ p q : ℤ, ∃ b : ℤ, ∀ r, b ≤ r → E.B (p, q) r = E.B (p, q) b := by
+    IsCoregular E ↔ ∀ p q : ℤ, ∃ b : ℤ, ∀ r, b ≤ r → (B E (p, q) r) = (B E (p, q) b) := by
   refine ⟨fun hCo p q ↦ ?_, fun hB p q ↦ ?_⟩
   · obtain ⟨b, hb⟩ := hCo p q
     refine ⟨max r₀ b, eq_of_succ_eq_above _ _ fun r hr ↦ ?_⟩
-    rw [E.B_add_one_eq_iff (p, q) r (le_of_max_le_left hr), prev_eq]
+    rw [(CategoryTheory.SpectralSequence.B_add_one_eq_iff E (p, q) r (le_of_max_le_left hr)), prev_eq]
     exact hb r (le_of_max_le_left hr) (le_of_max_le_right hr)
   · obtain ⟨b, hb⟩ := hB p q
     refine ⟨b, fun r hr hbr ↦ ?_⟩
-    rw [← prev_eq, ← E.B_add_one_eq_iff (p, q) r hr, hb r hbr, hb (r + 1) (by lia)]
+    rw [← prev_eq, ← (CategoryTheory.SpectralSequence.B_add_one_eq_iff E (p, q) r hr), hb r hbr, hb (r + 1) (by lia)]
 
 /-- Part (3): the spectral sequence is bounded iff it is both bounded below and bounded
 above. -/
@@ -226,7 +228,7 @@ theorem isRegularChainComplex_of_isBoundedBelow (h : IsBoundedBelow E) :
   intro p q
   obtain ⟨b, hb⟩ := h (p + q + 1)
   refine ⟨b - p, fun r hr hbr ↦ ?_⟩
-  refine IsZero.eq_of_tgt (E.isZero_page_X_of_isZero _ r hr ?_) _ _
+  refine IsZero.eq_of_tgt ((CategoryTheory.SpectralSequence.isZero_page_X_of_isZero E _ r hr) ?_) _ _
   simpa [show p + q + 1 - (p + r) = q + (1 - r) by ring] using hb (p + r) (by lia)
 
 /-- Part (5): if the spectral sequence is bounded above, then it is coregular. -/
@@ -235,7 +237,7 @@ theorem isCoregular_of_isBoundedAbove (h : IsBoundedAbove E) : IsCoregular E := 
   intro p q
   obtain ⟨b, hb⟩ := h (p + q - 1)
   refine ⟨p - b, fun r hr hbr ↦ ?_⟩
-  refine IsZero.eq_of_src (E.isZero_page_X_of_isZero _ r hr ?_) _ _
+  refine IsZero.eq_of_src ((CategoryTheory.SpectralSequence.isZero_page_X_of_isZero E _ r hr) ?_) _ _
   simpa [show p + q - 1 - (p - r) = q + r - 1 by ring] using hb (p - r) (by lia)
 
 end CohomologicalSpectralSequence
@@ -265,7 +267,7 @@ public lemma CategoryTheory.SpectralSequence.hasPageInfinityAt_of_finite_page
     {A : Type*} [Category* A] [Abelian A]
     {r₀ : ℤ} (E : CohomologicalSpectralSequence A r₀) (r₁ : ℤ) (hr₁ : r₀ ≤ r₁)
     (h : ∀ n : ℤ, {p : ℤ | ¬ IsZero ((E.page r₁ hr₁).X (p, n - p))}.Finite)
-    (pq : ℤ × ℤ) : E.HasPageInfinityAt pq := by
+    (pq : ℤ × ℤ) : (HasPageInfinityAt E pq) := by
   obtain ⟨p, q⟩ := pq
   obtain ⟨b₀, hb₀⟩ := (h (p + q - 1)).bddBelow
   obtain ⟨b₁, hb₁⟩ := (h (p + q + 1)).bddAbove
@@ -313,3 +315,4 @@ public lemma CategoryTheory.SpectralSequence.hasPageInfinityAt_of_finite_page
           · exact (E.page r).shape _ _ hr' }
 
 end
+end Stacks

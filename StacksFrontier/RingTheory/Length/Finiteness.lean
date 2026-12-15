@@ -44,6 +44,7 @@ length is killed by some power of `m`.
 
 @[expose] public section
 
+namespace Stacks
 open Module
 
 /-- An ideal kills a submodule `N` iff it kills `N` regarded as a module. -/
@@ -239,3 +240,5 @@ theorem length_lt_top_of_pow_smul_eq_bot
     Module.length R M < ⊤ :=
   length_lt_top_of_pow_smul_top m hm n hn
 
+end
+end Stacks

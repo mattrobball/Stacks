@@ -76,6 +76,7 @@ numbering of the monomials.
 * [Stacks Project, Section 17.21](https://stacks.math.columbia.edu/tag/01CF)
 -/
 
+namespace Stacks
 @[expose] public section
 
 open scoped TensorProduct
@@ -252,3 +253,4 @@ theorem exteriorPower_finiteFreePresentation {R : Type*} [CommRing R]
     exterior_power_presentation g f hf hexact k⟩
 
 end
+end Stacks

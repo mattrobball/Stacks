@@ -18,9 +18,10 @@ of its own site, and the fibre of a sheaf at it is its value at the point.
 * `CategoryTheory.PointSimplicialSite.isFlatMap_of_flat_app`: flatness on the point.
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
@@ -157,3 +158,4 @@ end
 end CategoryTheory.PointSimplicialSite
 
 end
+end Stacks

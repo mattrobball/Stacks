@@ -17,14 +17,14 @@ induction, generic over both inputs.
 @[expose] public noncomputable section
 
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits TopologicalSpace
-open Stacks.Chow AlgebraicGeometry.TorFormula
+open Stacks.Chow _root_.Stacks.AlgebraicGeometry.TorFormula
 
 universe u
 
 namespace Stacks.Intersection.RationalEquivalenceProduct
 
 variable (C : ChowSituation.{u}) {X : Scheme.{u}} (p : X ⟶ C.S) [LocallyOfFiniteType p]
-  [IsLocallyNoetherian X] [CompactSpace X] [DecidableEq X] (hX : IsRegular X)
+  [IsLocallyNoetherian X] [CompactSpace X] [DecidableEq X] (hX : AlgebraicGeometry.IsRegular X)
 
 /-- **The induction on the excess.** Let `𝒯` be a family of closed subsets of dimension at most
 `r`, `α` a cycle, and `R` the rationally trivial `g`-cycles. Suppose
@@ -40,13 +40,13 @@ theorem torFormulaCycleIntersectionProduct_single_mem_ratCycles_of_induction (g 
     (α : AlgebraicCycle X ℤ) (𝒯 : Set (Set X))
     (h𝒯 : ∀ T ∈ 𝒯, topologicalKrullDim ↥T ≤ (r : WithBot ℕ∞))
     (hbase : ∀ z : X, topologicalKrullDim (closure ({z} : Set X)) = (s : WithBot ℕ∞) →
-      AlgebraicCycle.IntersectProperly α (Function.locallyFinsuppWithin.single z 1) →
+      AlgebraicGeometry.AlgebraicCycle.IntersectProperly α (Function.locallyFinsuppWithin.single z 1) →
       (∀ T ∈ 𝒯, topologicalKrullDim ↥(closure ({z} : Set X) ∩ T) + (n : WithBot ℕ∞) ≤
         ((s + r : ℕ) : WithBot ℕ∞)) →
       torFormulaCycleIntersectionProduct C p hX g α
         (Function.locallyFinsuppWithin.single z 1) ∈ ratCycles C p g)
     (hstep : ∀ (m : ℕ) (z : X), topologicalKrullDim (closure ({z} : Set X)) = (s : WithBot ℕ∞) →
-      AlgebraicCycle.IntersectProperly α (Function.locallyFinsuppWithin.single z 1) →
+      AlgebraicGeometry.AlgebraicCycle.IntersectProperly α (Function.locallyFinsuppWithin.single z 1) →
       (∀ T ∈ 𝒯, topologicalKrullDim ↥(closure ({z} : Set X) ∩ T) + (n : WithBot ℕ∞) ≤
         ((s + r + (m + 1) : ℕ) : WithBot ℕ∞)) →
       ¬ (∀ T ∈ 𝒯, topologicalKrullDim ↥(closure ({z} : Set X) ∩ T) + (n : WithBot ℕ∞) ≤
@@ -56,11 +56,11 @@ theorem torFormulaCycleIntersectionProduct_single_mem_ratCycles_of_induction (g 
           γ - ∑ j ∈ S, c j • Function.locallyFinsuppWithin.single (w j) 1 ∧
         torFormulaCycleIntersectionProduct C p hX g α γ ∈ ratCycles C p g ∧
         ∀ j ∈ S, topologicalKrullDim (closure ({w j} : Set X)) = (s : WithBot ℕ∞) ∧
-          AlgebraicCycle.IntersectProperly α (Function.locallyFinsuppWithin.single (w j) 1) ∧
+          AlgebraicGeometry.AlgebraicCycle.IntersectProperly α (Function.locallyFinsuppWithin.single (w j) 1) ∧
           ∀ T ∈ 𝒯, topologicalKrullDim ↥(closure ({w j} : Set X) ∩ T) + (n : WithBot ℕ∞) ≤
             ((s + r + m : ℕ) : WithBot ℕ∞))
     (z : X) (hz : topologicalKrullDim (closure ({z} : Set X)) = (s : WithBot ℕ∞))
-    (hαz : AlgebraicCycle.IntersectProperly α (Function.locallyFinsuppWithin.single z 1)) :
+    (hαz : AlgebraicGeometry.AlgebraicCycle.IntersectProperly α (Function.locallyFinsuppWithin.single z 1)) :
     torFormulaCycleIntersectionProduct C p hX g α (Function.locallyFinsuppWithin.single z 1) ∈
       ratCycles C p g := by
   -- every subvariety has excess at most `n`
@@ -75,7 +75,7 @@ theorem torFormulaCycleIntersectionProduct_single_mem_ratCycles_of_induction (g 
         rw [← Nat.cast_add]
         exact_mod_cast (by omega : r + n ≤ s + r + n)
   have key : ∀ m : ℕ, ∀ z : X, topologicalKrullDim (closure ({z} : Set X)) = (s : WithBot ℕ∞) →
-      AlgebraicCycle.IntersectProperly α (Function.locallyFinsuppWithin.single z 1) →
+      AlgebraicGeometry.AlgebraicCycle.IntersectProperly α (Function.locallyFinsuppWithin.single z 1) →
       (∀ T ∈ 𝒯, topologicalKrullDim ↥(closure ({z} : Set X) ∩ T) + (n : WithBot ℕ∞) ≤
         ((s + r + m : ℕ) : WithBot ℕ∞)) →
       torFormulaCycleIntersectionProduct C p hX g α

@@ -109,14 +109,14 @@ variable {X S : Scheme.{u}} (f : X ⟶ S) (F : X.Modules)
 /-- **Higher direct images vanish in negative degrees**: `R ᵖ f_* F = 0` for `p < 0`. This needs
 no hypothesis on the morphism `f` nor on the module `F`. -/
 theorem isZero_higherDirectImage_of_neg (p : ℤ) (hp : p < 0) :
-    IsZero (((Scheme.Modules.pushforward f).rightDerivedPlus p).obj F) :=
+    IsZero (((CategoryTheory.Functor.rightDerivedPlus (Scheme.Modules.pushforward f) p)).obj F) :=
   Stacks.RightDerivedPlus.isZero_rightDerivedPlus_obj _ p hp F
 
 /-- **Higher direct images are quasi-coherent in negative degrees**, for trivial reasons: they
 vanish. This is the part of [Stacks, Tag 01XJ] part (1) that holds with no hypothesis on `f` or
 on `F`. -/
 theorem isQuasicoherent_higherDirectImage_of_neg (p : ℤ) (hp : p < 0) :
-    (((Scheme.Modules.pushforward f).rightDerivedPlus p).obj F).IsQuasicoherent :=
+    (((CategoryTheory.Functor.rightDerivedPlus (Scheme.Modules.pushforward f) p)).obj F).IsQuasicoherent :=
   isQuasicoherent_of_isZero (R := S.ringCatSheaf) (isZero_higherDirectImage_of_neg f F p hp)
 
 /-- **The zeroth higher direct image is the pushforward**: `R ⁰ f_* F ≅ f_* F`.
@@ -124,7 +124,7 @@ theorem isQuasicoherent_higherDirectImage_of_neg (p : ℤ) (hp : p < 0) :
 The pushforward functor on sheaves of modules over schemes is a right adjoint, hence left exact,
 so it agrees with its own zeroth right derived functor by [Stacks, Tag 05TD] part (3). -/
 noncomputable def higherDirectImageZeroIso :
-    ((Scheme.Modules.pushforward f).rightDerivedPlus 0).obj F ≅
+    ((CategoryTheory.Functor.rightDerivedPlus (Scheme.Modules.pushforward f) 0)).obj F ≅
       (Scheme.Modules.pushforward f).obj F :=
   Stacks.RightDerivedPlus.rightDerivedPlusZeroObjIso _ F
 
@@ -132,7 +132,7 @@ noncomputable def higherDirectImageZeroIso :
 `isQuasicoherent_higherDirectImage_of_neg`, this reduces [Stacks, Tag 01XJ] part (1) to
 [Stacks, Tag 01LC] in degree `0` and to the degrees `p > 0`. -/
 theorem isQuasicoherent_higherDirectImage_zero_iff :
-    (((Scheme.Modules.pushforward f).rightDerivedPlus 0).obj F).IsQuasicoherent ↔
+    (((CategoryTheory.Functor.rightDerivedPlus (Scheme.Modules.pushforward f) 0)).obj F).IsQuasicoherent ↔
       ((Scheme.Modules.pushforward f).obj F).IsQuasicoherent :=
   (SheafOfModules.isQuasicoherent S.ringCatSheaf).prop_iff_of_iso (higherDirectImageZeroIso f F)
 

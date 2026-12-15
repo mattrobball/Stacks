@@ -46,6 +46,7 @@ fiber, here identified with the presheaf stalk).
 
 @[expose] public section
 
+namespace Stacks
 open CategoryTheory TopCat Presheaf
 
 
@@ -57,21 +58,21 @@ pass to a local representative `s : F V` of `t` provided by the sheafification
 construction, and check that both sides return that representative's germ. -/
 private lemma stalkToFiber_comp_stalkMap_toSheafify
     {X : TopCat} (F : Presheaf (Type u) X) (x : X) :
-    F.stalkToFiber x ≫ (stalkFunctor (Type u) x).map (toSheafify F) = 𝟙 _ := by
+    F.stalkToFiber x ≫ (stalkFunctor (Type u) x).map (_root_.TopCat.Presheaf.toSheafify F) = 𝟙 _ := by
   refine ConcreteCategory.hom_ext _ _ ?_
   intro g
   obtain ⟨U, hxU, t, rfl⟩ := F.sheafify.presheaf.exists_germ_eq g
-  change (stalkFunctor (Type u) x).map (toSheafify F)
+  change (stalkFunctor (Type u) x).map (_root_.TopCat.Presheaf.toSheafify F)
       (F.stalkToFiber x (F.sheafify.presheaf.germ U x hxU t)) =
       F.sheafify.presheaf.germ U x hxU t
   rw [show F.stalkToFiber x (F.sheafify.presheaf.germ U x hxU t) = t.val ⟨x, hxU⟩ from
         TopCat.stalkToFiber_germ (Sheafify.isLocallyGerm F) U x hxU t]
   obtain ⟨V, hxV, i, s, hs⟩ := t.property ⟨x, hxU⟩
   rw [show t.val ⟨x, hxU⟩ = F.germ V x hxV s by simpa using hs ⟨x, hxV⟩]
-  have hfun : (stalkFunctor (Type u) x).map (toSheafify F) (F.germ V x hxV s) =
-      F.sheafify.presheaf.germ V x hxV ((toSheafify F).app (Opposite.op V) s) :=
-    stalkFunctor_map_germ_apply V x hxV (toSheafify F) s
-  rw [hfun, show (toSheafify F).app (Opposite.op V) s = F.sheafify.presheaf.map i.op t from
+  have hfun : (stalkFunctor (Type u) x).map (_root_.TopCat.Presheaf.toSheafify F) (F.germ V x hxV s) =
+      F.sheafify.presheaf.germ V x hxV ((_root_.TopCat.Presheaf.toSheafify F).app (Opposite.op V) s) :=
+    stalkFunctor_map_germ_apply V x hxV (_root_.TopCat.Presheaf.toSheafify F) s
+  rw [hfun, show (_root_.TopCat.Presheaf.toSheafify F).app (Opposite.op V) s = F.sheafify.presheaf.map i.op t from
         Subtype.ext (funext fun y => (hs y).symm)]
   exact germ_res_apply F.sheafify.presheaf i x hxV t
 
@@ -81,9 +82,10 @@ and let `x : X`. The canonical map `F → F^#` induces an isomorphism of stalks
 @[stacks 007Z]
 theorem stalkFunctor_map_toSheafify_isIso
     {X : TopCat} (F : Presheaf (Type u) X) (x : X) :
-    IsIso ((stalkFunctor (Type u) x).map (toSheafify F)) := by
+    IsIso ((stalkFunctor (Type u) x).map (_root_.TopCat.Presheaf.toSheafify F)) := by
   have : IsIso (F.stalkToFiber x) := (F.sheafifyStalkIso x).isIso_hom
   have h := stalkToFiber_comp_stalkMap_toSheafify F x
   refine ⟨F.stalkToFiber x, ?_, h⟩
   rw [← IsIso.inv_eq_of_hom_inv_id h]
   simp
+end Stacks

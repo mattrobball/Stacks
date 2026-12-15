@@ -60,11 +60,13 @@ an answer.
 * [Stacks Project, Tag 07RD](https://stacks.math.columbia.edu/tag/07RD)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 namespace AlgebraicGeometry.FormalSpace
+open scoped _root_.AlgebraicGeometry
 
 universe u v
 
@@ -86,7 +88,7 @@ topologically nilpotent, so a high enough power of each lands in the open ideal.
 @[ega "0 7.1.3" "(i)"]
 private theorem isLocallyNilpotent_map_mk {K L : Ideal A}
     (hK : ∀ x ∈ K, IsTopologicallyNilpotent x) (hL : IsOpen (L : Set A)) :
-    (K.map (Ideal.Quotient.mk L)).IsLocallyNilpotent := by
+    (Ideal.IsLocallyNilpotent (K.map (Ideal.Quotient.mk L))) := by
   intro y hy
   obtain ⟨x, hx, rfl⟩ :=
     Ideal.mem_image_of_mem_map_of_surjective _ Ideal.Quotient.mk_surjective hy
@@ -152,7 +154,7 @@ private theorem generatedBy_of_le_source (P : FiniteTypeAlgebraSystem A I J) {r 
     exact hg₀surj.comp (MvPolynomial.map_surjective π hπsurj)
   -- the extended ideal is the kernel of the transition
   set Kloc : Ideal (A ⧸ J.ideal k) := (J.ideal i₀).map (Ideal.Quotient.mk (J.ideal k)) with hKloc
-  have hKlocnil : Kloc.IsLocallyNilpotent :=
+  have hKlocnil : (Ideal.IsLocallyNilpotent Kloc) :=
     isLocallyNilpotent_map_mk (J.weak i₀).2 (J.weak k).1
   have hext : extendedIdeal Kloc (P.B.obj (Opposite.op k)) = RingHom.ker t := by
     rw [P.transition_ker h, extendedIdeal, hKloc, Ideal.map_map, RingHom.algebraMap_toAlgebra]
@@ -235,3 +237,4 @@ McQuillan, is a question and is asserted nowhere."
 end AlgebraicGeometry.FormalSpace
 
 end
+end Stacks

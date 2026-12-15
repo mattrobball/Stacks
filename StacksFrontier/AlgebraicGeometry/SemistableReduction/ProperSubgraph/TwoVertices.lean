@@ -30,9 +30,11 @@ edge intersection numbers is one, two or three.
 
 @[expose] public section
 
-open Matrix
+namespace Stacks
+open _root_.Matrix
 
 namespace AlgebraicGeometry.NumericalType
+open scoped _root_.AlgebraicGeometry
 
 /-- The ordered rank-two configuration of type `A₂`. -/
 public abbrev IsA2Pair (T : NumericalType)
@@ -236,11 +238,11 @@ public lemma isTwoVertexConfiguration_or_swap (T : NumericalType)
         simp [A, a, wi, wj, hii, hjj, T.intersection_symm]
         ring
   have hxle : x ⬝ᵥ (A *ᵥ x) ≤ 0 :=
-    dotProduct_mulVec_nonpos_of_positive_kernel hA hoff hmpos hAm x
+    Stacks.Matrix.dotProduct_mulVec_nonpos_of_positive_kernel hA hoff hmpos hAm x
   have hxne : x ⬝ᵥ (A *ᵥ x) ≠ 0 := by
     intro hzero
     obtain ⟨c, hscale⟩ :=
-      (dotProduct_mulVec_eq_zero_iff_of_positive_kernel hA hoff hmpos hAm hconn).mp hzero
+      (Stacks.Matrix.dotProduct_mulVec_eq_zero_iff_of_positive_kernel hA hoff hmpos hAm hconn).mp hzero
     obtain ⟨k, hki, hkj⟩ := Fin.exists_ne_and_ne_of_two_lt i j hn
     have hxk : x k = 0 := by simp [x, hki, hkj]
     have hck : x k = c * m k := by simpa [m] using congrFun hscale k
@@ -311,3 +313,4 @@ public lemma isTwoVertexConfiguration_or_swap (T : NumericalType)
       ⟨_, rfl, by omega, hjj, by omega, by omega, by omega, by omega, by omega⟩))
 
 end AlgebraicGeometry.NumericalType
+end Stacks

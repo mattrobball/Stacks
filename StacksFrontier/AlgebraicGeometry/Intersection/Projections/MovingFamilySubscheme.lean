@@ -37,6 +37,7 @@ introduced — the subscheme is always written out as the subscheme of the vanis
 * [Stacks Project, Tag 0B1T](https://stacks.math.columbia.edu/tag/0B1T)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
 open AlgebraicGeometry CategoryTheory TopologicalSpace
@@ -86,3 +87,4 @@ public instance locallyOfFiniteType_vanishingIdeal_subschemeι_comp {Y : Scheme.
 end AlgebraicGeometry
 
 end
+end Stacks

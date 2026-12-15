@@ -70,11 +70,13 @@ than on the homotopy category.
 
 @[expose] public section
 
+namespace Stacks
 open CategoryTheory CategoryTheory.Limits CategoryTheory.Pretriangulated
-open CochainComplex.HomComplex
-open DGCategory.GradedSplitShortExact (connectingHom)
+open _root_.CochainComplex.HomComplex
+open _root_.Stacks.DGCategory.GradedSplitShortExact (connectingHom)
 
 namespace CochainComplex
+open scoped _root_.CochainComplex
 
 universe v u
 
@@ -102,19 +104,19 @@ splitting.** Mathlib's `CochainComplex.homOfDegreewiseSplit` is the right shift 
 `CochainComplex.gradedSplitOfDegreewiseSplit` is that same cocycle, so the two agree after the
 identification of Hom modules of axiom (B) — which is the right shift again. -/
 theorem cochain_ofHom_homOfDegreewiseSplit :
-    Cochain.ofHom (homOfDegreewiseSplit S σ) =
+    Cochain.ofHom (CochainComplex.homOfDegreewiseSplit S σ) =
       (dgShiftAxiomBIso B).toShift 1 S.X₃ S.X₁ 0
         (connectingHom (gradedSplitOfDegreewiseSplit S σ)) := by
   rw [connectingHom_gradedSplitOfDegreewiseSplit]
-  change _ = (cocycleOfDegreewiseSplit S σ).val.rightShift 1 0 (by omega)
+  change _ = (CochainComplex.cocycleOfDegreewiseSplit S σ).val.rightShift 1 0 (by omega)
   ext p
-  rw [Cochain.ofHom_v, homOfDegreewiseSplit_f,
+  rw [Cochain.ofHom_v, CochainComplex.homOfDegreewiseSplit_f,
     Cochain.rightShift_v _ _ _ _ _ _ _ _ rfl]
   simp
 
 /-- The same identity between closed degree-zero morphisms of `Comp^dg(B)`. -/
 theorem cocycle_ofHom_homOfDegreewiseSplit :
-    (Cocycle.ofHom (homOfDegreewiseSplit S σ) : (dgCategory B).Cocycle S.X₃ _) =
+    (Cocycle.ofHom (CochainComplex.homOfDegreewiseSplit S σ) : (dgCategory B).Cocycle S.X₃ _) =
       (dgShiftAxiomBIso B).connectingCocycle (gradedSplitOfDegreewiseSplit S σ) :=
   Subtype.ext (cochain_ofHom_homOfDegreewiseSplit S σ)
 
@@ -127,10 +129,10 @@ both sides; the third is `CochainComplex.cocycle_ofHom_homOfDegreewiseSplit`, th
 corrections cancelling by `CochainComplex.comp_eqToHom_congr`. -/
 theorem mapTriangle_triangleOfDegreewiseSplit :
     (cochainToComplexFunctor B ⋙ DGCategory.compToK (dgCategory B)).mapTriangle.obj
-        (triangleOfDegreewiseSplit S σ) =
+        (CochainComplex.triangleOfDegreewiseSplit S σ) =
       DGCategory.ShiftAxiomBIso.associatedKTriangle (dgShiftAxiomBIso B)
         (gradedSplitOfDegreewiseSplit S σ) := by
-  dsimp [Functor.mapTriangle, triangleOfDegreewiseSplit, Triangle.mk,
+  dsimp [Functor.mapTriangle, CochainComplex.triangleOfDegreewiseSplit, Triangle.mk,
     DGCategory.ShiftAxiomBIso.associatedKTriangle]
   congr 1
   simp only [Functor.commShiftIso_comp_hom_app, Functor.commShiftIso_eq_ofInduced,
@@ -151,13 +153,13 @@ descent along the homotopy quotient is compatible with the translations by
 `CategoryTheory.Quotient.lift.isLift`. -/
 noncomputable def comparisonMapTriangleIso (S : ShortComplex (CochainComplex B ℤ))
     (σ : ∀ n, (S.map (HomologicalComplex.eval B (ComplexShape.up ℤ) n)).Splitting) :
-    (homotopyCategoryComparisonFunctor B).mapTriangle.obj (trianglehOfDegreewiseSplit S σ) ≅
+    (homotopyCategoryComparisonFunctor B).mapTriangle.obj (CochainComplex.trianglehOfDegreewiseSplit S σ) ≅
       DGCategory.ShiftAxiomBIso.associatedKTriangle (dgShiftAxiomBIso B)
         (gradedSplitOfDegreewiseSplit S σ) :=
   ((Functor.mapTriangleCompIso (HomotopyCategory.quotient B (.up ℤ))
-      (homotopyCategoryComparisonFunctor B)).app (triangleOfDegreewiseSplit S σ)).symm ≪≫
+      (homotopyCategoryComparisonFunctor B)).app (CochainComplex.triangleOfDegreewiseSplit S σ)).symm ≪≫
     (Functor.mapTriangleIso (quotientCompComparisonIso B)).app
-      (triangleOfDegreewiseSplit S σ) ≪≫
+      (CochainComplex.triangleOfDegreewiseSplit S σ) ≪≫
     eqToIso (mapTriangle_triangleOfDegreewiseSplit S σ)
 
 /-- **The comparison functor of the two homotopy categories is exact.** Every distinguished
@@ -200,3 +202,4 @@ instance homotopyCategoryEquivalence_inverse_isTriangulated :
   inferInstance
 
 end CochainComplex
+end Stacks

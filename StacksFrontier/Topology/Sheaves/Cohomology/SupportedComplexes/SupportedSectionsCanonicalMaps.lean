@@ -102,8 +102,8 @@ existence statement resting on a chosen injective resolution.
 
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits Opposite TopologicalSpace
 open CategoryTheory.Pretriangulated
-open ExtensionByZeroModules
-open RingedSpaceModuleAdjunction
+open _root_.Stacks.ExtensionByZeroModules
+open _root_.Stacks.RingedSpaceModuleAdjunction
 open Stacks.Cohomology.RestrictionCover
 open Stacks.Cohomology.SectionsWithSupport (openComplement)
 open Stacks.SheafOfModules.SupportedSections
@@ -168,7 +168,7 @@ theorem isLeftDerivedFunctor_mapDerivedCategory_comp_of_exact {H : Type*} [Categ
       (HomotopyCategory.quasiIso B (ComplexShape.up ℤ)) :=
   (Functor.isLeftDerivedFunctor_iff_of_inverts _ _
     (MorphismProperty.IsInvertedBy.of_comp _ _
-      (Functor.isInvertedBy_mapHomotopyCategory_comp_Qh_of_exact G₀) _)).2 inferInstance
+      (CategoryTheory.Functor.isInvertedBy_mapHomotopyCategory_comp_Qh_of_exact G₀) _)).2 inferInstance
 
 /-- **A chosen derived adjunction, Stacks 09T5 for an exact left adjoint.** Let `G₀ ⊣ H₀` be an
 adjunction of additive functors between abelian categories with `G₀` exact, and let `RF` with
@@ -192,10 +192,10 @@ noncomputable def derivedAdjunctionOfExactLeftAdjoint (adj : G₀ ⊣ H₀)
     G₀.mapDerivedCategory ⊣ RF :=
   letI := isLeftDerivedFunctor_mapDerivedCategory_of_exact (G₀ := G₀)
   letI := isLeftDerivedFunctor_mapDerivedCategory_comp_of_exact (G₀ := G₀) RF
-  letI := Functor.isRightDerivedFunctor_comp_of_coresolutions
+  letI := CategoryTheory.Functor.isRightDerivedFunctor_comp_of_coresolutions
     (HomotopyCategory.quasiIso A (ComplexShape.up ℤ)) β G₀.mapDerivedCategory
     (exists_quasiIso_qh_map_bijective hres)
-  (Adjunction.mapHomotopyCategoryAdjunction adj (ComplexShape.up ℤ)).derived
+  (CategoryTheory.Adjunction.mapHomotopyCategoryAdjunction adj (ComplexShape.up ℤ)).derived
     (HomotopyCategory.quasiIso B (ComplexShape.up ℤ))
     (HomotopyCategory.quasiIso A (ComplexShape.up ℤ))
     G₀.mapDerivedCategoryFactorsh.hom β
@@ -216,14 +216,14 @@ theorem derivedAdjunctionOfExactLeftAdjoint_unit_app (adj : G₀ ⊣ H₀)
     (derivedAdjunctionOfExactLeftAdjoint adj RF β hres).unit.app
           (DerivedCategory.Qh.obj M) ≫ RF.map (G₀.mapDerivedCategoryFactorsh.hom.app M) =
       DerivedCategory.Qh.map
-          ((Adjunction.mapHomotopyCategoryAdjunction adj (ComplexShape.up ℤ)).unit.app M) ≫
+          ((CategoryTheory.Adjunction.mapHomotopyCategoryAdjunction adj (ComplexShape.up ℤ)).unit.app M) ≫
         β.app ((G₀.mapHomotopyCategory (ComplexShape.up ℤ)).obj M) :=
   have := isLeftDerivedFunctor_mapDerivedCategory_of_exact (G₀ := G₀)
   have := isLeftDerivedFunctor_mapDerivedCategory_comp_of_exact (G₀ := G₀) RF
-  have := Functor.isRightDerivedFunctor_comp_of_coresolutions
+  have := CategoryTheory.Functor.isRightDerivedFunctor_comp_of_coresolutions
     (HomotopyCategory.quasiIso A (ComplexShape.up ℤ)) β G₀.mapDerivedCategory
     (exists_quasiIso_qh_map_bijective hres)
-  (Adjunction.mapHomotopyCategoryAdjunction adj (ComplexShape.up ℤ)).derivedη_fac_app
+  (CategoryTheory.Adjunction.mapHomotopyCategoryAdjunction adj (ComplexShape.up ℤ)).derivedη_fac_app
     (HomotopyCategory.quasiIso B (ComplexShape.up ℤ))
     G₀.mapDerivedCategoryFactorsh.hom β M
 
@@ -248,7 +248,7 @@ theorem unit_eq_of_unit_app_eq (adj : G₀ ⊣ H₀)
       Ad.unit.app (DerivedCategory.Qh.obj M) ≫
           RF.map (G₀.mapDerivedCategoryFactorsh.hom.app M) =
         DerivedCategory.Qh.map
-            ((Adjunction.mapHomotopyCategoryAdjunction adj (ComplexShape.up ℤ)).unit.app M) ≫
+            ((CategoryTheory.Adjunction.mapHomotopyCategoryAdjunction adj (ComplexShape.up ℤ)).unit.app M) ≫
           β.app ((G₀.mapHomotopyCategory (ComplexShape.up ℤ)).obj M)) :
     Ad.unit = (derivedAdjunctionOfExactLeftAdjoint adj RF β hres).unit := by
   let _ := isLeftDerivedFunctor_mapDerivedCategory_comp_of_exact (G₀ := G₀) RF
@@ -304,7 +304,7 @@ theorem derivedPushforwardAdjunction_unit_app (X : RingedSpace.{u, u}) (Z : Set 
             ((modulePushforward
               (closedSubsetInclusion X Z)).mapDerivedCategoryFactorsh.hom.app M) =
       DerivedCategory.Qh.map
-          ((Adjunction.mapHomotopyCategoryAdjunction
+          ((CategoryTheory.Adjunction.mapHomotopyCategoryAdjunction
             (modulePushforward_supportedSectionsOnClosed_adjunction X Z hZ)
             (ComplexShape.up ℤ)).unit.app M) ≫
         (derivedSupportedSectionsOnClosedUnit X Z hZ).app
@@ -337,7 +337,7 @@ theorem unit_eq_derivedPushforwardAdjunction_unit (X : RingedSpace.{u, u}) (Z : 
               ((modulePushforward
                 (closedSubsetInclusion X Z)).mapDerivedCategoryFactorsh.hom.app M) =
           DerivedCategory.Qh.map
-              ((Adjunction.mapHomotopyCategoryAdjunction
+              ((CategoryTheory.Adjunction.mapHomotopyCategoryAdjunction
                 (modulePushforward_supportedSectionsOnClosed_adjunction X Z hZ)
                 (ComplexShape.up ℤ)).unit.app M) ≫
             (derivedSupportedSectionsOnClosedUnit X Z hZ).app

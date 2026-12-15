@@ -50,11 +50,13 @@ polynomial ring is generated in degree one.
 
 @[expose] public noncomputable section
 
-open CategoryTheory RingedSpaceModuleAdjunction
+namespace Stacks
+open _root_.CategoryTheory RingedSpaceModuleAdjunction
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] MvPolynomial.gradedAlgebra
 
@@ -115,7 +117,7 @@ public theorem twistingSheafPicardClass_eq_zsmul (m : ℤ) :
 
 /-- Pulling back twice sends the class of an invertible module to the class of its double
 pullback. -/
-private theorem pullbackClass_pullbackClass_picardClass {A B C : RingedSpace.{u, u}}
+private theorem pullbackClass_pullbackClass_picardClass {A B C : AlgebraicGeometry.RingedSpace.{u, u}}
     (f : A ⟶ B) (g : B ⟶ C)
     (L : SheafOfModules.{u} (Stacks.SheafOfModules.TensorSheafification.structureSheaf C.presheaf
       (Stacks.RingedSpace.structureIsSheaf C)))
@@ -130,8 +132,9 @@ private theorem pullbackClass_pullbackClass_picardClass {A B C : RingedSpace.{u,
     (Stacks.Picard.pullbackClass_classOf f _ _)
 
 namespace Scheme.IdealSheafData
+open scoped _root_.AlgebraicGeometry.Scheme _root_.AlgebraicGeometry.Scheme.IdealSheafData
 
-variable {X : Scheme.{u}} {D : X.IdealSheafData} {k}
+variable {X : AlgebraicGeometry.Scheme.{u}} {D : X.IdealSheafData} {k}
   {e : projectiveLineProj k ≅ D.subscheme}
 
 /-- **Pulled back to the projective line, `𝒪_X(E)` has the class of `𝒪(-1)`.** This is the
@@ -205,3 +208,4 @@ public theorem IsExceptionalCurveOfFirstKind.nonempty_pullback_negativeTwist_iso
 end Scheme.IdealSheafData
 
 end AlgebraicGeometry
+end Stacks

@@ -34,36 +34,38 @@ generally, for a ring map `φ : R ⟶ S` the twisted inverse image along `Spec(�
 -- global instances (see `StacksFrontier.Homology.DerivedCategory.LocallySmall`):
 -- `D(R)` for `R`-modules.
 -- `D(𝒪_X)` for a scheme.
+namespace Stacks
 attribute [local instance] ModuleCat.hasDerivedCategory
 attribute [local instance] AlgebraicGeometry.Scheme.Modules.hasDerivedCategory
 
 @[expose] public noncomputable section
 
 open Stacks.Duality (isQuasicoherent_homology_derivedPushforward_of_qcqs)
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- For a ring map `φ : R ⟶ S`, the derived direct image along `Spec(φ)` on the derived categories
 with quasi-coherent cohomology has a right adjoint ([Stacks, Tag 0A9E]). -/
 instance isLeftAdjoint_quasiCoherentDerivedPushforward_spec {R S : CommRingCat.{u}} (φ : R ⟶ S) :
-    (Stacks.Duality.quasiCoherentDerivedPushforward (Spec.map φ)
-      (isQuasicoherent_homology_derivedPushforward_of_qcqs (Spec.map φ))).IsLeftAdjoint :=
-  isLeftAdjoint_qcqsQuasiCoherentDerivedPushforward (Spec.map φ)
+    (Stacks.Duality.quasiCoherentDerivedPushforward (AlgebraicGeometry.Spec.map φ)
+      (isQuasicoherent_homology_derivedPushforward_of_qcqs (AlgebraicGeometry.Spec.map φ))).IsLeftAdjoint :=
+  isLeftAdjoint_qcqsQuasiCoherentDerivedPushforward (AlgebraicGeometry.Spec.map φ)
 
 /-- **[Stacks, Tag 0A9F] at the twisted inverse image.** For a homomorphism `φ : R ⟶ S` of
 commutative rings, the twisted inverse image `Spec(φ)^×` of [Stacks, Tag 0A9E] corresponds to
 `RHom_R(S, -)` under derived sheafification: `Spec(φ)^×(M~) ≅ RHom_R(S, M)~`, naturally in
 `M ∈ D(R)`. -/
 theorem twistedInverseImage_spec_isoDerivedHom {R S : CommRingCat.{u}} (φ : R ⟶ S) :
-    Nonempty (derivedTilde R ⋙ Stacks.Duality.twistedInverseImage (Spec.map φ)
-          (isQuasicoherent_homology_derivedPushforward_of_qcqs (Spec.map φ)) ≅
+    Nonempty (derivedTilde R ⋙ Stacks.Duality.twistedInverseImage (AlgebraicGeometry.Spec.map φ)
+          (isQuasicoherent_homology_derivedPushforward_of_qcqs (AlgebraicGeometry.Spec.map φ)) ≅
         Dualizing.AnyModel.derivedHom.{u, u, u, u, u} φ.hom ⋙ derivedTilde S) :=
   derivedTilde_comp_rightAdjoint_derivedQuasicoherentPushforwardIsoDerivedHom φ
-    (Stacks.Duality.twistedInverseImageAdjunction (Spec.map φ)
-      (isQuasicoherent_homology_derivedPushforward_of_qcqs (Spec.map φ)))
+    (Stacks.Duality.twistedInverseImageAdjunction (AlgebraicGeometry.Spec.map φ)
+      (isQuasicoherent_homology_derivedPushforward_of_qcqs (AlgebraicGeometry.Spec.map φ)))
 
 /-- **The twisted inverse image at the closed point of `Spec(A)` is `RHom_A(κ, -)`.** For
 `(A, 𝔪, κ)` a local ring and `j = Spec(A → κ)` the closed immersion of the closed point
@@ -71,13 +73,13 @@ theorem twistedInverseImage_spec_isoDerivedHom {R S : CommRingCat.{u}} (φ : R �
 theorem twistedInverseImage_residuePoint_isoDerivedHom (A : Type u) [CommRing A] [IsLocalRing A] :
     letI : (Stacks.Duality.quasiCoherentDerivedPushforward (Stacks.Blowup.residuePoint A)
         (isQuasicoherent_homology_derivedPushforward_of_qcqs
-          (Spec.map (CommRingCat.ofHom (IsLocalRing.residue A))))).IsLeftAdjoint :=
+          (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (IsLocalRing.residue A))))).IsLeftAdjoint :=
       isLeftAdjoint_quasiCoherentDerivedPushforward_spec
         (CommRingCat.ofHom (IsLocalRing.residue A))
     Nonempty (derivedTilde (CommRingCat.of A) ⋙
           Stacks.Duality.twistedInverseImage (Stacks.Blowup.residuePoint A)
             (isQuasicoherent_homology_derivedPushforward_of_qcqs
-              (Spec.map (CommRingCat.ofHom (IsLocalRing.residue A)))) ≅
+              (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (IsLocalRing.residue A)))) ≅
         Dualizing.AnyModel.derivedHom.{u, u, u, u, u} (IsLocalRing.residue A) ⋙
           derivedTilde (CommRingCat.of (IsLocalRing.ResidueField A))) :=
   twistedInverseImage_spec_isoDerivedHom (CommRingCat.ofHom (IsLocalRing.residue A))
@@ -85,3 +87,4 @@ theorem twistedInverseImage_residuePoint_isoDerivedHom (A : Type u) [CommRing A]
 end AlgebraicGeometry
 
 end
+end Stacks

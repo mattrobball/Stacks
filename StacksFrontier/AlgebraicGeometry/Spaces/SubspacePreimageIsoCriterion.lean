@@ -45,13 +45,15 @@ passed without first comparing it to the chosen pullback.
 * [Stacks Project, Tag 0AEV](https://stacks.math.columbia.edu/tag/0AEV)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe v u
 
 namespace CategoryTheory.Subfunctor
+open scoped _root_.CategoryTheory.Subfunctor
 
 /-- **The inverse image of a subfunctor maps isomorphically onto it when some fibre product of
 its inclusion has invertible first projection.**
@@ -63,7 +65,7 @@ theorem isIso_fromPreimage_of_isIso_of_isPullback {C : Type u} [Category.{v} C]
     {F G H : C ⥤ Type v} (W : Subfunctor G) (p : F ⟶ G)
     {q : H ⟶ W.toFunctor} {g : H ⟶ F} (hsq : IsPullback q g W.ι p) [IsIso q] :
     IsIso (W.fromPreimage p) := by
-  have hpre := W.isPullback_fromPreimage p
+  have hpre := (isPullback_fromPreimage W p)
   have hhom : (hsq.isoIsPullback _ _ hpre).hom ≫ W.fromPreimage p = q := by simp
   have heq : W.fromPreimage p = (hsq.isoIsPullback _ _ hpre).inv ≫ q :=
     (Iso.eq_inv_comp _).2 hhom
@@ -73,3 +75,4 @@ theorem isIso_fromPreimage_of_isIso_of_isPullback {C : Type u} [Category.{v} C]
 end CategoryTheory.Subfunctor
 
 end
+end Stacks

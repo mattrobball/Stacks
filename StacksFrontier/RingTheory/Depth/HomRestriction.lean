@@ -40,6 +40,7 @@ Rees theorem produces bounds it below directly.
 * [Stacks Project, Tag 0EY0](https://stacks.math.columbia.edu/tag/0EY0)
 -/
 
+namespace Stacks
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Abelian Pointwise
@@ -47,6 +48,7 @@ open CategoryTheory CategoryTheory.Abelian Pointwise
 universe u
 
 namespace Module
+open scoped _root_.Module
 
 /-- Let `(R, 𝔪)` be a Noetherian local ring and `M` a nonzero finite `R`-module. If every
 `R`-linear map `𝔪 → M` extends uniquely to `R`, that is, if restriction along `𝔪 ⊆ R` is a
@@ -96,3 +98,4 @@ public theorem two_le_depth_of_bijective_restrict_maximalIdeal {R : Type u} [Com
 end Module
 
 end
+end Stacks

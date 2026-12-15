@@ -64,11 +64,12 @@ requires it.
 * [Stacks Project, Lemma 36.39.1 (Tag 0FJX)](https://stacks.math.columbia.edu/tag/0FJX)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CochainComplex.DerivedExtensionScalars
-open scoped TensorProduct
-open TensorProduct.AlgebraTensorModule (cancelBaseChange)
+open _root_.CategoryTheory CochainComplex.DerivedExtensionScalars
+open scoped _root_.TensorProduct
+open _root_.TensorProduct.AlgebraTensorModule (cancelBaseChange)
 
 universe u
 
@@ -182,3 +183,4 @@ theorem detPresentationIso_detBaseChange_comp
 end TwoTermDeterminant
 
 end
+end Stacks

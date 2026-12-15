@@ -75,10 +75,10 @@ variable {T S X Y T' S' X' Y' : Type*} [Category* T] [Category* S] [Category* X]
   [UY.Additive] [PreservesFiniteLimits UY] [PreservesFiniteColimits UY]
   (aF : F ⋙ US ≅ UT ⋙ F₁) (aF' : F' ⋙ UX ≅ UY ⋙ F₁')
   (aG : G ⋙ UX ≅ US ⋙ G₁) (aG' : G' ⋙ UY ≅ UT ⋙ G₁')
-  (hF : ∀ I : T, Injective I → F₁.rightAcyclic (UT.obj I))
-  (hF' : ∀ I : Y, Injective I → F₁'.rightAcyclic (UY.obj I))
-  (hG : ∀ I : S, Injective I → G₁.rightAcyclic (US.obj I))
-  (hG' : ∀ I : T, Injective I → G₁'.rightAcyclic (UT.obj I))
+  (hF : ∀ I : T, Injective I → (CategoryTheory.Functor.rightAcyclic F₁ (UT.obj I)))
+  (hF' : ∀ I : Y, Injective I → (CategoryTheory.Functor.rightAcyclic F₁' (UY.obj I)))
+  (hG : ∀ I : S, Injective I → (CategoryTheory.Functor.rightAcyclic G₁ (US.obj I)))
+  (hG' : ∀ I : T, Injective I → (CategoryTheory.Functor.rightAcyclic G₁' (UT.obj I)))
   (τ : F ⋙ G ⟶ G' ⋙ F') (τ₁ : F₁ ⋙ G₁ ⟶ G₁' ⋙ F₁')
 
 /-- For exact `G`, the unit of `G.rightDerivedFunctorPlus` is an isomorphism. -/
@@ -91,16 +91,16 @@ instance isIso_rightDerivedFunctorPlusUnit_exactG₁ : IsIso G₁.rightDerivedFu
 /-- The unit exhibiting `(RF ⋙ RG) ⋙ U_X` as a right derived functor. -/
 def exactTransportUnit :
     ((F.mapHomotopyCategoryPlus ⋙ DerivedCategory.Plus.Qh) ⋙ G.rightDerivedFunctorPlus) ⋙
-        UX.mapDerivedCategoryPlus ⟶
+        (CategoryTheory.Functor.mapDerivedCategoryPlus UX) ⟶
       DerivedCategory.Plus.Qh ⋙
-        ((F.rightDerivedFunctorPlus ⋙ G.rightDerivedFunctorPlus) ⋙ UX.mapDerivedCategoryPlus) :=
-  Functor.whiskerRight (compUnit F G) UX.mapDerivedCategoryPlus ≫ (Functor.associator _ _ _).hom
+        ((F.rightDerivedFunctorPlus ⋙ G.rightDerivedFunctorPlus) ⋙ (CategoryTheory.Functor.mapDerivedCategoryPlus UX)) :=
+  Functor.whiskerRight (compUnit F G) (CategoryTheory.Functor.mapDerivedCategoryPlus UX) ≫ (Functor.associator _ _ _).hom
 
 /-- `(RF ⋙ RG) ⋙ U_X` is a right derived functor of `((F ⋙ Qh) ⋙ RG) ⋙ U_X` with respect to the
 quasi-isomorphisms of `K⁺(T)`, with unit `exactTransportUnit`. -/
 instance isRightDerivedFunctor_exactTransportUnit :
     ((F.rightDerivedFunctorPlus ⋙ G.rightDerivedFunctorPlus) ⋙
-      UX.mapDerivedCategoryPlus).IsRightDerivedFunctor
+      (CategoryTheory.Functor.mapDerivedCategoryPlus UX)).IsRightDerivedFunctor
       (exactTransportUnit (F := F) (G := G) (UX := UX)) (HomotopyCategory.Plus.quasiIso T) :=
   LocalizerMorphism.Derives.isRightDerivedFunctor_of_isIso
     (HomotopyCategory.Plus.localizerMorphism_derives _) _
@@ -242,42 +242,42 @@ theorem derived_exactTransport_aux
     (hτ : ∀ t : T, UX.map (τ.app t) ≫ aF'.hom.app (G'.obj t) ≫ F₁'.map (aG'.hom.app t) =
       aG.hom.app (F.obj t) ≫ G₁.map (aF.hom.app t) ≫ τ₁.app (UT.obj t))
     (K : HomotopyCategory.Plus T) :
-    UX.mapDerivedCategoryPlus.map (G.rightDerivedFunctorPlus.map
+    (CategoryTheory.Functor.mapDerivedCategoryPlus UX).map (G.rightDerivedFunctorPlus.map
         (F.rightDerivedFunctorPlusUnith.app K)) ≫
-      UX.mapDerivedCategoryPlus.map ((derived F F' G G' τ
+      (CategoryTheory.Functor.mapDerivedCategoryPlus UX).map ((derived F F' G G' τ
         (asIso G.rightDerivedFunctorPlusUnith)).app (DerivedCategory.Plus.Qh.obj K)) ≫
-      (Functor.rightDerivedFunctorPlusExactSquareIso aF' hF').hom.app
+      (CategoryTheory.Functor.rightDerivedFunctorPlusExactSquareIso aF' hF').hom.app
         (G'.rightDerivedFunctorPlus.obj (DerivedCategory.Plus.Qh.obj K)) ≫
       F₁'.rightDerivedFunctorPlus.map
-        ((Functor.rightDerivedFunctorPlusExactSquareIso aG' hG').hom.app
+        ((CategoryTheory.Functor.rightDerivedFunctorPlusExactSquareIso aG' hG').hom.app
           (DerivedCategory.Plus.Qh.obj K)) =
-    UX.mapDerivedCategoryPlus.map (G.rightDerivedFunctorPlus.map
+    (CategoryTheory.Functor.mapDerivedCategoryPlus UX).map (G.rightDerivedFunctorPlus.map
         (F.rightDerivedFunctorPlusUnith.app K)) ≫
-      (Functor.rightDerivedFunctorPlusExactSquareIso aG hG).hom.app
+      (CategoryTheory.Functor.rightDerivedFunctorPlusExactSquareIso aG hG).hom.app
         (F.rightDerivedFunctorPlus.obj (DerivedCategory.Plus.Qh.obj K)) ≫
       G₁.rightDerivedFunctorPlus.map
-        ((Functor.rightDerivedFunctorPlusExactSquareIso aF hF).hom.app
+        ((CategoryTheory.Functor.rightDerivedFunctorPlusExactSquareIso aF hF).hom.app
           (DerivedCategory.Plus.Qh.obj K)) ≫
       (derived F₁ F₁' G₁ G₁' τ₁ (asIso G₁.rightDerivedFunctorPlusUnith)).app
-        (UT.mapDerivedCategoryPlus.obj (DerivedCategory.Plus.Qh.obj K)) := by
+        ((CategoryTheory.Functor.mapDerivedCategoryPlus UT).obj (DerivedCategory.Plus.Qh.obj K)) := by
   have l1 := derived_fac_app F F' G G' τ (asIso G.rightDerivedFunctorPlusUnith) K
   rw [onHomotopy_app] at l1
-  have l2 := (Functor.rightDerivedFunctorPlusExactSquareIso aF' hF').hom.naturality
+  have l2 := (CategoryTheory.Functor.rightDerivedFunctorPlusExactSquareIso aF' hF').hom.naturality
     (G'.rightDerivedFunctorPlusUnith.app K)
   simp only [Functor.comp_map] at l2
-  have l4 := Functor.rightDerivedFunctorPlusExactSquareIso_hom_app_Qh aG' hG' K
-  have l5 := UX.mapDerivedCategoryPlusFactorsh.hom.naturality ((mapPlus τ).app K)
+  have l4 := CategoryTheory.Functor.rightDerivedFunctorPlusExactSquareIso_hom_app_Qh aG' hG' K
+  have l5 := (CategoryTheory.Functor.mapDerivedCategoryPlusFactorsh UX).hom.naturality ((mapPlus τ).app K)
   simp only [Functor.comp_map] at l5
   have l6 := (F₁'.rightDerivedFunctorPlusUnith.naturality
     ((Functor.mapHomotopyCategoryPlusCompIso aG').hom.app K ≫
       (Functor.mapHomotopyCategoryPlusCompIso (Iso.refl (UT ⋙ G₁'))).inv.app K)).symm
   simp only [Functor.comp_map] at l6
-  have r1 := (Functor.rightDerivedFunctorPlusExactSquareIso aG hG).hom.naturality
+  have r1 := (CategoryTheory.Functor.rightDerivedFunctorPlusExactSquareIso aG hG).hom.naturality
     (F.rightDerivedFunctorPlusUnith.app K)
   simp only [Functor.comp_map] at r1
-  have r2 := Functor.rightDerivedFunctorPlusExactSquareIso_hom_app_Qh aF hF K
+  have r2 := CategoryTheory.Functor.rightDerivedFunctorPlusExactSquareIso_hom_app_Qh aF hF K
   have r3 := (derived F₁ F₁' G₁ G₁' τ₁ (asIso G₁.rightDerivedFunctorPlusUnith)).naturality
-    (UT.mapDerivedCategoryPlusFactorsh.inv.app K)
+    ((CategoryTheory.Functor.mapDerivedCategoryPlusFactorsh UT).inv.app K)
   simp only [Functor.comp_map] at r3
   have r4 := derived_fac_app F₁ F₁' G₁ G₁' τ₁ (asIso G₁.rightDerivedFunctorPlusUnith)
     (UT.mapHomotopyCategoryPlus.obj K)
@@ -286,19 +286,19 @@ theorem derived_exactTransport_aux
     ((Functor.mapHomotopyCategoryPlusCompIso aF).hom.app K ≫
       (Functor.mapHomotopyCategoryPlusCompIso (Iso.refl (UT ⋙ F₁))).inv.app K)
   simp only [Functor.comp_map] at r5
-  have r6 := Functor.rightDerivedFunctorPlusExactSquareIso_hom_app_Qh aG hG
+  have r6 := CategoryTheory.Functor.rightDerivedFunctorPlusExactSquareIso_hom_app_Qh aG hG
     (F.mapHomotopyCategoryPlus.obj K)
-  have h1 := map_comp_eq_map_comp₄ UX.mapDerivedCategoryPlus l1
-  have h3 := Functor.rightDerivedFunctorPlusExactSquareIso_hom_app_Qh aF' hF'
+  have h1 := map_comp_eq_map_comp₄ (CategoryTheory.Functor.mapDerivedCategoryPlus UX) l1
+  have h3 := CategoryTheory.Functor.rightDerivedFunctorPlusExactSquareIso_hom_app_Qh aF' hF'
     (G'.mapHomotopyCategoryPlus.obj K)
   have h4 := map_comp_eq_map_comp₄ F₁'.rightDerivedFunctorPlus l4
   have hc := map_comp_eq_id F₁'.rightDerivedFunctorPlus
-    (UY.mapDerivedCategoryPlusFactorsh.inv_hom_id_app (G'.mapHomotopyCategoryPlus.obj K))
+    ((CategoryTheory.Functor.mapDerivedCategoryPlusFactorsh UY).inv_hom_id_app (G'.mapHomotopyCategoryPlus.obj K))
   have hr2 := map_comp_eq_map_comp₄ G₁.rightDerivedFunctorPlus r2
-  have hv := map_comp_eq_id UX.mapDerivedCategoryPlus
+  have hv := map_comp_eq_id (CategoryTheory.Functor.mapDerivedCategoryPlus UX)
     ((asIso G.rightDerivedFunctorPlusUnith).inv_hom_id_app (F.mapHomotopyCategoryPlus.obj K))
   have hx2 := map_comp_eq_id G₁.rightDerivedFunctorPlus
-    (US.mapDerivedCategoryPlusFactorsh.inv_hom_id_app (F.mapHomotopyCategoryPlus.obj K))
+    ((CategoryTheory.Functor.mapDerivedCategoryPlusFactorsh US).inv_hom_id_app (F.mapHomotopyCategoryPlus.obj K))
   have hx1 := (asIso G₁.rightDerivedFunctorPlusUnith).hom_inv_id_app
     (US.mapHomotopyCategoryPlus.obj (F.mapHomotopyCategoryPlus.obj K))
   have hZ := exactTransport_chaseZ DerivedCategory.Plus.Qh F₁'.mapHomotopyCategoryPlus
@@ -324,19 +324,19 @@ theorem derived_exactTransport
     (hτ : ∀ t : T, UX.map (τ.app t) ≫ aF'.hom.app (G'.obj t) ≫ F₁'.map (aG'.hom.app t) =
       aG.hom.app (F.obj t) ≫ G₁.map (aF.hom.app t) ≫ τ₁.app (UT.obj t)) :
     Functor.whiskerRight (derived F F' G G' τ (asIso G.rightDerivedFunctorPlusUnith))
-        UX.mapDerivedCategoryPlus ≫ (Functor.associator _ _ _).hom ≫
+        (CategoryTheory.Functor.mapDerivedCategoryPlus UX) ≫ (Functor.associator _ _ _).hom ≫
       Functor.whiskerLeft G'.rightDerivedFunctorPlus
-        (Functor.rightDerivedFunctorPlusExactSquareIso aF' hF').hom ≫
+        (CategoryTheory.Functor.rightDerivedFunctorPlusExactSquareIso aF' hF').hom ≫
       (Functor.associator _ _ _).inv ≫
-      Functor.whiskerRight (Functor.rightDerivedFunctorPlusExactSquareIso aG' hG').hom
+      Functor.whiskerRight (CategoryTheory.Functor.rightDerivedFunctorPlusExactSquareIso aG' hG').hom
         F₁'.rightDerivedFunctorPlus ≫ (Functor.associator _ _ _).hom =
     (Functor.associator _ _ _).hom ≫
       Functor.whiskerLeft F.rightDerivedFunctorPlus
-        (Functor.rightDerivedFunctorPlusExactSquareIso aG hG).hom ≫
+        (CategoryTheory.Functor.rightDerivedFunctorPlusExactSquareIso aG hG).hom ≫
       (Functor.associator _ _ _).inv ≫
-      Functor.whiskerRight (Functor.rightDerivedFunctorPlusExactSquareIso aF hF).hom
+      Functor.whiskerRight (CategoryTheory.Functor.rightDerivedFunctorPlusExactSquareIso aF hF).hom
         G₁.rightDerivedFunctorPlus ≫ (Functor.associator _ _ _).hom ≫
-      Functor.whiskerLeft UT.mapDerivedCategoryPlus
+      Functor.whiskerLeft (CategoryTheory.Functor.mapDerivedCategoryPlus UT)
         (derived F₁ F₁' G₁ G₁' τ₁ (asIso G₁.rightDerivedFunctorPlusUnith)) := by
   refine Functor.rightDerived_ext _ (exactTransportUnit (F := F) (G := G) (UX := UX))
     (HomotopyCategory.Plus.quasiIso T) _ _ _ ?_
@@ -354,18 +354,18 @@ theorem derived_exactTransport_app
     (hτ : ∀ t : T, UX.map (τ.app t) ≫ aF'.hom.app (G'.obj t) ≫ F₁'.map (aG'.hom.app t) =
       aG.hom.app (F.obj t) ≫ G₁.map (aF.hom.app t) ≫ τ₁.app (UT.obj t))
     (M : DerivedCategory.Plus T) :
-    UX.mapDerivedCategoryPlus.map
+    (CategoryTheory.Functor.mapDerivedCategoryPlus UX).map
         ((derived F F' G G' τ (asIso G.rightDerivedFunctorPlusUnith)).app M) ≫
-      (Functor.rightDerivedFunctorPlusExactSquareIso aF' hF').hom.app
+      (CategoryTheory.Functor.rightDerivedFunctorPlusExactSquareIso aF' hF').hom.app
         (G'.rightDerivedFunctorPlus.obj M) ≫
       F₁'.rightDerivedFunctorPlus.map
-        ((Functor.rightDerivedFunctorPlusExactSquareIso aG' hG').hom.app M) =
-    (Functor.rightDerivedFunctorPlusExactSquareIso aG hG).hom.app
+        ((CategoryTheory.Functor.rightDerivedFunctorPlusExactSquareIso aG' hG').hom.app M) =
+    (CategoryTheory.Functor.rightDerivedFunctorPlusExactSquareIso aG hG).hom.app
         (F.rightDerivedFunctorPlus.obj M) ≫
       G₁.rightDerivedFunctorPlus.map
-        ((Functor.rightDerivedFunctorPlusExactSquareIso aF hF).hom.app M) ≫
+        ((CategoryTheory.Functor.rightDerivedFunctorPlusExactSquareIso aF hF).hom.app M) ≫
       (derived F₁ F₁' G₁ G₁' τ₁ (asIso G₁.rightDerivedFunctorPlusUnith)).app
-        (UT.mapDerivedCategoryPlus.obj M) := by
+        ((CategoryTheory.Functor.mapDerivedCategoryPlus UT).obj M) := by
   simpa using NatTrans.congr_app (derived_exactTransport hF hF' hG hG' hτ) M
 
 /-! ### The underived comparison, transported -/

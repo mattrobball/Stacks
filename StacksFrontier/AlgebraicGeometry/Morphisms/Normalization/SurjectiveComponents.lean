@@ -48,9 +48,10 @@ points turns `ν` into the map `D ↦ closure (ν '' D)`, because `closure (ν '
 * [Stacks Project, Tag 035Q](https://stacks.math.columbia.edu/tag/035Q)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits TopologicalSpace
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.TopologicalSpace
 
 universe u
 
@@ -80,8 +81,9 @@ private theorem bijOn_of_bijOn_comp {α β γ : Type*} {g : α → β} {f : β �
     exact ⟨g a, hg.mapsTo ha, hac⟩
 
 namespace AlgebraicGeometry.Scheme
+open scoped _root_.AlgebraicGeometry _root_.AlgebraicGeometry.Scheme
 
-variable (X : Scheme.{u})
+variable (X : AlgebraicGeometry.Scheme.{u})
 
 /-- The normalization morphism of a scheme whose quasi-compact opens have finitely many
 irreducible components restricts to a bijection from the generic points of the normalization
@@ -92,20 +94,20 @@ on points, and the normalization of a reduced scheme is birational, hence biject
 points by Tag 0BXC. -/
 theorem bijOn_genericPoints_normalization
     (hX : ∀ U : X.Opens, IsCompact (U : Set X) → (irreducibleComponents U).Finite) :
-    Set.BijOn (X.normalization hX) (genericPoints (X.normalizationScheme hX))
+    Set.BijOn ((normalization X hX)) (genericPoints ((normalizationScheme X hX)))
       (genericPoints X) := by
-  obtain ⟨e, he⟩ := X.exists_normalizationScheme_iso_reduction hX
-  have hred : IsReduced X.nilradical.subscheme := by
-    simpa only [Scheme.IdealSheafData.vanishingIdeal_top] using
+  obtain ⟨e, he⟩ := (exists_normalizationScheme_iso_reduction X hX)
+  have hred : AlgebraicGeometry.IsReduced X.nilradical.subscheme := by
+    simpa only [AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal_top] using
       Scheme.IdealSheafData.isReduced_subscheme_vanishingIdeal (X := X) ⊤
   have hsurj : Function.Surjective X.nilradical.subschemeι := fun x ↦
-    Set.mem_range.mp (by rw [X.nilradical.range_subschemeι, Scheme.support_nilradical]; trivial)
+    Set.mem_range.mp (by rw [X.nilradical.range_subschemeι, AlgebraicGeometry.Scheme.support_nilradical]; trivial)
   refine (((Homeomorph.bijOn_genericPoints
       (X.nilradical.subschemeι.isClosedEmbedding.isEmbedding.toHomeomorphOfSurjective
         hsurj)).comp
-    (X.nilradical.subscheme.isBirational_normalization
-      (X.finite_irreducibleComponents_reduction hX)).bijOn).comp
-    (Homeomorph.bijOn_genericPoints (Scheme.Hom.homeomorph e.hom))).congr
+    ((isBirational_normalization X.nilradical.subscheme
+      ((finite_irreducibleComponents_reduction X hX)))).bijOn).comp
+    (Homeomorph.bijOn_genericPoints (AlgebraicGeometry.Scheme.Hom.homeomorph e.hom))).congr
     fun x _ => ?_
   rw [← he]
   rfl
@@ -119,15 +121,15 @@ irreducible components, and `AlgebraicGeometry.Scheme.bijOn_genericPoints_normal
 corresponding statement for generic points. -/
 theorem bijOn_irreducibleComponents_normalization
     (hX : ∀ U : X.Opens, IsCompact (U : Set X) → (irreducibleComponents U).Finite) :
-    Set.BijOn (fun D ↦ closure ((X.normalization hX).base '' D))
-      (irreducibleComponents (X.normalizationScheme hX)) (irreducibleComponents X) := by
+    Set.BijOn (fun D ↦ closure (((normalization X hX)).base '' D))
+      (irreducibleComponents ((normalizationScheme X hX))) (irreducibleComponents X) := by
   refine bijOn_of_bijOn_comp
-    (bijOn_closure_singleton_genericPoints (X.normalizationScheme hX))
+    (bijOn_closure_singleton_genericPoints ((normalizationScheme X hX)))
     (((bijOn_closure_singleton_genericPoints X).comp
-      (X.bijOn_genericPoints_normalization hX)).congr fun z _ ↦ ?_)
-  change closure {(X.normalization hX).base z} =
-    closure ((X.normalization hX).base '' closure {z})
-  rw [closure_image_closure (X.normalization hX).continuous, Set.image_singleton]
+      ((bijOn_genericPoints_normalization X hX))).congr fun z _ ↦ ?_)
+  change closure {((normalization X hX)).base z} =
+    closure (((normalization X hX)).base '' closure {z})
+  rw [closure_image_closure ((normalization X hX)).continuous, Set.image_singleton]
 
 /-- **Stacks Project, Tag 035Q.** Part (2). Let `X` be a scheme such that every quasi-compact
 open of `X` has finitely many irreducible components. Then the normalization morphism
@@ -142,12 +144,13 @@ and 0BXC. -/
 @[stacks 035Q "normalization_integral_surjective_bijection_on_components"]
 theorem isIntegralHom_surjective_bijOn_irreducibleComponents_normalization
     (hX : ∀ U : X.Opens, IsCompact (U : Set X) → (irreducibleComponents U).Finite) :
-    IsIntegralHom (X.normalization hX) ∧ Surjective (X.normalization hX) ∧
-      Set.BijOn (fun D ↦ closure ((X.normalization hX).base '' D))
-        (irreducibleComponents (X.normalizationScheme hX)) (irreducibleComponents X) :=
-  ⟨X.isIntegralHom_normalization hX, X.surjective_normalization hX,
-    X.bijOn_irreducibleComponents_normalization hX⟩
+    AlgebraicGeometry.IsIntegralHom ((normalization X hX)) ∧ AlgebraicGeometry.Surjective ((normalization X hX)) ∧
+      Set.BijOn (fun D ↦ closure (((normalization X hX)).base '' D))
+        (irreducibleComponents ((normalizationScheme X hX))) (irreducibleComponents X) :=
+  ⟨(isIntegralHom_normalization X hX), (surjective_normalization X hX),
+    (bijOn_irreducibleComponents_normalization X hX)⟩
 
 end AlgebraicGeometry.Scheme
 
 end
+end Stacks

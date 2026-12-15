@@ -16,9 +16,10 @@ The three-part statement of Stacks 02JO at the universe generality the source as
 
 @[expose] public section
 
+namespace Stacks
 universe uR uS uM uI uA uB uN uR₀ uS₀ uM₀
 
-open scoped TensorProduct
+open scoped _root_.TensorProduct
 
 /-! ### The packaged statement of Stacks 02JO -/
 
@@ -324,10 +325,10 @@ theorem Module.Flat.exists_flat_models_and_eventually_flat
       refine (eB j).injective ?_
       change eB j ((eB j).symm (b i j h x)) = eB j (b' i j h ((eB i).symm x))
       rw [(eB j).apply_symm_apply, hb'apply, (eB i).apply_symm_apply]
-    have hbc' : ∀ i j (h : i ≤ j), let := algebraB b' h
+    have hbc' : ∀ i j (h : i ≤ j), let := DirectedModel.algebraB b' h
         let := Module.compHom (N j) (b' i j h)
         have : IsScalarTower (B' i) (B' j) (N j) := .of_algebraMap_smul fun _ _ => rfl
-        IsBaseChange (B' j) (transLinear b' n' h) := by
+        IsBaseChange (B' j) (DirectedModel.transLinear b' n' h) := by
       intro i j h
       let : Algebra (B i) (B j) := (b i j h).toAlgebra
       let : Module (B i) (N j) := Module.compHom (N j) (b i j h)
@@ -361,3 +362,4 @@ theorem Module.Flat.exists_flat_models_and_eventually_flat
         change eB j (algebraMap (A j) (B' j) x) • m = g j x • m
         rw [hcomm]
     exact heq ▸ hi₀ j hj
+end Stacks

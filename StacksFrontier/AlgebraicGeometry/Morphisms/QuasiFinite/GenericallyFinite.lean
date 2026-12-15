@@ -50,11 +50,13 @@ Mathlib's restriction `Scheme.Hom.restrict`.
 
 @[expose] public section
 
+namespace Stacks
 open CategoryTheory TopologicalSpace Topology
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- A point whose image under an open embedding is a generic point of an irreducible component is
 itself a generic point of one. -/
@@ -72,23 +74,23 @@ private lemma closure_singleton_mem_irreducibleComponents_of_isOpenEmbedding {A 
 
 /-- The basic open of the image of a section under `appLE` lies over the basic open of the
 section. -/
-private lemma basicOpen_appLE_le_preimage {X Y : Scheme.{u}} (f : X ⟶ Y) {U : X.Opens}
+private lemma basicOpen_appLE_le_preimage {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y) {U : X.Opens}
     {V : Y.Opens} (hUV : U ≤ f ⁻¹ᵁ V) (g : Γ(Y, V)) :
     X.basicOpen (f.appLE V U hUV g) ≤ f ⁻¹ᵁ Y.basicOpen g := by
-  rw [Scheme.basicOpen_appLE]
+  rw [AlgebraicGeometry.Scheme.basicOpen_appLE]
   exact inf_le_right
 
 /-- A point of `U` mapping into the basic open of `g` lies in the basic open of its image under
 `appLE`. -/
-private lemma mem_basicOpen_appLE {X Y : Scheme.{u}} (f : X ⟶ Y) {U : X.Opens} {V : Y.Opens}
+private lemma mem_basicOpen_appLE {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y) {U : X.Opens} {V : Y.Opens}
     (hUV : U ≤ f ⁻¹ᵁ V) (g : Γ(Y, V)) {x : X} (hx : x ∈ U) (hfx : f x ∈ Y.basicOpen g) :
     x ∈ X.basicOpen (f.appLE V U hUV g) := by
-  rw [Scheme.basicOpen_appLE]
+  rw [AlgebraicGeometry.Scheme.basicOpen_appLE]
   exact ⟨hx, hfx⟩
 
 /-- The prime of an affine chart corresponding to a generic point of an irreducible component is
 a minimal prime of that chart. -/
-private lemma minimal_prime_of_generic {Y : Scheme.{u}} (V : Y.affineOpens)
+private lemma minimal_prime_of_generic {Y : AlgebraicGeometry.Scheme.{u}} (V : Y.affineOpens)
     (η : Y) (hη : η ∈ genericPoints Y) (hηV : η ∈ V.val) :
     (V.property.primeIdealOf ⟨η, hηV⟩).asIdeal ∈ minimalPrimes Γ(Y,V.val) := by
   let q := V.property.primeIdealOf ⟨η,hηV⟩
@@ -104,18 +106,18 @@ private lemma minimal_prime_of_generic {Y : Scheme.{u}} (V : Y.affineOpens)
 
 /-- A finite fibre over a point of an affine chart of the target leaves only finitely many primes
 of an affine chart of the source contracting to it. -/
-private lemma finite_primesOver_of_finite_fiber {X Y : Scheme.{u}} (f : X ⟶ Y)
+private lemma finite_primesOver_of_finite_fiber {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y)
     (U : X.affineOpens) (V : Y.affineOpens) (hUV : U.val ≤ f ⁻¹ᵁ V.val)
     (η : Y) (hηV : η ∈ V.val) (hfin : (f ⁻¹' {η}).Finite) :
     {q : PrimeSpectrum Γ(X, U.val) | q.comap (f.appLE V.val U.val hUV).hom =
       V.property.primeIdealOf ⟨η, hηV⟩}.Finite := by
-  have hU : IsAffineOpen U.val := U.property
-  have hV : IsAffineOpen V.val := V.property
+  have hU : AlgebraicGeometry.IsAffineOpen U.val := U.property
+  have hV : AlgebraicGeometry.IsAffineOpen V.val := V.property
   apply Set.Finite.of_finite_image (f := fun q : PrimeSpectrum Γ(X, U.val) => hU.fromSpec q)
   · apply hfin.subset
     rintro x ⟨q, hq, rfl⟩
     change f (hU.fromSpec q) = η
-    have hmap := congrArg (fun k : Spec (CommRingCat.of Γ(X, U.val)) ⟶ Y => k q)
+    have hmap := congrArg (fun k : AlgebraicGeometry.Spec (CommRingCat.of Γ(X, U.val)) ⟶ Y => k q)
       (hV.SpecMap_appLE_fromSpec f hU hUV)
     simp only at hmap
     have hmap' : hV.fromSpec (q.comap (f.appLE V.val U.val hUV).hom) = f (hU.fromSpec q) := hmap
@@ -124,7 +126,7 @@ private lemma finite_primesOver_of_finite_fiber {X Y : Scheme.{u}} (f : X ⟶ Y)
   · exact hU.fromSpec.isOpenEmbedding.injective.injOn
 
 /-- The same finiteness, stated for the primes lying over the corresponding ideal. -/
-private lemma finite_primesOver_of_finite_fiber' {X Y : Scheme.{u}} (f : X ⟶ Y)
+private lemma finite_primesOver_of_finite_fiber' {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y)
     (U : X.affineOpens) (V : Y.affineOpens) (hUV : U.val ≤ f ⁻¹ᵁ V.val)
     (η : Y) (hηV : η ∈ V.val) (hfin : (f ⁻¹' {η}).Finite) :
     letI : Algebra Γ(Y,V.val) Γ(X,U.val) := (f.appLE V.val U.val hUV).hom.toAlgebra
@@ -139,26 +141,26 @@ private lemma finite_primesOver_of_finite_fiber' {X Y : Scheme.{u}} (f : X ⟶ Y
   refine ⟨⟨q,hqprime⟩, ?_, rfl⟩
   exact PrimeSpectrum.ext ((Ideal.liesOver_iff q p).mp hqlies).symm
 /-- A finite map of coordinate rings makes the induced morphism of affine charts finite. -/
-private lemma isFinite_resLE_of_finite_appLE {X Y : Scheme.{u}} (f : X ⟶ Y)
+private lemma isFinite_resLE_of_finite_appLE {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y)
     (U : X.affineOpens) (V : Y.affineOpens) (hUV : U.val ≤ f ⁻¹ᵁ V.val)
-    (hr : (f.appLE V.val U.val hUV).hom.Finite) : IsFinite (f.resLE V.val U.val hUV) := by
-  have : IsFinite (Spec.map (f.appLE V.val U.val hUV)) :=
-    (IsFinite.SpecMap_iff _).mpr hr
-  have hiU : IsFinite U.val.toSpecΓ := by rw [← U.property.isoSpec_hom]; infer_instance
-  have hiV : IsFinite V.val.toSpecΓ := by rw [← V.property.isoSpec_hom]; infer_instance
-  have hcomp : IsFinite (f.resLE V.val U.val hUV ≫ V.val.toSpecΓ) := by
-    rw [← Scheme.Opens.toSpecΓ_SpecMap_appLE]; infer_instance
-  exact IsFinite.comp_iff.mp hcomp
+    (hr : (f.appLE V.val U.val hUV).hom.Finite) : AlgebraicGeometry.IsFinite (f.resLE V.val U.val hUV) := by
+  have : AlgebraicGeometry.IsFinite (AlgebraicGeometry.Spec.map (f.appLE V.val U.val hUV)) :=
+    (AlgebraicGeometry.IsFinite.SpecMap_iff _).mpr hr
+  have hiU : AlgebraicGeometry.IsFinite U.val.toSpecΓ := by rw [← U.property.isoSpec_hom]; infer_instance
+  have hiV : AlgebraicGeometry.IsFinite V.val.toSpecΓ := by rw [← V.property.isoSpec_hom]; infer_instance
+  have hcomp : AlgebraicGeometry.IsFinite (f.resLE V.val U.val hUV ≫ V.val.toSpecΓ) := by
+    rw [← AlgebraicGeometry.Scheme.Opens.toSpecΓ_SpecMap_appLE]; infer_instance
+  exact AlgebraicGeometry.IsFinite.comp_iff.mp hcomp
 
 /-- Shrinking the target to a basic open makes the induced morphism of charts finite, when the
 fibre over a generic point is finite. -/
-private lemma exists_finite_basicOpen {X Y : Scheme.{u}} (f : X ⟶ Y)
-    [LocallyOfFiniteType f] (U : X.affineOpens) (V : Y.affineOpens)
+private lemma exists_finite_basicOpen {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y)
+    [AlgebraicGeometry.LocallyOfFiniteType f] (U : X.affineOpens) (V : Y.affineOpens)
     (hUV : U.val ≤ f ⁻¹ᵁ V.val) (η : Y) (hη : η ∈ genericPoints Y)
     (hηV : η ∈ V.val) (hfin : (f ⁻¹' {η}).Finite) :
     ∃ g : Γ(Y,V.val), η ∈ Y.basicOpen g ∧
-      IsFinite (f.resLE (Y.basicOpen g)
-        (X.basicOpen (f.appLE V.val U.val hUV g)) (by simp [Scheme.basicOpen_appLE])) := by
+      AlgebraicGeometry.IsFinite (f.resLE (Y.basicOpen g)
+        (X.basicOpen (f.appLE V.val U.val hUV g)) (by simp [AlgebraicGeometry.Scheme.basicOpen_appLE])) := by
   let R := Γ(Y,V.val)
   let S := Γ(X,U.val)
   let : Algebra R S := (f.appLE V.val U.val hUV).hom.toAlgebra
@@ -192,62 +194,62 @@ private lemma exists_finite_basicOpen {X Y : Scheme.{u}} (f : X ⟶ Y)
       exact hgf _ _)
 
 /-- Finiteness of a restricted morphism is inherited by a further shrinking of the target. -/
-private lemma isFinite_resLE_inf_preimage {X Y : Scheme.{u}} (f : X ⟶ Y)
+private lemma isFinite_resLE_inf_preimage {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y)
     {U : X.Opens} {V W : Y.Opens} (hUV : U ≤ f ⁻¹ᵁ V) (hWV : W ≤ V)
-    (hfin : IsFinite (f.resLE V U hUV)) :
-    IsFinite (f.resLE W (U ⊓ f ⁻¹ᵁ W) inf_le_right) := by
+    (hfin : AlgebraicGeometry.IsFinite (f.resLE V U hUV)) :
+    AlgebraicGeometry.IsFinite (f.resLE W (U ⊓ f ⁻¹ᵁ W) inf_le_right) := by
   let g := f.resLE W (U ⊓ f ⁻¹ᵁ W) inf_le_right
   let iU := X.homOfLE (inf_le_left : U ⊓ f ⁻¹ᵁ W ≤ U)
   let iV := Y.homOfLE hWV
   let f0 := f.resLE V U hUV
   have H : iU ≫ f0 = g ≫ iV := by
     apply (cancel_mono V.ι).mp
-    simp [g,iU,iV,f0, Scheme.Hom.resLE_comp_ι]
+    simp [g,iU,iV,f0, AlgebraicGeometry.Scheme.Hom.resLE_comp_ι]
   have H' : f0 ⁻¹ᵁ iV.opensRange = iU.opensRange := by
     ext x
-    simp only [Scheme.opensRange_homOfLE, Scheme.Hom.resLE_preimage, Opens.map_coe,
-      Scheme.Hom.coe_image, Set.mem_preimage, Set.mem_image, SetLike.mem_coe, Opens.coe_inf,
+    simp only [AlgebraicGeometry.Scheme.opensRange_homOfLE, AlgebraicGeometry.Scheme.Hom.resLE_preimage, Opens.map_coe,
+      AlgebraicGeometry.Scheme.Hom.coe_image, Set.mem_preimage, Set.mem_image, SetLike.mem_coe, Opens.coe_inf,
       Set.preimage_inter, Set.mem_inter_iff, f0, iV, iU]
     constructor
     · rintro ⟨x₁, hx₁, hxeq⟩
       exact ⟨x.property, hxeq ▸ hx₁⟩
     · rintro ⟨-, hx⟩
       exact ⟨⟨f (U.ι x), hWV hx⟩, hx, rfl⟩
-  exact MorphismProperty.of_isPullback (P := @IsFinite)
-    (IsOpenImmersion.isPullback g iU iV f0 H H').flip hfin
+  exact MorphismProperty.of_isPullback (P := @AlgebraicGeometry.IsFinite)
+    (AlgebraicGeometry.IsOpenImmersion.isPullback g iU iV f0 H H').flip hfin
 
 /-- A point lying in each of finitely many basic opens lies in the basic open of their product. -/
-private lemma mem_basicOpen_finset_prod {Y : Scheme.{u}} {V : Y.Opens} {ι : Type*}
+private lemma mem_basicOpen_finset_prod {Y : AlgebraicGeometry.Scheme.{u}} {V : Y.Opens} {ι : Type*}
     (g : ι → Γ(Y, V)) (s : Finset ι) (η : Y) (hηV : η ∈ V)
     (h : ∀ i ∈ s, η ∈ Y.basicOpen (g i)) : η ∈ Y.basicOpen (s.prod g) := by
   classical
   induction s using Finset.induction_on with
-  | empty => simpa [Scheme.basicOpen_one] using hηV
+  | empty => simpa [AlgebraicGeometry.Scheme.basicOpen_one] using hηV
   | @insert a s ha ih =>
-    rw [Finset.prod_insert ha, Scheme.basicOpen_mul]
+    rw [Finset.prod_insert ha, AlgebraicGeometry.Scheme.basicOpen_mul]
     exact ⟨h a (Finset.mem_insert_self ..), ih fun i hi ↦ h i (Finset.mem_insert_of_mem hi)⟩
 
 /-- The basic open of a product of sections is contained in the basic open of each factor. -/
-private lemma basicOpen_finset_prod_le {Y : Scheme.{u}} {V : Y.Opens} {ι : Type*}
+private lemma basicOpen_finset_prod_le {Y : AlgebraicGeometry.Scheme.{u}} {V : Y.Opens} {ι : Type*}
     (g : ι → Γ(Y, V)) (s : Finset ι) (i : ι) (hi : i ∈ s) :
     Y.basicOpen (s.prod g) ≤ Y.basicOpen (g i) := by
   classical
   induction s using Finset.induction_on with
   | empty => simp at hi
   | @insert a s ha ih =>
-    rw [Finset.prod_insert ha, Scheme.basicOpen_mul]
+    rw [Finset.prod_insert ha, AlgebraicGeometry.Scheme.basicOpen_mul]
     rcases Finset.mem_insert.mp hi with rfl | hi
     · exact inf_le_left
     · exact inf_le_right.trans (ih hi)
 
 /-- A finite fibre over a generic point is covered by finitely many affine opens, each finite over
 a common affine neighbourhood of that point. -/
-private lemma finite_cover_forward {X Y : Scheme.{u}} (f : X ⟶ Y)
-    [LocallyOfFiniteType f] (η : Y) (hη : η ∈ genericPoints Y)
+private lemma finite_cover_forward {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y)
+    [AlgebraicGeometry.LocallyOfFiniteType f] (η : Y) (hη : η ∈ genericPoints Y)
     (h : (f ⁻¹' {η}).Finite) :
     ∃ (n : ℕ) (U : Fin n → X.affineOpens) (V : Y.affineOpens),
       (η ∈ V.val) ∧ (f ⁻¹' {η} ⊆ ⋃ i, (U i).val) ∧
-        ∀ i, ∃ hUi : (U i).val ≤ f ⁻¹ᵁ V.val, IsFinite (f.resLE V.val (U i).val hUi) := by
+        ∀ i, ∃ hUi : (U i).val ≤ f ⁻¹ᵁ V.val, AlgebraicGeometry.IsFinite (f.resLE V.val (U i).val hUi) := by
   classical
   let F := f ⁻¹' {η}
   let : Fintype F := h.fintype
@@ -292,21 +294,21 @@ private lemma finite_cover_forward {X Y : Scheme.{u}} (f : X ⟶ Y)
         X.basicOpen (f.appLE V.val (U₀ i).val (hUV i) (g i)) ⊓ f ⁻¹ᵁ W.val := by
       change X.basicOpen (f.appLE V.val (U₀ i).val (hUV i) G) =
         X.basicOpen (f.appLE V.val (U₀ i).val (hUV i) (g i)) ⊓ f ⁻¹ᵁ Y.basicOpen G
-      rw [Scheme.basicOpen_appLE, Scheme.basicOpen_appLE]
+      rw [AlgebraicGeometry.Scheme.basicOpen_appLE, AlgebraicGeometry.Scheme.basicOpen_appLE]
       have hp : f ⁻¹ᵁ Y.basicOpen G ≤ f ⁻¹ᵁ Y.basicOpen (g i) := f.preimage_mono (hWle i)
       rw [inf_assoc, inf_eq_right.mpr hp]
-    exact (f.resLE_congr hUi rfl heq @IsFinite).mpr hfin'
+    exact (f.resLE_congr hUi rfl heq @AlgebraicGeometry.IsFinite).mpr hfin'
 
 /-- A point specializing to a generic point of an irreducible component equals it. -/
-private lemma eq_of_specializes_generic {Y : Scheme.{u}} {η y : Y}
+private lemma eq_of_specializes_generic {Y : AlgebraicGeometry.Scheme.{u}} {η y : Y}
     (hη : η ∈ genericPoints Y) (hy : y ⤳ η) : y = η := by
   have hsub : closure ({η} : Set Y) ⊆ closure {y} := hy.closure_subset
   have heq : closure ({η} : Set Y) = closure {y} :=
     subset_antisymm hsub (hη.2 (isIrreducible_singleton.closure) hsub)
   exact Inseparable.eq (hy.antisymm (specializes_iff_closure_subset.mpr heq.symm.le))
 /-- A point of a finite fibre over a generic point is itself a generic point of the source. -/
-private lemma generic_of_finite_fiber {X Y : Scheme.{u}} (f : X ⟶ Y)
-    [LocallyOfFiniteType f] (η : Y) (hη : η ∈ genericPoints Y)
+private lemma generic_of_finite_fiber {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y)
+    [AlgebraicGeometry.LocallyOfFiniteType f] (η : Y) (hη : η ∈ genericPoints Y)
     (hfin : (f ⁻¹' {η}).Finite) {x : X} (hx : f x = η) :
     x ∈ genericPoints X := by
   have : Finite (f.fiber η) := (f.fiberHomeo η).finite_iff.mpr hfin
@@ -324,7 +326,7 @@ private lemma generic_of_finite_fiber {X Y : Scheme.{u}} (f : X ⟶ Y)
   exact hzxEq ▸ z.property
 
 /-- A generic point lying in an open subscheme is a generic point of that subscheme. -/
-private lemma generic_of_open {X : Scheme.{u}} (U : X.Opens) (x : X)
+private lemma generic_of_open {X : AlgebraicGeometry.Scheme.{u}} (U : X.Opens) (x : X)
     (hx : x ∈ U) (hgen : x ∈ genericPoints X) :
     (⟨x,hx⟩ : U.toScheme) ∈ genericPoints U.toScheme := by
   let y : U.toScheme := ⟨x,hx⟩
@@ -332,20 +334,20 @@ private lemma generic_of_open {X : Scheme.{u}} (U : X.Opens) (x : X)
     (e := U.ι) U.ι.isOpenEmbedding (a := y) hgen
 /-- For a quasi-separated morphism, a finite fibre over a generic point is contained in a single
 affine open which is finite over an affine neighbourhood of that point. -/
-private lemma finite_one_forward {X Y : Scheme.{u}} (f : X ⟶ Y)
-    [LocallyOfFiniteType f] [QuasiSeparated f]
+private lemma finite_one_forward {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y)
+    [AlgebraicGeometry.LocallyOfFiniteType f] [AlgebraicGeometry.QuasiSeparated f]
     (η : Y) (hη : η ∈ genericPoints Y) (h : (f ⁻¹' {η}).Finite) :
     ∃ (V : Y.affineOpens) (U : X.affineOpens)
       (hUV : U.val ≤ f ⁻¹ᵁ V.val),
-      (η ∈ V.val) ∧ (f ⁻¹' {η} ⊆ U.val) ∧ IsFinite (f.resLE V.val U.val hUV) := by
+      (η ∈ V.val) ∧ (f ⁻¹' {η} ⊆ U.val) ∧ AlgebraicGeometry.IsFinite (f.resLE V.val U.val hUV) := by
   classical
   obtain ⟨_, ⟨V₀, hV₀, rfl⟩, hηV₀, -⟩ :=
     Y.isBasis_affineOpens.exists_subset_of_mem_open (Set.mem_univ η) isOpen_univ
   let V : Y.affineOpens := ⟨V₀, hV₀⟩
   let S : X.Opens := f ⁻¹ᵁ V.val
-  have : IsAffine V.val.toScheme := V.property
-  have : QuasiSeparatedSpace V.val.toScheme := quasiSeparatedSpace_of_isAffine _
-  have : QuasiSeparatedSpace S.toScheme := quasiSeparatedSpace_of_quasiSeparated (f ∣_ V.val)
+  have : AlgebraicGeometry.IsAffine V.val.toScheme := V.property
+  have : QuasiSeparatedSpace V.val.toScheme := AlgebraicGeometry.quasiSeparatedSpace_of_isAffine _
+  have : QuasiSeparatedSpace S.toScheme := AlgebraicGeometry.quasiSeparatedSpace_of_quasiSeparated (f ∣_ V.val)
   let F := f ⁻¹' {η}
   have : Finite F := h.to_subtype
   let E : F → S.toScheme := fun x => ⟨x.val, by
@@ -386,17 +388,17 @@ private lemma finite_one_forward {X Y : Scheme.{u}} (f : X ⟶ Y)
 
 /-- For a quasi-compact quasi-separated morphism, a finite fibre over a generic point makes the
 whole inverse image of some affine neighbourhood finite over it. -/
-private lemma finite_restrict_forward {X Y : Scheme.{u}} (f : X ⟶ Y)
-    [LocallyOfFiniteType f] [QuasiCompact f] [QuasiSeparated f]
+private lemma finite_restrict_forward {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y)
+    [AlgebraicGeometry.LocallyOfFiniteType f] [AlgebraicGeometry.QuasiCompact f] [AlgebraicGeometry.QuasiSeparated f]
     (η : Y) (hη : η ∈ genericPoints Y) (h : (f ⁻¹' {η}).Finite) :
-    ∃ V : Y.affineOpens, (η ∈ V.val) ∧ IsFinite (f ∣_ V.val) := by
+    ∃ V : Y.affineOpens, (η ∈ V.val) ∧ AlgebraicGeometry.IsFinite (f ∣_ V.val) := by
   obtain ⟨V, U, hUV, hηV, hcover, hfin⟩ := finite_one_forward f η hη h
   let S : X.Opens := f ⁻¹ᵁ V.val
   let O : S.toScheme.Opens := S.ι ⁻¹ᵁ U.val
   let Z : Closeds S.toScheme := ⟨(O : Set S.toScheme)ᶜ, O.isOpen.isClosed_compl⟩
   let I : S.toScheme.IdealSheafData := .vanishingIdeal Z
   let g : I.subscheme ⟶ V.val.toScheme := I.subschemeι ≫ (f ∣_ V.val)
-  have : QuasiCompact g := by dsimp [g]; infer_instance
+  have : AlgebraicGeometry.QuasiCompact g := by dsimp [g]; infer_instance
   let ηV : V.val.toScheme := ⟨η, hηV⟩
   have hηVgen : ηV ∈ genericPoints V.val.toScheme := generic_of_open V.val η hηV hη
   have hηNot : ηV ∉ Set.range g := by
@@ -404,10 +406,10 @@ private lemma finite_restrict_forward {X Y : Scheme.{u}} (f : X ⟶ Y)
     let s : S.toScheme := I.subschemeι z
     have hsZ : s ∈ Z := by
       have hsrange : s ∈ Set.range I.subschemeι := ⟨z, rfl⟩
-      simpa [I, Z, Scheme.IdealSheafData.range_subschemeι] using hsrange
+      simpa [I, Z, AlgebraicGeometry.Scheme.IdealSheafData.range_subschemeι] using hsrange
     have hgs : (f ∣_ V.val) s = ηV := by simpa [g, s] using hz
     have hfx : f s.val = η := by
-      simpa [morphismRestrict_base_coe] using congrArg Subtype.val hgs
+      simpa [AlgebraicGeometry.morphismRestrict_base_coe] using congrArg Subtype.val hgs
     exact hsZ (hcover hfx)
   obtain ⟨N, hηN, hgN⟩ :=
     exists_open_nhds_disjoint_range_of_quasiCompact g ηV hηVgen hηNot
@@ -426,12 +428,12 @@ private lemma finite_restrict_forward {X Y : Scheme.{u}} (f : X ⟶ Y)
     let s : S.toScheme := ⟨x, hxV⟩
     have hsZ : s ∈ Z := hnotU
     obtain ⟨z, hz⟩ : s ∈ Set.range I.subschemeι := by
-      simpa [I, Z, Scheme.IdealSheafData.range_subschemeι] using hsZ
+      simpa [I, Z, AlgebraicGeometry.Scheme.IdealSheafData.range_subschemeι] using hsZ
     have hgzn : g z ∈ N := by
       have hfxN : f x ∈ OY := hWOY hxW
       obtain ⟨y, hy, hyx⟩ := hfxN
       have hsy : (f ∣_ V.val) s = y :=
-        Subtype.ext ((morphismRestrict_base_coe f V.val s).trans hyx.symm)
+        Subtype.ext ((AlgebraicGeometry.morphismRestrict_base_coe f V.val s).trans hyx.symm)
       have hgz : g z = y := (congrArg (f ∣_ V.val) hz).trans hsy
       exact hgz.symm ▸ hy
     have hzN : z ∈ g ⁻¹ᵁ N := hgzn
@@ -439,26 +441,26 @@ private lemma finite_restrict_forward {X Y : Scheme.{u}} (f : X ⟶ Y)
     simp at hzN
   have hfin' := isFinite_resLE_inf_preimage f hUV hWV hfin
   have heq : U.val ⊓ f ⁻¹ᵁ W.val = f ⁻¹ᵁ W.val := inf_eq_right.mpr hsub
-  have hfin'' : IsFinite (f.resLE W.val (f ⁻¹ᵁ W.val) le_rfl) :=
+  have hfin'' : AlgebraicGeometry.IsFinite (f.resLE W.val (f ⁻¹ᵁ W.val) le_rfl) :=
     (f.resLE_congr (inf_le_right : U.val ⊓ f ⁻¹ᵁ W.val ≤ f ⁻¹ᵁ W.val)
-      rfl heq @IsFinite).mp hfin'
+      rfl heq @AlgebraicGeometry.IsFinite).mp hfin'
   refine ⟨W, hηW₀, ?_⟩
-  simpa only [Scheme.Hom.resLE_eq_morphismRestrict] using hfin''
+  simpa only [AlgebraicGeometry.Scheme.Hom.resLE_eq_morphismRestrict] using hfin''
 
 /-- The converse direction: a cover of the fibre by finitely many affine opens finite over a common
 affine neighbourhood forces the fibre to be finite. -/
 private lemma finite_preimage_singleton_of_affine_cover_isFinite
-    {X Y : Scheme.{u}} (f : X ⟶ Y) (η : Y)
+    {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y) (η : Y)
     (n : ℕ) (U : Fin n → X.affineOpens) (V : Y.affineOpens)
     (hηV : η ∈ V.val) (hcover : f ⁻¹' {η} ⊆ ⋃ i, (U i).val)
     (hfin : ∀ i, ∃ hUi : (U i).val ≤ f ⁻¹ᵁ V.val,
-      IsFinite (f.resLE V.val (U i).val hUi)) :
+      AlgebraicGeometry.IsFinite (f.resLE V.val (U i).val hUi)) :
     (f ⁻¹' {η}).Finite := by
   refine (Set.finite_iUnion (f := fun i ↦ f ⁻¹' {η} ∩ (U i).val) ?_).subset ?_
   · intro i
     obtain ⟨hUi, hi⟩ := hfin i
     let g := f.resLE V.val (U i).val hUi
-    have : IsFinite g := hi
+    have : AlgebraicGeometry.IsFinite g := hi
     have hf := g.finite_preimage_singleton ⟨η, hηV⟩
     exact hf.image (fun x : (U i).val ↦ (x : X)) |>.subset (by
       rintro x ⟨hx, hxi⟩
@@ -476,13 +478,13 @@ covered by finitely many affine opens which are finite over a common affine neig
 that generic point. -/
 @[stacks 02NW "conditions (1) and (2)"]
 theorem finite_preimage_singleton_iff_exists_affine_cover_isFinite
-    {X Y : Scheme.{u}} (f : X ⟶ Y) [LocallyOfFiniteType f]
+    {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y) [AlgebraicGeometry.LocallyOfFiniteType f]
     (η : Y) (hη : η ∈ genericPoints Y) :
     (f ⁻¹' {η}).Finite ↔
       ∃ (n : ℕ) (U : Fin n → X.affineOpens) (V : Y.affineOpens),
         (η ∈ V.val) ∧
           (f ⁻¹' {η} ⊆ ⋃ i, (U i).val) ∧
-            ∀ i, ∃ hUi : (U i).val ≤ f ⁻¹ᵁ V.val, IsFinite (f.resLE V.val (U i).val hUi) := by
+            ∀ i, ∃ hUi : (U i).val ≤ f ⁻¹ᵁ V.val, AlgebraicGeometry.IsFinite (f.resLE V.val (U i).val hUi) := by
   constructor
   · exact finite_cover_forward f η hη
   · rintro ⟨n, U, V, hηV, hcover, hfin⟩
@@ -493,12 +495,12 @@ finite type, the fibre over a generic point of an irreducible component is finit
 one affine open containing the fibre is finite over an affine neighbourhood of that point. -/
 @[stacks 02NW "condition (3)"]
 theorem finite_preimage_singleton_iff_exists_affine_opens_isFinite
-    {X Y : Scheme.{u}} (f : X ⟶ Y) [LocallyOfFiniteType f] [QuasiSeparated f]
+    {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y) [AlgebraicGeometry.LocallyOfFiniteType f] [AlgebraicGeometry.QuasiSeparated f]
     (η : Y) (hη : η ∈ genericPoints Y) :
     (f ⁻¹' {η}).Finite ↔
       ∃ (V : Y.affineOpens) (U : X.affineOpens)
         (hUV : U.val ≤ f ⁻¹ᵁ V.val),
-        (η ∈ V.val) ∧ (f ⁻¹' {η} ⊆ U.val) ∧ IsFinite (f.resLE V.val U.val hUV) := by
+        (η ∈ V.val) ∧ (f ⁻¹' {η} ⊆ U.val) ∧ AlgebraicGeometry.IsFinite (f.resLE V.val U.val hUV) := by
   constructor
   · exact finite_one_forward f η hη
   · rintro ⟨V, U, hUV, hηV, hcover, hfin⟩
@@ -511,21 +513,22 @@ irreducible component is equivalent to finiteness over some affine neighbourhood
 point. -/
 @[stacks 02NW "condition (4)", stacks 03S1 "forward direction over an affine open"]
 theorem finite_preimage_singleton_iff_exists_affine_open_isFinite_restrict
-    {X Y : Scheme.{u}} (f : X ⟶ Y) [LocallyOfFiniteType f] [QuasiCompact f]
-    [QuasiSeparated f] (η : Y) (hη : η ∈ genericPoints Y) :
+    {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y) [AlgebraicGeometry.LocallyOfFiniteType f] [AlgebraicGeometry.QuasiCompact f]
+    [AlgebraicGeometry.QuasiSeparated f] (η : Y) (hη : η ∈ genericPoints Y) :
     (f ⁻¹' {η}).Finite ↔
-      ∃ V : Y.affineOpens, (η ∈ V.val) ∧ IsFinite (f ∣_ V.val) := by
+      ∃ V : Y.affineOpens, (η ∈ V.val) ∧ AlgebraicGeometry.IsFinite (f ∣_ V.val) := by
   constructor
   · exact finite_restrict_forward f η hη
   · rintro ⟨V, hηV, hfin⟩
-    have : IsFinite (f ∣_ V.val) := hfin
+    have : AlgebraicGeometry.IsFinite (f ∣_ V.val) := hfin
     have hf := (f ∣_ V.val).finite_preimage_singleton ⟨η, hηV⟩
-    exact hf.image (fun x : (f ⁻¹ᵁ V.val : Scheme) ↦ x.val) |>.subset (by
+    exact hf.image (fun x : (f ⁻¹ᵁ V.val : AlgebraicGeometry.Scheme) ↦ x.val) |>.subset (by
       intro x hx
       have hfx : f x = η := by simpa using hx
       have hxV : x ∈ f ⁻¹ᵁ V.val := by simpa [hfx] using hηV
       let x' : (f ⁻¹ᵁ V.val).toScheme := ⟨x, hxV⟩
       refine ⟨x', ?_, rfl⟩
-      exact Subtype.ext ((morphismRestrict_base_coe f V.val x').trans hfx))
+      exact Subtype.ext ((AlgebraicGeometry.morphismRestrict_base_coe f V.val x').trans hfx))
 
 end AlgebraicGeometry
+end Stacks

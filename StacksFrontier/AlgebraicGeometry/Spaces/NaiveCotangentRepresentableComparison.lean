@@ -103,18 +103,20 @@ available, and nothing is asserted here in the derived category `D(𝒪_X)`.
   for the cotangent complex, which this development proves.
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits TopologicalSpace
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.TopologicalSpace
 open Stacks.Sheaves.ToposPushforward
-open AlgebraicGeometry.SheafOfModules (underlyingRingHomOfSite)
-open CategoryTheory.Sheaf (inverseImageTargetModules)
+open _root_.Stacks.AlgebraicGeometry.SheafOfModules (underlyingRingHomOfSite)
+open _root_.Stacks.CategoryTheory.Sheaf (inverseImageTargetModules)
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- Presheaves of commutative rings with sections in the universe `u + 1` of the small étale
 site of a represented algebraic space admit sheafification.  The registered instance
@@ -330,3 +332,4 @@ noncomputable def representedPulledBackNaiveCotangentComparison :
 end AlgebraicGeometry.Space
 
 end
+end Stacks

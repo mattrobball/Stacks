@@ -18,15 +18,17 @@ whose statement the round strengthened keeps its original statement there; its s
 lives here under a primed name.
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 namespace AlgebraicGeometry.FormalSpace
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **Stacks 0AQ7.** If `Y` is a locally Noetherian formal algebraic space
 over `S` and `f : X ⟶ Y` is a morphism of formal algebraic spaces over `S` which is locally of
@@ -49,14 +51,14 @@ theorem isLocallyNoetherian_source_of_isLocallyOfFiniteType'
     IsLocallyNoetherian B S hS X := by
   let : HasColimitsOfSize.{u + 1, u + 1} (FppfSheaf B S hS) := Sheaf.instHasColimitsOfSize
   obtain ⟨hYformal, J, V, v, hVaffine, hVetale, hVsurj, hVnoeth⟩ := hY
-  have hWformal : ∀ j, IsFormalAlgebraicSpace B S hS (pullback (v j) f) := fun j ↦
+  have hWformal : ∀ j, IsFormalAlgebraicSpace B S hS (Limits.pullback (v j) f) := fun j ↦
     isFormalAlgebraicSpace_pullback_of_isFormalAlgebraicSpace B S hS (v j) f hYformal
       (isFormalAlgebraicSpace_of_isAffineFormalAlgebraicSpace B S hS (hVaffine j)) hX
   have hWatlas : ∀ j, ∃ (I : Type (u + 1)) (U : I → FppfSheaf B S hS)
-      (w : ∀ i, U i ⟶ pullback (v j) f),
+      (w : ∀ i, U i ⟶ Limits.pullback (v j) f),
       (∀ i, IsAffineFormalAlgebraicSpace B S hS (U i)) ∧
       (∀ i, IsRepresentableEtale B S hS (w i)) ∧
-      Sheaf.IsLocallySurjective (Sigma.desc w) := fun j ↦ (hWformal j).2
+      Sheaf.IsLocallySurjective (Limits.Sigma.desc w) := fun j ↦ (hWformal j).2
   choose I U w hUaffine hUetale hUsurj using hWatlas
   have hUetaleX : ∀ p : Σ j, I j,
       IsRepresentableEtale B S hS (w p.1 p.2 ≫ pullback.snd (v p.1) f) := fun p ↦
@@ -65,19 +67,19 @@ theorem isLocallyNoetherian_source_of_isLocallyOfFiniteType'
   refine ⟨hX, (Σ j, I j), fun p ↦ U p.1 p.2,
     fun p ↦ w p.1 p.2 ≫ pullback.snd (v p.1) f, fun p ↦ hUaffine p.1 p.2, hUetaleX, ?_,
     fun p ↦ ?_⟩
-  · let e : (∐ fun p : Σ j, I j ↦ U p.1 p.2) ⟶ (∐ fun j ↦ pullback (v j) f) :=
-      Sigma.desc fun p ↦ w p.1 p.2 ≫ Sigma.ι (fun j ↦ pullback (v j) f) p.1
-    have : ∀ j, Epi (Sigma.desc (w j)) := fun j ↦
+  · let e : (∐ fun p : Σ j, I j ↦ U p.1 p.2) ⟶ (∐ fun j ↦ Limits.pullback (v j) f) :=
+      Limits.Sigma.desc fun p ↦ w p.1 p.2 ≫ Sigma.ι (fun j ↦ Limits.pullback (v j) f) p.1
+    have : ∀ j, Epi (Limits.Sigma.desc (w j)) := fun j ↦
       (Sheaf.isLocallySurjective_iff_epi _).mp (hUsurj j)
     have he : Epi e := ⟨fun k l hkl ↦ Sigma.hom_ext _ _ fun j ↦
-      (cancel_epi (Sigma.desc (w j))).1 <| Sigma.hom_ext _ _ fun i ↦ by
+      (cancel_epi (Limits.Sigma.desc (w j))).1 <| Sigma.hom_ext _ _ fun i ↦ by
         simpa [e] using congrArg (Sigma.ι (fun p : Σ j, I j ↦ U p.1 p.2) ⟨j, i⟩ ≫ ·) hkl⟩
-    have hcomp : e ≫ (Sigma.desc fun j ↦ pullback.snd (v j) f) =
-        Sigma.desc fun p : Σ j, I j ↦ w p.1 p.2 ≫ pullback.snd (v p.1) f :=
+    have hcomp : e ≫ (Limits.Sigma.desc fun j ↦ pullback.snd (v j) f) =
+        Limits.Sigma.desc fun p : Σ j, I j ↦ w p.1 p.2 ≫ pullback.snd (v p.1) f :=
       Sigma.hom_ext _ _ fun p ↦ by simp [e]
-    have _ : Epi (Sigma.desc fun j ↦ pullback.snd (v j) f) :=
+    have _ : Epi (Limits.Sigma.desc fun j ↦ pullback.snd (v j) f) :=
       (Sheaf.isLocallySurjective_iff_epi _).mp
-        (Sheaf.isLocallySurjective_sigmaDesc_pullback_snd f v hVsurj)
+        (CategoryTheory.Sheaf.isLocallySurjective_sigmaDesc_pullback_snd f v hVsurj)
     rw [← hcomp]
     exact (Sheaf.isLocallySurjective_iff_epi _).mpr inferInstance
   · have hft : IsLocallyOfFiniteType B S hS (w p.1 p.2 ≫ pullback.fst (v p.1) f) :=
@@ -117,3 +119,4 @@ theorem isLocallyNoetherian_of_isPullback'
 end AlgebraicGeometry.FormalSpace
 
 end
+end Stacks

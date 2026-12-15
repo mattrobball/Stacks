@@ -25,9 +25,10 @@ needed: for a merely additive `F` the left hand side has the derived functors `R
 cohomology, and the two sides differ already at `i = 1`.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe vA uA vB uB wA wB
 
@@ -35,6 +36,7 @@ attribute [local instance 2000]
   HomotopyCategory.Plus.instHasPointwiseRightDerivedFunctorQuasiIso
 
 namespace CategoryTheory.Functor
+open scoped _root_.CategoryTheory.Functor
 
 variable {A : Type uA} [Category.{vA} A] [Abelian A] [HasDerivedCategory.{wA} A]
   {B : Type uB} [Category.{vB} B] [Abelian B] [HasDerivedCategory.{wB} B]
@@ -63,9 +65,10 @@ def rightDerivedFunctorPlusObjSingleIso (X : A) :
   F.rightDerivedFunctorPlus.mapIso ((singleFunctorPlusIsoCompQh (A := A) 0).app X) ≪≫
     (asIso (F.rightDerivedFunctorPlusUnith.app
       ((HomotopyCategory.Plus.singleFunctor A 0).obj X))).symm ≪≫
-    DerivedCategory.Plus.Qh.mapIso (F.mapHomotopyCategoryPlusObjSingleIso 0 X) ≪≫
+    DerivedCategory.Plus.Qh.mapIso ((Functor.mapHomotopyCategoryPlusObjSingleIso F 0 X)) ≪≫
     ((singleFunctorPlusIsoCompQh (A := B) 0).app (F.obj X)).symm
 
 end CategoryTheory.Functor
 
 end
+end Stacks

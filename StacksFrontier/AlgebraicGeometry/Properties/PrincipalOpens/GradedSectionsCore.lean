@@ -57,7 +57,7 @@ restriction of `A`.
 
 namespace Stacks.SheafOfModules
 
-open CategoryTheory _root_.AlgebraicGeometry TopologicalSpace Opposite Limits
+open _root_.CategoryTheory _root_.AlgebraicGeometry _root_.TopologicalSpace Opposite Limits
 open scoped _root_.TensorProduct
 
 universe u
@@ -576,7 +576,7 @@ noncomputable def tensorOverUnitIso
         Presheaf.isSheaf_of_isSheaf_comp _ ((sectionSiteRing Y)) (forget₂ CommRingCat RingCat)
         ((sectionSiteSheaf Y))⟩).obj (A)).obj (P))).over U ≅
       A.over U :=
-  _root_.AlgebraicGeometry.tensorRestrictionIso Y.toRingedSpace A P U ≪≫
+  AlgebraicGeometry.tensorRestrictionIso Y.toRingedSpace A P U ≪≫
     Invertible.tensorProductIso (Y.toRingedSpace.sheaf.over U).obj
       (Y.ringCatSheaf.over U).property (Iso.refl _) e ≪≫
     Invertible.tensorProductRightUnitor (Y.toRingedSpace.sheaf.over U).obj

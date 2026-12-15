@@ -160,9 +160,10 @@ identity modulo `Ω`.
 * [Stacks Project, Tag 07MD](https://stacks.math.columbia.edu/tag/07MD)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 open scoped TensorProduct
 
 universe u v w uA uI uM
@@ -599,3 +600,4 @@ end FirstOrderThickening
 end Crystalline
 
 end
+end Stacks

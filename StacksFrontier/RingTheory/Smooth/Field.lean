@@ -221,7 +221,7 @@ if and only if `L/K` is separable.
 This is the formal-smoothness form of Stacks 07ND: `Algebra.IsSmoothAt` is not Definition 00TB,
 which also asks for finite presentation of some `S_g`, `g ≠ 0`. The statement with Definition 00TB
 is `Algebra.smoothAt_bot_iff_isTranscendentalSeparable`. -/
-public theorem Algebra.isSmoothAt_bot_iff_isTranscendentalSeparable (R S K L : Type*)
+public theorem _root_.Stacks.Algebra.isSmoothAt_bot_iff_isTranscendentalSeparable (R S K L : Type*)
     [CommRing R] [CommRing S] [Field K] [Field L] [IsDomain R] [IsDomain S]
     [Algebra R S] [Algebra.FiniteType R S] [Algebra R K] [IsFractionRing R K]
     [Algebra S L] [IsFractionRing S L] [Algebra R L] [Algebra K L]
@@ -331,7 +331,7 @@ smooth algebra.** For a finitely generated field extension `K/k` the following a
 `K/k` is separable; some smooth `k`-subalgebra of `K` has `K` as its fraction field; some smooth
 `k`-algebra has `K` as a localization. -/
 @[stacks 037X, sga "1 II 5.7" "partial"]
-public theorem Algebra.IsTranscendentalSeparable.tfae_exists_smooth
+public theorem _root_.Stacks.Algebra.IsTranscendentalSeparable.tfae_exists_smooth
     (k : Type*) (K : Type v) [Field k] [Field K] [Algebra k K] [Algebra.EssFiniteType k K] :
     List.TFAE
       [Algebra.IsTranscendentalSeparable k K,

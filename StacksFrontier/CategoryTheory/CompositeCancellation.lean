@@ -51,32 +51,34 @@ imported from anywhere in the library without pulling in a subject matter.
   identity. This is the shape three instantiations of one comparison compose in.
 -/
 
+namespace Stacks
 @[expose] public section
 
 namespace CategoryTheory
+open scoped _root_.CategoryTheory
 
-variable {C : Type*} [Category C]
+variable {C : Type*} [CategoryTheory.Category C]
 
 /-- **A two-fold segment composing to the identity is cancelled off the front of a composite.**
 `Category.id_comp` cannot match here: the left factor is not syntactically `𝟙`, it is a composite
 known to equal it. -/
 theorem comp_cancel_id {X Y W : C} {a : X ⟶ Y} {b : Y ⟶ X} (h : a ≫ b = 𝟙 X) (r : X ⟶ W) :
     a ≫ b ≫ r = r := by
-  rw [← Category.assoc, h, Category.id_comp]
+  rw [← CategoryTheory.Category.assoc, h, CategoryTheory.Category.id_comp]
 
 /-- **A three-fold prefix known to equal a single morphism is replaced by it.** The hypothesis is
 stated on the prefix alone so that the tail `r` is untouched, which is what lets a chase rewrite
 one segment at a time. -/
 theorem comp₃_prefix_eq {X Y Z Y' W : C} (a : X ⟶ Y) (b : Y ⟶ Z) (m : Z ⟶ Y') {n : X ⟶ Y'}
     (h : a ≫ b ≫ m = n) (r : Y' ⟶ W) : a ≫ b ≫ m ≫ r = n ≫ r := by
-  rw [← h, Category.assoc, Category.assoc]
+  rw [← h, CategoryTheory.Category.assoc, CategoryTheory.Category.assoc]
 
 /-- **A functor carries a pair composing to the identity to a pair composing to the identity.**
 Stated as a term and with the cancellation given on plain morphisms rather than on an `Iso`, so
 that the components of a natural isomorphism it is applied to keep their own spelling and the
 identity's object is checked at default transparency — which is what lets it fire across two
 definitionally equal spellings of one category. -/
-theorem map_comp_cancel {D : Type*} [Category D] (G : C ⥤ D) {X Y : C} {a : X ⟶ Y} {b : Y ⟶ X}
+theorem map_comp_cancel {D : Type*} [CategoryTheory.Category D] (G : C ⥤ D) {X Y : C} {a : X ⟶ Y} {b : Y ⟶ X}
     (h : a ≫ b = 𝟙 X) : G.map a ≫ G.map b = 𝟙 (G.obj X) :=
   (G.map_comp _ _).symm.trans ((congrArg G.map h).trans (G.map_id X))
 
@@ -85,7 +87,7 @@ factor at a time and leaves the result right-associated after each step, so a ch
 four factors separated pays three rewrites; this is the one statement. Stated at a variable
 category and applied as a term, so that the four morphisms keep their own spellings and the three
 intermediate objects are checked at default transparency. -/
-theorem map_comp₄ {D : Type*} [Category D] (G : C ⥤ D) {X Y Z T T' : C} (a : X ⟶ Y) (b : Y ⟶ Z)
+theorem map_comp₄ {D : Type*} [CategoryTheory.Category D] (G : C ⥤ D) {X Y Z T T' : C} (a : X ⟶ Y) (b : Y ⟶ Z)
     (c : Z ⟶ T) (d : T ⟶ T') :
     G.map (a ≫ b ≫ c ≫ d) = G.map a ≫ G.map b ≫ G.map c ≫ G.map d := by
   rw [G.map_comp, G.map_comp, G.map_comp]
@@ -109,9 +111,9 @@ theorem comp_square_cancel {A₀ A₁ A₂ A₃ A₄ A₅ A₆ B₁ B₂ B₃ B�
     (key : ph ≫ gm = pj ≫ k₁ ≫ k₂ ≫ k₃) (core : k₁ ≫ k₂ ≫ k₃ ≫ u ≫ he = u' ≫ hc) :
     ph ≫ (gm ≫ u ≫ v) ≫ w ≫ he ≫ t = (pj ≫ u' ≫ v') ≫ w' ≫ hc ≫ t := by
   have e3 := congrArg (fun m => m ≫ t) core
-  simp only [Category.assoc] at e3 ⊢
-  rw [comp_cancel_id hvw, comp_cancel_id hv'w', ← Category.assoc ph gm, key]
-  simp only [Category.assoc]
+  simp only [CategoryTheory.Category.assoc] at e3 ⊢
+  rw [comp_cancel_id hvw, comp_cancel_id hv'w', ← CategoryTheory.Category.assoc ph gm, key]
+  simp only [CategoryTheory.Category.assoc]
   rw [e3]
 
 /-- **The segment rewrite a square of two comparisons reduces to when only one of the two paths
@@ -131,23 +133,23 @@ theorem comp_conj_cancel_square {A₀ A₁ A₂ A₃ A₄ A₅ B₁ B₂ : C}
     {f : A₀ ⟶ B₁} {a' : B₁ ⟶ B₂} {b' : B₂ ⟶ A₄} {g : A₁ ⟶ B₂}
     (hcc' : c ≫ c' = 𝟙 A₂) (hnat : f ≫ a' = a ≫ g) (hsq : g ≫ b' = b ≫ d) :
     (a ≫ b ≫ c) ≫ c' ≫ d ≫ e = f ≫ a' ≫ b' ≫ e := by
-  simp only [Category.assoc]
-  rw [comp_cancel_id hcc', ← Category.assoc b d e, ← hsq]
-  simp only [Category.assoc]
-  rw [← Category.assoc a g, ← hnat]
-  simp only [Category.assoc]
+  simp only [CategoryTheory.Category.assoc]
+  rw [comp_cancel_id hcc', ← CategoryTheory.Category.assoc b d e, ← hsq]
+  simp only [CategoryTheory.Category.assoc]
+  rw [← CategoryTheory.Category.assoc a g, ← hnat]
+  simp only [CategoryTheory.Category.assoc]
 
 /-- **The same segment rewrite for a path lying inside a functor's image.** The path is the image
 under `R` of a three-fold composite `a ≫ b ≫ c`, followed by `R`'s image of a right inverse `c'`
 of `c` and then by a tail; `hbb` recombines `R.map b` with the factor after the cancellation into
 the single morphism `bb` the other path carries. Stated at variable categories and applied as a
 term, so that the cancellation's object is checked at default transparency. -/
-theorem map_comp₃_cancel_mid {D : Type*} [Category D] (R : C ⥤ D) {X Y Z W : C} {V U : D}
+theorem map_comp₃_cancel_mid {D : Type*} [CategoryTheory.Category D] (R : C ⥤ D) {X Y Z W : C} {V U : D}
     (a : X ⟶ Y) (b : Y ⟶ Z) (c : Z ⟶ W) (c' : W ⟶ Z) (hcc' : c ≫ c' = 𝟙 Z)
     {m : R.obj Z ⟶ V} {bb : R.obj Y ⟶ V} (hbb : R.map b ≫ m = bb) (e : V ⟶ U) :
     R.map (a ≫ b ≫ c) ≫ R.map c' ≫ m ≫ e = R.map a ≫ bb ≫ e := by
   rw [← hbb, R.map_comp, R.map_comp]
-  simp only [Category.assoc]
+  simp only [CategoryTheory.Category.assoc]
   rw [comp_cancel_id (map_comp_cancel R hcc')]
 
 /-- **Two squares glued along one shared morphism.** Let one path be `c ≫ s ≫ e` and the other
@@ -163,7 +165,7 @@ theorem comp_glue_two_squares {A₀ A₁ A₂ A₃ B₀ B₁ : C}
     {m : A₀ ⟶ B₀} {a : B₀ ⟶ B₁} {t : B₁ ⟶ A₃}
     (hc : c ≫ s = r) (hs : m ≫ a ≫ t = r ≫ e) :
     c ≫ s ≫ e = m ≫ a ≫ t := by
-  rw [← Category.assoc c s e, hc, hs]
+  rw [← CategoryTheory.Category.assoc c s e, hc, hs]
 
 /-- **One path's middle factor replaced, up to a conjugation.** Given a path `u` already known to
 be `m ≫ a ≫ t`, a square `hn` replacing `a` by `A ≫ ρ` after the morphism `i`, and a left inverse
@@ -180,7 +182,7 @@ theorem comp_glue_mid_square {A₀ A₃ B₀ B₁ D₀ D₁ : C} {u : A₀ ⟶ A
     u = m ≫ j ≫ A ≫ ρ ≫ t := by
   have ha : j ≫ A ≫ ρ = a := by
     rw [hn, comp_cancel_id hji]
-  rw [hu, ← Category.assoc j A, ← Category.assoc (j ≫ A) ρ t, Category.assoc j A ρ, ha]
+  rw [hu, ← CategoryTheory.Category.assoc j A, ← CategoryTheory.Category.assoc (j ≫ A) ρ t, CategoryTheory.Category.assoc j A ρ, ha]
 
 /-- **Three squares glued along two shared morphisms.** Let one path be `c ≫ s ≫ e` and the other
 `m ≫ j ≫ A ≫ ρ ≫ t`. Given
@@ -208,3 +210,4 @@ theorem comp_glue_three_squares {A₀ A₁ A₂ A₃ B₀ B₁ D₀ D₁ : C}
 end CategoryTheory
 
 end
+end Stacks

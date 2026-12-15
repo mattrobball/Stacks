@@ -78,7 +78,7 @@ exactness of the inverse image holds at wholly independent universes.
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits AlgebraicGeometry
+open CategoryTheory CategoryTheory.Limits _root_.Stacks.AlgebraicGeometry
 
 universe v u w v' u' w'
 

@@ -58,7 +58,7 @@ attribute [local instance] MvPolynomial.gradedAlgebra
 presentation. -/
 theorem finitePresentation_iff_locallyOfFinitePresentation_of_isProper {X S : Scheme.{u}}
     (f : X ⟶ S) [IsProper f] :
-    FinitePresentation f ↔ LocallyOfFinitePresentation f :=
+    AlgebraicGeometry.FinitePresentation f ↔ LocallyOfFinitePresentation f :=
   ⟨fun h => h.1, fun h => ⟨h, inferInstance, inferInstance⟩⟩
 
 namespace ProjFamily
@@ -68,9 +68,9 @@ variable {R : Type u} [CommRing R] (I : Ideal R)
 /-- Every base change of the family `Proj R[X₀, X₁, X₂] ⧸ (a X₂ : a ∈ I)` to a field `L` is a
 projective space `ℙ²_L` or `ℙ¹_L` over that field. -/
 theorem exists_isPullback_projectiveSpace_planeFamily (L : Type u) [Field L] [Algebra R L] :
-    ∃ (n : ℕ) (g : projectiveSpaceOverRing n (CommRingCat.of L) ⟶
+    ∃ (n : ℕ) (g : AlgebraicGeometry.projectiveSpaceOverRing n (CommRingCat.of L) ⟶
         AlgebraicGeometry.Proj (projGrading (planeFamily R I))),
-      IsPullback g (projectiveSpaceOverRing n (CommRingCat.of L) ↘ Spec (CommRingCat.of L))
+      IsPullback g (AlgebraicGeometry.projectiveSpaceOverRing n (CommRingCat.of L) ↘ Spec (CommRingCat.of L))
         (toSpecBase (planeFamily R I)) (Spec.map (CommRingCat.ofHom (algebraMap R L))) := by
   rcases (I.map (algebraMap R L)).eq_bot_or_top with h | h
   · obtain ⟨g, hg⟩ := exists_isPullback_projectiveSpace (planeFamily R I) L
@@ -97,7 +97,7 @@ theorem geometricallyReduced_toSpecBase_planeFamily :
   rw [geometrically_iff_of_commRing_of_isClosedUnderIsomorphisms]
   intro L _ _
   obtain ⟨n, g, hg⟩ := exists_isPullback_projectiveSpace_planeFamily I L
-  exact ObjectProperty.prop_of_iso (C := Scheme.{u}) (IsReduced ·) hg.isoPullback inferInstance
+  exact ObjectProperty.prop_of_iso (C := Scheme.{u}) (AlgebraicGeometry.IsReduced ·) hg.isoPullback inferInstance
 
 end ProjFamily
 
@@ -108,7 +108,7 @@ reduced and which is not of finite presentation, nor even locally of finite pres
 theorem exists_proper_flat_geometricallyConnected_not_finitePresentation :
     ∃ (R : Type u) (_ : CommRing R) (X : Scheme.{u}) (f : X ⟶ Spec (CommRingCat.of R)),
       IsProper f ∧ AlgebraicGeometry.Flat f ∧ GeometricallyConnected f ∧
-        GeometricallyReduced f ∧ ¬ FinitePresentation f ∧ ¬ LocallyOfFinitePresentation f := by
+        GeometricallyReduced f ∧ ¬ AlgebraicGeometry.FinitePresentation f ∧ ¬ LocallyOfFinitePresentation f := by
   classical
   obtain ⟨D⟩ := nonempty_finiteFlatNonprojectiveQuotient.{u}
   have := D.flat

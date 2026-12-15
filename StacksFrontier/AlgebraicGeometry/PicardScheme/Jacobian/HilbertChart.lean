@@ -47,7 +47,7 @@ family `D`; this, and the two halves of [Stacks, Tag 0B91], are hypotheses of th
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry Opposite
-open AlgebraicGeometry.ProperFlatFibreEulerCharacteristic
+open _root_.Stacks.AlgebraicGeometry.ProperFlatFibreEulerCharacteristic
 
 universe u
 
@@ -96,7 +96,7 @@ theorem isCohomologyClass_zero_iff (T : Over S) (c : Stacks.Picard.ofScheme (bc 
 theorem relativeInvertibleDegreeHomAt_bcProj [IsProper f] [LocallyOfFiniteType f]
     (hdim : ∀ s : S, topologicalKrullDim ↥(f.fiber s) ≤ 1) (T : Over S) (t : T.left)
     (n : Stacks.Picard.ofScheme T.left) :
-    relativeInvertibleDegreeHomAt (bcProj f T) (topologicalKrullDim_fiber_bcProj_le f hdim T) t
+    AlgebraicGeometry.relativeInvertibleDegreeHomAt (bcProj f T) (topologicalKrullDim_fiber_bcProj_le f hdim T) t
       (Stacks.Picard.schemePullbackClass (bcProj f T) n) = 0 := by
   have : Subsingleton (Spec (T.left.residueField t)) := by
     change Subsingleton (PrimeSpectrum (T.left.residueField t))
@@ -106,7 +106,7 @@ theorem relativeInvertibleDegreeHomAt_bcProj [IsProper f] [LocallyOfFiniteType f
     infer_instance
   have h0 : Stacks.Picard.schemePullbackClass (T.left.fromSpecResidueField t) n = 0 :=
     Stacks.Picard.eq_zero_of_subsingleton _
-  rw [relativeInvertibleDegreeHomAt_apply, Stacks.Picard.schemePullbackClass_comp,
+  rw [AlgebraicGeometry.relativeInvertibleDegreeHomAt_apply, Stacks.Picard.schemePullbackClass_comp,
     Scheme.Hom.fiber_fac, ← Stacks.Picard.schemePullbackClass_comp, h0, schemePullbackClass_zero,
     map_zero]
 
@@ -325,10 +325,10 @@ omit [Flat f] [LocallyOfFinitePresentation f] [SmoothOfRelativeDimension 1 f] in
 /-- The degree of `pr_X^*θ` on the fibre over `t` is the degree of `θ` on the fibre over the
 image of `t`. -/
 theorem relativeInvertibleDegreeHomAt_fst (T : Over S) (t : T.left) :
-    relativeInvertibleDegreeHomAt (bcProj f T) (topologicalKrullDim_fiber_bcProj_le f hdim T) t
+    AlgebraicGeometry.relativeInvertibleDegreeHomAt (bcProj f T) (topologicalKrullDim_fiber_bcProj_le f hdim T) t
       (Stacks.Picard.schemePullbackClass (pullback.fst f T.hom) θ) =
-      relativeInvertibleDegreeHomAt f hdim (T.hom t) θ :=
-  relativeInvertibleDegreeHomAt_schemePullbackClass_of_isPullback
+      AlgebraicGeometry.relativeInvertibleDegreeHomAt f hdim (T.hom t) θ :=
+  AlgebraicGeometry.relativeInvertibleDegreeHomAt_schemePullbackClass_of_isPullback
     (IsPullback.of_hasPullback f T.hom) hdim _ t θ
 
 omit [Flat f] [LocallyOfFinitePresentation f] in
@@ -336,9 +336,9 @@ include hdim in
 /-- If `θ` has degree `g` on every fibre, the class attached to a morphism into `H` has degree
 zero on every fibre. -/
 theorem relativeInvertibleDegreeHomAt_chartClass
-    (hθ : ∀ s : S, relativeInvertibleDegreeHomAt f hdim s θ = g) {T : Over S} (m : T ⟶ H)
+    (hθ : ∀ s : S, AlgebraicGeometry.relativeInvertibleDegreeHomAt f hdim s θ = g) {T : Over S} (m : T ⟶ H)
     (t : T.left) :
-    relativeInvertibleDegreeHomAt (bcProj f T) (topologicalKrullDim_fiber_bcProj_le f hdim T) t
+    AlgebraicGeometry.relativeInvertibleDegreeHomAt (bcProj f T) (topologicalKrullDim_fiber_bcProj_le f hdim T) t
       (chartClass f σ hσ θ hH m) = 0 := by
   rw [chartClass, abelNormalized, normalize, map_sub, map_sub,
     relativeInvertibleDegreeHomAt_bcProj f hdim T t, relativeInvertibleDegreeHomAt_fst f hdim θ,
@@ -385,7 +385,7 @@ theorem smallEquiv_mkGroup {T : Over S} (c : Stacks.Picard.ofScheme (bc f T))
 /-- The element of `Pic⁰_{X/S,σ}(T)` given by a rigidified class of degree zero on every fibre. -/
 def mkZero {T : Over S} (c : Stacks.Picard.ofScheme (bc f T))
     (hc : Stacks.Picard.schemePullbackClass (bcSection f σ hσ T) c = 0)
-    (hdeg : ∀ t : T.left, relativeInvertibleDegreeHomAt (bcProj f T)
+    (hdeg : ∀ t : T.left, AlgebraicGeometry.relativeInvertibleDegreeHomAt (bcProj f T)
       (topologicalKrullDim_fiber_bcProj_le f hdim T) t c = 0) :
     (functorZero f hdim σ hσ ⋙ forget GrpCat).obj (op T) :=
   Multiplicative.ofAdd ⟨mkGroup f σ hσ c hc,
@@ -397,7 +397,7 @@ omit [Flat f] [LocallyOfFinitePresentation f] [SmoothOfRelativeDimension 1 f] in
 /-- The class in `Pic(X_T)` of `mkZero c` is `c`. -/
 theorem smallEquiv_mkZero {T : Over S} (c : Stacks.Picard.ofScheme (bc f T))
     (hc : Stacks.Picard.schemePullbackClass (bcSection f σ hσ T) c = 0)
-    (hdeg : ∀ t : T.left, relativeInvertibleDegreeHomAt (bcProj f T)
+    (hdeg : ∀ t : T.left, AlgebraicGeometry.relativeInvertibleDegreeHomAt (bcProj f T)
       (topologicalKrullDim_fiber_bcProj_le f hdim T) t c = 0) :
     smallEquiv _ (((Multiplicative.toAdd (mkZero f hdim σ hσ c hc hdeg) :
       groupZero f hdim σ hσ T) : group f σ hσ T) : Stacks.Picard.smallOfScheme (bc f T)) = c :=
@@ -414,7 +414,7 @@ represented by an open subscheme `W` of `H`. The claim of the source's proof —
 with `Rf_{T,*}ℒ` invertible in degree `0` is the class of a unique degree-`g` divisor up to a
 class from the base — is the pair of hypotheses `hexists`, `huniq`. -/
 theorem exists_representableBy_cohomologySubfunctorZero
-    (hθ : ∀ s : S, relativeInvertibleDegreeHomAt f hdim s θ = g)
+    (hθ : ∀ s : S, AlgebraicGeometry.relativeInvertibleDegreeHomAt f hdim s θ = g)
     (hexists : ∀ (T : Over S) (c : Stacks.Picard.ofScheme (bc f T)),
       HasInvertibleDirectImage f T c →
         ∃ (Z : Stacks.Hilbert.HilbertFamily (Over.mk f) T g) (n : Stacks.Picard.ofScheme T.left),

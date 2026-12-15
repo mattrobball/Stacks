@@ -60,6 +60,7 @@ standard `B'`-module structure directly.
 * [Stacks Project, Tag 07PY](https://stacks.math.columbia.edu/tag/07PY)
 -/
 
+namespace Stacks
 @[expose] public section
 
 namespace Crystalline
@@ -1097,3 +1098,4 @@ end
 add_to_stacks 07KJ "integrability after base change" Crystalline.baseChange_isIntegrable
 add_to_stacks 07KJ "canonical map of de Rham complexes"
   Crystalline.existsUnique_baseChangeDeRhamMap
+end Stacks

@@ -57,15 +57,17 @@ element; nonemptiness of the range of the weighted fibre sum is nonemptiness of 
 * [Stacks Project, Tag 0F3K](https://stacks.math.columbia.edu/tag/0F3K)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 open scoped Set.Notation
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- A partition of a spectral space into constructible sets has only finitely many nonempty
 parts: the parts are open for the constructible topology, which is compact. -/
@@ -96,7 +98,7 @@ private lemma finite_nonempty_of_constructible_partition
 /-- A function on a quasi-compact scheme all of whose level sets are locally constructible takes
 only finitely many values. -/
 public lemma finite_range_of_isLocallyConstructible_levelSet
-    {X : Scheme.{u}} [CompactSpace X] (w : X → ℤ)
+    {X : AlgebraicGeometry.Scheme.{u}} [CompactSpace X] (w : X → ℤ)
     (hlevel : ∀ n : ℤ, Topology.IsLocallyConstructible {x : X | w x = n}) :
     (Set.range w).Finite := by
   classical
@@ -121,14 +123,14 @@ public lemma finite_range_of_isLocallyConstructible_levelSet
 
 /-- The residue degree of `f` at a point of its source: the dimension of the residue field there
 over the residue field of its image. -/
-private noncomputable def residueDegree {X Y : Scheme.{u}} (f : X ⟶ Y) (x : X) : ℕ :=
+private noncomputable def residueDegree {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y) (x : X) : ℕ :=
   letI : Algebra (Y.residueField (f x)) (X.residueField x) := (f.residueFieldMap x).hom.toAlgebra
   Module.finrank (Y.residueField (f x)) (X.residueField x)
 
 /-- The term of a weighted fibre sum at a point of the fibre is at most any upper bound for the
 weight times the residue degree at that point. -/
 private lemma separableDegreeWeightedFiberTerm_le
-    {X Y : Scheme.{u}} (f : X ⟶ Y) [LocallyQuasiFinite f] (w : X → ℤ) (M : ℕ)
+    {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y) [AlgebraicGeometry.LocallyQuasiFinite f] (w : X → ℤ) (M : ℕ)
     (hw : ∀ x : X, w x ≤ (M : ℤ)) (x : X) :
     letI : Algebra (Y.residueField (f x)) (X.residueField x) :=
       (f.residueFieldMap x).hom.toAlgebra
@@ -151,37 +153,37 @@ private lemma separableDegreeWeightedFiberTerm_le
 /-- Transport of a residue field along an isomorphism of schemes over the spectrum of a field:
 the two residue fields are isomorphic as algebras over that field. -/
 private noncomputable def residueFieldAlgEquivOfIsoOverSpec
-    {K : Type u} [Field K] {Z W : Scheme.{u}}
-    (p : Z ⟶ Spec (.of K)) (q : W ⟶ Spec (.of K)) (e : Z ≅ W)
+    {K : Type u} [Field K] {Z W : AlgebraicGeometry.Scheme.{u}}
+    (p : Z ⟶ AlgebraicGeometry.Spec (.of K)) (q : W ⟶ AlgebraicGeometry.Spec (.of K)) (e : Z ≅ W)
     (h : e.hom ≫ q = p) (z : Z) :
     letI : Algebra K (Z.residueField z) :=
-      ((Scheme.ΓSpecIso (.of K)).inv ≫ p.appTop ≫ Z.Γevaluation z).hom.toAlgebra
+      ((AlgebraicGeometry.Scheme.ΓSpecIso (.of K)).inv ≫ p.appTop ≫ Z.Γevaluation z).hom.toAlgebra
     letI : Algebra K (W.residueField (e.hom z)) :=
-      ((Scheme.ΓSpecIso (.of K)).inv ≫ q.appTop ≫ W.Γevaluation (e.hom z)).hom.toAlgebra
+      ((AlgebraicGeometry.Scheme.ΓSpecIso (.of K)).inv ≫ q.appTop ≫ W.Γevaluation (e.hom z)).hom.toAlgebra
     (W.residueField (e.hom z) : Type u) ≃ₐ[K] (Z.residueField z : Type u) := by
   letI : Algebra K (Z.residueField z) :=
-    ((Scheme.ΓSpecIso (.of K)).inv ≫ p.appTop ≫ Z.Γevaluation z).hom.toAlgebra
+    ((AlgebraicGeometry.Scheme.ΓSpecIso (.of K)).inv ≫ p.appTop ≫ Z.Γevaluation z).hom.toAlgebra
   letI : Algebra K (W.residueField (e.hom z)) :=
-    ((Scheme.ΓSpecIso (.of K)).inv ≫ q.appTop ≫ W.Γevaluation (e.hom z)).hom.toAlgebra
+    ((AlgebraicGeometry.Scheme.ΓSpecIso (.of K)).inv ≫ q.appTop ≫ W.Γevaluation (e.hom z)).hom.toAlgebra
   let r : (W.residueField (e.hom z) : Type u) ≃+* (Z.residueField z : Type u) :=
     (asIso (e.hom.residueFieldMap z)).commRingCatIsoToRingEquiv
   have hsource : CommRingCat.ofHom (algebraMap K (Z.residueField z)) =
-      ((Scheme.ΓSpecIso (.of K)).inv ≫ p.appTop ≫ Z.Γevaluation z) := rfl
+      ((AlgebraicGeometry.Scheme.ΓSpecIso (.of K)).inv ≫ p.appTop ≫ Z.Γevaluation z) := rfl
   have htarget : CommRingCat.ofHom (algebraMap K (W.residueField (e.hom z))) =
-      ((Scheme.ΓSpecIso (.of K)).inv ≫ q.appTop ≫ W.Γevaluation (e.hom z)) := rfl
-  have hmap : (Scheme.ΓSpecIso (.of K)).inv ≫ q.appTop ≫
+      ((AlgebraicGeometry.Scheme.ΓSpecIso (.of K)).inv ≫ q.appTop ≫ W.Γevaluation (e.hom z)) := rfl
+  have hmap : (AlgebraicGeometry.Scheme.ΓSpecIso (.of K)).inv ≫ q.appTop ≫
       W.Γevaluation (e.hom z) ≫ e.hom.residueFieldMap z =
-      (Scheme.ΓSpecIso (.of K)).inv ≫ p.appTop ≫ Z.Γevaluation z := by
+      (AlgebraicGeometry.Scheme.ΓSpecIso (.of K)).inv ≫ p.appTop ≫ Z.Γevaluation z := by
     calc
-      _ = (Scheme.ΓSpecIso (.of K)).inv ≫ q.appTop ≫
+      _ = (AlgebraicGeometry.Scheme.ΓSpecIso (.of K)).inv ≫ q.appTop ≫
           (e.hom.appTop ≫ Z.Γevaluation z) := by
-        rw [Scheme.Γevaluation_naturality]
-      _ = (Scheme.ΓSpecIso (.of K)).inv ≫ p.appTop ≫ Z.Γevaluation z := by
-        have happ := congrArg (fun m : Z ⟶ Spec (.of K) ↦ m.appTop) h
+        rw [AlgebraicGeometry.Scheme.Γevaluation_naturality]
+      _ = (AlgebraicGeometry.Scheme.ΓSpecIso (.of K)).inv ≫ p.appTop ≫ Z.Γevaluation z := by
+        have happ := congrArg (fun m : Z ⟶ AlgebraicGeometry.Spec (.of K) ↦ m.appTop) h
         have happ' : q.appTop ≫ e.hom.appTop = p.appTop := by
-          simpa only [Scheme.Hom.comp_appTop] using happ
+          simpa only [AlgebraicGeometry.Scheme.Hom.comp_appTop] using happ
         simpa only [Category.assoc] using
-          congrArg (fun a ↦ (Scheme.ΓSpecIso (.of K)).inv ≫ a ≫ Z.Γevaluation z) happ'
+          congrArg (fun a ↦ (AlgebraicGeometry.Scheme.ΓSpecIso (.of K)).inv ≫ a ≫ Z.Γevaluation z) happ'
   have hr : CommRingCat.ofHom (r.toRingHom.comp
       (algebraMap K (W.residueField (e.hom z)))) =
       CommRingCat.ofHom (algebraMap K (Z.residueField z)) := by
@@ -199,23 +201,23 @@ private alias pullbackSymmetry_hom_comp_fst_fiber :=
 /-- The residue degree of `f` at a point of the fibre over `y` is the dimension over `κ(y)` of
 the residue field of the base change of `f` to `Spec κ(y)` at the corresponding point. -/
 private lemma residueDegree_fiberι_eq
-    {X Y : Scheme.{u}} (f : X ⟶ Y) [LocallyOfFiniteType f] (y : Y) (z : f.fiber y) :
+    {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y) [AlgebraicGeometry.LocallyOfFiniteType f] (y : Y) (z : f.fiber y) :
     letI : Algebra (Y.residueField y)
-        ((pullback (Y.fromSpecResidueField y) f).residueField
+        ((Limits.pullback (Y.fromSpecResidueField y) f).residueField
           ((pullbackSymmetry f (Y.fromSpecResidueField y)).hom z)) :=
-      ((Scheme.ΓSpecIso (Y.residueField y)).inv ≫
+      ((AlgebraicGeometry.Scheme.ΓSpecIso (Y.residueField y)).inv ≫
         (pullback.fst (Y.fromSpecResidueField y) f).appTop ≫
-        (pullback (Y.fromSpecResidueField y) f).Γevaluation
+        (Limits.pullback (Y.fromSpecResidueField y) f).Γevaluation
           ((pullbackSymmetry f (Y.fromSpecResidueField y)).hom z)).hom.toAlgebra
     residueDegree f (f.fiberι y z) =
       Module.finrank (Y.residueField y)
-        ((pullback (Y.fromSpecResidueField y) f).residueField
+        ((Limits.pullback (Y.fromSpecResidueField y) f).residueField
           ((pullbackSymmetry f (Y.fromSpecResidueField y)).hom z)) := by
   have hz : f (f.fiberι y z) = y := (f.fiberHomeo y z).property
   -- First compare the residue field of the source with the one of the fibre.
   have hfiber : residueDegree f (f.fiberι y z) =
       let : Algebra (Y.residueField y) ((f.fiber y).residueField z) :=
-        ((Scheme.ΓSpecIso (Y.residueField y)).inv ≫
+        ((AlgebraicGeometry.Scheme.ΓSpecIso (Y.residueField y)).inv ≫
           (f.fiberToSpecResidueField y).appTop ≫ (f.fiber y).Γevaluation z).hom.toAlgebra
       Module.finrank (Y.residueField y) ((f.fiber y).residueField z) := by
     set x : X := f.fiberι y z with hxdef
@@ -224,22 +226,22 @@ private lemma residueDegree_fiberι_eq
     have hzx : z = f.asFiber x := by
       apply (f.fiberHomeo (f x)).injective
       apply Subtype.ext
-      simpa only [Scheme.Hom.fiberHomeo_apply, Scheme.Hom.fiberι_asFiber] using hxdef.symm
+      simpa only [AlgebraicGeometry.Scheme.Hom.fiberHomeo_apply, AlgebraicGeometry.Scheme.Hom.fiberι_asFiber] using hxdef.symm
     cases hzx
     let : Algebra (Y.residueField (f x)) (X.residueField x) :=
       (f.residueFieldMap x).hom.toAlgebra
     let : Algebra (Y.residueField (f x))
         ((f.fiber (f x)).residueField (f.asFiber x)) :=
-      ((Scheme.ΓSpecIso (Y.residueField (f x))).inv ≫
+      ((AlgebraicGeometry.Scheme.ΓSpecIso (Y.residueField (f x))).inv ≫
         (f.fiberToSpecResidueField (f x)).appTop ≫
         (f.fiber (f x)).Γevaluation (f.asFiber x)).hom.toAlgebra
     let a : (X.residueField x : Type u) ≃ₐ[Y.residueField (f x)]
         ((f.fiber (f x)).residueField (f.asFiber x) : Type u) :=
       AlgEquiv.ofCommutes
-        (RingEquiv.ofBijective (f.fiberResidueFieldHom x).hom
-          (f.bijective_fiberResidueFieldHom x)) fun b ↦ by
+        (RingEquiv.ofBijective ((AlgebraicGeometry.Scheme.Hom.fiberResidueFieldHom f x)).hom
+          ((AlgebraicGeometry.Scheme.Hom.bijective_fiberResidueFieldHom f x))) fun b ↦ by
         have hb := DFunLike.congr_fun
-          (congrArg CommRingCat.Hom.hom (f.fiberResidueFieldHom_algebraMap x)) b
+          (congrArg CommRingCat.Hom.hom ((AlgebraicGeometry.Scheme.Hom.fiberResidueFieldHom_algebraMap f x))) b
         simp only [CommRingCat.hom_ofHom, CommRingCat.hom_comp, RingHom.coe_comp,
           Function.comp_apply] at hb
         exact hb.symm
@@ -247,14 +249,14 @@ private lemma residueDegree_fiberι_eq
   -- Then transport along the symmetry of the fibre product.
   rw [hfiber]
   let : Algebra (Y.residueField y) ((f.fiber y).residueField z) :=
-    ((Scheme.ΓSpecIso (Y.residueField y)).inv ≫
+    ((AlgebraicGeometry.Scheme.ΓSpecIso (Y.residueField y)).inv ≫
       (f.fiberToSpecResidueField y).appTop ≫ (f.fiber y).Γevaluation z).hom.toAlgebra
   let : Algebra (Y.residueField y)
-      ((pullback (Y.fromSpecResidueField y) f).residueField
+      ((Limits.pullback (Y.fromSpecResidueField y) f).residueField
         ((pullbackSymmetry f (Y.fromSpecResidueField y)).hom z)) :=
-    ((Scheme.ΓSpecIso (Y.residueField y)).inv ≫
+    ((AlgebraicGeometry.Scheme.ΓSpecIso (Y.residueField y)).inv ≫
       (pullback.fst (Y.fromSpecResidueField y) f).appTop ≫
-      (pullback (Y.fromSpecResidueField y) f).Γevaluation
+      (Limits.pullback (Y.fromSpecResidueField y) f).Γevaluation
         ((pullbackSymmetry f (Y.fromSpecResidueField y)).hom z)).hom.toAlgebra
   exact ((residueFieldAlgEquivOfIsoOverSpec (K := Y.residueField y)
     (f.fiberToSpecResidueField y) (pullback.fst (Y.fromSpecResidueField y) f)
@@ -268,20 +270,20 @@ private alias finite_fiber_of_degree_le := AlgebraicGeometry.finite_fiber_of_bou
 /-- A degree bound for all field-valued base changes of `f` bounds the sum of the residue degrees
 at the points of a fibre. -/
 private lemma sum_residueDegree_fiber_le
-    {X Y : Scheme.{u}} (f : X ⟶ Y) [LocallyOfFiniteType f] (N : ℕ)
-    (hN : ∀ (k : Type u) [Field k] (g : Spec (.of k) ⟶ Y),
+    {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y) [AlgebraicGeometry.LocallyOfFiniteType f] (N : ℕ)
+    (hN : ∀ (k : Type u) [Field k] (g : AlgebraicGeometry.Spec (.of k) ⟶ Y),
       ∃ r ≤ N, Stacks.Morphisms.IsFiniteLocallyFreeOfRank (pullback.fst g f) r)
     (y : Y) [Fintype (f.fiber y)] :
     (∑ z : f.fiber y, residueDegree f (f.fiberι y z)) ≤ N := by
   classical
-  let P : Scheme.{u} := pullback (Y.fromSpecResidueField y) f
+  let P : AlgebraicGeometry.Scheme.{u} := Limits.pullback (Y.fromSpecResidueField y) f
   let e : f.fiber y ≅ P := pullbackSymmetry f (Y.fromSpecResidueField y)
   let ePts : f.fiber y ≃ P := e.hom.homeomorph.toEquiv
   let t : ℕ := Fintype.card (f.fiber y)
   let eFin : Fin t ≃ P := (Fintype.equivFin (f.fiber y)).symm.trans ePts
   let ψ : P → ℕ := fun z ↦
     let : Algebra (Y.residueField y) (P.residueField z) :=
-      ((Scheme.ΓSpecIso (Y.residueField y)).inv ≫
+      ((AlgebraicGeometry.Scheme.ΓSpecIso (Y.residueField y)).inv ≫
         (pullback.fst (Y.fromSpecResidueField y) f).appTop ≫
         P.Γevaluation z).hom.toAlgebra
     Module.finrank (Y.residueField y) (P.residueField z)
@@ -298,9 +300,9 @@ private lemma sum_residueDegree_fiber_le
 /-- The weighted fibre sum of a weight bounded above by `M` along a morphism all of whose
 field-valued base changes have degree at most `N` is at most `M * N`. -/
 private lemma separableDegreeWeightedFiberSum_le_mul
-    {X Y : Scheme.{u}} (f : X ⟶ Y) [LocallyOfFiniteType f] [LocallyQuasiFinite f]
+    {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y) [AlgebraicGeometry.LocallyOfFiniteType f] [AlgebraicGeometry.LocallyQuasiFinite f]
     (w : X → ℤ) (M N : ℕ) (hw : ∀ x : X, w x ≤ (M : ℤ))
-    (hN : ∀ (k : Type u) [Field k] (g : Spec (.of k) ⟶ Y),
+    (hN : ∀ (k : Type u) [Field k] (g : AlgebraicGeometry.Spec (.of k) ⟶ Y),
       ∃ r ≤ N, Stacks.Morphisms.IsFiniteLocallyFreeOfRank (pullback.fst g f) r)
     (y : Y) :
     separableDegreeWeightedFiberSum f w y ≤ (M : ℤ) * (N : ℤ) := by
@@ -336,7 +338,7 @@ morphism with quasi-compact source is bounded above.
 This is the bound from which the maximum of
 `AlgebraicGeometry.exists_isGreatest_range_separableDegreeWeightedFiberSum` is obtained. -/
 public theorem bddAbove_range_separableDegreeWeightedFiberSum
-    {X Y : Scheme.{u}} (f : X ⟶ Y) [LocallyOfFiniteType f] [LocallyQuasiFinite f]
+    {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y) [AlgebraicGeometry.LocallyOfFiniteType f] [AlgebraicGeometry.LocallyQuasiFinite f]
     [CompactSpace X] {w : X → ℤ} (hw : IsWeighting f w) :
     BddAbove (Set.range (separableDegreeWeightedFiberSum f w)) := by
   classical
@@ -358,7 +360,7 @@ public theorem bddAbove_range_separableDegreeWeightedFiberSum
   -- A degree bound `N` for the fibres, from universal boundedness.
   obtain ⟨n, hn⟩ := hasUniversallyBoundedFibers_of_locallyQuasiFinite f
   let N : ℕ := n.toNat
-  have hfield : ∀ (k : Type u) [Field k] (g : Spec (.of k) ⟶ Y),
+  have hfield : ∀ (k : Type u) [Field k] (g : AlgebraicGeometry.Spec (.of k) ⟶ Y),
       ∃ r ≤ N, Stacks.Morphisms.IsFiniteLocallyFreeOfRank (pullback.fst g f) r := by
     intro k _ g
     obtain ⟨r, hr, hrank⟩ := (boundsFiberDegrees_iff_field_baseChange f n).mp hn k g
@@ -374,7 +376,7 @@ The target is assumed nonempty, which the source does not say and without which 
 values is empty and has no greatest element. -/
 @[stacks 0F3K "the target is assumed nonempty"]
 public theorem exists_isGreatest_range_separableDegreeWeightedFiberSum
-    {X Y : Scheme.{u}} (f : X ⟶ Y) [LocallyOfFiniteType f] [LocallyQuasiFinite f]
+    {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y) [AlgebraicGeometry.LocallyOfFiniteType f] [AlgebraicGeometry.LocallyQuasiFinite f]
     [CompactSpace X] [Nonempty Y] {w : X → ℤ} (hw : IsWeighting f w) :
     ∃ d : ℤ, IsGreatest (Set.range (separableDegreeWeightedFiberSum f w)) d :=
   (bddAbove_range_separableDegreeWeightedFiberSum f hw).exists_isGreatest_of_nonempty
@@ -383,3 +385,4 @@ public theorem exists_isGreatest_range_separableDegreeWeightedFiberSum
 end AlgebraicGeometry
 
 end
+end Stacks

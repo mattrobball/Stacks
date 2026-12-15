@@ -66,13 +66,15 @@ The conclusion is affine-local on `X'`. Globalizing it to perfectness of `b^*ℱ
 * [Stacks Project, Tag 02OS](https://stacks.math.columbia.edu/tag/02OS)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-! ### Stacks 0F7M on an affine open -/
 
@@ -88,7 +90,7 @@ This is the ring-level Stacks 0F7M,
 identification of the Fitting ideal sheaf on an affine open with the Fitting ideal of the module
 of sections (`AlgebraicGeometry.fittingIdeal_ideal`). -/
 theorem hasProjectiveDimensionLE_one_sections_of_fittingIdeal_ideal_eq_span
-    {X : Scheme.{u}} (F : X.Modules) [F.IsFinitePresentation] (r : ℕ) (V : X.affineOpens)
+    {X : AlgebraicGeometry.Scheme.{u}} (F : X.Modules) [F.IsFinitePresentation] (r : ℕ) (V : X.affineOpens)
     (g : Γ(X, V.val)) (hg : IsRegular g)
     (hspan : (fittingIdeal F (r : ℤ)).ideal V = Ideal.span {g})
     (hpred : (fittingIdeal F ((r : ℤ) - 1)).ideal V = ⊥) :
@@ -109,22 +111,22 @@ theorem hasProjectiveDimensionLE_one_sections_of_fittingIdeal_ideal_eq_span
       moduleFinite_sections_on_affine F V.val V.property
   have hfpV : Module.FinitePresentation Γ(X, V.val) Γ(F, V.val) :=
     finitePresentation_sections_on_affine F V
-  have hspan' : _root_.fittingIdeal (R := Γ(X, V.val)) (M := Γ(F, V.val)) (r : ℤ) =
+  have hspan' : Stacks.fittingIdeal (R := Γ(X, V.val)) (M := Γ(F, V.val)) (r : ℤ) =
       Ideal.span {g} := by
     rw [← fittingIdeal_ideal F (r : ℤ) V]; exact hspan
-  have hpred' : _root_.fittingIdeal (R := Γ(X, V.val)) (M := Γ(F, V.val)) ((r : ℤ) - 1) = ⊥ := by
+  have hpred' : Stacks.fittingIdeal (R := Γ(X, V.val)) (M := Γ(F, V.val)) ((r : ℤ) - 1) = ⊥ := by
     rw [← fittingIdeal_ideal F ((r : ℤ) - 1) V]; exact hpred
   exact hasProjectiveDimensionLE_one_and_split_of_fittingIdeal_eq_span_singleton
     (R := Γ(X, V.val)) (M := Γ(F, V.val)) r g hg hspan' hpred'
 
 /-! ### The two Fitting ideals of the pullback to the blowup -/
 
-variable {X : Scheme.{u}} (F : X.Modules)
+variable {X : AlgebraicGeometry.Scheme.{u}} (F : X.Modules)
 
 /-- The pullback of a finitely presented module to the blowup in its `r`-th Fitting ideal is
 finitely presented. -/
 private theorem isFinitePresentation_pullback_blowUpToBase [F.IsFinitePresentation] (r : ℤ) :
-    ((Scheme.Modules.pullback (blowUpToBase (fittingIdeal F r))).obj F).IsFinitePresentation :=
+    ((AlgebraicGeometry.Scheme.Modules.pullback (blowUpToBase (fittingIdeal F r))).obj F).IsFinitePresentation :=
   @Stacks.SheafOfModules.modulePullback_isFinitePresentation _ _
     (blowUpToBase (fittingIdeal F r)).toLRSHom.toShHom F ‹_›
 
@@ -135,7 +137,7 @@ Fitting ideal sheaves commute with base change (Stacks 0C3D) and the exceptional
 by definition the inverse image of the centre. -/
 theorem fittingIdeal_pullback_blowUpToBase_eq_exceptionalIdeal [F.IsFiniteType]
     [F.IsQuasicoherent] (r : ℕ) :
-    fittingIdeal ((Scheme.Modules.pullback (blowUpToBase (fittingIdeal F (r : ℤ)))).obj F)
+    fittingIdeal ((AlgebraicGeometry.Scheme.Modules.pullback (blowUpToBase (fittingIdeal F (r : ℤ)))).obj F)
         (r : ℤ) =
       exceptionalIdeal (fittingIdeal F (r : ℤ)) :=
   (fittingIdeal_comap (blowUpToBase (fittingIdeal F (r : ℤ))) F (r : ℤ)).symm
@@ -150,14 +152,14 @@ inverse image. -/
 theorem ideal_fittingIdeal_pullback_pred_eq_bot [F.IsFinitePresentation] (U : X.Opens) (r : ℕ)
     (hU : Scheme.Opens.IsSchemeTheoreticallyDense U)
     (hrank : SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u}
-      ((Scheme.Modules.pullback U.ι).obj F) r)
+      ((AlgebraicGeometry.Scheme.Modules.pullback U.ι).obj F) r)
     (V : (blowUp (fittingIdeal F (r : ℤ))).affineOpens) :
-    (fittingIdeal ((Scheme.Modules.pullback (blowUpToBase (fittingIdeal F (r : ℤ)))).obj F)
+    (fittingIdeal ((AlgebraicGeometry.Scheme.Modules.pullback (blowUpToBase (fittingIdeal F (r : ℤ)))).obj F)
       ((r : ℤ) - 1)).ideal V = ⊥ := by
   have : F.IsFiniteType := SheafOfModules.instIsFiniteTypeOfIsFinitePresentation F
   have : F.IsQuasicoherent := SheafOfModules.instIsQuasicoherentOfIsFinitePresentation F
   set b := blowUpToBase (fittingIdeal F (r : ℤ)) with hb
-  set G := (Scheme.Modules.pullback b).obj F with hG
+  set G := (AlgebraicGeometry.Scheme.Modules.pullback b).obj F with hG
   have hGfp : G.IsFinitePresentation := isFinitePresentation_pullback_blowUpToBase F r
   have hGft : G.IsFiniteType := SheafOfModules.instIsFiniteTypeOfIsFinitePresentation G
   have hGqc : G.IsQuasicoherent := SheafOfModules.instIsQuasicoherentOfIsFinitePresentation G
@@ -169,7 +171,7 @@ theorem ideal_fittingIdeal_pullback_pred_eq_bot [F.IsFinitePresentation] (U : X.
     exact fittingIdeal_eq_bot_of_lt_zero (by omega : (r : ℤ) - 1 < 0)
   · -- `r > 0`: the `(r-1)`-st Fitting ideal vanishes on `X`, hence so does its inverse image.
     have hcomap : fittingIdeal G ((r : ℤ) - 1) = ⊥ := by
-      rw [← fittingIdeal_comap b F ((r : ℤ) - 1), hfit, Scheme.IdealSheafData.comap_bot]
+      rw [← fittingIdeal_comap b F ((r : ℤ) - 1), hfit, AlgebraicGeometry.Scheme.IdealSheafData.comap_bot]
     rw [hcomap]
     rfl
 
@@ -190,12 +192,12 @@ theorem exists_affineOpen_hasProjectiveDimensionLE_one_pullback_fittingBlowUp
     [F.IsFinitePresentation] (U : X.Opens) (r : ℕ)
     (hU : Scheme.Opens.IsSchemeTheoreticallyDense U)
     (hrank : SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u}
-      ((Scheme.Modules.pullback U.ι).obj F) r)
+      ((AlgebraicGeometry.Scheme.Modules.pullback U.ι).obj F) r)
     (y : blowUp (fittingIdeal F (r : ℤ))) :
-    ∃ (V : (blowUp (fittingIdeal F (r : ℤ))).Opens) (hV : IsAffineOpen V), y ∈ V ∧
+    ∃ (V : (blowUp (fittingIdeal F (r : ℤ))).Opens) (hV : AlgebraicGeometry.IsAffineOpen V), y ∈ V ∧
       ∃ g : Γ(blowUp (fittingIdeal F (r : ℤ)), V), IsRegular g ∧
         (exceptionalIdeal (fittingIdeal F (r : ℤ))).ideal ⟨V, hV⟩ = Ideal.span {g} ∧
-        (let G := (Scheme.Modules.pullback
+        (let G := (AlgebraicGeometry.Scheme.Modules.pullback
             (blowUpToBase (fittingIdeal F (r : ℤ)))).obj F
           let T := LinearMap.ker (LinearMap.lsmul
             Γ(blowUp (fittingIdeal F (r : ℤ)), V) Γ(G, V) g)
@@ -220,7 +222,7 @@ theorem exists_affineOpen_hasProjectiveDimensionLE_one_pullback_fittingBlowUp
       (exceptionalIdeal (fittingIdeal F (r : ℤ))) inferInstance y
   refine ⟨V, hV, hyV, g, hg, hspan, ?_⟩
   refine hasProjectiveDimensionLE_one_sections_of_fittingIdeal_ideal_eq_span
-    ((Scheme.Modules.pullback (blowUpToBase (fittingIdeal F (r : ℤ)))).obj F) r ⟨V, hV⟩ g hg
+    ((AlgebraicGeometry.Scheme.Modules.pullback (blowUpToBase (fittingIdeal F (r : ℤ)))).obj F) r ⟨V, hV⟩ g hg
     ?_ (ideal_fittingIdeal_pullback_pred_eq_bot F U r hU hrank ⟨V, hV⟩)
   rw [fittingIdeal_pullback_blowUpToBase_eq_exceptionalIdeal F r]
   exact hspan
@@ -245,3 +247,4 @@ triangle of the kernel sequence in
 end AlgebraicGeometry
 
 end
+end Stacks

@@ -104,6 +104,7 @@ generic point `ζ` of `Z`, where the length of `𝒪_Z` is one because `Z` is in
 * [Stacks Project, Tag 07TY](https://stacks.math.columbia.edu/tag/07TY)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.isCoherent_structureSheaf
 attribute [local instance] AlgebraicGeometry.Space.modulePushforward_additive
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
@@ -111,15 +112,16 @@ attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsL
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] pointTopology
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {X Y : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
 
 /-! ### The image as a scheme-theoretic image -/
@@ -197,7 +199,7 @@ algebraic space: the two integral spaces, the dominant morphism of finite type b
 and their generic points. -/
 noncomputable abbrev IntegralClosedSubspace.toClosureImageSituation (hY : IsAlgebraicSpace B S hS Y)
     (hX : IsAlgebraicSpace B S hS X) (hXdec : IsDecentSpace B S hS X)
-    (hXLN : HasEtaleLocalProperty B S hS X (fun T : Scheme.{u} => IsLocallyNoetherian T))
+    (hXLN : HasEtaleLocalProperty B S hS X (fun T : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsLocallyNoetherian T))
     (f : Y ⟶ X) (hf : IsProper B S hS f) (Z : IntegralClosedSubspace B S hS Y) :
     IntegralDominantMorphismSituation B S hS where
   source := Z.subspace.toFunctor
@@ -229,7 +231,7 @@ dimension of its image plus the transcendence degree of the generic point of `Z`
 theorem IntegralClosedSubspace.dimension_eq_dimension_closureImage_add
     (hY : IsAlgebraicSpace B S hS Y) (hX : IsAlgebraicSpace B S hS X)
     (hXdec : IsDecentSpace B S hS X)
-    (hXLN : HasEtaleLocalProperty B S hS X (fun T : Scheme.{u} => IsLocallyNoetherian T))
+    (hXLN : HasEtaleLocalProperty B S hS X (fun T : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsLocallyNoetherian T))
     (f : Y ⟶ X) (hf : IsProper B S hS f) (Z : IntegralClosedSubspace B S hS Y) :
     dimension B S hS Z.subspace.toFunctor Z.isClosedSubspace.1 =
       dimension B S hS
@@ -249,7 +251,7 @@ Noetherian algebraic space has dimension at most that of the subspace. -/
 theorem IntegralClosedSubspace.dimension_closureImage_le
     (hY : IsAlgebraicSpace B S hS Y) (hX : IsAlgebraicSpace B S hS X)
     (hXdec : IsDecentSpace B S hS X)
-    (hXLN : HasEtaleLocalProperty B S hS X (fun T : Scheme.{u} => IsLocallyNoetherian T))
+    (hXLN : HasEtaleLocalProperty B S hS X (fun T : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsLocallyNoetherian T))
     (f : Y ⟶ X) (hf : IsProper B S hS f) (Z : IntegralClosedSubspace B S hS Y) :
     dimension B S hS
         (IntegralClosedSubspace.closureImage B S hS hX hXdec f Z).subspace.toFunctor
@@ -265,7 +267,7 @@ generic point of `Z` over that of `f(Z)` is zero: this is condition (1) of Stack
 theorem IntegralClosedSubspace.hasTranscendenceDegreeAt_zero_of_dimension_eq
     (hY : IsAlgebraicSpace B S hS Y) (hX : IsAlgebraicSpace B S hS X)
     (hXdec : IsDecentSpace B S hS X)
-    (hXLN : HasEtaleLocalProperty B S hS X (fun T : Scheme.{u} => IsLocallyNoetherian T))
+    (hXLN : HasEtaleLocalProperty B S hS X (fun T : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsLocallyNoetherian T))
     (f : Y ⟶ X) (hf : IsProper B S hS f) (Z : IntegralClosedSubspace B S hS Y) (d : ℕ)
     (hZ : dimension B S hS Z.subspace.toFunctor Z.isClosedSubspace.1 = d)
     (hfZ : dimension B S hS
@@ -402,7 +404,7 @@ degree of `Z ⟶ X` at `ζ` is that of `Z ⟶ f(Z)`, the inclusion `f(Z) ⟶ X` 
 theorem IntegralClosedSubspace.geometricLength_modulePushforward_eq_degree
     (hY : IsAlgebraicSpace B S hS Y) (hX : IsAlgebraicSpace B S hS X)
     (hXdec : IsDecentSpace B S hS X)
-    (hXLN : HasEtaleLocalProperty B S hS X (fun T : Scheme.{u} => IsLocallyNoetherian T))
+    (hXLN : HasEtaleLocalProperty B S hS X (fun T : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsLocallyNoetherian T))
     (f : Y ⟶ X) (hf : IsProper B S hS f) (Z : IntegralClosedSubspace B S hS Y)
     (h0 : HasTranscendenceDegreeAt B S hS
       (IntegralClosedSubspace.toClosureImage B S hS hX hXdec f Z) (Z.genericPoint B S hS) 0)
@@ -432,7 +434,7 @@ theorem IntegralClosedSubspace.geometricLength_modulePushforward_eq_degree
   have : T0Space (points B S hS X) := t0Space_points_of_isDecentSpace B S hS hX hXdec
   have hZf := isProper_ι_comp B S hS hY hX f hf Z
   have : Fact (HasEtaleLocalProperty B S hS Z.subspace.toFunctor
-      (fun T : Scheme.{u} => IsLocallyNoetherian T)) :=
+      (fun T : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsLocallyNoetherian T)) :=
     ⟨isLocallyNoetherian_of_isLocallyOfFiniteType B S hS Z.isClosedSubspace.1 hX
       (Z.subspace.ι ≫ f) hZf.2.1.1 hXLN⟩
   have hg : IsProper B S hS g.hom := hZf
@@ -506,7 +508,7 @@ is the degree of `Z ⟶ f(Z)`, which is positive. -/
 theorem IntegralClosedSubspace.mem_supportOfSheaf_modulePushforward
     (hY : IsAlgebraicSpace B S hS Y) (hX : IsAlgebraicSpace B S hS X)
     (hXdec : IsDecentSpace B S hS X)
-    (hXLN : HasEtaleLocalProperty B S hS X (fun T : Scheme.{u} => IsLocallyNoetherian T))
+    (hXLN : HasEtaleLocalProperty B S hS X (fun T : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsLocallyNoetherian T))
     (f : Y ⟶ X) (hf : IsProper B S hS f) (Z : IntegralClosedSubspace B S hS Y)
     (h0 : HasTranscendenceDegreeAt B S hS
       (IntegralClosedSubspace.toClosureImage B S hS hX hXdec f Z) (Z.genericPoint B S hS) 0)
@@ -543,7 +545,7 @@ coherent), it is the point set of the image `f(Z)`. -/
 theorem IntegralClosedSubspace.supportOfSheaf_modulePushforward_eq
     (hY : IsAlgebraicSpace B S hS Y) (hX : IsAlgebraicSpace B S hS X)
     (hXdec : IsDecentSpace B S hS X)
-    (hXLN : HasEtaleLocalProperty B S hS X (fun T : Scheme.{u} => IsLocallyNoetherian T))
+    (hXLN : HasEtaleLocalProperty B S hS X (fun T : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsLocallyNoetherian T))
     (f : Y ⟶ X) (hf : IsProper B S hS f) (Z : IntegralClosedSubspace B S hS Y)
     (h0 : HasTranscendenceDegreeAt B S hS
       (IntegralClosedSubspace.toClosureImage B S hS hX hXdec f Z) (Z.genericPoint B S hS) 0)
@@ -603,7 +605,7 @@ theorem notMem_supportOfSheaf_rightDerived_modulePushforward_of_finite
     {Z X : AlgebraicSpaces B S hS} (hZdec : IsDecentSpace B S hS Z.obj)
     (hXdec : IsDecentSpace B S hS X.obj) (g : Z ⟶ X) (hg : IsProper B S hS g.hom)
     (G : Modules.{u, u} B S hS Z.obj
-        Z.property) (hG : G.IsQuasicoherentOnSite) {η : points B S hS X.obj}
+        Z.property) (hG : (SheafOfModules.IsQuasicoherentOnSite G)) {η : points B S hS X.obj}
     (hfin : {z : points B S hS Z.obj | pointsMap B S hS Z.obj g.hom z = η}.Finite)
     (q : ℕ) (hq : 0 < q) :
     have := hasInjectiveResolutions_modules B S hS Z.obj Z.property
@@ -740,7 +742,7 @@ end HigherDirectImages
 
 section ProperOverAffine
 
-variable (A : Type u) [CommRing A] (B : BigFppfSite.{u}) (hA : B.Contains (Spec (.of A)))
+variable (A : Type u) [CommRing A] (B : BigFppfSite.{u}) (hA : B.Contains (AlgebraicGeometry.Spec (.of A)))
 
 /-- The yoneda image of the base object is terminal. -/
 private noncomputable def isTerminal_yoneda_baseObject :
@@ -749,28 +751,28 @@ private noncomputable def isTerminal_yoneda_baseObject :
 
 /-- An algebraic space proper over `Spec A` is decent: it is separated over `Spec A`, hence
 quasi-separated, and a quasi-separated algebraic space is decent. -/
-theorem isDecentSpace_of_isProper_baseObject {X : (BigFppfOver B (Spec (.of A)) hA)ᵒᵖ ⥤ Type u}
-    (hX : IsAlgebraicSpace B (Spec (.of A)) hA X) (p : X ⟶ yoneda.obj (baseObject A B hA))
-    (hp : IsProper B (Spec (.of A)) hA p) : IsDecentSpace B (Spec (.of A)) hA X := by
-  have hZ : B.Contains (⊤_ Scheme.{u}) := B.contains_terminal
+theorem isDecentSpace_of_isProper_baseObject {X : (BigFppfOver B (AlgebraicGeometry.Spec (.of A)) hA)ᵒᵖ ⥤ Type u}
+    (hX : IsAlgebraicSpace B (AlgebraicGeometry.Spec (.of A)) hA X) (p : X ⟶ yoneda.obj (baseObject A B hA))
+    (hp : IsProper B (AlgebraicGeometry.Spec (.of A)) hA p) : IsDecentSpace B (AlgebraicGeometry.Spec (.of A)) hA X := by
+  have hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u}) := B.contains_terminal
   have hterm := isTerminal_yoneda_baseObject A B hA
-  have hsep : IsAbsolutelySeparated B (Spec (.of A)) hA hZ X :=
-    (isAbsolutelySeparated_iff_isSeparatedOver B (Spec (.of A)) hA hZ inferInstance hX).mpr
-      ((isSeparatedOver_iff_isSeparated_of_isTerminal B (Spec (.of A)) hA hterm p).mpr hp.1)
-  exact isDecentSpace_of_isAbsolutelyQuasiSeparated B (Spec (.of A)) hA X hX
-    (isQuasiSeparatedOver_of_isSeparatedOver B (⊤_ Scheme.{u}) hZ _ hsep)
+  have hsep : IsAbsolutelySeparated B (AlgebraicGeometry.Spec (.of A)) hA hZ X :=
+    (isAbsolutelySeparated_iff_isSeparatedOver B (AlgebraicGeometry.Spec (.of A)) hA hZ inferInstance hX).mpr
+      ((isSeparatedOver_iff_isSeparated_of_isTerminal B (AlgebraicGeometry.Spec (.of A)) hA hterm p).mpr hp.1)
+  exact isDecentSpace_of_isAbsolutelyQuasiSeparated B (AlgebraicGeometry.Spec (.of A)) hA X hX
+    (isQuasiSeparatedOver_of_isSeparatedOver B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ _ hsep)
 
 /-- A morphism between algebraic spaces proper over `Spec A` is proper: its composite with the
 structure morphism of the target is the structure morphism of the source, the target of the
 structure morphisms being terminal, and properness cancels against a separated morphism. -/
-theorem isProper_of_isProper_baseObject {X Y : (BigFppfOver B (Spec (.of A)) hA)ᵒᵖ ⥤ Type u}
-    (hX : IsAlgebraicSpace B (Spec (.of A)) hA X) (hY : IsAlgebraicSpace B (Spec (.of A)) hA Y)
-    (pX : X ⟶ yoneda.obj (baseObject A B hA)) (hpX : IsProper B (Spec (.of A)) hA pX)
-    (pY : Y ⟶ yoneda.obj (baseObject A B hA)) (hpY : IsProper B (Spec (.of A)) hA pY)
-    (f : Y ⟶ X) : IsProper B (Spec (.of A)) hA f := by
+theorem isProper_of_isProper_baseObject {X Y : (BigFppfOver B (AlgebraicGeometry.Spec (.of A)) hA)ᵒᵖ ⥤ Type u}
+    (hX : IsAlgebraicSpace B (AlgebraicGeometry.Spec (.of A)) hA X) (hY : IsAlgebraicSpace B (AlgebraicGeometry.Spec (.of A)) hA Y)
+    (pX : X ⟶ yoneda.obj (baseObject A B hA)) (hpX : IsProper B (AlgebraicGeometry.Spec (.of A)) hA pX)
+    (pY : Y ⟶ yoneda.obj (baseObject A B hA)) (hpY : IsProper B (AlgebraicGeometry.Spec (.of A)) hA pY)
+    (f : Y ⟶ X) : IsProper B (AlgebraicGeometry.Spec (.of A)) hA f := by
   have hterm := isTerminal_yoneda_baseObject A B hA
-  refine isProper_of_comp_of_isSeparated B (Spec (.of A)) hA hY hX
-    (isAlgebraicSpace_yoneda B (Spec (.of A)) hA (baseObject A B hA)) f pX ?_ hpX.1
+  refine isProper_of_comp_of_isSeparated B (AlgebraicGeometry.Spec (.of A)) hA hY hX
+    (isAlgebraicSpace_yoneda B (AlgebraicGeometry.Spec (.of A)) hA (baseObject A B hA)) f pX ?_ hpX.1
   rwa [hterm.hom_ext (f ≫ pX) pY]
 
 end ProperOverAffine
@@ -778,3 +780,4 @@ end ProperOverAffine
 end AlgebraicGeometry.Space
 
 end
+end Stacks

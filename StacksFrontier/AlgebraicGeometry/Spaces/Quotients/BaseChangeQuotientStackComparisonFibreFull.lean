@@ -95,17 +95,19 @@ metavariable and rejects the declaration.
 * [Stacks Project, Tag 0DTG](https://stacks.math.columbia.edu/tag/0DTG)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory Opposite CategoryTheory.Pseudofunctor
+open _root_.CategoryTheory Opposite _root_.CategoryTheory.Pseudofunctor
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 universe u w
 
 open AlgebraicGeometry.GroupoidInAlgebraicSpaces
 
-variable {C : BigFppfSite.{u}} {S : Scheme.{u}} {hS : C.Contains S}
+variable {C : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : C.Contains S}
   {B : AlgebraicSpaces C S hS} {G G' : GroupoidInAlgebraicSpaces C S hS B}
 
 /- Cancellation of a conjugating isomorphism, over plain variables. -/
@@ -142,7 +144,7 @@ private theorem exists_prestack_hom_of_vertical (T : BigFppfOver C S hS)
           (invariantBaseChangeGroupoid G XtoB g φ hφB hφ)).obj ⟨T, u₂⟩))
     (hΦa : (quotientStack (invariantTargetGroupoid G XtoB φ hφB hφ)).p.IsHomLift (𝟙 T) Φ.a)
     (hΦb : (liftedFibredCategory X').p.IsHomLift (𝟙 T) Φ.b) :
-    ∃ ψ : (⟨T, u₁⟩ : (presheafOfGroupoids (evaluationGroupoidFunctor
+    ∃ ψ : (⟨T, u₁⟩ : (CategoryTheory.presheafOfGroupoids (evaluationGroupoidFunctor
         (invariantBaseChangeGroupoid G XtoB g φ hφB hφ).toGroupoidInFunctors)).obj) ⟶ ⟨T, u₂⟩,
       (baseChangeQuotientStackComparison.{u, w} G XtoB X'toB g hg φ hφB hφ).map
         ((pointwiseToQuotientStack
@@ -159,10 +161,10 @@ private theorem exists_prestack_hom_of_vertical (T : BigFppfOver C S hS)
           (invariantBaseChangeGroupoid G XtoB g φ hφB hφ) T u₂))))
   -- the `[U/R]`-component, read on the presentation of `[U/R]`
   have hHom₁ := (baseChangeCommutes G XtoB X'toB g hg φ hφB hφ).hom.isHomLift'
-    (⟨T, u₁⟩ : (presheafOfGroupoids (evaluationGroupoidFunctor
+    (⟨T, u₁⟩ : (CategoryTheory.presheafOfGroupoids (evaluationGroupoidFunctor
       (invariantBaseChangeGroupoid G XtoB g φ hφB hφ).toGroupoidInFunctors)).obj)
   have hInv₂ := (baseChangeCommutes G XtoB X'toB g hg φ hφB hφ).inv.isHomLift'
-    (⟨T, u₂⟩ : (presheafOfGroupoids (evaluationGroupoidFunctor
+    (⟨T, u₂⟩ : (CategoryTheory.presheafOfGroupoids (evaluationGroupoidFunctor
       (invariantBaseChangeGroupoid G XtoB g φ hφB hφ).toGroupoidInFunctors)).obj)
   have hm : (quotientStack (invariantTargetGroupoid G XtoB φ hφB hφ)).p.IsHomLift (𝟙 T)
       ((baseChangeCommutes G XtoB X'toB g hg φ hφB hφ).hom.toNatTrans.app ⟨T, u₁⟩ ≫ Φ.a ≫
@@ -208,15 +210,15 @@ private theorem exists_vertical_hom_of_fiber (T : BigFppfOver C S hS)
   subst e₁
   have e₂ : b₂ = b₁ := h₂
   subst e₂
-  have hΦa := TwoFibreProductOver.isHomLift_a Φ (𝟙 b₂) hΦ
-  have hΦb := TwoFibreProductOver.isHomLift_b Φ (𝟙 b₂) hΦ
+  have hΦa := CategoryTheory.TwoFibreProductOver.isHomLift_a Φ (𝟙 b₂) hΦ
+  have hΦb := CategoryTheory.TwoFibreProductOver.isHomLift_b Φ (𝟙 b₂) hΦ
   obtain ⟨ψ, hψ⟩ := exists_prestack_hom_of_vertical.{u, w} G XtoB X'toB g hg φ hφB hφ
     b₂ u₁ u₂ Φ hΦa hΦb
   exact ⟨ULift.up ψ, hψ⟩
 
 /- **Stacks 003Z (1) for fullness of the restriction, on one fibre.** -/
 private theorem full_fiber_toQuotientStack_comp_comparison (T : BigFppfOver C S hS) :
-    (Functor.Fiber.mapOfComp
+    (CategoryTheory.Functor.Fiber.mapOfComp
       (quotientPrestack (invariantBaseChangeGroupoid G XtoB g φ hφB hφ)).p
       (baseChangeTwoFibreProduct G XtoB g φ hφB hφ)
       (toQuotientStack (invariantBaseChangeGroupoid G XtoB g φ hφB hφ) ⋙
@@ -230,7 +232,7 @@ private theorem full_fiber_toQuotientStack_comp_comparison (T : BigFppfOver C S 
     (Functor.Fiber.fiberInclusion.map Ψ) Ψ.property
   have hχlift : (quotientPrestack
       (invariantBaseChangeGroupoid G XtoB g φ hφB hφ)).p.IsHomLift (𝟙 T) χ :=
-    (Functor.isHomLift_map_iff_of_comp_eq
+    (CategoryTheory.Functor.isHomLift_map_iff_of_comp_eq
       (quotientPrestack (invariantBaseChangeGroupoid G XtoB g φ hφB hφ)).p
       (baseChangeTwoFibreProduct G XtoB g φ hφB hφ) _
       ((isFibredOneMorphism_toQuotientStack
@@ -240,7 +242,7 @@ private theorem full_fiber_toQuotientStack_comp_comparison (T : BigFppfOver C S 
   refine ⟨Functor.Fiber.homMk
     (quotientPrestack (invariantBaseChangeGroupoid G XtoB g φ hφB hφ)).p T χ,
     Functor.Fiber.hom_ext ?_⟩
-  refine (Functor.Fiber.fiberInclusion_map_mapOfComp_map
+  refine (CategoryTheory.Functor.Fiber.fiberInclusion_map_mapOfComp_map
     (quotientPrestack (invariantBaseChangeGroupoid G XtoB g φ hφB hφ)).p
     (baseChangeTwoFibreProduct G XtoB g φ hφB hφ)
     (toQuotientStack (invariantBaseChangeGroupoid G XtoB g φ hφB hφ) ⋙
@@ -257,7 +259,7 @@ private theorem full_fiber_toQuotientStack_comp_comparison (T : BigFppfOver C S 
 
 /- **Stacks 003Z (1) for faithfulness of the restriction, on one fibre.** -/
 private theorem faithful_fiber_toQuotientStack_comp_comparison (T : BigFppfOver C S hS) :
-    (Functor.Fiber.mapOfComp
+    (CategoryTheory.Functor.Fiber.mapOfComp
       (quotientPrestack (invariantBaseChangeGroupoid G XtoB g φ hφB hφ)).p
       (baseChangeTwoFibreProduct G XtoB g φ hφB hφ)
       (toQuotientStack (invariantBaseChangeGroupoid G XtoB g φ hφB hφ) ⋙
@@ -274,7 +276,7 @@ private theorem faithful_fiber_toQuotientStack_comp_comparison (T : BigFppfOver 
     toQuotientStack (invariantBaseChangeGroupoid G XtoB g φ hφB hφ) ⋙
       baseChangeQuotientStackComparison.{u, w} G XtoB X'toB g hg φ hφB hφ).Faithful :=
     Functor.Faithful.comp _ _
-  exact Functor.Faithful.of_comp_eq (Functor.Fiber.mapOfComp_comp_fiberInclusion
+  exact Functor.Faithful.of_comp_eq (CategoryTheory.Functor.Fiber.mapOfComp_comp_fiberInclusion
     (quotientPrestack (invariantBaseChangeGroupoid G XtoB g φ hφB hφ)).p
     (baseChangeTwoFibreProduct G XtoB g φ hφB hφ) _
     ((isFibredOneMorphism_toQuotientStack
@@ -288,7 +290,7 @@ theorem full_and_faithful_toQuotientStack_comp_comparison :
         baseChangeQuotientStackComparison.{u, w} G XtoB X'toB g hg φ hφB hφ).Full ∧
       (toQuotientStack (invariantBaseChangeGroupoid G XtoB g φ hφB hφ) ⋙
         baseChangeQuotientStackComparison.{u, w} G XtoB X'toB g hg φ hφB hφ).Faithful :=
-  (Functor.IsFiberedInGroupoids.full_and_faithful_iff_forall_fiber
+  (CategoryTheory.Functor.IsFiberedInGroupoids.full_and_faithful_iff_forall_fiber
     (quotientPrestack (invariantBaseChangeGroupoid G XtoB g φ hφB hφ)).p
     (baseChangeTwoFibreProduct G XtoB g φ hφB hφ)
     (isFiberedInGroupoids_quotientPrestack (invariantBaseChangeGroupoid G XtoB g φ hφB hφ))
@@ -321,7 +323,7 @@ theorem isLocallyBijective_morPresheafMap_comparison :
   have := hfaith
   intro hfib T x y
   have := hfib
-  have := Comma.isIso_morPresheafMap_of_fullyFaithful
+  have := CategoryTheory.Comma.isIso_morPresheafMap_of_fullyFaithful
     ((isFibredOneMorphism_toQuotientStack
           (invariantBaseChangeGroupoid G XtoB g φ hφB hφ)).comp
         (isFibredOneMorphism_baseChangeQuotientStackComparison.{u, w}
@@ -354,7 +356,7 @@ Its comparison 1-morphism is faithful by
 `AlgebraicGeometry.Stack.full_baseChangeQuotientStackComparison`. -/
 @[stacks 0DTG]
 noncomputable def baseChangeQuotientStackSquare_isTwoFibreProduct :
-    Bicategory.IsTwoFibreProduct
+    CategoryTheory.Bicategory.IsTwoFibreProduct
       (baseChangeQuotientStackSquare.{u, w} G XtoB X'toB g hg φ hφB hφ) :=
   isTwoFibreProduct_baseChangeQuotientStackSquare.{u, w} G XtoB X'toB g hg φ hφB hφ
     (full_baseChangeQuotientStackComparison.{u, w} G XtoB X'toB g hg φ hφB hφ)
@@ -367,3 +369,4 @@ end BaseChange
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

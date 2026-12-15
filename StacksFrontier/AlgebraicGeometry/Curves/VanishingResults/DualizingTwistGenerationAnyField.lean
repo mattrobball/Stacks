@@ -52,13 +52,15 @@ of the statement.
 * [Stacks Project, Tag 01CD](https://stacks.math.columbia.edu/tag/01CD)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 namespace CohenMacaulayCurveSituation
 
@@ -73,12 +75,12 @@ theorem isFiniteType_tensorSheaf_pullback_baseChangeProj (K : Type u) [Field K] 
       Presheaf.isSheaf_of_isSheaf_comp _ (S.X.presheaf) (forget₂ CommRingCat RingCat)
         (S.X.ringCatSheaf.property)⟩).obj (F)).obj (L))).IsFiniteType)
     (F' : (S.baseChange K).X.Modules)
-    (e : (Scheme.Modules.pullback (S.baseChangeProj K)).obj F ≅ F') :
+    (e : (AlgebraicGeometry.Scheme.Modules.pullback (S.baseChangeProj K)).obj F ≅ F') :
     ((((Stacks.SheafOfModules.Tensor.sheafTensor ⟨(S.baseChange K).X.presheaf,
       Presheaf.isSheaf_of_isSheaf_comp _ ((S.baseChange K).X.presheaf)
         (forget₂ CommRingCat RingCat)
         ((S.baseChange K).X.ringCatSheaf.property)⟩).obj (F')).obj
-      ((Scheme.Modules.pullback (S.baseChangeProj K)).obj L))).IsFiniteType :=
+      ((AlgebraicGeometry.Scheme.Modules.pullback (S.baseChangeProj K)).obj L))).IsFiniteType :=
   Stacks.Coherent.isFiniteType_of_iso_local
     (Stacks.RelativeVeryAmple.pullbackTensorModulesIso (S.baseChangeProj K) F L ≪≫
       Stacks.RelativeVeryAmple.tensorModulesMapIso (S.baseChange K).X e (Iso.refl _))
@@ -106,12 +108,12 @@ theorem nonempty_generatingSections_dualizing_tensorSheaf_anyField
       ((Stacks.Duality.dualizingSheafOverField S.f))).obj (L))).GeneratingSections := by
   let : SheafOfModules.IsInvertible S.algebraicClosure.X.presheaf
       S.algebraicClosure.X.ringCatSheaf.property
-      ((Scheme.Modules.pullback S.algebraicClosureProj).obj L) :=
+      ((AlgebraicGeometry.Scheme.Modules.pullback S.algebraicClosureProj).obj L) :=
     S.isInvertible_pullback_baseChangeProj (AlgebraicClosure S.k) L
   let e := S.dualizingSheafPullbackIso (AlgebraicClosure S.k)
   obtain ⟨G⟩ :=
     S.algebraicClosure.nonempty_generatingSections_dualizing_tensorSheaf_of_isAlgClosed_coherent
-      ((Scheme.Modules.pullback S.algebraicClosureProj).obj L)
+      ((AlgebraicGeometry.Scheme.Modules.pullback S.algebraicClosureProj).obj L)
       (S.isRelativelyVeryAmple_baseChange (AlgebraicClosure S.k) L hL)
       (S.isFiniteType_tensorSheaf_pullback_baseChangeProj (AlgebraicClosure S.k) _ L hFft _ e)
       (hd.trans_eq (S.invertibleCurveDegree_baseChange (AlgebraicClosure S.k) L).symm)
@@ -127,3 +129,4 @@ end CohenMacaulayCurveSituation
 end AlgebraicGeometry
 
 end
+end Stacks

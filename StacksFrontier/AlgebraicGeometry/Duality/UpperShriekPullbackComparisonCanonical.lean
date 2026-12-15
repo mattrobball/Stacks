@@ -38,7 +38,7 @@ compactifications.
 -- This file uses the locally small derived-category models below, which are not
 -- global instances (see `StacksFrontier.Homology.DerivedCategory.LocallySmall`):
 -- `D(𝒪_X)` for a scheme.
-attribute [local instance] AlgebraicGeometry.Scheme.Modules.hasDerivedCategory
+attribute [local instance] Stacks.AlgebraicGeometry.Scheme.Modules.hasDerivedCategory
 
 @[expose] public noncomputable section
 
@@ -64,7 +64,7 @@ lemma comparisonMapAlong_bridge {B C : Type*} [Category B] [Category C] [Monoida
   rw [← J.map_comp_assoc ((ιB.inv.app M).app N), tensorIso_inv_hom_app_app,
     CategoryTheory.Functor.map_id, Category.id_comp, tensorIso_hom_naturality_left_assoc]
 
-variable {S : Scheme.{u}} [CompactSpace S] [QuasiSeparatedSpace S] {X Y : FTS S} (f : X ⟶ Y)
+variable {S : Scheme.{u}} [CompactSpace S] [QuasiSeparatedSpace S] {X Y : AlgebraicGeometry.FTS S} (f : X ⟶ Y)
 
 /-- The inverse of the monoidality isomorphism of derived pullback, through the identification of
 `Stacks.Duality.quasiCoherentDerivedTensor` with the tensor product. -/
@@ -77,7 +77,7 @@ theorem quasiCoherentDerivedPullbackTensorIso_inv_app {Z W : Scheme.{u}} (q : Z 
         (quasiCoherentDerivedPullback' q).map
           (((quasiCoherentDerivedTensorIsoCurriedTensor W).inv.app Q).app P) := by
   rw [IsIso.inv_eq_of_hom_inv_id (Functor.Monoidal.δ_μ (quasiCoherentDerivedPullback' q) Q P)]
-  simp only [quasiCoherentDerivedPullbackTensorIso, Functor.Monoidal.swapTensorIso,
+  simp only [quasiCoherentDerivedPullbackTensorIso, CategoryTheory.Functor.Monoidal.swapTensorIso,
     NatIso.ofComponents_inv_app, Iso.trans_inv, Functor.mapIso_inv, Iso.symm_inv, Iso.app_inv,
     Functor.Monoidal.μIso_hom, Category.assoc]
 
@@ -85,7 +85,7 @@ theorem quasiCoherentDerivedPullbackTensorIso_inv_app {Z W : Scheme.{u}} (q : Z 
 (`Stacks.CategoryTheory.comparisonMapAlong`), once `quasiCoherentDerivedTensor` is identified with
 the tensor product of `D_QCoh(𝒪_X)`. -/
 theorem upperShriekCompareWithPullback_eq_comparisonMapAlong
-    (j : CompactificationOf (Over.mk f.left)) (K : quasiCoherentDerivedCategory Y.left) :
+    (j : AlgebraicGeometry.CompactificationOf (Over.mk f.left)) (K : quasiCoherentDerivedCategory Y.left) :
     upperShriekCompareWithPullbackCanonical f j K =
       ((quasiCoherentDerivedTensorIsoCurriedTensor X.left).hom.app
           ((quasiCoherentDerivedPullback' f.left).obj K)).app
@@ -109,10 +109,10 @@ theorem upperShriekCompareWithPullback_eq_comparisonMapAlong
     (N := (twistedInverseImage j.toBase
       (isQuasicoherent_homology_derivedPushforward_of_qcqs _)).obj (derivedStructureSheaf Y.left))
     ((quasiCoherentDerivedPullbackCompactificationIsoOfComp f j).inv.app K)
-    ((quasiCoherentDerivedAdjunction j.toBase (isQuasicoherent_homology_derivedPullback' _)
-        (isQuasicoherent_homology_derivedPushforward_of_qcqs _)).comparisonMap
+    ((CategoryTheory.Adjunction.comparisonMap (quasiCoherentDerivedAdjunction j.toBase (isQuasicoherent_homology_derivedPullback' _)
+        (isQuasicoherent_homology_derivedPushforward_of_qcqs _))
       (twistedInverseImageAdjunction j.toBase
-        (isQuasicoherent_homology_derivedPushforward_of_qcqs _)) K (derivedStructureSheaf Y.left) ≫
+        (isQuasicoherent_homology_derivedPushforward_of_qcqs _)) K (derivedStructureSheaf Y.left)) ≫
       (twistedInverseImage j.toBase (isQuasicoherent_homology_derivedPushforward_of_qcqs _)).map
         (K ◁ eqToHom (tensorUnit_quasiCoherentDerivedCategory Y.left).symm ≫ (ρ_ K).hom))
 
@@ -266,7 +266,7 @@ end CompCongr
 
 section CompactificationMap
 
-variable (c₁ c₂ : CompactificationOf (Over.mk f.left)) (g : c₁.space ⟶ c₂.space)
+variable (c₁ c₂ : AlgebraicGeometry.CompactificationOf (Over.mk f.left)) (g : c₁.space ⟶ c₂.space)
   (hg : g ≫ c₂.toBase = c₁.toBase) (sq : IsPullback c₁.immersion (𝟙 X.left) g c₂.immersion)
 
 /-- The base change map `a_g ⋙ L(c₁)^* ⟶ L(c₂)^* ⋙ a_{𝟙_X}` of the right adjoints for the open
@@ -480,9 +480,9 @@ theorem upperShriekCompareWithPullback_comp_upperShriekCompactificationMap
     (quasiCoherentDerivedPullbackCompIso (𝟙 X.left) c₂.immersion)
     (quasiCoherentDerivedPullbackCompIso c₁.immersion g ≪≫ quasiCoherentDerivedPullbackCongr sq.w)
     (Stacks.CategoryTheory.BaseChange.squareComposite_δ_compat _ _
-      (NatTrans.IsMonoidal.δ_comp_tensorHom
+      (CategoryTheory.NatTrans.IsMonoidal.δ_comp_tensorHom
         (quasiCoherentDerivedPullbackCompIso (𝟙 X.left) c₂.immersion).hom)
-      (NatTrans.IsMonoidal.δ_comp_tensorHom
+      (CategoryTheory.NatTrans.IsMonoidal.δ_comp_tensorHom
         (quasiCoherentDerivedPullbackCompIso c₁.immersion g ≪≫
           quasiCoherentDerivedPullbackCongr sq.w).hom))
     (quasiCoherentDerivedPullbackIdIsoOfComp X.left)
@@ -499,7 +499,7 @@ theorem upperShriekCompareWithPullback_comp_upperShriekCompactificationMap
       quasiCoherentDerivedPushforwardCongr hg _
         (isQuasicoherent_homology_derivedPushforward_of_qcqs c₁.toBase))
     (compactificationMapCompIso f c₁ c₂ g hg)
-    (NatTrans.IsMonoidal.δ_comp_tensorHom
+    (CategoryTheory.NatTrans.IsMonoidal.δ_comp_tensorHom
       (quasiCoherentDerivedPullbackCompIso g c₂.toBase ≪≫ quasiCoherentDerivedPullbackCongr hg).hom)
     (map_pushforwardCompCongr_comp_counit g c₂.toBase c₁.toBase hg)
     (map_twistedInverseImageCompCongr_inv_comp_counit g c₂.toBase c₁.toBase hg)
@@ -537,10 +537,10 @@ theorem comparisonMap_comp_upperShriekCompactificationMap
           (upperShriek f c₁).obj L ≫
         Functor.LaxMonoidal.μ (quasiCoherentDerivedPullback' c₁.immersion) _ _ ≫
         (quasiCoherentDerivedPullback' c₁.immersion).map
-          ((quasiCoherentDerivedAdjunction c₁.toBase (isQuasicoherent_homology_derivedPullback' _)
-            (isQuasicoherent_homology_derivedPushforward_of_qcqs _)).comparisonMap
+          ((CategoryTheory.Adjunction.comparisonMap (quasiCoherentDerivedAdjunction c₁.toBase (isQuasicoherent_homology_derivedPullback' _)
+            (isQuasicoherent_homology_derivedPushforward_of_qcqs _))
             (twistedInverseImageAdjunction c₁.toBase
-              (isQuasicoherent_homology_derivedPushforward_of_qcqs _)) E L) ≫
+              (isQuasicoherent_homology_derivedPushforward_of_qcqs _)) E L)) ≫
         (upperShriekCompactificationMap f c₁ c₂ g hg sq).app (E ⊗ L) =
     (quasiCoherentDerivedPullback' f.left).obj E ◁
         (upperShriekCompactificationMap f c₁ c₂ g hg sq).app L ≫
@@ -548,10 +548,10 @@ theorem comparisonMap_comp_upperShriekCompactificationMap
           (upperShriek f c₂).obj L ≫
         Functor.LaxMonoidal.μ (quasiCoherentDerivedPullback' c₂.immersion) _ _ ≫
         (quasiCoherentDerivedPullback' c₂.immersion).map
-          ((quasiCoherentDerivedAdjunction c₂.toBase (isQuasicoherent_homology_derivedPullback' _)
-            (isQuasicoherent_homology_derivedPushforward_of_qcqs _)).comparisonMap
+          ((CategoryTheory.Adjunction.comparisonMap (quasiCoherentDerivedAdjunction c₂.toBase (isQuasicoherent_homology_derivedPullback' _)
+            (isQuasicoherent_homology_derivedPushforward_of_qcqs _))
             (twistedInverseImageAdjunction c₂.toBase
-              (isQuasicoherent_homology_derivedPushforward_of_qcqs _)) E L) := by
+              (isQuasicoherent_homology_derivedPushforward_of_qcqs _)) E L)) := by
   have := isIso_twoSquare_of_isOpenImmersion c₁.immersion (𝟙 X.left) g c₂.immersion sq
   have key := Stacks.CategoryTheory.BaseChange.comparisonMap_comp_rightAdjointBaseChange_of_iso
     (quasiCoherentDerivedAdjunction c₂.toBase (isQuasicoherent_homology_derivedPullback' _)
@@ -572,9 +572,9 @@ theorem comparisonMap_comp_upperShriekCompactificationMap
     (quasiCoherentDerivedPullbackCompIso (𝟙 X.left) c₂.immersion)
     (quasiCoherentDerivedPullbackCompIso c₁.immersion g ≪≫ quasiCoherentDerivedPullbackCongr sq.w)
     (Stacks.CategoryTheory.BaseChange.squareComposite_δ_compat _ _
-      (NatTrans.IsMonoidal.δ_comp_tensorHom
+      (CategoryTheory.NatTrans.IsMonoidal.δ_comp_tensorHom
         (quasiCoherentDerivedPullbackCompIso (𝟙 X.left) c₂.immersion).hom)
-      (NatTrans.IsMonoidal.δ_comp_tensorHom
+      (CategoryTheory.NatTrans.IsMonoidal.δ_comp_tensorHom
         (quasiCoherentDerivedPullbackCompIso c₁.immersion g ≪≫
           quasiCoherentDerivedPullbackCongr sq.w).hom))
     (quasiCoherentDerivedPullbackIdIsoOfComp X.left)
@@ -591,7 +591,7 @@ theorem comparisonMap_comp_upperShriekCompactificationMap
       quasiCoherentDerivedPushforwardCongr hg _
         (isQuasicoherent_homology_derivedPushforward_of_qcqs c₁.toBase))
     (compactificationMapCompIso f c₁ c₂ g hg)
-    (NatTrans.IsMonoidal.δ_comp_tensorHom
+    (CategoryTheory.NatTrans.IsMonoidal.δ_comp_tensorHom
       (quasiCoherentDerivedPullbackCompIso g c₂.toBase ≪≫ quasiCoherentDerivedPullbackCongr hg).hom)
     (map_pushforwardCompCongr_comp_counit g c₂.toBase c₁.toBase hg)
     (map_twistedInverseImageCompCongr_inv_comp_counit g c₂.toBase c₁.toBase hg)
@@ -633,7 +633,7 @@ open DominatingCompactification in
 /-- `upperShriekCompareWithPullback_comp_upperShriekPlusIso` followed by `f^!` of a morphism
 `h : N ⟶ M` into an object of `D⁺_QCoh(𝒪_Y)`; `N` itself is arbitrary. -/
 theorem upperShriekCompareWithPullback_comp_map_comp_upperShriekPlusIso
-    (j₁ j₂ : CompactificationOf (Over.mk f.left)) {N : quasiCoherentDerivedCategory Y.left}
+    (j₁ j₂ : AlgebraicGeometry.CompactificationOf (Over.mk f.left)) {N : quasiCoherentDerivedCategory Y.left}
     {M : quasiCoherentDerivedCategoryPlusOfModel Y.left} (h : N ⟶ M.obj) :
     upperShriekCompareWithPullbackCanonical f j₁ N ≫ (upperShriek f j₁).map h ≫
         ((upperShriekPlusIso f j₁ j₂).hom.app M).hom =
@@ -668,7 +668,7 @@ by the isomorphism `f^!_{j₁} ≅ f^!_{j₂}` of [Stacks, Tag 0AA0] at `K`, is 
 that isomorphism at `𝒪_Y`, followed by `μ_{f,K}` for `j₂`. -/
 @[stacks 0B6T "independence of the compactification"]
 theorem upperShriekCompareWithPullback_comp_upperShriekPlusIso
-    (j₁ j₂ : CompactificationOf (Over.mk f.left))
+    (j₁ j₂ : AlgebraicGeometry.CompactificationOf (Over.mk f.left))
     (K : quasiCoherentDerivedCategoryPlusOfModel Y.left) :
     upperShriekCompareWithPullbackCanonical f j₁ K.obj ≫
         ((upperShriekPlusIso f j₁ j₂).hom.app K).hom =

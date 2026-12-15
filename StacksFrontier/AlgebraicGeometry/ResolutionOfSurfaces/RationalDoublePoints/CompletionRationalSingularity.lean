@@ -71,13 +71,15 @@ not use it.
 * [Stacks Project, Tag 0B4Z](https://stacks.math.columbia.edu/tag/0B4Z)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits IsLocalRing
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.IsLocalRing
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-! ### Tag 0BG7, clause (1) -/
 
@@ -96,10 +98,10 @@ public theorem definesRationalSingularity_adicCompletion_maximalIdeal_of_dominat
     [IsNormalDomain (AdicCompletion (maximalIdeal A) A)]
     (hnagata : IsNagataRing A) (_hdim : ringKrullDim A = 2)
     (hrat : DefinesRationalSingularity A)
-    (dominate : ∀ (Y : Scheme.{u}), IsNormal Y →
-      ∀ g : Y ⟶ Spec (.of (AdicCompletion (maximalIdeal A) A)), IsModification g →
-        ∃ (X Z : Scheme.{u}) (f : X ⟶ Spec (.of A))
-          (p : Z ⟶ Spec (.of (AdicCompletion (maximalIdeal A) A))) (r : Z ⟶ X) (q : Z ⟶ Y),
+    (dominate : ∀ (Y : AlgebraicGeometry.Scheme.{u}), IsNormal Y →
+      ∀ g : Y ⟶ AlgebraicGeometry.Spec (.of (AdicCompletion (maximalIdeal A) A)), IsModification g →
+        ∃ (X Z : AlgebraicGeometry.Scheme.{u}) (f : X ⟶ AlgebraicGeometry.Spec (.of A))
+          (p : Z ⟶ AlgebraicGeometry.Spec (.of (AdicCompletion (maximalIdeal A) A))) (r : Z ⟶ X) (q : Z ⟶ Y),
           IsNormal X ∧ IsModification f ∧ IsModification p ∧
             IsPullback r p f (specMapAdicCompletion A) ∧ q ≫ g = p) :
     DefinesRationalSingularity (AdicCompletion (maximalIdeal A) A) := by
@@ -107,12 +109,12 @@ public theorem definesRationalSingularity_adicCompletion_maximalIdeal_of_dominat
   let : Module.FaithfullyFlat A (AdicCompletion (maximalIdeal A) A) :=
     AdicCompletion.faithfullyFlat_of_le_ringJacobson _
       (by rw [← Ideal.jacobson_bot]; exact IsLocalRing.maximalIdeal_le_jacobson ⊥)
-  let : Flat (specMapAdicCompletion A) :=
-    Flat.SpecMap_iff.mpr (RingHom.flat_algebraMap_iff.mpr inferInstance)
+  let : AlgebraicGeometry.Flat (specMapAdicCompletion A) :=
+    AlgebraicGeometry.Flat.SpecMap_iff.mpr (RingHom.flat_algebraMap_iff.mpr inferInstance)
   intro Y hY g hg
   obtain ⟨X, Z, f, p, r, q, hXnormal, hf, hp, hsq, hqg⟩ := dominate Y hY g hg
   have := hXnormal
-  let : IsProper f := hf.2.1
+  let : AlgebraicGeometry.IsProper f := hf.2.1
   exact firstStructureSheafCohomologyVanishes_of_comp_eq g p q hY hg hp hqg
     (firstStructureSheafCohomologyVanishes_of_isPullback hsq (hrat X f hf))
 
@@ -134,10 +136,10 @@ public theorem isNormalDomain_adicCompletion_stalk_blowUp_of_definesRationalSing
     [IsNormalDomain (AdicCompletion (maximalIdeal A) A)]
     (hnagata : IsNagataRing A) (hdim : ringKrullDim A = 2)
     (hrat : DefinesRationalSingularity A)
-    (dominate : ∀ (Y : Scheme.{u}), IsNormal Y →
-      ∀ g : Y ⟶ Spec (.of (AdicCompletion (maximalIdeal A) A)), IsModification g →
-        ∃ (X Z : Scheme.{u}) (f : X ⟶ Spec (.of A))
-          (p : Z ⟶ Spec (.of (AdicCompletion (maximalIdeal A) A))) (r : Z ⟶ X) (q : Z ⟶ Y),
+    (dominate : ∀ (Y : AlgebraicGeometry.Scheme.{u}), IsNormal Y →
+      ∀ g : Y ⟶ AlgebraicGeometry.Spec (.of (AdicCompletion (maximalIdeal A) A)), IsModification g →
+        ∃ (X Z : AlgebraicGeometry.Scheme.{u}) (f : X ⟶ AlgebraicGeometry.Spec (.of A))
+          (p : Z ⟶ AlgebraicGeometry.Spec (.of (AdicCompletion (maximalIdeal A) A))) (r : Z ⟶ X) (q : Z ⟶ Y),
           IsNormal X ∧ IsModification f ∧ IsModification p ∧
             IsPullback r p f (specMapAdicCompletion A) ∧ q ≫ g = p)
     (x : blowUp (maximalIdealSheaf A))
@@ -153,9 +155,10 @@ public theorem isNormalDomain_adicCompletion_stalk_blowUp_of_definesRationalSing
       (AdicCompletion (maximalIdeal A) A) fun n =>
         isIntegrallyClosed_maximalIdeal_pow_of_definesRationalSingularity
           (AdicCompletion (maximalIdeal A) A) IsNagataRing.of_isPrecomplete_maximalIdeal
-          ((_root_.ringKrullDim_adicCompletion_maximalIdeal (A := A)).symm.trans hdim) hratc n
+          ((ringKrullDim_adicCompletion_maximalIdeal (A := A)).symm.trans hdim) hratc n
   exact isNormalDomain_adicCompletion_stalk_blowUp_maximalIdeal A hnormal x hx
 
 end AlgebraicGeometry
 
 end
+end Stacks

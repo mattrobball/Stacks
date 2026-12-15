@@ -18,21 +18,23 @@ map `𝒪_T ⟶ q_* 𝒪_Q` is an isomorphism. Then `H⁰(RΓ(T, Rq_* 𝒪_Q)) �
   structure map of the base change is an isomorphism.
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.isIso_representedAffineAssociatedAdjunction_unit
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsLocallyBijective
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 open Stacks.Sheaves.RingedToposModules
 
 universe u v w
 
 namespace AlgebraicGeometry.Space.ProperFlatStein
+open scoped _root_.AlgebraicGeometry
 
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 attribute [local instance] hasProductsOfShape_nat_modules_ringUniverse
   enoughInjectives_modules_ringUniverse isGrothendieckAbelian_modules_ringUniverse
@@ -41,7 +43,7 @@ attribute [local instance] hasProductsOfShape_nat_modules_ringUniverse
 quasi-separated, `𝒪_Q` entering through a module `F` with `F ≅ 𝒪_Q`; the sections are those of
 `AlgebraicGeometry.Space.representedAffineSections`. -/
 def homologyZeroIsoRepresentedSections (T : BigFppfOver B S hS)
-    [IsAffine ((BigFppfOver.toScheme B S hS).obj T)] {Q : AlgebraicSpaces B S hS}
+    [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj T)] {Q : AlgebraicSpaces B S hS}
     (q : Q ⟶ ⟨yoneda.obj T, isAlgebraicSpace_yoneda B S hS T⟩)
     (hqc : IsQuasiCompact B S hS q.hom) (hqs : IsQuasiSeparated B S hS q.hom)
     (F : Modules.{u, u} B S hS Q.obj Q.property) (eF : F ≅ structureModule Q) :
@@ -70,7 +72,7 @@ def homologyZeroIsoRepresentedSections (T : BigFppfOver B S hS)
 /-- **`H⁰(RΓ(T, Rq_* 𝒪_Q)) ≅ Γ(T, 𝒪)`** over an affine `T`, for `q` quasi-compact and
 quasi-separated with `𝒪_T ⟶ q_* 𝒪_Q` an isomorphism. -/
 def homologyZeroIsoOfIsIsoStructureSharp (T : BigFppfOver B S hS)
-    [IsAffine ((BigFppfOver.toScheme B S hS).obj T)] {Q X : AlgebraicSpaces B S hS}
+    [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj T)] {Q X : AlgebraicSpaces B S hS}
     (q : Q ⟶ ⟨yoneda.obj T, isAlgebraicSpace_yoneda B S hS T⟩) (φ : Q ⟶ X)
     (hqc : IsQuasiCompact B S hS q.hom) (hqs : IsQuasiSeparated B S hS q.hom)
     [IsIso (structureSharp B S hS q)] :
@@ -93,7 +95,7 @@ when the structure map of the base change `X ×_U T ⟶ T` is an isomorphism and
 nonzero ring. -/
 theorem finrank_baseChangeSectionsHomology_zero_eq_one {U : BigFppfOver B S hS}
     {X : AlgebraicSpaces B S hS} (f : X ⟶ ⟨yoneda.obj U, isAlgebraicSpace_yoneda B S hS U⟩)
-    {T : BigFppfOver B S hS} [IsAffine ((BigFppfOver.toScheme B S hS).obj T)]
+    {T : BigFppfOver B S hS} [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj T)]
     [Nontrivial Γ((BigFppfOver.toScheme B S hS).obj T, ⊤)] (t : T ⟶ U)
     (hqc : IsQuasiCompact B S hS (pullback.snd f (representedSpaceMap B S hS t)).hom)
     (hqs : IsQuasiSeparated B S hS (pullback.snd f (representedSpaceMap B S hS t)).hom)
@@ -104,3 +106,5 @@ theorem finrank_baseChangeSectionsHomology_zero_eq_one {U : BigFppfOver B S hS}
     (Module.finrank_self _)
 
 end AlgebraicGeometry.Space.ProperFlatStein
+end
+end Stacks

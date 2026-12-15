@@ -42,7 +42,7 @@ open CategoryTheory Limits Functor Opposite
 
 namespace Stacks.Sheaves.ToposPushforward
 
-open CategoryTheory Limits Sheaf Functor Opposite Stacks.Sheaves.ToposPullback
+open _root_.CategoryTheory Limits Sheaf Functor Opposite Stacks.Sheaves.ToposPullback
 
 universe ww ww' vv uu vv' uu'
 
@@ -70,7 +70,7 @@ lemma ringUnit_naturality :
     c ≫ ringUnit f O' = ringUnit f O ≫ pushforwardRingMap f (inverseImageRingMap f c) := by
   refine Sheaf.hom_ext (NatTrans.ext (funext fun X ↦ ?_))
   refine RingCat.hom_ext (RingHom.ext fun x ↦ ?_)
-  exact congrArg (fun m ↦ (Sheaf.sectionsFunctor K X).map m x)
+  exact congrArg (fun m ↦ (CategoryTheory.Sheaf.sectionsFunctor K X).map m x)
     (f.adj.unit.naturality ((sheafCompose K (forget RingCat.{ww'})).map c))
 
 end Stacks.Sheaves.ToposPushforward
@@ -79,8 +79,8 @@ end Stacks.Sheaves.ToposPushforward
 
 namespace Stacks.Sheaves.RingedToposModules
 
-open CategoryTheory Limits Functor Opposite
-open CategoryTheory.Functor CategoryTheory.Sheaf
+open _root_.CategoryTheory Limits Functor Opposite
+open _root_.CategoryTheory.Functor _root_.CategoryTheory.Sheaf
 open Stacks.Sheaves.ToposPullback Stacks.Sheaves.ToposPushforward
 
 section PullbackRestrictScalars
@@ -102,7 +102,7 @@ variable [J.HasSheafCompose (forget AddCommGrpCat.{ww})]
 /-- Restriction of scalars does not change the underlying sheaf of sets. -/
 lemma moduleSheaf_restrictScalars {R R' : Sheaf J RingCat.{ww}} (a : R ⟶ R')
     (N : SheafOfModules.{ww} R') :
-    Sheaf.moduleSheaf R ((SheafOfModules.restrictScalars a).obj N) = Sheaf.moduleSheaf R' N :=
+    CategoryTheory.Sheaf.moduleSheaf R ((SheafOfModules.restrictScalars a).obj N) = CategoryTheory.Sheaf.moduleSheaf R' N :=
   rfl
 
 variable [J.HasSheafCompose (forget RingCat.{ww})]
@@ -113,9 +113,9 @@ omit [J.HasSheafCompose (forget RingCat.{ww})] in
 /-- The inverse image of a sheaf of modules has the same underlying sheaf of sets before and
 after restriction of scalars on the source. -/
 lemma moduleSheaf_pullbackModuleObj_restrictScalars :
-    Sheaf.moduleSheaf (pullbackRingSheaf J Φ S')
+    CategoryTheory.Sheaf.moduleSheaf (pullbackRingSheaf J Φ S')
         (pullbackModuleObj J Φ S' ((SheafOfModules.restrictScalars α).obj G)) =
-      Sheaf.moduleSheaf (pullbackRingSheaf J Φ S) (pullbackModuleObj J Φ S G) := rfl
+      CategoryTheory.Sheaf.moduleSheaf (pullbackRingSheaf J Φ S) (pullbackModuleObj J Φ S G) := rfl
 
 /-- The identity of the underlying sheaf of sets, read as a morphism from the inverse image of
 `G` with its scalars restricted along the inverse image of `α` to the inverse image of `G`
@@ -127,7 +127,7 @@ noncomputable def pullbackModuleObjRestrictScalarsHom :
   · intro X x y
     rfl
   · intro X r x
-    exact (moduleSMulObj_restrictScalars α G (Φ ⋙ sectionsFunctor J X) r x).symm
+    exact (moduleSMulObj_restrictScalars α G (Φ ⋙ CategoryTheory.Sheaf.sectionsFunctor J X) r x).symm
 
 /-- The identity of the underlying sheaf of sets, read in the other direction. -/
 noncomputable def pullbackModuleObjRestrictScalarsInv :
@@ -138,18 +138,18 @@ noncomputable def pullbackModuleObjRestrictScalarsInv :
   · intro X x y
     rfl
   · intro X r x
-    exact moduleSMulObj_restrictScalars α G (Φ ⋙ sectionsFunctor J X) r x
+    exact moduleSMulObj_restrictScalars α G (Φ ⋙ CategoryTheory.Sheaf.sectionsFunctor J X) r x
 
 /-- On underlying sheaves of sets, `pullbackModuleObjRestrictScalarsHom` is the identity. -/
 @[simp]
 lemma moduleSheafFunctor_map_pullbackModuleObjRestrictScalarsHom :
-    (Sheaf.moduleSheafFunctor (pullbackRingSheaf J Φ S')).map
+    (CategoryTheory.Sheaf.moduleSheafFunctor (pullbackRingSheaf J Φ S')).map
       (pullbackModuleObjRestrictScalarsHom J Φ α G) = 𝟙 _ := rfl
 
 /-- On underlying sheaves of sets, `pullbackModuleObjRestrictScalarsInv` is the identity. -/
 @[simp]
 lemma moduleSheafFunctor_map_pullbackModuleObjRestrictScalarsInv :
-    (Sheaf.moduleSheafFunctor (pullbackRingSheaf J Φ S')).map
+    (CategoryTheory.Sheaf.moduleSheafFunctor (pullbackRingSheaf J Φ S')).map
       (pullbackModuleObjRestrictScalarsInv J Φ α G) = 𝟙 _ := rfl
 
 /-- **Inverse image commutes with restriction of scalars.** Restricting the scalars of the
@@ -161,8 +161,8 @@ noncomputable def pullbackModuleObjRestrictScalarsIso :
       pullbackModuleObj J Φ S' ((SheafOfModules.restrictScalars α).obj G) where
   hom := pullbackModuleObjRestrictScalarsHom J Φ α G
   inv := pullbackModuleObjRestrictScalarsInv J Φ α G
-  hom_inv_id := hom_ext_moduleSheafFunctor (Sheaf.hom_ext_sections fun _ _ ↦ rfl)
-  inv_hom_id := hom_ext_moduleSheafFunctor (Sheaf.hom_ext_sections fun _ _ ↦ rfl)
+  hom_inv_id := hom_ext_moduleSheafFunctor (CategoryTheory.Sheaf.hom_ext_sections fun _ _ ↦ rfl)
+  inv_hom_id := hom_ext_moduleSheafFunctor (CategoryTheory.Sheaf.hom_ext_sections fun _ _ ↦ rfl)
 
 /-- The forward morphism of `pullbackModuleObjRestrictScalarsIso` is
 `pullbackModuleObjRestrictScalarsHom`. -/
@@ -178,7 +178,7 @@ noncomputable def pullbackModuleFunctorRestrictScalarsIso :
         SheafOfModules.restrictScalars (pullbackRingSheafMap J Φ α) ≅
       SheafOfModules.restrictScalars α ⋙ pullbackModuleFunctor J Φ S' :=
   NatIso.ofComponents (fun G ↦ pullbackModuleObjRestrictScalarsIso J Φ α G)
-    (fun _ ↦ hom_ext_moduleSheafFunctor (Sheaf.hom_ext_sections fun _ _ ↦ rfl))
+    (fun _ ↦ hom_ext_moduleSheafFunctor (CategoryTheory.Sheaf.hom_ext_sections fun _ _ ↦ rfl))
 
 /-- The component at `G` of the forward natural transformation of
 `pullbackModuleFunctorRestrictScalarsIso` is `pullbackModuleObjRestrictScalarsHom`. -/
@@ -233,9 +233,9 @@ noncomputable abbrev directImageModulesRestrictScalarsIso
 sheaf of sets: restriction of scalars does not change it. -/
 lemma moduleSheaf_directImageModules_restrictScalars
     (M : SheafOfModules.{w} (inverseImageRingSheaf f O)) :
-    Sheaf.moduleSheaf O'
+    CategoryTheory.Sheaf.moduleSheaf O'
         ((SheafOfModules.restrictScalars c).obj ((directImageModules f O).obj M)) =
-      Sheaf.moduleSheaf O' ((directImageModules f O').obj
+      CategoryTheory.Sheaf.moduleSheaf O' ((directImageModules f O').obj
         ((SheafOfModules.restrictScalars (inverseImageRingMap f c)).obj M)) :=
   ((moduleSheaf_restrictScalars c _).trans
       (moduleSheaf_restrictScalars (ringUnit f O) _)).trans
@@ -248,8 +248,8 @@ omit [J.HasSheafCompose (forget RingCat.{w})] in
 of underlying sheaves of sets. -/
 lemma moduleSheafFunctor_map_restrictScalars_map {R R' : Sheaf J RingCat.{w}} (u : R ⟶ R')
     {M N : SheafOfModules.{w} R'} (k : M ⟶ N) :
-    (Sheaf.moduleSheafFunctor R).map ((SheafOfModules.restrictScalars u).map k) =
-      (Sheaf.moduleSheafFunctor R').map k :=
+    (CategoryTheory.Sheaf.moduleSheafFunctor R).map ((SheafOfModules.restrictScalars u).map k) =
+      (CategoryTheory.Sheaf.moduleSheafFunctor R').map k :=
   rfl
 
 end DirectImageRestrictScalars
@@ -276,10 +276,10 @@ unchanged, so the two orders of the inverse image and of the restriction along `
 same underlying sheaf of sets. -/
 lemma moduleSheaf_restrictScalars_pullbackModuleFunctor_restrictScalars
     {R : Sheaf J RingCat.{ww}} (u : R ⟶ pullbackRingSheaf J Φ S') :
-    Sheaf.moduleSheaf R ((SheafOfModules.restrictScalars u).obj
+    CategoryTheory.Sheaf.moduleSheaf R ((SheafOfModules.restrictScalars u).obj
         ((pullbackModuleFunctor J Φ S ⋙
           SheafOfModules.restrictScalars (pullbackRingSheafMap J Φ α)).obj G)) =
-      Sheaf.moduleSheaf R ((SheafOfModules.restrictScalars u).obj
+      CategoryTheory.Sheaf.moduleSheaf R ((SheafOfModules.restrictScalars u).obj
         ((SheafOfModules.restrictScalars α ⋙ pullbackModuleFunctor J Φ S').obj G)) :=
   (moduleSheaf_restrictScalars u _).trans
     (((moduleSheaf_restrictScalars (pullbackRingSheafMap J Φ α) (pullbackModuleObj J Φ S G)).trans
@@ -290,7 +290,7 @@ lemma moduleSheaf_restrictScalars_pullbackModuleFunctor_restrictScalars
 restriction of scalars along `u`, is the identity on underlying sheaves of sets. -/
 lemma moduleSheafFunctor_map_restrictScalars_map_pullbackModuleFunctorRestrictScalarsIso
     {R : Sheaf J RingCat.{ww}} (u : R ⟶ pullbackRingSheaf J Φ S') :
-    (Sheaf.moduleSheafFunctor R).map ((SheafOfModules.restrictScalars u).map
+    (CategoryTheory.Sheaf.moduleSheafFunctor R).map ((SheafOfModules.restrictScalars u).map
         ((pullbackModuleFunctorRestrictScalarsIso J Φ α).hom.app G)) =
       eqToHom (moduleSheaf_restrictScalars_pullbackModuleFunctor_restrictScalars J Φ α G u) :=
   (moduleSheafFunctor_map_restrictScalars_map u _).trans
@@ -306,15 +306,15 @@ lemma moduleSheafFunctor_map_eqToIso_trans_pullbackModuleFunctorRestrictScalarsI
     (E : P = (pullbackModuleFunctor J Φ S ⋙
         SheafOfModules.restrictScalars (pullbackRingSheafMap J Φ α)) ⋙
       SheafOfModules.restrictScalars u)
-    (hP : Sheaf.moduleSheaf R (P.obj G) =
-      Sheaf.moduleSheaf R (((SheafOfModules.restrictScalars α ⋙ pullbackModuleFunctor J Φ S') ⋙
+    (hP : CategoryTheory.Sheaf.moduleSheaf R (P.obj G) =
+      CategoryTheory.Sheaf.moduleSheaf R (((SheafOfModules.restrictScalars α ⋙ pullbackModuleFunctor J Φ S') ⋙
         SheafOfModules.restrictScalars u).obj G)) :
-    (Sheaf.moduleSheafFunctor R).map
+    (CategoryTheory.Sheaf.moduleSheafFunctor R).map
         ((eqToIso E ≪≫ isoWhiskerRight (pullbackModuleFunctorRestrictScalarsIso J Φ α)
           (SheafOfModules.restrictScalars u)).app G).hom = eqToHom hP := by
-  have h1 : (Sheaf.moduleSheafFunctor R).map ((eqToHom E).app G) =
-      eqToHom (congrArg (Sheaf.moduleSheafFunctor R).obj (Functor.congr_obj E G)) :=
-    (congrArg (Sheaf.moduleSheafFunctor R).map (eqToHom_app E G)).trans (eqToHom_map _ _)
+  have h1 : (CategoryTheory.Sheaf.moduleSheafFunctor R).map ((eqToHom E).app G) =
+      eqToHom (congrArg (CategoryTheory.Sheaf.moduleSheafFunctor R).obj (Functor.congr_obj E G)) :=
+    (congrArg (CategoryTheory.Sheaf.moduleSheafFunctor R).map (eqToHom_app E G)).trans (eqToHom_map _ _)
   have hd : ((eqToIso E ≪≫ isoWhiskerRight (pullbackModuleFunctorRestrictScalarsIso J Φ α)
           (SheafOfModules.restrictScalars u)).app G).hom =
       (eqToHom E).app G ≫ (SheafOfModules.restrictScalars u).map
@@ -341,7 +341,7 @@ variable {C : Type u} [Category.{v} C] {D : Type u'} [Category.{v'} D]
 underlying sheaves of sets.** -/
 lemma moduleSheafFunctor_map_directImageModulesRestrictScalarsIso_hom
     (M : SheafOfModules.{w} (inverseImageRingSheaf f O)) :
-    (Sheaf.moduleSheafFunctor O').map (directImageModulesRestrictScalarsIso f c M).hom =
+    (CategoryTheory.Sheaf.moduleSheafFunctor O').map (directImageModulesRestrictScalarsIso f c M).hom =
       eqToHom (moduleSheaf_directImageModules_restrictScalars f c M) :=
   moduleSheafFunctor_map_eqToIso_trans_pullbackModuleFunctorRestrictScalarsIso_app K f.pushforward
     (inverseImageRingMap f c) M (ringUnit f O') _

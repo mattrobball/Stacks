@@ -53,9 +53,10 @@ quasi-separated 1-morphism of faithful underlying functor to such a stack is of 
 * [Stacks Project, Tag 050N](https://stacks.math.columbia.edu/tag/050N)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits AlgebraicGeometry
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.AlgebraicGeometry
 
 namespace AlgebraicGeometry.Stack.AlgebraicStacks
 
@@ -73,12 +74,12 @@ the common target and to the comparison isomorphisms of a tuple. -/
 def cechNerveTargetMap (c : 𝒰 ⟶ 𝒲) (q : 𝒲 ⟶ 𝒴) (n : ℕ) :
     cechNerveStack B S hS c n ⟶ cechNerveStack B S hS (c ≫ q) n :=
   Bicategory.InducedBicategory.mkHom (Bicategory.InducedBicategory.mkHom
-    ⟨Stacks.RelativeCech.Tuple.mapTarget 𝒲.val.val.p (CatFiberedInGroupoids.homFunctor c.hom)
-      𝒴.val.val.p (CatFiberedInGroupoids.homFunctor q.hom)
-      (CatFiberedInGroupoids.homFunctor_comp_p q.hom) n, by
+    ⟨Stacks.RelativeCech.Tuple.mapTarget 𝒲.val.val.p (CategoryTheory.CatFiberedInGroupoids.homFunctor c.hom)
+      𝒴.val.val.p (CategoryTheory.CatFiberedInGroupoids.homFunctor q.hom)
+      (CategoryTheory.CatFiberedInGroupoids.homFunctor_comp_p q.hom) n, by
       change (Stacks.RelativeCech.Tuple.projection _ _ n ⋙
-        CatFiberedInGroupoids.homFunctor q.hom) ⋙ 𝒴.val.val.p = _
-      rw [Functor.assoc, CatFiberedInGroupoids.homFunctor_comp_p]
+        CategoryTheory.CatFiberedInGroupoids.homFunctor q.hom) ⋙ 𝒴.val.val.p = _
+      rw [Functor.assoc, CategoryTheory.CatFiberedInGroupoids.homFunctor_comp_p]
       rfl⟩)
 
 /-- The comparison of Čech nerves lies over `q`, on the nose. -/
@@ -90,21 +91,21 @@ theorem cechNerveTargetMap_comp_cechNerveStackProjection (c : 𝒰 ⟶ 𝒲) (q 
 /-- The comparison of Čech nerves along a 1-morphism with faithful underlying functor is fully
 faithful. -/
 theorem full_cechNerveTargetMap (c : 𝒰 ⟶ 𝒲) (q : 𝒲 ⟶ 𝒴)
-    [(CatFiberedInGroupoids.homFunctor q.hom).Faithful] (n : ℕ) :
-    (CatFiberedInGroupoids.homFunctor (cechNerveTargetMap B S hS c q n).hom).Full :=
-  Stacks.RelativeCech.Tuple.full_mapTarget _ _ _ _ (CatFiberedInGroupoids.homFunctor_comp_p q.hom) n
+    [(CategoryTheory.CatFiberedInGroupoids.homFunctor q.hom).Faithful] (n : ℕ) :
+    (CategoryTheory.CatFiberedInGroupoids.homFunctor (cechNerveTargetMap B S hS c q n).hom).Full :=
+  Stacks.RelativeCech.Tuple.full_mapTarget _ _ _ _ (CategoryTheory.CatFiberedInGroupoids.homFunctor_comp_p q.hom) n
 
 /-- The comparison of Čech nerves is faithful. -/
 theorem faithful_cechNerveTargetMap (c : 𝒰 ⟶ 𝒲) (q : 𝒲 ⟶ 𝒴) (n : ℕ) :
-    (CatFiberedInGroupoids.homFunctor (cechNerveTargetMap B S hS c q n).hom).Faithful :=
+    (CategoryTheory.CatFiberedInGroupoids.homFunctor (cechNerveTargetMap B S hS c q n).hom).Faithful :=
   Stacks.RelativeCech.Tuple.faithful_mapTarget _ _ _ _
-    (CatFiberedInGroupoids.homFunctor_comp_p q.hom) n
+    (CategoryTheory.CatFiberedInGroupoids.homFunctor_comp_p q.hom) n
 
 /-- The source of a 1-morphism `c : 𝒰 ⟶ 𝒲` of algebraic stacks, re-presented over the base
 through `c`: the same category, with structure functor the functor of `c` followed by that of
 `𝒲`. -/
 def rebasedSource (c : 𝒰 ⟶ 𝒲) : AlgebraicStacks.{u, w} B S hS :=
-  ⟨⟨BasedCategory.ofFunctor (CatFiberedInGroupoids.homFunctor c.hom ⋙ 𝒲.val.val.p),
+  ⟨⟨BasedCategory.ofFunctor (CategoryTheory.CatFiberedInGroupoids.homFunctor c.hom ⋙ 𝒲.val.val.p),
     (isAlgebraicStack_ofFunctor_homFunctor_comp B S hS c).elim fun h _ => h⟩,
     isAlgebraicStack_ofFunctor_homFunctor_comp B S hS c⟩
 
@@ -116,26 +117,26 @@ def rebasedHom (c : 𝒰 ⟶ 𝒲) : rebasedSource B S hS c ⟶ 𝒲 :=
 /-- The re-presented source is equivalent over the base to the source. -/
 def rebasedSourceEquivalenceOver (c : 𝒰 ⟶ 𝒲) :
     StacksRepresentableCFG.EquivalenceOver (rebasedSource B S hS c).val.val.p 𝒰.val.val.p :=
-  StacksRepresentableCFG.EquivalenceOver.ofEq (CatFiberedInGroupoids.homFunctor_comp_p c.hom).symm
+  StacksRepresentableCFG.EquivalenceOver.ofEq (CategoryTheory.CatFiberedInGroupoids.homFunctor_comp_p c.hom).symm
     (StacksRepresentableCFG.EquivalenceOver.refl _)
 
 /-- The first entry of a tuple, as a 1-morphism from a term of the Čech nerve to the re-presented
 source. -/
 def cechNerveHead (c : 𝒰 ⟶ 𝒲) (n : ℕ) : cechNerveStack B S hS c n ⟶ rebasedSource B S hS c :=
   Bicategory.InducedBicategory.mkHom (Bicategory.InducedBicategory.mkHom
-    ⟨Stacks.RelativeCech.Tuple.coordinate 𝒲.val.val.p (CatFiberedInGroupoids.homFunctor c.hom) 0,
+    ⟨Stacks.RelativeCech.Tuple.coordinate 𝒲.val.val.p (CategoryTheory.CatFiberedInGroupoids.homFunctor c.hom) 0,
       CategoryTheory.Functor.ext
         (fun a => Stacks.RelativeCech.Tuple.obj_source_eq 𝒲.val.val.p
-          (CatFiberedInGroupoids.homFunctor c.hom) a 0)
+          (CategoryTheory.CatFiberedInGroupoids.homFunctor c.hom) a 0)
         (fun _ _ φ => Stacks.RelativeCech.Tuple.map_source_eq 𝒲.val.val.p
-          (CatFiberedInGroupoids.homFunctor c.hom) φ 0)⟩)
+          (CategoryTheory.CatFiberedInGroupoids.homFunctor c.hom) φ 0)⟩)
 
 /-- Forgetting the first entry of a tuple, as a 1-morphism between consecutive terms of the Čech
 nerve. -/
 def cechNerveTail (c : 𝒰 ⟶ 𝒲) (n : ℕ) :
     cechNerveStack B S hS c (n + 1) ⟶ cechNerveStack B S hS c n :=
   Bicategory.InducedBicategory.mkHom (Bicategory.InducedBicategory.mkHom
-    ⟨Stacks.RelativeCech.Tuple.reindex 𝒲.val.val.p (CatFiberedInGroupoids.homFunctor c.hom)
+    ⟨Stacks.RelativeCech.Tuple.reindex 𝒲.val.val.p (CategoryTheory.CatFiberedInGroupoids.homFunctor c.hom)
       (Fin.succ : Fin (n + 1) → Fin (n + 2)), rfl⟩)
 
 /-- The projection of a term of the Čech nerve factors through forgetting an entry, on the
@@ -149,7 +150,7 @@ theorem cechNerveTail_comp_cechNerveStackProjection (c : 𝒰 ⟶ 𝒲) (n : ℕ
 of `c` along the projection of the degree `n` term.** Its legs are the first entry and the
 remaining entries of a tuple, and its 2-cell is the first comparison isomorphism. -/
 def cechNerveHeadTailSquare (c : 𝒰 ⟶ 𝒲) (n : ℕ) :
-    Bicategory.TwoCommSq (rebasedHom B S hS c) (cechNerveStackProjection B S hS c n) where
+    CategoryTheory.Bicategory.TwoCommSq (rebasedHom B S hS c) (cechNerveStackProjection B S hS c n) where
   pt := cechNerveStack B S hS c (n + 1)
   fst := cechNerveHead B S hS c (n + 1)
   snd := cechNerveTail B S hS c n
@@ -162,15 +163,15 @@ def cechNerveHeadTailSquare (c : 𝒰 ⟶ 𝒲) (n : ℕ) :
 /-- The degree `n + 1` term of the Čech nerve of `c` is a 2-fibre product of `c` with the
 projection of the degree `n` term. -/
 noncomputable def isTwoFibreProduct_cechNerveHeadTailSquare (c : 𝒰 ⟶ 𝒲) (n : ℕ) :
-    Bicategory.IsTwoFibreProduct (cechNerveHeadTailSquare B S hS c n) := by
-  refine Bicategory.isTwoFibreProduct_of_underlying ?_
-  let a : Bicategory.TwoCommSq.PreHom
-      (CatFiberedInGroupoids.twoFibreProductSquare.{u, u, u + 1, u + 1} (rebasedHom B S hS c).hom
+    CategoryTheory.Bicategory.IsTwoFibreProduct (cechNerveHeadTailSquare B S hS c n) := by
+  refine CategoryTheory.Bicategory.isTwoFibreProduct_of_underlying ?_
+  let a : CategoryTheory.Bicategory.TwoCommSq.PreHom
+      (CategoryTheory.CatFiberedInGroupoids.twoFibreProductSquare.{u, u, u + 1, u + 1} (rebasedHom B S hS c).hom
         (cechNerveStackProjection B S hS c n).hom)
       (cechNerveHeadTailSquare B S hS c n).underlying :=
     { hom := Bicategory.InducedBicategory.mkHom
         ⟨Stacks.RelativeCech.fibreProductToNerve 𝒲.val.val.p
-          (CatFiberedInGroupoids.homFunctor c.hom) n,
+          (CategoryTheory.CatFiberedInGroupoids.homFunctor c.hom) n,
           Stacks.RelativeCech.fibreProductToNerve_comp_eq _ _ n⟩
       isoFst := Iso.refl _
       isoSnd := Iso.refl _
@@ -179,16 +180,16 @@ noncomputable def isTwoFibreProduct_cechNerveHeadTailSquare (c : 𝒰 ⟶ 𝒲) 
         apply BasedNatTrans.ext
         ext P
         change P.iso.hom ≫ (Stacks.RelativeCech.Tuple.projection 𝒲.val.val.p
-            (CatFiberedInGroupoids.homFunctor c.hom) n).map (𝟙 _) ≫ 𝟙 _ =
-          (CatFiberedInGroupoids.homFunctor c.hom).map (𝟙 _) ≫ 𝟙 _ ≫ P.iso.hom
+            (CategoryTheory.CatFiberedInGroupoids.homFunctor c.hom) n).map (𝟙 _) ≫ 𝟙 _ =
+          (CategoryTheory.CatFiberedInGroupoids.homFunctor c.hom).map (𝟙 _) ≫ 𝟙 _ ≫ P.iso.hom
         rw [(Stacks.RelativeCech.Tuple.projection 𝒲.val.val.p
-          (CatFiberedInGroupoids.homFunctor c.hom) n).map_id P.y,
-          (CatFiberedInGroupoids.homFunctor c.hom).map_id P.x]
+          (CategoryTheory.CatFiberedInGroupoids.homFunctor c.hom) n).map_id P.y,
+          (CategoryTheory.CatFiberedInGroupoids.homFunctor c.hom).map_id P.x]
         exact (congrArg (P.iso.hom ≫ ·) (Category.id_comp _)).trans
           ((Category.comp_id _).trans
             ((Category.id_comp _).trans (Category.id_comp _)).symm) }
-  exact Bicategory.isTwoFibreProduct_of_isEquivalence_from
-    (CatFiberedInGroupoids.isTwoFibreProduct_twoFibreProductSquare.{u, u, u + 1, u + 1}
+  exact CategoryTheory.Bicategory.isTwoFibreProduct_of_isEquivalence_from
+    (CategoryTheory.CatFiberedInGroupoids.isTwoFibreProduct_twoFibreProductSquare.{u, u, u + 1, u + 1}
       (rebasedHom B S hS c).hom (cechNerveStackProjection B S hS c n).hom) a
     (Stacks.RelativeCech.isEquivalence_fibreProductToNerve _ _ n)
 
@@ -210,10 +211,10 @@ private theorem isAffineRepresentable_of_isEquivalence_functor (k : 𝒳 ⟶ �
 /-- **Representability by an affine scheme of the apex of a 2-fibre product does not depend on
 the 2-fibre product chosen.** -/
 theorem isAffineRepresentable_pt_of_isTwoFibreProduct {f : 𝒳 ⟶ 𝒵} {g : 𝒴 ⟶ 𝒵}
-    {P Q : Bicategory.TwoCommSq f g} (hP : Bicategory.IsTwoFibreProduct P)
-    (hQ : Bicategory.IsTwoFibreProduct Q) (h : IsAffineRepresentable B S hS Q.pt) :
+    {P Q : CategoryTheory.Bicategory.TwoCommSq f g} (hP : CategoryTheory.Bicategory.IsTwoFibreProduct P)
+    (hQ : CategoryTheory.Bicategory.IsTwoFibreProduct Q) (h : IsAffineRepresentable B S hS Q.pt) :
     IsAffineRepresentable B S hS P.pt := by
-  let a : Bicategory.TwoCommSq.PreHom P Q := Quotient.out (hQ.from P)
+  let a : CategoryTheory.Bicategory.TwoCommSq.PreHom P Q := Quotient.out (hQ.from P)
   exact isAffineRepresentable_of_isEquivalence_functor B S hS a.hom
     (isEquivalence_of_isTwoFibreProduct_algebraicStacks B S hS hP hQ a) h
 
@@ -239,14 +240,14 @@ theorem hasAffineRepresentableBaseChange_of_isAffineRepresentable (c : 𝒰 ⟶ 
 /-- **Affine base changes are inherited along a fully faithful 1-morphism of the target.** If
 `m : 𝒲 ⟶ 𝒬` is fully faithful and `c ≫ m` has affine base changes, then so does `c`. -/
 theorem hasAffineRepresentableBaseChange_of_comp (c : 𝒰 ⟶ 𝒲) (m : 𝒲 ⟶ 𝒬)
-    [(CatFiberedInGroupoids.homFunctor m.hom).Full]
-    [(CatFiberedInGroupoids.homFunctor m.hom).Faithful]
+    [(CategoryTheory.CatFiberedInGroupoids.homFunctor m.hom).Full]
+    [(CategoryTheory.CatFiberedInGroupoids.homFunctor m.hom).Faithful]
     (h : HasAffineRepresentableBaseChange B S hS (c ≫ m)) :
     HasAffineRepresentableBaseChange B S hS c := by
   intro 𝒯 t hT
   have hcmp : (comparison B S hS c t m).hom.hom.toFunctor.IsEquivalence :=
-    TwoFibreProductOver.isEquivalence_mapBase
-      (CatFiberedInGroupoids.homFunctor_comp_p m.hom)
+    CategoryTheory.TwoFibreProductOver.isEquivalence_mapBase
+      (CategoryTheory.CatFiberedInGroupoids.homFunctor_comp_p m.hom)
   exact isAffineRepresentable_of_isEquivalence_functor B S hS (comparison B S hS c t m) hcmp
     (h (t ≫ m) hT)
 
@@ -261,7 +262,7 @@ source. -/
 def cechNerveZeroEquivalenceOver (c : 𝒰 ⟶ 𝒲) :
     StacksRepresentableCFG.EquivalenceOver (cechNerveStack B S hS c 0).val.val.p 𝒰.val.val.p :=
   (Stacks.RelativeCech.tupleZeroEquivalenceOver 𝒲.val.val.p
-    (CatFiberedInGroupoids.homFunctor c.hom)).symm.trans (rebasedSourceEquivalenceOver B S hS c)
+    (CategoryTheory.CatFiberedInGroupoids.homFunctor c.hom)).symm.trans (rebasedSourceEquivalenceOver B S hS c)
 
 /-- **The terms of the Čech nerve of a 1-morphism with affine base changes, out of a stack
 representable by an affine scheme, are representable by affine schemes.** -/
@@ -305,7 +306,7 @@ theorem isQuasiCompactStack_cechNerveStack (c : 𝒰 ⟶ 𝒲)
     exact isQuasiCompactStack_of_essSurj B S hS k hU
   | n + 1 =>
     isQuasiCompactStack_of_isTwoFibreProduct B S hS
-      (Bicategory.isTwoFibreProduct_swap
+      (CategoryTheory.Bicategory.isTwoFibreProduct_swap
         (isTwoFibreProduct_twoFibreProductSquareAlgebraicStacks B S hS
           (cechNerveStackProjection B S hS c n) (rebasedHom B S hS c)))
       (isTwoFibreProduct_cechNerveHeadTailSquare B S hS c n)
@@ -334,8 +335,8 @@ smooth affine chart are representable by affine schemes. -/
 theorem cechAffineLevel_one_of_full_faithful {𝒲 𝒬 : AlgebraicStacks.{u, w} B S hS}
     (h𝒲 : IsQuasiCompactStack B S hS 𝒲.val 𝒲.property) (m : 𝒲 ⟶ 𝒬)
     (hQ : IsAffineRepresentable B S hS 𝒬)
-    [(CatFiberedInGroupoids.homFunctor m.hom).Full]
-    [(CatFiberedInGroupoids.homFunctor m.hom).Faithful] :
+    [(CategoryTheory.CatFiberedInGroupoids.homFunctor m.hom).Full]
+    [(CategoryTheory.CatFiberedInGroupoids.homFunctor m.hom).Faithful] :
     CechAffineLevel B S hS 1 𝒲 := by
   obtain ⟨A, c, hA, hsm, hsurj, hrep⟩ := exists_affine_smooth_surjective_of_isQuasiCompactStack
     B S hS 𝒲 h𝒲
@@ -351,7 +352,7 @@ underlying functor to a stack representable by an affine scheme is of Čech leve
 theorem cechAffineLevel_two_of_isQuasiSeparated {𝒲 𝒴 : AlgebraicStacks.{u, w} B S hS}
     (h𝒲 : IsQuasiCompactStack B S hS 𝒲.val 𝒲.property) (q : 𝒲 ⟶ 𝒴)
     (h𝒴 : IsAffineRepresentable B S hS 𝒴) (hqs : IsQuasiSeparated B S hS q)
-    [(CatFiberedInGroupoids.homFunctor q.hom).Faithful] :
+    [(CategoryTheory.CatFiberedInGroupoids.homFunctor q.hom).Faithful] :
     CechAffineLevel B S hS 2 𝒲 := by
   obtain ⟨A, c, hA, hsm, hsurj, hrep⟩ := exists_affine_smooth_surjective_of_isQuasiCompactStack
     B S hS 𝒲 h𝒲
@@ -408,13 +409,13 @@ theorem cechAffineLevel_three_of_isQuasiCompactMorphism {𝒳 𝒴 : AlgebraicSt
   have hAr := isAffineRepresentable_schemeStack.{u, w} B S hS A hA
   have hc := isQuasiCompactMorphism_rebasedHom_of_isQuasiSeparated B S hS c f hAr h𝒴 hqs
   refine ⟨_, c, hrep, hsurj, hsm, fun n => ?_⟩
-  have hpA : (CatFiberedInGroupoids.homFunctor c.hom ⋙ 𝒳.val.val.p).Faithful :=
+  have hpA : (CategoryTheory.CatFiberedInGroupoids.homFunctor c.hom ⋙ 𝒳.val.val.p).Faithful :=
     faithful_p_of_isAffineRepresentable B S hS (isAffineRepresentable_rebasedSource B S hS c hAr)
   have hpn : ((cechNerveStack B S hS c n).val.val.p).Faithful :=
     Stacks.RelativeCech.Tuple.faithful_projection_comp _ _ n
-  have : (CatFiberedInGroupoids.homFunctor
+  have : (CategoryTheory.CatFiberedInGroupoids.homFunctor
       (cechNerveStackProjection B S hS c n ≫ f).hom).Faithful := by
-    rw [← CatFiberedInGroupoids.homFunctor_comp_p (cechNerveStackProjection B S hS c n ≫ f).hom]
+    rw [← CategoryTheory.CatFiberedInGroupoids.homFunctor_comp_p (cechNerveStackProjection B S hS c n ≫ f).hom]
       at hpn
     exact Functor.Faithful.of_comp _ 𝒴.val.val.p
   exact cechAffineLevel_two_of_isQuasiSeparated B S hS
@@ -428,3 +429,4 @@ end Levels
 end AlgebraicGeometry.Stack.AlgebraicStacks
 
 end
+end Stacks

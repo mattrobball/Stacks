@@ -101,15 +101,17 @@ clause read on Picard groups, and the identification of first cohomology it feed
 * [Stacks Project, Tag 0GN7](https://stacks.math.columbia.edu/tag/0GN7)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u
 
 namespace AlgebraicGeometry.SmallEtale
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigEtaleSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigEtaleSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-! ### An invertible module is quasi-coherent, on each of the two sites -/
 
@@ -148,7 +150,7 @@ stated with are the two here by `rfl`, as `tensorSheafBifunctorZariski_obj` and
 def restrictModuleTensorIsoOn :
     Stacks.SheafOfModules.Picard.TensorIsoOn (commRingStructureSheaf B S hS).obj
       (structure_isSheaf B S hS) S.presheaf (zariskiStructureIsSheaf S)
-      (restrictModule B S hS) (fun M => M.IsQuasicoherentOnSite) := fun M N hM hN =>
+      (restrictModule B S hS) (fun M => (SheafOfModules.IsQuasicoherentOnSite M)) := fun M N hM hN =>
   restrictModuleTensorIso B S hS M N hM hN
 
 /-- **Invertibility is reflected by `𝓕 ↦ 𝓕^a`**: the Zariski restriction of an invertible
@@ -168,14 +170,14 @@ theorem isInvertible_restrictModule (M : SheafOfModules.{u} (structureSheaf B S 
   Stacks.SheafOfModules.Picard.isInvertible_map_obj_of_tensorIsoOn
     (commRingStructureSheaf B S hS).obj (structure_isSheaf B S hS) S.presheaf
     (zariskiStructureIsSheaf S) (restrictModule B S hS)
-    (P := fun M => M.IsQuasicoherentOnSite)
+    (P := fun M => (SheafOfModules.IsQuasicoherentOnSite M))
     (fun L hL =>
       have := hL
-      have : L.IsFinitePresentationOnSite :=
+      have : (SheafOfModules.IsFinitePresentationOnSite L) :=
         SheafOfModules.isFinitePresentationOnSite_of_isFiniteLocallyFreeOnSite
           (RingedSite.isFiniteLocallyFreeOfRank_one_of_isInvertible' (smallEtaleRingedSite B S hS)
             L (smallEtaleRingedSite_isLocallyRinged B S hS)).isFiniteLocallyFreeOnSite
-      show L.IsQuasicoherentOnSite from inferInstance)
+      show (SheafOfModules.IsQuasicoherentOnSite L) from inferInstance)
     (restrictModulePicardUnitIso B S hS)
     (restrictModuleTensorIsoOn B S hS) M hM
 
@@ -209,9 +211,9 @@ theorem surjective_associatedModulePicardHom :
     Function.Surjective (associatedModulePicardHom B S hS) := by
   intro y
   obtain ⟨A, hA, rfl⟩ := Stacks.SheafOfModules.Picard.exists_classOf_eq _ _ y
-  have hAq : A.IsQuasicoherentOnSite := by
+  have hAq : (SheafOfModules.IsQuasicoherentOnSite A) := by
     have := hA
-    have : A.IsFinitePresentationOnSite :=
+    have : (SheafOfModules.IsFinitePresentationOnSite A) :=
       SheafOfModules.isFinitePresentationOnSite_of_isFiniteLocallyFreeOnSite
         (RingedSite.isFiniteLocallyFreeOfRank_one_of_isInvertible' (smallEtaleRingedSite B S hS)
           A (smallEtaleRingedSite_isLocallyRinged B S hS)).isFiniteLocallyFreeOnSite
@@ -255,3 +257,4 @@ theorem associatedModulePicardAddEquiv_classOf
 end AlgebraicGeometry.SmallEtale
 
 end
+end Stacks

@@ -54,13 +54,15 @@ Stacks 07SK is checked on the projections of the iterated fibre products.
 * [Stacks Project, Tag 07SK](https://stacks.math.columbia.edu/tag/07SK)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace CategoryTheory.Over
+open scoped _root_.CategoryTheory.Over
 
 variable {C : Type*} [Category C] [HasPullbacks C]
 
@@ -73,8 +75,9 @@ instance isEquivalence_pullback_hom {P L : C} (e : P ≅ L) : (Over.pullback e.h
 end CategoryTheory.Over
 
 namespace AlgebraicGeometry.FinitePresentationSpacesOver
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- The cone of represented presheaves attached to a cone `p i : M ⟶ W i` of the big fppf site
 of `S`. -/
@@ -113,7 +116,7 @@ change along the identification of the vertex with the limit. -/
 def baseChangeLimitIso (i : I) :
     Over.pullback (yoneda.map (p i)) ≅
       Over.pullback (limit.π (W ⋙ yoneda) i) ⋙ Over.pullback (limitIso hlim).hom :=
-  Over.pullbackFactorIso (limitIso_hom_π hlim i)
+  CategoryTheory.Over.pullbackFactorIso (limitIso_hom_π hlim i)
 
 omit [IsCofiltered I] in
 /-- **The cocycle of the comparison isomorphisms.** The comparison of a factorisation of a cone
@@ -127,7 +130,7 @@ theorem baseChangeLimitIso_cocycle {i j : I} (e : j ⟶ i)
     (hα : α.hom.left ≫ pullback.fst X.hom (limit.π (W ⋙ yoneda) i) =
       pullback.fst ((Over.pullback ((W ⋙ yoneda).map e)).obj X).hom
           (limit.π (W ⋙ yoneda) j) ≫ pullback.fst X.hom ((W ⋙ yoneda).map e)) :
-    (Over.pullbackFactorIso (a := yoneda.map (p j)) (b := (W ⋙ yoneda).map e)
+    (CategoryTheory.Over.pullbackFactorIso (a := yoneda.map (p j)) (b := (W ⋙ yoneda).map e)
         (c := yoneda.map (p i)) (by rw [Functor.comp_map, ← Functor.map_comp, hp e])).hom.app X ≫
       (baseChangeLimitIso hlim j).hom.app ((Over.pullback ((W ⋙ yoneda).map e)).obj X) ≫
         (Over.pullback (limitIso hlim).hom).map α.hom =
@@ -156,14 +159,14 @@ theorem baseChangeLimitIso_cocycle {i j : I} (e : j ⟶ i)
     · simp only [Over.pullback_obj_hom]
       rw [hu, hv]
   apply key
-  simp only [baseChangeLimitIso, Over.pullbackFactorIso_hom_app, Over.comp_left,
+  simp only [baseChangeLimitIso, CategoryTheory.Over.pullbackFactorIso_hom_app, Over.comp_left,
     Category.assoc, Over.pullback_map_left, Over.pullback_obj_hom, pullback.lift_fst_assoc,
-    Over.pullbackFactorObjIso_hom_left_fst]
+    CategoryTheory.Over.pullbackFactorObjIso_hom_left_fst]
   rw [hα]
-  simp only [Over.pullbackFactorObjIso_hom_left_fst_pullback_obj_assoc,
-    Over.pullbackFactorObjIso_hom_left_fst, Over.pullback_obj_hom]
+  simp only [CategoryTheory.Over.pullbackFactorObjIso_hom_left_fst_pullback_obj_assoc,
+    CategoryTheory.Over.pullbackFactorObjIso_hom_left_fst, Over.pullback_obj_hom]
 
-variable (hZ : B.Contains (⊤_ Scheme.{u}))
+variable (hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u}))
   (hAffine : ∀ {i j : I} (f : i ⟶ j), Space.IsAffineHom B S hS ((W ⋙ yoneda).map f))
   (hQc : ∀ i, Space.IsQuasiCompactSpace B S hS ((W ⋙ yoneda).obj i))
   (hQs : ∀ i, Space.IsAbsolutelyQuasiSeparated B S hS hZ ((W ⋙ yoneda).obj i))
@@ -220,7 +223,7 @@ theorem essSurj_of_isLimit (Y : FinitePresentationSpacesOver B S hS M) :
       hB Y' hY' hY'fp
   refine ⟨i, ⟨Yi, hYi, hYifp⟩, ⟨(ObjectProperty.fullyFaithfulι _).preimageIso ?_⟩⟩
   exact (baseChangeLimitIso hlim i).app Yi ≪≫ (Over.pullback e.hom).mapIso ψ.symm ≪≫
-    (Over.pullbackFactorIso e.hom_inv_id).symm.app Y.obj ≪≫ Over.pullbackId.app Y.obj
+    (CategoryTheory.Over.pullbackFactorIso e.hom_inv_id).symm.app Y.obj ≪≫ Over.pullbackId.app Y.obj
 
 /-- **Fullness.** A morphism between the base changes to the vertex of two spaces over a stage
 is the base change of a morphism over a later stage, through the comparisons of the
@@ -266,13 +269,13 @@ theorem full_of_isLimit (i : I) (X Y : FinitePresentationSpacesOver B S hS (W.ob
         ((Over.pullback (limit.π (W ⋙ yoneda) j)).map g) ≫
       (baseChangeLimitIso hlim j).inv.app ((Over.pullback ((W ⋙ yoneda).map e)).obj Y.obj) := by
     rw [← Category.assoc, ← hnat, Category.assoc, Iso.hom_inv_id_app, Category.comp_id]
-  have main : (Over.pullbackFactorIso (a := yoneda.map (p j)) (b := (W ⋙ yoneda).map e)
+  have main : (CategoryTheory.Over.pullbackFactorIso (a := yoneda.map (p j)) (b := (W ⋙ yoneda).map e)
         (c := yoneda.map (p i)) hpe).hom.app X.obj ≫ (Over.pullback (yoneda.map (p j))).map g =
-      hO ≫ (Over.pullbackFactorIso (a := yoneda.map (p j)) (b := (W ⋙ yoneda).map e)
+      hO ≫ (CategoryTheory.Over.pullbackFactorIso (a := yoneda.map (p j)) (b := (W ⋙ yoneda).map e)
         (c := yoneda.map (p i)) hpe).hom.app Y.obj := by
     have hcX' : ∀ {Z : Over (yoneda.obj M)} (k : (Over.pullback (limitIso hlim).hom).obj
         ((Over.pullback (limit.π (W ⋙ yoneda) i)).obj X.obj) ⟶ Z),
-        (Over.pullbackFactorIso (a := yoneda.map (p j)) (b := (W ⋙ yoneda).map e)
+        (CategoryTheory.Over.pullbackFactorIso (a := yoneda.map (p j)) (b := (W ⋙ yoneda).map e)
           (c := yoneda.map (p i)) hpe).hom.app X.obj ≫
           (baseChangeLimitIso hlim j).hom.app ((Over.pullback ((W ⋙ yoneda).map e)).obj X.obj) ≫
             (Over.pullback (limitIso hlim).hom).map α.hom ≫ k =
@@ -285,7 +288,7 @@ theorem full_of_isLimit (i : I) (X Y : FinitePresentationSpacesOver B S hS (W.ob
     have hY' : (baseChangeLimitIso hlim i).hom.app Y.obj ≫
         (Over.pullback (limitIso hlim).hom).map β.inv ≫
           (baseChangeLimitIso hlim j).inv.app ((Over.pullback ((W ⋙ yoneda).map e)).obj Y.obj) =
-        (Over.pullbackFactorIso (a := yoneda.map (p j)) (b := (W ⋙ yoneda).map e)
+        (CategoryTheory.Over.pullbackFactorIso (a := yoneda.map (p j)) (b := (W ⋙ yoneda).map e)
           (c := yoneda.map (p i)) hpe).hom.app Y.obj := by
       rw [← hcY]
       simp only [Category.assoc, ← Functor.map_comp_assoc, Iso.hom_inv_id,
@@ -363,3 +366,4 @@ end Limit
 end AlgebraicGeometry.FinitePresentationSpacesOver
 
 end
+end Stacks

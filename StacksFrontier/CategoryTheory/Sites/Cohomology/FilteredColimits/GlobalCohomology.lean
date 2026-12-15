@@ -147,7 +147,7 @@ theorem isIso_colimit_post_rightDerived_globalSections
       ∃ K'' ∈ S, ∃ f : K'' ⟶ K ⨯ K', Sheaf.IsLocallySurjective f)
     (h_equalizer : ∀ {K K' : Sheaf J (Type u)} (a b : K ⟶ K'), K ∈ S → K' ∈ S →
       ∃ K'' ∈ S, ∃ f : K'' ⟶ equalizer a b, Sheaf.IsLocallySurjective f)
-    (h_quasiCompact : ∀ K ∈ S, Sheaf.IsQuasiCompact K)
+    (h_quasiCompact : ∀ K ∈ S, CategoryTheory.Sheaf.IsQuasiCompact K)
     (p : ℕ) {I : Type u} [SmallCategory I] [IsFiltered I]
     (F : I ⥤ Sheaf J (Ab.{u})) :
     IsIso (colimit.post F ((Sheaf.Γ J (Ab.{u})).rightDerived p)) := by

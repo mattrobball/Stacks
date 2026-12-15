@@ -54,11 +54,12 @@ Any other choice of these data gives a uniquely isomorphic group, by
 -- This file uses the locally small derived-category models below, which are not
 -- global instances (see `StacksFrontier.Homology.DerivedCategory.LocallySmall`):
 -- `D(R)` for sheaves of modules on a small site.
+namespace Stacks
 attribute [local instance] SheafOfModules.hasDerivedCategory
 
 @[expose] public noncomputable section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 namespace Deformation
 
@@ -174,15 +175,15 @@ def infinitesimalAutomorphismGroupTrivialDeformationChain (X : Over (Spec (CommR
         isCanonicalDualNumberPair_dualNumbersInclusion.{u, u, u}
         (dualNumbersTrivialDeformationHom X) (dualNumbersTrivialDeformationHom_isHomLift X)
         ≃* Multiplicative (schemeMorphismDerivations (Λ := Λ) (k := k) (𝟙 X.left) X.hom))
-      × (Scheme.naiveCotangentExt X.hom (structureSheafModules X.left) 0
-          ≃+ (Scheme.Hom.relativeDifferentials X.hom ⟶ structureSheafModules X.left))
-      × (letI : Module k (Scheme.Hom.relativeDifferentials X.hom ⟶ structureSheafModules X.left) :=
-            (modulesLinear k (Over.mk X.hom)).homModule _ _;
+      × (AlgebraicGeometry.Scheme.naiveCotangentExt X.hom (structureSheafModules X.left) 0
+          ≃+ (AlgebraicGeometry.Scheme.Hom.relativeDifferentials X.hom ⟶ structureSheafModules X.left))
+      × (letI : Module k (AlgebraicGeometry.Scheme.Hom.relativeDifferentials X.hom ⟶ structureSheafModules X.left) :=
+            (AlgebraicGeometry.modulesLinear k (Over.mk X.hom)).homModule _ _;
           letI := schemeMorphismDerivationsModule (Λ := Λ) (k := k) (𝟙 X.left) X.hom
             (structureSheafModules X.left);
-          ((Scheme.Hom.relativeDifferentials X.hom ⟶ structureSheafModules X.left) ≃ₗ[k]
+          ((AlgebraicGeometry.Scheme.Hom.relativeDifferentials X.hom ⟶ structureSheafModules X.left) ≃ₗ[k]
             schemeMorphismDerivations (Λ := Λ) (k := k) (𝟙 X.left) X.hom)) :=
-  letI : Linear k X.left.Modules := modulesLinear k (Over.mk X.hom)
+  letI : Linear k X.left.Modules := AlgebraicGeometry.modulesLinear k (Over.mk X.hom)
   letI := schemeMorphismDerivationsModule (Λ := Λ) (k := k) (𝟙 X.left) X.hom
     (structureSheafModules X.left)
   ⟨infinitesimalAutomorphismGroupMulEquivDerivations
@@ -193,11 +194,12 @@ def infinitesimalAutomorphismGroupTrivialDeformationChain (X : Over (Spec (CommR
       isCanonicalDualNumberPair_dualNumbersInclusion.{u, u, u}
       artinianDualNumbersCoordinate
       (dualNumbersTrivialDeformationHom X) (dualNumbersTrivialDeformationHom_isHomLift X),
-    Scheme.naiveCotangentExtZeroAddEquiv X.hom _,
-    (Linear.homCongr k (Scheme.Hom.cotangentSheafIso X.hom) (Iso.refl _)).trans
+    AlgebraicGeometry.Scheme.naiveCotangentExtZeroAddEquiv X.hom _,
+    (Linear.homCongr k (AlgebraicGeometry.Scheme.Hom.cotangentSheafIso X.hom) (Iso.refl _)).trans
       (schemeMorphismDerivationsLinearEquiv (Λ := Λ) (k := k) (𝟙 X.left) X.hom
         (structureSheafModules X.left)).symm⟩
 
 end Deformation.Examples
 
 end
+end Stacks

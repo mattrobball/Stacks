@@ -29,9 +29,10 @@ The model of the derived category is a free binder `[HasDerivedCategory.{w} (Mod
 for each of the two rings; nothing below pins it.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 open CochainComplex.DerivedExtensionScalars
 
 attribute [local implicit_reducible]
@@ -42,6 +43,7 @@ attribute [local implicit_reducible]
 universe u w
 
 namespace RingTheory.TorIndependence
+open scoped _root_.RingTheory
 
 variable {R R' : Type u} [CommRing R] [CommRing R']
   [HasDerivedCategory.{w} (ModuleCat.{u} R)] [HasDerivedCategory.{w} (ModuleCat.{u} R')]
@@ -310,3 +312,4 @@ def derivedExtensionSingleIsoLeftDerived (f : R →+* R') (i : ℕ) :
 end RingTheory.TorIndependence
 
 end
+end Stacks

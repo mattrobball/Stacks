@@ -52,10 +52,11 @@ with `IsLocalRing.IsHenselization.exists_residueFieldAlgebra`, which is already 
 strict henselization, tensor product, separable algebraic closure, ind-étale, universe
 -/
 
+namespace Stacks
 @[expose] public section
 
-open IsLocalRing
-open scoped TensorProduct
+open _root_.IsLocalRing
+open scoped _root_.TensorProduct
 
 universe uR uRp uRsh uS uSq uSsh
 
@@ -85,13 +86,13 @@ theorem strictHenselization_tensorProduct_at_induced_prime
     [IsScalarTower R Rp Rsh]
     [Algebra (ResidueField Rp) (ResidueField Rsh)]
     [IsSepClosure (ResidueField Rp) (ResidueField Rsh)]
-    [IsHenselization Rp (ResidueField Rsh) Rsh]
+    [IsLocalRing.IsHenselization Rp (ResidueField Rsh) Rsh]
     [CommRing Ssh] [IsLocalRing Ssh] [Algebra R Ssh] [Algebra S Ssh] [Algebra Rp Ssh]
     [Algebra Sq Ssh] [IsScalarTower R S Ssh] [IsScalarTower S Sq Ssh]
     [IsScalarTower R Rp Ssh] [IsScalarTower Rp Sq Ssh]
     [Algebra (ResidueField Sq) (ResidueField Ssh)]
     [IsSepClosure (ResidueField Sq) (ResidueField Ssh)]
-    [IsHenselization Sq (ResidueField Ssh) Ssh]
+    [IsLocalRing.IsHenselization Sq (ResidueField Ssh) Ssh]
     (phi : ResidueField Rsh →+* ResidueField Ssh)
     (hphi : phi.comp ((residue Rsh).comp (algebraMap R Rsh)) =
       (residue Ssh).comp (algebraMap R Ssh)) :
@@ -114,7 +115,7 @@ theorem strictHenselization_tensorProduct_at_induced_prime
             ∃ algRes : Algebra (ResidueField (Localization.AtPrime Q)) (ResidueField Ssh),
               letI : Algebra (ResidueField (Localization.AtPrime Q)) (ResidueField Ssh) := algRes
               IsSepClosure (ResidueField (Localization.AtPrime Q)) (ResidueField Ssh) ∧
-                IsHenselization (Localization.AtPrime Q) (ResidueField Ssh) Ssh ∧
+                IsLocalRing.IsHenselization (Localization.AtPrime Q) (ResidueField Ssh) Ssh ∧
                 (∀ x : Localization.AtPrime Q,
                   algebraMap (ResidueField (Localization.AtPrime Q)) (ResidueField Ssh)
                       (residue (Localization.AtPrime Q) x) =
@@ -125,7 +126,7 @@ theorem strictHenselization_tensorProduct_at_induced_prime
       (residue Ssh).comp (algebraMap Rp Ssh) :=
     IsLocalization.ringHom_ext p.primeCompl <| by
       simpa only [RingHom.comp_assoc, ← IsScalarTower.algebraMap_eq] using hphi
-  have : HenselianLocalRing Ssh := IsHenselization.henselian (R := Sq) (L := ResidueField Ssh)
+  have : HenselianLocalRing Ssh := IsLocalRing.IsHenselization.henselian (R := Sq) (L := ResidueField Ssh)
   obtain ⟨fRp, ⟨hf, hfres⟩, hu⟩ :=
     existsUnique_isLocalHom_comp_residue_of_indEtale (A := Rp) (B := Rsh) (C := Ssh)
       (indEtale_of_isHenselization (R := Rp) (ResidueField Rsh) (Rh := Rsh)) phi hRp
@@ -142,7 +143,7 @@ theorem strictHenselization_tensorProduct_at_induced_prime
     let := alg
     let := algRes
     let := hhens
-    obtain ⟨algRes', hhens', hsep', hres⟩ := IsHenselization.exists_residueFieldAlgebra
+    obtain ⟨algRes', hhens', hsep', hres⟩ := IsLocalRing.IsHenselization.exists_residueFieldAlgebra
       (R := Localization.AtPrime Q) (L := ResidueField Ssh) (Rh := Ssh)
     exact ⟨Q, hQ, hl, hr, hQdef, alg, hloc, algRes', hsep' (hsep inferInstance), hhens',
       hres, hcomp⟩
@@ -150,3 +151,4 @@ theorem strictHenselization_tensorProduct_at_induced_prime
 end StacksDraft
 
 end
+end Stacks

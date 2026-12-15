@@ -49,10 +49,11 @@ between zero objects in every other degree — so it too becomes an isomorphism.
 * [Stacks Project, Tag 07YX](https://stacks.math.columbia.edu/tag/07YX)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits HomologicalComplex NaiveCotangent
-open ComplexShape (upIntRelNegOneZero)
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.HomologicalComplex NaiveCotangent
+open _root_.Stacks.ComplexShape (upIntRelNegOneZero)
 
 universe u
 
@@ -195,3 +196,4 @@ end Tower
 end Deformation.Artin
 
 end
+end Stacks

@@ -40,7 +40,8 @@ images.
 
 @[expose] public section
 
-open CategoryTheory Limits
+namespace Stacks
+open _root_.CategoryTheory Limits
 
 universe w v u
 
@@ -84,3 +85,4 @@ noncomputable def sheafFiberComparisonIso (α : p.pushforward ≅ Φ.skyscraperS
   (conjugateIsoEquiv p.adj Φ.skyscraperSheafAdjunction).symm α
 
 end PointOfTopos
+end Stacks

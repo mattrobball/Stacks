@@ -51,16 +51,18 @@ with its local surjectivity, this shows that `⋀ᵖ Ω` is the sheafification o
 * [Stacks Project, Section 17.21](https://stacks.math.columbia.edu/tag/01CF)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory Opposite TopologicalSpace PresheafOfModules
+open _root_.CategoryTheory Opposite TopologicalSpace _root_.PresheafOfModules
 
 universe u
 
 namespace AlgebraicGeometry.SheafOfModules
+open scoped _root_.AlgebraicGeometry
 
-variable {X : RingedSpace.{u, u}} {A : TopCat.Sheaf CommRingCat.{u} X.carrier} {φ : A ⟶ X.sheaf}
-  (B : _root_.SheafOfModules.TensorExteriorSymmetricAlgebras
+variable {X : AlgebraicGeometry.RingedSpace.{u, u}} {A : TopCat.Sheaf CommRingCat.{u} X.carrier} {φ : A ⟶ X.sheaf}
+  (B : SheafOfModules.TensorExteriorSymmetricAlgebras
     (Opens.grothendieckTopology X.carrier) (moduleOfDifferentials.{u, u, u} φ))
 
 /-! ### The chosen exterior algebra as an exterior algebra of the sheafified sectionwise
@@ -81,7 +83,7 @@ noncomputable def exteriorGeneratorSectionwise :
 presheaf of sectionwise Kähler differentials, with generator
 `AlgebraicGeometry.SheafOfModules.exteriorGeneratorSectionwise`. -/
 theorem exteriorGeneratorSectionwise_isExteriorAlgebra :
-    _root_.SheafOfModules.GradedAlgebra.IsExteriorAlgebra B.exterior
+    SheafOfModules.GradedAlgebra.IsExteriorAlgebra B.exterior
       (exteriorGeneratorSectionwise B) :=
   B.exterior_isExteriorAlgebra.comp_iso (moduleOfDifferentialsIsoSectionwise.{u, u} φ).symm.hom
     (moduleOfDifferentialsIsoSectionwise.{u, u} φ).symm.isIso_hom
@@ -129,13 +131,13 @@ theorem exactWedgeComparison_eq (p : ℕ) :
             (PresheafOfModulesOfCommRing.DifferentialsConstruction.relativeDifferentials' φ.hom)) ≫
         (_root_.SheafOfModules.forget (CategoryTheory.Sheaf.toRingCat
             (Opens.grothendieckTopology X.carrier) X.sheaf)).map
-          (_root_.SheafOfModules.exteriorPieceIsoPresheaf
+          (SheafOfModules.exteriorPieceIsoPresheaf
             (PresheafOfModulesOfCommRing.DifferentialsConstruction.relativeDifferentials' φ.hom)
             B.exterior
             (exteriorGeneratorSectionwise B)
             (exteriorGeneratorSectionwise_isExteriorAlgebra B) (p : ℤ)).hom :=
   (exactWedgeComparison_eq_extCmp B p).trans
-    (_root_.SheafOfModules.extCmp_eq_sheafifyUnit_comp
+    (SheafOfModules.extCmp_eq_sheafifyUnit_comp
       (PresheafOfModulesOfCommRing.DifferentialsConstruction.relativeDifferentials' φ.hom)
       B.exterior
       (exteriorGeneratorSectionwise B) (toModuleOfDifferentials φ ≫ B.exteriorGenerator.val)
@@ -150,7 +152,7 @@ theorem isLocallyInjective_exactWedgeComparison (p : ℕ) :
         (Opens.grothendieckTopology X.carrier) X.sheaf).obj).map
           (exactWedgeComparison B p)) := by
   rw [exactWedgeComparison_eq_extCmp B p]
-  exact _root_.SheafOfModules.isLocallyInjective_extCmp
+  exact SheafOfModules.isLocallyInjective_extCmp
     (PresheafOfModulesOfCommRing.DifferentialsConstruction.relativeDifferentials' φ.hom) B.exterior
     (exteriorGeneratorSectionwise B) (toModuleOfDifferentials φ ≫ B.exteriorGenerator.val)
     (genSquareZero_toModuleOfDifferentials_comp B)
@@ -198,3 +200,4 @@ theorem isIso_sheafificationHomEquiv_symm_exactWedgeComparison (p : ℕ) :
 end AlgebraicGeometry.SheafOfModules
 
 end
+end Stacks

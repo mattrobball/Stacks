@@ -162,7 +162,7 @@ point. -/
 @[stacks 01QI "the canonical morphism lands in the good open W₁"]
 public theorem projHomOfIsAmple_preimage_whereInvertible (hL : Stacks.Ample.IsAmple X L) :
     Stacks.SectionRingProjMorphism.projHomOfIsAmple L hL ⁻¹ᵁ
-        Stacks.AlgebraicGeometry.ProjInvertibleLocus.whereInvertible (grading L) 1 = ⊤ := by
+        Stacks.AlgebraicGeometry.ProjInvertibleLocus.whereInvertible (AmpleFiniteAvoidance.grading L) 1 = ⊤ := by
   rw [Stacks.AlgebraicGeometry.GoodOpenClose.whereInvertible_eq_ratioLocus]
   refine le_antisymm le_top fun x _ => ?_
   obtain ⟨e, a, b, ha, hb⟩ := exists_consecutive_mem_nvLocus L hL x
@@ -176,16 +176,16 @@ public theorem projHomOfIsAmple_preimage_whereInvertible (hL : Stacks.Ample.IsAm
       = DirectSum.of (powSections L) (e + 1 + e) (Stacks.GradedSections.mul a b) := by
     rw [DirectSum.of_mul_of, Stacks.GradedSections.gMul_def]
   have hbasic : Stacks.SectionRingProjMorphism.projHomOfIsAmple L hL x ∈
-      Proj.basicOpen (grading L)
+      Proj.basicOpen (AmpleFiniteAvoidance.grading L)
         (DirectSum.of (powSections L) (e + 1) a * DirectSum.of (powSections L) e b) := by
     have hpre : x ∈ Stacks.SectionRingProjMorphism.projHomOfIsAmple L hL ⁻¹ᵁ
-        Proj.basicOpen (grading L)
+        Proj.basicOpen (AmpleFiniteAvoidance.grading L)
           (DirectSum.of (powSections L) (e + 1 + e) (Stacks.GradedSections.mul a b)) := by
       rw [Stacks.SectionRingProjMorphism.projHomOfIsAmple_preimage_projBasicOpen L hL _ hd]
       exact hprod
     rw [hmul]
     exact hpre
-  exact Stacks.AlgebraicGeometry.ProjShared.basicOpen_mul_le_ratioLocus (grading L) (d := 1)
+  exact Stacks.AlgebraicGeometry.ProjShared.basicOpen_mul_le_ratioLocus (AmpleFiniteAvoidance.grading L) (d := 1)
     (e := e) (Stacks.ExternalGrading.of_mem_summand (e + 1) a)
     (Stacks.ExternalGrading.of_mem_summand e b) hbasic
 

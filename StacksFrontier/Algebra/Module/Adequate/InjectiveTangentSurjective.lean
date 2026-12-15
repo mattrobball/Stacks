@@ -67,6 +67,7 @@ types lives.  The source has no universes; this is the one-universe reading of i
 
 @[expose] public section
 
+namespace Stacks
 namespace AdequateFunctor
 
 open CategoryTheory
@@ -244,3 +245,4 @@ theorem map_comp_eq_zero_and_epi_tangentFunctorAt_map_of_injective
 end RightExactHalf
 
 end AdequateFunctor
+end Stacks

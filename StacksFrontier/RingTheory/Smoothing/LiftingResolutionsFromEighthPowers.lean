@@ -65,7 +65,7 @@ the relevant element and of its square, which is the form in which they are cons
 
 namespace Stacks.Smoothing
 
-open scoped TensorProduct
+open scoped _root_.TensorProduct
 
 universe u v w
 universe u₁ v₁ w₁

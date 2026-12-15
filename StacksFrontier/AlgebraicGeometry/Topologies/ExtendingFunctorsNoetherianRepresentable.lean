@@ -83,15 +83,17 @@ specialisation to the hypotheses of the source.
 * [Stacks Project, Tag 0GE5](https://stacks.math.columbia.edu/tag/0GE5)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 namespace AlgebraicGeometry.ExtendingFunctors
+open scoped _root_.AlgebraicGeometry
 
 universe w u v
 
-variable {S : Scheme.{u}}
+variable {S : AlgebraicGeometry.Scheme.{u}}
 
 /-! ### Elements of a pullback of sets -/
 
@@ -137,7 +139,7 @@ private theorem exists_stage_lift
     (hF' : PreservesAffineLimits F') (hG' : PreservesAffineLimits G')
     {V : Over S} (ξ : G'.obj (op V))
     {Λ : Type u} [PartialOrder Λ] [Nonempty Λ] [IsDirectedOrder Λ]
-    {D : Λᵒᵖ ⥤ Over S} (haff : ∀ l, IsAffine (D.obj l).left)
+    {D : Λᵒᵖ ⥤ Over S} (haff : ∀ l, AlgebraicGeometry.IsAffine (D.obj l).left)
     {c : Cone D} (hc : IsLimit c)
     (κ : D ⟶ (Functor.const Λᵒᵖ).obj V) {κ₀ : c.pt ⟶ V}
     (hκ : ∀ l, c.π.app l ≫ κ.app l = κ₀)
@@ -193,7 +195,7 @@ theorem locallyOfFinitePresentation_of_isPullback_uliftYoneda
     {fst' : (uliftYoneda.{max w (u + 1)}).obj U' ⟶ F'}
     {g' : (uliftYoneda.{max w (u + 1)}).obj V ⟶ G'}
     (hpb : IsPullback fst' ((uliftYoneda.{max w (u + 1)}).map snd') a' g') :
-    LocallyOfFinitePresentation snd'.left := by
+    AlgebraicGeometry.LocallyOfFinitePresentation snd'.left := by
   obtain ⟨ξ, rfl⟩ :=
     (uliftYonedaEquiv.{max w (u + 1), u, u + 1}
       (C := Over S) (X := V) (F := G')).symm.surjective g'
@@ -204,7 +206,7 @@ theorem locallyOfFinitePresentation_of_isPullback_uliftYoneda
     simp
   refine locallyOfFinitePresentation_of_directedAffineLimit_surjective snd'.left ?_
   intro Λ _ _ _ D₀ c₀ hc₀ haff g
-  have hconn : IsConnected Λᵒᵖ := IsCofiltered.isConnected _
+  have hconn : CategoryTheory.IsConnected Λᵒᵖ := IsCofiltered.isConnected _
   have hpres : PreservesLimitsOfShape Λᵒᵖ (Over.map V.hom) := by
     have : PreservesLimitsOfShape Λᵒᵖ (Over.map V.hom ⋙ Over.forget S) :=
       preservesLimitsOfShape_of_natIso (Over.mapForget V.hom).symm
@@ -213,7 +215,7 @@ theorem locallyOfFinitePresentation_of_isPullback_uliftYoneda
   let D : Λᵒᵖ ⥤ Over S := D₀ ⋙ Over.map V.hom
   let c : Cone D := (Over.map V.hom).mapCone c₀
   have hclim : IsLimit c := isLimitOfPreserves (Over.map V.hom) hc₀
-  have haffD : ∀ l, IsAffine (D.obj l).left := haff
+  have haffD : ∀ l, AlgebraicGeometry.IsAffine (D.obj l).left := haff
   let κ : D ⟶ (Functor.const Λᵒᵖ).obj V :=
     { app := fun l => Over.homMk (D₀.obj l).hom
       naturality := by
@@ -320,7 +322,7 @@ end FullSubcategoryYoneda
 finite type over `S`, and map into an affine open of `S`. Being affine, such an object is of
 finite type over `S` exactly when its structure morphism is locally of finite type. -/
 def IsAffineFiniteTypeOverAffineOpen : ObjectProperty (Over S) :=
-  fun X => IsAffineOverAffineOpen X ∧ LocallyOfFiniteType X.hom
+  fun X => IsAffineOverAffineOpen X ∧ AlgebraicGeometry.LocallyOfFiniteType X.hom
 
 /-- Criterion (3) of Stacks 0GE5: `CategoryTheory.Functor.relativelyRepresentable` along the
 Yoneda embedding of the full subcategory, written out with the test object restricted to be
@@ -347,7 +349,7 @@ hence locally of finite type, so `U'` is locally Noetherian and is an object of 
 Restriction preserves the cartesian square, because limits of presheaves are computed
 pointwise. -/
 theorem relativelyRepresentable_restriction
-    [IsLocallyNoetherian S]
+    [AlgebraicGeometry.IsLocallyNoetherian S]
     {F' G' : (Over S)ᵒᵖ ⥤ Type (max w (u + 1))} {a' : F' ⟶ G'}
     (hF' : PreservesAffineLimits F') (hG' : PreservesAffineLimits G')
     (h1 : (uliftYoneda.{max w (u + 1)}).relativelyRepresentable a') :
@@ -357,15 +359,15 @@ theorem relativelyRepresentable_restriction
   obtain ⟨ξ, rfl⟩ := (uliftYonedaEquiv.{max w (u + 1), u, u + 1}
       (C := (IsLocallyNoetherianOver (S := S)).FullSubcategory) (X := V)
       (F := (IsLocallyNoetherianOver (S := S)).ι.op ⋙ G')).symm.surjective g
-  have hVN : IsLocallyNoetherian V.obj.left := V.property
+  have hVN : AlgebraicGeometry.IsLocallyNoetherian V.obj.left := V.property
   obtain ⟨U', snd', fst', hpb⟩ :=
     h1 (uliftYonedaEquiv.{max w (u + 1), u, u + 1}.symm
       (show G'.obj (op V.obj) from ξ))
-  have hlfp : LocallyOfFinitePresentation snd'.left :=
+  have hlfp : AlgebraicGeometry.LocallyOfFinitePresentation snd'.left :=
     locallyOfFinitePresentation_of_isPullback_uliftYoneda hF' hG' hpb
-  have hlft : LocallyOfFiniteType snd'.left := inferInstance
-  have hNoeth : IsLocallyNoetherian U'.left :=
-    LocallyOfFiniteType.isLocallyNoetherian snd'.left
+  have hlft : AlgebraicGeometry.LocallyOfFiniteType snd'.left := inferInstance
+  have hNoeth : AlgebraicGeometry.IsLocallyNoetherian U'.left :=
+    AlgebraicGeometry.LocallyOfFiniteType.isLocallyNoetherian snd'.left
   refine ⟨⟨U', hNoeth⟩, ObjectProperty.homMk snd',
     (uliftYonedaIotaIso.{max w (u + 1), u, u + 1} (IsLocallyNoetherianOver (S := S))
       ⟨U', hNoeth⟩).inv ≫
@@ -395,7 +397,7 @@ are carried because the source states them, and the sharper statement is
 `AlgebraicGeometry.ExtendingFunctors.relativelyRepresentable_restriction`. -/
 @[stacks 0GE5 "implication (1) ⇒ (2)"]
 theorem relativelyRepresentable_restriction_of_limitPreservingSheaf
-    (τ : CoveringTopology) [IsLocallyNoetherian S]
+    (τ : CoveringTopology) [AlgebraicGeometry.IsLocallyNoetherian S]
     {F' G' : (Over S)ᵒᵖ ⥤ Type (max w (u + 1))} (a' : F' ⟶ G')
     (hF' : IsLimitPreservingSheaf τ F') (hG' : IsLimitPreservingSheaf τ G')
     (h1 : (uliftYoneda.{max w (u + 1)}).relativelyRepresentable a') :
@@ -418,3 +420,4 @@ theorem isRepresentableOnAffineFiniteType_of_relativelyRepresentable
 end AlgebraicGeometry.ExtendingFunctors
 
 end
+end Stacks

@@ -64,7 +64,7 @@ thing for the un-lifted complex with both rings in a single universe; Stacks 0DZ
 @[expose] public section
 
 open CategoryTheory Category Limits HomologicalComplex
-open StacksDraft.PseudoCoherence
+open _root_.Stacks.StacksDraft.PseudoCoherence
 
 universe uk uB v
 
@@ -122,7 +122,7 @@ public def naiveCotangentCochainComplexHomologyNegOneIso :
       (HomologicalComplex.doubleSelfIso ComplexShape.downNatRelOneZero one_ne_zero _
         (d_eq_zero_naiveCotangentUliftedChainComplex.{uk, uB, v} k B)
         (isZero_naiveCotangentUliftedChainComplex_X.{uk, uB, v} k B)) ≪≫
-    (Functor.mapHomologicalComplexHomologyIso (ModuleCat.uliftFunctor.{v} B)
+    (CategoryTheory.Functor.mapHomologicalComplexHomologyIso (ModuleCat.uliftFunctor.{v} B)
       (ComplexShape.down ℕ) 1).app (Algebra.naiveCotangentComplex k B)
 
 /-- **The degree `0` cohomology of the cochain presentation of `NL_{B/k}` is the universe lift of
@@ -141,7 +141,7 @@ public def naiveCotangentCochainComplexHomologyZeroIso :
       (HomologicalComplex.doubleSelfIso ComplexShape.downNatRelOneZero one_ne_zero _
         (d_eq_zero_naiveCotangentUliftedChainComplex.{uk, uB, v} k B)
         (isZero_naiveCotangentUliftedChainComplex_X.{uk, uB, v} k B)) ≪≫
-    (Functor.mapHomologicalComplexHomologyIso (ModuleCat.uliftFunctor.{v} B)
+    (CategoryTheory.Functor.mapHomologicalComplexHomologyIso (ModuleCat.uliftFunctor.{v} B)
       (ComplexShape.down ℕ) 0).app (Algebra.naiveCotangentComplex k B)
 
 section Finite

@@ -51,10 +51,11 @@ or `b < q` and so vanishes. On the surviving summand both routes are the wedge m
 * [Stacks Project, Tag 0FM2](https://stacks.math.columbia.edu/tag/0FM2)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits Opposite TopologicalSpace
-open HomologicalComplex
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite TopologicalSpace
+open _root_.HomologicalComplex
 open RingedSpaceModuleAdjunction
 open Stacks.SheafOfModules.Tensor (sheafTensor)
 -- The additivity of `⊗_A` in each variable at the open-cover site of a space.
@@ -63,6 +64,7 @@ open scoped Stacks.Topology.SheafTensorAdditiveOnOpens
 universe v u
 
 namespace CochainComplex
+open scoped _root_.CochainComplex
 
 variable {C : Type u} [Category.{v} C] [Abelian C]
 
@@ -106,7 +108,7 @@ end CochainComplex
 namespace AlgebraicGeometry.SheafOfModules
 
 variable {X : RingedSpace.{u, u}} {A : TopCat.Sheaf CommRingCat.{u} X.carrier} {φ : A ⟶ X.sheaf}
-  (B : _root_.SheafOfModules.TensorExteriorSymmetricAlgebras
+  (B : SheafOfModules.TensorExteriorSymmetricAlgebras
     (Opens.grothendieckTopology X.carrier) (moduleOfDifferentials.{u, u, u} φ))
   (D : DeRhamDifferential B)
 
@@ -372,3 +374,4 @@ theorem gradedPieceWedge_comm (p q : ℕ) :
 end AlgebraicGeometry.SheafOfModules
 
 end
+end Stacks

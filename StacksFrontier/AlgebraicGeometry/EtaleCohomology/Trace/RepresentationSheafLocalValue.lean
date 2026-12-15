@@ -161,15 +161,15 @@ open Stacks.EtaleCohomology
 
 section Trivialization
 
-variable (B : BigEtaleSite.{u}) (X : B.Scheme) [ConnectedSpace X.obj] (x : GeometricPoint X.obj)
+variable (B : Stacks.AlgebraicGeometry.BigEtaleSite.{u}) (X : B.Scheme) [ConnectedSpace X.obj] (x : Stacks.AlgebraicGeometry.GeometricPoint X.obj)
   (Λ : Type) [Ring Λ] [Finite Λ]
 
 omit [Finite Λ] in
 /-- Moving a module along an equality of base points does not change its underlying module. -/
-theorem nonempty_eqRec_V_iso {x x' : GeometricPoint X.obj} (h : x = x')
-    (M : FiniteTypeContinuousModule.{0, u + 1, u + 1} Λ (EtaleFundamentalGroup X.obj x)) :
+theorem _root_.Stacks.AlgebraicGeometry.nonempty_eqRec_V_iso {x x' : Stacks.AlgebraicGeometry.GeometricPoint X.obj} (h : x = x')
+    (M : FiniteTypeContinuousModule.{0, u + 1, u + 1} Λ (Stacks.AlgebraicGeometry.EtaleFundamentalGroup X.obj x)) :
     Nonempty ((h ▸ M : FiniteTypeContinuousModule.{0, u + 1, u + 1} Λ
-      (EtaleFundamentalGroup X.obj x')).obj.obj.obj.V ≅ M.obj.obj.obj.V) := by
+      (Stacks.AlgebraicGeometry.EtaleFundamentalGroup X.obj x')).obj.obj.obj.V ≅ M.obj.obj.obj.V) := by
   subst h
   exact ⟨Iso.refl _⟩
 
@@ -178,61 +178,61 @@ theorem nonempty_eqRec_V_iso {x x' : GeometricPoint X.obj} (h : x = x')
 `π : Y ⟶ X` with `π^* ℱ_M ≅ E_Y` for a module `E ≅ M`: the trivialization of
 `AlgebraicGeometry.exists_finiteEtale_inverseImage_representationSheaf_iso_constant`, keeping track
 of its value. -/
-theorem exists_finiteEtale_inverseImage_representationSheaf_iso_constant_of_iso
-    (M : FiniteTypeContinuousModule.{0, u + 1, u + 1} Λ (EtaleFundamentalGroup X.obj x)) :
+theorem _root_.Stacks.AlgebraicGeometry.exists_finiteEtale_inverseImage_representationSheaf_iso_constant_of_iso
+    (M : FiniteTypeContinuousModule.{0, u + 1, u + 1} Λ (Stacks.AlgebraicGeometry.EtaleFundamentalGroup X.obj x)) :
     ∃ (Y : Scheme.{u}) (π : Y ⟶ X.obj) (_ : IsFinite π) (_ : Etale π) (_ : Surjective π)
       (E : ModuleCat.{u + 1} Λ) (_ : Nonempty (E ≅ M.obj.obj.obj.V)),
       Nonempty ((etaleModuleInverseImage.{u, 0} Λ π).obj
-          ((representationSheaf B X x Λ).obj M) ≅
+          ((Stacks.AlgebraicGeometry.representationSheaf B X x Λ).obj M) ≅
         (constantSheaf Y.smallEtaleTopology (ModuleCat.{u + 1} Λ)).obj E) := by
-  have := forall_finite_finiteEtaleFiberFunctor_obj x
+  have := Stacks.AlgebraicGeometry.forall_finite_finiteEtaleFiberFunctor_obj x
   obtain ⟨Hs, -, hHo, hHρ⟩ := exists_isOpen_normal_subgroup_ρ_eq_one_finiteType Λ _ M
-  obtain ⟨W, w, htrans, hstab⟩ := exists_finiteEtaleOver_transitive_stabilizer_le x ⟨Hs, hHo⟩
-  have : ConnectedSpace W.left := connectedSpace_left_of_exists_smul_eq htrans
-  have hf : finiteEtale W.hom := W.prop
+  obtain ⟨W, w, htrans, hstab⟩ := Stacks.AlgebraicGeometry.exists_finiteEtaleOver_transitive_stabilizer_le x ⟨Hs, hHo⟩
+  have : ConnectedSpace W.left := Stacks.AlgebraicGeometry.connectedSpace_left_of_exists_smul_eq htrans
+  have hf : Stacks.AlgebraicGeometry.finiteEtale W.hom := W.prop
   have : IsFinite W.hom := W.prop.1
   have : Etale W.hom := W.prop.2
-  let t : GeometricPoint W.left := ⟨x.residueField, w.val⟩
+  let t : Stacks.AlgebraicGeometry.GeometricPoint W.left := ⟨x.residueField, w.val⟩
   have ht : x = t.map W.hom := by
     change x = ⟨x.residueField, w.val ≫ W.hom⟩
     rw [w.property]
   have : ConnectedSpace ((𝟭 Scheme).obj W.left) := inferInstanceAs (ConnectedSpace W.left)
   have : ConnectedSpace ((Functor.fromPUnit X.obj).obj W.right) :=
     inferInstanceAs (ConnectedSpace X.obj)
-  let Yb : B.Scheme := ⟨W.left, contains_of_locallyOfFiniteType_of_quasiCompact B W.hom X.property⟩
+  let Yb : B.Scheme := ⟨W.left, Stacks.AlgebraicGeometry.contains_of_locallyOfFiniteType_of_quasiCompact B W.hom X.property⟩
   let g : Yb ⟶ X := ObjectProperty.homMk W.hom
   let M' := (ht ▸ M : FiniteTypeContinuousModule.{0, u + 1, u + 1} Λ
-    (EtaleFundamentalGroup X.obj (t.map g.hom)))
-  have hM' : ∀ τ : EtaleFundamentalGroup W.left t,
-      M'.obj.obj.obj.ρ (etaleFundamentalGroupMap W.hom t τ) = 1 := by
+    (Stacks.AlgebraicGeometry.EtaleFundamentalGroup X.obj (t.map g.hom)))
+  have hM' : ∀ τ : Stacks.AlgebraicGeometry.EtaleFundamentalGroup W.left t,
+      M'.obj.obj.obj.ρ (Stacks.AlgebraicGeometry.etaleFundamentalGroupMap W.hom t τ) = 1 := by
     intro τ
-    have hmem : etaleFundamentalGroupMap W.hom t τ ∈
-        MulAction.stabilizer (EtaleFundamentalGroup X.obj (t.map W.hom))
-          (finiteEtaleOverSourcePoint hf t) := by
-      rw [← range_etaleFundamentalGroupMap_eq_stabilizer]
+    have hmem : Stacks.AlgebraicGeometry.etaleFundamentalGroupMap W.hom t τ ∈
+        MulAction.stabilizer (Stacks.AlgebraicGeometry.EtaleFundamentalGroup X.obj (t.map W.hom))
+          (Stacks.AlgebraicGeometry.finiteEtaleOverSourcePoint hf t) := by
+      rw [← Stacks.AlgebraicGeometry.range_etaleFundamentalGroupMap_eq_stabilizer]
       exact ⟨τ, rfl⟩
-    exact rho_eqRec_eq_one_of_smul_eq Λ ht W w (finiteEtaleOverSourcePoint hf t) HEq.rfl M
+    exact Stacks.AlgebraicGeometry.rho_eqRec_eq_one_of_smul_eq Λ ht W w (Stacks.AlgebraicGeometry.finiteEtaleOverSourcePoint hf t) HEq.rfl M
       (fun σ hσ ↦ hHρ σ (hstab σ hσ)) _ hmem
   let E₀ : ObjectProperty.FullSubcategory (ModuleCat.isFG.{u + 1} Λ) :=
     ⟨M'.obj.obj.obj.V, M'.property⟩
-  obtain ⟨eV⟩ := nonempty_eqRec_V_iso B X Λ ht M
+  obtain ⟨eV⟩ := Stacks.AlgebraicGeometry.nonempty_eqRec_V_iso B X Λ ht M
   refine ⟨W.left, W.hom, inferInstance, inferInstance,
-    ⟨fun z ↦ surjective_of_finiteEtale W z⟩, (ModuleCat.uliftFunctor.{0, u + 1} Λ).obj E₀.obj,
+    ⟨fun z ↦ Stacks.AlgebraicGeometry.surjective_of_finiteEtale W z⟩, (ModuleCat.uliftFunctor.{0, u + 1} Λ).obj E₀.obj,
     ⟨ULift.moduleEquiv.toModuleIso ≪≫ eV⟩, ⟨?_⟩⟩
-  refine eqToIso (congrArg _ (representationSheaf_obj_eqRec B X Λ ht M).symm) ≪≫
-    (representationSheafPullbackIso B g Λ t).app M' ≪≫
-    (representationSheaf B Yb t Λ).mapIso
-      (finiteTypeContinuousModuleTrivialIsoRes Λ (etaleFundamentalGroupMap g.hom t) M' hM').symm ≪≫
-    (representationSheafTrivialIsoConstant B Yb t Λ).app E₀
+  refine eqToIso (congrArg _ (Stacks.AlgebraicGeometry.representationSheaf_obj_eqRec B X Λ ht M).symm) ≪≫
+    (Stacks.AlgebraicGeometry.representationSheafPullbackIso B g Λ t).app M' ≪≫
+    (Stacks.AlgebraicGeometry.representationSheaf B Yb t Λ).mapIso
+      (Stacks.AlgebraicGeometry.finiteTypeContinuousModuleTrivialIsoRes Λ (Stacks.AlgebraicGeometry.etaleFundamentalGroupMap g.hom t) M' hM').symm ≪≫
+    (Stacks.AlgebraicGeometry.representationSheafTrivialIsoConstant B Yb t Λ).app E₀
 
 /-- **`ℱ_M` is locally constant with values isomorphic to `M`**: on a covering of every object
 of `X_étale` it is the constant sheaf on a module isomorphic to `M`. -/
-theorem isLocallyConstantWith_representationSheaf
-    (M : FiniteTypeContinuousModule.{0, u + 1, u + 1} Λ (EtaleFundamentalGroup X.obj x)) :
+theorem _root_.Stacks.AlgebraicGeometry.isLocallyConstantWith_representationSheaf
+    (M : FiniteTypeContinuousModule.{0, u + 1, u + 1} Λ (Stacks.AlgebraicGeometry.EtaleFundamentalGroup X.obj x)) :
     Stacks.ConstantSheaf.IsLocallyConstantWith Λ X.obj.smallEtaleTopology
-      (fun E ↦ Nonempty (E ≅ M.obj.obj.obj.V)) ((representationSheaf B X x Λ).obj M) := by
+      (fun E ↦ Nonempty (E ≅ M.obj.obj.obj.V)) ((Stacks.AlgebraicGeometry.representationSheaf B X x Λ).obj M) := by
   obtain ⟨Y, π, _, _, _, E, hE, ⟨e⟩⟩ :=
-    exists_finiteEtale_inverseImage_representationSheaf_iso_constant_of_iso B X x Λ M
+    Stacks.AlgebraicGeometry.exists_finiteEtale_inverseImage_representationSheaf_iso_constant_of_iso B X x Λ M
   exact isLocallyConstantWith_of_inverseImage_iso_constant Λ π _ _ E hE e
 
 end Trivialization

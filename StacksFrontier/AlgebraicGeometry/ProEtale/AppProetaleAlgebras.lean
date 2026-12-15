@@ -77,17 +77,19 @@ opposite of the category `AlgebraicGeometry.ProEtale.IndEtaleAlgebra Γ(S, ⊤)`
 * [Stacks Project, Tag 09BL](https://stacks.math.columbia.edu/tag/09BL)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 namespace AlgebraicGeometry.ProEtale
+open scoped _root_.AlgebraicGeometry
 
 universe u w
 
 /-! ## Global sections of an affine ind-étale object -/
 
-variable (S : Scheme.{u})
+variable (S : AlgebraicGeometry.Scheme.{u})
 
 /-- Global sections as a functor from the opposite of the affine ind-étale site of `S` to the
 ind-étale `Γ(S, ⊤)`-algebras.  On objects it is
@@ -96,8 +98,8 @@ ind-étale `Γ(S, ⊤)`-algebras.  On objects it is
 public def appGamma : (AppProetale S)ᵒᵖ ⥤ IndEtaleAlgebra ↥Γ(S, ⊤) where
   obj V := appToIndEtaleAlgebra S V.unop
   map {V _} f := ObjectProperty.homMk (Under.homMk f.unop.hom.left.appTop
-    ((Scheme.Hom.comp_appTop f.unop.hom.left (unop V).obj.hom).symm.trans
-      (congrArg Scheme.Hom.appTop f.unop.hom.w)))
+    ((AlgebraicGeometry.Scheme.Hom.comp_appTop f.unop.hom.left (unop V).obj.hom).symm.trans
+      (congrArg AlgebraicGeometry.Scheme.Hom.appTop f.unop.hom.w)))
   map_id _ := rfl
   map_comp _ _ := rfl
 
@@ -106,41 +108,41 @@ public def appGamma : (AppProetale S)ᵒᵖ ⥤ IndEtaleAlgebra ↥Γ(S, ⊤) wh
 Its underlying morphism of schemes is `Stacks.Smooth.homEquivOfIsAffine.symm` of the ring map,
 and the commuting triangle over `S` is recovered from the one over `Γ(S, ⊤)` because `S` is
 affine. -/
-public def appGammaPreimage [IsAffine S] {V V' : (AppProetale S)ᵒᵖ}
+public def appGammaPreimage [AlgebraicGeometry.IsAffine S] {V V' : (AppProetale S)ᵒᵖ}
     (φ : (appGamma S).obj V ⟶ (appGamma S).obj V') : V ⟶ V' := by
-  have hV : IsAffine (unop V).obj.left := (unop V).property.1
-  have hVi : IsAffine ((𝟭 Scheme.{u}).obj (unop V).obj.left) := (unop V).property.1
-  have hS : IsAffine ((Functor.fromPUnit S).obj (unop V).obj.right) := ‹IsAffine S›
-  have hS' : IsAffine ((Functor.fromPUnit S).obj (unop V').obj.right) := ‹IsAffine S›
+  have hV : AlgebraicGeometry.IsAffine (unop V).obj.left := (unop V).property.1
+  have hVi : AlgebraicGeometry.IsAffine ((𝟭 AlgebraicGeometry.Scheme.{u}).obj (unop V).obj.left) := (unop V).property.1
+  have hS : AlgebraicGeometry.IsAffine ((Functor.fromPUnit S).obj (unop V).obj.right) := ‹AlgebraicGeometry.IsAffine S›
+  have hS' : AlgebraicGeometry.IsAffine ((Functor.fromPUnit S).obj (unop V').obj.right) := ‹AlgebraicGeometry.IsAffine S›
   refine Quiver.Hom.op (ObjectProperty.homMk
     (MorphismProperty.Over.homMk (Stacks.Smooth.homEquivOfIsAffine.symm φ.hom.right) ?_))
-  refine ext_of_isAffine ((Scheme.Hom.comp_appTop _ _).trans ?_)
-  exact (congrArg (fun g ↦ Scheme.Hom.appTop (unop V).obj.hom ≫ g)
+  refine AlgebraicGeometry.ext_of_isAffine ((AlgebraicGeometry.Scheme.Hom.comp_appTop _ _).trans ?_)
+  exact (congrArg (fun g ↦ AlgebraicGeometry.Scheme.Hom.appTop (unop V).obj.hom ≫ g)
     (Stacks.Smooth.homEquivOfIsAffine.apply_symm_apply φ.hom.right)).trans (Under.w φ.hom)
 
 /-- Global sections is fully faithful on the affine ind-étale site of an affine scheme: a map of
 ind-étale `Γ(S, ⊤)`-algebras comes from a unique morphism of the site, namely
 `AlgebraicGeometry.ProEtale.appGammaPreimage` of it. -/
-public def appGammaFullyFaithful [IsAffine S] : (appGamma S).FullyFaithful where
+public def appGammaFullyFaithful [AlgebraicGeometry.IsAffine S] : (appGamma S).FullyFaithful where
   preimage φ := appGammaPreimage S φ
   map_preimage {V V'} φ := by
-    have hV : IsAffine (unop V).obj.left := (unop V).property.1
-    have hVi : IsAffine ((𝟭 Scheme.{u}).obj (unop V).obj.left) := (unop V).property.1
+    have hV : AlgebraicGeometry.IsAffine (unop V).obj.left := (unop V).property.1
+    have hVi : AlgebraicGeometry.IsAffine ((𝟭 AlgebraicGeometry.Scheme.{u}).obj (unop V).obj.left) := (unop V).property.1
     refine ObjectProperty.hom_ext _ (Under.UnderMorphism.ext ?_)
     exact Stacks.Smooth.homEquivOfIsAffine.apply_symm_apply φ.hom.right
   preimage_map {V V'} f := by
-    have hV : IsAffine (unop V).obj.left := (unop V).property.1
+    have hV : AlgebraicGeometry.IsAffine (unop V).obj.left := (unop V).property.1
     refine Quiver.Hom.unop_inj (ObjectProperty.hom_ext _
       (MorphismProperty.Comma.Hom.ext' (CommaMorphism.ext ?_ ?_)))
     · exact Stacks.Smooth.homEquivOfIsAffine.symm_apply_apply f.unop.hom.left
     · exact Subsingleton.elim _ _
 
 /-- Global sections is faithful on the affine ind-étale site of an affine scheme. -/
-public instance appGamma_faithful [IsAffine S] : (appGamma S).Faithful :=
+public instance appGamma_faithful [AlgebraicGeometry.IsAffine S] : (appGamma S).Faithful :=
   (appGammaFullyFaithful S).faithful
 
 /-- Global sections is full on the affine ind-étale site of an affine scheme. -/
-public instance appGamma_full [IsAffine S] : (appGamma S).Full := (appGammaFullyFaithful S).full
+public instance appGamma_full [AlgebraicGeometry.IsAffine S] : (appGamma S).Full := (appGammaFullyFaithful S).full
 
 /-! ## The affine ind-étale object attached to an ind-étale algebra -/
 
@@ -160,7 +162,7 @@ public theorem indEtale_iff_ind_etale_underMk {R : CommRingCat.{u}} {B : Type u}
 `AlgebraicGeometry.ProEtale.IndEtaleAlgebra`. -/
 public theorem weaklyEtale_specMap_of_ind_etale {R B : CommRingCat.{u}} (f : R ⟶ B)
     (h : ObjectProperty.ind.{u} ((CommRingCat.etale.{u}).underObj (X := R)) (Under.mk f)) :
-    WeaklyEtale (Spec.map f) := by
+    AlgebraicGeometry.WeaklyEtale (AlgebraicGeometry.Spec.map f) := by
   rw [weaklyEtale_specMap_iff]
   algebraize [f.hom]
   exact Algebra.weaklyEtale_of_ind_etale (indEtale_iff_ind_etale_underMk.mpr h)
@@ -168,65 +170,65 @@ public theorem weaklyEtale_specMap_of_ind_etale {R B : CommRingCat.{u}} (f : R �
 /-- The structure morphism over `S` of the affine ind-étale object attached to an ind-étale
 `Γ(S, ⊤)`-algebra `B`: the morphism of schemes `Spec B ⟶ S` whose map on global sections is the
 structure map of `B` followed by `AlgebraicGeometry.Scheme.ΓSpecIso`. -/
-public def appOfIndEtaleAlgebraHom [IsAffine S] (B : IndEtaleAlgebra ↥Γ(S, ⊤)) :
-    Spec B.obj.right ⟶ S :=
-  Stacks.Smooth.homEquivOfIsAffine.symm (B.obj.hom ≫ (Scheme.ΓSpecIso B.obj.right).inv)
+public def appOfIndEtaleAlgebraHom [AlgebraicGeometry.IsAffine S] (B : IndEtaleAlgebra ↥Γ(S, ⊤)) :
+    AlgebraicGeometry.Spec B.obj.right ⟶ S :=
+  Stacks.Smooth.homEquivOfIsAffine.symm (B.obj.hom ≫ (AlgebraicGeometry.Scheme.ΓSpecIso B.obj.right).inv)
 
 /-- The structure morphism attached to an ind-étale algebra induces, on global sections, the
 structure map of the algebra followed by `AlgebraicGeometry.Scheme.ΓSpecIso`. -/
 @[simp]
-public theorem appTop_appOfIndEtaleAlgebraHom [IsAffine S] (B : IndEtaleAlgebra ↥Γ(S, ⊤)) :
+public theorem appTop_appOfIndEtaleAlgebraHom [AlgebraicGeometry.IsAffine S] (B : IndEtaleAlgebra ↥Γ(S, ⊤)) :
     (appOfIndEtaleAlgebraHom S B).appTop
-      = B.obj.hom ≫ (Scheme.ΓSpecIso B.obj.right).inv :=
+      = B.obj.hom ≫ (AlgebraicGeometry.Scheme.ΓSpecIso B.obj.right).inv :=
   Stacks.Smooth.homEquivOfIsAffine.apply_symm_apply _
 
 /-- An ind-étale `Γ(S, ⊤)`-algebra is isomorphic, as an object under `Γ(S, ⊤)`, to the global
 sections of the affine scheme of the algebra with the structure morphism
 `AlgebraicGeometry.ProEtale.appOfIndEtaleAlgebraHom`. -/
-public def indEtaleAlgebraUnderIso [IsAffine S] (B : IndEtaleAlgebra ↥Γ(S, ⊤)) :
+public def indEtaleAlgebraUnderIso [AlgebraicGeometry.IsAffine S] (B : IndEtaleAlgebra ↥Γ(S, ⊤)) :
     B.obj ≅ Under.mk (appOfIndEtaleAlgebraHom S B).appTop :=
-  Under.isoMk (Scheme.ΓSpecIso B.obj.right).symm
+  Under.isoMk (AlgebraicGeometry.Scheme.ΓSpecIso B.obj.right).symm
     (appTop_appOfIndEtaleAlgebraHom S B).symm
 
 /-- The structure morphism attached to an ind-étale algebra is weakly étale, so the affine
 scheme of the algebra is an object of the small pro-étale site of `S`. -/
-public instance weaklyEtale_appOfIndEtaleAlgebraHom [IsAffine S]
-    (B : IndEtaleAlgebra ↥Γ(S, ⊤)) : WeaklyEtale (appOfIndEtaleAlgebraHom S B) := by
-  have h : WeaklyEtale (Spec.map (appOfIndEtaleAlgebraHom S B).appTop) := by
-    rw [appTop_appOfIndEtaleAlgebraHom, Spec.map_comp]
-    have hB : WeaklyEtale (Spec.map B.obj.hom) := weaklyEtale_specMap_of_ind_etale _ B.property
+public instance weaklyEtale_appOfIndEtaleAlgebraHom [AlgebraicGeometry.IsAffine S]
+    (B : IndEtaleAlgebra ↥Γ(S, ⊤)) : AlgebraicGeometry.WeaklyEtale (appOfIndEtaleAlgebraHom S B) := by
+  have h : AlgebraicGeometry.WeaklyEtale (AlgebraicGeometry.Spec.map (appOfIndEtaleAlgebraHom S B).appTop) := by
+    rw [appTop_appOfIndEtaleAlgebraHom, AlgebraicGeometry.Spec.map_comp]
+    have hB : AlgebraicGeometry.WeaklyEtale (AlgebraicGeometry.Spec.map B.obj.hom) := weaklyEtale_specMap_of_ind_etale _ B.property
     infer_instance
-  exact (MorphismProperty.arrow_mk_iso_iff (P := @WeaklyEtale)
-    (arrowIsoSpecΓOfIsAffine (appOfIndEtaleAlgebraHom S B))).mpr h
+  exact (MorphismProperty.arrow_mk_iso_iff (P := @AlgebraicGeometry.WeaklyEtale)
+    (AlgebraicGeometry.arrowIsoSpecΓOfIsAffine (appOfIndEtaleAlgebraHom S B))).mpr h
 
 /-- The affine ind-étale object of the small pro-étale site of `S` attached to an ind-étale
 `Γ(S, ⊤)`-algebra `B`: the affine scheme `Spec B` with the structure morphism
 `AlgebraicGeometry.ProEtale.appOfIndEtaleAlgebraHom`. -/
-public def appOfIndEtaleAlgebra [IsAffine S] (B : IndEtaleAlgebra ↥Γ(S, ⊤)) :
+public def appOfIndEtaleAlgebra [AlgebraicGeometry.IsAffine S] (B : IndEtaleAlgebra ↥Γ(S, ⊤)) :
     AppProetale S where
-  obj := Scheme.ProEt.mk (appOfIndEtaleAlgebraHom S B)
-  property := ⟨inferInstanceAs (IsAffine (Spec B.obj.right)),
+  obj := AlgebraicGeometry.Scheme.ProEt.mk (appOfIndEtaleAlgebraHom S B)
+  property := ⟨inferInstanceAs (AlgebraicGeometry.IsAffine (AlgebraicGeometry.Spec B.obj.right)),
     (ObjectProperty.ind.{u} ((CommRingCat.etale.{u}).underObj
       (X := Γ(S, ⊤)))).prop_of_iso (indEtaleAlgebraUnderIso S B) B.property⟩
 
 /-- The global sections of the affine ind-étale object attached to an ind-étale algebra are that
 algebra: `AlgebraicGeometry.ProEtale.appGamma` is essentially surjective. -/
-public def appGammaObjIso [IsAffine S] (B : IndEtaleAlgebra ↥Γ(S, ⊤)) :
+public def appGammaObjIso [AlgebraicGeometry.IsAffine S] (B : IndEtaleAlgebra ↥Γ(S, ⊤)) :
     (appGamma S).obj (op (appOfIndEtaleAlgebra S B)) ≅ B :=
   ObjectProperty.isoMk _ (indEtaleAlgebraUnderIso S B).symm
 
 /-- Global sections is essentially surjective on the affine ind-étale site of an affine scheme:
 every ind-étale `Γ(S, ⊤)`-algebra is the global sections of
 `AlgebraicGeometry.ProEtale.appOfIndEtaleAlgebra` of it. -/
-public instance appGamma_essSurj [IsAffine S] : (appGamma S).EssSurj where
+public instance appGamma_essSurj [AlgebraicGeometry.IsAffine S] : (appGamma S).EssSurj where
   mem_essImage B := ⟨op (appOfIndEtaleAlgebra S B), ⟨appGammaObjIso S B⟩⟩
 
 /-- Global sections is an equivalence on the affine ind-étale site of an affine scheme. -/
-public instance appGamma_isEquivalence [IsAffine S] : (appGamma S).IsEquivalence := {}
+public instance appGamma_isEquivalence [AlgebraicGeometry.IsAffine S] : (appGamma S).IsEquivalence := {}
 
 /-- Global sections is an equivalence from the opposite of the affine ind-étale site of an
 affine scheme `S` to the ind-étale `Γ(S, ⊤)`-algebras. -/
-public def appGammaEquivalence [IsAffine S] :
+public def appGammaEquivalence [AlgebraicGeometry.IsAffine S] :
     (AppProetale S)ᵒᵖ ≌ IndEtaleAlgebra ↥Γ(S, ⊤) :=
   (appGamma S).asEquivalence
 
@@ -234,7 +236,7 @@ public def appGammaEquivalence [IsAffine S] :
 
 section BaseChange
 
-variable {X Z : Scheme.{u}} [IsAffine X] [IsAffine Z] (i : Z ⟶ X)
+variable {X Z : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsAffine X] [AlgebraicGeometry.IsAffine Z] (i : Z ⟶ X)
 
 /-- The *opposite* of pro-étale base change on the affine ind-étale sites — the opposite of the
 functor `u` of Stacks 09BK — read through `AlgebraicGeometry.ProEtale.appGammaEquivalence` as a
@@ -287,11 +289,11 @@ pro-étale base change is a right adjoint. -/
 public theorem isRightAdjoint_proetaleInverseImage_of_isRightAdjoint_appBaseChange
     [(appBaseChange i).IsRightAdjoint] (hX : HasAppCover X) (hZ : HasAppCover Z)
     (hW : ((appBaseChange i).leftAdjoint).IsContinuous
-      ((AppProetale.inclusion Z).inducedTopology (Scheme.ProEt.topology Z))
-      ((AppProetale.inclusion X).inducedTopology (Scheme.ProEt.topology X))) :
+      ((AppProetale.inclusion Z).inducedTopology (AlgebraicGeometry.Scheme.ProEt.topology Z))
+      ((AppProetale.inclusion X).inducedTopology (AlgebraicGeometry.Scheme.ProEt.topology X))) :
     (Functor.sheafPullbackConstruction.sheafPullback (Scheme.proetaleBaseChange i)
-      (Type (max (u + 1) w)) (Scheme.ProEt.topology X)
-      (Scheme.ProEt.topology Z)).IsRightAdjoint :=
+      (Type (max (u + 1) w)) (AlgebraicGeometry.Scheme.ProEt.topology X)
+      (AlgebraicGeometry.Scheme.ProEt.topology Z)).IsRightAdjoint :=
   isRightAdjoint_proetaleInverseImage_of_hasAppCover i hX hZ _ hW
     (Adjunction.ofIsRightAdjoint (appBaseChange i))
 
@@ -300,3 +302,4 @@ end BaseChange
 end AlgebraicGeometry.ProEtale
 
 end
+end Stacks

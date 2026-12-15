@@ -83,16 +83,18 @@ chart restriction of an algebra on an algebraic space is untagged for the reason
 * [Stacks Project, Tag 081V](https://stacks.math.columbia.edu/tag/081V)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 open Stacks.AffineAlgebraEquivalence
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     (X : AlgebraicSpaces B S hS) (A : AlgebraSheaf.{u, u} B S hS X.obj X.property)
     (hA : A.IsQuasicoherent) {V' V : SmallEtale B S hS X.obj} (h : V' ⟶ V)
 
@@ -115,7 +117,7 @@ def chartRelativeSpecBaseChangeHom :
         (Over.mk (chartRelativeSpecToChart B S hS X A hA V)) :=
   haveI := isQuasicoherent_chartSchemeAlgebra B S hS X A hA V
   haveI := isQuasicoherent_chartSchemeAlgebra B S hS X A hA V'
-  _root_.AlgebraicGeometry.relativeSpecMapOfAlgebraHom
+  relativeSpecMapOfAlgebraHom
       ((algebraPullback (chartSchemeMap h)).obj (chartSchemeAlgebra B S hS X A V))
       (chartSchemeAlgebra B S hS X A V')
       (chartSchemeAlgebraBaseChangeHom B S hS X A h) ≫
@@ -171,14 +173,14 @@ theorem isIso_chartRelativeSpecBaseChangeHom :
   have := isQuasicoherent_chartSchemeAlgebra B S hS X A hA V
   have := isQuasicoherent_chartSchemeAlgebra B S hS X A hA V'
   have := isIso_chartSchemeAlgebraBaseChangeHom B S hS X A h hA
-  have h1 : IsIso (_root_.AlgebraicGeometry.relativeSpecMapOfAlgebraHom
+  have h1 : IsIso (relativeSpecMapOfAlgebraHom
       ((algebraPullback (chartSchemeMap h)).obj (chartSchemeAlgebra B S hS X A V))
       (chartSchemeAlgebra B S hS X A V')
       (chartSchemeAlgebraBaseChangeHom B S hS X A h)) :=
-    _root_.AlgebraicGeometry.isIso_relativeSpecMapOfAlgebraHom _ _ _
+    isIso_relativeSpecMapOfAlgebraHom _ _ _
   have h2 : IsIso (Stacks.AffineAlgebraEquivalence.relativeSpecBaseChangeIso (chartSchemeMap h)
       (chartSchemeAlgebra B S hS X A V)).inv := Iso.isIso_inv _
-  change IsIso (_root_.AlgebraicGeometry.relativeSpecMapOfAlgebraHom
+  change IsIso (relativeSpecMapOfAlgebraHom
       ((algebraPullback (chartSchemeMap h)).obj (chartSchemeAlgebra B S hS X A V))
       (chartSchemeAlgebra B S hS X A V')
       (chartSchemeAlgebraBaseChangeHom B S hS X A h) ≫
@@ -235,7 +237,7 @@ Applied to étaleness and to surjectivity this is what makes the pair of morphis
 `\underline{Spec}_{R}(A|_R) ⟶ \underline{Spec}_{U}(A|_U)` attached to `R = U ×_X U` an étale
 equivalence relation. -/
 theorem chartRelativeSpecChartMap_of_isStableUnderBaseChange
-    (P : MorphismProperty Scheme.{u}) [P.IsStableUnderBaseChange]
+    (P : MorphismProperty AlgebraicGeometry.Scheme.{u}) [P.IsStableUnderBaseChange]
     (hP : P (chartSchemeMap h)) :
     P (chartRelativeSpecChartMap B S hS X A hA h) :=
   MorphismProperty.of_isPullback
@@ -244,3 +246,4 @@ theorem chartRelativeSpecChartMap_of_isStableUnderBaseChange
 end AlgebraicGeometry.Space
 
 end
+end Stacks

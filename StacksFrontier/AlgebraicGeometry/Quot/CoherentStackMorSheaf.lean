@@ -38,17 +38,19 @@ of the source to its members, where they are
 * [Stacks Project, Tag 04W8](https://stacks.math.columbia.edu/tag/04W8)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 attribute [local instance] AlgebraicGeometry.Space.pointTopology
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-- Two morphisms from the algebraic space of an object of the site to an algebraic space which
 agree on the members of a covering family are equal: an algebraic space is a sheaf. -/
@@ -115,7 +117,7 @@ theorem exists_fpqc_family {U : BigFppfOver B S hS} (R : Sieve U)
 are equal. -/
 theorem eq_of_locallyEqual {A A' : CoherentObject D} {m n : CoherentHom A A'}
     (h : letI : Category.{u + 1} (CoherentObject D) := D.categoryData.category
-      (coherentSiteProjection D.categoryData).LocallyEqual (BigFppfOver.topology B S hS)
+      (CategoryTheory.Functor.LocallyEqual (coherentSiteProjection D.categoryData)) (BigFppfOver.topology B S hS)
         (x := A) (y := A') m n) : m = n := by
   let : Category.{u + 1} (CoherentObject D) := D.categoryData.category
   have hb : m.base = n.base := CostructuredArrow.hom_ext _ _ h.1
@@ -128,7 +130,7 @@ theorem eq_of_locallyEqual {A A' : CoherentObject D} {m n : CoherentHom A A'}
 (Stacks 08W5). -/
 theorem isFiberedInGroupoids_siteProjection :
     letI : Category.{u + 1} (CoherentObject D) := D.categoryData.category
-    (coherentSiteProjection D.categoryData).IsFiberedInGroupoids := by
+    (CategoryTheory.Functor.IsFiberedInGroupoids (coherentSiteProjection D.categoryData)) := by
   let : Category.{u + 1} (CoherentObject D) := D.categoryData.category
   rw [← coherentSiteProjection_eq D.categoryData]
   exact D.projection_isFiberedInGroupoids
@@ -213,7 +215,7 @@ theorem exists_amalgamation {A A' : CoherentObject D} (u : A.T.left ⟶ A'.T.lef
   · refine CostructuredArrow.hom_ext _ _ ?_
     change Φ'.base.left ≫ G.base.left = (F Φ' hΦ').base.left
     rw [hFbase Φ' hΦ', hGu]
-  · obtain ⟨l, a, ha⟩ := Functor.exists_factorization_of_ofArrows (hgS j)
+  · obtain ⟨l, a, ha⟩ := CategoryTheory.Functor.exists_factorization_of_ofArrows (hgS j)
     let χ := D.restrictHom W (g j)
     obtain ⟨θ, -, hθ⟩ := D.exists_fillIn (Φ l) (χ.comp Φ') a ha
     calc χ.comp (Φ'.comp G) = (χ.comp Φ').comp G :=
@@ -230,11 +232,11 @@ theorem isMorSheaf :
     haveI : (coherentSiteProjection D.categoryData).IsFibered :=
       D.isFiberedInGroupoids_siteProjection.isFibered
     ∀ (U : BigFppfOver B S hS) (x y : (coherentSiteProjection D.categoryData).Fiber U),
-      (coherentSiteProjection D.categoryData).IsMorSheaf (BigFppfOver.topology B S hS) U x y := by
+      (CategoryTheory.Functor.IsMorSheaf (coherentSiteProjection D.categoryData) (BigFppfOver.topology B S hS) U x y) := by
   let : Category.{u + 1} (CoherentObject D) := D.categoryData.category
   have : (coherentSiteProjection D.categoryData).IsFibered :=
     D.isFiberedInGroupoids_siteProjection.isFibered
-  exact Functor.isMorSheaf_of_locallyEqual_of_amalgamation (fun h => D.eq_of_locallyEqual h)
+  exact CategoryTheory.Functor.isMorSheaf_of_locallyEqual_of_amalgamation (fun h => D.eq_of_locallyEqual h)
     (fun u _ hS' F hFbase hFcomp => D.exists_amalgamation u hS' F hFbase hFcomp)
 
 end CoherentSituation
@@ -242,3 +244,4 @@ end CoherentSituation
 end AlgebraicGeometry.Space
 
 end
+end Stacks

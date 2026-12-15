@@ -36,17 +36,19 @@ rather than chosen fibre products.
 * [Stacks Project, Tag 0EU5](https://stacks.math.columbia.edu/tag/0EU5)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u v
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 namespace BigHOver
 
-variable (B : BigHSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigHSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 variable (F : (BigHOver B S hS)ᵒᵖ ⥤ Type v)
 
 /-- Restriction along an isomorphism of the site is injective on sections. -/
@@ -70,7 +72,7 @@ public def IsLocallyCartesianSquare {X X' Z E : BigHOver B S hS} (b : X' ⟶ X) 
   ∀ (W : BigHOver B S hS) (w : W ⟶ X),
     ∃ C : PreZeroHypercover.{u + 1} W,
       ((C.map (BigHOver.toScheme B S hS)).presieve₀ ∈
-        Scheme.zariskiPrecoverage ((BigHOver.toScheme B S hS).obj W)) ∧
+        AlgebraicGeometry.Scheme.zariskiPrecoverage ((BigHOver.toScheme B S hS).obj W)) ∧
       ∀ i, ∃ (X'i Zi Ei : BigHOver B S hS) (bi : X'i ⟶ C.X i) (zi : Zi ⟶ C.X i)
         (di : Ei ⟶ X'i) (ei : Ei ⟶ Zi) (qb : X'i ⟶ X') (qz : Zi ⟶ Z) (qe : Ei ⟶ E),
         IsPullback qb bi b (C.f i ≫ w) ∧ IsPullback qz zi z (C.f i ≫ w) ∧
@@ -145,7 +147,7 @@ public theorem isPullback_of_isLocallyCartesianSquare
       (gi : ∀ i, Yi i ⟶ C.X i) (qg : ∀ i, Yi i ⟶ Y)
       (hqg : ∀ i, IsPullback (qg i) (gi i) g (C.f i)) :
       ((PreZeroHypercover.mk C.I₀ Yi qg).map (BigHOver.toScheme B S hS)).presieve₀ ∈
-        Scheme.zariskiPrecoverage ((BigHOver.toScheme B S hS).obj Y) := by
+        AlgebraicGeometry.Scheme.zariskiPrecoverage ((BigHOver.toScheme B S hS).obj Y) := by
     refine PreZeroHypercover.presieve₀_mem_of_iso
       (PreZeroHypercover.isoMk (Equiv.refl C.I₀)
         (fun i => ((BigHOver.toScheme B S hS).mapIso
@@ -165,3 +167,4 @@ end BigHOver
 end AlgebraicGeometry
 
 end
+end Stacks

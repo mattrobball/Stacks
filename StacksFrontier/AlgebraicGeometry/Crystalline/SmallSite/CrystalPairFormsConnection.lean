@@ -43,6 +43,7 @@ needs of it.
 * [Stacks Project, Remark 60.5.4, Tag 07I0](https://stacks.math.columbia.edu/tag/07I0)
 -/
 
+namespace Stacks
 attribute [local instance high]
   CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
   CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
@@ -52,14 +53,15 @@ attribute [local instance high]
 
 @[expose] public noncomputable section
 
-open DividedPowers
-open scoped TensorProduct
+open _root_.DividedPowers
+open scoped _root_.TensorProduct
 
 universe u v v' w
 
 /-! ### Changing the module of forms of a completed connection -/
 
 namespace Crystalline.CompletedConnection
+open scoped _root_.Crystalline
 
 variable {p : ℕ} {D : Type u} [CommRing D] {Omega : Type v} [AddCommGroup Omega] [Module D Omega]
   {Omega' : Type v'} [AddCommGroup Omega'] [Module D Omega'] {d : D → Omega} {d' : D → Omega'}
@@ -91,7 +93,7 @@ theorem mapForms_apply (nabla : CompletedConnection p D Omega d M) (φ : Omega �
 
 /-- **A coordinate expansion of a connection pushes to a coordinate expansion** of the pushed
 connection, along the pushed coordinate forms. -/
-theorem _root_.Crystalline.IsCoordinateExpansion.mapForms {ι : Type*} {dx : ι → Omega}
+theorem _root_.Stacks.Crystalline.IsCoordinateExpansion.mapForms {ι : Type*} {dx : ι → Omega}
     {theta : ι → (M → M)}
     {nabla : CompletedConnection p D Omega d M} (h : IsCoordinateExpansion p D Omega dx nabla theta)
     (φ : Omega →ₗ[D] Omega') (hφ : ∀ a, φ (d a) = d' a) :
@@ -111,8 +113,9 @@ theorem _root_.Crystalline.IsCoordinateExpansion.mapForms {ι : Type*} {dx : ι 
 end Crystalline.CompletedConnection
 
 namespace Crystalline.GlobalCrystallineSituation.SmallSite
+open scoped _root_.Crystalline
 
-open AlgebraicGeometry Crystalline Simplicial
+open _root_.AlgebraicGeometry Crystalline _root_.Crystalline Simplicial
 
 variable {S : GlobalCrystallineSituation.{u}} [IsAffine S.X] [IsAffine S.S.scheme]
   (hp : IsNilpotent (S.p : Γ(S.X, ⊤))) [WholeSpacePresentation S hp] (Fc : QuasiCoherentCrystal S)
@@ -155,7 +158,7 @@ theorem crystalPairFormsConnection_eq (m : wholeSpaceSections hp Fc ⦋0⦌) :
 abbrev crystalPairFormsDx (c : wholeSpaceIndex S hp) :
     (wholeSpaceDPAlgebra hp).forms S.p 1 0 :=
   (wholeSpaceDPAlgebra hp).differential S.p 0
-    (AdicCompletion.of (pAdicIdeal (A := (wholeSpaceDPAlgebra hp).carrier 0) S.p)
+    (AdicCompletion.of (DividedPowers.pAdicIdeal (A := (wholeSpaceDPAlgebra hp).carrier 0) S.p)
       ((wholeSpaceDPAlgebra hp).carrier 0) (wsCoordinate hp c))
 
 omit [IsAffine S.X] [IsAffine S.S.scheme] in
@@ -190,8 +193,8 @@ theorem finite_crystalTheta_single_notMem (m : wholeSpaceSections hp Fc ⦋0⦌)
   have hmem : crystalTheta hp Fc (Finsupp.single c 1) m ∈
       LinearMap.ker (pairComponent hp Fc n) := h0
   rw [ker_pairComponent] at hmem
-  have hle : pAdicIdeal (A := (pairRing hp : Type u)) S.p ^
-      (_root_.Crystalline.uniformLevel (affineSituation S hp) + n) •
+  have hle : DividedPowers.pAdicIdeal (A := (pairRing hp : Type u)) S.p ^
+      (uniformLevel (affineSituation S hp) + n) •
         (⊤ : Submodule (pairRing hp) (wholeSpaceSections hp Fc ⦋0⦌)) ≤
       pPowSmul S.p (pairRing hp) (wholeSpaceSections hp Fc ⦋0⦌) n :=
     Submodule.smul_mono_left (Ideal.pow_le_pow_right (Nat.le_add_left _ _))
@@ -234,3 +237,4 @@ theorem hasIntegrableConnection_crystalPairFormsConnection :
 end Crystalline.GlobalCrystallineSituation.SmallSite
 
 end
+end Stacks

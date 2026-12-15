@@ -57,7 +57,7 @@ variable {R A R₁ A₁ : Type u} [CommRing R] [CommRing A] [Algebra R A] [CommR
   [_root_.GradedAlgebra ℬ] {S T : Type u} [CommRing S] [Algebra R S] [CommRing T] [Algebra R₁ T]
 
 /-- A homomorphism of graded rings carries the irrelevant ideal into the irrelevant ideal. -/
-theorem _root_.HomogeneousIdeal.irrelevant_le_comap {B C σ τ : Type*} [CommRing B] [CommRing C]
+theorem _root_.Stacks.HomogeneousIdeal.irrelevant_le_comap {B C σ τ : Type*} [CommRing B] [CommRing C]
     [SetLike σ B] [AddSubgroupClass σ B] [SetLike τ C] [AddSubgroupClass τ C] {𝒟 : ℕ → σ}
     {ℰ : ℕ → τ} [GradedRing 𝒟] [GradedRing ℰ] (q : 𝒟 →+*ᵍ ℰ) :
     HomogeneousIdeal.irrelevant 𝒟 ≤ (HomogeneousIdeal.irrelevant ℰ).comap q :=
@@ -100,7 +100,7 @@ theorem mapOfComp_map (f : 𝒜 →+*ᵍ ℬ)
     (hg : g.comp (includeRight 𝒜 S) = (includeRight ℬ T).comp f) :
     mapOfComp f hf g hg ≫ map 𝒜 S = map ℬ T ≫ Proj.map f hf := by
   rw [mapOfComp, map, map, ← Proj.map_comp, ← Proj.map_comp]
-  exact Proj.map_congr hg _ _
+  exact AlgebraicGeometry.Proj.map_congr hg _ _
 
 /-- A map of base changes lying over a ring map `ρ : S ⟶ T` commutes with the structure morphisms
 to `Spec S` and `Spec T`. -/
@@ -182,13 +182,13 @@ variable {Y : Scheme.{u}} (𝒥 : Y.IdealSheafData)
 /-- The chart `Proj Γ(V)[𝒥(V) t] ⟶ Bl_𝒥 Y` of a blowup over an affine open `V`, through the
 comparison of the two constructions of the blowup. -/
 def blowUpReesChart (V : Y.affineOpens) :
-    AlgebraicGeometry.Proj (Stacks.Blowup.reesGrading (𝒥.ideal V)) ⟶ blowUp 𝒥 :=
+    AlgebraicGeometry.Proj (Stacks.Blowup.reesGrading (𝒥.ideal V)) ⟶ AlgebraicGeometry.blowUp 𝒥 :=
   Stacks.Blowup.blowUpChart 𝒥 V ≫ (AlgebraicGeometry.blowUpIso 𝒥).inv
 
 /-- **The Rees chart over `V` is the part of the blowup over `V`.** -/
 theorem isPullback_blowUpReesChart (V : Y.affineOpens) :
     IsPullback (Proj.toSpecZero _ ≫ Spec.map (Stacks.Blowup.reesBase 𝒥 V))
-      (blowUpReesChart 𝒥 V) V.property.fromSpec (blowUpToBase 𝒥) := by
+      (blowUpReesChart 𝒥 V) V.property.fromSpec (AlgebraicGeometry.blowUpToBase 𝒥) := by
   refine IsPullback.of_iso (Stacks.Blowup.isPullback_blowUpChart 𝒥 V) (Iso.refl
       _) V.property.isoSpec
     (AlgebraicGeometry.blowUpIso 𝒥).symm (Iso.refl _) ?_ ?_ ?_ ?_

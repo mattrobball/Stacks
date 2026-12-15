@@ -77,7 +77,7 @@ the transparency at which it matches, so it silently makes no progress.
 @[expose] public noncomputable section
 
 open AlgebraicGeometry CategoryTheory TopologicalSpace
-open ExtensionByZeroModules RingedSpaceModuleAdjunction
+open _root_.Stacks.ExtensionByZeroModules _root_.Stacks.RingedSpaceModuleAdjunction
 open Stacks.Cohomology.GlueingComplexes
 
 namespace Stacks.DerivedGlueing

@@ -115,9 +115,9 @@ variable {A : Type u} [Category.{v} A] [Abelian A] [EnoughProjectives A]
 This is the "one side" of the source's proof in the homological direction: the higher left
 derived functors vanish on projective objects, so the dual of [Stacks, Tag 010T] applies. -/
 theorem leftDerived_isUniversal (T : A ⥤ B) [T.Additive] :
-    T.leftDerivedHomologicalDeltaFunctor.IsUniversal :=
+    (CategoryTheory.Functor.leftDerivedHomologicalDeltaFunctor T).IsUniversal :=
   HomologicalDeltaFunctor.isUniversal_of_isZero_projective _ fun n P _ ↦ by
-    rw [Functor.leftDerivedHomologicalDeltaFunctor_functor]
+    rw [CategoryTheory.Functor.leftDerivedHomologicalDeltaFunctor_functor]
     exact T.isZero_leftDerived_obj_projective_succ n P
 
 /-- **[Stacks, Tag 03VM], first assertion.**  A homological δ-functor `Hc` whose positive-degree
@@ -131,11 +131,11 @@ In the source `Hc` is `i ↦ H_c^{2-i}(X_{k̄}, F_ρ)` on the category of pairs 
 def deltaFunctorIsoLeftDerived (Hc : HomologicalDeltaFunctor A B) (T : A ⥤ B) [T.Additive]
     (hvanish : ∀ (n : ℕ) (P : A) [Projective P], IsZero ((Hc.functor (n + 1)).obj P))
     (base : Hc.functor 0 ≅ T.leftDerived 0) :
-    Hc ≅ T.leftDerivedHomologicalDeltaFunctor :=
+    Hc ≅ (CategoryTheory.Functor.leftDerivedHomologicalDeltaFunctor T) :=
   haveI := HomologicalDeltaFunctor.isUniversal_of_isZero_projective Hc hvanish
   haveI := leftDerived_isUniversal (B := B) T
   HomologicalDeltaFunctor.IsUniversal.isoOfIso
-    (base ≪≫ (eqToIso (Functor.leftDerivedHomologicalDeltaFunctor_functor T 0)).symm)
+    (base ≪≫ (eqToIso (CategoryTheory.Functor.leftDerivedHomologicalDeltaFunctor_functor T 0)).symm)
 
 /-- **[Stacks, Tag 03VM], first assertion, degree by degree:** `Hcᵢ ≅ Lᵢ T`. -/
 def isoLeftDerived (Hc : HomologicalDeltaFunctor A B) (T : A ⥤ B) [T.Additive]
@@ -143,7 +143,7 @@ def isoLeftDerived (Hc : HomologicalDeltaFunctor A B) (T : A ⥤ B) [T.Additive]
     (base : Hc.functor 0 ≅ T.leftDerived 0) (i : ℕ) :
     Hc.functor i ≅ T.leftDerived i :=
   HomologicalDeltaFunctor.isoApp (deltaFunctorIsoLeftDerived Hc T hvanish base) i ≪≫
-    eqToIso (Functor.leftDerivedHomologicalDeltaFunctor_functor T i)
+    eqToIso (CategoryTheory.Functor.leftDerivedHomologicalDeltaFunctor_functor T i)
 
 /-- **[Stacks, Tag 03VM], first assertion with the degree-zero hypothesis in its usable form.**
 When `T` is right exact — as `(M, ρ) ↦ H_c^2(X_{k̄}, F_ρ)` is, being the final term of the long
@@ -188,7 +188,7 @@ variable {A : Type u} [Category.{v} A] [Abelian A] [EnoughInjectives A] [HasDeri
 higher right derived functors vanish on injective objects, so [Stacks, Tag 010T] applies. -/
 theorem rightDerived_isUniversal (T : A ⥤ B) [T.Additive] :
     (Stacks.DerivedIndexing.rightDerivedDeltaFunctorOfEnoughInjectives T).IsUniversal :=
-  DeltaFunctor.isUniversal_of_isZero_injective _ fun n I _ ↦ by
+  CategoryTheory.DeltaFunctor.isUniversal_of_isZero_injective _ fun n I _ ↦ by
     rw [Stacks.DerivedIndexing.rightDerivedDeltaFunctorOfEnoughInjectives_functor]
     exact T.isZero_rightDerived_obj_injective_succ n I
 
@@ -199,19 +199,19 @@ with the degree-zero right derived functor of an additive `T`, *is* the right de
 
 In the source `Het` is `i ↦ H^i(X_{k̄}, F_ρ)` on the category of pairs `(M, ρ)` and `T` is
 `(M, ρ) ↦ M^{π₁(X_{k̄}, η̄)}`. -/
-def deltaFunctorIsoRightDerived (Het : DeltaFunctor A B) (T : A ⥤ B) [T.Additive]
+def deltaFunctorIsoRightDerived (Het : CategoryTheory.DeltaFunctor A B) (T : A ⥤ B) [T.Additive]
     (hvanish : ∀ (n : ℕ) (I : A) [Injective I], IsZero ((Het.functor (n + 1)).obj I))
     (base : Het.functor 0 ≅ T.rightDerived 0) :
     Het ≅ Stacks.DerivedIndexing.rightDerivedDeltaFunctorOfEnoughInjectives T :=
-  haveI := DeltaFunctor.isUniversal_of_isZero_injective Het hvanish
+  haveI := CategoryTheory.DeltaFunctor.isUniversal_of_isZero_injective Het hvanish
   haveI := rightDerived_isUniversal (B := B) T
-  DeltaFunctor.IsUniversal.isoOfIso
+  CategoryTheory.DeltaFunctor.IsUniversal.isoOfIso
     (base ≪≫
       (eqToIso
         (Stacks.DerivedIndexing.rightDerivedDeltaFunctorOfEnoughInjectives_functor T 0)).symm)
 
 /-- **[Stacks, Tag 03VM], fourth assertion, degree by degree:** `Hetⁱ ≅ R ⁱT`. -/
-def isoRightDerived (Het : DeltaFunctor A B) (T : A ⥤ B) [T.Additive]
+def isoRightDerived (Het : CategoryTheory.DeltaFunctor A B) (T : A ⥤ B) [T.Additive]
     (hvanish : ∀ (n : ℕ) (I : A) [Injective I], IsZero ((Het.functor (n + 1)).obj I))
     (base : Het.functor 0 ≅ T.rightDerived 0) (i : ℕ) :
     Het.functor i ≅ T.rightDerived i :=
@@ -222,7 +222,7 @@ def isoRightDerived (Het : DeltaFunctor A B) (T : A ⥤ B) [T.Additive]
 /-- **[Stacks, Tag 03VM], fourth assertion with the degree-zero hypothesis in its usable form.**
 When `T` is left exact — as `M ↦ M^{π₁(X_{k̄}, η̄)}` is — the degree-zero input is an
 identification `Het₀ ≅ T` itself, because `R ⁰T ≅ T`. -/
-def isoRightDerivedOfLeftExact (Het : DeltaFunctor A B) (T : A ⥤ B) [T.Additive]
+def isoRightDerivedOfLeftExact (Het : CategoryTheory.DeltaFunctor A B) (T : A ⥤ B) [T.Additive]
     [PreservesFiniteLimits T]
     (hvanish : ∀ (n : ℕ) (I : A) [Injective I], IsZero ((Het.functor (n + 1)).obj I))
     (base : Het.functor 0 ≅ T) (i : ℕ) :
@@ -253,7 +253,7 @@ Taking `G = π₁(X_{k̄}, η̄)` and the δ-functor `i ↦ H^i(X_{k̄}, F_ρ)`,
 assertion of [Stacks, Tag 03VM]. -/
 @[sga "3 I 5.2.1" "special case"]
 def isoContinuousGroupCohomologyRightDerived
-    (Het : DeltaFunctor (ContinuousGModule.{u, max u v} G) AddCommGrpCat.{max u v})
+    (Het : CategoryTheory.DeltaFunctor (ContinuousGModule.{u, max u v} G) AddCommGrpCat.{max u v})
     (hvanish : ∀ (n : ℕ) (I : ContinuousGModule.{u, max u v} G) [Injective I],
       IsZero ((Het.functor (n + 1)).obj I))
     (base : Het.functor 0 ≅ (continuousGModuleInvariants.{u, max u v} G).rightDerived 0)
@@ -268,7 +268,7 @@ Mathlib's `ℕ`-indexed `CategoryTheory.Functor.rightDerived`; the two agree by
 `Stacks.DerivedIndexing.rightDerivedIso`. -/
 @[sga "3 I 5.2.1" "special case"]
 def isoContinuousGroupCohomology
-    (Het : DeltaFunctor (ContinuousGModule.{u, max u v} G) AddCommGrpCat.{max u v})
+    (Het : CategoryTheory.DeltaFunctor (ContinuousGModule.{u, max u v} G) AddCommGrpCat.{max u v})
     (hvanish : ∀ (n : ℕ) (I : ContinuousGModule.{u, max u v} G) [Injective I],
       IsZero ((Het.functor (n + 1)).obj I))
     (base : Het.functor 0 ≅ (continuousGModuleInvariants.{u, max u v} G).rightDerived 0)
@@ -289,7 +289,7 @@ so there is nothing here to discharge it with.  The variant without it is
 `isoContinuousGroupCohomology`, whose degree-zero input is phrased against `R ⁰`. -/
 def isoContinuousGroupCohomologyOfInvariants
     [PreservesFiniteLimits (continuousGModuleInvariants.{u, max u v} G)]
-    (Het : DeltaFunctor (ContinuousGModule.{u, max u v} G) AddCommGrpCat.{max u v})
+    (Het : CategoryTheory.DeltaFunctor (ContinuousGModule.{u, max u v} G) AddCommGrpCat.{max u v})
     (hvanish : ∀ (n : ℕ) (I : ContinuousGModule.{u, max u v} G) [Injective I],
       IsZero ((Het.functor (n + 1)).obj I))
     (base : Het.functor 0 ≅ continuousGModuleInvariants.{u, max u v} G) (i : ℕ) :

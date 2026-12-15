@@ -12,9 +12,11 @@ auxiliary lemmas on deleting an entry from an adjacent swap.
 
 @[expose] public section
 
+namespace Stacks
 noncomputable section
 
 namespace Module.FiniteLength
+open scoped _root_.Module
 universe u v w
 
 noncomputable def quotientSymbol
@@ -558,3 +560,4 @@ lemma swapAdjacent_delete_right
 end Module.FiniteLength
 
 end
+end Stacks

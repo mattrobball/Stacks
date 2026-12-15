@@ -150,7 +150,7 @@ theorem exists_cover_res_totalChern_eq_one [CompactSpace X] (M : X.Modules) (r :
     ∃ (m : ℕ) (U : Fin m → X.Opens), (∀ x : X, ∃ a, x ∈ U a) ∧
       ∀ a, TotalChowClass.res (U a).ι rfl (totalChern C sX M r) = 1 := by
   classical
-  have h := (Scheme.Modules.isFiniteLocallyFreeOfRank_iff M r).mpr ‹_›
+  have h := (AlgebraicGeometry.Scheme.Modules.isFiniteLocallyFreeOfRank_iff M r).mpr ‹_›
   choose V hV e using h
   obtain ⟨t, ht⟩ := exists_finset_cover V fun x ↦ ⟨x, hV x⟩
   refine ⟨t.card, fun a ↦ V (t.equivFin.symm a), fun x ↦ ?_, fun a ↦
@@ -256,7 +256,7 @@ theorem res_mem_finiteSupport {X' : Scheme.{u}} {sX' : X' ⟶ C.S} [LocallyOfFin
 
 /-- A class whose restriction along an envelope lies in `⊕_p A^p` lies in `⊕_p A^p`. -/
 theorem mem_finiteSupport_of_res_of_isEnvelope {Y : Scheme.{u}} {sY : Y ⟶ C.S}
-    [LocallyOfFiniteType sY] (f : Y ⟶ X) [LocallyOfFiniteType f] (hf : IsEnvelope f)
+    [LocallyOfFiniteType sY] (f : Y ⟶ X) [LocallyOfFiniteType f] (hf : AlgebraicGeometry.IsEnvelope f)
     (hs : f ≫ sX = sY) {c : TotalChowClass C sX} (hc : res f hs c ∈ finiteSupport C sY) :
     c ∈ finiteSupport C sX := by
   rw [mem_finiteSupport_iff_homPart] at hc ⊢

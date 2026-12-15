@@ -32,14 +32,16 @@ sequences `0 → F^{p + 1} → F^p → gr^p → 0` one step at a time, their quo
 * [Stacks, Tag 05TP](https://stacks.math.columbia.edu/tag/05TP)
 -/
 
+namespace Stacks
 section
 
 @[expose] public section
 
 set_option backward.isDefEq.respectTransparency false
-open CategoryTheory Limits Opposite
+open _root_.CategoryTheory Limits Opposite
 
 namespace CategoryTheory.FilteredObject.InjectiveSplitting
+open scoped _root_.CategoryTheory.FilteredObject
 
 variable {𝒜 : Type*} [Category 𝒜] [Abelian 𝒜]
 
@@ -699,9 +701,10 @@ section
 
 @[expose] public section
 
-open CategoryTheory Limits Opposite
+open CategoryTheory _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 namespace CategoryTheory.FilteredObject.InjectiveSplitting
+open scoped _root_.CategoryTheory.FilteredObject
 
 variable {𝒜 : Type*} [Category 𝒜] [Abelian 𝒜]
 
@@ -710,7 +713,7 @@ noncomputable section
 /-- An isomorphism `e : A.X ≅ B.X` of the underlying objects of two filtered objects which carries
 each step `F^i A` onto `F^i B` is an isomorphism of filtered objects. -/
 def isoOfMapEq {A B : FilteredObject 𝒜 ℤᵒᵖ} (e : A.X ≅ B.X)
-    (he : ∀ i, (Subobject.map e.hom).obj (A.subobject i) = B.subobject i) : A ≅ B :=
+    (he : ∀ i, (Subobject.map e.hom).obj ((subobject A i)) = (subobject B i)) : A ≅ B :=
   FilteredObject.isoMk e
     (fun i => Subobject.isoOfMkEqMk (A.filtration.ι.app i ≫ e.hom) (B.filtration.ι.app i)
       (by rw [← Subobject.map_mk]; exact he i))
@@ -719,15 +722,16 @@ def isoOfMapEq {A B : FilteredObject 𝒜 ℤᵒᵖ} (e : A.X ≅ B.X)
 /-- The `p`-th graded piece of a filtered object is the cokernel of the inclusion of subobjects
 `F^{p + 1} ⟶ F^p`. -/
 def grIsoGrSub (A : FilteredObject 𝒜 ℤᵒᵖ) (p : ℤ) :
-    (FilteredObject.gr p).obj A ≅ grSub (fun n => A.subobject (op n)) A.filtration.antitone p :=
+    (FilteredObject.gr p).obj A ≅ grSub (fun n => (subobject A (op n))) (Filtration.antitone A.filtration) p :=
   (cokernelOfLEMkIso' (A.filtration.ι.app (op (p + 1))) (A.filtration.ι.app (op p)) _ _ rfl rfl
-    (A.filtration.step (FilteredObject.succHom p)) (A.filtration.step_comp_ι_app _) _).symm
+    ((Filtration.step A.filtration (FilteredObject.succHom p))) ((Filtration.step_comp_ι_app A.filtration _)) _).symm
 
 end
 
 end CategoryTheory.FilteredObject.InjectiveSplitting
 
 namespace CategoryTheory.FilteredObject
+open scoped _root_.CategoryTheory.FilteredObject
 
 open CategoryTheory.FilteredObject.InjectiveSplitting Opposite
 
@@ -743,13 +747,13 @@ noncomputable def stdBiprod (a b : ℤ) (Inj : ℤ → 𝒜) : FilteredObject �
 
 /-- The `p`-th step of `stdBiprod a b Inj` is the sub-biproduct `⨁_{n ≥ p} I_n`. -/
 lemma stdBiprod_subobject (a b : ℤ) (Inj : ℤ → 𝒜) (p : ℤ) :
-    (stdBiprod a b Inj).filtration.subobject (op p) = stdFil a b Inj p :=
+    (Filtration.subobject (stdBiprod a b Inj).filtration (op p)) = stdFil a b Inj p :=
   Filtration.subobject_ofAntitone (stdFil a b Inj) (stdFil_antitone a b Inj) p
 
 /-- The inclusion of consecutive steps of `stdBiprod a b Inj` is the inclusion of subobjects
 `stdFil a b Inj (p + 1) ≤ stdFil a b Inj p`. -/
 lemma stdBiprod_step (a b : ℤ) (Inj : ℤ → 𝒜) (p : ℤ) :
-    (stdBiprod a b Inj).filtration.step (succHom p) =
+    (Filtration.step (stdBiprod a b Inj).filtration (succHom p)) =
       Subobject.ofLE _ _ (stdFil_antitone a b Inj (Int.le_add_one le_rfl)) :=
   rfl
 
@@ -760,24 +764,24 @@ only if there are integers `a ≤ b`, injective objects `I_n` of `𝒜` and an i
 part of both sides, and is not a hypothesis. -/
 @[stacks 05TP]
 theorem isFilteredInjective_iff_nonempty_iso_stdBiprod (I : FilteredObject 𝒜 ℤᵒᵖ) :
-    I.IsFilteredInjective ↔ ∃ a b : ℤ, a ≤ b ∧ ∃ Inj : ℤ → 𝒜, (∀ n, Injective (Inj n)) ∧
+    (IsFilteredInjective I) ↔ ∃ a b : ℤ, a ≤ b ∧ ∃ Inj : ℤ → 𝒜, (∀ n, Injective (Inj n)) ∧
       Nonempty (I ≅ stdBiprod a b Inj) := by
   constructor
   · rintro ⟨hfin, hgr⟩
     obtain ⟨n, hn⟩ := hfin.exists_isIso_ι
     obtain ⟨m, hm⟩ := hfin.exists_isZero_obj
     obtain ⟨a, b, hab, Inj, hInj, e, he⟩ := exists_filtered_iso_of_injective
-      (fun p => I.subobject (op p)) I.filtration.antitone
+      (fun p => (subobject I (op p))) (Filtration.antitone I.filtration)
       (fun p => Injective.of_iso (grIsoGrSub I p) (hgr p))
-      ⟨n, fun p hp => (I.filtration.subobject_eq_top_iff _).2
-        (I.filtration.isIso_ι_app_of_le hp hn)⟩
-      ⟨m, fun p hp => (I.filtration.subobject_eq_bot_iff _).2
-        ⟨(I.filtration.isZero_obj_of_le hp hm).isInitial⟩⟩
+      ⟨n, fun p hp => ((Filtration.subobject_eq_top_iff I.filtration _)).2
+        ((Filtration.isIso_ι_app_of_le I.filtration hp hn))⟩
+      ⟨m, fun p hp => ((Filtration.subobject_eq_bot_iff I.filtration _)).2
+        ⟨((Filtration.isZero_obj_of_le I.filtration hp hm)).isInitial⟩⟩
     exact ⟨a, b, hab, Inj, hInj, ⟨isoOfMapEq e fun i => (he i.unop).trans
       (stdBiprod_subobject a b Inj i.unop).symm⟩⟩
   · rintro ⟨a, b, hab, Inj, hInj, ⟨e⟩⟩
     refine ⟨?_, fun p => Injective.of_iso ((gr p).mapIso e).symm ?_⟩
-    · have : (stdBiprod a b Inj).filtration.IsFinite := by
+    · have : (Filtration.IsFinite (stdBiprod a b Inj).filtration) := by
         rw [Filtration.isFinite_iff_subobject]
         exact ⟨⟨op a, by rw [stdBiprod_subobject, stdFil_eq_top a b Inj le_rfl]⟩,
           ⟨op (b + 1), by rw [stdBiprod_subobject, stdFil_eq_bot a b Inj _ (by omega)]⟩⟩
@@ -790,3 +794,4 @@ end CategoryTheory.FilteredObject
 end
 
 end
+end Stacks

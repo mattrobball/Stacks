@@ -52,10 +52,15 @@ attribute [local instance] Stacks.Topology.SheafTensorAdditiveOnOpens.sheafTenso
 /-- Relative perfectness depends only on the isomorphism class of the object. -/
 theorem isRelativelyPerfect_of_iso {X S : Scheme.{u}} (f : X ⟶ S) [Flat f]
     [LocallyOfFinitePresentation f] {E E' : DerivedCategory X.Modules} (e : E ≅ E')
-    (h : f.IsRelativelyPerfect E) : f.IsRelativelyPerfect E' := by
-  obtain ⟨⟨K, hK, ⟨g⟩⟩, h₂⟩ := h
-  exact ⟨⟨K, hK, ⟨g ≪≫ e⟩⟩, Stacks.Cohomology.TorAmplitude.locallyHasFiniteTorDimension_of_iso
-    ((Scheme.Hom.derivedScalarRestriction f).mapIso e) h₂⟩
+    (h : (AlgebraicGeometry.Scheme.Hom.IsRelativelyPerfect f E)) : (AlgebraicGeometry.Scheme.Hom.IsRelativelyPerfect f E') := by
+  obtain ⟨h₁, h₂⟩ := h
+  have key : ∀ F F' : DerivedCategory (StrictlyPerfect.OXMod.{u, u} X.toRingedSpace),
+      (F ≅ F') → AlgebraicGeometry.RingedSpace.IsPseudoCoherent.{u, u + 1} F →
+        AlgebraicGeometry.RingedSpace.IsPseudoCoherent.{u, u + 1} F' := by
+    rintro F F' e' ⟨K, hK, ⟨g⟩⟩
+    exact ⟨K, hK, ⟨g ≪≫ e'⟩⟩
+  exact ⟨key _ _ e h₁, Stacks.Cohomology.TorAmplitude.locallyHasFiniteTorDimension_of_iso
+    ((AlgebraicGeometry.Scheme.Hom.derivedScalarRestriction f).mapIso e) h₂⟩
 
 section Spec
 
@@ -69,37 +74,37 @@ theorem isPerfect_derivedGlobalSectionsOver_tensor_relativeDualizingComplex
     (hE : Stacks.Cohomology.PerfectComplexes.IsPerfect (X := X.toRingedSpace) E) :
     haveI : CompactSpace X := QuasiCompact.compactSpace_of_compactSpace f
     haveI : QuasiSeparatedSpace X := quasiSeparatedSpace_of_quasiSeparated f
-    StacksDraft.Perfect.IsPerfect ((derivedGlobalSectionsOver f).obj
+    StacksDraft.Perfect.IsPerfect ((AlgebraicGeometry.derivedGlobalSectionsOver f).obj
       (((tensor X).obj E).obj (relativeDualizingComplex f).obj)) := by
   have : CompactSpace X := QuasiCompact.compactSpace_of_compactSpace f
   have : QuasiSeparatedSpace X := quasiSeparatedSpace_of_quasiSeparated f
   have hP : Stacks.Cohomology.PerfectComplexes.IsPerfect
       (X := (Spec (CommRingCat.of A)).toRingedSpace) ((derivedPushforward f).obj (dual E)) :=
-    (ProperFlatBaseChange.isPerfect_derivedPushforward_and_isIso_derivedBaseChangeMap_of_flat f
+    (AlgebraicGeometry.ProperFlatBaseChange.isPerfect_derivedPushforward_and_isIso_derivedBaseChangeMap_of_flat f
       ⟨inferInstance, inferInstance, inferInstance⟩ inferInstance inferInstance _
       (Stacks.DerivedQCoh.isPerfect_derivedDual X E hE)).1
   have hT : Stacks.Cohomology.PerfectComplexes.IsPerfect
       (X := (Spec (CommRingCat.of A)).toRingedSpace)
       ((derivedPushforward f).obj (((tensor X).obj E).obj (relativeDualizingComplex f).obj)) :=
-    isPerfect_of_iso_scheme (pushforwardTensorDualIso f E hE hP).symm
+    AlgebraicGeometry.isPerfect_of_iso_scheme (pushforwardTensorDualIso f E hE hP).symm
       (Stacks.DerivedQCoh.isPerfect_derivedDual _ _ hP)
   have hQ := isQuasicoherent_homology_derivedPushforward f
     ⟨((tensor X).obj E).obj (relativeDualizingComplex f).obj,
       AlgebraicGeometry.isQuasicoherent_homology_derivedTensor_obj_obj X _ _
         (isQuasicoherent_homology_of_isPerfect E hE) (relativeDualizingComplex f).property⟩
   exact StacksDraft.Perfect.isPerfect_of_iso
-    ((derivedGlobalSectionsOverPushforwardIso f).app _)
-    (isPerfect_derivedGlobalSectionsOver_id_of_isPerfect (CommRingCat.of A) _ hT hQ)
+    ((AlgebraicGeometry.derivedGlobalSectionsOverPushforwardIso f).app _)
+    (AlgebraicGeometry.isPerfect_derivedGlobalSectionsOver_id_of_isPerfect (CommRingCat.of A) _ hT hQ)
 
 /-- **[Stacks, Tag 0E4L] (1) over `Spec A`.** For `f : X ⟶ Spec A` proper, flat and of finite
 presentation, `a(𝒪)` is `Spec(A)`-perfect. -/
 theorem isRelativelyPerfect_relativeDualizingComplex_of_spec :
     haveI : CompactSpace X := QuasiCompact.compactSpace_of_compactSpace f
     haveI : QuasiSeparatedSpace X := quasiSeparatedSpace_of_quasiSeparated f
-    f.IsRelativelyPerfect (relativeDualizingComplex f).obj := by
+    (AlgebraicGeometry.Scheme.Hom.IsRelativelyPerfect f (relativeDualizingComplex f).obj) := by
   have : CompactSpace X := QuasiCompact.compactSpace_of_compactSpace f
   have : QuasiSeparatedSpace X := quasiSeparatedSpace_of_quasiSeparated f
-  exact Scheme.Hom.isRelativelyPerfect_of_isPerfect_derivedGlobalSectionsOver_tensor f _
+  exact AlgebraicGeometry.Scheme.Hom.isRelativelyPerfect_of_isPerfect_derivedGlobalSectionsOver_tensor f _
     (relativeDualizingComplex f).property
     (isPerfect_derivedGlobalSectionsOver_tensor_relativeDualizingComplex f)
 
@@ -120,8 +125,8 @@ theorem isRelativelyPerfect_relativeDualizingComplex {X Y : Scheme.{u}} (f : X �
     [LocallyOfFinitePresentation f] :
     haveI : CompactSpace X := QuasiCompact.compactSpace_of_compactSpace f
     haveI : QuasiSeparatedSpace X := quasiSeparatedSpace_of_quasiSeparated f
-    f.IsRelativelyPerfect (relativeDualizingComplex f).obj := by
-  refine Scheme.Hom.isPerfectRelativeTo_of_iSup_eq_top f (fun W : Y.affineOpens => f ⁻¹ᵁ W.val)
+    (AlgebraicGeometry.Scheme.Hom.IsRelativelyPerfect f (relativeDualizingComplex f).obj) := by
+  refine AlgebraicGeometry.Scheme.Hom.isPerfectRelativeTo_of_iSup_eq_top f (fun W : Y.affineOpens => f ⁻¹ᵁ W.val)
     (TopologicalSpace.IsOpenCover.comap (iSup_affineOpens_eq_top Y) f.base.hom') _ fun W => ?_
   have : IsAffine W.val.toScheme := W.property
   let e := W.val.toScheme.isoSpec
@@ -136,7 +141,7 @@ theorem isRelativelyPerfect_relativeDualizingComplex {X Y : Scheme.{u}} (f : X �
   have : Flat f' := MorphismProperty.of_isPullback sq inferInstance
   have : LocallyOfFinitePresentation f' := MorphismProperty.of_isPullback sq inferInstance
   have : CompactSpace (f ⁻¹ᵁ W.val).toScheme := compactSpace_of_isPullback sq₁
-  exact (Scheme.Hom.isPerfectRelativeTo_baseOpen_iff f' j sq.w.symm _).2 <|
+  exact (AlgebraicGeometry.Scheme.Hom.isPerfectRelativeTo_baseOpen_iff f' j sq.w.symm _).2 <|
     isRelativelyPerfect_of_iso f' (pullbackRelativeDualizingComplexIso sq).symm
       (@isRelativelyPerfect_relativeDualizingComplex_of_spec Γ(W.val.toScheme, ⊤) _ _ f'
         ‹IsProper f'› ‹Flat f'› ‹LocallyOfFinitePresentation f'›)
@@ -148,8 +153,8 @@ theorem isPerfectRelativeTo_relativeDualizingComplex {X Y : Scheme.{u}} (f : X �
     [LocallyOfFinitePresentation f] :
     haveI : CompactSpace X := QuasiCompact.compactSpace_of_compactSpace f
     haveI : QuasiSeparatedSpace X := quasiSeparatedSpace_of_quasiSeparated f
-    f.IsPerfectRelativeTo (RingedSpace.canonicalCertifiedDerivedSheafTensoringFamily
-      (RingedSpace.inverseImage Y.toRingedSpace f.base)) (relativeDualizingComplex f).obj :=
+    (AlgebraicGeometry.Scheme.Hom.IsPerfectRelativeTo f (AlgebraicGeometry.RingedSpace.canonicalCertifiedDerivedSheafTensoringFamily
+      (AlgebraicGeometry.RingedSpace.inverseImage Y.toRingedSpace f.base)) (relativeDualizingComplex f).obj) :=
   isRelativelyPerfect_relativeDualizingComplex f
 
 end Stacks.Duality.StandardModel

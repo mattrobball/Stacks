@@ -53,6 +53,7 @@ of `p`. The `(n + 1)`-fold tensor power of `P = A[x_i]` over `A` is the polynomi
 * [Stacks Project, Equation 60.17.0.4, Tag 07JF](https://stacks.math.columbia.edu/tag/07JF)
 -/
 
+namespace Stacks
 @[expose] public section
 
 universe u v w
@@ -157,3 +158,4 @@ public noncomputable abbrev pAdicCompletedTensorPowerEnvelope
 end Crystalline
 
 end
+end Stacks

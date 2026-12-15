@@ -248,36 +248,36 @@ variable [K.HasSheafCompose (forget RingCat.{w})] {U : Sheaf K (Type w)} {R : Sh
 /-- A sheaf of rings whose underlying sheaf of sets lies in the closed subtopos complementary to
 `U` has `1 = 0` over every object of the site carrying a section of `U`: the unit and the zero are
 two sections of the ring over `U`, hence equal. -/
-theorem one_eq_zero_of_closedComplement_ringSheaf (h : closedComplement U (Sheaf.ringSheaf R))
-    (X : Dᵒᵖ) (u : (sectionsFunctor K X).obj U) : (1 : R.obj.obj X) = 0 := by
+theorem one_eq_zero_of_closedComplement_ringSheaf (h : closedComplement U (CategoryTheory.Sheaf.ringSheaf R))
+    (X : Dᵒᵖ) (u : (CategoryTheory.Sheaf.sectionsFunctor K X).obj U) : (1 : R.obj.obj X) = 0 := by
   have key := subsingleton_hom_of_closedComplement h
-    (terminal.from U ≫ Sheaf.ringOneHom R) (terminal.from U ≫ Sheaf.ringZeroHom R)
-  have h2 := congrArg (fun m : U ⟶ Sheaf.ringSheaf R ↦ (sectionsFunctor K X).map m u) key
-  simp only [Functor.map_comp_apply, Functor.map_terminalFrom_apply,
-    sectionsFunctor_map_ringOneHom, sectionsFunctor_map_ringZeroHom] at h2
+    (terminal.from U ≫ CategoryTheory.Sheaf.ringOneHom R) (terminal.from U ≫ CategoryTheory.Sheaf.ringZeroHom R)
+  have h2 := congrArg (fun m : U ⟶ CategoryTheory.Sheaf.ringSheaf R ↦ (CategoryTheory.Sheaf.sectionsFunctor K X).map m u) key
+  simp only [Functor.map_comp_apply, CategoryTheory.Functor.map_terminalFrom_apply,
+    CategoryTheory.Sheaf.sectionsFunctor_map_ringOneHom, CategoryTheory.Sheaf.sectionsFunctor_map_ringZeroHom] at h2
   exact h2
 
 /-- **The Stacks 08M3 step `G × U = {0} × U = U`.** If the underlying sheaf of sets of a sheaf of
 rings `R` lies in the closed subtopos complementary to `U`, then so does the underlying sheaf of
 sets of every sheaf of `R`-modules: over any object carrying a section of `U` the ring has `1 = 0`,
 hence the module vanishes, so the zero section is a two-sided inverse to the projection. -/
-theorem closedComplement_moduleSheaf (h : closedComplement U (Sheaf.ringSheaf R))
-    (M : SheafOfModules.{w} R) : closedComplement U (Sheaf.moduleSheaf R M) := by
-  have key : (prod.snd : U ⨯ Sheaf.moduleSheaf R M ⟶ Sheaf.moduleSheaf R M) =
-      prod.fst ≫ terminal.from U ≫ Sheaf.moduleZeroHom R M := by
-    refine hom_ext_sections (fun X s ↦ ?_)
-    have h1 : (1 : (sectionsFunctor K X).obj (Sheaf.ringSheaf R)) = 0 :=
-      one_eq_zero_of_closedComplement_ringSheaf h X ((sectionsFunctor K X).map prod.fst s)
-    have h2 : ((sectionsFunctor K X).map
-        (prod.snd : U ⨯ Sheaf.moduleSheaf R M ⟶ Sheaf.moduleSheaf R M) s) = 0 := by
-      have h3 := (one_smul ((sectionsFunctor K X).obj (Sheaf.ringSheaf R))
-        ((sectionsFunctor K X).map
-          (prod.snd : U ⨯ Sheaf.moduleSheaf R M ⟶ Sheaf.moduleSheaf R M) s)).symm
+theorem closedComplement_moduleSheaf (h : closedComplement U (CategoryTheory.Sheaf.ringSheaf R))
+    (M : SheafOfModules.{w} R) : closedComplement U (CategoryTheory.Sheaf.moduleSheaf R M) := by
+  have key : (prod.snd : U ⨯ CategoryTheory.Sheaf.moduleSheaf R M ⟶ CategoryTheory.Sheaf.moduleSheaf R M) =
+      prod.fst ≫ terminal.from U ≫ CategoryTheory.Sheaf.moduleZeroHom R M := by
+    refine CategoryTheory.Sheaf.hom_ext_sections (fun X s ↦ ?_)
+    have h1 : (1 : (CategoryTheory.Sheaf.sectionsFunctor K X).obj (CategoryTheory.Sheaf.ringSheaf R)) = 0 :=
+      one_eq_zero_of_closedComplement_ringSheaf h X ((CategoryTheory.Sheaf.sectionsFunctor K X).map prod.fst s)
+    have h2 : ((CategoryTheory.Sheaf.sectionsFunctor K X).map
+        (prod.snd : U ⨯ CategoryTheory.Sheaf.moduleSheaf R M ⟶ CategoryTheory.Sheaf.moduleSheaf R M) s) = 0 := by
+      have h3 := (one_smul ((CategoryTheory.Sheaf.sectionsFunctor K X).obj (CategoryTheory.Sheaf.ringSheaf R))
+        ((CategoryTheory.Sheaf.sectionsFunctor K X).map
+          (prod.snd : U ⨯ CategoryTheory.Sheaf.moduleSheaf R M ⟶ CategoryTheory.Sheaf.moduleSheaf R M) s)).symm
       rwa [h1, zero_smul] at h3
     rw [h2]
-    simp only [Functor.map_comp_apply, Functor.map_terminalFrom_apply,
-      sectionsFunctor_map_moduleZeroHom]
-  refine ⟨⟨prod.lift (𝟙 U) (terminal.from U ≫ Sheaf.moduleZeroHom R M), ?_, by simp⟩⟩
+    simp only [Functor.map_comp_apply, CategoryTheory.Functor.map_terminalFrom_apply,
+      CategoryTheory.Sheaf.sectionsFunctor_map_moduleZeroHom]
+  refine ⟨⟨prod.lift (𝟙 U) (terminal.from U ≫ CategoryTheory.Sheaf.moduleZeroHom R M), ?_, by simp⟩⟩
   refine prod.hom_ext ?_ ?_
   · simp
   · simpa using key.symm
@@ -308,11 +308,11 @@ theorem moduleSheaf_mem_essImage_pushforward
     {f : MorphismOfTopoi (Sheaf J (Type w)) (Sheaf K (Type w))}
     (hf : MorphismOfTopoi.IsClosedImmersion f) {O : Sheaf J RingCat.{w}}
     (M : SheafOfModules.{w} (pushforwardRingSheaf f O)) :
-    f.pushforward.essImage (Sheaf.moduleSheaf (pushforwardRingSheaf f O) M) := by
+    f.pushforward.essImage (CategoryTheory.Sheaf.moduleSheaf (pushforwardRingSheaf f O) M) := by
   obtain ⟨U, _, hU⟩ := hf.2
   have hU' : closedComplement U = f.pushforward.essImage := hU
-  have hring : closedComplement U (Sheaf.ringSheaf (pushforwardRingSheaf f O)) :=
-    hU' ▸ ⟨Sheaf.ringSheaf O, ⟨Iso.refl _⟩⟩
+  have hring : closedComplement U (CategoryTheory.Sheaf.ringSheaf (pushforwardRingSheaf f O)) :=
+    hU' ▸ ⟨CategoryTheory.Sheaf.ringSheaf O, ⟨Iso.refl _⟩⟩
   exact hU' ▸ closedComplement_moduleSheaf hring M
 
 end ClosedImmersion

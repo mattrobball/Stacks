@@ -22,21 +22,23 @@ This is the computation in the proof of Stacks 0CTT, for `T = X ×_A ℙⁿ_A`.
 * `AlgebraicGeometry.Space.nonempty_derivedModulePushforward_projectionFormula_square_iso`
 -/
 
+namespace Stacks
 attribute [local instance 10000] AlgebraicGeometry.Space.modules_abelian
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsLocallyBijective
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 attribute [local instance 10000] HasDerivedCategory.standard
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
   {T X P S' : AlgebraicSpaces B S hS}
 
 /-- **The projection formula around a commutative square** (two applications of Stacks 08IN). -/
@@ -85,3 +87,4 @@ theorem nonempty_derivedModulePushforward_projectionFormula_square_iso
 end AlgebraicGeometry.Space
 
 end
+end Stacks

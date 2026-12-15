@@ -38,6 +38,7 @@ from the explicit limit cone `natConstCone`.
 
 @[expose] public section
 
+namespace Stacks
 open CategoryTheory CategoryTheory.Limits Opposite
 
 universe v₁ v₂ u₁ u₂
@@ -122,3 +123,4 @@ theorem constLimitIso_naturality {X Y : C} (g : X ⟶ Y) :
 end CategoryTheory.Limits
 
 end
+end Stacks

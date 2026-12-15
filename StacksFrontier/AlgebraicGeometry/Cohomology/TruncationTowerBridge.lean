@@ -105,8 +105,8 @@ kernel; `DerivedCategory.homologyFunctorFactors` transfers that to the derived c
 -- global instances (see `StacksFrontier.Homology.DerivedCategory.LocallySmall`):
 -- `D(R)` for `R`-modules.
 -- `D(𝒪_X)` for a scheme.
-attribute [local instance] ModuleCat.hasDerivedCategory
-attribute [local instance] AlgebraicGeometry.Scheme.Modules.hasDerivedCategory
+attribute [local instance] Stacks.ModuleCat.hasDerivedCategory
+attribute [local instance] Stacks.AlgebraicGeometry.Scheme.Modules.hasDerivedCategory
 
 @[expose] public noncomputable section
 
@@ -222,7 +222,7 @@ theorem exists_isDerivedLimit_truncGETower_of_isQuasicoherent
         distTriang (DerivedCategory X.Modules) ∧
         ∀ n : ℕ, p ≫ Pi.π (fun n : ℕ ↦ (truncGETower X.Modules E).obj ⟨n⟩) n =
           (DerivedCategory.TStructure.t.truncGEπ (-(n : ℤ))).app E := by
-  obtain ⟨L, q, δ, hT⟩ := exists_isDerivedLimit (truncGETower X.Modules E)
+  obtain ⟨L, q, δ, hT⟩ := CategoryTheory.Pretriangulated.exists_isDerivedLimit (truncGETower X.Modules E)
   obtain ⟨u, hu⟩ : ∃ u : E ⟶ ∏ᶜ fun n : ℕ ↦ (truncGETower X.Modules E).obj ⟨n⟩,
       ∀ n : ℕ, u ≫ Pi.π (fun n : ℕ ↦ (truncGETower X.Modules E).obj ⟨n⟩) n =
         (DerivedCategory.TStructure.t.truncGEπ (-(n : ℤ))).app E :=
@@ -283,12 +283,12 @@ isomorphisms `ι` commute with the successor transitions, by the extension prope
 together with the two compatibilities assumed; and
 `Stacks.DerivedLimit.exists_distTriang_of_towerIso` carries the triangle over to `𝓘 ⋙ Q`,
 where its cone is the one the cited theorem asks for. -/
-theorem isIso_globalSectionsComplexComparison_tilde_of_resolutionTower
+theorem _root_.Stacks.AlgebraicGeometry.isIso_globalSectionsComplexComparison_tilde_of_resolutionTower
     (R : CommRingCat.{u}) (M : CochainComplex (ModuleCat.{u} R) ℤ)
     (𝓘 : ℕᵒᵖ ⥤ CochainComplex (Spec R).Modules ℤ)
     (hGE : ∀ n : ℕ, (𝓘.obj ⟨n⟩).IsStrictlyGE (-(n : ℤ)))
     (hac : ∀ (n : ℕ) (i : ℤ),
-      (globalSectionsOver (𝟙 (Spec R))).rightAcyclic ((𝓘.obj ⟨n⟩).X i))
+      (Stacks.CategoryTheory.Functor.rightAcyclic (Stacks.AlgebraicGeometry.globalSectionsOver (𝟙 (Spec R))) ((𝓘.obj ⟨n⟩).X i)))
     (g : ∀ n : ℕ, ((tilde.functor R).mapHomologicalComplex (ComplexShape.up ℤ)).obj
       (M.truncGE (-(n : ℤ))) ⟶ 𝓘.obj ⟨n⟩)
     (hg : ∀ n : ℕ, QuasiIso (g n))
@@ -310,7 +310,7 @@ theorem isIso_globalSectionsComplexComparison_tilde_of_resolutionTower
     [HasProduct fun n : ℕ ↦ (truncGETower (Spec R).Modules (DerivedCategory.Q.obj
       (((tilde.functor R).mapHomologicalComplex (ComplexShape.up ℤ)).obj M))).obj ⟨n⟩]
     [HasProduct fun n : ℕ ↦ (𝓘 ⋙ DerivedCategory.Q).obj ⟨n⟩] :
-    IsIso (globalSectionsComplexComparison (𝟙 (Spec R))
+    IsIso (Stacks.AlgebraicGeometry.globalSectionsComplexComparison (𝟙 (Spec R))
       (((tilde.functor R).mapHomologicalComplex (ComplexShape.up ℤ)).obj M)) := by
   have hE : ∀ n : ℤ, ((DerivedCategory.homologyFunctor (Spec R).Modules n).obj
       (DerivedCategory.Q.obj
@@ -355,7 +355,7 @@ theorem isIso_globalSectionsComplexComparison_tilde_of_resolutionTower
       (DerivedCategory.Q.obj
         (((tilde.functor R).mapHomologicalComplex (ComplexShape.up ℤ)).obj M)) hE
   obtain ⟨p', δ', hT', hp'⟩ := Stacks.DerivedLimit.exists_distTriang_of_towerIso ι hsq p δ hT hp
-  exact isIso_globalSectionsComplexComparison_tilde_of_isDerivedLimit R M 𝓘 hGE hac g hg p' δ' hT'
+  exact Stacks.AlgebraicGeometry.isIso_globalSectionsComplexComparison_tilde_of_isDerivedLimit R M 𝓘 hGE hac g hg p' δ' hT'
     fun n ↦ (hp' n).trans (hι n)
 
 end AlgebraicGeometry

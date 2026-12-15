@@ -108,74 +108,74 @@ some finite subextension `E/k`, along a morphism over `X` whose component on `Sp
 inclusion `E ⊆ K`. -/
 theorem exists_finiteSubextension_schemePullbackClass_eq (X : Over (Spec (.of k)))
     [CompactSpace X.left] [QuasiSeparatedSpace X.left]
-    (x : ofScheme (SchemeOver.baseChange k K X)) :
+    (x : ofScheme (AlgebraicGeometry.SchemeOver.baseChange k K X)) :
     ∃ (E : IntermediateField k K) (_ : FiniteDimensional k E)
-      (p : SchemeOver.baseChange k K X ⟶ pullback X.hom (spectrumMap k E))
-      (y : ofScheme (pullback X.hom (spectrumMap k E))),
-      p ≫ pullback.fst X.hom (spectrumMap k E) =
-          pullback.fst X.hom (spectrumMap k K) ∧
-        p ≫ pullback.snd X.hom (spectrumMap k E) =
-          pullback.snd X.hom (spectrumMap k K) ≫
+      (p : AlgebraicGeometry.SchemeOver.baseChange k K X ⟶ Limits.pullback X.hom (AlgebraicGeometry.spectrumMap k E))
+      (y : ofScheme (Limits.pullback X.hom (AlgebraicGeometry.spectrumMap k E))),
+      p ≫ pullback.fst X.hom (AlgebraicGeometry.spectrumMap k E) =
+          pullback.fst X.hom (AlgebraicGeometry.spectrumMap k K) ∧
+        p ≫ pullback.snd X.hom (AlgebraicGeometry.spectrumMap k E) =
+          pullback.snd X.hom (AlgebraicGeometry.spectrumMap k K) ≫
             Spec.map (CommRingCat.ofHom (algebraMap E K)) ∧
         schemePullbackClass p y = x := by
   classical
-  let D := fextPullbackDiagram (k := k) (K := K) X.left X.hom
-  let c := fextPullbackCone (k := k) (K := K) X.left X.hom
-  let eK : SchemeOver.baseChange k K X ≅ c.pt := pullbackSymmetry X.hom (spectrumMap k K)
-  let _ : ∀ {i j : (FExt k K)ᵒᵖ} (g : i ⟶ j), IsAffineHom (D.map g) :=
-    fun {i j} g => fextPullbackTransition_isAffineHom X.left X.hom g
-  let _ : ∀ i : (FExt k K)ᵒᵖ, IsAffineHom (pullback.snd (spectrumMap k i.unop.val) X.hom) :=
+  let D := AlgebraicGeometry.fextPullbackDiagram (k := k) (K := K) X.left X.hom
+  let c := AlgebraicGeometry.fextPullbackCone (k := k) (K := K) X.left X.hom
+  let eK : AlgebraicGeometry.SchemeOver.baseChange k K X ≅ c.pt := pullbackSymmetry X.hom (AlgebraicGeometry.spectrumMap k K)
+  let _ : ∀ {i j : (AlgebraicGeometry.FExt k K)ᵒᵖ} (g : i ⟶ j), IsAffineHom (D.map g) :=
+    fun {i j} g => AlgebraicGeometry.fextPullbackTransition_isAffineHom X.left X.hom g
+  let _ : ∀ i : (AlgebraicGeometry.FExt k K)ᵒᵖ, IsAffineHom (pullback.snd (AlgebraicGeometry.spectrumMap k i.unop.val) X.hom) :=
     fun i =>
       let : MorphismProperty.IsStableUnderBaseChangeAlong (@IsAffineHom) X.hom :=
         ⟨fun sq H => isAffineHom_isStableUnderBaseChange.of_isPullback sq H⟩
       MorphismProperty.pullback_snd _ _ inferInstance
-  let _ : ∀ i : (FExt k K)ᵒᵖ, CompactSpace (D.obj i) := fun i =>
-    inferInstanceAs (CompactSpace (pullback (spectrumMap k i.unop.val) X.hom : Scheme.{u}))
-  let _ : ∀ i : (FExt k K)ᵒᵖ, QuasiSeparatedSpace (D.obj i) := fun i =>
-    let : QuasiSeparated (pullback.snd (spectrumMap k i.unop.val) X.hom) := inferInstance
-    let : QuasiSeparatedSpace (pullback (spectrumMap k i.unop.val) X.hom : Scheme.{u}) :=
-      quasiSeparatedSpace_of_quasiSeparated (pullback.snd (spectrumMap k i.unop.val) X.hom)
+  let _ : ∀ i : (AlgebraicGeometry.FExt k K)ᵒᵖ, CompactSpace (D.obj i) := fun i =>
+    inferInstanceAs (CompactSpace (Limits.pullback (AlgebraicGeometry.spectrumMap k i.unop.val) X.hom : Scheme.{u}))
+  let _ : ∀ i : (AlgebraicGeometry.FExt k K)ᵒᵖ, QuasiSeparatedSpace (D.obj i) := fun i =>
+    let : QuasiSeparated (pullback.snd (AlgebraicGeometry.spectrumMap k i.unop.val) X.hom) := inferInstance
+    let : QuasiSeparatedSpace (Limits.pullback (AlgebraicGeometry.spectrumMap k i.unop.val) X.hom : Scheme.{u}) :=
+      quasiSeparatedSpace_of_quasiSeparated (pullback.snd (AlgebraicGeometry.spectrumMap k i.unop.val) X.hom)
     inferInstanceAs
-      (QuasiSeparatedSpace (pullback (spectrumMap k i.unop.val) X.hom : Scheme.{u}))
+      (QuasiSeparatedSpace (Limits.pullback (AlgebraicGeometry.spectrumMap k i.unop.val) X.hom : Scheme.{u}))
   -- the class, transported to the apex of the limit cone, and its chosen representative
   let x' : ofScheme c.pt := schemePullbackClass eK.inv x
   obtain ⟨i, Lᵢ, hLᵢ, ⟨e⟩⟩ :=
     Stacks.AlgebraicGeometry.ModuleLimits.exists_isInvertible_pullback_iso_of_isLimit D c
-      (fextPullbackConeIsLimit (k := k) (K := K) X.left X.hom)
+      (AlgebraicGeometry.fextPullbackConeIsLimit (k := k) (K := K) X.left X.hom)
       (picardRepresentative c.pt.toRingedSpace x').obj
       (picardRepresentative c.pt.toRingedSpace x').property
   let E : IntermediateField k K := i.unop.val
   let _ : FiniteDimensional k E := i.unop.property
-  let eE : pullback X.hom (spectrumMap k E) ≅ D.obj i :=
-    pullbackSymmetry X.hom (spectrumMap k E)
-  let p : SchemeOver.baseChange k K X ⟶ pullback X.hom (spectrumMap k E) :=
+  let eE : Limits.pullback X.hom (AlgebraicGeometry.spectrumMap k E) ≅ D.obj i :=
+    pullbackSymmetry X.hom (AlgebraicGeometry.spectrumMap k E)
+  let p : AlgebraicGeometry.SchemeOver.baseChange k K X ⟶ Limits.pullback X.hom (AlgebraicGeometry.spectrumMap k E) :=
     eK.hom ≫ c.π.app i ≫ eE.inv
   -- the two legs of the cone projection
-  have hq : c.π.app i ≫ pullback.fst (spectrumMap k E) X.hom =
-        pullback.fst (spectrumMap k K) X.hom ≫
+  have hq : c.π.app i ≫ pullback.fst (AlgebraicGeometry.spectrumMap k E) X.hom =
+        pullback.fst (AlgebraicGeometry.spectrumMap k K) X.hom ≫
           Spec.map (CommRingCat.ofHom (algebraMap E K)) ∧
-      c.π.app i ≫ pullback.snd (spectrumMap k E) X.hom =
-        pullback.snd (spectrumMap k K) X.hom := by
-    dsimp [c, fextPullbackCone, fextPullbackDiagram, fextOverCone, fextOverDiagram]
+      c.π.app i ≫ pullback.snd (AlgebraicGeometry.spectrumMap k E) X.hom =
+        pullback.snd (AlgebraicGeometry.spectrumMap k K) X.hom := by
+    dsimp [c, AlgebraicGeometry.fextPullbackCone, AlgebraicGeometry.fextPullbackDiagram, AlgebraicGeometry.fextOverCone, AlgebraicGeometry.fextOverDiagram]
     exact ⟨pullback.lift_fst _ _ _, pullback.lift_snd _ _ _⟩
-  have hKfst : eK.hom ≫ pullback.fst (spectrumMap k K) X.hom =
-      pullback.snd X.hom (spectrumMap k K) := pullbackSymmetry_hom_comp_fst ..
-  have hKsnd : eK.hom ≫ pullback.snd (spectrumMap k K) X.hom =
-      pullback.fst X.hom (spectrumMap k K) := pullbackSymmetry_hom_comp_snd ..
-  have hEfst : eE.inv ≫ pullback.fst X.hom (spectrumMap k E) =
-      pullback.snd (spectrumMap k E) X.hom := pullbackSymmetry_inv_comp_fst ..
-  have hEsnd : eE.inv ≫ pullback.snd X.hom (spectrumMap k E) =
-      pullback.fst (spectrumMap k E) X.hom := pullbackSymmetry_inv_comp_snd ..
+  have hKfst : eK.hom ≫ pullback.fst (AlgebraicGeometry.spectrumMap k K) X.hom =
+      pullback.snd X.hom (AlgebraicGeometry.spectrumMap k K) := pullbackSymmetry_hom_comp_fst ..
+  have hKsnd : eK.hom ≫ pullback.snd (AlgebraicGeometry.spectrumMap k K) X.hom =
+      pullback.fst X.hom (AlgebraicGeometry.spectrumMap k K) := pullbackSymmetry_hom_comp_snd ..
+  have hEfst : eE.inv ≫ pullback.fst X.hom (AlgebraicGeometry.spectrumMap k E) =
+      pullback.snd (AlgebraicGeometry.spectrumMap k E) X.hom := pullbackSymmetry_inv_comp_fst ..
+  have hEsnd : eE.inv ≫ pullback.snd X.hom (AlgebraicGeometry.spectrumMap k E) =
+      pullback.fst (AlgebraicGeometry.spectrumMap k E) X.hom := pullbackSymmetry_inv_comp_snd ..
   let y := picardClass (D.obj i).presheaf (structureIsSheaf (D.obj i).toRingedSpace) Lᵢ hLᵢ
   refine ⟨E, inferInstance, p, schemePullbackClass eE.hom y, ?_, ?_, ?_⟩
-  · calc p ≫ pullback.fst X.hom (spectrumMap k E)
-        = eK.hom ≫ c.π.app i ≫ (eE.inv ≫ pullback.fst X.hom (spectrumMap k E)) := by
+  · calc p ≫ pullback.fst X.hom (AlgebraicGeometry.spectrumMap k E)
+        = eK.hom ≫ c.π.app i ≫ (eE.inv ≫ pullback.fst X.hom (AlgebraicGeometry.spectrumMap k E)) := by
           simp only [p, Category.assoc]
-      _ = eK.hom ≫ c.π.app i ≫ pullback.snd (spectrumMap k E) X.hom := by rw [hEfst]
-      _ = eK.hom ≫ pullback.snd (spectrumMap k K) X.hom := by rw [hq.2]
-      _ = pullback.fst X.hom (spectrumMap k K) := hKsnd
-  · have h1 : p ≫ pullback.snd X.hom (spectrumMap k E) =
-        eK.hom ≫ (c.π.app i ≫ pullback.fst (spectrumMap k E) X.hom) := by
+      _ = eK.hom ≫ c.π.app i ≫ pullback.snd (AlgebraicGeometry.spectrumMap k E) X.hom := by rw [hEfst]
+      _ = eK.hom ≫ pullback.snd (AlgebraicGeometry.spectrumMap k K) X.hom := by rw [hq.2]
+      _ = pullback.fst X.hom (AlgebraicGeometry.spectrumMap k K) := hKsnd
+  · have h1 : p ≫ pullback.snd X.hom (AlgebraicGeometry.spectrumMap k E) =
+        eK.hom ≫ (c.π.app i ≫ pullback.fst (AlgebraicGeometry.spectrumMap k E) X.hom) := by
       simp only [p, Category.assoc]
       rw [hEsnd]
     rw [h1, hq.1]
@@ -209,19 +209,19 @@ omit [IsGalois k K] in
 morphism `X_K ⟶ X_E` over `X` whose `Spec` component is the inclusion `E ⊆ K`. -/
 lemma galoisTwist_comp_eq_of_mem_fixingSubgroup (X : Over (Spec (.of k)))
     (E : IntermediateField k K) (σ : K ≃ₐ[k] K) (hσ : σ ∈ E.fixingSubgroup)
-    (p : SchemeOver.baseChange k K X ⟶ pullback X.hom (spectrumMap k E))
-    (hp₁ : p ≫ pullback.fst X.hom (spectrumMap k E) =
-      pullback.fst X.hom (spectrumMap k K))
-    (hp₂ : p ≫ pullback.snd X.hom (spectrumMap k E) =
-      pullback.snd X.hom (spectrumMap k K) ≫
+    (p : AlgebraicGeometry.SchemeOver.baseChange k K X ⟶ Limits.pullback X.hom (AlgebraicGeometry.spectrumMap k E))
+    (hp₁ : p ≫ pullback.fst X.hom (AlgebraicGeometry.spectrumMap k E) =
+      pullback.fst X.hom (AlgebraicGeometry.spectrumMap k K))
+    (hp₂ : p ≫ pullback.snd X.hom (AlgebraicGeometry.spectrumMap k E) =
+      pullback.snd X.hom (AlgebraicGeometry.spectrumMap k K) ≫
         Spec.map (CommRingCat.ofHom (algebraMap E K))) :
     galoisTwist k K X σ ≫ p = p := by
   have hfix : ∀ y : K, y ∈ E → σ y = y := by
     rw [IntermediateField.mem_fixingSubgroup_iff] at hσ
     exact hσ
-  have hincl : specMapAlgAut k K σ ≫ Spec.map (CommRingCat.ofHom (algebraMap E K)) =
+  have hincl : AlgebraicGeometry.specMapAlgAut k K σ ≫ Spec.map (CommRingCat.ofHom (algebraMap E K)) =
       Spec.map (CommRingCat.ofHom (algebraMap E K)) := by
-    rw [show specMapAlgAut k K σ =
+    rw [show AlgebraicGeometry.specMapAlgAut k K σ =
       Spec.map (CommRingCat.ofHom σ.toRingEquiv.toRingHom) from rfl, ← Spec.map_comp,
       Spec.map_inj]
     ext y
@@ -235,13 +235,13 @@ omit [IsGalois k K] in
 `Gal(K/E)`: the stabiliser of the class contains that subgroup. -/
 lemma fixingSubgroup_le_stabilizer_galoisPicardAction (X : Over (Spec (.of k)))
     (E : IntermediateField k K)
-    (p : SchemeOver.baseChange k K X ⟶ pullback X.hom (spectrumMap k E))
-    (hp₁ : p ≫ pullback.fst X.hom (spectrumMap k E) =
-      pullback.fst X.hom (spectrumMap k K))
-    (hp₂ : p ≫ pullback.snd X.hom (spectrumMap k E) =
-      pullback.snd X.hom (spectrumMap k K) ≫
+    (p : AlgebraicGeometry.SchemeOver.baseChange k K X ⟶ Limits.pullback X.hom (AlgebraicGeometry.spectrumMap k E))
+    (hp₁ : p ≫ pullback.fst X.hom (AlgebraicGeometry.spectrumMap k E) =
+      pullback.fst X.hom (AlgebraicGeometry.spectrumMap k K))
+    (hp₂ : p ≫ pullback.snd X.hom (AlgebraicGeometry.spectrumMap k E) =
+      pullback.snd X.hom (AlgebraicGeometry.spectrumMap k K) ≫
         Spec.map (CommRingCat.ofHom (algebraMap E K)))
-    (y : ofScheme (pullback X.hom (spectrumMap k E))) :
+    (y : ofScheme (Limits.pullback X.hom (AlgebraicGeometry.spectrumMap k E))) :
     letI := galoisPicardAction k K X
     E.fixingSubgroup ≤ MulAction.stabilizer (K ≃ₐ[k] K) (schemePullbackClass p y) := by
   let := galoisPicardAction k K X
@@ -254,7 +254,7 @@ lemma fixingSubgroup_le_stabilizer_galoisPicardAction (X : Over (Spec (.of k)))
 subextension `E` by Tag 0B8W (2), and is then fixed by the open subgroup `Gal(K/E)`. -/
 lemma isOpen_stabilizer_galoisPicardAction (X : Over (Spec (.of k)))
     [CompactSpace X.left] [QuasiSeparatedSpace X.left]
-    (x : ofScheme (SchemeOver.baseChange k K X)) :
+    (x : ofScheme (AlgebraicGeometry.SchemeOver.baseChange k K X)) :
     letI := galoisPicardAction k K X
     IsOpen (MulAction.stabilizer (K ≃ₐ[k] K) x : Set (K ≃ₐ[k] K)) := by
   let := galoisPicardAction k K X
@@ -274,10 +274,10 @@ finite subextension `E` (Tag 0B8W (2)), hence is fixed by the open subgroup `Gal
 (2) through `exists_finiteSubextension_schemePullbackClass_eq`"]
 theorem continuousSMul_galoisPicardAction (X : Over (Spec (.of k)))
     [CompactSpace X.left] [QuasiSeparatedSpace X.left]
-    [TopologicalSpace (ofScheme (SchemeOver.baseChange k K X))]
-    [DiscreteTopology (ofScheme (SchemeOver.baseChange k K X))] :
+    [TopologicalSpace (ofScheme (AlgebraicGeometry.SchemeOver.baseChange k K X))]
+    [DiscreteTopology (ofScheme (AlgebraicGeometry.SchemeOver.baseChange k K X))] :
     letI := galoisPicardAction k K X
-    ContinuousSMul (K ≃ₐ[k] K) (ofScheme (SchemeOver.baseChange k K X)) := by
+    ContinuousSMul (K ≃ₐ[k] K) (ofScheme (AlgebraicGeometry.SchemeOver.baseChange k K X)) := by
   let := galoisPicardAction k K X
   exact continuousSMul_iff_stabilizer_isOpen.2 (isOpen_stabilizer_galoisPicardAction X)
 

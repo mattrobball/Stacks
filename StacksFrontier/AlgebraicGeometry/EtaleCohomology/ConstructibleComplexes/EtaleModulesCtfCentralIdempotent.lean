@@ -52,94 +52,94 @@ namespace CategoryTheory
 variable {C : Type u} [Category.{v} C] [Abelian C] (p : 𝟭 C ⟶ 𝟭 C)
 
 /-- The component of an endomorphism of the identity functor, as an endomorphism. -/
-abbrev _root_.CategoryTheory.NatTrans.app' (A : C) : A ⟶ A := p.app A
+abbrev _root_.Stacks.CategoryTheory.NatTrans.app' (A : C) : A ⟶ A := p.app A
 
 /-- The summand cut out by an endomorphism `p` of the identity functor: the kernel of `𝟙 - p`,
 functorially. For an idempotent `p` it is the image of `p`. -/
-def idempotentPart : C ⥤ C where
-  obj A := kernel (𝟙 A - p.app' A)
+def _root_.Stacks.CategoryTheory.idempotentPart : C ⥤ C where
+  obj A := kernel (𝟙 A - (Stacks.CategoryTheory.NatTrans.app' p) A)
   map {A B} f := kernel.lift _ (kernel.ι _ ≫ f) (by
     have h := p.naturality f
     simp only [Functor.id_obj, Functor.id_map] at h
-    have h' : f ≫ (𝟙 B - p.app' B) = (𝟙 A - p.app' A) ≫ f := by
+    have h' : f ≫ (𝟙 B - (Stacks.CategoryTheory.NatTrans.app' p) B) = (𝟙 A - (Stacks.CategoryTheory.NatTrans.app' p) A) ≫ f := by
       rw [Preadditive.comp_sub, Preadditive.sub_comp, Category.comp_id, Category.id_comp]
       exact congrArg (f - ·) h
     rw [Category.assoc, h', ← Category.assoc, kernel.condition, zero_comp])
-  map_id A := (cancel_mono (kernel.ι (𝟙 A - p.app' A))).1 (by simp)
-  map_comp {A B D} f g := (cancel_mono (kernel.ι (𝟙 D - p.app' D))).1 (by simp)
+  map_id A := (cancel_mono (kernel.ι (𝟙 A - (Stacks.CategoryTheory.NatTrans.app' p) A))).1 (by simp)
+  map_comp {A B D} f g := (cancel_mono (kernel.ι (𝟙 D - (Stacks.CategoryTheory.NatTrans.app' p) D))).1 (by simp)
 
 /-- The inclusion of the summand. -/
-def idempotentPartι : idempotentPart p ⟶ 𝟭 C where
+def _root_.Stacks.CategoryTheory.idempotentPartι : Stacks.CategoryTheory.idempotentPart p ⟶ 𝟭 C where
   app A := kernel.ι _
-  naturality _ _ f := by simp [idempotentPart]
+  naturality _ _ f := by simp [Stacks.CategoryTheory.idempotentPart]
 
 variable {p}
 
 /-- The projection onto the summand of an idempotent `p`. -/
-def idempotentPartπ (hp : p ≫ p = p) : 𝟭 C ⟶ idempotentPart p where
-  app A := kernel.lift (𝟙 A - p.app' A) (p.app' A) (by
+def _root_.Stacks.CategoryTheory.idempotentPartπ (hp : p ≫ p = p) : 𝟭 C ⟶ Stacks.CategoryTheory.idempotentPart p where
+  app A := kernel.lift (𝟙 A - (Stacks.CategoryTheory.NatTrans.app' p) A) ((Stacks.CategoryTheory.NatTrans.app' p A)) (by
     have h := congrArg (fun q => q.app A) hp
     simp only [NatTrans.comp_app] at h
     rw [Preadditive.comp_sub, Category.comp_id, h, sub_self])
   naturality A B f := by
-    refine (cancel_mono (kernel.ι (𝟙 B - p.app' B))).1 ?_
-    change (f ≫ kernel.lift (𝟙 B - p.app' B) (p.app' B) _) ≫ kernel.ι _ =
-      (kernel.lift (𝟙 A - p.app' A) (p.app' A) _ ≫
-        kernel.lift (𝟙 B - p.app' B) (kernel.ι _ ≫ f) _) ≫ kernel.ι _
+    refine (cancel_mono (kernel.ι (𝟙 B - (Stacks.CategoryTheory.NatTrans.app' p) B))).1 ?_
+    change (f ≫ kernel.lift (𝟙 B - (Stacks.CategoryTheory.NatTrans.app' p) B) ((Stacks.CategoryTheory.NatTrans.app' p B)) _) ≫ kernel.ι _ =
+      (kernel.lift (𝟙 A - (Stacks.CategoryTheory.NatTrans.app' p) A) ((Stacks.CategoryTheory.NatTrans.app' p A)) _ ≫
+        kernel.lift (𝟙 B - (Stacks.CategoryTheory.NatTrans.app' p) B) (kernel.ι _ ≫ f) _) ≫ kernel.ι _
     rw [Category.assoc, Category.assoc, kernel.lift_ι, kernel.lift_ι, ← Category.assoc,
       kernel.lift_ι]
     exact p.naturality f
 
 /-- The kernel inclusion of `𝟙 A - p` is fixed by `p`. -/
-private theorem kernel_ι_comp_app_eq (A : C) :
-    kernel.ι (𝟙 A - p.app' A) ≫ p.app A = kernel.ι (𝟙 A - p.app' A) := by
-  have h := kernel.condition (𝟙 A - p.app' A)
+private theorem _root_.Stacks.CategoryTheory.kernel_ι_comp_app_eq (A : C) :
+    kernel.ι (𝟙 A - (Stacks.CategoryTheory.NatTrans.app' p) A) ≫ p.app A = kernel.ι (𝟙 A - (Stacks.CategoryTheory.NatTrans.app' p) A) := by
+  have h := kernel.condition (𝟙 A - (Stacks.CategoryTheory.NatTrans.app' p) A)
   rw [Preadditive.comp_sub, Category.comp_id, sub_eq_zero] at h
   exact h.symm
 
 /-- The inclusion of the summand of an idempotent, followed by the projection onto it, is the
 identity. -/
-theorem idempotentPartι_π (hp : p ≫ p = p) (A : C) :
-    (idempotentPartι p).app A ≫ (idempotentPartπ hp).app A = 𝟙 _ := by
-  refine (cancel_mono (kernel.ι (𝟙 A - p.app' A))).1 ?_
-  change (kernel.ι _ ≫ kernel.lift (𝟙 A - p.app' A) (p.app' A) _) ≫ kernel.ι _ = 𝟙 _ ≫ kernel.ι _
+theorem _root_.Stacks.CategoryTheory.idempotentPartι_π (hp : p ≫ p = p) (A : C) :
+    (Stacks.CategoryTheory.idempotentPartι p).app A ≫ (Stacks.CategoryTheory.idempotentPartπ hp).app A = 𝟙 _ := by
+  refine (cancel_mono (kernel.ι (𝟙 A - (Stacks.CategoryTheory.NatTrans.app' p) A))).1 ?_
+  change (kernel.ι _ ≫ kernel.lift (𝟙 A - (Stacks.CategoryTheory.NatTrans.app' p) A) ((Stacks.CategoryTheory.NatTrans.app' p A)) _) ≫ kernel.ι _ = 𝟙 _ ≫ kernel.ι _
   rw [Category.assoc, kernel.lift_ι, Category.id_comp]
-  exact kernel_ι_comp_app_eq A
+  exact Stacks.CategoryTheory.kernel_ι_comp_app_eq A
 
 /-- The summand functor preserves zero morphisms. -/
-instance idempotentPart_preservesZeroMorphisms : (idempotentPart p).PreservesZeroMorphisms where
-  map_zero A B := (cancel_mono (kernel.ι (𝟙 B - p.app' B))).1 (by
-    change kernel.lift _ (kernel.ι (𝟙 A - p.app' A) ≫ 0) _ ≫ kernel.ι _ = 0 ≫ kernel.ι _
+instance _root_.Stacks.CategoryTheory.idempotentPart_preservesZeroMorphisms : (Stacks.CategoryTheory.idempotentPart p).PreservesZeroMorphisms where
+  map_zero A B := (cancel_mono (kernel.ι (𝟙 B - (Stacks.CategoryTheory.NatTrans.app' p) B))).1 (by
+    change kernel.lift _ (kernel.ι (𝟙 A - (Stacks.CategoryTheory.NatTrans.app' p) A) ≫ 0) _ ≫ kernel.ι _ = 0 ≫ kernel.ι _
     rw [kernel.lift_ι, comp_zero, zero_comp])
 
 /-- The summand functor on a morphism `f` is the restriction of `f` to the summands. -/
-theorem idempotentPart_map_ι {A B : C} (f : A ⟶ B) :
-    (idempotentPart p).map f ≫ (idempotentPartι p).app B = (idempotentPartι p).app A ≫ f :=
+theorem _root_.Stacks.CategoryTheory.idempotentPart_map_ι {A B : C} (f : A ⟶ B) :
+    (Stacks.CategoryTheory.idempotentPart p).map f ≫ (Stacks.CategoryTheory.idempotentPartι p).app B = (Stacks.CategoryTheory.idempotentPartι p).app A ≫ f :=
   kernel.lift_ι _ _ _
 
 /-- The inclusion of the summand is a monomorphism. -/
-instance mono_idempotentPartι_app (A : C) : Mono ((idempotentPartι p).app A) :=
+instance _root_.Stacks.CategoryTheory.mono_idempotentPartι_app (A : C) : Mono ((Stacks.CategoryTheory.idempotentPartι p).app A) :=
   inferInstanceAs (Mono (kernel.ι _))
 
 /-- The summand functor is additive. -/
-instance idempotentPart_additive : (idempotentPart p).Additive where
-  map_add {A B} {f g} := (cancel_mono ((idempotentPartι p).app B)).1 (by
-    rw [Preadditive.add_comp, idempotentPart_map_ι, idempotentPart_map_ι, idempotentPart_map_ι,
+instance _root_.Stacks.CategoryTheory.idempotentPart_additive : (Stacks.CategoryTheory.idempotentPart p).Additive where
+  map_add {A B} {f g} := (cancel_mono ((Stacks.CategoryTheory.idempotentPartι p).app B)).1 (by
+    rw [Preadditive.add_comp, Stacks.CategoryTheory.idempotentPart_map_ι, Stacks.CategoryTheory.idempotentPart_map_ι, Stacks.CategoryTheory.idempotentPart_map_ι,
       Preadditive.comp_add])
 
 /-- **The summand cut out by an idempotent endomorphism of the identity is exact**: it preserves
 homology. -/
-theorem idempotentPart_preservesHomology (hp : p ≫ p = p) : (idempotentPart p).PreservesHomology :=
+theorem _root_.Stacks.CategoryTheory.idempotentPart_preservesHomology (hp : p ≫ p = p) : (Stacks.CategoryTheory.idempotentPart p).PreservesHomology :=
   Functor.preservesHomology_of_map_exact _ (fun S hS => by
     rw [ShortComplex.exact_iff_isZero_homology] at hS ⊢
-    let i : S.map (idempotentPart p) ⟶ S :=
-      ⟨(idempotentPartι p).app _, (idempotentPartι p).app _, (idempotentPartι p).app _,
-        ((idempotentPartι p).naturality _).symm, ((idempotentPartι p).naturality _).symm⟩
-    let r : S ⟶ S.map (idempotentPart p) :=
-      ⟨(idempotentPartπ hp).app _, (idempotentPartπ hp).app _, (idempotentPartπ hp).app _,
-        ((idempotentPartπ hp).naturality _).symm, ((idempotentPartπ hp).naturality _).symm⟩
+    let i : S.map (Stacks.CategoryTheory.idempotentPart p) ⟶ S :=
+      ⟨(Stacks.CategoryTheory.idempotentPartι p).app _, (Stacks.CategoryTheory.idempotentPartι p).app _, (Stacks.CategoryTheory.idempotentPartι p).app _,
+        ((Stacks.CategoryTheory.idempotentPartι p).naturality _).symm, ((Stacks.CategoryTheory.idempotentPartι p).naturality _).symm⟩
+    let r : S ⟶ S.map (Stacks.CategoryTheory.idempotentPart p) :=
+      ⟨(Stacks.CategoryTheory.idempotentPartπ hp).app _, (Stacks.CategoryTheory.idempotentPartπ hp).app _, (Stacks.CategoryTheory.idempotentPartπ hp).app _,
+        ((Stacks.CategoryTheory.idempotentPartπ hp).naturality _).symm, ((Stacks.CategoryTheory.idempotentPartπ hp).naturality _).symm⟩
     have hir : i ≫ r = 𝟙 _ := by
-      ext <;> exact idempotentPartι_π hp _
+      ext <;> exact Stacks.CategoryTheory.idempotentPartι_π hp _
     have : Mono (ShortComplex.homologyMap i) := by
       refine ⟨fun g h hgh => ?_⟩
       have := congrArg (· ≫ ShortComplex.homologyMap r) hgh
@@ -148,15 +148,15 @@ theorem idempotentPart_preservesHomology (hp : p ≫ p = p) : (idempotentPart p)
     exact hS.of_mono (ShortComplex.homologyMap i))
 
 /-- The summand cut out by an idempotent endomorphism of the identity preserves finite limits. -/
-theorem idempotentPart_preservesFiniteLimits (hp : p ≫ p = p) :
-    PreservesFiniteLimits (idempotentPart p) :=
-  have := idempotentPart_preservesHomology hp
+theorem _root_.Stacks.CategoryTheory.idempotentPart_preservesFiniteLimits (hp : p ≫ p = p) :
+    PreservesFiniteLimits (Stacks.CategoryTheory.idempotentPart p) :=
+  have := Stacks.CategoryTheory.idempotentPart_preservesHomology hp
   Functor.preservesFiniteLimits_of_preservesHomology _
 
 /-- The summand cut out by an idempotent endomorphism of the identity preserves finite colimits. -/
-theorem idempotentPart_preservesFiniteColimits (hp : p ≫ p = p) :
-    PreservesFiniteColimits (idempotentPart p) :=
-  have := idempotentPart_preservesHomology hp
+theorem _root_.Stacks.CategoryTheory.idempotentPart_preservesFiniteColimits (hp : p ≫ p = p) :
+    PreservesFiniteColimits (Stacks.CategoryTheory.idempotentPart p) :=
+  have := Stacks.CategoryTheory.idempotentPart_preservesHomology hp
   Functor.preservesFiniteColimits_of_preservesHomology _
 
 
@@ -165,7 +165,7 @@ section Transport
 omit [Abelian C] in
 /-- **A left adjoint commutes with natural endomorphisms of the identity which its right adjoint
 commutes with.** If `R` carries `β` to `α`, then `L` carries `α` to `β`. -/
-theorem map_app_of_adjunction {D : Type*} [Category* D] {L : C ⥤ D} {R : D ⥤ C} (adj : L ⊣ R)
+theorem _root_.Stacks.CategoryTheory.map_app_of_adjunction {D : Type*} [Category* D] {L : C ⥤ D} {R : D ⥤ C} (adj : L ⊣ R)
     (α : 𝟭 C ⟶ 𝟭 C) (β : 𝟭 D ⟶ 𝟭 D) (hR : ∀ Y, R.map (β.app Y) = α.app (R.obj Y)) (X : C) :
     L.map (α.app X) = β.app (L.obj X) := by
   apply (adj.homEquiv X (L.obj X)).injective
@@ -181,9 +181,9 @@ variable {D : Type*} [Category* D] [Abelian D] (Φ : C ⥤ D) [Φ.Additive] [Pre
 /-- **A left exact functor commuting with the idempotents commutes with their summands**: if
 `Φ (p A) = q (Φ A)` for every `A`, then `Φ` carries the summand of `A` cut out by `p` to the
 summand of `Φ A` cut out by `q`. -/
-def idempotentPartMapIso (hΦ : ∀ A, Φ.map (p.app A) = q.app (Φ.obj A)) (A : C) :
-    Φ.obj ((idempotentPart p).obj A) ≅ (idempotentPart q).obj (Φ.obj A) :=
-  PreservesKernel.iso Φ (𝟙 A - p.app' A) ≪≫
+def _root_.Stacks.CategoryTheory.idempotentPartMapIso (hΦ : ∀ A, Φ.map (p.app A) = q.app (Φ.obj A)) (A : C) :
+    Φ.obj ((Stacks.CategoryTheory.idempotentPart p).obj A) ≅ (Stacks.CategoryTheory.idempotentPart q).obj (Φ.obj A) :=
+  PreservesKernel.iso Φ (𝟙 A - (Stacks.CategoryTheory.NatTrans.app' p) A) ≪≫
     kernelIsoOfEq (by rw [Functor.map_sub, Functor.map_id]; exact congrArg (𝟙 _ - ·) (hΦ A))
 
 end Transport
@@ -195,36 +195,36 @@ attribute [local instance] Abelian.hasFiniteBiproducts
 variable {ι : Type} [Fintype ι] [DecidableEq ι] {q : ι → (𝟭 C ⟶ 𝟭 C)}
 
 /-- The projection onto the summand of an idempotent `p`, followed by its inclusion, is `p`. -/
-theorem idempotentPartπ_ι (hp : p ≫ p = p) (A : C) :
-    (idempotentPartπ hp).app A ≫ (idempotentPartι p).app A = p.app A :=
+theorem _root_.Stacks.CategoryTheory.idempotentPartπ_ι (hp : p ≫ p = p) (A : C) :
+    (Stacks.CategoryTheory.idempotentPartπ hp).app A ≫ (Stacks.CategoryTheory.idempotentPartι p).app A = p.app A :=
   kernel.lift_ι _ _ _
 
 /-- `p` restricts to the identity on the summand it cuts out. -/
-theorem idempotentPartι_comp_app (A : C) :
-    (idempotentPartι p).app A ≫ p.app A = (idempotentPartι p).app A :=
-  kernel_ι_comp_app_eq A
+theorem _root_.Stacks.CategoryTheory.idempotentPartι_comp_app (A : C) :
+    (Stacks.CategoryTheory.idempotentPartι p).app A ≫ p.app A = (Stacks.CategoryTheory.idempotentPartι p).app A :=
+  Stacks.CategoryTheory.kernel_ι_comp_app_eq A
 
 /-- **A complete family of orthogonal idempotent endomorphisms of the identity splits every
 object** into the direct sum of the summands they cut out. -/
 @[ega "IV 2.5.8.8" "partial"]
-def idempotentDecompositionIso (hq : ∀ i, q i ≫ q i = q i) (ho : ∀ i j, i ≠ j → q i ≫ q j = 0)
+def _root_.Stacks.CategoryTheory.idempotentDecompositionIso (hq : ∀ i, q i ≫ q i = q i) (ho : ∀ i j, i ≠ j → q i ≫ q j = 0)
     (hs : ∑ i, q i = 𝟙 (𝟭 C)) (A : C) :
-    A ≅ ⨁ fun i => (idempotentPart (q i)).obj A where
-  hom := ∑ i, (idempotentPartπ (hq i)).app A ≫
-    biproduct.ι (fun i => (idempotentPart (q i)).obj A) i
-  inv := biproduct.desc fun i => (idempotentPartι (q i)).app A
+    A ≅ ⨁ fun i => (Stacks.CategoryTheory.idempotentPart (q i)).obj A where
+  hom := ∑ i, (Stacks.CategoryTheory.idempotentPartπ (hq i)).app A ≫
+    biproduct.ι (fun i => (Stacks.CategoryTheory.idempotentPart (q i)).obj A) i
+  inv := biproduct.desc fun i => (Stacks.CategoryTheory.idempotentPartι (q i)).app A
   hom_inv_id := by
-    simp only [Preadditive.sum_comp, Category.assoc, biproduct.ι_desc, idempotentPartπ_ι]
+    simp only [Preadditive.sum_comp, Category.assoc, biproduct.ι_desc, Stacks.CategoryTheory.idempotentPartπ_ι]
     simpa [NatTrans.app_sum] using congrArg (fun t => t.app A) hs
   inv_hom_id := by
     refine biproduct.hom_ext' _ _ (fun j => ?_)
     simp only [biproduct.ι_desc_assoc, Preadditive.comp_sum, Category.comp_id]
     rw [Finset.sum_eq_single j]
-    · rw [← Category.assoc, idempotentPartι_π, Category.id_comp]
+    · rw [← Category.assoc, Stacks.CategoryTheory.idempotentPartι_π, Category.id_comp]
     · intro i _ hij
-      have h0 : (idempotentPartι (q j)).app A ≫ (idempotentPartπ (hq i)).app A = 0 := by
-        refine (cancel_mono ((idempotentPartι (q i)).app A)).1 ?_
-        rw [Category.assoc, idempotentPartπ_ι, zero_comp, ← idempotentPartι_comp_app (p := q j),
+      have h0 : (Stacks.CategoryTheory.idempotentPartι (q j)).app A ≫ (Stacks.CategoryTheory.idempotentPartπ (hq i)).app A = 0 := by
+        refine (cancel_mono ((Stacks.CategoryTheory.idempotentPartι (q i)).app A)).1 ?_
+        rw [Category.assoc, Stacks.CategoryTheory.idempotentPartπ_ι, zero_comp, ← Stacks.CategoryTheory.idempotentPartι_comp_app (p := q j),
           Category.assoc]
         have := congrArg (fun t => t.app A) (ho j i (Ne.symm hij))
         simp only [NatTrans.comp_app, NatTrans.app_zero] at this
@@ -234,17 +234,17 @@ def idempotentDecompositionIso (hq : ∀ i, q i ≫ q i = q i) (ho : ∀ i j, i 
 
 omit [DecidableEq ι] in
 /-- The decomposition `CategoryTheory.idempotentDecompositionIso` is natural in the object. -/
-theorem idempotentDecompositionIso_hom_naturality (hq : ∀ i, q i ≫ q i = q i)
+theorem _root_.Stacks.CategoryTheory.idempotentDecompositionIso_hom_naturality (hq : ∀ i, q i ≫ q i = q i)
     (ho : ∀ i j, i ≠ j → q i ≫ q j = 0) (hs : ∑ i, q i = 𝟙 (𝟭 C)) {A B : C} (f : A ⟶ B) :
-    f ≫ (idempotentDecompositionIso hq ho hs B).hom =
-      (idempotentDecompositionIso hq ho hs A).hom ≫
-        biproduct.map fun i => (idempotentPart (q i)).map f := by
-  simp only [idempotentDecompositionIso, Preadditive.comp_sum, Preadditive.sum_comp,
+    f ≫ (Stacks.CategoryTheory.idempotentDecompositionIso hq ho hs B).hom =
+      (Stacks.CategoryTheory.idempotentDecompositionIso hq ho hs A).hom ≫
+        biproduct.map fun i => (Stacks.CategoryTheory.idempotentPart (q i)).map f := by
+  simp only [Stacks.CategoryTheory.idempotentDecompositionIso, Preadditive.comp_sum, Preadditive.sum_comp,
     Category.assoc, biproduct.ι_map]
   refine Finset.sum_congr rfl (fun i _ => ?_)
   rw [← Category.assoc, ← Category.assoc]
   congr 1
-  exact (idempotentPartπ (hq i)).naturality f
+  exact (Stacks.CategoryTheory.idempotentPartπ (hq i)).naturality f
 
 end Decomposition
 
@@ -306,7 +306,7 @@ theorem exists_primary_completeOrthogonalIdempotents (Λ : Type r) [Ring Λ] [Fi
   let a : ι → ℕ := fun p => n.factorization p.val
   let q : ι → ℕ := fun p => ℓ p ^ a p
   have hprime : ∀ i, (ℓ i).Prime := fun i => Nat.prime_of_mem_primeFactors i.property
-  have hcop : Pairwise (Function.onFun Nat.Coprime q) := fun i j hij =>
+  have hcop : _root_.Pairwise (Function.onFun Nat.Coprime q) := fun i j hij =>
     Nat.Coprime.pow _ _ ((Nat.coprime_primes (hprime i) (hprime j)).2
       (fun h => hij (Subtype.ext h)))
   have hprod : ∏ i, q i = n := by

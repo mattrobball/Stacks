@@ -54,15 +54,17 @@ live there.
 * [Stacks Project, Tag 01M1](https://stacks.math.columbia.edu/tag/01M1)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite TensorProduct
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite _root_.TensorProduct
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S) (W : AlgebraicSpaces B S hS)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S) (W : AlgebraicSpaces B S hS)
   (F : SheafOfModules.{u} (structureRingSheaf B S hS W))
 
 /-- **Every point of a chart lies under a point of an affine chart above it trivializing `ℰ` with
@@ -72,7 +74,7 @@ theorem exists_trivializing_affine_chart_over (r : ℕ)
     (V₀ : SmallEtale B S hS W.obj) (z₀ : chartScheme V₀) :
     ∃ (V : SmallEtale B S hS W.obj) (φ : V ⟶ V₀) (ι : Type u) (_ : Finite ι)
       (_ : F.over V ≅ SheafOfModules.free (R := (structureRingSheaf B S hS W).over V) ι)
-      (_ : ι ≃ Fin r) (z : chartScheme V), IsAffine (chartScheme V) ∧
+      (_ : ι ≃ Fin r) (z : chartScheme V), AlgebraicGeometry.IsAffine (chartScheme V) ∧
         (BigFppfOver.toScheme B S hS).map ((SmallEtale.toOver B S hS W.obj).map φ) z = z₀ := by
   obtain ⟨q, hq, hrank⟩ := hr.exists_isFiniteLocallyFreeOfRankData
   obtain ⟨V, φ, ⟨i, ⟨g⟩⟩, hV, z, hz⟩ :=
@@ -90,10 +92,10 @@ point `u` of it, the square formed by `Spec κ(u)[X_i, i ∈ n] ⟶ E ×_W U`, t
 theorem exists_isPullback_fiber_vectorBundleChartHom (r : ℕ)
     [AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank F r] {n : Type u} [Finite n]
     (hn : Nat.card n = r)
-    (U : SmallEtale B S hS W.obj) [hU : IsAffine (chartScheme U)] (u : chartScheme U) :
+    (U : SmallEtale B S hS W.obj) [hU : AlgebraicGeometry.IsAffine (chartScheme U)] (u : chartScheme U) :
     ∃ ψ : (symmetricAlgebraSheaf B S hS W F).right.obj.obj (op U) →+*
         MvPolynomial n ((chartScheme U).residueField u),
-      IsPullback (Spec.map (CommRingCat.ofHom ψ)) (Spec.map (CommRingCat.ofHom MvPolynomial.C))
+      IsPullback (AlgebraicGeometry.Spec.map (CommRingCat.ofHom ψ)) (AlgebraicGeometry.Spec.map (CommRingCat.ofHom MvPolynomial.C))
         ((BigFppfOver.toScheme B S hS).map (vectorBundleChartHom B S hS W F U))
         ((chartScheme U).fromSpecResidueField u) := by
   classical
@@ -102,9 +104,9 @@ theorem exists_isPullback_fiber_vectorBundleChartHom (r : ℕ)
   let : Algebra (chartRing B S hS W.obj W.property U) (chartRing B S hS W.obj W.property Q) :=
     chartAlgebra (hF := W.property) φ
   let : Algebra (chartRing B S hS W.obj W.property U) ((chartScheme U).residueField (φs z)) :=
-    ((chartScheme U).globalEvaluation (φs z)).hom.toAlgebra
+    ((AlgebraicGeometry.Scheme.globalEvaluation (chartScheme U) (φs z))).hom.toAlgebra
   let : Algebra (chartRing B S hS W.obj W.property Q) ((chartScheme Q).residueField z) :=
-    ((chartScheme Q).globalEvaluation z).hom.toAlgebra
+    ((AlgebraicGeometry.Scheme.globalEvaluation (chartScheme Q) z)).hom.toAlgebra
   let : Algebra ((chartScheme U).residueField (φs z)) ((chartScheme Q).residueField z) :=
     (φs.residueFieldMap z).hom.toAlgebra
   let : Algebra (chartRing B S hS W.obj W.property U) ((chartScheme Q).residueField z) :=
@@ -128,13 +130,13 @@ theorem exists_isPullback_fiber_vectorBundleChartHom (r : ℕ)
     (SymAlgSections.baseChangeSectionsBasis B S hS W F φ hU hQ hFq e
       (ε.trans (Finite.equivFinOfCardEq hn).symm))
   refine ⟨ψ, ?_⟩
-  refine (isPullback_SpecMap_of_isPushout _ _ _ _ hpush).of_iso (Iso.refl _) (Iso.refl _)
+  refine (AlgebraicGeometry.isPullback_SpecMap_of_isPushout _ _ _ _ hpush).of_iso (Iso.refl _) (Iso.refl _)
     (Iso.refl _) (chartScheme U).isoSpec.symm (by simp) (by simp) ?_ ?_
   · rw [toScheme_map_affineChartSpecHom, Iso.refl_hom, Category.id_comp, specChartMap]
     rfl
-  · have h : Spec.map ((chartScheme U).globalEvaluation (φs z)) =
+  · have h : AlgebraicGeometry.Spec.map ((AlgebraicGeometry.Scheme.globalEvaluation (chartScheme U) (φs z))) =
         (chartScheme U).fromSpecResidueField (φs z) ≫ (chartScheme U).isoSpec.hom :=
-      Spec.map_preimage _
+      AlgebraicGeometry.Spec.map_preimage _
     rw [Iso.refl_hom, Category.id_comp, Iso.symm_hom]
     exact (congrArg (· ≫ (chartScheme U).isoSpec.inv) h).trans
       ((Category.assoc _ _ _).trans (by rw [Iso.hom_inv_id, Category.comp_id]))
@@ -156,21 +158,21 @@ theorem exists_isPullback_vectorBundleProjection_residueFieldMorphism (r : ℕ)
       IsPullback a (yoneda.map b) (vectorBundleProjection B S hS W F).hom
           (residueFieldMorphism B S hS W.obj hdec x) ∧
         ∃ e : (BigFppfOver.toScheme B S hS).obj T ≅
-            𝔸(n; Spec (.of (residueField B S hS W.obj hdec x))),
-          e.hom ≫ 𝔸(n; Spec (.of (residueField B S hS W.obj hdec x))) ↘
-              Spec (.of (residueField B S hS W.obj hdec x)) =
+            𝔸(n; AlgebraicGeometry.Spec (.of (residueField B S hS W.obj hdec x))),
+          e.hom ≫ 𝔸(n; AlgebraicGeometry.Spec (.of (residueField B S hS W.obj hdec x))) ↘
+              AlgebraicGeometry.Spec (.of (residueField B S hS W.obj hdec x)) =
             (BigFppfOver.toScheme B S hS).map b := by
   obtain ⟨E, hEaff, -, φ, hφ, g, hgspec, hgsq⟩ :=
     exists_affine_elementaryEtaleNeighborhood' B S hS W.property hdec x
   let U : SmallEtale B S hS W.obj := etaleChartOfIsEtale B S hS (X := W) E.toSpace E.etale_toSpace
-  have : IsAffine (chartScheme U) := hEaff
+  have : AlgebraicGeometry.IsAffine (chartScheme U) := hEaff
   obtain ⟨ψ, hpb⟩ := exists_isPullback_fiber_vectorBundleChartHom B S hS W F r hn U E.point
   let ρ : residueFieldObject B S hS E.scheme E.point E.residueField_contained ⟶ U.obj.left :=
     residueFieldMap B S hS E.scheme E.point E.residueField_contained
-  let T := pullback (vectorBundleChartHom B S hS W F U) ρ
+  let T := Limits.pullback (vectorBundleChartHom B S hS W F U) ρ
   -- the residue field comparison is an isomorphism
   have hgIso : IsIso g := by
-    have h1 : IsIso (Spec.map (CommRingCat.ofHom φ)) := by
+    have h1 : IsIso (AlgebraicGeometry.Spec.map (CommRingCat.ofHom φ)) := by
       have : IsIso (CommRingCat.ofHom φ) :=
         (RingEquiv.ofBijective φ hφ).toCommRingCatIso.isIso_hom
       infer_instance
@@ -197,17 +199,17 @@ theorem exists_isPullback_vectorBundleProjection_residueFieldMorphism (r : ℕ)
         (residueFieldObject B S hS E.scheme E.point E.residueField_contained)) ≅
       𝔸(n; (BigFppfOver.toScheme B S hS).obj
         ((residueFieldRepresentative B S hS W.obj hdec x).val.siteObject B S hS W.obj)) :=
-    { hom := AffineSpace.map n gs
-      inv := AffineSpace.map n (inv gs)
-      hom_inv_id := by rw [← AffineSpace.map_comp, IsIso.hom_inv_id, AffineSpace.map_id]
-      inv_hom_id := by rw [← AffineSpace.map_comp, IsIso.inv_hom_id, AffineSpace.map_id] }
-  refine ⟨e₁ ≪≫ (AffineSpace.SpecIso n ((chartScheme U).residueField E.point)).symm ≪≫ e₃,
+    { hom := AlgebraicGeometry.AffineSpace.map n gs
+      inv := AlgebraicGeometry.AffineSpace.map n (inv gs)
+      hom_inv_id := by rw [← AlgebraicGeometry.AffineSpace.map_comp, IsIso.hom_inv_id, AlgebraicGeometry.AffineSpace.map_id]
+      inv_hom_id := by rw [← AlgebraicGeometry.AffineSpace.map_comp, IsIso.inv_hom_id, AlgebraicGeometry.AffineSpace.map_id] }
+  refine ⟨e₁ ≪≫ (AlgebraicGeometry.AffineSpace.SpecIso n ((chartScheme U).residueField E.point)).symm ≪≫ e₃,
     ?_⟩
-  refine (congrArg (fun t => e₁.hom ≫ (AffineSpace.SpecIso n
-      ((chartScheme U).residueField E.point)).inv ≫ t) (AffineSpace.map_over (n := n) gs)).trans ?_
+  refine (congrArg (fun t => e₁.hom ≫ (AlgebraicGeometry.AffineSpace.SpecIso n
+      ((chartScheme U).residueField E.point)).inv ≫ t) (AlgebraicGeometry.AffineSpace.map_over (n := n) gs)).trans ?_
   refine (congrArg (fun t => e₁.hom ≫ t) (Category.assoc _ _ _).symm).trans ?_
   refine (congrArg (fun t => e₁.hom ≫ t ≫ gs)
-    (AffineSpace.SpecIso_inv_over ((chartScheme U).residueField E.point))).trans ?_
+    (AlgebraicGeometry.AffineSpace.SpecIso_inv_over ((chartScheme U).residueField E.point))).trans ?_
   refine (Category.assoc _ _ _).symm.trans ?_
   refine (congrArg (· ≫ gs) (IsPullback.isoIsPullback_hom_snd _ _ hT hpb)).trans ?_
   exact ((BigFppfOver.toScheme B S hS).map_comp _ _).symm
@@ -231,8 +233,8 @@ theorem BaseSpaceDimensionSituation.exists_isPullback_vectorBundleProjection_res
       IsPullback a (yoneda.map b) (vectorBundleProjection D.site D.base D.base_mem W F).hom
           (D.residueFieldMorphism sW hW x) ∧
         ∃ e : (BigFppfOver.toScheme D.site D.base D.base_mem).obj T ≅
-            𝔸(n; Spec (.of (D.residueField sW hW x))),
-          e.hom ≫ 𝔸(n; Spec (.of (D.residueField sW hW x))) ↘ Spec (.of (D.residueField sW hW x)) =
+            𝔸(n; AlgebraicGeometry.Spec (.of (D.residueField sW hW x))),
+          e.hom ≫ 𝔸(n; AlgebraicGeometry.Spec (.of (D.residueField sW hW x))) ↘ AlgebraicGeometry.Spec (.of (D.residueField sW hW x)) =
             (BigFppfOver.toScheme D.site D.base D.base_mem).map b :=
   AlgebraicGeometry.Space.exists_isPullback_vectorBundleProjection_residueFieldMorphism D.site
     D.base D.base_mem W F r hn (D.isDecentSpace_of_isGood sW hW) x
@@ -240,3 +242,4 @@ theorem BaseSpaceDimensionSituation.exists_isPullback_vectorBundleProjection_res
 end AlgebraicGeometry.Space
 
 end
+end Stacks

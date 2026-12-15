@@ -183,7 +183,7 @@ public theorem exists_eq_pow (U : OpenNormalSubgroup G) (h : G ⧸ (U : Subgroup
 omit [IsTopologicalGroup G] [CompactSpace G] in
 /-- **Group elements are central in `Λ[[G]]`.** -/
 public theorem of_mul_comm (g : G) (x : CompletedGroupAlgebra Λ G) :
-    (of g : CompletedGroupAlgebra Λ G) * x = x * of g :=
+    (GroupHomology.CompletedGroupAlgebra.of g : CompletedGroupAlgebra Λ G) * x = x * GroupHomology.CompletedGroupAlgebra.of g :=
   CompletedGroupAlgebra.ext fun U => by
     rw [map_mul, map_mul, eval_of]
     exact single_mul_comm (exists_eq_pow hgen U) _ _
@@ -191,7 +191,7 @@ public theorem of_mul_comm (g : G) (x : CompletedGroupAlgebra Λ G) :
 omit [IsTopologicalGroup G] [CompactSpace G] in
 /-- `σ - 1` is central in `Λ[[G]]`. -/
 public theorem sub_one_mul_comm (x : CompletedGroupAlgebra Λ G) :
-    ((of σ : CompletedGroupAlgebra Λ G) - 1) * x = x * ((of σ : CompletedGroupAlgebra Λ G) - 1) :=
+    ((GroupHomology.CompletedGroupAlgebra.of σ : CompletedGroupAlgebra Λ G) - 1) * x = x * ((GroupHomology.CompletedGroupAlgebra.of σ : CompletedGroupAlgebra Λ G) - 1) :=
   by rw [sub_mul, mul_sub, of_mul_comm hgen, one_mul, mul_one]
 
 end
@@ -299,7 +299,7 @@ public theorem quotientAlgebraMap_const_eq_zero {U V : OpenNormalSubgroup G}
 public theorem eq_zero_of_mul_eq_zero {n : ℕ} (hn : n ≠ 0)
     (hpow : ∀ p : ℕ, p.Prime → p ∣ n → HasPrimePowerQuotients σ p) (hΛ : ∀ a : Λ, n • a = 0)
     {x : CompletedGroupAlgebra Λ G}
-    (hx : ((of σ : CompletedGroupAlgebra Λ G) - 1) * x = 0) : x = 0 := by
+    (hx : ((GroupHomology.CompletedGroupAlgebra.of σ : CompletedGroupAlgebra Λ G) - 1) * x = 0) : x = 0 := by
   refine CompletedGroupAlgebra.ext fun U => ?_
   obtain ⟨V, hV⟩ := exists_isDeep hn hpow hΛ U
   let := Fintype.ofFinite (G ⧸ (V : Subgroup G))
@@ -343,7 +343,7 @@ public theorem exists_levelSolution {x : CompletedGroupAlgebra Λ G} (hx : augme
 public theorem exists_mul_eq_of_augmentation_eq_zero {n : ℕ} (hn : n ≠ 0)
     (hpow : ∀ p : ℕ, p.Prime → p ∣ n → HasPrimePowerQuotients σ p) (hΛ : ∀ a : Λ, n • a = 0)
     {x : CompletedGroupAlgebra Λ G} (hx : augmentation x = 0) :
-    ∃ y : CompletedGroupAlgebra Λ G, ((of σ : CompletedGroupAlgebra Λ G) - 1) * y = x := by
+    ∃ y : CompletedGroupAlgebra Λ G, ((GroupHomology.CompletedGroupAlgebra.of σ : CompletedGroupAlgebra Λ G) - 1) * y = x := by
   classical
   choose V hV using exists_isDeep (Λ := Λ) hn hpow hΛ
   choose z hz using exists_levelSolution (Λ := Λ) hgen hx
@@ -398,7 +398,7 @@ public theorem exists_mul_eq_of_augmentation_eq_zero {n : ℕ} (hn : n ≠ 0)
 /-- **The augmentation of `(τ - 1) / (σ - 1)`**: if `(σ - 1) w = τ - 1` in `Λ[[G]]` and `τ = σ^v`
 in a finite quotient `G/W` whose order kills `Λ`, then `ε(w) = v`. -/
 public theorem augmentation_eq_natCast_of_mul_eq {τ : G} {w : CompletedGroupAlgebra Λ G}
-    (hw : ((of σ : CompletedGroupAlgebra Λ G) - 1) * w = of τ - 1) (W : OpenNormalSubgroup G)
+    (hw : ((GroupHomology.CompletedGroupAlgebra.of σ : CompletedGroupAlgebra Λ G) - 1) * w = GroupHomology.CompletedGroupAlgebra.of τ - 1) (W : OpenNormalSubgroup G)
     {v : ℕ} (hv : (τ : G ⧸ (W : Subgroup G)) = (σ : G ⧸ (W : Subgroup G)) ^ v)
     (hW : ((orderOf (σ : G ⧸ (W : Subgroup G)) : ℕ) : Λ) = 0) :
     augmentation w = v := by

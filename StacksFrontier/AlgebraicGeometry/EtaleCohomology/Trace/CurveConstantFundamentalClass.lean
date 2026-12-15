@@ -116,7 +116,7 @@ lemma sheafH_map_nsmul {C : Type*} [Category C] {J : GrothendieckTopology C}
 section Class
 
 variable {K : Type u} [Field K] [IsAlgClosed K] {C : Scheme.{u}} (q : C ⟶ Spec (.of K))
-  [IsCurve K q] [Smooth q] [IsProper q] {n : ℕ} (hn : IsUnit (n : K)) {ζ : K}
+  [AlgebraicGeometry.IsCurve K q] [Smooth q] [IsProper q] {n : ℕ} (hn : IsUnit (n : K)) {ζ : K}
   (hζ : IsPrimitiveRoot ζ n)
 
 /-- **The trace of a class of `H²(C, ℤ/n)`**, through `m ↦ ζ^m`: the composite

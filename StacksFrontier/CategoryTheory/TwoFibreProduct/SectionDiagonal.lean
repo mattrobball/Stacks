@@ -43,9 +43,10 @@ objectwise, a morphism of the two sections.
 * [Stacks Project, Tag 0H18](https://stacks.math.columbia.edu/tag/0H18)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Bicategory
+open _root_.CategoryTheory _root_.CategoryTheory.Bicategory
 
 namespace CategoryTheory.CatFiberedInGroupoids
 
@@ -217,3 +218,4 @@ theorem sectionHomApp_a (r : A ⥤ C) (y : A ⥤ Y.val.obj) (hy : y ⋙ Y.val.p 
 end CategoryTheory.CatFiberedInGroupoids
 
 end
+end Stacks

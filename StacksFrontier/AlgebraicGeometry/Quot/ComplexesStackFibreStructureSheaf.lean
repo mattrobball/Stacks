@@ -23,16 +23,18 @@ square of `t` is cartesian on presheaves
 * [Stacks Project, Tag 0DLL](https://stacks.math.columbia.edu/tag/0DLL)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite Deformation.Artin Deformation.ComplexLift
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.Opposite Deformation.Artin Deformation.ComplexLift
   Stacks.TensorByBaseModule
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-- Restriction along chart base change along a thickening is additive. -/
 instance thickeningHomModuleEquivalence_functor_additive {X X' : AlgebraicSpaces B S hS}
@@ -92,7 +94,7 @@ theorem eqToHom_conj_comp_eqToHom_conj {C : Type*} [Category* C] {A A' B₀ B₀
   subst hA hB hg
   simpa using h
 
-variable {k : Type u} [CommRing k] {toS : Spec (.of k) ⟶ S} {hk : B.Contains (Spec (.of k))}
+variable {k : Type u} [CommRing k] {toS : AlgebraicGeometry.Spec (.of k) ⟶ S} {hk : B.Contains (AlgebraicGeometry.Spec (.of k))}
   {V : SiteModule k B} {b : T₀ ⟶ T} {t : T ⟶ T₀}
 
 /-- **The structure sheaf of `X_T` on the small étale site of `X_{T₀}` is
@@ -155,3 +157,4 @@ end CoherentSituation
 end AlgebraicGeometry.Space
 
 end
+end Stacks

@@ -29,15 +29,17 @@ this file discharges that input.
 * [Stacks Project, Tag 0E7R](https://stacks.math.columbia.edu/tag/0E7R)
 -/
 
+namespace Stacks
 @[expose] public section
 
 attribute [local implicit_reducible] AlgebraicGeometry.curvesProjectionOver
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- The statement of Stacks 0ADD, quantified over every big fppf site and every base scheme,
 holds: it is
@@ -54,7 +56,7 @@ Noetherian complete local base. -/
 theorem curvesFormalObject_isEffective (B : BigFppfSite.{u}) (hZ : B.Contains integerBase)
     (ξ : Deformation.Artin.FormalObject B integerBase hZ (curvesProjectionOver B hZ)) :
     Deformation.Artin.FormalObject.IsEffective B integerBase hZ (curvesProjectionOver B hZ)
-      (Functor.IsFiberedInGroupoids.of_comp_over (B.obj hZ) (curvesProjection B hZ)
+      (CategoryTheory.Functor.IsFiberedInGroupoids.of_comp_over (B.obj hZ) (curvesProjection B hZ)
         (curvesProjectionOver B hZ) (by rfl) (curvesProjection_isFiberedInGroupoids B hZ)) ξ :=
   curvesFormalObject_isEffective_of_schemeNeighbourhoods Space.schemeNeighbourhoodsInCodimensionOne
     B hZ ξ
@@ -62,3 +64,4 @@ theorem curvesFormalObject_isEffective (B : BigFppfSite.{u}) (hZ : B.Contains in
 end AlgebraicGeometry
 
 end
+end Stacks

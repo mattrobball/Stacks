@@ -25,13 +25,15 @@ finite type.
 * [Stacks Project, Tag 089J](https://stacks.math.columbia.edu/tag/089J)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 /-- **Properness from the refined valuative criterion.** Let `f : X ⟶ Y` be a quasi-compact,
 quasi-separated morphism of algebraic spaces over `S` which is locally of finite type, and let
@@ -39,7 +41,7 @@ quasi-separated morphism of algebraic spaces over `S` which is locally of finite
 generic point factors through `h` admits at most one lift, and admits one after a dominating
 extension of the valuation ring, then `f` is proper. -/
 theorem isProper_of_refinedValuativeCriterion
-    (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+    (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {U X Y : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
     (hU : IsAlgebraicSpace B S hS U)
     (hX : IsAlgebraicSpace B S hS X)
@@ -54,11 +56,11 @@ theorem isProper_of_refinedValuativeCriterion
       DenseRange (pointsMap B S hS U h))
     (hunique : ∀ (q : ValuativeSquare f)
       (g : yoneda.obj (siteObject B S hS q.field_mem
-        (Spec.map (CommRingCat.ofHom (algebraMap q.R q.K)) ≫ q.base)) ⟶ U),
+        (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap q.R q.K)) ≫ q.base)) ⟶ U),
       g ≫ h = q.generic → Subsingleton q.Lift)
     (hexists : ∀ (q : ValuativeSquare f)
       (g : yoneda.obj (siteObject B S hS q.field_mem
-        (Spec.map (CommRingCat.ofHom (algebraMap q.R q.K)) ≫ q.base)) ⟶ U),
+        (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap q.R q.K)) ≫ q.base)) ⟶ U),
       g ≫ h = q.generic →
         ∃ e : q.DominatingExtension, Nonempty e.square.Lift) :
     IsProper B S hS f :=
@@ -70,3 +72,4 @@ theorem isProper_of_refinedValuativeCriterion
 end AlgebraicGeometry.Space
 
 end
+end Stacks

@@ -122,7 +122,7 @@ public theorem bijective_pullbackGlobalSections_puncturedClosedFibre (A : Type u
     [IsLocalRing A] [IsNoetherianRing A] (f : A) (hf : f ∈ maximalIdeal A) (hreg : IsRegular f)
     (F₀ : (closedFibre A f).Modules) [Stacks.Ample.IsInvertibleModule (closedFibre A f) F₀]
     (hdepth : 3 ≤ Module.depth A (maximalIdeal A) A) :
-    Function.Bijective (pullbackGlobalSections (puncturedClosedFibre A f).ι F₀) := by
+    Function.Bijective (AlgebraicGeometry.pullbackGlobalSections (puncturedClosedFibre A f).ι F₀) := by
   have hI : Ideal.span {f} ≠ (⊤ : Ideal A) := fun h =>
     (maximalIdeal.isMaximal A).ne_top
       (top_unique (h ▸ Ideal.span_le.mpr (by simpa using hf)))
@@ -145,7 +145,7 @@ public theorem exists_eq_globalSectionsMap {A : Type u} [CommRing A] [IsLocalRin
     (hL : IsInvertibleTriple L) (x : Γ(L.F, ⊤)) :
     ∃ x₀ : Γ(L.F₀, ⊤),
       globalSectionsMap A f L x =
-        pullbackGlobalSections (puncturedClosedFibre A f).ι L.F₀ x₀ := by
+        AlgebraicGeometry.pullbackGlobalSections (puncturedClosedFibre A f).ι L.F₀ x₀ := by
   let := hL.invertible_F₀
   obtain ⟨x₀, hx₀⟩ := (bijective_pullbackGlobalSections_puncturedClosedFibre A f hf hreg L.F₀
     hdepth).surjective (globalSectionsMap A f L x)
@@ -164,13 +164,13 @@ public noncomputable def CoherentTriple.homUnitOfGlobalSections {A : Type u} [Co
       (Stacks.Ample.unitModule (Stacks.Divisors.puncturedSpectrum A).toScheme))
     {L : CoherentTriple A f} (x : Γ(L.F, ⊤)) (x₀ : Γ(L.F₀, ⊤))
     (hx : globalSectionsMap A f L x =
-      pullbackGlobalSections (puncturedClosedFibre A f).ι L.F₀ x₀) :
+      AlgebraicGeometry.pullbackGlobalSections (puncturedClosedFibre A f).ι L.F₀ x₀) :
     (CoherentTriple.unit A f h).Hom L where
-  onPunctured := Scheme.Modules.unitHomEquivTop L.F x
-  onClosedFibre := Scheme.Modules.unitHomEquivTop L.F₀ x₀
+  onPunctured := AlgebraicGeometry.Scheme.Modules.unitHomEquivTop L.F x
+  onClosedFibre := AlgebraicGeometry.Scheme.Modules.unitHomEquivTop L.F₀ x₀
   compatible :=
-    (hcompat_iff_hom_compatible h (Scheme.Modules.unitHomEquivTop L.F x)
-      (Scheme.Modules.unitHomEquivTop L.F₀ x₀)).1
+    (hcompat_iff_hom_compatible h (AlgebraicGeometry.Scheme.Modules.unitHomEquivTop L.F x)
+      (AlgebraicGeometry.Scheme.Modules.unitHomEquivTop L.F₀ x₀)).1
       (hcompat_of_eq_globalSectionsMap x x₀ hx)
 
 /-- **Multiplication by a corresponding pair of global sections of an invertible triple**, as a
@@ -182,10 +182,10 @@ public noncomputable def CoherentTriple.mulSectionTwistZOfGlobalSections {A : Ty
     [CommRing A] [IsLocalRing A] {f : A} (T L : CoherentTriple A f) (hL : IsInvertibleTriple L)
     (x : Γ(L.F, ⊤)) (x₀ : Γ(L.F₀, ⊤))
     (hx : globalSectionsMap A f L x =
-      pullbackGlobalSections (puncturedClosedFibre A f).ι L.F₀ x₀)
+      AlgebraicGeometry.pullbackGlobalSections (puncturedClosedFibre A f).ι L.F₀ x₀)
     (n : ℤ) : (T.twistZ L hL n).Hom (T.twistZ L hL (n + 1)) :=
-  T.mulSectionTwistZ L hL (Scheme.Modules.unitHomEquivTop L.F x)
-    (Scheme.Modules.unitHomEquivTop L.F₀ x₀) (hcompat_of_eq_globalSectionsMap x x₀ hx) n
+  T.mulSectionTwistZ L hL (AlgebraicGeometry.Scheme.Modules.unitHomEquivTop L.F x)
+    (AlgebraicGeometry.Scheme.Modules.unitHomEquivTop L.F₀ x₀) (hcompat_of_eq_globalSectionsMap x x₀ hx) n
 
 /-! ### The section pair of the induction step -/
 
@@ -201,7 +201,7 @@ public theorem exists_sectionPair_nonvanishing_on_associatedPoints {A : Type u} 
     letI := hL.invertible_F
     ∃ (x : Γ(L.F, ⊤)) (x₀ : Γ(L.F₀, ⊤)),
       globalSectionsMap A f L x =
-          pullbackGlobalSections (puncturedClosedFibre A f).ι L.F₀ x₀ ∧
+          AlgebraicGeometry.pullbackGlobalSections (puncturedClosedFibre A f).ι L.F₀ x₀ ∧
         (Stacks.Divisors.associatedPoints T.F ∪
             Stacks.Divisors.associatedPoints
               (cokernel (smulPowHom T.F (scalarOnOpen A f ⊤) 1))) ⊆
@@ -223,7 +223,7 @@ public theorem exists_homUnit_nonvanishing_on_associatedPoints {A : Type u} [Com
     letI := hL.invertible_F
     ∃ (x : Γ(L.F, ⊤))
       (φ : (CoherentTriple.unit A f hL.isFTorsionFree_unitModule).Hom L),
-      φ.onPunctured = Scheme.Modules.unitHomEquivTop L.F x ∧
+      φ.onPunctured = AlgebraicGeometry.Scheme.Modules.unitHomEquivTop L.F x ∧
         (Stacks.Divisors.associatedPoints T.F ∪
             Stacks.Divisors.associatedPoints
               (cokernel (smulPowHom T.F (scalarOnOpen A f ⊤) 1))) ⊆

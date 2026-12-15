@@ -112,7 +112,7 @@ public theorem topologicalKrullDim_closure_singleton_eq (k : Type u) [Field k] {
     (p : Y ⟶ Spec (.of k)) [LocallyOfFiniteType p] (z : Y) :
     topologicalKrullDim (closure ({z} : Set Y)) =
       (relativeDimension (fieldChowSituation k).dimensionFunction p z).toNat := by
-  let _ : IsIntegral (integralComponentAt z).subscheme := isIntegral_integralComponentAt z
+  let _ : AlgebraicGeometry.IsIntegral (integralComponentAt z).subscheme := isIntegral_integralComponentAt z
   have hgen : (integralComponentAt z).subschemeι.base
       (genericPoint (integralComponentAt z).subscheme) = z := by
     simpa [genericPointOf] using genericPointOf_integralComponentAt z
@@ -138,7 +138,7 @@ private theorem topologicalKrullDim_eq_of_mem_irreducibleComponents (k : Type u)
   have hlocal : ∀ x : Y, topologicalKrullDimAt Y x = topologicalKrullDim (W : Set Y) := by
     intro x
     obtain ⟨V, hV, -, hdim⟩ :=
-      exists_mem_irreducibleComponents_topologicalKrullDim_eq_topologicalKrullDimAt k Y p x
+      AlgebraicGeometry.exists_mem_irreducibleComponents_topologicalKrullDim_eq_topologicalKrullDimAt k Y p x
     rw [← hdim]
     exact hEq V hV W W.property
   have hdimY : topologicalKrullDim Y = topologicalKrullDim (W : Set Y) := by
@@ -235,7 +235,7 @@ discrete valuation ring is equidimensional. -/
 private theorem equidimensional_fiber_closedPoint {Y : Scheme.{u}} (q : Y ⟶ Spec (.of R))
     [IrreducibleSpace Y] [LocallyOfFiniteType q] [Surjective q] :
     TopologicalSpace.Equidimensional (q.fiber (IsLocalRing.closedPoint R)) :=
-  specialFiber_equidimensional q
+  AlgebraicGeometry.specialFiber_equidimensional q
 
 /-- **Stacks Project, Tag 0B2J (equality of fibre dimensions).** The fibre over the closed point
 of such a morphism has the dimension of the fibre over the generic point. -/
@@ -248,7 +248,7 @@ private theorem topologicalKrullDim_fiber_closedPoint_eq_genericPoint {Y : Schem
       (⟨⊥, inferInstance⟩ : PrimeSpectrum R) :=
     genericPoint_eq_bot_primeSpectrum.trans (PrimeSpectrum.ext rfl)
   rw [hbot]
-  exact topologicalKrullDim_specialFiber_eq_genericFiber q
+  exact AlgebraicGeometry.topologicalKrullDim_specialFiber_eq_genericFiber q
 
 /-! ### The schematic closure of an integral subscheme of the generic fibre -/
 

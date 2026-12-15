@@ -47,9 +47,10 @@ only ever constrains the cancelled isomorphism after composing with `g_*(Θ♯)`
 * [Stacks Project, Definition 18.2.2 (Tag 04IC)](https://stacks.math.columbia.edu/tag/04IC)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe v₁ u₁ w₁ v₂ u₂ w₂ v₃ u₃ w₃
 
@@ -109,3 +110,4 @@ end TwoIso
 end AlgebraicGeometry.RingedToposHom
 
 end
+end Stacks

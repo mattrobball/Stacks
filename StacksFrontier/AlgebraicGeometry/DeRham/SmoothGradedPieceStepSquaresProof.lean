@@ -18,7 +18,7 @@ reduces `Stacks.DeRhamSmooth.StepSquares` to the square at the cut, proves that 
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry TopologicalSpace Opposite
-open RingedSpaceModuleAdjunction
+open _root_.Stacks.RingedSpaceModuleAdjunction
 open Stacks.DeRhamDirectImage
 
 universe u
@@ -48,7 +48,7 @@ theorem stepSquares_of_atCut [Smooth f]
                 (gradedTargetXIso f g k (0 + 1) (k + 1 + 0) (by omega)).inv =
         ((deRhamSmoothFiltration f g).filtration.obj (op (k : ℤ))).d
             ((k : ℕ) : ℤ) ((k + 1 + 0 : ℕ) : ℤ) ≫
-          (FilteredObject.grMapπ (FilteredObject.succHom (k : ℤ))
+          (CategoryTheory.FilteredObject.grMapπ (CategoryTheory.FilteredObject.succHom (k : ℤ))
               (deRhamSmoothFiltration f g)).f ((k + 1 + 0 : ℕ) : ℤ) ≫
             (gradedPieceXIsoGradedTargetX f g k 0).hom) :
     StepSquares f g :=
@@ -80,26 +80,26 @@ theorem filtrationXIsoCutWedgeSource_hom_comp_comp_d [Smooth f] (k : ℕ) :
               (gradedTargetXIso f g k (0 + 1) (k + 1 + 0) (by omega)).inv =
       ((deRhamSmoothFiltration f g).filtration.obj (op (k : ℤ))).d
           ((k : ℕ) : ℤ) ((k + 1 + 0 : ℕ) : ℤ) ≫
-        (FilteredObject.grMapπ (FilteredObject.succHom (k : ℤ))
+        (CategoryTheory.FilteredObject.grMapπ (CategoryTheory.FilteredObject.succHom (k : ℤ))
             (deRhamSmoothFiltration f g)).f ((k + 1 + 0 : ℕ) : ℤ) ≫
           (gradedPieceXIsoGradedTargetX f g k 0).hom := by
   have H1 := Stacks.CategoryTheory.comp_inv_comp_comp_smul_eq
       ((((Stacks.SheafOfModules.Tensor.sheafTensor.{u, u, u, u, u} ((TopCat.Sheaf.pullback
       CommRingCat.{u} (f ≫
       g).base).obj S.sheaf)).map (pulledBackFormsComparison f g k)).app
-      ((AlgebraicGeometry.SheafOfModules.deRhamComplex (Scheme.Hom.deRhamAlgebras (f ≫ g))
-      (AlgebraicGeometry.SheafOfModules.deRhamDifferential (Scheme.Hom.deRhamAlgebras (f ≫
+      ((AlgebraicGeometry.SheafOfModules.deRhamComplex (AlgebraicGeometry.Scheme.Hom.deRhamAlgebras (f ≫ g))
+      (AlgebraicGeometry.SheafOfModules.deRhamDifferential (AlgebraicGeometry.Scheme.Hom.deRhamAlgebras (f ≫
       g)))).X 0) ≫ Stacks.SheafOfModules.TensorRestrictScalars.laxComparison ((TopCat.Sheaf.pullback
       CommRingCat.{u} (f ≫
       g).base).obj S.sheaf) X.sheaf (AlgebraicGeometry.inverseImageStructureMap (f ≫ g))
-      ((pulledBackDifferentialsAlgebras f g).exteriorPower k) ((Scheme.Hom.deRhamAlgebras (f ≫
+      ((pulledBackDifferentialsAlgebras f g).exteriorPower k) ((AlgebraicGeometry.Scheme.Hom.deRhamAlgebras (f ≫
       g)).exteriorPower 0))) (filtrationXIsoCutWedgeSource f g k)
     _ _ _ _ (gradedTargetXToStepQuotient f g k 0) _ _ _ ((-1 : ℤ) ^ k)
     (cutSource_comp_cutWedgeSource_comp_mixedTensor_inv f g k) (cutSourceToTarget_comp_d f g k)
   have hL := AlgebraicGeometry.SheafOfModules.summandOfEq_d_comp_of_comp_eq_zero
-    (Scheme.Hom.deRhamAlgebras (f ≫ g))
-    (AlgebraicGeometry.SheafOfModules.deRhamDifferential (Scheme.Hom.deRhamAlgebras (f ≫ g)))
-    (pulledBackDifferentialsAlgebras f g) (Scheme.Hom.relativeDifferentialsShortComplex f g).f
+    (AlgebraicGeometry.Scheme.Hom.deRhamAlgebras (f ≫ g))
+    (AlgebraicGeometry.SheafOfModules.deRhamDifferential (AlgebraicGeometry.Scheme.Hom.deRhamAlgebras (f ≫ g)))
+    (pulledBackDifferentialsAlgebras f g) (AlgebraicGeometry.Scheme.Hom.relativeDifferentialsShortComplex f g).f
     (pulledBackDeRhamComplex f g) (Stacks.DeRhamPullback.deRhamPullbackChain f g)
     (pulledBackFormsComparison f g) (deRhamPullbackChain_f_eq_pulledBackFormsComparison_comp f g)
     k 0 k (Nat.add_zero k) _

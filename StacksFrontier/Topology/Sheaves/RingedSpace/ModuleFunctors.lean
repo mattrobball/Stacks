@@ -64,6 +64,7 @@ by the morphism of ringed spaces.
 
 @[expose] public section
 
+namespace Stacks
 universe u
 
 open CategoryTheory TopologicalSpace AlgebraicGeometry
@@ -185,3 +186,4 @@ noncomputable def pullbackComp {X Y Z : RingedSpace.{u}}
     (pullbackPushforwardAdjunction (f ≫ g))
     (((pullbackPushforwardAdjunction g).comp
       (pullbackPushforwardAdjunction f)).ofNatIsoRight (pushforwardComp f g).symm)
+end Stacks

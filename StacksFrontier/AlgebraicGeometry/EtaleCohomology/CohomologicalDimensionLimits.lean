@@ -106,13 +106,15 @@ those modules rather than inside it.
 * [Stacks Project, Tag 0DDD](https://stacks.math.columbia.edu/tag/0DDD)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits AlgebraicGeometry
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.AlgebraicGeometry
 
 universe u
 
 namespace AlgebraicGeometry.Scheme
+open scoped _root_.AlgebraicGeometry.Scheme
 
 variable {I : Type u} [Category.{u} I] [IsCofiltered I] (D : I ⥤ Scheme.{u})
   [∀ {i j : I} (a : i ⟶ j), IsAffineHom (D.map a)] (c : Cone D)
@@ -184,3 +186,4 @@ end Dimension
 end AlgebraicGeometry.Scheme
 
 end
+end Stacks

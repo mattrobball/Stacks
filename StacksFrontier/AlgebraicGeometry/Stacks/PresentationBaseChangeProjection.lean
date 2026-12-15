@@ -84,16 +84,18 @@ rewrite. In an abstract category the ordinary simp set applies.
 * [Stacks Project, Tag 04Y6](https://stacks.math.columbia.edu/tag/04Y6)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory Opposite
+open _root_.CategoryTheory Opposite
 
 namespace AlgebraicGeometry.Stack.GroupoidPresentation
+open scoped _root_.AlgebraicGeometry
 
 universe u w u₁ v₁
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
-variable {𝒳 𝒳' : CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS)}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
+variable {𝒳 𝒳' : CategoryTheory.CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS)}
 
 attribute [local implicit_reducible] liftedObjectSpace liftedSpace liftedFibredCategory
 
@@ -110,31 +112,31 @@ variable (P : GroupoidPresentation B S hS 𝒳.val) (g : 𝒳' ⟶ 𝒳)
 /-- The exchange of the two factors of `U' = U ×_𝒳 𝒳'`. -/
 noncomputable abbrev bcSwap :
     (baseChangedAtlasSquare P g).pt.val.obj ⥤
-      TwoFibreProductOver 𝒳'.val.p (objectStack P).val.p 𝒳.val.p
+      CategoryTheory.TwoFibreProductOver 𝒳'.val.p (objectStack P).val.p 𝒳.val.p
         g.hom.toFunctor (atlasMap P).hom.toFunctor :=
-  TwoFibreProductOver.swap (p𝒳 := (objectStack P).val.p) (p𝒴 := 𝒳'.val.p)
+  CategoryTheory.TwoFibreProductOver.swap (p𝒳 := (objectStack P).val.p) (p𝒴 := 𝒳'.val.p)
     (p𝒮 := 𝒳.val.p) (F := (atlasMap P).hom.toFunctor) (G := g.hom.toFunctor)
 
 /-- The category structure of the exchanged base-changed atlas; see the implementation notes. -/
 noncomputable local instance instCategoryBcSwapped :
     Category.{u, u + 1}
-      (TwoFibreProductOver 𝒳'.val.p (objectStack P).val.p 𝒳.val.p
+      (CategoryTheory.TwoFibreProductOver 𝒳'.val.p (objectStack P).val.p 𝒳.val.p
         g.hom.toFunctor (atlasMap P).hom.toFunctor) :=
-  TwoFibreProductOver.instCategory
+  CategoryTheory.TwoFibreProductOver.instCategory
 
 /-- The category structure of the pairs of points of `U'` composable over `𝒳'`; see the
 implementation notes. -/
 noncomputable local instance instCategoryBcComposable :
     Category.{u, u + 1}
-      (TwoFibreProductOver (baseChangedAtlasSquare P g).pt.val.p
-        (TwoFibreProductOver.structureFunctor 𝒳'.val.p (objectStack P).val.p 𝒳.val.p
+      (CategoryTheory.TwoFibreProductOver (baseChangedAtlasSquare P g).pt.val.p
+        (CategoryTheory.TwoFibreProductOver.structureFunctor 𝒳'.val.p (objectStack P).val.p 𝒳.val.p
           g.hom.toFunctor (atlasMap P).hom.toFunctor)
         𝒳'.val.p
-        (TwoFibreProductOver.snd (objectStack P).val.p 𝒳'.val.p 𝒳.val.p
+        (CategoryTheory.TwoFibreProductOver.snd (objectStack P).val.p 𝒳'.val.p 𝒳.val.p
           (atlasMap P).hom.toFunctor g.hom.toFunctor)
-        (TwoFibreProductOver.fst 𝒳'.val.p (objectStack P).val.p 𝒳.val.p
+        (CategoryTheory.TwoFibreProductOver.fst 𝒳'.val.p (objectStack P).val.p 𝒳.val.p
           g.hom.toFunctor (atlasMap P).hom.toFunctor)) :=
-  TwoFibreProductOver.instCategory
+  CategoryTheory.TwoFibreProductOver.instCategory
 
 /-- **The 1-morphism `U' ×_{𝒳'} U' ⟶ U ×_𝒳 U` of self-intersections underlying the arrow part of
 `pr`.** On a triple `(z₁, z₂, φ)` with `zᵢ = (uᵢ, xᵢ, ψᵢ)` it is `(u₁, u₂, ψ₁ ≫ g(φ) ≫ ψ₂⁻¹)`:
@@ -143,14 +145,14 @@ noncomputable def bcRelationFunctor :
     (SelfIntersection.relation B S hS (baseChangedAtlasSquare P g).pt 𝒳'
         (baseChangedAtlas P g).hom).val.obj ⥤
       (SelfIntersection.relation B S hS (objectStack P) 𝒳 (atlasMap P).hom).val.obj :=
-  TwoFibreProductOver.precomposeSnd
+  CategoryTheory.TwoFibreProductOver.precomposeSnd
       (pT := (baseChangedAtlasSquare P g).pt.val.p) (pℬ := 𝒳'.val.p)
-      (TwoFibreProductOver.snd (objectStack P).val.p 𝒳'.val.p 𝒳.val.p
+      (CategoryTheory.TwoFibreProductOver.snd (objectStack P).val.p 𝒳'.val.p 𝒳.val.p
         (atlasMap P).hom.toFunctor g.hom.toFunctor)
-      (TwoFibreProductOver.fst 𝒳'.val.p (objectStack P).val.p 𝒳.val.p
+      (CategoryTheory.TwoFibreProductOver.fst 𝒳'.val.p (objectStack P).val.p 𝒳.val.p
         g.hom.toFunctor (atlasMap P).hom.toFunctor)
       (bcSwap P g) rfl ⋙
-    TwoFibreProductOver.outerProjection (F := (atlasMap P).hom.toFunctor)
+    CategoryTheory.TwoFibreProductOver.outerProjection (F := (atlasMap P).hom.toFunctor)
       (G := g.hom.toFunctor) (H := (atlasMap P).hom.toFunctor) g.hom.w
 
 /-- The arrow part of `pr` is a 1-morphism over the big fppf site of `S`. -/
@@ -203,9 +205,9 @@ noncomputable def bcMiddleIso :
     (Functor.Fiber.mk (SelfIntersection.relation_obj_y (bcRelationFunctor_obj_over_fst P g x)) :
         (objectStack P).val.p.Fiber x.base) ≅
       Functor.Fiber.mk (SelfIntersection.relation_obj_x (bcRelationFunctor_obj_over_snd P g x)) :=
-  Functor.Fiber.isoMk
+  CategoryTheory.Functor.Fiber.isoMk
     ((baseChangedAtlasSquare P g).fst.hom.toFunctor.mapIso x.iso)
-    (TwoFibreProductOver.isHomLift_a x.iso.hom (𝟙 x.base) x.vertical)
+    (CategoryTheory.TwoFibreProductOver.isHomLift_a x.iso.hom (𝟙 x.base) x.vertical)
 
 /-- **The image under `pr` of a composable pair of arrows of `R'`**, a composable pair of arrows
 of `R`. -/
@@ -233,7 +235,7 @@ theorem composition_obj_prComposable :
       (bcRelationFunctor P g).obj
         ((SelfIntersection.composition B S hS (baseChangedAtlasSquare P g).pt 𝒳'
           (baseChangedAtlas P g).hom).toFunctor.obj x) := by
-  refine TwoFibreProductOver.ext_of_heq_iso rfl rfl rfl (heq_of_eq (Iso.ext ?_))
+  refine CategoryTheory.TwoFibreProductOver.ext_of_heq_iso rfl rfl rfl (heq_of_eq (Iso.ext ?_))
   have hw : (atlasMap P).hom.toFunctor.map x.iso.hom.a ≫ x.y.x.iso.hom =
       x.x.y.iso.hom ≫ g.hom.toFunctor.map x.iso.hom.b := x.iso.hom.w
   have hwkey : x.x.y.iso.inv ≫ (atlasMap P).hom.toFunctor.map x.iso.hom.a ≫ x.y.x.iso.hom =
@@ -273,11 +275,11 @@ section Maps
 variable {U' R' : AlgebraicSpaces B S hS}
 variable
   (eU' : StacksRepresentableCFG.EquivalenceOver
-    (baseChangedAtlasSquare P g).pt.val.p (presheafOfCategories (U'.obj ⋙ typeToCat)).p)
+    (baseChangedAtlasSquare P g).pt.val.p (CategoryTheory.presheafOfCategories (U'.obj ⋙ typeToCat)).p)
   (eR' : StacksRepresentableCFG.EquivalenceOver
     (SelfIntersection.relation B S hS (baseChangedAtlasSquare P g).pt 𝒳'
       (baseChangedAtlas P g).hom).val.p
-    (presheafOfCategories (R'.obj ⋙ typeToCat)).p)
+    (CategoryTheory.presheafOfCategories (R'.obj ⋙ typeToCat)).p)
 
 /-- **The map `U' ⟶ U` on object spaces**, named through Stacks 04SW by the projection
 `U ×_𝒳 𝒳' ⟶ 𝒮_U`. -/
@@ -302,8 +304,8 @@ named by its projection. -/
 theorem prObjects_app_sectionOfObj {W : BigFppfOver B S hS}
     (z : (baseChangedAtlasSquare P g).pt.val.obj)
     (hz : (baseChangedAtlasSquare P g).pt.val.p.obj z = W) :
-    (prObjects P g eU').app (op W) (PresheafOfCategories.sectionOfObj eU' z hz) =
-      PresheafOfCategories.sectionOfObj (atlasObjectEquivalence P)
+    (prObjects P g eU').app (op W) (CategoryTheory.PresheafOfCategories.sectionOfObj eU' z hz) =
+      CategoryTheory.PresheafOfCategories.sectionOfObj (atlasObjectEquivalence P)
         ((baseChangedAtlasSquare P g).fst.hom.toFunctor.obj z)
         ((Functor.congr_obj (baseChangedAtlasSquare P g).fst.hom.w z).trans hz) :=
   morphismSpaceEquiv_app_sectionOfObj B S hS _ _ _ _ eU' (atlasObjectEquivalence P) _ z hz
@@ -315,8 +317,8 @@ theorem prArrows_app_sectionOfObj {W : BigFppfOver B S hS}
       (baseChangedAtlas P g).hom).val.obj)
     (hz : (SelfIntersection.relation B S hS (baseChangedAtlasSquare P g).pt 𝒳'
       (baseChangedAtlas P g).hom).val.p.obj z = W) :
-    (prArrows P g eR').app (op W) (PresheafOfCategories.sectionOfObj eR' z hz) =
-      PresheafOfCategories.sectionOfObj (atlasRelationEquivalence P)
+    (prArrows P g eR').app (op W) (CategoryTheory.PresheafOfCategories.sectionOfObj eR' z hz) =
+      CategoryTheory.PresheafOfCategories.sectionOfObj (atlasRelationEquivalence P)
         ((bcRelationFunctor P g).obj z)
         ((Functor.congr_obj (bcRelationFunctor_comp P g) z).trans hz) :=
   morphismSpaceEquiv_app_sectionOfObj B S hS _ _ _ _ eR' (atlasRelationEquivalence P) _ z hz
@@ -328,8 +330,8 @@ theorem source_hom_sectionOfObj
     {W : BigFppfOver B S hS}
     (h : (SelfIntersection.relation B S hS (objectStack P) 𝒳 (atlasMap P).hom).val.p.obj r = W) :
     P.groupoid.source.hom.app (op W)
-        (PresheafOfCategories.sectionOfObj (atlasRelationEquivalence P) r h) =
-      PresheafOfCategories.sectionOfObj (atlasObjectEquivalence P) r.y
+        (CategoryTheory.PresheafOfCategories.sectionOfObj (atlasRelationEquivalence P) r h) =
+      CategoryTheory.PresheafOfCategories.sectionOfObj (atlasObjectEquivalence P) r.y
         (SelfIntersection.relation_obj_y h) := by
   rw [← relationSourceMap_atlasRelationEquivalence P]
   exact SelfIntersection.relationSourceMap_sectionOfObj (atlasObjectEquivalence P)
@@ -342,8 +344,8 @@ theorem target_hom_sectionOfObj
     {W : BigFppfOver B S hS}
     (h : (SelfIntersection.relation B S hS (objectStack P) 𝒳 (atlasMap P).hom).val.p.obj r = W) :
     P.groupoid.target.hom.app (op W)
-        (PresheafOfCategories.sectionOfObj (atlasRelationEquivalence P) r h) =
-      PresheafOfCategories.sectionOfObj (atlasObjectEquivalence P) r.x
+        (CategoryTheory.PresheafOfCategories.sectionOfObj (atlasRelationEquivalence P) r h) =
+      CategoryTheory.PresheafOfCategories.sectionOfObj (atlasObjectEquivalence P) r.x
         (SelfIntersection.relation_obj_x h) := by
   rw [← relationTargetMap_atlasRelationEquivalence P]
   exact SelfIntersection.relationTargetMap_sectionOfObj (atlasObjectEquivalence P)
@@ -354,7 +356,7 @@ theorem prArrows_source {W : BigFppfOver B S hS} (a : R'.obj.obj (op W)) :
     P.groupoid.source.hom.app (op W) ((prArrows P g eR').app (op W) a) =
       (prObjects P g eU').app (op W)
         ((SelfIntersection.relationSourceMap eU' eR').app (op W) a) := by
-  obtain ⟨z, hz, hzs⟩ := PresheafOfCategories.exists_sectionOfObj eR' a
+  obtain ⟨z, hz, hzs⟩ := CategoryTheory.PresheafOfCategories.exists_sectionOfObj eR' a
   subst hzs
   exact ((congrArg (fun y => P.groupoid.source.hom.app (op W) y)
       (prArrows_app_sectionOfObj P g eR' z hz)).trans
@@ -368,7 +370,7 @@ theorem prArrows_target {W : BigFppfOver B S hS} (a : R'.obj.obj (op W)) :
     P.groupoid.target.hom.app (op W) ((prArrows P g eR').app (op W) a) =
       (prObjects P g eU').app (op W)
         ((SelfIntersection.relationTargetMap eU' eR').app (op W) a) := by
-  obtain ⟨z, hz, hzs⟩ := PresheafOfCategories.exists_sectionOfObj eR' a
+  obtain ⟨z, hz, hzs⟩ := CategoryTheory.PresheafOfCategories.exists_sectionOfObj eR' a
   subst hzs
   exact ((congrArg (fun y => P.groupoid.target.hom.app (op W) y)
       (prArrows_app_sectionOfObj P g eR' z hz)).trans
@@ -409,7 +411,7 @@ theorem prArrows_compositionLaw {W : BigFppfOver B S hS} (a b : R'.obj.obj (op W
     (SelfIntersection.isFiberedInSetoids_source eU') ⟨(a, b), h⟩ x rfl e₁ e₂
   have hLHS : P.groupoid.toGroupoidInFunctors.compose (op x.base)
         ((prArrows P g eR').app (op x.base) a) ((prArrows P g eR').app (op x.base) b) h₂ =
-      PresheafOfCategories.sectionOfObj (atlasRelationEquivalence P)
+      CategoryTheory.PresheafOfCategories.sectionOfObj (atlasRelationEquivalence P)
         ((SelfIntersection.composition B S hS (objectStack P) 𝒳
           (atlasMap P).hom).toFunctor.obj (prComposable P g x))
         (SelfIntersection.composition_obj_over rfl) :=
@@ -483,3 +485,4 @@ end Maps
 end AlgebraicGeometry.Stack.GroupoidPresentation
 
 end
+end Stacks

@@ -50,7 +50,7 @@ condition, which are definitionally equal only at default transparency. The stat
 @[expose] public noncomputable section
 
 open CategoryTheory Limits AlgebraicGeometry MonoidalCategory CategoryTheory.Sheaf
-open AlgebraicGeometry.SheafOfModules Stacks.Sheaves.RingedToposModules
+open _root_.Stacks.AlgebraicGeometry.SheafOfModules Stacks.Sheaves.RingedToposModules
 open Stacks.Sheaves.ToposPullback Stacks.Sheaves.ToposPushforward
 open Stacks.PresheafOfModules.ChangeOfRings
 
@@ -106,7 +106,7 @@ section Step2
 
 universe w' v' u'
 
-variable {X : RingedSite.{u, v, w}} {Y : RingedSite.{u', v', w'}}
+variable {X : AlgebraicGeometry.RingedSite.{u, v, w}} {Y : AlgebraicGeometry.RingedSite.{u', v', w'}}
   [X.J.HasSheafCompose (forget₂ CommRingCat.{w} RingCat.{w})]
   [Y.J.HasSheafCompose (forget₂ CommRingCat.{w'} RingCat.{w'})]
   [X.J.HasSheafCompose (forget RingCat.{w})] [Y.J.HasSheafCompose (forget RingCat.{w'})]
@@ -157,7 +157,7 @@ theorem pullbackTensorStep2_apply_coe_eq_tensorSectionPairing_comp
       (pushforwardModules f).obj N) :
     (pullbackTensorStep2 f F G N g).val =
       tensorSectionPairing F G ≫
-        (moduleSheafFunctor (Stacks.SheafOfModules.Tensor.ringSheaf Y.O)).map g :=
+        (CategoryTheory.Sheaf.moduleSheafFunctor (Stacks.SheafOfModules.Tensor.ringSheaf Y.O)).map g :=
   ((congrArg (fun t ↦ ((bilinearEquivTensorSheafHom
               (hA := (Stacks.SheafOfModules.Tensor.ringSheaf Y.O).property) (F := F) (G := G)
               (N := (pushforwardModules f).obj N)).symm t).val)
@@ -165,7 +165,7 @@ theorem pullbackTensorStep2_apply_coe_eq_tensorSectionPairing_comp
         (congrArg Subtype.val (bilinearEquivTensorSheafHom_symm_naturality
           (hA := (Stacks.SheafOfModules.Tensor.ringSheaf Y.O).property) (F := F) (G := G)
           (𝟙 _) g))).trans
-    (congrArg (fun p ↦ p ≫ (moduleSheafFunctor
+    (congrArg (fun p ↦ p ≫ (CategoryTheory.Sheaf.moduleSheafFunctor
         (Stacks.SheafOfModules.Tensor.ringSheaf Y.O)).map g)
       (bilinearEquivTensorSheafHom_symm_id_coe
         (hA := (Stacks.SheafOfModules.Tensor.ringSheaf Y.O).property) (F := F) (G := G)))
@@ -176,9 +176,9 @@ bilinear pairing `q`, restricted along the sheafification unit of the tensor pro
 `Stacks.SheafOfModules.tensorHomOfPairing` of `q`: the morphism out of the objectwise tensor
 product which takes a pure tensor to the value of `q`. -/
 theorem unit_comp_pullbackTensorStep2_symm_apply_val
-    (q : { q : moduleSheaf (Stacks.SheafOfModules.Tensor.ringSheaf Y.O) F ⨯
-          moduleSheaf (Stacks.SheafOfModules.Tensor.ringSheaf Y.O) G ⟶
-          moduleSheaf (Stacks.SheafOfModules.Tensor.ringSheaf Y.O)
+    (q : { q : CategoryTheory.Sheaf.moduleSheaf (Stacks.SheafOfModules.Tensor.ringSheaf Y.O) F ⨯
+          CategoryTheory.Sheaf.moduleSheaf (Stacks.SheafOfModules.Tensor.ringSheaf Y.O) G ⟶
+          CategoryTheory.Sheaf.moduleSheaf (Stacks.SheafOfModules.Tensor.ringSheaf Y.O)
             ((pushforwardModules f).obj N) //
         IsBilinearPairing (Stacks.SheafOfModules.Tensor.ringSheaf Y.O) q }) :
     (Stacks.SheafOfModules.Tensor.sheafificationForgetAdjunction Y.O).unit.app (F.val ⊗ G.val) ≫

@@ -77,15 +77,17 @@ assumed.
 * [Stacks Project, Tag 0AIR](https://stacks.math.columbia.edu/tag/0AIR)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory Opposite
+open _root_.CategoryTheory Opposite
 
 universe u
 
 namespace AlgebraicGeometry.FormalSpace
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- The fppf sheaf condition on the functor of points of a formal scheme, over any base, follows
 from the sheaf condition for the fpqc topology on the category of all schemes, which is the
@@ -96,7 +98,7 @@ schemes, and `AlgebraicGeometry.BigFppfOver.toScheme` is compatible preserving, 
 condition restricts along it; the lift of the values is harmless because `ULift.up` is a
 bijection commuting with the restriction maps. -/
 theorem isFppfSheafFormalSchemePoints_of_isSheaf_fpqcTopology (X : FormalScheme.{u})
-    (hX : Presieve.IsSheaf Scheme.fpqcTopology.{u} (formalSchemePoints X)) :
+    (hX : Presieve.IsSheaf AlgebraicGeometry.Scheme.fpqcTopology.{u} (formalSchemePoints X)) :
     IsFppfSheafFormalSchemePoints B S hS X := by
   rw [isFppfSheafFormalSchemePoints_iff]
   refine Presieve.isSheaf_of_nat_equiv
@@ -115,7 +117,7 @@ about the category of all schemes alone, so discharging it once gives the condit
 a hypothesis in `StacksFrontier.AlgebraicGeometry.FormalSpace.FormalSchemeComparison` for every
 base scheme at once. -/
 theorem isFppfSheafFormalSchemePoints_of_exists_isAmalgamation_scheme (X : FormalScheme.{u})
-    (hglue : ∀ (T : Scheme.{u}) (R : Sieve T), R ∈ Scheme.fpqcTopology.{u} T →
+    (hglue : ∀ (T : AlgebraicGeometry.Scheme.{u}) (R : Sieve T), R ∈ AlgebraicGeometry.Scheme.fpqcTopology.{u} T →
       ∀ x : Presieve.FamilyOfElements (formalSchemePoints X) R.arrows,
         x.Compatible → ∃ t, x.IsAmalgamation t) :
     IsFppfSheafFormalSchemePoints B S hS X :=
@@ -130,7 +132,7 @@ The functor of points of a scheme seen as a formal scheme is the presheaf it rep
 fpqc topology is subcanonical, which is
 `AlgebraicGeometry.isSheaf_fpqcTopology_formalSchemePoints_of_iso`. -/
 @[stacks 0AIR "the functor of points is an fppf sheaf, for a formal scheme that is a scheme"]
-theorem isFppfSheafFormalSchemePoints_of_iso {X : FormalScheme.{u}} {Z : Scheme.{u}}
+theorem isFppfSheafFormalSchemePoints_of_iso {X : FormalScheme.{u}} {Z : AlgebraicGeometry.Scheme.{u}}
     (e : X ≅ schemeToFormalScheme.obj Z) : IsFppfSheafFormalSchemePoints B S hS X :=
   isFppfSheafFormalSchemePoints_of_isSheaf_fpqcTopology B S hS X
     (isSheaf_fpqcTopology_formalSchemePoints_of_iso e)
@@ -139,13 +141,13 @@ theorem isFppfSheafFormalSchemePoints_of_iso {X : FormalScheme.{u}} {Z : Scheme.
 `AlgebraicGeometry.FormalSpace.FppfSheaf B S hS`, the category in which formal algebraic spaces
 over `S` live. This is the object the comparison of Stacks 0AIR is about, available here with no
 hypothesis assumed. -/
-noncomputable def formalSchemeFppfSheafOfIso {X : FormalScheme.{u}} {Z : Scheme.{u}}
+noncomputable def formalSchemeFppfSheafOfIso {X : FormalScheme.{u}} {Z : AlgebraicGeometry.Scheme.{u}}
     (e : X ≅ schemeToFormalScheme.obj Z) : FppfSheaf B S hS :=
   formalSchemeFppfSheaf B S hS X (isFppfSheafFormalSchemePoints_of_iso B S hS e)
 
 /-- The underlying presheaf of that fppf sheaf is the functor of points. -/
 @[simp]
-theorem formalSchemeFppfSheafOfIso_obj {X : FormalScheme.{u}} {Z : Scheme.{u}}
+theorem formalSchemeFppfSheafOfIso_obj {X : FormalScheme.{u}} {Z : AlgebraicGeometry.Scheme.{u}}
     (e : X ≅ schemeToFormalScheme.obj Z) :
     (formalSchemeFppfSheafOfIso B S hS e).obj = formalSchemeFppfPresheaf B S hS X :=
   rfl
@@ -199,3 +201,4 @@ theorem hom_map_formalSchemePointsFppfSheafFunctor {X Y : FormalScheme.{u}} (f :
 end AlgebraicGeometry.FormalSpace
 
 end
+end Stacks

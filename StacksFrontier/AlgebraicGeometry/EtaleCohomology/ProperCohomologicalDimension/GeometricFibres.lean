@@ -44,8 +44,8 @@ field `Ω`, the base change of `X` to an algebraic closure of `Ω` is a universa
 -/
 
 attribute [local instance high]
-  AlgebraicGeometry.Scheme.hasSheafify_smallEtaleTopology
-  AlgebraicGeometry.Scheme.wEqualsLocallyBijective_smallEtaleTopology
+  Stacks.AlgebraicGeometry.Scheme.hasSheafify_smallEtaleTopology
+  Stacks.AlgebraicGeometry.Scheme.wEqualsLocallyBijective_smallEtaleTopology
 
 @[expose] public noncomputable section
 
@@ -71,7 +71,7 @@ theorem topologicalKrullDim_le_of_forall_topologicalKrullDimAt_fiber_le {X : Sch
     (Homeomorph.Set.univ X).symm.trans (Homeomorph.setCongr hset.symm)
   rw [← TopologicalSpace.topologicalKrullDimAt_eq_localKrullDim,
     topologicalKrullDimAt_eq_of_homeomorph e x]
-  exact (topologicalKrullDimAt_fiber_asFiber_eq_preimage π x).symm.trans_le (h x)
+  exact (AlgebraicGeometry.topologicalKrullDimAt_fiber_asFiber_eq_preimage π x).symm.trans_le (h x)
 
 /-- **A geometric fibre of a morphism whose fibres have dimension at most `N` has dimension at most
 `N`.** For `p : S ⟶ T` locally of finite type and `y : Spec Ω ⟶ T` with `Ω` a field, the base
@@ -79,10 +79,10 @@ change `S ×_T Spec Ω` has dimension at most `N` if every fibre of `p` does. -/
 theorem topologicalKrullDim_pullback_le_of_fiber {S T : Scheme.{u}} (p : S ⟶ T)
     [LocallyOfFiniteType p] (N : WithBot ℕ∞) (hN : ∀ t : T, topologicalKrullDim (p.fiber t) ≤ N)
     {Ω : Type u} [Field Ω] (y : Spec (.of Ω) ⟶ T) :
-    topologicalKrullDim ↥(pullback p y) ≤ N := by
+    topologicalKrullDim ↥(Limits.pullback p y) ≤ N := by
   refine topologicalKrullDim_le_of_forall_topologicalKrullDimAt_fiber_le (pullback.snd p y) N
     fun x ↦ ?_
-  rw [topologicalKrullDimAt_fiber_eq_of_isPullback (IsPullback.of_hasPullback p y) x]
+  rw [AlgebraicGeometry.topologicalKrullDimAt_fiber_eq_of_isPullback (IsPullback.of_hasPullback p y) x]
   exact (topologicalKrullDimAt_le_topologicalKrullDim _).trans (hN _)
 
 /-- The residue geometric points of a scheme, as points of its small étale site relative to the
@@ -90,13 +90,13 @@ coefficient universe. -/
 abbrev residueGeometricPoints (X : Scheme.{u}) :
     ObjectProperty (GrothendieckTopology.Point.{max (u + 1) v} X.smallEtaleTopology) :=
   ObjectProperty.ofObj
-    (fun x : X ↦ (Scheme.pointSmallEtale (residueGeometricPoint X x)).ulift.{max (u + 1) v})
+    (fun x : X ↦ (CategoryTheory.GrothendieckTopology.Point.ulift.{max (u + 1) v} (Scheme.pointSmallEtale (residueGeometricPoint X x))))
 
 /-- The residue geometric points of a scheme form a conservative family of points of its small
 étale site. -/
 theorem isConservativeFamilyOfPoints_residueGeometricPoints (X : Scheme.{u}) :
     (residueGeometricPoints.{u, v} X).IsConservativeFamilyOfPoints :=
-  Scheme.isConservative_pointSmallEtale_ulift.{v, u} (residueGeometricPoint X)
+  AlgebraicGeometry.Scheme.isConservative_pointSmallEtale_ulift.{v, u} (residueGeometricPoint X)
     (Set.eq_univ_of_forall fun x ↦ Set.mem_iUnion.2
       ⟨x, default, residueGeometricPoint_apply X x default⟩)
 
@@ -104,7 +104,7 @@ theorem isConservativeFamilyOfPoints_residueGeometricPoints (X : Scheme.{u}) :
 whose stalks at the residue geometric points vanish is zero. -/
 theorem isZero_of_forall_isZero_sheafFiber_residueGeometricPoint {T : Scheme.{u}}
     (G : Sheaf T.smallEtaleTopology AddCommGrpCat.{max (u + 1) v})
-    (h : ∀ t : T, IsZero ((((pointSmallEtale (residueGeometricPoint T t)).ulift.{max (u + 1) v}
+    (h : ∀ t : T, IsZero ((((CategoryTheory.GrothendieckTopology.Point.ulift.{max (u + 1) v} (pointSmallEtale (residueGeometricPoint T t)))
       ).sheafFiber (A := AddCommGrpCat.{max (u + 1) v})).obj G)) :
     IsZero G := by
   have hiso : IsIso (0 : G ⟶ 0) := by
@@ -136,7 +136,7 @@ theorem isZero_rightDerived_etaleAbelianDirectImage_of_geometricFibres
     IsZero (((etaleAbelianDirectImage.{u, v} p).rightDerived q).obj F) := by
   refine isZero_of_forall_isZero_sheafFiber_residueGeometricPoint.{u, v} _ fun t ↦ ?_
   let y := residueGeometricPoint T t
-  have hsub := habs _ (pullback p y) (pullback.snd p y)
+  have hsub := habs _ (Limits.pullback p y) (pullback.snd p y)
     (topologicalKrullDim_pullback_le_of_fiber p N hN y)
     ((etaleAbelianInverseImage.{u, v} (pullback.fst p y)).obj F)
     (torsionSheafProperty_etaleAbelianInverseImage.{u, v} _ F hF) q hq
@@ -162,12 +162,12 @@ theorem subsingleton_sheafH_of_isSepClosed_of_isAlgClosed
     Subsingleton (Sheaf.H.{max (u + 1) v} G q) := by
   let g : Spec (.of (AlgebraicClosure Ω)) ⟶ Spec (.of Ω) :=
     Spec.map (CommRingCat.ofHom (algebraMap Ω (AlgebraicClosure Ω)))
-  have hg : UniversalHomeomorphism (pullback.fst π g) :=
+  have hg : AlgebraicGeometry.UniversalHomeomorphism (pullback.fst π g) :=
     ⟨MorphismProperty.of_isPullback (IsPullback.of_hasPullback π g).flip
-      (inferInstance : UniversalHomeomorphism g).universally_isHomeomorph⟩
+      (inferInstance : AlgebraicGeometry.UniversalHomeomorphism g).universally_isHomeomorph⟩
   have hhomeo : IsHomeomorph (pullback.fst π
       g).base := MorphismProperty.universally_le _ _ hg.universally_isHomeomorph
-  have hsub := hac (AlgebraicClosure Ω) (pullback π g) (pullback.snd π g)
+  have hsub := hac (AlgebraicClosure Ω) (Limits.pullback π g) (pullback.snd π g)
     (hhomeo.topologicalKrullDim_eq.trans_le hX)
     ((etaleAbelianInverseImage.{u, v} (pullback.fst π g)).obj G)
     (torsionSheafProperty_etaleAbelianInverseImage.{u, v} _ G hG) q hq

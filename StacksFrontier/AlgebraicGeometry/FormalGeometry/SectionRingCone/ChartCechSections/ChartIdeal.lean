@@ -42,12 +42,12 @@ open AlgebraicGeometry CategoryTheory CategoryTheory.Limits MonoidalCategory Opp
 open Stacks.TensorPowers (natTensorPow)
 open Stacks.GradedSections (powSections sectionRing)
 open Stacks.AmpleFiniteAvoidance (nvOpen grading)
-open AlgebraicGeometry.ProjectiveSpectrum.Proj (integerGrading)
+open _root_.Stacks.AlgebraicGeometry.ProjectiveSpectrum.Proj (integerGrading)
 open Stacks.SectionRingProjQuasicoherent (unitSec)
 
-open Deformation.Artin.SectionsSheaf (modulesHom_app_presheaf_map)
+open _root_.Stacks.Deformation.Artin.SectionsSheaf (modulesHom_app_presheaf_map)
 
-attribute [local instance] instVAddNatIntGradedLocalizedModule
+attribute [local instance] Stacks.instVAddNatIntGradedLocalizedModule
 
 attribute [local instance] Stacks.SheafOfModules.monoidalCategoryPresheafOfModules
   Stacks.SheafOfModules.symmetricCategoryPresheafOfModules
@@ -67,7 +67,7 @@ namespace Stacks.Algebraization.SectionRingCone
 
 variable {X : Scheme.{u}} (L : X.Modules) [Stacks.Ample.IsInvertibleModule X L]
   (hL : Stacks.Ample.IsAmple X L) {d : ℕ} (hd : 0 < d) (a : powSections L d)
-  (t : powSections L 1) {k : ℕ} {c : sectionRing L} (hc : c ∈ grading L k) (hk : 1 + k = d)
+  (t : powSections L 1) {k : ℕ} {c : sectionRing L} (hc : c ∈ AmpleFiniteAvoidance.grading L k) (hk : 1 + k = d)
   (hac : DirectSum.of (powSections L) 1 t * c = DirectSum.of (powSections L) d a)
 
 /-- The image `f ∈ A₁` of a global section `s` of `L`. -/
@@ -78,15 +78,15 @@ include hc hk in
 omit [Stacks.Ample.IsInvertibleModule X L] in
 /-- `f c` has the degree of `a`. -/
 theorem sectionDegreeOne_mul_mem (s : Γ(L, ⊤)) :
-    sectionDegreeOne L s * c ∈ grading L (1 • d) := by
+    sectionDegreeOne L s * c ∈ AmpleFiniteAvoidance.grading L (1 • d) := by
   rw [one_smul, ← hk]
   exact SetLike.mul_mem_graded (Stacks.ExternalGrading.of_mem_summand 1 _) hc
 
 /-- **The local equation of `Z(s)` on `X_a`**: the degree-zero fraction `f c / a`, which is `s`
 divided by the trivialization `t` of `L` on `X_a`. -/
-def chartEquation (s : Γ(L, ⊤)) : HomogeneousLocalization.Away (grading L)
+def chartEquation (s : Γ(L, ⊤)) : HomogeneousLocalization.Away (AmpleFiniteAvoidance.grading L)
     (DirectSum.of (powSections L) d a) :=
-  HomogeneousLocalization.Away.mk (grading L) (Stacks.ExternalGrading.of_mem_summand d a) 1
+  HomogeneousLocalization.Away.mk (AmpleFiniteAvoidance.grading L) (Stacks.ExternalGrading.of_mem_summand d a) 1
     (sectionDegreeOne L s * c) (sectionDegreeOne_mul_mem L hc hk s)
 
 /-- The local equation, as a fraction of the localization. -/
@@ -101,8 +101,8 @@ theorem chartEquation_val (s : Γ(L, ⊤)) :
 abbrev chartMap (e : ℕ) (σ : Γ(natTensorPow L e, nvOpen L a)) :
     LocalizedModule.Away (DirectSum.of (powSections L) d a) (sectionRing L) :=
   (chartSectionsEquiv L hL hd a e σ :
-    Stacks.GradedLocalization.gradedPiece (grading L)
-      (integerGrading (S := sectionRing L) (grading L)) (DirectSum.of (powSections L) d a)
+    Stacks.GradedLocalization.gradedPiece (AmpleFiniteAvoidance.grading L)
+      (integerGrading (S := sectionRing L) (AmpleFiniteAvoidance.grading L)) (DirectSum.of (powSections L) d a)
       (e : ℤ))
 
 /-- The chart comparison is injective. -/
@@ -128,7 +128,7 @@ include hL hd hc hk hac in
 sections of `L^{⊗ 1}` over `X_a`. -/
 theorem bijective_smul_unitSec :
     Function.Bijective (fun r : Γ(X, nvOpen L a) => r • unitSec t (nvOpen L a)) := by
-  obtain ⟨hmem, hinj, hsurj⟩ := bijective_smul_mk_degreeOne (𝒜 := grading L)
+  obtain ⟨hmem, hinj, hsurj⟩ := bijective_smul_mk_degreeOne (𝒜 := AmpleFiniteAvoidance.grading L)
     (Stacks.ExternalGrading.of_mem_summand d a) (Stacks.ExternalGrading.of_mem_summand 1 t) hc hk
     hac
   have hχ : ∀ r : Γ(X, nvOpen L a), chartMap L hL hd a 1 (r • unitSec t (nvOpen L a)) =
@@ -261,9 +261,9 @@ include hd in
 /-- If `A₀ ^ M' x = f ^ (n+1) y` with `A₀ ∈ A_d`, `f ∈ A₁` and `x ∈ A_i`, then
 `A₀ ^ (M' + n + 1) x` is `f ^ (n+1)` times a homogeneous element of the complementary degree. -/
 theorem exists_mem_grading_pow_mul_eq {f A₀ x y : sectionRing L} {i M' n : ℕ}
-    (hA₀ : A₀ ∈ grading L d) (hf : f ∈ grading L 1) (hx : x ∈ grading L i)
+    (hA₀ : A₀ ∈ AmpleFiniteAvoidance.grading L d) (hf : f ∈ AmpleFiniteAvoidance.grading L 1) (hx : x ∈ AmpleFiniteAvoidance.grading L i)
     (hy : A₀ ^ M' * x = f ^ (n + 1) * y) :
-    ∃ y' ∈ grading L (i + (M' + (n + 1)) * d - (n + 1)),
+    ∃ y' ∈ AmpleFiniteAvoidance.grading L (i + (M' + (n + 1)) * d - (n + 1)),
       f ^ (n + 1) * y' = A₀ ^ (M' + (n + 1)) * x := by
   set M'' := M' + (n + 1)
   set D := i + M'' * d
@@ -272,16 +272,16 @@ theorem exists_mem_grading_pow_mul_eq {f A₀ x y : sectionRing L} {i M' n : ℕ
       calc n + 1 ≤ M'' := by omega
         _ ≤ M'' * d := Nat.le_mul_of_pos_right _ hd
     omega
-  have hax : A₀ ^ M'' * x ∈ grading L D := by
+  have hax : A₀ ^ M'' * x ∈ AmpleFiniteAvoidance.grading L D := by
     rw [show D = M'' * d + i by ring]
     exact SetLike.mul_mem_graded (by simpa using SetLike.pow_mem_graded M'' hA₀) hx
   have e1 : A₀ ^ M'' * x = f ^ (n + 1) * (A₀ ^ (n + 1) * y) := by
     rw [show M'' = (n + 1) + M' by omega, pow_add, mul_assoc, hy]
     ring
-  refine ⟨_, SetLike.coe_mem (DirectSum.decompose (grading L) (A₀ ^ (n + 1) * y) (D - (n + 1))),
+  refine ⟨_, SetLike.coe_mem (DirectSum.decompose (AmpleFiniteAvoidance.grading L) (A₀ ^ (n + 1) * y) (D - (n + 1))),
     ?_⟩
   rw [← DirectSum.decompose_of_mem_same _ hax, e1,
-    DirectSum.coe_decompose_mul_of_left_mem_of_le (grading L)
+    DirectSum.coe_decompose_mul_of_left_mem_of_le (AmpleFiniteAvoidance.grading L)
       (by simpa using SetLike.pow_mem_graded (n + 1) hf) hD]
 
 include hc hk hac in
@@ -294,10 +294,10 @@ theorem exists_eq_chartEquation_pow_smul_of_chartQuotientReduction_eq_zero (s : 
       σ = chartFunctionsEquiv L hL hd a (chartEquation L a hc hk s) ^ (n + 1) • σ' := by
   set f := sectionDegreeOne L s
   set A₀ := DirectSum.of (powSections L) d a
-  have hA₀ : A₀ ∈ grading L d := Stacks.ExternalGrading.of_mem_summand d a
+  have hA₀ : A₀ ∈ AmpleFiniteAvoidance.grading L d := Stacks.ExternalGrading.of_mem_summand d a
   set g := (Stacks.LocalCohomology.powerQuotientShortComplex f
     (sectionRingModule (L := L)) (n + 1)).g
-  obtain ⟨N, i, x, hi, hx, hχ⟩ := exists_mk_of_mem_gradedPiece (grading L) hA₀
+  obtain ⟨N, i, x, hi, hx, hχ⟩ := exists_mk_of_mem_gradedPiece (AmpleFiniteAvoidance.grading L) hA₀
     (Int.natCast_nonneg m) (chartSectionsEquiv L hL hd a m σ).property
   have h0 : LocalizedModule.mk (g x) (⟨A₀ ^ N, N, rfl⟩ : Submonoid.powers A₀) = 0 :=
     (LocalizedModule.map_mk _ g.hom x _).symm.trans ((congrArg _ hχ).symm.trans h)
@@ -311,14 +311,14 @@ theorem exists_eq_chartEquation_pow_smul_of_chartQuotientReduction_eq_zero (s : 
   set M'' := M' + (n + 1)
   set D := i + M'' * d
   set T := DirectSum.of (powSections L) 1 t
-  have hTmem : T ∈ grading L 1 := Stacks.ExternalGrading.of_mem_summand 1 t
+  have hTmem : T ∈ AmpleFiniteAvoidance.grading L 1 := Stacks.ExternalGrading.of_mem_summand 1 t
   have hD : n + 1 ≤ D :=
     (Nat.le_add_left _ M').trans ((Nat.le_mul_of_pos_right _ hd).trans (Nat.le_add_left _ i))
-  have hnum : T ^ (n + 1) * y' ∈ grading L D := by
+  have hnum : T ^ (n + 1) * y' ∈ AmpleFiniteAvoidance.grading L D := by
     have h1 := SetLike.mul_mem_graded (by simpa using SetLike.pow_mem_graded (n + 1) hTmem)
       hy'mem
     rwa [show n + 1 + (D - (n + 1)) = D by omega] at h1
-  have hz := mk_mem_gradedPiece_of_mem (grading L) hA₀ (e := (m : ℤ)) (n := M'' + N)
+  have hz := mk_mem_gradedPiece_of_mem (AmpleFiniteAvoidance.grading L) hA₀ (e := (m : ℤ)) (n := M'' + N)
     (i := D) (by
       have : (i : ℤ) = m + N * d := by simpa using hi
       simp only [D, M'', Nat.cast_add, Nat.cast_mul, Nat.cast_one]
@@ -345,10 +345,10 @@ theorem chartQuotientReduction_chartEquation_pow_smul (s : Γ(L, ⊤)) (m n : �
       (chartFunctionsEquiv L hL hd a (chartEquation L a hc hk s) ^ (n + 1) • σ') = 0 := by
   set f := sectionDegreeOne L s
   set A₀ := DirectSum.of (powSections L) d a
-  have hA₀ : A₀ ∈ grading L d := Stacks.ExternalGrading.of_mem_summand d a
+  have hA₀ : A₀ ∈ AmpleFiniteAvoidance.grading L d := Stacks.ExternalGrading.of_mem_summand d a
   set g := (Stacks.LocalCohomology.powerQuotientShortComplex f
     (sectionRingModule (L := L)) (n + 1)).g
-  obtain ⟨N, i, x, -, -, hχ⟩ := exists_mk_of_mem_gradedPiece (grading L) hA₀
+  obtain ⟨N, i, x, -, -, hχ⟩ := exists_mk_of_mem_gradedPiece (AmpleFiniteAvoidance.grading L) hA₀
     (Int.natCast_nonneg m) (chartSectionsEquiv L hL hd a m σ').property
   have e1 := chartSectionsEquiv_smul L hL hd a m
     (chartFunctionsEquiv L hL hd a (chartEquation L a hc hk s) ^ (n + 1)) σ'

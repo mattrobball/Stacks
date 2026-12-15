@@ -33,29 +33,32 @@ unfolding and succeeds.
 
 @[expose] public section
 
+namespace Stacks
 namespace CategoryTheory
+open scoped _root_.CategoryTheory
 
 universe v u
 
-variable {C : Type u} [Category.{v} C]
+variable {C : Type u} [CategoryTheory.Category.{v} C]
 
 /-- An `eqToHom` built from an equation of an object with itself is absorbed on the left of a
 composite. Applied in term position this also covers an `eqToHom` between two objects that are
 only definitionally equal, which is what `Category.id_comp` cannot match. -/
-theorem eqToHom_comp_of_refl {X Z : C} (h : X = X) (g : X ⟶ Z) : eqToHom h ≫ g = g := by
-  rw [eqToHom_refl, Category.id_comp]
+theorem eqToHom_comp_of_refl {X Z : C} (h : X = X) (g : X ⟶ Z) : CategoryTheory.eqToHom h ≫ g = g := by
+  rw [CategoryTheory.eqToHom_refl, CategoryTheory.Category.id_comp]
 
 /-- An `eqToHom` built from an equation of an object with itself is absorbed on the right of a
 composite. Applied in term position this also covers an `eqToHom` between two objects that are
 only definitionally equal, which is what `Category.comp_id` cannot match. -/
-theorem comp_eqToHom_of_refl {W X : C} (h : X = X) (f : W ⟶ X) : f ≫ eqToHom h = f := by
-  rw [eqToHom_refl, Category.comp_id]
+theorem comp_eqToHom_of_refl {W X : C} (h : X = X) (f : W ⟶ X) : f ≫ CategoryTheory.eqToHom h = f := by
+  rw [CategoryTheory.eqToHom_refl, CategoryTheory.Category.comp_id]
 
 /-- Transporting along an equation of objects and then back along its symmetric form leaves a
 morphism unchanged. The two `eqToHom`s are a mutually inverse pair, so this is the composite
 counterpart of `CategoryTheory.eqToHom_trans_symm`. -/
 theorem comp_eqToHom_comp_eqToHom_symm {X Y Z : C} (f : X ⟶ Y) (h : Y = Z) :
-    (f ≫ eqToHom h) ≫ eqToHom h.symm = f := by
-  rw [Category.assoc, eqToHom_trans, eqToHom_refl, Category.comp_id]
+    (f ≫ CategoryTheory.eqToHom h) ≫ CategoryTheory.eqToHom h.symm = f := by
+  rw [CategoryTheory.Category.assoc, CategoryTheory.eqToHom_trans, CategoryTheory.eqToHom_refl, CategoryTheory.Category.comp_id]
 
 end CategoryTheory
+end Stacks

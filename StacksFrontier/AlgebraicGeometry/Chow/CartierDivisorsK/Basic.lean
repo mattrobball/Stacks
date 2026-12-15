@@ -55,9 +55,11 @@ values in `ℕ∞` are therefore converted to integers with `ENat.toNat`.
 
 @[expose] public section
 
+namespace Stacks
 open Pointwise
 
 namespace Ideal
+open scoped _root_.Ideal
 
 /-- An associated prime of a module with no embedded associated primes is minimal in the
 support. -/
@@ -629,3 +631,4 @@ theorem length_fractionalProduct_quotient_sub_length_denominator_quotient
   rw [finsum_mem_eq_finite_toFinset_sum _ hfiniteS, hfiniteSum, ← hNat a ha, ← hNat b hb]
   linear_combination haddInt
 end Ideal
+end Stacks

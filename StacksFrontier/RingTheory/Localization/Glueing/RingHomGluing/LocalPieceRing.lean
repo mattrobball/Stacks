@@ -39,7 +39,7 @@ universe u v w t
 
 namespace Stacks.RingHomGluing
 
-open CategoryTheory Cech TensorProduct FormalGlueing
+open CategoryTheory Cech _root_.Stacks.Root.Cech TensorProduct FormalGlueing
 
 /-! ### Localizations of a ring, as rings -/
 

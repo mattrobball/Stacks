@@ -76,13 +76,15 @@ scheme being Gorenstein of relative dimension one with no irreducible component.
 * [Stacks Project, Tag 0058](https://stacks.math.columbia.edu/tag/0058)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u w
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] Space.pointTopology
 
@@ -113,15 +115,15 @@ variable (h0E1M :
   IsOpenCurvesLocus B hZ (fun X : CurveFamily B hZ => Space.IsGorenstein B integerBase hZ
       X.toBase.hom) ∧
     ∀ {T U : BigFppfOver B integerBase hZ} (g : T ⟶ U)
-      (hflat : Flat ((BigFppfOver.toScheme B integerBase hZ).map g))
-      (hproper : IsProper ((BigFppfOver.toScheme B integerBase hZ).map g))
-      (hlfp : LocallyOfFinitePresentation ((BigFppfOver.toScheme B integerBase hZ).map g))
+      (hflat : AlgebraicGeometry.Flat ((BigFppfOver.toScheme B integerBase hZ).map g))
+      (hproper : AlgebraicGeometry.IsProper ((BigFppfOver.toScheme B integerBase hZ).map g))
+      (hlfp : AlgebraicGeometry.LocallyOfFinitePresentation ((BigFppfOver.toScheme B integerBase hZ).map g))
       (hqc : Space.IsQuasiCompact B integerBase hZ (schemeSpaceMap g).hom)
       (hsep : Space.IsSeparated B integerBase hZ (schemeSpaceMap g).hom)
       (hqsep : Space.IsQuasiSeparated B integerBase hZ (schemeSpaceMap g).hom)
       (hdim : topologicalKrullDim ((BigFppfOver.toScheme B integerBase hZ).obj T) ≤ 1)
       (k : Type u) [Field k],
-      (BigFppfOver.toScheme B integerBase hZ).obj U = Spec (.of k) →
+      (BigFppfOver.toScheme B integerBase hZ).obj U = AlgebraicGeometry.Spec (.of k) →
       (Space.IsGorenstein B integerBase hZ
           (curveFamilyOfSchemeMorphism B hZ g hflat hproper hlfp hqc hsep hqsep hdim).toBase.hom ↔
         IsGorenstein ((BigFppfOver.toScheme B integerBase hZ).obj T)))
@@ -151,15 +153,15 @@ component of it having dimension one. This takes the statement of Tag 0E1M as `h
 is unregistered. -/
 theorem isGorensteinDimOneFamily_curveFamilyOfSchemeMorphism_iff
     {T U : BigFppfOver B integerBase hZ} (g : T ⟶ U)
-    (hflat : Flat ((BigFppfOver.toScheme B integerBase hZ).map g))
-    (hproper : IsProper ((BigFppfOver.toScheme B integerBase hZ).map g))
-    (hlfp : LocallyOfFinitePresentation ((BigFppfOver.toScheme B integerBase hZ).map g))
+    (hflat : AlgebraicGeometry.Flat ((BigFppfOver.toScheme B integerBase hZ).map g))
+    (hproper : AlgebraicGeometry.IsProper ((BigFppfOver.toScheme B integerBase hZ).map g))
+    (hlfp : AlgebraicGeometry.LocallyOfFinitePresentation ((BigFppfOver.toScheme B integerBase hZ).map g))
     (hqc : Space.IsQuasiCompact B integerBase hZ (schemeSpaceMap g).hom)
     (hsep : Space.IsSeparated B integerBase hZ (schemeSpaceMap g).hom)
     (hqsep : Space.IsQuasiSeparated B integerBase hZ (schemeSpaceMap g).hom)
     (hdim : topologicalKrullDim ((BigFppfOver.toScheme B integerBase hZ).obj T) ≤ 1)
     (k : Type u) [Field k]
-    (hU : (BigFppfOver.toScheme B integerBase hZ).obj U = Spec (.of k)) :
+    (hU : (BigFppfOver.toScheme B integerBase hZ).obj U = AlgebraicGeometry.Spec (.of k)) :
     IsGorensteinDimOneFamily B hZ
         (curveFamilyOfSchemeMorphism B hZ g hflat hproper hlfp hqc hsep hqsep hdim) ↔
       (IsGorenstein ((BigFppfOver.toScheme B integerBase hZ).obj T) ∧
@@ -179,8 +181,8 @@ of a proper scheme `X` of dimension at most one over a field `k` is Gorenstein o
 dimension one exactly when `X` is Gorenstein and equidimensional of dimension one. This takes the
 statement of Tag 0E1M as `h0E1M` and so is unregistered. -/
 theorem isGorensteinDimOneFamily_curveFamilyOfScheme_iff
-    (k : Type u) [Field k] (hk : B.Contains (Spec (.of k)))
-    (X : Over (Spec (.of k))) [IsProper X.hom] (hdim : topologicalKrullDim X.left ≤ 1) :
+    (k : Type u) [Field k] (hk : B.Contains (AlgebraicGeometry.Spec (.of k)))
+    (X : Over (AlgebraicGeometry.Spec (.of k))) [AlgebraicGeometry.IsProper X.hom] (hdim : topologicalKrullDim X.left ≤ 1) :
     IsGorensteinDimOneFamily B hZ (curveFamilyOfScheme X B hZ hk hdim) ↔
       (IsGorenstein X.left ∧ TopologicalSpace.Equidimensional X.left ∧
         ∀ W ∈ irreducibleComponents X.left, topologicalKrullDim W = (1 : WithBot ℕ∞)) := by
@@ -188,15 +190,15 @@ theorem isGorensteinDimOneFamily_curveFamilyOfScheme_iff
     X.hom
   have hqc : Space.IsQuasiCompact B integerBase hZ (schemeSpaceMap g).hom :=
     Space.isQuasiCompact_yoneda_map_of_quasiCompact B integerBase hZ g
-      (inferInstanceAs (QuasiCompact X.hom))
+      (inferInstanceAs (AlgebraicGeometry.QuasiCompact X.hom))
   have hsep : Space.IsSeparated B integerBase hZ (schemeSpaceMap g).hom :=
-    (Space.isSeparated_yoneda_map_iff B integerBase hZ g).2 (inferInstanceAs (IsSeparated X.hom))
+    (Space.isSeparated_yoneda_map_iff B integerBase hZ g).2 (inferInstanceAs (AlgebraicGeometry.IsSeparated X.hom))
   have hqsep : Space.IsQuasiSeparated B integerBase hZ (schemeSpaceMap g).hom :=
     (Space.isQuasiSeparated_yoneda_map_iff B integerBase hZ g).2
-      (inferInstanceAs (QuasiSeparated X.hom))
+      (inferInstanceAs (AlgebraicGeometry.QuasiSeparated X.hom))
   exact isGorensteinDimOneFamily_curveFamilyOfSchemeMorphism_iff B hZ h0E1M g
-    (inferInstanceAs (Flat X.hom)) (inferInstanceAs (IsProper X.hom))
-    (inferInstanceAs (LocallyOfFinitePresentation X.hom)) hqc hsep hqsep hdim k rfl
+    (inferInstanceAs (AlgebraicGeometry.Flat X.hom)) (inferInstanceAs (AlgebraicGeometry.IsProper X.hom))
+    (inferInstanceAs (AlgebraicGeometry.LocallyOfFinitePresentation X.hom)) hqc hsep hqsep hdim k rfl
 
 /-- **Stacks 0E6M, the open substack.** `Curves^{Gorenstein, 1}`, the strictly full subcategory of
 families of curves which are Gorenstein of relative dimension one, is an open substack of
@@ -231,8 +233,8 @@ exists). The classifying morphism of `X` factors through `Curves^{Gorenstein, 1}
 `X` is Gorenstein and equidimensional of dimension one. This takes the statement of Tag 0E1M as
 `h0E1M` and so is unregistered. -/
 theorem factors_curvesGorensteinDimOne_over_field_iff
-    (k : Type u) [Field k] (hk : B.Contains (Spec (.of k)))
-    (X : Over (Spec (.of k))) [IsProper X.hom] (hdim : topologicalKrullDim X.left ≤ 1)
+    (k : Type u) [Field k] (hk : B.Contains (AlgebraicGeometry.Spec (.of k)))
+    (X : Over (AlgebraicGeometry.Spec (.of k))) [AlgebraicGeometry.IsProper X.hom] (hdim : topologicalKrullDim X.left ≤ 1)
     (U : BigFppfOver B integerBase hZ)
     (y : BigFppfOver B U.left.obj U.left.property ⥤ CurveFamily B hZ)
     (hy : y ⋙ curvesProjectionOver B hZ = Over.map U.hom)
@@ -272,8 +274,8 @@ theorem curvesGorensteinDimOne_isOpenSubstack_and_factors_iff :
         Space.IsGorenstein B integerBase hZ (y.obj (Over.mk (𝟙 U.left))).toBase.hom ∧
           Space.HasRelativeDimension 1 B integerBase hZ
             (y.obj (Over.mk (𝟙 U.left))).toBase.hom)) ∧
-    (∀ (k : Type u) [Field k] (hk : B.Contains (Spec (.of k)))
-      (X : Over (Spec (.of k))) [IsProper X.hom] (hdim : topologicalKrullDim X.left ≤ 1)
+    (∀ (k : Type u) [Field k] (hk : B.Contains (AlgebraicGeometry.Spec (.of k)))
+      (X : Over (AlgebraicGeometry.Spec (.of k))) [AlgebraicGeometry.IsProper X.hom] (hdim : topologicalKrullDim X.left ≤ 1)
       (U : BigFppfOver B integerBase hZ)
       (y : BigFppfOver B U.left.obj U.left.property ⥤ CurveFamily B hZ),
       y ⋙ curvesProjectionOver B hZ = Over.map U.hom →
@@ -302,8 +304,8 @@ theorem exists_curvesGorensteinDimOne_openSubstack
         U.property ((curvesSmallEquivalence B hZ h).functor.obj F) ↔
           Space.IsGorenstein B integerBase hZ F.toBase.hom ∧
             Space.HasRelativeDimension 1 B integerBase hZ F.toBase.hom) ∧
-      ∀ (k : Type u) [Field k] (hk : B.Contains (Spec (.of k)))
-        (X : Over (Spec (.of k))) [IsProper X.hom] (hdim : topologicalKrullDim X.left ≤ 1),
+      ∀ (k : Type u) [Field k] (hk : B.Contains (AlgebraicGeometry.Spec (.of k)))
+        (X : Over (AlgebraicGeometry.Spec (.of k))) [AlgebraicGeometry.IsProper X.hom] (hdim : topologicalKrullDim X.left ≤ 1),
         U.property ((curvesSmallEquivalence B hZ h).functor.obj
             (curveFamilyOfScheme X B hZ hk hdim)) ↔
           (IsGorenstein X.left ∧ TopologicalSpace.Equidimensional X.left ∧
@@ -318,3 +320,4 @@ end Gorenstein
 end AlgebraicGeometry
 
 end
+end Stacks

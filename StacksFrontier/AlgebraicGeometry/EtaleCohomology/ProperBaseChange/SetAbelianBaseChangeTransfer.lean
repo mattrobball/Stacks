@@ -68,7 +68,7 @@ section Forget
 /-- The forgetful functor from abelian sheaves to sheaves of sets on the small étale site. -/
 abbrev etaleForget (S : Scheme.{u}) :
     Sheaf S.smallEtaleTopology AddCommGrpCat.{u + 1} ⥤ Sheaf S.smallEtaleTopology (Type (u + 1)) :=
-  sheafCompose S.smallEtaleTopology (forget AddCommGrpCat.{u + 1})
+  sheafCompose S.smallEtaleTopology (CategoryTheory.forget AddCommGrpCat.{u + 1})
 
 /-- The comparison `k^{-1} (U M) ⟶ U (k^{-1} M)` of the two composites of inverse image with the
 forgetful functor. It is invertible
@@ -77,7 +77,7 @@ abbrev etaleForgetPullback {S T : Scheme.{u}} (k : T ⟶ S) :
     TwoSquare (etaleForget S) (etaleAbelianInverseImage.{u, 0} k)
       (smallEtaleInverseImage.{u, 0} k) (etaleForget T) :=
   coefficientPullbackTwoSquare (smallEtaleBaseChange k) S.smallEtaleTopology T.smallEtaleTopology
-    (forget AddCommGrpCat.{u + 1})
+    (CategoryTheory.forget AddCommGrpCat.{u + 1})
 
 /-- The comparison of inverse image with the forgetful functor is a natural isomorphism. -/
 private instance isIso_etaleForgetPullback_natTrans {S T : Scheme.{u}} (k : T ⟶ S) :
@@ -184,12 +184,12 @@ theorem forget_directImageSquare :
   have h₁ : mateEquiv (etaleAbelianInverseImageDirectImageAdj.{u, 0} g')
       (smallEtaleInverseImageAdjunction.{u, 0} g') (etaleForgetPullback g') =
       coefficientPushforwardTwoSquare (smallEtaleBaseChange g')
-        X.smallEtaleTopology X'.smallEtaleTopology (forget AddCommGrpCat.{u + 1}) :=
+        X.smallEtaleTopology X'.smallEtaleTopology (CategoryTheory.forget AddCommGrpCat.{u + 1}) :=
     mateEquiv_coefficientPullbackTwoSquare _ _ _ _
   have h₂ : mateEquiv (etaleAbelianInverseImageDirectImageAdj.{u, 0} g)
       (smallEtaleInverseImageAdjunction.{u, 0} g) (etaleForgetPullback g) =
       coefficientPushforwardTwoSquare (smallEtaleBaseChange g)
-        Y.smallEtaleTopology Y'.smallEtaleTopology (forget AddCommGrpCat.{u + 1}) :=
+        Y.smallEtaleTopology Y'.smallEtaleTopology (CategoryTheory.forget AddCommGrpCat.{u + 1}) :=
     mateEquiv_coefficientPullbackTwoSquare _ _ _ _
   rw [h₁, h₂]
   refine NatTrans.ext (funext fun M ↦ ?_)
@@ -281,7 +281,7 @@ variable {C : Type*} [Category* C] (P : Cᵒᵖ ⥤ Type (u + 1))
 abbrev freePresheaf : Cᵒᵖ ⥤ AddCommGrpCat.{u + 1} := P ⋙ AddCommGrpCat.free
 
 /-- The inclusion of a presheaf of sets in its free abelian presheaf. -/
-def freePresheafι : P ⟶ freePresheaf P ⋙ forget AddCommGrpCat.{u + 1} where
+def freePresheafι : P ⟶ freePresheaf P ⋙ CategoryTheory.forget AddCommGrpCat.{u + 1} where
   app U := TypeCat.ofHom fun s ↦ FreeAddCommGroup.of s
   naturality U V a := by
     ext s
@@ -289,9 +289,9 @@ def freePresheafι : P ⟶ freePresheaf P ⋙ forget AddCommGrpCat.{u + 1} where
 
 /-- The first of the two maps `ℤ[P] ⇉ ℤ[ℤ[P]]`: a section goes to the generator it names. -/
 def freePresheafFst :
-    freePresheaf P ⋙ forget AddCommGrpCat.{u + 1} ⟶
-      freePresheaf (freePresheaf P ⋙ forget AddCommGrpCat.{u + 1}) ⋙
-        forget AddCommGrpCat.{u + 1} where
+    freePresheaf P ⋙ CategoryTheory.forget AddCommGrpCat.{u + 1} ⟶
+      freePresheaf (freePresheaf P ⋙ CategoryTheory.forget AddCommGrpCat.{u + 1}) ⋙
+        CategoryTheory.forget AddCommGrpCat.{u + 1} where
   app U := TypeCat.ofHom fun x ↦ FreeAddCommGroup.of x
   naturality U V a := by
     ext x
@@ -299,11 +299,11 @@ def freePresheafFst :
 
 /-- The second of the two maps `ℤ[P] ⇉ ℤ[ℤ[P]]`: `ℤ[-]` applied to the inclusion of `P`. -/
 def freePresheafSnd :
-    freePresheaf P ⋙ forget AddCommGrpCat.{u + 1} ⟶
-      freePresheaf (freePresheaf P ⋙ forget AddCommGrpCat.{u + 1}) ⋙
-        forget AddCommGrpCat.{u + 1} :=
+    freePresheaf P ⋙ CategoryTheory.forget AddCommGrpCat.{u + 1} ⟶
+      freePresheaf (freePresheaf P ⋙ CategoryTheory.forget AddCommGrpCat.{u + 1}) ⋙
+        CategoryTheory.forget AddCommGrpCat.{u + 1} :=
   Functor.whiskerRight (Functor.whiskerRight (freePresheafι P) AddCommGrpCat.free)
-    (forget AddCommGrpCat.{u + 1})
+    (CategoryTheory.forget AddCommGrpCat.{u + 1})
 
 /-- The inclusion `P ⟶ ℤ[P]` equalizes the two maps `ℤ[P] ⇉ ℤ[ℤ[P]]`. -/
 lemma freePresheafι_condition :
@@ -315,7 +315,7 @@ lemma freePresheafι_condition :
 def isLimitFreePresheafFork :
     IsLimit (Fork.ofι (freePresheafι P) (freePresheafι_condition P)) := by
   refine evaluationJointlyReflectsLimits _ fun U ↦ ?_
-  refine (isLimitMapConeForkEquiv ((evaluation Cᵒᵖ (Type (u + 1))).obj U)
+  refine (isLimitMapConeForkEquiv ((CategoryTheory.evaluation Cᵒᵖ (Type (u + 1))).obj U)
     (freePresheafι_condition P)).symm ?_
   refine Classical.choice ((Types.type_equalizer_iff_unique _ _).2 fun x hx ↦ ?_)
   obtain ⟨s, hs⟩ := FreeAddCommGroup.exists_of_eq_of_of_eq_map x hx
@@ -333,14 +333,14 @@ lemma isIso_app_of_isLimit_fork {𝒞 𝒟 : Type*} [Category* 𝒞] [Category* 
     (hl : IsLimit (Fork.ofι ι w)) [IsIso (β.app Y)] [IsIso (β.app Z)] : IsIso (β.app X) := by
   have hΦ := isLimitMapConeForkEquiv Φ w (isLimitOfPreserves Φ hl)
   have hΨ := isLimitMapConeForkEquiv Ψ w (isLimitOfPreserves Ψ hl)
-  have hk : (Ψ.map ι ≫ inv (β.app Y)) ≫ Φ.map a = (Ψ.map ι ≫ inv (β.app Y)) ≫ Φ.map b := by
-    have hc (c : Y ⟶ Z) : inv (β.app Y) ≫ Φ.map c = Ψ.map c ≫ inv (β.app Z) := by
+  have hk : (Ψ.map ι ≫ CategoryTheory.inv (β.app Y)) ≫ Φ.map a = (Ψ.map ι ≫ CategoryTheory.inv (β.app Y)) ≫ Φ.map b := by
+    have hc (c : Y ⟶ Z) : CategoryTheory.inv (β.app Y) ≫ Φ.map c = Ψ.map c ≫ CategoryTheory.inv (β.app Z) := by
       rw [IsIso.inv_comp_eq, ← Category.assoc, ← β.naturality, Category.assoc, IsIso.hom_inv_id,
         Category.comp_id]
     rw [Category.assoc, Category.assoc, hc, hc, ← Category.assoc, ← Category.assoc,
       ← Ψ.map_comp, ← Ψ.map_comp, w]
-  let k : Ψ.obj X ⟶ Φ.obj X := Fork.IsLimit.lift hΦ (Ψ.map ι ≫ inv (β.app Y)) hk
-  have hkι : k ≫ Φ.map ι = Ψ.map ι ≫ inv (β.app Y) := Fork.IsLimit.lift_ι hΦ
+  let k : Ψ.obj X ⟶ Φ.obj X := Fork.IsLimit.lift hΦ (Ψ.map ι ≫ CategoryTheory.inv (β.app Y)) hk
+  have hkι : k ≫ Φ.map ι = Ψ.map ι ≫ CategoryTheory.inv (β.app Y) := Fork.IsLimit.lift_ι hΦ
   refine ⟨k, ?_, ?_⟩
   · refine Fork.IsLimit.hom_ext hΦ ?_
     change (β.app X ≫ k) ≫ Φ.map ι = 𝟙 _ ≫ Φ.map ι
@@ -381,9 +381,9 @@ variable {X X' Y Y' : Scheme.{u}} (f : X ⟶ Y) (g : Y' ⟶ Y) (g' : X' ⟶ X) (
 /-- Sheafifying a presheaf of sets underlying an abelian presheaf gives the sheaf of sets
 underlying the abelian sheafification. -/
 abbrev sheafifyForgetIso {S : Scheme.{u}} (Q : S.Etaleᵒᵖ ⥤ AddCommGrpCat.{u + 1}) :
-    (presheafToSheaf S.smallEtaleTopology (Type (u + 1))).obj (Q ⋙ forget AddCommGrpCat.{u + 1}) ≅
+    (presheafToSheaf S.smallEtaleTopology (Type (u + 1))).obj (Q ⋙ CategoryTheory.forget AddCommGrpCat.{u + 1}) ≅
       (etaleForget S).obj ((presheafToSheaf S.smallEtaleTopology AddCommGrpCat.{u + 1}).obj Q) :=
-  (sheafComposeNatIso S.smallEtaleTopology (forget AddCommGrpCat.{u + 1})
+  (sheafComposeNatIso S.smallEtaleTopology (CategoryTheory.forget AddCommGrpCat.{u + 1})
     (sheafificationAdjunction S.smallEtaleTopology AddCommGrpCat.{u + 1})
     (sheafificationAdjunction S.smallEtaleTopology (Type (u + 1)))).app Q
 
@@ -421,7 +421,7 @@ theorem isIso_smallEtaleSetBaseChange_of_isIso_etaleAbelianBaseChange
   have h₁ := (NatTrans.isIso_app_iff_of_iso (smallEtaleSetBaseChange.{u, 0} g' f' f g h)
     (sheafifyForgetIso (freePresheaf Pp)).symm).1 (hU _)
   have h₂ := (NatTrans.isIso_app_iff_of_iso (smallEtaleSetBaseChange.{u, 0} g' f' f g h)
-    (sheafifyForgetIso (freePresheaf (freePresheaf Pp ⋙ forget AddCommGrpCat.{u + 1})))).2
+    (sheafifyForgetIso (freePresheaf (freePresheaf Pp ⋙ CategoryTheory.forget AddCommGrpCat.{u + 1})))).2
       (hU _)
   have h₃ := isIso_app_of_isLimit_fork (smallEtaleSetBaseChange.{u, 0} g' f' f g h) _ hl
   exact (NatTrans.isIso_app_iff_of_iso (smallEtaleSetBaseChange.{u, 0} g' f' f g h)

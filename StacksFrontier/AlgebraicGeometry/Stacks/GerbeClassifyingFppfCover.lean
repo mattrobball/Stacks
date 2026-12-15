@@ -87,12 +87,14 @@ because the source and the target of the self-intersection groupoid of a section
 * [Stacks Project, Tag 0DUH](https://stacks.math.columbia.edu/tag/0DUH)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits MonoidalCategory
+open _root_.CategoryTheory _root_.CategoryTheory.Limits MonoidalCategory
 open CartesianMonoidalCategory
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
@@ -108,6 +110,7 @@ theorem modObj_tensorUnit_eq {D : Type*} [Category D] [CartesianMonoidalCategory
 end AlgebraicGeometry.Space
 
 namespace AlgebraicGeometry.Stack.AlgebraicStacks
+open scoped _root_.AlgebraicGeometry
 
 universe u w
 
@@ -122,7 +125,7 @@ module structure on the monoidal unit rather than for
 `AlgebraicGeometry.Space.modObj_tensorUnit_eq`, and the one clause (2) of Stacks 06QH names is
 `AlgebraicGeometry.Space.modObjTensorUnit`. -/
 theorem exists_iso_overObjects_of_source_eq_target
-    {C : BigFppfSite.{u}} {S : Scheme.{u}} {hS : C.Contains S} {Bs : AlgebraicSpaces C S hS}
+    {C : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : C.Contains S} {Bs : AlgebraicSpaces C S hS}
     (𝒢 : GroupoidInAlgebraicSpaces C S hS Bs) (hst : 𝒢.source = 𝒢.target)
     (i : ModObj (GroupoidInAlgebraicSpaces.stabilizer 𝒢) (𝟙_ (Over 𝒢.objects.obj)))
     (A : @Space.ActionGroupoidConstruction C S hS 𝒢.objects
@@ -149,7 +152,7 @@ This is what clause (2) of **Stacks 06QH** consumes. The library's form of Stack
 `exists_grpObj_nonempty_equivalenceOver_quotientStackOfAction_of_section_of_isGerbeOver`, states
 the equivalence over the big fppf site of `S` only. -/
 theorem exists_grpObj_nonempty_equivalenceOver_quotientStackToBase_of_section_of_isGerbeOver
-    (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+    (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {𝒳 : Stack.AlgebraicStacks.{u, w} B S hS} (U : AlgebraicSpaces B S hS)
     (π : 𝒳 ⟶ ofAlgebraicSpace.{u, w} B S hS U)
     (x : ofAlgebraicSpace.{u, w} B S hS U ⟶ 𝒳)
@@ -159,7 +162,7 @@ theorem exists_grpObj_nonempty_equivalenceOver_quotientStackToBase_of_section_of
       Space.IsFlat B S hS G.hom ∧ Space.IsLocallyOfFinitePresentation B S hS G.hom ∧
         ∃ A : Space.ActionGroupoidConstruction U G (𝟙_ (Over U.obj)) hG U.property,
           Nonempty (StacksRepresentableCFG.EquivalenceOver
-            (CatFiberedInGroupoids.homFunctor π.hom)
+            (CategoryTheory.CatFiberedInGroupoids.homFunctor π.hom)
             (Stack.quotientStackToBase A.groupoid).toFunctor) := by
   classical
   -- the self-intersection of the section is representable by an algebraic space (Stacks 04T4 (1))
@@ -170,11 +173,11 @@ theorem exists_grpObj_nonempty_equivalenceOver_quotientStackToBase_of_section_of
   have eR : StacksRepresentableCFG.EquivalenceOver
       (SelfIntersection.relation B S hS
           (Stack.algebraicSpaceStack.{u, w} B S hS U.obj U.property).val 𝒳.val x.hom.hom).val.p
-      (presheafOfCategories
+      (CategoryTheory.presheafOfCategories
         ((⟨F, hF⟩ : AlgebraicSpaces B S hS).obj ⋙ typeToCat)).p := eR₀
   set eU := Stack.algebraicSpaceStackTautologicalPresentation.{u, w} B S hS U.obj U.property
     with heU
-  have hxi := Bicategory.InducedBicategory.isoHom (f := x ≫ π)
+  have hxi := CategoryTheory.Bicategory.InducedBicategory.isoHom (f := x ≫ π)
     (g := 𝟙 (ofAlgebraicSpace.{u, w} B S hS U)) hx
   set 𝒢P := SelfIntersection.selfIntersectionPresentation eU eR 𝒳.property with h𝒢P
   set 𝒢 := 𝒢P.groupoid with h𝒢
@@ -182,14 +185,14 @@ theorem exists_grpObj_nonempty_equivalenceOver_quotientStackToBase_of_section_of
   have hst : 𝒢.source = 𝒢.target :=
     SelfIntersection.source_eq_target_selfIntersectionPresentation eU eR 𝒳.property π.hom hxi
   have hstab := GroupoidInAlgebraicSpaces.isAlgebraicSpace_stabilizer 𝒢
-  have hfs : (Stack.fibredCategory B S hS U.obj).val.p.IsFiberedInSets :=
-    inferInstanceAs (PresheafOfCategories.discreteProjection U.obj).IsFiberedInSets
+  have hfs : (CategoryTheory.Functor.IsFiberedInSets (Stack.fibredCategory B S hS U.obj).val.p) :=
+    inferInstanceAs (CategoryTheory.Functor.IsFiberedInSets (CategoryTheory.PresheafOfCategories.discreteProjection U.obj))
   -- the action groupoid of the trivial action of the stabilizer, and the comparison with `𝒢`
   set A := Space.groupoidOfAction 𝒢.objects (GroupoidInAlgebraicSpaces.stabilizer 𝒢)
     (𝟙_ (Over 𝒢.objects.obj)) hstab 𝒢.objects.property with hA
   obtain ⟨ι, hιobj⟩ := exists_iso_overObjects_of_source_eq_target 𝒢 hst _ A
   -- the two equivalences over the big fppf site, with their forward 1-morphisms named
-  have hcan : Functor.IsEquivalenceOver (Stack.quotientStack 𝒢).p 𝒳.val.val.p
+  have hcan : CategoryTheory.Functor.IsEquivalenceOver (Stack.quotientStack 𝒢).p 𝒳.val.val.p
       𝒢P.canonicalMap.toFunctor :=
     Classical.choice
       (SelfIntersection.nonempty_isEquivalenceOver_canonicalMap_of_section_of_isGerbeOver
@@ -200,8 +203,8 @@ theorem exists_grpObj_nonempty_equivalenceOver_quotientStackToBase_of_section_of
       (Stack.quotientStackProjection (GroupoidInAlgebraicSpaces.overObjects 𝒢 hst))
       (BasedFunctor.comp 𝒢P.canonicalMap π.hom.hom) =
       BasedFunctor.id (Stack.fibredCategory B S hS U.obj).val := by
-    refine BasedCategory.BasedFunctor.ext' ?_
-    refine Functor.IsFiberedInSets.eq_of_obj_eq
+    refine CategoryTheory.BasedCategory.BasedFunctor.ext' ?_
+    refine CategoryTheory.Functor.IsFiberedInSets.eq_of_obj_eq
       (Stack.fibredCategory B S hS U.obj).val.p (Stack.fibredCategory B S hS U.obj).val.p _ _
       (BasedFunctor.comp
         (Stack.quotientStackProjection (GroupoidInAlgebraicSpaces.overObjects 𝒢 hst))
@@ -212,20 +215,20 @@ theorem exists_grpObj_nonempty_equivalenceOver_quotientStackToBase_of_section_of
         (𝒢P.extends_f.val.hom.app y) := 𝒢P.extends_f.property y
     have hb : (Stack.fibredCategory B S hS U.obj).val.p.IsHomLift
         (𝟙 ((Stack.fibredCategory B S hS U.obj).val.p.obj y))
-        ((CatFiberedInGroupoids.homFunctor π.hom).map (𝒢P.extends_f.val.hom.app y)) :=
-      Functor.isHomLift_map_of_comp_eq (CatFiberedInGroupoids.homFunctor_comp_p π.hom) _
+        ((CategoryTheory.CatFiberedInGroupoids.homFunctor π.hom).map (𝒢P.extends_f.val.hom.app y)) :=
+      CategoryTheory.Functor.isHomLift_map_of_comp_eq (CategoryTheory.CatFiberedInGroupoids.homFunctor_comp_p π.hom) _
         (𝒢P.extends_f.val.hom.app y)
-    have hc := CatFiberedInGroupoids.isHomLift_app hxi.hom y
+    have hc := CategoryTheory.CatFiberedInGroupoids.isHomLift_app hxi.hom y
     have hd : (Stack.fibredCategory B S hS U.obj).val.p.IsHomLift
         (𝟙 ((Stack.fibredCategory B S hS U.obj).val.p.obj y))
-        ((CatFiberedInGroupoids.homFunctor π.hom).map (𝒢P.extends_f.val.hom.app y) ≫
+        ((CategoryTheory.CatFiberedInGroupoids.homFunctor π.hom).map (𝒢P.extends_f.val.hom.app y) ≫
           hxi.hom.hom.toNatTrans.app y) :=
       @IsHomLift.comp_of_lift_id _ _ _ _ (Stack.fibredCategory B S hS U.obj).val.p
         ((Stack.fibredCategory B S hS U.obj).val.p.obj y) _ _ _ _ _ hb hc
-    exact (@Functor.IsFiberedInSets.eq_of_isHomLift _ _ _ _
+    exact (@CategoryTheory.Functor.IsFiberedInSets.eq_of_isHomLift _ _ _ _
       (Stack.fibredCategory B S hS U.obj).val.p _ _ _
       (𝟙 ((Stack.fibredCategory B S hS U.obj).val.p.obj y)) _ _ _
-      ((CatFiberedInGroupoids.homFunctor π.hom).map (𝒢P.extends_f.val.hom.app y) ≫
+      ((CategoryTheory.CatFiberedInGroupoids.homFunctor π.hom).map (𝒢P.extends_f.val.hom.app y) ≫
         hxi.hom.hom.toNatTrans.app y)
       (𝟙 y) hd (IsHomLift.id rfl)).choose
   -- the two 1-morphisms `[U/G] ⟶ U` agree, so the equivalence is one over `U`
@@ -266,7 +269,7 @@ theorem exists_grpObj_nonempty_equivalenceOver_quotientStackToBase_of_section_of
       (StacksRepresentableCFG.EquivalenceOver.ofIsFiberedInSetsBase
         (Stack.fibredCategory B S hS U.obj).val.p
         (Stack.quotientStackToBase A.groupoid).w
-        (CatFiberedInGroupoids.homFunctor_comp_p π.hom)
+        (CategoryTheory.CatFiberedInGroupoids.homFunctor_comp_p π.hom)
         ((StacksRepresentableCFG.EquivalenceOver.ofFunctorIsEquivalenceOver
             (Stack.quotientStackMap ι.hom).w hqm).trans
           (StacksRepresentableCFG.EquivalenceOver.ofFunctorIsEquivalenceOver
@@ -283,7 +286,7 @@ The covering 1-morphism out of an algebraic space after which the gerbe acquires
 `exists_grpObj_nonempty_equivalenceOver_quotientStackToBase_of_section_of_isGerbeOver`, which is
 **Stacks 06QG** parts (1) and (2) with the equivalence read over the base. -/
 theorem hasClassifyingFppfCover_of_isGerbeOver
-    (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+    (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {𝒳 𝒴 : Stack.AlgebraicStacks.{u, w} B S hS} (f : 𝒳 ⟶ 𝒴) (hf : IsGerbeOver B S hS f) :
     HasClassifyingFppfCover.{u, w} B S hS f := by
   obtain ⟨U, g, hgsurj, hgflat, hglfp, hsec⟩ :=
@@ -312,7 +315,7 @@ equivalent:
 Clause (2) is `AlgebraicGeometry.Stack.AlgebraicStacks.HasClassifyingFppfCover`. -/
 @[stacks 06QH]
 theorem isGerbeOver_iff_hasClassifyingFppfCover
-    (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+    (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {𝒳 𝒴 : Stack.AlgebraicStacks.{u, w} B S hS} (f : 𝒳 ⟶ 𝒴) :
     IsGerbeOver B S hS f ↔ HasClassifyingFppfCover.{u, w} B S hS f :=
   ⟨hasClassifyingFppfCover_of_isGerbeOver.{u, w} B S hS f,
@@ -321,3 +324,4 @@ theorem isGerbeOver_iff_hasClassifyingFppfCover
 end AlgebraicGeometry.Stack.AlgebraicStacks
 
 end
+end Stacks

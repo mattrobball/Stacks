@@ -27,9 +27,10 @@ so that the base file is unchanged. The definition of
 second lemma unfolds it.
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
@@ -44,6 +45,7 @@ public theorem CategoryTheory.overPullbackBaseChangeIso_hom_app_left_fst
   simp [overPullbackBaseChangeIso]
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- On underlying objects, `AlgebraicGeometry.smallEtaleCartesianIndexIso` followed by the first
 projection of the target fibre product is the first projection of the source one. -/
@@ -54,9 +56,9 @@ public theorem smallEtaleCartesianIndexIso_hom_app_left_fst
     ((smallEtaleCartesianIndexIso B g' f' f g h).hom.app U).left ≫ pullback.fst U.obj.hom f' =
       pullback.fst (U.obj.hom ≫ g) f :=
   calc ((smallEtaleCartesianIndexIso B g' f' f g h).hom.app U).left ≫ pullback.fst U.obj.hom f'
-      _ = (𝟙 _ ≫ (overPullbackBaseChangeIso g' f' f g h).hom.app U.obj ≫ 𝟙 _).left ≫
+      _ = (𝟙 _ ≫ (CategoryTheory.overPullbackBaseChangeIso g' f' f g h).hom.app U.obj ≫ 𝟙 _).left ≫
           pullback.fst U.obj.hom f' := rfl
-      _ = ((overPullbackBaseChangeIso g' f' f g h).hom.app U.obj).left ≫
+      _ = ((CategoryTheory.overPullbackBaseChangeIso g' f' f g h).hom.app U.obj).left ≫
           pullback.fst U.obj.hom f' := by simp
       _ = pullback.fst (U.obj.hom ≫ g) f :=
         CategoryTheory.overPullbackBaseChangeIso_hom_app_left_fst g' f' f g h _
@@ -64,3 +66,4 @@ public theorem smallEtaleCartesianIndexIso_hom_app_left_fst
 end AlgebraicGeometry
 
 end
+end Stacks

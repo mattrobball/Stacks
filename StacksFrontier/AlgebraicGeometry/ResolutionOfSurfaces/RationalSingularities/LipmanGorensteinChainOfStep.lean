@@ -79,16 +79,18 @@ is a dualizing module.
 * [Stacks Project, Tag 0BG0](https://stacks.math.columbia.edu/tag/0BG0)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits IsLocalRing
-open scoped TensorProduct
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.IsLocalRing
+open scoped _root_.TensorProduct
 
 attribute [local instance 10000] HasDerivedCategory.standard
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 namespace LipmanGorensteinChain
 
@@ -201,38 +203,38 @@ end RingLevel
 section StalkHom
 
 /-- `AlgebraicGeometry.stalkHomOfSpec` is compatible with composition. -/
-theorem stalkHomOfSpec_comp {A : Type u} [CommRing A] {X Y : Scheme.{u}} (g : X ⟶ Y)
-    (f : Y ⟶ Spec (.of A)) (x : X) :
+theorem stalkHomOfSpec_comp {A : Type u} [CommRing A] {X Y : AlgebraicGeometry.Scheme.{u}} (g : X ⟶ Y)
+    (f : Y ⟶ AlgebraicGeometry.Spec (.of A)) (x : X) :
     stalkHomOfSpec (g ≫ f) x = (g.stalkMap x).hom.comp (stalkHomOfSpec f (g x)) := by
   ext b
-  simp only [stalkHomOfSpec, Scheme.Hom.comp_appTop, CommRingCat.hom_comp, RingHom.comp_apply,
+  simp only [stalkHomOfSpec, AlgebraicGeometry.Scheme.Hom.comp_appTop, CommRingCat.hom_comp, RingHom.comp_apply,
     Category.assoc]
-  exact (Scheme.Hom.germ_stalkMap_apply g ⊤ x trivial _).symm
+  exact (AlgebraicGeometry.Scheme.Hom.germ_stalkMap_apply g ⊤ x trivial _).symm
 
 /-- `AlgebraicGeometry.stalkHomOfSpec` along `Spec` of a ring map is the composite. -/
-theorem stalkHomOfSpec_comp_specMap {A B : Type u} [CommRing A] [CommRing B] {X : Scheme.{u}}
-    (p : X ⟶ Spec (.of B)) (φ : A →+* B) (x : X) :
-    stalkHomOfSpec (p ≫ Spec.map (CommRingCat.ofHom φ)) x = (stalkHomOfSpec p x).comp φ := by
+theorem stalkHomOfSpec_comp_specMap {A B : Type u} [CommRing A] [CommRing B] {X : AlgebraicGeometry.Scheme.{u}}
+    (p : X ⟶ AlgebraicGeometry.Spec (.of B)) (φ : A →+* B) (x : X) :
+    stalkHomOfSpec (p ≫ AlgebraicGeometry.Spec.map (CommRingCat.ofHom φ)) x = (stalkHomOfSpec p x).comp φ := by
   ext b
   have h := congrArg (fun k => k.hom b)
-    (Scheme.ΓSpecIso_inv_naturality (CommRingCat.ofHom φ))
+    (AlgebraicGeometry.Scheme.ΓSpecIso_inv_naturality (CommRingCat.ofHom φ))
   simp only [CommRingCat.hom_comp, RingHom.comp_apply, CommRingCat.hom_ofHom] at h
-  simp only [stalkHomOfSpec, Scheme.Hom.comp_appTop, CommRingCat.hom_comp, RingHom.comp_apply]
+  simp only [stalkHomOfSpec, AlgebraicGeometry.Scheme.Hom.comp_appTop, CommRingCat.hom_comp, RingHom.comp_apply]
   rw [← h]
 
 /-- The morphism `Spec 𝒪_{X, x} ⟶ X ⟶ Spec A` is `Spec` of the map from `A` to the local ring. -/
-theorem fromSpecStalk_comp_eq_specMap {A : Type u} [CommRing A] {X : Scheme.{u}}
-    (f : X ⟶ Spec (.of A)) (x : X) :
-    X.fromSpecStalk x ≫ f = Spec.map (CommRingCat.ofHom (stalkHomOfSpec f x)) := by
-  rw [← Scheme.SpecMap_stalkMap_fromSpecStalk, Spec.fromSpecStalk_eq]
-  refine (Spec.map_comp _ _).symm.trans ?_
+theorem fromSpecStalk_comp_eq_specMap {A : Type u} [CommRing A] {X : AlgebraicGeometry.Scheme.{u}}
+    (f : X ⟶ AlgebraicGeometry.Spec (.of A)) (x : X) :
+    X.fromSpecStalk x ≫ f = AlgebraicGeometry.Spec.map (CommRingCat.ofHom (stalkHomOfSpec f x)) := by
+  rw [← AlgebraicGeometry.Scheme.SpecMap_stalkMap_fromSpecStalk, AlgebraicGeometry.Spec.fromSpecStalk_eq]
+  refine (AlgebraicGeometry.Spec.map_comp _ _).symm.trans ?_
   congr 1
   ext b
   exact (stalkHomOfSpec_apply f x b).symm
 
 /-- If the extension of `J` at `g x` is principal, so is its extension at `x`, along `g ≫ f`. -/
-private theorem map_stalkHomOfSpec_comp_eq_span {A : Type u} [CommRing A] {X Y : Scheme.{u}}
-    {g : X ⟶ Y} {f : Y ⟶ Spec (.of A)} {x : X} {J : Ideal A} {d : Y.presheaf.stalk (g x)}
+private theorem map_stalkHomOfSpec_comp_eq_span {A : Type u} [CommRing A] {X Y : AlgebraicGeometry.Scheme.{u}}
+    {g : X ⟶ Y} {f : Y ⟶ AlgebraicGeometry.Spec (.of A)} {x : X} {J : Ideal A} {d : Y.presheaf.stalk (g x)}
     (h : J.map (stalkHomOfSpec f (g x)) = Ideal.span {d}) :
     J.map (stalkHomOfSpec (g ≫ f) x) = Ideal.span {(g.stalkMap x).hom d} := by
   rw [stalkHomOfSpec_comp, ← Ideal.map_map, h, Ideal.map_span, Set.image_singleton]
@@ -268,32 +270,32 @@ variable {A : Type u} [CommRing A]
 
 /-- At every point of the scheme `Y` over `Spec A`, the local ring is Noetherian and the
 extension of `I` to it is a dualizing module. -/
-def IsDualizingIdealOn (I : Ideal A) {Y : Scheme.{u}} (f : Y ⟶ Spec (.of A)) : Prop :=
+def IsDualizingIdealOn (I : Ideal A) {Y : AlgebraicGeometry.Scheme.{u}} (f : Y ⟶ AlgebraicGeometry.Spec (.of A)) : Prop :=
   ∀ y : Y, ∃ _ : IsNoetherianRing (Y.presheaf.stalk y),
     Stacks.Duality.IsDualizingRingModule (Y.presheaf.stalk y) (I.map (stalkHomOfSpec f y))
 
 /-- On `Spec A` itself the extension of a dualizing ideal to every local ring is dualizing. -/
 theorem isDualizingIdealOn_id [IsNoetherianRing A] (I : Ideal A)
     (hI : Stacks.Duality.IsDualizingRingModule A I) :
-    IsDualizingIdealOn I (𝟙 (Spec (.of A))) := by
+    IsDualizingIdealOn I (𝟙 (AlgebraicGeometry.Spec (.of A))) := by
   intro p
   have : p.asIdeal.IsPrime := p.isPrime
   have hloc := isDualizingRingModule_map_of_isLocalization (B := Localization.AtPrime p.asIdeal)
     p.asIdeal.primeCompl I hI
   have : IsNoetherianRing (Localization.AtPrime p.asIdeal) :=
     IsLocalization.isNoetherianRing p.asIdeal.primeCompl _ inferInstance
-  have : IsNoetherianRing ((Spec (.of A)).presheaf.stalk p) :=
-    isNoetherianRing_of_ringEquiv _ (Spec.stalkIso (.of A) p).symm.commRingCatIsoToRingEquiv
+  have : IsNoetherianRing ((AlgebraicGeometry.Spec (.of A)).presheaf.stalk p) :=
+    isNoetherianRing_of_ringEquiv _ (AlgebraicGeometry.Spec.stalkIso (.of A) p).symm.commRingCatIsoToRingEquiv
   refine ⟨inferInstance, ?_⟩
-  have heq : stalkHomOfSpec (𝟙 (Spec (.of A))) p =
-      (Spec.stalkIso (.of A) p).inv.hom.comp (algebraMap A (Localization.AtPrime p.asIdeal)) := by
-    have h := congrArg CommRingCat.Hom.hom (Spec.algebraMap_stalkIso_inv (R := .of A) p)
+  have heq : stalkHomOfSpec (𝟙 (AlgebraicGeometry.Spec (.of A))) p =
+      (AlgebraicGeometry.Spec.stalkIso (.of A) p).inv.hom.comp (algebraMap A (Localization.AtPrime p.asIdeal)) := by
+    have h := congrArg CommRingCat.Hom.hom (AlgebraicGeometry.Spec.algebraMap_stalkIso_inv (R := .of A) p)
     simp only [CommRingCat.hom_comp, CommRingCat.hom_ofHom] at h
     rw [h]
     simp [stalkHomOfSpec]
   rw [heq]
   exact isDualizingRingModule_map_comp_of_isIso' (R := .of (Localization.AtPrime p.asIdeal))
-    (Spec.stalkIso (.of A) p).inv _ I hloc
+    (AlgebraicGeometry.Spec.stalkIso (.of A) p).inv _ I hloc
 
 /-- For every two-dimensional normal Nagata local domain `B` defining a rational singularity,
 the extension of a dualizing ideal of `B` to every local ring of the normalized blowup of
@@ -302,18 +304,18 @@ def DualizingLocalStep : Prop :=
   ∀ (B : Type u) [CommRing B] [IsLocalRing B] [IsNormalDomain B] (hN : IsNagataRing B),
     ringKrullDim B = 2 → DefinesRationalSingularity B → ∀ (J : Ideal B),
     (letI := hN.isNoetherianRing; Stacks.Duality.IsDualizingRingModule B J) →
-    ∀ (hW : ∀ U : (Spec (.of B)).Opens, IsCompact (U : Set (Spec (.of B))) →
+    ∀ (hW : ∀ U : (AlgebraicGeometry.Spec (.of B)).Opens, IsCompact (U : Set (AlgebraicGeometry.Spec (.of B))) →
         (irreducibleComponents U).Finite)
-      (hc : IsClosed ({IsLocalRing.closedPoint B} : Set (Spec (.of B))))
-      (x : Stacks.Blowup.normalizedBlowUpScheme (Spec (.of B)) hW (IsLocalRing.closedPoint B) hc),
-      ∃ _ : IsNoetherianRing ((Stacks.Blowup.normalizedBlowUpScheme (Spec (.of B)) hW
+      (hc : IsClosed ({IsLocalRing.closedPoint B} : Set (AlgebraicGeometry.Spec (.of B))))
+      (x : Stacks.Blowup.normalizedBlowUpScheme (AlgebraicGeometry.Spec (.of B)) hW (IsLocalRing.closedPoint B) hc),
+      ∃ _ : IsNoetherianRing ((Stacks.Blowup.normalizedBlowUpScheme (AlgebraicGeometry.Spec (.of B)) hW
           (IsLocalRing.closedPoint B) hc).presheaf.stalk x),
         Stacks.Duality.IsDualizingRingModule ((Stacks.Blowup.normalizedBlowUpScheme
-            (Spec (.of B)) hW (IsLocalRing.closedPoint B) hc).presheaf.stalk x)
-          (J.map ((Scheme.ΓSpecIso (.of B)).inv ≫
-          (Stacks.Blowup.normalizedBlowUp (Spec (.of B)) hW (IsLocalRing.closedPoint B)
+            (AlgebraicGeometry.Spec (.of B)) hW (IsLocalRing.closedPoint B) hc).presheaf.stalk x)
+          (J.map ((AlgebraicGeometry.Scheme.ΓSpecIso (.of B)).inv ≫
+          (Stacks.Blowup.normalizedBlowUp (AlgebraicGeometry.Spec (.of B)) hW (IsLocalRing.closedPoint B)
             hc).appTop ≫
-          (Stacks.Blowup.normalizedBlowUpScheme (Spec (.of B)) hW (IsLocalRing.closedPoint B)
+          (Stacks.Blowup.normalizedBlowUpScheme (AlgebraicGeometry.Spec (.of B)) hW (IsLocalRing.closedPoint B)
             hc).presheaf.germ ⊤ x trivial).hom)
 
 /-- Given `DualizingLocalStep`, `IsDualizingIdealOn I` passes from a stage `W` of a chain of
@@ -321,8 +323,8 @@ normalized point blowups over the closed point of `Spec A` to the normalized blo
 closed point lying over the closed point of `Spec A`. -/
 theorem isDualizingIdealOn_step [IsLocalRing A] [IsNormalDomain A] (hN : IsNagataRing A)
     (hdim : ringKrullDim A = 2) (hrat : DefinesRationalSingularity A)
-    (hstep : DualizingLocalStep.{u}) (I : Ideal A) {W : Scheme.{u}} {h : W ⟶ Spec (.of A)}
-    (hh : Stacks.ResolutionOfSurfaces.NormalizedPointBlowupChain (Spec (.of A))
+    (hstep : DualizingLocalStep.{u}) (I : Ideal A) {W : AlgebraicGeometry.Scheme.{u}} {h : W ⟶ AlgebraicGeometry.Spec (.of A)}
+    (hh : Stacks.ResolutionOfSurfaces.NormalizedPointBlowupChain (AlgebraicGeometry.Spec (.of A))
       {IsLocalRing.closedPoint A} W h)
     (hW : ∀ U : W.Opens, IsCompact (U : Set W) → (irreducibleComponents U).Finite)
     (w : W) (hw : IsClosed ({w} : Set W)) (hwT : h.base w ∈ ({IsLocalRing.closedPoint A} : Set _))
@@ -338,16 +340,16 @@ theorem isDualizingIdealOn_step [IsLocalRing A] [IsNormalDomain A] (hN : IsNagat
   have := hWnoeth
   have := hWnoeth'
   set ν := Stacks.Blowup.normalizedBlowUp W hW w hw with hν
-  have : IsLocallyNoetherian (Stacks.Blowup.normalizedBlowUpScheme W hW w hw) :=
-    IsNoetherian.toIsLocallyNoetherian
+  have : AlgebraicGeometry.IsLocallyNoetherian (Stacks.Blowup.normalizedBlowUpScheme W hW w hw) :=
+    AlgebraicGeometry.IsNoetherian.toIsLocallyNoetherian
   intro x'
   have hN' :
       IsNoetherianRing ((Stacks.Blowup.normalizedBlowUpScheme W hW w hw).presheaf.stalk x') :=
     inferInstance
   by_cases hx : ν.base x' = w
-  · have : IsIntegral W := hmod.source_isIntegral
-    have : IsProper h := hmod.isProper
-    have : IsLocallyNoetherian W := IsNoetherian.toIsLocallyNoetherian
+  · have : AlgebraicGeometry.IsIntegral W := hmod.source_isIntegral
+    have : AlgebraicGeometry.IsProper h := hmod.isProper
+    have : AlgebraicGeometry.IsLocallyNoetherian W := AlgebraicGeometry.IsNoetherian.toIsLocallyNoetherian
     let B : Type u := W.presheaf.stalk w
     have : IsNormalDomain B := ⟨IsNormal.stalk_isDomain _, IsNormal.stalk_normal _⟩
     have hNagB : IsNagataRing B :=
@@ -365,28 +367,28 @@ theorem isDualizingIdealOn_step [IsLocalRing A] [IsNormalDomain A] (hN : IsNagat
     have hratB : DefinesRationalSingularity B :=
       definesRationalSingularity_stalk_of_isModification A hdim hrat h hmod w hw hxη
     obtain ⟨hNw, hJ⟩ := ih w
-    have : IsNoetherian (Spec (.of B)) := inferInstance
-    have hWB : ∀ U : (Spec (.of B)).Opens, IsCompact (U : Set (Spec (.of B))) →
+    have : AlgebraicGeometry.IsNoetherian (AlgebraicGeometry.Spec (.of B)) := inferInstance
+    have hWB : ∀ U : (AlgebraicGeometry.Spec (.of B)).Opens, IsCompact (U : Set (AlgebraicGeometry.Spec (.of B))) →
         (irreducibleComponents U).Finite :=
       Stacks.ResolutionOfSurfaces.finite_irreducibleComponents_isCompactOpen_of_isNoetherian
-    have hc : IsClosed ({IsLocalRing.closedPoint B} : Set (Spec (.of B))) :=
+    have hc : IsClosed ({IsLocalRing.closedPoint B} : Set (AlgebraicGeometry.Spec (.of B))) :=
       IsLocalRing.isClosed_singleton_closedPoint B
     have hloc := hstep B hNagB hdimB hratB (I.map (stalkHomOfSpec h w)) hJ hWB hc
-    have hideal : (Scheme.IdealSheafData.vanishingIdeal
+    have hideal : (AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal
         (⟨{w}, hw⟩ : TopologicalSpace.Closeds W)).comap (W.fromSpecStalk w) =
-        Scheme.IdealSheafData.vanishingIdeal
-          (⟨{IsLocalRing.closedPoint B}, hc⟩ : TopologicalSpace.Closeds (Spec (.of B))) := by
+        AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal
+          (⟨{IsLocalRing.closedPoint B}, hc⟩ : TopologicalSpace.Closeds (AlgebraicGeometry.Spec (.of B))) := by
       rw [comap_fromSpecStalk_vanishingIdeal_singleton W w hw,
         vanishingIdeal_closedPoint_eq_maximalIdealSheaf B hc]
-    have : Flat (W.fromSpecStalk w) := flat_fromSpecStalk W w
+    have : AlgebraicGeometry.Flat (W.fromSpecStalk w) := flat_fromSpecStalk W w
     obtain ⟨m, hm⟩ := exists_isPullback_normalizedBlowUp_comap (W.fromSpecStalk w) hW hWB w hw
       (IsLocalRing.closedPoint B) hc hideal
-    have : Flat m := MorphismProperty.IsStableUnderBaseChange.of_isPullback hm.flip inferInstance
-    have : IsPreimmersion m :=
+    have : AlgebraicGeometry.Flat m := MorphismProperty.IsStableUnderBaseChange.of_isPullback hm.flip inferInstance
+    have : AlgebraicGeometry.IsPreimmersion m :=
       MorphismProperty.IsStableUnderBaseChange.of_isPullback hm.flip inferInstance
-    obtain ⟨t, ht1, ht2⟩ := Scheme.Pullback.exists_preimage_pullback (f := ν)
+    obtain ⟨t, ht1, ht2⟩ := AlgebraicGeometry.Scheme.Pullback.exists_preimage_pullback (f := ν)
       (g := W.fromSpecStalk w) x' (IsLocalRing.closedPoint B)
-      (by rw [hx, Scheme.fromSpecStalk_closedPoint])
+      (by rw [hx, AlgebraicGeometry.Scheme.fromSpecStalk_closedPoint])
     set x'' := hm.isoPullback.inv t with hx''
     have hmx : m.base x'' = x' := by
       change (hm.isoPullback.inv ≫ m).base t = x'
@@ -395,7 +397,7 @@ theorem isDualizingIdealOn_step [IsLocalRing A] [IsNormalDomain A] (hN : IsNagat
     subst hmx
     have : IsIso (m.stalkMap x'') := isIso_stalkMap_of_flat_isPreimmersion m x''
     obtain ⟨hN'', hd''⟩ := hloc x''
-    have hσ : (stalkHomOfSpec (Stacks.Blowup.normalizedBlowUp (Spec (.of B)) hWB
+    have hσ : (stalkHomOfSpec (Stacks.Blowup.normalizedBlowUp (AlgebraicGeometry.Spec (.of B)) hWB
         (IsLocalRing.closedPoint B) hc) x'').comp (stalkHomOfSpec h w) =
         (m.stalkMap x'').hom.comp (stalkHomOfSpec (ν ≫ h) (m.base x'')) := by
       rw [← stalkHomOfSpec_comp_specMap, ← fromSpecStalk_comp_eq_specMap, ← stalkHomOfSpec_comp]
@@ -419,9 +421,9 @@ point of every chain of normalized blowups of `Spec A` at points over the closed
 theorem isDualizingIdealOn_of_chain [IsLocalRing A] [IsNormalDomain A] (hN : IsNagataRing A)
     (hdim : ringKrullDim A = 2) (hrat : DefinesRationalSingularity A)
     (hstep : DualizingLocalStep.{u}) (I : Ideal A)
-    (hI : letI := hN.isNoetherianRing; Stacks.Duality.IsDualizingRingModule A I) {Y : Scheme.{u}}
-    {f : Y ⟶ Spec (.of A)}
-    (hc : Stacks.ResolutionOfSurfaces.NormalizedPointBlowupChain (Spec (.of A))
+    (hI : letI := hN.isNoetherianRing; Stacks.Duality.IsDualizingRingModule A I) {Y : AlgebraicGeometry.Scheme.{u}}
+    {f : Y ⟶ AlgebraicGeometry.Spec (.of A)}
+    (hc : Stacks.ResolutionOfSurfaces.NormalizedPointBlowupChain (AlgebraicGeometry.Spec (.of A))
       {IsLocalRing.closedPoint A} Y f) :
     IsDualizingIdealOn I f := by
   have : IsNoetherianRing A := hN.isNoetherianRing
@@ -433,27 +435,27 @@ theorem isDualizingIdealOn_of_chain [IsLocalRing A] [IsNormalDomain A] (hN : IsN
 modification of `Spec A`. -/
 theorem exists_isModification_map_eq_span_singleton_stalkHomOfSpec (A : Type u) [CommRing A]
     [IsDomain A] [IsNagataRing A] (J : Ideal A) (hJ : J ≠ ⊥) :
-    ∃ (X : Scheme.{u}) (f : X ⟶ Spec (.of A)), IsNormal X ∧ IsModification f ∧
+    ∃ (X : AlgebraicGeometry.Scheme.{u}) (f : X ⟶ AlgebraicGeometry.Spec (.of A)), IsNormal X ∧ IsModification f ∧
       ∀ x : X, ∃ d, J.map (stalkHomOfSpec f x) = Ideal.span {d} := by
-  let e := Scheme.ΓSpecIso (CommRingCat.of A)
-  let I : (Spec (.of A)).IdealSheafData :=
-    Scheme.IdealSheafData.ofIdealTop (Ideal.map e.inv.hom J)
-  have hItop : I.ideal ⟨⊤, isAffineOpen_top _⟩ = Ideal.map e.inv.hom J :=
+  let e := AlgebraicGeometry.Scheme.ΓSpecIso (CommRingCat.of A)
+  let I : (AlgebraicGeometry.Spec (.of A)).IdealSheafData :=
+    AlgebraicGeometry.Scheme.IdealSheafData.ofIdealTop (Ideal.map e.inv.hom J)
+  have hItop : I.ideal ⟨⊤, AlgebraicGeometry.isAffineOpen_top _⟩ = Ideal.map e.inv.hom J :=
     Stacks.Blowup.ideal_ofIdealTop_top _
   have hI : I ≠ ⊥ := by
     intro h
     apply hJ
     have h0 : Ideal.map e.inv.hom J = ⊥ := by rw [← hItop, h]; rfl
     exact (Ideal.map_eq_bot_iff_of_injective (ConcreteCategory.bijective_of_isIso e.inv).1).mp h0
-  have hNagata : IsNagataScheme (Spec (.of A)) :=
+  have hNagata : IsNagataScheme (AlgebraicGeometry.Spec (.of A)) :=
     isNagataScheme_spec_of_isNagataRing _ inferInstance
   let hS := Stacks.ResolutionOfSurfaces.finite_irreducibleComponents_isCompactOpen_of_isNoetherian
-    (X := Spec (.of A))
+    (X := AlgebraicGeometry.Spec (.of A))
   let hX := Stacks.Blowup.finite_irreducibleComponents_blowUp I hS
-  have : IsIntegral (blowUp I) := isIntegral_blowUp I hI
+  have : AlgebraicGeometry.IsIntegral (blowUp I) := isIntegral_blowUp I hI
   have hNagataX : IsNagataScheme (blowUp I) :=
     isNagataScheme_of_locallyOfFiniteType (blowUpToBase I) hNagata
-  have : IsFinite (Scheme.normalization (blowUp I) hX) :=
+  have : AlgebraicGeometry.IsFinite (Scheme.normalization (blowUp I) hX) :=
     Scheme.isFinite_normalization hNagataX hX
   let ν := Scheme.normalization (blowUp I) hX
   refine ⟨_, ν ≫ blowUpToBase I, Scheme.isNormal_normalizationScheme _ hX,
@@ -463,9 +465,9 @@ theorem exists_isModification_map_eq_span_singleton_stalkHomOfSpec (A : Type u) 
     (exceptionalIdeal I) inferInstance (ν x)
   refine ⟨(ν.stalkMap x).hom d, ?_⟩
   have hstalk : IdealSheafData.stalk I (blowUpToBase I (ν x)) =
-      J.map (((Spec (.of A)).presheaf.germ ⊤ (blowUpToBase I (ν x)) trivial).hom.comp
+      J.map (((AlgebraicGeometry.Spec (.of A)).presheaf.germ ⊤ (blowUpToBase I (ν x)) trivial).hom.comp
         e.inv.hom) := by
-    rw [IdealSheafData.stalk_eq_map_germ I _ ⟨⊤, isAffineOpen_top _⟩ trivial, hItop,
+    rw [IdealSheafData.stalk_eq_map_germ I _ ⟨⊤, AlgebraicGeometry.isAffineOpen_top _⟩ trivial, hItop,
       Ideal.map_map]
   have hexc : IdealSheafData.stalk (exceptionalIdeal I) (ν x) =
       (IdealSheafData.stalk I (blowUpToBase I (ν x))).map
@@ -493,26 +495,26 @@ theorem exists_normalizedPointBlowupChain_isGorensteinLocalRing_stalk_of_step
     (hstep : ∀ (B : Type u) [CommRing B] [IsLocalRing B] [IsNormalDomain B] (hN : IsNagataRing B),
       ringKrullDim B = 2 → DefinesRationalSingularity B → ∀ (J : Ideal B),
       (letI := hN.isNoetherianRing; Stacks.Duality.IsDualizingRingModule B J) →
-      ∀ (hW : ∀ U : (Spec (.of B)).Opens, IsCompact (U : Set (Spec (.of B))) →
+      ∀ (hW : ∀ U : (AlgebraicGeometry.Spec (.of B)).Opens, IsCompact (U : Set (AlgebraicGeometry.Spec (.of B))) →
           (irreducibleComponents U).Finite)
-        (hc : IsClosed ({IsLocalRing.closedPoint B} : Set (Spec (.of B))))
-        (x : Stacks.Blowup.normalizedBlowUpScheme (Spec (.of B)) hW (IsLocalRing.closedPoint B)
+        (hc : IsClosed ({IsLocalRing.closedPoint B} : Set (AlgebraicGeometry.Spec (.of B))))
+        (x : Stacks.Blowup.normalizedBlowUpScheme (AlgebraicGeometry.Spec (.of B)) hW (IsLocalRing.closedPoint B)
           hc),
-        ∃ _ : IsNoetherianRing ((Stacks.Blowup.normalizedBlowUpScheme (Spec (.of B)) hW
+        ∃ _ : IsNoetherianRing ((Stacks.Blowup.normalizedBlowUpScheme (AlgebraicGeometry.Spec (.of B)) hW
             (IsLocalRing.closedPoint B) hc).presheaf.stalk x),
           Stacks.Duality.IsDualizingRingModule ((Stacks.Blowup.normalizedBlowUpScheme
-              (Spec (.of B)) hW (IsLocalRing.closedPoint B) hc).presheaf.stalk x)
-            (J.map ((Scheme.ΓSpecIso (.of B)).inv ≫
-            (Stacks.Blowup.normalizedBlowUp (Spec (.of B)) hW (IsLocalRing.closedPoint B)
+              (AlgebraicGeometry.Spec (.of B)) hW (IsLocalRing.closedPoint B) hc).presheaf.stalk x)
+            (J.map ((AlgebraicGeometry.Scheme.ΓSpecIso (.of B)).inv ≫
+            (Stacks.Blowup.normalizedBlowUp (AlgebraicGeometry.Spec (.of B)) hW (IsLocalRing.closedPoint B)
               hc).appTop ≫
-            (Stacks.Blowup.normalizedBlowUpScheme (Spec (.of B)) hW (IsLocalRing.closedPoint B)
+            (Stacks.Blowup.normalizedBlowUpScheme (AlgebraicGeometry.Spec (.of B)) hW (IsLocalRing.closedPoint B)
               hc).presheaf.germ ⊤ x trivial).hom)) :
     ∀ (A : Type u) [CommRing A] [IsLocalRing A] [IsNormalDomain A]
       (hN : IsNagataRing A), ringKrullDim A = 2 → DefinesRationalSingularity A →
       (letI := hN.isNoetherianRing;
         ∃ K : DerivedCategory (ModuleCat.{u} A), Dualizing.IsDualizingComplex K) →
-      ∃ (Y : Scheme.{u}) (f : Y ⟶ Spec (.of A)),
-        Stacks.ResolutionOfSurfaces.NormalizedPointBlowupChain (Spec (.of A))
+      ∃ (Y : AlgebraicGeometry.Scheme.{u}) (f : Y ⟶ AlgebraicGeometry.Spec (.of A)),
+        Stacks.ResolutionOfSurfaces.NormalizedPointBlowupChain (AlgebraicGeometry.Spec (.of A))
           {IsLocalRing.closedPoint A} Y f ∧
         ∀ y : Y, ∃ _ : IsNoetherianRing (Y.presheaf.stalk y),
           Dualizing.IsGorensteinLocalRing (Y.presheaf.stalk y) := by
@@ -535,3 +537,4 @@ theorem exists_normalizedPointBlowupChain_isGorensteinLocalRing_stalk_of_step
 end AlgebraicGeometry
 
 end
+end Stacks

@@ -37,6 +37,7 @@ by substituting the degree equation, after which the two sides are the same term
 
 @[expose] public section
 
+namespace Stacks
 namespace DGCategory.RightModule
 
 universe w v u r
@@ -201,3 +202,4 @@ theorem homComp_assoc {l q s : ℤ} (h₁ : m + n = p) (h₂ : l + p = s) (h₃ 
   simp
 
 end DGCategory.RightModule
+end Stacks

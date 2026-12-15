@@ -60,7 +60,7 @@ with the descent of Stacks 02S2,
 discharged"]
 theorem BivariantClass.proper_naturality_of_isProper (c : BivariantClass C G sX sY f hf p)
     {T T' : Scheme.{u}} (g : T ⟶ Y) [LocallyOfFiniteType g] (h : T' ⟶ T) [IsProper h]
-    (h' : pullback f (h ≫ g) ⟶ pullback f g)
+    (h' : Limits.pullback f (h ≫ g) ⟶ Limits.pullback f g)
     (sq : IsPullback (pullback.snd f (h ≫ g)) h' h (pullback.snd f g))
     (hfst : h' ≫ pullback.fst f g = pullback.fst f (h ≫ g)) (k : ℤ)
     (α : chowGroup C ((h ≫ g) ≫ sY) k) :
@@ -84,7 +84,7 @@ of `h'` supplied by Stacks 02NK from the pullback square. -/
 theorem BivariantClass.flat_naturality_of_flat (c : BivariantClass C G sX sY f hf p)
     {T T' : Scheme.{u}} (g : T ⟶ Y) [LocallyOfFiniteType g] (h : T' ⟶ T)
     [LocallyOfFiniteType h] [Flat h] (r : ℕ) (hr : AlgebraicGeometry.RelativeDimension h r)
-    (h' : pullback f (h ≫ g) ⟶ pullback f g)
+    (h' : Limits.pullback f (h ≫ g) ⟶ Limits.pullback f g)
     (sq : IsPullback (pullback.snd f (h ≫ g)) h' h (pullback.snd f g))
     (hfst : h' ≫ pullback.fst f g = pullback.fst f (h ≫ g)) (k : ℤ)
     (α : chowGroup C (g ≫ sY) k) :

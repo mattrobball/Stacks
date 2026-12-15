@@ -23,6 +23,7 @@ underlying modules when the second tensor factor is finite free.
 
 noncomputable section
 
+namespace Stacks
 universe u v v' w w'
 
 /-- The natural comparison from tensoring an adic completion to completing a
@@ -129,3 +130,4 @@ public theorem adicCompletionTensorMap_bijective_of_finite_free
   apply (c.bijective.of_comp_iff' _).mp
   rw [heq]
   exact (adicCompletionTensorMap_bijective_of_pi I M _).comp d.bijective
+end Stacks

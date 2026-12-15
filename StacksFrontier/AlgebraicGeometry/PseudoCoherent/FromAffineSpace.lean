@@ -45,11 +45,13 @@ the same declaration.
 * [The Stacks Project, Definition 13.14.2 (05S9)](https://stacks.math.columbia.edu/tag/05S9)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits TopologicalSpace
+open _root_.CategoryTheory CategoryTheory.Limits TopologicalSpace
 
 namespace AlgebraicGeometry.Scheme.Modules
+open scoped _root_.AlgebraicGeometry _root_.AlgebraicGeometry.Scheme _root_.AlgebraicGeometry.Scheme.Modules
 
 universe u
 
@@ -60,18 +62,19 @@ representing `E` and a cocone `c` exhibiting the value at `K` of the right deriv
 `K ↦ Q(i_*K)` with respect to the quasi-isomorphisms, whose vertex `c.pt` — that is, `Ri_*E` — is
 `m`-pseudo-coherent on `Y` in the sense of Stacks 08CB. -/
 public abbrev IsPseudoCoherentFromAfterPushforward
-    {X Y : Scheme.{u}} (i : X ⟶ Y) (E : DerivedCategory X.Modules) (m : ℤ) : Prop :=
+    {X Y : AlgebraicGeometry.Scheme.{u}} (i : X ⟶ Y) (E : DerivedCategory X.Modules) (m : ℤ) : Prop :=
   let F : CochainComplex X.Modules ℤ ⥤ DerivedCategory Y.Modules :=
-    ((Scheme.Modules.pushforward i).mapHomologicalComplex (ComplexShape.up ℤ)) ⋙
+    ((AlgebraicGeometry.Scheme.Modules.pushforward i).mapHomologicalComplex (ComplexShape.up ℤ)) ⋙
       DerivedCategory.Q
   let W : MorphismProperty (CochainComplex X.Modules ℤ) :=
     HomologicalComplex.quasiIso X.Modules (ComplexShape.up ℤ)
   ∃ K : CochainComplex X.Modules ℤ,
     Nonempty (DerivedCategory.Q.obj K ≅ E) ∧
       ∃ c : Cocone (MorphismProperty.Under.forget W ⊤ K ⋙ Under.forget K ⋙ F),
-        F.IsRightDerivedValueAt W K c ∧
+        (CategoryTheory.Functor.IsRightDerivedValueAt F W K c) ∧
           RingedSpace.IsPseudoCoherentFrom (X := Y.toRingedSpace) c.pt m
 
 end AlgebraicGeometry.Scheme.Modules
 
 end
+end Stacks

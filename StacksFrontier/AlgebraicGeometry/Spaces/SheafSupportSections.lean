@@ -66,15 +66,17 @@ compute the support only for an algebraic space.
 * [Stacks Project, Tag 04K5](https://stacks.math.columbia.edu/tag/04K5)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u v
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     (X : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u)
 
 attribute [local instance] pointTopology
@@ -144,11 +146,11 @@ theorem exists_neighborhood_imageInOpen {p : GeometricPoint B S hS X}
   have hmem : ∀ z : points B S hS (yoneda.obj A),
       z ∈ W ↔ pointsToScheme B S hS A z ∈ O := fun z ↦
     (injective_pointsToScheme B S hS A).mem_set_image.symm
-  let w : Spec (.of p.val.carrier) ⟶ T.obj A := T.map N.point
+  let w : AlgebraicGeometry.Spec (.of p.val.carrier) ⟶ T.obj A := T.map N.point
   have hwO : w (IsLocalRing.closedPoint p.val.carrier) ∈ O :=
     (hmem (neighborhoodPoint B S hS X N).image).1 hp
   obtain ⟨R, j, hj, hrange, hsubset⟩ :=
-    Scheme.exists_affine_mem_range_and_range_subset
+    AlgebraicGeometry.Scheme.exists_affine_mem_range_and_range_subset
       (x := w (IsLocalRing.closedPoint p.val.carrier)) (U := O) hwO
   have : _root_.AlgebraicGeometry.IsOpenImmersion j := hj
   have hw : Set.range w ⊆ Set.range j := by
@@ -158,7 +160,7 @@ theorem exists_neighborhood_imageInOpen {p : GeometricPoint B S hS X}
   have hq : q ≫ j = w := _root_.AlgebraicGeometry.IsOpenImmersion.lift_fac j w hw
   let V : BigFppfOver B S hS :=
     Over.mk (ObjectProperty.homMk (j ≫ B.inclusion.map A.hom) :
-      (⟨Spec R, Scheme.size_lt_of_isOpenImmersion j A.left.property⟩ : B.Schemes) ⟶ B.obj hS)
+      (⟨AlgebraicGeometry.Spec R, Scheme.size_lt_of_isOpenImmersion j A.left.property⟩ : B.Schemes) ⟶ B.obj hS)
   let jOver : V ⟶ A := Over.homMk (ObjectProperty.homMk j) (ObjectProperty.hom_ext _ rfl)
   let C : SmallEtale B S hS X :=
     ⟨CostructuredArrow.mk (yoneda.map jOver ≫ N.chart.obj.hom),
@@ -315,3 +317,4 @@ theorem supportOfSheaf_subset_of_isLocallySurjective
 end AlgebraicGeometry.Space
 
 end
+end Stacks

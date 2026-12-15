@@ -74,9 +74,10 @@ of a fibre product of schemes, which is separated, resp. affine, by Mathlib's
 * [Stacks Project, Tag 06X3](https://stacks.math.columbia.edu/tag/06X3)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits AlgebraicGeometry
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.AlgebraicGeometry
 
 universe u w
 
@@ -88,29 +89,29 @@ variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
 an equivalence over the big fppf site of `S`: **Stacks 003Z** part (2) supplies a quasi-inverse
 over the site with both 2-cells vertical. -/
 theorem nonempty_equivalenceOver_of_isEquivalence {𝒜 𝒞 : AlgebraicStacks.{u, w} B S hS}
-    (k : 𝒜 ⟶ 𝒞) (hk : (CatFiberedInGroupoids.homFunctor k.hom).IsEquivalence) :
+    (k : 𝒜 ⟶ 𝒞) (hk : (CategoryTheory.CatFiberedInGroupoids.homFunctor k.hom).IsEquivalence) :
     Nonempty (StacksRepresentableCFG.EquivalenceOver 𝒜.val.val.p 𝒞.val.val.p) := by
   obtain ⟨F, hF, η, ε, hη, hε⟩ :=
-    Functor.IsFiberedInGroupoids.isEquivalence_over 𝒜.val.val.p 𝒞.val.val.p
+    CategoryTheory.Functor.IsFiberedInGroupoids.isEquivalence_over 𝒜.val.val.p 𝒞.val.val.p
       𝒜.val.isFiberedInGroupoids 𝒞.val.isFiberedInGroupoids
-      (CatFiberedInGroupoids.homFunctor k.hom) (CatFiberedInGroupoids.homFunctor_comp_p k.hom) hk
+      (CategoryTheory.CatFiberedInGroupoids.homFunctor k.hom) (CategoryTheory.CatFiberedInGroupoids.homFunctor_comp_p k.hom) hk
   refine ⟨StacksRepresentableCFG.EquivalenceOver.ofFunctorIsEquivalenceOver
-    (CatFiberedInGroupoids.homFunctor_comp_p k.hom)
+    (CategoryTheory.CatFiberedInGroupoids.homFunctor_comp_p k.hom)
     { inv := F
       inv_over := hF
       unitIso := η
       counitIso := ε
       unit_vertical := fun x => ?_
       counit_vertical := fun x => ?_ }⟩
-  · have h : 𝒜.val.val.p.obj ((CatFiberedInGroupoids.homFunctor k.hom ⋙ F).obj x) =
+  · have h : 𝒜.val.val.p.obj ((CategoryTheory.CatFiberedInGroupoids.homFunctor k.hom ⋙ F).obj x) =
         𝒜.val.val.p.obj x := by
-      change ((CatFiberedInGroupoids.homFunctor k.hom ⋙ F) ⋙ 𝒜.val.val.p).obj x = _
-      rw [Functor.assoc, hF, CatFiberedInGroupoids.homFunctor_comp_p]
+      change ((CategoryTheory.CatFiberedInGroupoids.homFunctor k.hom ⋙ F) ⋙ 𝒜.val.val.p).obj x = _
+      rw [Functor.assoc, hF, CategoryTheory.CatFiberedInGroupoids.homFunctor_comp_p]
     exact (congrArg (fun U => 𝒜.val.val.p.IsHomLift (𝟙 U) (η.hom.app x)) h).mpr (hη x)
-  · have h : 𝒞.val.val.p.obj ((F ⋙ CatFiberedInGroupoids.homFunctor k.hom).obj x) =
+  · have h : 𝒞.val.val.p.obj ((F ⋙ CategoryTheory.CatFiberedInGroupoids.homFunctor k.hom).obj x) =
         𝒞.val.val.p.obj x := by
-      change ((F ⋙ CatFiberedInGroupoids.homFunctor k.hom) ⋙ 𝒞.val.val.p).obj x = _
-      rw [Functor.assoc, CatFiberedInGroupoids.homFunctor_comp_p, hF]
+      change ((F ⋙ CategoryTheory.CatFiberedInGroupoids.homFunctor k.hom) ⋙ 𝒞.val.val.p).obj x = _
+      rw [Functor.assoc, CategoryTheory.CatFiberedInGroupoids.homFunctor_comp_p, hF]
     exact (congrArg (fun U => 𝒞.val.val.p.IsHomLift (𝟙 U) (ε.hom.app x)) h).mpr (hε x)
 
 /-- **The terms of the Čech nerve of a 1-morphism out of an algebraic space are algebraic
@@ -143,11 +144,11 @@ theorem isRepresentableByAlgebraicSpace_cechNerveTerm {𝒱 𝒳 : AlgebraicStac
 elements, over the site: the 1-morphism induced by the isomorphism is an equivalence over the
 site, **Stacks 003Z** for the CoGrothendieck construction. -/
 noncomputable def equivalenceOverOfIso {T T' : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (ι : T ≅ T') :
-    StacksRepresentableCFG.EquivalenceOver (presheafOfCategories (T ⋙ typeToCat)).p
-      (presheafOfCategories (T' ⋙ typeToCat)).p :=
+    StacksRepresentableCFG.EquivalenceOver (CategoryTheory.presheafOfCategories (T ⋙ typeToCat)).p
+      (CategoryTheory.presheafOfCategories (T' ⋙ typeToCat)).p :=
   StacksRepresentableCFG.EquivalenceOver.ofFunctorIsEquivalenceOver
-    (presheafOfCategoriesMap_comp (Functor.whiskerRight ι.hom typeToCat))
-    (Pseudofunctor.CoGrothendieck.isEquivalenceOver_map _ fun a =>
+    (CategoryTheory.presheafOfCategoriesMap_comp (Functor.whiskerRight ι.hom typeToCat))
+    (CategoryTheory.Pseudofunctor.CoGrothendieck.isEquivalenceOver_map _ fun a =>
       (typeToCat.mapIso (ι.app a.as)).isIso_hom)
 
 /-- A stack equivalent over the site to the Yoneda image of an object of the site is representable
@@ -155,7 +156,7 @@ by an algebraic space. -/
 private theorem isRepresentableByAlgebraicSpace_of_equivalenceOver_yoneda
     {𝒱 : AlgebraicStacks.{u, w} B S hS} {U : BigFppfOver B S hS}
     (eV : StacksRepresentableCFG.EquivalenceOver 𝒱.val.val.p
-      (presheafOfCategories (yoneda.obj U ⋙ typeToCat)).p) :
+      (CategoryTheory.presheafOfCategories (yoneda.obj U ⋙ typeToCat)).p) :
     IsRepresentableByAlgebraicSpace B S hS 𝒱.val :=
   isRepresentableByAlgebraicSpace_of_equivalenceOver eV
     (isRepresentableByAlgebraicSpace_fibredCategory B S hS (yoneda.obj U)
@@ -177,10 +178,10 @@ pullbacks of presheaves); the hypothesis on `𝓟` identifies it with a represen
 theorem exists_equivalenceOver_cechNerveTerm_of_isPullback {𝒱 𝒳 : AlgebraicStacks.{u, w} B S hS}
     (g : 𝒱 ⟶ 𝒳) (F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u)
     (eF : StacksRepresentableCFG.EquivalenceOver 𝒳.val.val.p
-      (presheafOfCategories (F ⋙ typeToCat)).p)
+      (CategoryTheory.presheafOfCategories (F ⋙ typeToCat)).p)
     (U : BigFppfOver B S hS)
     (eV : StacksRepresentableCFG.EquivalenceOver 𝒱.val.val.p
-      (presheafOfCategories (yoneda.obj U ⋙ typeToCat)).p)
+      (CategoryTheory.presheafOfCategories (yoneda.obj U ⋙ typeToCat)).p)
     (𝓟 : BigFppfOver B S hS → Prop) (hU : 𝓟 U)
     (hpb : ∀ (W : BigFppfOver B S hS), 𝓟 W → ∀ β : yoneda.obj W ⟶ F,
       ∃ (W' : BigFppfOver B S hS) (_ : 𝓟 W') (π₁ : yoneda.obj W' ⟶ yoneda.obj U) (π₂ : W' ⟶ W),
@@ -189,7 +190,7 @@ theorem exists_equivalenceOver_cechNerveTerm_of_isPullback {𝒱 𝒳 : Algebrai
     (n : ℕ) :
     ∃ W : BigFppfOver B S hS, 𝓟 W ∧ Nonempty (StacksRepresentableCFG.EquivalenceOver
       (cechNerveTerm B S hS g n).val.val.p
-      (presheafOfCategories (yoneda.obj W ⋙ typeToCat)).p) := by
+      (CategoryTheory.presheafOfCategories (yoneda.obj W ⋙ typeToCat)).p) := by
   have h𝒱 := isRepresentableByAlgebraicSpace_of_equivalenceOver_yoneda B S hS eV
   induction n with
   | zero =>
@@ -204,9 +205,9 @@ theorem exists_equivalenceOver_cechNerveTerm_of_isPullback {𝒱 𝒳 : Algebrai
     obtain ⟨T, -, ⟨eT⟩⟩ := isRepresentableByAlgebraicSpace_cechNerveTerm B S hS g h𝒱 (n + 1)
     obtain ⟨C, -, ⟨eC⟩⟩ := isRepresentableByAlgebraicSpace_of_isTwoFibreProduct.{u, u, u + 1}
       B S hS (cechNerveTerm B S hS g n).val 𝒳.val 𝒱.val (cechNerveProjection B S hS g n).hom
-      g.hom (CatFiberedInGroupoids.twoFibreProductSquare.{u, u, u + 1, u + 1} g.hom
+      g.hom (CategoryTheory.CatFiberedInGroupoids.twoFibreProductSquare.{u, u, u + 1, u + 1} g.hom
         (cechNerveProjection B S hS g n).hom)
-      (CatFiberedInGroupoids.isTwoFibreProduct_twoFibreProductSquare.{u, u, u + 1, u + 1} _ _)
+      (CategoryTheory.CatFiberedInGroupoids.isTwoFibreProduct_twoFibreProductSquare.{u, u, u + 1, u + 1} _ _)
       hproj h𝒱
     have hpbT := isPullback_representingMap_of_isTwoFibreProduct B S hS
       (isTwoFibreProduct_underlying_algebraicStacks B S hS _
@@ -242,8 +243,8 @@ theorem exists_isPullback_yoneda {U X W : BigFppfOver B S hS} (a : U ⟶ X) (b :
 /-- The underlying scheme of the fibre product in the site is the fibre product of underlying
 schemes. -/
 noncomputable def toSchemePullbackIso {U X W : BigFppfOver B S hS} (a : U ⟶ X) (b : W ⟶ X) :
-    (BigFppfOver.toScheme B S hS).obj (pullback a b) ≅
-      pullback ((BigFppfOver.toScheme B S hS).map a) ((BigFppfOver.toScheme B S hS).map b) :=
+    (BigFppfOver.toScheme B S hS).obj (Limits.pullback a b) ≅
+      Limits.pullback ((BigFppfOver.toScheme B S hS).map a) ((BigFppfOver.toScheme B S hS).map b) :=
   PreservesPullback.iso (BigFppfOver.toScheme B S hS) a b
 
 /-- **Over a scheme, the fibre product of an affine scheme with a separated scheme is
@@ -252,20 +253,20 @@ base change and composition. -/
 theorem isSeparated_toScheme_pullback {U X W : BigFppfOver B S hS} (a : U ⟶ X) (b : W ⟶ X)
     [IsAffine ((BigFppfOver.toScheme B S hS).obj U)]
     [((BigFppfOver.toScheme B S hS).obj W).IsSeparated] :
-    ((BigFppfOver.toScheme B S hS).obj (pullback a b)).IsSeparated := by
+    ((BigFppfOver.toScheme B S hS).obj (Limits.pullback a b)).IsSeparated := by
   let T := BigFppfOver.toScheme B S hS
   have : AlgebraicGeometry.IsSeparated (T.map a) :=
     AlgebraicGeometry.IsSeparated.of_comp (T.map a) (terminal.from (T.obj X))
   have : AlgebraicGeometry.IsSeparated (pullback.snd (T.map a) (T.map b)) := inferInstance
-  have : (pullback (T.map a) (T.map b)).IsSeparated :=
+  have : (Limits.pullback (T.map a) (T.map b)).IsSeparated :=
     ⟨by
-      rw [show terminal.from (pullback (T.map a) (T.map b)) =
+      rw [show terminal.from (Limits.pullback (T.map a) (T.map b)) =
         pullback.snd (T.map a) (T.map b) ≫ terminal.from (T.obj W) from
           (terminal.hom_ext _ _)]
       infer_instance⟩
   exact ⟨by
-    rw [show terminal.from (T.obj (pullback a b)) =
-      (toSchemePullbackIso B S hS a b).hom ≫ terminal.from (pullback (T.map a) (T.map b)) from
+    rw [show terminal.from (T.obj (Limits.pullback a b)) =
+      (toSchemePullbackIso B S hS a b).hom ≫ terminal.from (Limits.pullback (T.map a) (T.map b)) from
         (terminal.hom_ext _ _)]
     infer_instance⟩
 
@@ -276,7 +277,7 @@ theorem isAffine_toScheme_pullback {U X W : BigFppfOver B S hS} (a : U ⟶ X) (b
     [IsAffine ((BigFppfOver.toScheme B S hS).obj U)]
     [IsAffine ((BigFppfOver.toScheme B S hS).obj W)]
     [((BigFppfOver.toScheme B S hS).obj X).IsSeparated] :
-    IsAffine ((BigFppfOver.toScheme B S hS).obj (pullback a b)) := by
+    IsAffine ((BigFppfOver.toScheme B S hS).obj (Limits.pullback a b)) := by
   let T := BigFppfOver.toScheme B S hS
   have : IsAffineHom (T.map a) :=
     IsAffineHom.of_comp (T.map a) (terminal.from (T.obj X))
@@ -299,13 +300,13 @@ algebraic spaces. -/
 def CechLevel : ℕ → AlgebraicStacks.{u, w} B S hS → Prop
   | 0, 𝒵 => ∃ T : BigFppfOver B S hS, IsAffine ((BigFppfOver.toScheme B S hS).obj T) ∧
       Nonempty (StacksRepresentableCFG.EquivalenceOver 𝒵.val.val.p
-        (presheafOfCategories (yoneda.obj T ⋙ typeToCat)).p)
+        (CategoryTheory.presheafOfCategories (yoneda.obj T ⋙ typeToCat)).p)
   | 1, 𝒵 => ∃ T : BigFppfOver B S hS, ((BigFppfOver.toScheme B S hS).obj T).IsSeparated ∧
       Nonempty (StacksRepresentableCFG.EquivalenceOver 𝒵.val.val.p
-        (presheafOfCategories (yoneda.obj T ⋙ typeToCat)).p)
+        (CategoryTheory.presheafOfCategories (yoneda.obj T ⋙ typeToCat)).p)
   | 2, 𝒵 => ∃ T : BigFppfOver B S hS,
       Nonempty (StacksRepresentableCFG.EquivalenceOver 𝒵.val.val.p
-        (presheafOfCategories (yoneda.obj T ⋙ typeToCat)).p)
+        (CategoryTheory.presheafOfCategories (yoneda.obj T ⋙ typeToCat)).p)
   | 3, 𝒵 => IsRepresentableByAlgebraicSpace B S hS 𝒵.val
   | _ + 4, _ => True
 
@@ -333,11 +334,11 @@ site. -/
 private theorem exists_isPullback_representingMap_yoneda
     {𝒱 𝒳 : AlgebraicStacks.{u, w} B S hS} (g : 𝒱 ⟶ 𝒳) {U X : BigFppfOver B S hS}
     (eF : StacksRepresentableCFG.EquivalenceOver 𝒳.val.val.p
-      (presheafOfCategories (yoneda.obj X ⋙ typeToCat)).p)
+      (CategoryTheory.presheafOfCategories (yoneda.obj X ⋙ typeToCat)).p)
     (eV : StacksRepresentableCFG.EquivalenceOver 𝒱.val.val.p
-      (presheafOfCategories (yoneda.obj U ⋙ typeToCat)).p)
+      (CategoryTheory.presheafOfCategories (yoneda.obj U ⋙ typeToCat)).p)
     (𝓟 : BigFppfOver B S hS → Prop)
-    (h𝓟 : ∀ {W : BigFppfOver B S hS} (a : U ⟶ X) (b : W ⟶ X), 𝓟 W → 𝓟 (pullback a b))
+    (h𝓟 : ∀ {W : BigFppfOver B S hS} (a : U ⟶ X) (b : W ⟶ X), 𝓟 W → 𝓟 (Limits.pullback a b))
     (W : BigFppfOver B S hS) (hW : 𝓟 W) (β : yoneda.obj W ⟶ yoneda.obj X) :
     ∃ (W' : BigFppfOver B S hS) (_ : 𝓟 W') (π₁ : yoneda.obj W' ⟶ yoneda.obj U) (π₂ : W' ⟶ W),
       IsPullback π₁ (yoneda.map π₂)
@@ -346,7 +347,7 @@ private theorem exists_isPullback_representingMap_yoneda
     (representingMap B S hS 𝒱.val 𝒳.val (yoneda.obj U) (yoneda.obj X) eV eF g.hom)
   obtain ⟨b, rfl⟩ := yoneda.map_surjective β
   rw [← ha]
-  exact ⟨pullback a b, h𝓟 a b hW, _, _, exists_isPullback_yoneda B S hS a b⟩
+  exact ⟨Limits.pullback a b, h𝓟 a b hW, _, _, exists_isPullback_yoneda B S hS a b⟩
 
 /-- **The terms of the Čech nerve of an affine presentation go down one level.** Let
 `g : 𝒱 ⟶ 𝒳` be a 1-morphism of algebraic stacks with `𝒱` represented by an affine scheme. If `𝒳`
@@ -472,3 +473,4 @@ theorem cechLevel_induction_of_isQuasiCompact (Y : BigFppfOver B S hS)
 end AlgebraicGeometry.Stack.AlgebraicStacks
 
 end
+end Stacks

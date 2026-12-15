@@ -77,9 +77,11 @@ the eventual conclusion holds over the members of a finite covering.
 
 @[expose] public section
 
+namespace Stacks
 open CategoryTheory CategoryTheory.Limits Opposite TopologicalSpace
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
@@ -88,23 +90,23 @@ universe u
 /-- An affine open of a scheme is an affine formal open subscheme of its pseudo-discretisation:
 its ring of sections, with the discrete topology, is admissible, and the formal spectrum of a
 discrete ring is its spectrum. -/
-theorem isAffineFormalOpen_schemeToLTRSObj (X : Scheme.{u}) {U : X.Opens}
-    (hU : IsAffineOpen U) : IsAffineFormalOpen (schemeToLTRSObj X) U := by
+theorem isAffineFormalOpen_schemeToLTRSObj (X : AlgebraicGeometry.Scheme.{u}) {U : X.Opens}
+    (hU : AlgebraicGeometry.IsAffineOpen U) : IsAffineFormalOpen (schemeToLTRSObj X) U := by
   let R : CommRingCat.{u} := Γ(X, U)
   let _ : TopologicalSpace R := ⊥
   let _ : DiscreteTopology R := discreteTopology_bot R
   refine ⟨TopCommRingCat.of R, inferInstance, isAdmissible_discrete R, ?_⟩
-  let affineIso : X.restrict U.isOpenEmbedding ≅ Spec R := hU.isoSpec
-  refine ⟨?_ ≪≫ pseudoDiscreteSpaceIso ((Scheme.forgetToLocallyRingedSpace ⋙
-    LocallyRingedSpace.forgetToSheafedSpace ⋙
-    SheafedSpace.forgetToPresheafedSpace).mapIso affineIso)
+  let affineIso : X.restrict U.isOpenEmbedding ≅ AlgebraicGeometry.Spec R := hU.isoSpec
+  refine ⟨?_ ≪≫ pseudoDiscreteSpaceIso ((AlgebraicGeometry.Scheme.forgetToLocallyRingedSpace ⋙
+    AlgebraicGeometry.LocallyRingedSpace.forgetToSheafedSpace ⋙
+    AlgebraicGeometry.SheafedSpace.forgetToPresheafedSpace).mapIso affineIso)
     ≪≫ discreteSpecSpfIsoOn R (isIdealOfDefinition_bot_discrete R)⟩
-  exact PresheafedSpace.isoOfComponents (Iso.refl _)
+  exact AlgebraicGeometry.PresheafedSpace.isoOfComponents (Iso.refl _)
     (pseudoDiscreteWhiskerIso U.inclusion' U.isOpenEmbedding' X.presheaf).symm
 
 /-- On the pseudo-discretisation of a scheme the sections over a quasi-compact open are
 discrete. -/
-theorem discreteTopology_schemeToLTRSObj (X : Scheme.{u}) {W : X.Opens}
+theorem discreteTopology_schemeToLTRSObj (X : AlgebraicGeometry.Scheme.{u}) {W : X.Opens}
     (hW : IsCompact (W : Set X)) :
     DiscreteTopology ((schemeToLTRSObj X).presheaf.obj (op W)).α :=
   ⟨pseudoDiscreteTopology_eq_bot X.presheaf hW⟩
@@ -116,30 +118,30 @@ theorem isCompact_of_isAffineFormalOpen {X : LTRS.{u}} {U : Opens X}
   obtain ⟨A, hlin, hA, ⟨e⟩⟩ := hU
   let _ := hlin
   have : CompactSpace (spfSpace A.α) := compactSpace_spfSpace A.α hA.1
-  let eU : U ≃ₜ spfSpace A.α := TopCat.homeoOfIso ((PresheafedSpace.forget _).mapIso e)
+  let eU : U ≃ₜ spfSpace A.α := TopCat.homeoOfIso ((AlgebraicGeometry.PresheafedSpace.forget _).mapIso e)
   have : CompactSpace U := eU.symm.compactSpace
   exact isCompact_iff_compactSpace.mpr inferInstance
 
 /-! ### Sections of a scheme seen through their germs -/
 
 /-- The germ of a section at a point of its basic open is a unit, hence not nilpotent. -/
-private theorem not_isNilpotent_germ_of_mem_basicOpen {X : Scheme.{u}} {U : X.Opens}
+private theorem not_isNilpotent_germ_of_mem_basicOpen {X : AlgebraicGeometry.Scheme.{u}} {U : X.Opens}
     {f : Γ(X, U)} {x : X} (hx : x ∈ X.basicOpen f) :
     ¬ IsNilpotent (X.presheaf.germ U x (X.basicOpen_le f hx) f) :=
   ((X.mem_basicOpen f x _).mp hx).not_isNilpotent
 
 /-- A section over a quasi-compact open of a scheme whose germs are all nilpotent is
 nilpotent. -/
-theorem isNilpotent_of_forall_isNilpotent_germ (X : Scheme.{u}) {V : X.Opens}
+theorem isNilpotent_of_forall_isNilpotent_germ (X : AlgebraicGeometry.Scheme.{u}) {V : X.Opens}
     (hV : IsCompact (V : Set X)) (s : Γ(X, V))
     (h : ∀ z (hz : z ∈ V), IsNilpotent (X.presheaf.germ V z hz s)) : IsNilpotent s := by
-  rw [Scheme.isNilpotent_iff_basicOpen_eq_bot_of_isCompact hV]
+  rw [AlgebraicGeometry.Scheme.isNilpotent_iff_basicOpen_eq_bot_of_isCompact hV]
   refine eq_bot_iff.mpr fun x hx => ?_
   exact (not_isNilpotent_germ_of_mem_basicOpen hx (h x _)).elim
 
 /-- A section is not nilpotent at a point of its basic open, where its germ is a unit of a local
 ring. -/
-theorem not_isNilpotent_of_mem_basicOpen {X : Scheme.{u}} {U : X.Opens} {f : Γ(X, U)} {x : X}
+theorem not_isNilpotent_of_mem_basicOpen {X : AlgebraicGeometry.Scheme.{u}} {U : X.Opens} {f : Γ(X, U)} {x : X}
     (hx : x ∈ X.basicOpen f) : ¬ IsNilpotent f :=
   fun h => not_isNilpotent_germ_of_mem_basicOpen hx (h.map _)
 
@@ -147,15 +149,15 @@ theorem not_isNilpotent_of_mem_basicOpen {X : Scheme.{u}} {U : X.Opens} {f : Γ(
 any open which vanishes near one point of the open vanishes. Two basic opens inside the open
 meet in the basic open of the product, a non-zero-divisor, and restriction to it is injective on
 the localization at either factor. -/
-theorem eq_zero_of_germ_eq_zero_of_isAffine (X : Scheme.{u}) [IsAffine X]
+theorem eq_zero_of_germ_eq_zero_of_isAffine (X : AlgebraicGeometry.Scheme.{u}) [AlgebraicGeometry.IsAffine X]
     (hreg : ∀ a : Γ(X, ⊤), ¬ IsNilpotent a → a ∈ nonZeroDivisors Γ(X, ⊤))
     {V : X.Opens} (s : Γ(X, V)) {z : X} (hz : z ∈ V)
     (h : X.presheaf.germ V z hz s = 0) : s = 0 := by
   obtain ⟨W, hzW, iU, iV, heq⟩ := X.presheaf.germ_eq z hz hz s 0 (by rw [h, map_zero])
   rw [map_zero] at heq
-  obtain ⟨_, ⟨hh, rfl⟩, hzh, hhW⟩ := (Opens.isBasis_iff_nbhd.mp (isBasis_basicOpen X)) hzW
+  obtain ⟨_, ⟨hh, rfl⟩, hzh, hhW⟩ := (Opens.isBasis_iff_nbhd.mp (AlgebraicGeometry.isBasis_basicOpen X)) hzW
   refine TopCat.Presheaf.section_ext X.sheaf V s 0 fun y hy => ?_
-  obtain ⟨_, ⟨g, rfl⟩, hyg, hgV⟩ := (Opens.isBasis_iff_nbhd.mp (isBasis_basicOpen X)) hy
+  obtain ⟨_, ⟨g, rfl⟩, hyg, hgV⟩ := (Opens.isBasis_iff_nbhd.mp (AlgebraicGeometry.isBasis_basicOpen X)) hy
   have hgnil : ¬ IsNilpotent g := not_isNilpotent_of_mem_basicOpen hyg
   have hhnil : ¬ IsNilpotent hh := not_isNilpotent_of_mem_basicOpen hzh
   have hgh : g * hh ∈ nonZeroDivisors Γ(X, ⊤) := mul_mem (hreg g hgnil) (hreg hh hhnil)
@@ -201,13 +203,13 @@ theorem eq_zero_of_germ_eq_zero_of_isAffine (X : Scheme.{u}) [IsAffine X]
 /-- On a scheme `X`, given an ideal `P z` of every stalk and a global section `c`, the ideal of
 sections over `W` whose germ at every point `z` lies in `P z`, and vanishes when `z` lies outside
 the basic open of `c`. -/
-noncomputable def germsVanishingOffIdeal (X : Scheme.{u}) (P : ∀ z : X, Ideal (X.presheaf.stalk z))
+noncomputable def germsVanishingOffIdeal (X : AlgebraicGeometry.Scheme.{u}) (P : ∀ z : X, Ideal (X.presheaf.stalk z))
     (c : Γ(X, ⊤)) (W : X.Opens) : Ideal Γ(X, W) :=
   ⨅ (z : X) (hz : z ∈ W), Ideal.comap (X.presheaf.germ W z hz).hom
     (P z ⊓ ⨅ (_ : z ∉ X.basicOpen c), ⊥)
 
 /-- Membership in `germsVanishingOffIdeal`, unfolded. -/
-theorem mem_germsVanishingOffIdeal (X : Scheme.{u}) (P : ∀ z : X, Ideal (X.presheaf.stalk z))
+theorem mem_germsVanishingOffIdeal (X : AlgebraicGeometry.Scheme.{u}) (P : ∀ z : X, Ideal (X.presheaf.stalk z))
     (c : Γ(X, ⊤)) (W : X.Opens) (s : Γ(X, W)) :
     s ∈ germsVanishingOffIdeal X P c W ↔ ∀ z (hz : z ∈ W),
       X.presheaf.germ W z hz s ∈ P z ∧ (z ∉ X.basicOpen c → X.presheaf.germ W z hz s = 0) := by
@@ -223,7 +225,7 @@ namespace LocallyTopologicallyRingedSpace.IdealSheaf
 section `c`, the ideal sheaf of sections whose germ at every point `z` lies in `P z`, and vanishes
 when `z` lies outside the basic open of `c`. Both conditions are conditions on germs, which is why
 this is a sheaf. -/
-noncomputable def germsVanishingOff (X : Scheme.{u}) (P : ∀ z : X, Ideal (X.presheaf.stalk z))
+noncomputable def germsVanishingOff (X : AlgebraicGeometry.Scheme.{u}) (P : ∀ z : X, Ideal (X.presheaf.stalk z))
     (c : Γ(X, ⊤)) : IdealSheaf (schemeToLTRSObj X) where
   ideal W := germsVanishingOffIdeal X P c W
   map_mem := by
@@ -245,7 +247,7 @@ noncomputable def germsVanishingOff (X : Scheme.{u}) (P : ∀ z : X, Ideal (X.pr
     exact ⟨hgerm ▸ hs'.1, fun hc => hgerm ▸ hs'.2 hc⟩
 
 /-- The ideal of sections of `germsVanishingOff` over an open. -/
-theorem germsVanishingOff_ideal (X : Scheme.{u}) (P : ∀ z : X, Ideal (X.presheaf.stalk z))
+theorem germsVanishingOff_ideal (X : AlgebraicGeometry.Scheme.{u}) (P : ∀ z : X, Ideal (X.presheaf.stalk z))
     (c : Γ(X, ⊤)) (W : X.Opens) :
     (germsVanishingOff X P c).ideal W = germsVanishingOffIdeal X P c W := rfl
 
@@ -254,7 +256,7 @@ end LocallyTopologicallyRingedSpace.IdealSheaf
 /-- Over an open containing a point outside the basic open of `c`, the ideal is zero, on an affine
 scheme whose non-nilpotent global sections are non-zero-divisors: the germs of its sections vanish
 at that point. -/
-theorem germsVanishingOffIdeal_eq_bot (X : Scheme.{u}) [IsAffine X]
+theorem germsVanishingOffIdeal_eq_bot (X : AlgebraicGeometry.Scheme.{u}) [AlgebraicGeometry.IsAffine X]
     (hreg : ∀ a : Γ(X, ⊤), ¬ IsNilpotent a → a ∈ nonZeroDivisors Γ(X, ⊤))
     (P : ∀ z : X, Ideal (X.presheaf.stalk z)) (c : Γ(X, ⊤)) {W : X.Opens} {z : X}
     (hz : z ∈ W) (hc : z ∉ X.basicOpen c) :
@@ -264,7 +266,7 @@ theorem germsVanishingOffIdeal_eq_bot (X : Scheme.{u}) [IsAffine X]
       (((mem_germsVanishingOffIdeal X P c W s).mp hs z hz).2 hc))
 
 /-- The ideal shrinks as `c` is replaced by a multiple: the basic open shrinks. -/
-theorem germsVanishingOffIdeal_antitone (X : Scheme.{u}) (P : ∀ z : X, Ideal (X.presheaf.stalk z))
+theorem germsVanishingOffIdeal_antitone (X : AlgebraicGeometry.Scheme.{u}) (P : ∀ z : X, Ideal (X.presheaf.stalk z))
     {c d : Γ(X, ⊤)} (h : c ∣ d) (W : X.Opens) :
     germsVanishingOffIdeal X P d W ≤ germsVanishingOffIdeal X P c W := by
   intro s hs
@@ -277,7 +279,7 @@ theorem germsVanishingOffIdeal_antitone (X : Scheme.{u}) (P : ∀ z : X, Ideal (
 
 /-- Over the basic open of `c` the ideal contains the restriction of every global section whose
 germs lie in the ideals `P z`. -/
-theorem algebraMap_mem_germsVanishingOffIdeal (X : Scheme.{u})
+theorem algebraMap_mem_germsVanishingOffIdeal (X : AlgebraicGeometry.Scheme.{u})
     (P : ∀ z : X, Ideal (X.presheaf.stalk z)) (c a : Γ(X, ⊤))
     (ha : ∀ z, X.presheaf.Γgerm z a ∈ P z) :
     algebraMap Γ(X, ⊤) Γ(X, X.basicOpen c) a ∈ germsVanishingOffIdeal X P c (X.basicOpen c) := by
@@ -289,7 +291,7 @@ theorem algebraMap_mem_germsVanishingOffIdeal (X : Scheme.{u})
   exact ⟨hgerm ▸ ha z, fun h => absurd hz h⟩
 
 /-- On an affine scheme, restriction to the basic open of a non-zero-divisor is injective. -/
-theorem algebraMap_basicOpen_injective (X : Scheme.{u}) [IsAffine X] {c : Γ(X, ⊤)}
+theorem algebraMap_basicOpen_injective (X : AlgebraicGeometry.Scheme.{u}) [AlgebraicGeometry.IsAffine X] {c : Γ(X, ⊤)}
     (hc : c ∈ nonZeroDivisors Γ(X, ⊤)) :
     Function.Injective (algebraMap Γ(X, ⊤) Γ(X, X.basicOpen c)) :=
   IsLocalization.injective Γ(X, X.basicOpen c) (M := Submonoid.powers c)
@@ -319,7 +321,7 @@ pseudo-discretisation of an affine scheme whose non-nilpotent global sections ar
 non-zero-divisors. Over a quasi-compact open the sections are discrete and nilpotent; over a
 non-empty one some member is zero, and over an empty one every section is. -/
 theorem isFundamentalSystemOfWeakIdealsOfDefinitionOn_germsVanishingOff_nilradical
-    (X : Scheme.{u}) [IsAffine X]
+    (X : AlgebraicGeometry.Scheme.{u}) [AlgebraicGeometry.IsAffine X]
     (hreg : ∀ a : Γ(X, ⊤), ¬ IsNilpotent a → a ∈ nonZeroDivisors Γ(X, ⊤))
     (c : ℕ → Γ(X, ⊤))
     (hexh : ∀ g : Γ(X, ⊤), ¬ IsNilpotent g → ∃ n, ∃ z ∈ X.basicOpen g, z ∉ X.basicOpen (c n)) :
@@ -339,7 +341,7 @@ theorem isFundamentalSystemOfWeakIdealsOfDefinitionOn_germsVanishingOff_nilradic
     refine hasBasis_nhds_zero_of_exists_ideal_eq_bot ?_
     by_cases hne : ∃ x, x ∈ W
     · obtain ⟨x, hx⟩ := hne
-      obtain ⟨_, ⟨g, rfl⟩, hxg, hgW⟩ := (Opens.isBasis_iff_nbhd.mp (isBasis_basicOpen X)) hx
+      obtain ⟨_, ⟨g, rfl⟩, hxg, hgW⟩ := (Opens.isBasis_iff_nbhd.mp (AlgebraicGeometry.isBasis_basicOpen X)) hx
       obtain ⟨n, z, hzg, hzc⟩ := hexh g (not_isNilpotent_of_mem_basicOpen hxg)
       exact ⟨_, ⟨n, rfl⟩,
         germsVanishingOffIdeal_eq_bot X hreg (fun z => nilradical _) (c n) (hgW hzg) hzc⟩
@@ -351,14 +353,14 @@ theorem isFundamentalSystemOfWeakIdealsOfDefinitionOn_germsVanishingOff_nilradic
 over the affine formal opens, when the nilradical of the global sections is not nilpotent and `c`
 is not nilpotent: over the affine open `D(c)`, whose sections are discrete, they contain the
 restriction of every nilpotent global section, and restriction to `D(c)` is injective. -/
-theorem not_isIdealOfDefinitionOn_germsVanishingOff_nilradical (X : Scheme.{u}) [IsAffine X]
+theorem not_isIdealOfDefinitionOn_germsVanishingOff_nilradical (X : AlgebraicGeometry.Scheme.{u}) [AlgebraicGeometry.IsAffine X]
     (hreg : ∀ a : Γ(X, ⊤), ¬ IsNilpotent a → a ∈ nonZeroDivisors Γ(X, ⊤))
     (hnil : ∀ m : ℕ, ∃ a : Γ(X, ⊤), IsNilpotent a ∧ a ^ m ≠ 0)
     (c : Γ(X, ⊤)) (hc : ¬ IsNilpotent c) :
     ¬ (IdealSheaf.germsVanishingOff X (fun _ => nilradical _) c).IsIdealOfDefinitionOn
       (IsAffineFormalOpen (schemeToLTRSObj X)) := by
   intro hdef
-  have haff : IsAffineOpen (X.basicOpen c) := (isAffineOpen_top X).basicOpen c
+  have haff : AlgebraicGeometry.IsAffineOpen (X.basicOpen c) := (AlgebraicGeometry.isAffineOpen_top X).basicOpen c
   have hD := hdef (X.basicOpen c) (isAffineFormalOpen_schemeToLTRSObj X haff)
   have := discreteTopology_schemeToLTRSObj X haff.isCompact
   obtain ⟨m, hm⟩ := hD.2 {0} ((isOpen_discrete _).mem_nhds rfl)
@@ -376,7 +378,7 @@ theorem not_isIdealOfDefinitionOn_germsVanishingOff_nilradical (X : Scheme.{u}) 
 vanishing outside `D(c)`, are an ideal of definition over every quasi-compact open of the
 pseudo-discretisation of a scheme: the sections there are discrete, and a product of two such
 sections has vanishing germs, so the square of the ideal is zero. -/
-theorem isIdealOfDefinition_germsVanishingOff_span (X : Scheme.{u}) {ε : Γ(X, ⊤)} (hε : ε ^ 2 = 0)
+theorem isIdealOfDefinition_germsVanishingOff_span (X : AlgebraicGeometry.Scheme.{u}) {ε : Γ(X, ⊤)} (hε : ε ^ 2 = 0)
     (c : Γ(X, ⊤)) {W : X.Opens} (hW : IsCompact (W : Set X)) :
     letI := discreteTopology_schemeToLTRSObj X hW
     TopologicalRing.IsIdealOfDefinition
@@ -409,7 +411,7 @@ theorem isIdealOfDefinition_germsVanishingOff_span (X : Scheme.{u}) {ε : Γ(X, 
 outside the basic open of a non-zero-divisor `c`, do not form a neighbourhood basis of zero over
 the affine open `D(c)` on the pseudo-discretisation of an affine scheme: those sections are
 discrete, and contain the restriction of `ε`, which is not zero. -/
-theorem not_hasBasis_germsVanishingOff_span (X : Scheme.{u}) [IsAffine X] {ε : Γ(X, ⊤)}
+theorem not_hasBasis_germsVanishingOff_span (X : AlgebraicGeometry.Scheme.{u}) [AlgebraicGeometry.IsAffine X] {ε : Γ(X, ⊤)}
     (hε : ε ≠ 0) {c : Γ(X, ⊤)} (hc : c ∈ nonZeroDivisors Γ(X, ⊤)) :
     ¬ (nhds (0 : ((schemeToLTRSObj X).presheaf.obj (op (X.basicOpen c))).α)).HasBasis
       (· ∈ ({IdealSheaf.germsVanishingOff X (fun z => Ideal.span {X.presheaf.Γgerm z ε}) c} :
@@ -417,7 +419,7 @@ theorem not_hasBasis_germsVanishingOff_span (X : Scheme.{u}) [IsAffine X] {ε : 
       fun I => (I.ideal (X.basicOpen c) :
         Set ((schemeToLTRSObj X).presheaf.obj (op (X.basicOpen c))).α) := by
   intro hbasis
-  have := discreteTopology_schemeToLTRSObj X ((isAffineOpen_top X).basicOpen c).isCompact
+  have := discreteTopology_schemeToLTRSObj X ((AlgebraicGeometry.isAffineOpen_top X).basicOpen c).isCompact
   obtain ⟨I, hI, hIt⟩ := hbasis.mem_iff.mp ((isOpen_discrete ({0} : Set
     ((schemeToLTRSObj X).presheaf.obj (op (X.basicOpen c))).α)).mem_nhds rfl)
   rw [Set.mem_singleton_iff.mp hI] at hIt
@@ -592,11 +594,11 @@ theorem exists_isNilpotent_pow_ne_zero (m : ℕ) :
   ⟨Ideal.Quotient.mk truncationIdeal (X m), isNilpotent_mk_X m, mk_X_pow_self_ne_zero m⟩
 
 /-- The affine scheme `Spec (ℤ[X_0, X_1, …] / (X_k ^ (k + 1)))`. -/
-abbrev scheme : Scheme.{0} := Spec (CommRingCat.of TruncRing)
+abbrev scheme : AlgebraicGeometry.Scheme.{0} := AlgebraicGeometry.Spec (CommRingCat.of TruncRing)
 
 /-- The global sections of `scheme` are the ring itself. -/
 def globalSectionsEquiv : Γ(scheme, ⊤) ≃+* TruncRing :=
-  (Scheme.ΓSpecIso (CommRingCat.of TruncRing)).commRingCatIsoToRingEquiv
+  (AlgebraicGeometry.Scheme.ΓSpecIso (CommRingCat.of TruncRing)).commRingCatIsoToRingEquiv
 
 /-- Nilpotence of a global section is nilpotence of the element of the ring it is. -/
 theorem isNilpotent_globalSectionsEquiv_iff (a : Γ(scheme, ⊤)) :
@@ -617,7 +619,7 @@ theorem mem_nonZeroDivisors_of_not_isNilpotent_global {a : Γ(scheme, ⊤)} (ha 
 /-- The basic open of a global section of `scheme` is the basic open of the element it is. -/
 theorem basicOpen_scheme (a : Γ(scheme, ⊤)) :
     scheme.basicOpen a = PrimeSpectrum.basicOpen (globalSectionsEquiv a) :=
-  basicOpen_eq_of_affine' a
+  AlgebraicGeometry.basicOpen_eq_of_affine' a
 
 /-- Every non-empty basic open of `scheme` contains a point outside the basic open of some
 factorial. -/
@@ -773,7 +775,7 @@ theorem not_forall_isIdealOfDefinitionOn_of_cover :
     (fun _ => mem_nonZeroDivisors_of_not_isNilpotent_global)
     exists_isNilpotent_pow_ne_zero_global _ (not_isNilpotent_factorial_global n)
     (h (schemeToLTRSObj scheme) (isFormalScheme_schemeToLTRSObj scheme) _ {⊤}
-      (by rintro V rfl; exact isAffineFormalOpen_schemeToLTRSObj scheme (isAffineOpen_top _))
+      (by rintro V rfl; exact isAffineFormalOpen_schemeToLTRSObj scheme (AlgebraicGeometry.isAffineOpen_top _))
       sSup_singleton ?_)
   rintro V rfl
   rw [germsVanishingOff_factorial_ideal_top_eq_bot _ hz]
@@ -812,7 +814,7 @@ theorem not_forall_isFundamentalSystemOfIdealsOfDefinitionOn_of_hasBasis_cover :
   let 𝒥 := IdealSheaf.germsVanishingOff scheme P (n.factorial : Γ(scheme, ⊤))
   have hfund := h (schemeToLTRSObj scheme) (isFormalScheme_schemeToLTRSObj scheme) {𝒥} {⊤}
     ⟨𝒥, rfl⟩ (by rintro _ rfl _ rfl; exact ⟨𝒥, rfl, fun _ => ⟨le_rfl, le_rfl⟩⟩)
-    (by rintro V rfl; exact isAffineFormalOpen_schemeToLTRSObj scheme (isAffineOpen_top _))
+    (by rintro V rfl; exact isAffineFormalOpen_schemeToLTRSObj scheme (AlgebraicGeometry.isAffineOpen_top _))
     sSup_singleton
     (by
       rintro _ rfl W hW
@@ -826,8 +828,9 @@ theorem not_forall_isFundamentalSystemOfIdealsOfDefinitionOn_of_hasBasis_cover :
         ⟨𝒥, rfl, germsVanishingOff_factorial_ideal_top_eq_bot P hz⟩)
   exact not_hasBasis_germsVanishingOff_span scheme squareZeroSection_ne_zero
     (hreg _ (not_isNilpotent_factorial_global n))
-    (hfund.2 _ (isAffineFormalOpen_schemeToLTRSObj scheme ((isAffineOpen_top _).basicOpen _)))
+    (hfund.2 _ (isAffineFormalOpen_schemeToLTRSObj scheme ((AlgebraicGeometry.isAffineOpen_top _).basicOpen _)))
 
 end LocallyTopologicallyRingedSpace
 
 end AlgebraicGeometry
+end Stacks

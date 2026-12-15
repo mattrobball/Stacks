@@ -23,20 +23,22 @@ inertia of `p` itself.
 
 @[expose] public section
 
+namespace Stacks
 namespace CategoryTheory
+open scoped _root_.CategoryTheory
 
 universe vb v u₁ u₂
 
-variable {𝒞 : Type u₁} [Category.{vb} 𝒞] {𝒳 : Type u₂} [Category.{v} 𝒳]
+variable {𝒞 : Type u₁} [CategoryTheory.Category.{vb} 𝒞] {𝒳 : Type u₂} [CategoryTheory.Category.{v} 𝒳]
 
 namespace RelativeInertia
 
 /-- **The inertia of a stack is a stack** (Stacks 036Y (1), absolute case): if `p : 𝒳 ⥤ 𝒞` is a
 stack over `(𝒞, J)` then so is its inertia `I_𝒳 ⥤ 𝒞`. -/
-theorem isStack_toBase {p : 𝒳 ⥤ 𝒞} {J : GrothendieckTopology 𝒞} (hp : p.IsStack J) :
-    (RelativeInertia.toBase p).IsStack J := by
+theorem isStack_toBase {p : 𝒳 ⥤ 𝒞} {J : CategoryTheory.GrothendieckTopology 𝒞} (hp : (Functor.IsStack p J)) :
+    (Functor.IsStack (RelativeInertia.toBase p) J) := by
   have := hp.isFibered
-  have hG : p.IsFibredOneMorphism p (𝟭 𝒳) := Functor.IsFibredOneMorphism.id p
+  have hG : (Functor.IsFibredOneMorphism p p (𝟭 𝒳)) := Functor.IsFibredOneMorphism.id p
   refine (RelativeInertia.isStackification_functoriality hG hp (fun U x y => ⟨?_, ?_⟩)
     (fun x' => ⟨⊤, J.top_mem _, fun V f _ => ?_⟩)).1
   · exact Functor.isLocallyInjective_morPresheafMap hG
@@ -44,9 +46,10 @@ theorem isStack_toBase {p : 𝒳 ⥤ 𝒞} {J : GrothendieckTopology 𝒞} (hp :
       U x y
   · exact Functor.isLocallySurjective_morPresheafMap hG
       (fun {a b} Gm => ⟨⊤, J.top_mem _, fun w ρ _ => ⟨ρ ≫ Gm, rfl⟩⟩) U x y
-  · exact ⟨Functor.IsPreFibered.pullbackObj (rfl : p.obj x' = p.obj x') f,
-      Functor.IsPreFibered.pullbackMap (rfl : p.obj x' = p.obj x') f, inferInstance⟩
+  · exact ⟨CategoryTheory.Functor.IsPreFibered.pullbackObj (rfl : p.obj x' = p.obj x') f,
+      CategoryTheory.Functor.IsPreFibered.pullbackMap (rfl : p.obj x' = p.obj x') f, inferInstance⟩
 
 end RelativeInertia
 
 end CategoryTheory
+end Stacks

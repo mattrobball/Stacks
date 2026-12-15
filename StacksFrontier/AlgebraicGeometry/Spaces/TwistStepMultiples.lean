@@ -33,13 +33,13 @@ every `d ≥ 1` every coherent `𝓕` has a twist `𝓕 ⊗ 𝓛^{⊗ ad}` by a 
 -/
 
 attribute [local instance]
-  AlgebraicGeometry.Space.smallEtaleRingedSite_hasWeakSheafify_addCommGrpCat
-attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsLocallyBijective
+  Stacks.AlgebraicGeometry.Space.smallEtaleRingedSite_hasWeakSheafify_addCommGrpCat
+attribute [local instance] Stacks.AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsLocallyBijective
 
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits
-open AlgebraicGeometry.SheafOfModules (IsInvertible)
+open _root_.Stacks.AlgebraicGeometry.SheafOfModules (IsInvertible)
 
 universe v u w
 
@@ -83,23 +83,23 @@ end Stacks.SheafOfModules.Invertible
 
 namespace AlgebraicGeometry.Space
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : Stacks.AlgebraicGeometry.BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
 
 /-- **Twisting twice is twisting by the sum**, for the twisting steps of an algebraic space. -/
-noncomputable def twistStepAddIso (X : AlgebraicSpaces B S hS)
-    (L : Modules.{u, u} B S hS X.obj X.property)
-    [Stacks.SheafOfModules.IsInvertible (structurePresheaf B S hS X.obj)
+noncomputable def _root_.Stacks.AlgebraicGeometry.Space.twistStepAddIso (X : Stacks.AlgebraicGeometry.AlgebraicSpaces B S hS)
+    (L : Stacks.AlgebraicGeometry.Space.Modules.{u, u} B S hS X.obj X.property)
+    [Stacks.SheafOfModules.IsInvertible (Stacks.AlgebraicGeometry.Space.structurePresheaf B S hS X.obj)
       (Stacks.SheafOfModules.Tensor.ringSheaf
-          (smallEtaleRingedSite B S hS X.obj X.property).O).property L]
-    (m : ℕ) (n : ℤ) (F : Modules.{u, u} B S hS X.obj X.property) :
-    twistStep B S hS X.obj X.property L m (twistStep B S hS X.obj X.property L n F) ≅
-      twistStep B S hS X.obj X.property L (n + m) F :=
+          (Stacks.AlgebraicGeometry.Space.smallEtaleRingedSite B S hS X.obj X.property).O).property L]
+    (m : ℕ) (n : ℤ) (F : Stacks.AlgebraicGeometry.Space.Modules.{u, u} B S hS X.obj X.property) :
+    Stacks.AlgebraicGeometry.Space.twistStep B S hS X.obj X.property L m (Stacks.AlgebraicGeometry.Space.twistStep B S hS X.obj X.property L n F) ≅
+      Stacks.AlgebraicGeometry.Space.twistStep B S hS X.obj X.property L (n + m) F :=
   @Stacks.SheafOfModules.Invertible.tensorSheafTensorPowerIso.{u, u + 1, u}
-    (smallEtaleRingedSite B S hS X.obj X.property).C _ (smallEtaleRingedSite B S hS X.obj
+    (Stacks.AlgebraicGeometry.Space.smallEtaleRingedSite B S hS X.obj X.property).C _ (Stacks.AlgebraicGeometry.Space.smallEtaleRingedSite B S hS X.obj
         X.property).J
-    (structurePresheaf B S hS X.obj)
+    (Stacks.AlgebraicGeometry.Space.structurePresheaf B S hS X.obj)
     (Stacks.SheafOfModules.Tensor.ringSheaf
-        (smallEtaleRingedSite B S hS X.obj X.property).O).property _ _ L
+        (Stacks.AlgebraicGeometry.Space.smallEtaleRingedSite B S hS X.obj X.property).O).property _ _ L
     (Stacks.SheafOfModules.IsInvertible.toAlgebraicGeometry _ _ L ‹_›) F n m
 
 /-- **Twists by multiples of `d` with vanishing cohomology.**  Let `H` be a functor out of the
@@ -110,35 +110,35 @@ coherent `𝓕` has a twist `𝓕 ⊗ 𝓛^{⊗ ad}` killed by `H`.
 The hypothesis at `⨁_{i < d} 𝓕 ⊗ 𝓛^{⊗ i}` gives an `n` killing its `n`-th twist; each
 `𝓕 ⊗ 𝓛^{⊗ (i + n)}` is the `n`-th twist of a summand, hence a retract of that twist, and one of
 the exponents `i + n` is a multiple of `d`. -/
-theorem exists_isZero_obj_twistStep_mul (X : AlgebraicSpaces B S hS)
-    [Fact (HasEtaleLocalProperty B S hS X.obj (fun V : Scheme.{u} => IsLocallyNoetherian V))]
-    (L : Modules.{u, u} B S hS X.obj X.property)
-    [Stacks.SheafOfModules.IsInvertible (structurePresheaf B S hS X.obj)
+theorem _root_.Stacks.AlgebraicGeometry.Space.exists_isZero_obj_twistStep_mul (X : Stacks.AlgebraicGeometry.AlgebraicSpaces B S hS)
+    [Fact (Stacks.AlgebraicGeometry.Space.HasEtaleLocalProperty B S hS X.obj (fun V : Scheme.{u} => IsLocallyNoetherian V))]
+    (L : Stacks.AlgebraicGeometry.Space.Modules.{u, u} B S hS X.obj X.property)
+    [Stacks.SheafOfModules.IsInvertible (Stacks.AlgebraicGeometry.Space.structurePresheaf B S hS X.obj)
       (Stacks.SheafOfModules.Tensor.ringSheaf
-          (smallEtaleRingedSite B S hS X.obj X.property).O).property L]
-    {D : Type*} [Category D] [HasZeroMorphisms D] (H : Modules.{u, u} B S hS X.obj X.property ⥤ D)
-    (h : ∀ F : Modules.{u, u} B S hS X.obj X.property, IsCoherent B S hS X.obj X.property F →
-      ∃ n : ℕ, 1 ≤ n ∧ IsZero (H.obj (twistStep B S hS X.obj X.property L n F)))
-    (d : ℕ) (hd : 0 < d) (F : Modules.{u, u} B S hS X.obj X.property)
-    (hF : IsCoherent B S hS X.obj X.property F) :
-    ∃ a : ℕ, IsZero (H.obj (twistStep B S hS X.obj X.property L ((a * d : ℕ) : ℤ) F)) := by
-  let f : Fin d → Modules.{u, u} B S hS X.obj X.property :=
-    fun i => twistStep B S hS X.obj X.property L i F
-  have hf : ∀ i, IsCoherent B S hS X.obj X.property (f i) := fun i =>
-    have := isCoherentOnSite_twistStep B S hS X.obj X.property L i F hF.toIsCoherentOnSite
-    isCoherent_of_isCoherentOnSite B S hS X.obj X.property _
-  obtain ⟨n, -, hz⟩ := h (⨁ f) (isCoherent_biproduct B S hS X.obj X.property f hf)
+          (Stacks.AlgebraicGeometry.Space.smallEtaleRingedSite B S hS X.obj X.property).O).property L]
+    {D : Type*} [Category D] [HasZeroMorphisms D] (H : Stacks.AlgebraicGeometry.Space.Modules.{u, u} B S hS X.obj X.property ⥤ D)
+    (h : ∀ F : Stacks.AlgebraicGeometry.Space.Modules.{u, u} B S hS X.obj X.property, Stacks.AlgebraicGeometry.Space.IsCoherent B S hS X.obj X.property F →
+      ∃ n : ℕ, 1 ≤ n ∧ IsZero (H.obj (Stacks.AlgebraicGeometry.Space.twistStep B S hS X.obj X.property L n F)))
+    (d : ℕ) (hd : 0 < d) (F : Stacks.AlgebraicGeometry.Space.Modules.{u, u} B S hS X.obj X.property)
+    (hF : Stacks.AlgebraicGeometry.Space.IsCoherent B S hS X.obj X.property F) :
+    ∃ a : ℕ, IsZero (H.obj (Stacks.AlgebraicGeometry.Space.twistStep B S hS X.obj X.property L ((a * d : ℕ) : ℤ) F)) := by
+  let f : Fin d → Stacks.AlgebraicGeometry.Space.Modules.{u, u} B S hS X.obj X.property :=
+    fun i => Stacks.AlgebraicGeometry.Space.twistStep B S hS X.obj X.property L i F
+  have hf : ∀ i, Stacks.AlgebraicGeometry.Space.IsCoherent B S hS X.obj X.property (f i) := fun i =>
+    have := Stacks.AlgebraicGeometry.Space.isCoherentOnSite_twistStep B S hS X.obj X.property L i F hF.toIsCoherentOnSite
+    Stacks.AlgebraicGeometry.Space.isCoherent_of_isCoherentOnSite B S hS X.obj X.property _
+  obtain ⟨n, -, hz⟩ := h (⨁ f) (Stacks.AlgebraicGeometry.Space.isCoherent_biproduct B S hS X.obj X.property f hf)
   let T := (Stacks.SheafOfModules.Tensor.sheafTensor
-      (smallEtaleRingedSite B S hS X.obj X.property).O).flip.obj
+      (Stacks.AlgebraicGeometry.Space.smallEtaleRingedSite B S hS X.obj X.property).O).flip.obj
     (@Stacks.SheafOfModules.Invertible.tensorPower.{u, u + 1, u}
-      (smallEtaleRingedSite B S hS X.obj X.property).C _
-          (smallEtaleRingedSite B S hS X.obj X.property).J
-      (structurePresheaf B S hS X.obj)
+      (Stacks.AlgebraicGeometry.Space.smallEtaleRingedSite B S hS X.obj X.property).C _
+          (Stacks.AlgebraicGeometry.Space.smallEtaleRingedSite B S hS X.obj X.property).J
+      (Stacks.AlgebraicGeometry.Space.structurePresheaf B S hS X.obj)
       (Stacks.SheafOfModules.Tensor.ringSheaf
-          (smallEtaleRingedSite B S hS X.obj X.property).O).property
+          (Stacks.AlgebraicGeometry.Space.smallEtaleRingedSite B S hS X.obj X.property).O).property
       _ _ L
       (Stacks.SheafOfModules.IsInvertible.toAlgebraicGeometry _ _ L ‹_›) n)
-  let G : Modules.{u, u} B S hS X.obj X.property ⥤ D := T ⋙ H
+  let G : Stacks.AlgebraicGeometry.Space.Modules.{u, u} B S hS X.obj X.property ⥤ D := T ⋙ H
   -- each summand's twist is a retract of the twist of the sum
   have hsummand : ∀ i, IsZero (G.obj (f i)) := by
     intro i
@@ -160,7 +160,7 @@ theorem exists_isZero_obj_twistStep_mul (X : AlgebraicSpaces B S hS)
   have hcast : ((i : ℕ) : ℤ) + (n : ℤ) = ((a * d : ℕ) : ℤ) := by
     rw [← Nat.cast_add, ha, Nat.mul_comm]
   rw [← hcast]
-  exact (hsummand i).of_iso (H.mapIso (twistStepAddIso X L n (i : ℤ) F)).symm
+  exact (hsummand i).of_iso (H.mapIso (Stacks.AlgebraicGeometry.Space.twistStepAddIso X L n (i : ℤ) F)).symm
 
 end AlgebraicGeometry.Space
 

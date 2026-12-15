@@ -141,7 +141,7 @@ only type-correct at default transparency, which the elaborator then rejects.
 @[expose] public noncomputable section
 
 open AlgebraicGeometry CategoryTheory Opposite TopologicalSpace
-open RingedSpaceModuleAdjunction Stacks.ClosedImmersion
+open _root_.Stacks.RingedSpaceModuleAdjunction Stacks.ClosedImmersion
 
 universe u
 
@@ -155,13 +155,13 @@ The two morphisms are variables and the equality is a hypothesis, which is what 
 substitute it; stated at `j₁ ≫ b` and `a ≫ j₂` — the shape its consumer
 `RingedSpaceModuleAdjunction.modulePushforwardSquareIso_inv_val_app_top` meets it at — neither
 side is a variable and `subst` does not apply. -/
-theorem val_map_eqToHom_preimage_top {Z X : RingedSpace.{u, u}} {p q : Z ⟶ X} (h : p = q)
-    (N : SheafOfModules.{u} (structureSheafRing Z))
+theorem _root_.Stacks.AlgebraicGeometry.RingedSpace.val_map_eqToHom_preimage_top {Z X : RingedSpace.{u, u}} {p q : Z ⟶ X} (h : p = q)
+    (N : SheafOfModules.{u} (Stacks.structureSheafRing Z))
     (x : N.val.obj (op ((Opens.map q.hom.base).obj (⊤ : Opens X.carrier)))) :
     N.val.map (eqToHom (congrArg
       (fun r : Z ⟶ X => (Opens.map r.hom.base).obj (⊤ : Opens X.carrier)) h)).op x = x := by
   subst h
-  exact CategoryTheory.SheafOfModules.val_map_id_apply N x
+  exact Stacks.CategoryTheory.SheafOfModules.val_map_id_apply N x
 
 end AlgebraicGeometry.RingedSpace
 
@@ -178,14 +178,14 @@ is the identity.
 This is what lets a sheaf-level identity that crosses the square be read on global sections with
 no transport left over. It is not `rfl`: the transport along the square's commutativity does not
 reduce. -/
-theorem modulePushforwardSquareIso_inv_val_app_top (comm : j₁ ≫ b = a ≫ j₂)
-    (N : SheafOfModules.{u} (structureSheafRing Z₁))
+theorem _root_.Stacks.RingedSpaceModuleAdjunction.modulePushforwardSquareIso_inv_val_app_top (comm : j₁ ≫ b = a ≫ j₂)
+    (N : SheafOfModules.{u} (Stacks.structureSheafRing Z₁))
     (x : ((modulePushforward j₂).obj ((modulePushforward a).obj N)).val.obj
       (op (⊤ : Opens X₂.carrier))) :
     ((modulePushforwardSquareIso a b j₁ j₂ comm).inv.app N).val.app
       (op (⊤ : Opens X₂.carrier)) x = x :=
   (modulePushforwardSquareIso_inv_val_app a b j₁ j₂ comm N (⊤ : Opens X₂.carrier) x).trans
-    (AlgebraicGeometry.RingedSpace.val_map_eqToHom_preimage_top comm N x)
+    (Stacks.AlgebraicGeometry.RingedSpace.val_map_eqToHom_preimage_top comm N x)
 
 end RingedSpaceModuleAdjunction
 

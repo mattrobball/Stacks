@@ -56,6 +56,7 @@ an arbitrary right derived functor `Rf_*` of the direct image of all modules.
 * [Stacks Project, Tag 08FA](https://stacks.math.columbia.edu/tag/08FA)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.abelian_quasicoherentSheaves_algebraicSpace
 attribute [local instance]
   AlgebraicGeometry.Space.isClosedUnderCokernels_quasicoherentSheaves_algebraicSpace
@@ -70,19 +71,20 @@ attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsL
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 attribute [local instance 2000] HasDerivedCategory.standard
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- The direct image along a morphism of Noetherian algebraic spaces preserves quasi-coherence:
 the morphism is quasi-compact and quasi-separated (Stacks 073B), so Stacks 03M9 applies. -/
-theorem pushforwardPreservesQuasicoherence_of_isNoetherian (hZ : B.Contains (⊤_ Scheme.{u}))
+theorem pushforwardPreservesQuasicoherence_of_isNoetherian (hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u}))
     {X Y : AlgebraicSpaces B S hS} (hX : IsNoetherian B S hS hZ X.obj)
     (hY : IsNoetherian B S hS hZ Y.obj) (f : X ⟶ Y) :
     PushforwardPreservesQuasicoherence B S hS f := fun F hF =>
@@ -95,7 +97,7 @@ morphism of Noetherian algebraic spaces: for every right derived functor `Rf_*` 
 image of all modules, the comparison `f_* I ⟶ Rf_* I` is invertible at every complex `I` of
 quasi-coherent `𝒪_X`-modules whose terms are injective objects of `QCoh(𝒪_X)`. -/
 theorem isIso_app_quotient_of_termwise_injective_of_isNoetherian
-    (hZ : B.Contains (⊤_ Scheme.{u})) {X Y : AlgebraicSpaces B S hS}
+    (hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u})) {X Y : AlgebraicSpaces B S hS}
     (hX : IsNoetherian B S hS hZ X.obj) (hY : IsNoetherian B S hS hZ Y.obj) (f : X ⟶ Y)
     (RF : DerivedCategory (Modules.{u, u} B S hS X.obj X.property) ⥤
       DerivedCategory (Modules.{u, u} B S hS Y.obj Y.property))
@@ -129,7 +131,7 @@ the square formed with the comparison functors `D(QCoh) ⥤ D_QCoh` of Stacks 08
 commutes: for every right derived functor `Rf_*` of the direct image of all modules, the two
 composites `D(QCoh(𝒪_X)) ⥤ D_QCoh(𝒪_Y) ⊆ D(𝒪_Y)` are isomorphic. -/
 @[stacks 09TM]
-theorem exists_quasicoherentPushforwardExtension_comparison (hZ : B.Contains (⊤_ Scheme.{u}))
+theorem exists_quasicoherentPushforwardExtension_comparison (hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u}))
     {X Y : AlgebraicSpaces B S hS} (hX : IsNoetherian B S hS hZ X.obj)
     (hY : IsNoetherian B S hS hZ Y.obj) (f : X ⟶ Y) :
     ∃ hpush : PushforwardPreservesQuasicoherence B S hS f,
@@ -162,3 +164,4 @@ theorem exists_quasicoherentPushforwardExtension_comparison (hZ : B.Contains (�
 end AlgebraicGeometry.Space
 
 end
+end Stacks

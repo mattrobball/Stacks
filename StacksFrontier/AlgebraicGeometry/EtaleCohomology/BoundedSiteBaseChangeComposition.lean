@@ -70,13 +70,15 @@ products under the inclusion of the size-bounded category.
 * [Stacks Project, Tag 0959](https://stacks.math.columbia.edu/tag/0959)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.SmallEtale
+open scoped _root_.AlgebraicGeometry
 
 variable (B : BigEtaleSite.{u})
 
@@ -110,7 +112,7 @@ private lemma comp_eq_of_inv_comp_eq {C : Type*} [Category* C] {A B T : C} (i : 
   rw [← h, ← Category.assoc, hij, Category.id_comp]
 
 /-- The inverse form of `Stacks.EtaleCohomology.smallEtaleBaseChangeComp'_fst_fst`. -/
-private lemma baseChangeComp_inv_app_left_fst {W X Y : Scheme.{u}} (f : W ⟶ X) (g : X ⟶ Y)
+private lemma baseChangeComp_inv_app_left_fst {W X Y : AlgebraicGeometry.Scheme.{u}} (f : W ⟶ X) (g : X ⟶ Y)
     (fg : W ⟶ Y) (hfg : fg = f ≫ g) (U : Y.Etale) :
     ((Stacks.EtaleCohomology.smallEtaleBaseChangeComp' f g fg hfg).inv.app U).left ≫
         pullback.fst U.hom fg =
@@ -266,3 +268,4 @@ public theorem toEtaleSiteBaseChangeIso_hom_app_square {X X' Y Y' : B.Scheme} (f
 end AlgebraicGeometry.SmallEtale
 
 end
+end Stacks

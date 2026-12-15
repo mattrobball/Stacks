@@ -47,15 +47,17 @@ separated 1-morphism representable by algebraic spaces is an immersion.
 * [Stacks Project, Tag 050J](https://stacks.math.columbia.edu/tag/050J)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 universe u w
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-! ### A section of a locally separated 1-morphism is an immersion -/
 
@@ -155,10 +157,10 @@ theorem isRepresentableByAlgebraicSpaces_twoFibreProductFst_relativeDiagonal (f 
     𝒳.val (twoFibreProductAlgebraicStack B S hS f f).val 𝒳.val
     (relativeDiagonalAlgebraicStacks B S hS f).hom
     (relativeDiagonalAlgebraicStacks B S hS f).hom
-    (CatFiberedInGroupoids.twoFibreProductSquare.{u, u, u + 1, u + 1}
+    (CategoryTheory.CatFiberedInGroupoids.twoFibreProductSquare.{u, u, u + 1, u + 1}
       (relativeDiagonalAlgebraicStacks B S hS f).hom
       (relativeDiagonalAlgebraicStacks B S hS f).hom)
-    (CatFiberedInGroupoids.isTwoFibreProduct_twoFibreProductSquare.{u, u, u + 1, u + 1}
+    (CategoryTheory.CatFiberedInGroupoids.isTwoFibreProduct_twoFibreProductSquare.{u, u, u + 1, u + 1}
       (relativeDiagonalAlgebraicStacks B S hS f).hom
       (relativeDiagonalAlgebraicStacks B S hS f).hom)
     (isRepresentableByAlgebraicSpaces_relativeDiagonal_algebraicStacks B S hS f)
@@ -189,10 +191,10 @@ theorem isLocallySeparated_relativeInertiaProjection_iff_relativeDiagonal (f : �
         𝒳.val (twoFibreProductAlgebraicStack B S hS f f).val 𝒳.val
         (relativeDiagonalAlgebraicStacks B S hS f).hom
         (relativeDiagonalAlgebraicStacks B S hS f).hom
-        (CatFiberedInGroupoids.twoFibreProductSquare.{u, u, u + 1, u + 1}
+        (CategoryTheory.CatFiberedInGroupoids.twoFibreProductSquare.{u, u, u + 1, u + 1}
           (relativeDiagonalAlgebraicStacks B S hS f).hom
           (relativeDiagonalAlgebraicStacks B S hS f).hom)
-        (CatFiberedInGroupoids.isTwoFibreProduct_twoFibreProductSquare.{u, u, u + 1, u + 1}
+        (CategoryTheory.CatFiberedInGroupoids.isTwoFibreProduct_twoFibreProductSquare.{u, u, u + 1, u + 1}
           (relativeDiagonalAlgebraicStacks B S hS f).hom
           (relativeDiagonalAlgebraicStacks B S hS f).hom) h⟩
 
@@ -201,3 +203,4 @@ end Inertia
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

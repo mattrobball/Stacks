@@ -39,15 +39,17 @@ as in the proof of Stacks 09DS.
 * [Stacks Project, Tag 0CXU](https://stacks.math.columbia.edu/tag/0CXU)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe z u
 
 namespace AlgebraicGeometry.Space.CoherentSituation
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
   (D : CoherentSituation B S hS)
 
 /-- `Coh_{X/Y}` satisfies the Rim–Schlessinger condition (RS*) of Stacks 07Y8. -/
@@ -66,12 +68,12 @@ Noetherian base, with `Y` locally of finite presentation over `S`, the diagonal 
 representable by algebraic spaces and square-zero systems of objects of `Coh_{X/Y}` effective,
 an object of `Coh_{X/Y}` over a scheme locally of finite type over `S` which is versal at a
 finite type point is versal at every finite type point of a neighbourhood. -/
-theorem isOpenVersality_coherent [IsLocallyNoetherian S]
+theorem isOpenVersality_coherent [AlgebraicGeometry.IsLocallyNoetherian S]
     (hY : IsLocallyOfFinitePresentation B S hS (terminal.from D.Y.obj))
     (hdiag : Stack.HasRepresentableDiagonal B S hS D.coherentCFG)
     (heff : Deformation.Artin.IsSquareZeroEffective B S hS D.coherentCFG.val.p
       D.coherentCFG.isFiberedInGroupoids)
-    (U : Over S) (hU : LocallyOfFiniteType U.hom) (y : D.coherentCFG.val.obj)
+    (U : Over S) (hU : AlgebraicGeometry.LocallyOfFiniteType U.hom) (y : D.coherentCFG.val.obj)
     (hy : (D.coherentCFG.val.p ⋙ Over.post B.inclusion).obj y = U) (u₀ : U.left)
     (hu₀ : AlgebraicGeometry.IsFiniteTypePoint u₀)
     (hversal : Deformation.Artin.IsVersalAt U (D.coherentCFG.val.p ⋙ Over.post B.inclusion)
@@ -85,8 +87,8 @@ theorem isOpenVersality_coherent [IsLocallyNoetherian S]
 /-- `Coh_{X/Y}` is a stack in groupoids for the big étale topology over `S`, axiom [0] of Artin's
 Axioms, Section 07XJ. -/
 theorem isStackInGroupoids_etale :
-    D.coherentCFG.val.p.IsStackInGroupoids.{z}
-      ((AlgebraicGeometry.etaleTopology B).over (B.obj hS)) :=
+    (CategoryTheory.Functor.IsStackInGroupoids.{z} D.coherentCFG.val.p
+      ((AlgebraicGeometry.etaleTopology B).over (B.obj hS))) :=
   (D.isStackInGroupoids.{z}).of_le (fun _ _ h => Stack.etaleTopology_le_topology B _ h)
 
 /-- Let `S` be locally Noetherian and `Y` locally of finite presentation over `S`. If the
@@ -94,7 +96,7 @@ diagonal of `Coh_{X/Y}` is representable by algebraic spaces (Stacks 08W6), axio
 tangent spaces are finite dimensional (Stacks 08W8), formal objects are effective (Stacks 08W9),
 square-zero systems are effective (Flatness on Spaces, Theorem 0CXB) and the local rings of `S`
 at finite type points are G-rings, then `Coh_{X/Y}` is an algebraic stack. -/
-theorem isAlgebraicStack_coherentCFG_of_artinInputs [IsLocallyNoetherian S]
+theorem isAlgebraicStack_coherentCFG_of_artinInputs [AlgebraicGeometry.IsLocallyNoetherian S]
     (hY : IsLocallyOfFinitePresentation B S hS (terminal.from D.Y.obj))
     (hdiag : Stack.HasRepresentableDiagonal B S hS D.coherentCFG)
     (hsize : Stack.IsSizeBounded B S hS D.coherentCFG)
@@ -114,3 +116,4 @@ theorem isAlgebraicStack_coherentCFG_of_artinInputs [IsLocallyNoetherian S]
 end AlgebraicGeometry.Space.CoherentSituation
 
 end
+end Stacks

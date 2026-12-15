@@ -41,7 +41,8 @@ most two, hence free over it (Stacks 00NT), so the colon modules
   subalgebra `T` of an absolutely integrally closed domain `B` becomes trivial in `B`.
 -/
 
-open IsLocalRing RingTheory.Sequence
+namespace Stacks
+open _root_.IsLocalRing _root_.RingTheory.Sequence
 
 /-- A regular local ring has a regular system of parameters: a list generating the maximal ideal
 whose length is the minimal number of generators. -/
@@ -72,7 +73,7 @@ theorem IsRegularLocalRing.free_of_ringKrullDim_le_two {R T : Type*} [CommRing R
     have := isWeaklyRegular_take_two_of_isIntegrallyClosed (T := T) hxs hlen
     rwa [List.take_of_length_le hlen2] at this
   have hsub : ∀ r ∈ xs, r ∈ maximalIdeal R := fun r hr => hxs ▸ Ideal.subset_span hr
-  have hreg : IsRegular T xs :=
+  have hreg : RingTheory.Sequence.IsRegular T xs :=
     (IsLocalRing.isRegular_iff_isWeaklyRegular_of_subset_maximalIdeal hsub).mpr hweak
   refine regular_mcm_free R T ⟨xs, hsub, hreg, ?_⟩
   rw [hlen]
@@ -230,3 +231,4 @@ theorem mem_span_pair_of_mul_eq_of_isIntegrallyClosed {p : ℕ} [Fact p.Prime] {
     (fun q u hu => by simpa only [map_pow] using hN q u (by simpa only [map_pow] using hu))
     (hφ x hx0) (hφ y hy0)
   simpa using this
+end Stacks

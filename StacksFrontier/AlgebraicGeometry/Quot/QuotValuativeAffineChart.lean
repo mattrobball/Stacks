@@ -64,6 +64,7 @@ any fraction field of `R` acting on `M_K`.
 * [Stacks Project, Tag 0DLR](https://stacks.math.columbia.edu/tag/0DLR)
 -/
 
+namespace Stacks
 @[expose] public section
 
 open scoped nonZeroDivisors
@@ -230,3 +231,4 @@ example (N : Type w) [AddCommGroup N] [Module R N] :
 end StacksDraft.GenericFibre
 
 end
+end Stacks

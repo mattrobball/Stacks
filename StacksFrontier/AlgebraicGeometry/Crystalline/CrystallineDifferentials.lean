@@ -119,10 +119,11 @@ transparency, so the proofs are written in term mode rather than with `rw` and `
   site, on which the sheaf `Ω_{X/S}` is built in `SmallSite/CrystallineDifferentialsSheaf.lean`.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory AlgebraicGeometry Opposite
-open scoped AlgebraicGeometry
+open _root_.CategoryTheory _root_.AlgebraicGeometry Opposite
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
@@ -832,3 +833,4 @@ end GlobalCrystallineSituation
 end Crystalline
 
 end
+end Stacks

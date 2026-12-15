@@ -54,19 +54,21 @@ two universes at once are not distinguished by instance search.
 * [Stacks Project, Tag 03YU](https://stacks.math.columbia.edu/tag/03YU)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Abelian Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.Abelian Opposite
 
 universe u w
 
 namespace AlgebraicGeometry.ProEtale
+open scoped _root_.AlgebraicGeometry
 
 /-- **Abelian presheaves on a big pro-étale site over a scheme admit sheafification**, with
 values in the universe of the site's morphisms.  The site is essentially small at that universe
 (`AlgebraicGeometry.ProEtale.essentiallySmall_bigProetaleOver`), so sheafification is
 transported from a small model. -/
-instance hasSheafify_bigProetaleOver_abelian (B : BigProetaleSite.{u}) (S : Scheme.{u})
+instance hasSheafify_bigProetaleOver_abelian (B : BigProetaleSite.{u}) (S : AlgebraicGeometry.Scheme.{u})
     (hS : B.Contains S) : HasSheafify (BigProetaleOver.topology B S hS) Ab.{u} :=
   letI : EssentiallySmall.{u} (BigProetaleOver B S hS) := essentiallySmall_bigProetaleOver B S hS
   hasSheafifyEssentiallySmallSite.{u} _ _
@@ -74,7 +76,7 @@ instance hasSheafify_bigProetaleOver_abelian (B : BigProetaleSite.{u}) (S : Sche
 /-- **Abelian sheaves on a big pro-étale site over a scheme have `Ext`-groups in the universe of
 the site's morphisms.**  The sheaf category is Grothendieck abelian, the site being essentially
 small, so it has enough injectives and its hom-types are small at that universe. -/
-theorem hasExt_sheaf_bigProetaleOver (B : BigProetaleSite.{u}) (S : Scheme.{u})
+theorem hasExt_sheaf_bigProetaleOver (B : BigProetaleSite.{u}) (S : AlgebraicGeometry.Scheme.{u})
     (hS : B.Contains S) : HasExt.{u} (Sheaf (BigProetaleOver.topology B S hS) Ab.{u}) := by
   let : EssentiallySmall.{u} (BigProetaleOver B S hS) := essentiallySmall_bigProetaleOver B S hS
   let := Stacks.Cohomology.BiggerSite.isGrothendieckAbelian_sheaf (BigProetaleOver.topology B S hS)
@@ -136,3 +138,4 @@ end BigProetaleSite.IsContainedIn
 end AlgebraicGeometry.ProEtale
 
 end
+end Stacks

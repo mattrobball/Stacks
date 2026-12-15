@@ -73,11 +73,13 @@ fact that in a category fibred in groupoids every morphism is strongly cartesian
 * [Stacks Project, Tag 0787](https://stacks.math.columbia.edu/tag/0787)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 universe u w
 
@@ -87,14 +89,14 @@ variable (B : BigFppfSite.{u})
 flat. This is a collection of covering morphisms, not a sieve: it is not stable under
 precomposition with a non-flat morphism. -/
 def flatArrows {X : B.Schemes} (T : Sieve X) : Presieve X :=
-  fun _ f => T f ∧ Flat (B.inclusion.map f)
+  fun _ f => T f ∧ AlgebraicGeometry.Flat (B.inclusion.map f)
 
 /-- The base change along an arbitrary morphism of a flat morphism of the big fppf category is
 flat: the inclusion into schemes preserves fibre products, and flatness of morphisms of schemes
 is stable under base change. -/
 @[sga "3 VIB 11.1" "(b), special case"]
 private theorem flat_inclusion_map_pullback_snd {W X Y : B.Schemes} (w : W ⟶ X) (f : Y ⟶ X)
-    [Flat (B.inclusion.map w)] : Flat (B.inclusion.map (pullback.snd w f)) := by
+    [AlgebraicGeometry.Flat (B.inclusion.map w)] : AlgebraicGeometry.Flat (B.inclusion.map (pullback.snd w f)) := by
   have : PreservesLimitsOfShape WalkingCospan B.inclusion := inferInstance
   rw [← PreservesPullback.iso_hom_snd B.inclusion w f]
   infer_instance
@@ -130,8 +132,8 @@ theorem generate_flatArrows_mem_toGrothendieck {K : Precoverage B.Schemes}
         (K.toGrothendieck.pullback_stable f ih)
       intro V g hg
       obtain ⟨W, h, w, ⟨hwT, hwflat⟩, hcomp⟩ := hg
-      have : Flat (B.inclusion.map w) := hwflat
-      refine ⟨pullback w f, pullback.lift h g hcomp, pullback.snd w f,
+      have : AlgebraicGeometry.Flat (B.inclusion.map w) := hwflat
+      refine ⟨Limits.pullback w f, pullback.lift h g hcomp, pullback.snd w f,
         ⟨?_, flat_inclusion_map_pullback_snd B w f⟩, pullback.lift_snd _ _ _⟩
       rw [Sieve.pullback_apply, ← pullback.condition]
       exact T.downward_closed hwT _
@@ -141,8 +143,8 @@ theorem generate_flatArrows_mem_toGrothendieck {K : Precoverage B.Schemes}
       refine K.toGrothendieck.superset_covering ?_
         (K.toGrothendieck.pullback_stable h (ihR hwT))
       rintro U k ⟨P, m, v, ⟨hvR, hvflat⟩, hcomp⟩
-      have : Flat (B.inclusion.map w) := hwflat
-      have : Flat (B.inclusion.map v) := hvflat
+      have : AlgebraicGeometry.Flat (B.inclusion.map w) := hwflat
+      have : AlgebraicGeometry.Flat (B.inclusion.map v) := hvflat
       refine ⟨P, m, v ≫ w, ⟨hvR, ?_⟩, ?_⟩
       · rw [B.inclusion.map_comp]
         infer_instance
@@ -167,7 +169,7 @@ end BigFppfSite
 
 namespace BigFppfOver
 
-variable (S : Scheme.{u}) (hS : B.Contains S)
+variable (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **A covering sieve of one of the five localized big sites over `S` contains a covering family
 of flat morphisms.** The family is produced as a pre-`0`-hypercover indexed by the flat members of
@@ -179,11 +181,11 @@ theorem exists_flatCovering_le_of_mem_baseOverTopology (τ : SiteKind)
     {U : BigFppfOver B S hS} {R : Sieve U}
     (hR : R ∈ BigFppfOver.baseOverTopology B S hS τ U) :
     ∃ E : PreZeroHypercover.{u + 1} U,
-      ((∀ i, Flat (B.inclusion.map (E.f i).left)) ∧
+      ((∀ i, AlgebraicGeometry.Flat (B.inclusion.map (E.f i).left)) ∧
           Sieve.generate E.presieve₀ ∈ BigFppfOver.baseOverTopology B S hS τ U) ∧
         E.presieve₀ ≤ R.arrows := by
   -- the flat part of `R`, upstairs
-  let W : Presieve U := fun _ f => R f ∧ Flat (B.inclusion.map f.left)
+  let W : Presieve U := fun _ f => R f ∧ AlgebraicGeometry.Flat (B.inclusion.map f.left)
   let E : PreZeroHypercover.{u + 1} U := ⟨W.uncurry, fun i => i.val.1, fun i => i.val.2⟩
   have hE : E.presieve₀ = W := by
     funext V g
@@ -207,7 +209,7 @@ end BigFppfOver
 
 namespace Stack
 
-variable (S : Scheme.{u}) (hS : B.Contains S) (𝒳 : Stack.AlgebraicStacks.{u, w} B S hS)
+variable (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S) (𝒳 : Stack.AlgebraicStacks.{u, w} B S hS)
   (τ : SiteKind)
 
 /-- **Every `τ`-covering sieve of a flat object of an algebraic stack contains a `τ`-covering
@@ -230,7 +232,7 @@ theorem exists_flatObject_covering_le_of_mem_associatedTopology
         E.presieve₀ ≤ T.arrows := by
   obtain ⟨E, ⟨hflat, hcov⟩, hle⟩ := exists_chosenCovering_le_of_mem_associatedTopology
     B S hS 𝒳.val.val.p (B.baseTopology τ)
-    (fun F => (∀ i, Flat (B.inclusion.map (F.2.f i).left)) ∧
+    (fun F => (∀ i, AlgebraicGeometry.Flat (B.inclusion.map (F.2.f i).left)) ∧
       Sieve.generate F.2.presieve₀ ∈ BigFppfOver.baseOverTopology B S hS τ F.1)
     (fun _ _ hR =>
       BigFppfOver.exists_flatCovering_le_of_mem_baseOverTopology B S hS τ hR)
@@ -246,3 +248,4 @@ end Stack
 end AlgebraicGeometry
 
 end
+end Stacks

@@ -40,15 +40,17 @@ shifted representative being supplied by the shift compatibility of the localisa
 * [Stacks Project, Tag 08CB](https://stacks.math.columbia.edu/tag/08CB)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits TopologicalSpace StrictlyPerfect
+open _root_.CategoryTheory _root_.CategoryTheory.Limits TopologicalSpace StrictlyPerfect
 
 namespace AlgebraicGeometry.RingedSpace
+open scoped _root_.AlgebraicGeometry _root_.AlgebraicGeometry.RingedSpace
 
 universe u d
 
-variable {X : RingedSpace.{u, u}}
+variable {X : AlgebraicGeometry.RingedSpace.{u, u}}
 
 /-- **Shifting a complex by `n` lowers the degree it is pseudo-coherent from by `n`.** -/
 @[sga "6 I 2.5" "a), bounded clause"]
@@ -88,3 +90,4 @@ public theorem isPseudoCoherentFrom_shift [HasDerivedCategory.{d} (OXMod.{u, u} 
 end AlgebraicGeometry.RingedSpace
 
 end
+end Stacks

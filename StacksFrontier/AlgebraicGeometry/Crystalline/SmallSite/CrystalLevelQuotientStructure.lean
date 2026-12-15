@@ -34,6 +34,7 @@ first, which is a statement about quotient rings.
 * [Stacks Project, Proposition 60.20.1, Tag 07JN](https://stacks.math.columbia.edu/tag/07JN)
 -/
 
+namespace Stacks
 attribute [local instance high]
   CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
   CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
@@ -44,13 +45,14 @@ attribute [local instance high]
 
 @[expose] public section
 
-open CategoryTheory AlgebraicGeometry Opposite Simplicial
+open _root_.CategoryTheory _root_.AlgebraicGeometry Opposite Simplicial
 
 universe u
 
 noncomputable section
 
 namespace DividedPowers
+open scoped _root_.DividedPowers
 
 /-- The kernel of the reduction `R/(m)^{k+1} ⟶ R/(m)^k` is the subgroup of `m^k`-multiples: for a
 ring homomorphism `f` sending the class of every `d : R` modulo `pAdicIdeal m ^ (k + 1)` to its
@@ -148,3 +150,4 @@ end Crystalline.GlobalCrystallineSituation.SmallSite
 end
 
 end
+end Stacks

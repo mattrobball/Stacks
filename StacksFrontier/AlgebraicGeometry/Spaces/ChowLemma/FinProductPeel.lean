@@ -112,54 +112,54 @@ end Stacks.FinProd
 
 namespace AlgebraicGeometry.Space
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : Stacks.AlgebraicGeometry.BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
 
 /-- **A morphism of the big fppf category over `S` into the finite fibre power over the base is
 determined by its components.** -/
-theorem overProdObj_hom_ext {n : ℕ} (Y : Fin n → BigFppfOver B S hS)
-    {T : BigFppfOver B S hS} {f g : T ⟶ overProdObj B S hS Y}
-    (h : ∀ i, f ≫ overProdObjπ B S hS Y i = g ≫ overProdObjπ B S hS Y i) : f = g := by
-  refine BigFppfOver.map_toScheme_injective B S hS ?_
+theorem _root_.Stacks.AlgebraicGeometry.Space.overProdObj_hom_ext {n : ℕ} (Y : Fin n → Stacks.AlgebraicGeometry.BigFppfOver B S hS)
+    {T : Stacks.AlgebraicGeometry.BigFppfOver B S hS} {f g : T ⟶ Stacks.AlgebraicGeometry.Space.overProdObj B S hS Y}
+    (h : ∀ i, f ≫ Stacks.AlgebraicGeometry.Space.overProdObjπ B S hS Y i = g ≫ Stacks.AlgebraicGeometry.Space.overProdObjπ B S hS Y i) : f = g := by
+  refine Stacks.AlgebraicGeometry.BigFppfOver.map_toScheme_injective B S hS ?_
   refine Stacks.Chow.overProd_hom_ext (fun i ↦ B.inclusion.map (Y i).hom) _ _ ?_ fun i ↦ ?_
-  · have key : ∀ k : T ⟶ overProdObj B S hS Y,
-        (BigFppfOver.toScheme B S hS).map k ≫ (Stacks.Chow.overProd
+  · have key : ∀ k : T ⟶ Stacks.AlgebraicGeometry.Space.overProdObj B S hS Y,
+        (Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).map k ≫ (Stacks.Chow.overProd
             fun i ↦ B.inclusion.map (Y i).hom).hom = B.inclusion.map T.hom := by
       intro k
-      rw [← overProdObj_hom B S hS Y,
-        show (BigFppfOver.toScheme B S hS).map k = B.inclusion.map k.left from rfl,
+      rw [← Stacks.AlgebraicGeometry.Space.overProdObj_hom B S hS Y,
+        show (Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).map k = B.inclusion.map k.left from rfl,
         ← Functor.map_comp, Over.w]
     exact (key f).trans (key g).symm
-  · have hi := congrArg (BigFppfOver.toScheme B S hS).map (h i)
-    rw [Functor.map_comp, Functor.map_comp, overProdObjπ_toScheme] at hi
+  · have hi := congrArg (Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).map (h i)
+    rw [Functor.map_comp, Functor.map_comp, Stacks.AlgebraicGeometry.Space.overProdObjπ_toScheme] at hi
     exact hi
 
 /-- **The finite fibre power over the base is the `Fin n`-indexed product in the big fppf
 category over `S`.** The lift is `AlgebraicGeometry.Space.overProdObjLift` and uniqueness is
 `AlgebraicGeometry.Space.overProdObj_hom_ext`. -/
-def isLimitFanOverProdObj {n : ℕ} (Y : Fin n → BigFppfOver B S hS) :
-    IsLimit (Fan.mk (overProdObj B S hS Y) (overProdObjπ B S hS Y)) :=
-  Fan.IsLimit.mk _ (fun s ↦ overProdObjLift B S hS Y s.pt fun i ↦ s.proj i)
-    (fun s i ↦ overProdObjLift_comp_π B S hS Y s.pt _ i)
-    fun s m hm ↦ overProdObj_hom_ext B S hS Y fun i ↦ by
-      rw [overProdObjLift_comp_π]
+def _root_.Stacks.AlgebraicGeometry.Space.isLimitFanOverProdObj {n : ℕ} (Y : Fin n → Stacks.AlgebraicGeometry.BigFppfOver B S hS) :
+    IsLimit (Fan.mk (Stacks.AlgebraicGeometry.Space.overProdObj B S hS Y) (Stacks.AlgebraicGeometry.Space.overProdObjπ B S hS Y)) :=
+  Fan.IsLimit.mk _ (fun s ↦ Stacks.AlgebraicGeometry.Space.overProdObjLift B S hS Y s.pt fun i ↦ s.proj i)
+    (fun s i ↦ Stacks.AlgebraicGeometry.Space.overProdObjLift_comp_π B S hS Y s.pt _ i)
+    fun s m hm ↦ Stacks.AlgebraicGeometry.Space.overProdObj_hom_ext B S hS Y fun i ↦ by
+      rw [Stacks.AlgebraicGeometry.Space.overProdObjLift_comp_π]
       exact hm i
 
 /-- **The presheaf represented by the finite fibre power over the base is the product of the
 presheaves represented by the factors.** -/
-def yonedaOverProdObjIso {n : ℕ} (Y : Fin n → BigFppfOver B S hS) :
-    (∏ᶜ fun i ↦ yoneda.obj (Y i)) ≅ yoneda.obj (overProdObj B S hS Y) :=
+def _root_.Stacks.AlgebraicGeometry.Space.yonedaOverProdObjIso {n : ℕ} (Y : Fin n → Stacks.AlgebraicGeometry.BigFppfOver B S hS) :
+    (∏ᶜ fun i ↦ yoneda.obj (Y i)) ≅ yoneda.obj (Stacks.AlgebraicGeometry.Space.overProdObj B S hS Y) :=
   (productIsProduct fun i ↦ yoneda.obj (Y i)).conePointUniqueUpToIso
-    (isLimitFanMkObjOfIsLimit yoneda Y _ (isLimitFanOverProdObj B S hS Y))
+    (isLimitFanMkObjOfIsLimit yoneda Y _ (Stacks.AlgebraicGeometry.Space.isLimitFanOverProdObj B S hS Y))
 
 /-- The isomorphism `AlgebraicGeometry.Space.yonedaOverProdObjIso` is compatible with the
 projections: its forward map followed by the image of the `i`-th projection under `yoneda` is the
 `i`-th product projection. -/
 @[simp]
-theorem yonedaOverProdObjIso_hom_comp_π {n : ℕ} (Y : Fin n → BigFppfOver B S hS) (i : Fin n) :
-    (yonedaOverProdObjIso B S hS Y).hom ≫ yoneda.map (overProdObjπ B S hS Y i) =
+theorem _root_.Stacks.AlgebraicGeometry.Space.yonedaOverProdObjIso_hom_comp_π {n : ℕ} (Y : Fin n → Stacks.AlgebraicGeometry.BigFppfOver B S hS) (i : Fin n) :
+    (Stacks.AlgebraicGeometry.Space.yonedaOverProdObjIso B S hS Y).hom ≫ yoneda.map (Stacks.AlgebraicGeometry.Space.overProdObjπ B S hS Y i) =
       Pi.π (fun i ↦ yoneda.obj (Y i)) i :=
   (productIsProduct fun i ↦ yoneda.obj (Y i)).conePointUniqueUpToIso_hom_comp
-    (isLimitFanMkObjOfIsLimit yoneda Y _ (isLimitFanOverProdObj B S hS Y)) ⟨i⟩
+    (isLimitFanMkObjOfIsLimit yoneda Y _ (Stacks.AlgebraicGeometry.Space.isLimitFanOverProdObj B S hS Y)) ⟨i⟩
 
 end AlgebraicGeometry.Space
 

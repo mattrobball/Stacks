@@ -96,7 +96,7 @@ lemma factorizationToRelationAmbient_comp_relationElt (i : Fin n) :
       factorizationElt R M n l i := by
   simp [factorizationToRelationAmbient, relationElt]
 
-variable (hc : ∀ (X : Cᵒᵖ) (x y : (sectionsFunctor J X).obj (ringSheaf R)), x * y = y * x)
+variable (hc : ∀ (X : Cᵒᵖ) (x y : (CategoryTheory.Sheaf.sectionsFunctor J X).obj (CategoryTheory.Sheaf.ringSheaf R)), x * y = y * x)
 
 include hc in
 /-- **The relation a factorization factors is a relation.**  The contraction of the coefficients
@@ -105,7 +105,7 @@ reassociated. -/
 theorem factorizationIota_comp_toRelationAmbient_comp_relationContract :
     (factorizationIota R M n l ≫ factorizationToRelationAmbient R M n l) ≫
         relationContract R M n = 0 := by
-  refine (comp_hom_sum Finset.univ (factorizationIota R M n l ≫
+  refine (CategoryTheory.Sheaf.comp_hom_sum Finset.univ (factorizationIota R M n l ≫
     factorizationToRelationAmbient R M n l)
     (fun i : Fin n => relationCoeff R M n i • relationElt R M n i)).trans ?_
   have hterm : ∀ i : Fin n,
@@ -115,22 +115,22 @@ theorem factorizationIota_comp_toRelationAmbient_comp_relationContract :
           ∑ k : Fin l, (factorizationIota R M n l ≫ factorizationMatrix R M n l k i) •
             (factorizationIota R M n l ≫ factorizationGen R M n l k) := by
     intro i
-    refine (comp_hom_smul _ _ _).trans ?_
-    refine congrArg₂ (fun (r : factorizationSheaf R M n l ⟶ ringSheaf R)
-        (x : factorizationSheaf R M n l ⟶ moduleSheaf R M) => r • x) ?_ ?_
+    refine (CategoryTheory.Sheaf.comp_hom_smul _ _ _).trans ?_
+    refine congrArg₂ (fun (r : factorizationSheaf R M n l ⟶ CategoryTheory.Sheaf.ringSheaf R)
+        (x : factorizationSheaf R M n l ⟶ CategoryTheory.Sheaf.moduleSheaf R M) => r • x) ?_ ?_
     · refine (Category.assoc _ _ _).trans ?_
       exact congrArg (fun m => factorizationIota R M n l ≫ m)
         (factorizationToRelationAmbient_comp_relationCoeff R M n l i)
     · refine (Category.assoc _ _ _).trans ?_
       refine Eq.trans (congrArg (fun m => factorizationIota R M n l ≫ m)
         (factorizationToRelationAmbient_comp_relationElt R M n l i)) ?_
-      refine (comp_hom_sum Finset.univ (factorizationIota R M n l)
+      refine (CategoryTheory.Sheaf.comp_hom_sum Finset.univ (factorizationIota R M n l)
         (fun k : Fin l => factorizationMatrix R M n l k i •
           factorizationGen R M n l k)).trans ?_
-      exact Finset.sum_congr rfl fun k _ => comp_hom_smul _ _ _
+      exact Finset.sum_congr rfl fun k _ => CategoryTheory.Sheaf.comp_hom_smul _ _ _
   refine Eq.trans (Finset.sum_congr rfl fun i (_ : i ∈ Finset.univ) => hterm i) ?_
   refine Eq.trans (Stacks.SheafOfModules.sum_sum_mul_smul
-    (hom_mul_comm hc)
+    (CategoryTheory.Sheaf.hom_mul_comm hc)
     (fun k i => factorizationIota R M n l ≫ factorizationMatrix R M n l k i)
     (fun i => factorizationIota R M n l ≫ factorizationCoeff R M n l i)
     (fun k => factorizationIota R M n l ≫ factorizationGen R M n l k)).symm ?_
@@ -138,10 +138,10 @@ theorem factorizationIota_comp_toRelationAmbient_comp_relationContract :
   have hrow : ∑ i : Fin n, (factorizationIota R M n l ≫ factorizationMatrix R M n l k i) *
       (factorizationIota R M n l ≫ factorizationCoeff R M n l i) = 0 := by
     refine Eq.trans ?_ (factorizationIota_comp_factorizationRow R M n l k)
-    refine Eq.trans ?_ (comp_hom_ringSum Finset.univ (factorizationIota R M n l)
+    refine Eq.trans ?_ (CategoryTheory.Sheaf.comp_hom_ringSum Finset.univ (factorizationIota R M n l)
       (fun i : Fin n => factorizationMatrix R M n l k i *
         factorizationCoeff R M n l i)).symm
-    exact Finset.sum_congr rfl fun i _ => (comp_hom_mul _ _ _).symm
+    exact Finset.sum_congr rfl fun i _ => (CategoryTheory.Sheaf.comp_hom_mul _ _ _).symm
   rw [hrow, zero_smul]
 
 include hc in
@@ -261,7 +261,7 @@ theorem hom_comp_toRelationAmbient :
   exact ((congrArg (fun m => m ≫ (relationAmbientComparison J Φ R M n).hom) h₂).trans
     hstep).symm
 
-variable (hc : ∀ (Y : Dᵒᵖ) (x y : (sectionsFunctor K Y).obj (ringSheaf R)), x * y = y * x)
+variable (hc : ∀ (Y : Dᵒᵖ) (x y : (CategoryTheory.Sheaf.sectionsFunctor K Y).obj (CategoryTheory.Sheaf.ringSheaf R)), x * y = y * x)
 
 include hc in
 /-- **The inverse image of the factorization-to-relation morphism is the

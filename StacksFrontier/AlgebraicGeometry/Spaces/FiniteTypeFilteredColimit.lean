@@ -58,6 +58,7 @@ see `StacksFrontier/AlgebraicGeometry/Spaces/ModulesAbelian.lean`.
 * [Stacks Project, Tag 03DN](https://stacks.math.columbia.edu/tag/03DN)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify_over
 attribute [local instance]
@@ -68,13 +69,14 @@ attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsL
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite Stacks.SheafOfModules
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite Stacks.SheafOfModules
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
   {U : AlgebraicSpaces B S hS}
 
 /-- **The analogue for algebraic spaces of Stacks 01BB, second assertion.** A filtered colimit
@@ -101,7 +103,7 @@ theorem exists_isIso_ι_of_isFiniteType_of_isQuasiCompactSpace
   obtain ⟨U₀, φ, haff, hsurj, het⟩ :=
     (isQuasiCompactSpace_iff_exists_affine_etale_surjective_cover B S hS U.obj U.property).1 hUqc
   have hid : (MorphismProperty.inverseImage
-      (@AlgebraicGeometry.Etale.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf (𝟙 (yoneda.obj U₀)) := by
     have het₀ : AlgebraicGeometry.Etale ((BigFppfOver.toScheme B S hS).map (𝟙 U₀)) := by
       rw [CategoryTheory.Functor.map_id]
@@ -112,7 +114,7 @@ theorem exists_isIso_ι_of_isFiniteType_of_isQuasiCompactSpace
     rw [Category.id_comp] at h₀
     exact h₀
   set A : SmallEtale B S hS U.obj := ⟨CostructuredArrow.mk φ, hchart⟩ with hA
-  have hAaff : IsAffine
+  have hAaff : AlgebraicGeometry.IsAffine
       ((SmallEtale.toOver B S hS U.obj ⋙ BigFppfOver.toScheme B S hS).obj A) := haff
   have hAcov : J.CoversTop (fun _ : PUnit.{u + 2} => A) :=
     SmallEtale.coversTop_of_isSurjective B S hS U.obj U.property A
@@ -208,3 +210,4 @@ theorem exists_isIso_ι_of_isFiniteType_of_isQuasiCompactSpace
 end AlgebraicGeometry.Space
 
 end
+end Stacks

@@ -72,19 +72,21 @@ every link is in fact natural, but that is not recorded.
 * [Stacks Project, Tag 0FZ9](https://stacks.math.columbia.edu/tag/0FZ9)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance 10000] HasDerivedCategory.standard
 
 /-- The canonical derived tensor product of [Stacks, Tag 0BYI] on the derived category of
 modules over the local ring of a scheme at a point. -/
-abbrev localRingDerivedTensor (W : Scheme.{u}) (z : ↥W) :
+abbrev localRingDerivedTensor (W : AlgebraicGeometry.Scheme.{u}) (z : ↥W) :
     CochainComplex.DerivedTensor.DerivedTensorProduct (W.presheaf.stalk z) :=
   CochainComplex.DerivedTensor.canonicalDerivedTensorProduct _
 
@@ -95,7 +97,7 @@ stalk at `z` of `E ⊗^𝐋_{𝒪_W} F` is `E_z ⊗^𝐋_{𝒪_{W,z}} F_z`, for 
 This is `Stacks.SheafOfModules.DerivedTensorStalk.derivedTensorStalkIsoGeneral` transported
 from the `RingCat`-valued stalk of the sheaf of rings to the local ring along
 `AlgebraicGeometry.ringCatStalkRingEquiv`. -/
-def derivedStalkTensorIso (W : Scheme.{u}) (z : ↥W)
+def derivedStalkTensorIso (W : AlgebraicGeometry.Scheme.{u}) (z : ↥W)
     (E F : DerivedCategory W.Modules) :
     (derivedStalkFunctor z).obj
         (((Stacks.DerivedTensor.RingedSite.canonicalDerivedTensorProduct W.sheaf).tensor.obj
@@ -124,7 +126,7 @@ The derived form of [Stacks, Tag 01CB] takes the stalk inside the derived tensor
 the degree-zero cohomology of a derived tensor product of two modules in degree zero over a
 *ring* is their ordinary tensor product
 (`Stacks.DerivedTensor.homologyZeroIsoTensorProduct`). -/
-def homologyZeroStalkTensorIso (W : Scheme.{u}) (z : ↥W) (M N : W.Modules) :
+def homologyZeroStalkTensorIso (W : AlgebraicGeometry.Scheme.{u}) (z : ↥W) (M N : W.Modules) :
     (Stacks.ModuleSkyscraper.modulesStalkFunctor W z).obj
         ((DerivedCategory.homologyFunctor W.Modules 0).obj
           (((Stacks.DerivedTensor.RingedSite.canonicalDerivedTensorProduct W.sheaf).tensor.obj
@@ -134,7 +136,7 @@ def homologyZeroStalkTensorIso (W : Scheme.{u}) (z : ↥W) (M N : W.Modules) :
         (TensorProduct (W.presheaf.stalk z)
           ((Stacks.ModuleSkyscraper.modulesStalkFunctor W z).obj M)
           ((Stacks.ModuleSkyscraper.modulesStalkFunctor W z).obj N)) :=
-  (((Stacks.ModuleSkyscraper.modulesStalkFunctor W z).mapDerivedCategoryHomologyIso 0).app
+  (((CategoryTheory.Functor.mapDerivedCategoryHomologyIso (Stacks.ModuleSkyscraper.modulesStalkFunctor W z) 0)).app
       _).symm ≪≫
     (DerivedCategory.homologyFunctor (ModuleCat.{u} (W.presheaf.stalk z)) 0).mapIso
       (derivedStalkTensorIso W z _ _ ≪≫
@@ -146,7 +148,7 @@ def homologyZeroStalkTensorIso (W : Scheme.{u}) (z : ↥W) (M N : W.Modules) :
               0).app N))) ≪≫
     Stacks.DerivedTensor.homologyZeroIsoTensorProduct (W.presheaf.stalk z) _ _
 
-variable {S X Y : Scheme.{u}} (f : X ⟶ S) (g : Y ⟶ S)
+variable {S X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S) (g : Y ⟶ S)
 
 /-- **The derived form of [Stacks, Tag 01CB] on `X ×_S Y`**, at the spellings
 `AlgebraicGeometry.fourierMukaiTensor` and `AlgebraicGeometry.fibreRingTensor`: the stalk at `z`
@@ -172,3 +174,4 @@ def fibreTensorComparisonsOfPullback : FibreTensorComparisons f g :=
 end AlgebraicGeometry
 
 end
+end Stacks

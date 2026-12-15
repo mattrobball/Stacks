@@ -49,7 +49,7 @@ open scoped AlgebraicGeometry
 
 universe u
 
-attribute [local instance] AlgebraicGeometry.Scheme.Modules.submoduleCompleteLattice
+attribute [local instance] Stacks.AlgebraicGeometry.Scheme.Modules.submoduleCompleteLattice
 
 namespace Stacks.Coherent
 
@@ -60,7 +60,7 @@ along `ℐ 𝒪_{X_e}` is an equivalence on `Coh(𝒪_{X_e})` for `X_e = V(𝒦 
 public abbrev IsCompletionEquivalenceOnPowerThickenings : Prop :=
   ∀ e : ℕ,
     letI : IsLocallyNoetherian (K ^ (e + 1)).subscheme :=
-      isLocallyNoetherian_of_isClosedImmersion (K ^ (e + 1)).subschemeι
+      AlgebraicGeometry.isLocallyNoetherian_of_isClosedImmersion (K ^ (e + 1)).subschemeι
     (completionFunctor (K ^ (e + 1)).subscheme
       (I.comap (K ^ (e + 1)).subschemeι)).IsEquivalence
 

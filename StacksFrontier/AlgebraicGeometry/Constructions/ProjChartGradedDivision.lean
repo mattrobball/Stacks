@@ -50,7 +50,7 @@ map `Stacks.MorphismToProj.HomogeneousRatios.lift`.
 
 open CategoryTheory TopologicalSpace
 open AlgebraicGeometry
-open AlgebraicGeometry.ProjectiveSpectrum.Proj (integerGrading integerGrading_natCast
+open _root_.Stacks.AlgebraicGeometry.ProjectiveSpectrum.Proj (integerGrading integerGrading_natCast
   mem_homogeneousSubmodule)
 open Stacks.AlgebraicGeometry.ProjChartCocycle (ratioOf resTop_eq_ratioOf_smul)
 open Stacks.AlgebraicGeometry.ProjChartFullGraded (GradedSections)

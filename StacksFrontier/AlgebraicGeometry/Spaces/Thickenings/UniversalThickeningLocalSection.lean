@@ -64,16 +64,18 @@ of `Z` are identified by the isomorphism of the two cartesian squares over the c
 * [Stacks Project, Tag 049S](https://stacks.math.columbia.edu/tag/049S)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 open Stacks.Thickenings
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {X Y Z : AlgebraicSpaces B S hS}
 
 /-! ### The canonical morphism of the two universal thickenings of one source -/
@@ -154,8 +156,8 @@ and it is the shape in which the lifting property is applied on an affine étale
 theorem exists_lift_yoneda_of_formallySmooth'
     {F G : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} {a : F ⟶ G} (ha : FormallySmooth a)
     {P Q : BigFppfOver B S hS} {t : P ⟶ Q} (ht : IsSquareZeroClosedImmersion B S hS t)
-    (hP : IsAffine ((BigFppfOver.toScheme B S hS).obj P))
-    (hQ : IsAffine ((BigFppfOver.toScheme B S hS).obj Q))
+    (hP : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj P))
+    (hQ : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj Q))
     (x : yoneda.obj P ⟶ F) (y : yoneda.obj Q ⟶ G) (hsq : x ≫ a = yoneda.map t ≫ y) :
     ∃ z : yoneda.obj Q ⟶ F, yoneda.map t ≫ z = x ∧ z ≫ a = y := by
   obtain ⟨z, hz₁, hz₂⟩ := ha P Q hP hQ t ht (yonedaEquiv x) (yonedaEquiv y)
@@ -185,7 +187,7 @@ theorem exists_local_section_of_formallySmooth (g : X ⟶ Y) {i : Z ⟶ X} {j : 
     (hij : i ≫ g = j) (ti : UniversalFirstOrderThickening B S hS i)
     (tj : UniversalFirstOrderThickening B S hS j) (hg : FormallySmooth g.hom)
     (V : BigFppfOver B S hS) (v : yoneda.obj V ⟶ tj.ambient.obj) (hv : IsEtale B S hS v)
-    (hV : IsAffine ((BigFppfOver.toScheme B S hS).obj V)) :
+    (hV : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj V)) :
     ∃ s : yoneda.obj V ⟶ ti.ambient.obj,
       (tj.sub.preimage v).ι ≫ s =
           tj.sub.fromPreimage v ≫ tj.sourceIso.inv ≫ ti.sourceIso.hom ≫ ti.sub.ι ∧
@@ -209,7 +211,7 @@ theorem exists_local_section_of_formallySmooth (g : X ⟶ Y) {i : Z ⟶ X} {j : 
       tj.isUniversal.firstOrder
   -- The two descriptions of that chart agree.
   have hpre : IsPullback (tj.sub.preimage v).ι (tj.sub.fromPreimage v) v tj.sub.ι :=
-    (Subfunctor.isPullback_preimage v tj.sub).flip
+    (CategoryTheory.Subfunctor.isPullback_preimage v tj.sub).flip
   obtain ⟨e, he₁, he₂⟩ : ∃ e : (tj.sub.preimage v).toFunctor ≅ yoneda.obj U,
       e.hom ≫ yoneda.map t = (tj.sub.preimage v).ι ∧
         e.hom ≫ u = tj.sub.fromPreimage v :=
@@ -254,7 +256,7 @@ theorem exists_local_section_cover_of_formallySmooth (g : X ⟶ Y) {i : Z ⟶ X}
     ∃ (I : Type u) (V' : I → BigFppfOver B S hS) (π : ∀ k, V' k ⟶ V)
         (s : ∀ k, yoneda.obj (V' k) ⟶ ti.ambient.obj),
       Sieve.generate (Presieve.ofArrows V' π) ∈ BigFppfOver.topology B S hS V ∧
-        (∀ k, IsAffine ((BigFppfOver.toScheme B S hS).obj (V' k))) ∧
+        (∀ k, AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj (V' k))) ∧
         (∀ k, (tj.sub.preimage (yoneda.map (π k) ≫ v)).ι ≫ s k =
             tj.sub.fromPreimage (yoneda.map (π k) ≫ v) ≫ tj.sourceIso.inv ≫
               ti.sourceIso.hom ≫ ti.sub.ι) ∧
@@ -269,3 +271,4 @@ theorem exists_local_section_cover_of_formallySmooth (g : X ⟶ Y) {i : Z ⟶ X}
 end AlgebraicGeometry.Space
 
 end
+end Stacks

@@ -68,13 +68,13 @@ universe u
 
 attribute [local instance] HasDerivedCategory.standard
 
-open AlgebraicGeometry.RingedSpace.KFlatDerivedPullback (Modules)
-open CochainComplex.KFlatBifunctor (kFlatComplexes kFlatQuotient kFlatQuotient_commShift
+open _root_.Stacks.AlgebraicGeometry.RingedSpace.KFlatDerivedPullback (Modules)
+open _root_.Stacks.CochainComplex.KFlatBifunctor (kFlatComplexes kFlatQuotient kFlatQuotient_commShift
   kFlatQuotientCompQIso kFlatQuotientCompQIso_commShift)
-open NatTrans.CommShift₂ (restrictBoth restrictBothMap precompPairIso comp_of_eq_data)
+open _root_.Stacks.CategoryTheory.NatTrans.CommShift₂ (restrictBoth restrictBothMap precompPairIso comp_of_eq_data)
 
 attribute [local instance] modulePullback_preservesAntidiagonalCoproducts
-  Functor.CommShift₂.precomp₁Int
+  CategoryTheory.Functor.CommShift₂.precomp₁Int
 
 variable {X Y : RingedSpace.{u, u}} (f : X ⟶ Y)
   [HasSheafify (Opens.grothendieckTopology X.carrier) AddCommGrpCat.{u}]
@@ -98,8 +98,8 @@ theorem modelsFactor₁_commShift₂ :
   let := kFlatQuotient_commShift (Stacks.SheafOfModules.Tensor.sheafTensor Y.sheaf)
   let := curriedModelsPullbackOfTensor_commShift₂Int f
   let := curryModelsPullbackOfTensor_commShift₂Int f
-  let := Functor.CommShift₂.ofIsoInt_commShift₂ (curryModelsPullbackOfTensorIso f)
-  let := NatTrans.CommShift₂.of_iso_invInt (curryModelsPullbackOfTensorIso f)
+  let := CategoryTheory.Functor.CommShift₂.ofIsoInt_commShift₂ (curryModelsPullbackOfTensorIso f)
+  let := CategoryTheory.NatTrans.CommShift₂.of_iso_invInt (curryModelsPullbackOfTensorIso f)
   infer_instance
 
 /-- The second factor: the bridge `kFlatQuotientCompQIso` in both variables, on the source. -/
@@ -122,7 +122,7 @@ theorem modelsFactor₃_commShift₂ :
       (restrictBothMap (kFlatComplexesιY (Y := Y)) (curryComplexesPullbackOfTensorIso f).hom) := by
   let := curriedComplexesPullbackOfTensor_commShift₂Int f
   let := curryComplexesPullbackOfTensor_commShift₂Int f
-  let := Functor.CommShift₂.ofIsoInt_commShift₂ (curryComplexesPullbackOfTensorIso f)
+  let := CategoryTheory.Functor.CommShift₂.ofIsoInt_commShift₂ (curryComplexesPullbackOfTensorIso f)
   infer_instance
 
 /-- The fourth factor in the second variable: `leftComparison`, restricted to K-flat complexes,
@@ -134,7 +134,7 @@ theorem modelsFactor₄_app (K₁ : (kFlatComplexesY (Y := Y)).FullSubcategory) 
       (Functor.curry.map (leftComparison f))).app K₁) ℤ :=
   let := curryComplexesPullbackOfTensor_commShift₂Int f
   let := curryComplexesTotalPullback_commShift₂Int f
-  NatTrans.CommShift₂.restrictBothMap_app_commShift _ _ K₁
+  CategoryTheory.NatTrans.CommShift₂.restrictBothMap_app_commShift _ _ K₁
     ((leftComparisonCommShift₂' f).commShift_app ((kFlatComplexesιY (Y := Y)).obj K₁))
 
 /-- The fourth factor in the first variable. -/
@@ -145,7 +145,7 @@ theorem modelsFactor₄_flipApp (K₂ : (kFlatComplexesY (Y := Y)).FullSubcatego
       (Functor.curry.map (leftComparison f))).flipApp K₂) ℤ :=
   let := curryComplexesPullbackOfTensor_commShift₂Int f
   let := curryComplexesTotalPullback_commShift₂Int f
-  NatTrans.CommShift₂.restrictBothMap_flipApp_commShift _ _ K₂
+  CategoryTheory.NatTrans.CommShift₂.restrictBothMap_flipApp_commShift _ _ K₂
     ((leftComparisonCommShift₂' f).commShift_flipApp ((kFlatComplexesιY (Y := Y)).obj K₂))
 
 /-- `rightComparison` is invertible on pairs of K-flat complexes. -/
@@ -169,7 +169,7 @@ theorem modelsFactor₅_app (K₁ : (kFlatComplexesY (Y := Y)).FullSubcategory) 
       (Functor.curry.map (rightComparison f)))).app K₁) ℤ :=
   let := curryComplexesTensorOfPullbacks_commShift₂Int f
   let := curryComplexesTotalPullback_commShift₂Int f
-  NatTrans.CommShift₂.restrictBothMap_inv_app_commShift _ _ K₁
+  CategoryTheory.NatTrans.CommShift₂.restrictBothMap_inv_app_commShift _ _ K₁
     ((rightComparisonCommShift₂ f).commShift_app ((kFlatComplexesιY (Y := Y)).obj K₁))
 
 /-- The fifth factor in the first variable. -/
@@ -180,7 +180,7 @@ theorem modelsFactor₅_flipApp (K₂ : (kFlatComplexesY (Y := Y)).FullSubcatego
       (Functor.curry.map (rightComparison f)))).flipApp K₂) ℤ :=
   let := curryComplexesTensorOfPullbacks_commShift₂Int f
   let := curryComplexesTotalPullback_commShift₂Int f
-  NatTrans.CommShift₂.restrictBothMap_inv_flipApp_commShift _ _ K₂
+  CategoryTheory.NatTrans.CommShift₂.restrictBothMap_inv_flipApp_commShift _ _ K₂
     ((rightComparisonCommShift₂ f).commShift_flipApp ((kFlatComplexesιY (Y := Y)).obj K₂))
 
 /-- The sixth factor: the inverse of the pinning isomorphism of the source of
@@ -193,8 +193,8 @@ theorem modelsFactor₆_commShift₂ :
         (curryComplexesTensorOfPullbacksIso f).inv) := by
   let := curriedComplexesTensorOfPullbacks_commShift₂Int f
   let := curryComplexesTensorOfPullbacks_commShift₂Int f
-  let := Functor.CommShift₂.ofIsoInt_commShift₂ (curryComplexesTensorOfPullbacksIso f)
-  let := NatTrans.CommShift₂.of_iso_invInt (curryComplexesTensorOfPullbacksIso f)
+  let := CategoryTheory.Functor.CommShift₂.ofIsoInt_commShift₂ (curryComplexesTensorOfPullbacksIso f)
+  let := CategoryTheory.NatTrans.CommShift₂.of_iso_invInt (curryComplexesTensorOfPullbacksIso f)
   infer_instance
 
 /-- The seventh factor: the inverse bridge in both variables, on the target. -/
@@ -219,7 +219,7 @@ theorem modelsFactor₈_commShift₂ :
   let := kFlatQuotient_commShift (Stacks.SheafOfModules.Tensor.sheafTensor Y.sheaf)
   let := curriedModelsTensorOfPullbacks_commShift₂Int f
   let := curryModelsTensorOfPullbacks_commShift₂Int f
-  let := Functor.CommShift₂.ofIsoInt_commShift₂ (curryModelsTensorOfPullbacksIso f)
+  let := CategoryTheory.Functor.CommShift₂.ofIsoInt_commShift₂ (curryModelsTensorOfPullbacksIso f)
   infer_instance
 
 /-! ### The assembly -/
@@ -319,8 +319,8 @@ theorem restrictBothMap_modelsComparison_eq :
         K₁).app K₂
   simp only [modelsComparison_hom_app_kFlatQuotient, pullbackOfTensor_map_prod,
     tensorOfPullbacks_map_prod, inv_restrictBothMap_rightComparison_app_app,
-    NatTrans.CommShift₂.precompPairIso_hom_app_app,
-    NatTrans.CommShift₂.restrictBothMap_app_app, curryModelsPullbackOfTensorIso_inv_app_app,
+    CategoryTheory.NatTrans.CommShift₂.precompPairIso_hom_app_app,
+    CategoryTheory.NatTrans.CommShift₂.restrictBothMap_app_app, curryModelsPullbackOfTensorIso_inv_app_app,
     curryModelsTensorOfPullbacksIso_hom_app_app, curryComplexesPullbackOfTensorIso_hom_app_app,
     curryComplexesTensorOfPullbacksIso_inv_app_app, Functor.curry_map_app_app, Iso.symm_hom]
   exact comp_eq_id_comp_interleaved _ _ _ _
@@ -340,13 +340,13 @@ theorem modelsComparison_restrict_app_commShift (K₁ : (kFlatComplexesY (Y := Y
   change NatTrans.CommShift ((restrictBothMap (kFlatQuotientY (Y := Y))
     (Functor.curry.map (modelsComparison f).hom)).app K₁) ℤ
   rw [restrictBothMap_modelsComparison_eq f]
-  exact NatTrans.commShift_comp_of_eq_data _ _ ((modelsFactor₁_commShift₂ f).commShift_app K₁)
-    (NatTrans.commShift_comp_of_eq_data _ _ ((modelsFactor₂_commShift₂ f).commShift_app K₁)
-    (NatTrans.commShift_comp_of_eq_data _ _ ((modelsFactor₃_commShift₂ f).commShift_app K₁)
-    (NatTrans.commShift_comp_of_eq_data _ _ (modelsFactor₄_app f K₁)
-    (NatTrans.commShift_comp_of_eq_data _ _ (modelsFactor₅_app f K₁)
-    (NatTrans.commShift_comp_of_eq_data _ _ ((modelsFactor₆_commShift₂ f).commShift_app K₁)
-    (NatTrans.commShift_comp_of_eq_data _ _ ((modelsFactor₇_commShift₂ f).commShift_app K₁)
+  exact CategoryTheory.NatTrans.commShift_comp_of_eq_data _ _ ((modelsFactor₁_commShift₂ f).commShift_app K₁)
+    (CategoryTheory.NatTrans.commShift_comp_of_eq_data _ _ ((modelsFactor₂_commShift₂ f).commShift_app K₁)
+    (CategoryTheory.NatTrans.commShift_comp_of_eq_data _ _ ((modelsFactor₃_commShift₂ f).commShift_app K₁)
+    (CategoryTheory.NatTrans.commShift_comp_of_eq_data _ _ (modelsFactor₄_app f K₁)
+    (CategoryTheory.NatTrans.commShift_comp_of_eq_data _ _ (modelsFactor₅_app f K₁)
+    (CategoryTheory.NatTrans.commShift_comp_of_eq_data _ _ ((modelsFactor₆_commShift₂ f).commShift_app K₁)
+    (CategoryTheory.NatTrans.commShift_comp_of_eq_data _ _ ((modelsFactor₇_commShift₂ f).commShift_app K₁)
       ((modelsFactor₈_commShift₂ f).commShift_app K₁)))))))
 
 /-- **The first-variable condition over K-flat complexes**, the mirror of
@@ -365,13 +365,13 @@ theorem modelsComparison_restrict_flipApp_commShift
   change NatTrans.CommShift ((restrictBothMap (kFlatQuotientY (Y := Y))
     (Functor.curry.map (modelsComparison f).hom)).flipApp K₂) ℤ
   rw [restrictBothMap_modelsComparison_eq f]
-  exact NatTrans.commShift_comp_of_eq_data _ _ ((modelsFactor₁_commShift₂ f).commShift_flipApp K₂)
-    (NatTrans.commShift_comp_of_eq_data _ _ ((modelsFactor₂_commShift₂ f).commShift_flipApp K₂)
-    (NatTrans.commShift_comp_of_eq_data _ _ ((modelsFactor₃_commShift₂ f).commShift_flipApp K₂)
-    (NatTrans.commShift_comp_of_eq_data _ _ (modelsFactor₄_flipApp f K₂)
-    (NatTrans.commShift_comp_of_eq_data _ _ (modelsFactor₅_flipApp f K₂)
-    (NatTrans.commShift_comp_of_eq_data _ _ ((modelsFactor₆_commShift₂ f).commShift_flipApp K₂)
-    (NatTrans.commShift_comp_of_eq_data _ _ ((modelsFactor₇_commShift₂ f).commShift_flipApp K₂)
+  exact CategoryTheory.NatTrans.commShift_comp_of_eq_data _ _ ((modelsFactor₁_commShift₂ f).commShift_flipApp K₂)
+    (CategoryTheory.NatTrans.commShift_comp_of_eq_data _ _ ((modelsFactor₂_commShift₂ f).commShift_flipApp K₂)
+    (CategoryTheory.NatTrans.commShift_comp_of_eq_data _ _ ((modelsFactor₃_commShift₂ f).commShift_flipApp K₂)
+    (CategoryTheory.NatTrans.commShift_comp_of_eq_data _ _ (modelsFactor₄_flipApp f K₂)
+    (CategoryTheory.NatTrans.commShift_comp_of_eq_data _ _ (modelsFactor₅_flipApp f K₂)
+    (CategoryTheory.NatTrans.commShift_comp_of_eq_data _ _ ((modelsFactor₆_commShift₂ f).commShift_flipApp K₂)
+    (CategoryTheory.NatTrans.commShift_comp_of_eq_data _ _ ((modelsFactor₇_commShift₂ f).commShift_flipApp K₂)
       ((modelsFactor₈_commShift₂ f).commShift_flipApp K₂)))))))
 
 /-- **`ModelsComparisonCommShiftOnComplexes` holds**: its two conjuncts are

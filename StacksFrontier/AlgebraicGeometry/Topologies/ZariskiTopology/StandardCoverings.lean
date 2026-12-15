@@ -21,17 +21,20 @@ members identify with standard affine opens of the scheme.
 
 @[expose] public section
 
+namespace Stacks
 open CategoryTheory
 
 universe u v
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- A Zariski covering of an affine scheme `T` is standard if it has finitely many members and
 every member identifies with a standard affine open `T.basicOpen f` of the target. -/
-@[stacks 020R] public abbrev IsStandardZariskiCovering {T : Scheme.{u}} [IsAffine T]
-    (𝒰 : T.Cover.{v} Scheme.zariskiPrecoverage) : Prop :=
+@[stacks 020R] public abbrev IsStandardZariskiCovering {T : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsAffine T]
+    (𝒰 : T.Cover.{v} AlgebraicGeometry.Scheme.zariskiPrecoverage) : Prop :=
   Finite 𝒰.I₀ ∧ ∀ j, ∃ f : Γ(T, ⊤), ∃ e : 𝒰.X j ≅ (T.basicOpen f).toScheme,
     𝒰.f j = e.hom ≫ (T.basicOpen f).ι
 
 end AlgebraicGeometry
+end Stacks

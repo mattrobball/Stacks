@@ -147,7 +147,7 @@ public theorem exists_hom_projectiveBundle_of_trivializing (hV : IsAffineOpen V)
   obtain ⟨m, hm⟩ := exists_app_trivializedQuotientHom_eq_one V q e hq
   -- … read as a degree-one homogeneous section of `Sym F`, …
   set r := DirectSum.of (A.sectionPieces V) 1
-    ((symmetricAlgebraGen X F).val.app (op V) m)
+    ((AlgebraicGeometry.Scheme.Modules.symmetricAlgebraGen X F).val.app (op V) m)
   have hr : r ∈ A.grading V 1 := SheafGradedAlgebra.of_mem_grading A V _
   -- … whose dehomogenization is the unit, so the irrelevant ideal's image is everything.
   have hval : ψ r = 1 :=

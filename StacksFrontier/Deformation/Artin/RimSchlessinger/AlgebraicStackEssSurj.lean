@@ -55,23 +55,24 @@ neighbourhoods of `Y'` and of `Z₁`.
 * [Stacks Project, Tag 07WP](https://stacks.math.columbia.edu/tag/07WP)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits CategoryTheory.Functor
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.Functor
 
 universe u w
 
 namespace Deformation.Artin
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : AlgebraicGeometry.BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
 
 /-! ### Pushouts of the site detected on schemes -/
 
 /-- **A square of the big fppf site whose square of schemes is a pushout is a pushout.** -/
-theorem isPushout_of_isPushout_toScheme {X X' Y Y' : BigFppfOver B S hS} (i : X ⟶ X')
+theorem isPushout_of_isPushout_toScheme {X X' Y Y' : AlgebraicGeometry.BigFppfOver B S hS} (i : X ⟶ X')
     (j : X ⟶ Y) (i' : X' ⟶ Y') (j' : Y ⟶ Y') (w : i ≫ i' = j ≫ j')
-    (hpo : IsPushout ((BigFppfOver.toScheme B S hS).map i) ((BigFppfOver.toScheme B S hS).map j)
-      ((BigFppfOver.toScheme B S hS).map i') ((BigFppfOver.toScheme B S hS).map j')) :
+    (hpo : IsPushout ((AlgebraicGeometry.BigFppfOver.toScheme B S hS).map i) ((AlgebraicGeometry.BigFppfOver.toScheme B S hS).map j)
+      ((AlgebraicGeometry.BigFppfOver.toScheme B S hS).map i') ((AlgebraicGeometry.BigFppfOver.toScheme B S hS).map j')) :
     IsPushout i j i' j' := by
   have key := fun s : PushoutCocone i j =>
     (pushout_test_over B.inclusion i j i' j' hpo s.pt).2 s.inr s.inl s.condition.symm
@@ -93,49 +94,49 @@ alias contains_of_locallyOfFiniteType := AlgebraicGeometry.contains_of_locallyOf
 /-- **A smooth surjective morphism of the site has a section after an étale base change
 through a closed point.** The site form of
 `AlgebraicGeometry.exists_etale_section_of_smooth_of_closedPoint`. -/
-theorem exists_etale_section_of_smooth_of_closedPoint_site {Z T T₀ : BigFppfOver B S hS}
-    (t : T ⟶ Z) (m : T₀ ⟶ T) [IsAffine ((BigFppfOver.toScheme B S hS).obj T)]
-    [IsAffine ((BigFppfOver.toScheme B S hS).obj Z)]
-    (hm : Smooth ((BigFppfOver.toScheme B S hS).map m))
-    (hms : Surjective ((BigFppfOver.toScheme B S hS).map m))
-    {K : Type u} [Field K] (c : Spec (.of K) ⟶ (BigFppfOver.toScheme B S hS).obj Z)
-    [IsClosedImmersion c] (p : Spec (.of K) ⟶ (BigFppfOver.toScheme B S hS).obj T)
+theorem exists_etale_section_of_smooth_of_closedPoint_site {Z T T₀ : AlgebraicGeometry.BigFppfOver B S hS}
+    (t : T ⟶ Z) (m : T₀ ⟶ T) [IsAffine ((AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj T)]
+    [IsAffine ((AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj Z)]
+    (hm : Smooth ((AlgebraicGeometry.BigFppfOver.toScheme B S hS).map m))
+    (hms : Surjective ((AlgebraicGeometry.BigFppfOver.toScheme B S hS).map m))
+    {K : Type u} [Field K] (c : Spec (.of K) ⟶ (AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj Z)
+    [IsClosedImmersion c] (p : Spec (.of K) ⟶ (AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj T)
     (hp : Stacks.Thickenings.IsFiniteOrderThickening p)
-    (hpt : p ≫ (BigFppfOver.toScheme B S hS).map t = c) :
-    ∃ (K₁ : Type u) (_ : Field K₁) (Z₁ : BigFppfOver B S hS) (τ : Z₁ ⟶ Z)
-      (c₁ : Spec (.of K₁) ⟶ (BigFppfOver.toScheme B S hS).obj Z₁)
+    (hpt : p ≫ (AlgebraicGeometry.BigFppfOver.toScheme B S hS).map t = c) :
+    ∃ (K₁ : Type u) (_ : Field K₁) (Z₁ : AlgebraicGeometry.BigFppfOver B S hS) (τ : Z₁ ⟶ Z)
+      (c₁ : Spec (.of K₁) ⟶ (AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj Z₁)
       (e₁ : Spec (.of K₁) ⟶ Spec (.of K)),
       (∃ _ : Algebra K K₁, Module.Finite K K₁ ∧ Algebra.IsSeparable K K₁ ∧
         e₁ = Spec.map (CommRingCat.ofHom (algebraMap K K₁))) ∧
-      IsAffine ((BigFppfOver.toScheme B S hS).obj Z₁) ∧
-      Etale ((BigFppfOver.toScheme B S hS).map τ) ∧
-      IsPullback e₁ c₁ c ((BigFppfOver.toScheme B S hS).map τ) ∧
-      ∃ r : pullback t τ ⟶ T₀, r ≫ m = pullback.fst t τ := by
-  let toS := BigFppfOver.toScheme B S hS
+      IsAffine ((AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj Z₁) ∧
+      Etale ((AlgebraicGeometry.BigFppfOver.toScheme B S hS).map τ) ∧
+      IsPullback e₁ c₁ c ((AlgebraicGeometry.BigFppfOver.toScheme B S hS).map τ) ∧
+      ∃ r : Limits.pullback t τ ⟶ T₀, r ≫ m = pullback.fst t τ := by
+  let toS := AlgebraicGeometry.BigFppfOver.toScheme B S hS
   have := hm
   have := hms
   obtain ⟨K₁, _, Z₁s, τs, c₁, e₁, hsep, hZ₁, hτ, hpb, r, hr⟩ :=
-    exists_etale_section_of_smooth_of_closedPoint (toS.map t) (toS.map m) c p hp hpt
+    AlgebraicGeometry.exists_etale_section_of_smooth_of_closedPoint (toS.map t) (toS.map m) c p hp hpt
   have := hZ₁
   have := hτ
   have hcont : B.Contains Z₁s := contains_of_locallyOfFiniteType B (U := Z.left) τs
-  let Z₁ : BigFppfOver B S hS := Over.mk (ObjectProperty.homMk (P := B.Contains)
+  let Z₁ : AlgebraicGeometry.BigFppfOver B S hS := Over.mk (ObjectProperty.homMk (P := B.Contains)
     (X := B.obj hcont) τs ≫ Z.hom)
   let τ : Z₁ ⟶ Z := Over.homMk (ObjectProperty.homMk τs) rfl
   have hτS : toS.map τ = τs := rfl
   refine ⟨K₁, inferInstance, Z₁, τ, c₁, e₁, hsep, hZ₁, hτ, hpb, ?_⟩
   have : PreservesLimitsOfShape WalkingCospan toS :=
-    Space.preservesLimitsOfShape_walkingCospan_toScheme B S hS
+    AlgebraicGeometry.Space.preservesLimitsOfShape_walkingCospan_toScheme B S hS
   let e := PreservesPullback.iso toS t τ
-  let r' : pullback (toS.map t) (toS.map τ) ⟶ toS.obj T₀ := r
+  let r' : Limits.pullback (toS.map t) (toS.map τ) ⟶ toS.obj T₀ := r
   have hr' : r' ≫ toS.map m = pullback.fst (toS.map t) (toS.map τ) := hr
-  let rs : toS.obj (pullback t τ) ⟶ toS.obj T₀ := e.hom ≫ r'
+  let rs : toS.obj (Limits.pullback t τ) ⟶ toS.obj T₀ := e.hom ≫ r'
   have hrs : rs ≫ toS.map m = toS.map (pullback.fst t τ) := by
     change e.hom ≫ r' ≫ toS.map m = _
     rw [hr']
     exact PreservesPullback.iso_hom_fst toS t τ
-  let rl : (pullback t τ).left ⟶ T₀.left := ObjectProperty.homMk rs
-  have hrl : rl ≫ T₀.hom = (pullback t τ).hom := by
+  let rl : (Limits.pullback t τ).left ⟶ T₀.left := ObjectProperty.homMk rs
+  have hrl : rl ≫ T₀.hom = (Limits.pullback t τ).hom := by
     rw [← Over.w m, ← Over.w (pullback.fst t τ), ← Category.assoc]
     congr 1
     exact B.inclusion.map_injective hrs
@@ -144,22 +145,22 @@ theorem exists_etale_section_of_smooth_of_closedPoint_site {Z T T₀ : BigFppfOv
 /-- **The closed point of a base change.** If `c : Spec K ⟶ Z` factors through `T` by a
 finite-order thickening `p`, and `c₁ : Spec K₁ ⟶ Z₁` is the base change of `c` along `τ`, then
 `c₁` factors through `T ×_Z Z₁` by a finite-order thickening. -/
-theorem exists_closedPoint_pullback {Z Z₁ T : BigFppfOver B S hS} (t : T ⟶ Z) (τ : Z₁ ⟶ Z)
-    {K K₁ : Type u} [Field K] [Field K₁] (c : Spec (.of K) ⟶ (BigFppfOver.toScheme B S hS).obj Z)
-    (c₁ : Spec (.of K₁) ⟶ (BigFppfOver.toScheme B S hS).obj Z₁) (e₁ : Spec (.of K₁) ⟶ Spec (.of K))
-    (hpb : IsPullback e₁ c₁ c ((BigFppfOver.toScheme B S hS).map τ))
-    (p : Spec (.of K) ⟶ (BigFppfOver.toScheme B S hS).obj T)
+theorem exists_closedPoint_pullback {Z Z₁ T : AlgebraicGeometry.BigFppfOver B S hS} (t : T ⟶ Z) (τ : Z₁ ⟶ Z)
+    {K K₁ : Type u} [Field K] [Field K₁] (c : Spec (.of K) ⟶ (AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj Z)
+    (c₁ : Spec (.of K₁) ⟶ (AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj Z₁) (e₁ : Spec (.of K₁) ⟶ Spec (.of K))
+    (hpb : IsPullback e₁ c₁ c ((AlgebraicGeometry.BigFppfOver.toScheme B S hS).map τ))
+    (p : Spec (.of K) ⟶ (AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj T)
     (hp : Stacks.Thickenings.IsFiniteOrderThickening p)
-    (hpt : p ≫ (BigFppfOver.toScheme B S hS).map t = c) :
-    ∃ p₁ : Spec (.of K₁) ⟶ (BigFppfOver.toScheme B S hS).obj (pullback t τ),
+    (hpt : p ≫ (AlgebraicGeometry.BigFppfOver.toScheme B S hS).map t = c) :
+    ∃ p₁ : Spec (.of K₁) ⟶ (AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj (Limits.pullback t τ),
       Stacks.Thickenings.IsFiniteOrderThickening p₁ ∧
-      p₁ ≫ (BigFppfOver.toScheme B S hS).map (pullback.snd t τ) = c₁ ∧
-      p₁ ≫ (BigFppfOver.toScheme B S hS).map (pullback.fst t τ) = e₁ ≫ p := by
-  let toS := BigFppfOver.toScheme B S hS
+      p₁ ≫ (AlgebraicGeometry.BigFppfOver.toScheme B S hS).map (pullback.snd t τ) = c₁ ∧
+      p₁ ≫ (AlgebraicGeometry.BigFppfOver.toScheme B S hS).map (pullback.fst t τ) = e₁ ≫ p := by
+  let toS := AlgebraicGeometry.BigFppfOver.toScheme B S hS
   have : PreservesLimitsOfShape WalkingCospan toS :=
-    Space.preservesLimitsOfShape_walkingCospan_toScheme B S hS
+    AlgebraicGeometry.Space.preservesLimitsOfShape_walkingCospan_toScheme B S hS
   let e := PreservesPullback.iso toS t τ
-  let q : Spec (.of K₁) ⟶ pullback (toS.map t) (toS.map τ) :=
+  let q : Spec (.of K₁) ⟶ Limits.pullback (toS.map t) (toS.map τ) :=
     pullback.lift (e₁ ≫ p) c₁ (by rw [Category.assoc, hpt, hpb.w])
   have hq : IsPullback q e₁ (pullback.fst (toS.map t) (toS.map τ)) p := by
     refine IsPullback.of_right ?_ (pullback.lift_fst _ _ _) (IsPullback.of_hasPullback _ _).flip
@@ -238,37 +239,37 @@ end Facts
 
 section BaseChange
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : AlgebraicGeometry.BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
 
-attribute [local instance] Space.preservesLimitsOfShape_walkingCospan_toScheme
+attribute [local instance] AlgebraicGeometry.Space.preservesLimitsOfShape_walkingCospan_toScheme
 
 /-- **Flat base change of a thickening square.** Let `Q` be a square of the site with affine
 corners, cartesian square of global sections and finite-order thickening `Q.g`. Its base change
 along a flat morphism from an affine object has the same three properties and is a pushout of
 the site. -/
-theorem baseChange_facts (Q : BaseSquare (BigFppfOver B S hS))
-    [IsAffine ((BigFppfOver.toScheme B S hS).obj Q.U)]
-    [IsAffine ((BigFppfOver.toScheme B S hS).obj Q.V)]
-    [IsAffine ((BigFppfOver.toScheme B S hS).obj Q.W)]
-    [IsAffine ((BigFppfOver.toScheme B S hS).obj Q.Z)]
-    (hΓ : IsPullback ((BigFppfOver.toScheme B S hS).map Q.i).appTop
-      ((BigFppfOver.toScheme B S hS).map Q.j).appTop
-      ((BigFppfOver.toScheme B S hS).map Q.f).appTop
-      ((BigFppfOver.toScheme B S hS).map Q.g).appTop)
-    (hg : Stacks.Thickenings.IsFiniteOrderThickening ((BigFppfOver.toScheme B S hS).map Q.g))
-    {Z' : BigFppfOver B S hS} (h : Z' ⟶ Q.Z) [IsAffine ((BigFppfOver.toScheme B S hS).obj Z')]
-    [Flat ((BigFppfOver.toScheme B S hS).map h)] :
-    IsAffine ((BigFppfOver.toScheme B S hS).obj (Q.baseChange h).U) ∧
-    IsAffine ((BigFppfOver.toScheme B S hS).obj (Q.baseChange h).V) ∧
-    IsAffine ((BigFppfOver.toScheme B S hS).obj (Q.baseChange h).W) ∧
-    IsPullback ((BigFppfOver.toScheme B S hS).map (Q.baseChange h).i).appTop
-      ((BigFppfOver.toScheme B S hS).map (Q.baseChange h).j).appTop
-      ((BigFppfOver.toScheme B S hS).map (Q.baseChange h).f).appTop
-      ((BigFppfOver.toScheme B S hS).map (Q.baseChange h).g).appTop ∧
+theorem baseChange_facts (Q : CategoryTheory.Functor.BaseSquare (AlgebraicGeometry.BigFppfOver B S hS))
+    [IsAffine ((AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj Q.U)]
+    [IsAffine ((AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj Q.V)]
+    [IsAffine ((AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj Q.W)]
+    [IsAffine ((AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj Q.Z)]
+    (hΓ : IsPullback ((AlgebraicGeometry.BigFppfOver.toScheme B S hS).map Q.i).appTop
+      ((AlgebraicGeometry.BigFppfOver.toScheme B S hS).map Q.j).appTop
+      ((AlgebraicGeometry.BigFppfOver.toScheme B S hS).map Q.f).appTop
+      ((AlgebraicGeometry.BigFppfOver.toScheme B S hS).map Q.g).appTop)
+    (hg : Stacks.Thickenings.IsFiniteOrderThickening ((AlgebraicGeometry.BigFppfOver.toScheme B S hS).map Q.g))
+    {Z' : AlgebraicGeometry.BigFppfOver B S hS} (h : Z' ⟶ Q.Z) [IsAffine ((AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj Z')]
+    [Flat ((AlgebraicGeometry.BigFppfOver.toScheme B S hS).map h)] :
+    IsAffine ((AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj (Q.baseChange h).U) ∧
+    IsAffine ((AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj (Q.baseChange h).V) ∧
+    IsAffine ((AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj (Q.baseChange h).W) ∧
+    IsPullback ((AlgebraicGeometry.BigFppfOver.toScheme B S hS).map (Q.baseChange h).i).appTop
+      ((AlgebraicGeometry.BigFppfOver.toScheme B S hS).map (Q.baseChange h).j).appTop
+      ((AlgebraicGeometry.BigFppfOver.toScheme B S hS).map (Q.baseChange h).f).appTop
+      ((AlgebraicGeometry.BigFppfOver.toScheme B S hS).map (Q.baseChange h).g).appTop ∧
     Stacks.Thickenings.IsFiniteOrderThickening
-      ((BigFppfOver.toScheme B S hS).map (Q.baseChange h).g) ∧
+      ((AlgebraicGeometry.BigFppfOver.toScheme B S hS).map (Q.baseChange h).g) ∧
     IsPushout (Q.baseChange h).f (Q.baseChange h).g (Q.baseChange h).i (Q.baseChange h).j := by
-  let T := BigFppfOver.toScheme B S hS
+  let T := AlgebraicGeometry.BigFppfOver.toScheme B S hS
   let QB := Q.baseChange h
   let a := Q.baseChangeHom h
   have sY : IsPullback (T.map QB.i) (T.map a.aV) (T.map h) (T.map Q.i) :=
@@ -295,18 +296,18 @@ theorem baseChange_facts (Q : BaseSquare (BigFppfOver B S hS))
     isPushout_of_isPushout_toScheme B S hS QB.f QB.g QB.i QB.j QB.w hpush⟩
 
 /-- **A flat, locally finitely presented, surjective morphism is a covering on its own.** -/
-theorem singleton_mem_topology {U V : BigFppfOver B S hS} (h : V ⟶ U)
-    (hflat : Flat ((BigFppfOver.toScheme B S hS).map h))
-    (hlfp : LocallyOfFinitePresentation ((BigFppfOver.toScheme B S hS).map h))
-    (hsurj : Surjective ((BigFppfOver.toScheme B S hS).map h)) {I : Type w} [Nonempty I] :
-    Sieve.ofArrows (fun _ : I => V) (fun _ => h) ∈ BigFppfOver.topology B S hS U := by
-  have hmem := mem_topology_of_family B S hS (I := PUnit.{u + 2}) (fun _ => V.left)
+theorem singleton_mem_topology {U V : AlgebraicGeometry.BigFppfOver B S hS} (h : V ⟶ U)
+    (hflat : Flat ((AlgebraicGeometry.BigFppfOver.toScheme B S hS).map h))
+    (hlfp : LocallyOfFinitePresentation ((AlgebraicGeometry.BigFppfOver.toScheme B S hS).map h))
+    (hsurj : Surjective ((AlgebraicGeometry.BigFppfOver.toScheme B S hS).map h)) {I : Type w} [Nonempty I] :
+    Sieve.ofArrows (fun _ : I => V) (fun _ => h) ∈ AlgebraicGeometry.BigFppfOver.topology B S hS U := by
+  have hmem := AlgebraicGeometry.mem_topology_of_family B S hS (I := PUnit.{u + 2}) (fun _ => V.left)
     (fun _ => h.left) (fun _ => hflat) (fun _ => hlfp)
     (fun x => ⟨PUnit.unit, hsurj.surj x⟩)
   refine GrothendieckTopology.superset_covering _ ?_ hmem
   rintro T g ⟨_, t, _, ⟨_⟩, rfl⟩
   obtain ⟨i⟩ := ‹Nonempty I›
-  let e : (Over.mk (h.left ≫ U.hom) : BigFppfOver B S hS) ⟶ V :=
+  let e : (Over.mk (h.left ≫ U.hom) : AlgebraicGeometry.BigFppfOver B S hS) ⟶ V :=
     Over.homMk (𝟙 _) (by simp [Over.w h])
   refine ⟨V, t ≫ e, h, ⟨i⟩, ?_⟩
   rw [Category.assoc]
@@ -321,19 +322,19 @@ section Explicit
 variable {𝒞 : Type*} [Category 𝒞] {𝒳 : Type*} [Category 𝒳] {p : 𝒳 ⥤ 𝒞}
 
 /-- The fill-in of a category fibred in groupoids, with every lifting hypothesis explicit. -/
-theorem exists_fill (hp : p.IsFiberedInGroupoids) {R R' S' : 𝒞} {f : R ⟶ S'} {g : R' ⟶ R}
+theorem exists_fill (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p)) {R R' S' : 𝒞} {f : R ⟶ S'} {g : R' ⟶ R}
     {f' : R' ⟶ S'} (hf' : f' = g ≫ f) {a a' b : 𝒳} (φ : a ⟶ b) (hφ : p.IsHomLift f φ)
     (φ' : a' ⟶ b) (hφ' : p.IsHomLift f' φ') :
     ∃ χ : a' ⟶ a, p.IsHomLift g χ ∧ χ ≫ φ = φ' :=
-  ⟨@Functor.IsFiberedInGroupoids.fill _ _ _ _ _ hp _ _ _ _ _ _ hf' _ _ _ φ hφ φ' hφ',
-    @Functor.IsFiberedInGroupoids.fill_isHomLift _ _ _ _ _ hp _ _ _ _ _ _ hf' _ _ _ φ hφ φ' hφ',
-    @Functor.IsFiberedInGroupoids.fill_fac _ _ _ _ _ hp _ _ _ _ _ _ hf' _ _ _ φ hφ φ' hφ'⟩
+  ⟨@CategoryTheory.Functor.IsFiberedInGroupoids.fill _ _ _ _ _ hp _ _ _ _ _ _ hf' _ _ _ φ hφ φ' hφ',
+    @CategoryTheory.Functor.IsFiberedInGroupoids.fill_isHomLift _ _ _ _ _ hp _ _ _ _ _ _ hf' _ _ _ φ hφ φ' hφ',
+    @CategoryTheory.Functor.IsFiberedInGroupoids.fill_fac _ _ _ _ _ hp _ _ _ _ _ _ hf' _ _ _ φ hφ φ' hφ'⟩
 
 /-- Uniqueness of fill-ins, with every lifting hypothesis explicit. -/
-theorem hom_ext_explicit (hp : p.IsFiberedInGroupoids) {R R' S' : 𝒞} {f : R ⟶ S'}
+theorem hom_ext_explicit (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p)) {R R' S' : 𝒞} {f : R ⟶ S'}
     (g : R' ⟶ R) {a a' b : 𝒳} (φ : a ⟶ b) (hφ : p.IsHomLift f φ) {ψ ψ' : a' ⟶ a}
     (hψ : p.IsHomLift g ψ) (hψ' : p.IsHomLift g ψ') (h : ψ ≫ φ = ψ' ≫ φ) : ψ = ψ' :=
-  @Functor.IsFiberedInGroupoids.hom_ext _ _ _ _ _ hp _ _ _ _ g _ _ _ φ hφ _ _ hψ hψ' h
+  @CategoryTheory.Functor.IsFiberedInGroupoids.hom_ext _ _ _ _ _ hp _ _ _ _ g _ _ _ φ hφ _ _ hψ hψ' h
 
 /-- Composing with a lift of an identity on the right, with every hypothesis explicit. -/
 theorem isHomLift_comp_id_right_explicit {R S' : 𝒞} {a b c : 𝒳} (f : R ⟶ S') (φ : a ⟶ b)
@@ -352,7 +353,7 @@ theorem isHomLift_map_explicit {𝒲 : Type*} [Category 𝒲] {q : 𝒲 ⥤ 𝒞
     (hF : F ⋙ p = q) {R S' : 𝒞} {a b : 𝒲} (f : R ⟶ S') (φ : a ⟶ b) (hφ : q.IsHomLift f φ) :
     p.IsHomLift f (F.map φ) := by
   have := hφ
-  exact isHomLift_map_of_comp_eq hF f φ
+  exact CategoryTheory.Functor.isHomLift_map_of_comp_eq hF f φ
 
 end Explicit
 
@@ -360,7 +361,7 @@ end Explicit
 
 section Cocone
 
-open CategoryTheory.Functor
+open _root_.CategoryTheory.Functor
 
 variable {𝒞 : Type*} [Category 𝒞] {𝒳 : Type*} [Category 𝒳] {p : 𝒳 ⥤ 𝒞}
   {Ucat : 𝒞} {F : Over Ucat ⥤ 𝒳} (hF : F ⋙ p = Over.forget Ucat)
@@ -371,13 +372,13 @@ include hF in
 square, a morphism from the image under `F` of a span of the slice over `Ucat`, then `t` has a
 cocone: the span of the slice has one by the universal property of the pushout, and its image
 pulls back along the morphism. -/
-theorem nonempty_cocone_of_hom_map (hp : p.IsFiberedInGroupoids) (Q : BaseSquare 𝒞)
-    (hpush : IsPushout Q.f Q.g Q.i Q.j) (t : SquareSpan p Q.f Q.g)
-    (tU : SquareSpan (Over.forget Ucat) Q.f Q.g)
-    (m : SquareSpan.Hom (BaseSquare.Hom.id Q) t (tU.map hF)) :
+theorem nonempty_cocone_of_hom_map (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p)) (Q : CategoryTheory.Functor.BaseSquare 𝒞)
+    (hpush : IsPushout Q.f Q.g Q.i Q.j) (t : CategoryTheory.Functor.SquareSpan p Q.f Q.g)
+    (tU : CategoryTheory.Functor.SquareSpan (Over.forget Ucat) Q.f Q.g)
+    (m : CategoryTheory.Functor.SquareSpan.Hom (CategoryTheory.Functor.BaseSquare.Hom.id Q) t (tU.map hF)) :
     Nonempty (t.Cocone Q.i Q.j) := by
-  obtain ⟨cU⟩ := SquareSpan.nonempty_cocone_over_forget hpush tU
-  obtain ⟨c', -, -⟩ := SquareSpan.exists_pull hp m (SquareSpan.Cocone.map hF cU)
+  obtain ⟨cU⟩ := CategoryTheory.Functor.SquareSpan.nonempty_cocone_over_forget hpush tU
+  obtain ⟨c', -, -⟩ := CategoryTheory.Functor.SquareSpan.exists_pull hp m (CategoryTheory.Functor.SquareSpan.Cocone.map hF cU)
   exact ⟨c'⟩
 
 end Cocone
@@ -387,7 +388,7 @@ end Cocone
 
 section Local
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : AlgebraicGeometry.BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
 
 /-- **The local cocone.** Let `Q₁` be a square of the site with a span `s₁` over it, let `yv` be a
 lift of `s₁.x` to a presentation `a` of `𝒳` through `ιY`, compatible with `s₁.u` through `θ`,
@@ -397,50 +398,50 @@ smooth base change `mX` (the extension property of
 section `rX` over the base change of `Q₁` to `τ₂`, and the base-changed square `Q₂` is a pushout
 along a finite-order thickening of affine schemes, then every restriction of `s₁` to `Q₂` has a
 cocone: the two lifts glue in the represented slice along the pushout. -/
-theorem nonempty_cocone_of_extension (𝒳 : Stack.AlgebraicStacks.{u, w} B S hS)
-    {Ub : BigFppfOver B S hS} (a : Stack.schemeStack.{u, w} B S hS Ub ⟶ 𝒳)
-    (Q₁ : BaseSquare (BigFppfOver B S hS)) (s₁ : SquareSpan 𝒳.val.val.p Q₁.f Q₁.g)
+theorem nonempty_cocone_of_extension (𝒳 : AlgebraicGeometry.Stack.AlgebraicStacks.{u, w} B S hS)
+    {Ub : AlgebraicGeometry.BigFppfOver B S hS} (a : AlgebraicGeometry.Stack.schemeStack.{u, w} B S hS Ub ⟶ 𝒳)
+    (Q₁ : CategoryTheory.Functor.BaseSquare (AlgebraicGeometry.BigFppfOver B S hS)) (s₁ : CategoryTheory.Functor.SquareSpan 𝒳.val.val.p Q₁.f Q₁.g)
     (yv : Q₁.V ⟶ Ub)
-    (ιY : (CatFiberedInGroupoids.homFunctor a.hom).obj (Over.mk yv : Over Ub) ⟶ s₁.x)
+    (ιY : (CategoryTheory.CatFiberedInGroupoids.homFunctor a.hom).obj (Over.mk yv : Over Ub) ⟶ s₁.x)
     [hιY : 𝒳.val.val.p.IsHomLift (𝟙 Q₁.V) ιY]
-    (θ : (CatFiberedInGroupoids.homFunctor a.hom).obj (Over.mk (Q₁.f ≫ yv) : Over Ub) ⟶ s₁.u)
+    (θ : (CategoryTheory.CatFiberedInGroupoids.homFunctor a.hom).obj (Over.mk (Q₁.f ≫ yv) : Over Ub) ⟶ s₁.u)
     [hθl : 𝒳.val.val.p.IsHomLift (𝟙 Q₁.U) θ]
-    (hθ : θ ≫ s₁.α = (CatFiberedInGroupoids.homFunctor a.hom).map
+    (hθ : θ ≫ s₁.α = (CategoryTheory.CatFiberedInGroupoids.homFunctor a.hom).map
       (Over.homMk Q₁.f rfl : (Over.mk (Q₁.f ≫ yv) : Over Ub) ⟶ Over.mk yv) ≫ ιY)
-    {Tc : BigFppfOver B S hS} (mX : Tc ⟶ Q₁.U)
-    (hext : ∀ {V V' : BigFppfOver B S hS} (j : V ⟶ V') (r : V ⟶ Tc) (r' : V' ⟶ Q₁.W),
-      IsAffine ((BigFppfOver.toScheme B S hS).obj V) →
-      IsAffine ((BigFppfOver.toScheme B S hS).obj V') →
-      Stacks.Thickenings.IsFiniteOrderThickening ((BigFppfOver.toScheme B S hS).map j) →
+    {Tc : AlgebraicGeometry.BigFppfOver B S hS} (mX : Tc ⟶ Q₁.U)
+    (hext : ∀ {V V' : AlgebraicGeometry.BigFppfOver B S hS} (j : V ⟶ V') (r : V ⟶ Tc) (r' : V' ⟶ Q₁.W),
+      IsAffine ((AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj V) →
+      IsAffine ((AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj V') →
+      Stacks.Thickenings.IsFiniteOrderThickening ((AlgebraicGeometry.BigFppfOver.toScheme B S hS).map j) →
       r ≫ mX ≫ Q₁.g = j ≫ r' →
-      ∃ (z u' : (Stack.schemeStack.{u, w} B S hS Ub).val.val.obj) (μ : z ⟶ u')
+      ∃ (z u' : (AlgebraicGeometry.Stack.schemeStack.{u, w} B S hS Ub).val.val.obj) (μ : z ⟶ u')
         (ν : z ⟶ (Over.mk (Q₁.f ≫ yv) : Over Ub))
-        (ψ : (CatFiberedInGroupoids.homFunctor a.hom).obj u' ⟶ s₁.y),
-        (Stack.schemeStack.{u, w} B S hS Ub).val.val.p.IsHomLift j μ ∧
-        (Stack.schemeStack.{u, w} B S hS Ub).val.val.p.IsHomLift (r ≫ mX) ν ∧
+        (ψ : (CategoryTheory.CatFiberedInGroupoids.homFunctor a.hom).obj u' ⟶ s₁.y),
+        (AlgebraicGeometry.Stack.schemeStack.{u, w} B S hS Ub).val.val.p.IsHomLift j μ ∧
+        (AlgebraicGeometry.Stack.schemeStack.{u, w} B S hS Ub).val.val.p.IsHomLift (r ≫ mX) ν ∧
         𝒳.val.val.p.IsHomLift r' ψ ∧
-        (CatFiberedInGroupoids.homFunctor a.hom).map μ ≫ ψ =
-          (CatFiberedInGroupoids.homFunctor a.hom).map ν ≫ θ ≫ s₁.β)
-    {Z₂ : BigFppfOver B S hS} (τ₂ : Z₂ ⟶ Q₁.Z) (rX : (Q₁.baseChange τ₂).U ⟶ Tc)
+        (CategoryTheory.CatFiberedInGroupoids.homFunctor a.hom).map μ ≫ ψ =
+          (CategoryTheory.CatFiberedInGroupoids.homFunctor a.hom).map ν ≫ θ ≫ s₁.β)
+    {Z₂ : AlgebraicGeometry.BigFppfOver B S hS} (τ₂ : Z₂ ⟶ Q₁.Z) (rX : (Q₁.baseChange τ₂).U ⟶ Tc)
     (hrX : rX ≫ mX = (Q₁.baseChangeHom τ₂).aU)
-    (hU₂ : IsAffine ((BigFppfOver.toScheme B S hS).obj (Q₁.baseChange τ₂).U))
-    (hW₂ : IsAffine ((BigFppfOver.toScheme B S hS).obj (Q₁.baseChange τ₂).W))
+    (hU₂ : IsAffine ((AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj (Q₁.baseChange τ₂).U))
+    (hW₂ : IsAffine ((AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj (Q₁.baseChange τ₂).W))
     (hg₂ : Stacks.Thickenings.IsFiniteOrderThickening
-      ((BigFppfOver.toScheme B S hS).map (Q₁.baseChange τ₂).g))
+      ((AlgebraicGeometry.BigFppfOver.toScheme B S hS).map (Q₁.baseChange τ₂).g))
     (hpush₂ : IsPushout (Q₁.baseChange τ₂).f (Q₁.baseChange τ₂).g (Q₁.baseChange τ₂).i
       (Q₁.baseChange τ₂).j)
-    (s₂ : SquareSpan 𝒳.val.val.p (Q₁.baseChange τ₂).f (Q₁.baseChange τ₂).g)
-    (m₂ : SquareSpan.Hom (Q₁.baseChangeHom τ₂) s₂ s₁) :
+    (s₂ : CategoryTheory.Functor.SquareSpan 𝒳.val.val.p (Q₁.baseChange τ₂).f (Q₁.baseChange τ₂).g)
+    (m₂ : CategoryTheory.Functor.SquareSpan.Hom (Q₁.baseChangeHom τ₂) s₂ s₁) :
     Nonempty (s₂.Cocone (Q₁.baseChange τ₂).i (Q₁.baseChange τ₂).j) := by
-  let F := CatFiberedInGroupoids.homFunctor a.hom
+  let F := CategoryTheory.CatFiberedInGroupoids.homFunctor a.hom
   have hp := 𝒳.val.isFiberedInGroupoids
   let Q₂ := Q₁.baseChange τ₂
   let b := Q₁.baseChangeHom τ₂
   have hsq : rX ≫ mX ≫ Q₁.g = Q₂.g ≫ b.aW := by
     rw [← Category.assoc, hrX, b.wg]
   obtain ⟨z, u', μ, ν, ψ, hμ, hν, hψ, hcomp⟩ := hext Q₂.g rX b.aW hU₂ hW₂ hg₂ hsq
-  have hO := Functor.IsFiberedInGroupoids.over_forget Ub
-  have hF : F ⋙ 𝒳.val.val.p = Over.forget Ub := CatFiberedInGroupoids.homFunctor_comp_p a.hom
+  have hO := CategoryTheory.Functor.IsFiberedInGroupoids.over_forget Ub
+  have hF : F ⋙ 𝒳.val.val.p = Over.forget Ub := CategoryTheory.CatFiberedInGroupoids.homFunctor_comp_p a.hom
   rw [hrX] at hν
   have hμ' : (Over.forget Ub).IsHomLift Q₂.g μ := hμ
   have hν' : (Over.forget Ub).IsHomLift b.aU ν := hν
@@ -454,7 +455,7 @@ theorem nonempty_cocone_of_extension (𝒳 : Stack.AlgebraicStacks.{u, w} B S hS
     rw [b.wf]
     exact @IsHomLift.comp _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ hν' hfQ
   obtain ⟨αU, hαU, hαUf⟩ := exists_fill hO rfl cx hcx (ν ≫ fQ) hνf
-  let tU : SquareSpan (Over.forget Ub) Q₂.f Q₂.g := ⟨z, xU, u', αU, μ, hαU, hμ'⟩
+  let tU : CategoryTheory.Functor.SquareSpan (Over.forget Ub) Q₂.f Q₂.g := ⟨z, xU, u', αU, μ, hαU, hμ'⟩
   -- the comparison morphisms into `s₁`
   let χx : F.obj xU ⟶ s₁.x := F.map cx ≫ ιY
   let χu : F.obj z ⟶ s₁.u := F.map ν ≫ θ
@@ -503,9 +504,9 @@ end Local
 
 section Main
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : AlgebraicGeometry.BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
 
-attribute [local instance] Space.preservesLimitsOfShape_walkingCospan_toScheme
+attribute [local instance] AlgebraicGeometry.Space.preservesLimitsOfShape_walkingCospan_toScheme
 
 /-- The underlying space of an affine scheme with Artinian local ring of global sections has a
 single point. -/
@@ -536,26 +537,26 @@ private theorem isThickening_of_isClosedImmersion_of_subsingleton {T T' : Scheme
   ⟨hi, fun _ => ⟨Classical.arbitrary _, Subsingleton.elim _ _⟩⟩
 
 /-- Fibre products of affine objects of the site are affine. -/
-theorem isAffine_pullback {A A' C : BigFppfOver B S hS} (f : A ⟶ C) (g : A' ⟶ C)
-    [IsAffine ((BigFppfOver.toScheme B S hS).obj A)]
-    [IsAffine ((BigFppfOver.toScheme B S hS).obj A')]
-    [IsAffine ((BigFppfOver.toScheme B S hS).obj C)] :
-    IsAffine ((BigFppfOver.toScheme B S hS).obj (pullback f g)) :=
-  IsAffine.of_isPullback ((IsPullback.of_hasPullback f g).map (BigFppfOver.toScheme B S hS))
+theorem isAffine_pullback {A A' C : AlgebraicGeometry.BigFppfOver B S hS} (f : A ⟶ C) (g : A' ⟶ C)
+    [IsAffine ((AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj A)]
+    [IsAffine ((AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj A')]
+    [IsAffine ((AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj C)] :
+    IsAffine ((AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj (Limits.pullback f g)) :=
+  IsAffine.of_isPullback ((IsPullback.of_hasPullback f g).map (AlgebraicGeometry.BigFppfOver.toScheme B S hS))
 
 /-- Base change in the site preserves étale morphisms. -/
-theorem etale_pullback_fst {A A' C : BigFppfOver B S hS} (f : A ⟶ C) (g : A' ⟶ C)
-    [Etale ((BigFppfOver.toScheme B S hS).map g)] :
-    Etale ((BigFppfOver.toScheme B S hS).map (pullback.fst f g)) :=
+theorem etale_pullback_fst {A A' C : AlgebraicGeometry.BigFppfOver B S hS} (f : A ⟶ C) (g : A' ⟶ C)
+    [Etale ((AlgebraicGeometry.BigFppfOver.toScheme B S hS).map g)] :
+    Etale ((AlgebraicGeometry.BigFppfOver.toScheme B S hS).map (pullback.fst f g)) :=
   MorphismProperty.of_isPullback ((IsPullback.of_hasPullback f g).map
-    (BigFppfOver.toScheme B S hS)).flip ‹_›
+    (AlgebraicGeometry.BigFppfOver.toScheme B S hS)).flip ‹_›
 
 /-- Base change in the site preserves étale morphisms, second projection. -/
-theorem etale_pullback_snd {A A' C : BigFppfOver B S hS} (f : A ⟶ C) (g : A' ⟶ C)
-    [Etale ((BigFppfOver.toScheme B S hS).map f)] :
-    Etale ((BigFppfOver.toScheme B S hS).map (pullback.snd f g)) :=
+theorem etale_pullback_snd {A A' C : AlgebraicGeometry.BigFppfOver B S hS} (f : A ⟶ C) (g : A' ⟶ C)
+    [Etale ((AlgebraicGeometry.BigFppfOver.toScheme B S hS).map f)] :
+    Etale ((AlgebraicGeometry.BigFppfOver.toScheme B S hS).map (pullback.snd f g)) :=
   MorphismProperty.of_isPullback ((IsPullback.of_hasPullback f g).map
-    (BigFppfOver.toScheme B S hS)) ‹_›
+    (AlgebraicGeometry.BigFppfOver.toScheme B S hS)) ‹_›
 
 /-- If `c` is surjective and its base change `c'` along `τ` sits over a surjection `e`, then `τ`
 is surjective. -/
@@ -570,29 +571,29 @@ theorem surjective_of_isPullback_of_surjective {P A Z' Z : Scheme.{u}} {e : P �
 
 /-- **Cocones over a span are unique at the overlaps of an étale base change of a thickening
 square.** -/
-theorem hasUniqueSquareCocones_overlaps (𝒳 : Stack.AlgebraicStacks.{u, w} B S hS)
-    (hdiag : Stack.HasRepresentableDiagonal B S hS 𝒳.val) (Q : BaseSquare (BigFppfOver B S hS))
-    [IsAffine ((BigFppfOver.toScheme B S hS).obj Q.U)]
-    [IsAffine ((BigFppfOver.toScheme B S hS).obj Q.V)]
-    [IsAffine ((BigFppfOver.toScheme B S hS).obj Q.W)]
-    [IsAffine ((BigFppfOver.toScheme B S hS).obj Q.Z)]
-    (hΓ : IsPullback ((BigFppfOver.toScheme B S hS).map Q.i).appTop
-      ((BigFppfOver.toScheme B S hS).map Q.j).appTop
-      ((BigFppfOver.toScheme B S hS).map Q.f).appTop
-      ((BigFppfOver.toScheme B S hS).map Q.g).appTop)
-    (hg : Stacks.Thickenings.IsThickening ((BigFppfOver.toScheme B S hS).map Q.g))
-    {Z' : BigFppfOver B S hS} (τ : Z' ⟶ Q.Z) [IsAffine ((BigFppfOver.toScheme B S hS).obj Z')]
-    [Etale ((BigFppfOver.toScheme B S hS).map τ)] :
-    (∀ _k _l : PUnit.{w + 1}, HasUniqueSquareCocones 𝒳.val.val.p
+theorem hasUniqueSquareCocones_overlaps (𝒳 : AlgebraicGeometry.Stack.AlgebraicStacks.{u, w} B S hS)
+    (hdiag : AlgebraicGeometry.Stack.HasRepresentableDiagonal B S hS 𝒳.val) (Q : CategoryTheory.Functor.BaseSquare (AlgebraicGeometry.BigFppfOver B S hS))
+    [IsAffine ((AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj Q.U)]
+    [IsAffine ((AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj Q.V)]
+    [IsAffine ((AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj Q.W)]
+    [IsAffine ((AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj Q.Z)]
+    (hΓ : IsPullback ((AlgebraicGeometry.BigFppfOver.toScheme B S hS).map Q.i).appTop
+      ((AlgebraicGeometry.BigFppfOver.toScheme B S hS).map Q.j).appTop
+      ((AlgebraicGeometry.BigFppfOver.toScheme B S hS).map Q.f).appTop
+      ((AlgebraicGeometry.BigFppfOver.toScheme B S hS).map Q.g).appTop)
+    (hg : Stacks.Thickenings.IsThickening ((AlgebraicGeometry.BigFppfOver.toScheme B S hS).map Q.g))
+    {Z' : AlgebraicGeometry.BigFppfOver B S hS} (τ : Z' ⟶ Q.Z) [IsAffine ((AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj Z')]
+    [Etale ((AlgebraicGeometry.BigFppfOver.toScheme B S hS).map τ)] :
+    (∀ _k _l : PUnit.{w + 1}, CategoryTheory.Functor.HasUniqueSquareCocones 𝒳.val.val.p
       (Q.baseChange (pullback.fst τ τ ≫ τ)).f (Q.baseChange (pullback.fst τ τ ≫ τ)).g
       (Q.baseChange (pullback.fst τ τ ≫ τ)).i (Q.baseChange (pullback.fst τ τ ≫ τ)).j) ∧
-    (∀ _k _l _m : PUnit.{w + 1}, HasUniqueSquareCocones 𝒳.val.val.p
+    (∀ _k _l _m : PUnit.{w + 1}, CategoryTheory.Functor.HasUniqueSquareCocones 𝒳.val.val.p
       (Q.baseChange (pullback.fst (pullback.snd τ τ) (pullback.fst τ τ) ≫ pullback.fst τ τ ≫ τ)).f
       (Q.baseChange (pullback.fst (pullback.snd τ τ) (pullback.fst τ τ) ≫ pullback.fst τ τ ≫ τ)).g
       (Q.baseChange (pullback.fst (pullback.snd τ τ) (pullback.fst τ τ) ≫ pullback.fst τ τ ≫ τ)).i
       (Q.baseChange (pullback.fst (pullback.snd τ τ) (pullback.fst τ τ) ≫ pullback.fst τ τ ≫ τ)).j)
     := by
-  let toS := BigFppfOver.toScheme B S hS
+  let toS := AlgebraicGeometry.BigFppfOver.toScheme B S hS
   have := isAffine_pullback B S hS τ τ
   have := etale_pullback_fst B S hS τ τ
   have := etale_pullback_snd B S hS τ τ
@@ -613,43 +614,43 @@ essential surjectivity.** Let `X ⟶ X'` be a closed immersion and `Y' = Y ⨿_X
 schemes over `S` whose four corners are spectra of Artinian local rings, such that `Γ(Y) ⟶ Γ(X)`
 induces a surjection onto the residue field of `Γ(X)`. Then for an algebraic stack `𝒳` the
 comparison functor `𝒳_{Y'} ⟶ 𝒳_Y ×_{𝒳_X} 𝒳_{X'}` is essentially surjective. -/
-theorem essSurj_fiberSquareComparison_of_residueField (𝒳 : Stack.AlgebraicStacks.{u, w} B S hS)
-    {X X' Y Y' : BigFppfOver B S hS} (i : X ⟶ X') (j : X ⟶ Y) (i' : X' ⟶ Y') (j' : Y ⟶ Y')
+theorem essSurj_fiberSquareComparison_of_residueField (𝒳 : AlgebraicGeometry.Stack.AlgebraicStacks.{u, w} B S hS)
+    {X X' Y Y' : AlgebraicGeometry.BigFppfOver B S hS} (i : X ⟶ X') (j : X ⟶ Y) (i' : X' ⟶ Y') (j' : Y ⟶ Y')
     (w : i ≫ i' = j ≫ j')
-    [IsAffine ((BigFppfOver.toScheme B S hS).obj X)]
-    [IsLocalRing Γ((BigFppfOver.toScheme B S hS).obj X, ⊤)]
-    [IsArtinianRing Γ((BigFppfOver.toScheme B S hS).obj X, ⊤)]
-    [IsAffine ((BigFppfOver.toScheme B S hS).obj X')]
-    [IsLocalRing Γ((BigFppfOver.toScheme B S hS).obj X', ⊤)]
-    [IsArtinianRing Γ((BigFppfOver.toScheme B S hS).obj X', ⊤)]
-    [IsAffine ((BigFppfOver.toScheme B S hS).obj Y)]
-    [IsLocalRing Γ((BigFppfOver.toScheme B S hS).obj Y, ⊤)]
-    [IsArtinianRing Γ((BigFppfOver.toScheme B S hS).obj Y, ⊤)]
-    [IsAffine ((BigFppfOver.toScheme B S hS).obj Y')]
-    [IsLocalRing Γ((BigFppfOver.toScheme B S hS).obj Y', ⊤)]
-    [IsArtinianRing Γ((BigFppfOver.toScheme B S hS).obj Y', ⊤)]
-    (hi : IsClosedImmersion ((BigFppfOver.toScheme B S hS).map i))
-    (hpo : IsPushout ((BigFppfOver.toScheme B S hS).map i) ((BigFppfOver.toScheme B S hS).map j)
-      ((BigFppfOver.toScheme B S hS).map i') ((BigFppfOver.toScheme B S hS).map j'))
+    [IsAffine ((AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj X)]
+    [IsLocalRing Γ((AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj X, ⊤)]
+    [IsArtinianRing Γ((AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj X, ⊤)]
+    [IsAffine ((AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj X')]
+    [IsLocalRing Γ((AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj X', ⊤)]
+    [IsArtinianRing Γ((AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj X', ⊤)]
+    [IsAffine ((AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj Y)]
+    [IsLocalRing Γ((AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj Y, ⊤)]
+    [IsArtinianRing Γ((AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj Y, ⊤)]
+    [IsAffine ((AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj Y')]
+    [IsLocalRing Γ((AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj Y', ⊤)]
+    [IsArtinianRing Γ((AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj Y', ⊤)]
+    (hi : IsClosedImmersion ((AlgebraicGeometry.BigFppfOver.toScheme B S hS).map i))
+    (hpo : IsPushout ((AlgebraicGeometry.BigFppfOver.toScheme B S hS).map i) ((AlgebraicGeometry.BigFppfOver.toScheme B S hS).map j)
+      ((AlgebraicGeometry.BigFppfOver.toScheme B S hS).map i') ((AlgebraicGeometry.BigFppfOver.toScheme B S hS).map j'))
     (hres : Function.Surjective
-      ((IsLocalRing.residue Γ((BigFppfOver.toScheme B S hS).obj X, ⊤)).comp
-        ((BigFppfOver.toScheme B S hS).map j).appTop.hom)) :
+      ((IsLocalRing.residue Γ((AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj X, ⊤)).comp
+        ((AlgebraicGeometry.BigFppfOver.toScheme B S hS).map j).appTop.hom)) :
     letI : 𝒳.val.val.p.IsFibered := 𝒳.val.isFiberedInGroupoids.isFibered
-    (fiberSquareComparison 𝒳.val.val.p 𝒳.val.val.p.chosenPullbacks j i j' i' w.symm).EssSurj := by
+    (fiberSquareComparison 𝒳.val.val.p (CategoryTheory.Functor.chosenPullbacks 𝒳.val.val.p) j i j' i' w.symm).EssSurj := by
   classical
   let : 𝒳.val.val.p.IsFibered := 𝒳.val.isFiberedInGroupoids.isFibered
-  let toS := BigFppfOver.toScheme B S hS
+  let toS := AlgebraicGeometry.BigFppfOver.toScheme B S hS
   have hp := 𝒳.val.isFiberedInGroupoids
-  have hst : 𝒳.val.val.p.IsStackInGroupoids.{w} (BigFppfOver.topology B S hS) :=
-    Stack.isStackInGroupoids_of_isAlgebraicStack B S hS 𝒳.property
-  have hdiag : Stack.HasRepresentableDiagonal B S hS 𝒳.val :=
-    Stack.SelfIntersection.hasRepresentableDiagonal_of_isAlgebraicStack B S hS 𝒳.val 𝒳.property
-  obtain ⟨Ub, a, hasm, hasurj⟩ := Stack.exists_smooth_surjective_schemeStack.{u, w} B S hS 𝒳
-  let F := CatFiberedInGroupoids.homFunctor a.hom
+  have hst : (CategoryTheory.Functor.IsStackInGroupoids.{w} 𝒳.val.val.p (AlgebraicGeometry.BigFppfOver.topology B S hS)) :=
+    AlgebraicGeometry.Stack.isStackInGroupoids_of_isAlgebraicStack B S hS 𝒳.property
+  have hdiag : AlgebraicGeometry.Stack.HasRepresentableDiagonal B S hS 𝒳.val :=
+    AlgebraicGeometry.Stack.SelfIntersection.hasRepresentableDiagonal_of_isAlgebraicStack B S hS 𝒳.val 𝒳.property
+  obtain ⟨Ub, a, hasm, hasurj⟩ := AlgebraicGeometry.Stack.exists_smooth_surjective_schemeStack.{u, w} B S hS 𝒳
+  let F := CategoryTheory.CatFiberedInGroupoids.homFunctor a.hom
   have := hi
   apply essSurj_fiberSquareComparison_of_nonempty_cocone hp _ j i j' i' w.symm
   intro s
-  let Q : BaseSquare (BigFppfOver B S hS) := ⟨X, Y, X', Y', j, i, j', i', w.symm⟩
+  let Q : CategoryTheory.Functor.BaseSquare (AlgebraicGeometry.BigFppfOver B S hS) := ⟨X, Y, X', Y', j, i, j', i', w.symm⟩
   -- facts about the square
   have hΓ : IsPullback (toS.map j').appTop (toS.map i').appTop (toS.map j).appTop
       (toS.map i).appTop := isPullback_appTop_of_isPushout hpo
@@ -696,9 +697,9 @@ theorem essSurj_fiberSquareComparison_of_residueField (𝒳 : Stack.AlgebraicSta
   -- step 1: lift `s.x` to the presentation after a smooth base change, then after an étale
   -- neighbourhood of the closed point of `Y'`
   obtain ⟨T₀, m₀, hm₀sm, hm₀surj, xc, αc, hαc⟩ :=
-    Stack.exists_scheme_lift_of_isSurjective_isSmooth B S hS a hasurj hasm Y
+    AlgebraicGeometry.Stack.exists_scheme_lift_of_isSurjective_isSmooth B S hS a hasurj hasm Y
       (Functor.Fiber.mk (IsHomLift.codomain_eq 𝒳.val.val.p j s.α))
-  let TY : BigFppfOver B S hS := Over.mk (m₀ ≫ Y.hom)
+  let TY : AlgebraicGeometry.BigFppfOver B S hS := Over.mk (m₀ ≫ Y.hom)
   let mY : TY ⟶ Y := Over.homMk m₀ rfl
   obtain ⟨K₁, _, Z₁, τ₁, c₁, e₁, -, hZ₁, hτ₁, hpb₁, r₁, hr₁⟩ :=
     exists_etale_section_of_smooth_of_closedPoint_site B S hS (Z := Y') (T := Y) (T₀ := TY) j' mY
@@ -729,7 +730,7 @@ theorem essSurj_fiberSquareComparison_of_residueField (𝒳 : Stack.AlgebraicSta
     huniq₂ huniq₃
   intro _ s₁ m₁
   let Q₁ := Q.baseChange τ₁
-  have hF : F ⋙ 𝒳.val.val.p = Over.forget Ub := CatFiberedInGroupoids.homFunctor_comp_p a.hom
+  have hF : F ⋙ 𝒳.val.val.p = Over.forget Ub := CategoryTheory.CatFiberedInGroupoids.homFunctor_comp_p a.hom
   -- the lift of `s₁.x` to the presentation
   have hαc' : 𝒳.val.val.p.IsHomLift mY αc := hαc
   have hxc : xc.left = TY := by
@@ -762,7 +763,7 @@ theorem essSurj_fiberSquareComparison_of_residueField (𝒳 : Stack.AlgebraicSta
   have hα₁ : 𝒳.val.val.p.IsHomLift Q₁.g (θ ≫ s₁.β) :=
     isHomLift_comp_id_left_explicit _ _ _ hθl s₁.isHomLift_β
   obtain ⟨Tc, mX, hmXsm, hmXsurj, hext⟩ :=
-    Stack.exists_smooth_extension_of_isFiniteOrderThickening B S hS a hasurj hasm Q₁.g s₁.y
+    AlgebraicGeometry.Stack.exists_smooth_extension_of_isFiniteOrderThickening B S hS a hasurj hasm Q₁.g s₁.y
       (Over.mk (Q₁.f ≫ yv)) (θ ≫ s₁.β) hα₁
   obtain ⟨p₁, hp₁FO, hp₁snd, -⟩ := exists_closedPoint_pullback B S hS (Q.f ≫ Q.i) τ₁ _ c₁ e₁
     hpb₁ pX hpXFO (by
@@ -793,16 +794,16 @@ theorem essSurj_fiberSquareComparison_of_residueField (𝒳 : Stack.AlgebraicSta
 
 
 /-- The comparison functors of condition (RS) are fully faithful for an algebraic stack. -/
-private theorem satisfiesRSFullyFaithful_aux (𝒳 : Stack.AlgebraicStacks.{u, w} B S hS) :
+private theorem satisfiesRSFullyFaithful_aux (𝒳 : AlgebraicGeometry.Stack.AlgebraicStacks.{u, w} B S hS) :
     SatisfiesRSFullyFaithful B S hS 𝒳.val.val.p 𝒳.val.isFiberedInGroupoids := by
   intro X X' Y Y' i j i' j' w hX hX' hY hY' _ _ _ _ hi hpo
   let : 𝒳.val.val.p.IsFibered := 𝒳.val.isFiberedInGroupoids.isFibered
   obtain ⟨hXa, hXl, hXr⟩ := hX
   obtain ⟨hX'a, hX'l, hX'r⟩ := hX'
   obtain ⟨hYa, -, -⟩ := hY
-  let toS := BigFppfOver.toScheme B S hS
-  have hdiag : Stack.HasRepresentableDiagonal B S hS 𝒳.val :=
-    Stack.SelfIntersection.hasRepresentableDiagonal_of_isAlgebraicStack B S hS 𝒳.val 𝒳.property
+  let toS := AlgebraicGeometry.BigFppfOver.toScheme B S hS
+  have hdiag : AlgebraicGeometry.Stack.HasRepresentableDiagonal B S hS 𝒳.val :=
+    AlgebraicGeometry.Stack.SelfIntersection.hasRepresentableDiagonal_of_isAlgebraicStack B S hS 𝒳.val 𝒳.property
   have : Subsingleton (toS.obj X') := subsingleton_of_isArtinianRing _
   have : Nonempty (toS.obj X) := ⟨(toS.obj X).isoSpec.inv (IsLocalRing.closedPoint _)⟩
   have hFF := fullyFaithful_fiberSquareComparison_of_hasRepresentableDiagonal B S hS 𝒳.val hdiag
@@ -813,7 +814,7 @@ private theorem satisfiesRSFullyFaithful_aux (𝒳 : Stack.AlgebraicStacks.{u, w
 fields.** Full faithfulness of the comparison holds for any category fibred in groupoids with
 representable diagonal, and essential surjectivity is
 `Deformation.Artin.essSurj_fiberSquareComparison_of_residueField`. -/
-theorem satisfiesRSOfResidue_of_isAlgebraicStack (𝒳 : Stack.AlgebraicStacks.{u, w} B S hS) :
+theorem satisfiesRSOfResidue_of_isAlgebraicStack (𝒳 : AlgebraicGeometry.Stack.AlgebraicStacks.{u, w} B S hS) :
     SatisfiesRSOfResidue B S hS 𝒳.val.val.p 𝒳.val.isFiberedInGroupoids := by
   intro X X' Y Y' i j i' j' w hX hX' hY hY' h₁ h₂ h₃ h₄ hi hpo hres
   let : 𝒳.val.val.p.IsFibered := 𝒳.val.isFiberedInGroupoids.isFibered
@@ -824,7 +825,7 @@ theorem satisfiesRSOfResidue_of_isAlgebraicStack (𝒳 : Stack.AlgebraicStacks.{
   obtain ⟨hX'a, hX'l, hX'r⟩ := hX'
   obtain ⟨hYa, hYl, hYr⟩ := hY
   obtain ⟨hY'a, hY'l, hY'r⟩ := hY'
-  let toS := BigFppfOver.toScheme B S hS
+  let toS := AlgebraicGeometry.BigFppfOver.toScheme B S hS
   have hres' : Function.Surjective ((IsLocalRing.residue Γ(toS.obj X, ⊤)).comp
       (toS.map j).appTop.hom) := by
     intro x
@@ -840,7 +841,7 @@ theorem satisfiesRSOfResidue_of_isAlgebraicStack (𝒳 : Stack.AlgebraicStacks.{
 /-- **The predeformation category of a point of an algebraic stack is a deformation
 category.** -/
 theorem isDeformationCategory_predeformationCategory_of_isAlgebraicStack
-    (𝒳 : Stack.AlgebraicStacks.{u, w} B S hS)
+    (𝒳 : AlgebraicGeometry.Stack.AlgebraicStacks.{u, w} B S hS)
     {Λ k : Type u} [CommRing Λ] [Field k] [Algebra Λ k] (iΛ : Spec (.of Λ) ⟶ S)
     (x₀ : 𝒳.val.val.obj)
     (hx₀ : (𝒳.val.val.p ⋙ Over.post B.inclusion).obj x₀ =
@@ -856,7 +857,7 @@ theorem isDeformationCategory_predeformationCategory_of_isAlgebraicStack
 
 
 /-- **The comparison functors of condition (RS) are fully faithful for an algebraic stack.** -/
-theorem satisfiesRSFullyFaithful_of_isAlgebraicStack (𝒳 : Stack.AlgebraicStacks.{u, w} B S hS) :
+theorem satisfiesRSFullyFaithful_of_isAlgebraicStack (𝒳 : AlgebraicGeometry.Stack.AlgebraicStacks.{u, w} B S hS) :
     SatisfiesRSFullyFaithful B S hS 𝒳.val.val.p 𝒳.val.isFiberedInGroupoids :=
   satisfiesRSFullyFaithful_aux B S hS 𝒳
 
@@ -865,3 +866,4 @@ end Main
 end Deformation.Artin
 
 end
+end Stacks

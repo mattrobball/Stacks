@@ -29,15 +29,17 @@ The short exactness of the pulled-back sequence itself is
 (`StacksFrontier.AlgebraicGeometry.Modules.PullbackLocallySplit`).
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Scheme.Modules
+open scoped _root_.AlgebraicGeometry _root_.AlgebraicGeometry.Scheme _root_.AlgebraicGeometry.Scheme.Modules
 
-variable {X X' : Scheme.{u}} (g : X' ⟶ X) (S : ShortComplex X.Modules) (hS : S.ShortExact)
+variable {X X' : AlgebraicGeometry.Scheme.{u}} (g : X' ⟶ X) (S : ShortComplex X.Modules) (hS : S.ShortExact)
   [hfl : AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFree.{u, u, u} S.X₃]
 
 include hS in
@@ -59,8 +61,8 @@ include hS in
 /-- **The pullback of the first map of a short exact sequence with finite locally free quotient
 is a monomorphism**, along every morphism of schemes. -/
 theorem mono_pullback_map_of_shortExact :
-    Mono ((Scheme.Modules.pullback g).map S.f) := by
-  have hk : Mono ((Scheme.Modules.pullback g).map (kernel.ι S.g)) :=
+    Mono ((AlgebraicGeometry.Scheme.Modules.pullback g).map S.f) := by
+  have hk : Mono ((AlgebraicGeometry.Scheme.Modules.pullback g).map (kernel.ι S.g)) :=
     Stacks.RingedSpace.mono_modulePullback_map_kernel_ι_of_isSplitEpi_stalk
       g.toLRSHom.toShHom S.g fun x => isSplitEpi_stalkFunctor_map_of_shortExact S hS _
   -- `S.f` is a kernel of `S.g`, so it factors as an isomorphism onto `kernel S.g`.
@@ -72,3 +74,4 @@ theorem mono_pullback_map_of_shortExact :
 end AlgebraicGeometry.Scheme.Modules
 
 end
+end Stacks

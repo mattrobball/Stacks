@@ -60,9 +60,10 @@ about ideal sheaves along an open immersion, so they live here and that file imp
 * [Stacks Project, Tag 02OS](https://stacks.math.columbia.edu/tag/02OS)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory Limits AlgebraicGeometry Opposite TopologicalSpace
+open _root_.CategoryTheory Limits _root_.AlgebraicGeometry Opposite _root_.TopologicalSpace
 
 universe u
 
@@ -192,3 +193,4 @@ public theorem exists_openCover_blowUp_of_support_subset (K : X.IdealSheafData) 
 end AlgebraicGeometry
 
 end
+end Stacks

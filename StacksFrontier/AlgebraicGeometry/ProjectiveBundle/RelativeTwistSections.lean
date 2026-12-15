@@ -213,7 +213,7 @@ Nothing is assumed about `E` beyond quasi-coherence. -/
 def toPushforwardTwist :
     E ⟶ (Scheme.Modules.pushforward (relativeProj (symAlgebra E)).toBase).obj
       (Stacks.Tag01VMVeryAmple.twistOne E) :=
-  Scheme.Modules.symmetricAlgebraGen X E ≫ (twistData E).ψ 1
+  AlgebraicGeometry.Scheme.Modules.symmetricAlgebraGen X E ≫ (twistData E).ψ 1
 
 /-- The restriction maps of `π_* M` are the restriction maps of `M` along the inverse images. -/
 theorem pushforward_map_eq {U V : X.Opens} (h : U ≤ V) :
@@ -325,11 +325,11 @@ algebra through `algebraPieceOneIso`, the identity, for the reason given there. 
 theorem twistSection_chart (V : X.Opens) (hV : IsAffineOpen V) (e : Γ(E, V)) :
     letI := (twistData E).chartData.chart_isOpenImmersion V hV
     (twistData E).chartData.mapSection V hV ((1 : ℕ) : ℤ) ⊤
-      (degreeSection ((symAlgebra E).grading V) 1
+      (AlgebraicGeometry.ProjectiveSpectrum.Proj.degreeSection ((symAlgebra E).grading V) 1
         ⟨DirectSum.of ((symAlgebra E).sectionPieces V) 1
-            (Scheme.Modules.Hom.app (Scheme.Modules.symmetricAlgebraGen X E) V e),
+            (Scheme.Modules.Hom.app (AlgebraicGeometry.Scheme.Modules.symmetricAlgebraGen X E) V e),
           (symAlgebra E).of_mem_grading V
-            (Scheme.Modules.Hom.app (Scheme.Modules.symmetricAlgebraGen X E) V e)⟩) =
+            (Scheme.Modules.Hom.app (AlgebraicGeometry.Scheme.Modules.symmetricAlgebraGen X E) V e)⟩) =
       ((twistData E).chartData.chart_range V hV).symm ▸
         (algebraPieceOneIso E).inv.val.app (op ((relativeProj (symAlgebra E)).toBase ⁻¹ᵁ V))
           (twistSection E V e) :=

@@ -38,9 +38,10 @@ locally free of rank `d`.
 * [Stacks Project, Tag 02KB](https://stacks.math.columbia.edu/tag/02KB)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.CategoryTheory.Limits
 open Stacks.Morphisms
 
 universe u
@@ -228,3 +229,4 @@ theorem isFiniteLocallyFreeOfRank_map_snd_fieldMorphism_of_degree_eq
 end AlgebraicGeometry.Space
 
 end
+end Stacks

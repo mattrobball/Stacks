@@ -551,7 +551,7 @@ theorem modificationToBase_submodule_eq (he : _) :
           (algebraMap R A g₁) (algebraMap R A g₂)) ≫
         Spec.map (ofHom (algebraMap A ↥(modificationSubmoduleGrading A
           (algebraMap R A g₁) (algebraMap R A g₂) 0))) := by
-  rw [← Category.assoc, Proj.map_toSpecZero, Category.assoc, ← Spec.map_comp, ← ofHom_comp,
+  rw [← Category.assoc, AlgebraicGeometry.Proj.map_toSpecZero, Category.assoc, ← Spec.map_comp, ← ofHom_comp,
     gradedZeroRingHom_modificationTensorGradedHom_comp]
 
 /-! ### The modification: the cartesian square -/
@@ -666,7 +666,7 @@ theorem exceptionalToModification_comp_modificationCoeffProjMap :
     (Proj.map_comp _ _ _ _).symm
   rw [h1, h2, h3, Category.assoc, Iso.hom_inv_id_assoc,
     Stacks.GradedRegrading.projIso_hom, ← Proj.map_comp, ← Proj.map_comp]
-  exact Proj.map_congr
+  exact AlgebraicGeometry.Proj.map_congr
     (exceptionalSubmoduleGradedHom_comp_modificationCoeffGradedHom R A g₁ g₂) _ _
 
 /-! ### The square over a localisation is the square over a basic open
@@ -697,7 +697,7 @@ noncomputable def centerAwayIsoPreimage :
         (algebraMap A (Localization.Away g) f₂))) ≅
       (centerToBase A f₁ f₂ ⁻¹ᵁ
         (Spec.map (ofHom (algebraMap A (Localization.Away g)))).opensRange).toScheme :=
-  isoPreimageOpensRange_of_isPullback
+  AlgebraicGeometry.isoPreimageOpensRange_of_isPullback
     (isPullback_centerToBase_coeff A (Localization.Away g) f₁ f₂)
 
 /-- The identification of the centre over `A_g` with a preimage open subscheme is compatible
@@ -708,7 +708,7 @@ theorem centerAwayIsoPreimage_hom_ι :
         (centerToBase A f₁ f₂ ⁻¹ᵁ
           (Spec.map (ofHom (algebraMap A (Localization.Away g)))).opensRange).ι =
       Spec.map (ofHom (centerCoeffHom A (Localization.Away g) f₁ f₂)) :=
-  isoPreimageOpensRange_of_isPullback_hom_ι
+  AlgebraicGeometry.isoPreimageOpensRange_of_isPullback_hom_ι
     (isPullback_centerToBase_coeff A (Localization.Away g) f₁ f₂)
 
 /-- **The exceptional line of the two-generator square over `A_g` is the preimage of `D(g)` in
@@ -719,7 +719,7 @@ noncomputable def exceptionalAwayIsoPreimage :
         (algebraMap A (Localization.Away g) f₂)) ≅
       ((exceptionalToCenter A f₁ f₂ ≫ centerToBase A f₁ f₂) ⁻¹ᵁ
         (Spec.map (ofHom (algebraMap A (Localization.Away g)))).opensRange).toScheme :=
-  isoPreimageOpensRange_of_isPullback
+  AlgebraicGeometry.isoPreimageOpensRange_of_isPullback
     (isPullback_exceptionalToBase_coeff A (Localization.Away g) f₁ f₂)
 
 /-- The identification of the exceptional line over `A_g` with a preimage open subscheme is
@@ -730,7 +730,7 @@ theorem exceptionalAwayIsoPreimage_hom_ι :
         ((exceptionalToCenter A f₁ f₂ ≫ centerToBase A f₁ f₂) ⁻¹ᵁ
           (Spec.map (ofHom (algebraMap A (Localization.Away g)))).opensRange).ι =
       projModelMap 1 (centerCoeffHom A (Localization.Away g) f₁ f₂) :=
-  isoPreimageOpensRange_of_isPullback_hom_ι
+  AlgebraicGeometry.isoPreimageOpensRange_of_isPullback_hom_ι
     (isPullback_exceptionalToBase_coeff A (Localization.Away g) f₁ f₂)
 
 /-- **The modification of the two-generator square over `A_g` is the preimage of `D(g)` in the
@@ -748,7 +748,7 @@ noncomputable def modificationAwayIsoPreimage :
   letI := (twoGeneratorSquare (Localization.Away g)
       (algebraMap A (Localization.Away g) f₁)
       (algebraMap A (Localization.Away g) f₂)).modificationGraded
-  isoPreimageOpensRange_of_isPullback
+  AlgebraicGeometry.isoPreimageOpensRange_of_isPullback
     (isPullback_modificationToBase_coeff A (Localization.Away g) f₁ f₂)
 
 /-- The identification of the modification over `A_g` with a preimage open subscheme is
@@ -765,7 +765,7 @@ theorem modificationAwayIsoPreimage_hom_ι :
   let := (twoGeneratorSquare (Localization.Away g)
       (algebraMap A (Localization.Away g) f₁)
       (algebraMap A (Localization.Away g) f₂)).modificationGraded
-  isoPreimageOpensRange_of_isPullback_hom_ι
+  AlgebraicGeometry.isoPreimageOpensRange_of_isPullback_hom_ι
     (isPullback_modificationToBase_coeff A (Localization.Away g) f₁ f₂)
 
 end Away

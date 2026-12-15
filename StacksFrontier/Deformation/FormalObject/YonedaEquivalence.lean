@@ -57,9 +57,10 @@ of `ι`.
 * [Stacks Project, Tag 06HC](https://stacks.math.columbia.edu/tag/06HC)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Functor
+open _root_.CategoryTheory _root_.CategoryTheory.Functor
 
 namespace Deformation
 
@@ -204,7 +205,7 @@ public noncomputable def yonedaPushforwardEvaluationIso
       ((P (𝟙 R)).inclusion x)
     exact
       { hom := ⟨(P (𝟙 R)).inclusion x, inferInstance⟩
-        inv := ⟨inv ((P (𝟙 R)).inclusion x),
+        inv := ⟨CategoryTheory.inv ((P (𝟙 R)).inclusion x),
           IsHomLift.lift_id_inv_isIso q R _⟩
         hom_inv_id := Subtype.ext (IsIso.hom_inv_id _)
         inv_hom_id := Subtype.ext (IsIso.inv_hom_id _) }
@@ -419,7 +420,7 @@ end Comparison
 add_to_stacks 06HC "formal_objects_yoneda_equivalence"
   representableMorphismFormalObjectEquivalence
 
-open IsLocalRing
+open _root_.IsLocalRing
 
 /-- An arrow `f` lifting the identity `𝟙 S` along `p`, whose domain and codomain have images
 `R` and `S`, also lifts `eqToHom h : R ⟶ S` for every identification `h : R = S`. -/
@@ -782,3 +783,4 @@ public noncomputable def iotaIsoCompletionAssociatedMorphism
 end Deformation
 
 end
+end Stacks

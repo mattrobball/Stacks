@@ -38,64 +38,66 @@ quasi-compact: `S ×_k L`, for `L` the affine line with infinitely many origins,
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe v u
 
 namespace AlgebraicGeometry.Abhyankar
+open scoped _root_.AlgebraicGeometry
 
 /-- A nonempty open subscheme of an irreducible scheme is irreducible. -/
-private theorem irreducibleSpace_opens_of_nonempty {X : Scheme.{u}} [IrreducibleSpace X]
+private theorem irreducibleSpace_opens_of_nonempty {X : AlgebraicGeometry.Scheme.{u}} [IrreducibleSpace X]
     (O : X.Opens) [Nonempty O] : IrreducibleSpace O.toScheme :=
   Subtype.irreducibleSpace
     ((IrreducibleSpace.isIrreducible_univ X).2.subset_irreducible
       (by simpa using (inferInstance : Nonempty O)) O.isOpen (fun _ ↦ id) (by simp))
 
 /-- The underlying morphism of an isomorphism of finite étale covers is an isomorphism. -/
-private theorem isIso_hom_left_of_iso {T : Scheme.{u}} {A B : FiniteEtaleOver T} (β : A ≅ B) :
+private theorem isIso_hom_left_of_iso {T : AlgebraicGeometry.Scheme.{u}} {A B : FiniteEtaleOver T} (β : A ≅ B) :
     IsIso β.hom.left :=
   inferInstanceAs (IsIso ((MorphismProperty.Over.forget _ _ _ ⋙ Over.forget _).map β.hom))
 
 /-- The section of the generic fibre lies over every open containing the image of the section. -/
-private theorem genericFiberSection_mem_preimage {S X : Scheme.{u}} [IsIntegral S] (f : X ⟶ S)
+private theorem genericFiberSection_mem_preimage {S X : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsIntegral S] (f : X ⟶ S)
     (σ : S ⟶ X) (hσ : σ ≫ f = 𝟙 S) {O : X.Opens} (hO : Set.range σ ⊆ O)
-    (y : Spec (S.residueField (genericPoint S))) :
+    (y : AlgebraicGeometry.Spec (S.residueField (genericPoint S))) :
     genericFiberSection f σ hσ y ∈ f.fiberι (genericPoint S) ⁻¹ᵁ O := by
   change f.fiberι _ (genericFiberSection f σ hσ y) ∈ O
-  rw [← Scheme.Hom.comp_apply, genericFiberSection_fiberι, Scheme.Hom.comp_apply]
+  rw [← AlgebraicGeometry.Scheme.Hom.comp_apply, genericFiberSection_fiberι, AlgebraicGeometry.Scheme.Hom.comp_apply]
   exact hO ⟨_, rfl⟩
 
 /-- **An open containing a section has geometrically connected fibres.** Let `f : X ⟶ S` be
 smooth with geometrically connected fibres and `σ` a section. The fibres of `f` over field-valued
 points are smooth and connected, hence irreducible, and an open `O ⊇ σ(S)` meets each of them in a
 nonempty open, which is therefore connected. -/
-theorem geometricallyConnected_ι_comp {S X : Scheme.{u}} (f : X ⟶ S) [Smooth f]
-    [GeometricallyConnected f] (σ : S ⟶ X) (hσ : σ ≫ f = 𝟙 S) (O : X.Opens)
-    (hO : Set.range σ ⊆ O) : GeometricallyConnected (O.ι ≫ f) := by
-  refine ⟨geometrically_iff_of_isClosedUnderIsomorphisms.mpr fun K _ x ↦ ?_⟩
+theorem geometricallyConnected_ι_comp {S X : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S) [AlgebraicGeometry.Smooth f]
+    [AlgebraicGeometry.GeometricallyConnected f] (σ : S ⟶ X) (hσ : σ ≫ f = 𝟙 S) (O : X.Opens)
+    (hO : Set.range σ ⊆ O) : AlgebraicGeometry.GeometricallyConnected (O.ι ≫ f) := by
+  refine ⟨AlgebraicGeometry.geometrically_iff_of_isClosedUnderIsomorphisms.mpr fun K _ x ↦ ?_⟩
   rw [← (pullbackRightPullbackFstIso f x O.ι).hom.homeomorph.connectedSpace_iff]
-  have : ConnectedSpace ↥(pullback f x) :=
-    GeometricallyConnected.geometrically_connectedSpace _ _ _ (.of_hasPullback _ _)
-  have : IrreducibleSpace ↥(pullback f x) :=
+  have : ConnectedSpace ↥(Limits.pullback f x) :=
+    AlgebraicGeometry.GeometricallyConnected.geometrically_connectedSpace _ _ _ (.of_hasPullback _ _)
+  have : IrreducibleSpace ↥(Limits.pullback f x) :=
     irreducibleSpace_of_smooth_of_connectedSpace (pullback.snd f x)
   let p := pullback.fst f x
-  let t : Spec (.of K) ⟶ pullback f x :=
+  let t : AlgebraicGeometry.Spec (.of K) ⟶ Limits.pullback f x :=
     pullback.lift (x ≫ σ) (𝟙 _) (by rw [Category.assoc, hσ, Category.comp_id, Category.id_comp])
-  obtain ⟨pt⟩ : Nonempty (Spec (.of K)) := inferInstance
+  obtain ⟨pt⟩ : Nonempty (AlgebraicGeometry.Spec (.of K)) := inferInstance
   have : Nonempty (p ⁻¹ᵁ O) := ⟨⟨t pt, by
     change p (t pt) ∈ O
-    rw [← Scheme.Hom.comp_apply, pullback.lift_fst, Scheme.Hom.comp_apply]
+    rw [← AlgebraicGeometry.Scheme.Hom.comp_apply, pullback.lift_fst, AlgebraicGeometry.Scheme.Hom.comp_apply]
     exact hO ⟨_, rfl⟩⟩⟩
   exact (pullbackSymmetry O.ι p ≪≫
-    pullbackRestrictIsoRestrict p O).hom.homeomorph.connectedSpace_iff.mpr inferInstance
+    AlgebraicGeometry.pullbackRestrictIsoRestrict p O).hom.homeomorph.connectedSpace_iff.mpr inferInstance
 
 /-- **A finite étale cover is determined by its generic fibre.** Let `S` be integral with generic
 point `η` and `g : T ⟶ S` quasi-compact and quasi-separated, with `T` irreducible and
 geometrically unibranch and `T_η` nonempty. Two finite étale covers of `T` whose restrictions to
 `T_η` are isomorphic are isomorphic: the isomorphism spreads out to `g⁻¹(W)` for an open `W ∋ η`,
 and restriction to the dense open `g⁻¹(W)` is fully faithful. -/
-theorem nonempty_iso_of_iso_finiteEtaleBaseChange_fiberι {S T : Scheme.{u}} [IsIntegral S]
-    (g : T ⟶ S) [QuasiCompact g] [QuasiSeparated g] [IrreducibleSpace T]
+theorem nonempty_iso_of_iso_finiteEtaleBaseChange_fiberι {S T : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsIntegral S]
+    (g : T ⟶ S) [AlgebraicGeometry.QuasiCompact g] [AlgebraicGeometry.QuasiSeparated g] [IrreducibleSpace T]
     (hT : IsGeometricallyUnibranch T) (hne : Nonempty (g.fiber (genericPoint S)))
     (A B : FiniteEtaleOver T)
     (φ : (finiteEtaleBaseChange (g.fiberι (genericPoint S))).obj A ≅
@@ -144,19 +146,19 @@ theorem nonempty_iso_of_iso_finiteEtaleBaseChange_fiberι {S T : Scheme.{u}} [Is
       ((finiteEtaleBaseChange (D.map e₁)).obj B₀).right) :=
     inferInstanceAs (QuasiSeparatedSpace (D.obj W₁))
   have : CompactSpace (Over.mk ((finiteEtaleBaseChange (D.map e₁)).obj A₀).hom).left :=
-    QuasiCompact.compactSpace_of_compactSpace ((finiteEtaleBaseChange (D.map e₁)).obj A₀).hom
+    AlgebraicGeometry.QuasiCompact.compactSpace_of_compactSpace ((finiteEtaleBaseChange (D.map e₁)).obj A₀).hom
   have : QuasiSeparatedSpace (Over.mk ((finiteEtaleBaseChange (D.map e₁)).obj A₀).hom).left :=
-    quasiSeparatedSpace_of_quasiSeparated ((finiteEtaleBaseChange (D.map e₁)).obj A₀).hom
+    AlgebraicGeometry.quasiSeparatedSpace_of_quasiSeparated ((finiteEtaleBaseChange (D.map e₁)).obj A₀).hom
   have : CompactSpace (Over.mk ((finiteEtaleBaseChange (D.map e₁)).obj B₀).hom).left :=
-    QuasiCompact.compactSpace_of_compactSpace ((finiteEtaleBaseChange (D.map e₁)).obj B₀).hom
+    AlgebraicGeometry.QuasiCompact.compactSpace_of_compactSpace ((finiteEtaleBaseChange (D.map e₁)).obj B₀).hom
   have : QuasiSeparatedSpace (Over.mk ((finiteEtaleBaseChange (D.map e₁)).obj B₀).hom).left :=
-    quasiSeparatedSpace_of_quasiSeparated ((finiteEtaleBaseChange (D.map e₁)).obj B₀).hom
-  have : LocallyOfFinitePresentation χ'.left := by
-    change LocallyOfFinitePresentation χ.left
-    have : Etale (χ.left ≫ ((finiteEtaleBaseChange (D.map e₁)).obj B₀).hom) := by
+    AlgebraicGeometry.quasiSeparatedSpace_of_quasiSeparated ((finiteEtaleBaseChange (D.map e₁)).obj B₀).hom
+  have : AlgebraicGeometry.LocallyOfFinitePresentation χ'.left := by
+    change AlgebraicGeometry.LocallyOfFinitePresentation χ.left
+    have : AlgebraicGeometry.Etale (χ.left ≫ ((finiteEtaleBaseChange (D.map e₁)).obj B₀).hom) := by
       rw [MorphismProperty.Over.w χ]
       exact hA₂
-    have : Etale χ.left := Etale.of_comp _ ((finiteEtaleBaseChange (D.map e₁)).obj B₀).hom
+    have : AlgebraicGeometry.Etale χ.left := AlgebraicGeometry.Etale.of_comp _ ((finiteEtaleBaseChange (D.map e₁)).obj B₀).hom
     infer_instance
   obtain ⟨W₂, e₂, hiso⟩ := exists_isIso_baseChange_of_isIso_limitBaseChange D c hc W₁ _ _ χ'
   -- the isomorphism over `g⁻¹(W₂)`
@@ -185,7 +187,7 @@ theorem nonempty_iso_of_iso_finiteEtaleBaseChange_fiberι {S T : Scheme.{u}} [Is
 
 section OpenRestriction
 
-variable {S X : Scheme.{u}} (f : X ⟶ S) [IsIntegral S]
+variable {S X : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S) [AlgebraicGeometry.IsIntegral S]
 
 /-- The generic fibre of the restriction of `f` to an open `O ⊆ X` is the part of `X_η` lying
 over `O`. -/
@@ -193,17 +195,17 @@ theorem isPullback_fiberι_morphismRestrict (O : X.Opens) :
     IsPullback (f.fiberι (genericPoint S) ∣_ O)
       ((f.fiberι (genericPoint S) ⁻¹ᵁ O).ι ≫ f.fiberToSpecResidueField (genericPoint S))
       (O.ι ≫ f) (S.fromSpecResidueField (genericPoint S)) :=
-  (isPullback_morphismRestrict (f.fiberι (genericPoint S)) O).paste_vert
+  (AlgebraicGeometry.isPullback_morphismRestrict (f.fiberι (genericPoint S)) O).paste_vert
     (IsPullback.of_hasPullback f (S.fromSpecResidueField (genericPoint S)))
 
 /-- The total space of a finite étale Galois cover of the generic fibre of a smooth morphism is
 irreducible. -/
-theorem irreducibleSpace_galoisCover_left [Smooth f] {G : Type v} [Group G] [Finite G]
+theorem irreducibleSpace_galoisCover_left [AlgebraicGeometry.Smooth f] {G : Type v} [Group G] [Finite G]
     (Z : FiniteEtaleGaloisCover (f.fiber (genericPoint S)) G) : IrreducibleSpace Z.obj.left := by
-  have : Etale Z.obj.hom := Z.obj.prop.2
-  have : Smooth (Z.obj.hom ≫ f.fiberToSpecResidueField (genericPoint S)) := by
-    have : Smooth (f.fiberToSpecResidueField (genericPoint S)) :=
-      inferInstanceAs (Smooth (pullback.snd _ _))
+  have : AlgebraicGeometry.Etale Z.obj.hom := Z.obj.prop.2
+  have : AlgebraicGeometry.Smooth (Z.obj.hom ≫ f.fiberToSpecResidueField (genericPoint S)) := by
+    have : AlgebraicGeometry.Smooth (f.fiberToSpecResidueField (genericPoint S)) :=
+      inferInstanceAs (AlgebraicGeometry.Smooth (pullback.snd _ _))
     infer_instance
   have : ConnectedSpace Z.obj.left := Z.connected
   exact irreducibleSpace_of_smooth_of_connectedSpace (k := S.residueField (genericPoint S))
@@ -211,14 +213,14 @@ theorem irreducibleSpace_galoisCover_left [Smooth f] {G : Type v} [Group G] [Fin
 
 /-- The restriction of a finite étale Galois cover of `X_η` to an open meeting its image is
 connected. -/
-theorem connectedSpace_finiteEtaleBaseChange_opensι [Smooth f] {G : Type v} [Group G] [Finite G]
+theorem connectedSpace_finiteEtaleBaseChange_opensι [AlgebraicGeometry.Smooth f] {G : Type v} [Group G] [Finite G]
     (Z : FiniteEtaleGaloisCover (f.fiber (genericPoint S)) G)
     (U : (f.fiber (genericPoint S)).Opens) (hU : ∃ x, Z.obj.hom x ∈ U) :
     ConnectedSpace ((finiteEtaleBaseChange U.ι).obj Z.obj).left := by
   have := irreducibleSpace_galoisCover_left f Z
   obtain ⟨x, hx⟩ := hU
   have : Nonempty (Z.obj.hom ⁻¹ᵁ U) := ⟨⟨x, hx⟩⟩
-  exact (pullbackRestrictIsoRestrict Z.obj.hom U).hom.homeomorph.connectedSpace_iff.mpr
+  exact (AlgebraicGeometry.pullbackRestrictIsoRestrict Z.obj.hom U).hom.homeomorph.connectedSpace_iff.mpr
     (connectedSpace_opens_of_irreducibleSpace Z.obj.left _)
 
 end OpenRestriction
@@ -227,25 +229,25 @@ end OpenRestriction
 morphisms, the restriction of the generic Galois cover `Z` to the part of `X_η` over a
 quasi-compact open `O ⊇ σ(S)` extends, equivariantly, to a finite étale Galois cover of `O`. -/
 theorem exists_galoisCover_of_isCompact
-    (hqc : ∀ {S X : Scheme.{u}} (f : X ⟶ S) [IsNoetherian S] [IsIntegral S] [IsNormal S]
-      [QuasiCompact f] [Smooth f] [GeometricallyConnected f]
+    (hqc : ∀ {S X : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S) [AlgebraicGeometry.IsNoetherian S] [AlgebraicGeometry.IsIntegral S] [IsNormal S]
+      [AlgebraicGeometry.QuasiCompact f] [AlgebraicGeometry.Smooth f] [AlgebraicGeometry.GeometricallyConnected f]
       (σ : S ⟶ X) (hσ : σ ≫ f = 𝟙 S)
       (G : Type v) [Group G] [Finite G]
       (_hG : ∀ s : S, IsUnit (Nat.card G : S.residueField s))
       (Z : FiniteEtaleGaloisCover (f.fiber (genericPoint S)) G)
-      (z : Spec (S.residueField (genericPoint S)) ⟶ Z.obj.left)
+      (z : AlgebraicGeometry.Spec (S.residueField (genericPoint S)) ⟶ Z.obj.left)
       (_hz : z ≫ Z.obj.hom = genericFiberSection f σ hσ),
       ∃ (Y : FiniteEtaleGaloisCover X G)
         (e : (finiteEtaleBaseChange (f.fiberι (genericPoint S))).obj Y.obj ≅ Z.obj),
         ∀ g : Gᵐᵒᵖ, (finiteEtaleBaseChange (f.fiberι (genericPoint S))).map (Y.action g).asIso.hom ≫
           e.hom = e.hom ≫ (Z.action g).asIso.hom)
-    {S X : Scheme.{u}} (f : X ⟶ S) [IsNoetherian S] [IsIntegral S] [IsNormal S]
-    [Smooth f] [GeometricallyConnected f]
+    {S X : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S) [AlgebraicGeometry.IsNoetherian S] [AlgebraicGeometry.IsIntegral S] [IsNormal S]
+    [AlgebraicGeometry.Smooth f] [AlgebraicGeometry.GeometricallyConnected f]
     (σ : S ⟶ X) (hσ : σ ≫ f = 𝟙 S)
     (G : Type v) [Group G] [Finite G]
     (hG : ∀ s : S, IsUnit (Nat.card G : S.residueField s))
     (Z : FiniteEtaleGaloisCover (f.fiber (genericPoint S)) G)
-    (z : Spec (S.residueField (genericPoint S)) ⟶ Z.obj.left)
+    (z : AlgebraicGeometry.Spec (S.residueField (genericPoint S)) ⟶ Z.obj.left)
     (hz : z ≫ Z.obj.hom = genericFiberSection f σ hσ)
     (O : X.Opens) (hOc : IsCompact (O : Set X)) (hO : Set.range σ ⊆ O)
     (hZO : ConnectedSpace
@@ -260,20 +262,20 @@ theorem exists_galoisCover_of_isCompact
               (Z.action g).asIso.hom := by
   let U := f.fiberι (genericPoint S) ⁻¹ᵁ O
   have : CompactSpace O.toScheme := isCompact_iff_compactSpace.mp hOc
-  have : GeometricallyConnected (O.ι ≫ f) := geometricallyConnected_ι_comp f σ hσ O hO
-  have hσO : Set.range σ ⊆ Set.range O.ι := by rwa [Scheme.Opens.range_ι]
-  let σO : S ⟶ O.toScheme := IsOpenImmersion.lift O.ι σ hσO
+  have : AlgebraicGeometry.GeometricallyConnected (O.ι ≫ f) := geometricallyConnected_ι_comp f σ hσ O hO
+  have hσO : Set.range σ ⊆ Set.range O.ι := by rwa [AlgebraicGeometry.Scheme.Opens.range_ι]
+  let σO : S ⟶ O.toScheme := AlgebraicGeometry.IsOpenImmersion.lift O.ι σ hσO
   have hσO' : σO ≫ O.ι ≫ f = 𝟙 S := by
-    rw [IsOpenImmersion.lift_fac_assoc, hσ]
+    rw [AlgebraicGeometry.IsOpenImmersion.lift_fac_assoc, hσ]
   -- the generic fibre of `O ⟶ S` is the part `U` of `X_η` over `O`
   have hFib := isPullback_fiberι_morphismRestrict f O
-  let kO : U.toScheme ≅ pullback (O.ι ≫ f) (S.fromSpecResidueField (genericPoint S)) :=
+  let kO : U.toScheme ≅ Limits.pullback (O.ι ≫ f) (S.fromSpecResidueField (genericPoint S)) :=
     hFib.isoPullback
   let ZO := Z.baseChange U.ι hZO
   let kinv : (O.ι ≫ f).fiber (genericPoint S) ⟶ U.toScheme := kO.inv
   have : IsIso kinv := inferInstanceAs (IsIso kO.inv)
   have hZO' : ConnectedSpace ((finiteEtaleBaseChange kinv).obj ZO.obj).left := by
-    have : ConnectedSpace ((𝟭 Scheme).obj ZO.obj.left) := ZO.connected
+    have : ConnectedSpace ((𝟭 AlgebraicGeometry.Scheme).obj ZO.obj.left) := ZO.connected
     exact (asIso (pullback.fst ZO.obj.hom kinv)).hom.homeomorph.connectedSpace_iff.mpr
       inferInstance
   let ZO' := ZO.baseChange kinv hZO'
@@ -285,21 +287,21 @@ theorem exists_galoisCover_of_isCompact
   -- the rational point
   have hgU : Set.range (genericFiberSection f σ hσ) ⊆ Set.range U.ι := by
     rintro _ ⟨y, rfl⟩
-    rw [Scheme.Opens.range_ι]
+    rw [AlgebraicGeometry.Scheme.Opens.range_ι]
     exact genericFiberSection_mem_preimage f σ hσ hO y
-  let t : Spec (S.residueField (genericPoint S)) ⟶ U.toScheme :=
-    IsOpenImmersion.lift U.ι (genericFiberSection f σ hσ) hgU
+  let t : AlgebraicGeometry.Spec (S.residueField (genericPoint S)) ⟶ U.toScheme :=
+    AlgebraicGeometry.IsOpenImmersion.lift U.ι (genericFiberSection f σ hσ) hgU
   have ht : t = genericFiberSection (O.ι ≫ f) σO hσO' ≫ kinv := by
     apply hFib.hom_ext
-    · rw [Category.assoc, hk₁, ← cancel_mono O.ι, Category.assoc, morphismRestrict_ι,
-        IsOpenImmersion.lift_fac_assoc, genericFiberSection_fiberι,
-        genericFiberSection_fiberι (O.ι ≫ f) σO hσO', Category.assoc, IsOpenImmersion.lift_fac]
-    · rw [Category.assoc, hk₂, IsOpenImmersion.lift_fac_assoc]
+    · rw [Category.assoc, hk₁, ← cancel_mono O.ι, Category.assoc, AlgebraicGeometry.morphismRestrict_ι,
+        AlgebraicGeometry.IsOpenImmersion.lift_fac_assoc, genericFiberSection_fiberι,
+        genericFiberSection_fiberι (O.ι ≫ f) σO hσO', Category.assoc, AlgebraicGeometry.IsOpenImmersion.lift_fac]
+    · rw [Category.assoc, hk₂, AlgebraicGeometry.IsOpenImmersion.lift_fac_assoc]
       exact (pullback.lift_snd _ _ _).trans (pullback.lift_snd _ _ _).symm
-  let zU : Spec (S.residueField (genericPoint S)) ⟶ ZO.obj.left :=
-    pullback.lift z t (by rw [hz, IsOpenImmersion.lift_fac])
+  let zU : AlgebraicGeometry.Spec (S.residueField (genericPoint S)) ⟶ ZO.obj.left :=
+    pullback.lift z t (by rw [hz, AlgebraicGeometry.IsOpenImmersion.lift_fac])
   have hzU : zU ≫ ZO.obj.hom = t := pullback.lift_snd _ _ _
-  let zO : Spec (S.residueField (genericPoint S)) ⟶ ZO'.obj.left :=
+  let zO : AlgebraicGeometry.Spec (S.residueField (genericPoint S)) ⟶ ZO'.obj.left :=
     pullback.lift zU (genericFiberSection (O.ι ≫ f) σO hσO') (hzU.trans ht)
   have hzO : zO ≫ ZO'.obj.hom = genericFiberSection (O.ι ≫ f) σO hσO' := pullback.lift_snd _ _ _
   obtain ⟨Y, e₁, he₁⟩ := hqc (O.ι ≫ f) σO hσO' G hG ZO' zO hzO
@@ -332,15 +334,15 @@ theorem exists_galoisCover_of_isCompact
 /-- **An extension over an open containing `O₀`.** A finite étale cover `F` of an open `W ⊇ O₀`
 whose restriction to `O₀` is `E` is an extension of `E` over `W` in the sense of
 `AlgebraicGeometry.FiniteEtaleGluing.Ext`. -/
-theorem nonempty_ext_of_le {X : Scheme.{u}} {O₀ W : X.Opens} (h : O₀ ≤ W)
+theorem nonempty_ext_of_le {X : AlgebraicGeometry.Scheme.{u}} {O₀ W : X.Opens} (h : O₀ ≤ W)
     (E : FiniteEtaleOver O₀.toScheme) (F : FiniteEtaleOver W.toScheme)
     (β : (finiteEtaleBaseChange (X.homOfLE h)).obj F ≅ E) :
     Nonempty (FiniteEtaleGluing.Ext O₀ E W) := by
   let i := X.homOfLE h
   let r := W.ι ∣_ O₀
   have hri : r ≫ i = (FiniteEtaleGluing.part O₀ W).ι := by
-    rw [← cancel_mono W.ι, Category.assoc, Scheme.homOfLE_ι, morphismRestrict_ι]
-  let m : pullback F.hom (FiniteEtaleGluing.part O₀ W).ι ⟶ pullback F.hom i :=
+    rw [← cancel_mono W.ι, Category.assoc, AlgebraicGeometry.Scheme.homOfLE_ι, AlgebraicGeometry.morphismRestrict_ι]
+  let m : Limits.pullback F.hom (FiniteEtaleGluing.part O₀ W).ι ⟶ Limits.pullback F.hom i :=
     pullback.lift (pullback.fst _ _) (pullback.snd _ _ ≫ r) (by
       rw [pullback.condition, Category.assoc, hri])
   have hA : IsPullback m (pullback.snd F.hom (FiniteEtaleGluing.part O₀ W).ι)
@@ -357,16 +359,16 @@ theorem nonempty_ext_of_le {X : Scheme.{u}} {O₀ W : X.Opens} (h : O₀ ≤ W)
 of `AlgebraicGeometry.Abhyankar.nonempty_iso_of_iso_finiteEtaleBaseChange_fiberι` for an open of
 an irreducible normal locally Noetherian `X` over a quasi-separated integral base, with the
 generic fibre of the open written as the part of `X_η` over it. -/
-theorem nonempty_iso_of_iso_finiteEtaleBaseChange_morphismRestrict {S X : Scheme.{u}}
-    (f : X ⟶ S) [IsIntegral S] [QuasiSeparatedSpace S] [IsLocallyNoetherian X] [IsNormal X]
+theorem nonempty_iso_of_iso_finiteEtaleBaseChange_morphismRestrict {S X : AlgebraicGeometry.Scheme.{u}}
+    (f : X ⟶ S) [AlgebraicGeometry.IsIntegral S] [QuasiSeparatedSpace S] [AlgebraicGeometry.IsLocallyNoetherian X] [IsNormal X]
     [IrreducibleSpace X] (O : X.Opens) (hOc : IsCompact (O : Set X))
     (hne : Nonempty (f.fiberι (genericPoint S) ⁻¹ᵁ O)) (A B : FiniteEtaleOver O.toScheme)
     (φ : (finiteEtaleBaseChange (f.fiberι (genericPoint S) ∣_ O)).obj A ≅
       (finiteEtaleBaseChange (f.fiberι (genericPoint S) ∣_ O)).obj B) :
     Nonempty (A ≅ B) := by
   have : CompactSpace O.toScheme := isCompact_iff_compactSpace.mp hOc
-  have : IsNoetherian O.toScheme := {}
-  have : QuasiSeparated (O.ι ≫ f) := QuasiSeparated.of_quasiSeparatedSpace _
+  have : AlgebraicGeometry.IsNoetherian O.toScheme := {}
+  have : AlgebraicGeometry.QuasiSeparated (O.ι ≫ f) := AlgebraicGeometry.QuasiSeparated.of_quasiSeparatedSpace _
   have : Nonempty O := ⟨⟨f.fiberι (genericPoint S) hne.some.val, hne.some.property⟩⟩
   have := irreducibleSpace_opens_of_nonempty O
   have hFib := isPullback_fiberι_morphismRestrict f O
@@ -391,25 +393,25 @@ of `X` is fully faithful, so these local extensions glue to a finite étale cove
 `Y₀` (`AlgebraicGeometry.exists_finiteEtaleGaloisCover_of_fullyFaithful`) and restricts to `Z`
 on `X_η`, by full faithfulness of restriction to the dense open `X_η ∩ O₀` of `X_η`. -/
 theorem exists_finiteEtaleGaloisCover_extending_genericFiber_of_quasiCompact_case
-    (hqc : (∀ {S X : Scheme.{u}} (f : X ⟶ S) [IsNoetherian S] [IsIntegral S] [IsNormal S]
-      [QuasiCompact f] [Smooth f] [GeometricallyConnected f]
+    (hqc : (∀ {S X : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S) [AlgebraicGeometry.IsNoetherian S] [AlgebraicGeometry.IsIntegral S] [IsNormal S]
+      [AlgebraicGeometry.QuasiCompact f] [AlgebraicGeometry.Smooth f] [AlgebraicGeometry.GeometricallyConnected f]
       (σ : S ⟶ X) (hσ : σ ≫ f = 𝟙 S)
       (G : Type v) [Group G] [Finite G]
       (_hG : ∀ s : S, IsUnit (Nat.card G : S.residueField s))
       (Z : FiniteEtaleGaloisCover (f.fiber (genericPoint S)) G)
-      (z : Spec (S.residueField (genericPoint S)) ⟶ Z.obj.left)
+      (z : AlgebraicGeometry.Spec (S.residueField (genericPoint S)) ⟶ Z.obj.left)
       (_hz : z ≫ Z.obj.hom = genericFiberSection f σ hσ),
       ∃ (Y : FiniteEtaleGaloisCover X G)
         (e : (finiteEtaleBaseChange (f.fiberι (genericPoint S))).obj Y.obj ≅ Z.obj),
         ∀ g : Gᵐᵒᵖ, (finiteEtaleBaseChange (f.fiberι (genericPoint S))).map (Y.action g).asIso.hom ≫
           e.hom = e.hom ≫ (Z.action g).asIso.hom)) :
-    ∀ {S X : Scheme.{u}} (f : X ⟶ S) [IsNoetherian S] [IsIntegral S] [IsNormal S]
-      [Smooth f] [GeometricallyConnected f]
+    ∀ {S X : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S) [AlgebraicGeometry.IsNoetherian S] [AlgebraicGeometry.IsIntegral S] [IsNormal S]
+      [AlgebraicGeometry.Smooth f] [AlgebraicGeometry.GeometricallyConnected f]
       (σ : S ⟶ X) (hσ : σ ≫ f = 𝟙 S)
       (G : Type v) [Group G] [Finite G]
       (_hG : ∀ s : S, IsUnit (Nat.card G : S.residueField s))
       (Z : FiniteEtaleGaloisCover (f.fiber (genericPoint S)) G)
-      (z : Spec (S.residueField (genericPoint S)) ⟶ Z.obj.left)
+      (z : AlgebraicGeometry.Spec (S.residueField (genericPoint S)) ⟶ Z.obj.left)
       (_hz : z ≫ Z.obj.hom = genericFiberSection f σ hσ),
       ∃ (Y : FiniteEtaleGaloisCover X G)
         (e : (finiteEtaleBaseChange (f.fiberι (genericPoint S))).obj Y.obj ≅ Z.obj),
@@ -417,22 +419,22 @@ theorem exists_finiteEtaleGaloisCover_extending_genericFiber_of_quasiCompact_cas
           e.hom = e.hom ≫ (Z.action g).asIso.hom := by
   intro S X f _ _ _ _ _ σ hσ G _ _ hG Z z hz
   -- the geometry of `X`
-  have : IsLocallyNoetherian X := LocallyOfFiniteType.isLocallyNoetherian f
+  have : AlgebraicGeometry.IsLocallyNoetherian X := AlgebraicGeometry.LocallyOfFiniteType.isLocallyNoetherian f
   have : IsNormal X := isNormal_of_smooth f
-  have : ConnectedSpace X := GeometricallyConnected.connectedSpace f f.isOpenMap
+  have : ConnectedSpace X := AlgebraicGeometry.GeometricallyConnected.connectedSpace f f.isOpenMap
   have : IrreducibleSpace X := by
     -- a connected locally Noetherian normal scheme is irreducible (Tag 033M on affine opens)
     refine Topology.irreducibleSpace_of_connectedSpace_of_forall_exists_isIrreducible fun x ↦ ?_
     obtain ⟨V, hxV⟩ : ∃ V : X.affineOpens, x ∈ V.val := by
-      rw [← TopologicalSpace.Opens.mem_iSup, iSup_affineOpens_eq_top]
+      rw [← TopologicalSpace.Opens.mem_iSup, AlgebraicGeometry.iSup_affineOpens_eq_top]
       trivial
-    have : IsAffine V.val.toScheme := V.property
-    have : IsNoetherian V.val.toScheme := ⟨⟩
+    have : AlgebraicGeometry.IsAffine V.val.toScheme := V.property
+    have : AlgebraicGeometry.IsNoetherian V.val.toScheme := ⟨⟩
     have : IsNormal V.val.toScheme := inferInstance
     obtain ⟨ι, _, W, _, hint, ⟨e⟩⟩ :=
       (isNormal_iff_exists_iso_finite_coproduct_integral_normal V.val.toScheme).mp inferInstance
-    obtain ⟨⟨i, w⟩, hw⟩ := (sigmaMk W).surjective (e.hom ⟨x, hxV⟩)
-    rw [sigmaMk_mk] at hw
+    obtain ⟨⟨i, w⟩, hw⟩ := (AlgebraicGeometry.sigmaMk W).surjective (e.hom ⟨x, hxV⟩)
+    rw [AlgebraicGeometry.sigmaMk_mk] at hw
     let j : W i ⟶ X := Sigma.ι W i ≫ e.inv ≫ V.val.ι
     have := hint i
     refine ⟨Set.range j, j.isOpenEmbedding.isOpen_range, ⟨w, ?_⟩, ?_⟩
@@ -445,11 +447,11 @@ theorem exists_finiteEtaleGaloisCover_extending_genericFiber_of_quasiCompact_cas
       exact ((IrreducibleSpace.isIrreducible_univ (W i)).image j j.continuous.continuousOn).2
   have hXu : IsGeometricallyUnibranch X := isGeometricallyUnibranch_of_isNormal
   -- the point of `X_η` given by the section
-  obtain ⟨pt⟩ : Nonempty (Spec (S.residueField (genericPoint S))) := inferInstance
+  obtain ⟨pt⟩ : Nonempty (AlgebraicGeometry.Spec (S.residueField (genericPoint S))) := inferInstance
   have hZconn (O : X.Opens) (hO : Set.range σ ⊆ O) : ConnectedSpace
       ((finiteEtaleBaseChange (f.fiberι (genericPoint S) ⁻¹ᵁ O).ι).obj Z.obj).left :=
     connectedSpace_finiteEtaleBaseChange_opensι f Z _ ⟨z pt, by
-      rw [← Scheme.Hom.comp_apply, hz]
+      rw [← AlgebraicGeometry.Scheme.Hom.comp_apply, hz]
       exact genericFiberSection_mem_preimage f σ hσ hO pt⟩
   -- a quasi-compact open through the section and the extension over it
   obtain ⟨O₀, hO₀c, hO₀⟩ := exists_isCompact_opens_superset (isCompact_range σ.continuous)
@@ -467,15 +469,15 @@ theorem exists_finiteEtaleGaloisCover_extending_genericFiber_of_quasiCompact_cas
     obtain ⟨YW, eW, -⟩ :=
       exists_galoisCover_of_isCompact hqc f σ hσ G hG Z z hz W hWc hσW (hZconn W hσW)
     let i := X.homOfLE hO₀W
-    let h := (f.fiber (genericPoint S)).homOfLE (Scheme.Hom.preimage_mono
+    let h := (f.fiber (genericPoint S)).homOfLE (AlgebraicGeometry.Scheme.Hom.preimage_mono
       (f.fiberι (genericPoint S)) hO₀W)
     have hfac : (f.fiberι (genericPoint S) ∣_ O₀) ≫ i = h ≫ (f.fiberι (genericPoint S) ∣_ W) := by
       rw [← cancel_mono W.ι]
-      simp only [Category.assoc, i, h, Scheme.homOfLE_ι, morphismRestrict_ι, Scheme.homOfLE_ι_assoc]
+      simp only [Category.assoc, i, h, AlgebraicGeometry.Scheme.homOfLE_ι, AlgebraicGeometry.morphismRestrict_ι, AlgebraicGeometry.Scheme.homOfLE_ι_assoc]
     let c₁ := finiteEtaleBaseChangeComp (f.fiberι (genericPoint S) ∣_ O₀) i
     let c₂ := finiteEtaleBaseChangeComp h (f.fiberι (genericPoint S) ∣_ W) _ hfac
     let c₃ := finiteEtaleBaseChangeComp h (f.fiberι (genericPoint S) ⁻¹ᵁ W).ι _
-      (Scheme.homOfLE_ι _ _).symm
+      (AlgebraicGeometry.Scheme.homOfLE_ι _ _).symm
     let φ := (c₁.app YW.obj).symm ≪≫ c₂.app YW.obj ≪≫
       (finiteEtaleBaseChange h).mapIso eW ≪≫ (c₃.app Z.obj).symm ≪≫ e₀.symm
     obtain ⟨β⟩ := nonempty_iso_of_iso_finiteEtaleBaseChange_morphismRestrict f O₀ hO₀c hne₀ _ _ φ
@@ -506,14 +508,14 @@ theorem exists_finiteEtaleGaloisCover_extending_genericFiber_of_quasiCompact_cas
         isGeometricallyUnibranch_of_isNormal _
   obtain ⟨F, ⟨α⟩⟩ := FiniteEtaleGluing.exists_extension (U := O₀) (E := E) hff hloc
   -- the glued cover is connected, its part over the dense open `O₀` being connected
-  have hF₂ : Etale F.hom := F.prop.2
+  have hF₂ : AlgebraicGeometry.Etale F.hom := F.prop.2
   have hFconn : ConnectedSpace F.left := by
     have hd : DenseRange (pullback.fst F.hom O₀.ι) := by
-      rw [DenseRange, Scheme.Pullback.range_fst, Scheme.Opens.range_ι]
+      rw [DenseRange, AlgebraicGeometry.Scheme.Pullback.range_fst, AlgebraicGeometry.Scheme.Opens.range_ι]
       exact (O₀.isOpen.dense ⟨_, hO₀ ⟨genericPoint S, rfl⟩⟩).preimage F.hom.isOpenMap
     have : ConnectedSpace E.left := Y₀.connected
     have := isIso_hom_left_of_iso α
-    have : ConnectedSpace ↥(pullback F.hom O₀.ι) :=
+    have : ConnectedSpace ↥(Limits.pullback F.hom O₀.ι) :=
       (asIso α.hom.left).hom.homeomorph.connectedSpace_iff.mpr inferInstance
     have : Nonempty F.left := ⟨pullback.fst F.hom O₀.ι (Nonempty.some inferInstance)⟩
     exact { toPreconnectedSpace := hd.preconnectedSpace (pullback.fst F.hom O₀.ι).continuous,
@@ -523,10 +525,10 @@ theorem exists_finiteEtaleGaloisCover_extending_genericFiber_of_quasiCompact_cas
   obtain ⟨Y', e', he'⟩ :=
     exists_finiteEtaleGaloisCover_of_fullyFaithful O₀.ι hffX G F hFconn Y₀ α
   -- the comparison with `Z` on `X_η`, through its dense open `X_η ∩ O₀`
-  have : IsNormal (Spec (S.residueField (genericPoint S))) :=
+  have : IsNormal (AlgebraicGeometry.Spec (S.residueField (genericPoint S))) :=
     isNormal_spec_of_isNormalRing (IsNormalRing.of_isIntegrallyClosed _)
-  have : Smooth (f.fiberToSpecResidueField (genericPoint S)) :=
-    inferInstanceAs (Smooth (pullback.snd _ _))
+  have : AlgebraicGeometry.Smooth (f.fiberToSpecResidueField (genericPoint S)) :=
+    inferInstanceAs (AlgebraicGeometry.Smooth (pullback.snd _ _))
   have : IrreducibleSpace (f.fiber (genericPoint S)) :=
     irreducibleSpace_of_smooth_of_connectedSpace (k := S.residueField (genericPoint S))
       (f.fiberToSpecResidueField (genericPoint S))
@@ -538,7 +540,7 @@ theorem exists_finiteEtaleGaloisCover_extending_genericFiber_of_quasiCompact_cas
   let c₁ := finiteEtaleBaseChangeComp (f.fiberι (genericPoint S) ⁻¹ᵁ O₀).ι
     (f.fiberι (genericPoint S))
   let c₂ := finiteEtaleBaseChangeComp (f.fiberι (genericPoint S) ∣_ O₀) O₀.ι _
-    (morphismRestrict_ι _ _).symm
+    (AlgebraicGeometry.morphismRestrict_ι _ _).symm
   let β := (c₁.app Y'.obj).symm ≪≫ c₂.app Y'.obj ≪≫
     (finiteEtaleBaseChange (f.fiberι (genericPoint S) ∣_ O₀)).mapIso e' ≪≫ e₀
   have hβ (g : Gᵐᵒᵖ) : (finiteEtaleBaseChange (f.fiberι (genericPoint S) ⁻¹ᵁ O₀).ι).map
@@ -558,3 +560,4 @@ theorem exists_finiteEtaleGaloisCover_extending_genericFiber_of_quasiCompact_cas
     Functor.FullyFaithful.map_preimage] using hβ g
 
 end AlgebraicGeometry.Abhyankar
+end Stacks

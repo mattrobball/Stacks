@@ -28,6 +28,7 @@ flatness over the relative base, and the elements of `Q_{F/X/B}(T')` lifting a g
 * [Stacks Project, Tag 0CZV](https://stacks.math.columbia.edu/tag/0CZV)
 -/
 
+namespace Stacks
 attribute [local instance 10000]
   AlgebraicGeometry.Space.QuotientSituation.mono_restrictBaseChangeModuleIso_inv
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
@@ -35,7 +36,7 @@ attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsL
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 open Deformation.ToposThickening
 
 universe u
@@ -46,13 +47,14 @@ attribute [local instance 2000] CategoryTheory.instHasWeakSheafifyOfHasSheafify
 attribute [local instance 6000] IsIso.epi_of_iso IsIso.mono_of_iso
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-- **Flatness over the base, read on the relative square**: a quasi-coherent `𝒪_X`-module is
 flat over `Y` exactly when it is flat over `f̃' = (id, p^♯) : X ⟶ (X, p⁻¹𝒪_Y)`. -/
 theorem isFlatOver_iff_isFlat_relBaseRight {X Y : AlgebraicSpaces B S hS} (p : X ⟶ Y)
-    (G : Modules.{u, u} B S hS X.obj X.property) [G.IsQuasicoherentOnSite] :
+    (G : Modules.{u, u} B S hS X.obj X.property) [(SheafOfModules.IsQuasicoherentOnSite G)] :
     IsFlatOver B S hS X.property p.hom G ↔
       AlgebraicGeometry.SheafOfModules.IsFlat
         ((SheafOfModules.restrictScalars
@@ -72,7 +74,7 @@ element of `Q_{F/X/B}(T')` lifting `𝒦 ∈ Q_{F/X/B}(T)` exactly when it is a 
 `F_T ⟶ F_T/𝒦` along the thickening `X_T ⟶ X_{T'}` over the relative square. -/
 theorem mem_quotients_and_quotientPullback_eq_iff (K : Subobject (D.baseChangeModule T))
     (K' : Subobject (D.baseChangeModule T'))
-    (hqc : (D.quotientModule T' K').IsQuasicoherentOnSite) :
+    (hqc : (SheafOfModules.IsQuasicoherentOnSite (D.quotientModule T' K'))) :
     (K' ∈ D.quotients T' ∧ D.quotientPullback h K' = K) ↔
       IsQuotientLift (smallEtaleRingedToposHom B S hS (D.relativeMap h))
         (relBaseRight (smallEtaleRingedToposHom B S hS (D.projection T')))
@@ -93,3 +95,4 @@ end QuotientSituation
 end AlgebraicGeometry.Space
 
 end
+end Stacks

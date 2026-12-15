@@ -26,6 +26,7 @@ a solution `𝒪'` of the problem itself.
 * [Stacks Project, Tag 0D3Q](https://stacks.math.columbia.edu/tag/0D3Q)
 -/
 
+namespace Stacks
 attribute [local instance high]
   CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
   CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
@@ -36,28 +37,29 @@ attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsL
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.Opposite
 open Deformation.ToposThickening
 
 universe u
 
 namespace AlgebraicGeometry.ProperFlatFibre
+open scoped _root_.AlgebraicGeometry
 
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
   (ξ : ℕ ⥤ CartesianProperFlatSpaces B S hS)
   {Λ : Type u} [CommRing Λ] {R : ℕᵒᵖ ⥤ CommAlgCat.{u} Λ}
   (hsurj : ∀ {i j : ℕᵒᵖ} (f : i ⟶ j), Function.Surjective (R.map f).hom)
   (hsq : ∀ {i j : ℕᵒᵖ} (f : i ⟶ j), RingHom.ker (R.map f).hom.toRingHom ^ 2 = ⊥)
   (e : ∀ n : ℕ, (BigFppfOver.toScheme B S hS).obj (towerBase ξ n) ≅
-    Spec (.of (R.obj (.op n))))
+    AlgebraicGeometry.Spec (.of (R.obj (.op n))))
   (he : ∀ {i j : ℕ} (f : i ⟶ j),
     (BigFppfOver.toScheme B S hS).map ((ξ ⋙ cartesianProperFlatProjection B S hS).map f) ≫
-      (e j).hom = (e i).hom ≫ Scheme.Spec.map (CommRingCat.ofHom (R.map f.op).hom.toRingHom).op)
+      (e j).hom = (e i).hom ≫ AlgebraicGeometry.Scheme.Spec.map (CommRingCat.ofHom (R.map f.op).hom.toRingHom).op)
   (cR : Cone R) (hcR : IsLimit cR) (c : Cocone (ξ ⋙ cartesianProperFlatProjection B S hS))
-  (eLimit : (BigFppfOver.toScheme B S hS).obj c.pt ≅ Spec (.of cR.pt))
+  (eLimit : (BigFppfOver.toScheme B S hS).obj c.pt ≅ AlgebraicGeometry.Spec (.of cR.pt))
   (hc : ∀ n : ℕ, (BigFppfOver.toScheme B S hS).map (c.ι.app n) ≫ eLimit.hom =
-    (e n).hom ≫ Scheme.Spec.map (CommRingCat.ofHom (cR.π.app (.op n)).hom.toRingHom).op)
+    (e n).hom ≫ AlgebraicGeometry.Scheme.Spec.map (CommRingCat.ofHom (cR.π.app (.op n)).hom.toRingHom).op)
 
 include hsurj hsq hcR hc in
 /-- **`Y₀ ⟶ Spec(lim Rₙ)` is a closed immersion of algebraic spaces.** -/
@@ -70,7 +72,7 @@ theorem isClosedImmersion_limitBase :
 include e in
 /-- `X₀` is quasi-compact and quasi-separated: it is of finite presentation over the affine
 `Y₀`. -/
-theorem qcqs_towerSpace_zero (hZ : B.Contains (⊤_ Scheme.{u})) :
+theorem qcqs_towerSpace_zero (hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u})) :
     Space.IsQuasiCompactSpace B S hS (towerSpace ξ 0).obj ∧
       Space.IsAbsolutelyQuasiSeparated B S hS hZ (towerSpace ξ 0).obj :=
   Space.qcqs_of_isFinitePresentation_schemeSpace hZ (towerStructureMap ξ 0)
@@ -85,7 +87,7 @@ attribute [-instance] Stacks.ModulesOnACategory.ChaoticComparison.sheafOfModules
 [Stacks Project, Tag 0D3X] that invokes Stacks 0D3Q). If `DQ_{X₀}` inverts
 `φ : f^*𝒞_{Y₀/Y} ⟶ lim 𝒪_{X₀} ⊗ Iₙ` (`towerLimitKernelMap`), the problem `towerProblem` has a
 solution `𝒪'` with a morphism to `𝒜` over `φ`. -/
-theorem exists_towerProblem_kernelChangeHom (hZ : B.Contains (⊤_ Scheme.{u}))
+theorem exists_towerProblem_kernelChangeHom (hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u}))
     (hDQ :
       letI := Space.quasicoherentDerivedInclusion_isLeftAdjoint_of_qcqs B S hS hZ
         (towerSpace ξ 0).obj (towerSpace ξ 0).property
@@ -128,7 +130,7 @@ and suppose `RΓ(X₀, -)` carries perfect objects to perfect objects (Stacks 0C
 `φ : f^*𝒞_{Y₀/Y} ⟶ lim 𝒪_{X₀} ⊗ Iₙ` is, up to isomorphisms, the canonical map
 `𝒪_{X₀} ⊗ lim M_n ⟶ lim 𝒪_{X₀} ⊗ M_n`, then the tower problem has a solution `𝒪'` with a
 morphism to `𝒜` over `φ`. -/
-theorem exists_towerProblem_kernelChangeHom_of_limitComparison (hZ : B.Contains (⊤_ Scheme.{u}))
+theorem exists_towerProblem_kernelChangeHom_of_limitComparison (hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u}))
     (Msys : ℕᵒᵖ ⥤ ModuleCat.{u} (Space.baseRing B S hS (towerBase ξ 0)))
     (hMsurj : ∀ n : ℕ, Function.Surjective (Msys.map (homOfLE (Nat.le_succ n)).op))
     [HasProduct fun n : ℕ => (Space.baseRingTensorModule B S hS (towerSpace ξ 0)
@@ -168,3 +170,4 @@ end
 end AlgebraicGeometry.ProperFlatFibre
 
 end
+end Stacks

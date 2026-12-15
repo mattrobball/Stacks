@@ -129,14 +129,14 @@ statement below is an application of small named constants rather than one large
 public abbrev twistFactor₁ (U V : S.Opens) (h : U ≤ V) (hU : IsAffineOpen U) (hV : IsAffineOpen V)
     (n : ℤ) :=
   ((Scheme.Modules.pullbackCongr (projInclusionMap_eq_comp A U V h hU hV)).app
-    (twistingSheaf (A.grading V) n)).symm
+    (ProjectiveSpectrum.Proj.twistingSheaf (A.grading V) n)).symm
 
 /-- Factor two: the pseudofunctoriality isomorphism for the factorisation of the morphism. -/
 public abbrev twistFactor₂ (U V : S.Opens) (h : U ≤ V) (hU : IsAffineOpen U) (hV : IsAffineOpen V)
     (n : ℤ) :=
   ((Scheme.Modules.pullbackComp (projInclusionTopSection A U V h hU hV)
     (projMapData (A.grading V) (A.grading U) (A.res h)).hom).app
-      (twistingSheaf (A.grading V) n)).symm
+      (ProjectiveSpectrum.Proj.twistingSheaf (A.grading V) n)).symm
 
 /-- Factor three: the functor image of the twist map of Tag 01MY's bundle, which is an
 isomorphism by
@@ -156,18 +156,18 @@ public abbrev twistFactor₄ (U V : S.Opens) (h : U ≤ V) (hU : IsAffineOpen U)
     (n : ℤ) :=
   ((Scheme.Modules.pullbackComp (projInclusionTopSection A U V h hU hV)
     (mapDomain (A.grading V) (A.grading U) (A.res h)).ι).symm.app
-      (twistingSheaf (A.grading U) n)).symm
+      (ProjectiveSpectrum.Proj.twistingSheaf (A.grading U) n)).symm
 
 /-- Factor five: the congruence isomorphism for the section identity. -/
 public abbrev twistFactor₅ (U V : S.Opens) (h : U ≤ V) (hU : IsAffineOpen U) (hV : IsAffineOpen V)
     (n : ℤ) :=
   (Scheme.Modules.pullbackCongr (projInclusionTopSection_ι A U V h hU hV)).app
-    (twistingSheaf (A.grading U) n)
+    (ProjectiveSpectrum.Proj.twistingSheaf (A.grading U) n)
 
 /-- Factor six: the pullback along the identity. -/
 public abbrev twistFactor₆ (U : S.Opens) (n : ℤ) :=
   (Scheme.Modules.pullbackId (AlgebraicGeometry.Proj (A.grading U))).app
-    (twistingSheaf (A.grading U) n)
+    (ProjectiveSpectrum.Proj.twistingSheaf (A.grading U) n)
 
 /-- **Tag 01NO's canonical isomorphism on the `n`-th twist.** The twist map of Tag 01MY's bundle,
 carried along the identification of the open domain with the whole projective spectrum by the
@@ -179,8 +179,8 @@ isomorphisms. -/
 public def projInclusionTwistIso (U V : S.Opens) (h : U ≤ V) (hU : IsAffineOpen U)
     (hV : IsAffineOpen V) (n : ℤ) :
     (Scheme.Modules.pullback (projInclusionMap A U V h hU hV)).obj
-        (twistingSheaf (A.grading V) n) ≅
-      twistingSheaf (A.grading U) n :=
+        (ProjectiveSpectrum.Proj.twistingSheaf (A.grading V) n) ≅
+      ProjectiveSpectrum.Proj.twistingSheaf (A.grading U) n :=
   twistFactor₁ A U V h hU hV n ≪≫ twistFactor₂ A U V h hU hV n ≪≫
     twistFactor₃ A U V h hU hV n ≪≫ twistFactor₄ A U V h hU hV n ≪≫
       twistFactor₅ A U V h hU hV n ≪≫ twistFactor₆ A U n
@@ -190,8 +190,8 @@ public def projInclusionTwistIso (U V : S.Opens) (h : U ≤ V) (hU : IsAffineOpe
 public def projInclusionTwistMap (U V : S.Opens) (h : U ≤ V) (hU : IsAffineOpen U)
     (hV : IsAffineOpen V) (n : ℤ) :
     (Scheme.Modules.pullback (projInclusionMap A U V h hU hV)).obj
-        (twistingSheaf (A.grading V) n) ⟶
-      twistingSheaf (A.grading U) n :=
+        (ProjectiveSpectrum.Proj.twistingSheaf (A.grading V) n) ⟶
+      ProjectiveSpectrum.Proj.twistingSheaf (A.grading U) n :=
   (projInclusionTwistIso A U V h hU hV n).hom
 
 /-- **Tag 01NO's transported comparison map on the `n`-th twist is an isomorphism**, for every
@@ -250,45 +250,45 @@ variable (U V : S.Opens) (h : U ≤ V) (hU : IsAffineOpen U) (hV : IsAffineOpen 
 /-- Factor one's `hom`, step one: `CategoryTheory.Iso.symm_hom`. -/
 public theorem twistFactor₁_hom_aux : (twistFactor₁ A U V h hU hV n).hom =
     ((Scheme.Modules.pullbackCongr (projInclusionMap_eq_comp A U V h hU hV)).app
-      (twistingSheaf (A.grading V) n)).inv :=
+      (ProjectiveSpectrum.Proj.twistingSheaf (A.grading V) n)).inv :=
   Iso.symm_hom _
 
 /-- Factor one's `hom`, step two: `CategoryTheory.Iso.app_inv`. -/
 public theorem twistFactor₁_hom_app :
     ((Scheme.Modules.pullbackCongr (projInclusionMap_eq_comp A U V h hU hV)).app
-        (twistingSheaf (A.grading V) n)).inv =
+        (ProjectiveSpectrum.Proj.twistingSheaf (A.grading V) n)).inv =
       (Scheme.Modules.pullbackCongr (projInclusionMap_eq_comp A U V h hU hV)).inv.app
-        (twistingSheaf (A.grading V) n) :=
+        (ProjectiveSpectrum.Proj.twistingSheaf (A.grading V) n) :=
   Iso.app_inv _ _
 
 /-- **Factor one's `hom` is the first factor of the tag's composite.** -/
 public theorem twistFactor₁_hom : (twistFactor₁ A U V h hU hV n).hom =
     (Scheme.Modules.pullbackCongr (projInclusionMap_eq_comp A U V h hU hV)).inv.app
-      (twistingSheaf (A.grading V) n) :=
+      (ProjectiveSpectrum.Proj.twistingSheaf (A.grading V) n) :=
   (twistFactor₁_hom_aux A U V h hU hV n).trans (twistFactor₁_hom_app A U V h hU hV n)
 
 /-- Factor two's `hom`, step one: `CategoryTheory.Iso.symm_hom`. -/
 public theorem twistFactor₂_hom_aux : (twistFactor₂ A U V h hU hV n).hom =
     ((Scheme.Modules.pullbackComp (projInclusionTopSection A U V h hU hV)
       (projMapData (A.grading V) (A.grading U) (A.res h)).hom).app
-        (twistingSheaf (A.grading V) n)).inv :=
+        (ProjectiveSpectrum.Proj.twistingSheaf (A.grading V) n)).inv :=
   Iso.symm_hom _
 
 /-- Factor two's `hom`, step two: `CategoryTheory.Iso.app_inv`. -/
 public theorem twistFactor₂_hom_app :
     ((Scheme.Modules.pullbackComp (projInclusionTopSection A U V h hU hV)
         (projMapData (A.grading V) (A.grading U) (A.res h)).hom).app
-          (twistingSheaf (A.grading V) n)).inv =
+          (ProjectiveSpectrum.Proj.twistingSheaf (A.grading V) n)).inv =
       (Scheme.Modules.pullbackComp (projInclusionTopSection A U V h hU hV)
         (projMapData (A.grading V) (A.grading U) (A.res h)).hom).inv.app
-          (twistingSheaf (A.grading V) n) :=
+          (ProjectiveSpectrum.Proj.twistingSheaf (A.grading V) n) :=
   Iso.app_inv _ _
 
 /-- **Factor two's `hom` is the second factor of the tag's composite.** -/
 public theorem twistFactor₂_hom : (twistFactor₂ A U V h hU hV n).hom =
     (Scheme.Modules.pullbackComp (projInclusionTopSection A U V h hU hV)
       (projMapData (A.grading V) (A.grading U) (A.res h)).hom).inv.app
-        (twistingSheaf (A.grading V) n) :=
+        (ProjectiveSpectrum.Proj.twistingSheaf (A.grading V) n) :=
   (twistFactor₂_hom_aux A U V h hU hV n).trans (twistFactor₂_hom_app A U V h hU hV n)
 
 /-- Factor three's `hom`, step one: `CategoryTheory.Functor.mapIso_hom`. -/
@@ -322,28 +322,28 @@ public theorem twistFactor₃_hom : (twistFactor₃ A U V h hU hV n).hom =
 public theorem twistFactor₄_hom_aux : (twistFactor₄ A U V h hU hV n).hom =
     ((Scheme.Modules.pullbackComp (projInclusionTopSection A U V h hU hV)
       (mapDomain (A.grading V) (A.grading U) (A.res h)).ι).symm.app
-        (twistingSheaf (A.grading U) n)).inv :=
+        (ProjectiveSpectrum.Proj.twistingSheaf (A.grading U) n)).inv :=
   Iso.symm_hom _
 
 /-- Factor four's `hom`, step two: `CategoryTheory.Iso.app_inv`. -/
 public theorem twistFactor₄_hom_app :
     ((Scheme.Modules.pullbackComp (projInclusionTopSection A U V h hU hV)
         (mapDomain (A.grading V) (A.grading U) (A.res h)).ι).symm.app
-          (twistingSheaf (A.grading U) n)).inv =
+          (ProjectiveSpectrum.Proj.twistingSheaf (A.grading U) n)).inv =
       (Scheme.Modules.pullbackComp (projInclusionTopSection A U V h hU hV)
         (mapDomain (A.grading V) (A.grading U) (A.res h)).ι).symm.inv.app
-          (twistingSheaf (A.grading U) n) :=
+          (ProjectiveSpectrum.Proj.twistingSheaf (A.grading U) n) :=
   Iso.app_inv _ _
 
 /-- Factor four's `hom`, step three: `CategoryTheory.Iso.symm_inv`, under the component. -/
 public theorem twistFactor₄_hom_symm :
     (Scheme.Modules.pullbackComp (projInclusionTopSection A U V h hU hV)
         (mapDomain (A.grading V) (A.grading U) (A.res h)).ι).symm.inv.app
-          (twistingSheaf (A.grading U) n) =
+          (ProjectiveSpectrum.Proj.twistingSheaf (A.grading U) n) =
       (Scheme.Modules.pullbackComp (projInclusionTopSection A U V h hU hV)
         (mapDomain (A.grading V) (A.grading U) (A.res h)).ι).hom.app
-          (twistingSheaf (A.grading U) n) :=
-  congrArg (fun z => z.app (twistingSheaf (A.grading U) n))
+          (ProjectiveSpectrum.Proj.twistingSheaf (A.grading U) n) :=
+  congrArg (fun z => z.app (ProjectiveSpectrum.Proj.twistingSheaf (A.grading U) n))
     (Iso.symm_inv (Scheme.Modules.pullbackComp (projInclusionTopSection A U V h hU hV)
       (mapDomain (A.grading V) (A.grading U) (A.res h)).ι))
 
@@ -358,20 +358,20 @@ the `symm`, which has the same type, and its `hom` is reached through `app_inv`.
 public theorem twistFactor₄_hom : (twistFactor₄ A U V h hU hV n).hom =
     (Scheme.Modules.pullbackComp (projInclusionTopSection A U V h hU hV)
       (mapDomain (A.grading V) (A.grading U) (A.res h)).ι).hom.app
-        (twistingSheaf (A.grading U) n) :=
+        (ProjectiveSpectrum.Proj.twistingSheaf (A.grading U) n) :=
   ((twistFactor₄_hom_aux A U V h hU hV n).trans
     (twistFactor₄_hom_app A U V h hU hV n)).trans (twistFactor₄_hom_symm A U V h hU hV n)
 
 /-- **Factor five's `hom` is the fifth factor of the tag's composite.** -/
 public theorem twistFactor₅_hom : (twistFactor₅ A U V h hU hV n).hom =
     (Scheme.Modules.pullbackCongr (projInclusionTopSection_ι A U V h hU hV)).hom.app
-      (twistingSheaf (A.grading U) n) :=
+      (ProjectiveSpectrum.Proj.twistingSheaf (A.grading U) n) :=
   Iso.app_hom _ _
 
 /-- **Factor six's `hom` is the sixth factor of the tag's composite.** -/
 public theorem twistFactor₆_hom : (twistFactor₆ A U n).hom =
     (Scheme.Modules.pullbackId (AlgebraicGeometry.Proj (A.grading U))).hom.app
-      (twistingSheaf (A.grading U) n) :=
+      (ProjectiveSpectrum.Proj.twistingSheaf (A.grading U) n) :=
   Iso.app_hom _ _
 
 /-- **The comparison map is the tag's composite, written out.** This equation holds "by
@@ -380,19 +380,19 @@ construction" but cannot be checked by a direct conversion; it is proved by appl
 `comp_congr`, so that no conversion at these types is ever requested of the kernel. -/
 public theorem projInclusionTwistMap_eq : projInclusionTwistMap A U V h hU hV n =
     (Scheme.Modules.pullbackCongr (projInclusionMap_eq_comp A U V h hU hV)).inv.app
-      (twistingSheaf (A.grading V) n) ≫
+      (ProjectiveSpectrum.Proj.twistingSheaf (A.grading V) n) ≫
     (Scheme.Modules.pullbackComp (projInclusionTopSection A U V h hU hV)
         (projMapData (A.grading V) (A.grading U) (A.res h)).hom).inv.app
-      (twistingSheaf (A.grading V) n) ≫
+      (ProjectiveSpectrum.Proj.twistingSheaf (A.grading V) n) ≫
     (Scheme.Modules.pullback (projInclusionTopSection A U V h hU hV)).map
       ((projMapData (A.grading V) (A.grading U) (A.res h)).twistMap n) ≫
     (Scheme.Modules.pullbackComp (projInclusionTopSection A U V h hU hV)
         (mapDomain (A.grading V) (A.grading U) (A.res h)).ι).hom.app
-      (twistingSheaf (A.grading U) n) ≫
+      (ProjectiveSpectrum.Proj.twistingSheaf (A.grading U) n) ≫
     (Scheme.Modules.pullbackCongr (projInclusionTopSection_ι A U V h hU hV)).hom.app
-      (twistingSheaf (A.grading U) n) ≫
+      (ProjectiveSpectrum.Proj.twistingSheaf (A.grading U) n) ≫
     (Scheme.Modules.pullbackId
-      (AlgebraicGeometry.Proj (A.grading U))).hom.app (twistingSheaf (A.grading U) n) :=
+      (AlgebraicGeometry.Proj (A.grading U))).hom.app (ProjectiveSpectrum.Proj.twistingSheaf (A.grading U) n) :=
   (trans₆_hom (twistFactor₁ A U V h hU hV n) (twistFactor₂ A U V h hU hV n)
       (twistFactor₃ A U V h hU hV n) (twistFactor₄ A U V h hU hV n)
       (twistFactor₅ A U V h hU hV n) (twistFactor₆ A U n)).trans
@@ -414,19 +414,19 @@ factors supplied explicitly: with the composite of the last three left to be inf
 elaborator does not finish. -/
 public theorem projInclusionTwistMap_eq_split : projInclusionTwistMap A U V h hU hV n =
     ((Scheme.Modules.pullbackCongr (projInclusionMap_eq_comp A U V h hU hV)).inv.app
-        (twistingSheaf (A.grading V) n) ≫
+        (ProjectiveSpectrum.Proj.twistingSheaf (A.grading V) n) ≫
       (Scheme.Modules.pullbackComp (projInclusionTopSection A U V h hU hV)
           (projMapData (A.grading V) (A.grading U) (A.res h)).hom).inv.app
-        (twistingSheaf (A.grading V) n) ≫
+        (ProjectiveSpectrum.Proj.twistingSheaf (A.grading V) n) ≫
       (Scheme.Modules.pullback (projInclusionTopSection A U V h hU hV)).map
         ((projMapData (A.grading V) (A.grading U) (A.res h)).twistMap n)) ≫
     ((Scheme.Modules.pullbackComp (projInclusionTopSection A U V h hU hV)
           (mapDomain (A.grading V) (A.grading U) (A.res h)).ι).hom.app
-        (twistingSheaf (A.grading U) n) ≫
+        (ProjectiveSpectrum.Proj.twistingSheaf (A.grading U) n) ≫
       (Scheme.Modules.pullbackCongr (projInclusionTopSection_ι A U V h hU hV)).hom.app
-        (twistingSheaf (A.grading U) n) ≫
+        (ProjectiveSpectrum.Proj.twistingSheaf (A.grading U) n) ≫
       (Scheme.Modules.pullbackId
-        (AlgebraicGeometry.Proj (A.grading U))).hom.app (twistingSheaf (A.grading U) n)) :=
+        (AlgebraicGeometry.Proj (A.grading U))).hom.app (ProjectiveSpectrum.Proj.twistingSheaf (A.grading U) n)) :=
   (projInclusionTwistMap_eq A U V h hU hV n).trans (by simp only [Category.assoc])
 
 end Stacks.AlgebraicGeometry.ProjInclusionTwist

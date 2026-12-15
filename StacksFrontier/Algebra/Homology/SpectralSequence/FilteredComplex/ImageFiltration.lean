@@ -67,13 +67,15 @@ epimorphisms.
 * [Stacks Project, Tag 05S3](https://stacks.math.columbia.edu/tag/05S3)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe v u
 
 namespace CochainComplex
+open scoped _root_.CochainComplex
 
 variable {C : Type u} [Category.{v} C] [Abelian C]
 
@@ -129,7 +131,7 @@ public theorem filtrationStep_antitone : Antitone S.filtrationStep := by
 @[stacks 012L "a complex filtered by the images of a system of complexes mapping into it"]
 public def filtered : CochainComplex.Filtered C where
   X := X
-  filtration := Filtration.ofAntitone S.filtrationStep S.filtrationStep_antitone
+  filtration := CategoryTheory.Filtration.ofAntitone S.filtrationStep S.filtrationStep_antitone
 
 /-- The underlying complex of the filtered complex is `X^•`. -/
 @[simp] public theorem filtered_X : S.filtered.X = X := rfl
@@ -137,8 +139,8 @@ public def filtered : CochainComplex.Filtered C where
 /-- The `k`-th step of the filtered complex is
 `CochainComplex.ImageSystem.filtrationStep` at `k`. -/
 @[simp] public theorem filtered_subobject (k : ℤ) :
-    S.filtered.filtration.subobject (op k) = S.filtrationStep k :=
-  Filtration.subobject_ofAntitone S.filtrationStep S.filtrationStep_antitone k
+    (CategoryTheory.Filtration.subobject S.filtered.filtration (op k)) = S.filtrationStep k :=
+  CategoryTheory.Filtration.subobject_ofAntitone S.filtrationStep S.filtrationStep_antitone k
 
 /-- The inclusion of the `k`-th step is the arrow of the `k`-th image subobject. -/
 public theorem filtered_ι_app (k : ℤ) :
@@ -171,7 +173,7 @@ at *positive* indices that are images; a system vanishing in degree `n` at the i
 would say nothing about the filtration, whose step at `0` is the whole complex. -/
 public theorem isDegreewiseFinite_filtered
     (h : ∀ n : ℤ, ∃ k : ℕ, IsZero ((S.source (k + 1)).X n)) :
-    S.filtered.filtration.IsDegreewiseFinite := by
+    (CategoryTheory.Filtration.IsDegreewiseFinite S.filtered.filtration) := by
   intro n
   obtain ⟨k, hk⟩ := h n
   refine ⟨0, (k : ℤ) + 1, ?_, ?_⟩
@@ -186,3 +188,4 @@ end ImageSystem
 end CochainComplex
 
 end
+end Stacks

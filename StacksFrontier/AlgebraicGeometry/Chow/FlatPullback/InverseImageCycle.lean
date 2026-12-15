@@ -81,10 +81,10 @@ locally of finite type over the base of chapter 42, and let `F` be a coherent sh
 theorem flatPullback_coherentSheaf_cycle (C : ChowSituation.{u}) {X Y : Scheme.{u}}
     (sX : X ⟶ C.S) [LocallyOfFiniteType sX] (sY : Y ⟶ C.S) [LocallyOfFiniteType sY]
     (f : X ⟶ Y) [LocallyOfFiniteType f] [Flat f] (hbase : f ≫ sY = sX) (r : ℕ)
-    (hf : AlgebraicGeometry.RelativeDimension f r) (F : Y.Modules) [hF : F.IsCoherent] (k : ℤ)
+    (hf : AlgebraicGeometry.RelativeDimension f r) (F : Y.Modules) [hF : (Root.SheafOfModules.IsCoherent F)] (k : ℤ)
     (hFk : schemeDeltaDimension C ((reducedSupport F).subschemeι ≫ sY) ≤ (k : EInt)) :
     letI : IsLocallyNoetherian X := LocallyOfFiniteType.isLocallyNoetherian sX
-    letI : ((Scheme.Modules.pullback f).obj F).IsCoherent :=
+    letI : (Root.SheafOfModules.IsCoherent ((Scheme.Modules.pullback f).obj F)) :=
       AlgebraicGeometry.isCoherent_pullback f F
     ∃ hFk' : schemeDeltaDimension C
         ((reducedSupport ((Scheme.Modules.pullback f).obj F)).subschemeι ≫ sX) ≤

@@ -101,6 +101,7 @@ file found that it makes elaboration stick on `u + 1 =?= max (u + 1) ?u`.
 * [Stacks Project, Tag 08GY](https://stacks.math.columbia.edu/tag/08GY)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.modulePushforward_additive
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasWeakSheafify
@@ -108,13 +109,14 @@ attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsL
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 attribute [local instance] AlgebraicGeometry.Space.isContinuous_smallBaseChange
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] HasDerivedCategory.standard
 attribute [local instance] hasProductsOfShape_nat_modules_ringUniverse
@@ -124,7 +126,7 @@ attribute [local instance 5000] modulePushforward_additive
 attribute [local instance] additive_smallBaseChangeModulePushforward
 attribute [local instance] additive_smallBaseChangeModulePushforward_modules
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
   (F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u) (hF : IsAlgebraicSpace B S hS F)
 
 /-! ### A K-injective resolution computes the bound of [Stacks, Tag 08D4] part (3) -/
@@ -149,16 +151,16 @@ private theorem isZero_homology_mapHomologicalComplex_obj_of_isKInjective
     [HasProductsOfShape ℕ T] [HasExactLimitsOfShape (Discrete ℕ) T]
     (G : Modules.{u, u} B S hS F hF ⥤ T) [G.Additive]
     [PreservesLimitsOfShape (Discrete ℕ) G]
-    (hvan : ∀ M : Modules.{u, u} B S hS F hF, M.IsQuasicoherentOnSite →
-      ∀ p : ℤ, (1 : ℤ) ≤ p → IsZero ((G.rightDerivedPlus p).obj M))
+    (hvan : ∀ M : Modules.{u, u} B S hS F hF, (SheafOfModules.IsQuasicoherentOnSite M) →
+      ∀ p : ℤ, (1 : ℤ) ≤ p → IsZero (((CategoryTheory.Functor.rightDerivedPlus G p)).obj M))
     (E : DerivedCategory (Modules.{u, u} B S hS F hF))
-    (hcoh : ∀ j : ℤ, ((DerivedCategory.homologyFunctor
-      (Modules.{u, u} B S hS F hF) j).obj E).IsQuasicoherentOnSite)
+    (hcoh : ∀ j : ℤ, (SheafOfModules.IsQuasicoherentOnSite ((DerivedCategory.homologyFunctor
+      (Modules.{u, u} B S hS F hF) j).obj E)))
     (b : ℤ) (hE : E.IsLE b) (I : CochainComplex (Modules.{u, u} B S hS F hF) ℤ)
     (hI : I.IsKInjective) (eQ : DerivedCategory.Q.obj I ≅ E) (i : ℤ) (hi : b < i) :
     IsZero (((G.mapHomologicalComplex (ComplexShape.up ℤ)).obj I).homology i) := by
   have hkey :=
-    Functor.hasPointwiseRightDerivedFunctor_and_isIso_app_of_exists_quasiIso_isKInjective
+    CategoryTheory.Functor.hasPointwiseRightDerivedFunctor_and_isIso_app_of_exists_quasiIso_isKInjective
       (G.mapHomotopyCategory (ComplexShape.up ℤ) ⋙ DerivedCategory.Qh)
       (exists_quasiIso_isKInjective_modules B S hS F hF)
   have := hkey.1
@@ -212,17 +214,17 @@ exact countable products, and the vanishing of the higher right derived functors
 `ℤ`-indexed convention by `Stacks.DerivedIndexing.isZero_rightDerivedPlus_obj_iff`. -/
 private theorem isZero_homology_evaluationComplex_of_isAffineChart
     (E : DerivedCategory (Modules.{u, u} B S hS F hF))
-    (hcoh : ∀ j : ℤ, ((DerivedCategory.homologyFunctor
-      (Modules.{u, u} B S hS F hF) j).obj E).IsQuasicoherentOnSite)
+    (hcoh : ∀ j : ℤ, (SheafOfModules.IsQuasicoherentOnSite ((DerivedCategory.homologyFunctor
+      (Modules.{u, u} B S hS F hF) j).obj E)))
     (b : ℤ) (hE : E.IsLE b) (I : CochainComplex (Modules.{u, u} B S hS F hF) ℤ)
     (hI : I.IsKInjective) (eQ : DerivedCategory.Q.obj I ≅ E)
     (W : SmallEtale B S hS F) (hW : IsAffineChart B S hS F W)
     (i : ℤ) (hi : b < i) :
-    IsZero ((((SheafOfModules.evaluation
+    IsZero ((((_root_.SheafOfModules.evaluation
       (Stacks.SheafOfModules.Tensor.ringSheaf (smallEtaleRingedSite B S hS F hF).O)
       (op W)).mapHomologicalComplex (ComplexShape.up ℤ)).obj I).homology i) := by
   have : PreservesLimitsOfShape (Discrete ℕ)
-      (SheafOfModules.evaluation (Stacks.SheafOfModules.Tensor.ringSheaf
+      (_root_.SheafOfModules.evaluation (Stacks.SheafOfModules.Tensor.ringSheaf
         (smallEtaleRingedSite B S hS F hF).O)
         (op W)) := SheafOfModules.evaluationPreservesLimitsOfShape _ _ _
   refine isZero_homology_mapHomologicalComplex_obj_of_isKInjective B S hS F hF _
@@ -266,7 +268,7 @@ private theorem evaluation_mapHomologicalComplex_smallBaseChangeModulePushforwar
       ((ModuleCat.restrictScalars.{u}
         ((smallBaseChangeSharp B S hS f hrep).hom.app (op W)).hom).mapHomologicalComplex
         (ComplexShape.up ℤ)).obj
-        (((SheafOfModules.evaluation
+        (((_root_.SheafOfModules.evaluation
           (Stacks.SheafOfModules.Tensor.ringSheaf (smallEtaleRingedSite B S hS X.obj X.property).O)
           (op ((smallBaseChange B S hS f hrep).obj W))).mapHomologicalComplex
             (ComplexShape.up ℤ)).obj I) := rfl
@@ -297,8 +299,8 @@ which is again an affine chart by
 private theorem isZero_evaluation_homology_smallBaseChangeModulePushforward (f : X ⟶ Y)
     (hrep : yoneda.relativelyRepresentable f.hom) (hf : IsAffineHom B S hS f.hom)
     (E : DerivedCategory (Modules.{u, u} B S hS X.obj X.property))
-    (hcoh : ∀ j : ℤ, ((DerivedCategory.homologyFunctor
-      (Modules.{u, u} B S hS X.obj X.property) j).obj E).IsQuasicoherentOnSite)
+    (hcoh : ∀ j : ℤ, (SheafOfModules.IsQuasicoherentOnSite ((DerivedCategory.homologyFunctor
+      (Modules.{u, u} B S hS X.obj X.property) j).obj E)))
     (b : ℤ) (hE : E.IsLE b) (I : CochainComplex (Modules.{u, u} B S hS X.obj X.property) ℤ)
     (hI : I.IsKInjective) (eQ : DerivedCategory.Q.obj I ≅ E)
     (W : SmallEtale B S hS Y.obj) (hW : IsAffineChart B S hS Y.obj W)
@@ -334,8 +336,8 @@ comparison is applied degreewise, its compatibility with the differentials being
 private theorem isZero_evaluation_homology_modulePushforward (f : X ⟶ Y)
     (hf : IsAffineHom B S hS f.hom)
     (E : DerivedCategory (Modules.{u, u} B S hS X.obj X.property))
-    (hcoh : ∀ j : ℤ, ((DerivedCategory.homologyFunctor
-      (Modules.{u, u} B S hS X.obj X.property) j).obj E).IsQuasicoherentOnSite)
+    (hcoh : ∀ j : ℤ, (SheafOfModules.IsQuasicoherentOnSite ((DerivedCategory.homologyFunctor
+      (Modules.{u, u} B S hS X.obj X.property) j).obj E)))
     (b : ℤ) (hE : E.IsLE b) (I : CochainComplex (Modules.{u, u} B S hS X.obj X.property) ℤ)
     (hI : I.IsKInjective) (eQ : DerivedCategory.Q.obj I ≅ E)
     (W : SmallEtale B S hS Y.obj) (hW : IsAffineChart B S hS Y.obj W)
@@ -388,8 +390,8 @@ never downward closed. -/
 private theorem isZero_sheafification_homology_modulePushforward (f : X ⟶ Y)
     (hf : IsAffineHom B S hS f.hom)
     (E : DerivedCategory (Modules.{u, u} B S hS X.obj X.property))
-    (hcoh : ∀ j : ℤ, ((DerivedCategory.homologyFunctor
-      (Modules.{u, u} B S hS X.obj X.property) j).obj E).IsQuasicoherentOnSite)
+    (hcoh : ∀ j : ℤ, (SheafOfModules.IsQuasicoherentOnSite ((DerivedCategory.homologyFunctor
+      (Modules.{u, u} B S hS X.obj X.property) j).obj E)))
     (b : ℤ) (hE : E.IsLE b) (I : CochainComplex (Modules.{u, u} B S hS X.obj X.property) ℤ)
     (hI : I.IsKInjective) (eQ : DerivedCategory.Q.obj I ≅ E) (i : ℤ) (hi : b < i) :
     IsZero ((PresheafOfModules.sheafification
@@ -431,8 +433,8 @@ space needs.  That sheafification vanishes by
 private theorem isZero_homology_mapHomologicalComplex_modulePushforward (f : X ⟶ Y)
     (hf : IsAffineHom B S hS f.hom)
     (E : DerivedCategory (Modules.{u, u} B S hS X.obj X.property))
-    (hcoh : ∀ j : ℤ, ((DerivedCategory.homologyFunctor
-      (Modules.{u, u} B S hS X.obj X.property) j).obj E).IsQuasicoherentOnSite)
+    (hcoh : ∀ j : ℤ, (SheafOfModules.IsQuasicoherentOnSite ((DerivedCategory.homologyFunctor
+      (Modules.{u, u} B S hS X.obj X.property) j).obj E)))
     (b : ℤ) (hE : E.IsLE b) (I : CochainComplex (Modules.{u, u} B S hS X.obj X.property) ℤ)
     (hI : I.IsKInjective) (eQ : DerivedCategory.Q.obj I ≅ E) (i : ℤ) (hi : b < i) :
     IsZero ((((modulePushforward B S hS f).mapHomologicalComplex
@@ -497,8 +499,8 @@ theorem isLE_derivedModulePushforward_obj_of_isAffineHom (f : X ⟶ Y)
     [Rf.IsRightDerivedFunctor α
       (HomotopyCategory.quasiIso (Modules.{u, u} B S hS X.obj X.property) (ComplexShape.up ℤ))]
     (E : DerivedCategory (Modules.{u, u} B S hS X.obj X.property))
-    (hcoh : ∀ i : ℤ, ((DerivedCategory.homologyFunctor
-      (Modules.{u, u} B S hS X.obj X.property) i).obj E).IsQuasicoherentOnSite)
+    (hcoh : ∀ i : ℤ, (SheafOfModules.IsQuasicoherentOnSite ((DerivedCategory.homologyFunctor
+      (Modules.{u, u} B S hS X.obj X.property) i).obj E)))
     (b : ℤ) (hE : E.IsLE b) : (Rf.obj E).IsLE b := by
   obtain ⟨I, s, hI, hs⟩ := exists_quasiIso_isKInjective_modules B S hS X.obj X.property
     (DerivedCategory.Q.objPreimage E)
@@ -528,3 +530,4 @@ end Pushforward
 end AlgebraicGeometry.Space
 
 end
+end Stacks

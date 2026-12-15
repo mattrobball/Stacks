@@ -69,14 +69,14 @@ namespace Stacks.SheafOfModules.DerivedTensorProduct
 
 attribute [local instance] Stacks.hasSheafCompose_forget₂_commRingCat
 
-variable {Y : RingedSite.{u, v, max u v}}
+variable {Y : AlgebraicGeometry.RingedSite.{u, v, max u v}}
   [HasSheafify Y.J AddCommGrpCat.{max u v}]
   [Y.J.WEqualsLocallyBijective AddCommGrpCat.{max u v}]
-  [HasDerivedCategory.{d} (RingedSite.Modules.{u, v, max u v} Y)]
+  [HasDerivedCategory.{d} (AlgebraicGeometry.RingedSite.Modules.{u, v, max u v} Y)]
   [(Stacks.SheafOfModules.Tensor.sheafTensor.{u, v, max u v, max u v, max u v} Y.O).Additive]
   [∀ M, ((Stacks.SheafOfModules.Tensor.sheafTensor.{u, v, max u v, max u v, max u v}
       Y.O).obj M).Additive]
-  [∀ (K L : CochainComplex (RingedSite.Modules.{u, v, max u v} Y) ℤ),
+  [∀ (K L : CochainComplex (AlgebraicGeometry.RingedSite.Modules.{u, v, max u v} Y) ℤ),
     HomologicalComplex.HasMapBifunctor K L (Stacks.SheafOfModules.Tensor.sheafTensor Y.O)
       (ComplexShape.up ℤ)]
 
@@ -92,7 +92,7 @@ This is the step which makes the lowest term of the complex
 `n = a - 1`. -/
 theorem isFlat_opcycles_of_hasTorAmplitude_truncGE
     (T : DerivedTensorProduct.{u, v, max u v, d} Y)
-    (P : CochainComplex (RingedSite.Modules.{u, v, max u v} Y) ℤ) (n b : ℤ)
+    (P : CochainComplex (AlgebraicGeometry.RingedSite.Modules.{u, v, max u v} Y) ℤ) (n b : ℤ)
     [P.IsStrictlyGE n] [P.IsStrictlyLE b]
     (hflat : ∀ i : ℤ,
       AlgebraicGeometry.SheafOfModules.IsFlat.{v, u, max u v, max u v} (O := Y.O) (P.X i))
@@ -143,7 +143,7 @@ theorem isFlat_opcycles_of_hasTorAmplitude_truncGE
       Triangle.π₃.mapIso (DerivedCategory.triangleOfSESIso hSE)
     have hφ : IsIso (DerivedCategory.Q.map (P.shortComplexTruncLEX₃ToTruncGE n (n + 1) rfl)) :=
       (DerivedCategory.isIso_Q_map_iff_quasiIso
-        (C := RingedSite.Modules.{u, v, max u v} Y) _).2 inferInstance
+        (C := AlgebraicGeometry.RingedSite.Modules.{u, v, max u v} Y) _).2 inferInstance
     exact e₃.symm ≪≫ @asIso _ _ _ _ _ hφ
   have hcoker := isFlat_cokernel_of_hasTorAmplitudeGE T
     (CochainComplex.mappingCone (P.ιTruncLE n)) (n + 1) hKflat hextflat hampGE

@@ -57,13 +57,15 @@ applies to the cone without an auxiliary monotonicity lemma.
 * [Stacks Project, Tag 0DII](https://stacks.math.columbia.edu/tag/0DII)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Pretriangulated
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.Pretriangulated
 
 universe u w d
 
 namespace AlgebraicGeometry.RingedSite
+open scoped _root_.AlgebraicGeometry
 
 section Cone
 
@@ -166,3 +168,4 @@ end Site
 end AlgebraicGeometry.RingedSite
 
 end
+end Stacks

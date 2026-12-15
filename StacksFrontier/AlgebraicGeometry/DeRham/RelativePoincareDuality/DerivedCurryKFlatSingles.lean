@@ -39,6 +39,7 @@ isomorphism of [Stacks, Tag 0A90].
 * [Stacks Project, Tag 08DM](https://stacks.math.columbia.edu/tag/08DM)
 -/
 
+namespace Stacks
 attribute [local instance high]
   CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
   CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
@@ -46,11 +47,12 @@ attribute [local instance high]
 @[expose] public noncomputable section
 
 open scoped Stacks.StandardDerivedModel Stacks.Topology.SheafTensorAdditiveOnOpens
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.RingedSite
+open scoped _root_.AlgebraicGeometry
 
 variable (Z : RingedSite.{u, u, u})
 
@@ -160,3 +162,4 @@ theorem homEquiv_Q_map_comp_strictlyPerfectHomComparison
 end AlgebraicGeometry.RingedSite
 
 end
+end Stacks

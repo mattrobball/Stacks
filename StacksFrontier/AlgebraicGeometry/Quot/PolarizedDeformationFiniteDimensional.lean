@@ -36,7 +36,8 @@ Let `k` be a field and `x = (X → Spec k, ℒ)` an object of `𝒫olarized` ove
 * [Stacks Project, Tag 07Y9](https://stacks.math.columbia.edu/tag/07Y9)
 -/
 
-open CategoryTheory CategoryTheory.Limits AlgebraicGeometry Deformation Deformation.Artin
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.AlgebraicGeometry Deformation Deformation.Artin
 
 universe u
 
@@ -122,7 +123,7 @@ theorem isFiniteDimensionalDeformationCategory_predeformationCategory
         (polarizedSliceProjection B hS hT ⋙ Over.post B.inclusion) x hx₀).projection).p) :=
       ⟨hD.predeformation⟩
     let : Fact (SchlessingerConditionS2 (Functor.Elements.π
-        (isomorphismClasses (BasedCategory.ofFunctor (predeformationCategory iΛ
+        (Deformation.isomorphismClasses (BasedCategory.ofFunctor (predeformationCategory iΛ
           (polarizedSliceProjection B hS hT ⋙ Over.post B.inclusion) x hx₀).projection)
           hD.predeformation.cofibered))) := ⟨tangentConditionS2 hD⟩
     obtain ⟨e, -⟩ := tangentSpace_deformationCategory_linearEquiv_of_tangentFunctorData B S hS iΛ
@@ -144,3 +145,4 @@ theorem isFiniteDimensionalDeformationCategory_predeformationCategory
 end AlgebraicGeometry.PolarizedDeformation
 
 end
+end Stacks

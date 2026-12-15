@@ -20,6 +20,7 @@ coprojections of a binary coproduct of schemes form an open cover
 one of `f`, `g`.
 -/
 
+namespace Stacks
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits
@@ -27,32 +28,34 @@ open CategoryTheory CategoryTheory.Limits
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- Being étale is Zariski-local at the source. -/
 instance etale_isZariskiLocalAtSource :
-    IsZariskiLocalAtSource (@Etale : MorphismProperty Scheme.{u}) :=
-  HasRingHomProperty.instIsZariskiLocalAtSource
+    AlgebraicGeometry.IsZariskiLocalAtSource (@AlgebraicGeometry.Etale : MorphismProperty AlgebraicGeometry.Scheme.{u}) :=
+  AlgebraicGeometry.HasRingHomProperty.instIsZariskiLocalAtSource
 
 /-- A morphism out of a binary coproduct of schemes is étale as soon as both of its components
 are. -/
-theorem etale_coprod {A B T : Scheme.{u}} (f : A ⟶ T) (g : B ⟶ T) (hf : Etale f)
-    (hg : Etale g) : Etale (coprod.desc f g) := by
-  have : Etale f := hf
-  have : Etale g := hg
-  rw [IsZariskiLocalAtSource.iff_of_openCover (P := @Etale) (coprodOpenCover.{u, u} A B)]
+theorem etale_coprod {A B T : AlgebraicGeometry.Scheme.{u}} (f : A ⟶ T) (g : B ⟶ T) (hf : AlgebraicGeometry.Etale f)
+    (hg : AlgebraicGeometry.Etale g) : AlgebraicGeometry.Etale (coprod.desc f g) := by
+  have : AlgebraicGeometry.Etale f := hf
+  have : AlgebraicGeometry.Etale g := hg
+  rw [AlgebraicGeometry.IsZariskiLocalAtSource.iff_of_openCover (P := @AlgebraicGeometry.Etale) (AlgebraicGeometry.coprodOpenCover.{u, u} A B)]
   intro i
   cases i with
   | inl a =>
     cases a
-    change Etale (coprod.inl ≫ coprod.desc f g)
+    change AlgebraicGeometry.Etale (coprod.inl ≫ coprod.desc f g)
     rw [coprod.inl_desc]
     exact inferInstance
   | inr b =>
     cases b
-    change Etale (coprod.inr ≫ coprod.desc f g)
+    change AlgebraicGeometry.Etale (coprod.inr ≫ coprod.desc f g)
     rw [coprod.inr_desc]
     exact inferInstance
 
 end AlgebraicGeometry
 
 end
+end Stacks

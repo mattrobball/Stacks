@@ -57,6 +57,7 @@ makes the limit statement hold by transport of structure, with no commutation le
 * [Stacks Project, Tag 01YX](https://stacks.math.columbia.edu/tag/01YX)
 -/
 
+namespace Stacks
 @[expose] public section
 
 universe u
@@ -64,8 +65,9 @@ universe u
 open CategoryTheory Limits
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
-variable {I : Type u} [Category.{u} I] {T : Scheme.{u}} (D : I ⥤ Scheme.{u})
+variable {I : Type u} [Category.{u} I] {T : AlgebraicGeometry.Scheme.{u}} (D : I ⥤ AlgebraicGeometry.Scheme.{u})
   (c : Cone D) (hc : IsLimit c)
 
 /-- Given a diagram `{ Dⱼ }` of schemes, an index `i`, and a scheme `T` over the stage `Dᵢ` via
@@ -73,7 +75,7 @@ variable {I : Type u} [Category.{u} I] {T : Scheme.{u}} (D : I ⥤ Scheme.{u})
 indexed by the category `Over i` of objects of the index category lying over `i`. It is the
 composite of the functor regarding `{ Dⱼ }_{j ≥ i}` as a diagram of schemes over `Dᵢ`, the base
 change functor along `f`, and the forgetful functor of the over category of `T`. -/
-noncomputable def pullbackDiagram (i : I) (f : T ⟶ D.obj i) : Over i ⥤ Scheme.{u} :=
+noncomputable def pullbackDiagram (i : I) (f : T ⟶ D.obj i) : Over i ⥤ AlgebraicGeometry.Scheme.{u} :=
   Over.post D ⋙ Over.pullback f ⋙ Over.forget T
 
 /-- The scheme at the stage `j ≥ i` of the base changed system is the fibre product
@@ -139,7 +141,7 @@ def isLimitPullbackCone [IsCofiltered I] (i : I) (f : T ⟶ D.obj i) :
 morphisms are all affine, let `i` be an index, and let `f : T ⟶ Dᵢ` be a scheme over the stage
 `Dᵢ`. Then the limit of `{ Dⱼ }` exists and `(lim Dⱼ) ×_{Dᵢ} T = lim_{j ≥ i} (Dⱼ ×_{Dᵢ} T)`. -/
 noncomputable def isLimitPullbackConeLimitCone [IsCofiltered I]
-    [∀ {j k : I} (g : j ⟶ k), IsAffineHom (D.map g)] (i : I) (f : T ⟶ D.obj i) :
+    [∀ {j k : I} (g : j ⟶ k), AlgebraicGeometry.IsAffineHom (D.map g)] (i : I) (f : T ⟶ D.obj i) :
     IsLimit (pullbackCone D (limit.cone D) i f) :=
   isLimitPullbackCone D (limit.cone D) (limit.isLimit D) i f
 
@@ -154,3 +156,4 @@ add_to_stacks 01YV "base change commutes with the limit of the system (Lemma 01Y
 end AlgebraicGeometry
 
 end
+end Stacks

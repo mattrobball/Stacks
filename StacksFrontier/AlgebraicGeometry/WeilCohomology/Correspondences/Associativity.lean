@@ -96,7 +96,7 @@ section Quadruple
 variable {S X Y Z W : Scheme.{u}} (sX : X ⟶ S) (sY : Y ⟶ S) (sZ : Z ⟶ S) (sW : W ⟶ S)
 
 /-- The fourfold product `((X ×_S Y) ×_S Z) ×_S W`. -/
-abbrev quadrupleProduct : Scheme.{u} := pullback (tripleBase sX sY sZ) sW
+abbrev quadrupleProduct : Scheme.{u} := Limits.pullback (tripleBase sX sY sZ) sW
 
 /-- The structure morphism of the fourfold product. -/
 abbrev quadrupleBase : quadrupleProduct sX sY sZ sW ⟶ S :=
@@ -289,9 +289,9 @@ instance : Flat (pr₂₃₄ sX sY sZ sW) :=
 omit [LocallyOfFiniteType sX] [Smooth sX] [IsSeparated sX] [Smooth sY] [IsSeparated sY]
     [LocallyOfFiniteType sZ] [Smooth sZ] [IsSeparated sZ] in
 /-- `pr₁₃ : X × Y × Z ⟶ X × Z` has relative dimension `e` when `Y` has dimension `e`. -/
-theorem relativeDimension_pr₁₃ {e : ℕ} (hY : RelativeDimension sY e) :
-    RelativeDimension (pr₁₃ sX sY sZ) e :=
-  RelativeDimension.of_isPullback (isPullback_pr₁₂_pr₁₃ sX sY sZ)
+theorem relativeDimension_pr₁₃ {e : ℕ} (hY : AlgebraicGeometry.RelativeDimension sY e) :
+    AlgebraicGeometry.RelativeDimension (pr₁₃ sX sY sZ) e :=
+  AlgebraicGeometry.RelativeDimension.of_isPullback (isPullback_pr₁₂_pr₁₃ sX sY sZ)
     (relativeDimension_fst k sX sY hY)
 
 omit [LocallyOfFiniteType sX] [Smooth sX] [IsSeparated sX] [LocallyOfFiniteType sY] [Smooth sY]
@@ -299,8 +299,8 @@ omit [LocallyOfFiniteType sX] [Smooth sX] [IsSeparated sX] [LocallyOfFiniteType 
     [IsSeparated sW] in
 /-- `pr₁₂₃ : X × Y × Z × W ⟶ X × Y × Z` has relative dimension `g` when `W` has dimension
 `g`. -/
-theorem relativeDimension_pr₁₂₃ {g : ℕ} (hW : RelativeDimension sW g) :
-    RelativeDimension (pr₁₂₃ sX sY sZ sW) g :=
+theorem relativeDimension_pr₁₂₃ {g : ℕ} (hW : AlgebraicGeometry.RelativeDimension sW g) :
+    AlgebraicGeometry.RelativeDimension (pr₁₂₃ sX sY sZ sW) g :=
   relativeDimension_pr₁₂ k (prodBase sX sY) sZ sW hW
 
 omit [LocallyOfFiniteType sX] [Smooth sX] [IsSeparated sX] [Smooth sY] [IsSeparated sY]
@@ -308,9 +308,9 @@ omit [LocallyOfFiniteType sX] [Smooth sX] [IsSeparated sX] [Smooth sY] [IsSepara
     [IsSeparated sW] in
 /-- `pr₁₃₄ : X × Y × Z × W ⟶ X × Z × W` has relative dimension `e` when `Y` has dimension
 `e`. -/
-theorem relativeDimension_pr₁₃₄ {e : ℕ} (hY : RelativeDimension sY e) :
-    RelativeDimension (pr₁₃₄ sX sY sZ sW) e :=
-  RelativeDimension.of_isPullback (isPullback_pr₁₂₃_pr₁₃₄ sX sY sZ sW)
+theorem relativeDimension_pr₁₃₄ {e : ℕ} (hY : AlgebraicGeometry.RelativeDimension sY e) :
+    AlgebraicGeometry.RelativeDimension (pr₁₃₄ sX sY sZ sW) e :=
+  AlgebraicGeometry.RelativeDimension.of_isPullback (isPullback_pr₁₂₃_pr₁₃₄ sX sY sZ sW)
     (relativeDimension_pr₁₃ k sX sY sZ hY)
 
 omit [LocallyOfFiniteType sX] [Smooth sX] [IsSeparated sX] [LocallyOfFiniteType sY] [Smooth sY]
@@ -318,9 +318,9 @@ omit [LocallyOfFiniteType sX] [Smooth sX] [IsSeparated sX] [LocallyOfFiniteType 
     [IsSeparated sW] in
 /-- `pr₁₂₄ : X × Y × Z × W ⟶ X × Y × W` has relative dimension `f` when `Z` has dimension
 `f`. -/
-theorem relativeDimension_pr₁₂₄ {f : ℕ} (hZ : RelativeDimension sZ f) :
-    RelativeDimension (pr₁₂₄ sX sY sZ sW) f :=
-  RelativeDimension.of_isPullback (isPullback_pr₂₃₄_pr₁₂₄ sX sY sZ sW)
+theorem relativeDimension_pr₁₂₄ {f : ℕ} (hZ : AlgebraicGeometry.RelativeDimension sZ f) :
+    AlgebraicGeometry.RelativeDimension (pr₁₂₄ sX sY sZ sW) f :=
+  AlgebraicGeometry.RelativeDimension.of_isPullback (isPullback_pr₂₃₄_pr₁₂₄ sX sY sZ sW)
     (relativeDimension_pr₁₃ k sY sZ sW hZ)
 
 omit [Smooth sX] [IsSeparated sX] [LocallyOfFiniteType sY] [Smooth sY] [IsSeparated sY]
@@ -328,9 +328,9 @@ omit [Smooth sX] [IsSeparated sX] [LocallyOfFiniteType sY] [Smooth sY] [IsSepara
     [IsSeparated sW] in
 /-- `pr₂₃₄ : X × Y × Z × W ⟶ Y × Z × W` has relative dimension `d` when `X` has dimension
 `d`. -/
-theorem relativeDimension_pr₂₃₄ {d : ℕ} (hX : RelativeDimension sX d) :
-    RelativeDimension (pr₂₃₄ sX sY sZ sW) d :=
-  RelativeDimension.of_isPullback (isPullback_pr₂₃₄_pr₁₂₄ sX sY sZ sW).flip
+theorem relativeDimension_pr₂₃₄ {d : ℕ} (hX : AlgebraicGeometry.RelativeDimension sX d) :
+    AlgebraicGeometry.RelativeDimension (pr₂₃₄ sX sY sZ sW) d :=
+  AlgebraicGeometry.RelativeDimension.of_isPullback (isPullback_pr₂₃₄_pr₁₂₄ sX sY sZ sW).flip
     (relativeDimension_pr₂₃ k sX sY sW hX)
 
 end Field
@@ -349,8 +349,8 @@ def DiagonalClassFamily.FlatPullbackMul {k : Type u} [Field k] (Δ : DiagonalCla
     [Smooth sW']
     (f : W' ⟶ W)
     [LocallyOfFiniteType f] [Flat f] (hf : f ≫ sW = sW') {t N : ℕ}
-    (ht : RelativeDimension f t) (hN : RelativeDimension sW N)
-    (hN' : RelativeDimension sW' (t + N)) (n m : ℤ)
+    (ht : AlgebraicGeometry.RelativeDimension f t) (hN : AlgebraicGeometry.RelativeDimension sW N)
+    (hN' : AlgebraicGeometry.RelativeDimension sW' (t + N)) (n m : ℤ)
     (a : chowGroup (fieldChowSituation k) sW n) (b : chowGroup (fieldChowSituation k) sW m),
     chowGroupDegreeEquiv (fieldChowSituation k) sW' (by push_cast; ring)
         (flatPullbackChow (fieldChowSituation k) sW' sW f hf t ht (n + m - N)
@@ -381,8 +381,8 @@ def DiagonalClassFamily.ProjectionFormula {k : Type u} [Field k] (Δ : DiagonalC
     [Smooth sW']
     (p : W' ⟶ W)
     [IsProper p] [Flat p] (hp : p ≫ sW = sW') {t N : ℕ}
-    (ht : RelativeDimension p t) (hN : RelativeDimension sW N)
-    (hN' : RelativeDimension sW' (t + N)) (n m : ℤ)
+    (ht : AlgebraicGeometry.RelativeDimension p t) (hN : AlgebraicGeometry.RelativeDimension sW N)
+    (hN' : AlgebraicGeometry.RelativeDimension sW' (t + N)) (n m : ℤ)
     (x : chowGroup (fieldChowSituation k) sW' n) (y : chowGroup (fieldChowSituation k) sW m),
     chowGroupDegreeEquiv (fieldChowSituation k) sW (by push_cast; ring)
         (properChowPushforward (fieldChowSituation k) sW' sW p hp (n + (m + t) - (t + N : ℕ))
@@ -420,7 +420,7 @@ def DiagonalClassFamily.IntersectionAssoc {k : Type u} [Field k] (Δ : DiagonalC
     Prop :=
   ∀ {W : Scheme.{u}} (sW : W ⟶ (fieldChowSituation k).S) [LocallyOfFiniteType sW] [Smooth sW]
     {N : ℕ}
-    (hN : RelativeDimension sW N) (n m l : ℤ) (a : chowGroup (fieldChowSituation k) sW n)
+    (hN : AlgebraicGeometry.RelativeDimension sW N) (n m l : ℤ) (a : chowGroup (fieldChowSituation k) sW n)
     (b : chowGroup (fieldChowSituation k) sW m) (c : chowGroup (fieldChowSituation k) sW l),
     chowGroupDegreeEquiv (fieldChowSituation k) sW (by ring)
         (selfIntersectionProduct (fieldChowSituation k)
@@ -474,8 +474,8 @@ theorem DiagonalClassFamily.FlatPullbackMul.heq (hmul : Δ.FlatPullbackMul) {T T
     (sT' : T' ⟶ (fieldChowSituation k).S) [LocallyOfFiniteType sT'] [Smooth sT']
     (φ : T' ⟶ T)
     [LocallyOfFiniteType φ] [Flat φ] (hφ : φ ≫ sT = sT') {t N M : ℕ} (hM : M = t + N)
-    (ht : RelativeDimension φ t) (hN : RelativeDimension sT N)
-    (hM' : RelativeDimension sT' M) (n m : ℤ)
+    (ht : AlgebraicGeometry.RelativeDimension φ t) (hN : AlgebraicGeometry.RelativeDimension sT N)
+    (hM' : AlgebraicGeometry.RelativeDimension sT' M) (n m : ℤ)
     (a : chowGroup (fieldChowSituation k) sT n) (b : chowGroup (fieldChowSituation k) sT m) :
     pb[sT', sT, φ, hφ, t, ht, n + m - N] (μ sT N (Δ sT N hN) n m a b) ≍
       μ sT' M (Δ sT' M hM') (n + t) (m + t) (pb[sT', sT, φ, hφ, t, ht, n] a)
@@ -490,8 +490,8 @@ theorem DiagonalClassFamily.ProjectionFormula.heq_right (hproj : Δ.ProjectionFo
     {T T' : Scheme.{u}} (sT : T ⟶ (fieldChowSituation k).S) [LocallyOfFiniteType sT] [Smooth sT]
     (sT' : T' ⟶ (fieldChowSituation k).S) [LocallyOfFiniteType sT'] [Smooth sT']
     (p : T' ⟶ T) [IsProper p]
-    [Flat p] (hp : p ≫ sT = sT') {t N M : ℕ} (hM : M = t + N) (ht : RelativeDimension p t)
-    (hN : RelativeDimension sT N) (hM' : RelativeDimension sT' M) (n m : ℤ)
+    [Flat p] (hp : p ≫ sT = sT') {t N M : ℕ} (hM : M = t + N) (ht : AlgebraicGeometry.RelativeDimension p t)
+    (hN : AlgebraicGeometry.RelativeDimension sT N) (hM' : AlgebraicGeometry.RelativeDimension sT' M) (n m : ℤ)
     (x : chowGroup (fieldChowSituation k) sT' n) (y : chowGroup (fieldChowSituation k) sT m) :
     μ sT N (Δ sT N hN) n m (pf[sT', sT, p, hp, n] x) y ≍
       pf[sT', sT, p, hp, n + (m + t) - M]
@@ -506,8 +506,8 @@ theorem DiagonalClassFamily.ProjectionFormula.heq_left (hproj : Δ.ProjectionFor
     {T T' : Scheme.{u}} (sT : T ⟶ (fieldChowSituation k).S) [LocallyOfFiniteType sT] [Smooth sT]
     (sT' : T' ⟶ (fieldChowSituation k).S) [LocallyOfFiniteType sT'] [Smooth sT']
     (p : T' ⟶ T) [IsProper p]
-    [Flat p] (hp : p ≫ sT = sT') {t N M : ℕ} (hM : M = t + N) (ht : RelativeDimension p t)
-    (hN : RelativeDimension sT N) (hM' : RelativeDimension sT' M) (n m : ℤ)
+    [Flat p] (hp : p ≫ sT = sT') {t N M : ℕ} (hM : M = t + N) (ht : AlgebraicGeometry.RelativeDimension p t)
+    (hN : AlgebraicGeometry.RelativeDimension sT N) (hM' : AlgebraicGeometry.RelativeDimension sT' M) (n m : ℤ)
     (x : chowGroup (fieldChowSituation k) sT' n) (y : chowGroup (fieldChowSituation k) sT m) :
     μ sT N (Δ sT N hN) m n y (pf[sT', sT, p, hp, n] x) ≍
       pf[sT', sT, p, hp, m + t + n - M]
@@ -521,7 +521,7 @@ equality. -/
 theorem DiagonalClassFamily.IntersectionAssoc.heq (hassoc : Δ.IntersectionAssoc)
     {T : Scheme.{u}} (sT : T ⟶ (fieldChowSituation k).S) [LocallyOfFiniteType sT] [Smooth sT]
     {N : ℕ}
-    (hN : RelativeDimension sT N) (n m l : ℤ) (a : chowGroup (fieldChowSituation k) sT n)
+    (hN : AlgebraicGeometry.RelativeDimension sT N) (n m l : ℤ) (a : chowGroup (fieldChowSituation k) sT n)
     (b : chowGroup (fieldChowSituation k) sT m) (c : chowGroup (fieldChowSituation k) sT l) :
     μ sT N (Δ sT N hN) (n + m - N) l (μ sT N (Δ sT N hN) n m a b) c ≍
       μ sT N (Δ sT N hN) n (m + l - N) a (μ sT N (Δ sT N hN) m l b c) :=
@@ -539,8 +539,8 @@ omit [IsSeparated sX] [IsSeparated sY] [IsSeparated sZ] in
 variable (Δ) in
 /-- Composition of correspondences, unfolded: `c' ∘ c = pr₁₃,*(pr₁₂^* c · pr₂₃^* c')`, up to the
 transport of degrees. -/
-theorem compositionInt_heq [IsProper sY] {d e f : ℕ} (hX : RelativeDimension sX d)
-    (hY : RelativeDimension sY e) (hZ : RelativeDimension sZ f) (r s : ℤ)
+theorem compositionInt_heq [IsProper sY] {d e f : ℕ} (hX : AlgebraicGeometry.RelativeDimension sX d)
+    (hY : AlgebraicGeometry.RelativeDimension sY e) (hZ : AlgebraicGeometry.RelativeDimension sZ f) (r s : ℤ)
     (c : chowGroup (fieldChowSituation k) (prodBase sX sY) ((e : ℤ) - r))
     (c' : chowGroup (fieldChowSituation k) (prodBase sY sZ) ((f : ℤ) - s)) :
     compositionInt k sX sY sZ Δ hX hY hZ r s c c' ≍
@@ -558,7 +558,7 @@ omit [Smooth sX] [IsSeparated sX] [Smooth sY] [IsSeparated sY] [Smooth sZ] [IsSe
 /-- **Stacks 02RG on the first square**: `pr₁₂^* pr₁₃,* = pr₁₃₄,* pr₁₂₃^*` from `A_j(X × Y × Z)`
 to `A_{j+g}(X × Z × W)`. -/
 theorem flatPullbackChow_pr₁₂_properChowPushforward_pr₁₃ [IsProper sY] {g : ℕ}
-    (hW : RelativeDimension sW g) (j : ℤ)
+    (hW : AlgebraicGeometry.RelativeDimension sW g) (j : ℤ)
     (z : chowGroup (fieldChowSituation k) (tripleBase sX sY sZ) j) :
     pb[tripleBase sX sZ sW, prodBase sX sZ, pr₁₂ sX sZ sW, pr₁₂_comp_prodBase sX sZ sW, g,
         relativeDimension_pr₁₂ k sX sZ sW hW, j]
@@ -576,7 +576,7 @@ omit [Smooth sX] [IsSeparated sX] [Smooth sY] [IsSeparated sY] [Smooth sZ] [IsSe
 /-- **Stacks 02RG on the second square**: `pr₂₃^* pr₁₃,* = pr₁₂₄,* pr₂₃₄^*` from
 `A_j(Y × Z × W)` to `A_{j+d}(X × Y × W)`. -/
 theorem flatPullbackChow_pr₂₃_properChowPushforward_pr₁₃ [IsProper sZ] {d : ℕ}
-    (hX : RelativeDimension sX d) (j : ℤ)
+    (hX : AlgebraicGeometry.RelativeDimension sX d) (j : ℤ)
     (z : chowGroup (fieldChowSituation k) (tripleBase sY sZ sW) j) :
     pb[tripleBase sX sY sW, prodBase sY sW, pr₂₃ sX sY sW, pr₂₃_comp_prodBase sX sY sW, d,
         relativeDimension_pr₂₃ k sX sY sW hX, j]
@@ -596,8 +596,8 @@ back through `pr₁₂₃` and `p₃₄^* c''` through `pr₁₃₄`. This is th
 computation: the definition, Stacks 02RG, Stacks 0FFB and Stacks 0FFC. -/
 theorem compositionInt_compositionInt_heq_left (hmul : Δ.FlatPullbackMul)
     (hproj : Δ.ProjectionFormula) [IsProper sY] [IsProper sZ] {d e f g : ℕ}
-    (hX : RelativeDimension sX d) (hY : RelativeDimension sY e) (hZ : RelativeDimension sZ f)
-    (hW : RelativeDimension sW g) (r s t : ℤ)
+    (hX : AlgebraicGeometry.RelativeDimension sX d) (hY : AlgebraicGeometry.RelativeDimension sY e) (hZ : AlgebraicGeometry.RelativeDimension sZ f)
+    (hW : AlgebraicGeometry.RelativeDimension sW g) (r s t : ℤ)
     (c : chowGroup (fieldChowSituation k) (prodBase sX sY) ((e : ℤ) - r))
     (c' : chowGroup (fieldChowSituation k) (prodBase sY sZ) ((f : ℤ) - s))
     (c'' : chowGroup (fieldChowSituation k) (prodBase sZ sW) ((g : ℤ) - t)) :
@@ -658,8 +658,8 @@ omit [IsSeparated sZ] in
 other bracketing: the definition, Stacks 02RG, Stacks 0FFB and Stacks 0FFC. -/
 theorem compositionInt_compositionInt_heq_right (hmul : Δ.FlatPullbackMul)
     (hproj : Δ.ProjectionFormula) [IsProper sY] [IsProper sZ] {d e f g : ℕ}
-    (hX : RelativeDimension sX d) (hY : RelativeDimension sY e) (hZ : RelativeDimension sZ f)
-    (hW : RelativeDimension sW g) (r s t : ℤ)
+    (hX : AlgebraicGeometry.RelativeDimension sX d) (hY : AlgebraicGeometry.RelativeDimension sY e) (hZ : AlgebraicGeometry.RelativeDimension sZ f)
+    (hW : AlgebraicGeometry.RelativeDimension sW g) (r s t : ℤ)
     (c : chowGroup (fieldChowSituation k) (prodBase sX sY) ((e : ℤ) - r))
     (c' : chowGroup (fieldChowSituation k) (prodBase sY sZ) ((f : ℤ) - s))
     (c'' : chowGroup (fieldChowSituation k) (prodBase sZ sW) ((g : ℤ) - t)) :
@@ -721,8 +721,8 @@ theorem compositionInt_compositionInt_heq_right (hmul : Δ.FlatPullbackMul)
 for a family of diagonal classes with the three properties of Stacks 0FFB, 0FFC and 0FC1. -/
 theorem compositionInt_assoc (hmul : Δ.FlatPullbackMul) (hproj : Δ.ProjectionFormula)
     (hassoc : Δ.IntersectionAssoc) [IsProper sY] [IsProper sZ] {d e f g : ℕ}
-    (hX : RelativeDimension sX d) (hY : RelativeDimension sY e) (hZ : RelativeDimension sZ f)
-    (hW : RelativeDimension sW g) (r s t : ℤ)
+    (hX : AlgebraicGeometry.RelativeDimension sX d) (hY : AlgebraicGeometry.RelativeDimension sY e) (hZ : AlgebraicGeometry.RelativeDimension sZ f)
+    (hW : AlgebraicGeometry.RelativeDimension sW g) (r s t : ℤ)
     (c : chowGroup (fieldChowSituation k) (prodBase sX sY) ((e : ℤ) - r))
     (c' : chowGroup (fieldChowSituation k) (prodBase sY sZ) ((f : ℤ) - s))
     (c'' : chowGroup (fieldChowSituation k) (prodBase sZ sW) ((g : ℤ) - t)) :

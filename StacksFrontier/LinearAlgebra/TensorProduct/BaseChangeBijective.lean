@@ -36,6 +36,7 @@ change by its values on pure tensors is compared with another such map.
   bijective together.
 -/
 
+namespace Stacks
 @[expose] public section
 
 open scoped TensorProduct
@@ -71,3 +72,4 @@ theorem bijective_iff_of_tmul_comm {f : M₀ ⊗[R] M →+ M₁} {g : M₀ ⊗[R
 end TensorProduct
 
 end
+end Stacks

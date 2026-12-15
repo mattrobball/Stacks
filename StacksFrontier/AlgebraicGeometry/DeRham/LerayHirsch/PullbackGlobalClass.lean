@@ -15,13 +15,15 @@ of `Γ(X, Ω^•_{X/S})` to the class of its image under the canonical map of de
 * `AlgebraicGeometry.Scheme.Hom.deRhamCohomologyPullback_abelianGlobalClass`.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u
 
 namespace AlgebraicGeometry.Scheme.Hom
+open scoped _root_.AlgebraicGeometry _root_.AlgebraicGeometry.Scheme _root_.AlgebraicGeometry.Scheme.Hom
 
 open Stacks.Cech.Hypercohomology
 open Stacks.Cohomology.Leray (sectionsFunctor)
@@ -33,7 +35,7 @@ attribute [local instance 2000] HomotopyCategory.Plus.instHasPointwiseRightDeriv
 a commutative square `f ≫ p = p' ≫ g`, the pullback `H^i_{dR}(X/S) ⟶ H^i_{dR}(X'/S')` sends the
 class of a global cocycle of `Γ(X, Ω^•_{X/S})` to the class of its image in
 `Γ(X, f_*Ω^•_{X'/S'}) = Γ(X', Ω^•_{X'/S'})`. -/
-theorem deRhamCohomologyPullback_abelianGlobalClass {X' X S' S : Scheme.{u}} (f : X' ⟶ X)
+theorem deRhamCohomologyPullback_abelianGlobalClass {X' X S' S : AlgebraicGeometry.Scheme.{u}} (f : X' ⟶ X)
     (p : X ⟶ S) (p' : X' ⟶ S') (g : S' ⟶ S) (hcomm : f ≫ p = p' ≫ g) (i : ℤ)
     (s : ((sectionsFunctor X.toRingedSpace.carrier ⊤).mapCochainComplexPlus.obj
       (AlgebraicGeometry.SheafOfModules.deRhamAbelianComplexPlus (deRhamAlgebras p)
@@ -55,15 +57,16 @@ theorem deRhamCohomologyPullback_abelianGlobalClass {X' X S' S : Scheme.{u}} (f 
 end AlgebraicGeometry.Scheme.Hom
 
 namespace AlgebraicGeometry.SheafOfModules
+open scoped _root_.AlgebraicGeometry _root_.AlgebraicGeometry.SheafOfModules
 
-open Stacks.Cech.Hypercohomology TopologicalSpace
+open Stacks.Cech.Hypercohomology _root_.TopologicalSpace
 open Stacks.Cohomology.Leray (sectionsFunctor)
 
 attribute [local instance 2000] HasDerivedCategory.standard
 attribute [local instance 2000] HomotopyCategory.Plus.instHasPointwiseRightDerivedFunctorQuasiIso
 
-variable {X : RingedSpace.{u, u}} {A : TopCat.Sheaf CommRingCat.{u} X.carrier} {φ : A ⟶ X.sheaf}
-  (B : _root_.SheafOfModules.TensorExteriorSymmetricAlgebras
+variable {X : AlgebraicGeometry.RingedSpace.{u, u}} {A : TopCat.Sheaf CommRingCat.{u} X.carrier} {φ : A ⟶ X.sheaf}
+  (B : SheafOfModules.TensorExteriorSymmetricAlgebras
     (Opens.grothendieckTopology X.carrier) (moduleOfDifferentials.{u, u, u} φ))
   (D : DeRhamDifferential B)
 
@@ -87,3 +90,4 @@ theorem deRhamCohomologyAbelianIsoDeRhamCohomology_abelianGlobalClass (n : ℤ)
 end AlgebraicGeometry.SheafOfModules
 
 end
+end Stacks

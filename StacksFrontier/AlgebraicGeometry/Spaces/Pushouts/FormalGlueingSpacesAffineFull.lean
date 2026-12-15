@@ -51,15 +51,17 @@ base change of the situation), so these are reduction lemmas. Stacks 0AF4 is reg
 * [Stacks Project, Tag 03KO](https://stacks.math.columbia.edu/tag/03KO)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space.FormalGlueingSituation
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-- The closed-immersion construction in the slice over a space over `X`: a morphism `ψ` of
 glueing data into the restriction of a space `Qq` over `X`, whose two legs are closed
@@ -113,3 +115,4 @@ theorem isEquivalence_finiteGlueingFunctor_of_realization (D : FormalGlueingSitu
 end AlgebraicGeometry.Space.FormalGlueingSituation
 
 end
+end Stacks

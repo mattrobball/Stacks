@@ -61,10 +61,11 @@ canonical construction by `henselianPair_henselization` and `henselization_unive
 * [Stacks Project, Tag 0DYT](https://stacks.math.columbia.edu/tag/0DYT)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
-open scoped TensorProduct
+open _root_.CategoryTheory
+open scoped _root_.TensorProduct
 
 universe u w
 
@@ -256,3 +257,4 @@ end Smoothness
 end Deformation.Examples
 
 end
+end Stacks

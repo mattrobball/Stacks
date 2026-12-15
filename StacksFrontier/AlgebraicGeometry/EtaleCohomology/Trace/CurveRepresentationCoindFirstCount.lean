@@ -23,9 +23,10 @@ smooth curve.
 * `AlgebraicGeometry.exists_cover_rightDerived_coindTrivial_linearEquiv`.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits AlgebraicGeometry Stacks.GroupCohomology
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.AlgebraicGeometry Stacks.GroupCohomology
   Stacks.EtaleCohomology
 
 universe u
@@ -135,7 +136,7 @@ theorem exists_cover_rightDerived_coindTrivial_linearEquiv :
   · exact ((((etaleModuleGlobalSections.{u, 0} Λ C).rightDerived 1).mapIso
         ((etaleModuleExtensionByZero.{u, 0} Λ jC).mapIso e)) ≪≫
       (Stacks.DerivedIndexing.rightDerivedIso _ 1).app _ ≪≫
-      ((etaleModuleGlobalSections.{u, 0} Λ C).rightDerivedPlus ((1 : ℕ) : ℤ)).mapIso
+      ((CategoryTheory.Functor.rightDerivedPlus (etaleModuleGlobalSections.{u, 0} Λ C) ((1 : ℕ) : ℤ))).mapIso
         ((extensionByZeroDirectImageIntegralIso Λ jC cc.j g.hom cc.fb cc.isPullback.flip).app _) ≪≫
       integralDirectImageCohomologyIso Λ cc.fb _ ((1 : ℕ) : ℤ) ≪≫
       ((Stacks.DerivedIndexing.rightDerivedIso _ 1).app _).symm).toLinearEquiv
@@ -147,3 +148,4 @@ theorem exists_cover_rightDerived_coindTrivial_linearEquiv :
 end AlgebraicGeometry
 
 end
+end Stacks

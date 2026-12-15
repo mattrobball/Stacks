@@ -53,13 +53,15 @@ spectra of the global sections; for `ψ` the map induced by `f` it is the natura
 * [Stacks Project, Tag 05YQ](https://stacks.math.columbia.edu/tag/05YQ)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits CommRingCat
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CommRingCat
 
 universe u
 
 namespace AlgebraicGeometry.FiniteFreeAlgebra
+open scoped _root_.AlgebraicGeometry
 
 attribute [local implicit_reducible] FiniteFreeAlgebra.map
 
@@ -124,7 +126,7 @@ theorem specCoverIso_eq_structureIsoEquivSpecIso (m n : FiniteFreeAlgebra R d)
 isomorphism of `e`. -/
 theorem specCoverIso_hom_left {m n : FiniteFreeAlgebra R d} (e : StructureIso m n) :
     (specCoverIso e).hom.left =
-      Spec.map (ofHom (e.toAlgEquiv.symm : Carrier n →+* Carrier m)) := rfl
+      AlgebraicGeometry.Spec.map (ofHom (e.toAlgEquiv.symm : Carrier n →+* Carrier m)) := rfl
 
 /-- The isomorphism of spectra of the identity isomorphism of structures is the identity. -/
 theorem specCoverIso_refl_hom_left (m : FiniteFreeAlgebra R d) :
@@ -132,7 +134,7 @@ theorem specCoverIso_refl_hom_left (m : FiniteFreeAlgebra R d) :
   rw [specCoverIso_hom_left, StructureIso.toAlgEquiv_refl]
   rw [show ((AlgEquiv.refl : Carrier m ≃ₐ[R] Carrier m).symm : Carrier m →+* Carrier m) =
     RingHom.id (Carrier m) from rfl]
-  rw [ofHom_id, Spec.map_id]
+  rw [ofHom_id, AlgebraicGeometry.Spec.map_id]
   rfl
 
 /-- The isomorphism of spectra of a composite of isomorphisms of structures is the composite. -/
@@ -141,7 +143,7 @@ theorem specCoverIso_comp_hom_left {m n p : FiniteFreeAlgebra R d} (e : Structur
     (specCoverIso (e.comp f)).hom.left =
       (specCoverIso e).hom.left ≫ (specCoverIso f).hom.left := by
   rw [specCoverIso_hom_left, specCoverIso_hom_left, specCoverIso_hom_left,
-    ← Spec.map_comp, StructureIso.toAlgEquiv_comp]
+    ← AlgebraicGeometry.Spec.map_comp, StructureIso.toAlgEquiv_comp]
   rfl
 
 /-- **The isomorphism of spectra attached to an isomorphism of structures commutes with the
@@ -149,8 +151,8 @@ coordinatewise extension of scalars.** -/
 @[reassoc]
 theorem specCoverIso_mapRingHom (φ : R →+* S) {m n : FiniteFreeAlgebra R d}
     (e : StructureIso m n) :
-    (specCoverIso (e.map φ)).hom.left ≫ Spec.map (ofHom (Carrier.mapRingHom φ n)) =
-      Spec.map (ofHom (Carrier.mapRingHom φ m)) ≫ (specCoverIso e).hom.left := by
+    (specCoverIso (e.map φ)).hom.left ≫ AlgebraicGeometry.Spec.map (ofHom (Carrier.mapRingHom φ n)) =
+      AlgebraicGeometry.Spec.map (ofHom (Carrier.mapRingHom φ m)) ≫ (specCoverIso e).hom.left := by
   have hring : (ofHom (Carrier.mapRingHom φ n) : of (Carrier n) ⟶ of (Carrier (n.map φ))) ≫
       ofHom ((e.map φ).toAlgEquiv.symm : Carrier (n.map φ) →+* Carrier (m.map φ)) =
         ofHom (e.toAlgEquiv.symm : Carrier n →+* Carrier m) ≫
@@ -165,7 +167,7 @@ theorem specCoverIso_mapRingHom (φ : R →+* S) {m n : FiniteFreeAlgebra R d}
     rw [show ((e.toAlgEquiv : Carrier m →+* Carrier n) (e.toAlgEquiv.symm y)) = y from
       e.toAlgEquiv.apply_symm_apply y] at h
     exact h
-  rw [specCoverIso_hom_left, specCoverIso_hom_left, ← Spec.map_comp, ← Spec.map_comp, hring]
+  rw [specCoverIso_hom_left, specCoverIso_hom_left, ← AlgebraicGeometry.Spec.map_comp, ← AlgebraicGeometry.Spec.map_comp, hring]
 
 /-! ### The cover of a scheme attached to a structure on its global sections -/
 
@@ -173,26 +175,26 @@ theorem specCoverIso_mapRingHom (φ : R →+* S) {m n : FiniteFreeAlgebra R d}
 its global sections: the base change along `T ⟶ Spec Γ(T, 𝒪_T)` of the spectrum of the algebra of
 the structure. -/
 @[implicit_reducible]
-noncomputable def cover (T : Scheme.{u}) (m : FiniteFreeAlgebra Γ(T, ⊤) d) : Over T :=
+noncomputable def cover (T : AlgebraicGeometry.Scheme.{u}) (m : FiniteFreeAlgebra Γ(T, ⊤) d) : Over T :=
   (Over.pullback T.toSpecΓ).obj (specCover m)
 
 /-- The structure morphism of the cover is the second projection of the defining pullback. -/
-theorem cover_hom (T : Scheme.{u}) (m : FiniteFreeAlgebra Γ(T, ⊤) d) :
+theorem cover_hom (T : AlgebraicGeometry.Scheme.{u}) (m : FiniteFreeAlgebra Γ(T, ⊤) d) :
     (cover T m).hom = pullback.snd (specCover m).hom T.toSpecΓ := rfl
 
 /-- The projection of the cover to the spectrum of the algebra of the structure. -/
-noncomputable abbrev coverProj (T : Scheme.{u}) (m : FiniteFreeAlgebra Γ(T, ⊤) d) :
+noncomputable abbrev coverProj (T : AlgebraicGeometry.Scheme.{u}) (m : FiniteFreeAlgebra Γ(T, ⊤) d) :
     (cover T m).left ⟶ (specCover m).left :=
   pullback.fst (specCover m).hom T.toSpecΓ
 
 /-- The defining cartesian square of the cover. -/
-theorem isPullback_cover (T : Scheme.{u}) (m : FiniteFreeAlgebra Γ(T, ⊤) d) :
+theorem isPullback_cover (T : AlgebraicGeometry.Scheme.{u}) (m : FiniteFreeAlgebra Γ(T, ⊤) d) :
     IsPullback (coverProj T m) (cover T m).hom (specCover m).hom T.toSpecΓ :=
   IsPullback.of_hasPullback _ _
 
 /-- **The cover attached to a free `d`-dimensional structure is finite locally free of
 degree `d`.** -/
-instance isFiniteLocallyFreeOfRank_cover (T : Scheme.{u}) (m : FiniteFreeAlgebra Γ(T, ⊤) d) :
+instance isFiniteLocallyFreeOfRank_cover (T : AlgebraicGeometry.Scheme.{u}) (m : FiniteFreeAlgebra Γ(T, ⊤) d) :
     Stacks.Morphisms.IsFiniteLocallyFreeOfRank (cover T m).hom d :=
   haveI : Stacks.Morphisms.IsFiniteLocallyFreeOfRank (specCover m).hom d :=
     isFiniteLocallyFreeOfRank_specCover m
@@ -202,31 +204,31 @@ instance isFiniteLocallyFreeOfRank_cover (T : Scheme.{u}) (m : FiniteFreeAlgebra
 
 section Map
 
-variable {T U V : Scheme.{u}}
+variable {T U V : AlgebraicGeometry.Scheme.{u}}
 
 /-- The underlying morphism of spectra of a morphism of covers. -/
 noncomputable def specMapOf {ψ : Γ(U, ⊤) →+* Γ(T, ⊤)} {m : FiniteFreeAlgebra Γ(T, ⊤) d}
     {n : FiniteFreeAlgebra Γ(U, ⊤) d} (e : StructureIso m (n.map ψ)) :
     (specCover m).left ⟶ (specCover n).left :=
-  (specCoverIso e).hom.left ≫ Spec.map (ofHom (Carrier.mapRingHom ψ n))
+  (specCoverIso e).hom.left ≫ AlgebraicGeometry.Spec.map (ofHom (Carrier.mapRingHom ψ n))
 
 /-- The underlying morphism of spectra of a morphism of covers is the isomorphism of spectra of
 `e` followed by the spectrum of the coordinatewise extension of scalars along `ψ`. -/
 theorem specMapOf_eq {ψ : Γ(U, ⊤) →+* Γ(T, ⊤)} {m : FiniteFreeAlgebra Γ(T, ⊤) d}
     {n : FiniteFreeAlgebra Γ(U, ⊤) d} (e : StructureIso m (n.map ψ)) :
-    specMapOf e = (specCoverIso e).hom.left ≫ Spec.map (ofHom (Carrier.mapRingHom ψ n)) := rfl
+    specMapOf e = (specCoverIso e).hom.left ≫ AlgebraicGeometry.Spec.map (ofHom (Carrier.mapRingHom ψ n)) := rfl
 
 /-- The square of spectra underlying a morphism of covers is cartesian. -/
 theorem isPullback_specMapOf {ψ : Γ(U, ⊤) →+* Γ(T, ⊤)} {m : FiniteFreeAlgebra Γ(T, ⊤) d}
     {n : FiniteFreeAlgebra Γ(U, ⊤) d} (e : StructureIso m (n.map ψ)) :
-    IsPullback (specMapOf e) (specCover m).hom (specCover n).hom (Spec.map (ofHom ψ)) := by
+    IsPullback (specMapOf e) (specCover m).hom (specCover n).hom (AlgebraicGeometry.Spec.map (ofHom ψ)) := by
   rw [specMapOf_eq]
   have : IsIso ((specCoverIso e).hom.left) :=
     ⟨(specCoverIso e).inv.left,
       by rw [← Over.comp_left, (specCoverIso e).hom_inv_id, Over.id_left],
       by rw [← Over.comp_left, (specCoverIso e).inv_hom_id, Over.id_left]⟩
   have hiso : IsPullback ((specCoverIso e).hom.left) (specCover m).hom
-      (specCover (n.map ψ)).hom (𝟙 (Spec (.of Γ(T, ⊤)))) :=
+      (specCover (n.map ψ)).hom (𝟙 (AlgebraicGeometry.Spec (.of Γ(T, ⊤)))) :=
     IsPullback.of_horiz_isIso ⟨by rw [Category.comp_id]; exact Over.w (specCoverIso e).hom⟩
   have h := hiso.paste_horiz (isPullback_specCover_map ψ n)
   rwa [Category.id_comp] at h
@@ -234,7 +236,7 @@ theorem isPullback_specMapOf {ψ : Γ(U, ⊤) →+* Γ(T, ⊤)} {m : FiniteFreeA
 /-- The cartesian square of a morphism of covers, read against the spectrum of the algebra of the
 target structure. -/
 theorem isPullback_coverComp (f : T ⟶ U) {ψ : Γ(U, ⊤) →+* Γ(T, ⊤)}
-    (hψ : T.toSpecΓ ≫ Spec.map (ofHom ψ) = f ≫ U.toSpecΓ)
+    (hψ : T.toSpecΓ ≫ AlgebraicGeometry.Spec.map (ofHom ψ) = f ≫ U.toSpecΓ)
     {m : FiniteFreeAlgebra Γ(T, ⊤) d} {n : FiniteFreeAlgebra Γ(U, ⊤) d}
     (e : StructureIso m (n.map ψ)) :
     IsPullback (coverProj T m ≫ specMapOf e) (cover T m).hom (specCover n).hom
@@ -246,7 +248,7 @@ theorem isPullback_coverComp (f : T ⟶ U) {ψ : Γ(U, ⊤) →+* Γ(T, ⊤)}
 global sections compatible with it, and an isomorphism of `m` with the extension of scalars of
 `n` along `ψ`. -/
 noncomputable def coverMap (f : T ⟶ U) {ψ : Γ(U, ⊤) →+* Γ(T, ⊤)}
-    (hψ : T.toSpecΓ ≫ Spec.map (ofHom ψ) = f ≫ U.toSpecΓ)
+    (hψ : T.toSpecΓ ≫ AlgebraicGeometry.Spec.map (ofHom ψ) = f ≫ U.toSpecΓ)
     {m : FiniteFreeAlgebra Γ(T, ⊤) d} {n : FiniteFreeAlgebra Γ(U, ⊤) d}
     (e : StructureIso m (n.map ψ)) : (cover T m).left ⟶ (cover U n).left :=
   (isPullback_cover U n).lift (coverProj T m ≫ specMapOf e) ((cover T m).hom ≫ f)
@@ -255,7 +257,7 @@ noncomputable def coverMap (f : T ⟶ U) {ψ : Γ(U, ⊤) →+* Γ(T, ⊤)}
 /-- The morphism of covers commutes with the projections to the spectra, via `specMapOf e`. -/
 @[reassoc (attr := simp)]
 theorem coverMap_proj (f : T ⟶ U) {ψ : Γ(U, ⊤) →+* Γ(T, ⊤)}
-    (hψ : T.toSpecΓ ≫ Spec.map (ofHom ψ) = f ≫ U.toSpecΓ)
+    (hψ : T.toSpecΓ ≫ AlgebraicGeometry.Spec.map (ofHom ψ) = f ≫ U.toSpecΓ)
     {m : FiniteFreeAlgebra Γ(T, ⊤) d} {n : FiniteFreeAlgebra Γ(U, ⊤) d}
     (e : StructureIso m (n.map ψ)) :
     coverMap f hψ e ≫ coverProj U n = coverProj T m ≫ specMapOf e :=
@@ -264,7 +266,7 @@ theorem coverMap_proj (f : T ⟶ U) {ψ : Γ(U, ⊤) →+* Γ(T, ⊤)}
 /-- The morphism of covers lies over `f`. -/
 @[reassoc (attr := simp)]
 theorem coverMap_hom (f : T ⟶ U) {ψ : Γ(U, ⊤) →+* Γ(T, ⊤)}
-    (hψ : T.toSpecΓ ≫ Spec.map (ofHom ψ) = f ≫ U.toSpecΓ)
+    (hψ : T.toSpecΓ ≫ AlgebraicGeometry.Spec.map (ofHom ψ) = f ≫ U.toSpecΓ)
     {m : FiniteFreeAlgebra Γ(T, ⊤) d} {n : FiniteFreeAlgebra Γ(U, ⊤) d}
     (e : StructureIso m (n.map ψ)) :
     coverMap f hψ e ≫ (cover U n).hom = (cover T m).hom ≫ f :=
@@ -273,7 +275,7 @@ theorem coverMap_hom (f : T ⟶ U) {ψ : Γ(U, ⊤) →+* Γ(T, ⊤)}
 /-- **A morphism of covers presents the cover of `T` as the base change along `f` of the cover of
 `U`.** This is the degree-`d` clause of Stacks 05YQ for the morphisms of `ℋ_d`. -/
 theorem isPullback_coverMap (f : T ⟶ U) {ψ : Γ(U, ⊤) →+* Γ(T, ⊤)}
-    (hψ : T.toSpecΓ ≫ Spec.map (ofHom ψ) = f ≫ U.toSpecΓ)
+    (hψ : T.toSpecΓ ≫ AlgebraicGeometry.Spec.map (ofHom ψ) = f ≫ U.toSpecΓ)
     {m : FiniteFreeAlgebra Γ(T, ⊤) d} {n : FiniteFreeAlgebra Γ(U, ⊤) d}
     (e : StructureIso m (n.map ψ)) :
     IsPullback (coverMap f hψ e) (cover T m).hom (cover U n).hom f :=
@@ -281,22 +283,22 @@ theorem isPullback_coverMap (f : T ⟶ U) {ψ : Γ(U, ⊤) →+* Γ(T, ⊤)}
 
 /-- **The morphism of covers of the identity data is the identity.** -/
 theorem coverMap_id (m : FiniteFreeAlgebra Γ(T, ⊤) d)
-    (hψ : T.toSpecΓ ≫ Spec.map (ofHom (RingHom.id Γ(T, ⊤))) = 𝟙 T ≫ T.toSpecΓ) :
+    (hψ : T.toSpecΓ ≫ AlgebraicGeometry.Spec.map (ofHom (RingHom.id Γ(T, ⊤))) = 𝟙 T ≫ T.toSpecΓ) :
     coverMap (𝟙 T) hψ (StructureIso.refl m) = 𝟙 (cover T m).left := by
   refine (isPullback_cover T m).hom_ext ?_ ?_
   · rw [coverMap_proj, Category.id_comp, specMapOf_eq, specCoverIso_refl_hom_left,
       Category.id_comp,
       show (Carrier.mapRingHom (RingHom.id Γ(T, ⊤)) m) = RingHom.id (Carrier m) from rfl,
-      ofHom_id, Spec.map_id]
+      ofHom_id, AlgebraicGeometry.Spec.map_id]
     exact Category.comp_id _
   · rw [coverMap_hom, Category.comp_id, Category.id_comp]
 
 /-- **The morphism of covers of a composite of data is the composite.** -/
 theorem coverMap_comp (g : V ⟶ T) (f : T ⟶ U) {χ : Γ(T, ⊤) →+* Γ(V, ⊤)}
     {ψ : Γ(U, ⊤) →+* Γ(T, ⊤)}
-    (hχ : V.toSpecΓ ≫ Spec.map (ofHom χ) = g ≫ T.toSpecΓ)
-    (hψ : T.toSpecΓ ≫ Spec.map (ofHom ψ) = f ≫ U.toSpecΓ)
-    (hχψ : V.toSpecΓ ≫ Spec.map (ofHom (χ.comp ψ)) = (g ≫ f) ≫ U.toSpecΓ)
+    (hχ : V.toSpecΓ ≫ AlgebraicGeometry.Spec.map (ofHom χ) = g ≫ T.toSpecΓ)
+    (hψ : T.toSpecΓ ≫ AlgebraicGeometry.Spec.map (ofHom ψ) = f ≫ U.toSpecΓ)
+    (hχψ : V.toSpecΓ ≫ AlgebraicGeometry.Spec.map (ofHom (χ.comp ψ)) = (g ≫ f) ≫ U.toSpecΓ)
     {l : FiniteFreeAlgebra Γ(V, ⊤) d} {m : FiniteFreeAlgebra Γ(T, ⊤) d}
     {n : FiniteFreeAlgebra Γ(U, ⊤) d}
     (e₁ : StructureIso l (m.map χ)) (e₂ : StructureIso m (n.map ψ)) :
@@ -310,7 +312,7 @@ theorem coverMap_comp (g : V ⟶ T) (f : T ⟶ U) {χ : Γ(T, ⊤) →+* Γ(V, �
       show (ofHom ((Carrier.mapRingHom χ (n.map ψ)).comp (Carrier.mapRingHom ψ n)) :
           of (Carrier n) ⟶ of (Carrier ((n.map ψ).map χ))) =
         ofHom (Carrier.mapRingHom ψ n) ≫ ofHom (Carrier.mapRingHom χ (n.map ψ)) from rfl,
-      Spec.map_comp]
+      AlgebraicGeometry.Spec.map_comp]
     simp only [Category.assoc]
     rw [specCoverIso_mapRingHom_assoc χ e₂]
   · rw [Category.assoc, coverMap_hom, coverMap_hom_assoc, coverMap_hom]
@@ -320,3 +322,4 @@ end Map
 end AlgebraicGeometry.FiniteFreeAlgebra
 
 end
+end Stacks

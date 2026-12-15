@@ -124,20 +124,22 @@ here mentions the direct image of the structure sheaf.
 * [Stacks Project, Tag 03ZW](https://stacks.math.columbia.edu/tag/03ZW)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 /-! ### Scheme-level facts about finite locally free morphisms -/
 
 /-- A finite locally free morphism of schemes is finite. This is one conjunct of Tag 02KB. -/
 theorem isFiniteLocallyFree_le_isFinite :
-    (@Stacks.Morphisms.IsFiniteLocallyFree.{u} : MorphismProperty Scheme.{u}) ≤
-      (@_root_.AlgebraicGeometry.IsFinite.{u} : MorphismProperty Scheme.{u}) :=
+    (@Stacks.Morphisms.IsFiniteLocallyFree.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}) ≤
+      (@_root_.AlgebraicGeometry.IsFinite.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}) :=
   fun _ _ f hf =>
     ((Stacks.Morphisms.isFiniteLocallyFree_iff_isFinite_flat_locallyOfFinitePresentation
       f).mp hf).1
@@ -145,7 +147,7 @@ theorem isFiniteLocallyFree_le_isFinite :
 /-- A morphism of schemes which is finite locally free of rank `r` is finite. -/
 theorem isFiniteLocallyFreeOfRank_le_isFinite (r : ℕ) :
     Stacks.Morphisms.IsFiniteLocallyFreeOfRank.property.{u} r ≤
-      (@_root_.AlgebraicGeometry.IsFinite.{u} : MorphismProperty Scheme.{u}) :=
+      (@_root_.AlgebraicGeometry.IsFinite.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}) :=
   fun _ _ f hf =>
     have _ : Stacks.Morphisms.IsFiniteLocallyFreeOfRank f r := hf
     isFiniteLocallyFree_le_isFinite.{u} _ _ f
@@ -156,35 +158,35 @@ of Tag 02VO, and it is the form consumed by the effective-descent machinery of
 `StacksFrontier.AlgebraicGeometry.Descent.EffectiveEtaleDescent`. -/
 theorem isFiniteLocallyFree_descendsAlong_fppf :
     MorphismProperty.DescendsAlong
-      (@Stacks.Morphisms.IsFiniteLocallyFree.{u} : MorphismProperty Scheme.{u})
-      (@Surjective ⊓ @Flat ⊓ @LocallyOfFinitePresentation) :=
+      (@Stacks.Morphisms.IsFiniteLocallyFree.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
+      (@AlgebraicGeometry.Surjective ⊓ @AlgebraicGeometry.Flat ⊓ @AlgebraicGeometry.LocallyOfFinitePresentation) :=
   have _ := Stacks.Morphisms.isFiniteLocallyFree_descendsAlong.{u}
-  _root_.AlgebraicGeometry.descendsAlong_fppf_of_descendsAlong_fpqc _
+  descendsAlong_fppf_of_descendsAlong_fpqc _
 
 /-- Finite local freeness of a fixed rank satisfies fppf descent. -/
 theorem isFiniteLocallyFreeOfRank_descendsAlong_fppf (r : ℕ) :
     MorphismProperty.DescendsAlong
       (Stacks.Morphisms.IsFiniteLocallyFreeOfRank.property.{u} r)
-      (@Surjective ⊓ @Flat ⊓ @LocallyOfFinitePresentation) :=
+      (@AlgebraicGeometry.Surjective ⊓ @AlgebraicGeometry.Flat ⊓ @AlgebraicGeometry.LocallyOfFinitePresentation) :=
   have _ := Stacks.Morphisms.isFiniteLocallyFreeOfRank_descendsAlong.{u} r
-  _root_.AlgebraicGeometry.descendsAlong_fppf_of_descendsAlong_fpqc _
+  descendsAlong_fppf_of_descendsAlong_fpqc _
 
 /-- A finite locally free morphism of schemes has affine source over an affine target. -/
-theorem isAffine_of_isFiniteLocallyFree {Z W : Scheme.{u}} (p : W ⟶ Z)
-    (hp : Stacks.Morphisms.IsFiniteLocallyFree p) (hZ : IsAffine Z) : IsAffine W :=
+theorem isAffine_of_isFiniteLocallyFree {Z W : AlgebraicGeometry.Scheme.{u}} (p : W ⟶ Z)
+    (hp : Stacks.Morphisms.IsFiniteLocallyFree p) (hZ : AlgebraicGeometry.IsAffine Z) : AlgebraicGeometry.IsAffine W :=
   have _ := hp.toIsAffineHom
   have _ := hZ
-  isAffine_of_isAffineHom p
+  AlgebraicGeometry.isAffine_of_isAffineHom p
 
 /-- A morphism of schemes which is finite locally free of rank `r` has affine source over an
 affine target. -/
-theorem isAffine_of_isFiniteLocallyFreeOfRank {r : ℕ} {Z W : Scheme.{u}} (p : W ⟶ Z)
-    (hp : Stacks.Morphisms.IsFiniteLocallyFreeOfRank.property.{u} r p) (hZ : IsAffine Z) :
-    IsAffine W :=
+theorem isAffine_of_isFiniteLocallyFreeOfRank {r : ℕ} {Z W : AlgebraicGeometry.Scheme.{u}} (p : W ⟶ Z)
+    (hp : Stacks.Morphisms.IsFiniteLocallyFreeOfRank.property.{u} r p) (hZ : AlgebraicGeometry.IsAffine Z) :
+    AlgebraicGeometry.IsAffine W :=
   have h : Stacks.Morphisms.IsFiniteLocallyFreeOfRank p r := hp
   isAffine_of_isFiniteLocallyFree p h.isFiniteLocallyFree hZ
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-! ### Effective descent along a surjective étale morphism -/
 
@@ -195,7 +197,7 @@ It follows from the finite case, because a finite locally free morphism is finit
 and finite local freeness satisfies fppf descent. -/
 theorem isEffectiveDescentAlongSurjectiveEtale_isFiniteLocallyFree :
     IsEffectiveDescentAlongSurjectiveEtale B S hS
-      (@Stacks.Morphisms.IsFiniteLocallyFree.{u} : MorphismProperty Scheme.{u}) :=
+      (@Stacks.Morphisms.IsFiniteLocallyFree.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}) :=
   have _ := isFiniteLocallyFree_descendsAlong_fppf.{u}
   isEffectiveDescentAlongSurjectiveEtale_of_le
     (isEffectiveDescentAlongSurjectiveEtale_isFinite B S hS) isFiniteLocallyFree_le_isFinite.{u}
@@ -223,18 +225,18 @@ translated into the representable shape, which is the shape in which condition (
 Stacks 03ZW is stated: the base change over the chart is asserted to be *represented* by a
 scheme over the chart with `Q`, not merely to have `Q` on its affine base changes. -/
 theorem presheaf_iff_exists_etaleChart
-    {Q : MorphismProperty Scheme.{u}} [Q.RespectsIso]
-    [Q.DescendsAlong (@Surjective ⊓ @Flat ⊓ @LocallyOfFinitePresentation)]
-    (hQ : IsZariskiLocalAtTarget Q)
-    (hQaff : ∀ {Z W : Scheme.{u}} (p : W ⟶ Z), Q p → IsAffine Z → IsAffine W)
+    {Q : MorphismProperty AlgebraicGeometry.Scheme.{u}} [Q.RespectsIso]
+    [Q.DescendsAlong (@AlgebraicGeometry.Surjective ⊓ @AlgebraicGeometry.Flat ⊓ @AlgebraicGeometry.LocallyOfFinitePresentation)]
+    (hQ : AlgebraicGeometry.IsZariskiLocalAtTarget Q)
+    (hQaff : ∀ {Z W : AlgebraicGeometry.Scheme.{u}} (p : W ⟶ Z), Q p → AlgebraicGeometry.IsAffine Z → AlgebraicGeometry.IsAffine W)
     (hdesc : IsEffectiveDescentAlongSurjectiveEtale B S hS Q)
     {X Y : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
     (hX : IsAlgebraicSpace B S hS X) (hY : IsAlgebraicSpace B S hS Y) (f : X ⟶ Y) :
     (Q.inverseImage (BigFppfOver.toScheme B S hS)).presheaf f ↔
       ∃ (V : BigFppfOver B S hS) (g : yoneda.obj V ⟶ Y),
-        (MorphismProperty.inverseImage (@Surjective.{u} : MorphismProperty Scheme.{u})
+        (MorphismProperty.inverseImage (@AlgebraicGeometry.Surjective.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
           (BigFppfOver.toScheme B S hS)).presheaf g ∧
-        (MorphismProperty.inverseImage (@Etale.{u} : MorphismProperty Scheme.{u})
+        (MorphismProperty.inverseImage (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
           (BigFppfOver.toScheme B S hS)).presheaf g ∧
         (Q.inverseImage (BigFppfOver.toScheme B S hS)).presheaf (pullback.snd f g) := by
   refine ⟨fun hf => ?_, fun ⟨V, g, hs, he, h₃⟩ =>
@@ -258,18 +260,18 @@ This is the form in which a consumer already holding a chart uses the equivalenc
 existentially quantified form is
 `AlgebraicGeometry.Space.presheaf_iff_exists_etaleChart`. -/
 theorem presheaf_iff_of_surjectiveEtaleChart
-    {Q : MorphismProperty Scheme.{u}} [Q.RespectsIso] [Q.IsStableUnderBaseChange]
-    [Q.DescendsAlong (@Surjective ⊓ @Flat ⊓ @LocallyOfFinitePresentation)]
-    (hQ : IsZariskiLocalAtTarget Q)
-    (hQaff : ∀ {Z W : Scheme.{u}} (p : W ⟶ Z), Q p → IsAffine Z → IsAffine W)
+    {Q : MorphismProperty AlgebraicGeometry.Scheme.{u}} [Q.RespectsIso] [Q.IsStableUnderBaseChange]
+    [Q.DescendsAlong (@AlgebraicGeometry.Surjective ⊓ @AlgebraicGeometry.Flat ⊓ @AlgebraicGeometry.LocallyOfFinitePresentation)]
+    (hQ : AlgebraicGeometry.IsZariskiLocalAtTarget Q)
+    (hQaff : ∀ {Z W : AlgebraicGeometry.Scheme.{u}} (p : W ⟶ Z), Q p → AlgebraicGeometry.IsAffine Z → AlgebraicGeometry.IsAffine W)
     (hdesc : IsEffectiveDescentAlongSurjectiveEtale B S hS Q)
     {X Y : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
     (hX : IsAlgebraicSpace B S hS X) (hY : IsAlgebraicSpace B S hS Y)
     {f : X ⟶ Y} (hf : yoneda.relativelyRepresentable f)
     {A : BigFppfOver B S hS} {a : yoneda.obj A ⟶ Y}
-    (hs : (MorphismProperty.inverseImage (@Surjective.{u} : MorphismProperty Scheme.{u})
+    (hs : (MorphismProperty.inverseImage (@AlgebraicGeometry.Surjective.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf a)
-    (he : (MorphismProperty.inverseImage (@Etale.{u} : MorphismProperty Scheme.{u})
+    (he : (MorphismProperty.inverseImage (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf a) :
     (Q.inverseImage (BigFppfOver.toScheme B S hS)).presheaf f ↔
       Q ((BigFppfOver.toScheme B S hS).map (hf.snd a)) := by
@@ -293,15 +295,15 @@ theorem isFiniteLocallyFree_presheaf_iff_exists_etaleChart
     {X Y : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
     (hX : IsAlgebraicSpace B S hS X) (hY : IsAlgebraicSpace B S hS Y) (f : X ⟶ Y) :
     (MorphismProperty.inverseImage
-        (@Stacks.Morphisms.IsFiniteLocallyFree.{u} : MorphismProperty Scheme.{u})
+        (@Stacks.Morphisms.IsFiniteLocallyFree.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
         (BigFppfOver.toScheme B S hS)).presheaf f ↔
       ∃ (V : BigFppfOver B S hS) (g : yoneda.obj V ⟶ Y),
-        (MorphismProperty.inverseImage (@Surjective.{u} : MorphismProperty Scheme.{u})
+        (MorphismProperty.inverseImage (@AlgebraicGeometry.Surjective.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
           (BigFppfOver.toScheme B S hS)).presheaf g ∧
-        (MorphismProperty.inverseImage (@Etale.{u} : MorphismProperty Scheme.{u})
+        (MorphismProperty.inverseImage (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
           (BigFppfOver.toScheme B S hS)).presheaf g ∧
         (MorphismProperty.inverseImage
-          (@Stacks.Morphisms.IsFiniteLocallyFree.{u} : MorphismProperty Scheme.{u})
+          (@Stacks.Morphisms.IsFiniteLocallyFree.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
           (BigFppfOver.toScheme B S hS)).presheaf (pullback.snd f g) :=
   have _ := isFiniteLocallyFree_descendsAlong_fppf.{u}
   presheaf_iff_exists_etaleChart B S hS inferInstance
@@ -323,17 +325,17 @@ theorem isFiniteLocallyFree_presheaf_iff_of_surjectiveEtaleChart
     (hX : IsAlgebraicSpace B S hS X) (hY : IsAlgebraicSpace B S hS Y)
     {f : X ⟶ Y} (hf : yoneda.relativelyRepresentable f)
     {A : BigFppfOver B S hS} {a : yoneda.obj A ⟶ Y}
-    (hs : (MorphismProperty.inverseImage (@Surjective.{u} : MorphismProperty Scheme.{u})
+    (hs : (MorphismProperty.inverseImage (@AlgebraicGeometry.Surjective.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf a)
-    (he : (MorphismProperty.inverseImage (@Etale.{u} : MorphismProperty Scheme.{u})
+    (he : (MorphismProperty.inverseImage (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf a) :
     (MorphismProperty.inverseImage
-        (@Stacks.Morphisms.IsFiniteLocallyFree.{u} : MorphismProperty Scheme.{u})
+        (@Stacks.Morphisms.IsFiniteLocallyFree.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
         (BigFppfOver.toScheme B S hS)).presheaf f ↔
       Stacks.Morphisms.IsFiniteLocallyFree ((BigFppfOver.toScheme B S hS).map (hf.snd a)) :=
   have _ := isFiniteLocallyFree_descendsAlong_fppf.{u}
   have _ : MorphismProperty.IsStableUnderBaseChange
-      (@Stacks.Morphisms.IsFiniteLocallyFree.{u} : MorphismProperty Scheme.{u}) :=
+      (@Stacks.Morphisms.IsFiniteLocallyFree.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}) :=
     inferInstance
   presheaf_iff_of_surjectiveEtaleChart B S hS inferInstance
     (fun p hp hZ => isAffine_of_isFiniteLocallyFree p hp hZ)
@@ -357,9 +359,9 @@ theorem isFiniteLocallyFreeOfRank_presheaf_iff_exists_etaleChart (r : ℕ)
         (Stacks.Morphisms.IsFiniteLocallyFreeOfRank.property.{u} r)
         (BigFppfOver.toScheme B S hS)).presheaf f ↔
       ∃ (V : BigFppfOver B S hS) (g : yoneda.obj V ⟶ Y),
-        (MorphismProperty.inverseImage (@Surjective.{u} : MorphismProperty Scheme.{u})
+        (MorphismProperty.inverseImage (@AlgebraicGeometry.Surjective.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
           (BigFppfOver.toScheme B S hS)).presheaf g ∧
-        (MorphismProperty.inverseImage (@Etale.{u} : MorphismProperty Scheme.{u})
+        (MorphismProperty.inverseImage (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
           (BigFppfOver.toScheme B S hS)).presheaf g ∧
         (MorphismProperty.inverseImage
           (Stacks.Morphisms.IsFiniteLocallyFreeOfRank.property.{u} r)
@@ -383,9 +385,9 @@ theorem isFiniteLocallyFreeOfRank_presheaf_iff_of_surjectiveEtaleChart (r : ℕ)
     (hX : IsAlgebraicSpace B S hS X) (hY : IsAlgebraicSpace B S hS Y)
     {f : X ⟶ Y} (hf : yoneda.relativelyRepresentable f)
     {A : BigFppfOver B S hS} {a : yoneda.obj A ⟶ Y}
-    (hs : (MorphismProperty.inverseImage (@Surjective.{u} : MorphismProperty Scheme.{u})
+    (hs : (MorphismProperty.inverseImage (@AlgebraicGeometry.Surjective.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf a)
-    (he : (MorphismProperty.inverseImage (@Etale.{u} : MorphismProperty Scheme.{u})
+    (he : (MorphismProperty.inverseImage (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf a) :
     (MorphismProperty.inverseImage
         (Stacks.Morphisms.IsFiniteLocallyFreeOfRank.property.{u} r)
@@ -408,16 +410,16 @@ surjectivity in the relatively representable sense. The two forms of surjectivit
 Tag 03MD, `AlgebraicGeometry.Space.presheafSurjective_iff_isSurjective`, applied to the chart,
 whose representability is part of its étaleness. -/
 theorem presheaf_iff_of_etaleChart_surjectiveOnPoints
-    {Q : MorphismProperty Scheme.{u}} [Q.RespectsIso] [Q.IsStableUnderBaseChange]
-    [Q.DescendsAlong (@Surjective ⊓ @Flat ⊓ @LocallyOfFinitePresentation)]
-    (hQ : IsZariskiLocalAtTarget Q)
-    (hQaff : ∀ {Z W : Scheme.{u}} (p : W ⟶ Z), Q p → IsAffine Z → IsAffine W)
+    {Q : MorphismProperty AlgebraicGeometry.Scheme.{u}} [Q.RespectsIso] [Q.IsStableUnderBaseChange]
+    [Q.DescendsAlong (@AlgebraicGeometry.Surjective ⊓ @AlgebraicGeometry.Flat ⊓ @AlgebraicGeometry.LocallyOfFinitePresentation)]
+    (hQ : AlgebraicGeometry.IsZariskiLocalAtTarget Q)
+    (hQaff : ∀ {Z W : AlgebraicGeometry.Scheme.{u}} (p : W ⟶ Z), Q p → AlgebraicGeometry.IsAffine Z → AlgebraicGeometry.IsAffine W)
     (hdesc : IsEffectiveDescentAlongSurjectiveEtale B S hS Q)
     {X Y : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
     (hX : IsAlgebraicSpace B S hS X) (hY : IsAlgebraicSpace B S hS Y)
     {f : X ⟶ Y} (hf : yoneda.relativelyRepresentable f)
     {A : BigFppfOver B S hS} {a : yoneda.obj A ⟶ Y}
-    (he : (MorphismProperty.inverseImage (@Etale.{u} : MorphismProperty Scheme.{u})
+    (he : (MorphismProperty.inverseImage (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf a)
     (hasurj : Function.Surjective (pointsMap B S hS (yoneda.obj A) a)) :
     (Q.inverseImage (BigFppfOver.toScheme B S hS)).presheaf f ↔
@@ -433,16 +435,16 @@ theorem isFiniteLocallyFree_presheaf_iff_of_etaleChart_surjectiveOnPoints
     (hX : IsAlgebraicSpace B S hS X) (hY : IsAlgebraicSpace B S hS Y)
     {f : X ⟶ Y} (hf : yoneda.relativelyRepresentable f)
     {A : BigFppfOver B S hS} {a : yoneda.obj A ⟶ Y}
-    (he : (MorphismProperty.inverseImage (@Etale.{u} : MorphismProperty Scheme.{u})
+    (he : (MorphismProperty.inverseImage (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf a)
     (hasurj : Function.Surjective (pointsMap B S hS (yoneda.obj A) a)) :
     (MorphismProperty.inverseImage
-        (@Stacks.Morphisms.IsFiniteLocallyFree.{u} : MorphismProperty Scheme.{u})
+        (@Stacks.Morphisms.IsFiniteLocallyFree.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
         (BigFppfOver.toScheme B S hS)).presheaf f ↔
       Stacks.Morphisms.IsFiniteLocallyFree ((BigFppfOver.toScheme B S hS).map (hf.snd a)) :=
   have _ := isFiniteLocallyFree_descendsAlong_fppf.{u}
   have _ : MorphismProperty.IsStableUnderBaseChange
-      (@Stacks.Morphisms.IsFiniteLocallyFree.{u} : MorphismProperty Scheme.{u}) :=
+      (@Stacks.Morphisms.IsFiniteLocallyFree.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}) :=
     inferInstance
   presheaf_iff_of_etaleChart_surjectiveOnPoints B S hS inferInstance
     (fun p hp hZ => isAffine_of_isFiniteLocallyFree p hp hZ)
@@ -464,7 +466,7 @@ theorem isFiniteLocallyFreeOfRank_presheaf_iff_of_etaleChart_surjectiveOnPoints 
     (hX : IsAlgebraicSpace B S hS X) (hY : IsAlgebraicSpace B S hS Y)
     {f : X ⟶ Y} (hf : yoneda.relativelyRepresentable f)
     {A : BigFppfOver B S hS} {a : yoneda.obj A ⟶ Y}
-    (he : (MorphismProperty.inverseImage (@Etale.{u} : MorphismProperty Scheme.{u})
+    (he : (MorphismProperty.inverseImage (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf a)
     (hasurj : Function.Surjective (pointsMap B S hS (yoneda.obj A) a)) :
     (MorphismProperty.inverseImage
@@ -481,3 +483,4 @@ theorem isFiniteLocallyFreeOfRank_presheaf_iff_of_etaleChart_surjectiveOnPoints 
 end AlgebraicGeometry.Space
 
 end
+end Stacks

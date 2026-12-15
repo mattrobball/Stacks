@@ -46,13 +46,15 @@ defining ideal sheaf of its range is the kernel ideal sheaf of the *represented*
 * [Stacks Project, Tag 02YU](https://stacks.math.columbia.edu/tag/02YU)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory Opposite
+open _root_.CategoryTheory Opposite
 
 universe u
 
 namespace CategoryTheory.Sheaf
+open scoped _root_.CategoryTheory.Sheaf
 
 variable {C : Type*} [Category C] {J : GrothendieckTopology C}
 
@@ -67,8 +69,9 @@ theorem apply_comp_app_eq_zero {A A' A'' : Sheaf J CommRingCat.{u}} (α : A ⟶ 
 end CategoryTheory.Sheaf
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 section Comp
 
@@ -88,7 +91,7 @@ theorem structureSharp_comp_app_apply_eq_zero (f : X ⟶ Y) (g : Y ⟶ Z)
       (smallEtaleRingedToposHom B S hS g).fSharp ≫ r := ⟨_, rfl⟩
   refine Eq.trans (fSharp_app_apply B S hS (f ≫ g) U a).symm ?_
   rw [← smallEtaleRingedToposHom_comp_fSharp B S hS f g, hrest, Category.assoc]
-  exact Sheaf.apply_comp_app_eq_zero _ _ U a hzero
+  exact CategoryTheory.Sheaf.apply_comp_app_eq_zero _ _ U a hzero
 
 /-- **Precomposition only grows the kernel of the structure map.**  On sections over an étale
 scheme chart of `Z` the kernel of `g♯` is contained in the kernel of `(f ≫ g)♯`, for an arbitrary
@@ -169,3 +172,4 @@ end Represented
 end AlgebraicGeometry.Space
 
 end
+end Stacks

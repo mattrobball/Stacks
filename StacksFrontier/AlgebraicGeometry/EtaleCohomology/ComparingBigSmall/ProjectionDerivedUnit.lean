@@ -47,11 +47,13 @@ the small-site inclusion being fully faithful and cocontinuous.
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u v
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] HasDerivedCategory.standard
 attribute [local instance] instHasSheafifySmallEtaleTopologyAddCommGrpCat
@@ -64,7 +66,7 @@ attribute [local instance] instHasSheafifySmallEtaleTopologyAddCommGrpCat
   instAdditiveSmallSheavesBigSheavesProjectionPullback
   instAdditiveBigSheavesSmallSheavesProjectionRestriction
 
-variable (B : BigEtaleSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigEtaleSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- `Rπ_{S,*}` on the unbounded derived category: the functor
 `D((Sch/S)_étale) ⥤ D(S_étale)` induced by the direct image `π_{S,*}` (restriction to the small
@@ -172,3 +174,4 @@ theorem projectionDerivedAdjunctionUnit_app_isIso
   infer_instance
 
 end AlgebraicGeometry
+end Stacks

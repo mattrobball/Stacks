@@ -114,7 +114,7 @@ theorem isIso_unit_of_isPullback_affineLine (hB : AffineLineConstantUnitIso k)
 
 /-- The restriction/direct-image adjunction of abelian sheaves along an étale `j`. -/
 abbrev etaleRestrictionAbAdj {U₀ U : Scheme.{u}} (j : U₀ ⟶ U) [Etale j] :=
-  (smallEtaleComposeBaseChangeAdj j).sheafPushforwardContinuous (E := Ab.{u + 1})
+  (AlgebraicGeometry.Scheme.Etale.smallEtaleComposeBaseChangeAdj j).sheafPushforwardContinuous (E := Ab.{u + 1})
     (smallEtaleTopology U₀) (smallEtaleTopology U)
 
 /-- The underlying abelian map of the unit of the restriction/direct-image adjunction of sheaves
@@ -191,7 +191,7 @@ along `e` is the base change of `𝐆_m ⊆ 𝐀¹_k` along a smooth `φT`, then
 private theorem isIso_smallEtalePullbackAb_map_unit_of_affineLine
     (hB : AffineLineConstantUnitIso k) {U U₀ T : Scheme.{u}} (j : U₀ ⟶ U) [QuasiCompact j]
     [QuasiSeparated j] (e : T ⟶ U) [Smooth e] (φT : T ⟶ affineLine k) [Smooth φT]
-    (φ₀ : pullback j e ⟶ (punctured k).toScheme)
+    (φ₀ : Limits.pullback j e ⟶ (punctured k).toScheme)
     (sq : IsPullback (pullback.snd j e) φ₀ φT (punctured k).ι) (N : ℕ) (hN0 : 0 < N)
     (hN : IsUnit (N : k)) (hunit : IsUnit ((N : ℤ) : Γ(U, ⊤)))
     (A : Sheaf (smallEtaleTopology U) Ab.{u + 1}) (hA : N • 𝟙 ((smallEtalePullbackAb j).obj A) = 0)

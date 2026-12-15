@@ -109,7 +109,7 @@ theorem ord_dominantFunctionFieldMap_eq_ord_base_of_etale {X Z : Scheme.{u}} (i 
     [AlgebraicGeometry.Etale i] [AlgebraicGeometry.IsIntegral X] [AlgebraicGeometry.IsIntegral Z]
     [IsLocallyNoetherian X] [IsLocallyNoetherian Z] [IsDominant i]
     (f : X.functionField) (z : Z) :
-    Z.ord (dominantFunctionFieldMap i f) z = X.ord f (i.base z) := by
+    Z.ord (AlgebraicGeometry.dominantFunctionFieldMap i f) z = X.ord f (i.base z) := by
   have hcoh : coheight (i.base z) = coheight z := Stacks.Etale.coheight_eq i z
   by_cases hz : coheight z = 1
   · have hiz : coheight (i.base z) = 1 := hcoh.trans hz
@@ -117,7 +117,7 @@ theorem ord_dominantFunctionFieldMap_eq_ord_base_of_etale {X Z : Scheme.{u}} (i 
     have : Ring.KrullDimLE 1 (Z.presheaf.stalk z) := krullDimLE_of_coheight_le hz.le
     rw [Scheme.ord_eq_ordHom_of_coheight_eq_one hz, Scheme.ord_eq_ordHom_of_coheight_eq_one hiz]
     exact congrArg (fun v ↦ Multiplicative.toAdd (WithZero.unzeroD 1 v))
-      (ordFrac_algebraMap_of_ord_eq (i.stalkMap z).hom (dominantFunctionFieldMap i)
+      (ordFrac_algebraMap_of_ord_eq (i.stalkMap z).hom (AlgebraicGeometry.dominantFunctionFieldMap i)
         (dominantFunctionFieldMap_algebraMap i z) (Stacks.Etale.ord_stalkMap i z) f)
   · have hiz : coheight (i.base z) ≠ 1 := fun h ↦ hz (hcoh.symm.trans h)
     simp [hz, hiz]

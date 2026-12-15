@@ -67,15 +67,17 @@ fibre product has to be computed.
 * [Stacks Project, Tag 02W8](https://stacks.math.columbia.edu/tag/02W8)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-- **Effective descent of immersions along surjective étale morphisms.** Immersions of schemes
 descend effectively along the surjective étale morphisms of the big fppf site of `S`: whenever a
@@ -87,7 +89,7 @@ The proof restricts the problem to the open subscheme of `a` on the coborder of 
 subset, where the datum is a closed-immersion datum, and applies
 `AlgebraicGeometry.Space.isEffectiveDescentAlongSurjectiveEtale_isClosedImmersion`. -/
 theorem isEffectiveDescentAlongSurjectiveEtale_isImmersion
-    (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S) :
+    (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S) :
     IsEffectiveDescentAlongSurjectiveEtale B S hS
       (@_root_.AlgebraicGeometry.IsImmersion.{u}) := by
   intro X Y f hX hY a c h q hqs hqe A m r sq hr
@@ -135,14 +137,14 @@ theorem isEffectiveDescentAlongSurjectiveEtale_isImmersion
   have hj₁oi : _root_.AlgebraicGeometry.IsOpenImmersion
       ((BigFppfOver.toScheme B S hS).map j₁) :=
     MorphismProperty.of_isPullback pmap hi₁oi
-  have hq₁s : Surjective ((BigFppfOver.toScheme B S hS).map q₁) :=
+  have hq₁s : AlgebraicGeometry.Surjective ((BigFppfOver.toScheme B S hS).map q₁) :=
     MorphismProperty.of_isPullback pmap.flip hqs
-  have hq₁e : Etale ((BigFppfOver.toScheme B S hS).map q₁) :=
+  have hq₁e : AlgebraicGeometry.Etale ((BigFppfOver.toScheme B S hS).map q₁) :=
     MorphismProperty.of_isPullback pmap.flip hqe
   have hj₁range : Set.range ((BigFppfOver.toScheme B S hS).map j₁).base =
       ((BigFppfOver.toScheme B S hS).map q).base ⁻¹'
         Set.range ((BigFppfOver.toScheme B S hS).map i₁).base := by
-    simpa using Scheme.image_preimage_eq_of_isPullback pmap Set.univ
+    simpa using AlgebraicGeometry.Scheme.image_preimage_eq_of_isPullback pmap Set.univ
   -- the leg of the datum factors through the restricted chart, as a closed immersion
   obtain ⟨w₁, hw₁⟩ := exists_comp_eq_of_isOpenImmersion j₁ hj₁oi
     (hr.rep.snd (𝟙 (yoneda.obj c))) (by
@@ -159,7 +161,7 @@ theorem isEffectiveDescentAlongSurjectiveEtale_isImmersion
       (((BigFppfOver.toScheme B S hS).map w₁).base y) =
       ((BigFppfOver.toScheme B S hS).map (hr.rep.snd (𝟙 (yoneda.obj c)))).base y := by
     intro y
-    rw [← Scheme.Hom.comp_apply, ← Functor.map_comp, hw₁]
+    rw [← AlgebraicGeometry.Scheme.Hom.comp_apply, ← Functor.map_comp, hw₁]
   have hrange1 : Set.range ((BigFppfOver.toScheme B S hS).map w₁).base =
       ((BigFppfOver.toScheme B S hS).map j₁).base ⁻¹'
         Set.range ((BigFppfOver.toScheme B S hS).map
@@ -175,7 +177,7 @@ theorem isEffectiveDescentAlongSurjectiveEtale_isImmersion
     intro x
     rw [← hi₁range']
     refine ⟨((BigFppfOver.toScheme B S hS).map q₁).base x, ?_⟩
-    rw [← Scheme.Hom.comp_apply, ← Scheme.Hom.comp_apply, ← Functor.map_comp, ← Functor.map_comp,
+    rw [← AlgebraicGeometry.Scheme.Hom.comp_apply, ← AlgebraicGeometry.Scheme.Hom.comp_apply, ← Functor.map_comp, ← Functor.map_comp,
       psite.w]
   have hclosed1 : IsClosed (Set.range ((BigFppfOver.toScheme B S hS).map w₁).base) := by
     rw [hrange1, ← hVpre]
@@ -279,10 +281,10 @@ theorem isAlgebraicSpace_and_isImmersion_of_surjectiveEtaleChart
     (hY : IsAlgebraicSpace B S hS Y)
     {U : BigFppfOver B S hS} {g : yoneda.obj U ⟶ Y}
     (hs : (MorphismProperty.presheaf (MorphismProperty.inverseImage
-      (@Surjective.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.Surjective.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS))) g)
     (he : (MorphismProperty.presheaf (MorphismProperty.inverseImage
-      (@Etale.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS))) g)
     (hV : IsImmersion B S hS (pullback.snd f g)) :
     IsAlgebraicSpace B S hS X ∧ IsImmersion B S hS f :=
@@ -308,14 +310,14 @@ theorem isImmersion_tfae_of_isAlgebraicSpace
       (∀ (Z : BigFppfOver B S hS) (g : yoneda.obj Z ⟶ G),
         IsImmersion B S hS (pullback.snd f g)),
       (∀ (Z : BigFppfOver B S hS) (g : yoneda.obj Z ⟶ G),
-        IsAffine ((BigFppfOver.toScheme B S hS).obj Z) →
+        AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj Z) →
           IsImmersion B S hS (pullback.snd f g)),
       (∃ (V : BigFppfOver B S hS) (g : yoneda.obj V ⟶ G),
         (MorphismProperty.presheaf (MorphismProperty.inverseImage
-          (@Surjective.{u} : MorphismProperty Scheme.{u})
+          (@AlgebraicGeometry.Surjective.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
           (BigFppfOver.toScheme B S hS))) g ∧
         (MorphismProperty.presheaf (MorphismProperty.inverseImage
-          (@Etale.{u} : MorphismProperty Scheme.{u})
+          (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
           (BigFppfOver.toScheme B S hS))) g ∧
         IsImmersion B S hS (pullback.snd f g)),
       (∃ (I : Type u) (U : I → Subfunctor G),
@@ -333,10 +335,10 @@ variable (B S hS)
 variable {X : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} {U : BigFppfOver B S hS}
     {φ : yoneda.obj U ⟶ X}
 variable (hs : (MorphismProperty.presheaf (MorphismProperty.inverseImage
-    (@Surjective.{u} : MorphismProperty Scheme.{u})
+    (@AlgebraicGeometry.Surjective.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
     (BigFppfOver.toScheme B S hS))) φ)
 variable (he : (MorphismProperty.presheaf (MorphismProperty.inverseImage
-    (@Etale.{u} : MorphismProperty Scheme.{u})
+    (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
     (BigFppfOver.toScheme B S hS))) φ)
 
 include hs he in
@@ -391,3 +393,4 @@ end Invariant
 end AlgebraicGeometry.Space
 
 end
+end Stacks

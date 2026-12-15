@@ -42,11 +42,13 @@ comparison is the derived dual on the nose rather than up to a comparison of mod
 * [Stacks Project, Tag 0A8Z](https://stacks.math.columbia.edu/tag/0A8Z)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 namespace AlgebraicGeometry.RingedSite
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
@@ -88,3 +90,4 @@ theorem derivedDualIsoSheafHomComplexUnit_hom
 end AlgebraicGeometry.RingedSite
 
 end
+end Stacks

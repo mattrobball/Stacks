@@ -26,22 +26,24 @@ spelling of the pullback of modules.
   that base change, with the image under the pullback of modules written as such.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits MonoidalCategory
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.MonoidalCategory
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] modulesMonoidalCategory
 attribute [local instance] Stacks.ProjectiveBundleConormal.monoidalSheafTensor
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 section Bridge
 
-variable (Y : Scheme.{u})
+variable (Y : AlgebraicGeometry.Scheme.{u})
 
 /-- The monoidal tensor product of `Y.Modules` is the tensor product sheaf
 `Stacks.SheafOfModules.Tensor.sheafTensor` of the structure presheaf, through the identity. -/
@@ -86,7 +88,7 @@ theorem zariskiReadingPullbackHom_naturality_modulePullback {T T' : BigFppfOver 
     (h : T' ⟶ T)
     {M N : Modules.{u, u} B S hS (schemeSpace T).obj (schemeSpace T).property}
     (f : M ⟶ N) :
-    (Scheme.Modules.pullback ((BigFppfOver.toScheme B S hS).map h)).map
+    (AlgebraicGeometry.Scheme.Modules.pullback ((BigFppfOver.toScheme B S hS).map h)).map
         ((zariskiReadingFunctor T).map f) ≫ (zariskiReadingPullbackHom h).app N =
       (zariskiReadingPullbackHom h).app M ≫
         (zariskiReadingFunctor T').map
@@ -102,8 +104,8 @@ change `τ^*R_T(𝒩 ⊗ ℳ) ⟶ R_{T'}φ^*(𝒩 ⊗ ℳ) ≅ R_{T'}(φ^*𝒩 �
 reading, Stacks 01CD for `τ` and the base change in both factors. -/
 def ZariskiReadingPullbackTensorCompat : Prop :=
   ∀ (N M : Modules.{u, u} B S hS (yonedaSpace B S hS T).obj (yonedaSpace B S hS T).property)
-    (hN : N.IsQuasicoherentOnSite) (hM : M.IsQuasicoherentOnSite),
-    (Scheme.Modules.pullback ((BigFppfOver.toScheme B S hS).map h)).map
+    (hN : (SheafOfModules.IsQuasicoherentOnSite N)) (hM : (SheafOfModules.IsQuasicoherentOnSite M)),
+    (AlgebraicGeometry.Scheme.Modules.pullback ((BigFppfOver.toScheme B S hS).map h)).map
         ((zariskiReadingTensorObjIso T N M hN hM).hom ≫
           (monoidalTensorSheafTensorIso ((BigFppfOver.toScheme B S hS).obj T)
             ((zariskiReadingFunctor T).obj N) ((zariskiReadingFunctor T).obj M)).hom) ≫
@@ -116,7 +118,7 @@ def ZariskiReadingPullbackTensorCompat : Prop :=
                 (forget₂ CommRingCat RingCat)
                 ((BigFppfOver.toScheme B S hS).obj T').ringCatSheaf.property⟩).map
             ((zariskiReadingPullbackHom h).app N)).app
-          ((Scheme.Modules.pullback ((BigFppfOver.toScheme B S hS).map h)).obj
+          ((AlgebraicGeometry.Scheme.Modules.pullback ((BigFppfOver.toScheme B S hS).map h)).obj
             ((zariskiReadingFunctor T).obj M)) ≫
           ((Stacks.SheafOfModules.Tensor.sheafTensor
             ⟨((BigFppfOver.toScheme B S hS).obj T').presheaf,
@@ -147,3 +149,4 @@ end Tensor
 end AlgebraicGeometry.Space
 
 end
+end Stacks

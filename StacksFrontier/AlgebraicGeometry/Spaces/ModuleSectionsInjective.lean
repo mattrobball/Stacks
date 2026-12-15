@@ -22,15 +22,17 @@ It is stated here, in one place, because consumers want it in the `𝒪_F`-modul
   by a monomorphism of `𝒪_F`-modules is injective.
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- A monomorphism of `𝒪_F`-modules is injective on the sections over every object of the small
 étale site of `F`. -/
@@ -43,3 +45,4 @@ theorem injective_val_app_of_mono {F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
 end AlgebraicGeometry.Space
 
 end
+end Stacks

@@ -63,13 +63,13 @@ this one consumes.
 -/
 
 attribute [local instance high]
-  CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
-  CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
+  Stacks.CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
+  Stacks.CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
 
 @[expose] public noncomputable section
 
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits CategoryTheory.Pretriangulated
-open TopologicalSpace StrictlyPerfect
+open TopologicalSpace _root_.Stacks.StrictlyPerfect
 open Stacks.Cohomology.GlueingComplexes
 open Stacks.Cohomology.PerfectComplexes (IsPerfect)
 open Stacks.Perfect.SupportedLiftTwoOpens (openInclusion)

@@ -46,19 +46,21 @@ which this tree has at `u` only.
 * [Stacks Project, Tag 077V](https://stacks.math.columbia.edu/tag/077V)
 -/
 
+namespace Stacks
 attribute [local instance]
   AlgebraicGeometry.Space.smallEtaleRingedSite_hasWeakSheafify_addCommGrpCat
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsLocallyBijective
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u w w'
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     (F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u) (hF : IsAlgebraicSpace B S hS F)
 
 /-! ### The colimit clauses of Stacks 03M1 at the universe of the schemes -/
@@ -115,8 +117,9 @@ theorem exists_not_isZero_quasicoherentSheaves
     ∃ M : QuasicoherentSheaves.{u, u} B S hS F hF,
       ¬ IsZero ((SheafOfModules.isQuasicoherentOnSite.{u + 1, u, u, u}
         ((Stacks.SheafOfModules.Tensor.ringSheaf (smallEtaleRingedSite B S hS F hF).O))).ι.obj M) :=
-  ⟨⟨_, SheafOfModules.isQuasicoherentOnSite_unit _⟩, h⟩
+  ⟨⟨_, Root.SheafOfModules.isQuasicoherentOnSite_unit _⟩, h⟩
 
 end AlgebraicGeometry.Space
 
 end
+end Stacks

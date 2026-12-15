@@ -87,7 +87,7 @@ of the fibre data with quotients of stalks is the same for both and is
 @[expose] public section
 
 open AlgebraicGeometry CategoryTheory TopologicalSpace
-open RingedSpaceModuleAdjunction
+open _root_.Stacks.RingedSpaceModuleAdjunction
 
 universe u
 
@@ -685,8 +685,8 @@ public theorem isFlatOverBaseAndFiberAt_iff {X Y S : Scheme.{u}}
     have : Module.Flat (B ⧸ (IsLocalRing.maximalIdeal R).map (algebraMap R B))
         (M ⧸ ((IsLocalRing.maximalIdeal R).map (algebraMap R B) • (⊤ : Submodule B M))) :=
       flat_quotient_smul_top_of_fiber f g F x x' rfl h.2
-    have hess : (algebraMap R A).EssentiallyOfFinitePresentation :=
-      LocallyOfFinitePresentation.essentiallyOfFinitePresentation_stalkMap (f ≫ g) x'
+    have hess : (RingHom.EssentiallyOfFinitePresentation (algebraMap R A)) :=
+      AlgebraicGeometry.LocallyOfFinitePresentation.essentiallyOfFinitePresentation_stalkMap (f ≫ g) x'
     obtain ⟨_, hB, hM⟩ :=
       Module.essentiallyOfFinitePresentation_and_flat_and_flat_of_flat_quotient_maximalIdeal
         (R := R) (S := B) (S' := A) (M := M) hess

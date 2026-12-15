@@ -47,20 +47,22 @@ the right (`CategoryTheory.Functor.rightDerivedCompIsoOfPreservesInjectiveObject
 injectives to acyclic objects agree (`ModuleSheafCohomology.extComparisonIso`).
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Abelian Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.Abelian Opposite
 
 universe u w t
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] FlatFppf.hasSheafify_fppf_addCommGrpCat
   FlatFppf.wEqualsLocallyBijective_fppf_addCommGrpCat
   AlgebraicStacks.hasSheafify_fppfAssociatedTopology
   AlgebraicStacks.wEqualsLocallyBijective_fppfAssociatedTopology
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-! ### The universe lift preserves injective objects -/
 
@@ -128,10 +130,10 @@ def fppfModulesHigherDirectImageULiftIso (n : ℕ) (F : fppfModules B S hS 𝒳)
   haveI := preservesInjectiveObjects_fppfModulesULift B S hS 𝒳
   haveI := preservesHomology_fppfModulesULift 𝒳
   haveI := preservesHomology_fppfModulesULift 𝒴
-  ((Functor.rightDerivedCompIso (fppfModulesPushforward B S hS f)
+  ((CategoryTheory.Functor.rightDerivedCompIso (fppfModulesPushforward B S hS f)
       (fppfModulesULift B S hS 𝒴) n).app F).symm ≪≫
-    (Functor.rightDerivedIsoOfNatIso (fppfModulesPushforwardULiftIso B S hS f) n).app F ≪≫
-    Functor.rightDerivedCompIsoOfPreservesInjectiveObjects (fppfModulesULift B S hS 𝒳)
+    (CategoryTheory.Functor.rightDerivedIsoOfNatIso (fppfModulesPushforwardULiftIso B S hS f) n).app F ≪≫
+    CategoryTheory.Functor.rightDerivedCompIsoOfPreservesInjectiveObjects (fppfModulesULift B S hS 𝒳)
       (fppfModulesPushforwardSucc B S hS f) F n
 
 /-! ### Cohomology -/
@@ -252,8 +254,8 @@ def stackModuleHigherDirectImageULiftIso (q : ℕ) :
       stackModuleULift B S hS τ 𝒳 ⋙
         moduleSheafHigherDirectImage.{u, u + 1, u, u + 1, u} B S hS 𝒳.val.val.p 𝒴.val.val.p
           𝒳.val.isFiberedInGroupoids 𝒴.val.isFiberedInGroupoids
-          (CatFiberedInGroupoids.homFunctor k.hom)
-          (CatFiberedInGroupoids.homFunctor_comp_p k.hom) (B.baseTopology τ)
+          (CategoryTheory.CatFiberedInGroupoids.homFunctor k.hom)
+          (CategoryTheory.CatFiberedInGroupoids.homFunctor_comp_p k.hom) (B.baseTopology τ)
           (B.baseTopology_le_topology τ) q :=
   letI := hasSheafify_associatedTopology_siteKind B S hS 𝒳.val.val.p 𝒳.val.isFiberedInGroupoids τ
   letI := FibredSite.wEqualsLocallyBijective_associatedTopology B S hS 𝒳.val.val.p τ
@@ -276,16 +278,16 @@ def stackModuleHigherDirectImageULiftIso (q : ℕ) :
   haveI : (stackModuleDirectImageSucc B S hS k τ).Additive :=
     Stacks.RelativeCech.moduleDirectImage_additive.{u, u + 1, u + 1, u, u, u} B S hS
       𝒳.val.val.p 𝒴.val.val.p 𝒳.val.isFiberedInGroupoids 𝒴.val.isFiberedInGroupoids
-      (CatFiberedInGroupoids.homFunctor k.hom) (CatFiberedInGroupoids.homFunctor_comp_p k.hom) τ
-  (Functor.rightDerivedCompIso (stackModuleDirectImage B S hS k τ)
+      (CategoryTheory.CatFiberedInGroupoids.homFunctor k.hom) (CategoryTheory.CatFiberedInGroupoids.homFunctor_comp_p k.hom) τ
+  (CategoryTheory.Functor.rightDerivedCompIso (stackModuleDirectImage B S hS k τ)
       (stackModuleULift B S hS τ 𝒴) q).symm ≪≫
-    Functor.rightDerivedIsoOfNatIso (stackModuleDirectImageULiftIso B S hS k τ) q ≪≫
-    Functor.rightDerivedCompNatIsoOfPreservesInjectiveObjects (stackModuleULift B S hS τ 𝒳)
+    CategoryTheory.Functor.rightDerivedIsoOfNatIso (stackModuleDirectImageULiftIso B S hS k τ) q ≪≫
+    CategoryTheory.Functor.rightDerivedCompNatIsoOfPreservesInjectiveObjects (stackModuleULift B S hS τ 𝒳)
       (stackModuleDirectImageSucc B S hS k τ) q ≪≫
     Functor.isoWhiskerLeft (stackModuleULift B S hS τ 𝒳)
       (AlgebraicStacks.moduleDirectImageRightDerivedIso B S hS 𝒳.val.val.p 𝒴.val.val.p
         𝒳.val.isFiberedInGroupoids 𝒴.val.isFiberedInGroupoids
-        (CatFiberedInGroupoids.homFunctor k.hom) (CatFiberedInGroupoids.homFunctor_comp_p k.hom)
+        (CategoryTheory.CatFiberedInGroupoids.homFunctor k.hom) (CategoryTheory.CatFiberedInGroupoids.homFunctor_comp_p k.hom)
         τ q)
 
 /-- **The comparison of higher direct images across the universe lift, in the form the criteria of
@@ -352,8 +354,8 @@ def stackModuleCohomologyULiftIso
 private theorem isZero_extFunctorObj_of_isZero_chgUniv.{a, b, v, w'} {C : Type w'}
     [Category.{v} C] [Abelian C] [HasExt.{a} C] [HasExt.{b} C] (X Y : C) (i : ℕ)
     (h : IsZero ((extFunctorObj.{a} X i).obj Y)) : IsZero ((extFunctorObj.{b} X i).obj Y) :=
-  have : Subsingleton (Ext.{a} X Y i) := AddCommGrpCat.subsingleton_of_isZero h
-  have : Subsingleton (Ext.{b} X Y i) := Ext.chgUniv.{a, b}.subsingleton
+  have : Subsingleton (CategoryTheory.Abelian.Ext.{a} X Y i) := AddCommGrpCat.subsingleton_of_isZero h
+  have : Subsingleton (CategoryTheory.Abelian.Ext.{b} X Y i) := Ext.chgUniv.{a, b}.subsingleton
   @AddCommGrpCat.isZero_of_subsingleton _ this
 
 /-- **`Ext` out of the structure sheaf on the `τ`-site at `u` vanishes exactly when `Ext` out of
@@ -383,3 +385,4 @@ end SiteKind
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

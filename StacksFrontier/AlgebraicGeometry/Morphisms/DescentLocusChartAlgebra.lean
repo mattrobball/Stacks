@@ -24,7 +24,9 @@ the degree zero cohomology.
 
 @[expose] public section
 
+namespace Stacks
 namespace Matrix
+open scoped _root_.Matrix
 
 variable {B : Type*} [CommRing B] {r β : ℕ}
 
@@ -37,10 +39,10 @@ theorem isUnit_det_of_linearIndependent_residueField (M : Matrix (Fin r) (Fin r)
   by_contra hM
   obtain ⟨q, hq, hdet⟩ := exists_max_ideal_of_mem_nonunits hM
   have hunit : IsUnit (M.map (algebraMap B q.ResidueField)) :=
-    linearIndependent_col_iff_isUnit.1 (h q)
+    _root_.Matrix.linearIndependent_col_iff_isUnit.1 (h q)
   have hmap : (M.map (algebraMap B q.ResidueField)).det = algebraMap B q.ResidueField M.det :=
     (RingHom.map_det (algebraMap B q.ResidueField) M).symm
-  rw [isUnit_iff_isUnit_det, hmap, IsScalarTower.algebraMap_apply B (B ⧸ q) q.ResidueField,
+  rw [_root_.Matrix.isUnit_iff_isUnit_det, hmap, IsScalarTower.algebraMap_apply B (B ⧸ q) q.ResidueField,
     Ideal.Quotient.algebraMap_eq, Ideal.Quotient.eq_zero_iff_mem.2 hdet, map_zero] at hunit
   exact not_isUnit_zero hunit
 
@@ -62,3 +64,4 @@ theorem eq_zero_of_mulVec_eq_zero_of_linearIndependent_residueField
     _ = 0 := by rw [hDM, Matrix.zero_mul]
 
 end Matrix
+end Stacks

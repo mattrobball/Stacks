@@ -46,9 +46,11 @@ of `P.primeCompl`; its `Localization.AtPrime P`-algebra structure is Mathlib's
 moved across.
 -/
 
+namespace Stacks
 @[expose] public section
 
 namespace Submodule
+open scoped _root_.Submodule
 
 /-- **An ideal multiple of an algebra lies in the base ring as soon as it does locally.** Let
 `B` be an algebra over `A` and `I` an ideal of `A`. If for every maximal ideal `P` of `A` the
@@ -66,12 +68,12 @@ theorem smul_top_le_range_algebraLinearMap_of_localization_maximal
         LinearMap.range (Algebra.linearMap (Localization.AtPrime P)
           (Localization (Algebra.algebraMapSubmonoid B P.primeCompl)))) :
     I • (⊤ : Submodule A B) ≤ LinearMap.range (Algebra.linearMap A B) := by
-  refine le_of_localization_maximal
+  refine Submodule.le_of_localization_maximal
     (fun P _ => Localization (Algebra.algebraMapSubmonoid B P.primeCompl))
     (fun P _ => (IsScalarTower.toAlgHom A B
       (Localization (Algebra.algebraMapSubmonoid B P.primeCompl))).toLinearMap)
     fun P _ => ?_
-  simp only [← restrictScalars_localized' (Localization.AtPrime P) P.primeCompl
+  simp only [← Submodule.restrictScalars_localized' (Localization.AtPrime P) P.primeCompl
       (IsScalarTower.toAlgHom A B
         (Localization (Algebra.algebraMapSubmonoid B P.primeCompl))).toLinearMap,
     localized'_smul_top, localized'_range_algebraLinearMap]
@@ -80,3 +82,4 @@ theorem smul_top_le_range_algebraLinearMap_of_localization_maximal
 end Submodule
 
 end
+end Stacks

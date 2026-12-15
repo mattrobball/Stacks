@@ -40,17 +40,19 @@ equivalence relation on `E` over `X`:
   equivalence relation.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] pointTopology
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
   {E X Y : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
 
 /-- Discrete limits of presheaves on the big fppf site (instance search times out without this
@@ -67,7 +69,7 @@ local instance (priority := high) hasPullback_presheaf_etaleAgreementRelation
   HasLimitsOfShape.has_limit _
 
 /-- The largest open subspace `K ⊆ E ×_X E` on which `ψ ∘ pr₁ = ψ ∘ pr₂`. -/
-abbrev etaleAgreementLocus (π : E ⟶ X) (ψ : E ⟶ Y) : Subfunctor (pullback π π) :=
+abbrev etaleAgreementLocus (π : E ⟶ X) (ψ : E ⟶ Y) : Subfunctor (Limits.pullback π π) :=
   agreementOpenSubspace (pullback.fst π π ≫ ψ) (pullback.snd π π ≫ ψ)
 
 /-- The open subspace `K ⊆ E ×_X E`, as an object over `X`. -/
@@ -156,7 +158,7 @@ immersion and the two composites agree on its image. -/
 theorem range_diagonal_le_etaleAgreementLocus (hE : IsAlgebraicSpace B S hS E)
     (hX : IsAlgebraicSpace B S hS X) {π : E ⟶ X} (hπ : IsEtale B S hS π) (ψ : E ⟶ Y) :
     Subfunctor.range (pullback.diagonal π) ≤ etaleAgreementLocus π ψ := by
-  have hP : IsAlgebraicSpace B S hS (pullback π π) := isAlgebraicSpace_pullback B S hS π π hE hE hX
+  have hP : IsAlgebraicSpace B S hS (Limits.pullback π π) := isAlgebraicSpace_pullback B S hS π π hE hE hX
   have hd : IsOpenImmersion B S hS (pullback.diagonal π) :=
     isOpenImmersion_diagonal_of_isUnramified B S hS hE hX π (isUnramified_of_isEtale B S hS hπ)
   refine le_agreementOpenSubspace hP (isOpenSubspace_subfunctorRange B S hS hE hd) ?_
@@ -171,8 +173,8 @@ theorem range_lift_swap_le_etaleAgreementLocus (hE : IsAlgebraicSpace B S hS E)
     (hab : Subfunctor.range (pullback.lift a b h) ≤ etaleAgreementLocus π ψ) :
     Subfunctor.range (pullback.lift b a h.symm) ≤ etaleAgreementLocus π ψ := by
   set K := etaleAgreementLocus π ψ
-  have hP : IsAlgebraicSpace B S hS (pullback π π) := isAlgebraicSpace_pullback B S hS π π hE hE hX
-  let σ : pullback π π ⟶ pullback π π :=
+  have hP : IsAlgebraicSpace B S hS (Limits.pullback π π) := isAlgebraicSpace_pullback B S hS π π hE hE hX
+  let σ : Limits.pullback π π ⟶ Limits.pullback π π :=
     pullback.lift (pullback.snd π π) (pullback.fst π π) pullback.condition.symm
   have hσ₁ : σ ≫ pullback.fst π π = pullback.snd π π := pullback.lift_fst _ _ _
   have hσ₂ : σ ≫ pullback.snd π π = pullback.fst π π := pullback.lift_snd _ _ _
@@ -204,7 +206,7 @@ theorem range_lift_trans_le_etaleAgreementLocus (hE : IsAlgebraicSpace B S hS E)
     (h₂ : Subfunctor.range (pullback.lift b c hbc) ≤ etaleAgreementLocus π ψ) :
     Subfunctor.range (pullback.lift a c (hab.trans hbc)) ≤ etaleAgreementLocus π ψ := by
   set K := etaleAgreementLocus π ψ
-  have hP : IsAlgebraicSpace B S hS (pullback π π) := isAlgebraicSpace_pullback B S hS π π hE hE hX
+  have hP : IsAlgebraicSpace B S hS (Limits.pullback π π) := isAlgebraicSpace_pullback B S hS π π hE hE hX
   have hK := isOpenSubspace_agreementOpenSubspace hP (pullback.fst π π ≫ ψ) (pullback.snd π π ≫ ψ)
   have hagree := etaleAgreementLocus_ι_comp_eq hY π ψ
   have hp₁ : IsEtale B S hS (pullback.fst π π) := isEtale_pullback_fst B S hS hE hX hE π π hπ
@@ -212,7 +214,7 @@ theorem range_lift_trans_le_etaleAgreementLocus (hE : IsAlgebraicSpace B S hS E)
   have hι : IsEtale B S hS K.ι := isEtale_of_isOpenImmersion B S hS hK.2
   have hK₁ : IsEtale B S hS (K.ι ≫ pullback.fst π π) := isEtale_comp B S hS hι hp₁
   -- The space of composable pairs `K ×_E K` and the composition map to `E ×_X E`.
-  let Q := pullback (K.ι ≫ pullback.snd π π) (K.ι ≫ pullback.fst π π)
+  let Q := Limits.pullback (K.ι ≫ pullback.snd π π) (K.ι ≫ pullback.fst π π)
   have hQ : IsAlgebraicSpace B S hS Q := isAlgebraicSpace_pullback B S hS _ _ hK.1 hK.1 hE
   have e : ∀ {W : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (k : W ⟶ K.toFunctor),
       k ≫ K.ι ≫ pullback.fst π π ≫ π = k ≫ K.ι ≫ pullback.snd π π ≫ π :=
@@ -230,7 +232,7 @@ theorem range_lift_trans_le_etaleAgreementLocus (hE : IsAlgebraicSpace B S hS E)
       _ = pullback.snd (K.ι ≫ pullback.snd π π) (K.ι ≫ pullback.fst π π) ≫ K.ι ≫
           pullback.snd π π ≫ π := e _
       _ = _ := by simp only [Category.assoc]
-  let m : Q ⟶ pullback π π := pullback.lift _ _ hw
+  let m : Q ⟶ Limits.pullback π π := pullback.lift _ _ hw
   have hm₁ : m ≫ pullback.fst π π =
       pullback.fst (K.ι ≫ pullback.snd π π) (K.ι ≫ pullback.fst π π) ≫ K.ι ≫
         pullback.fst π π := pullback.lift_fst _ _ _
@@ -241,7 +243,7 @@ theorem range_lift_trans_le_etaleAgreementLocus (hE : IsAlgebraicSpace B S hS E)
     isEtale_of_isEtale_over B S hS hQ hP hE m _ (pullback.fst π π)
       (isEtale_comp B S hS (isEtale_pullback_fst B S hS hK.1 hE hK.1 _ _ hK₁) hK₁) hp₁ hm₁
   -- The open subspace `V ⊆ E ×_X E` cut out by the image of `m`.
-  set V := openSubspaceOfPoints B S hS (pullback π π) (Set.range (pointsMap B S hS Q m))
+  set V := openSubspaceOfPoints B S hS (Limits.pullback π π) (Set.range (pointsMap B S hS Q m))
   have hVo : IsOpenSubspace B S hS V := by
     refine isOpenSubspace_openSubspaceOfPoints B S hS hP _ ?_
     rw [← Set.image_univ]
@@ -340,3 +342,4 @@ theorem isEquivalenceRelation_etaleAgreementPreRelation (hE : IsAlgebraicSpace B
 end AlgebraicGeometry.Space
 
 end
+end Stacks

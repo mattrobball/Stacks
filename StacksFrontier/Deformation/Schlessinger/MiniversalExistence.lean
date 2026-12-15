@@ -29,9 +29,10 @@ This file proves the implication (3) implies (2).
 * [Stacks Project, Tag 06IX](https://stacks.math.columbia.edu/tag/06IX)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 namespace Deformation
 
@@ -65,3 +66,4 @@ public theorem exists_minimalVersal_hasBijectiveDifferentialOnDerivationOrbits
 end Deformation
 
 end
+end Stacks

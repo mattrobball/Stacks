@@ -110,13 +110,15 @@ rather than by a second descent argument: a ring mapping to a nonzero ring is no
 * [Stacks Project, Tag 0BD7](https://stacks.math.columbia.edu/tag/0BD7)
 -/
 
+namespace Stacks
 @[expose] public section
 
 universe u
 
-open CategoryTheory Limits Opposite TopologicalSpace Algebra TensorProduct
+open _root_.CategoryTheory Limits Opposite _root_.TopologicalSpace _root_.Algebra _root_.TensorProduct _root_.Algebra.TensorProduct
 
 namespace Ideal
+open scoped _root_.Ideal
 
 /-- **The map of fibre rings along a localization of the base.** Let `R` be a localization of `T`
 at `N`, let `A` be a `T`-algebra and an `S`-algebra and an `R`-algebra compatibly, let `𝔭` be a
@@ -162,17 +164,18 @@ theorem fiberMapOfIsLocalization_one_tmul
 end Ideal
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- **The fibre of `Spec Γ(X, U) → Spec Γ(Y, V)` is the fibre of `Spec Γ(X, U) → X → Y`.** The
 two morphisms `Spec.map (f.appLE V U e) ≫ hV.fromSpec` and `hU.fromSpec ≫ f` are equal
 (`AlgebraicGeometry.IsAffineOpen.SpecMap_appLE_fromSpec`), and an open immersion on the target
 does not change a fibre (`AlgebraicGeometry.fiberCompIsoFiber`). -/
-noncomputable def fiberAppLEIsoFiberComp {X Y : Scheme.{u}} (f : X ⟶ Y)
-    {V : Y.Opens} {U : X.Opens} (hV : IsAffineOpen V) (hU : IsAffineOpen U) (e : U ≤ f ⁻¹ᵁ V)
+noncomputable def fiberAppLEIsoFiberComp {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y)
+    {V : Y.Opens} {U : X.Opens} (hV : AlgebraicGeometry.IsAffineOpen V) (hU : AlgebraicGeometry.IsAffineOpen U) (e : U ≤ f ⁻¹ᵁ V)
     (q : PrimeSpectrum ↑Γ(Y, V)) :
-    (Spec.map (f.appLE V U e)).fiber q ≅ (hU.fromSpec ≫ f).fiber (hV.fromSpec q) :=
-  IsAffineOpen.SpecMap_appLE_fromSpec f hV hU e ▸
-    fiberCompIsoFiber (Spec.map (f.appLE V U e)) hV.fromSpec q
+    (AlgebraicGeometry.Spec.map (f.appLE V U e)).fiber q ≅ (hU.fromSpec ≫ f).fiber (hV.fromSpec q) :=
+  AlgebraicGeometry.IsAffineOpen.SpecMap_appLE_fromSpec f hV hU e ▸
+    fiberCompIsoFiber (AlgebraicGeometry.Spec.map (f.appLE V U e)) hV.fromSpec q
 
 /-- **The fibre ring of an affine chart, as a subscheme of the fibre.** For affine opens
 `U ≤ f ⁻¹ᵁ V` and a prime `𝔮` of `Γ(Y, V)`, the canonical morphism
@@ -182,27 +185,27 @@ noncomputable def fiberAppLEIsoFiberComp {X Y : Scheme.{u}} (f : X ⟶ Y)
 `Spec Γ(X, U) → X → Y` (`AlgebraicGeometry.fiberAppLEIsoFiberComp`), and the fibre of a composite
 with an open immersion in front maps to the fibre of the second factor
 (`AlgebraicGeometry.fiberCompι`). -/
-noncomputable def fiberAppLEι {X Y : Scheme.{u}} (f : X ⟶ Y)
-    {V : Y.Opens} {U : X.Opens} (hV : IsAffineOpen V) (hU : IsAffineOpen U) (e : U ≤ f ⁻¹ᵁ V)
+noncomputable def fiberAppLEι {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y)
+    {V : Y.Opens} {U : X.Opens} (hV : AlgebraicGeometry.IsAffineOpen V) (hU : AlgebraicGeometry.IsAffineOpen U) (e : U ≤ f ⁻¹ᵁ V)
     (q : PrimeSpectrum ↑Γ(Y, V)) :
     letI : Algebra ↑Γ(Y, V) ↑Γ(X, U) := (f.appLE V U e).hom.toAlgebra
-    Spec (CommRingCat.of (q.asIdeal.Fiber ↑Γ(X, U))) ⟶ f.fiber (hV.fromSpec q) :=
+    AlgebraicGeometry.Spec (CommRingCat.of (q.asIdeal.Fiber ↑Γ(X, U))) ⟶ f.fiber (hV.fromSpec q) :=
   letI : Algebra ↑Γ(Y, V) ↑Γ(X, U) := (f.appLE V U e).hom.toAlgebra
   (specMapFiberIsoSpecFiberRing (R := ↑Γ(Y, V)) (S := ↑Γ(X, U)) q).inv ≫
     (fiberAppLEIsoFiberComp f hV hU e q).hom ≫ fiberCompι hU.fromSpec f (hV.fromSpec q)
 
 /-- **`AlgebraicGeometry.fiberAppLEι` is an open immersion**, being
 `AlgebraicGeometry.fiberCompι` of an open immersion preceded by two isomorphisms. -/
-theorem isOpenImmersion_fiberAppLEι {X Y : Scheme.{u}} (f : X ⟶ Y)
-    {V : Y.Opens} {U : X.Opens} (hV : IsAffineOpen V) (hU : IsAffineOpen U) (e : U ≤ f ⁻¹ᵁ V)
+theorem isOpenImmersion_fiberAppLEι {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y)
+    {V : Y.Opens} {U : X.Opens} (hV : AlgebraicGeometry.IsAffineOpen V) (hU : AlgebraicGeometry.IsAffineOpen U) (e : U ≤ f ⁻¹ᵁ V)
     (q : PrimeSpectrum ↑Γ(Y, V)) :
     letI : Algebra ↑Γ(Y, V) ↑Γ(X, U) := (f.appLE V U e).hom.toAlgebra
-    IsOpenImmersion (fiberAppLEι f hV hU e q) :=
+    AlgebraicGeometry.IsOpenImmersion (fiberAppLEι f hV hU e q) :=
   let : Algebra ↑Γ(Y, V) ↑Γ(X, U) := (f.appLE V U e).hom.toAlgebra
-  MorphismProperty.RespectsIso.precomp @IsOpenImmersion
+  MorphismProperty.RespectsIso.precomp @AlgebraicGeometry.IsOpenImmersion
     (specMapFiberIsoSpecFiberRing (R := ↑Γ(Y, V)) (S := ↑Γ(X, U)) q).inv
     ((fiberAppLEIsoFiberComp f hV hU e q).hom ≫ fiberCompι hU.fromSpec f (hV.fromSpec q))
-    (MorphismProperty.RespectsIso.precomp @IsOpenImmersion
+    (MorphismProperty.RespectsIso.precomp @AlgebraicGeometry.IsOpenImmersion
       (fiberAppLEIsoFiberComp f hV hU e q).hom
       (fiberCompι hU.fromSpec f (hV.fromSpec q))
       (isOpenImmersion_fiberCompι hU.fromSpec f (hV.fromSpec q)))
@@ -211,21 +214,21 @@ theorem isOpenImmersion_fiberAppLEι {X Y : Scheme.{u}} (f : X ⟶ Y)
 with its own equation `hV.fromSpec 𝔮 = y`, so that a consumer holding a point of `Y` — the
 generic point, say — can apply the morphism without transporting along an equality of points,
 which would change the fibre scheme. -/
-noncomputable def fiberChartι {X Y : Scheme.{u}} (f : X ⟶ Y)
-    {V : Y.Opens} {U : X.Opens} (hV : IsAffineOpen V) (hU : IsAffineOpen U) (e : U ≤ f ⁻¹ᵁ V)
+noncomputable def fiberChartι {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y)
+    {V : Y.Opens} {U : X.Opens} (hV : AlgebraicGeometry.IsAffineOpen V) (hU : AlgebraicGeometry.IsAffineOpen U) (e : U ≤ f ⁻¹ᵁ V)
     (q : PrimeSpectrum ↑Γ(Y, V)) (y : Y) (hy : hV.fromSpec q = y) :
     letI : Algebra ↑Γ(Y, V) ↑Γ(X, U) := (f.appLE V U e).hom.toAlgebra
-    Spec (CommRingCat.of (q.asIdeal.Fiber ↑Γ(X, U))) ⟶ f.fiber y :=
+    AlgebraicGeometry.Spec (CommRingCat.of (q.asIdeal.Fiber ↑Γ(X, U))) ⟶ f.fiber y :=
   letI : Algebra ↑Γ(Y, V) ↑Γ(X, U) := (f.appLE V U e).hom.toAlgebra
   hy ▸ fiberAppLEι f hV hU e q
 
 /-- **`AlgebraicGeometry.fiberChartι` is an open immersion.** With the point a variable the
 equation substitutes away and this is `AlgebraicGeometry.isOpenImmersion_fiberAppLEι`. -/
-theorem isOpenImmersion_fiberChartι {X Y : Scheme.{u}} (f : X ⟶ Y)
-    {V : Y.Opens} {U : X.Opens} (hV : IsAffineOpen V) (hU : IsAffineOpen U) (e : U ≤ f ⁻¹ᵁ V)
+theorem isOpenImmersion_fiberChartι {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y)
+    {V : Y.Opens} {U : X.Opens} (hV : AlgebraicGeometry.IsAffineOpen V) (hU : AlgebraicGeometry.IsAffineOpen U) (e : U ≤ f ⁻¹ᵁ V)
     (q : PrimeSpectrum ↑Γ(Y, V)) (y : Y) (hy : hV.fromSpec q = y) :
     letI : Algebra ↑Γ(Y, V) ↑Γ(X, U) := (f.appLE V U e).hom.toAlgebra
-    IsOpenImmersion (fiberChartι f hV hU e q y hy) := by
+    AlgebraicGeometry.IsOpenImmersion (fiberChartι f hV hU e q y hy) := by
   let _ : Algebra ↑Γ(Y, V) ↑Γ(X, U) := (f.appLE V U e).hom.toAlgebra
   subst hy
   exact isOpenImmersion_fiberAppLEι f hV hU e q
@@ -236,13 +239,13 @@ affine open containing a point and `𝔮` a prime of `Γ(Y, V)` with `𝔮.asIde
 point is `⊥` (`AlgebraicGeometry.genericPoint_eq_bot_of_affine`, `Γ(Y, V)` being a domain), and
 the generic point of a nonempty open is the generic point of the whole scheme
 (`AlgebraicGeometry.IsAffineOpen.primeIdealOf_genericPoint`). -/
-theorem fromSpec_eq_genericPoint_of_asIdeal_eq_bot {Y : Scheme.{u}} [IsIntegral Y]
-    {V : Y.Opens} (hV : IsAffineOpen V) {y : Y} (hy : y ∈ V)
+theorem fromSpec_eq_genericPoint_of_asIdeal_eq_bot {Y : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsIntegral Y]
+    {V : Y.Opens} (hV : AlgebraicGeometry.IsAffineOpen V) {y : Y} (hy : y ∈ V)
     (q : PrimeSpectrum ↑Γ(Y, V)) (hq : q.asIdeal = ⊥) :
     hV.fromSpec q = genericPoint Y := by
   have _ : Nonempty ↥(V.toScheme) := ⟨⟨y, hy⟩⟩
-  have _ : IsDomain ↑Γ(Y, V) := IsIntegral.component_integral V
-  rw [show q = ⊥ from PrimeSpectrum.ext hq, ← genericPoint_eq_bot_of_affine (Γ(Y, V)),
+  have _ : IsDomain ↑Γ(Y, V) := AlgebraicGeometry.IsIntegral.component_integral V
+  rw [show q = ⊥ from PrimeSpectrum.ext hq, ← AlgebraicGeometry.genericPoint_eq_bot_of_affine (Γ(Y, V)),
     ← hV.primeIdealOf_genericPoint, hV.fromSpec_primeIdealOf]
 
 /-- **The chart's generic fibre ring is the ring of an affine open of the generic fibre.** For
@@ -252,30 +255,30 @@ morphism `Spec (Ideal.Fiber ⊥ Γ(X, U)) ⟶ X_ξ`, an open immersion by
 
 This is why assumption (5) of Stacks Tag 0BD7 bears on `Ideal.Fiber ⊥ Γ(X, U)` at all: a
 trivializing section of `ℒ` on `X_ξ` restricts to this affine open. -/
-noncomputable def genericFiberChartι {X Y : Scheme.{u}} (f : X ⟶ Y) [IsIntegral Y] {x : X}
-    {V : Y.Opens} {U : X.Opens} (hV : IsAffineOpen V) (hU : IsAffineOpen U) (e : U ≤ f ⁻¹ᵁ V)
+noncomputable def genericFiberChartι {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y) [AlgebraicGeometry.IsIntegral Y] {x : X}
+    {V : Y.Opens} {U : X.Opens} (hV : AlgebraicGeometry.IsAffineOpen V) (hU : AlgebraicGeometry.IsAffineOpen U) (e : U ≤ f ⁻¹ᵁ V)
     (hx : x ∈ U) :
     letI : Algebra ↑Γ(Y, V) ↑Γ(X, U) := (f.appLE V U e).hom.toAlgebra
     letI : Nonempty ↥(V.toScheme) := ⟨⟨f x, e hx⟩⟩
-    letI : IsDomain ↑Γ(Y, V) := IsIntegral.component_integral V
-    Spec (CommRingCat.of ((⊥ : Ideal ↑Γ(Y, V)).Fiber ↑Γ(X, U))) ⟶ f.fiber (genericPoint Y) :=
+    letI : IsDomain ↑Γ(Y, V) := AlgebraicGeometry.IsIntegral.component_integral V
+    AlgebraicGeometry.Spec (CommRingCat.of ((⊥ : Ideal ↑Γ(Y, V)).Fiber ↑Γ(X, U))) ⟶ f.fiber (genericPoint Y) :=
   letI : Algebra ↑Γ(Y, V) ↑Γ(X, U) := (f.appLE V U e).hom.toAlgebra
   letI : Nonempty ↥(V.toScheme) := ⟨⟨f x, e hx⟩⟩
-  letI : IsDomain ↑Γ(Y, V) := IsIntegral.component_integral V
+  letI : IsDomain ↑Γ(Y, V) := AlgebraicGeometry.IsIntegral.component_integral V
   fiberChartι f hV hU e (⊥ : PrimeSpectrum ↑Γ(Y, V)) (genericPoint Y)
     (fromSpec_eq_genericPoint_of_asIdeal_eq_bot hV (e hx) (⊥ : PrimeSpectrum ↑Γ(Y, V)) rfl)
 
 /-- **`AlgebraicGeometry.genericFiberChartι` is an open immersion.** -/
-theorem isOpenImmersion_genericFiberChartι {X Y : Scheme.{u}} (f : X ⟶ Y) [IsIntegral Y] {x : X}
-    {V : Y.Opens} {U : X.Opens} (hV : IsAffineOpen V) (hU : IsAffineOpen U) (e : U ≤ f ⁻¹ᵁ V)
+theorem isOpenImmersion_genericFiberChartι {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y) [AlgebraicGeometry.IsIntegral Y] {x : X}
+    {V : Y.Opens} {U : X.Opens} (hV : AlgebraicGeometry.IsAffineOpen V) (hU : AlgebraicGeometry.IsAffineOpen U) (e : U ≤ f ⁻¹ᵁ V)
     (hx : x ∈ U) :
     letI : Algebra ↑Γ(Y, V) ↑Γ(X, U) := (f.appLE V U e).hom.toAlgebra
     letI : Nonempty ↥(V.toScheme) := ⟨⟨f x, e hx⟩⟩
-    letI : IsDomain ↑Γ(Y, V) := IsIntegral.component_integral V
-    IsOpenImmersion (genericFiberChartι f hV hU e hx) :=
+    letI : IsDomain ↑Γ(Y, V) := AlgebraicGeometry.IsIntegral.component_integral V
+    AlgebraicGeometry.IsOpenImmersion (genericFiberChartι f hV hU e hx) :=
   let : Algebra ↑Γ(Y, V) ↑Γ(X, U) := (f.appLE V U e).hom.toAlgebra
   have : Nonempty ↥(V.toScheme) := ⟨⟨f x, e hx⟩⟩
-  have : IsDomain ↑Γ(Y, V) := IsIntegral.component_integral V
+  have : IsDomain ↑Γ(Y, V) := AlgebraicGeometry.IsIntegral.component_integral V
   isOpenImmersion_fiberChartι f hV hU e (⊥ : PrimeSpectrum ↑Γ(Y, V)) (genericPoint Y)
     (fromSpec_eq_genericPoint_of_asIdeal_eq_bot hV (e hx) (⊥ : PrimeSpectrum ↑Γ(Y, V)) rfl)
 
@@ -288,20 +291,20 @@ The four algebra structures of the chart and the two scalar towers are built her
 `AlgebraicGeometry.germ_stalkMap_appLE`; the map itself is
 `Ideal.fiberMapOfIsLocalization` at the localization `Γ(Y, V) → 𝒪_{Y, f x}`, whose contraction of
 `⊥` is `⊥` because a germ on an integral scheme is injective. -/
-noncomputable def chartFiberBotToStalkFiberBot {X Y : Scheme.{u}} (f : X ⟶ Y) [IsIntegral Y]
-    {x : X} {V : Y.Opens} {U : X.Opens} (hV : IsAffineOpen V) (e : U ≤ f ⁻¹ᵁ V) (hx : x ∈ U) :
+noncomputable def chartFiberBotToStalkFiberBot {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y) [AlgebraicGeometry.IsIntegral Y]
+    {x : X} {V : Y.Opens} {U : X.Opens} (hV : AlgebraicGeometry.IsAffineOpen V) (e : U ≤ f ⁻¹ᵁ V) (hx : x ∈ U) :
     letI : Algebra ↑Γ(Y, V) ↑Γ(X, U) := (f.appLE V U e).hom.toAlgebra
     letI : Algebra ↑(Y.presheaf.stalk (f x)) ↑(X.presheaf.stalk x) :=
       (f.stalkMap x).hom.toAlgebra
     letI : Nonempty ↥(V.toScheme) := ⟨⟨f x, e hx⟩⟩
-    letI : IsDomain ↑Γ(Y, V) := IsIntegral.component_integral V
+    letI : IsDomain ↑Γ(Y, V) := AlgebraicGeometry.IsIntegral.component_integral V
     (⊥ : Ideal ↑Γ(Y, V)).Fiber ↑Γ(X, U) →+*
       (⊥ : Ideal ↑(Y.presheaf.stalk (f x))).Fiber ↑(X.presheaf.stalk x) := by
   letI : Algebra ↑Γ(Y, V) ↑Γ(X, U) := (f.appLE V U e).hom.toAlgebra
   letI : Algebra ↑(Y.presheaf.stalk (f x)) ↑(X.presheaf.stalk x) :=
     (f.stalkMap x).hom.toAlgebra
   letI : Nonempty ↥(V.toScheme) := ⟨⟨f x, e hx⟩⟩
-  letI : IsDomain ↑Γ(Y, V) := IsIntegral.component_integral V
+  letI : IsDomain ↑Γ(Y, V) := AlgebraicGeometry.IsIntegral.component_integral V
   letI : Algebra ↑Γ(Y, V) ↑(Y.presheaf.stalk (f x)) :=
     Y.presheaf.algebra_section_stalk ⟨f x, e hx⟩
   letI : Algebra ↑Γ(X, U) ↑(X.presheaf.stalk x) :=
@@ -318,7 +321,7 @@ noncomputable def chartFiberBotToStalkFiberBot {X Y : Scheme.{u}} (f : X ⟶ Y) 
       rfl)
   haveI := hV.isLocalization_stalk ⟨f x, e hx⟩
   have hinj : Function.Injective (algebraMap ↑Γ(Y, V) ↑(Y.presheaf.stalk (f x))) :=
-    germ_injective_of_isIntegral (X := Y) (U := V) (f x) (e hx)
+    AlgebraicGeometry.germ_injective_of_isIntegral (X := Y) (U := V) (f x) (e hx)
   exact Ideal.fiberMapOfIsLocalization
     (hV.primeIdealOf ⟨f x, e hx⟩).asIdeal.primeCompl
     (⊥ : Ideal ↑(Y.presheaf.stalk (f x))) (⊥ : Ideal ↑Γ(Y, V))
@@ -327,14 +330,14 @@ noncomputable def chartFiberBotToStalkFiberBot {X Y : Scheme.{u}} (f : X ⟶ Y) 
 /-- **The defining equation of `AlgebraicGeometry.chartFiberBotToStalkFiberBot`**: on the image
 of `Γ(X, U)` in the chart's generic fibre ring it is the germ at `x`. By
 `Ideal.fiberMapOfIsLocalization_one_tmul`, since the map is that one. -/
-theorem chartFiberBotToStalkFiberBot_one_tmul {X Y : Scheme.{u}} (f : X ⟶ Y) [IsIntegral Y]
-    {x : X} {V : Y.Opens} {U : X.Opens} (hV : IsAffineOpen V) (e : U ≤ f ⁻¹ᵁ V) (hx : x ∈ U)
+theorem chartFiberBotToStalkFiberBot_one_tmul {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y) [AlgebraicGeometry.IsIntegral Y]
+    {x : X} {V : Y.Opens} {U : X.Opens} (hV : AlgebraicGeometry.IsAffineOpen V) (e : U ≤ f ⁻¹ᵁ V) (hx : x ∈ U)
     (a : ↑Γ(X, U)) :
     letI : Algebra ↑Γ(Y, V) ↑Γ(X, U) := (f.appLE V U e).hom.toAlgebra
     letI : Algebra ↑(Y.presheaf.stalk (f x)) ↑(X.presheaf.stalk x) :=
       (f.stalkMap x).hom.toAlgebra
     letI : Nonempty ↥(V.toScheme) := ⟨⟨f x, e hx⟩⟩
-    letI : IsDomain ↑Γ(Y, V) := IsIntegral.component_integral V
+    letI : IsDomain ↑Γ(Y, V) := AlgebraicGeometry.IsIntegral.component_integral V
     chartFiberBotToStalkFiberBot f hV e hx
         ((1 : (⊥ : Ideal ↑Γ(Y, V)).ResidueField) ⊗ₜ[↑Γ(Y, V)] a)
       = (1 : (⊥ : Ideal ↑(Y.presheaf.stalk (f x))).ResidueField)
@@ -343,7 +346,7 @@ theorem chartFiberBotToStalkFiberBot_one_tmul {X Y : Scheme.{u}} (f : X ⟶ Y) [
   let : Algebra ↑(Y.presheaf.stalk (f x)) ↑(X.presheaf.stalk x) :=
     (f.stalkMap x).hom.toAlgebra
   let : Nonempty ↥(V.toScheme) := ⟨⟨f x, e hx⟩⟩
-  let : IsDomain ↑Γ(Y, V) := IsIntegral.component_integral V
+  let : IsDomain ↑Γ(Y, V) := AlgebraicGeometry.IsIntegral.component_integral V
   let : Algebra ↑Γ(Y, V) ↑(Y.presheaf.stalk (f x)) :=
     Y.presheaf.algebra_section_stalk ⟨f x, e hx⟩
   let : Algebra ↑Γ(X, U) ↑(X.presheaf.stalk x) :=
@@ -366,17 +369,17 @@ fibre ring of `𝒪_{Y, f x} → 𝒪_{X, x}`, which is nonzero by
 `AlgebraicGeometry.nontrivial_fiber_stalkMap_of_flat`, and a ring that maps to a nonzero ring is
 nonzero. Equivalently, the affine open `Spec (Ideal.Fiber ⊥ Γ(X, U))` of the generic fibre is
 nonempty: some generalization of `x` lies over the generic point, and it lies in `U`. -/
-theorem nontrivial_fiberBot_appLE {X Y : Scheme.{u}} (f : X ⟶ Y) [Flat f] [IsIntegral Y] {x : X}
-    {V : Y.Opens} {U : X.Opens} (hV : IsAffineOpen V) (e : U ≤ f ⁻¹ᵁ V) (hx : x ∈ U) :
+theorem nontrivial_fiberBot_appLE {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y) [AlgebraicGeometry.Flat f] [AlgebraicGeometry.IsIntegral Y] {x : X}
+    {V : Y.Opens} {U : X.Opens} (hV : AlgebraicGeometry.IsAffineOpen V) (e : U ≤ f ⁻¹ᵁ V) (hx : x ∈ U) :
     letI : Algebra ↑Γ(Y, V) ↑Γ(X, U) := (f.appLE V U e).hom.toAlgebra
     letI : Nonempty ↥(V.toScheme) := ⟨⟨f x, e hx⟩⟩
-    letI : IsDomain ↑Γ(Y, V) := IsIntegral.component_integral V
+    letI : IsDomain ↑Γ(Y, V) := AlgebraicGeometry.IsIntegral.component_integral V
     Nontrivial ((⊥ : Ideal ↑Γ(Y, V)).Fiber ↑Γ(X, U)) := by
   let _ : Algebra ↑Γ(Y, V) ↑Γ(X, U) := (f.appLE V U e).hom.toAlgebra
   let _ : Algebra ↑(Y.presheaf.stalk (f x)) ↑(X.presheaf.stalk x) :=
     (f.stalkMap x).hom.toAlgebra
   let _ : Nonempty ↥(V.toScheme) := ⟨⟨f x, e hx⟩⟩
-  let _ : IsDomain ↑Γ(Y, V) := IsIntegral.component_integral V
+  let _ : IsDomain ↑Γ(Y, V) := AlgebraicGeometry.IsIntegral.component_integral V
   have _ : Nontrivial ((⊥ : Ideal ↑(Y.presheaf.stalk (f x))).Fiber ↑(X.presheaf.stalk x)) :=
     nontrivial_fiber_stalkMap_of_flat f x (⊥ : Ideal ↑(Y.presheaf.stalk (f x)))
   exact (chartFiberBotToStalkFiberBot f hV e hx).domain_nontrivial
@@ -398,15 +401,15 @@ elements of `𝒪_{Y, f x}` by `IsLocalization.tensorRight`.
 
 By `AlgebraicGeometry.genericFiberChartι` the hypothesis on `b` is about an affine open of the
 generic fibre `X_ξ`, where assumption (5) of the tag lives, rather than about a germ. -/
-theorem exists_isUnit_mul_eq_of_isUnit_fiberBot_chart {X Y : Scheme.{u}} (f : X ⟶ Y) [Flat f]
-    [IsIntegral X] [IsIntegral Y] [IsNormal Y] [IsLocallyNoetherian X] [IsLocallyNoetherian Y]
-    (hfib : ∀ y : Y, IsIntegral (f.fiber y))
-    {x : X} {V : Y.Opens} {U : X.Opens} (hV : IsAffineOpen V) (e : U ≤ f ⁻¹ᵁ V) (hx : x ∈ U) :
+theorem exists_isUnit_mul_eq_of_isUnit_fiberBot_chart {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y) [AlgebraicGeometry.Flat f]
+    [AlgebraicGeometry.IsIntegral X] [AlgebraicGeometry.IsIntegral Y] [IsNormal Y] [AlgebraicGeometry.IsLocallyNoetherian X] [AlgebraicGeometry.IsLocallyNoetherian Y]
+    (hfib : ∀ y : Y, AlgebraicGeometry.IsIntegral (f.fiber y))
+    {x : X} {V : Y.Opens} {U : X.Opens} (hV : AlgebraicGeometry.IsAffineOpen V) (e : U ≤ f ⁻¹ᵁ V) (hx : x ∈ U) :
     letI : Algebra ↑Γ(Y, V) ↑Γ(X, U) := (f.appLE V U e).hom.toAlgebra
     letI : Algebra ↑(Y.presheaf.stalk (f x)) ↑(X.presheaf.stalk x) :=
       (f.stalkMap x).hom.toAlgebra
     letI : Nonempty ↥(V.toScheme) := ⟨⟨f x, e hx⟩⟩
-    letI : IsDomain ↑Γ(Y, V) := IsIntegral.component_integral V
+    letI : IsDomain ↑Γ(Y, V) := AlgebraicGeometry.IsIntegral.component_integral V
     letI : Algebra ↑(X.presheaf.stalk x)
         ((⊥ : Ideal ↑(Y.presheaf.stalk (f x))).Fiber ↑(X.presheaf.stalk x)) :=
       Algebra.TensorProduct.rightAlgebra
@@ -424,7 +427,7 @@ theorem exists_isUnit_mul_eq_of_isUnit_fiberBot_chart {X Y : Scheme.{u}} (f : X 
   let _ : Algebra ↑(Y.presheaf.stalk (f x)) ↑(X.presheaf.stalk x) :=
     (f.stalkMap x).hom.toAlgebra
   let _ : Nonempty ↥(V.toScheme) := ⟨⟨f x, e hx⟩⟩
-  let _ : IsDomain ↑Γ(Y, V) := IsIntegral.component_integral V
+  let _ : IsDomain ↑Γ(Y, V) := AlgebraicGeometry.IsIntegral.component_integral V
   let _ : Algebra ↑(X.presheaf.stalk x)
       ((⊥ : Ideal ↑(Y.presheaf.stalk (f x))).Fiber ↑(X.presheaf.stalk x)) :=
     Algebra.TensorProduct.rightAlgebra
@@ -443,3 +446,4 @@ theorem exists_isUnit_mul_eq_of_isUnit_fiberBot_chart {X Y : Scheme.{u}} (f : X 
 end AlgebraicGeometry
 
 end
+end Stacks

@@ -29,6 +29,7 @@ forms of flatness above differ only in the spelling of the instance.
 * [Stacks Project, Lemma 36.39.1 (Tag 0FJX)](https://stacks.math.columbia.edu/tag/0FJX)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
 open CategoryTheory
@@ -36,34 +37,36 @@ open CategoryTheory
 universe u
 
 namespace AlgebraicGeometry.IsAffineOpen
+open scoped _root_.AlgebraicGeometry _root_.AlgebraicGeometry.IsAffineOpen
 
-variable {X : Scheme.{u}} {V W : X.Opens}
+variable {X : AlgebraicGeometry.Scheme.{u}} {V W : X.Opens}
 
 /-- The morphism of spectra induced by the restriction of functions from an affine open `W` to an
 affine open `V ≤ W` is an open immersion. -/
-theorem isOpenImmersion_Spec_map_presheaf_map (hV : IsAffineOpen V) (hW : IsAffineOpen W)
-    (h : V ≤ W) : IsOpenImmersion (Spec.map (X.presheaf.map (homOfLE h : V ⟶ W).op)) := by
-  have key : Spec.map (X.presheaf.map (homOfLE h : V ⟶ W).op) ≫ hW.fromSpec = hV.fromSpec :=
+theorem isOpenImmersion_Spec_map_presheaf_map (hV : AlgebraicGeometry.IsAffineOpen V) (hW : AlgebraicGeometry.IsAffineOpen W)
+    (h : V ≤ W) : AlgebraicGeometry.IsOpenImmersion (AlgebraicGeometry.Spec.map (X.presheaf.map (homOfLE h : V ⟶ W).op)) := by
+  have key : AlgebraicGeometry.Spec.map (X.presheaf.map (homOfLE h : V ⟶ W).op) ≫ hW.fromSpec = hV.fromSpec :=
     hW.map_fromSpec hV (homOfLE h).op
-  have : IsOpenImmersion (Spec.map (X.presheaf.map (homOfLE h : V ⟶ W).op) ≫ hW.fromSpec) := by
+  have : AlgebraicGeometry.IsOpenImmersion (AlgebraicGeometry.Spec.map (X.presheaf.map (homOfLE h : V ⟶ W).op) ≫ hW.fromSpec) := by
     rw [key]; infer_instance
-  exact IsOpenImmersion.of_comp _ hW.fromSpec
+  exact AlgebraicGeometry.IsOpenImmersion.of_comp _ hW.fromSpec
 
 /-- **The restriction of functions from an affine open to a smaller affine open is flat.** -/
-theorem flat_presheaf_map (hV : IsAffineOpen V) (hW : IsAffineOpen W) (h : V ≤ W) :
+theorem flat_presheaf_map (hV : AlgebraicGeometry.IsAffineOpen V) (hW : AlgebraicGeometry.IsAffineOpen W) (h : V ≤ W) :
     RingHom.Flat (X.presheaf.map (homOfLE h : V ⟶ W).op).hom := by
-  have hoi := hV.isOpenImmersion_Spec_map_presheaf_map hW h
-  have hfl : AlgebraicGeometry.Flat (Spec.map (X.presheaf.map (homOfLE h : V ⟶ W).op)) :=
+  have hoi := (AlgebraicGeometry.IsAffineOpen.isOpenImmersion_Spec_map_presheaf_map hV hW h)
+  have hfl : AlgebraicGeometry.Flat (AlgebraicGeometry.Spec.map (X.presheaf.map (homOfLE h : V ⟶ W).op)) :=
     inferInstance
-  exact (HasRingHomProperty.Spec_iff (P := @AlgebraicGeometry.Flat)).mp hfl
+  exact (AlgebraicGeometry.HasRingHomProperty.Spec_iff (P := @AlgebraicGeometry.Flat)).mp hfl
 
 /-- `AlgebraicGeometry.IsAffineOpen.flat_presheaf_map` in the `Module.Flat` spelling, for the
 algebra structure the restriction of functions defines. -/
-theorem moduleFlat_presheaf_map (hV : IsAffineOpen V) (hW : IsAffineOpen W) (h : V ≤ W) :
+theorem moduleFlat_presheaf_map (hV : AlgebraicGeometry.IsAffineOpen V) (hW : AlgebraicGeometry.IsAffineOpen W) (h : V ≤ W) :
     letI : Algebra Γ(X, W) Γ(X, V) := (X.presheaf.map (homOfLE h : V ⟶ W).op).hom.toAlgebra
     Module.Flat Γ(X, W) Γ(X, V) :=
-  hV.flat_presheaf_map hW h
+  (AlgebraicGeometry.IsAffineOpen.flat_presheaf_map hV hW h)
 
 end AlgebraicGeometry.IsAffineOpen
 
 end
+end Stacks

@@ -46,7 +46,7 @@ The elided prefix is `Stacks.BlowupTwistUnit`.
 * [Stacks Project, Section 0AU3](https://stacks.math.columbia.edu/tag/0AU3)
 -/
 
-attribute [local instance] AlgebraicGeometry.Scheme.Modules.hasDerivedCategory
+attribute [local instance] Stacks.AlgebraicGeometry.Scheme.Modules.hasDerivedCategory
 
 @[expose] public noncomputable section
 
@@ -68,7 +68,7 @@ def singleToDerivedPushforward (f : X ⟶ Y) (M : X.Modules) :
       (derivedPushforward f).obj ((DerivedCategory.singleFunctor X.Modules 0).obj M) :=
   (DerivedCategory.singleFunctorIsoCompQh Y.Modules 0).hom.app _ ≫
     DerivedCategory.Qh.map
-      (((Scheme.Modules.pushforward f).mapHomotopyCategorySingleFunctor 0).inv.app M) ≫
+      (((CategoryTheory.Functor.mapHomotopyCategorySingleFunctor (Scheme.Modules.pushforward f) 0)).inv.app M) ≫
     ((homotopyPushforward f).totalRightDerivedUnit DerivedCategory.Qh
       (HomotopyCategory.quasiIso X.Modules (ComplexShape.up ℤ))).app
         ((HomotopyCategory.singleFunctor X.Modules 0).obj M) ≫
@@ -81,7 +81,7 @@ theorem singleToDerivedPushforward_naturality (f : X ⟶ Y) {M N : X.Modules} (g
         (derivedPushforward f).map ((DerivedCategory.singleFunctor X.Modules 0).map g) := by
   have h1 := (DerivedCategory.singleFunctorIsoCompQh Y.Modules 0).hom.naturality
     ((Scheme.Modules.pushforward f).map g)
-  have h2 := ((Scheme.Modules.pushforward f).mapHomotopyCategorySingleFunctor 0).inv.naturality g
+  have h2 := ((CategoryTheory.Functor.mapHomotopyCategorySingleFunctor (Scheme.Modules.pushforward f) 0)).inv.naturality g
   have h3 := ((homotopyPushforward f).totalRightDerivedUnit DerivedCategory.Qh
       (HomotopyCategory.quasiIso X.Modules (ComplexShape.up ℤ))).naturality
     ((HomotopyCategory.singleFunctor X.Modules 0).map g)
@@ -93,14 +93,14 @@ theorem singleToDerivedPushforward_naturality (f : X ⟶ Y) {M N : X.Modules} (g
 
 theorem mapHomotopyCategorySingleFunctor_pushforwardComp (f : X ⟶ Y) (g : Y ⟶ Z)
     (M : X.Modules) :
-    ((Scheme.Modules.pushforward (f ≫ g)).mapHomotopyCategorySingleFunctor 0).inv.app M ≫
+    ((CategoryTheory.Functor.mapHomotopyCategorySingleFunctor (Scheme.Modules.pushforward (f ≫ g)) 0)).inv.app M ≫
       (Functor.mapHomotopyCategoryCompIso (Scheme.Modules.pushforwardComp f g)
         (ComplexShape.up ℤ)).inv.app ((HomotopyCategory.singleFunctor _ 0).obj M) =
     (HomotopyCategory.singleFunctor _ 0).map ((Scheme.Modules.pushforwardComp f g).inv.app M) ≫
-      ((Scheme.Modules.pushforward g).mapHomotopyCategorySingleFunctor 0).inv.app
+      ((CategoryTheory.Functor.mapHomotopyCategorySingleFunctor (Scheme.Modules.pushforward g) 0)).inv.app
         ((Scheme.Modules.pushforward f).obj M) ≫
       ((Scheme.Modules.pushforward g).mapHomotopyCategory (ComplexShape.up ℤ)).map
-        (((Scheme.Modules.pushforward f).mapHomotopyCategorySingleFunctor 0).inv.app M) :=
+        (((CategoryTheory.Functor.mapHomotopyCategorySingleFunctor (Scheme.Modules.pushforward f) 0)).inv.app M) :=
   Stacks.DeRham.GysinCohomologyBaseChange.mapHomotopyCategorySingleFunctor_modulePushforwardComp
     (Stacks.SchemeCohomology.hom f) (Stacks.SchemeCohomology.hom g) 0 M
 
@@ -113,9 +113,9 @@ theorem singleToDerivedPushforward_comp (f : X ⟶ Y) (g : Y ⟶ Z) (M : X.Modul
   Stacks.Cohomology.DerivedAdjunctionOnRingedSpaces.singleComparison_comp_of_unit_comp
     (DerivedCategory.singleFunctorIsoCompQh _ 0)
     (DerivedCategory.singleFunctorIsoCompQh _ 0) (DerivedCategory.singleFunctorIsoCompQh _ 0)
-    ((Scheme.Modules.pushforward f).mapHomotopyCategorySingleFunctor 0)
-    ((Scheme.Modules.pushforward g).mapHomotopyCategorySingleFunctor 0)
-    ((Scheme.Modules.pushforward (f ≫ g)).mapHomotopyCategorySingleFunctor 0)
+    ((CategoryTheory.Functor.mapHomotopyCategorySingleFunctor (Scheme.Modules.pushforward f) 0))
+    ((CategoryTheory.Functor.mapHomotopyCategorySingleFunctor (Scheme.Modules.pushforward g) 0))
+    ((CategoryTheory.Functor.mapHomotopyCategorySingleFunctor (Scheme.Modules.pushforward (f ≫ g)) 0))
     ((homotopyPushforward f).totalRightDerivedUnit DerivedCategory.Qh
       (HomotopyCategory.quasiIso X.Modules (ComplexShape.up ℤ)))
     ((homotopyPushforward g).totalRightDerivedUnit DerivedCategory.Qh
@@ -367,12 +367,12 @@ section Chain
 `b^*Ω^n_{W/S₀} ⟶ Ω^n_{W'/S₀} ⟶ (Ω^n_{W'/S₀})^{**}`. -/
 def formsToPushforwardHull {W' W S₀ : Scheme.{u}} (b : W' ⟶ W) (q : W ⟶ S₀) (q' : W' ⟶ S₀)
     (w : b ≫ q = q' ≫ 𝟙 S₀) (n : ℤ) :
-    Scheme.Hom.relativeDifferentialForms q n ⟶
+    AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms q n ⟶
       (Scheme.Modules.pushforward b).obj
-        (reflexiveHull (Scheme.Hom.relativeDifferentialForms q' n)) :=
-  Scheme.Hom.formsDirectImageComparisonOver b q q' (𝟙 S₀) w n ≫
+        (reflexiveHull (AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms q' n)) :=
+  AlgebraicGeometry.Scheme.Hom.formsDirectImageComparisonOver b q q' (𝟙 S₀) w n ≫
     (Scheme.Modules.pushforward b).map
-      (toReflexiveHull (Scheme.Hom.relativeDifferentialForms q' n)).val
+      (toReflexiveHull (AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms q' n)).val
 
 /-- The composition law for `formsToPushforwardHull`. -/
 theorem formsToPushforwardHull_comp {W'' W' W S₀ : Scheme.{u}} (b : W'' ⟶ W') (h : W' ⟶ W)
@@ -380,9 +380,9 @@ theorem formsToPushforwardHull_comp {W'' W' W S₀ : Scheme.{u}} (b : W'' ⟶ W'
     (w' : b ≫ q' = q'' ≫ 𝟙 S₀) (w'' : (b ≫ h) ≫ q = q'' ≫ 𝟙 S₀) (n : ℤ) :
     formsToPushforwardHull (b ≫ h) q q'' w'' n ≫
         (Scheme.Modules.pushforwardComp b h).inv.app _ =
-      Scheme.Hom.formsDirectImageComparisonOver h q q' (𝟙 S₀) w n ≫
+      AlgebraicGeometry.Scheme.Hom.formsDirectImageComparisonOver h q q' (𝟙 S₀) w n ≫
         (Scheme.Modules.pushforward h).map (formsToPushforwardHull b q' q'' w' n) := by
-  rw [formsToPushforwardHull, Scheme.Hom.formsDirectImageComparisonOver_comp h b q q' q''
+  rw [formsToPushforwardHull, AlgebraicGeometry.Scheme.Hom.formsDirectImageComparisonOver_comp h b q q' q''
     (𝟙 S₀) (𝟙 S₀) (𝟙 S₀) w w' w'' n]
   simp only [formsToPushforwardHull, Category.assoc, Functor.map_comp]
   congr 2
@@ -394,16 +394,16 @@ of forms along `h` followed by `a`. -/
 theorem formsToPushforwardHull_comp_singleToDerivedPushforward {S₀ S W W' : Scheme.{u}}
     (p : S ⟶ S₀) (r : ℤ) (b : W' ⟶ W) (h : W ⟶ S)
     (π : (derivedPushforward b).obj ((DerivedCategory.singleFunctor W'.Modules 0).obj
-        (reflexiveHull (Scheme.Hom.relativeDifferentialForms ((b ≫ h) ≫ p) r))) ⟶
+        (reflexiveHull (AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms ((b ≫ h) ≫ p) r))) ⟶
       (DerivedCategory.singleFunctor W.Modules 0).obj
-        (reflexiveHull (Scheme.Hom.relativeDifferentialForms (h ≫ p) r)))
-    (a : reflexiveHull (Scheme.Hom.relativeDifferentialForms (h ≫ p) r) ⟶
-      reflexiveHull (Scheme.Hom.relativeDifferentialForms (h ≫ p) r))
+        (reflexiveHull (AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms (h ≫ p) r)))
+    (a : reflexiveHull (AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms (h ≫ p) r) ⟶
+      reflexiveHull (AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms (h ≫ p) r))
     (hπ : (DerivedCategory.singleFunctor W.Modules 0).map
           (formsToPushforwardHull b (h ≫ p) ((b ≫ h) ≫ p) (by simp) r) ≫
         singleToDerivedPushforward b _ ≫ π =
       (DerivedCategory.singleFunctor W.Modules 0).map
-        ((toReflexiveHull (Scheme.Hom.relativeDifferentialForms (h ≫ p) r)).val ≫ a)) :
+        ((toReflexiveHull (AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms (h ≫ p) r)).val ≫ a)) :
     (DerivedCategory.singleFunctor S.Modules 0).map
         (formsToPushforwardHull (b ≫ h) (𝟙 S ≫ p) ((b ≫ h) ≫ p) (by simp) r) ≫
       singleToDerivedPushforward (b ≫ h) _ ≫
@@ -417,7 +417,7 @@ theorem formsToPushforwardHull_comp_singleToDerivedPushforward {S₀ S W W' : Sc
   have hnat1 := singleToDerivedPushforward_naturality h
     (formsToPushforwardHull b (h ≫ p) ((b ≫ h) ≫ p) (by simp) r)
   have hnat2 := singleToDerivedPushforward_naturality h
-    ((toReflexiveHull (Scheme.Hom.relativeDifferentialForms (h ≫ p) r)).val)
+    ((toReflexiveHull (AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms (h ≫ p) r)).val)
   rw [singleToDerivedPushforward_comp]
   simp only [Category.assoc, Iso.hom_inv_id_app_assoc]
   rw [← Functor.map_comp_assoc, hforms, Functor.map_comp, Category.assoc, reassoc_of% hnat1,
@@ -459,10 +459,10 @@ theorem isIso_homotopyPushforward_id_totalRightDerivedUnit_standard
     · exact Stacks.AlgebraicGeometry.HigherDirectImage.isQuasicoherent_of_isZero
         (R := X.ringCatSheaf)
         (HomologicalComplex.isZero_single_obj_X (ComplexShape.up ℤ) 0 M n hn)
-  have hac : ∀ n, (Scheme.Modules.pushforward (𝟙 X)).rightAcyclic
-      (((CochainComplex.singleFunctor X.Modules 0).obj M).X n) := fun n =>
-    Functor.rightAcyclic_of_iso (Scheme.Modules.pushforwardId X).symm _
-      (Functor.rightAcyclic_of_exact (𝟭 X.Modules) _)
+  have hac : ∀ n, (CategoryTheory.Functor.rightAcyclic (Scheme.Modules.pushforward (𝟙 X))
+      (((CochainComplex.singleFunctor X.Modules 0).obj M).X n)) := fun n =>
+    CategoryTheory.Functor.rightAcyclic_of_iso (Scheme.Modules.pushforwardId X).symm _
+      (CategoryTheory.Functor.rightAcyclic_of_exact (𝟭 X.Modules) _)
   exact AlgebraicGeometry.isIso_to_rightDerived_of_termwise_acyclic (𝟙 X)
     ((CochainComplex.singleFunctor X.Modules 0).obj M) hqc hac _ _
 
@@ -501,7 +501,7 @@ def topFormsTraceAux (p : S ⟶ S₀) (n : ℤ) (h : W ⟶ S) (ωS : S.Modules)
     (nW : ((twistedInverseImage h (isQuasicoherent_homology_derivedPushforward_of_qcqs h)).obj
       (singleQuasiCoherent ωS hωS 0)).obj ≅ (DerivedCategory.singleFunctor W.Modules 0).obj ωW)
     (φ : hullForms p n h ⟶ ωW) :
-    Scheme.Hom.relativeDifferentialForms (𝟙 S ≫ p) n ⟶ ωS :=
+    AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms (𝟙 S ≫ p) n ⟶ ωS :=
   (singleHomEquiv _ _).symm
     ((DerivedCategory.singleFunctor S.Modules 0).map
         (formsToPushforwardHull h (𝟙 S ≫ p) (h ≫ p) (by simp) n) ≫
@@ -538,7 +538,7 @@ theorem topFormsTraceAux_comp (p : S ⟶ S₀) (n : ℤ) (b : W' ⟶ W) (h : W �
           (formsToPushforwardHull b (h ≫ p) ((b ≫ h) ≫ p) (by simp) n) ≫
         singleToDerivedPushforward b _ ≫ π.hom =
       (DerivedCategory.singleFunctor W.Modules 0).map
-        ((toReflexiveHull (Scheme.Hom.relativeDifferentialForms (h ≫ p) n)).val ≫ a))
+        ((toReflexiveHull (AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms (h ≫ p) n)).val ≫ a))
     (hψ : normalizedDualityHomEquiv b h (singleQuasiCoherent ωS hωS 0) ωW hωW ωW' hωW' nW nW'
       _ hL' ψ = π ≫ singleQcohHom hL hωW φ) :
     topFormsTraceAux p n (b ≫ h) ωS hωS hL' ωW' nW' ψ =
@@ -580,18 +580,18 @@ theorem exists_topFormsTraceAux_id_eq (p : S ⟶ S₀) (n : ℤ) (ωS : S.Module
     (nS : ((twistedInverseImage (𝟙 S)
       (isQuasicoherent_homology_derivedPushforward_of_qcqs (𝟙 S))).obj
         (singleQuasiCoherent ωS hωS 0)).obj ≅ (DerivedCategory.singleFunctor S.Modules 0).obj ωS)
-    [IsIso (toReflexiveHull (Scheme.Hom.relativeDifferentialForms (𝟙 S ≫ p) n)).val]
-    (β : Scheme.Hom.relativeDifferentialForms (𝟙 S ≫ p) n ⟶ ωS) :
+    [IsIso (toReflexiveHull (AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms (𝟙 S ≫ p) n)).val]
+    (β : AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms (𝟙 S ≫ p) n ⟶ ωS) :
     ∃ φ, topFormsTraceAux p n (𝟙 S) ωS hωS hL ωS nS φ = β := by
   have := hL
   have hF : IsIso (formsToPushforwardHull (𝟙 S) (𝟙 S ≫ p) (𝟙 S ≫ p) (by simp) n) := by
-    have : IsIso (Scheme.Hom.relativeDifferentialFormsMap (𝟙 S) (𝟙 S ≫ p) (𝟙 S ≫ p) (𝟙 S₀)
+    have : IsIso (AlgebraicGeometry.Scheme.Hom.relativeDifferentialFormsMap (𝟙 S) (𝟙 S ≫ p) (𝟙 S ≫ p) (𝟙 S₀)
         (by simp) n) :=
-      Scheme.Hom.isIso_relativeDifferentialFormsMap _ _ _ _ _
-        (Scheme.Hom.isIso_relativeDifferentialsMap_of_isIso _ _ _ _ _) n
+      AlgebraicGeometry.Scheme.Hom.isIso_relativeDifferentialFormsMap _ _ _ _ _
+        (AlgebraicGeometry.Scheme.Hom.isIso_relativeDifferentialsMap_of_isIso _ _ _ _ _) n
     have : IsIso ((Scheme.Modules.pullbackPushforwardAdjunction (𝟙 S)).unit.app
-        (Scheme.Hom.relativeDifferentialForms (𝟙 S ≫ p) n)) := inferInstance
-    unfold formsToPushforwardHull Scheme.Hom.formsDirectImageComparisonOver
+        (AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms (𝟙 S ≫ p) n)) := inferInstance
+    unfold formsToPushforwardHull AlgebraicGeometry.Scheme.Hom.formsDirectImageComparisonOver
     infer_instance
   have he := isIso_singleToDerivedPushforward_id (hullForms p n (𝟙 S))
   let P := (DerivedCategory.singleFunctor S.Modules 0).map
@@ -633,7 +633,7 @@ theorem exists_topFormsTraceAux_id_eq (p : S ⟶ S₀) (n : ℤ) (ωS : S.Module
 
 end Aux
 
-variable {S₀ S : Scheme.{u}} [IsNoetherian S] {p : S ⟶ S₀} {r : ℕ} {T : Set S}
+variable {S₀ S : Scheme.{u}} [AlgebraicGeometry.IsNoetherian S] {p : S ⟶ S₀} {r : ℕ} {T : Set S}
   {ω : (W : Scheme.{u}) → (W ⟶ S) → W.Modules}
 
 /-- **The composite `Ω^r_{S/S₀} ⟶ ω_S` attached to `φ_W : (Ω^r_{W/S₀})^{**} ⟶ ω_W`** at a stage
@@ -641,7 +641,7 @@ of a sequence of blowups in closed points: pull the top forms back to `W` and in
 `φ_W`, and take the trace of the normalized dualizing module `ω_W` back to `S`. -/
 def ChainTopFormData.topFormsTrace (D : ChainTopFormData p r T ω) {W : Scheme.{u}}
     {h : W ⟶ S} (hc : PointBlowupChain S T W h) (φ : hullForms p (r : ℤ) h ⟶ ω W h) :
-    Scheme.Hom.relativeDifferentialForms (𝟙 S ≫ p) (r : ℤ) ⟶ ω S (𝟙 S) :=
+    AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms (𝟙 S ≫ p) (r : ℤ) ⟶ ω S (𝟙 S) :=
   haveI := compactSpace_of_pointBlowupChain hc
   haveI := quasiSeparatedSpace_of_pointBlowupChain hc
   topFormsTraceAux p (r : ℤ) h (ω S (𝟙 S)) (D.isQuasicoherent_dualizing PointBlowupChain.refl)
@@ -669,7 +669,7 @@ theorem ChainTopFormData.topFormsTrace_step (D : ChainTopFormData p r T ω) {W :
         singleToDerivedPushforward (AlgebraicGeometry.blowUpToBase (pointIdeal w hw)) _ ≫
           π.hom =
       (DerivedCategory.singleFunctor W.Modules 0).map
-        ((toReflexiveHull (Scheme.Hom.relativeDifferentialForms (h ≫ p) (r : ℤ))).val ≫ a)) :
+        ((toReflexiveHull (AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms (h ≫ p) (r : ℤ))).val ≫ a)) :
     D.topFormsTrace (hc.step w hw hwT) ((D.stepDualityEquiv hc w hw hwT).symm
         (π ≫ singleQcohHom (D.isQuasicoherent_hull hc) (D.isQuasicoherent_dualizing hc) φ)) =
       D.topFormsTrace hc (a ≫ φ) := by

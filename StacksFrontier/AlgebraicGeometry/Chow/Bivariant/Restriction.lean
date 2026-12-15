@@ -329,7 +329,7 @@ variable {X Y Y' : Scheme.{u}} (f : X ⟶ Y) (h : Y' ⟶ Y)
 /-- The comparison isomorphism `(X ×_Y Y') ×_{Y'} T' ≅ X ×_Y T'` for a test scheme `g : T ⟶ Y'`
 and a morphism `r : T' ⟶ T`, taken over the composite `r ≫ g ≫ h`. -/
 def restrictionCompIso {T T' : Scheme.{u}} (g : T ⟶ Y') (r : T' ⟶ T) :
-    pullback (pullback.snd f h) (r ≫ g) ≅ pullback f (r ≫ g ≫ h) :=
+    Limits.pullback (pullback.snd f h) (r ≫ g) ≅ Limits.pullback f (r ≫ g ≫ h) :=
   (pullbackLeftPullbackSndIso f h (r ≫ g)).trans (pullback.congrHom rfl (Category.assoc r g h))
 
 /-- The comparison isomorphism is compatible with the projections to `X`. -/
@@ -358,21 +358,21 @@ theorem restrictionCompIso_inv_fst_fst {T T' : Scheme.{u}} (g : T ⟶ Y') (r : T
 comparison isomorphisms from a base change `r'` of `r` to the fibre products of
 `pullback.snd f h` over `Y'`. It is used for both a proper and a flat `r`. -/
 def restrictionBaseChange {T T' : Scheme.{u}} (g : T ⟶ Y') (r : T' ⟶ T)
-    (r' : pullback (pullback.snd f h) (r ≫ g) ⟶ pullback (pullback.snd f h) g) :
-    pullback f (r ≫ g ≫ h) ⟶ pullback f (g ≫ h) :=
+    (r' : Limits.pullback (pullback.snd f h) (r ≫ g) ⟶ Limits.pullback (pullback.snd f h) g) :
+    Limits.pullback f (r ≫ g ≫ h) ⟶ Limits.pullback f (g ≫ h) :=
   (restrictionCompIso f h g r).inv ≫ r' ≫ (pullbackLeftPullbackSndIso f h g).hom
 
 /-- The transported base change, followed by the inverse comparison isomorphism, is the given
 base change. -/
 theorem restrictionBaseChange_comp_inv {T T' : Scheme.{u}} (g : T ⟶ Y') (r : T' ⟶ T)
-    (r' : pullback (pullback.snd f h) (r ≫ g) ⟶ pullback (pullback.snd f h) g) :
+    (r' : Limits.pullback (pullback.snd f h) (r ≫ g) ⟶ Limits.pullback (pullback.snd f h) g) :
     restrictionBaseChange f h g r r' ≫ (pullbackLeftPullbackSndIso f h g).inv =
       (restrictionCompIso f h g r).inv ≫ r' := by
   simp [restrictionBaseChange]
 
 /-- The transported base change is compatible with the projections to `X`. -/
 theorem restrictionBaseChange_fst {T T' : Scheme.{u}} (g : T ⟶ Y') (r : T' ⟶ T)
-    (r' : pullback (pullback.snd f h) (r ≫ g) ⟶ pullback (pullback.snd f h) g)
+    (r' : Limits.pullback (pullback.snd f h) (r ≫ g) ⟶ Limits.pullback (pullback.snd f h) g)
     (hfst : r' ≫ pullback.fst (pullback.snd f h) g =
       pullback.fst (pullback.snd f h) (r ≫ g)) :
     restrictionBaseChange f h g r r' ≫ pullback.fst f (g ≫ h) =
@@ -388,7 +388,7 @@ theorem restrictionBaseChange_fst {T T' : Scheme.{u}} (g : T ⟶ Y') (r : T' ⟶
 
 /-- The transported base change is again a base change of `r`. -/
 theorem restrictionBaseChange_isPullback {T T' : Scheme.{u}} (g : T ⟶ Y') (r : T' ⟶ T)
-    (r' : pullback (pullback.snd f h) (r ≫ g) ⟶ pullback (pullback.snd f h) g)
+    (r' : Limits.pullback (pullback.snd f h) (r ≫ g) ⟶ Limits.pullback (pullback.snd f h) g)
     (sq : IsPullback (pullback.snd (pullback.snd f h) (r ≫ g)) r' r
       (pullback.snd (pullback.snd f h) g)) :
     IsPullback (pullback.snd f (r ≫ g ≫ h)) (restrictionBaseChange f h g r r') r
@@ -698,7 +698,7 @@ theorem bivariantRestrictionCap_apply (c : BivariantClass C G sX sY f hf p) {T :
 theorem bivariantRestrictionCap_eq (c : BivariantClass C G sX sY f hf p) {T : Scheme.{u}}
     (g : T ⟶ Y') [LocallyOfFiniteType g] (m : T ⟶ Y) [LocallyOfFiniteType m]
     (hm : g ≫ h = m) (hmY : g ≫ (h ≫ sY) = m ≫ sY)
-    (w : pullback (pullback.snd f h) g ≅ pullback f m)
+    (w : Limits.pullback (pullback.snd f h) g ≅ Limits.pullback f m)
     (hwfst : w.hom ≫ pullback.fst f m = pullback.fst (pullback.snd f h) g ≫ pullback.fst f h)
     (hwsnd : w.hom ≫ pullback.snd f m = pullback.snd (pullback.snd f h) g) (k : ℤ)
     (hbase : w.inv ≫ (pullback.fst (pullback.snd f h) g ≫ (pullback.fst f h ≫ sX)) =
@@ -740,7 +740,7 @@ private theorem restrictionCompIso_inv_base {X Y Y' T T' S : Scheme.{u}} (sX : X
 structure morphisms over the base. -/
 private theorem restrictionBaseChange_source_base {X Y Y' T T' S : Scheme.{u}} (sX : X ⟶ S)
     (f : X ⟶ Y) (h : Y' ⟶ Y) (g : T ⟶ Y') (r : T' ⟶ T)
-    (r' : pullback (pullback.snd f h) (r ≫ g) ⟶ pullback (pullback.snd f h) g)
+    (r' : Limits.pullback (pullback.snd f h) (r ≫ g) ⟶ Limits.pullback (pullback.snd f h) g)
     (hfst : r' ≫ pullback.fst (pullback.snd f h) g = pullback.fst (pullback.snd f h) (r ≫ g)) :
     r' ≫ (pullback.fst (pullback.snd f h) g ≫ (pullback.fst f h ≫ sX)) =
       pullback.fst (pullback.snd f h) (r ≫ g) ≫ (pullback.fst f h ≫ sX) :=
@@ -749,7 +749,7 @@ private theorem restrictionBaseChange_source_base {X Y Y' T T' S : Scheme.{u}} (
 /-- The transported base change is compatible with the structure morphisms over the base. -/
 private theorem restrictionBaseChange_base {X Y Y' T T' S : Scheme.{u}} (sX : X ⟶ S)
     (f : X ⟶ Y) (h : Y' ⟶ Y) (g : T ⟶ Y') (r : T' ⟶ T)
-    (r' : pullback (pullback.snd f h) (r ≫ g) ⟶ pullback (pullback.snd f h) g)
+    (r' : Limits.pullback (pullback.snd f h) (r ≫ g) ⟶ Limits.pullback (pullback.snd f h) g)
     (hfst : r' ≫ pullback.fst (pullback.snd f h) g = pullback.fst (pullback.snd f h) (r ≫ g)) :
     restrictionBaseChange f h g r r' ≫ (pullback.fst f (g ≫ h) ≫ sX) =
       pullback.fst f (r ≫ g ≫ h) ≫ sX :=
@@ -798,7 +798,7 @@ that axiom for `c`, the functoriality of proper pushforward on Chow groups and S
 the comparison isomorphisms. -/
 theorem bivariantRestrictionCap_proper_naturality (c : BivariantClass C G sX sY f hf p)
     {T T' : Scheme.{u}} (g : T ⟶ Y') [LocallyOfFiniteType g] (r : T' ⟶ T) [IsProper r]
-    (r' : pullback (pullback.snd f h) (r ≫ g) ⟶ pullback (pullback.snd f h) g)
+    (r' : Limits.pullback (pullback.snd f h) (r ≫ g) ⟶ Limits.pullback (pullback.snd f h) g)
     (sq : IsPullback (pullback.snd (pullback.snd f h) (r ≫ g)) r' r
       (pullback.snd (pullback.snd f h) g))
     (hfst : r' ≫ pullback.fst (pullback.snd f h) g = pullback.fst (pullback.snd f h) (r ≫ g))
@@ -888,7 +888,7 @@ written two ways, which is why the conclusion is an `HEq`. -/
 theorem bivariantRestrictionCap_flat_naturality (c : BivariantClass C G sX sY f hf p)
     {T T' : Scheme.{u}} (g : T ⟶ Y') [LocallyOfFiniteType g] (h₂ : T' ⟶ T)
     [LocallyOfFiniteType h₂] [Flat h₂] (r : ℕ) (hr : AlgebraicGeometry.RelativeDimension h₂ r)
-    (h₂' : pullback (pullback.snd f h) (h₂ ≫ g) ⟶ pullback (pullback.snd f h) g)
+    (h₂' : Limits.pullback (pullback.snd f h) (h₂ ≫ g) ⟶ Limits.pullback (pullback.snd f h) g)
     (sq : IsPullback (pullback.snd (pullback.snd f h) (h₂ ≫ g)) h₂' h₂
       (pullback.snd (pullback.snd f h) g))
     (hfst : h₂' ≫ pullback.fst (pullback.snd f h) g =
@@ -984,15 +984,15 @@ theorem bivariantRestrictionCap_gysin_naturality (hgys : G.IsNaturalUnderBaseCha
     (c : BivariantClass C G sX sY f hf p) {T : Scheme.{u}} (g : T ⟶ Y')
     [LocallyOfFiniteType g] (L : T.Modules)
     [AlgebraicGeometry.SheafOfModules.IsInvertible T.sheaf.obj T.ringCatSheaf.property L]
-    [AlgebraicGeometry.SheafOfModules.IsInvertible (pullback (pullback.snd f h) g).sheaf.obj
-      (pullback (pullback.snd f h) g).ringCatSheaf.property
+    [AlgebraicGeometry.SheafOfModules.IsInvertible (Limits.pullback (pullback.snd f h) g).sheaf.obj
+      (Limits.pullback (pullback.snd f h) g).ringCatSheaf.property
       ((Scheme.Modules.pullback (pullback.snd (pullback.snd f h) g)).obj L)]
     (s : Γ(L, ⊤)) (k : ℤ) :
     let D := Stacks.Divisors.zeroScheme T L s
     let L' := (Scheme.Modules.pullback (pullback.snd (pullback.snd f h) g)).obj L
     let s' := AlgebraicGeometry.pullbackGlobalSections (pullback.snd (pullback.snd f h) g) L s
-    let E := Stacks.Divisors.zeroScheme (pullback (pullback.snd f h) g) L' s'
-    ∀ (e : pullback (pullback.snd f h) (D.subschemeι ≫ g) ≅ E.subscheme)
+    let E := Stacks.Divisors.zeroScheme (Limits.pullback (pullback.snd f h) g) L' s'
+    ∀ (e : Limits.pullback (pullback.snd f h) (D.subschemeι ≫ g) ≅ E.subscheme)
       (_he : e.hom ≫ E.subschemeι =
         bivariantBaseChangeMap (pullback.snd f h) g D.subschemeι)
       (hbase : e.hom ≫ (E.subschemeι ≫ pullback.fst (pullback.snd f h) g ≫
@@ -1318,7 +1318,7 @@ variable {Y'' : Scheme.{u}} (h' : Y'' ⟶ Y') [LocallyOfFiniteType h']
 `g : T ⟶ Y''`: restricting along `h : Y' ⟶ Y` and then along `h' : Y'' ⟶ Y'` produces the same
 fibre product as restricting along `h' ≫ h`. -/
 def iteratedRestrictionIso {T : Scheme.{u}} (g : T ⟶ Y'') :
-    pullback (pullback.snd (pullback.snd f h) h') g ≅ pullback (pullback.snd f (h' ≫ h)) g :=
+    Limits.pullback (pullback.snd (pullback.snd f h) h') g ≅ Limits.pullback (pullback.snd f (h' ≫ h)) g :=
   (pullbackLeftPullbackSndIso (pullback.snd f h) h' g).trans
     ((pullbackLeftPullbackSndIso f h (g ≫ h')).trans
       ((pullback.congrHom rfl (Category.assoc g h' h)).trans

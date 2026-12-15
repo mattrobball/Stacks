@@ -264,7 +264,7 @@ private theorem chartAwayEquiv_awayMk_of
           (reesSheafDegreeOne_mem I U a) d
           (DirectSum.of ((reesSheafGradedAlgebra I).sectionPieces (chartSite U).toOpens) d y)
           (of_mem_grading_smul_one (reesSheafGradedAlgebra I) (chartSite U).toOpens y)) =
-      _root_.affineBlowupAlgebra.fraction (S := Localization.Away (a : Γ(X, U.val)))
+      affineBlowupAlgebra.fraction (S := Localization.Away (a : Γ(X, U.val)))
         (I.ideal U) (a : Γ(X, U.val)) d
         ⟨reesPieceAmbient I (d : ℤ) U.val y,
           reesPieceAmbient_mem_affine I (d : ℤ) (Int.natCast_nonneg d) U y⟩ := by
@@ -287,7 +287,7 @@ private theorem chartAwayEquiv_awayMk_of
   refine Eq.trans (chartAwayEquiv_awayMap I U a _) ?_
   refine Eq.trans (reesToAffineBlowupEquiv_awayMk I U a d _ hx) ?_
   exact congrArg (fun w : ↥(I.ideal U ^ d) =>
-      _root_.affineBlowupAlgebra.fraction (S := Localization.Away (a : Γ(X, U.val)))
+      affineBlowupAlgebra.fraction (S := Localization.Away (a : Γ(X, U.val)))
         (I.ideal U) (a : Γ(X, U.val)) d w)
     (Subtype.ext (reesToBase_reesChartGradedHom_of I U d y))
 
@@ -299,7 +299,7 @@ holds by `rfl`.
 This is what makes the two generating families of `map_chartΓIso_ideal_eq_span` agree, the one
 indexed by `↥(ℱ.toSubmodule.obj (op U))` and the one indexed by `Γ(ℱ.toSheafOfModules, U)`. -/
 private theorem reesPieceAmbient_eq_structureAppₗ (s : ℱ.toSubmodule.obj (op U.val)) :
-    reesPieceAmbient I (d : ℤ) U.val s.val = structureAppₗ (reesSubmoduleHom I ℱ) U.val s := rfl
+    reesPieceAmbient I (d : ℤ) U.val s.val = AlgebraicGeometry.structureAppₗ (reesSubmoduleHom I ℱ) U.val s := rfl
 
 include pres in
 /-- **The second centre, read on the standard blowup chart at `a`.** Its ideal in
@@ -309,13 +309,13 @@ this is the one statement that
 private theorem map_chartΓIso_ideal_eq_span
     (hqc : ((ℱ.toSheafOfModules : X.Modules)).IsQuasicoherent)
     (hmem : ∀ x : Γ(ℱ.toSheafOfModules, U.val),
-      structureAppₗ (reesSubmoduleHom I ℱ) U.val x ∈ I.ideal U ^ d) :
+      AlgebraicGeometry.structureAppₗ (reesSubmoduleHom I ℱ) U.val x ∈ I.ideal U ^ d) :
     Ideal.map (Stacks.BlowUpChartCover.chartΓIso I U a).hom.hom
         (Z.ideal (Stacks.BlowUpChartCover.chartOpen I U a)) =
       Ideal.span (Set.range fun x : Γ(ℱ.toSheafOfModules, U.val) =>
-        _root_.affineBlowupAlgebra.fraction (S := Localization.Away (a : Γ(X, U.val)))
+        affineBlowupAlgebra.fraction (S := Localization.Away (a : Γ(X, U.val)))
           (I.ideal U) (a : Γ(X, U.val)) d
-          ⟨structureAppₗ (reesSubmoduleHom I ℱ) U.val x, hmem x⟩) := by
+          ⟨AlgebraicGeometry.structureAppₗ (reesSubmoduleHom I ℱ) U.val x, hmem x⟩) := by
   refine Eq.trans (map_chartΓIso_ideal_eq_map_chartAwayEquiv I U a Z) ?_
   refine Eq.trans (congrArg (fun J : Ideal (HomogeneousLocalization.Away
         (((reesSheafGradedAlgebra I).toGradedAlgebra).grading (chartSite U))
@@ -329,7 +329,7 @@ private theorem map_chartΓIso_ideal_eq_span
   exact congrArg Ideal.span ((Set.range_comp _ _).symm.trans
     (congrArg Set.range (funext fun s => (chartAwayEquiv_awayMk_of I U a s.val).trans
       (congrArg (fun w : ↥(I.ideal U ^ d) =>
-          _root_.affineBlowupAlgebra.fraction (S := Localization.Away (a : Γ(X, U.val)))
+          affineBlowupAlgebra.fraction (S := Localization.Away (a : Γ(X, U.val)))
             (I.ideal U) (a : Γ(X, U.val)) d w)
         (Subtype.ext (reesPieceAmbient_eq_structureAppₗ I ℱ U s))))))
 
@@ -337,12 +337,12 @@ end Chart
 
 /-- **The existence of the second centre, [Stacks, Tag 080B].** -/
 public theorem exists_secondCentre [CompactSpace X] [QuasiSeparatedSpace X]
-    (I : X.IdealSheafData) (hI : I.IsFiniteType)
-    (Z : (AlgebraicGeometry.blowUp I).IdealSheafData) (hZft : Z.IsFiniteType) :
-    ∃ (d : ℕ) (J : X.IdealSheafData), 0 < d ∧ J.IsFiniteType ∧ J ≤ I ^ d ∧
+    (I : X.IdealSheafData) (hI : (AlgebraicGeometry.Scheme.IdealSheafData.IsFiniteType I))
+    (Z : (AlgebraicGeometry.blowUp I).IdealSheafData) (hZft : (AlgebraicGeometry.Scheme.IdealSheafData.IsFiniteType Z)) :
+    ∃ (d : ℕ) (J : X.IdealSheafData), 0 < d ∧ (AlgebraicGeometry.Scheme.IdealSheafData.IsFiniteType J) ∧ J ≤ I ^ d ∧
       J.comap (AlgebraicGeometry.blowUpToBase I) =
         AlgebraicGeometry.exceptionalIdeal I ^ d * Z := by
-  have hWft : (Z.comap (reesProjBlowUpIso I).hom).IsFiniteType := hZft.comap _
+  have hWft : (AlgebraicGeometry.Scheme.IdealSheafData.IsFiniteType (Z.comap (reesProjBlowUpIso I).hom)) := hZft.comap _
   have hfp : AlgebraicGeometry.FinitePresentation
       (Z.comap (reesProjBlowUpIso I).hom).subschemeι := by
     rw [AlgebraicGeometry.finitePresentation_iff_fg_ker,

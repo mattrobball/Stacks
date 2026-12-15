@@ -87,16 +87,18 @@ identification of sources or targets is needed.
 * [Stacks Project, Tag 075S](https://stacks.math.columbia.edu/tag/075S)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 universe u w
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
-  (hZ : B.Contains (⊤_ Scheme.{u}))
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
+  (hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u}))
 
 /-- The 1-morphism of views over the terminal scheme that the hom-bijection of **Stacks 04X5**
 assigns to a 1-morphism of algebraic stacks over `S`. -/
@@ -104,7 +106,7 @@ noncomputable abbrev viewOverIntegersHom {𝒳 𝒴 : AlgebraicStacks.{u, w} B S
     AlgebraicStacks.viewOverIntegers.{u, w} B S hS hZ 𝒳 ⟶
       AlgebraicStacks.viewOverIntegers.{u, w} B S hS hZ 𝒴 :=
   Bicategory.InducedBicategory.mkHom
-    (algebraicStackConstructionHomEquiv.{u, w} B S (⊤_ Scheme.{u}) hS hZ
+    (algebraicStackConstructionHomEquiv.{u, w} B S (⊤_ AlgebraicGeometry.Scheme.{u}) hS hZ
       (⟨terminal.from S⟩ : B.obj hS ⟶ B.obj hZ) 𝒳 𝒴 f).val
 
 /-- **Quasi-compactness of a 2-fibre product descends from the terminal scheme to `S`.** The
@@ -114,30 +116,30 @@ equivalence of categories, and quasi-compactness descends along a view by
 `AlgebraicGeometry.Stack.isQuasiCompactStack_changeBaseAlgebraicStack_iff`. -/
 theorem isQuasiCompactStack_twoFibreProductAlgebraicStack_of_viewOverIntegers
     {𝒳 𝒴 𝒵 : AlgebraicStacks.{u, w} B S hS} (f : 𝒳 ⟶ 𝒵) (k : 𝒴 ⟶ 𝒵)
-    (h : IsQuasiCompactStack.{u, w} B (⊤_ Scheme.{u}) hZ
-      (twoFibreProductAlgebraicStack B (⊤_ Scheme.{u}) hZ
+    (h : IsQuasiCompactStack.{u, w} B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ
+      (twoFibreProductAlgebraicStack B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ
         (viewOverIntegersHom.{u, w} B S hS hZ f) (viewOverIntegersHom.{u, w} B S hS hZ k)).val
-      (twoFibreProductAlgebraicStack B (⊤_ Scheme.{u}) hZ
+      (twoFibreProductAlgebraicStack B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ
         (viewOverIntegersHom.{u, w} B S hS hZ f)
         (viewOverIntegersHom.{u, w} B S hS hZ k)).property) :
     IsQuasiCompactStack.{u, w} B S hS (twoFibreProductAlgebraicStack B S hS f k).val
       (twoFibreProductAlgebraicStack B S hS f k).property := by
-  refine (isQuasiCompactStack_changeBaseAlgebraicStack_iff.{u, w} B S (⊤_ Scheme.{u}) hS hZ
+  refine (isQuasiCompactStack_changeBaseAlgebraicStack_iff.{u, w} B S (⊤_ AlgebraicGeometry.Scheme.{u}) hS hZ
     (⟨terminal.from S⟩ : B.obj hS ⟶ B.obj hZ)
     (twoFibreProductAlgebraicStack B S hS f k)).1 ?_
-  have hess : (changeBaseTwoFibreProductInv B S (⊤_ Scheme.{u}) hS hZ
+  have hess : (changeBaseTwoFibreProductInv B S (⊤_ AlgebraicGeometry.Scheme.{u}) hS hZ
       (⟨terminal.from S⟩ : B.obj hS ⟶ B.obj hZ) 𝒵.val 𝒳.val 𝒴.val f.hom.hom
       k.hom.hom).toFunctor.EssSurj := by
-    have := isEquivalence_changeBaseTwoFibreProductInv B S (⊤_ Scheme.{u}) hS hZ
+    have := isEquivalence_changeBaseTwoFibreProductInv B S (⊤_ AlgebraicGeometry.Scheme.{u}) hS hZ
       (⟨terminal.from S⟩ : B.obj hS ⟶ B.obj hZ) 𝒵.val 𝒳.val 𝒴.val f.hom.hom k.hom.hom
     infer_instance
-  exact @isQuasiCompactStack_of_essSurj B (⊤_ Scheme.{u}) hZ
-    (twoFibreProductAlgebraicStack B (⊤_ Scheme.{u}) hZ
+  exact @isQuasiCompactStack_of_essSurj B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ
+    (twoFibreProductAlgebraicStack B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ
       (viewOverIntegersHom.{u, w} B S hS hZ f) (viewOverIntegersHom.{u, w} B S hS hZ k))
-    (changeBaseAlgebraicStack B S (⊤_ Scheme.{u}) hS hZ
+    (changeBaseAlgebraicStack B S (⊤_ AlgebraicGeometry.Scheme.{u}) hS hZ
       (⟨terminal.from S⟩ : B.obj hS ⟶ B.obj hZ) (twoFibreProductAlgebraicStack B S hS f k))
     (Bicategory.InducedBicategory.mkHom (Bicategory.InducedBicategory.mkHom
-      (changeBaseTwoFibreProductInv B S (⊤_ Scheme.{u}) hS hZ
+      (changeBaseTwoFibreProductInv B S (⊤_ AlgebraicGeometry.Scheme.{u}) hS hZ
         (⟨terminal.from S⟩ : B.obj hS ⟶ B.obj hZ) 𝒵.val 𝒳.val 𝒴.val f.hom.hom k.hom.hom)))
     hess h
 
@@ -162,10 +164,10 @@ theorem isQuasiCompactMorphism_of_isQuasiCompactStack_absolute
     IsQuasiCompactMorphism.{u, w} B S hS f := by
   intro 𝒵 k h𝒵
   have hview := fun 𝒲 => (isQuasiCompactStack_changeBaseAlgebraicStack_iff.{u, w} B S
-    (⊤_ Scheme.{u}) hS hZ (⟨terminal.from S⟩ : B.obj hS ⟶ B.obj hZ) 𝒲).2
+    (⊤_ AlgebraicGeometry.Scheme.{u}) hS hZ (⟨terminal.from S⟩ : B.obj hS ⟶ B.obj hZ) 𝒲).2
   refine isQuasiCompactStack_twoFibreProductAlgebraicStack_of_viewOverIntegers.{u, w}
     B S hS hZ k f ?_
-  exact isQuasiCompactMorphism_of_isQuasiCompactStack.{u, w} B (⊤_ Scheme.{u}) hZ inferInstance
+  exact isQuasiCompactMorphism_of_isQuasiCompactStack.{u, w} B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ inferInstance
     (viewOverIntegersHom.{u, w} B S hS hZ f) (hview 𝒳 h𝒳) h𝒴
     (AlgebraicStacks.viewOverIntegers.{u, w} B S hS hZ 𝒵)
     (viewOverIntegersHom.{u, w} B S hS hZ k) (hview 𝒵 h𝒵)
@@ -221,7 +223,7 @@ theorem isQuasiCompactStack_and_isAbsolutelyQuasiSeparated_twoFibreProduct
       (twoFibreProductSquareAlgebraicStacks B S hS f g).snd :=
     isQuasiCompactMorphism_baseChange B S hS f g
       (twoFibreProductSquareAlgebraicStacks B S hS f g).swap
-      (Bicategory.isTwoFibreProduct_swap
+      (CategoryTheory.Bicategory.isTwoFibreProduct_swap
         (isTwoFibreProduct_twoFibreProductSquareAlgebraicStacks B S hS f g)) hfqc
   have hprojqs : AlgebraicStacks.IsQuasiSeparated.{u, w} B S hS
       (twoFibreProductSquareAlgebraicStacks B S hS f g).snd :=
@@ -234,3 +236,4 @@ theorem isQuasiCompactStack_and_isAbsolutelyQuasiSeparated_twoFibreProduct
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

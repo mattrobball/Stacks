@@ -36,7 +36,9 @@ Localization length, valued in `ℕ∞`, is converted to a natural-number expone
 
 noncomputable section
 
+namespace Stacks
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 universe u v
 
@@ -535,3 +537,4 @@ theorem moduleSymbol_eq_finprod_minimal_support
   exact hindex.trans (hgroup.trans (finprod_eq_prod_of_fintype _).symm)
 
 end AlgebraicGeometry
+end Stacks

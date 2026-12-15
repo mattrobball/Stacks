@@ -138,11 +138,13 @@ The module universe is the universe `u` of the schemes, because
 * [Stacks Project, Tag 0AF3](https://stacks.math.columbia.edu/tag/0AF3)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 namespace CategoryTheory.Functor
+open scoped _root_.CategoryTheory.Functor
 
 universe v₁ v₂ v₃ v₄ u₁ u₂ u₃ u₄
 
@@ -200,8 +202,9 @@ end CategoryTheory.Functor
 universe u
 
 namespace AlgebraicGeometry.Space.FormalGlueingSituation
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
     (D : FormalGlueingSituation B S hS)
 
 /-! ### The glueing square -/
@@ -262,8 +265,8 @@ the target of the functor of Stacks 0AEW and the source of the functor of Stacks
 abbrev moduleGlueingData :=
   (show ObjectProperty (Comma (modulePullback B S hS D.overlapRestriction)
       (modulePullback B S hS D.openImmersionOver)) from
-    fun t ↦ IsIso t.hom ∧ t.left.IsQuasicoherentOnSite ∧
-      t.right.IsQuasicoherentOnSite).FullSubcategory
+    fun t ↦ IsIso t.hom ∧ (SheafOfModules.IsQuasicoherentOnSite t.left) ∧
+      (SheafOfModules.IsQuasicoherentOnSite t.right)).FullSubcategory
 
 /-- The triple attached to an arbitrary `𝒪_X`-module: its restriction to the open complement
 `U`, its pullback to `Y`, and the canonical comparison of the two on the overlap `V`. -/
@@ -271,7 +274,7 @@ def glueingDiagram :
     Modules.{u, u} B S hS D.spaceX.obj D.spaceX.property ⥤
       Comma (modulePullback B S hS D.overlapRestriction)
         (modulePullback B S hS D.openImmersionOver) :=
-  Functor.toComma (modulePullback B S hS D.openImmersion)
+  CategoryTheory.Functor.toComma (modulePullback B S hS D.openImmersion)
     (modulePullback B S hS D.ambientMorphism) D.overlapPullbackComparison.hom
 
 /-- The first entry of the triple attached to an `𝒪_X`-module is its restriction to `U`. -/
@@ -311,7 +314,7 @@ the overlap, and is therefore an isomorphism. -/
 theorem isIso_glueingDiagram_obj_hom
     (M : Modules.{u, u} B S hS D.spaceX.obj D.spaceX.property) :
     IsIso (D.glueingDiagram.obj M).hom :=
-  Functor.isIso_toComma_obj_hom _ _ D.overlapPullbackComparison M
+  CategoryTheory.Functor.isIso_toComma_obj_hom _ _ D.overlapPullbackComparison M
 
 attribute [local instance]
   AlgebraicGeometry.Space.FormalGlueingSituation.isIso_glueingDiagram_obj_hom
@@ -336,7 +339,7 @@ def quasicoherentGlueingDiagram :
     QuasicoherentSheaves.{u, u} B S hS D.spaceX.obj D.spaceX.property ⥤
       Comma (modulePullback B S hS D.overlapRestriction)
         (modulePullback B S hS D.openImmersionOver) :=
-  Functor.toComma (D.ambientInclusion ⋙ modulePullback B S hS D.openImmersion)
+  CategoryTheory.Functor.toComma (D.ambientInclusion ⋙ modulePullback B S hS D.openImmersion)
     (D.ambientInclusion ⋙ modulePullback B S hS D.ambientMorphism)
     D.quasicoherentOverlapComparison.hom
 
@@ -345,7 +348,7 @@ isomorphism. -/
 theorem isIso_quasicoherentGlueingDiagram_obj_hom
     (M : QuasicoherentSheaves.{u, u} B S hS D.spaceX.obj D.spaceX.property) :
     IsIso (D.quasicoherentGlueingDiagram.obj M).hom :=
-  Functor.isIso_toComma_obj_hom _ _ D.quasicoherentOverlapComparison M
+  CategoryTheory.Functor.isIso_toComma_obj_hom _ _ D.quasicoherentOverlapComparison M
 
 attribute [local instance]
   AlgebraicGeometry.Space.FormalGlueingSituation.isIso_quasicoherentGlueingDiagram_obj_hom
@@ -355,7 +358,7 @@ attribute [local instance]
 theorem isQuasicoherentOnSite_quasicoherentGlueingDiagram_obj_left
     (hj : HasLocalInverseImagePresentations B S hS D.openImmersion)
     (M : QuasicoherentSheaves.{u, u} B S hS D.spaceX.obj D.spaceX.property) :
-    (D.quasicoherentGlueingDiagram.obj M).left.IsQuasicoherentOnSite :=
+    (SheafOfModules.IsQuasicoherentOnSite (D.quasicoherentGlueingDiagram.obj M).left) :=
   isQuasicoherentOnSite_modulePullback B S hS D.openImmersion hj M.obj M.property
 
 /-- **Stacks 03GA for `f`.**  The pullback to `Y` of a quasi-coherent `𝒪_X`-module is
@@ -363,7 +366,7 @@ quasi-coherent, granted the inverse-image factor of Stacks 03DO for `f`. -/
 theorem isQuasicoherentOnSite_quasicoherentGlueingDiagram_obj_right
     (hf : HasLocalInverseImagePresentations B S hS D.ambientMorphism)
     (M : QuasicoherentSheaves.{u, u} B S hS D.spaceX.obj D.spaceX.property) :
-    (D.quasicoherentGlueingDiagram.obj M).right.IsQuasicoherentOnSite :=
+    (SheafOfModules.IsQuasicoherentOnSite (D.quasicoherentGlueingDiagram.obj M).right) :=
   isQuasicoherentOnSite_modulePullback B S hS D.ambientMorphism hf M.obj M.property
 
 /-- **Stacks 0AEW.**  The functor `QCoh(𝒪_X) ⥤ QCoh(Y → X, Z)` of formal glueing: a
@@ -402,3 +405,4 @@ theorem glueingModules_map_hom
 end AlgebraicGeometry.Space.FormalGlueingSituation
 
 end
+end Stacks

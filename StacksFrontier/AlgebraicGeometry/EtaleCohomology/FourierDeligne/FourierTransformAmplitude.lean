@@ -54,7 +54,7 @@ variable (Λ : Type) [CommRing Λ] [Finite Λ]
 of modules over a finite ring. -/
 theorem isZero_homology_derivedLowerShriek_of_two_mul_lt (Ω : Type u) [Field Ω] [IsSepClosed Ω]
     {X : Scheme.{u}} (f : X ⟶ Spec (.of Ω)) [LocallyOfFiniteType f] [QuasiCompact f]
-    [IsSeparated f] (j : CompactificationOf (Over.mk f)) (n : ℕ)
+    [IsSeparated f] (j : AlgebraicGeometry.CompactificationOf (Over.mk f)) (n : ℕ)
     (hX : topologicalKrullDim X ≤ n) (G : EtaleModules.{u, 0} Λ X) (i : ℤ)
     (hi : 2 * (n : ℤ) < i) :
     IsZero ((DerivedCategory.Plus.homologyFunctor _ i).obj
@@ -112,7 +112,7 @@ local notation "𝔸f" => affineLineStructureMap k
 one.** -/
 theorem topologicalKrullDim_affineLineFibre_le_one (Ω : Type u) [Field Ω]
     (s : Spec (.of Ω) ⟶ Spec (.of (Polynomial k))) :
-    topologicalKrullDim ↥(pullback (pullback.snd 𝔸f 𝔸f) s) ≤ ((1 : ℕ) : WithBot ℕ∞) := by
+    topologicalKrullDim ↥(Limits.pullback (pullback.snd 𝔸f 𝔸f) s) ≤ ((1 : ℕ) : WithBot ℕ∞) := by
   obtain ⟨e, -⟩ := nonempty_affineLineFibre_iso k s
   rw [IsHomeomorph.topologicalKrullDim_eq _ (Scheme.homeoOfIso e).isHomeomorph]
   calc topologicalKrullDim (AffineSpace (ULift.{u} (Fin 1)) (Spec (.of Ω)))
@@ -129,12 +129,12 @@ theorem topologicalKrullDim_affineLineFibre_le_one (Ω : Type u) [Field Ω]
 section Transform
 
 variable [Fintype k] (Λ : Type) [CommRing Λ] [Finite Λ] (ψ : AddChar k Λ)
-  (B : BigEtaleSite.{u})
-  (p₀ : (finiteEtaleFiberFunctor (affineLineOrigin k)).obj (cover k (Polynomial k) Polynomial.X))
+  (B : AlgebraicGeometry.BigEtaleSite.{u})
+  (p₀ : (AlgebraicGeometry.finiteEtaleFiberFunctor (affineLineOrigin k)).obj (cover k (Polynomial k) Polynomial.X))
 
 /-- The homology of `Φ(H[0])` is that of `Rpr₂_!` of the single sheaf `pr₁⁻¹ H ⊗ μ⁻¹ L_ψ`. -/
 private theorem isZero_homology_fourierTransform_of_isZero_homology_lowerShriek
-    (j : CompactificationOf (Over.mk 𝔸f))
+    (j : AlgebraicGeometry.CompactificationOf (Over.mk 𝔸f))
     (H : EtaleModules.{u, 0} Λ (Spec (.of (Polynomial k)))) (i : ℤ)
     (h : IsZero ((DerivedCategory.Plus.homologyFunctor _ i).obj
       ((derivedLowerShriek.{u, 0} (pullback.snd 𝔸f 𝔸f)
@@ -166,7 +166,7 @@ private theorem isZero_homology_fourierTransform_of_isZero_homology_lowerShriek
   exact IsZero.of_iso h ((DerivedCategory.Plus.homologyFunctor _ i).mapIso eT)
 
 /-- **`Hⁱ(Φ(H[0])) = 0` for `i > 2`**, for every sheaf `H` of `Λ`-modules on `𝔸¹_k`. -/
-theorem isZero_homology_fourierTransform_of_two_lt (j : CompactificationOf (Over.mk 𝔸f))
+theorem isZero_homology_fourierTransform_of_two_lt (j : AlgebraicGeometry.CompactificationOf (Over.mk 𝔸f))
     (H : EtaleModules.{u, 0} Λ (Spec (.of (Polynomial k)))) (i : ℤ) (hi : 2 < i) :
     IsZero ((DerivedCategory.Plus.homologyFunctor _ i).obj
       ((fourierTransform k Λ ψ B p₀ j).obj ((DerivedCategory.Plus.singleFunctor _ 0).obj H))) := by
@@ -177,8 +177,8 @@ theorem isZero_homology_fourierTransform_of_two_lt (j : CompactificationOf (Over
   let G := (etaleModuleInverseImage.{u, 0} Λ pr₁).obj H ⊗ 𝓛
   let jP := j.baseChange (IsPullback.of_hasPullback 𝔸f 𝔸f)
   refine isZero_homology_fourierTransform_of_isZero_homology_lowerShriek k Λ ψ B p₀ j H i ?_
-  have : LocallyOfFiniteType 𝔸f := locallyOfFiniteType_specPolynomial k
-  have : CompactSpace ↥(pullback 𝔸f 𝔸f) := QuasiCompact.compactSpace_of_compactSpace pr₂
+  have : LocallyOfFiniteType 𝔸f := AlgebraicGeometry.locallyOfFiniteType_specPolynomial k
+  have : CompactSpace ↥(Limits.pullback 𝔸f 𝔸f) := QuasiCompact.compactSpace_of_compactSpace pr₂
   have : LocallyOfFiniteType pr₂ := MorphismProperty.of_isPullback (P := @LocallyOfFiniteType)
     (IsPullback.of_hasPullback 𝔸f 𝔸f) inferInstance
   have : IsSeparated pr₂ := MorphismProperty.of_isPullback (P := @IsSeparated)
@@ -190,8 +190,8 @@ theorem isZero_homology_fourierTransform_of_two_lt (j : CompactificationOf (Over
     fun y => ?_
   · rw [← CategoryTheory.Functor.map_id (DerivedCategory.Plus.singleFunctor _ 0),
       ← Functor.map_nsmul, natCard_nsmul_id_etaleModules Λ G, Functor.map_zero]
-  let s := (GeometricPoint.ofPoint (Spec (.of (Polynomial k))) y).hom
-  let Ω := (GeometricPoint.ofPoint (Spec (.of (Polynomial k))) y).residueField
+  let s := (AlgebraicGeometry.GeometricPoint.ofPoint (Spec (.of (Polynomial k))) y).hom
+  let Ω := (AlgebraicGeometry.GeometricPoint.ofPoint (Spec (.of (Polynomial k))) y).residueField
   let f' := pullback.snd pr₂ s
   let u' := pullback.fst pr₂ s
   have : LocallyOfFiniteType f' := MorphismProperty.of_isPullback (P := @LocallyOfFiniteType)
@@ -209,7 +209,7 @@ theorem isZero_homology_fourierTransform_of_two_lt (j : CompactificationOf (Over
         (etaleModuleInverseImage.{u, 0} Λ u') 0).app G)))
 
 /-- **`Hⁱ(Φ(H[0])) = 0` for `i < 0`**, for every sheaf `H` of `Λ`-modules on `𝔸¹_k`. -/
-theorem isZero_homology_fourierTransform_of_neg (j : CompactificationOf (Over.mk 𝔸f))
+theorem isZero_homology_fourierTransform_of_neg (j : AlgebraicGeometry.CompactificationOf (Over.mk 𝔸f))
     (H : EtaleModules.{u, 0} Λ (Spec (.of (Polynomial k)))) (i : ℤ) (hi : i < 0) :
     IsZero ((DerivedCategory.Plus.homologyFunctor _ i).obj
       ((fourierTransform k Λ ψ B p₀ j).obj ((DerivedCategory.Plus.singleFunctor _ 0).obj H))) := by

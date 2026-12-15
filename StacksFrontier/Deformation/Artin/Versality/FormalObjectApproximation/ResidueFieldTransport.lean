@@ -11,9 +11,10 @@ deformation objects, predeformation categories, formal objects and versality alo
 of residue field.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open AlgebraicGeometry CategoryTheory IsLocalRing
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.IsLocalRing
 
 attribute [local implicit_reducible] CategoryTheory.BasedCategory.ofFunctor
 attribute [local implicit_reducible] CategoryTheory.Functor.Fiber
@@ -780,3 +781,4 @@ end ResidueFieldTransport
 end Deformation.Artin
 
 end
+end Stacks

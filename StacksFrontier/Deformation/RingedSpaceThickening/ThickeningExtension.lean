@@ -35,9 +35,10 @@ a first order thickening with a morphism to `S'`, is read as an extension of
 * [Stacks Project, Tag 08U7](https://stacks.math.columbia.edu/tag/08U7)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits Opposite TopologicalSpace
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite _root_.TopologicalSpace
 open RingedSpaceModuleAdjunction
 
 universe u
@@ -242,3 +243,4 @@ theorem thickeningExtension_incl_kernelIso
 end AlgebraicGeometry.RingedSpaceThickening
 
 end
+end Stacks

@@ -36,6 +36,7 @@ This file proves that `(G_{S'}, m_{S'})` is again a group scheme.
 
 @[expose] public section
 
+namespace Stacks
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits MonoidalCategory
 open CartesianMonoidalCategory MonObj
 open scoped Obj
@@ -43,6 +44,7 @@ open scoped Obj
 universe v₁ v₂ u₁ u₂ u
 
 namespace CategoryTheory.Adjunction
+open scoped _root_.CategoryTheory.Adjunction
 
 variable {C : Type u₁} [Category.{v₁} C] [CartesianMonoidalCategory C]
   {D : Type u₂} [Category.{v₂} D] [CartesianMonoidalCategory D]
@@ -122,7 +124,7 @@ with the projection `G ×_S S' ⟶ G` identifies it with the group `(G(T), m)` o
 @[stacks 022T]
 noncomputable def pointsMulEquiv (T : Over S') :
     (T ⟶ (Over.pullback f).obj G) ≃* ((Over.map f).obj T ⟶ G) :=
-  (Adjunction.homMulEquiv (Over.mapPullbackAdj f) G T).symm
+  (CategoryTheory.Adjunction.homMulEquiv (Over.mapPullbackAdj f) G T).symm
 
 /-- The identification of `G_{S'}(T)` with `G(T)` is composition with the projection
 `G ×_S S' ⟶ G`. -/
@@ -152,3 +154,4 @@ lemma baseChange_map_hom_hom {A B : Grp (Over S)} (φ : A ⟶ B) :
   rfl
 
 end AlgebraicGeometry.GroupScheme
+end Stacks

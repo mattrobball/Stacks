@@ -58,6 +58,7 @@ Nothing here says when `affineDeRhamSectionsMap hF k` is a quasi-isomorphism.
 * [Stacks Project, Tag 07MF](https://stacks.math.columbia.edu/tag/07MF)
 -/
 
+namespace Stacks
 attribute [local instance high]
   CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
   CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
@@ -70,8 +71,8 @@ attribute [local instance high]
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits AlgebraicGeometry Opposite
-open scoped AlgebraicGeometry TensorProduct
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.AlgebraicGeometry Opposite
+open scoped _root_.AlgebraicGeometry _root_.TensorProduct
 
 universe u
 
@@ -80,6 +81,7 @@ noncomputable section
 /-! ### Functors commute with the extension of complexes -/
 
 namespace CategoryTheory.Functor
+open scoped _root_.CategoryTheory.Functor
 
 variable {C D : Type*} [Category* C] [Category* D] [HasZeroMorphisms C] [HasZeroObject C]
   [HasZeroMorphisms D] [HasZeroObject D] {ι ι' : Type*} {c : ComplexShape ι}
@@ -95,9 +97,9 @@ def mapExtendXIso : ∀ o : Option ι,
 
 /-- The identification of the terms commutes with the differentials of the extensions. -/
 theorem mapExtendXIso_hom_comp_d (o o' : Option ι) :
-    (G.mapExtendXIso K o).hom ≫
+    ((Functor.mapExtendXIso G K o)).hom ≫
         HomologicalComplex.extend.d ((G.mapHomologicalComplex c).obj K) o o' =
-      G.map (HomologicalComplex.extend.d K o o') ≫ (G.mapExtendXIso K o').hom := by
+      G.map (HomologicalComplex.extend.d K o o') ≫ ((Functor.mapExtendXIso G K o')).hom := by
   match o, o' with
   | none, _ => simp [HomologicalComplex.extend.d]
   | some _, none => simp [HomologicalComplex.extend.d]
@@ -110,15 +112,15 @@ embedding of complex shapes. -/
 def mapHomologicalComplexExtendIso (e : c.Embedding c') :
     (G.mapHomologicalComplex c').obj (K.extend e) ≅
       ((G.mapHomologicalComplex c).obj K).extend e :=
-  HomologicalComplex.Hom.isoOfComponents (fun i' ↦ G.mapExtendXIso K (e.r i'))
-    (fun i' j' _ ↦ G.mapExtendXIso_hom_comp_d K (e.r i') (e.r j'))
+  HomologicalComplex.Hom.isoOfComponents (fun i' ↦ (Functor.mapExtendXIso G K (e.r i')))
+    (fun i' j' _ ↦ (Functor.mapExtendXIso_hom_comp_d G K (e.r i') (e.r j')))
 
 variable {G} {H : C ⥤ D} [H.PreservesZeroMorphisms] (α : G ⟶ H)
 
 /-- The identification of the terms is natural in the functor. -/
 theorem app_comp_mapExtendXIso_hom (o : Option ι) :
-    α.app (HomologicalComplex.extend.X K o) ≫ (H.mapExtendXIso K o).hom =
-      (G.mapExtendXIso K o).hom ≫
+    α.app (HomologicalComplex.extend.X K o) ≫ ((Functor.mapExtendXIso H K o)).hom =
+      ((Functor.mapExtendXIso G K o)).hom ≫
         HomologicalComplex.extend.mapX ((NatTrans.mapHomologicalComplex α c).app K) o := by
   match o with
   | none => exact (HomologicalComplex.extend.isZero_X _ rfl).eq_of_tgt _ _
@@ -129,8 +131,8 @@ theorem app_comp_mapExtendXIso_hom (o : Option ι) :
 /-- **The commutation of functors with the extension of complexes is natural in the functor.** -/
 theorem mapHomologicalComplexExtendIso_hom_naturality (e : c.Embedding c') :
     (NatTrans.mapHomologicalComplex α c').app (K.extend e) ≫
-        (H.mapHomologicalComplexExtendIso K e).hom =
-      (G.mapHomologicalComplexExtendIso K e).hom ≫
+        ((Functor.mapHomologicalComplexExtendIso H K e)).hom =
+      ((Functor.mapHomologicalComplexExtendIso G K e)).hom ≫
         HomologicalComplex.extendMap ((NatTrans.mapHomologicalComplex α c).app K) e := by
   ext i'
   exact app_comp_mapExtendXIso_hom K α (e.r i')
@@ -142,7 +144,7 @@ namespace Crystalline.GlobalCrystallineSituation.SmallSite
 open AffineConnection AffineOverAffineCrystallineThickening
 
 variable {S : GlobalCrystallineSituation.{u}} {F : SheafOfModules.{u} (structureSheaf S)}
-  (hF : F.IsQuasicoherentOnSite)
+  (hF : (SheafOfModules.IsQuasicoherentOnSite F))
 
 /-! ### The explicit complex over an affine-over-affine object -/
 
@@ -341,11 +343,11 @@ theorem quasiIso_complex_restriction {B B' : AffineOverAffineCrystallineThickeni
         (crystalDeRhamSheafData hF).complex) := by
   have hN := quasiIso_natComplex_restriction hF k hk
   refine (quasiIso_iff_of_arrow_mk_iso _ _ (Arrow.isoMk
-    (Functor.mapHomologicalComplexExtendIso _ (crystalDeRhamSheafData hF).natComplex
+    (CategoryTheory.Functor.mapHomologicalComplexExtendIso _ (crystalDeRhamSheafData hF).natComplex
       ComplexShape.embeddingUpNat)
-    (Functor.mapHomologicalComplexExtendIso _ (crystalDeRhamSheafData hF).natComplex
+    (CategoryTheory.Functor.mapHomologicalComplexExtendIso _ (crystalDeRhamSheafData hF).natComplex
       ComplexShape.embeddingUpNat)
-    (Functor.mapHomologicalComplexExtendIso_hom_naturality _ _ _).symm)).mpr ?_
+    (CategoryTheory.Functor.mapHomologicalComplexExtendIso_hom_naturality _ _ _).symm)).mpr ?_
   exact (HomologicalComplex.quasiIso_extendMap_iff _ _).mpr hN
 
 end Crystalline.GlobalCrystallineSituation.SmallSite
@@ -353,3 +355,4 @@ end Crystalline.GlobalCrystallineSituation.SmallSite
 end
 
 end
+end Stacks

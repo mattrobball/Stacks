@@ -79,7 +79,9 @@ and `n + c + 1`.
 
 @[expose] public noncomputable section
 
-open AlgebraicGeometry hiding moduleGlobalSections
+open _root_.AlgebraicGeometry
+open _root_.Stacks.AlgebraicGeometry hiding moduleGlobalSections
+open _root_.Stacks.Root.AlgebraicGeometry
 open CategoryTheory CategoryTheory.Limits Opposite
 open scoped AlgebraicGeometry ModuleCat.Algebra
 open Stacks.AlgebraicGeometry.IdealPower
@@ -292,7 +294,7 @@ and then to the `baseSectionsAlgebra` structure along
 `Stacks.Cohomology.FormalFunctions.cohomologyBaseEquiv`. -/
 public theorem moduleFinite_cohomology_of_isProper :
     Module.Finite A (cohomology (Over.mk f) F.obj p) := by
-  have hco : F.obj.IsCoherent := F.property
+  have hco : (Root.SheafOfModules.IsCoherent F.obj) := F.property
   have hΓ := AlgebraicGeometry.ProperCoherenceWitness.moduleFinite_cohomology f F.obj p
   have hsurj : Function.Surjective (Scheme.ΓSpecIso (CommRingCat.of A)).inv.hom :=
     (ConcreteCategory.bijective_of_isIso (Scheme.ΓSpecIso (CommRingCat.of A)).inv).2

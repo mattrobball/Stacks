@@ -47,19 +47,21 @@ shift compatibility of the quasi-inverse is the one induced by `Equivalence.comm
 
 @[expose] public noncomputable section
 
+namespace Stacks
 namespace CategoryTheory
+open scoped _root_.CategoryTheory
 
 universe w v u
 
 namespace HomotopyCategory
 
-variable (A : Type u) [Category.{v} A] [Abelian A]
+variable (A : Type u) [CategoryTheory.Category.{v} A] [CategoryTheory.Abelian A]
 
-open Limits ZeroObject Pretriangulated
+open _root_.CategoryTheory.Limits ZeroObject _root_.CategoryTheory.Pretriangulated
 
 instance : (plusInjective A).ContainsZero where
   exists_zero :=
-    ⟨(HomotopyCategory.quotient _ _).obj 0, Functor.map_isZero _ (isZero_zero _),
+    ⟨(HomotopyCategory.quotient _ _).obj 0, CategoryTheory.Functor.map_isZero _ (isZero_zero _),
       ⟨0, (inferInstance : (0 : CochainComplex A ℤ).IsStrictlyGE 0)⟩, fun i ↦
         ((HomologicalComplex.eval A (ComplexShape.up ℤ) i).map_isZero (isZero_zero _)).injective⟩
 
@@ -69,7 +71,7 @@ instance : (plusInjective A).IsStableUnderShift ℤ where
         obtain ⟨K : CochainComplex _ _, rfl⟩ := K.quotient_obj_surjective
         obtain ⟨⟨q, hq⟩, hinj⟩ := hK
         have : K.IsStrictlyGE q := hq
-        rw [ObjectProperty.prop_shift_iff, HomotopyCategory.shift_quotient_obj]
+        rw [CategoryTheory.ObjectProperty.prop_shift_iff, HomotopyCategory.shift_quotient_obj]
         exact ⟨⟨q - n, K.isStrictlyGE_shift q n (q - n) (by lia)⟩, fun i ↦ hinj (i + n)⟩ }
 
 instance : (plusInjective A).IsTriangulatedClosed₃ where
@@ -80,12 +82,12 @@ instance : (plusInjective A).IsTriangulatedClosed₃ where
     refine ⟨_, ⟨⟨min (n₁ - 1) n₂, CochainComplex.isStrictlyGE_mappingCone f n₁ n₂ _
         (by simp) (by simp)⟩, fun i ↦ ?_⟩,
       ⟨Triangle.π₃.mapIso (isoTriangleOfIso₁₂ T _ hT
-        (HomotopyCategory.mappingCone_triangleh_distinguished f) (Iso.refl _) (Iso.refl _) ?_)⟩⟩
+        (HomotopyCategory.mappingCone_triangleh_distinguished f) (CategoryTheory.Iso.refl _) (CategoryTheory.Iso.refl _) ?_)⟩⟩
     · have := h₁ (i + 1)
       have := h₂ i
-      exact Injective.of_iso
+      exact CategoryTheory.Injective.of_iso
         (HomologicalComplex.homotopyCofiber.XIsoBiprod f i (i + 1) rfl).symm inferInstance
-    · exact (Category.comp_id _).trans (hf.symm.trans (Category.id_comp _).symm)
+    · exact (CategoryTheory.Category.comp_id _).trans (hf.symm.trans (CategoryTheory.Category.id_comp _).symm)
 
 /-- The bounded below complexes of injective objects form a triangulated subcategory of the
 homotopy category: they contain zero, are stable under shifts, and are closed under mapping
@@ -112,11 +114,11 @@ and `I ⊆ A` is the additive subcategory of injectives, then `D⁺(A) ≅ K⁺(
 categories: the canonical functor `K⁺(I) ⥤ D⁺(A)` is an equivalence of categories and a
 triangulated functor. -/
 @[stacks 03T6 "(3) in full: D⁺(A) ≅ K⁺(I) as triangulated categories"]
-theorem isEquivalence_toDerivedPlus_and_isTriangulated [EnoughInjectives A] :
+theorem isEquivalence_toDerivedPlus_and_isTriangulated [CategoryTheory.EnoughInjectives A] :
     (toDerivedPlus A).IsEquivalence ∧ (toDerivedPlus A).IsTriangulated :=
   ⟨isEquivalence_toDerivedPlus A, inferInstance⟩
 
-variable [EnoughInjectives A]
+variable [CategoryTheory.EnoughInjectives A]
 
 /-- The equivalence `K⁺(I) ≌ D⁺(A)` whose functor is the canonical functor `toDerivedPlus`. -/
 def toDerivedPlusEquivalence : PlusInjective A ≌ DerivedCategory.Plus A :=
@@ -147,10 +149,11 @@ equivalence: both it and its quasi-inverse are triangulated functors. -/
 @[stacks 03T6 "(3): K⁺(I) ≌ D⁺(A) is an equivalence of triangulated categories"]
 theorem isTriangulated_toDerivedPlusEquivalence :
     (toDerivedPlusEquivalence A).IsTriangulated :=
-  Equivalence.IsTriangulated.mk' _ (inferInstanceAs (toDerivedPlus A).IsTriangulated)
+  CategoryTheory.Equivalence.IsTriangulated.mk' _ (inferInstanceAs (toDerivedPlus A).IsTriangulated)
 
 end PlusInjective
 
 end HomotopyCategory
 
 end CategoryTheory
+end Stacks

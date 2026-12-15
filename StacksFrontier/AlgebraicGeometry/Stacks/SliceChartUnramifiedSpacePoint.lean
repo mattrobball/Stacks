@@ -223,31 +223,33 @@ tag of its own, and whose registration sits on
 * [Stacks Project, Tag 083Q](https://stacks.math.columbia.edu/tag/083Q)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory IsLocalRing Opposite
+open _root_.CategoryTheory _root_.IsLocalRing Opposite
 
 universe u w
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- **A point at which no section of an ideal of global functions is invertible lies on the zero
 scheme of that ideal.** The germs of the sections generate an ideal contained in the maximal
 ideal of the local ring, so no section is invertible at the point, which is membership of the
 zero locus. This is the ideal form of
 `AlgebraicGeometry.mem_support_ofIdealTop_of_germ_mem_maximalIdeal`. -/
-theorem mem_support_ofIdealTop_of_forall_germ_mem_maximalIdeal {Xs : Scheme.{u}} (x : Xs)
+theorem mem_support_ofIdealTop_of_forall_germ_mem_maximalIdeal {Xs : AlgebraicGeometry.Scheme.{u}} (x : Xs)
     (I : Ideal Γ(Xs, ⊤))
     (h : ∀ s ∈ I, Xs.presheaf.germ ⊤ x trivial s ∈ maximalIdeal (Xs.presheaf.stalk x)) :
-    x ∈ (Scheme.IdealSheafData.ofIdealTop I).support := by
-  rw [← SetLike.mem_coe, Scheme.IdealSheafData.coe_support_ofIdealTop,
-    Scheme.mem_zeroLocus_iff]
+    x ∈ (AlgebraicGeometry.Scheme.IdealSheafData.ofIdealTop I).support := by
+  rw [← SetLike.mem_coe, AlgebraicGeometry.Scheme.IdealSheafData.coe_support_ofIdealTop,
+    AlgebraicGeometry.Scheme.mem_zeroLocus_iff]
   intro s hs hx
   exact (IsLocalRing.mem_maximalIdeal _).mp (h s hs) ((Xs.mem_basicOpen_top s x).mp hx)
 
 namespace Space
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-! ### A point of the chart of a closed subspace over a point of the ambient chart -/
 
@@ -271,7 +273,7 @@ lies on its support by
 its closed immersion; the isomorphism carries the preimage back. -/
 theorem exists_chartBaseChangeHom_eq_of_forall_germ_mem_maximalIdeal (X : AlgebraicSpaces B S hS)
     (Z : ClosedSubspaces B S hS X.obj) (W : SmallEtale B S hS X.obj)
-    (hW : IsAffine (chartScheme W)) (I : Ideal Γ(chartScheme W, ⊤))
+    (hW : AlgebraicGeometry.IsAffine (chartScheme W)) (I : Ideal Γ(chartScheme W, ⊤))
     (hI : definingIdealAt B S hS X Z (op W) = I) (w : chartScheme W)
     (h : ∀ s ∈ I, (chartScheme W).presheaf.germ ⊤ w trivial s ∈
       maximalIdeal ((chartScheme W).presheaf.stalk w)) :
@@ -279,13 +281,13 @@ theorem exists_chartBaseChangeHom_eq_of_forall_germ_mem_maximalIdeal (X : Algebr
       chartBaseChangeHom B S hS X Z W z = w := by
   obtain ⟨e, he⟩ :=
     exists_iso_zeroScheme_chartBaseChange_of_definingIdealAt_eq B S hS Z W hW I hI
-  obtain ⟨z', hz'⟩ : w ∈ Set.range (Scheme.IdealSheafData.ofIdealTop I).subschemeι.base := by
-    rw [Scheme.IdealSheafData.range_subschemeι]
+  obtain ⟨z', hz'⟩ : w ∈ Set.range (AlgebraicGeometry.Scheme.IdealSheafData.ofIdealTop I).subschemeι.base := by
+    rw [AlgebraicGeometry.Scheme.IdealSheafData.range_subschemeι]
     exact mem_support_ofIdealTop_of_forall_germ_mem_maximalIdeal w I h
-  have hcancel : ∀ y, (e.inv ≫ e.hom ≫ (Scheme.IdealSheafData.ofIdealTop I).subschemeι).base y =
-      (Scheme.IdealSheafData.ofIdealTop I).subschemeι.base y := fun y => by
+  have hcancel : ∀ y, (e.inv ≫ e.hom ≫ (AlgebraicGeometry.Scheme.IdealSheafData.ofIdealTop I).subschemeι).base y =
+      (AlgebraicGeometry.Scheme.IdealSheafData.ofIdealTop I).subschemeι.base y := fun y => by
     rw [Iso.inv_hom_id_assoc]
-  have hfac : ∀ y, (e.inv ≫ e.hom ≫ (Scheme.IdealSheafData.ofIdealTop I).subschemeι).base y =
+  have hfac : ∀ y, (e.inv ≫ e.hom ≫ (AlgebraicGeometry.Scheme.IdealSheafData.ofIdealTop I).subschemeι).base y =
       chartBaseChangeHom B S hS X Z W (e.inv.base y) := fun y => by
     rw [he]
     rfl
@@ -389,7 +391,7 @@ whose hypotheses are all at the image point — and satisfies the membership hyp
 -/
 theorem exists_chartBaseChangeHom_eq_and_mem_range_pointsMap_ι (X : AlgebraicSpaces B S hS)
     (Z : ClosedSubspaces B S hS X.obj) (W : SmallEtale B S hS X.obj)
-    (hW : IsAffine (chartScheme W)) (I : Ideal Γ(chartScheme W, ⊤))
+    (hW : AlgebraicGeometry.IsAffine (chartScheme W)) (I : Ideal Γ(chartScheme W, ⊤))
     (hI : definingIdealAt B S hS X Z (op W) = I) (w : chartScheme W)
     (h : ∀ s ∈ I, (chartScheme W).presheaf.germ ⊤ w trivial s ∈
       maximalIdeal ((chartScheme W).presheaf.stalk w))
@@ -432,7 +434,7 @@ theorem isUnramifiedAt_chartBaseChangeToSubspace_of_unramifiedAt (X : AlgebraicS
     (W : SmallEtale B S hS X.obj) (β : W.obj.left ⟶ T)
     (hβ : W.obj.hom ≫ ξ = yoneda.map β)
     (z : (BigFppfOver.toScheme B S hS).obj (Z.property.2.rep.pullback W.obj.hom))
-    (hz : _root_.AlgebraicGeometry.UnramifiedAt
+    (hz : UnramifiedAt
       ((BigFppfOver.toScheme B S hS).map (Z.property.2.rep.snd W.obj.hom ≫ β)) z) :
     IsUnramifiedAt B S hS (Z.val.ι ≫ ξ)
       (pointsMap B S hS (yoneda.obj (Z.property.2.rep.pullback W.obj.hom))
@@ -496,19 +498,19 @@ theorem exists_affine_etale_chart_unramifiedAt_of_unramifiedAt_chartBaseChange
     (hβ : Wc.obj.hom ≫ ξ = yoneda.map β)
     (G : Subfunctor Z.val.toFunctor) (hG : IsOpenSubspace B S hS G)
     (z : (BigFppfOver.toScheme B S hS).obj (Z.property.2.rep.pullback Wc.obj.hom))
-    (hz : _root_.AlgebraicGeometry.UnramifiedAt
+    (hz : UnramifiedAt
       ((BigFppfOver.toScheme B S hS).map (Z.property.2.rep.snd Wc.obj.hom ≫ β)) z)
     (hmem : pointsMap B S hS (yoneda.obj (Z.property.2.rep.pullback Wc.obj.hom))
         (chartBaseChangeToSubspace B S hS X Z Wc)
         ((pointsEquivScheme B S hS (Z.property.2.rep.pullback Wc.obj.hom)).symm z) ∈
       Set.range (pointsMap B S hS G.toFunctor G.ι)) :
     ∃ (A : BigFppfOver B S hS) (a : yoneda.obj A ⟶ G.toFunctor) (h : A ⟶ T),
-      IsAffine ((BigFppfOver.toScheme B S hS).obj A) ∧
-      (MorphismProperty.inverseImage (@Etale.{u} : MorphismProperty Scheme.{u})
+      AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj A) ∧
+      (MorphismProperty.inverseImage (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
         (BigFppfOver.toScheme B S hS)).presheaf a ∧
       a ≫ G.ι ≫ Z.val.ι ≫ ξ = yoneda.map h ∧
       ∃ v : (BigFppfOver.toScheme B S hS).obj A,
-        _root_.AlgebraicGeometry.UnramifiedAt ((BigFppfOver.toScheme B S hS).map h) v := by
+        UnramifiedAt ((BigFppfOver.toScheme B S hS).map h) v := by
   obtain ⟨w, hw⟩ := hmem
   have h₁ : IsUnramifiedAt B S hS (Z.val.ι ≫ ξ) (pointsMap B S hS G.toFunctor G.ι w) := by
     rw [hw]
@@ -553,14 +555,14 @@ theorem exists_affine_etale_chart_unramifiedAt_of_forall_germ_mem_maximalIdeal
     (X : AlgebraicSpaces B S hS) (Z : ClosedSubspaces B S hS X.obj)
     {T : BigFppfOver B S hS} (hT : IsAlgebraicSpace B S hS (yoneda.obj T))
     (ξ : X.obj ⟶ yoneda.obj T) (Wc : SmallEtale B S hS X.obj) (β : Wc.obj.left ⟶ T)
-    (hβ : Wc.obj.hom ≫ ξ = yoneda.map β) (hWc : IsAffine (chartScheme Wc))
+    (hβ : Wc.obj.hom ≫ ξ = yoneda.map β) (hWc : AlgebraicGeometry.IsAffine (chartScheme Wc))
     (I : Ideal Γ(chartScheme Wc, ⊤)) (hI : definingIdealAt B S hS X Z (op Wc) = I)
     (w : chartScheme Wc)
     (hgerm : ∀ s ∈ I, (chartScheme Wc).presheaf.germ ⊤ w trivial s ∈
       maximalIdeal ((chartScheme Wc).presheaf.stalk w))
     (hunr : ∀ z : (BigFppfOver.toScheme B S hS).obj (Z.property.2.rep.pullback Wc.obj.hom),
       chartBaseChangeHom B S hS X Z Wc z = w →
-        _root_.AlgebraicGeometry.UnramifiedAt
+        UnramifiedAt
           ((BigFppfOver.toScheme B S hS).map (Z.property.2.rep.snd Wc.obj.hom ≫ β)) z)
     (O : Subfunctor X.obj) (hO : IsOpenSubspace B S hS O)
     (hw : pointsMap B S hS (yoneda.obj ((SmallEtale.toOver B S hS X.obj).obj Wc)) Wc.obj.hom
@@ -568,12 +570,12 @@ theorem exists_affine_etale_chart_unramifiedAt_of_forall_germ_mem_maximalIdeal
       Set.range (pointsMap B S hS O.toFunctor O.ι))
     (G : Subfunctor Z.val.toFunctor) (hG : G = O.preimage Z.val.ι) :
     ∃ (A : BigFppfOver B S hS) (a : yoneda.obj A ⟶ G.toFunctor) (h : A ⟶ T),
-      IsAffine ((BigFppfOver.toScheme B S hS).obj A) ∧
-      (MorphismProperty.inverseImage (@Etale.{u} : MorphismProperty Scheme.{u})
+      AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj A) ∧
+      (MorphismProperty.inverseImage (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
         (BigFppfOver.toScheme B S hS)).presheaf a ∧
       a ≫ G.ι ≫ Z.val.ι ≫ ξ = yoneda.map h ∧
       ∃ v : (BigFppfOver.toScheme B S hS).obj A,
-        _root_.AlgebraicGeometry.UnramifiedAt ((BigFppfOver.toScheme B S hS).map h) v := by
+        UnramifiedAt ((BigFppfOver.toScheme B S hS).map h) v := by
   obtain ⟨z, hzw, hmem⟩ := exists_chartBaseChangeHom_eq_and_mem_range_pointsMap_ι B S hS X Z Wc
     hWc I hI w hgerm O hO.1 hw G hG
   exact exists_affine_etale_chart_unramifiedAt_of_unramifiedAt_chartBaseChange B S hS X Z hT ξ
@@ -584,7 +586,7 @@ end Space
 
 namespace Stack
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
   (U : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u) (hU : IsAlgebraicSpace B S hS U)
   {r : ℕ}
   (c : Fin r → (SheafOfModules.unit (Space.structureRingSheaf B S hS ⟨U, hU⟩)).sections)
@@ -618,3 +620,4 @@ end Stack
 end AlgebraicGeometry
 
 end
+end Stacks

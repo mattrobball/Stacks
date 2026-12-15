@@ -159,8 +159,8 @@ theorem baseChangeComp_inv_app_fromEtale (V : S.Etale) :
 def pushforwardCompIso :
     (ringedToposHom Λ (p ≫ f)).pushforwardTopos ≅
       (ringedToposHom Λ p).pushforwardTopos ⋙ (ringedToposHom Λ f).pushforwardTopos :=
-  (RingedToposSiteHom.pushforwardToposIsoOfIso (fSharpCompatible_comp Λ p f)).symm ≪≫
-    RingedToposSiteHom.pushforwardToposCompIso (ringedToposHom Λ p) (ringedToposHom Λ f)
+  (AlgebraicGeometry.RingedToposSiteHom.pushforwardToposIsoOfIso (fSharpCompatible_comp Λ p f)).symm ≪≫
+    AlgebraicGeometry.RingedToposSiteHom.pushforwardToposCompIso (ringedToposHom Λ p) (ringedToposHom Λ f)
 
 /-- **The composite direct images correspond under the underlying abelian sheaf**: `U` carries
 `pushforwardCompIso` to the composition isomorphism `smallEtalePushforwardAbCompIso` of direct
@@ -205,7 +205,7 @@ def baseChangeCompOfEq (c : W ⟶ S) (hc : p ≫ f = c) :
 /-- `baseChangeCompOfEq` carries the structure map of the composite morphism of ringed topoi to
 that of `c`. -/
 theorem fSharpCompatible_compOfEq (c : W ⟶ S) (hc : p ≫ f = c) :
-    RingedToposSiteHom.FSharpCompatible ((ringedToposHom Λ f).comp (ringedToposHom Λ p))
+    AlgebraicGeometry.RingedToposSiteHom.FSharpCompatible ((ringedToposHom Λ f).comp (ringedToposHom Λ p))
       (ringedToposHom Λ c) (baseChangeCompOfEq p f c hc) := by
   subst hc
   simpa only [baseChangeCompOfEq, eqToIso_refl, Iso.refl_trans] using fSharpCompatible_comp Λ p f
@@ -215,18 +215,18 @@ sheaves of `Λ̲`-modules: `pushforwardCompIso` with the composite named. -/
 def pushforwardCompIsoOfEq (c : W ⟶ S) (hc : p ≫ f = c) :
     (ringedToposHom Λ c).pushforwardTopos ≅
       (ringedToposHom Λ p).pushforwardTopos ⋙ (ringedToposHom Λ f).pushforwardTopos :=
-  (RingedToposSiteHom.pushforwardToposIsoOfIso (fSharpCompatible_compOfEq Λ p f c hc)).symm ≪≫
-    RingedToposSiteHom.pushforwardToposCompIso (ringedToposHom Λ p) (ringedToposHom Λ f)
+  (AlgebraicGeometry.RingedToposSiteHom.pushforwardToposIsoOfIso (fSharpCompatible_compOfEq Λ p f c hc)).symm ≪≫
+    AlgebraicGeometry.RingedToposSiteHom.pushforwardToposCompIso (ringedToposHom Λ p) (ringedToposHom Λ f)
 
 /-- With the composite written out, `pushforwardCompIsoOfEq` is `pushforwardCompIso`. -/
 theorem pushforwardCompIsoOfEq_rfl :
     pushforwardCompIsoOfEq Λ p f (p ≫ f) rfl = pushforwardCompIso Λ p f := by
   have key : ∀ {a b : (ringedToposHom Λ (p ≫ f)).u ≅
       ((ringedToposHom Λ f).comp (ringedToposHom Λ p)).u}
-      (ha : RingedToposSiteHom.FSharpCompatible _ _ a)
-      (hb : RingedToposSiteHom.FSharpCompatible _ _ b), a = b →
-        RingedToposSiteHom.pushforwardToposIsoOfIso ha =
-          RingedToposSiteHom.pushforwardToposIsoOfIso hb := by
+      (ha : AlgebraicGeometry.RingedToposSiteHom.FSharpCompatible _ _ a)
+      (hb : AlgebraicGeometry.RingedToposSiteHom.FSharpCompatible _ _ b), a = b →
+        AlgebraicGeometry.RingedToposSiteHom.pushforwardToposIsoOfIso ha =
+          AlgebraicGeometry.RingedToposSiteHom.pushforwardToposIsoOfIso hb := by
     rintro _ _ _ _ rfl
     rfl
   rw [pushforwardCompIsoOfEq, pushforwardCompIso,
@@ -346,11 +346,11 @@ variable (m : ℕ)
 
 /-- The underlying complex of abelian sheaves reflects isomorphisms in `D⁺(X_étale, Λ)`. -/
 instance reflectsIsomorphisms_etaleToSheaf_mapDerivedCategoryPlus (Z : Scheme.{u}) :
-    (etaleToSheaf Λ Z).mapDerivedCategoryPlus.ReflectsIsomorphisms where
+    (CategoryTheory.Functor.mapDerivedCategoryPlus (etaleToSheaf Λ Z)).ReflectsIsomorphisms where
   reflects {A B} φ _ := by
     have h₁ : IsIso ((forgetDerived Λ Z).map (DerivedCategory.Plus.ι.map φ)) :=
       inferInstanceAs (IsIso (DerivedCategory.Plus.ι.map
-        ((etaleToSheaf Λ Z).mapDerivedCategoryPlus.map φ)))
+        ((CategoryTheory.Functor.mapDerivedCategoryPlus (etaleToSheaf Λ Z)).map φ)))
     have := (isIso_iff_isIso_forgetDerived_map Λ Z _).2 h₁
     exact isIso_of_reflects_iso _ DerivedCategory.Plus.ι
 
@@ -369,8 +369,8 @@ theorem isIso_derivedBaseChangePlus_app_iff
   isIso_derived_app_iff_of_natTransCompat (hτ := moduleBaseChange_natTransCompat f' g h e w m)
     (hF := rightAcyclic_smallEtalePushforwardAb_etaleToSheaf _ g)
     (hF' := rightAcyclic_smallEtalePushforwardAb_etaleToSheaf _ h)
-    (hG := fun _ _ => (smallEtalePullbackAb f').rightAcyclic_of_exact _)
-    (hG' := fun _ _ => (smallEtalePullbackAb e).rightAcyclic_of_exact _) (M := K)
+    (hG := fun _ _ => (CategoryTheory.Functor.rightAcyclic_of_exact (smallEtalePullbackAb f') _))
+    (hG' := fun _ _ => (CategoryTheory.Functor.rightAcyclic_of_exact (smallEtalePullbackAb e) _)) (M := K)
 
 end Derived
 

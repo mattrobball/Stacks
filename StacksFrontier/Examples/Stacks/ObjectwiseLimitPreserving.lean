@@ -57,9 +57,10 @@ the result here takes it as an explicit hypothesis in that shape, which
 * [Stacks Project, Tag 04UM](https://stacks.math.columbia.edu/tag/04UM)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 namespace AlgebraicGeometry.Stack.ObjectwiseLimitPreserving
 
@@ -77,11 +78,11 @@ public class IsStackOfTorsors (B : AlgebraicGeometry.BigFppfSite.{u}) (S : Schem
     ∀ {ℬ : (AlgebraicGeometry.BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (𝒢 : Grp (Over ℬ)),
       Presheaf.IsSheaf (AlgebraicGeometry.BigFppfOver.topology B S hS) ℬ →
       Presheaf.IsSheaf (AlgebraicGeometry.BigFppfOver.topology B S hS) 𝒢.X.left →
-      Functor.IsStackInGroupoids.{u + 1}
+      CategoryTheory.Functor.IsStackInGroupoids.{u + 1}
         (ClassifyingTorsors.torsorsProjection 𝒢)
         (AlgebraicGeometry.BigFppfOver.topology B S hS)
 
-open Cardinal in
+open _root_.Cardinal in
 /-- The category of schemes of cardinal size strictly below `κ` is essentially small. -/
 private lemma essentiallySmall_schemeBelow (κ : Cardinal.{u}) :
     EssentiallySmall.{u} (AlgebraicGeometry.SchemeBelow κ) := by
@@ -95,7 +96,7 @@ private lemma essentiallySmall_schemeBelow (κ : Cardinal.{u}) :
     have hμ : ℵ₀ ≤ μ := (le_max_right _ _).trans (Order.le_succ _)
     have hcard : HasCardinalLT X.AffineZariskiSite μ := by
       rw [hasCardinalLT_iff_cardinal_mk_lt]
-      exact (X.mk_affineOpens_le_size.trans hX.le).trans_lt
+      exact ((AlgebraicGeometry.Scheme.mk_affineOpens_le_size X).trans hX.le).trans_lt
         ((le_max_left _ _).trans_lt (Order.lt_succ _))
     let : Q.IsClosedUnderColimitsOfShape X.AffineZariskiSite :=
       P.isClosedUnderColimitsOfShape_colimitsCardinalClosure μ _
@@ -103,7 +104,7 @@ private lemma essentiallySmall_schemeBelow (κ : Cardinal.{u}) :
     apply Q.prop_of_isColimit (Scheme.AffineZariskiSite.isColimitCocone X)
     intro U
     apply P.le_colimitsCardinalClosure μ
-    exact ⟨_, (X.mk_sections_le_size ⟨U.val, U.property⟩).trans hX.le, ⟨Iso.refl _⟩⟩
+    exact ⟨_, ((AlgebraicGeometry.Scheme.mk_sections_le_size X ⟨U.val, U.property⟩)).trans hX.le, ⟨Iso.refl _⟩⟩
   let : ObjectProperty.EssentiallySmall.{u} (AlgebraicGeometry.schemeSizeBelow κ) :=
     ObjectProperty.EssentiallySmall.of_le hPQ
   exact (inferInstance : EssentiallySmall.{u} (AlgebraicGeometry.SchemeBelow κ))
@@ -224,9 +225,9 @@ private lemma exists_stage_map_of_full
     ∃ (k : I) (s : i ⟶ k) (t : j ⟶ k)
       (g : (F.map s).toFunctor.obj a ⟶ (F.map t).toFunctor.obj b),
       HEq (((colimit.ι F k).toFunctor ⋙ K).map g) f := by
-  obtain ⟨k, s, t, g, hg⟩ := Cat.exists_stage_map_of_colimit.{uF, vF, wF} F i j a b (K.preimage f)
+  obtain ⟨k, s, t, g, hg⟩ := CategoryTheory.Cat.exists_stage_map_of_colimit.{uF, vF, wF} F i j a b (K.preimage f)
   refine ⟨k, s, t, g, ?_⟩
-  exact (Cat.map_heq_of_eq K
+  exact (CategoryTheory.Cat.map_heq_of_eq K
     (Functor.congr_obj (congrArg Cat.Hom.toFunctor (colimit.w F s)) a)
     (Functor.congr_obj (congrArg Cat.Hom.toFunctor (colimit.w F t)) b) hg).trans
       (heq_of_eq (K.map_preimage f))
@@ -239,13 +240,13 @@ private lemma exists_split_stage_map
     (p : Y ⥤ C) [p.IsFibered]
     {I : Type vF} [Category.{wF} I] [IsCofiltered I]
     (D : I ⥤ C) (c : Cone D) [(Deformation.Artin.colimitComparison p D c).Full]
-    (i j : I) (a : p.SplitFiber (D.obj i)) (b : p.SplitFiber (D.obj j))
-    (f : (Functor.SplitFiber.restrict p (c.π.app i)).obj a ⟶
-      (Functor.SplitFiber.restrict p (c.π.app j)).obj b) :
+    (i j : I) (a : (CategoryTheory.Functor.SplitFiber p (D.obj i))) (b : (CategoryTheory.Functor.SplitFiber p (D.obj j)))
+    (f : (CategoryTheory.Functor.SplitFiber.restrict p (c.π.app i)).obj a ⟶
+      (CategoryTheory.Functor.SplitFiber.restrict p (c.π.app j)).obj b) :
     ∃ (k : I) (s : k ⟶ i) (t : k ⟶ j)
-      (g : (Functor.SplitFiber.restrict p (D.map s)).obj a ⟶
-        (Functor.SplitFiber.restrict p (D.map t)).obj b),
-      HEq ((Functor.SplitFiber.restrict p (c.π.app k)).map g) f := by
+      (g : (CategoryTheory.Functor.SplitFiber.restrict p (D.map s)).obj a ⟶
+        (CategoryTheory.Functor.SplitFiber.restrict p (D.map t)).obj b),
+      HEq ((CategoryTheory.Functor.SplitFiber.restrict p (c.π.app k)).map g) f := by
   let F := Deformation.Artin.fiberDiagram p D
   let K := Deformation.Artin.colimitComparison p D c
   let ei := Deformation.Artin.colimitComparison_ι p D c i
@@ -272,11 +273,11 @@ private lemma toPullbackFiber_heq {C X : Type*} [Category C] [Category X]
     (p : X ⥤ C) [p.IsFibered] {U V : C} (x : p.Fiber U) (y : p.Fiber V)
     (f g : U ⟶ V) (e : f = g) (δ : x.val ⟶ y.val)
     [p.IsHomLift f δ] [p.IsHomLift g δ] :
-    HEq (Functor.toPullbackFiber p x y f δ) (Functor.toPullbackFiber p x y g δ) := by
+    HEq (CategoryTheory.Functor.toPullbackFiber p x y f δ) (CategoryTheory.Functor.toPullbackFiber p x y g δ) := by
   subst g
   rfl
 
-attribute [local implicit_reducible] Functor.SplitFiber.restrict Bicategory.InducedBicategory
+attribute [local implicit_reducible] CategoryTheory.Functor.SplitFiber.restrict Bicategory.InducedBicategory
 
 /-- Along a cofiltered diagram, a morphism from `x` in the fibre over the cone point to an object
 at stage `i` and a morphism from `G.obj x` to an object at stage `j` both factor through a
@@ -285,7 +286,7 @@ private lemma factor_through_stage_with_projection
     {C : Type uC} [Category.{hC} C]
     {X : Type uX} [Category.{hX} X] {Y : Type uY} [Category.{hY} Y]
     (pX : X ⥤ C) (pY : Y ⥤ C) [pX.IsFibered] [pY.IsFibered]
-    (hY : pY.IsFiberedInGroupoids) (G : X ⥤ Y) (hG : G ⋙ pY = pX)
+    (hY : (CategoryTheory.Functor.IsFiberedInGroupoids pY)) (G : X ⥤ Y) (hG : G ⋙ pY = pX)
     {I : Type vF} [Category.{wF} I] [IsCofiltered I]
     (D : I ⥤ C) (c : Cone D) [(Deformation.Artin.colimitComparison pY D c).Full]
     (i j : I) (x : pX.Fiber c.pt) (xi : pX.Fiber (D.obj i))
@@ -298,56 +299,56 @@ private lemma factor_through_stage_with_projection
       G.map δk ≫ γk = γ := by
   let z : pY.Fiber c.pt := ⟨G.obj x.val, (Functor.congr_obj hG x.val).trans x.property⟩
   let yi : pY.Fiber (D.obj i) := ⟨G.obj xi.val, (Functor.congr_obj hG xi.val).trans xi.property⟩
-  let a : pY.SplitFiber (D.obj i) := ⟨D.obj i, yi, 𝟙 _⟩
-  let b : pY.SplitFiber (D.obj j) := ⟨D.obj j, yj, 𝟙 _⟩
+  let a : (CategoryTheory.Functor.SplitFiber pY (D.obj i)) := ⟨D.obj i, yi, 𝟙 _⟩
+  let b : (CategoryTheory.Functor.SplitFiber pY (D.obj j)) := ⟨D.obj j, yj, 𝟙 _⟩
   have hδY : pY.IsHomLift (c.π.app i) (G.map δ) :=
-    Functor.isHomLift_map_of_comp_eq hG _ δ
+    CategoryTheory.Functor.isHomLift_map_of_comp_eq hG _ δ
   let : pY.IsHomLift (c.π.app i ≫ 𝟙 _) (G.map δ) := by simpa using hδY
   let : pY.IsHomLift (c.π.app j ≫ 𝟙 _) γ := by simpa using
     (inferInstance : pY.IsHomLift (c.π.app j) γ)
-  let η := Functor.toPullbackFiber pY z yi (c.π.app i ≫ 𝟙 _) (G.map δ)
-  let θ := Functor.toPullbackFiber pY z yj (c.π.app j ≫ 𝟙 _) γ
+  let η := CategoryTheory.Functor.toPullbackFiber pY z yi (c.π.app i ≫ 𝟙 _) (G.map δ)
+  let θ := CategoryTheory.Functor.toPullbackFiber pY z yj (c.π.app j ≫ 𝟙 _) γ
   let := hY.fiber_isGroupoid c.pt
   let f := inv η ≫ θ
   obtain ⟨k, s, t, g, hg⟩ := exists_split_stage_map pY D c i j a b f
   let si := D.map s ≫ 𝟙 (D.obj i)
   let tj := D.map t ≫ 𝟙 (D.obj j)
-  change (Functor.pullbackFiber pY yi si ⟶ Functor.pullbackFiber pY yj tj) at g
+  change (CategoryTheory.Functor.pullbackFiber pY yi si ⟶ CategoryTheory.Functor.pullbackFiber pY yj tj) at g
   have hi : c.π.app k ≫ si = c.π.app i ≫ 𝟙 _ := by simp [si, c.w s]
   have hj : c.π.app k ≫ tj = c.π.app j ≫ 𝟙 _ := by simp [tj, c.w t]
   let : pY.IsHomLift (c.π.app k ≫ si) (G.map δ) := hi.symm ▸ inferInstance
   let : pY.IsHomLift (c.π.app k ≫ tj) γ := hj.symm ▸ inferInstance
-  let ηk := Functor.toPullbackFiber pY z yi (c.π.app k ≫ si) (G.map δ)
-  let θk := Functor.toPullbackFiber pY z yj (c.π.app k ≫ tj) γ
+  let ηk := CategoryTheory.Functor.toPullbackFiber pY z yi (c.π.app k ≫ si) (G.map δ)
+  let θk := CategoryTheory.Functor.toPullbackFiber pY z yj (c.π.app k ≫ tj) γ
   have hη := toPullbackFiber_heq pY z yi _ _ hi (G.map δ)
   have hθ := toPullbackFiber_heq pY z yj _ _ hj γ
-  have hηg : ηk ≫ (Functor.SplitFiber.restrict pY (c.π.app k)).map
-      (X := (Functor.SplitFiber.restrict pY (D.map s)).obj a)
-      (Y := (Functor.SplitFiber.restrict pY (D.map t)).obj b) g = θk := by
+  have hηg : ηk ≫ (CategoryTheory.Functor.SplitFiber.restrict pY (c.π.app k)).map
+      (X := (CategoryTheory.Functor.SplitFiber.restrict pY (D.map s)).obj a)
+      (Y := (CategoryTheory.Functor.SplitFiber.restrict pY (D.map t)).obj b) g = θk := by
     apply eq_of_heq
-    have h := Cat.comp_heq_of_eq (rfl : z = z)
-      (congrArg (Functor.pullbackFiber pY yi) hi)
-      (congrArg (Functor.pullbackFiber pY yj) hj) hη hg
+    have h := CategoryTheory.Cat.comp_heq_of_eq (rfl : z = z)
+      (congrArg (CategoryTheory.Functor.pullbackFiber pY yi) hi)
+      (congrArg (CategoryTheory.Functor.pullbackFiber pY yj) hj) hη hg
     exact h.trans ((heq_of_eq (by simp [f] : η ≫ f = θ)).trans hθ.symm)
-  let xk := Functor.pullbackFiber pX xi si
+  let xk := CategoryTheory.Functor.pullbackFiber pX xi si
   let d := Functor.IsPreFibered.pullbackMap xi.property si
   let δk := Functor.IsStronglyCartesian.map pX si d
     (g := c.π.app k) (by simpa using hi.symm) δ
   let zk : pY.Fiber (D.obj k) :=
     ⟨G.obj xk.val, (Functor.congr_obj hG xk.val).trans xk.property⟩
-  let : pY.IsHomLift si (G.map d) := Functor.isHomLift_map_of_comp_eq hG si d
-  let ηs := Functor.toPullbackFiber pY zk yi si (G.map d)
+  let : pY.IsHomLift si (G.map d) := CategoryTheory.Functor.isHomLift_map_of_comp_eq hG si d
+  let ηs := CategoryTheory.Functor.toPullbackFiber pY zk yi si (G.map d)
   let γk := Functor.Fiber.fiberInclusion.map ηs ≫
     Functor.Fiber.fiberInclusion.map g ≫ Functor.IsPreFibered.pullbackMap yj.property tj
   have hδk : pX.IsHomLift (c.π.app k) δk := inferInstance
   let : pY.IsHomLift (c.π.app k) (G.map δk) :=
-    Functor.isHomLift_map_of_comp_eq hG _ δk
+    CategoryTheory.Functor.isHomLift_map_of_comp_eq hG _ δk
   have he : G.map δk ≫ Functor.Fiber.fiberInclusion.map ηs =
-      Functor.Fiber.fiberInclusion.map ηk ≫ Functor.pullbackFiberProj yi si (c.π.app k) := by
+      Functor.Fiber.fiberInclusion.map ηk ≫ CategoryTheory.Functor.pullbackFiberProj yi si (c.π.app k) := by
     apply Functor.IsStronglyCartesian.ext pY si
       (Functor.IsPreFibered.pullbackMap yi.property si) (c.π.app k)
     dsimp only [ηs, ηk]
-    simp only [Category.assoc, Functor.toPullbackFiber_fac, Functor.pullbackFiberProj_fac]
+    simp only [Category.assoc, CategoryTheory.Functor.toPullbackFiber_fac, CategoryTheory.Functor.pullbackFiberProj_fac]
     change G.map δk ≫ G.map d = G.map δ
     rw [← G.map_comp, Functor.IsStronglyCartesian.fac]
   refine ⟨k, s, t, xk, d, δk, γk, ?_, ?_, hδk, ?_, ?_⟩
@@ -359,18 +360,18 @@ private lemma factor_through_stage_with_projection
     simpa [tj] using h
   · dsimp only [γk]
     rw [← Category.assoc, he]
-    have hfac := Functor.SplitFiber.restrictHom_fac (p := pY) (c.π.app k)
-      (o := (Functor.SplitFiber.restrict pY (D.map s)).obj a)
-      (o' := (Functor.SplitFiber.restrict pY (D.map t)).obj b) g
+    have hfac := CategoryTheory.Functor.SplitFiber.restrictHom_fac (p := pY) (c.π.app k)
+      (o := (CategoryTheory.Functor.SplitFiber.restrict pY (D.map s)).obj a)
+      (o' := (CategoryTheory.Functor.SplitFiber.restrict pY (D.map t)).obj b) g
     change Functor.Fiber.fiberInclusion.map
-      ((Functor.SplitFiber.restrict pY (c.π.app k)).map
-        (X := (Functor.SplitFiber.restrict pY (D.map s)).obj a)
-        (Y := (Functor.SplitFiber.restrict pY (D.map t)).obj b) g) ≫
+      ((CategoryTheory.Functor.SplitFiber.restrict pY (c.π.app k)).map
+        (X := (CategoryTheory.Functor.SplitFiber.restrict pY (D.map s)).obj a)
+        (Y := (CategoryTheory.Functor.SplitFiber.restrict pY (D.map t)).obj b) g) ≫
         Functor.IsPreFibered.pullbackMap yj.property (c.π.app k ≫ tj) =
-      Functor.pullbackFiberProj yi si (c.π.app k) ≫
+      CategoryTheory.Functor.pullbackFiberProj yi si (c.π.app k) ≫
         Functor.Fiber.fiberInclusion.map g ≫ Functor.IsPreFibered.pullbackMap yj.property tj at hfac
     rw [Category.assoc, ← hfac, ← Functor.map_comp_assoc, hηg]
-    exact Functor.toPullbackFiber_fac pY z yj _ γ
+    exact CategoryTheory.Functor.toPullbackFiber_fac pY z yj _ γ
 
 end
 end
@@ -382,7 +383,7 @@ attribute [local implicit_reducible] AlgebraicGeometry.Stack.terminalCFG
 and connected has its structure morphism to the final object limit preserving on objects. -/
 private theorem isLimitPreservingOnObjects_of_connected_fibers
     (B : AlgebraicGeometry.BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
-    (𝒳 : CatFiberedInGroupoids.{u, u, u + 1, u + 1}
+    (𝒳 : CategoryTheory.CatFiberedInGroupoids.{u, u, u + 1, u + 1}
       (AlgebraicGeometry.BigFppfOver B S hS))
     (hne : ∀ U, Nonempty (𝒳.val.p.Fiber U))
     (hconn : ∀ U (x y : 𝒳.val.p.Fiber U), Nonempty (x ≅ y)) :
@@ -396,14 +397,14 @@ private theorem isLimitPreservingOnObjects_of_connected_fibers
   let F := AlgebraicGeometry.BigAffineFppf.inclusion B S hS
   let f := F.map (c.π.app i)
   obtain ⟨x'⟩ := hne (F.obj (D.obj i))
-  let xU := (Functor.chosenPullbacks 𝒳.val.p).obj f x'
+  let xU := (CategoryTheory.Functor.chosenPullbacks 𝒳.val.p).obj f x'
   obtain ⟨e⟩ := hconn (F.obj c.pt) xU x
   let β := Functor.Fiber.fiberInclusion.map e.hom
-  let δ := (Functor.chosenPullbacks 𝒳.val.p).map f x'
+  let δ := (CategoryTheory.Functor.chosenPullbacks 𝒳.val.p).map f x'
   have hy : (F.obj (D.obj i)) = y.val := y.property.symm
   let γ' : 𝒳.val.p.obj x'.val ⟶ y.val := eqToHom (x'.property.trans hy)
   refine ⟨i, 𝟙 i, x', xU, δ, β, γ', ?_, ?_, ?_, ?_, ?_⟩
-  · exact (Functor.chosenPullbacks 𝒳.val.p).isStronglyCartesian f x'
+  · exact (CategoryTheory.Functor.chosenPullbacks 𝒳.val.p).isStronglyCartesian f x'
   · exact e.hom.property
   · exact Functor.map_isIso _ e.hom
   · change (𝟭 (AlgebraicGeometry.BigFppfOver B S hS)).IsStronglyCartesian
@@ -413,7 +414,7 @@ private theorem isLimitPreservingOnObjects_of_connected_fibers
       simpa [γ', hy, Functor.map_id] using
         IsHomLift.of_fac' (𝟭 (AlgebraicGeometry.BigFppfOver B S hS))
           (𝟙 (F.obj (D.obj i))) γ' x'.property y.property (by change γ' = _; simp [γ'])
-    exact Functor.isFiberedInGroupoids_id.isStronglyCartesian_homLift _ _
+    exact CategoryTheory.Functor.isFiberedInGroupoids_id.isStronglyCartesian_homLift _ _
   · have key {A A' M X Y Z Bo : AlgebraicGeometry.BigFppfOver B S hS} (g : X ⟶ Y)
         (p₁ : A = X) (p₂ : Y = Z) (p₃ : Z = Bo) (p₄ : A = M) (p₅ : M = A')
         (p₆ : A' = X) (p₇ : Y = Bo) :
@@ -498,7 +499,7 @@ private def booleanPowerLimitCone (R : CommRingCat.{u}) :
 private def booleanPowerLimitConeIsLimit (R : CommRingCat.{u}) :
     IsLimit (booleanPowerLimitCone R) :=
   isLimitOfPreserves Scheme.Spec (colimit.isColimit (booleanPowerDiagram R)).op
-open Cardinal in
+open _root_.Cardinal in
 /-- The Boolean power `(Fin n → Bool) → R` has cardinality at most `max ℵ₀ #R`. -/
 private lemma cardinal_booleanPowerDiagram_le (R : CommRingCat.{u}) (n : ℕ) :
     #((booleanPowerDiagram R).obj n) ≤ max ℵ₀ #R := by
@@ -507,7 +508,7 @@ private lemma cardinal_booleanPowerDiagram_le (R : CommRingCat.{u}) (n : ℕ) :
   simpa only [lift_uzero, lift_natCast] using (power_nat_le_max (c := #R)
     (n := Fintype.card (Fin n → Bool))).trans_eq (max_comm _ _)
 
-open Cardinal in
+open _root_.Cardinal in
 /-- The colimit of the Boolean powers of `R` has cardinality at most `max ℵ₀ #R`. -/
 private lemma cardinal_booleanPowerColimit_le (R : CommRingCat.{u}) :
     #(colimit (booleanPowerDiagram R) : CommRingCat.{u}) ≤ max ℵ₀ #R := by
@@ -531,7 +532,7 @@ private lemma contains_spec_of_card_le (B : AlgebraicGeometry.BigFppfSite.{u})
     {R R' : CommRingCat.{u}} (hR : B.Contains (Spec R))
     (h : Cardinal.mk R' ≤ max Cardinal.aleph0 (Cardinal.mk R)) :
     B.Contains (Spec R') := by
-  change (Spec R').size < B.cutoff
+  change (AlgebraicGeometry.Scheme.size (Spec R')) < B.cutoff
   rw [Scheme.size_Spec]
   exact max_lt B.aleph0_lt_cutoff (h.trans_lt ((Scheme.size_Spec R) ▸ hR))
 
@@ -1275,9 +1276,9 @@ private def abelianSheafTorsors
     (B : AlgebraicGeometry.BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
     [IsStackOfTorsors B S hS]
     (H : Sheaf (AlgebraicGeometry.BigFppfOver.topology B S hS) AddCommGrpCat.{u}) :
-    CatFiberedInGroupoids.{u, u + 1, u + 1, u + 1}
+    CategoryTheory.CatFiberedInGroupoids.{u, u + 1, u + 1, u + 1}
       (AlgebraicGeometry.BigFppfOver B S hS) :=
-  CatFiberedInGroupoids.mk (BasedCategory.ofFunctor
+  CategoryTheory.CatFiberedInGroupoids.mk (BasedCategory.ofFunctor
     (ClassifyingTorsors.torsorsProjection (sheafGroupOver H)))
     (IsStackOfTorsors.isStackInGroupoids (sheafGroupOver H)
       (Presheaf.isSheaf_of_isTerminal _ Types.isTerminalPUnit)
@@ -1288,10 +1289,10 @@ sheaf. -/
 private lemma bigFppf_subcanonical (B : AlgebraicGeometry.BigFppfSite.{u}) :
     B.topology.Subcanonical := by
   let : ObjectProperty.IsClosedUnderIsomorphisms
-      (fun X : Scheme.{u} => X.size < B.cutoff) :=
+      (fun X : Scheme.{u} => (AlgebraicGeometry.Scheme.size X) < B.cutoff) :=
     ⟨fun e h => by rwa [← Scheme.size_congr e]⟩
   let : ObjectProperty.IsClosedUnderLimitsOfShape
-      (fun X : Scheme.{u} => X.size < B.cutoff) WalkingCospan :=
+      (fun X : Scheme.{u} => (AlgebraicGeometry.Scheme.size X) < B.cutoff) WalkingCospan :=
     .mk' (by
       rintro _ ⟨F, hF⟩
       rw [Scheme.size_congr (HasLimit.isoOfNatIso (diagramIsoCospan F))]
@@ -1347,7 +1348,7 @@ private def localizedPseudoTorsor
     (T : ClassifyingTorsors.Torsor (sheafGroupOver H)) :
     PseudoTorsor (Stacks.Cohomology.Torsors.abelianSheafAsGroupSheaf (H.over T.U)) := by
   let J := AlgebraicGeometry.BigFppfOver.topology B S hS
-  let P := OverShriek.fiber (𝟙 (yoneda.obj T.U)) T.F.hom
+  let P := CategoryTheory.OverShriek.fiber (𝟙 (yoneda.obj T.U)) T.F.hom
   let se (W : Over T.U) := overYonedaSectionEquiv T.F W
   let ce (W : Over T.U) := sheafGroupSectionMulEquiv H T.U T.b W
   exact
@@ -1357,7 +1358,7 @@ private def localizedPseudoTorsor
         let Fsh : Sheaf J (Type u) := ⟨T.F.left, T.isTorsor.1⟩
         let Ush : Sheaf J (Type u) :=
           ⟨yoneda.obj T.U, bigFppfOver_isSheaf_yoneda B S hS T.U⟩
-        exact OverShriek.isSheaf_fiber _ _
+        exact CategoryTheory.OverShriek.isSheaf_fiber _ _
           ((isSheaf_iff_isSheaf_of_type _ _).mp (Fsh.over T.U).property)
           ((isSheaf_iff_isSheaf_of_type _ _).mp (Ush.over T.U).property).isSeparated
       act W g s := (se W.unop).symm ((ce W.unop).symm g • se W.unop s)
@@ -1410,7 +1411,7 @@ private lemma localizedPseudoTorsor_presheaf
     (H : Sheaf (AlgebraicGeometry.BigFppfOver.topology B S hS) AddCommGrpCat.{u})
     (T : ClassifyingTorsors.Torsor (sheafGroupOver H)) :
     (localizedPseudoTorsor H T).presheaf =
-      OverShriek.fiber (𝟙 (yoneda.obj T.U)) T.F.hom := rfl
+      CategoryTheory.OverShriek.fiber (𝟙 (yoneda.obj T.U)) T.F.hom := rfl
 
 /-- The sections of `T.F` over the members of a covering of `W` that lift `W.hom` along
 `T.F ⟶ yoneda.obj T.U` form a covering sieve of `W` in the localized topology. -/
@@ -1504,8 +1505,8 @@ private lemma abelianSheafTorsors_isStackInGroupoids
     (B : AlgebraicGeometry.BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
     [IsStackOfTorsors B S hS]
     (H : Sheaf (AlgebraicGeometry.BigFppfOver.topology B S hS) AddCommGrpCat.{u}) :
-    (abelianSheafTorsors B S hS H).val.p.IsStackInGroupoids.{u + 1}
-      (AlgebraicGeometry.BigFppfOver.topology B S hS) :=
+    (CategoryTheory.Functor.IsStackInGroupoids.{u + 1} (abelianSheafTorsors B S hS H).val.p
+      (AlgebraicGeometry.BigFppfOver.topology B S hS)) :=
   IsStackOfTorsors.isStackInGroupoids (sheafGroupOver H)
     (Presheaf.isSheaf_of_isTerminal _ Types.isTerminalPUnit)
     (sheafGroupOver_isSheaf H)
@@ -1542,8 +1543,8 @@ attribute [local implicit_reducible] CategoryTheory.ShrinkHoms.functor
 locally small category `X` gives a functor fibred in groupoids. -/
 private lemma isFiberedInGroupoids_shrinkHoms
     {C X : Type*} [Category C] [Category X] [LocallySmall.{u} X]
-    (p : X ⥤ C) (hp : p.IsFiberedInGroupoids) :
-    (ShrinkHoms.inverse.{u} X ⋙ p).IsFiberedInGroupoids := by
+    (p : X ⥤ C) (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p)) :
+    (CategoryTheory.Functor.IsFiberedInGroupoids (ShrinkHoms.inverse.{u} X ⋙ p)) := by
   let F := ShrinkHoms.inverse.{u} X
   constructor
   · intro V U f x hx
@@ -1593,11 +1594,11 @@ private def smallAbelianSheafTorsors
     (B : AlgebraicGeometry.BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
     [IsStackOfTorsors B S hS]
     (H : Sheaf (AlgebraicGeometry.BigFppfOver.topology B S hS) AddCommGrpCat.{u}) :
-    CatFiberedInGroupoids.{u, u, u + 1, u + 1}
+    CategoryTheory.CatFiberedInGroupoids.{u, u, u + 1, u + 1}
       (AlgebraicGeometry.BigFppfOver B S hS) := by
   let 𝒯 := abelianSheafTorsors B S hS H
   letI : LocallySmall.{u} 𝒯.val.obj := abelianSheafTorsors_locallySmall B S hS H
-  exact CatFiberedInGroupoids.mk
+  exact CategoryTheory.CatFiberedInGroupoids.mk
     (BasedCategory.ofFunctor (ShrinkHoms.inverse.{u} 𝒯.val.obj ⋙ 𝒯.val.p))
     (isFiberedInGroupoids_shrinkHoms 𝒯.val.p 𝒯.property)
 
@@ -1645,18 +1646,18 @@ variable {C : Type uc} [Category.{vc} C]
 private noncomputable def restrictionMap
     (p : X ⥤ C) (q : Y ⥤ C) (F : X ⥤ Y) [F.IsEquivalence]
     (hF : F ⋙ q = p) {U V : C} (base : V ⟶ U) (point : X)
-    (hpoint : p.obj point = U) (res : Functor.Restriction p base point hpoint) :
-    Functor.Restriction q base (F.obj point) (by rw [← Functor.comp_obj, hF]; exact hpoint) where
+    (hpoint : p.obj point = U) (res : CategoryTheory.Functor.Restriction p base point hpoint) :
+    CategoryTheory.Functor.Restriction q base (F.obj point) (by rw [← Functor.comp_obj, hF]; exact hpoint) where
   pt := F.obj res.pt
   hpt := by rw [← Functor.comp_obj, hF]; exact res.hpt
   hom := F.map res.hom
   isHomLift := by
     subst p
     have := res.isHomLift
-    exact Functor.isHomLift_map_of_comp_eq rfl _ res.hom
+    exact CategoryTheory.Functor.isHomLift_map_of_comp_eq rfl _ res.hom
   isCart := by
     subst p
-    exact F.asEquivalence.isStronglyCartesian_map_functor q rfl _ res.hom res.isCart
+    exact (CategoryTheory.Equivalence.isStronglyCartesian_map_functor F.asEquivalence q rfl _ res.hom res.isCart)
 
 attribute [local implicit_reducible] restrictionMap in
 /-- The canonical comparison of two restrictions of one object along composable base morphisms
@@ -1667,35 +1668,35 @@ private lemma restrictionMap_compTo
     (hF : F ⋙ q = p) {U V W : C} (first : W ⟶ V) (second : V ⟶ U)
     {composite : W ⟶ U} (hcomp : composite = first ≫ second)
     (point : X) (hpoint : p.obj point = U)
-    (res : Functor.Restriction p second point hpoint)
-    (resW : Functor.Restriction p composite point hpoint) :
-    Functor.Restriction.compTo q first second hcomp
+    (res : CategoryTheory.Functor.Restriction p second point hpoint)
+    (resW : CategoryTheory.Functor.Restriction p composite point hpoint) :
+    CategoryTheory.Functor.Restriction.compTo q first second hcomp
         (restrictionMap p q F hF second point hpoint res)
         (restrictionMap p q F hF composite point hpoint resW) =
-      F.map (Functor.Restriction.compTo p first second hcomp res resW) := by
+      F.map (CategoryTheory.Functor.Restriction.compTo p first second hcomp res resW) := by
   subst p
   let p := F ⋙ q
   let mapped := restrictionMap p q F rfl second point hpoint res
   let mappedW := restrictionMap p q F rfl composite point hpoint resW
   have := mapped.isCart
   have hmap : p.IsHomLift (eqToHom resW.hpt ≫ first ≫ eqToHom res.hpt.symm)
-      (Functor.Restriction.compTo p first second hcomp res resW) := by
-    dsimp [Functor.Restriction.compTo]
+      (CategoryTheory.Functor.Restriction.compTo p first second hcomp res resW) := by
+    dsimp [CategoryTheory.Functor.Restriction.compTo]
     infer_instance
   have hmapped : q.IsHomLift (eqToHom mappedW.hpt ≫ first ≫ eqToHom mapped.hpt.symm)
-      (F.map (Functor.Restriction.compTo p first second hcomp res resW)) := by
+      (F.map (CategoryTheory.Functor.Restriction.compTo p first second hcomp res resW)) := by
     let := hmap
-    exact Functor.isHomLift_map_of_comp_eq rfl _ _
+    exact CategoryTheory.Functor.isHomLift_map_of_comp_eq rfl _ _
   have hcanonical : q.IsHomLift (eqToHom mappedW.hpt ≫ first ≫ eqToHom mapped.hpt.symm)
-      (Functor.Restriction.compTo q first second hcomp mapped mappedW) := by
-    dsimp [Functor.Restriction.compTo]
+      (CategoryTheory.Functor.Restriction.compTo q first second hcomp mapped mappedW) := by
+    dsimp [CategoryTheory.Functor.Restriction.compTo]
     infer_instance
   apply Functor.IsStronglyCartesian.ext q
     (eqToHom mapped.hpt ≫ second ≫ eqToHom hpoint.symm) mapped.hom
     (eqToHom mappedW.hpt ≫ first ≫ eqToHom mapped.hpt.symm)
-  rw [Functor.Restriction.compTo_hom]
+  rw [CategoryTheory.Functor.Restriction.compTo_hom]
   simpa [mapped, restrictionMap, ← Functor.map_comp] using
-    congrArg F.map (Functor.Restriction.compTo_hom p first second hcomp res resW).symm
+    congrArg F.map (CategoryTheory.Functor.Restriction.compTo_hom p first second hcomp res resW).symm
 
 attribute [local implicit_reducible] restrictionMap in
 /-- Being the canonical restriction of a fibre morphism along `base` is preserved by an
@@ -1708,19 +1709,19 @@ private lemma isRestrictionOf_map
     {firstW : W ⟶ Ux} {secondW : W ⟶ Uy}
     (hfirst : firstW = base ≫ first) (hsecond : secondW = base ≫ second)
     (point other : X) (hpoint : p.obj point = Ux) (hother : p.obj other = Uy)
-    (res : Functor.Restriction p first point hpoint)
-    (otherRes : Functor.Restriction p second other hother)
-    (resW : Functor.Restriction p firstW point hpoint)
-    (otherResW : Functor.Restriction p secondW other hother)
+    (res : CategoryTheory.Functor.Restriction p first point hpoint)
+    (otherRes : CategoryTheory.Functor.Restriction p second other hother)
+    (resW : CategoryTheory.Functor.Restriction p firstW point hpoint)
+    (otherResW : CategoryTheory.Functor.Restriction p secondW other hother)
     (arrow : res.pt ⟶ otherRes.pt) (arrowW : resW.pt ⟶ otherResW.pt)
-    (h : Functor.IsRestrictionOf p base hfirst hsecond res otherRes resW otherResW arrow arrowW) :
-    Functor.IsRestrictionOf q base hfirst hsecond
+    (h : CategoryTheory.Functor.IsRestrictionOf p base hfirst hsecond res otherRes resW otherResW arrow arrowW) :
+    CategoryTheory.Functor.IsRestrictionOf q base hfirst hsecond
       (restrictionMap p q F hF first point hpoint res)
       (restrictionMap p q F hF second other hother otherRes)
       (restrictionMap p q F hF firstW point hpoint resW)
       (restrictionMap p q F hF secondW other hother otherResW)
       (F.map arrow) (F.map arrowW) := by
-  dsimp only [Functor.IsRestrictionOf]
+  dsimp only [CategoryTheory.Functor.IsRestrictionOf]
   rw [restrictionMap_compTo, restrictionMap_compTo, ← Functor.map_comp, ← Functor.map_comp]
   exact congrArg F.map h
 
@@ -1743,9 +1744,9 @@ private noncomputable def descentDatumMap
     (hq₁ : ∀ i j k, q₁ i j k = s₁₂ i j k ≫ pr₁ i j)
     (hq₂ : ∀ i j k, q₂ i j k = s₁₂ i j k ≫ pr₂ i j)
     (hq₃ : ∀ i j k, q₃ i j k = s₂₃ i j k ≫ pr₂ j k)
-    (D : Functor.DescentDatum p V f Vij pr₁ pr₂ hVij Vijk s₁₂ s₂₃ hVijk
+    (D : CategoryTheory.Functor.DescentDatum p V f Vij pr₁ pr₂ hVij Vijk s₁₂ s₂₃ hVijk
       q₁ q₂ q₃ hq₁ hq₂ hq₃) :
-    Functor.DescentDatum q V f Vij pr₁ pr₂ hVij Vijk s₁₂ s₂₃ hVijk
+    CategoryTheory.Functor.DescentDatum q V f Vij pr₁ pr₂ hVij Vijk s₁₂ s₂₃ hVijk
       q₁ q₂ q₃ hq₁ hq₂ hq₃ where
   x index := F.obj (D.x index)
   hx index := by rw [← Functor.comp_obj, hF]; exact D.hx index
@@ -1755,7 +1756,7 @@ private noncomputable def descentDatumMap
   φ_fibreHom first second := by
     subst p
     let := D.φ_fibreHom first second
-    exact Functor.isHomLift_map_of_comp_eq rfl _ _
+    exact CategoryTheory.Functor.isHomLift_map_of_comp_eq rfl _ _
   φ_iso first second := by let := D.φ_iso first second; infer_instance
   wi first second third := restrictionMap p q F hF _ _ _ (D.wi first second third)
   wj first second third := restrictionMap p q F hF _ _ _ (D.wj first second third)
@@ -1783,8 +1784,8 @@ groupoids. -/
 private lemma shrinkHoms_stack
     {C : Type uc} [Category.{vc} C] {X : Type ux} [Category.{vx} X]
     [LocallySmall.{vc} X] (p : X ⥤ C) (J : GrothendieckTopology C)
-    (hp : p.IsStackInGroupoids.{wi} J) :
-    (ShrinkHoms.inverse.{vc} X ⋙ p).IsStackInGroupoids.{wi} J := by
+    (hp : (CategoryTheory.Functor.IsStackInGroupoids.{wi} p J)) :
+    (CategoryTheory.Functor.IsStackInGroupoids.{wi} (ShrinkHoms.inverse.{vc} X ⋙ p) J) := by
   let up := ShrinkHoms.inverse.{vc} X
   let down := ShrinkHoms.functor.{vc} X
   let q := up ⋙ p
@@ -1797,7 +1798,7 @@ private lemma shrinkHoms_stack
     fun a b g => (equivShrink (a ⟶ b)).symm_apply_apply g
   have hdn : ∀ (a b : ShrinkHoms X) (g : a ⟶ b), down.map (up.map g) = g :=
     fun a b g => (equivShrink (up.obj a ⟶ up.obj b)).apply_symm_apply g
-  have hq : q.IsFiberedInGroupoids := isFiberedInGroupoids_shrinkHoms p hp.isFiberedInGroupoids
+  have hq : (CategoryTheory.Functor.IsFiberedInGroupoids q) := isFiberedInGroupoids_shrinkHoms p hp.isFiberedInGroupoids
   refine ⟨hq, ?_, ?_⟩
   · intro U first second hfirst hsecond I V f hf Vij pr₁ pr₂ hVij xr yr xrij yrij arrows harrows
       hisos hcompat
@@ -1810,7 +1811,7 @@ private lemma shrinkHoms_stack
     obtain ⟨arrow, ⟨hbase, hiso, hagree⟩, huniq⟩ := mapped (fun index => up.map (arrows index))
       (fun index => by
         let := harrows index
-        exact Functor.isHomLift_map_of_comp_eq rfl
+        exact CategoryTheory.Functor.isHomLift_map_of_comp_eq rfl
           (eqToHom (xr index).hpt ≫ eqToHom (yr index).hpt.symm) (arrows index))
       (fun index => by
         let := hisos index
@@ -1820,13 +1821,13 @@ private lemma shrinkHoms_stack
         obtain ⟨arrow, hbase, hleft, hright⟩ := hcompat first second
         refine ⟨up.map arrow, ?_, ?_, ?_⟩
         · let := hbase
-          exact Functor.isHomLift_map_of_comp_eq rfl
+          exact CategoryTheory.Functor.isHomLift_map_of_comp_eq rfl
             (eqToHom (xrij first second).hpt ≫ eqToHom (yrij first second).hpt.symm) arrow
         · exact isRestrictionOf_map q p up rfl _ _ _ _ _ _ _ _ _ _ _ _ _ hleft
         · exact isRestrictionOf_map q p up rfl _ _ _ _ _ _ _ _ _ _ _ _ _ hright)
     refine ⟨down.map arrow, ⟨?_, ?_, ?_⟩, ?_⟩
     · have hb : p.IsHomLift (eqToHom hfirst ≫ eqToHom hsecond.symm) arrow := hbase
-      exact Functor.isHomLift_map_of_comp_eq hdown
+      exact CategoryTheory.Functor.isHomLift_map_of_comp_eq hdown
         (eqToHom hfirst ≫ eqToHom hsecond.symm) arrow
     · let := hiso
       exact inferInstanceAs (IsIso (down.map arrow))
@@ -1842,7 +1843,7 @@ private lemma shrinkHoms_stack
       have h : up.map candidate = arrow := huniq (up.map candidate) ⟨?_, ?_, ?_⟩
       · exact h.trans (hup _ _ arrow).symm
       · let := hcand.1
-        exact Functor.isHomLift_map_of_comp_eq rfl _ _
+        exact CategoryTheory.Functor.isHomLift_map_of_comp_eq rfl _ _
       · let := hcand.2.1
         infer_instance
       · intro index
@@ -1856,16 +1857,16 @@ private lemma shrinkHoms_stack
       hp.effective_descent V f hf Vij pr₁ pr₂ hVij Vijk s₁₂ s₂₃ hVijk
         q₁ q₂ q₃ hq₁ hq₂ hq₃ mapped
     -- transport of the restriction relation, used for both sides of the gluing isomorphism
-    have side : ∀ {i : I} {Z : C} (e : Z ⟶ V i) (r : q.Restriction e (D.x i) (D.hx i))
-        {b : Z ⟶ U} (hb : b = e ≫ f i) (rW : p.Restriction b point hpoint)
+    have side : ∀ {i : I} {Z : C} (e : Z ⟶ V i) (r : (CategoryTheory.Functor.Restriction q e (D.x i) (D.hx i)))
+        {b : Z ⟶ U} (hb : b = e ≫ f i) (rW : (CategoryTheory.Functor.Restriction p b point hpoint))
         (l : rW.pt ⟶ (restrictionMap q p up rfl e (D.x i) (D.hx i) r).pt),
-        p.IsRestrictionOf e hb (by simp) (res i)
-          (Functor.Restriction.id p (mapped.x i) (mapped.hx i)) rW
-          (restrictionMap q p up rfl e (D.x i) (D.hx i) r) (arrows i) l →
-        q.IsRestrictionOf e hb (by simp)
+        (CategoryTheory.Functor.IsRestrictionOf p e hb (by simp) (res i)
+          (CategoryTheory.Functor.Restriction.id p (mapped.x i) (mapped.hx i)) rW
+          (restrictionMap q p up rfl e (D.x i) (D.hx i) r) (arrows i) l) →
+        (CategoryTheory.Functor.IsRestrictionOf q e hb (by simp)
           (restrictionMap p q down hdown (f i) point hpoint (res i))
-          (Functor.Restriction.id q (D.x i) (D.hx i))
-          (restrictionMap p q down hdown b point hpoint rW)
+          (CategoryTheory.Functor.Restriction.id q (D.x i) (D.hx i))
+          (restrictionMap p q down hdown b point hpoint rW))
           r (down.map (arrows i)) (down.map l) := by
       intro i Z e r b hb rW l hl
       have transported := isRestrictionOf_map p q down hdown _ _ _ _ _ _ _ _ _ _ _ _ _ hl
@@ -1877,18 +1878,18 @@ private lemma shrinkHoms_stack
         congr 1
         exact hdn _ _ _
       dsimp only [mapped, descentDatumMap] at transported
-      dsimp only [Functor.IsRestrictionOf] at transported ⊢
-      have hcomp : Functor.Restriction.compTo q e (𝟙 (V i))
+      dsimp only [CategoryTheory.Functor.IsRestrictionOf] at transported ⊢
+      have hcomp : CategoryTheory.Functor.Restriction.compTo q e (𝟙 (V i))
           (by simp) (restrictionMap p q down hdown _ _ _
-            (Functor.Restriction.id p (up.obj (D.x i)) (mapped.hx i)))
+            (CategoryTheory.Functor.Restriction.id p (up.obj (D.x i)) (mapped.hx i)))
           (restrictionMap p q down hdown _ _ _
             (restrictionMap q p up rfl _ _ _ r)) =
-          Functor.Restriction.compTo q e (𝟙 (V i))
-            (by simp) (Functor.Restriction.id q (D.x i) (D.hx i)) r := by
+          CategoryTheory.Functor.Restriction.compTo q e (𝟙 (V i))
+            (by simp) (CategoryTheory.Functor.Restriction.id q (D.x i) (D.hx i)) r := by
         congr 1
       -- the comparison for the identity restriction is the canonical one
       rw [hcomp] at transported
-      simpa [mapped, descentDatumMap, restrictionMap, Functor.Restriction.id,
+      simpa [mapped, descentDatumMap, restrictionMap, CategoryTheory.Functor.Restriction.id,
         q, up, down, ShrinkHoms.functor, ShrinkHoms.inverse,
         ShrinkHoms.fromShrinkHoms, ShrinkHoms.toShrinkHoms] using transported
     refine ⟨down.obj point, ?_,
@@ -1898,7 +1899,7 @@ private lemma shrinkHoms_stack
       exact hpoint
     · intro index
       let := hbases index
-      exact Functor.isHomLift_map_of_comp_eq hdown
+      exact CategoryTheory.Functor.isHomLift_map_of_comp_eq hdown
         (eqToHom (res index).hpt ≫ eqToHom (mapped.hx index).symm) (arrows index)
     · intro index
       let := hisos index
@@ -1909,10 +1910,10 @@ private lemma shrinkHoms_stack
       refine ⟨restrictionMap p q down hdown _ _ _ resW,
         down.map left, down.map right, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩
       · let := hleftbase
-        exact Functor.isHomLift_map_of_comp_eq hdown
+        exact CategoryTheory.Functor.isHomLift_map_of_comp_eq hdown
           (eqToHom resW.hpt ≫ eqToHom (mapped.xrij first second).hpt.symm) left
       · let := hrightbase
-        exact Functor.isHomLift_map_of_comp_eq hdown
+        exact CategoryTheory.Functor.isHomLift_map_of_comp_eq hdown
           (eqToHom resW.hpt ≫ eqToHom (mapped.xrji first second).hpt.symm) right
       · let := hleftIso
         exact inferInstanceAs (IsIso (down.map left))
@@ -1933,8 +1934,8 @@ private lemma smallAbelianSheafTorsors_isStackInGroupoids
     (B : AlgebraicGeometry.BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
     [IsStackOfTorsors B S hS]
     (H : Sheaf (AlgebraicGeometry.BigFppfOver.topology B S hS) AddCommGrpCat.{u}) :
-    (smallAbelianSheafTorsors B S hS H).val.p.IsStackInGroupoids.{u + 1}
-      (AlgebraicGeometry.BigFppfOver.topology B S hS) := by
+    (CategoryTheory.Functor.IsStackInGroupoids.{u + 1} (smallAbelianSheafTorsors B S hS H).val.p
+      (AlgebraicGeometry.BigFppfOver.topology B S hS)) := by
   let := abelianSheafTorsors_locallySmall B S hS H
   exact shrinkHoms_stack _ _ (abelianSheafTorsors_isStackInGroupoids B S hS H)
 
@@ -2032,7 +2033,7 @@ private lemma smallAbelianSheafTorsors_fiber_connected
   obtain ⟨e⟩ := abelianSheafTorsors_fiber_connected B S hS H U x' y'
   let f : x ⟶ y := ⟨E.functor.map e.hom.val, by
     let := e.hom.property
-    exact Functor.isHomLift_map_of_comp_eq
+    exact CategoryTheory.Functor.isHomLift_map_of_comp_eq
       (smallAbelianSheafTorsorsEquivalence_comp B S hS H) (𝟙 U) e.hom.val⟩
   exact ⟨asIso f⟩
 
@@ -2365,7 +2366,7 @@ private lemma sheaf_sections_descend_of_full_comparison
   let R := trivialAbelianSheafTorsor B S hS H (D.obj i)
   let x : p.Fiber c.pt := ⟨E.functor.obj P, rfl⟩
   let xi : p.Fiber (D.obj i) := ⟨E.functor.obj R, rfl⟩
-  let xu := Functor.pullbackFiber p xi (c.π.app i)
+  let xu := CategoryTheory.Functor.pullbackFiber p xi (c.π.app i)
   obtain ⟨e⟩ := smallAbelianSheafTorsors_fiber_connected B S hS H c.pt x xu
   let δ := Functor.Fiber.fiberInclusion.map e.hom ≫
     Functor.IsPreFibered.pullbackMap xi.property (c.π.app i)
@@ -2377,7 +2378,7 @@ private lemma sheaf_sections_descend_of_full_comparison
   let : (abelianSheafTorsors B S hS H).val.p.IsHomLift (𝟙 c.pt) τ :=
     IsHomLift.of_fac' _ _ _ rfl rfl rfl
   let : p.IsHomLift (𝟙 c.pt) (E.functor.map τ) :=
-    Functor.isHomLift_map_of_comp_eq (smallAbelianSheafTorsorsEquivalence_comp B S hS H) _ τ
+    CategoryTheory.Functor.isHomLift_map_of_comp_eq (smallAbelianSheafTorsorsEquivalence_comp B S hS H) _ τ
   let g := E.functor.map τ ≫ δ
   let : p.IsHomLift (c.π.app i) g := by
     simpa only [Category.id_comp] using
@@ -2403,7 +2404,7 @@ private lemma sheaf_sections_descend_of_full_comparison
   have hT : T.U = D.obj k := xk.property
   have ha : a.f = c.π.app k ≫ eqToHom hT.symm := by
     let := hδk
-    have := Functor.isHomLift_map_of_comp_eq
+    have := CategoryTheory.Functor.isHomLift_map_of_comp_eq
       (smallAbelianSheafTorsorsEquivalence_inverse_comp B S hS H) (c.π.app k) δk
     have h := IsHomLift.fac' (abelianSheafTorsors B S hS H).val.p (c.π.app k) a
     change a.f = eqToHom _ ≫ c.π.app k ≫ eqToHom _ at h
@@ -2434,13 +2435,13 @@ public theorem exists_stack_isLimitPreservingOnObjects_not_isLimitPreserving
     (h04UM : ∀ {ℬ : (AlgebraicGeometry.BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (𝒢 : Grp (Over ℬ)),
       Presheaf.IsSheaf (AlgebraicGeometry.BigFppfOver.topology B S hS) ℬ →
       Presheaf.IsSheaf (AlgebraicGeometry.BigFppfOver.topology B S hS) 𝒢.X.left →
-      Functor.IsStackInGroupoids.{u + 1}
+      CategoryTheory.Functor.IsStackInGroupoids.{u + 1}
         (ClassifyingTorsors.torsorsProjection 𝒢)
         (AlgebraicGeometry.BigFppfOver.topology B S hS)) :
-    ∃ 𝒳 : CatFiberedInGroupoids.{u, u, u + 1, u + 1}
+    ∃ 𝒳 : CategoryTheory.CatFiberedInGroupoids.{u, u, u + 1, u + 1}
         (AlgebraicGeometry.BigFppfOver B S hS),
-      𝒳.val.p.IsStackInGroupoids.{u + 1}
-          (AlgebraicGeometry.BigFppfOver.topology B S hS) ∧
+      (CategoryTheory.Functor.IsStackInGroupoids.{u + 1} 𝒳.val.p
+          (AlgebraicGeometry.BigFppfOver.topology B S hS)) ∧
         AlgebraicGeometry.BigFppfOver.IsLimitPreservingOnObjects.{u, v, w, u, u + 1} B S hS 𝒳
           (AlgebraicGeometry.Stack.terminalCFG B S hS)
           (Bicategory.InducedBicategory.mkHom
@@ -2473,3 +2474,4 @@ public theorem exists_stack_isLimitPreservingOnObjects_not_isLimitPreserving
 end AlgebraicGeometry.Stack.ObjectwiseLimitPreserving
 
 end
+end Stacks

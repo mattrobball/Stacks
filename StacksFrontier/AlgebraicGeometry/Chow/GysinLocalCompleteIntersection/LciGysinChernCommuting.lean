@@ -113,11 +113,11 @@ theorem commutesWith_rankTotalClass :
 /-- **Every polynomial `P(ℰ) = P(r(ℰ), c_1(ℰ), c_2(ℰ), …)` of Stacks 0FA7 commutes with every
 bivariant class**: the variables do, and the classes commuting with a given class form a
 subring. -/
-theorem commutesWith_chernPolynomialClass (P : ChernPolynomial) :
+theorem commutesWith_chernPolynomialClass (P : AlgebraicGeometry.ChernPolynomial) :
     (chernPolynomialClass C sY E P).CommutesWith C sX g c h sY hY := by
   induction P using MvPolynomial.induction_on with
   | C a =>
-    rw [show (MvPolynomial.C a : ChernPolynomial) = ((a : ℤ) : ChernPolynomial) by simp,
+    rw [show (MvPolynomial.C a : AlgebraicGeometry.ChernPolynomial) = ((a : ℤ) : AlgebraicGeometry.ChernPolynomial) by simp,
       map_intCast, ← zsmul_one]
     exact CommutesWith.zsmul CommutesWith.one a
   | add P Q hP hQ =>
@@ -260,7 +260,7 @@ section Gysin
 
 variable (C : ChowSituation.{u}) {X Y : Scheme.{u}} (sX : X ⟶ C.S) [LocallyOfFiniteType sX]
   (sY : Y ⟶ C.S) [LocallyOfFiniteType sY] (f : X ⟶ Y) [LocallyOfFiniteType f] (hfs : f ≫ sY = sX)
-  (hf : IsLocalCompleteIntersectionMorphism f) (F : SmoothFactorization f)
+  (hf : AlgebraicGeometry.IsLocalCompleteIntersectionMorphism f) (F : SmoothFactorization f)
 
 /-- The graded part `(f^!)_q ∈ A^q(X ⟶ Y)` of the Gysin map `f^! ∈ A^*(X ⟶ Y)^∧` of Stacks 0FF3
 (Stacks 0FE0), as a bivariant class of Stacks 0B76. -/

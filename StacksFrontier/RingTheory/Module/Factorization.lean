@@ -214,8 +214,8 @@ public theorem solution (f : M →ₗ[R] N) (g : M →ₗ[R] M')
       injective_of_rTensor_injective (Shrink.linearEquiv R R) (huniv _)
     have hsplit : Function.Injective (pushoutInl f g) ∧
         ∃ l : (N ⧸ LinearMap.range f) →ₗ[R] Pushout f g, pushoutCoker f g ∘ₗ l = LinearMap.id :=
-      ⟨hinj, (hexact.split_iff_forall_rTensor_injective hinj
-        (pushoutCoker_surjective f g)).mpr fun Q _ _ => huniv Q⟩
+      ⟨hinj, ((Function.Exact.split_iff_forall_rTensor_injective hexact hinj
+        (pushoutCoker_surjective f g))).mpr fun Q _ _ => huniv Q⟩
     obtain ⟨-, r, hr⟩ := (hexact.split_tfae'.out 1 2).mp hsplit
     refine ⟨r ∘ₗ pushoutInr f g, ?_⟩
     rw [LinearMap.comp_assoc, ← pushoutInl_comp, ← LinearMap.comp_assoc, hr, LinearMap.id_comp]
@@ -293,7 +293,7 @@ because `1 = 2 * h 1` has no solution in `ℤ`.
 `Ker(f ⊗ id_Q) ⊆ Ker(g ⊗ id_Q)` for every `R`-module `Q`, if and only if `g` factors through `f`,
 that is `g = h ∘ f` for some module map `h : N → M'`. -/
 @[stacks 059D "Domination is spelled out as containment of the kernels of the tensored maps."]
-public theorem LinearMap.forall_ker_rTensor_le_iff_exists_eq_comp {R : Type u} [CommRing R]
+public theorem _root_.Stacks.LinearMap.forall_ker_rTensor_le_iff_exists_eq_comp {R : Type u} [CommRing R]
     [Small.{v} R] {M N M' : Type v} [AddCommGroup M] [Module R M] [AddCommGroup N] [Module R N]
     [AddCommGroup M'] [Module R M'] (f : M →ₗ[R] N) (g : M →ₗ[R] M')
     [Module.FinitePresentation R (N ⧸ LinearMap.range f)] :

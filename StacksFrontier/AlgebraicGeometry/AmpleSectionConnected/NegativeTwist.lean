@@ -117,7 +117,7 @@ def idealSheafIsoTensorPowerNeg (n : ℕ)
     (t : (tensorPowerModule' L (n : ℤ)).sections)
     (ht : AlgebraicGeometry.IsRegularSection X.sheaf.obj X.ringCatSheaf.property t) :
     Stacks.Divisors.idealSheafOfModules
-        (zeroScheme X (tensorPowerModule' L (n : ℤ)) (t.eval (op ⊤))) ≅
+        (AlgebraicGeometry.zeroScheme X (tensorPowerModule' L (n : ℤ)) (t.eval (op ⊤))) ≅
       tensorPowerModule' L (-(n : ℤ)) :=
   have _ := AlgebraicGeometry.isIso_zeroSchemeIdealHom (tensorPowerModule' L (n : ℤ))
     (t.eval (op ⊤)) (AlgebraicGeometry.injective_smul_res_of_isRegularSection _ t ht)

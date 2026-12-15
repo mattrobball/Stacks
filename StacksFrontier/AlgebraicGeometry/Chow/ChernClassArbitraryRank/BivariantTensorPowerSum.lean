@@ -92,7 +92,7 @@ theorem modulePowerSum_tensorObj (F₁ F₂ : X.Modules) (r s : ℕ)
     (h₂ : AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} F₂ s) (p : ℕ) :
     haveI := h₁
     haveI := h₂
-    modulePowerSum C sX (Scheme.Modules.tensorObj F₁ F₂) (r * s)
+    modulePowerSum C sX (AlgebraicGeometry.Scheme.Modules.tensorObj F₁ F₂) (r * s)
         (isFiniteLocallyFreeOfRank_tensorObj_mul F₁ F₂ r s) p
       = ∑ q ∈ Finset.HasAntidiagonal.antidiagonal p,
           (p.choose q.1 : TotalChowClass C sX) *
@@ -104,7 +104,7 @@ theorem modulePowerSum_tensorObj (F₁ F₂ : X.Modules) (r s : ℕ)
   have := AlgebraicGeometry.isFiniteLocallyFreeOfRank_pullback g F₁ r
   have := AlgebraicGeometry.isFiniteLocallyFreeOfRank_pullback g F₂ s
   have := AlgebraicGeometry.isFiniteLocallyFreeOfRank_pullback g
-    (Scheme.Modules.tensorObj F₁ F₂) (r * s)
+    (AlgebraicGeometry.Scheme.Modules.tensorObj F₁ F₂) (r * s)
   have := isFiniteLocallyFreeOfRank_tensorObj_mul ((Scheme.Modules.pullback g).obj F₁)
     ((Scheme.Modules.pullback g).obj F₂) r s
   rw [op_modulePowerSum, TotalChowClass.op_sum]
@@ -226,7 +226,7 @@ which is what Stacks 0B76 needs for a bivariant class.  The division by p! is om
 because it is a scalar; Stacks.Chow.totalChernCharacterArbitraryRank_tensorObj performs \
 it"]
 theorem modulePowerSumArbitraryRank_tensorObj (p : ℕ) :
-    modulePowerSumArbitraryRank C sX (Scheme.Modules.tensorObj E₁ E₂) p
+    modulePowerSumArbitraryRank C sX (AlgebraicGeometry.Scheme.Modules.tensorObj E₁ E₂) p
       = ∑ q ∈ Finset.HasAntidiagonal.antidiagonal p,
           (p.choose q.1 : TotalChowClass C sX) *
             (modulePowerSumArbitraryRank C sX E₁ q.1 *
@@ -235,7 +235,7 @@ theorem modulePowerSumArbitraryRank_tensorObj (p : ℕ) :
   have := h₁
   have := h₂
   have hT : AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u}
-      ((Scheme.Modules.pullback g).obj (Scheme.Modules.tensorObj E₁ E₂)) (r * s) :=
+      ((Scheme.Modules.pullback g).obj (AlgebraicGeometry.Scheme.Modules.tensorObj E₁ E₂)) (r * s) :=
     AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.of_iso.{u, u, u}
       (pullbackTensorObjIso g E₁ E₂).symm
       (isFiniteLocallyFreeOfRank_tensorObj_mul _ _ r s)
@@ -276,7 +276,7 @@ Stacks.Chow.modulePowerSumComponentArbitraryRank by definition.  See \
 Stacks.Chow.modulePowerSumArbitraryRank_tensorObj for the same identity in every degree at once \
 and for how the rank decomposition and the splitting principle are performed"]
 theorem modulePowerSumComponentArbitraryRank_tensorObj (p : ℕ) :
-    modulePowerSumComponentArbitraryRank C sX (Scheme.Modules.tensorObj E₁ E₂) p
+    modulePowerSumComponentArbitraryRank C sX (AlgebraicGeometry.Scheme.Modules.tensorObj E₁ E₂) p
       = ∑ q ∈ Finset.HasAntidiagonal.antidiagonal p,
           ((p.choose q.1 : TotalChowClass C sX) *
             (modulePowerSumArbitraryRank C sX E₁ q.1 *

@@ -57,36 +57,38 @@ and the complement of the support.
 * [Stacks Project, Tag 090H](https://stacks.math.columbia.edu/tag/090H)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite TopologicalSpace
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite _root_.TopologicalSpace
 open Stacks.Sites.DirectSumRecognition
 
 universe u v w
 
 namespace AlgebraicGeometry.SmallEtale
+open scoped _root_.AlgebraicGeometry
 
 section Compactness
 
 /-- A closed subset proper over a quasi-compact base is quasi-compact. -/
-public theorem isCompact_of_isProperOver {A V : Scheme.{u}} (P : A ⟶ V) [CompactSpace V]
+public theorem isCompact_of_isProperOver {A V : AlgebraicGeometry.Scheme.{u}} (P : A ⟶ V) [CompactSpace V]
     (Z : Closeds A)
-    (hZ : IsProper ((Scheme.IdealSheafData.vanishingIdeal Z).subschemeι ≫ P)) :
+    (hZ : AlgebraicGeometry.IsProper ((AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal Z).subschemeι ≫ P)) :
     IsCompact (Z : Set A) := by
   have := hZ
-  have hc : CompactSpace (Scheme.IdealSheafData.vanishingIdeal Z).subscheme := by
+  have hc : CompactSpace (AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal Z).subscheme := by
     rw [← isCompact_univ_iff]
-    have h := QuasiCompact.isCompact_preimage
-      (f := (Scheme.IdealSheafData.vanishingIdeal Z).subschemeι ≫ P)
+    have h := AlgebraicGeometry.QuasiCompact.isCompact_preimage
+      (f := (AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal Z).subschemeι ≫ P)
       (U := Set.univ) isOpen_univ (by rw [isCompact_univ_iff]; infer_instance)
     simpa using h
-  have hr : IsCompact (Set.range (Scheme.IdealSheafData.vanishingIdeal Z).subschemeι.base) :=
-    isCompact_range (Scheme.IdealSheafData.vanishingIdeal Z).subschemeι.continuous
-  rwa [Scheme.IdealSheafData.range_subschemeι,
-    Scheme.IdealSheafData.coe_support_vanishingIdeal] at hr
+  have hr : IsCompact (Set.range (AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal Z).subschemeι.base) :=
+    isCompact_range (AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal Z).subschemeι.continuous
+  rwa [AlgebraicGeometry.Scheme.IdealSheafData.range_subschemeι,
+    AlgebraicGeometry.Scheme.IdealSheafData.coe_support_vanishingIdeal] at hr
 
 /-- A quasi-compact subset of a scheme lies in a quasi-compact open. -/
-public theorem exists_compact_opens_superset {A : Scheme.{u}} (Z : Set A) (h : IsCompact Z) :
+public theorem exists_compact_opens_superset {A : AlgebraicGeometry.Scheme.{u}} (Z : Set A) (h : IsCompact Z) :
     ∃ W : A.Opens, Z ⊆ (W : Set A) ∧ IsCompact (W : Set A) := by
   classical
   have hopen : ∀ i, IsOpen (((A.affineCover.f i).opensRange : A.Opens) : Set A) :=
@@ -99,13 +101,13 @@ public theorem exists_compact_opens_superset {A : Scheme.{u}} (Z : Set A) (h : I
   exact t.finite_toSet.isCompact_biUnion fun i _ =>
     isCompact_range (A.affineCover.f i).continuous
 
-variable (B : BigEtaleSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigEtaleSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- An object of the small étale site cut out by a quasi-compact open is quasi-compact. -/
 public theorem isQuasiCompactObject_openObject (U : SmallEtale B S hS)
     (W : ((SmallEtale.toScheme B S hS).obj U).Opens)
     (hW : IsCompact (W : Set ((SmallEtale.toScheme B S hS).obj U))) :
-    (SmallEtale.topology B S hS).IsQuasiCompactObject (openObject B S hS U W) :=
+    (CategoryTheory.GrothendieckTopology.IsQuasiCompactObject (SmallEtale.topology B S hS) (openObject B S hS U W)) :=
   isQuasiCompactObject_of_compactSpace B S hS _ (isCompact_iff_compactSpace.mp hW)
 
 /-- A point lies in the image of the inclusion of a Zariski open iff it lies in that open. -/
@@ -139,7 +141,7 @@ section SectionDecomposition
 
 section Site
 
-variable (B : BigEtaleSite.{u}) (S : Scheme.{u}) (hS : B.Contains S) {ι : Type w}
+variable (B : BigEtaleSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S) {ι : Type w}
   (D : Discrete ι ⥤ Sheaf (SmallEtale.topology B S hS) AddCommGrpCat.{v}) (c : Cocone D)
 
 /-- Restricting along a composite is restricting along each factor in turn. -/
@@ -189,7 +191,7 @@ end Site
 section ProperSupport
 
 variable (B : BigEtaleSite.{u}) {X Y : B.Scheme} (f : X ⟶ Y)
-  [LocallyOfFiniteType (B.inclusion.map f)] {ι : Type w}
+  [AlgebraicGeometry.LocallyOfFiniteType (B.inclusion.map f)] {ι : Type w}
   (D : Discrete ι ⥤ Sheaf (SmallEtale.topology B X.obj X.property) AddCommGrpCat.{v})
   (c : Cocone D)
 
@@ -205,7 +207,7 @@ public theorem exists_finset_eq_sum_of_properSupportSections (hc : IsColimit c)
         ((projection D c hc k).hom.app (op ((smallEtaleBaseChange B f).obj V)) s) := by
   classical
   have := hasPullbacks_bigEtaleSite B
-  have hq : LocallyOfFiniteType (B.inclusion.map (pullback.fst V.obj.hom f)) :=
+  have hq : AlgebraicGeometry.LocallyOfFiniteType (B.inclusion.map (pullback.fst V.obj.hom f)) :=
     locallyOfFiniteType_baseChangeProjection B f V
   have hcs : CompactSpace (B.inclusion.obj V.obj.left) := hV
   have hsP : IsProperOver (B.inclusion.map (pullback.fst V.obj.hom f))
@@ -229,7 +231,7 @@ public theorem properSupportSections_projection (hc : IsColimit c)
     properSupportSections B f (D.obj ⟨k⟩) V
       ((projection D c hc k).hom.app (op ((smallEtaleBaseChange B f).obj V)) s) := by
   have := hasPullbacks_bigEtaleSite B
-  have hq : LocallyOfFiniteType (B.inclusion.map (pullback.fst V.obj.hom f)) :=
+  have hq : AlgebraicGeometry.LocallyOfFiniteType (B.inclusion.map (pullback.fst V.obj.hom f)) :=
     locallyOfFiniteType_baseChangeProjection B f V
   have hsP : IsProperOver (B.inclusion.map (pullback.fst V.obj.hom f))
       (zeroOpen B X.obj X.property c.pt ((smallEtaleBaseChange B f).obj V) s).compl := hs
@@ -247,7 +249,7 @@ end SectionDecomposition
 section FunctorSections
 
 variable (B : BigEtaleSite.{u}) {X Y : B.Scheme} (f : X ⟶ Y)
-  [LocallyOfFiniteType (B.inclusion.map f)]
+  [AlgebraicGeometry.LocallyOfFiniteType (B.inclusion.map f)]
 
 /-- The inclusion of `f_! F` into `f_* F` is injective on sections. -/
 public theorem injective_fShriekSubsheaf_arrow_app
@@ -391,7 +393,7 @@ end FunctorSections
 section LocalFiniteness
 
 variable (B : BigEtaleSite.{u}) {X Y : B.Scheme} (f : X ⟶ Y)
-  [LocallyOfFiniteType (B.inclusion.map f)] {ι : Type w}
+  [AlgebraicGeometry.LocallyOfFiniteType (B.inclusion.map f)] {ι : Type w}
   (D : Discrete ι ⥤ Sheaf (SmallEtale.topology B X.obj X.property) AddCommGrpCat.{v})
   (c : Cocone D)
 
@@ -444,7 +446,7 @@ site of `X` to the direct sum of their proper-support direct images. -/
 @[stacks 0F56]
 public theorem properSupportFunctor_preservesColimitsOfShape_discrete
     (B : BigEtaleSite.{u}) {X Y : B.Scheme} (f : X ⟶ Y)
-    [IsSeparated (B.inclusion.map f)] [LocallyOfFiniteType (B.inclusion.map f)]
+    [AlgebraicGeometry.IsSeparated (B.inclusion.map f)] [AlgebraicGeometry.LocallyOfFiniteType (B.inclusion.map f)]
     (ι : Type w) :
     PreservesColimitsOfShape (Discrete ι) (properSupportFunctor.{u, v} B f) :=
   ⟨fun {D} => ⟨fun {c} hc => isColimit_of_retractions_of_locally_finite_sum
@@ -458,3 +460,4 @@ end Main
 end AlgebraicGeometry.SmallEtale
 
 end
+end Stacks

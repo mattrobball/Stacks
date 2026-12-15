@@ -60,12 +60,12 @@ theorem topologicalKrullDim_pullback_le_one {T S' X' S₀ U : Scheme.{u}} {s : S
     {p : X' ⟶ 𝔸(ULift.{u} (Fin 1); T)} {f' : X' ⟶ S'}
     (hp : IsPullback p f' (𝔸(ULift.{u} (Fin 1); T) ↘ T) s) (j : S₀ ⟶ S') [Mono j]
     (v : U ⟶ X') [Etale v] (f₀ : U ⟶ S₀) (hf : f₀ ≫ j = v ≫ f') (κ : Type u) [Field κ]
-    (q : Spec (.of κ) ⟶ S₀) : topologicalKrullDim (pullback f₀ q : Scheme.{u}) ≤ 1 := by
-  let m : pullback f₀ q ⟶ pullback f' (q ≫ j) := pullback.lift (pullback.fst _ _ ≫ v)
+    (q : Spec (.of κ) ⟶ S₀) : topologicalKrullDim (Limits.pullback f₀ q : Scheme.{u}) ≤ 1 := by
+  let m : Limits.pullback f₀ q ⟶ Limits.pullback f' (q ≫ j) := pullback.lift (pullback.fst _ _ ≫ v)
     (pullback.snd _ _) (by rw [Category.assoc, ← hf, pullback.condition_assoc])
   have hbig : IsPullback (m ≫ pullback.snd f' (q ≫ j)) (pullback.fst f₀ q) (q ≫ j) (v ≫ f') := by
     rw [pullback.lift_snd, ← hf]
-    exact (IsPullback.of_hasPullback f₀ q).flip.comp_mono j
+    exact (CategoryTheory.IsPullback.comp_mono (IsPullback.of_hasPullback f₀ q).flip j)
   have hleft : IsPullback m (pullback.fst f₀ q) (pullback.fst f' (q ≫ j)) v :=
     IsPullback.of_right hbig (pullback.lift_fst _ _ _) (IsPullback.of_hasPullback f' (q ≫ j)).flip
   have : Etale m := MorphismProperty.of_isPullback hleft.flip inferInstance
@@ -78,7 +78,7 @@ theorem topologicalKrullDim_pullback_le_one {T S' X' S₀ U : Scheme.{u}} {s : S
   exact topologicalKrullDim_affineLine_spec κ
 
 /-- The residue field at the generic point of an integral scheme is its function field. -/
-theorem isAlgClosed_residueField_genericPoint {S : Scheme.{u}} [IsIntegral S]
+theorem isAlgClosed_residueField_genericPoint {S : Scheme.{u}} [AlgebraicGeometry.IsIntegral S]
     [IsAlgClosed S.functionField] : IsAlgClosed (S.residueField (genericPoint S)) :=
   IsAlgClosed.of_ringEquiv S.functionField _ (RingEquiv.ofBijective (S.residue (genericPoint S)).hom
     ⟨(S.residue (genericPoint S)).hom.injective, S.residue_surjective _⟩)
@@ -86,7 +86,7 @@ theorem isAlgClosed_residueField_genericPoint {S : Scheme.{u}} [IsIntegral S]
 /-- An open subscheme of an integral scheme with algebraically closed function field has an
 algebraically closed residue field at its generic point. -/
 theorem isAlgClosed_residueField_genericPoint_of_isOpenImmersion {S₀ S : Scheme.{u}}
-    [IsIntegral S₀] [IsIntegral S] [IsAlgClosed S.functionField] (j : S₀ ⟶ S) [IsOpenImmersion j] :
+    [AlgebraicGeometry.IsIntegral S₀] [AlgebraicGeometry.IsIntegral S] [IsAlgClosed S.functionField] (j : S₀ ⟶ S) [IsOpenImmersion j] :
     IsAlgClosed (S₀.residueField (genericPoint S₀)) := by
   have := isAlgClosed_residueField_genericPoint (S := S)
   have key : ∀ y (_ : j (genericPoint S₀) = y), IsAlgClosed (S.residueField y) →
@@ -112,7 +112,7 @@ theorem exists_lift_of_genericFibreData (h03SC6 : CurveCohomologyAlgClosedInvari
     (d : ℕ) (hd : 0 < d) (eG : Sh.X₁ ≅ FirstFailureDiagram.constantZMod Y d)
     {V : X'.Etale} (c : Sh.X₃.obj.obj (op ((smallEtaleBaseChange h).obj V)))
     (U : X'.Etale) (a : U ⟶ V)
-    (S₀ : Scheme.{u}) [CompactSpace S₀] [QuasiSeparatedSpace S₀] [IsIntegral S₀] [IsNormal S₀]
+    (S₀ : Scheme.{u}) [CompactSpace S₀] [QuasiSeparatedSpace S₀] [AlgebraicGeometry.IsIntegral S₀] [AlgebraicGeometry.IsNormal S₀]
     [IsAlgClosed (S₀.residueField (genericPoint S₀))]
     (j : S₀ ⟶ S') [IsOpenImmersion j] (f₀ : U.left ⟶ S₀) [QuasiCompact f₀] [QuasiSeparated f₀]
     [Smooth f₀] [GeometricallyConnected f₀] [IsSeparated f₀]
@@ -126,7 +126,7 @@ theorem exists_lift_of_genericFibreData (h03SC6 : CurveCohomologyAlgClosedInvari
   let W := bc.obj U
   let c₁ := Sh.X₃.obj.map (bc.map a).op c
   have sqW : IsPullback (pullback.fst U.hom h) (pullback.snd U.hom h ≫ e) f₀ g₀ :=
-    IsPullback.of_comp_mono' j (by
+    CategoryTheory.IsPullback.of_comp_mono' j (by
       rw [hf, hg]
       exact (IsPullback.of_hasPullback U.hom h).paste_vert sq)
   let eA : (etaleRestriction.{u, 0} W.hom).obj Sh.X₁ ≅ FirstFailureDiagram.constantZMod W.left d :=
@@ -155,10 +155,10 @@ theorem exists_lift_of_genericFibreData (h03SC6 : CurveCohomologyAlgClosedInvari
 /-- An étale separated scheme `B` over an integral normal scheme `S` with separably closed
 function field is locally an open subscheme of `S`: every point of `B` has an affine open
 neighbourhood on which `B ⟶ S` is an open immersion. -/
-private theorem exists_isAffineOpen_isOpenImmersion_of_etale {S B : Scheme.{u}} [IsIntegral S]
-    [IsNormal S] [IsSepClosed S.functionField] (hB : B ⟶ S) [Etale hB] [IsSeparated hB] (b : B) :
+private theorem exists_isAffineOpen_isOpenImmersion_of_etale {S B : Scheme.{u}} [AlgebraicGeometry.IsIntegral S]
+    [AlgebraicGeometry.IsNormal S] [IsSepClosed S.functionField] (hB : B ⟶ S) [Etale hB] [IsSeparated hB] (b : B) :
     ∃ W : B.Opens, IsAffineOpen W ∧ b ∈ W ∧ IsOpenImmersion (W.ι ≫ hB) := by
-  obtain ⟨I, Vs, js, hjs, eB, heB⟩ := exists_coproduct_open_immersions S B hB
+  obtain ⟨I, Vs, js, hjs, eB, heB⟩ := AlgebraicGeometry.exists_coproduct_open_immersions S B hB
   obtain ⟨⟨k, w⟩, hkw⟩ := (sigmaMk Vs).surjective (eB.hom b)
   rw [sigmaMk_mk] at hkw
   let ιk := Sigma.ι Vs k ≫ eB.inv
@@ -179,8 +179,8 @@ private theorem exists_isAffineOpen_isOpenImmersion_of_etale {S B : Scheme.{u}} 
 
 /-- A dominant morphism from the spectrum of a field to an integral scheme factors, as a dominant
 morphism, through every open immersion from an integral scheme. -/
-private theorem exists_isDominant_lift_of_isOpenImmersion {S W : Scheme.{u}} [IsIntegral S]
-    [IsIntegral W] {K : Type u} [Field K] (g : Spec (.of K) ⟶ S) [IsDominant g] (j : W ⟶ S)
+private theorem exists_isDominant_lift_of_isOpenImmersion {S W : Scheme.{u}} [AlgebraicGeometry.IsIntegral S]
+    [AlgebraicGeometry.IsIntegral W] {K : Type u} [Field K] (g : Spec (.of K) ⟶ S) [IsDominant g] (j : W ⟶ S)
     [IsOpenImmersion j] : ∃ g₀ : Spec (.of K) ⟶ W, IsDominant g₀ ∧ g₀ ≫ j = g := by
   obtain ⟨φ, hφ⟩ := exists_spec_map_comp_fromSpecResidueField_eq g
   have hgen : ∀ z, g z = genericPoint S := fun z => by
@@ -223,7 +223,7 @@ generic-fibre step applies over an affine open of `B`. -/
 theorem exists_lift_through_point (h03SC6 : CurveCohomologyAlgClosedInvariance.{u})
     (h0EZJ : GaloisCoversExtendFromGenericFiber.{u}) {T S' X' Y : Scheme.{u}} {s : S' ⟶ T}
     {p : X' ⟶ 𝔸(ULift.{u} (Fin 1); T)} {f' : X' ⟶ S'}
-    (hp : IsPullback p f' (𝔸(ULift.{u} (Fin 1); T) ↘ T) s) [IsAffine S'] [IsIntegral S']
+    (hp : IsPullback p f' (𝔸(ULift.{u} (Fin 1); T) ↘ T) s) [IsAffine S'] [AlgebraicGeometry.IsIntegral S']
     (hnorm : IsNormalDomain Γ(S', ⊤)) [IsAlgClosed S'.functionField]
     {K : Type u} [Field K] [IsAlgClosed K] {g : Spec (.of K) ⟶ S'} [IsDominant g] {h : Y ⟶ X'}
     {e : Y ⟶ Spec (.of K)} (sq : IsPullback h e f' g)
@@ -234,12 +234,12 @@ theorem exists_lift_through_point (h03SC6 : CurveCohomologyAlgClosedInvariance.{
     ∃ (Z : X'.Etale) (b : Z ⟶ V), v ∈ Set.range b.left.base ∧
       ∃ i : Sh.X₂.obj.obj (op ((smallEtaleBaseChange h).obj Z)),
         Sh.g.hom.app _ i = Sh.X₃.obj.map ((smallEtaleBaseChange h).map b).op c := by
-  have : IsNormal S' := by
-    have : IsNormal (Spec Γ(S', ⊤)) := isNormal_spec_of_isIntegrallyClosed Γ(S', ⊤)
-    exact isNormal_of_etale S'.isoSpec.hom
-  have : Smooth (𝔸(ULift.{u} (Fin 1); T) ↘ T) := affineSpace_smooth_over
+  have : AlgebraicGeometry.IsNormal S' := by
+    have : AlgebraicGeometry.IsNormal (Spec Γ(S', ⊤)) := AlgebraicGeometry.isNormal_spec_of_isIntegrallyClosed Γ(S', ⊤)
+    exact AlgebraicGeometry.isNormal_of_etale S'.isoSpec.hom
+  have : Smooth (𝔸(ULift.{u} (Fin 1); T) ↘ T) := AlgebraicGeometry.affineSpace_smooth_over
   have : Smooth f' := MorphismProperty.of_isPullback hp inferInstance
-  obtain ⟨𝒰, H⟩ := exists_etaleCover_factors_affine_smooth_section (V.hom ≫ f')
+  obtain ⟨𝒰, H⟩ := AlgebraicGeometry.exists_etaleCover_factors_affine_smooth_section (V.hom ≫ f')
   have h₀ := 𝒰.mem₀
   change 𝒰.presieve₀ ∈ Scheme.precoverage @Etale V.left at h₀
   obtain ⟨i₀, y, hy⟩ := ((Scheme.presieve₀_mem_precoverage_iff _).1 h₀).1 v
@@ -251,8 +251,8 @@ theorem exists_lift_through_point (h03SC6 : CurveCohomologyAlgClosedInvariance.{
   let j : (W₀ : Scheme.{u}) ⟶ S' := W₀.ι ≫ hB
   have : IsOpenImmersion j := hj
   have : Nonempty W₀ := ⟨⟨gi y, hbW₀⟩⟩
-  have : IsIntegral W₀ := isIntegral_of_isOpenImmersion j
-  have : IsNormal W₀ := isNormal_of_etale j
+  have : AlgebraicGeometry.IsIntegral W₀ := isIntegral_of_isOpenImmersion j
+  have : AlgebraicGeometry.IsNormal W₀ := AlgebraicGeometry.isNormal_of_etale j
   have : IsAlgClosed ((W₀ : Scheme.{u}).residueField (genericPoint W₀)) :=
     isAlgClosed_residueField_genericPoint_of_isOpenImmersion j
   let U' := gi ⁻¹ᵁ W₀

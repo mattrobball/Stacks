@@ -99,17 +99,19 @@ This library has each of its four clauses separately, in
 * [Stacks Project, Tag 050D](https://stacks.math.columbia.edu/tag/050D)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 universe u v w
 
 namespace AlgebraicStacks
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {𝒳 𝒴 : Stack.AlgebraicStacks.{u, w} B S hS}
 
 /-- **Stacks 04YW, quasi-DM.** A 1-morphism of algebraic stacks over `S` is *quasi-DM* when its
@@ -148,11 +150,11 @@ theorem isQuasiSeparated_iff_forall (f : 𝒳 ⟶ 𝒴) :
         (F : (BigFppfOver B U.left.obj U.left.property)ᵒᵖ ⥤ Type u)
         (hF : IsAlgebraicSpace B U.left.obj U.left.property F),
           Nonempty (StacksRepresentableCFG.EquivalenceOver
-            (TwoFibreProductOver.fst (Over.map U.hom) 𝒳.val.val.p
+            (CategoryTheory.TwoFibreProductOver.fst (Over.map U.hom) 𝒳.val.val.p
               (twoFibreProduct B S hS 𝒴.val 𝒳.val 𝒳.val f.hom.hom f.hom.hom).val.p y
-              (CatFiberedInGroupoids.homFunctor
+              (CategoryTheory.CatFiberedInGroupoids.homFunctor
                 (relativeDiagonal.{u, u, u + 1} B S hS 𝒳.val 𝒴.val f.hom)))
-            (presheafOfCategories (F ⋙ typeToCat)).p) →
+            (CategoryTheory.presheafOfCategories (F ⋙ typeToCat)).p) →
           (Space.IsQuasiCompact B S hS
               (algebraicSpaceMap B S hS U
                 ((spacesOverSmallerBaseFunctor B U.left.obj S U.left.property hS U.hom).obj
@@ -169,7 +171,7 @@ end AlgebraicStacks
 
 section StructureMorphism
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **Stacks 050D, part (1).** An algebraic stack over `S` is *DM over `S`* when its structure
 morphism to the algebraic stack represented by `S` is DM in the sense of Stacks 04YW. -/
@@ -203,3 +205,4 @@ end StructureMorphism
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

@@ -139,10 +139,10 @@ type, and only the latter is used. -/
 theorem moduleFinite_cohomology_of_isFiniteType_rightDerived (F : X.Modules) [F.IsQuasicoherent]
     (n : ℕ) (h : (((Scheme.Modules.pushforward f).rightDerived n).obj F).IsFiniteType) :
     Module.Finite Γ(S, ⊤) ((ModuleCat.restrictScalars f.appTop.hom).obj
-      (((moduleGlobalSections X).rightDerived n).obj F)) := by
+      (((Cohomology.AffineBase.moduleGlobalSections X).rightDerived n).obj F)) := by
   have := h
   have hfin : Module.Finite Γ(S, ⊤)
-      ((moduleGlobalSections S).obj (((Scheme.Modules.pushforward f).rightDerived n).obj F)) :=
+      ((Cohomology.AffineBase.moduleGlobalSections S).obj (((Scheme.Modules.pushforward f).rightDerived n).obj F)) :=
     AlgebraicGeometry.moduleFinite_sections_on_affine
       (((Scheme.Modules.pushforward f).rightDerived n).obj F) ⊤ (isAffineOpen_top S)
   exact Module.Finite.equiv (cohomologyIsoSectionsRightDerived f F n).toLinearEquiv.symm
@@ -159,10 +159,10 @@ that hypothesis is the point: [Stacks, Tag 0EX4] does not carry it. -/
 theorem isFiniteType_rightDerived_of_moduleFinite_cohomology_of_isAffine (F : X.Modules)
     [F.IsQuasicoherent] (n : ℕ)
     (h : Module.Finite Γ(S, ⊤) ((ModuleCat.restrictScalars f.appTop.hom).obj
-      (((moduleGlobalSections X).rightDerived n).obj F))) :
+      (((Cohomology.AffineBase.moduleGlobalSections X).rightDerived n).obj F))) :
     (((Scheme.Modules.pushforward f).rightDerived n).obj F).IsFiniteType := by
   have hsec : Module.Finite Γ(S, ⊤)
-      ((moduleGlobalSections S).obj (((Scheme.Modules.pushforward f).rightDerived n).obj F)) :=
+      ((Cohomology.AffineBase.moduleGlobalSections S).obj (((Scheme.Modules.pushforward f).rightDerived n).obj F)) :=
     Module.Finite.equiv (cohomologyIsoSectionsRightDerived f F n).toLinearEquiv
   exact isFiniteType_of_cover_isFiniteTildeOn
     (((Scheme.Modules.pushforward f).rightDerived n).obj F)
@@ -175,7 +175,7 @@ theorem isFiniteType_rightDerived_of_moduleFinite_cohomology_of_isAffine (F : X.
 theorem moduleFinite_cohomology_iff_isFiniteType_rightDerived (F : X.Modules)
     [F.IsQuasicoherent] (n : ℕ) :
     Module.Finite Γ(S, ⊤) ((ModuleCat.restrictScalars f.appTop.hom).obj
-        (((moduleGlobalSections X).rightDerived n).obj F)) ↔
+        (((Cohomology.AffineBase.moduleGlobalSections X).rightDerived n).obj F)) ↔
       (((Scheme.Modules.pushforward f).rightDerived n).obj F).IsFiniteType :=
   ⟨isFiniteType_rightDerived_of_moduleFinite_cohomology_of_isAffine f F n,
     moduleFinite_cohomology_of_isFiniteType_rightDerived f F n⟩
@@ -207,12 +207,12 @@ theorem moduleFinite_cohomology_ringBase_of_isFiniteType_rightDerived (F : X.Mod
     (h : (((Scheme.Modules.pushforward f).rightDerived n).obj F).IsFiniteType) :
     Module.Finite A
       ((ModuleCat.restrictScalars ((Scheme.ΓSpecIso (.of A)).inv ≫ f.appTop).hom).obj
-        (((moduleGlobalSections X).rightDerived n).obj F)) := by
+        (((Cohomology.AffineBase.moduleGlobalSections X).rightDerived n).obj F)) := by
   have hA := moduleFinite_cohomology_of_isFiniteType_rightDerived f F n h
   exact moduleFinite_compHom_of_surjective (Scheme.ΓSpecIso (CommRingCat.of A)).inv.hom
     (ConcreteCategory.bijective_of_isIso (Scheme.ΓSpecIso (CommRingCat.of A)).inv).2
     ((ModuleCat.restrictScalars f.appTop.hom).obj
-      (((moduleGlobalSections X).rightDerived n).obj F))
+      (((Cohomology.AffineBase.moduleGlobalSections X).rightDerived n).obj F))
 
 /-- **The converse over an arbitrary ring base.** `A`-finiteness is pushed to
 `Γ(Spec A, ⊤)`-finiteness by `…ProperCohomologyFinite.moduleFinite_of_compHom`, which needs no
@@ -222,12 +222,12 @@ theorem isFiniteType_rightDerived_of_moduleFinite_cohomology_ringBase (F : X.Mod
     [F.IsQuasicoherent] (n : ℕ)
     (h : Module.Finite A
       ((ModuleCat.restrictScalars ((Scheme.ΓSpecIso (.of A)).inv ≫ f.appTop).hom).obj
-        (((moduleGlobalSections X).rightDerived n).obj F))) :
+        (((Cohomology.AffineBase.moduleGlobalSections X).rightDerived n).obj F))) :
     (((Scheme.Modules.pushforward f).rightDerived n).obj F).IsFiniteType :=
   isFiniteType_rightDerived_of_moduleFinite_cohomology_of_isAffine f F n
     (moduleFinite_of_compHom (Scheme.ΓSpecIso (CommRingCat.of A)).inv.hom
       ((ModuleCat.restrictScalars f.appTop.hom).obj
-        (((moduleGlobalSections X).rightDerived n).obj F)) h)
+        (((Cohomology.AffineBase.moduleGlobalSections X).rightDerived n).obj F)) h)
 
 /-- **Over an arbitrary ring base, the finite-type conclusion of [Stacks, Tag 0EX4] in degree `n`
 and finiteness of the `A`-module `Hⁿ(X, F)` are the same condition.** -/
@@ -235,7 +235,7 @@ theorem moduleFinite_cohomology_ringBase_iff_isFiniteType_rightDerived (F : X.Mo
     [F.IsQuasicoherent] (n : ℕ) :
     Module.Finite A
         ((ModuleCat.restrictScalars ((Scheme.ΓSpecIso (.of A)).inv ≫ f.appTop).hom).obj
-          (((moduleGlobalSections X).rightDerived n).obj F)) ↔
+          (((Cohomology.AffineBase.moduleGlobalSections X).rightDerived n).obj F)) ↔
       (((Scheme.Modules.pushforward f).rightDerived n).obj F).IsFiniteType :=
   ⟨isFiniteType_rightDerived_of_moduleFinite_cohomology_ringBase A f F n,
     moduleFinite_cohomology_ringBase_of_isFiniteType_rightDerived A f F n⟩
@@ -272,7 +272,7 @@ theorem forall_isFiniteType_rightDerived_iff_forall_moduleFinite_cohomology_affi
         (∀ y : Y, topologicalKrullDim (f.fiber y) ≤ (d : WithBot ℕ∞)) →
           ∀ F : X.Modules, F.IsQuasicoherent → F.IsFiniteType →
             Module.Finite Γ(Y, ⊤) ((ModuleCat.restrictScalars f.appTop.hom).obj
-              (((moduleGlobalSections X).rightDerived d).obj F))) := by
+              (((Cohomology.AffineBase.moduleGlobalSections X).rightDerived d).obj F))) := by
   rw [forall_isFiniteType_rightDerived_iff_forall_isAffineBase]
   constructor <;> intro h X Y f hf hY d hdim F hqc hft <;> have := hf <;> have := hY <;>
     have := hqc

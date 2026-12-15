@@ -79,7 +79,7 @@ universe u
 namespace AlgebraicGeometry
 
 /-- Dimension zero transfers between two field structures on the same underlying group. -/
-private theorem finrank_eq_zero_of_finrank_eq_zero {F₁ F₂ M₁ M₂ : Type*} [Field F₁] [Field F₂]
+private theorem _root_.Stacks.AlgebraicGeometry.finrank_eq_zero_of_finrank_eq_zero {F₁ F₂ M₁ M₂ : Type*} [Field F₁] [Field F₂]
     [AddCommGroup M₁] [Module F₁ M₁] [Module.Finite F₁ M₁] [AddCommGroup M₂] [Module F₂ M₂]
     (h : Module.finrank F₁ M₁ = 0) (e : M₁ ≃+ M₂) : Module.finrank F₂ M₂ = 0 :=
   have := Module.finrank_zero_iff.mp h
@@ -98,48 +98,48 @@ This is not an instance of `AlgebraicGeometry.genus_toSpecΓ_eq_genus`, which id
 genera outright but only when `Γ(Z, 𝒪_Z)` is `k` itself: a rational bridge has a finite extension
 of `k` for its global functions, so that hypothesis is unavailable here, and only the vanishing of
 the genus — not its value — transfers. -/
-theorem genus_toSpecΓ_eq_zero_of_genus_eq_zero (k : Type u) [Field k] {Z : Scheme.{u}}
-    [IsIntegral Z] (f : Z ⟶ Spec (.of k)) [IsProper f] (hf : genus f = 0) :
+theorem _root_.Stacks.AlgebraicGeometry.genus_toSpecΓ_eq_zero_of_genus_eq_zero (k : Type u) [Field k] {Z : Scheme.{u}}
+    [IsIntegral Z] (f : Z ⟶ Spec (.of k)) [IsProper f] (hf : Stacks.AlgebraicGeometry.genus f = 0) :
     letI : Field Γ(Z, ⊤) := (isField_of_universallyClosed k f).toField
     letI : IsProper Z.toSpecΓ := Stacks.AlgebraicGeometry.ProperGeomConnected.isProper_toSpecΓ f
-    genus Z.toSpecΓ = 0 := by
+    Stacks.AlgebraicGeometry.genus Z.toSpecΓ = 0 := by
   let : Field Γ(Z, ⊤) := (isField_of_universallyClosed k f).toField
   let : IsProper Z.toSpecΓ := Stacks.AlgebraicGeometry.ProperGeomConnected.isProper_toSpecΓ f
-  have : FiniteDimensional k (cohomologyOverField k f (SheafOfModules.unit Z.ringCatSheaf) 1) :=
-    forall_finiteDimensional_cohomologyOverField_unit k f 1
+  have : FiniteDimensional k (Stacks.AlgebraicGeometry.cohomologyOverField k f (SheafOfModules.unit Z.ringCatSheaf) 1) :=
+    Stacks.AlgebraicGeometry.forall_finiteDimensional_cohomologyOverField_unit k f 1
   have h1 : Module.finrank k
-      (cohomologyOverField k f (SheafOfModules.unit Z.ringCatSheaf) 1) = 0 := by
-    rw [← (structureSheafCohomologyIsoCohomologyOverField k f 1).toLinearEquiv.finrank_eq]
+      (Stacks.AlgebraicGeometry.cohomologyOverField k f (SheafOfModules.unit Z.ringCatSheaf) 1) = 0 := by
+    rw [← (Stacks.AlgebraicGeometry.structureSheafCohomologyIsoCohomologyOverField k f 1).toLinearEquiv.finrank_eq]
     exact hf
-  rw [genus_eq_finrank_structureSheafCohomology,
-    (structureSheafCohomologyIsoCohomologyOverField Γ(Z, ⊤)
+  rw [Stacks.AlgebraicGeometry.genus_eq_finrank_structureSheafCohomology,
+    (Stacks.AlgebraicGeometry.structureSheafCohomologyIsoCohomologyOverField Γ(Z, ⊤)
       Z.toSpecΓ 1).toLinearEquiv.finrank_eq]
-  exact finrank_eq_zero_of_finrank_eq_zero h1 (AddEquiv.refl _)
+  exact Stacks.AlgebraicGeometry.finrank_eq_zero_of_finrank_eq_zero h1 (AddEquiv.refl _)
 
 /-- **If a proper integral scheme over a field has genus zero over its own field of global
 functions, then it has genus zero over the ground field.** This is the converse of
 `AlgebraicGeometry.genus_toSpecΓ_eq_zero_of_genus_eq_zero` and has the same proof with the roles
 of the two fields exchanged. -/
-theorem genus_eq_zero_of_genus_toSpecΓ_eq_zero (k : Type u) [Field k] {Z : Scheme.{u}}
+theorem _root_.Stacks.AlgebraicGeometry.genus_eq_zero_of_genus_toSpecΓ_eq_zero (k : Type u) [Field k] {Z : Scheme.{u}}
     [IsIntegral Z] (f : Z ⟶ Spec (.of k)) [IsProper f]
     (hZ : letI : Field Γ(Z, ⊤) := (isField_of_universallyClosed k f).toField
       letI : IsProper Z.toSpecΓ :=
         Stacks.AlgebraicGeometry.ProperGeomConnected.isProper_toSpecΓ f
-      genus Z.toSpecΓ = 0) :
-    genus f = 0 := by
+      Stacks.AlgebraicGeometry.genus Z.toSpecΓ = 0) :
+    Stacks.AlgebraicGeometry.genus f = 0 := by
   let : Field Γ(Z, ⊤) := (isField_of_universallyClosed k f).toField
   let : IsProper Z.toSpecΓ := Stacks.AlgebraicGeometry.ProperGeomConnected.isProper_toSpecΓ f
   have : FiniteDimensional Γ(Z, ⊤)
-      (cohomologyOverField Γ(Z, ⊤) Z.toSpecΓ (SheafOfModules.unit Z.ringCatSheaf) 1) :=
-    forall_finiteDimensional_cohomologyOverField_unit Γ(Z, ⊤) Z.toSpecΓ 1
+      (Stacks.AlgebraicGeometry.cohomologyOverField Γ(Z, ⊤) Z.toSpecΓ (SheafOfModules.unit Z.ringCatSheaf) 1) :=
+    Stacks.AlgebraicGeometry.forall_finiteDimensional_cohomologyOverField_unit Γ(Z, ⊤) Z.toSpecΓ 1
   have h1 : Module.finrank Γ(Z, ⊤)
-      (cohomologyOverField Γ(Z, ⊤) Z.toSpecΓ (SheafOfModules.unit Z.ringCatSheaf) 1) = 0 := by
-    rw [← (structureSheafCohomologyIsoCohomologyOverField Γ(Z, ⊤)
+      (Stacks.AlgebraicGeometry.cohomologyOverField Γ(Z, ⊤) Z.toSpecΓ (SheafOfModules.unit Z.ringCatSheaf) 1) = 0 := by
+    rw [← (Stacks.AlgebraicGeometry.structureSheafCohomologyIsoCohomologyOverField Γ(Z, ⊤)
       Z.toSpecΓ 1).toLinearEquiv.finrank_eq]
     exact hZ
-  rw [genus_eq_finrank_structureSheafCohomology,
-    (structureSheafCohomologyIsoCohomologyOverField k f 1).toLinearEquiv.finrank_eq]
-  exact finrank_eq_zero_of_finrank_eq_zero h1 (AddEquiv.refl _)
+  rw [Stacks.AlgebraicGeometry.genus_eq_finrank_structureSheafCohomology,
+    (Stacks.AlgebraicGeometry.structureSheafCohomologyIsoCohomologyOverField k f 1).toLinearEquiv.finrank_eq]
+  exact Stacks.AlgebraicGeometry.finrank_eq_zero_of_finrank_eq_zero h1 (AddEquiv.refl _)
 
 end AlgebraicGeometry
 
@@ -151,7 +151,7 @@ homeomorphism onto the component, and the component has dimension one by
 `Stacks.Curves.topologicalKrullDim_irreducibleComponent_eq_one`. -/
 theorem topologicalKrullDim_subscheme_vanishingIdeal_component_eq_one {F : Type u} [Field F]
     {S : Scheme.{u}} (q : S ⟶ Spec (.of F)) [LocallyOfFiniteType q]
-    (hS_equidimensional : Equidimensional S) (hS_dimension : topologicalKrullDim S = 1)
+    (hS_equidimensional : TopologicalSpace.Equidimensional S) (hS_dimension : topologicalKrullDim S = 1)
     {Z : Set S} (hZ : Z ∈ irreducibleComponents (S : Type u)) :
     topologicalKrullDim (vanishingIdeal (Closeds.closure Z)).subscheme = 1 := by
   have hZclosed : IsClosed Z := isClosed_of_mem_irreducibleComponents Z hZ
@@ -168,20 +168,20 @@ theorem topologicalKrullDim_subscheme_vanishingIdeal_component_eq_one {F : Type 
 /-- An irreducible component with its reduced induced structure is integral. -/
 private theorem isIntegral_subscheme_vanishingIdeal_component {Y : Scheme.{u}} {Z : Set Y}
     (hZ : Z ∈ irreducibleComponents (Y : Type u)) :
-    IsIntegral (vanishingIdeal (Closeds.closure Z)).subscheme := by
+    AlgebraicGeometry.IsIntegral (vanishingIdeal (Closeds.closure Z)).subscheme := by
   have h := Stacks.AffineNoProperComponent.isIntegral_componentIdealSheafData (X := Y) ⟨Z, hZ⟩
   rwa [componentIdealSheafData_eq_vanishingIdeal_closure] at h
 
 /-- A scheme of finite type and proper over a field is Noetherian. -/
 private theorem isNoetherian_of_isProper_field {k : Type u} [Field k] {S : Scheme.{u}}
-    (f : S ⟶ Spec (.of k)) [IsProper f] : IsNoetherian S :=
+    (f : S ⟶ Spec (.of k)) [IsProper f] : AlgebraicGeometry.IsNoetherian S :=
   have := LocallyOfFiniteType.isLocallyNoetherian f
   have := QuasiCompact.compactSpace_of_compactSpace f
   ⟨⟩
 
 /-- In a Noetherian scheme the irreducible components inside a given set form a finite set. -/
 private theorem exists_finset_mem_iff_irreducibleComponents_subset {Y : Scheme.{u}}
-    [IsNoetherian Y] (T : Set Y) :
+    [AlgebraicGeometry.IsNoetherian Y] (T : Set Y) :
     ∃ Λ : Finset (Set Y), ∀ Z : Set Y, Z ∈ Λ ↔ Z ∈ irreducibleComponents Y ∧ Z ⊆ T :=
   ⟨((finite_irreducibleComponents_of_isNoetherian (X := Y)).subset
     (Set.sep_subset _ (· ⊆ T))).toFinset, fun _ => Set.Finite.mem_toFinset _⟩
@@ -189,7 +189,7 @@ private theorem exists_finset_mem_iff_irreducibleComponents_subset {Y : Scheme.{
 /-- An irreducible component with its reduced induced structure is equidimensional. -/
 private theorem equidimensional_subscheme_vanishingIdeal_component {Y : Scheme.{u}} {Z : Set Y}
     (hZ : Z ∈ irreducibleComponents (Y : Type u)) :
-    Equidimensional (vanishingIdeal (Closeds.closure Z)).subscheme :=
+    TopologicalSpace.Equidimensional (vanishingIdeal (Closeds.closure Z)).subscheme :=
   have := isIntegral_subscheme_vanishingIdeal_component hZ
   TopologicalSpace.Equidimensional.of_preirreducibleSpace _
 
@@ -203,17 +203,17 @@ sum of the two genera by zero. -/
 theorem genus_eq_zero_of_support_subset {k : Type u} [Field k] {X : Scheme.{u}}
     [X.Over (Spec (.of k))] [LocallyOfFiniteType (X ↘ Spec (.of k))]
     [IsProper (X ↘ Spec (.of k))]
-    (hX_equidimensional : Equidimensional X) (hX_dimension : topologicalKrullDim X = 1)
+    (hX_equidimensional : TopologicalSpace.Equidimensional X) (hX_dimension : topologicalKrullDim X = 1)
     (hX_nodal : HasAtWorstNodalSingularities k X)
-    (I : X.IdealSheafData) [IsReduced I.subscheme]
-    (hI_equidimensional : Equidimensional I.subscheme)
+    (I : X.IdealSheafData) [AlgebraicGeometry.IsReduced I.subscheme]
+    (hI_equidimensional : TopologicalSpace.Equidimensional I.subscheme)
     (hI_dimension : topologicalKrullDim I.subscheme = 1)
-    (hI_genus : genus (I.subschemeι ≫ (X ↘ Spec (.of k))) = 0)
-    (J : X.IdealSheafData) [IsReduced J.subscheme]
-    (hJ_equidimensional : Equidimensional J.subscheme)
+    (hI_genus : AlgebraicGeometry.genus (I.subschemeι ≫ (X ↘ Spec (.of k))) = 0)
+    (J : X.IdealSheafData) [AlgebraicGeometry.IsReduced J.subscheme]
+    (hJ_equidimensional : TopologicalSpace.Equidimensional J.subscheme)
     (hJ_dimension : topologicalKrullDim J.subscheme = 1)
     (hJ_support : (J.support : Set X) ⊆ (I.support : Set X)) :
-    genus (J.subschemeι ≫ (X ↘ Spec (.of k))) = 0 := by
+    AlgebraicGeometry.genus (J.subschemeι ≫ (X ↘ Spec (.of k))) = 0 := by
   classical
   have hIun := eq_union_irreducibleComponents hX_equidimensional hX_dimension hX_nodal I
     hI_equidimensional hI_dimension
@@ -246,11 +246,11 @@ theorem genus_eq_zero_of_support_subset {k : Type u} [Field k] {X : Scheme.{u}}
       (⨆ D : {D : Set X // D ∈ irreducibleComponents X ∧ D ⊆ (I.support : Set X) ∧
         ¬ D ⊆ (J.support : Set X)}, Closeds.closure D.val)) hJun) ?_
     rw [← vanishingIdeal_sup, hsup, ← hIun]
-  have hJc : complementaryCurveIdeal J = vanishingIdeal
+  have hJc : AlgebraicGeometry.complementaryCurveIdeal J = vanishingIdeal
       (⨆ D : {D : Set X // D ∈ irreducibleComponents X ∧ ¬ D ⊆ (J.support : Set X)},
         Closeds.closure D.val) :=
     complementaryCurveIdeal_eq_union_irreducibleComponents hX_nodal J
-  have hcomp : complementaryCurveIdeal J ≤ vanishingIdeal
+  have hcomp : AlgebraicGeometry.complementaryCurveIdeal J ≤ vanishingIdeal
       (⨆ D : {D : Set X // D ∈ irreducibleComponents X ∧ D ⊆ (I.support : Set X) ∧
         ¬ D ⊆ (J.support : Set X)}, Closeds.closure D.val) := by
     rw [hJc]
@@ -263,7 +263,7 @@ theorem genus_eq_zero_of_support_subset {k : Type u} [Field k] {X : Scheme.{u}}
       (⨆ D : {D : Set X // D ∈ irreducibleComponents X ∧ D ⊆ (I.support : Set X) ∧
         ¬ D ⊆ (J.support : Set X)}, Closeds.closure D.val))
     (sup_le_sup_left hcomp J) 1 one_pos
-  have hle := genus_add_le_genus_union k (X ↘ Spec (.of k)) J (vanishingIdeal
+  have hle := AlgebraicGeometry.genus_add_le_genus_union k (X ↘ Spec (.of k)) J (vanishingIdeal
     (⨆ D : {D : Set X // D ∈ irreducibleComponents X ∧ D ⊆ (I.support : Set X) ∧
       ¬ D ⊆ (J.support : Set X)}, Closeds.closure D.val)) hint
   rw [hIJ, hI_genus] at hle
@@ -282,16 +282,16 @@ theorem isPullback_subschemeι_comap_baseChange (k E : Type u) [Field k] [Field 
         pullback.snd (X ↘ Spec (.of k)) (Spec.map (CommRingCat.ofHom (algebraMap k E))))
       (C.subschemeι ≫ (X ↘ Spec (.of k)))
       (Spec.map (CommRingCat.ofHom (algebraMap k E))) :=
-  isPullback_subschemeι_comp _ _ (X ↘ Spec (.of k)) _ (IsPullback.of_hasPullback _ _) C
+  AlgebraicGeometry.isPullback_subschemeι_comp _ _ (X ↘ Spec (.of k)) _ (IsPullback.of_hasPullback _ _) C
 
 /-- A rational bridge is the reduced induced structure on its support, that support being an
 irreducible component. -/
 theorem eq_vanishingIdeal_closure_support_of_isRationalBridge (k : Type u) [Field k]
     (X : Scheme.{u}) [X.Over (Spec (.of k))] [IsProper (X ↘ Spec (.of k))]
-    {C : X.IdealSheafData} (hC : IsRationalBridge k X C) :
+    {C : X.IdealSheafData} (hC : AlgebraicGeometry.IsRationalBridge k X C) :
     C = vanishingIdeal (Closeds.closure (C.support : Set X)) := by
-  have : IsIntegral C.subscheme := hC.isIntegral
-  exact Scheme.IdealSheafData.eq_vanishingIdeal_of_isReduced_subscheme C _
+  have : AlgebraicGeometry.IsIntegral C.subscheme := hC.isIntegral
+  exact AlgebraicGeometry.Scheme.IdealSheafData.eq_vanishingIdeal_of_isReduced_subscheme C _
     (Closeds.ext (by rw [Closeds.coe_closure, C.support.isClosed.closure_eq]))
 
 /-- A rational bridge of a one-dimensional curve has dimension one. -/
@@ -299,10 +299,10 @@ theorem topologicalKrullDim_subscheme_eq_one_of_isRationalBridge (k : Type u) [F
     (X : Scheme.{u}) [X.Over (Spec (.of k))] [IsProper (X ↘ Spec (.of k))]
     (hX_dimension : topologicalKrullDim X = 1)
     [IsIso ((Scheme.ΓSpecIso (.of k)).inv ≫ (X ↘ Spec (.of k)).appTop)]
-    {C : X.IdealSheafData} (hC : IsRationalBridge k X C) :
+    {C : X.IdealSheafData} (hC : AlgebraicGeometry.IsRationalBridge k X C) :
     topologicalKrullDim C.subscheme = 1 := by
-  have hXeq : Equidimensional X :=
-    equidimensional_of_isIso_globalSections_of_dimension_one k (X ↘ Spec (.of k)) hX_dimension
+  have hXeq : TopologicalSpace.Equidimensional X :=
+    AlgebraicGeometry.equidimensional_of_isIso_globalSections_of_dimension_one k (X ↘ Spec (.of k)) hX_dimension
   have h := topologicalKrullDim_subscheme_vanishingIdeal_component_eq_one (X ↘ Spec (.of k))
     hXeq hX_dimension hC.support_mem_irreducibleComponents
   rwa [← eq_vanishingIdeal_closure_support_of_isRationalBridge k X hC] at h
@@ -316,12 +316,12 @@ theorem isReduced_subscheme_comap_baseChange_of_isRationalBridge (k E : Type u) 
     [IsProper (X ↘ Spec (.of k))] (hX_dimension : topologicalKrullDim X = 1)
     [IsIso ((Scheme.ΓSpecIso (.of k)).inv ≫ (X ↘ Spec (.of k)).appTop)]
     (hX_nodal : HasAtWorstNodalSingularities k X)
-    {C : X.IdealSheafData} (hC : IsRationalBridge k X C) :
-    IsReduced (C.comap (pullback.fst (X ↘ Spec (.of k))
+    {C : X.IdealSheafData} (hC : AlgebraicGeometry.IsRationalBridge k X C) :
+    AlgebraicGeometry.IsReduced (C.comap (pullback.fst (X ↘ Spec (.of k))
       (Spec.map (CommRingCat.ofHom (algebraMap k E))))).subscheme := by
-  have hXeq : Equidimensional X :=
-    equidimensional_of_isIso_globalSections_of_dimension_one k (X ↘ Spec (.of k)) hX_dimension
-  have : GeometricallyReduced (C.subschemeι ≫ (X ↘ Spec (.of k))) := by
+  have hXeq : TopologicalSpace.Equidimensional X :=
+    AlgebraicGeometry.equidimensional_of_isIso_globalSections_of_dimension_one k (X ↘ Spec (.of k)) hX_dimension
+  have : AlgebraicGeometry.GeometricallyReduced (C.subschemeι ≫ (X ↘ Spec (.of k))) := by
     have h := geometricallyReduced_vanishingIdeal_component (k := k) (X := X) hXeq hX_dimension
       hX_nodal hC.support_mem_irreducibleComponents
     rwa [← eq_vanishingIdeal_closure_support_of_isRationalBridge k X hC] at h
@@ -336,10 +336,10 @@ theorem equidimensional_subscheme_comap_baseChange_of_isRationalBridge (k E : Ty
     [Field E] [Algebra k E] (X : Scheme.{u}) [X.Over (Spec (.of k))]
     [IsProper (X ↘ Spec (.of k))] (hX_dimension : topologicalKrullDim X = 1)
     [IsIso ((Scheme.ΓSpecIso (.of k)).inv ≫ (X ↘ Spec (.of k)).appTop)]
-    {C : X.IdealSheafData} (hC : IsRationalBridge k X C) :
-    Equidimensional (C.comap (pullback.fst (X ↘ Spec (.of k))
+    {C : X.IdealSheafData} (hC : AlgebraicGeometry.IsRationalBridge k X C) :
+    TopologicalSpace.Equidimensional (C.comap (pullback.fst (X ↘ Spec (.of k))
       (Spec.map (CommRingCat.ofHom (algebraMap k E))))).subscheme := by
-  have : IsIntegral C.subscheme := hC.isIntegral
+  have : AlgebraicGeometry.IsIntegral C.subscheme := hC.isIntegral
   exact TopologicalSpace.Equidimensional.of_homeomorph
     (isPullback_subschemeι_comap_baseChange k E X C).isoPullback.hom.homeomorph
     (equidimensional_pullback_spec_algebraMap k E (C.subschemeι ≫ (X ↘ Spec (.of k)))
@@ -352,10 +352,10 @@ theorem topologicalKrullDim_subscheme_comap_baseChange_of_isRationalBridge_eq_on
     (k E : Type u) [Field k] [Field E] [Algebra k E] (X : Scheme.{u}) [X.Over (Spec (.of k))]
     [IsProper (X ↘ Spec (.of k))] (hX_dimension : topologicalKrullDim X = 1)
     [IsIso ((Scheme.ΓSpecIso (.of k)).inv ≫ (X ↘ Spec (.of k)).appTop)]
-    {C : X.IdealSheafData} (hC : IsRationalBridge k X C) :
+    {C : X.IdealSheafData} (hC : AlgebraicGeometry.IsRationalBridge k X C) :
     topologicalKrullDim (C.comap (pullback.fst (X ↘ Spec (.of k))
       (Spec.map (CommRingCat.ofHom (algebraMap k E))))).subscheme = 1 :=
-  (topologicalKrullDim_baseChange k E _ _ (C.subschemeι ≫ (X ↘ Spec (.of k)))
+  (AlgebraicGeometry.topologicalKrullDim_baseChange k E _ _ (C.subschemeι ≫ (X ↘ Spec (.of k)))
       (isPullback_subschemeι_comap_baseChange k E X C)).trans
     (topologicalKrullDim_subscheme_eq_one_of_isRationalBridge k X hX_dimension hC)
 
@@ -366,14 +366,14 @@ change. -/
 theorem genus_subschemeι_comap_baseChange_of_isRationalBridge_eq_zero
     (k E : Type u) [Field k] [Field E] [Algebra k E] (X : Scheme.{u}) [X.Over (Spec (.of k))]
     [IsProper (X ↘ Spec (.of k))]
-    {C : X.IdealSheafData} (hC : IsRationalBridge k X C) :
-    genus ((C.comap (pullback.fst (X ↘ Spec (.of k))
+    {C : X.IdealSheafData} (hC : AlgebraicGeometry.IsRationalBridge k X C) :
+    AlgebraicGeometry.genus ((C.comap (pullback.fst (X ↘ Spec (.of k))
         (Spec.map (CommRingCat.ofHom (algebraMap k E))))).subschemeι ≫
       pullback.snd (X ↘ Spec (.of k)) (Spec.map (CommRingCat.ofHom (algebraMap k E)))) = 0 := by
-  have : IsIntegral C.subscheme := hC.isIntegral
-  refine (genus_baseChange k E _ _ (C.subschemeι ≫ (X ↘ Spec (.of k)))
+  have : AlgebraicGeometry.IsIntegral C.subscheme := hC.isIntegral
+  refine (AlgebraicGeometry.genus_baseChange k E _ _ (C.subschemeι ≫ (X ↘ Spec (.of k)))
     (isPullback_subschemeι_comap_baseChange k E X C)).trans ?_
-  exact genus_eq_zero_of_genus_toSpecΓ_eq_zero k (C.subschemeι ≫ (X ↘ Spec (.of k)))
+  exact AlgebraicGeometry.genus_eq_zero_of_genus_toSpecΓ_eq_zero k (C.subschemeι ≫ (X ↘ Spec (.of k)))
     hC.genus_eq_zero
 
 
@@ -393,23 +393,23 @@ theorem finrank_sup_complementaryCurveIdeal_component_eq_two_of_isRationalBridge
     (hX_dimension : topologicalKrullDim X = 1)
     [IsIso ((Scheme.ΓSpecIso (.of k)).inv ≫ (X ↘ Spec (.of k)).appTop)]
     (hX_nodal : HasAtWorstNodalSingularities k X)
-    (C : X.IdealSheafData) (hC : IsRationalBridge k X C)
-    (Z₀ : Set (pullback (C := Scheme.{u}) (X ↘ Spec (.of k))
+    (C : X.IdealSheafData) (hC : AlgebraicGeometry.IsRationalBridge k X C)
+    (Z₀ : Set (Limits.pullback (C := Scheme.{u}) (X ↘ Spec (.of k))
       (Spec.map (CommRingCat.ofHom (algebraMap k Ω)))))
-    (hZ₀ : Z₀ ∈ irreducibleComponents (pullback (C := Scheme.{u}) (X ↘ Spec (.of k))
+    (hZ₀ : Z₀ ∈ irreducibleComponents (Limits.pullback (C := Scheme.{u}) (X ↘ Spec (.of k))
       (Spec.map (CommRingCat.ofHom (algebraMap k Ω)))))
     (hZ₀_subset : Z₀ ⊆ ((C.comap (pullback.fst (X ↘ Spec (.of k))
       (Spec.map (CommRingCat.ofHom (algebraMap k Ω))))).support :
-        Set (pullback (C := Scheme.{u}) (X ↘ Spec (.of k))
+        Set (Limits.pullback (C := Scheme.{u}) (X ↘ Spec (.of k))
           (Spec.map (CommRingCat.ofHom (algebraMap k Ω)))))) :
-    Module.finrank Ω (structureSheafCohomology
+    Module.finrank Ω (AlgebraicGeometry.structureSheafCohomology
         ((vanishingIdeal (Closeds.closure Z₀) ⊔
-            complementaryCurveIdeal (vanishingIdeal (Closeds.closure Z₀))).subschemeι ≫
+            AlgebraicGeometry.complementaryCurveIdeal (vanishingIdeal (Closeds.closure Z₀))).subschemeι ≫
           pullback.snd (X ↘ Spec (.of k))
             (Spec.map (CommRingCat.ofHom (algebraMap k Ω)))) 0) = 2 := by
   classical
   let g : Spec (.of Ω) ⟶ Spec (.of k) := Spec.map (CommRingCat.ofHom (algebraMap k Ω))
-  let Y := pullback (X ↘ Spec (.of k)) g
+  let Y := Limits.pullback (X ↘ Spec (.of k)) g
   let p : Y ⟶ X := pullback.fst (X ↘ Spec (.of k)) g
   let s : Y ⟶ Spec (.of Ω) := pullback.snd (X ↘ Spec (.of k)) g
   let _ : Y.Over (Spec (.of Ω)) := ⟨s⟩
@@ -417,34 +417,34 @@ theorem finrank_sup_complementaryCurveIdeal_component_eq_two_of_isRationalBridge
     change IsProper (pullback.snd (X ↘ Spec (.of k)) g); infer_instance
   have : LocallyOfFiniteType (Y ↘ Spec (.of Ω)) := inferInstance
   have hsq : IsPullback p s (X ↘ Spec (.of k)) g := IsPullback.of_hasPullback _ _
-  have : IsNoetherian X := isNoetherian_of_isProper_field (X ↘ Spec (.of k))
-  have hXeq : Equidimensional X :=
-    equidimensional_of_isIso_globalSections_of_dimension_one k (X ↘ Spec (.of k)) hX_dimension
-  have hYeq : Equidimensional Y :=
+  have : AlgebraicGeometry.IsNoetherian X := isNoetherian_of_isProper_field (X ↘ Spec (.of k))
+  have hXeq : TopologicalSpace.Equidimensional X :=
+    AlgebraicGeometry.equidimensional_of_isIso_globalSections_of_dimension_one k (X ↘ Spec (.of k)) hX_dimension
+  have hYeq : TopologicalSpace.Equidimensional Y :=
     equidimensional_pullback_spec_algebraMap k Ω (X ↘ Spec (.of k)) hXeq hX_dimension
   have hYdim : topologicalKrullDim Y = 1 :=
-    (topologicalKrullDim_baseChange k Ω p s (X ↘ Spec (.of k)) hsq).trans hX_dimension
+    (AlgebraicGeometry.topologicalKrullDim_baseChange k Ω p s (X ↘ Spec (.of k)) hsq).trans hX_dimension
   have hYnodal : HasAtWorstNodalSingularities Ω Y :=
     hasAtWorstNodalSingularities_baseChange k Ω X hXeq hX_dimension hX_nodal
   -- the inverse image of the bridge
-  have hIred : IsReduced (C.comap p).subscheme :=
+  have hIred : AlgebraicGeometry.IsReduced (C.comap p).subscheme :=
     isReduced_subscheme_comap_baseChange_of_isRationalBridge k Ω X hX_dimension hX_nodal hC
-  have hIeq : Equidimensional (C.comap p).subscheme :=
+  have hIeq : TopologicalSpace.Equidimensional (C.comap p).subscheme :=
     equidimensional_subscheme_comap_baseChange_of_isRationalBridge k Ω X hX_dimension hC
   have hIdim : topologicalKrullDim (C.comap p).subscheme = 1 :=
     topologicalKrullDim_subscheme_comap_baseChange_of_isRationalBridge_eq_one k Ω X hX_dimension
       hC
-  have hIgenus : genus ((C.comap p).subschemeι ≫ s) = 0 :=
+  have hIgenus : AlgebraicGeometry.genus ((C.comap p).subschemeι ≫ s) = 0 :=
     genus_subschemeι_comap_baseChange_of_isRationalBridge_eq_zero k Ω X hC
   -- the components of the inverse image of the bridge
-  have : IsNoetherian Y := isNoetherian_of_isProper_field (Y ↘ Spec (.of Ω))
+  have : AlgebraicGeometry.IsNoetherian Y := isNoetherian_of_isProper_field (Y ↘ Spec (.of Ω))
   obtain ⟨Λ, hΛ⟩ := exists_finset_mem_iff_irreducibleComponents_subset
     ((C.comap p).support : Set Y)
   have hZcomp : ∀ Z ∈ Λ, Z ∈ irreducibleComponents (Y : Type u) :=
     fun Z hZ => ((hΛ Z).mp hZ).1
-  have hZred : ∀ Z ∈ Λ, IsReduced (vanishingIdeal (Closeds.closure Z)).subscheme :=
-    fun Z _ => Scheme.IdealSheafData.isReduced_subscheme_vanishingIdeal _
-  have hZeq : ∀ Z ∈ Λ, Equidimensional (vanishingIdeal (Closeds.closure Z)).subscheme :=
+  have hZred : ∀ Z ∈ Λ, AlgebraicGeometry.IsReduced (vanishingIdeal (Closeds.closure Z)).subscheme :=
+    fun Z _ => AlgebraicGeometry.Scheme.IdealSheafData.isReduced_subscheme_vanishingIdeal _
+  have hZeq : ∀ Z ∈ Λ, TopologicalSpace.Equidimensional (vanishingIdeal (Closeds.closure Z)).subscheme :=
     fun Z hZ => equidimensional_subscheme_vanishingIdeal_component (hZcomp Z hZ)
   have hZdim : ∀ Z ∈ Λ,
       topologicalKrullDim (vanishingIdeal (Closeds.closure Z)).subscheme = 1 :=
@@ -453,45 +453,45 @@ theorem finrank_sup_complementaryCurveIdeal_component_eq_two_of_isRationalBridge
   -- the complementary degree of the inverse image of the bridge is twice its degree
   have : Flat p := MorphismProperty.of_isPullback hsq.flip
     (Flat.SpecMap_iff.mpr (RingHom.flat_algebraMap_iff.mpr inferInstance))
-  have : IsIntegral C.subscheme := hC.isIntegral
-  have hdeg_down : Module.finrank k (structureSheafCohomology
-        ((intersectionWithComplementaryCurveIdeal C).subschemeι ≫ (X ↘ Spec (.of k))) 0)
-      = Module.finrank k (structureSheafCohomology
+  have : AlgebraicGeometry.IsIntegral C.subscheme := hC.isIntegral
+  have hdeg_down : Module.finrank k (AlgebraicGeometry.structureSheafCohomology
+        ((AlgebraicGeometry.intersectionWithComplementaryCurveIdeal C).subschemeι ≫ (X ↘ Spec (.of k))) 0)
+      = Module.finrank k (AlgebraicGeometry.structureSheafCohomology
         (C.subschemeι ≫ (X ↘ Spec (.of k))) 0) * 2 := by
-    rw [finrank_structureSheafCohomology_zero_intersection_eq_mul (X ↘ Spec (.of k)) C]
+    rw [AlgebraicGeometry.finrank_structureSheafCohomology_zero_intersection_eq_mul (X ↘ Spec (.of k)) C]
     exact congrArg _ hC.intersection_finrank_eq_two
-  have hdelta : Module.finrank Ω (structureSheafCohomology
-        ((C.comap p ⊔ complementaryCurveIdeal (C.comap p)).subschemeι ≫ s) 0)
-      = Module.finrank k (structureSheafCohomology
-        ((intersectionWithComplementaryCurveIdeal C).subschemeι ≫ (X ↘ Spec (.of k))) 0) := by
-    have h := finrank_structureSheafCohomology_zero_comap_baseChange k Ω
-      (X ↘ Spec (.of k)) p s hsq (intersectionWithComplementaryCurveIdeal C)
-    rwa [← intersectionWithComplementaryCurveIdeal_comap C p] at h
-  have hzero : Module.finrank Ω (structureSheafCohomology ((C.comap p).subschemeι ≫ s) 0)
-      = Module.finrank k (structureSheafCohomology
+  have hdelta : Module.finrank Ω (AlgebraicGeometry.structureSheafCohomology
+        ((C.comap p ⊔ AlgebraicGeometry.complementaryCurveIdeal (C.comap p)).subschemeι ≫ s) 0)
+      = Module.finrank k (AlgebraicGeometry.structureSheafCohomology
+        ((AlgebraicGeometry.intersectionWithComplementaryCurveIdeal C).subschemeι ≫ (X ↘ Spec (.of k))) 0) := by
+    have h := AlgebraicGeometry.finrank_structureSheafCohomology_zero_comap_baseChange k Ω
+      (X ↘ Spec (.of k)) p s hsq (AlgebraicGeometry.intersectionWithComplementaryCurveIdeal C)
+    rwa [← AlgebraicGeometry.intersectionWithComplementaryCurveIdeal_comap C p] at h
+  have hzero : Module.finrank Ω (AlgebraicGeometry.structureSheafCohomology ((C.comap p).subschemeι ≫ s) 0)
+      = Module.finrank k (AlgebraicGeometry.structureSheafCohomology
         (C.subschemeι ≫ (X ↘ Spec (.of k))) 0) :=
-    finrank_structureSheafCohomology_zero_comap_baseChange k Ω (X ↘ Spec (.of k)) p s hsq C
-  have hdeg : Module.finrank Ω (structureSheafCohomology
-        ((C.comap p ⊔ complementaryCurveIdeal (C.comap p)).subschemeι ≫ s) 0)
-      = 2 * Module.finrank Ω (structureSheafCohomology ((C.comap p).subschemeι ≫ s) 0) := by
+    AlgebraicGeometry.finrank_structureSheafCohomology_zero_comap_baseChange k Ω (X ↘ Spec (.of k)) p s hsq C
+  have hdeg : Module.finrank Ω (AlgebraicGeometry.structureSheafCohomology
+        ((C.comap p ⊔ AlgebraicGeometry.complementaryCurveIdeal (C.comap p)).subschemeι ≫ s) 0)
+      = 2 * Module.finrank Ω (AlgebraicGeometry.structureSheafCohomology ((C.comap p).subschemeι ≫ s) 0) := by
     rw [hdelta, hzero, hdeg_down, Nat.mul_comm]
   -- the components all have the same image in `X`, hence the same complementary degree
   have himg : ∀ Z ∈ Λ, p.base '' Z = (C.support : Set X) := by
     intro Z hZ
     refine eq_of_mem_irreducibleComponents_subset
-      (mapsTo_irreducibleComponents_baseChange k Ω X (X ↘ Spec (.of k)) (hZcomp Z hZ))
+      (AlgebraicGeometry.mapsTo_irreducibleComponents_baseChange k Ω X (X ↘ Spec (.of k)) (hZcomp Z hZ))
       hC.support_mem_irreducibleComponents ?_
     rintro x ⟨y, hy, rfl⟩
     have hmem := ((hΛ Z).mp hZ).2 hy
     rwa [Scheme.IdealSheafData.support_comap] at hmem
   have hsym : ∀ Z ∈ Λ, ∀ W ∈ Λ,
-      Module.finrank Ω (structureSheafCohomology
+      Module.finrank Ω (AlgebraicGeometry.structureSheafCohomology
           ((vanishingIdeal (Closeds.closure Z) ⊔
-            complementaryCurveIdeal (vanishingIdeal (Closeds.closure Z))).subschemeι ≫
+            AlgebraicGeometry.complementaryCurveIdeal (vanishingIdeal (Closeds.closure Z))).subschemeι ≫
               (Y ↘ Spec (.of Ω))) 0)
-        = Module.finrank Ω (structureSheafCohomology
+        = Module.finrank Ω (AlgebraicGeometry.structureSheafCohomology
           ((vanishingIdeal (Closeds.closure W) ⊔
-            complementaryCurveIdeal (vanishingIdeal (Closeds.closure W))).subschemeι ≫
+            AlgebraicGeometry.complementaryCurveIdeal (vanishingIdeal (Closeds.closure W))).subschemeι ≫
               (Y ↘ Spec (.of Ω))) 0) := by
     intro Z hZ W hW
     exact finrank_sup_complementaryCurveIdeal_eq_of_image_eq k Ω X hXeq hX_dimension hX_nodal
@@ -515,28 +515,28 @@ theorem isRationalBridge_vanishingIdeal_component_baseChange
     (hX_dimension : topologicalKrullDim X = 1)
     [IsIso ((Scheme.ΓSpecIso (.of k)).inv ≫ (X ↘ Spec (.of k)).appTop)]
     (hX_nodal : HasAtWorstNodalSingularities k X)
-    (C : X.IdealSheafData) (hC : IsRationalBridge k X C)
-    (W : Set (pullback (C := Scheme.{u}) (X ↘ Spec (.of k))
+    (C : X.IdealSheafData) (hC : AlgebraicGeometry.IsRationalBridge k X C)
+    (W : Set (Limits.pullback (C := Scheme.{u}) (X ↘ Spec (.of k))
       (Spec.map (CommRingCat.ofHom (algebraMap k K)))))
-    (hW : W ∈ irreducibleComponents (pullback (C := Scheme.{u}) (X ↘ Spec (.of k))
+    (hW : W ∈ irreducibleComponents (Limits.pullback (C := Scheme.{u}) (X ↘ Spec (.of k))
       (Spec.map (CommRingCat.ofHom (algebraMap k K)))))
     (hW_subset : W ⊆ ((C.comap (pullback.fst (X ↘ Spec (.of k))
       (Spec.map (CommRingCat.ofHom (algebraMap k K))))).support :
-        Set (pullback (C := Scheme.{u}) (X ↘ Spec (.of k))
+        Set (Limits.pullback (C := Scheme.{u}) (X ↘ Spec (.of k))
           (Spec.map (CommRingCat.ofHom (algebraMap k K)))))) :
-    letI : (pullback (C := Scheme.{u}) (X ↘ Spec (.of k))
+    letI : (Limits.pullback (C := Scheme.{u}) (X ↘ Spec (.of k))
         (Spec.map (CommRingCat.ofHom (algebraMap k K))) : Scheme.{u}).Over (Spec (.of K)) :=
       ⟨pullback.snd _ _⟩
-    letI : IsProper ((pullback (C := Scheme.{u}) (X ↘ Spec (.of k))
+    letI : IsProper ((Limits.pullback (C := Scheme.{u}) (X ↘ Spec (.of k))
         (Spec.map (CommRingCat.ofHom (algebraMap k K))) : Scheme.{u}) ↘ Spec (.of K)) :=
       inferInstanceAs (IsProper (pullback.snd (X ↘ Spec (.of k))
         (Spec.map (CommRingCat.ofHom (algebraMap k K)))))
-    IsRationalBridge K (pullback (C := Scheme.{u}) (X ↘ Spec (.of k))
+    AlgebraicGeometry.IsRationalBridge K (Limits.pullback (C := Scheme.{u}) (X ↘ Spec (.of k))
       (Spec.map (CommRingCat.ofHom (algebraMap k K))))
       (vanishingIdeal (Closeds.closure W)) := by
   classical
   let gK : Spec (.of K) ⟶ Spec (.of k) := Spec.map (CommRingCat.ofHom (algebraMap k K))
-  let YK := pullback (X ↘ Spec (.of k)) gK
+  let YK := Limits.pullback (X ↘ Spec (.of k)) gK
   let pK : YK ⟶ X := pullback.fst (X ↘ Spec (.of k)) gK
   let _ : YK.Over (Spec (.of K)) := ⟨pullback.snd (X ↘ Spec (.of k)) gK⟩
   have : IsProper (YK ↘ Spec (.of K)) :=
@@ -544,12 +544,12 @@ theorem isRationalBridge_vanishingIdeal_component_baseChange
   have : LocallyOfFiniteType (YK ↘ Spec (.of K)) := inferInstance
   have hsqK : IsPullback pK (YK ↘ Spec (.of K)) (X ↘ Spec (.of k)) gK :=
     IsPullback.of_hasPullback _ _
-  have hXeq : Equidimensional X :=
-    equidimensional_of_isIso_globalSections_of_dimension_one k (X ↘ Spec (.of k)) hX_dimension
-  have hKeq : Equidimensional YK :=
+  have hXeq : TopologicalSpace.Equidimensional X :=
+    AlgebraicGeometry.equidimensional_of_isIso_globalSections_of_dimension_one k (X ↘ Spec (.of k)) hX_dimension
+  have hKeq : TopologicalSpace.Equidimensional YK :=
     equidimensional_pullback_spec_algebraMap k K (X ↘ Spec (.of k)) hXeq hX_dimension
   have hKdim : topologicalKrullDim YK = 1 :=
-    (topologicalKrullDim_baseChange k K pK (YK ↘ Spec (.of K)) (X ↘ Spec (.of k)) hsqK).trans
+    (AlgebraicGeometry.topologicalKrullDim_baseChange k K pK (YK ↘ Spec (.of K)) (X ↘ Spec (.of k)) hsqK).trans
       hX_dimension
   have hKnodal : HasAtWorstNodalSingularities K YK :=
     hasAtWorstNodalSingularities_baseChange k K X hXeq hX_dimension hX_nodal
@@ -558,7 +558,7 @@ theorem isRationalBridge_vanishingIdeal_component_baseChange
   have hWint := isIntegral_subscheme_vanishingIdeal_component hW
   have hWsupport : ((vanishingIdeal (Closeds.closure W)).support : Set YK) = W := by
     rw [coe_support_vanishingIdeal, Closeds.coe_closure, hWclosed.closure_eq]
-  have hWeq : Equidimensional (vanishingIdeal (Closeds.closure W)).subscheme :=
+  have hWeq : TopologicalSpace.Equidimensional (vanishingIdeal (Closeds.closure W)).subscheme :=
     equidimensional_subscheme_vanishingIdeal_component hW
   have hWdim : topologicalKrullDim (vanishingIdeal (Closeds.closure W)).subscheme = 1 :=
     topologicalKrullDim_subscheme_vanishingIdeal_component_eq_one (YK ↘ Spec (.of K))
@@ -566,7 +566,7 @@ theorem isRationalBridge_vanishingIdeal_component_baseChange
   -- the algebraic closure of `K` carries the `k`-algebra structure and the tower over `K`
   let gΩ : Spec (.of (AlgebraicClosure K)) ⟶ Spec (.of k) :=
     Spec.map (CommRingCat.ofHom (algebraMap k (AlgebraicClosure K)))
-  let YΩ := pullback (X ↘ Spec (.of k)) gΩ
+  let YΩ := Limits.pullback (X ↘ Spec (.of k)) gΩ
   let pΩ : YΩ ⟶ X := pullback.fst (X ↘ Spec (.of k)) gΩ
   let _ : YΩ.Over (Spec (.of (AlgebraicClosure K))) :=
     ⟨pullback.snd (X ↘ Spec (.of k)) gΩ⟩
@@ -575,23 +575,23 @@ theorem isRationalBridge_vanishingIdeal_component_baseChange
   have : LocallyOfFiniteType (YΩ ↘ Spec (.of (AlgebraicClosure K))) := inferInstance
   have hsqΩ : IsPullback pΩ (YΩ ↘ Spec (.of (AlgebraicClosure K))) (X ↘ Spec (.of k)) gΩ :=
     IsPullback.of_hasPullback _ _
-  have hΩeq : Equidimensional YΩ :=
+  have hΩeq : TopologicalSpace.Equidimensional YΩ :=
     equidimensional_pullback_spec_algebraMap k (AlgebraicClosure K) (X ↘ Spec (.of k))
       hXeq hX_dimension
   have hΩdim : topologicalKrullDim YΩ = 1 :=
-    (topologicalKrullDim_baseChange k (AlgebraicClosure K) pΩ
+    (AlgebraicGeometry.topologicalKrullDim_baseChange k (AlgebraicClosure K) pΩ
       (YΩ ↘ Spec (.of (AlgebraicClosure K))) (X ↘ Spec (.of k)) hsqΩ).trans hX_dimension
   have hΩnodal : HasAtWorstNodalSingularities (AlgebraicClosure K) YΩ :=
     hasAtWorstNodalSingularities_baseChange k (AlgebraicClosure K) X hXeq hX_dimension hX_nodal
   -- the comparison `X_Ω ⟶ X_K`
-  let b : YΩ ⟶ YK := baseChangeComparison k K (AlgebraicClosure K) X (X ↘ Spec (.of k))
+  let b : YΩ ⟶ YK := AlgebraicGeometry.baseChangeComparison k K (AlgebraicClosure K) X (X ↘ Spec (.of k))
   have hb : IsPullback b (YΩ ↘ Spec (.of (AlgebraicClosure K))) (YK ↘ Spec (.of K))
       (Spec.map (CommRingCat.ofHom (algebraMap K (AlgebraicClosure K)))) :=
-    isPullback_baseChangeComparison k K (AlgebraicClosure K) X (X ↘ Spec (.of k))
+    AlgebraicGeometry.isPullback_baseChangeComparison k K (AlgebraicClosure K) X (X ↘ Spec (.of k))
   have hbp : b ≫ pK = pΩ :=
-    baseChangeComparison_comp_fst k K (AlgebraicClosure K) X (X ↘ Spec (.of k))
+    AlgebraicGeometry.baseChangeComparison_comp_fst k K (AlgebraicClosure K) X (X ↘ Spec (.of k))
   -- the inverse image of the component in `X_Ω` is the reduced structure on `b ⁻¹' W`
-  have : GeometricallyReduced ((vanishingIdeal (Closeds.closure W)).subschemeι ≫
+  have : AlgebraicGeometry.GeometricallyReduced ((vanishingIdeal (Closeds.closure W)).subschemeι ≫
       (YK ↘ Spec (.of K))) :=
     geometricallyReduced_vanishingIdeal_component (k := K) (X := YK) hKeq hKdim hKnodal hW
   have hWpb : IsPullback
@@ -601,10 +601,10 @@ theorem isRationalBridge_vanishingIdeal_component_baseChange
         (YΩ ↘ Spec (.of (AlgebraicClosure K))))
       ((vanishingIdeal (Closeds.closure W)).subschemeι ≫ (YK ↘ Spec (.of K)))
       (Spec.map (CommRingCat.ofHom (algebraMap K (AlgebraicClosure K)))) :=
-    isPullback_subschemeι_comp b (YΩ ↘ Spec (.of (AlgebraicClosure K))) (YK ↘ Spec (.of K))
+    AlgebraicGeometry.isPullback_subschemeι_comp b (YΩ ↘ Spec (.of (AlgebraicClosure K))) (YK ↘ Spec (.of K))
       (Spec.map (CommRingCat.ofHom (algebraMap K (AlgebraicClosure K)))) hb
       (vanishingIdeal (Closeds.closure W))
-  have hredΩ : IsReduced ((vanishingIdeal (Closeds.closure W)).comap b).subscheme :=
+  have hredΩ : AlgebraicGeometry.IsReduced ((vanishingIdeal (Closeds.closure W)).comap b).subscheme :=
     GeometricallyReduced.geometrically_isReduced
       (Spec.map (CommRingCat.ofHom (algebraMap K (AlgebraicClosure K)))) _ _ hWpb
   have hsuppΩ : ((vanishingIdeal (Closeds.closure W)).comap b).support
@@ -615,7 +615,7 @@ theorem isRationalBridge_vanishingIdeal_component_baseChange
       (hWclosed.preimage b.continuous).closure_eq]
   have hcomapΩ : vanishingIdeal (Closeds.closure (b.base ⁻¹' W))
       = (vanishingIdeal (Closeds.closure W)).comap b :=
-    (Scheme.IdealSheafData.eq_vanishingIdeal_of_isReduced_subscheme _ _ hsuppΩ).symm
+    (AlgebraicGeometry.Scheme.IdealSheafData.eq_vanishingIdeal_of_isReduced_subscheme _ _ hsuppΩ).symm
   -- `b ⁻¹' W` lies inside the inverse image of the bridge
   have hpreimage : b.base ⁻¹' W ⊆ ((C.comap pΩ).support : Set YΩ) := by
     intro y hy
@@ -630,22 +630,22 @@ theorem isRationalBridge_vanishingIdeal_component_baseChange
       (hWclosed.preimage b.continuous).closure_eq]
     exact hpreimage
   -- the inverse image of the bridge in `X_Ω`
-  have hIredΩ : IsReduced (C.comap pΩ).subscheme :=
+  have hIredΩ : AlgebraicGeometry.IsReduced (C.comap pΩ).subscheme :=
     isReduced_subscheme_comap_baseChange_of_isRationalBridge k (AlgebraicClosure K) X
       hX_dimension hX_nodal hC
-  have hIeqΩ : Equidimensional (C.comap pΩ).subscheme :=
+  have hIeqΩ : TopologicalSpace.Equidimensional (C.comap pΩ).subscheme :=
     equidimensional_subscheme_comap_baseChange_of_isRationalBridge k (AlgebraicClosure K) X
       hX_dimension hC
   have hIdimΩ : topologicalKrullDim (C.comap pΩ).subscheme = 1 :=
     topologicalKrullDim_subscheme_comap_baseChange_of_isRationalBridge_eq_one k
       (AlgebraicClosure K) X hX_dimension hC
   have hIgenusΩ :
-      genus ((C.comap pΩ).subschemeι ≫ (YΩ ↘ Spec (.of (AlgebraicClosure K)))) = 0 :=
+      AlgebraicGeometry.genus ((C.comap pΩ).subschemeι ≫ (YΩ ↘ Spec (.of (AlgebraicClosure K)))) = 0 :=
     genus_subschemeι_comap_baseChange_of_isRationalBridge_eq_zero k (AlgebraicClosure K) X hC
   -- the reduced structure on `b ⁻¹' W` is a one-dimensional subcurve of genus zero
-  have : IsReduced (vanishingIdeal (Closeds.closure (b.base ⁻¹' W))).subscheme :=
-    Scheme.IdealSheafData.isReduced_subscheme_vanishingIdeal _
-  have hJeqΩ : Equidimensional
+  have : AlgebraicGeometry.IsReduced (vanishingIdeal (Closeds.closure (b.base ⁻¹' W))).subscheme :=
+    AlgebraicGeometry.Scheme.IdealSheafData.isReduced_subscheme_vanishingIdeal _
+  have hJeqΩ : TopologicalSpace.Equidimensional
       (vanishingIdeal (Closeds.closure (b.base ⁻¹' W))).subscheme := by
     rw [hcomapΩ]
     exact TopologicalSpace.Equidimensional.of_homeomorph hWpb.isoPullback.hom.homeomorph
@@ -654,30 +654,30 @@ theorem isRationalBridge_vanishingIdeal_component_baseChange
   have hJdimΩ : topologicalKrullDim
       (vanishingIdeal (Closeds.closure (b.base ⁻¹' W))).subscheme = 1 := by
     rw [hcomapΩ]
-    exact (topologicalKrullDim_baseChange K (AlgebraicClosure K) _ _
+    exact (AlgebraicGeometry.topologicalKrullDim_baseChange K (AlgebraicClosure K) _ _
       ((vanishingIdeal (Closeds.closure W)).subschemeι ≫ (YK ↘ Spec (.of K))) hWpb).trans hWdim
-  have hJgenusΩ : genus ((vanishingIdeal (Closeds.closure (b.base ⁻¹' W))).subschemeι ≫
+  have hJgenusΩ : AlgebraicGeometry.genus ((vanishingIdeal (Closeds.closure (b.base ⁻¹' W))).subschemeι ≫
       (YΩ ↘ Spec (.of (AlgebraicClosure K)))) = 0 :=
     genus_eq_zero_of_support_subset (k := AlgebraicClosure K) (X := YΩ) hΩeq hΩdim hΩnodal
       (C.comap pΩ) hIeqΩ hIdimΩ hIgenusΩ (vanishingIdeal (Closeds.closure (b.base ⁻¹' W)))
       hJeqΩ hJdimΩ hΩsub
   -- the bookkeeping identity at the algebraic closure
-  have : IsNoetherian YΩ := isNoetherian_of_isProper_field (YΩ ↘ Spec (.of (AlgebraicClosure K)))
+  have : AlgebraicGeometry.IsNoetherian YΩ := isNoetherian_of_isProper_field (YΩ ↘ Spec (.of (AlgebraicClosure K)))
   obtain ⟨Λ, hΛ⟩ := exists_finset_mem_iff_irreducibleComponents_subset
     ((vanishingIdeal (Closeds.closure (b.base ⁻¹' W))).support : Set YΩ)
   have hZcomp : ∀ Z ∈ Λ, Z ∈ irreducibleComponents (YΩ : Type u) :=
     fun Z hZ => ((hΛ Z).mp hZ).1
   have hZsub : ∀ Z ∈ Λ, Z ⊆ ((C.comap pΩ).support : Set YΩ) :=
     fun Z hZ => (((hΛ Z).mp hZ).2).trans hΩsub
-  have hZred : ∀ Z ∈ Λ, IsReduced (vanishingIdeal (Closeds.closure Z)).subscheme :=
-    fun Z _ => Scheme.IdealSheafData.isReduced_subscheme_vanishingIdeal _
-  have hZeq : ∀ Z ∈ Λ, Equidimensional (vanishingIdeal (Closeds.closure Z)).subscheme :=
+  have hZred : ∀ Z ∈ Λ, AlgebraicGeometry.IsReduced (vanishingIdeal (Closeds.closure Z)).subscheme :=
+    fun Z _ => AlgebraicGeometry.Scheme.IdealSheafData.isReduced_subscheme_vanishingIdeal _
+  have hZeq : ∀ Z ∈ Λ, TopologicalSpace.Equidimensional (vanishingIdeal (Closeds.closure Z)).subscheme :=
     fun Z hZ => equidimensional_subscheme_vanishingIdeal_component (hZcomp Z hZ)
   have hZdim : ∀ Z ∈ Λ,
       topologicalKrullDim (vanishingIdeal (Closeds.closure Z)).subscheme = 1 :=
     fun Z hZ => topologicalKrullDim_subscheme_vanishingIdeal_component_eq_one
       (YΩ ↘ Spec (.of (AlgebraicClosure K))) hΩeq hΩdim (hZcomp Z hZ)
-  have hZgenus : ∀ Z ∈ Λ, genus ((vanishingIdeal (Closeds.closure Z)).subschemeι ≫
+  have hZgenus : ∀ Z ∈ Λ, AlgebraicGeometry.genus ((vanishingIdeal (Closeds.closure Z)).subschemeι ≫
       (YΩ ↘ Spec (.of (AlgebraicClosure K)))) = 0 := by
     intro Z hZ
     have := hZred Z hZ
@@ -687,13 +687,13 @@ theorem isRationalBridge_vanishingIdeal_component_baseChange
     rw [coe_support_vanishingIdeal, Closeds.coe_closure, hZclosed.closure_eq]
     exact hZsub Z hZ
   have hZtwo : ∀ Z ∈ Λ, Module.finrank (AlgebraicClosure K)
-      (structureSheafCohomology ((vanishingIdeal (Closeds.closure Z) ⊔
-        complementaryCurveIdeal (vanishingIdeal (Closeds.closure Z))).subschemeι ≫
+      (AlgebraicGeometry.structureSheafCohomology ((vanishingIdeal (Closeds.closure Z) ⊔
+        AlgebraicGeometry.complementaryCurveIdeal (vanishingIdeal (Closeds.closure Z))).subschemeι ≫
           (YΩ ↘ Spec (.of (AlgebraicClosure K)))) 0) = 2 :=
     fun Z hZ => finrank_sup_complementaryCurveIdeal_component_eq_two_of_isRationalBridge k
       (AlgebraicClosure K) X hX_dimension hX_nodal C hC Z (hZcomp Z hZ) (hZsub Z hZ)
   have hZone : ∀ Z ∈ Λ, Module.finrank (AlgebraicClosure K)
-      (structureSheafCohomology ((vanishingIdeal (Closeds.closure Z)).subschemeι ≫
+      (AlgebraicGeometry.structureSheafCohomology ((vanishingIdeal (Closeds.closure Z)).subschemeι ≫
         (YΩ ↘ Spec (.of (AlgebraicClosure K)))) 0) = 1 :=
     fun Z hZ => finrank_structureSheafCohomology_zero_vanishingIdeal_component_eq_one
       (k := AlgebraicClosure K) (X := YΩ) hΩeq hΩdim hΩnodal (hZcomp Z hZ)
@@ -702,33 +702,33 @@ theorem isRationalBridge_vanishingIdeal_component_baseChange
     Λ hΛ hZred hZeq hZdim hJgenusΩ hZgenus
   rw [Finset.sum_congr rfl hZtwo, Finset.sum_congr rfl hZone, Finset.sum_const, Finset.sum_const,
     smul_eq_mul, smul_eq_mul, mul_one] at hsum
-  have hΩtwice : Module.finrank (AlgebraicClosure K) (structureSheafCohomology
+  have hΩtwice : Module.finrank (AlgebraicClosure K) (AlgebraicGeometry.structureSheafCohomology
         ((vanishingIdeal (Closeds.closure (b.base ⁻¹' W)) ⊔
-          complementaryCurveIdeal (vanishingIdeal (Closeds.closure (b.base ⁻¹' W)))).subschemeι ≫
+          AlgebraicGeometry.complementaryCurveIdeal (vanishingIdeal (Closeds.closure (b.base ⁻¹' W)))).subschemeι ≫
           (YΩ ↘ Spec (.of (AlgebraicClosure K)))) 0)
-      = 2 * Module.finrank (AlgebraicClosure K) (structureSheafCohomology
+      = 2 * Module.finrank (AlgebraicClosure K) (AlgebraicGeometry.structureSheafCohomology
         ((vanishingIdeal (Closeds.closure (b.base ⁻¹' W))).subschemeι ≫
           (YΩ ↘ Spec (.of (AlgebraicClosure K)))) 0) := by
     omega
   -- descend both sides to `K`
-  have hdeltaK : Module.finrank (AlgebraicClosure K) (structureSheafCohomology
+  have hdeltaK : Module.finrank (AlgebraicClosure K) (AlgebraicGeometry.structureSheafCohomology
         ((vanishingIdeal (Closeds.closure (b.base ⁻¹' W)) ⊔
-          complementaryCurveIdeal (vanishingIdeal (Closeds.closure (b.base ⁻¹' W)))).subschemeι ≫
+          AlgebraicGeometry.complementaryCurveIdeal (vanishingIdeal (Closeds.closure (b.base ⁻¹' W)))).subschemeι ≫
           (YΩ ↘ Spec (.of (AlgebraicClosure K)))) 0)
-      = Module.finrank K (structureSheafCohomology
+      = Module.finrank K (AlgebraicGeometry.structureSheafCohomology
         ((vanishingIdeal (Closeds.closure W) ⊔
-          complementaryCurveIdeal (vanishingIdeal (Closeds.closure W))).subschemeι ≫
+          AlgebraicGeometry.complementaryCurveIdeal (vanishingIdeal (Closeds.closure W))).subschemeι ≫
             (YK ↘ Spec (.of K))) 0) :=
-    finrank_structureSheafCohomology_zero_sup_complementaryCurveIdeal_comap K
+    AlgebraicGeometry.finrank_structureSheafCohomology_zero_sup_complementaryCurveIdeal_comap K
       (AlgebraicClosure K) (YK ↘ Spec (.of K)) b (YΩ ↘ Spec (.of (AlgebraicClosure K)))
       hb W hWclosed hredΩ
-  have hzeroK : Module.finrank (AlgebraicClosure K) (structureSheafCohomology
+  have hzeroK : Module.finrank (AlgebraicClosure K) (AlgebraicGeometry.structureSheafCohomology
         ((vanishingIdeal (Closeds.closure (b.base ⁻¹' W))).subschemeι ≫
           (YΩ ↘ Spec (.of (AlgebraicClosure K)))) 0)
-      = Module.finrank K (structureSheafCohomology
+      = Module.finrank K (AlgebraicGeometry.structureSheafCohomology
         ((vanishingIdeal (Closeds.closure W)).subschemeι ≫ (YK ↘ Spec (.of K))) 0) := by
     rw [hcomapΩ]
-    exact finrank_structureSheafCohomology_zero_comap_baseChange K (AlgebraicClosure K)
+    exact AlgebraicGeometry.finrank_structureSheafCohomology_zero_comap_baseChange K (AlgebraicClosure K)
       (YK ↘ Spec (.of K)) b (YΩ ↘ Spec (.of (AlgebraicClosure K))) hb
       (vanishingIdeal (Closeds.closure W))
   rw [hdeltaK, hzeroK] at hΩtwice
@@ -744,21 +744,21 @@ theorem isRationalBridge_vanishingIdeal_component_baseChange
     RingHom.Finite.comp (finite_appTop_of_universallyClosed K
         ((vanishingIdeal (Closeds.closure W)).subschemeι ≫ (YK ↘ Spec (.of K))))
       (Scheme.ΓSpecIso (.of K)).symm.commRingCatIsoToRingEquiv.finite
-  have hpos : 0 < Module.finrank K (structureSheafCohomology
+  have hpos : 0 < Module.finrank K (AlgebraicGeometry.structureSheafCohomology
       ((vanishingIdeal (Closeds.closure W)).subschemeι ≫ (YK ↘ Spec (.of K))) 0) := by
-    rw [finrank_structureSheafCohomology_zero_eq_finrank_globalSections K
+    rw [AlgebraicGeometry.finrank_structureSheafCohomology_zero_eq_finrank_globalSections K
       ((vanishingIdeal (Closeds.closure W)).subschemeι ≫ (YK ↘ Spec (.of K)))]
     exact Module.finrank_pos
   let : Algebra Γ((vanishingIdeal (Closeds.closure W)).subscheme, ⊤)
-      Γ((intersectionWithComplementaryCurveIdeal
+      Γ((AlgebraicGeometry.intersectionWithComplementaryCurveIdeal
         (vanishingIdeal (Closeds.closure W))).subscheme, ⊤) :=
     (Scheme.IdealSheafData.inclusion (le_sup_left :
-      vanishingIdeal (Closeds.closure W) ≤ intersectionWithComplementaryCurveIdeal
+      vanishingIdeal (Closeds.closure W) ≤ AlgebraicGeometry.intersectionWithComplementaryCurveIdeal
         (vanishingIdeal (Closeds.closure W)))).appTop.hom.toAlgebra
-  have htower := finrank_structureSheafCohomology_zero_intersection_eq_mul
+  have htower := AlgebraicGeometry.finrank_structureSheafCohomology_zero_intersection_eq_mul
     (YK ↘ Spec (.of K)) (vanishingIdeal (Closeds.closure W))
   have hrel : Module.finrank Γ((vanishingIdeal (Closeds.closure W)).subscheme, ⊤)
-      Γ((intersectionWithComplementaryCurveIdeal
+      Γ((AlgebraicGeometry.intersectionWithComplementaryCurveIdeal
         (vanishingIdeal (Closeds.closure W))).subscheme, ⊤) = 2 := by
     refine Nat.eq_of_mul_eq_mul_left hpos ?_
     rw [← htower, hΩtwice, Nat.mul_comm]
@@ -769,13 +769,13 @@ theorem isRationalBridge_vanishingIdeal_component_baseChange
     by_contra hU
     have : IsEmpty U.toScheme := ⟨fun x => hU ⟨x.val, x.property⟩⟩
     obtain ⟨z⟩ : Nonempty u.image := by
-      simpa [u, U, complementaryCurve] using hC.complementaryCurve_nonempty
+      simpa [u, U, AlgebraicGeometry.complementaryCurve] using hC.complementaryCurve_nonempty
     have hz := (IsDominant.denseRange : DenseRange u.toImage.base) z
     simp [Set.range_eq_empty] at hz
   have hsurj : Surjective pK :=
     MorphismProperty.of_isPullback hsqK.flip
       (⟨fun _ => ⟨IsLocalRing.closedPoint K, Subsingleton.elim _ _⟩⟩ : Surjective gK)
-  have hWcomp : Nonempty (complementaryCurve (vanishingIdeal (Closeds.closure W))) := by
+  have hWcomp : Nonempty (AlgebraicGeometry.complementaryCurve (vanishingIdeal (Closeds.closure W))) := by
     obtain ⟨x, hx⟩ := hXcomp
     obtain ⟨y, hy⟩ := hsurj.surj x
     refine ⟨(Scheme.Opens.ι (vanishingIdeal (Closeds.closure W)).support.compl).toImage
@@ -788,13 +788,13 @@ theorem isRationalBridge_vanishingIdeal_component_baseChange
     rw [hy] at hxy
     exact hx hxy
   -- the genus of the component is zero
-  have hWgenusK : genus ((vanishingIdeal (Closeds.closure W)).subschemeι ≫
+  have hWgenusK : AlgebraicGeometry.genus ((vanishingIdeal (Closeds.closure W)).subschemeι ≫
       (YK ↘ Spec (.of K))) = 0 := by
-    rw [← genus_baseChange K (AlgebraicClosure K) _ _
+    rw [← AlgebraicGeometry.genus_baseChange K (AlgebraicClosure K) _ _
       ((vanishingIdeal (Closeds.closure W)).subschemeι ≫ (YK ↘ Spec (.of K))) hWpb, ← hcomapΩ]
     exact hJgenusΩ
-  have hWgenus : genus (vanishingIdeal (Closeds.closure W)).subscheme.toSpecΓ = 0 :=
-    genus_toSpecΓ_eq_zero_of_genus_eq_zero K
+  have hWgenus : AlgebraicGeometry.genus (vanishingIdeal (Closeds.closure W)).subscheme.toSpecΓ = 0 :=
+    AlgebraicGeometry.genus_toSpecΓ_eq_zero_of_genus_eq_zero K
       ((vanishingIdeal (Closeds.closure W)).subschemeι ≫ (YK ↘ Spec (.of K))) hWgenusK
   exact ⟨hWint, by rwa [hWsupport], hWcomp, hrel, hWgenus⟩
 
@@ -839,13 +839,13 @@ reducible (`Stacks.Curves.DegenerateConic.not_exists_iso_sigma_isRationalBridge_
 Proved here at the tag's own hypotheses, for every field extension K/k, with disjoint union
 replaced by union: C_K is the scheme-theoretic union of finitely many rational bridges of X_K,
 the reduced irreducible components of X_K over C."]
-theorem exists_finset_isRationalBridge_baseChange
+theorem _root_.Stacks.AlgebraicGeometry.exists_finset_isRationalBridge_baseChange
     (k K : Type u) [Field k] [Field K] [Algebra k K]
     (X : Scheme.{u}) [X.Over (Spec (.of k))] [IsProper (X ↘ Spec (.of k))]
     (hdim : topologicalKrullDim X = 1)
     [IsIso ((Scheme.ΓSpecIso (.of k)).inv ≫ (X ↘ Spec (.of k)).appTop)]
     (hnodal : Stacks.Curves.HasAtWorstNodalSingularities k X)
-    (C : X.IdealSheafData) (hC : IsRationalBridge k X C) :
+    (C : X.IdealSheafData) (hC : Stacks.AlgebraicGeometry.IsRationalBridge k X C) :
     letI : (pullback (C := Scheme.{u}) (X ↘ Spec (.of k))
         (Spec.map (CommRingCat.ofHom (algebraMap k K))) : Scheme.{u}).Over (Spec (.of K)) :=
       ⟨pullback.snd _ _⟩
@@ -855,7 +855,7 @@ theorem exists_finset_isRationalBridge_baseChange
         (Spec.map (CommRingCat.ofHom (algebraMap k K)))))
     ∃ Λ : Finset (Set (pullback (C := Scheme.{u}) (X ↘ Spec (.of k))
         (Spec.map (CommRingCat.ofHom (algebraMap k K))) : Scheme.{u})),
-      (∀ Z ∈ Λ, IsRationalBridge K (pullback (C := Scheme.{u}) (X ↘ Spec (.of k))
+      (∀ Z ∈ Λ, Stacks.AlgebraicGeometry.IsRationalBridge K (pullback (C := Scheme.{u}) (X ↘ Spec (.of k))
           (Spec.map (CommRingCat.ofHom (algebraMap k K))))
           (Scheme.IdealSheafData.vanishingIdeal
             (TopologicalSpace.Closeds.closure Z))) ∧
@@ -873,17 +873,17 @@ theorem exists_finset_isRationalBridge_baseChange
     change IsProper (pullback.snd (X ↘ Spec (.of k)) gK); infer_instance
   have : LocallyOfFiniteType (YK ↘ Spec (.of K)) := inferInstance
   have hsqK : IsPullback pK sK (X ↘ Spec (.of k)) gK := IsPullback.of_hasPullback _ _
-  have hXeq : TopologicalSpace.Equidimensional X :=
-    equidimensional_of_isIso_globalSections_of_dimension_one k (X ↘ Spec (.of k)) hdim
-  have hKeq : TopologicalSpace.Equidimensional YK :=
+  have hXeq : Stacks.TopologicalSpace.Equidimensional X :=
+    Stacks.AlgebraicGeometry.equidimensional_of_isIso_globalSections_of_dimension_one k (X ↘ Spec (.of k)) hdim
+  have hKeq : Stacks.TopologicalSpace.Equidimensional YK :=
     Stacks.Curves.equidimensional_pullback_spec_algebraMap k K (X ↘ Spec (.of k)) hXeq hdim
   have hKdim : topologicalKrullDim YK = 1 :=
-    (topologicalKrullDim_baseChange k K pK sK (X ↘ Spec (.of k)) hsqK).trans hdim
+    (Stacks.AlgebraicGeometry.topologicalKrullDim_baseChange k K pK sK (X ↘ Spec (.of k)) hsqK).trans hdim
   have hKnodal : Stacks.Curves.HasAtWorstNodalSingularities K YK :=
     Stacks.Curves.hasAtWorstNodalSingularities_baseChange k K X hXeq hdim hnodal
   have hIred : IsReduced (C.comap pK).subscheme :=
     Stacks.Curves.isReduced_subscheme_comap_baseChange_of_isRationalBridge k K X hdim hnodal hC
-  have hIeq : TopologicalSpace.Equidimensional (C.comap pK).subscheme :=
+  have hIeq : Stacks.TopologicalSpace.Equidimensional (C.comap pK).subscheme :=
     Stacks.Curves.equidimensional_subscheme_comap_baseChange_of_isRationalBridge k K X hdim hC
   have hIdim : topologicalKrullDim (C.comap pK).subscheme = 1 :=
     Stacks.Curves.topologicalKrullDim_subscheme_comap_baseChange_of_isRationalBridge_eq_one k K X

@@ -91,7 +91,7 @@ theorem isInvertible_tensorPowerNegOne (X : Scheme.{u}) (L : X.Modules)
 [Stacks, Tag 01CU], for the tensor product `Scheme.Modules.tensorObj`. -/
 def tensorObjTensorPowerNegOneIso (X : Scheme.{u}) (L : X.Modules)
     [hL : AlgebraicGeometry.SheafOfModules.IsInvertible X.sheaf.obj X.ringCatSheaf.property L] :
-    Scheme.Modules.tensorObj L
+    AlgebraicGeometry.Scheme.Modules.tensorObj L
         (Stacks.SheafOfModules.TensorPower.tensorPower X.presheaf
           (isSheaf_structureRingPresheaf X) L (-1)) ≅
       SheafOfModules.unit X.ringCatSheaf :=
@@ -112,7 +112,7 @@ theorem firstChernClassCapChow_eq_neg_of_tensorObj_iso_unit (C : ChowSituation.{
     {X : Scheme.{u}} (q : X ⟶ C.S) [LocallyOfFiniteType q] (k : ℤ) (L M : X.Modules)
     [AlgebraicGeometry.SheafOfModules.IsInvertible X.sheaf.obj X.ringCatSheaf.property L]
     [AlgebraicGeometry.SheafOfModules.IsInvertible X.sheaf.obj X.ringCatSheaf.property M]
-    (e : Scheme.Modules.tensorObj L M ≅ SheafOfModules.unit X.ringCatSheaf)
+    (e : AlgebraicGeometry.Scheme.Modules.tensorObj L M ≅ SheafOfModules.unit X.ringCatSheaf)
     (α : chowGroup C q (k + 1)) :
     firstChernClassCapChow C k q M α = -firstChernClassCapChow C k q L α :=
   congrFun (congrArg DFunLike.coe (firstChernClassCapOnChow_eq_neg_of_tensorObj_iso_unit C q k L M

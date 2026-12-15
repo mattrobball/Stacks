@@ -45,15 +45,17 @@ families of curves it needs the boundedness argument of the proof of Stacks 0DSQ
 * [Stacks Project, Tag 042V](https://stacks.math.columbia.edu/tag/042V)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u w
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **The isomorphism spaces of an algebraic full subcategory are those of the ambient stack.**
 For objects `x`, `y` over `U` of a full subcategory of an algebraic stack `𝒳` which is itself an
@@ -69,18 +71,18 @@ def isomSpaceFullSubcategoryIso (𝒳 : AlgebraicStacks.{u, w} B S hS)
     (fullSubcategoryAlgebraicStack 𝒳 Q hQ).val.isFiberedInGroupoids.isFibered
   letI : 𝒳.val.val.p.IsFibered := 𝒳.val.isFiberedInGroupoids.isFibered
   let ι := (fullSubcategoryInclusion 𝒳 Q hQ).hom.hom
-  have hF : Functor.IsFibredOneMorphism (fullSubcategoryAlgebraicStack 𝒳 Q hQ).val.val.p
+  have hF : CategoryTheory.Functor.IsFibredOneMorphism (fullSubcategoryAlgebraicStack 𝒳 Q hQ).val.val.p
       𝒳.val.val.p ι.toFunctor :=
     { comp_eq := ι.w
       map_isStronglyCartesian := fun f _ _ φ _ => by
         have : 𝒳.val.val.p.IsHomLift f (ι.toFunctor.map φ) :=
-          Functor.isHomLift_map_of_comp_eq (p := (fullSubcategoryAlgebraicStack 𝒳 Q hQ).val.val.p)
+          CategoryTheory.Functor.isHomLift_map_of_comp_eq (p := (fullSubcategoryAlgebraicStack 𝒳 Q hQ).val.val.p)
             ι.w f φ
         exact 𝒳.val.isFiberedInGroupoids.isStronglyCartesian_homLift f (ι.toFunctor.map φ) }
-  let e : (fullSubcategoryAlgebraicStack 𝒳 Q hQ).val.val.p.isomPresheaf x y ⋙
-      uliftFunctor.{u, u} ≅ 𝒳.val.val.p.isomPresheaf
-        ((Functor.fiberFunctorOfCompEq hF.comp_eq U).obj x)
-        ((Functor.fiberFunctorOfCompEq hF.comp_eq U).obj y) :=
+  let e : (CategoryTheory.Functor.isomPresheaf (fullSubcategoryAlgebraicStack 𝒳 Q hQ).val.val.p x y) ⋙
+      uliftFunctor.{u, u} ≅ (CategoryTheory.Functor.isomPresheaf 𝒳.val.val.p
+        ((CategoryTheory.Functor.fiberFunctorOfCompEq hF.comp_eq U).obj x)
+        ((CategoryTheory.Functor.fiberFunctorOfCompEq hF.comp_eq U).obj y)) :=
     liftedIsomPresheafIso hF (fullSubcategoryAlgebraicStack 𝒳 Q hQ).val.isFiberedInGroupoids
       𝒳.val.isFiberedInGroupoids x y
   Functor.isoWhiskerLeft _ ((Functor.rightUnitor _).symm ≪≫
@@ -95,17 +97,18 @@ theorem prop_relocalizeToYoneda_isomSpace_fullSubcategory_iff
     (𝒳 : AlgebraicStacks.{u, w} B S hS) (Q : ObjectProperty 𝒳.val.val.obj)
     (hQ : IsAlgebraicStack.{u, w} B S hS (fullSubcategoryBased 𝒳 Q))
     (U : BigFppfOver B S hS) (x y : (fullSubcategoryAlgebraicStack 𝒳 Q hQ).val.val.p.Fiber U) :
-    P (OverShriek.relocalizeToYoneda U.hom
+    P (CategoryTheory.OverShriek.relocalizeToYoneda U.hom
         (isomSpace B S hS (fullSubcategoryAlgebraicStack 𝒳 Q hQ).val U x y)) ↔
-      P (OverShriek.relocalizeToYoneda U.hom
+      P (CategoryTheory.OverShriek.relocalizeToYoneda U.hom
         (isomSpace B S hS 𝒳.val U ⟨x.val.obj, x.property⟩ ⟨y.val.obj, y.property⟩)) := by
-  rw [← OverShriek.relocalizePresheafFunctor_map_comp_relocalizeToYoneda U.hom
+  rw [← CategoryTheory.OverShriek.relocalizePresheafFunctor_map_comp_relocalizeToYoneda U.hom
     (isomSpaceFullSubcategoryIso B S hS 𝒳 Q hQ U x y).hom]
   exact P.cancel_left_of_respectsIso _ _
 
 end AlgebraicGeometry.Stack
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 variable (B : BigFppfSite.{u}) (hZ : B.Contains integerBase)
   (h : Stack.IsAlgebraicStack.{u, w} B integerBase hZ (curvesFiberedCategory B hZ).val)
@@ -121,7 +124,7 @@ theorem isQuasiSeparated_curvesSmallOpenSubstack_of_isQuasiCompact_isomSpace
     (hqc : ∀ {U : BigFppfOver B integerBase hZ} (y₁ y₂ : (curvesSmall B hZ).val.p.Fiber U),
       P (ShrinkHoms.fromShrinkHoms y₁.val : CurveFamily B hZ) →
       P (ShrinkHoms.fromShrinkHoms y₂.val : CurveFamily B hZ) →
-      Space.IsQuasiCompact B integerBase hZ (OverShriek.relocalizeToYoneda U.hom
+      Space.IsQuasiCompact B integerBase hZ (CategoryTheory.OverShriek.relocalizeToYoneda U.hom
         (Stack.isomSpace B integerBase hZ (curvesSmall B hZ) U y₁ y₂))) :
     Stack.AlgebraicStacks.IsQuasiSeparated B integerBase hZ
       ((curvesSmallOpenSubstack B hZ h hP).inclusion ≫
@@ -175,3 +178,4 @@ theorem isQuasiSeparated_curvesSmallOpenSubstack_of_isQuasiCompact
 end AlgebraicGeometry
 
 end
+end Stacks

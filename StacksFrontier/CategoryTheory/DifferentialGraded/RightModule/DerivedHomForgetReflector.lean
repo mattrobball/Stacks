@@ -58,18 +58,19 @@ argument is the universe of the objects, so for `C = Comp^dg(A)` it forces the c
 * [Stacks Project, Tag 09LK](https://stacks.math.columbia.edu/tag/09LK)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
 namespace DGCategory.RightModule
 
 universe w v
 
-open CategoryTheory CochainComplex
+open _root_.CategoryTheory _root_.CochainComplex
 
 variable (A : Type) [Category.{0} A] [Abelian A] [HasDerivedCategory.{v} A]
   (K : CochainComplex A ℤ) [HasDerivedCategory.{w} (ModuleCat.{0} ℤ)]
-  (h : (CochainComplex.homToDerivedCategoryForget A K).IsRightDerivable
-    (HomotopyCategory.quasiIso A (ComplexShape.up ℤ)))
+  (h : (CategoryTheory.Functor.IsRightDerivable (CochainComplex.homToDerivedCategoryForget A K)
+    (HomotopyCategory.quasiIso A (ComplexShape.up ℤ))))
 
 /-- **The junction of steps 1 and 2 of [Stacks, Tag 09LK] with step 3, at the differential graded
 Yoneda functor.** Let `A` be an abelian category with morphisms and objects in `Type 0`, let `K`
@@ -116,3 +117,4 @@ theorem exists_isIso_derivedHomForgetComparison_of_yonedaHomotopyFunctor {ι : T
 end DGCategory.RightModule
 
 end
+end Stacks

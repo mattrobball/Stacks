@@ -127,13 +127,15 @@ is an instance hypothesis on both.
 * [Stacks Project, Tag 05MS](https://stacks.math.columbia.edu/tag/05MS)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe w' w u
 
 namespace AlgebraicGeometry.FreeAtGenericPointsSituation
+open scoped _root_.AlgebraicGeometry
 
 variable (D : FreeAtGenericPointsSituation.{u}) (p : ℕ)
 
@@ -141,11 +143,11 @@ variable (D : FreeAtGenericPointsSituation.{u}) (p : ℕ)
 generic-point freeness condition: the condition holds over a scheme over the base as soon as it
 holds over every member of one fpqc covering sieve of it. -/
 theorem freeAtGenericPointsFunctor_isSheaf_fpqc_iff :
-    Presheaf.IsSheaf (Scheme.fpqcTopology.over D.S) (D.freeAtGenericPointsFunctor p) ↔
-      ∀ (T : Over D.S) (S : Sieve T), S ∈ (Scheme.fpqcTopology.over D.S) T →
+    Presheaf.IsSheaf (AlgebraicGeometry.Scheme.fpqcTopology.over D.S) (D.freeAtGenericPointsFunctor p) ↔
+      ∀ (T : Over D.S) (S : Sieve T), S ∈ (AlgebraicGeometry.Scheme.fpqcTopology.over D.S) T →
         (∀ ⦃T' : Over D.S⦄ (g : T' ⟶ T), S.arrows g → D.Condition p T') → D.Condition p T := by
   have := D.subsingleton_freeAtGenericPointsFunctor_obj p
-  rw [Presheaf.isSheaf_iff_nonempty_of_subsingleton]
+  rw [CategoryTheory.Presheaf.isSheaf_iff_nonempty_of_subsingleton]
   exact ⟨fun h T S hS hloc ↦ (h T S hS fun _ g hg ↦ ⟨⟨⟨hloc g hg⟩⟩⟩).some.down.down,
     fun h T S hS hne ↦ ⟨⟨⟨h T S hS fun _ g hg ↦ (hne g hg).some.down.down⟩⟩⟩⟩
 
@@ -156,19 +158,19 @@ the first clause of Stacks 05MS. The hypothesis is that clause, so this is a ref
 it and not a proof of it. -/
 theorem freeAtGenericPointsFunctor_isSheaf_fpqc_of_fpqcCover
     (h : ∀ (T : Over D.S)
-      (𝒰 : Precoverage.ZeroHypercover.{u + 1} Scheme.fpqcPrecoverage T.left),
+      (𝒰 : Precoverage.ZeroHypercover.{u + 1} AlgebraicGeometry.Scheme.fpqcPrecoverage T.left),
       (∀ i, D.Condition p (Over.mk (𝒰.f i ≫ T.hom))) → D.Condition p T) :
-    Presheaf.IsSheaf (Scheme.fpqcTopology.over D.S) (D.freeAtGenericPointsFunctor p) := by
+    Presheaf.IsSheaf (AlgebraicGeometry.Scheme.fpqcTopology.over D.S) (D.freeAtGenericPointsFunctor p) := by
   have := D.subsingleton_freeAtGenericPointsFunctor_obj p
   rw [isSheaf_iff_isSheaf_of_type]
-  change Presieve.IsSheaf ((Scheme.fpqcPrecoverage.toGrothendieck).over D.S)
+  change Presieve.IsSheaf ((AlgebraicGeometry.Scheme.fpqcPrecoverage.toGrothendieck).over D.S)
     (D.freeAtGenericPointsFunctor p)
   rw [CategoryTheory.over_toGrothendieck_eq_toGrothendieck_comap_forget
-    Scheme.fpqcPrecoverage D.S,
+    AlgebraicGeometry.Scheme.fpqcPrecoverage D.S,
     Precoverage.isSheaf_toGrothendieck_iff_of_isStableUnderBaseChange]
   intro T R hR
   obtain ⟨ι, Y, g, rfl⟩ := R.exists_eq_ofArrows
-  let 𝒰 : Scheme.fpqcPrecoverage.ZeroHypercover T.left :=
+  let 𝒰 : AlgebraicGeometry.Scheme.fpqcPrecoverage.ZeroHypercover T.left :=
     ⟨⟨ι, fun i ↦ (Y i).left, fun i ↦ (g i).left⟩, by
       simpa [Precoverage.mem_comap_iff] using hR⟩
   rw [Presieve.isSheafFor_arrows_iff]
@@ -187,17 +189,17 @@ theorem freeAtGenericPointsFunctor_limitPreserving_iff :
         (D.freeAtGenericPointsFunctor p) ↔
       ∀ (I : Type (max w w')) [Category.{w'} I] [IsCofiltered I] (E : I ⥤ Over D.S)
         (c : Cone E), IsLimit ((Over.forget D.S).mapCone c) →
-        (∀ i, IsAffine ((Over.forget D.S).obj (E.obj i))) →
-        IsAffine ((Over.forget D.S).obj c.pt) →
+        (∀ i, AlgebraicGeometry.IsAffine ((Over.forget D.S).obj (E.obj i))) →
+        AlgebraicGeometry.IsAffine ((Over.forget D.S).obj c.pt) →
         D.Condition p c.pt → ∃ i, D.Condition p (E.obj i) := by
   have := D.subsingleton_freeAtGenericPointsFunctor_obj p
   constructor
   · intro h I _ _ E c hc hE hpt hcond
-    obtain ⟨i, hi⟩ := (nonempty_isColimit_mapCocone_op_iff_of_subsingleton
+    obtain ⟨i, hi⟩ := (CategoryTheory.nonempty_isColimit_mapCocone_op_iff_of_subsingleton
       (D.freeAtGenericPointsFunctor p) E c).mp (h I E c hc hE hpt) ⟨⟨⟨hcond⟩⟩⟩
     exact ⟨i, hi.some.down.down⟩
   · intro h I _ _ E c hc hE hpt
-    refine (nonempty_isColimit_mapCocone_op_iff_of_subsingleton
+    refine (CategoryTheory.nonempty_isColimit_mapCocone_op_iff_of_subsingleton
       (D.freeAtGenericPointsFunctor p) E c).mpr fun hne ↦ ?_
     obtain ⟨i, hi⟩ := h I E c hc hE hpt hne.some.down.down
     exact ⟨i, ⟨⟨⟨hi⟩⟩⟩⟩
@@ -218,8 +220,8 @@ theorem freeAtGenericPointsFunctor_limitPreserving_small_iff :
         (D.freeAtGenericPointsFunctor p) ↔
       ∀ (I : Type u) [Category.{u} I] [IsCofiltered I] (E : I ⥤ Over D.S)
         (c : Cone E), IsLimit ((Over.forget D.S).mapCone c) →
-        (∀ i, IsAffine ((Over.forget D.S).obj (E.obj i))) →
-        IsAffine ((Over.forget D.S).obj c.pt) →
+        (∀ i, AlgebraicGeometry.IsAffine ((Over.forget D.S).obj (E.obj i))) →
+        AlgebraicGeometry.IsAffine ((Over.forget D.S).obj c.pt) →
         D.Condition p c.pt → ∃ i, D.Condition p (E.obj i) :=
   D.freeAtGenericPointsFunctor_limitPreserving_iff p
 
@@ -231,8 +233,8 @@ that clause, so this is a reformulation of it and not a proof of it. -/
 theorem freeAtGenericPointsFunctor_limitPreserving [D.F.IsFinitePresentation]
     (h : ∀ (I : Type (max w w')) [Category.{w'} I] [IsCofiltered I] (E : I ⥤ Over D.S)
       (c : Cone E), IsLimit ((Over.forget D.S).mapCone c) →
-      (∀ i, IsAffine ((Over.forget D.S).obj (E.obj i))) →
-      IsAffine ((Over.forget D.S).obj c.pt) →
+      (∀ i, AlgebraicGeometry.IsAffine ((Over.forget D.S).obj (E.obj i))) →
+      AlgebraicGeometry.IsAffine ((Over.forget D.S).obj c.pt) →
       D.Condition p c.pt → ∃ i, D.Condition p (E.obj i)) :
     LimitPreserving.{u, u, w, w', u + 1, u} (Over.forget D.S)
       (D.freeAtGenericPointsFunctor p) :=
@@ -256,3 +258,4 @@ theorem freeAtGenericPointsFunctor_limitPreserving_small [D.F.IsFinitePresentati
 end AlgebraicGeometry.FreeAtGenericPointsSituation
 
 end
+end Stacks

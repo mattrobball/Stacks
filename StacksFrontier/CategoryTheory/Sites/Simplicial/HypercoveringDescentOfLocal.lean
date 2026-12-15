@@ -36,9 +36,10 @@ local fullness of `j_total` is needed.
 * [Stacks Project, Tag 09VU](https://stacks.math.columbia.edu/tag/09VU)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 open Stacks.CategoryTheory.Hypercovering
 
 universe u
@@ -234,3 +235,4 @@ end SimplicialSemiRepresentable
 end CategoryTheory
 
 end
+end Stacks

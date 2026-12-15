@@ -30,6 +30,7 @@ The two inputs not yet available as theorems, the compatibility of the identific
 * `AlgebraicGeometry.Space.FlatSheafExistenceSituation.isPerfect_limitTensorSections_and_isIso_of`.
 -/
 
+namespace Stacks
 attribute [local instance]
   AlgebraicGeometry.Space.FlatSheafExistenceSituation.hasProduct_derivedSystem
 attribute [local instance] AlgebraicGeometry.Space.additive_shiftFunctor_spaceDerivedCategory
@@ -37,11 +38,12 @@ attribute [local instance] AlgebraicGeometry.Space.pretriangulated_spaceDerivedC
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Pretriangulated Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.Pretriangulated _root_.Opposite _root_.CategoryTheory.Pretriangulated.Opposite
 
 universe u
 
 namespace CategoryTheory.Adjunction
+open scoped _root_.CategoryTheory.Adjunction
 
 variable {𝒜 ℬ 𝒞 : Type*} [Category* 𝒜] [Category* ℬ] [Category* 𝒞] {Lg : 𝒜 ⥤ ℬ} {Rg : ℬ ⥤ 𝒜}
   (ag : Lg ⊣ Rg) (G : 𝒞 ⥤ 𝒜)
@@ -64,6 +66,7 @@ theorem isIso_homEquiv_symm_map_comp_pi_π {P : ℕ → 𝒞} [HasProduct P]
 end CategoryTheory.Adjunction
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 namespace FlatSheafExistenceSituation
 
@@ -166,7 +169,7 @@ transitions**: if `L` is a derived limit of `(iₙ,* Fₙ)` then, for the first 
 presentation of `L` as such, `RΓ(X, E ⊗^𝐋 K)` is perfect and the canonical maps
 `RΓ(X, E ⊗^𝐋 K) ⊗^𝐋_A Aₙ ⟶ RΓ(Xₙ, E|_{Xₙ} ⊗^𝐋 Fₙ)` are isomorphisms for every perfect `E`. -/
 theorem isPerfect_limitTensorSections_and_isIso_of_isDerivedLimit_of
-    (hL : IsDerivedLimit D.derivedSystem L)
+    (hL : CategoryTheory.Pretriangulated.IsDerivedLimit D.derivedSystem L)
     (hcc : ∀ n : ℕ, D.StageTransitionCounitCompatible n)
     (htr : ∀ (E : spaceDerivedCategory D.B D.S D.containsLimitBase D.X.left) (n : ℕ),
       D.StageTensorSectionsTransitionCompatible E n) :
@@ -189,7 +192,7 @@ include adj in
 /-- **`RΓ(X, E ⊗^𝐋 K)` is perfect for every perfect `E`** ([Stacks, Tag 0CX6] (1), perfectness),
 for `K = DQ_X(L)` and `L` a derived limit of `(iₙ,* Fₙ)`, given the two compatibilities of the
 transitions. -/
-theorem ringIsPerfect_limitTensorSections_of (hL : IsDerivedLimit D.derivedSystem L)
+theorem ringIsPerfect_limitTensorSections_of (hL : CategoryTheory.Pretriangulated.IsDerivedLimit D.derivedSystem L)
     (hcc : ∀ n : ℕ, D.StageTransitionCounitCompatible n)
     (htr : ∀ (E : spaceDerivedCategory D.B D.S D.containsLimitBase D.X.left) (n : ℕ),
       D.StageTensorSectionsTransitionCompatible E n) :
@@ -203,3 +206,5 @@ theorem ringIsPerfect_limitTensorSections_of (hL : IsDerivedLimit D.derivedSyste
 end FlatSheafExistenceSituation
 
 end AlgebraicGeometry.Space
+end
+end Stacks

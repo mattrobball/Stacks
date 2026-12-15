@@ -25,9 +25,11 @@ Nothing here is registered.
 
 @[expose] public noncomputable section
 
-open CategoryTheory
+namespace Stacks
+open _root_.CategoryTheory
 
 namespace CategoryTheory.Functor
+open scoped _root_.CategoryTheory.Functor
 
 section Equivalence
 
@@ -191,7 +193,7 @@ theorem underivedCompCoherence_pastedUnderivedSquare
     simp only [Category.assoc]
     rw [reassoc_of% (hbc M)]
     simp only [← Functor.map_comp_assoc, Iso.hom_inv_id_app, Functor.comp_obj,
-      Functor.map_id, Category.id_comp, Iso.hom_inv_id_app_assoc, Category.comp_id]
+      CategoryTheory.Functor.map_id, Category.id_comp, Iso.hom_inv_id_app_assoc, Category.comp_id]
   have nsq := sqf.hom.naturality (bcg.inv.app M)
   simp only [Functor.comp_map, Functor.comp_obj] at nsq
   simp only [pastedUnderivedSquare_hom_app, Functor.comp_obj, Functor.comp_map, Functor.map_comp,
@@ -461,3 +463,4 @@ theorem mapHomotopyCategoryCompIso_trans_eqToIso_hom_app_quotient {ι : Sort*}
 end HomotopyQuotient
 
 end CategoryTheory.Functor
+end Stacks

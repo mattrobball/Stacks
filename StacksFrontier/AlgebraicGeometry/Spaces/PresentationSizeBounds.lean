@@ -64,9 +64,10 @@ resulting coproducts are indexed by the affine opens of `U`.
 * [Stacks Project, Tag 04W1](https://stacks.math.columbia.edu/tag/04W1)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits Cardinal TopologicalSpace Opposite
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.Cardinal _root_.TopologicalSpace Opposite
 
 universe v u
 
@@ -98,7 +99,7 @@ so that the part of `W` the covering factors through may be shrunk to a quasi-co
 finite-type bound `AlgebraicGeometry.Scheme.size_le_of_locallyOfFiniteType` then applies. -/
 theorem size_le_of_compact_of_fppf_factorsThrough {V W U : Scheme.{u}} [CompactSpace V]
     (p : W ⟶ U) [LocallyOfFiniteType p] (f : W ⟶ V) (E : FppfCovering V)
-    (g : ∀ i, E.X i ⟶ W) (w : ∀ i, g i ≫ f = E.f i) : V.size ≤ U.size := by
+    (g : ∀ i, E.X i ⟶ W) (w : ∀ i, g i ≫ f = E.f i) : (AlgebraicGeometry.Scheme.size V) ≤ (AlgebraicGeometry.Scheme.size U) := by
   classical
   have hc : IsCompactOpenCovered (E.f ·) (Set.univ : Set V) :=
     .of_isOpenMap (fun i => (E.f i).continuous) E.isOpenMap
@@ -135,7 +136,7 @@ theorem size_le_of_compact_of_fppf_factorsThrough {V W U : Scheme.{u}} [CompactS
         rw [hcover]; trivial
       obtain ⟨i, y, hy, hyx⟩ := Set.mem_iUnion.mp hx
       exact ⟨i, ⟨y, hy⟩, hyx⟩ }
-  have hbound : V.size ≤ O.toScheme.size :=
+  have hbound : (AlgebraicGeometry.Scheme.size V) ≤ (AlgebraicGeometry.Scheme.size O.toScheme) :=
     Scheme.size_le_of_fpqc_factorsThrough (O.ι ≫ f) E₀.X E₀.f
       (isFpqcCovering_of_fppfCovering E₀) (fun i => ⟨lifts i, by
         dsimp [E₀, lifts]
@@ -152,10 +153,10 @@ application. Both `T` and `V₀` are coproducts indexed by the affine opens of `
 their size is controlled. -/
 theorem exists_bounded_etale_neighborhood {W U V : Scheme.{u}} (p : W ⟶ U) (a : W ⟶ V)
     [Etale p] [Surjective p]
-    (hsize : ∀ O : V.Opens, IsCompact (O : Set V) → O.toScheme.size ≤ U.size) :
+    (hsize : ∀ O : V.Opens, IsCompact (O : Set V) → (AlgebraicGeometry.Scheme.size O.toScheme) ≤ (AlgebraicGeometry.Scheme.size U)) :
     ∃ (T V₀ : Scheme.{u}) (t : T ⟶ U) (b : T ⟶ V₀) (v : V₀ ⟶ V) (w : T ⟶ W),
       Etale t ∧ Surjective t ∧ Etale v ∧ w ≫ p = t ∧
-      b ≫ v = w ≫ a ∧ T.size ≤ U.size ∧ V₀.size ≤ U.size := by
+      b ≫ v = w ≫ a ∧ (AlgebraicGeometry.Scheme.size T) ≤ (AlgebraicGeometry.Scheme.size U) ∧ (AlgebraicGeometry.Scheme.size V₀) ≤ (AlgebraicGeometry.Scheme.size U) := by
   classical
   let E : FppfCovering.{0} U := ⟨PUnit, fun _ => W, fun _ => p,
     fun _ => inferInstance, fun _ => inferInstance,
@@ -207,11 +208,11 @@ theorem exists_bounded_etale_neighborhood {W U V : Scheme.{u}} (p : W ⟶ U) (a 
   refine ⟨T, V₀, t, b, v, w, ht, hs, hv, ?_, ?_, ?_, ?_⟩
   · exact Sigma.hom_ext _ _ fun A => by simp [w, t]
   · exact Sigma.hom_ext _ _ fun A => by simp [b, w, v, b₀]
-  · apply schemeSize_coproduct_le _ _ U.aleph0_le_size U.mk_affineOpens_le_size
+  · apply schemeSize_coproduct_le _ _ (AlgebraicGeometry.Scheme.aleph0_le_size U) (AlgebraicGeometry.Scheme.mk_affineOpens_le_size U)
     intro A
     have : CompactSpace (L A).toScheme := isCompact_iff_compactSpace.mp (hL A)
     exact Scheme.size_le_of_locallyOfFiniteType ((L A).ι ≫ p)
-  · exact schemeSize_coproduct_le _ _ U.aleph0_le_size U.mk_affineOpens_le_size
+  · exact schemeSize_coproduct_le _ _ (AlgebraicGeometry.Scheme.aleph0_le_size U) (AlgebraicGeometry.Scheme.mk_affineOpens_le_size U)
       (fun A => hsize (N A) (hN A))
 
 namespace Space
@@ -225,7 +226,7 @@ theorem generate_mem_of_isFppfCovering {X : B.Schemes} (E : PreZeroHypercover.{u
     (hE : IsFppfCovering ⟨X, E⟩) : Sieve.generate E.presieve₀ ∈ B.topology X := by
   obtain ⟨⟨Y, F⟩, hF, heq, hequiv⟩ := B.fppf_has_representative ⟨X, E⟩ hE
   cases heq
-  rw [PreZeroHypercover.presieve₀_eq_of_combinatoriallyEquivalent hequiv]
+  rw [CategoryTheory.PreZeroHypercover.presieve₀_eq_of_combinatoriallyEquivalent hequiv]
   exact Precoverage.generate_mem_toGrothendieck (show F.presieve₀ ∈ B.precoverage X from
     ⟨F, rfl, hF⟩)
 
@@ -285,7 +286,7 @@ theorem surjective_of_isLocallySurjective {X Y : BigFppfOver B S hS} (f : X ⟶ 
 `S` is no larger than its source. -/
 theorem size_le_of_isLocallySurjective {X Y : BigFppfOver B S hS} (f : X ⟶ Y)
     (hf : Presheaf.IsLocallySurjective (BigFppfOver.topology B S hS) (yoneda.map f)) :
-    Y.left.obj.size ≤ X.left.obj.size := by
+    (AlgebraicGeometry.Scheme.size Y.left.obj) ≤ (AlgebraicGeometry.Scheme.size X.left.obj) := by
   obtain ⟨E, hE⟩ := exists_fppfCovering_of_isLocallySurjective B S hS f hf
   exact Scheme.size_le_of_fpqc_factorsThrough f.left.hom E.X E.f
     (isFpqcCovering_of_fppfCovering E) hE
@@ -293,17 +294,17 @@ theorem size_le_of_isLocallySurjective {X Y : BigFppfOver B S hS} (f : X ⟶ Y)
 /-- The object of the big fppf site of `S` given by a scheme `T` of size at most that of `U`,
 with structure map `t ≫ V.hom`. -/
 private noncomputable def mkOver (U V : BigFppfOver B S hS) {T : Scheme.{u}}
-    (t : T ⟶ V.left.obj) (h : T.size ≤ U.left.obj.size) : BigFppfOver B S hS :=
+    (t : T ⟶ V.left.obj) (h : (AlgebraicGeometry.Scheme.size T) ≤ (AlgebraicGeometry.Scheme.size U.left.obj)) : BigFppfOver B S hS :=
   Over.mk (Y := B.obj (h.trans_lt U.left.property)) (X := B.obj hS) ⟨t ≫ V.hom.hom⟩
 
 /-- The morphism `mkOver U V t h ⟶ V` given by `t`. -/
 private noncomputable def mkOverHom (U V : BigFppfOver B S hS) {T : Scheme.{u}}
-    (t : T ⟶ V.left.obj) (h : T.size ≤ U.left.obj.size) : mkOver B S hS U V t h ⟶ V :=
+    (t : T ⟶ V.left.obj) (h : (AlgebraicGeometry.Scheme.size T) ≤ (AlgebraicGeometry.Scheme.size U.left.obj)) : mkOver B S hS U V t h ⟶ V :=
   Over.homMk ⟨t⟩
 
 /-- A scheme map `w` lifting `t` through `f : W ⟶ V` gives a morphism `mkOver U V t h ⟶ W`. -/
 private noncomputable def mkOverLift (U : BigFppfOver B S hS) {V W : BigFppfOver B S hS}
-    (f : W ⟶ V) {T : Scheme.{u}} (t : T ⟶ V.left.obj) (h : T.size ≤ U.left.obj.size)
+    (f : W ⟶ V) {T : Scheme.{u}} (t : T ⟶ V.left.obj) (h : (AlgebraicGeometry.Scheme.size T) ≤ (AlgebraicGeometry.Scheme.size U.left.obj))
     (w : T ⟶ W.left.obj) (hw : w ≫ f.left.hom = t) : mkOver B S hS U V t h ⟶ W :=
   Over.homMk ⟨w⟩ (by
     apply ObjectProperty.hom_ext
@@ -312,7 +313,7 @@ private noncomputable def mkOverLift (U : BigFppfOver B S hS) {V W : BigFppfOver
     exact congrArg (w ≫ ·) (congrArg InducedCategory.Hom.hom (Over.w f)).symm)
 
 private theorem mkOverLift_comp (U : BigFppfOver B S hS) {V W : BigFppfOver B S hS}
-    (f : W ⟶ V) {T : Scheme.{u}} (t : T ⟶ V.left.obj) (h : T.size ≤ U.left.obj.size)
+    (f : W ⟶ V) {T : Scheme.{u}} (t : T ⟶ V.left.obj) (h : (AlgebraicGeometry.Scheme.size T) ≤ (AlgebraicGeometry.Scheme.size U.left.obj))
     (w : T ⟶ W.left.obj) (hw : w ≫ f.left.hom = t) :
     mkOverLift B S hS U f t h w hw ≫ f = mkOverHom B S hS U V t h :=
   Over.OverMorphism.ext (ObjectProperty.hom_ext _ hw)
@@ -328,7 +329,7 @@ theorem exists_atlas_size_le {F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
     (hF : IsAlgebraicSpace B S hS F) {U : BigFppfOver B S hS} (f : yoneda.obj U ⟶ F)
     (hf : Presheaf.IsLocallySurjective (BigFppfOver.topology B S hS) f) :
     ∃ (V : BigFppfOver B S hS) (q : yoneda.obj V ⟶ F),
-      V.left.obj.size ≤ U.left.obj.size ∧
+      (AlgebraicGeometry.Scheme.size V.left.obj) ≤ (AlgebraicGeometry.Scheme.size U.left.obj) ∧
       (MorphismProperty.presheaf (MorphismProperty.inverseImage
         (@Surjective.{u} : MorphismProperty Scheme.{u})
         (BigFppfOver.toScheme B S hS))) q ∧
@@ -345,9 +346,9 @@ theorem exists_atlas_size_le {F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
   have hep : Etale p.left.hom := hqe.property f (yoneda.map a) p hw
   have hsp : Surjective p.left.hom := hqs.property f (yoneda.map a) p hw
   have ha : Presheaf.IsLocallySurjective J (yoneda.map a) :=
-    Presheaf.isLocallySurjective_of_isPullback J hw (hf := hf)
+    CategoryTheory.Presheaf.isLocallySurjective_of_isPullback J hw (hf := hf)
   have hsize (O : V.left.obj.Opens) (hO : IsCompact (O : Set V.left.obj)) :
-      O.toScheme.size ≤ U.left.obj.size := by
+      (AlgebraicGeometry.Scheme.size O.toScheme) ≤ (AlgebraicGeometry.Scheme.size U.left.obj) := by
     let O' : BigFppfOver B S hS :=
       Over.mk (Y := B.obj ((Scheme.size_coe_opens_le _ O).trans_lt V.left.property))
         (X := B.obj hS) ⟨O.ι ≫ V.hom.hom⟩
@@ -360,7 +361,7 @@ theorem exists_atlas_size_le {F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
     have : IsOpenImmersion (A.map o) := inferInstanceAs (IsOpenImmersion O.ι)
     have : IsOpenImmersion (A.map r) := MorphismProperty.of_isPullback hpb.flip ‹_›
     have hs : Presheaf.IsLocallySurjective J (yoneda.map s) :=
-      Presheaf.isLocallySurjective_of_isPullback J
+      CategoryTheory.Presheaf.isLocallySurjective_of_isPullback J
         (((IsPullback.of_hasPullback a o).map yoneda).flip) (hf := ha)
     obtain ⟨E, hE⟩ := exists_fppfCovering_of_isLocallySurjective B S hS s hs
     choose g hg using hE
@@ -402,7 +403,7 @@ fppf refinement of Stacks 0AHL, assembled into a single morphism of the site. -/
 theorem exists_bounded_fppf_lift {W V : BigFppfOver B S hS} (f : W ⟶ V)
     (hf : Presheaf.IsLocallySurjective (BigFppfOver.topology B S hS) (yoneda.map f)) :
     ∃ (T : BigFppfOver B S hS) (t : T ⟶ V) (w : T ⟶ W),
-      w ≫ f = t ∧ T.left.obj.size ≤ V.left.obj.size ∧
+      w ≫ f = t ∧ (AlgebraicGeometry.Scheme.size T.left.obj) ≤ (AlgebraicGeometry.Scheme.size V.left.obj) ∧
       Presheaf.IsLocallySurjective (BigFppfOver.topology B S hS) (yoneda.map t) := by
   classical
   obtain ⟨C, hC⟩ := exists_fppfCovering_of_isLocallySurjective B S hS f hf
@@ -446,13 +447,13 @@ theorem isPullback_baseChange_kernelPair {C : Type*} [Category.{u} C] [HasPullba
 /-- The underlying scheme of a fibre product in the big fppf site of `S` is no larger than the
 larger of the two sources. -/
 theorem size_pullback_le {X Y Z : BigFppfOver B S hS} (f : X ⟶ Z) (g : Y ⟶ Z) :
-    (pullback f g).left.obj.size ≤ max X.left.obj.size Y.left.obj.size := by
+    (AlgebraicGeometry.Scheme.size (pullback f g).left.obj) ≤ max (AlgebraicGeometry.Scheme.size X.left.obj) (AlgebraicGeometry.Scheme.size Y.left.obj) := by
   let A := BigFppfOver.toScheme B S hS
   have : PreservesLimitsOfShape WalkingCospan A := by
     dsimp only [A, BigFppfOver.toScheme]
     infer_instance
   have hpb := (IsPullback.of_hasPullback f g).map A
-  change (A.obj (pullback f g)).size ≤ _
+  change (AlgebraicGeometry.Scheme.size (A.obj (pullback f g))) ≤ _
   rw [Scheme.size_congr hpb.isoPullback]
   exact Scheme.size_pullback_le _ _
 
@@ -466,7 +467,7 @@ theorem size_kernelPair_le {F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
     (hQ : IsPullback (yoneda.map r) (yoneda.map q) g g)
     (a : T ⟶ U) (t : T ⟶ V) (hw : yoneda.map a ≫ f = yoneda.map t ≫ g)
     (ht : Presheaf.IsLocallySurjective (BigFppfOver.topology B S hS) (yoneda.map t)) :
-    Q.left.obj.size ≤ max D.left.obj.size T.left.obj.size := by
+    (AlgebraicGeometry.Scheme.size Q.left.obj) ≤ max (AlgebraicGeometry.Scheme.size D.left.obj) (AlgebraicGeometry.Scheme.size T.left.obj) := by
   let J := BigFppfOver.topology B S hS
   let cD := pullback.fst d a ≫ s
   let cQ := pullback.fst q t ≫ r
@@ -478,7 +479,7 @@ theorem size_kernelPair_le {F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
   let e : P ≅ P' := yoneda.preimageIso (hP.isoPullback ≪≫ hP'.isoPullback.symm)
   have hbc {X : BigFppfOver B S hS} (u : X ⟶ V) :
       Presheaf.IsLocallySurjective J (yoneda.map (pullback.fst u t)) :=
-    Presheaf.isLocallySurjective_of_isPullback J
+    CategoryTheory.Presheaf.isLocallySurjective_of_isPullback J
       ((IsPullback.of_hasPullback u t).map yoneda) (hf := ht)
   have hs : Presheaf.IsLocallySurjective J
       (yoneda.map (pullback.fst cQ t ≫ pullback.fst q t)) := by
@@ -487,9 +488,9 @@ theorem size_kernelPair_le {F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
     let := hbc cQ
     infer_instance
   have hsize := size_le_of_isLocallySurjective B S hS _ hs
-  have hsizeP : P.left.obj.size ≤ max D.left.obj.size T.left.obj.size :=
+  have hsizeP : (AlgebraicGeometry.Scheme.size P.left.obj) ≤ max (AlgebraicGeometry.Scheme.size D.left.obj) (AlgebraicGeometry.Scheme.size T.left.obj) :=
     (size_pullback_le B S hS cD a).trans (max_le (size_pullback_le B S hS d a) (le_max_right _ _))
-  have he : P.left.obj.size = P'.left.obj.size :=
+  have he : (AlgebraicGeometry.Scheme.size P.left.obj) = (AlgebraicGeometry.Scheme.size P'.left.obj) :=
     Scheme.size_congr ((BigFppfOver.toScheme B S hS).mapIso e)
   exact hsize.trans (he ▸ hsizeP)
 
@@ -498,3 +499,4 @@ end Space
 end AlgebraicGeometry
 
 end
+end Stacks

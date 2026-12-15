@@ -52,7 +52,7 @@ back system. These are the system and the cocone of [Stacks, Tag 0GIV].
 
 open CategoryTheory CategoryTheory.Limits
 open AlgebraicGeometry AlgebraicGeometry.Scheme
-open CochainComplex (plusDerivedObj)
+open _root_.Stacks.CochainComplex (plusDerivedObj)
 
 universe u
 
@@ -156,7 +156,7 @@ theorem complexLeg_cocone (hι : F.IsPullbackCocone cX ι) {i j : Iᵒᵖ} (b : 
 /-- **The colimit assertion of [Stacks, Tag 0GIV] in degree `p`**: the cocone maps exhibit
 `R^pg_*ℱ^•` as the colimit of the pulled back system `h_i^{-1}R^pg_{i, *}ℱ_i^•`. -/
 abbrev IsComplexHigherDirectImageColimit : Prop :=
-  IsSystemColimit
+  CategoryTheory.Limits.IsSystemColimit
     (fun i =>
       (smallEtalePullbackAb (cS.π.app i)).obj ((complexHigherDirectImageSystem γ p a F).obj i))
     (fun {i j} b =>

@@ -48,15 +48,17 @@ base change of `i` over `V` is a closed immersion of affine schemes, and it is s
 * [Stacks Project, Tag 03G8](https://stacks.math.columbia.edu/tag/03G8)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-- A morphism whose small étale ringed topos morphism is a thickening is surjective on points:
 the thickening `Z'_red ⟶ Z'` factors through it. -/
@@ -79,7 +81,7 @@ ringed topos morphism is a thickening is a thickening. -/
 theorem isThickeningHom_pullback_snd_of_isThickening {Z Z' : AlgebraicSpaces B S hS}
     {i : Z ⟶ Z'} (hi : Deformation.ToposThickening.IsThickening.{u, u + 1, u, u, u + 1, u}
       (smallEtaleRingedToposHom B S hS i))
-    {W : BigFppfOver B S hS} [hW : IsAffine ((BigFppfOver.toScheme B S hS).obj W)]
+    {W : BigFppfOver B S hS} [hW : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj W)]
     (b : yoneda.obj W ⟶ Z'.obj) (hb : IsEtale B S hS b) :
     IsThickeningHom B S hS (pullback.snd i (ObjectProperty.homMk b : schemeSpace W ⟶ Z')) := by
   rw [isThickeningHom_iff_isClosedImmersion_and_isSurjective]
@@ -87,17 +89,17 @@ theorem isThickeningHom_pullback_snd_of_isThickening {Z Z' : AlgebraicSpaces B S
   have hpre := presheaf_isAffineHom_of_isAffineHom_of_isAlgebraicSpace B S hS Z.property Z'.property
     (isAffineHom_of_isIso_spaceReductionMap i hc)
   have haff : ∀ V : SmallEtale B S hS Z'.obj,
-      IsAffine ((BigFppfOver.toScheme B S hS).obj V.obj.left) →
-        IsAffine ((BigFppfOver.toScheme B S hS).obj (hpre.1.pullback V.obj.hom)) := by
+      AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj V.obj.left) →
+        AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj (hpre.1.pullback V.obj.hom)) := by
     intro V hV
     have := hV
     have : AlgebraicGeometry.IsAffineHom
         ((BigFppfOver.toScheme B S hS).map (hpre.1.snd V.obj.hom)) := hpre.2.property_snd _
-    exact isAffine_of_isAffineHom ((BigFppfOver.toScheme B S hS).map (hpre.1.snd V.obj.hom))
+    exact AlgebraicGeometry.isAffine_of_isAffineHom ((BigFppfOver.toScheme B S hS).map (hpre.1.snd V.obj.hom))
   let V : SmallEtale B S hS Z'.obj :=
     ⟨CostructuredArrow.mk b, (isEtale_iff_presheaf_of_yoneda B S hS b).1 hb⟩
   have hsurjV := surjective_appTop_snd_of_isLocallySurjective_fSharp i hpre.1 hi.2.1 haff V hW
-  have : IsAffine ((BigFppfOver.toScheme B S hS).obj (hpre.1.pullback b)) := haff V hW
+  have : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj (hpre.1.pullback b)) := haff V hW
   have hciS : AlgebraicGeometry.IsClosedImmersion
       ((BigFppfOver.toScheme B S hS).map (hpre.1.snd b)) :=
     AlgebraicGeometry.IsClosedImmersion.of_surjective_of_isAffine _ hsurjV
@@ -111,7 +113,7 @@ theorem isThickeningHom_pullback_snd_of_isThickening {Z Z' : AlgebraicSpaces B S
     have he := sq.isoIsPullback_hom_snd _ _ sq'
     rw [← he]
     let Q := MorphismProperty.presheaf (MorphismProperty.inverseImage
-      (@AlgebraicGeometry.IsClosedImmersion.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.IsClosedImmersion.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS))
     let _ : Q.RespectsIso := inferInstance
     exact MorphismProperty.RespectsIso.precomp Q _ _ h1
@@ -151,3 +153,4 @@ theorem isThickeningHom_iff_isThickening_smallEtaleRingedToposHom
 end AlgebraicGeometry.Space
 
 end
+end Stacks

@@ -42,8 +42,8 @@ members of open covers of the source and of the target.
 -/
 
 attribute [local instance high]
-  CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
-  CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
+  Stacks.CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
+  Stacks.CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
 
 @[expose] public noncomputable section
 
@@ -61,7 +61,7 @@ universe u
 
 /-- The quotient functor to the derived category of a ringed space, at the spelling
 `structureSheafRing` of the structure sheaf in which the left derived pullback is written. -/
-local notation "QR" W => DerivedCategory.Q (C := SheafOfModules (structureSheafRing W))
+local notation "QR" W => DerivedCategory.Q (C := SheafOfModules (Stacks.structureSheafRing W))
 
 namespace Stacks.IdealTorsion.Eta
 
@@ -302,7 +302,7 @@ theorem isIso_pullbackComparison_idealCongr_iff {Z : RingedSpace.{u}} {D : Type*
         (idealPowerIncl Z I ι n (F.X (n + 1)))) ↔
       IsIso (pullbackComparison G (idealPowerMap Z J n (F.d n (n + 1)))
         (idealPowerIncl Z J κ n (F.X (n + 1)))) :=
-  isIso_pullbackComparison_iff_of_isIso G _ _ _ _
+  CategoryTheory.Limits.isIso_pullbackComparison_iff_of_isIso G _ _ _ _
     (IdealCongr.powerIso Z I J e n (F.X n)).hom
     (IdealCongr.powerIso Z I J e (n + 1) (F.X (n + 1))).hom
     (IdealCongr.powerIso Z I J e n (F.X (n + 1))).hom

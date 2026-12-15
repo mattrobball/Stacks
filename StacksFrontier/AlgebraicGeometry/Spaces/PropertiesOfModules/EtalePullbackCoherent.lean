@@ -34,18 +34,20 @@ along an étale morphism is coherent.
 * [Stacks Project, Tag 03DL](https://stacks.math.columbia.edu/tag/03DL)
 -/
 
+namespace Stacks
 attribute [local instance]
   AlgebraicGeometry.Space.smallEtaleRingedSite_isDenseSubsite_postcompOverEquivalence_inverse
 
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {X Y : AlgebraicSpaces B S hS}
 
 /-- **The étale restriction of a coherent module is coherent.**  For an étale morphism
@@ -58,8 +60,8 @@ to the slice at the composite chart, which is coherent by
 `Stacks.Sheaves.SpecialCocontinuous.isCoherentOnSite_iff`, and is glued back from all slices by
 `AlgebraicGeometry.Space.isCoherentOnSite_of_forall_over`. -/
 theorem isCoherentOnSite_etaleModulePullback (f : X ⟶ Y) (hf : IsEtale B S hS f.hom)
-    (M : Modules.{u, u} B S hS Y.obj Y.property) (hM : M.IsCoherentOnSite) :
-    ((etaleModulePullback B S hS f hf).obj M).IsCoherentOnSite := by
+    (M : Modules.{u, u} B S hS Y.obj Y.property) (hM : (SheafOfModules.IsCoherentOnSite M)) :
+    (SheafOfModules.IsCoherentOnSite ((etaleModulePullback B S hS f hf).obj M)) := by
   refine isCoherentOnSite_of_forall_over B S hS X.obj X.property _ fun V ↦ ?_
   have := SmallEtale.isCocontinuous_overPostcomp B S hS f hf V
   have := SmallEtale.isCocontinuous_postcompOverInverse B S hS f hf V
@@ -85,8 +87,8 @@ is coherent by `AlgebraicGeometry.Space.isCoherentOnSite_etaleModulePullback`. -
 @[stacks 05VR "consequence (2), property 'coherent': for an étale morphism f of algebraic \
 spaces, the pullback f^*𝓕 of a coherent module 𝓕 is coherent"]
 theorem isCoherentOnSite_modulePullback_of_isEtale (f : X ⟶ Y) (hf : IsEtale B S hS f.hom)
-    (M : Modules.{u, u} B S hS Y.obj Y.property) (hM : M.IsCoherentOnSite) :
-    ((modulePullback B S hS f).obj M).IsCoherentOnSite :=
+    (M : Modules.{u, u} B S hS Y.obj Y.property) (hM : (SheafOfModules.IsCoherentOnSite M)) :
+    (SheafOfModules.IsCoherentOnSite ((modulePullback B S hS f).obj M)) :=
   Stacks.SheafOfModules.isCoherentOnSite_of_iso
     ((modulePullbackIsoEtaleModulePullback B S hS f hf).app M).symm
     (isCoherentOnSite_etaleModulePullback B S hS f hf M hM)
@@ -94,3 +96,4 @@ theorem isCoherentOnSite_modulePullback_of_isEtale (f : X ⟶ Y) (hf : IsEtale B
 end AlgebraicGeometry.Space
 
 end
+end Stacks

@@ -27,9 +27,11 @@ section with the lengths of the cokernels of its denominator ideal.
 
 @[expose] public section
 
+namespace Stacks
 open scoped nonZeroDivisors Pointwise
 
 namespace Ring
+open scoped _root_.Ring
 
 variable {R : Type*} [CommRing R]
 
@@ -107,6 +109,7 @@ theorem toNat_length_quotient_sub_toNat_length_quotient_eq_ordTotalFracInt (c : 
 end Ring
 
 namespace Ring
+open scoped _root_.Ring
 
 /-- **The order of vanishing of a fraction read at a localization, as an index of extended
 ideals.** Let `A` be a ring with a total ring of fractions `K_A`, let `O` be a localization of `A`
@@ -167,3 +170,4 @@ theorem toNat_length_quotient_map_sub_eq_ordTotalFracInt {A : Type*} [CommRing A
       exact (IsLocalization.mem_map_algebraMap_iff M O).2 ⟨⟨⟨y₀, (hJ' y₀).2 ⟨a, ha, hy₀⟩⟩, s⟩, this⟩
 
 end Ring
+end Stacks

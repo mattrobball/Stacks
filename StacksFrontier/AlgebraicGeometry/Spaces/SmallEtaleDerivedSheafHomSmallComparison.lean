@@ -46,6 +46,7 @@ functors: both are right derived functors of `modulePushforward`.
 * [Stacks Project, Tag 08JY](https://stacks.math.columbia.edu/tag/08JY)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.modulePushforward_additive
 attribute [local instance 10000] AlgebraicGeometry.Space.modules_abelian
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
@@ -56,17 +57,18 @@ attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsL
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] HasDerivedCategory.standard
 attribute [local instance] smallEtaleRingedSite_essentiallySmall
   Stacks.hasSheafCompose_forget₂_commRingCat pointTopology isGrothendieckAbelian_modules
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- For an equivalence `e : C' ≌ C` and a functor `R` on `Cᵒᵖ`, the image under `R` of the
 opposite of the triangle identity `e.functor (η_A) ≫ ε_{e A} = 𝟙`. -/
@@ -246,7 +248,7 @@ variable {B S hS} (s : HomSituation B S hS)
 `AlgebraicGeometry.Space.HomSituation.isPerfect_derivedHomDirectImage` read through
 `AlgebraicGeometry.Space.derivedModulePushforwardSheafHomIsoSmall`. -/
 theorem isPerfect_derivedModulePushforward_smallEtaleDerivedSheafHom
-    (hTop : B.Contains (⊤_ Scheme.{u}))
+    (hTop : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u}))
     (hB : IsNoetherian B S hS hTop s.base.obj) (hf : IsLocallyOfFiniteType B S hS s.f.hom)
     (hfqs : IsQuasiSeparated B S hS s.f.hom) (hGft : SheafOfModules.IsFiniteTypeOnSite s.G)
     (hflat : IsFlatOver B S hS s.X.property s.f.hom s.G) (hproper : HasProperSupportOver s.f s.G)
@@ -262,7 +264,7 @@ theorem isPerfect_derivedModulePushforward_smallEtaleDerivedSheafHom
 /-- **`K = Rf_* R𝓗om(P, 𝒢)` is pseudo-coherent, in the spelling of Stacks 08JQ**; see
 `isPerfect_derivedModulePushforward_smallEtaleDerivedSheafHom`. -/
 theorem isPseudoCoherent_derivedModulePushforward_smallEtaleDerivedSheafHom
-    (hTop : B.Contains (⊤_ Scheme.{u}))
+    (hTop : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u}))
     (hB : IsNoetherian B S hS hTop s.base.obj) (hf : IsLocallyOfFiniteType B S hS s.f.hom)
     (hfqs : IsQuasiSeparated B S hS s.f.hom) (hGft : SheafOfModules.IsFiniteTypeOnSite s.G)
     (hflat : IsFlatOver B S hS s.X.property s.f.hom s.G) (hproper : HasProperSupportOver s.f s.G)
@@ -294,3 +296,4 @@ end HomSituation
 end AlgebraicGeometry.Space
 
 end
+end Stacks

@@ -96,8 +96,8 @@ open CategoryTheory Opposite TopologicalSpace AlgebraicGeometry
 
 universe u
 
-attribute [local instance] SheafOfModules.GradedAlgebra.sectionsGOne
-  SheafOfModules.GradedAlgebra.sectionsGMul SheafOfModules.GradedAlgebra.sectionsGRing
+attribute [local instance] Stacks.SheafOfModules.GradedAlgebra.sectionsGOne
+  Stacks.SheafOfModules.GradedAlgebra.sectionsGMul Stacks.SheafOfModules.GradedAlgebra.sectionsGRing
 
 namespace Stacks.Wedge
 
@@ -256,7 +256,7 @@ variable {C : Type*} [Category* C] {J : GrothendieckTopology C} {R : Sheaf J Rin
 
 /-- The ordered product of `n` degree-one local sections, read in the ring of all local
 sections, is the product of the corresponding degree-one summands. -/
-private theorem of_prodDegOne' (A : GradedAlgebra R) (U : Cᵒᵖ) (n : ℕ)
+private theorem _root_.Stacks.SheafOfModules.GradedAlgebra.of_prodDegOne' (A : Stacks.SheafOfModules.GradedAlgebra R) (U : Cᵒᵖ) (n : ℕ)
     (z : Fin n → (A.piece 1).val.obj U) :
     DirectSum.of (A.sectionsPiece U) (n : ℤ) (A.prodDegOne U n z) =
       (List.ofFn fun j => DirectSum.of (A.sectionsPiece U) 1 (z j)).prod := by
@@ -268,18 +268,18 @@ private theorem of_prodDegOne' (A : GradedAlgebra R) (U : Cᵒᵖ) (n : ℕ)
 
 /-- The degree-one summand of the image of a local section under a square-zero degree-one
 generator squares to zero in the ring of all local sections. -/
-private theorem of_generator_sq_eq_zero {A : GradedAlgebra R} {ι : M ⟶ A.piece 1}
-    (hι : SquareZero ι) (U : Cᵒᵖ) (x : M.val.obj U) :
+private theorem _root_.Stacks.SheafOfModules.GradedAlgebra.of_generator_sq_eq_zero {A : Stacks.SheafOfModules.GradedAlgebra R} {ι : M ⟶ A.piece 1}
+    (hι : Stacks.SheafOfModules.GradedAlgebra.SquareZero ι) (U : Cᵒᵖ) (x : M.val.obj U) :
     DirectSum.of (A.sectionsPiece U) 1 (ι.val.app U x) *
         DirectSum.of (A.sectionsPiece U) 1 (ι.val.app U x) = 0 := by
-  rw [of_mul_of_eq]
+  rw [Stacks.SheafOfModules.GradedAlgebra.of_mul_of_eq]
   exact (congrArg (DirectSum.of (A.sectionsPiece U) (1 + 1)) (hι U x)).trans (map_zero _)
 
 /-- The degree-one summands of the images of two local sections under a square-zero degree-one
 generator anticommute in the ring of all local sections: the generator of their sum squares to
 zero as well. -/
-private theorem of_generator_anticomm {A : GradedAlgebra R} {ι : M ⟶ A.piece 1}
-    (hι : SquareZero ι) (U : Cᵒᵖ) (x y : M.val.obj U) :
+private theorem _root_.Stacks.SheafOfModules.GradedAlgebra.of_generator_anticomm {A : Stacks.SheafOfModules.GradedAlgebra R} {ι : M ⟶ A.piece 1}
+    (hι : Stacks.SheafOfModules.GradedAlgebra.SquareZero ι) (U : Cᵒᵖ) (x y : M.val.obj U) :
     DirectSum.of (A.sectionsPiece U) 1 (ι.val.app U x) *
         DirectSum.of (A.sectionsPiece U) 1 (ι.val.app U y) =
       -(DirectSum.of (A.sectionsPiece U) 1 (ι.val.app U y) *
@@ -288,25 +288,25 @@ private theorem of_generator_anticomm {A : GradedAlgebra R} {ι : M ⟶ A.piece 
       DirectSum.of (A.sectionsPiece U) 1 (ι.val.app U x) +
         DirectSum.of (A.sectionsPiece U) 1 (ι.val.app U y) := by
     rw [show ι.val.app U (x + y) = ι.val.app U x + ι.val.app U y from map_add _ _ _, map_add]
-  have h := of_generator_sq_eq_zero hι U (x + y)
-  rw [hadd, add_mul, mul_add, mul_add, of_generator_sq_eq_zero hι U x,
-    of_generator_sq_eq_zero hι U y, zero_add, add_zero] at h
+  have h := Stacks.SheafOfModules.GradedAlgebra.of_generator_sq_eq_zero hι U (x + y)
+  rw [hadd, add_mul, mul_add, mul_add, Stacks.SheafOfModules.GradedAlgebra.of_generator_sq_eq_zero hι U x,
+    Stacks.SheafOfModules.GradedAlgebra.of_generator_sq_eq_zero hι U y, zero_add, add_zero] at h
   exact eq_neg_of_add_eq_zero_left h
 
 /-- **A wedge of degree-one generators, multiplied on the right by one of its own factors,
 vanishes.** -/
-theorem prodDegOne_mul_generator_eq_zero {A : GradedAlgebra R} {ι : M ⟶ A.piece 1}
-    (hι : SquareZero ι) (U : Cᵒᵖ) {n : ℕ} (g : Fin n → M.val.obj U) (j : Fin n) :
+theorem _root_.Stacks.SheafOfModules.GradedAlgebra.prodDegOne_mul_generator_eq_zero {A : Stacks.SheafOfModules.GradedAlgebra R} {ι : M ⟶ A.piece 1}
+    (hι : Stacks.SheafOfModules.GradedAlgebra.SquareZero ι) (U : Cᵒᵖ) {n : ℕ} (g : Fin n → M.val.obj U) (j : Fin n) :
     (A.mul (n : ℤ) 1).app U (A.prodDegOne U n fun k => ι.val.app U (g k))
       (ι.val.app U (g j)) = 0 := by
   refine DirectSum.of_injective (β := A.sectionsPiece U) ((n : ℤ) + 1) ?_
-  rw [map_zero, ← A.of_mul_of_eq U (n : ℤ) 1, of_prodDegOne' A U n]
-  exact Stacks.Wedge.listProd_mul_eq_zero n _ (fun i => of_generator_sq_eq_zero hι U (g i))
-    (fun i i' => of_generator_anticomm hι U (g i) (g i')) j
+  rw [map_zero, ← A.of_mul_of_eq U (n : ℤ) 1, Stacks.SheafOfModules.GradedAlgebra.of_prodDegOne' A U n]
+  exact Stacks.Wedge.listProd_mul_eq_zero n _ (fun i => Stacks.SheafOfModules.GradedAlgebra.of_generator_sq_eq_zero hι U (g i))
+    (fun i i' => Stacks.SheafOfModules.GradedAlgebra.of_generator_anticomm hι U (g i) (g i')) j
 
 /-- **A wedge of degree-one generators with a repeated factor vanishes.** -/
-theorem prodDegOne_generator_eq_zero_of_eq {A : GradedAlgebra R} {ι : M ⟶ A.piece 1}
-    (hι : SquareZero ι) (U : Cᵒᵖ) :
+theorem _root_.Stacks.SheafOfModules.GradedAlgebra.prodDegOne_generator_eq_zero_of_eq {A : Stacks.SheafOfModules.GradedAlgebra R} {ι : M ⟶ A.piece 1}
+    (hι : Stacks.SheafOfModules.GradedAlgebra.SquareZero ι) (U : Cᵒᵖ) :
     ∀ (n : ℕ) (g : Fin n → M.val.obj U) (a b : Fin n), g a = g b → a ≠ b →
       A.prodDegOne U n (fun k => ι.val.app U (g k)) = 0 := by
   intro n
@@ -317,10 +317,10 @@ theorem prodDegOne_generator_eq_zero_of_eq {A : GradedAlgebra R} {ι : M ⟶ A.p
           g (Fin.last n) = g k.castSucc →
             A.prodDegOne U (n + 1) (fun k => ι.val.app U (g k)) = 0 := by
         intro g k h
-        rw [prodDegOne_succ]
+        rw [Stacks.SheafOfModules.GradedAlgebra.prodDegOne_succ]
         refine Eq.trans (congrArg (fun z => (A.mul (n : ℤ) 1).app U
           (A.prodDegOne U n fun k => ι.val.app U (g k.castSucc)) (ι.val.app U z)) h) ?_
-        exact prodDegOne_mul_generator_eq_zero hι U (fun i => g i.castSucc) k
+        exact Stacks.SheafOfModules.GradedAlgebra.prodDegOne_mul_generator_eq_zero hι U (fun i => g i.castSucc) k
       intro g a b
       refine Fin.lastCases ?_ ?_ b
       · refine Fin.lastCases ?_ ?_ a
@@ -331,7 +331,7 @@ theorem prodDegOne_generator_eq_zero_of_eq {A : GradedAlgebra R} {ι : M ⟶ A.p
         · exact fun h _ => key g b' h
         · intro a' h hne
           have hz : ((A.mul (n : ℤ) 1).app U) 0 = (0 : _ →+ _) := map_zero _
-          rw [prodDegOne_succ, ih (fun i => g i.castSucc) a' b' h
+          rw [Stacks.SheafOfModules.GradedAlgebra.prodDegOne_succ, ih (fun i => g i.castSucc) a' b' h
             (fun hcc => hne (congrArg Fin.castSucc hcc)), hz]
           exact AddMonoidHom.zero_apply _
 
@@ -345,156 +345,156 @@ variable {X S : Scheme.{u}}
 
 /-- The degree-one generator of the algebra of relative differential forms, on the sections over
 an open, as a linear map over the sections of the structure sheaf. -/
-def exteriorGenLin (π : X ⟶ S) (V : X.Opens) :
-    Γ(relativeDifferentials π, V) →ₗ[Γ(X, V)] Γ(relativeDifferentialForms π 1, V) :=
+def _root_.Stacks.AlgebraicGeometry.Scheme.Hom.exteriorGenLin (π : X ⟶ S) (V : X.Opens) :
+    Γ(Stacks.AlgebraicGeometry.Scheme.Hom.relativeDifferentials π, V) →ₗ[Γ(X, V)] Γ(Stacks.AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms π 1, V) :=
   ConcreteCategory.hom
-    ((Scheme.Modules.exteriorGenerator (relativeDifferentials π)).val.app (op V))
+    ((Stacks.AlgebraicGeometry.Scheme.Modules.exteriorGenerator (Stacks.AlgebraicGeometry.Scheme.Hom.relativeDifferentials π)).val.app (op V))
 
 /-- `AlgebraicGeometry.Scheme.Hom.exteriorGenLin` is the degree-one exterior generator on
 sections over `V`. -/
-theorem exteriorGenLin_apply (π : X ⟶ S) (V : X.Opens) (m : Γ(relativeDifferentials π, V)) :
-    exteriorGenLin π V m =
-      (Scheme.Modules.exteriorGenerator (relativeDifferentials π)).val.app (op V) m :=
+theorem _root_.Stacks.AlgebraicGeometry.Scheme.Hom.exteriorGenLin_apply (π : X ⟶ S) (V : X.Opens) (m : Γ(Stacks.AlgebraicGeometry.Scheme.Hom.relativeDifferentials π, V)) :
+    Stacks.AlgebraicGeometry.Scheme.Hom.exteriorGenLin π V m =
+      (Stacks.AlgebraicGeometry.Scheme.Modules.exteriorGenerator (Stacks.AlgebraicGeometry.Scheme.Hom.relativeDifferentials π)).val.app (op V) m :=
   rfl
 
 /-- The universal relative derivation on the sections over an open, as an additive map to the
 sections of the sheaf of relative differentials. -/
-def relDiffHom (π : X ⟶ S) (V : X.Opens) : Γ(X, V) →+ Γ(relativeDifferentials π, V) :=
-  (universalRelativeDerivation π).d
+def _root_.Stacks.AlgebraicGeometry.Scheme.Hom.relDiffHom (π : X ⟶ S) (V : X.Opens) : Γ(X, V) →+ Γ(Stacks.AlgebraicGeometry.Scheme.Hom.relativeDifferentials π, V) :=
+  (Stacks.AlgebraicGeometry.Scheme.Hom.universalRelativeDerivation π).d
 
 /-- The Leibniz rule for the universal relative derivation, on the sections over an open. -/
-theorem relDiffHom_mul (π : X ⟶ S) (V : X.Opens) (a b : Γ(X, V)) :
-    relDiffHom π V (a * b) = a • relDiffHom π V b + b • relDiffHom π V a :=
-  (universalRelativeDerivation π).d_mul a b
+theorem _root_.Stacks.AlgebraicGeometry.Scheme.Hom.relDiffHom_mul (π : X ⟶ S) (V : X.Opens) (a b : Γ(X, V)) :
+    Stacks.AlgebraicGeometry.Scheme.Hom.relDiffHom π V (a * b) = a • Stacks.AlgebraicGeometry.Scheme.Hom.relDiffHom π V b + b • Stacks.AlgebraicGeometry.Scheme.Hom.relDiffHom π V a :=
+  (Stacks.AlgebraicGeometry.Scheme.Hom.universalRelativeDerivation π).d_mul a b
 
 /-- The exact one-form of a local function is the generator applied to its universal relative
 differential. -/
-theorem exactOneForm_eq_exteriorGenLin (π : X ⟶ S) (V : X.Opens) (b : Γ(X, V)) :
-    exactOneForm π (op V) b = exteriorGenLin π V (relDiffHom π V b) :=
+theorem _root_.Stacks.AlgebraicGeometry.Scheme.Hom.exactOneForm_eq_exteriorGenLin (π : X ⟶ S) (V : X.Opens) (b : Γ(X, V)) :
+    Stacks.AlgebraicGeometry.Scheme.Hom.exactOneForm π (op V) b = Stacks.AlgebraicGeometry.Scheme.Hom.exteriorGenLin π V (Stacks.AlgebraicGeometry.Scheme.Hom.relDiffHom π V b) :=
   rfl
 
 /-- The ordered wedge of the images of `c` local sections of the sheaf of relative differentials
 under the degree-one generator. -/
-def wedgeGen (π : X ⟶ S) (V : X.Opens) (c : ℕ) (m : Fin c → Γ(relativeDifferentials π, V)) :
-    Γ(relativeDifferentialForms π (c : ℤ), V) :=
-  (relativeDifferentialFormsAlgebra π).prodDegOne (op V) c fun j => exteriorGenLin π V (m j)
+def _root_.Stacks.AlgebraicGeometry.Scheme.Hom.wedgeGen (π : X ⟶ S) (V : X.Opens) (c : ℕ) (m : Fin c → Γ(Stacks.AlgebraicGeometry.Scheme.Hom.relativeDifferentials π, V)) :
+    Γ(Stacks.AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms π (c : ℤ), V) :=
+  (Stacks.AlgebraicGeometry.Scheme.Hom.relativeDifferentialFormsAlgebra π).prodDegOne (op V) c fun j => Stacks.AlgebraicGeometry.Scheme.Hom.exteriorGenLin π V (m j)
 
 /-- Wedging a relative `c`-form with the image of a local section of the sheaf of relative
 differentials under the degree-one generator, as a bilinear map. -/
-def wedgeGenStep (π : X ⟶ S) (V : X.Opens) (c : ℕ) :
-    Γ(relativeDifferentialForms π (c : ℤ), V) →ₗ[Γ(X, V)]
-      Γ(relativeDifferentials π, V) →ₗ[Γ(X, V)]
-        Γ(relativeDifferentialForms π ((c : ℤ) + 1), V) :=
+def _root_.Stacks.AlgebraicGeometry.Scheme.Hom.wedgeGenStep (π : X ⟶ S) (V : X.Opens) (c : ℕ) :
+    Γ(Stacks.AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms π (c : ℤ), V) →ₗ[Γ(X, V)]
+      Γ(Stacks.AlgebraicGeometry.Scheme.Hom.relativeDifferentials π, V) →ₗ[Γ(X, V)]
+        Γ(Stacks.AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms π ((c : ℤ) + 1), V) :=
   LinearMap.mk₂ Γ(X, V)
-    (fun x z => ((relativeDifferentialFormsAlgebra π).mul (c : ℤ) 1).app (op V) x
-      (exteriorGenLin π V z))
+    (fun x z => ((Stacks.AlgebraicGeometry.Scheme.Hom.relativeDifferentialFormsAlgebra π).mul (c : ℤ) 1).app (op V) x
+      (Stacks.AlgebraicGeometry.Scheme.Hom.exteriorGenLin π V z))
     (fun x x' z =>
-      ((relativeDifferentialFormsAlgebra π).mul (c : ℤ) 1).map_add_left (op V) x x' _)
+      ((Stacks.AlgebraicGeometry.Scheme.Hom.relativeDifferentialFormsAlgebra π).mul (c : ℤ) 1).map_add_left (op V) x x' _)
     (fun r x z =>
-      ((relativeDifferentialFormsAlgebra π).mul (c : ℤ) 1).map_smul_left (op V) r x _)
+      ((Stacks.AlgebraicGeometry.Scheme.Hom.relativeDifferentialFormsAlgebra π).mul (c : ℤ) 1).map_smul_left (op V) r x _)
     (fun x z z' => by
       rw [map_add]
       exact map_add _ _ _)
     (fun r x z => by
       rw [map_smul]
-      exact ((relativeDifferentialFormsAlgebra π).mul (c : ℤ) 1).map_smul_right (op V) r x _)
+      exact ((Stacks.AlgebraicGeometry.Scheme.Hom.relativeDifferentialFormsAlgebra π).mul (c : ℤ) 1).map_smul_right (op V) r x _)
 
 /-- The ordered wedge `AlgebraicGeometry.Scheme.Hom.wedgeGen`, as a multilinear map. -/
-def wedgeGenMulti (π : X ⟶ S) (V : X.Opens) :
-    (c : ℕ) → (Fin c → Γ(relativeDifferentials π, V)) →ₘₗ[Γ(X, V)]
-      Γ(relativeDifferentialForms π (c : ℤ), V)
+def _root_.Stacks.AlgebraicGeometry.Scheme.Hom.wedgeGenMulti (π : X ⟶ S) (V : X.Opens) :
+    (c : ℕ) → (Fin c → Γ(Stacks.AlgebraicGeometry.Scheme.Hom.relativeDifferentials π, V)) →ₘₗ[Γ(X, V)]
+      Γ(Stacks.AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms π (c : ℤ), V)
   | 0 => MultilinearMap.constOfIsEmpty (RingHom.id Γ(X, V)) _
-      ((relativeDifferentialFormsAlgebra π).one.eval (op V))
-  | c + 1 => ((wedgeGenStep π V c).compMultilinearMap (wedgeGenMulti π V c)).uncurryRight
+      ((Stacks.AlgebraicGeometry.Scheme.Hom.relativeDifferentialFormsAlgebra π).one.eval (op V))
+  | c + 1 => ((Stacks.AlgebraicGeometry.Scheme.Hom.wedgeGenStep π V c).compMultilinearMap (Stacks.AlgebraicGeometry.Scheme.Hom.wedgeGenMulti π V c)).uncurryRight
 
 /-- The multilinear map `AlgebraicGeometry.Scheme.Hom.wedgeGenMulti` evaluates to the ordered
 wedge `AlgebraicGeometry.Scheme.Hom.wedgeGen`. -/
-theorem wedgeGenMulti_apply (π : X ⟶ S) (V : X.Opens) :
-    ∀ (c : ℕ) (m : Fin c → Γ(relativeDifferentials π, V)),
-      wedgeGenMulti π V c m = wedgeGen π V c m
+theorem _root_.Stacks.AlgebraicGeometry.Scheme.Hom.wedgeGenMulti_apply (π : X ⟶ S) (V : X.Opens) :
+    ∀ (c : ℕ) (m : Fin c → Γ(Stacks.AlgebraicGeometry.Scheme.Hom.relativeDifferentials π, V)),
+      Stacks.AlgebraicGeometry.Scheme.Hom.wedgeGenMulti π V c m = Stacks.AlgebraicGeometry.Scheme.Hom.wedgeGen π V c m
   | 0, _ => rfl
   | c + 1, m => by
-      change ((wedgeGenStep π V c) (wedgeGenMulti π V c (Fin.init m))) (m (Fin.last c)) = _
-      rw [wedgeGenMulti_apply π V c (Fin.init m)]
+      change ((Stacks.AlgebraicGeometry.Scheme.Hom.wedgeGenStep π V c) (Stacks.AlgebraicGeometry.Scheme.Hom.wedgeGenMulti π V c (Fin.init m))) (m (Fin.last c)) = _
+      rw [Stacks.AlgebraicGeometry.Scheme.Hom.wedgeGenMulti_apply π V c (Fin.init m)]
       rfl
 
 /-- The ordered wedge `AlgebraicGeometry.Scheme.Hom.wedgeGen`, as an alternating map: a repeated
 factor makes it vanish. -/
-def wedgeGenAlternating (π : X ⟶ S) (V : X.Opens) (c : ℕ) :
-    Γ(relativeDifferentials π, V) [⋀^Fin c]→ₗ[Γ(X, V)]
-      Γ(relativeDifferentialForms π (c : ℤ), V) :=
-  { wedgeGenMulti π V c with
+def _root_.Stacks.AlgebraicGeometry.Scheme.Hom.wedgeGenAlternating (π : X ⟶ S) (V : X.Opens) (c : ℕ) :
+    Γ(Stacks.AlgebraicGeometry.Scheme.Hom.relativeDifferentials π, V) [⋀^Fin c]→ₗ[Γ(X, V)]
+      Γ(Stacks.AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms π (c : ℤ), V) :=
+  { Stacks.AlgebraicGeometry.Scheme.Hom.wedgeGenMulti π V c with
     map_eq_zero_of_eq' := fun m a b h hab =>
-      (wedgeGenMulti_apply π V c m).trans
-        (SheafOfModules.GradedAlgebra.prodDegOne_generator_eq_zero_of_eq
-          (Scheme.Modules.isExteriorAlgebra_exteriorAlgebra (relativeDifferentials π)).1
+      (Stacks.AlgebraicGeometry.Scheme.Hom.wedgeGenMulti_apply π V c m).trans
+        (Stacks.SheafOfModules.GradedAlgebra.prodDegOne_generator_eq_zero_of_eq
+          (Stacks.AlgebraicGeometry.Scheme.Modules.isExteriorAlgebra_exteriorAlgebra (Stacks.AlgebraicGeometry.Scheme.Hom.relativeDifferentials π)).1
           (op V) c m a b h hab) }
 
 /-- The alternating map `AlgebraicGeometry.Scheme.Hom.wedgeGenAlternating` evaluates to the
 ordered wedge `AlgebraicGeometry.Scheme.Hom.wedgeGen`. -/
-theorem wedgeGenAlternating_apply (π : X ⟶ S) (V : X.Opens) (c : ℕ)
-    (m : Fin c → Γ(relativeDifferentials π, V)) :
-    wedgeGenAlternating π V c m = wedgeGen π V c m :=
-  wedgeGenMulti_apply π V c m
+theorem _root_.Stacks.AlgebraicGeometry.Scheme.Hom.wedgeGenAlternating_apply (π : X ⟶ S) (V : X.Opens) (c : ℕ)
+    (m : Fin c → Γ(Stacks.AlgebraicGeometry.Scheme.Hom.relativeDifferentials π, V)) :
+    Stacks.AlgebraicGeometry.Scheme.Hom.wedgeGenAlternating π V c m = Stacks.AlgebraicGeometry.Scheme.Hom.wedgeGen π V c m :=
+  Stacks.AlgebraicGeometry.Scheme.Hom.wedgeGenMulti_apply π V c m
 
 /-- **The alternating expansion of a wedge of degree-one forms.** -/
-theorem wedgeGen_matrix (π : X ⟶ S) (V : X.Opens) {c : ℕ}
-    (N : Matrix (Fin c) (Fin c) Γ(X, V)) (m : Fin c → Γ(relativeDifferentials π, V)) :
-    wedgeGen π V c (fun j => ∑ l, N j l • m l) = N.det • wedgeGen π V c m := by
-  have h := Stacks.Wedge.map_matrix_row_smul (wedgeGenAlternating π V c) N m
-  rwa [wedgeGenAlternating_apply, wedgeGenAlternating_apply] at h
+theorem _root_.Stacks.AlgebraicGeometry.Scheme.Hom.wedgeGen_matrix (π : X ⟶ S) (V : X.Opens) {c : ℕ}
+    (N : Matrix (Fin c) (Fin c) Γ(X, V)) (m : Fin c → Γ(Stacks.AlgebraicGeometry.Scheme.Hom.relativeDifferentials π, V)) :
+    Stacks.AlgebraicGeometry.Scheme.Hom.wedgeGen π V c (fun j => ∑ l, N j l • m l) = N.det • Stacks.AlgebraicGeometry.Scheme.Hom.wedgeGen π V c m := by
+  have h := Stacks.Wedge.map_matrix_row_smul (Stacks.AlgebraicGeometry.Scheme.Hom.wedgeGenAlternating π V c) N m
+  rwa [Stacks.AlgebraicGeometry.Scheme.Hom.wedgeGenAlternating_apply, Stacks.AlgebraicGeometry.Scheme.Hom.wedgeGenAlternating_apply] at h
 
 /-! ### The determinant relation for a change of equations -/
 
 /-- Wedging a fixed relative `p`-form with a relative `q`-form, as a linear map. -/
-def formMulLeft (π : X ⟶ S) (V : X.Opens) (p q : ℤ)
-    (ω : Γ(relativeDifferentialForms π p, V)) :
-    Γ(relativeDifferentialForms π q, V) →ₗ[Γ(X, V)]
-      Γ(relativeDifferentialForms π (p + q), V) where
-  toFun η := ((relativeDifferentialFormsAlgebra π).mul p q).app (op V) ω η
-  map_add' := map_add (((relativeDifferentialFormsAlgebra π).mul p q).app (op V) ω)
+def _root_.Stacks.AlgebraicGeometry.Scheme.Hom.formMulLeft (π : X ⟶ S) (V : X.Opens) (p q : ℤ)
+    (ω : Γ(Stacks.AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms π p, V)) :
+    Γ(Stacks.AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms π q, V) →ₗ[Γ(X, V)]
+      Γ(Stacks.AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms π (p + q), V) where
+  toFun η := ((Stacks.AlgebraicGeometry.Scheme.Hom.relativeDifferentialFormsAlgebra π).mul p q).app (op V) ω η
+  map_add' := map_add (((Stacks.AlgebraicGeometry.Scheme.Hom.relativeDifferentialFormsAlgebra π).mul p q).app (op V) ω)
   map_smul' r η :=
-    ((relativeDifferentialFormsAlgebra π).mul p q).map_smul_right (op V) r ω η
+    ((Stacks.AlgebraicGeometry.Scheme.Hom.relativeDifferentialFormsAlgebra π).mul p q).map_smul_right (op V) r ω η
 
 /-- `AlgebraicGeometry.Scheme.Hom.formMulLeft π V p q ω` is the product with `ω` in the algebra
 of relative differential forms. -/
-theorem formMulLeft_apply (π : X ⟶ S) (V : X.Opens) (p q : ℤ)
-    (ω : Γ(relativeDifferentialForms π p, V)) (η : Γ(relativeDifferentialForms π q, V)) :
-    formMulLeft π V p q ω η = ((relativeDifferentialFormsAlgebra π).mul p q).app (op V) ω η :=
+theorem _root_.Stacks.AlgebraicGeometry.Scheme.Hom.formMulLeft_apply (π : X ⟶ S) (V : X.Opens) (p q : ℤ)
+    (ω : Γ(Stacks.AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms π p, V)) (η : Γ(Stacks.AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms π q, V)) :
+    Stacks.AlgebraicGeometry.Scheme.Hom.formMulLeft π V p q ω η = ((Stacks.AlgebraicGeometry.Scheme.Hom.relativeDifferentialFormsAlgebra π).mul p q).app (op V) ω η :=
   rfl
 
 /-- The Leibniz rule for a change of equations: the universal relative differential of
 `∑ l, a_l f_l` is the corresponding combination of the `d f_l` plus a differential vanishing
 modulo the `f_l`. -/
-theorem relDiffHom_sum_mul (π : X ⟶ S) (V : X.Opens) {c : ℕ} (a f : Fin c → Γ(X, V)) :
-    relDiffHom π V (∑ l, a l * f l)
-      = (∑ l, a l • relDiffHom π V (f l)) + ∑ l, f l • relDiffHom π V (a l) := by
-  rw [map_sum, show (fun l => relDiffHom π V (a l * f l))
-      = fun l => a l • relDiffHom π V (f l) + f l • relDiffHom π V (a l) from
-      funext fun l => relDiffHom_mul π V (a l) (f l)]
+theorem _root_.Stacks.AlgebraicGeometry.Scheme.Hom.relDiffHom_sum_mul (π : X ⟶ S) (V : X.Opens) {c : ℕ} (a f : Fin c → Γ(X, V)) :
+    Stacks.AlgebraicGeometry.Scheme.Hom.relDiffHom π V (∑ l, a l * f l)
+      = (∑ l, a l • Stacks.AlgebraicGeometry.Scheme.Hom.relDiffHom π V (f l)) + ∑ l, f l • Stacks.AlgebraicGeometry.Scheme.Hom.relDiffHom π V (a l) := by
+  rw [map_sum, show (fun l => Stacks.AlgebraicGeometry.Scheme.Hom.relDiffHom π V (a l * f l))
+      = fun l => a l • Stacks.AlgebraicGeometry.Scheme.Hom.relDiffHom π V (f l) + f l • Stacks.AlgebraicGeometry.Scheme.Hom.relDiffHom π V (a l) from
+      funext fun l => Stacks.AlgebraicGeometry.Scheme.Hom.relDiffHom_mul π V (a l) (f l)]
   exact Finset.sum_add_distrib
 
 /-- **The determinant relation for the wedge of the differentials of a changed family of
 equations**, modulo the equations themselves. -/
-theorem wedgeGen_relDiff_sub_det_smul_mem (π : X ⟶ S) (V : X.Opens) {c : ℕ}
+theorem _root_.Stacks.AlgebraicGeometry.Scheme.Hom.wedgeGen_relDiff_sub_det_smul_mem (π : X ⟶ S) (V : X.Opens) {c : ℕ}
     (N : Matrix (Fin c) (Fin c) Γ(X, V)) (f g : Fin c → Γ(X, V))
     (hg : ∀ j, g j = ∑ l, N j l * f l) :
-    wedgeGen π V c (fun j => relDiffHom π V (g j))
-        - N.det • wedgeGen π V c (fun j => relDiffHom π V (f j))
-      ∈ Stacks.Wedge.smulSpan Γ(X, V) Γ(relativeDifferentialForms π (c : ℤ), V) f := by
-  have hvmem : ∀ j, (∑ l, f l • relDiffHom π V (N j l)) ∈
-      Stacks.Wedge.smulSpan Γ(X, V) Γ(relativeDifferentials π, V) f := fun j =>
+    Stacks.AlgebraicGeometry.Scheme.Hom.wedgeGen π V c (fun j => Stacks.AlgebraicGeometry.Scheme.Hom.relDiffHom π V (g j))
+        - N.det • Stacks.AlgebraicGeometry.Scheme.Hom.wedgeGen π V c (fun j => Stacks.AlgebraicGeometry.Scheme.Hom.relDiffHom π V (f j))
+      ∈ Stacks.Wedge.smulSpan Γ(X, V) Γ(Stacks.AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms π (c : ℤ), V) f := by
+  have hvmem : ∀ j, (∑ l, f l • Stacks.AlgebraicGeometry.Scheme.Hom.relDiffHom π V (N j l)) ∈
+      Stacks.Wedge.smulSpan Γ(X, V) Γ(Stacks.AlgebraicGeometry.Scheme.Hom.relativeDifferentials π, V) f := fun j =>
     Stacks.Wedge.sum_smul_mem_smulSpan f _
-  have hstep := Stacks.Wedge.map_add_sub_mem_smulSpan (wedgeGenMulti π V c) f
-    (fun j => ∑ l, N j l • relDiffHom π V (f l))
-    (fun j => ∑ l, f l • relDiffHom π V (N j l)) hvmem
-  rw [wedgeGenMulti_apply, wedgeGenMulti_apply] at hstep
-  have hsum : wedgeGen π V c ((fun j => ∑ l, N j l • relDiffHom π V (f l))
-        + fun j => ∑ l, f l • relDiffHom π V (N j l))
-      = wedgeGen π V c fun j => relDiffHom π V (g j) :=
-    congrArg (wedgeGen π V c) (funext fun j =>
-      ((congrArg (relDiffHom π V) (hg j)).trans (relDiffHom_sum_mul π V (N j) f)).symm)
-  rwa [hsum, wedgeGen_matrix π V N fun l => relDiffHom π V (f l)] at hstep
+  have hstep := Stacks.Wedge.map_add_sub_mem_smulSpan (Stacks.AlgebraicGeometry.Scheme.Hom.wedgeGenMulti π V c) f
+    (fun j => ∑ l, N j l • Stacks.AlgebraicGeometry.Scheme.Hom.relDiffHom π V (f l))
+    (fun j => ∑ l, f l • Stacks.AlgebraicGeometry.Scheme.Hom.relDiffHom π V (N j l)) hvmem
+  rw [Stacks.AlgebraicGeometry.Scheme.Hom.wedgeGenMulti_apply, Stacks.AlgebraicGeometry.Scheme.Hom.wedgeGenMulti_apply] at hstep
+  have hsum : Stacks.AlgebraicGeometry.Scheme.Hom.wedgeGen π V c ((fun j => ∑ l, N j l • Stacks.AlgebraicGeometry.Scheme.Hom.relDiffHom π V (f l))
+        + fun j => ∑ l, f l • Stacks.AlgebraicGeometry.Scheme.Hom.relDiffHom π V (N j l))
+      = Stacks.AlgebraicGeometry.Scheme.Hom.wedgeGen π V c fun j => Stacks.AlgebraicGeometry.Scheme.Hom.relDiffHom π V (g j) :=
+    congrArg (Stacks.AlgebraicGeometry.Scheme.Hom.wedgeGen π V c) (funext fun j =>
+      ((congrArg (Stacks.AlgebraicGeometry.Scheme.Hom.relDiffHom π V) (hg j)).trans (Stacks.AlgebraicGeometry.Scheme.Hom.relDiffHom_sum_mul π V (N j) f)).symm)
+  rwa [hsum, Stacks.AlgebraicGeometry.Scheme.Hom.wedgeGen_matrix π V N fun l => Stacks.AlgebraicGeometry.Scheme.Hom.relDiffHom π V (f l)] at hstep
 
 /-- **The determinant relation for the Gysin wedge factor.** For a change of equations
 `g_j = ∑_l a_{jl} f_l` given by a matrix `N = (a_{jl})` of functions on `V`, wedging a relative
@@ -502,21 +502,21 @@ theorem wedgeGen_relDiff_sub_det_smul_mem (π : X ⟶ S) (V : X.Opens) {c : ℕ}
 a combination of the equations:
 
 `ω ∧ d g₁ ∧ ⋯ ∧ d g_c = det N (ω ∧ d f₁ ∧ ⋯ ∧ d f_c) + ∑_l f_l η_l`. -/
-theorem wedge_det (π : X ⟶ S) (V : X.Opens) (p : ℤ) {c : ℕ}
+theorem _root_.Stacks.AlgebraicGeometry.Scheme.Hom.wedge_det (π : X ⟶ S) (V : X.Opens) (p : ℤ) {c : ℕ}
     (N : Matrix (Fin c) (Fin c) Γ(X, V)) (f g : Fin c → Γ(X, V))
-    (hg : ∀ j, g j = ∑ l, N j l * f l) (ω : Γ(relativeDifferentialForms π p, V)) :
-    ∃ η : Fin c → Γ(relativeDifferentialForms π (p + (c : ℤ)), V),
-      formMulLeft π V p (c : ℤ) ω (wedgeGen π V c fun j => relDiffHom π V (g j)) =
-        N.det • formMulLeft π V p (c : ℤ) ω (wedgeGen π V c fun j => relDiffHom π V (f j))
+    (hg : ∀ j, g j = ∑ l, N j l * f l) (ω : Γ(Stacks.AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms π p, V)) :
+    ∃ η : Fin c → Γ(Stacks.AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms π (p + (c : ℤ)), V),
+      Stacks.AlgebraicGeometry.Scheme.Hom.formMulLeft π V p (c : ℤ) ω (Stacks.AlgebraicGeometry.Scheme.Hom.wedgeGen π V c fun j => Stacks.AlgebraicGeometry.Scheme.Hom.relDiffHom π V (g j)) =
+        N.det • Stacks.AlgebraicGeometry.Scheme.Hom.formMulLeft π V p (c : ℤ) ω (Stacks.AlgebraicGeometry.Scheme.Hom.wedgeGen π V c fun j => Stacks.AlgebraicGeometry.Scheme.Hom.relDiffHom π V (f j))
           + ∑ l, f l • η l := by
-  have hmem := Stacks.Wedge.map_mem_smulSpan (formMulLeft π V p (c : ℤ) ω) f
-    (wedgeGen_relDiff_sub_det_smul_mem π V N f g hg)
+  have hmem := Stacks.Wedge.map_mem_smulSpan (Stacks.AlgebraicGeometry.Scheme.Hom.formMulLeft π V p (c : ℤ) ω) f
+    (Stacks.AlgebraicGeometry.Scheme.Hom.wedgeGen_relDiff_sub_det_smul_mem π V N f g hg)
   rw [map_sub, map_smul] at hmem
   obtain ⟨η, hη⟩ := (Stacks.Wedge.mem_smulSpan_iff Γ(X, V) _ f _).mp hmem
   exact ⟨η, by rw [← hη]; abel⟩
 
 /-- Restriction along the trivial inclusion `V ≤ V` is the identity on sections. -/
-theorem presheaf_map_le_refl (V : X.Opens) (b : Γ(X, V)) :
+theorem _root_.Stacks.AlgebraicGeometry.Scheme.Hom.presheaf_map_le_refl (V : X.Opens) (b : Γ(X, V)) :
     X.presheaf.map (homOfLE (le_refl V)).op b = b := by
   rw [show (homOfLE (le_refl V) : V ⟶ V) = 𝟙 V from Subsingleton.elim _ _]
   simp
@@ -527,16 +527,16 @@ theorem presheaf_map_le_refl (V : X.Opens) (b : Γ(X, V)) :
 `StacksFrontier/AlgebraicGeometry/DeRham/Gysin/Globalisation.lean` after unfolding
 `Stacks.Gysin.gysinWedgeOn` and `Stacks.Gysin.equationsWedgeOn`, so it discharges that field by
 `exact`. -/
-theorem wedge_det_self (π : X ⟶ S) (V : X.Opens) (p : ℤ) {c : ℕ}
+theorem _root_.Stacks.AlgebraicGeometry.Scheme.Hom.wedge_det_self (π : X ⟶ S) (V : X.Opens) (p : ℤ) {c : ℕ}
     (N : Matrix (Fin c) (Fin c) Γ(X, V)) (f g : Fin c → Γ(X, V))
-    (hg : ∀ j, g j = ∑ l, N j l * f l) (ω : Γ(relativeDifferentialForms π p, V)) :
-    ∃ η : Fin c → Γ(relativeDifferentialForms π (p + (c : ℤ)), V),
-      formMulLeft π V p (c : ℤ) ω (wedgeGen π V c fun j =>
-          relDiffHom π V (X.presheaf.map (homOfLE (le_refl V)).op (g j))) =
-        N.det • formMulLeft π V p (c : ℤ) ω (wedgeGen π V c fun j =>
-          relDiffHom π V (X.presheaf.map (homOfLE (le_refl V)).op (f j)))
+    (hg : ∀ j, g j = ∑ l, N j l * f l) (ω : Γ(Stacks.AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms π p, V)) :
+    ∃ η : Fin c → Γ(Stacks.AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms π (p + (c : ℤ)), V),
+      Stacks.AlgebraicGeometry.Scheme.Hom.formMulLeft π V p (c : ℤ) ω (Stacks.AlgebraicGeometry.Scheme.Hom.wedgeGen π V c fun j =>
+          Stacks.AlgebraicGeometry.Scheme.Hom.relDiffHom π V (X.presheaf.map (homOfLE (le_refl V)).op (g j))) =
+        N.det • Stacks.AlgebraicGeometry.Scheme.Hom.formMulLeft π V p (c : ℤ) ω (Stacks.AlgebraicGeometry.Scheme.Hom.wedgeGen π V c fun j =>
+          Stacks.AlgebraicGeometry.Scheme.Hom.relDiffHom π V (X.presheaf.map (homOfLE (le_refl V)).op (f j)))
           + ∑ l, f l • η l := by
-  simpa only [presheaf_map_le_refl] using wedge_det π V p N f g hg ω
+  simpa only [Stacks.AlgebraicGeometry.Scheme.Hom.presheaf_map_le_refl] using Stacks.AlgebraicGeometry.Scheme.Hom.wedge_det π V p N f g hg ω
 
 end AlgebraicGeometry.Scheme.Hom
 

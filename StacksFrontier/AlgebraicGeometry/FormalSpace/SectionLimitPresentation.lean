@@ -47,15 +47,17 @@ Openness of a weak ideal of definition is what makes the sequence of kernels cof
 * [Stacks Project, Tag 0AIF](https://stacks.math.columbia.edu/tag/0AIF)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Filter
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Filter
 
 namespace AlgebraicGeometry.FormalSpace
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- A presentation of an fppf sheaf `X` over `S` by a sequence of affine thickenings whose
 rings of sections are the quotients of a linearly topologized ring `A` by a fundamental system
@@ -70,7 +72,7 @@ structure SequentialQuotients (X : FppfSheaf B S hS) (A : Type u) [CommRing A]
     Stacks.Thickenings.IsThickening ((BigAffineFppf.toScheme B S hS).map (diagram.map f))
   /-- Its colimit is `X`. -/
   colimitIso : X ≅ colimit (diagram ⋙ BigAffineFppf.inclusion B S hS ⋙
-    Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS))
+    CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS))
   /-- The surjection of `A` onto the sections of the `n`-th stage. -/
   proj : ∀ n : ℕ, A →+* Γ((BigAffineFppf.toScheme B S hS).obj (diagram.obj n), ⊤)
   /-- Each such map is surjective. -/
@@ -91,7 +93,7 @@ variable {B S hS} {X : FppfSheaf B S hS} {A : Type u} [CommRing A] [TopologicalS
   (P : SequentialQuotients B S hS X A)
 
 /-- The affine scheme underlying the `n`-th stage. -/
-abbrev stage (n : ℕ) : Scheme.{u} :=
+abbrev stage (n : ℕ) : AlgebraicGeometry.Scheme.{u} :=
   (BigAffineFppf.toScheme B S hS).obj (P.diagram.obj n)
 
 /-- The transition morphism of stages attached to `m ≤ n`. -/
@@ -133,7 +135,7 @@ theorem proj_comp_le {m n : ℕ} (h : m ≤ n) :
   induction n, h using Nat.le_induction with
   | base => rw [P.stageMap_refl]; ext a; simp
   | succ n h ih =>
-    rw [← P.stageMap_trans h (Nat.le_succ n), Scheme.Hom.comp_appTop, CommRingCat.hom_comp,
+    rw [← P.stageMap_trans h (Nat.le_succ n), AlgebraicGeometry.Scheme.Hom.comp_appTop, CommRingCat.hom_comp,
       RingHom.comp_assoc]
     change ((P.stageMap h).appTop).hom.comp
       ((((BigAffineFppf.toScheme B S hS).map
@@ -174,18 +176,18 @@ def stageRingIso (n : ℕ) : CommRingCat.of (A ⧸ P.ideal n) ≅ Γ(P.stage n, 
   inv_hom_id := by ext a; simp
 
 /-- The `n`-th stage is the spectrum of the quotient of `A` by its ideal. -/
-def stageIso (n : ℕ) : P.stage n ≅ Spec (.of (A ⧸ P.ideal n)) :=
-  (P.stage n).isoSpec ≪≫ Scheme.Spec.mapIso (P.stageRingIso n).op
+def stageIso (n : ℕ) : P.stage n ≅ AlgebraicGeometry.Spec (.of (A ⧸ P.ideal n)) :=
+  (P.stage n).isoSpec ≪≫ AlgebraicGeometry.Scheme.Spec.mapIso (P.stageRingIso n).op
 
 /-- The forward morphism of `stageIso` is `Scheme.isoSpec` followed by the spectrum of
 `stageRingIso`. -/
 theorem stageIso_hom (n : ℕ) :
-    (P.stageIso n).hom = (P.stage n).isoSpec.hom ≫ Spec.map (P.stageRingIso n).hom := rfl
+    (P.stageIso n).hom = (P.stage n).isoSpec.hom ≫ AlgebraicGeometry.Spec.map (P.stageRingIso n).hom := rfl
 
 /-- The identifications of the stages with the quotient spectra are natural in the stage. -/
 theorem stageIso_naturality {m n : ℕ} (h : m ≤ n) :
     P.stageMap h ≫ (P.stageIso n).hom = (P.stageIso m).hom ≫
-      Spec.map (CommRingCat.ofHom (Ideal.Quotient.factor (P.ideal_antitone h))) := by
+      AlgebraicGeometry.Spec.map (CommRingCat.ofHom (Ideal.Quotient.factor (P.ideal_antitone h))) := by
   have hring : (CommRingCat.ofHom (Ideal.Quotient.factor (P.ideal_antitone h))) ≫
       (P.stageRingIso m).hom = (P.stageRingIso n).hom ≫ (P.stageMap h).appTop := by
     apply CommRingCat.hom_ext
@@ -193,8 +195,8 @@ theorem stageIso_naturality {m n : ℕ} (h : m ≤ n) :
     ext b
     simpa [stageRingIso, Ideal.Quotient.factor_mk, P.quotEquiv_mk] using
       (RingHom.congr_fun (P.proj_comp_le h) b).symm
-  rw [stageIso_hom, stageIso_hom, Category.assoc, ← Spec.map_comp, hring, Spec.map_comp,
-    ← Category.assoc, ← Scheme.isoSpec_hom_naturality, Category.assoc]
+  rw [stageIso_hom, stageIso_hom, Category.assoc, ← AlgebraicGeometry.Spec.map_comp, hring, AlgebraicGeometry.Spec.map_comp,
+    ← Category.assoc, ← AlgebraicGeometry.Scheme.isoSpec_hom_naturality, Category.assoc]
 
 /-! ### The quotient system attached to the presentation -/
 
@@ -202,15 +204,15 @@ theorem stageIso_naturality {m n : ℕ} (h : m ≤ n) :
 theorem stage_contains (n : ℕ) : B.Contains (P.stage n) := (P.diagram.obj n).obj.left.property
 
 /-- The structure morphism of the quotient spectrum of a stage, transported from the stage. -/
-def stageSpecOver (n : ℕ) : Spec (.of (A ⧸ P.ideal n)) ⟶ S :=
+def stageSpecOver (n : ℕ) : AlgebraicGeometry.Spec (.of (A ⧸ P.ideal n)) ⟶ S :=
   (P.stageIso n).inv ≫ P.stageOver n
 
 /-- The structure morphisms of the quotient spectra of the stages are compatible with the
 morphisms induced by the inclusions of stage ideals. -/
 theorem stageSpecOver_compat {m n : ℕ} (h : m ≤ n) :
-    Spec.map (CommRingCat.ofHom (Ideal.Quotient.factor (P.ideal_antitone h))) ≫
+    AlgebraicGeometry.Spec.map (CommRingCat.ofHom (Ideal.Quotient.factor (P.ideal_antitone h))) ≫
       P.stageSpecOver n = P.stageSpecOver m := by
-  have hfac : Spec.map (CommRingCat.ofHom (Ideal.Quotient.factor (P.ideal_antitone h))) =
+  have hfac : AlgebraicGeometry.Spec.map (CommRingCat.ofHom (Ideal.Quotient.factor (P.ideal_antitone h))) =
       (P.stageIso m).inv ≫ P.stageMap h ≫ (P.stageIso n).hom := by
     rw [P.stageIso_naturality h, Iso.inv_hom_id_assoc]
   rw [hfac, stageSpecOver, stageSpecOver, Category.assoc, Category.assoc,
@@ -226,24 +228,24 @@ theorem ofHom_factor_trans {K : Ideal A} {i j : ℕ} (hij : i ≤ j) (hi : P.ide
 /-- The structure morphism attached to a weak ideal of definition, built from a stage whose
 ideal it contains. -/
 def weakOver (K : { I : Ideal A // TopologicalRing.IsWeakIdealOfDefinition I }) :
-    Spec (.of (A ⧸ K.val)) ⟶ S :=
-  Spec.map (CommRingCat.ofHom (Ideal.Quotient.factor (P.exists_ideal_le K).choose_spec)) ≫
+    AlgebraicGeometry.Spec (.of (A ⧸ K.val)) ⟶ S :=
+  AlgebraicGeometry.Spec.map (CommRingCat.ofHom (Ideal.Quotient.factor (P.exists_ideal_le K).choose_spec)) ≫
     P.stageSpecOver (P.exists_ideal_le K).choose
 
 /-- Passing to a later stage does not change the morphism a stage induces on the spectrum of a
 quotient by a weak ideal of definition containing its ideal. -/
 theorem specOver_stage_le {K : { I : Ideal A // TopologicalRing.IsWeakIdealOfDefinition I }}
     {i j : ℕ} (hij : i ≤ j) (hi : P.ideal i ≤ K.val) :
-    Spec.map (CommRingCat.ofHom (Ideal.Quotient.factor hi)) ≫ P.stageSpecOver i =
-      Spec.map (CommRingCat.ofHom
+    AlgebraicGeometry.Spec.map (CommRingCat.ofHom (Ideal.Quotient.factor hi)) ≫ P.stageSpecOver i =
+      AlgebraicGeometry.Spec.map (CommRingCat.ofHom
         (Ideal.Quotient.factor ((P.ideal_antitone hij).trans hi))) ≫ P.stageSpecOver j := by
-  rw [P.ofHom_factor_trans hij hi, Spec.map_comp, Category.assoc, P.stageSpecOver_compat hij]
+  rw [P.ofHom_factor_trans hij hi, AlgebraicGeometry.Spec.map_comp, Category.assoc, P.stageSpecOver_compat hij]
 
 /-- The structure morphism attached to a weak ideal of definition may be computed from any
 stage whose ideal it contains. -/
 theorem weakOver_eq (K : { I : Ideal A // TopologicalRing.IsWeakIdealOfDefinition I })
     {n : ℕ} (h : P.ideal n ≤ K.val) :
-    Spec.map (CommRingCat.ofHom (Ideal.Quotient.factor h)) ≫ P.stageSpecOver n =
+    AlgebraicGeometry.Spec.map (CommRingCat.ofHom (Ideal.Quotient.factor h)) ≫ P.stageSpecOver n =
       P.weakOver K :=
   (P.specOver_stage_le (le_max_left n (P.exists_ideal_le K).choose) h).trans
     (P.specOver_stage_le (le_max_right n (P.exists_ideal_le K).choose)
@@ -254,11 +256,11 @@ quotient by a weak ideal of definition is inherited from a stage below it. -/
 def quotientSystem : QuotientSystem B S hS A where
   inSite K := by
     obtain ⟨n, hn⟩ := P.exists_ideal_le K
-    have hci : IsClosedImmersion
-        (Spec.map (CommRingCat.ofHom (Ideal.Quotient.factor hn))) :=
-      IsClosedImmersion.spec_of_surjective _ (Ideal.Quotient.factor_surjective hn)
+    have hci : AlgebraicGeometry.IsClosedImmersion
+        (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (Ideal.Quotient.factor hn))) :=
+      AlgebraicGeometry.IsClosedImmersion.spec_of_surjective _ (Ideal.Quotient.factor_surjective hn)
     refine Scheme.size_lt_of_isClosedImmersion
-      (Spec.map (CommRingCat.ofHom (Ideal.Quotient.factor hn))) ?_
+      (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (Ideal.Quotient.factor hn))) ?_
     rw [← Scheme.size_congr (P.stageIso n)]
     exact P.stage_contains n
   overS K := P.weakOver K
@@ -271,7 +273,7 @@ def quotientSystem : QuotientSystem B S hS A where
       apply Ideal.Quotient.ringHom_ext
       ext b
       simp
-    rw [← P.weakOver_eq J hn, ← P.weakOver_eq L (hn.trans h), hfac, Spec.map_comp,
+    rw [← P.weakOver_eq J hn, ← P.weakOver_eq L (hn.trans h), hfac, AlgebraicGeometry.Spec.map_comp,
       Category.assoc]
 
 /-- The structure morphism attached to the ideal of a stage is the one transported from that
@@ -281,7 +283,7 @@ theorem weakOver_stage (n : ℕ) :
   rw [← P.weakOver_eq ⟨P.ideal n, P.isWeakIdealOfDefinition_ker n⟩ (le_refl (P.ideal n))]
   have hid : CommRingCat.ofHom (Ideal.Quotient.factor (le_refl (P.ideal n))) = 𝟙 _ :=
     CommRingCat.hom_ext Ideal.Quotient.factor_eq
-  rw [hid, Spec.map_id, Category.id_comp]
+  rw [hid, AlgebraicGeometry.Spec.map_id, Category.id_comp]
 
 /-! ### Comparison of the two colimits -/
 
@@ -361,10 +363,10 @@ theorem exists_quotientSystem_formalSpectrum_iso :
   refine ⟨P.quotientSystem, ⟨P.colimitIso ≪≫ ?_⟩⟩
   refine HasColimit.isoOfNatIso (Functor.isoWhiskerRight P.chainDiagramIso
     (BigAffineFppf.inclusion B S hS ⋙
-      Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS))) ≪≫ ?_
+      CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS))) ≪≫ ?_
   refine HasColimit.isoOfNatIso (Functor.associator P.chain P.quotientSystem.diagram
     (BigAffineFppf.inclusion B S hS ⋙
-      Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS))) ≪≫ ?_
+      CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS))) ≪≫ ?_
   exact Functor.Final.colimitIso P.chain (formalSpectrumDiagram P.quotientSystem)
 
 end SequentialQuotients
@@ -372,3 +374,4 @@ end SequentialQuotients
 end AlgebraicGeometry.FormalSpace
 
 end
+end Stacks

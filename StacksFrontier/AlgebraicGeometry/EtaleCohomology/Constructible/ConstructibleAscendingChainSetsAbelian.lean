@@ -57,17 +57,19 @@ Noetherian.
 * [Stacks Project, Tag 095P](https://stacks.math.columbia.edu/tag/095P)
 -/
 
+namespace Stacks
 attribute [local instance high]
   CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
   CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- **Stacks 09YV for sheaves of sets.** On a Noetherian scheme every ascending chain of
 subsheaves of a constructible sheaf of sets on the small étale site stabilizes: the sheaf is a
@@ -81,7 +83,7 @@ Stacks 09BH (1) and Stacks 095P (1) are supplied to
 small etale site is a Noetherian object, so every ascending chain of subsheaves stabilizes",
   sga "4 IX 2.9" "(ii)"]
 public theorem isNoetherianObject_of_isConstructibleSetSheaf'
-    (B : BigEtaleSite.{u}) (X : B.Scheme) [IsNoetherian X.obj]
+    (B : BigEtaleSite.{u}) (X : B.Scheme) [AlgebraicGeometry.IsNoetherian X.obj]
     (F : Sheaf (SmallEtale.topology B X.obj X.property) (Type (u + 1)))
     (hF : IsConstructibleSetSheaf B X F) :
     IsNoetherianObject F := by
@@ -105,7 +107,7 @@ Stacks 09BH (2) and Stacks 095P (2) are supplied to
 on the small etale site is a Noetherian object, so every ascending chain of subsheaves \
 stabilizes", sga "4 IX 2.9" "(ii), special case"]
 public theorem isNoetherianObject_of_isConstructibleAbelianSheaf'
-    (B : BigEtaleSite.{u}) (X : B.Scheme) [IsNoetherian X.obj]
+    (B : BigEtaleSite.{u}) (X : B.Scheme) [AlgebraicGeometry.IsNoetherian X.obj]
     (F : Sheaf (SmallEtale.topology B X.obj X.property) AddCommGrpCat.{u + 1})
     (hF : haveI := SmallEtale.isRightAdjoint_smallEtalePushforward_addCommGrpCat.{u, 0} B
       IsConstructibleAbelianSheaf B X F) :
@@ -122,3 +124,4 @@ public theorem isNoetherianObject_of_isConstructibleAbelianSheaf'
 end AlgebraicGeometry
 
 end
+end Stacks

@@ -48,14 +48,16 @@ expected image `V i ∩ V j` in `Y`.
 * [Stacks Project, Tag 01JB](https://stacks.math.columbia.edu/tag/01JB)
 -/
 
+namespace Stacks
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits TopologicalSpace
-open AlgebraicGeometry
+open _root_.AlgebraicGeometry
 
 universe u
 
 namespace AlgebraicGeometry.LocallyRingedSpace.GlueData
+open scoped _root_.AlgebraicGeometry.LocallyRingedSpace _root_.AlgebraicGeometry.LocallyRingedSpace.GlueData
 
 section MappingProperty
 
@@ -72,7 +74,7 @@ noncomputable def preimageChart (D : LocallyRingedSpace.GlueData.{u}) {Y : Local
 /-- As a set, `D.preimageChart f i` is the inverse image under `f` of the range of `D.ι i`. -/
 @[simp]
 lemma coe_preimageChart (f : Y ⟶ D.glued) (i : D.J) :
-    (D.preimageChart f i : Set Y.carrier) = f.base ⁻¹' Set.range (D.ι i).base := rfl
+    ((GlueData.preimageChart D f i) : Set Y.carrier) = f.base ⁻¹' Set.range (D.ι i).base := rfl
 
 /-- The image in `Y` of the open subspace attached to an open `U` is `U` itself. -/
 lemma range_ofRestrict_base (Y : LocallyRingedSpace.{u}) (U : Opens Y.carrier) :
@@ -82,7 +84,7 @@ lemma range_ofRestrict_base (Y : LocallyRingedSpace.{u}) (U : Opens Y.carrier) :
 /-- Over `f ⁻¹' (U i)` the morphism `f` has image inside the `i`-th chart. -/
 lemma range_ofRestrict_comp_subset (D : LocallyRingedSpace.GlueData.{u})
     {Y : LocallyRingedSpace.{u}} (f : Y ⟶ D.glued) (i : D.J) :
-    Set.range (Y.ofRestrict (D.preimageChart f i).isOpenEmbedding ≫ f).base ⊆
+    Set.range (Y.ofRestrict ((GlueData.preimageChart D f i)).isOpenEmbedding ≫ f).base ⊆
       Set.range (D.ι i).base := by
   rintro _ ⟨x, rfl⟩
   exact x.property
@@ -91,10 +93,10 @@ lemma range_ofRestrict_comp_subset (D : LocallyRingedSpace.GlueData.{u})
 has image inside that chart. -/
 noncomputable def chartFactor (D : LocallyRingedSpace.GlueData.{u})
     {Y : LocallyRingedSpace.{u}} (f : Y ⟶ D.glued) (i : D.J) :
-    Y.restrict (D.preimageChart f i).isOpenEmbedding ⟶ D.U i :=
+    Y.restrict ((GlueData.preimageChart D f i)).isOpenEmbedding ⟶ D.U i :=
   LocallyRingedSpace.IsOpenImmersion.lift (D.ι i)
-    (Y.ofRestrict (D.preimageChart f i).isOpenEmbedding ≫ f)
-    (D.range_ofRestrict_comp_subset f i)
+    (Y.ofRestrict ((GlueData.preimageChart D f i)).isOpenEmbedding ≫ f)
+    ((GlueData.range_ofRestrict_comp_subset D f i))
 
 /-- Descent datum for a morphism into a gluing, with the covering recorded as a family of opens
 of `Y`. The fields are, in order: the opens `V i`; the statement that they cover `Y`; the
@@ -124,7 +126,7 @@ structure ChartDatumOpens (D : LocallyRingedSpace.GlueData.{u})
 
 namespace ChartDatumOpens
 
-variable (C : D.ChartDatumOpens Y)
+variable (C : (GlueData.ChartDatumOpens D Y))
 
 /-- The open immersion presenting `C.V i` as an open subspace of `Y`. -/
 noncomputable abbrev ι (i : D.J) : Y.restrict (C.V i).isOpenEmbedding ⟶ Y :=
@@ -145,7 +147,7 @@ lemma range_pullback_fst (i j : D.J) :
     range_ofRestrict_base, range_ofRestrict_base, Set.inter_comm]
 
 /-- The general descent datum underlying a descent datum on opens. -/
-noncomputable def toChartDatum : D.ChartDatum Y where
+noncomputable def toChartDatum : (ChartDatum D Y) where
   V i := Y.restrict (C.V i).isOpenEmbedding
   v i := C.ι i
   v_open _ := inferInstance
@@ -186,16 +188,16 @@ theorem existsUnique_transitionLift (i j : D.J) :
 
 /-- The morphism `Y ⟶ D.glued` determined by a descent datum. -/
 noncomputable def hom : Y ⟶ D.glued :=
-  (D.existsUnique_hom_to_glued C.toChartDatum).choose
+  ((existsUnique_hom_to_glued D C.toChartDatum)).choose
 
 /-- Restricted to `C.V i`, the morphism `C.hom` is `C.g i` followed by `D.ι i`. -/
 lemma hom_spec (i : D.J) : C.ι i ≫ C.hom = C.g i ≫ D.ι i :=
-  (D.existsUnique_hom_to_glued C.toChartDatum).choose_spec.1 i
+  ((existsUnique_hom_to_glued D C.toChartDatum)).choose_spec.1 i
 
 /-- `C.hom` is the unique morphism `Y ⟶ D.glued` whose restriction to each `C.V i` is
 `C.g i ≫ D.ι i`. -/
 lemma hom_unique {f : Y ⟶ D.glued} (hf : ∀ i, C.ι i ≫ f = C.g i ≫ D.ι i) : f = C.hom :=
-  (D.existsUnique_hom_to_glued C.toChartDatum).choose_spec.2 f hf
+  ((existsUnique_hom_to_glued D C.toChartDatum)).choose_spec.2 f hf
 
 end ChartDatumOpens
 
@@ -203,24 +205,24 @@ end ChartDatumOpens
 inverse images of the charts, and the local morphisms are the factorisations of `f` through the
 charts. -/
 noncomputable def chartDatumOpensOfHom (D : LocallyRingedSpace.GlueData.{u})
-    {Y : LocallyRingedSpace.{u}} (f : Y ⟶ D.glued) : D.ChartDatumOpens Y where
-  V i := D.preimageChart f i
+    {Y : LocallyRingedSpace.{u}} (f : Y ⟶ D.glued) : (GlueData.ChartDatumOpens D Y) where
+  V i := (GlueData.preimageChart D f i)
   iSup_V := by
     refine Opens.ext ?_
     rw [Opens.coe_iSup, Opens.coe_top, Set.iUnion_eq_univ_iff]
     intro y
     obtain ⟨i, x, hx⟩ := D.ι_jointly_surjective (f.base y)
     exact ⟨i, x, hx⟩
-  g i := D.chartFactor f i
+  g i := (GlueData.chartFactor D f i)
   preimage_overlap i j := by
-    have hfac (x : Y.restrict (D.preimageChart f i).isOpenEmbedding) :
-        (D.ι i).base ((D.chartFactor f i).base x) =
-          f.base ((Y.ofRestrict (D.preimageChart f i).isOpenEmbedding).base x) :=
+    have hfac (x : Y.restrict ((GlueData.preimageChart D f i)).isOpenEmbedding) :
+        (D.ι i).base (((GlueData.chartFactor D f i)).base x) =
+          f.base ((Y.ofRestrict ((GlueData.preimageChart D f i)).isOpenEmbedding).base x) :=
       ConcreteCategory.congr_hom
         (congrArg (fun q ↦ q.base)
-          (LocallyRingedSpace.IsOpenImmersion.lift_fac _ _ (D.range_ofRestrict_comp_subset f i))) x
+          (LocallyRingedSpace.IsOpenImmersion.lift_fac _ _ ((GlueData.range_ofRestrict_comp_subset D f i)))) x
     ext x
-    rw [Set.mem_preimage, Set.mem_preimage, D.range_overlap i j, Set.mem_preimage, hfac x,
+    rw [Set.mem_preimage, Set.mem_preimage, (range_overlap D i j), Set.mem_preimage, hfac x,
       range_ofRestrict_base, coe_preimageChart, Set.mem_preimage]
   transition i j := by
     rw [chartFactor, chartFactor, LocallyRingedSpace.IsOpenImmersion.lift_fac,
@@ -230,34 +232,34 @@ noncomputable def chartDatumOpensOfHom (D : LocallyRingedSpace.GlueData.{u})
 /-- The covering of `D.chartDatumOpensOfHom f` is by the opens `D.preimageChart f i`. -/
 @[simp]
 lemma chartDatumOpensOfHom_V (f : Y ⟶ D.glued) (i : D.J) :
-    (D.chartDatumOpensOfHom f).V i = D.preimageChart f i := rfl
+    ((GlueData.chartDatumOpensOfHom D f)).V i = (GlueData.preimageChart D f i) := rfl
 
 /-- The local morphisms of `D.chartDatumOpensOfHom f` are the factorisations
 `D.chartFactor f i`. -/
 @[simp]
 lemma chartDatumOpensOfHom_g (f : Y ⟶ D.glued) (i : D.J) :
-    (D.chartDatumOpensOfHom f).g i = D.chartFactor f i := rfl
+    ((GlueData.chartDatumOpensOfHom D f)).g i = (GlueData.chartFactor D f i) := rfl
 
 /-- Each local morphism of `D.chartDatumOpensOfHom f`, followed by `D.ι i`, is the restriction
 of `f` to the corresponding open. -/
 lemma chartDatumOpensOfHom_g_comp_ι (f : Y ⟶ D.glued) (i : D.J) :
-    (D.chartDatumOpensOfHom f).g i ≫ D.ι i = (D.chartDatumOpensOfHom f).ι i ≫ f :=
-  LocallyRingedSpace.IsOpenImmersion.lift_fac _ _ (D.range_ofRestrict_comp_subset f i)
+    ((GlueData.chartDatumOpensOfHom D f)).g i ≫ D.ι i = ((GlueData.chartDatumOpensOfHom D f)).ι i ≫ f :=
+  LocallyRingedSpace.IsOpenImmersion.lift_fac _ _ ((GlueData.range_ofRestrict_comp_subset D f i))
 
 /-- A descent datum on opens is recovered from any morphism inducing it: the covering is forced
 to be the inverse-image covering, and the local morphisms are then forced too. -/
-theorem chartDatumOpensOfHom_eq (C : D.ChartDatumOpens Y) {f : Y ⟶ D.glued}
-    (hf : ∀ i, C.ι i ≫ f = C.g i ≫ D.ι i) : D.chartDatumOpensOfHom f = C := by
-  have hV : ∀ i, (D.chartDatumOpensOfHom f).V i = C.V i := by
+theorem chartDatumOpensOfHom_eq (C : (GlueData.ChartDatumOpens D Y)) {f : Y ⟶ D.glued}
+    (hf : ∀ i, C.ι i ≫ f = C.g i ≫ D.ι i) : (GlueData.chartDatumOpensOfHom D f) = C := by
+  have hV : ∀ i, ((GlueData.chartDatumOpensOfHom D f)).V i = C.V i := by
     intro i
     refine Opens.ext ?_
     rw [chartDatumOpensOfHom_V, coe_preimageChart, ← C.toChartDatum.range_v hf i,
       ChartDatumOpens.toChartDatum_v]
     exact range_ofRestrict_base Y (C.V i)
   obtain ⟨V, hiSup, g, hpre, htr⟩ := C
-  have hV' : (fun i ↦ (D.chartDatumOpensOfHom f).V i) = V := funext hV
+  have hV' : (fun i ↦ ((GlueData.chartDatumOpensOfHom D f)).V i) = V := funext hV
   subst hV'
-  have hg : (fun i ↦ (D.chartDatumOpensOfHom f).g i) = g := by
+  have hg : (fun i ↦ ((GlueData.chartDatumOpensOfHom D f)).g i) = g := by
     funext i
     rw [← cancel_mono (D.ι i), chartDatumOpensOfHom_g_comp_ι, ← hf i]
   subst hg
@@ -271,10 +273,10 @@ This is the counterpart for morphisms into the gluing of
 `AlgebraicGeometry.LocallyRingedSpace.GlueData.homOutEquiv`. -/
 @[stacks 01JB "Mor(Y, X) is the set of descent data on an open covering of Y"]
 noncomputable def homIntoEquiv (D : LocallyRingedSpace.GlueData.{u})
-    (Y : LocallyRingedSpace.{u}) : (Y ⟶ D.glued) ≃ D.ChartDatumOpens Y where
-  toFun f := D.chartDatumOpensOfHom f
+    (Y : LocallyRingedSpace.{u}) : (Y ⟶ D.glued) ≃ (GlueData.ChartDatumOpens D Y) where
+  toFun f := (GlueData.chartDatumOpensOfHom D f)
   invFun C := C.hom
-  left_inv f := ((D.chartDatumOpensOfHom f).hom_unique
+  left_inv f := (((GlueData.chartDatumOpensOfHom D f)).hom_unique
     (fun i ↦ (chartDatumOpensOfHom_g_comp_ι f i).symm)).symm
   right_inv C := chartDatumOpensOfHom_eq C C.hom_spec
 
@@ -283,3 +285,4 @@ end MappingProperty
 end AlgebraicGeometry.LocallyRingedSpace.GlueData
 
 end
+end Stacks

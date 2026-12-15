@@ -101,7 +101,7 @@ open Stacks.Sheaves.RingedSpaceDifferentials (sheafAdjunction structureSheafMap)
 
 /-- An induced section on a smaller open is the restriction of the induced section on the whole
 inverse image. -/
-theorem ambientSection_eq_unit_comp {X Y : TopCat.{u}} (f : X ⟶ Y) (F : Y.Sheaf CommRingCat.{u})
+theorem _root_.Stacks.AlgebraicGeometry.ambientSection_eq_unit_comp {X Y : TopCat.{u}} (f : X ⟶ Y) (F : Y.Sheaf CommRingCat.{u})
     {W : Opens Y} {V : Opens X} (hV : V ≤ (Opens.map f).obj W) :
     ambientSection f F hV =
       ((TopCat.Sheaf.pullbackPushforwardAdjunction CommRingCat.{u} f).unit.app F).hom.app
@@ -112,11 +112,11 @@ theorem ambientSection_eq_unit_comp {X Y : TopCat.{u}} (f : X ⟶ Y) (F : Y.Shea
 
 /-- **The structure map of an inverse-image ringed space on induced sections** is the comorphism:
 `h^♯ : h⁻¹𝒪_T ⟶ 𝒪_S` takes the section induced by `t` on `V ⊆ h⁻¹W` to `h^♯(t)|_V`. -/
-theorem ambientSection_comp_ringedSpaceStructureMap {S T : RingedSpace.{u, u}} (h : S ⟶ T)
+theorem _root_.Stacks.AlgebraicGeometry.ambientSection_comp_ringedSpaceStructureMap {S T : RingedSpace.{u, u}} (h : S ⟶ T)
     {W : Opens T.carrier} {V : Opens S.carrier} (hV : V ≤ (Opens.map h.hom.base).obj W) :
     ambientSection h.hom.base T.sheaf hV ≫ (ringedSpaceStructureMap h).hom.app (op V) =
       h.hom.c.app (op W) ≫ S.presheaf.map (homOfLE hV).op := by
-  rw [ambientSection_eq_unit_comp]
+  rw [Stacks.AlgebraicGeometry.ambientSection_eq_unit_comp]
   refine (Category.assoc _ _ _).trans ?_
   refine (congrArg (_ ≫ ·) ((ringedSpaceStructureMap h).hom.naturality (homOfLE hV).op)).trans ?_
   refine (Category.assoc _ _ _).symm.trans ?_
@@ -125,12 +125,12 @@ theorem ambientSection_comp_ringedSpaceStructureMap {S T : RingedSpace.{u, u}} (
 
 /-- The structure map `h^♯ : h⁻¹𝒪_T ⟶ 𝒪_S` sends the section induced by `t` on `V ⊆ h⁻¹W` to
 `h^♯(t)|_V`. -/
-theorem ringedSpaceStructureMap_ambientSection {S T : RingedSpace.{u, u}} (h : S ⟶ T)
+theorem _root_.Stacks.AlgebraicGeometry.ringedSpaceStructureMap_ambientSection {S T : RingedSpace.{u, u}} (h : S ⟶ T)
     {W : Opens T.carrier} {V : Opens S.carrier} (hV : V ≤ (Opens.map h.hom.base).obj W)
     (t : T.presheaf.obj (op W)) :
     ((ringedSpaceStructureMap h).hom.app (op V)).hom (ambientSection h.hom.base T.sheaf hV t) =
       (S.presheaf.map (homOfLE hV).op).hom ((h.hom.c.app (op W)).hom t) :=
-  ConcreteCategory.congr_hom (ambientSection_comp_ringedSpaceStructureMap h hV) t
+  ConcreteCategory.congr_hom (Stacks.AlgebraicGeometry.ambientSection_comp_ringedSpaceStructureMap h hV) t
 
 namespace Scheme
 
@@ -138,11 +138,11 @@ variable {X Y Y' : Scheme.{u}} (j : Y ⟶ Y') (f : X ⟶ Y)
 
 /-- The unit of `(f ≫ j)⁻¹ ⊣ (f ≫ j)_*` followed by the reduction of the source is the
 comorphism of `j` followed by the unit of `f⁻¹ ⊣ f_*`. -/
-theorem unit_comp_map_liftSourceReduction :
+theorem _root_.Stacks.AlgebraicGeometry.Scheme.unit_comp_map_liftSourceReduction :
     (sheafAdjunction (f.toLRSHom.toShHom ≫ j.toLRSHom.toShHom)).unit.app Y'.sheaf ≫
         (TopCat.Sheaf.pushforward CommRingCat.{u} f.toLRSHom.toShHom.hom.base ⋙
           TopCat.Sheaf.pushforward CommRingCat.{u} j.toLRSHom.toShHom.hom.base).map
-          (liftSourceReduction j f) =
+          (Stacks.AlgebraicGeometry.Scheme.liftSourceReduction j f) =
       structureSheafMap j.toLRSHom.toShHom ≫
         (TopCat.Sheaf.pushforward CommRingCat.{u} j.toLRSHom.toShHom.hom.base).map
           ((sheafAdjunction f.toLRSHom.toShHom).unit.app Y.sheaf) := by
@@ -161,7 +161,7 @@ theorem unit_comp_map_liftSourceReduction :
     refine (congrArg (L.unit.app Y'.sheaf ≫ ·) ((R.map_comp _ _).symm.trans
       ((congrArg R.map (Iso.inv_hom_id _)).trans (R.map_id _)))).trans ?_
     exact Category.comp_id _
-  have h3 : R.map (liftSourceReduction j f) =
+  have h3 : R.map (Stacks.AlgebraicGeometry.Scheme.liftSourceReduction j f) =
       R.map (Stacks.SheafOfModules.inverseImageCompIso f.toLRSHom.toShHom j.toLRSHom.toShHom).hom ≫
         R.map (Stacks.SheafOfModules.inverseImageFirstRingMap f.toLRSHom.toShHom
           j.toLRSHom.toShHom) :=
@@ -190,33 +190,33 @@ theorem unit_comp_map_liftSourceReduction :
 /-- The reduction of the source `(f ≫ j)⁻¹𝒪_{Y'} ⟶ f⁻¹𝒪_Y`, precomposed with the induced-section
 map from `𝒪_{Y'}(W)`, is the comorphism `j^♯` on `W` followed by the induced-section map from
 `𝒪_Y(j⁻¹W)`. -/
-theorem ambientSection_comp_liftSourceReduction {W : _root_.TopologicalSpace.Opens Y'.carrier}
+theorem _root_.Stacks.AlgebraicGeometry.Scheme.ambientSection_comp_liftSourceReduction {W : _root_.TopologicalSpace.Opens Y'.carrier}
     {V : _root_.TopologicalSpace.Opens X.carrier}
     (hV : V ≤ (_root_.TopologicalSpace.Opens.map (f ≫ j).toLRSHom.toShHom.hom.base).obj W) :
     ambientSection (f ≫ j).toLRSHom.toShHom.hom.base Y'.sheaf hV ≫
-        (liftSourceReduction j f).hom.app (op V) =
+        (Stacks.AlgebraicGeometry.Scheme.liftSourceReduction j f).hom.app (op V) =
       j.toLRSHom.toShHom.hom.c.app (op W) ≫
         ambientSection f.toLRSHom.toShHom.hom.base Y.sheaf hV := by
-  rw [ambientSection_eq_unit_comp]
+  rw [Stacks.AlgebraicGeometry.ambientSection_eq_unit_comp]
   refine (Category.assoc _ _ _).trans ?_
-  refine (congrArg (_ ≫ ·) ((liftSourceReduction j f).hom.naturality (homOfLE hV).op)).trans ?_
+  refine (congrArg (_ ≫ ·) ((Stacks.AlgebraicGeometry.Scheme.liftSourceReduction j f).hom.naturality (homOfLE hV).op)).trans ?_
   refine (Category.assoc _ _ _).symm.trans ?_
   refine (congrArg (· ≫ _) (congrArg (fun φ => φ.hom.app (op W))
-    (unit_comp_map_liftSourceReduction j f))).trans ?_
+    (Stacks.AlgebraicGeometry.Scheme.unit_comp_map_liftSourceReduction j f))).trans ?_
   refine (Category.assoc _ _ _).trans ?_
-  exact congrArg (_ ≫ ·) (ambientSection_eq_unit_comp f.toLRSHom.toShHom.hom.base Y.sheaf hV).symm
+  exact congrArg (_ ≫ ·) (Stacks.AlgebraicGeometry.ambientSection_eq_unit_comp f.toLRSHom.toShHom.hom.base Y.sheaf hV).symm
 
 /-- **The reduction of the source on induced sections**: `f⁻¹𝒪_{Y'} ⟶ f⁻¹𝒪_Y` takes the section
 induced by `t` to the section induced by `j^♯(t)`. -/
-theorem liftSourceReduction_ambientSection {W : _root_.TopologicalSpace.Opens Y'.carrier}
+theorem _root_.Stacks.AlgebraicGeometry.Scheme.liftSourceReduction_ambientSection {W : _root_.TopologicalSpace.Opens Y'.carrier}
     {V : _root_.TopologicalSpace.Opens X.carrier}
     (hV : V ≤ (_root_.TopologicalSpace.Opens.map (f ≫ j).toLRSHom.toShHom.hom.base).obj W)
     (t : Y'.presheaf.obj (op W)) :
-    ((liftSourceReduction j f).hom.app (op V)).hom
+    ((Stacks.AlgebraicGeometry.Scheme.liftSourceReduction j f).hom.app (op V)).hom
         (ambientSection (f ≫ j).toLRSHom.toShHom.hom.base Y'.sheaf hV t) =
       ambientSection f.toLRSHom.toShHom.hom.base Y.sheaf hV
         ((j.toLRSHom.toShHom.hom.c.app (op W)).hom t) :=
-  ConcreteCategory.congr_hom (ambientSection_comp_liftSourceReduction j f hV) t
+  ConcreteCategory.congr_hom (Stacks.AlgebraicGeometry.Scheme.ambientSection_comp_liftSourceReduction j f hV) t
 
 end Scheme
 

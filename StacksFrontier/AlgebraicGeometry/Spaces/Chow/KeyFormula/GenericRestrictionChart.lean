@@ -33,24 +33,26 @@ at the generic point of `Z` gives the ratio of `s_ξ` to `m` there.
 * [Stacks Project, Tag 0ENC](https://stacks.math.columbia.edu/tag/0ENC)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasWeakSheafify_commRingCat
 
 @[expose] public noncomputable section
 
-open CategoryTheory Opposite
+open _root_.CategoryTheory _root_.Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] pointTopology
 attribute [local instance] chartMeromorphicAlgebra
 attribute [local instance] meromorphicSectionModuleRingedSiteModule
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {X : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (hX : IsAlgebraicSpace B S hS X)
     (hdec : IsDecentSpace B S hS X)
-    (hN : HasEtaleLocalProperty B S hS X (fun Y : Scheme.{u} => IsLocallyNoetherian Y))
+    (hN : HasEtaleLocalProperty B S hS X (fun Y : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsLocallyNoetherian Y))
     (Z : PrimeDivisor B S hS X)
     (L : Modules.{u, u} B S hS X hX) (hL : IsInvertibleModule (B := B) ⟨X, hX⟩ L)
     (V : SmallEtale B S hS Z.subspace.toFunctor)
@@ -64,7 +66,7 @@ multiplied to give the image of `m`. -/
 def PrimeDivisor.genericFibreCoefficient
     (m : (Z.restrictModule B S hS hX L).val.obj (op V)) :
     Z.genericResidueField B S hS hX hdec :=
-  (Scheme.ΓSpecIso (CommRingCat.of (Z.genericResidueField B S hS hX hdec))).hom.hom
+  (AlgebraicGeometry.Scheme.ΓSpecIso (CommRingCat.of (Z.genericResidueField B S hS hX hdec))).hom.hom
     ((Equiv.ofBijective _ (Z.bijective_smul_genericFieldGenerator B S hS hX hdec L hL
       (Z.genericFieldChart B S hS hX hdec) (𝟙 _))).symm
       ((modulePullbackChartFMap B S hS (Z.genericFieldMorphism B S hS hX hdec)
@@ -78,7 +80,7 @@ theorem PrimeDivisor.modulePullbackChartFMap_eq_genericFibreCoefficient_smul
         (Z.restrictModule B S hS hX L)).app (genericFieldPointChartDiagram B S hS _ V g hg) m =
       (show chartRing B S hS (Z.genericFieldSpace B S hS hX hdec).obj
           (Z.genericFieldSpace B S hS hX hdec).property (Z.genericFieldChart B S hS hX hdec) from
-        (Scheme.ΓSpecIso (CommRingCat.of (Z.genericResidueField B S hS hX hdec))).inv.hom
+        (AlgebraicGeometry.Scheme.ΓSpecIso (CommRingCat.of (Z.genericResidueField B S hS hX hdec))).inv.hom
           (Z.genericFibreCoefficient B S hS hX hdec L hL V g hg m)) •
         Z.genericFibreGenerator B S hS hX hdec L hL := by
   refine ((Equiv.ofBijective _ (Z.bijective_smul_genericFieldGenerator B S hS hX hdec L hL
@@ -123,7 +125,7 @@ theorem PrimeDivisor.genericFieldValue_eq_of_eval_eq_tmul
     map_mul, hc, Z.genericFieldGenerator_id B S hS hX hdec L hL]
   set r : chartRing B S hS (Z.genericFieldSpace B S hS hX hdec).obj
       (Z.genericFieldSpace B S hS hX hdec).property (Z.genericFieldChart B S hS hX hdec) :=
-    (Scheme.ΓSpecIso (CommRingCat.of (Z.genericResidueField B S hS hX hdec))).inv.hom
+    (AlgebraicGeometry.Scheme.ΓSpecIso (CommRingCat.of (Z.genericResidueField B S hS hX hdec))).inv.hom
       (Z.genericFibreCoefficient B S hS hX hdec L hL V g hg m)
   have h := meromorphicSectionModule_smul_tmul B S hS (Z.genericFieldSpace B S hS hX hdec).obj
     (Z.genericFieldSpace B S hS hX hdec).property
@@ -156,3 +158,4 @@ theorem PrimeDivisor.genericRestriction_chart
 end AlgebraicGeometry.Space
 
 end
+end Stacks

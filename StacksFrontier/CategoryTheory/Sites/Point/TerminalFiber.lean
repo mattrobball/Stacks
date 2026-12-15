@@ -39,13 +39,15 @@ a singleton.  That is the shape of the argument in
 * [Stacks Project, Tag 04I6](https://stacks.math.columbia.edu/tag/04I6)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory CategoryTheory.Limits
 
 universe w v u
 
 namespace CategoryTheory.GrothendieckTopology
+open scoped _root_.CategoryTheory.GrothendieckTopology
 
 variable {C : Type u} [Category.{v} C] {J : GrothendieckTopology C} (Φ : J.Point.{w})
   [LocallySmall.{w} C]
@@ -55,14 +57,14 @@ exact by `CategoryTheory.GrothendieckTopology.Point.sheafFiber_leftExact`, which
 [Stacks Project, Tag 00Y5] (3), so in particular it preserves the terminal object. -/
 noncomputable def Point.isTerminalSheafFiberOfIsTerminal {E : Sheaf J (Type w)}
     (hE : IsTerminal E) : IsTerminal (Φ.sheafFiber.obj E) :=
-  haveI := Φ.sheafFiber_leftExact
+  haveI := (sheafFiber_leftExact Φ)
   hE.isTerminalObj (Φ.sheafFiber (A := Type w)) E
 
 /-- **The fibre of a terminal sheaf at a point of a site is a subsingleton.**  A terminal object
 of `Type w` is isomorphic to `PUnit`. -/
 theorem Point.subsingleton_sheafFiber_of_isTerminal {E : Sheaf J (Type w)}
     (hE : IsTerminal E) : Subsingleton (Φ.sheafFiber.obj E) :=
-  ((Φ.isTerminalSheafFiberOfIsTerminal hE).uniqueUpToIso
+  (((isTerminalSheafFiberOfIsTerminal Φ hE)).uniqueUpToIso
     Types.isTerminalPUnit).toEquiv.subsingleton
 
 /-- Any two elements of the fibre of a terminal sheaf are equal.  This is the form in which the
@@ -72,8 +74,9 @@ the value at the terminal sheaf of an arbitrary isomorphism of stalk functors wi
 by hand, no description of the isomorphism being available. -/
 theorem Point.eq_of_isTerminal {E : Sheaf J (Type w)} (hE : IsTerminal E)
     (a b : Φ.sheafFiber.obj E) : a = b :=
-  (Φ.subsingleton_sheafFiber_of_isTerminal hE).allEq a b
+  ((subsingleton_sheafFiber_of_isTerminal Φ hE)).allEq a b
 
 end CategoryTheory.GrothendieckTopology
 
 end
+end Stacks

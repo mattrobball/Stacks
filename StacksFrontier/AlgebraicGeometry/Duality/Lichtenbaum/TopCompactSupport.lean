@@ -56,7 +56,7 @@ values does.
 -- This file uses the locally small derived-category models below, which are not
 -- global instances (see `StacksFrontier.Homology.DerivedCategory.LocallySmall`):
 -- `D(𝒪_X)` for a scheme.
-attribute [local instance] AlgebraicGeometry.Scheme.Modules.hasDerivedCategory
+attribute [local instance] Stacks.AlgebraicGeometry.Scheme.Modules.hasDerivedCategory
 
 @[expose] public noncomputable section
 
@@ -74,7 +74,7 @@ variable {k : Type u} [Field k] {X : Scheme.{u}} (p : X ⟶ Spec (.of k)) [IsPro
 `ω_X` is coherent with property `(S₂)` and its support is the union of the irreducible components
 of maximal dimension, which for `X` integral is `X`; so it is torsion free by
 [Stacks, Tag 0AXY]. -/
-theorem isTorsionFree_relativeDualizingModule [IsIntegral X] :
+theorem isTorsionFree_relativeDualizingModule [AlgebraicGeometry.IsIntegral X] :
     IsTorsionFree (relativeDualizingModule p
       (isQuasicoherent_homology_derivedPushforward_of_qcqs p)
       (DerivedPushforward.derivedStructureSheaf (Spec (.of k)))) := by
@@ -86,16 +86,16 @@ theorem isTorsionFree_relativeDualizingModule [IsIntegral X] :
     exact Set.mem_singleton _
   have hUniv : topologicalKrullDim (Set.univ : Set X) = topologicalKrullDim X :=
     IsHomeomorph.topologicalKrullDim_eq _ (Homeomorph.Set.univ X).isHomeomorph
-  have hmem : ∀ x : X, x ∈ _root_.SheafOfModules.supp (relativeDualizingModule p
+  have hmem : ∀ x : X, x ∈ SheafOfModules.supp (relativeDualizingModule p
       (isQuasicoherent_homology_derivedPushforward_of_qcqs p)
       (DerivedPushforward.derivedStructureSheaf (Spec (.of k)))) := fun x => by
     rw [hsupp]
     exact Set.mem_sUnion.mpr ⟨Set.univ, ⟨hComp, hUniv⟩, Set.mem_univ x⟩
   have h := isTorsionFree_tfae X _ ⟨genericPoint X, hmem _⟩
-  have h3 : genericPoint X ∈ _root_.SheafOfModules.supp (relativeDualizingModule p
+  have h3 : genericPoint X ∈ SheafOfModules.supp (relativeDualizingModule p
         (isQuasicoherent_homology_derivedPushforward_of_qcqs p)
         (DerivedPushforward.derivedStructureSheaf (Spec (.of k)))) ∧
-      SheafHasPropertySk X (relativeDualizingModule p
+      AlgebraicGeometry.SheafHasPropertySk X (relativeDualizingModule p
         (isQuasicoherent_homology_derivedPushforward_of_qcqs p)
         (DerivedPushforward.derivedStructureSheaf (Spec (.of k)))) 1 :=
     ⟨hmem _, fun x => (min_le_min (by norm_num) le_rfl).trans (hS2 x)⟩
@@ -118,23 +118,23 @@ integral scheme proper over `k` of dimension `d`, a section of the `(-d)`-th coh
 that sheaf is `ω_X`, which is quasi-coherent and torsion free
 (`Stacks.Duality.Lichtenbaum.isTorsionFree_relativeDualizingModule`), and `W ∩ V` is nonempty
 as soon as `W` is. -/
-theorem standardRelativeDualizingComplex_homology_section_eq_zero [IsIntegral X] (d : ℕ)
+theorem standardRelativeDualizingComplex_homology_section_eq_zero [AlgebraicGeometry.IsIntegral X] (d : ℕ)
     (hd : topologicalKrullDim X = d) (V : X.Opens) (hV : (V : Set X).Nonempty) (W : X.Opens)
     (z : Γ((@DerivedCategory.homologyFunctor X.Modules _ _
       (HasDerivedCategory.standard X.Modules) (-(d : ℤ))).obj
-        (standardRelativeDualizingComplex p), W))
+        (AlgebraicGeometry.standardRelativeDualizingComplex p), W))
     (hz : ((@DerivedCategory.homologyFunctor X.Modules _ _
       (HasDerivedCategory.standard X.Modules) (-(d : ℤ))).obj
-        (standardRelativeDualizingComplex p)).presheaf.map
+        (AlgebraicGeometry.standardRelativeDualizingComplex p)).presheaf.map
           (homOfLE (inf_le_left : W ⊓ V ≤ W)).op z = 0) :
     z = 0 := by
   have hdn : ENat.toNat ((topologicalKrullDim X).getD 0) = d := by rw [hd]; rfl
   let e : (@DerivedCategory.homologyFunctor X.Modules _ _
       (HasDerivedCategory.standard X.Modules) (-(d : ℤ))).obj
-        (standardRelativeDualizingComplex p) ≅
+        (AlgebraicGeometry.standardRelativeDualizingComplex p) ≅
       relativeDualizingModule p (isQuasicoherent_homology_derivedPushforward_of_qcqs p)
         (DerivedPushforward.derivedStructureSheaf (Spec (.of k))) :=
-    (StacksDraft.DerivedModel.modelHomologyFunctorIso (Scheme.Modules.hasDerivedCategory X)
+    (StacksDraft.DerivedModel.modelHomologyFunctorIso (AlgebraicGeometry.Scheme.Modules.hasDerivedCategory X)
       (HasDerivedCategory.standard X.Modules) (-(d : ℤ))).app _ ≪≫
       eqToIso (by rw [relativeDualizingModule, hdn])
   have := isQuasicoherent_relativeDualizingModule p
@@ -156,10 +156,10 @@ theorem standardRelativeDualizingComplex_homology_section_eq_zero [IsIntegral X]
 theorem isZero_homology_standardRelativeDualizingComplex (d : ℕ)
     (hd : topologicalKrullDim X = d) (j : ℤ) (hj : j < -(d : ℤ)) :
     IsZero ((@DerivedCategory.homologyFunctor X.Modules _ _
-      (HasDerivedCategory.standard X.Modules) j).obj (standardRelativeDualizingComplex p)) := by
+      (HasDerivedCategory.standard X.Modules) j).obj (AlgebraicGeometry.standardRelativeDualizingComplex p)) := by
   have hdn : ENat.toNat ((topologicalKrullDim X).getD 0) = d := by rw [hd]; rfl
   exact (isZero_homology_of_lt_of_isProper p j (by rw [hdn]; exact hj)).of_iso
-    ((StacksDraft.DerivedModel.modelHomologyFunctorIso (Scheme.Modules.hasDerivedCategory X)
+    ((StacksDraft.DerivedModel.modelHomologyFunctorIso (AlgebraicGeometry.Scheme.Modules.hasDerivedCategory X)
       (HasDerivedCategory.standard X.Modules) j).app _)
 
 /-- **`H^{-d}_c(U, R𝓗om(G, ω_X^•)|_U) = 0` on a proper variety of dimension `d`, for `U ≠ X`.**
@@ -174,26 +174,26 @@ nonzero global section vanishing on a nonempty open
 (`Stacks.Duality.Lichtenbaum.homology_derivedDualInto_section_eq_zero`); [Stacks, Tag 0G5C] then
 gives `H^0_c(U, K|_U) = 0`
 (`Stacks.Duality.Lichtenbaum.subsingleton_degreeZeroCompactSupport_of_forall_eq_zero`). -/
-theorem subsingleton_degreeZeroCompactSupport_shift_boundedCoherentDuality [IsIntegral X]
-    (d : ℕ) (hd : topologicalKrullDim X = d) (G : X.Modules) (hG : G.IsCoherent)
+theorem subsingleton_degreeZeroCompactSupport_shift_boundedCoherentDuality [AlgebraicGeometry.IsIntegral X]
+    (d : ℕ) (hd : topologicalKrullDim X = d) (G : X.Modules) (hG : (Root.SheafOfModules.IsCoherent G))
     (U : X.Opens) (hU : ((U : Set X)ᶜ).Nonempty) :
     letI := LocallyOfFiniteType.isLocallyNoetherian p
     letI : CompactSpace X := QuasiCompact.compactSpace_of_compactSpace p
-    letI : IsNoetherian X := ⟨⟩
-    Subsingleton (degreeZeroCompactSupport p U ((restrictBoundedCoherentLift U.ι).obj
-      ((((boundedCoherentDuality X (isDualizingComplex_standardRelativeDualizingComplex p)).obj
+    letI : AlgebraicGeometry.IsNoetherian X := ⟨⟩
+    Subsingleton (AlgebraicGeometry.degreeZeroCompactSupport p U ((AlgebraicGeometry.restrictBoundedCoherentLift U.ι).obj
+      ((((boundedCoherentDuality X (AlgebraicGeometry.isDualizingComplex_standardRelativeDualizingComplex p)).obj
         (op ⟨(@DerivedCategory.singleFunctor X.Modules _ _
           (HasDerivedCategory.standard X.Modules) 0).obj G,
-            derivedCategoryBBounded_singleFunctor_obj X G hG⟩) :
-              BoundedCoherentDerived X))⟦-(d : ℤ)⟧))) := by
+            AlgebraicGeometry.derivedCategoryBBounded_singleFunctor_obj X G hG⟩) :
+              AlgebraicGeometry.BoundedCoherentDerived X))⟦-(d : ℤ)⟧))) := by
   let := LocallyOfFiniteType.isLocallyNoetherian p
   let : CompactSpace X := QuasiCompact.compactSpace_of_compactSpace p
-  let : IsNoetherian X := ⟨⟩
+  let : AlgebraicGeometry.IsNoetherian X := ⟨⟩
   let := HasDerivedCategory.standard X.Modules
   let : HasDerivedCategory (Stacks.SheafOfModules.StructureSheafModules X.sheaf) :=
     HasDerivedCategory.standard _
-  let ω := standardRelativeDualizingComplex p
-  let D : DerivedCategory X.Modules := RingedSite.derivedDualInto
+  let ω := AlgebraicGeometry.standardRelativeDualizingComplex p
+  let D : DerivedCategory X.Modules := AlgebraicGeometry.RingedSite.derivedDualInto
     (Stacks.SheafOfModules.ringedSite X.sheaf) ω ((DerivedCategory.singleFunctor X.Modules 0).obj G)
   have hωGE : (show DerivedCategory (Stacks.SheafOfModules.StructureSheafModules X.sheaf) from
       ω).IsGE (-(d : ℤ)) :=
@@ -204,14 +204,14 @@ theorem subsingleton_degreeZeroCompactSupport_shift_boundedCoherentDuality [IsIn
     (DerivedCategory.isLE_iff _ _).2 fun j hj =>
       DerivedCategory.isZero_of_isLE ((DerivedCategory.singleFunctor X.Modules 0).obj G) 0 j hj
   have hDGE := Stacks.SheafOfModules.isGE_derivedSheafHom X.sheaf _ _ 0 (-(d : ℤ)) hGLE hωGE
-  let K : BoundedCoherentDerived X :=
-    (boundedCoherentDuality X (isDualizingComplex_standardRelativeDualizingComplex p)).obj
+  let K : AlgebraicGeometry.BoundedCoherentDerived X :=
+    (boundedCoherentDuality X (AlgebraicGeometry.isDualizingComplex_standardRelativeDualizingComplex p)).obj
       (op ⟨(DerivedCategory.singleFunctor X.Modules 0).obj G,
-        derivedCategoryBBounded_singleFunctor_obj X G hG⟩)
+        AlgebraicGeometry.derivedCategoryBBounded_singleFunctor_obj X G hG⟩)
   let eH : ∀ i : ℤ, (DerivedCategory.homologyFunctor X.Modules i).obj
       (K⟦-(d : ℤ)⟧).obj ≅ (DerivedCategory.homologyFunctor X.Modules (-(d : ℤ) + i)).obj D :=
     fun i => (DerivedCategory.homologyFunctor X.Modules i).mapIso
-      (((boundedCoherentDerived X).ι.commShiftIso (-(d : ℤ))).app K) ≪≫
+      (((AlgebraicGeometry.boundedCoherentDerived X).ι.commShiftIso (-(d : ℤ))).app K) ≪≫
         ((DerivedCategory.homologyFunctor X.Modules 0).shiftIso
           (-(d : ℤ)) i (-(d : ℤ) + i) rfl).app D
   refine subsingleton_degreeZeroCompactSupport_of_forall_eq_zero p (K⟦-(d : ℤ)⟧)

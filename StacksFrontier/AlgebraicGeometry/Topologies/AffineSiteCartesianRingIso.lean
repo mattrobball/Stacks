@@ -56,7 +56,7 @@ theorem isSheaf_of_isIso_restrictionBaseChange_of_iso {J : GrothendieckTopology 
   · intro U E hfin hE
     obtain ⟨hcover, hflat⟩ := (Scheme.presieve₀_mem_precoverage_iff _).mp hE
     let _ (i : E.I₀) : Flat (L.map (E.f i)) := hflat i
-    have hΓ := Scheme.faithfullyFlat_pi_appTop (fun i => L.obj (E.X i)) (fun i => L.map (E.f i))
+    have hΓ := AlgebraicGeometry.Scheme.faithfullyFlat_pi_appTop (fun i => L.obj (E.X i)) (fun i => L.map (E.f i))
       hcover
     convert RingHom.FaithfullyFlat.respectsIso.2 _ (φ.app (op U)).symm.commRingCatIsoToRingEquiv
       (RingHom.FaithfullyFlat.respectsIso.1 _

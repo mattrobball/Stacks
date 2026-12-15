@@ -99,13 +99,15 @@ to the colimit of their rings asks the indexing category to lie in the scheme un
 * [Stacks Project, Tag 049J](https://stacks.math.columbia.edu/tag/049J)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u v w w' z y
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-! ### The elementwise criterion for a cofiltered colimit of sections -/
 
@@ -160,7 +162,7 @@ and `b₂`, and every section of `Q` equalized by `b₁` and `b₂` is a section
 
 This is where filtered colimits of sets commuting with the finite limit defining an equalizer is
 used, and it is the formal content of the reduction of Stacks 08K4 to an affine chart. -/
-theorem limitPreserving_of_isEqualizer {C : Type z} [Category.{y} C] (toScheme : C ⥤ Scheme.{u})
+theorem limitPreserving_of_isEqualizer {C : Type z} [Category.{y} C] (toScheme : C ⥤ AlgebraicGeometry.Scheme.{u})
     {P Q R : Cᵒᵖ ⥤ Type v} (a : P ⟶ Q) (b₁ b₂ : Q ⟶ R)
     (hinj : ∀ Z, Function.Injective (a.app Z))
     (hequalizes : ∀ (Z : Cᵒᵖ) (p : P.obj Z), b₁.app Z (a.app Z p) = b₂.app Z (a.app Z p))
@@ -208,11 +210,11 @@ theorem limitPreserving_of_isEqualizer {C : Type z} [Category.{y} C] (toScheme :
 
 namespace Space.HomSituation
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-- The underlying scheme of a test scheme over the base of the standing data of Stacks 08JT.
 Limit preservation of the relative Hom functor is tested along this functor. -/
-abbrev testSchemeFunctor (s : HomSituation B S hS) : s.SchemesOver ⥤ Scheme.{u} :=
+abbrev testSchemeFunctor (s : HomSituation B S hS) : s.SchemesOver ⥤ AlgebraicGeometry.Scheme.{u} :=
   CostructuredArrow.proj (schemeSpaceFunctor B S hS) s.base ⋙ BigFppfOver.toScheme B S hS
 
 /-- The assertion of Stacks 08K4, as a predicate: the relative Hom functor `Hom(F, G)` of
@@ -228,7 +230,7 @@ here proves it outright. What is proved is
 from an equalizer presentation of the relative Hom functor. -/
 def IsLimitPreservingHom (hc : ModulePushforwardCoherence B S hS)
     (s : HomSituation B S hS) : Prop :=
-  s.F.IsFinitePresentationOnSite →
+  (SheafOfModules.IsFinitePresentationOnSite s.F) →
     Space.IsQuasiCompact B S hS s.f.hom → Space.IsQuasiSeparated B S hS s.f.hom →
       LimitPreserving.{u, u + 1, w, w', u + 1} s.testSchemeFunctor (s.homFunctor hc)
 
@@ -263,3 +265,4 @@ end Space.HomSituation
 end AlgebraicGeometry
 
 end
+end Stacks

@@ -93,7 +93,7 @@ theorem cocontinuousGlobalSectionsIso_hom_app_comp_ΓRes (F : Sheaf J A) (X : C)
         (G.op.ranCounit.app F.obj).app (op X) := by
   have key : (Sheaf.ΓNatIsoLim J A).inv.app F ≫ Sheaf.ΓRes F (op X) =
       limit.π F.obj (op X) := by
-    rw [← Sheaf.ΓNatIsoLim_hom_app_comp_π F (op X), ← Category.assoc, Iso.inv_hom_id_app,
+    rw [← CategoryTheory.Sheaf.ΓNatIsoLim_hom_app_comp_π F (op X), ← Category.assoc, Iso.inv_hom_id_app,
       Category.id_comp]
   have hπ : (Functor.whiskerRight
         (𝟙 (G.sheafPushforwardCocontinuous A J K ⋙ sheafToPresheaf K A)) lim).app F ≫
@@ -114,7 +114,7 @@ theorem cocontinuousGlobalSectionsIso_hom_app_comp_ΓRes (F : Sheaf J A) (X : C)
         (congrArg (fun z ↦ z ≫ (G.op.ranCounit.app F.obj).app (op X)) hπ))).trans
     ((Category.assoc _ _ _).symm.trans
       (congrArg (fun z ↦ z ≫ (G.op.ranCounit.app F.obj).app (op X))
-        (Sheaf.ΓNatIsoLim_hom_app_comp_π ((G.sheafPushforwardCocontinuous A J K).obj F)
+        (CategoryTheory.Sheaf.ΓNatIsoLim_hom_app_comp_π ((G.sheafPushforwardCocontinuous A J K).obj F)
           (op (G.obj X)))))
 
 end

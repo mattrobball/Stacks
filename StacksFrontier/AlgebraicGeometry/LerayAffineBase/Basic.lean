@@ -157,7 +157,7 @@ does not depend on the dévissage engine. -/
 section DeltaFunctorChase
 
 variable {A : Type*} [Category* A] [Abelian A] {B : Type*} [Category* B]
-  [Preadditive B] (D : DeltaFunctor A B) {S : ShortComplex A}
+  [Preadditive B] (D : CategoryTheory.DeltaFunctor A B) {S : ShortComplex A}
 
 /-- If `Dⁿ(X₂)` and `Dⁿ⁺¹(X₁)` vanish then so does `Dⁿ(X₃)`. -/
 theorem isZero_obj_X₃ (hS : S.ShortExact) (n : ℕ) (h₂ : IsZero ((D.functor n).obj S.X₂))
@@ -195,7 +195,7 @@ abbrev hdi (q : ℕ) (F : X.Modules) : Y.Modules :=
   ((Scheme.Modules.pushforward f).rightDerived q).obj F
 
 /-- The long exact sequence of the higher direct images, as a cohomological δ-functor. -/
-abbrev pushDelta : DeltaFunctor X.Modules Y.Modules :=
+abbrev pushDelta : CategoryTheory.DeltaFunctor X.Modules Y.Modules :=
   Stacks.DerivedIndexing.rightDerivedDeltaFunctorOfEnoughInjectives (Scheme.Modules.pushforward f)
 
 /-- The long exact cohomology sequence over the top open of a scheme, as a cohomological
@@ -241,7 +241,7 @@ theorem isZero_hgroup_pushforward_injective (p : ℕ) (hp : 0 < p) (I : X.Module
     (hI : Injective I) :
     IsZero (Hgroup Y.ringCatSheaf ⊤ p ((Scheme.Modules.pushforward f).obj I)) := by
   have h := Stacks.LeraySections.rightAcyclic_secF_schemePushforward_obj f ⊤ I hI
-  have h2 := ((Functor.rightAcyclic_iff_isIso_and_isZero_rightDerivedPlus
+  have h2 := ((CategoryTheory.Functor.rightAcyclic_iff_isIso_and_isZero_rightDerivedPlus
     (secF Y.ringCatSheaf ⊤) _).2 inferInstance).1 h (p : ℤ) (by exact_mod_cast hp)
   exact (Stacks.DerivedIndexing.isZero_rightDerivedPlus_obj_iff _ rfl _).1 h2
 
@@ -404,12 +404,12 @@ This is the only place affineness of the base is used, and it carries no further
 theorem hasAcyclicDirectImages_of_isAffine [IsAffine Y] [QuasiCompact f] [QuasiSeparated f]
     (F : X.Modules) [F.IsQuasicoherent] : HasAcyclicDirectImages f F := by
   intro q p hp
-  have : (((Scheme.Modules.pushforward f).rightDerivedPlus (q : ℤ)).obj F).IsQuasicoherent :=
+  have : (((CategoryTheory.Functor.rightDerivedPlus (Scheme.Modules.pushforward f) (q : ℤ))).obj F).IsQuasicoherent :=
     Stacks.AlgebraicGeometry.Tag01XJQcohInduction.higherDirectImage_isQuasicoherent f F (q : ℤ)
   exact isZero_hgroup_of_iso
     ((Stacks.DerivedIndexing.rightDerivedIso (Scheme.Modules.pushforward f) q).app F)
     (Stacks.Cohomology.AffineOpen.isZero_hgroup_of_isAffine Y
-      (((Scheme.Modules.pushforward f).rightDerivedPlus (q : ℤ)).obj F) p hp)
+      (((CategoryTheory.Functor.rightDerivedPlus (Scheme.Modules.pushforward f) (q : ℤ))).obj F) p hp)
 
 /-- **Leray degeneration over an affine base.** For `Y` affine, `f` quasi-compact and
 quasi-separated and `ℱ` quasi-coherent, a vanishing bound on the higher direct images is a
@@ -418,7 +418,7 @@ spelling, which is the one the Tag 01XJ uniform vanishing produces. -/
 theorem isZero_hgroup_of_isZero_rightDerivedPlus [IsAffine Y] [QuasiCompact f] [QuasiSeparated f]
     (n : ℕ) (F : X.Modules) [F.IsQuasicoherent]
     (hvan : ∀ q : ℕ, n ≤ q →
-      IsZero (((Scheme.Modules.pushforward f).rightDerivedPlus (q : ℤ)).obj F))
+      IsZero (((CategoryTheory.Functor.rightDerivedPlus (Scheme.Modules.pushforward f) (q : ℤ))).obj F))
     (p : ℕ) (hp : 0 < p) (hnp : n ≤ p) : IsZero (Hgroup X.ringCatSheaf ⊤ p F) :=
   isZero_hgroup_of_isZero_hdi f n F (hasAcyclicDirectImages_of_isAffine f F)
     (fun q _ hnq ↦
@@ -429,7 +429,7 @@ theorem isZero_hgroup_of_isZero_rightDerivedPlus [IsAffine Y] [QuasiCompact f] [
 
 section Proj
 
-open AlgebraicGeometry.ProjectiveSpectrum.Proj
+open _root_.AlgebraicGeometry.ProjectiveSpectrum.Proj
 open Stacks.AlgebraicGeometry.ProjTwistFunctor
 
 variable {A : Type u} {σ : Type v} [CommRing A] [SetLike σ A] [AddSubgroupClass σ A]
@@ -448,14 +448,14 @@ available. -/
 theorem exists_isZero_hgroup_twist :
     ∃ e : ℕ, ∀ p : ℕ, e < p → ∀ F : SheafOfModules.{u} (projRingSheaf 𝒜),
       SheafOfModules.IsQuasicoherent (R := projRingSheaf 𝒜) F → ∀ d : ℤ,
-        IsZero (Hgroup (projRingSheaf 𝒜) ⊤ p (twistSheafOfModules 𝒜 F d)) := by
+        IsZero (Hgroup (projRingSheaf 𝒜) ⊤ p (ProjectiveSpectrum.Proj.twistSheafOfModules 𝒜 F d)) := by
   obtain ⟨n, hn⟩ :=
     Stacks.AlgebraicGeometry.Tag0B5QUniformTwistBound.exists_isZero_rightDerivedPlus_twist 𝒜
   have hqc := Stacks.AlgebraicGeometry.Tag0B5QUniformTwistBound.quasiCompact_toSpecZero 𝒜
   have hqs := Stacks.AlgebraicGeometry.Tag0B5QUniformTwistBound.quasiSeparated_toSpecZero 𝒜
   refine ⟨n.toNat, fun p hp F hF d ↦ ?_⟩
   exact @isZero_hgroup_of_isZero_rightDerivedPlus _ _ (Proj.toSpecZero 𝒜) _ hqc hqs n.toNat
-    (twistSheafOfModules 𝒜 F d)
+    (ProjectiveSpectrum.Proj.twistSheafOfModules 𝒜 F d)
     (Stacks.AlgebraicGeometry.Tag0B5QUniformTwistBound.isQuasicoherent_twistSheafOfModules
       𝒜 F hF d)
     (fun q hq ↦ hn (q : ℤ) (le_trans (Int.self_le_toNat n) (by exact_mod_cast hq)) F hF d)
@@ -478,10 +478,10 @@ theorem exists_isZero_hgroup_twist_of_step
       ∃ T : ShortComplex (SheafOfModules.{u} (projRingSheaf 𝒜)), T.X₃ = F ∧ P T.X₁ ∧
         (∀ d : ℤ, (T.map (twistFunctor 𝒜 d)).ShortExact) ∧
         ∃ d₀ : ℤ, ∀ d : ℤ, d₀ ≤ d → ∀ m : ℕ, 0 < m →
-          IsZero (Hgroup (projRingSheaf 𝒜) ⊤ m (twistSheafOfModules 𝒜 T.X₂ d)))
+          IsZero (Hgroup (projRingSheaf 𝒜) ⊤ m (ProjectiveSpectrum.Proj.twistSheafOfModules 𝒜 T.X₂ d)))
     (p : ℕ) (hp : 0 < p) (F : SheafOfModules.{u} (projRingSheaf 𝒜)) (hF : P F) :
     ∃ d₀ : ℤ, ∀ d : ℤ, d₀ ≤ d →
-      IsZero (Hgroup (projRingSheaf 𝒜) ⊤ p (twistSheafOfModules 𝒜 F d)) := by
+      IsZero (Hgroup (projRingSheaf 𝒜) ⊤ p (ProjectiveSpectrum.Proj.twistSheafOfModules 𝒜 F d)) := by
   obtain ⟨e, he⟩ := exists_isZero_hgroup_twist 𝒜
   exact exists_isZero_hgroup_twist_of_descending_devissage 𝒜 ⊤ P e
     (fun q hq G hG d ↦ he q hq G (hP G hG) d) step p hp F hF

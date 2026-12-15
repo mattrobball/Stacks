@@ -94,9 +94,10 @@ is where the Čech model of `RΓ_Z` lives.
 * [Stacks Project, Tag 0911](https://stacks.math.columbia.edu/tag/0911)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Pretriangulated
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.Pretriangulated
 
 attribute [local instance] HasDerivedCategory.standard
 
@@ -131,8 +132,8 @@ difference map `1 - shift` on the product of the terms sits in a distinguished t
 theorem exists_isDerivedLimit_adicQuotientLocalCohomologySystem (I J : Ideal A) (hJ : J.FG)
     (M : ModuleCat.{u} A) :
     ∃ K : DerivedCategory (ModuleCat.{u} A),
-      IsDerivedLimit (adicQuotientLocalCohomologySystem A I J hJ M) K :=
-  exists_isDerivedLimit _
+      CategoryTheory.Pretriangulated.IsDerivedLimit (adicQuotientLocalCohomologySystem A I J hJ M) K :=
+  CategoryTheory.Pretriangulated.exists_isDerivedLimit _
 
 /-- **Local cohomology of a module has no negative cohomology.** Every term of the tower
 `n ↦ RΓ_Z(M/IⁿM)` is supported in degrees `≥ 0`. -/
@@ -173,7 +174,7 @@ the projection is characterized by its composites with the limit projections. -/
 @[stacks 0EEW "the Milnor short exact sequence for the tower"]
 theorem exists_milnor_shortExact_of_isDerivedLimit (I J : Ideal A) (hJ : J.FG)
     (M : ModuleCat.{u} A) (K : DerivedCategory (ModuleCat.{u} A))
-    (hK : IsDerivedLimit (adicQuotientLocalCohomologySystem A I J hJ M) K) :
+    (hK : CategoryTheory.Pretriangulated.IsDerivedLimit (adicQuotientLocalCohomologySystem A I J hJ M) K) :
     let F := adicQuotientLocalCohomologySystem A I J hJ M
     let X : ℕ → DerivedCategory (ModuleCat.{u} A) := fun n ↦ F.obj (Opposite.op n)
     let d : (∏ᶜ X) ⟶ ∏ᶜ X := Pi.lift fun n : ℕ ↦
@@ -232,7 +233,7 @@ theorem adicQuotientLocalCohomologyCone_π (I J : Ideal A) (hJ : J.FG) (M : Modu
 derived limit of `n ↦ RΓ_Z(M/IⁿM)` to the inverse limit of the modules `Hʳ_Z(M/IⁿM)`. -/
 def completedLocalCohomologyToLimit (I J : Ideal A) (hJ : J.FG) (M : ModuleCat.{u} A)
     (K : DerivedCategory (ModuleCat.{u} A))
-    (hK : IsDerivedLimit (adicQuotientLocalCohomologySystem A I J hJ M) K) (r : ℤ) :
+    (hK : CategoryTheory.Pretriangulated.IsDerivedLimit (adicQuotientLocalCohomologySystem A I J hJ M) K) (r : ℤ) :
     (DerivedCategory.homologyFunctor (ModuleCat.{u} A) r).obj K ⟶
       limit (adicQuotientLocalCohomologySystem A I J hJ M ⋙
         DerivedCategory.homologyFunctor (ModuleCat.{u} A) r) := by
@@ -331,7 +332,7 @@ theorem map_comp_completedLocalCohomologyToLimit_eq_limitLift (I J : Ideal A) (h
 is the first derived limit `R¹lim H^{r-1}_Z(M/IⁿM)`. -/
 theorem completedLocalCohomologyToLimit_shortExact (I J : Ideal A) (hJ : J.FG)
     (M : ModuleCat.{u} A) (K : DerivedCategory (ModuleCat.{u} A))
-    (hK : IsDerivedLimit (adicQuotientLocalCohomologySystem A I J hJ M) K) (r : ℤ) :
+    (hK : CategoryTheory.Pretriangulated.IsDerivedLimit (adicQuotientLocalCohomologySystem A I J hJ M) K) (r : ℤ) :
     let F := adicQuotientLocalCohomologySystem A I J hJ M
     let H₁ := DerivedCategory.homologyFunctor (ModuleCat.{u} A) (r - 1)
     let P : ModuleCat.{u} A := ∏ᶜ fun n : ℕ ↦ (F ⋙ H₁).obj (Opposite.op n)
@@ -380,7 +381,7 @@ A derived limit of `n ↦ RΓ_Z(M/IⁿM)` has no cohomology in negative degrees.
 @[stacks 0EEW "vanishing in negative degrees"]
 theorem isZero_homology_of_isDerivedLimit_of_neg (I J : Ideal A) (hJ : J.FG)
     (M : ModuleCat.{u} A) (K : DerivedCategory (ModuleCat.{u} A))
-    (hK : IsDerivedLimit (adicQuotientLocalCohomologySystem A I J hJ M) K) (i : ℤ) (hi : i < 0) :
+    (hK : CategoryTheory.Pretriangulated.IsDerivedLimit (adicQuotientLocalCohomologySystem A I J hJ M) K) (i : ℤ) (hi : i < 0) :
     IsZero ((DerivedCategory.homologyFunctor (ModuleCat.{u} A) i).obj K) := by
   obtain ⟨a, b, hT⟩ := hK
   have hP : ∀ j : ℤ, j < 0 →
@@ -420,7 +421,7 @@ completion of `C(g) ⊗ᴸ M` is the derived limit of the tower `n ↦ (C(g) ⊗
 @[stacks 0EEW "part (1): the derived I-adic completion of RΓ_J(M) is R lim RΓ_J(M/IⁿM)"]
 theorem isDerivedLimit_completedLocalCohomology [IsNoetherianRing A]
     (I J : Ideal A) (hI : I.FG) (hJ : J.FG) (M : ModuleCat.{u} A) [Module.Finite A M] :
-    IsDerivedLimit (adicQuotientLocalCohomologySystem A I J hJ M)
+    CategoryTheory.Pretriangulated.IsDerivedLimit (adicQuotientLocalCohomologySystem A I J hJ M)
       (completedLocalCohomology A I J hI hJ M) := by
   classical
   obtain ⟨s, fJ, hfJ⟩ := Submodule.fg_iff_exists_fin_generating_family.mp hJ
@@ -439,7 +440,7 @@ theorem isDerivedLimit_completedLocalCohomology [IsNoetherianRing A]
   have e₂ : completedLocalCohomology A I J hI hJ M ≅
       (derivedCompleteProperty A I).ι.obj ((derivedCompletion A I hI).obj K₀) :=
     (derivedCompletion A I hI ⋙ (derivedCompleteProperty A I).ι).mapIso (eCech.app (S.obj M))
-  have hlim : IsDerivedLimit
+  have hlim : CategoryTheory.Pretriangulated.IsDerivedLimit
       (NoetherianAdicCompletion.idealPowerQuotientSystem I ⋙ T.tensor.obj K₀)
       (completedLocalCohomology A I J hI hJ M) :=
     AdicQuotientComparison.isDerivedLimit_of_iso (e₁ ≪≫ e₂.symm) (hL K₀)
@@ -454,7 +455,7 @@ theorem isDerivedLimit_completedLocalCohomology [IsNoetherianRing A]
 `R¹lim H^{r-1}_Z(M/IⁿM)` and `lim Hʳ_Z(M/IⁿM)`. -/
 theorem exists_milnor_shortExact_completedLocalCohomology [IsNoetherianRing A]
     (I J : Ideal A) (hI : I.FG) (hJ : J.FG) (M : ModuleCat.{u} A) [Module.Finite A M]
-    (hcompletion : IsDerivedLimit (adicQuotientLocalCohomologySystem A I J hJ M)
+    (hcompletion : CategoryTheory.Pretriangulated.IsDerivedLimit (adicQuotientLocalCohomologySystem A I J hJ M)
       (completedLocalCohomology A I J hI hJ M)) (r : ℤ) :
     let F := adicQuotientLocalCohomologySystem A I J hJ M
     let K := completedLocalCohomology A I J hI hJ M
@@ -475,7 +476,7 @@ theorem exists_milnor_shortExact_completedLocalCohomology [IsNoetherianRing A]
 form `hcompletion`, the completion `RΓ_Z(M)^∧` has vanishing cohomology in negative degrees. -/
 theorem isZero_homology_completedLocalCohomology_of_neg [IsNoetherianRing A]
     (I J : Ideal A) (hI : I.FG) (hJ : J.FG) (M : ModuleCat.{u} A) [Module.Finite A M]
-    (hcompletion : IsDerivedLimit (adicQuotientLocalCohomologySystem A I J hJ M)
+    (hcompletion : CategoryTheory.Pretriangulated.IsDerivedLimit (adicQuotientLocalCohomologySystem A I J hJ M)
       (completedLocalCohomology A I J hI hJ M)) (i : ℤ) (hi : i < 0) :
     IsZero ((DerivedCategory.homologyFunctor (ModuleCat.{u} A) i).obj
       (completedLocalCohomology A I J hI hJ M)) :=
@@ -486,3 +487,4 @@ end Completion
 end Dualizing
 
 end
+end Stacks

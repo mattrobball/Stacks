@@ -49,15 +49,17 @@ compatibility of the ordinary-to-étale map of Tag 04HX.
 * [Stacks Project, Tag 03QP](https://stacks.math.columbia.edu/tag/03QP)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite IsLocalRing
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite _root_.IsLocalRing
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigEtaleSite.{u}) (S : Scheme.{u}) (hS : B.Contains S) (s : GeometricPoint S)
+variable (B : BigEtaleSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S) (s : GeometricPoint S)
 
 /-- The leg of the strict henselization cone at an étale neighborhood is the identification of
 the strict henselization with the limit, followed by the limit projection. -/
@@ -74,21 +76,21 @@ private theorem strictHenselizationIsoAffineLimit_π_appTop_ΓSpecIso
     (a : etaleNeighborhoodAffineIndex B S hS s) :
     ((strictHenselizationIsoAffineLimit B S hS s).hom ≫
         limit.π (etaleNeighborhoodAffineDiagram B S hS s) a).appTop ≫
-      (Scheme.ΓSpecIso (CommRingCat.of ↥(etaleLocalRing B S hS s))).hom =
+      (AlgebraicGeometry.Scheme.ΓSpecIso (CommRingCat.of ↥(etaleLocalRing B S hS s))).hom =
     (limit.π (etaleNeighborhoodAffineDiagram B S hS s) a).appTop ≫
       (RingEquiv.toCommRingCatIso (etaleNeighborhoodAffineLimitRingEquiv B S hS s)).hom := by
   rw [strictHenselizationIsoAffineLimit, Iso.trans_hom, Iso.symm_hom, Functor.mapIso_hom,
-    Iso.op_hom, Scheme.Hom.comp_appTop, Scheme.Hom.comp_appTop,
-    Stacks.RelativeSpec.isoSpec_inv_appTop, Scheme.Spec_map, Category.assoc, Category.assoc,
-    Scheme.ΓSpecIso_naturality]
-  exact congrArg (fun z => Scheme.Hom.appTop
+    Iso.op_hom, AlgebraicGeometry.Scheme.Hom.comp_appTop, AlgebraicGeometry.Scheme.Hom.comp_appTop,
+    Stacks.RelativeSpec.isoSpec_inv_appTop, AlgebraicGeometry.Scheme.Spec_map, Category.assoc, Category.assoc,
+    AlgebraicGeometry.Scheme.ΓSpecIso_naturality]
+  exact congrArg (fun z => AlgebraicGeometry.Scheme.Hom.appTop
     (limit.π (etaleNeighborhoodAffineDiagram B S hS s) a) ≫ z) (Iso.inv_hom_id_assoc _ _)
 
 /-- **The leg of the cone at a member of the small affine family is the germ at the geometric
 point on global functions.** -/
 theorem strictHenselizationCone_π_appTop_affine (a : etaleNeighborhoodAffineIndex B S hS s)
     (b : Γ((etaleNeighborhoodAffineDiagram B S hS s).obj a, ⊤)) :
-    (Scheme.ΓSpecIso (CommRingCat.of ↥(etaleLocalRing B S hS s))).hom.hom
+    (AlgebraicGeometry.Scheme.ΓSpecIso (CommRingCat.of ↥(etaleLocalRing B S hS s))).hom.hom
         (((strictHenselizationCone B S hS s).π.app
           ((etaleNeighborhoodAffineInclusion B S hS s).obj a)).appTop.hom b) =
       (colimit.ι ((Functor.Elements.π (geometricPointFiber B S hS s)).op ⋙
@@ -112,7 +114,7 @@ on global functions.** Restricting a global function along the leg and reading t
 étale local ring is the structure map of the colimit defining that ring. -/
 theorem strictHenselizationCone_π_appTop (V : (geometricPointFiber B S hS s).Elements)
     (b : Γ((etaleNeighborhoodDiagram B S hS s).obj V, ⊤)) :
-    (Scheme.ΓSpecIso (CommRingCat.of ↥(etaleLocalRing B S hS s))).hom.hom
+    (AlgebraicGeometry.Scheme.ΓSpecIso (CommRingCat.of ↥(etaleLocalRing B S hS s))).hom.hom
         (((strictHenselizationCone B S hS s).π.app V).appTop.hom b) =
       (colimit.ι ((Functor.Elements.π (geometricPointFiber B S hS s)).op ⋙
         (SmallEtale.structureSheaf B S hS).obj) (op V)).hom b := by
@@ -139,13 +141,13 @@ henselization.** -/
 theorem strictHenselizationConeToBase_eq :
     strictHenselizationConeToBase B S hS s = strictHenselizationToBase B S hS s := by
   obtain ⟨U, hU, hxU, -⟩ :=
-    exists_isAffineOpen_mem_and_subset (X := S)
+    AlgebraicGeometry.exists_isAffineOpen_mem_and_subset (X := S)
       (x := s.hom (closedPoint s.residueField)) (U := ⊤) (by trivial)
-  have hUaff : IsAffine ((etaleNeighborhoodDiagram B S hS s).obj
+  have hUaff : AlgebraicGeometry.IsAffine ((etaleNeighborhoodDiagram B S hS s).obj
       (zariskiNeighborhood B S hS s (s.hom (closedPoint s.residueField)) rfl ⟨U, hxU⟩)) := hU
   have main : ((strictHenselizationCone B S hS s).π.app
           (zariskiNeighborhood B S hS s _ rfl ⟨U, hxU⟩)).appTop ≫
-        (Scheme.ΓSpecIso (CommRingCat.of ↥(etaleLocalRing B S hS s))).hom =
+        (AlgebraicGeometry.Scheme.ΓSpecIso (CommRingCat.of ↥(etaleLocalRing B S hS s))).hom =
       U.topIso.hom ≫ (S.presheaf.germ U (s.hom (closedPoint s.residueField)) hxU ≫
         CommRingCat.ofHom (structureSheafStalkFromLocalRing B S hS s)) := by
     apply CommRingCat.hom_ext
@@ -153,7 +155,7 @@ theorem strictHenselizationConeToBase_eq :
     intro b
     have hb : (CommRingCat.Hom.hom U.topIso.inv) ((CommRingCat.Hom.hom U.topIso.hom) b) = b :=
       congrArg (fun f => CommRingCat.Hom.hom f b) U.topIso.hom_inv_id
-    change (Scheme.ΓSpecIso (CommRingCat.of ↥(etaleLocalRing B S hS s))).hom.hom
+    change (AlgebraicGeometry.Scheme.ΓSpecIso (CommRingCat.of ↥(etaleLocalRing B S hS s))).hom.hom
         (((strictHenselizationCone B S hS s).π.app
           (zariskiNeighborhood B S hS s _ rfl ⟨U, hxU⟩)).appTop.hom b) =
       (structureSheafStalkFromLocalRing B S hS s)
@@ -162,33 +164,33 @@ theorem strictHenselizationConeToBase_eq :
     rw [strictHenselizationCone_π_appTop,
       structureSheafStalkFromLocalRing_open_germ B S hS s U hxU
         ((CommRingCat.Hom.hom U.topIso.hom) b), hb]
-  have e2 : (Spec.map (S.presheaf.germ U (s.hom (closedPoint s.residueField)) hxU ≫
+  have e2 : (AlgebraicGeometry.Spec.map (S.presheaf.germ U (s.hom (closedPoint s.residueField)) hxU ≫
         CommRingCat.ofHom (structureSheafStalkFromLocalRing B S hS s)) ≫ hU.isoSpec.inv).appTop =
       U.topIso.hom ≫ (S.presheaf.germ U (s.hom (closedPoint s.residueField)) hxU ≫
         CommRingCat.ofHom (structureSheafStalkFromLocalRing B S hS s)) ≫
-          (Scheme.ΓSpecIso (CommRingCat.of ↥(etaleLocalRing B S hS s))).inv := by
-    change hU.isoSpec.inv.appTop ≫ (Spec.map (S.presheaf.germ U
+          (AlgebraicGeometry.Scheme.ΓSpecIso (CommRingCat.of ↥(etaleLocalRing B S hS s))).inv := by
+    change hU.isoSpec.inv.appTop ≫ (AlgebraicGeometry.Spec.map (S.presheaf.germ U
         (s.hom (closedPoint s.residueField)) hxU ≫
       CommRingCat.ofHom (structureSheafStalkFromLocalRing B S hS s))).appTop = _
-    rw [IsAffineOpen.isoSpec_inv_appTop, Category.assoc, ← Scheme.ΓSpecIso_inv_naturality]
+    rw [AlgebraicGeometry.IsAffineOpen.isoSpec_inv_appTop, Category.assoc, ← AlgebraicGeometry.Scheme.ΓSpecIso_inv_naturality]
   have key : (strictHenselizationCone B S hS s).π.app
         (zariskiNeighborhood B S hS s _ rfl ⟨U, hxU⟩) =
-      Spec.map (S.presheaf.germ U (s.hom (closedPoint s.residueField)) hxU ≫
+      AlgebraicGeometry.Spec.map (S.presheaf.germ U (s.hom (closedPoint s.residueField)) hxU ≫
           CommRingCat.ofHom (structureSheafStalkFromLocalRing B S hS s)) ≫ hU.isoSpec.inv :=
-    ext_of_isAffine
+    AlgebraicGeometry.ext_of_isAffine
       (((Iso.eq_comp_inv _).mpr main).trans ((Category.assoc _ _ _).trans e2.symm))
   have hfac : (strictHenselizationCone B S hS s).π.app
         (zariskiNeighborhood B S hS s _ rfl ⟨U, hxU⟩) ≫ U.ι =
       strictHenselizationConeToBase B S hS s :=
     strictHenselizationCone_π_comp_hom B S hS s _
   have hrhs : strictHenselizationToBase B S hS s =
-      Spec.map (S.presheaf.germ U (s.hom (closedPoint s.residueField)) hxU ≫
+      AlgebraicGeometry.Spec.map (S.presheaf.germ U (s.hom (closedPoint s.residueField)) hxU ≫
           CommRingCat.ofHom (structureSheafStalkFromLocalRing B S hS s)) ≫
         hU.isoSpec.inv ≫ U.ι := by
     rw [strictHenselizationToBase, ← hU.fromSpecStalk_eq_fromSpecStalk hxU,
-      IsAffineOpen.fromSpecStalk, IsAffineOpen.fromSpec]
+      AlgebraicGeometry.IsAffineOpen.fromSpecStalk, AlgebraicGeometry.IsAffineOpen.fromSpec]
     exact (Category.assoc _ _ _).symm.trans
-      (congrArg (fun f => f ≫ (hU.isoSpec.inv ≫ U.ι)) (Spec.map_comp _ _).symm)
+      (congrArg (fun f => f ≫ (hU.isoSpec.inv ≫ U.ι)) (AlgebraicGeometry.Spec.map_comp _ _).symm)
   exact hfac.symm.trans ((congrArg (fun f => f ≫ U.ι) key).trans
     ((Category.assoc _ _ _).trans hrhs.symm))
 
@@ -215,3 +217,4 @@ theorem strictHenselizationAffineCone_π_comp_hom_eq
 end AlgebraicGeometry
 
 end
+end Stacks

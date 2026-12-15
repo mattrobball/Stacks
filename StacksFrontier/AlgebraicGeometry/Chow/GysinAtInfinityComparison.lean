@@ -220,8 +220,8 @@ theorem IsModificationLift.properChowPushforward_of_comparison (hT : g₁ ≫ f�
   · rfl
   · exact DFunLike.congr_arg _ (chowPush_id_eq_chowGroupCongr C (g₁ ≫ f₁) (g₂ ≫ f₂) _ k α)
 
-variable (φInf : pullback (modificationProjectionAtInfinity f₁ b₁) g₁ ⟶
-    pullback (modificationProjectionAtInfinity f₂ b₂) g₂) [IsProper φInf]
+variable (φInf : Limits.pullback (modificationProjectionAtInfinity f₁ b₁) g₁ ⟶
+    Limits.pullback (modificationProjectionAtInfinity f₂ b₂) g₂) [IsProper φInf]
 
 /-- **The cap operations of two classes at infinity under a comparison.** For
 `φ : W_1 ×_{X_1} T ⟶ W_2 ×_{X_2} T` proper, over `T` and over `𝐏¹_S`, and `φ_∞` a morphism of the

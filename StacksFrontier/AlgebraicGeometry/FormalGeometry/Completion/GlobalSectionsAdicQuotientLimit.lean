@@ -78,11 +78,11 @@ produced at the scheme's own spelling of the category of modules and transported
 
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits CategoryTheory.Pretriangulated
 open Opposite TopologicalSpace
-open AlgebraicGeometry.RingedSite
+open _root_.Stacks.AlgebraicGeometry.RingedSite
 
 universe u
 
-attribute [local instance] AlgebraicGeometry.Scheme.Modules.submoduleCompleteLattice
+attribute [local instance] Stacks.AlgebraicGeometry.Scheme.Modules.submoduleCompleteLattice
 
 namespace Stacks.Algebraization
 
@@ -101,12 +101,12 @@ section Main
 variable (Y : Scheme.{u}) [IsLocallyNoetherian Y] [CompactSpace Y] (A : Type u) [CommRing A]
   (ρ : A →+* (structureSheafRing Y.toRingedSpace).obj.obj
     (op (⊤ : Opens Y.toRingedSpace.carrier)))
-  {r : ℕ} (a : Fin r → A) (ℱ : Y.Modules) [ℱ.IsCoherent]
+  {r : ℕ} (a : Fin r → A) (ℱ : Y.Modules) [(Root.SheafOfModules.IsCoherent ℱ)]
 
 /-- The images in `Γ(𝒞, 𝒪_Y)` of the chosen elements of `A`, as the global sections generating
 the ideal sheaf `(a_1, …, a_r)𝒪_Y`. -/
 abbrev structureGenerators :
-    Fin r → Presheaf.globalSections
+    Fin r → CategoryTheory.Presheaf.globalSections
       ((Stacks.SheafOfModules.opensRingedSite Y.sheaf).O.obj ⋙ forget CommRingCat.{u}) :=
   fun i ↦ globalSectionOfSections
     (Stacks.Cohomology.RingedSpaceSections.siteScalars Y.toRingedSpace A ρ (a i))
@@ -118,7 +118,7 @@ value over the terminal open is `ρ a_i`, which is
 `Stacks.Cohomology.RingedSpaceSections.sectionsEval_comp_siteScalars`. -/
 theorem koszulGlobalGenerator_structureGenerators (i : Fin r) :
     koszulGlobalGenerator Y (structureGenerators Y A ρ a) i = ρ (a i) :=
-  (RingedSite.globalSectionVal_globalSectionOfSections
+  (globalSectionVal_globalSectionOfSections
       (Stacks.Cohomology.RingedSpaceSections.siteScalars Y.toRingedSpace A ρ (a i)) (op ⊤)).trans
     (RingHom.congr_fun
       (Stacks.Cohomology.RingedSpaceSections.sectionsEval_comp_siteScalars
@@ -168,7 +168,7 @@ theorem exists_isDerivedLimit_and_iso_derivedCompletion_derivedSections :
       (∃ h : HasProduct (fun n : ℕ =>
           (adicQuotientSystem (koszulIdealSheafData Y (structureGenerators Y A ρ a)) ℱ ⋙
             DerivedCategory.singleFunctor Y.Modules 0).obj ⟨n⟩),
-        @IsDerivedLimit (DerivedCategory Y.Modules) _ _ _ _ _ _
+        @CategoryTheory.Pretriangulated.IsDerivedLimit (DerivedCategory Y.Modules) _ _ _ _ _ _
           (adicQuotientSystem (koszulIdealSheafData Y (structureGenerators Y A ρ a)) ℱ ⋙
             DerivedCategory.singleFunctor Y.Modules 0) h L) ∧
       Nonempty ((Stacks.Cohomology.DerivedSectionsOverBase.derivedSectionsOver
@@ -177,32 +177,32 @@ theorem exists_isDerivedLimit_and_iso_derivedCompletion_derivedSections :
           ((Stacks.Cohomology.DerivedSectionsOverBase.derivedSectionsOver
             Y.toRingedSpace ρ).obj
               ((DerivedCategory.singleFunctor Y.Modules 0).obj ℱ))) := by
-  refine ⟨(RingedSite.completionFunctor (Stacks.SheafOfModules.opensRingedSite Y.sheaf)
+  refine ⟨(AlgebraicGeometry.RingedSite.completionFunctor (Stacks.SheafOfModules.opensRingedSite Y.sheaf)
       (structureGenerators Y A ρ a)).obj
-      (DerivedCategory.Q.obj (RingedSite.singleSheafComplex
+      (DerivedCategory.Q.obj (singleSheafComplex
         (Stacks.SheafOfModules.opensRingedSite Y.sheaf) ℱ)),
     isDerivedLimit_adicQuotientSystem_completion Y (structureGenerators Y A ρ a) ℱ, ?_⟩
   -- the reflector of [Stacks, Tag 099F] exists at this globally generated ideal sheaf
-  have hra : (ObjectProperty.ι (RingedSite.IsDerivedComplete.{u, u, u, u}
+  have hra : (ObjectProperty.ι (AlgebraicGeometry.RingedSite.IsDerivedComplete.{u, u, u, u}
       (Stacks.SheafOfModules.opensRingedSite Y.sheaf)
       (generatedIdealSheaf (structureGenerators Y A ρ a)))).IsRightAdjoint :=
     isRightAdjoint_ι_isDerivedComplete_generatedIdealSheaf
       (Stacks.SheafOfModules.opensRingedSite Y.sheaf) (structureGenerators Y A ρ a)
-  have hco : HasCoproduct ((RingedSite.koszulPowerSystem
+  have hco : HasCoproduct ((koszulPowerSystem
       (Stacks.SheafOfModules.opensRingedSite Y.sheaf) (structureGenerators Y A ρ a) ⋙
         DerivedCategory.Q).obj) :=
     inferInstanceAs (HasCoproduct (show ℕ → DerivedCategory Y.Modules from
-      (RingedSite.koszulPowerSystem (Stacks.SheafOfModules.opensRingedSite Y.sheaf)
+      (koszulPowerSystem (Stacks.SheafOfModules.opensRingedSite Y.sheaf)
         (structureGenerators Y A ρ a) ⋙ DerivedCategory.Q).obj))
   -- Tag 0BLX at the reflector, and the reflector identified with the Čech completion
   obtain ⟨e⟩ := nonempty_iso_derivedCompletion_derivedGlobalSections
     (Stacks.SheafOfModules.opensRingedSite Y.sheaf) A
     (Stacks.Cohomology.RingedSpaceSections.siteScalars Y.toRingedSpace A ρ) a
-    (DerivedCategory.Q.obj (RingedSite.singleSheafComplex
+    (DerivedCategory.Q.obj (singleSheafComplex
       (Stacks.SheafOfModules.opensRingedSite Y.sheaf) ℱ))
   obtain ⟨eC, -⟩ := exists_iso_derivedCompletion_completionFunctor_obj
     (Stacks.SheafOfModules.opensRingedSite Y.sheaf) (structureGenerators Y A ρ a)
-    (DerivedCategory.Q.obj (RingedSite.singleSheafComplex
+    (DerivedCategory.Q.obj (singleSheafComplex
       (Stacks.SheafOfModules.opensRingedSite Y.sheaf) ℱ))
   -- the two derived global-sections functors
   have eΓ :=

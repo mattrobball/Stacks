@@ -108,10 +108,10 @@ variable (R : Type u) [CommRing R] (X : Over (Spec (CommRingCat.of R)))
 comparison `Stacks.DerivedIndexing.rightDerivedIso` of the two indexings, as in
 `Stacks.AlgebraicGeometry.SchemeHigherDirectImage.linear_rightDerivedPlus_pushforward`. -/
 theorem linear_rightDerivedPlus_moduleGlobalSections (n : ℕ) :
-    ((moduleGlobalSections X.left).rightDerivedPlus (n : ℤ)).Linear R := by
+    ((CategoryTheory.Functor.rightDerivedPlus (Cohomology.AffineBase.moduleGlobalSections X.left) (n : ℤ))).Linear R := by
   let := linear_rightDerived_moduleGlobalSections R X n
   exact Functor.linear_of_iso R
-    (Stacks.DerivedIndexing.rightDerivedIso (moduleGlobalSections X.left) n)
+    (Stacks.DerivedIndexing.rightDerivedIso (Cohomology.AffineBase.moduleGlobalSections X.left) n)
 
 /-- A linear functor out of the module sheaves carries a base scalar to the scalar it names. -/
 private theorem map_baseScalar_app_of_linear {F : X.left.Modules ⥤ ModuleCat.{u} Γ(X.left, ⊤)}
@@ -137,9 +137,9 @@ This is `Stacks.Cohomology.AffineBase.linear_rightDerived_moduleGlobalSections` 
 theorem rightDerived_moduleGlobalSections_map_baseScalar (n : ℕ) (r : R)
     (M : X.left.Modules) (c : Γ(X.left, ⊤))
     (hc : AlgebraicGeometry.baseRingToSections R X (op ⊤) r = c) :
-    ((moduleGlobalSections X.left).rightDerived n).map
+    ((Cohomology.AffineBase.moduleGlobalSections X.left).rightDerived n).map
         ((AlgebraicGeometry.baseScalar R X r).app M) =
-      c • 𝟙 (((moduleGlobalSections X.left).rightDerived n).obj M) := by
+      c • 𝟙 (((Cohomology.AffineBase.moduleGlobalSections X.left).rightDerived n).obj M) := by
   let := linear_rightDerived_moduleGlobalSections R X n
   exact map_baseScalar_app_of_linear R X r M c hc
 
@@ -147,9 +147,9 @@ theorem rightDerived_moduleGlobalSections_map_baseScalar (n : ℕ) (r : R)
 theorem rightDerivedPlus_moduleGlobalSections_map_baseScalar (n : ℕ) (r : R)
     (M : X.left.Modules) (c : Γ(X.left, ⊤))
     (hc : AlgebraicGeometry.baseRingToSections R X (op ⊤) r = c) :
-    ((moduleGlobalSections X.left).rightDerivedPlus (n : ℤ)).map
+    ((CategoryTheory.Functor.rightDerivedPlus (Cohomology.AffineBase.moduleGlobalSections X.left) (n : ℤ))).map
         ((AlgebraicGeometry.baseScalar R X r).app M) =
-      c • 𝟙 (((moduleGlobalSections X.left).rightDerivedPlus (n : ℤ)).obj M) := by
+      c • 𝟙 (((CategoryTheory.Functor.rightDerivedPlus (Cohomology.AffineBase.moduleGlobalSections X.left) (n : ℤ))).obj M) := by
   let := linear_rightDerivedPlus_moduleGlobalSections R X n
   exact map_baseScalar_app_of_linear R X r M c hc
 
@@ -178,11 +178,11 @@ The multiplication operator upstairs is `AlgebraicGeometry.baseScalar` for the s
 `Stacks.AlgebraicGeometry.TopDegreeBaseChange.preimageScalar` is defined by. -/
 theorem rightDerivedPlus_moduleGlobalSections_map_baseScalar_comp_toSpecΓ
     {X Y : Scheme.{u}} (f : X ⟶ Y) (n : ℕ) (r : Γ(Y, ⊤)) (M : X.Modules) :
-    ((moduleGlobalSections X).rightDerivedPlus (n : ℤ)).map
+    ((CategoryTheory.Functor.rightDerivedPlus (Cohomology.AffineBase.moduleGlobalSections X) (n : ℤ))).map
         ((AlgebraicGeometry.baseScalar ↑Γ(Y, ⊤)
           (Over.mk (f ≫ Y.toSpecΓ) :
             Over (Spec (CommRingCat.of ↑Γ(Y, ⊤)))) r).app M) =
-      (f.appTop.hom r) • 𝟙 (((moduleGlobalSections X).rightDerivedPlus (n : ℤ)).obj M) :=
+      (f.appTop.hom r) • 𝟙 (((CategoryTheory.Functor.rightDerivedPlus (Cohomology.AffineBase.moduleGlobalSections X) (n : ℤ))).obj M) :=
   rightDerivedPlus_moduleGlobalSections_map_baseScalar ↑Γ(Y, ⊤)
     (Over.mk (f ≫ Y.toSpecΓ) : Over (Spec (CommRingCat.of ↑Γ(Y, ⊤)))) n r M _
     (baseRingToSections_comp_toSpecΓ_top f r)

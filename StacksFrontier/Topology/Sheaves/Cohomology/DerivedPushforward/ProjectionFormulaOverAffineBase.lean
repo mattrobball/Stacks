@@ -61,7 +61,7 @@ namespace CategoryTheory.Functor
 
 /-- An exact functor between Grothendieck abelian categories which commutes with `J`-indexed
 direct sums induces a functor of unbounded derived categories which commutes with them too. -/
-theorem preservesColimitsOfShape_discrete_mapDerivedCategory
+theorem _root_.Stacks.CategoryTheory.Functor.preservesColimitsOfShape_discrete_mapDerivedCategory
     {C₁ : Type u₁} [Category.{v₁} C₁] [Abelian C₁] [HasDerivedCategory.{w₁} C₁]
     {C₂ : Type u₂} [Category.{v₂} C₂] [Abelian C₂] [HasDerivedCategory.{w₂} C₂]
     (F : C₁ ⥤ C₂) [F.Additive] [PreservesFiniteLimits F] [PreservesFiniteColimits F]
@@ -69,16 +69,16 @@ theorem preservesColimitsOfShape_discrete_mapDerivedCategory
     (J : Type w) [PreservesColimitsOfShape (Discrete J) F] :
     PreservesColimitsOfShape (Discrete J) F.mapDerivedCategory := by
   have h₁ : PreservesColimitsOfShape (Discrete J) (DerivedCategory.Q (C := C₁)) :=
-    CochainComplex.KFlat.CoproductBridge.preservesCoproducts_Q_of_grothendieck J
+    Stacks.CochainComplex.KFlat.CoproductBridge.preservesCoproducts_Q_of_grothendieck J
   have h₂ : PreservesColimitsOfShape (Discrete J) (DerivedCategory.Q (C := C₂)) :=
-    CochainComplex.KFlat.CoproductBridge.preservesCoproducts_Q_of_grothendieck J
+    Stacks.CochainComplex.KFlat.CoproductBridge.preservesCoproducts_Q_of_grothendieck J
   have h₃ : PreservesColimitsOfShape (Discrete J)
       (F.mapHomologicalComplex (ComplexShape.up ℤ) ⋙ DerivedCategory.Q (C := C₂)) :=
     inferInstance
   have h₄ : PreservesColimitsOfShape (Discrete J)
       (DerivedCategory.Q (C := C₁) ⋙ F.mapDerivedCategory) :=
     preservesColimitsOfShape_of_natIso F.mapDerivedCategoryFactors.symm
-  exact preservesColimitsOfShape_discrete_of_essSurj_comp DerivedCategory.Q
+  exact Stacks.preservesColimitsOfShape_discrete_of_essSurj_comp DerivedCategory.Q
     F.mapDerivedCategory J
 
 end CategoryTheory.Functor
@@ -167,7 +167,7 @@ private theorem preservesColimitsOfShape_discrete_tildePullbackTensorQuasicohere
       (((tilde.functor A).mapDerivedCategory : DerivedCategory (ModuleCat.{u} A) ⥤
         DerivedCategory (_root_.SheafOfModules.{u}
           (structureSheafRing (Spec A).toRingedSpace)))) :=
-    Functor.preservesColimitsOfShape_discrete_mapDerivedCategory (tilde.functor A) I
+    CategoryTheory.Functor.preservesColimitsOfShape_discrete_mapDerivedCategory (tilde.functor A) I
   have hcomp : PreservesColimitsOfShape (Discrete I)
       (tildePullbackTensorQuasicoherent g E hE ⋙ (quasicoherentDerivedProperty X).ι) := by
     have hinner : PreservesColimitsOfShape (Discrete I)
@@ -227,7 +227,7 @@ theorem isIso_projectionFormulaMap_tilde
   have hct : Functor.IsTriangulated ((tilde.functor A).mapDerivedCategory) := inferInstance
   refine isIso_projectionFormulaMap_of_derivedModuleFunctor (A := (A : Type u))
     g.toLRSHom.toShHom E ((tilde.functor A).mapDerivedCategory) hcs hct
-    (fun I => Functor.preservesColimitsOfShape_discrete_mapDerivedCategory (tilde.functor A) I)
+    (fun I => CategoryTheory.Functor.preservesColimitsOfShape_discrete_mapDerivedCategory (tilde.functor A) I)
     (fun I => preservesColimitsOfShape_discrete_tilde_comp_projectionFormulaTarget g E hE I)
     ?_ M
   exact ((tilde.functor A).mapDerivedCategorySingleFunctor 0).app

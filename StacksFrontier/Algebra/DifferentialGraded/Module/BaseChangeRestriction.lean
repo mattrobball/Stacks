@@ -62,10 +62,11 @@ isomorphism of right differential graded `B`-modules. That is all Tag 0BZ4 asks 
 * [Stacks Project, Tag 0BZ4](https://stacks.math.columbia.edu/tag/0BZ4), the base-change module.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory
-open scoped DirectSum TensorProduct
+open _root_.CategoryTheory
+open scoped _root_.DirectSum TensorProduct
 
 universe u
 
@@ -249,7 +250,7 @@ def baseChangeDirectSumShiftsIso {ι : Type u} [DecidableEq ι] (k : ι → ℤ)
     directSumObjMapIso (fun i =>
       restrictScalarsShiftIso (tensorIncludeRightHom (oppAlgebra A) B)
           (regularModule (tensorAlgebra A B)) (k i) ≪≫
-        (shiftFunctor B (k i)).mapIso (baseChangeRegularIso A B))
+        (Stacks.DifferentialGradedModule.shiftFunctor B (k i)).mapIso (baseChangeRegularIso A B))
 
 /-- **The right differential graded `B`-module underlying the module over `Aᵒᵖ ⊗_R B` attached to
 a differential graded `(A, B)`-bimodule is the right `B`-module of that bimodule.** The two have
@@ -268,3 +269,4 @@ def ofTensorRightModuleToTensorIso (M : Bimodule A B) :
 end DifferentialGraded.Bimodule
 
 end
+end Stacks

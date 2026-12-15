@@ -78,15 +78,17 @@ being taken as a variable.
 * [Stacks Project, Tag 06YJ](https://stacks.math.columbia.edu/tag/06YJ)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory RingedSpaceModuleAdjunction
+open _root_.CategoryTheory RingedSpaceModuleAdjunction
 
 namespace AlgebraicGeometry.RingedSpace
+open scoped _root_.AlgebraicGeometry _root_.AlgebraicGeometry.RingedSpace
 
 universe u w
 
-variable {X Y : RingedSpace.{u, u}} (f : X ⟶ Y)
+variable {X Y : AlgebraicGeometry.RingedSpace.{u, u}} (f : X ⟶ Y)
 
 /-- Degreewise pullback of complexes of `𝒪_Y`-modules, followed by localization to the derived
 category of `𝒪_X`-modules. Its left derived functor is the derived pullback. -/
@@ -177,7 +179,7 @@ public theorem pullbackToDerivedCategory_hasPointwiseLeftDerivedFunctor
     (pullbackToDerivedCategory f).HasPointwiseLeftDerivedFunctor
       (HomotopyCategory.quasiIso (SheafOfModules.{u} (structureSheafRing Y)) (ComplexShape.up ℤ)) :=
   have := hasRightCalculusOfFractions_quasiIso (SheafOfModules.{u} (structureSheafRing Y))
-  LeftDerivedByResolutions.hasPointwiseLeftDerivedFunctor_of_resolutions _ (homotopyObjects P)
+  CategoryTheory.LeftDerivedByResolutions.hasPointwiseLeftDerivedFunctor_of_resolutions _ (homotopyObjects P)
     (hasResolutions_homotopyObjects P hres) _
     (isIso_map_of_homotopyObjects f P hinv)
 
@@ -221,7 +223,7 @@ public theorem isIso_app_of_mem
     (K : CochainComplex (SheafOfModules.{u} (structureSheafRing Y)) ℤ) (hK : P K) :
     IsIso (α.app ((HomotopyCategory.quotient _ (ComplexShape.up ℤ)).obj K)) :=
   have := hasRightCalculusOfFractions_quasiIso (SheafOfModules.{u} (structureSheafRing Y))
-  LeftDerivedByResolutions.isIso_app_of_resolutions _ (homotopyObjects P)
+  CategoryTheory.LeftDerivedByResolutions.isIso_app_of_resolutions _ (homotopyObjects P)
     (hasResolutions_homotopyObjects P hres) _
     (isIso_map_of_homotopyObjects f P hinv)
     L LF α _ ⟨K, hK, rfl⟩
@@ -258,3 +260,4 @@ public theorem pullbackToDerivedCategory_hasLeftDerivedFunctor_of_kFlat
 end AlgebraicGeometry.RingedSpace
 
 end
+end Stacks

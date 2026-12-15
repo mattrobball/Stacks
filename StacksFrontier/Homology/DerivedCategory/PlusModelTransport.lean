@@ -43,9 +43,10 @@ No `@[stacks]` attribute is placed here: the statements are about two Lean choic
 mathematical object.  All `HasDerivedCategory` arguments are passed explicitly.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 namespace StacksDraft.DerivedModel.PlusTransport
 
@@ -266,9 +267,9 @@ instance : (plusFunctor h₁ h₂).IsEquivalence where
 def plusSingleObjIso (n : ℤ) (X : C) :
     (plusFunctor h₁ h₂).obj ((@DerivedCategory.Plus.singleFunctor C _ _ h₁ n).obj X) ≅
       (@DerivedCategory.Plus.singleFunctor C _ _ h₂ n).obj X :=
-  (plusFunctor h₁ h₂).mapIso ((@Functor.singleFunctorPlusIsoCompQh C _ _ h₁ n).app X) ≪≫
+  (plusFunctor h₁ h₂).mapIso ((@CategoryTheory.Functor.singleFunctorPlusIsoCompQh C _ _ h₁ n).app X) ≪≫
     (plusQhIso h₁ h₂).app _ ≪≫
-    ((@Functor.singleFunctorPlusIsoCompQh C _ _ h₂ n).app X).symm
+    ((@CategoryTheory.Functor.singleFunctorPlusIsoCompQh C _ _ h₂ n).app X).symm
 
 end Models
 
@@ -358,7 +359,7 @@ theorem rightDerivedFunctorPlusNatTrans_compat {F F' : C ⥤ D} [F.Additive] [F'
       τ X, Functor.map_comp,
     Category.assoc, rightDerivedIso_fac]
   have hn := (plusQhIso hD₁ hD₂).hom.naturality
-    ((Functor.mapHomotopyCategoryPlusNatTrans τ).app X)
+    ((CategoryTheory.Functor.mapHomotopyCategoryPlusNatTrans τ).app X)
   simp only [Functor.comp_map] at hn
   rw [reassoc_of% hn]
 
@@ -367,7 +368,7 @@ comparisons. -/
 theorem rightComparisonUnit_compat (P : C ⥤ D) (Q : D ⥤ E) [P.Additive] [Q.Additive]
     [EnoughInjectives C] [EnoughInjectives D] (X : HomotopyCategory.Plus C) :
     (plusFunctor hE₁ hE₂).map
-        ((@Functor.rightComparisonUnit C D E _ _ _ _ _ _ hC₁ hD₁ hE₁ P Q _ _ _ _).app X) ≫
+        ((@CategoryTheory.Functor.rightComparisonUnit C D E _ _ _ _ _ _ hC₁ hD₁ hE₁ P Q _ _ _ _).app X) ≫
       (transportComp (rightDerivedIso hC₁ hC₂ hD₁ hD₂ P)
           (rightDerivedIso hD₁ hD₂ hE₁ hE₂ Q)).hom.app
         ((@DerivedCategory.Plus.Qh C _ _ hC₁).obj X) ≫
@@ -375,9 +376,9 @@ theorem rightComparisonUnit_compat (P : C ⥤ D) (Q : D ⥤ E) [P.Additive] [Q.A
           ((@Functor.rightDerivedFunctorPlus C D _ _ _ _ hC₂ hD₂ P _ _).map
             ((plusQhIso hC₁ hC₂).hom.app X)) =
       (plusQhIso hE₁ hE₂).hom.app ((P ⋙ Q).mapHomotopyCategoryPlus.obj X) ≫
-        (@Functor.rightComparisonUnit C D E _ _ _ _ _ _ hC₂ hD₂ hE₂ P Q _ _ _ _).app X := by
-  rw [@Functor.rightComparisonUnit_app C D E _ _ _ _ _ _ hC₁ hD₁ hE₁ P Q _ _ _ _ X,
-    @Functor.rightComparisonUnit_app C D E _ _ _ _ _ _ hC₂ hD₂ hE₂ P Q _ _ _ _ X,
+        (@CategoryTheory.Functor.rightComparisonUnit C D E _ _ _ _ _ _ hC₂ hD₂ hE₂ P Q _ _ _ _).app X := by
+  rw [@CategoryTheory.Functor.rightComparisonUnit_app C D E _ _ _ _ _ _ hC₁ hD₁ hE₁ P Q _ _ _ _ X,
+    @CategoryTheory.Functor.rightComparisonUnit_app C D E _ _ _ _ _ _ hC₂ hD₂ hE₂ P Q _ _ _ _ X,
     transportComp_hom_app]
   have a := (rightDerivedIso hD₁ hD₂ hE₁ hE₂ Q).hom.naturality
     ((@Functor.rightDerivedFunctorPlusUnith C D _ _ _ _ hC₁ hD₁ P _ _).app X)
@@ -415,18 +416,18 @@ theorem rightDerivedPlusCompTrans_compat (P : C ⥤ D) (Q : D ⥤ E) [P.Additive
 theorem rightDerivedFunctorPlusComp_compat (P : C ⥤ D) (Q : D ⥤ E) [P.Additive] [Q.Additive]
     [EnoughInjectives C] [EnoughInjectives D] :
     Functor.whiskerRight
-        (@Functor.rightDerivedFunctorPlusComp C D E _ _ _ _ _ _ hC₁ hD₁ hE₁ P Q _ _ _ _)
+        (@CategoryTheory.Functor.rightDerivedFunctorPlusComp C D E _ _ _ _ _ _ hC₁ hD₁ hE₁ P Q _ _ _ _)
         (plusFunctor hE₁ hE₂) ≫
       (transportComp (rightDerivedIso hC₁ hC₂ hD₁ hD₂ P)
         (rightDerivedIso hD₁ hD₂ hE₁ hE₂ Q)).hom =
       (rightDerivedIso hC₁ hC₂ hE₁ hE₂ (P ⋙ Q)).hom ≫
         Functor.whiskerLeft (plusFunctor hC₁ hC₂)
-          (@Functor.rightDerivedFunctorPlusComp C D E _ _ _ _ _ _ hC₂ hD₂ hE₂ P Q _ _ _ _) := by
+          (@CategoryTheory.Functor.rightDerivedFunctorPlusComp C D E _ _ _ _ _ _ hC₂ hD₂ hE₂ P Q _ _ _ _) := by
   refine rightDerivedIso_compat hC₁ hC₂ hE₁ hE₂ (P ⋙ Q) _ _ _ (fun X => ?_)
   have h₁ := NatTrans.congr_app
-    (@Functor.rightDerivedFunctorPlusComp_fac C D E _ _ _ _ _ _ hC₁ hD₁ hE₁ P Q _ _ _ _) X
+    (@CategoryTheory.Functor.rightDerivedFunctorPlusComp_fac C D E _ _ _ _ _ _ hC₁ hD₁ hE₁ P Q _ _ _ _) X
   have h₂ := NatTrans.congr_app
-    (@Functor.rightDerivedFunctorPlusComp_fac C D E _ _ _ _ _ _ hC₂ hD₂ hE₂ P Q _ _ _ _) X
+    (@CategoryTheory.Functor.rightDerivedFunctorPlusComp_fac C D E _ _ _ _ _ _ hC₂ hD₂ hE₂ P Q _ _ _ _) X
   simp only [NatTrans.comp_app, Functor.whiskerLeft_app] at h₁ h₂
   rw [h₁, h₂]
   exact rightComparisonUnit_compat hC₁ hC₂ hD₁ hD₂ hE₁ hE₂ P Q X
@@ -490,8 +491,8 @@ theorem mapDerivedCategoryIso_hom_app (X : HomotopyCategory A (ComplexShape.up �
 /-- **The bounded below version of `mapDerivedCategoryIso`**: its restriction to the bounded
 below derived categories. -/
 def mapDerivedCategoryPlusIso :
-    @Functor.mapDerivedCategoryPlus A _ _ hA₁ B _ _ hB₁ F _ _ _ ⋙ plusFunctor hB₁ hB₂ ≅
-      plusFunctor hA₁ hA₂ ⋙ @Functor.mapDerivedCategoryPlus A _ _ hA₂ B _ _ hB₂ F _ _ _ :=
+    @CategoryTheory.Functor.mapDerivedCategoryPlus A _ _ hA₁ B _ _ hB₁ F _ _ _ ⋙ plusFunctor hB₁ hB₂ ≅
+      plusFunctor hA₁ hA₂ ⋙ @CategoryTheory.Functor.mapDerivedCategoryPlus A _ _ hA₂ B _ _ hB₂ F _ _ _ :=
   NatIso.ofComponents
     (fun X => ObjectProperty.isoMk _
       ((mapDerivedCategoryIso hA₁ hA₂ hB₁ hB₂ F).app ((@DerivedCategory.Plus.ι A _ _ hA₁).obj X)))
@@ -512,13 +513,13 @@ theorem ι_map_mapDerivedCategoryPlusIso_hom_app (X : @DerivedCategory.Plus A _ 
 complex. -/
 theorem mapDerivedCategoryPlusIso_fac (X : HomotopyCategory.Plus A) :
     (plusFunctor hB₁ hB₂).map
-        ((@Functor.mapDerivedCategoryPlusFactorsh A _ _ hA₁ B _ _ hB₁ F _ _ _).inv.app X) ≫
+        ((@CategoryTheory.Functor.mapDerivedCategoryPlusFactorsh A _ _ hA₁ B _ _ hB₁ F _ _ _).inv.app X) ≫
       (mapDerivedCategoryPlusIso hA₁ hA₂ hB₁ hB₂ F).hom.app
         ((@DerivedCategory.Plus.Qh A _ _ hA₁).obj X) ≫
-        (@Functor.mapDerivedCategoryPlus A _ _ hA₂ B _ _ hB₂ F _ _ _).map
+        (@CategoryTheory.Functor.mapDerivedCategoryPlus A _ _ hA₂ B _ _ hB₂ F _ _ _).map
           ((plusQhIso hA₁ hA₂).hom.app X) =
       (plusQhIso hB₁ hB₂).hom.app (F.mapHomotopyCategoryPlus.obj X) ≫
-        (@Functor.mapDerivedCategoryPlusFactorsh A _ _ hA₂ B _ _ hB₂ F _ _ _).inv.app X := by
+        (@CategoryTheory.Functor.mapDerivedCategoryPlusFactorsh A _ _ hA₂ B _ _ hB₂ F _ _ _).inv.app X := by
   ext
   have h := mapDerivedCategoryIso_hom_app hA₁ hA₂ hB₁ hB₂ F X.obj
   simp only [ObjectProperty.FullSubcategory.comp_hom]
@@ -542,10 +543,10 @@ theorem rightDerivedFunctorPlusUnit_comp_isoMapDerivedCategoryPlus_hom
     [HasDerivedCategory A] [HasDerivedCategory B] [EnoughInjectives A]
     [PreservesFiniteLimits F] [PreservesFiniteColimits F] (X : HomotopyCategory.Plus A) :
     F.rightDerivedFunctorPlusUnith.app X ≫
-        (F.rightDerivedFunctorPlusIsoMapDerivedCategoryPlus).hom.app
+        ((CategoryTheory.Functor.rightDerivedFunctorPlusIsoMapDerivedCategoryPlus F)).hom.app
           (DerivedCategory.Plus.Qh.obj X) =
-      F.mapDerivedCategoryPlusFactorsh.inv.app X := by
-  dsimp only [Functor.rightDerivedFunctorPlusIsoMapDerivedCategoryPlus, Localization.liftNatIso]
+      (CategoryTheory.Functor.mapDerivedCategoryPlusFactorsh F).inv.app X := by
+  dsimp only [CategoryTheory.Functor.rightDerivedFunctorPlusIsoMapDerivedCategoryPlus, Localization.liftNatIso]
   rw [Localization.liftNatTrans_app]
   simp [Localization.Lifting.iso]
 
@@ -554,10 +555,10 @@ the identification `RF ≅ F.mapDerivedCategoryPlus` for an exact `F` is compati
 comparisons. -/
 theorem rightDerivedFunctorPlusIsoMapDerivedCategoryPlus_compat [EnoughInjectives A] :
     Functor.whiskerRight
-        (@Functor.rightDerivedFunctorPlusIsoMapDerivedCategoryPlus A _ _ hA₁ B _ _ hB₁ _ F _ _
+        (@CategoryTheory.Functor.rightDerivedFunctorPlusIsoMapDerivedCategoryPlus A _ _ hA₁ B _ _ hB₁ _ F _ _
           _).hom (plusFunctor hB₁ hB₂) ≫ (mapDerivedCategoryPlusIso hA₁ hA₂ hB₁ hB₂ F).hom =
       (rightDerivedIso hA₁ hA₂ hB₁ hB₂ F).hom ≫ Functor.whiskerLeft (plusFunctor hA₁ hA₂)
-        (@Functor.rightDerivedFunctorPlusIsoMapDerivedCategoryPlus A _ _ hA₂ B _ _ hB₂ _ F _ _
+        (@CategoryTheory.Functor.rightDerivedFunctorPlusIsoMapDerivedCategoryPlus A _ _ hA₂ B _ _ hB₂ _ F _ _
           _).hom := by
   refine rightDerivedIso_compat hA₁ hA₂ hB₁ hB₂ F _ _ _ (fun X => ?_)
   rw [@rightDerivedFunctorPlusUnit_comp_isoMapDerivedCategoryPlus_hom A _ _ B _ _ F _ hA₁ hB₁ _
@@ -665,3 +666,4 @@ end Universal
 end StacksDraft.DerivedModel.PlusTransport
 
 end
+end Stacks

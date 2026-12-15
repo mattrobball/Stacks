@@ -81,9 +81,9 @@ heartbeats — and the additivity of the composite is supplied at the spelling t
 * [Stacks Project, Tag 03F3](https://stacks.math.columbia.edu/tag/03F3)
 -/
 
-attribute [local instance] AlgebraicGeometry.Space.modulePushforward_additive
-attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
-attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsLocallyBijective
+attribute [local instance] Stacks.AlgebraicGeometry.Space.modulePushforward_additive
+attribute [local instance] Stacks.AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
+attribute [local instance] Stacks.AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsLocallyBijective
 
 @[expose] public noncomputable section
 
@@ -92,12 +92,12 @@ open Stacks.Cohomology.SiteModules
 
 /-- The right derived functor of `F ⋙ G` vanishes at `X` iff `G` of that of `F` does, when `G`
 preserves homology. -/
-private theorem isZero_rightDerived_comp_iff {A B E : Type*} [Category A] [Category B]
+private theorem _root_.Stacks.isZero_rightDerived_comp_iff {A B E : Type*} [Category A] [Category B]
     [Category E] [Abelian A] [Abelian B] [Abelian E] [HasInjectiveResolutions A]
     (F : A ⥤ B) [F.Additive] (G : B ⥤ E) [G.Additive] [G.PreservesHomology]
     [(F ⋙ G).Additive] (p : ℕ) (X : A) :
     IsZero (((F ⋙ G).rightDerived p).obj X) ↔ IsZero (G.obj ((F.rightDerived p).obj X)) := by
-  obtain ⟨e⟩ := rightDerived_comp_iso_of_preservesHomology F G p X
+  obtain ⟨e⟩ := Stacks.rightDerived_comp_iso_of_preservesHomology F G p X
   exact ⟨fun h ↦ h.of_iso e, fun h ↦ h.of_iso e.symm⟩
 
 namespace Stacks.Cohomology.SectionsDirectImageOnACover
@@ -170,44 +170,44 @@ namespace AlgebraicGeometry.Space
 
 universe u
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
-  {X Y : AlgebraicSpaces B S hS}
+variable (B : Stacks.AlgebraicGeometry.BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+  {X Y : Stacks.AlgebraicGeometry.AlgebraicSpaces B S hS}
 
-attribute [local instance] hasInjectiveResolutions_modules enoughInjectives_modules
-  modulePushforward_additive etaleModulePullback_additive
-  preservesFiniteLimits_etaleModulePullback preservesFiniteColimits_etaleModulePullback
-  preservesInjectiveObjects_etaleModulePullback
+attribute [local instance] Stacks.AlgebraicGeometry.Space.hasInjectiveResolutions_modules Stacks.AlgebraicGeometry.Space.enoughInjectives_modules
+  Stacks.AlgebraicGeometry.Space.modulePushforward_additive Stacks.AlgebraicGeometry.Space.etaleModulePullback_additive
+  Stacks.AlgebraicGeometry.Space.preservesFiniteLimits_etaleModulePullback Stacks.AlgebraicGeometry.Space.preservesFiniteColimits_etaleModulePullback
+  Stacks.AlgebraicGeometry.Space.preservesInjectiveObjects_etaleModulePullback
 
 /-! ### The derived sections of a direct image over the terminal chart of a chart space -/
 
 /-- The identity chart of the chart space of an étale chart `V` of `Y`, read in the opposite of
 the small étale site, is an initial object.  This is
 `AlgebraicGeometry.Space.isTerminalIdEtaleChart` in the opposite category. -/
-def isInitialOpIdEtaleChart (V : SmallEtale B S hS Y.obj) :
-    IsInitial (op (idEtaleChart B S hS ((SmallEtale.toOver B S hS Y.obj).obj V))) :=
+def _root_.Stacks.AlgebraicGeometry.Space.isInitialOpIdEtaleChart (V : Stacks.AlgebraicGeometry.Space.SmallEtale B S hS Y.obj) :
+    IsInitial (op (Stacks.AlgebraicGeometry.Space.idEtaleChart B S hS ((Stacks.AlgebraicGeometry.Space.SmallEtale.toOver B S hS Y.obj).obj V))) :=
   IsInitial.ofUniqueHom
-    (fun W ↦ ((isTerminalIdEtaleChart B S hS
-      ((SmallEtale.toOver B S hS Y.obj).obj V)).from W.unop).op)
-    (fun _ _m ↦ Quiver.Hom.unop_inj ((isTerminalIdEtaleChart B S hS
-      ((SmallEtale.toOver B S hS Y.obj).obj V)).hom_ext _ _))
+    (fun W ↦ ((Stacks.AlgebraicGeometry.Space.isTerminalIdEtaleChart B S hS
+      ((Stacks.AlgebraicGeometry.Space.SmallEtale.toOver B S hS Y.obj).obj V)).from W.unop).op)
+    (fun _ _m ↦ Quiver.Hom.unop_inj ((Stacks.AlgebraicGeometry.Space.isTerminalIdEtaleChart B S hS
+      ((Stacks.AlgebraicGeometry.Space.SmallEtale.toOver B S hS Y.obj).obj V)).hom_ext _ _))
 
 /-- The structure sheaf of the chart space of an étale chart `V` of `Y`, in the spaces-étale
 spelling of that chart space which the base change of `f` to `V` uses. -/
-abbrev chartBaseRingSheaf (V : SmallEtale B S hS Y.obj) :=
-  Stacks.SheafOfModules.Tensor.ringSheaf (smallEtaleRingedSite B S hS
-    ((SpacesEtale.toSpaces B S hS Y).obj ((comparisonFunctor B S hS Y).obj V)).obj
-    ((SpacesEtale.toSpaces B S hS Y).obj ((comparisonFunctor B S hS Y).obj V)).property).O
+abbrev _root_.Stacks.AlgebraicGeometry.Space.chartBaseRingSheaf (V : Stacks.AlgebraicGeometry.Space.SmallEtale B S hS Y.obj) :=
+  Stacks.SheafOfModules.Tensor.ringSheaf (Stacks.AlgebraicGeometry.Space.smallEtaleRingedSite B S hS
+    ((Stacks.AlgebraicGeometry.Space.SpacesEtale.toSpaces B S hS Y).obj ((Stacks.AlgebraicGeometry.Space.comparisonFunctor B S hS Y).obj V)).obj
+    ((Stacks.AlgebraicGeometry.Space.SpacesEtale.toSpaces B S hS Y).obj ((Stacks.AlgebraicGeometry.Space.comparisonFunctor B S hS Y).obj V)).property).O
 
 /-- The derived sections, over the terminal chart of the chart space of `V`, of the direct image
 along the base change of `f` to `V`. -/
-abbrev chartBaseChangeTerminalSections (f : X ⟶ Y) (V : SmallEtale B S hS Y.obj) :
-    Modules.{u, u} B S hS (chartBaseChangeSpace B S hS f V).obj
-        (chartBaseChangeSpace B S hS f V).property ⥤
-      ModuleCat.{u} ((chartBaseRingSheaf B S hS V).obj.obj
-        (op (idEtaleChart B S hS ((SmallEtale.toOver B S hS Y.obj).obj V)))) :=
-  modulePushforward B S hS (chartBaseChangeProjection B S hS f V) ⋙
-    SheafOfModules.evaluation.{u} (chartBaseRingSheaf B S hS V)
-      (op (idEtaleChart B S hS ((SmallEtale.toOver B S hS Y.obj).obj V)))
+abbrev _root_.Stacks.AlgebraicGeometry.Space.chartBaseChangeTerminalSections (f : X ⟶ Y) (V : Stacks.AlgebraicGeometry.Space.SmallEtale B S hS Y.obj) :
+    Stacks.AlgebraicGeometry.Space.Modules.{u, u} B S hS (Stacks.AlgebraicGeometry.Space.chartBaseChangeSpace B S hS f V).obj
+        (Stacks.AlgebraicGeometry.Space.chartBaseChangeSpace B S hS f V).property ⥤
+      ModuleCat.{u} ((Stacks.AlgebraicGeometry.Space.chartBaseRingSheaf B S hS V).obj.obj
+        (op (Stacks.AlgebraicGeometry.Space.idEtaleChart B S hS ((Stacks.AlgebraicGeometry.Space.SmallEtale.toOver B S hS Y.obj).obj V)))) :=
+  Stacks.AlgebraicGeometry.Space.modulePushforward B S hS (Stacks.AlgebraicGeometry.Space.chartBaseChangeProjection B S hS f V) ⋙
+    SheafOfModules.evaluation.{u} (Stacks.AlgebraicGeometry.Space.chartBaseRingSheaf B S hS V)
+      (op (Stacks.AlgebraicGeometry.Space.idEtaleChart B S hS ((Stacks.AlgebraicGeometry.Space.SmallEtale.toOver B S hS Y.obj).obj V)))
 
 /-- **The degree-`p` derived sections of `f'_*𝒩` over the terminal chart of the chart space of an
 étale chart `V` of `Y` vanish with `H^p(V ×_Y X, 𝒩)`**, for `f'` the base change of `f` to `V`.
@@ -216,35 +216,35 @@ Global sections of a module on the chart space are its sections over the identit
 terminal there, and a direct image does not change global sections
 (`AlgebraicGeometry.Space.globalSectionsModulePushforwardIso`); both identifications are natural
 in the module, so they pass to right derived functors. -/
-theorem isZero_rightDerived_chartBaseChangeTerminalSections (f : X ⟶ Y)
-    (V : SmallEtale B S hS Y.obj) (p : ℕ)
-    (N : Modules.{u, u} B S hS (chartBaseChangeSpace B S hS f V).obj
-      (chartBaseChangeSpace B S hS f V).property)
+theorem _root_.Stacks.AlgebraicGeometry.Space.isZero_rightDerived_chartBaseChangeTerminalSections (f : X ⟶ Y)
+    (V : Stacks.AlgebraicGeometry.Space.SmallEtale B S hS Y.obj) (p : ℕ)
+    (N : Stacks.AlgebraicGeometry.Space.Modules.{u, u} B S hS (Stacks.AlgebraicGeometry.Space.chartBaseChangeSpace B S hS f V).obj
+      (Stacks.AlgebraicGeometry.Space.chartBaseChangeSpace B S hS f V).property)
     (h : IsZero (((globalSectionsFunctor.{u + 1, u, u, u}
-      (Stacks.SheafOfModules.Tensor.ringSheaf (smallEtaleRingedSite B S hS
-        (chartBaseChangeSpace B S hS f V).obj
-        (chartBaseChangeSpace B S hS f V).property).O)).rightDerived p).obj N)) :
-    IsZero (((chartBaseChangeTerminalSections B S hS f V).rightDerived p).obj N) := by
-  have e : chartBaseChangeTerminalSections B S hS f V ⋙
-      (forget₂ (ModuleCat.{u} ((chartBaseRingSheaf B S hS V).obj.obj
-          (op (idEtaleChart B S hS ((SmallEtale.toOver B S hS Y.obj).obj V)))))
+      (Stacks.SheafOfModules.Tensor.ringSheaf (Stacks.AlgebraicGeometry.Space.smallEtaleRingedSite B S hS
+        (Stacks.AlgebraicGeometry.Space.chartBaseChangeSpace B S hS f V).obj
+        (Stacks.AlgebraicGeometry.Space.chartBaseChangeSpace B S hS f V).property).O)).rightDerived p).obj N)) :
+    IsZero (((Stacks.AlgebraicGeometry.Space.chartBaseChangeTerminalSections B S hS f V).rightDerived p).obj N) := by
+  have e : Stacks.AlgebraicGeometry.Space.chartBaseChangeTerminalSections B S hS f V ⋙
+      (forget₂ (ModuleCat.{u} ((Stacks.AlgebraicGeometry.Space.chartBaseRingSheaf B S hS V).obj.obj
+          (op (Stacks.AlgebraicGeometry.Space.idEtaleChart B S hS ((Stacks.AlgebraicGeometry.Space.SmallEtale.toOver B S hS Y.obj).obj V)))))
         AddCommGrpCat.{u} ⋙ AddCommGrpCat.uliftFunctor.{u + 1, u}) ≅
-      globalSectionsAb B S hS (chartBaseChangeSpace B S hS f V) :=
-    Functor.associator (modulePushforward B S hS (chartBaseChangeProjection B S hS f V))
-        (SheafOfModules.evaluation.{u} (chartBaseRingSheaf B S hS V)
-          (op (idEtaleChart B S hS ((SmallEtale.toOver B S hS Y.obj).obj V)))) _ ≪≫
-      Functor.isoWhiskerLeft (modulePushforward B S hS (chartBaseChangeProjection B S hS f V))
-        (globalSectionsFunctorForgetIsoEvaluation (chartBaseRingSheaf B S hS V)
-          (op (idEtaleChart B S hS ((SmallEtale.toOver B S hS Y.obj).obj V)))
-          (isInitialOpIdEtaleChart B S hS V)).symm ≪≫
-      globalSectionsModulePushforwardIso B S hS (chartBaseChangeProjection B S hS f V)
+      Stacks.AlgebraicGeometry.Space.globalSectionsAb B S hS (Stacks.AlgebraicGeometry.Space.chartBaseChangeSpace B S hS f V) :=
+    Functor.associator (Stacks.AlgebraicGeometry.Space.modulePushforward B S hS (Stacks.AlgebraicGeometry.Space.chartBaseChangeProjection B S hS f V))
+        (SheafOfModules.evaluation.{u} (Stacks.AlgebraicGeometry.Space.chartBaseRingSheaf B S hS V)
+          (op (Stacks.AlgebraicGeometry.Space.idEtaleChart B S hS ((Stacks.AlgebraicGeometry.Space.SmallEtale.toOver B S hS Y.obj).obj V)))) _ ≪≫
+      Functor.isoWhiskerLeft (Stacks.AlgebraicGeometry.Space.modulePushforward B S hS (Stacks.AlgebraicGeometry.Space.chartBaseChangeProjection B S hS f V))
+        (globalSectionsFunctorForgetIsoEvaluation (Stacks.AlgebraicGeometry.Space.chartBaseRingSheaf B S hS V)
+          (op (Stacks.AlgebraicGeometry.Space.idEtaleChart B S hS ((Stacks.AlgebraicGeometry.Space.SmallEtale.toOver B S hS Y.obj).obj V)))
+          (Stacks.AlgebraicGeometry.Space.isInitialOpIdEtaleChart B S hS V)).symm ≪≫
+      Stacks.AlgebraicGeometry.Space.globalSectionsModulePushforwardIso B S hS (Stacks.AlgebraicGeometry.Space.chartBaseChangeProjection B S hS f V)
   have d3 := (Stacks.Cohomology.CompositeRightDerived.rightDerivedNatIso e p).app N
-  have hz := (isZero_rightDerived_comp_iff _ _ p N).mp
-    (((isZero_rightDerived_comp_iff _ (forget₂ _ AddCommGrpCat.{u + 1}) p N).mpr
+  have hz := (Stacks.isZero_rightDerived_comp_iff _ _ p N).mp
+    (((Stacks.isZero_rightDerived_comp_iff _ (forget₂ _ AddCommGrpCat.{u + 1}) p N).mpr
       (Functor.map_isZero _ h)).of_iso d3)
   refine (IsZero.iff_id_eq_zero _).mpr (Functor.map_injective
-    (forget₂ (ModuleCat.{u} ((chartBaseRingSheaf B S hS V).obj.obj
-        (op (idEtaleChart B S hS ((SmallEtale.toOver B S hS Y.obj).obj V)))))
+    (forget₂ (ModuleCat.{u} ((Stacks.AlgebraicGeometry.Space.chartBaseRingSheaf B S hS V).obj.obj
+        (op (Stacks.AlgebraicGeometry.Space.idEtaleChart B S hS ((Stacks.AlgebraicGeometry.Space.SmallEtale.toOver B S hS Y.obj).obj V)))))
       AddCommGrpCat.{u} ⋙ AddCommGrpCat.uliftFunctor.{u + 1, u}) ?_)
   exact (CategoryTheory.Functor.map_id _ _).trans
     (((IsZero.iff_id_eq_zero _).mp hz).trans (CategoryTheory.Functor.map_zero _ _ _).symm)
@@ -258,51 +258,51 @@ The restriction of `f_*` to the chart space of `V` is the direct image along the
 `f` to `V`, by Stacks 03LX; the sections of a restriction over the identity chart are the
 sections over `V`; and étale restriction is exact and preserves injectives, so the right derived
 functor may be moved past it. -/
-theorem isZero_rightDerived_evaluation_modulePushforward (f : X ⟶ Y)
-    (V : SmallEtale B S hS Y.obj) (p : ℕ) (M : Modules.{u, u} B S hS X.obj X.property)
+theorem _root_.Stacks.AlgebraicGeometry.Space.isZero_rightDerived_evaluation_modulePushforward (f : X ⟶ Y)
+    (V : Stacks.AlgebraicGeometry.Space.SmallEtale B S hS Y.obj) (p : ℕ) (M : Stacks.AlgebraicGeometry.Space.Modules.{u, u} B S hS X.obj X.property)
     (h : IsZero (((globalSectionsFunctor.{u + 1, u, u, u}
-      (Stacks.SheafOfModules.Tensor.ringSheaf (smallEtaleRingedSite B S hS
-        (chartBaseChangeSpace B S hS f V).obj
-        (chartBaseChangeSpace B S hS f V).property).O)).rightDerived p).obj
-      ((etaleModulePullback B S hS (chartBaseChangeInclusion B S hS f V)
-        (isEtale_chartBaseChangeInclusion B S hS f V)).obj M))) :
-    IsZero (((modulePushforward B S hS f ⋙ SheafOfModules.evaluation.{u}
-      (Stacks.SheafOfModules.Tensor.ringSheaf (smallEtaleRingedSite B S hS Y.obj Y.property).O)
+      (Stacks.SheafOfModules.Tensor.ringSheaf (Stacks.AlgebraicGeometry.Space.smallEtaleRingedSite B S hS
+        (Stacks.AlgebraicGeometry.Space.chartBaseChangeSpace B S hS f V).obj
+        (Stacks.AlgebraicGeometry.Space.chartBaseChangeSpace B S hS f V).property).O)).rightDerived p).obj
+      ((Stacks.AlgebraicGeometry.Space.etaleModulePullback B S hS (Stacks.AlgebraicGeometry.Space.chartBaseChangeInclusion B S hS f V)
+        (Stacks.AlgebraicGeometry.Space.isEtale_chartBaseChangeInclusion B S hS f V)).obj M))) :
+    IsZero (((Stacks.AlgebraicGeometry.Space.modulePushforward B S hS f ⋙ SheafOfModules.evaluation.{u}
+      (Stacks.SheafOfModules.Tensor.ringSheaf (Stacks.AlgebraicGeometry.Space.smallEtaleRingedSite B S hS Y.obj Y.property).O)
       (op V)).rightDerived p).obj M) := by
-  have hadd : @Functor.Additive (Modules.{u, u} B S hS X.obj X.property)
+  have hadd : @Functor.Additive (Stacks.AlgebraicGeometry.Space.Modules.{u, u} B S hS X.obj X.property)
       (ModuleCat.{u} ((Stacks.SheafOfModules.Tensor.ringSheaf
-        (smallEtaleRingedSite B S hS Y.obj Y.property).O).obj.obj (op V))) _ _
+        (Stacks.AlgebraicGeometry.Space.smallEtaleRingedSite B S hS Y.obj Y.property).O).obj.obj (op V))) _ _
       Abelian.toPreadditive Abelian.toPreadditive
-      (etaleModulePullback.{u, u} B S hS (chartBaseChangeInclusion B S hS f V)
-        (isEtale_chartBaseChangeInclusion B S hS f V) ⋙
-        chartBaseChangeTerminalSections B S hS f V) :=
-    inferInstanceAs ((etaleModulePullback.{u, u} B S hS (chartBaseChangeInclusion B S hS f V)
-      (isEtale_chartBaseChangeInclusion B S hS f V) ⋙
-      chartBaseChangeTerminalSections B S hS f V).Additive)
-  have eB : modulePushforward B S hS f ⋙ SheafOfModules.evaluation.{u}
-        (Stacks.SheafOfModules.Tensor.ringSheaf (smallEtaleRingedSite B S hS Y.obj Y.property).O)
+      (Stacks.AlgebraicGeometry.Space.etaleModulePullback.{u, u} B S hS (Stacks.AlgebraicGeometry.Space.chartBaseChangeInclusion B S hS f V)
+        (Stacks.AlgebraicGeometry.Space.isEtale_chartBaseChangeInclusion B S hS f V) ⋙
+        Stacks.AlgebraicGeometry.Space.chartBaseChangeTerminalSections B S hS f V) :=
+    inferInstanceAs ((Stacks.AlgebraicGeometry.Space.etaleModulePullback.{u, u} B S hS (Stacks.AlgebraicGeometry.Space.chartBaseChangeInclusion B S hS f V)
+      (Stacks.AlgebraicGeometry.Space.isEtale_chartBaseChangeInclusion B S hS f V) ⋙
+      Stacks.AlgebraicGeometry.Space.chartBaseChangeTerminalSections B S hS f V).Additive)
+  have eB : Stacks.AlgebraicGeometry.Space.modulePushforward B S hS f ⋙ SheafOfModules.evaluation.{u}
+        (Stacks.SheafOfModules.Tensor.ringSheaf (Stacks.AlgebraicGeometry.Space.smallEtaleRingedSite B S hS Y.obj Y.property).O)
         (op V) ≅
-      etaleModulePullback.{u, u} B S hS (chartBaseChangeInclusion B S hS f V)
-          (isEtale_chartBaseChangeInclusion B S hS f V) ⋙
-        chartBaseChangeTerminalSections B S hS f V :=
-    (Functor.associator (modulePushforward B S hS f)
-        (etaleModulePullback B S hS (chartToSpace B S hS Y V)
-          (isEtale_chartToSpace B S hS Y V))
-        (SheafOfModules.evaluation.{u} (chartBaseRingSheaf B S hS V)
-          (op (idEtaleChart B S hS ((SmallEtale.toOver B S hS Y.obj).obj V))))).symm ≪≫
-      (Functor.isoWhiskerRight (modulePushforwardEtaleBaseChangeIso B S hS
-          (chartBaseChangeInclusion B S hS f V) (chartBaseChangeProjection B S hS f V) f
-          (chartToSpace B S hS Y V) (isPullback_chartBaseChangeInclusion B S hS f V)
-          (isEtale_chartToSpace B S hS Y V)) _).symm ≪≫
-      Functor.associator (etaleModulePullback B S hS (chartBaseChangeInclusion B S hS f V)
-          (isEtale_chartBaseChangeInclusion B S hS f V))
-        (modulePushforward B S hS (chartBaseChangeProjection B S hS f V)) _
-  refine ((isZero_rightDerived_chartBaseChangeTerminalSections B S hS f V p _ h).of_iso
+      Stacks.AlgebraicGeometry.Space.etaleModulePullback.{u, u} B S hS (Stacks.AlgebraicGeometry.Space.chartBaseChangeInclusion B S hS f V)
+          (Stacks.AlgebraicGeometry.Space.isEtale_chartBaseChangeInclusion B S hS f V) ⋙
+        Stacks.AlgebraicGeometry.Space.chartBaseChangeTerminalSections B S hS f V :=
+    (Functor.associator (Stacks.AlgebraicGeometry.Space.modulePushforward B S hS f)
+        (Stacks.AlgebraicGeometry.Space.etaleModulePullback B S hS (Stacks.AlgebraicGeometry.Space.chartToSpace B S hS Y V)
+          (Stacks.AlgebraicGeometry.Space.isEtale_chartToSpace B S hS Y V))
+        (SheafOfModules.evaluation.{u} (Stacks.AlgebraicGeometry.Space.chartBaseRingSheaf B S hS V)
+          (op (Stacks.AlgebraicGeometry.Space.idEtaleChart B S hS ((Stacks.AlgebraicGeometry.Space.SmallEtale.toOver B S hS Y.obj).obj V))))).symm ≪≫
+      (Functor.isoWhiskerRight (Stacks.AlgebraicGeometry.Space.modulePushforwardEtaleBaseChangeIso B S hS
+          (Stacks.AlgebraicGeometry.Space.chartBaseChangeInclusion B S hS f V) (Stacks.AlgebraicGeometry.Space.chartBaseChangeProjection B S hS f V) f
+          (Stacks.AlgebraicGeometry.Space.chartToSpace B S hS Y V) (Stacks.AlgebraicGeometry.Space.isPullback_chartBaseChangeInclusion B S hS f V)
+          (Stacks.AlgebraicGeometry.Space.isEtale_chartToSpace B S hS Y V)) _).symm ≪≫
+      Functor.associator (Stacks.AlgebraicGeometry.Space.etaleModulePullback B S hS (Stacks.AlgebraicGeometry.Space.chartBaseChangeInclusion B S hS f V)
+          (Stacks.AlgebraicGeometry.Space.isEtale_chartBaseChangeInclusion B S hS f V))
+        (Stacks.AlgebraicGeometry.Space.modulePushforward B S hS (Stacks.AlgebraicGeometry.Space.chartBaseChangeProjection B S hS f V)) _
+  refine ((Stacks.AlgebraicGeometry.Space.isZero_rightDerived_chartBaseChangeTerminalSections B S hS f V p _ h).of_iso
     ((Stacks.Cohomology.CompositeRightDerived.rightDerivedNatIso eB p).app M ≪≫
       (Stacks.Cohomology.CompositeRightDerived.compRightDerivedNatIso
-        (etaleModulePullback B S hS (chartBaseChangeInclusion B S hS f V)
-          (isEtale_chartBaseChangeInclusion B S hS f V))
-        (chartBaseChangeTerminalSections B S hS f V) p).app M))
+        (Stacks.AlgebraicGeometry.Space.etaleModulePullback B S hS (Stacks.AlgebraicGeometry.Space.chartBaseChangeInclusion B S hS f V)
+          (Stacks.AlgebraicGeometry.Space.isEtale_chartBaseChangeInclusion B S hS f V))
+        (Stacks.AlgebraicGeometry.Space.chartBaseChangeTerminalSections B S hS f V) p).app M))
 
 /-- **Stacks 072W for `AlgebraicGeometry.Space.modulePushforward`**, in its vanishing form:
 `R^p f_*ℳ = 0` as soon as `H^p(V ×_Y X, ℳ) = 0` for every affine étale scheme chart `V` of `Y`.
@@ -312,25 +312,25 @@ The derived sections of `f_*ℳ` over a chart `V` of `Y` are `H^p(V ×_Y X, ℳ)
 charts of `V` are a covering family of it
 (`AlgebraicGeometry.Space.hasEnoughObjects_isAffineChart`), so
 `Stacks.Cohomology.SectionsDirectImageOnACover.isZero_rightDerived_of_presieve` applies. -/
-theorem chartLocalCohomologyDetectsHigherDirectImage (p : ℕ) :
-    ChartLocalCohomologyDetectsHigherDirectImage B S hS p := by
+theorem _root_.Stacks.AlgebraicGeometry.Space.chartLocalCohomologyDetectsHigherDirectImage (p : ℕ) :
+    Stacks.AlgebraicGeometry.Space.ChartLocalCohomologyDetectsHigherDirectImage B S hS p := by
   intro X' Y' f M hvan
   refine Stacks.Cohomology.SectionsDirectImageOnACover.isZero_rightDerived_of_presieve
-    (Stacks.SheafOfModules.Tensor.ringSheaf (smallEtaleRingedSite B S hS Y'.obj Y'.property).O)
-    (modulePushforward B S hS f) p M.obj (fun V ↦ ?_)
-  obtain ⟨I, Ui, k, hcov, haff⟩ := hasEnoughObjects_isAffineChart B S hS Y'.obj V
+    (Stacks.SheafOfModules.Tensor.ringSheaf (Stacks.AlgebraicGeometry.Space.smallEtaleRingedSite B S hS Y'.obj Y'.property).O)
+    (Stacks.AlgebraicGeometry.Space.modulePushforward B S hS f) p M.obj (fun V ↦ ?_)
+  obtain ⟨I, Ui, k, hcov, haff⟩ := Stacks.AlgebraicGeometry.Space.hasEnoughObjects_isAffineChart B S hS Y'.obj V
   refine ⟨Presieve.ofArrows Ui k, hcov, ?_⟩
   rintro W m ⟨i⟩
-  refine (isZero_rightDerived_evaluation_modulePushforward B S hS f (Ui i) p M.obj
+  refine (Stacks.AlgebraicGeometry.Space.isZero_rightDerived_evaluation_modulePushforward B S hS f (Ui i) p M.obj
     (hvan (Ui i) (haff i))).of_iso
     ((Stacks.Cohomology.CompositeRightDerived.rightDerivedNatIso
-      (Functor.associator (modulePushforward B S hS f)
+      (Functor.associator (Stacks.AlgebraicGeometry.Space.modulePushforward B S hS f)
         (SheafOfModules.forget.{u}
           (Stacks.SheafOfModules.Tensor.ringSheaf
-              (smallEtaleRingedSite B S hS Y'.obj Y'.property).O))
+              (Stacks.AlgebraicGeometry.Space.smallEtaleRingedSite B S hS Y'.obj Y'.property).O))
         (PresheafOfModules.evaluation.{u}
           (Stacks.SheafOfModules.Tensor.ringSheaf
-            (smallEtaleRingedSite B S hS Y'.obj Y'.property).O).obj (op (Ui i)))) p).app M.obj)
+            (Stacks.AlgebraicGeometry.Space.smallEtaleRingedSite B S hS Y'.obj Y'.property).O).obj (op (Ui i)))) p).app M.obj)
 
 /-! ### Stacks 09TL, part (2) -/
 
@@ -343,15 +343,15 @@ This is
 with its input `hdetect` discharged by
 `AlgebraicGeometry.Space.chartLocalCohomologyDetectsHigherDirectImage`. -/
 @[stacks 09TL "part (2)"]
-theorem isZero_rightDerived_modulePushforward_injective_isNoetherian
-    (hZ : B.Contains (⊤_ Scheme.{u})) {X Y : AlgebraicSpaces B S hS}
-    (hX : IsNoetherian B S hS hZ X.obj)
-    (hYqs : IsAbsolutelyQuasiSeparated B S hS hZ Y.obj)
-    (J : QuasicoherentSheaves.{u, u} B S hS X.obj X.property) [Injective J]
+theorem _root_.Stacks.AlgebraicGeometry.Space.isZero_rightDerived_modulePushforward_injective_isNoetherian
+    (hZ : B.Contains (⊤_ Scheme.{u})) {X Y : Stacks.AlgebraicGeometry.AlgebraicSpaces B S hS}
+    (hX : Stacks.AlgebraicGeometry.Space.IsNoetherian B S hS hZ X.obj)
+    (hYqs : Stacks.AlgebraicGeometry.Space.IsAbsolutelyQuasiSeparated B S hS hZ Y.obj)
+    (J : Stacks.AlgebraicGeometry.Space.QuasicoherentSheaves.{u, u} B S hS X.obj X.property) [Injective J]
     (f : X ⟶ Y) (p : ℕ) (hp : 0 < p) :
-    IsZero (((modulePushforward B S hS f).rightDerived p).obj J.obj) :=
-  isZero_rightDerived_modulePushforward_of_injective_of_isNoetherian B S hS hZ hX hYqs J f p hp
-    (chartLocalCohomologyDetectsHigherDirectImage B S hS p)
+    IsZero (((Stacks.AlgebraicGeometry.Space.modulePushforward B S hS f).rightDerived p).obj J.obj) :=
+  Stacks.AlgebraicGeometry.Space.isZero_rightDerived_modulePushforward_of_injective_of_isNoetherian B S hS hZ hX hYqs J f p hp
+    (Stacks.AlgebraicGeometry.Space.chartLocalCohomologyDetectsHigherDirectImage B S hS p)
 
 end AlgebraicGeometry.Space
 

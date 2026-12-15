@@ -41,14 +41,16 @@ presented over chosen fibre products (`CategoryTheory.Pseudofunctor.DescentData'
 
 noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
-open scoped Simplicial
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
+open scoped _root_.Simplicial
 
 universe u
 
 namespace AlgebraicGeometry.SimplicialScheme
+open scoped _root_.AlgebraicGeometry
 
-variable {X S : Scheme.{u}} (f : X ⟶ S)
+variable {X S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S)
 
 /-- The degree-one face maps of `(X/S)_•` read on vertices. -/
 @[reassoc]
@@ -97,7 +99,7 @@ lemma cech_delta_zero_proj_one : (simplicialScheme f).map (SimplexCategory.δ (0
     proj f 1 1 = proj f 2 2 := by rw [map_delta_proj_two]; rfl
 
 /-- Two morphisms to `(X/S)_2` agreeing after each of the three vertex projections are equal. -/
-lemma two_hom_ext {T : Scheme.{u}} {a b : T ⟶ (simplicialScheme f).obj (op ⦋2⦌)}
+lemma two_hom_ext {T : AlgebraicGeometry.Scheme.{u}} {a b : T ⟶ (simplicialScheme f).obj (op ⦋2⦌)}
     (h₀ : a ≫ proj f 2 0 = b ≫ proj f 2 0) (h₁ : a ≫ proj f 2 1 = b ≫ proj f 2 1)
     (h₂ : a ≫ proj f 2 2 = b ≫ proj f 2 2) : a = b := by
   refine hom_ext f (fun k => ?_)
@@ -156,34 +158,34 @@ open Pseudofunctor.LocallyDiscreteOpToCat in
 /-- `pullHom` for the pullback pseudofunctor of sheaves of modules is the reindexing
 `Stacks.Groupoids.reindexHom`, read through the comparisons of pullbacks along the two equal
 composites. -/
-theorem pullHom_modulePullbackPseudofunctor {T Y Z : Scheme.{u}} {t s : Y ⟶ Z}
+theorem pullHom_modulePullbackPseudofunctor {T Y Z : AlgebraicGeometry.Scheme.{u}} {t s : Y ⟶ Z}
     {M : Z.Modules}
-    (γ : (Scheme.Modules.pullback t).obj M ⟶ (Scheme.Modules.pullback s).obj M)
+    (γ : (AlgebraicGeometry.Scheme.Modules.pullback t).obj M ⟶ (AlgebraicGeometry.Scheme.Modules.pullback s).obj M)
     (p : T ⟶ Y) (g₁ g₂ : T ⟶ Z) (h₁ : p ≫ t = g₁) (h₂ : p ≫ s = g₂) :
     pullHom (F := modulePullbackPseudofunctor) (M₁ := M) (M₂ := M) γ p g₁ g₂ h₁ h₂ =
-      (Scheme.Modules.pullbackCongr h₁.symm).hom.app M ≫ Stacks.Groupoids.reindexHom p γ ≫
-        (Scheme.Modules.pullbackCongr h₂).hom.app M := by
+      (AlgebraicGeometry.Scheme.Modules.pullbackCongr h₁.symm).hom.app M ≫ Stacks.Groupoids.reindexHom p γ ≫
+        (AlgebraicGeometry.Scheme.Modules.pullbackCongr h₂).hom.app M := by
   subst h₁ h₂
-  rw [show (Scheme.Modules.pullbackCongr (rfl : p ≫ t = p ≫ t)).hom.app M = 𝟙 _ from rfl,
-    show (Scheme.Modules.pullbackCongr (rfl : p ≫ s = p ≫ s)).hom.app M = 𝟙 _ from rfl,
+  rw [show (AlgebraicGeometry.Scheme.Modules.pullbackCongr (rfl : p ≫ t = p ≫ t)).hom.app M = 𝟙 _ from rfl,
+    show (AlgebraicGeometry.Scheme.Modules.pullbackCongr (rfl : p ≫ s = p ≫ s)).hom.app M = 𝟙 _ from rfl,
     Category.id_comp, Category.comp_id]
   rfl
 
 /-- A sheaf of modules on a scheme, as the pullback pseudofunctor spells it, read as a sheaf of
 modules on the scheme. -/
-def toSch {A : Scheme.{u}} (M : modulePullbackPseudofunctor.obj (.mk (op A))) : A.Modules := M
+def toSch {A : AlgebraicGeometry.Scheme.{u}} (M : modulePullbackPseudofunctor.obj (.mk (op A))) : A.Modules := M
 
 /-- A morphism between two pullbacks of sheaves of modules, as the pullback pseudofunctor spells
 it, read as a morphism between the pullbacks of sheaves of modules on schemes. -/
-def schemeHom {T A B : Scheme.{u}} {a : T ⟶ A} {b : T ⟶ B}
+def schemeHom {T A B : AlgebraicGeometry.Scheme.{u}} {a : T ⟶ A} {b : T ⟶ B}
     {M : modulePullbackPseudofunctor.obj (.mk (op A))}
     {N : modulePullbackPseudofunctor.obj (.mk (op B))}
     (φ : (modulePullbackPseudofunctor.map a.op.toLoc).toFunctor.obj M ⟶
       (modulePullbackPseudofunctor.map b.op.toLoc).toFunctor.obj N) :
-    (Scheme.Modules.pullback a).obj (toSch M) ⟶ (Scheme.Modules.pullback b).obj (toSch N) := φ
+    (AlgebraicGeometry.Scheme.Modules.pullback a).obj (toSch M) ⟶ (AlgebraicGeometry.Scheme.Modules.pullback b).obj (toSch N) := φ
 
 /-- `schemeHom` is injective. -/
-theorem schemeHom_injective {T A B : Scheme.{u}} {a : T ⟶ A} {b : T ⟶ B}
+theorem schemeHom_injective {T A B : AlgebraicGeometry.Scheme.{u}} {a : T ⟶ A} {b : T ⟶ B}
     {M : modulePullbackPseudofunctor.obj (.mk (op A))}
     {N : modulePullbackPseudofunctor.obj (.mk (op B))}
     {φ ψ : (modulePullbackPseudofunctor.map a.op.toLoc).toFunctor.obj M ⟶
@@ -191,7 +193,7 @@ theorem schemeHom_injective {T A B : Scheme.{u}} {a : T ⟶ A} {b : T ⟶ B}
     schemeHom φ = schemeHom ψ ↔ φ = ψ := Iff.rfl
 
 /-- `schemeHom` preserves composition. -/
-theorem schemeHom_comp {T A B C : Scheme.{u}} {a : T ⟶ A} {b : T ⟶ B} {c : T ⟶ C}
+theorem schemeHom_comp {T A B C : AlgebraicGeometry.Scheme.{u}} {a : T ⟶ A} {b : T ⟶ B} {c : T ⟶ C}
     {M : modulePullbackPseudofunctor.obj (.mk (op A))}
     {N : modulePullbackPseudofunctor.obj (.mk (op B))}
     {P : modulePullbackPseudofunctor.obj (.mk (op C))}
@@ -202,7 +204,7 @@ theorem schemeHom_comp {T A B C : Scheme.{u}} {a : T ⟶ A} {b : T ⟶ B} {c : T
     schemeHom (φ ≫ ψ) = schemeHom φ ≫ schemeHom ψ := rfl
 
 /-- `schemeHom` of an isomorphism is an isomorphism. -/
-instance isIso_schemeHom {T A B : Scheme.{u}} {a : T ⟶ A} {b : T ⟶ B}
+instance isIso_schemeHom {T A B : AlgebraicGeometry.Scheme.{u}} {a : T ⟶ A} {b : T ⟶ B}
     {M : modulePullbackPseudofunctor.obj (.mk (op A))}
     {N : modulePullbackPseudofunctor.obj (.mk (op B))}
     (φ : (modulePullbackPseudofunctor.map a.op.toLoc).toFunctor.obj M ⟶
@@ -213,15 +215,15 @@ instance isIso_schemeHom {T A B : Scheme.{u}} {a : T ⟶ A} {b : T ⟶ B}
 
 open Pseudofunctor.LocallyDiscreteOpToCat in
 /-- `pullHom` of the module pseudofunctor, read through `schemeHom`, is reindexing. -/
-theorem schemeHom_pullHom {T Y Z : Scheme.{u}} {t s : Y ⟶ Z}
+theorem schemeHom_pullHom {T Y Z : AlgebraicGeometry.Scheme.{u}} {t s : Y ⟶ Z}
     {M : modulePullbackPseudofunctor.obj (.mk (op Z))}
     (γ : (modulePullbackPseudofunctor.map t.op.toLoc).toFunctor.obj M ⟶
       (modulePullbackPseudofunctor.map s.op.toLoc).toFunctor.obj M)
     (p : T ⟶ Y) (g₁ g₂ : T ⟶ Z) (h₁ : p ≫ t = g₁) (h₂ : p ≫ s = g₂) :
     schemeHom (pullHom γ p g₁ g₂ h₁ h₂) =
-      (Scheme.Modules.pullbackCongr h₁.symm).hom.app (toSch M) ≫
+      (AlgebraicGeometry.Scheme.Modules.pullbackCongr h₁.symm).hom.app (toSch M) ≫
         Stacks.Groupoids.reindexHom p (schemeHom γ) ≫
-        (Scheme.Modules.pullbackCongr h₂).hom.app (toSch M) :=
+        (AlgebraicGeometry.Scheme.Modules.pullbackCongr h₂).hom.app (toSch M) :=
   pullHom_modulePullbackPseudofunctor (schemeHom γ) p g₁ g₂ h₁ h₂
 
 /-! ### The cocycle condition of a transported datum -/
@@ -247,22 +249,22 @@ variable {f}
 /-- The morphism `d¹_1^* pr^* M ⟶ d¹_0^* pr^* M` on `(X/S)_1` transported from a morphism
 `pr_0^* M ⟶ pr_1^* M`, where `pr : (X/S)_0 ⟶ X` is the vertex. -/
 abbrev cechTransport {M : X.Modules}
-    (γ : (Scheme.Modules.pullback (proj f 1 0)).obj M ⟶
-      (Scheme.Modules.pullback (proj f 1 1)).obj M) :
-    (Scheme.Modules.pullback ((simplicialScheme f).map (SimplexCategory.δ (1 : Fin 2)).op)).obj
-        ((Scheme.Modules.pullback (proj f 0 0)).obj M) ⟶
-      (Scheme.Modules.pullback ((simplicialScheme f).map (SimplexCategory.δ (0 : Fin 2)).op)).obj
-        ((Scheme.Modules.pullback (proj f 0 0)).obj M) :=
+    (γ : (AlgebraicGeometry.Scheme.Modules.pullback (proj f 1 0)).obj M ⟶
+      (AlgebraicGeometry.Scheme.Modules.pullback (proj f 1 1)).obj M) :
+    (AlgebraicGeometry.Scheme.Modules.pullback ((simplicialScheme f).map (SimplexCategory.δ (1 : Fin 2)).op)).obj
+        ((AlgebraicGeometry.Scheme.Modules.pullback (proj f 0 0)).obj M) ⟶
+      (AlgebraicGeometry.Scheme.Modules.pullback ((simplicialScheme f).map (SimplexCategory.δ (0 : Fin 2)).op)).obj
+        ((AlgebraicGeometry.Scheme.Modules.pullback (proj f 0 0)).obj M) :=
   transportHom (delta_one_proj_zero_id f) (delta_zero_proj_zero_id f) γ
 
 /-- The pair on `(X/S)_•` transported from an isomorphism `γ : pr_0^* M ⟶ pr_1^* M` satisfies the
 cocycle condition if and only if `γ` satisfies the reindexed cocycle condition along the faces of
 `(X/S)_2`. -/
 theorem isCocycle_cechTransport_iff_reindexCocycle {M : X.Modules}
-    (γ : (Scheme.Modules.pullback (proj f 1 0)).obj M ⟶
-      (Scheme.Modules.pullback (proj f 1 1)).obj M) [IsIso γ] :
+    (γ : (AlgebraicGeometry.Scheme.Modules.pullback (proj f 1 0)).obj M ⟶
+      (AlgebraicGeometry.Scheme.Modules.pullback (proj f 1 1)).obj M) [IsIso γ] :
     (zariskiModuleFamily (simplicialScheme f)).IsCocycle
-        ((Scheme.Modules.pullback (proj f 0 0)).obj M) (asIso (cechTransport γ)) ↔
+        ((AlgebraicGeometry.Scheme.Modules.pullback (proj f 0 0)).obj M) (asIso (cechTransport γ)) ↔
       ReindexCocycle ((simplicialScheme f).map (SimplexCategory.δ (0 : Fin 3)).op)
         ((simplicialScheme f).map (SimplexCategory.δ (1 : Fin 3)).op)
         ((simplicialScheme f).map (SimplexCategory.δ (2 : Fin 3)).op) (proj f 1 1) (proj f 1 0)
@@ -334,7 +336,7 @@ theorem pullHom'_comp_iff_pullHom (i : ι) (obj : ∀ i, F.obj (.mk (op (Y i))))
 variable {F sq sq₃} in
 /-- The cocycle condition of a descent datum over chosen fibre products, at an index repeated
 three times, written through the three projections of the chosen triple product. -/
-theorem _root_.CategoryTheory.Pseudofunctor.DescentData'.pullHom_comp_eq
+theorem _root_.Stacks.CategoryTheory.Pseudofunctor.DescentData'.pullHom_comp_eq
     (D : F.DescentData' sq sq₃) (i : ι) :
     pullHom (D.hom i i) (sq₃ i i i).p₁₂ (sq₃ i i i).p₁ (sq₃ i i i).p₂
         (ChosenPullback₃.p₁₂_p₁ _) (ChosenPullback₃.p₁₂_p₂ _) ≫
@@ -449,7 +451,7 @@ open Pseudofunctor.LocallyDiscreteOpToCat Stacks.Groupoids
 /-- For `γ : t^* M ⟶ s^* M` on `V` and three maps `d₀ d₁ d₂ : W ⟶ V` with `d₂ ≫ t = d₁ ≫ t`,
 `d₂ ≫ s = d₀ ≫ t` and `d₀ ≫ s = d₁ ≫ s`, the equation `d₂^* γ ≫ d₀^* γ = d₁^* γ` of `pullHom`s
 holds exactly when the reindexed cocycle condition does. -/
-theorem pullHom_comp_iff_reindexCocycle {W V Z : Scheme.{u}} {t s : V ⟶ Z}
+theorem pullHom_comp_iff_reindexCocycle {W V Z : AlgebraicGeometry.Scheme.{u}} {t s : V ⟶ Z}
     {M : modulePullbackPseudofunctor.obj (.mk (op Z))}
     (γ : (modulePullbackPseudofunctor.map t.op.toLoc).toFunctor.obj M ⟶
       (modulePullbackPseudofunctor.map s.op.toLoc).toFunctor.obj M)
@@ -461,11 +463,12 @@ theorem pullHom_comp_iff_reindexCocycle {W V Z : Scheme.{u}} {t s : V ⟶ Z}
   rw [← schemeHom_injective, schemeHom_comp, schemeHom_pullHom, schemeHom_pullHom,
     schemeHom_pullHom]
   unfold ReindexCocycle
-  exact conj_cocycle_iff _ _ _ _ _ _ ((Scheme.Modules.pullbackCongr _).hom.app (toSch M)) _
-    ((Scheme.Modules.pullbackCongr _).hom.app (toSch M)) _ _ _
+  exact conj_cocycle_iff _ _ _ _ _ _ ((AlgebraicGeometry.Scheme.Modules.pullbackCongr _).hom.app (toSch M)) _
+    ((AlgebraicGeometry.Scheme.Modules.pullbackCongr _).hom.app (toSch M)) _ _ _
     (pullbackCongr_hom_app_comp _ _ _) (pullbackCongr_hom_app_comp _ _ _)
     (pullbackCongr_hom_app_comp _ _ _).symm
 
 end Generic
 
 end AlgebraicGeometry.SimplicialScheme
+end Stacks

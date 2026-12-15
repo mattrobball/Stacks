@@ -31,11 +31,13 @@ every morphism of the derived category is a left fraction (`DerivedCategory.left
 
 @[expose] public section
 
+namespace Stacks
 open CategoryTheory
 
 universe v₁ v₂ u₁ u₂ w
 
 namespace CochainComplex
+open scoped _root_.CochainComplex
 
 variable {C : Type u₁} [Category.{v₁} C] [Abelian C]
 
@@ -121,3 +123,4 @@ theorem quasiIsoRoof_iff_nonempty_iso [HasDerivedCategory.{w} C] (K L : CochainC
       (DerivedCategory.isIso_Q_map_iff_quasiIso (φ := s)).1 hs⟩
 
 end CochainComplex
+end Stacks

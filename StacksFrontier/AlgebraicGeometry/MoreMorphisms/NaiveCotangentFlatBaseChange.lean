@@ -101,7 +101,7 @@ comparison unfolds it.
 open CategoryTheory CategoryTheory.Limits TopologicalSpace
 open AlgebraicGeometry
 open Stacks.SheafOfModules
-open AlgebraicGeometry.SheafOfModules (inverseImageRingHom stalkFunctor)
+open _root_.Stacks.AlgebraicGeometry.SheafOfModules (inverseImageRingHom stalkFunctor)
 open Stacks.Sheaves.RingedSpaceDifferentials (sheafAdjunction structureSheafMap inverseImageSheaf
   inverseImageStructureMap exists_inverseImageComparison)
 open Stacks.NaiveCotangentFlatAlgebraBaseChangeStalk

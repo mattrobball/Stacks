@@ -36,7 +36,7 @@ be a cartesian square of schemes with `i` and `i'` immersions. The canonical map
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits TopologicalSpace Opposite
-open RingedSpaceModuleAdjunction
+open _root_.Stacks.RingedSpaceModuleAdjunction
 open AlgebraicGeometry AlgebraicGeometry.RingedSpace
 open Stacks.ClosedImmersion Stacks.ClosedImmersion.AffineConormal
 open Stacks.ClosedImmersion.IdealSheafAffine
@@ -59,9 +59,9 @@ private structure SquareChart (i : Z ⟶ X) (i' : Z' ⟶ X') (g : X ⟶ X') wher
   /-- The chart is compatible with the ambient morphism. -/
   le_preimage : source.val ≤ g ⁻¹ᵁ target.val
   /-- The immersion upstairs restricts to a closed immersion over the chart. -/
-  source_closed : IsClosedImmersion (i.resLE source.val (i ⁻¹ᵁ source.val) le_rfl)
+  source_closed : AlgebraicGeometry.IsClosedImmersion (i.resLE source.val (i ⁻¹ᵁ source.val) le_rfl)
   /-- The immersion downstairs restricts to a closed immersion over the chart. -/
-  target_closed : IsClosedImmersion (i'.resLE target.val (i' ⁻¹ᵁ target.val) le_rfl)
+  target_closed : AlgebraicGeometry.IsClosedImmersion (i'.resLE target.val (i' ⁻¹ᵁ target.val) le_rfl)
 
 /-- The affine model ideal of a chart is the kernel of the map on sections. -/
 private theorem affineModel_ideal_eq_chartIdeal (i : Z ⟶ X) (U : X.Opens) (hU : IsAffineOpen U)
@@ -90,9 +90,9 @@ private theorem squareChart_isBasis (i : Z ⟶ X) (i' : Z' ⟶ X') (f : Z ⟶ Z'
   obtain ⟨U, hUa, hzU, hU⟩ := Opens.isBasis_iff_nbhd.mp X.isBasis_affineOpens hzU
   let C : SquareChart i i' g :=
     ⟨⟨U, hUa⟩, ⟨V', hV'a⟩, hU.trans inf_le_right,
-      isClosedImmersion_resLE_of_le_coborderRange i U
+      AlgebraicGeometry.isClosedImmersion_resLE_of_le_coborderRange i U
         (hU.trans (inf_le_left.trans inf_le_right)),
-      isClosedImmersion_resLE_of_le_coborderRange i' V' hV'⟩
+      AlgebraicGeometry.isClosedImmersion_resLE_of_le_coborderRange i' V' hV'⟩
   exact ⟨i ⁻¹ᵁ U, ⟨C, rfl⟩, hzU,
     (i.preimage_mono (hU.trans (inf_le_left.trans inf_le_left))).trans hU₀O⟩
 
@@ -104,11 +104,11 @@ preimages is a pushout. -/
 private theorem isPushout_appLE_of_chart (i : Z ⟶ X) (i' : Z' ⟶ X') (f : Z ⟶ Z') (g : X ⟶ X')
     (sq : IsPullback i f g i') (U : X.affineOpens) (V : X'.affineOpens)
     (hUV : U.val ≤ g ⁻¹ᵁ V.val)
-    (hcl : IsClosedImmersion (i'.resLE V.val (i' ⁻¹ᵁ V.val) le_rfl)) :
+    (hcl : AlgebraicGeometry.IsClosedImmersion (i'.resLE V.val (i' ⁻¹ᵁ V.val) le_rfl)) :
     IsPushout (g.appLE V.val U.val hUV) (i'.app V.val) (i.app U.val)
       (f.appLE (i' ⁻¹ᵁ V.val) (i ⁻¹ᵁ U.val)
           (preimage_le_preimage_of_square sq.w U.val V.val hUV)) := by
-  let _ : IsClosedImmersion (i'.resLE V.val (i' ⁻¹ᵁ V.val) le_rfl) := hcl
+  let _ : AlgebraicGeometry.IsClosedImmersion (i'.resLE V.val (i' ⁻¹ᵁ V.val) le_rfl) := hcl
   have hle := preimage_le_preimage_of_square sq.w U.val V.val hUV
   have hsq := Scheme.Hom.isPullback_resLE sq (US := V.val) (UT := i' ⁻¹ᵁ V.val)
     (UX := U.val) le_rfl hUV (UY := i ⁻¹ᵁ U.val) (by exact (inf_eq_left.mpr hle).symm)
@@ -130,9 +130,9 @@ private theorem chart_ker_eq (i : Z ⟶ X) (i' : Z' ⟶ X') (f : Z ⟶ Z') (g : 
     RingHom.ker (i.app C.source.val).hom =
       (RingHom.ker (i'.app C.target.val).hom).map
         (g.appLE C.target.val C.source.val C.le_preimage).hom :=
-  ker_eq_map_ker_of_pushout
+  AlgebraicGeometry.ker_eq_map_ker_of_pushout
     (isPushout_appLE_of_chart i i' f g sq C.source C.target C.le_preimage C.target_closed)
-    (app_surjective_of_closedRestriction i' C.target C.target_closed)
+    (AlgebraicGeometry.app_surjective_of_closedRestriction i' C.target C.target_closed)
 
 /-! ### Surjectivity from generation on a basis -/
 
@@ -177,9 +177,9 @@ private theorem epi_of_span_on_basis {Y Y' : Scheme.{u}} (f : Y ⟶ Y')
   | mem y hy =>
     obtain ⟨a, rfl⟩ := hy
     have h2 := congr($(h).val.app (op (W j)) a)
-    simp only [comp_val_app_apply, modulePushforward_map_val_app_preimage] at h2
-    exact (val_app_naturality p (homOfLE (hBW j)) _).trans
-      ((val_map_congr _ h2).trans (val_app_naturality q (homOfLE (hBW j)) _).symm)
+    simp only [AlgebraicGeometry.RingedSpace.comp_val_app_apply, modulePushforward_map_val_app_preimage] at h2
+    exact (AlgebraicGeometry.RingedSpace.val_app_naturality p (homOfLE (hBW j)) _).trans
+      ((AlgebraicGeometry.RingedSpace.val_map_congr _ h2).trans (AlgebraicGeometry.RingedSpace.val_app_naturality q (homOfLE (hBW j)) _).symm)
   | zero => simp
   | add x y hx hy ihx ihy => simp only [map_add, ihx, ihy]
   | smul r x hx ih => simp only [map_smul, ih]

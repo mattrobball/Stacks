@@ -33,17 +33,19 @@ also has a largest open subspace which is a scheme (Tag 03JH).
 * [Stacks Project, Tag 02YX](https://stacks.math.columbia.edu/tag/02YX)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] pointTopology
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- An open subspace of a presheaf on the big fppf site of `S` which is contained in a
 representable subfunctor is itself representable. -/
@@ -142,3 +144,4 @@ theorem exists_denseRange_isRepresentable_isOpenSubspace_iff
 end AlgebraicGeometry.Space
 
 end
+end Stacks

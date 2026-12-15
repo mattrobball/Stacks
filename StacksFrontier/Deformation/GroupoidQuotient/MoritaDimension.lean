@@ -40,9 +40,10 @@ with matching images in `H`, which makes `B` a power series ring over `A` in `m`
 * [Stacks Project, Tag 06HL](https://stacks.math.columbia.edu/tag/06HL)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory IsLocalRing
+open _root_.CategoryTheory _root_.IsLocalRing
 
 universe u v w
 
@@ -425,3 +426,4 @@ end GroupoidInFunctors
 end Deformation
 
 end
+end Stacks

@@ -28,13 +28,15 @@ degree: `c_{n+1}(ℰ) = c_{n+1}(ℱ) + x c_n(ℱ)`. It is the formal computation
 * [Stacks Project, Tag 0ERU](https://stacks.math.columbia.edu/tag/0ERU)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u v
 
 namespace AlgebraicGeometry.Space.PrivateChern
+open scoped _root_.AlgebraicGeometry
 
 variable {D : BaseSpaceDimensionSituation.{u}} {X : D.Ambient} {sX : X ⟶ D.space}
   {hX : D.IsGood sX}
@@ -71,3 +73,4 @@ theorem chernCap_succ_eq_of_segreCap_mul (E F : Modules.{u, u} D.site D.base D.b
 end AlgebraicGeometry.Space.PrivateChern
 
 end
+end Stacks

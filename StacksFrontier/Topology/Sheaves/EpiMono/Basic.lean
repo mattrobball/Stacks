@@ -65,8 +65,9 @@ of sheaves are the surjective maps of sheaves".
 
 @[expose] public section
 
+namespace Stacks
 open CategoryTheory CategoryTheory.Limits TopologicalSpace Opposite TopCat
-open SheafInjectiveSurjective (presheaf_mono_iff_injective presheaf_epi_iff_surjective)
+open _root_.Stacks.SheafInjectiveSurjective (presheaf_mono_iff_injective presheaf_epi_iff_surjective)
 
 universe u
 
@@ -201,3 +202,4 @@ theorem presheaf_sheaf_epi_mono_iff_surjective_injective :
    @sheaf_mono_iff_stalk_injective X,
    @sheaf_epi_iff_isLocallySurjective X,
    @sheaf_epi_iff_stalk_surjective X⟩
+end Stacks

@@ -126,9 +126,9 @@ on a locally Noetherian scheme is of finite presentation: `F` itself is of finit
 the structure sheaf is coherent, and the internal hom between such modules is of finite
 presentation by [Stacks, Tag 01CQ]. -/
 public lemma isFinitePresentation_dualSheaf [IsLocallyNoetherian X] (F : X.Modules)
-    [_root_.SheafOfModules.IsCoherent F] : (dualSheaf F).IsFinitePresentation :=
+    [Root.SheafOfModules.IsCoherent F] : (dualSheaf F).IsFinitePresentation :=
   have finitePresentation : F.IsFinitePresentation := isFinitePresentation_of_isCoherent F
-  have coherentUnit : _root_.SheafOfModules.IsCoherent
+  have coherentUnit : Root.SheafOfModules.IsCoherent
       (_root_.SheafOfModules.unit
         (Stacks.SheafOfModules.Tensor.ringSheaf
           (Stacks.SheafOfModules.InternalHom.spaceRingedSite X.sheaf).O)) :=
@@ -143,7 +143,7 @@ public lemma isFinitePresentation_dualSheaf [IsLocallyNoetherian X] (F : X.Modul
 /-- Depth at least one (resp. two) of the structure sheaf at `x` passes to a coherent reflexive
 module, via the evaluation isomorphism `F_x ≅ F_x^∨∨`. -/
 private lemma le_depth_stalk_of_le_depth [IsLocallyNoetherian X] (F : X.Modules)
-    [_root_.SheafOfModules.IsCoherent F] (hF : IsReflexive F) (x : X) :
+    [Root.SheafOfModules.IsCoherent F] (hF : IsReflexive F) (x : X) :
     ((1 : ℕ∞) ≤ Module.depth (X.presheaf.stalk x)
         (IsLocalRing.maximalIdeal (X.presheaf.stalk x)) (X.presheaf.stalk x) →
       (1 : ℕ∞) ≤ Module.depth (X.presheaf.stalk x)
@@ -169,7 +169,7 @@ private lemma le_depth_stalk_of_le_depth [IsLocallyNoetherian X] (F : X.Modules)
 scheme has depth at least two at every point where the local ring does. -/
 @[stacks 0EBI "part (1)"]
 public theorem depth_stalk_ge_two_of_isReflexive [IsLocallyNoetherian X] (F : X.Modules)
-    [_root_.SheafOfModules.IsCoherent F]
+    [Root.SheafOfModules.IsCoherent F]
     (hF : IsReflexive F) (x : X)
     (hx : (2 : ℕ∞) ≤ Module.depth (X.presheaf.stalk x)
       (IsLocalRing.maximalIdeal (X.presheaf.stalk x)) (X.presheaf.stalk x)) :
@@ -200,7 +200,7 @@ public lemma withBot_lt_one_le_zero {d : WithBot ℕ∞} (h : d < 1) : d ≤ 0 :
 /-- The pointwise content of [Stacks, Tag 0EBI], part (2): at every point, the minimum of two
 and the dimension of the support of the stalk is at most the depth of the stalk. -/
 private lemma min_two_supportDim_le_depth_of_isReflexive [IsLocallyNoetherian X]
-    (F : X.Modules) [_root_.SheafOfModules.IsCoherent F]
+    (F : X.Modules) [Root.SheafOfModules.IsCoherent F]
     (hF : IsReflexive F) (hX : HasPropertySk X 2) (x : X) :
     min (2 : WithBot ℕ∞) (Module.supportDim (X.presheaf.stalk x) (F.presheaf.stalk x)) ≤
       (Module.depth (X.presheaf.stalk x) (IsLocalRing.maximalIdeal (X.presheaf.stalk x))
@@ -240,7 +240,7 @@ private lemma min_two_supportDim_le_depth_of_isReflexive [IsLocallyNoetherian X]
 condition `(S₂)`, every coherent reflexive module satisfies `(S₂)`. -/
 @[stacks 0EBI "part (2)"]
 public theorem sheafHasPropertySk_two_of_isReflexive [IsLocallyNoetherian X] (F : X.Modules)
-    [_root_.SheafOfModules.IsCoherent F]
+    [Root.SheafOfModules.IsCoherent F]
     (hF : IsReflexive F) (hX : HasPropertySk X 2) :
     SheafHasPropertySk X F 2 :=
   sheafHasPropertySk_of_forall F 2 (min_two_supportDim_le_depth_of_isReflexive F hF hX)

@@ -55,7 +55,7 @@ over a field every point has nonnegative relative dimension; that degenerate cas
 @[expose] public noncomputable section
 
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits TopologicalSpace
-open AlgebraicGeometry.TorFormula
+open _root_.Stacks.AlgebraicGeometry.TorFormula
 open Stacks.Chow
 
 universe u
@@ -75,8 +75,8 @@ theorem intersectProperly_symm {Y : Scheme.{u}} {W V : IrreducibleCloseds Y}
 
 /-- Proper intersection of two cycles is a symmetric relation. -/
 theorem cycle_intersectProperly_symm {Y : Scheme.{u}} {a b : AlgebraicCycle Y ℤ}
-    (h : AlgebraicCycle.IntersectProperly a b) :
-    AlgebraicCycle.IntersectProperly b a :=
+    (h : AlgebraicGeometry.AlgebraicCycle.IntersectProperly a b) :
+    AlgebraicGeometry.AlgebraicCycle.IntersectProperly b a :=
   fun W V hW hV => intersectProperly_symm (h V W hV hW)
 
 /-- **The Tor-formula intersection product of two cycles is an `n`-cycle.** Each summand of the
@@ -84,7 +84,7 @@ double sum is one — the alternating sum of Tag 0AZR where the delta-dimension 
 zero cycle where it does not — and the `n`-cycles form a subgroup. -/
 theorem torFormulaCycleIntersectionProduct_mem_cyclesOfDimension (C : ChowSituation.{u})
     {X : Scheme.{u}} (f : X ⟶ C.S) [LocallyOfFiniteType f] [IsLocallyNoetherian X]
-    (hX : IsRegular X) (n : ℤ) (α β : AlgebraicCycle X ℤ) :
+    (hX : AlgebraicGeometry.IsRegular X) (n : ℤ) (α β : AlgebraicCycle X ℤ) :
     torFormulaCycleIntersectionProduct C f hX n α β ∈ cyclesOfDimension C f n := by
   rw [torFormulaCycleIntersectionProduct, cycleIntersectionProduct]
   refine finsum_induction _ (AddSubgroup.zero_mem _)
@@ -142,7 +142,7 @@ theorem properPushforward_diagonal_apply (C : ChowSituation.{u}) {X : Scheme.{u}
 theorem properPushforward_diagonal_apply_eq_zero (C : ChowSituation.{u}) {X : Scheme.{u}}
     (f : X ⟶ C.S) [LocallyOfFiniteType f] [IsSeparated f]
     [LocallyOfFiniteType (pullback.fst f f ≫ f)] (n : ℤ) (c : CycleGroup C f n)
-    {q : (pullback f f : Scheme.{u})} (hq : q ∉ Set.range (pullback.diagonal f).base) :
+    {q : (Limits.pullback f f : Scheme.{u})} (hq : q ∉ Set.range (pullback.diagonal f).base) :
     letI : IsClosedImmersion (pullback.diagonal f) := IsSeparated.isClosedImmersion_diagonal
     (properPushforward C f (pullback.fst f f ≫ f) (pullback.diagonal f)
         (diagonal_comp_fst_comp f) n c).val q = 0 := by
@@ -159,7 +159,7 @@ variable {k : Type u} [Field k] [IsAlgClosed k] {X : Scheme.{u}}
 
 /-- **The coefficient of `α × β` at the generic point of a product of two components** is the
 product of the two coefficients: the product of two closed subvarieties enters with weight one. -/
-theorem exteriorProduct_apply_productPointAt (f : X ⟶ Spec (CommRingCat.of k)) [IsVariety k f]
+theorem exteriorProduct_apply_productPointAt (f : X ⟶ Spec (CommRingCat.of k)) [AlgebraicGeometry.IsVariety k f]
     (r s : ℤ) (α : CycleGroup (fieldChowSituation k) f r)
     (β : CycleGroup (fieldChowSituation k) f s) {a b : X} (ha : α.val a ≠ 0) (hb : β.val b ≠ 0) :
     (exteriorProduct (fieldChowSituation k) f f r s α β).val (productPointAt f a b) =
@@ -174,8 +174,8 @@ theorem exteriorProduct_apply_productPointAt (f : X ⟶ Spec (CommRingCat.of k))
 /-- **Every point carrying a nonzero coefficient of `α × β` is the generic point of the product
 of a component of `α` with a component of `β`.** -/
 theorem eq_productPointAt_of_exteriorProduct_ne_zero (f : X ⟶ Spec (CommRingCat.of k))
-    [IsVariety k f] (r s : ℤ) (α : CycleGroup (fieldChowSituation k) f r)
-    (β : CycleGroup (fieldChowSituation k) f s) {v : (pullback f f : Scheme.{u})}
+    [AlgebraicGeometry.IsVariety k f] (r s : ℤ) (α : CycleGroup (fieldChowSituation k) f r)
+    (β : CycleGroup (fieldChowSituation k) f s) {v : (Limits.pullback f f : Scheme.{u})}
     (hv : (exteriorProduct (fieldChowSituation k) f f r s α β).val v ≠ 0) :
     α.val ((pullback.fst f f).base v) ≠ 0 ∧ β.val ((pullback.snd f f).base v) ≠ 0 ∧
       v = productPointAt f ((pullback.fst f f).base v) ((pullback.snd f f).base v) := by
@@ -188,7 +188,7 @@ theorem eq_productPointAt_of_exteriorProduct_ne_zero (f : X ⟶ Spec (CommRingCa
 
 /-- The generic point of the product of two reduced point closures determines the two points, so
 the map forming it is injective. -/
-theorem productPointAt_injective (f : X ⟶ Spec (CommRingCat.of k)) [IsVariety k f]
+theorem productPointAt_injective (f : X ⟶ Spec (CommRingCat.of k)) [AlgebraicGeometry.IsVariety k f]
     {a b a' b' : X} (h : productPointAt f a b = productPointAt f a' b') : a = a' ∧ b = b' :=
   ⟨by rw [← fst_productPointAt f a b, ← fst_productPointAt f a' b', h],
     by rw [← snd_productPointAt f a b, ← snd_productPointAt f a' b', h]⟩
@@ -208,7 +208,7 @@ omit [IsAlgClosed k] in
 /-- The relative dimension of the generic point of an integral scheme over a field is the
 dimension of the scheme. -/
 theorem relativeDimension_genericPoint_eq (f : X ⟶ Spec (CommRingCat.of k))
-    [LocallyOfFiniteType f] [IsIntegral X] (d : ℕ)
+    [LocallyOfFiniteType f] [AlgebraicGeometry.IsIntegral X] (d : ℕ)
     (hd : topologicalKrullDim X = (d : WithBot ℕ∞)) :
     relativeDimension (fieldChowSituation k).dimensionFunction f (genericPoint X) = (d : ℤ) := by
   have h := topologicalKrullDim_closure_singleton_eq k f (genericPoint X)
@@ -235,14 +235,14 @@ component of `β`, each with weight one, and the summand belonging to such a pai
 `(Δ · V ×_k W)(Δ(z)) = (V · W)(z)` by
 `Stacks.Intersection.ReductionToDiagonal.torSubvarietyProductOfBound_diagonal_apply`. -/
 theorem properPushforward_diagonal_torFormulaCycleIntersectionProduct
-    (f : X ⟶ Spec (CommRingCat.of k)) [IsVariety k f] [IsLocallyNoetherian X]
-    [IsLocallyNoetherian (pullback f f : Scheme.{u})] (hX : IsRegular X)
-    (hP : IsRegular (pullback f f : Scheme.{u})) (dX n r s : ℕ)
+    (f : X ⟶ Spec (CommRingCat.of k)) [AlgebraicGeometry.IsVariety k f] [IsLocallyNoetherian X]
+    [IsLocallyNoetherian (Limits.pullback f f : Scheme.{u})] (hX : AlgebraicGeometry.IsRegular X)
+    (hP : AlgebraicGeometry.IsRegular (Limits.pullback f f : Scheme.{u})) (dX n r s : ℕ)
     (hdX : topologicalKrullDim X = (dX : WithBot ℕ∞))
     (hn : (r : ℤ) + (s : ℤ) = (dX : ℤ) + (n : ℤ))
     (α : CycleGroup (fieldChowSituation k) f (r : ℤ))
     (β : CycleGroup (fieldChowSituation k) f (s : ℤ))
-    (hαβ : AlgebraicCycle.IntersectProperly α.val β.val)
+    (hαβ : AlgebraicGeometry.AlgebraicCycle.IntersectProperly α.val β.val)
     (hprod : torFormulaCycleIntersectionProduct (fieldChowSituation k) f hX (n : ℤ) α.val β.val ∈
       cyclesOfDimension (fieldChowSituation k) f (n : ℤ)) :
     letI : IsClosedImmersion (pullback.diagonal f) := IsSeparated.isClosedImmersion_diagonal
@@ -252,21 +252,21 @@ theorem properPushforward_diagonal_torFormulaCycleIntersectionProduct
         (diagonalCycle f)
         (exteriorProduct (fieldChowSituation k) f f (r : ℤ) (s : ℤ) α β).val := by
   let : IsClosedImmersion (pullback.diagonal f) := IsSeparated.isClosedImmersion_diagonal
-  let : DecidableEq (pullback f f : Scheme.{u}) := Classical.decEq _
+  let : DecidableEq (Limits.pullback f f : Scheme.{u}) := Classical.decEq _
   have : CompactSpace X := QuasiCompact.compactSpace_of_compactSpace f
-  have : CompactSpace (pullback f f : Scheme.{u}) :=
+  have : CompactSpace (Limits.pullback f f : Scheme.{u}) :=
     QuasiCompact.compactSpace_of_compactSpace (pullback.fst f f ≫ f)
   have hαfin := finite_support_of_compactSpace α.val
   have hβfin := finite_support_of_compactSpace β.val
   have hABfin := finite_support_of_compactSpace
     (exteriorProduct (fieldChowSituation k) f f (r : ℤ) (s : ℤ) α β).val
   -- The dimension of the product and of the two kinds of component.
-  have hdP : topologicalKrullDim (pullback f f : Scheme.{u}) = ((2 * dX : ℕ) : WithBot ℕ∞) := by
-    rw [topologicalKrullDim_pullback_of_isVariety k f f, hdX]
+  have hdP : topologicalKrullDim (Limits.pullback f f : Scheme.{u}) = ((2 * dX : ℕ) : WithBot ℕ∞) := by
+    rw [AlgebraicGeometry.topologicalKrullDim_pullback_of_isVariety k f f, hdX]
     push_cast
     ring
   have hdimD : topologicalKrullDim (closure ({(pullback.diagonal f).base (genericPoint X)} :
-      Set (pullback f f : Scheme.{u}))) = (dX : WithBot ℕ∞) := by
+      Set (Limits.pullback f f : Scheme.{u}))) = (dX : WithBot ℕ∞) := by
     rw [topologicalKrullDim_closure_singleton_eq k (pullback.fst f f ≫ f) _,
       relativeDimension_diagonal, relativeDimension_genericPoint_eq f dX hdX]
     simp
@@ -282,7 +282,7 @@ theorem properPushforward_diagonal_torFormulaCycleIntersectionProduct
         (by rwa [genericPoint_closure_singleton])
   have hprop1 := cycle_intersectProperly_symm
     (intersectProperly_exteriorProduct_diagonalCycle k f r s α β hαβ)
-  have hboundP : ∀ v : (pullback f f : Scheme.{u}),
+  have hboundP : ∀ v : (Limits.pullback f f : Scheme.{u}),
       (exteriorProduct (fieldChowSituation k) f f (r : ℤ) (s : ℤ) α β).val v ≠ 0 →
       TorSupportBound (fieldChowSituation k) (pullback.fst f f ≫ f) hP (n : ℤ)
         ((pullback.diagonal f).base (genericPoint X)) v := by
@@ -356,14 +356,14 @@ theorem properPushforward_diagonal_torFormulaCycleIntersectionProduct
 Below the dimension of `X` the index is negative, and then both sides vanish because over a field
 there are no cycles in negative delta-dimension. -/
 theorem properPushforward_diagonal_torFormulaCycleIntersectionProduct_of_eq
-    (f : X ⟶ Spec (CommRingCat.of k)) [IsVariety k f] [IsLocallyNoetherian X]
-    [IsLocallyNoetherian (pullback f f : Scheme.{u})] (hX : IsRegular X)
-    (hP : IsRegular (pullback f f : Scheme.{u})) (dX r s : ℕ)
+    (f : X ⟶ Spec (CommRingCat.of k)) [AlgebraicGeometry.IsVariety k f] [IsLocallyNoetherian X]
+    [IsLocallyNoetherian (Limits.pullback f f : Scheme.{u})] (hX : AlgebraicGeometry.IsRegular X)
+    (hP : AlgebraicGeometry.IsRegular (Limits.pullback f f : Scheme.{u})) (dX r s : ℕ)
     (hdX : topologicalKrullDim X = (dX : WithBot ℕ∞)) (n : ℤ)
     (hn : (r : ℤ) + (s : ℤ) = (dX : ℤ) + n)
     (α : CycleGroup (fieldChowSituation k) f (r : ℤ))
     (β : CycleGroup (fieldChowSituation k) f (s : ℤ))
-    (hαβ : AlgebraicCycle.IntersectProperly α.val β.val)
+    (hαβ : AlgebraicGeometry.AlgebraicCycle.IntersectProperly α.val β.val)
     (hprod : torFormulaCycleIntersectionProduct (fieldChowSituation k) f hX n α.val β.val ∈
       cyclesOfDimension (fieldChowSituation k) f n) :
     letI : IsClosedImmersion (pullback.diagonal f) := IsSeparated.isClosedImmersion_diagonal
@@ -422,18 +422,18 @@ hypotheses are exactly the source's: the natural number `dX` holding `dim X`, th
 conclusions. The dimensions `r` and `s` are natural numbers, as the dimensions of the \
 subvarieties the cycles are supported on."]
 theorem reductionToDiagonal (k : Type u) [Field k] [IsAlgClosed k] {X : Scheme.{u}}
-    (f : X ⟶ Spec (CommRingCat.of k)) [IsVariety k f] (hX : IsRegular X) (r s : ℕ)
+    (f : X ⟶ Spec (CommRingCat.of k)) [AlgebraicGeometry.IsVariety k f] (hX : AlgebraicGeometry.IsRegular X) (r s : ℕ)
     (α : CycleGroup (fieldChowSituation k) f (r : ℤ))
     (β : CycleGroup (fieldChowSituation k) f (s : ℤ))
-    (hαβ : AlgebraicCycle.IntersectProperly α.val β.val) :
+    (hαβ : AlgebraicGeometry.AlgebraicCycle.IntersectProperly α.val β.val) :
     haveI : IsLocallyNoetherian X := LocallyOfFiniteType.isLocallyNoetherian f
-    haveI : IsLocallyNoetherian (pullback f f : Scheme.{u}) :=
+    haveI : IsLocallyNoetherian (Limits.pullback f f : Scheme.{u}) :=
       LocallyOfFiniteType.isLocallyNoetherian (pullback.fst f f ≫ f)
     letI : IsClosedImmersion (pullback.diagonal f) := IsSeparated.isClosedImmersion_diagonal
-    AlgebraicCycle.IntersectProperly
+    AlgebraicGeometry.AlgebraicCycle.IntersectProperly
         (exteriorProduct (fieldChowSituation k) f f (r : ℤ) (s : ℤ) α β).val (diagonalCycle f) ∧
       ∃ dX : ℕ, topologicalKrullDim X = (dX : WithBot ℕ∞) ∧
-        ∃ hP : IsRegular (pullback f f : Scheme.{u}),
+        ∃ hP : AlgebraicGeometry.IsRegular (Limits.pullback f f : Scheme.{u}),
           ∃ hprod : torFormulaCycleIntersectionProduct (fieldChowSituation k) f hX
               ((r : ℤ) + (s : ℤ) - (dX : ℤ)) α.val β.val ∈
               cyclesOfDimension (fieldChowSituation k) f ((r : ℤ) + (s : ℤ) - (dX : ℤ)),
@@ -454,11 +454,11 @@ theorem reductionToDiagonal (k : Type u) [Field k] [IsAlgClosed k] {X : Scheme.{
                     torFormulaCycleIntersectionProduct (fieldChowSituation k) f hX
                       ((r : ℤ) + (s : ℤ) - (dX : ℤ)) α.val β.val := by
   have : IsLocallyNoetherian X := LocallyOfFiniteType.isLocallyNoetherian f
-  have : IsLocallyNoetherian (pullback f f : Scheme.{u}) :=
+  have : IsLocallyNoetherian (Limits.pullback f f : Scheme.{u}) :=
     LocallyOfFiniteType.isLocallyNoetherian (pullback.fst f f ≫ f)
   let : IsClosedImmersion (pullback.diagonal f) := IsSeparated.isClosedImmersion_diagonal
-  obtain ⟨dX, hdX⟩ := exists_topologicalKrullDim_eq_natCast_of_isVariety k f
-  have hP : IsRegular (pullback f f : Scheme.{u}) := isRegular_pullback_of_isRegular f f hX hX
+  obtain ⟨dX, hdX⟩ := AlgebraicGeometry.exists_topologicalKrullDim_eq_natCast_of_isVariety k f
+  have hP : AlgebraicGeometry.IsRegular (Limits.pullback f f : Scheme.{u}) := AlgebraicGeometry.isRegular_pullback_of_isRegular f f hX hX
   have hprod := torFormulaCycleIntersectionProduct_mem_cyclesOfDimension (fieldChowSituation k) f
     hX ((r : ℤ) + (s : ℤ) - (dX : ℤ)) α.val β.val
   have hpart2 := properPushforward_diagonal_torFormulaCycleIntersectionProduct_of_eq f hX hP

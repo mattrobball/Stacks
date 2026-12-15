@@ -65,9 +65,11 @@ needs proof.
 
 @[expose] public noncomputable section
 
+namespace Stacks
 open CategoryTheory CategoryTheory.Limits
 
 namespace HomologicalComplex
+open scoped _root_.HomologicalComplex
 
 section Preserves
 
@@ -96,7 +98,7 @@ lemma exactAt_map_iff_of_preservesHomology (i : ι) :
 /-- A faithful additive functor which preserves homology detects acyclicity. -/
 lemma acyclic_map_iff_of_preservesHomology :
     ((F.mapHomologicalComplex c).obj K).Acyclic ↔ K.Acyclic :=
-  forall_congr' fun i => K.exactAt_map_iff_of_preservesHomology F i
+  forall_congr' fun i => (Stacks.HomologicalComplex.exactAt_map_iff_of_preservesHomology K F i)
 
 end Detects
 
@@ -138,6 +140,7 @@ end NatTrans
 end HomologicalComplex
 
 namespace CategoryTheory.Functor
+open scoped _root_.CategoryTheory.Functor
 
 variable {ι : Type*} (c : ComplexShape ι) {C D : Type*} [Category* C] [Category* D]
   [Preadditive C] [Preadditive D] [CategoryWithHomology C] [CategoryWithHomology D]
@@ -157,13 +160,14 @@ def mapHomologicalComplexOpcyclesFunctorIso :
 isomorphisms `ShortComplex.mapOpcyclesIso` of the short complexes in degree `i`. -/
 @[simp]
 lemma mapHomologicalComplexOpcyclesFunctorIso_hom_app (K : HomologicalComplex C c) :
-    (F.mapHomologicalComplexOpcyclesFunctorIso c i).hom.app K =
+    ((Functor.mapHomologicalComplexOpcyclesFunctorIso (F := F) c i)).hom.app K =
       ((K.sc i).mapOpcyclesIso F).hom :=
   rfl
 
 end CategoryTheory.Functor
 
 namespace CochainComplex
+open scoped _root_.CochainComplex
 
 variable {C D : Type*} [Category* C] [Category* D] [Preadditive C] [Preadditive D]
   (K : CochainComplex C ℕ) {X : C} (f : X ⟶ K.X 0) (w : f ≫ K.d 0 1 = 0)
@@ -181,8 +185,8 @@ lemma map_augment_w (F : C ⥤ D) [F.Additive] :
 under `F` of `K` augmented by `f` is the image of `K` augmented by the image of `f`. The
 components of the isomorphism are identities. -/
 def mapHomologicalComplexAugmentIso (F : C ⥤ D) [F.Additive] :
-    (F.mapHomologicalComplex (ComplexShape.up ℕ)).obj (augment K f w) ≅
-      augment ((F.mapHomologicalComplex (ComplexShape.up ℕ)).obj K) (F.map f)
+    (F.mapHomologicalComplex (ComplexShape.up ℕ)).obj (_root_.CochainComplex.augment K f w) ≅
+      _root_.CochainComplex.augment ((F.mapHomologicalComplex (ComplexShape.up ℕ)).obj K) (F.map f)
         (map_augment_w K f w F) where
   hom :=
     { f := fun | 0 => 𝟙 _ | _ + 1 => 𝟙 _
@@ -194,3 +198,4 @@ def mapHomologicalComplexAugmentIso (F : C ⥤ D) [F.Additive] :
   inv_hom_id := by ext i; cases i <;> simp
 
 end CochainComplex
+end Stacks

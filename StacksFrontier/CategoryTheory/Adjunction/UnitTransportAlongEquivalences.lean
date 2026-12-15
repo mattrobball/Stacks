@@ -19,9 +19,11 @@ carried across fully faithful, essentially surjective functors.
 
 @[expose] public section
 
-open CategoryTheory
+namespace Stacks
+open _root_.CategoryTheory
 
 namespace CategoryTheory.Adjunction
+open scoped _root_.CategoryTheory.Adjunction
 
 open Stacks.DerivedCategory.AdjunctionUnitTruncations
 
@@ -82,3 +84,4 @@ theorem isIso_unit_app_iff_of_isEquivalence {F : B ⥤ A} {G : A ⥤ B} {F' : B'
   exact forall_bijective_map_iff F F' P Q Φ N
 
 end CategoryTheory.Adjunction
+end Stacks

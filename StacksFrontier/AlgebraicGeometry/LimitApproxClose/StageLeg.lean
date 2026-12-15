@@ -167,11 +167,11 @@ variable {n : ℕ} (b : ∀ k : K, Fin n → F.obj k)
 
 /-- The distinguished predicate of the index of pairs for the one-affine-open step: the
 subalgebra is charted by the family at its stage. -/
-def ChartedAt (k : K) (A : Subalgebra ℤ (F.obj k)) : Prop := IsChartedSubalgebra A (b k)
+def ChartedAt (k : K) (A : Subalgebra ℤ (F.obj k)) : Prop := AlgebraicGeometry.IsChartedSubalgebra A (b k)
 
 /-- The charted condition carried by a pair of the index. -/
 lemma isChartedSubalgebra_sub (j : StageSubalgebra F (ChartedAt b)) :
-    IsChartedSubalgebra (sub j) (b (stage j)) := j.2.property
+    AlgebraicGeometry.IsChartedSubalgebra (sub j) (b (stage j)) := j.2.property
 
 /-- **Each component of the second leg is an open immersion.**  This is the open-model half of
 `AlgebraicGeometry.IsChartedSubalgebra`, read at a pair. -/
@@ -243,7 +243,7 @@ lemma preimage_opensRange_specLeg
   have hij := isOpenImmersion_specLeg_app b γ hγ hrU hcover j
   have hik := isOpenImmersion_specLeg_app b γ hγ hrU hcover k
   rw [opensRange_specLeg_app b γ hγ hrU hcover j, opensRange_specLeg_app b γ hγ hrU hcover k,
-    specDiagram_map, SpecMap_preimage_iSup_basicOpen]
+    specDiagram_map, AlgebraicGeometry.SpecMap_preimage_iSup_basicOpen]
   refine iSup_congr fun l ↦ congrArg PrimeSpectrum.basicOpen (Subtype.ext ?_)
   change ((inclusionAlgHom hu ⟨b (stage (OrderDual.ofDual k)) l,
     (isChartedSubalgebra_sub b (OrderDual.ofDual k)).mem l⟩ :
@@ -266,9 +266,9 @@ projection to the stages, so that both legs of the glueing live over one index, 
 noncomputable def openInclusionLeg (V : ∀ a, (Dv.obj a).Opens)
     (hV : ∀ ⦃a a' : Kᵒᵈ⦄ (v : a ⟶ a'), Dv.map v ⁻¹ᵁ V a' = V a)
     (P : ∀ k : K, Subalgebra ℤ (F.obj k) → Prop) :
-    overlapDiagram (compatibleOpensDiagram Dv V hV) P ⟶ overlapDiagram Dv P :=
+    overlapDiagram (AlgebraicGeometry.compatibleOpensDiagram Dv V hV) P ⟶ overlapDiagram Dv P :=
   Functor.whiskerLeft (proj (F := F) (P := P)).monotone.dual.functor
-    (compatibleOpensInclusion Dv V hV)
+    (AlgebraicGeometry.compatibleOpensInclusion Dv V hV)
 
 /-- The component of `openInclusionLeg` at a pair is the inclusion of the open at its stage. -/
 @[simp]
@@ -294,7 +294,7 @@ lemma preimage_opensRange_openInclusionLeg (V : ∀ a, (Dv.obj a).Opens)
     ⦃j k : (StageSubalgebra F P)ᵒᵈ⦄ (u : j ⟶ k) :
     (overlapDiagram Dv P).map u ⁻¹ᵁ ((openInclusionLeg V hV P).app k).opensRange =
       ((openInclusionLeg V hV P).app j).opensRange :=
-  preimage_opensRange_compatibleOpensInclusion Dv V hV
+  AlgebraicGeometry.preimage_opensRange_compatibleOpensInclusion Dv V hV
     ((proj (F := F) (P := P)).monotone.dual.functor.map u)
 
 end FirstLeg

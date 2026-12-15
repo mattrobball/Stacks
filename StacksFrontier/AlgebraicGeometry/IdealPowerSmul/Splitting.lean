@@ -76,14 +76,14 @@ attribute [local instance_reducible] AlgebraicGeometry.Scheme.Modules
 of two closed sets sits in a short exact sequence of coherent modules whose sub is supported in
 the first and whose quotient is supported in the second. -/
 @[stacks 01YD]
-theorem hasSupportSplitting (X : Scheme.{u}) [IsNoetherian X] :
+theorem hasSupportSplitting (X : Scheme.{u}) [AlgebraicGeometry.IsNoetherian X] :
     DevissageNoetherian.HasSupportSplitting X := by
   intro F hF Z₁ Z₂ hZ₁ hZ₂ hsupp
-  have hFc : F.IsCoherent := hF
+  have hFc : (Root.SheafOfModules.IsCoherent F) := hF
   have hFqc : F.IsQuasicoherent := isQuasicoherent_of_isCoherent F
   let Z : Closeds X := ⟨Z₂, hZ₂⟩
   obtain ⟨n, hn⟩ := exists_supp_idealPowSmul_subset F ⟨Z₁, hZ₁⟩ Z hsupp.le
-  have hGc : (idealPowSmulModule (closedIdeal Z) n F).IsCoherent := isCoherent_idealPowSmul _ n F
+  have hGc : (Root.SheafOfModules.IsCoherent (idealPowSmulModule (closedIdeal Z) n F)) := isCoherent_idealPowSmul _ n F
   refine ⟨_, idealPowSmulHom (closedIdeal Z) n F,
     inferInstanceAs (Mono (idealPowSmul (closedIdeal Z) n F).ι), hGc, ?_, hn, ?_⟩
   · exact AlgebraicGeometry.CoherentAbelian.isCoherent_cokernel _
@@ -99,9 +99,9 @@ theorem hasSupportSplitting (X : Scheme.{u}) [IsNoetherian X] :
 /-- **[Stacks, Tag 01YF], on the irreducible case alone.** Every coherent module on a Noetherian
 scheme is ideal-dévissable, given the irreducible case of 01YF. The support splitting of
 [Stacks, Tag 01YD] is no longer a hypothesis. -/
-theorem isIdealDevissable_of_isCoherent {X : Scheme.{u}} [IsNoetherian X]
+theorem isIdealDevissable_of_isCoherent {X : Scheme.{u}} [AlgebraicGeometry.IsNoetherian X]
     (hirr : DevissageNoetherian.HasIrreducibleDevissage X)
-    (F : X.Modules) (hF : F.IsCoherent) : IsIdealDevissable F :=
+    (F : X.Modules) (hF : (Root.SheafOfModules.IsCoherent F)) : IsIdealDevissable F :=
   DevissageNoetherian.isIdealDevissable_of_isCoherent (hasSupportSplitting X) hirr F hF
 
 /-- **[Stacks, Tag 01YG], on the irreducible case of [Stacks, Tag 01YF] alone.** A property of
@@ -111,17 +111,17 @@ integral closed subscheme, holds on every coherent module.
 
 This is the statement of Tag 01YG verbatim with the single added hypothesis
 `HasIrreducibleDevissage X`. -/
-theorem property_of_irreducibleDevissage {X : Scheme.{u}} [IsNoetherian X]
+theorem property_of_irreducibleDevissage {X : Scheme.{u}} [AlgebraicGeometry.IsNoetherian X]
     (hirr : DevissageNoetherian.HasIrreducibleDevissage X)
     (P : X.Modules → Prop)
     (hzero : P (⊤_ X.Modules))
     (hext : ∀ S : ShortComplex X.Modules, S.ShortExact →
-      S.X₁.IsCoherent → S.X₂.IsCoherent → S.X₃.IsCoherent → P S.X₁ → P S.X₃ → P S.X₂)
-    (hideal : ∀ {Z : Scheme.{u}} (i : Z ⟶ X) [IsClosedImmersion i] [IsIntegral Z]
+      (Root.SheafOfModules.IsCoherent S.X₁) → (Root.SheafOfModules.IsCoherent S.X₂) → (Root.SheafOfModules.IsCoherent S.X₃) → P S.X₁ → P S.X₃ → P S.X₂)
+    (hideal : ∀ {Z : Scheme.{u}} (i : Z ⟶ X) [IsClosedImmersion i] [AlgebraicGeometry.IsIntegral Z]
       (I : (SheafOfModules.unit Z.ringCatSheaf).Submodule),
       I.toSheafOfModules.IsQuasicoherent →
       P ((Scheme.Modules.pushforward i).obj I.toSheafOfModules)) :
-    ∀ F : X.Modules, F.IsCoherent → P F :=
+    ∀ F : X.Modules, (Root.SheafOfModules.IsCoherent F) → P F :=
   DevissageNoetherian.property_of_devissageSteps (hasSupportSplitting X) hirr P hzero hext hideal
 
 end Stacks.AlgebraicGeometry.IdealPowerSmul

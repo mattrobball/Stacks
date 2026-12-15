@@ -94,7 +94,7 @@ end Algebra
 
 section Cech
 
-variable (p : ℕ) [NeZero p] [Fact p.Prime] {k : Type u} [Field k] (𝒞 : BigFppfSite.{u})
+variable (p : ℕ) [NeZero p] [Fact p.Prime] {k : Type u} [Field k] (𝒞 : AlgebraicGeometry.BigFppfSite.{u})
   (hS : 𝒞.Contains (Spec (.of (Polynomial k))))
 
 /-- Every endomorphism of the trivial torsor `U` is an automorphism. -/
@@ -149,9 +149,9 @@ underlying morphisms of schemes. -/
 theorem cyclicPointwiseStructureModule_map_apply {x y : (cyclicPointwise p 𝒞 hS).obj}
     (f : x ⟶ y) (s : (cyclicPointwiseStructureModule p 𝒞 hS).val.obj (op y)) :
     (cyclicPointwiseStructureModule p 𝒞 hS).val.map f.op s =
-      ((BigFppfOver.structureSheaf 𝒞 _ hS).obj.map ((cyclicPointwise p 𝒞 hS).p.map f).op).hom
+      ((AlgebraicGeometry.BigFppfOver.structureSheaf 𝒞 _ hS).obj.map ((cyclicPointwise p 𝒞 hS).p.map f).op).hom
         s := by
-  change ((BigFppfOver.structureSheaf 𝒞 _ hS).obj.map
+  change ((AlgebraicGeometry.BigFppfOver.structureSheaf 𝒞 _ hS).obj.map
     ((cyclicStackModel p 𝒞 hS).p.map ((cyclicPointwiseInclusion p 𝒞 hS).map f)).op).hom s = _
   rw [cyclicStackModel_p_map_cyclicPointwiseInclusion_map]
   rfl
@@ -307,17 +307,17 @@ section Main
 attribute [-instance] AlgebraicGeometry.BigFppfOver.hasPointwiseRightKanExtension_op_homFunctor
 
 attribute [local instance 10] hasSheafifyEssentiallySmallSite
-attribute [local instance] FibredSite.wEqualsLocallyBijective_associatedTopology
+attribute [local instance] AlgebraicGeometry.FibredSite.wEqualsLocallyBijective_associatedTopology
   AlgebraicGeometry.Stack.enoughInjectives_fppfSiteModules_of_essentiallySmall
   SheafOfModules.isGrothendieckAbelian_of_essentiallySmall
 
 variable (p : ℕ) [NeZero p] [Fact p.Prime] {k : Type u} [Field k] [CharP k p]
-  (𝒞 : BigFppfSite.{u}) (hS : 𝒞.Contains (Spec (.of (Polynomial k))))
+  (𝒞 : AlgebraicGeometry.BigFppfSite.{u}) (hS : 𝒞.Contains (Spec (.of (Polynomial k))))
 
 /-- The ring `Γ(S, 𝒪_S)` of sections of the structure sheaf of `S` at the final object of its
 total category: the ring over which `Γ(S, f_* -)` takes values. It is `cyclicBaseRing`. -/
 abbrev cyclicBaseStackRing.{w} : RingCat.{u} :=
-  (FibredSite.ringStructureSheafCore 𝒞 _ hS (baseStack.{u, w} 𝒞 hS).val.val.p
+  (AlgebraicGeometry.FibredSite.ringStructureSheafCore 𝒞 _ hS (baseStack.{u, w} 𝒞 hS).val.val.p
     (baseStack.{u, w} 𝒞 hS).val.isFiberedInGroupoids .fppf).obj.obj
       (op (cyclicBaseStackTerminal 𝒞 hS))
 
@@ -332,7 +332,7 @@ omit [Fact p.Prime] [CharP k p] in
 theorem baseToSections_cyclicPointwiseUnitObject (a : cyclicBaseRing 𝒞 hS) :
     Stacks.CechTop.baseToSections (cyclicPointwiseRing p 𝒞 hS)
       (cyclicPointwiseBaseRingHom p 𝒞 hS) (op (cyclicPointwiseUnitObject p 𝒞 hS)) a = a := by
-  change ((BigFppfOver.structureSheaf 𝒞 _ hS).obj.map ((isTerminalCyclicBaseObject 𝒞 hS).from
+  change ((AlgebraicGeometry.BigFppfOver.structureSheaf 𝒞 _ hS).obj.map ((isTerminalCyclicBaseObject 𝒞 hS).from
     (cyclicBaseObject 𝒞 hS)).op).hom a = a
   rw [show (isTerminalCyclicBaseObject 𝒞 hS).from (cyclicBaseObject 𝒞 hS) = 𝟙 _ from
     (isTerminalCyclicBaseObject 𝒞 hS).hom_ext _ _, op_id, CategoryTheory.Functor.map_id]
@@ -432,7 +432,7 @@ variable {C D E C' : Type*} [Category* C] [Category* D] [Category* E] [Category*
 /-- **Right derived functors through an isomorphism of composites.** If `F ⋙ L ≅ R₁ ⋙ R₂` with
 `L` preserving homology, then `L` of `Rⁿ F(X)` is the `n`-th cohomology of `R₂ (R₁ I)` for an
 injective resolution `I` of `X`. -/
-def mapRightDerivedObjIsoOfCompIso {X : C} (I : InjectiveResolution X) (F : C ⥤ D) [F.Additive]
+def _root_.Stacks.CategoryTheory.InjectiveResolution.mapRightDerivedObjIsoOfCompIso {X : C} (I : InjectiveResolution X) (F : C ⥤ D) [F.Additive]
     (L : D ⥤ E) [hL : L.PreservesZeroMorphisms] [hL' : L.PreservesHomology] (R₁ : C ⥤ C')
     [hR₁ : R₁.PreservesZeroMorphisms] (R₂ : C' ⥤ E) [R₂.PreservesZeroMorphisms]
     (Φ : F ⋙ L ≅ R₁ ⋙ R₂) (n : ℕ) :
@@ -451,7 +451,7 @@ def mapRightDerivedObjIsoOfCompIso {X : C} (I : InjectiveResolution X) (F : C �
 end CategoryTheory.InjectiveResolution
 
 /-- **A linear form to the ring from an additive, homogeneous function.** -/
-theorem ModuleCat.exists_hom_self_apply_eq_one {R : Type*} [Ring R] (M : ModuleCat R)
+theorem _root_.Stacks.ModuleCat.exists_hom_self_apply_eq_one {R : Type*} [Ring R] (M : ModuleCat R)
     (g : M → R) (hadd : ∀ x y, g (x + y) = g x + g y) (hsmul : ∀ (a : R) x, g (a • x) = a * g x)
     (e : M) (he : g e = 1) : ∃ ψ : M ⟶ ModuleCat.of R R, ψ.hom e = 1 :=
   ⟨ModuleCat.ofHom { toFun := g, map_add' := hadd, map_smul' := hsmul }, he⟩
@@ -463,18 +463,18 @@ section Final
 attribute [-instance] AlgebraicGeometry.BigFppfOver.hasPointwiseRightKanExtension_op_homFunctor
 
 attribute [local instance 10] hasSheafifyEssentiallySmallSite
-attribute [local instance] FibredSite.wEqualsLocallyBijective_associatedTopology
+attribute [local instance] AlgebraicGeometry.FibredSite.wEqualsLocallyBijective_associatedTopology
   AlgebraicGeometry.Stack.enoughInjectives_fppfSiteModules_of_essentiallySmall
   SheafOfModules.isGrothendieckAbelian_of_essentiallySmall
 
 variable (p : ℕ) [NeZero p] [Fact p.Prime] {k : Type u} [Field k] [CharP k p]
-  (𝒞 : BigFppfSite.{u}) (hS : 𝒞.Contains (Spec (.of (Polynomial k))))
+  (𝒞 : AlgebraicGeometry.BigFppfSite.{u}) (hS : 𝒞.Contains (Spec (.of (Polynomial k))))
 
 /-- The right derived functors of `Γ(S, f_* -)` at `𝒪_𝒳`, lifted to the universe of the objects
 of `𝒳`, are the cohomology of the global sections over the pointwise quotient of the restriction
 of an injective resolution of `𝒪_𝒳`. -/
 def cyclicRightDerivedIsoPointwise.{w}
-    (R : InjectiveResolution (SheafOfModules.unit (FibredSite.ringStructureSheafCore 𝒞 _ hS
+    (R : InjectiveResolution (SheafOfModules.unit (AlgebraicGeometry.FibredSite.ringStructureSheafCore 𝒞 _ hS
       (cyclicClassifyingStack.{u, w} p 𝒞 hS).val.val.p
         (cyclicClassifyingStack.{u, w} p 𝒞 hS).val.isFiberedInGroupoids .fppf))) (m : ℕ) :
     (cyclicBaseStackULift.{u, w} 𝒞 hS).obj
@@ -484,7 +484,7 @@ def cyclicRightDerivedIsoPointwise.{w}
         (cyclicPointwiseBaseRingHom p 𝒞 hS)).mapHomologicalComplex
           (ComplexShape.up ℕ)).obj (((cyclicPointwiseRestriction p 𝒞 hS).mapHomologicalComplex
             (ComplexShape.up ℕ)).obj R.cocomplex)).homology m :=
-  R.mapRightDerivedObjIsoOfCompIso (cyclicPushforwardSections.{u, w} p 𝒞 hS)
+  (CategoryTheory.InjectiveResolution.mapRightDerivedObjIsoOfCompIso R (cyclicPushforwardSections.{u, w} p 𝒞 hS)
     (cyclicBaseStackULift.{u, w} 𝒞 hS) (cyclicPointwiseRestriction p 𝒞 hS)
     (Stacks.CechTop.globalSectionsOverBase (cyclicPointwiseRing p 𝒞 hS)
       (cyclicPointwiseBaseRingHom p 𝒞 hS))
@@ -497,7 +497,7 @@ def cyclicRightDerivedIsoPointwise.{w}
     (hL' := by
       unfold cyclicBaseStackULift
       exact (inferInstance :
-        (ModuleCat.uliftFunctor.{u + 1} (cyclicBaseRing 𝒞 hS)).PreservesHomology))
+        (ModuleCat.uliftFunctor.{u + 1} (cyclicBaseRing 𝒞 hS)).PreservesHomology)))
 
 /-- **Stacks 07DC: `R^m Γ(S, f_* -)(𝒪_𝒳)` has `Γ(S, 𝒪_S) = k[x]` as a linear retract.** Let `k`
 be a field of characteristic `p`, `S = Spec k[x]`, `𝒳 = [S/(ℤ/pℤ)]` and `f : 𝒳 ⟶ S` the structure
@@ -509,7 +509,7 @@ theorem exists_linearMap_rightDerived_cyclicPushforwardSections.{w} (m : ℕ) :
       (ψ : ((cyclicPushforwardSections.{u, w} p 𝒞 hS).rightDerived m).obj
           (SheafOfModules.unit _) ⟶ cyclicBaseStackRingModule.{u, w} 𝒞 hS),
       ψ.hom e = (1 : cyclicBaseStackRing.{u, w} 𝒞 hS) := by
-  let R : InjectiveResolution (SheafOfModules.unit (FibredSite.ringStructureSheafCore 𝒞 _ hS
+  let R : InjectiveResolution (SheafOfModules.unit (AlgebraicGeometry.FibredSite.ringStructureSheafCore 𝒞 _ hS
       (cyclicClassifyingStack.{u, w} p 𝒞 hS).val.val.p
         (cyclicClassifyingStack.{u, w} p 𝒞 hS).val.isFiberedInGroupoids .fppf)) :=
     injectiveResolution _

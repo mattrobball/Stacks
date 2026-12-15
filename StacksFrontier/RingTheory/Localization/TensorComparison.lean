@@ -45,6 +45,7 @@ Nothing is said about three or more factors, nor about the compatibility of the 
 a change of the localization `Rₛ`.
 -/
 
+namespace Stacks
 @[expose] public section
 
 open scoped TensorProduct
@@ -71,3 +72,4 @@ theorem IsLocalization.isLocalizedModule_of_tensor {R : Type*} [CommSemiring R] 
   infer_instance
 
 end
+end Stacks

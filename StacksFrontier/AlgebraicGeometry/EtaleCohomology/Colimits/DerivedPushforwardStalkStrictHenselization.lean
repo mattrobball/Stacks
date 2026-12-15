@@ -48,8 +48,8 @@ universe u
 
 namespace Stacks.EtaleCohomology
 
-variable (B : BigEtaleSite.{u}) {X S : Scheme.{u}} (hS : B.Contains S) (f : X ⟶ S)
-  [QuasiCompact f] [QuasiSeparated f] (s : GeometricPoint S)
+variable (B : AlgebraicGeometry.BigEtaleSite.{u}) {X S : Scheme.{u}} (hS : B.Contains S) (f : X ⟶ S)
+  [QuasiCompact f] [QuasiSeparated f] (s : AlgebraicGeometry.GeometricPoint S)
 
 /-- **Stacks 03Q9, third assertion.** For `f : X ⟶ S` quasi-compact and quasi-separated, `s` a
 geometric point of `S` and `p : X ×_S Spec 𝒪^{sh}_{S,s} ⟶ X` the projection, the canonical map
@@ -57,7 +57,7 @@ geometric point of `S` and `p : X ×_S Spec 𝒪^{sh}_{S,s} ⟶ X` the projectio
 `K` of abelian sheaves on `X_étale`. -/
 theorem isIso_derivedPushforwardStalkToStrictHenselizationSections_of_isGE
     (K : DerivedCategory (Sheaf (smallEtaleTopology X) Ab.{u + 1})) (n : ℤ) [K.IsGE n] :
-    IsIso ((derivedPushforwardStalkToStrictHenselizationSections B hS f s).app K) :=
+    IsIso ((AlgebraicGeometry.derivedPushforwardStalkToStrictHenselizationSections B hS f s).app K) :=
   LimitExt.isIso_derivedPushforwardStalk_of_isGE_of_injective B hS f s
     (fun I hI => have := hI;
       LimitExt.rightAcyclic_strictHenselizationPullback_of_injective B hS f s I)
@@ -68,7 +68,7 @@ theorem isIso_derivedPushforwardStalkToStrictHenselizationSections_of_isGE
 `X_étale`, placed in degree zero. -/
 theorem isIso_derivedPushforwardStalkToStrictHenselizationSections_single
     (G : Sheaf (smallEtaleTopology X) Ab.{u + 1}) :
-    IsIso ((derivedPushforwardStalkToStrictHenselizationSections B hS f s).app
+    IsIso ((AlgebraicGeometry.derivedPushforwardStalkToStrictHenselizationSections B hS f s).app
       ((DerivedCategory.singleFunctor _ 0).obj G)) :=
   isIso_derivedPushforwardStalkToStrictHenselizationSections_of_isGE B hS f s _ 0
 
@@ -81,13 +81,13 @@ def stalkDerivedPushforwardHomologyIsoStrictHenselization
     (smallEtaleStalkAb s.hom).obj ((DerivedCategory.homologyFunctor _ n).obj
         ((smallEtaleDerivedPushforwardAb f).obj K)) ≅
       (DerivedCategory.homologyFunctor Ab.{u + 1} n).obj
-        ((smallEtaleDerivedGlobalSections (strictHenselizationBaseChange B hS f s)).obj
-          ((smallEtaleDerivedPullbackAb (strictHenselizationBaseChangeToSource B hS f s)).obj K)) :=
+        ((smallEtaleDerivedGlobalSections (AlgebraicGeometry.strictHenselizationBaseChange B hS f s)).obj
+          ((smallEtaleDerivedPullbackAb (AlgebraicGeometry.strictHenselizationBaseChangeToSource B hS f s)).obj K)) :=
   haveI := isIso_derivedPushforwardStalkToStrictHenselizationSections_of_isGE B hS f s K m
-  (((smallEtaleStalkAb s.hom).mapDerivedCategoryHomologyFunctorIso n).app
+  (((CategoryTheory.Functor.mapDerivedCategoryHomologyFunctorIso (smallEtaleStalkAb s.hom) n)).app
       ((smallEtaleDerivedPushforwardAb f).obj K)).symm ≪≫
     (DerivedCategory.homologyFunctor Ab.{u + 1} n).mapIso
-      (asIso ((derivedPushforwardStalkToStrictHenselizationSections B hS f s).app K))
+      (asIso ((AlgebraicGeometry.derivedPushforwardStalkToStrictHenselizationSections B hS f s).app K))
 
 /-- **Stacks 03Q9, first assertion.** For an abelian sheaf `F` on `X_étale` and `n ≥ 0`,
 `(R^n f_* F)_s ≅ H^n_ét(X ×_S Spec 𝒪^{sh}_{S,s}, p⁻¹F)`, the right side being the `n`-th right
@@ -97,26 +97,26 @@ def stalkHigherDirectImageIsoStrictHenselization (F : Sheaf (smallEtaleTopology 
     (n : ℕ) :
     (smallEtaleStalkAb s.hom).obj ((DerivedCategory.homologyFunctor _ (n : ℤ)).obj
         ((smallEtaleDerivedPushforwardAb f).obj ((DerivedCategory.singleFunctor _ 0).obj F))) ≅
-      ((Sheaf.Γ (smallEtaleTopology (strictHenselizationBaseChange B hS f s))
+      ((Sheaf.Γ (smallEtaleTopology (AlgebraicGeometry.strictHenselizationBaseChange B hS f s))
         Ab.{u + 1}).rightDerived n).obj
-          ((smallEtalePullbackAb (strictHenselizationBaseChangeToSource B hS f s)).obj F) :=
+          ((smallEtalePullbackAb (AlgebraicGeometry.strictHenselizationBaseChangeToSource B hS f s)).obj F) :=
   haveI := isIso_derivedPushforwardStalkToStrictHenselizationSections_single B hS f s F
   haveI :=
-    isGrothendieckAbelian_sheaf_smallEtale_objectUniverse (strictHenselizationBaseChange B hS f s)
-  (((smallEtaleStalkAb s.hom).mapDerivedCategoryHomologyFunctorIso (n : ℤ)).app
+    isGrothendieckAbelian_sheaf_smallEtale_objectUniverse (AlgebraicGeometry.strictHenselizationBaseChange B hS f s)
+  (((CategoryTheory.Functor.mapDerivedCategoryHomologyFunctorIso (smallEtaleStalkAb s.hom) (n : ℤ))).app
       ((smallEtaleDerivedPushforwardAb f).obj ((DerivedCategory.singleFunctor _ 0).obj F))).symm ≪≫
     (DerivedCategory.homologyFunctor Ab.{u + 1} (n : ℤ)).mapIso
-      (asIso ((derivedPushforwardStalkToStrictHenselizationSections B hS f s).app
+      (asIso ((AlgebraicGeometry.derivedPushforwardStalkToStrictHenselizationSections B hS f s).app
         ((DerivedCategory.singleFunctor _ 0).obj F)) ≪≫
-      (smallEtaleDerivedGlobalSections (strictHenselizationBaseChange B hS f s)).mapIso
+      (smallEtaleDerivedGlobalSections (AlgebraicGeometry.strictHenselizationBaseChange B hS f s)).mapIso
         (((smallEtalePullbackAb
-            (strictHenselizationBaseChangeToSource B hS f s)).mapDerivedCategorySingleFunctor
+            (AlgebraicGeometry.strictHenselizationBaseChangeToSource B hS f s)).mapDerivedCategorySingleFunctor
           0).app F)) ≪≫
     Stacks.DerivedFunctor.homologyTotalRightDerivedSingleIso
-      (Sheaf.Γ (smallEtaleTopology (strictHenselizationBaseChange B hS f s)) Ab.{u + 1})
-      (smallEtaleDerivedGlobalSections (strictHenselizationBaseChange B hS f s))
-      (smallEtaleDerivedGlobalSectionsUnit (strictHenselizationBaseChange B hS f s))
+      (Sheaf.Γ (smallEtaleTopology (AlgebraicGeometry.strictHenselizationBaseChange B hS f s)) Ab.{u + 1})
+      (smallEtaleDerivedGlobalSections (AlgebraicGeometry.strictHenselizationBaseChange B hS f s))
+      (smallEtaleDerivedGlobalSectionsUnit (AlgebraicGeometry.strictHenselizationBaseChange B hS f s))
       (Stacks.DerivedFunctor.exists_quasiIso_isKInjective.{u + 1, u + 2})
-      ((smallEtalePullbackAb (strictHenselizationBaseChangeToSource B hS f s)).obj F) n
+      ((smallEtalePullbackAb (AlgebraicGeometry.strictHenselizationBaseChangeToSource B hS f s)).obj F) n
 
 end Stacks.EtaleCohomology

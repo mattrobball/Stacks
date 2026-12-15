@@ -48,6 +48,7 @@ essential surjectivity, and the uniqueness clause is fullness and faithfulness.
 
 @[expose] public section
 
+namespace Stacks
 open CategoryTheory TopologicalSpace Opposite
 
 namespace BasesSheaves
@@ -121,3 +122,4 @@ noncomputable def restrictToSheaf_iso {B : Set (Opens X)} (hB : Opens.IsBasis B)
   (SheafOfModules.toSheaf (restrictRingSheafToBasis hB 𝒪)).mapIso basis_iso
 
 end BasesSheaves
+end Stacks

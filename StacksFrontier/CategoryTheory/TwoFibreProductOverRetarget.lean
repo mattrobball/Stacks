@@ -47,25 +47,27 @@ relative diagonal is unchanged by relocalizing the base.
 * [Stacks Project, Tag 050G](https://stacks.math.columbia.edu/tag/050G)
 -/
 
+namespace Stacks
 @[expose] public section
 
 namespace CategoryTheory
+open scoped _root_.CategoryTheory
 
 universe vC vT vA vB vD uC uT uA uB uD
 
 /-- The backward functor of the iterated-slice equivalence is an equivalence. -/
 @[sga "3 I 1.3" "partial", sga "4 IV 5.5" "more general"]
-instance Over.isEquivalence_iteratedSliceBackward {T : Type uC} [Category.{vC} T] {Y : T}
-    (f : Over Y) : (Over.iteratedSliceBackward f).IsEquivalence :=
-  (Over.iteratedSliceEquiv f).symm.isEquivalence_functor
+instance Over.isEquivalence_iteratedSliceBackward {T : Type uC} [CategoryTheory.Category.{vC} T] {Y : T}
+    (f : CategoryTheory.Over Y) : (CategoryTheory.Over.iteratedSliceBackward f).IsEquivalence :=
+  (CategoryTheory.Over.iteratedSliceEquiv f).symm.isEquivalence_functor
 
 namespace TwoFibreProductOver
 
 section Retarget
 
-variable {𝒞 : Type uC} [Category.{vC} 𝒞] {T : Type uT} [Category.{vT} T]
-  {𝒜 : Type uA} [Category.{vA} 𝒜] {ℬ : Type uB} [Category.{vB} ℬ]
-  {𝒟 : Type uD} [Category.{vD} 𝒟]
+variable {𝒞 : Type uC} [CategoryTheory.Category.{vC} 𝒞] {T : Type uT} [CategoryTheory.Category.{vT} T]
+  {𝒜 : Type uA} [CategoryTheory.Category.{vA} 𝒜] {ℬ : Type uB} [CategoryTheory.Category.{vB} ℬ]
+  {𝒟 : Type uD} [CategoryTheory.Category.{vD} 𝒟]
   {pT : T ⥤ 𝒞} {p𝒜 : 𝒜 ⥤ 𝒞} {pℬ : ℬ ⥤ 𝒞} {p𝒟 : 𝒟 ⥤ 𝒞}
   {G : T ⥤ ℬ} {F : 𝒜 ⥤ ℬ} {b : ℬ ⥤ 𝒟}
 
@@ -86,8 +88,8 @@ noncomputable def unmapBase (hb : b ⋙ p𝒟 = pℬ) [b.Full] [b.Faithful] :
     { hbase := f.hbase, a := f.a, b := f.b, ha := f.ha, hb := f.hb
       w := by
         apply b.map_injective
-        simp only [Functor.map_comp, Functor.preimageIso_hom, Functor.map_preimage]
-        simpa only [Functor.comp_map] using f.w }
+        simp only [CategoryTheory.Functor.map_comp, CategoryTheory.Functor.preimageIso_hom, CategoryTheory.Functor.map_preimage]
+        simpa only [CategoryTheory.Functor.comp_map] using f.w }
   map_id _ := Hom.ext' rfl rfl
   map_comp _ _ := Hom.ext' rfl rfl
 
@@ -141,7 +143,7 @@ private theorem eq_id_of_obj_eq_of_map_eq {pT : T ⥤ 𝒞} {p𝒜 : 𝒜 ⥤ �
     (K : TwoFibreProductOver pT p𝒜 p𝒟 G F ⥤ TwoFibreProductOver pT p𝒜 p𝒟 G F)
     (hobj : ∀ P, K.obj P = P) (ha : ∀ {P P'} (f : P ⟶ P'), HEq (K.map f).a f.a)
     (hb : ∀ {P P'} (f : P ⟶ P'), HEq (K.map f).b f.b) : K = 𝟭 _ := by
-  refine Functor.ext hobj (fun _ _ f => Hom.ext' ?_ ?_)
+  refine CategoryTheory.Functor.ext hobj (fun _ _ f => Hom.ext' ?_ ?_)
   · exact eq_of_heq ((ha f).trans (by simp))
   · exact eq_of_heq ((hb f).trans (by simp))
 
@@ -152,7 +154,7 @@ lemma mapBase_comp_unmapBase (hb : b ⋙ p𝒟 = pℬ) [b.Full] [b.Faithful] :
   eq_id_of_obj_eq_of_map_eq _
     (by
       rintro ⟨base, x, y, hx, hy, iso, vert⟩
-      exact obj_ext (Iso.ext (b.preimage_map iso.hom)))
+      exact obj_ext (CategoryTheory.Iso.ext (b.preimage_map iso.hom)))
     (fun _ => HEq.rfl) (fun _ => HEq.rfl)
 
 /-- The two comparison functors are inverse to each other, over `𝒟`. -/
@@ -162,7 +164,7 @@ lemma unmapBase_comp_mapBase (hb : b ⋙ p𝒟 = pℬ) [b.Full] [b.Faithful] :
   eq_id_of_obj_eq_of_map_eq _
     (by
       rintro ⟨base, x, y, hx, hy, iso, vert⟩
-      exact obj_ext (Iso.ext (b.map_preimage iso.hom)))
+      exact obj_ext (CategoryTheory.Iso.ext (b.map_preimage iso.hom)))
     (fun _ => HEq.rfl) (fun _ => HEq.rfl)
 
 /-- **Changing the target along a fully faithful 1-morphism over `𝒞`, as an equivalence over the
@@ -172,14 +174,14 @@ noncomputable def mapBaseFstEquivalenceOver (hb : b ⋙ p𝒟 = pℬ) [b.Full] [
       (fst pT p𝒜 p𝒟 (G ⋙ b) (F ⋙ b)) where
   hom := ⟨mapBase G F b hb, mapBase_comp_fst G F b hb⟩
   inv := ⟨unmapBase hb, unmapBase_comp_fst hb⟩
-  unitIso := eqToIso (mapBase_comp_unmapBase hb).symm
-  counitIso := eqToIso (unmapBase_comp_mapBase hb)
+  unitIso := CategoryTheory.eqToIso (mapBase_comp_unmapBase hb).symm
+  counitIso := CategoryTheory.eqToIso (unmapBase_comp_mapBase hb)
   unit_over := by
     ext P
-    simp only [Functor.whiskerRight_app, eqToIso.hom, eqToHom_app, eqToHom_map]
+    simp only [CategoryTheory.Functor.whiskerRight_app, CategoryTheory.eqToIso.hom, CategoryTheory.eqToHom_app, CategoryTheory.eqToHom_map]
   counit_over := by
     ext P
-    simp only [Functor.whiskerRight_app, eqToIso.hom, eqToHom_app, eqToHom_map]
+    simp only [CategoryTheory.Functor.whiskerRight_app, CategoryTheory.eqToIso.hom, CategoryTheory.eqToHom_app, CategoryTheory.eqToHom_map]
 
 /-- `CategoryTheory.TwoFibreProductOver.mapBaseFstEquivalenceOver` read backwards: changing the
 target back along a fully faithful 1-morphism over `𝒞`, as an equivalence over the first factor. -/
@@ -188,21 +190,21 @@ noncomputable def unmapBaseFstEquivalenceOver (hb : b ⋙ p𝒟 = pℬ) [b.Full]
       (fst pT p𝒜 pℬ G F) where
   hom := ⟨unmapBase hb, unmapBase_comp_fst hb⟩
   inv := ⟨mapBase G F b hb, mapBase_comp_fst G F b hb⟩
-  unitIso := eqToIso (unmapBase_comp_mapBase hb).symm
-  counitIso := eqToIso (mapBase_comp_unmapBase hb)
+  unitIso := CategoryTheory.eqToIso (unmapBase_comp_mapBase hb).symm
+  counitIso := CategoryTheory.eqToIso (mapBase_comp_unmapBase hb)
   unit_over := by
     ext P
-    simp only [Functor.whiskerRight_app, eqToIso.hom, eqToHom_app, eqToHom_map]
+    simp only [CategoryTheory.Functor.whiskerRight_app, CategoryTheory.eqToIso.hom, CategoryTheory.eqToHom_app, CategoryTheory.eqToHom_map]
   counit_over := by
     ext P
-    simp only [Functor.whiskerRight_app, eqToIso.hom, eqToHom_app, eqToHom_map]
+    simp only [CategoryTheory.Functor.whiskerRight_app, CategoryTheory.eqToIso.hom, CategoryTheory.eqToHom_app, CategoryTheory.eqToHom_map]
 
 end Retarget
 
 section StructureFibre
 
-variable {𝒞 : Type uC} [Category.{vC} 𝒞] {𝒳 : Type uT} [Category.{vT} 𝒳]
-  {S S' : 𝒞} (p : 𝒳 ⥤ Over S) (g : S ⟶ S')
+variable {𝒞 : Type uC} [CategoryTheory.Category.{vC} 𝒞] {𝒳 : Type uT} [CategoryTheory.Category.{vT} 𝒳]
+  {S S' : 𝒞} (p : 𝒳 ⥤ CategoryTheory.Over S) (g : S ⟶ S')
 
 /-- **The self-product of a category over `T/S` along its structure morphism is unchanged by
 relocalizing the base along `g : S ⟶ S'`.** The identification is the backward target change
@@ -210,123 +212,123 @@ along the iterated slice at `𝟙 S`, then the base change along `g`, then the f
 along the iterated slice at `g`. -/
 noncomputable def structureFibreEquivalenceOver :
     StacksRepresentableCFG.EquivalenceOver
-      (fst p p (Over.forget (Over.mk (𝟙 S)))
-        (p ⋙ Over.iteratedSliceBackward (Over.mk (𝟙 S)))
-        (p ⋙ Over.iteratedSliceBackward (Over.mk (𝟙 S))))
-      (fst (p ⋙ Over.map g) (p ⋙ Over.map g) (Over.forget (Over.mk g))
-        (p ⋙ Over.iteratedSliceBackward (Over.mk g))
-        (p ⋙ Over.iteratedSliceBackward (Over.mk g))) :=
+      (fst p p (CategoryTheory.Over.forget (CategoryTheory.Over.mk (𝟙 S)))
+        (p ⋙ CategoryTheory.Over.iteratedSliceBackward (CategoryTheory.Over.mk (𝟙 S)))
+        (p ⋙ CategoryTheory.Over.iteratedSliceBackward (CategoryTheory.Over.mk (𝟙 S))))
+      (fst (p ⋙ CategoryTheory.Over.map g) (p ⋙ CategoryTheory.Over.map g) (CategoryTheory.Over.forget (CategoryTheory.Over.mk g))
+        (p ⋙ CategoryTheory.Over.iteratedSliceBackward (CategoryTheory.Over.mk g))
+        (p ⋙ CategoryTheory.Over.iteratedSliceBackward (CategoryTheory.Over.mk g))) :=
   (unmapBaseFstEquivalenceOver (pT := p) (p𝒜 := p) (G := p) (F := p)
-      (ℬ := Over (Over.mk (𝟙 S)).left) (𝒟 := Over (Over.mk (𝟙 S)))
-      (pℬ := 𝟭 (Over S)) (p𝒟 := Over.forget (Over.mk (𝟙 S)))
-      (b := Over.iteratedSliceBackward (Over.mk (𝟙 S))) (Over.mapId_eq S)).trans
-    ((fstEquivalenceOver g (Functor.comp_id p) (Functor.comp_id p)).trans
-      (mapBaseFstEquivalenceOver (pT := p ⋙ Over.map g) (p𝒜 := p ⋙ Over.map g)
-        (ℬ := Over (Over.mk g).left) (𝒟 := Over (Over.mk g))
-        (G := p) (F := p) (b := Over.iteratedSliceBackward (Over.mk g)) rfl))
+      (ℬ := CategoryTheory.Over (CategoryTheory.Over.mk (𝟙 S)).left) (𝒟 := CategoryTheory.Over (CategoryTheory.Over.mk (𝟙 S)))
+      (pℬ := 𝟭 (CategoryTheory.Over S)) (p𝒟 := CategoryTheory.Over.forget (CategoryTheory.Over.mk (𝟙 S)))
+      (b := CategoryTheory.Over.iteratedSliceBackward (CategoryTheory.Over.mk (𝟙 S))) (CategoryTheory.Over.mapId_eq S)).trans
+    ((fstEquivalenceOver g (CategoryTheory.Functor.comp_id p) (CategoryTheory.Functor.comp_id p)).trans
+      (mapBaseFstEquivalenceOver (pT := p ⋙ CategoryTheory.Over.map g) (p𝒜 := p ⋙ CategoryTheory.Over.map g)
+        (ℬ := CategoryTheory.Over (CategoryTheory.Over.mk g).left) (𝒟 := CategoryTheory.Over (CategoryTheory.Over.mk g))
+        (G := p) (F := p) (b := CategoryTheory.Over.iteratedSliceBackward (CategoryTheory.Over.mk g)) rfl))
 
 /-- The comparison commutes strictly with the two structure functors, up to `Over.map g`. -/
 lemma structureFibreEquivalenceOver_comp_structureFunctor :
     (structureFibreEquivalenceOver p g).hom.functor ⋙
-        structureFunctor (p ⋙ Over.map g) (p ⋙ Over.map g) (Over.forget (Over.mk g))
-          (p ⋙ Over.iteratedSliceBackward (Over.mk g))
-          (p ⋙ Over.iteratedSliceBackward (Over.mk g)) =
-      structureFunctor p p (Over.forget (Over.mk (𝟙 S)))
-          (p ⋙ Over.iteratedSliceBackward (Over.mk (𝟙 S)))
-          (p ⋙ Over.iteratedSliceBackward (Over.mk (𝟙 S))) ⋙ Over.map g :=
+        structureFunctor (p ⋙ CategoryTheory.Over.map g) (p ⋙ CategoryTheory.Over.map g) (CategoryTheory.Over.forget (CategoryTheory.Over.mk g))
+          (p ⋙ CategoryTheory.Over.iteratedSliceBackward (CategoryTheory.Over.mk g))
+          (p ⋙ CategoryTheory.Over.iteratedSliceBackward (CategoryTheory.Over.mk g)) =
+      structureFunctor p p (CategoryTheory.Over.forget (CategoryTheory.Over.mk (𝟙 S)))
+          (p ⋙ CategoryTheory.Over.iteratedSliceBackward (CategoryTheory.Over.mk (𝟙 S)))
+          (p ⋙ CategoryTheory.Over.iteratedSliceBackward (CategoryTheory.Over.mk (𝟙 S))) ⋙ CategoryTheory.Over.map g :=
   rfl
 
 /-- **The comparison carries the diagonal to the diagonal, strictly.** -/
 lemma structureFibreEquivalenceOver_comp_diagonal
-    (h₀ : (p ⋙ Over.iteratedSliceBackward (Over.mk (𝟙 S))) ⋙
-      Over.forget (Over.mk (𝟙 S)) = p)
-    (h₁ : (p ⋙ Over.iteratedSliceBackward (Over.mk g)) ⋙
-      Over.forget (Over.mk g) = p ⋙ Over.map g) :
+    (h₀ : (p ⋙ CategoryTheory.Over.iteratedSliceBackward (CategoryTheory.Over.mk (𝟙 S))) ⋙
+      CategoryTheory.Over.forget (CategoryTheory.Over.mk (𝟙 S)) = p)
+    (h₁ : (p ⋙ CategoryTheory.Over.iteratedSliceBackward (CategoryTheory.Over.mk g)) ⋙
+      CategoryTheory.Over.forget (CategoryTheory.Over.mk g) = p ⋙ CategoryTheory.Over.map g) :
     diagonal h₀ ⋙ (structureFibreEquivalenceOver p g).hom.functor = diagonal h₁ := by
   have hobj : ∀ A : 𝒳,
       (diagonal h₀ ⋙ (structureFibreEquivalenceOver p g).hom.functor).obj A
         = (diagonal h₁).obj A := by
     intro A
-    refine obj_ext (Iso.ext ?_)
-    exact (congrArg (Over.iteratedSliceBackward (Over.mk g)).map
-      Functor.preimage_id).trans (Functor.map_id _ _)
-  refine Functor.ext hobj (fun A B f => Hom.ext' ?_ ?_)
-  · have e1 : (eqToHom (hobj A)).a = 𝟙 A := by rw [eqToHom_a]; exact eqToHom_refl A _
-    have e2 : (eqToHom (hobj B).symm).a = 𝟙 B := by rw [eqToHom_a]; exact eqToHom_refl B _
+    refine obj_ext (CategoryTheory.Iso.ext ?_)
+    exact (congrArg (CategoryTheory.Over.iteratedSliceBackward (CategoryTheory.Over.mk g)).map
+      CategoryTheory.Functor.preimage_id).trans (CategoryTheory.Functor.map_id _ _)
+  refine CategoryTheory.Functor.ext hobj (fun A B f => Hom.ext' ?_ ?_)
+  · have e1 : (CategoryTheory.eqToHom (hobj A)).a = 𝟙 A := by rw [eqToHom_a]; exact CategoryTheory.eqToHom_refl A _
+    have e2 : (CategoryTheory.eqToHom (hobj B).symm).a = 𝟙 B := by rw [eqToHom_a]; exact CategoryTheory.eqToHom_refl B _
     rw [comp_a, comp_a, e1, e2, diagonal_map_a]
-    exact ((Category.id_comp _).trans (Category.comp_id _)).symm
-  · have e1 : (eqToHom (hobj A)).b = 𝟙 A := by rw [eqToHom_b]; exact eqToHom_refl A _
-    have e2 : (eqToHom (hobj B).symm).b = 𝟙 B := by rw [eqToHom_b]; exact eqToHom_refl B _
+    exact ((CategoryTheory.Category.id_comp _).trans (CategoryTheory.Category.comp_id _)).symm
+  · have e1 : (CategoryTheory.eqToHom (hobj A)).b = 𝟙 A := by rw [eqToHom_b]; exact CategoryTheory.eqToHom_refl A _
+    have e2 : (CategoryTheory.eqToHom (hobj B).symm).b = 𝟙 B := by rw [eqToHom_b]; exact CategoryTheory.eqToHom_refl B _
     rw [comp_b, comp_b, e1, e2, diagonal_map_b]
-    exact ((Category.id_comp _).trans (Category.comp_id _)).symm
+    exact ((CategoryTheory.Category.id_comp _).trans (CategoryTheory.Category.comp_id _)).symm
 
 end StructureFibre
 
 section ChangeBaseAndTarget
 
-variable {𝒞 : Type uC} [Category.{vC} 𝒞] {𝒳 : Type uT} [Category.{vT} 𝒳]
-  {𝒵 : Type uA} [Category.{vA} 𝒵] {𝒵' : Type uB} [Category.{vB} 𝒵']
-  {𝒯 : Type uD} [Category.{vD} 𝒯]
+variable {𝒞 : Type uC} [CategoryTheory.Category.{vC} 𝒞] {𝒳 : Type uT} [CategoryTheory.Category.{vT} 𝒳]
+  {𝒵 : Type uA} [CategoryTheory.Category.{vA} 𝒵] {𝒵' : Type uB} [CategoryTheory.Category.{vB} 𝒵']
+  {𝒯 : Type uD} [CategoryTheory.Category.{vD} 𝒯]
 
 /-- **A representing object for a 2-fibre product with a represented first factor survives a
 change of the base along `g` together with a change of the target along a fully faithful `H`.** -/
 lemma representedFibre_changeBase_and_target {S S' U : 𝒞} (g : S ⟶ S') (u : U ⟶ S)
-    (p : 𝒳 ⥤ Over S) (pZ : 𝒵 ⥤ Over S) (pZ' : 𝒵' ⥤ Over S')
+    (p : 𝒳 ⥤ CategoryTheory.Over S) (pZ : 𝒵 ⥤ CategoryTheory.Over S) (pZ' : 𝒵' ⥤ CategoryTheory.Over S')
     (d : 𝒳 ⥤ 𝒵) (d' : 𝒳 ⥤ 𝒵') (H : 𝒵 ⥤ 𝒵') [H.Full] [H.Faithful]
-    (hH : H ⋙ pZ' = pZ ⋙ Over.map g) (hd : d ⋙ H = d')
-    (hD : d ⋙ pZ = p) (y : Over U ⥤ 𝒵) (hy : y ⋙ pZ = Over.map u)
-    (q : 𝒯 ⥤ Over U)
-    (e : StacksRepresentableCFG.EquivalenceOver (fst (Over.map u) p pZ y d) q) :
+    (hH : H ⋙ pZ' = pZ ⋙ CategoryTheory.Over.map g) (hd : d ⋙ H = d')
+    (hD : d ⋙ pZ = p) (y : CategoryTheory.Over U ⥤ 𝒵) (hy : y ⋙ pZ = CategoryTheory.Over.map u)
+    (q : 𝒯 ⥤ CategoryTheory.Over U)
+    (e : StacksRepresentableCFG.EquivalenceOver (fst (CategoryTheory.Over.map u) p pZ y d) q) :
     Nonempty (StacksRepresentableCFG.EquivalenceOver
-      (fst (Over.map (u ≫ g)) (p ⋙ Over.map g) pZ' (y ⋙ H) d') q) := by
+      (fst (CategoryTheory.Over.map (u ≫ g)) (p ⋙ CategoryTheory.Over.map g) pZ' (y ⋙ H) d') q) := by
   have e₀ := unrelocalizeFstEquivalenceOver_trans g hy hD e
-  have e₂ := (unmapBaseFstEquivalenceOver (pT := Over.map u ⋙ Over.map g)
-    (p𝒜 := p ⋙ Over.map g) (G := y) (F := d) (b := H) hH).trans e₀
-  rw [Over.mapComp_eq, ← hd]
+  have e₂ := (unmapBaseFstEquivalenceOver (pT := CategoryTheory.Over.map u ⋙ CategoryTheory.Over.map g)
+    (p𝒜 := p ⋙ CategoryTheory.Over.map g) (G := y) (F := d) (b := H) hH).trans e₀
+  rw [CategoryTheory.Over.mapComp_eq, ← hd]
   exact ⟨e₂⟩
 
 end ChangeBaseAndTarget
 
 section StructureSelfProduct
 
-variable {𝒞 : Type uC} [Category.{vC} 𝒞] {𝒳 : Type uT} [Category.{vT} 𝒳]
-  {𝒯 : Type uD} [Category.{vD} 𝒯]
+variable {𝒞 : Type uC} [CategoryTheory.Category.{vC} 𝒞] {𝒳 : Type uT} [CategoryTheory.Category.{vT} 𝒳]
+  {𝒯 : Type uD} [CategoryTheory.Category.{vD} 𝒯]
 
 /-- **The self-product of the relative diagonal is unchanged by relocalizing the base.** If the
 fibre of the diagonal of `p` over a point `U` of `T/S` is represented by `q`, then so is the fibre
 of the diagonal of `p` viewed over `T/S'`, over the corresponding point of `T/S'`, and the
 representing object comes with its structure morphism. -/
-lemma representedFibre_structure_changeBase {S S' : 𝒞} (p : 𝒳 ⥤ Over S) (g : S ⟶ S')
-    (U : Over S)
-    (h₀ : (p ⋙ Over.iteratedSliceBackward (Over.mk (𝟙 S))) ⋙
-      Over.forget (Over.mk (𝟙 S)) = p)
-    (h₁ : (p ⋙ Over.iteratedSliceBackward (Over.mk g)) ⋙
-      Over.forget (Over.mk g) = p ⋙ Over.map g)
-    (y : Over U.left ⥤ TwoFibreProductOver p p (Over.forget (Over.mk (𝟙 S)))
-      (p ⋙ Over.iteratedSliceBackward (Over.mk (𝟙 S)))
-      (p ⋙ Over.iteratedSliceBackward (Over.mk (𝟙 S))))
-    (hy : y ⋙ structureFunctor p p (Over.forget (Over.mk (𝟙 S)))
-      (p ⋙ Over.iteratedSliceBackward (Over.mk (𝟙 S)))
-      (p ⋙ Over.iteratedSliceBackward (Over.mk (𝟙 S))) = Over.map U.hom)
-    (q : 𝒯 ⥤ Over U.left)
+lemma representedFibre_structure_changeBase {S S' : 𝒞} (p : 𝒳 ⥤ CategoryTheory.Over S) (g : S ⟶ S')
+    (U : CategoryTheory.Over S)
+    (h₀ : (p ⋙ CategoryTheory.Over.iteratedSliceBackward (CategoryTheory.Over.mk (𝟙 S))) ⋙
+      CategoryTheory.Over.forget (CategoryTheory.Over.mk (𝟙 S)) = p)
+    (h₁ : (p ⋙ CategoryTheory.Over.iteratedSliceBackward (CategoryTheory.Over.mk g)) ⋙
+      CategoryTheory.Over.forget (CategoryTheory.Over.mk g) = p ⋙ CategoryTheory.Over.map g)
+    (y : CategoryTheory.Over U.left ⥤ TwoFibreProductOver p p (CategoryTheory.Over.forget (CategoryTheory.Over.mk (𝟙 S)))
+      (p ⋙ CategoryTheory.Over.iteratedSliceBackward (CategoryTheory.Over.mk (𝟙 S)))
+      (p ⋙ CategoryTheory.Over.iteratedSliceBackward (CategoryTheory.Over.mk (𝟙 S))))
+    (hy : y ⋙ structureFunctor p p (CategoryTheory.Over.forget (CategoryTheory.Over.mk (𝟙 S)))
+      (p ⋙ CategoryTheory.Over.iteratedSliceBackward (CategoryTheory.Over.mk (𝟙 S)))
+      (p ⋙ CategoryTheory.Over.iteratedSliceBackward (CategoryTheory.Over.mk (𝟙 S))) = CategoryTheory.Over.map U.hom)
+    (q : 𝒯 ⥤ CategoryTheory.Over U.left)
     (e : StacksRepresentableCFG.EquivalenceOver
-      (fst (Over.map U.hom) p
-        (structureFunctor p p (Over.forget (Over.mk (𝟙 S)))
-          (p ⋙ Over.iteratedSliceBackward (Over.mk (𝟙 S)))
-          (p ⋙ Over.iteratedSliceBackward (Over.mk (𝟙 S)))) y
+      (fst (CategoryTheory.Over.map U.hom) p
+        (structureFunctor p p (CategoryTheory.Over.forget (CategoryTheory.Over.mk (𝟙 S)))
+          (p ⋙ CategoryTheory.Over.iteratedSliceBackward (CategoryTheory.Over.mk (𝟙 S)))
+          (p ⋙ CategoryTheory.Over.iteratedSliceBackward (CategoryTheory.Over.mk (𝟙 S)))) y
         (diagonal h₀)) q) :
-    ∃ y' : Over U.left ⥤ TwoFibreProductOver (p ⋙ Over.map g) (p ⋙ Over.map g)
-        (Over.forget (Over.mk g))
-        (p ⋙ Over.iteratedSliceBackward (Over.mk g))
-        (p ⋙ Over.iteratedSliceBackward (Over.mk g)),
-      y' ⋙ structureFunctor (p ⋙ Over.map g) (p ⋙ Over.map g)
-        (Over.forget (Over.mk g)) (p ⋙ Over.iteratedSliceBackward (Over.mk g))
-        (p ⋙ Over.iteratedSliceBackward (Over.mk g)) = Over.map (U.hom ≫ g) ∧
+    ∃ y' : CategoryTheory.Over U.left ⥤ TwoFibreProductOver (p ⋙ CategoryTheory.Over.map g) (p ⋙ CategoryTheory.Over.map g)
+        (CategoryTheory.Over.forget (CategoryTheory.Over.mk g))
+        (p ⋙ CategoryTheory.Over.iteratedSliceBackward (CategoryTheory.Over.mk g))
+        (p ⋙ CategoryTheory.Over.iteratedSliceBackward (CategoryTheory.Over.mk g)),
+      y' ⋙ structureFunctor (p ⋙ CategoryTheory.Over.map g) (p ⋙ CategoryTheory.Over.map g)
+        (CategoryTheory.Over.forget (CategoryTheory.Over.mk g)) (p ⋙ CategoryTheory.Over.iteratedSliceBackward (CategoryTheory.Over.mk g))
+        (p ⋙ CategoryTheory.Over.iteratedSliceBackward (CategoryTheory.Over.mk g)) = CategoryTheory.Over.map (U.hom ≫ g) ∧
       Nonempty (StacksRepresentableCFG.EquivalenceOver
-        (fst (Over.map (U.hom ≫ g)) (p ⋙ Over.map g)
-          (structureFunctor (p ⋙ Over.map g) (p ⋙ Over.map g)
-            (Over.forget (Over.mk g)) (p ⋙ Over.iteratedSliceBackward (Over.mk g))
-            (p ⋙ Over.iteratedSliceBackward (Over.mk g))) y'
+        (fst (CategoryTheory.Over.map (U.hom ≫ g)) (p ⋙ CategoryTheory.Over.map g)
+          (structureFunctor (p ⋙ CategoryTheory.Over.map g) (p ⋙ CategoryTheory.Over.map g)
+            (CategoryTheory.Over.forget (CategoryTheory.Over.mk g)) (p ⋙ CategoryTheory.Over.iteratedSliceBackward (CategoryTheory.Over.mk g))
+            (p ⋙ CategoryTheory.Over.iteratedSliceBackward (CategoryTheory.Over.mk g))) y'
           (diagonal h₁)) q) := by
   let E := (structureFibreEquivalenceOver p g).toEquivalence
   let H := E.functor
@@ -334,7 +336,7 @@ lemma representedFibre_structure_changeBase {S S' : 𝒞} (p : 𝒳 ⥤ Over S) 
   have hd := structureFibreEquivalenceOver_comp_diagonal p g h₀ h₁
   refine ⟨y ⋙ H, ?_, ?_⟩
   · change (y ⋙ (structureFibreEquivalenceOver p g).hom.functor) ⋙ _ = _
-    rw [Functor.assoc, hH, ← Functor.assoc, hy, ← Over.mapComp_eq]
+    rw [CategoryTheory.Functor.assoc, hH, ← CategoryTheory.Functor.assoc, hy, ← CategoryTheory.Over.mapComp_eq]
   · exact representedFibre_changeBase_and_target g U.hom p _ _ _ _ H hH hd rfl y hy q e
 
 end StructureSelfProduct
@@ -344,3 +346,4 @@ end TwoFibreProductOver
 end CategoryTheory
 
 end
+end Stacks

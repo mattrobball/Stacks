@@ -49,13 +49,15 @@ is a one-point scheme mapping to `v`.
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.FormalSpace
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **Section 07XZ, versality of `g : V_{/Z} ⟶ W` at a point `v`.** For every surjection
 `A' ⟶ A` of Artinian local algebras over `Λ = 𝒪_{S,s}` with residue field `k = κ(v)`, realised by
@@ -75,19 +77,19 @@ def IsVersalAtCompletion (V : BigFppfOver B S hS)
     (f : A' ⟶ A), Function.Surjective f.hom →
     ∀ (T T' : BigFppfOver B S hS)
       (hT : (Over.post B.inclusion).obj T = Over.mk
-        (Spec.map (CommRingCat.ofHom
+        (AlgebraicGeometry.Spec.map (CommRingCat.ofHom
           (algebraMap (S.presheaf.stalk (Deformation.Artin.basePoint U v)) A)) ≫
           S.fromSpecStalk (Deformation.Artin.basePoint U v)))
       (hT' : (Over.post B.inclusion).obj T' = Over.mk
-        (Spec.map (CommRingCat.ofHom
+        (AlgebraicGeometry.Spec.map (CommRingCat.ofHom
           (algebraMap (S.presheaf.stalk (Deformation.Artin.basePoint U v)) A')) ≫
           S.fromSpecStalk (Deformation.Artin.basePoint U v)))
       (i : T ⟶ T'),
       eqToHom (congrArg Over.left hT).symm ≫ ((Over.post B.inclusion).map i).left ≫
           eqToHom (congrArg Over.left hT') =
-        Spec.map (CommRingCat.ofHom f.hom.toRingHom) →
+        AlgebraicGeometry.Spec.map (CommRingCat.ofHom f.hom.toRingHom) →
       ∀ (a : T ⟶ V) (ha : Space.HasImageIn B S hS (yoneda.obj V) Z T a),
-        Spec.map (CommRingCat.ofHom (Deformation.Artin.residueMap A)) ≫
+        AlgebraicGeometry.Spec.map (CommRingCat.ofHom (Deformation.Artin.residueMap A)) ≫
             eqToHom (congrArg Over.left hT).symm ≫ ((Over.post B.inclusion).map a).left =
           U.left.fromSpecResidueField v →
         ∀ z : W.obj.obj (op T'),
@@ -96,3 +98,4 @@ def IsVersalAtCompletion (V : BigFppfOver B S hS)
             i ≫ b = a ∧ g.hom.app (op T') (presheafSection B S hS b hb) = z
 
 end AlgebraicGeometry.FormalSpace
+end Stacks

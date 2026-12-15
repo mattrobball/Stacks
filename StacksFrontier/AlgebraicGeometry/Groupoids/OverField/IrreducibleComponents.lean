@@ -57,16 +57,18 @@ preceding result can be used directly.
 
 @[expose] public section
 
+namespace Stacks
 open CategoryTheory CategoryTheory.Limits TopologicalSpace
 open Stacks.Groupoids
 
 universe u
 
 namespace AlgebraicGeometry.GroupoidScheme
+open scoped _root_.AlgebraicGeometry
 
 /-! ### Transport along an identification of the object scheme -/
 
-private theorem over_eq_of_left_eq {S : Scheme.{u}} (U : Over S) {Y : Scheme.{u}}
+private theorem over_eq_of_left_eq {S : AlgebraicGeometry.Scheme.{u}} (U : Over S) {Y : AlgebraicGeometry.Scheme.{u}}
     (h : U.left = Y) : U = Over.mk (eqToHom h.symm ≫ U.hom) := by
   cases U
   cases h
@@ -77,62 +79,62 @@ private theorem over_eq_of_left_eq {S : Scheme.{u}} (U : Over S) {Y : Scheme.{u}
 /-- The identity section factors through the reduced closed subscheme on any irreducible
 component of the arrow scheme which contains its image. -/
 private noncomputable def identitySectionToComponent
-    {S : Scheme.{u}} (G : GroupoidScheme S) (k : Type u) [Field k]
-    (hU : G.objects.left = Spec (.of k)) (Z : irreducibleComponents G.arrows.left)
+    {S : AlgebraicGeometry.Scheme.{u}} (G : GroupoidScheme S) (k : Type u) [Field k]
+    (hU : G.objects.left = AlgebraicGeometry.Spec (.of k)) (Z : irreducibleComponents G.arrows.left)
     (he : Set.range G.identity.left ⊆ Z.val) :
     G.objects.left ⟶
-      (Scheme.IdealSheafData.vanishingIdeal
+      (AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal
         (⟨Z.val, isClosed_of_mem_irreducibleComponents Z.val Z.property⟩ :
           Closeds G.arrows.left)).subscheme := by
   let Zc : Closeds G.arrows.left :=
     ⟨Z.val, isClosed_of_mem_irreducibleComponents Z.val Z.property⟩
-  let I := Scheme.IdealSheafData.vanishingIdeal Zc
-  have : Subsingleton G.objects.left := hU ▸ (inferInstance : Subsingleton (Spec (.of k)))
-  have : IsReduced G.objects.left := by
+  let I := AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal Zc
+  have : Subsingleton G.objects.left := hU ▸ (inferInstance : Subsingleton (AlgebraicGeometry.Spec (.of k)))
+  have : AlgebraicGeometry.IsReduced G.objects.left := by
     rw [hU]
     infer_instance
-  have : IsClosedImmersion G.identity.left :=
-    isClosedImmersion_of_comp_eq_id G.source.left G.identity.left (by
+  have : AlgebraicGeometry.IsClosedImmersion G.identity.left :=
+    AlgebraicGeometry.isClosedImmersion_of_comp_eq_id G.source.left G.identity.left (by
       simpa using congrArg Over.Hom.left G.source_identity)
   have hpSupport : G.identity.left.ker.support ≤ Zc := by
     change (G.identity.left.ker.support : Set G.arrows.left) ⊆ Z.val
-    rw [Scheme.Hom.support_ker G.identity.left]
+    rw [AlgebraicGeometry.Scheme.Hom.support_ker G.identity.left]
     exact closure_minimal he (isClosed_of_mem_irreducibleComponents Z.val Z.property)
-  have : IsReduced G.identity.left.ker.subscheme := by
+  have : AlgebraicGeometry.IsReduced G.identity.left.ker.subscheme := by
     have : IsIso G.identity.left.toImage := inferInstance
     exact ObjectProperty.IsClosedUnderIsomorphisms.of_iso
-      (asIso G.identity.left.toImage) (inferInstance : IsReduced G.objects.left)
-  have hpker : G.identity.left.ker = Scheme.IdealSheafData.vanishingIdeal
+      (asIso G.identity.left.toImage) (inferInstance : AlgebraicGeometry.IsReduced G.objects.left)
+  have hpker : G.identity.left.ker = AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal
       G.identity.left.ker.support :=
     Scheme.IdealSheafData.eq_vanishingIdeal_of_isReduced_subscheme
       G.identity.left.ker G.identity.left.ker.support rfl
   have hker : I.subschemeι.ker ≤ G.identity.left.ker := by
     rw [I.ker_subschemeι, hpker]
-    exact Scheme.IdealSheafData.vanishingIdeal_antimono hpSupport
-  exact IsClosedImmersion.lift I.subschemeι G.identity.left hker
+    exact AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal_antimono hpSupport
+  exact AlgebraicGeometry.IsClosedImmersion.lift I.subschemeι G.identity.left hker
 
 private theorem identitySectionToComponent_fac
-    {S : Scheme.{u}} (G : GroupoidScheme S) (k : Type u) [Field k]
-    (hU : G.objects.left = Spec (.of k)) (Z : irreducibleComponents G.arrows.left)
+    {S : AlgebraicGeometry.Scheme.{u}} (G : GroupoidScheme S) (k : Type u) [Field k]
+    (hU : G.objects.left = AlgebraicGeometry.Spec (.of k)) (Z : irreducibleComponents G.arrows.left)
     (he : Set.range G.identity.left ⊆ Z.val) :
     identitySectionToComponent G k hU Z he ≫
-      (Scheme.IdealSheafData.vanishingIdeal
+      (AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal
         (⟨Z.val, isClosed_of_mem_irreducibleComponents Z.val Z.property⟩ :
           Closeds G.arrows.left)).subschemeι =
       G.identity.left :=
-  IsClosedImmersion.lift_fac _ _ _
+  AlgebraicGeometry.IsClosedImmersion.lift_fac _ _ _
 
 /-- The reduced closed subscheme on an irreducible component is irreducible. -/
 private theorem irreducibleSpace_vanishingIdeal_subscheme
-    {X : Scheme.{u}} (Z : irreducibleComponents X) :
+    {X : AlgebraicGeometry.Scheme.{u}} (Z : irreducibleComponents X) :
     IrreducibleSpace
-      (Scheme.IdealSheafData.vanishingIdeal
+      (AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal
         (⟨Z.val, isClosed_of_mem_irreducibleComponents Z.val Z.property⟩ : Closeds
             X)).subscheme := by
   let T : Closeds X := ⟨Z.val, isClosed_of_mem_irreducibleComponents Z.val Z.property⟩
-  let I := Scheme.IdealSheafData.vanishingIdeal T
+  let I := AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal T
   have hrange : Set.range I.subschemeι.base = Z.val := by
-    rw [Scheme.IdealSheafData.range_subschemeι]
+    rw [AlgebraicGeometry.Scheme.IdealSheafData.range_subschemeι]
     simp [I, T]
   have homeo := I.subschemeι.isClosedEmbedding.isEmbedding.toHomeomorph
   apply homeo.irreducibleSpace_iff.mpr
@@ -141,44 +143,44 @@ private theorem irreducibleSpace_vanishingIdeal_subscheme
 
 @[ega "IV 4.5.21"]
 private theorem geometricallyIrreducible_component_of_isSepClosed
-    (k : Type u) [Field k] [IsSepClosed k] (X : Scheme.{u})
-    (f : X ⟶ Spec (.of k)) (Z : irreducibleComponents X) :
-    GeometricallyIrreducible
-      ((Scheme.IdealSheafData.vanishingIdeal
+    (k : Type u) [Field k] [IsSepClosed k] (X : AlgebraicGeometry.Scheme.{u})
+    (f : X ⟶ AlgebraicGeometry.Spec (.of k)) (Z : irreducibleComponents X) :
+    AlgebraicGeometry.GeometricallyIrreducible
+      ((AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal
         (⟨Z.val, isClosed_of_mem_irreducibleComponents Z.val Z.property⟩ : Closeds X)).subschemeι
             ≫ f) := by
   let T : Closeds X := ⟨Z.val, isClosed_of_mem_irreducibleComponents Z.val Z.property⟩
-  let I := Scheme.IdealSheafData.vanishingIdeal T
+  let I := AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal T
   have : IrreducibleSpace I.subscheme := irreducibleSpace_vanishingIdeal_subscheme Z
   exact geometricallyIrreducible_of_irreducibleSpace_of_isSepClosed
     k I.subscheme (I.subschemeι ≫ f)
 
 private theorem irreducibleSpace_pullback_of_isSepClosed
-    (k : Type u) [Field k] [IsSepClosed k] (X Y : Scheme.{u})
-    (f : X ⟶ Spec (.of k)) (g : Y ⟶ Spec (.of k))
+    (k : Type u) [Field k] [IsSepClosed k] (X Y : AlgebraicGeometry.Scheme.{u})
+    (f : X ⟶ AlgebraicGeometry.Spec (.of k)) (g : Y ⟶ AlgebraicGeometry.Spec (.of k))
     [IrreducibleSpace X] [IrreducibleSpace Y] :
     IrreducibleSpace ↥(pullback f g) := by
-  have : GeometricallyIrreducible f :=
+  have : AlgebraicGeometry.GeometricallyIrreducible f :=
     geometricallyIrreducible_of_irreducibleSpace_of_isSepClosed k X f
-  have : GeometricallyIrreducible g :=
+  have : AlgebraicGeometry.GeometricallyIrreducible g :=
     geometricallyIrreducible_of_irreducibleSpace_of_isSepClosed k Y g
-  have : UniversallyOpen f := by infer_instance
-  have : UniversallyOpen g := by infer_instance
+  have : AlgebraicGeometry.UniversallyOpen f := by infer_instance
+  have : AlgebraicGeometry.UniversallyOpen g := by infer_instance
   exact inferInstance
 
 private theorem irreducibleSpace_componentProduct
-    {S : Scheme.{u}} (G : GroupoidScheme S) (k : Type u) [Field k] [IsSepClosed k]
-    (hU : G.objects.left = Spec (.of k)) (Z W : irreducibleComponents G.arrows.left) :
+    {S : AlgebraicGeometry.Scheme.{u}} (G : GroupoidScheme S) (k : Type u) [Field k] [IsSepClosed k]
+    (hU : G.objects.left = AlgebraicGeometry.Spec (.of k)) (Z W : irreducibleComponents G.arrows.left) :
     IrreducibleSpace ↥(pullback
-      ((Scheme.IdealSheafData.vanishingIdeal
+      ((AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal
         (⟨Z.val, isClosed_of_mem_irreducibleComponents Z.val Z.property⟩ :
           Closeds G.arrows.left)).subschemeι ≫ G.source.left ≫ eqToHom hU)
-      ((Scheme.IdealSheafData.vanishingIdeal
+      ((AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal
         (⟨W.val, isClosed_of_mem_irreducibleComponents W.val W.property⟩ :
           Closeds G.arrows.left)).subschemeι ≫ G.target.left ≫ eqToHom hU)) := by
-  let IZ := Scheme.IdealSheafData.vanishingIdeal
+  let IZ := AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal
     (⟨Z.val, isClosed_of_mem_irreducibleComponents Z.val Z.property⟩ : Closeds G.arrows.left)
-  let IW := Scheme.IdealSheafData.vanishingIdeal
+  let IW := AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal
     (⟨W.val, isClosed_of_mem_irreducibleComponents W.val W.property⟩ : Closeds G.arrows.left)
   have : IrreducibleSpace IZ.subscheme := irreducibleSpace_vanishingIdeal_subscheme Z
   have : IrreducibleSpace IW.subscheme := irreducibleSpace_vanishingIdeal_subscheme W
@@ -190,8 +192,8 @@ private theorem irreducibleSpace_componentProduct
 
 section Composition
 
-variable {S : Scheme.{u}} (G : GroupoidScheme S) {k : Type u} [Field k]
-  (hU : G.objects.left = Spec (.of k)) {A B : Scheme.{u}} (a : A ⟶ G.arrows.left)
+variable {S : AlgebraicGeometry.Scheme.{u}} (G : GroupoidScheme S) {k : Type u} [Field k]
+  (hU : G.objects.left = AlgebraicGeometry.Spec (.of k)) {A B : AlgebraicGeometry.Scheme.{u}} (a : A ⟶ G.arrows.left)
   (b : B ⟶ G.arrows.left)
 
 private noncomputable abbrev pairOver : Over S :=
@@ -216,61 +218,61 @@ private theorem pairFst_source : pairFst G hU a b ≫ G.source = pairSnd G hU a 
 
 end Composition
 
-private theorem subset_image_of_comp_eq_subschemeι {X P : Scheme.{u}}
+private theorem subset_image_of_comp_eq_subschemeι {X P : AlgebraicGeometry.Scheme.{u}}
     (Z : irreducibleComponents X) (φ : P ⟶ X)
-    {h : (Scheme.IdealSheafData.vanishingIdeal
+    {h : (AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal
       (⟨Z.val, isClosed_of_mem_irreducibleComponents Z.val Z.property⟩ : Closeds X)).subscheme ⟶ P}
-    (hcomp : h ≫ φ = (Scheme.IdealSheafData.vanishingIdeal
+    (hcomp : h ≫ φ = (AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal
       (⟨Z.val, isClosed_of_mem_irreducibleComponents Z.val Z.property⟩ : Closeds X)).subschemeι) :
     (Z : Set X) ⊆ φ.base '' Set.univ := by
   intro x hx
-  obtain ⟨x', rfl⟩ : x ∈ Set.range (Scheme.IdealSheafData.vanishingIdeal
+  obtain ⟨x', rfl⟩ : x ∈ Set.range (AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal
       (⟨Z.val, isClosed_of_mem_irreducibleComponents Z.val Z.property⟩ : Closeds
           X)).subschemeι.base := by
-    rw [Scheme.IdealSheafData.range_subschemeι,
-      Scheme.IdealSheafData.coe_support_vanishingIdeal]
+    rw [AlgebraicGeometry.Scheme.IdealSheafData.range_subschemeι,
+      AlgebraicGeometry.Scheme.IdealSheafData.coe_support_vanishingIdeal]
     exact hx
   exact ⟨h.base x', Set.mem_univ _, by
-    simpa only [Scheme.Hom.comp_base, CategoryTheory.comp_apply] using
+    simpa only [AlgebraicGeometry.Scheme.Hom.comp_base, CategoryTheory.comp_apply] using
       congrArg (fun r => r.base x') hcomp⟩
 
 /-- Composition of arrows, restricted to the product of the reduced subschemes on two
 irreducible components. -/
 private noncomputable def componentProductCompositionMap
-    {S : Scheme.{u}} (G : GroupoidScheme S) (k : Type u) [Field k]
-    (hU : G.objects.left = Spec (.of k)) (Z W : irreducibleComponents G.arrows.left) :
+    {S : AlgebraicGeometry.Scheme.{u}} (G : GroupoidScheme S) (k : Type u) [Field k]
+    (hU : G.objects.left = AlgebraicGeometry.Spec (.of k)) (Z W : irreducibleComponents G.arrows.left) :
     pullback
-      ((Scheme.IdealSheafData.vanishingIdeal
+      ((AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal
         (⟨Z.val, isClosed_of_mem_irreducibleComponents Z.val Z.property⟩ :
           Closeds G.arrows.left)).subschemeι ≫ G.source.left ≫ eqToHom hU)
-      ((Scheme.IdealSheafData.vanishingIdeal
+      ((AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal
         (⟨W.val, isClosed_of_mem_irreducibleComponents W.val W.property⟩ :
           Closeds G.arrows.left)).subschemeι ≫ G.target.left ≫ eqToHom hU) ⟶
       G.arrows.left :=
   (Over.forget S).map (G.compose _ _ (pairFst_source G hU
-    (Scheme.IdealSheafData.vanishingIdeal
+    (AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal
       (⟨Z.val, isClosed_of_mem_irreducibleComponents Z.val Z.property⟩ : Closeds
           G.arrows.left)).subschemeι
-    (Scheme.IdealSheafData.vanishingIdeal
+    (AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal
       (⟨W.val, isClosed_of_mem_irreducibleComponents W.val W.property⟩ : Closeds
           G.arrows.left)).subschemeι))
 
 private theorem isIrreducible_image_componentProductCompositionMap
-    {S : Scheme.{u}} (G : GroupoidScheme S) (k : Type u) [Field k] [IsSepClosed k]
-    (hU : G.objects.left = Spec (.of k)) (Z W : irreducibleComponents G.arrows.left) :
+    {S : AlgebraicGeometry.Scheme.{u}} (G : GroupoidScheme S) (k : Type u) [Field k] [IsSepClosed k]
+    (hU : G.objects.left = AlgebraicGeometry.Spec (.of k)) (Z W : irreducibleComponents G.arrows.left) :
     IsIrreducible ((componentProductCompositionMap G k hU Z W).base ''
       (Set.univ : Set ↥(pullback
-        ((Scheme.IdealSheafData.vanishingIdeal
+        ((AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal
           (⟨Z.val, isClosed_of_mem_irreducibleComponents Z.val Z.property⟩ :
             Closeds G.arrows.left)).subschemeι ≫ G.source.left ≫ eqToHom hU)
-        ((Scheme.IdealSheafData.vanishingIdeal
+        ((AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal
           (⟨W.val, isClosed_of_mem_irreducibleComponents W.val W.property⟩ :
             Closeds G.arrows.left)).subschemeι ≫ G.target.left ≫ eqToHom hU)))) := by
   have := irreducibleSpace_componentProduct G k hU Z W
   exact (IrreducibleSpace.isIrreducible_univ _).image _
     (componentProductCompositionMap G k hU Z W).continuous.continuousOn
 
-private theorem groupoidCompose_precomp {S : Scheme.{u}} (G : GroupoidScheme S)
+private theorem groupoidCompose_precomp {S : AlgebraicGeometry.Scheme.{u}} (G : GroupoidScheme S)
     {T T' : Over S} (f g : T ⟶ G.arrows) (w : f ≫ G.source = g ≫ G.target)
     (h : T' ⟶ T) (w' : (h ≫ f) ≫ G.source = (h ≫ g) ≫ G.target) :
     h ≫ G.compose f g w = G.compose (h ≫ f) (h ≫ g) w' := by
@@ -281,7 +283,7 @@ private theorem groupoidCompose_precomp {S : Scheme.{u}} (G : GroupoidScheme S)
   · rw [Category.assoc, pullback.lift_fst, pullback.lift_fst]
   · rw [Category.assoc, pullback.lift_snd, pullback.lift_snd]
 
-private theorem groupoidCompose_of_precomp_eq {S : Scheme.{u}} (G : GroupoidScheme S)
+private theorem groupoidCompose_of_precomp_eq {S : AlgebraicGeometry.Scheme.{u}} (G : GroupoidScheme S)
     {T T' : Over S} (f g : T ⟶ G.arrows) (w : f ≫ G.source = g ≫ G.target) (h : T' ⟶ T)
     {f' g' : T' ⟶ G.arrows} (hf : h ≫ f = f') (hg : h ≫ g = g')
     (w' : f' ≫ G.source = g' ≫ G.target) :
@@ -289,13 +291,13 @@ private theorem groupoidCompose_of_precomp_eq {S : Scheme.{u}} (G : GroupoidSche
   subst hf hg
   exact groupoidCompose_precomp G f g w h w'
 
-private theorem groupoidCompose_identity_left {S : Scheme.{u}} (G : GroupoidScheme S)
+private theorem groupoidCompose_identity_left {S : AlgebraicGeometry.Scheme.{u}} (G : GroupoidScheme S)
     {T : Over S} (f : T ⟶ G.arrows) (w : (f ≫ G.target ≫ G.identity) ≫ G.source = f ≫ G.target) :
     G.compose (f ≫ G.target ≫ G.identity) f w = f := by
   dsimp [GroupoidScheme.compose]
   exact G.left_identity _ _ w
 
-private theorem groupoidCompose_identity_right {S : Scheme.{u}} (G : GroupoidScheme S)
+private theorem groupoidCompose_identity_right {S : AlgebraicGeometry.Scheme.{u}} (G : GroupoidScheme S)
     {T : Over S} (f : T ⟶ G.arrows) (w : f ≫ G.source = (f ≫ G.source ≫ G.identity) ≫ G.target) :
     G.compose f (f ≫ G.source ≫ G.identity) w = f := by
   dsimp [GroupoidScheme.compose]
@@ -303,8 +305,8 @@ private theorem groupoidCompose_identity_right {S : Scheme.{u}} (G : GroupoidSch
 
 section Composition
 
-variable {S : Scheme.{u}} (G : GroupoidScheme S) {k : Type u} [Field k]
-  (hU : G.objects.left = Spec (.of k)) {A B : Scheme.{u}} (a : A ⟶ G.arrows.left)
+variable {S : AlgebraicGeometry.Scheme.{u}} (G : GroupoidScheme S) {k : Type u} [Field k]
+  (hU : G.objects.left = AlgebraicGeometry.Spec (.of k)) {A B : AlgebraicGeometry.Scheme.{u}} (a : A ⟶ G.arrows.left)
   (b : B ⟶ G.arrows.left)
 
 /-- If the identity section factors through `b`, every arrow of `a` is the composite of itself
@@ -373,26 +375,26 @@ private theorem exists_comp_pairCompose_eq_right {aZ : G.objects.left ⟶ A}
 end Composition
 
 private theorem componentProductCompositionMap_contains_left
-    {S : Scheme.{u}} (G : GroupoidScheme S) (k : Type u) [Field k]
-    (hU : G.objects.left = Spec (.of k)) (Z W : irreducibleComponents G.arrows.left)
+    {S : AlgebraicGeometry.Scheme.{u}} (G : GroupoidScheme S) (k : Type u) [Field k]
+    (hU : G.objects.left = AlgebraicGeometry.Spec (.of k)) (Z W : irreducibleComponents G.arrows.left)
     (hW : Set.range G.identity.left ⊆ (W : Set G.arrows.left)) :
     (Z : Set G.arrows.left) ⊆
       (componentProductCompositionMap G k hU Z W).base '' Set.univ := by
   obtain ⟨h, hcomp⟩ := exists_comp_pairCompose_eq_left G hU
-    (Scheme.IdealSheafData.vanishingIdeal
+    (AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal
       (⟨Z.val, isClosed_of_mem_irreducibleComponents Z.val Z.property⟩ : Closeds
           G.arrows.left)).subschemeι _
     (identitySectionToComponent_fac G k hU W hW)
   exact subset_image_of_comp_eq_subschemeι Z _ hcomp
 
 private theorem componentProductCompositionMap_contains_right
-    {S : Scheme.{u}} (G : GroupoidScheme S) (k : Type u) [Field k]
-    (hU : G.objects.left = Spec (.of k)) (Z W : irreducibleComponents G.arrows.left)
+    {S : AlgebraicGeometry.Scheme.{u}} (G : GroupoidScheme S) (k : Type u) [Field k]
+    (hU : G.objects.left = AlgebraicGeometry.Spec (.of k)) (Z W : irreducibleComponents G.arrows.left)
     (hZ : Set.range G.identity.left ⊆ (Z : Set G.arrows.left)) :
     (W : Set G.arrows.left) ⊆
       (componentProductCompositionMap G k hU Z W).base '' Set.univ := by
   obtain ⟨h, hcomp⟩ := exists_comp_pairCompose_eq_right G hU _
-    (Scheme.IdealSheafData.vanishingIdeal
+    (AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal
       (⟨W.val, isClosed_of_mem_irreducibleComponents W.val W.property⟩ : Closeds
           G.arrows.left)).subschemeι
     (identitySectionToComponent_fac G k hU Z hZ)
@@ -400,17 +402,17 @@ private theorem componentProductCompositionMap_contains_right
 
 /-- Since the object scheme is a point, the identity section lies in a set iff one point of it
 does. -/
-private theorem range_identity_subset_iff {S : Scheme.{u}} (G : GroupoidScheme S) {k : Type u}
-    [Field k] (hU : G.objects.left = Spec (.of k)) (T : Set G.arrows.left) (x : G.objects.left) :
+private theorem range_identity_subset_iff {S : AlgebraicGeometry.Scheme.{u}} (G : GroupoidScheme S) {k : Type u}
+    [Field k] (hU : G.objects.left = AlgebraicGeometry.Spec (.of k)) (T : Set G.arrows.left) (x : G.objects.left) :
     Set.range G.identity.left ⊆ T ↔ G.identity.left x ∈ T := by
-  have : Subsingleton G.objects.left := hU ▸ (inferInstance : Subsingleton (Spec (.of k)))
+  have : Subsingleton G.objects.left := hU ▸ (inferInstance : Subsingleton (AlgebraicGeometry.Spec (.of k)))
   refine ⟨fun h => h ⟨x, rfl⟩, ?_⟩
   rintro h _ ⟨u, rfl⟩
   rwa [Subsingleton.elim u x]
 
 private theorem existsUnique_irreducibleComponent_containing_identity_of_isSepClosed
-    {S : Scheme.{u}} (G : GroupoidScheme S) (k : Type u) [Field k] [IsSepClosed k]
-    (hU : G.objects.left = Spec (.of k)) :
+    {S : AlgebraicGeometry.Scheme.{u}} (G : GroupoidScheme S) (k : Type u) [Field k] [IsSepClosed k]
+    (hU : G.objects.left = AlgebraicGeometry.Spec (.of k)) :
     ∃! Z : irreducibleComponents G.arrows.left,
       Set.range G.identity.left ⊆ (Z : Set G.arrows.left) := by
   let x₀ : G.objects.left := hU.symm ▸ IsLocalRing.closedPoint k
@@ -499,8 +501,8 @@ private theorem existsUnique_irreducibleComponent_of_homeomorph
   exact (Set.image_preimage_eq _ e.surjective).symm
 
 private theorem existsUnique_irreducibleComponent_at_point_of_identityComponent
-    {S : Scheme.{u}} (G : GroupoidScheme S) (k : Type u) [Field k]
-    (hU : G.objects.left = Spec (.of k))
+    {S : AlgebraicGeometry.Scheme.{u}} (G : GroupoidScheme S) (k : Type u) [Field k]
+    (hU : G.objects.left = AlgebraicGeometry.Spec (.of k))
     (hId : ∃! Z : irreducibleComponents G.arrows.left,
       Set.range G.identity.left ⊆ (Z : Set G.arrows.left))
     (r : G.arrows.left) [IsIso (G.source.left.residueFieldMap r)]
@@ -516,7 +518,7 @@ private theorem existsUnique_irreducibleComponent_at_point_of_identityComponent
   let f₀ : G.arrows.left ⟶ G.arrows.left := f.left
   have : IsIso f₀ := inferInstanceAs (IsIso ((Over.forget S).map f))
   let e : G.arrows.left ≃ₜ G.arrows.left :=
-    TopCat.homeoOfIso (Scheme.forgetToTop.mapIso (asIso f₀))
+    TopCat.homeoOfIso (AlgebraicGeometry.Scheme.forgetToTop.mapIso (asIso f₀))
   have hfp : e p = r := by
     have h := identity_image_translationByPoint G k hU r
     change f₀.base p = r
@@ -524,7 +526,7 @@ private theorem existsUnique_irreducibleComponent_at_point_of_identityComponent
   exact existsUnique_irreducibleComponent_of_homeomorph e p r hfp hp
 
 private theorem existsUnique_irreducibleComponent_of_unique_minimalPrime_stalk
-    {X : Scheme.{u}} (x : X)
+    {X : AlgebraicGeometry.Scheme.{u}} (x : X)
     (h : ∃! p : Ideal (X.presheaf.stalk x), p ∈ minimalPrimes _) :
     ∃! Z : irreducibleComponents X, x ∈ (Z : Set X) := by
   classical
@@ -556,46 +558,46 @@ private theorem existsUnique_irreducibleComponent_of_unique_minimalPrime_stalk
       (fun t : PrimeSpectrum.irreducibleComponentsThrough Γ(X, U) p.asIdeal => t.val) hz
     apply Subtype.ext
     simpa [W] using hsets
-  have : IsOpenImmersion hU.fromSpec := hU.isOpenImmersion_fromSpec
+  have : AlgebraicGeometry.IsOpenImmersion hU.fromSpec := hU.isOpenImmersion_fromSpec
   simpa [p, hU.fromSpec_primeIdealOf] using
     existsUnique_irreducibleComponent_of_uniqueOpenRestriction hU.fromSpec.isOpenEmbedding p hW
 
 private theorem existsUnique_minimalPrime_stalk_of_flatMap
-    {X Y : Scheme.{u}} (f : Y ⟶ X) [Flat f] (y : Y)
+    {X Y : AlgebraicGeometry.Scheme.{u}} (f : Y ⟶ X) [AlgebraicGeometry.Flat f] (y : Y)
     (hY : ∃! p : Ideal (Y.presheaf.stalk y), p ∈ minimalPrimes _) :
     ∃! p : Ideal (X.presheaf.stalk (f y)), p ∈ minimalPrimes _ :=
-  existsUnique_minimalPrime_of_flat_localHom (f.stalkMap y).hom (Flat.stalkMap f y) hY
+  existsUnique_minimalPrime_of_flat_localHom (f.stalkMap y).hom (AlgebraicGeometry.Flat.stalkMap f y) hY
 
-private theorem isIso_residueFieldMap_comp_of_isOpenImmersion {X Y Y' Z : Scheme.{u}}
-    (a : X ⟶ Y) (m : Y ⟶ Z) (b : Z ⟶ Y') [IsOpenImmersion a] [IsOpenImmersion b] (x : X)
+private theorem isIso_residueFieldMap_comp_of_isOpenImmersion {X Y Y' Z : AlgebraicGeometry.Scheme.{u}}
+    (a : X ⟶ Y) (m : Y ⟶ Z) (b : Z ⟶ Y') [AlgebraicGeometry.IsOpenImmersion a] [AlgebraicGeometry.IsOpenImmersion b] (x : X)
     [hm : IsIso (m.residueFieldMap (a x))] : IsIso ((a ≫ m ≫ b).residueFieldMap x) := by
-  rw [Scheme.residueFieldMap_comp, Scheme.residueFieldMap_comp]
+  rw [AlgebraicGeometry.Scheme.residueFieldMap_comp, AlgebraicGeometry.Scheme.residueFieldMap_comp]
   exact IsIso.comp_isIso' (IsIso.comp_isIso'
-    (Scheme.instIsIsoCommRingCatResidueFieldMapOfIsOpenImmersion b _) hm)
-    (Scheme.instIsIsoCommRingCatResidueFieldMapOfIsOpenImmersion a x)
+    (AlgebraicGeometry.Scheme.instIsIsoCommRingCatResidueFieldMapOfIsOpenImmersion b _) hm)
+    (AlgebraicGeometry.Scheme.instIsIsoCommRingCatResidueFieldMapOfIsOpenImmersion a x)
 
 /-! ### The three parts of the theorem -/
 
 /-- **Stacks Project, Tag 04LT.** Every local ring of the arrows of a groupoid scheme over a
 field has a unique minimal prime ideal. -/
 @[stacks 04LT "part (1)"]
-public theorem existsUnique_minimalPrime_stalk {S : Scheme.{u}} (G : GroupoidScheme S)
-    (k : Type u) [Field k] (hU : G.objects.left = Spec (.of k))
+public theorem existsUnique_minimalPrime_stalk {S : AlgebraicGeometry.Scheme.{u}} (G : GroupoidScheme S)
+    (k : Type u) [Field k] (hU : G.objects.left = AlgebraicGeometry.Spec (.of k))
     (r : G.arrows.left) :
     ∃! p : Ideal (G.arrows.left.presheaf.stalk r),
       p ∈ minimalPrimes (G.arrows.left.presheaf.stalk r) := by
   classical
-  let structureMap : Spec (.of k) ⟶ S := eqToHom hU.symm ≫ G.objects.hom
+  let structureMap : AlgebraicGeometry.Spec (.of k) ⟶ S := eqToHom hU.symm ≫ G.objects.hom
   have hObjects : G.objects = Over.mk structureMap := over_eq_of_left_eq G.objects hU
   obtain ⟨k', hField, hAlg, i, r', hr, hs, ht⟩ :=
     exists_isIso_source_target_over_isAlgClosed structureMap G hObjects r
   let _ : Field k' := hField
   let _ : IsAlgClosed k' := hAlg
-  let U' : Over S := Over.mk (Scheme.Spec.map (CommRingCat.ofHom i).op ≫ structureMap)
+  let U' : Over S := Over.mk (AlgebraicGeometry.Scheme.Spec.map (CommRingCat.ofHom i).op ≫ structureMap)
   let g : U' ⟶ G.objects := extensionMap structureMap i ≫ eqToHom hObjects.symm
   let R := GroupoidScheme.restrict G g
   let G' := R.groupoid
-  have hU' : G'.objects.left = Spec (.of k') := congrArg Over.left R.objects_eq
+  have hU' : G'.objects.left = AlgebraicGeometry.Spec (.of k') := congrArg Over.left R.objects_eq
   let rPoint : G'.arrows.left :=
     (eqToHom R.arrows_eq.symm).left (r' (IsLocalRing.closedPoint k'))
   have hpoint : (eqToHom R.arrows_eq).left rPoint = r' (IsLocalRing.closedPoint k') := by
@@ -621,12 +623,12 @@ public theorem existsUnique_minimalPrime_stalk {S : Scheme.{u}} (G : GroupoidSch
   have hLift := existsUnique_minimalPrime_stalk_of_irreducibleComponent rPoint
     (existsUnique_irreducibleComponent_at_point_of_identityComponent G' k' hU'
       (existsUnique_irreducibleComponent_containing_identity_of_isSepClosed G' k' hU') rPoint)
-  have : Flat (restrictionArrowsToArrows G g).left := by
+  have : AlgebraicGeometry.Flat (restrictionArrowsToArrows G g).left := by
     have hflat := flat_restrictionDiagramMorphisms G g k k'
       (eqToIso hU) (Iso.refl _) ⟨11, by decide⟩
     convert hflat using 1 <;> rfl
   let f := (eqToHom R.arrows_eq).left ≫ (restrictionArrowsToArrows G g).left
-  have : Flat f := by infer_instance
+  have : AlgebraicGeometry.Flat f := by infer_instance
   have hfr : f rPoint = r := by
     change (restrictionArrowsToArrows G g).left
       ((eqToHom R.arrows_eq).left rPoint) = r
@@ -638,8 +640,8 @@ public theorem existsUnique_minimalPrime_stalk {S : Scheme.{u}} (G : GroupoidSch
 containing the identity section. -/
 @[stacks 04LT "part (2)"]
 public theorem existsUnique_irreducibleComponent_containing_identity
-    {S : Scheme.{u}} (G : GroupoidScheme S) (k : Type u) [Field k]
-    (hU : G.objects.left = Spec (.of k)) :
+    {S : AlgebraicGeometry.Scheme.{u}} (G : GroupoidScheme S) (k : Type u) [Field k]
+    (hU : G.objects.left = AlgebraicGeometry.Spec (.of k)) :
     ∃! Z : irreducibleComponents G.arrows.left,
       Set.range G.identity.left ⊆ (Z : Set G.arrows.left) := by
   classical
@@ -649,7 +651,7 @@ public theorem existsUnique_irreducibleComponent_containing_identity
   exact ⟨Z, (range_identity_subset_iff G hU _ _).2 hxZ, fun W hW => hZ W (hW ⟨_, rfl⟩)⟩
 
 private theorem existsUnique_minimalPrime_stalk_of_flat_surjective
-    {X Y : Scheme.{u}} (f : X ⟶ Y) [Flat f] [Surjective f]
+    {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y) [AlgebraicGeometry.Flat f] [AlgebraicGeometry.Surjective f]
     (hX : ∀ x : X, ∃! p : Ideal (X.presheaf.stalk x), p ∈ minimalPrimes _) :
     ∀ y : Y, ∃! p : Ideal (Y.presheaf.stalk y), p ∈ minimalPrimes _ := by
   intro y
@@ -657,8 +659,8 @@ private theorem existsUnique_minimalPrime_stalk_of_flat_surjective
   exact existsUnique_minimalPrime_stalk_of_flatMap f x (hX x)
 
 private theorem existsUnique_minimalPrime_stalk_restrictionArrows
-    {S : Scheme.{u}} (G : GroupoidScheme S) {U' : Over S} (g : U' ⟶ G.objects)
-    (K : Type u) [Field K] (hU' : U'.left = Spec (.of K)) :
+    {S : AlgebraicGeometry.Scheme.{u}} (G : GroupoidScheme S) {U' : Over S} (g : U' ⟶ G.objects)
+    (K : Type u) [Field K] (hU' : U'.left = AlgebraicGeometry.Spec (.of K)) :
     ∀ r : (restrictionArrows G g).left,
       ∃! p : Ideal ((restrictionArrows G g).left.presheaf.stalk r),
         p ∈ minimalPrimes _ := by
@@ -671,27 +673,27 @@ private theorem existsUnique_minimalPrime_stalk_restrictionArrows
       ((congrArg Over.left R.objects_eq).trans hU'))
 
 private theorem existsUnique_minimalPrime_stalk_pullback_source_target
-    {S : Scheme.{u}} (G : GroupoidScheme S) (k K : Type u) [Field k] [Field K]
-    (hU : G.objects.left = Spec (.of k)) {U' : Over S} (g : U' ⟶ G.objects)
-    (hU' : U'.left = Spec (.of K)) (m : G.arrows ⟶ G.objects)
+    {S : AlgebraicGeometry.Scheme.{u}} (G : GroupoidScheme S) (k K : Type u) [Field k] [Field K]
+    (hU : G.objects.left = AlgebraicGeometry.Spec (.of k)) {U' : Over S} (g : U' ⟶ G.objects)
+    (hU' : U'.left = AlgebraicGeometry.Spec (.of K)) (m : G.arrows ⟶ G.objects)
     (hm : m = G.source ∨ m = G.target) :
-    ∀ r : pullback (C := Scheme) m.left g.left,
-      ∃! p : Ideal ((pullback (C := Scheme) m.left g.left).presheaf.stalk r),
+    ∀ r : pullback (C := AlgebraicGeometry.Scheme) m.left g.left,
+      ∃! p : Ideal ((pullback (C := AlgebraicGeometry.Scheme) m.left g.left).presheaf.stalk r),
         p ∈ minimalPrimes _ := by
   have hR := existsUnique_minimalPrime_stalk_restrictionArrows G g K hU'
   rcases hm with rfl | rfl
   · let q := (pullback.snd (pullback.snd g G.target) (pullback.fst G.source g)).left
-    have : Flat q :=
+    have : AlgebraicGeometry.Flat q :=
       flat_restrictionDiagramMorphisms G g k K (eqToIso hU) (eqToIso hU') 8
-    have : Surjective q :=
+    have : AlgebraicGeometry.Surjective q :=
       surjective_restrictionDiagramMorphisms G g k K (eqToIso hU) (eqToIso hU') 8
     let e := PreservesPullback.iso (Over.forget S) G.source g
     exact existsUnique_minimalPrime_stalk_of_flat_surjective e.hom
       (existsUnique_minimalPrime_stalk_of_flat_surjective q hR)
   · let q := (pullback.fst (pullback.snd g G.target) (pullback.fst G.source g)).left
-    have : Flat q :=
+    have : AlgebraicGeometry.Flat q :=
       flat_restrictionDiagramMorphisms G g k K (eqToIso hU) (eqToIso hU') 7
-    have : Surjective q :=
+    have : AlgebraicGeometry.Surjective q :=
       surjective_restrictionDiagramMorphisms G g k K (eqToIso hU) (eqToIso hU') 7
     let e := PreservesPullback.iso (Over.forget S) g G.target ≪≫
       pullbackSymmetry g.left G.target.left
@@ -699,16 +701,16 @@ private theorem existsUnique_minimalPrime_stalk_pullback_source_target
       (existsUnique_minimalPrime_stalk_of_flat_surjective q hR)
 
 private theorem existsUnique_irreducibleComponent_baseChange_source_target
-    {S : Scheme.{u}} (G : GroupoidScheme S) (k K : Type u) [Field k] [Field K]
-    (hU : G.objects.left = Spec (.of k)) (i : Spec (.of K) ⟶ Spec (.of k))
+    {S : AlgebraicGeometry.Scheme.{u}} (G : GroupoidScheme S) (k K : Type u) [Field k] [Field K]
+    (hU : G.objects.left = AlgebraicGeometry.Spec (.of k)) (i : AlgebraicGeometry.Spec (.of K) ⟶ AlgebraicGeometry.Spec (.of k))
     (m : G.arrows ⟶ G.objects) (hm : m = G.source ∨ m = G.target) :
-    ∀ r : pullback (C := Scheme) (m.left ≫ eqToHom hU) i,
-      ∃! Z : irreducibleComponents (pullback (C := Scheme) (m.left ≫ eqToHom hU) i),
+    ∀ r : pullback (C := AlgebraicGeometry.Scheme) (m.left ≫ eqToHom hU) i,
+      ∃! Z : irreducibleComponents (pullback (C := AlgebraicGeometry.Scheme) (m.left ≫ eqToHom hU) i),
         r ∈ Z.val := by
   let U' : Over S := Over.mk (i ≫ eqToHom hU.symm ≫ G.objects.hom)
   let g : U' ⟶ G.objects := Over.homMk (i ≫ eqToHom hU.symm) (by simp [U'])
-  let f : pullback (C := Scheme) m.left g.left ⟶
-      pullback (C := Scheme) (m.left ≫ eqToHom hU) i :=
+  let f : pullback (C := AlgebraicGeometry.Scheme) m.left g.left ⟶
+      pullback (C := AlgebraicGeometry.Scheme) (m.left ≫ eqToHom hU) i :=
     pullback.map _ _ _ _ (𝟙 _) (𝟙 _) (eqToHom hU) (by simp) (by simp [g])
   have : IsIso f := by dsimp [f]; infer_instance
   have h := existsUnique_minimalPrime_stalk_of_flat_surjective f
@@ -719,33 +721,33 @@ private theorem existsUnique_irreducibleComponent_baseChange_source_target
 lying over a rational point. -/
 private theorem galoisAction_fixes_component_through_point
     (k K : Type u) [Field k] [Field K] [Algebra k K] [IsSepClosure k K]
-    {X : Scheme.{u}} (f : X ⟶ Spec (.of k)) (e : Spec (.of k) ⟶ X)
-    (e' : Spec (.of K) ⟶
-      pullback (C := Scheme) f (Spec.map (CommRingCat.ofHom (algebraMap k K))))
-    (he'fst : e' ≫ pullback.fst f (Spec.map (CommRingCat.ofHom (algebraMap k K))) =
-      Spec.map (CommRingCat.ofHom (algebraMap k K)) ≫ e)
-    (he'snd : e' ≫ pullback.snd f (Spec.map (CommRingCat.ofHom (algebraMap k K))) = 𝟙 _)
+    {X : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ AlgebraicGeometry.Spec (.of k)) (e : AlgebraicGeometry.Spec (.of k) ⟶ X)
+    (e' : AlgebraicGeometry.Spec (.of K) ⟶
+      pullback (C := AlgebraicGeometry.Scheme) f (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k K))))
+    (he'fst : e' ≫ pullback.fst f (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k K))) =
+      AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k K)) ≫ e)
+    (he'snd : e' ≫ pullback.snd f (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k K))) = 𝟙 _)
     (W : irreducibleComponents
-      (pullback (C := Scheme) f (Spec.map (CommRingCat.ofHom (algebraMap k K)))))
+      (pullback (C := AlgebraicGeometry.Scheme) f (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k K)))))
     (hrW : e' (IsLocalRing.closedPoint K) ∈ W.val)
     (hW : ∀ W' : irreducibleComponents
-      (pullback (C := Scheme) f (Spec.map (CommRingCat.ofHom (algebraMap k K)))),
+      (pullback (C := AlgebraicGeometry.Scheme) f (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k K)))),
         e' (IsLocalRing.closedPoint K) ∈ W'.val → W' = W)
     (σ : MulOpposite (K ≃ₐ[k] K)) :
     ConcreteCategory.hom
       ((galoisActionOnGeometricIrreducibleComponents k K (Over.mk f)).ρ σ).asHom
       (⟨W.val, W.property⟩ : (galoisActionOnGeometricIrreducibleComponents k K (Over.mk f)).V) =
       ⟨W.val, W.property⟩ := by
-  have hσbase : Spec.map (CommRingCat.ofHom σ.unop.toRingEquiv.toRingHom) ≫
-      Spec.map (CommRingCat.ofHom (algebraMap k K)) =
-      Spec.map (CommRingCat.ofHom (algebraMap k K)) := by
-    rw [← Spec.map_comp]
+  have hσbase : AlgebraicGeometry.Spec.map (CommRingCat.ofHom σ.unop.toRingEquiv.toRingHom) ≫
+      AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k K)) =
+      AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k K)) := by
+    rw [← AlgebraicGeometry.Spec.map_comp]
     congr 1
     apply CommRingCat.hom_ext
     ext x
     exact σ.unop.commutes x
   have hcomm : e' ≫ galoisBaseChangeMap k K X f σ.unop =
-      Spec.map (CommRingCat.ofHom σ.unop.toRingEquiv.toRingHom) ≫ e' := by
+      AlgebraicGeometry.Spec.map (CommRingCat.ofHom σ.unop.toRingEquiv.toRingHom) ≫ e' := by
     refine pullback.hom_ext ?_ ?_
     · rw [Category.assoc, galoisBaseChangeMap_fst, he'fst, Category.assoc, he'fst,
         ← Category.assoc, hσbase]
@@ -754,13 +756,13 @@ private theorem galoisAction_fixes_component_through_point
       simp
   have hfixr : (galoisBaseChangeMap k K X f σ.unop).base (e' (IsLocalRing.closedPoint K)) =
       e' (IsLocalRing.closedPoint K) :=
-    (congrArg (fun q : Spec (.of K) ⟶
-      pullback (C := Scheme) f (Spec.map (CommRingCat.ofHom (algebraMap k K))) =>
+    (congrArg (fun q : AlgebraicGeometry.Spec (.of K) ⟶
+      pullback (C := AlgebraicGeometry.Scheme) f (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k K))) =>
         q (IsLocalRing.closedPoint K)) hcomm).trans (congrArg e' (Subsingleton.elim _ _))
-  let eh := Scheme.homeoOfIso ((galoisActionOnBaseChange k K (Over.mk f)).ρAut σ).asIso
+  let eh := AlgebraicGeometry.Scheme.homeoOfIso ((galoisActionOnBaseChange k K (Over.mk f)).ρAut σ).asIso
   have hcomp : (galoisBaseChangeMap k K X f σ.unop).base '' (W.val : Set _) ∈
-      irreducibleComponents (pullback (C := Scheme) f
-        (Spec.map (CommRingCat.ofHom (algebraMap k K)))) :=
+      irreducibleComponents (pullback (C := AlgebraicGeometry.Scheme) f
+        (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k K)))) :=
     image_mem_irreducibleComponents_of_homeomorph eh W.property
   let W' : (galoisActionOnGeometricIrreducibleComponents k K (Over.mk f)).V := ⟨W.val, W.property⟩
   change ConcreteCategory.hom
@@ -771,22 +773,22 @@ private theorem galoisAction_fixes_component_through_point
 
 private theorem geometricallyIrreducible_component_of_rationalPoint
     (k K : Type u) [Field k] [Field K] [Algebra k K] [IsSepClosure k K]
-    {X : Scheme.{u}} (f : X ⟶ Spec (.of k)) (e : Spec (.of k) ⟶ X)
+    {X : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ AlgebraicGeometry.Spec (.of k)) (e : AlgebraicGeometry.Spec (.of k) ⟶ X)
     (hef : e ≫ f = 𝟙 _) (Z : irreducibleComponents X) (heZ : Set.range e ⊆ Z.val)
-    (hunique : ∀ r : pullback (C := Scheme) f (Spec.map (CommRingCat.ofHom (algebraMap k K))),
-      ∃! W : irreducibleComponents (pullback (C := Scheme) f (Spec.map (CommRingCat.ofHom
+    (hunique : ∀ r : pullback (C := AlgebraicGeometry.Scheme) f (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k K))),
+      ∃! W : irreducibleComponents (pullback (C := AlgebraicGeometry.Scheme) f (AlgebraicGeometry.Spec.map (CommRingCat.ofHom
         (algebraMap k K)))), r ∈ W.val) :
-    GeometricallyIrreducible ((Scheme.IdealSheafData.vanishingIdeal
+    AlgebraicGeometry.GeometricallyIrreducible ((AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal
       (⟨Z.val, isClosed_of_mem_irreducibleComponents Z.val Z.property⟩ : Closeds X)).subschemeι
           ≫ f) := by
   classical
-  let e' : Spec (.of K) ⟶
-      pullback (C := Scheme) f (Spec.map (CommRingCat.ofHom (algebraMap k K))) :=
-    pullback.lift (Spec.map (CommRingCat.ofHom (algebraMap k K)) ≫ e) (𝟙 _)
+  let e' : AlgebraicGeometry.Spec (.of K) ⟶
+      pullback (C := AlgebraicGeometry.Scheme) f (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k K))) :=
+    pullback.lift (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k K)) ≫ e) (𝟙 _)
       (by simp [Category.assoc, hef])
-  have he'fst : e' ≫ pullback.fst f (Spec.map (CommRingCat.ofHom (algebraMap k K))) =
-      Spec.map (CommRingCat.ofHom (algebraMap k K)) ≫ e := pullback.lift_fst _ _ _
-  have he'snd : e' ≫ pullback.snd f (Spec.map (CommRingCat.ofHom (algebraMap k K))) = 𝟙 _ :=
+  have he'fst : e' ≫ pullback.fst f (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k K))) =
+      AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k K)) ≫ e := pullback.lift_fst _ _ _
+  have he'snd : e' ≫ pullback.snd f (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k K))) = 𝟙 _ :=
     pullback.lift_snd _ _ _
   let r := e' (IsLocalRing.closedPoint K)
   obtain ⟨W, hrW, hW⟩ := hunique r
@@ -794,24 +796,24 @@ private theorem geometricallyIrreducible_component_of_rationalPoint
     (fixed_geometricComponent_iff_exists_geometricallyIrreducible_component
         k K X f ⟨W.val, W.property⟩).mp (galoisAction_fixes_component_through_point k K f e e'
           he'fst he'snd W hrW hW)
-  have hrT : (pullback.fst f (Spec.map (CommRingCat.ofHom (algebraMap k K)))) r ∈ T.val := by
+  have hrT : (pullback.fst f (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k K)))) r ∈ T.val := by
     change r ∈ (pullback.fst f
-      (Spec.map (CommRingCat.ofHom (algebraMap k K)))).base ⁻¹' (T : Set X)
+      (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k K)))).base ⁻¹' (T : Set X)
     rw [hpre]
     exact hrW
-  have hrZ : (pullback.fst f (Spec.map (CommRingCat.ofHom (algebraMap k K)))) r ∈ Z.val := by
-    have hpoint : (pullback.fst f (Spec.map (CommRingCat.ofHom (algebraMap k K)))) r =
-        e (Spec.map (CommRingCat.ofHom (algebraMap k K)) (IsLocalRing.closedPoint K)) := by
+  have hrZ : (pullback.fst f (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k K)))) r ∈ Z.val := by
+    have hpoint : (pullback.fst f (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k K)))) r =
+        e (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k K)) (IsLocalRing.closedPoint K)) := by
       change (e' ≫ pullback.fst f
-        (Spec.map (CommRingCat.ofHom (algebraMap k K)))) (IsLocalRing.closedPoint K) = _
+        (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k K)))) (IsLocalRing.closedPoint K) = _
       rw [he'fst]
       rfl
     rw [hpoint]
     exact heZ ⟨_, rfl⟩
   have hbase := existsUnique_irreducibleComponent_of_unique_minimalPrime_stalk
-    ((pullback.fst f (Spec.map (CommRingCat.ofHom (algebraMap k K)))) r)
+    ((pullback.fst f (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k K)))) r)
     (existsUnique_minimalPrime_stalk_of_flatMap
-      (pullback.fst f (Spec.map (CommRingCat.ofHom (algebraMap k K)))) r
+      (pullback.fst f (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k K)))) r
       (existsUnique_minimalPrime_stalk_of_irreducibleComponent r ⟨W, hrW, hW⟩))
   have hTZ : T = Z := hbase.unique hrT hrZ
   cases hTZ
@@ -819,12 +821,12 @@ private theorem geometricallyIrreducible_component_of_rationalPoint
 
 /-- A component through the identity is geometrically irreducible via the source or target. -/
 private theorem geometricallyIrreducible_component_of_identity
-    {S : Scheme.{u}} (G : GroupoidScheme S) (k : Type u) [Field k]
-    (hU : G.objects.left = Spec (.of k)) (Z : irreducibleComponents G.arrows.left)
+    {S : AlgebraicGeometry.Scheme.{u}} (G : GroupoidScheme S) (k : Type u) [Field k]
+    (hU : G.objects.left = AlgebraicGeometry.Spec (.of k)) (Z : irreducibleComponents G.arrows.left)
     (he : Set.range G.identity.left ⊆ (Z : Set G.arrows.left)) (m : G.arrows ⟶ G.objects)
     (hm : m = G.source ∨ m = G.target) (hid : G.identity ≫ m = 𝟙 _) :
-    GeometricallyIrreducible
-      ((Scheme.IdealSheafData.vanishingIdeal
+    AlgebraicGeometry.GeometricallyIrreducible
+      ((AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal
         (⟨Z.val, isClosed_of_mem_irreducibleComponents Z.val Z.property⟩ :
           Closeds G.arrows.left)).subschemeι ≫ m.left ≫ eqToHom hU) := by
   apply geometricallyIrreducible_component_of_rationalPoint k (SeparableClosure k)
@@ -844,11 +846,11 @@ irreducible over the field via the source morphism. -/
   sga "3 VIA 2.6.2" "more general",
   sga "3 VIA 2.6.5" "more general"]
 public theorem geometricallyIrreducible_irreducibleComponent_of_identity_source
-    {S : Scheme.{u}} (G : GroupoidScheme S) (k : Type u) [Field k]
-    (hU : G.objects.left = Spec (.of k)) (Z : irreducibleComponents G.arrows.left)
+    {S : AlgebraicGeometry.Scheme.{u}} (G : GroupoidScheme S) (k : Type u) [Field k]
+    (hU : G.objects.left = AlgebraicGeometry.Spec (.of k)) (Z : irreducibleComponents G.arrows.left)
     (he : Set.range G.identity.left ⊆ (Z : Set G.arrows.left)) :
-    GeometricallyIrreducible
-      ((Scheme.IdealSheafData.vanishingIdeal
+    AlgebraicGeometry.GeometricallyIrreducible
+      ((AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal
         (⟨Z.val, isClosed_of_mem_irreducibleComponents Z.val Z.property⟩ :
           Closeds G.arrows.left)).subschemeι ≫ G.source.left ≫ eqToHom hU) :=
   geometricallyIrreducible_component_of_identity G k hU Z he G.source (Or.inl rfl)
@@ -861,14 +863,15 @@ irreducible over the field via the target morphism. -/
   sga "3 VIA 2.6.2" "more general",
   sga "3 VIA 2.6.5" "more general"]
 public theorem geometricallyIrreducible_irreducibleComponent_of_identity_target
-    {S : Scheme.{u}} (G : GroupoidScheme S) (k : Type u) [Field k]
-    (hU : G.objects.left = Spec (.of k)) (Z : irreducibleComponents G.arrows.left)
+    {S : AlgebraicGeometry.Scheme.{u}} (G : GroupoidScheme S) (k : Type u) [Field k]
+    (hU : G.objects.left = AlgebraicGeometry.Spec (.of k)) (Z : irreducibleComponents G.arrows.left)
     (he : Set.range G.identity.left ⊆ (Z : Set G.arrows.left)) :
-    GeometricallyIrreducible
-      ((Scheme.IdealSheafData.vanishingIdeal
+    AlgebraicGeometry.GeometricallyIrreducible
+      ((AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal
         (⟨Z.val, isClosed_of_mem_irreducibleComponents Z.val Z.property⟩ :
           Closeds G.arrows.left)).subschemeι ≫ G.target.left ≫ eqToHom hU) :=
   geometricallyIrreducible_component_of_identity G k hU Z he G.target (Or.inr rfl)
     G.target_identity
 
 end AlgebraicGeometry.GroupoidScheme
+end Stacks

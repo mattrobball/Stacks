@@ -83,7 +83,7 @@ degree zero the symmetric power is the structure sheaf. -/
 theorem exists_isFinite_presentation_symmetricPower {Y : RingedSpace.{u, u}}
     {M : _root_.SheafOfModules.{u} (structureSheafRing Y)}
     (q : M.Presentation) [hq : q.IsFinite]
-    (A : _root_.SheafOfModules.TensorExteriorSymmetricAlgebras
+    (A : TensorExteriorSymmetricAlgebras
       (Opens.grothendieckTopology Y.carrier) M) (n : ℕ) :
     ∃ p : (A.symmetricPower n).Presentation, p.IsFinite := by
   let _ : HasSheafify (Opens.grothendieckTopology Y.carrier) AddCommGrpCat.{u} := inferInstance
@@ -91,16 +91,16 @@ theorem exists_isFinite_presentation_symmetricPower {Y : RingedSpace.{u, u}}
     inferInstance
   rcases Nat.eq_zero_or_pos n with rfl | hn
   · exact ⟨presentationOfIso
-      ((_root_.SheafOfModules.symmetricPieceIso M A.symmetric A.symmetricGenerator
+      ((symmetricPieceIso M A.symmetric A.symmetricGenerator
         A.symmetric_isSymmetricAlgebra 0).symm ≪≫
-        _root_.SheafOfModules.sectionwiseSymmetricPieceZeroIso
+        sectionwiseSymmetricPieceZeroIso
           (Opens.grothendieckTopology Y.carrier) (𝟙 Y.sheaf.obj) M.val).symm presentationUnit,
       inferInstance⟩
   · obtain ⟨T, ιJ, ιK, hJ, hK, -, -, hT₃, hex, hepi, ⟨e₁⟩, ⟨e₂⟩⟩ :=
       exists_free_symmetricPower_presentation
-        (S := ShortComplex.mk q.relationsHom q.generators.π q.relationsHom_comp_π)
-        (ShortComplex.exact_of_g_is_cokernel _ q.isColimitRelationsHom) q.generators.epi
-        (_root_.SheafOfModules.ringedSpaceAlgebras Y _) A
+        (S := ShortComplex.mk (SheafOfModules.Presentation.relationsHom q) q.generators.π (SheafOfModules.Presentation.relationsHom_comp_π q))
+        (ShortComplex.exact_of_g_is_cokernel _ (SheafOfModules.Presentation.isColimitRelationsHom q)) q.generators.epi
+        (ringedSpaceAlgebras Y _) A
         q.relations.I q.generators.I (Iso.refl _) (Iso.refl _) n hn
     have := hepi
     have : Finite ιJ := hJ inferInstance inferInstance
@@ -115,7 +115,7 @@ section Over
 
 variable {X : RingedSpace.{u, u}} (U : Opens X.carrier)
   (F : _root_.SheafOfModules.{u} (structureSheafRing X))
-  (A : _root_.SheafOfModules.TensorExteriorSymmetricAlgebras
+  (A : TensorExteriorSymmetricAlgebras
     (Opens.grothendieckTopology X.carrier) F)
 
 /-- **A finite presentation of `F` over an open presents every symmetric power of `F` finitely
@@ -125,7 +125,7 @@ over that same open.** This is the finite refinement of
 theorem exists_isFinite_presentation_symmetricPower_over
     (p : (F.over U).Presentation) [hp : p.IsFinite] (n : ℕ) :
     ∃ r : ((A.symmetricPower n).over U).Presentation, r.IsFinite := by
-  have hB := _root_.SheafOfModules.isSymmetricAlgebra_sectionwiseSymmetricAlgebra_val
+  have hB := isSymmetricAlgebra_sectionwiseSymmetricAlgebra_val
     (J := (Opens.grothendieckTopology X.carrier).over U) (Osharp := X.sheaf.over U) (F.over U)
   obtain ⟨q, hq⟩ := exists_isFinite_presentation_symmetricPower
     (p.map (openSubspaceEquiv U).functor
@@ -151,7 +151,7 @@ section Conclusions
 
 variable {X : RingedSpace.{u, u}}
   (F : _root_.SheafOfModules.{u} (structureSheafRing X))
-  (A : _root_.SheafOfModules.TensorExteriorSymmetricAlgebras
+  (A : TensorExteriorSymmetricAlgebras
     (Opens.grothendieckTopology X.carrier) F)
 
 /-- **Each symmetric power of a sheaf of modules of finite presentation on a ringed space is of

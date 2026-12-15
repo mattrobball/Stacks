@@ -55,6 +55,7 @@ subgroup.
 
 @[expose] public section
 
+namespace Stacks
 open scoped Pointwise
 
 add_to_stacks 0BRI Algebra.IsInvariant.exists_smul_of_under_eq
@@ -168,7 +169,7 @@ private lemma normal_of_profinite
     rw [← Algebra.smul_def, h, map_mul, mul_div_cancel_left₀ _ (by simpa using hy),
       aeval_map_algebraMap, aeval_algebraMap_apply, aeval_map_algebraMap,
       aeval_algebraMap_apply, h_eval_aeval, map_zero, map_zero]
-  refine .of_dvd ?_ ?_ (map_dvd (algebraMap K L) (minpoly.dvd K d h_eval'))
+  refine .of_dvd ?_ ?_ (Polynomial.map_dvd (algebraMap K L) (minpoly.dvd K d h_eval'))
   · simp_rw [q, map_comp, Polynomial.map_mul, map_C, map_X]
     refine .comp_of_degree_le_one ?_ (degree_C_mul_X_le _)
     rw [Polynomial.map_map, Polynomial.map_map, comm₁, RingHom.comp_assoc, comm₂,
@@ -252,6 +253,7 @@ private lemma exists_residueAlgEquiv_of_profinite
 end Profinite
 
 namespace IsIntegralClosure
+open scoped _root_.IsIntegralClosure
 
 section Galois
 
@@ -569,3 +571,4 @@ theorem image_stabilizer_and_inertia_restrictNormalHom
 end Tower
 
 end IsIntegralClosure
+end Stacks

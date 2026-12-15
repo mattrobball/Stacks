@@ -32,15 +32,17 @@ in the essential image of `a_Y⁻¹` as soon as `j_{big,fppf}⁻¹H` lies in tha
 * [Stacks Project, Tag 0DGL](https://stacks.math.columbia.edu/tag/0DGL)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.BigFppfSpaceSite
+open scoped _root_.AlgebraicGeometry
 
-variable {S : Scheme.{u}} (T : BigFppfSpaceSite S) (E : BigEtaleSpaceSite S)
+variable {S : AlgebraicGeometry.Scheme.{u}} (T : BigFppfSpaceSite S) (E : BigEtaleSpaceSite S)
   (h : T.schemeSite = E.fppfSite)
 
 /-- **`a_{V,*}` of a restriction along an étale `j : V ⟶ Y`, on sections.** If `a_{Y,*}φ` is an
@@ -139,7 +141,7 @@ theorem generate_singleton_mem_topology_of_isEtale {V Y : T.Spaces} (j : V ⟶ Y
     T.covering_representative _ (Space.isFppfCovering_of_isEtaleCovering _ _ _ hEt)
   change Y = Y₁ at hU
   subst hU
-  have hpres := PreZeroHypercover.presieve₀_eq_of_combinatoriallyEquivalent hCE
+  have hpres := CategoryTheory.PreZeroHypercover.presieve₀_eq_of_combinatoriallyEquivalent hCE
   have hpre : E₁.presieve₀ ∈ T.precoverage Y := ⟨E₁, rfl, hE₁⟩
   rw [← hpres, PreZeroHypercover.presieve₀_singleton] at hpre
   exact Precoverage.generate_mem_toGrothendieck hpre
@@ -174,3 +176,4 @@ theorem fppfToSmallEtale_essImage_of_isEtale_of_isSurjective
 end AlgebraicGeometry.BigFppfSpaceSite
 
 end
+end Stacks

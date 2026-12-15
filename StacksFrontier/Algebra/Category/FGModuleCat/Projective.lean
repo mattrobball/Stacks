@@ -32,6 +32,7 @@ consisting of modules in `Type v`; the finite free cover is then the one of
 with the explicit cover `Fin n → R` and therefore in the universe of `R`.
 -/
 
+namespace Stacks
 @[expose] public section
 
 open CategoryTheory
@@ -39,6 +40,7 @@ open CategoryTheory
 universe v u
 
 namespace FGModuleCat
+open scoped _root_.FGModuleCat
 
 variable {R : Type u} [CommRing R]
 
@@ -88,3 +90,4 @@ instance preservesProjectiveObjects_forget₂ :
 end FGModuleCat
 
 end
+end Stacks

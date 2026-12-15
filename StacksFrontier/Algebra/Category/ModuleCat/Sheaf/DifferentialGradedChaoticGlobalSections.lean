@@ -179,14 +179,14 @@ instance : PreservesFiniteLimits (globalSections (C := C) R) := by
 
 section Derived
 
-open _root_.SheafOfModules _root_.SheafOfModules.DifferentialGradedModule
+open _root_.SheafOfModules _root_.Stacks.SheafOfModules.DifferentialGradedModule
 
-variable (ℬ : _root_.SheafOfModules.DifferentialGradedAlgebra.{u, u} (constRingSheaf (C := C) R))
+variable (ℬ : SheafOfModules.DifferentialGradedAlgebra.{u, u} (constRingSheaf (C := C) R))
 
 /-- The global sections of a right differential graded `ℬ`-module: the global sections functor
 applied degreewise to its underlying complex, `M ↦ Γ(M)`. -/
 def dgGlobalSections :
-    DifferentialGradedModule.{u, u, u} ℬ ⥤ CochainComplex (ModuleCat.{u} R) ℤ where
+    SheafOfModules.DifferentialGradedModule.{u, u, u} ℬ ⥤ CochainComplex (ModuleCat.{u} R) ℤ where
   obj M := ((globalSections R).mapHomologicalComplex _).obj M.complex
   map f := ((globalSections R).mapHomologicalComplex _).map f.toHomologicalComplex
   map_id M := ((globalSections R).mapHomologicalComplex _).map_id M.complex
@@ -196,14 +196,14 @@ def dgGlobalSections :
 /-- The global sections on the homotopy category: homotopic homomorphisms of right differential
 graded `ℬ`-modules have homotopic global sections. -/
 def homotopyGlobalSections :
-    HomotopyCategory.{u, u, u} ℬ ⥤ _root_.HomotopyCategory (ModuleCat.{u} R) (ComplexShape.up ℤ) :=
+    SheafOfModules.DifferentialGradedModule.HomotopyCategory.{u, u, u} ℬ ⥤ _root_.HomotopyCategory (ModuleCat.{u} R) (ComplexShape.up ℤ) :=
   CategoryTheory.Quotient.lift _ (dgGlobalSections R ℬ ⋙ _root_.HomotopyCategory.quotient _ _)
     fun _ _ _ _ ⟨h⟩ => _root_.HomotopyCategory.eq_of_homotopy _ _
       ((globalSections R).mapHomotopy h.toComplexHomotopy)
 
 /-- The global sections on the homotopy category lift the global sections of modules. -/
 theorem quotient_comp_homotopyGlobalSections :
-    DifferentialGradedModule.HomotopyCategory.quotient ℬ ⋙ homotopyGlobalSections R ℬ =
+    SheafOfModules.DifferentialGradedModule.HomotopyCategory.quotient ℬ ⋙ homotopyGlobalSections R ℬ =
       dgGlobalSections R ℬ ⋙ _root_.HomotopyCategory.quotient _ _ :=
   CategoryTheory.Quotient.lift_spec _ _ _
 
@@ -212,7 +212,7 @@ attribute [local instance] HasDerivedCategory.standard
 /-- The functor `K(Mod(ℬ, d)) ⥤ D(R)` whose right derived functor is the derived global sections:
 the global sections on the homotopy category followed by the localization. -/
 def derivedGlobalSectionsAux :
-    HomotopyCategory.{u, u, u} ℬ ⥤ DerivedCategory (ModuleCat.{u} R) :=
+    SheafOfModules.DifferentialGradedModule.HomotopyCategory.{u, u, u} ℬ ⥤ DerivedCategory (ModuleCat.{u} R) :=
   homotopyGlobalSections R ℬ ⋙ DerivedCategory.Qh
 
 attribute [local instance] Stacks.SheafOfModules.botWEqualsLocallyBijective
@@ -240,19 +240,19 @@ theorem isRightDerivedFunctor_derivedGlobalSections :
 
 /-- The comparison map of the derived global sections is invertible at a graded injective
 K-injective module. -/
-theorem isIso_derivedGlobalSectionsUnit_app {I : DifferentialGradedModule.{u, u, u} ℬ}
+theorem isIso_derivedGlobalSectionsUnit_app {I : SheafOfModules.DifferentialGradedModule.{u, u, u} ℬ}
     (hI : IsDGInjective I) :
     IsIso ((derivedGlobalSectionsUnit R ℬ).app
-      ((DifferentialGradedModule.HomotopyCategory.quotient ℬ).obj I)) :=
+      ((SheafOfModules.DifferentialGradedModule.HomotopyCategory.quotient ℬ).obj I)) :=
   isIso_rigidRightDerivedExtensionUnit_app.{u, u, u} (X := constRingedSite C R) (A := ℬ)
     (derivedGlobalSectionsAux R ℬ) hI
 
 /-- At a graded injective K-injective module `I` the derived global sections are the class of the
 complex of global sections `Γ(I)`. -/
-theorem derivedGlobalSections_obj_of_isDGInjective {I : DifferentialGradedModule.{u, u, u} ℬ}
+theorem derivedGlobalSections_obj_of_isDGInjective {I : SheafOfModules.DifferentialGradedModule.{u, u, u} ℬ}
     (hI : IsDGInjective I) :
     (derivedGlobalSections R ℬ).obj ((toDerivedCategory.{u, u, u} ℬ).obj
-        ((DifferentialGradedModule.HomotopyCategory.quotient ℬ).obj I)) =
+        ((SheafOfModules.DifferentialGradedModule.HomotopyCategory.quotient ℬ).obj I)) =
       DerivedCategory.Qh.obj ((_root_.HomotopyCategory.quotient _ _).obj
         ((dgGlobalSections R ℬ).obj I)) :=
   rigidRightDerivedExtension_obj_of_isDGInjective.{u, u, u} (X := constRingedSite C R) (A := ℬ)

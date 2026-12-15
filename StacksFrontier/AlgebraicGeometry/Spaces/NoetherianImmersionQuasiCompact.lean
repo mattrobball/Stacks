@@ -51,15 +51,17 @@ locally Noetherian `V` itself as target.
 * [Stacks Project, Tag 0CPM](https://stacks.math.columbia.edu/tag/0CPM)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **An immersion of algebraic spaces over `S` into a locally Noetherian scheme of the site is
 quasi-compact.** Immersions are the ones of Stacks 02YU, part (5), and quasi-compactness of a
@@ -71,9 +73,9 @@ whose underlying morphism of schemes is an immersion into a locally Noetherian s
 quasi-compact. -/
 theorem isQuasiCompact_of_isImmersion_yoneda {F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
     {V : BigFppfOver B S hS} {f : F ⟶ yoneda.obj V} (hf : IsImmersion B S hS f)
-    (hV : IsLocallyNoetherian ((BigFppfOver.toScheme B S hS).obj V)) :
+    (hV : AlgebraicGeometry.IsLocallyNoetherian ((BigFppfOver.toScheme B S hS).obj V)) :
     IsQuasiCompact B S hS f := by
-  have : IsLocallyNoetherian ((BigFppfOver.toScheme B S hS).obj V) := hV
+  have : AlgebraicGeometry.IsLocallyNoetherian ((BigFppfOver.toScheme B S hS).obj V) := hV
   have : _root_.AlgebraicGeometry.IsImmersion
       ((BigFppfOver.toScheme B S hS).map (hf.rep.snd (𝟙 (yoneda.obj V)))) :=
     hf.property_snd (𝟙 _)
@@ -84,3 +86,4 @@ theorem isQuasiCompact_of_isImmersion_yoneda {F : (BigFppfOver B S hS)ᵒᵖ ⥤
 end AlgebraicGeometry.Space
 
 end
+end Stacks

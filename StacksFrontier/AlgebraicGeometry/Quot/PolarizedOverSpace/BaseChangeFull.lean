@@ -39,9 +39,10 @@ morphism at a time.
   `Z₀ ×_X Z₀`.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite Pseudofunctor.CoGrothendieck
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.Opposite Pseudofunctor.CoGrothendieck
 
 universe u
 
@@ -57,9 +58,10 @@ theorem CategoryTheory.Functor.map_inv_comp_eq_comp_map_inv {C D : Type*} [Categ
   exact e.symm
 
 namespace AlgebraicGeometry.PolarizedOverSpace
+open scoped _root_.AlgebraicGeometry
 
 attribute [local implicit_reducible] Stack.fibredCategory BasedCategory.ofFunctor schemeSpace
-  Functor.toPseudofunctor' pseudofunctorOfIsLocallyDiscrete typeToGrpd Grpd.forgetToCat
+  Functor.toPseudofunctor' pseudofunctorOfIsLocallyDiscrete CategoryTheory.typeToGrpd Grpd.forgetToCat
   MorphismProperty
 
 variable {B : BigFppfSite.{u}}
@@ -250,21 +252,21 @@ proved object by object and morphism by morphism: the two functors agree only af
 and comparing them as functors would unfold the composition of the Grothendieck construction. -/
 theorem baseChangeRepresented_comp_inclusion :
     (baseChangeRepresented ξ).toFunctor ⋙ representedPolarizedInclusion (B := B) =
-      Comma.liftConst (R := forget (Space.modulesPseudofunctor B integerBase (hZ B)))
+      CategoryTheory.Comma.liftConst (R := Pseudofunctor.CoGrothendieck.forget (Space.modulesPseudofunctor B integerBase (hZ B)))
         (fibreArrowFunctor ξ) ((familyPair B T).obj ξ) (fibreSpaceMap ξ)
         (fibreSpaceMap_naturality ξ) ⋙
-      inverseImage (Space.modulesPseudofunctor B integerBase (hZ B)) (arrowSpace B) :=
+      CategoryTheory.Pseudofunctor.CoGrothendieck.inverseImage (Space.modulesPseudofunctor B integerBase (hZ B)) (arrowSpace B) :=
   Functor.hext (fun _ => rfl) (fun _ _ _ => HEq.rfl)
 
 /-- **`η` as a natural transformation of the families of inverse images.** -/
 def fullTheta :=
-  NatTrans.transportOfEq (baseChangeRepresented_comp_inclusion ξ)
+  CategoryTheory.NatTrans.transportOfEq (baseChangeRepresented_comp_inclusion ξ)
     (baseChangeRepresented_comp_inclusion ξ')
     (Functor.whiskerRight η.toNatTrans (representedPolarizedInclusion (B := B)))
 
 /-- The components of `fullTheta η` are those of `η`. -/
 theorem fullTheta_app (a : (Points T).obj) : (fullTheta η).app a = (η.app a).hom.hom :=
-  eq_of_heq (NatTrans.transportOfEq_app_heq _ _ _ a)
+  eq_of_heq (CategoryTheory.NatTrans.transportOfEq_app_heq _ _ _ a)
 
 /-- The morphism of algebraic spaces `X ⟶ X'` underlying `η` (Stacks 0E93). -/
 abbrev fullMap : ((familyPair B T).obj ξ).base ⟶ ((familyPair B T).obj ξ').base :=
@@ -367,3 +369,4 @@ end Pair
 end AlgebraicGeometry.PolarizedOverSpace
 
 end
+end Stacks

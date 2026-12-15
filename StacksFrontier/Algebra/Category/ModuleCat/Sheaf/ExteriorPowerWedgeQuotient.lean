@@ -38,10 +38,10 @@ namespace Stacks.SheafOfModules.WedgeQuotient
 open Stacks.SheafOfModules.TopWedge
 
 variable {X : TopCat.{u}} {Osharp : Sheaf (Opens.grothendieckTopology ↥X) CommRingCat.{u}}
-  {E' E E'' : _root_.SheafOfModules.{u} (toRingCat (Opens.grothendieckTopology ↥X) Osharp)}
-  (A' : _root_.SheafOfModules.TensorExteriorSymmetricAlgebras
+  {E' E E'' : _root_.SheafOfModules.{u} (CategoryTheory.Sheaf.toRingCat (Opens.grothendieckTopology ↥X) Osharp)}
+  (A' : TensorExteriorSymmetricAlgebras
     (Opens.grothendieckTopology ↥X) E')
-  (A : _root_.SheafOfModules.TensorExteriorSymmetricAlgebras
+  (A : TensorExteriorSymmetricAlgebras
     (Opens.grothendieckTopology ↥X) E)
   (f : E' ⟶ E)
 
@@ -60,7 +60,7 @@ noncomputable def wedgeQuotientMap (r : ℕ) :
 
 /-- Tensoring on the left with `F` and applying it to a pure tensor. -/
 private theorem tensorSheafRight_map_unit {F G G' : _root_.SheafOfModules.{u}
-    (toRingCat (Opens.grothendieckTopology ↥X) Osharp)} (φ : G ⟶ G') (V : (Opens ↥X)ᵒᵖ)
+    (CategoryTheory.Sheaf.toRingCat (Opens.grothendieckTopology ↥X) Osharp)} (φ : G ⟶ G') (V : (Opens ↥X)ᵒᵖ)
     (x : F.val.obj V) (y : G.val.obj V) :
     (((Tensor.sheafTensor.{_, _, _, u, u} Osharp).obj F).map φ).val.app V
         ((PresheafOfModules.tensorSheafUnit F G).app V (x ⊗ₜ y)) =
@@ -81,13 +81,13 @@ theorem wedgeQuotientMap_unit (r : ℕ) (V : (Opens ↥X)ᵒᵖ) (ω : (A'.exter
       (cokernel.π (extPowMap A' A f (r + 1))).val.app V
         ((A.exterior.mul (r : ℤ) 1).app V (((extHom A' A f).app (r : ℤ)).val.app V ω)
           (A.exteriorGenerator.val.app V e)) := by
-  refine Eq.trans (_root_.SheafOfModules.comp_val_app_apply
+  refine Eq.trans (Root.SheafOfModules.comp_val_app_apply
     (((Tensor.sheafTensor.{_, _, _, u, u} Osharp).obj (A'.exteriorPower r)).map A.exteriorGenerator)
     (wedgeHom A' A f r 1 ≫ cokernel.π (extPowMap A' A f (r + 1))) V _) ?_
   have mapUnit := tensorSheafRight_map_unit (F := A'.exteriorPower r) A.exteriorGenerator V ω e
   refine Eq.trans (congrArg (fun y => (wedgeHom A' A f r 1 ≫
       cokernel.π (extPowMap A' A f (r + 1))).val.app V y) mapUnit) ?_
-  refine Eq.trans (_root_.SheafOfModules.comp_val_app_apply (wedgeHom A' A f r 1)
+  refine Eq.trans (Root.SheafOfModules.comp_val_app_apply (wedgeHom A' A f r 1)
     (cokernel.π (extPowMap A' A f (r + 1))) V _) ?_
   exact congrArg _ (wedgeHom_unit A' A f r 1 V ω _)
 
@@ -97,7 +97,7 @@ theorem tensorLeftMap_comp_wedgeQuotientMap (r : ℕ) :
       wedgeQuotientMap A' A f r = 0 := by
   refine PresheafOfModules.tensorSheaf_hom_ext (J := Opens.grothendieckTopology ↥X)
     (Osharp := Osharp) fun V ω a => ?_
-  refine Eq.trans (_root_.SheafOfModules.comp_val_app_apply _ _ V _) ?_
+  refine Eq.trans (Root.SheafOfModules.comp_val_app_apply _ _ V _) ?_
   have mapUnit := tensorSheafRight_map_unit (F := A'.exteriorPower r) f V ω a
   refine Eq.trans (congrArg (fun y => (wedgeQuotientMap A' A f r).val.app V y) mapUnit) ?_
   refine Eq.trans (wedgeQuotientMap_unit A' A f r V ω (f.val.app V a)) ?_
@@ -113,28 +113,28 @@ variable (g : E ⟶ E'') (hfg : f ≫ g = 0) (hS : (ShortComplex.mk f g hfg).Exa
 exact. -/
 noncomputable def tensorCokernelIsColimit (r : ℕ) :
     IsColimit (@CokernelCofork.map _ _ _ _ _ _ _ _ _ (CokernelCofork.ofπ g hfg)
-      (show _root_.SheafOfModules.{u} (toRingCat (Opens.grothendieckTopology ↥X) Osharp) ⥤
-          _root_.SheafOfModules.{u} (toRingCat (Opens.grothendieckTopology ↥X) Osharp) from
+      (show _root_.SheafOfModules.{u} (CategoryTheory.Sheaf.toRingCat (Opens.grothendieckTopology ↥X) Osharp) ⥤
+          _root_.SheafOfModules.{u} (CategoryTheory.Sheaf.toRingCat (Opens.grothendieckTopology ↥X) Osharp) from
         (Tensor.sheafTensor.{_, _, _, u, u} Osharp).obj (A'.exteriorPower r))
       (Stacks.SheafOfModules.TensorLocalProperties.preservesZeroMorphisms_tensorSheafRight
         (Opens.grothendieckTopology ↥X) Osharp (A'.exteriorPower r))) := by
-  letI : (show _root_.SheafOfModules.{u} (toRingCat (Opens.grothendieckTopology ↥X) Osharp) ⥤
-          _root_.SheafOfModules.{u} (toRingCat (Opens.grothendieckTopology ↥X) Osharp) from
+  letI : (show _root_.SheafOfModules.{u} (CategoryTheory.Sheaf.toRingCat (Opens.grothendieckTopology ↥X) Osharp) ⥤
+          _root_.SheafOfModules.{u} (CategoryTheory.Sheaf.toRingCat (Opens.grothendieckTopology ↥X) Osharp) from
         (Tensor.sheafTensor.{_, _, _, u, u} Osharp).obj
           (A'.exteriorPower r)).PreservesZeroMorphisms :=
     Stacks.SheafOfModules.TensorLocalProperties.preservesZeroMorphisms_tensorSheafRight
       (Opens.grothendieckTopology ↥X) Osharp (A'.exteriorPower r)
   letI : ∀ {P Q : _root_.SheafOfModules.{u}
-        (toRingCat (Opens.grothendieckTopology ↥X) Osharp)} (h h' : P ⟶ Q),
+        (CategoryTheory.Sheaf.toRingCat (Opens.grothendieckTopology ↥X) Osharp)} (h h' : P ⟶ Q),
       PreservesColimit (parallelPair h h')
-      (show _root_.SheafOfModules.{u} (toRingCat (Opens.grothendieckTopology ↥X) Osharp) ⥤
-          _root_.SheafOfModules.{u} (toRingCat (Opens.grothendieckTopology ↥X) Osharp) from
+      (show _root_.SheafOfModules.{u} (CategoryTheory.Sheaf.toRingCat (Opens.grothendieckTopology ↥X) Osharp) ⥤
+          _root_.SheafOfModules.{u} (CategoryTheory.Sheaf.toRingCat (Opens.grothendieckTopology ↥X) Osharp) from
         (Tensor.sheafTensor.{_, _, _, u, u} Osharp).obj (A'.exteriorPower r)) := fun h h' =>
     Stacks.SheafOfModules.TensorLocalProperties.preservesColimit_parallelPair_tensorSheafRight
       (Opens.grothendieckTopology ↥X) Osharp (A'.exteriorPower r) h h'
   exact CokernelCofork.mapIsColimit _ hS.gIsCokernel
-    (show _root_.SheafOfModules.{u} (toRingCat (Opens.grothendieckTopology ↥X) Osharp) ⥤
-          _root_.SheafOfModules.{u} (toRingCat (Opens.grothendieckTopology ↥X) Osharp) from
+    (show _root_.SheafOfModules.{u} (CategoryTheory.Sheaf.toRingCat (Opens.grothendieckTopology ↥X) Osharp) ⥤
+          _root_.SheafOfModules.{u} (CategoryTheory.Sheaf.toRingCat (Opens.grothendieckTopology ↥X) Osharp) from
         (Tensor.sheafTensor.{_, _, _, u, u} Osharp).obj (A'.exteriorPower r))
 
 /-- **The comparison `⋀ʳ E' ⊗ E'' ⟶ ⋀ʳ⁺¹ E / ⋀ʳ⁺¹ E'`**: the descent of the wedge-and-project

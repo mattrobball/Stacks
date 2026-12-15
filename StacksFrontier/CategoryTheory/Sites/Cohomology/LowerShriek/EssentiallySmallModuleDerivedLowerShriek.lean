@@ -47,7 +47,7 @@ All names below are in the namespace `Stacks.Cohomology.DerivedLowerShriek`.
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits Opposite
-open StacksDraft.UnboundedLeftDerivedFunctor
+open _root_.Stacks.StacksDraft.UnboundedLeftDerivedFunctor
 
 universe w t t' v₁ u₁ v₂ u₂
 
@@ -182,7 +182,7 @@ theorem isLeftDerivedFunctor_totalLeftDerivedLowerShriek_comp
       (sourceQuasiIso J K f O) := by
   have := hasExactColimitsOfShape_nat (inverseImageRing J K f O)
   have := hasExactColimitsOfShape_nat O
-  exact Functor.isLeftDerivedFunctor_comp_of_acyclic_mapHomologicalComplex
+  exact CategoryTheory.Functor.isLeftDerivedFunctor_comp_of_acyclic_mapHomologicalComplex
     (lowerShriekModules J K f O) (IsSumOfExtensionByZeroUnits (inverseImageRing J K f O))
     (fun _ _ => isSumOfExtensionByZeroUnits_biprod _)
     (exists_epi_isSumOfExtensionByZeroUnits_of_essentiallySmall _) hFP

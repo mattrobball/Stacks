@@ -73,7 +73,7 @@ variable {R : Type u} [CommRing R] {S : ShortComplex (ModuleCat.{u} R)}
 noncomputable def TorδSecond (hS : S.ShortExact) (M : ModuleCat.{u} R) (n : ℕ) :
     ((Tor (ModuleCat.{u} R) (n + 1)).obj M).obj S.X₃ ⟶
       ((Tor (ModuleCat.{u} R) n).obj M).obj S.X₁ :=
-  ((tensoringLeft (ModuleCat.{u} R)).obj M).leftDerivedδ hS n
+  (CategoryTheory.Functor.leftDerivedδ ((tensoringLeft (ModuleCat.{u} R)).obj M) hS n)
 
 open ComposableArrows in
 /-- The long exact sequence of `Tor_•(M, -)` in the derived variable: for a short exact sequence
@@ -86,16 +86,16 @@ theorem Tor_composableArrows_exact_second (hS : S.ShortExact) (M : ModuleCat.{u}
       (((Tor (ModuleCat.{u} R) n).obj M).map S.f)
       (((Tor (ModuleCat.{u} R) n).obj M).map S.g)).Exact :=
   exact_of_δ₀
-    ((((tensoringLeft (ModuleCat.{u} R)).obj M).leftDerived_exact hS
-      (n + 1)).exact_toComposableArrows)
+    (((CategoryTheory.Functor.leftDerived_exact ((tensoringLeft (ModuleCat.{u} R)).obj M) hS
+      (n + 1))).exact_toComposableArrows)
     (exact_of_δ₀
-      ((((tensoringLeft (ModuleCat.{u} R)).obj M).leftDerived_exact_δ₁ hS
-        n).exact_toComposableArrows)
+      (((CategoryTheory.Functor.leftDerived_exact_δ₁ ((tensoringLeft (ModuleCat.{u} R)).obj M) hS
+        n)).exact_toComposableArrows)
       (exact_of_δ₀
-        ((((tensoringLeft (ModuleCat.{u} R)).obj M).leftDerived_exact_δ₂ hS
-          n).exact_toComposableArrows)
-        ((((tensoringLeft (ModuleCat.{u} R)).obj M).leftDerived_exact hS
-          n).exact_toComposableArrows)))
+        (((CategoryTheory.Functor.leftDerived_exact_δ₂ ((tensoringLeft (ModuleCat.{u} R)).obj M) hS
+          n)).exact_toComposableArrows)
+        (((CategoryTheory.Functor.leftDerived_exact ((tensoringLeft (ModuleCat.{u} R)).obj M) hS
+          n)).exact_toComposableArrows)))
 
 /-- The connecting morphism is an isomorphism as soon as both middle terms flanking it vanish. -/
 theorem isIso_TorδSecond (hS : S.ShortExact) (M : ModuleCat.{u} R) (n : ℕ)

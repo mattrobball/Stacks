@@ -45,15 +45,17 @@ operators.
 * [StacksProject 0H94](https://stacks.math.columbia.edu/tag/0H94)
 -/
 
+namespace Stacks
 @[expose] public section
 
 universe u v w x y
 
-open scoped TensorProduct
+open scoped _root_.TensorProduct
 
 /-! ### Principal parts under a formally étale extension -/
 
 namespace LinearMap.IsUniversalDifferentialOperatorOfOrderLE
+open scoped _root_.LinearMap
 
 /-! #### Generalities on differential operators of finite order -/
 
@@ -64,7 +66,7 @@ variable {R S M N N₂ : Type*} [CommRing R] [CommRing S] [Algebra R S] [AddComm
   [IsScalarTower R S N] [AddCommGroup N₂] [Module R N₂] [Module S N₂] [IsScalarTower R S N₂]
 
 /-- An operator of order at most `0` is an `S`-linear map; this is that map. -/
-private def toLinearMapOfOrderZero {D : M →ₗ[R] N} (hD : D.IsDifferentialOperatorOfOrderLE S 0) :
+private def toLinearMapOfOrderZero {D : M →ₗ[R] N} (hD : (IsDifferentialOperatorOfOrderLE (operatorMap := D) S 0)) :
     M →ₗ[S] N where
   toFun := D
   map_add' := D.map_add
@@ -72,8 +74,8 @@ private def toLinearMapOfOrderZero {D : M →ₗ[R] N} (hD : D.IsDifferentialOpe
 
 /-- Postcomposition with an `S`-linear map preserves the order of a differential operator. -/
 private lemma orderLE_postcomp (φ : N →ₗ[S] N₂) {k : ℕ} {D : M →ₗ[R] N}
-    (hD : D.IsDifferentialOperatorOfOrderLE S k) :
-    (φ.restrictScalars R ∘ₗ D).IsDifferentialOperatorOfOrderLE S k := by
+    (hD : (IsDifferentialOperatorOfOrderLE (operatorMap := D) S k)) :
+    (IsDifferentialOperatorOfOrderLE (operatorMap := (φ.restrictScalars R ∘ₗ D)) S k) := by
   induction k generalizing D with
   | zero => intro s m; simp [hD s m]
   | succ k ih =>
@@ -87,8 +89,8 @@ private lemma orderLE_postcomp (φ : N →ₗ[S] N₂) {k : ℕ} {D : M →ₗ[R
 /-- Precomposition with an `S`-linear map preserves the order of a differential operator. -/
 private lemma orderLE_precomp {M₂ : Type*} [AddCommGroup M₂] [Module R M₂] [Module S M₂]
     [IsScalarTower R S M₂] (ψ : M₂ →ₗ[S] M) {k : ℕ} {D : M →ₗ[R] N}
-    (hD : D.IsDifferentialOperatorOfOrderLE S k) :
-    (D ∘ₗ ψ.restrictScalars R).IsDifferentialOperatorOfOrderLE S k := by
+    (hD : (IsDifferentialOperatorOfOrderLE (operatorMap := D) S k)) :
+    (IsDifferentialOperatorOfOrderLE (operatorMap := (D ∘ₗ ψ.restrictScalars R)) S k) := by
   induction k generalizing D with
   | zero =>
     intro s m
@@ -104,8 +106,8 @@ private lemma orderLE_precomp {M₂ : Type*} [AddCommGroup M₂] [Module R M₂]
 
 /-- The order of a differential operator may be read off after an injective `S`-linear map. -/
 private lemma orderLE_of_injective {φ : N →ₗ[S] N₂} (hφ : Function.Injective φ) :
-    ∀ {k : ℕ} {D : M →ₗ[R] N}, (φ.restrictScalars R ∘ₗ D).IsDifferentialOperatorOfOrderLE S k →
-      D.IsDifferentialOperatorOfOrderLE S k := by
+    ∀ {k : ℕ} {D : M →ₗ[R] N}, (IsDifferentialOperatorOfOrderLE (operatorMap := (φ.restrictScalars R ∘ₗ D)) S k) →
+      (IsDifferentialOperatorOfOrderLE (operatorMap := D) S k) := by
   intro k
   induction k with
   | zero => intro D h s m; exact hφ (by simpa using h s m)
@@ -137,7 +139,7 @@ variable {R : Type u} {S : Type v} {M : Type w} {P : Type x} [CommRing R] [CommR
 
 /-- A universal differential operator generates its target over `S`. -/
 private lemma span_range_eq_top {k : ℕ} {D : M →ₗ[R] P}
-    (hD : D.IsUniversalDifferentialOperatorOfOrderLE S k) :
+    (hD : (IsUniversalDifferentialOperatorOfOrderLE (D := D) S k)) :
     Submodule.span S (Set.range D) = ⊤ := by
   set T := Submodule.span S (Set.range D)
   set u : (P ⧸ T) →ₗ[S] ULift.{max v w} (P ⧸ T) := ULift.moduleEquiv.symm.toLinearMap with hu
@@ -156,7 +158,7 @@ private lemma span_range_eq_top {k : ℕ} {D : M →ₗ[R] P}
 /-- Two `S`-linear maps out of the target of a universal differential operator agree as soon as
 they agree on the values of that operator. -/
 private lemma eq_of_comp_eq {k : ℕ} {D : M →ₗ[R] P}
-    (hD : D.IsUniversalDifferentialOperatorOfOrderLE S k) {N : Type y} [AddCommGroup N]
+    (hD : (IsUniversalDifferentialOperatorOfOrderLE (D := D) S k)) {N : Type y} [AddCommGroup N]
     [Module S N] {α β : P →ₗ[S] N} (h : ∀ m : M, α (D m) = β (D m)) : α = β := by
   refine LinearMap.ext_on (span_range_eq_top hD) ?_
   rintro p ⟨m, rfl⟩
@@ -165,9 +167,9 @@ private lemma eq_of_comp_eq {k : ℕ} {D : M →ₗ[R] P}
 /-- The universal property of a universal differential operator holds for test modules in every
 universe, not only in the one it quantifies over. -/
 private lemma existsUnique_comp_eq {k : ℕ} {D : M →ₗ[R] P}
-    (hD : D.IsUniversalDifferentialOperatorOfOrderLE S k) {N : Type y} [AddCommGroup N]
+    (hD : (IsUniversalDifferentialOperatorOfOrderLE (D := D) S k)) {N : Type y} [AddCommGroup N]
     [Module R N] [Module S N] [IsScalarTower R S N] {E : M →ₗ[R] N}
-    (hE : E.IsDifferentialOperatorOfOrderLE S k) :
+    (hE : (IsDifferentialOperatorOfOrderLE (operatorMap := E) S k)) :
     ∃! α : P →ₗ[S] N, ∀ m : M, α (D m) = E m := by
   set β : (S ⊗[R] M) →ₗ[S] N := E.liftBaseChange S with hβ
   set K : Submodule S (S ⊗[R] M) := LinearMap.ker β with hK
@@ -183,7 +185,7 @@ private lemma existsUnique_comp_eq {k : ℕ} {D : M →ₗ[R] P}
   set Ebar : M →ₗ[R] ((S ⊗[R] M) ⧸ K) :=
     K.mkQ.restrictScalars R ∘ₗ TensorProduct.mk R S M 1 with hEbar
   have hιEbar : ι.restrictScalars R ∘ₗ Ebar = E := by ext m; exact hcomp m
-  have hEbarord : Ebar.IsDifferentialOperatorOfOrderLE S k := by
+  have hEbarord : (IsDifferentialOperatorOfOrderLE (operatorMap := Ebar) S k) := by
     refine orderLE_of_injective hιinj ?_
     rw [hιEbar]
     exact hE
@@ -251,7 +253,7 @@ private lemma rho_apply (k : ℕ) (s : S) :
 being `u 1`: indeed `u (class of (a ⊗ₜ b)) m = a • E (b • m)`, which is well defined precisely
 because `E` has order at most `k`. -/
 private theorem exists_jet_of_orderLE (k : ℕ) {E : M →ₗ[R] N}
-    (hE : E.IsDifferentialOperatorOfOrderLE S k) :
+    (hE : (IsDifferentialOperatorOfOrderLE (operatorMap := E) S k)) :
     ∃ u : ((S ⊗[R] S) ⧸ KaehlerDifferential.ideal R S ^ (k + 1)) →ₗ[S] (M →ₗ[R] N),
       (∀ (q : (S ⊗[R] S) ⧸ KaehlerDifferential.ideal R S ^ (k + 1)) (s : S) (m : M),
           u (q * rho R S k s) m = u q (s • m)) ∧
@@ -449,7 +451,7 @@ private lemma orderLE_opOfJet : ∀ {j : ℕ} (v : (S' ⊗[R] S') →ₗ[S'] (M 
     (hv : ∀ (q : S' ⊗[R] S') (s : S) (m : M),
       v (q * ((1 : S') ⊗ₜ[R] algebraMap S S' s)) m = v q (s • m)),
     (∀ q ∈ KaehlerDifferential.ideal R S' ^ (j + 1), v q = 0) →
-      (opOfJet v hv).IsDifferentialOperatorOfOrderLE S' j := by
+      (IsDifferentialOperatorOfOrderLE (operatorMap := (opOfJet v hv)) S' j) := by
   intro j
   induction j with
   | zero =>
@@ -504,15 +506,15 @@ omit [Algebra R S] [IsScalarTower R S S'] [Module S M'] [IsScalarTower S S' M']
 /-- If `S → S'` is formally unramified, an operator of finite order relative to `R → S'` which
 commutes with the scalars coming from `S` is already `S'`-linear. -/
 private lemma orderLE_zero_of_commSMul_algebraMap [Algebra.FormallyUnramified S S'] :
-    ∀ {k : ℕ} {F : M' →ₗ[R] N}, F.IsDifferentialOperatorOfOrderLE S' k →
+    ∀ {k : ℕ} {F : M' →ₗ[R] N}, (IsDifferentialOperatorOfOrderLE (operatorMap := F) S' k) →
       (∀ s : S, commSMul F (algebraMap S S' s) = 0) →
-      F.IsDifferentialOperatorOfOrderLE S' 0 := by
+      (IsDifferentialOperatorOfOrderLE (operatorMap := F) S' 0) := by
   intro k
   induction k with
   | zero => intro F hF _; exact hF
   | succ k ih =>
     intro F hF h0
-    have hcomm : ∀ s' : S', (commSMul F s').IsDifferentialOperatorOfOrderLE S' 0 := by
+    have hcomm : ∀ s' : S', (IsDifferentialOperatorOfOrderLE (operatorMap := (commSMul F s')) S' 0) := by
       intro s'
       refine ih (hF s') fun s => ?_
       rw [commSMul_commSMul_comm, h0 s, commSMul_zero_left]
@@ -563,10 +565,10 @@ omit [Algebra R S] [Module R M] [IsScalarTower R S M] [IsScalarTower R S S']
 order relative to `R → S'` vanishing on the image of `M` in the base change `M'` is zero. -/
 private lemma eq_zero_of_orderLE_of_comp_eq_zero [Algebra.FormallyUnramified S S']
     {f : M →ₗ[S] M'} (hf : IsBaseChange S' f) :
-    ∀ {k : ℕ} {F : M' →ₗ[R] N}, F.IsDifferentialOperatorOfOrderLE S' k →
+    ∀ {k : ℕ} {F : M' →ₗ[R] N}, (IsDifferentialOperatorOfOrderLE (operatorMap := F) S' k) →
       (∀ m : M, F (f m) = 0) → F = 0 := by
   have hspan : Submodule.span S' (Set.range f) = ⊤ := IsBaseChange.span_range_eq_top hf
-  have base : ∀ {F : M' →ₗ[R] N}, F.IsDifferentialOperatorOfOrderLE S' 0 →
+  have base : ∀ {F : M' →ₗ[R] N}, (IsDifferentialOperatorOfOrderLE (operatorMap := F) S' 0) →
       (∀ m : M, F (f m) = 0) → F = 0 := by
     intro F hF h0
     have hz : toLinearMapOfOrderZero hF = 0 := by
@@ -595,7 +597,7 @@ private theorem exists_extension_of_jet [Algebra.FormallyEtale S S'] {f : M →�
     (u : ((S ⊗[R] S) ⧸ KaehlerDifferential.ideal R S ^ (k + 1)) →ₗ[S] (M →ₗ[R] N))
     (hu : ∀ (q : (S ⊗[R] S) ⧸ KaehlerDifferential.ideal R S ^ (k + 1)) (s : S) (m : M),
       u (q * rho R S k s) m = u q (s • m)) :
-    ∃ E' : M' →ₗ[R] N, E'.IsDifferentialOperatorOfOrderLE S' k ∧ ∀ m : M, E' (f m) = u 1 m := by
+    ∃ E' : M' →ₗ[R] N, (IsDifferentialOperatorOfOrderLE (operatorMap := E') S' k) ∧ ∀ m : M, E' (f m) = u 1 m := by
   have hcomap : KaehlerDifferential.ideal R S ^ (k + 1) ≤ Ideal.comap
       (diagonalMap (R := R) (S' := S')) (KaehlerDifferential.ideal R S' ^ (k + 1)) := by
     rw [← Ideal.map_le_iff_le_comap, Ideal.map_pow]
@@ -661,8 +663,8 @@ operator `E : M → N` of order at most `k` relative to `R → S`, with values i
 extends to a differential operator `M' → N` of order at most `k` relative to `R → S'`. -/
 private theorem exists_extension [Algebra.FormallyEtale S S'] {f : M →ₗ[S] M'}
     (hf : IsBaseChange S' f) (k : ℕ) {E : M →ₗ[R] N}
-    (hE : E.IsDifferentialOperatorOfOrderLE S k) :
-    ∃ E' : M' →ₗ[R] N, E'.IsDifferentialOperatorOfOrderLE S' k ∧ ∀ m : M, E' (f m) = E m := by
+    (hE : (IsDifferentialOperatorOfOrderLE (operatorMap := E) S k)) :
+    ∃ E' : M' →ₗ[R] N, (IsDifferentialOperatorOfOrderLE (operatorMap := E') S' k) ∧ ∀ m : M, E' (f m) = E m := by
   obtain ⟨u, hu, hu1⟩ := exists_jet_of_orderLE k hE
   obtain ⟨E', hord, hcomp⟩ := exists_extension_of_jet hf k u hu
   exact ⟨E', hord, fun m => (hcomp m).trans (hu1 m)⟩
@@ -697,8 +699,8 @@ relative to `R → S` and let `(P', D')` be one of `M'` relative to `R → S'`. 
 map exists and is unique, by `existsUnique_isBaseChange_of_formallyEtale`; the complete statement
 of Stacks 0H94 is `baseChange_of_formallyEtale`. -/
 theorem isBaseChange_of_formallyEtale [Algebra.FormallyEtale S S'] (k : ℕ)
-    {D : M →ₗ[R] P} (hD : D.IsUniversalDifferentialOperatorOfOrderLE S k)
-    {D' : M' →ₗ[R] P'} (hD' : D'.IsUniversalDifferentialOperatorOfOrderLE S' k)
+    {D : M →ₗ[R] P} (hD : (IsUniversalDifferentialOperatorOfOrderLE (D := D) S k))
+    {D' : M' →ₗ[R] P'} (hD' : (IsUniversalDifferentialOperatorOfOrderLE (D := D') S' k))
     (f : M →ₗ[S] M') (hf : IsBaseChange S' f) (g : P →ₗ[S] P')
     (hg : ∀ m : M, g (D m) = D' (f m)) :
     IsBaseChange S' g := by
@@ -742,8 +744,8 @@ private lemma orderLE_of_orderLE_algebraMap {X Y : Type*} [AddCommGroup X] [Modu
     [Module S X] [Module S' X] [IsScalarTower R S X] [IsScalarTower R S' X] [IsScalarTower S S' X]
     [AddCommGroup Y] [Module R Y] [Module S Y] [Module S' Y] [IsScalarTower R S Y]
     [IsScalarTower R S' Y] [IsScalarTower S S' Y] :
-    ∀ {j : ℕ} {F : X →ₗ[R] Y}, F.IsDifferentialOperatorOfOrderLE S' j →
-      F.IsDifferentialOperatorOfOrderLE S j := by
+    ∀ {j : ℕ} {F : X →ₗ[R] Y}, (IsDifferentialOperatorOfOrderLE (operatorMap := F) S' j) →
+      (IsDifferentialOperatorOfOrderLE (operatorMap := F) S j) := by
   intro j
   induction j with
   | zero =>
@@ -761,8 +763,8 @@ private lemma orderLE_of_orderLE_algebraMap {X Y : Type*} [AddCommGroup X] [Modu
 /-- An operator of order at most `k` has order at most `k + n`. -/
 private lemma orderLE_add_right {X Y : Type*} [AddCommGroup X] [Module R X] [Module S' X]
     [IsScalarTower R S' X] [AddCommGroup Y] [Module R Y] [Module S' Y] [IsScalarTower R S' Y]
-    {k : ℕ} {F : X →ₗ[R] Y} (hF : F.IsDifferentialOperatorOfOrderLE S' k) :
-    ∀ n : ℕ, F.IsDifferentialOperatorOfOrderLE S' (k + n)
+    {k : ℕ} {F : X →ₗ[R] Y} (hF : (IsDifferentialOperatorOfOrderLE (operatorMap := F) S' k)) :
+    ∀ n : ℕ, (IsDifferentialOperatorOfOrderLE (operatorMap := F) S' (k + n))
   | 0 => hF
   | n + 1 => isDifferentialOperatorOfOrderLE_succ (orderLE_add_right hF n)
 
@@ -770,8 +772,8 @@ private lemma orderLE_add_right {X Y : Type*} [AddCommGroup X] [Module R X] [Mod
 `isBaseChange_of_formallyEtale`, there is a unique `S`-linear map `g : P → P'` with
 `g ∘ D = D' ∘ f`, and it exhibits `P'` as the base change of `P` along `S → S'`. -/
 theorem existsUnique_isBaseChange_of_formallyEtale [Algebra.FormallyEtale S S'] (k : ℕ)
-    {D : M →ₗ[R] P} (hD : D.IsUniversalDifferentialOperatorOfOrderLE S k)
-    {D' : M' →ₗ[R] P'} (hD' : D'.IsUniversalDifferentialOperatorOfOrderLE S' k)
+    {D : M →ₗ[R] P} (hD : (IsUniversalDifferentialOperatorOfOrderLE (D := D) S k))
+    {D' : M' →ₗ[R] P'} (hD' : (IsUniversalDifferentialOperatorOfOrderLE (D := D') S' k))
     (f : M →ₗ[S] M') (hf : IsBaseChange S' f) :
     ∃ g : P →ₗ[S] P', (∀ m : M, g (D m) = D' (f m)) ∧ IsBaseChange S' g ∧
       ∀ g' : P →ₗ[S] P', (∀ m : M, g' (D m) = D' (f m)) → g' = g := by
@@ -790,10 +792,10 @@ operator of order at most `l` relative to `R → S'`; and any differential opera
 theorem existsUnique_extension_of_formallyEtale [Algebra.FormallyEtale S S'] {N : Type*}
     [AddCommGroup N] [Module R N] [Module S N] [IsScalarTower R S N]
     {f : M →ₗ[S] M'} (hf : IsBaseChange S' f) (l : ℕ) {E : M →ₗ[R] N}
-    (hE : E.IsDifferentialOperatorOfOrderLE S l) :
-    ∃ E' : M' →ₗ[R] S' ⊗[S] N, E'.IsDifferentialOperatorOfOrderLE S' l ∧
+    (hE : (IsDifferentialOperatorOfOrderLE (operatorMap := E) S l)) :
+    ∃ E' : M' →ₗ[R] S' ⊗[S] N, (IsDifferentialOperatorOfOrderLE (operatorMap := E') S' l) ∧
       (∀ m : M, E' (f m) = (1 : S') ⊗ₜ[S] E m) ∧
-      ∀ (j : ℕ) (E'' : M' →ₗ[R] S' ⊗[S] N), E''.IsDifferentialOperatorOfOrderLE S' j →
+      ∀ (j : ℕ) (E'' : M' →ₗ[R] S' ⊗[S] N), (IsDifferentialOperatorOfOrderLE (operatorMap := E'') S' j) →
         (∀ m : M, E'' (f m) = (1 : S') ⊗ₜ[S] E m) → E'' = E' := by
   have : IsScalarTower R S M' := isScalarTower_of_isScalarTower_left (S' := S')
   have : IsScalarTower R S (S' ⊗[S] N) := isScalarTower_of_isScalarTower_left (S' := S')
@@ -801,7 +803,7 @@ theorem existsUnique_extension_of_formallyEtale [Algebra.FormallyEtale S S'] {N 
     (E := (TensorProduct.mk S S' N 1).restrictScalars R ∘ₗ E)
     (orderLE_postcomp (TensorProduct.mk S S' N 1) hE)
   refine ⟨E', hord, hext, fun j E'' hE'' hext'' => ?_⟩
-  have hsub : (E'' - E').IsDifferentialOperatorOfOrderLE S' (j + l) :=
+  have hsub : (IsDifferentialOperatorOfOrderLE (operatorMap := (E'' - E')) S' (j + l)) :=
     isDifferentialOperatorOfOrderLE_sub (orderLE_add_right hE'' l)
       (by rw [Nat.add_comm]; exact orderLE_add_right hord j)
   have hzero : E'' - E' = 0 := eq_zero_of_orderLE_of_comp_eq_zero hf hsub fun m => by
@@ -823,16 +825,16 @@ universal differential operators. The extension is unique among differential ope
 finite order and has the order of `E`. The source writes `M' = S' ⊗_R M`, a slip for
 `S' ⊗_S M`."]
 theorem baseChange_of_formallyEtale [Algebra.FormallyEtale S S'] (k : ℕ)
-    {D : M →ₗ[R] P} (hD : D.IsUniversalDifferentialOperatorOfOrderLE S k)
-    {D' : M' →ₗ[R] P'} (hD' : D'.IsUniversalDifferentialOperatorOfOrderLE S' k)
+    {D : M →ₗ[R] P} (hD : (IsUniversalDifferentialOperatorOfOrderLE (D := D) S k))
+    {D' : M' →ₗ[R] P'} (hD' : (IsUniversalDifferentialOperatorOfOrderLE (D := D') S' k))
     (f : M →ₗ[S] M') (hf : IsBaseChange S' f) (N : Type*) [AddCommGroup N] [Module R N]
     [Module S N] [IsScalarTower R S N] :
     (∃ g : P →ₗ[S] P', (∀ m : M, g (D m) = D' (f m)) ∧ IsBaseChange S' g ∧
       ∀ g' : P →ₗ[S] P', (∀ m : M, g' (D m) = D' (f m)) → g' = g) ∧
-    ∀ (l : ℕ) (E : M →ₗ[R] N), E.IsDifferentialOperatorOfOrderLE S l →
-      ∃ E' : M' →ₗ[R] S' ⊗[S] N, E'.IsDifferentialOperatorOfOrderLE S' l ∧
+    ∀ (l : ℕ) (E : M →ₗ[R] N), (IsDifferentialOperatorOfOrderLE (operatorMap := E) S l) →
+      ∃ E' : M' →ₗ[R] S' ⊗[S] N, (IsDifferentialOperatorOfOrderLE (operatorMap := E') S' l) ∧
         (∀ m : M, E' (f m) = (1 : S') ⊗ₜ[S] E m) ∧
-        ∀ (j : ℕ) (E'' : M' →ₗ[R] S' ⊗[S] N), E''.IsDifferentialOperatorOfOrderLE S' j →
+        ∀ (j : ℕ) (E'' : M' →ₗ[R] S' ⊗[S] N), (IsDifferentialOperatorOfOrderLE (operatorMap := E'') S' j) →
           (∀ m : M, E'' (f m) = (1 : S') ⊗ₜ[S] E m) → E'' = E' :=
   ⟨existsUnique_isBaseChange_of_formallyEtale k hD hD' f hf,
     fun l _ hE => existsUnique_extension_of_formallyEtale hf l hE⟩
@@ -842,3 +844,4 @@ end PrincipalParts
 end LinearMap.IsUniversalDifferentialOperatorOfOrderLE
 
 end
+end Stacks

@@ -34,8 +34,8 @@ coming from a finite subgroup `S` of `Γ` (Tag 03Q5,
 -/
 
 attribute [local instance high]
-  CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
-  CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
+  Stacks.CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
+  Stacks.CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
 
 @[expose] public noncomputable section
 
@@ -57,32 +57,32 @@ abbrev Ωbar : Type u := AlgebraicClosure K
 
 /-- The base change `X_Ω = Spec Ω ×_{Spec K} X_K`. -/
 abbrev XOmega : Scheme.{u} :=
-  pullback (spectrumMap K (Ωbar K)) (pullback.fst (spectrumMap k K) f)
+  Limits.pullback (AlgebraicGeometry.spectrumMap K (Ωbar K)) (pullback.fst (AlgebraicGeometry.spectrumMap k K) f)
 
 /-- The structure morphism `X_Ω ⟶ Spec Ω`. -/
 abbrev XOmegaFst : XOmega (K := K) f ⟶ Spec (.of (Ωbar K)) := pullback.fst _ _
 
 /-- The projection `X_Ω ⟶ X_K`. -/
-abbrev XOmegaSnd : XOmega (K := K) f ⟶ pullback (spectrumMap k K) f := pullback.snd _ _
+abbrev XOmegaSnd : XOmega (K := K) f ⟶ Limits.pullback (AlgebraicGeometry.spectrumMap k K) f := pullback.snd _ _
 
 variable (K) in
 /-- **The value of `F` over `Spec Ω`**: the global sections of its inverse image. -/
 abbrev algebraicClosureSections
     (F : Sheaf (Spec (.of K)).smallEtaleTopology AddCommGrpCat.{u + 1}) :
     AddCommGrpCat.{u + 1} :=
-  ((etaleAbelianInverseImage.{u, u + 1} (spectrumMap K (Ωbar K))).obj F).obj.obj
+  ((etaleAbelianInverseImage.{u, u + 1} (AlgebraicGeometry.spectrumMap K (Ωbar K))).obj F).obj.obj
     (op (SepClosedField.terminal (Ωbar K)))
 
 /-- **The inverse image of `F` to `X_Ω` is constant**, with value `Γ = F(Spec Ω)`. -/
 def inverseImageConstantIso (F : Sheaf (Spec (.of K)).smallEtaleTopology AddCommGrpCat.{u + 1}) :
     (etaleAbelianInverseImage.{u, u + 1} (XOmegaSnd f)).obj
-        ((etaleAbelianInverseImage.{u, u + 1} (pullback.fst (spectrumMap k K) f)).obj F) ≅
+        ((etaleAbelianInverseImage.{u, u + 1} (pullback.fst (AlgebraicGeometry.spectrumMap k K) f)).obj F) ≅
       (constantSheaf (XOmega (K := K) f).smallEtaleTopology AddCommGrpCat.{u + 1}).obj
         (algebraicClosureSections K F) :=
-  (etaleAbelianInverseImageCompIso'.{u, u + 1} (XOmegaSnd f) (pullback.fst (spectrumMap k K) f)
+  (etaleAbelianInverseImageCompIso'.{u, u + 1} (XOmegaSnd f) (pullback.fst (AlgebraicGeometry.spectrumMap k K) f)
       _ rfl).symm.app F ≪≫
-    (etaleAbelianInverseImageCompIso'.{u, u + 1} (XOmegaFst f) (spectrumMap K (Ωbar K))
-      (XOmegaSnd f ≫ pullback.fst (spectrumMap k K) f) pullback.condition.symm).app F ≪≫
+    (etaleAbelianInverseImageCompIso'.{u, u + 1} (XOmegaFst f) (AlgebraicGeometry.spectrumMap K (Ωbar K))
+      (XOmegaSnd f ≫ pullback.fst (AlgebraicGeometry.spectrumMap k K) f) pullback.condition.symm).app F ≪≫
     (etaleAbelianInverseImage.{u, u + 1} (XOmegaFst f)).mapIso
       (asIso ((constantSheafAdj (smallEtaleTopology (Spec (.of (Ωbar K)))) AddCommGrpCat.{u + 1}
         (SepClosedField.terminalIsTerminal (Ωbar K))).counit.app _)).symm ≪≫
@@ -94,7 +94,7 @@ private theorem nsmul_eq_zero_algebraicClosureSections
     (hF : n • 𝟙 F = 0) (x : algebraicClosureSections K F) : n • x = 0 := by
   have h := congrArg (fun φ ↦ ((sheafToPresheaf _ _).map φ).app
     (op (SepClosedField.terminal (Ωbar K)))) (nsmul_id_inverseImage_eq_zero
-      (spectrumMap K (Ωbar K)) hF)
+      (AlgebraicGeometry.spectrumMap K (Ωbar K)) hF)
   simp only [Functor.map_nsmul, CategoryTheory.Functor.map_id, Functor.map_zero,
     NatTrans.app_nsmul, NatTrans.id_app, NatTrans.app_zero] at h
   simpa using congrArg (fun φ ↦ φ x) h
@@ -110,12 +110,12 @@ annihilated by `n > 0` and `X_K` is quasi-compact and quasi-separated, then for 
 `ξ ∈ H^q(X_K, F)` there are a finite subgroup `S` of `Γ = F(Spec Ω)` and a class
 `ζ ∈ H^q(X_Ω, S)` whose image under `S ⊆ Γ` and the identification of the constant sheaf `Γ` with
 the inverse image of `F` is the restriction of `ξ` to `X_Ω`. -/
-theorem exists_finite_constant_class [CompactSpace ↥(pullback (spectrumMap k K) f)]
-    [QuasiSeparatedSpace ↥(pullback (spectrumMap k K) f)]
+theorem exists_finite_constant_class [CompactSpace ↥(Limits.pullback (AlgebraicGeometry.spectrumMap k K) f)]
+    [QuasiSeparatedSpace ↥(Limits.pullback (AlgebraicGeometry.spectrumMap k K) f)]
     (F : Sheaf (Spec (.of K)).smallEtaleTopology AddCommGrpCat.{u + 1}) {n : ℕ} (hn : 0 < n)
     (hF : n • 𝟙 F = 0) {q : ℕ}
     (ξ : Sheaf.H.{u + 1, u + 1}
-      ((etaleAbelianInverseImage.{u, u + 1} (pullback.fst (spectrumMap k K) f)).obj F) q) :
+      ((etaleAbelianInverseImage.{u, u + 1} (pullback.fst (AlgebraicGeometry.spectrumMap k K) f)).obj F) q) :
     ∃ (S : AddSubgroup (algebraicClosureSections K F)) (_ : Finite S)
       (ζ : Sheaf.H.{u + 1, u + 1}
         ((constantSheaf (XOmega (K := K) f).smallEtaleTopology AddCommGrpCat.{u + 1}).obj
@@ -124,9 +124,9 @@ theorem exists_finite_constant_class [CompactSpace ↥(pullback (spectrumMap k K
           (inverseImageConstantIso f F).inv) q ζ =
         etaleCohomologyRestrictionMap.{u, u + 1, u + 1} (XOmegaSnd f) _ q ξ := by
   have : CompactSpace (XOmega (K := K) f) :=
-    compactSpace_pullback_spectrumMap (pullback.fst (spectrumMap k K) f) (Ωbar K)
+    compactSpace_pullback_spectrumMap (pullback.fst (AlgebraicGeometry.spectrumMap k K) f) (Ωbar K)
   have : QuasiSeparatedSpace (XOmega (K := K) f) :=
-    quasiSeparatedSpace_pullback_spectrumMap (pullback.fst (spectrumMap k K) f) (Ωbar K)
+    quasiSeparatedSpace_pullback_spectrumMap (pullback.fst (AlgebraicGeometry.spectrumMap k K) f) (Ωbar K)
   obtain ⟨S, hS, ζ, hζ⟩ := exists_fg_sheafH_map_eq (Y := XOmega (K := K) f)
     (algebraicClosureSections K F) q
     (Sheaf.H.map (inverseImageConstantIso f F).hom q
@@ -155,11 +155,11 @@ abbrev kbar : IntermediateField k (Ωbar K) := algebraicClosure k (Ωbar K)
 instance : IsAlgClosed (kbar k K) := IsAlgClosure.isAlgClosed k
 
 /-- The base change `X_{ar k} = Spec ar k ×_{Spec k} X`. -/
-abbrev Xkbar : Scheme.{u} := pullback (spectrumMap k (kbar k K)) f
+abbrev Xkbar : Scheme.{u} := Limits.pullback (AlgebraicGeometry.spectrumMap k (kbar k K)) f
 
 /-- The comparison morphism `X_Ω ⟶ X_{ar k}`. -/
 def XOmegaToXkbar : XOmega (K := K) f ⟶ Xkbar (K := K) f :=
-  pullback.lift (XOmegaFst f ≫ spectrumMap (kbar k K) (Ωbar K)) (XOmegaSnd f ≫ pullback.snd _ _)
+  pullback.lift (XOmegaFst f ≫ AlgebraicGeometry.spectrumMap (kbar k K) (Ωbar K)) (XOmegaSnd f ≫ pullback.snd _ _)
     (by
       rw [Category.assoc, spectrumMap_comp_spectrumMap k (kbar k K) (Ωbar K),
         ← spectrumMap_comp_spectrumMap k K (Ωbar K), ← Category.assoc, pullback.condition,
@@ -168,7 +168,7 @@ def XOmegaToXkbar : XOmega (K := K) f ⟶ Xkbar (K := K) f :=
 /-- The first component of `XOmegaToXkbar f` is the projection `X_Ω ⟶ Spec Ω` followed by the
 map `Spec Ω ⟶ Spec (kbar k K)`. -/
 theorem XOmegaToXkbar_fst : XOmegaToXkbar (K := K) f ≫ pullback.fst _ _ =
-    XOmegaFst (K := K) f ≫ spectrumMap (kbar k K) (Ωbar K) := pullback.lift_fst _ _ _
+    XOmegaFst (K := K) f ≫ AlgebraicGeometry.spectrumMap (kbar k K) (Ωbar K) := pullback.lift_fst _ _ _
 
 /-- The second component of `XOmegaToXkbar f` is the projection `X_Ω ⟶ X_K` followed by the
 projection `X_K ⟶ X`. -/
@@ -178,15 +178,15 @@ theorem XOmegaToXkbar_snd : XOmegaToXkbar (K := K) f ≫ pullback.snd _ _ =
 /-- `X_Ω` is the base change of `X_{ar k}` along `ar k ⊆ Ω`. -/
 theorem isPullback_XOmegaToXkbar :
     IsPullback (XOmegaToXkbar (K := K) f) (XOmegaFst (K := K) f)
-      (pullback.fst (spectrumMap k (kbar k K)) f)
-      (spectrumMap (kbar k K) (Ωbar K)) := by
-  have hK := (IsPullback.of_hasPullback (spectrumMap K (Ωbar K))
-    (pullback.fst (spectrumMap k K) f)).flip.paste_horiz
-      (IsPullback.of_hasPullback (spectrumMap k K) f).flip
+      (pullback.fst (AlgebraicGeometry.spectrumMap k (kbar k K)) f)
+      (AlgebraicGeometry.spectrumMap (kbar k K) (Ωbar K)) := by
+  have hK := (IsPullback.of_hasPullback (AlgebraicGeometry.spectrumMap K (Ωbar K))
+    (pullback.fst (AlgebraicGeometry.spectrumMap k K) f)).flip.paste_horiz
+      (IsPullback.of_hasPullback (AlgebraicGeometry.spectrumMap k K) f).flip
   rw [spectrumMap_comp_spectrumMap k K (Ωbar K),
     ← spectrumMap_comp_spectrumMap k (kbar k K) (Ωbar K), ← XOmegaToXkbar_snd] at hK
   exact IsPullback.of_right hK (XOmegaToXkbar_fst f)
-    (IsPullback.of_hasPullback (spectrumMap k (kbar k K)) f).flip
+    (IsPullback.of_hasPullback (AlgebraicGeometry.spectrumMap k (kbar k K)) f).flip
 
 section MapTo
 
@@ -226,18 +226,18 @@ annihilated by `n`, a class `ζ ∈ H^1(X_{ar k}, S)` and a map of sheaves on `
 inverse image of the constant sheaf `S` to that of `F`, carrying the restriction of `ζ` to the
 restriction of `ξ`. This uses Theorem 03SC (6) for `X_{ar k}` (Tag 0A58), with `Ω/ar k` an
 extension of algebraically closed fields. -/
-theorem exists_kbar_class [IsCurve k f] [IsAffine X]
+theorem exists_kbar_class [AlgebraicGeometry.IsCurve k f] [IsAffine X]
     (F : Sheaf (Spec (.of K)).smallEtaleTopology AddCommGrpCat.{u + 1}) {n : ℕ} (hn0 : 0 < n)
     (hn : IsUnit (n : k)) (hF : n • 𝟙 F = 0) {q : ℕ}
     (ξ : Sheaf.H.{u + 1, u + 1}
-      ((etaleAbelianInverseImage.{u, u + 1} (pullback.fst (spectrumMap k K) f)).obj F) q) :
+      ((etaleAbelianInverseImage.{u, u + 1} (pullback.fst (AlgebraicGeometry.spectrumMap k K) f)).obj F) q) :
     ∃ (S : AddCommGrpCat.{u + 1}) (_ : Finite S) (_ : n • 𝟙 S = 0)
       (ζ : Sheaf.H.{u + 1, u + 1}
         ((constantSheaf (Xkbar (K := K) f).smallEtaleTopology AddCommGrpCat.{u + 1}).obj S) q)
       (ψ : (etaleAbelianInverseImage.{u, u + 1} (XOmegaToXkbar (K := K) f)).obj
           ((constantSheaf _ AddCommGrpCat.{u + 1}).obj S) ⟶
         (etaleAbelianInverseImage.{u, u + 1} (XOmegaSnd (K := K) f)).obj
-          ((etaleAbelianInverseImage.{u, u + 1} (pullback.fst (spectrumMap k K) f)).obj F)),
+          ((etaleAbelianInverseImage.{u, u + 1} (pullback.fst (AlgebraicGeometry.spectrumMap k K) f)).obj F)),
       Sheaf.H.map ψ q (etaleCohomologyRestrictionMap.{u, u + 1, u + 1}
           (XOmegaToXkbar (K := K) f) _ q ζ) =
         etaleCohomologyRestrictionMap.{u, u + 1, u + 1} (XOmegaSnd (K := K) f) _ q ξ := by
@@ -252,9 +252,9 @@ theorem exists_kbar_class [IsCurve k f] [IsAffine X]
       AddCommGrpCat.{u + 1}).obj Sab) = 0 := by
     rw [← CategoryTheory.Functor.map_id, ← Functor.map_nsmul, hSn, Functor.map_zero]
   have hdim : topologicalKrullDim ↥(Xkbar (K := K) f) ≤ 1 := by
-    rw [topologicalKrullDim_baseChange k (kbar k K) (pullback.snd _ _) (pullback.fst _ _) f
+    rw [AlgebraicGeometry.topologicalKrullDim_baseChange k (kbar k K) (pullback.snd _ _) (pullback.fst _ _) f
       (IsPullback.of_hasPullback _ _).flip]
-    exact (IsCurve.topologicalKrullDim_eq_one (k := k) (f := f)).le
+    exact (AlgebraicGeometry.IsCurve.topologicalKrullDim_eq_one (k := k) (f := f)).le
   let S0 : TorsionSheafSituation.{u, 0} :=
     { k := kbar k K
       X := Xkbar (K := K) f
@@ -273,7 +273,7 @@ theorem exists_kbar_class [IsCurve k f] [IsAffine X]
   have hsurj : Function.Surjective (etaleCohomologyRestrictionMap.{u, u + 1, u + 1}
       (XOmegaToXkbar (K := K) f) ((constantSheaf _ AddCommGrpCat.{u + 1}).obj Sab) q) := by
     intro y
-    have := universalHomeomorphism_of_isIso hpb.isoPullback.hom
+    have := AlgebraicGeometry.universalHomeomorphism_of_isIso hpb.isoPullback.hom
     have hiso := etaleCohomologyRestrictionMap_bijective_of_universalHomeomorphism.{u, u + 1, u + 1}
       hpb.isoPullback.hom ((etaleAbelianInverseImage.{u, u + 1} (pullback.fst _ _)).obj
         ((constantSheaf _ AddCommGrpCat.{u + 1}).obj Sab)) q

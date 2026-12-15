@@ -257,7 +257,7 @@ module `⨁ᵣ Corrʳ(X, Y)` is the direct sum of its homogeneous pieces `Corrʳ
 identity — the diagonal class — is homogeneous of degree zero, and composing correspondences of
 degrees `r` and `s` gives one of degree `r + s`. -/
 @[stacks 0FG2 "correspondences form a graded category over Q"]
-instance gradedCategory : GradedCategory ℚ D.Obj where
+instance gradedCategory : CategoryTheory.GradedCategory ℚ D.Obj where
   grade X Y :=
     DirectSum.lofRange (R := ℚ) fun r ↦ Corr X.as Y.as r
   decomposition X Y :=
@@ -273,7 +273,7 @@ instance gradedCategory : GradedCategory ℚ D.Obj where
 /-- The homogeneous morphisms of degree `r` in the category of correspondences are exactly the
 correspondences of degree `r`. -/
 theorem mem_grade_iff {X Y : D.Obj} {r : ℤ} {f : X ⟶ Y} :
-    f ∈ GradedCategory.grade (R := ℚ) X Y r ↔
+    f ∈ CategoryTheory.GradedCategory.grade (R := ℚ) X Y r ↔
       ∃ a : Corr X.as Y.as r, DirectSum.of (fun k ↦ Corr X.as Y.as k) r a = f := by
   constructor
   · rintro ⟨a, ha⟩

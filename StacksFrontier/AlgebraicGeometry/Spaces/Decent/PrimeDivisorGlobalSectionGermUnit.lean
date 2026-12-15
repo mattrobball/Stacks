@@ -62,17 +62,19 @@ a ring that is not assumed normal; only the converse `Ring.ord_of_isUnit` is.
 * [Stacks Project, Tag 0ER9](https://stacks.math.columbia.edu/tag/0ER9)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory Opposite
+open _root_.CategoryTheory Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] pointTopology
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {X : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (hX : IsAlgebraicSpace B S hS X)
     (hdec : IsDecentSpace B S hS X) (Z : PrimeDivisor B S hS X)
 
@@ -89,7 +91,7 @@ theorem PrimeDivisor.map_germ_definingIdealAt_eq_top_of_notMem
     Ideal.map ((Z.genericChart B S hS hX hdec).scheme.left.obj.presheaf.germ ⊤
           (Z.genericChart B S hS hX hdec).point trivial).hom
         (definingIdealAt B S hS ⟨X, hX⟩ Y (op (Z.genericEtaleChart B S hS hX hdec))) = ⊤ := by
-  have : IsAffine ((BigFppfOver.toScheme B S hS).obj
+  have : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj
       (Z.genericEtaleChart B S hS hX hdec).obj.left) :=
     Z.isAffine_genericChart B S hS hX hdec
   by_contra hne
@@ -98,9 +100,9 @@ theorem PrimeDivisor.map_germ_definingIdealAt_eq_top_of_notMem
         (Z.genericEtaleChart B S hS hX hdec).obj.left).zeroLocus
           {k | k ∈ definingIdealAt B S hS ⟨X, hX⟩ Y
             (op (Z.genericEtaleChart B S hS hX hdec))} := by
-    refine (Scheme.mem_zeroLocus_iff _ _ _).2 fun k hk hku => hne ?_
+    refine (AlgebraicGeometry.Scheme.mem_zeroLocus_iff _ _ _).2 fun k hk hku => hne ?_
     exact Ideal.eq_top_of_isUnit_mem _ (Ideal.mem_map_of_mem _ hk)
-      ((Scheme.mem_basicOpen _ k (Z.genericChart B S hS hX hdec).point trivial).1 hku)
+      ((AlgebraicGeometry.Scheme.mem_basicOpen _ k (Z.genericChart B S hS hX hdec).point trivial).1 hku)
   have hz' : (Z.genericChart B S hS hX hdec).point ∈
       Set.range ((BigFppfOver.toScheme B S hS).map
         (Y.property.2.rep.snd (Z.genericEtaleChart B S hS hX hdec).obj.hom)) :=
@@ -136,3 +138,4 @@ theorem PrimeDivisor.isUnit_globalSectionGerm_of_notMem_zeroScheme (σ : L.secti
 end AlgebraicGeometry.Space
 
 end
+end Stacks

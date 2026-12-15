@@ -67,7 +67,7 @@ universe u r
 namespace Stacks.EtaleCohomology
 
 variable (Λ : Type r) [CommRing Λ] {X Y : Scheme.{u}} (f : X ⟶ Y)
-  (j : CompactificationOf (Over.mk f))
+  (j : AlgebraicGeometry.CompactificationOf (Over.mk f))
 
 /-- **The data of the construction of [Stacks, Tag 0GL7] for étale derived categories**: the
 derived tensor products, derived internal Homs and tensor–internal-Hom adjunctions of

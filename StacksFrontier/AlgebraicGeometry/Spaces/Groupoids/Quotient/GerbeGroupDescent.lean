@@ -62,25 +62,27 @@ gives Stacks 06PK itself:
 * [Stacks Project, Tag 06PK](https://stacks.math.columbia.edu/tag/06PK)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits MonoidalCategory
+open _root_.CategoryTheory _root_.CategoryTheory.Limits MonoidalCategory
 open CartesianMonoidalCategory
 open scoped CategoryTheory.MonObj
 
 universe u w
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 private theorem holdsOnEveryEtaleChart_precompIso
-    (C : AlgebraicGeometry.BigFppfSite.{u}) (S : Scheme.{u}) (hS : C.Contains S)
-    (P : MorphismProperty Scheme.{u})
+    (C : AlgebraicGeometry.BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : C.Contains S)
+    (P : MorphismProperty AlgebraicGeometry.Scheme.{u})
     {F F' H : (AlgebraicGeometry.BigFppfOver C S hS)ᵒᵖ ⥤ Type u}
     (e : F ≅ F') (f : F' ⟶ H) :
     Space.HoldsOnEveryEtaleChart C S hS P (e.hom ≫ f) ↔
       Space.HoldsOnEveryEtaleChart C S hS P f := by
   let Q : MorphismProperty (AlgebraicGeometry.BigFppfOver C S hS) :=
-    MorphismProperty.inverseImage (@Etale.{u} : MorphismProperty Scheme.{u})
+    MorphismProperty.inverseImage (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (AlgebraicGeometry.BigFppfOver.toScheme C S hS)
   let _ : Q.presheaf.RespectsIso := MorphismProperty.relative_respectsIso Q
   constructor
@@ -94,7 +96,7 @@ private theorem holdsOnEveryEtaleChart_precompIso
     simpa [Category.assoc] using hab
 
 private theorem isLocallySurjective_precompIso
-    (C : AlgebraicGeometry.BigFppfSite.{u}) (S : Scheme.{u}) (hS : C.Contains S)
+    (C : AlgebraicGeometry.BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : C.Contains S)
     {F F' H : (AlgebraicGeometry.BigFppfOver C S hS)ᵒᵖ ⥤ Type u}
     (e : F ≅ F') (f : F' ⟶ H) :
     Presheaf.IsLocallySurjective (AlgebraicGeometry.BigFppfOver.topology C S hS)
@@ -112,7 +114,7 @@ private theorem isLocallySurjective_precompIso
     infer_instance
 
 private noncomputable def actionRestrictionOuterComparisonIso
-    (C : AlgebraicGeometry.BigFppfSite.{u}) (S : Scheme.{u}) (hS : C.Contains S)
+    (C : AlgebraicGeometry.BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : C.Contains S)
     (B : AlgebraicSpaces C S hS)
     (G X X' : Over B.obj) [GrpObj G] [ModObj G X] (φ : X' ⟶ X) :
     (pullback (pullback.snd φ (γ[G, X])) (pullback.fst (snd G X) φ)).left ≅
@@ -132,7 +134,7 @@ private noncomputable def actionRestrictionOuterComparisonIso
   exact eo ≪≫ e₁
 
 private theorem actionRestrictionOuterComparisonIso_inv_source
-    (C : AlgebraicGeometry.BigFppfSite.{u}) (S : Scheme.{u}) (hS : C.Contains S)
+    (C : AlgebraicGeometry.BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : C.Contains S)
     (B : AlgebraicSpaces C S hS)
     (G X X' : Over B.obj) [GrpObj G] [ModObj G X] (φ : X' ⟶ X) :
     (actionRestrictionOuterComparisonIso C S hS B G X X' φ).inv ≫
@@ -148,7 +150,7 @@ private theorem actionRestrictionOuterComparisonIso_inv_source
   rw [← Category.assoc, overPullbackLeftIso_hom_snd]
 
 private theorem actionRestrictionOuterComparisonIso_inv_target
-    (C : AlgebraicGeometry.BigFppfSite.{u}) (S : Scheme.{u}) (hS : C.Contains S)
+    (C : AlgebraicGeometry.BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : C.Contains S)
     (B : AlgebraicSpaces C S hS)
     (G X X' : Over B.obj) [GrpObj G] [ModObj G X] (φ : X' ⟶ X) :
     (actionRestrictionOuterComparisonIso C S hS B G X X' φ).inv ≫
@@ -165,7 +167,7 @@ private theorem actionRestrictionOuterComparisonIso_inv_target
   rw [← Category.assoc, overPullbackLeftIso_hom_fst]
 
 private theorem actionInverse_involutive
-    (C : AlgebraicGeometry.BigFppfSite.{u}) (S : Scheme.{u}) (hS : C.Contains S)
+    (C : AlgebraicGeometry.BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : C.Contains S)
     (B : AlgebraicSpaces C S hS)
     (G X : Over B.obj) [GrpObj G] [ModObj G X] :
     Space.actionInverse B G X ≫
@@ -173,21 +175,21 @@ private theorem actionInverse_involutive
   Stacks.Groupoids.ActionGroupoid.inverse_comp_inverse G X
 
 private theorem actionInverse_comp_snd
-    (C : AlgebraicGeometry.BigFppfSite.{u}) (S : Scheme.{u}) (hS : C.Contains S)
+    (C : AlgebraicGeometry.BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : C.Contains S)
     (B : AlgebraicSpaces C S hS)
     (G X : Over B.obj) [GrpObj G] [ModObj G X] :
     Space.actionInverse B G X ≫ snd G X = γ[G, X] :=
   Stacks.Groupoids.ActionGroupoid.inverse_source G X
 
 private theorem actionInverse_comp_smul
-    (C : AlgebraicGeometry.BigFppfSite.{u}) (S : Scheme.{u}) (hS : C.Contains S)
+    (C : AlgebraicGeometry.BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : C.Contains S)
     (B : AlgebraicSpaces C S hS)
     (G X : Over B.obj) [GrpObj G] [ModObj G X] :
     Space.actionInverse B G X ≫ γ[G, X] = snd G X :=
   Stacks.Groupoids.ActionGroupoid.inverse_target G X
 
 private noncomputable def actionSaturationLift
-    (C : AlgebraicGeometry.BigFppfSite.{u}) (S : Scheme.{u}) (hS : C.Contains S)
+    (C : AlgebraicGeometry.BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : C.Contains S)
     (B : AlgebraicSpaces C S hS)
     (G X X' : Over B.obj) [GrpObj G] [ModObj G X] (φ : X' ⟶ X) :
     G ⊗ X' ⟶ pullback φ (γ[G, X]) :=
@@ -195,7 +197,7 @@ private noncomputable def actionSaturationLift
     (by rw [Category.assoc, actionInverse_comp_smul, tensorHom_snd])
 
 private noncomputable def actionSaturationDrop
-    (C : AlgebraicGeometry.BigFppfSite.{u}) (S : Scheme.{u}) (hS : C.Contains S)
+    (C : AlgebraicGeometry.BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : C.Contains S)
     (B : AlgebraicSpaces C S hS)
     (G X X' : Over B.obj) [GrpObj G] [ModObj G X] (φ : X' ⟶ X) :
     pullback φ (γ[G, X]) ⟶ G ⊗ X' :=
@@ -204,7 +206,7 @@ private noncomputable def actionSaturationDrop
     (pullback.fst φ (γ[G, X]))
 
 private theorem actionSaturationLift_fst
-    (C : AlgebraicGeometry.BigFppfSite.{u}) (S : Scheme.{u}) (hS : C.Contains S)
+    (C : AlgebraicGeometry.BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : C.Contains S)
     (B : AlgebraicSpaces C S hS)
     (G X X' : Over B.obj) [GrpObj G] [ModObj G X] (φ : X' ⟶ X) :
     actionSaturationLift C S hS B G X X' φ ≫ pullback.fst φ (γ[G, X]) =
@@ -212,7 +214,7 @@ private theorem actionSaturationLift_fst
   rw [actionSaturationLift, pullback.lift_fst]
 
 private theorem actionSaturationLift_snd
-    (C : AlgebraicGeometry.BigFppfSite.{u}) (S : Scheme.{u}) (hS : C.Contains S)
+    (C : AlgebraicGeometry.BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : C.Contains S)
     (B : AlgebraicSpaces C S hS)
     (G X X' : Over B.obj) [GrpObj G] [ModObj G X] (φ : X' ⟶ X) :
     actionSaturationLift C S hS B G X X' φ ≫ pullback.snd φ (γ[G, X]) =
@@ -220,7 +222,7 @@ private theorem actionSaturationLift_snd
   rw [actionSaturationLift, pullback.lift_snd]
 
 private theorem actionSaturationDrop_fst
-    (C : AlgebraicGeometry.BigFppfSite.{u}) (S : Scheme.{u}) (hS : C.Contains S)
+    (C : AlgebraicGeometry.BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : C.Contains S)
     (B : AlgebraicSpaces C S hS)
     (G X X' : Over B.obj) [GrpObj G] [ModObj G X] (φ : X' ⟶ X) :
     actionSaturationDrop C S hS B G X X' φ ≫ fst G X' =
@@ -228,7 +230,7 @@ private theorem actionSaturationDrop_fst
   simp [actionSaturationDrop]
 
 private theorem actionSaturationDrop_snd
-    (C : AlgebraicGeometry.BigFppfSite.{u}) (S : Scheme.{u}) (hS : C.Contains S)
+    (C : AlgebraicGeometry.BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : C.Contains S)
     (B : AlgebraicSpaces C S hS)
     (G X X' : Over B.obj) [GrpObj G] [ModObj G X] (φ : X' ⟶ X) :
     actionSaturationDrop C S hS B G X X' φ ≫ snd G X' =
@@ -236,7 +238,7 @@ private theorem actionSaturationDrop_snd
   simp [actionSaturationDrop]
 
 private theorem actionSaturationDrop_tensorHom
-    (C : AlgebraicGeometry.BigFppfSite.{u}) (S : Scheme.{u}) (hS : C.Contains S)
+    (C : AlgebraicGeometry.BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : C.Contains S)
     (B : AlgebraicSpaces C S hS)
     (G X X' : Over B.obj) [GrpObj G] [ModObj G X] (φ : X' ⟶ X) :
     actionSaturationDrop C S hS B G X X' φ ≫ (𝟙 G ⊗ₘ φ) =
@@ -247,7 +249,7 @@ private theorem actionSaturationDrop_tensorHom
       pullback.condition]
 
 private noncomputable def actionSaturationIso
-    (C : AlgebraicGeometry.BigFppfSite.{u}) (S : Scheme.{u}) (hS : C.Contains S)
+    (C : AlgebraicGeometry.BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : C.Contains S)
     (B : AlgebraicSpaces C S hS)
     (G X X' : Over B.obj) [GrpObj G] [ModObj G X] (φ : X' ⟶ X) :
     pullback φ (γ[G, X]) ≅ G ⊗ X' where
@@ -302,7 +304,7 @@ private noncomputable def actionSaturationIso
         _ = snd G X' := by rw [actionSaturationLift_fst]
 
 private theorem actionSaturationDrop_comp_action
-    (C : AlgebraicGeometry.BigFppfSite.{u}) (S : Scheme.{u}) (hS : C.Contains S)
+    (C : AlgebraicGeometry.BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : C.Contains S)
     (B : AlgebraicSpaces C S hS)
     (G X X' : Over B.obj) [GrpObj G] [ModObj G X] (φ : X' ⟶ X) :
     actionSaturationDrop C S hS B G X X' φ ≫
@@ -323,7 +325,7 @@ private theorem actionSaturationDrop_comp_action
           _ = pullback.snd φ (γ[G, X]) ≫ snd G X := by rw [actionInverse_comp_smul]
 
 private theorem isLocallySurjective_action_saturation_iff
-    (C : AlgebraicGeometry.BigFppfSite.{u}) (S : Scheme.{u}) (hS : C.Contains S)
+    (C : AlgebraicGeometry.BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : C.Contains S)
     (B : AlgebraicSpaces C S hS)
     (G X X' : Over B.obj) [GrpObj G] [ModObj G X] (φ : X' ⟶ X) :
     Presheaf.IsLocallySurjective (AlgebraicGeometry.BigFppfOver.topology C S hS)
@@ -344,7 +346,7 @@ private theorem isLocallySurjective_action_saturation_iff
     ((Over.forget B.obj).mapIso (actionSaturationIso C S hS B G X X' φ)) _
 
 private noncomputable def actionRestrictionForward
-    (C : AlgebraicGeometry.BigFppfSite.{u}) (S : Scheme.{u}) (hS : C.Contains S)
+    (C : AlgebraicGeometry.BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : C.Contains S)
     (B : AlgebraicSpaces C S hS)
     (G X X' : Over B.obj) [GrpObj G] [ModObj G X] (φ : X' ⟶ X) :
     pullback (pullback.snd φ (γ[G, X])) (pullback.fst (snd G X) φ) ⟶
@@ -387,7 +389,7 @@ private noncomputable def actionRestrictionForward
     _ = _ := by cat_disch
 
 private noncomputable def actionRestrictionArrowInverse
-    (C : AlgebraicGeometry.BigFppfSite.{u}) (S : Scheme.{u}) (hS : C.Contains S)
+    (C : AlgebraicGeometry.BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : C.Contains S)
     (B : AlgebraicSpaces C S hS)
     (G X X' : Over B.obj) [GrpObj G] [ModObj G X] (φ : X' ⟶ X) :
     pullback φ ((𝟙 G ⊗ₘ φ) ≫ γ[G, X]) ⟶ G ⊗ X :=
@@ -395,7 +397,7 @@ private noncomputable def actionRestrictionArrowInverse
     (𝟙 G ⊗ₘ φ) ≫ Space.actionInverse B G X
 
 private noncomputable def actionRestrictionToA
-    (C : AlgebraicGeometry.BigFppfSite.{u}) (S : Scheme.{u}) (hS : C.Contains S)
+    (C : AlgebraicGeometry.BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : C.Contains S)
     (B : AlgebraicSpaces C S hS)
     (G X X' : Over B.obj) [GrpObj G] [ModObj G X] (φ : X' ⟶ X) :
     pullback φ ((𝟙 G ⊗ₘ φ) ≫ γ[G, X]) ⟶ pullback φ (γ[G, X]) :=
@@ -415,7 +417,7 @@ private noncomputable def actionRestrictionToA
       )
 
 private noncomputable def actionRestrictionToB
-    (C : AlgebraicGeometry.BigFppfSite.{u}) (S : Scheme.{u}) (hS : C.Contains S)
+    (C : AlgebraicGeometry.BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : C.Contains S)
     (B : AlgebraicSpaces C S hS)
     (G X X' : Over B.obj) [GrpObj G] [ModObj G X] (φ : X' ⟶ X) :
     pullback φ ((𝟙 G ⊗ₘ φ) ≫ γ[G, X]) ⟶ pullback (snd G X) φ :=
@@ -438,7 +440,7 @@ private noncomputable def actionRestrictionToB
       )
 
 private noncomputable def actionRestrictionBackward
-    (C : AlgebraicGeometry.BigFppfSite.{u}) (S : Scheme.{u}) (hS : C.Contains S)
+    (C : AlgebraicGeometry.BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : C.Contains S)
     (B : AlgebraicSpaces C S hS)
     (G X X' : Over B.obj) [GrpObj G] [ModObj G X] (φ : X' ⟶ X) :
     pullback φ ((𝟙 G ⊗ₘ φ) ≫ γ[G, X]) ⟶
@@ -457,7 +459,7 @@ private noncomputable def actionRestrictionBackward
       )
 
 private theorem actionRestrictionForward_fst
-    (C : AlgebraicGeometry.BigFppfSite.{u}) (S : Scheme.{u}) (hS : C.Contains S)
+    (C : AlgebraicGeometry.BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : C.Contains S)
     (B : AlgebraicSpaces C S hS)
     (G X X' : Over B.obj) [GrpObj G] [ModObj G X] (φ : X' ⟶ X) :
   actionRestrictionForward C S hS B G X X' φ ≫
@@ -467,7 +469,7 @@ private theorem actionRestrictionForward_fst
   rw [actionRestrictionForward, pullback.lift_fst]
 
 private theorem actionRestrictionForward_snd
-    (C : AlgebraicGeometry.BigFppfSite.{u}) (S : Scheme.{u}) (hS : C.Contains S)
+    (C : AlgebraicGeometry.BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : C.Contains S)
     (B : AlgebraicSpaces C S hS)
     (G X X' : Over B.obj) [GrpObj G] [ModObj G X] (φ : X' ⟶ X) :
     actionRestrictionForward C S hS B G X X' φ ≫
@@ -477,7 +479,7 @@ private theorem actionRestrictionForward_snd
   rw [actionRestrictionForward, pullback.lift_snd]
 
 private theorem actionRestrictionBackward_fst
-    (C : AlgebraicGeometry.BigFppfSite.{u}) (S : Scheme.{u}) (hS : C.Contains S)
+    (C : AlgebraicGeometry.BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : C.Contains S)
     (B : AlgebraicSpaces C S hS)
     (G X X' : Over B.obj) [GrpObj G] [ModObj G X] (φ : X' ⟶ X) :
     actionRestrictionBackward C S hS B G X X' φ ≫
@@ -486,7 +488,7 @@ private theorem actionRestrictionBackward_fst
   rw [actionRestrictionBackward, pullback.lift_fst]
 
 private theorem actionRestrictionBackward_snd
-    (C : AlgebraicGeometry.BigFppfSite.{u}) (S : Scheme.{u}) (hS : C.Contains S)
+    (C : AlgebraicGeometry.BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : C.Contains S)
     (B : AlgebraicSpaces C S hS)
     (G X X' : Over B.obj) [GrpObj G] [ModObj G X] (φ : X' ⟶ X) :
     actionRestrictionBackward C S hS B G X X' φ ≫
@@ -495,7 +497,7 @@ private theorem actionRestrictionBackward_snd
   rw [actionRestrictionBackward, pullback.lift_snd]
 
 private theorem actionRestrictionToA_fst
-    (C : AlgebraicGeometry.BigFppfSite.{u}) (S : Scheme.{u}) (hS : C.Contains S)
+    (C : AlgebraicGeometry.BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : C.Contains S)
     (B : AlgebraicSpaces C S hS)
     (G X X' : Over B.obj) [GrpObj G] [ModObj G X] (φ : X' ⟶ X) :
     actionRestrictionToA C S hS B G X X' φ ≫ pullback.fst φ (γ[G, X]) =
@@ -503,7 +505,7 @@ private theorem actionRestrictionToA_fst
   rw [actionRestrictionToA, pullback.lift_fst]
 
 private theorem actionRestrictionToA_snd
-    (C : AlgebraicGeometry.BigFppfSite.{u}) (S : Scheme.{u}) (hS : C.Contains S)
+    (C : AlgebraicGeometry.BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : C.Contains S)
     (B : AlgebraicSpaces C S hS)
     (G X X' : Over B.obj) [GrpObj G] [ModObj G X] (φ : X' ⟶ X) :
     actionRestrictionToA C S hS B G X X' φ ≫ pullback.snd φ (γ[G, X]) =
@@ -511,7 +513,7 @@ private theorem actionRestrictionToA_snd
   rw [actionRestrictionToA, pullback.lift_snd]
 
 private theorem actionRestrictionToB_fst
-    (C : AlgebraicGeometry.BigFppfSite.{u}) (S : Scheme.{u}) (hS : C.Contains S)
+    (C : AlgebraicGeometry.BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : C.Contains S)
     (B : AlgebraicSpaces C S hS)
     (G X X' : Over B.obj) [GrpObj G] [ModObj G X] (φ : X' ⟶ X) :
     actionRestrictionToB C S hS B G X X' φ ≫ pullback.fst (snd G X) φ =
@@ -519,7 +521,7 @@ private theorem actionRestrictionToB_fst
   rw [actionRestrictionToB, pullback.lift_fst]
 
 private theorem actionRestrictionToB_snd
-    (C : AlgebraicGeometry.BigFppfSite.{u}) (S : Scheme.{u}) (hS : C.Contains S)
+    (C : AlgebraicGeometry.BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : C.Contains S)
     (B : AlgebraicSpaces C S hS)
     (G X X' : Over B.obj) [GrpObj G] [ModObj G X] (φ : X' ⟶ X) :
     actionRestrictionToB C S hS B G X X' φ ≫ pullback.snd (snd G X) φ =
@@ -527,7 +529,7 @@ private theorem actionRestrictionToB_snd
   rw [actionRestrictionToB, pullback.lift_snd]
 
 private theorem actionRestrictionToA_eq_saturationLift
-    (C : AlgebraicGeometry.BigFppfSite.{u}) (S : Scheme.{u}) (hS : C.Contains S)
+    (C : AlgebraicGeometry.BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : C.Contains S)
     (B : AlgebraicSpaces C S hS)
     (G X X' : Over B.obj) [GrpObj G] [ModObj G X] (φ : X' ⟶ X) :
     actionRestrictionToA C S hS B G X X' φ =
@@ -551,7 +553,7 @@ private theorem actionRestrictionToA_eq_saturationLift
       _ = _ := by cat_disch
 
 private theorem actionRestrictionForward_arrowInverse
-    (C : AlgebraicGeometry.BigFppfSite.{u}) (S : Scheme.{u}) (hS : C.Contains S)
+    (C : AlgebraicGeometry.BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : C.Contains S)
     (B : AlgebraicSpaces C S hS)
     (G X X' : Over B.obj) [GrpObj G] [ModObj G X] (φ : X' ⟶ X) :
     actionRestrictionForward C S hS B G X X' φ ≫
@@ -589,7 +591,7 @@ private theorem actionRestrictionForward_arrowInverse
             simp [actionInverse_involutive]
 
 private noncomputable def actionRestrictionIso
-    (C : AlgebraicGeometry.BigFppfSite.{u}) (S : Scheme.{u}) (hS : C.Contains S)
+    (C : AlgebraicGeometry.BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : C.Contains S)
     (B : AlgebraicSpaces C S hS)
     (G X X' : Over B.obj) [GrpObj G] [ModObj G X] (φ : X' ⟶ X) :
     pullback (pullback.snd φ (γ[G, X])) (pullback.fst (snd G X) φ) ≅
@@ -749,7 +751,7 @@ private noncomputable def actionRestrictionIso
                   _ = _ := by simp
 
 private noncomputable def actionRestrictionComparisonIso
-    (C : AlgebraicGeometry.BigFppfSite.{u}) (S : Scheme.{u}) (hS : C.Contains S)
+    (C : AlgebraicGeometry.BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : C.Contains S)
     (B : AlgebraicSpaces C S hS)
     (G X X' : Over B.obj) [GrpObj G] [ModObj G X] (φ : X' ⟶ X) :
     pullback (pullback.snd φ.left γ[G, X].left)
@@ -765,7 +767,7 @@ private noncomputable def actionRestrictionComparisonIso
   exact eR.symm ≪≫ eActionLeft ≪≫ e₂
 
 private theorem actionRestrictionComparisonIso_hom_fst
-    (C : AlgebraicGeometry.BigFppfSite.{u}) (S : Scheme.{u}) (hS : C.Contains S)
+    (C : AlgebraicGeometry.BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : C.Contains S)
     (B : AlgebraicSpaces C S hS)
     (G X X' : Over B.obj) [GrpObj G] [ModObj G X] (φ : X' ⟶ X) :
     (actionRestrictionComparisonIso C S hS B G X X' φ).hom ≫
@@ -791,7 +793,7 @@ private theorem actionRestrictionComparisonIso_hom_fst
   exact actionRestrictionOuterComparisonIso_inv_source C S hS B G X X' φ
 
 private theorem actionRestrictionComparisonIso_hom_snd
-    (C : AlgebraicGeometry.BigFppfSite.{u}) (S : Scheme.{u}) (hS : C.Contains S)
+    (C : AlgebraicGeometry.BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : C.Contains S)
     (B : AlgebraicSpaces C S hS)
     (G X X' : Over B.obj) [GrpObj G] [ModObj G X] (φ : X' ⟶ X) :
     (actionRestrictionComparisonIso C S hS B G X X' φ).hom ≫
@@ -838,10 +840,10 @@ private theorem actionRestrictionComparisonIso_hom_snd
 /-- Étale-chart-local properties of the first projection from the arrow space of the restriction
 are those of the restricted source. -/
 private theorem holdsOnEveryEtaleChart_restriction_fst_iff
-    (C : AlgebraicGeometry.BigFppfSite.{u}) (S : Scheme.{u}) (hS : C.Contains S)
+    (C : AlgebraicGeometry.BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : C.Contains S)
     (B : AlgebraicSpaces C S hS)
     (G X X' : Over B.obj) [GrpObj G] [ModObj G X] (φ : X' ⟶ X)
-    (P : MorphismProperty Scheme.{u}) :
+    (P : MorphismProperty AlgebraicGeometry.Scheme.{u}) :
     Space.HoldsOnEveryEtaleChart C S hS P
         (pullback.fst φ.left ((𝟙 G ⊗ₘ φ).left ≫ γ[G, X].left)) ↔
       Space.HoldsOnEveryEtaleChart C S hS P
@@ -853,10 +855,10 @@ private theorem holdsOnEveryEtaleChart_restriction_fst_iff
 /-- Étale-chart-local properties of the second projection from the arrow space of the restriction
 are those of the restricted target. -/
 private theorem holdsOnEveryEtaleChart_restriction_snd_iff
-    (C : AlgebraicGeometry.BigFppfSite.{u}) (S : Scheme.{u}) (hS : C.Contains S)
+    (C : AlgebraicGeometry.BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : C.Contains S)
     (B : AlgebraicSpaces C S hS)
     (G X X' : Over B.obj) [GrpObj G] [ModObj G X] (φ : X' ⟶ X)
-    (P : MorphismProperty Scheme.{u}) :
+    (P : MorphismProperty AlgebraicGeometry.Scheme.{u}) :
     Space.HoldsOnEveryEtaleChart C S hS P
         (pullback.snd φ.left ((𝟙 G ⊗ₘ φ).left ≫ γ[G, X].left) ≫ (snd G X').left) ↔
       Space.HoldsOnEveryEtaleChart C S hS P
@@ -877,7 +879,7 @@ The criterion of Stacks 06PJ is
 `AlgebraicGeometry.Stack.isAlgebraicStack_quotientStack_iff_restrictionAlong`; with it supplied
 this is `AlgebraicGeometry.Stack.isAlgebraicStack_quotientStack_action_iff_exists_cover`. -/
 theorem isAlgebraicStack_quotientStack_action_iff
-    (C : BigFppfSite.{u}) (S : Scheme.{u}) (hS : C.Contains S)
+    (C : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : C.Contains S)
     (B : AlgebraicSpaces C S hS)
     (G X : Over B.obj) [GrpObj G] [ModObj G X]
     (hG : IsAlgebraicSpace C S hS G.left) (hX : IsAlgebraicSpace C S hS X.left)
@@ -914,7 +916,7 @@ theorem isAlgebraicStack_quotientStack_action_iff
   have hSourceEq : source.hom = (snd G X).left := eq_of_heq hSource
   have hTargetEq : target.hom = γ[G, X].left := eq_of_heq hTarget
   have hBaseEq : objectsToBase.hom = X.hom := eq_of_heq hObjectsBase
-  have hres : ∀ (X' : Over B.obj) (φ : X' ⟶ X) (P : MorphismProperty Scheme.{u}),
+  have hres : ∀ (X' : Over B.obj) (φ : X' ⟶ X) (P : MorphismProperty AlgebraicGeometry.Scheme.{u}),
       (Space.HoldsOnEveryEtaleChart C S hS P
           (pullback.fst φ.left ((𝟙 G ⊗ₘ φ).left ≫ γ[G, X].left)) ↔
         Space.HoldsOnEveryEtaleChart C S hS P
@@ -940,10 +942,10 @@ theorem isAlgebraicStack_quotientStack_action_iff
         (pullback.snd g.hom target.hom ≫ source.hom) at hcover
       rw [hTargetEq, hSourceEq] at hcover
       exact (isLocallySurjective_action_saturation_iff C S hS B G X X' φ).mp hcover
-    · exact (hres X' φ (@Flat : MorphismProperty Scheme.{u})).1.mpr hflat₁
-    · exact (hres X' φ (@LocallyOfFinitePresentation : MorphismProperty Scheme.{u})).1.mpr hfp₁
-    · exact (hres X' φ (@Flat : MorphismProperty Scheme.{u})).2.mpr hflat₂
-    · exact (hres X' φ (@LocallyOfFinitePresentation : MorphismProperty Scheme.{u})).2.mpr hfp₂
+    · exact (hres X' φ (@AlgebraicGeometry.Flat : MorphismProperty AlgebraicGeometry.Scheme.{u})).1.mpr hflat₁
+    · exact (hres X' φ (@AlgebraicGeometry.LocallyOfFinitePresentation : MorphismProperty AlgebraicGeometry.Scheme.{u})).1.mpr hfp₁
+    · exact (hres X' φ (@AlgebraicGeometry.Flat : MorphismProperty AlgebraicGeometry.Scheme.{u})).2.mpr hflat₂
+    · exact (hres X' φ (@AlgebraicGeometry.LocallyOfFinitePresentation : MorphismProperty AlgebraicGeometry.Scheme.{u})).2.mpr hfp₂
   · rintro ⟨X', hX', φ, hcover, hflat₁, hfp₁, hflat₂, hfp₂⟩
     let a : G ⊗ X' ⟶ X := (𝟙 G ⊗ₘ φ) ≫ γ[G, X]
     let U' : AlgebraicSpaces C S hS := ⟨X'.left, hX'⟩
@@ -955,10 +957,10 @@ theorem isAlgebraicStack_quotientStack_action_iff
         (pullback.snd φ.left target.hom ≫ source.hom)
       rw [hTargetEq, hSourceEq]
       exact (isLocallySurjective_action_saturation_iff C S hS B G X X' φ).mpr hcover
-    · exact (hres X' φ (@Flat : MorphismProperty Scheme.{u})).1.mp hflat₁
-    · exact (hres X' φ (@Flat : MorphismProperty Scheme.{u})).2.mp hflat₂
-    · exact (hres X' φ (@LocallyOfFinitePresentation : MorphismProperty Scheme.{u})).1.mp hfp₁
-    · exact (hres X' φ (@LocallyOfFinitePresentation : MorphismProperty Scheme.{u})).2.mp hfp₂
+    · exact (hres X' φ (@AlgebraicGeometry.Flat : MorphismProperty AlgebraicGeometry.Scheme.{u})).1.mp hflat₁
+    · exact (hres X' φ (@AlgebraicGeometry.Flat : MorphismProperty AlgebraicGeometry.Scheme.{u})).2.mp hflat₂
+    · exact (hres X' φ (@AlgebraicGeometry.LocallyOfFinitePresentation : MorphismProperty AlgebraicGeometry.Scheme.{u})).1.mp hfp₁
+    · exact (hres X' φ (@AlgebraicGeometry.LocallyOfFinitePresentation : MorphismProperty AlgebraicGeometry.Scheme.{u})).2.mp hfp₂
 
 /-- **The reduction of Stacks 06PK to Stacks 06PJ** for the action groupoid of Stacks 0444
 itself: given the groupoid criterion of Stacks 06PJ as `hgroupoid`, the quotient stack `[X/G]`
@@ -970,7 +972,7 @@ locally of finite presentation.
 With `AlgebraicGeometry.Stack.isAlgebraicStack_quotientStack_iff_restrictionAlong` supplied this
 is `AlgebraicGeometry.Stack.isAlgebraicStack_quotientStack_groupoidOfAction_iff_exists_cover`. -/
 theorem isAlgebraicStack_quotientStack_groupoidOfAction_iff
-    (C : BigFppfSite.{u}) (S : Scheme.{u}) (hS : C.Contains S)
+    (C : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : C.Contains S)
     (B : AlgebraicSpaces C S hS)
     (G X : Over B.obj) [GrpObj G] [ModObj G X]
     (hG : IsAlgebraicSpace C S hS G.left) (hX : IsAlgebraicSpace C S hS X.left)
@@ -1003,3 +1005,4 @@ theorem isAlgebraicStack_quotientStack_groupoidOfAction_iff
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

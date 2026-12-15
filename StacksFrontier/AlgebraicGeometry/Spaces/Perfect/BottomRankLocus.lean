@@ -163,17 +163,19 @@ presentation of `j`, which for the identity would be quasi-compactness and quasi
 * [The Stacks Project, Definition 0409](https://stacks.math.columbia.edu/tag/0409)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space.BottomRankLocus
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance 10000] HasDerivedCategory.standard
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-! ### The bottom cohomology of a derived pullback -/
 
@@ -461,3 +463,4 @@ theorem isBottomRankStratum_id (hbc : BottomRankBaseChange E a r)
 end AlgebraicGeometry.Space.BottomRankLocus
 
 end
+end Stacks

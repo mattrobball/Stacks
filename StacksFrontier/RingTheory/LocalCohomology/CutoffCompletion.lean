@@ -46,7 +46,7 @@ public section
 
 namespace Stacks.LocalCohomology
 
-open scoped TensorProduct
+open scoped _root_.TensorProduct
 
 /-- A linear equivalence of modules localizes to a linear equivalence of localizations. -/
 public noncomputable def localizedEquiv {R N N' : Type*} [CommRing R]
@@ -248,7 +248,7 @@ private theorem ringKrullDim_quotient_comap_eq_fibre_height_add
   have hquotBp : ringKrullDim (Bp ⧸ Pbar) = ringKrullDim (Ahat ⧸ P') :=
     ringKrullDim_eq_of_ringEquiv (DoubleQuot.quotQuotEquivQuotOfLE hJp)
   calc
-    ringKrullDim (A ⧸ p) = ringKrullDim Cp := _root_.ringKrullDim_adicCompletion_maximalIdeal
+    ringKrullDim (A ⧸ p) = ringKrullDim Cp := ringKrullDim_adicCompletion_maximalIdeal
     _ = ringKrullDim Bp := (ringKrullDim_eq_of_ringEquiv ep).symm
     _ = _ := by rwa [hPbarHeight, hquotBp] at hdimBp
 

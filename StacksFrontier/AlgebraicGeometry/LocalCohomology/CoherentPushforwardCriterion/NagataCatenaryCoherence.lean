@@ -127,7 +127,7 @@ scheme `X`, the normalization of `X` in `Spec κ(x)` is finite over `X`.
 stalks, so each residue field extension it induces is finitely generated. -/
 theorem isFinite_fromNormalization_fromSpecResidueField {X : Scheme.{u}} (x : X)
     (hX : IsNagataScheme X) : IsFinite (X.fromSpecResidueField x).fromNormalization := by
-  refine isFinite_fromNormalization (X.fromSpecResidueField x) hX
+  refine AlgebraicGeometry.isFinite_fromNormalization (X.fromSpecResidueField x) hX
     (fun U _ => finite_irreducibleComponents_of_subsingleton _) fun y => ?_
   let := ((X.fromSpecResidueField x).residueFieldMap y.val).hom.toAlgebra
   have : Algebra.EssFiniteType (X.residueField ((X.fromSpecResidueField x).base y.val))
@@ -149,7 +149,7 @@ Noetherian Nagata scheme the normalization of `X` in `Spec κ(x)` is finite over
 direct image of its structure sheaf is coherent by [Stacks, Tag 01Y6]. -/
 theorem isCoherent_residueFieldNormalizationPushforward {X : Scheme.{u}} [IsLocallyNoetherian X]
     (x : X) (hX : IsNagataScheme X) :
-    (residueFieldNormalizationPushforward X x).IsCoherent := by
+    (Root.SheafOfModules.IsCoherent (residueFieldNormalizationPushforward X x)) := by
   have : IsFinite (X.fromSpecResidueField x).fromNormalization :=
     isFinite_fromNormalization_fromSpecResidueField x hX
   have : IsLocallyNoetherian (X.fromSpecResidueField x).normalization :=
@@ -193,18 +193,18 @@ theorem `AlgebraicGeometry.isCoherent_pushforward_of_mono_of_depth_ge_two` then 
 implication (1) ⇒ (2) of [Stacks, Tag 0BJZ]. -/
 @[stacks 0AWA, ega "IV 5.11.1" "c) ⇒ a), special case"]
 theorem isCoherent_pushforward_of_isNagataScheme {X : Scheme.{u}} [IsLocallyNoetherian X]
-    (V : X.Opens) (F : V.toScheme.Modules) [F.IsCoherent]
+    (V : X.Opens) (F : V.toScheme.Modules) [(Root.SheafOfModules.IsCoherent F)]
     (hNagata : IsNagataScheme X)
-    (hCat : X.IsUniversallyCatenary)
+    (hCat : (AlgebraicGeometry.Scheme.IsUniversallyCatenary X))
     (hdim : ∀ x : V.toScheme, x ∈ Stacks.Divisors.associatedPoints F →
       TwoLePointClosureDim V x) :
-    ((Scheme.Modules.pushforward V.ι).obj F).IsCoherent := by
+    (Root.SheafOfModules.IsCoherent ((Scheme.Modules.pushforward V.ι).obj F)) := by
   refine isCoherent_pushforward_of_forall_isAssociatedPoint' V.ι F fun x hx => ?_
   obtain ⟨φ, hφ⟩ :=
     exists_mono_pullback_residueFieldNormalizationPushforward V x
-  have : (residueFieldNormalizationPushforward X (V.ι.base x)).IsCoherent :=
+  have : (Root.SheafOfModules.IsCoherent (residueFieldNormalizationPushforward X (V.ι.base x))) :=
     isCoherent_residueFieldNormalizationPushforward (V.ι.base x) hNagata
-  have : (pointClosureStructureSheaf x).IsQuasicoherent :=
+  have : (AlgebraicGeometry.pointClosureStructureSheaf x).IsQuasicoherent :=
     AlgebraicGeometry.isQuasicoherent_pointClosureStructureSheaf x
   have := hφ
   exact AlgebraicGeometry.isCoherent_pushforward_of_mono_of_depth_ge_two X V _

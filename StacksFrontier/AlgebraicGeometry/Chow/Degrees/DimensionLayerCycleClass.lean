@@ -116,7 +116,7 @@ variable {X : Scheme.{u}} (C : ChowSituation.{u}) (f : X ⟶ C.S) [LocallyOfFini
 /-- The `k`-cycle `[F]_k` of a coherent `𝒪_X`-module whose support has delta-dimension at most
 `k`, read as a function on the objects of `Coh_{≤k}(X)`. -/
 def dimensionLayerCycle (F : CoherentModulesDimLE C f k) : CycleGroup C f k :=
-  haveI : _root_.SheafOfModules.IsCoherent F.obj.obj :=
+  haveI : Root.SheafOfModules.IsCoherent F.obj.obj :=
     AlgebraicGeometry.CoherentAbelian.isCoherent_of_stacksIsCoherent F.obj.property
   cycleAssociatedToCoherentSheaf C f F.obj.obj k F.property
 
@@ -127,17 +127,17 @@ theorem dimensionLayerCycle_add ⦃S : ShortComplex (CoherentModulesDimLE C f k)
     dimensionLayerCycle C f k S.X₂ =
       dimensionLayerCycle C f k S.X₁ + dimensionLayerCycle C f k S.X₃ := by
   have h₁ : (S.map (coherentModulesDimLE C f k).ι).ShortExact :=
-    (coherentModulesDimLE C f k).shortExact_map_ι hS
+    (CategoryTheory.ObjectProperty.shortExact_map_ι (coherentModulesDimLE C f k) hS)
   have h₂ : ((S.map (coherentModulesDimLE C f k).ι).map
       (Stacks.SheafOfModules.coherentModules X.ringCatSheaf).ι).ShortExact :=
-    (Stacks.SheafOfModules.coherentModules X.ringCatSheaf).shortExact_map_ι h₁
-  have i₁ : _root_.SheafOfModules.IsCoherent ((S.map (coherentModulesDimLE C f k).ι).map
+    (CategoryTheory.ObjectProperty.shortExact_map_ι (Stacks.SheafOfModules.coherentModules X.ringCatSheaf) h₁)
+  have i₁ : Root.SheafOfModules.IsCoherent ((S.map (coherentModulesDimLE C f k).ι).map
       (Stacks.SheafOfModules.coherentModules X.ringCatSheaf).ι).X₁ :=
     AlgebraicGeometry.CoherentAbelian.isCoherent_of_stacksIsCoherent S.X₁.obj.property
-  have i₂ : _root_.SheafOfModules.IsCoherent ((S.map (coherentModulesDimLE C f k).ι).map
+  have i₂ : Root.SheafOfModules.IsCoherent ((S.map (coherentModulesDimLE C f k).ι).map
       (Stacks.SheafOfModules.coherentModules X.ringCatSheaf).ι).X₂ :=
     AlgebraicGeometry.CoherentAbelian.isCoherent_of_stacksIsCoherent S.X₂.obj.property
-  have i₃ : _root_.SheafOfModules.IsCoherent ((S.map (coherentModulesDimLE C f k).ι).map
+  have i₃ : Root.SheafOfModules.IsCoherent ((S.map (coherentModulesDimLE C f k).ι).map
       (Stacks.SheafOfModules.coherentModules X.ringCatSheaf).ι).X₃ :=
     AlgebraicGeometry.CoherentAbelian.isCoherent_of_stacksIsCoherent S.X₃.obj.property
   exact cycleAssociatedToCoherentSheaf_add C f _ h₂ k S.X₁.property S.X₂.property S.X₃.property
@@ -145,7 +145,7 @@ theorem dimensionLayerCycle_add ⦃S : ShortComplex (CoherentModulesDimLE C f k)
 /-- The cycle class of a coherent `𝒪_X`-module whose support has delta-dimension at most `k - 1`
 is zero: a point of the support has relative dimension at most `k - 1`, so it is not one of the
 points of relative dimension `k` carrying the coefficients of a `k`-cycle. -/
-private theorem cycleAssociatedToCoherentSheaf_eq_zero_of_le_pred (M : X.Modules) [M.IsCoherent]
+private theorem cycleAssociatedToCoherentSheaf_eq_zero_of_le_pred (M : X.Modules) [(Root.SheafOfModules.IsCoherent M)]
     (hk : schemeDeltaDimension C ((reducedSupport M).subschemeι ≫ f) ≤ (k : EInt))
     (hk' : schemeDeltaDimension C ((reducedSupport M).subschemeι ≫ f) ≤ ((k - 1 : ℤ) : EInt)) :
     cycleAssociatedToCoherentSheaf C f M k hk = 0 := by
@@ -164,7 +164,7 @@ private theorem cycleAssociatedToCoherentSheaf_eq_zero_of_le_pred (M : X.Modules
 theorem dimensionLayerCycle_eq_zero_of_dimensionLayerClass
     (F : (lowerDimensionClass C f (k - 1) k).FullSubcategory) :
     dimensionLayerCycle C f k F.obj = 0 := by
-  have : _root_.SheafOfModules.IsCoherent F.obj.obj.obj :=
+  have : Root.SheafOfModules.IsCoherent F.obj.obj.obj :=
     AlgebraicGeometry.CoherentAbelian.isCoherent_of_stacksIsCoherent F.obj.obj.property
   exact cycleAssociatedToCoherentSheaf_eq_zero_of_le_pred C f k F.obj.obj.obj F.obj.property
     F.property
@@ -176,7 +176,7 @@ sequences to short exact sequences. -/
 theorem shortExact_map_ι_lowerDimensionClass
     ⦃S : ShortComplex (lowerDimensionClass C f (k - 1) k).FullSubcategory⦄ (hS : S.ShortExact) :
     (S.map (lowerDimensionClass C f (k - 1) k).ι).ShortExact :=
-  (lowerDimensionClass C f (k - 1) k).shortExact_map_ι hS
+  (CategoryTheory.ObjectProperty.shortExact_map_ι (lowerDimensionClass C f (k - 1) k) hS)
 
 /-- The localization functor onto the dimension layer carries short exact sequences to short
 exact sequences. -/
@@ -187,28 +187,28 @@ theorem shortExact_map_q_lowerDimensionClass
 
 /-- The cycle class as a homomorphism out of the Grothendieck group of `Coh_{≤k}(X)`. -/
 def dimensionLayerCycleHomAux :
-    GrothendieckGroup (CoherentModulesDimLE C f k) →+ CycleGroup C f k :=
-  GrothendieckGroup.lift (dimensionLayerCycle C f k) (dimensionLayerCycle_add C f k)
+    CategoryTheory.GrothendieckGroup (CoherentModulesDimLE C f k) →+ CycleGroup C f k :=
+  CategoryTheory.GrothendieckGroup.lift (dimensionLayerCycle C f k) (dimensionLayerCycle_add C f k)
 
 /-- The cycle class homomorphism out of `K₀(Coh_{≤k}(X))` kills the image of
 `K₀(Coh_{≤k-1}(X))`. -/
 theorem dimensionLayerCycleHomAux_comp_map_ι :
     (dimensionLayerCycleHomAux C f k).comp
-        (GrothendieckGroup.map (lowerDimensionClass C f (k - 1) k).ι
+        (CategoryTheory.GrothendieckGroup.map (lowerDimensionClass C f (k - 1) k).ι
           (shortExact_map_ι_lowerDimensionClass C f k)) = 0 := by
-  refine GrothendieckGroup.hom_ext fun F => ?_
-  rw [AddMonoidHom.comp_apply, GrothendieckGroup.map_of, dimensionLayerCycleHomAux,
-    GrothendieckGroup.lift_of, AddMonoidHom.zero_apply]
+  refine CategoryTheory.GrothendieckGroup.hom_ext fun F => ?_
+  rw [AddMonoidHom.comp_apply, CategoryTheory.GrothendieckGroup.map_of, dimensionLayerCycleHomAux,
+    CategoryTheory.GrothendieckGroup.lift_of, AddMonoidHom.zero_apply]
   exact dimensionLayerCycle_eq_zero_of_dimensionLayerClass C f k F
 
 /-- **Stacks 02MX (1)** for the dimension layer: the Grothendieck group of the layer is the
 Grothendieck group of `Coh_{≤k}(X)` modulo the image of that of `Coh_{≤k-1}(X)`. -/
 def dimensionLayerGrothendieckGroupEquiv :
-    GrothendieckGroup (CoherentModulesDimLE C f k) ⧸
-        (GrothendieckGroup.map (lowerDimensionClass C f (k - 1) k).ι
+    CategoryTheory.GrothendieckGroup (CoherentModulesDimLE C f k) ⧸
+        (CategoryTheory.GrothendieckGroup.map (lowerDimensionClass C f (k - 1) k).ι
           (shortExact_map_ι_lowerDimensionClass C f k)).range ≃+
-      GrothendieckGroup (coherentDimensionQuotient C f (k - 1) k) :=
-  ObjectProperty.SerreClassLocalization.grothendieckGroupEquiv
+      CategoryTheory.GrothendieckGroup (coherentDimensionQuotient C f (k - 1) k) :=
+  CategoryTheory.ObjectProperty.SerreClassLocalization.grothendieckGroupEquiv
     (lowerDimensionClass C f (k - 1) k).isoModSerre.Q (lowerDimensionClass C f (k - 1) k)
     (shortExact_map_ι_lowerDimensionClass C f k) (shortExact_map_q_lowerDimensionClass C f k)
 
@@ -218,7 +218,7 @@ sequences and vanishes on support dimension at most `k - 1`, so it descends to t
 group of the dimension layer. -/
 @[stacks 02S9 "the map `K₀(Coh_{≤k}/Coh_{≤k-1}) → Z_k(X)`, `F ↦ [F]_k`"]
 def dimensionLayerCycleHom :
-    GrothendieckGroup (coherentDimensionQuotient C f (k - 1) k) →+ CycleGroup C f k :=
+    CategoryTheory.GrothendieckGroup (coherentDimensionQuotient C f (k - 1) k) →+ CycleGroup C f k :=
   (QuotientAddGroup.lift _ (dimensionLayerCycleHomAux C f k)
         ((AddMonoidHom.range_le_ker_iff _ _).2
           (dimensionLayerCycleHomAux_comp_map_ι C f k))).comp
@@ -230,15 +230,15 @@ the image of a coherent `𝒪_X`-module `F` of support dimension at most `k` to 
 @[stacks 02S9 "the formula `F ↦ [F]_k` for the map out of `K₀(Coh_{≤k}/Coh_{≤k-1})`"]
 theorem dimensionLayerCycleHom_of (F : CoherentModulesDimLE C f k) :
     dimensionLayerCycleHom C f k
-        (GrothendieckGroup.of
+        (CategoryTheory.GrothendieckGroup.of
           ((lowerDimensionClass C f (k - 1) k).isoModSerre.Q.obj F)) =
       dimensionLayerCycle C f k F := by
   have h : (dimensionLayerGrothendieckGroupEquiv C f k).symm
-      (GrothendieckGroup.of ((lowerDimensionClass C f (k - 1) k).isoModSerre.Q.obj F)) =
-      QuotientAddGroup.mk (GrothendieckGroup.of F) :=
-    ObjectProperty.SerreClassLocalization.grothendieckGroupEquiv_symm_of_obj _ _ _ _ F
+      (CategoryTheory.GrothendieckGroup.of ((lowerDimensionClass C f (k - 1) k).isoModSerre.Q.obj F)) =
+      QuotientAddGroup.mk (CategoryTheory.GrothendieckGroup.of F) :=
+    CategoryTheory.ObjectProperty.SerreClassLocalization.grothendieckGroupEquiv_symm_of_obj _ _ _ _ F
   rw [dimensionLayerCycleHom, AddMonoidHom.comp_apply, AddEquiv.coe_toAddMonoidHom, h,
-    QuotientAddGroup.lift_mk, dimensionLayerCycleHomAux, GrothendieckGroup.lift_of]
+    QuotientAddGroup.lift_mk, dimensionLayerCycleHomAux, CategoryTheory.GrothendieckGroup.lift_of]
 
 end Stacks.Chow
 

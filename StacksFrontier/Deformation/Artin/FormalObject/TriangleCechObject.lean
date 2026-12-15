@@ -75,14 +75,16 @@ data for the presentation of the quotient stack (Stacks 044X part (4),
 `AlgebraicGeometry.Stack.effective_presentingDescentDatum`), is not in this file.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 open scoped CategoryTheory.MonObj
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-! ### Morphisms out of the spectrum of a ring split by two coprime ideals -/
 
@@ -117,48 +119,48 @@ theorem quotientMk_comp_ringEquivProdOfIsCoprime_symm' :
   obtain ⟨s, rfl⟩ := (ringEquivProdOfIsCoprime hIJ hIJ0).surjective p
   exact congrArg _ ((ringEquivProdOfIsCoprime hIJ hIJ0).symm_apply_apply s)
 
-variable {Z : Scheme.{u}}
+variable {Z : AlgebraicGeometry.Scheme.{u}}
 
 /-- The morphism out of `Spec S` which is `φ₀` on the piece `Spec (S ⧸ I)` and `φ₁` on the piece
 `Spec (S ⧸ J)`, for two coprime ideals `I`, `J` of `S` meeting in zero. -/
-def specPiecewise (φ₀ : Spec (.of (S ⧸ I)) ⟶ Z) (φ₁ : Spec (.of (S ⧸ J)) ⟶ Z) :
-    Spec (.of S) ⟶ Z :=
-  Spec.map (CommRingCat.ofHom (ringEquivProdOfIsCoprime hIJ hIJ0).symm.toRingHom) ≫
-    inv (coprodSpec (S ⧸ I) (S ⧸ J)) ≫ coprod.desc φ₀ φ₁
+def specPiecewise (φ₀ : AlgebraicGeometry.Spec (.of (S ⧸ I)) ⟶ Z) (φ₁ : AlgebraicGeometry.Spec (.of (S ⧸ J)) ⟶ Z) :
+    AlgebraicGeometry.Spec (.of S) ⟶ Z :=
+  AlgebraicGeometry.Spec.map (CommRingCat.ofHom (ringEquivProdOfIsCoprime hIJ hIJ0).symm.toRingHom) ≫
+    inv (AlgebraicGeometry.coprodSpec (S ⧸ I) (S ⧸ J)) ≫ coprod.desc φ₀ φ₁
 
 /-- The piecewise morphism restricts to `φ₀` on the piece `Spec (S ⧸ I)`. -/
 @[reassoc]
-theorem Spec_map_mk_comp_specPiecewise_left (φ₀ : Spec (.of (S ⧸ I)) ⟶ Z)
-    (φ₁ : Spec (.of (S ⧸ J)) ⟶ Z) :
-    Spec.map (CommRingCat.ofHom (Ideal.Quotient.mk I)) ≫ specPiecewise hIJ hIJ0 φ₀ φ₁ = φ₀ := by
-  rw [specPiecewise, ← Category.assoc, ← Spec.map_comp, ← CommRingCat.ofHom_comp,
-    quotientMk_comp_ringEquivProdOfIsCoprime_symm, ← coprodSpec_inl, Category.assoc,
+theorem Spec_map_mk_comp_specPiecewise_left (φ₀ : AlgebraicGeometry.Spec (.of (S ⧸ I)) ⟶ Z)
+    (φ₁ : AlgebraicGeometry.Spec (.of (S ⧸ J)) ⟶ Z) :
+    AlgebraicGeometry.Spec.map (CommRingCat.ofHom (Ideal.Quotient.mk I)) ≫ specPiecewise hIJ hIJ0 φ₀ φ₁ = φ₀ := by
+  rw [specPiecewise, ← Category.assoc, ← AlgebraicGeometry.Spec.map_comp, ← CommRingCat.ofHom_comp,
+    quotientMk_comp_ringEquivProdOfIsCoprime_symm, ← AlgebraicGeometry.coprodSpec_inl, Category.assoc,
     IsIso.hom_inv_id_assoc, coprod.inl_desc]
 
 /-- The piecewise morphism restricts to `φ₁` on the piece `Spec (S ⧸ J)`. -/
 @[reassoc]
-theorem Spec_map_mk_comp_specPiecewise_right (φ₀ : Spec (.of (S ⧸ I)) ⟶ Z)
-    (φ₁ : Spec (.of (S ⧸ J)) ⟶ Z) :
-    Spec.map (CommRingCat.ofHom (Ideal.Quotient.mk J)) ≫ specPiecewise hIJ hIJ0 φ₀ φ₁ = φ₁ := by
-  rw [specPiecewise, ← Category.assoc, ← Spec.map_comp, ← CommRingCat.ofHom_comp,
-    quotientMk_comp_ringEquivProdOfIsCoprime_symm', ← coprodSpec_inr, Category.assoc,
+theorem Spec_map_mk_comp_specPiecewise_right (φ₀ : AlgebraicGeometry.Spec (.of (S ⧸ I)) ⟶ Z)
+    (φ₁ : AlgebraicGeometry.Spec (.of (S ⧸ J)) ⟶ Z) :
+    AlgebraicGeometry.Spec.map (CommRingCat.ofHom (Ideal.Quotient.mk J)) ≫ specPiecewise hIJ hIJ0 φ₀ φ₁ = φ₁ := by
+  rw [specPiecewise, ← Category.assoc, ← AlgebraicGeometry.Spec.map_comp, ← CommRingCat.ofHom_comp,
+    quotientMk_comp_ringEquivProdOfIsCoprime_symm', ← AlgebraicGeometry.coprodSpec_inr, Category.assoc,
     IsIso.hom_inv_id_assoc, coprod.inr_desc]
 
 include hIJ hIJ0 in
 /-- Two morphisms out of `Spec S` agree as soon as they agree on the two pieces. -/
-theorem specPiecewise_ext {f g : Spec (.of S) ⟶ Z}
-    (h₀ : Spec.map (CommRingCat.ofHom (Ideal.Quotient.mk I)) ≫ f =
-      Spec.map (CommRingCat.ofHom (Ideal.Quotient.mk I)) ≫ g)
-    (h₁ : Spec.map (CommRingCat.ofHom (Ideal.Quotient.mk J)) ≫ f =
-      Spec.map (CommRingCat.ofHom (Ideal.Quotient.mk J)) ≫ g) : f = g := by
+theorem specPiecewise_ext {f g : AlgebraicGeometry.Spec (.of S) ⟶ Z}
+    (h₀ : AlgebraicGeometry.Spec.map (CommRingCat.ofHom (Ideal.Quotient.mk I)) ≫ f =
+      AlgebraicGeometry.Spec.map (CommRingCat.ofHom (Ideal.Quotient.mk I)) ≫ g)
+    (h₁ : AlgebraicGeometry.Spec.map (CommRingCat.ofHom (Ideal.Quotient.mk J)) ≫ f =
+      AlgebraicGeometry.Spec.map (CommRingCat.ofHom (Ideal.Quotient.mk J)) ≫ g) : f = g := by
   set e := ringEquivProdOfIsCoprime hIJ hIJ0
-  have hinv : Spec.map (CommRingCat.ofHom e.symm.toRingHom) ≫
-      Spec.map (CommRingCat.ofHom e.toRingHom) = 𝟙 _ := by
-    rw [← Spec.map_comp, ← CommRingCat.ofHom_comp, RingEquiv.symm_toRingHom_comp_toRingHom,
-      CommRingCat.ofHom_id, Spec.map_id]
-  have key : ∀ h : Spec (.of S) ⟶ Z, h = Spec.map (CommRingCat.ofHom e.symm.toRingHom) ≫
-      inv (coprodSpec (S ⧸ I) (S ⧸ J)) ≫ (coprodSpec (S ⧸ I) (S ⧸ J) ≫
-        Spec.map (CommRingCat.ofHom e.toRingHom) ≫ h) := by
+  have hinv : AlgebraicGeometry.Spec.map (CommRingCat.ofHom e.symm.toRingHom) ≫
+      AlgebraicGeometry.Spec.map (CommRingCat.ofHom e.toRingHom) = 𝟙 _ := by
+    rw [← AlgebraicGeometry.Spec.map_comp, ← CommRingCat.ofHom_comp, RingEquiv.symm_toRingHom_comp_toRingHom,
+      CommRingCat.ofHom_id, AlgebraicGeometry.Spec.map_id]
+  have key : ∀ h : AlgebraicGeometry.Spec (.of S) ⟶ Z, h = AlgebraicGeometry.Spec.map (CommRingCat.ofHom e.symm.toRingHom) ≫
+      inv (AlgebraicGeometry.coprodSpec (S ⧸ I) (S ⧸ J)) ≫ (AlgebraicGeometry.coprodSpec (S ⧸ I) (S ⧸ J) ≫
+        AlgebraicGeometry.Spec.map (CommRingCat.ofHom e.toRingHom) ≫ h) := by
     intro h
     rw [IsIso.inv_hom_id_assoc, reassoc_of% hinv]
   have hfst : (RingHom.fst (S ⧸ I) (S ⧸ J)).comp e.toRingHom = Ideal.Quotient.mk I := by
@@ -167,16 +169,16 @@ theorem specPiecewise_ext {f g : Spec (.of S) ⟶ Z}
   have hsnd : (RingHom.snd (S ⧸ I) (S ⧸ J)).comp e.toRingHom = Ideal.Quotient.mk J := by
     ext s
     simp [e]
-  have hl : ∀ h : Spec (.of S) ⟶ Z, coprod.inl ≫ coprodSpec (S ⧸ I) (S ⧸ J) ≫
-      Spec.map (CommRingCat.ofHom e.toRingHom) ≫ h =
-        Spec.map (CommRingCat.ofHom (Ideal.Quotient.mk I)) ≫ h := by
+  have hl : ∀ h : AlgebraicGeometry.Spec (.of S) ⟶ Z, coprod.inl ≫ AlgebraicGeometry.coprodSpec (S ⧸ I) (S ⧸ J) ≫
+      AlgebraicGeometry.Spec.map (CommRingCat.ofHom e.toRingHom) ≫ h =
+        AlgebraicGeometry.Spec.map (CommRingCat.ofHom (Ideal.Quotient.mk I)) ≫ h := by
     intro h
-    rw [coprodSpec_inl_assoc, ← Spec.map_comp_assoc, ← CommRingCat.ofHom_comp, hfst]
-  have hr : ∀ h : Spec (.of S) ⟶ Z, coprod.inr ≫ coprodSpec (S ⧸ I) (S ⧸ J) ≫
-      Spec.map (CommRingCat.ofHom e.toRingHom) ≫ h =
-        Spec.map (CommRingCat.ofHom (Ideal.Quotient.mk J)) ≫ h := by
+    rw [AlgebraicGeometry.coprodSpec_inl_assoc, ← AlgebraicGeometry.Spec.map_comp_assoc, ← CommRingCat.ofHom_comp, hfst]
+  have hr : ∀ h : AlgebraicGeometry.Spec (.of S) ⟶ Z, coprod.inr ≫ AlgebraicGeometry.coprodSpec (S ⧸ I) (S ⧸ J) ≫
+      AlgebraicGeometry.Spec.map (CommRingCat.ofHom e.toRingHom) ≫ h =
+        AlgebraicGeometry.Spec.map (CommRingCat.ofHom (Ideal.Quotient.mk J)) ≫ h := by
     intro h
-    rw [coprodSpec_inr_assoc, ← Spec.map_comp_assoc, ← CommRingCat.ofHom_comp, hsnd]
+    rw [AlgebraicGeometry.coprodSpec_inr_assoc, ← AlgebraicGeometry.Spec.map_comp_assoc, ← CommRingCat.ofHom_comp, hsnd]
   rw [key f, key g]
   congr 2
   refine coprod.hom_ext ?_ ?_
@@ -185,25 +187,25 @@ theorem specPiecewise_ext {f g : Spec (.of S) ⟶ Z}
 
 /-- A point of `Spec S` lying on the piece `Spec (S ⧸ I)` sees `φ₀`. -/
 theorem Spec_map_comp_specPiecewise_left {L : Type u} [CommRing L] (ψ : S →+* L)
-    (hψ : I ≤ RingHom.ker ψ) (φ₀ : Spec (.of (S ⧸ I)) ⟶ Z) (φ₁ : Spec (.of (S ⧸ J)) ⟶ Z) :
-    Spec.map (CommRingCat.ofHom ψ) ≫ specPiecewise hIJ hIJ0 φ₀ φ₁ =
-      Spec.map (CommRingCat.ofHom (Ideal.Quotient.lift I ψ hψ)) ≫ φ₀ := by
-  have h : Spec.map (CommRingCat.ofHom ψ) =
-      Spec.map (CommRingCat.ofHom (Ideal.Quotient.lift I ψ hψ)) ≫
-        Spec.map (CommRingCat.ofHom (Ideal.Quotient.mk I)) := by
-    rw [← Spec.map_comp, ← CommRingCat.ofHom_comp]
+    (hψ : I ≤ RingHom.ker ψ) (φ₀ : AlgebraicGeometry.Spec (.of (S ⧸ I)) ⟶ Z) (φ₁ : AlgebraicGeometry.Spec (.of (S ⧸ J)) ⟶ Z) :
+    AlgebraicGeometry.Spec.map (CommRingCat.ofHom ψ) ≫ specPiecewise hIJ hIJ0 φ₀ φ₁ =
+      AlgebraicGeometry.Spec.map (CommRingCat.ofHom (Ideal.Quotient.lift I ψ hψ)) ≫ φ₀ := by
+  have h : AlgebraicGeometry.Spec.map (CommRingCat.ofHom ψ) =
+      AlgebraicGeometry.Spec.map (CommRingCat.ofHom (Ideal.Quotient.lift I ψ hψ)) ≫
+        AlgebraicGeometry.Spec.map (CommRingCat.ofHom (Ideal.Quotient.mk I)) := by
+    rw [← AlgebraicGeometry.Spec.map_comp, ← CommRingCat.ofHom_comp]
     rfl
   rw [h, Category.assoc, Spec_map_mk_comp_specPiecewise_left]
 
 /-- A point of `Spec S` lying on the piece `Spec (S ⧸ J)` sees `φ₁`. -/
 theorem Spec_map_comp_specPiecewise_right {L : Type u} [CommRing L] (ψ : S →+* L)
-    (hψ : J ≤ RingHom.ker ψ) (φ₀ : Spec (.of (S ⧸ I)) ⟶ Z) (φ₁ : Spec (.of (S ⧸ J)) ⟶ Z) :
-    Spec.map (CommRingCat.ofHom ψ) ≫ specPiecewise hIJ hIJ0 φ₀ φ₁ =
-      Spec.map (CommRingCat.ofHom (Ideal.Quotient.lift J ψ hψ)) ≫ φ₁ := by
-  have h : Spec.map (CommRingCat.ofHom ψ) =
-      Spec.map (CommRingCat.ofHom (Ideal.Quotient.lift J ψ hψ)) ≫
-        Spec.map (CommRingCat.ofHom (Ideal.Quotient.mk J)) := by
-    rw [← Spec.map_comp, ← CommRingCat.ofHom_comp]
+    (hψ : J ≤ RingHom.ker ψ) (φ₀ : AlgebraicGeometry.Spec (.of (S ⧸ I)) ⟶ Z) (φ₁ : AlgebraicGeometry.Spec (.of (S ⧸ J)) ⟶ Z) :
+    AlgebraicGeometry.Spec.map (CommRingCat.ofHom ψ) ≫ specPiecewise hIJ hIJ0 φ₀ φ₁ =
+      AlgebraicGeometry.Spec.map (CommRingCat.ofHom (Ideal.Quotient.lift J ψ hψ)) ≫ φ₁ := by
+  have h : AlgebraicGeometry.Spec.map (CommRingCat.ofHom ψ) =
+      AlgebraicGeometry.Spec.map (CommRingCat.ofHom (Ideal.Quotient.lift J ψ hψ)) ≫
+        AlgebraicGeometry.Spec.map (CommRingCat.ofHom (Ideal.Quotient.mk J)) := by
+    rw [← AlgebraicGeometry.Spec.map_comp, ← CommRingCat.ofHom_comp]
     rfl
   rw [h, Category.assoc, Spec_map_mk_comp_specPiecewise_right]
 
@@ -216,23 +218,23 @@ section SpecOver
 variable (k K : Type u) [CommRing k] [CommRing K] [Algebra k K]
 
 /-- The spectrum of a `K`-algebra `T`, as a scheme over `Spec k` through `Spec K`. -/
-abbrev specOverField (T : Type u) [CommRing T] [Algebra K T] : Over (Spec (.of k)) :=
-  Over.mk (Spec.map (CommRingCat.ofHom (algebraMap K T)) ≫
-    Spec.map (CommRingCat.ofHom (algebraMap k K)))
+abbrev specOverField (T : Type u) [CommRing T] [Algebra K T] : Over (AlgebraicGeometry.Spec (.of k)) :=
+  Over.mk (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap K T)) ≫
+    AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k K)))
 
 variable {k K}
 
 /-- The morphism of schemes over `Spec k` induced by a map of `K`-algebras. -/
 def specOverFieldMap {T T' : Type u} [CommRing T] [Algebra K T] [CommRing T'] [Algebra K T']
     (ψ : T →ₐ[K] T') : specOverField k K T' ⟶ specOverField k K T :=
-  Over.homMk (Spec.map (CommRingCat.ofHom ψ.toRingHom)) (by
+  Over.homMk (AlgebraicGeometry.Spec.map (CommRingCat.ofHom ψ.toRingHom)) (by
     dsimp
-    rw [← Spec.map_comp_assoc, ← CommRingCat.ofHom_comp, AlgHom.comp_algebraMap])
+    rw [← AlgebraicGeometry.Spec.map_comp_assoc, ← CommRingCat.ofHom_comp, AlgHom.comp_algebraMap])
 
 @[simp]
 theorem specOverFieldMap_left {T T' : Type u} [CommRing T] [Algebra K T] [CommRing T']
     [Algebra K T'] (ψ : T →ₐ[K] T') :
-    (specOverFieldMap (k := k) ψ).left = Spec.map (CommRingCat.ofHom ψ.toRingHom) :=
+    (specOverFieldMap (k := k) ψ).left = AlgebraicGeometry.Spec.map (CommRingCat.ofHom ψ.toRingHom) :=
   rfl
 
 /-- `specOverFieldMap` sends the identity to the identity. -/
@@ -241,7 +243,7 @@ theorem specOverFieldMap_id {T : Type u} [CommRing T] [Algebra K T] :
     specOverFieldMap (k := k) (AlgHom.id K T) = 𝟙 _ := by
   ext1
   simp only [specOverFieldMap_left, Over.id_left]
-  exact Spec.map_id _
+  exact AlgebraicGeometry.Spec.map_id _
 
 /-- `specOverFieldMap` turns composition of algebra maps into composition of morphisms. -/
 theorem specOverFieldMap_comp {T T' T'' : Type u} [CommRing T] [Algebra K T] [CommRing T']
@@ -249,7 +251,7 @@ theorem specOverFieldMap_comp {T T' T'' : Type u} [CommRing T] [Algebra K T] [Co
     specOverFieldMap (k := k) ψ' ≫ specOverFieldMap ψ = specOverFieldMap (ψ'.comp ψ) := by
   ext1
   simp only [Over.comp_left, specOverFieldMap_left]
-  rw [← Spec.map_comp, ← CommRingCat.ofHom_comp]
+  rw [← AlgebraicGeometry.Spec.map_comp, ← CommRingCat.ofHom_comp]
   rfl
 
 end SpecOver
@@ -260,7 +262,7 @@ section OverPiecewise
 
 variable {k K : Type u} [CommRing k] [CommRing K] [Algebra k K]
   {S : Type u} [CommRing S] [Algebra K S] {I J : Ideal S} (hIJ : IsCoprime I J)
-  (hIJ0 : I ⊓ J = ⊥) {Z : Over (Spec (.of k))}
+  (hIJ0 : I ⊓ J = ⊥) {Z : Over (AlgebraicGeometry.Spec (.of k))}
 
 /-- The morphism of schemes over `Spec k` out of `Spec S` which is `a` on `Spec (S ⧸ I)` and `b` on
 `Spec (S ⧸ J)`. -/
@@ -270,10 +272,10 @@ def overPiecewise (a : specOverField k K (S ⧸ I) ⟶ Z) (b : specOverField k K
     refine specPiecewise_ext hIJ hIJ0 ?_ ?_
     · rw [Spec_map_mk_comp_specPiecewise_left_assoc, Over.w a]
       dsimp
-      rw [← Spec.map_comp_assoc, ← CommRingCat.ofHom_comp]
+      rw [← AlgebraicGeometry.Spec.map_comp_assoc, ← CommRingCat.ofHom_comp]
     · rw [Spec_map_mk_comp_specPiecewise_right_assoc, Over.w b]
       dsimp
-      rw [← Spec.map_comp_assoc, ← CommRingCat.ofHom_comp])
+      rw [← AlgebraicGeometry.Spec.map_comp_assoc, ← CommRingCat.ofHom_comp])
 
 /-- A point of `Spec S` on the piece `Spec (S ⧸ I)` sees `a`. -/
 theorem specOverFieldMap_comp_overPiecewise_left {L : Type u} [CommRing L] [Algebra K L]
@@ -309,7 +311,7 @@ end AlgebraicGeometry
 
 namespace Deformation.Artin
 
-open AlgebraicGeometry
+open AlgebraicGeometry _root_.AlgebraicGeometry
 
 /-! ### The thickened triangle and its two-open cover -/
 
@@ -630,3 +632,4 @@ end Transition
 end Deformation.Artin
 
 end
+end Stacks

@@ -23,24 +23,26 @@ quasi-coherent `𝒪_X`-module, for every `V ∈ B`.
 * [Stacks Project, Tag 08D5](https://stacks.math.columbia.edu/tag/08D5)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite TopologicalSpace
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite TopologicalSpace
 
 universe u
 
 attribute [local instance] HasDerivedCategory.standard
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- For a quasi-compact and quasi-separated `f : X ⟶ S` with `S` quasi-compact there are an `N`
 and a basis `B` of the opens of `S` such that `R ᵖ Γ(f⁻¹ V, -)` vanishes on every quasi-coherent
 `𝒪_X`-module, for every `V ∈ B` and every `p ≥ N`. -/
-theorem exists_isBasis_isZero_rightDerivedPlus_sectionsOnPreimage {X S : Scheme.{u}} (f : X ⟶ S)
-    [QuasiCompact f] [QuasiSeparated f] [CompactSpace S] :
+theorem exists_isBasis_isZero_rightDerivedPlus_sectionsOnPreimage {X S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S)
+    [AlgebraicGeometry.QuasiCompact f] [AlgebraicGeometry.QuasiSeparated f] [CompactSpace S] :
     ∃ (N : ℕ) (B : Set S.Opens), Opens.IsBasis B ∧
       ∀ V ∈ B, ∀ M : X.Modules, M.IsQuasicoherent → ∀ p : ℤ, (N : ℤ) ≤ p →
-        IsZero (((secF X.ringCatSheaf (f ⁻¹ᵁ V)).rightDerivedPlus p).obj M) := by
+        IsZero (((CategoryTheory.Functor.rightDerivedPlus (secF X.ringCatSheaf (f ⁻¹ᵁ V)) p)).obj M) := by
   obtain ⟨n, B, hB, hvan⟩ := exists_isBasis_isZero_cohomology_preimage f
   refine ⟨n, B, hB, fun V hV M hM p hp ↦ ?_⟩
   have : M.IsQuasicoherent := hM
@@ -52,3 +54,4 @@ theorem exists_isBasis_isZero_rightDerivedPlus_sectionsOnPreimage {X S : Scheme.
 end AlgebraicGeometry
 
 end
+end Stacks

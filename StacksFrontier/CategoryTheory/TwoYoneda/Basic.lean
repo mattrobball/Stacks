@@ -90,8 +90,9 @@ morphisms: based natural transformations).
 
 @[expose] public section
 
+namespace Stacks
 set_option backward.isDefEq.respectTransparency false
-open CategoryTheory
+open _root_.CategoryTheory
 
 namespace CategoryTheory
 
@@ -186,7 +187,7 @@ This is the unique-fill-in axiom `IsFiberedInGroupoids.unique_lift` repackaged a
 Mathlib's `map` / `fac` / `map_uniq` / `ext` API replaces the `eqToHom` bookkeeping that
 comparing arrows at `a` with arrows at `id_U` would otherwise need. -/
 lemma Functor.TwoYoneda.isStronglyCartesian_map_from_mkIdTerminal (p : S ⥤ C)
-    (hp : p.IsFiberedInGroupoids) (U : C)
+    (hp : (IsFiberedInGroupoids p)) (U : C)
     (G : BasedCategory.ofFunctor (Over.forget U) ⥤ᵇ BasedCategory.ofFunctor p) (a : Over U) :
     p.IsStronglyCartesian a.hom (G.map (Over.mkIdTerminal.from a)) :=
   hp.isStronglyCartesian_homLift a.hom _
@@ -199,7 +200,7 @@ naturality along the unique arrow `term a : a ⟶ id_U` makes both composites wi
 `G'.map (term a)` equal to `G.map (term a) ≫ η.app id_U`. Since `G'.map (term a)` lies
 over `f`, the unique-fill-in axiom of `IsFiberedInGroupoids` admits at most one arrow
 over `𝟙 V` with that composite, so `η.app a = η'.app a`. -/
-lemma Functor.twoYonedaEvaluation_faithful (p : S ⥤ C) (hp : p.IsFiberedInGroupoids) (U : C) :
+lemma Functor.twoYonedaEvaluation_faithful (p : S ⥤ C) (hp : (IsFiberedInGroupoids p)) (U : C) :
     (Functor.twoYonedaEvaluation p U).Faithful := by
   apply Functor.Faithful.mk
   intro G G' η η' heq
@@ -208,7 +209,7 @@ lemma Functor.twoYonedaEvaluation_faithful (p : S ⥤ C) (hp : p.IsFiberedInGrou
   apply NatTrans.ext
   funext a
   have := Functor.TwoYoneda.isStronglyCartesian_map_from_mkIdTerminal p hp U G' a
-  refine IsStronglyCartesian.ext p a.hom (G'.map (Over.mkIdTerminal.from a)) (𝟙 a.left) ?_
+  refine Functor.IsStronglyCartesian.ext p a.hom (G'.map (Over.mkIdTerminal.from a)) (𝟙 a.left) ?_
   rw [← η.toNatTrans.naturality, ← η'.toNatTrans.naturality, hid]
 
 /-- The evaluation functor of the 2-Yoneda lemma is full.
@@ -226,7 +227,7 @@ through `G'.map (term a')` (using `g ≫ term a' = term a`, which holds since `i
 terminal). Lying over an identity is exactly the based condition on `η`, and at
 `a = id_U` the arrow `θ` itself is a filler, so `η.app id_U = θ` and `η` evaluates
 to `θ`. -/
-lemma Functor.twoYonedaEvaluation_full (p : S ⥤ C) (hp : p.IsFiberedInGroupoids) (U : C) :
+lemma Functor.twoYonedaEvaluation_full (p : S ⥤ C) (hp : (IsFiberedInGroupoids p)) (U : C) :
     (Functor.twoYonedaEvaluation p U).Full := by
   apply Functor.Full.mk
   intro G G' θ
@@ -238,22 +239,22 @@ lemma Functor.twoYonedaEvaluation_full (p : S ⥤ C) (hp : p.IsFiberedInGroupoid
   have hsc : ∀ a : Over U, p.IsStronglyCartesian a.hom (G'.map (Over.mkIdTerminal.from a)) :=
     Functor.TwoYoneda.isStronglyCartesian_map_from_mkIdTerminal p hp U G'
   let fill : ∀ a : Over U, G.obj a ⟶ G'.obj a := fun a =>
-    IsStronglyCartesian.map p a.hom (G'.map (Over.mkIdTerminal.from a))
+    Functor.IsStronglyCartesian.map p a.hom (G'.map (Over.mkIdTerminal.from a))
       (Category.id_comp a.hom).symm (G.map (Over.mkIdTerminal.from a) ≫ θ.val)
   refine ⟨{
       toNatTrans := { app := fill, naturality := fun a a' g => ?_ }
       isHomLift' := fun a => ?_ }, ?_⟩
   · have hgt : g ≫ Over.mkIdTerminal.from a' = Over.mkIdTerminal.from a :=
       Over.mkIdTerminal.hom_ext _ _
-    refine IsStronglyCartesian.ext p a'.hom (G'.map (Over.mkIdTerminal.from a'))
+    refine Functor.IsStronglyCartesian.ext p a'.hom (G'.map (Over.mkIdTerminal.from a'))
       ((Over.forget U).map g) ?_
-    rw [Category.assoc, IsStronglyCartesian.fac, Category.assoc, ← G'.map_comp, hgt,
-      IsStronglyCartesian.fac, ← Category.assoc, ← G.map_comp, hgt]
+    rw [Category.assoc, Functor.IsStronglyCartesian.fac, Category.assoc, ← G'.map_comp, hgt,
+      Functor.IsStronglyCartesian.fac, ← Category.assoc, ← G.map_comp, hgt]
   · have : p.IsHomLift (𝟙 a.left) (fill a) := inferInstance
     simpa [BasedCategory.ofFunctor] using this
   · have : p.IsHomLift (𝟙 (Over.mk (𝟙 U)).left) θ.val := hθ
     apply Functor.Fiber.hom_ext
-    refine (IsStronglyCartesian.map_uniq p (Over.mk (𝟙 U)).hom
+    refine (Functor.IsStronglyCartesian.map_uniq p (Over.mk (𝟙 U)).hom
       (G'.map (Over.mkIdTerminal.from (Over.mk (𝟙 U)))) (Category.id_comp _).symm _ θ.val ?_).symm
     rw [Over.mkIdTerminal.hom_ext (Over.mkIdTerminal.from (Over.mk (𝟙 U)))
       (𝟙 (Over.mk (𝟙 U)))]
@@ -273,6 +274,7 @@ terminal object `id_U` the arrow `φ_{id_U}` lies over `𝟙 U`, so it is an arr
 -/
 
 namespace Functor.TwoYoneda
+open scoped _root_.CategoryTheory.Functor
 
 /-- Chosen lift data for an object `a` of `Over U`: an object `y` of `S` together with a
 strongly cartesian arrow `φ : y ⟶ x.1` lying over the structure morphism `a.hom` of `a`. -/
@@ -290,12 +292,12 @@ attribute [instance] Lift.isStronglyCartesian
 `Functor.IsFiberedInGroupoids.exists_lift`. It is strongly cartesian because in a category
 fibred in groupoids every lift of a base morphism is
 (`Functor.IsFiberedInGroupoids.isStronglyCartesian_homLift`). -/
-noncomputable def chosenLift (p : S ⥤ C) (hp : p.IsFiberedInGroupoids) (U : C) (x : p.Fiber U)
+noncomputable def chosenLift (p : S ⥤ C) (hp : (IsFiberedInGroupoids p)) (U : C) (x : p.Fiber U)
     (a : Over U) : Lift p U x a := by
   choose y φ hlift using hp.exists_lift a.hom x.val x.property
   exact ⟨y, φ, hp.isStronglyCartesian_homLift a.hom φ⟩
 
-variable (p : S ⥤ C) (hp : p.IsFiberedInGroupoids) (U : C) (x : p.Fiber U)
+variable (p : S ⥤ C) (hp : (IsFiberedInGroupoids p)) (U : C) (x : p.Fiber U)
 
 /-- The underlying functor `Over U ⥤ S` assembled from the chosen lifts of `x`.
 
@@ -306,10 +308,10 @@ laws are the corresponding uniqueness statements `IsStronglyCartesian.map_self` 
 @[simps]
 noncomputable def liftFunctor : Over U ⥤ S where
   obj a := (chosenLift p hp U x a).y
-  map {a a'} g := IsStronglyCartesian.map p a'.hom (chosenLift p hp U x a').φ (Over.w g).symm
+  map {a a'} g := Functor.IsStronglyCartesian.map p a'.hom (chosenLift p hp U x a').φ (Over.w g).symm
     (chosenLift p hp U x a).φ
-  map_id a := IsStronglyCartesian.map_self p a.hom (chosenLift p hp U x a).φ
-  map_comp {a a' a''} g g' := (IsStronglyCartesian.map_comp_map p a''.hom
+  map_id a := Functor.IsStronglyCartesian.map_self p a.hom (chosenLift p hp U x a).φ
+  map_comp {a a' a''} g g' := (Functor.IsStronglyCartesian.map_comp_map p a''.hom
     (chosenLift p hp U x a'').φ (Over.w g').symm (Over.w g).symm (chosenLift p hp U x a').φ
     (chosenLift p hp U x a).φ).symm
 
@@ -320,7 +322,7 @@ theorem liftFunctor_w : (liftFunctor p hp U x) ⋙ p = Over.forget U := by
     (fun a => IsHomLift.domain_eq p a.hom (chosenLift p hp U x a).φ) (fun a a' g => ?_)
   rw [Functor.comp_map, liftFunctor_map]
   simpa [Over.forget] using IsHomLift.fac' p g.left
-    (IsStronglyCartesian.map p a'.hom (chosenLift p hp U x a').φ (Over.w g).symm
+    (Functor.IsStronglyCartesian.map p a'.hom (chosenLift p hp U x a').φ (Over.w g).symm
       (chosenLift p hp U x a).φ)
 
 /-- The based functor `Over U ⥤ᵇ S` assembled from the chosen lifts of `x`; this is the
@@ -340,7 +342,7 @@ the chosen lifts of `x` evaluates at the terminal object `id_U` to the chosen li
 The fibre of a category fibred in groupoids is a groupoid
 (`Functor.IsFiberedInGroupoids.fiber_isGroupoid`), so that arrow is an isomorphism and `x`
 lies in the essential image. -/
-lemma Functor.twoYonedaEvaluation_essSurj (p : S ⥤ C) (hp : p.IsFiberedInGroupoids) (U : C) :
+lemma Functor.twoYonedaEvaluation_essSurj (p : S ⥤ C) (hp : (IsFiberedInGroupoids p)) (U : C) :
     (Functor.twoYonedaEvaluation p U).EssSurj := by
   apply Functor.EssSurj.mk
   intro x
@@ -362,7 +364,7 @@ It is faithful, full and essentially surjective by
 `Functor.twoYonedaEvaluation_essSurj`, and a functor with these three properties is an
 equivalence. -/
 @[stacks 004B]
-theorem Functor.twoYonedaEvaluation_isEquivalence (p : S ⥤ C) (hp : p.IsFiberedInGroupoids)
+theorem Functor.twoYonedaEvaluation_isEquivalence (p : S ⥤ C) (hp : (IsFiberedInGroupoids p))
     (U : C) : (Functor.twoYonedaEvaluation p U).IsEquivalence := by
   have := Functor.twoYonedaEvaluation_faithful p hp U
   have := Functor.twoYonedaEvaluation_full p hp U
@@ -370,3 +372,4 @@ theorem Functor.twoYonedaEvaluation_isEquivalence (p : S ⥤ C) (hp : p.IsFibere
   exact { }
 
 end CategoryTheory
+end Stacks

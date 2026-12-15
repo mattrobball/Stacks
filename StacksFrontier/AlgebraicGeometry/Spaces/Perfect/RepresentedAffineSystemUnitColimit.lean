@@ -41,9 +41,10 @@ This is the affine case of Stacks 09RI for the structure sheaf.
 * [Stacks Project, Lemma 75.24.2 (Tag 09RI)](https://stacks.math.columbia.edu/tag/09RI)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe w u
 
@@ -73,9 +74,10 @@ theorem CategoryTheory.Iso.eq_hom_comp_comp_inv_of_conj {C : Type*} [Category C]
   simp
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-- **A directed system of affine representables over an affine representable, with a cone.**
 The stages `V_j` with their structure morphisms to `V₀` and transition morphisms over `V₀`, which
@@ -85,7 +87,7 @@ structure RepresentedAffineSystem (V₀ : BigFppfOver B S hS) (J : Type w) [Preo
   /-- The stage `V_j`. -/
   obj : J → BigFppfOver B S hS
   /-- The underlying scheme of each stage `V_j` is affine. -/
-  isAffine_obj : ∀ j, IsAffine ((BigFppfOver.toScheme B S hS).obj (obj j))
+  isAffine_obj : ∀ j, AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj (obj j))
   /-- The structure morphism `V_j ⟶ V₀`. -/
   toBase : ∀ j, obj j ⟶ V₀
   /-- The transition morphism `V_j ⟶ V_i` for `i ≤ j`. -/
@@ -95,7 +97,7 @@ structure RepresentedAffineSystem (V₀ : BigFppfOver B S hS) (J : Type w) [Preo
   /-- The vertex `V`. -/
   lim : BigFppfOver B S hS
   /-- The underlying scheme of the vertex `V` is affine. -/
-  isAffine_lim : IsAffine ((BigFppfOver.toScheme B S hS).obj lim)
+  isAffine_lim : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj lim)
   /-- The structure morphism `V ⟶ V₀`. -/
   limToBase : lim ⟶ V₀
   /-- The projection `V ⟶ V_j`. -/
@@ -116,7 +118,7 @@ def IsRingColimit : Prop :=
     (fun j => (representedAffineCommRingCatHom B S hS (Sys.proj j)).hom)
 
 /-- **The induced system of algebraic spaces** over `h_{V₀}`. -/
-def toLimitSystem : PullbackData.LimitSystem (A := AlgebraicSpaces B S hS)
+def toLimitSystem : CategoryTheory.PullbackData.LimitSystem (A := AlgebraicSpaces B S hS)
     (⟨yoneda.obj V₀, isAlgebraicSpace_yoneda B S hS V₀⟩ : AlgebraicSpaces B S hS) J where
   stage j := ⟨yoneda.obj (Sys.obj j), isAlgebraicSpace_yoneda B S hS _⟩
   toBase j := representedSpaceMap B S hS (Sys.toBase j)
@@ -143,8 +145,8 @@ end RepresentedAffineSystem
 
 section Endomorphisms
 
-variable {V₀ V' : BigFppfOver B S hS} [IsAffine ((BigFppfOver.toScheme B S hS).obj V₀)]
-  [IsAffine ((BigFppfOver.toScheme B S hS).obj V')]
+variable {V₀ V' : BigFppfOver B S hS} [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj V₀)]
+  [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj V')]
 
 /-- **The endomorphisms of the pulled back structure sheaf are the global functions**: an
 endomorphism of `Lg^*𝒪[p]`, read through `Lg^*𝒪[p] ≅ 𝒪[p]`, is the multiplication by a unique
@@ -171,7 +173,7 @@ theorem pullbackUnitEndEquiv_symm_apply (g : V' ⟶ V₀) (p : ℤ)
 structure sheaf attached to it by the canonical pseudofunctoriality of derived pullback is, under
 `AlgebraicGeometry.Space.pullbackUnitEndEquiv`, the map of rings of global functions of `f`. -/
 theorem pullbackUnitEndEquiv_factorHom_symm {V'' : BigFppfOver B S hS}
-    [IsAffine ((BigFppfOver.toScheme B S hS).obj V'')] (f : V'' ⟶ V') (g : V' ⟶ V₀)
+    [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj V'')] (f : V'' ⟶ V') (g : V' ⟶ V₀)
     (k : V'' ⟶ V₀)
     (h : representedSpaceMap B S hS f ≫ representedSpaceMap B S hS g = representedSpaceMap B S hS k)
     (p : ℤ) (ψ : Γ((BigFppfOver.toScheme B S hS).obj V', ⊤)) :
@@ -180,19 +182,19 @@ theorem pullbackUnitEndEquiv_factorHom_symm {V'' : BigFppfOver B S hS}
           ((pullbackUnitEndEquiv g p).symm ψ)) =
       (representedAffineCommRingCatHom B S hS f).hom ψ := by
   refine (Equiv.eq_symm_apply _).1 ?_
-  have key := Functor.conjHom_conj_of_end_comm
+  have key := CategoryTheory.Functor.conjHom_conj_of_end_comm
     ((DerivedPullbackComposition.canonical B S hS).toPullbackData.triangle h)
     (representedAffineUnitObj_end_comm B S hS V'' p) (representedAffineUnitPullbackIso B S hS g p)
     (representedAffineUnitPullbackIso B S hS k p) (representedAffineUnitPullbackIso B S hS f p)
     (representedAffineUnitSmul B S hS V' p ψ)
   have key' := key.trans (representedAffineUnitPullbackIso_conj B S hS f p ψ)
-  change Functor.conjHom ((DerivedPullbackComposition.canonical B S hS).toPullbackData.triangle h)
+  change CategoryTheory.Functor.conjHom ((DerivedPullbackComposition.canonical B S hS).toPullbackData.triangle h)
       ((representedAffineUnitPullbackIso B S hS g p).hom ≫ representedAffineUnitSmul B S hS V' p ψ ≫
         (representedAffineUnitPullbackIso B S hS g p).inv) =
     (representedAffineUnitPullbackIso B S hS k p).hom ≫
       representedAffineUnitSmul B S hS V'' p ((representedAffineCommRingCatHom B S hS f).hom ψ) ≫
       (representedAffineUnitPullbackIso B S hS k p).inv
-  exact Iso.eq_hom_comp_comp_inv_of_conj _ key'
+  exact CategoryTheory.Iso.eq_hom_comp_comp_inv_of_conj _ key'
 
 /-- **There are no nonzero morphisms between the pullbacks of the structure sheaf in two distinct
 degrees.** -/
@@ -209,7 +211,7 @@ end Endomorphisms
 
 namespace RepresentedAffineSystem
 
-variable {V₀ : BigFppfOver B S hS} [IsAffine ((BigFppfOver.toScheme B S hS).obj V₀)]
+variable {V₀ : BigFppfOver B S hS} [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj V₀)]
   {J : Type w} [Preorder J] (Sys : RepresentedAffineSystem V₀ J)
 
 /-- **The affine case of Stacks 09RI for the structure sheaf.**  Along a directed system of affine
@@ -245,3 +247,4 @@ end RepresentedAffineSystem
 end AlgebraicGeometry.Space
 
 end
+end Stacks

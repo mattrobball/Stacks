@@ -43,11 +43,11 @@ variable {R K : Type u} [CommRing R] [IsDomain R] [IsDiscreteValuationRing R]
 /-- The standing situation of [Stacks, Tag 0C61] attached to a regular proper model `(X, p, e)` of
 a smooth projective curve `c : C ⟶ Spec K` with `H⁰(C, 𝒪_C) = K`: the uniformizer is a chosen
 irreducible element of `R` and the residue field is `IsLocalRing.ResidueField R`. -/
-def regularProperModelSituation {C X : Scheme.{u}} (c : C ⟶ Spec (.of K)) [IsCurve K c]
+def regularProperModelSituation {C X : Scheme.{u}} (c : C ⟶ Spec (.of K)) [AlgebraicGeometry.IsCurve K c]
     [Smooth c] (hproj : Stacks.HProjective.IsHProjective c)
     [IsIso ((Scheme.ΓSpecIso (.of K)).inv ≫ c.appTop)] (p : X ⟶ Spec (.of R))
-    (e : C ≅ pullback p (Spec.map (CommRingCat.ofHom (algebraMap R K))))
-    (hmod : IsModel c p e) [IsProper p] (hreg : IsRegular X) :
+    (e : C ≅ Limits.pullback p (Spec.map (CommRingCat.ofHom (algebraMap R K))))
+    (hmod : IsModel c p e) [IsProper p] (hreg : AlgebraicGeometry.IsRegular X) :
     RegularProperModelSituation.{u} :=
   haveI : Flat p := hmod.1
   haveI : LocallyOfFiniteType p := hmod.2.1
@@ -70,10 +70,10 @@ def regularProperModelSituation {C X : Scheme.{u}} (c : C ⟶ Spec (.of K)) [IsC
 /-- **The total space of a regular proper model is an integral Noetherian scheme regular of
 dimension two.** -/
 theorem isIntegralRegularSurface_of_isModel {C X : Scheme.{u}} (c : C ⟶ Spec (.of K))
-    [IsCurve K c] [Smooth c] (hproj : Stacks.HProjective.IsHProjective c)
+    [AlgebraicGeometry.IsCurve K c] [Smooth c] (hproj : Stacks.HProjective.IsHProjective c)
     [IsIso ((Scheme.ΓSpecIso (.of K)).inv ≫ c.appTop)] (p : X ⟶ Spec (.of R))
-    (e : C ≅ pullback p (Spec.map (CommRingCat.ofHom (algebraMap R K))))
-    (hmod : IsModel c p e) [IsProper p] (hreg : IsRegular X) :
+    (e : C ≅ Limits.pullback p (Spec.map (CommRingCat.ofHom (algebraMap R K))))
+    (hmod : IsModel c p e) [IsProper p] (hreg : AlgebraicGeometry.IsRegular X) :
     Stacks.ResolutionOfSurfaces.IsIntegralRegularSurface X :=
   (regularProperModelSituation c hproj p e hmod hreg).isIntegralRegularSurface
 

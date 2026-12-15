@@ -30,6 +30,7 @@ the explicit isomorphism `φ` with `φ ∘ ℓ = m` is the equivalent restatemen
 
 @[expose] public section
 
+namespace Stacks
 open scoped TensorProduct
 
 /-- **Descent lemma.** For a separable algebraic extension `k'/k`, the
@@ -151,3 +152,4 @@ theorem exists_localizationRingEquiv_lmul'_of_isSeparable_isAlgebraic
   simp only [AlgEquiv.coe_toRingEquiv]
   -- `algEquiv` commutes with the structure maps, and `algebraMap` here is `lmul'`
   exact (IsLocalization.algEquiv S (Localization S) k').commutes x
+end Stacks

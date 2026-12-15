@@ -70,6 +70,7 @@ Everything lives in the namespace `Crystalline.GlobalCrystallineSituation.SmallS
 * [Stacks Project, Tag 07J6](https://stacks.math.columbia.edu/tag/07J6)
 -/
 
+namespace Stacks
 attribute [local instance high]
   CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
   CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
@@ -82,7 +83,7 @@ attribute [local instance high]
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits AlgebraicGeometry Opposite TopologicalSpace
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.AlgebraicGeometry Opposite _root_.TopologicalSpace
 
 universe w w' w'' w₃ u
 
@@ -180,8 +181,8 @@ def restrictNatComplexIso :
 def restrictComplexIso :
     ((CrystallineThickening.abelianAmbientRestriction A).mapHomologicalComplex _).obj
         data.complex ≅ data.ambientComplex A :=
-  (CrystallineThickening.abelianAmbientRestriction A).mapExtendIso data.natComplex
-      ComplexShape.embeddingUpNat ≪≫
+  (CategoryTheory.Functor.mapExtendIso (CrystallineThickening.abelianAmbientRestriction A) data.natComplex
+      ComplexShape.embeddingUpNat) ≪≫
     (ComplexShape.embeddingUpNat.extendFunctor _).mapIso (data.restrictNatComplexIso A)
 
 /-! ### The comparison map of Equation 07LP -/
@@ -208,7 +209,7 @@ def singleFunctorIsoSingleComplex :
         (abelianSheaf F) ≅
       DerivedCategory.Plus.Qh.obj ((HomotopyCategory.Plus.quotient _).obj
         (sheafPlusComplex S (singleComplex (F := F)))) :=
-  (Functor.singleFunctorPlusIsoCompQh 0).app _ ≪≫
+  (CategoryTheory.Functor.singleFunctorPlusIsoCompQh 0).app _ ≪≫
     DerivedCategory.Plus.Qh.mapIso (ObjectProperty.isoMk _
       ((HomotopyCategory.quotient _ _).mapIso
         (HomologicalComplex.extendSingleIso ComplexShape.embeddingUpNat
@@ -330,7 +331,7 @@ end CrystalDeRhamSheafData
 /-! ### [Stacks, Equation 07LP] -/
 
 variable {S : GlobalCrystallineSituation.{u}} {F : SheafOfModules.{u} (structureSheaf S)}
-  (hF : F.IsQuasicoherentOnSite) (A : CrystallineThickening S)
+  (hF : (SheafOfModules.IsQuasicoherentOnSite F)) (A : CrystallineThickening S)
 
 /-- **The de Rham complex `F_T ⊗_{𝒪_T} Ω^*_{T/S,δ}`** of the restriction `F_T` of a crystal in
 quasi-coherent modules `F` to the ambient scheme `T` of an object `(U, T, δ)` of `Cris(X/S)`, as
@@ -472,3 +473,6 @@ theorem truncation_comp_crystallineToAmbientDeRham :
 end Derived
 
 end Crystalline.GlobalCrystallineSituation.SmallSite
+end
+end
+end Stacks

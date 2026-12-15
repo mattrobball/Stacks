@@ -15,7 +15,8 @@ transition morphism of ringed topoi.
 
 @[expose] public section
 
-open CategoryTheory Stacks.Sheaves.ToposPullback
+namespace Stacks
+open _root_.CategoryTheory Stacks.Sheaves.ToposPullback
 
 universe u
 
@@ -65,3 +66,4 @@ theorem transitionRingedSiteHom_ringedToposHom_transitionRingedSite {m n : Simpl
   rfl
 
 end CategoryTheory.SimplicialSite
+end Stacks

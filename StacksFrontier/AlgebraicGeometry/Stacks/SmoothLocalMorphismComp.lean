@@ -72,15 +72,17 @@ of algebraic spaces, so the bridge
 * [Stacks Project, Tag 06PX](https://stacks.math.columbia.edu/tag/06PX)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 universe u w
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **The 1-morphism attached to a composite of morphisms of presheaves is the composite of the
 attached 1-morphisms**, up to a 2-isomorphism whose components lie over identities.
@@ -135,7 +137,7 @@ theorem hasPropertyOnSomeSmoothDiagram_comp
     (hcomp : ∀ {U V W : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u},
       IsAlgebraicSpace B S hS U → IsAlgebraicSpace B S hS V → IsAlgebraicSpace B S hS W →
       ∀ (p : U ⟶ V) (q : V ⟶ W), P p → P q → P (p ≫ q))
-    {𝒳 𝒴 𝒵 : CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS)}
+    {𝒳 𝒴 𝒵 : CategoryTheory.CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS)}
     (h𝒳 : IsAlgebraicStack.{u, w} B S hS 𝒳.val)
     (h𝒴 : IsAlgebraicStack.{u, w} B S hS 𝒴.val)
     (h𝒵 : IsAlgebraicStack.{u, w} B S hS 𝒵.val)
@@ -195,3 +197,4 @@ end AlgebraicStacks
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

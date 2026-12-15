@@ -45,7 +45,8 @@ identities (`counitIso_proj_eq_id`). This is a different category from the sourc
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+namespace Stacks
+open _root_.CategoryTheory CategoryTheory.Limits
 
 namespace CategoryTheory
 
@@ -413,3 +414,4 @@ add_to_stacks 034H "(2)" CategoryTheory.RelativeInertia.isFibered
 end RelativeInertia
 
 end CategoryTheory
+end Stacks

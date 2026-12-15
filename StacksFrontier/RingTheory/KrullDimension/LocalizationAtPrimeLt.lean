@@ -30,38 +30,41 @@ the Mathlib instance derived from Krull's height theorem, so a consumer in the N
 need not supply it.
 -/
 
+namespace Stacks
 @[expose] public section
 
 universe u
 
 namespace IsLocalRing
+open scoped _root_.IsLocalRing
 
 /-- In a local ring of finite Krull dimension the maximal ideal has finite height, since its
 height *is* the Krull dimension. -/
 theorem finiteHeight_maximalIdeal (A : Type u) [CommRing A] [IsLocalRing A]
-    [FiniteRingKrullDim A] : (maximalIdeal A).FiniteHeight := by
+    [FiniteRingKrullDim A] : (IsLocalRing.maximalIdeal A).FiniteHeight := by
   refine ⟨Or.inr fun h => ringKrullDim_ne_top (R := A) ?_⟩
-  rw [← maximalIdeal_height_eq_ringKrullDim, h]
+  rw [← IsLocalRing.maximalIdeal_height_eq_ringKrullDim, h]
   simp
 
 /-- **Strict dimension drop at a non-maximal prime.**  If `A` is a local ring of finite Krull
 dimension and `p` is a prime of `A` other than the maximal ideal, then any localization of `A` at
 `p` has strictly smaller Krull dimension than `A`. -/
 theorem ringKrullDim_lt_of_isLocalization_atPrime {A : Type u} [CommRing A] [IsLocalRing A]
-    [FiniteRingKrullDim A] (p : Ideal A) [p.IsPrime] (hp : p ≠ maximalIdeal A)
+    [FiniteRingKrullDim A] (p : Ideal A) [p.IsPrime] (hp : p ≠ IsLocalRing.maximalIdeal A)
     (B : Type*) [CommRing B] [Algebra A B] [IsLocalization.AtPrime B p] :
     ringKrullDim B < ringKrullDim A := by
   have := finiteHeight_maximalIdeal A
-  rw [IsLocalization.AtPrime.ringKrullDim_eq_height p B, ← maximalIdeal_height_eq_ringKrullDim]
+  rw [IsLocalization.AtPrime.ringKrullDim_eq_height p B, ← IsLocalRing.maximalIdeal_height_eq_ringKrullDim]
   exact_mod_cast Ideal.height_strict_mono_of_isPrime_of_isPrime
-    (lt_of_le_of_ne (le_maximalIdeal_of_isPrime p) hp)
+    (lt_of_le_of_ne (IsLocalRing.le_maximalIdeal_of_isPrime p) hp)
 
 /-- **Strict dimension drop at a non-maximal prime**, for `Localization.AtPrime`. -/
 theorem ringKrullDim_localization_atPrime_lt {A : Type u} [CommRing A] [IsLocalRing A]
-    [FiniteRingKrullDim A] (p : Ideal A) [p.IsPrime] (hp : p ≠ maximalIdeal A) :
+    [FiniteRingKrullDim A] (p : Ideal A) [p.IsPrime] (hp : p ≠ IsLocalRing.maximalIdeal A) :
     ringKrullDim (Localization.AtPrime p) < ringKrullDim A :=
   ringKrullDim_lt_of_isLocalization_atPrime p hp _
 
 end IsLocalRing
 
 end
+end Stacks

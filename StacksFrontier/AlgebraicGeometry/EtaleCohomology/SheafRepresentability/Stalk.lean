@@ -38,15 +38,17 @@ geometry whatsoever enters.
 * [Stacks Project, Tag 03QT](https://stacks.math.columbia.edu/tag/03QT)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory Limits Opposite
+open _root_.CategoryTheory Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigEtaleSite.{u}) (S : Scheme.{u}) (hS : B.Contains S) (s : GeometricPoint S)
+variable (B : BigEtaleSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S) (s : GeometricPoint S)
 
 /-- **The étale stalk of a representable presheaf.**  The stalk at a geometric point `s` of
 the presheaf `Mor_S(-, X)` on the small étale site of `S` is the set of lifts of `s` to `X`,
@@ -118,3 +120,4 @@ theorem smallEtaleYonedaCompEtaleStalkFunctorIso_hom_app_etaleStalkGerm_val
 end AlgebraicGeometry
 
 end
+end Stacks

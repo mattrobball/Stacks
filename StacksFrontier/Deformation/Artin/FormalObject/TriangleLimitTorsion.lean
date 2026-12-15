@@ -37,45 +37,48 @@ assertion "torsors over the limit are torsion" of the discussion before Stacks 0
 * [Stacks Project, Tag 0AFA](https://stacks.math.columbia.edu/tag/0AFA)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.MonoidalCategory Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.MonoidalCategory _root_.Opposite
 
 universe w u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- **The function field of an integral scheme of a big fppf site lies in the site**: its
 spectrum is the spectrum of the residue field at the generic point. -/
-theorem BigFppfSite.contains_spec_functionField (B : BigFppfSite.{u}) {W : Scheme.{u}}
-    (hW : B.Contains W) [IsIntegral W] : B.Contains (Spec W.functionField) := by
+theorem BigFppfSite.contains_spec_functionField (B : BigFppfSite.{u}) {W : AlgebraicGeometry.Scheme.{u}}
+    (hW : B.Contains W) [AlgebraicGeometry.IsIntegral W] : B.Contains (AlgebraicGeometry.Spec W.functionField) := by
   have hres := BigFppfSite.residueField_spec_contains B hW (genericPoint W)
   have : IsIso (W.residue (genericPoint W)) := by
     rw [ConcreteCategory.isIso_iff_bijective]
     exact ⟨RingHom.injective (W.residue (genericPoint W)).hom,
       W.residue_surjective (genericPoint W)⟩
   exact (Scheme.size_congr
-    (Scheme.Spec.mapIso (asIso (W.residue (genericPoint W))).op)).symm.trans_lt hres
+    (AlgebraicGeometry.Scheme.Spec.mapIso (asIso (W.residue (genericPoint W))).op)).symm.trans_lt hres
 
 end AlgebraicGeometry
 
 namespace AlgebraicGeometry.Space.GroupAlgebraicSpace
+open scoped _root_.AlgebraicGeometry
 
-variable {𝒞 : BigFppfSite.{u}} {k : Type u} [Field k] {hk : 𝒞.Contains (Spec (.of k))}
-  (A : Over (Spec (.of k))) [GrpObj A] [IsAbelianVariety k A] (hA : 𝒞.Contains A.left)
-  [∀ V : BigFppfOver 𝒞 (Spec (.of k)) hk,
+variable {𝒞 : BigFppfSite.{u}} {k : Type u} [Field k] {hk : 𝒞.Contains (AlgebraicGeometry.Spec (.of k))}
+  (A : Over (AlgebraicGeometry.Spec (.of k))) [GrpObj A] [IsAbelianVariety k A] (hA : 𝒞.Contains A.left)
+  [∀ V : BigFppfOver 𝒞 (AlgebraicGeometry.Spec (.of k)) hk,
     HasSheafify ((BigFppfOver.topology 𝒞 _ hk).over V) AddCommGrpCat.{u}]
-  [∀ V : BigFppfOver 𝒞 (Spec (.of k)) hk,
+  [∀ V : BigFppfOver 𝒞 (AlgebraicGeometry.Spec (.of k)) hk,
     HasExt.{w} (Sheaf ((BigFppfOver.topology 𝒞 _ hk).over V) AddCommGrpCat.{u})]
-  [∀ V : BigFppfOver 𝒞 (Spec (.of k)) hk,
+  [∀ V : BigFppfOver 𝒞 (AlgebraicGeometry.Spec (.of k)) hk,
     ((BigFppfOver.topology 𝒞 _ hk).over V).WEqualsLocallyBijective AddCommGrpCat.{u}]
-  [∀ V : BigFppfOver 𝒞 (Spec (.of k)) hk,
+  [∀ V : BigFppfOver 𝒞 (AlgebraicGeometry.Spec (.of k)) hk,
     HasSheafify (BigFppfOver.topology 𝒞 (BigFppfOver.objScheme 𝒞 _ hk V)
       (BigFppfOver.contains_objScheme 𝒞 _ hk V)) AddCommGrpCat.{u}]
-  [∀ V : BigFppfOver 𝒞 (Spec (.of k)) hk,
+  [∀ V : BigFppfOver 𝒞 (AlgebraicGeometry.Spec (.of k)) hk,
     HasExt.{w} (Sheaf (BigFppfOver.topology 𝒞 (BigFppfOver.objScheme 𝒞 _ hk V)
       (BigFppfOver.contains_objScheme 𝒞 _ hk V)) AddCommGrpCat.{u})]
-  [∀ V : BigFppfOver 𝒞 (Spec (.of k)) hk,
+  [∀ V : BigFppfOver 𝒞 (AlgebraicGeometry.Spec (.of k)) hk,
     EnoughInjectives (Sheaf (BigFppfOver.topology 𝒞 (BigFppfOver.objScheme 𝒞 _ hk V)
       (BigFppfOver.contains_objScheme 𝒞 _ hk V)) AddCommGrpCat.{u})]
 
@@ -84,8 +87,8 @@ regular integral Noetherian scheme, for the group algebraic space `G` of an abel
 over `k`. This is `isOfFinAddOrder_h1_over_of_dim_two` with its size conditions discharged: the
 function field of the scheme of `U` and the base changes of `A` to it and to `U` lie in every
 big fppf site containing `A` and `U`. -/
-theorem isOfFinAddOrder_h1_over_of_isRegular (U : BigFppfOver 𝒞 (Spec (.of k)) hk)
-    [IsIntegral (BigFppfOver.objScheme 𝒞 _ hk U)]
+theorem isOfFinAddOrder_h1_over_of_isRegular (U : BigFppfOver 𝒞 (AlgebraicGeometry.Spec (.of k)) hk)
+    [AlgebraicGeometry.IsIntegral (BigFppfOver.objScheme 𝒞 _ hk U)]
     [AlgebraicGeometry.IsNoetherian (BigFppfOver.objScheme 𝒞 _ hk U)]
     (hreg : IsRegular (BigFppfOver.objScheme 𝒞 _ hk U))
     (hdim : topologicalKrullDim (BigFppfOver.objScheme 𝒞 _ hk U) = (2 : WithBot ℕ∞))
@@ -112,22 +115,23 @@ theorem isOfFinAddOrder_quotientStackTrivialActionClass_of_iso_spec_triangleComp
         ((Stack.quotientStackOfAction ⟨baseS 𝒞 _ hk, isAlgebraicSpace_baseS 𝒞 _ hk⟩
           (ofGroupScheme (hS := hk) A hA).obj.X (𝟙_ (Over (baseS 𝒞 _ hk)))
           (ofGroupScheme (hS := hk) A hA).property (isAlgebraicSpace_baseS 𝒞 _ hk)).p.obj x) ≅
-      Spec (.of (Deformation.Artin.triangleCompletion K))) :
+      AlgebraicGeometry.Spec (.of (Deformation.Artin.triangleCompletion K))) :
     IsOfFinAddOrder (quotientStackTrivialActionClass (ofGroupScheme (hS := hk) A hA) x) := by
   let U := (Stack.quotientStackOfAction ⟨baseS 𝒞 _ hk, isAlgebraicSpace_baseS 𝒞 _ hk⟩
     (ofGroupScheme (hS := hk) A hA).obj.X (𝟙_ (Over (baseS 𝒞 _ hk)))
     (ofGroupScheme (hS := hk) A hA).property (isAlgebraicSpace_baseS 𝒞 _ hk)).p.obj x
-  have : IsIntegral (BigFppfOver.objScheme 𝒞 _ hk U) := IsIntegral.of_isIso e.inv
-  have : IsLocallyNoetherian (BigFppfOver.objScheme 𝒞 _ hk U) :=
-    isLocallyNoetherian_of_isOpenImmersion e.hom
-  have : CompactSpace (BigFppfOver.objScheme 𝒞 _ hk U) := (Scheme.homeoOfIso e).symm.compactSpace
+  have : AlgebraicGeometry.IsIntegral (BigFppfOver.objScheme 𝒞 _ hk U) := AlgebraicGeometry.IsIntegral.of_isIso e.inv
+  have : AlgebraicGeometry.IsLocallyNoetherian (BigFppfOver.objScheme 𝒞 _ hk U) :=
+    AlgebraicGeometry.isLocallyNoetherian_of_isOpenImmersion e.hom
+  have : CompactSpace (BigFppfOver.objScheme 𝒞 _ hk U) := (AlgebraicGeometry.Scheme.homeoOfIso e).symm.compactSpace
   have : AlgebraicGeometry.IsNoetherian (BigFppfOver.objScheme 𝒞 _ hk U) := ⟨⟩
   refine isOfFinAddOrder_h1_over_of_isRegular A hA U
     (isRegular_of_iso e (Stacks.isRegular_spec_of_isRegularRing _)) ?_ _
-  rw [IsHomeomorph.topologicalKrullDim_eq _ (Scheme.homeoOfIso e).isHomeomorph]
+  rw [IsHomeomorph.topologicalKrullDim_eq _ (AlgebraicGeometry.Scheme.homeoOfIso e).isHomeomorph]
   exact (PrimeSpectrum.topologicalKrullDim_eq_ringKrullDim _).trans
     (Deformation.Artin.ringKrullDim_triangleCompletion K)
 
 end AlgebraicGeometry.Space.GroupAlgebraicSpace
 
 end
+end Stacks

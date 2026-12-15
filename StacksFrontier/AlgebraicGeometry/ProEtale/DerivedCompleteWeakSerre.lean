@@ -37,10 +37,11 @@ source; Noetherianity is not needed for the weak Serre property itself.
 * [Stacks Project, Tag 099Q](https://stacks.math.columbia.edu/tag/099Q)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite AlgebraicGeometry AlgebraicGeometry.RingedSite
-open CategoryTheory.GrothendieckTopology
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite _root_.AlgebraicGeometry AlgebraicGeometry.RingedSite
+open _root_.CategoryTheory.GrothendieckTopology
 open scoped ZeroObject
 open scoped IsMulCommutative
 
@@ -60,7 +61,7 @@ theorem derivedCompleteSheaves_isWeakSerreClass_of_slicedObjectsSituation
     (hX : Stacks.WeaklyContractible.SlicedObjectsSituation.{w, v, u, max u v} X.C X.J)
     (I : SheafOfModules.Submodule
       (SheafOfModules.unit (Stacks.SheafOfModules.Tensor.ringSheaf X.O))) :
-    ObjectProperty.IsWeakSerreClass
+    CategoryTheory.ObjectProperty.IsWeakSerreClass
       (fun F : SheafOfModules.{max u v} (Stacks.SheafOfModules.Tensor.ringSheaf X.O) =>
         AlgebraicGeometry.RingedSite.IsDerivedComplete X I
           ((DerivedCategory.singleFunctor
@@ -73,7 +74,7 @@ theorem derivedCompleteSheaves_isWeakSerreClass_of_slicedObjectsSituation
   let B' := hX.toWeaklyContractibleObjectsSituation
   let : Abelian (SheafOfModules.{max u v} (Stacks.SheafOfModules.Tensor.ringSheaf X.O)) :=
     inferInstance
-  rw [ObjectProperty.isWeakSerreClass_iff_prop_obj₂_of_exact]
+  rw [CategoryTheory.ObjectProperty.isWeakSerreClass_iff_prop_obj₂_of_exact]
   constructor
   · refine ⟨(0 : SheafOfModules.{max u v} (Stacks.SheafOfModules.Tensor.ringSheaf X.O)), ?_⟩
     apply (isDerivedComplete_iff_derivedSections_of_slicedObjectsSituation X B I
@@ -141,7 +142,7 @@ theorem derivedCompleteSheaves_isWeakSerreClass_of_slicedObjectsSituation
     let Q : ObjectProperty (ModuleCat R) := fun M => IsDerivedCompleteModule J M
     have hQ := (AdicWeakSerre.derivedCompleteModules_isWeakSerreClass_and_homology_iff
       R J).1
-    let : Q.IsWeakSerreClass := hQ
+    let : (CategoryTheory.ObjectProperty.IsWeakSerreClass Q) := hQ
     have hQ (i : Fin 5) (hi : P (T.obj' i)) : Q (G.obj (T.obj' i)) := by
       change ∀ f ∈ J, IsDerivedCompleteAt
         ((DerivedCategory.singleFunctor (ModuleCat R) 0).obj (G.obj (T.obj' i))) f
@@ -192,7 +193,7 @@ theorem derivedCompleteSheaves_isWeakSerreClass_of_slicedObjectsSituation
         (ComposableArrows.exact₂_mk _ w₂ e₂))
     have hQ2 : Q (G.obj (T.obj' 2)) := by
       have hQ2' : Q (T'.obj' 2) :=
-        Q.prop_obj₂_of_exact T' hExact (hQ 0 h₀) (hQ 1 h₁) (hQ 3 h₃) (hQ 4 h₄)
+        (CategoryTheory.ObjectProperty.prop_obj₂_of_exact Q T' hExact (hQ 0 h₀) (hQ 1 h₁) (hQ 3 h₃) (hQ 4 h₄))
       simpa [T'] using hQ2'
     refine ⟨hAdd, hLim, hColim, hProd, ?_⟩
     intro f hf
@@ -218,10 +219,10 @@ theorem derivedCompleteSheaves_isWeakSerreClass
     [HasSheafify X.J (Type v)]
     [HasSheafify X.J AddCommGrpCat.{max u v}]
     [X.J.WEqualsLocallyBijective AddCommGrpCat.{max u v}]
-    (hX : X.J.HasEnoughWeaklyContractibleObjects)
+    (hX : (CategoryTheory.GrothendieckTopology.HasEnoughWeaklyContractibleObjects X.J))
     (I : SheafOfModules.Submodule
       (SheafOfModules.unit (Stacks.SheafOfModules.Tensor.ringSheaf X.O))) :
-    ObjectProperty.IsWeakSerreClass
+    CategoryTheory.ObjectProperty.IsWeakSerreClass
       (fun F : SheafOfModules.{max u v} (Stacks.SheafOfModules.Tensor.ringSheaf X.O) =>
         AlgebraicGeometry.RingedSite.IsDerivedComplete X I
           ((DerivedCategory.singleFunctor
@@ -229,9 +230,10 @@ theorem derivedCompleteSheaves_isWeakSerreClass
             0).obj F)) :=
   derivedCompleteSheaves_isWeakSerreClass_of_slicedObjectsSituation X
     (Stacks.WeaklyContractible.SlicedObjectsSituation.of
-      ⟨fun U => X.J.IsWeaklyContractible U, fun {_} hU => hU, hX⟩
+      ⟨fun U => (CategoryTheory.GrothendieckTopology.IsWeaklyContractible X.J U), fun {_} hU => hU, hX⟩
       (Stacks.SheafOfModules.Tensor.ringSheaf X.O)) I
 
 end AlgebraicGeometry.RingedSite
 
 end
+end Stacks

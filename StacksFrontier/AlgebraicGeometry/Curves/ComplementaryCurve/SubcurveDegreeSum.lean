@@ -64,16 +64,16 @@ intersection of a reduced subcurve with the closure of its complement vanishes.*
 intersection is discrete by Tag 0E38 (2)(a) and compact by properness, hence affine, and a closed
 subscheme of it is too. -/
 theorem isZero_structureSheafCohomology_of_intersection_le
-    (hX_equidimensional : Equidimensional X) (hX_dimension : topologicalKrullDim X = 1)
+    (hX_equidimensional : TopologicalSpace.Equidimensional X) (hX_dimension : topologicalKrullDim X = 1)
     (hX_nodal : HasAtWorstNodalSingularities k X)
-    (I : X.IdealSheafData) [IsReduced I.subscheme]
-    (hY_equidimensional : Equidimensional I.subscheme)
+    (I : X.IdealSheafData) [AlgebraicGeometry.IsReduced I.subscheme]
+    (hY_equidimensional : TopologicalSpace.Equidimensional I.subscheme)
     (hY_dimension : topologicalKrullDim I.subscheme = 1)
-    (J : X.IdealSheafData) (hJ : intersectionWithComplementaryCurveIdeal I ≤ J)
+    (J : X.IdealSheafData) (hJ : AlgebraicGeometry.intersectionWithComplementaryCurveIdeal I ≤ J)
     (n : ℕ) (hn : 0 < n) :
-    IsZero (structureSheafCohomology (J.subschemeι ≫ (X ↘ Spec (.of k))) n) := by
+    IsZero (AlgebraicGeometry.structureSheafCohomology (J.subschemeι ≫ (X ↘ Spec (.of k))) n) := by
   have hdisc : DiscreteTopology
-      ((intersectionWithComplementaryCurveIdeal I).subscheme : Type u) :=
+      ((AlgebraicGeometry.intersectionWithComplementaryCurveIdeal I).subscheme : Type u) :=
     (isDiscrete_and_residueField_intersectionWithComplementaryCurve hX_equidimensional
       hX_dimension hX_nodal I hY_equidimensional hY_dimension).1
   have : DiscreteTopology (J.subscheme : Type u) :=
@@ -96,29 +96,29 @@ So the complementary degrees of the components of `C` are pinned only in the agg
 identity is symmetric in how the points of `C ∩ X'_C` are distributed among the components, which
 is why [Stacks, Tag 0E65] needs a symmetry input beyond the bookkeeping. -/
 theorem sum_finrank_sup_complementaryCurveIdeal_eq
-    (hX_equidimensional : Equidimensional X) (hX_dimension : topologicalKrullDim X = 1)
+    (hX_equidimensional : TopologicalSpace.Equidimensional X) (hX_dimension : topologicalKrullDim X = 1)
     (hX_nodal : HasAtWorstNodalSingularities k X)
-    (I : X.IdealSheafData) [IsReduced I.subscheme]
-    (hY_equidimensional : Equidimensional I.subscheme)
+    (I : X.IdealSheafData) [AlgebraicGeometry.IsReduced I.subscheme]
+    (hY_equidimensional : TopologicalSpace.Equidimensional I.subscheme)
     (hY_dimension : topologicalKrullDim I.subscheme = 1)
     (Λ : Finset (Set X))
     (hΛ : ∀ Z : Set X, Z ∈ Λ ↔ Z ∈ irreducibleComponents X ∧ Z ⊆ (I.support : Set X))
-    (hZred : ∀ Z ∈ Λ, IsReduced (vanishingIdeal (Closeds.closure Z)).subscheme)
-    (hZeq : ∀ Z ∈ Λ, Equidimensional (vanishingIdeal (Closeds.closure Z)).subscheme)
+    (hZred : ∀ Z ∈ Λ, AlgebraicGeometry.IsReduced (vanishingIdeal (Closeds.closure Z)).subscheme)
+    (hZeq : ∀ Z ∈ Λ, TopologicalSpace.Equidimensional (vanishingIdeal (Closeds.closure Z)).subscheme)
     (hZdim : ∀ Z ∈ Λ,
       topologicalKrullDim (vanishingIdeal (Closeds.closure Z)).subscheme = 1)
-    (hgenus : genus (I.subschemeι ≫ (X ↘ Spec (.of k))) = 0)
-    (hgenusZ : ∀ Z ∈ Λ, genus ((vanishingIdeal (Closeds.closure Z)).subschemeι ≫
+    (hgenus : AlgebraicGeometry.genus (I.subschemeι ≫ (X ↘ Spec (.of k))) = 0)
+    (hgenusZ : ∀ Z ∈ Λ, AlgebraicGeometry.genus ((vanishingIdeal (Closeds.closure Z)).subschemeι ≫
       (X ↘ Spec (.of k))) = 0) :
-    (∑ Z ∈ Λ, Module.finrank k (structureSheafCohomology
+    (∑ Z ∈ Λ, Module.finrank k (AlgebraicGeometry.structureSheafCohomology
         ((vanishingIdeal (Closeds.closure Z) ⊔
-          complementaryCurveIdeal (vanishingIdeal (Closeds.closure Z))).subschemeι ≫
+          AlgebraicGeometry.complementaryCurveIdeal (vanishingIdeal (Closeds.closure Z))).subschemeι ≫
             (X ↘ Spec (.of k))) 0))
-      + 2 * Module.finrank k (structureSheafCohomology
+      + 2 * Module.finrank k (AlgebraicGeometry.structureSheafCohomology
           (I.subschemeι ≫ (X ↘ Spec (.of k))) 0)
-      = Module.finrank k (structureSheafCohomology
-          ((I ⊔ complementaryCurveIdeal I).subschemeι ≫ (X ↘ Spec (.of k))) 0)
-        + 2 * ∑ Z ∈ Λ, Module.finrank k (structureSheafCohomology
+      = Module.finrank k (AlgebraicGeometry.structureSheafCohomology
+          ((I ⊔ AlgebraicGeometry.complementaryCurveIdeal I).subschemeι ≫ (X ↘ Spec (.of k))) 0)
+        + 2 * ∑ Z ∈ Λ, Module.finrank k (AlgebraicGeometry.structureSheafCohomology
             ((vanishingIdeal (Closeds.closure Z)).subschemeι ≫ (X ↘ Spec (.of k))) 0) := by
   classical
   have hunion := eq_union_irreducibleComponents hX_equidimensional hX_dimension hX_nodal I
@@ -128,14 +128,14 @@ theorem sum_finrank_sup_complementaryCurveIdeal_eq
     rw [hunion, Finset.inf_eq_iInf, iInf_subtype]
     simp only [hΛ]
   -- the complement of one component inside `C` meets it in the part outside `C` plus the siblings
-  have hsplit : ∀ Z ∈ Λ, Module.finrank k (structureSheafCohomology
+  have hsplit : ∀ Z ∈ Λ, Module.finrank k (AlgebraicGeometry.structureSheafCohomology
       ((vanishingIdeal (Closeds.closure Z) ⊔
-        complementaryCurveIdeal (vanishingIdeal (Closeds.closure Z))).subschemeι ≫
+        AlgebraicGeometry.complementaryCurveIdeal (vanishingIdeal (Closeds.closure Z))).subschemeι ≫
           (X ↘ Spec (.of k))) 0)
-      = Module.finrank k (structureSheafCohomology
-          ((vanishingIdeal (Closeds.closure Z) ⊔ complementaryCurveIdeal I).subschemeι ≫
+      = Module.finrank k (AlgebraicGeometry.structureSheafCohomology
+          ((vanishingIdeal (Closeds.closure Z) ⊔ AlgebraicGeometry.complementaryCurveIdeal I).subschemeι ≫
             (X ↘ Spec (.of k))) 0)
-        + ∑ W ∈ Λ.erase Z, Module.finrank k (structureSheafCohomology
+        + ∑ W ∈ Λ.erase Z, Module.finrank k (AlgebraicGeometry.structureSheafCohomology
             ((vanishingIdeal (Closeds.closure Z) ⊔
               vanishingIdeal (Closeds.closure W)).subschemeι ≫ (X ↘ Spec (.of k))) 0) :=
     fun Z hZ => finrank_structureSheafCohomology_zero_sup_complementaryCurveIdeal_component
@@ -152,12 +152,12 @@ theorem sum_finrank_sup_complementaryCurveIdeal_eq
     exact sup_sup_vanishingIdeal_eq_top hX_dimension hX_nodal ((hΛ i).mp hi).1
       ((hΛ j).mp hj).1 ((hΛ l).mp hl).1 hij hil hjl
   have hint : ∀ t : Finset (Set X), t ⊆ Λ → ∀ a ∈ Λ, a ∉ t →
-      IsZero (structureSheafCohomology
+      IsZero (AlgebraicGeometry.structureSheafCohomology
         (((vanishingIdeal (Closeds.closure a) ⊔
           t.inf fun Z : Set X => vanishingIdeal (Closeds.closure Z))).subschemeι ≫
             (X ↘ Spec (.of k))) 1) := by
     intro t htΛ a ha hat
-    have : IsReduced (vanishingIdeal (Closeds.closure a)).subscheme := hZred a ha
+    have : AlgebraicGeometry.IsReduced (vanishingIdeal (Closeds.closure a)).subscheme := hZred a ha
     refine isZero_structureSheafCohomology_of_intersection_le hX_equidimensional hX_dimension
       hX_nodal (vanishingIdeal (Closeds.closure a)) (hZeq a ha) (hZdim a ha) _ ?_ 1 one_pos
     refine sup_le_sup_left ?_ _
@@ -172,7 +172,7 @@ theorem sum_finrank_sup_complementaryCurveIdeal_eq
     (by rw [← hI]; infer_instance) hint
   rw [← hI] at hgen
   rw [Finset.sum_congr rfl hsplit, Finset.sum_add_distrib, houter]
-  have hsumgenus : ∑ Z ∈ Λ, genus ((vanishingIdeal (Closeds.closure Z)).subschemeι ≫
+  have hsumgenus : ∑ Z ∈ Λ, AlgebraicGeometry.genus ((vanishingIdeal (Closeds.closure Z)).subschemeι ≫
       (X ↘ Spec (.of k))) = 0 := Finset.sum_eq_zero hgenusZ
   rw [hsumgenus, hgenus] at hgen
   omega

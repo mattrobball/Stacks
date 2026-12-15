@@ -59,9 +59,10 @@ scheme into one on this one.
 * [Stacks Project, Tag 09U7](https://stacks.math.columbia.edu/tag/09U7)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits TopologicalSpace
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.TopologicalSpace
 open Stacks.Duality.OpenImmersion (derivedRestrict)
 
 universe w₁ w₂ u
@@ -69,6 +70,7 @@ universe w₁ w₂ u
 /-! ### Approximation under an exact functor -/
 
 namespace DerivedCategory
+open scoped _root_.DerivedCategory
 
 /-- **An exact functor carries a morphism approximating from `m` to one approximating from
 `m`.** The functor induced on derived categories commutes with the cohomology functors, and
@@ -158,3 +160,4 @@ theorem approximationHolds_of_iso (Y : Scheme.{u}) (T : Set Y)
 end AlgebraicGeometry.PerfectApproximation
 
 end
+end Stacks

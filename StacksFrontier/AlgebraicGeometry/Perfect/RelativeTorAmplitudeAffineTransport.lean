@@ -97,9 +97,10 @@ base as spectra.
 * [Stacks Project, Tag 0D5S](https://stacks.math.columbia.edu/tag/0D5S)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits TopologicalSpace
+open _root_.CategoryTheory _root_.CategoryTheory.Limits TopologicalSpace
 open RingedSpaceModuleAdjunction
 open StacksDraft.TorAmplitude
 open AlgebraicGeometry.BaseChangeTorAmplitude
@@ -112,15 +113,16 @@ attribute [local instance] HasDerivedCategory.standard
 /-! ### Restriction of scalars along a ring isomorphism -/
 
 namespace ModuleCat
+open scoped _root_.ModuleCat
 
 /-- **Restriction of scalars along a ring isomorphism is undone by restriction along its
 inverse.** -/
 public def restrictScalarsCompSymmIso {R S : Type u} [CommRing R] [CommRing S] (e : R ≃+* S) :
-    restrictScalars.{u} e.toRingHom ⋙ restrictScalars.{u} e.symm.toRingHom ≅
+    _root_.ModuleCat.restrictScalars.{u} e.toRingHom ⋙ _root_.ModuleCat.restrictScalars.{u} e.symm.toRingHom ≅
       𝟭 (ModuleCat.{u} S) :=
-  (restrictScalarsComp'.{u} e.symm.toRingHom e.toRingHom
+  (_root_.ModuleCat.restrictScalarsComp'.{u} e.symm.toRingHom e.toRingHom
       (e.toRingHom.comp e.symm.toRingHom) rfl).symm ≪≫
-    restrictScalarsId'.{u} _ (by ext x; simp)
+    _root_.ModuleCat.restrictScalarsId'.{u} _ (by ext x; simp)
 
 end ModuleCat
 
@@ -180,13 +182,14 @@ public theorem hasTorAmplitudeCanonicalLift_restrictScalars_comp_iff
 end StacksDraft.TorAmplitude
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-! ### Changing the base along an isomorphism -/
 
 /-- **Tor amplitude over the base is unchanged by composing the base morphism with an
 isomorphism.** The representing complex is the same on both sides; only the ring over which its
 stalk complexes are read changes, by the germ isomorphism of the base isomorphism. -/
-public theorem hasTorAmplitudeOver_comp_iff {X Y Z : Scheme.{u}} (f : X ⟶ Y) (d : Y ⟶ Z)
+public theorem hasTorAmplitudeOver_comp_iff {X Y Z : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y) (d : Y ⟶ Z)
     [IsIso d] (E : DerivedCategory X.Modules) (a b : ℤ) :
     HasTorAmplitudeOver (f ≫ d) E a b ↔ HasTorAmplitudeOver f E a b := by
   have key : ∀ (K : CochainComplex X.Modules ℤ) (x : X),
@@ -205,7 +208,7 @@ public theorem hasTorAmplitudeOver_comp_iff {X Y Z : Scheme.{u}} (f : X ⟶ Y) (
 
 /-- The morphism of ringed spaces underlying an isomorphism of schemes composed with the one
 underlying its inverse is the identity. -/
-public theorem toShHom_hom_inv_id {X X' : Scheme.{u}} (e : X ≅ X') :
+public theorem toShHom_hom_inv_id {X X' : AlgebraicGeometry.Scheme.{u}} (e : X ≅ X') :
     e.hom.toLRSHom.toShHom ≫ e.inv.toLRSHom.toShHom = 𝟙 X.toRingedSpace := by
   rw [show e.hom.toLRSHom.toShHom ≫ e.inv.toLRSHom.toShHom
       = (e.hom ≫ e.inv).toLRSHom.toShHom from rfl, e.hom_inv_id]
@@ -214,7 +217,7 @@ public theorem toShHom_hom_inv_id {X X' : Scheme.{u}} (e : X ≅ X') :
 /-- **Derived pullback along an isomorphism of schemes is undone by derived pullback along its
 inverse.** This is Stacks 0D5S, the composition isomorphism of derived pullback, together with
 the identification of derived pullback along an identity with the identity functor. -/
-public def derivedPullbackSelfIso {X X' : Scheme.{u}} (e : X ≅ X')
+public def derivedPullbackSelfIso {X X' : AlgebraicGeometry.Scheme.{u}} (e : X ≅ X')
     (E : DerivedCategory X.Modules) :
     (derivedPullback e.hom.toLRSHom.toShHom).obj
         ((derivedPullback e.inv.toLRSHom.toShHom).obj E) ≅ E :=
@@ -229,7 +232,7 @@ public def derivedPullbackSelfIso {X X' : Scheme.{u}} (e : X ≅ X')
 scheme.** An object of `D(𝒪_X)` has Tor amplitude in `[a, b]` relative to `f : X ⟶ S` exactly
 when its derived pullback along `e.inv : X' ⟶ X` has Tor amplitude in `[a, b]` relative to
 `e.inv ≫ f`. -/
-public theorem hasTorAmplitudeOver_derivedPullback_inv_comp_iff {X X' Y : Scheme.{u}}
+public theorem hasTorAmplitudeOver_derivedPullback_inv_comp_iff {X X' Y : AlgebraicGeometry.Scheme.{u}}
     (e : X ≅ X') (f : X ⟶ Y) (E : DerivedCategory X.Modules) (a b : ℤ) :
     HasTorAmplitudeOver (e.inv ≫ f) ((derivedPullback e.inv.toLRSHom.toShHom).obj E) a b ↔
       HasTorAmplitudeOver f E a b := by
@@ -246,7 +249,7 @@ isomorphisms.** For `f : X ⟶ Y`, `f' : X' ⟶ Y'` and isomorphisms `eX : X ≅
 with `f ≫ eY.hom = eX.hom ≫ f'`, an object of `D(𝒪_X)` has Tor amplitude in `[a, b]` relative
 to `f` exactly when its derived pullback along `eX.inv` has Tor amplitude in `[a, b]` relative
 to `f'`. -/
-public theorem hasTorAmplitudeOver_derivedPullback_iff {X X' Y Y' : Scheme.{u}}
+public theorem hasTorAmplitudeOver_derivedPullback_iff {X X' Y Y' : AlgebraicGeometry.Scheme.{u}}
     (eX : X ≅ X') (eY : Y ≅ Y') (f : X ⟶ Y) (f' : X' ⟶ Y') (w : f ≫ eY.hom = eX.hom ≫ f')
     (E : DerivedCategory X.Modules) (a b : ℤ) :
     HasTorAmplitudeOver f' ((derivedPullback eX.inv.toLRSHom.toShHom).obj E) a b ↔
@@ -260,7 +263,7 @@ public theorem hasTorAmplitudeOver_derivedPullback_iff {X X' Y Y' : Scheme.{u}}
 
 /-- **Finite Tor dimension over the base transports across a square whose horizontal legs are
 isomorphisms.** The interval version is `hasTorAmplitudeOver_derivedPullback_iff`. -/
-public theorem exists_hasTorAmplitudeOver_derivedPullback_iff {X X' Y Y' : Scheme.{u}}
+public theorem exists_hasTorAmplitudeOver_derivedPullback_iff {X X' Y Y' : AlgebraicGeometry.Scheme.{u}}
     (eX : X ≅ X') (eY : Y ≅ Y') (f : X ⟶ Y) (f' : X' ⟶ Y') (w : f ≫ eY.hom = eX.hom ≫ f')
     (E : DerivedCategory X.Modules) :
     (∃ a b : ℤ, HasTorAmplitudeOver f' ((derivedPullback eX.inv.toLRSHom.toShHom).obj E) a b) ↔
@@ -273,19 +276,19 @@ morphism of spectra of its rings of global sections.** For `f : X ⟶ Y` with `X
 an object of `D(𝒪_X)` has Tor amplitude in `[a, b]` relative to `f` exactly when its derived
 pullback along `X.isoSpec.inv` has Tor amplitude in `[a, b]` relative to
 `Spec.map f.appTop : Spec Γ(X, ⊤) ⟶ Spec Γ(Y, ⊤)`. -/
-public theorem hasTorAmplitudeOver_specMap_appTop_iff {X Y : Scheme.{u}} [IsAffine X]
-    [IsAffine Y] (f : X ⟶ Y) (E : DerivedCategory X.Modules) (a b : ℤ) :
-    HasTorAmplitudeOver (Spec.map f.appTop)
+public theorem hasTorAmplitudeOver_specMap_appTop_iff {X Y : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsAffine X]
+    [AlgebraicGeometry.IsAffine Y] (f : X ⟶ Y) (E : DerivedCategory X.Modules) (a b : ℤ) :
+    HasTorAmplitudeOver (AlgebraicGeometry.Spec.map f.appTop)
         ((derivedPullback X.isoSpec.inv.toLRSHom.toShHom).obj E) a b ↔
       HasTorAmplitudeOver f E a b :=
-  hasTorAmplitudeOver_derivedPullback_iff X.isoSpec Y.isoSpec f (Spec.map f.appTop)
-    (Scheme.isoSpec_hom_naturality f).symm E a b
+  hasTorAmplitudeOver_derivedPullback_iff X.isoSpec Y.isoSpec f (AlgebraicGeometry.Spec.map f.appTop)
+    (AlgebraicGeometry.Scheme.isoSpec_hom_naturality f).symm E a b
 
 /-- **Finite Tor dimension over the base of a morphism of affine schemes is finite Tor dimension
 over the morphism of spectra of its rings of global sections.** -/
-public theorem exists_hasTorAmplitudeOver_specMap_appTop_iff {X Y : Scheme.{u}} [IsAffine X]
-    [IsAffine Y] (f : X ⟶ Y) (E : DerivedCategory X.Modules) :
-    (∃ a b : ℤ, HasTorAmplitudeOver (Spec.map f.appTop)
+public theorem exists_hasTorAmplitudeOver_specMap_appTop_iff {X Y : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsAffine X]
+    [AlgebraicGeometry.IsAffine Y] (f : X ⟶ Y) (E : DerivedCategory X.Modules) :
+    (∃ a b : ℤ, HasTorAmplitudeOver (AlgebraicGeometry.Spec.map f.appTop)
         ((derivedPullback X.isoSpec.inv.toLRSHom.toShHom).obj E) a b) ↔
       ∃ a b : ℤ, HasTorAmplitudeOver f E a b :=
   exists_congr fun a => exists_congr fun b =>
@@ -296,21 +299,21 @@ morphism of spectra of the sections on them.** For `f : X ⟶ Y`, an affine open
 affine open `U` of `Y` with `V ≤ f ⁻¹ᵁ U`, an object of `D(𝒪_V)` has Tor amplitude in `[a, b]`
 relative to `f.resLE U V e` exactly when its derived pullback along `hV.isoSpec.inv` has Tor
 amplitude in `[a, b]` relative to `Spec.map (f.appLE U V e) : Spec Γ(X, V) ⟶ Spec Γ(Y, U)`. -/
-public theorem hasTorAmplitudeOver_resLE_iff {X Y : Scheme.{u}} (f : X ⟶ Y) {U : Y.Opens}
-    {V : X.Opens} (hU : IsAffineOpen U) (hV : IsAffineOpen V) (e : V ≤ f ⁻¹ᵁ U)
+public theorem hasTorAmplitudeOver_resLE_iff {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y) {U : Y.Opens}
+    {V : X.Opens} (hU : AlgebraicGeometry.IsAffineOpen U) (hV : AlgebraicGeometry.IsAffineOpen V) (e : V ≤ f ⁻¹ᵁ U)
     (E : DerivedCategory V.toScheme.Modules) (a b : ℤ) :
-    HasTorAmplitudeOver (Spec.map (f.appLE U V e))
+    HasTorAmplitudeOver (AlgebraicGeometry.Spec.map (f.appLE U V e))
         ((derivedPullback hV.isoSpec.inv.toLRSHom.toShHom).obj E) a b ↔
       HasTorAmplitudeOver (f.resLE U V e) E a b :=
   hasTorAmplitudeOver_derivedPullback_iff hV.isoSpec hU.isoSpec (f.resLE U V e)
-    (Spec.map (f.appLE U V e)) (Scheme.Opens.toSpecΓ_SpecMap_appLE f U V e).symm E a b
+    (AlgebraicGeometry.Spec.map (f.appLE U V e)) (AlgebraicGeometry.Scheme.Opens.toSpecΓ_SpecMap_appLE f U V e).symm E a b
 
 /-- **Finite Tor dimension over the restriction of a morphism to affine opens is finite Tor
 dimension over the morphism of spectra of the sections on them.** -/
-public theorem exists_hasTorAmplitudeOver_resLE_iff {X Y : Scheme.{u}} (f : X ⟶ Y) {U : Y.Opens}
-    {V : X.Opens} (hU : IsAffineOpen U) (hV : IsAffineOpen V) (e : V ≤ f ⁻¹ᵁ U)
+public theorem exists_hasTorAmplitudeOver_resLE_iff {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y) {U : Y.Opens}
+    {V : X.Opens} (hU : AlgebraicGeometry.IsAffineOpen U) (hV : AlgebraicGeometry.IsAffineOpen V) (e : V ≤ f ⁻¹ᵁ U)
     (E : DerivedCategory V.toScheme.Modules) :
-    (∃ a b : ℤ, HasTorAmplitudeOver (Spec.map (f.appLE U V e))
+    (∃ a b : ℤ, HasTorAmplitudeOver (AlgebraicGeometry.Spec.map (f.appLE U V e))
         ((derivedPullback hV.isoSpec.inv.toLRSHom.toShHom).obj E) a b) ↔
       ∃ a b : ℤ, HasTorAmplitudeOver (f.resLE U V e) E a b :=
   exists_congr fun a => exists_congr fun b =>
@@ -319,3 +322,4 @@ public theorem exists_hasTorAmplitudeOver_resLE_iff {X Y : Scheme.{u}} (f : X �
 end AlgebraicGeometry
 
 end
+end Stacks

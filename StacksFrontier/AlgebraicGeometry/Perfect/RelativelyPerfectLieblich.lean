@@ -114,9 +114,10 @@ comment, not assertions, and are not formalized.
 * M. Lieblich, *Moduli of complexes on a proper morphism*, J. Algebraic Geom. 15 (2006).
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits TopologicalSpace StrictlyPerfect
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.TopologicalSpace StrictlyPerfect
 open RingedSpaceModuleAdjunction
 open Stacks.Cohomology.DerivedAdjunctionOnRingedSpaces (derivedPullback)
 
@@ -125,19 +126,20 @@ attribute [local instance 10000] HasDerivedCategory.standard
 universe u
 
 namespace AlgebraicGeometry.LieblichComparison
+open scoped _root_.AlgebraicGeometry
 
 open AffineRelativeTorAmplitude AffinePerfectDescent
 
 /-- Relative perfectness over the canonical family is invariant under isomorphism. -/
-private theorem isPerfectRelativeTo_of_iso {X S : Scheme.{u}} (f : X ⟶ S) [Flat f]
-    [LocallyOfFinitePresentation f]
+private theorem isPerfectRelativeTo_of_iso {X S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S) [AlgebraicGeometry.Flat f]
+    [AlgebraicGeometry.LocallyOfFinitePresentation f]
     {E E' : DerivedCategory (OXMod.{u, u} X.toRingedSpace)} (e : E ≅ E')
-    (h : f.IsPerfectRelativeTo
+    (h : (AlgebraicGeometry.Scheme.Hom.IsPerfectRelativeTo f
       (RingedSpace.canonicalCertifiedDerivedSheafTensoringFamily
-        (RingedSpace.inverseImage S.toRingedSpace f.base)) E) :
-    f.IsPerfectRelativeTo
+        (RingedSpace.inverseImage S.toRingedSpace f.base)) E)) :
+    (AlgebraicGeometry.Scheme.Hom.IsPerfectRelativeTo f
       (RingedSpace.canonicalCertifiedDerivedSheafTensoringFamily
-        (RingedSpace.inverseImage S.toRingedSpace f.base)) E' :=
+        (RingedSpace.inverseImage S.toRingedSpace f.base)) E') :=
   have := Scheme.Hom.isClosedUnderIsomorphisms_isPerfectRelativeTo f
     (RingedSpace.canonicalCertifiedDerivedSheafTensoringFamily
       (RingedSpace.inverseImage S.toRingedSpace f.base))
@@ -158,10 +160,10 @@ theorem isPerfectRelativeTo_tildeObj_of_bounded (P : CochainComplex (ModuleCat.{
     (a b : ℤ) (hGE : P.IsStrictlyGE a) (hLE : P.IsStrictlyLE b)
     (hflat : ∀ i, Module.Flat R ((ModuleCat.restrictScalars (algebraMap R A)).obj (P.X i)))
     (hfp : ∀ i, Module.FinitePresentation A (P.X i)) :
-    (specMap R A).IsPerfectRelativeTo
+    (AlgebraicGeometry.Scheme.Hom.IsPerfectRelativeTo (specMap R A)
       (RingedSpace.canonicalCertifiedDerivedSheafTensoringFamily
-        (RingedSpace.inverseImage (Spec (CommRingCat.of R)).toRingedSpace (specMap R A).base))
-      (tildeObj A P) :=
+        (RingedSpace.inverseImage (AlgebraicGeometry.Spec (CommRingCat.of R)).toRingedSpace (specMap R A).base))
+      (tildeObj A P)) :=
   (isPerfectRelativeTo_tildeObj_iff R A P).2
     ((PseudoCoherence.isRelativelyPerfect_iff_exists_bounded_flat_finitePresentation.{u, u, u}
       _ _ _ _).2 ⟨P, a, b, hGE, hLE, hflat, hfp, ⟨Iso.refl _⟩⟩)
@@ -172,68 +174,68 @@ Stacks 06Z0 presents it as the sheafification of a complex of `A`-modules, which
 relative to `R` by the affine dictionary; the forward implication of Stacks 0DHV replaces that
 complex by a bounded one with `R`-flat, finitely presented terms. -/
 theorem exists_bounded_of_isPerfectRelativeTo
-    (E : DerivedCategory (OXMod.{u, u} (Spec (CommRingCat.of A)).toRingedSpace))
-    (hE : (specMap R A).IsPerfectRelativeTo
+    (E : DerivedCategory (OXMod.{u, u} (AlgebraicGeometry.Spec (CommRingCat.of A)).toRingedSpace))
+    (hE : (AlgebraicGeometry.Scheme.Hom.IsPerfectRelativeTo (specMap R A)
       (RingedSpace.canonicalCertifiedDerivedSheafTensoringFamily
-        (RingedSpace.inverseImage (Spec (CommRingCat.of R)).toRingedSpace (specMap R A).base)) E) :
+        (RingedSpace.inverseImage (AlgebraicGeometry.Spec (CommRingCat.of R)).toRingedSpace (specMap R A).base)) E)) :
     ∃ (P : CochainComplex (ModuleCat.{u} A) ℤ) (a b : ℤ), P.IsStrictlyGE a ∧ P.IsStrictlyLE b ∧
       (∀ i, Module.Flat R ((ModuleCat.restrictScalars (algebraMap R A)).obj (P.X i))) ∧
       (∀ i, Module.FinitePresentation A (P.X i)) ∧ Nonempty (tildeObj A P ≅ E) := by
   have hqc : ∀ n : ℤ, ((DerivedCategory.homologyFunctor
-      (Spec (CommRingCat.of A)).Modules n).obj E).IsQuasicoherent :=
-    isQuasicoherentDerived_of_isPseudoCoherent (Spec (CommRingCat.of A)) E hE.1
+      (AlgebraicGeometry.Spec (CommRingCat.of A)).Modules n).obj E).IsQuasicoherent :=
+    isQuasicoherentDerived_of_isPseudoCoherent (AlgebraicGeometry.Spec (CommRingCat.of A)) E hE.1
   obtain ⟨K, ⟨eK⟩⟩ := StandardModel.exists_iso_mapDerivedCategory (CommRingCat.of A) E hqc
   obtain ⟨M, ⟨eM⟩⟩ : (DerivedCategory.Q (C := ModuleCat.{u} A)).essImage K :=
     Functor.EssSurj.mem_essImage (F := DerivedCategory.Q) K
   have eE : tildeObj A M ≅ E :=
-    ((tilde.functor (CommRingCat.of A)).mapDerivedCategoryFactors.app M).symm ≪≫
-      (tilde.functor (CommRingCat.of A)).mapDerivedCategory.mapIso eM ≪≫ eK
+    ((AlgebraicGeometry.tilde.functor (CommRingCat.of A)).mapDerivedCategoryFactors.app M).symm ≪≫
+      (AlgebraicGeometry.tilde.functor (CommRingCat.of A)).mapDerivedCategory.mapIso eM ≪≫ eK
   have hM := isPerfectRelativeTo_of_iso _ eE.symm hE
   obtain ⟨P, a, b, hGE, hLE, hflat, hfp, ⟨eP⟩⟩ :=
     (PseudoCoherence.isRelativelyPerfect_iff_exists_bounded_flat_finitePresentation.{u, u, u}
       _ _ _ _).1 ((isPerfectRelativeTo_tildeObj_iff R A M).1 hM)
   refine ⟨P, a, b, hGE, hLE, hflat, hfp, ⟨?_⟩⟩
-  exact ((tilde.functor (CommRingCat.of A)).mapDerivedCategoryFactors.app P).symm ≪≫
-    (tilde.functor (CommRingCat.of A)).mapDerivedCategory.mapIso eP.symm ≪≫
-    (tilde.functor (CommRingCat.of A)).mapDerivedCategoryFactors.app M ≪≫ eE
+  exact ((AlgebraicGeometry.tilde.functor (CommRingCat.of A)).mapDerivedCategoryFactors.app P).symm ≪≫
+    (AlgebraicGeometry.tilde.functor (CommRingCat.of A)).mapDerivedCategory.mapIso eP.symm ≪≫
+    (AlgebraicGeometry.tilde.functor (CommRingCat.of A)).mapDerivedCategoryFactors.app M ≪≫ eE
 
 end Affine
 
 /-- The global sections of a finitely presented module on `Spec R` form a finitely presented
 `R`-module: such a module is quasi-coherent, hence the sheafification of its global sections,
 and Stacks 01PC applies. -/
-theorem moduleFinitePresentation_moduleSpecΓFunctor_obj (R : CommRingCat.{u}) (G : (Spec R).Modules)
+theorem moduleFinitePresentation_moduleSpecΓFunctor_obj (R : CommRingCat.{u}) (G : (AlgebraicGeometry.Spec R).Modules)
     (h : G.IsFinitePresentation) :
-    Module.FinitePresentation R (moduleSpecΓFunctor.obj G) := by
+    Module.FinitePresentation R (AlgebraicGeometry.moduleSpecΓFunctor.obj G) := by
   have := h
   have : G.IsQuasicoherent := SheafOfModules.instIsQuasicoherentOfIsFinitePresentation G
-  exact (tilde_isFinitePresentation_iff ((modulesSpecToSheaf.obj G).presheaf.obj (.op ⊤))).1
+  exact (tilde_isFinitePresentation_iff ((AlgebraicGeometry.modulesSpecToSheaf.obj G).presheaf.obj (.op ⊤))).1
     (Stacks.SheafOfModules.Intrinsic.isFinitePresentation_of_iso.{u, u, u}
-      (asIso (Scheme.Modules.fromTildeΓ G)).symm h)
+      (asIso (AlgebraicGeometry.Scheme.Modules.fromTildeΓ G)).symm h)
 
 /-- The global sections of a finitely presented module on `Spec A` which is flat over `S`
 along `Spec A ⟶ Spec Γ(S, V) ⟶ S` are flat over `Γ(S, V)` (Stacks 01U4). -/
-theorem moduleFlat_moduleSpecΓFunctor_obj {S : Scheme.{u}} {V : S.Opens} (hV : IsAffineOpen V)
-    (A : Type u) [CommRing A] [Algebra Γ(S, V) A] (G : (Spec (CommRingCat.of A)).Modules)
+theorem moduleFlat_moduleSpecΓFunctor_obj {S : AlgebraicGeometry.Scheme.{u}} {V : S.Opens} (hV : AlgebraicGeometry.IsAffineOpen V)
+    (A : Type u) [CommRing A] [Algebra Γ(S, V) A] (G : (AlgebraicGeometry.Spec (CommRingCat.of A)).Modules)
     (hG : G.IsFinitePresentation)
     (h : IsFlatOver (specMap Γ(S, V) A ≫ hV.fromSpec).toLRSHom.toShHom G) :
     Module.Flat Γ(S, V)
-      ((ModuleCat.restrictScalars (algebraMap Γ(S, V) A)).obj (moduleSpecΓFunctor.obj G)) := by
+      ((ModuleCat.restrictScalars (algebraMap Γ(S, V) A)).obj (AlgebraicGeometry.moduleSpecΓFunctor.obj G)) := by
   have := hG
   have : G.IsQuasicoherent := SheafOfModules.instIsQuasicoherentOfIsFinitePresentation G
   exact (isFlatOver_spec_iff_flat_sections hV (CommRingCat.ofHom (algebraMap Γ(S, V) A)) G).1 h
 
 /-- The sheaf `M^~` on `Spec A` attached to an `A`-module `M` which is flat over `Γ(S, V)` is flat
 over `S` along `Spec A ⟶ Spec Γ(S, V) ⟶ S` (Stacks 01U4). -/
-theorem isFlatOver_tilde_of_flat {S : Scheme.{u}} {V : S.Opens} (hV : IsAffineOpen V)
+theorem isFlatOver_tilde_of_flat {S : AlgebraicGeometry.Scheme.{u}} {V : S.Opens} (hV : AlgebraicGeometry.IsAffineOpen V)
     (A : Type u) [CommRing A] [Algebra Γ(S, V) A] (M : ModuleCat.{u} A)
     (h : Module.Flat Γ(S, V) ((ModuleCat.restrictScalars (algebraMap Γ(S, V) A)).obj M)) :
     IsFlatOver (specMap Γ(S, V) A ≫ hV.fromSpec).toLRSHom.toShHom
-      (tilde (R := CommRingCat.of A) M) := by
+      (AlgebraicGeometry.tilde (R := CommRingCat.of A) M) := by
   refine (isFlatOver_spec_iff_flat_sections hV (CommRingCat.ofHom (algebraMap Γ(S, V) A))
-    (tilde (R := CommRingCat.of A) M)).2 ?_
-  let e := tilde.isoTop (R := CommRingCat.of A) M
-  let M' := (modulesSpecToSheaf.obj (tilde (R := CommRingCat.of A) M)).presheaf.obj (.op ⊤)
+    (AlgebraicGeometry.tilde (R := CommRingCat.of A) M)).2 ?_
+  let e := AlgebraicGeometry.tilde.isoTop (R := CommRingCat.of A) M
+  let M' := (AlgebraicGeometry.modulesSpecToSheaf.obj (AlgebraicGeometry.tilde (R := CommRingCat.of A) M)).presheaf.obj (.op ⊤)
   let : Module Γ(S, V) M' := Module.compHom _ (algebraMap Γ(S, V) A)
   let eR : M' ≃ₗ[Γ(S, V)] (ModuleCat.restrictScalars (algebraMap Γ(S, V) A)).obj M :=
     { toFun := e.inv.hom
@@ -246,7 +248,7 @@ theorem isFlatOver_tilde_of_flat {S : Scheme.{u}} {V : S.Opens} (hV : IsAffineOp
 
 section Chart
 
-variable {S : Scheme.{u}} {V : S.Opens} (hV : IsAffineOpen V)
+variable {S : AlgebraicGeometry.Scheme.{u}} {V : S.Opens} (hV : AlgebraicGeometry.IsAffineOpen V)
   (A : Type u) [CommRing A] [Algebra Γ(S, V) A] [Module.Flat Γ(S, V) A]
   [Algebra.FinitePresentation Γ(S, V) A]
 
@@ -260,27 +262,27 @@ presented over `A` and flat over `Γ(S, V)`; then
 `Spec Γ(S, V)`, and relative perfectness over `Spec Γ(S, V)` and over `S` agree because
 `Spec Γ(S, V) ⟶ S` is an open immersion. -/
 theorem isPerfectRelativeTo_specMap_comp_of_bounded
-    (G : CochainComplex (Spec (CommRingCat.of A)).Modules ℤ) (a b : ℤ)
+    (G : CochainComplex (AlgebraicGeometry.Spec (CommRingCat.of A)).Modules ℤ) (a b : ℤ)
     (hGE : G.IsStrictlyGE a) (hLE : G.IsStrictlyLE b)
     (hfp : ∀ i, (G.X i).IsFinitePresentation)
     (hflat : ∀ i, IsFlatOver (specMap Γ(S, V) A ≫ hV.fromSpec).toLRSHom.toShHom (G.X i)) :
-    (specMap Γ(S, V) A ≫ hV.fromSpec).IsPerfectRelativeTo
+    (AlgebraicGeometry.Scheme.Hom.IsPerfectRelativeTo (specMap Γ(S, V) A ≫ hV.fromSpec)
       (RingedSpace.canonicalCertifiedDerivedSheafTensoringFamily
         (RingedSpace.inverseImage S.toRingedSpace (specMap Γ(S, V) A ≫ hV.fromSpec).base))
-      (DerivedCategory.Q.obj G) := by
-  have : (moduleSpecΓFunctor (R := CommRingCat.of A)).IsRightAdjoint :=
-    (tilde.adjunction (R := CommRingCat.of A)).isRightAdjoint
+      (DerivedCategory.Q.obj G)) := by
+  have : (AlgebraicGeometry.moduleSpecΓFunctor (R := CommRingCat.of A)).IsRightAdjoint :=
+    (AlgebraicGeometry.tilde.adjunction (R := CommRingCat.of A)).isRightAdjoint
   let N : CochainComplex (ModuleCat.{u} A) ℤ :=
-    ((moduleSpecΓFunctor (R := CommRingCat.of A)).mapHomologicalComplex _).obj G
-  have hiso : ∀ i, IsIso (Scheme.Modules.fromTildeΓNatTrans.app (G.X i)) := fun i =>
+    ((AlgebraicGeometry.moduleSpecΓFunctor (R := CommRingCat.of A)).mapHomologicalComplex _).obj G
+  have hiso : ∀ i, IsIso (AlgebraicGeometry.Scheme.Modules.fromTildeΓNatTrans.app (G.X i)) := fun i =>
     have := hfp i
     have : (G.X i).IsQuasicoherent :=
       SheafOfModules.instIsQuasicoherentOfIsFinitePresentation (G.X i)
-    (inferInstance : IsIso (Scheme.Modules.fromTildeΓ (G.X i)))
-  let eG : ((tilde.functor (CommRingCat.of A)).mapHomologicalComplex _).obj N ≅ G :=
+    (inferInstance : IsIso (AlgebraicGeometry.Scheme.Modules.fromTildeΓ (G.X i)))
+  let eG : ((AlgebraicGeometry.tilde.functor (CommRingCat.of A)).mapHomologicalComplex _).obj N ≅ G :=
     HomologicalComplex.Hom.isoOfComponents
-      (fun i => asIso (Scheme.Modules.fromTildeΓNatTrans.app (G.X i)))
-      (fun i j _ => (Scheme.Modules.fromTildeΓNatTrans.naturality (G.d i j)).symm)
+      (fun i => asIso (AlgebraicGeometry.Scheme.Modules.fromTildeΓNatTrans.app (G.X i)))
+      (fun i j _ => (AlgebraicGeometry.Scheme.Modules.fromTildeΓNatTrans.naturality (G.d i j)).symm)
   have hNfp : ∀ i, Module.FinitePresentation A (N.X i) := fun i =>
     moduleFinitePresentation_moduleSpecΓFunctor_obj (CommRingCat.of A) (G.X i) (hfp i)
   have hNflat : ∀ i, Module.Flat Γ(S, V)
@@ -299,11 +301,11 @@ and `Γ(S, V) → A` flat and of finite presentation. An object of `D(𝒪_{Spec
 `S`-perfect along `Spec A ⟶ Spec Γ(S, V) ⟶ S` is isomorphic to a bounded complex of finitely
 presented `𝒪_{Spec A}`-modules flat over `S`. -/
 theorem exists_bounded_of_isPerfectRelativeTo_specMap_comp
-    (E : DerivedCategory (OXMod.{u, u} (Spec (CommRingCat.of A)).toRingedSpace))
-    (hE : (specMap Γ(S, V) A ≫ hV.fromSpec).IsPerfectRelativeTo
+    (E : DerivedCategory (OXMod.{u, u} (AlgebraicGeometry.Spec (CommRingCat.of A)).toRingedSpace))
+    (hE : (AlgebraicGeometry.Scheme.Hom.IsPerfectRelativeTo (specMap Γ(S, V) A ≫ hV.fromSpec)
       (RingedSpace.canonicalCertifiedDerivedSheafTensoringFamily
-        (RingedSpace.inverseImage S.toRingedSpace (specMap Γ(S, V) A ≫ hV.fromSpec).base)) E) :
-    ∃ (P : CochainComplex (Spec (CommRingCat.of A)).Modules ℤ) (a b : ℤ),
+        (RingedSpace.inverseImage S.toRingedSpace (specMap Γ(S, V) A ≫ hV.fromSpec).base)) E)) :
+    ∃ (P : CochainComplex (AlgebraicGeometry.Spec (CommRingCat.of A)).Modules ℤ) (a b : ℤ),
       P.IsStrictlyGE a ∧ P.IsStrictlyLE b ∧ (∀ i, (P.X i).IsFinitePresentation) ∧
       (∀ i, IsFlatOver (specMap Γ(S, V) A ≫ hV.fromSpec).toLRSHom.toShHom (P.X i)) ∧
       Nonempty (E ≅ DerivedCategory.Q.obj P) := by
@@ -313,7 +315,7 @@ theorem exists_bounded_of_isPerfectRelativeTo_specMap_comp
     exists_bounded_of_isPerfectRelativeTo Γ(S, V) A E h1
   have := hGE
   have := hLE
-  exact ⟨((tilde.functor (CommRingCat.of A)).mapHomologicalComplex _).obj P, a, b,
+  exact ⟨((AlgebraicGeometry.tilde.functor (CommRingCat.of A)).mapHomologicalComplex _).obj P, a, b,
     Dualizing.isStrictlyGE_mapHomologicalComplex _ P a hGE,
     Dualizing.isStrictlyLE_mapHomologicalComplex _ P b hLE,
     fun i => (tilde_isFinitePresentation_iff (R := CommRingCat.of A) (P.X i)).2 (hfp i),
@@ -321,28 +323,28 @@ theorem exists_bounded_of_isPerfectRelativeTo_specMap_comp
 
 /-- `AlgebraicGeometry.LieblichComparison.isPerfectRelativeTo_specMap_comp_of_bounded` for any
 morphism equal to `Spec A ⟶ Spec Γ(S, V) ⟶ S`. -/
-theorem isPerfectRelativeTo_of_bounded_of_eq (k : Spec (CommRingCat.of A) ⟶ S)
-    (hk : specMap Γ(S, V) A ≫ hV.fromSpec = k) [Flat k] [LocallyOfFinitePresentation k]
-    (G : CochainComplex (Spec (CommRingCat.of A)).Modules ℤ) (a b : ℤ)
+theorem isPerfectRelativeTo_of_bounded_of_eq (k : AlgebraicGeometry.Spec (CommRingCat.of A) ⟶ S)
+    (hk : specMap Γ(S, V) A ≫ hV.fromSpec = k) [AlgebraicGeometry.Flat k] [AlgebraicGeometry.LocallyOfFinitePresentation k]
+    (G : CochainComplex (AlgebraicGeometry.Spec (CommRingCat.of A)).Modules ℤ) (a b : ℤ)
     (hGE : G.IsStrictlyGE a) (hLE : G.IsStrictlyLE b)
     (hfp : ∀ i, (G.X i).IsFinitePresentation)
     (hflat : ∀ i, IsFlatOver k.toLRSHom.toShHom (G.X i)) :
-    k.IsPerfectRelativeTo
+    (AlgebraicGeometry.Scheme.Hom.IsPerfectRelativeTo k
       (RingedSpace.canonicalCertifiedDerivedSheafTensoringFamily
         (RingedSpace.inverseImage S.toRingedSpace k.base))
-      (DerivedCategory.Q.obj G) := by
+      (DerivedCategory.Q.obj G)) := by
   subst hk
   exact isPerfectRelativeTo_specMap_comp_of_bounded hV A G a b hGE hLE hfp hflat
 
 /-- `AlgebraicGeometry.LieblichComparison.exists_bounded_of_isPerfectRelativeTo_specMap_comp`
 for any morphism equal to `Spec A ⟶ Spec Γ(S, V) ⟶ S`. -/
-theorem exists_bounded_of_isPerfectRelativeTo_of_eq (k : Spec (CommRingCat.of A) ⟶ S)
-    (hk : specMap Γ(S, V) A ≫ hV.fromSpec = k) [Flat k] [LocallyOfFinitePresentation k]
-    (E : DerivedCategory (OXMod.{u, u} (Spec (CommRingCat.of A)).toRingedSpace))
-    (hE : k.IsPerfectRelativeTo
+theorem exists_bounded_of_isPerfectRelativeTo_of_eq (k : AlgebraicGeometry.Spec (CommRingCat.of A) ⟶ S)
+    (hk : specMap Γ(S, V) A ≫ hV.fromSpec = k) [AlgebraicGeometry.Flat k] [AlgebraicGeometry.LocallyOfFinitePresentation k]
+    (E : DerivedCategory (OXMod.{u, u} (AlgebraicGeometry.Spec (CommRingCat.of A)).toRingedSpace))
+    (hE : (AlgebraicGeometry.Scheme.Hom.IsPerfectRelativeTo k
       (RingedSpace.canonicalCertifiedDerivedSheafTensoringFamily
-        (RingedSpace.inverseImage S.toRingedSpace k.base)) E) :
-    ∃ (P : CochainComplex (Spec (CommRingCat.of A)).Modules ℤ) (a b : ℤ),
+        (RingedSpace.inverseImage S.toRingedSpace k.base)) E)) :
+    ∃ (P : CochainComplex (AlgebraicGeometry.Spec (CommRingCat.of A)).Modules ℤ) (a b : ℤ),
       P.IsStrictlyGE a ∧ P.IsStrictlyLE b ∧ (∀ i, (P.X i).IsFinitePresentation) ∧
       (∀ i, IsFlatOver k.toLRSHom.toShHom (P.X i)) ∧
       Nonempty (E ≅ DerivedCategory.Q.obj P) := by
@@ -353,14 +355,14 @@ end Chart
 
 section OpenImmersion
 
-variable {W' W S : Scheme.{u}} (κ : W' ⟶ W) [IsOpenImmersion κ]
+variable {W' W S : AlgebraicGeometry.Scheme.{u}} (κ : W' ⟶ W) [AlgebraicGeometry.IsOpenImmersion κ]
 
 /-- An open immersion of schemes, read as a morphism of ringed spaces, is an open immersion. -/
-local instance isOpenImmersion_toShHom : SheafedSpace.IsOpenImmersion κ.toLRSHom.toShHom :=
-  (inferInstance : IsOpenImmersion κ)
+local instance isOpenImmersion_toShHom : AlgebraicGeometry.SheafedSpace.IsOpenImmersion κ.toLRSHom.toShHom :=
+  (inferInstance : AlgebraicGeometry.IsOpenImmersion κ)
 
 /-- Pullback of sheaves of modules carries a complex vanishing below `n` to one. -/
-theorem isStrictlyGE_modulePullback {Y Z : RingedSpace.{u, u}} (φ : Y ⟶ Z)
+theorem isStrictlyGE_modulePullback {Y Z : AlgebraicGeometry.RingedSpace.{u, u}} (φ : Y ⟶ Z)
     (K : CochainComplex (SheafOfModules.{u} (structureSheafRing Z)) ℤ) (n : ℤ)
     (hK : ∀ i < n, IsZero (K.X i)) :
     CochainComplex.IsStrictlyGE (((modulePullback φ).mapHomologicalComplex _).obj K) n := by
@@ -369,7 +371,7 @@ theorem isStrictlyGE_modulePullback {Y Z : RingedSpace.{u, u}} (φ : Y ⟶ Z)
   exact (modulePullback φ).map_isZero (hK i hi)
 
 /-- Pullback of sheaves of modules carries a complex vanishing above `n` to one. -/
-theorem isStrictlyLE_modulePullback {Y Z : RingedSpace.{u, u}} (φ : Y ⟶ Z)
+theorem isStrictlyLE_modulePullback {Y Z : AlgebraicGeometry.RingedSpace.{u, u}} (φ : Y ⟶ Z)
     (K : CochainComplex (SheafOfModules.{u} (structureSheafRing Z)) ℤ) (n : ℤ)
     (hK : ∀ i, n < i → IsZero (K.X i)) :
     CochainComplex.IsStrictlyLE (((modulePullback φ).mapHomologicalComplex _).obj K) n := by
@@ -397,8 +399,8 @@ end OpenImmersion
 
 /-- The compatible pairs of affine opens `U ⊆ g⁻¹(V)` of a morphism `g : W ⟶ S`, which index the
 affine charts `Spec Γ(W, U) ⟶ W` used to test relative perfectness. -/
-def AffineChartIndex {W S : Scheme.{u}} (g : W ⟶ S) : Type u :=
-  {p : S.Opens × W.Opens // IsAffineOpen p.1 ∧ IsAffineOpen p.2 ∧ p.2 ≤ g ⁻¹ᵁ p.1}
+def AffineChartIndex {W S : AlgebraicGeometry.Scheme.{u}} (g : W ⟶ S) : Type u :=
+  {p : S.Opens × W.Opens // AlgebraicGeometry.IsAffineOpen p.1 ∧ AlgebraicGeometry.IsAffineOpen p.2 ∧ p.2 ≤ g ⁻¹ᵁ p.1}
 
 /-- **Condition (A) with one chart implies relative perfectness.** For a flat morphism
 `g : W ⟶ S` locally of finite presentation, a bounded complex of finitely presented
@@ -408,22 +410,22 @@ Relative perfectness is local on `W`; on each affine chart `Spec Γ(W, U) ⟶ W`
 into an affine open `V ⊆ S` the pulled back complex is again bounded, finitely presented and
 flat over `S`, and
 `AlgebraicGeometry.LieblichComparison.isPerfectRelativeTo_specMap_comp_of_bounded` applies. -/
-theorem isPerfectRelativeTo_of_bounded {W S : Scheme.{u}} (g : W ⟶ S) [Flat g]
-    [LocallyOfFinitePresentation g] (P : CochainComplex W.Modules ℤ) (a b : ℤ)
+theorem isPerfectRelativeTo_of_bounded {W S : AlgebraicGeometry.Scheme.{u}} (g : W ⟶ S) [AlgebraicGeometry.Flat g]
+    [AlgebraicGeometry.LocallyOfFinitePresentation g] (P : CochainComplex W.Modules ℤ) (a b : ℤ)
     (hGE : P.IsStrictlyGE a) (hLE : P.IsStrictlyLE b)
     (hfp : ∀ i, (P.X i).IsFinitePresentation)
     (hflat : ∀ i, IsFlatOver g.toLRSHom.toShHom (P.X i)) :
-    g.IsPerfectRelativeTo
+    (AlgebraicGeometry.Scheme.Hom.IsPerfectRelativeTo g
       (RingedSpace.canonicalCertifiedDerivedSheafTensoringFamily
         (RingedSpace.inverseImage S.toRingedSpace g.base))
-      (DerivedCategory.Q.obj P) := by
+      (DerivedCategory.Q.obj P)) := by
   refine Scheme.Hom.isPerfectRelativeTo_of_openImmersion_cover g
-    (fun k : AffineChartIndex g => Spec Γ(W, k.val.2)) (fun k => k.property.2.1.fromSpec)
+    (fun k : AffineChartIndex g => AlgebraicGeometry.Spec Γ(W, k.val.2)) (fun k => k.property.2.1.fromSpec)
     (fun w => ?_) (DerivedCategory.Q.obj P) (fun k => ?_)
   · obtain ⟨V, hV, hwV, -⟩ :=
-      exists_isAffineOpen_mem_and_subset (show g w ∈ (⊤ : S.Opens) from trivial)
+      AlgebraicGeometry.exists_isAffineOpen_mem_and_subset (show g w ∈ (⊤ : S.Opens) from trivial)
     obtain ⟨U, hU, hwU, hUV⟩ :=
-      exists_isAffineOpen_mem_and_subset (show w ∈ g ⁻¹ᵁ V from hwV)
+      AlgebraicGeometry.exists_isAffineOpen_mem_and_subset (show w ∈ g ⁻¹ᵁ V from hwV)
     exact ⟨⟨(V, U), hV, hU, hUV⟩, by rw [hU.range_fromSpec]; exact hwU⟩
   · obtain ⟨⟨V, U⟩, hV, hU, e⟩ := k
     dsimp only
@@ -432,7 +434,7 @@ theorem isPerfectRelativeTo_of_bounded {W S : Scheme.{u}} (g : W ⟶ S) [Flat g]
     have : Algebra.FinitePresentation Γ(S, V) Γ(W, U) :=
       Scheme.Hom.algebraFinitePresentation_appLE g hV hU e rfl
     have hk : specMap Γ(S, V) Γ(W, U) ≫ hV.fromSpec = hU.fromSpec ≫ g :=
-      IsAffineOpen.SpecMap_appLE_fromSpec g hV hU e
+      AlgebraicGeometry.IsAffineOpen.SpecMap_appLE_fromSpec g hV hU e
     refine isPerfectRelativeTo_of_iso _ (derivedPullbackQObjIso hU.fromSpec P).symm ?_
     have := hGE
     have := hLE
@@ -446,11 +448,11 @@ theorem isPerfectRelativeTo_of_bounded {W S : Scheme.{u}} (g : W ⟶ S) [Flat g]
 locally of finite presentation and `E` an `S`-perfect object of `D(𝒪_X)`, every point of `X` has
 an (affine) open neighbourhood `U` on which `E|_U` is isomorphic to a bounded complex of
 finitely presented `𝒪_U`-modules flat over `S`. -/
-theorem exists_opens_bounded_of_isPerfectRelativeTo {X S : Scheme.{u}} (f : X ⟶ S) [Flat f]
-    [LocallyOfFinitePresentation f] (E : DerivedCategory (OXMod.{u, u} X.toRingedSpace))
-    (hE : f.IsPerfectRelativeTo
+theorem exists_opens_bounded_of_isPerfectRelativeTo {X S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S) [AlgebraicGeometry.Flat f]
+    [AlgebraicGeometry.LocallyOfFinitePresentation f] (E : DerivedCategory (OXMod.{u, u} X.toRingedSpace))
+    (hE : (AlgebraicGeometry.Scheme.Hom.IsPerfectRelativeTo f
       (RingedSpace.canonicalCertifiedDerivedSheafTensoringFamily
-        (RingedSpace.inverseImage S.toRingedSpace f.base)) E)
+        (RingedSpace.inverseImage S.toRingedSpace f.base)) E))
     (x : X) :
     ∃ U : X.Opens, x ∈ U ∧
       ∃ (P : CochainComplex U.toScheme.Modules ℤ) (a b : ℤ),
@@ -459,14 +461,14 @@ theorem exists_opens_bounded_of_isPerfectRelativeTo {X S : Scheme.{u}} (f : X �
         (∀ i, IsFlatOver (U.ι ≫ f).toLRSHom.toShHom (P.X i)) ∧
         Nonempty ((derivedPullback U.ι.toLRSHom.toShHom).obj E ≅ DerivedCategory.Q.obj P) := by
   obtain ⟨V, hV, hxV, -⟩ :=
-    exists_isAffineOpen_mem_and_subset (show f x ∈ (⊤ : S.Opens) from trivial)
-  obtain ⟨W, hW, hxW, hWV⟩ := exists_isAffineOpen_mem_and_subset (show x ∈ f ⁻¹ᵁ V from hxV)
+    AlgebraicGeometry.exists_isAffineOpen_mem_and_subset (show f x ∈ (⊤ : S.Opens) from trivial)
+  obtain ⟨W, hW, hxW, hWV⟩ := AlgebraicGeometry.exists_isAffineOpen_mem_and_subset (show x ∈ f ⁻¹ᵁ V from hxV)
   let : Algebra Γ(S, V) Γ(X, W) := (f.appLE V W hWV).hom.toAlgebra
   have : Module.Flat Γ(S, V) Γ(X, W) := Scheme.Hom.moduleFlat_appLE f hV hW hWV rfl
   have : Algebra.FinitePresentation Γ(S, V) Γ(X, W) :=
     Scheme.Hom.algebraFinitePresentation_appLE f hV hW hWV rfl
   have hk : specMap Γ(S, V) Γ(X, W) ≫ hV.fromSpec = hW.fromSpec ≫ f :=
-    IsAffineOpen.SpecMap_appLE_fromSpec f hV hW hWV
+    AlgebraicGeometry.IsAffineOpen.SpecMap_appLE_fromSpec f hV hW hWV
   obtain ⟨P, a, b, hGE, hLE, hfp, hflat, ⟨eP⟩⟩ :=
     exists_bounded_of_isPerfectRelativeTo_of_eq hV Γ(X, W) _ hk _
       (Scheme.Hom.isPerfectRelativeTo_comp_openImmersion f hW.fromSpec E hE)
@@ -488,10 +490,11 @@ theorem exists_opens_bounded_of_isPerfectRelativeTo {X S : Scheme.{u}} (f : X �
 end AlgebraicGeometry.LieblichComparison
 
 namespace AlgebraicGeometry.Scheme.Hom
+open scoped _root_.AlgebraicGeometry _root_.AlgebraicGeometry.Scheme _root_.AlgebraicGeometry.Scheme.Hom
 
-open CategoryTheory.ObjectProperty
+open _root_.CategoryTheory.ObjectProperty
 
-variable {X S : Scheme.{u}} (f : X ⟶ S)
+variable {X S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S)
 
 /-- **Condition (A) of Stacks 0DI9 (Lieblich's relative perfectness).** Locally on `X`, the
 object `E` of `D(𝒪_X)` is quasi-isomorphic to a finite complex of `S`-flat, finitely presented
@@ -510,9 +513,9 @@ def IsLocallyBoundedFlatFinitePresentation (E : DerivedCategory (OXMod.{u, u} X.
 /-- **Definition 0DI0 is Lieblich's definition, whenever 0DI0 applies.** For `f : X ⟶ S` flat and
 locally of finite presentation, an object of `D(𝒪_X)` is `S`-perfect exactly when, locally on
 `X`, it is quasi-isomorphic to a finite complex of `S`-flat, finitely presented `𝒪_X`-modules. -/
-theorem isRelativelyPerfect_iff_isLocallyBoundedFlatFinitePresentation [Flat f]
-    [LocallyOfFinitePresentation f] (E : DerivedCategory (OXMod.{u, u} X.toRingedSpace)) :
-    f.IsRelativelyPerfect E ↔ f.IsLocallyBoundedFlatFinitePresentation E := by
+theorem isRelativelyPerfect_iff_isLocallyBoundedFlatFinitePresentation [AlgebraicGeometry.Flat f]
+    [AlgebraicGeometry.LocallyOfFinitePresentation f] (E : DerivedCategory (OXMod.{u, u} X.toRingedSpace)) :
+    (IsRelativelyPerfect f E) ↔ (Hom.IsLocallyBoundedFlatFinitePresentation f E) := by
   refine ⟨fun h x => LieblichComparison.exists_opens_bounded_of_isPerfectRelativeTo f E h x,
     fun h => ?_⟩
   refine isPerfectRelativeTo_of_forall_mem f E fun x => ?_
@@ -524,17 +527,17 @@ theorem isRelativelyPerfect_iff_isLocallyBoundedFlatFinitePresentation [Flat f]
 /-- **Condition (B) of Stacks 0DI9.** The objects `E` of `D(𝒪_X)` which are pseudo-coherent
 relative to `S` (Stacks 09UI) and which, viewed in `D(f⁻¹𝒪_S)`, locally have finite Tor dimension
 (part (3) of Stacks 08CG), the derived tensor product being the one of Stacks 06YU. -/
-def isPseudoCoherentOfLocallyFiniteTorDimensionOver [LocallyOfFiniteType f] :
+def isPseudoCoherentOfLocallyFiniteTorDimensionOver [AlgebraicGeometry.LocallyOfFiniteType f] :
     ObjectProperty (DerivedCategory (OXMod.{u, u} X.toRingedSpace)) :=
-  fun E => f.IsPseudoCoherent E ∧
+  fun E => (IsPseudoCoherent f E) ∧
     Stacks.Cohomology.TorAmplitude.LocallyHasFiniteTorDimension
       (RingedSpace.inverseImage S.toRingedSpace f.base) ((derivedScalarRestriction f).obj E)
 
 /-- Condition (B) is the certificate-parameterised condition
 `AlgebraicGeometry.Scheme.Hom.isPseudoCoherentOfFiniteTorDimensionRelativeTo` read at the
 canonical family of derived tensor products. -/
-theorem isPseudoCoherentOfLocallyFiniteTorDimensionOver_eq [LocallyOfFiniteType f] :
-    f.isPseudoCoherentOfLocallyFiniteTorDimensionOver =
+theorem isPseudoCoherentOfLocallyFiniteTorDimensionOver_eq [AlgebraicGeometry.LocallyOfFiniteType f] :
+    (Hom.isPseudoCoherentOfLocallyFiniteTorDimensionOver f) =
       isPseudoCoherentOfFiniteTorDimensionRelativeTo f
         (RingedSpace.canonicalCertifiedDerivedSheafTensoringFamily
           (RingedSpace.inverseImage S.toRingedSpace f.base)) :=
@@ -543,8 +546,8 @@ theorem isPseudoCoherentOfLocallyFiniteTorDimensionOver_eq [LocallyOfFiniteType 
 /-- **Condition (B) defines a strictly full subcategory**: it is invariant under isomorphism in
 `D(𝒪_X)`. -/
 theorem isClosedUnderIsomorphisms_isPseudoCoherentOfLocallyFiniteTorDimensionOver
-    [LocallyOfFiniteType f] :
-    f.isPseudoCoherentOfLocallyFiniteTorDimensionOver.IsClosedUnderIsomorphisms := by
+    [AlgebraicGeometry.LocallyOfFiniteType f] :
+    (Hom.isPseudoCoherentOfLocallyFiniteTorDimensionOver f).IsClosedUnderIsomorphisms := by
   rw [isPseudoCoherentOfLocallyFiniteTorDimensionOver_eq]
   exact isClosedUnderIsomorphisms_isPseudoCoherentOfFiniteTorDimensionRelativeTo f _
 
@@ -553,8 +556,8 @@ type: it contains zero, is stable under all shifts and is closed under extension
 pseudo-coherence is a triangulated condition by Stacks 09UL and finite Tor dimension by
 Stacks 08CJ, using that `- ⊗^L ℱ[0]` is exact and that finite Tor dimension passes to smaller
 opens (Stacks 09U8), both of which hold for the derived tensor product of Stacks 06YU. -/
-theorem isTriangulated_isPseudoCoherentOfLocallyFiniteTorDimensionOver [LocallyOfFiniteType f] :
-    f.isPseudoCoherentOfLocallyFiniteTorDimensionOver.IsTriangulated := by
+theorem isTriangulated_isPseudoCoherentOfLocallyFiniteTorDimensionOver [AlgebraicGeometry.LocallyOfFiniteType f] :
+    (Hom.isPseudoCoherentOfLocallyFiniteTorDimensionOver f).IsTriangulated := by
   rw [isPseudoCoherentOfLocallyFiniteTorDimensionOver_eq]
   exact isTriangulated_isPseudoCoherentOfFiniteTorDimensionRelativeTo f _
     (fun _ F => RingedSpace.commShift_canonicalCertificate _ F)
@@ -563,17 +566,17 @@ theorem isTriangulated_isPseudoCoherentOfLocallyFiniteTorDimensionOver [LocallyO
 
 /-- Condition (B) defines a saturated subcategory of `D(𝒪_X)`: a direct summand of an object
 satisfying (B) satisfies (B). -/
-theorem isSaturated_isPseudoCoherentOfLocallyFiniteTorDimensionOver [LocallyOfFiniteType f] :
-    f.isPseudoCoherentOfLocallyFiniteTorDimensionOver.IsSaturated := by
+theorem isSaturated_isPseudoCoherentOfLocallyFiniteTorDimensionOver [AlgebraicGeometry.LocallyOfFiniteType f] :
+    (CategoryTheory.ObjectProperty.IsSaturated (Hom.isPseudoCoherentOfLocallyFiniteTorDimensionOver f)) := by
   rw [isPseudoCoherentOfLocallyFiniteTorDimensionOver_eq]
   exact isSaturated_isPseudoCoherentOfFiniteTorDimensionRelativeTo f _
 
 /-- **Condition (B) generalises Definition 0DI0.** For `f` flat and locally of finite
 presentation, an object satisfies (B) exactly when it is `S`-perfect: pseudo-coherence relative
 to `S` is pseudo-coherence (Stacks 0DII) and the Tor clauses are the same. -/
-theorem isPseudoCoherentOfLocallyFiniteTorDimensionOver_iff_isRelativelyPerfect [Flat f]
-    [LocallyOfFinitePresentation f] (E : DerivedCategory (OXMod.{u, u} X.toRingedSpace)) :
-    f.isPseudoCoherentOfLocallyFiniteTorDimensionOver E ↔ f.IsRelativelyPerfect E :=
+theorem isPseudoCoherentOfLocallyFiniteTorDimensionOver_iff_isRelativelyPerfect [AlgebraicGeometry.Flat f]
+    [AlgebraicGeometry.LocallyOfFinitePresentation f] (E : DerivedCategory (OXMod.{u, u} X.toRingedSpace)) :
+    (Hom.isPseudoCoherentOfLocallyFiniteTorDimensionOver f E) ↔ (IsRelativelyPerfect f E) :=
   and_congr (isPseudoCoherent_iff_of_flat_of_locallyOfFinitePresentation f E) Iff.rfl
 
 /-- **Stacks 0DI9.** Let `f : X ⟶ S` be a morphism of schemes.
@@ -589,15 +592,15 @@ theorem isPseudoCoherentOfLocallyFiniteTorDimensionOver_iff_isRelativelyPerfect 
    finite presentation, (B) holds exactly for the `S`-perfect objects. -/
 @[stacks 0DI9, sga "6 III 4.2" "(B)"]
 theorem isRelativelyPerfect_iff_isLocallyBoundedFlatFinitePresentation_and_isTriangulated :
-    (∀ [Flat f] [LocallyOfFinitePresentation f]
+    (∀ [AlgebraicGeometry.Flat f] [AlgebraicGeometry.LocallyOfFinitePresentation f]
         (E : DerivedCategory (OXMod.{u, u} X.toRingedSpace)),
-      f.IsRelativelyPerfect E ↔ f.IsLocallyBoundedFlatFinitePresentation E) ∧
-    (∀ [LocallyOfFiniteType f],
-      f.isPseudoCoherentOfLocallyFiniteTorDimensionOver.IsClosedUnderIsomorphisms ∧
-        f.isPseudoCoherentOfLocallyFiniteTorDimensionOver.IsTriangulated) ∧
-    (∀ [Flat f] [LocallyOfFinitePresentation f]
+      (IsRelativelyPerfect f E) ↔ (Hom.IsLocallyBoundedFlatFinitePresentation f E)) ∧
+    (∀ [AlgebraicGeometry.LocallyOfFiniteType f],
+      (Hom.isPseudoCoherentOfLocallyFiniteTorDimensionOver f).IsClosedUnderIsomorphisms ∧
+        (Hom.isPseudoCoherentOfLocallyFiniteTorDimensionOver f).IsTriangulated) ∧
+    (∀ [AlgebraicGeometry.Flat f] [AlgebraicGeometry.LocallyOfFinitePresentation f]
         (E : DerivedCategory (OXMod.{u, u} X.toRingedSpace)),
-      f.isPseudoCoherentOfLocallyFiniteTorDimensionOver E ↔ f.IsRelativelyPerfect E) :=
+      (Hom.isPseudoCoherentOfLocallyFiniteTorDimensionOver f E) ↔ (IsRelativelyPerfect f E)) :=
   ⟨fun E => isRelativelyPerfect_iff_isLocallyBoundedFlatFinitePresentation f E,
     ⟨isClosedUnderIsomorphisms_isPseudoCoherentOfLocallyFiniteTorDimensionOver f,
       isTriangulated_isPseudoCoherentOfLocallyFiniteTorDimensionOver f⟩,
@@ -606,3 +609,4 @@ theorem isRelativelyPerfect_iff_isLocallyBoundedFlatFinitePresentation_and_isTri
 end AlgebraicGeometry.Scheme.Hom
 
 end
+end Stacks

@@ -27,13 +27,15 @@ affine, being base changes of morphisms of spectra.
 * [Stacks Project, Tag 01YZ](https://stacks.math.columbia.edu/tag/01YZ)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 open Stacks.Chow
 
@@ -45,17 +47,17 @@ scheme over `E₀`. Every affine open `W` of `Spec Ω ×_{Spec E₀} Z` is the i
 the projection to `Spec E ×_{Spec E₀} Z`, of an affine open of the latter, for some finite
 subextension `E₀ ⊆ E ⊆ Ω`. -/
 theorem exists_isAffineOpen_preimage_eq_finiteSubextension [Algebra.IsAlgebraic k Ω]
-    (E₀ : FiniteSubextension k Ω) {Z : Scheme.{u}} (f : Z ⟶ Spec (.of E₀.val))
+    (E₀ : FiniteSubextension k Ω) {Z : AlgebraicGeometry.Scheme.{u}} (f : Z ⟶ AlgebraicGeometry.Spec (.of E₀.val))
     [QuasiSeparatedSpace Z]
-    (W : (pullback (Spec.map (CommRingCat.ofHom E₀.val.val.toRingHom)) f).Opens)
-    (hW : IsAffineOpen W) :
+    (W : (Limits.pullback (AlgebraicGeometry.Spec.map (CommRingCat.ofHom E₀.val.val.toRingHom)) f).Opens)
+    (hW : AlgebraicGeometry.IsAffineOpen W) :
     ∃ (E : FiniteSubextension k Ω) (h : E₀.val ≤ E.val)
-      (U : (pullback (Spec.map (CommRingCat.ofHom (IntermediateField.inclusion h).toRingHom))
+      (U : (Limits.pullback (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (IntermediateField.inclusion h).toRingHom))
         f).Opens),
-      IsAffineOpen U ∧
-        pullback.lift (pullback.fst _ _ ≫ Spec.map (CommRingCat.ofHom E.val.val.toRingHom))
+      AlgebraicGeometry.IsAffineOpen U ∧
+        pullback.lift (pullback.fst _ _ ≫ AlgebraicGeometry.Spec.map (CommRingCat.ofHom E.val.val.toRingHom))
           (pullback.snd _ _) (by
-            rw [Category.assoc, ← Spec.map_comp, ← pullback.condition]
+            rw [Category.assoc, ← AlgebraicGeometry.Spec.map_comp, ← pullback.condition]
             rfl) ⁻¹ᵁ U = W := by
   let D := finiteSubextensionDiagram k Ω
   let c := finiteSubextensionCone k Ω
@@ -64,23 +66,24 @@ theorem exists_isAffineOpen_preimage_eq_finiteSubextension [Algebra.IsAlgebraic 
   let D' := pullbackDiagram D i f
   let c' := pullbackCone D c i f
   have hc' : IsLimit c' := isLimitPullbackCone D c hc i f
-  have : ∀ {j j' : Over i} (g : j ⟶ j'), IsAffineHom (D'.map g) := by
+  have : ∀ {j j' : Over i} (g : j ⟶ j'), AlgebraicGeometry.IsAffineHom (D'.map g) := by
     intro j j' g
-    refine MorphismProperty.overPullbackMap (P := @IsAffineHom) f ((Over.post D).map g) ?_
-    change IsAffineHom (Spec.map _)
+    refine MorphismProperty.overPullbackMap (P := @AlgebraicGeometry.IsAffineHom) f ((Over.post D).map g) ?_
+    change AlgebraicGeometry.IsAffineHom (AlgebraicGeometry.Spec.map _)
     infer_instance
   have : ∀ j : Over i, QuasiSeparatedSpace (D'.obj j) := by
     intro j
-    have : QuasiSeparated (D.map j.hom) := by
-      change QuasiSeparated (Spec.map _)
+    have : AlgebraicGeometry.QuasiSeparated (D.map j.hom) := by
+      change AlgebraicGeometry.QuasiSeparated (AlgebraicGeometry.Spec.map _)
       infer_instance
-    have : QuasiSeparated (pullback.snd (D.map j.hom) f) :=
-      quasiSeparated_isStableUnderBaseChange.of_isPullback
+    have : AlgebraicGeometry.QuasiSeparated (pullback.snd (D.map j.hom) f) :=
+      AlgebraicGeometry.quasiSeparated_isStableUnderBaseChange.of_isPullback
         (IsPullback.of_hasPullback (D.map j.hom) f) inferInstance
-    exact @quasiSeparatedSpace_of_quasiSeparated _ _ (pullback.snd (D.map j.hom) f) _ this
-  obtain ⟨j, U, hU, hpre⟩ := exists_isAffineOpen_preimage_eq D' c' hc' W hW
+    exact @AlgebraicGeometry.quasiSeparatedSpace_of_quasiSeparated _ _ (pullback.snd (D.map j.hom) f) _ this
+  obtain ⟨j, U, hU, hpre⟩ := AlgebraicGeometry.exists_isAffineOpen_preimage_eq D' c' hc' W hW
   exact ⟨j.left.unop, leOfHom j.hom.unop, U, hU, hpre⟩
 
 end AlgebraicGeometry
 
 end
+end Stacks

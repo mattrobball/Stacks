@@ -37,20 +37,20 @@ variable (F : A ⥤ B) [F.Additive] [PreservesFiniteLimits F] (X : CochainComple
 /-- The cycles comparison of a left exact functor is inverse to the one of an additive
 functor. -/
 theorem cyclesComparison_comp_cyclesComparison_leftExactHomologyComparison :
-    F.cyclesComparisonRightExactHomologyComparison X n ≫ cyclesComparison F X n = 𝟙 _ := by
+    (CategoryTheory.Functor.cyclesComparisonRightExactHomologyComparison F X n) ≫ cyclesComparison F X n = 𝟙 _ := by
   have := mono_map_iCycles F X n
   apply (cancel_mono (F.map (X.iCycles n))).1
   rw [Category.assoc, cyclesComparison_comp_map_iCycles,
-    Functor.cyclesComparisonRightExactHomologyComparison, HomologicalComplex.liftCycles_i,
+    CategoryTheory.Functor.cyclesComparisonRightExactHomologyComparison, HomologicalComplex.liftCycles_i,
     Category.id_comp]
 
 /-- The comparison of the left exact functor `F` is left inverse to the comparison
 `F(H^n X) ⟶ H^n(F X)` of the right exact functor `F`. -/
 theorem homologyComparison_comp_homologyComparison_leftExactHomologyComparison
     [PreservesFiniteColimits F] :
-    F.homologyComparisonRightExactHomologyComparison X n ≫ homologyComparison F X n = 𝟙 _ := by
-  refine F.homologyComparison_hom_ext_rightExactHomologyComparison X n ?_
-  rw [Functor.map_homologyπ_comp_homologyComparison_rightExactHomologyComparison_assoc,
+    (CategoryTheory.Functor.homologyComparisonRightExactHomologyComparison F X n) ≫ homologyComparison F X n = 𝟙 _ := by
+  refine (CategoryTheory.Functor.homologyComparison_hom_ext_rightExactHomologyComparison F X n) ?_
+  rw [CategoryTheory.Functor.map_homologyπ_comp_homologyComparison_rightExactHomologyComparison_assoc,
     homologyπ_comp_homologyComparison, ← Category.assoc,
     cyclesComparison_comp_cyclesComparison_leftExactHomologyComparison, Category.id_comp,
     Category.comp_id]
@@ -67,7 +67,7 @@ variable (F₁ : A ⥤ B) (F₂ : B ⥤ C) (F₃ : A ⥤ C) [F₁.Additive] [F�
 comparison of `F₂` at `F₁(X)` followed by `F₂` of the cycles comparison of `F₁` at `X`. -/
 theorem cyclesComparison_comp_of_iso_leftExactHomologyComparison :
     HomologicalComplex.cyclesMap
-        (Functor.mapHomologicalComplexCompIsoOfIsoRightExactHomologyComparison F₁ F₂ F₃ e X).hom
+        (CategoryTheory.Functor.mapHomologicalComplexCompIsoOfIsoRightExactHomologyComparison F₁ F₂ F₃ e X).hom
         n ≫
         cyclesComparison F₂ ((F₁.mapHomologicalComplex (ComplexShape.up ℤ)).obj X) n ≫
         F₂.map (cyclesComparison F₁ X n) =
@@ -86,7 +86,7 @@ comparison of `F₃` at `X`, read through `e`, is the comparison of `F₂` at `F
 `F₂` of the comparison of `F₁` at `X`. -/
 theorem homologyComparison_comp_of_iso_leftExactHomologyComparison :
     HomologicalComplex.homologyMap
-        (Functor.mapHomologicalComplexCompIsoOfIsoRightExactHomologyComparison F₁ F₂ F₃ e X).hom
+        (CategoryTheory.Functor.mapHomologicalComplexCompIsoOfIsoRightExactHomologyComparison F₁ F₂ F₃ e X).hom
         n ≫
         homologyComparison F₂ ((F₁.mapHomologicalComplex (ComplexShape.up ℤ)).obj X) n ≫
         F₂.map (homologyComparison F₁ X n) =

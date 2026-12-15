@@ -71,25 +71,25 @@ variable {X Y : Scheme.{u}}
 
 /-- The additive pullback `VectorBundleKZero.pullback f` agrees with the pullback ring map
 `pullbackRingHom f`. -/
-theorem pullback_eq_pullbackRingHom (f : X ⟶ Y) (a : VectorBundleKZero Y) :
-    pullback f a = pullbackRingHom f a := by
-  refine DFunLike.congr_fun (addHom_ext (φ := pullback f)
-    (ψ := (pullbackRingHom f).toAddMonoidHom) fun M hM => ?_) a
-  change pullback f (classOf Y M) = pullbackRingHom f (classOf Y M)
-  rw [pullback_classOf, pullbackRingHom_classOf f M hM]
+theorem _root_.Stacks.AlgebraicGeometry.VectorBundleKZero.pullback_eq_pullbackRingHom (f : X ⟶ Y) (a : Stacks.AlgebraicGeometry.VectorBundleKZero Y) :
+    Stacks.AlgebraicGeometry.VectorBundleKZero.pullback f a = Stacks.AlgebraicGeometry.VectorBundleKZero.pullbackRingHom f a := by
+  refine DFunLike.congr_fun (Stacks.AlgebraicGeometry.VectorBundleKZero.addHom_ext (φ := Stacks.AlgebraicGeometry.VectorBundleKZero.pullback f)
+    (ψ := (Stacks.AlgebraicGeometry.VectorBundleKZero.pullbackRingHom f).toAddMonoidHom) fun M hM => ?_) a
+  change Stacks.AlgebraicGeometry.VectorBundleKZero.pullback f (Stacks.AlgebraicGeometry.VectorBundleKZero.classOf Y M) = Stacks.AlgebraicGeometry.VectorBundleKZero.pullbackRingHom f (Stacks.AlgebraicGeometry.VectorBundleKZero.classOf Y M)
+  rw [Stacks.AlgebraicGeometry.VectorBundleKZero.pullback_classOf, Stacks.AlgebraicGeometry.VectorBundleKZero.pullbackRingHom_classOf f M hM]
 
 /-- `ψ²` commutes with the pullback `VectorBundleKZero.pullback`. -/
-theorem pullback_secondAdamsRingHom (f : X ⟶ Y) (a : VectorBundleKZero Y) :
-    pullback f (secondAdamsRingHom (squarePowersData Y) a) =
-      secondAdamsRingHom (squarePowersData X) (pullback f a) := by
-  rw [pullback_eq_pullbackRingHom, pullback_eq_pullbackRingHom, ← RingHom.comp_apply,
-    ← secondAdamsRingHom_comp_pullbackRingHom, RingHom.comp_apply]
+theorem _root_.Stacks.AlgebraicGeometry.VectorBundleKZero.pullback_secondAdamsRingHom (f : X ⟶ Y) (a : Stacks.AlgebraicGeometry.VectorBundleKZero Y) :
+    Stacks.AlgebraicGeometry.VectorBundleKZero.pullback f (Stacks.AlgebraicGeometry.VectorBundleKZero.secondAdamsRingHom (Stacks.AlgebraicGeometry.VectorBundleKZero.squarePowersData Y) a) =
+      Stacks.AlgebraicGeometry.VectorBundleKZero.secondAdamsRingHom (Stacks.AlgebraicGeometry.VectorBundleKZero.squarePowersData X) (Stacks.AlgebraicGeometry.VectorBundleKZero.pullback f a) := by
+  rw [Stacks.AlgebraicGeometry.VectorBundleKZero.pullback_eq_pullbackRingHom, Stacks.AlgebraicGeometry.VectorBundleKZero.pullback_eq_pullbackRingHom, ← RingHom.comp_apply,
+    ← Stacks.AlgebraicGeometry.VectorBundleKZero.secondAdamsRingHom_comp_pullbackRingHom, RingHom.comp_apply]
 
 end AlgebraicGeometry.VectorBundleKZero
 
 namespace Stacks.Chow
 
-open AlgebraicGeometry.VectorBundleKZero
+open _root_.AlgebraicGeometry.VectorBundleKZero
 
 /-! ### Stacks 0FEN for the power sums -/
 
@@ -98,14 +98,14 @@ section PowerSum
 variable (C : ChowSituation.{u}) {X : Scheme.{u}} (sX : X ⟶ C.S) [LocallyOfFiniteType sX]
 
 /-- The identity `P_p(ψ²(α)) = 2^p P_p(α)` for one class `α`. -/
-def SecondAdamsScales (p : ℕ) (a : VectorBundleKZero X) : Prop :=
-  powerSumKHom C sX p (secondAdamsRingHom (squarePowersData X) a) =
+def SecondAdamsScales (p : ℕ) (a : AlgebraicGeometry.VectorBundleKZero X) : Prop :=
+  powerSumKHom C sX p (AlgebraicGeometry.VectorBundleKZero.secondAdamsRingHom (AlgebraicGeometry.VectorBundleKZero.squarePowersData X) a) =
     (2 ^ p : ℤ) • powerSumKHom C sX p a
 
 variable {C sX}
 
 /-- The scaling identity `P_p(ψ²(α)) = 2^p P_p(α)` is closed under addition of classes. -/
-theorem SecondAdamsScales.add {p : ℕ} {a b : VectorBundleKZero X}
+theorem SecondAdamsScales.add {p : ℕ} {a b : AlgebraicGeometry.VectorBundleKZero X}
     (ha : SecondAdamsScales C sX p a) (hb : SecondAdamsScales C sX p b) :
     SecondAdamsScales C sX p (a + b) := by
   unfold SecondAdamsScales at *
@@ -122,28 +122,28 @@ theorem res_powerSumKHom_secondAdams_classOf {T : Scheme.{u}} {sT : T ⟶ C.S}
     [LocallyOfFiniteType sT] (h : T ⟶ X) [LocallyOfFiniteType h] (hs : h ≫ sX = sT)
     (M : X.Modules) [AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFree.{u, u, u} M] (p : ℕ) :
     TotalChowClass.res h hs (powerSumKHom C sX p
-        (secondAdamsRingHom (squarePowersData X) (classOf X M))) =
-      powerSumKHom C sT p (secondAdamsRingHom (squarePowersData T)
-        (classOf T ((Scheme.Modules.pullback h).obj M))) := by
-  rw [TotalChowClass.res_powerSumKHom C sT sX hs, pullback_secondAdamsRingHom, pullback_classOf]
+        (AlgebraicGeometry.VectorBundleKZero.secondAdamsRingHom (AlgebraicGeometry.VectorBundleKZero.squarePowersData X) (AlgebraicGeometry.VectorBundleKZero.classOf X M))) =
+      powerSumKHom C sT p (AlgebraicGeometry.VectorBundleKZero.secondAdamsRingHom (AlgebraicGeometry.VectorBundleKZero.squarePowersData T)
+        (AlgebraicGeometry.VectorBundleKZero.classOf T ((Scheme.Modules.pullback h).obj M))) := by
+  rw [TotalChowClass.res_powerSumKHom C sT sX hs, AlgebraicGeometry.VectorBundleKZero.pullback_secondAdamsRingHom, AlgebraicGeometry.VectorBundleKZero.pullback_classOf]
 
 /-- For a finite locally free module `ℳ` on `X` and `h : T ⟶ X`, the restriction of `P_p([ℳ])`
 along `h` is `P_p([h^*ℳ])`. -/
 theorem res_powerSumKHom_classOf {T : Scheme.{u}} {sT : T ⟶ C.S}
     [LocallyOfFiniteType sT] (h : T ⟶ X) [LocallyOfFiniteType h] (hs : h ≫ sX = sT)
     (M : X.Modules) [AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFree.{u, u, u} M] (p : ℕ) :
-    TotalChowClass.res h hs (powerSumKHom C sX p (classOf X M)) =
-      powerSumKHom C sT p (classOf T ((Scheme.Modules.pullback h).obj M)) := by
-  rw [TotalChowClass.res_powerSumKHom C sT sX hs, pullback_classOf]
+    TotalChowClass.res h hs (powerSumKHom C sX p (AlgebraicGeometry.VectorBundleKZero.classOf X M)) =
+      powerSumKHom C sT p (AlgebraicGeometry.VectorBundleKZero.classOf T ((Scheme.Modules.pullback h).obj M)) := by
+  rw [TotalChowClass.res_powerSumKHom C sT sX hs, AlgebraicGeometry.VectorBundleKZero.pullback_classOf]
 
 /-- Restriction transports the scaling identity for the class of a finite locally free module. -/
 theorem SecondAdamsScales.of_res {T : Scheme.{u}} {sT : T ⟶ C.S}
     [LocallyOfFiniteType sT] (h : T ⟶ X) [LocallyOfFiniteType h] (hs : h ≫ sX = sT)
     (M : X.Modules) [AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFree.{u, u, u} M] {p : ℕ}
-    (hM : SecondAdamsScales C sT p (classOf T ((Scheme.Modules.pullback h).obj M))) :
+    (hM : SecondAdamsScales C sT p (AlgebraicGeometry.VectorBundleKZero.classOf T ((Scheme.Modules.pullback h).obj M))) :
     TotalChowClass.res h hs (powerSumKHom C sX p
-        (secondAdamsRingHom (squarePowersData X) (classOf X M))) =
-      TotalChowClass.res h hs ((2 ^ p : ℤ) • powerSumKHom C sX p (classOf X M)) := by
+        (AlgebraicGeometry.VectorBundleKZero.secondAdamsRingHom (AlgebraicGeometry.VectorBundleKZero.squarePowersData X) (AlgebraicGeometry.VectorBundleKZero.classOf X M))) =
+      TotalChowClass.res h hs ((2 ^ p : ℤ) • powerSumKHom C sX p (AlgebraicGeometry.VectorBundleKZero.classOf X M)) := by
   rw [res_powerSumKHom_secondAdams_classOf, map_zsmul, res_powerSumKHom_classOf]
   exact hM
 
@@ -151,7 +151,7 @@ theorem SecondAdamsScales.of_res {T : Scheme.{u}} {sT : T ⟶ C.S}
 `P_q(ℒ) = c₁(ℒ)^q`. -/
 theorem secondAdamsScales_classOf_of_isInvertible (L : X.Modules)
     [hL : AlgebraicGeometry.SheafOfModules.IsInvertible X.sheaf.obj X.ringCatSheaf.property L]
-    (p : ℕ) : SecondAdamsScales C sX p (classOf X L) := by
+    (p : ℕ) : SecondAdamsScales C sX p (AlgebraicGeometry.VectorBundleKZero.classOf X L) := by
   have h1 : AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} L 1 :=
     isFiniteLocallyFreeOfRank_one_of_isInvertible L
   have hF : AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFree.{u, u, u} L :=
@@ -159,20 +159,20 @@ theorem secondAdamsScales_classOf_of_isInvertible (L : X.Modules)
   have : Stacks.SheafOfModules.IsInvertible X.sheaf.obj X.ringCatSheaf.property L :=
     (Stacks.SheafOfModules.isInvertible_iff_algebraicGeometry _ _ L).mpr hL
   have hT : AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFree.{u, u, u}
-      (Scheme.Modules.tensorObjRingedSpace X L L) :=
+      (AlgebraicGeometry.Scheme.Modules.tensorObjRingedSpace X L L) :=
     isFiniteLocallyFree_tensor hF hF
   unfold SecondAdamsScales
-  rw [secondAdamsRingHom_apply, secondAdamsAddHom_classOf_isInvertible, powerSumKHom_classOf,
+  rw [AlgebraicGeometry.VectorBundleKZero.secondAdamsRingHom_apply, AlgebraicGeometry.VectorBundleKZero.secondAdamsAddHom_classOf_isInvertible, powerSumKHom_classOf,
     powerSumKHom_classOf]
   refine (powerSumOfFiniteLocallyFree_sheafTensor C sX L L p).trans ?_
   simp only [powerSumOfFiniteLocallyFree_eq_powerSumTotal C sX L 1, powerSumTotal_of_rank_one]
-  have hterm : ∀ q ∈ antidiagonal p, ((p.choose q.1 : ℤ) •
+  have hterm : ∀ q ∈ HasAntidiagonal.antidiagonal p, ((p.choose q.1 : ℤ) •
       (TotalChowClass.homComponent 1 (totalChern C sX L 1) ^ q.1 *
         TotalChowClass.homComponent 1 (totalChern C sX L 1) ^ q.2)) =
       (p.choose q.1 : ℤ) • TotalChowClass.homComponent 1 (totalChern C sX L 1) ^ p := by
     intro q hq
-    rw [← pow_add, mem_antidiagonal.mp hq]
-  have hchoose : ∑ q ∈ antidiagonal p, (p.choose q.1 : ℤ) = 2 ^ p := by
+    rw [← pow_add, HasAntidiagonal.mem_antidiagonal.mp hq]
+  have hchoose : ∑ q ∈ HasAntidiagonal.antidiagonal p, (p.choose q.1 : ℤ) = 2 ^ p := by
     simp only [Finset.Nat.sum_antidiagonal_eq_sum_range_succ_mk]
     exact_mod_cast Nat.sum_range_choose p
   rw [Finset.sum_congr rfl hterm, ← Finset.sum_smul, hchoose]
@@ -181,12 +181,12 @@ theorem secondAdamsScales_classOf_of_isInvertible (L : X.Modules)
 quotients, so the scaling identity follows from the base case. -/
 theorem secondAdamsScales_classOf_of_hasInvertibleFiltration {F : X.Modules} {r : ℕ}
     (hF : Stacks.WeilCohomology.HasInvertibleFiltration X F r) (p : ℕ) :
-    SecondAdamsScales C sX p (classOf X F) := by
+    SecondAdamsScales C sX p (AlgebraicGeometry.VectorBundleKZero.classOf X F) := by
   induction hF with
   | nil E hE =>
-    have h0 : classOf X E = 0 := by
-      rw [← classOf_eq_of_iso hE.isoZero.symm (VectorBundleKZero.isFiniteLocallyFree_zero X),
-        classOf_zero]
+    have h0 : AlgebraicGeometry.VectorBundleKZero.classOf X E = 0 := by
+      rw [← AlgebraicGeometry.VectorBundleKZero.classOf_eq_of_iso hE.isoZero.symm (AlgebraicGeometry.VectorBundleKZero.isFiniteLocallyFree_zero X),
+        AlgebraicGeometry.VectorBundleKZero.classOf_zero]
     rw [h0]
     exact SecondAdamsScales.zero p
   | @step E F L r f g w hS hL hE hF ih =>
@@ -206,19 +206,19 @@ theorem secondAdamsScales_classOf_of_hasInvertibleFiltration {F : X.Modules} {r 
           n).exists_isFiniteLocallyFreeData⟩
     have : Mono f := hS.mono_f
     have : Epi g := hS.epi_g
-    rw [classOf_shortExact f g w (hstk F r hFr) (hstk E (r + 1) hEr) (hstk L 1 hL1) hS.exact]
+    rw [AlgebraicGeometry.VectorBundleKZero.classOf_shortExact f g w (hstk F r hFr) (hstk E (r + 1) hEr) (hstk L 1 hL1) hS.exact]
     exact ih.add (secondAdamsScales_classOf_of_isInvertible L p)
 
 /-- **Stacks 0FEN for the power sums**: `P_p(ψ²(α)) = 2^p P_p(α)` in `∏_q A^q(X)`, for every
 `α ∈ K_0(Vect(X))`. -/
-theorem powerSumKHom_secondAdams (p : ℕ) (a : VectorBundleKZero X) :
-    powerSumKHom C sX p (secondAdamsRingHom (squarePowersData X) a) =
+theorem powerSumKHom_secondAdams (p : ℕ) (a : AlgebraicGeometry.VectorBundleKZero X) :
+    powerSumKHom C sX p (AlgebraicGeometry.VectorBundleKZero.secondAdamsRingHom (AlgebraicGeometry.VectorBundleKZero.squarePowersData X) a) =
       (2 ^ p : ℤ) • powerSumKHom C sX p a := by
   change SecondAdamsScales C sX p a
-  refine DFunLike.congr_fun (addHom_ext
-    (φ := (powerSumKHom C sX p).comp (secondAdamsRingHom (squarePowersData X)).toAddMonoidHom)
+  refine DFunLike.congr_fun (AlgebraicGeometry.VectorBundleKZero.addHom_ext
+    (φ := (powerSumKHom C sX p).comp (AlgebraicGeometry.VectorBundleKZero.secondAdamsRingHom (AlgebraicGeometry.VectorBundleKZero.squarePowersData X)).toAddMonoidHom)
     (ψ := (2 ^ p : ℤ) • powerSumKHom C sX p) fun M hM => ?_) a
-  change SecondAdamsScales C sX p (classOf X M)
+  change SecondAdamsScales C sX p (AlgebraicGeometry.VectorBundleKZero.classOf X M)
   refine TotalChowClass.eq_of_res_eq (isClopenDecomposition_rankLociFamily M) fun r => ?_
   let := isFiniteLocallyFreeOfRank_pullback_rankLociFamily M r
   refine SecondAdamsScales.of_res _ rfl M ?_
@@ -242,8 +242,8 @@ Stacks 0FEM. -/
 and every X locally of finite type over S, with no further hypothesis: ψ² is \
 AlgebraicGeometry.VectorBundleKZero.secondAdamsRingHom (Stacks 0FEJ) and ch is \
 Stacks.Chow.chernCharacterVectorBundle (Stacks 0FEM), with values in A^p(X) ⊗ Q"]
-theorem chernCharacterVectorBundle_secondAdams (a : VectorBundleKZero X) (p : ℕ) :
-    chernCharacterVectorBundle C sX (secondAdamsRingHom (squarePowersData X) a) p =
+theorem chernCharacterVectorBundle_secondAdams (a : AlgebraicGeometry.VectorBundleKZero X) (p : ℕ) :
+    chernCharacterVectorBundle C sX (AlgebraicGeometry.VectorBundleKZero.secondAdamsRingHom (AlgebraicGeometry.VectorBundleKZero.squarePowersData X) a) p =
       (2 ^ p : ℚ) • chernCharacterVectorBundle C sX a p := by
   let ev : TotalChowClass C sX →+ chowCohomologyComponent C (gysinSystemOfInvertible C) sX p :=
     { toFun := fun c => c p
@@ -265,19 +265,19 @@ section Eigenvalue
 /-- **The second Adams operation on `K_0(Vect(X)) ⊗ 𝐐`**, the `𝐐`-linear extension of
 `AlgebraicGeometry.VectorBundleKZero.secondAdamsRingHom`. -/
 def rationalSecondAdams (X : Scheme.{u}) :
-    ℚ ⊗[ℤ] VectorBundleKZero X →ₗ[ℚ] ℚ ⊗[ℤ] VectorBundleKZero X :=
-  (secondAdamsRingHom (squarePowersData X)).toAddMonoidHom.toIntLinearMap.baseChange ℚ
+    ℚ ⊗[ℤ] AlgebraicGeometry.VectorBundleKZero X →ₗ[ℚ] ℚ ⊗[ℤ] AlgebraicGeometry.VectorBundleKZero X :=
+  (AlgebraicGeometry.VectorBundleKZero.secondAdamsRingHom (AlgebraicGeometry.VectorBundleKZero.squarePowersData X)).toAddMonoidHom.toIntLinearMap.baseChange ℚ
 
 /-- On a pure tensor, `ψ²(r ⊗ α) = r ⊗ ψ²(α)`. -/
-theorem rationalSecondAdams_tmul {X : Scheme.{u}} (r : ℚ) (a : VectorBundleKZero X) :
-    rationalSecondAdams X (r ⊗ₜ[ℤ] a) = r ⊗ₜ[ℤ] secondAdamsRingHom (squarePowersData X) a :=
+theorem rationalSecondAdams_tmul {X : Scheme.{u}} (r : ℚ) (a : AlgebraicGeometry.VectorBundleKZero X) :
+    rationalSecondAdams X (r ⊗ₜ[ℤ] a) = r ⊗ₜ[ℤ] AlgebraicGeometry.VectorBundleKZero.secondAdamsRingHom (AlgebraicGeometry.VectorBundleKZero.squarePowersData X) a :=
   LinearMap.baseChange_tmul _ _ _
 
 variable {C : ChowSituation.{u}} {X : Scheme.{u}} {sX : X ⟶ C.S} [LocallyOfFiniteType sX]
 
 /-- `ch_p(ψ²(α')) = 2^p ch_p(α')` for `α' ∈ K_0(Vect(X)) ⊗ 𝐐`, by additivity in `α'`. -/
 private theorem rationalChernCharacterVectorBundle_rationalSecondAdams_aux (p : ℕ)
-    (a : ℚ ⊗[ℤ] VectorBundleKZero X) :
+    (a : ℚ ⊗[ℤ] AlgebraicGeometry.VectorBundleKZero X) :
     rationalChernCharacterVectorBundle C sX (rationalSecondAdams X a) p =
       (2 ^ p : ℚ) • rationalChernCharacterVectorBundle C sX a p := by
   induction a using TensorProduct.inductionOn with
@@ -290,7 +290,7 @@ private theorem rationalChernCharacterVectorBundle_rationalSecondAdams_aux (p : 
 /-- **Stacks 0FEN on the operators `ch_p(-) ∩ -`**: `ch_p(ψ²(α')) ∩ - = 2^p (ch_p(α') ∩ -)` for
 `α' ∈ K_0(Vect(X)) ⊗ 𝐐`. -/
 theorem rationalChernCharacterComponentCap_rationalSecondAdams (p : ℕ)
-    (a : ℚ ⊗[ℤ] VectorBundleKZero X) :
+    (a : ℚ ⊗[ℤ] AlgebraicGeometry.VectorBundleKZero X) :
     rationalChernCharacterComponentCap C sX p (rationalSecondAdams X a) =
       (2 ^ p : ℚ) • rationalChernCharacterComponentCap C sX p a := by
   rw [rationalChernCharacterComponentCap_apply, rationalChernCharacterComponentCap_apply,
@@ -298,12 +298,12 @@ theorem rationalChernCharacterComponentCap_rationalSecondAdams (p : ℕ)
 
 /-- **Stacks 0FEN on `K_0(Vect(X)) ⊗ 𝐐`**: `ch_p(ψ²(α')) = 2^p ch_p(α')`. -/
 theorem rationalChernCharacterVectorBundle_rationalSecondAdams (p : ℕ)
-    (a : ℚ ⊗[ℤ] VectorBundleKZero X) :
+    (a : ℚ ⊗[ℤ] AlgebraicGeometry.VectorBundleKZero X) :
     rationalChernCharacterVectorBundle C sX (rationalSecondAdams X a) p =
       (2 ^ p : ℚ) • rationalChernCharacterVectorBundle C sX a p :=
   rationalChernCharacterVectorBundle_rationalSecondAdams_aux p a
 
-variable [IsNoetherian X] [IsAffineHom (pullback.diagonal (terminal.from X))]
+variable [AlgebraicGeometry.IsNoetherian X] [IsAffineHom (pullback.diagonal (terminal.from X))]
 
 /-- **Stacks Project, Section 0FEX: the class answering to a cycle class of codimension `i` is a
 `2^i`-eigenvector of `ψ²`.** Let `X` be as in Stacks 0FEY (Noetherian, equivalently quasi-compact,
@@ -314,10 +314,10 @@ regular, of finite type over `S`, with affine diagonal and `δ_{X/S}` bounded). 
 α' ∈ K_0(Vect(X)) ⊗ Q with ch(α') ∩ [X] = α, ψ²(α') = 2^i α', where ψ² is the second Adams \
 operation of 0FEJ extended Q-linearly (Stacks.Chow.rationalSecondAdams); proved from 0FEN \
 (Stacks.Chow.chernCharacterVectorBundle_secondAdams) and the uniqueness in 0FEY, as in the source"]
-theorem rationalSecondAdams_eq_smul_of_rationalChernCharacterCap_mem (hX : IsRegular X)
+theorem rationalSecondAdams_eq_smul_of_rationalChernCharacterCap_mem (hX : AlgebraicGeometry.IsRegular X)
     (hb : ∃ lo hi : ℤ, ∀ x : X, lo ≤ relativeDimension C.dimensionFunction sX x ∧
       relativeDimension C.dimensionFunction sX x ≤ hi)
-    {i : ℕ} {a : ℚ ⊗[ℤ] VectorBundleKZero X}
+    {i : ℕ} {a : ℚ ⊗[ℤ] AlgebraicGeometry.VectorBundleKZero X}
     (ha : rationalChernCharacterCap C sX a (rationalFundamentalClass C sX) ∈
       codimensionChowSubmodule C sX i) :
     rationalSecondAdams X a = (2 ^ i : ℚ) • a := by
@@ -334,7 +334,7 @@ theorem rationalSecondAdams_eq_smul_of_rationalChernCharacterCap_mem (hX : IsReg
       rationalChernCharacterComponentCap C sX q a e ∈ codimensionChowSubmodule C sX q := by
     intro q _
     have H := rationalChowCap_mem_codimensionChowSubmodule_add C sX _
-      (isCohenMacaulay_of_isRegular hX) q (rationalChernCharacterVectorBundle C sX a q)
+      (AlgebraicGeometry.isCohenMacaulay_of_isRegular hX) q (rationalChernCharacterVectorBundle C sX a q)
       (directSumRight_one_tmul_totalFundamentalClass_mem_codimensionChowSubmodule_zero C sX)
     rw [zero_add] at H
     exact H
@@ -364,10 +364,10 @@ has `ch_j(α') = 0` in `A^j(X) ⊗ 𝐐` for every `j ≠ i`. -/
 α' ∈ K_0(Vect(X)) ⊗ Q with ch(α') ∩ [X] = α, ch_j(α') = 0 in A^j(X) ⊗ Q for every j ≠ i, from \
 ψ²(α') = 2^i α' and 0FEN, as in the source"]
 theorem rationalChernCharacterVectorBundle_eq_zero_of_rationalChernCharacterCap_mem
-    (hX : IsRegular X)
+    (hX : AlgebraicGeometry.IsRegular X)
     (hb : ∃ lo hi : ℤ, ∀ x : X, lo ≤ relativeDimension C.dimensionFunction sX x ∧
       relativeDimension C.dimensionFunction sX x ≤ hi)
-    {i : ℕ} {a : ℚ ⊗[ℤ] VectorBundleKZero X}
+    {i : ℕ} {a : ℚ ⊗[ℤ] AlgebraicGeometry.VectorBundleKZero X}
     (ha : rationalChernCharacterCap C sX a (rationalFundamentalClass C sX) ∈
       codimensionChowSubmodule C sX i) {j : ℕ} (hj : j ≠ i) :
     rationalChernCharacterVectorBundle C sX a j = 0 := by
@@ -388,10 +388,10 @@ theorem rationalChernCharacterVectorBundle_eq_zero_of_rationalChernCharacterCap_
 @[stacks 0FEX "the consequence the section draws from the vanishing statement: for X as in 0FEY, \
 α ∈ CH^i(X) ⊗ Q and α' ∈ K_0(Vect(X)) ⊗ Q with ch(α') ∩ [X] = α, ch_{i'}(α') ∩ [X] = 0 for \
 i' ≠ i and ch_i(α') ∩ [X] = α"]
-theorem rationalChernCharacterComponentCap_rationalFundamentalClass_of_mem (hX : IsRegular X)
+theorem rationalChernCharacterComponentCap_rationalFundamentalClass_of_mem (hX : AlgebraicGeometry.IsRegular X)
     (hb : ∃ lo hi : ℤ, ∀ x : X, lo ≤ relativeDimension C.dimensionFunction sX x ∧
       relativeDimension C.dimensionFunction sX x ≤ hi)
-    {i : ℕ} {a : ℚ ⊗[ℤ] VectorBundleKZero X}
+    {i : ℕ} {a : ℚ ⊗[ℤ] AlgebraicGeometry.VectorBundleKZero X}
     (ha : rationalChernCharacterCap C sX a (rationalFundamentalClass C sX) ∈
       codimensionChowSubmodule C sX i) :
     (∀ j : ℕ, j ≠ i →

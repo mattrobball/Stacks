@@ -202,7 +202,7 @@ open Stacks.Sites.LowerShriek.FullyFaithful in
 /-- If `u : C ⥤ D` is continuous, cocontinuous and fully faithful, then for every abelian sheaf
 `F` on `C` the counit `ε_F : g⁻¹ (g_* F) → F` of the adjunction `g⁻¹ ⊣ g_*` is an isomorphism. -/
 @[stacks 077I "counit", sga "4 III 2.6" "u ff ⇒ u_* ff, abelian"]
-theorem stacks077I_counit_isIso
+theorem _root_.Stacks.stacks077I_counit_isIso
     [u.IsContinuous J K] [u.IsCocontinuous J K] [u.Full] [u.Faithful]
     (F : Sheaf J (Ab.{max u₁ v₁})) :
     IsIso ((adjStar u J K).counit.app F) := by
@@ -212,7 +212,7 @@ open Stacks.Sites.LowerShriek.FullyFaithful in
 /-- If `u : C ⥤ D` is continuous, cocontinuous and fully faithful, then for every abelian sheaf
 `F` on `C` the unit `η_F : F → g⁻¹ (g_! F)` of the adjunction `g_! ⊣ g⁻¹` is an isomorphism. -/
 @[stacks 077I "unit", sga "4 III 2.6" "u ff ⇒ u_! ff, abelian", sga "4 VII 4.1" "Clause (i)"]
-theorem stacks077I_unit_isIso
+theorem _root_.Stacks.stacks077I_unit_isIso
     [u.IsContinuous J K] [u.IsCocontinuous J K] [u.Full] [u.Faithful]
     (F : Sheaf J (Ab.{max u₁ v₁})) :
     IsIso ((adjShriek u J K).unit.app F) := by

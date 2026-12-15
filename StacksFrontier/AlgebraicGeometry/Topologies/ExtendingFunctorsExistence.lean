@@ -78,25 +78,27 @@ That the extension is a Zariski sheaf is proved in
 * [Stacks Project, Tag 00QN](https://stacks.math.columbia.edu/tag/00QN)
 -/
 
+namespace Stacks
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits Opposite
 
 namespace AlgebraicGeometry.ExtendingFunctors
+open scoped _root_.AlgebraicGeometry
 
 universe w u
 
-variable {S : Scheme.{u}}
+variable {S : AlgebraicGeometry.Scheme.{u}}
 
 /-- The part of a full subcategory of `Sch/S` consisting of the objects which are locally of
 finite presentation over `S`. -/
 def lfpPart (P : ObjectProperty (Over S)) : ObjectProperty (Over S) :=
-  fun X => P X ∧ LocallyOfFinitePresentation X.hom
+  fun X => P X ∧ AlgebraicGeometry.LocallyOfFinitePresentation X.hom
 
 /-- The objects of `Sch/S` which are affine and whose structure morphism factors through an
 affine open of `S`. -/
 def IsAffineOverAffineOpen : ObjectProperty (Over S) :=
-  fun X => IsAffine X.left ∧
+  fun X => AlgebraicGeometry.IsAffine X.left ∧
     ∃ (U : S.affineOpens) (g : X.left ⟶ U.val.toScheme), g ≫ U.val.ι = X.hom
 
 /-- The locally-finitely-presented part of `P` is contained in `P`. -/
@@ -176,11 +178,11 @@ theorem exists_lfp_limit_of_isAffineOverAffineOpen {P : ObjectProperty (Over S)}
     (hP : HasFinitePresentationAffines P) (X : Over S) (hX : IsAffineOverAffineOpen X) :
     ∃ (Λ : Type u) (_ : PartialOrder Λ) (_ : Nonempty Λ) (_ : IsDirectedOrder Λ)
       (D : Λᵒᵖ ⥤ Over S) (c : Cone D) (_ : IsLimit c) (_ : c.pt ≅ X),
-      (∀ l, IsAffine (D.obj l).left) ∧
+      (∀ l, AlgebraicGeometry.IsAffine (D.obj l).left) ∧
         ∀ l, ∃ Y : Over S, lfpPart P Y ∧ Nonempty (D.obj l ≅ Y) := by
   obtain ⟨hXaff, U, g, hg⟩ := hX
-  have : IsAffine X.left := hXaff
-  have hUaff : IsAffine U.val.toScheme := U.property
+  have : AlgebraicGeometry.IsAffine X.left := hXaff
+  have hUaff : AlgebraicGeometry.IsAffine U.val.toScheme := U.property
   obtain ⟨Λ, _, _, _, D₀, c₀, hc₀, e, b, hDaff, hbfp, hfac⟩ :=
     Stacks.AlgebraicGeometry.Tag05JXGeneral.exists_directedOrder_affine_limit_presentation g
   let t : D₀ ⟶ (Functor.const Λᵒᵖ).obj S :=
@@ -200,16 +202,16 @@ theorem exists_lfp_limit_of_isAffineOverAffineOpen {P : ObjectProperty (Over S)}
   refine ⟨Λ, inferInstance, inferInstance, inferInstance, Over.lift D₀ t,
     Over.liftCone D₀ t c₀ p hp, Over.isLimitLiftCone D₀ t c₀ p hp hc₀,
     Over.isoMk e.symm rfl, hDaff, fun l => ?_⟩
-  have hDl : IsAffine (D₀.obj l) := hDaff l
+  have hDl : AlgebraicGeometry.IsAffine (D₀.obj l) := hDaff l
   let gl : D₀.obj l ⟶ U.val.toScheme := b.app l
-  have hglaff : IsAffineHom gl := isAffineHom_of_isAffine gl
-  have hbl : LocallyOfFinitePresentation gl := hbfp l
+  have hglaff : AlgebraicGeometry.IsAffineHom gl := AlgebraicGeometry.isAffineHom_of_isAffine gl
+  have hbl : AlgebraicGeometry.LocallyOfFinitePresentation gl := hbfp l
   obtain ⟨Y, hPY, ⟨i⟩⟩ := hP U (D₀.obj l) gl (hDaff l) ⟨hbfp l, inferInstance, inferInstance⟩
   refine ⟨Y, ⟨hPY, ?_⟩, ⟨i⟩⟩
   have hw : i.inv.left ≫ (Over.mk (gl ≫ U.val.ι)).hom = Y.hom := Over.w i.inv
   have hiso : IsIso i.inv.left := inferInstanceAs (IsIso ((Over.forget S).map i.inv))
   rw [← hw]
-  exact inferInstanceAs (LocallyOfFinitePresentation (i.inv.left ≫ gl ≫ U.val.ι))
+  exact inferInstanceAs (AlgebraicGeometry.LocallyOfFinitePresentation (i.inv.left ≫ gl ≫ U.val.ι))
 
 /-- The presentation, with the approximating objects taken inside the subcategory: an affine
 object of `Sch/S` lying over an affine open of `S` is a directed inverse limit of affine objects
@@ -218,7 +220,7 @@ theorem exists_lfpPresentation {P : ObjectProperty (Over S)}
     (hP : HasFinitePresentationAffines P) (X : Over S) (hX : IsAffineOverAffineOpen X) :
     ∃ (Λ : Type u) (_ : PartialOrder Λ) (_ : Nonempty Λ) (_ : IsDirectedOrder Λ)
       (D : Λᵒᵖ ⥤ (lfpPart P).FullSubcategory) (c : Cone (D ⋙ (lfpPart P).ι)) (_ : IsLimit c)
-      (_ : c.pt ≅ X), ∀ l, IsAffine (D.obj l).obj.left := by
+      (_ : c.pt ≅ X), ∀ l, AlgebraicGeometry.IsAffine (D.obj l).obj.left := by
   classical
   obtain ⟨Λ, _, _, _, D₁, c₁, hc₁, ci, hDaff, hmem⟩ :=
     exists_lfp_limit_of_isAffineOverAffineOpen hP X hX
@@ -228,10 +230,10 @@ theorem exists_lfpPresentation {P : ObjectProperty (Over S)}
   refine ⟨Λ, inferInstance, inferInstance, inferInstance,
     (lfpPart P).lift (D₁.copyObj Y e) hY, (Cone.postcompose α.hom).obj c₁,
     (IsLimit.postcomposeHomEquiv α c₁).symm hc₁, ci, fun l => ?_⟩
-  have : IsAffine (D₁.obj l).left := hDaff l
+  have : AlgebraicGeometry.IsAffine (D₁.obj l).left := hDaff l
   have eiso : (Y l).left ≅ (D₁.obj l).left := ((Over.forget S).mapIso (e l)).symm
-  change IsAffine (Y l).left
-  exact IsAffine.of_isIso eiso.hom
+  change AlgebraicGeometry.IsAffine (Y l).left
+  exact AlgebraicGeometry.IsAffine.of_isIso eiso.hom
 
 /-! ### Cofinality of a presentation in the index category of the colimit -/
 
@@ -296,7 +298,7 @@ points is limit preserving which agree after restriction to the limit already ag
 restriction to some later member of the system. -/
 theorem exists_map_comp_eq_of_isLimitPreserving {Z : Over S}
     (H : Scheme.IsLimitPreserving S (yoneda.obj Z)) {I : Type u} [Category.{u} I] [IsCofiltered I]
-    (D : I ⥤ Over S) (c : Cone D) (hc : IsLimit c) (hD : ∀ i, IsAffine (D.obj i).left)
+    (D : I ⥤ Over S) (c : Cone D) (hc : IsLimit c) (hD : ∀ i, AlgebraicGeometry.IsAffine (D.obj i).left)
     {i : I} (g₁ g₂ : D.obj i ⟶ Z) (h : c.π.app i ≫ g₁ = c.π.app i ≫ g₂) :
     ∃ (j : I) (φ : j ⟶ i), D.map φ ≫ g₁ = D.map φ ≫ g₂ := by
   obtain ⟨hcol⟩ := (H I D hD).preserves hc.op
@@ -316,12 +318,12 @@ finality criterion are exactly parts (2) and (3) of Stacks 01ZC. -/
 theorem final_presentationArrows {P : ObjectProperty (Over S)} {V : Over S} {Λ : Type u}
     [PartialOrder Λ] [Nonempty Λ] [IsDirectedOrder Λ]
     {D : Λᵒᵖ ⥤ (lfpPart P).FullSubcategory} (c : Cone (D ⋙ (lfpPart P).ι)) (hc : IsLimit c)
-    (ci : c.pt ≅ V) (haff : ∀ l, IsAffine (D.obj l).obj.left) :
+    (ci : c.pt ≅ V) (haff : ∀ l, AlgebraicGeometry.IsAffine (D.obj l).obj.left) :
     (presentationArrows c ci).Final := by
   have hpres : ∀ A : (lfpPart P).FullSubcategory,
       Scheme.IsLimitPreserving S (yoneda.obj A.obj) := by
     intro A
-    have : LocallyOfFinitePresentation A.obj.hom := A.property.2
+    have : AlgebraicGeometry.LocallyOfFinitePresentation A.obj.hom := A.property.2
     exact Scheme.isLimitPreserving_yoneda_of_locallyOfFinitePresentation A.obj
   refine Functor.final_of_exists_of_isFiltered _ (fun d => ?_) (fun {d l} s s' => ?_)
   · obtain ⟨l, gl, hgl⟩ := Scheme.exists_comp_eq_of_isLimitPreserving (hpres d.left.unop)
@@ -365,7 +367,7 @@ noncomputable def isColimitPresentationCocone {P : ObjectProperty (Over S)}
     (F : P.FullSubcategoryᵒᵖ ⥤ Type (max w (u + 1))) {V : Over S} {Λ : Type u}
     [PartialOrder Λ] [Nonempty Λ] [IsDirectedOrder Λ]
     {D : Λᵒᵖ ⥤ (lfpPart P).FullSubcategory} (c : Cone (D ⋙ (lfpPart P).ι)) (hc : IsLimit c)
-    (ci : c.pt ≅ V) (haff : ∀ l, IsAffine (D.obj l).obj.left) :
+    (ci : c.pt ≅ V) (haff : ∀ l, AlgebraicGeometry.IsAffine (D.obj l).obj.left) :
     IsColimit ((colimit.cocone (CostructuredArrow.proj (lfpPart P).ι.op (op V) ⋙
       lfpRestriction P F)).whisker (presentationArrows c ci)) :=
   have := final_presentationArrows c hc ci haff
@@ -379,7 +381,7 @@ noncomputable def colimitPresentationIso {P : ObjectProperty (Over S)}
     (F : P.FullSubcategoryᵒᵖ ⥤ Type (max w (u + 1))) {V : Over S} {Λ : Type u}
     [PartialOrder Λ] [Nonempty Λ] [IsDirectedOrder Λ]
     {D : Λᵒᵖ ⥤ (lfpPart P).FullSubcategory} (c : Cone (D ⋙ (lfpPart P).ι)) (hc : IsLimit c)
-    (ci : c.pt ≅ V) (haff : ∀ l, IsAffine (D.obj l).obj.left) :
+    (ci : c.pt ≅ V) (haff : ∀ l, AlgebraicGeometry.IsAffine (D.obj l).obj.left) :
     colimit (presentationArrows c ci ⋙ CostructuredArrow.proj (lfpPart P).ι.op (op V) ⋙
         lfpRestriction P F) ≅ (affineExtension P F).obj (op V) :=
   have := final_presentationArrows c hc ci haff
@@ -479,3 +481,4 @@ end Agreement
 end AlgebraicGeometry.ExtendingFunctors
 
 end
+end Stacks

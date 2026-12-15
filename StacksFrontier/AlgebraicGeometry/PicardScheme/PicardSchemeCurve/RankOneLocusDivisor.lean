@@ -34,9 +34,10 @@ locally free over `T` when `f` is proper.
 * [Stacks Project, Tag 0CDW](https://stacks.math.columbia.edu/tag/0CDW)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 open Stacks.Cohomology.DerivedAdjunctionOnRingedSpaces (derivedPullback derivedPushforward)
 open Stacks.DerivedTensor.RingedSite (derivedTensorProductFunctor)
 
@@ -45,52 +46,54 @@ attribute [local instance 10000] HasDerivedCategory.standard
 universe u
 
 namespace AlgebraicGeometry.RigidifiedPicard
+open scoped _root_.AlgebraicGeometry
 
-variable {k : Type u} [Field k] {X : Scheme.{u}} (f : X ⟶ Spec (.of k))
-  (σ : Spec (.of k) ⟶ X) (hσ : σ ≫ f = 𝟙 _)
+variable {k : Type u} [Field k] {X : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ AlgebraicGeometry.Spec (.of k))
+  (σ : AlgebraicGeometry.Spec (.of k) ⟶ X) (hσ : σ ≫ f = 𝟙 _)
 
 include σ hσ in
 /-- **The fibres of a base change of a smooth variety with a rational point are integral**: the
 fibre of `X_T ⟶ T` over `v` is the base change of `X` to `κ(v)`, and `X` is geometrically
 integral ([Stacks, Tag 0CDW]). -/
 @[sga "3 XIX 2.1" "more general"]
-theorem isIntegral_fiber_pullbackSnd [IsVariety k f] [Smooth f] {T : Scheme.{u}}
-    (q : T ⟶ Spec (.of k)) (v : T) : IsIntegral ((pullback.snd f q).fiber v) := by
-  let φ : Spec (T.residueField v) ⟶ Spec (.of k) := T.fromSpecResidueField v ≫ q
-  let : Algebra k (T.residueField v) := (Spec.preimage φ).hom.toAlgebra
-  have hφ : Spec.map (CommRingCat.ofHom (algebraMap k (T.residueField v))) = φ :=
-    Spec.map_preimage φ
+theorem isIntegral_fiber_pullbackSnd [IsVariety k f] [AlgebraicGeometry.Smooth f] {T : AlgebraicGeometry.Scheme.{u}}
+    (q : T ⟶ AlgebraicGeometry.Spec (.of k)) (v : T) : AlgebraicGeometry.IsIntegral ((pullback.snd f q).fiber v) := by
+  let φ : AlgebraicGeometry.Spec (T.residueField v) ⟶ AlgebraicGeometry.Spec (.of k) := T.fromSpecResidueField v ≫ q
+  let : Algebra k (T.residueField v) := (AlgebraicGeometry.Spec.preimage φ).hom.toAlgebra
+  have hφ : AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k (T.residueField v))) = φ :=
+    AlgebraicGeometry.Spec.map_preimage φ
   have := (geometricallyIntegral_iff_isIntegral_pullback f).1
     (geometricallyIntegral_of_isVariety_of_smoothAt_rationalPoint f σ hσ
       (InfinitesimalLifting.smoothAt_of_smooth f _)) (T.residueField v)
   have hsq : IsPullback ((pullback.snd f q).fiberι v ≫ pullback.fst f q)
       ((pullback.snd f q).fiberToSpecResidueField v) f φ :=
     (IsPullback.of_hasPullback _ _).paste_horiz (IsPullback.of_hasPullback f q)
-  exact IsIntegral.of_isIso (hφ ▸ hsq).isoPullback.inv
+  exact AlgebraicGeometry.IsIntegral.of_isIso (hφ ▸ hsq).isoPullback.inv
 
 include σ hσ in
 /-- **The claim of [Stacks, Tag 0B9X], for `𝒩 = 𝒪_T`**: the zero scheme `D` of a generator
 `s : 𝒪_{X_T} ⟶ ℒ` relative to `f_T : X_T ⟶ T` is a relative effective Cartier divisor on
 `X_T / T`, and `D ⟶ T` is finite locally free ([Stacks, Tag 0B9D], `f` proper). -/
 theorem isRelativeEffectiveCartierDivisor_zeroScheme_of_isGenerator
-    [IsCurve k f] [Smooth f] [IsProper f] {T : Scheme.{u}} (q : T ⟶ Spec (.of k))
-    (L : (pullback f q).Modules)
-    [SheafOfModules.IsInvertible (pullback f q).sheaf.obj (pullback f q).ringCatSheaf.property L]
-    (s : SheafOfModules.unit (pullback f q).ringCatSheaf ⟶ L)
+    [IsCurve k f] [AlgebraicGeometry.Smooth f] [AlgebraicGeometry.IsProper f] {T : AlgebraicGeometry.Scheme.{u}} (q : T ⟶ AlgebraicGeometry.Spec (.of k))
+    (L : (Limits.pullback f q).Modules)
+    [SheafOfModules.IsInvertible (Limits.pullback f q).sheaf.obj (Limits.pullback f q).ringCatSheaf.property L]
+    (s : SheafOfModules.unit (Limits.pullback f q).ringCatSheaf ⟶ L)
     (hs : PushforwardGenerator.IsGenerator (pullback.snd f q).toLRSHom.toShHom L s) :
     Stacks.Divisors.IsRelativeEffectiveCartierDivisor (pullback.snd f q)
-        (zeroScheme (pullback f q) L ((L.unitHomEquiv s).eval (op ⊤))) ∧
+        (zeroScheme (Limits.pullback f q) L ((L.unitHomEquiv s).eval (op ⊤))) ∧
       Stacks.Morphisms.IsFiniteLocallyFree
-        ((zeroScheme (pullback f q) L ((L.unitHomEquiv s).eval (op ⊤))).subschemeι ≫
+        ((zeroScheme (Limits.pullback f q) L ((L.unitHomEquiv s).eval (op ⊤))).subschemeι ≫
           pullback.snd f q) := by
   have hrel := PushforwardGenerator.isRelativeEffectiveCartierDivisor_zeroScheme_of_isGenerator L
     (pullback.snd f q) s hs (isIntegral_fiber_pullbackSnd f σ hσ q)
   refine ⟨hrel, ?_⟩
-  have : SmoothOfRelativeDimension 1 (pullback.snd f q) :=
-    (smoothOfRelativeDimension_isStableUnderBaseChange 1).of_isPullback
+  have : AlgebraicGeometry.SmoothOfRelativeDimension 1 (pullback.snd f q) :=
+    (AlgebraicGeometry.smoothOfRelativeDimension_isStableUnderBaseChange 1).of_isPullback
       (IsPullback.of_hasPullback f q) (Stacks.Hilbert.smoothOfRelativeDimension_one_of_isCurve f)
   exact (isFiniteLocallyFree_iff_isRelativeEffectiveCartierDivisor_of_isProper _ _).2 hrel
 
 end AlgebraicGeometry.RigidifiedPicard
 
 end
+end Stacks

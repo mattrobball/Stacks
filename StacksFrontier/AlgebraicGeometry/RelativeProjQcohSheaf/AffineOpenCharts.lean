@@ -136,7 +136,7 @@ has a morphism `f : T ⟶ S` under it, and over each member of the open cover of
 pulls back from the cover of `S` the section is in the image of the corresponding chart. -/
 theorem isLocallySurjective_desc_of_isPullback
     (hpb : ∀ i, IsPullback (c i) (yoneda.map (q i)) π (yoneda.map (𝒰.f i))) :
-    Presheaf.IsLocallySurjective Scheme.zariskiTopology (Sigma.desc c) := by
+    Presheaf.IsLocallySurjective Scheme.zariskiTopology (Limits.Sigma.desc c) := by
   constructor
   intro T p
   let f : T ⟶ S := π.app (op T) p
@@ -494,7 +494,7 @@ theorem Fd.isOpenImmersion_affineOpenChart (V : S.affineOpens) :
 /-- The charts are jointly surjective. -/
 theorem Fd.isLocallySurjective_affineOpenCharts :
     Presheaf.IsLocallySurjective Scheme.zariskiTopology
-      (Sigma.desc fun V : S.affineOpens => Fd.affineOpenChart A hk V) :=
+      (Limits.Sigma.desc fun V : S.affineOpens => Fd.affineOpenChart A hk V) :=
   isLocallySurjective_desc_of_isPullback
     (π := Fd.smallToBase (situationAlgebra A) (k : ℤ)) (𝒰 := S.directedAffineCover)
     (c := fun W : S.affineOpens => Fd.affineOpenChart A hk W)

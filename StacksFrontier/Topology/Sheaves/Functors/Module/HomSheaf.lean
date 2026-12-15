@@ -32,6 +32,7 @@ restriction of scalars along `α`.
 * [Stacks Project, Tag 0932](https://stacks.math.columbia.edu/tag/0932)
 -/
 
+namespace Stacks
 @[expose] public section
 
 open CategoryTheory Opposite TopologicalSpace
@@ -481,3 +482,4 @@ noncomputable def restrictScalarsHomAdjunction
 end RingedSpaceModuleAdjunction
 
 end
+end Stacks

@@ -82,17 +82,19 @@ morphism universes of the site stay independent and the site is not assumed smal
 * [Stacks Project, Tag 08TQ](https://stacks.math.columbia.edu/tag/08TQ)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory CategoryTheory.Limits
 open Stacks.Sheaves.ToposPullback Stacks.Sheaves.ToposPushforward
 open Stacks.Sheaves.RingedToposModules (inverseImageDifferentialsIso)
-open AlgebraicGeometry.SheafOfModules (moduleOfDifferentialsOfSite derivationsFunctor
+open _root_.Stacks.AlgebraicGeometry.SheafOfModules (moduleOfDifferentialsOfSite derivationsFunctor
   universalDerivationOfSite corepresentableByIso)
 
 universe w v u t u₁ v₁ u₂ v₂
 
 namespace CategoryTheory.Functor.CorepresentableBy
+open scoped _root_.CategoryTheory.Functor _root_.CategoryTheory.Functor.CorepresentableBy
 
 /-- A corepresentation of `G` by `F X`, for a fully faithful functor `F`, is a corepresentation
 of `F ⋙ G` by `X`: the bijection is that of `G` precomposed with the bijection `F` induces on
@@ -108,6 +110,7 @@ def compFullyFaithful {A : Type u₁} [Category.{v₁} A] {B : Type u₂} [Categ
 end CategoryTheory.Functor.CorepresentableBy
 
 namespace SheafOfModules
+open scoped _root_.SheafOfModules
 
 variable {C : Type u} [Category.{v} C] {J : GrothendieckTopology C}
   {R R' : Sheaf J RingCat.{t}} (τ : R ⟶ R') [IsIso τ]
@@ -116,21 +119,21 @@ variable {C : Type u} [Category.{v} C] {J : GrothendieckTopology C}
 morphisms: a morphism of sheaves of modules that is linear over `R` is linear over `R'`, because
 every section of `R'` is the image of one of `R`. -/
 noncomputable def restrictScalarsHomEquivOfIsIso (M N : SheafOfModules.{t} R') :
-    (M ⟶ N) ≃ ((restrictScalars τ).obj M ⟶ (restrictScalars τ).obj N) :=
+    (M ⟶ N) ≃ ((_root_.SheafOfModules.restrictScalars τ).obj M ⟶ (_root_.SheafOfModules.restrictScalars τ).obj N) :=
   haveI : Presheaf.IsLocallySurjective J τ.hom := Sheaf.isLocallySurjective_of_iso τ
-  ((fullyFaithfulForget R').homEquiv (X := M) (Y := N)).trans
+  ((_root_.SheafOfModules.fullyFaithfulForget R').homEquiv (X := M) (Y := N)).trans
     ((PresheafOfModules.restrictHomEquivOfIsLocallySurjective (J := J) τ.hom N.isSheaf).trans
-      ((fullyFaithfulForget R).homEquiv (X := (restrictScalars τ).obj M)
-        (Y := (restrictScalars τ).obj N)).symm)
+      ((_root_.SheafOfModules.fullyFaithfulForget R).homEquiv (X := (_root_.SheafOfModules.restrictScalars τ).obj M)
+        (Y := (_root_.SheafOfModules.restrictScalars τ).obj N)).symm)
 
 /-- The bijection of `SheafOfModules.restrictScalarsHomEquivOfIsIso` is restriction of scalars
 itself. -/
 lemma restrictScalarsHomEquivOfIsIso_apply {M N : SheafOfModules.{t} R'} (f : M ⟶ N) :
-    restrictScalarsHomEquivOfIsIso τ M N f = (restrictScalars τ).map f := rfl
+    restrictScalarsHomEquivOfIsIso τ M N f = (_root_.SheafOfModules.restrictScalars τ).map f := rfl
 
 /-- **Restriction of scalars along an isomorphism of sheaves of rings is fully faithful.** -/
 noncomputable def fullyFaithfulRestrictScalarsOfIsIso :
-    (restrictScalars.{t} τ).FullyFaithful where
+    (_root_.SheafOfModules.restrictScalars.{t} τ).FullyFaithful where
   preimage {M N} f := (restrictScalarsHomEquivOfIsIso τ M N).symm f
   map_preimage {M N} f := (restrictScalarsHomEquivOfIsIso_apply τ _).symm.trans
     ((restrictScalarsHomEquivOfIsIso τ M N).apply_symm_apply f)
@@ -220,6 +223,7 @@ noncomputable def derivationEquivOfRingDataIso
 end AlgebraicGeometry.SheafOfModules
 
 namespace CategoryTheory.GrothendieckTopology
+open scoped _root_.CategoryTheory.GrothendieckTopology
 
 variable {C : Type u} [Category.{v} C] (J : GrothendieckTopology C) (U : C)
 
@@ -270,7 +274,7 @@ end CategoryTheory.GrothendieckTopology
 
 namespace AlgebraicGeometry.SheafOfModules
 
-open CategoryTheory.GrothendieckTopology (localizationMorphismOfTopoi
+open _root_.Stacks.CategoryTheory.GrothendieckTopology (localizationMorphismOfTopoi
   localizationInverseImageCommRingIso localizationRestrictScalars)
 
 variable {C : Type u} [Category.{v} C] (J : GrothendieckTopology C) (U : C)
@@ -320,15 +324,15 @@ noncomputable def overDifferentialsCorepresentableBy :
     (derivationsFunctor.{max u v w} (O₁.over U) (O₂.over U)
         ((J.overPullback CommRingCat.{max u v w} U).map φ)).CorepresentableBy
       ((moduleOfDifferentialsOfSite.{v, u, max u v w, max u v w} O₁ O₂ φ).over U) :=
-  ((((derivationsFunctor.{max u v w}
+  ((CategoryTheory.Functor.CorepresentableBy.compFullyFaithful (((derivationsFunctor.{max u v w}
             ((localizationMorphismOfTopoi.{w} J U).inverseImageRing.obj O₁)
             ((localizationMorphismOfTopoi.{w} J U).inverseImageRing.obj O₂)
             ((localizationMorphismOfTopoi.{w} J U).inverseImageRing.map
               φ)).corepresentableBy).ofIsoObj
-          (overDifferentialsInverseImageIso.{w} J U φ)).compFullyFaithful
-      (_root_.SheafOfModules.fullyFaithfulRestrictScalarsOfIsIso
+          (overDifferentialsInverseImageIso.{w} J U φ))
+      (Stacks.SheafOfModules.fullyFaithfulRestrictScalarsOfIsIso
         ((Stacks.forgetCommRingSheaf (J.over U)).map
-          (localizationInverseImageCommRingIso.{w} J U O₂).hom))).ofIso
+          (localizationInverseImageCommRingIso.{w} J U O₂).hom)))).ofIso
     (localizationDerivationsFunctorIso.{w} J U φ)
 
 /-- **Stacks 04BO.** For a homomorphism `φ : O₁ ⟶ O₂` of sheaves of commutative rings on a site
@@ -361,3 +365,4 @@ lemma homEquiv_overDifferentialsIso_hom :
 end AlgebraicGeometry.SheafOfModules
 
 end
+end Stacks

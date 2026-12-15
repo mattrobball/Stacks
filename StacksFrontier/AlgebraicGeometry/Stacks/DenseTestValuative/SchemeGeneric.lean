@@ -48,15 +48,17 @@ back as a morphism of schemes through the 2-Yoneda lemma
 * [Stacks Project, Tag 00PH](https://stacks.math.columbia.edu/tag/00PH)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Bicategory IsLocalRing
+open _root_.CategoryTheory _root_.CategoryTheory.Bicategory _root_.IsLocalRing
 
 universe u w
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **The hypothesis of Stacks 0CQM for morphisms of schemes gives the existence half of
 condition (4) of Stacks 0208.** Let `a : W ⟶ Z` be locally of finite type, quasi-compact and
@@ -65,8 +67,8 @@ satisfy the hypothesis of Stacks 0CQM, then every canonical square at the residu
 generic point of `Z` with a discrete valuation ring of that residue field has a dotted arrow. -/
 theorem nonempty_liftStruct_of_denseTestExistence {W Z V : BigFppfOver B S hS}
     (a : W ⟶ Z) (b : Z ⟶ V)
-    [LocallyOfFiniteType ((BigFppfOver.toScheme B S hS).map a)]
-    [QuasiCompact ((BigFppfOver.toScheme B S hS).map a)]
+    [AlgebraicGeometry.LocallyOfFiniteType ((BigFppfOver.toScheme B S hS).map a)]
+    [AlgebraicGeometry.QuasiCompact ((BigFppfOver.toScheme B S hS).map a)]
     (hdense : DenseRange ((BigFppfOver.toScheme B S hS).map a).base)
     (hlift : ValuativeCriterion.DenseTestExistence.{u, w} B S hS
       (schemeStackMap.{u, w} B S hS a) (schemeStackMap.{u, w} B S hS b))
@@ -75,14 +77,14 @@ theorem nonempty_liftStruct_of_denseTestExistence {W Z V : BigFppfOver B S hS}
     (A : Subring (((BigFppfOver.toScheme B S hS).obj Z).residueField η))
     (hA : IsDiscreteValuationRing A)
     (hAK : IsFractionRing A (((BigFppfOver.toScheme B S hS).obj Z).residueField η))
-    (i₂ : Spec (.of A) ⟶ (BigFppfOver.toScheme B S hS).obj V)
+    (i₂ : AlgebraicGeometry.Spec (.of A) ⟶ (BigFppfOver.toScheme B S hS).obj V)
     (sq : CommSq (((BigFppfOver.toScheme B S hS).obj Z).fromSpecResidueField η)
-      (Spec.map (CommRingCat.ofHom A.subtype)) ((BigFppfOver.toScheme B S hS).map b) i₂) :
+      (AlgebraicGeometry.Spec.map (CommRingCat.ofHom A.subtype)) ((BigFppfOver.toScheme B S hS).map b) i₂) :
     Nonempty sq.LiftStruct := by
   let T := BigFppfOver.toScheme B S hS
   let ha : T.obj W ⟶ T.obj Z := T.map a
   let hb : T.obj Z ⟶ T.obj V := T.map b
-  have hdom : IsDominant ha := ⟨hdense⟩
+  have hdom : AlgebraicGeometry.IsDominant ha := ⟨hdense⟩
   obtain ⟨w₀, rfl⟩ := (isDominant_iff_genericPoints_subset_range ha).mp hdom hη
   have _ : IsFractionRing A ((T.obj Z).residueField (ha.base w₀)) := hAK
   -- a discrete valuation ring of `κ(w₀)` dominating `A`
@@ -90,28 +92,28 @@ theorem nonempty_liftStruct_of_denseTestExistence {W Z V : BigFppfOver B S hS}
   let kw := (T.obj W).residueField w₀
   let _ : Algebra kη kw := (ha.residueFieldMap w₀).hom.toAlgebra
   have _ : Algebra.EssFiniteType kη kw :=
-    RingHom.EssFiniteType.residueFieldMap (LocallyOfFiniteType.stalkMap (f := ha) w₀)
+    RingHom.EssFiniteType.residueFieldMap (AlgebraicGeometry.LocallyOfFiniteType.stalkMap (f := ha) w₀)
   let _ : Algebra A kw := ((algebraMap kη kw).comp (algebraMap A kη)).toAlgebra
   have _ : IsScalarTower A kη kw := IsScalarTower.of_algebraMap_eq fun _ ↦ rfl
   obtain ⟨A₁, hA₁dvr, hA₁frac, hA₁loc⟩ :=
-    _root_.exists_isDiscreteValuationRing_isFractionRing_of_not_isField
+    exists_isDiscreteValuationRing_isFractionRing_of_not_isField
       (R := A) kη (L := kw) (IsDiscreteValuationRing.not_isField A)
   have hring : CommRingCat.ofHom (algebraMap A A₁) ≫ CommRingCat.ofHom (algebraMap A₁ kw) =
       CommRingCat.ofHom A.subtype ≫ ha.residueFieldMap w₀ := by
     ext x
     exact (IsScalarTower.algebraMap_apply A A₁ kw x).symm
-  have hspec := congrArg Spec.map hring
-  rw [Spec.map_comp, Spec.map_comp] at hspec
+  have hspec := congrArg AlgebraicGeometry.Spec.map hring
+  rw [AlgebraicGeometry.Spec.map_comp, AlgebraicGeometry.Spec.map_comp] at hspec
   -- the two spectra lie in the site
-  have hK : B.Contains (Spec (.of kw)) :=
+  have hK : B.Contains (AlgebraicGeometry.Spec (.of kw)) :=
     BigFppfSite.residueField_spec_contains B W.left.property w₀
-  have hR : B.Contains (Spec (.of A₁)) :=
+  have hR : B.Contains (AlgebraicGeometry.Spec (.of A₁)) :=
     Scheme.size_Spec_lt_of_mk_le_max B.aleph0_lt_cutoff B.cutoff_isStrongPrelimit hK
       ((Cardinal.mk_le_of_injective (IsFractionRing.injective A₁ kw)).trans (le_max_right _ _))
   -- the valuative square
-  let gen : Spec (.of kw) ⟶ Spec (.of A₁) := Spec.map (CommRingCat.ofHom (algebraMap A₁ kw))
-  let toV : Spec (.of A₁) ⟶ T.obj V := Spec.map (CommRingCat.ofHom (algebraMap A A₁)) ≫ i₂
-  let base : Spec (.of A₁) ⟶ S := toV ≫ B.inclusion.map V.hom
+  let gen : AlgebraicGeometry.Spec (.of kw) ⟶ AlgebraicGeometry.Spec (.of A₁) := AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap A₁ kw))
+  let toV : AlgebraicGeometry.Spec (.of A₁) ⟶ T.obj V := AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap A A₁)) ≫ i₂
+  let base : AlgebraicGeometry.Spec (.of A₁) ⟶ S := toV ≫ B.inclusion.map V.hom
   let Aobj := siteObject B S hS hR base
   let Kobj := siteObject B S hS hK (gen ≫ base)
   have hab : ha ≫ hb ≫ B.inclusion.map V.hom = B.inclusion.map W.hom := by
@@ -124,15 +126,15 @@ theorem nonempty_liftStruct_of_denseTestExistence {W Z V : BigFppfOver B S hS}
       _ = _ := h2
   have hsq : (T.obj W).fromSpecResidueField w₀ ≫ ha ≫ hb = gen ≫ toV := by
     calc (T.obj W).fromSpecResidueField w₀ ≫ ha ≫ hb
-        = (Spec.map (ha.residueFieldMap w₀) ≫ (T.obj Z).fromSpecResidueField (ha.base w₀)) ≫
+        = (AlgebraicGeometry.Spec.map (ha.residueFieldMap w₀) ≫ (T.obj Z).fromSpecResidueField (ha.base w₀)) ≫
             hb := by
-          rw [Scheme.Hom.SpecMap_residueFieldMap_fromSpecResidueField]
+          rw [AlgebraicGeometry.Scheme.Hom.SpecMap_residueFieldMap_fromSpecResidueField]
           rfl
-      _ = Spec.map (ha.residueFieldMap w₀) ≫ (Spec.map (CommRingCat.ofHom A.subtype) ≫ i₂) := by
+      _ = AlgebraicGeometry.Spec.map (ha.residueFieldMap w₀) ≫ (AlgebraicGeometry.Spec.map (CommRingCat.ofHom A.subtype) ≫ i₂) := by
           rw [Category.assoc, sq.w]
-      _ = (Spec.map (ha.residueFieldMap w₀) ≫ Spec.map (CommRingCat.ofHom A.subtype)) ≫ i₂ :=
+      _ = (AlgebraicGeometry.Spec.map (ha.residueFieldMap w₀) ≫ AlgebraicGeometry.Spec.map (CommRingCat.ofHom A.subtype)) ≫ i₂ :=
           (Category.assoc _ _ _).symm
-      _ = (gen ≫ Spec.map (CommRingCat.ofHom (algebraMap A A₁))) ≫ i₂ :=
+      _ = (gen ≫ AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap A A₁))) ≫ i₂ :=
           (congrArg (fun k => k ≫ i₂) hspec).symm
       _ = gen ≫ toV := Category.assoc _ _ _
   let hOver : Aobj ⟶ V := Over.homMk (⟨toV⟩ : Aobj.left ⟶ V.left)
@@ -174,7 +176,7 @@ theorem nonempty_liftStruct_of_denseTestExistence {W Z V : BigFppfOver B S hS}
       γ := hom₂OfSchemeMapEq B S hS _ _ hmaps }
   obtain ⟨e, ⟨d⟩⟩ := hlift q hA₁dvr
   -- the dotted arrow, read as a morphism of schemes
-  let l' : Spec (.of e.R') ⟶ T.obj Z := T.map (schemeMapOfFunctor B S hS d.a.hom)
+  let l' : AlgebraicGeometry.Spec (.of e.R') ⟶ T.obj Z := T.map (schemeMapOfFunctor B S hS d.a.hom)
   have hα := schemeMapOfFunctor_eq_of_hom₂ B S hS d.α
   have hβ := schemeMapOfFunctor_eq_of_hom₂ B S hS d.β
   change schemeMapOfFunctor B S hS (e.j ≫ d.a).hom =
@@ -193,11 +195,11 @@ theorem nonempty_liftStruct_of_denseTestExistence {W Z V : BigFppfOver B S hS}
   have hα' := congrArg T.map hα
   have hβ' := congrArg T.map hβ
   simp only [Functor.map_comp] at hα' hβ'
-  have hgenericMap : T.map e.genericMap = Spec.map (CommRingCat.ofHom (algebraMap e.R' e.K')) :=
+  have hgenericMap : T.map e.genericMap = AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap e.R' e.K')) :=
     e.genericMap_left
-  have hgenericOver : T.map e.genericOver = Spec.map (CommRingCat.ofHom e.fieldMap) :=
+  have hgenericOver : T.map e.genericOver = AlgebraicGeometry.Spec.map (CommRingCat.ofHom e.fieldMap) :=
     e.genericOver_left
-  have hspecialOver : T.map e.specialOver = Spec.map (CommRingCat.ofHom e.ringMap) :=
+  have hspecialOver : T.map e.specialOver = AlgebraicGeometry.Spec.map (CommRingCat.ofHom e.ringMap) :=
     e.specialOver_left
   rw [hgenericMap, hgenericOver] at hα'
   rw [hspecialOver] at hβ'
@@ -219,16 +221,17 @@ theorem nonempty_liftStruct_of_denseTestExistence {W Z V : BigFppfOver B S hS}
   refine exists_liftStruct_fromSpecResidueField_of_dominating hb (ha.base w₀) A i₂ sq ψ χ hcomm
     l' ?_ ?_
   · refine hα'.trans ?_
-    change Spec.map (CommRingCat.ofHom e.fieldMap) ≫ (T.obj W).fromSpecResidueField w₀ ≫ ha = _
-    rw [← Scheme.Hom.SpecMap_residueFieldMap_fromSpecResidueField, ← Category.assoc,
-      ← Spec.map_comp]
+    change AlgebraicGeometry.Spec.map (CommRingCat.ofHom e.fieldMap) ≫ (T.obj W).fromSpecResidueField w₀ ≫ ha = _
+    rw [← AlgebraicGeometry.Scheme.Hom.SpecMap_residueFieldMap_fromSpecResidueField, ← Category.assoc,
+      ← AlgebraicGeometry.Spec.map_comp]
     rfl
   · refine hβ'.symm.trans ?_
-    change Spec.map (CommRingCat.ofHom e.ringMap) ≫
-      Spec.map (CommRingCat.ofHom (algebraMap A A₁)) ≫ i₂ = _
-    rw [← Category.assoc, ← Spec.map_comp]
+    change AlgebraicGeometry.Spec.map (CommRingCat.ofHom e.ringMap) ≫
+      AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap A A₁)) ≫ i₂ = _
+    rw [← Category.assoc, ← AlgebraicGeometry.Spec.map_comp]
     rfl
 
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

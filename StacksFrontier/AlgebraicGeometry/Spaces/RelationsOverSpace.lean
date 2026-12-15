@@ -81,15 +81,17 @@ used here.
 * [Stacks Project, Tag 043C](https://stacks.math.columbia.edu/tag/043C)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
   {Z : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
 
 /-! ### Test points -/
@@ -188,7 +190,7 @@ relation it induces on the `U`-valued points is an equivalence relation for ever
 scheme over the base. -/
 @[stacks 043C "part (3): pre-equivalence relation"]
 abbrev IsPreEquivalenceRelation {R U : Over Z} (j : PreRelation R U) : Prop :=
-  ∀ (T : BigFppfOver B S hS) (b : yoneda.obj T ⟶ Z), Equivalence (j.Rel b)
+  ∀ (T : BigFppfOver B S hS) (b : yoneda.obj T ⟶ Z), _root_.Equivalence (j.Rel b)
 
 add_to_stacks 043C "part (2): relation" CategoryTheory.Mono
 add_to_stacks 043C "part (4): equivalence relation" CategoryTheory.IsEquivalenceRelation
@@ -384,3 +386,4 @@ theorem isEquivalenceRelation_iff_mono_and_isPreEquivalenceRelation
 end AlgebraicGeometry.Space
 
 end
+end Stacks

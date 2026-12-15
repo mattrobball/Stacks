@@ -23,10 +23,11 @@ faithfully flat finitely presented chart cover `A → A₁` the object `x` becom
   `StacksFrontier.Deformation.Artin.Infinitesimal.TangentFlatBaseChangeStack`.
 -/
 
+namespace Stacks
 @[expose] public section
 
-open scoped TensorProduct
-open CategoryTheory Opposite Limits AlgebraicGeometry
+open scoped _root_.TensorProduct
+open _root_.CategoryTheory Opposite Limits _root_.AlgebraicGeometry
 open AlgebraicGeometry.Stack AlgebraicGeometry.Stack.GroupoidLift
 open AlgebraicGeometry.Stack.GroupoidLift.StackChart AlgebraicGeometry.Space.ChartDescent
 
@@ -38,7 +39,7 @@ universe w u
 
 section Base
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S} {A : Type u} [CommRing A]
+variable {B : AlgebraicGeometry.BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S} {A : Type u} [CommRing A]
   {toS : Spec (.of A) ⟶ S} {hA : B.Contains (Spec (.of A))}
 
 /-- The isomorphism `Γ(Spec A) → A`. -/
@@ -77,10 +78,10 @@ include hAX in
 theorem algebraOverMapOfRingHom_eq_specOverToBase :
     algebraOverMapOfRingHom (algebraMap A X.obj) B S hS toS (ChartLift.toSOf X) hA
       (contains_spec X) (specMap_comp_toS_eq_toSOf' hAX) = specOverToBase X := by
-  apply (BigFppfOver.toScheme B S hS).map_injective
+  apply (AlgebraicGeometry.BigFppfOver.toScheme B S hS).map_injective
   change Spec.map (CommRingCat.ofHom (algebraMap A X.obj)) = specToBase X
   rw [specToBase, algebraMap_eq_of_fromRingOf hAX]
-  have h1 : ((BigFppfOver.toScheme B S hS).obj (algebraOver A B S hS toS hA)).isoSpec.inv =
+  have h1 : ((AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj (algebraOver A B S hS toS hA)).isoSpec.inv =
       Spec.map (Scheme.ΓSpecIso (CommRingCat.of A)).inv :=
     Scheme.isoSpec_Spec_inv (CommRingCat.of A)
   rw [h1, CommRingCat.ofHom_comp, Spec.map_comp]
@@ -129,7 +130,7 @@ theorem cancelTensorAddEquiv_tmul (A C R : Type u) [CommRing A] [CommRing C] [Co
 
 section TensorRings
 
-open TensorProduct
+open _root_.TensorProduct
 
 variable (A A₁ C : Type u) [CommRing A] [CommRing A₁] [CommRing C] [Algebra A A₁] [Algebra A C]
 
@@ -204,10 +205,10 @@ private theorem cancelTensorAddEquiv_tmul_eq_smul (A C R M : Type u) [CommRing A
 
 section RowBase
 
-open TensorProduct
+open _root_.TensorProduct
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
-  {𝒳 : CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS)}
+variable {B : AlgebraicGeometry.BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+  {𝒳 : CategoryTheory.CatFiberedInGroupoids.{u, u, u + 1, u + 1} (AlgebraicGeometry.BigFppfOver B S hS)}
   {A A₁ C : Type u} [CommRing A] [CommRing A₁] [CommRing C] [Algebra A A₁] [Algebra A C]
   {toSC : Spec (.of C) ⟶ S} {toSC₁ : Spec (.of (A₁ ⊗[A] C)) ⟶ S}
   {toSC₂ : Spec (.of ((A₁ ⊗[A] A₁) ⊗[A] C)) ⟶ S}
@@ -242,9 +243,9 @@ variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
 with the coefficients `C ⊗_A M`, `(A₁ ⊗_A C) ⊗_A M`, `((A₁ ⊗_A A₁) ⊗_A C) ⊗_A M`, as soon as
 `Spec A₁ → Spec A` is flat, surjective and locally of finite presentation. -/
 theorem liftClassRowExact_of_tensorProduct_base (h𝒳 : IsAlgebraicStack.{u, w} B S hS 𝒳.val)
-    (f : 𝒳 ⟶ Stack.schemeFibredCategory B S hS (Over.mk (𝟙 (B.obj hS))))
+    (f : 𝒳 ⟶ schemeFibredCategory B S hS (Over.mk (𝟙 (B.obj hS))))
     (hf : HasPropertyOnEverySmoothDiagram B S hS
-      (fun _ _ g => Space.IsLocallyOfFinitePresentation B S hS g) f)
+      (fun _ _ g => AlgebraicGeometry.Space.IsLocallyOfFinitePresentation B S hS g) f)
     (hFl : Flat (Spec.map (CommRingCat.ofHom (algebraMap A A₁))))
     (hSu : Surjective (Spec.map (CommRingCat.ofHom (algebraMap A A₁))))
     (hLp : LocallyOfFinitePresentation (Spec.map (CommRingCat.ofHom (algebraMap A A₁))))
@@ -307,10 +308,10 @@ end RowBase
 
 section TensorCover
 
-open TensorProduct
+open _root_.TensorProduct
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
-  {𝒳 : CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS)}
+variable {B : AlgebraicGeometry.BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+  {𝒳 : CategoryTheory.CatFiberedInGroupoids.{u, u, u + 1, u + 1} (AlgebraicGeometry.BigFppfOver B S hS)}
   {A A₁ C : Type u} [CommRing A] [CommRing A₁] [CommRing C] [Algebra A A₁] [Algebra A C]
   {toS : Spec (.of A) ⟶ S} {toS₁ : Spec (.of A₁) ⟶ S} {toS₂ : Spec (.of (A₁ ⊗[A] A₁)) ⟶ S}
   {toSC : Spec (.of C) ⟶ S} {toSC₁ : Spec (.of (A₁ ⊗[A] C)) ⟶ S}
@@ -388,9 +389,9 @@ these rings. If the tangent modules of `x₁` and `x₂` commute with the base c
 `A₂ → C₂`, then those of `x` commute with `A → C`, for the coefficients `C ⊗_A M`. -/
 theorem isTangentBaseChangeIso_of_tensorCover [Module.Flat A C]
     (h𝒳 : IsAlgebraicStack.{u, w} B S hS 𝒳.val)
-    (f : 𝒳 ⟶ Stack.schemeFibredCategory B S hS (Over.mk (𝟙 (B.obj hS))))
+    (f : 𝒳 ⟶ schemeFibredCategory B S hS (Over.mk (𝟙 (B.obj hS))))
     (hfS : HasPropertyOnEverySmoothDiagram B S hS
-      (fun _ _ g => Space.IsLocallyOfFinitePresentation B S hS g) f)
+      (fun _ _ g => AlgebraicGeometry.Space.IsLocallyOfFinitePresentation B S hS g) f)
     (hFl : Flat (Spec.map (CommRingCat.ofHom (algebraMap A A₁))))
     (hSu : Surjective (Spec.map (CommRingCat.ofHom (algebraMap A A₁))))
     (hLp : LocallyOfFinitePresentation (Spec.map (CommRingCat.ofHom (algebraMap A A₁))))
@@ -450,3 +451,4 @@ end TensorCover
 end Deformation.Artin
 
 end
+end Stacks

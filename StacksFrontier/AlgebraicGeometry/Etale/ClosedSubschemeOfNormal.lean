@@ -111,10 +111,11 @@ residue field being unchanged (Stacks 05WS).
 * [Stacks Project, Tag 0GY0](https://stacks.math.columbia.edu/tag/0GY0)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
-open AlgebraicGeometry
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
+open _root_.AlgebraicGeometry
 
 universe u
 
@@ -122,7 +123,7 @@ namespace AlgebraicGeometry
 
 section PushoutHelpers
 
-open TensorProduct
+open _root_.TensorProduct
 
 /-- Surjectivity of the structure map of an algebra is surjectivity of the canonical algebra
 map. -/
@@ -280,13 +281,13 @@ subscheme of an integral normal affine scheme with separably closed function fie
 disjoint union of open subschemes of the closed subscheme. -/
 @[stacks 09ZA "finite disjoint union"]
 theorem exists_finite_coproduct_open_immersions
-    (X : Scheme.{u}) [IsAffine X] [IsIntegral X] [IsNormal X]
+    (X : Scheme.{u}) [IsAffine X] [AlgebraicGeometry.IsIntegral X] [IsNormal X]
     [IsSepClosed X.functionField]
     (Z : Scheme.{u}) (i : Z ⟶ X) [IsClosedImmersion i]
     (V : Scheme.{u}) [IsAffine V] (f : V ⟶ Z) [Etale f] :
     ∃ (n : ℕ) (U : Fin n → Scheme.{u}) (j : ∀ a, U a ⟶ Z)
       (_ : ∀ a, IsOpenImmersion (j a)) (e : V ≅ ∐ U),
-      e.hom ≫ Sigma.desc j = f :=
+      e.hom ≫ Limits.Sigma.desc j = f :=
   by
   classical
   have : IsAffine Z := isAffine_of_isAffineHom i
@@ -371,7 +372,7 @@ theorem exists_finite_coproduct_open_immersions
       (IsPullback.of_hasPullback (a t) l).paste_vert hPullback
   have hqOpen (t : I) : IsOpenImmersion (q t) :=
     MorphismProperty.of_isPullback (hLocal t) (hk t)
-  have haDisj : Pairwise (fun t t' => Disjoint (a t).opensRange (a t').opensRange) := by
+  have haDisj : _root_.Pairwise (fun t t' => Disjoint (a t).opensRange (a t').opensRange) := by
     intro t t' htt'
     rw [disjoint_iff, TopologicalSpace.Opens.ext_iff]
     ext z
@@ -415,7 +416,7 @@ theorem exists_finite_coproduct_open_immersions
   let q' : ∀ j, T' j ⟶ Z := fun j => q j.val
   have hSOpen (j : J) : IsOpenImmersion (s' j) := hsOpen j.val
   have hQOpen (j : J) : IsOpenImmersion (q' j) := hqOpen j.val
-  have hSDisj : Pairwise (fun j j' => Disjoint (s' j).opensRange (s' j').opensRange) := by
+  have hSDisj : _root_.Pairwise (fun j j' => Disjoint (s' j).opensRange (s' j').opensRange) := by
     intro j j' hj
     change Disjoint (s j.val).opensRange (s j'.val).opensRange
     rw [hsRange, hsRange, disjoint_iff]
@@ -427,24 +428,24 @@ theorem exists_finite_coproduct_open_immersions
     obtain ⟨t, htF, htx⟩ := Set.mem_iUnion₂.mp (hF (Set.mem_univ x))
     exact (TopologicalSpace.Opens.mem_iSup).2 ⟨⟨t, htF⟩, htx⟩
   obtain ⟨hc⟩ := nonempty_isColimit_cofanMk_of s' hSCover hSDisj
-  have hSigmaIso : IsIso (Sigma.desc s') :=
+  have hSigmaIso : IsIso (Limits.Sigma.desc s') :=
     (Cofan.nonempty_isColimit_iff_isIso_sigmaDesc (Cofan.mk V s')).mp ⟨hc⟩
-  let eJ : V ≅ ∐ T' := asIso (Sigma.desc s') |>.symm
-  have heJ : eJ.hom ≫ Sigma.desc s' = 𝟙 V := eJ.hom_inv_id
+  let eJ : V ≅ ∐ T' := asIso (Limits.Sigma.desc s') |>.symm
+  have heJ : eJ.hom ≫ Limits.Sigma.desc s' = 𝟙 V := eJ.hom_inv_id
   let n := F.card
   let ρ : Fin n ≃ J := F.equivFin.symm
   let U' : Fin n → Scheme := fun b => T' (ρ b)
   let j' : ∀ b, U' b ⟶ Z := fun b => q' (ρ b)
   let e' : V ≅ ∐ U' := eJ ≪≫ (Sigma.reindex ρ T').symm
   refine ⟨n, U', j', (fun b => hQOpen (ρ b)), e', ?_⟩
-  change eJ.hom ≫ (Sigma.reindex ρ T').inv ≫ Sigma.desc j' = f
-  have hReindex : (Sigma.reindex ρ T').inv ≫ Sigma.desc j' = Sigma.desc q' := by
+  change eJ.hom ≫ (Sigma.reindex ρ T').inv ≫ Limits.Sigma.desc j' = f
+  have hReindex : (Sigma.reindex ρ T').inv ≫ Limits.Sigma.desc j' = Limits.Sigma.desc q' := by
     refine Sigma.hom_ext _ _ fun j => ?_
     have hidx : ρ (ρ.symm j) = j := Equiv.apply_symm_apply ρ j
     rw [← hidx, ← Category.assoc,
       CategoryTheory.Limits.Sigma.ι_reindex_inv ρ T' (ρ.symm j)]
     simp [j', q']
-  have hqf : Sigma.desc q' = Sigma.desc s' ≫ f :=
+  have hqf : Limits.Sigma.desc q' = Limits.Sigma.desc s' ≫ f :=
     Sigma.hom_ext _ _ fun j => by simp [q', s', q]
   rw [hReindex, hqf, ← Category.assoc, heJ, Category.id_comp]
 
@@ -453,7 +454,7 @@ closed subscheme of an integral normal affine scheme with separably closed funct
 section. -/
 @[stacks 09ZA "section"]
 theorem exists_section_of_surjective_finite_etale
-    (X : Scheme.{u}) [IsAffine X] [IsIntegral X] [IsNormal X]
+    (X : Scheme.{u}) [IsAffine X] [AlgebraicGeometry.IsIntegral X] [IsNormal X]
     [IsSepClosed X.functionField]
     (Z : Scheme.{u}) (i : Z ⟶ X) [IsClosedImmersion i]
     (V : Scheme.{u}) [IsAffine V] (f : V ⟶ Z)
@@ -516,7 +517,7 @@ theorem exists_section_of_surjective_finite_etale
     exact (Scheme.homeoOfIso e.symm).isClosedMap _ hSigma
   have : UniversallyClosed f := inferInstance
   have hjfactor (a : Fin n) : m a ≫ f = j a := by
-    have he' : e.inv ≫ f = Sigma.desc j := by
+    have he' : e.inv ≫ f = Limits.Sigma.desc j := by
       rw [← he]
       simp
     dsimp [m]
@@ -548,7 +549,7 @@ theorem exists_section_of_surjective_finite_etale
   have hOsub (a : Fin n) : O a ≤ (j a).opensRange := by
     intro x hx
     exact hx.1
-  have hOdisj : Pairwise (fun a b => Disjoint (O a) (O b)) := by
+  have hOdisj : _root_.Pairwise (fun a b => Disjoint (O a) (O b)) := by
     intro a b hab
     rw [disjoint_iff, TopologicalSpace.Opens.ext_iff]
     ext x
@@ -578,9 +579,9 @@ theorem exists_section_of_surjective_finite_etale
     obtain ⟨y, hy'⟩ := hcov
     have hval : (j a) y = x := by
       calc
-        (j a) y = (Sigma.desc j) (Sigma.ι U a y) :=
+        (j a) y = (Limits.Sigma.desc j) (Sigma.ι U a y) :=
           (congrArg (fun g : U a ⟶ Z => g y) (Sigma.ι_comp_desc j a)).symm
-        _ = (e.hom ≫ Sigma.desc j) v := by rw [hy']; rfl
+        _ = (e.hom ≫ Limits.Sigma.desc j) v := by rw [hy']; rfl
         _ = f v := congrArg (fun g : V ⟶ Z => g v) he
         _ = x := hv
     exact (TopologicalSpace.Opens.mem_iSup).2 ⟨a, Set.mem_range.mpr ⟨y, hval⟩⟩
@@ -620,14 +621,14 @@ theorem exists_section_of_surjective_finite_etale
     nonempty_isColimit_cofanMk_of (fun a : Fin n => (O a).ι)
       (by simpa only [Scheme.Opens.opensRange_ι] using hOcover)
       (by simpa only [Scheme.Opens.opensRange_ι] using hOdisj)
-  have : IsIso (Sigma.desc (fun a : Fin n => (O a).ι)) :=
+  have : IsIso (Limits.Sigma.desc (fun a : Fin n => (O a).ι)) :=
     (Cofan.nonempty_isColimit_iff_isIso_sigmaDesc
       (Cofan.mk Z (fun a : Fin n => (O a).ι))).mp hcol
   let eO : Z ≅ ∐ fun a : Fin n => (O a).toScheme :=
-    (asIso (Sigma.desc (fun a : Fin n => (O a).ι))).symm
-  have heO : eO.hom ≫ Sigma.desc (fun a : Fin n => (O a).ι) = 𝟙 Z := eO.hom_inv_id
-  refine ⟨eO.hom ≫ Sigma.desc t, ?_⟩
-  have hdesc : Sigma.desc t ≫ f = Sigma.desc (fun a : Fin n => (O a).ι) := by
+    (asIso (Limits.Sigma.desc (fun a : Fin n => (O a).ι))).symm
+  have heO : eO.hom ≫ Limits.Sigma.desc (fun a : Fin n => (O a).ι) = 𝟙 Z := eO.hom_inv_id
+  refine ⟨eO.hom ≫ Limits.Sigma.desc t, ?_⟩
+  have hdesc : Limits.Sigma.desc t ≫ f = Limits.Sigma.desc (fun a : Fin n => (O a).ι) := by
     apply Sigma.hom_ext
     intro a
     rw [← Category.assoc, Sigma.ι_comp_desc, Sigma.ι_comp_desc]
@@ -807,7 +808,7 @@ private theorem surjective_hom_of_sheafifiedYonedaIso
     (U : SmallEtale B Z hZ) (P : Sheaf (SmallEtale.topology B Z hZ) (Type (u + 1)))
     (hP : ∀ V : SmallEtale B Z hZ, ∃ S ∈ SmallEtale.topology B Z hZ V,
       ∀ ⦃W : SmallEtale B Z hZ⦄ ⦃g : W ⟶ V⦄, S g → Nonempty (P.obj.obj (op W)))
-    (e : P ≅ (Sheaf.sheafifiedYoneda (SmallEtale.topology B Z hZ)).obj U) :
+    (e : P ≅ (CategoryTheory.Sheaf.sheafifiedYoneda (SmallEtale.topology B Z hZ)).obj U) :
     Surjective (B.inclusion.map U.obj.hom) := by
   classical
   obtain ⟨S, hS, hne⟩ := hP (SmallEtale.final B Z hZ)
@@ -848,7 +849,7 @@ hypothesis is now a theorem of this library, reached through
 `Stacks.EtaleCohomology.isFiniteLocallyConstant_iff_finiteEtaleRepresentable`. -/
 theorem subsingleton_smallEtaleH1_constantSheaf
     (B : BigEtaleSite.{u})
-    (X : Scheme.{u}) [IsAffine X] [IsIntegral X] [IsNormal X]
+    (X : Scheme.{u}) [IsAffine X] [AlgebraicGeometry.IsIntegral X] [IsNormal X]
     [IsSepClosed X.functionField]
     (Z : Scheme.{u}) (i : Z ⟶ X) [IsClosedImmersion i] (hZ : B.Contains Z)
     (M : AddCommGrpCat.{u + 1}) [Finite M]
@@ -879,8 +880,8 @@ theorem subsingleton_smallEtaleH1_constantSheaf
     ((SmallEtale.toScheme B Z hZ).obj U) (B.inclusion.map U.obj.hom)
   exact nonempty_globalSections_of_isTrivial F.val
     (PseudoTorsor.isTrivial_of_terminal_section (SmallEtale.finalIsTerminal B Z hZ) F.val
-      (Sheaf.sectionEquiv (SmallEtale.topology B Z hZ)
-        ((Sheaf.sheafifiedYoneda (SmallEtale.topology B Z hZ)).map
+      (CategoryTheory.Sheaf.sectionEquiv (SmallEtale.topology B Z hZ)
+        ((CategoryTheory.Sheaf.sheafifiedYoneda (SmallEtale.topology B Z hZ)).map
           (homFinalOfSection B Z hZ U s hs) ≫ e.inv)))
 
 /-- **Stacks Project, Tag 09ZB.** The first cohomology of the small étale site of a closed
@@ -896,7 +897,7 @@ separably closed function field. -/
 @[stacks 09ZB]
 theorem subsingleton_smallEtaleH1_constantSheaf'
     (B : BigEtaleSite.{u})
-    (X : Scheme.{u}) [IsAffine X] [IsIntegral X] [IsNormal X]
+    (X : Scheme.{u}) [IsAffine X] [AlgebraicGeometry.IsIntegral X] [IsNormal X]
     [IsSepClosed X.functionField]
     (Z : Scheme.{u}) (i : Z ⟶ X) [IsClosedImmersion i] (hZ : B.Contains Z)
     (M : AddCommGrpCat.{u + 1}) [Finite M]
@@ -911,7 +912,7 @@ end FirstCohomology
 
 section HigherCohomology
 
-open IsLocalRing
+open _root_.IsLocalRing
 
 universe w
 
@@ -963,7 +964,7 @@ private theorem strictlyHenselianLocalRing_of_surjective
 /-- **Every local ring of a closed subscheme of an integral normal scheme with separably closed
 function field is strictly henselian.** The local rings of the ambient scheme are strictly
 henselian, and the stalk maps of a closed immersion are surjective local homomorphisms. -/
-theorem stalk_strictlyHenselian_of_isClosedImmersion {X Z : Scheme.{u}} [IsIntegral X]
+theorem stalk_strictlyHenselian_of_isClosedImmersion {X Z : Scheme.{u}} [AlgebraicGeometry.IsIntegral X]
     [IsNormal X] [IsSepClosed X.functionField] (i : Z ⟶ X) [IsClosedImmersion i] (z : Z) :
     StrictlyHenselianLocalRing (Z.presheaf.stalk z) := by
   have : StrictlyHenselianLocalRing (X.presheaf.stalk (i z)) := stalk_strictlyHenselian X (i z)
@@ -975,8 +976,8 @@ theorem stalk_strictlyHenselian_of_isClosedImmersion {X Z : Scheme.{u}} [IsInteg
 separably closed function field: an open immersion carries the generic point to the generic
 point and is an isomorphism on stalks, and the function field is the stalk at the generic
 point. -/
-private theorem isSepClosed_functionField_of_isOpenImmersion {X Y : Scheme.{u}} [IsIntegral X]
-    [IsIntegral Y] [IsSepClosed Y.functionField] (j : X ⟶ Y) [IsOpenImmersion j] :
+private theorem isSepClosed_functionField_of_isOpenImmersion {X Y : Scheme.{u}} [AlgebraicGeometry.IsIntegral X]
+    [AlgebraicGeometry.IsIntegral Y] [IsSepClosed Y.functionField] (j : X ⟶ Y) [IsOpenImmersion j] :
     IsSepClosed X.functionField := by
   have hη : j (genericPoint X) = genericPoint Y := genericPoint_eq_of_isOpenImmersion j
   have e : X.functionField ≅ Y.functionField :=
@@ -1012,7 +1013,7 @@ hypothesis is now a theorem of this library, reached through
 `Stacks.EtaleCohomology.isFiniteLocallyConstant_iff_finiteEtaleRepresentable`. -/
 theorem subsingleton_smallEtaleH_constantSheaf
     (B : BigEtaleSite.{u})
-    (X : Scheme.{u}) [IsAffine X] [IsIntegral X] [IsNormal X]
+    (X : Scheme.{u}) [IsAffine X] [AlgebraicGeometry.IsIntegral X] [IsNormal X]
     [IsSepClosed X.functionField]
     (Z : Scheme.{u}) (i : Z ⟶ X) [IsClosedImmersion i] (hZ : B.Contains Z)
     (M : AddCommGrpCat.{u + 1}) [Finite M]
@@ -1050,7 +1051,7 @@ theorem subsingleton_smallEtaleH_constantSheaf
       have hXne : Nonempty (X.basicOpen g).toScheme :=
         ⟨i.resLE (X.basicOpen g) (Z.basicOpen b) hle hne.some⟩
       have : IsAffine (X.basicOpen g).toScheme := (isAffineOpen_top X).basicOpen g
-      have : IsIntegral (X.basicOpen g).toScheme :=
+      have : AlgebraicGeometry.IsIntegral (X.basicOpen g).toScheme :=
         isIntegral_of_isOpenImmersion (X.basicOpen g).ι
       have : IsNormal (X.basicOpen g).toScheme := isNormal_open (X.basicOpen g)
       have : IsSepClosed (X.basicOpen g).toScheme.functionField :=
@@ -1083,7 +1084,7 @@ passage to all positive degrees is the vanishing criterion of Stacks 0GY0. -/
 @[stacks 09ZC]
 theorem subsingleton_smallEtaleH_constantSheaf'
     (B : BigEtaleSite.{u})
-    (X : Scheme.{u}) [IsAffine X] [IsIntegral X] [IsNormal X]
+    (X : Scheme.{u}) [IsAffine X] [AlgebraicGeometry.IsIntegral X] [IsNormal X]
     [IsSepClosed X.functionField]
     (Z : Scheme.{u}) (i : Z ⟶ X) [IsClosedImmersion i] (hZ : B.Contains Z)
     (M : AddCommGrpCat.{u + 1}) [Finite M]
@@ -1100,3 +1101,4 @@ end HigherCohomology
 end AlgebraicGeometry
 
 end
+end Stacks

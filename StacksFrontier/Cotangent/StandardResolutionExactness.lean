@@ -60,13 +60,15 @@ criterion, and the tags it rests on are carried by
 * [Stacks Project, Tag 08PM](https://stacks.math.columbia.edu/tag/08PM)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory Opposite Simplicial AlgebraicTopology
+open _root_.CategoryTheory Opposite Simplicial _root_.AlgebraicTopology
 
 universe u v
 
 namespace CommAlgCat
+open scoped _root_.CommAlgCat
 
 variable (A : Type u) [CommRing A] (B : CommAlgCat.{max u v} A)
 
@@ -174,3 +176,4 @@ theorem standardResolution_exists_of_delta_sub_delta_eq_zero
 end CommAlgCat
 
 end
+end Stacks

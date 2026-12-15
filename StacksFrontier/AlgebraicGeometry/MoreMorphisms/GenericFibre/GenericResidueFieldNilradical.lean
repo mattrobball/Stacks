@@ -46,6 +46,7 @@ along `Ideal.quotEquivOfEq`, so `IsFractionRing` transports with
 * [Stacks Project, Tag 0G4F](https://stacks.math.columbia.edu/tag/0G4F)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
 open CategoryTheory TopologicalSpace
@@ -63,8 +64,9 @@ theorem PrimeSpectrum.isGenericPoint_iff_asIdeal_eq_nilradical {R : Type u} [Com
   exact ⟨fun h => le_antisymm h (nilradical_le_prime _), fun h => h.le⟩
 
 namespace AlgebraicGeometry.IsAffineOpen
+open scoped _root_.AlgebraicGeometry _root_.AlgebraicGeometry.IsAffineOpen
 
-variable {X : Scheme.{u}} [IrreducibleSpace X] {U : X.Opens} (hU : IsAffineOpen U)
+variable {X : AlgebraicGeometry.Scheme.{u}} [IrreducibleSpace X] {U : X.Opens} (hU : AlgebraicGeometry.IsAffineOpen U)
   (hx : genericPoint X ∈ U)
 
 /-- **On an affine open containing the generic point of an irreducible scheme the corresponding
@@ -73,16 +75,16 @@ generic point, and the prime corresponding to `ξ` is its unique preimage. -/
 theorem primeIdealOf_genericPoint_eq_nilradical :
     (hU.primeIdealOf ⟨genericPoint X, hx⟩).asIdeal = nilradical Γ(X, U) := by
   have : Nonempty U := ⟨⟨genericPoint X, hx⟩⟩
-  have : IrreducibleSpace U.toScheme := (Scheme.Hom.isOpenEmbedding U.ι).irreducibleSpace
-  have : IsAffine U.toScheme := hU
-  have hirr : IrreducibleSpace (Spec Γ(X, U)) :=
-    (Scheme.homeoOfIso hU.isoSpec).irreducibleSpace_iff.mp ‹IrreducibleSpace U.toScheme›
+  have : IrreducibleSpace U.toScheme := (AlgebraicGeometry.Scheme.Hom.isOpenEmbedding U.ι).irreducibleSpace
+  have : AlgebraicGeometry.IsAffine U.toScheme := hU
+  have hirr : IrreducibleSpace (AlgebraicGeometry.Spec Γ(X, U)) :=
+    (AlgebraicGeometry.Scheme.homeoOfIso hU.isoSpec).irreducibleSpace_iff.mp ‹IrreducibleSpace U.toScheme›
   have : IrreducibleSpace (PrimeSpectrum Γ(X, U)) := by convert! hirr
   have := hirr
-  have heq : hU.primeIdealOf ⟨genericPoint X, hx⟩ = genericPoint (Spec Γ(X, U)) :=
-    (Scheme.Hom.isOpenEmbedding hU.fromSpec).injective
+  have heq : hU.primeIdealOf ⟨genericPoint X, hx⟩ = genericPoint (AlgebraicGeometry.Spec Γ(X, U)) :=
+    (AlgebraicGeometry.Scheme.Hom.isOpenEmbedding hU.fromSpec).injective
       ((hU.fromSpec_primeIdealOf ⟨genericPoint X, hx⟩).trans
-        (genericPoint_eq_of_isOpenImmersion hU.fromSpec).symm)
+        (AlgebraicGeometry.genericPoint_eq_of_isOpenImmersion hU.fromSpec).symm)
   rw [heq]
   exact (PrimeSpectrum.isGenericPoint_iff_asIdeal_eq_nilradical _).mp (genericPoint_spec _)
 
@@ -101,11 +103,11 @@ theorem exists_isFractionRing_residueField_genericPoint :
         ∀ a : Γ(X, U),
           algebraMap (Γ(X, U) ⧸ nilradical Γ(X, U)) (X.residueField (genericPoint X))
               (Ideal.Quotient.mk _ a) = X.evaluation U (genericPoint X) hx a := by
-  let := hU.residueFieldQuotientAlgebra (genericPoint X) hx
-  have hfr := hU.isFractionRing_residueField (genericPoint X) hx
+  let := (residueFieldQuotientAlgebra hU (genericPoint X) hx)
+  have hfr := (isFractionRing_residueField hU (genericPoint X) hx)
   let e : (Γ(X, U) ⧸ (hU.primeIdealOf ⟨genericPoint X, hx⟩).asIdeal) ≃+*
       (Γ(X, U) ⧸ nilradical Γ(X, U)) :=
-    Ideal.quotEquivOfEq (hU.primeIdealOf_genericPoint_eq_nilradical hx)
+    Ideal.quotEquivOfEq ((IsAffineOpen.primeIdealOf_genericPoint_eq_nilradical hU hx))
   refine ⟨((algebraMap (Γ(X, U) ⧸ (hU.primeIdealOf ⟨genericPoint X, hx⟩).asIdeal)
       (X.residueField (genericPoint X))).comp e.symm.toRingHom).toAlgebra,
     (IsFractionRing.isFractionRing_iff_of_base_ringEquiv
@@ -113,8 +115,9 @@ theorem exists_isFractionRing_residueField_genericPoint :
   change algebraMap (Γ(X, U) ⧸ (hU.primeIdealOf ⟨genericPoint X, hx⟩).asIdeal)
       (X.residueField (genericPoint X)) (e.symm (Ideal.Quotient.mk _ a)) = _
   rw [show e.symm (Ideal.Quotient.mk (nilradical Γ(X, U)) a) = Ideal.Quotient.mk _ a from rfl]
-  exact hU.algebraMap_residueFieldQuotientAlgebra_mk (genericPoint X) hx a
+  exact (algebraMap_residueFieldQuotientAlgebra_mk hU (genericPoint X) hx a)
 
 end AlgebraicGeometry.IsAffineOpen
 
 end
+end Stacks

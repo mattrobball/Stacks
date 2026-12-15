@@ -32,17 +32,19 @@ comparison map is an isomorphism along every arrow between flat objects.
 * [Stacks Project, Tag 07B1](https://stacks.math.columbia.edu/tag/07B1)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite Stacks.PresheafOfModules
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite Stacks.PresheafOfModules
 
 universe u v w m
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 variable (B : BigFppfSite.{u}) (E : BigEtaleSite.{u}) (h : E.cutoff = B.cutoff)
-  (S : Scheme.{u}) (hS : B.Contains S)
-  {𝒳 : Type v} [Category.{w} 𝒳] (p : 𝒳 ⥤ BigFppfOver B S hS) (hp : p.IsFiberedInGroupoids)
+  (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
+  {𝒳 : Type v} [Category.{w} 𝒳] (p : 𝒳 ⥤ BigFppfOver B S hS) (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p))
 
 /-- The arrow `ι_T : x_T ⟶ x` from the image of an object `T` of the small étale site of the
 scheme below `x` under the index functor of Stacks 06W1 to `x`. -/
@@ -79,7 +81,7 @@ theorem etaleIndex_map_etaleIndexArrow (x : 𝒳)
 /-- The arrow `ι_T` lies over an étale morphism of schemes. -/
 theorem etale_etaleIndexArrow (x : 𝒳)
     (T : SmallEtale E (p.obj x).left.obj (contains_base B E h S hS p x)) :
-    Etale (B.inclusion.map (p.map (etaleIndexArrow B E h S hS p hp x T)).left) := by
+    AlgebraicGeometry.Etale (B.inclusion.map (p.map (etaleIndexArrow B E h S hS p hp x T)).left) := by
   rw [inclusion_map_etaleIndexArrow]
   infer_instance
 
@@ -99,9 +101,9 @@ include hF
 /-- Along an arrow lying over a flat morphism of affine schemes a module in the faithful
 `LQCoh^fbc` is cartesian. -/
 theorem bijective_restrictionBaseChange_of_flat_freeModuleUniverse {a b : 𝒳} (ψ : a ⟶ b)
-    (hψ : Flat (B.inclusion.map (p.map ψ).left))
-    (ha : IsAffine ((p ⋙ BigFppfOver.toScheme B S hS).obj a))
-    (hb : IsAffine ((p ⋙ BigFppfOver.toScheme B S hS).obj b)) :
+    (hψ : AlgebraicGeometry.Flat (B.inclusion.map (p.map ψ).left))
+    (ha : AlgebraicGeometry.IsAffine ((p ⋙ BigFppfOver.toScheme B S hS).obj a))
+    (hb : AlgebraicGeometry.IsAffine ((p ⋙ BigFppfOver.toScheme B S hS).obj b)) :
     Function.Bijective (restrictionBaseChange.{v, w, u, max (u + 1) v w m}
       (R := (structureSheaf B S hS p hp (etaleTopology B) (etaleTopology_le_topology B)).obj)
       F ψ.op) :=
@@ -114,15 +116,15 @@ over flat morphisms, the module is cartesian along `ι_V ≫ κ ≫ φ` for ever
 mapping to the base change along `χ` of an affine chart `U` of the source of `π₁`. -/
 private theorem bijective_restrictionBaseChange_etaleIndexArrow_comp_of_factorization
     {z z' x y : 𝒳} (φ : z ⟶ y) (κ : z' ⟶ z) (χ : z' ⟶ x) (π₁ : x ⟶ z) (π₂ : x ⟶ y)
-    (hκ : Etale (B.inclusion.map (p.map κ).left))
-    (hπ₁ : Flat (B.inclusion.map (p.map π₁).left)) (hπ₂ : Flat (B.inclusion.map (p.map π₂).left))
+    (hκ : AlgebraicGeometry.Etale (B.inclusion.map (p.map κ).left))
+    (hπ₁ : AlgebraicGeometry.Flat (B.inclusion.map (p.map π₁).left)) (hπ₂ : AlgebraicGeometry.Flat (B.inclusion.map (p.map π₂).left))
     (h₁ : χ ≫ π₁ = κ) (h₂ : χ ≫ π₂ = κ ≫ φ)
-    (hz : IsAffine ((p ⋙ BigFppfOver.toScheme B S hS).obj z))
-    (hy : IsAffine ((p ⋙ BigFppfOver.toScheme B S hS).obj y))
+    (hz : AlgebraicGeometry.IsAffine ((p ⋙ BigFppfOver.toScheme B S hS).obj z))
+    (hy : AlgebraicGeometry.IsAffine ((p ⋙ BigFppfOver.toScheme B S hS).obj y))
     (U : SmallEtale E (p.obj x).left.obj (contains_base B E h S hS p x))
-    (hU : IsAffine ((SmallEtale.toScheme E _ _).obj U))
+    (hU : AlgebraicGeometry.IsAffine ((SmallEtale.toScheme E _ _).obj U))
     (V : SmallEtale E (p.obj z').left.obj (contains_base B E h S hS p z'))
-    (hV : IsAffine ((SmallEtale.toScheme E _ _).obj V))
+    (hV : AlgebraicGeometry.IsAffine ((SmallEtale.toScheme E _ _).obj V))
     (kV : V ⟶ (smallEtaleBaseChange E (smallEtaleBaseMorphism B E h S hS p χ)).obj U) :
     Function.Bijective (restrictionBaseChange.{v, w, u, max (u + 1) v w m}
       (R := (structureSheaf B S hS p hp (etaleTopology B) (etaleTopology_le_topology B)).obj)
@@ -146,19 +148,19 @@ private theorem bijective_restrictionBaseChange_etaleIndexArrow_comp_of_factoriz
     rw [ha, ← h₁]
     simp only [Category.assoc]
     rw [reassoc_of% hfac']
-  have hVa : IsAffine ((p ⋙ BigFppfOver.toScheme B S hS).obj
+  have hVa : AlgebraicGeometry.IsAffine ((p ⋙ BigFppfOver.toScheme B S hS).obj
       ((etaleIndex B E h S hS p hp z').obj V)) := isAffine_etaleIndex_obj B E h S hS p hp z' V hV
-  have hUa : IsAffine ((p ⋙ BigFppfOver.toScheme B S hS).obj
+  have hUa : AlgebraicGeometry.IsAffine ((p ⋙ BigFppfOver.toScheme B S hS).obj
       ((etaleIndex B E h S hS p hp x).obj U)) := isAffine_etaleIndex_obj B E h S hS p hp x U hU
   have hιU := etale_etaleIndexArrow B E h S hS p hp x U
   have hιV := etale_etaleIndexArrow B E h S hS p hp z' V
-  have hfl₂ : Flat (B.inclusion.map (p.map (ιU ≫ π₂)).left) := by
+  have hfl₂ : AlgebraicGeometry.Flat (B.inclusion.map (p.map (ιU ≫ π₂)).left) := by
     rw [inclusion_map_comp_left]
     infer_instance
-  have hfl₁ : Flat (B.inclusion.map (p.map (ιU ≫ π₁)).left) := by
+  have hfl₁ : AlgebraicGeometry.Flat (B.inclusion.map (p.map (ιU ≫ π₁)).left) := by
     rw [inclusion_map_comp_left]
     infer_instance
-  have het : Etale (B.inclusion.map (p.map (ιV ≫ κ)).left) := by
+  have het : AlgebraicGeometry.Etale (B.inclusion.map (p.map (ιV ≫ κ)).left) := by
     rw [inclusion_map_comp_left]
     infer_instance
   have hβ₂ := bijective_restrictionBaseChange_of_flat_freeModuleUniverse.{u, v, w, m}
@@ -186,14 +188,14 @@ as `χ ≫ π₂` with `χ ≫ π₁ = κ` and `π₁`, `π₂` lying over flat 
 along `ι ≫ κ ≫ φ` for the arrows `ι` from small étale charts over affine schemes. -/
 theorem exists_isAffine_bijective_restrictionBaseChange_of_factorization
     {z z' x y : 𝒳} (φ : z ⟶ y) (κ : z' ⟶ z) (χ : z' ⟶ x) (π₁ : x ⟶ z) (π₂ : x ⟶ y)
-    (hκ : Etale (B.inclusion.map (p.map κ).left))
-    (hπ₁ : Flat (B.inclusion.map (p.map π₁).left)) (hπ₂ : Flat (B.inclusion.map (p.map π₂).left))
+    (hκ : AlgebraicGeometry.Etale (B.inclusion.map (p.map κ).left))
+    (hπ₁ : AlgebraicGeometry.Flat (B.inclusion.map (p.map π₁).left)) (hπ₂ : AlgebraicGeometry.Flat (B.inclusion.map (p.map π₂).left))
     (h₁ : χ ≫ π₁ = κ) (h₂ : χ ≫ π₂ = κ ≫ φ)
-    (hz : IsAffine ((p ⋙ BigFppfOver.toScheme B S hS).obj z))
-    (hy : IsAffine ((p ⋙ BigFppfOver.toScheme B S hS).obj y))
+    (hz : AlgebraicGeometry.IsAffine ((p ⋙ BigFppfOver.toScheme B S hS).obj z))
+    (hy : AlgebraicGeometry.IsAffine ((p ⋙ BigFppfOver.toScheme B S hS).obj y))
     (s : B.inclusion.obj (p.obj z').left) :
     ∃ V : SmallEtale E (p.obj z').left.obj (contains_base B E h S hS p z'),
-      IsAffine ((SmallEtale.toScheme E _ _).obj V) ∧
+      AlgebraicGeometry.IsAffine ((SmallEtale.toScheme E _ _).obj V) ∧
         s ∈ Set.range (E.inclusion.map V.obj.hom) ∧
         Function.Bijective (restrictionBaseChange.{v, w, u, max (u + 1) v w m}
           (R := (structureSheaf B S hS p hp (etaleTopology B) (etaleTopology_le_topology B)).obj)
@@ -220,16 +222,16 @@ theorem exists_isAffine_bijective_restrictionBaseChange_of_factorization
   change _ ≫ 𝟙 _ = _ at hw
   rw [Category.comp_id] at hw
   have e1 : (SmallEtale.toScheme E _ _).map c₂ ((SmallEtale.toScheme E _ _).map c₁ r₂) = r₁ := by
-    rw [← Scheme.Hom.comp_apply, ← Functor.map_comp]
+    rw [← AlgebraicGeometry.Scheme.Hom.comp_apply, ← Functor.map_comp]
     exact hr₂
   have e2 : (SmallEtale.toScheme E _ _).map (c₂ ≫ (hZ ≫ b.map (k₁ ≫ k₂)) ≫ eT.hom)
       ((SmallEtale.toScheme E _ _).map c₁ r₂) =
       (SmallEtale.toScheme E _ _).map eT.hom ((SmallEtale.toScheme E _ _).map eT.inv s') := by
-    rw [Functor.map_comp, Scheme.Hom.comp_apply, e1, Functor.map_comp, Scheme.Hom.comp_apply,
+    rw [Functor.map_comp, AlgebraicGeometry.Scheme.Hom.comp_apply, e1, Functor.map_comp, AlgebraicGeometry.Scheme.Hom.comp_apply,
       hr₁]
   have e3 : (SmallEtale.toScheme E _ _).map eT.hom ((SmallEtale.toScheme E _ _).map eT.inv s') =
       s' := by
-    rw [← Scheme.Hom.comp_apply, ← Functor.map_comp, Iso.inv_hom_id,
+    rw [← AlgebraicGeometry.Scheme.Hom.comp_apply, ← Functor.map_comp, Iso.inv_hom_id,
       CategoryTheory.Functor.map_id]
     rfl
   rw [← hw]
@@ -246,8 +248,8 @@ theorem mem_range_etaleIndexArrow_comp {x x' : 𝒳}
   obtain ⟨r, rfl⟩ := hs
   refine ⟨(etaleIndexIso B E h S hS p hp x T).inv r, ?_⟩
   rw [Functor.map_comp, Over.comp_left, Functor.map_comp, inclusion_map_etaleIndexArrow]
-  simp only [Scheme.Hom.comp_apply]
-  rw [← Scheme.Hom.comp_apply (etaleIndexIso B E h S hS p hp x T).inv, Iso.inv_hom_id]
+  simp only [AlgebraicGeometry.Scheme.Hom.comp_apply]
+  rw [← AlgebraicGeometry.Scheme.Hom.comp_apply (etaleIndexIso B E h S hS p hp x T).inv, Iso.inv_hom_id]
   rfl
 
 /-- **Cartesianness descends along a finite étale covering of an affine source**: if
@@ -255,10 +257,10 @@ theorem mem_range_etaleIndexArrow_comp {x x' : 𝒳}
 the scheme below `z`, and the module is cartesian along each `v_k ⟶ z ⟶ y`, it is cartesian along
 `z ⟶ y`. -/
 theorem bijective_restrictionBaseChange_of_etale_cover {z y : 𝒳} (φ : z ⟶ y)
-    (hza : IsAffine ((p ⋙ BigFppfOver.toScheme B S hS).obj z))
+    (hza : AlgebraicGeometry.IsAffine ((p ⋙ BigFppfOver.toScheme B S hS).obj z))
     {ι : Type*} [Finite ι] (v : ι → 𝒳) (a : ∀ k, v k ⟶ z)
-    (ha : ∀ k, Etale (B.inclusion.map (p.map (a k)).left))
-    (hva : ∀ k, IsAffine ((p ⋙ BigFppfOver.toScheme B S hS).obj (v k)))
+    (ha : ∀ k, AlgebraicGeometry.Etale (B.inclusion.map (p.map (a k)).left))
+    (hva : ∀ k, AlgebraicGeometry.IsAffine ((p ⋙ BigFppfOver.toScheme B S hS).obj (v k)))
     (hcov : ∀ t : B.inclusion.obj (p.obj z).left,
       ∃ k, t ∈ Set.range (B.inclusion.map (p.map (a k)).left))
     (hβ : ∀ k, Function.Bijective (restrictionBaseChange.{v, w, u, max (u + 1) v w m}
@@ -267,9 +269,9 @@ theorem bijective_restrictionBaseChange_of_etale_cover {z y : 𝒳} (φ : z ⟶ 
     Function.Bijective (restrictionBaseChange.{v, w, u, max (u + 1) v w m}
       (R := (structureSheaf B S hS p hp (etaleTopology B) (etaleTopology_le_topology B)).obj)
       F φ.op) := by
-  have hva' : ∀ k, IsAffine (B.inclusion.obj (p.obj (v k)).left) := hva
-  have hza' : IsAffine (B.inclusion.obj (p.obj z).left) := hza
-  have hfl : ∀ k, Flat (B.inclusion.map (p.map (a k)).left) := fun k => by
+  have hva' : ∀ k, AlgebraicGeometry.IsAffine (B.inclusion.obj (p.obj (v k)).left) := hva
+  have hza' : AlgebraicGeometry.IsAffine (B.inclusion.obj (p.obj z).left) := hza
+  have hfl : ∀ k, AlgebraicGeometry.Flat (B.inclusion.map (p.map (a k)).left) := fun k => by
     have := ha k
     infer_instance
   have hff := Scheme.faithfullyFlat_pi_appTop (fun k => B.inclusion.obj (p.obj (v k)).left)
@@ -291,10 +293,10 @@ theorem bijective_restrictionBaseChange_of_etale_cover {z y : 𝒳} (φ : z ⟶ 
 is in the image of an arrow `a : x ⟶ z` lying over an étale morphism of affine schemes along whose
 composite `a ≫ φ` the module is cartesian, it is cartesian along `φ : z ⟶ y`. -/
 private theorem bijective_restrictionBaseChange_of_etale_locally {z y : 𝒳} (φ : z ⟶ y)
-    (hza : IsAffine ((p ⋙ BigFppfOver.toScheme B S hS).obj z))
+    (hza : AlgebraicGeometry.IsAffine ((p ⋙ BigFppfOver.toScheme B S hS).obj z))
     (hloc : ∀ t : B.inclusion.obj (p.obj z).left, ∃ (x : 𝒳) (a : x ⟶ z),
-      Etale (B.inclusion.map (p.map a).left) ∧
-        IsAffine ((p ⋙ BigFppfOver.toScheme B S hS).obj x) ∧
+      AlgebraicGeometry.Etale (B.inclusion.map (p.map a).left) ∧
+        AlgebraicGeometry.IsAffine ((p ⋙ BigFppfOver.toScheme B S hS).obj x) ∧
         t ∈ Set.range (B.inclusion.map (p.map a).left) ∧
         Function.Bijective (restrictionBaseChange.{v, w, u, max (u + 1) v w m}
           (R := (structureSheaf B S hS p hp (etaleTopology B) (etaleTopology_le_topology B)).obj)
@@ -307,7 +309,7 @@ private theorem bijective_restrictionBaseChange_of_etale_locally {z y : 𝒳} (�
     have := ha t
     (B.inclusion.map (p.map (a t)).left).isOpenMap.isOpen_range
   have : CompactSpace (B.inclusion.obj (p.obj z).left) := by
-    have : IsAffine (B.inclusion.obj (p.obj z).left) := hza
+    have : AlgebraicGeometry.IsAffine (B.inclusion.obj (p.obj z).left) := hza
     infer_instance
   obtain ⟨ts, hts⟩ := isCompact_univ.elim_finite_subcover
     (fun t => Set.range (B.inclusion.map (p.map (a t)).left)) hopen
@@ -321,9 +323,10 @@ private theorem bijective_restrictionBaseChange_of_etale_locally {z y : 𝒳} (�
 end AlgebraicGeometry.Stack
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 variable (B : BigFppfSite.{u}) (E : BigEtaleSite.{u}) (h : E.cutoff = B.cutoff)
-  (S : Scheme.{u}) (hS : B.Contains S) (𝒳 : AlgebraicStacks.{u, w} B S hS)
+  (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S) (𝒳 : AlgebraicStacks.{u, w} B S hS)
 
 /-- **A module in the faithful `LQCoh^fbc(𝒪_𝒳)` is cartesian along every arrow between flat
 objects of an algebraic stack lying over affine schemes**, at module universe `u + 1`.
@@ -338,8 +341,8 @@ theorem bijective_restrictionBaseChange_of_flatObject
     (hF : IsLocallyQuasicoherentWithSheafFlatBaseChange.{u, u + 1, u, u + 1}
       B E h S hS 𝒳.val.val.p 𝒳.val.isFiberedInGroupoids F)
     {z y : 𝒳.val.val.obj} (hz : flatObject B S hS 𝒳.val z) (hy : flatObject B S hS 𝒳.val y)
-    (φ : z ⟶ y) (hza : IsAffine ((𝒳.val.val.p ⋙ BigFppfOver.toScheme B S hS).obj z))
-    (hya : IsAffine ((𝒳.val.val.p ⋙ BigFppfOver.toScheme B S hS).obj y)) :
+    (φ : z ⟶ y) (hza : AlgebraicGeometry.IsAffine ((𝒳.val.val.p ⋙ BigFppfOver.toScheme B S hS).obj z))
+    (hya : AlgebraicGeometry.IsAffine ((𝒳.val.val.p ⋙ BigFppfOver.toScheme B S hS).obj y)) :
     Function.Bijective (restrictionBaseChange.{u + 1, u, u, u + 1}
       (R := (structureSheaf B S hS 𝒳.val.val.p 𝒳.val.isFiberedInGroupoids (etaleTopology B)
         (etaleTopology_le_topology B)).obj) F φ.op) := by
@@ -356,7 +359,7 @@ theorem bijective_restrictionBaseChange_of_flatObject
     have := hk i
     rw [IsHomLift.fac' p (k i) (κ i)]
     simp [k]
-  have hetale : ∀ i, Etale (B.inclusion.map (p.map (κ i)).left) := fun i => by
+  have hetale : ∀ i, AlgebraicGeometry.Etale (B.inclusion.map (p.map (κ i)).left) := fun i => by
     rw [hκe i]
     have := he i
     simp only [Over.eqToHom_left, eqToHom_map]
@@ -370,7 +373,7 @@ theorem bijective_restrictionBaseChange_of_flatObject
     obtain ⟨s', hs'⟩ := (B.inclusion.map
       (eqToHom (IsHomLift.domain_eq p (k i) (κ i))).left).surjective s
     refine ⟨i, s', ?_⟩
-    rw [hκe i, Scheme.Hom.comp_apply, hs', hs]
+    rw [hκe i, AlgebraicGeometry.Scheme.Hom.comp_apply, hs', hs]
   refine bijective_restrictionBaseChange_of_etale_locally.{u, u + 1, u, u} B E h S hS p hfib F hF φ
     hza fun t => ?_
   obtain ⟨i, s, rfl⟩ := hcov t
@@ -390,3 +393,4 @@ theorem bijective_restrictionBaseChange_of_flatObject
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

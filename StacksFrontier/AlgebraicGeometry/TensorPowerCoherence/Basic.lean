@@ -154,7 +154,7 @@ theorem powSuccIso_natural
 `n = m` of exponents is the isomorphism `eqToIso` induced by that equality. -/
 theorem tensorPowerReindex_eq_eqToIso
     (L : SheafOfModules.{w} (Stacks.SheafOfModules.TensorSheafification.structureSheaf O hO))
-    [_root_.AlgebraicGeometry.SheafOfModules.IsInvertible O hO L] {n m : ℤ} (h : n = m) :
+    [AlgebraicGeometry.SheafOfModules.IsInvertible O hO L] {n m : ℤ} (h : n = m) :
     tensorPowerReindex O hO L h = eqToIso (congrArg (tensorPower O hO L) h) := by
   cases h
   rfl
@@ -165,10 +165,10 @@ successor comparison, and respects the unit, associativity and symmetry constrai
 product sheaf. -/
 structure TensorPowerCoherence
     (L : SheafOfModules.{w} (Stacks.SheafOfModules.TensorSheafification.structureSheaf O hO))
-    [_root_.AlgebraicGeometry.SheafOfModules.IsInvertible O hO L] where
+    [AlgebraicGeometry.SheafOfModules.IsInvertible O hO L] where
   /-- Every integer tensor power is again invertible. -/
   isInvertible (n : ℤ) :
-    _root_.AlgebraicGeometry.SheafOfModules.IsInvertible O hO (tensorPower O hO L n)
+    AlgebraicGeometry.SheafOfModules.IsInvertible O hO (tensorPower O hO L n)
   /-- Multiplication of tensor powers adds their exponents. -/
   mulIso (n m : ℤ) :
     (((Stacks.SheafOfModules.Tensor.sheafTensor
@@ -224,7 +224,7 @@ an invertible sheaf of modules `L` carry coherent multiplication data
 @[stacks 01CU "canonical multiplication and coherence"]
 theorem tensorPowerCoherence_exists
     (L : SheafOfModules.{w} (Stacks.SheafOfModules.TensorSheafification.structureSheaf O hO))
-    [_root_.AlgebraicGeometry.SheafOfModules.IsInvertible O hO L] :
+    [AlgebraicGeometry.SheafOfModules.IsInvertible O hO L] :
     Nonempty (TensorPowerCoherence O hO L) := by
   let := sheafTensorMonoidal O hO
   let := sheafTensorSymmetric O hO
@@ -307,7 +307,7 @@ theorem tensorPowerCoherence_exists
       simpa only [Stacks.Monoidal.IntPower.mulAt, Iso.trans_hom, eqToIso_refl, Iso.refl_hom,
         Category.comp_id, Category.assoc] using ha
     mul_comm := ?_ }⟩
-  let : _root_.AlgebraicGeometry.SheafOfModules.IsInvertible O hO (P 1) :=
+  let : AlgebraicGeometry.SheafOfModules.IsInvertible O hO (P 1) :=
     tensorPower_isInvertible O hO L 1
   let : (MonoidalCategory.tensorRight (P 1)).Faithful := by
     change ((Stacks.SheafOfModules.Tensor.sheafTensor.{u, v, w, w, w}
@@ -329,7 +329,7 @@ theorem tensorPowerCoherence_exists
 /-- A choice of coherent multiplication data on the integer tensor powers. -/
 noncomputable def tensorPowerCoherence
     (L : SheafOfModules.{w} (Stacks.SheafOfModules.TensorSheafification.structureSheaf O hO))
-    [_root_.AlgebraicGeometry.SheafOfModules.IsInvertible O hO L] :
+    [AlgebraicGeometry.SheafOfModules.IsInvertible O hO L] :
     TensorPowerCoherence O hO L :=
   Classical.choice (tensorPowerCoherence_exists O hO L)
 

@@ -56,7 +56,7 @@ attribute [local instance] AlgebraicGeometry.IntegralLimitPresentation.indexPreo
   etaleModuleInverseImage_preservesFiniteLimits
 
 /-- The left adjoint sends the adjoint of a monomorphism `L X ⟶ Y` to a monomorphism. -/
-lemma _root_.CategoryTheory.Adjunction.mono_map_homEquiv {C D : Type*} [Category C]
+lemma _root_.Stacks.CategoryTheory.Adjunction.mono_map_homEquiv {C D : Type*} [Category C]
     [Category D] {L : C ⥤ D} {R : D ⥤ C} (adj : L ⊣ R) {X : C} {Y : D} (f : L.obj X ⟶ Y)
     [Mono f] : Mono (L.map (adj.homEquiv _ _ f)) := by
   have : Mono (L.map (adj.homEquiv _ _ f) ≫ adj.counit.app Y) := by
@@ -64,7 +64,7 @@ lemma _root_.CategoryTheory.Adjunction.mono_map_homEquiv {C D : Type*} [Category
   exact mono_of_mono _ (adj.counit.app Y)
 
 /-- A functor sending `ψ` and `kernel.ι ψ` to monomorphisms kills the kernel of `ψ`. -/
-lemma _root_.CategoryTheory.Functor.isZero_obj_kernel_of_mono_map {C D : Type*} [Category C]
+lemma _root_.Stacks.CategoryTheory.Functor.isZero_obj_kernel_of_mono_map {C D : Type*} [Category C]
     [Category D] [HasZeroMorphisms C] [HasZeroMorphisms D] (T : C ⥤ D)
     [T.PreservesZeroMorphisms] {A B : C} (ψ : A ⟶ B) [HasKernel ψ] [Mono (T.map (kernel.ι ψ))]
     [Mono (T.map ψ)] : IsZero (T.obj (kernel ψ)) :=
@@ -76,9 +76,9 @@ variable (Λ : Type (u + 1)) [CommRing Λ]
 /-- On an integral normal scheme `Y` with separably closed function field, every sheaf `G` of
 `Λ`-modules maps to `𝓛_Y(M)`, for `M` the global sections of the pullback of `G` to the generic
 point, by a map which is a monomorphism after pullback to the generic point. -/
-private theorem exists_mono_inverseImage_genericPointInclusion (Y : Scheme.{u}) [IsIntegral Y]
-    [IsNormal Y] [IsSepClosed Y.functionField] (G : EtaleModules.{u, u + 1} Λ Y) :
-    ∃ ψ : G ⟶ smallEtaleLocallyConstantMapsModuleSheaf.{u, u + 1} Λ Y
+private theorem exists_mono_inverseImage_genericPointInclusion (Y : Scheme.{u}) [AlgebraicGeometry.IsIntegral Y]
+    [AlgebraicGeometry.IsNormal Y] [IsSepClosed Y.functionField] (G : EtaleModules.{u, u + 1} Λ Y) :
+    ∃ ψ : G ⟶ AlgebraicGeometry.smallEtaleLocallyConstantMapsModuleSheaf.{u, u + 1} Λ Y
         ((etaleModuleGlobalSections.{u, u + 1} Λ (Spec (.of Y.functionField))).obj
           ((etaleModuleInverseImage.{u, u + 1} Λ (genericPointInclusion Y)).obj G)),
       Mono ((etaleModuleInverseImage.{u, u + 1} Λ (genericPointInclusion Y)).map ψ) := by
@@ -90,13 +90,13 @@ private theorem exists_mono_inverseImage_genericPointInclusion (Y : Scheme.{u}) 
   let α : (constantSheaf _ (ModuleCat.{u + 1} Λ)).obj M ≅ G' :=
     asIso ((constantSheafΓAdj (Spec (.of Ω)).smallEtaleTopology
       (ModuleCat.{u + 1} Λ)).counit.app G')
-  let β : smallEtaleLocallyConstantMapsModuleSheaf.{u, u + 1} Λ (Spec (.of Ω)) M ≅ G' :=
-    (smallEtaleConstantSheafIsoLocallyConstantMapsModule.{u, u + 1} Λ _ M).symm ≪≫ α
+  let β : AlgebraicGeometry.smallEtaleLocallyConstantMapsModuleSheaf.{u, u + 1} Λ (Spec (.of Ω)) M ≅ G' :=
+    (AlgebraicGeometry.smallEtaleConstantSheafIsoLocallyConstantMapsModule.{u, u + 1} Λ _ M).symm ≪≫ α
   let Ag := etaleModuleInverseImageAdj.{u, u + 1} Λ g
   let θ := locallyConstantToDirectImage.{u, u + 1} Λ M g
   have : IsIso θ := isIso_locallyConstantToDirectImage_genericPointInclusion Λ M Y
   have : Mono ((etaleModuleInverseImage.{u, u + 1} Λ g).map (Ag.homEquiv _ _ β.inv)) :=
-    Ag.mono_map_homEquiv β.inv
+    (CategoryTheory.Adjunction.mono_map_homEquiv Ag β.inv)
   refine ⟨Ag.homEquiv _ _ β.inv ≫ inv θ, ?_⟩
   rw [Functor.map_comp]
   infer_instance
@@ -119,14 +119,14 @@ theorem exists_stage_pointEmbedding {X : Scheme.{u}} [CompactSpace X] [QuasiSepa
       Module.Finite Λ ((etaleModuleGlobalSections.{u, u + 1} Λ (Spec (.of Ω))).obj
         ((etaleModuleInverseImage.{u, u + 1} Λ s).obj F)))
     (x : X) :
-    ∃ (Y : Scheme.{u}) (f : Y ⟶ X) (_ : IsFinite f) (_ : FinitePresentation f)
+    ∃ (Y : Scheme.{u}) (f : Y ⟶ X) (_ : IsFinite f) (_ : AlgebraicGeometry.FinitePresentation f)
       (M : ModuleCat.{u + 1} Λ) (_ : Module.Finite Λ M)
       (ψ : (etaleModuleInverseImage.{u, u + 1} Λ f).obj F ⟶
-        smallEtaleLocallyConstantMapsModuleSheaf.{u, u + 1} Λ Y M)
+        AlgebraicGeometry.smallEtaleLocallyConstantMapsModuleSheaf.{u, u + 1} Λ Y M)
       (Ω : Type u) (_ : Field Ω) (_ : IsSepClosed Ω) (t : Spec (.of Ω) ⟶ Y),
       (∀ y, f (t y) = x) ∧ IsZero ((etaleModuleInverseImage.{u, u + 1} Λ t).obj (kernel ψ)) := by
   obtain ⟨Y', hY', π, hπ, hN, hS, hx, -⟩ :=
-    exists_isIntegralHom_isNormal_isSepClosed_functionField x
+    AlgebraicGeometry.exists_isIntegralHom_isNormal_isSepClosed_functionField x
   let Ω : Type u := Y'.functionField
   let g : Spec (.of Ω) ⟶ Y' := genericPointInclusion Y'
   let G := (etaleModuleInverseImage.{u, u + 1} Λ g).obj
@@ -137,7 +137,7 @@ theorem exists_stage_pointEmbedding {X : Scheme.{u}} [CompactSpace X] [QuasiSepa
     .equiv ((etaleModuleGlobalSections.{u, u + 1} Λ (Spec (.of Ω))).mapIso
       ((etaleModuleInverseImageCompIso.{u, u + 1} Λ g π).app F)).toLinearEquiv
   obtain ⟨ψt, hmonot⟩ : ∃ ψt : (etaleModuleInverseImage.{u, u + 1} Λ π).obj F ⟶
-      smallEtaleLocallyConstantMapsModuleSheaf.{u, u + 1} Λ Y' M,
+      AlgebraicGeometry.smallEtaleLocallyConstantMapsModuleSheaf.{u, u + 1} Λ Y' M,
       Mono ((etaleModuleInverseImage.{u, u + 1} Λ g).map ψt) :=
     exists_mono_inverseImage_genericPointInclusion Λ Y' _
   let Aπ := etaleModuleInverseImageAdj.{u, u + 1} Λ π
@@ -156,7 +156,7 @@ theorem exists_stage_pointEmbedding {X : Scheme.{u}} [CompactSpace X] [QuasiSepa
       (etaleModuleInverseImage.{u, u + 1} Λ c).map ψ ≫
         (Ac.homEquiv _ _).symm (locallyConstantToDirectImage.{u, u + 1} Λ M c) := by
     rw [show ψt = (Aπ.homEquiv _ _).symm φ' by simp [φ'], ← hφ, IntegralLimitPresentation.stageMap,
-      locallyConstantPushforwardMap_eq, Adjunction.homEquiv_symm_comp_map_comp_hom_app]
+      locallyConstantPushforwardMap_eq, CategoryTheory.Adjunction.homEquiv_symm_comp_map_comp_hom_app]
   -- after inverse image along `g`, that adjoint is a monomorphism
   let Tg := etaleModuleInverseImage.{u, u + 1} Λ g
   let Tc := etaleModuleInverseImage.{u, u + 1} Λ c
@@ -170,7 +170,7 @@ theorem exists_stage_pointEmbedding {X : Scheme.{u}} [CompactSpace X] [QuasiSepa
     rw [← Scheme.Hom.comp_apply, Category.assoc, hcs, Scheme.Hom.comp_apply,
       Subsingleton.elim y (IsLocalRing.closedPoint Y'.functionField),
       genericPointInclusion_closedPoint, hx]
-  · exact IsZero.of_iso ((Tc ⋙ Tg).isZero_obj_kernel_of_mono_map ψ)
+  · exact IsZero.of_iso ((CategoryTheory.Functor.isZero_obj_kernel_of_mono_map (Tc ⋙ Tg) ψ))
       ((etaleModuleInverseImageCompIso.{u, u + 1} Λ g c).app (kernel ψ))
 
 end Stacks.EtaleCohomology

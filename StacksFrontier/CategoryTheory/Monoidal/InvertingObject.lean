@@ -51,17 +51,19 @@ additive (on the category with objects `ℤ`, endomorphisms `ℚ` and `f ⊗ g =
 
 @[expose] public section
 
+namespace Stacks
 universe v₁ v₂ v₃ u₁ u₂ u₃
 
 namespace CategoryTheory
+open scoped _root_.CategoryTheory
 
-open MonoidalCategory
+open _root_.CategoryTheory.MonoidalCategory
 
 namespace InvertingObject
 
-variable {𝒜 : Type u₁} [Category.{v₁} 𝒜] [MonoidalCategory 𝒜] [SymmetricCategory 𝒜]
-  {ℳ : Type u₂} [Category.{v₂} ℳ] [MonoidalCategory ℳ] [SymmetricCategory ℳ]
-  (𝒞 : Type u₃) [Category.{v₃} 𝒞] [MonoidalCategory 𝒞] [SymmetricCategory 𝒞]
+variable {𝒜 : Type u₁} [CategoryTheory.Category.{v₁} 𝒜] [CategoryTheory.MonoidalCategory 𝒜] [CategoryTheory.SymmetricCategory 𝒜]
+  {ℳ : Type u₂} [CategoryTheory.Category.{v₂} ℳ] [CategoryTheory.MonoidalCategory ℳ] [CategoryTheory.SymmetricCategory ℳ]
+  (𝒞 : Type u₃) [CategoryTheory.Category.{v₃} 𝒞] [CategoryTheory.MonoidalCategory 𝒞] [CategoryTheory.SymmetricCategory 𝒞]
   (K : 𝒜 ⥤ ℳ) [K.Braided] [K.Full] [K.Faithful] (L : 𝒜) (T : ℳ)
 
 /-- **(E) Existence of the extension.** If `K(L) ⊗ T ≅ 𝟙`, the symmetry of `T ⊗ T` is the
@@ -70,32 +72,33 @@ functor `F : 𝒜 ⥤ 𝒞` with `F(L)` invertible extends along `K` to a braide
 `G : ℳ ⥤ 𝒞`, by a monoidal isomorphism `K ⋙ G ≅ F`. -/
 def Existence : Prop :=
   ∀ (_ : K.obj L ⊗ T ≅ 𝟙_ ℳ) (_ : (β_ T T).hom = 𝟙 _)
-    (_ : ∀ M : ℳ, ∃ (A : 𝒜) (n : ℕ), Nonempty (M ≅ K.obj A ⊗ tensorPow T n))
-    (F : 𝒜 ⥤ 𝒞) [F.Braided] (_ : IsInvertible (F.obj L)),
-    ∃ (G : ℳ ⥤ 𝒞) (_ : G.Braided) (φ : K ⋙ G ≅ F), NatTrans.IsMonoidal φ.hom
+    (_ : ∀ M : ℳ, ∃ (A : 𝒜) (n : ℕ), Nonempty (M ≅ K.obj A ⊗ MonoidalCategory.tensorPow T n))
+    (F : 𝒜 ⥤ 𝒞) [F.Braided] (_ : MonoidalCategory.IsInvertible (F.obj L)),
+    ∃ (G : ℳ ⥤ 𝒞) (_ : G.Braided) (φ : K ⋙ G ≅ F), CategoryTheory.NatTrans.IsMonoidal φ.hom
 
 /-- **(U) Uniqueness of the extension.** Two braided extensions `G₁`, `G₂` of `F` along `K`,
 with monoidal isomorphisms `φᵢ : K ⋙ Gᵢ ≅ F`, are related by a unique monoidal isomorphism
 `θ : G₁ ≅ G₂` compatible with the `φᵢ`. -/
 def Uniqueness : Prop :=
   ∀ (_ : K.obj L ⊗ T ≅ 𝟙_ ℳ)
-    (_ : ∀ M : ℳ, ∃ (A : 𝒜) (n : ℕ), Nonempty (M ≅ K.obj A ⊗ tensorPow T n))
+    (_ : ∀ M : ℳ, ∃ (A : 𝒜) (n : ℕ), Nonempty (M ≅ K.obj A ⊗ MonoidalCategory.tensorPow T n))
     (F : 𝒜 ⥤ 𝒞) [F.Braided] (G₁ G₂ : ℳ ⥤ 𝒞) [G₁.Braided] [G₂.Braided]
-    (φ₁ : K ⋙ G₁ ≅ F) (φ₂ : K ⋙ G₂ ≅ F) [NatTrans.IsMonoidal φ₁.hom]
-    [NatTrans.IsMonoidal φ₂.hom],
-    ∃! θ : G₁ ≅ G₂, NatTrans.IsMonoidal θ.hom ∧ Functor.whiskerLeft K θ.hom ≫ φ₂.hom = φ₁.hom
+    (φ₁ : K ⋙ G₁ ≅ F) (φ₂ : K ⋙ G₂ ≅ F) [CategoryTheory.NatTrans.IsMonoidal φ₁.hom]
+    [CategoryTheory.NatTrans.IsMonoidal φ₂.hom],
+    ∃! θ : G₁ ≅ G₂, CategoryTheory.NatTrans.IsMonoidal θ.hom ∧ CategoryTheory.Functor.whiskerLeft K θ.hom ≫ φ₂.hom = φ₁.hom
 
 /-- **(L) Existence of an additive, `ℚ`-linear extension.** Under the hypotheses of (E), if
 moreover `𝒜`, `ℳ`, `𝒞` are preadditive, `ℳ` and `𝒞` are `ℚ`-linear with additive tensor products,
 and `K` and `F` are additive, then the extension can be chosen additive and `ℚ`-linear. -/
-def LinearExistence [Preadditive 𝒜] [Preadditive ℳ] [Linear ℚ ℳ] [MonoidalPreadditive ℳ]
-    [Preadditive 𝒞] [Linear ℚ 𝒞] [MonoidalPreadditive 𝒞] [K.Additive] : Prop :=
+def LinearExistence [CategoryTheory.Preadditive 𝒜] [CategoryTheory.Preadditive ℳ] [CategoryTheory.Linear ℚ ℳ] [CategoryTheory.MonoidalPreadditive ℳ]
+    [CategoryTheory.Preadditive 𝒞] [CategoryTheory.Linear ℚ 𝒞] [CategoryTheory.MonoidalPreadditive 𝒞] [K.Additive] : Prop :=
   ∀ (_ : K.obj L ⊗ T ≅ 𝟙_ ℳ) (_ : (β_ T T).hom = 𝟙 _)
-    (_ : ∀ M : ℳ, ∃ (A : 𝒜) (n : ℕ), Nonempty (M ≅ K.obj A ⊗ tensorPow T n))
-    (F : 𝒜 ⥤ 𝒞) [F.Braided] [F.Additive] (_ : IsInvertible (F.obj L)),
-    ∃ (G : ℳ ⥤ 𝒞) (_ : G.Braided) (_ : G.Additive) (_ : Functor.Linear ℚ G)
-      (φ : K ⋙ G ≅ F), NatTrans.IsMonoidal φ.hom
+    (_ : ∀ M : ℳ, ∃ (A : 𝒜) (n : ℕ), Nonempty (M ≅ K.obj A ⊗ MonoidalCategory.tensorPow T n))
+    (F : 𝒜 ⥤ 𝒞) [F.Braided] [F.Additive] (_ : MonoidalCategory.IsInvertible (F.obj L)),
+    ∃ (G : ℳ ⥤ 𝒞) (_ : G.Braided) (_ : G.Additive) (_ : CategoryTheory.Functor.Linear ℚ G)
+      (φ : K ⋙ G ≅ F), CategoryTheory.NatTrans.IsMonoidal φ.hom
 
 end InvertingObject
 
 end CategoryTheory
+end Stacks

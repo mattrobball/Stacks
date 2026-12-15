@@ -59,7 +59,7 @@ naturality, which is the technique of
 @[expose] public noncomputable section
 
 open CategoryTheory AlgebraicGeometry TopologicalSpace
-open RingedSpaceModuleAdjunction Stacks.RingedSpace
+open _root_.Stacks.RingedSpaceModuleAdjunction Stacks.RingedSpace
 open Stacks.AlgebraicGeometry Stacks.AlgebraicGeometry.AffineBaseChange
 
 universe u

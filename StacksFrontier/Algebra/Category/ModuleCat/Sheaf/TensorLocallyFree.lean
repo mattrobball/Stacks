@@ -124,7 +124,7 @@ theorem existsUnique_moduleHom_of_locallyBijective
   have : Presheaf.IsLocallySurjective J (T.map f) :=
     inferInstanceAs (Presheaf.IsLocallySurjective J
       (Functor.whiskerRight ((PresheafOfModules.toPresheaf R).map f) (forget AddCommGrpCat)))
-  obtain ⟨h, hh, hu⟩ := Presheaf.existsUnique_hom_of_isLocallyBijective J
+  obtain ⟨h, hh, hu⟩ := CategoryTheory.Presheaf.existsUnique_hom_of_isLocallyBijective J
     (T.map f) (T.map g) hNs
   let φ (X : Cᵒᵖ) : Q.obj X → N.obj X := h.app X
   have hf (X : Cᵒᵖ) (x : P.obj X) : φ X (f.app X x) = g.app X x :=
@@ -418,7 +418,7 @@ noncomputable def freeModel_tensorIso
     hT0.preservesColimitsOfShape
   haveI : HasCoproducts.{w} (PresheafOfModules.{w} R.obj) := ⟨fun _ =>
     PresheafOfModules.hasColimitsOfShape _ _⟩
-  exact (_root_.PresheafOfModules.sheafificationTensorIso J (𝟙 O.obj)).app (P, Q) ≪≫
+  exact (Stacks.PresheafOfModules.sheafificationTensorIso J (𝟙 O.obj)).app (P, Q) ≪≫
     (PresheafOfModules.sheafification (𝟙 R.obj)).mapIso (tensor_coproduct_units (hT := hT) I K)
 
 /-- The unit of `Stacks.SheafOfModules.Tensor.sheafificationAdjunction`, the sheafification in

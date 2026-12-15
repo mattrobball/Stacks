@@ -26,8 +26,8 @@ invertible object of `D(𝒪_X)`.
 -- global instances (see `StacksFrontier.Homology.DerivedCategory.LocallySmall`):
 -- `D(R)` for sheaves of modules on a small site.
 -- `D(𝒪_X)` for a scheme.
-attribute [local instance] SheafOfModules.hasDerivedCategory
-attribute [local instance] AlgebraicGeometry.Scheme.Modules.hasDerivedCategory
+attribute [local instance] Stacks.SheafOfModules.hasDerivedCategory
+attribute [local instance] Stacks.AlgebraicGeometry.Scheme.Modules.hasDerivedCategory
 
 @[expose] public noncomputable section
 
@@ -49,7 +49,7 @@ theorem isPerfect_tilde_restrict_of_isInvertible_standard {X : Scheme.{u}} {U : 
     (hU : IsAffineOpen U) {K : DerivedCategory (ModuleCat.{u} Γ(X, U))}
     (hK : letI := (DerivedCategory.Invertible.derivedCategory_symmetricMonoidalCategory
         Γ(X, U)).choose
-      MonoidalCategory.IsInvertible K) :
+      CategoryTheory.MonoidalCategory.IsInvertible K) :
     Stacks.Cohomology.PerfectComplexes.IsPerfect (X := U.toScheme.toRingedSpace)
       ((tilde.functor Γ(X, U) ⋙
         Scheme.Modules.restrictFunctor hU.isoSpec.hom).mapDerivedCategory.obj K) := by
@@ -70,12 +70,12 @@ theorem isPerfect_tilde_restrict_of_isInvertible {X : Scheme.{u}} {U : X.Opens}
     {K : @DerivedCategory (ModuleCat.{u} Γ(X, U)) _ _ (HasDerivedCategory.standard _)}
     (hK : letI := (DerivedCategory.Invertible.derivedCategory_symmetricMonoidalCategory
         Γ(X, U)).choose
-      MonoidalCategory.IsInvertible K) :
+      CategoryTheory.MonoidalCategory.IsInvertible K) :
     Stacks.Cohomology.PerfectComplexes.IsPerfect (X := U.toScheme.toRingedSpace)
       (@Functor.mapDerivedCategory _ _ _ (HasDerivedCategory.standard _) _ _ _ _
         (tilde.functor Γ(X, U) ⋙ Scheme.Modules.restrictFunctor hU.isoSpec.hom) _ _ _ |>.obj
           K) := by
-  have h := (PerfectApproximation.isPerfect_standard_iff _).1
+  have h := (AlgebraicGeometry.PerfectApproximation.isPerfect_standard_iff _).1
     (isPerfect_tilde_restrict_of_isInvertible_standard hU hK)
   exact Stacks.Cohomology.PerfectComplexTriangles.isPerfect_of_iso
     ((Stacks.Injectives.mapDerivedCategoryTargetModelIso U.toScheme.Modules
@@ -90,19 +90,19 @@ opens `U ⊆ f⁻¹(V)` and a polynomial presentation `p` of `Γ(Y, V) → Γ(X,
 shriek `ω_{Γ(X, U)/Γ(Y, V)}` along `p` of `Γ(Y, V)` is an invertible object of `D(Γ(X, U))`
 ([Stacks, Tag 0E4B]): the chart ring map is a local complete intersection homomorphism. -/
 theorem isInvertible_upperShriekFunctor_structureModel_of_isLocalCompleteIntersection
-    (hf : IsLocalCompleteIntersectionMorphism f.left) {V : Y.left.Opens} (hV : IsAffineOpen V)
+    (hf : AlgebraicGeometry.IsLocalCompleteIntersectionMorphism f.left) {V : Y.left.Opens} (hV : IsAffineOpen V)
     {U : X.left.Opens} (hU : IsAffineOpen U) (hUV : U ≤ f.left ⁻¹ᵁ V)
     (p : Dualizing.PolynomialPresentation (f.left.appLE V U hUV).hom) :
     letI := (DerivedCategory.Invertible.derivedCategory_symmetricMonoidalCategory
       Γ(X.left, U)).choose
-    MonoidalCategory.IsInvertible
+    CategoryTheory.MonoidalCategory.IsInvertible
       (p.upperShriekFunctor.{u, u}.obj (structureModel (Y := Y) V)) := by
   have hYn : IsLocallyNoetherian Y.left := by
     have : IsLocallyNoetherian ((Functor.fromPUnit S).obj Y.right) :=
       inferInstanceAs (IsLocallyNoetherian S)
     exact LocallyOfFiniteType.isLocallyNoetherian Y.hom
   have : IsNoetherianRing Γ(Y.left, V) := IsLocallyNoetherian.component_noetherian ⟨V, hV⟩
-  have hlci := NaiveCotangentLocalCompleteIntersection.isLocalCompleteIntersection_appLE
+  have hlci := AlgebraicGeometry.NaiveCotangentLocalCompleteIntersection.isLocalCompleteIntersection_appLE
     f.left hf hV hU hUV
   open Dualizing.PolynomialPresentation in
   have hK := isInvertible_upperShriekFunctor_obj_unit_of_isLocalCompleteIntersection p hlci
@@ -113,16 +113,16 @@ theorem isInvertible_upperShriekFunctor_structureModel_of_isLocalCompleteInterse
         (ModuleCat.of Γ(Y.left, V) (ULift.{u} Γ(Y.left, V))) ≅ structureModel (Y := Y) V :=
     (DerivedCategory.singleFunctor (ModuleCat.{u} Γ(Y.left, V)) 0).mapIso
       (ULift.moduleEquiv.toModuleIso)
-  exact MonoidalCategory.isInvertible_of_iso (p.upperShriekFunctor.{u, u}.mapIso ι) hK
+  exact CategoryTheory.MonoidalCategory.isInvertible_of_iso (p.upperShriekFunctor.{u, u}.mapIso ι) hK
 
 /-- **On an affine chart `f^!𝒪_Y` of a local complete intersection morphism is invertible.** For
 affine opens `U ⊆ f⁻¹(V)`, the restriction of `f^!𝒪_Y` to `U` is the associated sheaf of
 `ω_{Γ(X, U)/Γ(Y, V)}` ([Stacks, Tag 0BV2]), which is invertible ([Stacks, Tag 0E4B]). -/
 theorem isInvertible_restrict_relativeDualizingComplexObj_of_isLocalCompleteIntersection
-    (hf : IsLocalCompleteIntersectionMorphism f.left) {V : Y.left.Opens} (hV : IsAffineOpen V)
+    (hf : AlgebraicGeometry.IsLocalCompleteIntersectionMorphism f.left) {V : Y.left.Opens} (hV : IsAffineOpen V)
     {U : X.left.Opens} (hU : IsAffineOpen U) (hUV : U ≤ f.left ⁻¹ᵁ V) :
-    letI := Scheme.Modules.derivedMonoidal U.toScheme
-    MonoidalCategory.IsInvertible
+    letI := AlgebraicGeometry.Scheme.Modules.derivedMonoidal U.toScheme
+    CategoryTheory.MonoidalCategory.IsInvertible
       ((Scheme.Modules.restrictFunctor U.ι).mapDerivedCategory.obj
         (relativeDualizingComplexObj f j)) := by
   have := locallyOfFiniteType_left f
@@ -131,12 +131,12 @@ theorem isInvertible_restrict_relativeDualizingComplexObj_of_isLocalCompleteInte
   have hT := isInvertible_tilde_restrict_of_isInvertible hU
     (isInvertible_upperShriekFunctor_structureModel_of_isLocalCompleteIntersection f hf hV hU hUV p)
   obtain ⟨e⟩ := upperShriekStructureSheafCharts f j V hV U hU hUV p
-  exact @MonoidalCategory.isInvertible_of_iso _ _ (Scheme.Modules.derivedMonoidal U.toScheme) _ _
+  exact @CategoryTheory.MonoidalCategory.isInvertible_of_iso _ _ (AlgebraicGeometry.Scheme.Modules.derivedMonoidal U.toScheme) _ _
     e.symm hT
 
 /-- **On an affine chart `f^!𝒪_Y` of a local complete intersection morphism is perfect.** -/
 theorem isPerfect_restrict_relativeDualizingComplexObj_of_isLocalCompleteIntersection
-    (hf : IsLocalCompleteIntersectionMorphism f.left) {V : Y.left.Opens} (hV : IsAffineOpen V)
+    (hf : AlgebraicGeometry.IsLocalCompleteIntersectionMorphism f.left) {V : Y.left.Opens} (hV : IsAffineOpen V)
     {U : X.left.Opens} (hU : IsAffineOpen U) (hUV : U ≤ f.left ⁻¹ᵁ V) :
     Stacks.Cohomology.PerfectComplexes.IsPerfect (X := U.toScheme.toRingedSpace)
       ((Scheme.Modules.restrictFunctor U.ι).mapDerivedCategory.obj
@@ -164,9 +164,9 @@ theorem exists_affine_chart (x : X.left) :
 /-- **`f^!𝒪_Y` is invertible for a local complete intersection morphism** `f` of `FTS S`: it is
 invertible on the affine charts, which cover `X`, and invertibility is local. -/
 theorem isInvertible_relativeDualizingComplexObj_of_isLocalCompleteIntersection
-    (hf : IsLocalCompleteIntersectionMorphism f.left) :
-    letI := Scheme.Modules.derivedMonoidal X.left
-    MonoidalCategory.IsInvertible (relativeDualizingComplexObj f j) := by
+    (hf : AlgebraicGeometry.IsLocalCompleteIntersectionMorphism f.left) :
+    letI := AlgebraicGeometry.Scheme.Modules.derivedMonoidal X.left
+    CategoryTheory.MonoidalCategory.IsInvertible (relativeDualizingComplexObj f j) := by
   choose V hV U hU hUV hxU using exists_affine_chart f
   refine isInvertible_of_isInvertible_restrictFunctor U ?_ _ fun x =>
     isInvertible_restrict_relativeDualizingComplexObj_of_isLocalCompleteIntersection f j hf
@@ -176,7 +176,7 @@ theorem isInvertible_relativeDualizingComplexObj_of_isLocalCompleteIntersection
 /-- **`f^!𝒪_Y` is perfect for a local complete intersection morphism** `f` of `FTS S`: it is
 perfect on the affine charts, which cover `X`, and perfectness is local. -/
 theorem isPerfect_relativeDualizingComplexObj_of_isLocalCompleteIntersection
-    (hf : IsLocalCompleteIntersectionMorphism f.left) :
+    (hf : AlgebraicGeometry.IsLocalCompleteIntersectionMorphism f.left) :
     Stacks.Cohomology.PerfectComplexes.IsPerfect (X := X.left.toRingedSpace)
       (relativeDualizingComplexObj f j) := by
   refine CompactPerfect.isPerfect_of_isPerfect_derivedRestrict _ fun x => ?_
@@ -188,20 +188,20 @@ theorem isPerfect_relativeDualizingComplexObj_of_isLocalCompleteIntersection
 perfect object of `D_QCoh(𝒪_Y)`, `f^!K ≅ Lf^*K ⊗ᴸ f^!𝒪_Y` ([Stacks, Tag 0B6U] (e), `f` being
 perfect by [Stacks, Tag 069H]), and both factors are perfect. -/
 theorem isPerfect_upperShriek_of_isLocalCompleteIntersection
-    (hf : IsLocalCompleteIntersectionMorphism f.left) (K : quasiCoherentDerivedCategory Y.left)
+    (hf : AlgebraicGeometry.IsLocalCompleteIntersectionMorphism f.left) (K : quasiCoherentDerivedCategory Y.left)
     (hK : Stacks.Cohomology.PerfectComplexes.IsPerfect (X := Y.left.toRingedSpace) K.obj) :
     Stacks.Cohomology.PerfectComplexes.IsPerfect (X := X.left.toRingedSpace)
       ((upperShriek f j).obj K).obj := by
-  have : Perfect f.left := perfect_of_isLocalCompleteIntersectionMorphism hf
+  have : AlgebraicGeometry.Perfect f.left := AlgebraicGeometry.perfect_of_isLocalCompleteIntersectionMorphism hf
   have : AlgebraicGeometry.IsNoetherian Y.left := ⟨⟩
   have hKb := isBoundedBelow_of_isCompactObject K (isCompactObject_of_isPerfect K hK)
   obtain ⟨e⟩ := nonempty_upperShriek_iso_pullback_tensor f j K hKb
   refine Stacks.Cohomology.PerfectComplexTriangles.isPerfect_of_iso
     ((ObjectProperty.ι _).mapIso e) ?_
-  exact RingedSpace.isPerfect_derivedTensorProduct X.left.toRingedSpace _ _ _
-    (RingedSpace.KFlatDerivedPullback.isPerfect_derivedPullback
-      (hX := Scheme.Modules.hasDerivedCategory X.left)
-      (hY := Scheme.Modules.hasDerivedCategory Y.left) f.left.toLRSHom.toShHom K.obj hK)
+  exact AlgebraicGeometry.RingedSpace.isPerfect_derivedTensorProduct X.left.toRingedSpace _ _ _
+    (AlgebraicGeometry.RingedSpace.KFlatDerivedPullback.isPerfect_derivedPullback
+      (hX := AlgebraicGeometry.Scheme.Modules.hasDerivedCategory X.left)
+      (hY := AlgebraicGeometry.Scheme.Modules.hasDerivedCategory Y.left) f.left.toLRSHom.toShHom K.obj hK)
     (isPerfect_relativeDualizingComplexObj_of_isLocalCompleteIntersection f j hf)
 
 /-- **Stacks Project, Tag 0B6V (Lemma 48.17.11).** In Situation 48.16.1 let `f : X ⟶ Y` be a
@@ -212,9 +212,9 @@ local complete intersection morphism of `FTS S`. Then
 Here `f^!` is computed at an arbitrary compactification `j`. -/
 @[stacks 0B6V]
 theorem isInvertible_and_isPerfect_upperShriek_of_isLocalCompleteIntersection
-    (hf : IsLocalCompleteIntersectionMorphism f.left) :
-    (letI := Scheme.Modules.derivedMonoidal X.left;
-      MonoidalCategory.IsInvertible (relativeDualizingComplexObj f j)) ∧
+    (hf : AlgebraicGeometry.IsLocalCompleteIntersectionMorphism f.left) :
+    (letI := AlgebraicGeometry.Scheme.Modules.derivedMonoidal X.left;
+      CategoryTheory.MonoidalCategory.IsInvertible (relativeDualizingComplexObj f j)) ∧
     ∀ K : quasiCoherentDerivedCategory Y.left,
       Stacks.Cohomology.PerfectComplexes.IsPerfect (X := Y.left.toRingedSpace) K.obj →
         Stacks.Cohomology.PerfectComplexes.IsPerfect (X := X.left.toRingedSpace)

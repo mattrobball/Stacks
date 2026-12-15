@@ -37,11 +37,13 @@ Nothing here carries a `stacks` attribute.
 * [Stacks Project, Tag 0E1J](https://stacks.math.columbia.edu/tag/0E1J)
 -/
 
+namespace Stacks
 public section
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 variable (B : BigFppfSite.{u}) (hZ : B.Contains integerBase)
 
@@ -72,3 +74,4 @@ theorem isOpenCurvesLocus_isSmoothH0Family_and_hasGenus_of_h2_h3 (g : ℕ)
 end AlgebraicGeometry
 
 end
+end Stacks

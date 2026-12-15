@@ -78,21 +78,21 @@ universe u
 
 namespace Stacks.Sites.ComponentModuleSumFormula
 
-variable (C : CocontinuousSimplicialSite.{u}) {n m : SimplexCategory}
+variable (C : CategoryTheory.CocontinuousSimplicialSite.{u}) {n m : SimplexCategory}
   (V : C.underlying.obj (op m))
   (R : (Grothendieck C.underlying)ᵒᵖ ⥤ CommRingCat.{u})
 
 /-- The degree-`n` object underlying the distinguished index attached to a simplex map
 `φ : [n] ⟶ [m]` is `u φ (V)`. -/
 theorem componentCostructuredArrow_left (φ : n ⟶ m) :
-    (CocontinuousSimplicialSite.componentCostructuredArrow C V φ).left =
+    (CategoryTheory.CocontinuousSimplicialSite.componentCostructuredArrow C V φ).left =
       op ((C.underlying.map φ.op).toFunctor.obj V) :=
   rfl
 
 /-- The structure morphism of the distinguished index attached to a simplex map `φ : [n] ⟶ [m]`
 is the cross-fibre arrow `(φ, 𝟙)`. -/
 theorem componentCostructuredArrow_hom (φ : n ⟶ m) :
-    (CocontinuousSimplicialSite.componentCostructuredArrow C V φ).hom =
+    (CategoryTheory.CocontinuousSimplicialSite.componentCostructuredArrow C V φ).hom =
       ((Grothendieck.ιNatTrans (F := C.underlying) φ.op).app V).op :=
   rfl
 
@@ -137,7 +137,7 @@ noncomputable def transitionPullbackPresheafModules (φ : n ⟶ m) :
 arrow `(φ, 𝟙)`. These are the summands of the direct sum of Stacks 0D72. -/
 theorem diagramObj_componentCostructuredArrow (φ : n ⟶ m) :
     Stacks.PullbackColimit.diagramObj (Grothendieck.ι C.underlying (op n)) R A
-        (CocontinuousSimplicialSite.componentCostructuredArrow C V φ) =
+        (CategoryTheory.CocontinuousSimplicialSite.componentCostructuredArrow C V φ) =
       (ModuleCat.extendScalars
           (R.map ((Grothendieck.ιNatTrans (F := C.underlying) φ.op).app V).op).hom).obj
         (A.obj (op ((C.underlying.map φ.op).toFunctor.obj V))) :=
@@ -149,7 +149,7 @@ module pullback along the transition of `φ`. This is what makes the decompositi
 labelled direct sum of Stacks 0D72 rather than an unlabelled coproduct of base changes. -/
 theorem diagramObj_componentCostructuredArrow_eq_transitionPullback (φ : n ⟶ m) :
     Stacks.PullbackColimit.diagramObj (Grothendieck.ι C.underlying (op n)) R A
-        (CocontinuousSimplicialSite.componentCostructuredArrow C V φ) =
+        (CategoryTheory.CocontinuousSimplicialSite.componentCostructuredArrow C V φ) =
       ((transitionPullbackPresheafModules C R φ).obj A).obj (op V) :=
   rfl
 
@@ -170,13 +170,13 @@ noncomputable def isColimitCofanPullbackDiagramComponent :
       fun φ : n ⟶ m =>
         colimit.ι (Stacks.PullbackColimit.diagram (Grothendieck.ι C.underlying (op n)) R A
             (op ((Grothendieck.ι C.underlying (op m)).obj V)))
-          (CocontinuousSimplicialSite.componentCostructuredArrow C V φ)) :=
-  isColimitCofanOfUniqueArrows
+          (CategoryTheory.CocontinuousSimplicialSite.componentCostructuredArrow C V φ)) :=
+  CategoryTheory.Limits.isColimitCofanOfUniqueArrows
     (Stacks.PullbackColimit.diagram (Grothendieck.ι C.underlying (op n)) R A
       (op ((Grothendieck.ι C.underlying (op m)).obj V)))
-    (fun φ : n ⟶ m => CocontinuousSimplicialSite.componentCostructuredArrow C V φ)
-    (CocontinuousSimplicialSite.componentCostructuredArrow_arrow C V)
-    (CocontinuousSimplicialSite.componentCostructuredArrow_subsingleton C V)
+    (fun φ : n ⟶ m => CategoryTheory.CocontinuousSimplicialSite.componentCostructuredArrow C V φ)
+    (CategoryTheory.CocontinuousSimplicialSite.componentCostructuredArrow_arrow C V)
+    (CategoryTheory.CocontinuousSimplicialSite.componentCostructuredArrow_subsingleton C V)
     (colimit.isColimit _)
 
 section Pullback
@@ -200,7 +200,7 @@ noncomputable def pullbackObjIsoCoproduct :
       ∐ fun φ : n ⟶ m =>
         Stacks.PullbackColimit.diagramObj (Grothendieck.ι C.underlying (op n)) R
           ((Stacks.PullbackModel.extendScalars α).obj N)
-          (CocontinuousSimplicialSite.componentCostructuredArrow C V φ) :=
+          (CategoryTheory.CocontinuousSimplicialSite.componentCostructuredArrow C V φ) :=
   (Stacks.PullbackColimit.pullbackObjIso α N _).trans
     ((isColimitCofanPullbackDiagramComponent C V R _).coconePointUniqueUpToIso
       (coproductIsCoproduct _))

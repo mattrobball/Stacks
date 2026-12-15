@@ -33,17 +33,19 @@ identification of the stalk of `G|_X` at that lift with the stalk of `G` at `x̄
 * [Stacks Project, Tag 08GU](https://stacks.math.columbia.edu/tag/08GU)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 namespace EtaleShriekStalk
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
   {X Y : AlgebraicSpaces B S hS} (f : X ⟶ Y) (hf : IsEtale B S hS f.hom)
   (x : GeometricPoint B S hS Y.obj)
 
@@ -184,7 +186,7 @@ theorem stalkExtensionByZeroIso_inv_counit :
           ((abelianEtaleRestriction B S hS f hf).obj G)).inv ≫
         (etaleSitePoint B S hS Y.obj x Y.property).sheafFiber.map
           ((abelianEtaleExtensionByZeroAdjunction B S hS f hf).counit.app G) =
-      Sigma.desc fun t : GeometricPointLift B S hS f.hom x =>
+      Limits.Sigma.desc fun t : GeometricPointLift B S hS f.hom x =>
         (restrictionSheafFiberIso B S hS f hf t).hom.app G := by
   refine Sigma.hom_ext _ _ fun t => ?_
   rw [Sigma.ι_comp_desc]
@@ -197,7 +199,7 @@ summand. -/
 theorem isIso_sigma_ι_of_unique {I : Type u} [Unique I] (K : I → AddCommGrpCat.{u}) (i : I) :
     IsIso (Sigma.ι K i) := by
   obtain rfl : i = default := Subsingleton.elim i default
-  refine ⟨Sigma.desc fun j => eqToHom (congrArg K (Subsingleton.elim j default)), ?_, ?_⟩
+  refine ⟨Limits.Sigma.desc fun j => eqToHom (congrArg K (Subsingleton.elim j default)), ?_, ?_⟩
   · simp
   · refine Sigma.hom_ext _ _ fun j => ?_
     obtain rfl : j = default := Subsingleton.elim j default
@@ -245,3 +247,4 @@ end EtaleShriekStalk
 end AlgebraicGeometry.Space
 
 end
+end Stacks

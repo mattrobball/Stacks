@@ -31,9 +31,10 @@ every `n`, the kernel of `D(π_n) : D(N_n) → D(X)` dies in `D(N_m)` for some `
 * [Stacks Project, Tag 0A82](https://stacks.math.columbia.edu/tag/0A82), the hull.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory Opposite StacksDraft.DerivedHom
+open _root_.CategoryTheory Opposite StacksDraft.DerivedHom
 open Stacks.LocalCohomology.CechFormula
 
 attribute [local instance] HasDerivedCategory.standard
@@ -130,3 +131,4 @@ public theorem exists_map_eq_zero_of_dualizingExt_ker
 end Dualizing.LocalDuality
 
 end
+end Stacks

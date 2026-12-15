@@ -97,16 +97,18 @@ object — so the factorisation of the map on points needs no 2-morphism.
 * [Stacks Project, Tag 0DTP](https://stacks.math.columbia.edu/tag/0DTP)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory
+open _root_.CategoryTheory
 open Stacks.Thickenings
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 universe u w
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 section Comparison
 
@@ -125,10 +127,10 @@ def enlargeTargetComparison (d : 𝒵 ⟶ 𝒴) (f : 𝒳 ⟶ 𝒴) (j : 𝒴 �
     (AlgebraicStacks.twoFibreProductSquare B S hS d f).pt ⟶
       (AlgebraicStacks.twoFibreProductSquare B S hS (d ≫ j) (f ≫ j)).pt :=
   Bicategory.InducedBicategory.mkHom (Bicategory.InducedBicategory.mkHom
-    { toFunctor := TwoFibreProductOver.mapBase
+    { toFunctor := CategoryTheory.TwoFibreProductOver.mapBase
         (pT := 𝒵.val.val.p) (p𝒜 := 𝒳.val.val.p)
-        (CatFiberedInGroupoids.homFunctor d.hom) (CatFiberedInGroupoids.homFunctor f.hom)
-        (CatFiberedInGroupoids.homFunctor j.hom) (CatFiberedInGroupoids.homFunctor_comp_p j.hom)
+        (CategoryTheory.CatFiberedInGroupoids.homFunctor d.hom) (CategoryTheory.CatFiberedInGroupoids.homFunctor f.hom)
+        (CategoryTheory.CatFiberedInGroupoids.homFunctor j.hom) (CategoryTheory.CatFiberedInGroupoids.homFunctor_comp_p j.hom)
       w := rfl })
 
 /-- The comparison of `AlgebraicGeometry.Stack.enlargeTargetComparison` is strictly over the
@@ -143,19 +145,19 @@ theorem enlargeTargetComparison_comp_fst (d : 𝒵 ⟶ 𝒴) (f : 𝒳 ⟶ 𝒴)
 2-fibre product.** The comparison is an equivalence of the underlying categories, by
 `CategoryTheory.TwoFibreProductOver.isEquivalence_mapBase`. -/
 theorem isEquivalence_enlargeTargetComparison (d : 𝒵 ⟶ 𝒴) (f : 𝒳 ⟶ 𝒴) {j : 𝒴 ⟶ 𝒴'}
-    (hj : (CatFiberedInGroupoids.homFunctor j.hom).Full ∧
-      (CatFiberedInGroupoids.homFunctor j.hom).Faithful) :
+    (hj : (CategoryTheory.CatFiberedInGroupoids.homFunctor j.hom).Full ∧
+      (CategoryTheory.CatFiberedInGroupoids.homFunctor j.hom).Faithful) :
     Functor.IsEquivalence
-      (CatFiberedInGroupoids.homFunctor (enlargeTargetComparison B S hS d f j).hom) :=
+      (CategoryTheory.CatFiberedInGroupoids.homFunctor (enlargeTargetComparison B S hS d f j).hom) :=
   have _ := hj.1
   have _ := hj.2
-  TwoFibreProductOver.isEquivalence_mapBase (CatFiberedInGroupoids.homFunctor_comp_p j.hom)
+  CategoryTheory.TwoFibreProductOver.isEquivalence_mapBase (CategoryTheory.CatFiberedInGroupoids.homFunctor_comp_p j.hom)
 
 /-- **Enlarging the target of a cospan along a fully faithful 1-morphism is bijective on
 points.** -/
 theorem bijective_pointsMap_enlargeTargetComparison (d : 𝒵 ⟶ 𝒴) (f : 𝒳 ⟶ 𝒴) {j : 𝒴 ⟶ 𝒴'}
-    (hj : (CatFiberedInGroupoids.homFunctor j.hom).Full ∧
-      (CatFiberedInGroupoids.homFunctor j.hom).Faithful) :
+    (hj : (CategoryTheory.CatFiberedInGroupoids.homFunctor j.hom).Full ∧
+      (CategoryTheory.CatFiberedInGroupoids.homFunctor j.hom).Faithful) :
     Function.Bijective
       (AlgebraicStacks.pointsMap B S hS (enlargeTargetComparison B S hS d f j)) :=
   have _ := isEquivalence_enlargeTargetComparison B S hS d f hj
@@ -165,8 +167,8 @@ theorem bijective_pointsMap_enlargeTargetComparison (d : 𝒵 ⟶ 𝒴) (f : �
 cospan along a fully faithful 1-morphism**: the comparison is bijective on points and is strictly
 over the first projection. -/
 theorem injective_pointsMap_fst_of_enlargeTarget (d : 𝒵 ⟶ 𝒴) (f : 𝒳 ⟶ 𝒴) {j : 𝒴 ⟶ 𝒴'}
-    (hj : (CatFiberedInGroupoids.homFunctor j.hom).Full ∧
-      (CatFiberedInGroupoids.homFunctor j.hom).Faithful)
+    (hj : (CategoryTheory.CatFiberedInGroupoids.homFunctor j.hom).Full ∧
+      (CategoryTheory.CatFiberedInGroupoids.homFunctor j.hom).Faithful)
     (h : Function.Injective (AlgebraicStacks.pointsMap B S hS
       (AlgebraicStacks.twoFibreProductSquare B S hS (d ≫ j) (f ≫ j)).fst)) :
     Function.Injective
@@ -181,8 +183,8 @@ fully faithful 1-morphism.** The converse of
 the comparison on points that is used, to find preimages of two points of the enlarged base
 change. -/
 theorem injective_pointsMap_fst_enlargeTarget (d : 𝒵 ⟶ 𝒴) (f : 𝒳 ⟶ 𝒴) {j : 𝒴 ⟶ 𝒴'}
-    (hj : (CatFiberedInGroupoids.homFunctor j.hom).Full ∧
-      (CatFiberedInGroupoids.homFunctor j.hom).Faithful)
+    (hj : (CategoryTheory.CatFiberedInGroupoids.homFunctor j.hom).Full ∧
+      (CategoryTheory.CatFiberedInGroupoids.homFunctor j.hom).Faithful)
     (h : Function.Injective (AlgebraicStacks.pointsMap B S hS
       (AlgebraicStacks.twoFibreProductSquare B S hS d f).fst)) :
     Function.Injective (AlgebraicStacks.pointsMap B S hS
@@ -224,8 +226,8 @@ theorem universallyInjective_inner_of_outer (m : ThickeningMorphism i j hi hj)
   have hTinj : Function.Injective (AlgebraicStacks.pointsMap B S hS T.fst) :=
     injective_pointsMap_of_isThickening (isThickening_fst_of_isTwoFibreProduct B S hS hi T hT)
   -- paste, then reindex the second leg along the restriction 2-isomorphism
-  have hA := Bicategory.isTwoFibreProduct_reindexSnd (P := E.pasteSnd T) m.comm.symm
-    (Bicategory.isTwoFibreProduct_pasteSnd E hE T hT)
+  have hA := CategoryTheory.Bicategory.isTwoFibreProduct_reindexSnd (P := E.pasteSnd T) m.comm.symm
+    (CategoryTheory.Bicategory.isTwoFibreProduct_pasteSnd E hE T hT)
   -- pasting leaves the first projection the composite of the two, and reindexing does not touch it
   have hAinj : Function.Injective
       (AlgebraicStacks.pointsMap B S hS ((E.pasteSnd T).reindexSnd m.comm.symm).fst) := by
@@ -258,7 +260,7 @@ theorem universallyInjective_outer_of_inner (m : ThickeningMorphism i j hi hj)
   set Qc := AlgebraicStacks.twoFibreProductSquare B S hS t W.fst with hQcdef
   have hQc := AlgebraicStacks.isTwoFibreProduct_twoFibreProductSquare B S hS t W.fst
   -- pasting cancels the middle `𝒴`: `Qc.pt` is a 2-fibre product of `(t ≫ j, outer)`
-  have hPout := Bicategory.isTwoFibreProduct_pasteFst W hW Qc hQc
+  have hPout := CategoryTheory.Bicategory.isTwoFibreProduct_pasteFst W hW Qc hQc
   set R := AlgebraicStacks.twoFibreProductSquare B S hS (W.pasteFst Qc).snd i with hRdef
   have hR := AlgebraicStacks.isTwoFibreProduct_twoFibreProductSquare B S hS (W.pasteFst Qc).snd i
   -- a further base change along `i` is a thickening, hence bijective on points
@@ -268,12 +270,12 @@ theorem universallyInjective_outer_of_inner (m : ThickeningMorphism i j hi hj)
   have hGcinj := injective_pointsMap_fst_enlargeTarget B S hS t m.inner hjff
     (h 𝒯 t (AlgebraicStacks.twoFibreProductSquare B S hS t m.inner)
       (AlgebraicStacks.isTwoFibreProduct_twoFibreProductSquare B S hS t m.inner))
-  have hPin := Bicategory.isTwoFibreProduct_reindexSnd
+  have hPin := CategoryTheory.Bicategory.isTwoFibreProduct_reindexSnd
     (P := AlgebraicStacks.twoFibreProductSquare B S hS (t ≫ j) (m.inner ≫ j)) m.comm
     (AlgebraicStacks.isTwoFibreProduct_twoFibreProductSquare B S hS (t ≫ j) (m.inner ≫ j))
   -- transport to the pasted model of that cospan, whose first projection is `R.fst ≫ Qc.fst`
   have hpasteinj := injective_pointsMap_fst_of_isTwoFibreProduct B S hS
-    (Bicategory.isTwoFibreProduct_pasteSnd (W.pasteFst Qc) hPout R hR) hPin hGcinj
+    (CategoryTheory.Bicategory.isTwoFibreProduct_pasteSnd (W.pasteFst Qc) hPout R hR) hPin hGcinj
   -- cancel the surjection `R.fst`
   refine injective_pointsMap_fst_of_isTwoFibreProduct B S hS hQ hQc ?_
   exact (AlgebraicStacks.pointsMap_comp B S hS R.fst Qc.fst ▸ hpasteinj).of_comp_right hRbij.2
@@ -291,3 +293,4 @@ end Thickenings
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

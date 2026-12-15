@@ -97,10 +97,11 @@ small intermediate terms rather than by rewriting inside them.
 * [Stacks Project, Tag 01SB](https://stacks.math.columbia.edu/tag/01SB)
 * [Stacks Project, Tag 0GNQ](https://stacks.math.columbia.edu/tag/0GNQ)
 -/
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.MonoidalCategory
-open AlgebraicGeometry TopologicalSpace
+open _root_.CategoryTheory _root_.CategoryTheory.Limits CategoryTheory.MonoidalCategory
+open _root_.AlgebraicGeometry _root_.TopologicalSpace
 
 universe u
 
@@ -139,11 +140,11 @@ noncomputable def liftFunctorAlongFullyFaithfulIso
 as of the module it is applied to. -/
 noncomputable def formulaFunctor (R : Type u) [CommRing R]
     (X Y : Over (Spec (.of R))) :
-    (pullback X.hom Y.hom).Modules ⥤
+    (Limits.pullback X.hom Y.hom).Modules ⥤
       (SheafOfModules.isQuasicoherent X.left.ringCatSheaf).FullSubcategory ⥤
         Y.left.Modules :=
   Stacks.SheafOfModules.Tensor.sheafTensor.{u, u, u, u, u}
-      ⟨(pullback X.hom Y.hom).presheaf, (pullback X.hom Y.hom).IsSheaf⟩ ⋙
+      ⟨(Limits.pullback X.hom Y.hom).presheaf, (Limits.pullback X.hom Y.hom).IsSheaf⟩ ⋙
     (Functor.whiskeringRight _ _ _).obj (Scheme.Modules.pushforward (pullback.snd X.hom Y.hom)) ⋙
     (Functor.whiskeringLeft _ _ _).obj ((SheafOfModules.isQuasicoherent X.left.ringCatSheaf).ι ⋙
       Scheme.Modules.pullback (pullback.fst X.hom Y.hom))
@@ -151,7 +152,7 @@ noncomputable def formulaFunctor (R : Type u) [CommRing R]
 /-- At a fixed kernel, the kernel-functorial formula is the formula of Tag 0FZC. -/
 noncomputable def formulaFunctorObjIso
     (R : Type u) [CommRing R] (X Y : Over (Spec (.of R)))
-    (K : (pullback X.hom Y.hom).Modules) :
+    (K : (Limits.pullback X.hom Y.hom).Modules) :
     (formulaFunctor R X Y).obj K ≅ AlgebraicGeometry.integralTransformFormula R X Y K :=
   NatIso.ofComponents (fun _ => Iso.refl _) (by
     intro M N f
@@ -164,11 +165,11 @@ noncomputable def comparisonData
     (R : Type u) [CommRing R] (X Y : Over (Spec (.of R)))
     [CompactSpace X.left] [QuasiSeparatedSpace X.left]
     (K : (SheafOfModules.isQuasicoherent
-      (pullback X.hom Y.hom).ringCatSheaf).FullSubcategory) :
+      (Limits.pullback X.hom Y.hom).ringCatSheaf).FullSubcategory) :
     ((Functor.whiskeringRight _ _ _).obj
         (SheafOfModules.isQuasicoherent Y.left.ringCatSheaf).ι).obj
       (quasicoherentIntegralTransform R X Y K) ≅
-      ((SheafOfModules.isQuasicoherent (pullback X.hom Y.hom).ringCatSheaf).ι ⋙
+      ((SheafOfModules.isQuasicoherent (Limits.pullback X.hom Y.hom).ringCatSheaf).ι ⋙
         formulaFunctor R X Y).obj K :=
   (quasicoherentIntegralTransformData R X Y K).comparison ≪≫
     (formulaFunctorObjIso R X Y K.obj).symm
@@ -218,7 +219,7 @@ private noncomputable def constantToProduct (R : Type u) [CommRing R]
     (X Y : Over (Spec (.of R))) :
     (Functor.const Y.left.Opensᵒᵖ).obj Γ(X.left, ⊤) ⟶
       (Opens.map (pullback.snd X.hom Y.hom).base).op ⋙
-        (pullback X.hom Y.hom).presheaf where
+        (Limits.pullback X.hom Y.hom).presheaf where
   app U := (pullback.fst X.hom Y.hom).appLE ⊤
     ((pullback.snd X.hom Y.hom) ⁻¹ᵁ U.unop)
     (le_top.trans (le_of_eq (pullback.fst X.hom Y.hom).preimage_top.symm))
@@ -255,7 +256,7 @@ private noncomputable def productStructurePresheafMap (R : Type u) [CommRing R]
     pushout ((Functor.const Y.left.Opensᵒᵖ).map X.hom.appTop)
         (constantToStructure Y.hom) ⟶
       (Opens.map (pullback.snd X.hom Y.hom).base).op ⋙
-        (pullback X.hom Y.hom).presheaf :=
+        (Limits.pullback X.hom Y.hom).presheaf :=
   pushout.desc (constantToProduct R X Y) (pullback.snd X.hom Y.hom).c
     (productStructureSquare R X Y)
 
@@ -328,7 +329,7 @@ private lemma productStructurePresheafMap_locallyBijective (R : Type u) [CommRin
     have := hi V hV
     exact ⟨V, homOfLE hVU, (ConcreteCategory.bijective_of_isIso (α.app (.op V))).2
       ((((Opens.map (pullback.snd X.hom Y.hom).base).op ⋙
-        (pullback X.hom Y.hom).presheaf) ⋙ forget₂ CommRingCat RingCat).map (homOfLE hVU).op s),
+        (Limits.pullback X.hom Y.hom).presheaf) ⋙ forget₂ CommRingCat RingCat).map (homOfLE hVU).op s),
       hpV⟩
 
 /-- The inclusion of the quasi-coherent modules into all modules on a scheme preserves all
@@ -419,10 +420,10 @@ affine and the formula takes quasi-coherent values. -/
 private lemma integralTransformFormula_preservesColimits
     (R : Type u) [CommRing R] (X Y : Over (Spec (.of R))) [IsAffine X.left]
     (K : (SheafOfModules.isQuasicoherent
-      (pullback X.hom Y.hom).ringCatSheaf).FullSubcategory) :
+      (Limits.pullback X.hom Y.hom).ringCatSheaf).FullSubcategory) :
     PreservesColimitsOfSize.{u, u}
       (AlgebraicGeometry.integralTransformFormula R X Y K.obj) := by
-  let P := pullback X.hom Y.hom
+  let P := Limits.pullback X.hom Y.hom
   let Q := SheafOfModules.isQuasicoherent P.ringCatSheaf
   let site := Opens.grothendieckTopology P.carrier
   let ring : Sheaf site CommRingCat := ⟨P.presheaf, P.IsSheaf⟩
@@ -579,7 +580,7 @@ colimits in the scheme's universe. -/
 private lemma integralTransform_preservesColimits
     (R : Type u) [CommRing R] (X Y : Over (Spec (.of R))) [IsAffine X.left]
     (K : (SheafOfModules.isQuasicoherent
-      (pullback X.hom Y.hom).ringCatSheaf).FullSubcategory) :
+      (Limits.pullback X.hom Y.hom).ringCatSheaf).FullSubcategory) :
     PreservesColimitsOfSize.{u, u} (quasicoherentIntegralTransform R X Y K) := by
   let F := quasicoherentIntegralTransform R X Y K
   let G := (SheafOfModules.isQuasicoherent Y.left.ringCatSheaf).ι
@@ -804,37 +805,37 @@ soon as it is linear for the sections of `X`. -/
 private lemma affine_pushforward_map_smul
     (R : Type u) [CommRing R] (X Y : Over (Spec (.of R))) [IsAffine X.left]
     (M N : SheafOfModules.{u} (pushforwardRing (pullback.snd X.hom Y.hom).base
-      (pullback X.hom Y.hom).ringCatSheaf))
+      (Limits.pullback X.hom Y.hom).ringCatSheaf))
     (φ : (SheafOfModules.restrictScalars (pullback.snd X.hom Y.hom).toRingCatSheafHom).obj M ⟶
       (SheafOfModules.restrictScalars (pullback.snd X.hom Y.hom).toRingCatSheafHom).obj N)
     (U : Y.left.Opens) (hU : IsAffineOpen U)
     (ha : ∀ a : Γ(X.left, ⊤), ∀ x : M.val.obj (.op U),
       φ.val.app (.op U)
           ((show (pushforwardRing (pullback.snd X.hom Y.hom).base
-              (pullback X.hom Y.hom).ringCatSheaf).obj.obj (.op U) from
+              (Limits.pullback X.hom Y.hom).ringCatSheaf).obj.obj (.op U) from
             (pullback.fst X.hom Y.hom).appLE ⊤ ((pullback.snd X.hom Y.hom) ⁻¹ᵁ U)
               (le_top.trans (le_of_eq (pullback.fst X.hom Y.hom).preimage_top.symm)) a) • x) =
         (show (pushforwardRing (pullback.snd X.hom Y.hom).base
-            (pullback X.hom Y.hom).ringCatSheaf).obj.obj (.op U) from
+            (Limits.pullback X.hom Y.hom).ringCatSheaf).obj.obj (.op U) from
           (pullback.fst X.hom Y.hom).appLE ⊤ ((pullback.snd X.hom Y.hom) ⁻¹ᵁ U)
             (le_top.trans (le_of_eq (pullback.fst X.hom Y.hom).preimage_top.symm)) a) •
           (show N.val.obj (.op U) from φ.val.app (.op U) x))
-    (r : Γ(pullback X.hom Y.hom, (pullback.snd X.hom Y.hom) ⁻¹ᵁ U))
+    (r : Γ(Limits.pullback X.hom Y.hom, (pullback.snd X.hom Y.hom) ⁻¹ᵁ U))
     (x : M.val.obj (.op U)) :
     φ.val.app (.op U)
         ((show (pushforwardRing (pullback.snd X.hom Y.hom).base
-          (pullback X.hom Y.hom).ringCatSheaf).obj.obj (.op U) from r) • x) =
+          (Limits.pullback X.hom Y.hom).ringCatSheaf).obj.obj (.op U) from r) • x) =
       (show (pushforwardRing (pullback.snd X.hom Y.hom).base
-        (pullback X.hom Y.hom).ringCatSheaf).obj.obj (.op U) from r) •
+        (Limits.pullback X.hom Y.hom).ringCatSheaf).obj.obj (.op U) from r) •
         (show N.val.obj (.op U) from φ.val.app (.op U) x) := by
-  let _mM : Module ↑Γ(pullback X.hom Y.hom, (pullback.snd X.hom Y.hom) ⁻¹ᵁ U)
+  let _mM : Module ↑Γ(Limits.pullback X.hom Y.hom, (pullback.snd X.hom Y.hom) ⁻¹ᵁ U)
       ↑(M.val.obj (.op U)) :=
     inferInstanceAs (Module ↑((pushforwardRing (pullback.snd X.hom Y.hom).base
-      (pullback X.hom Y.hom).ringCatSheaf).obj.obj (.op U)) ↑(M.val.obj (.op U)))
-  let _mN : Module ↑Γ(pullback X.hom Y.hom, (pullback.snd X.hom Y.hom) ⁻¹ᵁ U)
+      (Limits.pullback X.hom Y.hom).ringCatSheaf).obj.obj (.op U)) ↑(M.val.obj (.op U)))
+  let _mN : Module ↑Γ(Limits.pullback X.hom Y.hom, (pullback.snd X.hom Y.hom) ⁻¹ᵁ U)
       ↑(N.val.obj (.op U)) :=
     inferInstanceAs (Module ↑((pushforwardRing (pullback.snd X.hom Y.hom).base
-      (pullback X.hom Y.hom).ringCatSheaf).obj.obj (.op U)) ↑(N.val.obj (.op U)))
+      (Limits.pullback X.hom Y.hom).ringCatSheaf).obj.obj (.op U)) ↑(N.val.obj (.op U)))
   let H := IsPullback.of_hasPullback X.hom Y.hom
   have hi := isIso_pushoutSection_of_isAffineOpen H
     (US := ⊤) (UT := U) (UX := ⊤)
@@ -1191,12 +1192,12 @@ lemma pullbackUnitIso_sectionScalar {X Y : Scheme.{u}} (f : X ⟶ Y)
 the kernel along the second projection. -/
 noncomputable def integralTransformUnitIso (R : Type u) [CommRing R]
     (X Y : Over (Spec (.of R))) [IsAffine X.left]
-    (K : (pullback X.hom Y.hom).Modules) :
+    (K : (Limits.pullback X.hom Y.hom).Modules) :
     (AlgebraicGeometry.integralTransformFormula R X Y K).obj
         ⟨SheafOfModules.unit X.left.ringCatSheaf,
           Stacks.AlgebraicGeometry.AffineQcohPushforward.isQuasicoherent_unit X.left⟩ ≅
       (Scheme.Modules.pushforward (pullback.snd X.hom Y.hom)).obj K := by
-  let P := pullback X.hom Y.hom
+  let P := Limits.pullback X.hom Y.hom
   let p₁ := pullback.fst X.hom Y.hom
   let p₂ := pullback.snd X.hom Y.hom
   let e₁ := Scheme.Modules.pullbackUnitIso p₁
@@ -1268,15 +1269,15 @@ identification of the integral transform at the structure sheaf with the pushfor
 kernel, to multiplication by its pullback to `X ×_R Y`. -/
 lemma integralTransformUnitIso_sectionScalar
     (R : Type u) [CommRing R] (X Y : Over (Spec (.of R))) [IsAffine X.left]
-    (K : (pullback X.hom Y.hom).Modules) (a : Γ(X.left, ⊤)) :
+    (K : (Limits.pullback X.hom Y.hom).Modules) (a : Γ(X.left, ⊤)) :
     (AlgebraicGeometry.integralTransformFormula R X Y K).map
         (ObjectProperty.homMk
           (sectionScalar X.left a (SheafOfModules.unit X.left.ringCatSheaf))) ≫
         (integralTransformUnitIso R X Y K).hom =
       (integralTransformUnitIso R X Y K).hom ≫
         (Scheme.Modules.pushforward (pullback.snd X.hom Y.hom)).map
-          (sectionScalar (pullback X.hom Y.hom) ((pullback.fst X.hom Y.hom).appTop a) K) := by
-  let P := pullback X.hom Y.hom
+          (sectionScalar (Limits.pullback X.hom Y.hom) ((pullback.fst X.hom Y.hom).appTop a) K) := by
+  let P := Limits.pullback X.hom Y.hom
   let p := pullback.fst X.hom Y.hom
   let q := pullback.snd X.hom Y.hom
   let T := ((Stacks.SheafOfModules.Tensor.sheafTensor.{_, _, u, u, u}
@@ -1300,7 +1301,7 @@ lemma integralTransformUnitIso_sectionScalar
 private noncomputable abbrev sectionToProduct (R : Type u) [CommRing R]
     (X Y : Over (Spec (.of R))) (U : Y.left.Opensᵒᵖ) (a : Γ(X.left, ⊤)) :
     (pushforwardRing (pullback.snd X.hom Y.hom).base
-      (pullback X.hom Y.hom).ringCatSheaf).obj.obj U :=
+      (Limits.pullback X.hom Y.hom).ringCatSheaf).obj.obj U :=
   (constantToProduct R X Y).app U a
 
 /-- An action of the ring of global functions of the affine `X` on a quasi-coherent module on
@@ -1313,14 +1314,14 @@ private lemma exists_pushforwardModule_of_sectionAction
     (hρ : ∀ r : Γ(Spec (.of R), ⊤),
       (ρ (X.hom.appTop r)).asHom = sectionScalar Y.left (Y.hom.appTop r) M) :
     ∃ N : SheafOfModules.{u} (pushforwardRing (pullback.snd X.hom Y.hom).base
-        (pullback X.hom Y.hom).ringCatSheaf),
+        (Limits.pullback X.hom Y.hom).ringCatSheaf),
       ∃ e : (SheafOfModules.restrictScalars
         (pullback.snd X.hom Y.hom).toRingCatSheafHom).obj N ≅ M,
       ∀ (U : Y.left.Opensᵒᵖ) (a : Γ(X.left, ⊤)) (x : N.val.obj U),
         e.hom.val.app U (sectionToProduct R X Y U a • x) =
           (ρ a).asHom.val.app U (e.hom.val.app U x) := by
   let T := pushforwardRing (pullback.snd X.hom Y.hom).base
-    (pullback X.hom Y.hom).ringCatSheaf
+    (Limits.pullback X.hom Y.hom).ringCatSheaf
   let α := Functor.whiskerRight (productStructurePresheafMap R X Y)
     (forget₂ CommRingCat RingCat)
   have hα := productStructurePresheafMap_locallyBijective R X Y
@@ -1385,8 +1386,8 @@ private noncomputable def formulaFunctorUnitIso
             Stacks.AlgebraicGeometry.AffineQcohPushforward.isQuasicoherent_unit X.left⟩ ≅
       Scheme.Modules.pushforward (pullback.snd X.hom Y.hom) := by
   let e := Functor.isoWhiskerRight
-    (tensorRightUnitIso (pullback X.hom Y.hom).presheaf
-      (pullback X.hom Y.hom).ringCatSheaf.property _
+    (tensorRightUnitIso (Limits.pullback X.hom Y.hom).presheaf
+      (Limits.pullback X.hom Y.hom).ringCatSheaf.property _
       (Scheme.Modules.pullbackUnitIso (pullback.fst X.hom Y.hom)))
     (Scheme.Modules.pushforward (pullback.snd X.hom Y.hom)) ≪≫
       Functor.leftUnitor _
@@ -1399,24 +1400,24 @@ private noncomputable def formulaFunctorUnitIso
 /-- The component of `formulaFunctorUnitIso` at a kernel is `integralTransformUnitIso`. -/
 private lemma formulaFunctorUnitIso_hom_app
     (R : Type u) [CommRing R] (X Y : Over (Spec (.of R))) [IsAffine X.left]
-    (K : (pullback X.hom Y.hom).Modules) :
+    (K : (Limits.pullback X.hom Y.hom).Modules) :
     (formulaFunctorUnitIso R X Y).hom.app K =
       (integralTransformUnitIso R X Y K).hom := by
   have h1 : (formulaFunctorUnitIso R X Y).hom.app K =
       (Scheme.Modules.pushforward (pullback.snd X.hom Y.hom)).map
-          ((tensorRightUnitIso (pullback X.hom Y.hom).presheaf
-            (pullback X.hom Y.hom).ringCatSheaf.property _
+          ((tensorRightUnitIso (Limits.pullback X.hom Y.hom).presheaf
+            (Limits.pullback X.hom Y.hom).ringCatSheaf.property _
             (Scheme.Modules.pullbackUnitIso (pullback.fst X.hom Y.hom))).hom.app K) ≫ 𝟙 _ := rfl
   have h2 : (integralTransformUnitIso R X Y K).hom =
       (Scheme.Modules.pushforward (pullback.snd X.hom Y.hom)).map
-        (Stacks.SheafOfModules.Invertible.tensorProductIso (pullback X.hom Y.hom).presheaf
-            (pullback X.hom Y.hom).ringCatSheaf.property (Iso.refl K)
+        (Stacks.SheafOfModules.Invertible.tensorProductIso (Limits.pullback X.hom Y.hom).presheaf
+            (Limits.pullback X.hom Y.hom).ringCatSheaf.property (Iso.refl K)
             (Scheme.Modules.pullbackUnitIso (pullback.fst X.hom Y.hom)) ≪≫
           Stacks.SheafOfModules.Invertible.tensorProductRightUnitor
-            (pullback X.hom Y.hom).presheaf (pullback X.hom Y.hom).ringCatSheaf.property
+            (Limits.pullback X.hom Y.hom).presheaf (Limits.pullback X.hom Y.hom).ringCatSheaf.property
                 K).hom := rfl
-  have h3 := tensorRightUnitIso_hom_app (pullback X.hom Y.hom).presheaf
-    (pullback X.hom Y.hom).ringCatSheaf.property
+  have h3 := tensorRightUnitIso_hom_app (Limits.pullback X.hom Y.hom).presheaf
+    (Limits.pullback X.hom Y.hom).ringCatSheaf.property
     ((Scheme.Modules.pullback (pullback.fst X.hom Y.hom)).obj (Scheme.unitModule X.left))
     (Scheme.Modules.pullbackUnitIso (pullback.fst X.hom Y.hom)) K
   rw [h1, h3, h2]
@@ -1427,7 +1428,7 @@ transformation is determined by its value on the structure sheaf, where the form
 image along the affine second projection. -/
 private lemma formulaFunctor_faithful
     (R : Type u) [CommRing R] (X Y : Over (Spec (.of R))) [IsAffine X.left] :
-    ((SheafOfModules.isQuasicoherent (pullback X.hom Y.hom).ringCatSheaf).ι ⋙
+    ((SheafOfModules.isQuasicoherent (Limits.pullback X.hom Y.hom).ringCatSheaf).ι ⋙
       formulaFunctor R X Y).Faithful := by
   have : IsAffineHom (pullback.snd X.hom Y.hom) := isAffineHom_pullback_snd R X Y
   refine ⟨fun {K L} f g h => ?_⟩
@@ -1508,10 +1509,10 @@ by evaluating it on the structure sheaf. -/
 private noncomputable def fullPreimageHom
     (R : Type u) [CommRing R] (X Y : Over (Spec (.of R))) [IsAffine X.left]
     {K L : (SheafOfModules.isQuasicoherent
-      (pullback X.hom Y.hom).ringCatSheaf).FullSubcategory}
-    (α : ((SheafOfModules.isQuasicoherent (pullback X.hom Y.hom).ringCatSheaf).ι ⋙
+      (Limits.pullback X.hom Y.hom).ringCatSheaf).FullSubcategory}
+    (α : ((SheafOfModules.isQuasicoherent (Limits.pullback X.hom Y.hom).ringCatSheaf).ι ⋙
         formulaFunctor R X Y).obj K ⟶
-      ((SheafOfModules.isQuasicoherent (pullback X.hom Y.hom).ringCatSheaf).ι ⋙
+      ((SheafOfModules.isQuasicoherent (Limits.pullback X.hom Y.hom).ringCatSheaf).ι ⋙
         formulaFunctor R X Y).obj L) :
     (Scheme.Modules.pushforward (pullback.snd X.hom Y.hom)).obj K.obj ⟶
       (Scheme.Modules.pushforward (pullback.snd X.hom Y.hom)).obj L.obj :=
@@ -1525,24 +1526,24 @@ commutes with the action of the global functions of `X`. -/
 private lemma fullPreimageHom_smul
     (R : Type u) [CommRing R] (X Y : Over (Spec (.of R))) [IsAffine X.left]
     {K L : (SheafOfModules.isQuasicoherent
-      (pullback X.hom Y.hom).ringCatSheaf).FullSubcategory}
-    (α : ((SheafOfModules.isQuasicoherent (pullback X.hom Y.hom).ringCatSheaf).ι ⋙
+      (Limits.pullback X.hom Y.hom).ringCatSheaf).FullSubcategory}
+    (α : ((SheafOfModules.isQuasicoherent (Limits.pullback X.hom Y.hom).ringCatSheaf).ι ⋙
         formulaFunctor R X Y).obj K ⟶
-      ((SheafOfModules.isQuasicoherent (pullback X.hom Y.hom).ringCatSheaf).ι ⋙
+      ((SheafOfModules.isQuasicoherent (Limits.pullback X.hom Y.hom).ringCatSheaf).ι ⋙
         formulaFunctor R X Y).obj L)
     (a : Γ(X.left, ⊤)) :
     (Scheme.Modules.pushforward (pullback.snd X.hom Y.hom)).map
-          (sectionScalar (pullback X.hom Y.hom)
+          (sectionScalar (Limits.pullback X.hom Y.hom)
             ((pullback.fst X.hom Y.hom).appTop a) K.obj) ≫
         fullPreimageHom R X Y α =
       fullPreimageHom R X Y α ≫
         (Scheme.Modules.pushforward (pullback.snd X.hom Y.hom)).map
-          (sectionScalar (pullback X.hom Y.hom)
+          (sectionScalar (Limits.pullback X.hom Y.hom)
             ((pullback.fst X.hom Y.hom).appTop a) L.obj) := by
   let O : (SheafOfModules.isQuasicoherent X.left.ringCatSheaf).FullSubcategory :=
     ⟨SheafOfModules.unit X.left.ringCatSheaf,
       Stacks.AlgebraicGeometry.AffineQcohPushforward.isQuasicoherent_unit X.left⟩
-  let F := (SheafOfModules.isQuasicoherent (pullback X.hom Y.hom).ringCatSheaf).ι ⋙
+  let F := (SheafOfModules.isQuasicoherent (Limits.pullback X.hom Y.hom).ringCatSheaf).ι ⋙
     formulaFunctor R X Y
   let e := formulaFunctorUnitIso R X Y
   let a₀ : O ⟶ O := ObjectProperty.homMk (sectionScalar X.left a O.obj)
@@ -1561,10 +1562,10 @@ is the conjugate of its value on the structure sheaf. -/
 private lemma fullPreimageHom_def
     (R : Type u) [CommRing R] (X Y : Over (Spec (.of R))) [IsAffine X.left]
     {K L : (SheafOfModules.isQuasicoherent
-      (pullback X.hom Y.hom).ringCatSheaf).FullSubcategory}
-    (α : ((SheafOfModules.isQuasicoherent (pullback X.hom Y.hom).ringCatSheaf).ι ⋙
+      (Limits.pullback X.hom Y.hom).ringCatSheaf).FullSubcategory}
+    (α : ((SheafOfModules.isQuasicoherent (Limits.pullback X.hom Y.hom).ringCatSheaf).ι ⋙
         formulaFunctor R X Y).obj K ⟶
-      ((SheafOfModules.isQuasicoherent (pullback X.hom Y.hom).ringCatSheaf).ι ⋙
+      ((SheafOfModules.isQuasicoherent (Limits.pullback X.hom Y.hom).ringCatSheaf).ι ⋙
         formulaFunctor R X Y).obj L) :
     fullPreimageHom R X Y α =
       ((formulaFunctorUnitIso R X Y).app K.obj).inv ≫
@@ -1579,26 +1580,26 @@ natural transformation of integral transforms. -/
 private noncomputable def fullPreimageLift
     (R : Type u) [CommRing R] (X Y : Over (Spec (.of R))) [IsAffine X.left]
     {K L : (SheafOfModules.isQuasicoherent
-      (pullback X.hom Y.hom).ringCatSheaf).FullSubcategory}
-    (α : ((SheafOfModules.isQuasicoherent (pullback X.hom Y.hom).ringCatSheaf).ι ⋙
+      (Limits.pullback X.hom Y.hom).ringCatSheaf).FullSubcategory}
+    (α : ((SheafOfModules.isQuasicoherent (Limits.pullback X.hom Y.hom).ringCatSheaf).ι ⋙
         formulaFunctor R X Y).obj K ⟶
-      ((SheafOfModules.isQuasicoherent (pullback X.hom Y.hom).ringCatSheaf).ι ⋙
+      ((SheafOfModules.isQuasicoherent (Limits.pullback X.hom Y.hom).ringCatSheaf).ι ⋙
         formulaFunctor R X Y).obj L) :
     (pushforwardModules (pullback.snd X.hom Y.hom).base
-        (pullback X.hom Y.hom).ringCatSheaf).obj K.obj ⟶
+        (Limits.pullback X.hom Y.hom).ringCatSheaf).obj K.obj ⟶
       (pushforwardModules (pullback.snd X.hom Y.hom).base
-        (pullback X.hom Y.hom).ringCatSheaf).obj L.obj :=
+        (Limits.pullback X.hom Y.hom).ringCatSheaf).obj L.obj :=
   liftRestrictScalarsHom (pullback.snd X.hom Y.hom).toRingCatSheafHom
     ((pushforwardModules (pullback.snd X.hom Y.hom).base
-      (pullback X.hom Y.hom).ringCatSheaf).obj K.obj)
+      (Limits.pullback X.hom Y.hom).ringCatSheaf).obj K.obj)
     ((pushforwardModules (pullback.snd X.hom Y.hom).base
-      (pullback X.hom Y.hom).ringCatSheaf).obj L.obj)
+      (Limits.pullback X.hom Y.hom).ringCatSheaf).obj L.obj)
     (fullPreimageHom R X Y α)
     (fun U hU r x => affine_pushforward_map_smul R X Y
       ((pushforwardModules (pullback.snd X.hom Y.hom).base
-        (pullback X.hom Y.hom).ringCatSheaf).obj K.obj)
+        (Limits.pullback X.hom Y.hom).ringCatSheaf).obj K.obj)
       ((pushforwardModules (pullback.snd X.hom Y.hom).base
-        (pullback X.hom Y.hom).ringCatSheaf).obj L.obj) (fullPreimageHom R X Y α) U hU
+        (Limits.pullback X.hom Y.hom).ringCatSheaf).obj L.obj) (fullPreimageHom R X Y α) U hU
       (fun a x => congrArg (fun k => (k.val.app (.op U)).hom x)
         (fullPreimageHom_smul R X Y α a)) r x)
 
@@ -1609,19 +1610,19 @@ private lemma pushforward_sectionScalar_intertwine
     (R : Type u) [CommRing R] (X Y : Over (Spec (.of R))) [IsAffine X.left]
     (M : Y.left.Modules) (ρ : Γ(X.left, ⊤) →+* End M)
     (N : SheafOfModules.{u} (pushforwardRing (pullback.snd X.hom Y.hom).base
-      (pullback X.hom Y.hom).ringCatSheaf))
+      (Limits.pullback X.hom Y.hom).ringCatSheaf))
     (e : (SheafOfModules.restrictScalars
       (pullback.snd X.hom Y.hom).toRingCatSheafHom).obj N ≅ M)
     (he : ∀ (U : Y.left.Opensᵒᵖ) (a : Γ(X.left, ⊤)) (x : N.val.obj U),
       e.hom.val.app U (sectionToProduct R X Y U a • x) =
         (ρ a).asHom.val.app U (e.hom.val.app U x))
     (K : (SheafOfModules.isQuasicoherent
-      (pullback X.hom Y.hom).ringCatSheaf).FullSubcategory)
+      (Limits.pullback X.hom Y.hom).ringCatSheaf).FullSubcategory)
     (d : (pushforwardModules (pullback.snd X.hom Y.hom).base
-      (pullback X.hom Y.hom).ringCatSheaf).obj K.obj ≅ N)
+      (Limits.pullback X.hom Y.hom).ringCatSheaf).obj K.obj ≅ N)
     (a : Γ(X.left, ⊤)) :
     (Scheme.Modules.pushforward (pullback.snd X.hom Y.hom)).map
-          (sectionScalar (pullback X.hom Y.hom)
+          (sectionScalar (Limits.pullback X.hom Y.hom)
             ((pullback.fst X.hom Y.hom).appTop a) K.obj) ≫
         ((SheafOfModules.restrictScalars
           (pullback.snd X.hom Y.hom).toRingCatSheafHom).mapIso d ≪≫ e).hom =
@@ -1636,7 +1637,7 @@ private lemma pushforward_sectionScalar_intertwine
   change e.hom.val.app U (d.hom.val.app U
     (sectionToProduct R X Y U a •
       (show ((pushforwardModules (pullback.snd X.hom Y.hom).base
-        (pullback X.hom Y.hom).ringCatSheaf).obj K.obj).val.obj U from x))) =
+        (Limits.pullback X.hom Y.hom).ringCatSheaf).obj K.obj).val.obj U from x))) =
       (ρ a).asHom.val.app U (e.hom.val.app U (d.hom.val.app U x))
   rw [(d.hom.val.app U).hom.map_smul]
   exact he U a (d.hom.val.app U x)
@@ -1652,10 +1653,10 @@ the structure sheaf of a natural transformation's value on the structure sheaf. 
 private lemma restrictScalars_map_fullPreimageLift
     (R : Type u) [CommRing R] (X Y : Over (Spec (.of R))) [IsAffine X.left]
     {K L : (SheafOfModules.isQuasicoherent
-      (pullback X.hom Y.hom).ringCatSheaf).FullSubcategory}
-    (α : ((SheafOfModules.isQuasicoherent (pullback X.hom Y.hom).ringCatSheaf).ι ⋙
+      (Limits.pullback X.hom Y.hom).ringCatSheaf).FullSubcategory}
+    (α : ((SheafOfModules.isQuasicoherent (Limits.pullback X.hom Y.hom).ringCatSheaf).ι ⋙
         formulaFunctor R X Y).obj K ⟶
-      ((SheafOfModules.isQuasicoherent (pullback X.hom Y.hom).ringCatSheaf).ι ⋙
+      ((SheafOfModules.isQuasicoherent (Limits.pullback X.hom Y.hom).ringCatSheaf).ι ⋙
         formulaFunctor R X Y).obj L) :
     (SheafOfModules.restrictScalars (pullback.snd X.hom Y.hom).toRingCatSheafHom).map
         (fullPreimageLift R X Y α) = fullPreimageHom R X Y α :=
@@ -1667,7 +1668,7 @@ image along the affine second projection; that value is linear over the direct i
 structure sheaf of `X ×_R Y`, so Tag 01SB produces a morphism of kernels inducing it. -/
 private lemma formulaFunctor_full
     (R : Type u) [CommRing R] (X Y : Over (Spec (.of R))) [IsAffine X.left] :
-    ((SheafOfModules.isQuasicoherent (pullback X.hom Y.hom).ringCatSheaf).ι ⋙
+    ((SheafOfModules.isQuasicoherent (Limits.pullback X.hom Y.hom).ringCatSheaf).ι ⋙
       formulaFunctor R X Y).Full := by
   have hq : IsAffineHom (pullback.snd X.hom Y.hom) := isAffineHom_pullback_snd R X Y
   refine ⟨fun {K L} α => ?_⟩
@@ -1679,7 +1680,7 @@ private lemma formulaFunctor_full
   let phi : G.obj K ⟶ G.obj L := ObjectProperty.homMk (fullPreimageLift R X Y α)
   let k : K ⟶ L := G.preimage phi
   have h2 : (pushforwardModules (pullback.snd X.hom Y.hom).base
-      (pullback X.hom Y.hom).ringCatSheaf).map k.hom = (G.map k).hom := rfl
+      (Limits.pullback X.hom Y.hom).ringCatSheaf).map k.hom = (G.map k).hom := rfl
   have h3 : G.map k = phi := G.map_preimage phi
   have h4 : phi.hom = fullPreimageLift R X Y α := rfl
   have hk : (Scheme.Modules.pushforward (pullback.snd X.hom Y.hom)).map k.hom =
@@ -1688,7 +1689,7 @@ private lemma formulaFunctor_full
       restrictScalars_map_fullPreimageLift R X Y α]
   refine ⟨k, ?_⟩
   have hpc : PreservesColimitsOfSize.{u, u}
-      (((SheafOfModules.isQuasicoherent (pullback X.hom Y.hom).ringCatSheaf).ι ⋙
+      (((SheafOfModules.isQuasicoherent (Limits.pullback X.hom Y.hom).ringCatSheaf).ι ⋙
         formulaFunctor R X Y).obj K) :=
     @preservesColimits_of_natIso _ _ _ _ _ _
       (formulaFunctorObjIso R X Y K.obj).symm
@@ -1749,11 +1750,11 @@ second projection is the direct image of a quasi-coherent module on `X ×_R Y`. 
 private lemma exists_pushforwardModules_iso
     (R : Type u) [CommRing R] (X Y : Over (Spec (.of R))) [IsAffine X.left]
     (N : SheafOfModules.{u} (pushforwardRing (pullback.snd X.hom Y.hom).base
-      (pullback X.hom Y.hom).ringCatSheaf)) (hN : N.IsQuasicoherent) :
+      (Limits.pullback X.hom Y.hom).ringCatSheaf)) (hN : N.IsQuasicoherent) :
     ∃ K : (SheafOfModules.isQuasicoherent
-      (pullback X.hom Y.hom).ringCatSheaf).FullSubcategory,
+      (Limits.pullback X.hom Y.hom).ringCatSheaf).FullSubcategory,
       Nonempty ((pushforwardModules (pullback.snd X.hom Y.hom).base
-        (pullback X.hom Y.hom).ringCatSheaf).obj K.obj ≅ N) := by
+        (Limits.pullback X.hom Y.hom).ringCatSheaf).obj K.obj ≅ N) := by
   have hq : IsAffineHom (pullback.snd X.hom Y.hom) := isAffineHom_pullback_snd R X Y
   let P := Stacks.AlgebraicGeometry.AffineQcohEquivalence.affineQuasicoherentPushforward
     (pullback.snd X.hom Y.hom)
@@ -1762,14 +1763,14 @@ private lemma exists_pushforwardModules_iso
       (pullback.snd X.hom Y.hom)
   exact ⟨P.objPreimage ⟨N, hN⟩, ⟨(SheafOfModules.isQuasicoherent
     (pushforwardRing (pullback.snd X.hom Y.hom).base
-      (pullback X.hom Y.hom).ringCatSheaf)).ι.mapIso (P.objObjPreimageIso ⟨N, hN⟩)⟩⟩
+      (Limits.pullback X.hom Y.hom).ringCatSheaf)).ι.mapIso (P.objObjPreimageIso ⟨N, hN⟩)⟩⟩
 
 /-- A module over the direct image of the structure sheaf of `X ×_R Y` whose scalar restriction
 is quasi-coherent is itself quasi-coherent, the second projection being affine. -/
 private lemma isQuasicoherent_of_restrictScalars_iso
     (R : Type u) [CommRing R] (X Y : Over (Spec (.of R))) [IsAffine X.left]
     (N : SheafOfModules.{u} (pushforwardRing (pullback.snd X.hom Y.hom).base
-      (pullback X.hom Y.hom).ringCatSheaf))
+      (Limits.pullback X.hom Y.hom).ringCatSheaf))
     (M : (SheafOfModules.isQuasicoherent Y.left.ringCatSheaf).FullSubcategory)
     (e : (SheafOfModules.restrictScalars
       (pullback.snd X.hom Y.hom).toRingCatSheafHom).obj N ≅ M.obj) :
@@ -1785,21 +1786,21 @@ private lemma exists_iso_intertwining_valueAction
     (R : Type u) [CommRing R] (X Y : Over (Spec (.of R))) [IsAffine X.left]
     (F : (rightExactLinearCoproductFunctor R X Y).FullSubcategory)
     (N : SheafOfModules.{u} (pushforwardRing (pullback.snd X.hom Y.hom).base
-      (pullback X.hom Y.hom).ringCatSheaf))
+      (Limits.pullback X.hom Y.hom).ringCatSheaf))
     (e : (SheafOfModules.restrictScalars (pullback.snd X.hom Y.hom).toRingCatSheafHom).obj N ≅
       (F.obj.obj (unitQcoh X.left)).obj)
     (he : ∀ (U : Y.left.Opensᵒᵖ) (a : Γ(X.left, ⊤)) (x : N.val.obj U),
       e.hom.val.app U (sectionToProduct R X Y U a • x) =
         (valueAction R X Y F a).asHom.val.app U (e.hom.val.app U x))
     (K : (SheafOfModules.isQuasicoherent
-      (pullback X.hom Y.hom).ringCatSheaf).FullSubcategory)
+      (Limits.pullback X.hom Y.hom).ringCatSheaf).FullSubcategory)
     (d : (pushforwardModules (pullback.snd X.hom Y.hom).base
-      (pullback X.hom Y.hom).ringCatSheaf).obj K.obj ≅ N) :
+      (Limits.pullback X.hom Y.hom).ringCatSheaf).obj K.obj ≅ N) :
     ∃ e' : (Scheme.Modules.pushforward (pullback.snd X.hom Y.hom)).obj K.obj ≅
         (F.obj.obj (unitQcoh X.left)).obj,
       ∀ a : Γ(X.left, ⊤),
         (Scheme.Modules.pushforward (pullback.snd X.hom Y.hom)).map
-            (sectionScalar (pullback X.hom Y.hom)
+            (sectionScalar (Limits.pullback X.hom Y.hom)
               ((pullback.fst X.hom Y.hom).appTop a) K.obj) ≫ e'.hom =
           e'.hom ≫ (valueAction R X Y F a).asHom :=
   ⟨(SheafOfModules.restrictScalars
@@ -1812,19 +1813,19 @@ private lemma exists_kernel_of_pushforwardModule
     (R : Type u) [CommRing R] (X Y : Over (Spec (.of R))) [IsAffine X.left]
     (F : (rightExactLinearCoproductFunctor R X Y).FullSubcategory)
     (N : SheafOfModules.{u} (pushforwardRing (pullback.snd X.hom Y.hom).base
-      (pullback X.hom Y.hom).ringCatSheaf))
+      (Limits.pullback X.hom Y.hom).ringCatSheaf))
     (e : (SheafOfModules.restrictScalars (pullback.snd X.hom Y.hom).toRingCatSheafHom).obj N ≅
       (F.obj.obj (unitQcoh X.left)).obj)
     (he : ∀ (U : Y.left.Opensᵒᵖ) (a : Γ(X.left, ⊤)) (x : N.val.obj U),
       e.hom.val.app U (sectionToProduct R X Y U a • x) =
         (valueAction R X Y F a).asHom.val.app U (e.hom.val.app U x)) :
     ∃ K : (SheafOfModules.isQuasicoherent
-        (pullback X.hom Y.hom).ringCatSheaf).FullSubcategory,
+        (Limits.pullback X.hom Y.hom).ringCatSheaf).FullSubcategory,
       ∃ e' : (Scheme.Modules.pushforward (pullback.snd X.hom Y.hom)).obj K.obj ≅
         (F.obj.obj (unitQcoh X.left)).obj,
       ∀ a : Γ(X.left, ⊤),
         (Scheme.Modules.pushforward (pullback.snd X.hom Y.hom)).map
-            (sectionScalar (pullback X.hom Y.hom)
+            (sectionScalar (Limits.pullback X.hom Y.hom)
               ((pullback.fst X.hom Y.hom).appTop a) K.obj) ≫ e'.hom =
           e'.hom ≫ (valueAction R X Y F a).asHom := by
   obtain ⟨K, ⟨d⟩⟩ := exists_pushforwardModules_iso R X Y N
@@ -1837,12 +1838,12 @@ private lemma exists_kernel_of_valueAction
     (R : Type u) [CommRing R] (X Y : Over (Spec (.of R))) [IsAffine X.left]
     (F : (rightExactLinearCoproductFunctor R X Y).FullSubcategory) :
     ∃ K : (SheafOfModules.isQuasicoherent
-        (pullback X.hom Y.hom).ringCatSheaf).FullSubcategory,
+        (Limits.pullback X.hom Y.hom).ringCatSheaf).FullSubcategory,
       ∃ e : (Scheme.Modules.pushforward (pullback.snd X.hom Y.hom)).obj K.obj ≅
         (F.obj.obj (unitQcoh X.left)).obj,
       ∀ a : Γ(X.left, ⊤),
         (Scheme.Modules.pushforward (pullback.snd X.hom Y.hom)).map
-            (sectionScalar (pullback X.hom Y.hom)
+            (sectionScalar (Limits.pullback X.hom Y.hom)
               ((pullback.fst X.hom Y.hom).appTop a) K.obj) ≫ e.hom =
           e.hom ≫ (valueAction R X Y F a).asHom := by
   obtain ⟨N, e, he⟩ := exists_pushforwardModule_of_sectionAction R X Y
@@ -1855,12 +1856,12 @@ private lemma integralTransformUnitIso_trans_intertwine
     (R : Type u) [CommRing R] (X Y : Over (Spec (.of R))) [IsAffine X.left]
     (F : (rightExactLinearCoproductFunctor R X Y).FullSubcategory)
     {K : (SheafOfModules.isQuasicoherent
-      (pullback X.hom Y.hom).ringCatSheaf).FullSubcategory}
+      (Limits.pullback X.hom Y.hom).ringCatSheaf).FullSubcategory}
     (e : (Scheme.Modules.pushforward (pullback.snd X.hom Y.hom)).obj K.obj ≅
       (F.obj.obj (unitQcoh X.left)).obj)
     (hs : ∀ a : Γ(X.left, ⊤),
       (Scheme.Modules.pushforward (pullback.snd X.hom Y.hom)).map
-          (sectionScalar (pullback X.hom Y.hom)
+          (sectionScalar (Limits.pullback X.hom Y.hom)
             ((pullback.fst X.hom Y.hom).appTop a) K.obj) ≫ e.hom =
         e.hom ≫ (valueAction R X Y F a).asHom)
     (a : unitQcoh X.left ⟶ unitQcoh X.left) :
@@ -1885,7 +1886,7 @@ private lemma exists_kernel_of_rightExactLinearCoproductFunctor
     (R : Type u) [CommRing R] (X Y : Over (Spec (.of R))) [IsAffine X.left]
     (F : (rightExactLinearCoproductFunctor R X Y).FullSubcategory) :
     ∃ K : (SheafOfModules.isQuasicoherent
-      (pullback X.hom Y.hom).ringCatSheaf).FullSubcategory,
+      (Limits.pullback X.hom Y.hom).ringCatSheaf).FullSubcategory,
       Nonempty (F.obj ≅ quasicoherentIntegralTransform R X Y K) := by
   have hrex : PreservesFiniteColimits F.obj := F.property.2.1
   let Q := SheafOfModules.isQuasicoherent Y.left.ringCatSheaf
@@ -1925,12 +1926,12 @@ noncomputable def integralTransformQcohFunctor
     (R : Type u) [CommRing R] (X Y : Over (Spec (.of R)))
     [CompactSpace X.left] [QuasiSeparatedSpace X.left] :
     (SheafOfModules.isQuasicoherent
-      (pullback X.hom Y.hom).ringCatSheaf).FullSubcategory ⥤
+      (Limits.pullback X.hom Y.hom).ringCatSheaf).FullSubcategory ⥤
       (SheafOfModules.isQuasicoherent X.left.ringCatSheaf).FullSubcategory ⥤
         (SheafOfModules.isQuasicoherent Y.left.ringCatSheaf).FullSubcategory :=
   liftFunctorAlongFullyFaithful
     ((SheafOfModules.isQuasicoherent
-      (pullback X.hom Y.hom).ringCatSheaf).ι ⋙ formulaFunctor R X Y)
+      (Limits.pullback X.hom Y.hom).ringCatSheaf).ι ⋙ formulaFunctor R X Y)
     ((Functor.whiskeringRight _ _ _).obj
       (SheafOfModules.isQuasicoherent Y.left.ringCatSheaf).ι)
     ((SheafOfModules.isQuasicoherent Y.left.ringCatSheaf).fullyFaithfulι.whiskeringRight _)
@@ -1948,10 +1949,10 @@ noncomputable def integralTransformQcohFunctorComparison
           (SheafOfModules.isQuasicoherent Y.left.ringCatSheaf).FullSubcategory
           Y.left.Modules).obj (SheafOfModules.isQuasicoherent Y.left.ringCatSheaf).ι ≅
       (SheafOfModules.isQuasicoherent
-        (pullback X.hom Y.hom).ringCatSheaf).ι ⋙ formulaFunctor R X Y :=
+        (Limits.pullback X.hom Y.hom).ringCatSheaf).ι ⋙ formulaFunctor R X Y :=
   liftFunctorAlongFullyFaithfulIso
     ((SheafOfModules.isQuasicoherent
-      (pullback X.hom Y.hom).ringCatSheaf).ι ⋙ formulaFunctor R X Y)
+      (Limits.pullback X.hom Y.hom).ringCatSheaf).ι ⋙ formulaFunctor R X Y)
     ((Functor.whiskeringRight _ _ _).obj
       (SheafOfModules.isQuasicoherent Y.left.ringCatSheaf).ι)
     ((SheafOfModules.isQuasicoherent Y.left.ringCatSheaf).fullyFaithfulι.whiskeringRight _)
@@ -1966,7 +1967,7 @@ arbitrary direct sums. -/
 noncomputable def integralTransformQcohFunctorLift
     (R : Type u) [CommRing R] (X Y : Over (Spec (.of R))) [IsAffine X.left] :
     (SheafOfModules.isQuasicoherent
-      (pullback X.hom Y.hom).ringCatSheaf).FullSubcategory ⥤
+      (Limits.pullback X.hom Y.hom).ringCatSheaf).FullSubcategory ⥤
       (rightExactLinearCoproductFunctor R X Y).FullSubcategory :=
   ObjectProperty.lift (rightExactLinearCoproductFunctor R X Y)
     (integralTransformQcohFunctor R X Y)
@@ -1978,7 +1979,7 @@ kernel on `X ×_R Y` is, on objects, the functor `F ↦ pr_{2,*}(pr_1^* F ⊗ K)
 theorem integralTransformQcohFunctorLift_obj_obj
     (R : Type u) [CommRing R] (X Y : Over (Spec (.of R))) [IsAffine X.left]
     (K : (SheafOfModules.isQuasicoherent
-      (pullback X.hom Y.hom).ringCatSheaf).FullSubcategory) :
+      (Limits.pullback X.hom Y.hom).ringCatSheaf).FullSubcategory) :
     ((integralTransformQcohFunctorLift R X Y).obj K).obj =
       quasicoherentIntegralTransform R X Y K := rfl
 
@@ -1988,7 +1989,7 @@ on `X ×_R Y` to its integral transform is faithful. -/
 theorem faithful_integralTransformQcohFunctorLift
     (R : Type u) [CommRing R] (X Y : Over (Spec (.of R))) [IsAffine X.left] :
     (integralTransformQcohFunctorLift R X Y).Faithful := by
-  have : ((SheafOfModules.isQuasicoherent (pullback X.hom Y.hom).ringCatSheaf).ι ⋙
+  have : ((SheafOfModules.isQuasicoherent (Limits.pullback X.hom Y.hom).ringCatSheaf).ι ⋙
       formulaFunctor R X Y).Faithful := formulaFunctor_faithful R X Y
   have : ((Functor.whiskeringRight
       (SheafOfModules.isQuasicoherent X.left.ringCatSheaf).FullSubcategory
@@ -2009,7 +2010,7 @@ on `X ×_R Y` to its integral transform is full. -/
 theorem full_integralTransformQcohFunctorLift
     (R : Type u) [CommRing R] (X Y : Over (Spec (.of R))) [IsAffine X.left] :
     (integralTransformQcohFunctorLift R X Y).Full := by
-  have : ((SheafOfModules.isQuasicoherent (pullback X.hom Y.hom).ringCatSheaf).ι ⋙
+  have : ((SheafOfModules.isQuasicoherent (Limits.pullback X.hom Y.hom).ringCatSheaf).ι ⋙
       formulaFunctor R X Y).Full := formulaFunctor_full R X Y
   have : ((Functor.whiskeringRight
       (SheafOfModules.isQuasicoherent X.left.ringCatSheaf).FullSubcategory
@@ -2042,7 +2043,7 @@ commute with arbitrary direct sums. -/
 @[stacks 0FZD "the equivalence of categories"]
 noncomputable def integralTransformQcohEquivalence
     (R : Type u) [CommRing R] (X Y : Over (Spec (.of R))) [IsAffine X.left] :
-    (SheafOfModules.isQuasicoherent (pullback X.hom Y.hom).ringCatSheaf).FullSubcategory ≌
+    (SheafOfModules.isQuasicoherent (Limits.pullback X.hom Y.hom).ringCatSheaf).FullSubcategory ≌
       (rightExactLinearCoproductFunctor R X Y).FullSubcategory :=
   have : (integralTransformQcohFunctorLift R X Y).IsEquivalence :=
     ⟨faithful_integralTransformQcohFunctorLift R X Y,
@@ -2056,10 +2057,11 @@ to its integral transform `F ↦ pr_{2,*}(pr_1^* F ⊗ K)`. -/
 theorem integralTransformQcohEquivalence_functor_obj_obj
     (R : Type u) [CommRing R] (X Y : Over (Spec (.of R))) [IsAffine X.left]
     (K : (SheafOfModules.isQuasicoherent
-      (pullback X.hom Y.hom).ringCatSheaf).FullSubcategory) :
+      (Limits.pullback X.hom Y.hom).ringCatSheaf).FullSubcategory) :
     ((integralTransformQcohEquivalence R X Y).functor.obj K).obj =
       quasicoherentIntegralTransform R X Y K := rfl
 
 end AlgebraicGeometry
 
 end
+end Stacks

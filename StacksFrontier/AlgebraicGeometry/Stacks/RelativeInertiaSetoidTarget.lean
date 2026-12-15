@@ -79,14 +79,16 @@ site automatically has `f α = 𝟙`, because `f α` is then a vertical endomorp
 * [Stacks Project, Tag 06QJ](https://stacks.math.columbia.edu/tag/06QJ)
 -/
 
+namespace Stacks
 @[expose] public section
 
 namespace CategoryTheory.RelativeInertia
+open scoped _root_.CategoryTheory
 
 universe v₁ v₂ v₃ u₁ u₂ u₃
 
-variable {C : Type u₁} [Category.{v₁} C] {S : Type u₂} [Category.{v₂} S]
-  {S' : Type u₃} [Category.{v₃} S']
+variable {C : Type u₁} [CategoryTheory.Category.{v₁} C] {S : Type u₂} [CategoryTheory.Category.{v₂} S]
+  {S' : Type u₃} [CategoryTheory.Category.{v₃} S']
 
 /-- The comparison `I_{S/S'} ⥤ I_S` from the relative inertia of a functor `F : S ⥤ S'` over
 `C` to the absolute inertia of `S` over `C`: the identity on the pair `(x, α)`. -/
@@ -113,9 +115,9 @@ def ofAbsolute (F : S ⥤ S') (p : S ⥤ C) (p' : S' ⥤ C) (hw : F ⋙ p' = p)
         have := hfib
         have hA : p'.map (F.map A.auto.asIso.hom) = 𝟙 (p'.obj (F.obj A.obj)) := A.cond
         have h₁ : p'.IsHomLift (𝟙 (p'.obj (F.obj A.obj))) (F.map A.auto.asIso.hom) :=
-          IsHomLift.of_fac' p' _ (F.map A.auto.asIso.hom) rfl rfl (by simpa using hA)
+          CategoryTheory.IsHomLift.of_fac' p' _ (F.map A.auto.asIso.hom) rfl rfl (by simpa using hA)
         have h₂ : p'.IsHomLift (𝟙 (p'.obj (F.obj A.obj))) (𝟙 (F.obj A.obj)) :=
-          IsHomLift.id rfl
+          CategoryTheory.IsHomLift.id rfl
         exact Functor.hom_unique_of_fiber_isThin p' (𝟙 (p'.obj (F.obj A.obj))) (ht _)
           (F.map A.auto.asIso.hom) (𝟙 (F.obj A.obj)) h₁ h₂ }
   map φ := { hom := φ.hom, comm := φ.comm }
@@ -157,29 +159,30 @@ def absoluteEquivalence (F : S ⥤ S') (p : S ⥤ C) (p' : S' ⥤ C) (hw : F ⋙
     (hfib : p'.IsFibered) (ht : ∀ R : C, Quiver.IsThin (p'.Fiber R)) :
     RelativeInertia F ≌ RelativeInertia p :=
   CategoryTheory.Equivalence.mk (toAbsolute F p p' hw) (ofAbsolute F p p' hw hfib ht)
-    (Iso.refl _) (Iso.refl _)
+    (CategoryTheory.Iso.refl _) (CategoryTheory.Iso.refl _)
 
 /-- When the fibres of `p'` are thin, the comparison `I_{S/S'} ⥤ I_S` is an equivalence. -/
 lemma isEquivalence_toAbsolute (F : S ⥤ S') (p : S ⥤ C) (p' : S' ⥤ C) (hw : F ⋙ p' = p)
     (hfib : p'.IsFibered) (ht : ∀ R : C, Quiver.IsThin (p'.Fiber R)) :
-    Functor.IsEquivalence (toAbsolute F p p' hw) :=
+    CategoryTheory.Functor.IsEquivalence (toAbsolute F p p' hw) :=
   (absoluteEquivalence F p p' hw hfib ht).isEquivalence_functor
 
 /-- When the fibres of `p'` are thin, the comparison `I_S ⥤ I_{S/S'}` is an equivalence. -/
 lemma isEquivalence_ofAbsolute (F : S ⥤ S') (p : S ⥤ C) (p' : S' ⥤ C) (hw : F ⋙ p' = p)
     (hfib : p'.IsFibered) (ht : ∀ R : C, Quiver.IsThin (p'.Fiber R)) :
-    Functor.IsEquivalence (ofAbsolute F p p' hw hfib ht) :=
+    CategoryTheory.Functor.IsEquivalence (ofAbsolute F p p' hw hfib ht) :=
   (absoluteEquivalence F p p' hw hfib ht).isEquivalence_inverse
 
 end CategoryTheory.RelativeInertia
 
-open CategoryTheory
+open CategoryTheory _root_.CategoryTheory
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 universe u w
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 variable {𝒳 𝒴 : AlgebraicStacks.{u, w} B S hS} (f : 𝒳 ⟶ 𝒴)
 
 /-- The comparison 1-morphism `ℐ_{𝒳/𝒴} ⟶ ℐ_𝒳` of algebraic stacks over `S`, the identity on the
@@ -194,7 +197,7 @@ def toAbsoluteInertia :
 
 /-- The comparison 1-morphism `ℐ_𝒳 ⟶ ℐ_{𝒳/𝒴}` of algebraic stacks over `S`, the identity on the
 pair `(x, α)`, for `𝒴` fibred in setoids. -/
-def ofAbsoluteInertia (hset : 𝒴.val.val.p.IsFiberedInSetoids) :
+def ofAbsoluteInertia (hset : (Functor.IsFiberedInSetoids 𝒴.val.val.p)) :
     inertiaAlgebraicStack B S hS 𝒳 ⟶ relativeInertiaStack B S hS f :=
   Bicategory.InducedBicategory.mkHom
     (Bicategory.InducedBicategory.mkHom
@@ -211,13 +214,13 @@ lemma toAbsoluteInertia_comp_inertiaProjection :
 /-- The comparison `ℐ_𝒳 ⟶ ℐ_{𝒳/𝒴}` followed by the forgetful 1-morphism of the relative inertia
 is the forgetful 1-morphism of the absolute inertia, on the nose. -/
 lemma ofAbsoluteInertia_comp_relativeInertiaProjection
-    (hset : 𝒴.val.val.p.IsFiberedInSetoids) :
+    (hset : (Functor.IsFiberedInSetoids 𝒴.val.val.p)) :
     ofAbsoluteInertia B S hS f hset ≫ relativeInertiaProjection B S hS f =
       inertiaProjectionAlgebraicStacks B S hS 𝒳 := rfl
 
 /-- When the fibres of `𝒴` are thin, the comparison `ℐ_{𝒳/𝒴} ⟶ ℐ_𝒳` is an equivalence of the
 underlying categories. -/
-lemma isEquivalence_toAbsoluteInertia (hset : 𝒴.val.val.p.IsFiberedInSetoids) :
+lemma isEquivalence_toAbsoluteInertia (hset : (Functor.IsFiberedInSetoids 𝒴.val.val.p)) :
     Functor.IsEquivalence
       (CatFiberedInGroupoids.homFunctor (toAbsoluteInertia B S hS f).hom) :=
   RelativeInertia.isEquivalence_toAbsolute f.hom.hom.toFunctor 𝒳.val.val.p 𝒴.val.val.p
@@ -225,7 +228,7 @@ lemma isEquivalence_toAbsoluteInertia (hset : 𝒴.val.val.p.IsFiberedInSetoids)
 
 /-- When the fibres of `𝒴` are thin, the comparison `ℐ_𝒳 ⟶ ℐ_{𝒳/𝒴}` is an equivalence of the
 underlying categories. -/
-lemma isEquivalence_ofAbsoluteInertia (hset : 𝒴.val.val.p.IsFiberedInSetoids) :
+lemma isEquivalence_ofAbsoluteInertia (hset : (Functor.IsFiberedInSetoids 𝒴.val.val.p)) :
     Functor.IsEquivalence
       (CatFiberedInGroupoids.homFunctor (ofAbsoluteInertia B S hS f hset).hom) :=
   RelativeInertia.isEquivalence_ofAbsolute f.hom.hom.toFunctor 𝒳.val.val.p 𝒴.val.val.p
@@ -235,7 +238,7 @@ lemma isEquivalence_ofAbsoluteInertia (hset : 𝒴.val.val.p.IsFiberedInSetoids)
 the target are thin. -/
 theorem hasPropertyOnSomeSmoothDiagram_relativeInertiaProjection_iff
     (P : MorphismProperty ((BigFppfOver B S hS)ᵒᵖ ⥤ Type u))
-    (hset : 𝒴.val.val.p.IsFiberedInSetoids) :
+    (hset : (Functor.IsFiberedInSetoids 𝒴.val.val.p)) :
     HasPropertyOnSomeSmoothDiagram B S hS P (relativeInertiaProjection B S hS f).hom ↔
       HasPropertyOnSomeSmoothDiagram B S hS P
         (inertiaProjectionAlgebraicStacks B S hS 𝒳).hom :=
@@ -251,7 +254,7 @@ theorem hasPropertyOnSomeSmoothDiagram_relativeInertiaProjection_iff
 
 /-- The forgetful 1-morphism of the relative inertia is flat exactly when that of the absolute
 inertia is, for a target whose fibres are thin. -/
-theorem isFlat_relativeInertiaProjection_iff (hset : 𝒴.val.val.p.IsFiberedInSetoids) :
+theorem isFlat_relativeInertiaProjection_iff (hset : (Functor.IsFiberedInSetoids 𝒴.val.val.p)) :
     AlgebraicStacks.IsFlat B S hS (relativeInertiaProjection B S hS f) ↔
       AlgebraicStacks.IsFlat B S hS (inertiaProjectionAlgebraicStacks B S hS 𝒳) :=
   hasPropertyOnSomeSmoothDiagram_relativeInertiaProjection_iff B S hS f _ hset
@@ -270,7 +273,7 @@ private theorem isLocallyOfFinitePresentation_iff_hasPropertyOnSomeSmoothDiagram
 /-- The forgetful 1-morphism of the relative inertia is locally of finite presentation exactly
 when that of the absolute inertia is, for a target whose fibres are thin. -/
 theorem isLocallyOfFinitePresentation_relativeInertiaProjection_iff
-    (hset : 𝒴.val.val.p.IsFiberedInSetoids) :
+    (hset : (Functor.IsFiberedInSetoids 𝒴.val.val.p)) :
     AlgebraicStacks.IsLocallyOfFinitePresentation B S hS (relativeInertiaProjection B S hS f) ↔
       AlgebraicStacks.IsLocallyOfFinitePresentation B S hS
         (inertiaProjectionAlgebraicStacks B S hS 𝒳) := by
@@ -283,7 +286,7 @@ space (Stacks 04SV) is fibred in setoids (Stacks 02ZX). -/
 theorem isFiberedInSetoids_of_isRepresentableByAlgebraicSpace
     (𝒵 : CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS))
     (h𝒵 : IsRepresentableByAlgebraicSpace B S hS 𝒵) :
-    𝒵.val.p.IsFiberedInSetoids :=
+    (Functor.IsFiberedInSetoids 𝒵.val.p) :=
   ((isRepresentableByAlgebraicSpace_iff B S hS 𝒵).1 h𝒵).1
 
 /-- The forgetful 1-morphism of the relative inertia of a 1-morphism to an algebraic space is
@@ -427,3 +430,4 @@ end BaseChange
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

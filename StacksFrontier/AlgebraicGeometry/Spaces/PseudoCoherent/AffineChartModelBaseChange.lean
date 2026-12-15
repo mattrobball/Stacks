@@ -35,6 +35,7 @@ and let `P` be a bounded above complex of finite free `A`-modules. The derived p
 * [Stacks Project, Tag 06YY](https://stacks.math.columbia.edu/tag/06YY)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.additive_representedAssociatedModule
 attribute [local instance 10000] AlgebraicGeometry.Space.modules_abelian
 attribute [local instance]
@@ -43,13 +44,14 @@ attribute [local instance] AlgebraicGeometry.Space.preservesFiniteLimits_represe
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 -- `representedDerivedAssociatedModule` and the model of
 -- `exists_isBoundedAboveFiniteFree_etaleModulePullback_iso` are stated at the standard model of
@@ -57,26 +59,26 @@ variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
 attribute [local instance 10000] HasDerivedCategory.standard
 
 /-- The model `ε^*(P~)` of a chart, read on the degreewise sheafification of `P`. -/
-def chartModelTildeIso {A : Type u} [CommRing A] (hA : B.Contains (Spec (CommRingCat.of A)))
+def chartModelTildeIso {A : Type u} [CommRing A] (hA : B.Contains (AlgebraicGeometry.Spec (CommRingCat.of A)))
     (g : B.obj hA ⟶ B.obj hS) (P : CochainComplex (ModuleCat.{u} A) ℤ) :
-    (tilde.functor (CommRingCat.of A) ⋙ Scheme.Modules.restrictFunctor
+    (AlgebraicGeometry.tilde.functor (CommRingCat.of A) ⋙ AlgebraicGeometry.Scheme.Modules.restrictFunctor
         (Iso.refl ((BigFppfOver.toScheme B S hS).obj (specFppfOver B S hS hA g))).hom
         ).mapDerivedCategory.obj (DerivedCategory.Q.obj P) ≅
       DerivedCategory.Q.obj
-        (((tilde.functor (CommRingCat.of A)).mapHomologicalComplex (ComplexShape.up ℤ)).obj P) :=
+        (((AlgebraicGeometry.tilde.functor (CommRingCat.of A)).mapHomologicalComplex (ComplexShape.up ℤ)).obj P) :=
   ((Stacks.DerivedGlueing.mapDerivedCategoryCongr
-      ((Functor.rightUnitor (tilde.functor (CommRingCat.of A))).symm ≪≫
-        Functor.isoWhiskerLeft (tilde.functor (CommRingCat.of A))
-          Scheme.Modules.restrictFunctorId.symm)).app _).symm ≪≫
-    (tilde.functor (CommRingCat.of A)).mapDerivedCategoryFactors.app P
+      ((Functor.rightUnitor (AlgebraicGeometry.tilde.functor (CommRingCat.of A))).symm ≪≫
+        Functor.isoWhiskerLeft (AlgebraicGeometry.tilde.functor (CommRingCat.of A))
+          AlgebraicGeometry.Scheme.Modules.restrictFunctorId.symm)).app _).symm ≪≫
+    (AlgebraicGeometry.tilde.functor (CommRingCat.of A)).mapDerivedCategoryFactors.app P
 
 /-- For a ring map `A → A₀` and a bounded above complex `P` of finite free `A`-modules, the
 derived pullback of `ε^*(P~)` along `h_{Spec A₀} ⟶ h_{Spec A}` is `ε^*((A₀ ⊗_A P)~)`. -/
 theorem nonempty_smallEtaleDerivedModulePullback_chartModel_iso {A A₀ : Type u} [CommRing A]
-    [CommRing A₀] [Algebra A A₀] (hA : B.Contains (Spec (CommRingCat.of A)))
-    (gA : B.obj hA ⟶ B.obj hS) (hA₀ : B.Contains (Spec (CommRingCat.of A₀)))
+    [CommRing A₀] [Algebra A A₀] (hA : B.Contains (AlgebraicGeometry.Spec (CommRingCat.of A)))
+    (gA : B.obj hA ⟶ B.obj hS) (hA₀ : B.Contains (AlgebraicGeometry.Spec (CommRingCat.of A₀)))
     (gA₀ : B.obj hA₀ ⟶ B.obj hS)
-    (w : (ObjectProperty.homMk (Spec.map (CommRingCat.ofHom (algebraMap A A₀))) :
+    (w : (ObjectProperty.homMk (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap A A₀))) :
       B.obj hA₀ ⟶ B.obj hA) ≫ gA = gA₀)
     (P : CochainComplex (ModuleCat.{u} A) ℤ)
     (hP : StacksDraft.PseudoCoherence.IsBoundedAboveFiniteFree P) :
@@ -85,11 +87,11 @@ theorem nonempty_smallEtaleDerivedModulePullback_chartModel_iso {A A₀ : Type u
     Nonempty ((smallEtaleDerivedModulePullback B S hS
         (representedSpaceMap B S hS (specFppfOverMap B S hS hA gA hA₀ gA₀ w))).obj
         ((representedDerivedAssociatedModule B S hS (specFppfOver B S hS hA gA)).obj
-          ((tilde.functor (CommRingCat.of A) ⋙ Scheme.Modules.restrictFunctor
+          ((AlgebraicGeometry.tilde.functor (CommRingCat.of A) ⋙ AlgebraicGeometry.Scheme.Modules.restrictFunctor
             (Iso.refl ((BigFppfOver.toScheme B S hS).obj (specFppfOver B S hS hA gA))).hom
             ).mapDerivedCategory.obj (DerivedCategory.Q.obj P))) ≅
       (representedDerivedAssociatedModule B S hS (specFppfOver B S hS hA₀ gA₀)).obj
-        ((tilde.functor (CommRingCat.of A₀) ⋙ Scheme.Modules.restrictFunctor
+        ((AlgebraicGeometry.tilde.functor (CommRingCat.of A₀) ⋙ AlgebraicGeometry.Scheme.Modules.restrictFunctor
           (Iso.refl ((BigFppfOver.toScheme B S hS).obj (specFppfOver B S hS hA₀ gA₀))).hom
           ).mapDerivedCategory.obj (DerivedCategory.Q.obj
             ((CochainComplex.extendScalars (algebraMap A A₀)).obj P)))) := by
@@ -99,7 +101,7 @@ theorem nonempty_smallEtaleDerivedModulePullback_chartModel_iso {A A₀ : Type u
   have := hasLeftDerivedFunctor_smallEtaleModulePullbackOnHomotopy B S hS
     (representedSpaceMap B S hS g)
   let r := ((BigFppfOver.toScheme B S hS).map g).toLRSHom.toShHom
-  let tP := ((tilde.functor (CommRingCat.of A)).mapHomologicalComplex (ComplexShape.up ℤ)).obj P
+  let tP := ((AlgebraicGeometry.tilde.functor (CommRingCat.of A)).mapHomologicalComplex (ComplexShape.up ℤ)).obj P
   obtain ⟨K, k, hK, hKf, hk, -⟩ := Stacks.Cohomology.KFlatDerivedPullback.exists_kFlatResolution
     ((BigFppfOver.toScheme B S hS).obj T).toRingedSpace tP
   have : IsIso (DerivedCategory.Q.map k) := (DerivedCategory.isIso_Q_map_iff_quasiIso _ k).2 hk
@@ -160,9 +162,9 @@ be a bounded above complex of finite free `A`-modules with `φ^*E ≅ ε^*(P~)`.
 `φ₀^*(Li^*E) ≅ ε^*((A₀ ⊗_A P)~)`. -/
 theorem nonempty_etaleModulePullback_derivedPullback_chartModel_iso {X X₀ : AlgebraicSpaces B S hS}
     (i : X₀ ⟶ X) {A A₀ : Type u} [CommRing A] [CommRing A₀] [Algebra A A₀]
-    (hA : B.Contains (Spec (CommRingCat.of A))) (gA : B.obj hA ⟶ B.obj hS)
-    (hA₀ : B.Contains (Spec (CommRingCat.of A₀))) (gA₀ : B.obj hA₀ ⟶ B.obj hS)
-    (w : (ObjectProperty.homMk (Spec.map (CommRingCat.ofHom (algebraMap A A₀))) :
+    (hA : B.Contains (AlgebraicGeometry.Spec (CommRingCat.of A))) (gA : B.obj hA ⟶ B.obj hS)
+    (hA₀ : B.Contains (AlgebraicGeometry.Spec (CommRingCat.of A₀))) (gA₀ : B.obj hA₀ ⟶ B.obj hS)
+    (w : (ObjectProperty.homMk (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap A A₀))) :
       B.obj hA₀ ⟶ B.obj hA) ≫ gA = gA₀)
     (φ : (⟨yoneda.obj (specFppfOver B S hS hA gA), isAlgebraicSpace_yoneda B S hS _⟩ :
       AlgebraicSpaces B S hS) ⟶ X) (hφ : IsEtale B S hS φ.hom)
@@ -177,7 +179,7 @@ theorem nonempty_etaleModulePullback_derivedPullback_chartModel_iso {X X₀ : Al
       letI := preservesFiniteColimits_etaleModulePullback B S hS φ hφ
       (etaleModulePullback.{u, u} B S hS φ hφ).mapDerivedCategory.obj E ≅
         (representedDerivedAssociatedModule B S hS (specFppfOver B S hS hA gA)).obj
-          ((tilde.functor (CommRingCat.of A) ⋙ Scheme.Modules.restrictFunctor
+          ((AlgebraicGeometry.tilde.functor (CommRingCat.of A) ⋙ AlgebraicGeometry.Scheme.Modules.restrictFunctor
             (Iso.refl ((BigFppfOver.toScheme B S hS).obj
               (specFppfOver B S hS hA gA))).hom).mapDerivedCategory.obj
             (DerivedCategory.Q.obj P))) :
@@ -188,7 +190,7 @@ theorem nonempty_etaleModulePullback_derivedPullback_chartModel_iso {X X₀ : Al
     Nonempty ((etaleModulePullback.{u, u} B S hS φ₀ hφ₀).mapDerivedCategory.obj
         ((smallEtaleDerivedModulePullback B S hS i).obj E) ≅
       (representedDerivedAssociatedModule B S hS (specFppfOver B S hS hA₀ gA₀)).obj
-        ((tilde.functor (CommRingCat.of A₀) ⋙ Scheme.Modules.restrictFunctor
+        ((AlgebraicGeometry.tilde.functor (CommRingCat.of A₀) ⋙ AlgebraicGeometry.Scheme.Modules.restrictFunctor
           (Iso.refl ((BigFppfOver.toScheme B S hS).obj (specFppfOver B S hS hA₀ gA₀))).hom
           ).mapDerivedCategory.obj (DerivedCategory.Q.obj
             ((CochainComplex.extendScalars (algebraMap A A₀)).obj P)))) := by
@@ -206,3 +208,4 @@ theorem nonempty_etaleModulePullback_derivedPullback_chartModel_iso {X X₀ : Al
 end AlgebraicGeometry.Space
 
 end
+end Stacks

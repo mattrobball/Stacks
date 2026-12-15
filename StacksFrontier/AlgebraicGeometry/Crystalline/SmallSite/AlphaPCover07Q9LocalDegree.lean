@@ -30,6 +30,7 @@ is local over a basis.
 * [Stacks Project, Lemma 60.26.3, Tag 07Q9](https://stacks.math.columbia.edu/tag/07Q9)
 -/
 
+namespace Stacks
 attribute [local instance high]
   CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
   CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
@@ -42,7 +43,7 @@ attribute [local instance high]
 
 @[expose] public section
 
-open CategoryTheory AlgebraicGeometry Opposite TopologicalSpace
+open _root_.CategoryTheory _root_.AlgebraicGeometry Opposite _root_.TopologicalSpace
 
 universe w w' u
 
@@ -106,6 +107,7 @@ theorem exists_hasFiniteBasis_app_localDegree07Q9 {X' X : Scheme.{u}} {f : X' �
 end AlgebraicGeometry
 
 namespace Crystalline.GlobalCrystallineSituation.SmallSite
+open scoped _root_.Crystalline
 
 variable {T : GlobalCrystallineSituation.{u}} {X' : Scheme.{u}} {f : X' ⟶ T.X}
 
@@ -113,28 +115,28 @@ variable {T : GlobalCrystallineSituation.{u}} {X' : Scheme.{u}} {f : X' ⟶ T.X}
 restriction of `f` has constant degree `p ^ n` for some `n ≤ D`, every neighbourhood `N` of every
 point `x` contains an open `W ∋ x` over which `f` is a chain of `n ≤ D` successive
 `α_p`-extensions. -/
-theorem exists_isChainOpen_localDegree07Q9 (hf : IsIteratedAlphaPCover T.p f) {D : ℕ}
-    (hD : ∀ x : T.X, ∃ U : T.X.Opens, x ∈ U ∧ ∃ n ≤ D, HasConstantDegree (f ∣_ U) (T.p ^ n))
+theorem exists_isChainOpen_localDegree07Q9 (hf : AlgebraicGeometry.IsIteratedAlphaPCover T.p f) {D : ℕ}
+    (hD : ∀ x : T.X, ∃ U : T.X.Opens, x ∈ U ∧ ∃ n ≤ D, AlgebraicGeometry.HasConstantDegree (f ∣_ U) (T.p ^ n))
     {N : T.X.Opens} {x : T.X} (hx : x ∈ N) :
     ∃ W : T.X.Opens, (∃ n ≤ D, IsChainOpen07Q9 T f n W) ∧ x ∈ W ∧ W ≤ N := by
   have hp : T.p.Prime := Fact.out
-  have := isAffineHom_of_isIteratedAlphaPCover hf
+  have := AlgebraicGeometry.isAffineHom_of_isIteratedAlphaPCover hf
   obtain ⟨U, hxU, n, hnD, hU⟩ := hD x
-  obtain ⟨U', hU', hxU', -, hbU'⟩ := exists_hasFiniteBasis_app_localDegree07Q9 hU hxU
+  obtain ⟨U', hU', hxU', -, hbU'⟩ := AlgebraicGeometry.exists_hasFiniteBasis_app_localDegree07Q9 hU hxU
   obtain ⟨_, ⟨V, hV, rfl⟩, hxV, -⟩ := T.S.scheme.isBasis_affineOpens.exists_subset_of_mem_open
     (Set.mem_univ (sourceToBase T x)) isOpen_univ
   have hxN : x ∈ N ⊓ U' ⊓ sourceToBase T ⁻¹ᵁ V := ⟨⟨hx, hxU'⟩, hxV⟩
-  obtain ⟨W, hW, hW₂, hxW, hWN, m, ch, e, he⟩ := exists_isAffineOpen_alphaPChain hf hxN
+  obtain ⟨W, hW, hW₂, hxW, hWN, m, ch, e, he⟩ := AlgebraicGeometry.exists_isAffineOpen_alphaPChain hf hxN
   have hnm : n = m := Nat.pow_right_injective hp.two_le
-    (eq_of_hasFiniteBasis_app_localDegree07Q9 hU' hW hxU' hxW hbU'
-      (AlphaPChain.hasFiniteBasis_of_iso hp.ne_zero _ ch e he))
+    (AlgebraicGeometry.eq_of_hasFiniteBasis_app_localDegree07Q9 hU' hW hxU' hxW hbU'
+      (AlgebraicGeometry.AlphaPChain.hasFiniteBasis_of_iso hp.ne_zero _ ch e he))
   exact ⟨W, ⟨m, hnm ▸ hnD, V, hV, hW, hWN.trans inf_le_right, hW₂, ch, e, he⟩, hxW,
     hWN.trans (inf_le_left.trans inf_le_left)⟩
 
 /-- **The chain opens of length at most `D` form a basis of the opens of `X`**, as soon as around
 every point the restriction of `f` has constant degree `p ^ n` for some `n ≤ D`. -/
-theorem isBasis_isChainOpen_localDegree07Q9 (hf : IsIteratedAlphaPCover T.p f) {D : ℕ}
-    (hD : ∀ x : T.X, ∃ U : T.X.Opens, x ∈ U ∧ ∃ n ≤ D, HasConstantDegree (f ∣_ U) (T.p ^ n)) :
+theorem isBasis_isChainOpen_localDegree07Q9 (hf : AlgebraicGeometry.IsIteratedAlphaPCover T.p f) {D : ℕ}
+    (hD : ∀ x : T.X, ∃ U : T.X.Opens, x ∈ U ∧ ∃ n ≤ D, AlgebraicGeometry.HasConstantDegree (f ∣_ U) (T.p ^ n)) :
     Opens.IsBasis {W : T.X.Opens | ∃ n ≤ D, IsChainOpen07Q9 T f n W} :=
   Opens.isBasis_iff_nbhd.mpr fun hx =>
     let ⟨W, hW, hxW, hWN⟩ := exists_isChainOpen_localDegree07Q9 hf hD hx
@@ -160,8 +162,8 @@ open `W` over which `f` is a chain of `n` successive `α_p`-extensions the secti
 lift of the unit to injective resolutions have mapping cone with cohomology killed by `p ^ n`, then
 the cone of the comparison map of [Stacks, Tag 07Q9] has cohomology sheaves killed by `p ^ D`. -/
 theorem annihilation07Q9_of_chainConeAnnihilation_localDegree07Q9
-    (hf : IsIteratedAlphaPCover T.p f) {D : ℕ}
-    (hD : ∀ x : T.X, ∃ U : T.X.Opens, x ∈ U ∧ ∃ n ≤ D, HasConstantDegree (f ∣_ U) (T.p ^ n))
+    (hf : AlgebraicGeometry.IsIteratedAlphaPCover T.p f) {D : ℕ}
+    (hD : ∀ x : T.X, ∃ U : T.X.Opens, x ∈ U ∧ ∃ n ≤ D, AlgebraicGeometry.HasConstantDegree (f ∣_ U) (T.p ^ n))
     (F : ModuleSheaf T)
     (hper : ∀ (n : ℕ) (W : T.X.Opens), IsChainOpen07Q9 T f n W →
       ChainConeAnnihilation (T.p ^ n) (sectionsChainMap T W
@@ -188,8 +190,8 @@ the conclusion is local on `X`, and over an open over which `f` is a chain of `n
 by the argument, so it is not taken here: what the `α_p`-extension step uses is that `p` is
 nilpotent on `X`, which is part of the situation. -/
 theorem annihilation07Q9_of_isIteratedAlphaPCover_localDegree
-    (hf : IsIteratedAlphaPCover T.p f) (D : ℕ)
-    (hD : ∀ x : T.X, ∃ U : T.X.Opens, x ∈ U ∧ ∃ n ≤ D, HasConstantDegree (f ∣_ U) (T.p ^ n))
+    (hf : AlgebraicGeometry.IsIteratedAlphaPCover T.p f) (D : ℕ)
+    (hD : ∀ x : T.X, ∃ U : T.X.Opens, x ∈ U ∧ ∃ n ≤ D, AlgebraicGeometry.HasConstantDegree (f ∣_ U) (T.p ^ n))
     (F : SheafOfModules.{u} (structureSheaf T)) (hF : IsQuasiCoherentCrystal T F) :
     Annihilation07Q9 T (T.p ^ D)
       (moduleComparison07Q9 (overSituation T f) T (𝟙 T.S) f (overSituation_compat T f)
@@ -198,3 +200,6 @@ theorem annihilation07Q9_of_isIteratedAlphaPCover_localDegree
     chainConeAnnihilation_isChainOpen07Q9 T f F hF hW
 
 end Crystalline.GlobalCrystallineSituation.SmallSite
+end
+end
+end Stacks

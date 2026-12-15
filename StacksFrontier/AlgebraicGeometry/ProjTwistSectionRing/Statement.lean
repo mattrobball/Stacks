@@ -109,10 +109,10 @@ variable {S : Type u} {σ : Type w} [CommRing S] [SetLike σ S] [AddSubgroupClas
 /-- The degree-`n` section map is the degree-zero global-section map of Tag 01M7 applied to the
 `n`-th shift of the regular graded module, whose degree-zero piece is `𝒮 n`. -/
 public theorem degreeSection_eq_degreeZeroToGlobalSections (n : ℕ) (a : 𝒮 n) :
-    degreeSection 𝒮 n a =
-      degreeZeroToGlobalSections 𝒮 (twistGrading (S := S) 𝒮 (n : ℤ))
+    ProjectiveSpectrum.Proj.degreeSection 𝒮 n a =
+      degreeZeroToGlobalSections 𝒮 (ProjectiveSpectrum.Proj.twistGrading (S := S) 𝒮 (n : ℤ))
         ⟨a.val, by
-          simp [twistGrading, integerGrading, homogeneousSubmodule]⟩ :=
+          simp [ProjectiveSpectrum.Proj.twistGrading, ProjectiveSpectrum.Proj.integerGrading, ProjectiveSpectrum.Proj.homogeneousSubmodule]⟩ :=
   rfl
 
 /-! ### The graded ring of twisted global sections and its canonical map -/
@@ -121,32 +121,32 @@ public theorem degreeSection_eq_degreeZeroToGlobalSections (n : ℕ) (a : 𝒮 n
 product is the pointwise product of local fractions. -/
 public structure GlobalSectionsRingMap where
   /-- The graded commutative ring structure on the twisted global sections. -/
-  gradedRing : DirectSum.GCommRing (twistGlobalSections 𝒮)
+  gradedRing : DirectSum.GCommRing (ProjectiveSpectrum.Proj.twistGlobalSections 𝒮)
   /-- The canonical ring map from `S` to the direct sum of the twisted global sections. -/
   hom : letI := gradedRing
-    S →+* (⨁ n : ℕ, twistGlobalSections 𝒮 n)
+    S →+* (⨁ n : ℕ, ProjectiveSpectrum.Proj.twistGlobalSections 𝒮 n)
   /-- In every degree the map is the degree-`n` section map of Tag 0AG2. -/
   map_homogeneous : letI := gradedRing
     ∀ (n : ℕ) (a : 𝒮 n), hom a.val =
-      DirectSum.of (twistGlobalSections 𝒮) n (degreeSection 𝒮 n a)
+      DirectSum.of (ProjectiveSpectrum.Proj.twistGlobalSections 𝒮) n (ProjectiveSpectrum.Proj.degreeSection 𝒮 n a)
   /-- The homogeneous product is the pointwise product of local fractions. -/
   mul_sections : letI := gradedRing
-    ∀ (n m : ℕ) (s : twistGlobalSections 𝒮 n)
-      (t : twistGlobalSections 𝒮 m)
+    ∀ (n m : ℕ) (s : ProjectiveSpectrum.Proj.twistGlobalSections 𝒮 n)
+      (t : ProjectiveSpectrum.Proj.twistGlobalSections 𝒮 m)
       (x : (⊤ : Opens (ProjectiveSpectrum.top 𝒮))),
-      ((associatedModuleSheafSectionsEquiv 𝒮
-        (twistGrading (S := S) 𝒮 ((n + m : ℕ) : ℤ)) ⊤).toFun
+      ((ProjectiveSpectrum.Proj.associatedModuleSheafSectionsEquiv 𝒮
+        (ProjectiveSpectrum.Proj.twistGrading (S := S) 𝒮 ((n + m : ℕ) : ℤ)) ⊤).toFun
           (GradedMonoid.GMul.mul s t)).val x =
-        ((associatedModuleSheafSectionsEquiv 𝒮
-          (twistGrading (S := S) 𝒮 (n : ℤ)) ⊤).toFun s).val x *
-        ((associatedModuleSheafSectionsEquiv 𝒮
-          (twistGrading (S := S) 𝒮 (m : ℤ)) ⊤).toFun t).val x
+        ((ProjectiveSpectrum.Proj.associatedModuleSheafSectionsEquiv 𝒮
+          (ProjectiveSpectrum.Proj.twistGrading (S := S) 𝒮 (n : ℤ)) ⊤).toFun s).val x *
+        ((ProjectiveSpectrum.Proj.associatedModuleSheafSectionsEquiv 𝒮
+          (ProjectiveSpectrum.Proj.twistGrading (S := S) 𝒮 (m : ℤ)) ⊤).toFun t).val x
 
 /-- The degreewise family out of which the ring map is assembled: the degree-`n` section map
 followed by the inclusion of the degree-`n` summand. -/
 public def degreeSectionSummandHom (n : ℕ) :
-    𝒮 n →+ (⨁ k : ℕ, twistGlobalSections 𝒮 k) :=
-  (DirectSum.of (twistGlobalSections 𝒮) n).comp (degreeSectionHom 𝒮 n)
+    𝒮 n →+ (⨁ k : ℕ, ProjectiveSpectrum.Proj.twistGlobalSections 𝒮 k) :=
+  (DirectSum.of (ProjectiveSpectrum.Proj.twistGlobalSections 𝒮) n).comp (ProjectiveSpectrum.Proj.degreeSectionHom 𝒮 n)
 
 /-- The degreewise family carries the homogeneous element `1` to the unit of the direct sum. -/
 public theorem degreeSectionSummandHom_gradedOne : letI := gradedRing 𝒮
@@ -164,14 +164,14 @@ public theorem degreeSectionSummandHom_gradedMul : letI := gradedRing 𝒮
   let _inst := gradedRing 𝒮
   intro n m a b
   refine Eq.trans ?_ (DirectSum.of_mul_of
-    (degreeSection 𝒮 n a) (degreeSection 𝒮 m b)).symm
-  exact congrArg (DirectSum.of (twistGlobalSections 𝒮) (n + m))
+    (ProjectiveSpectrum.Proj.degreeSection 𝒮 n a) (ProjectiveSpectrum.Proj.degreeSection 𝒮 m b)).symm
+  exact congrArg (DirectSum.of (ProjectiveSpectrum.Proj.twistGlobalSections 𝒮) (n + m))
     (mul_degreeSection 𝒮 n m a b).symm
 
 /-- The degreewise section maps, assembled into a ring map out of the direct sum of the
 homogeneous pieces of `S`. -/
 public def sumSectionsRingHom : letI := gradedRing 𝒮
-    (⨁ n : ℕ, 𝒮 n) →+* (⨁ n : ℕ, twistGlobalSections 𝒮 n) := by
+    (⨁ n : ℕ, 𝒮 n) →+* (⨁ n : ℕ, ProjectiveSpectrum.Proj.twistGlobalSections 𝒮 n) := by
   letI := gradedRing 𝒮
   refine DirectSum.toSemiring (degreeSectionSummandHom 𝒮) ?_ ?_
   · exact degreeSectionSummandHom_gradedOne 𝒮
@@ -180,13 +180,13 @@ public def sumSectionsRingHom : letI := gradedRing 𝒮
 /-- On the degree-`n` summand the assembled ring map is the degree-`n` section map. -/
 public theorem sumSectionsRingHom_of : letI := gradedRing 𝒮
     ∀ (n : ℕ) (a : 𝒮 n), sumSectionsRingHom 𝒮 (DirectSum.of (fun i => 𝒮 i) n a) =
-      DirectSum.of (twistGlobalSections 𝒮) n (degreeSection 𝒮 n a) :=
+      DirectSum.of (ProjectiveSpectrum.Proj.twistGlobalSections 𝒮) n (ProjectiveSpectrum.Proj.degreeSection 𝒮 n a) :=
   fun n a => DirectSum.toAddMonoid_of (degreeSectionSummandHom 𝒮) n a
 
 /-- The canonical ring map `S → ⨁ n ≥ 0, Γ(Proj(S), 𝒪(n))`: decompose a ring element into its
 homogeneous pieces and take the global section attached to each. -/
 public def sectionsRingHom : letI := gradedRing 𝒮
-    S →+* (⨁ n : ℕ, twistGlobalSections 𝒮 n) := by
+    S →+* (⨁ n : ℕ, ProjectiveSpectrum.Proj.twistGlobalSections 𝒮 n) := by
   letI := gradedRing 𝒮
   exact (sumSectionsRingHom 𝒮).comp (DirectSum.decomposeRingEquiv 𝒮).toRingHom
 
@@ -194,7 +194,7 @@ public def sectionsRingHom : letI := gradedRing 𝒮
 map, landed in the degree-`n` summand. -/
 public theorem sectionsRingHom_apply_homogeneous : letI := gradedRing 𝒮
     ∀ (n : ℕ) (a : 𝒮 n), sectionsRingHom 𝒮 a.val =
-      DirectSum.of (twistGlobalSections 𝒮) n (degreeSection 𝒮 n a) := by
+      DirectSum.of (ProjectiveSpectrum.Proj.twistGlobalSections 𝒮) n (ProjectiveSpectrum.Proj.degreeSection 𝒮 n a) := by
   intro n a
   have hcomp : sectionsRingHom 𝒮 a.val =
       sumSectionsRingHom 𝒮 (DirectSum.decompose 𝒮 a.val) := rfl

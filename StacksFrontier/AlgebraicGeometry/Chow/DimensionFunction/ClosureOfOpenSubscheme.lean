@@ -43,7 +43,7 @@ namespace Stacks.Chow
 delta-dimension is read off at the generic point, which the open immersion matches, and the
 relative dimension does not see an open immersion. -/
 theorem schemeDeltaDimension_eq_of_isOpenImmersion (C : ChowSituation.{u}) {Y Z : Scheme.{u}}
-    (m : Y ⟶ Z) [IsOpenImmersion m] [IsIntegral Y] [IsIntegral Z] (sZ : Z ⟶ C.S)
+    (m : Y ⟶ Z) [IsOpenImmersion m] [AlgebraicGeometry.IsIntegral Y] [AlgebraicGeometry.IsIntegral Z] (sZ : Z ⟶ C.S)
     [LocallyOfFiniteType sZ] (sY : Y ⟶ C.S) [LocallyOfFiniteType sY] (hm : m ≫ sZ = sY) :
     schemeDeltaDimension C sZ = schemeDeltaDimension C sY := by
   rw [schemeDeltaDimension_eq_genericPoint C sZ, schemeDeltaDimension_eq_genericPoint C sY,
@@ -53,7 +53,7 @@ theorem schemeDeltaDimension_eq_of_isOpenImmersion (C : ChowSituation.{u}) {Y Z 
 /-- The delta-dimension of an integral scheme locally of finite type over the base is unchanged
 on passing to an integral open subscheme. -/
 theorem schemeDeltaDimension_comp_open (C : ChowSituation.{u}) {X Y : Scheme.{u}} (i : Y ⟶ X)
-    [IsOpenImmersion i] [IsIntegral X] (p : X ⟶ C.S) [LocallyOfFiniteType p] [IsIntegral Y] :
+    [IsOpenImmersion i] [AlgebraicGeometry.IsIntegral X] (p : X ⟶ C.S) [LocallyOfFiniteType p] [AlgebraicGeometry.IsIntegral Y] :
     schemeDeltaDimension C (i ≫ p) = schemeDeltaDimension C p :=
   (schemeDeltaDimension_eq_of_isOpenImmersion C i p (i ≫ p) rfl).symm
 
@@ -61,10 +61,10 @@ theorem schemeDeltaDimension_comp_open (C : ChowSituation.{u}) {X Y : Scheme.{u}
 same delta-dimension over the base as that closed subscheme. -/
 theorem closureIdeal_schemeDeltaDimension {U X : Scheme.{u}} (C : ChowSituation.{u}) (j : U ⟶ X)
     [IsOpenImmersion j] (sX : X ⟶ C.S) [LocallyOfFiniteType sX] (sU : U ⟶ C.S)
-    [LocallyOfFiniteType sU] (hj : j ≫ sX = sU) (I : U.IdealSheafData) [IsIntegral I.subscheme]
+    [LocallyOfFiniteType sU] (hj : j ≫ sX = sU) (I : U.IdealSheafData) [AlgebraicGeometry.IsIntegral I.subscheme]
     {n : ℤ} (hI : schemeDeltaDimension C (I.subschemeι ≫ sU) = (n : EInt)) :
     schemeDeltaDimension C ((IdealSheaf.closureIdeal j I).subschemeι ≫ sX) = (n : EInt) := by
-  have : IsIntegral (IdealSheaf.closureIdeal j I).subscheme :=
+  have : AlgebraicGeometry.IsIntegral (IdealSheaf.closureIdeal j I).subscheme :=
     IdealSheaf.closureIdeal_integral j I
   refine (schemeDeltaDimension_eq_of_isOpenImmersion C
     (IdealSheaf.closureSubschemeOpenMap j I) _ _ ?_).trans hI

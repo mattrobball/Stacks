@@ -51,6 +51,7 @@ this needs neither a Noetherian hypothesis nor a comparison of the two charts.
 * [Stacks Project, Tag 02G4](https://stacks.math.columbia.edu/tag/02G4)
 -/
 
+namespace Stacks
 @[expose] public section
 
 open CategoryTheory
@@ -58,8 +59,9 @@ open CategoryTheory
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
-variable {X Y : Scheme.{u}}
+variable {X Y : AlgebraicGeometry.Scheme.{u}}
 
 /-- **Stacks Project, Tag 0475.** The locus where a morphism of schemes is unramified is open. -/
 @[stacks 0475 "openness of the unramified locus", sga "1 I 3.3"]
@@ -80,7 +82,7 @@ theorem isOpen_setOf_gUnramifiedAt (f : X ⟶ Y) : IsOpen {x : X | GUnramifiedAt
 unramifiedness, and the inverse image of `V` is affine, then the map of sections over `V` is
 formally unramified. -/
 theorem formallyUnramified_sections_of_unramifiedAt (f : X ⟶ Y)
-    {V : Y.Opens} (hV : IsAffineOpen V) (hU : IsAffineOpen (f ⁻¹ᵁ V))
+    {V : Y.Opens} (hV : AlgebraicGeometry.IsAffineOpen V) (hU : AlgebraicGeometry.IsAffineOpen (f ⁻¹ᵁ V))
     (h : ∀ x : X, f x ∈ V → UnramifiedAt f x) :
     letI : Algebra Γ(Y, V) Γ(X, f ⁻¹ᵁ V) := (f.appLE V (f ⁻¹ᵁ V) le_rfl).hom.toAlgebra
     Algebra.FormallyUnramified Γ(Y, V) Γ(X, f ⁻¹ᵁ V) := by
@@ -88,7 +90,7 @@ theorem formallyUnramified_sections_of_unramifiedAt (f : X ⟶ Y)
   rw [← Algebra.unramifiedLocus_eq_univ_iff, Set.eq_univ_iff_forall]
   intro q
   obtain ⟨x, hxq⟩ : ∃ x : (f ⁻¹ᵁ V), hU.primeIdealOf x = q :=
-    ⟨(Scheme.homeoOfIso hU.isoSpec).symm q, (Scheme.homeoOfIso hU.isoSpec).apply_symm_apply q⟩
+    ⟨(AlgebraicGeometry.Scheme.homeoOfIso hU.isoSpec).symm q, (AlgebraicGeometry.Scheme.homeoOfIso hU.isoSpec).apply_symm_apply q⟩
   rw [← hxq, ← formallyUnramified_stalkMap_iff V hV (f ⁻¹ᵁ V) hU le_rfl x.property]
   obtain ⟨U₀, hU₀, hxU₀, V₀, hV₀, e, halg⟩ := h x.val x.property
   rw [formallyUnramified_stalkMap_iff V₀ hV₀ U₀ hU₀ e hxU₀]
@@ -102,7 +104,7 @@ unramifiedness, and the map of sections over `V` is flat of finite presentation 
 inverse image, then that map of sections is étale. -/
 @[ega "IV 17.6.1" "c ⇒ a, special case", ega "IV 17.7.10" "special case"]
 theorem etale_sections_of_unramifiedAt (f : X ⟶ Y)
-    {V : Y.Opens} (hV : IsAffineOpen V) (hU : IsAffineOpen (f ⁻¹ᵁ V))
+    {V : Y.Opens} (hV : AlgebraicGeometry.IsAffineOpen V) (hU : AlgebraicGeometry.IsAffineOpen (f ⁻¹ᵁ V))
     (h : ∀ x : X, f x ∈ V → UnramifiedAt f x)
     (hflat : letI : Algebra Γ(Y, V) Γ(X, f ⁻¹ᵁ V) := (f.appLE V (f ⁻¹ᵁ V) le_rfl).hom.toAlgebra
       Module.Flat Γ(Y, V) Γ(X, f ⁻¹ᵁ V))
@@ -124,3 +126,4 @@ theorem etale_sections_of_unramifiedAt (f : X ⟶ Y)
 end AlgebraicGeometry
 
 end
+end Stacks

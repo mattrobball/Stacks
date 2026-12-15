@@ -44,9 +44,11 @@ categories by Stacks 04W9 (`CategoryTheory.Functor.Stackification.restrict_isEqu
 * [Stacks 04W9](https://stacks.math.columbia.edu/tag/04W9).
 -/
 
+namespace Stacks
 @[expose] public section
 
 namespace CategoryTheory.Functor
+open scoped _root_.CategoryTheory _root_.CategoryTheory.Functor
 
 /-! ### Determinacy up to unique 2-isomorphism -/
 
@@ -54,10 +56,10 @@ namespace Stackification
 
 universe vb' v u₁ u₂ u₃ u₄
 
-variable {𝒞 : Type u₁} [Category.{vb'} 𝒞] {𝒜 : Type u₂} [Category.{v} 𝒜]
-  {ℬ : Type u₃} [Category.{v} ℬ] {𝒳 : Type u₄} [Category.{v} 𝒳]
+variable {𝒞 : Type u₁} [CategoryTheory.Category.{vb'} 𝒞] {𝒜 : Type u₂} [CategoryTheory.Category.{v} 𝒜]
+  {ℬ : Type u₃} [CategoryTheory.Category.{v} ℬ] {𝒳 : Type u₄} [CategoryTheory.Category.{v} 𝒳]
   {p : 𝒜 ⥤ 𝒞} {p' : ℬ ⥤ 𝒞} {q : 𝒳 ⥤ 𝒞} [p.IsFibered] [p'.IsFibered] [q.IsFibered]
-  {G : 𝒜 ⥤ ℬ} {F : 𝒜 ⥤ 𝒳} (J : GrothendieckTopology 𝒞)
+  {G : 𝒜 ⥤ ℬ} {F : 𝒜 ⥤ 𝒳} (J : CategoryTheory.GrothendieckTopology 𝒞)
 
 /-- **Two stackifications are equivalent, by a comparison unique up to unique 2-isomorphism.**
 Let `G : 𝒜 ⥤ ℬ` and `F : 𝒜 ⥤ 𝒳` be 1-morphisms of fibred categories over `𝒞` into stacks `p'` and
@@ -71,21 +73,21 @@ The comparison is the preimage of `F` under restriction along `G`, which is an e
 morphism categories by Stacks 04W9; uniqueness of `β` is faithfulness of restriction, and `H` is
 an equivalence over `𝒞` by
 `CategoryTheory.Functor.Stackification.nonempty_isEquivalenceOver_of_natIso`. -/
-theorem exists_isEquivalenceOver_and_existsUnique_iso (hG : p.IsFibredOneMorphism p' G)
-    (hF : p.IsFibredOneMorphism q F)
+theorem exists_isEquivalenceOver_and_existsUnique_iso (hG : (IsFibredOneMorphism p p' G))
+    (hF : (IsFibredOneMorphism p q F))
     (hGmor : ∀ (U : 𝒞) (a b : p.Fiber U),
-      Presheaf.IsLocallyInjective (J.over U) (hG.morPresheafMap a b) ∧
-        Presheaf.IsLocallySurjective (J.over U) (hG.morPresheafMap a b))
+      CategoryTheory.Presheaf.IsLocallyInjective (J.over U) (hG.morPresheafMap a b) ∧
+        CategoryTheory.Presheaf.IsLocallySurjective (J.over U) (hG.morPresheafMap a b))
     (hGobj : ∀ (U : 𝒞) (x : p'.Fiber U), ∃ R ∈ J U,
       ∀ ⦃V : 𝒞⦄ ⦃f : V ⟶ U⦄, R.arrows f →
         (fiberFunctorOfCompEq hG.comp_eq V).essImage (pullbackFiber p' x f))
     (hFmor : ∀ (U : 𝒞) (a b : p.Fiber U),
-      Presheaf.IsLocallyInjective (J.over U) (hF.morPresheafMap a b) ∧
-        Presheaf.IsLocallySurjective (J.over U) (hF.morPresheafMap a b))
+      CategoryTheory.Presheaf.IsLocallyInjective (J.over U) (hF.morPresheafMap a b) ∧
+        CategoryTheory.Presheaf.IsLocallySurjective (J.over U) (hF.morPresheafMap a b))
     (hFobj : ∀ (U : 𝒞) (x : q.Fiber U), ∃ R ∈ J U,
       ∀ ⦃V : 𝒞⦄ ⦃f : V ⟶ U⦄, R.arrows f →
         (fiberFunctorOfCompEq hF.comp_eq V).essImage (pullbackFiber q x f))
-    (hp' : p'.IsStack J) (hq : q.IsStack J) :
+    (hp' : (IsStack p' J)) (hq : (IsStack q J)) :
     ∃ H : FibredMor p' q, Nonempty (IsEquivalenceOver p' q H.functor) ∧
       ∃ α : (restrictMor hG).obj H ≅ ⟨F, hF⟩,
         ∀ (H' : FibredMor p' q) (α' : (restrictMor hG).obj H' ≅ ⟨F, hF⟩),
@@ -105,8 +107,8 @@ theorem exists_isEquivalenceOver_and_existsUnique_iso (hG : p.IsFibredOneMorphis
       ⟨R.preimageIso (α ≪≫ α'.symm), by ext; simp [R], fun β hβ ↦ ?_⟩⟩
   ext
   apply R.map_injective
-  rw [← cancel_mono α'.hom]
-  simpa [R] using congrArg Iso.hom hβ
+  rw [← CategoryTheory.cancel_mono α'.hom]
+  simpa [R] using congrArg CategoryTheory.Iso.hom hβ
 
 end Stackification
 
@@ -114,8 +116,8 @@ section Stackification
 
 universe w t₁ t₂ vb
 
-variable {𝒞 : Type t₁} [Category.{vb} 𝒞] {𝒴 : Type t₂} [Category.{max t₁ t₂ w vb} 𝒴]
-  (q : 𝒴 ⥤ 𝒞) [q.IsFibered] (J : GrothendieckTopology 𝒞)
+variable {𝒞 : Type t₁} [CategoryTheory.Category.{vb} 𝒞] {𝒴 : Type t₂} [CategoryTheory.Category.{max t₁ t₂ w vb} 𝒴]
+  (q : 𝒴 ⥤ 𝒞) [q.IsFibered] (J : CategoryTheory.GrothendieckTopology 𝒞)
 
 universe u
 
@@ -143,22 +145,22 @@ covering {U_i → U} as a covering sieve, and 'unique up to unique 2-isomorphism
 1-morphism with a 2-isomorphism G ⋙ H ≅ F exists, is an equivalence over 𝒞, and is unique up to \
 exactly one compatible 2-isomorphism"]
 theorem exists_isStackification_and_unique :
-    ∃ (𝒴' : Type (max t₁ t₂ w vb)) (inst : Category.{max t₁ t₂ w vb} 𝒴'),
+    ∃ (𝒴' : Type (max t₁ t₂ w vb)) (inst : CategoryTheory.Category.{max t₁ t₂ w vb} 𝒴'),
       letI := inst
       ∃ (q' : 𝒴' ⥤ 𝒞) (instq : q'.IsFibered),
         letI := instq
-        ∃ (G : 𝒴 ⥤ 𝒴') (hG : q.IsFibredOneMorphism q' G),
-          q'.IsStack J ∧
+        ∃ (G : 𝒴 ⥤ 𝒴') (hG : (IsFibredOneMorphism q q' G)),
+          (IsStack q' J) ∧
             (∀ (U : 𝒞) (x y : q.Fiber U),
-                Presheaf.IsLocallyInjective (J.over U) (hG.morPresheafMap x y) ∧
-                  Presheaf.IsLocallySurjective (J.over U) (hG.morPresheafMap x y)) ∧
+                CategoryTheory.Presheaf.IsLocallyInjective (J.over U) (hG.morPresheafMap x y) ∧
+                  CategoryTheory.Presheaf.IsLocallySurjective (J.over U) (hG.morPresheafMap x y)) ∧
               (∀ (U : 𝒞) (x' : q'.Fiber U), ∃ R ∈ J U, ∀ ⦃V : 𝒞⦄ ⦃f : V ⟶ U⦄, R.arrows f →
                 (fiberFunctorOfCompEq hG.comp_eq V).essImage (pullbackFiber q' x' f)) ∧
-              ∀ (𝒳 : Type u) [Category.{max t₁ t₂ w vb} 𝒳] (r : 𝒳 ⥤ 𝒞) [r.IsFibered]
-                (F : 𝒴 ⥤ 𝒳) (hF : q.IsFibredOneMorphism r F), r.IsStack J →
+              ∀ (𝒳 : Type u) [CategoryTheory.Category.{max t₁ t₂ w vb} 𝒳] (r : 𝒳 ⥤ 𝒞) [r.IsFibered]
+                (F : 𝒴 ⥤ 𝒳) (hF : (IsFibredOneMorphism q r F)), (IsStack r J) →
                 (∀ (U : 𝒞) (x y : q.Fiber U),
-                  Presheaf.IsLocallyInjective (J.over U) (hF.morPresheafMap x y) ∧
-                    Presheaf.IsLocallySurjective (J.over U) (hF.morPresheafMap x y)) →
+                  CategoryTheory.Presheaf.IsLocallyInjective (J.over U) (hF.morPresheafMap x y) ∧
+                    CategoryTheory.Presheaf.IsLocallySurjective (J.over U) (hF.morPresheafMap x y)) →
                 (∀ (U : 𝒞) (x : r.Fiber U), ∃ R ∈ J U, ∀ ⦃V : 𝒞⦄ ⦃f : V ⟶ U⦄, R.arrows f →
                   (fiberFunctorOfCompEq hF.comp_eq V).essImage (pullbackFiber r x f)) →
                 ∃ H : FibredMor q' r, Nonempty (IsEquivalenceOver q' r H.functor) ∧
@@ -166,7 +168,7 @@ theorem exists_isStackification_and_unique :
                     ∀ (H' : FibredMor q' r) (α' : (restrictMor hG).obj H' ≅ ⟨F, hF⟩),
                       ∃! β : H ≅ H', (restrictMor hG).mapIso β ≪≫ α' = α := by
   obtain ⟨hst, hmor, hobj⟩ := isStackification_toStageThree q J
-  exact ⟨q.StageThree J, inferInstance, q.stageThreeProj J, inferInstance, q.toStageThree J,
+  exact ⟨(StageThree q J), inferInstance, (stageThreeProj q J), inferInstance, (toStageThree q J),
     isFibredOneMorphism_toStageThree q J, hst, hmor, hobj,
     fun _ _ _ _ _ hF hr hFmor hFobj ↦
       Stackification.exists_isEquivalenceOver_and_existsUnique_iso J
@@ -177,3 +179,4 @@ end Stackification
 end CategoryTheory.Functor
 
 end
+end Stacks

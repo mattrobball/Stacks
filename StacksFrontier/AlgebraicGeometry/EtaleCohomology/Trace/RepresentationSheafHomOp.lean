@@ -25,14 +25,16 @@ the finite `Λᵐᵒᵖ`-module `Hom_ℤ(M, W)` with the conjugation action
   `SheafHom_{ℤ/n}(ℱ_M, ℱ_W) ≅ ℱ_{Hom_ℤ(M, W)}`.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite Stacks.ConstantSheaf Stacks.GroupCohomology
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.Opposite Stacks.ConstantSheaf Stacks.GroupCohomology
   Stacks.AbelianInternalHom Stacks.ModuleCatLift
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 variable (B : BigEtaleSite.{u}) (X : B.Scheme) [ConnectedSpace X.obj]
   (x : GeometricPoint X.obj) (Λ : Type) [Ring Λ] [Finite Λ] (n : ℕ) [NeZero n] [Algebra (ZMod n) Λ]
@@ -182,3 +184,4 @@ theorem representationSheafModuleSheafHomIso_naturality
 end AlgebraicGeometry
 
 end
+end Stacks

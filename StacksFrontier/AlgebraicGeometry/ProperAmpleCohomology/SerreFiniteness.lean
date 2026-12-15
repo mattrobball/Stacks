@@ -210,7 +210,7 @@ theorem moduleFinite_twistModule_of_gen {X : Scheme.{u}} (G L : X.Modules)
       have h1 : DirectSum.of (twistSections G L) (m₀ + n) (a j ≫ actMap (s j) n) =
           DirectSum.of (powSections L) n (a j) • DirectSum.of (twistSections G L) m₀ (s j) := by
         rw [of_smul_of]
-        exact DirectSum.of_eq_of_gradedMonoid_eq (mk_eq (Nat.add_comm m₀ n) _)
+        exact DirectSum.of_eq_of_gradedMonoid_eq (TwistedSections.mk_eq (Nat.add_comm m₀ n) _)
       rw [h1]
       exact Submodule.smul_mem _ _ (Submodule.subset_span (hsT j))
   have main : ∀ z : twistModule G L,
@@ -294,7 +294,7 @@ of `H⁰(X, 𝒩)` with the morphisms out of the monoidal unit, and then read as
 `R` rather than in the global functions `Γ(X, ⊤)`. -/
 theorem exists_finset_eq_sum_base {X : Scheme.{u}} {R : Type u} [CommRing R]
     [IsNoetherianRing R] (f : X ⟶ Spec (CommRingCat.of R)) [IsProper f] (N : X.Modules)
-    [_root_.SheafOfModules.IsCoherent N] :
+    [Root.SheafOfModules.IsCoherent N] :
     ∃ t : Finset (𝟙_ X.Modules ⟶ N), ∀ u : 𝟙_ X.Modules ⟶ N,
       ∃ c : (𝟙_ X.Modules ⟶ N) → R, u = ∑ y ∈ t, specAlgebraRingHom R f (c y) • y := by
   classical
@@ -340,7 +340,7 @@ This is the graded module engine fed with the Serre bootstrap
 (`Stacks.SectionRingZero.exists_finset_span_eq_top` at the coherent module `𝒢 ⊗ ℒ ^⊗ p`). -/
 theorem moduleFinite_twistModule_of_isCoherent {X : Scheme.{u}} {R : Type u} [CommRing R]
     [IsNoetherianRing R] (f : X ⟶ Spec (CommRingCat.of R)) [IsProper f] (G L : X.Modules)
-    [_root_.SheafOfModules.IsCoherent G] [Stacks.Ample.IsInvertibleModule X L]
+    [Root.SheafOfModules.IsCoherent G] [Stacks.Ample.IsInvertibleModule X L]
     (hL : Stacks.Ample.IsAmple X L) :
     letI := Stacks.SectionRingGeometric.schemeSectionCommRing X L
     Module.Finite (sectionRing L) (twistModule G L) := by
@@ -360,16 +360,18 @@ The source's module is spelled here as `Γ_*(X, ℱ ⊗ ℒ ^⊗ k, ℒ)`: its d
 nonnegative integers `d` runs over the integers `≥ k`, which is the source's index set. -/
 theorem moduleFinite_twistModule {X : Scheme.{u}} {R : Type u} [CommRing R] [IsNoetherianRing R]
     (f : X ⟶ Spec (CommRingCat.of R)) [IsProper f] (F L : X.Modules)
-    [_root_.SheafOfModules.IsCoherent F] [Stacks.Ample.IsInvertibleModule X L]
+    [Root.SheafOfModules.IsCoherent F] [Stacks.Ample.IsInvertibleModule X L]
     (hL : Stacks.Ample.IsAmple X L) (k : ℤ) :
     letI := Stacks.SectionRingGeometric.schemeSectionCommRing X L
     Module.Finite (sectionRing L)
       (twistModule (F ⊗ Stacks.Ample.tensorPowModule X L k) L) := by
   show Module.Finite (sectionRing L) (twistModule (F ⊗ Stacks.Ample.tensorPowModule X L k) L)
   have := isLocallyNoetherian_of_isProper f
-  have : (F ⊗ Stacks.Ample.tensorPowModule X L k).IsCoherent :=
+  have hCoherent :
+      Root.SheafOfModules.IsCoherent (F ⊗ Stacks.Ample.tensorPowModule X L k : X.Modules) :=
     isCoherent_tensorObj F (Stacks.Ample.tensorPowModule X L k) inferInstance
-  exact moduleFinite_twistModule_of_isCoherent f _ L hL
+  exact @moduleFinite_twistModule_of_isCoherent X R _ _ f _
+    (F ⊗ Stacks.Ample.tensorPowModule X L k) L hCoherent inferInstance hL
 
 /-! ### Clause (1) -/
 
@@ -393,7 +395,7 @@ theorem ringHomFiniteType_sectionRing {X : Scheme.{u}} {R : Type u} [CommRing R]
   change RingHom.FiniteType ((sectionRingZeroHom X L).comp (specAlgebraRingHom R f))
   classical
   have := isLocallyNoetherian_of_isProper f
-  have hcoh : ∀ q : ℕ, (natTensorPow L q).IsCoherent := by
+  have hcoh : ∀ q : ℕ, Root.SheafOfModules.IsCoherent (natTensorPow L q : X.Modules) := by
     intro q
     rw [← Stacks.SectionRingProjTheta.twistPow_unit L q]
     exact isCoherent_twistPow (𝟙_ X.Modules) L (isCoherent_tensorUnit X) q

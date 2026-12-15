@@ -41,14 +41,16 @@ model is supplied for it inside the proof.
 * [Stacks Project, Tag 08FW](https://stacks.math.columbia.edu/tag/08FW)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Pretriangulated
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.Pretriangulated
 open scoped ZeroObject
 
 universe u v w d
 
 namespace AlgebraicGeometry.RingedSite
+open scoped _root_.AlgebraicGeometry
 
 variable (X : RingedSite.{u, v, w})
   [HasSheafify X.J AddCommGrpCat.{w}] [X.J.WEqualsLocallyBijective AddCommGrpCat.{w}]
@@ -113,3 +115,4 @@ instance isPseudoCoherentObject_isStableUnderRetracts :
 end AlgebraicGeometry.RingedSite
 
 end
+end Stacks

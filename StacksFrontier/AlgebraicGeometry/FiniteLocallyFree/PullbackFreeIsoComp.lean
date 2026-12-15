@@ -64,12 +64,12 @@ variable {X Y Z : Scheme.{u}} (f : X ⟶ Y) (g : Y ⟶ Z)
 /-- **The free comparison of an inverse image is pseudo-functorial.**  Taking the inverse image
 along `f` of the free comparison of `g` and then comparing again is contracting the iterated
 inverse image and comparing once, for the composite `f ≫ g`. -/
-theorem pullbackComp_hom_app_free_comp_pullbackFreeIso_hom (I : Type u) :
+theorem _root_.Stacks.AlgebraicGeometry.Scheme.Modules.pullbackComp_hom_app_free_comp_pullbackFreeIso_hom (I : Type u) :
     (Scheme.Modules.pullbackComp f g).hom.app
           (_root_.SheafOfModules.free (R := Z.ringCatSheaf) I) ≫
-        (Scheme.Modules.pullbackFreeIso (f ≫ g) I).hom =
-      (Scheme.Modules.pullback f).map (Scheme.Modules.pullbackFreeIso g I).hom ≫
-        (Scheme.Modules.pullbackFreeIso f I).hom := by
+        (Stacks.AlgebraicGeometry.Scheme.Modules.pullbackFreeIso (f ≫ g) I).hom =
+      (Scheme.Modules.pullback f).map (Stacks.AlgebraicGeometry.Scheme.Modules.pullbackFreeIso g I).hom ≫
+        (Stacks.AlgebraicGeometry.Scheme.Modules.pullbackFreeIso f I).hom := by
   have : (_root_.SheafOfModules.pushforward.{u} f.toRingCatSheafHom).IsRightAdjoint :=
     inferInstanceAs ((Scheme.Modules.pushforward f).IsRightAdjoint)
   have : (_root_.SheafOfModules.pushforward.{u} g.toRingCatSheafHom).IsRightAdjoint :=
@@ -106,33 +106,33 @@ the two functors followed by the inverse-image comparison, and
 the two inverse-image comparisons that are left. -/
 theorem pullback_map_restrictFreeIso_hom_comp_pullbackFreeIso_hom (I : Type u) :
     (Scheme.Modules.pullback c).map (restrictFreeIso p I).hom ≫
-          (Scheme.Modules.pullbackFreeIso c I).hom =
+          (AlgebraicGeometry.Scheme.Modules.pullbackFreeIso c I).hom =
       (Scheme.Modules.pullback c).map ((Scheme.Modules.restrictFunctorIsoPullback p).hom.app
             (_root_.SheafOfModules.free (R := X'.ringCatSheaf) I)) ≫
-        (pullbackCompIsoOfEq c p hk
+        (AlgebraicGeometry.pullbackCompIsoOfEq c p hk
             (_root_.SheafOfModules.free (R := X'.ringCatSheaf) I)).hom ≫
-          (Scheme.Modules.pullbackFreeIso k I).hom := by
+          (AlgebraicGeometry.Scheme.Modules.pullbackFreeIso k I).hom := by
   subst hk
   have h0 : (restrictFreeIso p I).hom =
       (Scheme.Modules.restrictFunctorIsoPullback p).hom.app
           (_root_.SheafOfModules.free (R := X'.ringCatSheaf) I) ≫
-        (Scheme.Modules.pullbackFreeIso p I).hom :=
+        (AlgebraicGeometry.Scheme.Modules.pullbackFreeIso p I).hom :=
     congrArg Iso.hom (restrictFreeIso_eq p I)
   have h1 : (Scheme.Modules.pullback c).map (restrictFreeIso p I).hom =
       (Scheme.Modules.pullback c).map
           ((Scheme.Modules.restrictFunctorIsoPullback p).hom.app
             (_root_.SheafOfModules.free (R := X'.ringCatSheaf) I)) ≫
-        (Scheme.Modules.pullback c).map (Scheme.Modules.pullbackFreeIso p I).hom :=
+        (Scheme.Modules.pullback c).map (AlgebraicGeometry.Scheme.Modules.pullbackFreeIso p I).hom :=
     (congrArg (Scheme.Modules.pullback c).map h0).trans
       ((Scheme.Modules.pullback c).map_comp _ _)
-  refine (congrArg (· ≫ (Scheme.Modules.pullbackFreeIso c I).hom) h1).trans ?_
+  refine (congrArg (· ≫ (AlgebraicGeometry.Scheme.Modules.pullbackFreeIso c I).hom) h1).trans ?_
   refine (Category.assoc _ _ _).trans ?_
   refine congrArg ((Scheme.Modules.pullback c).map
       ((Scheme.Modules.restrictFunctorIsoPullback p).hom.app
         (_root_.SheafOfModules.free (R := X'.ringCatSheaf) I)) ≫ ·) ?_
   refine Eq.trans
-    (Scheme.Modules.pullbackComp_hom_app_free_comp_pullbackFreeIso_hom c p I).symm ?_
-  exact congrArg (· ≫ (Scheme.Modules.pullbackFreeIso (c ≫ p) I).hom)
+    (AlgebraicGeometry.Scheme.Modules.pullbackComp_hom_app_free_comp_pullbackFreeIso_hom c p I).symm ?_
+  exact congrArg (· ≫ (AlgebraicGeometry.Scheme.Modules.pullbackFreeIso (c ≫ p) I).hom)
     (Category.comp_id ((Scheme.Modules.pullbackComp c p).hom.app
       (_root_.SheafOfModules.free (R := X'.ringCatSheaf) I))).symm
 

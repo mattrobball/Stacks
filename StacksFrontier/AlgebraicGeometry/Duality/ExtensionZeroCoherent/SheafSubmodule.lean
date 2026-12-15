@@ -42,16 +42,18 @@ Mathlib's instance across the `def` `Scheme.Modules`, so `⊤` and `sInf` are av
 
 @[expose] public section
 
+namespace Stacks
 universe u
 
 open CategoryTheory Opposite TopologicalSpace
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- The preimage of a subsheaf `Q ⊆ N` along a morphism `f : M ⟶ N` of sheaves of modules: on
 every open it is the preimage of `Q`'s sections under the component of `f`. -/
 @[sga "6 0 2.11"]
-public def sheafSubmoduleComap {X : Scheme.{u}} {M N : X.Modules} (f : M ⟶ N)
+public def sheafSubmoduleComap {X : AlgebraicGeometry.Scheme.{u}} {M N : X.Modules} (f : M ⟶ N)
     (Q : N.Submodule) : M.Submodule where
   toSubmodule :=
     { obj U := (Q.toSubmodule.obj U).comap (ModuleCat.Hom.hom (f.val.app U))
@@ -81,7 +83,7 @@ public def sheafSubmoduleComap {X : Scheme.{u}} {M N : X.Modules} (f : M ⟶ N)
 
 /-- The morphism `P ⟶ Q` of subsheaves induced by a morphism `f : M ⟶ N` which carries `P`
 into `Q`. -/
-public def sheafSubmoduleMap {X : Scheme.{u}} {M N : X.Modules} (f : M ⟶ N)
+public def sheafSubmoduleMap {X : AlgebraicGeometry.Scheme.{u}} {M N : X.Modules} (f : M ⟶ N)
     (P : M.Submodule) (Q : N.Submodule)
     (h : P ≤ sheafSubmoduleComap f Q) : P.toSheafOfModules ⟶ Q.toSheafOfModules := by
   have h' : P.toSubmodule ≤ (sheafSubmoduleComap f Q).toSubmodule :=
@@ -102,7 +104,7 @@ public def sheafSubmoduleMap {X : Scheme.{u}} {M N : X.Modules} (f : M ⟶ N)
   exact ⟨g⟩
 
 /-- The morphism of subsheaves induced by the zero morphism is zero. -/
-public lemma sheafSubmoduleMap_zero {X : Scheme.{u}} {M N : X.Modules}
+public lemma sheafSubmoduleMap_zero {X : AlgebraicGeometry.Scheme.{u}} {M N : X.Modules}
     (P : M.Submodule) (Q : N.Submodule)
     (h : P ≤ sheafSubmoduleComap (0 : M ⟶ N) Q) :
     sheafSubmoduleMap (0 : M ⟶ N) P Q h = 0 := by
@@ -114,7 +116,7 @@ public lemma sheafSubmoduleMap_zero {X : Scheme.{u}} {M N : X.Modules}
   rfl
 
 /-- The morphism of subsheaves induced by `f` is `f` itself, read inside the ambient sheaves. -/
-public lemma sheafSubmoduleMap_comp_ι {X : Scheme.{u}} {M N : X.Modules} (f : M ⟶ N)
+public lemma sheafSubmoduleMap_comp_ι {X : AlgebraicGeometry.Scheme.{u}} {M N : X.Modules} (f : M ⟶ N)
     (P : M.Submodule) (Q : N.Submodule) (h : P ≤ sheafSubmoduleComap f Q) :
     sheafSubmoduleMap f P Q h ≫ Q.ι = P.ι ≫ f := by
   apply SheafOfModules.hom_ext
@@ -126,7 +128,7 @@ public lemma sheafSubmoduleMap_comp_ι {X : Scheme.{u}} {M N : X.Modules} (f : M
 
 /-- A morphism into a subsheaf is determined by its composite with the inclusion into the
 ambient sheaf. -/
-public lemma cancel_sheafSubmodule_ι {X : Scheme.{u}} {M : X.Modules}
+public lemma cancel_sheafSubmodule_ι {X : AlgebraicGeometry.Scheme.{u}} {M : X.Modules}
     (P : M.Submodule) {A : X.Modules} (f g : A ⟶ P.toSheafOfModules)
     (h : f ≫ P.ι = g ≫ P.ι) : f = g := by
   apply SheafOfModules.hom_ext
@@ -138,7 +140,7 @@ public lemma cancel_sheafSubmodule_ι {X : Scheme.{u}} {M : X.Modules}
   exact congrArg (fun k => (k.val.app U).hom x) h
 
 /-- A subsheaf which contains every section over every affine open is the whole sheaf. -/
-public lemma sheafSubmodule_eq_top_of_affine {X : Scheme.{u}} {M : X.Modules}
+public lemma sheafSubmodule_eq_top_of_affine {X : AlgebraicGeometry.Scheme.{u}} {M : X.Modules}
     (P : M.Submodule) (hP : ∀ U : X.affineOpens,
       (⊤ : Submodule Γ(X, U) Γ(M, U)) ≤ P.toSubmodule.obj (op U.val)) : P = ⊤ := by
   apply le_antisymm le_top
@@ -165,7 +167,7 @@ public lemma sheafSubmodule_eq_top_of_affine {X : Scheme.{u}} {M : X.Modules}
   simp [htop]
 
 /-- The top subsheaf of `M` is the top submodule of the underlying presheaf of modules. -/
-public lemma sheafTop_toSubmodule {X : Scheme.{u}} {M : X.Modules} :
+public lemma sheafTop_toSubmodule {X : AlgebraicGeometry.Scheme.{u}} {M : X.Modules} :
     (⊤ : M.Submodule).toSubmodule = (⊤ : M.val.Submodule) := by
   rw [show (⊤ : M.Submodule) = sInf (∅ : Set M.Submodule) from rfl,
     SheafOfModules.Submodule.toSubmodule_sInf (M := M)]
@@ -174,13 +176,13 @@ public lemma sheafTop_toSubmodule {X : Scheme.{u}} {M : X.Modules} :
   simp
 
 /-- The top subsheaf of `M` has all of `M`'s sections over every open. -/
-public lemma sheafTop_obj {X : Scheme.{u}} {M : X.Modules} (U : (Opens X)ᵒᵖ) :
+public lemma sheafTop_obj {X : AlgebraicGeometry.Scheme.{u}} {M : X.Modules} (U : (Opens X)ᵒᵖ) :
     (⊤ : M.Submodule).toSubmodule.obj U = ⊤ := by
   rw [sheafTop_toSubmodule]
   simp
 
 /-- The inclusion of the top subsheaf of `M` into `M` is an isomorphism. -/
-public noncomputable def sheafTopIso {X : Scheme.{u}} (M : X.Modules) :
+public noncomputable def sheafTopIso {X : AlgebraicGeometry.Scheme.{u}} (M : X.Modules) :
     (⊤ : M.Submodule).toSheafOfModules ≅ M where
   hom := (⊤ : M.Submodule).ι
   inv := ⟨{
@@ -202,3 +204,4 @@ public noncomputable def sheafTopIso {X : Scheme.{u}} (M : X.Modules) :
     rfl
 
 end AlgebraicGeometry
+end Stacks

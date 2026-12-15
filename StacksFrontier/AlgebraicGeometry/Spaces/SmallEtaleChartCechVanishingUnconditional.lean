@@ -121,16 +121,18 @@ Lemma 03FJ is likewise already registered in the three cases Lemma 03FI admits, 
 * [Stacks Project, Tag 070S](https://stacks.math.columbia.edu/tag/070S)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 open Stacks.SheafOfModules.Tensor (ringSheaf)
 
 universe u
 
 namespace AlgebraicGeometry.SmallEtale
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigEtaleSite.{u}) (T : Scheme.{u}) (hT : B.Contains T)
+variable (B : BigEtaleSite.{u}) (T : AlgebraicGeometry.Scheme.{u}) (hT : B.Contains T)
     (G : T.Modules) [G.IsQuasicoherent]
 
 /-- The abelian presheaf underlying `Gᵃ` on the small étale site of `T` is the presheaf of
@@ -145,16 +147,17 @@ noncomputable def associatedModulePresheafIso' :
 end AlgebraicGeometry.SmallEtale
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 section Chart
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     (X : AlgebraicSpaces B S hS) (W : SmallEtale B S hS X.obj)
 
 /-- **The two readings of the slice at a chart as a category of schemes agree.** -/
 theorem representedSmallEtaleEquivalence_functor_comp_toOver :
     (representedSmallEtaleEquivalence B S hS ((SmallEtale.toOver B S hS X.obj).obj W)).functor ⋙
-        _root_.AlgebraicGeometry.SmallEtale.toOver (associatedBigEtaleSite B) (chartScheme W)
+        AlgebraicGeometry.SmallEtale.toOver (associatedBigEtaleSite B) (chartScheme W)
           ((SmallEtale.toOver B S hS X.obj).obj W).left.property =
       (SmallEtale.chartLocalizationEquivalence B S hS X.obj W).functor ⋙
         SmallEtale.sliceToOver B S hS X.obj W :=
@@ -164,7 +167,7 @@ theorem representedSmallEtaleEquivalence_functor_comp_toOver :
 theorem associatedPresheaf_comp_eq (G : (chartScheme W).Modules) [G.IsQuasicoherent] :
     (representedSmallEtaleEquivalence B S hS ((SmallEtale.toOver B S hS X.obj).obj W)).functor.op ⋙
         Stacks.Sites.associatedPresheaf (chartScheme W) G
-          (_root_.AlgebraicGeometry.SmallEtale.toOver (associatedBigEtaleSite B) (chartScheme W)
+          (AlgebraicGeometry.SmallEtale.toOver (associatedBigEtaleSite B) (chartScheme W)
             ((SmallEtale.toOver B S hS X.obj).obj W).left.property) =
       (SmallEtale.chartLocalizationEquivalence B S hS X.obj W).functor.op ⋙
         Stacks.Sites.associatedPresheaf (chartScheme W) G
@@ -188,7 +191,7 @@ noncomputable def representedAssociatedModulePresheafIso (G : (chartScheme W).Mo
   Functor.isoWhiskerLeft
       (representedSmallEtaleEquivalence B S hS
         ((SmallEtale.toOver B S hS X.obj).obj W)).functor.op
-      (_root_.AlgebraicGeometry.SmallEtale.associatedModulePresheafIso' (associatedBigEtaleSite B)
+      (SmallEtale.associatedModulePresheafIso' (associatedBigEtaleSite B)
         (chartScheme W) ((SmallEtale.toOver B S hS X.obj).obj W).left.property G) ≪≫
     eqToIso (associatedPresheaf_comp_eq B S hS X W G)
 
@@ -198,7 +201,7 @@ presheaf underlying the restriction of `K` to the slice at `W` is isomorphic to 
 pullback-sections presheaf of a quasi-coherent module on the chart's scheme. -/
 theorem exists_iso_associatedPresheaf_of_isAffine
     (K : SheafOfModules.{u} (structureRingSheaf B S hS X))
-    (hK : K.IsQuasicoherentOnSite) (hW : IsAffine (chartScheme W)) :
+    (hK : (Stacks.SheafOfModules.IsQuasicoherentOnSite K)) (hW : AlgebraicGeometry.IsAffine (chartScheme W)) :
     ∃ (G : (chartScheme W).Modules) (_ : G.IsQuasicoherent),
       Nonempty ((Over.forget W).op ⋙ K.val.presheaf ≅
         Stacks.Sites.associatedPresheaf (chartScheme W) G
@@ -221,7 +224,7 @@ theorem exists_iso_associatedPresheaf_of_isAffine
 
 end Chart
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
     {F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} {hF : IsAlgebraicSpace B S hS F}
 
 /-- **The `Ȟ^p = 0` clause of Descent, Lemma 03FJ for the small étale site of an algebraic
@@ -232,9 +235,9 @@ chart of `F` whose underlying scheme is affine, and let `E` be a finite affine c
 `W`. Then the Čech cohomology of the underlying abelian presheaf of `K` on `E` vanishes in every
 positive degree. -/
 theorem isZero_cechCohomology_of_isQuasicoherentOnSite (K : Modules.{u, u} B S hS F hF)
-    (hK : K.IsQuasicoherentOnSite) (W : SmallEtale B S hS F)
-    [IsAffine (chartScheme W)] (E : PreZeroHypercover.{u} W) (hfin : Finite E.I₀)
-    (haff : ∀ i, IsAffine (chartScheme (E.X i)))
+    (hK : (Stacks.SheafOfModules.IsQuasicoherentOnSite K)) (W : SmallEtale B S hS F)
+    [AlgebraicGeometry.IsAffine (chartScheme W)] (E : PreZeroHypercover.{u} W) (hfin : Finite E.I₀)
+    (haff : ∀ i, AlgebraicGeometry.IsAffine (chartScheme (E.X i)))
     (hcov : E.sieve₀ ∈ SmallEtale.topology B S hS F W)
     [hprodE : ∀ (n : ℕ) (i : Fin (n + 1) → E.I₀),
       HasProduct (fun a ↦ Over.mk (E.f (i a)))]
@@ -244,7 +247,7 @@ theorem isZero_cechCohomology_of_isQuasicoherentOnSite (K : Modules.{u, u} B S h
         ((SheafOfModules.toSheaf
           (ringSheaf (smallEtaleRingedSite B S hS F hF).O)).obj K)) p) := by
   obtain ⟨G, hG, ⟨e⟩⟩ :=
-    exists_iso_associatedPresheaf_of_isAffine B S hS ⟨F, hF⟩ W K hK ‹IsAffine (chartScheme W)›
+    exists_iso_associatedPresheaf_of_isAffine B S hS ⟨F, hF⟩ W K hK ‹AlgebraicGeometry.IsAffine (chartScheme W)›
   exact SmallEtale.isZero_cechCohomology_of_iso_associatedPresheaf B S hS F W E hfin haff hcov
     G _ e p hp
 
@@ -255,9 +258,9 @@ on a finite affine covering family of an affine étale chart vanishes. -/
 theorem isZero_cechCohomology_chartwise :
     ∀ K : Modules.{u, u} B S hS F hF, IsCartesianOnAffineCharts K →
       ∀ W : SmallEtale B S hS F,
-        IsAffine ((SmallEtale.toOver B S hS F ⋙ BigFppfOver.toScheme B S hS).obj W) →
+        AlgebraicGeometry.IsAffine ((SmallEtale.toOver B S hS F ⋙ BigFppfOver.toScheme B S hS).obj W) →
         ∀ E : PreZeroHypercover.{u} W, Finite E.I₀ →
-          (∀ i, IsAffine
+          (∀ i, AlgebraicGeometry.IsAffine
             ((SmallEtale.toOver B S hS F ⋙ BigFppfOver.toScheme B S hS).obj (E.X i))) →
           E.sieve₀ ∈ SmallEtale.topology B S hS F W →
           letI : HasFiniteLimits (Over W) := hasFiniteLimits_of_hasTerminal_and_pullbacks
@@ -267,7 +270,7 @@ theorem isZero_cechCohomology_chartwise :
                 (ringSheaf (smallEtaleRingedSite B S hS F hF).O)).obj K)) 1) := by
   intro K hK W hW E hfin haff hcov
   let : HasFiniteLimits (Over W) := hasFiniteLimits_of_hasTerminal_and_pullbacks
-  have : IsAffine (chartScheme W) := hW
+  have : AlgebraicGeometry.IsAffine (chartScheme W) := hW
   have hprodE : ∀ (n : ℕ) (i : Fin (n + 1) → E.I₀),
       HasProduct (fun a ↦ Over.mk (E.f (i a))) := fun _ _ ↦ inferInstance
   exact isZero_cechCohomology_of_isQuasicoherentOnSite K
@@ -282,10 +285,11 @@ binder sites listed in the module docstring of
 theorem surjective_val_app_of_epi_of_kernel_isCartesianOnAffineCharts :
     ∀ {P Q : Modules.{u, u} B S hS F hF} (q : P ⟶ Q), Epi q →
       IsCartesianOnAffineCharts (kernel q) → ∀ W : SmallEtale B S hS F,
-        IsAffine ((SmallEtale.toOver B S hS F ⋙ BigFppfOver.toScheme B S hS).obj W) →
+        AlgebraicGeometry.IsAffine ((SmallEtale.toOver B S hS F ⋙ BigFppfOver.toScheme B S hS).obj W) →
           Function.Surjective (q.val.app (op W)) :=
   surjective_val_app_of_epi_of_kernel_isCartesian_univ isZero_cechCohomology_chartwise
 
 end AlgebraicGeometry.Space
 
 end
+end Stacks

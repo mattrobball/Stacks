@@ -72,6 +72,7 @@ triangulated functor.  Extension by zero is `AlgebraicGeometry.Space.etaleModule
 * [Stacks Project, Tag 08HA](https://stacks.math.columbia.edu/tag/08HA)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.etaleModuleLowerShriek_additive
 attribute [local instance] AlgebraicGeometry.Space.preservesFiniteLimits_etaleModuleLowerShriek
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
@@ -79,7 +80,7 @@ attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsL
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Pretriangulated
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.Pretriangulated
 
 universe v₁ v₂ v₃ v₄ u₁ u₂ u₃ u₄ u
 
@@ -377,7 +378,7 @@ theorem adjoint_factor {C : Type u₁} [Category.{v₁} C] {D : Type u₂} [Cate
     simp only [Adjunction.ofNatIsoLeft_counit, Adjunction.comp_counit, Functor.whiskerRight_app,
       Functor.whiskerLeft_app, NatTrans.comp_app, Functor.associator_inv_app,
       Functor.associator_hom_app, Functor.rightUnitor_hom_app, Functor.comp_obj,
-      Functor.map_id, Category.id_comp]
+      CategoryTheory.Functor.map_id, Category.id_comp]
     simp
   rw [hcounit]
   have hnatE : H.map (R.map (b.unit.app B)) ≫ e.inv.app (R.obj (S.obj (Q.obj B))) =
@@ -542,8 +543,9 @@ end Glueing
 end CategoryTheory
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 section OpenImmersion
 
@@ -580,11 +582,11 @@ theorem isIso_etaleModuleLowerShriekAdjunction_unit :
 /-- The same on unbounded derived categories: for an open immersion the unit
 `E ⟶ (j_!E)|_U` of the derived adjunction `j_! ⊣ (-)|_U` is an isomorphism. -/
 theorem isIso_derivedEtaleModuleLowerShriekAdjunction_unit :
-    IsIso ((etaleModuleLowerShriekAdjunction B S hS j
-      (isEtale_of_isOpenImmersion B S hS hj)).mapDerivedCategory).unit := by
+    IsIso ((CategoryTheory.Adjunction.mapDerivedCategory (etaleModuleLowerShriekAdjunction B S hS j
+      (isEtale_of_isOpenImmersion B S hS hj)))).unit := by
   have h := isIso_etaleModuleLowerShriekAdjunction_unit B S hS j hj
   exact CategoryTheory.Adjunction.isIso_unit_of_iso _
-    ((Functor.mapDerivedCategoryComp (etaleModuleLowerShriek B S hS j
+    ((CategoryTheory.Functor.mapDerivedCategoryComp (etaleModuleLowerShriek B S hS j
         (isEtale_of_isOpenImmersion B S hS hj))
       (etaleModulePullback.{u, u} B S hS j (isEtale_of_isOpenImmersion B S hS hj))).symm ≪≫
       asIso (NatTrans.mapDerivedCategory (asIso (etaleModuleLowerShriekAdjunction B S hS j
@@ -605,8 +607,8 @@ theorem isIso_counit_mapDerivedCategory_of_isOpenImmersion
       (isEtale_of_isOpenImmersion B S hS hj)).mapDerivedCategory ⊣ R) :
     IsIso adj.counit :=
   (Adjunction.Triple.isIso_unit_iff_isIso_counit
-    { adj₁ := (etaleModuleLowerShriekAdjunction B S hS j
-        (isEtale_of_isOpenImmersion B S hS hj)).mapDerivedCategory
+    { adj₁ := (CategoryTheory.Adjunction.mapDerivedCategory (etaleModuleLowerShriekAdjunction B S hS j
+        (isEtale_of_isOpenImmersion B S hS hj)))
       adj₂ := adj }).1 (isIso_derivedEtaleModuleLowerShriekAdjunction_unit B S hS j hj)
 
 end OpenImmersion
@@ -669,15 +671,15 @@ theorem isIso_unit_mapDerivedCategory_lowerShriek_of_isZero_edsRestrictSnd
     (F : DerivedCategory (Modules.{u, u} B S hS (edsEtale B S hS hsq).obj
       (edsEtale B S hS hsq).property))
     (hF : IsZero ((edsRestrictSnd B S hS hsq).mapDerivedCategory.obj F)) :
-    IsIso ((etaleModuleLowerShriekAdjunction B S hS (edsEtaleHom B S hS hsq)
-      (isEtale_edsEtaleHom B S hS hsq)).mapDerivedCategory.unit.app F) := by
+    IsIso ((CategoryTheory.Adjunction.mapDerivedCategory (etaleModuleLowerShriekAdjunction B S hS (edsEtaleHom B S hS hsq)
+      (isEtale_edsEtaleHom B S hS hsq))).unit.app F) := by
   have hcounit := isIso_counit_derivedRestrict_of_cohomologySupportedOn B S hS hsq
-    (etaleModuleLowerShriekAdjunction B S hS (edsEtaleHom B S hS hsq)
-      (isEtale_edsEtaleHom B S hS hsq)).mapDerivedCategory _
+    (CategoryTheory.Adjunction.mapDerivedCategory (etaleModuleLowerShriekAdjunction B S hS (edsEtaleHom B S hS hsq)
+      (isEtale_edsEtaleHom B S hS hsq))) _
     (cohomologySupportedOn_lowerShriek_of_isZero_edsRestrictSnd B S hS hsq F hF)
-  have hmap := Adjunction.isIso_map_unit_app_of_isIso_counit_app
-    (etaleModuleLowerShriekAdjunction B S hS (edsEtaleHom B S hS hsq)
-      (isEtale_edsEtaleHom B S hS hsq)).mapDerivedCategory F
+  have hmap := CategoryTheory.Adjunction.isIso_map_unit_app_of_isIso_counit_app
+    (CategoryTheory.Adjunction.mapDerivedCategory (etaleModuleLowerShriekAdjunction B S hS (edsEtaleHom B S hS hsq)
+      (isEtale_edsEtaleHom B S hS hsq))) F
   exact isIso_of_isIso_mapDerivedCategory_map_leftAdjoint_etaleModulePullback B S hS
     (edsEtaleHom B S hS hsq) (isEtale_edsEtaleHom B S hS hsq)
     (etaleModuleLowerShriekAdjunction B S hS (edsEtaleHom B S hS hsq)
@@ -745,11 +747,11 @@ theorem exists_glued_object
         (isEtale_edsOpenHom B S hS hsq))
       (etaleModuleLowerShriekAdjunction B S hS (edsSnd B S hS hsq)
         (isEtale_edsSnd B S hS hsq))
-    exact isZero_restrict_rightAdjoint_of_isZero_restrict
-      (etaleModuleLowerShriekAdjunction B S hS (edsOpenHom B S hS hsq)
-        (isEtale_edsOpenHom B S hS hsq)).mapDerivedCategory adjV
-      (etaleModuleLowerShriekAdjunction B S hS (edsSnd B S hS hsq)
-        (isEtale_edsSnd B S hS hsq)).mapDerivedCategory
+    exact CategoryTheory.isZero_restrict_rightAdjoint_of_isZero_restrict
+      (CategoryTheory.Adjunction.mapDerivedCategory (etaleModuleLowerShriekAdjunction B S hS (edsOpenHom B S hS hsq)
+        (isEtale_edsOpenHom B S hS hsq))) adjV
+      (CategoryTheory.Adjunction.mapDerivedCategory (etaleModuleLowerShriekAdjunction B S hS (edsSnd B S hS hsq)
+        (isEtale_edsSnd B S hS hsq)))
       (asIso (derivedRestrictExtensionByZeroMap B S hS
         (isPullback_edsInter B S hS hsq).flip (isEtale_edsOpenHom B S hS hsq)
         (isEtale_edsEtaleHom B S hS hsq)
@@ -757,9 +759,9 @@ theorem exists_glued_object
           (isEtale_edsOpenHom B S hS hsq))
         (etaleModuleLowerShriekAdjunction B S hS (edsSnd B S hS hsq)
           (isEtale_edsSnd B S hS hsq)))) hZ
-  exact exists_glue_of_restrictionData adjU adjV adjP adjQ
-    (etaleModuleLowerShriekAdjunction B S hS (edsEtaleHom B S hS hsq)
-      (isEtale_edsEtaleHom B S hS hsq)).mapDerivedCategory
+  exact CategoryTheory.exists_glue_of_restrictionData adjU adjV adjP adjQ
+    (CategoryTheory.Adjunction.mapDerivedCategory (etaleModuleLowerShriekAdjunction B S hS (edsEtaleHom B S hS hsq)
+      (isEtale_edsEtaleHom B S hS hsq)))
     (edsRestrictFst B S hS hsq).mapDerivedCategory
     (edsDerivedRestrictCompOpen B S hS hsq) (edsDerivedRestrictCompEtale B S hS hsq)
     hcOpen hcSnd hvanPush
@@ -771,3 +773,4 @@ end Square
 end AlgebraicGeometry.Space
 
 end
+end Stacks

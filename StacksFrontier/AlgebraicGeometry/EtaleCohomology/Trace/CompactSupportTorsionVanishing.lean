@@ -38,7 +38,7 @@ attribute [local instance] HasDerivedCategory.standard
 
 variable {k : Type u} [Field k] [Fintype k] {X : Scheme.{u}} (f : X ⟶ Spec (.of k))
   [LocallyOfFiniteType f] [QuasiCompact f] [IsSeparated f]
-  (j : CompactificationOf (Over.mk f)) (kbar : Type u) [Field kbar] [IsAlgClosed kbar]
+  (j : AlgebraicGeometry.CompactificationOf (Over.mk f)) (kbar : Type u) [Field kbar] [IsAlgClosed kbar]
   [Algebra k kbar]
 
 omit [Fintype k] [IsSeparated f] in
@@ -61,7 +61,7 @@ theorem isZero_compactSupportFrobeniusCohomologyGroup_single_of_nsmul_eq_zero
     infer_instance
   have : QuasiCompact (compactificationFieldBaseChangeImmersion f j kbar) :=
     QuasiCompact.of_comp _ (pullback.snd j.toBase (specAlgebraMap k kbar))
-  have hXk : topologicalKrullDim ↥(pullback f (specAlgebraMap k kbar) : Scheme.{u}) ≤ d :=
+  have hXk : topologicalKrullDim ↥(Limits.pullback f (specAlgebraMap k kbar) : Scheme.{u}) ≤ d :=
     topologicalKrullDim_pullback_le_of_fiber f d
       (fun y ↦ (topologicalKrullDim_fiber_of_spec_field k f y).le.trans hdim) _
   let T := etaleModuleExtensionByZero.{u, 0} Λ j.immersion ⋙

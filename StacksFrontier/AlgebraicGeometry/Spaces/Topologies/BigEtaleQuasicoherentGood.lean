@@ -26,6 +26,7 @@ faithful, and they and their fppf sheafifications have no higher cohomology on a
   sheaves of `π_Y^*C`, for a complex `C` of quasi-coherent modules, are `LocallyGood`.
 -/
 
+namespace Stacks
 attribute [local instance]
   AlgebraicGeometry.BigFppfSpaceSite.fppfToSpacesEtale_pullbackTopos_additive
 attribute [local instance]
@@ -33,7 +34,7 @@ attribute [local instance]
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits AlgebraicGeometry
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.AlgebraicGeometry
 open Stacks.Cohomology.DerivedPullbackPushforwardAdjunction
 
 universe u
@@ -73,7 +74,7 @@ instance fppfToBigEtale_pushforwardTopos_full (X : T.Spaces) :
                 (BigEtaleSpaceSite.IsCovering.etale hE₀))
             change U = E₁.1 at hU
             subst hU
-            rw [PreZeroHypercover.presieve₀_eq_of_combinatoriallyEquivalent hCE]
+            rw [CategoryTheory.PreZeroHypercover.presieve₀_eq_of_combinatoriallyEquivalent hCE]
             refine Precoverage.generate_mem_toGrothendieck ?_
             rw [BigFppfSpaceSite.mem_precoverage_iff]
             exact ⟨E₁.2, rfl, hE₁⟩
@@ -116,7 +117,7 @@ instance fppfToBigEtale_pushforwardTopos_faithful (X : T.Spaces) :
                 (BigEtaleSpaceSite.IsCovering.etale hE₀))
             change U = E₁.1 at hU
             subst hU
-            rw [PreZeroHypercover.presieve₀_eq_of_combinatoriallyEquivalent hCE]
+            rw [CategoryTheory.PreZeroHypercover.presieve₀_eq_of_combinatoriallyEquivalent hCE]
             refine Precoverage.generate_mem_toGrothendieck ?_
             rw [BigFppfSpaceSite.mem_precoverage_iff]
             exact ⟨E₁.2, rfl, hE₁⟩
@@ -174,7 +175,7 @@ unit `𝓖 ⟶ ε_{Y,*}ε_Y^*𝓖`, and `𝓖` and `ε_Y^*𝓖` have no higher c
 theorem good_homology_of_iso_pullback_quasicoherent (Y : T.Spaces)
     (C : CochainComplex (SheafOfModules.{u + 1} (Stacks.SheafOfModules.Tensor.ringSheaf
       (Space.spacesEtaleRingedSite E.fppfSite S E.fppf_mem (etaleSpace T E h Y)).O)) ℤ)
-    (hqc : ∀ n, (C.X n).IsQuasicoherentOnSite)
+    (hqc : ∀ n, (SheafOfModules.IsQuasicoherentOnSite (C.X n)))
     (L : DerivedCategory (SheafOfModules.{u + 1} (Stacks.SheafOfModules.Tensor.ringSheaf
       (RingedSite.ringedTopos.{u + 1, u + 1, u + 1}
         (E.bigEtaleRingedSite (etaleSpace T E h Y))).O)))
@@ -194,9 +195,9 @@ theorem good_homology_of_iso_pullback_quasicoherent (Y : T.Spaces)
     let E' : BigEtaleSpaceSite S := ⟨eSchemeSite, eSchemeMem, T.schemeSite, eFppfMem, eInitial,
       eInitialSmall, eInitialEtale, eBound, eOrdinal, eOrdinalLim, eInitialBounded, eIsSite,
       eRepresentative⟩
-    have : (C'.sc q).X₁.IsQuasicoherentOnSite := hqc _
-    have : (C'.sc q).X₂.IsQuasicoherentOnSite := hqc _
-    have : (C'.sc q).X₃.IsQuasicoherentOnSite := hqc _
+    have : (SheafOfModules.IsQuasicoherentOnSite (C'.sc q).X₁) := hqc _
+    have : (SheafOfModules.IsQuasicoherentOnSite (C'.sc q).X₂) := hqc _
+    have : (SheafOfModules.IsQuasicoherentOnSite (C'.sc q).X₃) := hqc _
     obtain ⟨⟨eH⟩, het, hfppf⟩ := homology_pullback_of_quasicoherent T E' rfl Y (C'.sc q)
     let eG : (DerivedCategory.homologyFunctor _ q).obj L ≅ _ :=
       (DerivedCategory.homologyFunctor _ q).mapIso e ≪≫
@@ -217,3 +218,4 @@ theorem good_homology_of_iso_pullback_quasicoherent (Y : T.Spaces)
 end AlgebraicGeometry.BigFppfSpaceSite
 
 end
+end Stacks

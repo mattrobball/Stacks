@@ -50,7 +50,7 @@ the equivalence is the restriction `SheafOfModules.overFunctor R T`. -/
 def overTerminalEquivalence (hT : IsTerminal T) :
     _root_.SheafOfModules.{m} R ≌ _root_.SheafOfModules.{m} (R.over T) :=
   letI : (Over.equivalenceOfIsTerminal hT).symm.inverse.IsDenseSubsite (J.over T) J :=
-    GrothendieckTopology.isDenseSubsite_overForget J hT
+    CategoryTheory.GrothendieckTopology.isDenseSubsite_overForget J hT
   letI : (Over.equivalenceOfIsTerminal hT).functor.IsContinuous (J.over T) J :=
     inferInstanceAs ((Over.forget T).IsContinuous (J.over T) J)
   letI : (Over.equivalenceOfIsTerminal hT).inverse.IsContinuous J (J.over T) :=

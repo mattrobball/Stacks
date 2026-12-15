@@ -73,17 +73,19 @@ cardinality-free 0CP4 and nothing nearer.
 * [Stacks Project, Tag 03BX](https://stacks.math.columbia.edu/tag/03BX)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] pointTopology
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-! ### The empty object -/
 
@@ -104,7 +106,7 @@ noncomputable def isInitial_of_isEmpty (T : BigFppfOver B S hS)
     [IsEmpty ((BigFppfOver.toScheme B S hS).obj T)] : IsInitial T := by
   letI : IsEmpty (B.inclusion.obj T.left) :=
     inferInstanceAs (IsEmpty ((BigFppfOver.toScheme B S hS).obj T))
-  let hT : IsInitial (B.inclusion.obj T.left) := isInitialOfIsEmpty
+  let hT : IsInitial (B.inclusion.obj T.left) := AlgebraicGeometry.isInitialOfIsEmpty
   let h : IsInitial T.left := IsInitial.ofUniqueHom
     (fun V => B.inclusion.preimage (hT.to (B.inclusion.obj V)))
     (fun _ _ => B.inclusion.map_injective (hT.hom_ext _ _))
@@ -172,3 +174,4 @@ theorem isLocallyOfFinitePresentation_of_isEmpty (T : BigFppfOver B S hS)
 end AlgebraicGeometry.Space
 
 end
+end Stacks

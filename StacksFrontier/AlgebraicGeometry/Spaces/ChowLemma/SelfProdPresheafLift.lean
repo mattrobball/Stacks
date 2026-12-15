@@ -48,9 +48,10 @@ collision locus.
 * [Stacks Project, Tag 089J](https://stacks.math.columbia.edu/tag/089J)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits AlgebraicGeometry
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.AlgebraicGeometry
 
 universe u
 
@@ -105,3 +106,4 @@ theorem exists_lift_underlying_selfProd (U : SpacesEtale B S hS X)
 end AlgebraicGeometry.Space.SpacesEtale
 
 end
+end Stacks

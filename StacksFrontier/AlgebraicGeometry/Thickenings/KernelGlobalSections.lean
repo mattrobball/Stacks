@@ -38,6 +38,7 @@ section all of whose restrictions to affine opens vanish is zero, the affine ope
 basis of the topology and `Γ` a sheaf.
 -/
 
+namespace Stacks
 @[expose] public section
 
 open AlgebraicGeometry CategoryTheory Opposite
@@ -45,6 +46,7 @@ open AlgebraicGeometry CategoryTheory Opposite
 universe u
 
 namespace AlgebraicGeometry.Scheme
+open scoped _root_.AlgebraicGeometry.Scheme
 
 /-- Restriction to an affine open carries the kernel of a morphism on global sections into its
 kernel over that open: the two are related by naturality of the map on sections. -/
@@ -95,3 +97,4 @@ theorem ker_appTop_pow_eq_bot {X Y : Scheme.{u}} (f : X ⟶ Y) (hqc : QuasiCompa
 end AlgebraicGeometry.Scheme
 
 end
+end Stacks

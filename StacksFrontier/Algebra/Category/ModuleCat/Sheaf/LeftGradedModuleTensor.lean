@@ -70,19 +70,21 @@ module universe and the universes of the site are related in exactly that one pl
 * [Stacks Project, Tag 0FR5](https://stacks.math.columbia.edu/tag/0FR5)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Sheaf
+open _root_.CategoryTheory CategoryTheory.Limits _root_.CategoryTheory.Sheaf
 
 universe t v u
 
 namespace SheafOfModules
+open scoped _root_.SheafOfModules
 
 namespace LeftGradedModule
 
 variable {C : Type u} [Category.{v} C] {J : GrothendieckTopology C}
   [J.HasSheafCompose (forget₂ CommRingCat.{t} RingCat.{t})] {Osharp : Sheaf J CommRingCat.{t}}
-  {A : GradedAlgebra.{t, max u v} (toRingCat J Osharp)}
+  {A : GradedAlgebra.{t, max u v} (CategoryTheory.Sheaf.toRingCat J Osharp)}
   (ℳ 𝒩 : LeftGradedModule.{t, max u v, max u v} A)
 
 /-- **The left graded module underlying the graded `(A, A)`-bimodule read off a left graded
@@ -147,3 +149,4 @@ end LeftGradedModule
 end SheafOfModules
 
 end
+end Stacks

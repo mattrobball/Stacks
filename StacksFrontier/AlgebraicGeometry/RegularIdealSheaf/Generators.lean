@@ -183,7 +183,7 @@ private lemma isIso_quasiRegularMap_iff_forall_isQuasiRegular_germ (U : Opens X)
     (f : Fin r → X.presheaf.obj (op U)) :
     IsIso (quasiRegularMap (X.restrict U.isOpenEmbedding)
         (fun i => sectionOnRestriction X U (f i))).hom ↔
-      ∀ (y : X) (hy : y ∈ U), IsQuasiRegular (X.presheaf.stalk y)
+      ∀ (y : X) (hy : y ∈ U), RingTheory.Sequence.IsQuasiRegular (X.presheaf.stalk y)
         (List.ofFn (germFamily X U f y hy)) := by
   rw [isQuasiRegularMapIso_iff_forall_germ X U f]
   exact forall_congr' fun y => forall_congr' fun hy =>
@@ -341,7 +341,7 @@ private lemma exists_change_of_local_generators (x : X) {r : ℕ}
     (hsupp : Stacks.RingedSpace.stalkIdeal J x ≠ ⊤)
     {s : ℕ} (V : Opens X) (hxV : x ∈ V) (g : Fin s → X.presheaf.obj (op V))
     (hgen : IsGeneratedByOn X.toRingedSpace J V g)
-    (hqr : ∀ (y : X) (hy : y ∈ V), IsQuasiRegular (X.presheaf.stalk y)
+    (hqr : ∀ (y : X) (hy : y ∈ V), RingTheory.Sequence.IsQuasiRegular (X.presheaf.stalk y)
       (List.ofFn (germFamily X.toRingedSpace V g y hy))) :
     ∃ (hrs : r = s) (U : Opens X) (hxU : x ∈ U) (hUV : U ≤ V) (fU : Fin r → J.obj (op U)),
       (∀ i, X.presheaf.germ U x hxU (fU i).val = (f i).val) ∧
@@ -379,7 +379,7 @@ private lemma exists_generators_of_basis_of_germwise (x : X) {r : ℕ}
     (hQ : ∀ (U : Opens X) (n : ℕ) (f : Fin n → X.presheaf.obj (op U)),
       Q U f ↔ ∀ (y : X) (hy : y ∈ U), P _ (germFamily X.toRingedSpace U f y hy))
     (hqr : ∀ (R : Type u) [CommRing R] (n : ℕ) (g : Fin n → R), P R g →
-      IsQuasiRegular R (List.ofFn g))
+      RingTheory.Sequence.IsQuasiRegular R (List.ofFn g))
     (hunit : ∀ (R : Type u) [CommRing R] (n : ℕ) (g : Fin n → R) (i : Fin n),
       IsUnit (g i) → P R g)
     (htrans : ∀ (R : Type u) [CommRing R] (n : ℕ) (f g : Fin n → R),
@@ -433,7 +433,7 @@ theorem exists_quasiRegular_generators_of_basis (x : X) {r : ℕ}
   exact exists_generators_of_basis_of_germwise J x
     (fun U _ f => IsIso (quasiRegularMap (X.toRingedSpace.restrict U.isOpenEmbedding)
       (fun i => sectionOnRestriction X.toRingedSpace U (f i))).hom)
-    (fun R _ _ g => IsQuasiRegular R (List.ofFn g))
+    (fun R _ _ g => RingTheory.Sequence.IsQuasiRegular R (List.ofFn g))
     (fun U _ f => isIso_quasiRegularMap_iff_forall_isQuasiRegular_germ U f)
     (fun _ _ _ _ => id)
     (fun _ _ _ g i hi => Stacks.AlgebraicGeometry.QuasiRegularUnitIdeal.isQuasiRegular_of_isUnit_mem

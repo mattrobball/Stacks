@@ -49,7 +49,7 @@ universe u
 
 namespace Stacks.Smoothing
 
-open IsLocalRing
+open _root_.IsLocalRing
 
 /-- A ring homomorphism from an Artinian local ring to a nontrivial ring is local: the maximal
 ideal of the source is nilpotent, so it maps to nilpotent elements, which are not units. -/
@@ -111,13 +111,13 @@ theorem exists_essentiallySmooth_enlargement_containing_pow_of_factorization
     {D : Type u} [CommRing D] [IsLocalRing D] [IsArtinianRing D]
     (a : primePowerQuotient (Ideal.comap φ.toRingHom 𝔮) n →+* D)
     (b : D →+* primePowerQuotient 𝔮 n)
-    (_ha : a.IsEssentiallySmooth) (hb : b.Flat) (hab : b.comp a = u)
+    (_ha : (RingHom.IsEssentiallySmooth a)) (hb : b.Flat) (hab : b.comp a = u)
     (E : Finset (primePowerQuotient 𝔮 n)) (_hE : ∀ x ∈ E, x ∈ b.range)
     (lam : Λ) (_hlam : lam ∉ 𝔮) :
     ∃ (q : ℕ) (D' : Type u) (_ : CommRing D') (_ : IsLocalRing D') (_ : IsArtinianRing D')
       (c : D →+* D') (b' : D' →+* primePowerQuotient 𝔮 n) (_ : IsLocalHom c)
       (_ : IsLocalHom b'),
-      0 < q ∧ c.IsEssentiallySmooth ∧ b'.Flat ∧ b'.comp c = b ∧ (b'.comp c).comp a = u ∧
+      0 < q ∧ (RingHom.IsEssentiallySmooth c) ∧ b'.Flat ∧ b'.comp c = b ∧ (b'.comp c).comp a = u ∧
         Function.Injective b' ∧
         algebraMap Λ (primePowerQuotient 𝔮 n) (lam ^ q) ∈ b'.range := by
   have : IsLocalRing (primePowerQuotient 𝔮 n) := isLocalRing_primePowerQuotient 𝔮 hn

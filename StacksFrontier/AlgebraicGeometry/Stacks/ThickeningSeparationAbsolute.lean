@@ -55,17 +55,19 @@ points is surjectivity on objects in the sense of Stacks 06D4
 * [Stacks Project, Tag 0BPW](https://stacks.math.columbia.edu/tag/0BPW)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 universe u v w w'
 
 section ChangeOfBase
 
-variable (B : BigFppfSite.{u}) (S S' : Scheme.{u}) (hS : B.Contains S) (hS' : B.Contains S')
+variable (B : BigFppfSite.{u}) (S S' : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S) (hS' : B.Contains S')
   (g : B.obj hS ⟶ B.obj hS')
 
 /-- **The closed-immersion condition of Stacks 04XB is unchanged by Construction A.** A
@@ -76,7 +78,7 @@ produced by Construction A is one. The argument of
 `AlgebraicGeometry.Space.isClosedImmersion_spacesOverSmallerBaseFunctor_iff` in place of its
 space-level ingredient. -/
 theorem isClosedImmersion_changeBaseHom_iff
-    {𝒳 𝒴 : CatFiberedInGroupoids.{u, v, u + 1, w} (BigFppfOver B S hS)} (f : 𝒳 ⟶ 𝒴) :
+    {𝒳 𝒴 : CategoryTheory.CatFiberedInGroupoids.{u, v, u + 1, w} (BigFppfOver B S hS)} (f : 𝒳 ⟶ 𝒴) :
     IsClosedImmersion B S' hS' (changeBaseHom B S S' hS hS' g f) ↔
       IsClosedImmersion B S hS f := by
   constructor
@@ -85,13 +87,13 @@ theorem isClosedImmersion_changeBaseHom_iff
         U.left.property hS
       U.hom S' hS' g (U.hom ≫ g) rfl F hF).1 (hbig ((Over.map g).obj U) y
         (comp_changeBase_p_eq_map B S S' hS hS' g 𝒴.val U y hy) F hF
-        ⟨TwoFibreProductOver.unrelocalizeFstEquivalenceOver_trans g hy f.hom.w E⟩)
+        ⟨CategoryTheory.TwoFibreProductOver.unrelocalizeFstEquivalenceOver_trans g hy f.hom.w E⟩)
   · rintro hsmall U' y hy' F hF ⟨E'⟩
     obtain ⟨h₀, hy, hg⟩ := exists_comp_p_eq_map_of_changeBase B S S' hS hS' g 𝒴.val U' y hy'
     rw [← hg, Over.mapComp_eq] at E'
     exact (Space.isClosedImmersion_spacesOverSmallerBaseFunctor_iff B U'.left.obj S U'.left.property
       hS h₀ S' hS' g U'.hom hg F hF).2 (hsmall (Over.mk h₀) y hy F hF
-        ⟨TwoFibreProductOver.fstEquivalenceOver_trans g hy f.hom.w E'⟩)
+        ⟨CategoryTheory.TwoFibreProductOver.fstEquivalenceOver_trans g hy f.hom.w E'⟩)
 
 /-- **A thickening of algebraic stacks stays a thickening when the base is enlarged.** If
 `i : 𝒳 ⟶ 𝒳'` is a thickening of algebraic stacks over `S` (**Stacks 0BPP**, part (1)), then `i`
@@ -109,7 +111,7 @@ end ChangeOfBase
 
 section Absolute
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
   {𝒳 𝒳' : AlgebraicStacks.{u, w} B S hS}
 
 /-- **Stacks 0BPW, clause (5).** If `𝒳 ⊂ 𝒳'` is a thickening of algebraic stacks over `S` then
@@ -146,3 +148,4 @@ end Absolute
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

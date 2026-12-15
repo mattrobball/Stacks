@@ -110,13 +110,15 @@ statement as printed rather than the statement as printed.
 * [Stacks Project, Tag 0A21](https://stacks.math.columbia.edu/tag/0A21)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory TopologicalSpace
+open _root_.CategoryTheory _root_.TopologicalSpace
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- A chain of immediate specializations from `x` down to a *prescribed* point `y` of
 residue-field transcendence degree zero, of length `trdeg_k κ(x)`, on a scheme locally of finite
@@ -124,15 +126,15 @@ type over a field. The degree drops by one along each immediate step, so the len
 the induction is on it, using that a dimension function turns any nontrivial specialization
 `x ⤳ y` into an immediate one `x ⤳ z` with `z ⤳ y`. -/
 public theorem exists_chain_isImmediateSpecialization_eq_of_natTrdegResidueField_eq_zero
-    (k : Type u) [Field k] (X : Scheme.{u}) (f : X ⟶ Spec (.of k)) [LocallyOfFiniteType f]
+    (k : Type u) [Field k] (X : AlgebraicGeometry.Scheme.{u}) (f : X ⟶ AlgebraicGeometry.Spec (.of k)) [AlgebraicGeometry.LocallyOfFiniteType f]
     (x y : X) (hxy : x ⤳ y) (hy : natTrdegResidueField k X f y = 0) :
     ∃ c : Fin (natTrdegResidueField k X f x + 1) → X, c 0 = x ∧
       (∀ i : Fin (natTrdegResidueField k X f x),
-        IsImmediateSpecialization (c i.castSucc) (c i.succ)) ∧
+        TopologicalSpace.IsImmediateSpecialization (c i.castSucc) (c i.succ)) ∧
       c (Fin.last (natTrdegResidueField k X f x)) = y := by
   suffices h : ∀ n : ℕ, ∀ x : X, natTrdegResidueField k X f x = n → x ⤳ y →
       ∃ c : Fin (n + 1) → X, c 0 = x ∧
-        (∀ i : Fin n, IsImmediateSpecialization (c i.castSucc) (c i.succ)) ∧
+        (∀ i : Fin n, TopologicalSpace.IsImmediateSpecialization (c i.castSucc) (c i.succ)) ∧
         c (Fin.last n) = y from h _ x rfl hxy
   intro n
   induction n with
@@ -160,21 +162,21 @@ public theorem exists_chain_isImmediateSpecialization_eq_of_natTrdegResidueField
         simpa only [← Fin.succ_castSucc, Fin.cons_succ] using hcstep j
     · simpa only [← Fin.succ_last, Fin.cons_succ] using hclast
 
-variable {X S : Scheme.{u}}
+variable {X S : AlgebraicGeometry.Scheme.{u}}
 
 /-- For `f` locally of finite type, a point `x` and a point `y` closed in the fibre `X_{f x}` with
 `x ⤳ y`, there is a chain of `natTrdegFiber f x` immediate specializations inside `X_{f x}` from
 `x` to `y`, avoiding any closed subset of `X_{f x}` which misses both `x` and `y`. -/
 public theorem exists_chain_isImmediateSpecialization_fiber_eq_of_isClosed
-    (f : X ⟶ S) [LocallyOfFiniteType f] (x : X) (y : f.fiber (f x))
+    (f : X ⟶ S) [AlgebraicGeometry.LocallyOfFiniteType f] (x : X) (y : f.fiber (f x))
     (hy : IsClosed ({y} : Set (f.fiber (f x)))) (hxy : x ⤳ f.fiberι (f x) y)
     {W : Set (f.fiber (f x))} (hW : IsClosed W) (hxW : f.asFiber x ∉ W) (hyW : y ∉ W) :
     ∃ c : Fin (natTrdegFiber f x + 1) → f.fiber (f x), c 0 = f.asFiber x ∧
-      (∀ i : Fin (natTrdegFiber f x), IsImmediateSpecialization (c i.castSucc) (c i.succ)) ∧
+      (∀ i : Fin (natTrdegFiber f x), TopologicalSpace.IsImmediateSpecialization (c i.castSucc) (c i.succ)) ∧
       c (Fin.last _) = y ∧ ∀ i, c i ∉ W := by
   let k := S.residueField (f x)
   let T := f.fiber (f x)
-  let g : T ⟶ Spec (.of k) := f.fiberToSpecResidueField (f x)
+  let g : T ⟶ AlgebraicGeometry.Spec (.of k) := f.fiberToSpecResidueField (f x)
   let V : T.Opens := ⟨Wᶜ, hW.isOpen_compl⟩
   let p : V.toScheme := ⟨f.asFiber x, hxW⟩
   let q : V.toScheme := ⟨y, hyW⟩
@@ -192,13 +194,13 @@ public theorem exists_chain_isImmediateSpecialization_fiber_eq_of_isClosed
     exact natTrdegResidueField_eq_zero_of_isClosed k T g y hy
   have hpq : p ⤳ q := V.ι.isEmbedding.specializes_iff.mp
     (show f.asFiber x ⤳ y from (f.fiberι (f x)).isEmbedding.specializes_iff.mp
-      (by simpa only [Scheme.Hom.fiberι_asFiber] using hxy))
+      (by simpa only [AlgebraicGeometry.Scheme.Hom.fiberι_asFiber] using hxy))
   rw [← hp]
   obtain ⟨c, hc0, hcstep, hclast⟩ :=
     exists_chain_isImmediateSpecialization_eq_of_natTrdegResidueField_eq_zero k V.toScheme
       (V.ι ≫ g) p q hpq hq
   exact ⟨fun i ↦ V.ι (c i), by simpa only [hc0] using hιp,
-    fun i ↦ isImmediateSpecialization_val_of_isOpen V.isOpen (hcstep i),
+    fun i ↦ TopologicalSpace.isImmediateSpecialization_val_of_isOpen V.isOpen (hcstep i),
     by simpa only [hclast] using hιq, fun i ↦ (c i).property⟩
 
 /-- **Stacks 053V.** Let `f : X ⟶ S` be locally of finite type, let `x ⤳ x'` with `x'` closed in
@@ -223,14 +225,14 @@ instead, as the equivalence
 `AlgebraicGeometry.exists_chain_isImmediateSpecialization_specializes_fiber_iff`, of which this
 theorem is the reverse implication. -/
 public theorem exists_chain_isImmediateSpecialization_specializes_fiber
-    (f : X ⟶ S) [LocallyOfFiniteType f] (x x' : X) (hxx' : x ⤳ x')
+    (f : X ⟶ S) [AlgebraicGeometry.LocallyOfFiniteType f] (x x' : X) (hxx' : x ⤳ x')
     (hx' : IsClosed ({f.asFiber x'} : Set (f.fiber (f x'))))
     (hbase : x = x' ∨ f x ≠ f x')
     {W : Set (f.fiber (f x))} (hW : IsClosed W) (hxW : f.asFiber x ∉ W) :
     ∃ c : Fin (natTrdegFiber f x + 1) → f.fiber (f x),
       c 0 = f.asFiber x ∧
       (∀ i : Fin (natTrdegFiber f x),
-        IsImmediateSpecialization (c i.castSucc) (c i.succ)) ∧
+        TopologicalSpace.IsImmediateSpecialization (c i.castSucc) (c i.succ)) ∧
       IsClosed ({c (Fin.last (natTrdegFiber f x))} : Set (f.fiber (f x))) ∧
       f.fiberι (f x) (c (Fin.last (natTrdegFiber f x))) ⤳ x' ∧
       ∀ i, c i ∉ W := by
@@ -244,12 +246,12 @@ public theorem exists_chain_isImmediateSpecialization_specializes_fiber
   exact ⟨c, hc0, hcstep, hyclosed, hyx', hcW⟩
 
 /-- A point of a fibre is closed there iff its image is closed in the fibre through it. -/
-private lemma isClosed_fiber_iff_isClosed_asFiber {X S : Scheme.{u}} (f : X ⟶ S) {s : S}
+private lemma isClosed_fiber_iff_isClosed_asFiber {X S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S) {s : S}
     {w : X} (hw : f w = s) (y : f.fiber s) (hy : f.fiberι s y = w) :
     IsClosed ({y} : Set (f.fiber s)) ↔ IsClosed ({f.asFiber w} : Set (f.fiber (f w))) := by
   subst hw
   have hyw : y = f.asFiber w :=
-    (f.fiberι (f w)).isEmbedding.injective (by rw [hy, Scheme.Hom.fiberι_asFiber])
+    (f.fiberι (f w)).isEmbedding.injective (by rw [hy, AlgebraicGeometry.Scheme.Hom.fiberι_asFiber])
   rw [hyw]
 
 /-- **Stacks 053V without its avoidance clause**, and with no hypothesis added to the tag. For
@@ -271,12 +273,12 @@ the equivalence
   `AlgebraicGeometry.exists_chain_isImmediateSpecialization_specializes_fiber_iff` above, which \
   states it at the hypotheses of the tag together with its exact range of validity"]
 public theorem exists_chain_isImmediateSpecialization_specializes_fiber_of_isClosed
-    (f : X ⟶ S) [LocallyOfFiniteType f] (x x' : X) (hxx' : x ⤳ x')
+    (f : X ⟶ S) [AlgebraicGeometry.LocallyOfFiniteType f] (x x' : X) (hxx' : x ⤳ x')
     (hx' : IsClosed ({f.asFiber x'} : Set (f.fiber (f x')))) :
     ∃ c : Fin (natTrdegFiber f x + 1) → f.fiber (f x),
       c 0 = f.asFiber x ∧
       (∀ i : Fin (natTrdegFiber f x),
-        IsImmediateSpecialization (c i.castSucc) (c i.succ)) ∧
+        TopologicalSpace.IsImmediateSpecialization (c i.castSucc) (c i.succ)) ∧
       IsClosed ({c (Fin.last (natTrdegFiber f x))} : Set (f.fiber (f x))) ∧
       f.fiberι (f x) (c (Fin.last (natTrdegFiber f x))) ⤳ x' := by
   by_cases hb : f x = f x' ∧ x ≠ x'
@@ -336,13 +338,13 @@ a closed subset of the fibre missing `x` which the last term of the chain cannot
 closed point specializing to `x'` is `x'`. That is the gap inherited from Stacks 053U, recorded \
 there in `closure_closedPoints_between_fiber_eq_iff`, and respected by the source's own proof."]
 public theorem exists_chain_isImmediateSpecialization_specializes_fiber_iff
-    (f : X ⟶ S) [LocallyOfFiniteType f] (x x' : X) (hxx' : x ⤳ x')
+    (f : X ⟶ S) [AlgebraicGeometry.LocallyOfFiniteType f] (x x' : X) (hxx' : x ⤳ x')
     (hx' : IsClosed ({f.asFiber x'} : Set (f.fiber (f x')))) :
     (∀ W : Set (f.fiber (f x)), IsClosed W → f.asFiber x ∉ W →
         ∃ c : Fin (natTrdegFiber f x + 1) → f.fiber (f x),
           c 0 = f.asFiber x ∧
           (∀ i : Fin (natTrdegFiber f x),
-            IsImmediateSpecialization (c i.castSucc) (c i.succ)) ∧
+            TopologicalSpace.IsImmediateSpecialization (c i.castSucc) (c i.succ)) ∧
           IsClosed ({c (Fin.last (natTrdegFiber f x))} : Set (f.fiber (f x))) ∧
           f.fiberι (f x) (c (Fin.last (natTrdegFiber f x))) ⤳ x' ∧
           ∀ i, c i ∉ W) ↔
@@ -355,7 +357,7 @@ public theorem exists_chain_isImmediateSpecialization_specializes_fiber_iff
   obtain ⟨z, hz⟩ : x' ∈ Set.range (f.fiberι (f x)) := (f.range_fiberι (f x)).ge hfe.symm
   by_contra hne
   have hxz : f.asFiber x ∉ ({z} : Set (f.fiber (f x))) := fun hmem ↦
-    hne (by rw [← hz, ← Set.mem_singleton_iff.mp hmem, Scheme.Hom.fiberι_asFiber])
+    hne (by rw [← hz, ← Set.mem_singleton_iff.mp hmem, AlgebraicGeometry.Scheme.Hom.fiberι_asFiber])
   obtain ⟨c, -, -, hclosed, hclast, hcavoid⟩ :=
     h {z} ((isClosed_fiber_iff_isClosed_asFiber f hfe.symm z hz).2 hx') hxz
   rw [← hz] at hclast
@@ -372,7 +374,7 @@ closure of `x` in `X_{f x}`.
 This is the statement the tag is not registered on, and the one
 `AlgebraicGeometry.not_stacks053UAsPrinted` refutes. -/
 public abbrev Stacks053UAsPrinted : Prop :=
-  ∀ {X S : Scheme.{u}} (f : X ⟶ S) [LocallyOfFiniteType f] (x x' : X), x ⤳ x' →
+  ∀ {X S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S) [AlgebraicGeometry.LocallyOfFiniteType f] (x x' : X), x ⤳ x' →
     IsClosed ({f.asFiber x'} : Set (f.fiber (f x'))) →
     closure {y : f.fiber (f x) | IsClosed ({y} : Set (f.fiber (f x))) ∧
         x ⤳ f.fiberι (f x) y ∧ f.fiberι (f x) y ⤳ x'} =
@@ -394,7 +396,7 @@ recorded here as a suspected erratum rather than as an unproved tag. The hypothe
 `AlgebraicGeometry.closure_closedPoints_between_fiber_eq` is exactly what blocks this argument,
 `x'` there being in another fibre. -/
 public theorem isClosed_asFiber_of_stacks053UAsPrinted (h : Stacks053UAsPrinted.{u})
-    {X S : Scheme.{u}} (f : X ⟶ S) [LocallyOfFiniteType f] (x : X) :
+    {X S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S) [AlgebraicGeometry.LocallyOfFiniteType f] (x : X) :
     IsClosed ({f.asFiber x} : Set (f.fiber (f x))) := by
   have hjac := closure_closedPoints_specializing_fiber_eq f x
   rcases Set.eq_empty_or_nonempty {y : f.fiber (f x) | IsClosed ({y} : Set (f.fiber (f x))) ∧
@@ -411,7 +413,7 @@ public theorem isClosed_asFiber_of_stacks053UAsPrinted (h : Stacks053UAsPrinted.
 
 /-- **Stacks 053U as printed is refuted by a single point not closed in its own fibre.** Any
 morphism locally of finite type with a fibre of positive dimension supplies one. -/
-public theorem not_stacks053UAsPrinted {X S : Scheme.{u}} (f : X ⟶ S) [LocallyOfFiniteType f]
+public theorem not_stacks053UAsPrinted {X S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S) [AlgebraicGeometry.LocallyOfFiniteType f]
     (x : X) (hx : ¬ IsClosed ({f.asFiber x} : Set (f.fiber (f x)))) :
     ¬ Stacks053UAsPrinted.{u} :=
   fun h ↦ hx (isClosed_asFiber_of_stacks053UAsPrinted h f x)
@@ -419,3 +421,4 @@ public theorem not_stacks053UAsPrinted {X S : Scheme.{u}} (f : X ⟶ S) [Locally
 end AlgebraicGeometry
 
 end
+end Stacks

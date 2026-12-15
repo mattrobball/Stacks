@@ -28,6 +28,7 @@ local ring whose topology is the maximal-adic one carries `I` into the maximal i
 * [Stacks Project, Tag 0AMV](https://stacks.math.columbia.edu/tag/0AMV)
 -/
 
+namespace Stacks
 @[expose] public section
 
 namespace TopologicalRing
@@ -97,3 +98,4 @@ theorem Ideal.map_le_maximalIdeal_of_continuous [IsLocalRing R] {I : Ideal A} (h
   exact Ideal.IsPrime.mem_of_pow_mem inferInstance n hn
 
 end
+end Stacks

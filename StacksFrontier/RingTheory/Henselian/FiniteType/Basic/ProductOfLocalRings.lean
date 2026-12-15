@@ -27,6 +27,7 @@ the decomposition of a finite type algebra as `(Π i, Aᵢ) × B` (Stacks Tag 04
 `exists_algEquiv_prod_of_henselianLocalRing`).
 -/
 
+namespace Stacks
 @[expose] public section
 
 universe u v
@@ -625,3 +626,4 @@ theorem exists_algEquiv_prod_of_henselianLocalRing (R : Type u) [CommRing R] [He
     inferInstance, hBnqf, ⟨eAB.trans (eA.prodCongr (AlgEquiv.refl))⟩⟩
 
 end
+end Stacks

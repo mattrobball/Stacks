@@ -39,6 +39,7 @@ components of the base-change comparisons, rather than as
 object inside a morphism forces the inverse-image functors to be unfolded.
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.hasCokernel_modules
 attribute [local instance 10000]
   AlgebraicGeometry.Space.hasKernel_modules_CoherentCompletionExistence
@@ -46,7 +47,7 @@ attribute [local instance 10000] AlgebraicGeometry.Space.modules_abelian
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite Deformation Deformation.Artin
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.Opposite Deformation Deformation.Artin
 
 attribute [local instance 2000] CategoryTheory.instHasWeakSheafifyOfHasSheafify
 attribute [local instance 6000] IsIso.epi_of_iso IsIso.mono_of_iso
@@ -56,13 +57,14 @@ attribute [-instance] CategoryTheory.IsGrothendieckAbelian.hasExt
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-- **A coherence of comparisons with composites, at an object.** If the comparison
 `c₁ : P₀ ≅ P₁ ⋙ L₁` factors through `c₂ : P₀ ≅ P₂ ⋙ L₂`, `cσ : P₂ ≅ P₁ ⋙ Lσ` and
 `τ : L₁ ≅ Lσ ⋙ L₂`, then so do the inverses of its components. -/
-theorem _root_.CategoryTheory.Functor.inv_app_of_comparison_fac {C D₀ D₁ D₂ : Type*} [Category C]
+theorem _root_.Stacks.CategoryTheory.Functor.inv_app_of_comparison_fac {C D₀ D₁ D₂ : Type*} [Category C]
     [Category D₀] [Category D₁] [Category D₂] {P₀ : C ⥤ D₀} {P₁ : C ⥤ D₁} {P₂ : C ⥤ D₂}
     {L₁ : D₁ ⥤ D₀} {L₂ : D₂ ⥤ D₀} {Lσ : D₁ ⥤ D₂} (c₁ : P₀ ≅ P₁ ⋙ L₁) (c₂ : P₀ ≅ P₂ ⋙ L₂)
     (cσ : P₂ ≅ P₁ ⋙ Lσ) (τ : L₁ ≅ Lσ ⋙ L₂)
@@ -74,7 +76,7 @@ theorem _root_.CategoryTheory.Functor.inv_app_of_comparison_fac {C D₀ D₁ D�
 
 /-- `CategoryTheory.Functor.inv_app_of_comparison_fac` for isomorphisms and a morphism
 identified with the components of the comparisons. -/
-theorem _root_.CategoryTheory.Functor.hom_eq_of_comparison_fac {C D₀ D₁ D₂ : Type*} [Category C]
+theorem _root_.Stacks.CategoryTheory.Functor.hom_eq_of_comparison_fac {C D₀ D₁ D₂ : Type*} [Category C]
     [Category D₀] [Category D₁] [Category D₂] {P₀ : C ⥤ D₀} {P₁ : C ⥤ D₁} {P₂ : C ⥤ D₂}
     {L₁ : D₁ ⥤ D₀} {L₂ : D₂ ⥤ D₀} {Lσ : D₁ ⥤ D₂} (c₁ : P₀ ≅ P₁ ⋙ L₁) (c₂ : P₀ ≅ P₂ ⋙ L₂)
     (cσ : P₂ ≅ P₁ ⋙ Lσ) (τ : L₁ ≅ Lσ ⋙ L₂)
@@ -86,7 +88,7 @@ theorem _root_.CategoryTheory.Functor.hom_eq_of_comparison_fac {C D₀ D₁ D₂
     ψ₁.hom = τ.hom.app (P₁.obj M) ≫ L₂.map θ ≫ ψ₂.hom := by
   subst hθ
   rw [hψ₁, hψ₂]
-  exact Functor.inv_app_of_comparison_fac c₁ c₂ cσ τ hfac M
+  exact CategoryTheory.Functor.inv_app_of_comparison_fac c₁ c₂ cσ τ hfac M
 
 namespace QuotientSituation
 
@@ -132,7 +134,7 @@ theorem exact_kArrow_qProj {T : SchemesOver D.Y} (K : Subobject (D.baseChangeMod
 theorem le_of_kArrow_qProj {T : SchemesOver D.Y} (K K' : Subobject (D.baseChangeModule T))
     (h : D.kArrow K ≫ D.qProj T K' = 0) : K ≤ K' := by
   have h' := le_kernelSubobject (cokernel.π K'.arrow) K h
-  rwa [kernelSubobject_cokernel_π] at h'
+  rwa [CategoryTheory.Limits.kernelSubobject_cokernel_π] at h'
 
 /-- **The projection onto a pulled-back quotient, read through the base-change comparison.**
 For `h : T' ⟶ T` and `K' = h^*K`, the inverse image of `F_T ⟶ F_T/K` followed by the
@@ -173,7 +175,7 @@ theorem baseChangeComparison_inv_app_of_comp {T₀ T₁ T₂ : SchemesOver D.Y} 
   have tri : modulePullbackTriangle B S hS (baseChangeMap_comp D.f β₂ σ).symm =
       modulePullbackTriangle B S hS hih := rfl
   rw [tri] at hc
-  exact Functor.inv_app_of_comparison_fac _ _ _ _ hc D.F
+  exact CategoryTheory.Functor.inv_app_of_comparison_fac _ _ _ _ hc D.F
 
 /-- `AlgebraicGeometry.Space.QuotientSituation.baseChangeComparison_inv_app_of_comp` for
 isomorphisms and a morphism identified with the components of the comparisons. -/
@@ -206,7 +208,7 @@ namespace QuotSituation
 variable (D : QuotSituation B S hS)
   (ι : ∀ T : BigFppfOver B S hS, (schemeSpaceFunctor B S hS).obj T ⟶ D.Y)
   [hY : ∀ T : BigFppfOver B S hS, Subsingleton ((schemeSpaceFunctor B S hS).obj T ⟶ D.Y)]
-  {k : Type u} [Field k] (toS : Spec (.of k) ⟶ S) (hk : B.Contains (Spec (.of k)))
+  {k : Type u} [Field k] (toS : AlgebraicGeometry.Spec (.of k) ⟶ S) (hk : B.Contains (AlgebraicGeometry.Spec (.of k)))
   (hF : IsFlatOver B S hS D.X.property D.f.hom D.F)
 
 /-! ### The extension `r_*F_{k[V]}` -/
@@ -328,3 +330,4 @@ end QuotSituation
 end AlgebraicGeometry.Space
 
 end
+end Stacks

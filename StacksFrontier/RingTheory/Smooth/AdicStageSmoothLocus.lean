@@ -44,9 +44,11 @@ Stacks 031L, one square-zero step at a time.
 
 @[expose] public section
 
-open TensorProduct
+namespace Stacks
+open _root_.TensorProduct
 
 namespace Algebra
+open scoped _root_.Algebra
 
 variable {B C : Type*} [CommRing B] [CommRing C] [Algebra B C]
 
@@ -417,3 +419,4 @@ theorem exists_notMem_forall_smoothAt_quotient_pow (b : Ideal B) (q : Ideal C) [
   exact smoothAt_quotient_pow_of_flat b Q hQ hflatQ h0 n (hft n)
 
 end Algebra
+end Stacks

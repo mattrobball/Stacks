@@ -47,15 +47,17 @@ ideals.
 * [Stacks Project, Tag 083U](https://stacks.math.columbia.edu/tag/083U)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S) (X : AlgebraicSpaces B S hS)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S) (X : AlgebraicSpaces B S hS)
 
 /-- If `I * I ⊂ J` and the extension of `J` along `φ` vanishes, then so does the product of the
 extension of `I` with itself. -/
@@ -115,7 +117,7 @@ theorem thickeningFiltration_succ (k : ℕ) :
 the sums are formed, the defining ideal of `X_k` is the `(k+1)`st power of the defining ideal of
 `Z`. -/
 theorem definingIdealAt_thickeningFiltration (A : SmallEtale B S hS X.obj)
-    [IsAffine ((BigFppfOver.toScheme B S hS).obj A.obj.left)]
+    [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj A.obj.left)]
     (m : A ⟶ sumAtlasChart B S hS X) (k : ℕ) :
     definingIdealAt B S hS X (thickeningFiltration B S hS X Z k) (op A) =
       definingIdealAt B S hS X Z (op A) ^ (k + 1) := by
@@ -156,7 +158,7 @@ theorem thickeningFiltration_eq_top {n : ℕ}
       definingIdealSheaf B S hS X ⟨⊤, isClosedSubspace_top B S hS X⟩ := by
     refine structureSubmodule_ext_of_forall_isAffine_hom B S hS X (sumAtlasChart B S hS X)
       (sumAtlasChart_isSurjective B S hS X) _ _ fun A hA m => ?_
-    have : IsAffine ((BigFppfOver.toScheme B S hS).obj A.obj.left) := hA
+    have : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj A.obj.left) := hA
     rw [definingIdealSheaf_obj, definingIdealSheaf_obj,
       definingIdealAt_thickeningFiltration B S hS X Z A m n, hZ A,
       definingIdealAt_eq_bot_of_eq_top B S hS X ⟨⊤, isClosedSubspace_top B S hS X⟩ rfl A]
@@ -179,8 +181,8 @@ theorem isFirstOrderThickening_thickeningFiltration (hZ : IsThickening B S hS X 
   obtain ⟨J, W', a, d, hdU, hWaff, hVaff, hcov⟩ :=
     exists_affine_chartDiagram_ofArrows B S hS ι W
   refine definingIdealAt_pow_eq_bot_of_ofArrows B S hS Y _ 1 W W' a hcov fun i => ?_
-  have hVa : IsAffine ((BigFppfOver.toScheme B S hS).obj (d i).V.obj.left) := hVaff i
-  have hUa : IsAffine ((BigFppfOver.toScheme B S hS).obj (d i).U.obj.left) := by
+  have hVa : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj (d i).V.obj.left) := hVaff i
+  have hUa : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj (d i).U.obj.left) := by
     rw [hdU i]; exact hWaff i
   have hkey := definingIdealAt_preimage_eq_map B S hS ι (F k) (d i).V (d i).U (d i).g
     (d i).comm.symm
@@ -219,7 +221,7 @@ theorem exists_firstOrderThickening_filtration {n : ℕ} {G : Subfunctor X.obj}
     (hG : IsNthOrderThickening B S hS n X G) :
     ∃ (Xs : ℕ → ClosedSubspaces B S hS X.obj) (Uc : SmallEtale B S hS X.obj),
       IsSurjective B S hS Uc.obj.hom ∧
-      (∀ A : SmallEtale B S hS X.obj, IsAffine ((BigFppfOver.toScheme B S hS).obj A.obj.left) →
+      (∀ A : SmallEtale B S hS X.obj, AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj A.obj.left) →
         (A ⟶ Uc) → ∀ k : ℕ,
           definingIdealAt B S hS X (Xs k) (op A) =
             definingIdealAt B S hS X ⟨G, hG.1.1⟩ (op A) ^ (k + 1)) ∧
@@ -231,7 +233,7 @@ theorem exists_firstOrderThickening_filtration {n : ℕ} {G : Subfunctor X.obj}
   ⟨thickeningFiltration B S hS X ⟨G, hG.1.1⟩, sumAtlasChart B S hS X,
     sumAtlasChart_isSurjective B S hS X,
     fun A hA m k => by
-      have : IsAffine ((BigFppfOver.toScheme B S hS).obj A.obj.left) := hA
+      have : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj A.obj.left) := hA
       exact definingIdealAt_thickeningFiltration B S hS X _ A m k,
     rfl, thickeningFiltration_eq_top B S hS X _ hG.2,
     thickeningFiltration_le_succ B S hS X _,
@@ -240,3 +242,4 @@ theorem exists_firstOrderThickening_filtration {n : ℕ} {G : Subfunctor X.obj}
 end AlgebraicGeometry.Space
 
 end
+end Stacks

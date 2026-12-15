@@ -48,11 +48,13 @@ than as a natural transformation, so its compatibility with the units is part of
 * [Stacks Project, Tag 0FXB](https://stacks.math.columbia.edu/tag/0FXB)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Pretriangulated
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.Pretriangulated
 
 namespace CategoryTheory.ObjectProperty
+open scoped _root_.CategoryTheory.ObjectProperty
 
 universe v u v' u'
 
@@ -325,3 +327,4 @@ end Engine
 end CategoryTheory.ObjectProperty
 
 end
+end Stacks

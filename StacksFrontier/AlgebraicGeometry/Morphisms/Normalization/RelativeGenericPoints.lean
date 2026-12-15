@@ -30,17 +30,19 @@ in its range.
 
 @[expose] public section
 
+namespace Stacks
 open TopologicalSpace
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- Every generic point of an irreducible component of the relative normalization of the target
 in the source is the image of a generic point of an irreducible component of the source. -/
 @[stacks 0AXP]
 public theorem exists_genericPoint_irreducibleComponent_mapping_to
-    {X Y : Scheme.{u}} (f : Y ⟶ X) [QuasiCompact f] [QuasiSeparated f]
+    {X Y : AlgebraicGeometry.Scheme.{u}} (f : Y ⟶ X) [AlgebraicGeometry.QuasiCompact f] [AlgebraicGeometry.QuasiSeparated f]
     {x : f.normalization} {Z : Set f.normalization}
     (hZ : Z ∈ irreducibleComponents f.normalization) (hx : IsGenericPoint x Z) :
     ∃ (y : Y) (T : Set Y),
@@ -63,3 +65,4 @@ public theorem exists_genericPoint_irreducibleComponent_mapping_to
   exact ⟨y', T, T.property, hy'T, (show IsGenericPoint (f.toNormalization y') Z from heq).eq hx⟩
 
 end AlgebraicGeometry
+end Stacks

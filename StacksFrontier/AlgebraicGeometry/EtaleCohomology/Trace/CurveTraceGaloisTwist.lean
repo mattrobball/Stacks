@@ -22,7 +22,7 @@ universe u
 namespace Stacks.Kummer
 
 variable {K : Type u} [Field K] [IsAlgClosed K] {C : Scheme.{u}} (q : C ⟶ Spec (.of K))
-  [IsCurve K q] [Smooth q] [IsProper q] {n : ℕ} (hn : IsUnit (n : K))
+  [AlgebraicGeometry.IsCurve K q] [Smooth q] [IsProper q] {n : ℕ} (hn : IsUnit (n : K))
 
 /-- **The trace is invariant under an automorphism lying over an automorphism of the field.** -/
 theorem smoothProperCurveTrace_rootsOfUnityPullbackMap_of_twist (s : C ⟶ C) [IsIso s]
@@ -121,7 +121,7 @@ end RootsOfUnity
 section Trace
 
 variable {K : Type u} [Field K] [IsAlgClosed K] {C : Scheme.{u}} (q : C ⟶ Spec (.of K))
-  [IsCurve K q] [Smooth q] [IsProper q] {n : ℕ} (hn : IsUnit (n : K)) {ζ : K}
+  [AlgebraicGeometry.IsCurve K q] [Smooth q] [IsProper q] {n : ℕ} (hn : IsUnit (n : K)) {ζ : K}
   (hζ : IsPrimitiveRoot ζ n)
 
 /-- **The trace on `H²(C, ℤ/n)` under a semilinear automorphism**: for `s : C ⟶ C` lying over

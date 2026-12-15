@@ -72,13 +72,15 @@ remaining hypothesis is the choice of universe in which the quotient presheaf is
 * [Stacks Project, Tag 02WW](https://stacks.math.columbia.edu/tag/02WW)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space.InfiniteProduct
+open scoped _root_.AlgebraicGeometry
 
 variable (k : Type u) [CommRing k] (B : BigFppfSite.{u}) (hS : B.Contains (base k))
   (hU : B.Contains (space k)) (hR : B.Contains (relation k))
@@ -164,7 +166,7 @@ change: the morphism `|U| → |X|` of the source is surjective. -/
 @[stacks 02Z8 "the quotient map U ⟶ X is surjective"]
 theorem quotientMap_surjective :
     (MorphismProperty.presheaf (MorphismProperty.inverseImage
-      (@Surjective.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.Surjective.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B (base k) hS)))
       (Space.quotientMap B (base k) hS (chartSource k B hS hU hR)
         (chartTarget k B hS hU hR)) :=
@@ -177,7 +179,7 @@ change. -/
 @[stacks 02Z8 "the quotient map U ⟶ X is étale"]
 theorem quotientMap_etale :
     (MorphismProperty.presheaf (MorphismProperty.inverseImage
-      (@Etale.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B (base k) hS)))
       (Space.quotientMap B (base k) hS (chartSource k B hS hU hR)
         (chartTarget k B hS hU hR)) :=
@@ -324,3 +326,4 @@ end CoordinatePoint
 end AlgebraicGeometry.Space.InfiniteProduct
 
 end
+end Stacks

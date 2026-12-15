@@ -49,7 +49,9 @@ bijectivity of the canonical localized linear map.
 
 noncomputable section
 
+namespace Stacks
 namespace Module.FiniteLength
+open scoped _root_.Module
 
 universe u v w
 
@@ -512,3 +514,4 @@ theorem injective_iff_localizedMap_bijective_of_prime_filtrations
       q φ hass hφ.1
 
 end Module.FiniteLength
+end Stacks

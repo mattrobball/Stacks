@@ -22,16 +22,19 @@ the implication itself.
 
 @[expose] public section
 
+namespace Stacks
 open CategoryTheory
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- A closed immersion of schemes is separated. -/
 @[stacks 01QU]
-theorem IsClosedImmersion.isSeparated {X Y : Scheme.{u}} (f : X ⟶ Y) [IsClosedImmersion f] :
-    IsSeparated f :=
+theorem IsClosedImmersion.isSeparated {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y) [AlgebraicGeometry.IsClosedImmersion f] :
+    AlgebraicGeometry.IsSeparated f :=
   inferInstance
 
 end AlgebraicGeometry
+end Stacks

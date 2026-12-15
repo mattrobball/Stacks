@@ -49,13 +49,15 @@ localizing at a final object is an equivalence of sites.
 * [Stacks Project, Tag 0GKB](https://stacks.math.columbia.edu/tag/0GKB)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u w r s v c
 
 namespace AlgebraicGeometry.SmallEtale
+open scoped _root_.AlgebraicGeometry
 
 /-- Extension of scalars along a ring homomorphism preserves finite generation, because it is
 base change of modules. -/
@@ -326,3 +328,4 @@ public theorem isConstructibleModuleSheaf_extendScalars
 end AlgebraicGeometry.SmallEtale
 
 end
+end Stacks

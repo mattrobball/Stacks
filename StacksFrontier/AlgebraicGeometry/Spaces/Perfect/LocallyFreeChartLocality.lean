@@ -21,18 +21,20 @@ locally free of rank `r` if and only if every point of `Y` lies in the image of 
   freeness restricts to every chart.
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasWeakSheafify_over
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsLocallyBijective_over
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S) {Y : AlgebraicSpaces B S hS}
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S) {Y : AlgebraicSpaces B S hS}
 
 /-- The structure morphism of a chart of a chart, read as a chart of the ambient space, is the
 composite of the two structure morphisms. -/
@@ -188,3 +190,5 @@ theorem isFiniteLocallyFreeOfIntRank_homology_iff_forall_chart {X : AlgebraicSpa
       (homologyDerivedPullbackChartIso B S hS f E a V) hfree⟩
 
 end AlgebraicGeometry.Space
+end
+end Stacks

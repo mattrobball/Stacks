@@ -22,6 +22,7 @@ The completed divided power de Rham complex `B̂ → Ω̂¹_B → Ω̂²_B → �
 * [Stacks Project, Tag 07KD](https://stacks.math.columbia.edu/tag/07KD)
 -/
 
+namespace Stacks
 attribute [local instance high]
   CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
   CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
@@ -31,7 +32,7 @@ attribute [local instance high]
 
 @[expose] public noncomputable section
 
-open CategoryTheory DividedPowers
+open _root_.CategoryTheory _root_.DividedPowers
 
 universe u
 
@@ -108,3 +109,4 @@ end FormsData
 end Crystalline
 
 end
+end Stacks

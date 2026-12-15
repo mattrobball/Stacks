@@ -69,23 +69,24 @@ identity on `y`.
 * [Stacks Project, Tag 0DNN](https://stacks.math.columbia.edu/tag/0DNN)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 namespace Deformation.Artin
 
 /-! ### Vertical arrows of a category fibred in groupoids -/
 
 section Vertical
-open Functor
+open _root_.Functor _root_.CategoryTheory.Functor
 universe u₁ v₁ u₂ v₂
 
 variable {C : Type u₁} [Category.{v₁} C] {X : Type u₂} [Category.{v₂} X]
 
 /-- A morphism of a category fibred in groupoids lying over an identity is invertible: it is
 strongly cartesian over an isomorphism. -/
-public theorem isIso_of_isHomLift_id_fibered (p : X ⥤ C) (hp : p.IsFiberedInGroupoids)
+public theorem isIso_of_isHomLift_id_fibered (p : X ⥤ C) (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p))
     {U : C} {a b : X} (φ : a ⟶ b) (hφ : p.IsHomLift (𝟙 U) φ) : IsIso φ := by
   have := hφ
   have := hp.isStronglyCartesian_homLift (𝟙 U) φ
@@ -103,13 +104,13 @@ public theorem underPost_mem_fiber_of_isHomLift (p : X ⥤ C) {U V : C} {x x' : 
   simp
 
 /-- The underlying arrow of `X` of a morphism of lifts of `x` is invertible. -/
-public theorem isIso_fiberEnd_right (p : X ⥤ C) (hp : p.IsFiberedInGroupoids) {x : X}
+public theorem isIso_fiberEnd_right (p : X ⥤ C) (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p)) {x : X}
     {U : Under (p.obj x)} {s t : (Under.post p).Fiber U} (m : s ⟶ t) : IsIso m.val.right :=
   isIso_of_isHomLift_id_fibered p hp m.val.right
     (underPost_isHomLift_right p (𝟙 U) m.val m.property)
 
 /-- A morphism of lifts of `x`, read as an isomorphism of `X`. -/
-public def fiberEndRightIso (p : X ⥤ C) (hp : p.IsFiberedInGroupoids) {x : X}
+public def fiberEndRightIso (p : X ⥤ C) (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p)) {x : X}
     {U : Under (p.obj x)} {s t : (Under.post p).Fiber U} (m : s ⟶ t) :
     s.val.right ≅ t.val.right :=
   haveI := isIso_fiberEnd_right p hp m
@@ -117,7 +118,7 @@ public def fiberEndRightIso (p : X ⥤ C) (hp : p.IsFiberedInGroupoids) {x : X}
 
 /-- The forward arrow of `fiberEndRightIso p hp m` is `m.1.right`. -/
 @[simp]
-public theorem fiberEndRightIso_hom (p : X ⥤ C) (hp : p.IsFiberedInGroupoids) {x : X}
+public theorem fiberEndRightIso_hom (p : X ⥤ C) (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p)) {x : X}
     {U : Under (p.obj x)} {s t : (Under.post p).Fiber U} (m : s ⟶ t) :
     (fiberEndRightIso p hp m).hom = m.val.right := rfl
 
@@ -126,16 +127,16 @@ end Vertical
 /-! ### The comparison arrow of a 1-morphism as an isomorphism -/
 
 section ComparisonIso
-open Functor
+open _root_.Functor _root_.CategoryTheory.Functor
 universe u v₁ w₁ v₂ w₂
 
-variable (A : Type u) [CommRing A] (B : BigFppfSite.{u}) (S : Scheme.{u})
+variable (A : Type u) [CommRing A] (B : AlgebraicGeometry.BigFppfSite.{u}) (S : Scheme.{u})
   (hS : B.Contains S) (toS : Spec (.of A) ⟶ S) (hA : B.Contains (Spec (.of A)))
 variable {X : Type v₁} [Category.{w₁} X] {Y : Type v₂} [Category.{w₂} Y]
-  (p : X ⥤ BigFppfOver B S hS) (q : Y ⥤ BigFppfOver B S hS)
+  (p : X ⥤ AlgebraicGeometry.BigFppfOver B S hS) (q : Y ⥤ AlgebraicGeometry.BigFppfOver B S hS)
   (F : X ⥤ Y) (hF : F ⋙ q = p)
   (x : X) (hx : p.obj x = algebraOver A B S hS toS hA)
-  (hp : p.IsFiberedInGroupoids) (hq : q.IsFiberedInGroupoids)
+  (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p)) (hq : (CategoryTheory.Functor.IsFiberedInGroupoids q))
 
 /-- The comparison arrow of the two trivial deformations is invertible: it is vertical. -/
 public theorem isIso_trivialComparison (M : SiteModule A B) :
@@ -171,16 +172,16 @@ end ComparisonIso
 /-! ### The transport comparison arrow as an isomorphism -/
 
 section TransportComparisonIso
-open Functor
+open _root_.Functor _root_.CategoryTheory.Functor
 universe u v w
 
-variable (A : Type u) [CommRing A] (B : BigFppfSite.{u}) (S : Scheme.{u})
+variable (A : Type u) [CommRing A] (B : AlgebraicGeometry.BigFppfSite.{u}) (S : Scheme.{u})
   (hS : B.Contains S) (toS : Spec (.of A) ⟶ S) (hA : B.Contains (Spec (.of A)))
-variable {Y : Type v} [Category.{w} Y] (p : Y ⥤ BigFppfOver B S hS) (y₁ y₂ : Y)
+variable {Y : Type v} [Category.{w} Y] (p : Y ⥤ AlgebraicGeometry.BigFppfOver B S hS) (y₁ y₂ : Y)
   (hy₁ : p.obj y₁ = algebraOver A B S hS toS hA)
   (hy₂ : p.obj y₂ = algebraOver A B S hS toS hA)
   (ι : y₁ ≅ y₂) (hι : p.IsHomLift (𝟙 (algebraOver A B S hS toS hA)) ι.hom)
-  (hp : p.IsFiberedInGroupoids)
+  (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p))
 
 /-- The comparison arrow across a vertical isomorphism is invertible: it is vertical. -/
 public theorem isIso_trivialTransportComparison (M : SiteModule A B) :
@@ -214,20 +215,20 @@ end TransportComparisonIso
 /-! ### The boundary map -/
 
 section Boundary
-open Functor CategoryTheory.TwoFibreProductOver
+open _root_.Functor _root_.CategoryTheory.Functor CategoryTheory.TwoFibreProductOver
 universe u v₁ w₁ v₂ w₂ v₃ w₃
 
-variable (A : Type u) [CommRing A] (B : BigFppfSite.{u}) (S : Scheme.{u})
+variable (A : Type u) [CommRing A] (B : AlgebraicGeometry.BigFppfSite.{u}) (S : Scheme.{u})
   (hS : B.Contains S) (toS : Spec (.of A) ⟶ S) (hA : B.Contains (Spec (.of A)))
 variable {𝒳 : Type v₁} [Category.{w₁} 𝒳] {𝒵 : Type v₂} [Category.{w₂} 𝒵]
   {𝒴 : Type v₃} [Category.{w₃} 𝒴]
-  {p𝒳 : 𝒳 ⥤ BigFppfOver B S hS} {p𝒵 : 𝒵 ⥤ BigFppfOver B S hS}
-  {p𝒴 : 𝒴 ⥤ BigFppfOver B S hS} {P : 𝒳 ⥤ 𝒴} {Q : 𝒵 ⥤ 𝒴}
+  {p𝒳 : 𝒳 ⥤ AlgebraicGeometry.BigFppfOver B S hS} {p𝒵 : 𝒵 ⥤ AlgebraicGeometry.BigFppfOver B S hS}
+  {p𝒴 : 𝒴 ⥤ AlgebraicGeometry.BigFppfOver B S hS} {P : 𝒳 ⥤ 𝒴} {Q : 𝒵 ⥤ 𝒴}
   (hP : P ⋙ p𝒴 = p𝒳) (hQ : Q ⋙ p𝒴 = p𝒵)
-  (h𝒳 : p𝒳.IsFiberedInGroupoids) (h𝒵 : p𝒵.IsFiberedInGroupoids)
-  (h𝒴 : p𝒴.IsFiberedInGroupoids)
-  (w : TwoFibreProductOver p𝒳 p𝒵 p𝒴 P Q)
-  (hw : (TwoFibreProductOver.structureFunctor p𝒳 p𝒵 p𝒴 P Q).obj w = algebraOver A B S hS toS hA)
+  (h𝒳 : (CategoryTheory.Functor.IsFiberedInGroupoids p𝒳)) (h𝒵 : (CategoryTheory.Functor.IsFiberedInGroupoids p𝒵))
+  (h𝒴 : (CategoryTheory.Functor.IsFiberedInGroupoids p𝒴))
+  (w : CategoryTheory.TwoFibreProductOver p𝒳 p𝒵 p𝒴 P Q)
+  (hw : (structureFunctor p𝒳 p𝒵 p𝒴 P Q).obj w = algebraOver A B S hS toS hA)
 
 include hw in
 /-- The base of an object of the `2`-fibre product lying over `Spec A` is `Spec A`. -/
@@ -345,7 +346,7 @@ public theorem boundaryIso_hom_fac (M : SiteModule A B)
 public def boundaryObject (M : SiteModule A B)
     (α : twoFibreTrivFstImage A B S hS toS hA hP h𝒴 w hw M ⟶
       twoFibreTrivFstImage A B S hS toS hA hP h𝒴 w hw M) :
-    TwoFibreProductOver p𝒳 p𝒵 p𝒴 P Q where
+    CategoryTheory.TwoFibreProductOver p𝒳 p𝒵 p𝒴 P Q where
   base := squareZeroOver A B S hS toS M
   x := (twoFibreTrivFst A B S hS toS hA h𝒳 w hw M).val.right
   y := (twoFibreTrivSnd A B S hS toS hA h𝒵 w hw M).val.right
@@ -416,7 +417,7 @@ include hw in
 public theorem boundaryArrow_isHomLift (M : SiteModule A B)
     (α : twoFibreTrivFstImage A B S hS toS hA hP h𝒴 w hw M ⟶
       twoFibreTrivFstImage A B S hS toS hA hP h𝒴 w hw M) :
-    (TwoFibreProductOver.structureFunctor p𝒳 p𝒵 p𝒴 P Q).IsHomLift
+    (structureFunctor p𝒳 p𝒵 p𝒴 P Q).IsHomLift
       (squareZeroArrow A B S hS toS hA M)
       (boundaryArrow A B S hS toS hA hP hQ h𝒳 h𝒵 h𝒴 w hw M α) := by
   refine IsHomLift.of_fac' _ (squareZeroArrow A B S hS toS hA M) _ hw rfl ?_
@@ -428,10 +429,10 @@ public theorem boundaryArrow_isHomLift (M : SiteModule A B)
 public def boundaryLift (M : SiteModule A B)
     (α : twoFibreTrivFstImage A B S hS toS hA hP h𝒴 w hw M ⟶
       twoFibreTrivFstImage A B S hS toS hA hP h𝒴 w hw M) :
-    (Under.post (TwoFibreProductOver.structureFunctor p𝒳 p𝒵 p𝒴 P Q)).Fiber
+    (Under.post (structureFunctor p𝒳 p𝒵 p𝒴 P Q)).Fiber
       (Under.mk (eqToHom hw ≫ squareZeroArrow A B S hS toS hA M)) :=
   ⟨Under.mk (boundaryArrow A B S hS toS hA hP hQ h𝒳 h𝒵 h𝒴 w hw M α),
-    underPost_mem_fiber_of_isHomLift (TwoFibreProductOver.structureFunctor p𝒳 p𝒵 p𝒴 P Q) hw
+    underPost_mem_fiber_of_isHomLift (structureFunctor p𝒳 p𝒵 p𝒴 P Q) hw
       (squareZeroArrow A B S hS toS hA M) _
       (boundaryArrow_isHomLift A B S hS toS hA hP hQ h𝒳 h𝒵 h𝒴 w hw M α)⟩
 
@@ -440,7 +441,7 @@ public def boundaryClass (M : SiteModule A B)
     (α : twoFibreTrivFstImage A B S hS toS hA hP h𝒴 w hw M ⟶
       twoFibreTrivFstImage A B S hS toS hA hP h𝒴 w hw M) :
     squareZeroLiftClasses A B S hS toS hA
-      (TwoFibreProductOver.structureFunctor p𝒳 p𝒵 p𝒴 P Q) w hw M :=
+      (structureFunctor p𝒳 p𝒵 p𝒴 P Q) w hw M :=
   Quotient.mk _ (boundaryLift A B S hS toS hA hP hQ h𝒳 h𝒵 h𝒴 w hw M α)
 
 include hw in
@@ -534,10 +535,10 @@ public theorem boundaryTransition_isHomLift {M N : SiteModule A B} (f : M ⟶ N)
           (twoFibreFstImageOver A B S hS toS hA hP w hw) h𝒴 f =
         trivialTransition A B S hS toS hA p𝒴 (P.obj w.x)
           (twoFibreFstImageOver A B S hS toS hA hP w hw) h𝒴 f ≫ α.val.right) :
-    (TwoFibreProductOver.structureFunctor p𝒳 p𝒵 p𝒴 P Q).IsHomLift
+    (structureFunctor p𝒳 p𝒵 p𝒴 P Q).IsHomLift
       (squareZeroOverMap A B S hS toS f)
       (boundaryTransition A B S hS toS hA hP hQ h𝒳 h𝒵 h𝒴 w hw f α β hβ) :=
-  IsHomLift.map (TwoFibreProductOver.structureFunctor p𝒳 p𝒵 p𝒴 P Q)
+  CategoryTheory.IsHomLift.map (structureFunctor p𝒳 p𝒵 p𝒴 P Q)
     (boundaryTransition A B S hS toS hA hP hQ h𝒳 h𝒵 h𝒴 w hw f α β hβ)
 
 include hw in
@@ -554,19 +555,19 @@ public theorem boundaryClass_isPullback {M N : SiteModule A B} (f : M ⟶ N)
         trivialTransition A B S hS toS hA p𝒴 (P.obj w.x)
           (twoFibreFstImageOver A B S hS toS hA hP w hw) h𝒴 f ≫ α.val.right) :
     IsPullbackOfSquareZeroLift A B S hS toS hA
-      (TwoFibreProductOver.structureFunctor p𝒳 p𝒵 p𝒴 P Q) w hw f
+      (structureFunctor p𝒳 p𝒵 p𝒴 P Q) w hw f
       (boundaryClass A B S hS toS hA hP hQ h𝒳 h𝒵 h𝒴 w hw M α)
       (boundaryClass A B S hS toS hA hP hQ h𝒳 h𝒵 h𝒴 w hw N β) := by
   refine ⟨boundaryLift A B S hS toS hA hP hQ h𝒳 h𝒵 h𝒴 w hw M α,
     boundaryLift A B S hS toS hA hP hQ h𝒳 h𝒵 h𝒴 w hw N β, rfl, rfl,
     boundaryTransition A B S hS toS hA hP hQ h𝒳 h𝒵 h𝒴 w hw f α β hβ, ?_, ?_⟩
-  · change (TwoFibreProductOver.structureFunctor p𝒳 p𝒵 p𝒴 P Q).IsStronglyCartesian
+  · change (structureFunctor p𝒳 p𝒵 p𝒴 P Q).IsStronglyCartesian
       (squareZeroOverMap A B S hS toS f)
       (boundaryTransition A B S hS toS hA hP hQ h𝒳 h𝒵 h𝒴 w hw f α β hβ)
     let := boundaryTransition_isHomLift A B S hS toS hA hP hQ h𝒳 h𝒵 h𝒴 w hw f α β hβ
-    exact (TwoFibreProductOver.isFiberedInGroupoids p𝒳 p𝒵 p𝒴 P Q h𝒳 h𝒵 h𝒴 hP
+    exact (isFiberedInGroupoids p𝒳 p𝒵 p𝒴 P Q h𝒳 h𝒵 h𝒴 hP
       hQ).isStronglyCartesian_homLift _ _
-  · refine TwoFibreProductOver.Hom.ext' ?_ ?_
+  · refine Hom.ext' ?_ ?_
     · exact Under.w (trivialTransitionUnder A B S hS toS hA p𝒳 w.x
         (twoFibreFstOver A B S hS toS hA w hw) h𝒳 f)
     · exact Under.w (trivialTransitionUnder A B S hS toS hA p𝒵 w.y
@@ -622,7 +623,7 @@ public def twoFibreTangentSideMap
 variable (InfY : InfinitesimalAutomorphismFunctorData A B S hS toS hA p𝒴 (P.obj w.x)
     (twoFibreFstImageOver A B S hS toS hA hP w hw) h𝒴)
   (TW : TangentFunctorData A B S hS toS hA
-    (TwoFibreProductOver.structureFunctor p𝒳 p𝒵 p𝒴 P Q) w hw)
+    (structureFunctor p𝒳 p𝒵 p𝒴 P Q) w hw)
 
 /-- **The boundary map `δ : Inf_y(M) ⟶ T_w(M)` of Stacks 0DNN**, read through the two
 defining bijections. -/
@@ -655,8 +656,8 @@ public theorem twoFibreBoundaryMap_natural {M N : SiteModule A B} (f : M ⟶ N)
     (twoFibreBoundaryMap A B S hS toS hA hP hQ h𝒳 h𝒵 h𝒴 w hw InfY TW M α)
   rw [liftEquiv_twoFibreBoundaryMap] at h3
   exact isPullbackOfSquareZeroLift_unique A B S hS toS hA
-    (TwoFibreProductOver.structureFunctor p𝒳 p𝒵 p𝒴 P Q) w hw
-    (TwoFibreProductOver.isFiberedInGroupoids p𝒳 p𝒵 p𝒴 P Q h𝒳 h𝒵 h𝒴 hP hQ) f h2 h3
+    (structureFunctor p𝒳 p𝒵 p𝒴 P Q) w hw
+    (isFiberedInGroupoids p𝒳 p𝒵 p𝒴 P Q h𝒳 h𝒵 h𝒴 hP hQ) f h2 h3
 
 include hw in
 /-- **The boundary map `δ : Inf_y(M) ⟶ T_w(M)` is `A`-linear.** -/
@@ -690,12 +691,12 @@ public theorem tangentMap_twoFibreBoundaryMap_fst
     (TX : TangentFunctorData A B S hS toS hA p𝒳 w.x (twoFibreFstOver A B S hS toS hA w hw))
     (M : SiteModule A B) (α : InfY.functor.obj M) :
     tangentMapOfOneMorphism A B S hS toS hA
-        (TwoFibreProductOver.structureFunctor p𝒳 p𝒵 p𝒴 P Q) p𝒳
-        (TwoFibreProductOver.fst p𝒳 p𝒵 p𝒴 P Q) TwoFibreProductOver.fst_comp_eq w hw TW TX M
+        (structureFunctor p𝒳 p𝒵 p𝒴 P Q) p𝒳
+        (fst p𝒳 p𝒵 p𝒴 P Q) fst_comp_eq w hw TW TX M
         (twoFibreBoundaryMap A B S hS toS hA hP hQ h𝒳 h𝒵 h𝒴 w hw InfY TW M α) = 0 := by
   have h1 := liftEquiv_tangentMapOfOneMorphism A B S hS toS hA
-    (TwoFibreProductOver.structureFunctor p𝒳 p𝒵 p𝒴 P Q) p𝒳
-    (TwoFibreProductOver.fst p𝒳 p𝒵 p𝒴 P Q) TwoFibreProductOver.fst_comp_eq w hw TW TX M
+    (structureFunctor p𝒳 p𝒵 p𝒴 P Q) p𝒳
+    (fst p𝒳 p𝒵 p𝒴 P Q) fst_comp_eq w hw TW TX M
     (twoFibreBoundaryMap A B S hS toS hA hP hQ h𝒳 h𝒵 h𝒴 w hw InfY TW M α)
   rw [liftEquiv_twoFibreBoundaryMap] at h1
   apply (TX.liftEquiv M).injective
@@ -709,12 +710,12 @@ public theorem tangentMap_twoFibreBoundaryMap_snd
     (TZ : TangentFunctorData A B S hS toS hA p𝒵 w.y (twoFibreSndOver A B S hS toS hA w hw))
     (M : SiteModule A B) (α : InfY.functor.obj M) :
     tangentMapOfOneMorphism A B S hS toS hA
-        (TwoFibreProductOver.structureFunctor p𝒳 p𝒵 p𝒴 P Q) p𝒵
-        (TwoFibreProductOver.snd p𝒳 p𝒵 p𝒴 P Q) TwoFibreProductOver.snd_comp_eq w hw TW TZ M
+        (structureFunctor p𝒳 p𝒵 p𝒴 P Q) p𝒵
+        (snd p𝒳 p𝒵 p𝒴 P Q) snd_comp_eq w hw TW TZ M
         (twoFibreBoundaryMap A B S hS toS hA hP hQ h𝒳 h𝒵 h𝒴 w hw InfY TW M α) = 0 := by
   have h1 := liftEquiv_tangentMapOfOneMorphism A B S hS toS hA
-    (TwoFibreProductOver.structureFunctor p𝒳 p𝒵 p𝒴 P Q) p𝒵
-    (TwoFibreProductOver.snd p𝒳 p𝒵 p𝒴 P Q) TwoFibreProductOver.snd_comp_eq w hw TW TZ M
+    (structureFunctor p𝒳 p𝒵 p𝒴 P Q) p𝒵
+    (snd p𝒳 p𝒵 p𝒴 P Q) snd_comp_eq w hw TW TZ M
     (twoFibreBoundaryMap A B S hS toS hA hP hQ h𝒳 h𝒵 h𝒴 w hw InfY TW M α)
   rw [liftEquiv_twoFibreBoundaryMap] at h1
   apply (TZ.liftEquiv M).injective
@@ -736,12 +737,12 @@ public theorem tangentProj_twoFibreBoundaryMap_eq_zero
     (M : SiteModule A B) (α : InfY.functor.obj M) :
     LinearMap.prod
         (tangentLinearMapOfOneMorphism A B S hS toS hA
-          (TwoFibreProductOver.structureFunctor p𝒳 p𝒵 p𝒴 P Q) p𝒳
-          (TwoFibreProductOver.fst p𝒳 p𝒵 p𝒴 P Q) TwoFibreProductOver.fst_comp_eq w hw TW TX
+          (structureFunctor p𝒳 p𝒵 p𝒴 P Q) p𝒳
+          (fst p𝒳 p𝒵 p𝒴 P Q) fst_comp_eq w hw TW TX
           h𝒳 M)
         (tangentLinearMapOfOneMorphism A B S hS toS hA
-          (TwoFibreProductOver.structureFunctor p𝒳 p𝒵 p𝒴 P Q) p𝒵
-          (TwoFibreProductOver.snd p𝒳 p𝒵 p𝒴 P Q) TwoFibreProductOver.snd_comp_eq w hw TW TZ
+          (structureFunctor p𝒳 p𝒵 p𝒴 P Q) p𝒵
+          (snd p𝒳 p𝒵 p𝒴 P Q) snd_comp_eq w hw TW TZ
           h𝒵 M)
         (boundaryLinearMap A B S hS toS hA hP hQ h𝒳 h𝒵 h𝒴 w hw InfY TW M α) = 0 := by
   refine Prod.ext ?_ ?_
@@ -766,3 +767,4 @@ end Boundary
 end Deformation.Artin
 
 end
+end Stacks

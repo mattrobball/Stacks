@@ -30,6 +30,7 @@ Two results on completed divided power forms:
 * [Stacks Project, Lemma 60.20.1, Tag 07KK](https://stacks.math.columbia.edu/tag/07KK)
 -/
 
+namespace Stacks
 attribute [local instance high]
   CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
   CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
@@ -42,8 +43,8 @@ attribute [local instance high]
 
 @[expose] public noncomputable section
 
-open DividedPowers CategoryTheory
-open scoped TensorProduct
+open _root_.DividedPowers _root_.CategoryTheory
+open scoped _root_.TensorProduct
 
 universe u
 
@@ -53,11 +54,11 @@ open CompletedDeRham
 
 section Step
 
-variable (A : Type u) [CommRing A] (p : ℕ) [Fact p.Prime] [Algebra (IntegersAtPrime p) A]
+variable (A : Type u) [CommRing A] (p : ℕ) [Fact p.Prime] [Algebra (Stacks.DividedPowers.IntegersAtPrime p) A]
   (B : DividedPowerRing.{u}) [Algebra A (B : Type u)] (hp : p ≠ 0)
   (hB : IsNilpotent (Ideal.Quotient.mk B.ideal ((p : ℕ) : (B : Type u)))) (lam : (B : Type u))
 
-omit [Fact (Nat.Prime p)] [Algebra (IntegersAtPrime p) A] in
+omit [Fact (Nat.Prime p)] [Algebra (Stacks.DividedPowers.IntegersAtPrime p) A] in
 /-- The comparison `Crystalline.PthRootExtension.completedPrimeFormsMap` of forms along `B → D'`
 is the comparison of completed forms along the structure map. -/
 theorem completedPrimeFormsMap_eq_genuineFormsMap07Q9 (i : ℕ)
@@ -118,17 +119,17 @@ variable (p : ℕ) (A : Type u) [CommRing A] {B : Type u} [CommRing B] [Algebra 
 
 /-- The `B̂`-linear identification `(B̂ ⊗_B B) ⊗_{B̂} X ≅ X`. -/
 def unitTensorEquiv07Q9 (X : Type u) [AddCommGroup X]
-    [Module (AdicCompletion (pAdicIdeal (A := B) p) B) X] :
-    ((AdicCompletion (pAdicIdeal (A := B) p) B ⊗[B] B) ⊗[AdicCompletion (pAdicIdeal (A := B) p) B]
-        X) ≃ₗ[AdicCompletion (pAdicIdeal (A := B) p) B] X :=
+    [Module (AdicCompletion (Stacks.DividedPowers.pAdicIdeal (A := B) p) B) X] :
+    ((AdicCompletion (Stacks.DividedPowers.pAdicIdeal (A := B) p) B ⊗[B] B) ⊗[AdicCompletion (Stacks.DividedPowers.pAdicIdeal (A := B) p) B]
+        X) ≃ₗ[AdicCompletion (Stacks.DividedPowers.pAdicIdeal (A := B) p) B] X :=
   (TensorProduct.congr (TensorProduct.AlgebraTensorModule.rid B
-      (AdicCompletion (pAdicIdeal (A := B) p) B) (AdicCompletion (pAdicIdeal (A := B) p) B))
+      (AdicCompletion (Stacks.DividedPowers.pAdicIdeal (A := B) p) B) (AdicCompletion (Stacks.DividedPowers.pAdicIdeal (A := B) p) B))
     (LinearEquiv.refl _ X)).trans (TensorProduct.lid _ X)
 
 /-- The identification `(B̂ ⊗_B B) ⊗_{B̂} X ≅ X` on a pure tensor. -/
 theorem unitTensorEquiv07Q9_tmul (X : Type u) [AddCommGroup X]
-    [Module (AdicCompletion (pAdicIdeal (A := B) p) B) X]
-    (c : AdicCompletion (pAdicIdeal (A := B) p) B) (b : B) (x : X) :
+    [Module (AdicCompletion (Stacks.DividedPowers.pAdicIdeal (A := B) p) B) X]
+    (c : AdicCompletion (Stacks.DividedPowers.pAdicIdeal (A := B) p) B) (b : B) (x : X) :
     unitTensorEquiv07Q9 p X ((c ⊗ₜ[B] b) ⊗ₜ x) = (b • c) • x := by
   simp [unitTensorEquiv07Q9]
 
@@ -146,23 +147,23 @@ theorem bijective_mapAddHom_linearEquiv07Q9 (R : Type u) [CommRing R] {X Y : Typ
     [AddCommGroup X] [Module R X] [AddCommGroup Y] [Module R Y] (e : X ≃ₗ[R] Y) :
     Function.Bijective (PAdicCompletion.mapAddHom p R R e.toLinearMap.toAddMonoidHom) := by
   rw [PAdicCompletion.mapAddHom_eq_adicCompletionMap]
-  exact (AdicCompletion.congr (pAdicIdeal (A := R) p) e).bijective
+  exact (AdicCompletion.congr (Stacks.DividedPowers.pAdicIdeal (A := R) p) e).bijective
 
 /-- The uncompleted comparison `Ω^i_{B/A,δ} → Ω^i_{B̂/A,γ̂}` along the completion map. -/
 abbrev completionFormsRaw07Q9 (i : ℕ) :
     dividedPowerDifferentialForms (A := A) hJ i
       →ₛₗ[(completionDPAlgHom (A := A) (B := B) p).toRingHom]
-      dividedPowerDifferentialForms (A := A) (completedDividedPowers J hJ p hp).val i :=
+      dividedPowerDifferentialForms (A := A) (Stacks.DividedPowers.completedDividedPowers J hJ p hp).val i :=
   mapDifferentialFormsOfDPMorphism (A := A) (J := J) (delta := hJ)
-    (completedDividedPowers J hJ p hp).val (completionDPAlgHom (A := A) (B := B) p)
+    (Stacks.DividedPowers.completedDividedPowers J hJ p hp).val (completionDPAlgHom (A := A) (B := B) p)
     (completionDPAlgHom_isDPMorphism (A := A) _ hJ p hp) i
 
 /-- The degreewise comparison of `Crystalline.bijective_mapAddHom_of_tmul_ιMulti` for the module
 `B`: `b ⊗ ω ↦ (1 ⊗ 1) ⊗ b ν(ω)`. -/
 def completionFormsPhi07Q9 (i : ℕ) :
     (B ⊗[B] dividedPowerDifferentialForms (A := A) hJ i) →+
-      ((AdicCompletion (pAdicIdeal (A := B) p) B ⊗[B] B) ⊗[AdicCompletion (pAdicIdeal (A := B) p) B]
-        dividedPowerDifferentialForms (A := A) (completedDividedPowers J hJ p hp).val i) :=
+      ((AdicCompletion (Stacks.DividedPowers.pAdicIdeal (A := B) p) B ⊗[B] B) ⊗[AdicCompletion (Stacks.DividedPowers.pAdicIdeal (A := B) p) B]
+        dividedPowerDifferentialForms (A := A) (Stacks.DividedPowers.completedDividedPowers J hJ p hp).val i) :=
   (unitTensorEquiv07Q9 p (B := B) _).symm.toLinearMap.toAddMonoidHom.comp
     ((completionFormsRaw07Q9 p A hJ hp i).toAddMonoidHom.comp
       (TensorProduct.lid B _).toLinearMap.toAddMonoidHom)
@@ -171,12 +172,12 @@ def completionFormsPhi07Q9 (i : ℕ) :
 theorem completionFormsPhi07Q9_wedge (i : ℕ) (n : B)
     (v : Fin i → dividedPowerDifferentials (A := A) hJ) :
     completionFormsPhi07Q9 p A hJ hp i (n ⊗ₜ[B] exteriorPower.ιMulti B i v) =
-      ((1 : AdicCompletion (pAdicIdeal (A := B) p) B) ⊗ₜ[B] n) ⊗ₜ[AdicCompletion
-        (pAdicIdeal (A := B) p) B] exteriorPower.ιMulti _ i
+      ((1 : AdicCompletion (Stacks.DividedPowers.pAdicIdeal (A := B) p) B) ⊗ₜ[B] n) ⊗ₜ[AdicCompletion
+        (Stacks.DividedPowers.pAdicIdeal (A := B) p) B] exteriorPower.ιMulti _ i
           (completionDifferentialsMap (A := A) J hJ p hp ∘ v) := by
   have hv : (completionDifferentialsMap (A := A) J hJ p hp ∘ v) = fun j ↦
       mapDifferentialsOfDPMorphism (A := A) (J := J) (delta := hJ)
-        (completedDividedPowers J hJ p hp).val (completionDPAlgHom (A := A) (B := B) p)
+        (Stacks.DividedPowers.completedDividedPowers J hJ p hp).val (completionDPAlgHom (A := A) (B := B) p)
         (completionDPAlgHom_isDPMorphism (A := A) _ hJ p hp) (v j) :=
     funext fun j ↦ mapDifferentialsOfDPMorphism_congr07Q9 A hJ _ rfl _ _ (v j)
   refine (LinearEquiv.symm_apply_eq (unitTensorEquiv07Q9 p (B := B) _)).2 ?_
@@ -190,7 +191,7 @@ theorem completionFormsPhi07Q9_wedge (i : ℕ) (n : B)
   refine congrArg₂ (· • ·) ((Algebra.algebraMap_eq_smul_one n).trans rfl) ?_
   rw [hv]
   exact mapDifferentialFormsOfDPMorphism_ιMulti (A := A) (J := J) (delta := hJ)
-    (completedDividedPowers J hJ p hp).val (completionDPAlgHom (A := A) (B := B) p)
+    (Stacks.DividedPowers.completedDividedPowers J hJ p hp).val (completionDPAlgHom (A := A) (B := B) p)
     (completionDPAlgHom_isDPMorphism (A := A) _ hJ p hp) i v
 
 /-- The completed comparison of forms is the completion of the uncompleted comparison, as an
@@ -222,13 +223,13 @@ theorem completionFormsRaw07Q9_eq (i : ℕ) :
 completion is bijective.  It is, up to the identifications `X ≅ B ⊗_B X` and
 `(B̂ ⊗_B B) ⊗_{B̂} Y ≅ Y`, the completion of the degreewise comparison of
 `Crystalline.bijective_mapAddHom_of_tmul_ιMulti` for the module `B`. -/
-theorem bijective_completionFormsMap07Q9 [Fact p.Prime] [Algebra (IntegersAtPrime p) A]
+theorem bijective_completionFormsMap07Q9 [Fact p.Prime] [Algebra (Stacks.DividedPowers.IntegersAtPrime p) A]
     (i : ℕ) : Function.Bijective (completionFormsMap07Q9 p A hJ hp i) := by
   have hbij := bijective_mapAddHom_of_tmul_ιMulti (A := A) J hJ p hp B i
     (completionFormsPhi07Q9 p A hJ hp i) (completionFormsPhi07Q9_wedge p A hJ hp i)
-  let Bc := AdicCompletion (pAdicIdeal (A := B) p) B
+  let Bc := AdicCompletion (Stacks.DividedPowers.pAdicIdeal (A := B) p) B
   let β := (unitTensorEquiv07Q9 p (B := B)
-    (dividedPowerDifferentialForms (A := A) (completedDividedPowers J hJ p hp).val i))
+    (dividedPowerDifferentialForms (A := A) (Stacks.DividedPowers.completedDividedPowers J hJ p hp).val i))
   let ℓ := (TensorProduct.lid B (dividedPowerDifferentialForms (A := A) hJ i)).symm
   have h2 := (PAdicCompletion.mapAddHom_comp p B Bc Bc
       ((completionFormsPhi07Q9 p A hJ hp i).comp ℓ.toLinearMap.toAddMonoidHom)
@@ -254,3 +255,4 @@ end CompletedDeRham
 end Crystalline
 
 end
+end Stacks

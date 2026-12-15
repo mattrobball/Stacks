@@ -69,13 +69,15 @@ anonymous instances with no name to cite.
 * [Stacks Project, Tag 03FE](https://stacks.math.columbia.edu/tag/03FE)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u
 
 namespace AlgebraicGeometry.BigFppfSite
+open scoped _root_.AlgebraicGeometry
 
 variable (B : BigFppfSite.{u})
 
@@ -94,18 +96,18 @@ public theorem chosenPrecoverage_mono {P Q : Covering B.Schemes → Prop}
 being étale.  It is the same chosen fppf family, so nothing about the index bound changes. -/
 public theorem etaleCovering_of_zariskiCovering {E : Covering B.Schemes}
     (hE : B.zariskiCovering E) : B.etaleCovering E :=
-  ⟨hE.1, Scheme.precoverage_mono
-    (P := (@IsOpenImmersion.{u} : MorphismProperty Scheme.{u}))
-    (Q := (@Etale.{u} : MorphismProperty Scheme.{u}))
+  ⟨hE.1, AlgebraicGeometry.Scheme.precoverage_mono
+    (P := (@AlgebraicGeometry.IsOpenImmersion.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}))
+    (Q := (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}))
     (fun _ _ _ hf => have := hf; inferInstance) _ hE.2⟩
 
 /-- **A chosen étale covering family is a chosen smooth covering family**, an étale morphism
 being smooth. -/
 public theorem smoothCovering_of_etaleCovering {E : Covering B.Schemes}
     (hE : B.etaleCovering E) : B.smoothCovering E :=
-  ⟨hE.1, Scheme.precoverage_mono
-    (P := (@Etale.{u} : MorphismProperty Scheme.{u}))
-    (Q := (@Smooth.{u} : MorphismProperty Scheme.{u}))
+  ⟨hE.1, AlgebraicGeometry.Scheme.precoverage_mono
+    (P := (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}))
+    (Q := (@AlgebraicGeometry.Smooth.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}))
     (fun _ _ _ hf => have := hf; inferInstance) _ hE.2⟩
 
 /-- **A chosen smooth covering family is a chosen syntomic covering family**, a smooth morphism
@@ -140,3 +142,4 @@ public theorem smoothTopology_le_syntomicTopology : B.smoothTopology ≤ B.synto
 end AlgebraicGeometry.BigFppfSite
 
 end
+end Stacks

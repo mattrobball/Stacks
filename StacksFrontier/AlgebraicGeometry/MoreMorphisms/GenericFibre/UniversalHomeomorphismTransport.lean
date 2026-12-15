@@ -30,6 +30,7 @@ with a universal homeomorphism `u : A ⟶ B` does not change geometric irreducib
 * [Stacks Project, Tag 0559](https://stacks.math.columbia.edu/tag/0559)
 -/
 
+namespace Stacks
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits
@@ -37,32 +38,33 @@ open CategoryTheory CategoryTheory.Limits
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
-variable {A B S : Scheme.{u}}
+variable {A B S : AlgebraicGeometry.Scheme.{u}}
 
 /-- A universal homeomorphism is universally open. -/
 theorem universallyOpen_of_universalHomeomorphism (u : A ⟶ B) [UniversalHomeomorphism u] :
-    UniversallyOpen u :=
+    AlgebraicGeometry.UniversallyOpen u :=
   ⟨fun _ _ i₁ i₂ f' h ↦
     (UniversalHomeomorphism.universally_isHomeomorph (f := u) i₁ i₂ f' h).isOpenMap⟩
 
 /-- The base change of a universal homeomorphism is a homeomorphism. -/
-private theorem isHomeomorph_pullback_snd (u : A ⟶ B) [UniversalHomeomorphism u] {Z : Scheme.{u}}
+private theorem isHomeomorph_pullback_snd (u : A ⟶ B) [UniversalHomeomorphism u] {Z : AlgebraicGeometry.Scheme.{u}}
     (g : Z ⟶ B) : IsHomeomorph (pullback.snd u g) :=
   UniversalHomeomorphism.universally_isHomeomorph (f := u) _ _ _
     (IsPullback.of_hasPullback u g).flip
 
 /-- A universal homeomorphism is geometrically irreducible. -/
 theorem geometricallyIrreducible_of_universalHomeomorphism (u : A ⟶ B)
-    [UniversalHomeomorphism u] : GeometricallyIrreducible u := by
-  refine ⟨geometrically_iff_of_isClosedUnderIsomorphisms.mpr fun K _ y ↦ ?_⟩
+    [UniversalHomeomorphism u] : AlgebraicGeometry.GeometricallyIrreducible u := by
+  refine ⟨AlgebraicGeometry.geometrically_iff_of_isClosedUnderIsomorphisms.mpr fun K _ y ↦ ?_⟩
   exact (IsHomeomorph.homeomorph _ (isHomeomorph_pullback_snd u y)).irreducibleSpace_iff.mpr
     inferInstance
 
 /-- The base change of `u ≫ q` to the spectrum of a field is homeomorphic to the base change of
 `q`, when `u` is a universal homeomorphism. -/
 private theorem irreducibleSpace_pullback_comp_iff (u : A ⟶ B) (q : B ⟶ S)
-    [UniversalHomeomorphism u] {K : Type u} [Field K] (y : Spec (.of K) ⟶ S) :
+    [UniversalHomeomorphism u] {K : Type u} [Field K] (y : AlgebraicGeometry.Spec (.of K) ⟶ S) :
     IrreducibleSpace ↥(pullback (u ≫ q) y) ↔ IrreducibleSpace ↥(pullback q y) := by
   exact ((pullbackRightPullbackFstIso q y u).hom.homeomorph.irreducibleSpace_iff).symm.trans
     (IsHomeomorph.homeomorph _ (isHomeomorph_pullback_snd u _)).irreducibleSpace_iff
@@ -70,10 +72,10 @@ private theorem irreducibleSpace_pullback_comp_iff (u : A ⟶ B) (q : B ⟶ S)
 /-- Precomposition with a universal homeomorphism does not change geometric irreducibility. -/
 theorem geometricallyIrreducible_comp_iff_of_universalHomeomorphism (u : A ⟶ B) (q : B ⟶ S)
     [UniversalHomeomorphism u] :
-    GeometricallyIrreducible (u ≫ q) ↔ GeometricallyIrreducible q := by
-  rw [GeometricallyIrreducible.eq_geometrically,
-    geometrically_iff_of_isClosedUnderIsomorphisms (f := u ≫ q),
-    geometrically_iff_of_isClosedUnderIsomorphisms (f := q)]
+    AlgebraicGeometry.GeometricallyIrreducible (u ≫ q) ↔ AlgebraicGeometry.GeometricallyIrreducible q := by
+  rw [AlgebraicGeometry.GeometricallyIrreducible.eq_geometrically,
+    AlgebraicGeometry.geometrically_iff_of_isClosedUnderIsomorphisms (f := u ≫ q),
+    AlgebraicGeometry.geometrically_iff_of_isClosedUnderIsomorphisms (f := q)]
   exact ⟨fun h K _ y ↦ (irreducibleSpace_pullback_comp_iff u q y).mp (h K y),
     fun h K _ y ↦ (irreducibleSpace_pullback_comp_iff u q y).mpr (h K y)⟩
 
@@ -83,7 +85,7 @@ theorem universalHomeomorphism_fiberMapOfSourceHom (u : A ⟶ B) (q : B ⟶ S)
     [UniversalHomeomorphism u] (s : S) :
     UniversalHomeomorphism (fiberMapOfSourceHom u q s) :=
   ⟨(MorphismProperty.universally_isStableUnderBaseChange
-      (topologically @IsHomeomorph)).of_isPullback
+      (AlgebraicGeometry.topologically @IsHomeomorph)).of_isPullback
       (fiberMapOfSourceHom_isPullback u q s).flip
       (UniversalHomeomorphism.universally_isHomeomorph (f := u))⟩
 
@@ -91,8 +93,8 @@ theorem universalHomeomorphism_fiberMapOfSourceHom (u : A ⟶ B) (q : B ⟶ S)
 the fibres. -/
 theorem geometricallyIrreducible_fiber_comp_iff_of_universalHomeomorphism (u : A ⟶ B) (q : B ⟶ S)
     [UniversalHomeomorphism u] (s : S) :
-    GeometricallyIrreducible ((u ≫ q).fiberToSpecResidueField s) ↔
-      GeometricallyIrreducible (q.fiberToSpecResidueField s) := by
+    AlgebraicGeometry.GeometricallyIrreducible ((u ≫ q).fiberToSpecResidueField s) ↔
+      AlgebraicGeometry.GeometricallyIrreducible (q.fiberToSpecResidueField s) := by
   have := universalHomeomorphism_fiberMapOfSourceHom u q s
   rw [← fiberMapOfSourceHom_fiberToSpecResidueField u q s]
   exact geometricallyIrreducible_comp_iff_of_universalHomeomorphism _ _
@@ -100,3 +102,4 @@ theorem geometricallyIrreducible_fiber_comp_iff_of_universalHomeomorphism (u : A
 end AlgebraicGeometry
 
 end
+end Stacks

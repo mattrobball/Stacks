@@ -55,7 +55,7 @@ noncomputable section
 
 section Single
 
-variable {X' : RingedSite.{uC', vC', wC'}} {X : RingedSite.{uC, vC, wC}}
+variable {X' : AlgebraicGeometry.RingedSite.{uC', vC', wC'}} {X : AlgebraicGeometry.RingedSite.{uC, vC, wC}}
   [X'.J.HasSheafCompose (forget RingCat.{wC'})] [X.J.HasSheafCompose (forget RingCat.{wC})]
   [X'.J.HasSheafCompose (forget₂ CommRingCat.{wC'} RingCat.{wC'})]
   [X.J.HasSheafCompose (forget₂ CommRingCat.{wC} RingCat.{wC})]
@@ -64,7 +64,7 @@ variable {X' : RingedSite.{uC', vC', wC'}} {X : RingedSite.{uC, vC, wC}}
   [HasSheafify X'.J AddCommGrpCat.{wC'}] [X'.J.WEqualsLocallyBijective AddCommGrpCat.{wC'}]
   [HasSheafify X.J AddCommGrpCat.{wC}] [X.J.WEqualsLocallyBijective AddCommGrpCat.{wC}]
   [HasSheafify X'.J (Type wC')] [HasSheafify X.J (Type wC)]
-  (g' : RingedToposHom X' X)
+  (g' : AlgebraicGeometry.RingedToposHom X' X)
 
 /-- **Degreewise pullback of a module in degree zero.**  Degreewise pullback along `g'` carries
 the complex with `ℱ'` in degree zero to the complex with the ordinary pullback `(g')^* ℱ'` in
@@ -116,8 +116,8 @@ end Single
 
 section Square
 
-variable {X' : RingedSite.{uC', vC', wC'}} {X : RingedSite.{uC, vC, wC}}
-  {Y' : RingedSite.{uD', vD', wD'}} {Y : RingedSite.{uD, vD, wD}}
+variable {X' : AlgebraicGeometry.RingedSite.{uC', vC', wC'}} {X : AlgebraicGeometry.RingedSite.{uC, vC, wC}}
+  {Y' : AlgebraicGeometry.RingedSite.{uD', vD', wD'}} {Y : AlgebraicGeometry.RingedSite.{uD, vD, wD}}
   [X'.J.HasSheafCompose (forget RingCat.{wC'})] [X.J.HasSheafCompose (forget RingCat.{wC})]
   [Y'.J.HasSheafCompose (forget RingCat.{wD'})] [Y.J.HasSheafCompose (forget RingCat.{wD})]
   [X'.J.HasSheafCompose (forget₂ CommRingCat.{wC'} RingCat.{wC'})]
@@ -138,8 +138,8 @@ variable {X' : RingedSite.{uC', vC', wC'}} {X : RingedSite.{uC, vC, wC}}
     (SheafOfModules.{wC} ((Stacks.SheafOfModules.Tensor.ringSheaf (J := X.J)) X.O))]
   [IsGrothendieckAbelian.{wC'}
     (SheafOfModules.{wC'} ((Stacks.SheafOfModules.Tensor.ringSheaf (J := X'.J)) X'.O))]
-  (f : RingedToposHom X Y) (g' : RingedToposHom X' X)
-  (f' : RingedToposHom X' Y') (g : RingedToposHom Y' Y)
+  (f : AlgebraicGeometry.RingedToposHom X Y) (g' : AlgebraicGeometry.RingedToposHom X' X)
+  (f' : AlgebraicGeometry.RingedToposHom X' Y') (g : AlgebraicGeometry.RingedToposHom Y' Y)
 
 /-- **The base change map into the pushforward of the ordinary pullback, at a module.**  For a
 square of morphisms of ringed topoi 2-commuting by `s : g ∘ f' ≅ f ∘ g'` and an `𝒪_C`-module
@@ -149,7 +149,7 @@ square of morphisms of ringed topoi 2-commuting by `s : g ∘ f' ≅ f ∘ g'` a
 
 of the base change map of Stacks 07A7 with `Rf'_*` of the comparison `L(g')^* ℱ' ⟶ (g')^* ℱ'` of
 Stacks 06YY, both modules read in degree zero. -/
-def derivedBaseChangeMapOfTwoIsoOfModule (s : RingedToposHom.TwoIso (g.comp f') (f.comp g'))
+def derivedBaseChangeMapOfTwoIsoOfModule (s : AlgebraicGeometry.RingedToposHom.TwoIso (g.comp f') (f.comp g'))
     (F' : SheafOfModules.{wC} ((Stacks.SheafOfModules.Tensor.ringSheaf (J := X.J)) X.O)) :
     (derivedPullback g).obj ((derivedPushforward f).obj
         ((DerivedCategory.singleFunctor
@@ -165,7 +165,7 @@ def derivedBaseChangeMapOfTwoIsoOfModule (s : RingedToposHom.TwoIso (g.comp f') 
 /-- The defining factorization: the base change map of Stacks 07A7 followed by the derived
 pushforward of the comparison of Stacks 06YY. -/
 theorem derivedBaseChangeMapOfTwoIsoOfModule_eq
-    (s : RingedToposHom.TwoIso (g.comp f') (f.comp g'))
+    (s : AlgebraicGeometry.RingedToposHom.TwoIso (g.comp f') (f.comp g'))
     (F' : SheafOfModules.{wC} ((Stacks.SheafOfModules.Tensor.ringSheaf (J := X.J)) X.O)) :
     derivedBaseChangeMapOfTwoIsoOfModule f g' f' g s F' =
       derivedBaseChangeMapOfTwoIso f g' f' g s _ ≫

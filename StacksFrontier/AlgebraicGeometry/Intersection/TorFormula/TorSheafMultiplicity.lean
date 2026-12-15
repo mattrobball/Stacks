@@ -50,9 +50,10 @@ Tor module over one ring to the Tor module over the other.
 * [Stacks Project, Tag 00M1](https://stacks.math.columbia.edu/tag/00M1)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits TopologicalSpace
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.TopologicalSpace
 
 universe u
 
@@ -207,3 +208,4 @@ theorem sheafMultiplicity_torSheaf_eq_length_tor_stalk (X : Scheme.{u}) (F G : X
 end AlgebraicGeometry.TorFormula
 
 end
+end Stacks

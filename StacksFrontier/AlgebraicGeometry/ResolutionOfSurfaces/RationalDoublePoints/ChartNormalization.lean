@@ -101,11 +101,13 @@ statements say less than the source does.
 * [Stacks Project, Tag 0BGE](https://stacks.math.columbia.edu/tag/0BGE)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open IsLocalRing MvPolynomial
+open _root_.IsLocalRing _root_.MvPolynomial
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-! ### A quadratic form sees only the diagonal and the off-diagonal sums -/
 
@@ -224,18 +226,18 @@ public theorem exists_eval_eq_zero_of_bijective_algebraMap_quotient {k : Type*} 
     ∃ c : Fin 2 → k, ∀ f ∈ I, eval c f = 0 := by
   let e : k ≃ₐ[k] (MvPolynomial (Fin 2) k ⧸ I) := AlgEquiv.ofBijective (Algebra.ofId k _) hbij
   let φ : MvPolynomial (Fin 2) k →ₐ[k] k := e.symm.toAlgHom.comp (Ideal.Quotient.mkₐ k I)
-  refine ⟨φ ∘ X, fun f hf => ?_⟩
+  refine ⟨φ ∘ _root_.MvPolynomial.X, fun f hf => ?_⟩
   have hzero : φ f = 0 := by
     have hq : (Ideal.Quotient.mkₐ k I) f = 0 := by
       simpa using Ideal.Quotient.eq_zero_iff_mem.mpr hf
     change e.symm ((Ideal.Quotient.mkₐ k I) f) = 0
     rw [hq, map_zero]
   have hun := AlgHom.congr_fun (aeval_unique φ) f
-  rw [show eval (φ ∘ X) f = aeval (φ ∘ X) f from rfl, ← hun, hzero]
+  rw [show eval (φ ∘ _root_.MvPolynomial.X) f = aeval (φ ∘ _root_.MvPolynomial.X) f from rfl, ← hun, hzero]
 
 /-- A derivation of a commutative algebra maps the square of an ideal into the ideal: this is the
 Leibniz rule applied to products of two elements of the ideal. -/
-theorem _root_.Derivation.map_mem_of_mem_ideal_sq {R S : Type*} [CommSemiring R] [CommRing S]
+theorem _root_.Stacks.Derivation.map_mem_of_mem_ideal_sq {R S : Type*} [CommSemiring R] [CommRing S]
     [Algebra R S] (D : Derivation R S S) (I : Ideal S) {p : S} (hp : p ∈ I ^ 2) : D p ∈ I := by
   rw [pow_two] at hp
   induction hp using Submodule.mul_induction_on' with
@@ -261,8 +263,8 @@ public theorem exists_chartPoint_of_not_isScalarSqLinear {k : Type*} [Field k]
     (a : Fin 3 → Fin 3 → k) (hupper : ∀ p q, q < p → a p q = 0)
     (hunit : ∃ p q, p ≤ q ∧ a p q ≠ 0) (hcase : ¬ IsScalarSqLinear a)
     (I : Ideal (MvPolynomial (Fin 2) k)) (hI : I ≠ ⊤)
-    (hmem : (C (a 0 0) + C (a 0 1) * X 0 + C (a 0 2) * X 1 + C (a 1 1) * X 0 ^ 2 +
-      C (a 1 2) * X 0 * X 1 + C (a 2 2) * X 1 ^ 2 : MvPolynomial (Fin 2) k) ∈ I ^ 2) :
+    (hmem : (C (a 0 0) + C (a 0 1) * _root_.MvPolynomial.X 0 + C (a 0 2) * _root_.MvPolynomial.X 1 + C (a 1 1) * _root_.MvPolynomial.X 0 ^ 2 +
+      C (a 1 2) * _root_.MvPolynomial.X 0 * _root_.MvPolynomial.X 1 + C (a 2 2) * _root_.MvPolynomial.X 1 ^ 2 : MvPolynomial (Fin 2) k) ∈ I ^ 2) :
     ∃ c : Fin 2 → k,
       a 0 0 + a 0 1 * c 0 + a 0 2 * c 1 + a 1 1 * (c 0 * c 0) + a 1 2 * (c 0 * c 1)
           + a 2 2 * (c 1 * c 1) = 0 ∧
@@ -270,7 +272,7 @@ public theorem exists_chartPoint_of_not_isScalarSqLinear {k : Type*} [Field k]
         a 0 2 + a 1 2 * c 0 + 2 * (a 2 2 * c 1) = 0 := by
   obtain ⟨c, hc⟩ := exists_eval_eq_zero_of_bijective_algebraMap_quotient I
     (bijective_algebraMap_quotient_of_not_isScalarSqLinear a hupper hunit hcase I hI hmem)
-  have hD := fun i : Fin 2 => hc _ ((MvPolynomial.pderiv i).map_mem_of_mem_ideal_sq I hmem)
+  have hD := fun i : Fin 2 => hc _ ((Stacks.Derivation.map_mem_of_mem_ideal_sq (MvPolynomial.pderiv i) I hmem))
   refine ⟨c, ?_, ?_, ?_⟩
   · have h := hc _ (Ideal.pow_le_self (by norm_num) hmem)
     simp only [map_add, map_mul, map_pow, eval_C, eval_X] at h
@@ -517,10 +519,10 @@ public theorem exists_isGoodCoordinateForm_of_dehomogenized_mem_sq (x : Fin 3 �
     (hrel : ∑ p, ∑ q, a p q * (x p * x q) = ∑ p, ∑ q, ∑ r, b p q r * (x p * x q * x r))
     (hcase : ¬ IsScalarSqLinear fun p q => residue A (a p q))
     (I : Ideal (MvPolynomial (Fin 2) (ResidueField A))) (hI : I ≠ ⊤)
-    (hmem : (C (residue A (a 0 0)) + C (residue A (a 0 1)) * X 0 +
-      C (residue A (a 0 2)) * X 1 + C (residue A (a 1 1)) * X 0 ^ 2 +
-      C (residue A (a 1 2)) * X 0 * X 1 +
-      C (residue A (a 2 2)) * X 1 ^ 2 : MvPolynomial (Fin 2) (ResidueField A)) ∈ I ^ 2) :
+    (hmem : (C (residue A (a 0 0)) + C (residue A (a 0 1)) * _root_.MvPolynomial.X 0 +
+      C (residue A (a 0 2)) * _root_.MvPolynomial.X 1 + C (residue A (a 1 1)) * _root_.MvPolynomial.X 0 ^ 2 +
+      C (residue A (a 1 2)) * _root_.MvPolynomial.X 0 * _root_.MvPolynomial.X 1 +
+      C (residue A (a 2 2)) * _root_.MvPolynomial.X 1 ^ 2 : MvPolynomial (Fin 2) (ResidueField A)) ∈ I ^ 2) :
     ∃ (x' : Fin 3 → A) (a' : Fin 3 → Fin 3 → A) (b' : Fin 3 → Fin 3 → Fin 3 → A),
       Ideal.span (Set.range x') = maximalIdeal A ∧ (∀ p q, q < p → a' p q = 0) ∧
         a' 0 0 = 0 ∧ a' 0 1 = 0 ∧ a' 0 2 = 0 ∧
@@ -543,3 +545,4 @@ public theorem exists_isGoodCoordinateForm_of_dehomogenized_mem_sq (x : Fin 3 �
 end AlgebraicGeometry
 
 end
+end Stacks

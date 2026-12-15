@@ -89,17 +89,19 @@ the four conditions of a family of curves by `AlgebraicGeometry.curveFamilyEquiv
 * [Stacks Project, Tag 0ADV](https://stacks.math.columbia.edu/tag/0ADV)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
 section RelativeDimension
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- Relative dimension at most `d` at a point is invariant under base change of the morphism. -/
 private theorem hasRelativeDimensionLEAt_iff_of_isPullback (d : ℕ)
@@ -146,7 +148,7 @@ namespace SpacesOverSpace
 
 section Restriction
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
   {P Q : MorphismProperty (AlgebraicSpaces B S hS)} {T : AlgebraicSpaces B S hS}
 
 /-- For properties `P ≤ Q` of morphisms of algebraic spaces, the families with property `P` are
@@ -212,7 +214,7 @@ theorem baseChangeFunctor_essSurj_of_le (hPQ : P ≤ Q)
     let ec := (wideSubcategoryInclusion _ ⋙ (familyProperty B S hS Q).ι).mapIso ea
     exact familyProperty_of_iso ec.symm (G.obj a).obj.property
   exact ⟨(⟨X.obj, hX⟩ : SpacesOver B S hS P T),
-    ⟨(BasedFunctor.postcompFullyFaithful (pointsCategory B S hS T) J
+    ⟨(CategoryTheory.BasedFunctor.postcompFullyFaithful (pointsCategory B S hS T) J
       (cartesianFamiliesInclusionFullyFaithful hPQ)).preimageIso e⟩⟩
 
 /-- **The base-change equivalence for a smaller property.** Under the hypotheses of
@@ -235,7 +237,7 @@ end SpacesOverSpace
 
 section CurveFamilyOnSpace
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- The defining property of a *family of curves* over an algebraic space: a morphism of
 algebraic spaces which is of finite presentation, flat, proper and of relative dimension at most
@@ -307,7 +309,7 @@ category over `(Sch/A)`: the base change of the stack of curves from the big fpp
 `(Sch/A)`. -/
 abbrev curvesOverSpaceBased (A : AlgebraicSpaces B integerBase hZ) :
     BasedCategory (BigFppfOverSpace B integerBase hZ A) :=
-  CostructuredArrow.baseChangeBased (curvesFiberedCategory B hZ).val
+  CategoryTheory.CostructuredArrow.baseChangeBased (curvesFiberedCategory B hZ).val
     (schemeSpaceFunctor B integerBase hZ) A
 
 /-- The objects of `A-Curves` are the families of curves over a scheme with a morphism from the
@@ -324,7 +326,7 @@ of curves, by forgetting the morphisms of the bases to `A`. -/
 def relativeCurvesMorphismsEquivalence {T A : AlgebraicSpaces B integerBase hZ} (f : T ⟶ A) :
     (schemesOverSpaceBasedOver B hZ f ⥤ᵇ curvesOverSpaceBased B hZ A) ≌
       (schemesOverSpaceBased B hZ T ⥤ᵇ (curvesFiberedCategory B hZ).val) :=
-  CostructuredArrow.basedFunctorEquivalence (curvesFiberedCategory B hZ).val
+  CategoryTheory.CostructuredArrow.basedFunctorEquivalence (curvesFiberedCategory B hZ).val
     (schemeSpaceFunctor B integerBase hZ) A (schemesOverSpaceBasedOver B hZ f)
 
 /-- The identification `Mor_B(T, B-Curves) = Mor(T, Curves)` forgets the morphisms of the bases
@@ -344,7 +346,7 @@ section Points
 -- is its functor of points, and through the spellings of the points category, as in
 -- `StacksFrontier.AlgebraicGeometry.Quot.SpacesOverSpaceBaseChange`.
 attribute [local implicit_reducible] schemeSpaceFunctor schemeSpace Stack.fibredCategory
-  BasedCategory.ofFunctor Functor.toPseudofunctor' pseudofunctorOfIsLocallyDiscrete typeToGrpd
+  BasedCategory.ofFunctor Functor.toPseudofunctor' pseudofunctorOfIsLocallyDiscrete CategoryTheory.typeToGrpd
   Grpd.forgetToCat
 
 variable {B : BigFppfSite.{u}} {hZ : B.Contains integerBase}
@@ -386,7 +388,7 @@ def schemesOverSpaceRoundTripIso {T : AlgebraicSpaces B integerBase hZ}
 (Stacks 0458) and the category `(Sch/T)` of schemes with a morphism to `T` are equivalent over
 the site, by the Yoneda lemma. -/
 def pointsSchemesOverSpaceEquivalence (T : AlgebraicSpaces B integerBase hZ) :
-    BasedCategory.Equivalence (SpacesOverSpace.pointsCategory B integerBase hZ T)
+    CategoryTheory.BasedCategory.Equivalence (SpacesOverSpace.pointsCategory B integerBase hZ T)
       (schemesOverSpaceBased B hZ T) where
   functor := pointsToSchemesOverSpace T
   inverse := schemesOverSpaceToPoints T
@@ -448,3 +450,4 @@ noncomputable def relativeCurvesMorphismsCurveFamilyEquivalence
 end AlgebraicGeometry
 
 end
+end Stacks

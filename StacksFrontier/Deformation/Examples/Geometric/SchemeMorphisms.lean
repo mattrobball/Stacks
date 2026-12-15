@@ -53,9 +53,10 @@ functor. Nothing here assumes the morphisms Noetherian or of finite type.
 * [Stacks Project, Tag 0E3T](https://stacks.math.columbia.edu/tag/0E3T)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits
+open _root_.AlgebraicGeometry _root_.CategoryTheory CategoryTheory.Limits
 
 universe u v
 
@@ -165,16 +166,16 @@ def schemeMorphismFamilySpecialFiber {X Y : Scheme.{v}} (f : X ⟶ Y)
     have : Subsingleton (baseSpec (residueFieldBase Λ k)) := by
       change Subsingleton (Spec (.of k))
       infer_instance
-    have : IsIntegral (baseSpec (residueFieldBase Λ k)) := by
-      change IsIntegral (Spec (.of k))
+    have : AlgebraicGeometry.IsIntegral (baseSpec (residueFieldBase Λ k)) := by
+      change AlgebraicGeometry.IsIntegral (Spec (.of k))
       infer_instance
     infer_instance
   target_flat := by
     have : Subsingleton (baseSpec (residueFieldBase Λ k)) := by
       change Subsingleton (Spec (.of k))
       infer_instance
-    have : IsIntegral (baseSpec (residueFieldBase Λ k)) := by
-      change IsIntegral (Spec (.of k))
+    have : AlgebraicGeometry.IsIntegral (baseSpec (residueFieldBase Λ k)) := by
+      change AlgebraicGeometry.IsIntegral (Spec (.of k))
       infer_instance
     infer_instance
 
@@ -299,7 +300,7 @@ theorem schemeMorphismFamilyFunctor_cofiberedInGroupoids
     {Λ : Type u} {k : Type v} [CommRing Λ] [Field k] [Algebra Λ k] :
     IsCofiberedInGroupoids (schemeMorphismFamilyFunctor.{u, v} (Λ := Λ) (k := k)) := by
   let p := schemeMorphismFamilyFunctor.{u, v} (Λ := Λ) (k := k)
-  change p.op.IsFiberedInGroupoids
+  change (CategoryTheory.Functor.IsFiberedInGroupoids p.op)
   refine ⟨?_, ?_⟩
   · intro V U f x hx
     subst U
@@ -341,3 +342,4 @@ theorem schemeMorphismFamilyFunctor_cofiberedInGroupoids
 end Deformation.Examples
 
 end
+end Stacks

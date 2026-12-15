@@ -100,7 +100,7 @@ private theorem fg_ideal {X : Scheme.{u}} [IsLocallyNoetherian X] (J : X.IdealSh
 finitely generated on every affine open because the scheme is locally Noetherian. -/
 private def cartierQuotient {X : Scheme.{u}} [IsLocallyNoetherian X]
     (Z E : X.IdealSheafData) : X.IdealSheafData :=
-  Z.colon E (fg_ideal E)
+  (AlgebraicGeometry.Scheme.IdealSheafData.colon Z E (fg_ideal E))
 
 /-- If `E` is an effective Cartier divisor contained in `Z` then `Z` factors as `E · (Z : E)`.
 This is `AlgebraicGeometry.mul_colon_eq_of_isEffectiveCartierDivisor`, read at the quotient
@@ -151,20 +151,20 @@ private theorem support_cartierQuotient_subset {X : Scheme.{u}} [IsLocallyNoethe
 private theorem ringKrullDim_stalk_le {X : Scheme.{u}} (hdim : topologicalKrullDim X = 2)
     (x : X) : ringKrullDim (X.presheaf.stalk x) ≤ 2 :=
   le_of_le_of_eq (le_iSup (fun y : X => ringKrullDim (X.presheaf.stalk y)) x)
-    (by rw [← topologicalKrullDim_eq_iSup_krullDimOfRing_stalk, hdim])
+    (by rw [← AlgebraicGeometry.topologicalKrullDim_eq_iSup_krullDimOfRing_stalk, hdim])
 
 private theorem coheight_eq_codimension {X : Scheme.{u}} (x : X) :
     letI : PartialOrder X := specializationOrder X
-    codimension (IrreducibleCloseds.closureSingleton x) = Order.coheight x := by
+    codimension (TopologicalSpace.IrreducibleCloseds.closureSingleton x) = Order.coheight x := by
   let _ : PartialOrder X := specializationOrder X
   rw [codimension_eq_coheight]
   have h : (irreducibleSetEquivPoints (α := X)).symm x =
-      IrreducibleCloseds.closureSingleton x := IrreducibleCloseds.ext rfl
+      TopologicalSpace.IrreducibleCloseds.closureSingleton x := IrreducibleCloseds.ext rfl
   rw [← h, Order.coheight_orderIso (irreducibleSetEquivPoints (α := X)).symm]
 
 /-- On a scheme of dimension two a point of codimension two has a two-dimensional local ring. -/
 private theorem ringKrullDim_stalk_eq_two {X : Scheme.{u}} (hdim : topologicalKrullDim X = 2)
-    (x : X) (hx : (2 : ℕ∞) ≤ codimension (IrreducibleCloseds.closureSingleton x)) :
+    (x : X) (hx : (2 : ℕ∞) ≤ codimension (TopologicalSpace.IrreducibleCloseds.closureSingleton x)) :
     ringKrullDim (X.presheaf.stalk x) = 2 := by
   let _ : PartialOrder X := specializationOrder X
   refine le_antisymm (ringKrullDim_stalk_le hdim x) ?_
@@ -175,7 +175,7 @@ private theorem ringKrullDim_stalk_eq_two {X : Scheme.{u}} (hdim : topologicalKr
 larger point would have coheight at least three. -/
 private theorem isClosed_singleton_of_codimension_two {X : Scheme.{u}}
     (hdim : topologicalKrullDim X = 2) (x : X)
-    (hx : (2 : ℕ∞) ≤ codimension (IrreducibleCloseds.closureSingleton x)) :
+    (hx : (2 : ℕ∞) ≤ codimension (TopologicalSpace.IrreducibleCloseds.closureSingleton x)) :
     IsClosed ({x} : Set X) := by
   let _ : PartialOrder X := specializationOrder X
   have hco : (Order.coheight x : WithBot ℕ∞) = 2 := by
@@ -240,15 +240,15 @@ public theorem exists_pointBlowupChain_comap_isEffectiveCartierDivisor
       (J.support : Set Y) ⊆ (S : Set Y) →
       ∀ y ∈ (J.support : Set Y), ∀ hy : IsClosed ({y} : Set Y),
       ∀ M : Y.IdealSheafData, M = Scheme.IdealSheafData.vanishingIdeal ⟨{y}, hy⟩ →
-        ∃ (d : ℕ) (S' : Finset (blowUp M)) (J' : (blowUp M).IdealSheafData),
-          exceptionalIdeal M ^ d * J' = J.comap (blowUpToBase M) ∧
-          (∀ z ∈ S', IsClosed ({z} : Set (blowUp M))) ∧
-          (∀ z ∈ S', IsRegularLocalRing ((blowUp M).presheaf.stalk z)) ∧
-          (∀ z ∈ S', ringKrullDim ((blowUp M).presheaf.stalk z) = 2) ∧
-          (J'.support : Set (blowUp M)) ⊆ (S' : Set (blowUp M)) ∧
-          (∀ z ∈ S', (blowUpToBase M).base z ∈ S) ∧
+        ∃ (d : ℕ) (S' : Finset (AlgebraicGeometry.blowUp M)) (J' : (AlgebraicGeometry.blowUp M).IdealSheafData),
+          AlgebraicGeometry.exceptionalIdeal M ^ d * J' = J.comap (AlgebraicGeometry.blowUpToBase M) ∧
+          (∀ z ∈ S', IsClosed ({z} : Set (AlgebraicGeometry.blowUp M))) ∧
+          (∀ z ∈ S', IsRegularLocalRing ((AlgebraicGeometry.blowUp M).presheaf.stalk z)) ∧
+          (∀ z ∈ S', ringKrullDim ((AlgebraicGeometry.blowUp M).presheaf.stalk z) = 2) ∧
+          (J'.support : Set (AlgebraicGeometry.blowUp M)) ⊆ (S' : Set (AlgebraicGeometry.blowUp M)) ∧
+          (∀ z ∈ S', (AlgebraicGeometry.blowUpToBase M).base z ∈ S) ∧
           totalColength J' S' < totalColength J S)
-    (X : Scheme.{u}) [IsNoetherian X] (hX : AlgebraicGeometry.IsRegular X)
+    (X : Scheme.{u}) [AlgebraicGeometry.IsNoetherian X] (hX : AlgebraicGeometry.IsRegular X)
     (hdim : topologicalKrullDim X = 2) (Z : X.IdealSheafData)
     (hZ : IsNowhereDense (Z.support : Set X)) :
     ∃ (Y : Scheme.{u}) (f : Y ⟶ X), PointBlowupChain X Set.univ Y f ∧

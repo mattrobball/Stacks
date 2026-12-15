@@ -43,7 +43,7 @@ namespace Stacks.BombieriStepanov
 
 section Valuation
 
-variable {X : Scheme.{u}} [IsIntegral X] [IsLocallyNoetherian X]
+variable {X : Scheme.{u}} [AlgebraicGeometry.IsIntegral X] [IsLocallyNoetherian X]
 
 open Classical in
 /-- The valuation `ord_x` of the function field at a point whose local ring is a discrete
@@ -97,7 +97,7 @@ section DegreeFormula
 points. -/
 abbrev CurvePlace (X : Scheme.{u}) : Type u := {x : X // coheight x = 1}
 
-variable {X : Scheme.{u}} [IsIntegral X] [IsLocallyNoetherian X]
+variable {X : Scheme.{u}} [AlgebraicGeometry.IsIntegral X] [IsLocallyNoetherian X]
   (hdvr : ∀ x : X, coheight x = 1 → IsDiscreteValuationRing (X.presheaf.stalk x))
 
 /-- The valuations `ord_x` at the places of `X`. -/
@@ -116,7 +116,7 @@ variable (k : Type u) [Field k] (p : X ⟶ Spec (.of k))
 /-- The degree `[κ(x) : k]` of a place. -/
 def curveDeg (P : CurvePlace X) : ℕ := p.residueDegree P.val
 
-omit [IsIntegral X] [IsLocallyNoetherian X] in
+omit [AlgebraicGeometry.IsIntegral X] [IsLocallyNoetherian X] in
 /-- An integer-valued function on `X` that vanishes off the points of codimension one has the
 same unconditional sum over the places of `X` as over all of `X`. -/
 private theorem finsum_curvePlace_eq_finsum :
@@ -131,7 +131,7 @@ private theorem finsum_curvePlace_eq_finsum :
   · rfl
   · exact (hF x hx).symm
 
-variable [IsProper p] [IsCurve k p]
+variable [IsProper p] [AlgebraicGeometry.IsCurve k p]
 
 /-- **The divisor of a rational function as a cycle of relative dimension zero.** A nonzero `f`
 is a meromorphic section of `𝒪_X`, and on a proper curve Riemann–Roch for the structure sheaf
@@ -148,7 +148,7 @@ private theorem exists_cycle_coeff_eq_ord (hdim : topologicalKrullDim X ≤ 1) :
   have hs0 : s ≠ 0 := by
     rw [hs]
     exact (LinearEquiv.map_ne_zero_iff _).2 hf
-  have h := curveDegree_one_eq_cycleDegree_meromorphicDivisorCycle_of_isCurve k p hdim
+  have h := AlgebraicGeometry.curveDegree_one_eq_cycleDegree_meromorphicDivisorCycle_of_isCurve k p hdim
     (Stacks.Ample.unitModule X) s hs0
   refine ⟨_, fun x => ?_, h.symm.trans ?_⟩
   · by_cases hx : coheight x = 1
@@ -159,13 +159,13 @@ private theorem exists_cycle_coeff_eq_ord (hdim : topologicalKrullDim X ≤ 1) :
     · rw [Stacks.Chow.meromorphicDivisorCycle_eq_zero, Scheme.ord_eq_zero_of_coheight_neq_one hx]
       intro Z hZ
       exact hx (hZ ▸ AlgebraicGeometry.PrimeDivisor.coheight_genericPoint Z)
-  · simp [curveDegree]
+  · simp [AlgebraicGeometry.curveDegree]
 
 /-- **The degree formula on a proper curve.** A nonzero rational function `f` has finitely many
 zeros and poles, and `∑_x [κ(x) : k] · ord_x(f) = 0`. -/
 theorem hasDegreeFormula_curveVal : HasDegreeFormula (curveVal hdvr) (curveDeg k p) := by
   classical
-  have hdim : topologicalKrullDim X ≤ 1 := (IsCurve.topologicalKrullDim_eq_one p).le
+  have hdim : topologicalKrullDim X ≤ 1 := (AlgebraicGeometry.IsCurve.topologicalKrullDim_eq_one p).le
   -- the divisor cycle of `f`, viewed as a meromorphic section of `𝒪_X`
   have hcyc := exists_cycle_coeff_eq_ord k p hdim
   have : CompactSpace X := QuasiCompact.compactSpace_of_compactSpace p

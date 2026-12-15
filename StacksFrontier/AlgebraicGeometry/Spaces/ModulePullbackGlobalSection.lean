@@ -30,15 +30,17 @@ compatible with composition of morphisms of modules, with the comparison `g^*f^*
 * [Stacks Project, Tag 03D6](https://stacks.math.columbia.edu/tag/03D6)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
   {X Y Z : AlgebraicSpaces B S hS}
 
 /-- **The pullback of a global section** `s : 𝒪_Y ⟶ M` along `f : X ⟶ Y`: the global section
@@ -104,3 +106,4 @@ theorem modulePullbackGlobalSection_eqToHom {f f' : X ⟶ Y} (h : f = f')
 end AlgebraicGeometry.Space
 
 end
+end Stacks

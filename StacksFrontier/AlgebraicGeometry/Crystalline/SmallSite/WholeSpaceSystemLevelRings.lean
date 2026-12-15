@@ -114,6 +114,7 @@ may be stated against the bundle.
 * [Stacks Project, Tag 07JN](https://stacks.math.columbia.edu/tag/07JN)
 -/
 
+namespace Stacks
 attribute [local instance high]
   CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
   CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
@@ -123,8 +124,8 @@ attribute [local instance high]
 
 @[expose] public section
 
-open CategoryTheory AlgebraicGeometry Opposite TopologicalSpace
-open scoped AlgebraicGeometry
+open _root_.CategoryTheory _root_.AlgebraicGeometry Opposite _root_.TopologicalSpace
+open scoped _root_.AlgebraicGeometry
 
 universe u v w
 
@@ -195,7 +196,7 @@ The equivalence's inverse is an essential-surjectivity choice, so the transporte
 merely *isomorphic* to the `Spec` of the affine object and its section ring is not that object's
 ring on the nose.  The counit supplies the isomorphism, and this is it read on rings. -/
 def wholeSiteInverseSectionsRingEquiv
-    (Y : _root_.Crystalline.CrystallineThickening.{u, u, u} (affineSituation S hp)) :
+    (Y : Crystalline.CrystallineThickening.{u, u, u} (affineSituation S hp)) :
     ((structureSheaf S).obj.obj
         (op ((wholeSiteEquivLittleAffine hp).inverse.obj Y).unop.obj) : Type u) ≃+*
       (Y.obj.ring : Type u) :=
@@ -210,7 +211,7 @@ way round, and restricting sections along it is, through the identification, the
 `𝒪_{X/S}` along the transported morphism *is* the affine-side ring map by construction of the
 bridge `Crystalline.GlobalCrystallineSituation.wholeSiteToAffine`. -/
 theorem wholeSiteInverseSectionsRingEquiv_naturality
-    {Y₁ Y₂ : _root_.Crystalline.CrystallineThickening.{u, u, u} (affineSituation S hp)}
+    {Y₁ Y₂ : Crystalline.CrystallineThickening.{u, u, u} (affineSituation S hp)}
     (φ : Y₁ ⟶ Y₂)
     (x : (structureSheaf S).obj.obj
       (op ((wholeSiteEquivLittleAffine hp).inverse.obj Y₁).unop.obj)) :
@@ -239,7 +240,7 @@ scheme, whose divided powers are `crysDividedPowers` by `rfl`.  What was missing
 that `ringEquivOfIso` discarded the divided power half of the counit, so the two structures could
 not be compared. -/
 theorem isDPMorphism_wholeSiteInverseSectionsRingEquiv
-    (Y : _root_.Crystalline.CrystallineThickening.{u, u, u} (affineSituation S hp)) :
+    (Y : Crystalline.CrystallineThickening.{u, u, u} (affineSituation S hp)) :
     DividedPowers.IsDPMorphism
       (crysDividedPowers S ((wholeSiteEquivLittleAffine hp).inverse.obj Y).unop.obj.obj)
       Y.obj.ring.dividedPowers
@@ -254,7 +255,7 @@ omit [WholeSpacePresentation S hp] in
 /-- **The inverse of the bridge is a divided power morphism as well**, so the identification of
 the section ring with the affine object's ring is an isomorphism of divided power rings. -/
 theorem isDPMorphism_wholeSiteInverseSectionsRingEquiv_symm
-    (Y : _root_.Crystalline.CrystallineThickening.{u, u, u} (affineSituation S hp)) :
+    (Y : Crystalline.CrystallineThickening.{u, u, u} (affineSituation S hp)) :
     DividedPowers.IsDPMorphism Y.obj.ring.dividedPowers
       (crysDividedPowers S ((wholeSiteEquivLittleAffine hp).inverse.obj Y).unop.obj.obj)
       ((wholeSiteInverseSectionsRingEquiv hp Y).symm :
@@ -271,8 +272,8 @@ theorem isDPMorphism_wholeSiteInverseSectionsRingEquiv_symm
 completed crystalline thickening of the affine situation.  This is the ring whose finite levels
 are the objects of `Crystalline.GlobalCrystallineSituation.SmallSite.wholeSpaceSystem`. -/
 abbrev wholeSpaceSystemEnvelope (n : ℕ) :
-    _root_.Crystalline.CompletedCrystallineThickening.{u, u, u} (affineSituation S hp) :=
-  (_root_.Crystalline.tensorPowerEnvelopeThickening (affineSituation S hp)
+    CompletedCrystallineThickening.{u, u, u} (affineSituation S hp) :=
+  (tensorPowerEnvelopeThickening (affineSituation S hp)
     (wholeSpacePresentation S hp)
     (wholeSpacePresentation_surjective S hp) n).thickening
 
@@ -280,15 +281,15 @@ abbrev wholeSpaceSystemEnvelope (n : ℕ) :
 category `Cris(Γ(X, ⊤)/Γ(S, ⊤))`.  `N` is the uniform cutoff
 `Crystalline.uniformLevel` past which the divided powers descend to the quotient. -/
 abbrev wholeSpaceSystemLevel (n e : ℕ) :
-    _root_.Crystalline.CrystallineThickening.{u, u, u} (affineSituation S hp) :=
-  _root_.Crystalline.levelThickening (wholeSpaceSystemEnvelope hp n)
-    (_root_.Crystalline.uniformLevel (affineSituation S hp) + e)
-    (_root_.Crystalline.isPAdicLevel_uniformLevel_add _ e)
+    Crystalline.CrystallineThickening.{u, u, u} (affineSituation S hp) :=
+  levelThickening (wholeSpaceSystemEnvelope hp n)
+    (uniformLevel (affineSituation S hp) + e)
+    (isPAdicLevel_uniformLevel_add _ e)
 
 /-- **The reduction `D(n)/(p)^{N + e'} ⟶ D(n)/(p)^{N + e}`** of the levels, for `e ≤ e'`. -/
 abbrev wholeSpaceSystemLevelMap (n : ℕ) {e e' : ℕ} (h : e ≤ e') :
     wholeSpaceSystemLevel hp n e' ⟶ wholeSpaceSystemLevel hp n e :=
-  _root_.Crystalline.levelThickeningMap _ _ (𝟙 (wholeSpaceSystemEnvelope hp n))
+  levelThickeningMap _ _ (𝟙 (wholeSpaceSystemEnvelope hp n))
     (Nat.add_le_add_left h _)
 
 /-- **The object of the system in bidegree `(n, e)` is the transport of the finite level.**  This
@@ -323,7 +324,7 @@ def wholeSpaceSystemLevelRingEquiv (n e : ℕ) :
       ((wholeSpaceSystemEnvelope hp n).ring ⧸
         DividedPowers.pAdicIdeal (A := (wholeSpaceSystemEnvelope hp n).ring)
             (affineSituation S hp).p ^
-          (_root_.Crystalline.uniformLevel (affineSituation S hp) + e)) :=
+          (uniformLevel (affineSituation S hp) + e)) :=
   wholeSiteInverseSectionsRingEquiv hp (wholeSpaceSystemLevel hp n e)
 
 /-- **The identifications of the level rings are compatible with the tower.**  Restricting a
@@ -363,16 +364,16 @@ theorem isDPMorphism_wholeSpaceSystemLevelRingEquiv (n e : ℕ) :
       (crysDividedPowers S (((wholeSpaceSystem S hp).obj (op (SimplexCategory.mk n))).obj e).obj)
       (DividedPowers.quotientDividedPowers (wholeSpaceSystemEnvelope hp n).ring.ideal
         (wholeSpaceSystemEnvelope hp n).ring.dividedPowers (affineSituation S hp).p
-        (_root_.Crystalline.uniformLevel (affineSituation S hp) + e)
-        (_root_.Crystalline.isPAdicLevel_uniformLevel_add (wholeSpaceSystemEnvelope hp n) e).1
-        (_root_.Crystalline.isPAdicLevel_uniformLevel_add (wholeSpaceSystemEnvelope hp n) e).2)
+        (uniformLevel (affineSituation S hp) + e)
+        (isPAdicLevel_uniformLevel_add (wholeSpaceSystemEnvelope hp n) e).1
+        (isPAdicLevel_uniformLevel_add (wholeSpaceSystemEnvelope hp n) e).2)
       (wholeSpaceSystemLevelRingEquiv hp n e :
         ((structureSheaf S).obj.obj
             (op (((wholeSpaceSystem S hp).obj (op (SimplexCategory.mk n))).obj e)) : Type u) →+*
           ((wholeSpaceSystemEnvelope hp n).ring ⧸
             DividedPowers.pAdicIdeal (A := (wholeSpaceSystemEnvelope hp n).ring)
                 (affineSituation S hp).p ^
-              (_root_.Crystalline.uniformLevel (affineSituation S hp) + e))) :=
+              (uniformLevel (affineSituation S hp) + e))) :=
   isDPMorphism_wholeSiteInverseSectionsRingEquiv hp (wholeSpaceSystemLevel hp n e)
 
 /-- **The inverse identification is a divided power morphism too**, so the section ring of the
@@ -381,15 +382,15 @@ theorem isDPMorphism_wholeSpaceSystemLevelRingEquiv_symm (n e : ℕ) :
     DividedPowers.IsDPMorphism
       (DividedPowers.quotientDividedPowers (wholeSpaceSystemEnvelope hp n).ring.ideal
         (wholeSpaceSystemEnvelope hp n).ring.dividedPowers (affineSituation S hp).p
-        (_root_.Crystalline.uniformLevel (affineSituation S hp) + e)
-        (_root_.Crystalline.isPAdicLevel_uniformLevel_add (wholeSpaceSystemEnvelope hp n) e).1
-        (_root_.Crystalline.isPAdicLevel_uniformLevel_add (wholeSpaceSystemEnvelope hp n) e).2)
+        (uniformLevel (affineSituation S hp) + e)
+        (isPAdicLevel_uniformLevel_add (wholeSpaceSystemEnvelope hp n) e).1
+        (isPAdicLevel_uniformLevel_add (wholeSpaceSystemEnvelope hp n) e).2)
       (crysDividedPowers S (((wholeSpaceSystem S hp).obj (op (SimplexCategory.mk n))).obj e).obj)
       ((wholeSpaceSystemLevelRingEquiv hp n e).symm :
         ((wholeSpaceSystemEnvelope hp n).ring ⧸
             DividedPowers.pAdicIdeal (A := (wholeSpaceSystemEnvelope hp n).ring)
                 (affineSituation S hp).p ^
-              (_root_.Crystalline.uniformLevel (affineSituation S hp) + e)) →+*
+              (uniformLevel (affineSituation S hp) + e)) →+*
           ((structureSheaf S).obj.obj
             (op (((wholeSpaceSystem S hp).obj (op (SimplexCategory.mk n))).obj e)) : Type u)) :=
   isDPMorphism_wholeSiteInverseSectionsRingEquiv_symm hp (wholeSpaceSystemLevel hp n e)
@@ -495,7 +496,7 @@ theorem injective_envelopeToLevelRingLimit :
   have hk : Ideal.Quotient.mk
       (DividedPowers.pAdicIdeal (A := (wholeSpaceSystemEnvelope hp n).ring)
           (affineSituation S hp).p ^
-        (_root_.Crystalline.uniformLevel (affineSituation S hp) + k)) d = 0 := by
+        (uniformLevel (affineSituation S hp) + k)) d = 0 := by
     rw [mk_eq_of_envelopeToLevelRingLimit, h0, map_zero]
   exact Ideal.pow_le_pow_right (Nat.le_add_left k _)
     (Ideal.Quotient.eq_zero_iff_mem.mp hk)
@@ -508,7 +509,7 @@ them. -/
 theorem surjective_envelopeToLevelRingLimit :
     Function.Surjective (envelopeToLevelRingLimit hp n) := by
   intro a
-  set N := _root_.Crystalline.uniformLevel (affineSituation S hp) with hN
+  set N := uniformLevel (affineSituation S hp) with hN
   set P : Ideal ((wholeSpaceSystemEnvelope hp n).ring : Type u) :=
     DividedPowers.pAdicIdeal (A := (wholeSpaceSystemEnvelope hp n).ring)
       (affineSituation S hp).p with hP
@@ -561,3 +562,4 @@ end Crystalline.GlobalCrystallineSituation.SmallSite
 end
 
 end
+end Stacks

@@ -80,7 +80,7 @@ def unitH0Class {V : Scheme.{u}} (a : (Γ(V, ⊤))ˣ) :
 `a ∈ H⁰(V, 𝐆_m)` in `H¹(V, μ_N)`, read in `Ext¹(Λ_V, Λ_V)` through `μ_N ≅ ℤ/N`, `ζ ↦ 1`. -/
 @[sga "7 IX 9.4.3" "special case"]
 def kummerUnitClass {V : Scheme.{u}} (fV : V ⟶ Spec (.of k)) (a : (Γ(V, ⊤))ˣ) :
-    Ext (unitSheaf (X := V) N) (unitSheaf (X := V) N) 1 :=
+    Abelian.Ext (unitSheaf (X := V) N) (unitSheaf (X := V) N) 1 :=
   (Stacks.Picard.extRootsOfUnityAddEquiv fV hζ (ne_zero_of_isUnit hN) 1).symm
     (Stacks.Kummer.kummerδ.{u + 1, u, u + 1} V (ne_zero_of_isUnit hN)
       (Stacks.Kummer.isUnit_natCast_globalSections V N fV hN) 0 (unitH0Class a))
@@ -121,7 +121,7 @@ abbrev restrictionUnitSheafIso :
 `0 → j_! j⁻¹ Λ_U → Λ_U → i_* i⁻¹ Λ_U → 0` followed by `j_!(κ(a))` and the counit
 `j_! j⁻¹ Λ_U ⟶ Λ_U`. -/
 def kummerDivisorClass (a : (Γ(V, ⊤))ˣ) :
-    Ext ((closedRestriction (N := N) i).obj (unitSheaf N)) (unitSheaf (X := U) N) 2 :=
+    Abelian.Ext ((closedRestriction (N := N) i).obj (unitSheaf N)) (unitSheaf (X := U) N) 2 :=
   (divisorShortComplex_shortExact j i hij).extClass.comp
     ((((Ext.mk₀ (restrictionUnitSheafIso (N := N) j).hom).comp
         ((kummerUnitClass hζ hN (j ≫ fU) a).comp
@@ -193,7 +193,7 @@ def flagUnit : {d : ℕ} → (D : Fin d → DivisorDatum U) → (unitSheaf N ⟶
 `γ = E_0(γ') ∘ δ(a_0)`, with `γ'` the class of the remaining data and `δ(a_0)` the Kummer
 divisor class of the first. -/
 def kummerFlagClass : {d : ℕ} → (D : Fin d → DivisorDatum U) →
-    Ext (flagSheaf (N := N) D) (unitSheaf (X := U) N) (2 * d)
+    Abelian.Ext (flagSheaf (N := N) D) (unitSheaf (X := U) N) (2 * d)
   | 0, _ => Ext.mk₀ (𝟙 _)
   | d + 1, D => ((kummerFlagClass (fun m => D m.succ)).mapExactFunctor
       (closedRestriction (N := N) (D 0).i)).comp
@@ -220,7 +220,7 @@ of `z` with the image of the Kummer flag class under the adjunction `n_! ⊣ n�
 def kummerPointClass {d : ℕ} (D : Fin d → DivisorDatum U)
     (z : unitSheaf (X := Y) N ⟶
       (etaleModuleExtensionByZero.{u, 0} (ZMod N) n).obj (flagSheaf (N := N) D)) :
-    Ext (unitSheaf (X := Y) N) (unitSheaf (X := Y) N) (2 * d) :=
+    Abelian.Ext (unitSheaf (X := Y) N) (unitSheaf (X := Y) N) (2 * d) :=
   (Ext.mk₀ z).comp (Stacks.ExtAdjunction.extMap
     (etaleModuleExtensionByZeroAdj.{u, 0} (ZMod N) n) _ _ (2 * d)
     ((kummerFlagClass hζ hN (n ≫ fY) D).comp
@@ -243,8 +243,8 @@ smooth proper `Y` all points have the same class, which generates `H^{2d}(Y, ℤ
 def PointClassIndependence (k : Type u) [Field k] (N : ℕ) : Prop :=
   ∀ (Y : Scheme.{u}) (g : Y ⟶ Spec (.of k)) [IsProper g] (d : ℕ) [SmoothOfRelativeDimension d g]
     [ConnectedSpace Y] {ζ : k} (hζ : IsPrimitiveRoot ζ N) (hN : IsUnit (N : k)),
-    ∃ η : Ext (unitSheaf (X := Y) N) (unitSheaf (X := Y) N) (2 * d),
-      (∀ x : Ext (unitSheaf (X := Y) N) (unitSheaf (X := Y) N) (2 * d), ∃ c : ZMod N, x = c • η) ∧
+    ∃ η : Abelian.Ext (unitSheaf (X := Y) N) (unitSheaf (X := Y) N) (2 * d),
+      (∀ x : Abelian.Ext (unitSheaf (X := Y) N) (unitSheaf (X := Y) N) (2 * d), ∃ c : ZMod N, x = c • η) ∧
       ∀ (U : Scheme.{u}) (n : U ⟶ Y) [IsOpenImmersion n] (φ : Fin d → Γ(U, ⊤)),
         Etale (U.toSpecΓ ≫ Spec.map (CommRingCat.ofHom
           (MvPolynomial.eval₂Hom ((Scheme.ΓSpecIso (.of k)).inv ≫ (n ≫ g).appTop).hom φ))) →

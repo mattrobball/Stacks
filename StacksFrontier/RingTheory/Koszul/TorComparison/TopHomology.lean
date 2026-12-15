@@ -48,6 +48,7 @@ module `E` and functional `φ`:
 * [Stacks Project, Tag 0BWC](https://stacks.math.columbia.edu/tag/0BWC)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
 open scoped ExteriorAlgebra
@@ -262,3 +263,4 @@ end KerTop
 end Koszul
 
 end
+end Stacks

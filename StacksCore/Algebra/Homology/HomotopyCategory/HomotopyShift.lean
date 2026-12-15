@@ -31,11 +31,13 @@ overload on argument type.
 
 @[expose] public section
 
+namespace Stacks
 open CategoryTheory HomologicalComplex
 
 universe v u
 
 namespace ChainComplex
+open scoped _root_.ChainComplex
 
 variable {C : Type u} [Category.{v} C] [Preadditive C]
   {A B : ChainComplex C ℤ} {a b : A ⟶ B}
@@ -43,7 +45,7 @@ variable {C : Type u} [Category.{v} C] [Preadditive C]
 /-- The difference of two homotopies from `a` to `b`, as a morphism of complexes `A_• ⟶ B[1]_•`.
 The homotopy relations for `h` and `h₀` differ by the relation making this a chain map. -/
 def homotopySub (h₀ h : Homotopy a b) : A ⟶ B⟦(1 : ℤ)⟧ where
-  f i := (h.hom i (i + 1) - h₀.hom i (i + 1)) ≫ (B.shiftFunctorObjXIso 1 i (i + 1) rfl).inv
+  f i := (h.hom i (i + 1) - h₀.hom i (i + 1)) ≫ ((shiftFunctorObjXIso B 1 i (i + 1) rfl)).inv
   comm' i j (hij : j + 1 = i) := by
     subst hij
     have e1 := h.comm (j + 1)
@@ -63,7 +65,7 @@ def homotopySub (h₀ h : Homotopy a b) : A ⟶ B⟦(1 : ℤ)⟧ where
 @[simp]
 lemma homotopySub_f (h₀ h : Homotopy a b) (i : ℤ) :
     (homotopySub h₀ h).f i =
-      (h.hom i (i + 1) - h₀.hom i (i + 1)) ≫ (B.shiftFunctorObjXIso 1 i (i + 1) rfl).inv := rfl
+      (h.hom i (i + 1) - h₀.hom i (i + 1)) ≫ ((shiftFunctorObjXIso B 1 i (i + 1) rfl)).inv := rfl
 
 /-- Translating a homotopy from `a` to `b` by a morphism of complexes `A_• ⟶ B[1]_•`. This is the
 inverse of `homotopySub h₀`, and exhibits the action of the group on the set of homotopies. -/
@@ -95,6 +97,7 @@ lemma homotopyAdd_hom (h₀ : Homotopy a b) (f : A ⟶ B⟦(1 : ℤ)⟧) (i j : 
 end ChainComplex
 
 namespace Homotopy
+open scoped _root_.Homotopy
 
 variable {C : Type u} [Category.{v} C] [Preadditive C]
   {A B : ChainComplex C ℤ} {a b : A ⟶ B}
@@ -130,7 +133,7 @@ def equivHomShiftChainSelf (a : A ⟶ B) : Homotopy a a ≃ (A ⟶ B⟦(1 : ℤ)
 subtraction of homotopies, degreewise, as in the Stacks project. -/
 theorem equivHomShiftChain_f (h₀ h : Homotopy a b) (p : ℤ) :
     (equivHomShiftChain h₀ h).f p
-      = (h.hom p (p + 1) - h₀.hom p (p + 1)) ≫ (B.shiftFunctorObjXIso 1 p (p + 1) rfl).inv := rfl
+      = (h.hom p (p + 1) - h₀.hom p (p + 1)) ≫ ((Stacks.ChainComplex.shiftFunctorObjXIso B 1 p (p + 1) rfl)).inv := rfl
 
 /-- The inverse of the bijection adds `f` to the base point, degreewise. -/
 theorem equivHomShiftChain_symm_hom (h₀ : Homotopy a b) (f : A ⟶ B⟦(1 : ℤ)⟧) (p q : ℤ)
@@ -152,3 +155,4 @@ theorem equivHomShiftChain_sub (h₀ h₁ h : Homotopy a b) :
   simp [equivHomShiftChain_f]
 
 end Homotopy
+end Stacks

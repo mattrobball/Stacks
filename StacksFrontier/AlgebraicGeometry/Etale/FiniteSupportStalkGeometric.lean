@@ -67,20 +67,22 @@ neither end of the argument lives over a single base.
 * [Stacks Project, Tag 04DH](https://stacks.math.columbia.edu/tag/04DH)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u v
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 section SchemeLevel
 
 /-- If `f x = y` and the composite `κ(y) ≅ κ(f x) ⟶ κ(x)` of the identification with
 `f.residueFieldMap x` is purely inseparable, then `f.residueFieldMap x` is purely inseparable. -/
 public theorem residueFieldMap_isPurelyInseparable_of_congr
-    {X Y : Scheme.{u}} (f : X ⟶ Y) (x : X) (y : Y) (h : f x = y)
+    {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y) (x : X) (y : Y) (h : f x = y)
     (hp : ((Y.residueFieldCongr h).inv ≫ f.residueFieldMap x).hom.IsPurelyInseparable) :
     (f.residueFieldMap x).hom.IsPurelyInseparable := by
   subst y
@@ -88,10 +90,10 @@ public theorem residueFieldMap_isPurelyInseparable_of_congr
 
 /-- Purely inseparable residue extension passes to a factor of a composite. -/
 public theorem residueFieldMap_isPurelyInseparable_of_comp
-    {X Y Z : Scheme.{u}} (f : X ⟶ Y) (g : Y ⟶ Z) (x : X)
+    {X Y Z : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y) (g : Y ⟶ Z) (x : X)
     (h : ((f ≫ g).residueFieldMap x).hom.IsPurelyInseparable) :
     (f.residueFieldMap x).hom.IsPurelyInseparable := by
-  rw [Scheme.residueFieldMap_comp] at h
+  rw [AlgebraicGeometry.Scheme.residueFieldMap_comp] at h
   let a := (g.residueFieldMap (f x)).hom
   let b := (f.residueFieldMap x).hom
   let := a.toAlgebra
@@ -120,8 +122,8 @@ public theorem exists_open_preimage_le_of_isClosedMap
 /-- A point of a fibre of a morphism which is locally of finite type and locally quasi-finite is
 isolated in that fibre. -/
 @[sga "3 V 7.3" "partial"]
-public theorem isIsolatedPoint_asFiber {X Y : Scheme.{u}} (g : X ⟶ Y)
-    [LocallyOfFiniteType g] [LocallyQuasiFinite g] (x : X) :
+public theorem isIsolatedPoint_asFiber {X Y : AlgebraicGeometry.Scheme.{u}} (g : X ⟶ Y)
+    [AlgebraicGeometry.LocallyOfFiniteType g] [AlgebraicGeometry.LocallyQuasiFinite g] (x : X) :
     IsIsolatedPoint (g.asFiber x) :=
   g.quasiFiniteAt_iff_isOpen_singleton_asFiber.mp (g.quasiFiniteAt x)
 
@@ -129,13 +131,13 @@ public theorem isIsolatedPoint_asFiber {X Y : Scheme.{u}} (g : X ⟶ Y)
 purely inseparable residue extension at the chosen point, is an open immersion over an open
 neighbourhood of the image of that point. -/
 public theorem exists_open_preimage_isOpenImmersion_of_finite_comp
-    {W T S : Scheme.{u}} (h : W ⟶ T) (g : T ⟶ S)
-    [Etale h] [IsSeparated g] [IsFinite (h ≫ g)] (w : W)
+    {W T S : AlgebraicGeometry.Scheme.{u}} (h : W ⟶ T) (g : T ⟶ S)
+    [AlgebraicGeometry.Etale h] [AlgebraicGeometry.IsSeparated g] [AlgebraicGeometry.IsFinite (h ≫ g)] (w : W)
     (hfiber : (h ≫ g) ⁻¹' {(h ≫ g) w} = {w})
     (hpure : ((h ≫ g).residueFieldMap w).hom.IsPurelyInseparable) :
     ∃ V : S.Opens, (h ≫ g) w ∈ V ∧
-      IsOpenImmersion (((h ≫ g) ⁻¹ᵁ V).ι ≫ h) := by
-  let : IsFinite h := IsFinite.of_comp h g
+      AlgebraicGeometry.IsOpenImmersion (((h ≫ g) ⁻¹ᵁ V).ι ≫ h) := by
+  let : AlgebraicGeometry.IsFinite h := AlgebraicGeometry.IsFinite.of_comp h g
   have hf : h ⁻¹' {h w} = {w} := by
     apply Set.Subset.antisymm
     · intro z hz
@@ -151,7 +153,7 @@ public theorem exists_open_preimage_isOpenImmersion_of_finite_comp
           h.residueFieldMap w).hom).IsPurelyInseparable
         simpa using hp)
   let : IsIso (h ∣_ O) := hO
-  have : IsOpenImmersion (h ∣_ O) := inferInstance
+  have : AlgebraicGeometry.IsOpenImmersion (h ∣_ O) := inferInstance
   obtain ⟨V, hv, hV⟩ := exists_open_preimage_le_of_isClosedMap
     (h ≫ g) (h ≫ g).isClosedMap ((h ≫ g) w) (h ⁻¹ᵁ O) (by
       intro z hz
@@ -162,30 +164,30 @@ public theorem exists_open_preimage_isOpenImmersion_of_finite_comp
   refine ⟨V, hv, ?_⟩
   have he : ((h ≫ g) ⁻¹ᵁ V).ι ≫ h =
       W.homOfLE hle ≫ (h ∣_ O) ≫ O.ι := by
-        rw [morphismRestrict_ι, ← Category.assoc, Scheme.homOfLE_ι]
+        rw [AlgebraicGeometry.morphismRestrict_ι, ← Category.assoc, AlgebraicGeometry.Scheme.homOfLE_ι]
   rw [he]
   infer_instance
 
 /-- A morphism from a geometric point to `X` whose image lies in an open `O` lifts to `O`. -/
-private theorem exists_comp_eq_of_apply_mem {Y X : Scheme.{u}} (s : GeometricPoint Y)
+private theorem exists_comp_eq_of_apply_mem {Y X : AlgebraicGeometry.Scheme.{u}} (s : GeometricPoint Y)
     (O : X.Opens) (a : s.source ⟶ X) (ha : a default ∈ O) :
-    ∃ b : s.source ⟶ (↑O : Scheme.{u}), b ≫ O.ι = a :=
-  ⟨IsOpenImmersion.lift O.ι a (by
+    ∃ b : s.source ⟶ (↑O : AlgebraicGeometry.Scheme.{u}), b ≫ O.ι = a :=
+  ⟨AlgebraicGeometry.IsOpenImmersion.lift O.ι a (by
     rintro _ ⟨z, rfl⟩
     rw [Subsingleton.elim z default]
-    exact ⟨⟨_, ha⟩, rfl⟩), IsOpenImmersion.lift_fac _ _ _⟩
+    exact ⟨⟨_, ha⟩, rfl⟩), AlgebraicGeometry.IsOpenImmersion.lift_fac _ _ _⟩
 
 /-- **Stacks 02LM at a geometric point.** Let `f : X ⟶ Y` be locally of finite type and locally
 quasi-finite and let `p` be a lift of a geometric point `s` of `Y` to `X`. Then there is an étale
 neighbourhood `(U, q)` of `s` in `Y` and an open `W` of `X ×_Y U`, finite over `U`, through which
 `p` and `q` factor by a lift which is the unique lift of `q` into `W`. -/
 public theorem exists_etale_finite_open_of_geometricPoint
-    {X Y : Scheme.{u}} (f : X ⟶ Y) [LocallyOfFiniteType f] [LocallyQuasiFinite f]
+    {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y) [AlgebraicGeometry.LocallyOfFiniteType f] [AlgebraicGeometry.LocallyQuasiFinite f]
     (s : GeometricPoint Y) (p : s.source ⟶ X) (hp : p ≫ f = s.hom) :
-    ∃ (U : Scheme.{u}) (g : U ⟶ Y) (_ : Etale g)
+    ∃ (U : AlgebraicGeometry.Scheme.{u}) (g : U ⟶ Y) (_ : AlgebraicGeometry.Etale g)
       (q : s.source ⟶ U) (_ : q ≫ g = s.hom)
       (W : (pullback f g).Opens) (r : s.source ⟶ W),
-      IsFinite (W.ι ≫ pullback.snd f g) ∧
+      AlgebraicGeometry.IsFinite (W.ι ≫ pullback.snd f g) ∧
       r ≫ W.ι ≫ pullback.fst f g = p ∧
       r ≫ W.ι ≫ pullback.snd f g = q ∧
       (W.ι ≫ pullback.snd f g) ⁻¹' {q default} = {r default} ∧
@@ -197,7 +199,7 @@ public theorem exists_etale_finite_open_of_geometricPoint
       (fun _ => congrArg (fun h : s.source ⟶ Y => h default) hp)
       (fun _ _ _ => Subsingleton.elim _ _)
       (fun _ => isIsolatedPoint_asFiber f _)
-  obtain ⟨q, hq, hqpoint⟩ := Scheme.exists_fac_of_etale_of_isSepClosed
+  obtain ⟨q, hq, hqpoint⟩ := AlgebraicGeometry.Scheme.exists_fac_of_etale_of_isSepClosed
     U.toBase s.hom U.point U.map_point
   let z := pullback.lift p q (hp.trans hq.symm)
   have hzfst : (pullback.fst f U.toBase) (z default) = p default := by
@@ -249,60 +251,60 @@ locally of finite type and locally quasi-finite, a lift of a geometric point of 
 to an open subscheme of some `X ×_Y V` finite over an affine étale neighbourhood `V`, compatibly
 with `h` and with a unique lift of the geometric point. -/
 public theorem exists_etale_finite_open_lift_of_isSeparated
-    {U X Y : Scheme.{u}} (h : U ⟶ X) (f : X ⟶ Y)
-    [Etale h] [LocallyOfFiniteType f] [LocallyQuasiFinite f] [IsSeparated f]
+    {U X Y : AlgebraicGeometry.Scheme.{u}} (h : U ⟶ X) (f : X ⟶ Y)
+    [AlgebraicGeometry.Etale h] [AlgebraicGeometry.LocallyOfFiniteType f] [AlgebraicGeometry.LocallyQuasiFinite f] [AlgebraicGeometry.IsSeparated f]
     (s : GeometricPoint Y) (p : s.source ⟶ U)
     (hp : p ≫ h ≫ f = s.hom) :
-    ∃ (V : Scheme.{u}) (g : V ⟶ Y) (_ : Etale g) (_ : IsAffine V)
+    ∃ (V : AlgebraicGeometry.Scheme.{u}) (g : V ⟶ Y) (_ : AlgebraicGeometry.Etale g) (_ : AlgebraicGeometry.IsAffine V)
       (q : s.source ⟶ V) (_ : q ≫ g = s.hom)
-      (W : Scheme.{u}) (i : W ⟶ pullback f g) (_ : IsOpenImmersion i)
+      (W : AlgebraicGeometry.Scheme.{u}) (i : W ⟶ pullback f g) (_ : AlgebraicGeometry.IsOpenImmersion i)
       (j : W ⟶ U) (r : s.source ⟶ W),
-      IsFinite (i ≫ pullback.snd f g) ∧
+      AlgebraicGeometry.IsFinite (i ≫ pullback.snd f g) ∧
       i ≫ pullback.fst f g = j ≫ h ∧ r ≫ j = p ∧
       r ≫ i ≫ pullback.snd f g = q ∧
       ∀ r' : s.source ⟶ W, r' ≫ i ≫ pullback.snd f g = q → r' = r := by
-  have : LocallyQuasiFinite h := (locallyQuasiFinite_of_etale h).2
+  have : AlgebraicGeometry.LocallyQuasiFinite h := (locallyQuasiFinite_of_etale h).2
   obtain ⟨V, g, hg, q, hq, W, r, hfin, hrU, hrV, hfib, hpure, huniq⟩ :=
     exists_etale_finite_open_of_geometricPoint (h ≫ f) s p hp
-  let : Etale g := hg
+  let : AlgebraicGeometry.Etale g := hg
   let d := W.ι ≫ pullback.snd (h ≫ f) g
-  let a : (↑W : Scheme.{u}) ⟶ pullback f g :=
+  let a : (↑W : AlgebraicGeometry.Scheme.{u}) ⟶ pullback f g :=
     W.ι ≫ pullback.map (h ≫ f) g f g h (𝟙 _) (𝟙 _) (by simp) (by simp)
   have haV : a ≫ pullback.snd f g = d := by
     simp only [a, d, Category.assoc, pullback.map, pullback.lift_snd, Category.comp_id]
   have haU : a ≫ pullback.fst f g = W.ι ≫ pullback.fst (h ≫ f) g ≫ h := by
     simp only [a, Category.assoc, pullback.map, pullback.lift_fst]
-  have : Etale a := by
-    have : MorphismProperty.IsStableUnderComposition @Etale :=
+  have : AlgebraicGeometry.Etale a := by
+    have : MorphismProperty.IsStableUnderComposition @AlgebraicGeometry.Etale :=
       MorphismProperty.IsMultiplicative.toIsStableUnderComposition
-    have : Etale (pullback.map (h ≫ f) g f g h (𝟙 _) (𝟙 _)
+    have : AlgebraicGeometry.Etale (pullback.map (h ≫ f) g f g h (𝟙 _) (𝟙 _)
         (by simp) (by simp)) :=
-      MorphismProperty.pullbackMap (P := @Etale) inferInstance inferInstance rfl (by simp)
+      MorphismProperty.pullbackMap (P := @AlgebraicGeometry.Etale) inferInstance inferInstance rfl (by simp)
     dsimp [a]
     infer_instance
-  have : IsFinite d := hfin
-  have hfinA : IsFinite (a ≫ pullback.snd f g) := haV.symm ▸ hfin
-  have : IsFinite (a ≫ pullback.snd f g) := hfinA
+  have : AlgebraicGeometry.IsFinite d := hfin
+  have hfinA : AlgebraicGeometry.IsFinite (a ≫ pullback.snd f g) := haV.symm ▸ hfin
+  have : AlgebraicGeometry.IsFinite (a ≫ pullback.snd f g) := hfinA
   have hrV' : d (r default) = q default :=
     congrArg (fun k : s.source ⟶ V => k default) hrV
   obtain ⟨O, hO, hOi⟩ := exists_open_preimage_isOpenImmersion_of_finite_comp
     a (pullback.snd f g) (r default)
     (by simpa only [haV, hrV'] using hfib) (by rw [haV]; exact hpure)
   have hqO : q default ∈ O := by simpa only [haV, hrV'] using hO
-  have : IsOpenImmersion ((d ⁻¹ᵁ O).ι ≫ a) := by
+  have : AlgebraicGeometry.IsOpenImmersion ((d ⁻¹ᵁ O).ι ≫ a) := by
     rw [haV] at hOi
     exact hOi
   obtain ⟨_, ⟨A₀, hA, rfl⟩, hqA, hAO⟩ :=
     V.isBasis_affineOpens.exists_subset_of_mem_open hqO O.isOpen
   let A : V.Opens := A₀
-  have : IsAffine (↑A : Scheme.{u}) := hA
+  have : AlgebraicGeometry.IsAffine (↑A : AlgebraicGeometry.Scheme.{u}) := hA
   have hAO' : A ≤ O := hAO
   have hqA' : q default ∈ A := hqA
   let R := d ⁻¹ᵁ A
-  have : IsOpenImmersion (R.ι ≫ a) := by
+  have : AlgebraicGeometry.IsOpenImmersion (R.ι ≫ a) := by
     have he : R.ι ≫ a =
-        (↑W : Scheme.{u}).homOfLE (d.preimage_mono hAO') ≫ (d ⁻¹ᵁ O).ι ≫ a := by
-      rw [Scheme.homOfLE_ι_assoc]
+        (↑W : AlgebraicGeometry.Scheme.{u}).homOfLE (d.preimage_mono hAO') ≫ (d ⁻¹ᵁ O).ι ≫ a := by
+      rw [AlgebraicGeometry.Scheme.homOfLE_ι_assoc]
     rw [he]
     infer_instance
   obtain ⟨q', hq'⟩ := exists_comp_eq_of_apply_mem s A q hqA'
@@ -310,35 +312,35 @@ public theorem exists_etale_finite_open_lift_of_isSeparated
     rw [hrV']
     exact hqA')
   let g' := A.ι ≫ g
-  let i : (↑R : Scheme.{u}) ⟶ pullback f g' :=
+  let i : (↑R : AlgebraicGeometry.Scheme.{u}) ⟶ pullback f g' :=
     pullback.lift (R.ι ≫ a ≫ pullback.fst f g) (d ∣_ A) (by
       calc
         (R.ι ≫ a ≫ pullback.fst f g) ≫ f = R.ι ≫ d ≫ g := by
           simp only [Category.assoc, pullback.condition, ← haV]
-        _ = (d ∣_ A) ≫ g' := (morphismRestrict_ι_assoc d A g).symm)
+        _ = (d ∣_ A) ≫ g' := (AlgebraicGeometry.morphismRestrict_ι_assoc d A g).symm)
   let t : pullback f g' ⟶ pullback f g :=
     pullback.map f g' f g (𝟙 _) A.ι (𝟙 _) (by simp) (by simp [g'])
   have hit : i ≫ t = R.ι ≫ a := by
     apply pullback.hom_ext <;>
       simp only [i, t, Category.assoc, pullback.map, pullback.lift_fst,
-        pullback.lift_snd_assoc, pullback.lift_snd, Category.comp_id, haV, morphismRestrict_ι]
+        pullback.lift_snd_assoc, pullback.lift_snd, Category.comp_id, haV, AlgebraicGeometry.morphismRestrict_ι]
     rfl
-  have : IsOpenImmersion t :=
-    MorphismProperty.pullbackMap (P := @IsOpenImmersion)
+  have : AlgebraicGeometry.IsOpenImmersion t :=
+    MorphismProperty.pullbackMap (P := @AlgebraicGeometry.IsOpenImmersion)
       inferInstance inferInstance (by simp) rfl
-  have : IsOpenImmersion i := by
-    have : IsOpenImmersion (i ≫ t) := hit.symm ▸ inferInstance
-    exact IsOpenImmersion.of_comp i t
+  have : AlgebraicGeometry.IsOpenImmersion i := by
+    have : AlgebraicGeometry.IsOpenImmersion (i ≫ t) := hit.symm ▸ inferInstance
+    exact AlgebraicGeometry.IsOpenImmersion.of_comp i t
   have hiV : i ≫ pullback.snd f g' = d ∣_ A := pullback.lift_snd _ _ _
   have hrq : r' ≫ i ≫ pullback.snd f g' = q' := by
     apply (cancel_mono A.ι).1
-    rw [Category.assoc, hiV, morphismRestrict_ι, ← Category.assoc, hr', hq']
+    rw [Category.assoc, hiV, AlgebraicGeometry.morphismRestrict_ι, ← Category.assoc, hr', hq']
     exact hrV
   refine ⟨A, g', inferInstance, inferInstance, q', by simp [g', ← Category.assoc, hq', hq],
     R, i, inferInstance, R.ι ≫ W.ι ≫ pullback.fst (h ≫ f) g, r', ?_, ?_, ?_,
     hrq, ?_⟩
   · rw [hiV]
-    exact inferInstanceAs (IsFinite (d ∣_ A))
+    exact inferInstanceAs (AlgebraicGeometry.IsFinite (d ∣_ A))
   · simp only [i, pullback.lift_fst, Category.assoc, haU]
   · rw [← Category.assoc, hr']
     exact hrU
@@ -347,22 +349,22 @@ public theorem exists_etale_finite_open_lift_of_isSeparated
     rw [hr']
     apply huniq
     have H := congrArg (fun k => k ≫ A.ι) hr''
-    simpa only [Category.assoc, hiV, morphismRestrict_ι, hq'] using H
+    simpa only [Category.assoc, hiV, AlgebraicGeometry.morphismRestrict_ι, hq'] using H
 
 /-- **The shrinking step of the surjectivity half of Stacks 0F6P.** For `h : U ⟶ X` étale and
 `f : X ⟶ Y` locally of finite type and locally quasi-finite, a lift of a geometric point of `Y` to
 `U` extends to an open subscheme of some `X ×_Y V` finite over an affine étale neighbourhood `V` of
 the geometric point, compatibly with `h` and with a unique lift of the geometric point. -/
 public theorem exists_etale_finite_open_lift
-    {U X Y : Scheme.{u}} (h : U ⟶ X) (f : X ⟶ Y)
-    [Etale h] [LocallyOfFiniteType f] [LocallyQuasiFinite f]
+    {U X Y : AlgebraicGeometry.Scheme.{u}} (h : U ⟶ X) (f : X ⟶ Y)
+    [AlgebraicGeometry.Etale h] [AlgebraicGeometry.LocallyOfFiniteType f] [AlgebraicGeometry.LocallyQuasiFinite f]
     (s : GeometricPoint Y) (p : s.source ⟶ U)
     (hp : p ≫ h ≫ f = s.hom) :
-    ∃ (V : Scheme.{u}) (g : V ⟶ Y) (_ : Etale g) (_ : IsAffine V)
+    ∃ (V : AlgebraicGeometry.Scheme.{u}) (g : V ⟶ Y) (_ : AlgebraicGeometry.Etale g) (_ : AlgebraicGeometry.IsAffine V)
       (q : s.source ⟶ V) (_ : q ≫ g = s.hom)
-      (W : Scheme.{u}) (i : W ⟶ pullback f g) (_ : IsOpenImmersion i)
+      (W : AlgebraicGeometry.Scheme.{u}) (i : W ⟶ pullback f g) (_ : AlgebraicGeometry.IsOpenImmersion i)
       (j : W ⟶ U) (r : s.source ⟶ W),
-      IsFinite (i ≫ pullback.snd f g) ∧
+      AlgebraicGeometry.IsFinite (i ≫ pullback.snd f g) ∧
       i ≫ pullback.fst f g = j ≫ h ∧ r ≫ j = p ∧
       r ≫ i ≫ pullback.snd f g = q ∧
       ∀ r' : s.source ⟶ W, r' ≫ i ≫ pullback.snd f g = q → r' = r := by
@@ -370,7 +372,7 @@ public theorem exists_etale_finite_open_lift
     X.isBasis_affineOpens.exists_subset_of_mem_open
       (show h (p default) ∈ (⊤ : X.Opens) from trivial) (⊤ : X.Opens).isOpen
   let O : X.Opens := O₀
-  have : IsAffine (↑O : Scheme.{u}) := hO
+  have : AlgebraicGeometry.IsAffine (↑O : AlgebraicGeometry.Scheme.{u}) := hO
   let R := h ⁻¹ᵁ O
   obtain ⟨p', hp'⟩ := exists_comp_eq_of_apply_mem s R p hpO
   let h' := h ∣_ O
@@ -378,14 +380,14 @@ public theorem exists_etale_finite_open_lift
   obtain ⟨V, g, hg, hV, q, hq, W, i, hi, j, r, hfin, hiX, hrU, hrV, huniq⟩ :=
     exists_etale_finite_open_lift_of_isSeparated h' f' s p' (by
       dsimp [h', f']
-      rw [morphismRestrict_ι_assoc, ← Category.assoc, hp']
+      rw [AlgebraicGeometry.morphismRestrict_ι_assoc, ← Category.assoc, hp']
       exact hp)
-  let : Etale g := hg
-  let : IsOpenImmersion i := hi
+  let : AlgebraicGeometry.Etale g := hg
+  let : AlgebraicGeometry.IsOpenImmersion i := hi
   let t : pullback f' g ⟶ pullback f g :=
     pullback.map f' g f g O.ι (𝟙 _) (𝟙 _) (by simp [f']) (by simp)
-  have : IsOpenImmersion t :=
-    MorphismProperty.pullbackMap (P := @IsOpenImmersion)
+  have : AlgebraicGeometry.IsOpenImmersion t :=
+    MorphismProperty.pullbackMap (P := @AlgebraicGeometry.IsOpenImmersion)
       inferInstance inferInstance rfl (by simp)
   have htX : t ≫ pullback.fst f g = pullback.fst f' g ≫ O.ι := by
     simp only [t, pullback.map, pullback.lift_fst]
@@ -395,7 +397,7 @@ public theorem exists_etale_finite_open_lift
   · simpa only [Category.assoc, htV] using hfin
   · rw [Category.assoc, htX, ← Category.assoc, hiX, Category.assoc]
     dsimp [h']
-    rw [morphismRestrict_ι, Category.assoc]
+    rw [AlgebraicGeometry.morphismRestrict_ι, Category.assoc]
   · rw [← Category.assoc, hrU, hp']
   · simpa only [Category.assoc, htV] using hrV
   · intro r' hr'
@@ -409,7 +411,7 @@ namespace SmallEtale
 section Site
 
 variable (B : BigEtaleSite.{u}) {X Y : B.Scheme} (f : X ⟶ Y)
-  [LocallyOfFiniteType (B.inclusion.map f)] [LocallyQuasiFinite (B.inclusion.map f)]
+  [AlgebraicGeometry.LocallyOfFiniteType (B.inclusion.map f)] [AlgebraicGeometry.LocallyQuasiFinite (B.inclusion.map f)]
   (s : GeometricPoint Y.obj)
 
 /-- **The geometric input of the surjectivity half of Stacks 0F6P.** Given a point `x` of the
@@ -422,21 +424,21 @@ public theorem exists_finite_open_neighborhood
     (N : (geometricPointFiber B X.obj X.property (x.toGeometricPoint B f s)).Elements) :
     ∃ (U : (geometricPointFiber B Y.obj Y.property s).Elements)
       (O : ((SmallEtale.toScheme B X.obj X.property).obj (baseChange B f U.obj)).Opens)
-      (r : s.source ⟶ (↑O : Scheme.{u}))
+      (r : s.source ⟶ (↑O : AlgebraicGeometry.Scheme.{u}))
       (t : openObject B X.obj X.property (baseChange B f U.obj) O ⟶ N.obj),
-      IsFinite (O.ι ≫ B.inclusion.map (pullback.fst U.obj.obj.hom f)) ∧
+      AlgebraicGeometry.IsFinite (O.ι ≫ B.inclusion.map (pullback.fst U.obj.obj.hom f)) ∧
       r ≫ O.ι ≫ B.inclusion.map (pullback.fst U.obj.obj.hom f) = U.val.val ∧
       r ≫ (SmallEtale.toScheme B X.obj X.property).map t = N.val.val ∧
-      ∀ r' : s.source ⟶ (↑O : Scheme.{u}),
+      ∀ r' : s.source ⟶ (↑O : AlgebraicGeometry.Scheme.{u}),
         r' ≫ O.ι ≫ B.inclusion.map (pullback.fst U.obj.obj.hom f) = U.val.val → r' = r := by
   let h := B.inclusion.map N.obj.obj.hom
-  have : Etale h := N.obj.property
+  have : AlgebraicGeometry.Etale h := N.obj.property
   obtain ⟨V, g, hg, hV, q, hq, W, i, hi, j, r, hfin, hiX, hrN, hrV, huniq⟩ :=
     exists_etale_finite_open_lift h (B.inclusion.map f) s N.val.val
       (by rw [← Category.assoc, N.val.property]; exact x.property)
-  let : Etale g := hg
+  let : AlgebraicGeometry.Etale g := hg
   let : AlgebraicGeometry.IsAffine V := hV
-  let : IsOpenImmersion i := hi
+  let : AlgebraicGeometry.IsOpenImmersion i := hi
   have hVB : B.Contains V :=
     (Scheme.size_le_of_locallyOfFiniteType g).trans_lt Y.property
   let Vb : B.Scheme := ⟨V, hVB⟩
@@ -461,7 +463,7 @@ public theorem exists_finite_open_neighborhood
   have hi'V : i' ≫ B.inclusion.map (pullback.fst gb f) =
       i ≫ pullback.snd (B.inclusion.map f) (B.inclusion.map gb) := by
     rw [Category.assoc, heV]
-  have : IsOpenImmersion i' := inferInstance
+  have : AlgebraicGeometry.IsOpenImmersion i' := inferInstance
   let O := i'.opensRange
   let k := i'.isoOpensRange.inv
   let t₀ : openObject B X.obj X.property (baseChange B f U.obj) O ⟶ N.obj := by
@@ -469,16 +471,16 @@ public theorem exists_finite_open_neighborhood
     apply B.inclusion.map_injective
     simp only [Over.mk_hom, Functor.map_comp, Functor.map_preimage]
     change (k ≫ j) ≫ h = O.ι ≫ B.inclusion.map (pullback.snd gb f)
-    rw [Category.assoc, ← hi'X, ← Category.assoc, Scheme.Hom.isoOpensRange_inv_comp]
+    rw [Category.assoc, ← hi'X, ← Category.assoc, AlgebraicGeometry.Scheme.Hom.isoOpensRange_inv_comp]
   have ht₀ : (SmallEtale.toScheme B X.obj X.property).map t₀ = k ≫ j :=
     B.inclusion.map_preimage _
   let r₀ := r ≫ i'.isoOpensRange.hom
   have hr₀ : r₀ ≫ O.ι = r ≫ i' := by
-    simp only [r₀, O, Category.assoc, Scheme.Hom.isoOpensRange_hom_ι]
+    simp only [r₀, O, Category.assoc, AlgebraicGeometry.Scheme.Hom.isoOpensRange_hom_ι]
   refine ⟨U, O, r₀, t₀, ?_, ?_, ?_, ?_⟩
-  · change IsFinite (O.ι ≫ B.inclusion.map (pullback.fst gb f))
-    rw [← Scheme.Hom.isoOpensRange_inv_comp i', Category.assoc, hi'V]
-    let : IsFinite (i ≫ pullback.snd (B.inclusion.map f) (B.inclusion.map gb)) := hfin
+  · change AlgebraicGeometry.IsFinite (O.ι ≫ B.inclusion.map (pullback.fst gb f))
+    rw [← AlgebraicGeometry.Scheme.Hom.isoOpensRange_inv_comp i', Category.assoc, hi'V]
+    let : AlgebraicGeometry.IsFinite (i ≫ pullback.snd (B.inclusion.map f) (B.inclusion.map gb)) := hfin
     infer_instance
   · change r₀ ≫ O.ι ≫ B.inclusion.map (pullback.fst gb f) = q
     rw [← Category.assoc, hr₀, Category.assoc, hi'V]
@@ -492,13 +494,13 @@ public theorem exists_finite_open_neighborhood
       rw [← hi'V]
       change (r' ≫ i'.isoOpensRange.inv) ≫ i' ≫
         B.inclusion.map (pullback.fst gb f) = q
-      rw [Category.assoc, Scheme.Hom.isoOpensRange_inv_comp_assoc]
+      rw [Category.assoc, AlgebraicGeometry.Scheme.Hom.isoOpensRange_inv_comp_assoc]
       exact hr'
     change r' = r ≫ i'.isoOpensRange.hom
     rw [← H]
     simp only [k, Category.assoc, Iso.inv_hom_id, Category.comp_id]
 
-omit [LocallyOfFiniteType (B.inclusion.map f)] [LocallyQuasiFinite (B.inclusion.map f)] in
+omit [AlgebraicGeometry.LocallyOfFiniteType (B.inclusion.map f)] [AlgebraicGeometry.LocallyQuasiFinite (B.inclusion.map f)] in
 /-- **Uniqueness of the point of the geometric fibre lifting into an open with a unique lift of the
 geometric point.** This is the variant of
 `AlgebraicGeometry.SmallEtale.eq_of_fiberPointLift_mem_of_preimage_singleton` which takes
@@ -507,17 +509,17 @@ uniqueness of the lift of the geometric point as the hypothesis, in the form
 public theorem eq_of_fiberPointLift_mem_of_unique_lift
     (U : (geometricPointFiber B Y.obj Y.property s).Elements)
     (O : ((SmallEtale.toScheme B X.obj X.property).obj (baseChange B f U.obj)).Opens)
-    (r : s.source ⟶ (↑O : Scheme.{u}))
-    (huniq : ∀ r' : s.source ⟶ (↑O : Scheme.{u}),
+    (r : s.source ⟶ (↑O : AlgebraicGeometry.Scheme.{u}))
+    (huniq : ∀ r' : s.source ⟶ (↑O : AlgebraicGeometry.Scheme.{u}),
       r' ≫ O.ι ≫ B.inclusion.map (pullback.fst U.obj.obj.hom f) = U.val.val → r' = r)
     (x : GeometricFiberPoint B f s) (hx : r ≫ O.ι = fiberPointLift B f s U.obj U.val x)
     (x' : GeometricFiberPoint B f s)
     (hmem : (fiberPointLift B f s U.obj U.val x').base default ∈
       (O : Set ((SmallEtale.toScheme B X.obj X.property).obj (baseChange B f U.obj)))) :
     x' = x := by
-  let r' := IsOpenImmersion.lift O.ι (fiberPointLift B f s U.obj U.val x')
+  let r' := AlgebraicGeometry.IsOpenImmersion.lift O.ι (fiberPointLift B f s U.obj U.val x')
     (fiberPointLift_range_subset_opens B f s U.obj U.val x' O hmem)
-  have hr' : r' ≫ O.ι = fiberPointLift B f s U.obj U.val x' := IsOpenImmersion.lift_fac _ _ _
+  have hr' : r' ≫ O.ι = fiberPointLift B f s U.obj U.val x' := AlgebraicGeometry.IsOpenImmersion.lift_fac _ _ _
   have h1 : r' = r := by
     refine huniq r' ?_
     rw [← Category.assoc, hr']
@@ -549,8 +551,8 @@ public theorem exists_preimage_of_unique_openFiniteSupport
     (τ : openObject B X.obj X.property (baseChange B f U.obj) O ⟶ W)
     (p : (geometricPointFiber B X.obj X.property (x.toGeometricPoint B f s)).obj
       (openObject B X.obj X.property (baseChange B f U.obj) O))
-    (hfin : IsFinite (O.ι ≫ B.inclusion.map (pullback.fst U.obj.obj.hom f)))
-    (huniq : ∀ r' : s.source ⟶ (↑O : Scheme.{u}),
+    (hfin : AlgebraicGeometry.IsFinite (O.ι ≫ B.inclusion.map (pullback.fst U.obj.obj.hom f)))
+    (huniq : ∀ r' : s.source ⟶ (↑O : AlgebraicGeometry.Scheme.{u}),
       r' ≫ O.ι ≫ B.inclusion.map (pullback.fst U.obj.obj.hom f) = U.val.val → r' = p.val)
     (hτ : (geometricPointFiber B X.obj X.property (x.toGeometricPoint B f s)).map τ p = q)
     (hp : p.val ≫ O.ι = fiberPointLift B f s U.obj U.val x) :
@@ -634,3 +636,4 @@ end SmallEtale
 end AlgebraicGeometry
 
 end
+end Stacks

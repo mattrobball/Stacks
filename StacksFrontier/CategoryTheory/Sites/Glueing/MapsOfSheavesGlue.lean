@@ -296,18 +296,18 @@ theorem restrictHomAlong_comp {V W Z : C} (g : W ⟶ V) (h : V ⟶ Z)
 /-- Component-level compatibility extracted from `CompatibleOnOverlaps`. -/
 theorem compat_key (φ : ∀ i, RestrictedHom J F G (Ui i))
     (hφ : CompatibleOnOverlaps J F G U Ui f φ)
-    (i j : I) (W : C) (e : W ⟶ pullback (f i) (f j)) :
+    (i j : I) (W : C) (e : W ⟶ Limits.pullback (f i) (f j)) :
     (φ i).hom.app (Opposite.op (Over.mk (e ≫ pullback.fst (f i) (f j))))
       = (φ j).hom.app (Opposite.op (Over.mk (e ≫ pullback.snd (f i) (f j)))) := by
   have hcomp := congrArg
-    (fun (m : RestrictedHom J F G (pullback (f i) (f j))) => m.hom.app (Opposite.op (Over.mk e)))
+    (fun (m : RestrictedHom J F G (Limits.pullback (f i) (f j))) => m.hom.app (Opposite.op (Over.mk e)))
     (hφ i j)
   simp only [restrictHomAlong_app'] at hcomp
   exact hcomp
 
 /-- Naturality of a component of `φ i` against precomposition. -/
 theorem core (φ : ∀ i, RestrictedHom J F G (Ui i)) (a : (Over U)ᵒᵖ) (W : C) (i : I)
-    (p : W ⟶ pullback (f i) a.unop.hom) :
+    (p : W ⟶ Limits.pullback (f i) a.unop.hom) :
     (F.obj.map (pullback.snd (f i) a.unop.hom).op ≫
         (φ i).hom.app (Opposite.op (Over.mk (pullback.fst (f i) a.unop.hom)))) ≫ G.obj.map p.op
     = F.obj.map (p ≫ pullback.snd (f i) a.unop.hom).op ≫
@@ -320,7 +320,7 @@ theorem core (φ : ∀ i, RestrictedHom J F G (Ui i)) (a : (Over U)ᵒᵖ) (W : 
 /-- The local family `(x_a i)` is compatible, so it can be amalgamated. -/
 theorem family_compat (φ : ∀ i, RestrictedHom J F G (Ui i))
     (hφ : CompatibleOnOverlaps J F G U Ui f φ) (a : (Over U)ᵒᵖ) :
-    ∀ ⦃W : C⦄ ⦃i j : I⦄ (p : W ⟶ pullback (f i) a.unop.hom) (q : W ⟶ pullback (f j) a.unop.hom),
+    ∀ ⦃W : C⦄ ⦃i j : I⦄ (p : W ⟶ Limits.pullback (f i) a.unop.hom) (q : W ⟶ Limits.pullback (f j) a.unop.hom),
       p ≫ pullback.snd (f i) a.unop.hom = q ≫ pullback.snd (f j) a.unop.hom →
       (F.obj.map (pullback.snd (f i) a.unop.hom).op ≫
           (φ i).hom.app (Opposite.op (Over.mk (pullback.fst (f i) a.unop.hom)))) ≫ G.obj.map p.op
@@ -333,7 +333,7 @@ theorem family_compat (φ : ∀ i, RestrictedHom J F G (Ui i))
       a.unop.hom) ≫ f j := by
     rw [Category.assoc, Category.assoc, pullback.condition, pullback.condition,
         ← Category.assoc, ← Category.assoc, hpq]
-  set e : W ⟶ pullback (f i) (f j) := pullback.lift (p ≫ pullback.fst (f i) a.unop.hom)
+  set e : W ⟶ Limits.pullback (f i) (f j) := pullback.lift (p ≫ pullback.fst (f i) a.unop.hom)
     (q ≫ pullback.fst (f j) a.unop.hom) hcond with he
   have hk := compat_key J F G U Ui f φ hφ i j W e
   rw [pullback.lift_fst, pullback.lift_snd] at hk
@@ -343,7 +343,7 @@ theorem family_compat (φ : ∀ i, RestrictedHom J F G (Ui i))
 
 /-- Pulling back the `ofArrows` cover along `k` is the `ofArrows` cover of the pullbacks. -/
 theorem pullback_ofArrows_eq {S V : C} (X : I → C) (g : ∀ i, X i ⟶ S) (k : V ⟶ S) :
-    Sieve.ofArrows (fun i => pullback (g i) k) (fun i => pullback.snd (g i) k)
+    Sieve.ofArrows (fun i => Limits.pullback (g i) k) (fun i => pullback.snd (g i) k)
       = Sieve.pullback k (Sieve.ofArrows X g) := by
   ext W gg
   simp only [Sieve.ofArrows, Sieve.pullback_apply, Sieve.generate_apply]
@@ -352,12 +352,12 @@ theorem pullback_ofArrows_eq {S V : C} (X : I → C) (g : ∀ i, X i ⟶ S) (k :
     exact ⟨X i, e ≫ pullback.fst (g i) k, g i, ⟨i⟩, by
       rw [Category.assoc, pullback.condition, ← Category.assoc, ← hfact]⟩
   · rintro ⟨Wmid, e, p, ⟨i⟩, hfact⟩
-    exact ⟨pullback (g i) k, pullback.lift e gg (by simpa using hfact),
+    exact ⟨Limits.pullback (g i) k, pullback.lift e gg (by simpa using hfact),
       pullback.snd (g i) k, ⟨i⟩, pullback.lift_snd _ _ _⟩
 
 /-- The pulled-back cover of `a.left` is a covering sieve. -/
 theorem hcovV (hcov : Sieve.generate (Presieve.ofArrows Ui f) ∈ J U) (a : (Over U)ᵒᵖ) :
-    Sieve.ofArrows (fun i => pullback (f i) a.unop.hom) (fun i => pullback.snd (f i)
+    Sieve.ofArrows (fun i => Limits.pullback (f i) a.unop.hom) (fun i => pullback.snd (f i)
         a.unop.hom) ∈ J a.unop.left := by
   rw [pullback_ofArrows_eq Ui f a.unop.hom]
   exact J.pullback_stable a.unop.hom hcov
@@ -375,7 +375,7 @@ private theorem hom_ext_of_pullback_snd (hcov : Sieve.generate (Presieve.ofArrow
 
 /-- The local family `(x_a i)` to be amalgamated to give the component of `ψ` at `a`. -/
 noncomputable def xfam (φ : ∀ i, RestrictedHom J F G (Ui i)) (a : (Over U)ᵒᵖ) (i : I) :
-    F.obj.obj (Opposite.op a.unop.left) ⟶ G.obj.obj (Opposite.op (pullback (f i) a.unop.hom)) :=
+    F.obj.obj (Opposite.op a.unop.left) ⟶ G.obj.obj (Opposite.op (Limits.pullback (f i) a.unop.hom)) :=
   F.obj.map (pullback.snd (f i) a.unop.hom).op ≫
     (φ i).hom.app (Opposite.op (Over.mk (pullback.fst (f i) a.unop.hom)))
 
@@ -412,7 +412,7 @@ theorem psiapp_nat (hcov : Sieve.generate (Presieve.ofArrows Ui f) ∈ J U)
     have hm : (pullback.snd (f i) a'.unop.hom ≫ s) ≫ a.unop.hom = pullback.fst (f
         i) a'.unop.hom ≫ f i := by
       rw [Category.assoc, hsq, pullback.condition]
-    set m : pullback (f i) a'.unop.hom ⟶ pullback (f i) a.unop.hom :=
+    set m : Limits.pullback (f i) a'.unop.hom ⟶ Limits.pullback (f i) a.unop.hom :=
       pullback.lift (pullback.fst (f i) a'.unop.hom) (pullback.snd (f i) a'.unop.hom ≫ s) hm.symm
           with hmdef
     have hm_fst : m ≫ pullback.fst (f i) a.unop.hom = pullback.fst (f i) a'.unop.hom :=
@@ -435,7 +435,7 @@ theorem psiapp_nat (hcov : Sieve.generate (Presieve.ofArrows Ui f) ∈ J U)
         rw [← G.obj.map_comp, ← G.obj.map_comp, ← op_comp, ← op_comp, hm_snd]
       rw [Category.assoc, hgmap, ← Category.assoc,
           psiapp_spec J F G U Ui f hcov φ hφ a i, xfam]
-      exact core J F G U Ui f φ a (pullback (f i) a'.unop.hom) i m
+      exact core J F G U Ui f φ a (Limits.pullback (f i) a'.unop.hom) i m
     rw [hL, hR]
   exact hom_ext_of_pullback_snd J G U Ui f hcov a' key
 
@@ -472,14 +472,14 @@ theorem psi_restrict (hcov : Sieve.generate (Presieve.ofArrows Ui f) ∈ J U)
       = pullback.fst (f j) c.unop.hom ≫ f j := by
     rw [Category.assoc]
     exact pullback.condition.symm
-  set e : pullback (f j) c.unop.hom ⟶ pullback (f i) (f j) :=
+  set e : Limits.pullback (f j) c.unop.hom ⟶ Limits.pullback (f i) (f j) :=
     pullback.lift (pullback.snd (f j) c.unop.hom ≫ b.unop.hom) (pullback.fst (f j) c.unop.hom)
         hcond with he
   have he_fst : e ≫ pullback.fst (f i) (f j) = pullback.snd (f j) c.unop.hom ≫ b.unop.hom :=
     pullback.lift_fst _ _ _
   have he_snd : e ≫ pullback.snd (f i) (f j) = pullback.fst (f j) c.unop.hom :=
     pullback.lift_snd _ _ _
-  have hk := compat_key J F G U Ui f φ hφ i j (pullback (f j) c.unop.hom) e
+  have hk := compat_key J F G U Ui f φ hφ i j (Limits.pullback (f j) c.unop.hom) e
   rw [he_fst, he_snd] at hk
   rw [hk]
 

@@ -63,15 +63,17 @@ clause, so the bounded form gives a stage `Zᵢ` carrying an impurity; the impur
 * [Stacks Project, Tag 0CV2](https://stacks.math.columbia.edu/tag/0CV2)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Cardinal
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.Cardinal
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 attribute [local instance] pointTopology
 
@@ -89,7 +91,7 @@ variable {P : PrePureSituation.{u, u} B S hS} (D : ImpurityDiagram P)
   (hp : yoneda.map p ≫ g' = D.g)
 
 /-- The morphism `X_T ⟶ X_{T'}` induced by a morphism `p : T ⟶ T'` over the target. -/
-noncomputable def pushMap : D.baseChange ⟶ pullback g' P.f :=
+noncomputable def pushMap : D.baseChange ⟶ Limits.pullback g' P.f :=
   pullback.lift (D.toT ≫ yoneda.map p) D.toX
     (by rw [Category.assoc, hp]; exact pullback.condition)
 
@@ -188,7 +190,7 @@ theorem isImpurity_push_of_isClosedImmersion {T₁ T₂ : BigFppfOver B S hS}
   rintro ⟨θ, hθ, hθt⟩
   have hw : (pullback.fst g₁ P.f ≫ yoneda.map ι) ≫ g₂ = pullback.snd g₁ P.f ≫ P.f := by
     rw [Category.assoc, hg]; exact pullback.condition
-  let φ : pullback g₁ P.f ⟶ pullback g₂ P.f :=
+  let φ : Limits.pullback g₁ P.f ⟶ Limits.pullback g₂ P.f :=
     pullback.lift (pullback.fst g₁ P.f ≫ yoneda.map ι) (pullback.snd g₁ P.f) hw
   have hφfst : φ ≫ pullback.fst g₂ P.f = pullback.fst g₁ P.f ≫ yoneda.map ι :=
     pullback.lift_fst _ _ _
@@ -247,7 +249,7 @@ structure AffineLimitSystem {P : PrePureSituation.{u, u} B S hS} (D : ImpurityDi
   /-- The system of test schemes. -/
   stage : J ⥤ BigFppfOver B S hS
   /-- Every stage is an affine scheme. -/
-  isAffine : ∀ i, IsAffine ((BigFppfOver.toScheme B S hS).obj (stage.obj i))
+  isAffine : ∀ i, AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj (stage.obj i))
   /-- The projection from the test scheme of the diagram to a stage. -/
   proj : ∀ i, D.T ⟶ stage.obj i
   /-- The projections are compatible with the transition morphisms. -/
@@ -281,20 +283,20 @@ end AffineLimitSystem
 
 /-- The ring of global sections of a scheme has cardinality at most `size X ^ size X`: a global
 section is determined by its restrictions to the affine opens. -/
-theorem _root_.AlgebraicGeometry.Scheme.mk_Γ_top_le_size_power (X : Scheme.{u}) :
-    #Γ(X, ⊤) ≤ X.size ^ X.size := by
+theorem _root_.Stacks.AlgebraicGeometry.Scheme.mk_Γ_top_le_size_power (X : AlgebraicGeometry.Scheme.{u}) :
+    #Γ(X, ⊤) ≤ (AlgebraicGeometry.Scheme.size X) ^ (AlgebraicGeometry.Scheme.size X) := by
   let r : Γ(X, ⊤) → ∀ U : X.affineOpens, Γ(X, U.val) :=
     fun s U ↦ X.presheaf.map (homOfLE le_top).op s
   have hr : Function.Injective r := fun s t hst ↦
     TopCat.Sheaf.eq_of_locally_eq' X.sheaf (fun U : X.affineOpens ↦ U.val) ⊤
-      (fun _ ↦ homOfLE le_top) (iSup_affineOpens_eq_top X).ge s t
+      (fun _ ↦ homOfLE le_top) (AlgebraicGeometry.iSup_affineOpens_eq_top X).ge s t
       fun U ↦ congrFun hst U
   calc #Γ(X, ⊤) ≤ #(∀ U : X.affineOpens, Γ(X, U.val)) := mk_le_of_injective hr
     _ = Cardinal.prod fun U : X.affineOpens ↦ #Γ(X, U.val) := mk_pi _
-    _ ≤ Cardinal.prod fun _ : X.affineOpens ↦ X.size := prod_le_prod _ _ X.mk_sections_le_size
-    _ = X.size ^ #X.affineOpens := prod_const' _ _
-    _ ≤ X.size ^ X.size :=
-      power_le_power_left (aleph0_pos.trans_le X.aleph0_le_size).ne' X.mk_affineOpens_le_size
+    _ ≤ Cardinal.prod fun _ : X.affineOpens ↦ (AlgebraicGeometry.Scheme.size X) := prod_le_prod _ _ (AlgebraicGeometry.Scheme.mk_sections_le_size X)
+    _ = (AlgebraicGeometry.Scheme.size X) ^ #X.affineOpens := prod_const' _ _
+    _ ≤ (AlgebraicGeometry.Scheme.size X) ^ (AlgebraicGeometry.Scheme.size X) :=
+      power_le_power_left (aleph0_pos.trans_le (AlgebraicGeometry.Scheme.aleph0_le_size X)).ne' (AlgebraicGeometry.Scheme.mk_affineOpens_le_size X)
 
 /-! ### Closing a set of indices under binary minima -/
 
@@ -353,10 +355,10 @@ instance : Nonempty A.J := IsCofiltered.nonempty
 /-! ### The images of the rings of the stages in the ring of the test scheme -/
 
 /-- The scheme underlying a stage. -/
-noncomputable abbrev stageScheme (i : A.J) : Scheme.{u} :=
+noncomputable abbrev stageScheme (i : A.J) : AlgebraicGeometry.Scheme.{u} :=
   (BigFppfOver.toScheme B S hS).obj (A.stage.obj i)
 
-instance (i : A.J) : IsAffine (A.stageScheme i) := A.isAffine i
+instance (i : A.J) : AlgebraicGeometry.IsAffine (A.stageScheme i) := A.isAffine i
 
 /-- The projection `T ⟶ Tᵢ`, on underlying schemes. -/
 noncomputable abbrev projScheme (i : A.J) :
@@ -375,7 +377,7 @@ theorem projScheme_comp {i j : A.J} (a : i ⟶ j) :
 theorem sectionsMap_comp {i j : A.J} (a : i ⟶ j) :
     ((BigFppfOver.toScheme B S hS).map (A.stage.map a)).appTop ≫ A.sectionsMap i =
       A.sectionsMap j := by
-  rw [← Scheme.Hom.comp_appTop, A.projScheme_comp a]
+  rw [← AlgebraicGeometry.Scheme.Hom.comp_appTop, A.projScheme_comp a]
 
 /-- **The image of `Γ(Tᵢ)` in `Γ(T)`**, as a subring (a `ℤ`-subalgebra). -/
 noncomputable def stageImage (i : A.J) :
@@ -410,11 +412,11 @@ theorem stageImageRestrict_surjective (i : A.J) :
 
 /-- **The closed subscheme `Zᵢ = Spec (image of Γ(Tᵢ) in Γ(T)) ⟶ Tᵢ`.** -/
 noncomputable def imageToStage (i : A.J) :
-    Spec (.of (A.stageImage i)) ⟶ A.stageScheme i :=
-  Spec.map (CommRingCat.ofHom (A.stageImageRestrict i)) ≫ (A.stageScheme i).isoSpec.inv
+    AlgebraicGeometry.Spec (.of (A.stageImage i)) ⟶ A.stageScheme i :=
+  AlgebraicGeometry.Spec.map (CommRingCat.ofHom (A.stageImageRestrict i)) ≫ (A.stageScheme i).isoSpec.inv
 
 instance (i : A.J) : _root_.AlgebraicGeometry.IsClosedImmersion (A.imageToStage i) := by
-  have := IsClosedImmersion.spec_of_surjective (CommRingCat.ofHom (A.stageImageRestrict i))
+  have := AlgebraicGeometry.IsClosedImmersion.spec_of_surjective (CommRingCat.ofHom (A.stageImageRestrict i))
     (A.stageImageRestrict_surjective i)
   unfold imageToStage
   infer_instance
@@ -422,9 +424,9 @@ instance (i : A.J) : _root_.AlgebraicGeometry.IsClosedImmersion (A.imageToStage 
 /-- The morphism `T ⟶ Zᵢ`: the canonical `T ⟶ Spec Γ(T)` followed by the spectrum of the
 inclusion of the image of `Γ(Tᵢ)`. -/
 noncomputable def toImage (i : A.J) :
-    (BigFppfOver.toScheme B S hS).obj D.T ⟶ Spec (.of (A.stageImage i)) :=
+    (BigFppfOver.toScheme B S hS).obj D.T ⟶ AlgebraicGeometry.Spec (.of (A.stageImage i)) :=
   ((BigFppfOver.toScheme B S hS).obj D.T).toSpecΓ ≫
-    Spec.map (CommRingCat.ofHom (A.stageImage i).val.toRingHom)
+    AlgebraicGeometry.Spec.map (CommRingCat.ofHom (A.stageImage i).val.toRingHom)
 
 /-- The projection `T ⟶ Tᵢ` factors through `Zᵢ`. -/
 theorem toImage_comp_imageToStage (i : A.J) :
@@ -434,20 +436,20 @@ theorem toImage_comp_imageToStage (i : A.J) :
     ext x; rfl
   have hiso : (A.stageScheme i).toSpecΓ ≫ (A.stageScheme i).isoSpec.inv = 𝟙 _ :=
     (A.stageScheme i).isoSpec.hom_inv_id
-  rw [toImage, imageToStage, Category.assoc, ← Spec.map_comp_assoc, h,
-    ← Scheme.toSpecΓ_naturality_assoc, hiso, Category.comp_id]
+  rw [toImage, imageToStage, Category.assoc, ← AlgebraicGeometry.Spec.map_comp_assoc, h,
+    ← AlgebraicGeometry.Scheme.toSpecΓ_naturality_assoc, hiso, Category.comp_id]
 
 /-- The inclusion of images along a transition, as a morphism `Zᵢ ⟶ Zⱼ`. -/
 noncomputable def imageMap {i j : A.J} (h : A.stageImage j ≤ A.stageImage i) :
-    Spec (.of (A.stageImage i)) ⟶ Spec (.of (A.stageImage j)) :=
-  Spec.map (CommRingCat.ofHom (Subalgebra.inclusion h).toRingHom)
+    AlgebraicGeometry.Spec (.of (A.stageImage i)) ⟶ AlgebraicGeometry.Spec (.of (A.stageImage j)) :=
+  AlgebraicGeometry.Spec.map (CommRingCat.ofHom (Subalgebra.inclusion h).toRingHom)
 
 /-- The closed subschemes `Zᵢ ⟶ Tᵢ` are compatible with the transition morphisms. -/
 theorem imageMap_comp_imageToStage {i j : A.J} (a : i ⟶ j) :
     A.imageMap (A.stageImage_le a) ≫ A.imageToStage j =
       A.imageToStage i ≫ (BigFppfOver.toScheme B S hS).map (A.stage.map a) := by
-  rw [imageMap, imageToStage, imageToStage, Category.assoc, ← Scheme.isoSpec_inv_naturality,
-    ← Spec.map_comp_assoc, ← Spec.map_comp_assoc]
+  rw [imageMap, imageToStage, imageToStage, Category.assoc, ← AlgebraicGeometry.Scheme.isoSpec_inv_naturality,
+    ← AlgebraicGeometry.Spec.map_comp_assoc, ← AlgebraicGeometry.Spec.map_comp_assoc]
   congr 2
   ext x
   change A.sectionsMap j x =
@@ -457,45 +459,45 @@ theorem imageMap_comp_imageToStage {i j : A.J} (a : i ⟶ j) :
 
 theorem toImage_comp_imageMap {i j : A.J} (h : A.stageImage j ≤ A.stageImage i) :
     A.toImage i ≫ A.imageMap h = A.toImage j := by
-  rw [toImage, toImage, imageMap, Category.assoc, ← Spec.map_comp]
+  rw [toImage, toImage, imageMap, Category.assoc, ← AlgebraicGeometry.Spec.map_comp]
   rfl
 
 theorem imageMap_id (i : A.J) (h : A.stageImage i ≤ A.stageImage i) :
     A.imageMap h = 𝟙 _ := by
-  rw [imageMap, ← Spec.map_id]
+  rw [imageMap, ← AlgebraicGeometry.Spec.map_id]
   rfl
 
 theorem imageMap_comp {i j k : A.J} (h : A.stageImage j ≤ A.stageImage i)
     (h' : A.stageImage k ≤ A.stageImage j) :
     A.imageMap h ≫ A.imageMap h' = A.imageMap (h'.trans h) := by
-  rw [imageMap, imageMap, imageMap, ← Spec.map_comp]
+  rw [imageMap, imageMap, imageMap, ← AlgebraicGeometry.Spec.map_comp]
   rfl
 
 /-! ### The stages `Zᵢ` as objects of the site -/
 
 /-- The uniform bound `size(T) ^ size(T)`, below the cutoff, on the ring `Γ(T)`. -/
 theorem power_size_lt_cutoff :
-    ((BigFppfOver.toScheme B S hS).obj D.T).size ^ ((BigFppfOver.toScheme B S hS).obj D.T).size <
+    (AlgebraicGeometry.Scheme.size ((BigFppfOver.toScheme B S hS).obj D.T)) ^ (AlgebraicGeometry.Scheme.size ((BigFppfOver.toScheme B S hS).obj D.T)) <
       B.cutoff :=
   Cardinal.power_lt_of_isStrongPrelimit B.aleph0_lt_cutoff B.cutoff_isStrongPrelimit
     D.T.left.property D.T.left.property
 
 theorem aleph0_le_power_size :
-    ℵ₀ ≤ ((BigFppfOver.toScheme B S hS).obj D.T).size ^
-      ((BigFppfOver.toScheme B S hS).obj D.T).size :=
-  ((BigFppfOver.toScheme B S hS).obj D.T).aleph0_le_size.trans
-    (self_le_power _ (one_le_aleph0.trans ((BigFppfOver.toScheme B S hS).obj D.T).aleph0_le_size))
+    ℵ₀ ≤ (AlgebraicGeometry.Scheme.size ((BigFppfOver.toScheme B S hS).obj D.T)) ^
+      (AlgebraicGeometry.Scheme.size ((BigFppfOver.toScheme B S hS).obj D.T)) :=
+  (AlgebraicGeometry.Scheme.aleph0_le_size ((BigFppfOver.toScheme B S hS).obj D.T)).trans
+    (self_le_power _ (one_le_aleph0.trans (AlgebraicGeometry.Scheme.aleph0_le_size ((BigFppfOver.toScheme B S hS).obj D.T))))
 
 /-- Every `Zᵢ` has size at most `size(T) ^ size(T)`. -/
 theorem size_Spec_stageImage_le (i : A.J) :
-    (Spec (.of (A.stageImage i))).size ≤
-      ((BigFppfOver.toScheme B S hS).obj D.T).size ^
-        ((BigFppfOver.toScheme B S hS).obj D.T).size := by
+    (AlgebraicGeometry.Scheme.size (AlgebraicGeometry.Spec (.of (A.stageImage i)))) ≤
+      (AlgebraicGeometry.Scheme.size ((BigFppfOver.toScheme B S hS).obj D.T)) ^
+        (AlgebraicGeometry.Scheme.size ((BigFppfOver.toScheme B S hS).obj D.T)) := by
   rw [Scheme.size_Spec]
   exact max_le aleph0_le_power_size
-    ((mk_subtype_le _).trans ((BigFppfOver.toScheme B S hS).obj D.T).mk_Γ_top_le_size_power)
+    ((mk_subtype_le _).trans (AlgebraicGeometry.Scheme.mk_Γ_top_le_size_power ((BigFppfOver.toScheme B S hS).obj D.T)))
 
-theorem contains_stageImage (i : A.J) : B.Contains (Spec (.of (A.stageImage i))) :=
+theorem contains_stageImage (i : A.J) : B.Contains (AlgebraicGeometry.Spec (.of (A.stageImage i))) :=
   (A.size_Spec_stageImage_le i).trans_lt power_size_lt_cutoff
 
 /-- **The stage `Zᵢ`**, an object of the site over `S` through `Zᵢ ⟶ Tᵢ ⟶ S`. -/
@@ -581,15 +583,15 @@ instance : Nonempty A.ShrunkIndex :=
   ⟨⟨Classical.arbitrary A.J, subset_cofilteredMinClosure _ (Set.mem_insert _ _)⟩⟩
 
 theorem mk_shrunkIndex_le :
-    #A.ShrunkIndex ≤ ((BigFppfOver.toScheme B S hS).obj D.T).size ^
-      ((BigFppfOver.toScheme B S hS).obj D.T).size := by
+    #A.ShrunkIndex ≤ (AlgebraicGeometry.Scheme.size ((BigFppfOver.toScheme B S hS).obj D.T)) ^
+      (AlgebraicGeometry.Scheme.size ((BigFppfOver.toScheme B S hS).obj D.T)) := by
   refine (mk_le_of_injective (f := fun i : A.ShrunkIndex ↦ (⟨i.val, i.mem⟩ : A.shrunkSet))
     fun i j h ↦ by cases i; cases j; cases h; rfl).trans ?_
   refine mk_cofilteredMinClosure_le aleph0_le_power_size ?_
   refine mk_insert_le.trans ?_
   calc _ ≤ #Γ((BigFppfOver.toScheme B S hS).obj D.T, ⊤) + 1 :=
         add_le_add (mk_range_le.trans (mk_subtype_le _)) le_rfl
-    _ ≤ _ + _ := add_le_add ((BigFppfOver.toScheme B S hS).obj D.T).mk_Γ_top_le_size_power
+    _ ≤ _ + _ := add_le_add (AlgebraicGeometry.Scheme.mk_Γ_top_le_size_power ((BigFppfOver.toScheme B S hS).obj D.T))
         (one_le_aleph0.trans aleph0_le_power_size)
     _ = _ := add_eq_self aleph0_le_power_size
 
@@ -654,20 +656,20 @@ noncomputable def isLimitCone : IsLimit A.cone :=
 
 /-- A morphism `g : U ⟶ Spec R` is the composite of `U ⟶ Spec Γ(U)` with the spectrum of the
 ring map `R ⟶ Γ(U)` it induces. -/
-theorem _root_.AlgebraicGeometry.Scheme.toSpecΓ_comp_Spec_map_ΓSpecIso_inv_appTop
-    {U : Scheme.{u}} {R : CommRingCat.{u}} (g : U ⟶ Spec R) :
-    U.toSpecΓ ≫ Spec.map ((Scheme.ΓSpecIso R).inv ≫ g.appTop) = g := by
-  rw [Spec.map_comp, ← Category.assoc, ← Scheme.toSpecΓ_naturality, Category.assoc,
-    ← SpecMap_ΓSpecIso_hom, ← Spec.map_comp, Iso.inv_hom_id, Spec.map_id, Category.comp_id]
+theorem _root_.Stacks.AlgebraicGeometry.Scheme.toSpecΓ_comp_Spec_map_ΓSpecIso_inv_appTop
+    {U : AlgebraicGeometry.Scheme.{u}} {R : CommRingCat.{u}} (g : U ⟶ AlgebraicGeometry.Spec R) :
+    U.toSpecΓ ≫ AlgebraicGeometry.Spec.map ((AlgebraicGeometry.Scheme.ΓSpecIso R).inv ≫ g.appTop) = g := by
+  rw [AlgebraicGeometry.Spec.map_comp, ← Category.assoc, ← AlgebraicGeometry.Scheme.toSpecΓ_naturality, Category.assoc,
+    ← AlgebraicGeometry.SpecMap_ΓSpecIso_hom, ← AlgebraicGeometry.Spec.map_comp, Iso.inv_hom_id, AlgebraicGeometry.Spec.map_id, Category.comp_id]
 
 /-- On global sections, a morphism `n : U ⟶ T` followed by `T ⟶ Zᵢ` is the restriction of
 `n` on global sections to the image of `Γ(Tᵢ)`. -/
-theorem ΓSpecIso_inv_comp_appTop_toImage {U : Scheme.{u}}
+theorem ΓSpecIso_inv_comp_appTop_toImage {U : AlgebraicGeometry.Scheme.{u}}
     (n : U ⟶ (BigFppfOver.toScheme B S hS).obj D.T) (i : A.J) :
-    (Scheme.ΓSpecIso (.of (A.stageImage i))).inv ≫ (n ≫ A.toImage i).appTop =
+    (AlgebraicGeometry.Scheme.ΓSpecIso (.of (A.stageImage i))).inv ≫ (n ≫ A.toImage i).appTop =
       CommRingCat.ofHom (A.stageImage i).val.toRingHom ≫ n.appTop := by
-  simp only [toImage, Scheme.Hom.comp_appTop, Category.assoc]
-  rw [← Scheme.ΓSpecIso_inv_naturality_assoc, Scheme.toSpecΓ_appTop, Iso.inv_hom_id_assoc]
+  simp only [toImage, AlgebraicGeometry.Scheme.Hom.comp_appTop, Category.assoc]
+  rw [← AlgebraicGeometry.Scheme.ΓSpecIso_inv_naturality_assoc, AlgebraicGeometry.Scheme.toSpecΓ_appTop, Iso.inv_hom_id_assoc]
 
 section Lift
 
@@ -676,7 +678,7 @@ variable (s : Cone A.shrunkStage)
 /-- The ring map `Γ(Zᵢ) ⟶ Γ(U)` of a leg of a cone on the system `Zᵢ`. -/
 noncomputable def coneRingHom (i : A.ShrunkIndex) :
     A.stageImage i.val →ₐ[ℤ] Γ((BigFppfOver.toScheme B S hS).obj s.pt, ⊤) :=
-  ((Scheme.ΓSpecIso (.of (A.stageImage i.val))).inv ≫
+  ((AlgebraicGeometry.Scheme.ΓSpecIso (.of (A.stageImage i.val))).inv ≫
     ((BigFppfOver.toScheme B S hS).map (s.π.app i)).appTop).hom.toIntAlgHom
 
 theorem coneRingHom_eq_comp {k i : A.ShrunkIndex} (f : k ⟶ i) :
@@ -685,13 +687,13 @@ theorem coneRingHom_eq_comp {k i : A.ShrunkIndex} (f : k ⟶ i) :
   have h1 : (BigFppfOver.toScheme B S hS).map (s.π.app k) ≫ A.imageMap (A.stageImage_le f.le.some) =
       (BigFppfOver.toScheme B S hS).map (s.π.app i) := by
     rw [← s.w f, Functor.map_comp]; rfl
-  have h2 : (Scheme.ΓSpecIso (.of (A.stageImage i.val))).inv ≫
+  have h2 : (AlgebraicGeometry.Scheme.ΓSpecIso (.of (A.stageImage i.val))).inv ≫
         ((BigFppfOver.toScheme B S hS).map (s.π.app i)).appTop =
       CommRingCat.ofHom (Subalgebra.inclusion (A.stageImage_le f.le.some)).toRingHom ≫
-        (Scheme.ΓSpecIso (.of (A.stageImage k.val))).inv ≫
+        (AlgebraicGeometry.Scheme.ΓSpecIso (.of (A.stageImage k.val))).inv ≫
           ((BigFppfOver.toScheme B S hS).map (s.π.app k)).appTop := by
-    rw [← h1, Scheme.Hom.comp_appTop, imageMap, ← Category.assoc,
-      ← Scheme.ΓSpecIso_inv_naturality, Category.assoc]
+    rw [← h1, AlgebraicGeometry.Scheme.Hom.comp_appTop, imageMap, ← Category.assoc,
+      ← AlgebraicGeometry.Scheme.ΓSpecIso_inv_naturality, Category.assoc]
   ext x
   exact congrArg (fun g ↦ g.hom x) h2
 
@@ -722,7 +724,7 @@ theorem liftRingHom_comp_inclusion {j k : A.J} (h : A.stageImage k ≤ A.stageIm
 
 theorem liftRingHom_shrunk (i : A.ShrunkIndex) :
     CommRingCat.ofHom (A.liftRingHom s i.val).toRingHom =
-      (Scheme.ΓSpecIso (.of (A.stageImage i.val))).inv ≫
+      (AlgebraicGeometry.Scheme.ΓSpecIso (.of (A.stageImage i.val))).inv ≫
         ((BigFppfOver.toScheme B S hS).map (s.π.app i)).appTop := by
   ext x
   exact A.liftRingHom_mk s i.val x.property i x.property
@@ -731,12 +733,12 @@ theorem liftRingHom_shrunk (i : A.ShrunkIndex) :
 noncomputable def liftScheme (j : A.J) :
     (BigFppfOver.toScheme B S hS).obj s.pt ⟶ A.stageScheme j :=
   ((BigFppfOver.toScheme B S hS).obj s.pt).toSpecΓ ≫
-    Spec.map (CommRingCat.ofHom (A.liftRingHom s j).toRingHom) ≫ A.imageToStage j
+    AlgebraicGeometry.Spec.map (CommRingCat.ofHom (A.liftRingHom s j).toRingHom) ≫ A.imageToStage j
 
 theorem liftScheme_comp {j k : A.J} (a : j ⟶ k) :
     A.liftScheme s j ≫ (BigFppfOver.toScheme B S hS).map (A.stage.map a) = A.liftScheme s k := by
   rw [liftScheme, liftScheme, Category.assoc, Category.assoc, ← A.imageMap_comp_imageToStage a,
-    imageMap, ← Spec.map_comp_assoc, ← A.liftRingHom_comp_inclusion s (A.stageImage_le a)]
+    imageMap, ← AlgebraicGeometry.Spec.map_comp_assoc, ← A.liftRingHom_comp_inclusion s (A.stageImage_le a)]
   rfl
 
 theorem liftScheme_shrunk (i : A.ShrunkIndex) :
@@ -795,8 +797,8 @@ noncomputable def isLimitShrunkCone : IsLimit A.shrunkCone :=
     refine ⟨A.isLimitCone.lift (A.liftCone s), hfac, fun m hm ↦ ?_⟩
     refine A.isLimitCone.hom_ext fun j ↦ (BigFppfOver.toScheme B S hS).map_injective ?_
     rw [Functor.map_comp, Functor.map_comp]
-    refine ext_of_isAffine ?_
-    rw [Scheme.Hom.comp_appTop, Scheme.Hom.comp_appTop]
+    refine AlgebraicGeometry.ext_of_isAffine ?_
+    rw [AlgebraicGeometry.Scheme.Hom.comp_appTop, AlgebraicGeometry.Scheme.Hom.comp_appTop]
     ext y
     obtain ⟨i, hi⟩ := A.exists_mem_stageImage_shrunk (A.sectionsMap_mem_stageImage j y)
     exact (A.appTop_apply_of_comp_eq s m hm i ⟨_, hi⟩).trans
@@ -812,7 +814,7 @@ noncomputable def shrunkPresentation : AffineLimitPresentation D where
   bound := Or.inr (Or.inr ⟨A.mk_shrunkIndex_le.trans_lt power_size_lt_cutoff, 1,
     one_lt_aleph0.trans B.aleph0_lt_cutoff, fun _ _ ↦ le_one_iff_subsingleton.2 inferInstance,
     _, power_size_lt_cutoff, fun i ↦ A.size_Spec_stageImage_le i.val⟩)
-  isAffine := fun i ↦ inferInstanceAs (IsAffine (Spec _))
+  isAffine := fun i ↦ inferInstanceAs (AlgebraicGeometry.IsAffine (AlgebraicGeometry.Spec _))
   proj := fun i ↦ A.toImageHom i.val
   proj_comp := fun f ↦ A.shrunkCone.w f
   base := fun i ↦ yoneda.map (A.imageToStageHom i.val) ≫ A.base i.val
@@ -883,3 +885,4 @@ theorem AffineLimitPresentation.stageDiagram_toAffineLimitSystem
 end AlgebraicGeometry.Space
 
 end
+end Stacks

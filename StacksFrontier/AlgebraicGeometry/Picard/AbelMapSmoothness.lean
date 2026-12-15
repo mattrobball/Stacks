@@ -172,15 +172,17 @@ is [Stacks, Tag 0B2P], `AlgebraicGeometry.projectiveSpaceOver.smooth`.
 * [Stacks Project, Tag 0BY7](https://stacks.math.columbia.edu/tag/0BY7)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
-variable (k : Type u) [Field k] {X : Scheme.{u}} (f : X ⟶ Spec (.of k))
+variable (k : Type u) [Field k] {X : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ AlgebraicGeometry.Spec (.of k))
 
 /-! ### Riemann-Roch: the exact dimension of the space of sections -/
 
@@ -190,9 +192,9 @@ invertible module with vanishing `H¹` has `dim_k H⁰(X, ℒ) = deg(ℒ) + 1 - 
 
 The degree is `χ(ℒ) - χ(𝒪_X)`, which with `H^i = 0` for `i ≥ 2` reads
 `(h⁰(ℒ) - h¹(ℒ)) - (1 - g)`; the hypothesis kills `h¹(ℒ)`. -/
-theorem finrank_cohomologyOverField_zero_eq_add_one_sub_genus [IsProper f]
+theorem finrank_cohomologyOverField_zero_eq_add_one_sub_genus [AlgebraicGeometry.IsProper f]
     (hdim : topologicalKrullDim X ≤ 1)
-    [IsIso ((Scheme.ΓSpecIso (.of k)).inv ≫ f.appTop)] (L : X.Modules)
+    [IsIso ((AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).inv ≫ f.appTop)] (L : X.Modules)
     [hL : SheafOfModules.IsInvertible X.presheaf X.ringCatSheaf.property L]
     (hone : IsZero (cohomologyOverField k f L 1)) :
     (Module.finrank k (cohomologyOverField k f L 0) : ℤ) =
@@ -217,8 +219,8 @@ hypotheses beyond `[IsAlgClosed k] [IsProper f] [IsCurve k f]` and the degree bo
 then gives the dimension. This is the only place the bound `2g - 1 ≤ deg(ℒ)` is used in the proof
 of the tag's smoothness assertion. -/
 theorem finrank_cohomologyOverField_zero_eq_add_one_sub_genus_of_le_invertibleCurveDegree
-    [IsAlgClosed k] [IsProper f] [IsCurve k f]
-    [IsIso ((Scheme.ΓSpecIso (.of k)).inv ≫ f.appTop)] (hdim : topologicalKrullDim X ≤ 1)
+    [IsAlgClosed k] [AlgebraicGeometry.IsProper f] [IsCurve k f]
+    [IsIso ((AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).inv ≫ f.appTop)] (hdim : topologicalKrullDim X ≤ 1)
     (L : X.Modules)
     [hL : SheafOfModules.IsInvertible X.presheaf X.ringCatSheaf.property L]
     (hdeg : 2 * (genus f : ℤ) - 1 ≤ @invertibleCurveDegree k _ X f _ hdim L hL) :
@@ -239,9 +241,9 @@ The source identifies the fibre over the point corresponding to an invertible mo
 `Proj(Sym(Γ(X, ℒ)^*))`, and omits the proof. The dimension of the projective space is
 existentially quantified here, so this says only what the source says for every `d ≥ 0`, and
 nothing about the dimension count that the degree bound supplies. -/
-def HasProjectiveSpaceFibres {H P : Scheme.{u}} (γ : H ⟶ P) : Prop :=
+def HasProjectiveSpaceFibres {H P : AlgebraicGeometry.Scheme.{u}} (γ : H ⟶ P) : Prop :=
   ∀ y : P, ∃ (n : ℕ) (α : γ.fiber y ≅ projectiveSpaceOverRing n (P.residueField y)),
-    α.hom ≫ (projectiveSpaceOverRing n (P.residueField y) ↘ Spec (P.residueField y)) =
+    α.hom ≫ (projectiveSpaceOverRing n (P.residueField y) ↘ AlgebraicGeometry.Spec (P.residueField y)) =
       γ.fiberToSpecResidueField y
 
 /-! ### Tag 0BA0, clause (5): the step from flatness to smoothness -/
@@ -264,10 +266,10 @@ dimension count that step 3 consumes is proved above, as
 connects it to `Flat γ` without the scheme-level form of Tag 00R4.
 
 This is a partial step towards [Stacks, Tag 0BA0], which is registered on its full statement. -/
-theorem smooth_of_hasProjectiveSpaceFibres {H P : Scheme.{u}} (γ : H ⟶ P)
-    [LocallyOfFinitePresentation γ] [Flat γ] (hfib : HasProjectiveSpaceFibres γ) :
-    Smooth γ := by
-  refine Smooth.of_smooth_fiberToSpecResidueField γ fun y => ?_
+theorem smooth_of_hasProjectiveSpaceFibres {H P : AlgebraicGeometry.Scheme.{u}} (γ : H ⟶ P)
+    [AlgebraicGeometry.LocallyOfFinitePresentation γ] [AlgebraicGeometry.Flat γ] (hfib : HasProjectiveSpaceFibres γ) :
+    AlgebraicGeometry.Smooth γ := by
+  refine AlgebraicGeometry.Smooth.of_smooth_fiberToSpecResidueField γ fun y => ?_
   obtain ⟨n, α, hα⟩ := hfib y
   rw [← hα]
   infer_instance
@@ -275,3 +277,4 @@ theorem smooth_of_hasProjectiveSpaceFibres {H P : Scheme.{u}} (γ : H ⟶ P)
 end AlgebraicGeometry
 
 end
+end Stacks

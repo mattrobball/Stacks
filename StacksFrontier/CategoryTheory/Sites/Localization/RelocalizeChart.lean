@@ -89,9 +89,10 @@ hypothesis is exactly that the two chart conditions agree.
 * [Stacks Project, Tag 04SG](https://stacks.math.columbia.edu/tag/04SG)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory CategoryTheory.Limits
 
 universe u v w
 
@@ -155,3 +156,4 @@ theorem relocalizePresheafFunctor_map_injective {G H : (Over V)ᵒᵖ ⥤ Type v
 end CategoryTheory.OverShriek
 
 end
+end Stacks

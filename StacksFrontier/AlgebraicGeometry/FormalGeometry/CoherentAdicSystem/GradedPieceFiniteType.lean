@@ -88,7 +88,7 @@ public theorem moduleFinite_gradedPiece_of_isFiniteTypeOnAffine
   classical
   obtain ⟨G, hG⟩ := hM U
   refine Module.finite_def.mpr ?_
-  have hsub : (⊤ : Submodule Γ(X, U.val) Γ(gradedPieceModule M.piece n, U.val)) =
+  have hsub : (⊤ : _root_.Submodule Γ(X, U.val) Γ(gradedPieceModule M.piece n, U.val)) =
       ⨆ s : ↥G, LinearMap.range (smulSectionₗ M n U s.val.2) := by
     refine le_antisymm (fun t _ => ?_) le_top
     refine (AddSubgroup.closure_le

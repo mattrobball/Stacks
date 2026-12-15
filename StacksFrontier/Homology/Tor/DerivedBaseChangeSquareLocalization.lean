@@ -51,15 +51,17 @@ result says the two comparisons *are* the same map under those identifications.
 * [The Stacks Project, Tag 0DJ8](https://stacks.math.columbia.edu/tag/0DJ8)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Functor
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Functor
 open CochainComplex.DerivedExtensionScalars
 open scoped TensorProduct ChangeOfRings
 
 universe u w
 
 namespace RingTheory.TorIndependence
+open scoped _root_.RingTheory
 
 section Bricks
 
@@ -122,7 +124,7 @@ end Comparison
 section LocalizationComp
 
 variable {A A₂ B : Type u} [CommRing A] [CommRing A₂] [CommRing B] [Algebra A A₂]
-  (S : Submonoid A) [IsLocalization S A₂] (g : A₂ →+* B)
+  (S : Submonoid A) [_root_.IsLocalization S A₂] (g : A₂ →+* B)
   [HasDerivedCategory.{w} (ModuleCat.{u} A)] [HasDerivedCategory.{w} (ModuleCat.{u} A₂)]
   [HasDerivedCategory.{w} (ModuleCat.{u} B)]
 
@@ -471,8 +473,8 @@ section Localized
 variable {R A R₂ A₂ R' A' : Type u}
   [CommRing R] [CommRing A] [CommRing R₂] [CommRing A₂] [CommRing R'] [CommRing A']
   [Algebra R R₂] [Algebra A A₂]
-  (SR : Submonoid R) [IsLocalization SR R₂]
-  (SA : Submonoid A) [IsLocalization SA A₂]
+  (SR : Submonoid R) [_root_.IsLocalization SR R₂]
+  (SA : Submonoid A) [_root_.IsLocalization SA A₂]
   (a : R →+* A) (a₂ : R₂ →+* A₂) (b₂ : R₂ →+* R') (c₂ : A₂ →+* A') (d : R' →+* A')
   (hloc : (algebraMap A A₂).comp a = a₂.comp (algebraMap R R₂))
   (hsq : c₂.comp a₂ = d.comp b₂)
@@ -1006,3 +1008,4 @@ end Localized
 end RingTheory.TorIndependence
 
 end
+end Stacks

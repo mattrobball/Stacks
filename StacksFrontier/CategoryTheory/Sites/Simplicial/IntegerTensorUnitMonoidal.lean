@@ -32,14 +32,16 @@ constant integer sheaf with the structure sheaf.
 * [Stacks Project, Tag 01CA](https://stacks.math.columbia.edu/tag/01CA)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 open scoped Simplicial TensorProduct
 
 universe u
 
 namespace AddCommGrpCat
+open scoped _root_.AddCommGrpCat
 
 /-- The comparison of the free abelian group on a type with the free module over the integers on
 it carries the generator labelled by `y` to the summand of `1` labelled by `y`. -/
@@ -70,6 +72,7 @@ theorem freeIsoFreeIntModule_inv_app_single (Y : Type u) (y : Y) :
 end AddCommGrpCat
 
 namespace CategoryTheory.Equivalence
+open scoped _root_.CategoryTheory.Equivalence
 
 /-- An equivalence carries a morphism conjugated by its unit back to the morphism itself: for
 `a : e F X ⟶ Z` and `b : Z ⟶ e F Y`, the composite
@@ -79,14 +82,15 @@ theorem functor_map_unitIso_conj {C D : Type*} [Category C] [Category D] (e : C 
     e.functor.map (((e.unitIso.app X).hom ≫ e.inverse.map a) ≫
       (e.inverse.map b ≫ (e.unitIso.app Y).inv)) = a ≫ b := by
   simp only [Functor.id_obj, Functor.comp_obj, Iso.app_hom, Iso.app_inv, Category.assoc,
-    Functor.map_comp, fun_inv_map, counitInv_functor_comp, Category.comp_id,
-    Iso.inv_hom_id_app_assoc, functor_unit_comp_assoc]
+    Functor.map_comp, Equivalence.fun_inv_map, Equivalence.counitInv_functor_comp, Category.comp_id,
+    Iso.inv_hom_id_app_assoc, Equivalence.functor_unit_comp_assoc]
 
 end CategoryTheory.Equivalence
 
 namespace PresheafOfModules
+open scoped _root_.PresheafOfModules
 
-open CategoryTheory
+open CategoryTheory _root_.CategoryTheory
 
 variable {C : Type u} [Category.{u} C]
 
@@ -105,7 +109,7 @@ end PresheafOfModules
 
 namespace CategoryTheory.SimplicialSiteSituation
 
-open Stacks.DerivedTensor.AbelianSheaves Stacks.SheafOfModules.Tensor PresheafOfModules
+open Stacks.DerivedTensor.AbelianSheaves Stacks.SheafOfModules.Tensor PresheafOfModules _root_.PresheafOfModules
 
 /-- The unit exhibiting the tensor product of two sheaves of modules over the constant integers
 on the total site as the (sealed) sheafification of the objectwise tensor product of their
@@ -171,9 +175,9 @@ theorem pointFreeAbIso_hom_app_of (X : S.totalCategoryᵒᵖ) :
 on a section. -/
 private theorem sheafifyMap_toSheafify_app_apply {P Q : S.totalCategoryᵒᵖ ⥤ Ab.{u}} (η : P ⟶ Q)
     (V : S.totalCategoryᵒᵖ) (x : P.obj V) :
-    AddCommGrpCat.Hom.hom ((sheafifyMap S.totalTopology η).app V)
-        (AddCommGrpCat.Hom.hom ((toSheafify S.totalTopology P).app V) x) =
-      AddCommGrpCat.Hom.hom ((toSheafify S.totalTopology Q).app V)
+    AddCommGrpCat.Hom.hom ((CategoryTheory.sheafifyMap S.totalTopology η).app V)
+        (AddCommGrpCat.Hom.hom ((CategoryTheory.toSheafify S.totalTopology P).app V) x) =
+      AddCommGrpCat.Hom.hom ((CategoryTheory.toSheafify S.totalTopology Q).app V)
         (AddCommGrpCat.Hom.hom (η.app V) x) :=
   congrArg (fun k => AddCommGrpCat.Hom.hom (NatTrans.app k V) x)
     (toSheafify_naturality S.totalTopology η).symm
@@ -214,14 +218,14 @@ theorem chainTail_app (F : Sheaf S.totalTopology Ab.{u}) (V : S.totalCategoryᵒ
 theorem sheafToPresheaf_counit_inv (F : Sheaf S.totalTopology Ab.{u}) :
     (sheafToPresheaf S.totalTopology Ab.{u}).map
         (@asIso _ _ _ _ _
-          (isIso_sheafificationAdjunction_counit (J := S.totalTopology) (D := Ab.{u}) F)).inv =
-      toSheafify S.totalTopology F.obj := by
-  have h : toSheafify S.totalTopology F.obj ≫
+          (CategoryTheory.isIso_sheafificationAdjunction_counit (J := S.totalTopology) (D := Ab.{u}) F)).inv =
+      CategoryTheory.toSheafify S.totalTopology F.obj := by
+  have h : CategoryTheory.toSheafify S.totalTopology F.obj ≫
       (sheafToPresheaf S.totalTopology Ab.{u}).map
-        ((sheafificationAdjunction S.totalTopology Ab.{u}).counit.app F) = 𝟙 F.obj :=
-    (sheafificationAdjunction S.totalTopology Ab.{u}).right_triangle_components F
+        ((CategoryTheory.sheafificationAdjunction S.totalTopology Ab.{u}).counit.app F) = 𝟙 F.obj :=
+    (CategoryTheory.sheafificationAdjunction S.totalTopology Ab.{u}).right_triangle_components F
   exact ((Iso.comp_hom_eq_id ((sheafToPresheaf S.totalTopology Ab.{u}).mapIso
-    (@asIso _ _ _ _ _ (isIso_sheafificationAdjunction_counit (J := S.totalTopology)
+    (@asIso _ _ _ _ _ (CategoryTheory.isIso_sheafificationAdjunction_counit (J := S.totalTopology)
       (D := Ab.{u}) F)))).mp h).symm
 
 /-! ### The monoidal left unitor, conjugated -/
@@ -290,12 +294,12 @@ theorem intSheafScalars_app_one (V : S.totalCategoryᵒᵖ) :
 /-- The identification of the constant sheaf `ℤ` with the structure sheaf is the sheafification
 of the scalars. -/
 theorem toSheafify_comp_intSheafIsoConstantSheaf :
-    toSheafify S.totalTopology
+    CategoryTheory.toSheafify S.totalTopology
           ((Functor.const S.totalCategoryᵒᵖ).obj (AddCommGrpCat.of (ULift.{u} ℤ))) ≫
         (sheafToPresheaf S.totalTopology Ab.{u}).map
           (intSheafIsoConstantSheaf S.totalTopology).hom =
       intSheafScalars S.totalTopology := by
-  have h := ((sheafificationAdjunction S.totalTopology Ab.{u}).homEquiv
+  have h := ((CategoryTheory.sheafificationAdjunction S.totalTopology Ab.{u}).homEquiv
       ((Functor.const S.totalCategoryᵒᵖ).obj (AddCommGrpCat.of (ULift.{u} ℤ)))
       (intSheaf S.totalTopology)).apply_symm_apply (intSheafScalars S.totalTopology)
   rwa [Adjunction.homEquiv_unit, sheafificationAdjunction_unit_app] at h
@@ -311,14 +315,14 @@ theorem pointIntegerIso_hom_app_unit_freeMk (V : S.totalCategoryᵒᵖ) :
             (R := ((intPresheaf S ⋙ forget₂ CommRingCat RingCat).obj V : Type u))
             (PUnit.unit : PUnit.{u+1}))) =
       AddCommGrpCat.Hom.hom
-        ((toSheafify S.totalTopology
+        ((CategoryTheory.toSheafify S.totalTopology
           ((Functor.const S.totalCategoryᵒᵖ).obj (AddCommGrpCat.of (ULift.{u} ℤ)))).app V)
         (1 : ULift.{u} ℤ) := by
-  change AddCommGrpCat.Hom.hom ((sheafifyMap S.totalTopology (pointFreeAbIso S).hom).app V)
+  change AddCommGrpCat.Hom.hom ((CategoryTheory.sheafifyMap S.totalTopology (pointFreeAbIso S).hom).app V)
       (AddCommGrpCat.Hom.hom
-        ((sheafifyMap S.totalTopology
+        ((CategoryTheory.sheafifyMap S.totalTopology
           (freeObjToFreeAbIso (C := S.totalCategory) (pointPresheaf S)).hom).app V)
-        (AddCommGrpCat.Hom.hom ((toSheafify S.totalTopology
+        (AddCommGrpCat.Hom.hom ((CategoryTheory.toSheafify S.totalTopology
             ((toPresheaf (intRingPresheaf S.totalCategory)).obj
               (freeObj (pointPresheaf S)))).app V)
           (ModuleCat.freeMk
@@ -360,14 +364,14 @@ theorem pointUnitComparison_app_unit_freeMk (V : S.totalCategoryᵒᵖ) :
 section to the sheafification-unit image of its tensor with the generator. -/
 theorem chainTailSheafify (F : Sheaf S.totalTopology Ab.{u}) (V : S.totalCategoryᵒᵖ)
     (x : F.obj.obj V) :
-    AddCommGrpCat.Hom.hom ((sheafifyMap S.totalTopology
+    AddCommGrpCat.Hom.hom ((CategoryTheory.sheafifyMap S.totalTopology
         (freeTensorCopowerIso (pointPresheaf S) (intPresheaf S) (barRestrict S F)).inv).app V)
-        (AddCommGrpCat.Hom.hom ((sheafifyMap S.totalTopology
+        (AddCommGrpCat.Hom.hom ((CategoryTheory.sheafifyMap S.totalTopology
             ((copowerPresheaf (pointPresheaf S)).map (barCounitIso S F).inv)).app V)
-          (AddCommGrpCat.Hom.hom ((sheafifyMap S.totalTopology (copowerPointIso S F.obj).inv).app V)
+          (AddCommGrpCat.Hom.hom ((CategoryTheory.sheafifyMap S.totalTopology (copowerPointIso S F.obj).inv).app V)
             (AddCommGrpCat.Hom.hom
               (((sheafToPresheaf S.totalTopology Ab.{u}).map
-                (@asIso _ _ _ _ _ (isIso_sheafificationAdjunction_counit
+                (@asIso _ _ _ _ _ (CategoryTheory.isIso_sheafificationAdjunction_counit
             (J := S.totalTopology) (D := Ab.{u}) F)).inv).app V) x))) =
       Hom.app (moduleSheafificationUnit.{u, u, u, u} S.totalTopology (intUnit S)
           (tensorObj (freeObj (pointPresheaf S)) (barRestrict S F))) V
@@ -482,14 +486,14 @@ theorem unitTensorIsoAux_inv_app (F : Sheaf S.totalTopology Ab.{u}) (V : S.total
           (AddCommGrpCat.Hom.hom ((barCounitIso S F).inv.app V) x :
             ((barRestrict S F).obj V : Type u))) := by
   change Hom.app (pointTensorIso S F).inv.val V
-      (AddCommGrpCat.Hom.hom ((sheafifyMap S.totalTopology
+      (AddCommGrpCat.Hom.hom ((CategoryTheory.sheafifyMap S.totalTopology
           (freeTensorCopowerIso (pointPresheaf S) (intPresheaf S) (barRestrict S F)).inv).app V)
-        (AddCommGrpCat.Hom.hom ((sheafifyMap S.totalTopology
+        (AddCommGrpCat.Hom.hom ((CategoryTheory.sheafifyMap S.totalTopology
             ((copowerPresheaf (pointPresheaf S)).map (barCounitIso S F).inv)).app V)
-          (AddCommGrpCat.Hom.hom ((sheafifyMap S.totalTopology (copowerPointIso S F.obj).inv).app V)
+          (AddCommGrpCat.Hom.hom ((CategoryTheory.sheafifyMap S.totalTopology (copowerPointIso S F.obj).inv).app V)
             (AddCommGrpCat.Hom.hom
               (((sheafToPresheaf S.totalTopology Ab.{u}).map
-                (@asIso _ _ _ _ _ (isIso_sheafificationAdjunction_counit
+                (@asIso _ _ _ _ _ (CategoryTheory.isIso_sheafificationAdjunction_counit
             (J := S.totalTopology) (D := Ab.{u}) F)).inv).app V) x)))) = _
   refine Eq.trans (congrArg (Hom.app (pointTensorIso S F).inv.val V)
     (chainTailSheafify S F V x)) ?_
@@ -592,3 +596,4 @@ theorem unitTensorIso_hom_app_eq (F : Sheaf S.totalTopology Ab.{u}) :
 end CategoryTheory.SimplicialSiteSituation
 
 end
+end Stacks

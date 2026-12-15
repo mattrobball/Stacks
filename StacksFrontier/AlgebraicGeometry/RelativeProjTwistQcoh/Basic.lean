@@ -148,7 +148,7 @@ public theorem isQuasicoherent_piece
   obtain ⟨U, hU⟩ := i
   have : IsOpenImmersion ((relativeProj A).chart U hU) :=
     RelativeProjTwistGlue.isOpenImmersion_chart (relativeProj A) U hU
-  have htw : (twistingSheaf (A.grading U) n).IsQuasicoherent := inferInstance
+  have htw : (ProjectiveSpectrum.Proj.twistingSheaf (A.grading U) n).IsQuasicoherent := inferInstance
   have hqc := Stacks.Descent.isQuasicoherent_of_iso
     (X := AlgebraicGeometry.Proj (A.grading U)) (D.chartIso U hU n).symm htw
   have hqc' : (Scheme.Modules.restrict (Scheme.Modules.restrict (algebra.piece n)
@@ -156,7 +156,7 @@ public theorem isQuasicoherent_piece
     have := hqc
     infer_instance
   exact Stacks.Descent.isQuasicoherent_of_iso
-    (restrictIsoOfIsoOver (X := (relativeProj A).scheme)
+    (ProjectiveSpectrum.Proj.restrictIsoOfIsoOver (X := (relativeProj A).scheme)
       (Y := AlgebraicGeometry.Proj (A.grading U))
       (algebra.piece n) ((relativeProj A).chart U hU)
       ((relativeProj A).toBase ⁻¹ᵁ U)

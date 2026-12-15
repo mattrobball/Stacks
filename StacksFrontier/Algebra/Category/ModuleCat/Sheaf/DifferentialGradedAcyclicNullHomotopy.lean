@@ -54,14 +54,16 @@ it and filtered colimits of sheaves of modules are exact.
 * [Stacks Project, Tag 079L](https://stacks.math.columbia.edu/tag/079L)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory CategoryTheory.Limits
 open CochainComplex.HomComplex
 
 universe u v w
 
 namespace SheafOfModules.DifferentialGradedModule
+open scoped _root_.SheafOfModules
 
 variable {X : AlgebraicGeometry.RingedSite.{u, u, u}}
   {A : DifferentialGradedAlgebra.{u, v} (Stacks.SheafOfModules.Tensor.ringSheaf X.O)}
@@ -543,3 +545,4 @@ theorem homotopic_zero_of_acyclic_of_detectingFamily {Idx : Type max u v w}
 end SheafOfModules.DifferentialGradedModule
 
 end
+end Stacks

@@ -70,14 +70,16 @@ available here.
 * [Stacks Project, Tag 05F4](https://stacks.math.columbia.edu/tag/05F4)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite Filter
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite Filter
 open scoped ZeroObject
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 section Image
 
@@ -113,7 +115,7 @@ variable (B : BigEtaleSite.{u}) (Λ : Type (u + 1)) [CommRing Λ]
 /-- Sheafification of presheaves of `Λ`-modules on the small étale site inverts exactly the
 locally bijective morphisms, at the coefficient universe `u + 1`. This is what turns local
 surjectivity of a map of sheaves of modules into an epimorphism. -/
-private instance smallEtaleWEqualsLocallyBijectiveSelf_moduleCat (S : Scheme.{u})
+private instance smallEtaleWEqualsLocallyBijectiveSelf_moduleCat (S : AlgebraicGeometry.Scheme.{u})
     (hS : B.Contains S) :
     (SmallEtale.topology B S hS).WEqualsLocallyBijective (ModuleCat.{u + 1} Λ) :=
   Stacks.ConstantSheaf.wEqualsLocallyBijective_moduleCat.{u, u + 1, u + 1, u + 1}
@@ -128,7 +130,7 @@ epimorphism; an epimorphism out of a zero object forces the identity of its targ
 vanish. -/
 @[stacks 03PU "module coefficients, the vanishing case of the isomorphism criterion: a sheaf of \
 modules whose geometric stalks all vanish is zero"]
-public theorem isZero_of_forall_isZero_etaleStalk_module (S : Scheme.{u}) (hS : B.Contains S)
+public theorem isZero_of_forall_isZero_etaleStalk_module (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     (F : Sheaf (SmallEtale.topology B S hS) (ModuleCat.{u + 1} Λ))
     (h : ∀ t : GeometricPoint S, IsZero (etaleStalk B S hS t F.obj)) :
     IsZero F := by
@@ -170,7 +172,7 @@ image, so by Tag 03Q1 that support misses the image of `X` and by Tag 05F4 the i
 stage, where Tag 03PU makes the inverse image of the image sheaf zero. -/
 @[stacks 09YU "clause (3), the faithfulness assertion"]
 public theorem smallEtaleStagesFaithful_isConstructibleModuleSheaf (hc : IsLimit c)
-    (haff : ∀ {p q : Iᵒᵖ} (e : p ⟶ q), IsAffineHom (B.inclusion.map (Dg.map e)))
+    (haff : ∀ {p q : Iᵒᵖ} (e : p ⟶ q), AlgebraicGeometry.IsAffineHom (B.inclusion.map (Dg.map e)))
     (hqc : ∀ p : I, CompactSpace (Dg.obj (op p)).obj)
     (hqs : ∀ p : I, QuasiSeparatedSpace (Dg.obj (op p)).obj) :
     SmallEtaleStagesFaithful B (ModuleCat.{u + 1} Λ) Dg c hX
@@ -201,7 +203,7 @@ public theorem smallEtaleStagesFaithful_isConstructibleModuleSheaf (hc : IsLimit
   let P : ObjectProperty (Sheaf (SmallEtale.topology B (Dg.obj (op i)).obj
       (Dg.obj (op i)).property) (ModuleCat.{u + 1} Λ)) :=
     fun H => IsConstructibleModuleSheaf B (Dg.obj (op i)) Λ H
-  let _ : P.IsWeakSerreClass :=
+  let _ : (CategoryTheory.ObjectProperty.IsWeakSerreClass P) :=
     SmallEtale.isWeakSerreClass_isConstructibleModuleSheaf.{u, u + 1, u + 1} B _ Λ
   have hE : P (Abelian.image (a - b)) :=
     P.prop_kernel (cokernel.π (a - b)) hG (P.prop_cokernel (a - b) hF hG)
@@ -268,3 +270,4 @@ end Descent
 end AlgebraicGeometry
 
 end
+end Stacks

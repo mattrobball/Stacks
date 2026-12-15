@@ -26,6 +26,7 @@ over the quotient ring, and that ideal has a universal property with respect to 
 
 @[expose] public section
 
+namespace Stacks
 section
 
 /-- Over an Artinian ring `R`, there is a smallest ideal `I` such that `M ⧸ I • M` is flat over
@@ -46,8 +47,8 @@ theorem exists_least_flat_quotient_ideal {R M : Type*} [CommRing R]
 end
 
 section
-open TensorProduct
-open scoped TensorProduct
+open _root_.TensorProduct
+open scoped _root_.TensorProduct
 
 private noncomputable def quotientBaseChangeEquiv
     {R M S : Type*} [CommRing R] [AddCommGroup M] [Module R M]
@@ -89,7 +90,7 @@ theorem flat_tensorProduct_iff_map_least_flat_quotient_ideal_eq_bot
       IsScalarTower.of_algebraMap_eq fun x => (RingHom.kerLift_mk φ x).symm
     have : Module.Flat S (S ⊗[R ⧸ J] (M ⧸ (J • (⊤ : Submodule R M)))) :=
       Module.Flat.of_linearEquiv (quotientBaseChangeEquiv J)
-    exact (Ideal.map_eq_bot_iff_le_ker φ).2 <| hmin J <| .of_flat_baseChange_of_injective S _
+    exact (Ideal.map_eq_bot_iff_le_ker φ).2 <| hmin J <| Stacks.Module.Flat.of_flat_baseChange_of_injective S _
       (TensorProduct.isBaseChange (R ⧸ J) _ S) (RingHom.kerLift_injective φ)
   · have hle : I ≤ RingHom.ker φ := (Ideal.map_eq_bot_iff_le_ker φ).1 hmap
     let _ := (Ideal.Quotient.lift I φ fun _ hx => hle hx).toAlgebra
@@ -98,3 +99,4 @@ theorem flat_tensorProduct_iff_map_least_flat_quotient_ideal_eq_bot
     exact Module.Flat.of_linearEquiv (quotientBaseChangeEquiv I).symm
 
 end
+end Stacks

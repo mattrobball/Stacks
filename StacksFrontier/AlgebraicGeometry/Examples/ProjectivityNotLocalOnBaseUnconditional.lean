@@ -72,7 +72,7 @@ The base is asked to be quasi-compact and quasi-separated because the quasi-proj
 `3`-space, which is both. -/
 def ProperLocallyProjectiveNotProjectiveOverQcqs : Prop :=
   ∃ (V Y : Scheme.{u}) (f : V ⟶ Y), CompactSpace Y ∧ QuasiSeparatedSpace Y ∧
-    IsProper f ∧ IsLocallyProjective f ∧ ¬ IsProjective f
+    IsProper f ∧ AlgebraicGeometry.IsLocallyProjective f ∧ ¬ AlgebraicGeometry.IsProjective f
 
 /-- A witness over a quasi-compact quasi-separated base is in particular a witness in the sense
 of `Stacks.Examples.ProjectivityNotLocalOnBase.ProperLocallyProjectiveNotProjective`. -/
@@ -109,7 +109,7 @@ theorem not_isZariskiLocalAtTarget_quasiProjectiveProperty_of_overQcqs
     ¬ IsZariskiLocalAtTarget quasiProjectiveProperty.{u} := by
   obtain ⟨V, Y, f, hYc, hYqs, hfproper, hfloc, hfnot⟩ := hH
   obtain ⟨ι, U, hU, hUf⟩ := hfloc
-  refine fun hloc ↦ hfnot ((isProjective_iff_isQuasiProjective_and_isProper f).mpr
+  refine fun hloc ↦ hfnot ((AlgebraicGeometry.isProjective_iff_isQuasiProjective_and_isProper f).mpr
     ⟨?_, hfproper⟩)
   exact isQuasiProjective_of_iSup_eq_top hloc U hU fun i ↦ (hUf i).isQuasiProjective
 

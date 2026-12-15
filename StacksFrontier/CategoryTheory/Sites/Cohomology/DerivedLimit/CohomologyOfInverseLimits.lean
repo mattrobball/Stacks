@@ -466,7 +466,7 @@ over a generating family is a quasi-isomorphism. -/
 private lemma sheaf_quasiIso_of_local (J : GrothendieckTopology C)
     [HasSheafify J Ab.{t}] [J.WEqualsLocallyBijective Ab.{t}]
     {S T : ShortComplex (Sheaf J Ab.{t})} (φ : S ⟶ T)
-    (B : Set C) (hB : J.HasEnoughObjects (· ∈ B))
+    (B : Set C) (hB : (CategoryTheory.GrothendieckTopology.HasEnoughObjects J (· ∈ B)))
     (h : ∀ U ∈ B, ShortComplex.QuasiIso
       (((sheafToPresheaf J Ab.{t} ⋙
         (evaluation Cᵒᵖ Ab.{t}).obj (op U)).mapShortComplex).map φ)) :
@@ -481,7 +481,7 @@ private lemma sheaf_quasiIso_of_local (J : GrothendieckTopology C)
       (ShortComplex.quasiIso_iff _).1 (h U hU)
     exact IsIso.of_isIso_fac_left (ShortComplex.mapHomologyIso_hom_naturality ψ E).symm
   have hL : IsIso (L.map (ShortComplex.homologyMap ψ)) := by
-    apply Presheaf.isIso_presheafToSheaf_map_of_hasEnoughObjects_bijective
+    apply CategoryTheory.Presheaf.isIso_presheafToSheaf_map_of_hasEnoughObjects_bijective
     intro U
     obtain ⟨I, V, f, hf, hV⟩ := hB U
     refine ⟨I, V, f, hf, fun i => ?_⟩
@@ -502,7 +502,7 @@ cohomology sheaf. -/
 private lemma homologyMap_isIso_of_local_sections {J : GrothendieckTopology C}
     (R : Sheaf J RingCat.{w}) [HasSheafify J Ab.{t}] [J.WEqualsLocallyBijective Ab.{t}]
     {K L : CochainComplex (SheafOfModules.{t} R) ℤ} (φ : K ⟶ L)
-    (m : ℤ) (B : Set C) (hB : J.HasEnoughObjects (· ∈ B))
+    (m : ℤ) (B : Set C) (hB : (CategoryTheory.GrothendieckTopology.HasEnoughObjects J (· ∈ B)))
     (h : ∀ U ∈ B, IsIso ((HomologicalComplex.homologyFunctor Ab.{t}
       (ComplexShape.up ℤ) m).map ((sectionsComplexFunctor R U).map φ))) :
     IsIso (HomologicalComplex.homologyMap φ m) := by
@@ -539,7 +539,7 @@ public theorem homology_isLimit_of_local_rlim_vanishing
     [X.J.WEqualsLocallyBijective AddCommGrpCat.{t}]
     (F : ℕᵒᵖ ⥤ CochainComplex (SheafOfModules.{t}
       (Stacks.SheafOfModules.Tensor.ringSheaf X.O)) ℤ)
-    (m : ℤ) (B : Set X.C) (hB : X.J.HasEnoughObjects (· ∈ B))
+    (m : ℤ) (B : Set X.C) (hB : (CategoryTheory.GrothendieckTopology.HasEnoughObjects X.J (· ∈ B)))
     (hneg2 : ∀ U ∈ B, IsZero (Rlim.firstDerivedLimit
       (F ⋙ sectionsComplexFunctor (Stacks.SheafOfModules.Tensor.ringSheaf X.O) U ⋙
         HomologicalComplex.eval Ab.{t} (ComplexShape.up ℤ) (m - 2))))
@@ -591,7 +591,7 @@ public theorem homology_limit_projection_isIso_of_local_rlim_vanishing
     [X.J.WEqualsLocallyBijective AddCommGrpCat.{t}]
     (F : ℕᵒᵖ ⥤ CochainComplex (SheafOfModules.{t}
       (Stacks.SheafOfModules.Tensor.ringSheaf X.O)) ℤ)
-    (m : ℤ) (B : Set X.C) (hB : X.J.HasEnoughObjects (· ∈ B)) (n₀ : ℕ)
+    (m : ℤ) (B : Set X.C) (hB : (CategoryTheory.GrothendieckTopology.HasEnoughObjects X.J (· ∈ B))) (n₀ : ℕ)
     (hstable : ∀ U ∈ B, ∀ (n : ℕ) (hn : n₀ ≤ n), IsIso
       ((HomologicalComplex.homologyFunctor Ab.{t} (ComplexShape.up ℤ) m).map
         ((sectionsComplexFunctor (Stacks.SheafOfModules.Tensor.ringSheaf X.O) U).map

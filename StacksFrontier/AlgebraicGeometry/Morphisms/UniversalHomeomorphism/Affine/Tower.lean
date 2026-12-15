@@ -43,6 +43,7 @@ homeomorphisms.
 * [Stacks Project, Tag 0CNE](https://stacks.math.columbia.edu/tag/0CNE)
 -/
 
+namespace Stacks
 @[expose] public section
 
 open CategoryTheory CategoryTheory.MorphismProperty CategoryTheory.Limits
@@ -50,6 +51,7 @@ open CategoryTheory CategoryTheory.MorphismProperty CategoryTheory.Limits
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 private def finiteTowerPredicate (A B : Type u) [CommRing A] [CommRing B] [Algebra A B]
     (C : Subalgebra A B) : Prop :=
@@ -365,7 +367,7 @@ theorem universalHomeomorphism_spec_iff_finite_adjoin_tower
     (A B : Type u) [CommRing A] [CommRing B] [Algebra A B]
     (hAB : Function.Injective (algebraMap A B)) :
     UniversalHomeomorphism
-        (Scheme.Spec.map (CommRingCat.ofHom (algebraMap A B)).op) ↔
+        (AlgebraicGeometry.Scheme.Spec.map (CommRingCat.ofHom (algebraMap A B)).op) ↔
       ∀ E : Finset B, ∃ (n : ℕ) (b : Fin n → B),
         ((E : Set B) ⊆ Algebra.adjoin A (Set.range b)) ∧
           ∀ i : Fin n,
@@ -398,36 +400,36 @@ theorem universalHomeomorphism_spec_iff_finite_adjoin_tower
     obtain ⟨n, b, _, hEt, hsteps⟩ := hC E (by simp [hCtop])
     exact ⟨n, b, by simpa [hCtop] using hEt, hsteps⟩
   · intro htower
-    let f := Scheme.Spec.map (CommRingCat.ofHom (algebraMap A B)).op
+    let f := AlgebraicGeometry.Scheme.Spec.map (CommRingCat.ofHom (algebraMap A B)).op
     have hAI : Algebra.IsIntegral A B := algebra_isIntegral_of_towerCondition htower
-    have hIntegral : IsIntegralHom f :=
-      IsIntegralHom.SpecMap_iff.mpr (algebraMap_isIntegral_iff.mpr hAI)
-    have hInjective : UniversallyInjective f := by
-      apply ((tfae_universallyInjective f).out 2 1).mp
+    have hIntegral : AlgebraicGeometry.IsIntegralHom f :=
+      AlgebraicGeometry.IsIntegralHom.SpecMap_iff.mpr (algebraMap_isIntegral_iff.mpr hAI)
+    have hInjective : AlgebraicGeometry.UniversallyInjective f := by
+      apply ((AlgebraicGeometry.tfae_universallyInjective f).out 2 1).mp
       intro K _ g₁ g₂ hcomp
-      have hpre := congrArg Scheme.Spec.preimage hcomp
+      have hpre := congrArg AlgebraicGeometry.Scheme.Spec.preimage hcomp
       have hA : ∀ a : A,
-          (Scheme.Spec.preimage g₁).unop.hom (algebraMap A B a) =
-            (Scheme.Spec.preimage g₂).unop.hom (algebraMap A B a) := by
-        have hfpre : (Scheme.Spec.preimage f).unop.hom = algebraMap A B := by
-          change (Scheme.Spec.preimage
-            (Scheme.Spec.map (CommRingCat.ofHom (algebraMap A B)).op)).unop.hom = _
-          rw [Scheme.Spec.preimage_map]
+          (AlgebraicGeometry.Scheme.Spec.preimage g₁).unop.hom (algebraMap A B a) =
+            (AlgebraicGeometry.Scheme.Spec.preimage g₂).unop.hom (algebraMap A B a) := by
+        have hfpre : (AlgebraicGeometry.Scheme.Spec.preimage f).unop.hom = algebraMap A B := by
+          change (AlgebraicGeometry.Scheme.Spec.preimage
+            (AlgebraicGeometry.Scheme.Spec.map (CommRingCat.ofHom (algebraMap A B)).op)).unop.hom = _
+          rw [AlgebraicGeometry.Scheme.Spec.preimage_map]
           rfl
         intro a
         have hpre' := congrArg
           (fun q : Opposite.op (CommRingCat.of K) ⟶ Opposite.op (CommRingCat.of A) =>
             q.unop) hpre
-        simp only [Scheme.Spec.preimage_comp, CategoryTheory.unop_comp] at hpre'
+        simp only [AlgebraicGeometry.Scheme.Spec.preimage_comp, CategoryTheory.unop_comp] at hpre'
         have hval := congrArg
           (fun q : CommRingCat.of A ⟶ CommRingCat.of K => q.hom a) hpre'
         simp only [CommRingCat.hom_comp, RingHom.comp_apply] at hval
         rw [hfpre] at hval
         simpa only [RingHom.comp_apply] using hval
-      apply Spec.homEquiv.injective
+      apply AlgebraicGeometry.Spec.homEquiv.injective
       apply CommRingCat.hom_ext_iff.mpr
       exact ringHoms_unique_of_towerCondition htower K
-        (Spec.homEquiv g₁).hom (Spec.homEquiv g₂).hom hA
+        (AlgebraicGeometry.Spec.homEquiv g₁).hom (AlgebraicGeometry.Spec.homEquiv g₂).hom hA
     have hSurjective : Function.Surjective f := by
       change Function.Surjective (PrimeSpectrum.comap (algebraMap A B))
       intro p
@@ -439,8 +441,9 @@ theorem universalHomeomorphism_spec_iff_finite_adjoin_tower
           simp [this])
       exact ⟨⟨q, hqprime⟩, PrimeSpectrum.ext hqp⟩
     exact (universalHomeomorphism_iff_integral_universallyInjective_surjective f).2
-      ⟨hIntegral, hInjective, (surjective_iff f).2 hSurjective⟩
+      ⟨hIntegral, hInjective, (AlgebraicGeometry.surjective_iff f).2 hSurjective⟩
 
 end AlgebraicGeometry
 
 end
+end Stacks

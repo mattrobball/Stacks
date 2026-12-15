@@ -45,9 +45,10 @@ removed on the derived side by the second assertion of Tag 09S3.
   [Proposition 24.35.4 (Tag 0GZK)](https://stacks.math.columbia.edu/tag/0GZK), where it is used.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u
 
@@ -299,3 +300,4 @@ end FlipTower
 end DifferentialGraded.Bimodule
 
 end
+end Stacks

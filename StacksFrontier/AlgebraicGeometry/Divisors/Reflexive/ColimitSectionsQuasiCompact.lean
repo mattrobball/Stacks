@@ -43,6 +43,7 @@ sections.
 * [Stacks Project, Tag 01AH](https://stacks.math.columbia.edu/tag/01AH)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits Opposite TopologicalSpace
@@ -50,6 +51,7 @@ open CategoryTheory CategoryTheory.Limits Opposite TopologicalSpace
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 section Representatives
 
@@ -221,7 +223,7 @@ end Criterion
 
 section Scheme
 
-variable {X : Scheme.{u}} {D : ℕ ⥤ X.Modules}
+variable {X : AlgebraicGeometry.Scheme.{u}} {D : ℕ ⥤ X.Modules}
 
 /-- **A cocone on a sequence of `𝒪_X`-modules is a colimit** as soon as, over every quasi-compact
 open `W` of `X`, its legs are jointly surjective on sections and kill only sections that some
@@ -242,3 +244,4 @@ end Scheme
 end AlgebraicGeometry
 
 end
+end Stacks

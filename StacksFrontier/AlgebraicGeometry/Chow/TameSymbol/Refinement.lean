@@ -204,7 +204,7 @@ end Fibre
 /-- The local parameter of a tame-symbol preparation at a maximal ideal is a nonzerodivisor. -/
 private theorem parameter_mem_nonZeroDivisors {A : Type u} [CommRing A] [IsLocalRing A]
     {B : Type v} [CommRing B] [Algebra A B] {n : ℕ} {a : Fin n → A}
-    (P : TameSymbolPreparation a B) (q : MaximalSpectrum B) :
+    (P : AlgebraicGeometry.TameSymbolPreparation a B) (q : MaximalSpectrum B) :
     P.parameter q.asIdeal ∈ nonZeroDivisors (Localization.AtPrime q.asIdeal) :=
   isRegular_iff_mem_nonZeroDivisors.mp (P.parameter_isRegular q.asIdeal)
 
@@ -247,7 +247,7 @@ of the preparation is pushed forward along `B_𝔮 → C_𝔯`, where it is agai
 `a k` into a unit times a power of one element. -/
 theorem algebraMap_eq_factorUnit_mul_parameter_pow_fibre (q : MaximalSpectrum B)
     (u : MaximalSpectrum (Localization (Algebra.algebraMapSubmonoid C q.asIdeal.primeCompl)))
-    {n : ℕ} {a : Fin n → A} (P : TameSymbolPreparation a B) (k : Fin n) :
+    {n : ℕ} {a : Fin n → A} (P : AlgebraicGeometry.TameSymbolPreparation a B) (k : Fin n) :
     algebraMap A (Localization.AtPrime (u.asIdeal.under C)) (a k) =
       (Units.map (algebraMap (Localization.AtPrime q.asIdeal)
             (Localization.AtPrime (u.asIdeal.under C))).toMonoidHom
@@ -281,7 +281,7 @@ theorem tameSymbol_fibre_eq_factorizationValue
     (hfass : ¬ IsAssociatedPrime (maximalIdeal (Localization.AtPrime q.asIdeal))
       (Localization (Algebra.algebraMapSubmonoid C q.asIdeal.primeCompl)))
     (u : MaximalSpectrum (Localization (Algebra.algebraMapSubmonoid C q.asIdeal.primeCompl)))
-    {n : ℕ} {a : Fin n → A} (P : TameSymbolPreparation a B) (i j : Fin n)
+    {n : ℕ} {a : Fin n → A} (P : AlgebraicGeometry.TameSymbolPreparation a B) (i j : Fin n)
     (x y : nonZeroDivisors A) (hx : (x : A) = a i) (hy : (y : A) = a j) :
     symbC (fibrePoint q u) (toExtensionNonZeroDivisor hC (fibrePoint q u) x)
         (toExtensionNonZeroDivisor hC (fibrePoint q u) y) =
@@ -320,7 +320,7 @@ theorem exists_factorization_localizationAtPrime
     (hfass : ∀ q : MaximalSpectrum B,
       ¬ IsAssociatedPrime (maximalIdeal (Localization.AtPrime q.asIdeal))
         (Localization (Algebra.algebraMapSubmonoid C q.asIdeal.primeCompl)))
-    {n : ℕ} {a : Fin n → A} (P : TameSymbolPreparation a B) (r : MaximalSpectrum C) :
+    {n : ℕ} {a : Fin n → A} (P : AlgebraicGeometry.TameSymbolPreparation a B) (r : MaximalSpectrum C) :
     ∃ (π : Localization.AtPrime r.asIdeal)
       (_ : π ∈ nonZeroDivisors (Localization.AtPrime r.asIdeal))
       (w : Fin n → (Localization.AtPrime r.asIdeal)ˣ) (e : Fin n → ℕ),
@@ -364,7 +364,7 @@ theorem prod_units_map_norm_factorizationValue_fibre
           (Localization (Algebra.algebraMapSubmonoid C q.asIdeal.primeCompl))) ≤
       LinearMap.range (Algebra.linearMap (Localization.AtPrime q.asIdeal)
         (Localization (Algebra.algebraMapSubmonoid C q.asIdeal.primeCompl))))
-    {n : ℕ} {a : Fin n → A} (P : TameSymbolPreparation a B) (i j : Fin n) :
+    {n : ℕ} {a : Fin n → A} (P : AlgebraicGeometry.TameSymbolPreparation a B) (i j : Fin n) :
     ∏ u : MaximalSpectrum (Localization (Algebra.algebraMapSubmonoid C q.asIdeal.primeCompl)),
         Units.map (Algebra.norm (ResidueField A) :
             ResidueField (Localization.AtPrime (fibrePoint q u).asIdeal) →* ResidueField A)
@@ -418,7 +418,7 @@ theorem prod_units_map_norm_tameSymbol_fibre
           (Localization (Algebra.algebraMapSubmonoid C q.asIdeal.primeCompl))) ≤
       LinearMap.range (Algebra.linearMap (Localization.AtPrime q.asIdeal)
         (Localization (Algebra.algebraMapSubmonoid C q.asIdeal.primeCompl))))
-    {n : ℕ} {a : Fin n → A} (P : TameSymbolPreparation a B) (i j : Fin n)
+    {n : ℕ} {a : Fin n → A} (P : AlgebraicGeometry.TameSymbolPreparation a B) (i j : Fin n)
     (x y : nonZeroDivisors A) (hx : (x : A) = a i) (hy : (y : A) = a j) :
     ∏ u : MaximalSpectrum (Localization (Algebra.algebraMapSubmonoid C q.asIdeal.primeCompl)),
         Units.map (Algebra.norm (ResidueField A) :
@@ -473,7 +473,7 @@ theorem normProd_eq_prod_norm_tameSymbol
           (Localization (Algebra.algebraMapSubmonoid C q.asIdeal.primeCompl))))
     (symbB : ∀ q : MaximalSpectrum B, RegularTameSymbol (Localization.AtPrime q.asIdeal))
     (symbC : ∀ r : MaximalSpectrum C, RegularTameSymbol (Localization.AtPrime r.asIdeal))
-    {n : ℕ} {a : Fin n → A} (P : TameSymbolPreparation a B) (i j : Fin n)
+    {n : ℕ} {a : Fin n → A} (P : AlgebraicGeometry.TameSymbolPreparation a B) (i j : Fin n)
     (x y : nonZeroDivisors A) (hx : (x : A) = a i) (hy : (y : A) = a j) :
     normProd hC symbC x y =
       ∏ q : MaximalSpectrum B,
@@ -521,7 +521,7 @@ theorem normProd_eq_preparationSymbolValue
         LinearMap.range (Algebra.linearMap (Localization.AtPrime q.asIdeal)
           (Localization (Algebra.algebraMapSubmonoid C q.asIdeal.primeCompl))))
     (symbC : ∀ r : MaximalSpectrum C, RegularTameSymbol (Localization.AtPrime r.asIdeal))
-    {n : ℕ} {a : Fin n → A} (P : TameSymbolPreparation a B) (i j : Fin n)
+    {n : ℕ} {a : Fin n → A} (P : AlgebraicGeometry.TameSymbolPreparation a B) (i j : Fin n)
     (x y : nonZeroDivisors A) (hx : (x : A) = a i) (hy : (y : A) = a j) :
     normProd hC symbC x y = preparationSymbolValue P i j := by
   let : ∀ q : MaximalSpectrum B, Fintype
@@ -574,7 +574,7 @@ theorem preparationSymbolValue_eq_prod_norm_factorizationValue
             (Localization (Algebra.algebraMapSubmonoid C q.asIdeal.primeCompl))) ≤
         LinearMap.range (Algebra.linearMap (Localization.AtPrime q.asIdeal)
           (Localization (Algebra.algebraMapSubmonoid C q.asIdeal.primeCompl))))
-    {n : ℕ} {a : Fin n → A} (P : TameSymbolPreparation a B)
+    {n : ℕ} {a : Fin n → A} (P : AlgebraicGeometry.TameSymbolPreparation a B)
     (π : ∀ r : MaximalSpectrum C, Localization.AtPrime r.asIdeal)
     (hπ : ∀ r : MaximalSpectrum C, π r ∈ nonZeroDivisors (Localization.AtPrime r.asIdeal))
     (w : ∀ r : MaximalSpectrum C, Fin n → (Localization.AtPrime r.asIdeal)ˣ)

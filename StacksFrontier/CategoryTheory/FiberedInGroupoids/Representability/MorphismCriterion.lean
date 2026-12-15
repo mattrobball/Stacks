@@ -27,15 +27,17 @@ with objects and morphisms in one universe `u` and `𝒴` with morphisms in `u`.
 
 @[expose] public section
 
+namespace Stacks
 namespace CategoryTheory
+open scoped _root_.CategoryTheory
 
 universe u u₃
 
-attribute [local implicit_reducible] Functor.Fiber TwoFibreProductOver.fst
+attribute [local implicit_reducible] CategoryTheory.Functor.Fiber TwoFibreProductOver.fst
   Functor.ChoiceOfPullbacks.sliceFunctor Functor.ChoiceOfPullbacks.sliceObj
 
-variable {𝒞 : Type u} [Category.{u} 𝒞] {𝒳 : Type u} [Category.{u} 𝒳] {𝒴 : Type u₃}
-  [Category.{u} 𝒴]
+variable {𝒞 : Type u} [CategoryTheory.Category.{u} 𝒞] {𝒳 : Type u} [CategoryTheory.Category.{u} 𝒳] {𝒴 : Type u₃}
+  [CategoryTheory.Category.{u} 𝒴]
 
 /-- Let `𝒳`, `𝒴` be categories fibred in groupoids over `𝒞`, let `F : 𝒳 ⥤ 𝒴` be a 1-morphism
 over `𝒞` and let `c` be a choice of pullbacks for `𝒴`. If every functor `F_U : 𝒳_U ⥤ 𝒴_U` on
@@ -44,17 +46,17 @@ fibre categories is faithful, and if for every `U` and every object `y` of `𝒴
 representable 1-morphism in the sense of Stacks 02Y7. -/
 @[stacks 02Y9]
 theorem isRepresentableMorphism_of_faithful_of_isRepresentable (p𝒳 : 𝒳 ⥤ 𝒞) (p𝒴 : 𝒴 ⥤ 𝒞)
-    (F : 𝒳 ⥤ 𝒴) (hF : F ⋙ p𝒴 = p𝒳) (h𝒳 : p𝒳.IsFiberedInGroupoids)
-    (h𝒴 : p𝒴.IsFiberedInGroupoids) (c : p𝒴.ChoiceOfPullbacks)
+    (F : 𝒳 ⥤ 𝒴) (hF : F ⋙ p𝒴 = p𝒳) (h𝒳 : (Functor.IsFiberedInGroupoids p𝒳))
+    (h𝒴 : (Functor.IsFiberedInGroupoids p𝒴)) (c : (Functor.ChoiceOfPullbacks p𝒴))
     (hfaithful : ∀ U : 𝒞, (Stacks.RepresentableMorphism.inducedFiberFunctor p𝒳 p𝒴 F hF U).Faithful)
     (hrepresentable : ∀ (U : 𝒞) (y : p𝒴.Fiber U),
       (PairIsoClass.presheaf F c y h𝒳 h𝒴 hF).IsRepresentable) :
     Stacks.RepresentableMorphism.IsRepresentableMorphism p𝒳 p𝒴 F := by
   intro U G hG
-  have hfib : (TwoFibreProductOver.fst (Over.forget U) p𝒳 p𝒴 G F).IsFiberedInGroupoids :=
+  have hfib : (Functor.IsFiberedInGroupoids (TwoFibreProductOver.fst (CategoryTheory.Over.forget U) p𝒳 p𝒴 G F)) :=
     TwoFibreProductOver.fst_isFiberedInGroupoids U p𝒳 p𝒴 F G h𝒳 h𝒴 hF hG
-  have hthin : ∀ f : Over U,
-      Quiver.IsThin ((TwoFibreProductOver.fst (Over.forget U) p𝒳 p𝒴 G F).Fiber f) := by
+  have hthin : ∀ f : CategoryTheory.Over U,
+      Quiver.IsThin ((TwoFibreProductOver.fst (CategoryTheory.Over.forget U) p𝒳 p𝒴 G F).Fiber f) := by
     intro f A B
     refine ⟨fun u v => (TwoFibreProductOver.FstFiber.homEquiv A B).injective (Subtype.ext ?_)⟩
     refine Stacks.RepresentableMorphism.fiberHom_injective_of_inducedFiberFunctor_faithful p𝒳 p𝒴 F
@@ -64,10 +66,10 @@ theorem isRepresentableMorphism_of_faithful_of_isRepresentable (p𝒳 : 𝒳 ⥤
       (TwoFibreProductOver.FstFiber.homEquiv A B v).property.2]
   set y : p𝒴.Fiber U := Functor.ChoiceOfPullbacks.sliceObj G hG
   set α : G ≅ c.sliceFunctor y := Functor.ChoiceOfPullbacks.sliceFunctorIso c G hG h𝒴
-  have hαv : ∀ f : Over U, p𝒴.IsHomLift (𝟙 ((Over.forget U).obj f)) (α.hom.app f) := fun f =>
+  have hαv : ∀ f : CategoryTheory.Over U, p𝒴.IsHomLift (𝟙 ((CategoryTheory.Over.forget U).obj f)) (α.hom.app f) := fun f =>
     Functor.ChoiceOfPullbacks.sliceComparison_isHomLift c G hG f
   have hfib' : Functor.IsFiberedInGroupoids
-      (TwoFibreProductOver.fst (Over.forget U) p𝒳 p𝒴 (c.sliceFunctor y) F) :=
+      (TwoFibreProductOver.fst (CategoryTheory.Over.forget U) p𝒳 p𝒴 (c.sliceFunctor y) F) :=
     TwoFibreProductOver.fst_isFiberedInGroupoids U p𝒳 p𝒴 F (c.sliceFunctor y) h𝒳 h𝒴 hF
       (c.sliceFunctor_comp y)
   have := hfib.isFibered
@@ -79,10 +81,11 @@ theorem isRepresentableMorphism_of_faithful_of_isRepresentable (p𝒳 : 𝒳 ⥤
     (TwoFibreProductOver.reindex_reindexSymm_obj (G := F) α hαv)
   obtain ⟨X, ⟨hX⟩⟩ := hrepresentable U y
   have hX' : (Functor.isoClassPresheaf
-      (TwoFibreProductOver.fst (Over.forget U) p𝒳 p𝒴 (c.sliceFunctor y) F)).RepresentableBy X := hX
+      (TwoFibreProductOver.fst (CategoryTheory.Over.forget U) p𝒳 p𝒴 (c.sliceFunctor y) F)).RepresentableBy X := hX
   exact Stacks.RepresentableMorphism.isRepresentableCFG_of_isRepresentable _
     ((StacksRepresentableCFG.representable_iff _).2
       ⟨⟨hfib, hthin⟩, X, ⟨StacksRepresentableCFG.isoClassRepresentableBy_of_representableBy
         (hX'.ofIso hiso.symm)⟩⟩)
 
 end CategoryTheory
+end Stacks

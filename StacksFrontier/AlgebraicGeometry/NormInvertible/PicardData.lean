@@ -98,7 +98,7 @@ instance at `Y.sheaf.obj`.
 @[expose] public section
 
 open AlgebraicGeometry CategoryTheory Opposite TopologicalSpace
-open RingedSpaceModuleAdjunction
+open _root_.Stacks.RingedSpaceModuleAdjunction
 open Stacks.SheafOfModules
 
 universe u
@@ -120,7 +120,7 @@ pullback--power clause is not a field here; it is `HasNormPullbackPower` below. 
 structure NormPicardData (f : X ⟶ Y) [IsFinite f] (d : ℕ) (N : MorphismNorm f d) extends
     NormInvertibleData f N.toMorphismNormMap where
   /-- The homomorphism of abelian groups `Pic(X) → Pic(Y)` induced by the norm. -/
-  picardMap : X.picardGroup →+ Y.picardGroup
+  picardMap : (AlgebraicGeometry.Scheme.picardGroup X) →+ (AlgebraicGeometry.Scheme.picardGroup Y)
   /-- The Picard homomorphism is induced by the object-level norm: it takes the class of an
   invertible module to the class of its norm. -/
   picardMap_picardClass (L : X.Modules)
@@ -186,7 +186,7 @@ It is stated with `Stacks.SheafOfModules.picardClass`,
 `Stacks.SheafOfModules.TensorPower.tensorPower` and
 `Stacks.Divisors.isInvertible_modulePullback_of_isInvertible`. That it holds of
 `normPicardData`'s homomorphism is `Stacks.Divisors.hasNormPullbackPower_normPicardData`. -/
-def HasNormPullbackPower (f : X ⟶ Y) (d : ℕ) (F : X.picardGroup →+ Y.picardGroup) : Prop :=
+def HasNormPullbackPower (f : X ⟶ Y) (d : ℕ) (F : (AlgebraicGeometry.Scheme.picardGroup X) →+ (AlgebraicGeometry.Scheme.picardGroup Y)) : Prop :=
   ∀ (L : Y.Modules) (hL : IsInvertible Y.presheaf (structureSheaf Y.sheaf).property L),
     letI := hL
     letI := TensorPower.isEquivalence_tensorRightFunctor Y.presheaf

@@ -39,9 +39,10 @@ the structure morphisms of the groupoid, and its comparison with
 * [Stacks Project, Tag 04R9](https://stacks.math.columbia.edu/tag/04R9)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits Stacks.Groupoids
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.CategoryTheory.Limits Stacks.Groupoids
 
 universe u
 
@@ -63,7 +64,7 @@ theorem isAlgebraicSpaceAtlasSizeLE_quotientSheaf_of_isOpenImmersion_identity
     [LocallyOfFinitePresentation G.source.left] :
     IsAlgebraicSpaceAtlasSizeLE B S hS
       (Stacks.Groupoids.quotientSheaf (BigFppfOver.topology B S hS)
-        (Over.post B.inclusion) (groupoidPreRelation G)).obj G.objects.left.size := by
+        (Over.post B.inclusion) (groupoidPreRelation G)).obj (AlgebraicGeometry.Scheme.size G.objects.left) := by
   have hR : B.Contains G.arrows.left := B.contains_arrows_of_isEquivalenceRelation G hU
   set U : BigFppfOver B S hS :=
     Over.mk (ObjectProperty.homMk G.objects.hom : B.obj hU ⟶ B.obj hS)
@@ -88,3 +89,4 @@ theorem isAlgebraicSpaceAtlasSizeLE_quotientSheaf_of_isOpenImmersion_identity
 end AlgebraicGeometry.Space
 
 end
+end Stacks

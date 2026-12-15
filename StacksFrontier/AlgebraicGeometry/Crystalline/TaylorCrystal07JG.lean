@@ -141,6 +141,7 @@ which comes from invertibility of the comparison map of *presheaves* of modules,
 * [Stacks Project, Algebra Lemma 10.98.2, Tag 09B8](https://stacks.math.columbia.edu/tag/09B8)
 -/
 
+namespace Stacks
 attribute [local instance high]
   CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
   CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
@@ -150,8 +151,8 @@ attribute [local instance high]
 
 @[expose] public section
 
-open CategoryTheory
-open scoped TensorProduct
+open _root_.CategoryTheory
+open scoped _root_.TensorProduct
 
 universe u v uA uI uM
 
@@ -420,3 +421,4 @@ end Functor
 end Crystalline
 
 end
+end Stacks

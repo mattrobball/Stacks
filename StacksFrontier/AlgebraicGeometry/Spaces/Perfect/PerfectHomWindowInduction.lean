@@ -60,6 +60,7 @@ the window property is local in the sense that an elementary distinguished squar
 * [Stacks Project, Tag 03M0](https://stacks.math.columbia.edu/tag/03M0)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.etaleModuleLowerShriek_additive
 attribute [local instance] AlgebraicGeometry.Space.preservesFiniteLimits_etaleModuleLowerShriek
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
@@ -70,16 +71,17 @@ attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsL
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Pretriangulated
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.Pretriangulated
 
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 open Stacks.HomWindow
 
 universe u
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- Quasi-coherence of `𝒪_Y`-modules on an algebraic space `Y`, as an object property, at the
 module universe of the structure rings. -/
@@ -109,10 +111,10 @@ theorem etaleModulePullback_window_hyps {Y Z : AlgebraicSpaces B S hS} (g : Z �
           ((etaleModulePullback.{u, u} B S hS g hg).mapDerivedCategory.obj L)) := by
   refine ⟨fun i => ?_, fun i hz => ?_⟩
   · exact (qcohModules B S hS Z).prop_of_iso
-      ((Functor.mapDerivedCategoryHomologyIso (etaleModulePullback.{u, u} B S hS g hg) i).app
+      ((CategoryTheory.Functor.mapDerivedCategoryHomologyIso (etaleModulePullback.{u, u} B S hS g hg) i).app
         L).symm (isQuasicoherentOnSite_etaleModulePullback B S hS g hg _ (hL i))
   · exact ((etaleModulePullback.{u, u} B S hS g hg).map_isZero hz).of_iso
-      ((Functor.mapDerivedCategoryHomologyIso (etaleModulePullback.{u, u} B S hS g hg) i).app L)
+      ((CategoryTheory.Functor.mapDerivedCategoryHomologyIso (etaleModulePullback.{u, u} B S hS g hg) i).app L)
 
 /-- **A window gives the vanishing of morphisms into a shift.**  If `[a, b]` is a window for `K`
 and `L` has quasi-coherent cohomology vanishing in the degrees `n + a, …, n + b`, then every
@@ -207,7 +209,7 @@ cohomology, then so does every perfect object of `D(𝒪_X)`.
 This is the induction principle of Stacks 08GP run on the property "every perfect object of
 `D(𝒪_Y)` has a window", whose inductive step is `hasHomWindow_of_eds`, the restrictions of a
 perfect object being perfect (`isPerfect_etaleModulePullback_standard`). -/
-theorem hasHomWindow_of_isPerfect_of_affine (hZ : B.Contains (⊤_ Scheme.{u}))
+theorem hasHomWindow_of_isPerfect_of_affine (hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u}))
     (haff : ∀ Y : AlgebraicSpaces B S hS, IsAffineSpace B S hS Y.obj →
       ∀ K : DerivedCategory (Modules.{u, u} B S hS Y.obj Y.property),
         (smallEtaleRingedSite B S hS Y.obj Y.property).IsPerfect K →
@@ -237,3 +239,4 @@ end Induction
 end AlgebraicGeometry.Space
 
 end
+end Stacks

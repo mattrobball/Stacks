@@ -42,9 +42,10 @@ repeated here.
 * [Stacks Project, Tag 04NG](https://stacks.math.columbia.edu/tag/04NG)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u
 
@@ -102,8 +103,9 @@ end IPowerTorsion
 /-! ### The stalk map at a point of `f^{-1}Z` -/
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
   {X Y : AlgebraicSpaces B S hS}
 
 /-- The ideal of the stalk ring of the point of the site at `x̄` corresponding to an ideal of the
@@ -160,3 +162,4 @@ theorem bijective_quotientMap_stalkStructureMap (f : Y ⟶ X) (Z : Subfunctor X.
 end AlgebraicGeometry.Space
 
 end
+end Stacks

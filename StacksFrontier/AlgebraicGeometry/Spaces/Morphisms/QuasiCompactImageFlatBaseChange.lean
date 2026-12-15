@@ -45,15 +45,17 @@ scheme-theoretic image of the base change `V ×_Y X ⟶ X`.  Stacks 089E asserts
 * [Stacks Project, Tag 089E](https://stacks.math.columbia.edu/tag/089E)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /- Instance search for pullbacks of presheaves on `BigFppfOver B S hS` times out under Lean
 v4.35.0; supply the functor-category instance. -/
@@ -102,14 +104,14 @@ private lemma exists_schemeImage_site' {A V : BigFppfOver B S hS} (f : A ⟶ V) 
       ((BigFppfOver.toScheme B S hS).map f).toImage, hqI]
     change ((BigFppfOver.toScheme B S hS).map f).toImage ≫
       ((BigFppfOver.toScheme B S hS).map f).imageι = (BigFppfOver.toScheme B S hS).map f
-    rw [Scheme.Hom.toImage_imageι]
+    rw [AlgebraicGeometry.Scheme.Hom.toImage_imageι]
   refine ⟨Over.mk (qI ≫ V.hom), Over.homMk qI, Over.homMk lI (by
     change lI ≫ (qI ≫ V.hom) = A.hom
     rw [← Category.assoc, hlI, f.w]), ?_, ?_, ?_⟩
   · change AlgebraicGeometry.IsClosedImmersion (B.inclusion.map qI)
     rw [hqI]; infer_instance
   · change (B.inclusion.map qI).ker = _
-    rw [hqI, Scheme.Hom.imageι, Scheme.IdealSheafData.ker_subschemeι]
+    rw [hqI, AlgebraicGeometry.Scheme.Hom.imageι, AlgebraicGeometry.Scheme.IdealSheafData.ker_subschemeι]
   · ext
     exact congrArg (fun k => k.hom) hlI
 
@@ -140,8 +142,8 @@ theorem range_subset_closure_range_of_mem_schemeTheoreticImageSubfunctor
     schemeTheoreticImageSubfunctor_le_range_of_comp_eq B S hS q l g hq hlq _ hs
   change m ≫ q = s at hm
   rintro _ ⟨t, rfl⟩
-  rw [← Scheme.Hom.support_ker, ← hqker, Scheme.Hom.support_ker, ← hm, Functor.map_comp,
-    Scheme.Hom.comp_apply]
+  rw [← AlgebraicGeometry.Scheme.Hom.support_ker, ← hqker, AlgebraicGeometry.Scheme.Hom.support_ker, ← hm, Functor.map_comp,
+    AlgebraicGeometry.Scheme.Hom.comp_apply]
   exact subset_closure ⟨_, rfl⟩
 
 /-- A represented morphism factors through a represented closed immersion exactly when the
@@ -158,12 +160,12 @@ private lemma range_yoneda_le_iff_ker_le' {T R V : BigFppfOver B S hS} (j : R �
       (Subfunctor.range (yoneda.map g)).obj (op T) from ⟨𝟙 T, by simp⟩)
     change l ≫ j = g at hl
     rw [← hl, (BigFppfOver.toScheme B S hS).map_comp]
-    exact Scheme.Hom.le_ker_comp _ _
+    exact AlgebraicGeometry.Scheme.Hom.le_ker_comp _ _
   · intro h
     obtain ⟨l, hl⟩ := exists_hom_of_scheme_hom_comp B S hS j g
-      (IsClosedImmersion.lift ((BigFppfOver.toScheme B S hS).map j)
+      (AlgebraicGeometry.IsClosedImmersion.lift ((BigFppfOver.toScheme B S hS).map j)
         ((BigFppfOver.toScheme B S hS).map g) h)
-      (IsClosedImmersion.lift_fac _ _ h)
+      (AlgebraicGeometry.IsClosedImmersion.lift_fac _ _ h)
     rw [← hl, yoneda.map_comp]
     exact Subfunctor.range_comp_le _ _
 
@@ -212,8 +214,8 @@ private lemma ker_pullback_snd_of_isClosedImmersion {R X Y : BigFppfOver B S hS}
       ((BigFppfOver.toScheme B S hS).map j).ker.comap
         ((BigFppfOver.toScheme B S hS).map f) := by
   have sq := ((IsPullback.of_hasPullback j f).map (BigFppfOver.toScheme B S hS)).flip
-  rw [← sq.isoPullback_hom_fst, Scheme.Hom.ker_comp_of_isIso,
-    Scheme.IdealSheafData.ker_fst_of_isClosedImmersion]
+  rw [← sq.isoPullback_hom_fst, AlgebraicGeometry.Scheme.Hom.ker_comp_of_isIso,
+    AlgebraicGeometry.Scheme.IdealSheafData.ker_fst_of_isClosedImmersion]
 
 /-- The base change of a represented closed immersion is a closed immersion. -/
 private lemma isClosedImmersion_map_pullback_snd {R X Y : BigFppfOver B S hS}
@@ -247,7 +249,7 @@ theorem schemeTheoreticImageSubfunctor_pullback_snd_yoneda_of_flat
   have := isClosedImmersion_map_pullback_snd B S hS j f
   have heq : ((BigFppfOver.toScheme B S hS).map k).ker =
       ((BigFppfOver.toScheme B S hS).map (pullback.snd j f)).ker := by
-    rw [hkker, ← sqg.isoPullback_hom_snd, Scheme.Hom.ker_comp_of_isIso,
+    rw [hkker, ← sqg.isoPullback_hom_snd, AlgebraicGeometry.Scheme.Hom.ker_comp_of_isIso,
       AlgebraicGeometry.ker_pullback_snd_eq_comap, ker_pullback_snd_of_isClosedImmersion, hjker]
   rw [hJ, hI, range_preimage_eq_of_isPullback ((IsPullback.of_hasPullback j f).map yoneda)]
   exact (range_yoneda_eq_iff_ker_eq B S hS _ _).2 heq
@@ -354,7 +356,7 @@ private lemma closedSubspace_eq_of_affineOpen_cover (U : BigFppfOver B S hS)
   obtain ⟨T, k, hk, rfl⟩ := exists_closedImmersion_range B S hS C hC
   have heq : ((BigFppfOver.toScheme B S hS).map j).ker =
       ((BigFppfOver.toScheme B S hS).map k).ker := by
-    refine Scheme.IdealSheafData.ext_of_iSup_eq_top O hO ?_
+    refine AlgebraicGeometry.Scheme.IdealSheafData.ext_of_iSup_eq_top O hO ?_
     intro n
     set W := O n with hW
     have hmap : (BigFppfOver.toScheme B S hS).map (siteOpenObjectι B S hS U W.val) = W.val.ι :=
@@ -373,17 +375,17 @@ private lemma closedSubspace_eq_of_affineOpen_cover (U : BigFppfOver B S hS)
       (range_yoneda_eq_iff_ker_eq B S hS _ _).mp hr
     rw [ker_pullback_snd_of_isClosedImmersion, ker_pullback_snd_of_isClosedImmersion,
       hmap] at he
-    have : IsAffine W.val.toScheme := W.property
+    have : AlgebraicGeometry.IsAffine W.val.toScheme := W.property
     have he' := congrArg
-      (fun I : W.val.toScheme.IdealSheafData => I.ideal ⟨⊤, isAffineOpen_top _⟩) he
-    have he'' := (Scheme.IdealSheafData.ideal_comap_of_isOpenImmersion
-      ((BigFppfOver.toScheme B S hS).map j).ker W.val.ι ⟨⊤, isAffineOpen_top _⟩).symm.trans
-        (he'.trans (Scheme.IdealSheafData.ideal_comap_of_isOpenImmersion
-          ((BigFppfOver.toScheme B S hS).map k).ker W.val.ι ⟨⊤, isAffineOpen_top _⟩))
+      (fun I : W.val.toScheme.IdealSheafData => I.ideal ⟨⊤, AlgebraicGeometry.isAffineOpen_top _⟩) he
+    have he'' := (AlgebraicGeometry.Scheme.IdealSheafData.ideal_comap_of_isOpenImmersion
+      ((BigFppfOver.toScheme B S hS).map j).ker W.val.ι ⟨⊤, AlgebraicGeometry.isAffineOpen_top _⟩).symm.trans
+        (he'.trans (AlgebraicGeometry.Scheme.IdealSheafData.ideal_comap_of_isOpenImmersion
+          ((BigFppfOver.toScheme B S hS).map k).ker W.val.ι ⟨⊤, AlgebraicGeometry.isAffineOpen_top _⟩))
     have he3 := Ideal.comap_injective_of_surjective _
       (ConcreteCategory.bijective_of_isIso (W.val.ι.appIso ⊤).inv).2 he''
     have hW' : (⟨W.val.ι ''ᵁ (⊤ : W.val.toScheme.Opens),
-        (isAffineOpen_top _).image_of_isOpenImmersion W.val.ι⟩ :
+        (AlgebraicGeometry.isAffineOpen_top _).image_of_isOpenImmersion W.val.ι⟩ :
         ((BigFppfOver.toScheme B S hS).obj U).affineOpens) = W := Subtype.ext (by simp)
     exact (congrArg (fun Q => ((BigFppfOver.toScheme B S hS).map j).ker.ideal Q =
       ((BigFppfOver.toScheme B S hS).map k).ker.ideal Q) hW').mp he3
@@ -394,7 +396,7 @@ private lemma closedSubspace_eq_of_affineOpen_cover (U : BigFppfOver B S hS)
 representable étale morphism of presheaves. -/
 private lemma presheafEtale_yoneda_map {U V : BigFppfOver B S hS} (f : U ⟶ V)
     (hf : AlgebraicGeometry.Etale ((BigFppfOver.toScheme B S hS).map f)) :
-    (MorphismProperty.inverseImage (@AlgebraicGeometry.Etale.{u} : MorphismProperty Scheme.{u})
+    (MorphismProperty.inverseImage (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf (yoneda.map f) :=
   (BigFppfOver.presheaf_inverseImage_yoneda_map_iff B S hS
     (@AlgebraicGeometry.Etale.{u}) f).2 hf
@@ -402,7 +404,7 @@ private lemma presheafEtale_yoneda_map {U V : BigFppfOver B S hS} (f : U ⟶ V)
 /-- An étale morphism out of a representable presheaf is relatively representable étale. -/
 private lemma presheafEtale_of_isEtale {G : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
     {T : BigFppfOver B S hS} (a : yoneda.obj T ⟶ G) (ha : IsEtale B S hS a) :
-    (MorphismProperty.inverseImage (@AlgebraicGeometry.Etale.{u} : MorphismProperty Scheme.{u})
+    (MorphismProperty.inverseImage (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf a := by
   have hid := presheafEtale_yoneda_map B S hS (𝟙 T) (by
     rw [(BigFppfOver.toScheme B S hS).map_id]; infer_instance)
@@ -413,7 +415,7 @@ representable presheaf is relatively representable étale. -/
 private lemma presheafEtale_siteOpenObjectι_comp {G : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
     {T : BigFppfOver B S hS} (W : ((BigFppfOver.toScheme B S hS).obj T).Opens)
     (a : yoneda.obj T ⟶ G) (ha : IsEtale B S hS a) :
-    (MorphismProperty.inverseImage (@AlgebraicGeometry.Etale.{u} : MorphismProperty Scheme.{u})
+    (MorphismProperty.inverseImage (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf (yoneda.map (siteOpenObjectι B S hS T W) ≫ a) :=
   presheafEtale_comp B S hS
     (presheafEtale_yoneda_map B S hS _ (by rw [siteOpenObjectι_map]; infer_instance))
@@ -424,10 +426,10 @@ represented base change is locally surjective. -/
 private theorem locallySurjective_of_presheaf_surjective_etale
     {G F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (a : G ⟶ F)
     (haS : (MorphismProperty.inverseImage
-      (@AlgebraicGeometry.Surjective.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.Surjective.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf a)
     (haE : (MorphismProperty.inverseImage
-      (@AlgebraicGeometry.Etale.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf a)
     (hG : Presheaf.IsSheaf (BigFppfOver.topology B S hS) G)
     (hF : Presheaf.IsSheaf (BigFppfOver.topology B S hS) F) :
@@ -435,7 +437,7 @@ private theorem locallySurjective_of_presheaf_surjective_etale
   have hflat : (MorphismProperty.inverseImage
       ((fun _ _ f => AlgebraicGeometry.Flat f ∧
         AlgebraicGeometry.LocallyOfFinitePresentation f ∧
-        AlgebraicGeometry.Surjective f) : MorphismProperty Scheme.{u})
+        AlgebraicGeometry.Surjective f) : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf a := by
     refine ⟨haE.1, ?_⟩
     intro V W g fst snd hpb
@@ -470,7 +472,7 @@ private lemma schemeTheoreticImageSubfunctor_of_isPullback_of_flat_isAffine
     {X Y : BigFppfOver B S hS} {A V : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
     (hV : IsAlgebraicSpace B S hS V) (f : X ⟶ Y) (g : V ⟶ yoneda.obj Y)
     [AlgebraicGeometry.Flat ((BigFppfOver.toScheme B S hS).map f)]
-    [IsAffine ((BigFppfOver.toScheme B S hS).obj Y)]
+    [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj Y)]
     (hg : IsQuasiCompact B S hS g)
     {a : A ⟶ V} {b : A ⟶ yoneda.obj X} (sq : IsPullback a b g (yoneda.map f)) :
     schemeTheoreticImageSubfunctor B S hS b =
@@ -486,7 +488,7 @@ private lemma schemeTheoreticImageSubfunctor_of_isPullback_of_flat_isAffine
     (presheafEtale_of_isEtale B S hS w hwE)
     (isAlgebraicSpace_yoneda B S hS W).isSheaf hV.isSheaf
   obtain ⟨g₀, hg₀⟩ := yoneda.map_surjective (w ≫ g)
-  have : IsAffine ((BigFppfOver.toScheme B S hS).obj W) := hWaff
+  have : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj W) := hWaff
   have : AlgebraicGeometry.QuasiCompact ((BigFppfOver.toScheme B S hS).map g₀) := inferInstance
   have s' : IsPullback (yoneda.map (pullback.fst g₀ f)) (yoneda.map (pullback.snd g₀ f))
       (w ≫ g) (yoneda.map f) := hg₀ ▸ (IsPullback.of_hasPullback g₀ f).map yoneda
@@ -517,7 +519,7 @@ private lemma schemeTheoreticImageSubfunctor_preimage_of_chart_square
     {T U : BigFppfOver B S hS} (a : yoneda.obj T ⟶ X) (b : yoneda.obj U ⟶ Y) (k : T ⟶ U)
     (ha : IsEtale B S hS a) (hb : IsEtale B S hS b)
     (hcomm : yoneda.map k ≫ b = a ≫ f)
-    [IsAffine ((BigFppfOver.toScheme B S hS).obj U)]
+    [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj U)]
     [AlgebraicGeometry.Flat ((BigFppfOver.toScheme B S hS).map k)] :
     (schemeTheoreticImageSubfunctor B S hS (pullback.snd g f)).preimage a =
       ((schemeTheoreticImageSubfunctor B S hS g).preimage f).preimage a := by
@@ -586,10 +588,10 @@ theorem schemeTheoreticImageSubfunctor_pullback_snd_of_isFlat_of_isQuasiCompact'
           p.1.val ≤ (BigFppfOver.toScheme B S hS).map k ⁻¹ᵁ p.2.val})
       (fun d => d.val.1) ?_ ?_
     · refine top_le_iff.mp fun x _ => ?_
-      obtain ⟨W, hW, hxW, -⟩ := exists_isAffineOpen_mem_and_subset
+      obtain ⟨W, hW, hxW, -⟩ := AlgebraicGeometry.exists_isAffineOpen_mem_and_subset
         (show (BigFppfOver.toScheme B S hS).map k x ∈
           (⊤ : ((BigFppfOver.toScheme B S hS).obj U).Opens) from trivial)
-      obtain ⟨L, hL, hxL, hLW⟩ := exists_isAffineOpen_mem_and_subset
+      obtain ⟨L, hL, hxL, hLW⟩ := AlgebraicGeometry.exists_isAffineOpen_mem_and_subset
         (show x ∈ (BigFppfOver.toScheme B S hS).map k ⁻¹ᵁ W from hxW)
       exact TopologicalSpace.Opens.mem_iSup.mpr ⟨⟨⟨⟨L, hL⟩, ⟨W, hW⟩⟩, hLW⟩, hxL⟩
     · intro d
@@ -604,7 +606,7 @@ theorem schemeTheoreticImageSubfunctor_pullback_snd_of_isFlat_of_isQuasiCompact'
             (siteOpenObjectι B S hS T d.val.1.val ≫ k)).base ⊆
           Set.range ((BigFppfOver.toScheme B S hS).map
             (siteOpenObjectι B S hS U d.val.2.val)).base := by
-        rw [hj, Scheme.Opens.range_ι]
+        rw [hj, AlgebraicGeometry.Scheme.Opens.range_ι]
         rintro _ ⟨z, rfl⟩
         change ((BigFppfOver.toScheme B S hS).map
           (siteOpenObjectι B S hS T d.val.1.val ≫ k)).base z ∈ d.val.2.val
@@ -622,7 +624,7 @@ theorem schemeTheoreticImageSubfunctor_pullback_snd_of_isFlat_of_isQuasiCompact'
           Category.assoc, ← hcomm]
       have : AlgebraicGeometry.Flat ((BigFppfOver.toScheme B S hS).map l) :=
         hf _ _ _ _ l hai hbj hc
-      have : IsAffine ((BigFppfOver.toScheme B S hS).obj
+      have : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj
         (siteOpenObject B S hS U d.val.2.val)) := d.val.2.property
       exact schemeTheoreticImageSubfunctor_preimage_of_chart_square B S hS hX hY hV f g hg
         (yoneda.map (siteOpenObjectι B S hS T d.val.1.val) ≫ a)
@@ -650,3 +652,4 @@ theorem schemeTheoreticImageSubfunctor_pullback_snd_of_isFlat_of_isQuasiCompact
 end AlgebraicGeometry.Space
 
 end
+end Stacks

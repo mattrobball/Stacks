@@ -60,13 +60,13 @@ as a sheaf of rings through `AlgebraicGeometry.RingedSite.ringSheaf`.
 -/
 
 attribute [local instance high]
-  CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
-  CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
+  Stacks.CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
+  Stacks.CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
 
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits Opposite CategoryTheory.Abelian
-open StacksDraft.UnboundedLeftDerivedFunctor
+open _root_.Stacks.StacksDraft.UnboundedLeftDerivedFunctor
 
 universe u
 
@@ -195,8 +195,8 @@ omit [f.IsCocontinuous J K] in
 /-- **The generators `j_{U!} O_U` are `Ext`-acyclic for `g_! ⊣ g^{-1}`**: `Ext^n_{O_C}(j_{U!} O_U,
 g^{-1} I) = 0` for every injective `O_D`-module `I` and every `n ≥ 1`. -/
 theorem extAcyclic_extensionByZeroUnit (U : C) :
-    (adjunctionModules J K f
-      (Stacks.SheafOfModules.Tensor.ringSheaf (targetRingedSite K O).O)).extAcyclic
+    (CategoryTheory.Adjunction.extAcyclic (adjunctionModules J K f
+      (Stacks.SheafOfModules.Tensor.ringSheaf (targetRingedSite K O).O)))
       (extensionByZeroUnit (inverseImageRing J K f
         (Stacks.SheafOfModules.Tensor.ringSheaf (targetRingedSite K O).O)) U) :=
   fun I _ n hn => Stacks.Cohomology.subsingleton_ext_of_iso
@@ -221,13 +221,13 @@ theorem lowerShriekModules_acyclic (a : ℤ)
       (idRingMap J K f
         (Stacks.SheafOfModules.Tensor.ringSheaf (targetRingedSite K O).O))).mapHomologicalComplex
         (ComplexShape.up ℤ)).obj L).Acyclic := by
-  refine (adjunctionModules J K f
-    (Stacks.SheafOfModules.Tensor.ringSheaf (targetRingedSite K O).O)).map_acyclic_of_extAcyclic
+  refine (CategoryTheory.Adjunction.map_acyclic_of_extAcyclic (adjunctionModules J K f
+    (Stacks.SheafOfModules.Tensor.ringSheaf (targetRingedSite K O).O)))
     L a hLac fun n => ?_
   obtain ⟨ι, U, ⟨e⟩⟩ := hLP n
-  exact (adjunctionModules J K f _).extAcyclic_of_iso e
-    ((adjunctionModules J K f _).extAcyclic_coproduct _
-      fun i => extAcyclic_extensionByZeroUnit J K f O (U i))
+  exact (CategoryTheory.Adjunction.extAcyclic_of_iso (adjunctionModules J K f _) e
+    ((CategoryTheory.Adjunction.extAcyclic_coproduct (adjunctionModules J K f _) _)
+      fun i => extAcyclic_extensionByZeroUnit J K f O (U i)))
 
 omit [Stacks.Sites.PreservesCoveringPullbacks J f] in
 /-- The class of direct sums of the `j_{U!} O_U` is closed under isomorphisms. -/

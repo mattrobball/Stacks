@@ -49,6 +49,7 @@ degree `+1`, and the relation `d^{i+1} ∘ d^i = 0`.
 
 @[expose] public section
 
+namespace Stacks
 namespace EtaDecalage
 
 open Eta
@@ -302,3 +303,4 @@ theorem etaFetaG_eq_etaFG_cochainComplex (hdd : ∀ i, (d (i + 1)).comp (d i) = 
   exact etaFetaG_eq_etaFG hdd
 
 end EtaDecalage
+end Stacks

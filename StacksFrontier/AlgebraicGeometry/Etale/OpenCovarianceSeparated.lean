@@ -43,19 +43,21 @@ there, which is `AlgebraicGeometry.SmallEtale.covarianceTargetOpenMap_restrict_i
 * [Stacks Project, Tag 0F53](https://stacks.math.columbia.edu/tag/0F53)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u v
 
 namespace AlgebraicGeometry.SmallEtale
+open scoped _root_.AlgebraicGeometry
 
 section Generator
 
 variable (B : BigEtaleSite.{u}) {X Y : B.Scheme} (f : X ⟶ Y)
-  [IsSeparated (B.inclusion.map f)] [LocallyOfFiniteType (B.inclusion.map f)]
-  [LocallyQuasiFinite (B.inclusion.map f)]
+  [AlgebraicGeometry.IsSeparated (B.inclusion.map f)] [AlgebraicGeometry.LocallyOfFiniteType (B.inclusion.map f)]
+  [AlgebraicGeometry.LocallyQuasiFinite (B.inclusion.map f)]
   (F : Sheaf (SmallEtale.topology B X.obj X.property) AddCommGrpCat.{max (u + 1) v})
 
 /-- For a separated morphism the comparison of Stacks 0F6N carries the colimit generator of an
@@ -79,12 +81,12 @@ section Separated
 attribute [local instance] isSeparated_openImmersion_comp
 
 variable (B : BigEtaleSite.{u}) {X' X Y : B.Scheme} (j : X' ⟶ X) (f : X ⟶ Y)
-  [IsOpenImmersion (B.inclusion.map j)] [IsSeparated (B.inclusion.map f)]
-  [LocallyOfFiniteType (B.inclusion.map f)] [LocallyQuasiFinite (B.inclusion.map f)]
+  [AlgebraicGeometry.IsOpenImmersion (B.inclusion.map j)] [AlgebraicGeometry.IsSeparated (B.inclusion.map f)]
+  [AlgebraicGeometry.LocallyOfFiniteType (B.inclusion.map f)] [AlgebraicGeometry.LocallyQuasiFinite (B.inclusion.map f)]
   (F : Sheaf (SmallEtale.topology B X.obj X.property) AddCommGrpCat.{max (u + 1) v})
 
-omit [IsSeparated (B.inclusion.map f)] [LocallyOfFiniteType (B.inclusion.map f)]
-  [LocallyQuasiFinite (B.inclusion.map f)] in
+omit [AlgebraicGeometry.IsSeparated (B.inclusion.map f)] [AlgebraicGeometry.LocallyOfFiniteType (B.inclusion.map f)]
+  [AlgebraicGeometry.LocallyQuasiFinite (B.inclusion.map f)] in
 /-- The natural transformation of base changes along `j` is the comparison of iterated base
 change followed by the counit of the post-composition adjunction. -/
 public theorem openBaseChangeMap_app (V : SmallEtale B Y.obj Y.property) :
@@ -94,7 +96,7 @@ public theorem openBaseChangeMap_app (V : SmallEtale B Y.obj Y.property) :
         (openPostcomposeAdjunction B j).counit.app (baseChange B f V) := by
   simp [openBaseChangeMap]
 
-omit [LocallyOfFiniteType (B.inclusion.map f)] [LocallyQuasiFinite (B.inclusion.map f)] in
+omit [AlgebraicGeometry.LocallyOfFiniteType (B.inclusion.map f)] [AlgebraicGeometry.LocallyQuasiFinite (B.inclusion.map f)] in
 /-- A section of `F` on `X_V` supported on the image of an eligible support of `j ≫ f` whose
 restriction to `X'_V` is the extension by zero of a supported section is the extension by zero
 on `X_V` of that section read on the whole source. -/
@@ -194,7 +196,7 @@ public theorem eq_finiteSupportExtension_of_unit_eq (V : SmallEtale B Y.obj Y.pr
     (covarianceTargetOpenMap_restrict_injective B j f F V E (imageFiniteSupport B j f V E)
       (imageFiniteSupport_coe B j f V E) (a₁ := ⟨_, hmem⟩) hcomp)
 
-omit [LocallyQuasiFinite (B.inclusion.map f)] in
+omit [AlgebraicGeometry.LocallyQuasiFinite (B.inclusion.map f)] in
 /-- The extension by zero of Stacks 0F53 of the section of `(j ≫ f)_!(F|_{X'})` attached to a
 section supported on an eligible support is the extension by zero on `X_V` of that section read
 on the whole source. -/
@@ -225,7 +227,7 @@ public theorem openInclusionShriekMap_finiteSupportExtension
           ((smallEtaleBaseChange_compIso B X' X Y j f).val.inv.app V)).base
         (((SmallEtale.toScheme B X'.obj X'.property).map
           ((smallEtaleBaseChange_compIso B X' X Y j f).val.hom.app V)).base y) = y := by
-    rw [← Scheme.Hom.comp_apply, ← Functor.map_comp,
+    rw [← AlgebraicGeometry.Scheme.Hom.comp_apply, ← Functor.map_comp,
       (smallEtaleBaseChange_compIso B X' X Y j f).val.hom_inv_id_app V,
       CategoryTheory.Functor.map_id]
     rfl
@@ -248,7 +250,7 @@ public theorem openInclusionShriekMap_finiteSupportExtension
       hs'supp ((supportSection_map B X'.obj X'.property
         ((openRestriction.{u, v} B j).obj F) _ _
         ((smallEtaleBaseChange_compIso B X' X Y j f).val.hom.app V) _).subset hy), ?_⟩
-    rw [hobc, Scheme.Hom.comp_apply]
+    rw [hobc, AlgebraicGeometry.Scheme.Hom.comp_apply]
     exact congrArg _ (hcancel y)
   refine eq_finiteSupportExtension_of_unit_eq B j f F V E a _ hsubset ?_
   rw [← hx]
@@ -291,3 +293,4 @@ end Separated
 end AlgebraicGeometry.SmallEtale
 
 end
+end Stacks

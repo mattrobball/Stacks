@@ -53,20 +53,20 @@ variable
 
 /-- `Spec k` as an object of the category of correspondences of degree zero. -/
 abbrev pointDegreeZero (k : Type u) [Field k] :
-    GradedCategory.DegreeZero ℚ (CorrespondenceCategory k) :=
+    CategoryTheory.GradedCategory.DegreeZero ℚ (CorrespondenceCategory k) :=
   GradedCompositionData.Obj.mk (𝟙_ ((SmoothProjectiveScheme k).FullSubcategory))
 
 /-- `b = [Γ_x] : P¹_k ⟶ Spec k`, the graph of the rational point. -/
 def projectiveLinePointGraph :
     ChowMotiveCat.projectiveLineDegreeZero k ⟶ pointDegreeZero k :=
-  GradedCategory.DegreeZero.homMk
+  CategoryTheory.GradedCategory.DegreeZero.homMk
     ((canonicalGraphFunctor k).map (ChowMotiveCat.projectiveLinePoint x hx).op)
     (graphHom_mem_grade _)
 
 /-- `a = [Γ_{P¹ → Spec k}] : Spec k ⟶ P¹_k`, the graph of the structure morphism. -/
 def projectiveLineStructureGraph (k : Type u) [Field k] :
     pointDegreeZero k ⟶ ChowMotiveCat.projectiveLineDegreeZero k :=
-  GradedCategory.DegreeZero.homMk
+  CategoryTheory.GradedCategory.DegreeZero.homMk
     ((canonicalGraphFunctor k).map (ChowMotiveCat.toTensorUnit (projectiveLineObj k)).op)
     (graphHom_mem_grade _)
 
@@ -74,7 +74,7 @@ def projectiveLineStructureGraph (k : Type u) [Field k] :
 `P¹_k` of degree zero. -/
 def projectiveLinePointFibreDegreeZero :
     ChowMotiveCat.projectiveLineDegreeZero k ⟶ ChowMotiveCat.projectiveLineDegreeZero k :=
-  GradedCategory.DegreeZero.homMk ((canonicalGraphFunctor k).map
+  CategoryTheory.GradedCategory.DegreeZero.homMk ((canonicalGraphFunctor k).map
       (ChowMotiveCat.toTensorUnit (projectiveLineObj k) ≫
         ChowMotiveCat.projectiveLinePoint x hx).op)
     (graphHom_mem_grade _)
@@ -82,8 +82,8 @@ def projectiveLinePointFibreDegreeZero :
 /-- `b ∘ a = 1` (proof of Stacks 0FGD). -/
 theorem projectiveLineStructureGraph_comp_pointGraph :
     projectiveLineStructureGraph k ≫ projectiveLinePointGraph x hx = 𝟙 (pointDegreeZero k) := by
-  apply GradedCategory.DegreeZero.hom_ext
-  rw [GradedCategory.DegreeZero.comp_val, GradedCategory.DegreeZero.id_val]
+  apply CategoryTheory.GradedCategory.DegreeZero.hom_ext
+  rw [CategoryTheory.GradedCategory.DegreeZero.comp_val, CategoryTheory.GradedCategory.DegreeZero.id_val]
   change (canonicalGraphFunctor k).map _ ≫ (canonicalGraphFunctor k).map _ = _
   rw [← Functor.map_comp, ← op_comp, ChowMotiveCat.comp_toTensorUnit, op_id,
     CategoryTheory.Functor.map_id]
@@ -93,8 +93,8 @@ theorem projectiveLineStructureGraph_comp_pointGraph :
 theorem projectiveLinePointGraph_comp_structureGraph :
     projectiveLinePointGraph x hx ≫ projectiveLineStructureGraph k =
       projectiveLinePointFibreDegreeZero x hx := by
-  apply GradedCategory.DegreeZero.hom_ext
-  rw [GradedCategory.DegreeZero.comp_val]
+  apply CategoryTheory.GradedCategory.DegreeZero.hom_ext
+  rw [CategoryTheory.GradedCategory.DegreeZero.comp_val]
   change (canonicalGraphFunctor k).map _ ≫ (canonicalGraphFunctor k).map _ = _
   rw [← Functor.map_comp, ← op_comp]
   rfl
@@ -104,9 +104,9 @@ theorem projectiveLinePointFibre_add_fibrePoint :
     projectiveLinePointFibreDegreeZero x hx +
         ChowMotiveCat.projectiveLineFibrePointDegreeZero x hx =
       𝟙 (ChowMotiveCat.projectiveLineDegreeZero k) := by
-  apply GradedCategory.DegreeZero.hom_ext
-  rw [GradedCategory.DegreeZero.add_val, GradedCategory.DegreeZero.id_val]
-  have h₀ : GradedCategory.DegreeZero.val (projectiveLinePointFibreDegreeZero x hx) =
+  apply CategoryTheory.GradedCategory.DegreeZero.hom_ext
+  rw [CategoryTheory.GradedCategory.DegreeZero.add_val, CategoryTheory.GradedCategory.DegreeZero.id_val]
+  have h₀ : CategoryTheory.GradedCategory.DegreeZero.val (projectiveLinePointFibreDegreeZero x hx) =
       projectiveLinePointFibreHom x hx := by
     rw [projectiveLinePointFibreHom,
       ChowMotiveCat.projectiveLinePointFibreCorr_eq_constantGraphCorr]
@@ -225,7 +225,7 @@ theorem exists_isInvertible_image_corrFunctor_map_projectiveLineFibrePoint :
       (e : (corrFunctor hA hB hC).obj (ChowMotiveCat.projectiveLineDegreeZero k) ⟶ U),
       i ≫ e = 𝟙 U ∧
         e ≫ i = (corrFunctor hA hB hC).map (ChowMotiveCat.projectiveLineFibrePointDegreeZero x hx) ∧
-        IsInvertible U := by
+        CategoryTheory.MonoidalCategory.IsInvertible U := by
   refine ⟨fibrePointImage hA hB hC x hx,
     fun n ↦ ModuleCat.ofHom (LinearMap.ker (pointRestrict hA hB hC x hx n)).subtype,
     fun n ↦ ModuleCat.ofHom (LinearMap.codRestrict (LinearMap.ker (pointRestrict hA hB hC x hx n))

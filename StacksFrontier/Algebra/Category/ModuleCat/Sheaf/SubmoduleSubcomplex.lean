@@ -61,6 +61,7 @@ restricted differential.
 * [Stacks Project, Tag 01AP](https://stacks.math.columbia.edu/tag/01AP)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
 universe w v v₁ u₁ u
@@ -68,6 +69,7 @@ universe w v v₁ u₁ u
 open CategoryTheory Opposite
 
 namespace SheafOfModules.Submodule
+open scoped _root_.SheafOfModules _root_.SheafOfModules.Submodule
 
 variable {C : Type u₁} [Category.{v₁} C] {J : GrothendieckTopology C} {R : Sheaf J RingCat.{u}}
   {ι : Type w} {c : ComplexShape ι} {K : HomologicalComplex (SheafOfModules.{v} R) c}
@@ -78,7 +80,7 @@ variable {C : Type u₁} [Category.{v₁} C] {J : GrothendieckTopology C} {R : S
 /-- **The differential of the subcomplex**: the differential of `K` restricted to the
 submodules, available because a local section of `N i` is carried into `N j`. -/
 def subcomplexD (i j : ι) : (N i).toSheafOfModules ⟶ (N j).toSheafOfModules :=
-  (N j).factorThru ((N i).ι ≫ K.d i j) fun U x ↦ hN i j U x.val x.property
+  (factorThru (N j) ((N i).ι ≫ K.d i j)) fun U x ↦ hN i j U x.val x.property
 
 /-- **The restricted differential is the differential of `K`**: composing it with the inclusion
 of `N j` gives the inclusion of `N i` followed by the differential of `K`. Since the inclusion
@@ -86,13 +88,13 @@ is a monomorphism this determines it. -/
 @[reassoc (attr := simp)]
 theorem subcomplexD_ι (i j : ι) :
     subcomplexD N hN i j ≫ (N j).ι = (N i).ι ≫ K.d i j :=
-  (N j).factorThru_ι _ _
+  (factorThru_ι (N j) _ _)
 
 /-- Any morphism `N i ⟶ N j` whose composite with the inclusion is the differential of `K` is
 the restricted differential. -/
 theorem eq_subcomplexD (i j : ι) (g : (N i).toSheafOfModules ⟶ (N j).toSheafOfModules)
     (hg : g ≫ (N j).ι = (N i).ι ≫ K.d i j) : g = subcomplexD N hN i j :=
-  (N j).eq_factorThru _ _ g hg
+  (eq_factorThru (N j) _ _ g hg)
 
 /-- **The subcomplex of `K` cut out by a family of submodules stable under the differential**:
 its degree-`i` term is `N i` and its differential is the restriction of the differential of
@@ -131,3 +133,4 @@ instance mono_subcomplexι_f (i : ι) : Mono ((subcomplexι N hN).f i) :=
 end SheafOfModules.Submodule
 
 end
+end Stacks

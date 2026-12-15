@@ -56,10 +56,11 @@ site.
 * [Stacks Project, Tag 08M9](https://stacks.math.columbia.edu/tag/08M9)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
-open AlgebraicGeometry (RingedSite RingedToposHom)
+open _root_.CategoryTheory CategoryTheory.Limits
+open _root_.Stacks.AlgebraicGeometry (RingedSite RingedToposHom)
 open Stacks.Sheaves.ToposPushforward (pushforwardCommRingFunctor pushforwardModuleFunctor)
 open Stacks.Sheaves.RingedToposModules.RingedToposHom (pullbackModules)
 
@@ -307,3 +308,4 @@ end FlatThickeningComplexSituation
 end Deformation.ToposThickening
 
 end
+end Stacks

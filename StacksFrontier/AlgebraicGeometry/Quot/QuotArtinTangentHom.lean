@@ -18,24 +18,26 @@ This is the finiteness input of the tangent spaces of `Quot_{F/X/S}` (Remark 0CZ
 there `𝒦` is the kernel and `𝒢` the quotient of a point of `Quot` over a field.
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.isEquivalence_siteChangeModules
 attribute [local instance] AlgebraicGeometry.Space.modulePushforward_additive
 attribute [local instance 10000] AlgebraicGeometry.Space.modules_abelian
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite Abelian
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.Opposite _root_.CategoryTheory.Abelian
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] pointTopology
 
 /-- If a closed subspace is cut out by the annihilator ideal of `G`, its defining ideal
 annihilates `G`. -/
 private theorem isPowAnnihilated_one_of_definingIdealSheaf_eq_annihilatorIdealSheaf
-    (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S) {X : AlgebraicSpaces B S hS}
+    (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S) {X : AlgebraicSpaces B S hS}
     (G : Modules.{u, u} B S hS X.obj X.property) (Z : ClosedSubspaces B S hS X.obj)
     (hZ : definingIdealSheaf B S hS X Z = annihilatorIdealSheaf B S hS X G) :
     IsPowAnnihilated B S hS X.obj X.property (definingIdealSheaf B S hS X Z) 1 G := by
@@ -49,26 +51,26 @@ section Field
 
 attribute [local instance] modulesLinear
 
-variable (k : Type u) [Field k] (B : BigFppfSite.{u}) (hk : B.Contains (Spec (.of k)))
-  {X : AlgebraicSpaces B (Spec (.of k)) hk} (f : X ⟶ schemeSpace (baseObject k B hk))
-  (hf : IsLocallyOfFiniteType B (Spec (.of k)) hk f.hom)
+variable (k : Type u) [Field k] (B : BigFppfSite.{u}) (hk : B.Contains (AlgebraicGeometry.Spec (.of k)))
+  {X : AlgebraicSpaces B (AlgebraicGeometry.Spec (.of k)) hk} (f : X ⟶ schemeSpace (baseObject k B hk))
+  (hf : IsLocallyOfFiniteType B (AlgebraicGeometry.Spec (.of k)) hk f.hom)
 
 /-- Finite-dimensionality of `Hom(i^*K, G')` passes along the adjunction `i^* ⊣ i_*` to
 `Hom(K, G)` for `G ≅ i_*G'`. -/
 private theorem finiteDimensional_hom_of_moduleFinite_modulePullback
-    {Z : AlgebraicSpaces B (Spec (.of k)) hk} (i : Z ⟶ X)
-    (K G : Modules.{u, u} B (Spec (.of k)) hk X.obj X.property)
-    (G' : Modules.{u, u} B (Spec (.of k)) hk Z.obj Z.property)
-    (eG : (modulePushforward B (Spec (.of k)) hk i).obj G' ≅ G)
-    [Module.Finite k ((modulePullback B (Spec (.of k)) hk i).obj K ⟶ G')] :
+    {Z : AlgebraicSpaces B (AlgebraicGeometry.Spec (.of k)) hk} (i : Z ⟶ X)
+    (K G : Modules.{u, u} B (AlgebraicGeometry.Spec (.of k)) hk X.obj X.property)
+    (G' : Modules.{u, u} B (AlgebraicGeometry.Spec (.of k)) hk Z.obj Z.property)
+    (eG : (modulePushforward B (AlgebraicGeometry.Spec (.of k)) hk i).obj G' ≅ G)
+    [Module.Finite k ((modulePullback B (AlgebraicGeometry.Spec (.of k)) hk i).obj K ⟶ G')] :
     FiniteDimensional k (K ⟶ G) := by
-  let L := modulePushforward B (Spec (.of k)) hk i
-  have : PreservesFiniteLimits L := preservesFiniteLimits_modulePushforward B (Spec (.of k)) hk i
+  let L := modulePushforward B (AlgebraicGeometry.Spec (.of k)) hk i
+  have : PreservesFiniteLimits L := preservesFiniteLimits_modulePushforward B (AlgebraicGeometry.Spec (.of k)) hk i
   have : L.Additive := Functor.additive_of_preserves_binary_products L
   have : L.Linear k := Stacks.SheafOfModules.linear_of_map_globalSmul _ _ L
     fun a M => modulePushforward_map_globalSmul_baseRingHom k B hk i M a
-  let adj := modulePullbackAdjunction B (Spec (.of k)) hk i
-  let φ : ((modulePullback B (Spec (.of k)) hk i).obj K ⟶ G') →ₗ[k] (K ⟶ L.obj G') :=
+  let adj := modulePullbackAdjunction B (AlgebraicGeometry.Spec (.of k)) hk i
+  let φ : ((modulePullback B (AlgebraicGeometry.Spec (.of k)) hk i).obj K ⟶ G') →ₗ[k] (K ⟶ L.obj G') :=
     { toFun := fun a => adj.homEquiv _ _ a
       map_add' := fun a b => by
         simp only [Adjunction.homEquiv_unit, Functor.map_add, Preadditive.comp_add]
@@ -86,75 +88,75 @@ private theorem finiteDimensional_hom_of_moduleFinite_modulePullback
 /-- **Morphisms from a coherent module into a coherent module with proper support over a field
 form a finite-dimensional vector space.** -/
 theorem finiteDimensional_hom_of_hasProperSupport
-    (K G : Modules.{u, u} B (Spec (.of k)) hk X.obj X.property)
-    (hK : IsCoherent B (Spec (.of k)) hk X.obj X.property K) (hG : IsCoherent B (Spec (.of k)) hk
+    (K G : Modules.{u, u} B (AlgebraicGeometry.Spec (.of k)) hk X.obj X.property)
+    (hK : IsCoherent B (AlgebraicGeometry.Spec (.of k)) hk X.obj X.property K) (hG : IsCoherent B (AlgebraicGeometry.Spec (.of k)) hk
         X.obj X.property G)
-    (hsupp : HasProperSupport B (Spec (.of k)) hk X.property
+    (hsupp : HasProperSupport B (AlgebraicGeometry.Spec (.of k)) hk X.property
         (schemeSpace (baseObject k B hk)).property f.hom hf
       ((SheafOfModules.toSheaf _).obj G)) :
     FiniteDimensional k (K ⟶ G) := by
   let := C1573.fact_isLocallyNoetherian_of_baseObject X f hf
-  have hGqc : G.IsQuasicoherentOnSite := hG.toIsQuasicoherentOnSite
+  have hGqc : (SheafOfModules.IsQuasicoherentOnSite G) := hG.toIsQuasicoherentOnSite
   have := hG.toIsCoherentOnSite
-  have hft := isFiniteTypeOnSite_of_isCoherentOnSite B (Spec (.of k)) hk X G
-  obtain ⟨hZ₁, hid⟩ := exists_isClosedSubspace_schemeTheoreticSupport B (Spec (.of k)) hk X G hGqc
+  have hft := isFiniteTypeOnSite_of_isCoherentOnSite B (AlgebraicGeometry.Spec (.of k)) hk X G
+  obtain ⟨hZ₁, hid⟩ := exists_isClosedSubspace_schemeTheoreticSupport B (AlgebraicGeometry.Spec (.of k)) hk X G hGqc
     (Stacks.SheafOfModules.presheaf_isFiniteType_of_isFiniteTypeOnSite G hft)
-  let Z₁ : ClosedSubspaces B (Spec (.of k)) hk X.obj :=
-    ⟨schemeTheoreticSupport B (Spec (.of k)) hk X G, hZ₁⟩
-  let 𝓚 := definingIdealSheaf B (Spec (.of k)) hk X Z₁
-  have hKqc := isQuasicoherentOnSite_definingIdealSheaf B (Spec (.of k)) hk X Z₁
-  obtain ⟨Z₂, hZ₂⟩ := exists_definingIdealSheaf_eq_of_isQuasicoherentOnSite B (Spec (.of k)) hk X
-    _ (isQuasicoherentOnSite_idealPowerMultiple B (Spec (.of k)) hk X.obj X.property 𝓚
-      (SheafOfModules.unit _) (SheafOfModules.isQuasicoherentOnSite_unit _) hKqc 2)
-  let i := closedSubspaceInclusion B (Spec (.of k)) hk X Z₂
-  have hi : IsClosedImmersion B (Spec (.of k)) hk i.hom := Z₂.property.2
-  have hker : SheafOfModules.kerIdeal (structureSharp B (Spec (.of k)) hk i) =
-      idealPowerMultiple B (Spec (.of k)) hk X.obj X.property 𝓚 2 (SheafOfModules.unit _) :=
-    (C1573.kerIdeal_structureSharp_ι B (Spec (.of k)) hk X Z₂).trans hZ₂
+  let Z₁ : ClosedSubspaces B (AlgebraicGeometry.Spec (.of k)) hk X.obj :=
+    ⟨schemeTheoreticSupport B (AlgebraicGeometry.Spec (.of k)) hk X G, hZ₁⟩
+  let 𝓚 := definingIdealSheaf B (AlgebraicGeometry.Spec (.of k)) hk X Z₁
+  have hKqc := isQuasicoherentOnSite_definingIdealSheaf B (AlgebraicGeometry.Spec (.of k)) hk X Z₁
+  obtain ⟨Z₂, hZ₂⟩ := exists_definingIdealSheaf_eq_of_isQuasicoherentOnSite B (AlgebraicGeometry.Spec (.of k)) hk X
+    _ (isQuasicoherentOnSite_idealPowerMultiple B (AlgebraicGeometry.Spec (.of k)) hk X.obj X.property 𝓚
+      (SheafOfModules.unit _) (Root.SheafOfModules.isQuasicoherentOnSite_unit _) hKqc 2)
+  let i := closedSubspaceInclusion B (AlgebraicGeometry.Spec (.of k)) hk X Z₂
+  have hi : IsClosedImmersion B (AlgebraicGeometry.Spec (.of k)) hk i.hom := Z₂.property.2
+  have hker : SheafOfModules.kerIdeal (structureSharp B (AlgebraicGeometry.Spec (.of k)) hk i) =
+      idealPowerMultiple B (AlgebraicGeometry.Spec (.of k)) hk X.obj X.property 𝓚 2 (SheafOfModules.unit _) :=
+    (C1573.kerIdeal_structureSharp_ι B (AlgebraicGeometry.Spec (.of k)) hk X Z₂).trans hZ₂
   -- the closed subspace `Z₂` is proper over the field
   have hpts := C1573.range_pointsMap_ι_subset_of_definingIdealSheaf_eq_idealPowerMultiple B
-    (Spec (.of k)) hk X Z₁ Z₂ 2 hZ₂
-  have hsuppeq := supportOfSheaf_eq_range_pointsMap_schemeTheoreticSupport B (Spec (.of k)) hk X G
+    (AlgebraicGeometry.Spec (.of k)) hk X Z₁ Z₂ 2 hZ₂
+  have hsuppeq := supportOfSheaf_eq_range_pointsMap_schemeTheoreticSupport B (AlgebraicGeometry.Spec (.of k)) hk X G
     hGqc hft
   obtain ⟨hcl, hprop⟩ := hsupp
-  have hZ₂cl := isClosed_range_pointsMap_of_isClosedImmersion B (Spec (.of k)) hk X.property
+  have hZ₂cl := isClosed_range_pointsMap_of_isClosedImmersion B (AlgebraicGeometry.Spec (.of k)) hk X.property
     Z₂.val.ι hi
-  have hprop₂ := isProperOver_of_subset B (Spec (.of k)) hk X.property
+  have hprop₂ := isProperOver_of_subset B (AlgebraicGeometry.Spec (.of k)) hk X.property
     (schemeSpace (baseObject k B hk)).property
     f.hom hf _ _ hZ₂cl hcl (hpts.trans (by rw [hsuppeq])) hprop
-  have hproper : IsProper B (Spec (.of k)) hk (Z₂.val.ι ≫ f.hom) :=
-    (exists_isProper_closedSubspace_iff_forall B (Spec (.of k)) hk X.property
+  have hproper : IsProper B (AlgebraicGeometry.Spec (.of k)) hk (Z₂.val.ι ≫ f.hom) :=
+    (exists_isProper_closedSubspace_iff_forall B (AlgebraicGeometry.Spec (.of k)) hk X.property
       (schemeSpace (baseObject k B hk)).property f.hom hf _ hZ₂cl).1
-      ((isProper_reducedClosedSubspace_iff_exists B (Spec (.of k)) hk X.property
+      ((isProper_reducedClosedSubspace_iff_exists B (AlgebraicGeometry.Spec (.of k)) hk X.property
         (schemeSpace (baseObject k B hk)).property f.hom hf _ hZ₂cl).1
             hprop₂) Z₂.val Z₂.property rfl
-  have hG₂ : IsPowAnnihilated B (Spec (.of k)) hk X.obj X.property 𝓚 2 G := fun U r hr x =>
-    isPowAnnihilated_one_of_definingIdealSheaf_eq_annihilatorIdealSheaf B (Spec (.of k)) hk G Z₁
+  have hG₂ : IsPowAnnihilated B (AlgebraicGeometry.Spec (.of k)) hk X.obj X.property 𝓚 2 G := fun U r hr x =>
+    isPowAnnihilated_one_of_definingIdealSheaf_eq_annihilatorIdealSheaf B (AlgebraicGeometry.Spec (.of k)) hk G Z₁
       hid U r (Ideal.pow_le_pow_right (by norm_num) hr) x
   obtain ⟨G', hG'qc, ⟨eG⟩⟩ := isQuasicoherentEssImagePushforward_of_isClosedImmersion B
-    (Spec (.of k)) hk X i hi G hGqc
+    (AlgebraicGeometry.Spec (.of k)) hk X i hi G hGqc
       (C1573.annihilatedByKerIdeal_of_isPowAnnihilated i 𝓚 2 hker hKqc G hG₂)
-  have hG' := isCoherent_of_modulePushforward_closedSubspace B (Spec (.of k)) hk X
+  have hG' := isCoherent_of_modulePushforward_closedSubspace B (AlgebraicGeometry.Spec (.of k)) hk X
     (Fact.out) G Z₂ G' hG'qc eG
   -- the inverse image of `K` to `Z₂` is coherent
-  have : Fact (HasEtaleLocalProperty B (Spec (.of k)) hk
-      (closedSubspaceToSpace B (Spec (.of k)) hk X Z₂).obj
-      (fun V : Scheme.{u} => IsLocallyNoetherian V)) :=
-    ⟨hasEtaleLocalProperty_isLocallyNoetherian_of_isLocallyOfFiniteType B (Spec (.of k)) hk
+  have : Fact (HasEtaleLocalProperty B (AlgebraicGeometry.Spec (.of k)) hk
+      (closedSubspaceToSpace B (AlgebraicGeometry.Spec (.of k)) hk X Z₂).obj
+      (fun V : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsLocallyNoetherian V)) :=
+    ⟨hasEtaleLocalProperty_isLocallyNoetherian_of_isLocallyOfFiniteType B (AlgebraicGeometry.Spec (.of k)) hk
       Z₂.property.1 X.property Z₂.val.ι
-          (isLocallyOfFiniteType_of_isClosedImmersion B (Spec (.of k)) hk Z₂.val.ι
+          (isLocallyOfFiniteType_of_isClosedImmersion B (AlgebraicGeometry.Spec (.of k)) hk Z₂.val.ι
         Z₂.property.2) Fact.out⟩
-  have hK' : IsCoherent B (Spec (.of k)) hk Z₂.val.toFunctor Z₂.property.1
-      ((modulePullback B (Spec (.of k)) hk i).obj K) :=
-    (isCoherent_iff_isFinitePresentationOnSite B (Spec (.of k)) hk _ _ _).2
-      (isFinitePresentationOnSite_modulePullback B (Spec (.of k)) hk i K
-        ((isCoherent_iff_isFinitePresentationOnSite B (Spec (.of k)) hk X.obj X.property K).1 hK))
+  have hK' : IsCoherent B (AlgebraicGeometry.Spec (.of k)) hk Z₂.val.toFunctor Z₂.property.1
+      ((modulePullback B (AlgebraicGeometry.Spec (.of k)) hk i).obj K) :=
+    (isCoherent_iff_isFinitePresentationOnSite B (AlgebraicGeometry.Spec (.of k)) hk _ _ _).2
+      (isFinitePresentationOnSite_modulePullback B (AlgebraicGeometry.Spec (.of k)) hk i K
+        ((isCoherent_iff_isFinitePresentationOnSite B (AlgebraicGeometry.Spec (.of k)) hk X.obj X.property K).1 hK))
   -- Stacks 0D0T on `Z₂`
-  let : HasExt.{u + 1} (Modules.{u, u} B (Spec (.of k)) hk Z₂.val.toFunctor Z₂.property.1) :=
+  let : HasExt.{u + 1} (Modules.{u, u} B (AlgebraicGeometry.Spec (.of k)) hk Z₂.val.toFunctor Z₂.property.1) :=
     HasExt.standard _
   have hfin₀ := moduleFinite_ext_of_isProper k B hk Z₂.val.toFunctor Z₂.property.1
     (Z₂.val.ι ≫ f.hom) hproper _ G' hK' hG' 0
-  have : Module.Finite k ((modulePullback B (Spec (.of k)) hk i).obj K ⟶ G') :=
+  have : Module.Finite k ((modulePullback B (AlgebraicGeometry.Spec (.of k)) hk i).obj K ⟶ G') :=
     Module.Finite.equiv (Ext.linearEquiv₀ (R := k))
   exact finiteDimensional_hom_of_moduleFinite_modulePullback k B hk i K G G' eG
 
@@ -164,7 +166,7 @@ section SiteChange
 
 attribute [local instance] modulesLinear
 
-variable {k : Type u} [Field k] {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {k : Type u} [Field k] {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-- **Morphisms from a coherent module into a coherent module with support proper over a test
 scheme which is the spectrum of a field form a finite-dimensional vector space**, for the
@@ -175,10 +177,10 @@ base site of Stacks 04SG, as in
 theorem finiteDimensional_hom_of_hasProperSupport_of_toScheme_eq
     (X : AlgebraicSpaces B S hS) {T : BigFppfOver B S hS} (p : X ⟶ schemeSpace T)
     (hp : IsLocallyOfFiniteType B S hS p.hom)
-    (e : (BigFppfOver.toScheme B S hS).obj T = Spec (.of k))
+    (e : (BigFppfOver.toScheme B S hS).obj T = AlgebraicGeometry.Spec (.of k))
     (ψ : k →+* Stacks.Cohomology.SiteModules.GlobalSectionRing
       (Stacks.SheafOfModules.Tensor.ringSheaf (smallEtaleRingedSite B S hS X.obj X.property).O))
-    (hψ : ∀ c, ψ c = targetScalars B S hS p (((Scheme.ΓSpecIso (.of k)).inv ≫
+    (hψ : ∀ c, ψ c = targetScalars B S hS p (((AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).inv ≫
       (eqToHom e).appTop).hom c))
     (K G : Modules.{u, u} B S hS X.obj X.property) (hK : IsCoherent B S hS X.obj X.property K)
     (hG : IsCoherent B S hS X.obj X.property G)
@@ -187,21 +189,21 @@ theorem finiteDimensional_hom_of_hasProperSupport_of_toScheme_eq
     letI := Stacks.SheafOfModules.linearOver _ ψ
     FiniteDimensional k (K ⟶ G) := by
   obtain ⟨⟨Tk, hTk⟩, ⟨⟨⟩⟩, h⟩ := T
-  change Tk = Spec (.of k) at e
+  change Tk = AlgebraicGeometry.Spec (.of k) at e
   subst e
-  have hψ' : ∀ c, ψ c = targetScalars B S hS p ((Scheme.ΓSpecIso (.of k)).inv c) := fun c =>
+  have hψ' : ∀ c, ψ c = targetScalars B S hS p ((AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).inv c) := fun c =>
     (hψ c).trans <| by
       rw [eqToHom_refl]
       rfl
   let π : X ⟶ schemeSpace (Over.mk (show B.obj hTk ⟶ B.obj hS from h)) := p
-  have : Fact (HasEtaleLocalProperty B S hS X.obj (fun V : Scheme.{u} => IsLocallyNoetherian V)) :=
+  have : Fact (HasEtaleLocalProperty B S hS X.obj (fun V : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsLocallyNoetherian V)) :=
     ⟨hasEtaleLocalProperty_isLocallyNoetherian_of_toScheme_eq X p hp rfl⟩
   let f' := siteChangeStructure X π
   have hf' := (isLocallyOfFiniteType_siteChangeStructure_iff X π).2 hp
   let Ψ := siteChangeModules B X π
   have hKc' := (isCoherent_siteChangeModules_iff X π K).2 hK
   have hGc' := (isCoherent_siteChangeModules_iff X π G).2 hG
-  have hqc : G.IsQuasicoherentOnSite := hG.toIsQuasicoherentOnSite
+  have hqc : (SheafOfModules.IsQuasicoherentOnSite G) := hG.toIsQuasicoherentOnSite
   have := hG.toIsCoherentOnSite
   have hft := isFiniteTypeOnSite_of_isCoherentOnSite B S hS X G
   have hsupp' := (hasProperSupport_siteChangeModules_iff X π hp G hqc hft).2 hsupp
@@ -212,7 +214,7 @@ theorem finiteDimensional_hom_of_hasProperSupport_of_toScheme_eq
   have : Ψ.Linear k := Stacks.SheafOfModules.linear_of_map_globalSmul ψ
     (baseRingHom k B hTk (siteChangeSpace B X π).obj
         (siteChangeSpace B X π).property) Ψ fun c M => by
-      rw [show ψ c = targetScalars B S hS π ((Scheme.ΓSpecIso (.of k)).inv c) from hψ' c,
+      rw [show ψ c = targetScalars B S hS π ((AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).inv c) from hψ' c,
         baseRingHom_eq_targetScalars k B hTk (siteChangeSpace B X π) f' c]
       exact siteChangeModules_map_globalSmul B X π f' _ M
   exact FiniteDimensional.of_injective (Ψ.mapLinearMap k (X := K) (Y := G))
@@ -223,3 +225,4 @@ end SiteChange
 end AlgebraicGeometry.Space
 
 end
+end Stacks

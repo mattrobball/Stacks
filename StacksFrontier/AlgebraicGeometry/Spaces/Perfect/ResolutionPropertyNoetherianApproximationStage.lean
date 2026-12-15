@@ -47,6 +47,7 @@ from a finite locally free module with image `π_{i,*}ℐ_i`.
 * [Stacks Project, Tag 07V7](https://stacks.math.columbia.edu/tag/07V7)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.hasCokernel_modules
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasWeakSheafify
@@ -54,13 +55,14 @@ attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsL
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite Stacks.SheafOfModules.ImageSubsheaf
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.Opposite Stacks.SheafOfModules.ImageSubsheaf
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-- The abelian structure on modules, pinned at the universes in use. -/
 noncomputable local instance (priority := high) abelianModulesNoetherianStage
@@ -290,7 +292,7 @@ private theorem exists_isPullback_stage {X₀ X₁ XL Y₀ YL : AlgebraicSpaces 
       IsFinite B S hS π₁.hom ∧ IsFinitePresentation B S hS π₁.hom ∧ IsPullback g' π₁ π₀ g ∧
         IsPullback g₁ πL π₁ a ∧ g₁ ≫ g' = gL := by
   let Y₁ : AlgebraicSpaces B S hS :=
-    ⟨pullback π₀.hom g.hom,
+    ⟨Limits.pullback π₀.hom g.hom,
         isAlgebraicSpace_pullback B S hS π₀.hom g.hom Y₀.property X₁.property X₀.property⟩
   have sq₀ : IsPullback (pullback.fst π₀.hom g.hom) (pullback.snd π₀.hom g.hom) π₀.hom g.hom :=
     IsPullback.of_hasPullback _ _
@@ -346,16 +348,16 @@ private theorem exists_stage_closedSubspace_of_stage
     (hconv : SiteContainsBaseChangeLimits B S hS D)
     (hD : ∀ i, IsAlgebraicSpace B S hS (D.obj i))
     (hAff : ∀ {i j : I} (f : i ⟶ j), IsAffineHom B S hS (D.map f))
-    (hQc : ∀ i, IsQuasiCompactSpace B S hS (D.obj i)) (hZ : B.Contains (⊤_ Scheme.{u}))
+    (hQc : ∀ i, IsQuasiCompactSpace B S hS (D.obj i)) (hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u}))
     (hQs : ∀ i, IsAbsolutelyQuasiSeparated B S hS hZ (D.obj i))
     (hN : ∀ i, HasEtaleLocalProperty B S hS (D.obj i)
-      (fun T : Scheme.{u} => IsLocallyNoetherian T))
+      (fun T : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsLocallyNoetherian T))
     (hDlim : IsAlgebraicSpace B S hS (limit D)) (hqcL : IsQuasiCompactSpace B S hS (limit D))
     {YL : AlgebraicSpaces B S hS}
     (πL : YL ⟶ (⟨limit D, hDlim⟩ : AlgebraicSpaces B S hS)) (hπLfin : IsFinite B S hS πL.hom)
     (hrepL : yoneda.relativelyRepresentable πL.hom)
     (IL : (SheafOfModules.unit (structureRingSheaf B S hS YL)).Submodule)
-    (hIL : IL.toSheafOfModules.IsQuasicoherentOnSite)
+    (hIL : (Stacks.SheafOfModules.IsQuasicoherentOnSite IL.toSheafOfModules))
     {EL : Modules.{u, u} B S hS (limit D) hDlim}
     (fL : EL ⟶ (smallBaseChangeModulePushforward.{u, u} B S hS πL hrepL).obj
       (SheafOfModules.unit (structureRingSheaf B S hS YL)))
@@ -396,7 +398,7 @@ private theorem exists_stage_closedSubspace_of_stage
       (SheafOfModules.unit (structureRingSheaf B S hS Yk)))
     (SheafOfModules.isFinitePresentationOnSite_of_isFiniteLocallyFreeOnSite hEk)
     (isQuasicoherentOnSite_smallBaseChangeModulePushforward B S hS πk hπkfin _
-      (SheafOfModules.isQuasicoherentOnSite_unit _))
+      (Root.SheafOfModules.isQuasicoherentOnSite_unit _))
     (εk.hom ≫ fL ≫
       (modulePullbackSmallBaseChangeModulePushforwardUnitIso sqk hπkaff hrepk hrepL).inv)
   -- the stage `j`: `Y_j = Y_k ×_{X_k} X_j`, and `f_j = ψ ≫ β_{jk}`
@@ -428,9 +430,9 @@ private theorem exists_stage_closedSubspace_of_stage
       ((modulePullbackTriangle B S hS hjk).app Ek).symm _).trans
       (Stacks.SheafOfModules.ImageSubsheaf.imageSubmodule_iso_hom_comp εk fL)).symm
   -- Stacks 07V7, faithfulness: the vanishing descends to a stage `j' ⟶ j`
-  have hEjqc : ((modulePullback B S hS (ObjectProperty.homMk (D.map ejk) :
+  have hEjqc : (Stacks.SheafOfModules.IsQuasicoherentOnSite ((modulePullback B S hS (ObjectProperty.homMk (D.map ejk) :
       (⟨D.obj j, hD j⟩ : AlgebraicSpaces B S hS) ⟶ ⟨D.obj k, hD k⟩)).obj
-        Ek).IsQuasicoherentOnSite :=
+        Ek)) :=
     isQuasicoherentOnSite_modulePullback_of_isQuasicoherentOnSite B S hS _ _
       (isQuasicoherentOnSite_of_isFiniteLocallyFreeOnSite (X := ⟨D.obj k, hD k⟩) Ek hEk)
   have hEj := isFiniteLocallyFreeOnSite_modulePullback B S hS
@@ -444,7 +446,7 @@ private theorem exists_stage_closedSubspace_of_stage
     (@isQuasicoherentOnSite_cokernel_unconditional B S hS _ _ _ _ hEjqc
       (isQuasicoherentOnSite_smallBaseChangeModulePushforward B S hS πj hπjfin
         (SheafOfModules.unit (structureRingSheaf B S hS Yj))
-        (SheafOfModules.isQuasicoherentOnSite_unit _))
+        (Root.SheafOfModules.isQuasicoherentOnSite_unit _))
       (ψ ≫ (modulePullbackSmallBaseChangeModulePushforwardUnitIso sqjk hπkaff hrepk hrepj).hom))
     _ 0 (hL.trans (Functor.map_zero _ _ _).symm)
   -- the stage `j'`: `Y_{j'} = Y_j ×_{X_j} X_{j'}` and `f_{j'} = (D.map e')^*f_j ≫ β_{j'j}`
@@ -473,7 +475,7 @@ private theorem exists_stage_closedSubspace_of_stage
     hπj'aff hmulj' (isQuasicoherentOnSite_imageSubmodule _ hEj'qc
       (isQuasicoherentOnSite_smallBaseChangeModulePushforward B S hS πj' hπj'fin
         (SheafOfModules.unit (structureRingSheaf B S hS Yj'))
-        (SheafOfModules.isQuasicoherentOnSite_unit _)))
+        (Root.SheafOfModules.isQuasicoherentOnSite_unit _)))
   obtain ⟨Zj', hZj', -, hZj'fp⟩ :=
     exists_closedSubspace_isFinitePresentation_ι_of_isFiniteTypeQuasicoherentIdeal B S hS Yj' Ij'
       ⟨hIj'qc, hIj'ft (isFiniteTypeOnSite_imageSubmodule _
@@ -513,7 +515,7 @@ end Step
 
 section Main
 
-variable (B : BigFppfSite.{u}) (hZ : B.Contains (⊤_ Scheme.{u}))
+variable (B : BigFppfSite.{u}) (hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u}))
 
 /-- **The second paragraph of the proof of the converse of Stacks 0GV1, up to the Noetherian
 stage.**  Let `X` be a quasi-compact and quasi-separated algebraic space over `Spec ℤ` with a
@@ -533,26 +535,26 @@ Stacks 07U8; the vanishing of `ℰ_i ⊗ π_{i,*}𝒪 ⟶ π_{i,*}𝒪 ⟶ coker
 that stage and Stacks 0GUU along the projection `X ⟶ X_i` then finish the proof
 (`hasResolutionProperty_of_exists_epi_idealDirectImage_of_isFinitePresentation`). -/
 theorem exists_noetherianApproximation_stage_of_isFinitePresentation
-    {X : AlgebraicSpaces B (⊤_ Scheme.{u}) hZ}
-    {hqc : IsQuasiCompactSpace B (⊤_ Scheme.{u}) hZ X.obj}
-    {hqs : IsAbsolutelyQuasiSeparated B (⊤_ Scheme.{u}) hZ hZ X.obj}
-    (sit : ResolutionPropertyDescentSituation B (⊤_ Scheme.{u}) hZ hZ X hqc hqs)
-    (hfp : IsFinitePresentation B (⊤_ Scheme.{u}) hZ sit.π)
-    (h : ∃ (E : Modules.{u, u} B (⊤_ Scheme.{u}) hZ X.obj X.property)
+    {X : AlgebraicSpaces B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ}
+    {hqc : IsQuasiCompactSpace B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ X.obj}
+    {hqs : IsAbsolutelyQuasiSeparated B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ hZ X.obj}
+    (sit : ResolutionPropertyDescentSituation B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ hZ X hqc hqs)
+    (hfp : IsFinitePresentation B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ sit.π)
+    (h : ∃ (E : Modules.{u, u} B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ X.obj X.property)
       (_ : SheafOfModules.IsFiniteLocallyFreeOnSite E)
-      (p : E ⟶ sit.idealDirectImage B (⊤_ Scheme.{u}) hZ hZ), Epi p) :
-    ∃ (A : NoetherianApproximation B (⊤_ Scheme.{u}) hZ hZ X.obj),
+      (p : E ⟶ sit.idealDirectImage B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ hZ), Epi p) :
+    ∃ (A : NoetherianApproximation B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ hZ X.obj),
       letI := A.preorder; letI := A.nonempty; letI := A.isDirected
-      ∃ (_ : SiteContainsBaseChangeLimits B (⊤_ Scheme.{u}) hZ A.diagram) (i : (A.I)ᵒᵖ)
-      (sit' : ResolutionPropertyDescentSituation B (⊤_ Scheme.{u}) hZ hZ
+      ∃ (_ : SiteContainsBaseChangeLimits B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ A.diagram) (i : (A.I)ᵒᵖ)
+      (sit' : ResolutionPropertyDescentSituation B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ hZ
         ⟨A.diagram.obj i, A.isAlgebraicSpace i⟩ (A.isNoetherian i).1 (A.isNoetherian i).2.1)
-      (E' : Modules.{u, u} B (⊤_ Scheme.{u}) hZ (A.diagram.obj i) (A.isAlgebraicSpace i))
+      (E' : Modules.{u, u} B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ (A.diagram.obj i) (A.isAlgebraicSpace i))
       (_ : SheafOfModules.IsFiniteLocallyFreeOnSite E')
-      (f : E' ⟶ (smallBaseChangeModulePushforward.{u, u} B (⊤_ Scheme.{u}) hZ sit'.πHom
-        (relativelyRepresentable_hom_of_isFinite B (⊤_ Scheme.{u}) hZ sit'.πHom
+      (f : E' ⟶ (smallBaseChangeModulePushforward.{u, u} B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ sit'.πHom
+        (relativelyRepresentable_hom_of_isFinite B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ sit'.πHom
           sit'.isFinite_π)).obj (SheafOfModules.unit (structureRingSheaf B _ hZ sit'.Y))),
-      pushforwardSubmodule B (⊤_ Scheme.{u}) hZ sit'.πHom
-        (relativelyRepresentable_hom_of_isFinite B (⊤_ Scheme.{u}) hZ sit'.πHom sit'.isFinite_π) _
+      pushforwardSubmodule B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ sit'.πHom
+        (relativelyRepresentable_hom_of_isFinite B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ sit'.πHom sit'.isFinite_π) _
           sit'.I = Stacks.SheafOfModules.ImageSubsheaf.imageSubmodule f := by
   obtain ⟨E, hE, p, hp⟩ := h
   have hsurj := (presheafSurjective_iff_isSurjective_yoneda B _ hZ X.obj X.property sit.V sit.φ).2
@@ -681,3 +683,4 @@ end Main
 end AlgebraicGeometry.Space
 
 end
+end Stacks

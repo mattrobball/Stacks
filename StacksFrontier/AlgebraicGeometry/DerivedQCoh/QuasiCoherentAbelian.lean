@@ -94,7 +94,7 @@ instance isClosedUnderCokernels_isQuasicoherent :
     have hY := hf.2
     exact (SheafOfModules.isQuasicoherent (Spec R).ringCatSheaf).prop_of_iso
       (IsColimit.coconePointUniqueUpToIso (cokernelIsCokernel f) hk)
-      (Scheme.Modules.isQuasicoherent_cokernel (X := Spec R) f)
+      (AlgebraicGeometry.Scheme.Modules.isQuasicoherent_cokernel (X := Spec R) f)
 
 /-- The quasi-coherent `𝒪_{Spec R}`-modules are closed under binary products. -/
 instance isClosedUnderBinaryProducts_isQuasicoherent :

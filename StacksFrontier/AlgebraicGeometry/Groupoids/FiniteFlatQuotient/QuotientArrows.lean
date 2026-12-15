@@ -49,6 +49,7 @@ as identities between morphisms into the arrow scheme.
 * [Stacks Project, Tag 04S4](https://stacks.math.columbia.edu/tag/04S4)
 -/
 
+namespace Stacks
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits
@@ -59,8 +60,9 @@ noncomputable section
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
-variable {S : Scheme.{u}}
+variable {S : AlgebraicGeometry.Scheme.{u}}
 
 /-- A generalized point of the object scheme, as an object of the groupoid of generalized
 points of a groupoid scheme. -/
@@ -247,3 +249,4 @@ end AlgebraicGeometry
 end
 
 end
+end Stacks

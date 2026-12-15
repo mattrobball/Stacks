@@ -43,7 +43,7 @@ valued; finite type makes this equivalent to the source's integer-valued rank.
 open AlgebraicGeometry
 open CategoryTheory Opposite
 open Stacks.FiniteLocallyFree
-open AlgebraicGeometry.Scheme.Modules (fiberRank)
+open _root_.Stacks.AlgebraicGeometry.Scheme.Modules (fiberRank)
 open scoped TensorProduct
 
 universe u
@@ -367,7 +367,7 @@ private theorem fiberRank_tilde_eq_fiber {R : CommRingCat.{u}} (M : ModuleCat R)
   exact finrank_residueField_change M p
 
 private theorem free_stalk_of_isLocallyConstant_fiberRank {R : CommRingCat.{u}}
-    [IsReduced (↑R)] (F : (Spec R).Modules) [F.IsQuasicoherent] [F.IsFiniteType]
+    [_root_.IsReduced (↑R)] (F : (Spec R).Modules) [F.IsQuasicoherent] [F.IsFiniteType]
     (rank_constant : IsLocallyConstant (fiberRank F)) (point : Spec R) :
     letI : Module ((Spec R).presheaf.stalk point) (F.presheaf.stalk point) :=
       PresheafOfModules.instModuleCarrierStalkCommRingCatCarrierAbPresheafOpensCarrier F.val point
@@ -414,7 +414,7 @@ private theorem free_stalk_of_isLocallyConstant_fiberRank {R : CommRingCat.{u}}
 when it is of finite type and has locally constant fibre rank. -/
 @[stacks 0FWH]
 theorem isFiniteLocallyFree_iff_isFiniteType_and_isLocallyConstant_fiberRank
-    {X : Scheme.{u}} [IsReduced X] (F : X.Modules) [F.IsQuasicoherent] :
+    {X : Scheme.{u}} [AlgebraicGeometry.IsReduced X] (F : X.Modules) [F.IsQuasicoherent] :
     AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFree F ↔
       (F.IsFiniteType ∧ IsLocallyConstant (fiberRank F)) := by
   constructor
@@ -431,8 +431,8 @@ theorem isFiniteLocallyFree_iff_isFiniteType_and_isLocallyConstant_fiberRank
     change inclusion point = x at point_eq
     subst x
     let : IsOpenImmersion inclusion := open_immersion
-    let : IsReduced (Spec ring) := isReduced_of_isOpenImmersion inclusion
-    let : IsReduced (↑ring) := (affine_isReduced_iff ring).mp inferInstance
+    let : AlgebraicGeometry.IsReduced (Spec ring) := isReduced_of_isOpenImmersion inclusion
+    let : _root_.IsReduced (↑ring) := (affine_isReduced_iff ring).mp inferInstance
     let restricted := F.restrict inclusion
     let : Module ((Spec ring).presheaf.stalk point) (restricted.presheaf.stalk point) :=
       PresheafOfModules.instModuleCarrierStalkCommRingCatCarrierAbPresheafOpensCarrier

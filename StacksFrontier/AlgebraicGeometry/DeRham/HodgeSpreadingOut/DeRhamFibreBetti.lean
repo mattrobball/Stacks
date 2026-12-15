@@ -53,13 +53,15 @@ for `X.Modules` which instance search tries first at plain priority.
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 open Stacks.Cohomology.DerivedAdjunctionOnRingedSpaces (derivedPullback derivedPushforward)
 open Stacks.DeRhamDirectImage Stacks.DeRhamBaseChange Stacks.Cohomology.DerivedBaseChange
 
 universe u
 
 namespace AlgebraicGeometry.HodgeSpreadingOut
+open scoped _root_.AlgebraicGeometry
 
 section
 
@@ -69,8 +71,8 @@ open DeRhamCohomologyDirectImage
 
 /-- **`Rh_*Ω^•_{Y/S}` is pseudo-coherent** for `h` proper and smooth: it is perfect by
 [Stacks, Tag 0FM0]. -/
-theorem isPseudoCoherent_derivedDeRhamDirectImageUnbounded {Y S : Scheme.{u}} (h : Y ⟶ S)
-    [IsProper h] [Smooth h] :
+theorem isPseudoCoherent_derivedDeRhamDirectImageUnbounded {Y S : AlgebraicGeometry.Scheme.{u}} (h : Y ⟶ S)
+    [AlgebraicGeometry.IsProper h] [AlgebraicGeometry.Smooth h] :
     RingedSpace.IsPseudoCoherent (X := S.toRingedSpace) (derivedDeRhamDirectImageUnbounded h) :=
   Scheme.Modules.isPseudoCoherent_of_isPerfect _
     (ProperSmoothDeRham.isPerfect_derivedPushforward_deRhamComplex h)
@@ -78,9 +80,9 @@ theorem isPseudoCoherent_derivedDeRhamDirectImageUnbounded {Y S : Scheme.{u}} (h
 /-- The two global sections functors on `𝒪_{Spec K}`-modules, `moduleSpecΓFunctor` and
 `globalSectionsOver (𝟙 (Spec K))`, give modules of the same dimension. -/
 theorem finrank_moduleSpecΓFunctor_eq_globalSectionsOver (K : Type u) [Field K]
-    (M : (Spec (.of K)).Modules) :
-    Module.finrank K (moduleSpecΓFunctor.obj M) =
-      Module.finrank K ((globalSectionsOver (𝟙 (Spec (.of K)))).obj M) := by
+    (M : (AlgebraicGeometry.Spec (.of K)).Modules) :
+    Module.finrank K (AlgebraicGeometry.moduleSpecΓFunctor.obj M) =
+      Module.finrank K ((globalSectionsOver (𝟙 (AlgebraicGeometry.Spec (.of K)))).obj M) := by
   rfl
 
 /-- **Over a field, the de Rham numbers are the dimensions of the global sections of the
@@ -88,18 +90,18 @@ cohomology sheaves of `Rf_*Ω^•_{X/K}`.** For `f : X ⟶ Spec K` quasi-compact
 `dim_K H^n_{dR}(X/K)` is the dimension of the global sections of the `n`-th cohomology sheaf of
 `Rf_*Ω^•_{X/K}`, by [Stacks, Tag 0D5W] and the vanishing of the higher cohomology of
 quasi-coherent modules on `Spec K`. -/
-theorem finrank_deRhamCohomology_eq_finrank_sections (K : Type u) [Field K] {X : Scheme.{u}}
-    (f : X ⟶ Spec (.of K)) [QuasiCompact f] [QuasiSeparated f] (n : ℤ) :
-    Module.finrank K ((ModuleCat.restrictScalars (Scheme.ΓSpecIso (.of K)).inv.hom).obj
+theorem finrank_deRhamCohomology_eq_finrank_sections (K : Type u) [Field K] {X : AlgebraicGeometry.Scheme.{u}}
+    (f : X ⟶ AlgebraicGeometry.Spec (.of K)) [AlgebraicGeometry.QuasiCompact f] [AlgebraicGeometry.QuasiSeparated f] (n : ℤ) :
+    Module.finrank K ((ModuleCat.restrictScalars (AlgebraicGeometry.Scheme.ΓSpecIso (.of K)).inv.hom).obj
         (Scheme.Hom.deRhamCohomologyBaseModule f n)) =
-      Module.finrank K (moduleSpecΓFunctor.obj
-        ((DerivedCategory.homologyFunctor (Spec (.of K)).Modules n).obj
+      Module.finrank K (AlgebraicGeometry.moduleSpecΓFunctor.obj
+        ((DerivedCategory.homologyFunctor (AlgebraicGeometry.Spec (.of K)).Modules n).obj
           (derivedDeRhamDirectImageUnbounded f))) := by
   rw [finrank_moduleSpecΓFunctor_eq_globalSectionsOver]
   exact (deRhamCohomologyModuleIso f n ≪≫
     (derivedGlobalSectionsQuasicoherentCompHomologyIso (.of K) n).app (deRhamDirectImageQCoh f) ≪≫
-    (globalSectionsOver (𝟙 (Spec (.of K)))).mapIso
-      ((DerivedCategory.homologyFunctor (Spec (.of K)).Modules n).mapIso
+    (globalSectionsOver (𝟙 (AlgebraicGeometry.Spec (.of K)))).mapIso
+      ((DerivedCategory.homologyFunctor (AlgebraicGeometry.Spec (.of K)).Modules n).mapIso
         (derivedDeRhamDirectImageUnboundedIso f))).toLinearEquiv.finrank_eq
 
 /-- **The derived-fibre Betti numbers of `Rh_*Ω^•_{Y/S}` are the de Rham numbers of the
@@ -111,15 +113,15 @@ The derived-fibre Betti function of `Lg^*Rh_*Ω^•_{Y/S}` is that of `Rh_*Ω^�
 `g` ([Stacks, Tag 0BDI] part (1)); base change ([Stacks, Tag 0FM0]) identifies
 `Lg^*Rh_*Ω^•_{Y/S}` with `Rf_*Ω^•_{X/K}`; and over a field the derived-fibre Betti numbers of
 `Rf_*Ω^•_{X/K}` are the dimensions of de Rham cohomology. -/
-theorem derivedFiberBetti_deRhamDirectImage {Y S : Scheme.{u}} (h : Y ⟶ S) [IsProper h]
-    [Smooth h] (K : Type u) [Field K] {X : Scheme.{u}} {f : X ⟶ Spec (.of K)} {g' : X ⟶ Y}
-    {g : Spec (.of K) ⟶ S} (hsq : IsPullback g' f h g) (n : ℤ) (pt : Spec (.of K)) :
+theorem derivedFiberBetti_deRhamDirectImage {Y S : AlgebraicGeometry.Scheme.{u}} (h : Y ⟶ S) [AlgebraicGeometry.IsProper h]
+    [AlgebraicGeometry.Smooth h] (K : Type u) [Field K] {X : AlgebraicGeometry.Scheme.{u}} {f : X ⟶ AlgebraicGeometry.Spec (.of K)} {g' : X ⟶ Y}
+    {g : AlgebraicGeometry.Spec (.of K) ⟶ S} (hsq : IsPullback g' f h g) (n : ℤ) (pt : AlgebraicGeometry.Spec (.of K)) :
     DerivedFibreBetti.derivedFiberBetti S (derivedDeRhamDirectImageUnbounded h)
         (isPseudoCoherent_derivedDeRhamDirectImageUnbounded h) n (g.base pt) =
-      Module.finrank K ((ModuleCat.restrictScalars (Scheme.ΓSpecIso (.of K)).inv.hom).obj
+      Module.finrank K ((ModuleCat.restrictScalars (AlgebraicGeometry.Scheme.ΓSpecIso (.of K)).inv.hom).obj
         (Scheme.Hom.deRhamCohomologyBaseModule f n)) := by
-  have : IsProper f := MorphismProperty.of_isPullback (P := @IsProper) hsq inferInstance
-  have : Smooth f := MorphismProperty.of_isPullback (P := @Smooth) hsq inferInstance
+  have : AlgebraicGeometry.IsProper f := MorphismProperty.of_isPullback (P := @AlgebraicGeometry.IsProper) hsq inferInstance
+  have : AlgebraicGeometry.Smooth f := MorphismProperty.of_isPullback (P := @AlgebraicGeometry.Smooth) hsq inferInstance
   have hbc := congrFun (DerivedFibreBetti.derivedFiberBetti_derivedPullback g
     (derivedDeRhamDirectImageUnbounded h)
     (isPseudoCoherent_derivedDeRhamDirectImageUnbounded h) n) pt
@@ -149,3 +151,4 @@ theorem derivedFiberBetti_deRhamDirectImage {Y S : Scheme.{u}} (h : Y ⟶ S) [Is
 end
 
 end AlgebraicGeometry.HodgeSpreadingOut
+end Stacks

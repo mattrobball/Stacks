@@ -105,11 +105,13 @@ by `CategoryTheory.Functor.isHomLift_comp_of_isHomLift_id`. That is the whole of
 * [Stacks Project, Tag 06FH](https://stacks.math.columbia.edu/tag/06FH)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 namespace CategoryTheory.Functor
+open scoped _root_.CategoryTheory.Functor
 
 universe v₁ v₂ u₁ u₂ u₃
 
@@ -130,19 +132,20 @@ theorem exists_isHomLift_of_essImage {p : 𝒳 ⥤ 𝒞} {q : 𝒴 ⥤ 𝒞} [q.
     (h : (fiberFunctorOfCompEq hF V).essImage (pullbackFiber q y k)) :
     ∃ (z : 𝒳) (φ : F.obj z ⟶ y.val), q.IsHomLift k φ := by
   obtain ⟨z, ⟨e⟩⟩ := h
-  exact ⟨z.val, Fiber.fiberInclusion.map e.hom ≫ IsPreFibered.pullbackMap y.property k,
+  exact ⟨z.val, Functor.Fiber.fiberInclusion.map e.hom ≫ Functor.IsPreFibered.pullbackMap y.property k,
     isHomLift_comp_of_isHomLift_id q _ _ k e.hom.property
-      (by infer_instance : q.IsHomLift k (IsPreFibered.pullbackMap y.property k))⟩
+      (by infer_instance : q.IsHomLift k (Functor.IsPreFibered.pullbackMap y.property k))⟩
 
 end CategoryTheory.Functor
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 universe u v w t
 
 section Generic
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **Local essential surjectivity, from the essential-image form to the lifting form.** A
 1-morphism `g : 𝒲 ⟶ 𝒴` of categories fibred in groupoids over the big fppf site of `S` along
@@ -155,30 +158,30 @@ The two are the same hypothesis in two spellings: the stackification clause of S
 the criterion of Stacks 046N produce the first, and
 `AlgebraicGeometry.Stack.hasRelativeProperty_of_baseChange` consumes the second. -/
 theorem localEssSurj_of_essImage
-    {𝒲 𝒴 : CatFiberedInGroupoids.{u, v, u + 1, w} (BigFppfOver B S hS)}
+    {𝒲 𝒴 : CategoryTheory.CatFiberedInGroupoids.{u, v, u + 1, w} (BigFppfOver B S hS)}
     [𝒴.val.p.IsPreFibered] (g : 𝒲 ⟶ 𝒴)
     (H : ∀ (U : BigFppfOver B S hS) (x : 𝒴.val.p.Fiber U),
       ∃ R ∈ BigFppfOver.topology B S hS U,
         ∀ ⦃V : BigFppfOver B S hS⦄ ⦃k : V ⟶ U⦄, R.arrows k →
-          (Functor.fiberFunctorOfCompEq
-            (CatFiberedInGroupoids.homFunctor_comp_p g) V).essImage
-            (Functor.pullbackFiber 𝒴.val.p x k))
+          (CategoryTheory.Functor.fiberFunctorOfCompEq
+            (CategoryTheory.CatFiberedInGroupoids.homFunctor_comp_p g) V).essImage
+            (CategoryTheory.Functor.pullbackFiber 𝒴.val.p x k))
     (U : BigFppfOver B S hS) (y : 𝒴.val.p.Fiber U) :
     ∃ R ∈ BigFppfOver.topology B S hS U,
       ∀ ⦃V : BigFppfOver B S hS⦄ ⦃k : V ⟶ U⦄, R.arrows k →
-        ∃ (z : 𝒲.val.obj) (φ : (CatFiberedInGroupoids.homFunctor g).obj z ⟶ y.val),
+        ∃ (z : 𝒲.val.obj) (φ : (CategoryTheory.CatFiberedInGroupoids.homFunctor g).obj z ⟶ y.val),
           𝒴.val.p.IsHomLift k φ := by
   obtain ⟨R, hR, hess⟩ := H U y
   refine ⟨R, hR, ?_⟩
   intro V k hk
-  exact Functor.exists_isHomLift_of_essImage
-    (CatFiberedInGroupoids.homFunctor_comp_p g) y k (hess hk)
+  exact CategoryTheory.Functor.exists_isHomLift_of_essImage
+    (CategoryTheory.CatFiberedInGroupoids.homFunctor_comp_p g) y k (hess hk)
 
 end Generic
 
 section Projection
 
-variable {C : BigFppfSite.{u}} {S : Scheme.{u}} {hS : C.Contains S}
+variable {C : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : C.Contains S}
   {B : AlgebraicSpaces C S hS}
 
 /-- The fibred category of an algebraic space, with only its morphism universe raised to the one
@@ -191,7 +194,7 @@ category over the site. Nothing in the body mentions a groupoid, which is why th
 a groupoid — needed to base change the relation of a presentation along a representable
 1-morphism, Stacks 04Y6 — is served by the same declaration rather than by a copy. -/
 def liftedSpace (X : AlgebraicSpaces C S hS) :
-    CatFiberedInGroupoids.{u, u + 1, u + 1, u + 1} (BigFppfOver C S hS) :=
+    CategoryTheory.CatFiberedInGroupoids.{u, u + 1, u + 1, u + 1} (BigFppfOver C S hS) :=
   .mk (BasedCategory.ofFunctor
     ((ULiftHom.down : ULiftHom.{u + 1}
       (fibredCategory C S hS X.obj).val.obj ⥤ _) ⋙
@@ -205,7 +208,7 @@ the fppf topology are unchanged.
 A definitional specialisation of `AlgebraicGeometry.Stack.liftedSpace`: it unfolds to it by `rfl`,
 so a consumer may use either. -/
 def liftedObjectSpace (G : GroupoidInAlgebraicSpaces C S hS B) :
-    CatFiberedInGroupoids.{u, u + 1, u + 1, u + 1} (BigFppfOver C S hS) :=
+    CategoryTheory.CatFiberedInGroupoids.{u, u + 1, u + 1, u + 1} (BigFppfOver C S hS) :=
   liftedSpace G.objects
 
 /-- The canonical 1-morphism from the universe lift of an algebraic space's fibred category down
@@ -227,7 +230,7 @@ groupoids: the universe lift of the object space followed by
 `AlgebraicGeometry.Stack.quotientStackProjection`. -/
 noncomputable def quotientStackProjectionHom (G : GroupoidInAlgebraicSpaces C S hS B) :
     liftedObjectSpace G ⟶
-      CatFiberedInGroupoids.mk (quotientStack G) (isFiberedInGroupoids_quotientStack G) :=
+      CategoryTheory.CatFiberedInGroupoids.mk (quotientStack G) (isFiberedInGroupoids_quotientStack G) :=
   Bicategory.InducedBicategory.mkHom
     (BasedFunctor.comp (objectSpaceLiftDown G) (quotientStackProjection G))
 
@@ -245,7 +248,7 @@ on the nose: the universe lift changes no objects, and the inclusion of the disc
 into the pointwise groupoid is a bijection on the objects of each fibre. -/
 theorem homFunctor_quotientStackProjectionHom_prestackObjectLift
     (G : GroupoidInAlgebraicSpaces C S hS B) (w : (quotientPrestack G).obj) :
-    (CatFiberedInGroupoids.homFunctor (quotientStackProjectionHom G)).obj
+    (CategoryTheory.CatFiberedInGroupoids.homFunctor (quotientStackProjectionHom G)).obj
         (prestackObjectLift G w) =
       (toQuotientStack G).obj w := rfl
 
@@ -261,9 +264,9 @@ theorem essImage_quotientStackProjectionHom (G : GroupoidInAlgebraicSpaces C S h
     (U : BigFppfOver C S hS) (x : (quotientStack G).p.Fiber U) :
     ∃ R ∈ BigFppfOver.topology C S hS U,
       ∀ ⦃V : BigFppfOver C S hS⦄ ⦃f : V ⟶ U⦄, R.arrows f →
-        (Functor.fiberFunctorOfCompEq
-          (CatFiberedInGroupoids.homFunctor_comp_p (quotientStackProjectionHom G)) V).essImage
-          (Functor.pullbackFiber (quotientStack G).p x f) := by
+        (CategoryTheory.Functor.fiberFunctorOfCompEq
+          (CategoryTheory.CatFiberedInGroupoids.homFunctor_comp_p (quotientStackProjectionHom G)) V).essImage
+          (CategoryTheory.Functor.pullbackFiber (quotientStack G).p x f) := by
   obtain ⟨R, hR, hess⟩ := essImage_toQuotientStack G U x
   refine ⟨R, hR, ?_⟩
   intro V f hf
@@ -283,13 +286,13 @@ holds because `[U/R]` is by construction the stackification of the pointwise gro
 fibration. -/
 theorem localEssSurj_quotientStackProjectionHom (G : GroupoidInAlgebraicSpaces C S hS B)
     (U : BigFppfOver C S hS)
-    (y : (CatFiberedInGroupoids.mk (quotientStack G)
+    (y : (CategoryTheory.CatFiberedInGroupoids.mk (quotientStack G)
       (isFiberedInGroupoids_quotientStack G)).val.p.Fiber U) :
     ∃ R ∈ BigFppfOver.topology C S hS U,
       ∀ ⦃V : BigFppfOver C S hS⦄ ⦃k : V ⟶ U⦄, R.arrows k →
         ∃ (z : (liftedObjectSpace G).val.obj)
-          (φ : (CatFiberedInGroupoids.homFunctor (quotientStackProjectionHom G)).obj z ⟶ y.val),
-          (CatFiberedInGroupoids.mk (quotientStack G)
+          (φ : (CategoryTheory.CatFiberedInGroupoids.homFunctor (quotientStackProjectionHom G)).obj z ⟶ y.val),
+          (CategoryTheory.CatFiberedInGroupoids.mk (quotientStack G)
             (isFiberedInGroupoids_quotientStack G)).val.p.IsHomLift k φ :=
   localEssSurj_of_essImage C S hS (quotientStackProjectionHom G)
     (essImage_quotientStackProjectionHom G) U y
@@ -337,8 +340,8 @@ theorem relativeProperty_quotientStackProjectionHom_of_baseChange
     (P : MorphismProperty (AlgebraicSpaces C S hS))
     [P.IsStableUnderBaseChange]
     [P.IsLocalAtTarget (Space.Topology.fppf.precoverage.{u, max u t} C S hS)]
-    (D : Bicategory.TwoCommSq (quotientStackProjectionHom G) (quotientStackProjectionHom G))
-    (hD : Bicategory.IsTwoFibreProduct D)
+    (D : CategoryTheory.Bicategory.TwoCommSq (quotientStackProjectionHom G) (quotientStackProjectionHom G))
+    (hD : CategoryTheory.Bicategory.IsTwoFibreProduct D)
     (hP : RelativeProperty C S hS P D.fst) :
     RelativeProperty C S hS P (quotientStackProjectionHom G) :=
   relativeProperty_of_baseChange.{u, u + 1, u + 1, t} C S hS _ _ _ P
@@ -364,8 +367,8 @@ theorem hasRelativeProperty_quotientStackProjectionHom_of_baseChange
     [P.IsStableUnderBaseChange]
     [P.IsLocalAtTarget (Space.Topology.fppf.precoverage.{u, max u t} C S hS)]
     (hf : IsRepresentableByAlgebraicSpaces C S hS (quotientStackProjectionHom G).hom)
-    (D : Bicategory.TwoCommSq (quotientStackProjectionHom G) (quotientStackProjectionHom G))
-    (hD : Bicategory.IsTwoFibreProduct D)
+    (D : CategoryTheory.Bicategory.TwoCommSq (quotientStackProjectionHom G) (quotientStackProjectionHom G))
+    (hD : CategoryTheory.Bicategory.IsTwoFibreProduct D)
     (hP : HasRelativeProperty C S hS P D.fst
       (isRepresentableByAlgebraicSpaces_baseChange.{u, u + 1, u + 1} C S hS _ _ _
         (quotientStackProjectionHom G) (quotientStackProjectionHom G) D hD hf)) :
@@ -377,15 +380,15 @@ in the 2-category of categories fibred in groupoids over the big fppf site. Its 
 2-fibre product `S_U ×_{[U/R]} S_U`, which Stacks 04M9 identifies with the arrow space `R`. -/
 noncomputable def quotientStackProjectionSelfSquare
     (G : GroupoidInAlgebraicSpaces C S hS B) :
-    Bicategory.TwoCommSq (quotientStackProjectionHom G) (quotientStackProjectionHom G) :=
-  CatFiberedInGroupoids.twoFibreProductSquare.{u, u + 1, u + 1, u + 1}
+    CategoryTheory.Bicategory.TwoCommSq (quotientStackProjectionHom G) (quotientStackProjectionHom G) :=
+  CategoryTheory.CatFiberedInGroupoids.twoFibreProductSquare.{u, u + 1, u + 1, u + 1}
     (quotientStackProjectionHom G) (quotientStackProjectionHom G)
 
 /-- The canonical self-square of the quotient-stack projection is a 2-fibre product. -/
 noncomputable def isTwoFibreProduct_quotientStackProjectionSelfSquare
     (G : GroupoidInAlgebraicSpaces C S hS B) :
-    Bicategory.IsTwoFibreProduct (quotientStackProjectionSelfSquare G) :=
-  CatFiberedInGroupoids.isTwoFibreProduct_twoFibreProductSquare.{u, u + 1, u + 1, u + 1} _ _
+    CategoryTheory.Bicategory.IsTwoFibreProduct (quotientStackProjectionSelfSquare G) :=
+  CategoryTheory.CatFiberedInGroupoids.isTwoFibreProduct_twoFibreProductSquare.{u, u + 1, u + 1, u + 1} _ _
 
 /-- **The relative property of the quotient-stack projection reduced to two inputs.** Let `P` be a
 property of morphisms of algebraic spaces over `S` stable under base change and local on the
@@ -421,3 +424,4 @@ end Projection
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

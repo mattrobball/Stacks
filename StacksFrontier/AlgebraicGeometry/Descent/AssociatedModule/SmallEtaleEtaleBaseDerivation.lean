@@ -78,25 +78,27 @@ of `X` a consumer holds, without first matching it with a fibre product.
   of relative differentials, through which `d^a` is defined.
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Scheme.Hom
+open scoped _root_.AlgebraicGeometry _root_.AlgebraicGeometry.Scheme _root_.AlgebraicGeometry.Scheme.Hom
 
 /-- **The universal relative derivation of an étale morphism is zero.**  An étale morphism is
 formally unramified, so its sheaf of relative differentials is a zero object (Stacks 02H9) and
 its sections over any open form a subsingleton. -/
-public theorem universalRelativeDerivation_d_eq_zero_of_etale {W Y : Scheme.{u}} (w : W ⟶ Y)
-    [Etale w] (U : W.Opens) (t : Γ(W, U)) :
+public theorem universalRelativeDerivation_d_eq_zero_of_etale {W Y : AlgebraicGeometry.Scheme.{u}} (w : W ⟶ Y)
+    [AlgebraicGeometry.Etale w] (U : W.Opens) (t : Γ(W, U)) :
     (universalRelativeDerivation w).d t = 0 := by
   have hz : IsZero (relativeDifferentials w) :=
     isZero_relativeDifferentials_of_formallyUnramified w
   have hsec : IsZero ((relativeDifferentials w).val.obj (op U)) :=
     Functor.map_isZero (PresheafOfModules.evaluation W.ringCatSheaf.obj (op U))
-      (Functor.map_isZero (Scheme.Modules.toPresheafOfModules W) hz)
+      (Functor.map_isZero (AlgebraicGeometry.Scheme.Modules.toPresheafOfModules W) hz)
   have : Subsingleton ((relativeDifferentials w).val.obj (op U)) :=
     ModuleCat.isZero_iff_subsingleton.mp hsec
   exact Subsingleton.elim _ _
@@ -108,8 +110,8 @@ kills `g^♯t` for every global function `t` on `W`.
 The canonical morphism of Stacks 01UV for the square with horizontal edges `g` and `𝟙 Y` carries
 `d_{W/Y}t` to `d_{T/Y}(g^♯t)`, and `d_{W/Y}t = 0` by
 `AlgebraicGeometry.Scheme.Hom.universalRelativeDerivation_d_eq_zero_of_etale`. -/
-public theorem universalRelativeDerivation_d_appTop_eq_zero_of_etaleBase {T W Y : Scheme.{u}}
-    (p : T ⟶ Y) (w : W ⟶ Y) [Etale w] (g : T ⟶ W) (hg : g ≫ w = p)
+public theorem universalRelativeDerivation_d_appTop_eq_zero_of_etaleBase {T W Y : AlgebraicGeometry.Scheme.{u}}
+    (p : T ⟶ Y) (w : W ⟶ Y) [AlgebraicGeometry.Etale w] (g : T ⟶ W) (hg : g ≫ w = p)
     (t : Γ(W, (⊤ : W.Opens))) :
     (universalRelativeDerivation p).d (g.appTop.hom t) = 0 := by
   subst hg
@@ -121,6 +123,7 @@ public theorem universalRelativeDerivation_d_appTop_eq_zero_of_etaleBase {T W Y 
 end AlgebraicGeometry.Scheme.Hom
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- **The objectwise values of `d^a` annihilate the functions pulled back from a scheme étale
 over `Y`.**  For an étale `h : T ⟶ X`, an étale `w : W ⟶ Y` and a morphism `g : T ⟶ W` over `Y`,
@@ -128,25 +131,25 @@ the value of `d^a` over `T` kills `g^♯t` for every global function `t` on `W`.
 
 `AlgebraicGeometry.etaleAssociatedDerivation` is the universal derivation `d_{T/Y}` followed by
 an additive map, so this is the vanishing of `d_{T/Y}` on those sections. -/
-public theorem etaleAssociatedDerivation_etaleBase_eq_zero {X Y T W : Scheme.{u}} (f : X ⟶ Y)
-    (h : T ⟶ X) [Etale h] (w : W ⟶ Y) [Etale w] (g : T ⟶ W) (hg : g ≫ w = h ≫ f)
+public theorem etaleAssociatedDerivation_etaleBase_eq_zero {X Y T W : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y)
+    (h : T ⟶ X) [AlgebraicGeometry.Etale h] (w : W ⟶ Y) [AlgebraicGeometry.Etale w] (g : T ⟶ W) (hg : g ≫ w = h ≫ f)
     (t : Γ(W, (⊤ : W.Opens))) :
     etaleAssociatedDerivation f h (g.appTop.hom t) = 0 :=
-  Eq.trans (congrArg (Scheme.Modules.Hom.app
+  Eq.trans (congrArg (AlgebraicGeometry.Scheme.Modules.Hom.app
       (Scheme.Hom.etaleRelativeDifferentialsIso h f (h ≫ f) rfl).inv (⊤ : T.Opens))
     (Scheme.Hom.universalRelativeDerivation_d_appTop_eq_zero_of_etaleBase (h ≫ f) w g hg t))
     (map_zero _)
 
 namespace SmallEtale
 
-variable (B : BigEtaleSite.{u}) {X Y : Scheme.{u}} (hX : B.Contains X) (f : X ⟶ Y)
+variable (B : BigEtaleSite.{u}) {X Y : AlgebraicGeometry.Scheme.{u}} (hX : B.Contains X) (f : X ⟶ Y)
 
 /-- **`d^a`, in its sections form, annihilates the functions pulled back from a scheme étale over
 `Y`.**  Over an object `V` of the small étale site of `X` with scheme `T` and structure morphism
 `h`, and for an étale `w : W ⟶ Y` and a morphism `g : T ⟶ W` over `Y`, the derivation kills
 `g^♯t` for every global function `t` on `W`. -/
-public theorem associatedSectionsDerivation_etaleBase_eq_zero {W : Scheme.{u}} (w : W ⟶ Y)
-    [Etale w] (V : (SmallEtale B X hX)ᵒᵖ) (g : objScheme B X hX V.unop ⟶ W)
+public theorem associatedSectionsDerivation_etaleBase_eq_zero {W : AlgebraicGeometry.Scheme.{u}} (w : W ⟶ Y)
+    [AlgebraicGeometry.Etale w] (V : (SmallEtale B X hX)ᵒᵖ) (g : objScheme B X hX V.unop ⟶ W)
     (hg : g ≫ w = objHom B X hX V.unop ≫ f) (t : Γ(W, (⊤ : W.Opens))) :
     (associatedSectionsDerivation B hX f).d (g.appTop.hom t) = 0 :=
   etaleAssociatedDerivation_etaleBase_eq_zero f (objHom B X hX V.unop) w g hg t
@@ -158,7 +161,7 @@ isomorphism of Stacks 070S (2) which turns the sections form of `(Ω_{X/Y})^a` i
 
 It strengthens `AlgebraicGeometry.SmallEtale.associatedDerivation_pullbackSection_eq_zero`, whose
 sections come from the opens of `Y` rather than from an arbitrary scheme étale over `Y`. -/
-public theorem associatedDerivation_etaleBase_eq_zero {W : Scheme.{u}} (w : W ⟶ Y) [Etale w]
+public theorem associatedDerivation_etaleBase_eq_zero {W : AlgebraicGeometry.Scheme.{u}} (w : W ⟶ Y) [AlgebraicGeometry.Etale w]
     (V : (SmallEtale B X hX)ᵒᵖ) (g : objScheme B X hX V.unop ⟶ W)
     (hg : g ≫ w = objHom B X hX V.unop ≫ f) (t : Γ(W, (⊤ : W.Opens))) :
     (associatedDerivation B hX f).d (g.appTop.hom t) = 0 :=
@@ -173,3 +176,4 @@ end SmallEtale
 end AlgebraicGeometry
 
 end
+end Stacks

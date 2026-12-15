@@ -70,141 +70,141 @@ variable {R S : Type*} [CommRing R] [CommRing S] [Algebra R S] {ι σ ρ : Type*
 
 /-- The auxiliary surjection `R[z_k, x_i] → R[x_i]` sending the new variable `z_k` to the
 polynomial `w k` in the old variables. -/
-private noncomputable def addGenAux (w : ρ → MvPolynomial ι R) :
+private noncomputable def _root_.Stacks.Algebra.Presentation.addGenAux (w : ρ → MvPolynomial ι R) :
     MvPolynomial (ρ ⊕ ι) R →ₐ[R] MvPolynomial ι R :=
   aeval (Sum.elim w X)
 
-private lemma addGenAux_X_inl (w : ρ → MvPolynomial ι R) (k : ρ) :
-    addGenAux w (X (Sum.inl k)) = w k := by simp [addGenAux]
+private lemma _root_.Stacks.Algebra.Presentation.addGenAux_X_inl (w : ρ → MvPolynomial ι R) (k : ρ) :
+    Stacks.Algebra.Presentation.addGenAux w (X (Sum.inl k)) = w k := by simp [Stacks.Algebra.Presentation.addGenAux]
 
-private lemma addGenAux_X_inr (w : ρ → MvPolynomial ι R) (i : ι) :
-    addGenAux w (X (Sum.inr i)) = X i := by simp [addGenAux]
+private lemma _root_.Stacks.Algebra.Presentation.addGenAux_X_inr (w : ρ → MvPolynomial ι R) (i : ι) :
+    Stacks.Algebra.Presentation.addGenAux w (X (Sum.inr i)) = X i := by simp [Stacks.Algebra.Presentation.addGenAux]
 
-private lemma addGenAux_rename (w : ρ → MvPolynomial ι R) (p : MvPolynomial ι R) :
-    addGenAux w (rename Sum.inr p) = p := by
-  rw [addGenAux, aeval_rename, Sum.elim_comp_inr, aeval_X_left_apply]
+private lemma _root_.Stacks.Algebra.Presentation.addGenAux_rename (w : ρ → MvPolynomial ι R) (p : MvPolynomial ι R) :
+    Stacks.Algebra.Presentation.addGenAux w (rename Sum.inr p) = p := by
+  rw [Stacks.Algebra.Presentation.addGenAux, aeval_rename, Sum.elim_comp_inr, aeval_X_left_apply]
 
-private lemma addGenAux_surjective (w : ρ → MvPolynomial ι R) :
-    Function.Surjective (addGenAux w) :=
-  fun p ↦ ⟨rename Sum.inr p, addGenAux_rename w p⟩
+private lemma _root_.Stacks.Algebra.Presentation.addGenAux_surjective (w : ρ → MvPolynomial ι R) :
+    Function.Surjective (Stacks.Algebra.Presentation.addGenAux w) :=
+  fun p ↦ ⟨rename Sum.inr p, Stacks.Algebra.Presentation.addGenAux_rename w p⟩
 
 variable (P : Presentation R S ι σ) (w : ρ → MvPolynomial ι R)
 
 /-- The relations of `Algebra.Presentation.addGenerators`: the old ones, renamed, preceded by the
 relations `z_k - w_k` which express the new generators through the old variables. -/
-noncomputable def addGeneratorsRelation : ρ ⊕ σ → MvPolynomial (ρ ⊕ ι) R :=
+noncomputable def _root_.Stacks.Algebra.Presentation.addGeneratorsRelation : ρ ⊕ σ → MvPolynomial (ρ ⊕ ι) R :=
   Sum.elim (fun k ↦ X (Sum.inl k) - rename Sum.inr (w k))
     (fun j ↦ rename Sum.inr (P.relation j))
 
 /-- The relation of `Algebra.Presentation.addGeneratorsRelation` indexed by a new generator
 `z_k` is `z_k - w_k`. -/
-@[simp] lemma addGeneratorsRelation_inl (k : ρ) :
-    P.addGeneratorsRelation w (Sum.inl k) = X (Sum.inl k) - rename Sum.inr (w k) := rfl
+@[simp] lemma _root_.Stacks.Algebra.Presentation.addGeneratorsRelation_inl (k : ρ) :
+    (Stacks.Algebra.Presentation.addGeneratorsRelation P w (Sum.inl k)) = X (Sum.inl k) - rename Sum.inr (w k) := rfl
 
 /-- The relation of `Algebra.Presentation.addGeneratorsRelation` indexed by an old relation
 is that relation, renamed into the enlarged set of variables. -/
-@[simp] lemma addGeneratorsRelation_inr (j : σ) :
-    P.addGeneratorsRelation w (Sum.inr j) = rename Sum.inr (P.relation j) := rfl
+@[simp] lemma _root_.Stacks.Algebra.Presentation.addGeneratorsRelation_inr (j : σ) :
+    (Stacks.Algebra.Presentation.addGeneratorsRelation P w (Sum.inr j)) = rename Sum.inr (P.relation j) := rfl
 
-private lemma sub_rename_addGenAux_mem (p : MvPolynomial (ρ ⊕ ι) R) :
-    p - rename Sum.inr (addGenAux w p) ∈
+private lemma _root_.Stacks.Algebra.Presentation.sub_rename_addGenAux_mem (p : MvPolynomial (ρ ⊕ ι) R) :
+    p - rename Sum.inr (Stacks.Algebra.Presentation.addGenAux w p) ∈
       Ideal.span (Set.range fun k : ρ ↦
         (X (Sum.inl k) - rename Sum.inr (w k) : MvPolynomial (ρ ⊕ ι) R)) := by
   set J := Ideal.span (Set.range fun k : ρ ↦
     (X (Sum.inl k) - rename Sum.inr (w k) : MvPolynomial (ρ ⊕ ι) R)) with hJ
   induction p using MvPolynomial.induction_on with
-  | C a => simp [addGenAux]
+  | C a => simp [Stacks.Algebra.Presentation.addGenAux]
   | add p q hp hq =>
       simpa only [map_add, add_sub_add_comm] using Ideal.add_mem J hp hq
   | mul_X p s hp =>
-      have hX : (X s : MvPolynomial (ρ ⊕ ι) R) - rename Sum.inr (addGenAux w (X s)) ∈ J := by
+      have hX : (X s : MvPolynomial (ρ ⊕ ι) R) - rename Sum.inr (Stacks.Algebra.Presentation.addGenAux w (X s)) ∈ J := by
         cases s with
         | inl k =>
-          rw [addGenAux_X_inl]
+          rw [Stacks.Algebra.Presentation.addGenAux_X_inl]
           exact Ideal.subset_span ⟨k, rfl⟩
-        | inr i => simp [addGenAux_X_inr]
+        | inr i => simp [Stacks.Algebra.Presentation.addGenAux_X_inr]
       have h := Ideal.add_mem J (Ideal.mul_mem_right (X s) J hp)
-        (Ideal.mul_mem_left J (rename Sum.inr (addGenAux w p)) hX)
+        (Ideal.mul_mem_left J (rename Sum.inr (Stacks.Algebra.Presentation.addGenAux w p)) hX)
       convert h using 1
       rw [map_mul, map_mul]
       ring
 
-private lemma ker_addGenAux :
-    RingHom.ker (addGenAux w (ι := ι) (R := R)).toRingHom =
+private lemma _root_.Stacks.Algebra.Presentation.ker_addGenAux :
+    RingHom.ker (Stacks.Algebra.Presentation.addGenAux w (ι := ι) (R := R)).toRingHom =
       Ideal.span (Set.range fun k : ρ ↦
         (X (Sum.inl k) - rename Sum.inr (w k) : MvPolynomial (ρ ⊕ ι) R)) := by
   refine le_antisymm (fun p hp ↦ ?_) (Ideal.span_le.mpr ?_)
-  · have h0 : addGenAux w p = 0 := hp
-    have h := sub_rename_addGenAux_mem w p
+  · have h0 : Stacks.Algebra.Presentation.addGenAux w p = 0 := hp
+    have h := Stacks.Algebra.Presentation.sub_rename_addGenAux_mem w p
     rwa [h0, map_zero, sub_zero] at h
   · rintro _ ⟨k, rfl⟩
-    simp [RingHom.mem_ker, addGenAux_X_inl, addGenAux_rename]
+    simp [RingHom.mem_ker, Stacks.Algebra.Presentation.addGenAux_X_inl, Stacks.Algebra.Presentation.addGenAux_rename]
 
-private lemma aeval_addGeneratorsVal :
+private lemma _root_.Stacks.Algebra.Presentation.aeval_addGeneratorsVal :
     (aeval (Sum.elim (fun k ↦ aeval P.val (w k)) P.val) :
-        MvPolynomial (ρ ⊕ ι) R →ₐ[R] S) = (aeval P.val).comp (addGenAux w) := by
+        MvPolynomial (ρ ⊕ ι) R →ₐ[R] S) = (aeval P.val).comp (Stacks.Algebra.Presentation.addGenAux w) := by
   apply MvPolynomial.algHom_ext
   intro s
   cases s with
-  | inl k => simp [addGenAux_X_inl]
-  | inr i => simp [addGenAux_X_inr]
+  | inl k => simp [Stacks.Algebra.Presentation.addGenAux_X_inl]
+  | inr i => simp [Stacks.Algebra.Presentation.addGenAux_X_inr]
 
 /-- Adjoining redundant generators to a presentation. Given a presentation
 `S = R[x_1, …, x_n]/(f_1, …, f_c)` and polynomials `w_k` in the `x_i`, this is the presentation of
 `S` by the variables `z_k, x_i` and the relations `z_k - w_k, f_j`: the `z_k` are new names for
 the elements `w_k(x)` of `S`. -/
-noncomputable def addGenerators : Presentation R S (ρ ⊕ ι) (ρ ⊕ σ) where
+noncomputable def _root_.Stacks.Algebra.Presentation.addGenerators : Presentation R S (ρ ⊕ ι) (ρ ⊕ σ) where
   __ := Generators.ofSurjective (Sum.elim (fun k ↦ aeval P.val (w k)) P.val) <| by
-    rw [aeval_addGeneratorsVal]
-    exact P.aeval_val_surjective.comp (addGenAux_surjective w)
-  relation := P.addGeneratorsRelation w
+    rw [Stacks.Algebra.Presentation.aeval_addGeneratorsVal]
+    exact P.aeval_val_surjective.comp (Stacks.Algebra.Presentation.addGenAux_surjective w)
+  relation := (Stacks.Algebra.Presentation.addGeneratorsRelation P w)
   span_range_relation_eq_ker := by
     have hval : (Generators.ofSurjective
         (Sum.elim (fun k ↦ aeval P.val (w k)) P.val) (ι := ρ ⊕ ι)
-        (by rw [aeval_addGeneratorsVal]
-            exact P.aeval_val_surjective.comp (addGenAux_surjective w))).val =
+        (by rw [Stacks.Algebra.Presentation.aeval_addGeneratorsVal]
+            exact P.aeval_val_surjective.comp (Stacks.Algebra.Presentation.addGenAux_surjective w))).val =
         Sum.elim (fun k ↦ aeval P.val (w k)) P.val := rfl
-    have hmap : Ideal.map (addGenAux w (ι := ι) (R := R)).toRingHom
+    have hmap : Ideal.map (Stacks.Algebra.Presentation.addGenAux w (ι := ι) (R := R)).toRingHom
         (Ideal.span (Set.range fun j ↦
           (rename Sum.inr (P.relation j) : MvPolynomial (ρ ⊕ ι) R))) =
         Ideal.span (Set.range P.relation) := by
       rw [Ideal.map_span]
       congr 1
       rw [← Set.range_comp]
-      exact congrArg Set.range (funext fun j ↦ addGenAux_rename w (P.relation j))
+      exact congrArg Set.range (_root_.funext fun j ↦ Stacks.Algebra.Presentation.addGenAux_rename w (P.relation j))
     have hcomap := Ideal.comap_map_of_surjective
-      (addGenAux w (ι := ι) (R := R)).toRingHom (addGenAux_surjective w)
+      (Stacks.Algebra.Presentation.addGenAux w (ι := ι) (R := R)).toRingHom (Stacks.Algebra.Presentation.addGenAux_surjective w)
       (Ideal.span (Set.range fun j ↦
         (rename Sum.inr (P.relation j) : MvPolynomial (ρ ⊕ ι) R)))
-    rw [hmap, ← RingHom.ker_eq_comap_bot, ker_addGenAux w] at hcomap
+    rw [hmap, ← RingHom.ker_eq_comap_bot, Stacks.Algebra.Presentation.ker_addGenAux w] at hcomap
     have hmem : ∀ y : MvPolynomial ι R,
         aeval P.val y = 0 ↔ y ∈ Ideal.span (Set.range P.relation) := by
       intro y
       rw [P.span_range_relation_eq_ker, P.ker_eq_ker_aeval_val, RingHom.mem_ker]
     have hker : (Generators.ofSurjective
         (Sum.elim (fun k ↦ aeval P.val (w k)) P.val) (ι := ρ ⊕ ι)
-        (by rw [aeval_addGeneratorsVal]
-            exact P.aeval_val_surjective.comp (addGenAux_surjective w))).ker =
-        Ideal.comap (addGenAux w (ι := ι) (R := R)).toRingHom
+        (by rw [Stacks.Algebra.Presentation.aeval_addGeneratorsVal]
+            exact P.aeval_val_surjective.comp (Stacks.Algebra.Presentation.addGenAux_surjective w))).ker =
+        Ideal.comap (Stacks.Algebra.Presentation.addGenAux w (ι := ι) (R := R)).toRingHom
           (Ideal.span (Set.range P.relation)) := by
       rw [Generators.ker_eq_ker_aeval_val, hval]
       ext x
       have hx : aeval (Sum.elim (fun k ↦ aeval P.val (w k)) P.val) x =
-          aeval P.val (addGenAux w x) := by
-        rw [aeval_addGeneratorsVal]; rfl
+          aeval P.val (Stacks.Algebra.Presentation.addGenAux w x) := by
+        rw [Stacks.Algebra.Presentation.aeval_addGeneratorsVal]; rfl
       simp only [RingHom.mem_ker, Ideal.mem_comap, AlgHom.toRingHom_eq_coe, RingHom.coe_coe, hx]
       exact hmem _
-    rw [hker, hcomap, addGeneratorsRelation, Set.Sum.elim_range, Ideal.span_union, sup_comm]
+    rw [hker, hcomap, Stacks.Algebra.Presentation.addGeneratorsRelation, Set.Sum.elim_range, Ideal.span_union, sup_comm]
 
 /-- The relations of `Algebra.Presentation.addGenerators` are
 `Algebra.Presentation.addGeneratorsRelation`. -/
-@[simp] lemma addGenerators_relation :
-    (P.addGenerators w).relation = P.addGeneratorsRelation w := rfl
+@[simp] lemma _root_.Stacks.Algebra.Presentation.addGenerators_relation :
+    ((Stacks.Algebra.Presentation.addGenerators P w)).relation = (Stacks.Algebra.Presentation.addGeneratorsRelation P w) := rfl
 
 /-- In `Algebra.Presentation.addGenerators`, the new generator `z_k` is sent to `w_k(x)` and
 the old generator `x_i` to its image under the original presentation. -/
-@[simp] lemma addGenerators_val :
-    (P.addGenerators w).val = Sum.elim (fun k ↦ aeval P.val (w k)) P.val := rfl
+@[simp] lemma _root_.Stacks.Algebra.Presentation.addGenerators_val :
+    ((Stacks.Algebra.Presentation.addGenerators P w)).val = Sum.elim (fun k ↦ aeval P.val (w k)) P.val := rfl
 
 end AddGenerators
 
@@ -212,7 +212,7 @@ end Algebra.Presentation
 
 namespace Stacks.Smoothing
 
-open Algebra
+open _root_.Algebra
 
 section Construction
 
@@ -264,7 +264,7 @@ the variables `x_i` and `y_j` which makes it presubmersive. -/
 private noncomputable def retractPresentation :
     PreSubmersivePresentation R (MvPolynomial (Fin c) C)
       ((Fin n) ⊕ ((Fin c) ⊕ (Fin n))) ((Fin n) ⊕ (Fin c)) where
-  __ := (polyBasePresentation P).addGenerators (retractW γ)
+  __ := (Stacks.Algebra.Presentation.addGenerators (polyBasePresentation P) (retractW γ))
   map := Sum.elim (fun i ↦ Sum.inr (Sum.inr i)) (fun j ↦ Sum.inr (Sum.inl j))
   map_inj := by
     rintro (i | j) (i' | j') h <;> simp_all
@@ -444,7 +444,7 @@ end Construction
 
 section Main
 
-open Algebra
+open _root_.Algebra
 
 variable {R C : Type*} [CommRing R] [CommRing C] [Algebra R C] {n c : ℕ}
 
@@ -498,7 +498,7 @@ theorem exists_smooth_isStandardSmooth_retraction (R : Type u) (A : Type v) [Com
   let : Algebra.IsRelativeGlobalCompleteIntersection R C := hRGCI
   have hSmoothRC : Algebra.Smooth R C := Algebra.Smooth.comp R A C
   obtain ⟨n, c, P, hP⟩ := hRGCI.out
-  let : P.IsRelativeGlobalCompleteIntersection := hP
+  let : (Stacks.Algebra.Presentation.IsRelativeGlobalCompleteIntersection P) := hP
   obtain ⟨bC, hbC⟩ := Algebra.Presentation.exists_basis_cotangent_relation P
   have : Algebra.FormallySmooth R C := hSmoothRC.formallySmooth
   have : Algebra.FormallySmooth R P.toExtension.Ring :=

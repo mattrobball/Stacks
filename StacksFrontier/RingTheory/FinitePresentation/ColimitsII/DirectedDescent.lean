@@ -52,9 +52,10 @@ Lemma 0C33:
 
 @[expose] public section
 
+namespace Stacks
 universe u
 
-open scoped TensorProduct
+open scoped _root_.TensorProduct
 
 /-! ### Fibre dimensions of presentations -/
 
@@ -88,7 +89,7 @@ theorem Algebra.Presentation.isRelativeGlobalCompleteIntersection_of_relativeDim
     {R S : Type*} [CommRing R] [CommRing S] [Algebra R S] {n c : ℕ}
     (P : Algebra.Presentation R S (Fin n) (Fin c))
     (h : ∀ (q : Ideal S) [q.IsPrime], Algebra.relativeDimensionAt R q + c ≤ n) :
-    P.IsRelativeGlobalCompleteIntersection := by
+    (IsRelativeGlobalCompleteIntersection P) := by
   refine ⟨fun p _ hnt => le_antisymm ?_ ?_⟩
   · obtain ⟨Q, hQ⟩ := Ideal.exists_maximal (p.Fiber S)
     set q := Q.comap (Algebra.TensorProduct.includeRight : S →ₐ[R] p.Fiber S)
@@ -115,7 +116,7 @@ theorem Algebra.Presentation.isRelativeGlobalCompleteIntersection_of_relativeDim
     rw [Nat.card_eq_fintype_card, Fintype.card_fin, Nat.card_eq_fintype_card, Fintype.card_fin]
     calc ringKrullDim (p.Fiber S) + c ≤ ((n - c : ℕ) : WithBot ℕ∞) + c := by gcongr
       _ = n := by norm_cast; omega
-  · have := (P.baseChange p.ResidueField).natCast_le_ringKrullDim_add_natCard
+  · have := (natCast_le_ringKrullDim_add_natCard (P.baseChange p.ResidueField))
     simpa [Nat.card_eq_fintype_card, Fintype.card_fin] using this
 
 /-- A polynomial over a directed colimit of rings comes from a polynomial over some stage. -/
@@ -299,7 +300,7 @@ theorem Algebra.IsRelativeGlobalCompleteIntersection.exists_stage_of_directed
   have : @IsScalarTower (A j) T S Algebra.toSMul Algebra.toSMul Algebra.toSMul :=
     .of_algebraMap_eq fun x => (MvPolynomial.eval₂_C _ _ _).symm
   have hpushT : Algebra.IsPushout (A j) R T S :=
-    P.isPushout_quotient_of_map_eq f hf fun _ => MvPolynomial.eval₂_X _ _ _
+    (Presentation.isPushout_quotient_of_map_eq P f hf) fun _ => MvPolynomial.eval₂_X _ _ _
   have : Algebra.FinitePresentation (A j) T :=
     (Algebra.Presentation.naive (v := f)).finitePresentation_of_isFinite
   obtain ⟨i₁, hji₁, χ₁, hχS, hχA⟩ :=
@@ -336,7 +337,7 @@ theorem Algebra.IsRelativeGlobalCompleteIntersection.exists_stage_of_directed
   have : Algebra.IsPushout (A j) (A μ) T (B μ) := hmodel
   let P' := ((Algebra.Presentation.naive (v := f)).baseChange (A μ)).ofAlgEquiv
     (Algebra.IsPushout.equiv (A j) (A μ) T (B μ))
-  have := P'.isRelativeGlobalCompleteIntersection_of_relativeDimensionAt_add_le
+  have := (Presentation.isRelativeGlobalCompleteIntersection_of_relativeDimensionAt_add_le P')
     fun q _ => hBd_mono (hν₂.trans hμ) hν ⟨q, inferInstance⟩
   exact .of_presentation P'
 
@@ -625,3 +626,4 @@ theorem Algebra.Syntomic.exists_stage_of_directed
     have := Algebra.IsRelativeGlobalCompleteIntersection.away_of_le a b hab hpush (hμν t)
       (b i₁ (μ t) (hμ₁ t) (ĝ t))
     rwa [DirectedSystem.map_map' (fun i j h => b i j h)] at this
+end Stacks

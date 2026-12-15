@@ -50,25 +50,27 @@ The transport of the Galois condition across the equivalence of [Stacks, Tag 0A4
 * [Stacks Project, Tag 0C0Q](https://stacks.math.columbia.edu/tag/0C0Q)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.PreGaloisCategory
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.PreGaloisCategory
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-! ### Maps between base changes -/
 
 /-- The projection to the base change along the second leg of a factorization. -/
-theorem pullbackBaseChangeMap_fst {X S T U : Scheme.{u}} (f : X ⟶ S) (g : T ⟶ S) (h : U ⟶ S)
+theorem pullbackBaseChangeMap_fst {X S T U : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S) (g : T ⟶ S) (h : U ⟶ S)
     (c : T ⟶ U) (hc : c ≫ h = g) :
     pullbackBaseChangeMap f g h c hc ≫ pullback.fst f h = pullback.fst f g :=
   pullback.lift_fst _ _ _
 
 /-- The second projection of a map of base changes is the second projection followed by the
 morphism of bases. -/
-theorem pullbackBaseChangeMap_snd {X S T U : Scheme.{u}} (f : X ⟶ S) (g : T ⟶ S) (h : U ⟶ S)
+theorem pullbackBaseChangeMap_snd {X S T U : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S) (g : T ⟶ S) (h : U ⟶ S)
     (c : T ⟶ U) (hc : c ≫ h = g) :
     pullbackBaseChangeMap f g h c hc ≫ pullback.snd f h = pullback.snd f g ≫ c :=
   pullback.lift_snd _ _ _
@@ -76,8 +78,8 @@ theorem pullbackBaseChangeMap_snd {X S T U : Scheme.{u}} (f : X ⟶ S) (g : T �
 /-- **A map of base changes over a factorization of the base is the pasting isomorphism followed
 by a projection.** For `f : X ⟶ S` and a factorization `c ≫ g` of the base morphism, the map
 `X_T ⟶ X_U` determined by the two projections identifies `X_T` with `(X_U) ×_U T` and projects. -/
-theorem eq_pullbackLeftPullbackSndIso_inv_comp_fst {X S U T : Scheme.{u}} (f : X ⟶ S)
-    (g : U ⟶ S) (c : T ⟶ U) (m : pullback f (c ≫ g) ⟶ pullback f g)
+theorem eq_pullbackLeftPullbackSndIso_inv_comp_fst {X S U T : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S)
+    (g : U ⟶ S) (c : T ⟶ U) (m : Limits.pullback f (c ≫ g) ⟶ Limits.pullback f g)
     (h₁ : m ≫ pullback.fst f g = pullback.fst f (c ≫ g))
     (h₂ : m ≫ pullback.snd f g = pullback.snd f (c ≫ g) ≫ c) :
     m = (pullbackLeftPullbackSndIso f g c).inv ≫ pullback.fst (pullback.snd f g) c := by
@@ -87,7 +89,7 @@ theorem eq_pullbackLeftPullbackSndIso_inv_comp_fst {X S U T : Scheme.{u}} (f : X
 
 /-- **Base-change isomorphisms compose along a factorization.** If a cover `C` of `U` pulls back
 to `B` along `q` and `B` pulls back to `A` along `p`, then `C` pulls back to `A` along `p ≫ q`. -/
-theorem nonempty_iso_finiteEtaleBaseChange_comp {S T U : Scheme.{u}} (p : S ⟶ T) (q : T ⟶ U)
+theorem nonempty_iso_finiteEtaleBaseChange_comp {S T U : AlgebraicGeometry.Scheme.{u}} (p : S ⟶ T) (q : T ⟶ U)
     (pq : S ⟶ U) (hpq : pq = p ≫ q) {A : FiniteEtaleOver S} {B : FiniteEtaleOver T}
     {C : FiniteEtaleOver U} (e₁ : (finiteEtaleBaseChange p).obj B ≅ A)
     (e₂ : (finiteEtaleBaseChange q).obj C ≅ B) :
@@ -101,14 +103,14 @@ theorem nonempty_iso_finiteEtaleBaseChange_comp {S T U : Scheme.{u}} (p : S ⟶ 
 equivalence is itself an equivalence, so it carries the Galois object to a Galois object by
 `CategoryTheory.PreGaloisCategory.isGalois_obj_of_isEquivalence`, and the counit identifies the
 base change of that model with the original cover. -/
-theorem exists_isGalois_essImage_of_isEquivalence {S T : Scheme.{u}} [ConnectedSpace ↥S]
+theorem exists_isGalois_essImage_of_isEquivalence {S T : AlgebraicGeometry.Scheme.{u}} [ConnectedSpace ↥S]
     [ConnectedSpace ↥T] (q : T ⟶ S) (hq : (finiteEtaleBaseChange q).IsEquivalence)
-    (A : FiniteEtaleOver T) [IsGalois A] :
-    ∃ B : FiniteEtaleOver S, IsGalois B ∧
+    (A : FiniteEtaleOver T) [PreGaloisCategory.IsGalois A] :
+    ∃ B : FiniteEtaleOver S, PreGaloisCategory.IsGalois B ∧
       Nonempty ((finiteEtaleBaseChange q).obj B ≅ A) := by
   have := hq
   refine ⟨(finiteEtaleBaseChange q).inv.obj A,
-    isGalois_obj_of_isEquivalence (finiteEtaleBaseChange q).inv A, ?_⟩
+    CategoryTheory.PreGaloisCategory.isGalois_obj_of_isEquivalence (finiteEtaleBaseChange q).inv A, ?_⟩
   exact ⟨(finiteEtaleBaseChange q).asEquivalence.counitIso.app A⟩
 
 /-! ### Tag 0A49 between two base changes -/
@@ -123,13 +125,13 @@ followed by the projection `(X_{k̄})_Ω ⟶ X_{k̄}`, and `X_{k̄}` is proper o
 [Stacks, Tag 0A49] applies to it. -/
 theorem isEquivalence_finiteEtaleBaseChange_of_isAlgClosed_base
     {kbar Omega : Type u} [Field kbar] [Field Omega] [Algebra kbar Omega]
-    [IsAlgClosed kbar] [IsAlgClosed Omega] {S X : Scheme.{u}} (f : X ⟶ S) [IsProper f]
-    (g : Spec (.of kbar) ⟶ S) (w : Spec (.of Omega) ⟶ S)
-    (hw : Spec.map (CommRingCat.ofHom (algebraMap kbar Omega)) ≫ g = w)
-    (m : pullback f w ⟶ pullback f g)
+    [IsAlgClosed kbar] [IsAlgClosed Omega] {S X : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S) [AlgebraicGeometry.IsProper f]
+    (g : AlgebraicGeometry.Spec (.of kbar) ⟶ S) (w : AlgebraicGeometry.Spec (.of Omega) ⟶ S)
+    (hw : AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap kbar Omega)) ≫ g = w)
+    (m : Limits.pullback f w ⟶ Limits.pullback f g)
     (h₁ : m ≫ pullback.fst f g = pullback.fst f w)
     (h₂ : m ≫ pullback.snd f g
-      = pullback.snd f w ≫ Spec.map (CommRingCat.ofHom (algebraMap kbar Omega))) :
+      = pullback.snd f w ≫ AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap kbar Omega))) :
     (finiteEtaleBaseChange m).IsEquivalence := by
   subst hw
   rw [eq_pullbackLeftPullbackSndIso_inv_comp_fst f g _ m h₁ h₂]
@@ -145,16 +147,16 @@ be proper, let `g : Spec k̄ ⟶ S` have algebraically closed residue field, and
 object of `FÉt_{X_{k̄}}` along the canonical `X_Ω ⟶ X_{k̄}`. -/
 theorem exists_isGalois_model_of_isAlgClosed_base
     {kbar Omega : Type u} [Field kbar] [Field Omega] [Algebra kbar Omega]
-    [IsAlgClosed kbar] [IsAlgClosed Omega] {S X : Scheme.{u}} (f : X ⟶ S) [IsProper f]
-    (g : Spec (.of kbar) ⟶ S) (w : Spec (.of Omega) ⟶ S)
-    (hw : Spec.map (CommRingCat.ofHom (algebraMap kbar Omega)) ≫ g = w)
-    [ConnectedSpace ↥(pullback f g)] [ConnectedSpace ↥(pullback f w)]
-    (m : pullback f w ⟶ pullback f g)
+    [IsAlgClosed kbar] [IsAlgClosed Omega] {S X : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S) [AlgebraicGeometry.IsProper f]
+    (g : AlgebraicGeometry.Spec (.of kbar) ⟶ S) (w : AlgebraicGeometry.Spec (.of Omega) ⟶ S)
+    (hw : AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap kbar Omega)) ≫ g = w)
+    [ConnectedSpace ↥(Limits.pullback f g)] [ConnectedSpace ↥(Limits.pullback f w)]
+    (m : Limits.pullback f w ⟶ Limits.pullback f g)
     (h₁ : m ≫ pullback.fst f g = pullback.fst f w)
     (h₂ : m ≫ pullback.snd f g
-      = pullback.snd f w ≫ Spec.map (CommRingCat.ofHom (algebraMap kbar Omega)))
-    (A : FiniteEtaleOver (pullback f w)) [IsGalois A] :
-    ∃ B : FiniteEtaleOver (pullback f g), IsGalois B ∧
+      = pullback.snd f w ≫ AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap kbar Omega)))
+    (A : FiniteEtaleOver (Limits.pullback f w)) [PreGaloisCategory.IsGalois A] :
+    ∃ B : FiniteEtaleOver (Limits.pullback f g), PreGaloisCategory.IsGalois B ∧
       Nonempty ((finiteEtaleBaseChange m).obj B ≅ A) :=
   exists_isGalois_essImage_of_isEquivalence m
     (isEquivalence_finiteEtaleBaseChange_of_isAlgClosed_base f g w hw m h₁ h₂) A
@@ -166,17 +168,17 @@ domain is injective on rings.** The image of the unique point of `Spec Ω` is th
 `ker φ` of the corresponding ring map `φ`, and the generic point of the spectrum of a domain is
 the zero ideal, so `ker φ = 0`. -/
 theorem injective_specPreimage_of_liesOver_genericPoint {R : Type u} [CommRing R] [IsDomain R]
-    {Omega : Type u} [Field Omega] (w : Spec (.of Omega) ⟶ Spec (.of R))
-    (hw : w default = genericPoint (Spec (.of R))) :
-    Function.Injective (Spec.preimage w).hom := by
+    {Omega : Type u} [Field Omega] (w : AlgebraicGeometry.Spec (.of Omega) ⟶ AlgebraicGeometry.Spec (.of R))
+    (hw : w default = genericPoint (AlgebraicGeometry.Spec (.of R))) :
+    Function.Injective (AlgebraicGeometry.Spec.preimage w).hom := by
   rw [RingHom.injective_iff_ker_eq_bot, RingHom.ker_eq_comap_bot]
-  have hw' : w.base default = genericPoint (Spec (.of R)) := hw
-  have h1 : (Spec.map (Spec.preimage w)).base default = (⊥ : PrimeSpectrum R) := by
-    rw [Spec.map_preimage, hw', genericPoint_eq_bot_of_affine]
-  have hd : (default : ↥(Spec (CommRingCat.of Omega))) = (⊥ : PrimeSpectrum Omega) :=
+  have hw' : w.base default = genericPoint (AlgebraicGeometry.Spec (.of R)) := hw
+  have h1 : (AlgebraicGeometry.Spec.map (AlgebraicGeometry.Spec.preimage w)).base default = (⊥ : PrimeSpectrum R) := by
+    rw [AlgebraicGeometry.Spec.map_preimage, hw', AlgebraicGeometry.genericPoint_eq_bot_of_affine]
+  have hd : (default : ↥(AlgebraicGeometry.Spec (CommRingCat.of Omega))) = (⊥ : PrimeSpectrum Omega) :=
     Subsingleton.elim _ _
   rw [hd] at h1
-  have h2 : PrimeSpectrum.comap (Spec.preimage w).hom (⊥ : PrimeSpectrum Omega)
+  have h2 : PrimeSpectrum.comap (AlgebraicGeometry.Spec.preimage w).hom (⊥ : PrimeSpectrum Omega)
       = (⊥ : PrimeSpectrum R) := h1
   have hc := congrArg PrimeSpectrum.asIdeal h2
   simp only [PrimeSpectrum.comap_asIdeal, PrimeSpectrum.asIdeal_bot] at hc
@@ -187,13 +189,14 @@ is an extension of the fraction field.** The underlying ring map is injective by
 `AlgebraicGeometry.injective_specPreimage_of_liesOver_genericPoint`, so it extends over the
 localization at the nonzerodivisors. -/
 theorem exists_ringHom_fractionRing_of_liesOver_genericPoint {R : Type u} [CommRing R]
-    [IsDomain R] {Omega : Type u} [Field Omega] (w : Spec (.of Omega) ⟶ Spec (.of R))
-    (hw : w default = genericPoint (Spec (.of R))) :
+    [IsDomain R] {Omega : Type u} [Field Omega] (w : AlgebraicGeometry.Spec (.of Omega) ⟶ AlgebraicGeometry.Spec (.of R))
+    (hw : w default = genericPoint (AlgebraicGeometry.Spec (.of R))) :
     ∃ ψ : FractionRing R →+* Omega,
-      ψ.comp (algebraMap R (FractionRing R)) = (Spec.preimage w).hom := by
+      ψ.comp (algebraMap R (FractionRing R)) = (AlgebraicGeometry.Spec.preimage w).hom := by
   have hinj := injective_specPreimage_of_liesOver_genericPoint w hw
   exact ⟨IsFractionRing.lift hinj, RingHom.ext fun a ↦ IsFractionRing.lift_algebraMap hinj a⟩
 
 end AlgebraicGeometry
 
 end
+end Stacks

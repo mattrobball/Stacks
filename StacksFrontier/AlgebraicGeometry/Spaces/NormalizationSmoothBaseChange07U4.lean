@@ -51,28 +51,30 @@ The argument is the étale one, with the two inputs that used étaleness replace
 * [Stacks Project, Tag 0GMJ](https://stacks.math.columbia.edu/tag/0GMJ)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- The scheme statement `AlgebraicGeometry.mem_genericPoints_pullbackSnd_of_flat`, for an
 arbitrary cartesian square rather than the chosen fibre product. -/
-theorem mem_genericPoints_of_isPullback_of_flat {P X Y Z : Scheme.{u}} {fst : P ⟶ Z}
-    {snd : P ⟶ X} {g : Z ⟶ Y} {φ : X ⟶ Y} (h : IsPullback fst snd g φ) [Flat φ]
+theorem mem_genericPoints_of_isPullback_of_flat {P X Y Z : AlgebraicGeometry.Scheme.{u}} {fst : P ⟶ Z}
+    {snd : P ⟶ X} {g : Z ⟶ Y} {φ : X ⟶ Y} (h : IsPullback fst snd g φ) [AlgebraicGeometry.Flat φ]
     (hg : ∀ z : Z, z ∈ genericPoints Z → g z ∈ genericPoints Y)
     {w : P} (hw : w ∈ genericPoints P) : snd w ∈ genericPoints X := by
   have hiso : h.isoPullback.hom ≫ pullback.snd g φ = snd := h.isoPullback_hom_snd
-  rw [← hiso, Scheme.Hom.comp_apply]
+  rw [← hiso, AlgebraicGeometry.Scheme.Hom.comp_apply]
   exact mem_genericPoints_pullbackSnd_of_flat g φ hg
     (Scheme.Hom.mem_genericPoints_of_flat h.isoPullback.hom hw)
 
 namespace Space
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-- **Normality ascends along smooth morphisms of algebraic spaces.** An algebraic space smooth
 over a normal algebraic space is normal.
@@ -87,9 +89,9 @@ theorem isNormal_of_isSmooth {F G : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
   obtain ⟨V, q, hqS, hqE, hVn⟩ := hGn
   obtain ⟨U, p, α, hcomm, hpS, hpE⟩ :=
     exists_surjective_etale_presentation_lift B S hS hF hG φ V q hqS hqE
-  have : Smooth ((BigFppfOver.toScheme B S hS).map α) := hφ U V p q α hpE hqE hcomm.symm
-  have : _root_.AlgebraicGeometry.IsNormal ((BigFppfOver.toScheme B S hS).obj V) := hVn
-  exact ⟨U, p, hpS, hpE, _root_.AlgebraicGeometry.isNormal_of_smooth
+  have : AlgebraicGeometry.Smooth ((BigFppfOver.toScheme B S hS).map α) := hφ U V p q α hpE hqE hcomm.symm
+  have : AlgebraicGeometry.IsNormal ((BigFppfOver.toScheme B S hS).obj V) := hVn
+  exact ⟨U, p, hpS, hpE, isNormal_of_smooth
     ((BigFppfOver.toScheme B S hS).map α)⟩
 
 namespace NormalizationData
@@ -108,16 +110,16 @@ that scheme, and the scheme statement of the étale-free half of Stacks 07TD,
 `U`, the normalization morphism of `V` carrying generic points to generic points. -/
 theorem localRingDimension_pullback_snd_eq_zero (D : NormalizationData B S hS G)
     (hG : IsAlgebraicSpace B S hS G) (hF : IsAlgebraicSpace B S hS F) (φ : F ⟶ G)
-    (hφ : IsFlat B S hS φ) (z : points B S hS (pullback D.hom φ))
+    (hφ : IsFlat B S hS φ) (z : points B S hS (Limits.pullback D.hom φ))
     (hz : localRingDimension B S hS z = 0) :
     localRingDimension B S hS (pointsMap B S hS _ (pullback.snd D.hom φ) z) = 0 := by
   let T := BigFppfOver.toScheme B S hS
-  have hN : IsAlgebraicSpace B S hS (pullback D.hom φ) :=
+  have hN : IsAlgebraicSpace B S hS (Limits.pullback D.hom φ) :=
     isAlgebraicSpace_pullback B S hS D.hom φ D.isAlgebraicSpace hF hG
   obtain ⟨V, q, hqS, hqE⟩ := hG.exists_atlas
   obtain ⟨U, p, α, hcomm, hpS, hpE⟩ :=
     exists_surjective_etale_presentation_lift B S hS hF hG φ V q hqS hqE
-  have : Flat (T.map α) := hφ U V p q α hpE hqE hcomm.symm
+  have : AlgebraicGeometry.Flat (T.map α) := hφ U V p q α hpE hqE hcomm.symm
   obtain ⟨hV, Vν, pν, g, e, hpν, hsq1⟩ := D.chart V q
     ((surjective_iff_surjective_pointsMap B S hS G hG V q).mp hqS)
     ((isEtale_iff_presheaf_of_yoneda B S hS q).mpr hqE)
@@ -129,7 +131,7 @@ theorem localRingDimension_pullback_snd_eq_zero (D : NormalizationData B S hS G)
       D.hom (p ≫ φ) := by
     rw [hcomm]
     exact (sqW.map yoneda).paste_horiz hsq1
-  let k : yoneda.obj (pullback pν α) ⟶ pullback D.hom φ :=
+  let k : yoneda.obj (Limits.pullback pν α) ⟶ Limits.pullback D.hom φ :=
     pullback.lift (yoneda.map (pullback.fst pν α) ≫ g) (yoneda.map (pullback.snd pν α) ≫ p)
       (by rw [hbig.w, Category.assoc])
   have hk : IsPullback k (yoneda.map (pullback.snd pν α)) (pullback.snd D.hom φ) p :=
@@ -140,13 +142,13 @@ theorem localRingDimension_pullback_snd_eq_zero (D : NormalizationData B S hS G)
   obtain ⟨u, hu⟩ := (surjective_iff_surjective_pointsMap B S hS F hF U p).mp hpS
     (pointsMap B S hS _ (pullback.snd D.hom φ) z)
   obtain ⟨w, hwz, hwu⟩ := exists_point_of_isPullback_presheaf B S hS hk z u hu.symm
-  have hwgen : pointsToScheme B S hS _ w ∈ genericPoints (T.obj (pullback pν α)) :=
+  have hwgen : pointsToScheme B S hS _ w ∈ genericPoints (T.obj (Limits.pullback pν α)) :=
     (localRingDimension_eq_zero_iff_all_etale_genericPoints B S hS hN z).mp hz _ k _ hkE
       (hwz ▸ chartPoint_pointsToScheme B S hS _ k w)
   have hpνgen : ∀ x : T.obj Vν, x ∈ genericPoints (T.obj Vν) →
       T.map pν x ∈ genericPoints (T.obj V) := by
     intro x hx
-    rw [hpν, Scheme.Hom.comp_apply]
+    rw [hpν, AlgebraicGeometry.Scheme.Hom.comp_apply]
     exact Scheme.normalization_mem_genericPoints _ hV
       (Scheme.Hom.mem_genericPoints_of_flat e.hom hx)
   have hugen : T.map (pullback.snd pν α) (pointsToScheme B S hS _ w) ∈ genericPoints (T.obj U) :=
@@ -173,14 +175,14 @@ theorem isPullback_hom_of_isSmooth (D : NormalizationData B S hS G)
     (D' : NormalizationData B S hS F) (hG : IsAlgebraicSpace B S hS G)
     (hF : IsAlgebraicSpace B S hS F) (φ : F ⟶ G) (hφ : IsSmooth B S hS φ) :
     ∃ m : D'.space ⟶ D.space, IsPullback m D'.hom D.hom φ := by
-  have hN : IsAlgebraicSpace B S hS (pullback D.hom φ) :=
+  have hN : IsAlgebraicSpace B S hS (Limits.pullback D.hom φ) :=
     isAlgebraicSpace_pullback B S hS D.hom φ D.isAlgebraicSpace hF hG
   have hp : IsSmooth B S hS (pullback.fst D.hom φ) :=
     isSmooth_of_isPullback (IsPullback.of_hasPullback D.hom φ) hN hF D.isAlgebraicSpace hG hφ
   have hφflat : IsFlat B S hS φ := isFlat_of_isSmooth B S hS φ hφ
-  have hNn : Space.IsNormal B S hS (pullback D.hom φ) :=
+  have hNn : Space.IsNormal B S hS (Limits.pullback D.hom φ) :=
     isNormal_of_isSmooth hN D.isAlgebraicSpace _ hp (D.isNormal hG)
-  have hgenP : ∀ z : points B S hS (pullback D.hom φ), localRingDimension B S hS z = 0 →
+  have hgenP : ∀ z : points B S hS (Limits.pullback D.hom φ), localRingDimension B S hS z = 0 →
       localRingDimension B S hS
         (pointsMap B S hS _ (pullback.fst D.hom φ ≫ D.hom) z) = 0 := by
     intro z hz
@@ -188,7 +190,7 @@ theorem isPullback_hom_of_isSmooth (D : NormalizationData B S hS G)
     exact (D.bijOn_codimensionZeroPoints_hom hG).1
       (localRingDimension_eq_zero_of_isFlat B S hS hN D.isAlgebraicSpace _
         (isFlat_of_isSmooth B S hS _ hp) z hz)
-  have hgenQ : ∀ z : points B S hS (pullback D.hom φ), localRingDimension B S hS z = 0 →
+  have hgenQ : ∀ z : points B S hS (Limits.pullback D.hom φ), localRingDimension B S hS z = 0 →
       localRingDimension B S hS (pointsMap B S hS _ (pullback.snd D.hom φ) z) = 0 :=
     D.localRingDimension_pullback_snd_eq_zero hG hF φ hφflat
   have hgenM : ∀ z : points B S hS D'.space, localRingDimension B S hS z = 0 →
@@ -200,7 +202,7 @@ theorem isPullback_hom_of_isSmooth (D : NormalizationData B S hS G)
   obtain ⟨m, hm, -⟩ := D.existsUnique_lift_hom hG D'.isAlgebraicSpace
     (D'.hasEtaleLocalProperty_isNormal hF) (D'.hom ≫ φ) hgenM
   refine ⟨m, ?_⟩
-  set lift : D'.space ⟶ pullback D.hom φ := pullback.lift m D'.hom hm with hliftdef
+  set lift : D'.space ⟶ Limits.pullback D.hom φ := pullback.lift m D'.hom hm with hliftdef
   obtain ⟨u, hu, -⟩ := D'.existsUnique_lift_hom hF hN hNn (pullback.snd D.hom φ) hgenQ
   have hliftu : lift ≫ u = 𝟙 D'.space := by
     refine ExistsUnique.unique (D'.existsUnique_lift_hom hF D'.isAlgebraicSpace
@@ -211,7 +213,7 @@ theorem isPullback_hom_of_isSmooth (D : NormalizationData B S hS G)
     refine ExistsUnique.unique (D.existsUnique_lift_hom hG hN hNn
       (pullback.fst D.hom φ ≫ D.hom) hgenP) ?_ rfl
     rw [Category.assoc, hm, ← Category.assoc, hu, pullback.condition]
-  have hulift : u ≫ lift = 𝟙 (pullback D.hom φ) := by
+  have hulift : u ≫ lift = 𝟙 (Limits.pullback D.hom φ) := by
     refine pullback.hom_ext ?_ ?_
     · rw [Category.assoc, hliftdef, pullback.lift_fst, hfst, Category.id_comp]
     · rw [Category.assoc, hliftdef, pullback.lift_snd, hu, Category.id_comp]
@@ -245,3 +247,4 @@ end Space
 end AlgebraicGeometry
 
 end
+end Stacks

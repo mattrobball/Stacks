@@ -70,12 +70,12 @@ back from the base.** If every point of `Y` has an open neighbourhood `W` over w
 `f^♯` is bijective and over whose preimage `ℒ` has a generating section, then `ℒ ≅ f^*ℳ` for an
 invertible `𝒪_Y`-module `ℳ`. -/
 theorem exists_pullbackPicardClass_eq_of_generators (L : X.Modules)
-    (hL : Stacks.SheafOfModules.IsInvertible X.presheaf X.ringCatIsSheaf L)
+    (hL : Stacks.SheafOfModules.IsInvertible X.presheaf (AlgebraicGeometry.Scheme.ringCatIsSheaf X) L)
     (hloc : ∀ y : Y, ∃ W : Y.Opens, y ∈ W ∧
       (∀ A : Y.Opens, A ≤ W → Function.Bijective (f.app A).hom) ∧
       Nonempty (GeneratorSections X.toRingedSpace L (f ⁻¹ᵁ W))) :
-    ∃ (M : Y.Modules) (hM : Stacks.SheafOfModules.IsInvertible Y.presheaf Y.ringCatIsSheaf M),
-      pullbackPicardClass f M hM = X.picardClass L hL := by
+    ∃ (M : Y.Modules) (hM : Stacks.SheafOfModules.IsInvertible Y.presheaf (AlgebraicGeometry.Scheme.ringCatIsSheaf Y) M),
+      pullbackPicardClass f M hM = (AlgebraicGeometry.Scheme.picardClass X L hL) := by
   choose W hyW hbij hgen using hloc
   let gen : ∀ y, GeneratorSections X.toRingedSpace L (f ⁻¹ᵁ W y) := fun y => (hgen y).some
   have hu : ∀ (i j : Y) (A : Y.Opens) (hi : A ≤ W i) (hj : A ≤ W j),
@@ -95,12 +95,12 @@ theorem exists_pullbackPicardClass_eq_of_generators (L : X.Modules)
   obtain ⟨N, hN, ⟨e⟩⟩ :=
     Stacks.InvertiblePullback.exists_isInvertible_pullback_iso_of_targetUnits gen
       (injective_app_of_forall_bijective f W hyW hbij) hyW hu
-  have hN' : Stacks.SheafOfModules.IsInvertible Y.presheaf Y.ringCatIsSheaf N :=
+  have hN' : Stacks.SheafOfModules.IsInvertible Y.presheaf (AlgebraicGeometry.Scheme.ringCatIsSheaf Y) N :=
     (Stacks.SheafOfModules.isInvertible_iff_algebraicGeometry Y.presheaf _ N).mpr hN
   refine ⟨N, hN', ?_⟩
   rw [pullbackPicardClass_eq_picardClass f N hN'
     (Stacks.RingedSpace.modulePullback_isInvertible _ N)]
-  exact (X.picardClass_eq_iff _ L _ hL).mpr ⟨e⟩
+  exact ((AlgebraicGeometry.Scheme.picardClass_eq_iff X _ L _ hL)).mpr ⟨e⟩
 
 end Stacks.PicardGroup
 

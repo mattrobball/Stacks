@@ -77,14 +77,15 @@ two conditions, and neither is a resolution statement in disguise.
 * [Stacks Project, Tag 09SR](https://stacks.math.columbia.edu/tag/09SR)
 -/
 
+namespace Stacks
 @[expose] public section
 
 namespace DGCategory
 
 universe v r
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Pretriangulated
-open CategoryTheory.ObjectProperty
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.Pretriangulated
+open _root_.CategoryTheory.ObjectProperty
 
 variable {R : Type r} [CommRing R] (C : DGCategory.{v, v} R)
 
@@ -115,23 +116,23 @@ theorem yonedaInverseImage_le_of_isTriangulated [Nonempty ι] (Ac : ObjectProper
     [Ac.IsClosedUnderIsomorphisms] [Ac.IsTriangulated] [Ac.IsStableUnderRetracts]
     (hGAc : ∀ i, Ac (G i : C.K)) :
     yonedaInverseImage C G ≤ Ac := by
-  have : ∀ i, IsCompactObject.{v}
+  have : ∀ i, CategoryTheory.IsCompactObject.{v}
       (yonedaObjK (G i) : (rightModuleCategory.{v} C).K) :=
     fun i ↦ isCompactObject_yonedaObjK (G i)
-  have := isTriangulated_retractClosure_map Ac ((yonedaDGFunctor C).onK)
+  have := CategoryTheory.ObjectProperty.isTriangulated_retractClosure_map Ac ((yonedaDGFunctor C).onK)
   intro X hX
   -- `h_X` lies in `N` and is compact, hence lies in the thick closure of the generators.
-  have hmem : ((ofObj fun i ↦ yonedaObjK (G i)).localizingClosure.{v} ⊓
-      IsCompactObject.{v, _, _} (C := (rightModuleCategory.{v} C).K))
+  have hmem : ((CategoryTheory.ObjectProperty.localizingClosure.{v} (ofObj fun i ↦ yonedaObjK (G i))) ⊓
+      CategoryTheory.IsCompactObject.{v, _, _} (C := (rightModuleCategory.{v} C).K))
         (((yonedaDGFunctor C).onK).obj X) :=
     ⟨hX, isCompactObject_of_yonedaImage C ⟨X, ⟨Iso.refl _⟩⟩⟩
-  rw [localizingClosure_inf_isCompactObject_eq_triangEnvelope] at hmem
+  rw [CategoryTheory.ObjectProperty.localizingClosure_inf_isCompactObject_eq_triangEnvelope] at hmem
   -- The thick closure of `Φ(Ac)` contains the generators, hence their thick closure.
   have hle : (ofObj fun i ↦ yonedaObjK (G i)) ≤
       (Ac.map ((yonedaDGFunctor C).onK)).retractClosure :=
     (ofObj_le_iff _ _).2 fun i ↦ (Ac.map ((yonedaDGFunctor C).onK)).le_retractClosure _
       (Ac.prop_map_obj ((yonedaDGFunctor C).onK) (hGAc i))
-  exact prop_of_retractClosure_map_obj Ac ((yonedaDGFunctor C).onK)
+  exact CategoryTheory.ObjectProperty.prop_of_retractClosure_map_obj Ac ((yonedaDGFunctor C).onK)
     ((triangEnvelope_le_iff _).2 hle _ hmem)
 
 /-- **`Z = Ac`, with no resolutions.** The subcategory `Z = Φ⁻¹ N` at which
@@ -159,3 +160,4 @@ end RightModule
 end DGCategory
 
 end
+end Stacks

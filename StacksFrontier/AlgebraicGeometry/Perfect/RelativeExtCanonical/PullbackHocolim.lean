@@ -43,9 +43,9 @@ theorem isHomotopyColimitWith_derivedPullback :
     letI := HasDerivedCategory.standard (SheafOfModules.{u} (structureSheafRing X))
     ∀ {F : ℕ ⥤ DerivedCategory (SheafOfModules.{u} (structureSheafRing Y))}
       [HasCoproduct F.obj] {K : DerivedCategory (SheafOfModules.{u} (structureSheafRing Y))}
-      {c : ∀ n, F.obj n ⟶ K} (_ : IsHomotopyColimitWith F K c)
+      {c : ∀ n, F.obj n ⟶ K} (_ : CategoryTheory.Pretriangulated.IsHomotopyColimitWith F K c)
       [HasCoproduct (F ⋙ derivedPullback f).obj],
-      IsHomotopyColimitWith (F ⋙ derivedPullback f) ((derivedPullback f).obj K)
+      CategoryTheory.Pretriangulated.IsHomotopyColimitWith (F ⋙ derivedPullback f) ((derivedPullback f).obj K)
         (fun n ↦ (derivedPullback f).map (c n)) := by
   let := HasDerivedCategory.standard (SheafOfModules.{u} (structureSheafRing Y))
   let := HasDerivedCategory.standard (SheafOfModules.{u} (structureSheafRing X))

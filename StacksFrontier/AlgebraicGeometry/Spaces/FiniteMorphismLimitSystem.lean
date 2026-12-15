@@ -65,15 +65,17 @@ module.
 * [Stacks Project, Tag 086Z](https://stacks.math.columbia.edu/tag/086Z)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u v w v' w'
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 variable {B S hS}
 
@@ -134,10 +136,10 @@ theorem nonempty_isLimit_affineOverToOver_of_mono {Y : AlgebraicSpaces B S hS}
       Mono g.hom.left.hom := by
     intro X Z g _ hX hZ
     set k : X.obj.left.obj ⟶ Z.obj.left.obj := g.hom.left.hom with hk
-    have hpb : IsAlgebraicSpace B S hS (pullback k k) :=
+    have hpb : IsAlgebraicSpace B S hS (Limits.pullback k k) :=
       isAlgebraicSpace_pullback B S hS k k X.obj.left.property X.obj.left.property
         Z.obj.left.property
-    set W : AlgebraicSpaces B S hS := ⟨pullback k k, hpb⟩ with hW
+    set W : AlgebraicSpaces B S hS := ⟨Limits.pullback k k, hpb⟩ with hW
     set a : W ⟶ X.obj.left := ObjectProperty.homMk (pullback.fst k k) with ha
     set b : W ⟶ X.obj.left := ObjectProperty.homMk (pullback.snd k k) with hb
     have hbfin : IsFinite B S hS b.hom :=
@@ -292,7 +294,7 @@ theorem nonempty_isLimit_affineOverToOver_of_mono {Y : AlgebraicSpaces B S hS}
       Nonempty (IsLimit ((affineOverToOver B S hS Y).mapCone c)) := by
     intro J _ D c hc i₀ hi₀ hcfin hfin hclosed
     classical
-    have hconn : IsConnected J := isConnected_of_isTerminal J hi₀
+    have hconn : CategoryTheory.IsConnected J := isConnected_of_isTerminal J hi₀
     have hmonoD : ∀ i : J, Mono (D.map (hi₀.from i)) := fun i => by
       have := mono_of_isClosedImmersion B S hS _ (hclosed i)
       refine ⟨fun {W} p q hpq => affineOver_hom_ext ?_⟩
@@ -476,7 +478,7 @@ theorem exists_integralFiniteSystem_of_isFinite_of_presentation
     exact F'.map_mono _
   have : IsFiltered I := inferInstance
   have : IsCofiltered Iᵒᵖ := inferInstance
-  have : IsConnected Iᵒᵖ := IsCofiltered.isConnected Iᵒᵖ
+  have : CategoryTheory.IsConnected Iᵒᵖ := IsCofiltered.isConnected Iᵒᵖ
   obtain ⟨⟨hpre⟩, hclosed⟩ :=
     nonempty_isLimit_affineOverToOver_of_mono DA cu hculim hZfin hDAfin hDAmono
   refine ⟨
@@ -537,3 +539,4 @@ theorem exists_integralFiniteSystem_of_isFinite {X Y : (BigFppfOver B S hS)ᵒ�
 end AlgebraicGeometry.Space
 
 end
+end Stacks

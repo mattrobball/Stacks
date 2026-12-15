@@ -73,6 +73,7 @@ of Stacks 07VF produce and the one their consumers use, and it avoids a second
 * [Stacks Project, Tag 07VF](https://stacks.math.columbia.edu/tag/07VF)
 -/
 
+namespace Stacks
 @[expose] public section
 
 universe u
@@ -395,9 +396,9 @@ the property the comparison of Stacks 07VF has. -/
 def GradedAlgEquiv.IsInducedByIdentity {J : Ideal A} (e : GradedAlgEquiv J (A ⧸ R) (A ⧸ R')) :
     Prop :=
   ∀ (n : ℕ) (z : power (M := A) J n),
-    e.toPieceEquiv n (_root_.AssociatedGraded.mk J n
+    e.toPieceEquiv n (AssociatedGraded.mk J n
         ⟨Ideal.Quotient.mk R (z : A), mk_mem_power_quotient J R n z.property⟩) =
-      _root_.AssociatedGraded.mk J n
+      AssociatedGraded.mk J n
         ⟨Ideal.Quotient.mk R' (z : A), mk_mem_power_quotient J R' n z.property⟩
 
 /-- **The quotient-ring reading of a comparison induced by the identity is induced by the
@@ -406,15 +407,15 @@ This is the form in which a chart-local presentation consumes the comparison. -/
 theorem GradedAlgEquiv.quotientPieceEquiv_mk_of_isInducedByIdentity {J : Ideal A}
     (e : GradedAlgEquiv J (A ⧸ R) (A ⧸ R')) (he : e.IsInducedByIdentity) (n : ℕ)
     (z : power (M := A) J n) :
-    e.quotientPieceEquiv n (_root_.AssociatedGraded.mk (J.map (Ideal.Quotient.mk R)) n
+    e.quotientPieceEquiv n (AssociatedGraded.mk (J.map (Ideal.Quotient.mk R)) n
         ⟨Ideal.Quotient.mk R (z : A),
           (mem_power_map_iff J R n).2 (mk_mem_power_quotient J R n z.property)⟩) =
-      _root_.AssociatedGraded.mk (J.map (Ideal.Quotient.mk R')) n
+      AssociatedGraded.mk (J.map (Ideal.Quotient.mk R')) n
         ⟨Ideal.Quotient.mk R' (z : A),
           (mem_power_map_iff J R' n).2 (mk_mem_power_quotient J R' n z.property)⟩ := by
   change pieceRestrictScalarsEquiv J R' n (e.toPieceEquiv n
       ((pieceRestrictScalarsEquiv J R n).symm
-        (_root_.AssociatedGraded.mk (J.map (Ideal.Quotient.mk R)) n _))) = _
+        (AssociatedGraded.mk (J.map (Ideal.Quotient.mk R)) n _))) = _
   rw [pieceRestrictScalarsEquiv_symm_mk, he n z, pieceRestrictScalarsEquiv_mk]
 
 /-! ### Transport along a ring isomorphism
@@ -606,3 +607,4 @@ end RingTransport
 end AssociatedGraded
 
 end
+end Stacks

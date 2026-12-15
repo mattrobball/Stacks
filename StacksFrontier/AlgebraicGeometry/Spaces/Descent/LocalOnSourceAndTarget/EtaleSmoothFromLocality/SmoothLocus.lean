@@ -10,9 +10,10 @@ under smooth base change, computed through affine spaces over the residue fields
 coordinate shears and endomorphisms `xᵢ - xᵢ ^ p`.
 -/
 
+namespace Stacks
 @[expose] public section
 
-open AlgebraicGeometry CategoryTheory
+open _root_.AlgebraicGeometry _root_.CategoryTheory
 
 universe u v w
 
@@ -101,7 +102,7 @@ private theorem affineSpace_over_map_apply {A B : Scheme.{u}} {n : Type u} (g : 
 
 section RelativeSmoothLocus
 
-open CategoryTheory.Limits
+open _root_.CategoryTheory.Limits
 
 variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
   (P : MorphismProperty (AlgebraicSpaces B S hS))
@@ -493,7 +494,7 @@ the largest open locus of the second projection and `g` is smooth at its image. 
 private lemma mem_largestOpen_of_mem_largestOpen_pullback_snd
     {X Y Y' : Scheme.{u}} [Y.Over S] [Y'.Over S] [Fact (B.Contains X)] [Fact (B.Contains Y)]
       [Fact (B.Contains Y')] (f : X ⟶ Y) (g : Y' ⟶ Y) [g.IsOver S]
-    (z : (pullback f g : Scheme.{u}))
+    (z : (Limits.pullback f g : Scheme.{u}))
     (hg : InfinitesimalLifting.SmoothAt g
       ((pullback.snd f g).base z))
     (hz : z ∈ relativeLargestOpen B S hS P (pullback.snd f g)) :
@@ -541,7 +542,7 @@ largest open loci simultaneously as soon as `g` is smooth at the image point. -/
 lemma mem_largestOpen_iff_of_smooth_pullback
     {X Y Y' : Scheme.{u}} [Y.Over S] [Y'.Over S] [Fact (B.Contains X)] [Fact (B.Contains Y)]
       [Fact (B.Contains Y')] (f : X ⟶ Y) (g : Y' ⟶ Y) [g.IsOver S]
-    (z : (pullback f g : Scheme.{u}))
+    (z : (Limits.pullback f g : Scheme.{u}))
     (hg : InfinitesimalLifting.SmoothAt g
       ((pullback.snd f g).base z)) :
     (pullback.fst f g).base z ∈ relativeLargestOpen B S hS P f ↔
@@ -554,3 +555,4 @@ end RelativeSmoothLocus
 end AlgebraicGeometry
 
 end
+end Stacks

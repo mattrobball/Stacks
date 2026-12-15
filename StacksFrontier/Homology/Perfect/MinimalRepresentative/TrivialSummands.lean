@@ -16,7 +16,8 @@ a principal localization `R_f` with `f ∉ p` gives `exists_away_iso_biprod_triv
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits CochainComplex.DerivedExtensionScalars
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits CochainComplex.DerivedExtensionScalars
 
 open scoped TensorProduct ChangeOfRings
 
@@ -659,3 +660,4 @@ theorem exists_away_iso_biprod_trivial_complexes
     (exists_extendScalars_biprod_trivialCones_iso.{u, v} S N degreeM).some
 
 end StacksDraft.Perfect
+end Stacks

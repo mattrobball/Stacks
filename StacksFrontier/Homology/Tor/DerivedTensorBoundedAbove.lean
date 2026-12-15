@@ -67,13 +67,15 @@ categories.
 * [Stacks Project, Tag 064K](https://stacks.math.columbia.edu/tag/064K)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.MonoidalCategory
+open _root_.CategoryTheory _root_.CategoryTheory.Limits CategoryTheory.MonoidalCategory
 
 universe u v d
 
 namespace CochainComplex.DerivedTensor
+open scoped _root_.CochainComplex
 
 variable {R : Type u} [CommRing R]
 
@@ -100,7 +102,7 @@ theorem exists_projective_isStrictlyLE_representative
 /-- **[stacks 064K] for a bounded above complex of projectives.**  Projective modules are flat,
 so such a complex is K-flat. -/
 theorem kFlat_of_projective_isStrictlyLE (P : CochainComplex (ModuleCat.{max u v} R) ℤ) (a : ℤ)
-    [P.IsStrictlyLE a] (hproj : ∀ i, Projective (P.X i)) : P.KFlat := by
+    [P.IsStrictlyLE a] (hproj : ∀ i, Projective (P.X i)) : (KFlat P) := by
   have hflat : ∀ i : ℤ, Module.Flat R (P.X i) := fun i => by
     have := hproj i
     infer_instance
@@ -126,7 +128,7 @@ product vanishes strictly above `a + b`, so `Q` of it lies in `D^{≤ a + b}`. -
 theorem isLE_of_kFlatComparison [HasDerivedCategory.{d} (ModuleCat.{max u v} R)]
     (T K L : DerivedCategory (ModuleCat.{max u v} R)) (a b : ℤ) [K.IsLE a] [L.IsLE b]
     (comparison : ∀ P Q : CochainComplex (ModuleCat.{max u v} R) ℤ,
-      (K ≅ DerivedCategory.Q.obj P) → (L ≅ DerivedCategory.Q.obj Q) → P.KFlat → Q.KFlat →
+      (K ≅ DerivedCategory.Q.obj P) → (L ≅ DerivedCategory.Q.obj Q) → (KFlat P) → (KFlat Q) →
         Nonempty (T ≅ DerivedCategory.Q.obj (HomologicalComplex.tensorObj P Q))) :
     T.IsLE (a + b) := by
   obtain ⟨P, hP, hPa, ⟨eP⟩⟩ := exists_projective_isStrictlyLE_representative K a
@@ -146,3 +148,4 @@ theorem isLE_of_kFlatComparison [HasDerivedCategory.{d} (ModuleCat.{max u v} R)]
 end CochainComplex.DerivedTensor
 
 end
+end Stacks

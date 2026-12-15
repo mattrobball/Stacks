@@ -39,13 +39,15 @@ quasi-separatedness.
 * [Stacks Project, Tag 0EPZ](https://stacks.math.columbia.edu/tag/0EPZ)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory TopologicalSpace
+open _root_.CategoryTheory _root_.TopologicalSpace
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] pointTopology
 
@@ -69,3 +71,4 @@ alias isPrimeDivisor_tfae_of_isIntegralSpace' := isPrimeDivisor_tfae
 end AlgebraicGeometry.Space
 
 end
+end Stacks

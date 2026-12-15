@@ -20,6 +20,7 @@ of `U` over `X` is an isomorphism.
 * [Stacks Project, Tag 0EBS](https://stacks.math.columbia.edu/tag/0EBS)
 -/
 
+namespace Stacks
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits
@@ -28,14 +29,16 @@ open Stacks.Frobenius
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- The relative Frobenius of an étale scheme is an isomorphism. -/
 @[stacks 0EBS, sga "4½ Fonctions_L 3.4", sga "5 XV 1.Proposition2" "Clause c) 2)"]
-public instance isIso_relativeFrobenius_of_etale (X : Scheme.{u}) (p : ℕ)
-    [Fact p.Prime] (hX : IsInCharacteristic X p) (U : Over X) [Etale U.hom] :
+public instance isIso_relativeFrobenius_of_etale (X : AlgebraicGeometry.Scheme.{u}) (p : ℕ)
+    [Fact p.Prime] (hX : IsInCharacteristic X p) (U : Over X) [AlgebraicGeometry.Etale U.hom] :
     IsIso (relativeFrobenius X p hX U) :=
   inferInstance
 
 end AlgebraicGeometry
 
 end
+end Stacks

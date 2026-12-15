@@ -109,7 +109,7 @@ public theorem isTranscendentalSeparable_of_bijective_algebraMap (k : Type u) (K
 private theorem isNodalAlgebra_stalk_of_isNode_of_bijective (k : Type u) [Field k]
     (X : Scheme.{u}) [X.Over (Spec (.of k))] [LocallyOfFiniteType (X ↘ Spec (.of k))]
     (hdim : topologicalKrullDim X = 1) (x : X) (hnode : IsNode k X x)
-    (hbij : Function.Bijective (fieldToResidue (X ↘ Spec (.of k)) x).hom) :
+    (hbij : Function.Bijective (AlgebraicGeometry.fieldToResidue (X ↘ Spec (.of k)) x).hom) :
     letI : Algebra k (X.presheaf.stalk x) :=
       ((Scheme.ΓSpecIso (.of k)).inv ≫ (X ↘ Spec (.of k)).appTop ≫
         X.presheaf.germ ⊤ x trivial).hom.toAlgebra
@@ -362,15 +362,15 @@ public theorem isSplitNode_tfae_normalizationFibre_adicCompletion
     letI : Algebra k (X.presheaf.stalk x) :=
       ((Scheme.ΓSpecIso (.of k)).inv ≫ (X ↘ Spec (.of k)).appTop ≫
         X.presheaf.germ ⊤ x trivial).hom.toAlgebra
-    let ν := normalizationOverField k (X ↘ Spec (.of k))
+    let ν := AlgebraicGeometry.normalizationOverField k (X ↘ Spec (.of k))
     let c₁ : Prop := IsSplitNode k X x
     let c₂ : Prop :=
       IsNode k X x ∧
-        ∃ x₁ x₂ : normalizationSchemeOverField k (X ↘ Spec (.of k)),
+        ∃ x₁ x₂ : AlgebraicGeometry.normalizationSchemeOverField k (X ↘ Spec (.of k)),
           x₁ ≠ x₂ ∧
-            {y : normalizationSchemeOverField k (X ↘ Spec (.of k)) | ν y = x} = {x₁, x₂} ∧
-              Function.Bijective (fieldToResidue (ν ≫ (X ↘ Spec (.of k))) x₁).hom ∧
-                Function.Bijective (fieldToResidue (ν ≫ (X ↘ Spec (.of k))) x₂).hom
+            {y : AlgebraicGeometry.normalizationSchemeOverField k (X ↘ Spec (.of k)) | ν y = x} = {x₁, x₂} ∧
+              Function.Bijective (AlgebraicGeometry.fieldToResidue (ν ≫ (X ↘ Spec (.of k))) x₁).hom ∧
+                Function.Bijective (AlgebraicGeometry.fieldToResidue (ν ≫ (X ↘ Spec (.of k))) x₂).hom
     let c₃ : Prop :=
       Nonempty (AdicCompletion (maximalIdeal (X.presheaf.stalk x)) (X.presheaf.stalk x) ≃ₐ[k]
         (MvPowerSeries (Fin 2) k ⧸
@@ -389,18 +389,18 @@ public theorem isSplitNode_tfae_normalizationFibre_adicCompletion
   -- at a node, two points of the normalization above `x` is the splitting of the quadratic
   -- algebra: both say that `x` has two branches
   have hfibre : ∀ _ : IsNodalAlgebra k A,
-      Set.encard {y : normalizationSchemeOverField k (X ↘ Spec (.of k)) | ν y = x} = 2 ↔
+      Set.encard {y : AlgebraicGeometry.normalizationSchemeOverField k (X ↘ Spec (.of k)) | ν y = x} = 2 ↔
         Nonempty (quadraticAlgebra A ≃ₐ[ResidueField A] (ResidueField A × ResidueField A)) := by
     intro hA
-    rw [← numberOfBranches_eq_encard_normalizationFiber X
-      (finite_irreducibleComponents_of_locallyOfFiniteType k (X ↘ Spec (.of k))) x]
+    rw [← AlgebraicGeometry.numberOfBranches_eq_encard_normalizationFiber X
+      (AlgebraicGeometry.finite_irreducibleComponents_of_locallyOfFiniteType k (X ↘ Spec (.of k))) x]
     exact (nonempty_quadraticAlgebra_algEquiv_prod_iff_numberOfBranches_eq_two k A hA).symm
   tfae_have 1 → 2 := by
     intro hsplit
     have hA : IsNodalAlgebra k A := isNodalAlgebra_stalk_of_isSplitNode k X hdim x hsplit
     obtain ⟨x₁, x₂, hne, hset⟩ := Set.encard_eq_two.mp ((hfibre hA).mpr hsplit.2.2)
     have hres : ∀ z ∈ ({x₁, x₂} : Set _),
-        Function.Bijective (fieldToResidue (ν ≫ (X ↘ Spec (.of k))) z).hom := fun z hz ↦
+        Function.Bijective (AlgebraicGeometry.fieldToResidue (ν ≫ (X ↘ Spec (.of k))) z).hom := fun z hz ↦
       bijective_fieldToResidue_normalization_of_isNodalAlgebra k (X ↘ Spec (.of k)) x hA
         hsplit.2.1 hsplit.2.2 z (hset.ge hz)
     exact ⟨hsplit.1, x₁, x₂, hne, hset, hres x₁ (Set.mem_insert _ _),
@@ -408,7 +408,7 @@ public theorem isSplitNode_tfae_normalizationFibre_adicCompletion
   tfae_have 2 → 1 := by
     rintro ⟨hnode, x₁, x₂, hne, hset, hres₁, -⟩
     have h₁ : ν x₁ = x := hset.ge (Set.mem_insert _ _)
-    have hresx : Function.Bijective (fieldToResidue (X ↘ Spec (.of k)) x).hom :=
+    have hresx : Function.Bijective (AlgebraicGeometry.fieldToResidue (X ↘ Spec (.of k)) x).hom :=
       bijective_fieldToResidue_of_bijective_fieldToResidue_normalization k
         (X ↘ Spec (.of k)) x x₁ h₁ hres₁
     have hA : IsNodalAlgebra k A :=

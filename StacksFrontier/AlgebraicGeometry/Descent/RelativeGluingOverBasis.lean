@@ -76,6 +76,7 @@ presentation of the source, together with the uniqueness clause, which Mathlib d
 * [Stacks Project, Tag 01LH](https://stacks.math.columbia.edu/tag/01LH)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits TopologicalSpace
@@ -83,8 +84,9 @@ open CategoryTheory CategoryTheory.Limits TopologicalSpace
 universe u
 
 namespace AlgebraicGeometry.Scheme
+open scoped _root_.AlgebraicGeometry _root_.AlgebraicGeometry.Scheme
 
-variable {S : Scheme.{u}}
+variable {S : AlgebraicGeometry.Scheme.{u}}
 
 /-! ### The open cover by the members of a basis of the topology -/
 
@@ -94,7 +96,7 @@ def basisCover (B : Set S.Opens) (hB : Opens.IsBasis B) : S.OpenCover where
   X U := U.val
   f U := U.val.ι
   mem₀ := by
-    rw [Scheme.presieve₀_mem_precoverage_iff]
+    rw [AlgebraicGeometry.Scheme.presieve₀_mem_precoverage_iff]
     refine ⟨fun x ↦ ?_, inferInstance⟩
     obtain ⟨V, hV, hxV, -⟩ := Opens.isBasis_iff_nbhd.mp hB (U := ⊤) (Opens.mem_top x)
     exact ⟨⟨V, hV⟩, ⟨⟨x, hxV⟩, rfl⟩⟩
@@ -132,11 +134,11 @@ lemma basisCover_trans (B : Set S.Opens) (hB : Opens.IsBasis B) {U V : B} (h : U
 over each `U ∈ B`, and for each inclusion `V ⊆ U` of members of `B` a morphism
 `res : obj V ⟶ obj U` which identifies `obj V` with the part of `obj U` over `V`, subject to the
 cocycle condition for a chain `W ⊆ V ⊆ U`. -/
-structure BasisGluingData (S : Scheme.{u}) (B : Set S.Opens) where
+structure BasisGluingData (S : AlgebraicGeometry.Scheme.{u}) (B : Set S.Opens) where
   /-- The scheme living over the member `U` of the basis. -/
-  obj : B → Scheme.{u}
+  obj : B → AlgebraicGeometry.Scheme.{u}
   /-- The structure morphism of `obj U`, as a morphism to `U`. -/
-  proj (U : B) : obj U ⟶ (U.val : Scheme.{u})
+  proj (U : B) : obj U ⟶ (U.val : AlgebraicGeometry.Scheme.{u})
   /-- The restriction morphism `ρ^U_V` attached to an inclusion `V ⊆ U` of members of `B`. -/
   res {V U : B} (h : V.val ≤ U.val) : obj V ⟶ obj U
   /-- The restriction morphism identifies `obj V` with the part of `obj U` lying over `V`. -/
@@ -157,7 +159,7 @@ identity.
 This is not part of the datum: the Cartesian square for `U ⊆ U` makes `res` a split epimorphism
 and the cocycle condition makes it idempotent, which forces it to be the identity. -/
 lemma res_self (U : B) (h : U.val ≤ U.val) : D.res h = 𝟙 _ := by
-  have hpb : IsPullback (D.res h) (D.proj U) (D.proj U) (𝟙 (U.val : Scheme.{u})) :=
+  have hpb : IsPullback (D.res h) (D.proj U) (D.proj U) (𝟙 (U.val : AlgebraicGeometry.Scheme.{u})) :=
     S.homOfLE_rfl U.val ▸ D.isPullback_res h
   have hl : hpb.lift (𝟙 _) (D.proj U) (by simp) ≫ D.res h = 𝟙 _ := hpb.lift_fst _ _ _
   calc D.res h = (hpb.lift (𝟙 _) (D.proj U) (by simp) ≫ D.res h) ≫ D.res h := by
@@ -167,11 +169,11 @@ lemma res_self (U : B) (h : U.val ≤ U.val) : D.res h = 𝟙 _ := by
     _ = 𝟙 _ := hl
 
 /-- Each restriction morphism of a gluing datum is an open immersion. -/
-instance isOpenImmersion_res {V U : B} (h : V.val ≤ U.val) : IsOpenImmersion (D.res h) :=
+instance isOpenImmersion_res {V U : B} (h : V.val ≤ U.val) : AlgebraicGeometry.IsOpenImmersion (D.res h) :=
   MorphismProperty.of_isPullback (D.isPullback_res h).flip inferInstance
 
 /-- The diagram of the pieces of a gluing datum, indexed by the basis ordered by inclusion. -/
-def functor (hB : Opens.IsBasis B) : (basisCover B hB).I₀ ⥤ Scheme.{u} where
+def functor (hB : Opens.IsBasis B) : (basisCover B hB).I₀ ⥤ AlgebraicGeometry.Scheme.{u} where
   obj U := D.obj U
   map {_ _} f := D.res (leOfHom f)
   map_id U := D.res_self U _
@@ -187,7 +189,7 @@ def relativeGluingData (hB : Opens.IsBasis B) : (basisCover B hB).RelativeGluing
   equifibered := fun {_ _} f ↦ D.isPullback_res (leOfHom f)
 
 /-- The scheme obtained by gluing the pieces of a gluing datum over a basis. -/
-def glued (hB : Opens.IsBasis B) : Scheme.{u} := (D.relativeGluingData hB).glued
+def glued (hB : Opens.IsBasis B) : AlgebraicGeometry.Scheme.{u} := (D.relativeGluingData hB).glued
 
 /-- The structure morphism of the glued scheme. -/
 def toBase (hB : Opens.IsBasis B) : D.glued hB ⟶ S := (D.relativeGluingData hB).toBase
@@ -214,7 +216,7 @@ of `S`: a scheme over `S` together with, for each `U ∈ B`, a chart identifying
 part of it lying over `U`, compatibly with the restriction morphisms of `D`. -/
 structure Gluing where
   /-- The underlying scheme. -/
-  base : Scheme.{u}
+  base : AlgebraicGeometry.Scheme.{u}
   /-- The structure morphism to `S`. -/
   toBase : base ⟶ S
   /-- The chart attached to a member of the basis. -/
@@ -237,14 +239,14 @@ namespace Gluing
 variable {D : BasisGluingData S B} (G : D.Gluing)
 
 /-- Each chart of a solution of the gluing problem is an open immersion. -/
-instance isOpenImmersion_chart (U : B) : IsOpenImmersion (G.chart U) :=
+instance isOpenImmersion_chart (U : B) : AlgebraicGeometry.IsOpenImmersion (G.chart U) :=
   MorphismProperty.of_isPullback (G.isPullback_chart U) inferInstance
 
 /-- A point in the image of the chart attached to `U` lies over `U`. -/
 lemma toBase_chart_apply (U : B) (y : D.obj U) : G.toBase ((G.chart U) y) ∈ U.val := by
   have h : (G.chart U ≫ G.toBase) y = (D.proj U ≫ U.val.ι) y := by
     rw [← (G.isPullback_chart U).w]
-  rw [Scheme.Hom.comp_apply] at h
+  rw [AlgebraicGeometry.Scheme.Hom.comp_apply] at h
   rw [h]
   exact (D.proj U y).property
 
@@ -254,12 +256,12 @@ def cover (hB : Opens.IsBasis B) : G.base.OpenCover where
   X U := D.obj U
   f U := G.chart U
   mem₀ := by
-    rw [Scheme.presieve₀_mem_precoverage_iff]
+    rw [AlgebraicGeometry.Scheme.presieve₀_mem_precoverage_iff]
     refine ⟨fun x ↦ ?_, fun U ↦ inferInstance⟩
     obtain ⟨V, hV, hxV, -⟩ :=
       Opens.isBasis_iff_nbhd.mp hB (U := ⊤) (Opens.mem_top (G.toBase x))
     obtain ⟨y, -, hy⟩ :=
-      exists_preimage_of_isPullback (G.isPullback_chart ⟨V, hV⟩) ⟨G.toBase x, hxV⟩ x rfl
+      AlgebraicGeometry.Scheme.exists_preimage_of_isPullback (G.isPullback_chart ⟨V, hV⟩) ⟨G.toBase x, hxV⟩ x rfl
     exact ⟨⟨V, hV⟩, ⟨y, hy⟩⟩
 
 /-- The index type of the cover of a solution by its charts is ordered by inclusion of opens. -/
@@ -275,20 +277,20 @@ lemma exists_lift_res_eq (hB : Opens.IsBasis B) (i j : B)
         (by rw [G.res_comp_chart, G.res_comp_chart]) y = x := by
   have hcond : G.chart i (pullback.fst (G.chart i) (G.chart j) x)
       = G.chart j (pullback.snd (G.chart i) (G.chart j) x) := by
-    rw [← Scheme.Hom.comp_apply, ← Scheme.Hom.comp_apply, pullback.condition]
+    rw [← AlgebraicGeometry.Scheme.Hom.comp_apply, ← AlgebraicGeometry.Scheme.Hom.comp_apply, pullback.condition]
   have hmeet : G.toBase (G.chart i (pullback.fst (G.chart i) (G.chart j) x)) ∈ i.val ⊓ j.val := by
     refine ⟨G.toBase_chart_apply i _, ?_⟩
     rw [hcond]
     exact G.toBase_chart_apply j _
   obtain ⟨W, hW, hxW, hWle⟩ := Opens.isBasis_iff_nbhd.mp hB hmeet
   obtain ⟨y, -, hy⟩ :=
-    exists_preimage_of_isPullback (G.isPullback_chart ⟨W, hW⟩) ⟨_, hxW⟩
+    AlgebraicGeometry.Scheme.exists_preimage_of_isPullback (G.isPullback_chart ⟨W, hW⟩) ⟨_, hxW⟩
       (G.chart i (pullback.fst (G.chart i) (G.chart j) x)) rfl
   refine ⟨⟨W, hW⟩, le_trans hWle inf_le_left, le_trans hWle inf_le_right, y, ?_⟩
   apply (pullback.snd (G.chart i) (G.chart j)).injective
-  rw [← Scheme.Hom.comp_apply, pullback.lift_snd]
+  rw [← AlgebraicGeometry.Scheme.Hom.comp_apply, pullback.lift_snd]
   apply (G.chart j).injective
-  rw [← Scheme.Hom.comp_apply, G.res_comp_chart, hy, hcond]
+  rw [← AlgebraicGeometry.Scheme.Hom.comp_apply, G.res_comp_chart, hy, hcond]
 
 /-- The cover of a solution by its charts, ordered by inclusion, is locally directed, with
 transition morphisms the restriction morphisms of `D`. -/
@@ -303,7 +305,7 @@ instance (hB : Opens.IsBasis B) : (G.cover hB).LocallyDirected where
     exact ⟨W, homOfLE h₁, homOfLE h₂, y, hy⟩
 
 /-- Two morphisms out of a solution agree if they agree after composition with every chart. -/
-lemma hom_ext (hB : Opens.IsBasis B) {T : Scheme.{u}} {a b : G.base ⟶ T}
+lemma hom_ext (hB : Opens.IsBasis B) {T : AlgebraicGeometry.Scheme.{u}} {a b : G.base ⟶ T}
     (h : ∀ U : B, G.chart U ≫ a = G.chart U ≫ b) : a = b :=
   (G.cover hB).hom_ext a b h
 
@@ -357,7 +359,7 @@ with the part of `X` over `U`, compatibly with the restriction morphisms. -/
 @[stacks 01LH "existence of the glued scheme, with the charts identifying each piece with the
 part of it lying over the corresponding member of the basis"]
 theorem exists_isPullback_res_comp (hB : Opens.IsBasis B) (D : BasisGluingData S B) :
-    ∃ (X : Scheme.{u}) (f : X ⟶ S) (i : ∀ U : B, D.obj U ⟶ X),
+    ∃ (X : AlgebraicGeometry.Scheme.{u}) (f : X ⟶ S) (i : ∀ U : B, D.obj U ⟶ X),
       (∀ U : B, IsPullback (D.proj U) (i U) U.val.ι f) ∧
         ∀ {V U : B} (h : V.val ≤ U.val), D.res h ≫ i U = i V :=
   ⟨D.glued hB, D.toBase hB, D.chart hB, D.isPullback_proj_chart hB,
@@ -368,7 +370,7 @@ isomorphism over `S`: between any two solutions of the gluing problem there is e
 isomorphism compatible with the charts, and it is a morphism over `S`. -/
 @[stacks 01LH "the glued scheme is unique up to unique isomorphism over the base"]
 theorem existsUnique_isoOver (hB : Opens.IsBasis B) (D : BasisGluingData S B)
-    {X X' : Scheme.{u}} {f : X ⟶ S} {f' : X' ⟶ S}
+    {X X' : AlgebraicGeometry.Scheme.{u}} {f : X ⟶ S} {f' : X' ⟶ S}
     {i : ∀ U : B, D.obj U ⟶ X} {i' : ∀ U : B, D.obj U ⟶ X'}
     (hi : ∀ U : B, IsPullback (D.proj U) (i U) U.val.ι f)
     (hi' : ∀ U : B, IsPullback (D.proj U) (i' U) U.val.ι f')
@@ -382,3 +384,4 @@ end BasisGluingData
 end AlgebraicGeometry.Scheme
 
 end
+end Stacks

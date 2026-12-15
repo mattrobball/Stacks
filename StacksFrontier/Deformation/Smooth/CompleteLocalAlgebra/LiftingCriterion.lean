@@ -14,11 +14,12 @@ with the flatness and special-fibre conditions this gives
 `Deformation.smooth_formallySmooth_flat_specialFibre_tfae`, conditions (1)–(4) of Stacks 0DYL.
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
-open IsLocalRing
-open scoped TensorProduct
+open _root_.CategoryTheory
+open _root_.IsLocalRing
+open scoped _root_.TensorProduct
 
 universe u v w
 
@@ -110,7 +111,7 @@ private theorem restrictedCoyonedaProjection_lifts
     exact restrictedCoyonedaProjection_lift_of_lift R f (h f hf) y x g hg
 
 private theorem identity_isFiberedInGroupoids (C : Type*) [Category C] :
-    (𝟭 C).IsFiberedInGroupoids := by
+    (CategoryTheory.Functor.IsFiberedInGroupoids (𝟭 C)) := by
   refine ⟨?_, ?_⟩
   · intro V U f x hx
     subst U
@@ -143,7 +144,7 @@ private theorem restrictedCoyonedaProjection_smallLifts
       (φ := restrictedCoyonedaProjection R)
     · change IsCofiberedInGroupoids
         (Functor.Elements.π (restrictedCoyoneda R))
-      change Functor.IsFiberedInGroupoids
+      change CategoryTheory.Functor.IsFiberedInGroupoids
         (Functor.Elements.π (restrictedCoyoneda R)).op
       constructor
       · intro V U f x hx
@@ -688,3 +689,4 @@ public theorem smooth_formallySmooth_flat_specialFibre_tfae
 end Deformation
 
 end
+end Stacks

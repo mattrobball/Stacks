@@ -37,7 +37,7 @@ universe v u
 
 namespace Stacks.AlgebraicGeometry.ModuleLimits
 
-open Scheme.Modules
+open _root_.AlgebraicGeometry.Scheme.Modules
 
 /- `AlgebraicGeometry.Scheme.Modules` carries its own `Category` instance whose `Hom` field is a
 separate definition, so instance search does not transport facts about colimits in

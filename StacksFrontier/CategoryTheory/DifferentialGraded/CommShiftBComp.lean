@@ -36,11 +36,12 @@ over equal source and target objects to heterogeneously equal ones.
 * [Stacks Project, Tag 09L6](https://stacks.math.columbia.edu/tag/09L6)
 -/
 
+namespace Stacks
 @[expose] public section
 
 namespace DGCategory
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u₁ u₂ u₃ v₁ v₂ v₃ r
 
@@ -72,3 +73,4 @@ theorem DGFunctor.CommShiftB.comp {F : DGFunctor A B} {G : DGFunctor B D} {SA : 
 end DGCategory
 
 end
+end Stacks

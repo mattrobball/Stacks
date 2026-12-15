@@ -63,7 +63,7 @@ results below are instances of those predicates, not clauses of the definition.
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits TopologicalSpace StrictlyPerfect
+open CategoryTheory CategoryTheory.Limits TopologicalSpace _root_.Stacks.StrictlyPerfect
 open AlgebraicGeometry
 
 namespace Stacks.Cohomology.TorAmplitude
@@ -120,12 +120,12 @@ tensor product rather than for an arbitrary certificate — in particular not fo
 public theorem locallyHasFiniteTorDimension_canonical_single_structureSheafModule
     (X : RingedSpace.{u, u}) [HasDerivedCategory.{d} (OXMod.{u} X)]
     [∀ U : Opens X.carrier, HasDerivedCategory.{d} (OXMod.{u} (X.restrict U.isOpenEmbedding))] :
-    RingedSpace.LocallyHasFiniteTorDimension X
-      (RingedSpace.canonicalCertifiedDerivedSheafTensoringFamily X)
+    AlgebraicGeometry.RingedSpace.LocallyHasFiniteTorDimension X
+      (AlgebraicGeometry.RingedSpace.canonicalCertifiedDerivedSheafTensoringFamily X)
       (DerivedCategory.Q.obj
         ((HomologicalComplex.single (OXMod.{u} X) (ComplexShape.up ℤ) 0).obj
           (BoundedFlatRepresentative.structureSheafModule X))) :=
-  (RingedSpace.locallyHasFiniteTorDimension_canonicalCertificate_iff X _).2
+  (AlgebraicGeometry.RingedSpace.locallyHasFiniteTorDimension_canonicalCertificate_iff X _).2
     (locallyHasFiniteTorDimension_single_structureSheafModule X)
 
 end Stacks.Cohomology.TorAmplitude

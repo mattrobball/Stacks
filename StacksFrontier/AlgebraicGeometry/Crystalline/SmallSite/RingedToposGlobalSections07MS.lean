@@ -46,6 +46,7 @@ generators (`toposGlobalSectionsRingHom_zariskiRingedHom_comp`,
 * [Stacks Project, Tag 0GMT](https://stacks.math.columbia.edu/tag/0GMT)
 -/
 
+namespace Stacks
 attribute [local instance high]
   CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
   CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
@@ -67,8 +68,8 @@ attribute [local instance]
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Sheaf AlgebraicGeometry
-  TopologicalSpace Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.Sheaf _root_.AlgebraicGeometry
+  _root_.TopologicalSpace Opposite
 open Stacks.Cohomology.DerivedPushforward Stacks.Cohomology.DerivedPullbackOfToposHom
 
 universe u wA wA' wS
@@ -144,8 +145,8 @@ open `V` of `Z`: the direct image is restriction along `Opens.map φ.base`, so i
 `⊤` are the sections over `φ⁻¹(⊤) = ⊤`. -/
 def zariskiTopSectionsRestrict (V : (Opens Z.carrier)ᵒᵖ) :
     (StacksZariskiSite.opensMapMorphismOfTopoi φ.base).pushforward ⋙
-        sectionsFunctor (Opens.grothendieckTopology Z'.carrier) (op ⊤) ⟶
-      sectionsFunctor (Opens.grothendieckTopology Z.carrier) V where
+        CategoryTheory.Sheaf.sectionsFunctor (Opens.grothendieckTopology Z'.carrier) (op ⊤) ⟶
+      CategoryTheory.Sheaf.sectionsFunctor (Opens.grothendieckTopology Z.carrier) V where
   app F := TypeCat.ofHom fun x ↦
     F.obj.map (homOfLE (fun _ _ ↦ Set.mem_univ _) : V.unop ⟶ (Opens.map φ.base).obj ⊤).op x
   naturality F G m := by
@@ -345,3 +346,4 @@ end Crystalline.GlobalCrystallineSituation.SmallSite
 end
 
 end
+end Stacks

@@ -46,15 +46,17 @@ adjoint is the inverse of `a`; that is the second registration of the tag,
 * [Stacks Project, Tag 0A0F](https://stacks.math.columbia.edu/tag/0A0F)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.RingedSite.isFiniteType_overIdeal_over
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.RingedSite
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] HasDerivedCategory.standard
 
@@ -201,3 +203,4 @@ theorem derivedCompletion_restrict :
 end AlgebraicGeometry.RingedSite
 
 end
+end Stacks

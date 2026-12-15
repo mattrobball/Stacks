@@ -42,7 +42,7 @@ open Stacks.Cohomology.GlobalKunneth
 open Stacks.SheafOfModules.Tensor (ringSheaf sheafTensor)
 open Stacks.Cohomology.DerivedSectionsLeray (sectionsUnitQ derivedSectionsOverOpen
   derivedSectionsOverOpenUnit sectionsOverOpen)
-open RingTheory.TorProducts (cycleClass)
+open _root_.Stacks.RingTheory.TorProducts (cycleClass)
 open scoped CategoryTheory.Prod Stacks.Topology.SheafTensorAdditiveOnOpens
 
 universe u

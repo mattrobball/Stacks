@@ -22,20 +22,22 @@ developments that need it — relative dimension at a point and flatness at a po
   restriction to an open subspace is a pointed étale chart of the morphism.
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- The inclusion of an open subspace is étale as a morphism of presheaves on the site. -/
 theorem presheaf_etale_ι_of_isOpenSubspace {X : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
     (U : Subfunctor X) (hU : IsOpenSubspace B S hS U) :
-    (MorphismProperty.inverseImage (@Etale.{u} : MorphismProperty Scheme.{u})
+    (MorphismProperty.inverseImage (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf U.ι :=
   presheaf_etale_of_isOpenImmersion B S hS hU.2
 
@@ -47,10 +49,10 @@ noncomputable def etaleChartAtPointOfOpenSubspace
     (hU : IsOpenSubspace B S hS U) (f : X ⟶ Y) {x' : points B S hS U.toFunctor}
     (c : EtaleChartAtPoint B S hS (U.ι ≫ f) x') :
     EtaleChartAtPoint B S hS f (pointsMap B S hS U.toFunctor U.ι x') :=
-  have _ : (MorphismProperty.inverseImage (@Etale.{u} : MorphismProperty Scheme.{u})
+  have _ : (MorphismProperty.inverseImage (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).IsStableUnderComposition :=
     inverseImage_isStableUnderComposition B S hS etale_isStableUnderComposition.{u}
-  have _ : (MorphismProperty.inverseImage (@Etale.{u} : MorphismProperty Scheme.{u})
+  have _ : (MorphismProperty.inverseImage (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf.IsStableUnderComposition :=
     MorphismProperty.relative_isStableUnderComposition _
   { U := c.U
@@ -71,3 +73,4 @@ noncomputable def etaleChartAtPointOfOpenSubspace
 end AlgebraicGeometry.Space
 
 end
+end Stacks

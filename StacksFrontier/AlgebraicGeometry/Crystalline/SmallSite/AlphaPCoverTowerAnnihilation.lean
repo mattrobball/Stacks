@@ -109,14 +109,14 @@ any particular morphism of the crystalline theory satisfies it.
 -/
 
 attribute [local instance high]
-  CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
-  CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
+  Stacks.CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
+  Stacks.CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
 
 attribute [local instance high]
-  Crystalline.GlobalCrystallineSituation.SmallSite.instHasSheafifyAddCommGrpCat
-  Crystalline.GlobalCrystallineSituation.SmallSite.instWEqualsLocallyBijectiveAddCommGrpCat
-  Crystalline.GlobalCrystallineSituation.SmallSite.instHasSheafifyBigAddCommGrpCat
-  Crystalline.GlobalCrystallineSituation.SmallSite.instHasSheafifyOpensAddCommGrpCat
+  Stacks.Crystalline.GlobalCrystallineSituation.SmallSite.instHasSheafifyAddCommGrpCat
+  Stacks.Crystalline.GlobalCrystallineSituation.SmallSite.instWEqualsLocallyBijectiveAddCommGrpCat
+  Stacks.Crystalline.GlobalCrystallineSituation.SmallSite.instHasSheafifyBigAddCommGrpCat
+  Stacks.Crystalline.GlobalCrystallineSituation.SmallSite.instHasSheafifyOpensAddCommGrpCat
 
 @[expose] public section
 
@@ -198,9 +198,9 @@ namespace Crystalline.GlobalCrystallineSituation.SmallSite
 
 section Tower
 
-variable (S₀ : GlobalCrystallineSituation.{u})
-  [haveI := instHasSheafifyOpensAddCommGrpCat S₀;
-    HasDerivedCategory.{w'} (Sheaf (opensTopology S₀) AddCommGrpCat.{u + 1})]
+variable (S₀ : Stacks.Crystalline.GlobalCrystallineSituation.{u})
+  [haveI := Stacks.Crystalline.GlobalCrystallineSituation.SmallSite.instHasSheafifyOpensAddCommGrpCat S₀;
+    HasDerivedCategory.{w'} (Sheaf (Stacks.Crystalline.GlobalCrystallineSituation.SmallSite.opensTopology S₀) AddCommGrpCat.{u + 1})]
 
 /-- **An isomorphism satisfies `Annihilation07Q9` for `1`.**  The third term of a distinguished
 triangle whose first map is invertible is a zero object, so all of its cohomology sheaves vanish
@@ -208,11 +208,11 @@ and every scalar annihilates them.
 
 This is the empty stage of the tower `X' = X_n ⟶ ⋯ ⟶ X_0 = X`, whose base case in
 `AlgebraicGeometry.IsAlphaPCoverComposite` is an isomorphism and not an identity. -/
-theorem annihilation07Q9_one_of_isIso
-    {A B : haveI := instHasSheafifyOpensAddCommGrpCat S₀;
-      DerivedCategory.Plus (Sheaf (opensTopology S₀) AddCommGrpCat.{u + 1})}
+theorem _root_.Stacks.Crystalline.GlobalCrystallineSituation.SmallSite.annihilation07Q9_one_of_isIso
+    {A B : haveI := Stacks.Crystalline.GlobalCrystallineSituation.SmallSite.instHasSheafifyOpensAddCommGrpCat S₀;
+      DerivedCategory.Plus (Sheaf (Stacks.Crystalline.GlobalCrystallineSituation.SmallSite.opensTopology S₀) AddCommGrpCat.{u + 1})}
     (e : A ⟶ B) [IsIso e] :
-    Annihilation07Q9 S₀ 1 e := by
+    Stacks.Crystalline.GlobalCrystallineSituation.SmallSite.Annihilation07Q9 S₀ 1 e := by
   intro E v wE hT j
   have hiso : IsIso (Triangle.mk e v wE).mor₁ := by
     change IsIso e
@@ -223,12 +223,12 @@ theorem annihilation07Q9_one_of_isIso
 /-- **`Annihilation07Q9` absorbs an isomorphism on the source side.**  Precomposing with an
 isomorphism changes neither the cone nor therefore its cohomology sheaves; formally this is
 `...SmallSite.annihilation07Q9_comp` with the exponent `1 * q`. -/
-theorem annihilation07Q9_isIso_comp (q : ℕ)
-    {A' A B : haveI := instHasSheafifyOpensAddCommGrpCat S₀;
-      DerivedCategory.Plus (Sheaf (opensTopology S₀) AddCommGrpCat.{u + 1})}
-    (e : A' ⟶ A) [IsIso e] (α : A ⟶ B) (h : Annihilation07Q9 S₀ q α) :
-    Annihilation07Q9 S₀ q (e ≫ α) := by
-  have h' := annihilation07Q9_comp S₀ 1 q e α (annihilation07Q9_one_of_isIso S₀ e) h
+theorem _root_.Stacks.Crystalline.GlobalCrystallineSituation.SmallSite.annihilation07Q9_isIso_comp (q : ℕ)
+    {A' A B : haveI := Stacks.Crystalline.GlobalCrystallineSituation.SmallSite.instHasSheafifyOpensAddCommGrpCat S₀;
+      DerivedCategory.Plus (Sheaf (Stacks.Crystalline.GlobalCrystallineSituation.SmallSite.opensTopology S₀) AddCommGrpCat.{u + 1})}
+    (e : A' ⟶ A) [IsIso e] (α : A ⟶ B) (h : Stacks.Crystalline.GlobalCrystallineSituation.SmallSite.Annihilation07Q9 S₀ q α) :
+    Stacks.Crystalline.GlobalCrystallineSituation.SmallSite.Annihilation07Q9 S₀ q (e ≫ α) := by
+  have h' := Stacks.Crystalline.GlobalCrystallineSituation.SmallSite.annihilation07Q9_comp S₀ 1 q e α (Stacks.Crystalline.GlobalCrystallineSituation.SmallSite.annihilation07Q9_one_of_isIso S₀ e) h
   rwa [one_mul] at h'
 
 /-- **`Annihilation07Q9` absorbs an isomorphism on the target side**, by the same argument with
@@ -237,12 +237,12 @@ the exponent `q * 1`.
 Together with `annihilation07Q9_isIso_comp` this is what makes the chain lemma below usable
 against a composition functoriality stated only up to isomorphism, as
 `...SmallSite.zariskiComparison_comp` is. -/
-theorem annihilation07Q9_comp_isIso (q : ℕ)
-    {A B B' : haveI := instHasSheafifyOpensAddCommGrpCat S₀;
-      DerivedCategory.Plus (Sheaf (opensTopology S₀) AddCommGrpCat.{u + 1})}
-    (α : A ⟶ B) (e : B ⟶ B') [IsIso e] (h : Annihilation07Q9 S₀ q α) :
-    Annihilation07Q9 S₀ q (α ≫ e) := by
-  have h' := annihilation07Q9_comp S₀ q 1 α e h (annihilation07Q9_one_of_isIso S₀ e)
+theorem _root_.Stacks.Crystalline.GlobalCrystallineSituation.SmallSite.annihilation07Q9_comp_isIso (q : ℕ)
+    {A B B' : haveI := Stacks.Crystalline.GlobalCrystallineSituation.SmallSite.instHasSheafifyOpensAddCommGrpCat S₀;
+      DerivedCategory.Plus (Sheaf (Stacks.Crystalline.GlobalCrystallineSituation.SmallSite.opensTopology S₀) AddCommGrpCat.{u + 1})}
+    (α : A ⟶ B) (e : B ⟶ B') [IsIso e] (h : Stacks.Crystalline.GlobalCrystallineSituation.SmallSite.Annihilation07Q9 S₀ q α) :
+    Stacks.Crystalline.GlobalCrystallineSituation.SmallSite.Annihilation07Q9 S₀ q (α ≫ e) := by
+  have h' := Stacks.Crystalline.GlobalCrystallineSituation.SmallSite.annihilation07Q9_comp S₀ q 1 α e h (Stacks.Crystalline.GlobalCrystallineSituation.SmallSite.annihilation07Q9_one_of_isIso S₀ e)
   rwa [mul_one] at h'
 
 /-- **The globalisation of [Stacks, Tag 07Q9] over the tower of `α_p`-covers.**  Let
@@ -258,11 +258,11 @@ Unconditional, and the whole propagation half of the tower reduction.  The deriv
 functoriality it needs in order to be pointed at `...SmallSite.derivedZariskiComparison` of an
 iterated cover is `...SmallSite.derivedZariskiComparison_comp'` of
 `SmallSite/DerivedCrisZariskiComposition.lean` — see the module documentation. -/
-theorem annihilation07Q9_chainComp (a : ℕ)
-    (Y : haveI := instHasSheafifyOpensAddCommGrpCat S₀;
-      ℕ → DerivedCategory.Plus (Sheaf (opensTopology S₀) AddCommGrpCat.{u + 1}))
-    (α : ∀ i : ℕ, Y i ⟶ Y (i + 1)) (hα : ∀ i : ℕ, Annihilation07Q9 S₀ a (α i)) (n : ℕ) :
-    Annihilation07Q9 S₀ (a ^ n) (Stacks.Triangulated.chainComp Y α n) := by
+theorem _root_.Stacks.Crystalline.GlobalCrystallineSituation.SmallSite.annihilation07Q9_chainComp (a : ℕ)
+    (Y : haveI := Stacks.Crystalline.GlobalCrystallineSituation.SmallSite.instHasSheafifyOpensAddCommGrpCat S₀;
+      ℕ → DerivedCategory.Plus (Sheaf (Stacks.Crystalline.GlobalCrystallineSituation.SmallSite.opensTopology S₀) AddCommGrpCat.{u + 1}))
+    (α : ∀ i : ℕ, Y i ⟶ Y (i + 1)) (hα : ∀ i : ℕ, Stacks.Crystalline.GlobalCrystallineSituation.SmallSite.Annihilation07Q9 S₀ a (α i)) (n : ℕ) :
+    Stacks.Crystalline.GlobalCrystallineSituation.SmallSite.Annihilation07Q9 S₀ (a ^ n) (Stacks.Triangulated.chainComp Y α n) := by
   intro E v wE hT j
   have h := Stacks.Triangulated.pow_smul_id_homologyFunctor_eq_zero_of_chainComp
     Y α (a : ℤ) (fun i W v' w' hW j' ↦ hα i W v' w' hW j') n v wE hT j

@@ -20,6 +20,7 @@ Finite degree-one generation of `S_+`, the base case `S_+ · M = 0`, homogeneity
 multiplication-by-`xʳ` maps and their kernels, which enter the four-term sequence.
 -/
 
+namespace Stacks
 @[expose] public section
 universe u
 
@@ -690,3 +691,5 @@ noncomputable def xpowDegKerFin (hneg : ∀ d : ℤ, d < 0 → 𝒮 d = ⊥) (x 
     have : IsNoetherian ↥(𝒮 0) ↥(ℳ n) := isNoetherian_of_isNoetherianRing_of_finite _ _
     exact Module.Finite.of_injective (xpowDegKerSub 𝒮 ℳ x hx r n).subtype Subtype.val_injective
 end Main
+end
+end Stacks

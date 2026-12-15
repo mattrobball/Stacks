@@ -28,44 +28,46 @@ gives that identification both as an isomorphism in the category of modules and 
 
 @[expose] public section
 
+namespace Stacks
 open CategoryTheory TopologicalSpace
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- The sections over an affine open `U` of a module on `X` agree with the global sections of
 its restriction along `hU.fromSpec`. -/
-noncomputable def affineSectionsIso {X : Scheme.{u}}
-    (F : X.Modules) {U : X.Opens} (hU : IsAffineOpen U) :
+noncomputable def affineSectionsIso {X : AlgebraicGeometry.Scheme.{u}}
+    (F : X.Modules) {U : X.Opens} (hU : AlgebraicGeometry.IsAffineOpen U) :
     Γ(F.restrict hU.fromSpec, ⊤) ≅ Γ(F, U) :=
   F.restrictAppIso hU.fromSpec ⊤ ≪≫
     F.presheaf.mapIso (eqToIso (by
-      rw [Scheme.Hom.image_top_eq_opensRange, hU.opensRange_fromSpec])).symm.op
+      rw [AlgebraicGeometry.Scheme.Hom.image_top_eq_opensRange, hU.opensRange_fromSpec])).symm.op
 
 /-- `AlgebraicGeometry.affineSectionsIso` is linear over the ring of functions on the affine
 open. -/
-lemma affineSectionsIso_hom_smul {X : Scheme.{u}}
-    (F : X.Modules) {U : X.Opens} (hU : IsAffineOpen U)
+lemma affineSectionsIso_hom_smul {X : AlgebraicGeometry.Scheme.{u}}
+    (F : X.Modules) {U : X.Opens} (hU : AlgebraicGeometry.IsAffineOpen U)
     (r : Γ(X, U)) (t : Γ(F.restrict hU.fromSpec, ⊤)) :
     (affineSectionsIso F hU).hom (r • t) =
       r • (affineSectionsIso F hU).hom t := by
   let f := hU.fromSpec
   have he : f ''ᵁ ⊤ = U := by
-    rw [Scheme.Hom.image_top_eq_opensRange, hU.opensRange_fromSpec]
-  have hr : (Scheme.ΓSpecIso Γ(X, U)).inv ≫ (f.appIso ⊤).inv =
+    rw [AlgebraicGeometry.Scheme.Hom.image_top_eq_opensRange, hU.opensRange_fromSpec]
+  have hr : (AlgebraicGeometry.Scheme.ΓSpecIso Γ(X, U)).inv ≫ (f.appIso ⊤).inv =
       X.presheaf.map (eqToHom he).op := by
     rw [← fromSpec_appLE_top hU]
     exact f.appLE_appIso_inv _
   change F.presheaf.map (eqToHom he.symm).op
     ((F.restrictAppIso f ⊤).hom (r • t)) = _
-  rw [Scheme.Modules.smul_Spec_def]
+  rw [AlgebraicGeometry.Scheme.Modules.smul_Spec_def]
   simp only [Opens.leTop, homOfLE_refl, op_id]
-  rw [(Spec Γ(X, U)).presheaf.map_id]
+  rw [(AlgebraicGeometry.Spec Γ(X, U)).presheaf.map_id]
   simp only [CommRingCat.id_apply]
-  rw [Scheme.Modules.smul_restrictAppIso_hom_apply, F.map_smul]
+  rw [AlgebraicGeometry.Scheme.Modules.smul_restrictAppIso_hom_apply, F.map_smul]
   have hr' : X.presheaf.map (eqToHom he.symm).op
-      ((f.appIso ⊤).inv ((Scheme.ΓSpecIso Γ(X, U)).inv r)) = r := by
+      ((f.appIso ⊤).inv ((AlgebraicGeometry.Scheme.ΓSpecIso Γ(X, U)).inv r)) = r := by
     simp only [← CommRingCat.comp_apply, hr, ← Functor.map_comp]
     simp
   rw [hr']
@@ -73,8 +75,8 @@ lemma affineSectionsIso_hom_smul {X : Scheme.{u}}
 
 /-- The sections over an affine open `U` of a module on `X`, as a `Γ(X, U)`-linear equivalence
 with the global sections of its restriction along `hU.fromSpec`. -/
-noncomputable def affineSectionsLinearEquiv {X : Scheme.{u}}
-    (F : X.Modules) {U : X.Opens} (hU : IsAffineOpen U) :
+noncomputable def affineSectionsLinearEquiv {X : AlgebraicGeometry.Scheme.{u}}
+    (F : X.Modules) {U : X.Opens} (hU : AlgebraicGeometry.IsAffineOpen U) :
     Γ(F.restrict hU.fromSpec, ⊤) ≃ₗ[Γ(X, U)] Γ(F, U) :=
   LinearEquiv.ofBijective
     { toFun := ConcreteCategory.hom (affineSectionsIso F hU).hom
@@ -83,9 +85,10 @@ noncomputable def affineSectionsLinearEquiv {X : Scheme.{u}}
     (ConcreteCategory.bijective_of_isIso (affineSectionsIso F hU).hom)
 
 @[simp]
-lemma affineSectionsLinearEquiv_apply {X : Scheme.{u}}
-    (F : X.Modules) {U : X.Opens} (hU : IsAffineOpen U)
+lemma affineSectionsLinearEquiv_apply {X : AlgebraicGeometry.Scheme.{u}}
+    (F : X.Modules) {U : X.Opens} (hU : AlgebraicGeometry.IsAffineOpen U)
     (t : Γ(F.restrict hU.fromSpec, ⊤)) :
     affineSectionsLinearEquiv F hU t = (affineSectionsIso F hU).hom t := rfl
 
 end AlgebraicGeometry
+end Stacks

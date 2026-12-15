@@ -44,13 +44,15 @@ by a closed pulled-back form commutes with the differential modulo the next step
 * [Stacks Project, Tag 0FUM](https://stacks.math.columbia.edu/tag/0FUM)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.MonoidalCategory
+open _root_.CategoryTheory _root_.CategoryTheory.Limits CategoryTheory.MonoidalCategory
 
 universe v u
 
 namespace CochainComplex
+open scoped _root_.CochainComplex
 
 section Reindex
 
@@ -66,7 +68,7 @@ def reindex (Z : CochainComplex C ℤ) (k : ℤ) : CochainComplex C ℤ where
   d_comp_d' _ _ _ _ _ := Z.d_comp_d _ _ _
 
 /-- The morphism of complexes moved up by `k` degrees. -/
-def reindexMap {Z Z' : CochainComplex C ℤ} (f : Z ⟶ Z') (k : ℤ) : Z.reindex k ⟶ Z'.reindex k where
+def reindexMap {Z Z' : CochainComplex C ℤ} (f : Z ⟶ Z') (k : ℤ) : (Stacks.CochainComplex.reindex Z k) ⟶ (Stacks.CochainComplex.reindex Z' k) where
   f n := f.f (n - k)
   comm' _ _ _ := f.comm _ _
 
@@ -92,7 +94,7 @@ theorem quasiIso_reindexMap_iff [CategoryWithHomology C] {Z Z' : CochainComplex 
 
 /-- Moving the identity up by `k` degrees gives the identity. -/
 @[simp]
-theorem reindexMap_id (Z : CochainComplex C ℤ) (k : ℤ) : reindexMap (𝟙 Z) k = 𝟙 (Z.reindex k) :=
+theorem reindexMap_id (Z : CochainComplex C ℤ) (k : ℤ) : reindexMap (𝟙 Z) k = 𝟙 ((Stacks.CochainComplex.reindex Z k)) :=
   rfl
 
 /-- Moving up by `k` degrees is compatible with composition. -/
@@ -102,7 +104,7 @@ theorem reindexMap_comp {Z Z' Z'' : CochainComplex C ℤ} (f : Z ⟶ Z') (g : Z'
   rfl
 
 /-- An isomorphism of complexes, moved up by `k` degrees. -/
-def reindexIso {Z Z' : CochainComplex C ℤ} (e : Z ≅ Z') (k : ℤ) : Z.reindex k ≅ Z'.reindex k where
+def reindexIso {Z Z' : CochainComplex C ℤ} (e : Z ≅ Z') (k : ℤ) : (Stacks.CochainComplex.reindex Z k) ≅ (Stacks.CochainComplex.reindex Z' k) where
   hom := reindexMap e.hom k
   inv := reindexMap e.inv k
   hom_inv_id := by rw [← reindexMap_comp, e.hom_inv_id, reindexMap_id]
@@ -111,7 +113,7 @@ def reindexIso {Z Z' : CochainComplex C ℤ} (e : Z ≅ Z') (k : ℤ) : Z.reinde
 /-- Moving up by `k` degrees commutes with applying a functor degreewise. -/
 def reindexMapHomologicalComplexIso {D : Type*} [Category* D] [Preadditive D] (F : C ⥤ D)
     [F.Additive] (Z : CochainComplex C ℤ) (k : ℤ) :
-    reindex ((F.mapHomologicalComplex _).obj Z) k ≅ (F.mapHomologicalComplex _).obj (Z.reindex k) :=
+    reindex ((F.mapHomologicalComplex _).obj Z) k ≅ (F.mapHomologicalComplex _).obj ((Stacks.CochainComplex.reindex Z k)) :=
   HomologicalComplex.Hom.isoOfComponents (fun _ => Iso.refl _) (by simp [reindex])
 
 end Reindex
@@ -198,3 +200,4 @@ end SubmoduleFiltration
 end CochainComplex
 
 end
+end Stacks

@@ -107,15 +107,17 @@ product square of charts.
   relations, whose equivalence-relation condition is what this square is owed by.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite TensorProduct
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite _root_.TensorProduct
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 namespace SquareZeroExtension
 
@@ -133,9 +135,9 @@ as one about the arrows of the chart diagram out of `𝒜(T)`. -/
 theorem isPushout_π_app_cospan_of_isAffine
     {T R R' P : SmallEtale B S hS X.obj} {p : R ⟶ T} {p' : R' ⟶ T} {a : P ⟶ R} {b : P ⟶ R'}
     (hpb : IsPullback a b p p')
-    (hT : IsAffine ((BigFppfOver.toScheme B S hS).obj ((SmallEtale.toOver B S hS X.obj).obj T)))
-    (hR : IsAffine ((BigFppfOver.toScheme B S hS).obj ((SmallEtale.toOver B S hS X.obj).obj R)))
-    (hR' : IsAffine ((BigFppfOver.toScheme B S hS).obj ((SmallEtale.toOver B S hS X.obj).obj R')))
+    (hT : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj ((SmallEtale.toOver B S hS X.obj).obj T)))
+    (hR : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj ((SmallEtale.toOver B S hS X.obj).obj R)))
+    (hR' : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj ((SmallEtale.toOver B S hS X.obj).obj R')))
     [Algebra (E.A.obj.obj (op T)) (E.A.obj.obj (op R'))]
     (halg : algebraMap (E.A.obj.obj (op T)) (E.A.obj.obj (op R')) = (E.A.obj.map p'.op).hom) :
     IsPushout (E.A.obj.map p.op ≫ E.π.hom.app (op R)) (E.A.obj.map p'.op)
@@ -163,18 +165,18 @@ affine chart. -/
 theorem isPushout_A_map_of_isPullback_of_isAffine
     {T R R' P : SmallEtale B S hS X.obj} {p : R ⟶ T} {p' : R' ⟶ T} {a : P ⟶ R} {b : P ⟶ R'}
     (hpb : IsPullback a b p p')
-    (hT : IsAffine ((BigFppfOver.toScheme B S hS).obj ((SmallEtale.toOver B S hS X.obj).obj T)))
-    (hR : IsAffine ((BigFppfOver.toScheme B S hS).obj ((SmallEtale.toOver B S hS X.obj).obj R)))
-    (hR' : IsAffine ((BigFppfOver.toScheme B S hS).obj
+    (hT : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj ((SmallEtale.toOver B S hS X.obj).obj T)))
+    (hR : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj ((SmallEtale.toOver B S hS X.obj).obj R)))
+    (hR' : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj
       ((SmallEtale.toOver B S hS X.obj).obj R'))) :
     IsPushout (E.A.obj.map p.op) (E.A.obj.map p'.op)
       (E.A.obj.map a.op) (E.A.obj.map b.op) := by
   have _ := hT
   have _ := hR
   have _ := hR'
-  have hP : IsAffine ((BigFppfOver.toScheme B S hS).obj
+  have hP : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj
       ((SmallEtale.toOver B S hS X.obj).obj P)) :=
-    IsAffine.of_isIso ((hpb.map (SmallEtale.toOver B S hS X.obj)).map
+    AlgebraicGeometry.IsAffine.of_isIso ((hpb.map (SmallEtale.toOver B S hS X.obj)).map
       (BigFppfOver.toScheme B S hS)).isoPullback.hom
   let algTR : Algebra (E.A.obj.obj (op T)) (E.A.obj.obj (op R)) :=
     (E.A.obj.map p.op).hom.toAlgebra
@@ -264,9 +266,9 @@ not here — see the implementation notes of
 theorem isPullback_chartSpec_map_of_isPullback_of_isAffine
     {T R R' P : SmallEtale B S hS X.obj} {p : R ⟶ T} {p' : R' ⟶ T} {a : P ⟶ R} {b : P ⟶ R'}
     (hpb : IsPullback a b p p')
-    (hT : IsAffine ((BigFppfOver.toScheme B S hS).obj ((SmallEtale.toOver B S hS X.obj).obj T)))
-    (hR : IsAffine ((BigFppfOver.toScheme B S hS).obj ((SmallEtale.toOver B S hS X.obj).obj R)))
-    (hR' : IsAffine ((BigFppfOver.toScheme B S hS).obj
+    (hT : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj ((SmallEtale.toOver B S hS X.obj).obj T)))
+    (hR : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj ((SmallEtale.toOver B S hS X.obj).obj R)))
+    (hR' : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj
       ((SmallEtale.toOver B S hS X.obj).obj R'))) :
     IsPullback ((chartSpec B S hS E).map a) ((chartSpec B S hS E).map b)
       ((chartSpec B S hS E).map p) ((chartSpec B S hS E).map p') :=
@@ -278,3 +280,4 @@ end SquareZeroExtension
 end AlgebraicGeometry.Space
 
 end
+end Stacks

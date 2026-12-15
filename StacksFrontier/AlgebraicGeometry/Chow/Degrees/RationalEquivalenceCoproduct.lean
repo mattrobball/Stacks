@@ -118,7 +118,7 @@ theorem exists_properPushforward_eq_of_isClopenDecomposition {V : Scheme.{u}} (�
 /-- The principal divisor of a nonzero rational function on an integral closed subscheme `V ⊆ X`
 of delta-dimension `k + 1`, as a `k`-cycle on `V`. -/
 def subschemePrincipalDivisorCycle (C : ChowSituation.{u}) {X : Scheme.{u}} (p : X ⟶ C.S)
-    [LocallyOfFiniteType p] (k : ℤ) (V : X.IdealSheafData) (hV : IsIntegral V.subscheme)
+    [LocallyOfFiniteType p] (k : ℤ) (V : X.IdealSheafData) (hV : AlgebraicGeometry.IsIntegral V.subscheme)
     (hDim : schemeDeltaDimension C (V.subschemeι ≫ p) = ((k + 1 : ℤ) : EInt))
     (g : (rationalFunctions V.subscheme)ˣ) : CycleGroup C (V.subschemeι ≫ p) k :=
   letI := hV
@@ -134,7 +134,7 @@ def subschemePrincipalDivisorCycle (C : ChowSituation.{u}) {X : Scheme.{u}} (p :
 closed subscheme is `Stacks.Chow.principalDivisorPushforward`. -/
 theorem properPushforward_subschemePrincipalDivisorCycle (C : ChowSituation.{u}) {X : Scheme.{u}}
     (p : X ⟶ C.S) [LocallyOfFiniteType p] (k : ℤ) (V : X.IdealSheafData)
-    (hV : IsIntegral V.subscheme)
+    (hV : AlgebraicGeometry.IsIntegral V.subscheme)
     (hDim : schemeDeltaDimension C (V.subschemeι ≫ p) = ((k + 1 : ℤ) : EInt))
     (g : (rationalFunctions V.subscheme)ˣ) :
     (properPushforward C (V.subschemeι ≫ p) p V.subschemeι rfl k
@@ -153,18 +153,18 @@ theorem exists_isFinite_properPushforward_eq_of_isRationallyEquivalentToZero (k 
     ∃ (V : Scheme.{u}) (π : V ⟶ X) (_ : IsFinite π) (c : CycleGroup C (π ≫ sX) k),
       properPushforwardHom C (π ≫ sX) sX π rfl k c = α := by
   obtain ⟨J, W, hW, hDim, hLocal, g, hg⟩ := hα
-  have hfin : IsFinite (Sigma.desc fun j ↦ (W j).subschemeι) :=
-    isFinite_sigmaDesc_of_locallyFinite _
+  have hfin : IsFinite (Limits.Sigma.desc fun j ↦ (W j).subschemeι) :=
+    AlgebraicGeometry.isFinite_sigmaDesc_of_locallyFinite _
       (by simpa only [Scheme.IdealSheafData.range_subschemeι] using hLocal)
-  refine ⟨∐ fun j ↦ (W j).subscheme, Sigma.desc fun j ↦ (W j).subschemeι, hfin, ?_⟩
+  refine ⟨∐ fun j ↦ (W j).subscheme, Limits.Sigma.desc fun j ↦ (W j).subschemeι, hfin, ?_⟩
   have he : ∀ j, (Sigma.ι (fun j ↦ (W j).subscheme) j).isoOpensRange.hom ≫
       (Sigma.ι (fun j ↦ (W j).subscheme) j).opensRange.ι ≫
-        (Sigma.desc fun j ↦ (W j).subschemeι) = (W j).subschemeι := by
+        (Limits.Sigma.desc fun j ↦ (W j).subschemeι) = (W j).subschemeι := by
     intro j
     rw [← Category.assoc, Scheme.Hom.isoOpensRange_hom_ι]
     exact Sigma.ι_comp_desc _ j
   obtain ⟨c, hc, -⟩ := exists_properPushforward_eq_of_isClopenDecomposition C sX
-    (Sigma.desc fun j ↦ (W j).subschemeι) k
+    (Limits.Sigma.desc fun j ↦ (W j).subschemeι) k
     (isClopenDecomposition_opensRange_sigmaι fun j ↦ (W j).subscheme)
     (fun j ↦ (W j).subschemeι)
     (fun j ↦ (Sigma.ι (fun j ↦ (W j).subscheme) j).isoOpensRange.hom) he

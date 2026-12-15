@@ -37,17 +37,19 @@ with arbitrary base change.
 * [Stacks Project, Tag 0E10](https://stacks.math.columbia.edu/tag/0E10)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] pointTopology
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- The locus in the target of a morphism of algebraic spaces over `S` over which the morphism
 is Cohen–Macaulay: the points of the target every preimage of which is a Cohen–Macaulay point
@@ -168,3 +170,4 @@ theorem isCohenMacaulay_of_isPullback {X Y Y' : AlgebraicSpaces B S hS}
 end AlgebraicGeometry.Space
 
 end
+end Stacks

@@ -25,16 +25,18 @@ restricting it to the slice over that summand, by an isomorphism which fixes sec
   The inverse of `summandTotalRestrictionIso` fixes sections.
 -/
 
+namespace Stacks
 attribute [local instance]
   CategoryTheory.SimplicialSemiRepresentable.totalForget_isContinuous_totalRingedTopos
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite AlgebraicGeometry
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite _root_.AlgebraicGeometry
 
 universe u
 
 namespace SheafOfModules
+open scoped _root_.SheafOfModules
 
 variable {A : Type*} [Category* A] {B : Type*} [Category* B] {C' : Type*} [Category* C']
   {D : Type*} [Category* D] {JA : GrothendieckTopology A} {JB : GrothendieckTopology B}
@@ -58,10 +60,10 @@ def pushforwardComp₃Iso
       (φ₃ ≫ (F₃.sheafPushforwardContinuous RingCat.{u} JD JC).map
           (φ₂ ≫ (F₂.sheafPushforwardContinuous RingCat.{u} JC JB).map φ₁)) ≫
         (Functor.sheafPushforwardContinuousNatTrans e.hom RingCat.{u} JD JA).app RA = ψ) :
-    pushforward.{u} φ₁ ⋙ pushforward.{u} φ₂ ⋙ pushforward.{u} φ₃ ≅ pushforward.{u} ψ :=
+    _root_.SheafOfModules.pushforward.{u} φ₁ ⋙ _root_.SheafOfModules.pushforward.{u} φ₂ ⋙ _root_.SheafOfModules.pushforward.{u} φ₃ ≅ _root_.SheafOfModules.pushforward.{u} ψ :=
   haveI : (F₂ ⋙ F₁).IsContinuous JC JA := Functor.isContinuous_comp _ _ _ JB _
   haveI : (F₃ ⋙ F₂ ⋙ F₁).IsContinuous JD JA := Functor.isContinuous_comp _ _ _ JC _
-  pushforwardCongr₂ (G := F₃ ⋙ F₂ ⋙ F₁)
+  _root_.SheafOfModules.pushforwardCongr₂ (G := F₃ ⋙ F₂ ⋙ F₁)
     (φ₃ ≫ (F₃.sheafPushforwardContinuous RingCat.{u} JD JC).map
       (φ₂ ≫ (F₂.sheafPushforwardContinuous RingCat.{u} JC JB).map φ₁)) e he
 
@@ -176,3 +178,4 @@ theorem summandTotalRestrictionIso_inv_app_fixesSections (n : SimplexCategory)
 end CategoryTheory.SimplicialSemiRepresentable
 
 end
+end Stacks

@@ -51,16 +51,18 @@ stalks of inverse images (Stacks 03Q1) and of the stalk decompositions (Stacks 0
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u v
 
 namespace AlgebraicGeometry.SmallEtale
+open scoped _root_.AlgebraicGeometry
 
 section Eval
 
 variable (B : BigEtaleSite.{u}) {Y Z : B.Scheme} (g : Y ⟶ Z)
-  [LocallyOfFiniteType (B.inclusion.map g)]
+  [AlgebraicGeometry.LocallyOfFiniteType (B.inclusion.map g)]
 
 /-- The map `(g_! G)_s ⟶ G_ȳ` of Stacks 0F78 on the image under `ψ` of a germ: the germ of the
 section of `G` obtained from the image of the section. -/
@@ -167,7 +169,7 @@ public theorem fiberPointElement_comp_fiberBaseChangeArrow (W : SmallEtale B Z.o
     exact congrArg (· ≫ B.inclusion.map b')
       (fiberPointLift_comp_snd B g₁ s (baseChange B b W) _ y)
 
-variable [LocallyOfFiniteType (B.inclusion.map g)] [LocallyOfFiniteType (B.inclusion.map g₁)]
+variable [AlgebraicGeometry.LocallyOfFiniteType (B.inclusion.map g)] [AlgebraicGeometry.LocallyOfFiniteType (B.inclusion.map g₁)]
   (G : Sheaf (SmallEtale.topology B Y.obj Y.property) AddCommGrpCat.{max (u + 1) v})
 
 /-- **The base change map of Stacks 0F55 on stalks.** For a point `ȳ` of the geometric fibre of
@@ -243,12 +245,12 @@ followed by `c'` for `f₁` and `g₁` is `b⁻¹` of `c'` for `f` and `g`, foll
 map of Stacks 0F55 for the lower square and `g₁_!` of the base change isomorphism of Stacks 0F5J
 for the upper square. -/
 public theorem sepCompShriekMap_baseChange
-    [IsSeparated (B.inclusion.map g)] [LocallyOfFiniteType (B.inclusion.map g)]
-    [LocallyOfFiniteType (B.inclusion.map f)] [LocallyQuasiFinite (B.inclusion.map f)]
-    [LocallyQuasiFinite (B.inclusion.map (f ≫ g))]
-    [IsSeparated (B.inclusion.map g₁)] [LocallyOfFiniteType (B.inclusion.map g₁)]
-    [LocallyOfFiniteType (B.inclusion.map f₁)] [LocallyQuasiFinite (B.inclusion.map f₁)]
-    [LocallyQuasiFinite (B.inclusion.map (f₁ ≫ g₁))]
+    [AlgebraicGeometry.IsSeparated (B.inclusion.map g)] [AlgebraicGeometry.LocallyOfFiniteType (B.inclusion.map g)]
+    [AlgebraicGeometry.LocallyOfFiniteType (B.inclusion.map f)] [AlgebraicGeometry.LocallyQuasiFinite (B.inclusion.map f)]
+    [AlgebraicGeometry.LocallyQuasiFinite (B.inclusion.map (f ≫ g))]
+    [AlgebraicGeometry.IsSeparated (B.inclusion.map g₁)] [AlgebraicGeometry.LocallyOfFiniteType (B.inclusion.map g₁)]
+    [AlgebraicGeometry.LocallyOfFiniteType (B.inclusion.map f₁)] [AlgebraicGeometry.LocallyQuasiFinite (B.inclusion.map f₁)]
+    [AlgebraicGeometry.LocallyQuasiFinite (B.inclusion.map (f₁ ≫ g₁))]
     (F : Sheaf (SmallEtale.topology B X.obj X.property) AddCommGrpCat.{u + 1}) :
     (fShriekBaseChangeNatIso.{u} B a (f₁ ≫ g₁) (f ≫ g) b (sq₁.paste_vert sq₂)).hom.app F ≫
         sepCompShriekMap.{u, u + 1} B f₁ g₁ ((abPullback.{u, u + 1} B a).obj F) =
@@ -309,3 +311,4 @@ public theorem sepCompShriekMap_baseChange
 end Main
 
 end AlgebraicGeometry.SmallEtale
+end Stacks

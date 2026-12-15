@@ -188,7 +188,7 @@ variable {X Y : AlgebraicGeometry.RingedSpace.{u, u}} (f : X ⟶ Y)
     (_root_.SheafOfModules.unit ((Stacks.SheafOfModules.Tensor.ringSheaf (toRingedSite Y).O))))
   (I' : _root_.SheafOfModules.Submodule
     (_root_.SheafOfModules.unit ((Stacks.SheafOfModules.Tensor.ringSheaf (toRingedSite X).O))))
-  (hI : RingedSite.PushforwardIdealCompatible (toRingedSiteHom f) I I')
+  (hI : AlgebraicGeometry.RingedSite.PushforwardIdealCompatible (toRingedSiteHom f) I I')
 
 include hI in
 /-- **The left hand side of the display [Stacks, Tag 0A0I] is derived complete**, at a morphism
@@ -206,14 +206,14 @@ global sections,
 `Stacks.RingedSpace.isDerivedComplete_derivedPushforward_derivedCompletion_generatedIdealSheaf`
 of `PushforwardCommutesCompletionGenerated.lean`. -/
 theorem isDerivedComplete_derivedPushforward_derivedCompletion
-    [(ObjectProperty.ι (RingedSite.IsDerivedComplete.{u, u, u, u}
+    [(ObjectProperty.ι (AlgebraicGeometry.RingedSite.IsDerivedComplete.{u, u, u, u}
       (toRingedSite X) I')).IsRightAdjoint]
     (K : DerivedCategory (_root_.SheafOfModules.{u}
       ((Stacks.SheafOfModules.Tensor.ringSheaf (toRingedSite X).O)))) :
-    RingedSite.IsDerivedComplete.{u, u, u, u} (toRingedSite Y) I
+    AlgebraicGeometry.RingedSite.IsDerivedComplete.{u, u, u, u} (toRingedSite Y) I
       ((derivedPushforward.{u} (toRingedSiteHom f).toRingedToposSiteHom).obj
-        ((RingedSite.derivedCompletion (toRingedSite X) I').obj K)) :=
-  RingedSite.isDerivedComplete_derivedPushforward_derivedCompletion
+        ((AlgebraicGeometry.RingedSite.derivedCompletion (toRingedSite X) I').obj K)) :=
+  AlgebraicGeometry.RingedSite.isDerivedComplete_derivedPushforward_derivedCompletion
     (toRingedSiteHom f) I I' hI K
 
 /-- **The comparison map at a morphism of ringed spaces, for a derived-complete object**: the
@@ -231,16 +231,16 @@ global sections,
 `isIso_derivedCompletionPushforwardComparison_generatedIdealSheaf_of_isDerivedComplete` of
 `PushforwardCommutesCompletionGenerated.lean`. -/
 theorem isIso_derivedCompletionPushforwardComparison_of_isDerivedComplete
-    [(ObjectProperty.ι (RingedSite.IsDerivedComplete.{u, u, u, u}
+    [(ObjectProperty.ι (AlgebraicGeometry.RingedSite.IsDerivedComplete.{u, u, u, u}
       (toRingedSite Y) I)).IsRightAdjoint]
-    [(ObjectProperty.ι (RingedSite.IsDerivedComplete.{u, u, u, u}
+    [(ObjectProperty.ι (AlgebraicGeometry.RingedSite.IsDerivedComplete.{u, u, u, u}
       (toRingedSite X) I')).IsRightAdjoint]
     {K : DerivedCategory (_root_.SheafOfModules.{u}
       ((Stacks.SheafOfModules.Tensor.ringSheaf (toRingedSite X).O)))}
-    (hK : RingedSite.IsDerivedComplete.{u, u, u, u} (toRingedSite X) I' K) :
-    IsIso ((RingedSite.derivedCompletionPushforwardComparison
+    (hK : AlgebraicGeometry.RingedSite.IsDerivedComplete.{u, u, u, u} (toRingedSite X) I' K) :
+    IsIso ((AlgebraicGeometry.RingedSite.derivedCompletionPushforwardComparison
       (toRingedSiteHom f) I I' hI).app K) :=
-  RingedSite.isIso_derivedCompletionPushforwardComparison_of_isDerivedComplete
+  AlgebraicGeometry.RingedSite.isIso_derivedCompletionPushforwardComparison_of_isDerivedComplete
     (toRingedSiteHom f) I I' hI hK
 
 /-- **The display [Stacks, Tag 0A0I] at a morphism of ringed spaces, for an arbitrary object**,
@@ -262,27 +262,27 @@ theorem isIso_derivedCompletionPushforwardComparison_of_forall_isNilpotent
       s ∈ I.toSubmodule.obj (op W) → IsNilpotent s)
     (K : DerivedCategory (_root_.SheafOfModules.{u}
       ((Stacks.SheafOfModules.Tensor.ringSheaf (toRingedSite X).O)))) :
-    letI : (ObjectProperty.ι (RingedSite.IsDerivedComplete.{u, u, u, u}
+    letI : (ObjectProperty.ι (AlgebraicGeometry.RingedSite.IsDerivedComplete.{u, u, u, u}
         (toRingedSite X) I')).IsRightAdjoint :=
-      RingedSite.isRightAdjoint_ι_isDerivedComplete_of_forall_isNilpotent
+      AlgebraicGeometry.RingedSite.isRightAdjoint_ι_isDerivedComplete_of_forall_isNilpotent
         (toRingedSite X) I' hnil
-    letI : (ObjectProperty.ι (RingedSite.IsDerivedComplete.{u, u, u, u}
+    letI : (ObjectProperty.ι (AlgebraicGeometry.RingedSite.IsDerivedComplete.{u, u, u, u}
         (toRingedSite Y) I)).IsRightAdjoint :=
-      RingedSite.isRightAdjoint_ι_isDerivedComplete_of_forall_isNilpotent
+      AlgebraicGeometry.RingedSite.isRightAdjoint_ι_isDerivedComplete_of_forall_isNilpotent
         (toRingedSite Y) I hnil'
-    IsIso ((RingedSite.derivedCompletionPushforwardComparison
+    IsIso ((AlgebraicGeometry.RingedSite.derivedCompletionPushforwardComparison
       (toRingedSiteHom f) I I' hI).app K) :=
-  let : (ObjectProperty.ι (RingedSite.IsDerivedComplete.{u, u, u, u}
+  let : (ObjectProperty.ι (AlgebraicGeometry.RingedSite.IsDerivedComplete.{u, u, u, u}
       (toRingedSite X) I')).IsRightAdjoint :=
-    RingedSite.isRightAdjoint_ι_isDerivedComplete_of_forall_isNilpotent
+    AlgebraicGeometry.RingedSite.isRightAdjoint_ι_isDerivedComplete_of_forall_isNilpotent
       (toRingedSite X) I' hnil
-  let : (ObjectProperty.ι (RingedSite.IsDerivedComplete.{u, u, u, u}
+  let : (ObjectProperty.ι (AlgebraicGeometry.RingedSite.IsDerivedComplete.{u, u, u, u}
       (toRingedSite Y) I)).IsRightAdjoint :=
-    RingedSite.isRightAdjoint_ι_isDerivedComplete_of_forall_isNilpotent
+    AlgebraicGeometry.RingedSite.isRightAdjoint_ι_isDerivedComplete_of_forall_isNilpotent
       (toRingedSite Y) I hnil'
-  RingedSite.isIso_derivedCompletionPushforwardComparison_of_isDerivedComplete
+  AlgebraicGeometry.RingedSite.isIso_derivedCompletionPushforwardComparison_of_isDerivedComplete
     (toRingedSiteHom f) I I' hI
-    (RingedSite.isDerivedComplete_of_forall_isNilpotent (toRingedSite X) I' hnil K)
+    (AlgebraicGeometry.RingedSite.isDerivedComplete_of_forall_isNilpotent (toRingedSite X) I' hnil K)
 
 end Display
 
@@ -291,14 +291,14 @@ end Stacks.RingedSpace
 namespace AlgebraicGeometry.Scheme
 
 attribute [local instance] HasDerivedCategory.standard
-attribute [local instance] AlgebraicGeometry.RingedSite.hasSheafCompose_forget₂_ringCat
+attribute [local instance] Stacks.AlgebraicGeometry.RingedSite.hasSheafCompose_forget₂_ringCat
 
 /-- **The morphism of ringed sites presented by a morphism of schemes**: a morphism of schemes
 is a morphism of the underlying ringed spaces, and `Stacks.RingedSpace.toRingedSiteHom` reads
 that on the small Zariski sites. This is the `f` of Section 52.7 in the shape the derived direct
 image of `Pushforward.lean` is indexed by. -/
-def toRingedSiteHom {X S : Scheme.{u}} (f : X ⟶ S) :
-    RingedSite.Hom (Stacks.RingedSpace.toRingedSite X.toRingedSpace)
+def _root_.Stacks.AlgebraicGeometry.Scheme.toRingedSiteHom {X S : Scheme.{u}} (f : X ⟶ S) :
+    Stacks.AlgebraicGeometry.RingedSite.Hom (Stacks.RingedSpace.toRingedSite X.toRingedSpace)
       (Stacks.RingedSpace.toRingedSite S.toRingedSpace) :=
   Stacks.RingedSpace.toRingedSiteHom f.toLRSHom.toShHom
 
@@ -309,7 +309,7 @@ variable {X S : Scheme.{u}} (f : X ⟶ S)
     ((Stacks.SheafOfModules.Tensor.ringSheaf (Stacks.RingedSpace.toRingedSite S.toRingedSpace).O))))
   (I' : _root_.SheafOfModules.Submodule (_root_.SheafOfModules.unit
     ((Stacks.SheafOfModules.Tensor.ringSheaf (Stacks.RingedSpace.toRingedSite X.toRingedSpace).O))))
-  (hI : RingedSite.PushforwardIdealCompatible (toRingedSiteHom f) I I')
+  (hI : Stacks.AlgebraicGeometry.RingedSite.PushforwardIdealCompatible (Stacks.AlgebraicGeometry.Scheme.toRingedSiteHom f) I I')
 
 /-- **The comparison map in the display's own setting, for a derived-complete object.** Let
 `f : X ⟶ S` be a morphism of schemes, `ℐ ⊆ 𝒪_S` a sheaf of ideals and `ℐ' ⊆ 𝒪_X` a sheaf of
@@ -326,20 +326,20 @@ discharged, this is, at two sheaves of ideals of finite type, `AlgebraicGeometry
 global sections, `AlgebraicGeometry.Scheme`
 `.isIso_derivedCompletionPushforwardComparison_generatedIdealSheaf_of_isDerivedComplete` of
 `PushforwardCommutesCompletionGenerated.lean`. -/
-theorem isIso_derivedCompletionPushforwardComparison_of_isDerivedComplete
-    [(ObjectProperty.ι (RingedSite.IsDerivedComplete.{u, u, u, u}
+theorem _root_.Stacks.AlgebraicGeometry.Scheme.isIso_derivedCompletionPushforwardComparison_of_isDerivedComplete
+    [(ObjectProperty.ι (Stacks.AlgebraicGeometry.RingedSite.IsDerivedComplete.{u, u, u, u}
       (Stacks.RingedSpace.toRingedSite S.toRingedSpace) I)).IsRightAdjoint]
-    [(ObjectProperty.ι (RingedSite.IsDerivedComplete.{u, u, u, u}
+    [(ObjectProperty.ι (Stacks.AlgebraicGeometry.RingedSite.IsDerivedComplete.{u, u, u, u}
       (Stacks.RingedSpace.toRingedSite X.toRingedSpace) I')).IsRightAdjoint]
     {K : DerivedCategory (_root_.SheafOfModules.{u}
       ((Stacks.SheafOfModules.Tensor.ringSheaf
         (Stacks.RingedSpace.toRingedSite X.toRingedSpace).O)))}
-    (hK : RingedSite.IsDerivedComplete.{u, u, u, u}
+    (hK : Stacks.AlgebraicGeometry.RingedSite.IsDerivedComplete.{u, u, u, u}
       (Stacks.RingedSpace.toRingedSite X.toRingedSpace) I' K) :
-    IsIso ((RingedSite.derivedCompletionPushforwardComparison
-      (toRingedSiteHom f) I I' hI).app K) :=
-  RingedSite.isIso_derivedCompletionPushforwardComparison_of_isDerivedComplete
-    (toRingedSiteHom f) I I' hI hK
+    IsIso ((Stacks.AlgebraicGeometry.RingedSite.derivedCompletionPushforwardComparison
+      (Stacks.AlgebraicGeometry.Scheme.toRingedSiteHom f) I I' hI).app K) :=
+  Stacks.AlgebraicGeometry.RingedSite.isIso_derivedCompletionPushforwardComparison_of_isDerivedComplete
+    (Stacks.AlgebraicGeometry.Scheme.toRingedSiteHom f) I I' hI hK
 
 /-- **Equation 52.7.0.1 of [Stacks, Tag 0A0I] in the display's own setting, for an arbitrary
 object**, when the local sections of `ℐ` and of `ℐ'` are nilpotent: the comparison
@@ -391,7 +391,7 @@ global sections, `AlgebraicGeometry.Scheme`
   derived completion via (ind) coherent modules — and carry no formalizable statement. A third
   registration, at a derived-complete object and ideal sheaves generated by finitely many global
   sections, is in `PushforwardCommutesCompletionGenerated.lean`"]
-theorem isIso_derivedCompletionPushforwardComparison_of_forall_isNilpotent
+theorem _root_.Stacks.AlgebraicGeometry.Scheme.isIso_derivedCompletionPushforwardComparison_of_forall_isNilpotent
     (hnil : ∀ (V : TopologicalSpace.Opens X.toRingedSpace.carrier)
       (g : ((Stacks.SheafOfModules.Tensor.ringSheaf
         (Stacks.RingedSpace.toRingedSite X.toRingedSpace).O)).obj.obj (op V)),
@@ -403,19 +403,19 @@ theorem isIso_derivedCompletionPushforwardComparison_of_forall_isNilpotent
     (K : DerivedCategory (_root_.SheafOfModules.{u}
       ((Stacks.SheafOfModules.Tensor.ringSheaf
         (Stacks.RingedSpace.toRingedSite X.toRingedSpace).O)))) :
-    letI : (ObjectProperty.ι (RingedSite.IsDerivedComplete.{u, u, u, u}
+    letI : (ObjectProperty.ι (Stacks.AlgebraicGeometry.RingedSite.IsDerivedComplete.{u, u, u, u}
         (Stacks.RingedSpace.toRingedSite X.toRingedSpace) I')).IsRightAdjoint :=
-      RingedSite.isRightAdjoint_ι_isDerivedComplete_of_forall_isNilpotent
+      Stacks.AlgebraicGeometry.RingedSite.isRightAdjoint_ι_isDerivedComplete_of_forall_isNilpotent
         (Stacks.RingedSpace.toRingedSite X.toRingedSpace) I' hnil
-    letI : (ObjectProperty.ι (RingedSite.IsDerivedComplete.{u, u, u, u}
+    letI : (ObjectProperty.ι (Stacks.AlgebraicGeometry.RingedSite.IsDerivedComplete.{u, u, u, u}
         (Stacks.RingedSpace.toRingedSite S.toRingedSpace) I)).IsRightAdjoint :=
-      RingedSite.isRightAdjoint_ι_isDerivedComplete_of_forall_isNilpotent
+      Stacks.AlgebraicGeometry.RingedSite.isRightAdjoint_ι_isDerivedComplete_of_forall_isNilpotent
         (Stacks.RingedSpace.toRingedSite S.toRingedSpace) I hnil'
-    IsIso ((RingedSite.derivedCompletionPushforwardComparison
-      (toRingedSiteHom f) I I' hI).app K) :=
-  let : (ObjectProperty.ι (RingedSite.IsDerivedComplete.{u, u, u, u}
+    IsIso ((Stacks.AlgebraicGeometry.RingedSite.derivedCompletionPushforwardComparison
+      (Stacks.AlgebraicGeometry.Scheme.toRingedSiteHom f) I I' hI).app K) :=
+  let : (ObjectProperty.ι (Stacks.AlgebraicGeometry.RingedSite.IsDerivedComplete.{u, u, u, u}
       (Stacks.RingedSpace.toRingedSite X.toRingedSpace) I')).IsRightAdjoint :=
-    RingedSite.isRightAdjoint_ι_isDerivedComplete_of_forall_isNilpotent
+    Stacks.AlgebraicGeometry.RingedSite.isRightAdjoint_ι_isDerivedComplete_of_forall_isNilpotent
       (Stacks.RingedSpace.toRingedSite X.toRingedSpace) I' hnil
   Stacks.RingedSpace.isIso_derivedCompletionPushforwardComparison_of_forall_isNilpotent
     f.toLRSHom.toShHom I I' hI hnil hnil' K

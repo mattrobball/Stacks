@@ -44,9 +44,10 @@ Stacks 0DBT comes from the finite locally free domination of Stacks 02LH.
 * [Stacks Project, Tag 0ETV](https://stacks.math.columbia.edu/tag/0ETV)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory AlgebraicGeometry
+open _root_.CategoryTheory _root_.AlgebraicGeometry
 
 universe u v
 
@@ -118,3 +119,4 @@ public theorem IsHCovering.of_fppf_syntomic_smooth_etale_zariski {T : Scheme.{u}
 end AlgebraicGeometry
 
 end
+end Stacks

@@ -55,7 +55,7 @@ rank `r · s` for every `g`: the pullback of the tensor product is the tensor pr
 pullbacks by [Stacks, Tag 01CD], and the rank of a tensor product is the product of the ranks. -/
 theorem pullbackPreservesRank_tensorObj {X : Scheme.{u}} {E F : X.Modules} {r s : ℕ}
     (hE : PullbackPreservesRank E r) (hF : PullbackPreservesRank F s) :
-    PullbackPreservesRank (Scheme.Modules.tensorObj E F) (r * s) := fun {T} g =>
+    PullbackPreservesRank (AlgebraicGeometry.Scheme.Modules.tensorObj E F) (r * s) := fun {T} g =>
   have := hE g
   have := hF g
   AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.of_iso.{u, u, u}

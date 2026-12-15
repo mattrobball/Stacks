@@ -37,16 +37,18 @@ as hypotheses as in `AlgebraicGeometry.Space.PrivateChern.chernCap_dual_of_hasFi
 * [Stacks Project, Tag 0FA6](https://stacks.math.columbia.edu/tag/0FA6)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsLocallyBijective
 
 @[expose] public noncomputable section
 
-open CategoryTheory MonoidalCategory PowerSeries
+open _root_.CategoryTheory _root_.CategoryTheory.MonoidalCategory _root_.PowerSeries
 
 universe u v
 
 namespace AlgebraicGeometry.Space.PrivateChern
+open scoped _root_.AlgebraicGeometry
 
 variable {D : BaseSpaceDimensionSituation.{u}}
 
@@ -97,8 +99,8 @@ theorem exists_chernSeries_tensorObj_eq_prod
       chernCap.{u, v} (hX := hP) (L ⊗ M) 1 hLM 1 =
         chernCap.{u, v} (hX := hP) L 1 hL 1 + chernCap.{u, v} (hX := hP) M 1 hM 1)
     {r s : ℕ} {E F : Modules.{u, u} D.site D.base D.base_mem P hP.1}
-    (hE : (invertibleModules D.site D.base D.base_mem (goodSpace hP)).HasFiltrationOfLength r E)
-    (hF : (invertibleModules D.site D.base D.base_mem (goodSpace hP)).HasFiltrationOfLength s F) :
+    (hE : (CategoryTheory.ObjectProperty.HasFiltrationOfLength (invertibleModules D.site D.base D.base_mem (goodSpace hP)) r E))
+    (hF : (CategoryTheory.ObjectProperty.HasFiltrationOfLength (invertibleModules D.site D.base D.base_mem (goodSpace hP)) s F)) :
     ∃ Ls Ns : List {L : Modules.{u, u} D.site D.base D.base_mem P hP.1 //
         IsInvertibleModule (goodSpace hP) L}, Ls.length = r ∧ Ns.length = s ∧
       PowerSeries.mk (chernCap.{u, v} (hX := hP) E r
@@ -174,8 +176,8 @@ theorem chernCap_tensorObj_of_hasFiltrationOfLength
     (hcomm : ∀ (L M : Modules.{u, u} D.site D.base D.base_mem P hP.1) hL hM,
       Commute (chernCap.{u, v} (hX := hP) L 1 hL 1) (chernCap.{u, v} (hX := hP) M 1 hM 1))
     {r s : ℕ} {E F : Modules.{u, u} D.site D.base D.base_mem P hP.1}
-    (hE : (invertibleModules D.site D.base D.base_mem (goodSpace hP)).HasFiltrationOfLength r E)
-    (hF : (invertibleModules D.site D.base D.base_mem (goodSpace hP)).HasFiltrationOfLength s F) :
+    (hE : (CategoryTheory.ObjectProperty.HasFiltrationOfLength (invertibleModules D.site D.base D.base_mem (goodSpace hP)) r E))
+    (hF : (CategoryTheory.ObjectProperty.HasFiltrationOfLength (invertibleModules D.site D.base D.base_mem (goodSpace hP)) s F)) :
     let hr := isFiniteLocallyFreeOfRank_of_hasFiltrationOfLength hE
     let hs := isFiniteLocallyFreeOfRank_of_hasFiltrationOfLength hF
     let hrs := isFiniteLocallyFreeOfRank_tensorObj D.site D.base D.base_mem P hP.1 hr hs
@@ -210,8 +212,8 @@ theorem chernCap_tensorObj_of_hasFiltrationOfLength
     rw [hcEF, List.flatMap_map]
     simp only [List.map_map]
     rfl
-  have c1 := coeff_one_list_prod_one_add_C_add_mul_X_of_commute (Ls.map x) (Ns.map x) hcomm'
-  have c2 := coeff_two_list_prod_one_add_C_add_mul_X_of_commute (Ls.map x) (Ns.map x) hcomm'
+  have c1 := PowerSeries.coeff_one_list_prod_one_add_C_add_mul_X_of_commute (Ls.map x) (Ns.map x) hcomm'
+  have c2 := PowerSeries.coeff_two_list_prod_one_add_C_add_mul_X_of_commute (Ls.map x) (Ns.map x) hcomm'
   rw [← eEF] at c1 c2
   simp only [List.map_map, Function.comp_def, hx] at c1 c2
   rw [← hcE, ← hcF] at c1 c2
@@ -221,3 +223,4 @@ theorem chernCap_tensorObj_of_hasFiltrationOfLength
 end AlgebraicGeometry.Space.PrivateChern
 
 end
+end Stacks

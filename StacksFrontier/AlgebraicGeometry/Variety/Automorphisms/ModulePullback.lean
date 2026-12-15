@@ -44,9 +44,10 @@ pairwise disjoint open connected components, which is not available here.
 * [Stacks Project, Tag 0G05](https://stacks.math.columbia.edu/tag/0G05)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits
+open _root_.AlgebraicGeometry CategoryTheory CategoryTheory.Limits
 
 universe u
 
@@ -177,13 +178,13 @@ private theorem exists_iso_pullback_of_iso
 /-- On a nonempty reduced scheme with at most one point, every module is isomorphic to its
 pullback along any endomorphism. -/
 theorem exists_iso_pullback_of_subsingleton
-    {X : Scheme.{u}} [IsReduced X] [Nonempty X] [Subsingleton X]
+    {X : Scheme.{u}} [AlgebraicGeometry.IsReduced X] [Nonempty X] [Subsingleton X]
     (morphism : X ⟶ X) (moduleSheaf : X.Modules) :
     Nonempty ((Scheme.Modules.pullback morphism).obj moduleSheaf ≅ moduleSheaf) := by
   let : IsAffine X := inferInstance
   let : PreirreducibleSpace X := inferInstance
   let : IrreducibleSpace X := ⟨inferInstance⟩
-  let : IsIntegral X := isIntegral_of_irreducibleSpace_of_isReduced X
+  let : AlgebraicGeometry.IsIntegral X := isIntegral_of_irreducibleSpace_of_isReduced X
   let : Field Γ(X, ⊤) := (isField_of_isIntegral_of_subsingleton X).toField
   exact exists_iso_pullback_of_iso X.isoSpec morphism moduleSheaf
     (exists_iso_pullback_of_field Γ(X, ⊤) _ _)
@@ -240,7 +241,7 @@ which fixes every point of the underlying topological space. Coherence is not ne
 -- A tag does not go on a declaration proved under hypotheses the source does not make.
 theorem exists_iso_pullback_of_eq_on_points_of_connectedSpace
     {k : Type u} [Field k] [Infinite k] {X : Scheme.{u}}
-    (p : X ⟶ Spec (.of k)) [LocallyOfFiniteType p] [QuasiCompact p] [IsReduced X]
+    (p : X ⟶ Spec (.of k)) [LocallyOfFiniteType p] [QuasiCompact p] [AlgebraicGeometry.IsReduced X]
     [ConnectedSpace X] (f : X ⟶ X) (hf : f ≫ p = p) (hpoints : ∀ x : X, f x = x)
     (F : X.Modules) :
     Nonempty ((Scheme.Modules.pullback f).obj F ≅ F) := by
@@ -258,3 +259,4 @@ theorem exists_iso_pullback_of_eq_on_points_of_connectedSpace
 end AlgebraicGeometry
 
 end
+end Stacks

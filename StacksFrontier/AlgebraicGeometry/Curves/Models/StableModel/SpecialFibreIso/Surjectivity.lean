@@ -36,14 +36,14 @@ theorem epi_unitToPushforwardUnit_specialFiberMap
     {Y : Scheme.{u}} (pY : Y ⟶ Spec (.of S.R)) (c : S.X ⟶ Y)
     (hc : c ≫ pY = S.X_to_R) [IsProper c]
     (hO : IsIso (SheafOfModules.unitToPushforwardObjUnit c.toRingCatSheafHom))
-    (h : Y₀ ⟶ pullback pY (Spec.map (CommRingCat.ofHom (algebraMap S.R S.k)))) [IsFinite h]
+    (h : Y₀ ⟶ Limits.pullback pY (Spec.map (CommRingCat.ofHom (algebraMap S.R S.k)))) [IsFinite h]
     (hh : c₀ ≫ h = S.specialFiberMap pY c hc)
     (hgen : IsIso (S.genericFiberMap pY c hc)) :
-    Epi (Scheme.Modules.unitToPushforwardUnit (S.specialFiberMap pY c hc)) := by
+    Epi (AlgebraicGeometry.Scheme.Modules.unitToPushforwardUnit (S.specialFiberMap pY c hc)) := by
   have sq : IsPullback S.specialFiberι (S.specialFiberMap pY c hc) c
       (pullback.fst pY (Spec.map (CommRingCat.ofHom (algebraMap S.R S.k)))) :=
     isPullback_pullbackMap _ _ _ hc _ (by rw [Category.comp_id, hc]) (by simp)
-  have : IsIso (C := Y.Modules) (Scheme.Modules.unitToPushforwardUnit c) := hO
+  have : IsIso (C := Y.Modules) (AlgebraicGeometry.Scheme.Modules.unitToPushforwardUnit c) := hO
   have hepi := epi_unitToPushforwardUnit_of_baseChange c
     (S.topologicalKrullDim_fiber_le_one pY c hc)
     (S.isZero_firstCohomologyStructureSheaf_fiber hc₀ pY c hc h hh hgen) inferInstance

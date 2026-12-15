@@ -49,6 +49,7 @@ All in the namespace `AlgebraicGeometry.Space`.
 * [Stacks Project, Tag 08F4](https://stacks.math.columbia.edu/tag/08F4)
 -/
 
+namespace Stacks
 attribute [local instance]
   AlgebraicGeometry.Space.isTriangulated_derivedCategoryB_isQuasicoherentOnSite
 attribute [local instance] AlgebraicGeometry.Space.modulePushforward_additive
@@ -57,16 +58,17 @@ attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsL
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Pretriangulated
-  CategoryTheory.ObjectProperty
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.Pretriangulated
+  _root_.CategoryTheory.ObjectProperty
 open Stacks.SheafOfModules.Tensor (ringSheaf)
 open CategoryTheory.PushforwardMayerVietoris
 
 universe w u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 attribute [local instance] HasDerivedCategory.standard
 attribute [local instance] isGrothendieckAbelian_modules
@@ -142,7 +144,7 @@ theorem extensionProduct_derivedPushforward_of_isEtale
         (ringSheaf (smallEtaleRingedSite B S hS Y.obj Y.property).O))).extensionProduct
       (DerivedCategoryB.derivedCategoryB (SheafOfModules.isQuasicoherentOnSite.{u + 1, u, u, u}
         (ringSheaf (smallEtaleRingedSite B S hS Y.obj Y.property).O))).rightOrthogonal L := by
-    rw [((isLeftAdjoint_ι_iff_extensionProduct_rightOrthogonal_eq_top_and_isSaturated _).1).1 hY]
+    rw [((CategoryTheory.ObjectProperty.isLeftAdjoint_ι_iff_extensionProduct_rightOrthogonal_eq_top_and_isSaturated _).1).1 hY]
     trivial
   obtain ⟨E, Q, f, g, h, hTr, hE, hQ⟩ := hL
   obtain ⟨_, _⟩ := exists_commShift_isTriangulated B S hS j Rj αj
@@ -203,7 +205,7 @@ local instance (priority := high) hasPullback_presheaf_DerivedCoherator
 
 /-- An open subspace of an absolutely quasi-separated algebraic space is absolutely
 quasi-separated. -/
-theorem isAbsolutelyQuasiSeparated_of_isOpenSubspace (hZ : B.Contains (⊤_ Scheme.{u}))
+theorem isAbsolutelyQuasiSeparated_of_isOpenSubspace (hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u}))
     {F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (hFqs : IsAbsolutelyQuasiSeparated B S hS hZ F)
     (U : Subfunctor F) (hU : IsOpenSubspace B S hS U) :
     IsAbsolutelyQuasiSeparated B S hS hZ U.toFunctor := by
@@ -282,8 +284,8 @@ theorem isLeftAdjoint_ι_of_elementaryDistinguishedSquare
   let QW := DerivedCategoryB.derivedCategoryB (SheafOfModules.isQuasicoherentOnSite.{u + 1, u, u, u}
     (ringSheaf (smallEtaleRingedSite B S hS W.obj W.property).O))
   have : (QW.extensionProduct QW.rightOrthogonal).IsTriangulated :=
-    isTriangulated_extensionProduct_of_le_rightOrthogonal _ _ le_rfl
-  rw [((isLeftAdjoint_ι_iff_extensionProduct_rightOrthogonal_eq_top_and_isSaturated QW).1)]
+    CategoryTheory.ObjectProperty.isTriangulated_extensionProduct_of_le_rightOrthogonal _ _ le_rfl
+  rw [((CategoryTheory.ObjectProperty.isLeftAdjoint_ι_iff_extensionProduct_rightOrthogonal_eq_top_and_isSaturated QW).1)]
   rw [eq_top_iff]
   intro E _
   obtain ⟨δ, hT⟩ :=
@@ -310,7 +312,7 @@ end Square
 for every quasi-compact quasi-separated algebraic space `X`: induction on `X` by Stacks 08GP,
 with the inductive step
 `AlgebraicGeometry.Space.isLeftAdjoint_ι_of_elementaryDistinguishedSquare`. -/
-theorem isLeftAdjoint_ι_of_forall_isAffineSpace (hZ : B.Contains (⊤_ Scheme.{u}))
+theorem isLeftAdjoint_ι_of_forall_isAffineSpace (hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u}))
     (haff : ∀ Y : AlgebraicSpaces B S hS, IsAffineSpace B S hS Y.obj →
       (DerivedCategoryB.derivedCategoryB (SheafOfModules.isQuasicoherentOnSite.{u + 1, u, u, u}
         (ringSheaf (smallEtaleRingedSite B S hS Y.obj Y.property).O))).ι.IsLeftAdjoint)
@@ -339,10 +341,10 @@ theorem isLeftAdjoint_ι_of_forall_isAffineSpace (hZ : B.Contains (⊤_ Scheme.{
     have hιqs : IsQuasiSeparated B S hS U.ι :=
       isQuasiSeparated_of_isAbsolutelyQuasiSeparated_source B S hS hZ hsq'.isOpenSubspace.1
         hUqs U.ι
-    have hPqc : IsQuasiCompactSpace B S hS (pullback U.ι f) :=
+    have hPqc : IsQuasiCompactSpace B S hS (Limits.pullback U.ι f) :=
       isQuasiCompactSpace_of_isQuasiCompact_of_isAffineSpace B S hS (pullback.snd U.ι f) hVa
         (isQuasiCompact_of_isPullback B S hS sq₀ hιqc)
-    have hPqs : IsAbsolutelyQuasiSeparated B S hS hZ (pullback U.ι f) :=
+    have hPqs : IsAbsolutelyQuasiSeparated B S hS hZ (Limits.pullback U.ι f) :=
       isAbsolutelyQuasiSeparated_of_isQuasiSeparated_of_isAffineSpace B S hS hZ
         (pullback.snd U.ι f) (edsInter B S hS hsq').property hVa
         (isQuasiSeparated_of_isPullback B S hS sq₀ hιqs)
@@ -408,3 +410,4 @@ theorem exists_isTriangulated_rightAdjoint_ι_derivedCategoryB_isQuasicoherentOn
 end AlgebraicGeometry.Space
 
 end
+end Stacks

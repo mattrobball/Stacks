@@ -90,13 +90,15 @@ The names below are in the namespace `AlgebraicGeometry.Space`.
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Deformation Deformation.Artin
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Deformation Deformation.Artin
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-! ### The base `𝒮_Y` -/
 
@@ -115,7 +117,7 @@ theorem baseProj_eq : baseProj Y = (baseBasedCategory Y).p :=
   rfl
 
 /-- `𝒮_Y` is fibred in groupoids. -/
-theorem baseProj_isFiberedInGroupoids : (baseProj Y).IsFiberedInGroupoids :=
+theorem baseProj_isFiberedInGroupoids : (CategoryTheory.Functor.IsFiberedInGroupoids (baseProj Y)) :=
   baseBasedCategory_isFiberedInGroupoids Y
 
 /-- The structure functor of `𝒮_Y` is faithful. -/
@@ -125,7 +127,7 @@ theorem baseProj_faithful : (baseProj Y).Faithful :=
 /-- **`𝒮_Y` satisfies (RS).** It is equivalent over the site to the category of elements of `Y`,
 the algebraic stack of the algebraic space `Y`, which satisfies (RS) by Stacks 07WQ. -/
 theorem baseBasedCategory_satisfiesRS :
-    SatisfiesRS B S hS (baseProj Y) (baseProj_isFiberedInGroupoids Y) :=
+    Artin.SatisfiesRS B S hS (baseProj Y) (baseProj_isFiberedInGroupoids Y) :=
   satisfiesRS_of_equivalenceOver B S hS
     (Stack.algebraicSpaceStack.{u, u + 1} B S hS Y.obj Y.property).val.isFiberedInGroupoids
     (baseProj_isFiberedInGroupoids Y)
@@ -148,9 +150,9 @@ theorem baseProj_satisfiesRSStar :
 fibres of each of its predeformation categories are thin, and the infinitesimal automorphisms at
 any point of the special fibre vanish. -/
 theorem finiteDimensional_inf_baseBasedCategory {Λ k : Type u} [CommRing Λ] [Field k]
-    [Algebra Λ k] (iΛ : Spec (.of Λ) ⟶ S) (y : BaseObjects Y)
+    [Algebra Λ k] (iΛ : AlgebraicGeometry.Spec (.of Λ) ⟶ S) (y : BaseObjects Y)
     (hy : (baseProj Y ⋙ Over.post B.inclusion).obj y =
-      Over.mk (Spec.map (CommRingCat.ofHom (algebraMap Λ k)) ≫ iΛ))
+      Over.mk (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap Λ k)) ≫ iΛ))
     (hD : IsDeformationCategory.{u, u, u} (predeformationCategory iΛ
       (baseProj Y ⋙ Over.post B.inclusion) y hy).projection)
     (x : (predeformationCategory iΛ (baseProj Y ⋙ Over.post B.inclusion) y
@@ -183,12 +185,12 @@ theorem finiteDimensional_tangentModuleAt_baseBasedCategory_of_isOpenImmersion
     [_root_.AlgebraicGeometry.IsLocallyNoetherian S]
     (hft : Space.IsLocallyOfFiniteType B S hS (terminal.from Y.obj))
     {Λ k : Type u} [CommRing Λ] [Field k] [Algebra Λ k] [Module.Finite Λ k]
-    (iΛ : Spec (.of Λ) ⟶ S) (hiΛ : _root_.AlgebraicGeometry.IsOpenImmersion iΛ)
-    (hfinite : LocallyOfFiniteType (Spec.map (CommRingCat.ofHom (algebraMap Λ k)) ≫ iΛ))
-    (hqc : QuasiCompact (Spec.map (CommRingCat.ofHom (algebraMap Λ k)) ≫ iΛ))
+    (iΛ : AlgebraicGeometry.Spec (.of Λ) ⟶ S) (hiΛ : _root_.AlgebraicGeometry.IsOpenImmersion iΛ)
+    (hfinite : AlgebraicGeometry.LocallyOfFiniteType (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap Λ k)) ≫ iΛ))
+    (hqc : AlgebraicGeometry.QuasiCompact (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap Λ k)) ≫ iΛ))
     (y : BaseObjects Y)
     (hy : (baseProj Y ⋙ Over.post B.inclusion).obj y =
-      Over.mk (Spec.map (CommRingCat.ofHom (algebraMap Λ k)) ≫ iΛ))
+      Over.mk (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap Λ k)) ≫ iΛ))
     (hD : IsDeformationCategory.{u, u, u} (predeformationCategory iΛ
       (baseProj Y ⋙ Over.post B.inclusion) y hy).projection) :
     FiniteDimensional k ↥(tangentModuleAt.{u, u, u} (BasedCategory.ofFunctor
@@ -300,13 +302,13 @@ is isomorphic to a scheme `W` locally of finite type over `S`: `𝒮_Y` is equiv
 to `(Sch/W)`, whose tangent spaces are finite dimensional over any deformation base by the
 scheme case of Stacks 07X1. -/
 theorem finiteDimensional_tangentModuleAt_baseBasedCategory_of_iso
-    [LocallyOfFiniteType (B.inclusion.map W.hom)]
-    {Λ k : Type u} [CommRing Λ] [Field k] [Algebra Λ k] (iΛ : Spec (.of Λ) ⟶ S)
-    (hfinite : LocallyOfFiniteType (Spec.map (CommRingCat.ofHom (algebraMap Λ k)) ≫ iΛ))
-    (hqc : QuasiCompact (Spec.map (CommRingCat.ofHom (algebraMap Λ k)) ≫ iΛ))
+    [AlgebraicGeometry.LocallyOfFiniteType (B.inclusion.map W.hom)]
+    {Λ k : Type u} [CommRing Λ] [Field k] [Algebra Λ k] (iΛ : AlgebraicGeometry.Spec (.of Λ) ⟶ S)
+    (hfinite : AlgebraicGeometry.LocallyOfFiniteType (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap Λ k)) ≫ iΛ))
+    (hqc : AlgebraicGeometry.QuasiCompact (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap Λ k)) ≫ iΛ))
     (y : BaseObjects Y)
     (hy : (baseProj Y ⋙ Over.post B.inclusion).obj y =
-      Over.mk (Spec.map (CommRingCat.ofHom (algebraMap Λ k)) ≫ iΛ))
+      Over.mk (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap Λ k)) ≫ iΛ))
     (hD : IsDeformationCategory.{u, u, u} (predeformationCategory iΛ
       (baseProj Y ⋙ Over.post B.inclusion) y hy).projection) :
     FiniteDimensional k ↥(tangentModuleAt.{u, u, u} (BasedCategory.ofFunctor
@@ -315,14 +317,14 @@ theorem finiteDimensional_tangentModuleAt_baseBasedCategory_of_iso
   have hy' := (transport_obj_eq B hS (baseProj Y) (Over.forget W) (baseToScheme e)
     (baseToScheme_comp_forget e) y).trans hy
   have hDW := isDeformationCategory_predeformationCategory B S hS (Over.forget W)
-    (Functor.IsFiberedInGroupoids.over_forget W) (satisfiesRS_over_forget B S hS W) iΛ
+    (CategoryTheory.Functor.IsFiberedInGroupoids.over_forget W) (satisfiesRS_over_forget B S hS W) iΛ
     ((baseToScheme e).obj y) hy' hfinite hqc
   have hT := (finiteDimensional_artinianTangentSpace_iff_tangentModuleAt hDW).mp
     (SliceTangent.finiteDimensional_artinianTangentSpace_sliceBased_anyBase hDW.predeformation
       (tangentConditionS2 hDW))
   exact (finiteDimensional_tangentModuleAt_iff_of_fullyFaithful B hS iΛ
     (baseProj Y) (Over.forget W) (baseToScheme e) (baseToScheme_comp_forget e)
-    (baseProj_isFiberedInGroupoids Y) (Functor.IsFiberedInGroupoids.over_forget W)
+    (baseProj_isFiberedInGroupoids Y) (CategoryTheory.Functor.IsFiberedInGroupoids.over_forget W)
     (exists_iso_baseToScheme_obj e) y hy hD hDW _).mpr hT
 
 end SchemeBase
@@ -360,7 +362,7 @@ def schemePointToBase : BigFppfOver B V.left.obj V.left.property ⥤ BaseObjects
 (`AlgebraicGeometry.Stack.isAlgebraicStack_overMap`), and algebraic stacks satisfy (RS\*) by
 Stacks 0CXP. -/
 theorem overMap_satisfiesRSStar :
-    SatisfiesRSStar B S hS (Over.map V.hom) (Functor.IsFiberedInGroupoids.over_map V.hom) :=
+    SatisfiesRSStar B S hS (Over.map V.hom) (CategoryTheory.Functor.IsFiberedInGroupoids.over_map V.hom) :=
   satisfiesRSStar_of_isAlgebraicStack B S hS (BasedCategory.ofFunctor (Over.map V.hom))
     (Stack.isAlgebraicStack_overMap.{u, u + 1} B S hS V) _
 
@@ -399,7 +401,7 @@ attribute [local instance] complexesCategory
 /-- The 2-fibre product `𝒲 = Complexes_{X/Y} ×_{𝒮_Y} (Sch/V)` of the fibre of `Complexes_{X/Y}`
 over the point `g₀ : V ⟶ Y` of an object `x₀` over `V`. -/
 abbrev FibreAt (x₀ : ComplexesObject D) : Type _ :=
-  TwoFibreProductOver (complexesFunctor D) (Over.map x₀.T.left.hom) (baseProj D.Y)
+  CategoryTheory.TwoFibreProductOver (complexesFunctor D) (Over.map x₀.T.left.hom) (baseProj D.Y)
     (complexesToBaseObjects D) (schemePointToBase D.Y x₀.T.left x₀.T.hom)
 
 /-- The scheme `𝟙 : V ⟶ V` over `V` lies over `V`. -/
@@ -446,24 +448,24 @@ def fibreBasePoint (x₀ : ComplexesObject D) : FibreAt D x₀ where
 
 /-- The point `w₀` lies over the base of `x₀`. -/
 theorem fibreBasePoint_base {Λ k : Type u} [CommRing Λ] [Field k] [Algebra Λ k]
-    (iΛ : Spec (.of Λ) ⟶ S) (x₀ : ComplexesObject D)
+    (iΛ : AlgebraicGeometry.Spec (.of Λ) ⟶ S) (x₀ : ComplexesObject D)
     (hx₀ : (complexesFunctor D ⋙ Over.post B.inclusion).obj x₀ =
-      Over.mk (Spec.map (CommRingCat.ofHom (algebraMap Λ k)) ≫ iΛ)) :
-    (TwoFibreProductOver.structureFunctor (complexesFunctor D) (Over.map x₀.T.left.hom)
+      Over.mk (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap Λ k)) ≫ iΛ)) :
+    (CategoryTheory.TwoFibreProductOver.structureFunctor (complexesFunctor D) (Over.map x₀.T.left.hom)
       (baseProj D.Y) (complexesToBaseObjects D)
       (schemePointToBase D.Y x₀.T.left x₀.T.hom) ⋙ Over.post B.inclusion).obj
         (fibreBasePoint D x₀) =
-      Over.mk (Spec.map (CommRingCat.ofHom (algebraMap Λ k)) ≫ iΛ) :=
+      Over.mk (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap Λ k)) ≫ iΛ) :=
   hx₀
 
 /-- The point `V = Spec k` of `x₀` is locally of finite type over `S` when `Spec k ⟶ S` is. -/
 theorem locallyOfFiniteType_point {Λ k : Type u} [CommRing Λ] [Field k] [Algebra Λ k]
-    (iΛ : Spec (.of Λ) ⟶ S) (x₀ : ComplexesObject D)
+    (iΛ : AlgebraicGeometry.Spec (.of Λ) ⟶ S) (x₀ : ComplexesObject D)
     (hx₀ : (complexesFunctor D ⋙ Over.post B.inclusion).obj x₀ =
-      Over.mk (Spec.map (CommRingCat.ofHom (algebraMap Λ k)) ≫ iΛ))
-    (hfinite : LocallyOfFiniteType (Spec.map (CommRingCat.ofHom (algebraMap Λ k)) ≫ iΛ)) :
-    LocallyOfFiniteType (B.inclusion.map x₀.T.left.hom) := by
-  change LocallyOfFiniteType ((complexesFunctor D ⋙ Over.post B.inclusion).obj x₀).hom
+      Over.mk (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap Λ k)) ≫ iΛ))
+    (hfinite : AlgebraicGeometry.LocallyOfFiniteType (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap Λ k)) ≫ iΛ)) :
+    AlgebraicGeometry.LocallyOfFiniteType (B.inclusion.map x₀.T.left.hom) := by
+  change AlgebraicGeometry.LocallyOfFiniteType ((complexesFunctor D ⋙ Over.post B.inclusion).obj x₀).hom
   rwa [hx₀]
 
 /-- **The tangent spaces of the second factor `(Sch/V)` of the fibre are finite dimensional**, at
@@ -472,24 +474,24 @@ of finite type over `S`, and this is the scheme case of Stacks 07X1
 (`Deformation.Artin.finiteDimensional_tangentModuleAt_overMap`). It is the input `hT𝒵` of
 `Deformation.Artin.finiteDimensional_tangentModuleAt_twoFibreProduct_of_fibre` at `w₀`. -/
 theorem finiteDimensional_tangentModuleAt_fibreBasePoint_snd {Λ k : Type u} [CommRing Λ]
-    [Field k] [Algebra Λ k] (iΛ : Spec (.of Λ) ⟶ S) (x₀ : ComplexesObject D)
+    [Field k] [Algebra Λ k] (iΛ : AlgebraicGeometry.Spec (.of Λ) ⟶ S) (x₀ : ComplexesObject D)
     (hx₀ : (complexesFunctor D ⋙ Over.post B.inclusion).obj x₀ =
-      Over.mk (Spec.map (CommRingCat.ofHom (algebraMap Λ k)) ≫ iΛ))
-    (hfinite : LocallyOfFiniteType (Spec.map (CommRingCat.ofHom (algebraMap Λ k)) ≫ iΛ))
-    (hqc : QuasiCompact (Spec.map (CommRingCat.ofHom (algebraMap Λ k)) ≫ iΛ))
+      Over.mk (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap Λ k)) ≫ iΛ))
+    (hfinite : AlgebraicGeometry.LocallyOfFiniteType (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap Λ k)) ≫ iΛ))
+    (hqc : AlgebraicGeometry.QuasiCompact (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap Λ k)) ≫ iΛ))
     (hz₀ : (Over.map x₀.T.left.hom ⋙ Over.post B.inclusion).obj
-        ((TwoFibreProductOver.snd (complexesFunctor D) (Over.map x₀.T.left.hom) (baseProj D.Y)
+        ((CategoryTheory.TwoFibreProductOver.snd (complexesFunctor D) (Over.map x₀.T.left.hom) (baseProj D.Y)
           (complexesToBaseObjects D) (schemePointToBase D.Y x₀.T.left x₀.T.hom)).obj
           (fibreBasePoint D x₀)) =
-        Over.mk (Spec.map (CommRingCat.ofHom (algebraMap Λ k)) ≫ iΛ))
+        Over.mk (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap Λ k)) ≫ iΛ))
     (hD : IsDeformationCategory.{u, u, u} (predeformationCategory iΛ
       (Over.map x₀.T.left.hom ⋙ Over.post B.inclusion)
-      ((TwoFibreProductOver.snd (complexesFunctor D) (Over.map x₀.T.left.hom) (baseProj D.Y)
+      ((CategoryTheory.TwoFibreProductOver.snd (complexesFunctor D) (Over.map x₀.T.left.hom) (baseProj D.Y)
           (complexesToBaseObjects D) (schemePointToBase D.Y x₀.T.left x₀.T.hom)).obj
           (fibreBasePoint D x₀)) hz₀).projection) :
     FiniteDimensional k ↥(tangentModuleAt.{u, u, u} (BasedCategory.ofFunctor
       (predeformationCategory iΛ (Over.map x₀.T.left.hom ⋙ Over.post B.inclusion)
-        ((TwoFibreProductOver.snd (complexesFunctor D) (Over.map x₀.T.left.hom) (baseProj D.Y)
+        ((CategoryTheory.TwoFibreProductOver.snd (complexesFunctor D) (Over.map x₀.T.left.hom) (baseProj D.Y)
           (complexesToBaseObjects D) (schemePointToBase D.Y x₀.T.left x₀.T.hom)).obj
           (fibreBasePoint D x₀)) hz₀).projection) hD (FGModuleCat.of k k)) := by
   have := locallyOfFiniteType_point D iΛ x₀ hx₀ hfinite
@@ -502,17 +504,17 @@ theorem finiteDimensional_tangentModuleAt_fibreBasePoint_snd {Λ k : Type u} [Co
 `w₀`: the content of the third and fourth paragraphs of the proof of Stacks 0DLL,
 `T𝓕_{𝒳₀} = Ext¹(E₀, E₀)` (with the derivations of `k`). -/
 abbrev FibreTangentFinite {Λ k : Type u} [CommRing Λ] [Field k] [Algebra Λ k]
-    (iΛ : Spec (.of Λ) ⟶ S) (x₀ : ComplexesObject D)
+    (iΛ : AlgebraicGeometry.Spec (.of Λ) ⟶ S) (x₀ : ComplexesObject D)
     (hx₀ : (complexesFunctor D ⋙ Over.post B.inclusion).obj x₀ =
-      Over.mk (Spec.map (CommRingCat.ofHom (algebraMap Λ k)) ≫ iΛ)) : Prop :=
+      Over.mk (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap Λ k)) ≫ iΛ)) : Prop :=
   ∀ hD : IsDeformationCategory.{u, u, u} (predeformationCategory iΛ
-      (TwoFibreProductOver.structureFunctor (complexesFunctor D) (Over.map x₀.T.left.hom)
+      (CategoryTheory.TwoFibreProductOver.structureFunctor (complexesFunctor D) (Over.map x₀.T.left.hom)
         (baseProj D.Y) (complexesToBaseObjects D)
         (schemePointToBase D.Y x₀.T.left x₀.T.hom) ⋙ Over.post B.inclusion)
       (fibreBasePoint D x₀) (fibreBasePoint_base D iΛ x₀ hx₀)).projection,
     FiniteDimensional k ↥(tangentModuleAt.{u, u, u} (BasedCategory.ofFunctor
       (predeformationCategory iΛ
-        (TwoFibreProductOver.structureFunctor (complexesFunctor D) (Over.map x₀.T.left.hom)
+        (CategoryTheory.TwoFibreProductOver.structureFunctor (complexesFunctor D) (Over.map x₀.T.left.hom)
           (baseProj D.Y) (complexesToBaseObjects D)
           (schemePointToBase D.Y x₀.T.left x₀.T.hom) ⋙ Over.post B.inclusion)
         (fibreBasePoint D x₀) (fibreBasePoint_base D iΛ x₀ hx₀)).projection) hD
@@ -525,27 +527,27 @@ pushforwards, are finite dimensional. This is the hypothesis `hInf𝒲` of
 `w₀`: the content of the third and fourth paragraphs of the proof of Stacks 0DLL,
 `Inf(𝓕_{𝒳₀}) = Ext⁰(E₀, E₀)`. -/
 abbrev FibreInfFinite {Λ k : Type u} [CommRing Λ] [Field k] [Algebra Λ k]
-    (iΛ : Spec (.of Λ) ⟶ S) (x₀ : ComplexesObject D)
+    (iΛ : AlgebraicGeometry.Spec (.of Λ) ⟶ S) (x₀ : ComplexesObject D)
     (hx₀ : (complexesFunctor D ⋙ Over.post B.inclusion).obj x₀ =
-      Over.mk (Spec.map (CommRingCat.ofHom (algebraMap Λ k)) ≫ iΛ)) : Prop :=
+      Over.mk (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap Λ k)) ≫ iΛ)) : Prop :=
   ∀ (hD : IsDeformationCategory.{u, u, u} (predeformationCategory iΛ
-      (TwoFibreProductOver.structureFunctor (complexesFunctor D) (Over.map x₀.T.left.hom)
+      (CategoryTheory.TwoFibreProductOver.structureFunctor (complexesFunctor D) (Over.map x₀.T.left.hom)
         (baseProj D.Y) (complexesToBaseObjects D)
         (schemePointToBase D.Y x₀.T.left x₀.T.hom) ⋙ Over.post B.inclusion)
       (fibreBasePoint D x₀) (fibreBasePoint_base D iΛ x₀ hx₀)).projection)
     (x : (predeformationCategory iΛ
-      (TwoFibreProductOver.structureFunctor (complexesFunctor D) (Over.map x₀.T.left.hom)
+      (CategoryTheory.TwoFibreProductOver.structureFunctor (complexesFunctor D) (Over.map x₀.T.left.hom)
         (baseProj D.Y) (complexesToBaseObjects D)
         (schemePointToBase D.Y x₀.T.left x₀.T.hom) ⋙ Over.post B.inclusion)
       (fibreBasePoint D x₀) (fibreBasePoint_base D iΛ x₀ hx₀)).carrier)
     (_hx : (predeformationCategory iΛ
-      (TwoFibreProductOver.structureFunctor (complexesFunctor D) (Over.map x₀.T.left.hom)
+      (CategoryTheory.TwoFibreProductOver.structureFunctor (complexesFunctor D) (Over.map x₀.T.left.hom)
         (baseProj D.Y) (complexesToBaseObjects D)
         (schemePointToBase D.Y x₀.T.left x₀.T.hom) ⋙ Over.post B.inclusion)
       (fibreBasePoint D x₀) (fibreBasePoint_base D iΛ x₀ hx₀)).projection.obj x =
         Deformation.residueFieldObject Λ k)
     (P : ChosenPushforwardsAt (predeformationCategory iΛ
-      (TwoFibreProductOver.structureFunctor (complexesFunctor D) (Over.map x₀.T.left.hom)
+      (CategoryTheory.TwoFibreProductOver.structureFunctor (complexesFunctor D) (Over.map x₀.T.left.hom)
         (baseProj D.Y) (complexesToBaseObjects D)
         (schemePointToBase D.Y x₀.T.left x₀.T.hom) ⋙ Over.post B.inclusion)
       (fibreBasePoint D x₀) (fibreBasePoint_base D iΛ x₀ hx₀)).projection x),
@@ -572,16 +574,16 @@ which has Stacks 07X1 only for open immersions `Spec Λ ⟶ S` with `Λ → k` f
 (`AlgebraicGeometry.Space.finiteDimensional_tangentModuleAt_baseBasedCategory_of_iso`), which
 gives `finiteDimensional_tangentSpaceModuleOfSatisfiesRS_of_iso_scheme`. -/
 theorem finiteDimensional_tangentSpaceModuleOfSatisfiesRS_of_baseTangent
-    (h0DLF : (complexesFunctor D).IsFiberedInGroupoids)
-    (h0DLK : SatisfiesRS B S hS (complexesFunctor D) h0DLF)
-    {Λ k : Type u} [CommRing Λ] [Field k] [Algebra Λ k] (iΛ : Spec (.of Λ) ⟶ S)
+    (h0DLF : (CategoryTheory.Functor.IsFiberedInGroupoids (complexesFunctor D)))
+    (h0DLK : Artin.SatisfiesRS B S hS (complexesFunctor D) h0DLF)
+    {Λ k : Type u} [CommRing Λ] [Field k] [Algebra Λ k] (iΛ : AlgebraicGeometry.Spec (.of Λ) ⟶ S)
     (x₀ : ComplexesObject D)
     (hx₀ : (complexesFunctor D ⋙ Over.post B.inclusion).obj x₀ =
-      Over.mk (Spec.map (CommRingCat.ofHom (algebraMap Λ k)) ≫ iΛ))
-    (hfinite : LocallyOfFiniteType (Spec.map (CommRingCat.ofHom (algebraMap Λ k)) ≫ iΛ))
-    (hqc : QuasiCompact (Spec.map (CommRingCat.ofHom (algebraMap Λ k)) ≫ iΛ))
+      Over.mk (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap Λ k)) ≫ iΛ))
+    (hfinite : AlgebraicGeometry.LocallyOfFiniteType (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap Λ k)) ≫ iΛ))
+    (hqc : AlgebraicGeometry.QuasiCompact (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap Λ k)) ≫ iΛ))
     (hT𝒴 : ∀ (y : BaseObjects D.Y) (hy : (baseProj D.Y ⋙ Over.post B.inclusion).obj y =
-        Over.mk (Spec.map (CommRingCat.ofHom (algebraMap Λ k)) ≫ iΛ))
+        Over.mk (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap Λ k)) ≫ iΛ))
       (hD : IsDeformationCategory.{u, u, u} (predeformationCategory iΛ
         (baseProj D.Y ⋙ Over.post B.inclusion) y hy).projection),
       FiniteDimensional k ↥(tangentModuleAt.{u, u, u} (BasedCategory.ofFunctor
@@ -598,7 +600,7 @@ theorem finiteDimensional_tangentSpaceModuleOfSatisfiesRS_of_baseTangent
     (fibreBasePoint_base D iΛ x₀ hx₀) (complexesToBaseObjects_comp D)
     (schemePointToBase_comp D.Y x₀.T.left x₀.T.hom) h0DLF
     (baseProj_isFiberedInGroupoids D.Y)
-    (Functor.IsFiberedInGroupoids.over_map x₀.T.left.hom) h0DLK
+    (CategoryTheory.Functor.IsFiberedInGroupoids.over_map x₀.T.left.hom) h0DLK
     (baseBasedCategory_satisfiesRS D.Y) (satisfiesRS_overMap B S hS x₀.T.left) hfinite hqc
     hT𝒲 (fun hy hD => hT𝒴 _ hy hD) hInf𝒲
     (fun hy hD x _ P => finiteDimensional_inf_baseBasedCategory D.Y iΛ _ hy hD x P)
@@ -619,15 +621,15 @@ of the base `𝒮_Y` being finite dimensional by Stacks 07X1
 theorem finiteDimensional_tangentSpaceModuleOfSatisfiesRS_of_isOpenImmersion
     [_root_.AlgebraicGeometry.IsLocallyNoetherian S]
     (hft : Space.IsLocallyOfFiniteType B S hS (terminal.from D.Y.obj))
-    (h0DLF : (complexesFunctor D).IsFiberedInGroupoids)
-    (h0DLK : SatisfiesRS B S hS (complexesFunctor D) h0DLF)
+    (h0DLF : (CategoryTheory.Functor.IsFiberedInGroupoids (complexesFunctor D)))
+    (h0DLK : Artin.SatisfiesRS B S hS (complexesFunctor D) h0DLF)
     {Λ k : Type u} [CommRing Λ] [Field k] [Algebra Λ k] [Module.Finite Λ k]
-    (iΛ : Spec (.of Λ) ⟶ S) (hiΛ : _root_.AlgebraicGeometry.IsOpenImmersion iΛ)
+    (iΛ : AlgebraicGeometry.Spec (.of Λ) ⟶ S) (hiΛ : _root_.AlgebraicGeometry.IsOpenImmersion iΛ)
     (x₀ : ComplexesObject D)
     (hx₀ : (complexesFunctor D ⋙ Over.post B.inclusion).obj x₀ =
-      Over.mk (Spec.map (CommRingCat.ofHom (algebraMap Λ k)) ≫ iΛ))
-    (hfinite : LocallyOfFiniteType (Spec.map (CommRingCat.ofHom (algebraMap Λ k)) ≫ iΛ))
-    (hqc : QuasiCompact (Spec.map (CommRingCat.ofHom (algebraMap Λ k)) ≫ iΛ))
+      Over.mk (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap Λ k)) ≫ iΛ))
+    (hfinite : AlgebraicGeometry.LocallyOfFiniteType (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap Λ k)) ≫ iΛ))
+    (hqc : AlgebraicGeometry.QuasiCompact (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap Λ k)) ≫ iΛ))
     (hT𝒲 : FibreTangentFinite D iΛ x₀ hx₀) (hInf𝒲 : FibreInfFinite D iΛ x₀ hx₀) :
     FiniteDimensional k (tangentSpaceModuleOfSatisfiesRS B S hS (complexesFunctor D) h0DLF
         h0DLK iΛ x₀ hx₀ hfinite hqc) ∧
@@ -651,16 +653,16 @@ This is `finiteDimensional_tangentSpaceModuleOfSatisfiesRS_of_baseTangent`, the 
 having finite-dimensional tangent spaces over every deformation base by the scheme case of
 Stacks 07X1. -/
 theorem finiteDimensional_tangentSpaceModuleOfSatisfiesRS_of_iso_scheme
-    {W : BigFppfOver B S hS} [LocallyOfFiniteType (B.inclusion.map W.hom)]
+    {W : BigFppfOver B S hS} [AlgebraicGeometry.LocallyOfFiniteType (B.inclusion.map W.hom)]
     (e : D.Y ≅ (schemeSpaceFunctor B S hS).obj W)
-    (h0DLF : (complexesFunctor D).IsFiberedInGroupoids)
-    (h0DLK : SatisfiesRS B S hS (complexesFunctor D) h0DLF)
-    {Λ k : Type u} [CommRing Λ] [Field k] [Algebra Λ k] (iΛ : Spec (.of Λ) ⟶ S)
+    (h0DLF : (CategoryTheory.Functor.IsFiberedInGroupoids (complexesFunctor D)))
+    (h0DLK : Artin.SatisfiesRS B S hS (complexesFunctor D) h0DLF)
+    {Λ k : Type u} [CommRing Λ] [Field k] [Algebra Λ k] (iΛ : AlgebraicGeometry.Spec (.of Λ) ⟶ S)
     (x₀ : ComplexesObject D)
     (hx₀ : (complexesFunctor D ⋙ Over.post B.inclusion).obj x₀ =
-      Over.mk (Spec.map (CommRingCat.ofHom (algebraMap Λ k)) ≫ iΛ))
-    (hfinite : LocallyOfFiniteType (Spec.map (CommRingCat.ofHom (algebraMap Λ k)) ≫ iΛ))
-    (hqc : QuasiCompact (Spec.map (CommRingCat.ofHom (algebraMap Λ k)) ≫ iΛ))
+      Over.mk (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap Λ k)) ≫ iΛ))
+    (hfinite : AlgebraicGeometry.LocallyOfFiniteType (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap Λ k)) ≫ iΛ))
+    (hqc : AlgebraicGeometry.QuasiCompact (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap Λ k)) ≫ iΛ))
     (hT𝒲 : FibreTangentFinite D iΛ x₀ hx₀) (hInf𝒲 : FibreInfFinite D iΛ x₀ hx₀) :
     FiniteDimensional k (tangentSpaceModuleOfSatisfiesRS B S hS (complexesFunctor D) h0DLF
         h0DLK iΛ x₀ hx₀ hfinite hqc) ∧
@@ -674,8 +676,8 @@ theorem finiteDimensional_tangentSpaceModuleOfSatisfiesRS_of_iso_scheme
 
 /-- `𝟙` of the final object of the site is locally of finite type. -/
 instance locallyOfFiniteType_inclusion_map_id :
-    LocallyOfFiniteType (B.inclusion.map (Over.mk (𝟙 (B.obj hS))).hom) := by
-  change LocallyOfFiniteType (B.inclusion.map (𝟙 (B.obj hS)))
+    AlgebraicGeometry.LocallyOfFiniteType (B.inclusion.map (Over.mk (𝟙 (B.obj hS))).hom) := by
+  change AlgebraicGeometry.LocallyOfFiniteType (B.inclusion.map (𝟙 (B.obj hS)))
   rw [CategoryTheory.Functor.map_id]
   infer_instance
 
@@ -683,14 +685,14 @@ instance locallyOfFiniteType_inclusion_map_id :
 `finiteDimensional_tangentSpaceModuleOfSatisfiesRS_of_iso_scheme` in which `Y` is the final
 algebraic space over `S`, the case Stacks 0DLN reduces to. -/
 theorem finiteDimensional_tangentSpaceModuleOfSatisfiesRS_of_isTerminal (hY : IsTerminal D.Y)
-    (h0DLF : (complexesFunctor D).IsFiberedInGroupoids)
-    (h0DLK : SatisfiesRS B S hS (complexesFunctor D) h0DLF)
-    {Λ k : Type u} [CommRing Λ] [Field k] [Algebra Λ k] (iΛ : Spec (.of Λ) ⟶ S)
+    (h0DLF : (CategoryTheory.Functor.IsFiberedInGroupoids (complexesFunctor D)))
+    (h0DLK : Artin.SatisfiesRS B S hS (complexesFunctor D) h0DLF)
+    {Λ k : Type u} [CommRing Λ] [Field k] [Algebra Λ k] (iΛ : AlgebraicGeometry.Spec (.of Λ) ⟶ S)
     (x₀ : ComplexesObject D)
     (hx₀ : (complexesFunctor D ⋙ Over.post B.inclusion).obj x₀ =
-      Over.mk (Spec.map (CommRingCat.ofHom (algebraMap Λ k)) ≫ iΛ))
-    (hfinite : LocallyOfFiniteType (Spec.map (CommRingCat.ofHom (algebraMap Λ k)) ≫ iΛ))
-    (hqc : QuasiCompact (Spec.map (CommRingCat.ofHom (algebraMap Λ k)) ≫ iΛ))
+      Over.mk (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap Λ k)) ≫ iΛ))
+    (hfinite : AlgebraicGeometry.LocallyOfFiniteType (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap Λ k)) ≫ iΛ))
+    (hqc : AlgebraicGeometry.QuasiCompact (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap Λ k)) ≫ iΛ))
     (hT𝒲 : FibreTangentFinite D iΛ x₀ hx₀) (hInf𝒲 : FibreInfFinite D iΛ x₀ hx₀) :
     FiniteDimensional k (tangentSpaceModuleOfSatisfiesRS B S hS (complexesFunctor D) h0DLF
         h0DLK iΛ x₀ hx₀ hfinite hqc) ∧
@@ -706,31 +708,31 @@ infinitesimal automorphisms of the fibre `𝒲` at `w₀`, the tangent spaces of
 `Complexes_{X/Y}` at the stalks of `S` are finite dimensional, in the form of the hypothesis
 `h0DLL` of `AlgebraicGeometry.Space.ComplexesSituation.isAlgebraicStack_of_artinCriterion`. -/
 theorem finiteDimensional_artinianTangentSpace_stalk_of_isTerminal (hY : IsTerminal D.Y)
-    (h0DLF : (complexesFunctor D).IsFiberedInGroupoids)
-    (h0DLK : SatisfiesRS B S hS (complexesFunctor D) h0DLF)
-    (hT𝒲 : ∀ (Λ k : Type u) [CommRing Λ] [Field k] [Algebra Λ k] (iΛ : Spec (.of Λ) ⟶ S)
+    (h0DLF : (CategoryTheory.Functor.IsFiberedInGroupoids (complexesFunctor D)))
+    (h0DLK : Artin.SatisfiesRS B S hS (complexesFunctor D) h0DLF)
+    (hT𝒲 : ∀ (Λ k : Type u) [CommRing Λ] [Field k] [Algebra Λ k] (iΛ : AlgebraicGeometry.Spec (.of Λ) ⟶ S)
       (x₀ : ComplexesObject D) (hx₀ : (complexesFunctor D ⋙ Over.post B.inclusion).obj x₀ =
-        Over.mk (Spec.map (CommRingCat.ofHom (algebraMap Λ k)) ≫ iΛ)),
-      LocallyOfFiniteType (Spec.map (CommRingCat.ofHom (algebraMap Λ k)) ≫ iΛ) →
-      QuasiCompact (Spec.map (CommRingCat.ofHom (algebraMap Λ k)) ≫ iΛ) →
+        Over.mk (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap Λ k)) ≫ iΛ)),
+      AlgebraicGeometry.LocallyOfFiniteType (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap Λ k)) ≫ iΛ) →
+      AlgebraicGeometry.QuasiCompact (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap Λ k)) ≫ iΛ) →
       FibreTangentFinite D iΛ x₀ hx₀)
-    (hInf𝒲 : ∀ (Λ k : Type u) [CommRing Λ] [Field k] [Algebra Λ k] (iΛ : Spec (.of Λ) ⟶ S)
+    (hInf𝒲 : ∀ (Λ k : Type u) [CommRing Λ] [Field k] [Algebra Λ k] (iΛ : AlgebraicGeometry.Spec (.of Λ) ⟶ S)
       (x₀ : ComplexesObject D) (hx₀ : (complexesFunctor D ⋙ Over.post B.inclusion).obj x₀ =
-        Over.mk (Spec.map (CommRingCat.ofHom (algebraMap Λ k)) ≫ iΛ)),
-      LocallyOfFiniteType (Spec.map (CommRingCat.ofHom (algebraMap Λ k)) ≫ iΛ) →
-      QuasiCompact (Spec.map (CommRingCat.ofHom (algebraMap Λ k)) ≫ iΛ) →
+        Over.mk (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap Λ k)) ≫ iΛ)),
+      AlgebraicGeometry.LocallyOfFiniteType (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap Λ k)) ≫ iΛ) →
+      AlgebraicGeometry.QuasiCompact (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap Λ k)) ≫ iΛ) →
       FibreInfFinite D iΛ x₀ hx₀) :
-    ∀ (k : Type u) [Field k] (i₀ : Spec (.of k) ⟶ S) (x₀ : ComplexesObject D)
+    ∀ (k : Type u) [Field k] (i₀ : AlgebraicGeometry.Spec (.of k) ⟶ S) (x₀ : ComplexesObject D)
       (hx₀ : (complexesFunctor D ⋙ Over.post B.inclusion).obj x₀ = Over.mk i₀),
-      LocallyOfFiniteType i₀ → QuasiCompact i₀ →
+      AlgebraicGeometry.LocallyOfFiniteType i₀ → AlgebraicGeometry.QuasiCompact i₀ →
       ∀ (s : S), i₀ (IsLocalRing.closedPoint k) = s →
       ∀ (Λ' : Type u) [CommRing Λ'] [Algebra Λ' k]
         (_hΛstalk : Λ' = S.presheaf.stalk s)
-        (iΛ : Spec (.of Λ') ⟶ S)
+        (iΛ : AlgebraicGeometry.Spec (.of Λ') ⟶ S)
         (_hiΛ : HEq iΛ (S.fromSpecStalk s))
-        (hbase : Spec.map (CommRingCat.ofHom (algebraMap Λ' k)) ≫ iΛ = i₀),
+        (hbase : AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap Λ' k)) ≫ iΛ = i₀),
         let hx : (complexesFunctor D ⋙ Over.post B.inclusion).obj x₀ =
-          Over.mk (Spec.map (CommRingCat.ofHom (algebraMap Λ' k)) ≫ iΛ) :=
+          Over.mk (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap Λ' k)) ≫ iΛ) :=
           hx₀.trans (congrArg Over.mk hbase.symm)
         let P := predeformationCategory iΛ (complexesFunctor D ⋙ Over.post B.inclusion) x₀ hx
         letI : Category P.carrier := P.category
@@ -739,8 +741,8 @@ theorem finiteDimensional_artinianTangentSpace_stalk_of_isTerminal (hY : IsTermi
           let hS2 := schlessingerConditionS2_isomorphismClasses_of_isDeformationCategory 𝓕 hD
           letI : Fact (IsPredeformationCategory 𝓕.p) := ⟨hD.predeformation⟩
           letI : Fact (SchlessingerConditionS2
-            (Functor.Elements.π (isomorphismClasses 𝓕 hD.predeformation.cofibered))) := ⟨hS2⟩
-          let F := isomorphismClasses 𝓕 hD.predeformation.cofibered
+            (Functor.Elements.π (Deformation.isomorphismClasses 𝓕 hD.predeformation.cofibered))) := ⟨hS2⟩
+          let F := Deformation.isomorphismClasses 𝓕 hD.predeformation.cofibered
           let T := artinianTangentSpace Λ' k F
           letI : AddCommGroup T := associatedTangentSpaceAddCommGroupUnlifted 𝓕
           letI : Module k T := associatedTangentSpaceModuleUnlifted 𝓕
@@ -754,3 +756,4 @@ theorem finiteDimensional_artinianTangentSpace_stalk_of_isTerminal (hY : IsTermi
 end ComplexesSituation
 
 end AlgebraicGeometry.Space
+end Stacks

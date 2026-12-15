@@ -56,7 +56,7 @@ variable [J.HasSheafCompose (CategoryTheory.forget RingCat.{u})]
 /-- The underlying morphism of sheaves of sets of the canonical morphism
 `unit O ⟶ (restrictScalars α).obj (unit O')` is `α` itself. -/
 theorem moduleSheafFunctor_map_unitToRestrictScalarsObjUnit :
-    (Sheaf.moduleSheafFunctor O).map (SheafOfModules.unitToRestrictScalarsObjUnit.{u} α) =
+    (CategoryTheory.Sheaf.moduleSheafFunctor O).map (SheafOfModules.unitToRestrictScalarsObjUnit.{u} α) =
       (sheafCompose J (CategoryTheory.forget RingCat.{u})).map α :=
   rfl
 

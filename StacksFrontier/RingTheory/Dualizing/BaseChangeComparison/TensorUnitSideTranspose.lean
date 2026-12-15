@@ -59,9 +59,9 @@ comparison identity `h` is untouched, and its frontier remains
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Functor StacksDraft.DerivedHom
-open CochainComplex.DerivedTensor
-open CochainComplex.DerivedExtensionScalars
+open CategoryTheory CategoryTheory.Functor _root_.Stacks.StacksDraft.DerivedHom
+open _root_.Stacks.CochainComplex.DerivedTensor
+open _root_.Stacks.CochainComplex.DerivedExtensionScalars
 
 attribute [local instance] HasDerivedCategory.standard
 
@@ -118,14 +118,14 @@ public theorem counitIso_inv_comp_functor_map_unit_tensor_eq_iff
       E.inverse.map rhs ≫ E.unitIso.inv.app (U.obj (F.obj W)) =
         (derivedTensor_comparison.{uR, max uR uA uM} R K L hL).hom ≫
           (DerivedCategory.Q.map
-              (((ModuleCat.extendRestrictScalarsAdj.{max uR uM, uR, uA} f).mapHomologicalComplex
-                (ComplexShape.up ℤ)).unit.app (tensorComplex.{uR, max uR uA uM} K L)) ≫
+              (((CategoryTheory.Adjunction.mapHomologicalComplex (ModuleCat.extendRestrictScalarsAdj.{max uR uM, uR, uA} f)
+                (ComplexShape.up ℤ))).unit.app (tensorComplex.{uR, max uR uA uM} K L)) ≫
             (ModuleCat.restrictScalars.{max uR uA uM, uR,
                 uA} f).mapDerivedCategoryFactors.inv.app
                 (((ModuleCat.extendScalars.{uR, uA, max uR uA uM} f).mapHomologicalComplex
                   (ComplexShape.up ℤ)).obj (tensorComplex.{uR, max uR uA uM} K L)) ≫
               (ModuleCat.restrictScalars.{max uR uA uM, uR, uA} f).mapDerivedCategory.map
-                (inv (comparison.app (tensorComplex.{uR, max uR uA uM} K L)))) ≫
+                (CategoryTheory.inv (comparison.app (tensorComplex.{uR, max uR uA uM} K L)))) ≫
           (ModuleCat.restrictScalars.{max uR uA uM, uR, uA} f).mapDerivedCategory.map
             (F.map (derivedTensor_comparison.{uR, max uR uA uM} R K L hL).inv) := by
   intro E U W rhs
@@ -133,8 +133,8 @@ public theorem counitIso_inv_comp_functor_map_unit_tensor_eq_iff
     isIso_comparison_app_of_kFlat.{uR, uA, uM} f F comparison
       (tensorComplex.{uR, max uR uA uM} K L)
       (kFlat_tensorComplex.{uR, max uM uA} K L hK hL)
-  refine eq_comm.trans ((E.inverse_map_comp_unitIso_inv_eq_iff rhs
-    ((derivedExtensionScalarsAdjunction.{uR, uA, uM} f F comparison).unit.app W)).symm.trans ?_)
+  refine eq_comm.trans (((CategoryTheory.Equivalence.inverse_map_comp_unitIso_inv_eq_iff E rhs
+    ((derivedExtensionScalarsAdjunction.{uR, uA, uM} f F comparison).unit.app W))).symm.trans ?_)
   rw [derivedExtensionScalarsAdjunction_unit_app_tensor_kFlat.{uR, uA, uM} f F comparison
     K L hK hL]
 
@@ -175,8 +175,8 @@ public theorem inverse_map_comp_transportedIso_inv_comp_unitIso_inv
   intro f' E S U V δ τ Z x
   rw [E.inverse.map_comp, Category.assoc]
   exact congrArg (fun z => E.inverse.map x ≫ z)
-    ((E.inverse_map_comp_unitIso_inv_eq_iff (τ.inv.app M)
-      (δ.inv.app (S.functor.obj M) ≫ U.map (S.unitIso.inv.app M))).mpr
+    (((CategoryTheory.Equivalence.inverse_map_comp_unitIso_inv_eq_iff E (τ.inv.app M)
+      (δ.inv.app (S.functor.obj M) ≫ U.map (S.unitIso.inv.app M)))).mpr
         (scalarRestrictionTransportedIso_inv_app.{uR, uA, uM} f M))
 
 end Stacks.DerivedHom.BaseChange

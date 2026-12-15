@@ -53,10 +53,11 @@ the statements quantify over a morphism instead of assuming the lifts isomorphic
 
 @[expose] public section
 
+namespace Stacks
 namespace Deformation.Artin
 
 section
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u v uF vF
 
@@ -268,3 +269,4 @@ public theorem infinitesimalAutTransport_eq_of_comm
 end
 
 end Deformation.Artin
+end Stacks

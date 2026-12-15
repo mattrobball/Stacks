@@ -59,13 +59,15 @@ quasi-inverse on quasi-coherent objects
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Sheaf Opposite
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Sheaf Opposite
 
 universe m u
 
 /-! ### Composites of homomorphisms of section algebras -/
 
 namespace SheafOfModules.DifferentialGradedAlgebra.InverseImageHom
+open scoped _root_.SheafOfModules
 
 attribute [local instance] GradedAlgebra.sectionsGOne GradedAlgebra.sectionsGMul
   GradedAlgebra.sectionsGRing Stacks.uliftIntAlgebra
@@ -143,7 +145,7 @@ written as the sheaf of rings underlying the constant sheaf of commutative rings
 the derived pullback of a functor of chaotic sites is stated over. -/
 abbrev systemSheaf (A : ιᵒᵖ ⥤ DifferentialGradedAlgebra.{u, u} R) :
     SheafOfModules.DifferentialGradedAlgebra.{u, u}
-      (toRingCat (⊥ : GrothendieckTopology ι) (Stacks.PresheafOfModules.constCommRingSheaf R)) :=
+      (CategoryTheory.Sheaf.toRingCat (⊥ : GrothendieckTopology ι) (Stacks.PresheafOfModules.constCommRingSheaf R)) :=
   systemAlgebra A
 
 namespace SystemProIso
@@ -271,7 +273,7 @@ end Preorder
 /-- A lift of a linear order with finite lower sets to a higher universe has finite lower sets:
 in particular `ULift.{u} ℕ`, the natural numbers in the universe of a ring `R : Type u`, is an
 index site to which `SystemProHom.isEquivalence_qcPullback` applies. -/
-instance _root_.ULift.instLocallyFiniteOrderBot {α : Type*} [LinearOrder α]
+instance _root_.Stacks.ULift.instLocallyFiniteOrderBot {α : Type*} [LinearOrder α]
     [LocallyFiniteOrderBot α] : LocallyFiniteOrderBot (ULift.{u} α) :=
   LocallyFiniteOrderBot.ofIic' _ (fun a => (Finset.Iic a.down).map Equiv.ulift.symm.toEmbedding)
     fun a x => by
@@ -431,3 +433,4 @@ theorem isEquivalence_qcPullback (φ : SystemProHom A B) (hφ : φ.IsProIso) :
 end SystemProHom
 
 end DifferentialGradedAlgebra
+end Stacks

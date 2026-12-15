@@ -43,23 +43,25 @@ groupoid is pushed forward.
 * [Stacks Project, Tag 0APF](https://stacks.math.columbia.edu/tag/0APF)
 -/
 
+namespace Stacks
 @[expose] public section
 
 noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 open Stacks.Groupoids
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- **Tag 0APF.**  Let `S` be a scheme and let `f : X ⟶ Y` be a morphism of schemes over `S`,
 the structure morphism of `Y` being `g : Y ⟶ S`.  Groupoid schemes over `S` cartesian over the
 pair groupoid `(X, X ×_Y X, \mathrm{pr}_1, \mathrm{pr}_0, \mathrm{pr}_{02})` are the same thing
 as descent data relative to `X/Y`. -/
 @[stacks 0APF "the equivalence for a morphism of schemes over a base `S`, the general case"]
-def cartesianOverPairGroupoidEquivDescentDatum {S Y X : Scheme.{u}} (g : Y ⟶ S) (f : X ⟶ Y) :
+def cartesianOverPairGroupoidEquivDescentDatum {S Y X : AlgebraicGeometry.Scheme.{u}} (g : Y ⟶ S) (f : X ⟶ Y) :
     CartesianOver ((pairGroupoid f).pushforward g) ≌ DescentDatum f :=
   (cartesianOverPushforwardEquivalence g (pairGroupoid f)).symm.trans
     (cartesianOverEquivDescentDatum f)
@@ -69,3 +71,4 @@ end AlgebraicGeometry
 end
 
 end
+end Stacks

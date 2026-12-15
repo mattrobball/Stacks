@@ -40,15 +40,17 @@ models `AlgebraicGeometry.Space.spacesEtaleModelHom j` with restriction along po
 * [Stacks Project, Tag 03G2](https://stacks.math.columbia.edu/tag/03G2)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
   {X Y : AlgebraicSpaces B S hS} (j : X ⟶ Y) (hj : IsEtale B S hS j.hom)
 
 /-- Postcomposition with an étale morphism, transported to the small models. -/
@@ -93,7 +95,7 @@ def smallModelPostcompSharpComm :
           SpacesEtale.structurePresheaf B S hS Y).obj V) := fun _ =>
     small_globalFunctions B S hS _
   Functor.whiskerLeft (equivSmallModel.{u} (SpacesEtale B S hS X)).inverse.op
-    (shrinkCommRingPresheafMap.{u, u + 1} (spacesEtalePostcompSharp B S hS j hj))
+    (CategoryTheory.shrinkCommRingPresheafMap.{u, u + 1} (spacesEtalePostcompSharp B S hS j hj))
 
 /-- The structure map of postcomposition on the models. -/
 def smallModelPostcompSharp :
@@ -386,3 +388,4 @@ def spacesEtaleModelPullbackIsoPushforward :
 end AlgebraicGeometry.Space
 
 end
+end Stacks

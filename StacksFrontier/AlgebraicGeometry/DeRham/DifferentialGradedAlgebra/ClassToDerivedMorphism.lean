@@ -91,20 +91,22 @@ rest of the development is.
 * [Stacks Project, Tag 0FT5](https://stacks.math.columbia.edu/tag/0FT5)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory Opposite TopologicalSpace
-open _root_.SheafOfModules.DifferentialGradedModule (regularModule derivedCategory
+open _root_.CategoryTheory Opposite _root_.TopologicalSpace
+open _root_.Stacks.SheafOfModules.DifferentialGradedModule (regularModule derivedCategory
   toDerivedCategory)
 
 universe u
 
 namespace AlgebraicGeometry.SheafOfModules
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] HasDerivedCategory.standard
 
-variable {X : RingedSpace.{u, u}} {A : TopCat.Sheaf CommRingCat.{u} X.carrier} {φ : A ⟶ X.sheaf}
-  (B : _root_.SheafOfModules.TensorExteriorSymmetricAlgebras
+variable {X : AlgebraicGeometry.RingedSpace.{u, u}} {A : TopCat.Sheaf CommRingCat.{u} X.carrier} {φ : A ⟶ X.sheaf}
+  (B : SheafOfModules.TensorExteriorSymmetricAlgebras
     (Opens.grothendieckTopology X.carrier) (moduleOfDifferentials.{u, u, u} φ))
   (D : DeRhamDifferential B)
 
@@ -119,7 +121,7 @@ noncomputable abbrev deRhamDerivedObject :
 /-- The relative de Rham complex as the regular right differential graded module over the de Rham
 differential graded algebra of Tag 0FU6. -/
 noncomputable abbrev deRhamRegularModule :
-    _root_.SheafOfModules.DifferentialGradedModule.{u, u, u}
+    SheafOfModules.DifferentialGradedModule.{u, u, u}
       (deRhamDifferentialGradedAlgebra B D) :=
   regularModule (deRhamDifferentialGradedAlgebra B D)
 
@@ -132,9 +134,9 @@ theorem deRhamRegularModule_complex :
 the relative de Rham complex, read on the site of open subsets of `X` with the base ring sheaf as
 its structure sheaf. -/
 noncomputable instance deRhamHomotopyHasShift :
-    HasShift (_root_.SheafOfModules.DifferentialGradedModule.HomotopyCategory.{u, u, u}
+    HasShift (SheafOfModules.DifferentialGradedModule.HomotopyCategory.{u, u, u}
       (deRhamDifferentialGradedAlgebra B D)) ℤ :=
-  _root_.SheafOfModules.DifferentialGradedModule.HomotopyCategory.instHasShift
+  SheafOfModules.DifferentialGradedModule.HomotopyCategory.instHasShift
     (X := Stacks.SheafOfModules.opensRingedSite A) (deRhamDifferentialGradedAlgebra B D)
 
 /-- The relative de Rham complex as an object of the derived category of right differential graded
@@ -142,7 +144,7 @@ modules over itself. -/
 noncomputable abbrev deRhamDerivedRegular :
     derivedCategory.{u, u, u} (deRhamDifferentialGradedAlgebra B D) :=
   (toDerivedCategory _).obj
-    ((_root_.SheafOfModules.DifferentialGradedModule.HomotopyCategory.quotient _).obj
+    ((SheafOfModules.DifferentialGradedModule.HomotopyCategory.quotient _).obj
       (deRhamRegularModule B D))
 
 /-- The `n`-fold translate `Ω^•[n]` of the relative de Rham complex, as an object of the derived
@@ -150,7 +152,7 @@ category of right differential graded modules over itself. -/
 noncomputable abbrev deRhamDerivedRegularShift (n : ℤ) :
     derivedCategory.{u, u, u} (deRhamDifferentialGradedAlgebra B D) :=
   (toDerivedCategory _).obj
-    (((_root_.SheafOfModules.DifferentialGradedModule.HomotopyCategory.quotient _).obj
+    (((SheafOfModules.DifferentialGradedModule.HomotopyCategory.quotient _).obj
       (deRhamRegularModule B D))⟦n⟧)
 
 /-! ### The identification of de Rham classes with derived differential graded module maps -/
@@ -244,3 +246,4 @@ theorem deRhamClassDerivedMorphism_injective (n : ℤ) :
 end AlgebraicGeometry.SheafOfModules
 
 end
+end Stacks

@@ -17,7 +17,8 @@ wild support of an Artin--Schreier presentation.
 
 @[expose] public section
 
-open Polynomial
+namespace Stacks
+open _root_.Polynomial
 open nonZeroDivisors
 open WithZero
 
@@ -29,6 +30,7 @@ attribute [local instance] Ideal.Quotient.field
 universe uA uB uC uK uL uM uK₁
 
 namespace IsDiscreteValuationRing
+open scoped _root_.IsDiscreteValuationRing
 
 /-- Let `M = L(z)` with `z ^ p - z = π⁻¹ ^ n * a`, where `π` is a uniformizer of `B`, `n > 0` is
 divisible by `p` and the residue of `a` is not a `p`-th power in the residue field of `B`. Then
@@ -758,3 +760,4 @@ theorem exists_wildSupport_of_laurent_data
   · exact fun j hj => hdr j (Finset.mem_filter.mp hj).2
 
 end IsDiscreteValuationRing
+end Stacks

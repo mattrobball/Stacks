@@ -167,13 +167,15 @@ about ideal sheaves.
 * [Stacks Project, Tag 099F](https://stacks.math.columbia.edu/tag/099F)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u v u' v' w
 
 namespace HomologicalComplex
+open scoped _root_.HomologicalComplex
 
 variable {V : Type u} [Category.{v} V] [Preadditive V] [HasZeroObject V] {ι : Type w}
   {c : ComplexShape ι} [DecidableEq ι]
@@ -183,9 +185,9 @@ induced maps to the object placed in degree `j`.** -/
 theorem comp_mkHomToSingle {K L : HomologicalComplex V c} {j : ι} {A : V} (p : K.X j ⟶ A)
     (hp : ∀ i, c.Rel i j → K.d i j ≫ p = 0) (q : L.X j ⟶ A)
     (hq : ∀ i, c.Rel i j → L.d i j ≫ q = 0) (φ : K ⟶ L) (h : φ.f j ≫ q = p) :
-    φ ≫ mkHomToSingle q hq = mkHomToSingle p hp := by
-  refine to_single_hom_ext ?_
-  rw [comp_f, mkHomToSingle_f, mkHomToSingle_f, ← Category.assoc, h]
+    φ ≫ _root_.HomologicalComplex.mkHomToSingle q hq = _root_.HomologicalComplex.mkHomToSingle p hp := by
+  refine _root_.HomologicalComplex.to_single_hom_ext ?_
+  rw [_root_.HomologicalComplex.comp_f, _root_.HomologicalComplex.mkHomToSingle_f, _root_.HomologicalComplex.mkHomToSingle_f, ← Category.assoc, h]
 
 section Map
 
@@ -202,12 +204,12 @@ theorem map_d_comp_eq_zero {p : K.X j ⟶ A} (hp : ∀ i, c.Rel i j → K.d i j 
 /-- **An additive functor carries the map to an object placed in a single degree to the map to
 its image placed in that degree.** -/
 theorem map_mkHomToSingle (p : K.X j ⟶ A) (hp : ∀ i, c.Rel i j → K.d i j ≫ p = 0) :
-    (G.mapHomologicalComplex c).map (mkHomToSingle p hp) ≫
-        (singleMapHomologicalComplex G c j).hom.app A =
-      mkHomToSingle (G.map p) (map_d_comp_eq_zero G hp) := by
-  refine to_single_hom_ext ?_
-  rw [comp_f, Functor.mapHomologicalComplex_map_f, mkHomToSingle_f, mkHomToSingle_f,
-    singleMapHomologicalComplex_hom_app_self, G.map_comp, Category.assoc,
+    (G.mapHomologicalComplex c).map (_root_.HomologicalComplex.mkHomToSingle p hp) ≫
+        (_root_.HomologicalComplex.singleMapHomologicalComplex G c j).hom.app A =
+      _root_.HomologicalComplex.mkHomToSingle (G.map p) (map_d_comp_eq_zero G hp) := by
+  refine _root_.HomologicalComplex.to_single_hom_ext ?_
+  rw [_root_.HomologicalComplex.comp_f, Functor.mapHomologicalComplex_map_f, _root_.HomologicalComplex.mkHomToSingle_f, _root_.HomologicalComplex.mkHomToSingle_f,
+    _root_.HomologicalComplex.singleMapHomologicalComplex_hom_app_self, G.map_comp, Category.assoc,
     Iso.inv_hom_id_map_assoc]
 
 end Map
@@ -226,9 +228,10 @@ def complexXZeroIso (F : Finset (Fin r) ⥤ 𝒜) : (complex F).X 0 ≅ F.obj �
 end CategoryTheory.AlternatingCech
 
 namespace AlgebraicGeometry.RingedSite
+open scoped _root_.AlgebraicGeometry
 
 variable (X : RingedSite.{u, u, u}) [HasWeakSheafify X.J CommRingCat.{u}] {r : ℕ}
-  (f : Fin r → Presheaf.globalSections (X.O.obj ⋙ forget CommRingCat.{u}))
+  (f : Fin r → CategoryTheory.Presheaf.globalSections (X.O.obj ⋙ forget CommRingCat.{u}))
 
 /-- **The augmentation `𝒪 ⟶ Č(f)^0` is an isomorphism**, with the identification
 `AlgebraicGeometry.RingedSite.cechAugmentationZero` of `Completion.lean` for its inverse: the
@@ -236,7 +239,7 @@ degree-zero term is the single factor `𝒪_{f_∅}`, and `f_∅ = 1` is already
 def unitIsoCechXZero : SheafOfModules.unit (Stacks.SheafOfModules.Tensor.ringSheaf X.O) ≅
     (extendedAlternatingCech X f).X 0 :=
   unitIsoAwayModuleEmpty X f ≪≫
-    (AlternatingCech.complexXZeroIso (awayLocalizationFunctor X f)).symm
+    (CategoryTheory.AlternatingCech.complexXZeroIso (awayLocalizationFunctor X f)).symm
 
 /-- The isomorphism is the augmentation of the extended alternating Čech complex. -/
 theorem unitIsoCechXZero_hom :
@@ -326,7 +329,7 @@ def IsGlobalExtendedCech (ℐ : SheafOfModules.Submodule (SheafOfModules.unit
     (a : K ⟶ structureSheafComplex X) :
     Prop :=
   ∀ (U : X.C) [HasWeakSheafify (X.over U).J CommRingCat.{u}] (s : ℕ)
-    (g : Fin s → Presheaf.globalSections ((X.over U).O.obj ⋙ forget CommRingCat.{u})),
+    (g : Fin s → CategoryTheory.Presheaf.globalSections ((X.over U).O.obj ⋙ forget CommRingCat.{u})),
     idealOfGlobalSections (X.over U) g = overIdeal ℐ U →
       ∃ e : DerivedCategory.Q.obj (extendedAlternatingCech (X.over U) g) ≅
           DerivedCategory.Q.obj
@@ -350,7 +353,7 @@ def CechIndependentOfRestriction
     (ℐ : SheafOfModules.Submodule (SheafOfModules.unit
         ((Stacks.SheafOfModules.Tensor.ringSheaf X.O)))) : Prop :=
   ∀ (U : X.C) [HasWeakSheafify (X.over U).J CommRingCat.{u}] (s : ℕ)
-    (g : Fin s → Presheaf.globalSections ((X.over U).O.obj ⋙ forget CommRingCat.{u})),
+    (g : Fin s → CategoryTheory.Presheaf.globalSections ((X.over U).O.obj ⋙ forget CommRingCat.{u})),
     idealOfGlobalSections (X.over U) g = overIdeal ℐ U →
       ∃ e : DerivedCategory.Q.obj (extendedAlternatingCech (X.over U) g) ≅
           DerivedCategory.Q.obj (extendedAlternatingCech (X.over U)
@@ -432,3 +435,4 @@ end Global
 end AlgebraicGeometry.RingedSite
 
 end
+end Stacks

@@ -57,10 +57,11 @@ cochain complexes.
 * [Stacks Project, Tag 00S1](https://stacks.math.columbia.edu/tag/00S1)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Pretriangulated NaiveCotangent HomologicalComplex
-open ComplexShape (upIntRelNegOneZero)
+open _root_.CategoryTheory CategoryTheory.Pretriangulated NaiveCotangent _root_.HomologicalComplex
+open _root_.Stacks.ComplexShape (upIntRelNegOneZero)
 
 namespace Deformation.Artin
 
@@ -356,3 +357,4 @@ end Presentation
 end Deformation.Artin
 
 end
+end Stacks

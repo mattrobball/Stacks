@@ -71,14 +71,16 @@ avoidable.
 * [Stacks Project, Tag 056T](https://stacks.math.columbia.edu/tag/056T)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open AlgebraicGeometry CategoryTheory CommRingCat
-open scoped DirectSum
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.CommRingCat
+open scoped _root_.DirectSum
 
 universe u v w
 
 namespace Module
+open scoped _root_.Module
 
 namespace CompleteDevissage
 
@@ -103,12 +105,12 @@ public theorem projective_lowerAlgebra_of_isNoetherianRing [IsNoetherianRing R]
     Module.Projective R (D.B i) := by
   have hsmooth : Smooth (Spec.map (ofHom (algebraMap R (D.B i)))) :=
     (HasRingHomProperty.Spec_iff (P := @Smooth)).2 (RingHom.smooth_algebraMap.2 inferInstance)
-  have : GeometricallyReduced (Spec.map (ofHom (algebraMap R (D.B i)))) :=
+  have : AlgebraicGeometry.GeometricallyReduced (Spec.map (ofHom (algebraMap R (D.B i)))) :=
     @AlgebraicGeometry.geometricallyReduced_of_smooth _ _ _ hsmooth
-  have : GeometricallyIntegral (Spec.map (ofHom (algebraMap R (D.B i)))) :=
+  have : AlgebraicGeometry.GeometricallyIntegral (Spec.map (ofHom (algebraMap R (D.B i)))) :=
     GeometricallyIntegral.of_geometricallyReduced_of_geometricallyIrreducible _
   exact Module.Flat.projective_of_finiteType_of_geometricallyIntegral_fibres
-    (geometricallyIntegral_algebraMap_iff_residueField.mp ‹_›)
+    (AlgebraicGeometry.geometricallyIntegral_algebraMap_iff_residueField.mp ‹_›)
 
 end CompleteDevissage
 
@@ -217,3 +219,4 @@ end CompleteDevissageAt
 end Module
 
 end
+end Stacks

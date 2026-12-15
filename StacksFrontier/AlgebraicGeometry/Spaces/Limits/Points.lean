@@ -55,15 +55,17 @@ site. They are kept so that the statement is the one of the source.
 * [Stacks Project, Tag 0CUJ](https://stacks.math.columbia.edu/tag/0CUJ)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Cardinal
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.Cardinal
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- A presheaf represented by an object of the big fppf site of `S` whose underlying scheme
 has at most one point has at most one point: its points inject into the points of the
@@ -101,7 +103,7 @@ private theorem existsUnique_point_limit_of_fieldDiagram_of_hasLimit
     (D : I ⥤ (BigFppfOver B S hS)ᵒᵖ ⥤ Type u) (E : I ⥤ BigFppfOver B S hS)
     (α : E ⋙ yoneda ⟶ D) (hlim : HasLimit E)
     (hpres : PreservesLimit E (BigFppfOver.toScheme B S hS))
-    (hAffine : ∀ i, IsAffine ((BigFppfOver.toScheme B S hS).obj (E.obj i)))
+    (hAffine : ∀ i, AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj (E.obj i)))
     (hOne : ∀ i, Subsingleton ((BigFppfOver.toScheme B S hS).obj (E.obj i)))
     (hNonempty : ∀ i, Nonempty ((BigFppfOver.toScheme B S hS).obj (E.obj i)))
     (hMono : ∀ i, Mono (α.app i))
@@ -121,20 +123,20 @@ private theorem existsUnique_point_limit_of_fieldDiagram_of_hasLimit
   have hcQ : IsLimit ((BigFppfOver.toScheme B S hS).mapCone (limit.cone E)) :=
     isLimitOfPreserves (BigFppfOver.toScheme B S hS) hc
   -- The underlying scheme of `limit E` has exactly one point.
-  have : ∀ i, IsAffine ((E ⋙ BigFppfOver.toScheme B S hS).obj i) := hAffine
+  have : ∀ i, AlgebraicGeometry.IsAffine ((E ⋙ BigFppfOver.toScheme B S hS).obj i) := hAffine
   have : ∀ i, Nonempty ((E ⋙ BigFppfOver.toScheme B S hS).obj i) := hNonempty
   have : ∀ i, CompactSpace ((E ⋙ BigFppfOver.toScheme B S hS).obj i) := fun i ↦ inferInstance
   have : ∀ {i j : I} (f : i ⟶ j),
       _root_.AlgebraicGeometry.IsAffineHom ((E ⋙ BigFppfOver.toScheme B S hS).map f) :=
     fun _ ↦ inferInstance
-  have : Subsingleton ((E ⋙ BigFppfOver.toScheme B S hS) ⋙ Scheme.forget).sections :=
+  have : Subsingleton ((E ⋙ BigFppfOver.toScheme B S hS) ⋙ AlgebraicGeometry.Scheme.forget).sections :=
     ⟨fun s t ↦ Subtype.ext (funext fun i ↦ (hOne i).elim _ _)⟩
-  have : PreservesLimit (E ⋙ BigFppfOver.toScheme B S hS) Scheme.forget :=
+  have : PreservesLimit (E ⋙ BigFppfOver.toScheme B S hS) AlgebraicGeometry.Scheme.forget :=
     preservesLimit_forget_of_isCofiltered_of_isAffineHom _
   have : Subsingleton ((BigFppfOver.toScheme B S hS).obj (limit E)) :=
-    (Types.isLimitEquivSections (isLimitOfPreserves Scheme.forget hcQ)).injective.subsingleton
+    (Types.isLimitEquivSections (isLimitOfPreserves AlgebraicGeometry.Scheme.forget hcQ)).injective.subsingleton
   have hLimNonempty : Nonempty ((BigFppfOver.toScheme B S hS).obj (limit E)) :=
-    Scheme.nonempty_of_isLimit (E ⋙ BigFppfOver.toScheme B S hS) _ hcQ
+    AlgebraicGeometry.Scheme.nonempty_of_isLimit (E ⋙ BigFppfOver.toScheme B S hS) _ hcQ
   have hPointsOne : Subsingleton (points B S hS (yoneda.obj (limit E))) :=
     subsingleton_points_yoneda B S hS (limit E)
   -- The unique point of `limit E`, and the morphism it is pushed forward along.
@@ -195,7 +197,7 @@ scheme. -/
 private theorem existsUnique_point_limit_of_fieldDiagram
     (D : I ⥤ (BigFppfOver B S hS)ᵒᵖ ⥤ Type u) (E : I ⥤ BigFppfOver B S hS)
     (α : E ⋙ yoneda ⟶ D) (hSize : #I < B.cutoff.ord.cof)
-    (hAffine : ∀ i, IsAffine ((BigFppfOver.toScheme B S hS).obj (E.obj i)))
+    (hAffine : ∀ i, AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj (E.obj i)))
     (hOne : ∀ i, Subsingleton ((BigFppfOver.toScheme B S hS).obj (E.obj i)))
     (hNonempty : ∀ i, Nonempty ((BigFppfOver.toScheme B S hS).obj (E.obj i)))
     (hMono : ∀ i, Mono (α.app i))
@@ -224,7 +226,7 @@ private theorem existsUnique_point_limit_of_siteLimit
     (x : ∀ i, points B S hS (D.obj i))
     (hx : ∀ {i j : I} (f : i ⟶ j), pointsMap B S hS (D.obj i) (D.map f) (x i) = x j)
     (hsite : ∀ (E : I ⥤ BigFppfOver B S hS) (α : E ⋙ yoneda ⟶ D),
-      (∀ i, IsAffine ((BigFppfOver.toScheme B S hS).obj (E.obj i))) →
+      (∀ i, AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj (E.obj i))) →
       (∀ i, Mono (α.app i)) →
       HasLimit E ∧ PreservesLimit E (BigFppfOver.toScheme B S hS)) :
     ∃! y : points B S hS (limit D),
@@ -267,10 +269,10 @@ private theorem existsUnique_point_limit_of_siteLimit
         rw [hm, yoneda.map_comp, Category.assoc, hm, ← Category.assoc, hm, Category.assoc,
           D.map_comp] }
   let α : E ⋙ yoneda ⟶ D := { app := a, naturality := fun i j f ↦ hm f }
-  have hAffine : ∀ i, IsAffine ((BigFppfOver.toScheme B S hS).obj (E.obj i)) := fun i ↦
-    inferInstanceAs (IsAffine (Spec (.of (p i).carrier)))
+  have hAffine : ∀ i, AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj (E.obj i)) := fun i ↦
+    inferInstanceAs (AlgebraicGeometry.IsAffine (AlgebraicGeometry.Spec (.of (p i).carrier)))
   have hOne : ∀ i, Subsingleton ((BigFppfOver.toScheme B S hS).obj (E.obj i)) := fun i ↦
-    inferInstanceAs (Subsingleton (Spec (.of (p i).carrier)))
+    inferInstanceAs (Subsingleton (AlgebraicGeometry.Spec (.of (p i).carrier)))
   have hNonempty : ∀ i, Nonempty ((BigFppfOver.toScheme B S hS).obj (E.obj i)) := fun i ↦
     ⟨IsLocalRing.closedPoint (p i).carrier⟩
   obtain ⟨hlim, hpres⟩ := hsite E α hAffine hMonoA
@@ -317,7 +319,7 @@ theorem existsUnique_point_limit_of_monoBoundedBy (D : I ⥤ (BigFppfOver B S hS
     ∃! y : points B S hS (limit D),
       ∀ i, pointsMap B S hS (limit D) (limit.π D i) y = x i :=
   existsUnique_point_limit_of_siteLimit B S hS D hD hDecent x hx fun E α hAffine hMono ↦
-    have hstage : ∀ i, ((BigFppfOver.toScheme B S hS).obj (E.obj i)).size ≤
+    have hstage : ∀ i, (AlgebraicGeometry.Scheme.size ((BigFppfOver.toScheme B S hS).obj (E.obj i))) ≤
         monoSizeBound B S hS Z := fun i ↦
       size_le_monoSizeBound_of_monoBoundedBy B S hS hZ (α.app i) (hMono i)
     ⟨BigFppfOver.hasLimit_of_isAffine_of_size_le E hAffine hSize
@@ -330,3 +332,4 @@ end InverseLimit
 end AlgebraicGeometry.Space
 
 end
+end Stacks

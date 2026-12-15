@@ -126,9 +126,10 @@ categories, which is what the equivalences of
   bridge.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Pretriangulated
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.Pretriangulated
 open scoped ModuleCat.Algebra
 
 universe u
@@ -206,3 +207,4 @@ theorem exists_bimodule_derivedTensorEquivalence_of_derivedEquivalence [Module.F
 end DifferentialGradedModule
 
 end
+end Stacks

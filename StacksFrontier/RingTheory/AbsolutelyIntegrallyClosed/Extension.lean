@@ -15,6 +15,7 @@ public import Mathlib.RingTheory.PiTensorProduct
 public import StacksCore.Tactic.StacksAttribute
 public import StacksFrontier.RingTheory.AbsolutelyIntegrallyClosed
 
+namespace Stacks
 @[expose] public section
 
 /-!
@@ -47,7 +48,7 @@ existence statement is exported.
 * [Stacks: Tag 0DCR](https://stacks.math.columbia.edu/tag/0DCR)
 -/
 
-open CategoryTheory CategoryTheory.Limits Polynomial
+open CategoryTheory CategoryTheory.Limits _root_.Polynomial
 
 universe u
 
@@ -1420,3 +1421,4 @@ theorem exists_absolutelyIntegrallyClosed_extension_as_filteredColimit
     rootLimit_free A, rootLimit_absolutelyIntegrallyClosed A⟩
 
 end
+end Stacks

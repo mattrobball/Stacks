@@ -42,9 +42,10 @@ sense of `AlgebraicGeometry.Space.IsThickeningHom`.
 * [Stacks Project, Tag 0BPJ](https://stacks.math.columbia.edu/tag/0BPJ)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
@@ -90,3 +91,4 @@ theorem finiteMorphismProperty_iff_of_cartesianSquareOfThickeningHoms
 end AlgebraicGeometry.Space
 
 end
+end Stacks

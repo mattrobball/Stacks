@@ -51,13 +51,14 @@ above so Stacks 064K applies, and the colimit of the ladder is K-flat by Stacks 
 * [Stacks Project, Tag 091G](https://stacks.math.columbia.edu/tag/091G)
 -/
 
+namespace Stacks
 open Stacks.HomologyColimit
 
 namespace ModuleSystemKFlat
 
 section Construction
 
-open CategoryTheory Limits Opposite MonoidalCategory
+open _root_.CategoryTheory Limits Opposite MonoidalCategory
 open scoped ZeroObject
 
 universe u
@@ -110,7 +111,7 @@ private lemma pointwise_kFlat_resolution (A : ℕᵒᵖ ⥤ CommRingCat.{u})
       CochainComplex (ModuleCat (A.obj (op n))) ℤ :=
     (PresheafOfModules.evaluation.{u} (Rsys A) (op n)).mapHomologicalComplex
       (ComplexShape.up ℤ)
-  have hkQ (j : ℕ) : (E.obj (Q j)).KFlat := by
+  have hkQ (j : ℕ) : (Stacks.CochainComplex.KFlat (E.obj (Q j))) := by
     have : (E.obj (Q j)).IsStrictlyLE (j : ℤ) :=
       (CochainComplex.isStrictlyLE_iff _ _).2 fun i hi =>
         (PresheafOfModules.evaluation.{u} (Rsys A) (op n)).map_isZero
@@ -128,7 +129,7 @@ end Construction
 
 section Main
 
-open CategoryTheory Opposite
+open _root_.CategoryTheory Opposite
 
 universe u w
 
@@ -137,7 +138,7 @@ inverse system of commutative rings has a representative whose complex at every 
 K-flat. -/
 @[stacks 091G]
 public theorem exists_representative_with_kFlat_components
-    {A : Functor ℕᵒᵖ CommRingCat.{u}}
+    {A : CategoryTheory.Functor ℕᵒᵖ CommRingCat.{u}}
     [HasDerivedCategory.{w}
       (PresheafOfModules.{u} (A ⋙ forget₂ CommRingCat RingCat))]
     (K : DerivedCategory
@@ -160,3 +161,4 @@ public theorem exists_representative_with_kFlat_components
 end Main
 
 end ModuleSystemKFlat
+end Stacks

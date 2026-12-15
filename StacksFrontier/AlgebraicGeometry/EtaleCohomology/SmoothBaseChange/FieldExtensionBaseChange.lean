@@ -226,8 +226,8 @@ theorem isPullback_liftMap :
   exact (IsPullback.of_hasPullback χ sS).flip
 
 /-- If `Z' ⟶ Z` is a universal homeomorphism, so is the comparison `Z' ×_B S ⟶ S_L`. -/
-private theorem universalHomeomorphism_liftMap [UniversalHomeomorphism ψ] :
-    UniversalHomeomorphism (liftMap φ sS ψ χ hχ hS) :=
+private theorem universalHomeomorphism_liftMap [AlgebraicGeometry.UniversalHomeomorphism ψ] :
+    AlgebraicGeometry.UniversalHomeomorphism (liftMap φ sS ψ χ hχ hS) :=
   Stacks.Etale.universalHomeomorphism_of_isPullback (isPullback_liftMap φ sS ψ χ hχ hS).flip
 
 end FibreProducts
@@ -291,8 +291,8 @@ variable {S T S₁ T₁ S₂ T₂ : Scheme.{u}} (g : T ⟶ S) (g₁ : T₁ ⟶ S
 
 /-- In a pasting of two squares whose first square has universal homeomorphisms as horizontal
 legs, the outer base change map is invertible at `E` once that of the second square is. -/
-private theorem isIso_app_paste_of_universalHomeomorphism [UniversalHomeomorphism u₁]
-    [UniversalHomeomorphism v₁]
+private theorem isIso_app_paste_of_universalHomeomorphism [AlgebraicGeometry.UniversalHomeomorphism u₁]
+    [AlgebraicGeometry.UniversalHomeomorphism v₁]
     (h : IsIso ((smallEtaleDerivedBaseChangeAb u₂ g₁ g₂ v₂ w₂).app
       ((smallEtalePullbackAb v₁).rightDerivedFunctorPlus.obj E))) :
     IsIso ((smallEtaleDerivedBaseChangeAb (u₂ ≫ u₁) g g₂ (v₂ ≫ v₁)
@@ -303,8 +303,8 @@ private theorem isIso_app_paste_of_universalHomeomorphism [UniversalHomeomorphis
 
 /-- In a pasting of two squares whose second square has universal homeomorphisms as horizontal
 legs, the base change map of the first square is invertible at `E` once the outer one is. -/
-private theorem isIso_app_of_isIso_paste_of_universalHomeomorphism [UniversalHomeomorphism u₂]
-    [UniversalHomeomorphism v₂]
+private theorem isIso_app_of_isIso_paste_of_universalHomeomorphism [AlgebraicGeometry.UniversalHomeomorphism u₂]
+    [AlgebraicGeometry.UniversalHomeomorphism v₂]
     (h : IsIso ((smallEtaleDerivedBaseChangeAb (u₂ ≫ u₁) g g₂ (v₂ ≫ v₁)
       (smallEtaleRectangle_comm g g₁ g₂ u₁ u₂ v₁ v₂ w₁ w₂)).app E)) :
     IsIso ((smallEtaleDerivedBaseChangeAb u₁ g g₁ v₁ w₁).app E) := by
@@ -389,8 +389,8 @@ theorem isIso_of_isPullback (hSB : SmoothLimitBaseChange.{u})
   let ψK := Spec.map (CommRingCat.ofHom (algebraMap K' L'))
   let χ := ψL ≫ φL
   have hχ : ψK ≫ φK = χ := specMap_algebraMap_comp_eq K L
-  have : UniversalHomeomorphism φK := universalHomeomorphism_specMap_algebraMap K K'
-  have : UniversalHomeomorphism ψL := universalHomeomorphism_specMap_algebraMap L L'
+  have : AlgebraicGeometry.UniversalHomeomorphism φK := AlgebraicGeometry.universalHomeomorphism_specMap_algebraMap K K'
+  have : AlgebraicGeometry.UniversalHomeomorphism ψL := AlgebraicGeometry.universalHomeomorphism_specMap_algebraMap L L'
   have : PerfectField K' := perfectClosure.perfectField K Ω
   have : Algebra.IsTranscendentalSeparable K' L' :=
     Algebra.isTranscendentalSeparable_of_perfectField K' L'
@@ -405,9 +405,9 @@ theorem isIso_of_isPullback (hSB : SmoothLimitBaseChange.{u})
   let rT := liftMap φK sT ψK χ hχ hTK
   have := universalHomeomorphism_liftMap φL sS ψL χ rfl hS
   have := universalHomeomorphism_liftMap φL sT ψL χ rfl hT
-  have : UniversalHomeomorphism (pullback.snd φK sS) :=
+  have : AlgebraicGeometry.UniversalHomeomorphism (pullback.snd φK sS) :=
     Stacks.Etale.universalHomeomorphism_of_isPullback hSK.flip
-  have : UniversalHomeomorphism (pullback.snd φK sT) :=
+  have : AlgebraicGeometry.UniversalHomeomorphism (pullback.snd φK sT) :=
     Stacks.Etale.universalHomeomorphism_of_isPullback hTK.flip
   have hgK := isPullback_baseChangeMap φK sS sT g hg
   have : QuasiCompact gK := MorphismProperty.of_isPullback hgK.flip inferInstance

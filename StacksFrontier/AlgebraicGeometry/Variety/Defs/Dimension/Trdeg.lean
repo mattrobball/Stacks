@@ -44,14 +44,16 @@ subscheme structure, so that the irreducible case applies to it.
 * [Stacks Project, Tag 0A21](https://stacks.math.columbia.edu/tag/0A21)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory TopologicalSpace
+open CategoryTheory _root_.TopologicalSpace
 open CommRingCat
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 private instance nonempty_irreducibleCloseds {Y : Type*} [TopologicalSpace Y] [Nonempty Y] :
     Nonempty (IrreducibleCloseds Y) :=
@@ -73,15 +75,15 @@ a generic point of an irreducible component has no generalization but itself, so
 has a single point. -/
 @[ega "I 2.4.3" "partial"]
 theorem ringKrullDim_stalk_eq_zero_of_mem_genericPoints
-    (X : Scheme.{u}) (x : X) (hx : x ∈ genericPoints X) :
+    (X : AlgebraicGeometry.Scheme.{u}) (x : X) (hx : x ∈ genericPoints X) :
     ringKrullDim (X.presheaf.stalk x) = 0 := by
   rw [← PrimeSpectrum.topologicalKrullDim_eq_ringKrullDim]
   have hi : Function.Injective (X.fromSpecStalk x) :=
-    (inferInstance : IsPreimmersion (X.fromSpecStalk x)).isEmbedding.injective
+    (inferInstance : AlgebraicGeometry.IsPreimmersion (X.fromSpecStalk x)).isEmbedding.injective
   have hgen : ∀ y, X.fromSpecStalk x y = x := fun y ↦ by
     have hy : X.fromSpecStalk x y ∈ Set.range (X.fromSpecStalk x) := ⟨y, rfl⟩
-    rw [Scheme.range_fromSpecStalk] at hy
-    exact (mem_genericPoints_iff_forall_specializes_eq x).1 hx _ hy
+    rw [AlgebraicGeometry.Scheme.range_fromSpecStalk] at hy
+    exact (Stacks.TopologicalSpace.mem_genericPoints_iff_forall_specializes_eq x).1 hx _ hy
   have : Subsingleton (PrimeSpectrum (X.presheaf.stalk x)) :=
     ⟨fun y z ↦ hi ((hgen y).trans (hgen z).symm)⟩
   exact topologicalKrullDim_eq_zero_of_subsingleton
@@ -98,15 +100,15 @@ theorem mem_genericPoints_of_isGenericPoint_univ {Y : Type*} [TopologicalSpace Y
 over a field equals the transcendence degree of its residue field at a generic point. -/
 @[stacks 0A21 "irreducible_dimension_trdeg", ega "IV 4.1.1" "special case", ega "IV 5.2.1"]
 theorem topologicalKrullDim_eq_trdeg_residueField
-    (k : Type u) [Field k] (X : Scheme.{u}) (f : X ⟶ Spec (.of k))
-    [IrreducibleSpace X] [LocallyOfFiniteType f] (x : X)
+    (k : Type u) [Field k] (X : AlgebraicGeometry.Scheme.{u}) (f : X ⟶ AlgebraicGeometry.Spec (.of k))
+    [IrreducibleSpace X] [AlgebraicGeometry.LocallyOfFiniteType f] (x : X)
     (hx : IsGenericPoint x Set.univ) :
     letI : Algebra k (X.residueField x) :=
-      ((Scheme.ΓSpecIso (.of k)).inv ≫ f.appTop ≫ X.Γevaluation x).hom.toAlgebra
+      ((AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).inv ≫ f.appTop ≫ X.Γevaluation x).hom.toAlgebra
     topologicalKrullDim X =
       (Cardinal.toENat (Algebra.trdeg k (X.residueField x)) : WithBot ℕ∞) := by
   let : Algebra k (X.residueField x) :=
-    ((Scheme.ΓSpecIso (.of k)).inv ≫ f.appTop ≫ X.Γevaluation x).hom.toAlgebra
+    ((AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).inv ≫ f.appTop ≫ X.Γevaluation x).hom.toAlgebra
   rw [topologicalKrullDim_eq_topologicalKrullDimAt_of_irreducible k X f x,
     topologicalKrullDimAt_eq_trdeg_add_krullDim_stalk k X f x,
     ringKrullDim_stalk_eq_zero_of_mem_genericPoints X x
@@ -178,13 +180,13 @@ the residue field of `X` at `x`. -/
   sga "3 VIB 1.5" "more general",
   sga "4 XIV 2.3" "special case"]
 lemma topologicalKrullDim_closure_singleton_eq_trdeg
-    (k : Type u) [Field k] (X : Scheme.{u}) (f : X ⟶ Spec (.of k))
-    [LocallyOfFiniteType f] (x : X) :
+    (k : Type u) [Field k] (X : AlgebraicGeometry.Scheme.{u}) (f : X ⟶ AlgebraicGeometry.Spec (.of k))
+    [AlgebraicGeometry.LocallyOfFiniteType f] (x : X) :
     letI : Algebra k (X.residueField x) :=
-      ((Scheme.ΓSpecIso (.of k)).inv ≫ f.appTop ≫ X.Γevaluation x).hom.toAlgebra
+      ((AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).inv ≫ f.appTop ≫ X.Γevaluation x).hom.toAlgebra
     topologicalKrullDim (closure ({x} : Set X)) =
       (Cardinal.toENat (Algebra.trdeg k (X.residueField x)) : WithBot ℕ∞) := by
-  let I := Scheme.IdealSheafData.vanishingIdeal (Closeds.closure ({x} : Set X))
+  let I := AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal (Closeds.closure ({x} : Set X))
   let y : I.subscheme := ⟨x, subset_closure (Set.mem_singleton x)⟩
   have : IrreducibleSpace I.subscheme :=
     Subtype.irreducibleSpace (isIrreducible_singleton (x := x)).closure
@@ -200,12 +202,12 @@ is the supremum of the transcendence degrees of the residue fields at the generi
 irreducible components. -/
 @[stacks 0A21 "dimension_sup_trdeg", ega "IV 4.1.1", ega "IV 5.2.1" "more general", ega "IV 5.2.2"]
 theorem topologicalKrullDim_eq_iSup_trdeg_residueField
-    (k : Type u) [Field k] (X : Scheme.{u}) (f : X ⟶ Spec (.of k))
-    [LocallyOfFiniteType f] :
+    (k : Type u) [Field k] (X : AlgebraicGeometry.Scheme.{u}) (f : X ⟶ AlgebraicGeometry.Spec (.of k))
+    [AlgebraicGeometry.LocallyOfFiniteType f] :
     topologicalKrullDim X =
       ⨆ x : genericPoints X,
         letI : Algebra k (X.residueField x.val) :=
-          ((Scheme.ΓSpecIso (.of k)).inv ≫ f.appTop ≫ X.Γevaluation x.val).hom.toAlgebra
+          ((AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).inv ≫ f.appTop ≫ X.Γevaluation x.val).hom.toAlgebra
         (Cardinal.toENat (Algebra.trdeg k (X.residueField x.val)) : WithBot ℕ∞) :=
   (topologicalKrullDim_eq_iSup_genericPoints X).trans
     (iSup_congr fun x ↦ topologicalKrullDim_closure_singleton_eq_trdeg k X f x.val)
@@ -213,3 +215,4 @@ theorem topologicalKrullDim_eq_iSup_trdeg_residueField
 end AlgebraicGeometry
 
 end
+end Stacks

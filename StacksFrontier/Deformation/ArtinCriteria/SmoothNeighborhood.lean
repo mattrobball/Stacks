@@ -48,9 +48,10 @@ would make the statement vacuous.
 * [Stacks Project, Tag 07XY](https://stacks.math.columbia.edu/tag/07XY)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open AlgebraicGeometry CategoryTheory IsLocalRing
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.IsLocalRing
 
 namespace Deformation.Artin
 
@@ -108,7 +109,7 @@ attached to it"]
 public theorem exists_smooth_finiteType_neighborhood
     (B : AlgebraicGeometry.BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
     [IsLocallyNoetherian S]
-    (𝒳 : CatFiberedInGroupoids.{u, max u v, u + 1, max (u + 1) v w}
+    (𝒳 : CategoryTheory.CatFiberedInGroupoids.{u, max u v, u + 1, max (u + 1) v w}
       (AlgebraicGeometry.BigFppfOver B S hS))
     (k : Type u) [Field k]
     (i₀ : Spec (.of k) ⟶ S) (x₀ : 𝒳.val.obj)
@@ -168,7 +169,7 @@ public theorem exists_smooth_finiteType_neighborhood
       (eqToHom hx₀.symm ≫ (𝒳.val.p ⋙ Over.post B.inclusion).map r).left =
         Spec.map (CommRingCat.ofHom e.toRingHom) ≫
           ((𝒳.val.p ⋙ Over.post B.inclusion).obj x).left.fromSpecResidueField u₀ ∧
-      Nonempty ((Functor.twoYonedaEvaluation 𝒳.val.p (𝒳.val.p.obj x)).obj f ≅
+      Nonempty ((CategoryTheory.Functor.twoYonedaEvaluation 𝒳.val.p (𝒳.val.p.obj x)).obj f ≅
         (⟨x, rfl⟩ : 𝒳.val.p.Fiber (𝒳.val.p.obj x))) ∧
       (∃ hf : AlgebraicGeometry.IsRepresentableByAlgebraicSpaces B S hS f,
         AlgebraicGeometry.Stack.HasRelativePropertyBased.{u, u, u + 1,
@@ -224,3 +225,4 @@ public theorem exists_smooth_finiteType_neighborhood
 end Deformation.Artin
 
 end
+end Stacks

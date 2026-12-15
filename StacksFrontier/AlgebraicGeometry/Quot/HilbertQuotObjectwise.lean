@@ -63,14 +63,16 @@ is cut out here by an arbitrary closed subspace of `X_T`
 * [Stacks Project, Tag 0D00](https://stacks.math.columbia.edu/tag/0D00)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasWeakSheafify
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsLocallyBijective
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
@@ -80,7 +82,7 @@ add_to_stacks 0D00 "the flatness entry of the dictionary, both directions"
 add_to_stacks 0D00 "the finite-presentation entry of the dictionary, for a Hilbert family"
   isFinitePresentationOnSite_pushforwardStructureSheaf_hilbertFamily_unconditional
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S} {X Y : AlgebraicSpaces B S hS}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S} {X Y : AlgebraicSpaces B S hS}
 
 /-! ### The subobject cut out by a Hilbert family -/
 
@@ -190,8 +192,8 @@ def hilbertFamilyQuotientIso (z : HilbertFamily f T) :
 
 /-- The quotient `F_T/𝓘_Z` is quasi-coherent. -/
 theorem isQuasicoherentOnSite_hilbertFamilyQuotient (z : HilbertFamily f T) :
-    ((structureSheafQuotSituation f hf).quotientModule (structureSheafTestScheme T)
-      (hilbertFamilySubobject f hf T z)).IsQuasicoherentOnSite :=
+    (SheafOfModules.IsQuasicoherentOnSite ((structureSheafQuotSituation f hf).quotientModule (structureSheafTestScheme T)
+      (hilbertFamilySubobject f hf T z))) :=
   SheafOfModules.IsQuasicoherentOnSite.of_iso (hilbertFamilyQuotientIso f hf T z).symm
     (isQuasicoherentOnSite_pushforwardStructureSheaf B S hS
       (schemeBaseChangeSpace f T) ⟨z.Z, z.closed⟩)
@@ -211,8 +213,8 @@ theorem isFlatOver_hilbertFamilyQuotient (z : HilbertFamily f T) :
 /-- The quotient `F_T/𝓘_Z` is of finite presentation, because `Z ⟶ T` is and `i` is therefore of
 finite presentation: Modules on Sites, Lemma 0610 through Stacks 05WT. -/
 theorem isFinitePresentationOnSite_hilbertFamilyQuotient (z : HilbertFamily f T) :
-    ((structureSheafQuotSituation f hf).quotientModule (structureSheafTestScheme T)
-      (hilbertFamilySubobject f hf T z)).IsFinitePresentationOnSite :=
+    (SheafOfModules.IsFinitePresentationOnSite ((structureSheafQuotSituation f hf).quotientModule (structureSheafTestScheme T)
+      (hilbertFamilySubobject f hf T z))) :=
   SheafOfModules.IsFinitePresentationOnSite.of_iso (hilbertFamilyQuotientIso f hf T z).symm
     (isFinitePresentationOnSite_pushforwardStructureSheaf_hilbertFamily_unconditional f hf T z)
 
@@ -268,3 +270,4 @@ theorem quotFamilyOfHilbertFamilyOver_toBase_hom {Tsch : BigFppfOver B S hS}
 end AlgebraicGeometry.Space
 
 end
+end Stacks

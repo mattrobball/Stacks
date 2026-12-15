@@ -140,9 +140,10 @@ together with the two squares `arrowMap_comp_source` and `arrowMap_comp_target`.
 * [Stacks Project, Tag 04RU](https://stacks.math.columbia.edu/tag/04RU)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
@@ -333,7 +334,7 @@ public theorem targetPair_toBase (F : FinitePartUniversalOpen G) :
 /-- The tautological section of the ambient fibre product of the base-changed pair: on points
 it sends a triple `(u, Z, z)` to the section `((u, Z, z), z)`. -/
 public def tautologicalSection (F : FinitePartUniversalOpen G) :
-    F.arrows.obj ⟶ pullback (F.source ≫ F.universalOpen.toBase).hom G.source.hom :=
+    F.arrows.obj ⟶ Limits.pullback (F.source ≫ F.universalOpen.toBase).hom G.source.hom :=
   pullback.lift (𝟙 F.arrows.obj) F.arrowMap.hom (by
     rw [Category.id_comp]
     exact (congrArg (fun k : F.arrows ⟶ G.objects => k.hom) F.arrowMap_comp_source').symm)
@@ -385,7 +386,7 @@ triple `(u, Z, z)` to the section `((u, Z, z), e(t ∘ z))`, which is the sectio
 factorization through the open subspace of the target pair is required of a pair in the finite
 part containing the unit. -/
 public def targetUnitSection (F : FinitePartUniversalOpen G) :
-    F.arrows.obj ⟶ pullback (F.arrowMap ≫ G.target).hom G.source.hom :=
+    F.arrows.obj ⟶ Limits.pullback (F.arrowMap ≫ G.target).hom G.source.hom :=
   pullback.lift (𝟙 F.arrows.obj) ((F.arrowMap ≫ G.target).hom ≫ F.unit.hom) (by
     simp only [Category.id_comp, Category.assoc, F.unit_source, Category.comp_id])
 
@@ -550,3 +551,4 @@ end FinitePartUniversalOpen
 end AlgebraicGeometry.Space
 
 end
+end Stacks

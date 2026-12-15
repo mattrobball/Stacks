@@ -82,13 +82,15 @@ The index type of the direct sums is in the universe of the site, which is the u
 * [Stacks Project, Tag 06YU](https://stacks.math.columbia.edu/tag/06YU)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits AlgebraicGeometry Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.AlgebraicGeometry Opposite
 
 universe u c
 
 namespace CategoryTheory.Functor
+open scoped _root_.CategoryTheory.Functor
 
 /-- **An isomorphism of bifunctors, read at a fixed second argument.** For `F G : A ⥤ B ⥤ E`
 and `D : B`, an isomorphism `F ≅ G` gives an isomorphism of the functors `F(-)(D)` and
@@ -156,7 +158,7 @@ theorem preservesColimitsOfShape_derivedTensorFlip
   have hright : PreservesColimitsOfShape (Discrete ι) (MonoidalCategory.tensorRight E) :=
     preservesColimitsOfShape_of_natIso (BraidedCategory.tensorLeftIsoTensorRight E)
   exact preservesColimitsOfShape_of_natIso
-    (Functor.flipObjIso (curriedTensorIsoDerivedTensor X T) E)
+    (CategoryTheory.Functor.flipObjIso (curriedTensorIsoDerivedTensor X T) E)
 
 /-! ### The reduction -/
 
@@ -243,12 +245,12 @@ theorem isCompactObject_of_isPerfect_of_isTerminal (X₀ : X.C) (hX₀ : IsTermi
     (hK : X.IsPerfect K)
     (hcd : ∃ d : ℤ, ∀ (p : ℕ)
       (G : SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf X.O)), d < (p : ℤ) →
-      IsZero (((SheafOfModules.evaluation.{u} (Stacks.SheafOfModules.Tensor.ringSheaf X.O)
+      IsZero (((_root_.SheafOfModules.evaluation.{u} (Stacks.SheafOfModules.Tensor.ringSheaf X.O)
         (op X₀)).rightDerived p).obj G))
     (hsums : ∀ (p : ℕ) (I : Type u), PreservesColimitsOfShape (Discrete I)
-      ((SheafOfModules.evaluation.{u} (Stacks.SheafOfModules.Tensor.ringSheaf X.O)
+      ((_root_.SheafOfModules.evaluation.{u} (Stacks.SheafOfModules.Tensor.ringSheaf X.O)
         (op X₀)).rightDerived p)) :
-    IsCompactObject.{u} K := by
+    CategoryTheory.IsCompactObject.{u} K := by
   set T : Stacks.SheafOfModules.DerivedTensorProduct X :=
     Stacks.SheafOfModules.canonicalDerivedTensorProduct X with hT
   let : ∀ I : Type u,
@@ -383,3 +385,4 @@ end AlgebraicGeometry.RingedSite
 
 
 end
+end Stacks

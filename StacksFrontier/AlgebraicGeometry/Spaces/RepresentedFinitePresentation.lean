@@ -37,18 +37,20 @@ elsewhere in this directory, so both are supplied by hand.
 * [Stacks Project, Tag 03DM](https://stacks.math.columbia.edu/tag/03DM)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.smallEtaleRingedSite_hasSheafify_over
 attribute [local instance] AlgebraicGeometry.smallEtaleRingedSite_wEqualsLocallyBijective_over
 
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     (U : BigFppfOver B S hS)
 
 /-- **Finite presentation is invariant under the comparison of the two small étale sites of a
@@ -62,7 +64,7 @@ theorem isFinitePresentation_representedSmallEtaleModule_iff
     (M : SheafOfModules.{u} (representedSchemeStructureSheaf B S hS U)) :
     M.IsFinitePresentation ↔
       (representedSmallEtaleModule B S hS U M).IsFinitePresentation := by
-  let (V : _root_.AlgebraicGeometry.SmallEtale (associatedBigEtaleSite B)
+  let (V : AlgebraicGeometry.SmallEtale (associatedBigEtaleSite B)
       ((BigFppfOver.toScheme B S hS).obj U) U.left.property) :
       HasSheafify ((representedSchemeSmallEtaleTopology B S hS U).over V)
         AddCommGrpCat.{u} :=
@@ -75,3 +77,5 @@ theorem isFinitePresentation_representedSmallEtaleModule_iff
     (representedSchemeStructureSheaf B S hS U) M
 
 end AlgebraicGeometry.Space
+end
+end Stacks

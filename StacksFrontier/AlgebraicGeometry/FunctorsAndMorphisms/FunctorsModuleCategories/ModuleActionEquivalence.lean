@@ -39,7 +39,9 @@ induction is `ModuleCat.finitePresentation_induction`.
 
 @[expose] public section
 
+namespace Stacks
 namespace ModuleCat
+open scoped _root_.ModuleCat
 
 universe w v u
 
@@ -895,3 +897,4 @@ public lemma evaluationFunctor_isEquivalence (A : Type u) (B : Type v) [Ring A]
     (actionTensorUnitIso (A := A) (B := B)).symm
 
 end ModuleCat
+end Stacks

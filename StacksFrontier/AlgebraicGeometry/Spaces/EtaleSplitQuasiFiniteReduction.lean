@@ -135,9 +135,10 @@ presheaves with a morphism into `h_{Y₀} ×_Y X` base changed to that open.
 * [Stacks Project, Tag 082H](https://stacks.math.columbia.edu/tag/082H)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
@@ -187,13 +188,13 @@ theorem exists_affine_etale_neighbourhood_finite_fibrePoints
       IsAffine ((BigFppfOver.toScheme B S hS).obj Y₀) ∧
       IsEtale B S hS g ∧
       pointsMap B S hS (yoneda.obj Y₀) g u = y ∧
-      {w : points B S hS (pullback g f) |
-        pointsMap B S hS (pullback g f) (pullback.fst g f) w = u ∧
-        ∃ i, pointsMap B S hS (pullback g f) (pullback.snd g f) w = x i}.Finite := by
+      {w : points B S hS (Limits.pullback g f) |
+        pointsMap B S hS (Limits.pullback g f) (pullback.fst g f) w = u ∧
+        ∃ i, pointsMap B S hS (Limits.pullback g f) (pullback.snd g f) w = x i}.Finite := by
   obtain ⟨Y₀, g, hY₀, hgE, u, hgu⟩ := exists_affine_etale_chart_at_point B S hS Y hY y
   refine ⟨Y₀, g, u, hY₀, isEtale_of_presheaf_etale B S hS hgE, hgu, ?_⟩
   let D : PointsFibresDiagram B S hS :=
-    { W := pullback g f, Z := yoneda.obj Y₀, X := X, Y := Y
+    { W := Limits.pullback g f, Z := yoneda.obj Y₀, X := X, Y := Y
       W_isAlgebraicSpace :=
         isAlgebraicSpace_pullback B S hS g f (isAlgebraicSpace_yoneda B S hS Y₀) hX hY
       Z_isAlgebraicSpace := isAlgebraicSpace_yoneda B S hS Y₀
@@ -394,10 +395,10 @@ theorem exists_etaleNeighbourhood_decomposition_of_isQuasiFiniteAt
       (U : AlgebraicGeometry.EtaleNeighborhood ((BigFppfOver.toScheme B S hS).obj Y₀)
         (pointsToScheme B S hS Y₀ u)) (_ : U.IsElementary)
       (Q : Option (Fin m) → Scheme.{u})
-      (ι : ∀ a, Q a ⟶ pullback ((BigFppfOver.toScheme B S hS).map τ) U.toBase)
+      (ι : ∀ a, Q a ⟶ Limits.pullback ((BigFppfOver.toScheme B S hS).map τ) U.toBase)
       (_ : ∀ a, AlgebraicGeometry.IsOpenImmersion (ι a))
       (_ : ∀ a, AlgebraicGeometry.IsClosedImmersion (ι a))
-      (_ : IsIso (Sigma.desc ι))
+      (_ : IsIso (Limits.Sigma.desc ι))
       (v : ∀ i, Q (some i))
       (_ : ∀ i, AlgebraicGeometry.IsFinite
         (ι (some i) ≫ pullback.snd ((BigFppfOver.toScheme B S hS).map τ) U.toBase)),
@@ -513,3 +514,4 @@ theorem exists_affine_siteObject_of_etaleNeighborhood
 end AlgebraicGeometry.Space
 
 end
+end Stacks

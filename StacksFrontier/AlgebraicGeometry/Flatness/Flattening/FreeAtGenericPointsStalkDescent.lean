@@ -52,13 +52,15 @@ through `AlgebraicGeometry.StalkFreeOfRank.of_moduleIso`.
 * [Stacks Project, Tag 05MP](https://stacks.math.columbia.edu/tag/05MP)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits TopologicalSpace
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.TopologicalSpace
 
 universe u w
 
 namespace AlgebraicGeometry.FreeAtGenericPointsSituation
+open scoped _root_.AlgebraicGeometry
 
 variable (D : FreeAtGenericPointsSituation.{u}) (p : ℕ)
 
@@ -66,7 +68,7 @@ variable (D : FreeAtGenericPointsSituation.{u}) (p : ℕ)
 base.** If the generic-point condition holds over `T'` and `T' ⟶ T` is flat, then the stalk of
 the module base changed to `X ×_S T` at the generic point of the fibre over the image of a point
 of `T'` is free of rank `p`. -/
-theorem stalkFreeOfRank_of_condition_of_flat {T T' : Over D.S} (g : T' ⟶ T) [Flat g.left]
+theorem stalkFreeOfRank_of_condition_of_flat {T T' : Over D.S} (g : T' ⟶ T) [AlgebraicGeometry.Flat g.left]
     (h : D.Condition p T') (t' : T'.left)
     {ξ : (D.baseChangeMap T).fiber (g.left t')}
     (hξ : IsGenericPoint ξ (Set.univ : Set _)) :
@@ -74,7 +76,7 @@ theorem stalkFreeOfRank_of_condition_of_flat {T T' : Over D.S} (g : T' ⟶ T) [F
   obtain ⟨ξ', hξ'⟩ := D.exists_isGenericPoint_fiber_baseChangeMap T' t'
   have h2 : StalkFreeOfRank (D.baseChangeModule T') ((D.baseChangeMap T').fiberι t' ξ') p :=
     StalkFreeOfRank.of_freeAtPointOfRank _ _ p (h t' ξ' hξ')
-  have h3 : StalkFreeOfRank ((Scheme.Modules.pullback (D.transitionHom g)).obj
+  have h3 : StalkFreeOfRank ((AlgebraicGeometry.Scheme.Modules.pullback (D.transitionHom g)).obj
       (D.baseChangeModule T)) ((D.baseChangeMap T').fiberι t' ξ') p :=
     StalkFreeOfRank.of_moduleIso (D.transitionModuleIso g).symm _ p h2
   have := D.flat_transitionHom g
@@ -87,21 +89,22 @@ generic-point condition holds over every member of an fpqc covering of the base.
 are flat and jointly surjective, so every point of the base is the image of a point of some
 member, where `stalkFreeOfRank_of_condition_of_flat` applies. -/
 theorem stalkFreeOfRank_of_fpqcCover (T : Over D.S)
-    (𝒰 : Precoverage.ZeroHypercover.{w} Scheme.fpqcPrecoverage T.left)
+    (𝒰 : Precoverage.ZeroHypercover.{w} AlgebraicGeometry.Scheme.fpqcPrecoverage T.left)
     (h : ∀ i, D.Condition p (Over.mk (𝒰.f i ≫ T.hom)))
     (t : T.left) (ξ : (D.baseChangeMap T).fiber t) (hξ : IsGenericPoint ξ (Set.univ : Set _)) :
     StalkFreeOfRank (D.baseChangeModule T) ((D.baseChangeMap T).fiberι t ξ) p := by
-  have hmem : 𝒰.toPreZeroHypercover.presieve₀ ∈ Scheme.precoverage (@Flat) T.left :=
-    Scheme.propQCPrecoverage_le_precoverage (P := @Flat) T.left 𝒰.mem₀
-  have hdata := (Scheme.presieve₀_mem_precoverage_iff
-    (P := @Flat) 𝒰.toPreZeroHypercover).mp hmem
+  have hmem : 𝒰.toPreZeroHypercover.presieve₀ ∈ AlgebraicGeometry.Scheme.precoverage (@AlgebraicGeometry.Flat) T.left :=
+    AlgebraicGeometry.Scheme.propQCPrecoverage_le_precoverage (P := @AlgebraicGeometry.Flat) T.left 𝒰.mem₀
+  have hdata := (AlgebraicGeometry.Scheme.presieve₀_mem_precoverage_iff
+    (P := @AlgebraicGeometry.Flat) 𝒰.toPreZeroHypercover).mp hmem
   obtain ⟨i, t', ht'⟩ := hdata.1 t
-  have hflat : Flat (𝒰.f i) := hdata.2 i
+  have hflat : AlgebraicGeometry.Flat (𝒰.f i) := hdata.2 i
   let localHom : Over.mk (𝒰.f i ≫ T.hom) ⟶ T := Over.homMk (𝒰.f i) (by simp)
-  have : Flat localHom.left := hflat
+  have : AlgebraicGeometry.Flat localHom.left := hflat
   subst ht'
   exact D.stalkFreeOfRank_of_condition_of_flat p localHom (h i) t' hξ
 
 end AlgebraicGeometry.FreeAtGenericPointsSituation
 
 end
+end Stacks

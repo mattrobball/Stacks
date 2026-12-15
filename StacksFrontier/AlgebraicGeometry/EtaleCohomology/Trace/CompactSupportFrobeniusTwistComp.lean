@@ -36,7 +36,7 @@ namespace Stacks.EtaleCohomology
 attribute [local instance] HasDerivedCategory.standard
 
 variable (Λ : Type) [CommRing Λ] {k : Type u} [Field k] [Fintype k] {X : Scheme.{u}}
-  (f : X ⟶ Spec (.of k)) (j : CompactificationOf (Over.mk f))
+  (f : X ⟶ Spec (.of k)) (j : AlgebraicGeometry.CompactificationOf (Over.mk f))
   (kbar : Type u) [Field kbar] [Algebra k kbar] (p q : ℕ) [Fact p.Prime] [CharP k p]
   (hcard : Fintype.card k = p ^ q)
 
@@ -45,7 +45,7 @@ theorem canonicalCompactSupportFrobenius_comp_map_eq_derivedTwistEndo
     (K : CochainComplex.Plus (EtaleModules.{u, 0} Λ X)) (ψ : K ⟶ K) :
     canonicalCompactSupportFrobenius.{u, 0} Λ f j kbar p q hcard K ≫
         (compactSupportFrobeniusFunctor.{u, 0} Λ f j kbar).map ψ =
-      Functor.derivedTwistEndo
+      CategoryTheory.Functor.derivedTwistEndo
         (etaleModuleDirectImage.{u, 0} Λ
           (geometricFrobeniusBaseChange (Over.mk j.toBase) kbar p q hcard))
         (etaleModuleDirectImage.{u, 0} Λ
@@ -76,7 +76,7 @@ theorem canonicalCompactSupportFrobenius_comp_map_eq_derivedTwistEndo
               (fieldBaseChangeProj (Over.mk j.toBase) kbar)).mapCochainComplexPlus.map
               ((etaleModuleExtensionByZero.{u, 0} Λ j.immersion).mapCochainComplexPlus.map
                 ψ))) := by
-  rw [Functor.derivedTwistEndo_comp_mapCochainComplexPlus_map,
+  rw [CategoryTheory.Functor.derivedTwistEndo_comp_mapCochainComplexPlus_map,
     ← canonicalCompactSupportFrobenius_eq_derivedTwistEndo]
   rfl
 

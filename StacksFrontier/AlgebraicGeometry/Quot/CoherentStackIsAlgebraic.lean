@@ -22,9 +22,11 @@ algebraic stack over `S`.
 * [Stacks Project, Tag 08KB](https://stacks.math.columbia.edu/tag/08KB)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
@@ -32,7 +34,7 @@ universe u
 morphism of algebraic spaces over `S`, of finite presentation (part of the standing datum `D` of
 Situation 08KB) and separated. Then `Coh_{X/Y}` is an algebraic stack over `S`. -/
 @[stacks 09DS]
-theorem isAlgebraicStack_coherentCFG.{w} {B : BigFppfSite.{u}} {S : Scheme.{u}}
+theorem isAlgebraicStack_coherentCFG.{w} {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}}
     {hS : B.Contains S} (D : CoherentSituation B S hS) (hsep : IsSeparated B S hS D.f.hom) :
     Stack.IsAlgebraicStack.{u, w} B S hS (coherentCFG D).val :=
   D.isAlgebraicStack_coherentCFG hsep
@@ -40,3 +42,4 @@ theorem isAlgebraicStack_coherentCFG.{w} {B : BigFppfSite.{u}} {S : Scheme.{u}}
 end AlgebraicGeometry.Space
 
 end
+end Stacks

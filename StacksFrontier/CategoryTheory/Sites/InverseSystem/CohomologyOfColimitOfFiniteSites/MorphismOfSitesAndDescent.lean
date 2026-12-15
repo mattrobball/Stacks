@@ -126,13 +126,15 @@ On faithfulness:
 * [Stacks 0A35](https://stacks.math.columbia.edu/tag/0A35)
 -/
 
+namespace Stacks
 namespace CategoryTheory.Sites.InverseSystem
+open scoped _root_.CategoryTheory
 
 section
 
 universe u₁ u₂ w v₃ u₃ u₄ v₄
-open CategoryTheory Opposite
-open CategoryTheory Limits Opposite
+open CategoryTheory _root_.CategoryTheory Opposite
+open CategoryTheory _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 namespace Stacks.WeakSites.ColimitMorphismOfSites
 
@@ -213,7 +215,7 @@ private theorem comp'_hom_app_app {v : X ⥤ Y} {w : Y ⥤ Z} {vw : X ⥤ Z} (e 
   subst e
   rw [eqToIso_refl, comp'_refl_hom_app]
   simp only [Functor.comp_obj, ObjectProperty.FullSubcategory.id_hom, NatTrans.id_app,
-    eqToHom_refl, Functor.map_id]
+    eqToHom_refl, CategoryTheory.Functor.map_id]
   rfl
 
 /-- The comparison isomorphism of pushforwards along a factorization is, for the factorization
@@ -2060,7 +2062,7 @@ include hu hobj hhom hhom_inj hK in
 (`preservesFiniteLimits_sheafPullback_of_hK`), and right exactness is automatic for a left
 adjoint. -/
 private theorem isMorphismOfSites_of_hK (i : D.I) :
-    (u i).IsMorphismOfSites (D.J i) K.toGrothendieck := by
+    (Functor.IsMorphismOfSites (u i) (D.J i) K.toGrothendieck) := by
   have : (u i).IsContinuous (D.J i) K.toGrothendieck :=
     isContinuous_of_hK D u hu hobj hhom hhom_inj K hK i
   rw [Functor.isMorphismOfSites_iff_preservesFiniteLimits]
@@ -2094,7 +2096,7 @@ private theorem
         R ∈ K X ↔
           ∃ (i : D.I) (Y : D.C i) (h : (u i).obj Y = X) (S : Presieve Y),
             S ∈ (D.J i).toPrecoverage Y ∧ S ∈ Precoverage.finite (D.C i) Y ∧ R = h ▸ S.map (u i)) :
-    ∃ hf : ∀ i, (u i).IsMorphismOfSites (D.J i) K.toGrothendieck,
+    ∃ hf : ∀ i, (Functor.IsMorphismOfSites (u i) (D.J i) K.toGrothendieck),
       haveI _hcont : ∀ i, (u i).IsContinuous (D.J i) K.toGrothendieck := fun i =>
         (hf i).isContinuous
       haveI _hcontu : ∀ {i j : D.I} (a : i ⟶ j), (D.u a).IsContinuous (D.J j) (D.J i) := fun a =>
@@ -2142,7 +2144,7 @@ private theorem
                     (((D.u b).sheafAdjunctionContinuous (Type w) (D.J j) (D.J k)).unit.app
                           (((D.u a).sheafPullback (Type w) (D.J i) (D.J j)).obj F)).hom.app
                       (op ((D.u a).obj U)) t' := by
-  have hf : ∀ i, (u i).IsMorphismOfSites (D.J i) K.toGrothendieck := fun i =>
+  have hf : ∀ i, (Functor.IsMorphismOfSites (u i) (D.J i) K.toGrothendieck) := fun i =>
     isMorphismOfSites_of_hK D u hu hobj hhom hhom_inj K hK i
   exact ⟨hf, sections_pullback_colimit D u hu hobj hhom hhom_inj K hK⟩
 
@@ -2187,7 +2189,7 @@ public theorem InverseSystemOfFiniteSites.exists_isMorphismOfSites_sections_pull
         R ∈ K X ↔
           ∃ (i : D.I) (Y : D.C i) (h : (u i).obj Y = X) (S : Presieve Y),
             S ∈ (D.J i).toPrecoverage Y ∧ S ∈ Precoverage.finite (D.C i) Y ∧ R = h ▸ S.map (u i)) :
-    ∃ hf : ∀ i, (u i).IsMorphismOfSites (D.J i) K.toGrothendieck,
+    ∃ hf : ∀ i, (Functor.IsMorphismOfSites (u i) (D.J i) K.toGrothendieck),
       haveI _hcont : ∀ i, (u i).IsContinuous (D.J i) K.toGrothendieck := fun i =>
         (hf i).isContinuous
       haveI _hcontu : ∀ {i j : D.I} (a : i ⟶ j), (D.u a).IsContinuous (D.J j) (D.J i) := fun a =>
@@ -2236,7 +2238,7 @@ public theorem InverseSystemOfFiniteSites.exists_isMorphismOfSites_sections_pull
                           (((D.u a).sheafPullback (Type w) (D.J i) (D.J j)).obj F)).hom.app
                       (op ((D.u a).obj U)) t' := by
   apply
-      exists_isMorphismOfSites_sections_pullback_of_colimit_proof <;>
+      Stacks.WeakSites.ColimitMorphismOfSites.InverseSystemOfFiniteSites.exists_isMorphismOfSites_sections_pullback_of_colimit_proof <;>
     assumption
 
 end
@@ -2352,11 +2354,12 @@ On faithfulness:
 -/
 
 namespace CategoryTheory.Sites.InverseSystem
+open scoped _root_.CategoryTheory
 
 section
 
 universe u₁ u₂ w
-open CategoryTheory Opposite
+open CategoryTheory _root_.CategoryTheory Opposite
 
 namespace Stacks.WeakSites.ColimitPresheafDescent
 
@@ -2887,7 +2890,7 @@ public theorem InverseSystemOfSites.exists_isMorphismOfSites_sections_pullback_o
         R ∈ K X ↔
           ∃ (i : D.I) (Y : D.C i) (h : (u i).obj Y = X) (S : Presieve Y),
             S ∈ (D.J i).toPrecoverage Y ∧ S ∈ Precoverage.finite (D.C i) Y ∧ R = h ▸ S.map (u i)) :
-    ∃ hf : ∀ i, (u i).IsMorphismOfSites (D.J i) K.toGrothendieck,
+    ∃ hf : ∀ i, (Functor.IsMorphismOfSites (u i) (D.J i) K.toGrothendieck),
       haveI _hcont : ∀ i, (u i).IsContinuous (D.J i) K.toGrothendieck := fun i =>
         (hf i).isContinuous
       haveI _hcontu : ∀ {i j : D.I} (a : i ⟶ j), (D.u a).IsContinuous (D.J j) (D.J i) := fun a =>
@@ -3177,3 +3180,4 @@ end
 end
 
 end CategoryTheory.Sites.InverseSystem
+end Stacks

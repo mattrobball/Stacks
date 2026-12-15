@@ -167,7 +167,7 @@ variable {D : Type u} [Category.{v} D] {A : Type uA} [Category.{vA} A] [HasProdu
 
 /-- Evaluating a presheaf at a formal coproduct is the product of its evaluations at the
 summands. -/
-private def evalOpEvaluationIso (T : FormalCoproduct.{w} D) :
+private def _root_.Stacks.CategoryTheory.Limits.FormalCoproduct.evalOpEvaluationIso (T : FormalCoproduct.{w} D) :
     evalOp.{w} D A ⋙ (evaluation _ _).obj (op T) ≅
       (Functor.whiskeringLeft _ _ A).obj
         (Discrete.functor (fun i : T.I ↦ op (T.obj i))) ⋙ lim :=
@@ -182,20 +182,20 @@ private def evalOpEvaluationIso (T : FormalCoproduct.{w} D) :
 variable (D A)
 
 /-- Evaluation of presheaves at formal coproducts preserves finite limits. -/
-instance preservesFiniteLimits_evalOp [HasFiniteLimits A] :
+instance _root_.Stacks.CategoryTheory.Limits.FormalCoproduct.preservesFiniteLimits_evalOp [HasFiniteLimits A] :
     PreservesFiniteLimits (evalOp.{w} D A) :=
   preservesFiniteLimits_of_evaluation _ fun T ↦
-    preservesFiniteLimits_of_natIso (evalOpEvaluationIso T.unop).symm
+    preservesFiniteLimits_of_natIso (Stacks.CategoryTheory.Limits.FormalCoproduct.evalOpEvaluationIso T.unop).symm
 
 /-- Evaluation of presheaves at formal coproducts preserves finite colimits when `w`-indexed
 products in `A` are exact. -/
-instance preservesFiniteColimits_evalOp [Abelian A] [AB4StarOfSize.{w} A] :
+instance _root_.Stacks.CategoryTheory.Limits.FormalCoproduct.preservesFiniteColimits_evalOp [Abelian A] [AB4StarOfSize.{w} A] :
     PreservesFiniteColimits (evalOp.{w} D A) :=
   preservesFiniteColimits_of_evaluation _ fun T ↦
-    preservesFiniteColimits_of_natIso (evalOpEvaluationIso T.unop).symm
+    preservesFiniteColimits_of_natIso (Stacks.CategoryTheory.Limits.FormalCoproduct.evalOpEvaluationIso T.unop).symm
 
 /-- The alternating coface map complex of cosimplicial objects preserves finite limits. -/
-instance preservesFiniteLimits_alternatingCofaceMapComplex [Preadditive A] [HasFiniteLimits A] :
+instance _root_.Stacks.CategoryTheory.Limits.FormalCoproduct.preservesFiniteLimits_alternatingCofaceMapComplex [Preadditive A] [HasFiniteLimits A] :
     PreservesFiniteLimits (AlgebraicTopology.alternatingCofaceMapComplex A) :=
   ⟨fun J _ _ ↦ by
     apply HomologicalComplex.preservesLimitsOfShape_of_eval
@@ -204,7 +204,7 @@ instance preservesFiniteLimits_alternatingCofaceMapComplex [Preadditive A] [HasF
     infer_instance⟩
 
 /-- The alternating coface map complex of cosimplicial objects preserves finite colimits. -/
-instance preservesFiniteColimits_alternatingCofaceMapComplex
+instance _root_.Stacks.CategoryTheory.Limits.FormalCoproduct.preservesFiniteColimits_alternatingCofaceMapComplex
     [Preadditive A] [HasFiniteColimits A] :
     PreservesFiniteColimits (AlgebraicTopology.alternatingCofaceMapComplex A) :=
   ⟨fun J _ _ ↦ by
@@ -216,7 +216,7 @@ instance preservesFiniteColimits_alternatingCofaceMapComplex
 variable {D A}
 
 /-- **The cochain complex of a simplicial semi-representable object preserves finite limits.** -/
-instance preservesFiniteLimits_cosimplicialObjectFunctor [HasFiniteLimits A]
+instance _root_.Stacks.CategoryTheory.Limits.FormalCoproduct.preservesFiniteLimits_cosimplicialObjectFunctor [HasFiniteLimits A]
     (K : SimplicialObject (FormalCoproduct.{w} D)) :
     PreservesFiniteLimits (cosimplicialObjectFunctor.{w} (A := A) K) := by
   unfold cosimplicialObjectFunctor
@@ -224,7 +224,7 @@ instance preservesFiniteLimits_cosimplicialObjectFunctor [HasFiniteLimits A]
 
 /-- The cosimplicial object functor of a simplicial semi-representable object preserves finite
 colimits when `w`-indexed products in `A` are exact. -/
-instance preservesFiniteColimits_cosimplicialObjectFunctor [Abelian A] [AB4StarOfSize.{w} A]
+instance _root_.Stacks.CategoryTheory.Limits.FormalCoproduct.preservesFiniteColimits_cosimplicialObjectFunctor [Abelian A] [AB4StarOfSize.{w} A]
     (K : SimplicialObject (FormalCoproduct.{w} D)) :
     PreservesFiniteColimits (cosimplicialObjectFunctor.{w} (A := A) K) := by
   unfold cosimplicialObjectFunctor
@@ -232,7 +232,7 @@ instance preservesFiniteColimits_cosimplicialObjectFunctor [Abelian A] [AB4StarO
 
 /-- **The cochain complex functor of a simplicial semi-representable object preserves finite
 limits.** -/
-instance preservesFiniteLimits_cochainComplexFunctor [Preadditive A] [HasFiniteLimits A]
+instance _root_.Stacks.CategoryTheory.Limits.FormalCoproduct.preservesFiniteLimits_cochainComplexFunctor [Preadditive A] [HasFiniteLimits A]
     (K : SimplicialObject (FormalCoproduct.{w} D)) :
     PreservesFiniteLimits (cochainComplexFunctor.{w} (A := A) K) := by
   unfold cochainComplexFunctor
@@ -240,7 +240,7 @@ instance preservesFiniteLimits_cochainComplexFunctor [Preadditive A] [HasFiniteL
 
 /-- **The cochain complex functor of a simplicial semi-representable object preserves finite
 colimits.** -/
-instance preservesFiniteColimits_cochainComplexFunctor [Abelian A] [AB4StarOfSize.{w} A]
+instance _root_.Stacks.CategoryTheory.Limits.FormalCoproduct.preservesFiniteColimits_cochainComplexFunctor [Abelian A] [AB4StarOfSize.{w} A]
     (K : SimplicialObject (FormalCoproduct.{w} D)) :
     PreservesFiniteColimits (cochainComplexFunctor.{w} (A := A) K) := by
   unfold cochainComplexFunctor
@@ -253,7 +253,7 @@ section Bifunctor
 variable (D : Type u) [Category.{v} D] (A : Type uA) [Category.{vA} A]
 
 /-- `K ↦ K.rightOp`, contravariantly in the simplicial object. -/
-def rightOpFunctor : (SimplicialObject D)ᵒᵖ ⥤ SimplexCategory ⥤ Dᵒᵖ where
+def _root_.Stacks.CategoryTheory.Limits.FormalCoproduct.rightOpFunctor : (SimplicialObject D)ᵒᵖ ⥤ SimplexCategory ⥤ Dᵒᵖ where
   obj K := K.unop.rightOp
   map f := NatTrans.rightOp f.unop
   map_id _ := rfl
@@ -264,9 +264,9 @@ variable [HasProducts.{w} A] [Preadditive A]
 /-- **The cochain complex functor of a simplicial semi-representable object, as a functor of that
 object too.** It is contravariant: a morphism `K ⟶ L` pulls sections on `L` back to sections
 on `K`. -/
-def cochainComplexBifunctor :
+def _root_.Stacks.CategoryTheory.Limits.FormalCoproduct.cochainComplexBifunctor :
     (SimplicialObject (FormalCoproduct.{w} D))ᵒᵖ ⥤ (Dᵒᵖ ⥤ A) ⥤ CochainComplex A ℕ :=
-  rightOpFunctor (FormalCoproduct.{w} D) ⋙
+  Stacks.CategoryTheory.Limits.FormalCoproduct.rightOpFunctor (FormalCoproduct.{w} D) ⋙
     Functor.whiskeringLeft SimplexCategory (FormalCoproduct.{w} D)ᵒᵖ A ⋙
       ((Functor.whiskeringLeft (Dᵒᵖ ⥤ A) ((FormalCoproduct.{w} D)ᵒᵖ ⥤ A)
             (CosimplicialObject A)).obj (evalOp.{w} D A) ⋙
@@ -275,8 +275,8 @@ def cochainComplexBifunctor :
 
 /-- `cochainComplexBifunctor` at a simplicial semi-representable object is
 `cochainComplexFunctor`. -/
-lemma cochainComplexBifunctor_obj (K : SimplicialObject (FormalCoproduct.{w} D)) :
-    (cochainComplexBifunctor.{w} D A).obj (op K) = cochainComplexFunctor.{w} (A := A) K :=
+lemma _root_.Stacks.CategoryTheory.Limits.FormalCoproduct.cochainComplexBifunctor_obj (K : SimplicialObject (FormalCoproduct.{w} D)) :
+    (Stacks.CategoryTheory.Limits.FormalCoproduct.cochainComplexBifunctor.{w} D A).obj (op K) = cochainComplexFunctor.{w} (A := A) K :=
   rfl
 
 end Bifunctor
@@ -294,7 +294,7 @@ semi-representable object over `X`, as a functor of both, contravariantly in `K`
 def cechComplexOverBifunctor :
     (SimplicialObject (FormalCoproduct.{w} (Over X)))ᵒᵖ ⥤
       (Cᵒᵖ ⥤ AddCommGrpCat.{max u v w}) ⥤ CochainComplex AddCommGrpCat.{max u v w} ℕ :=
-  FormalCoproduct.cochainComplexBifunctor.{w} (Over X) AddCommGrpCat.{max u v w} ⋙
+  Limits.FormalCoproduct.cochainComplexBifunctor.{w} (Over X) AddCommGrpCat.{max u v w} ⋙
     (Functor.whiskeringLeft (Cᵒᵖ ⥤ AddCommGrpCat.{max u v w})
         ((Over X)ᵒᵖ ⥤ AddCommGrpCat.{max u v w})
         (CochainComplex AddCommGrpCat.{max u v w} ℕ)).obj

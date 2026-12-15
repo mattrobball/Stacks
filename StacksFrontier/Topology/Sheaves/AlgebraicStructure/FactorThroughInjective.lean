@@ -21,6 +21,7 @@ we may take `t := inv p ≫ q`.
 
 @[expose] public section
 
+namespace Stacks
 open CategoryTheory CategoryTheory.Limits
 
 universe v u
@@ -43,3 +44,4 @@ theorem factor_through_injective_image_subset
   rw [Category.assoc, ← pullback.condition, ← Category.assoc, IsIso.inv_hom_id,
     Category.id_comp]
 
+end Stacks

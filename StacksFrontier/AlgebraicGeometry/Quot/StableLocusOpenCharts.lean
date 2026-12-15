@@ -53,11 +53,13 @@ do not lift to a scheme chart over their own field (Stacks 0ADD for the fibres).
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 namespace CurveFamily
 
@@ -103,8 +105,8 @@ theorem exists_mem_forall_hasGenusTwoNoRationalTailNoRationalBridge_of_isPullbac
     {U Z : BigFppfOver B integerBase hZ} {φ : U ⟶ G.base} {p : schemeSpace Z ⟶ G.total}
     {q : Z ⟶ U} (sq : IsPullback p (schemeSpaceMap q) G.toBase (schemeSpaceMap φ))
     [CompactSpace ((𝒯).obj U)] [QuasiSeparatedSpace ((𝒯).obj U)] (u : (𝒯).obj U)
-    (hu : ∃ (C₀ : Scheme.{u}) (h₀ : C₀ ⟶ (𝒯).obj Z)
-      (g₀ : C₀ ⟶ Spec (.of (((𝒯).obj U).residueField u))),
+    (hu : ∃ (C₀ : AlgebraicGeometry.Scheme.{u}) (h₀ : C₀ ⟶ (𝒯).obj Z)
+      (g₀ : C₀ ⟶ AlgebraicGeometry.Spec (.of (((𝒯).obj U).residueField u))),
       IsPullback h₀ g₀ ((𝒯).map q) (((𝒯).obj U).fromSpecResidueField u) ∧
         Function.Bijective g₀.appTop ∧
         HasGenusTwoNoRationalTailNoRationalBridge (((𝒯).obj U).residueField u) g₀) :
@@ -112,9 +114,9 @@ theorem exists_mem_forall_hasGenusTwoNoRationalTailNoRationalBridge_of_isPullbac
       ∀ (pG : Space.FieldValuedPoint B integerBase hZ (schemeSpace G.base).obj)
         (c : pG.siteObject ⟶ U), c ≫ φ = pG.value → Set.range ((𝒯).map c) ⊆ W →
         HasGenusTwoNoRationalTailNoRationalBridge pG.carrier ((𝒯).map (pullback.snd q c)) := by
-  have : IsProper ((𝒯).map q) := isProper_toScheme_map_of_isPullback_schemeSpaceMap G sq
-  have : Flat ((𝒯).map q) := flat_toScheme_map_of_isPullback G sq
-  have : LocallyOfFinitePresentation ((𝒯).map q) :=
+  have : AlgebraicGeometry.IsProper ((𝒯).map q) := isProper_toScheme_map_of_isPullback_schemeSpaceMap G sq
+  have : AlgebraicGeometry.Flat ((𝒯).map q) := flat_toScheme_map_of_isPullback G sq
+  have : AlgebraicGeometry.LocallyOfFinitePresentation ((𝒯).map q) :=
     locallyOfFinitePresentation_toScheme_map_of_isPullback G sq
   have hnod : AlgebraicGeometry.IsAtWorstNodalOfRelativeDimensionOne ((𝒯).map q) :=
     (Space.holdsOnEveryEtaleChart_yoneda_map_iff B integerBase hZ
@@ -123,20 +125,20 @@ theorem exists_mem_forall_hasGenusTwoNoRationalTailNoRationalBridge_of_isPullbac
         hZ).of_isPullback sq hG.1)
   have hstd : ∀ (pG : Space.FieldValuedPoint B integerBase hZ (schemeSpace G.base).obj)
       (c : pG.siteObject ⟶ U), c ≫ φ = pG.value →
-      IsProper ((𝒯).map (pullback.snd q c)) ∧
+      AlgebraicGeometry.IsProper ((𝒯).map (pullback.snd q c)) ∧
         Function.Bijective ((𝒯).map (pullback.snd q c)).appTop ∧
-        topologicalKrullDim ((𝒯).obj (pullback q c)) = 1 ∧
-        @Stacks.Curves.HasAtWorstNodalSingularities pG.carrier _ ((𝒯).obj (pullback q c))
+        topologicalKrullDim ((𝒯).obj (Limits.pullback q c)) = 1 ∧
+        @Stacks.Curves.HasAtWorstNodalSingularities pG.carrier _ ((𝒯).obj (Limits.pullback q c))
           ⟨(𝒯).map (pullback.snd q c)⟩ := by
     intro pG c hc
     obtain ⟨hprop, hH0, hdim, hnodal⟩ := fibre_standing_of_isPrestableCurveFamily hG
       (isPullback_presentation_of_factors sq pG c hc)
     refine ⟨hprop, ?_, hdim, hnodal⟩
     have : IsIso ((𝒯).map (pullback.snd q c)).appTop :=
-      IsIso.of_isIso_comp_left (Scheme.ΓSpecIso (.of pG.carrier)).inv _
+      IsIso.of_isIso_comp_left (AlgebraicGeometry.Scheme.ΓSpecIso (.of pG.carrier)).inv _
     exact ConcreteCategory.bijective_of_isIso _
-  have hfib : ∀ t : (𝒯).obj U, ∃ (C : Scheme.{u}) (h : C ⟶ (𝒯).obj Z)
-      (g : C ⟶ Spec (.of (((𝒯).obj U).residueField t))),
+  have hfib : ∀ t : (𝒯).obj U, ∃ (C : AlgebraicGeometry.Scheme.{u}) (h : C ⟶ (𝒯).obj Z)
+      (g : C ⟶ AlgebraicGeometry.Spec (.of (((𝒯).obj U).residueField t))),
       IsPullback h g ((𝒯).map q) (((𝒯).obj U).fromSpecResidueField t) ∧
         Function.Bijective g.appTop := by
     intro t
@@ -165,8 +167,8 @@ theorem exists_mem_forall_isStableCurveFamily_of_isPullback
     {U Z : BigFppfOver B integerBase hZ} {φ : U ⟶ G.base} {p : schemeSpace Z ⟶ G.total}
     {q : Z ⟶ U} (sq : IsPullback p (schemeSpaceMap q) G.toBase (schemeSpaceMap φ))
     [CompactSpace ((𝒯).obj U)] [QuasiSeparatedSpace ((𝒯).obj U)] (u : (𝒯).obj U)
-    (hu : ∃ (C₀ : Scheme.{u}) (h₀ : C₀ ⟶ (𝒯).obj Z)
-      (g₀ : C₀ ⟶ Spec (.of (((𝒯).obj U).residueField u))),
+    (hu : ∃ (C₀ : AlgebraicGeometry.Scheme.{u}) (h₀ : C₀ ⟶ (𝒯).obj Z)
+      (g₀ : C₀ ⟶ AlgebraicGeometry.Spec (.of (((𝒯).obj U).residueField u))),
       IsPullback h₀ g₀ ((𝒯).map q) (((𝒯).obj U).fromSpecResidueField u) ∧
         Function.Bijective g₀.appTop ∧
         HasGenusTwoNoRationalTailNoRationalBridge (((𝒯).obj U).residueField u) g₀) :
@@ -196,7 +198,7 @@ theorem exists_mem_forall_isStableCurveFamily_of_isPullback
         (schemeSpaceMap a.baseMap).hom := by
     rw [Category.assoc]
     exact hsqG.w
-  refine ⟨pullback q c, pullback.snd q c, hsq.lift _ _ hw,
+  refine ⟨Limits.pullback q c, pullback.snd q c, hsq.lift _ _ hw,
     IsPullback.of_right ?_ (hsq.lift_snd _ _ _) hsq, hcond⟩
   rw [hsq.lift_fst]
   exact hsqG
@@ -225,3 +227,4 @@ theorem isStableCurveFamily_of_forall_fieldValuedPoint_eq_map {Y : CurveFamily B
 end CurveFamily
 
 end AlgebraicGeometry
+end Stacks

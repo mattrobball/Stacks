@@ -35,11 +35,13 @@ localization of an identity, hence an identity, which is what
 `mapHomotopyCategoryTransition_app` records.
 -/
 
+namespace Stacks
 @[expose] public section
 
 namespace CategoryTheory
+open scoped _root_.CategoryTheory
 
-open CategoryTheory
+open CategoryTheory _root_.CategoryTheory
 
 variable {ι : Type*} {Vt : Type*} [Category* Vt] [Preadditive Vt]
   {Vl : Type*} [Category* Vl] [Preadditive Vl]
@@ -124,3 +126,4 @@ theorem mapHomotopyCategoryTransition_cocycle (c : ComplexShape ι)
 end CategoryTheory
 
 end
+end Stacks

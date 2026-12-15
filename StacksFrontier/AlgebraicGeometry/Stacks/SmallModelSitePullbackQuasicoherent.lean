@@ -147,8 +147,8 @@ variable {C : Type o₁} [Category.{m₁} C] {C' : Type o₂} [Category.{m₂} C
 private theorem isQuasicoherentOnSite_uliftForPresentation_iff.{a, b, c, d, t}
     {C : Type a} [Category.{b} C] {J : GrothendieckTopology C} {R : Sheaf J RingCat.{c}}
     {M : SheafOfModules.{d} R} :
-    (SheafOfModules.uliftForPresentation.{a, b, c, d, t} M).IsQuasicoherentOnSite ↔
-      M.IsQuasicoherentOnSite :=
+    (IsQuasicoherentOnSite (SheafOfModules.uliftForPresentation.{a, b, c, d, t} M)) ↔
+      (IsQuasicoherentOnSite M) :=
   ⟨SheafOfModules.IsQuasicoherentOnSite.of_uliftForPresentation',
     SheafOfModules.isQuasicoherentOnSite_uliftForPresentation'⟩
 
@@ -166,9 +166,9 @@ module is raised to the balanced universe, where that statement applies, and low
 the other side: quasi-coherence is invariant under raising the sections by an arbitrary amount,
 and raising the sections commutes with restriction along the equivalence. -/
 theorem isQuasicoherentOnSite_transport_iff (M : SheafOfModules.{n} R) :
-    (((SheafOfModules.pushforward.{n}
-        (𝟙 (Stacks.SheafOfModules.reindexRing J' e R))).obj M).IsQuasicoherentOnSite) ↔
-      M.IsQuasicoherentOnSite := by
+    ((IsQuasicoherentOnSite ((SheafOfModules.pushforward.{n}
+        (𝟙 (Stacks.SheafOfModules.reindexRing J' e R))).obj M))) ↔
+      (IsQuasicoherentOnSite M) := by
   have iso := pushforwardUliftIso.{o₁, m₁, o₂, m₂, w, n, max o₁ o₂ m₁ m₂ w n}
     (𝟙 (Stacks.SheafOfModules.reindexRing J' e R)) M
   exact (isQuasicoherentOnSite_uliftForPresentation_iff.{o₂, m₂, w, n,
@@ -185,13 +185,13 @@ end Stacks.SheafOfModules.MixedObjectUniverse
 
 namespace Stacks.SheafOfModules.SmallModelSite
 
-variable {X : RingedSite.{o₁, m₁, u}} {Y : RingedSite.{o₂, m₂, u}}
+variable {X : AlgebraicGeometry.RingedSite.{o₁, m₁, u}} {Y : AlgebraicGeometry.RingedSite.{o₂, m₂, u}}
   [EssentiallySmall.{u} X.C] [EssentiallySmall.{u} Y.C]
 
 /-- The functor underlying the morphism of the equi-universe models: the model equivalence of the
 target site, the functor of the given morphism, and the inverse of the model equivalence of the
 source site. -/
-def modelFunctor (f : RingedToposSiteHom X Y) :
+def modelFunctor (f : AlgebraicGeometry.RingedToposSiteHom X Y) :
     SmallModel.{u} Y.C ⥤ SmallModel.{u} X.C :=
   (equivalence.{u} (C := Y.C)).functor ⋙ f.u ⋙ (equivalence.{u} (C := X.C)).inverse
 
@@ -204,7 +204,7 @@ The limit hypothesis of `IsMorphismOfSites.ofIsDenseSubsite` is discharged by es
 smallness of the indexing comma categories, the models being small and the two sites locally
 small; it is passed positionally, there being no `ringedSite`-level restatement of the
 dense-subsite instances of `Stacks.SheafOfModules.SmallModelSite`. -/
-theorem modelFunctor_isMorphismOfSites (f : RingedToposSiteHom X Y)
+theorem modelFunctor_isMorphismOfSites (f : AlgebraicGeometry.RingedToposSiteHom X Y)
     (hf : IsMorphismOfSites.{u} f.u Y.J X.J) :
     IsMorphismOfSites.{u} (modelFunctor f) (topology.{u} Y.J) (topology.{u} X.J) :=
   let _h1 : IsMorphismOfSites.{u} (equivalence.{u} (C := Y.C)).functor
@@ -232,7 +232,7 @@ source site.
 It is this composite and not another because it is the structure map that the composite of the
 three pushforwards of sheaves of modules produces, which is what makes
 `Stacks.SheafOfModules.SmallModelSite.modelSiteHom_pushforwardTopos_eq` hold by `rfl`. -/
-def modelSharp (f : RingedToposSiteHom X Y) :
+def modelSharp (f : AlgebraicGeometry.RingedToposSiteHom X Y) :
     (ringedSite.{u} Y.J Y.O).O.obj ⟶
       (modelFunctor f).op ⋙ (ringedSite.{u} X.J X.O).O.obj :=
   Functor.whiskerLeft (equivalence.{u} (C := Y.C)).functor.op f.fSharp.hom ≫
@@ -246,7 +246,7 @@ functor is `Stacks.SheafOfModules.SmallModelSite.modelFunctor` and its structure
 Unlike the given morphism, this is an `AlgebraicGeometry.RingedSite.Hom`: both endpoints have
 their objects, their morphisms and the sections of their structure sheaves in one universe, which
 is the shape the localization of a morphism at an object, Stacks 04J0, is available in. -/
-def modelSiteHom (f : RingedToposSiteHom X Y) (hf : IsMorphismOfSites.{u} f.u Y.J X.J) :
+def modelSiteHom (f : AlgebraicGeometry.RingedToposSiteHom X Y) (hf : IsMorphismOfSites.{u} f.u Y.J X.J) :
     AlgebraicGeometry.RingedSite.Hom (ringedSite.{u} X.J X.O) (ringedSite.{u} Y.J Y.O) where
   u := modelFunctor f
   isMorphismOfSites := (modelFunctor_isMorphismOfSites f hf).toSmallIsMorphismOfSites
@@ -264,7 +264,7 @@ model equivalences of sheaves of modules, of the pushforward along the given mor
 sides are Mathlib's `SheafOfModules.pushforward` along `e_D ⋙ u ⋙ e_C⁻¹` with the same structure
 map: a composite of pushforwards is the pushforward of the composite on the nose, and
 `Stacks.SheafOfModules.SmallModelSite.modelSharp` was chosen to be the composite that arises. -/
-theorem modelSiteHom_pushforwardTopos_eq (f : RingedToposSiteHom X Y)
+theorem modelSiteHom_pushforwardTopos_eq (f : AlgebraicGeometry.RingedToposSiteHom X Y)
     (hf : IsMorphismOfSites.{u} f.u Y.J X.J) :
     (modelSiteHom f hf).toRingedToposSiteHom.pushforwardTopos =
       (modulesEquivalence.{u} X.J X.O).inverse ⋙ f.pushforwardTopos ⋙
@@ -283,7 +283,7 @@ equivalence of the target taken backwards, the given pullback, and the model equ
 source — and the two right adjoints are equal by
 `Stacks.SheafOfModules.SmallModelSite.modelSiteHom_pushforwardTopos_eq`, so this is uniqueness of
 left adjoints. -/
-def modelPullbackIso (f : RingedToposSiteHom X Y)
+def modelPullbackIso (f : AlgebraicGeometry.RingedToposSiteHom X Y)
     (hf : IsMorphismOfSites.{u} f.u Y.J X.J) :
     (modelSiteHom f hf).toRingedToposSiteHom.pullbackTopos ≅
       ((modulesEquivalence.{u} Y.J Y.O).inverse ⋙ f.pullbackToposGeneral) ⋙
@@ -299,7 +299,7 @@ def modelPullbackIso (f : RingedToposSiteHom X Y)
 /-- **Pullback of sheaves of modules commutes with the passage to the equi-universe models, at
 one module.**  This is `Stacks.SheafOfModules.SmallModelSite.modelPullbackIso` with the unit of
 the model equivalence of the target used to remove the round trip `e_D⁻¹ e_D M`. -/
-def modelPullbackObjIso (f : RingedToposSiteHom X Y)
+def modelPullbackObjIso (f : AlgebraicGeometry.RingedToposSiteHom X Y)
     (hf : IsMorphismOfSites.{u} f.u Y.J X.J)
     (M : _root_.SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf Y.O)) :
     (modelSiteHom f hf).toRingedToposSiteHom.pullbackTopos.obj
@@ -321,7 +321,7 @@ on the models. The family of all images of the given functor is carried to the m
 `Stacks.SheafOfModules.SiteTransport.coversTop_inverse_obj`, whose index type is free, and the
 resulting family is refined to one indexed by the objects of the model of the target site because
 every object of the target site is isomorphic to the image of a model object. -/
-theorem coversTop_modelSiteHom_u_obj (f : RingedToposSiteHom X Y)
+theorem coversTop_modelSiteHom_u_obj (f : AlgebraicGeometry.RingedToposSiteHom X Y)
     (hf : IsMorphismOfSites.{u} f.u Y.J X.J) (hu : X.J.CoversTop f.u.obj) :
     (ringedSite.{u} X.J X.O).J.CoversTop (modelSiteHom f hf).u.obj := by
   intro A
@@ -352,15 +352,15 @@ of `D`, the clause of 03DO for a morphism of ringed sites applies to
 transport of the pullback by
 `Stacks.SheafOfModules.SmallModelSite.modelPullbackObjIso`, and quasi-coherence is carried back
 to `C`. -/
-theorem isQuasicoherentOnSite_pullbackToposGeneral_of_coversTop (f : RingedToposSiteHom X Y)
+theorem isQuasicoherentOnSite_pullbackToposGeneral_of_coversTop (f : AlgebraicGeometry.RingedToposSiteHom X Y)
     (hf : IsMorphismOfSites.{u} f.u Y.J X.J) (hu : X.J.CoversTop f.u.obj)
     (M : _root_.SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf Y.O))
-    (hM : M.IsQuasicoherentOnSite) :
-    (f.pullbackToposGeneral.obj M).IsQuasicoherentOnSite := by
+    (hM : (IsQuasicoherentOnSite M)) :
+    (IsQuasicoherentOnSite (f.pullbackToposGeneral.obj M)) := by
   refine (MixedObjectUniverse.isQuasicoherentOnSite_transport_iff
     (J := X.J) (J' := topology.{u} X.J) (equivalence.{u} (C := X.C))
     (Stacks.SheafOfModules.Tensor.ringSheaf X.O) (f.pullbackToposGeneral.obj M)).1 ?_
-  refine _root_.SheafOfModules.IsQuasicoherentOnSite.of_iso (modelPullbackObjIso f hf M) ?_
+  refine IsQuasicoherentOnSite.of_iso (modelPullbackObjIso f hf M) ?_
   exact Stacks.Sheaves.LocalizedPullback.isQuasicoherentOnSite_pullbackTopos_ofHom_of_coversTop
     (modelSiteHom f hf) (coversTop_modelSiteHom_u_obj f hf hu)
     ((MixedObjectUniverse.isQuasicoherentOnSite_transport_iff

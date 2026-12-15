@@ -111,7 +111,7 @@ private theorem πA_mem (x : XR) (hx : X_to_R x = IsLocalRing.closedPoint R) :
     exact (IsLocalRing.mem_maximalIdeal π).2 irreducible_π.not_isUnit
   have h2 : algebraMap R (grading 0) π ∈ (Proj.toSpecZero grading x).asIdeal := hm
   have h3 : x ∉ Proj.basicOpen grading ((algebraMap R (grading 0) π : grading 0) : A) := by
-    rw [← Proj.toSpecZero_preimage_basicOpen]
+    rw [← AlgebraicGeometry.Proj.toSpecZero_preimage_basicOpen]
     exact fun h => h h2
   rw [Proj.mem_basicOpen, not_not] at h3
   simpa [SetLike.GradeZero.coe_algebraMap, IsScalarTower.algebraMap_apply R P A] using h3

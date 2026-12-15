@@ -47,17 +47,19 @@ statement.
 * [Stacks Project, Tag 070R](https://stacks.math.columbia.edu/tag/070R)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits TopologicalSpace Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.TopologicalSpace Opposite
 
 universe u
 
 namespace AlgebraicGeometry.SmallZariski
+open scoped _root_.AlgebraicGeometry
 
 section Site
 
-variable (B : BigZariskiSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigZariskiSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **Restriction to the opens of the space is an equivalence on the small Zariski site.** It is
 the forward functor of `AlgebraicGeometry.smallZariskiModuleEquiv`, the comparison of Tag 03FG of
@@ -107,15 +109,16 @@ public noncomputable def pushforwardAssociatedModuleIso (𝓕 : T.obj.Modules) :
     (SheafOfModules.pushforward.{u} (structureMapRing B f)).obj
         ((associatedModule B T.obj T.property).obj 𝓕) ≅
       (associatedModule B S.obj S.property).obj
-        ((Scheme.Modules.pushforward (schemeHom B f)).obj 𝓕) :=
+        ((AlgebraicGeometry.Scheme.Modules.pushforward (schemeHom B f)).obj 𝓕) :=
   (asIso ((associatedModuleAdjunction B S.obj S.property).counit.app
       ((SheafOfModules.pushforward.{u} (structureMapRing B f)).obj
         ((associatedModule B T.obj T.property).obj 𝓕)))).symm ≪≫
     (associatedModule B S.obj S.property).mapIso
       (restrictModulePushforwardObjIso B f ((associatedModule B T.obj T.property).obj 𝓕) ≪≫
-        (Scheme.Modules.pushforward (schemeHom B f)).mapIso
+        (AlgebraicGeometry.Scheme.Modules.pushforward (schemeHom B f)).mapIso
           (asIso ((associatedModuleAdjunction B T.obj T.property).unit.app 𝓕)).symm)
 
 end AlgebraicGeometry.SmallZariski
 
 end
+end Stacks

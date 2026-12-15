@@ -40,9 +40,10 @@ of this family.
 * [Stacks Project, Tag 07TH](https://stacks.math.columbia.edu/tag/07TH)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits AlgebraicGeometry
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.AlgebraicGeometry
 open Stacks.Sheaves.RingedToposModules
 open scoped Simplicial
 
@@ -358,3 +359,4 @@ def cartesianModuleSystem (M : S.CartesianModuleSheaf O) :
 end CategoryTheory.SimplicialSiteSituation
 
 end
+end Stacks

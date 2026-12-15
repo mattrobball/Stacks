@@ -74,9 +74,10 @@ sieve contains the given one.
 * [Stacks Project, Tag 0762](https://stacks.math.columbia.edu/tag/0762)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Pretriangulated AlgebraicGeometry
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.Pretriangulated _root_.AlgebraicGeometry
 
 universe u v w
 
@@ -96,7 +97,7 @@ attribute [local instance] FibredSite.wEqualsLocallyBijective_associatedTopology
 section EssentiallySmall
 
 variable {𝒳 : Type v} [Category.{u} 𝒳] [EssentiallySmall.{u} 𝒳] (p : 𝒳 ⥤ BigFppfOver B S hS)
-  (hp : p.IsFiberedInGroupoids)
+  (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p))
 
 include hp in
 /-- **The objects lying over an affine scheme cover the fppf site of an essentially small category
@@ -109,8 +110,8 @@ objects `Z` of a small model of `𝒳` lying over an affine scheme is indexed in
 sieve contains every member of the given family, each member being isomorphic to an object of
 the small model. -/
 theorem hasEnoughObjects_isAffineOver_of_essentiallySmall :
-    (BigFppfOver.associatedTopology B S hS p .fppf).HasEnoughObjects
-      (fun x => IsAffineOver B S hS (p.obj x)) := by
+    (CategoryTheory.GrothendieckTopology.HasEnoughObjects (BigFppfOver.associatedTopology B S hS p .fppf)
+      (fun x => IsAffineOver B S hS (p.obj x))) := by
   intro U
   obtain ⟨I, y, φ, hyaff, hcov⟩ := FibredSite.exists_affine_ofArrows B S hS p hp U
   let e := equivSmallModel 𝒳
@@ -155,7 +156,7 @@ theorem exists_isDerivedLimit_truncGETower_of_lqcFbc_of_essentiallySmall
     (hK : ∀ i : ℤ, IsLocallyQuasicoherentWithFlatBaseChange B E h S hS p hp
       ((DerivedCategory.homologyFunctor (fppfSiteModules B S hS p hp) i).obj K).val) :
     ∃ _ : HasProduct fun n : ℕ ↦ (fppfTruncGETower B S hS p hp K).obj ⟨n⟩,
-      IsDerivedLimit (fppfTruncGETower B S hS p hp K) K :=
+      CategoryTheory.Pretriangulated.IsDerivedLimit (fppfTruncGETower B S hS p hp K) K :=
   exists_isDerivedLimit_truncGETower_of_lqcFbc B E h S hS p hp K hK
     (hasEnoughObjects_isAffineOver_of_essentiallySmall B S hS p hp)
     (hasAffineAcyclicLqcFbcModules B E h S hS p hp)
@@ -192,10 +193,11 @@ theorem exists_isDerivedLimit_truncGETower_of_lqcFbc_algebraicStack
         (fppfSiteModules B S hS 𝒳.val.val.p 𝒳.val.isFiberedInGroupoids) i).obj K).val) :
     ∃ _ : HasProduct fun n : ℕ ↦
         (fppfTruncGETower B S hS 𝒳.val.val.p 𝒳.val.isFiberedInGroupoids K).obj ⟨n⟩,
-      IsDerivedLimit (fppfTruncGETower B S hS 𝒳.val.val.p 𝒳.val.isFiberedInGroupoids K) K :=
+      CategoryTheory.Pretriangulated.IsDerivedLimit (fppfTruncGETower B S hS 𝒳.val.val.p 𝒳.val.isFiberedInGroupoids K) K :=
   exists_isDerivedLimit_truncGETower_of_lqcFbc_of_essentiallySmall B E h S hS 𝒳.val.val.p
     𝒳.val.isFiberedInGroupoids K hK
 
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

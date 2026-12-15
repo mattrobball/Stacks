@@ -92,15 +92,17 @@ about is discharged by Stacks 06UA rather than being an extra demand.
 * [Stacks Project, Tag 06UA](https://stacks.math.columbia.edu/tag/06UA)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 universe u w
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **A 1-morphism from the algebraic stack of an algebraic space to an algebraic stack is
 representable by algebraic spaces.** This is the implication (1) ⟹ (8) of **Stacks 045G** in the
@@ -154,3 +156,4 @@ end AlgebraicStacks
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

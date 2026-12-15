@@ -335,7 +335,7 @@ subscheme of `powIdealSheaf I n`, pushed forward to `Spec(A)` — with
 noncomputable def pullbackPowStructureSheafIso (n : ℕ) :
     (Scheme.Modules.pullback (Stacks.Blowup.toSpec I)).obj
         ((Scheme.Modules.pushforward (powIdealSheaf I n).subschemeι).obj
-          (Scheme.unitModule (powIdealSheaf I n).subscheme)) ≅ thickeningSheaf I n :=
+          (AlgebraicGeometry.Scheme.unitModule (powIdealSheaf I n).subscheme)) ≅ thickeningSheaf I n :=
   Stacks.IdealSheaf.comapStructureSheafIso (Stacks.Blowup.toSpec I) (powIdealSheaf I n) ≪≫
     eqToIso (by rw [← thickeningIdeal_eq_comap]; rfl)
 

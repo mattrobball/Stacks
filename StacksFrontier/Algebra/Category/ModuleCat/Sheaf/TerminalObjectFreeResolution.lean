@@ -79,7 +79,7 @@ def baseChangePresheafFunctor : ModuleCat.{w} (baseRing O U₀) ⥤ PMod O.obj :
 /-- **The functor `M ↦ O ⊗_A M`** from `A`-modules to sheaves of `O`-modules, where
 `A = O(U₀)`: the presheaf `U ↦ O(U) ⊗_A M`, sheafified. -/
 def baseChangeFunctor : ModuleCat.{w} (baseRing O U₀) ⥤ SheafOfModules.{w} (ringSheaf J O) :=
-  baseChangePresheafFunctor O hU₀ ⋙ sheafify J O
+  baseChangePresheafFunctor O hU₀ ⋙ TensorByBaseModule.sheafify J O
 
 /-- **The global sections `Γ(U₀, -)`** of a sheaf of `O`-modules over the terminal object, as a
 module over `A = O(U₀)`: the right adjoint of `baseChangeFunctor`. -/
@@ -120,7 +120,7 @@ instance baseChangeFunctor_additive : (baseChangeFunctor O hU₀).Additive :=
 def baseChangeFunctorUnitIso :
     (baseChangeFunctor O hU₀).obj (ModuleCat.of _ (baseRing O U₀)) ≅
       SheafOfModules.unit (ringSheaf J O) :=
-  (sheafify J O).mapIso
+  (TensorByBaseModule.sheafify J O).mapIso
       ((changeOfRings (baseCoefficientMap O hU₀)).mapIso (constantModuleUnitIso _) ≪≫
         changeOfRingsUnitIso _ J O (baseCoefficientMap O hU₀)) ≪≫
     (asIso (PresheafOfModules.sheafificationAdjunction (𝟙 (ringSheaf J O).obj)).counit).app
@@ -128,7 +128,7 @@ def baseChangeFunctorUnitIso :
 
 /-- The counit of an adjunction is invertible at `Y` as soon as the right adjoint is bijective
 on morphisms out of `Y`. -/
-lemma _root_.CategoryTheory.Adjunction.isIso_counit_app_of_bijective_map {D E : Type*}
+lemma _root_.Stacks.CategoryTheory.Adjunction.isIso_counit_app_of_bijective_map {D E : Type*}
     [Category D] [Category E] {F : D ⥤ E} {G : E ⥤ D} (adj : F ⊣ G) (Y : E)
     (h : ∀ T : E, Function.Bijective (G.map : (Y ⟶ T) → (G.obj Y ⟶ G.obj T))) :
     IsIso (adj.counit.app Y) := by
@@ -198,16 +198,16 @@ lemma bijective_globalSectionsFunctor_map_unit (T : SheafOfModules.{w} (ringShea
 
 /-- The counit of an adjunction is invertible at the point of a colimiting cofan which the right
 adjoint carries to a colimiting cofan, as soon as it is invertible at every summand. -/
-lemma _root_.CategoryTheory.Adjunction.isIso_counit_app_of_isColimit_cofan {D E : Type*}
+lemma _root_.Stacks.CategoryTheory.Adjunction.isIso_counit_app_of_isColimit_cofan {D E : Type*}
     [Category D] [Category E] {F : D ⥤ E} {G : E ⥤ D} (adj : F ⊣ G) {ι : Type*} {X : ι → E}
     (c : Cofan X) (hc : IsColimit c) (hGc : IsColimit (G.mapCocone c))
     (h : ∀ i, IsIso (adj.counit.app (X i))) : IsIso (adj.counit.app c.pt) := by
-  refine adj.isIso_counit_app_of_bijective_map c.pt fun T => ⟨fun f g hfg => ?_, fun φ => ?_⟩
+  refine (CategoryTheory.Adjunction.isIso_counit_app_of_bijective_map adj c.pt) fun T => ⟨fun f g hfg => ?_, fun φ => ?_⟩
   · refine Cofan.IsColimit.hom_ext hc _ _ fun i => ?_
-    exact (adj.bijective_map_of_isIso_counit (Y' := T) (h i)).1 (by
+    exact ((CategoryTheory.Adjunction.bijective_map_of_isIso_counit adj (Y' := T) (h i))).1 (by
       change G.map (c.inj i ≫ f) = G.map (c.inj i ≫ g)
       rw [G.map_comp, G.map_comp, hfg])
-  · choose f hf using fun i => (adj.bijective_map_of_isIso_counit (Y' := T) (h i)).2
+  · choose f hf using fun i => ((CategoryTheory.Adjunction.bijective_map_of_isIso_counit adj (Y' := T) (h i))).2
       (G.map (c.inj i) ≫ φ)
     refine ⟨Cofan.IsColimit.desc hc f, hGc.hom_ext fun ⟨i⟩ => ?_⟩
     change G.map (c.inj i) ≫ _ = G.map (c.inj i) ≫ φ
@@ -217,14 +217,14 @@ lemma _root_.CategoryTheory.Adjunction.isIso_counit_app_of_isColimit_cofan {D E 
 /-- **`Γ(U₀, O ⊗_A A) = A`**: the counit of `O ⊗_A (-) ⊣ Γ(U₀, -)` is invertible at `O`. -/
 instance isIso_baseChangeAdjunction_counit_app_unit :
     IsIso ((baseChangeAdjunction O hU₀).counit.app (SheafOfModules.unit (ringSheaf J O))) :=
-  (baseChangeAdjunction O hU₀).isIso_counit_app_of_bijective_map _
-    (bijective_globalSectionsFunctor_map_unit O hU₀)
+  (CategoryTheory.Adjunction.isIso_counit_app_of_bijective_map (baseChangeAdjunction O hU₀) _
+    (bijective_globalSectionsFunctor_map_unit O hU₀))
 
 omit [J.HasSheafCompose (forget₂ CommRingCat.{w} RingCat.{w})]
   [J.WEqualsLocallyBijective AddCommGrpCat.{w}] [HasWeakSheafify J AddCommGrpCat.{w}] in
 /-- **Global sections over a quasi-compact terminal object preserve direct sums** (Stacks 0738,
 in the form of Stacks 0935 (2)), read in `A`-modules. -/
-lemma isColimit_globalSectionsFunctor_mapCocone (hqc : J.IsQuasiCompactObject U₀) {ι : Type w}
+lemma isColimit_globalSectionsFunctor_mapCocone (hqc : (CategoryTheory.GrothendieckTopology.IsQuasiCompactObject J U₀)) {ι : Type w}
     {X : ι → SheafOfModules.{w} (ringSheaf J O)} (c : Cofan X) (hc : IsColimit c) :
     Nonempty (IsColimit ((globalSectionsFunctor O hU₀).mapCocone c)) := by
   have := Stacks.Sites.sheafOfModules_sections_preserves_coproducts J (ringSheaf J O) U₀ hqc ι
@@ -235,11 +235,11 @@ lemma isColimit_globalSectionsFunctor_mapCocone (hqc : J.IsQuasiCompactObject U�
 omit [J.HasSheafCompose (forget₂ CommRingCat.{w} RingCat.{w})] in
 /-- **`O ⊗_A Γ(U₀, ⊕_I O) = ⊕_I O`** over a quasi-compact terminal object: the counit of
 `O ⊗_A (-) ⊣ Γ(U₀, -)` is invertible at a direct sum of copies of `O`. -/
-lemma isIso_baseChangeAdjunction_counit_app_of_cofan (hqc : J.IsQuasiCompactObject U₀)
+lemma isIso_baseChangeAdjunction_counit_app_of_cofan (hqc : (CategoryTheory.GrothendieckTopology.IsQuasiCompactObject J U₀))
     {ι : Type w} (c : Cofan fun _ : ι => SheafOfModules.unit (ringSheaf J O))
     (hc : IsColimit c) : IsIso ((baseChangeAdjunction O hU₀).counit.app c.pt) :=
-  (baseChangeAdjunction O hU₀).isIso_counit_app_of_isColimit_cofan c hc
-    (isColimit_globalSectionsFunctor_mapCocone O hU₀ hqc c hc).some fun _ => inferInstance
+  (CategoryTheory.Adjunction.isIso_counit_app_of_isColimit_cofan (baseChangeAdjunction O hU₀) c hc
+    (isColimit_globalSectionsFunctor_mapCocone O hU₀ hqc c hc).some) fun _ => inferInstance
 
 omit [J.HasSheafCompose (forget₂ CommRingCat.{w} RingCat.{w})]
   [J.WEqualsLocallyBijective AddCommGrpCat.{w}] [HasWeakSheafify J AddCommGrpCat.{w}] in
@@ -269,8 +269,8 @@ omit [J.HasSheafCompose (forget₂ CommRingCat.{w} RingCat.{w})] in
 /-- **A globally presented module is `O ⊗_A M`** over a quasi-compact terminal object: if
 `⊕_K O ⟶ ⊕_I O ⟶ H ⟶ 0` is a global presentation (Stacks 03DE), then `H ≅ O ⊗_A M` for the
 cokernel `M` of the induced map `Γ(⊕_K O) ⟶ Γ(⊕_I O)` of `A`-modules. -/
-lemma exists_baseChangeFunctor_obj_iso (hqc : J.IsQuasiCompactObject U₀)
-    (H : SheafOfModules.{w} (ringSheaf J O)) (hH : H.IsPresentedByGlobalSections) :
+lemma exists_baseChangeFunctor_obj_iso (hqc : (CategoryTheory.GrothendieckTopology.IsQuasiCompactObject J U₀))
+    (H : SheafOfModules.{w} (ringSheaf J O)) (hH : (Stacks.SheafOfModules.IsPresentedByGlobalSections H)) :
     ∃ M : ModuleCat.{w} (baseRing O U₀), Nonempty ((baseChangeFunctor O hU₀).obj M ≅ H) := by
   obtain ⟨I, K, P, Q, ι, κ, ⟨hP⟩, ⟨hQ⟩, a, b, hab, ⟨hcok⟩⟩ := hH
   have hεP : IsIso ((baseChangeAdjunction O hU₀).counit.app P) :=
@@ -437,7 +437,7 @@ end FreeResolution
 omit [J.HasSheafCompose (forget₂ CommRingCat.{w} RingCat.{w})]
   [J.WEqualsLocallyBijective AddCommGrpCat.{w}] [HasWeakSheafify J AddCommGrpCat.{w}] in
 /-- A zero module is free, on the empty family. -/
-lemma isFree_of_isZero {F : SheafOfModules.{w} (ringSheaf J O)} (h : IsZero F) : F.IsFree :=
+lemma isFree_of_isZero {F : SheafOfModules.{w} (ringSheaf J O)} (h : IsZero F) : (Stacks.SheafOfModules.IsFree F) :=
   ⟨PEmpty, fun b => b.elim, ⟨Cofan.IsColimit.mk _ (fun s => h.to_ s.pt) (fun _ b => b.elim)
     (fun _ _ _ => h.eq_of_src _ _)⟩⟩
 
@@ -452,11 +452,11 @@ quasi-compact terminal object `U₀` every object of which is covered by objects
 of copies of `O`, and a quasi-isomorphism `F ⟶ H[0]`. This is the free resolution
 `O ⊗_A F_• ⟶ H` of the proof of Stacks 07B3. -/
 theorem exists_quasiIso_isFree_of_isPresentedByGlobalSections
-    (hqc : J.IsQuasiCompactObject U₀) (H : SheafOfModules.{w} (ringSheaf J O))
-    (hH : H.IsPresentedByGlobalSections) :
+    (hqc : (CategoryTheory.GrothendieckTopology.IsQuasiCompactObject J U₀)) (H : SheafOfModules.{w} (ringSheaf J O))
+    (hH : (Stacks.SheafOfModules.IsPresentedByGlobalSections H)) :
     ∃ (F : CochainComplex (SheafOfModules.{w} (ringSheaf J O)) ℤ)
       (π : F ⟶ (CochainComplex.singleFunctor _ 0).obj H),
-      F.IsStrictlyLE 0 ∧ QuasiIso π ∧ ∀ n, (F.X n).IsFree := by
+      F.IsStrictlyLE 0 ∧ QuasiIso π ∧ ∀ n, (Stacks.SheafOfModules.IsFree (F.X n)) := by
   obtain ⟨M, ⟨e⟩⟩ := exists_baseChangeFunctor_obj_iso O hU₀ hqc H hH
   have := baseChangeFunctor_preservesFiniteLimits O hU₀ 𝒰 hcov hflat
   let R := freeProjectiveResolution (baseRing O U₀) M

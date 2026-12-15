@@ -44,13 +44,15 @@ The statement for Situation 09RH,
 * [Stacks Project, Lemma 75.24.3 (Tag 09RJ)](https://stacks.math.columbia.edu/tag/09RJ)
 -/
 
+namespace Stacks
 attribute [local instance 10000] AlgebraicGeometry.Space.modules_abelian
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.Opposite
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
@@ -60,8 +62,8 @@ namespace RelativeDescentSituation
 
 attribute [local instance] isDirected_laterIndex
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
-  {hZ : B.Contains (⊤_ Scheme.{u})} {I : Type u} [Preorder I] [IsDirected I (· ≤ ·)]
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
+  {hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u})} {I : Type u} [Preorder I] [IsDirected I (· ≤ ·)]
   (D : RelativeDescentSituation B S hS hZ I)
 
 /-! ### The system of base changes of Situation 0DKU -/
@@ -71,7 +73,7 @@ base changes `X_i = X₀ ×_{Y_0} Y_i` at the later stages, its structure morphi
 `X_i ⟶ X₀`, its transition morphisms the `f_{ji}`, and its vertex the base change
 `X = X₀ ×_{Y_0} Y` at the limit with the projections `f_i : X ⟶ X_i`. -/
 def sourceLimitSystem :
-    PullbackData.LimitSystem (A := AlgebraicSpaces B S hS) D.initialSource D.LaterIndex where
+    CategoryTheory.PullbackData.LimitSystem (A := AlgebraicSpaces B S hS) D.initialSource D.LaterIndex where
   stage := D.stageSource
   toBase := D.stageToInitial
   transition h := D.sourceTransition h
@@ -147,7 +149,7 @@ theorem isColim_sourceLimitSystem_of_pseudoCoherent (hI : Cardinal.mk I < B.cuto
   obtain ⟨hsurj, hinj⟩ :=
     homDescentOfPseudoCoherent_proved I D (D.isSchemeLimit_of_size hI) K₀ L₀ hK hL hTor
   refine ⟨fun i j h s =>
-    PullbackData.LimitSystem.projHom_trans
+    CategoryTheory.PullbackData.LimitSystem.projHom_trans
       (smallEtaleDerivedPullbackData_isCoherent B S hS) K₀ L₀ h s, fun t => ?_,
     fun i s s' hss => ?_⟩
   · obtain ⟨i, φ, hφ⟩ := hsurj t
@@ -175,8 +177,8 @@ end RelativeDescentSituation
 
 namespace DescentSituation
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
-  {hZ : B.Contains (⊤_ Scheme.{u})} {I : Type u} [Preorder I] [IsDirected I (· ≤ ·)]
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
+  {hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u})} {I : Type u} [Preorder I] [IsDirected I (· ≤ ·)]
   (D : DescentSituation B S hS hZ I)
 
 /-- **The system of stages of Situation 09RH over its chosen stage is the system of base changes
@@ -203,3 +205,4 @@ end DescentSituation
 end AlgebraicGeometry.Space
 
 end
+end Stacks

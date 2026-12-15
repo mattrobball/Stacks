@@ -62,14 +62,16 @@ values on the summands and a product of surjections of sets is surjective.
 * [Stacks Project, Tag 000R](https://stacks.math.columbia.edu/tag/000R)
 -/
 
+namespace Stacks
 @[expose] public section
 
 universe u
 
-open CategoryTheory CategoryTheory.Limits Opposite Simplicial
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite Simplicial
 open Stacks.CategoryTheory.Hypercovering
 
 namespace AlgebraicGeometry.ProEtale
+open scoped _root_.AlgebraicGeometry
 
 variable (B : BigProetaleSite.{u})
 
@@ -107,7 +109,7 @@ section Slice
 variable {U : B.Scheme} {I : Type*} [Finite I] (A : I → Over U)
 
 /-- The underlying schemes of a family of objects of a slice of a chosen big pro-étale site. -/
-private def sliceLeft (i : I) : Scheme.{u} := B.inclusion.obj (A i).left
+private def sliceLeft (i : I) : AlgebraicGeometry.Scheme.{u} := B.inclusion.obj (A i).left
 
 /-- The underlying scheme of a finite disjoint union in a slice, as a coproduct of schemes. -/
 private noncomputable def sliceSigmaIso :
@@ -164,16 +166,16 @@ theorem bot_mem_topology_of_factors {i j : I} (hij : i ≠ j) (Z : B.Scheme)
   rw [← Sieve.generate_bot]
   apply Precoverage.generate_mem_toGrothendieck
   rw [B.precoverage_eq_comap, Precoverage.mem_comap_iff, Presieve.map_bot]
-  exact Scheme.bot_mem_propQCPrecoverage (P := @WeaklyEtale) _
+  exact AlgebraicGeometry.Scheme.bot_mem_propQCPrecoverage (P := @AlgebraicGeometry.WeaklyEtale) _
 
 /-- **A finite disjoint union of weakly contractible objects of a slice is weakly
 contractible.** -/
 theorem isWeaklyContractible_sigma
-    (hA : ∀ i, B.topology.IsWeaklyContractible (A i).left) :
-    B.topology.IsWeaklyContractible ((∐ A : Over U)).left :=
-  B.topology.isWeaklyContractible_of_disjointCover (fun i ↦ (A i).left)
+    (hA : ∀ i, (CategoryTheory.GrothendieckTopology.IsWeaklyContractible B.topology (A i).left)) :
+    (CategoryTheory.GrothendieckTopology.IsWeaklyContractible B.topology ((∐ A : Over U)).left) :=
+  (CategoryTheory.GrothendieckTopology.isWeaklyContractible_of_disjointCover B.topology (fun i ↦ (A i).left)
     (fun i ↦ (Sigma.ι A i).left) (ofArrows_sigmaι_mem_topology B A) (mono_sigmaι_left B A)
-    (fun _ _ hij ↦ bot_mem_topology_of_factors B A hij) hA
+    (fun _ _ hij ↦ bot_mem_topology_of_factors B A hij) hA)
 
 end Slice
 
@@ -202,7 +204,7 @@ theorem exists_singleton_weaklyContractible_hypercovering_unconditional (U : B.S
       IsHypercovering B.topology.toPretopology K ∧
         ∀ n : ℕ, ∃ i : (K.obj (op ⦋n⦌)).I,
           (∀ j : (K.obj (op ⦋n⦌)).I, j = i) ∧
-            B.topology.IsWeaklyContractible ((K.obj (op ⦋n⦌)).obj i).left ∧
+            (CategoryTheory.GrothendieckTopology.IsWeaklyContractible B.topology ((K.obj (op ⦋n⦌)).obj i).left) ∧
             Presieve.singleton ((K.obj (op ⦋n⦌)).obj i).hom ∈
               B.topology.toPretopology U := by
   refine exists_singleton_weaklyContractible_hypercovering_finiteDisjointUnions
@@ -233,7 +235,7 @@ theorem exists_singleton_weaklyContractible_hypercovering (U : B.Scheme)
       IsHypercovering B.topology.toPretopology K ∧
         ∀ n : ℕ, ∃ i : (K.obj (op ⦋n⦌)).I,
           (∀ j : (K.obj (op ⦋n⦌)).I, j = i) ∧
-            B.topology.IsWeaklyContractible ((K.obj (op ⦋n⦌)).obj i).left ∧
+            (CategoryTheory.GrothendieckTopology.IsWeaklyContractible B.topology ((K.obj (op ⦋n⦌)).obj i).left) ∧
             Presieve.singleton ((K.obj (op ⦋n⦌)).obj i).hom ∈
               B.topology.toPretopology U :=
   exists_singleton_weaklyContractible_hypercovering_unconditional B U
@@ -241,3 +243,4 @@ theorem exists_singleton_weaklyContractible_hypercovering (U : B.Scheme)
 end AlgebraicGeometry.ProEtale
 
 end
+end Stacks

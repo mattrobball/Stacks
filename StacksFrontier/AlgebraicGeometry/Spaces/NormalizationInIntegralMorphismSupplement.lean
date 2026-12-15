@@ -20,15 +20,17 @@ canonically isomorphic to `Y` over `X`.
   with `f` gives the normalization morphism.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory Opposite
+open _root_.CategoryTheory Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     (E : AffineAlgebraAntiEquivalence B S hS) {X Y : AlgebraicSpaces B S hS}
 
 /-- For an integral morphism `f : Y ⟶ X` of algebraic spaces, the normalization `X' ⟶ X` of `X`
@@ -84,3 +86,4 @@ theorem normalizationInIsoOfIsIntegralHom_w' (f : Y ⟶ X) (hf : IsIntegralHom B
 end AlgebraicGeometry.Space
 
 end
+end Stacks

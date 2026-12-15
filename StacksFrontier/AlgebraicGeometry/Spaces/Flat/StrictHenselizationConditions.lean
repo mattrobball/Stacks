@@ -55,15 +55,17 @@ relative assassin is the relative weak assassin of Stacks 0CV0, as in Stacks 0CV
 * [Stacks Project, Tag 04KF](https://stacks.math.columbia.edu/tag/04KF)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
   {Y : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (hY : IsAlgebraicSpace B S hS Y)
   (ybar : GeometricPoint B S hS Y)
 
@@ -83,12 +85,12 @@ def strictHenselizationNbhd : SmallEtaleNeighborhood ybar :=
   Classical.choice (nonempty_smallEtaleNeighborhood hY ybar)
 
 /-- The scheme of the chosen chart. -/
-abbrev strictHenselizationChart : Scheme.{u} :=
+abbrev strictHenselizationChart : AlgebraicGeometry.Scheme.{u} :=
   neighborhoodChartScheme (strictHenselizationNbhd hY ybar)
 
 /-- The geometric point of the chosen chart induced by `ȳ`. -/
 abbrev strictHenselizationChartPoint :
-    _root_.AlgebraicGeometry.GeometricPoint (strictHenselizationChart hY ybar) :=
+    AlgebraicGeometry.GeometricPoint (strictHenselizationChart hY ybar) :=
   chartGeometricPoint (strictHenselizationNbhd hY ybar)
 
 /-- An auxiliary big étale site containing the chosen chart. -/
@@ -104,8 +106,8 @@ theorem contains_strictHenselizationSite :
 
 /-- The scheme `Y^{sh}`: the strict henselization of the chosen chart at the induced geometric
 point, in the sense of Stacks 03PS. -/
-abbrev strictHenselizationScheme : Scheme.{u} :=
-  _root_.AlgebraicGeometry.strictHenselization (strictHenselizationSite hY ybar)
+abbrev strictHenselizationScheme : AlgebraicGeometry.Scheme.{u} :=
+  AlgebraicGeometry.strictHenselization (strictHenselizationSite hY ybar)
     (strictHenselizationChart hY ybar) (contains_strictHenselizationSite hY ybar)
     (strictHenselizationChartPoint hY ybar)
 
@@ -118,7 +120,7 @@ theorem contains_strictHenselizationScheme : B.Contains (strictHenselizationSche
 /-- The canonical morphism of schemes `Y^{sh} ⟶ V` to the chosen chart. -/
 abbrev strictHenselizationSchemeToChart :
     strictHenselizationScheme hY ybar ⟶ strictHenselizationChart hY ybar :=
-  _root_.AlgebraicGeometry.strictHenselizationToBase (strictHenselizationSite hY ybar)
+  strictHenselizationToBase (strictHenselizationSite hY ybar)
     (strictHenselizationChart hY ybar) (contains_strictHenselizationSite hY ybar)
     (strictHenselizationChartPoint hY ybar)
 
@@ -175,14 +177,14 @@ def HasImpurityOverStrictHenselization : Prop :=
 /-- **Stacks 0CVB, condition (2)**, corrected as recorded in the module docstring: some point of
 `Ass_{X^{sh}/Y^{sh}}(ℱ^{sh})` does not specialize to a point of the closed fibre `X_ȳ`. -/
 def HasRelativeAssociatedPointAvoidingClosedFibre : Prop :=
-  ∃ ξ : points B S hS (pullback (strictHenselizationToSpace P.hY ybar) P.f),
+  ∃ ξ : points B S hS (Limits.pullback (strictHenselizationToSpace P.hY ybar) P.f),
     IsRelativeWeaklyAssociatedPoint B S hS
         (P.baseChangeToBase (strictHenselizationObj P.hY ybar)
           (strictHenselizationToSpace P.hY ybar))
         (P.baseChangeModule (strictHenselizationObj P.hY ybar)
           (strictHenselizationToSpace P.hY ybar)) ξ ∧
       strictHenselizationClosedPoint P.hY ybar ∉
-        pointsMap B S hS (pullback (strictHenselizationToSpace P.hY ybar) P.f)
+        pointsMap B S hS (Limits.pullback (strictHenselizationToSpace P.hY ybar) P.f)
           (pullback.fst (strictHenselizationToSpace P.hY ybar) P.f) '' closure {ξ}
 
 /-- **Stacks 0CVB, condition (3).** There is an impurity `(T ⟶ Y, t' ⤳ t, ξ)` of `ℱ` above `y`
@@ -220,3 +222,4 @@ theorem hasImpurityQuasiFiniteAtPoint_of_hasImpurityOverEtaleNeighborhood
 end AlgebraicGeometry.Space
 
 end
+end Stacks

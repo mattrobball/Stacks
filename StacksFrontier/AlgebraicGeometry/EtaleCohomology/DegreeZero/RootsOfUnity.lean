@@ -44,13 +44,15 @@ unnecessary here.
 * [Stacks Project, Tag 03RR](https://stacks.math.columbia.edu/tag/03RR)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u w
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- Over an algebraically closed field, a root of unity in a domain algebra is the image of
 a root of unity of the field: the polynomial `X ^ n - 1` splits, so one of its linear factors
@@ -86,7 +88,7 @@ def rootsOfUnityPowerKernelEquiv (A : Type u) [CommGroup A] (n : ℕ) :
 roots of unity in global functions on the base: evaluation at the final object preserves the
 kernel defining the sheaf. -/
 noncomputable def rootsSheafSectionsEquiv
-    (B : BigEtaleSite.{u}) (X : Scheme.{u}) (hX : B.Contains X) (n : ℕ)
+    (B : BigEtaleSite.{u}) (X : AlgebraicGeometry.Scheme.{u}) (hX : B.Contains X) (n : ℕ)
     [HasSheafify (SmallEtale.topology B X hX) AddCommGrpCat.{u}] :
     (rootsOfUnitySheaf (SmallEtale.topology B X hX)
       (SmallEtale.toScheme B X hX)
@@ -113,15 +115,15 @@ noncomputable def rootsSheafSectionsEquiv
   have eK : E.obj K ≅
       AddCommGrpCat.of
         (AddMonoidHom.ker (n • (AddMonoidHom.id
-          (Additive ((Scheme.Γ.obj (Opposite.op X))ˣ))))) := e
+          (Additive ((AlgebraicGeometry.Scheme.Γ.obj (Opposite.op X))ˣ))))) := e
   change E.obj K ≃ _
   exact (CategoryTheory.Iso.addCommGroupIsoToAddEquiv eK).toEquiv.trans <|
-    rootsOfUnityPowerKernelEquiv (Scheme.Γ.obj (Opposite.op X))ˣ n
+    rootsOfUnityPowerKernelEquiv (AlgebraicGeometry.Scheme.Γ.obj (Opposite.op X))ˣ n
 
 /-- The identification of sections of the roots-of-unity sheaf is given by the inclusion of
 the kernel into the sheaf of units. -/
 theorem rootsSheafSectionsEquiv_val
-    (B : BigEtaleSite.{u}) (X : Scheme.{u}) (hX : B.Contains X) (n : ℕ)
+    (B : BigEtaleSite.{u}) (X : AlgebraicGeometry.Scheme.{u}) (hX : B.Contains X) (n : ℕ)
     [HasSheafify (SmallEtale.topology B X hX) AddCommGrpCat.{u}]
     (z : (rootsOfUnitySheaf (SmallEtale.topology B X hX)
       (SmallEtale.toScheme B X hX)
@@ -171,7 +173,7 @@ theorem rootsSheafSectionsEquiv_val
 /-- The canonical degree-zero comparison, from evaluation at the final étale object
 and the kernel description of the roots-of-unity sheaf. -/
 noncomputable def etaleH0EquivRootsOfUnitySections
-    (B : BigEtaleSite.{u}) (X : Scheme.{u}) (hX : B.Contains X)
+    (B : BigEtaleSite.{u}) (X : AlgebraicGeometry.Scheme.{u}) (hX : B.Contains X)
     (n : ℕ)
     [HasSheafify (SmallEtale.topology B X hX) AddCommGrpCat.{u}]
     [HasExt.{w} (Sheaf (SmallEtale.topology B X hX) AddCommGrpCat.{u})] :
@@ -187,7 +189,7 @@ noncomputable def etaleH0EquivRootsOfUnitySections
 étale object, followed by the inclusion of the kernel into the units sheaf. -/
 @[stacks 03RR "degree_zero"]
 theorem etaleH0EquivRootsOfUnitySections_val
-    (B : BigEtaleSite.{u}) (X : Scheme.{u}) (hX : B.Contains X)
+    (B : BigEtaleSite.{u}) (X : AlgebraicGeometry.Scheme.{u}) (hX : B.Contains X)
     (n : ℕ)
     [HasSheafify (SmallEtale.topology B X hX) AddCommGrpCat.{u}]
     [HasExt.{w} (Sheaf (SmallEtale.topology B X hX) AddCommGrpCat.{u})]
@@ -212,11 +214,11 @@ theorem etaleH0EquivRootsOfUnitySections_val
 /-- Pullback of a constant root followed by the degree-zero comparison. -/
 noncomputable def baseRootsToEtaleH0
     (B : BigEtaleSite.{u}) (k : Type u) [Field k]
-    (X : Scheme.{u}) (hX : B.Contains X) (f : X ⟶ Spec (.of k)) (n : ℕ)
+    (X : AlgebraicGeometry.Scheme.{u}) (hX : B.Contains X) (f : X ⟶ AlgebraicGeometry.Spec (.of k)) (n : ℕ)
     [HasSheafify (SmallEtale.topology B X hX) AddCommGrpCat.{u}]
     [HasExt.{w} (Sheaf (SmallEtale.topology B X hX) AddCommGrpCat.{u})] :
     (rootsOfUnitySections n).obj
-      (Opposite.op (Spec (.of k))) →
+      (Opposite.op (AlgebraicGeometry.Spec (.of k))) →
       Sheaf.H.{w, u}
         (rootsOfUnitySheaf (SmallEtale.topology B X hX)
           (SmallEtale.toScheme B X hX)
@@ -229,38 +231,38 @@ closed field are precisely the constants. -/
 @[stacks 03RR "degree_zero"]
 theorem rootsOfUnitySections_bijective_of_isIntegral
     (k : Type u) [Field k] [IsAlgClosed k]
-    {X : Scheme.{u}} [IsIntegral X] (f : X ⟶ Spec (.of k))
+    {X : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsIntegral X] (f : X ⟶ AlgebraicGeometry.Spec (.of k))
     (n : ℕ) (hn : 0 < n) :
     Function.Bijective
       ((rootsOfUnitySections n).map f.op) := by
-  have : IsDomain (Scheme.Γ.obj (Opposite.op X)) := inferInstanceAs (IsDomain Γ(X, ⊤))
-  let φ : k →+* Scheme.Γ.obj (Opposite.op X) :=
-    ((Scheme.ΓSpecIso (.of k)).inv ≫ Scheme.Γ.map f.op).hom
-  let : Algebra k (Scheme.Γ.obj (Opposite.op X)) := φ.toAlgebra
+  have : IsDomain (AlgebraicGeometry.Scheme.Γ.obj (Opposite.op X)) := inferInstanceAs (IsDomain Γ(X, ⊤))
+  let φ : k →+* AlgebraicGeometry.Scheme.Γ.obj (Opposite.op X) :=
+    ((AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).inv ≫ AlgebraicGeometry.Scheme.Γ.map f.op).hom
+  let : Algebra k (AlgebraicGeometry.Scheme.Γ.obj (Opposite.op X)) := φ.toAlgebra
   have hφ : Function.Injective φ := RingHom.injective φ
-  have hΓ : Function.Injective (Scheme.ΓSpecIso (.of k)).hom.hom :=
-    (ConcreteCategory.bijective_of_isIso (Scheme.ΓSpecIso (.of k)).hom).injective
-  have hfactor (z : Scheme.Γ.obj (Opposite.op (Spec (.of k)))) :
-      φ ((Scheme.ΓSpecIso (.of k)).hom.hom z) = (Scheme.Γ.map f.op).hom z := by
-    have hz : (Scheme.ΓSpecIso (.of k)).inv.hom
-        ((Scheme.ΓSpecIso (.of k)).hom.hom z) = z :=
-      congrArg (fun g : CommRingCat.Hom _ _ => g.hom z) (Scheme.ΓSpecIso (.of k)).hom_inv_id
-    change (Scheme.Γ.map f.op).hom
-        ((Scheme.ΓSpecIso (.of k)).inv.hom ((Scheme.ΓSpecIso (.of k)).hom.hom z)) = _
-    exact congrArg (Scheme.Γ.map f.op).hom hz
-  have hψ : Function.Injective (Scheme.Γ.map f.op).hom := fun a b hab =>
+  have hΓ : Function.Injective (AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).hom.hom :=
+    (ConcreteCategory.bijective_of_isIso (AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).hom).injective
+  have hfactor (z : AlgebraicGeometry.Scheme.Γ.obj (Opposite.op (AlgebraicGeometry.Spec (.of k)))) :
+      φ ((AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).hom.hom z) = (AlgebraicGeometry.Scheme.Γ.map f.op).hom z := by
+    have hz : (AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).inv.hom
+        ((AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).hom.hom z) = z :=
+      congrArg (fun g : CommRingCat.Hom _ _ => g.hom z) (AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).hom_inv_id
+    change (AlgebraicGeometry.Scheme.Γ.map f.op).hom
+        ((AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).inv.hom ((AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).hom.hom z)) = _
+    exact congrArg (AlgebraicGeometry.Scheme.Γ.map f.op).hom hz
+  have hψ : Function.Injective (AlgebraicGeometry.Scheme.Γ.map f.op).hom := fun a b hab =>
     hΓ (hφ (by rwa [hfactor, hfactor]))
   refine ⟨fun a b hab => Subtype.ext (Units.map_injective hψ (congrArg Subtype.val hab)), ?_⟩
   rintro ⟨x, hx⟩
   have hxpow : x.val ^ n = 1 := congrArg Units.val hx
   obtain ⟨a, ha⟩ : ∃ a : k, φ a = x.val :=
-    exists_algebraMap_eq_of_pow_eq_one k (Scheme.Γ.obj (Opposite.op X)) x.val n hn hxpow
+    exists_algebraMap_eq_of_pow_eq_one k (AlgebraicGeometry.Scheme.Γ.obj (Opposite.op X)) x.val n hn hxpow
   have hapow : a ^ n = 1 := hφ (by rw [map_pow, ha, hxpow, map_one])
-  let y : (Scheme.Γ.obj (Opposite.op (Spec (.of k))))ˣ :=
-    Units.map (Scheme.ΓSpecIso (.of k)).inv.hom.toMonoidHom (Units.ofPowEqOne a n hapow hn.ne')
+  let y : (AlgebraicGeometry.Scheme.Γ.obj (Opposite.op (AlgebraicGeometry.Spec (.of k))))ˣ :=
+    Units.map (AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).inv.hom.toMonoidHom (Units.ofPowEqOne a n hapow hn.ne')
   have hypow : y ^ n = 1 := by
     apply Units.ext
-    change ((Scheme.ΓSpecIso (.of k)).inv.hom a) ^ n = 1
+    change ((AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).inv.hom a) ^ n = 1
     rw [← map_pow, hapow, map_one]
   exact ⟨⟨y, hypow⟩, Subtype.ext (Units.ext ha)⟩
 
@@ -269,8 +271,8 @@ cohomology is bijective over an algebraically closed field. -/
 @[stacks 03RR "degree_zero"]
 theorem baseRootsToEtaleH0_bijective_of_isIntegral
     (B : BigEtaleSite.{u}) (k : Type u) [Field k] [IsAlgClosed k]
-    (X : Scheme.{u}) [IsIntegral X] (hX : B.Contains X)
-    (f : X ⟶ Spec (.of k)) (n : ℕ) (hn : 0 < n)
+    (X : AlgebraicGeometry.Scheme.{u}) [AlgebraicGeometry.IsIntegral X] (hX : B.Contains X)
+    (f : X ⟶ AlgebraicGeometry.Spec (.of k)) (n : ℕ) (hn : 0 < n)
     [HasSheafify (SmallEtale.topology B X hX) AddCommGrpCat.{u}]
     [HasExt.{w} (Sheaf (SmallEtale.topology B X hX) AddCommGrpCat.{u})] :
     Function.Bijective (baseRootsToEtaleH0 B k X hX f n) :=
@@ -280,3 +282,4 @@ theorem baseRootsToEtaleH0_bijective_of_isIntegral
 end AlgebraicGeometry
 
 end
+end Stacks

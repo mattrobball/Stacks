@@ -38,13 +38,15 @@ of the cocycle `T f : T M ⟶ T Iⁱ` of the injective resolution `T Iᐧ`.
 * [Stacks Project, Tag 0709](https://stacks.math.columbia.edu/tag/0709)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Abelian
+open _root_.CategoryTheory _root_.CategoryTheory.Limits CategoryTheory.Abelian
 
 universe w u v t s
 
 namespace Module
+open scoped _root_.Module
 
 variable {A : Type u} [CommRing A] {C : Type t} [Category.{s} C] [Abelian C]
   (T : ModuleCat.{v} A ⥤ C) [T.Additive]
@@ -109,6 +111,7 @@ end Resolution
 end Module
 
 namespace CategoryTheory.InjectiveResolution
+open scoped _root_.CategoryTheory.InjectiveResolution
 
 variable {C : Type*} [Category* C] [Abelian C] [HasExt.{w} C] {X Y : C} (R : InjectiveResolution Y)
 
@@ -117,7 +120,7 @@ lemma extMk_zero_eq_zero_iff (f : X ⟶ R.cocomplex.X 0) (hf : f ≫ R.cocomplex
     R.extMk f 1 rfl hf = 0 ↔ f = 0 := by
   refine ⟨fun h ↦ ?_, fun h ↦ by subst h; exact R.extMk_zero 1 rfl⟩
   simp only [← R.extEquivCohomologyClass.apply_eq_iff_eq,
-    extEquivCohomologyClass_extMk, extEquivCohomologyClass_zero,
+    InjectiveResolution.extEquivCohomologyClass_extMk, InjectiveResolution.extEquivCohomologyClass_zero,
     CochainComplex.HomComplex.CohomologyClass.mk_eq_zero_iff] at h
   rw [CochainComplex.HomComplex.Cocycle.fromSingleMk_mem_coboundaries_iff _ _ _ _ _ (-1)
     (by simp)] at h
@@ -130,6 +133,7 @@ lemma extMk_zero_eq_zero_iff (f : X ⟶ R.cocomplex.X 0) (hf : f ≫ R.cocomplex
 end CategoryTheory.InjectiveResolution
 
 namespace Module
+open scoped _root_.Module
 
 variable {A : Type u} [CommRing A] {C : Type t} [Category.{s} C] [Abelian C]
   (T : ModuleCat.{v} A ⥤ C) [T.Additive]
@@ -232,7 +236,7 @@ lemma cyclesToExt_eq_zero_iff (n : ℕ) (f : LinearMap.ker ((homComplex M I).d n
   rw [cyclesToExt_apply]
   cases n with
   | zero =>
-    refine (InjectiveResolution.extMk_zero_eq_zero_iff _ _ _).trans ?_
+    refine (CategoryTheory.InjectiveResolution.extMk_zero_eq_zero_iff _ _ _).trans ?_
     have hd : (homComplex M I).d (0 - 1) 0 = 0 := HomologicalComplex.shape _ _ _ (by decide)
     constructor
     · intro h
@@ -600,3 +604,4 @@ end PureExt
 end Module
 
 end
+end Stacks

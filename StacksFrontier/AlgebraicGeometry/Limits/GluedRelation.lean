@@ -34,6 +34,7 @@ are.
 * [Stacks Project, Tag 01JA](https://stacks.math.columbia.edu/tag/01JA)
 -/
 
+namespace Stacks
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits
@@ -72,8 +73,9 @@ theorem isEquivalenceRelation_of_equivalence {C : Type*} [Category* C] [HasPullb
 end CategoryTheory
 
 namespace AlgebraicGeometry.GluedRelation
+open scoped _root_.AlgebraicGeometry
 
-variable {V W Q : Scheme.{u}} (ι : W ⟶ V) [IsOpenImmersion ι] (δ : W ⟶ Q) [IsOpenImmersion δ]
+variable {V W Q : AlgebraicGeometry.Scheme.{u}} (ι : W ⟶ V) [AlgebraicGeometry.IsOpenImmersion ι] (δ : W ⟶ Q) [AlgebraicGeometry.IsOpenImmersion δ]
   (p₁ p₂ : Q ⟶ W) (h₁ : δ ≫ p₁ = 𝟙 W) (h₂ : δ ≫ p₂ = 𝟙 W)
 
 /-- The first map of the glued relation: the identity on `V` and `p₁` followed by `ι` on `Q`. -/
@@ -101,15 +103,15 @@ theorem inl_snd : pushout.inl ι δ ≫ snd ι δ p₂ h₂ = 𝟙 V := pushout.
 theorem inr_snd : pushout.inr ι δ ≫ snd ι δ p₂ h₂ = p₂ ≫ ι := pushout.inr_desc _ _ _
 
 /-- The inclusion of `V` into the glued scheme is an open immersion. -/
-instance : IsOpenImmersion (pushout.inl ι δ) :=
+instance : AlgebraicGeometry.IsOpenImmersion (pushout.inl ι δ) :=
   isOpenImmersion_inl_of_isPushout (IsPushout.of_hasPushout ι δ)
 
 /-- The inclusion of `Q` into the glued scheme is an open immersion. -/
-instance : IsOpenImmersion (pushout.inr ι δ) :=
+instance : AlgebraicGeometry.IsOpenImmersion (pushout.inr ι δ) :=
   isOpenImmersion_inr_of_isPushout (IsPushout.of_hasPushout ι δ)
 
 /-- Every point of the glued scheme lies on one of the two charts. -/
-theorem mem_range_inl_or_inr (z : (pushout ι δ : Scheme.{u})) :
+theorem mem_range_inl_or_inr (z : (pushout ι δ : AlgebraicGeometry.Scheme.{u})) :
     z ∈ Set.range (pushout.inl ι δ) ∨ z ∈ Set.range (pushout.inr ι δ) :=
   exists_eq_of_isPushout_of_isOpenImmersion (IsPushout.of_hasPushout ι δ) z
 
@@ -117,39 +119,39 @@ theorem mem_range_inl_or_inr (z : (pushout ι δ : Scheme.{u})) :
 theorem exists_of_inl_eq_inr {v : V} {q : Q} (h : pushout.inl ι δ v = pushout.inr ι δ q) :
     ∃ w : W, ι w = v ∧ δ w = q := by
   have hpb := isPullback_of_isPushout_of_isOpenImmersion (IsPushout.of_hasPushout ι δ)
-  obtain ⟨z, hz₁, hz₂⟩ := Scheme.Pullback.exists_preimage_pullback v q h
+  obtain ⟨z, hz₁, hz₂⟩ := AlgebraicGeometry.Scheme.Pullback.exists_preimage_pullback v q h
   refine ⟨hpb.isoPullback.inv z, ?_, ?_⟩
-  · rw [← Scheme.Hom.comp_apply, hpb.isoPullback_inv_fst, hz₁]
-  · rw [← Scheme.Hom.comp_apply, hpb.isoPullback_inv_snd, hz₂]
+  · rw [← AlgebraicGeometry.Scheme.Hom.comp_apply, hpb.isoPullback_inv_fst, hz₁]
+  · rw [← AlgebraicGeometry.Scheme.Hom.comp_apply, hpb.isoPullback_inv_snd, hz₂]
 
 /-- A morphism into the glued scheme which lands on the first chart has equal composites with
 the two maps of the relation. -/
-theorem fst_eq_snd_of_range_subset {T : Scheme.{u}} (r : T ⟶ pushout ι δ)
+theorem fst_eq_snd_of_range_subset {T : AlgebraicGeometry.Scheme.{u}} (r : T ⟶ pushout ι δ)
     (hr : Set.range r ⊆ Set.range (pushout.inl ι δ)) :
     r ≫ fst ι δ p₁ h₁ = r ≫ snd ι δ p₂ h₂ := by
-  rw [← IsOpenImmersion.lift_fac (pushout.inl ι δ) r hr, Category.assoc, Category.assoc,
+  rw [← AlgebraicGeometry.IsOpenImmersion.lift_fac (pushout.inl ι δ) r hr, Category.assoc, Category.assoc,
     inl_fst, inl_snd]
 
 /-- A morphism whose points over an open `U` all land in the range of an open immersion `c`
 factors over `U` through `c`. -/
-private theorem exists_comp_eq_of_forall_mem {X Y Z : Scheme.{u}} (c : X ⟶ Z) [IsOpenImmersion c]
+private theorem exists_comp_eq_of_forall_mem {X Y Z : AlgebraicGeometry.Scheme.{u}} (c : X ⟶ Z) [AlgebraicGeometry.IsOpenImmersion c]
     (r : Y ⟶ Z) (U : Y.Opens) (hU : ∀ y ∈ U, r y ∈ c.opensRange) :
     ∃ a : U.toScheme ⟶ X, U.ι ≫ r = a ≫ c :=
-  ⟨IsOpenImmersion.lift c _ (by rintro _ ⟨y, rfl⟩; exact hU _ y.property),
-    (IsOpenImmersion.lift_fac _ _ _).symm⟩
+  ⟨AlgebraicGeometry.IsOpenImmersion.lift c _ (by rintro _ ⟨y, rfl⟩; exact hU _ y.property),
+    (AlgebraicGeometry.IsOpenImmersion.lift_fac _ _ _).symm⟩
 
 variable {p₁ p₂ h₁ h₂}
 
 /-- **The two maps of the glued relation are jointly monic**, provided `p₁` and `p₂` are. -/
 theorem hom_ext
-    (hQ : ∀ {T : Scheme.{u}} (σ τ : T ⟶ Q), σ ≫ p₁ = τ ≫ p₁ → σ ≫ p₂ = τ ≫ p₂ → σ = τ)
-    {T : Scheme.{u}} (r₁ r₂ : T ⟶ pushout ι δ)
+    (hQ : ∀ {T : AlgebraicGeometry.Scheme.{u}} (σ τ : T ⟶ Q), σ ≫ p₁ = τ ≫ p₁ → σ ≫ p₂ = τ ≫ p₂ → σ = τ)
+    {T : AlgebraicGeometry.Scheme.{u}} (r₁ r₂ : T ⟶ pushout ι δ)
     (e₁ : r₁ ≫ fst ι δ p₁ h₁ = r₂ ≫ fst ι δ p₁ h₁)
     (e₂ : r₁ ≫ snd ι δ p₂ h₂ = r₂ ≫ snd ι δ p₂ h₂) : r₁ = r₂ := by
   classical
   let A := (pushout.inl ι δ).opensRange
   let Bq := (pushout.inr ι δ).opensRange
-  have glue : ∀ {C : Scheme.{u}} (c : C ⟶ pushout ι δ) [IsOpenImmersion c],
+  have glue : ∀ {C : AlgebraicGeometry.Scheme.{u}} (c : C ⟶ pushout ι δ) [AlgebraicGeometry.IsOpenImmersion c],
       (∀ {U : T.Opens} (a b : U.toScheme ⟶ C), U.ι ≫ r₁ = a ≫ c → U.ι ≫ r₂ = b ≫ c → a = b) →
       ∀ x, r₁ x ∈ c.opensRange → r₂ x ∈ c.opensRange →
         ∃ U : T.Opens, x ∈ U ∧ U.ι ≫ r₁ = U.ι ≫ r₂ := by
@@ -173,13 +175,13 @@ theorem hom_ext
       ∀ x, s₁ x ∈ A → s₂ x ∈ Bq → s₁ x ∈ Bq := by
     intro s₁ s₂ e x ⟨v, hv⟩ ⟨q, hq⟩
     have h : (s₁ ≫ fst ι δ p₁ h₁) x = (s₂ ≫ fst ι δ p₁ h₁) x := by rw [e]
-    rw [Scheme.Hom.comp_apply, Scheme.Hom.comp_apply, ← hv, ← hq, ← Scheme.Hom.comp_apply,
-      ← Scheme.Hom.comp_apply, inl_fst, inr_fst] at h
+    rw [AlgebraicGeometry.Scheme.Hom.comp_apply, AlgebraicGeometry.Scheme.Hom.comp_apply, ← hv, ← hq, ← AlgebraicGeometry.Scheme.Hom.comp_apply,
+      ← AlgebraicGeometry.Scheme.Hom.comp_apply, inl_fst, inr_fst] at h
     change v = ι (p₁ q) at h
     refine ⟨δ (p₁ q), ?_⟩
-    rw [← hv, h, ← Scheme.Hom.comp_apply, ← Scheme.Hom.comp_apply, ← pushout.condition]
+    rw [← hv, h, ← AlgebraicGeometry.Scheme.Hom.comp_apply, ← AlgebraicGeometry.Scheme.Hom.comp_apply, ← pushout.condition]
     rfl
-  refine Scheme.hom_ext_of_forall r₁ r₂ fun x => ?_
+  refine AlgebraicGeometry.Scheme.hom_ext_of_forall r₁ r₂ fun x => ?_
   by_cases hA₁ : r₁ x ∈ A <;> by_cases hA₂ : r₂ x ∈ A
   · exact caseA x hA₁ hA₂
   · have hB₂ : r₂ x ∈ Bq := (mem_range_inl_or_inr ι δ (r₂ x)).resolve_left hA₂
@@ -192,8 +194,8 @@ theorem hom_ext
 /-- **Points of the glued relation exist as soon as they exist locally.** The two maps being
 jointly monic, local witnesses agree on overlaps and glue. -/
 theorem exists_of_forall_exists
-    (hQ : ∀ {T : Scheme.{u}} (σ τ : T ⟶ Q), σ ≫ p₁ = τ ≫ p₁ → σ ≫ p₂ = τ ≫ p₂ → σ = τ)
-    {T : Scheme.{u}} (x y : T ⟶ V)
+    (hQ : ∀ {T : AlgebraicGeometry.Scheme.{u}} (σ τ : T ⟶ Q), σ ≫ p₁ = τ ≫ p₁ → σ ≫ p₂ = τ ≫ p₂ → σ = τ)
+    {T : AlgebraicGeometry.Scheme.{u}} (x y : T ⟶ V)
     (H : ∀ t : T, ∃ U : T.Opens, t ∈ U ∧ ∃ r : U.toScheme ⟶ pushout ι δ,
       r ≫ fst ι δ p₁ h₁ = U.ι ≫ x ∧ r ≫ snd ι δ p₂ h₂ = U.ι ≫ y) :
     ∃ r : T ⟶ pushout ι δ, r ≫ fst ι δ p₁ h₁ = x ∧ r ≫ snd ι δ p₂ h₂ = y := by
@@ -201,7 +203,7 @@ theorem exists_of_forall_exists
   let 𝒰 : T.OpenCover := {
     I₀ := T, X i := U i, f i := (U i).ι,
     mem₀ := by
-      rw [Scheme.presieve₀_mem_precoverage_iff]
+      rw [AlgebraicGeometry.Scheme.presieve₀_mem_precoverage_iff]
       refine ⟨fun t ↦ ⟨t, by simpa using hU t⟩, inferInstance⟩ }
   have hcompat : ∀ a b, pullback.fst (𝒰.f a) (𝒰.f b) ≫ r a = pullback.snd _ _ ≫ r b := by
     intro a b
@@ -211,10 +213,10 @@ theorem exists_of_forall_exists
     · rw [Category.assoc, Category.assoc, hr₂, hr₂, ← Category.assoc, ← Category.assoc,
         pullback.condition]
   refine ⟨𝒰.glueMorphisms r hcompat, ?_, ?_⟩ <;> refine 𝒰.hom_ext _ _ fun a => ?_ <;>
-    rw [← Category.assoc, Scheme.Cover.ι_glueMorphisms] <;> first | exact hr₁ _ | exact hr₂ _
+    rw [← Category.assoc, AlgebraicGeometry.Scheme.Cover.ι_glueMorphisms] <;> first | exact hr₁ _ | exact hr₂ _
 
 /-- A morphism into the glued scheme factors, near any point, through one of the two charts. -/
-theorem exists_open_factor {T : Scheme.{u}} (r : T ⟶ pushout ι δ) (t : T) :
+theorem exists_open_factor {T : AlgebraicGeometry.Scheme.{u}} (r : T ⟶ pushout ι δ) (t : T) :
     ∃ U : T.Opens, t ∈ U ∧
       ((∃ v : U.toScheme ⟶ V, U.ι ≫ r = v ≫ pushout.inl ι δ) ∨
         (∃ q : U.toScheme ⟶ Q, U.ι ≫ r = q ≫ pushout.inr ι δ)) := by
@@ -229,23 +231,23 @@ theorem exists_open_factor {T : Scheme.{u}} (r : T ⟶ pushout ι δ) (t : T) :
 /-- **The glued relation is an equivalence relation on points**, provided `p₁, p₂` is one and is
 jointly monic. -/
 theorem equivalence
-    (hQ : ∀ {T : Scheme.{u}} (σ τ : T ⟶ Q), σ ≫ p₁ = τ ≫ p₁ → σ ≫ p₂ = τ ≫ p₂ → σ = τ)
-    (hQe : ∀ T : Scheme.{u},
-      Equivalence (fun x y : T ⟶ W => ∃ q : T ⟶ Q, q ≫ p₁ = x ∧ q ≫ p₂ = y))
-    (T : Scheme.{u}) :
-    Equivalence (fun x y : T ⟶ V => ∃ r : T ⟶ pushout ι δ,
+    (hQ : ∀ {T : AlgebraicGeometry.Scheme.{u}} (σ τ : T ⟶ Q), σ ≫ p₁ = τ ≫ p₁ → σ ≫ p₂ = τ ≫ p₂ → σ = τ)
+    (hQe : ∀ T : AlgebraicGeometry.Scheme.{u},
+      _root_.Equivalence (fun x y : T ⟶ W => ∃ q : T ⟶ Q, q ≫ p₁ = x ∧ q ≫ p₂ = y))
+    (T : AlgebraicGeometry.Scheme.{u}) :
+    _root_.Equivalence (fun x y : T ⟶ V => ∃ r : T ⟶ pushout ι δ,
       r ≫ fst ι δ p₁ h₁ = x ∧ r ≫ snd ι δ p₂ h₂ = y) := by
-  have cl₁ : ∀ {U : Scheme.{u}} (v : U ⟶ V), (v ≫ pushout.inl ι δ) ≫ fst ι δ p₁ h₁ = v := by
+  have cl₁ : ∀ {U : AlgebraicGeometry.Scheme.{u}} (v : U ⟶ V), (v ≫ pushout.inl ι δ) ≫ fst ι δ p₁ h₁ = v := by
     intro U v; rw [Category.assoc, inl_fst, Category.comp_id]
-  have cl₂ : ∀ {U : Scheme.{u}} (v : U ⟶ V), (v ≫ pushout.inl ι δ) ≫ snd ι δ p₂ h₂ = v := by
+  have cl₂ : ∀ {U : AlgebraicGeometry.Scheme.{u}} (v : U ⟶ V), (v ≫ pushout.inl ι δ) ≫ snd ι δ p₂ h₂ = v := by
     intro U v; rw [Category.assoc, inl_snd, Category.comp_id]
-  have cr₁ : ∀ {U : Scheme.{u}} (q : U ⟶ Q),
+  have cr₁ : ∀ {U : AlgebraicGeometry.Scheme.{u}} (q : U ⟶ Q),
       (q ≫ pushout.inr ι δ) ≫ fst ι δ p₁ h₁ = q ≫ p₁ ≫ ι := by
     intro U q; rw [Category.assoc, inr_fst]
-  have cr₂ : ∀ {U : Scheme.{u}} (q : U ⟶ Q),
+  have cr₂ : ∀ {U : AlgebraicGeometry.Scheme.{u}} (q : U ⟶ Q),
       (q ≫ pushout.inr ι δ) ≫ snd ι δ p₂ h₂ = q ≫ p₂ ≫ ι := by
     intro U q; rw [Category.assoc, inr_snd]
-  have res : ∀ {U : Scheme.{u}} (i : U ⟶ T) {r : T ⟶ pushout ι δ} {x : T ⟶ V}
+  have res : ∀ {U : AlgebraicGeometry.Scheme.{u}} (i : U ⟶ T) {r : T ⟶ pushout ι δ} {x : T ⟶ V}
       {m : pushout ι δ ⟶ V} (_ : r ≫ m = x), (i ≫ r) ≫ m = i ≫ x := by
     intro U i r x m h; rw [Category.assoc, h]
   constructor
@@ -276,8 +278,8 @@ theorem equivalence
     have hU2 : U ≤ U₂ := inf_le_right
     let i₁ := T.homOfLE hU1
     let i₂ := T.homOfLE hU2
-    have hι₁ : U.ι = i₁ ≫ U₁.ι := (Scheme.homOfLE_ι _ _).symm
-    have hι₂ : U.ι = i₂ ≫ U₂.ι := (Scheme.homOfLE_ι _ _).symm
+    have hι₁ : U.ι = i₁ ≫ U₁.ι := (AlgebraicGeometry.Scheme.homOfLE_ι _ _).symm
+    have hι₂ : U.ι = i₂ ≫ U₂.ι := (AlgebraicGeometry.Scheme.homOfLE_ι _ _).symm
     refine ⟨U, ⟨htU₁, htU₂⟩, ?_⟩
     rcases hU₁ with ⟨v, hv⟩ | ⟨q₁, hq₁⟩
     · have hv' : U.ι ≫ r₁ = (i₁ ≫ v) ≫ pushout.inl ι δ := by
@@ -317,13 +319,13 @@ theorem iSup_opensRange : (pushout.inl ι δ).opensRange ⊔ (pushout.inr ι δ)
 
 /-- A property local at the source holds for a morphism out of the glued scheme as soon as it
 holds on the two charts. -/
-theorem of_inl_inr (P : MorphismProperty Scheme.{u}) [IsZariskiLocalAtSource P] {Y : Scheme.{u}}
+theorem of_inl_inr (P : MorphismProperty AlgebraicGeometry.Scheme.{u}) [AlgebraicGeometry.IsZariskiLocalAtSource P] {Y : AlgebraicGeometry.Scheme.{u}}
     (f : pushout ι δ ⟶ Y) (hl : P (pushout.inl ι δ ≫ f)) (hr : P (pushout.inr ι δ ≫ f)) :
     P f := by
-  have key : ∀ {X : Scheme.{u}} (j : X ⟶ pushout ι δ) [IsOpenImmersion j], P (j ≫ f) →
+  have key : ∀ {X : AlgebraicGeometry.Scheme.{u}} (j : X ⟶ pushout ι δ) [AlgebraicGeometry.IsOpenImmersion j], P (j ≫ f) →
       P (j.opensRange.ι ≫ f) := fun j _ h => by
     rwa [← j.isoOpensRange_hom_ι, Category.assoc, P.cancel_left_of_respectsIso] at h
-  refine IsZariskiLocalAtSource.of_iSup_eq_top (P := P)
+  refine AlgebraicGeometry.IsZariskiLocalAtSource.of_iSup_eq_top (P := P)
     (fun b : Bool => if b then (pushout.inl ι δ).opensRange else (pushout.inr ι δ).opensRange)
     ?_ fun b => ?_
   · rw [iSup_bool_eq]
@@ -333,21 +335,21 @@ theorem of_inl_inr (P : MorphismProperty Scheme.{u}) [IsZariskiLocalAtSource P] 
     · exact key _ hl
 
 /-- The first map of the glued relation is étale when `p₁` is. -/
-theorem etale_fst [Etale p₁] : Etale (fst ι δ p₁ h₁) :=
-  have := HasRingHomProperty.instIsZariskiLocalAtSource (P := @Etale) (Q := RingHom.Etale)
-  of_inl_inr ι δ @Etale _ (by rw [inl_fst]; infer_instance) (by rw [inr_fst]; infer_instance)
+theorem etale_fst [AlgebraicGeometry.Etale p₁] : AlgebraicGeometry.Etale (fst ι δ p₁ h₁) :=
+  have := AlgebraicGeometry.HasRingHomProperty.instIsZariskiLocalAtSource (P := @AlgebraicGeometry.Etale) (Q := RingHom.Etale)
+  of_inl_inr ι δ @AlgebraicGeometry.Etale _ (by rw [inl_fst]; infer_instance) (by rw [inr_fst]; infer_instance)
 
 /-- The second map of the glued relation is étale when `p₂` is. -/
-theorem etale_snd [Etale p₂] : Etale (snd ι δ p₂ h₂) :=
-  have := HasRingHomProperty.instIsZariskiLocalAtSource (P := @Etale) (Q := RingHom.Etale)
-  of_inl_inr ι δ @Etale _ (by rw [inl_snd]; infer_instance) (by rw [inr_snd]; infer_instance)
+theorem etale_snd [AlgebraicGeometry.Etale p₂] : AlgebraicGeometry.Etale (snd ι δ p₂ h₂) :=
+  have := AlgebraicGeometry.HasRingHomProperty.instIsZariskiLocalAtSource (P := @AlgebraicGeometry.Etale) (Q := RingHom.Etale)
+  of_inl_inr ι δ @AlgebraicGeometry.Etale _ (by rw [inl_snd]; infer_instance) (by rw [inr_snd]; infer_instance)
 
 /-- **The glued relation is an internal equivalence relation of schemes**, with the second map as
 the target and the first as the source (the convention of the relation of a pair `s, t`). -/
 theorem isEquivalenceRelation
-    (hQ : ∀ {T : Scheme.{u}} (σ τ : T ⟶ Q), σ ≫ p₁ = τ ≫ p₁ → σ ≫ p₂ = τ ≫ p₂ → σ = τ)
-    (hQe : ∀ T : Scheme.{u},
-      Equivalence (fun x y : T ⟶ W => ∃ q : T ⟶ Q, q ≫ p₁ = x ∧ q ≫ p₂ = y)) :
+    (hQ : ∀ {T : AlgebraicGeometry.Scheme.{u}} (σ τ : T ⟶ Q), σ ≫ p₁ = τ ≫ p₁ → σ ≫ p₂ = τ ≫ p₂ → σ = τ)
+    (hQe : ∀ T : AlgebraicGeometry.Scheme.{u},
+      _root_.Equivalence (fun x y : T ⟶ W => ∃ q : T ⟶ Q, q ≫ p₁ = x ∧ q ≫ p₂ = y)) :
     IsEquivalenceRelation (snd ι δ p₂ h₂) (fst ι δ p₁ h₁) := by
   refine CategoryTheory.isEquivalenceRelation_of_equivalence _ _
     (fun a b e₂ e₁ => hom_ext ι δ hQ a b e₁ e₂) fun T => ?_
@@ -366,3 +368,4 @@ theorem isEquivalenceRelation
 end AlgebraicGeometry.GluedRelation
 
 end
+end Stacks

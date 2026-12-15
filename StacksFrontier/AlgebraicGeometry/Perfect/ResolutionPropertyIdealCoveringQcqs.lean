@@ -48,23 +48,25 @@ direction (4) ⟹ (2), which would need such an ideal — is not used.
 * [Stacks Project, Tag 01ZA](https://stacks.math.columbia.edu/tag/01ZA)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory Opposite TopologicalSpace
+open _root_.CategoryTheory Opposite _root_.TopologicalSpace
 open Stacks.AlgebraicGeometry.IdealPower
 open Stacks.AlgebraicGeometry.IdealPowerColimit
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
-variable {X : Scheme.{u}}
+variable {X : AlgebraicGeometry.Scheme.{u}}
 
 /-- Finite generation of every `I.ideal V` from finite type of the sheaf of ideals read as a
 module.  This is the converse of
 `Stacks.AlgebraicGeometry.FiniteTypeBridge.isFiniteType_idealPow` at `n = 1`. -/
 theorem Scheme.IdealSheafData.isFiniteType_of_isFiniteType_idealPow (I : X.IdealSheafData)
-    (h : (idealPow I 1).IsFiniteType) : I.IsFiniteType := by
+    (h : (idealPow I 1).IsFiniteType) : (IdealSheafData.IsFiniteType I) := by
   intro V
   have hsub : ((idealPowerMultiple I 1 (structureModule X)).toSubmodule.obj (op V.val) :
       Submodule Γ(X, V.val) Γ(X, V.val)).FG :=
@@ -78,7 +80,7 @@ variable {m : ℕ} {U : Fin m → X.Opens} {I : Fin m → X.IdealSheafData}
 /-- The sheaves of ideals of an ideal-cut-out affine covering are of finite type in the sense of
 `AlgebraicGeometry.Scheme.IdealSheafData.IsFiniteType`. -/
 theorem idealSheafData_isFiniteType (h : IsIdealAffineCovering X U I) (j : Fin m) :
-    (I j).IsFiniteType :=
+    (Scheme.IdealSheafData.IsFiniteType (I j)) :=
   Scheme.IdealSheafData.isFiniteType_of_isFiniteType_idealPow (I j) (h.isFiniteType j)
 
 /-- The members of an ideal-cut-out affine covering form an open cover. -/
@@ -111,7 +113,7 @@ theorem isCompact_inter (h : IsIdealAffineCovering X U I) (k l : Fin m) :
     exact X.zeroLocus_span _
   have hsupp : ((I l).support : Set X) ∩ (U k : Set X)
       = X.zeroLocus (U := U k) (s : Set Γ(X, U k)) ∩ (U k : Set X) :=
-    hzl ▸ Scheme.IdealSheafData.coe_support_inter (I l) ⟨U k, h.isAffineOpen k⟩
+    hzl ▸ AlgebraicGeometry.Scheme.IdealSheafData.coe_support_inter (I l) ⟨U k, h.isAffineOpen k⟩
   have key : ∀ x ∈ (U k : Set X), x ∈ (U l : Set X) ↔
       x ∉ X.zeroLocus (U := U k) (s : Set Γ(X, U k)) := fun x hxk => by
     have := Set.ext_iff.mp hsupp x
@@ -123,14 +125,14 @@ theorem isCompact_inter (h : IsIdealAffineCovering X U I) (k l : Fin m) :
     constructor
     · rintro ⟨hxk, hxl⟩
       have hx := (key x hxk).mp hxl
-      rw [Scheme.mem_zeroLocus_iff] at hx
+      rw [AlgebraicGeometry.Scheme.mem_zeroLocus_iff] at hx
       push Not at hx
       obtain ⟨f, hf, hxf⟩ := hx
       exact Set.mem_biUnion hf hxf
     · intro hx
       obtain ⟨f, hf, hxf⟩ := Set.mem_iUnion₂.mp hx
       have hxk : x ∈ (U k : Set X) := X.basicOpen_le f hxf
-      exact ⟨hxk, (key x hxk).mpr fun hz => (Scheme.mem_zeroLocus_iff _ _ _).mp hz f hf hxf⟩
+      exact ⟨hxk, (key x hxk).mpr fun hz => (AlgebraicGeometry.Scheme.mem_zeroLocus_iff _ _ _).mp hz f hf hxf⟩
   rw [hzero]
   exact s.isCompact_biUnion fun f _ => ((h.isAffineOpen k).basicOpen f).isCompact
 
@@ -139,10 +141,11 @@ theorem isCompact_inter (h : IsIdealAffineCovering X U I) (k l : Fin m) :
 `AlgebraicGeometry.Scheme.quasiSeparatedSpace_of_isOpenCover`, fed with
 `AlgebraicGeometry.IsIdealAffineCovering.isCompact_inter`. -/
 theorem quasiSeparatedSpace (h : IsIdealAffineCovering X U I) : QuasiSeparatedSpace X :=
-  Scheme.quasiSeparatedSpace_of_isOpenCover U h.isOpenCover h.isAffineOpen h.isCompact_inter
+  AlgebraicGeometry.Scheme.quasiSeparatedSpace_of_isOpenCover U h.isOpenCover h.isAffineOpen h.isCompact_inter
 
 end IsIdealAffineCovering
 
 end AlgebraicGeometry
 
 end
+end Stacks

@@ -211,7 +211,7 @@ theorem coe_chartSectionsAddEquiv_smul (hs : s.Nonempty)
   congrArg Subtype.val
     (map_smul (AlgebraicGeometry.ProjectiveSpectrum.Proj.associatedModuleSheafStandardOpenEquiv
       (MvPolynomial.homogeneousSubmodule (Fin (n + 1)) R)
-      (twistGrading (MvPolynomial.homogeneousSubmodule (Fin (n + 1)) R) d)
+      (AlgebraicGeometry.ProjectiveSpectrum.Proj.twistGrading (MvPolynomial.homogeneousSubmodule (Fin (n + 1)) R) d)
       (chartDenom_mem_homogeneousSubmodule n s) (Finset.card_pos.2 hs)) c x)
 
 /-- **The graded-piece model is `R`-linear.** A coefficient `r`, acting through the degree-zero

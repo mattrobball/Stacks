@@ -44,11 +44,13 @@ universe `Algebra.FormallySmooth.iff_comp_surjective` quantifies over: for `R : 
 
 @[expose] public section
 
+namespace Stacks
 open IsLocalRing
 
 open scoped TensorProduct
 
 namespace RingHom
+open scoped _root_.RingHom
 
 universe u v w
 
@@ -501,3 +503,4 @@ theorem FormallySmoothNAdic.of_flat_of_specialFibre
   exact Ideal.mul_mono_left hIm
 
 end RingHom
+end Stacks

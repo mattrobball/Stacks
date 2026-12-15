@@ -31,6 +31,7 @@ Only the shift axiom (B) is assumed, not the cone axiom (C).
 
 @[expose] public section
 
+namespace Stacks
 namespace DGCategory
 
 open CategoryTheory
@@ -181,3 +182,4 @@ theorem associatedKTriangle_eq_of_same_sequence {x y z : A.Obj} (S : ShiftAxiomB
     (Quotient.mk (A.homotopySetoid y z) E'.b) f) hthird.symm
 
 end DGCategory
+end Stacks

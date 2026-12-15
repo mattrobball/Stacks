@@ -41,9 +41,11 @@ reducedness and Cohen-Macaulayness.
 
 @[expose] public section
 
+namespace Stacks
 universe u v
 
 namespace RingHom
+open scoped _root_.RingHom
 
 /-- The residue field of a local ring has depth zero over that ring. -/
 private lemma depth_quotient_maximalIdeal_eq_zero
@@ -186,3 +188,4 @@ Noetherian local rings, `dim(A) = dim(B)`."]
   RingHom.ringKrullDim_eq_of_isEtaleLocalHom
 
 end RingHom
+end Stacks

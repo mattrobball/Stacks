@@ -36,11 +36,11 @@ universe u v
 namespace Stacks.EtaleCohomology
 
 variable {k : Type u} [Field k] [IsAlgClosed k] {X : Scheme.{u}} (g : X ⟶ Spec (.of k))
-  [IsCurve k g] [Smooth g] (k' : Type u) [Field k'] [Algebra k k'] [IsAlgClosed k']
+  [AlgebraicGeometry.IsCurve k g] [Smooth g] (k' : Type u) [Field k'] [Algebra k k'] [IsAlgClosed k']
 
 section Square
 
-variable [IsNormal X] [IsLocallyNoetherian X]
+variable [AlgebraicGeometry.IsNormal X] [IsLocallyNoetherian X]
 
 /-! ### The second commuting square -/
 
@@ -51,7 +51,7 @@ divisor of its restriction to the generic fibre of `U ×_X X'`. -/
 theorem closedPointDivisorDirectImageMap_divisorSequenceSecondMap_apply (U : X.Etale)
     [NoetherianSpace U.left]
     [NoetherianSpace ((smallEtaleBaseChange (scalarExtensionFst k k' g)).obj U).left]
-    (x : (Γ(pullback U.hom (genericPointInclusion X), ⊤))ˣ) :
+    (x : (Γ(Limits.pullback U.hom (genericPointInclusion X), ⊤))ˣ) :
     ((closedPointDivisorDirectImageMap.{u, v} (scalarExtensionFst k k' g)
         (scalarExtensionClosedPoint g k')
           (scalarExtensionFst_scalarExtensionClosedPoint g k')).hom.app
@@ -268,7 +268,7 @@ theorem integerSkyscraperSectionsIsoLocallyConstantMaps_map_of_eq_const {Y : Sch
       LocallyConstant.const _ c) :
     (integerSkyscraperSectionsIsoLocallyConstantMaps.{u, v} Y y V).hom
         (((integerSkyscraper.{u, v} Y y).obj.map f.op).hom w) = LocallyConstant.const _ c := by
-  have hnat := ConcreteCategory.congr_hom ((smallEtaleConstantSheafIsoLocallyConstantMapsAb.{u, v}
+  have hnat := ConcreteCategory.congr_hom ((AlgebraicGeometry.smallEtaleConstantSheafIsoLocallyConstantMapsAb.{u, v}
     (Spec (Y.residueField y)) (ULift.{max (u + 1) v} ℤ)).hom.naturality
       ((smallEtaleBaseChange (Y.fromSpecResidueField y)).map f).op) w
   refine hnat.trans ?_
@@ -338,7 +338,7 @@ attribute [local instance 10000] hasCoproduct_closedPointSkyscraper
 /-- The global divisor of a single section of one summand, read as a finitely supported
 function. -/
 theorem closedPointDivisorSheafTopAddEquiv_ι (Y : Scheme.{u})
-    [IsIntegral Y] [IsNormal Y] [IsLocallyNoetherian Y] [NoetherianSpace Y]
+    [AlgebraicGeometry.IsIntegral Y] [AlgebraicGeometry.IsNormal Y] [IsLocallyNoetherian Y] [NoetherianSpace Y]
     [QuasiSeparatedSpace Y] (y : closedPoints Y)
     (w : (closedPointSkyscraper.{u, u + 1} Y y).obj.obj (op (Scheme.Etale.mk (𝟙 Y)))) :
     closedPointDivisorSheafTopAddEquiv.{u, u + 1} Y
@@ -411,7 +411,7 @@ theorem closedPointDivisorScalarExtensionTop_ι (x : closedPoints X)
   rw [AddMonoidHom.comp_apply, DirectSum.map_of, closedPointDivisorSheaf.sheafSectionOfDirectSum,
     DirectSum.toAddMonoid_of]
 
-omit [IsCurve k g] [IsAlgClosed k'] in
+omit [AlgebraicGeometry.IsCurve k g] [IsAlgClosed k'] in
 /-- **The integer of a summand section is unchanged under scalar extension.** -/
 theorem integerSkyscraperTopAddEquiv_closedPointDivisorDirectImageSummandMap (x : closedPoints X)
     (t : (closedPointSkyscraper.{u, u + 1} X x).obj.obj (op (Scheme.Etale.mk (𝟙 X)))) :

@@ -271,7 +271,7 @@ theorem unitTop_smul (r : (Stacks.SheafOfModules.Tensor.ringSheaf O).obj.obj (op
 
 /-- The global section of `P⁺|_{W₀}` restricted from the image of `m ∈ P(W₀)`. -/
 abbrev sliceSection (m : P.obj (op W₀)) : (sliceSheaf O P W₀).sections :=
-  (sliceSheaf O P W₀).val.sectionsOfIsTerminal (sliceTopIsTerminal W₀) (unitTop O P W₀ m)
+  (Stacks.PresheafOfModules.sectionsOfIsTerminal (sliceSheaf O P W₀).val (sliceTopIsTerminal W₀) (unitTop O P W₀ m))
 
 omit [HasWeakSheafify (J.over W₀) AddCommGrpCat.{u}]
   [(J.over W₀).WEqualsLocallyBijective AddCommGrpCat.{u}] in

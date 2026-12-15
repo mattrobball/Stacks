@@ -118,7 +118,7 @@ namespace AlgebraicGeometry.Space
 open Stacks.Groupoids
 
 /-- A cofan in a slice category is a colimit as soon as the cofan of underlying objects is. -/
-private noncomputable def cofanIsColimitOfLeft {D : Type v} [Category.{w} D] {Z : D}
+private noncomputable def _root_.Stacks.AlgebraicGeometry.Space.cofanIsColimitOfLeft {D : Type v} [Category.{w} D] {Z : D}
     {I : Type u} {Y : I → Over Z} (c : Cofan Y)
     (hc : IsColimit (Cofan.mk c.pt.left fun i ↦ (c.inj i).left)) : IsColimit c :=
   isColimitOfReflects (Over.forget Z)
@@ -126,7 +126,7 @@ private noncomputable def cofanIsColimitOfLeft {D : Type v} [Category.{w} D] {Z 
 
 /-- The coproduct of the presheaves represented by a covering family is locally surjective onto
 the presheaf represented by the base of the family. -/
-public theorem locallySurjective_sigmaDesc_yoneda_map {C : Type (u + 1)} [Category.{u} C]
+public theorem _root_.Stacks.AlgebraicGeometry.Space.locallySurjective_sigmaDesc_yoneda_map {C : Type (u + 1)} [Category.{u} C]
     [LocallySmall.{u} C] (J : GrothendieckTopology C) {I : Type u} [Small.{u} I] {Y : I → C}
     {T : C} (f : ∀ i, Y i ⟶ T) (hcover : Sieve.ofArrows Y f ∈ J T) :
     Presheaf.IsLocallySurjective J (Sigma.desc fun i ↦ yoneda.map (f i)) := by
@@ -147,9 +147,9 @@ public theorem locallySurjective_sigmaDesc_yoneda_map {C : Type (u + 1)} [Catego
   rw [← Presheaf.comp_isLocallySurjective_iff J e.hom, hfac]
   infer_instance
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
-  [HasSheafify (BigFppfOver.topology B S hS) (Type u)]
-  {R U : BigFppfOver B S hS} (s t : R ⟶ U)
+variable (B : Stacks.AlgebraicGeometry.BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+  [HasSheafify (Stacks.AlgebraicGeometry.BigFppfOver.topology B S hS) (Type u)]
+  {R U : Stacks.AlgebraicGeometry.BigFppfOver B S hS} (s t : R ⟶ U)
 
 /-- **Stacks 02Z2, the algebraic-space property.** The quotient of an object `V` of the big
 fppf site of `S` by the action of a group whose stabilizers act faithfully on fixed residue
@@ -160,23 +160,23 @@ The graph relation of such an action is an étale equivalence relation
 (`AlgebraicGeometry.Space.contains_actionRelationScheme`), so this is
 `AlgebraicGeometry.Space.isAlgebraicSpace_quotientSheaf_relation_of_diagDescent` and carries the
 same descent hypothesis. -/
-theorem isAlgebraicSpace_actionQuotient {S : Scheme.{u}} (G : Type v) [Group G] [Small.{u} G]
-    (B : BigFppfSite.{u}) (hS : B.Contains S) (V : BigFppfOver B S hS)
-    [HasSheafify (BigFppfOver.topology B S hS) (Type u)]
-    (a : G →* Aut (underlyingOver B hS V))
-    (ha : ActsNontriviallyOnFixedResidueFields (underlyingOver B hS V) G a)
-    (hdesc : IsEffectiveDescentAlongCoveringSieve B S hS
+theorem _root_.Stacks.AlgebraicGeometry.Space.isAlgebraicSpace_actionQuotient {S : Scheme.{u}} (G : Type v) [Group G] [Small.{u} G]
+    (B : Stacks.AlgebraicGeometry.BigFppfSite.{u}) (hS : B.Contains S) (V : Stacks.AlgebraicGeometry.BigFppfOver B S hS)
+    [HasSheafify (Stacks.AlgebraicGeometry.BigFppfOver.topology B S hS) (Type u)]
+    (a : G →* Aut (Stacks.AlgebraicGeometry.Space.underlyingOver B hS V))
+    (ha : Stacks.AlgebraicGeometry.Space.ActsNontriviallyOnFixedResidueFields (Stacks.AlgebraicGeometry.Space.underlyingOver B hS V) G a)
+    (hdesc : Stacks.AlgebraicGeometry.Space.IsEffectiveDescentAlongCoveringSieve B S hS
       (MorphismProperty.monomorphisms Scheme.{u} ⊓ @LocallyOfFiniteType)) :
-    IsAlgebraicSpace B S hS (actionQuotient G B hS V a) := by
-  let hR : B.Contains (actionRelationScheme (underlyingOver B hS V) G).left :=
-    contains_actionRelationScheme G B hS V a ha
-  let sa : siteActionRelationScheme G B hS V hR ⟶ V := siteActionRelationSource G B hS V hR
-  let ta : siteActionRelationScheme G B hS V hR ⟶ V := siteActionRelationTarget G B hS V hR a
-  have hrel : relation B S hS sa ta = actionRelation (underlyingOver B hS V) G a := rfl
-  have : IsEtaleEquivalenceRelation (relation B S hS sa ta) := by
+    Stacks.AlgebraicGeometry.IsAlgebraicSpace B S hS (Stacks.AlgebraicGeometry.Space.actionQuotient G B hS V a) := by
+  let hR : B.Contains (Stacks.AlgebraicGeometry.Space.actionRelationScheme (Stacks.AlgebraicGeometry.Space.underlyingOver B hS V) G).left :=
+    Stacks.AlgebraicGeometry.Space.contains_actionRelationScheme G B hS V a ha
+  let sa : Stacks.AlgebraicGeometry.Space.siteActionRelationScheme G B hS V hR ⟶ V := Stacks.AlgebraicGeometry.Space.siteActionRelationSource G B hS V hR
+  let ta : Stacks.AlgebraicGeometry.Space.siteActionRelationScheme G B hS V hR ⟶ V := Stacks.AlgebraicGeometry.Space.siteActionRelationTarget G B hS V hR a
+  have hrel : Stacks.AlgebraicGeometry.Space.relation B S hS sa ta = Stacks.AlgebraicGeometry.Space.actionRelation (Stacks.AlgebraicGeometry.Space.underlyingOver B hS V) G a := rfl
+  have : IsEtaleEquivalenceRelation (Stacks.AlgebraicGeometry.Space.relation B S hS sa ta) := by
     rw [hrel]
-    exact actionRelation_isEtaleEquivalenceRelation (underlyingOver B hS V) G a ha
-  have := isAlgebraicSpace_quotientSheaf_relation_of_diagDescent B S hS sa ta hdesc
+    exact Stacks.AlgebraicGeometry.Space.actionRelation_isEtaleEquivalenceRelation (Stacks.AlgebraicGeometry.Space.underlyingOver B hS V) G a ha
+  have := Stacks.AlgebraicGeometry.Space.isAlgebraicSpace_quotientSheaf_relation_of_diagDescent B S hS sa ta hdesc
   rwa [hrel] at this
 
 end AlgebraicGeometry.Space

@@ -55,6 +55,7 @@ scheme chart: the comparison map `𝒪_{U, u} → 𝒪_{X, x̄}` of
 * [Stacks Project, Tag 0EE1](https://stacks.math.columbia.edu/tag/0EE1)
 -/
 
+namespace Stacks
 @[expose] public section
 
 open scoped TensorProduct
@@ -82,6 +83,7 @@ theorem length_baseChange_eq_of_map_maximalIdeal
   simpa [hquot] using length_baseChange_eq_length_mul_length_quotient A B M
 
 namespace IsLocalRing.IsHenselization
+open scoped _root_.IsLocalRing
 
 /-- **(Length is unchanged by base change to a henselization.)** Let `Rh` be a henselization of
 a local ring `R` with respect to an extension `κ ⊆ L` of its residue field — so `Rh = R^h` for
@@ -91,7 +93,7 @@ has the same length over `R` as its base change to `Rh` has over `Rh`.
 The structure map is flat and local and `𝔪_R Rh = 𝔪_{Rh}`, so this is
 `length_baseChange_eq_of_map_maximalIdeal`. -/
 theorem length_baseChange_eq {R : Type*} [CommRing R] [IsLocalRing R]
-    (L : Type*) [Field L] [Algebra (ResidueField R) L]
+    (L : Type*) [Field L] [Algebra (IsLocalRing.ResidueField R) L]
     {Rh : Type*} [CommRing Rh] [IsLocalRing Rh] [Algebra R Rh] [IsHenselization R L Rh]
     (M : Type*) [AddCommGroup M] [Module R M] :
     Module.length R M = Module.length Rh (Rh ⊗[R] M) :=
@@ -102,3 +104,4 @@ theorem length_baseChange_eq {R : Type*} [CommRing R] [IsLocalRing R]
 end IsLocalRing.IsHenselization
 
 end
+end Stacks

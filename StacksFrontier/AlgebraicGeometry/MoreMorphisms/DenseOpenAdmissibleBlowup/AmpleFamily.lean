@@ -44,9 +44,9 @@ public theorem exists_isCompact_dense_admissibleBlowup_isAmpleFamily
     [Finite (irreducibleComponents X)] :
     ∃ U : X.Opens, IsCompact (U : Set X) ∧ Dense (U : Set X) ∧
       ∃ (X' : Scheme.{u}) (f : X' ⟶ X), Stacks.Blowup.IsAdmissibleBlowup U f ∧
-        ∃ (J : Type u) (N : J → X'.Modules), X'.IsAmpleFamily N :=
+        ∃ (J : Type u) (N : J → X'.Modules), (AlgebraicGeometry.Scheme.IsAmpleFamily X' N) :=
   exists_isCompact_dense_isAdmissibleBlowup_isAmpleFamily X
-    fun K => (reesSituation K).twistTransition 1
+    fun K => (AlgebraicGeometry.reesSituation K).twistTransition 1
 
 /-- **[Stacks, Tag 0GTT] at prescribed generic points.** Let `X` be a quasi-compact and
 quasi-separated scheme and let `η 0, …, η (n-1)` be the generic points of finitely many distinct
@@ -60,10 +60,10 @@ public theorem exists_isCompact_admissibleBlowup_isAmpleFamily_of_genericPoints
     (hZ : ∀ i, Z i ∈ irreducibleComponents X) (hinj : Function.Injective Z) (η : Fin n → X)
     (hη : ∀ i, IsGenericPoint (η i) (Z i)) :
     ∃ (U : X.Opens) (I : X.IdealSheafData), IsCompact (U : Set X) ∧ (∀ i, η i ∈ U) ∧
-      I.IsFiniteType ∧ Stacks.Blowup.IsAdmissibleBlowup U (blowUpToBase I) ∧
-        ∃ (J : Type u) (N : J → (blowUp I).Modules), (blowUp I).IsAmpleFamily N :=
+      (AlgebraicGeometry.Scheme.IdealSheafData.IsFiniteType I) ∧ Stacks.Blowup.IsAdmissibleBlowup U (AlgebraicGeometry.blowUpToBase I) ∧
+        ∃ (J : Type u) (N : J → (AlgebraicGeometry.blowUp I).Modules), (AlgebraicGeometry.Scheme.IsAmpleFamily (AlgebraicGeometry.blowUp I) N) :=
   exists_isCompact_isAdmissibleBlowup_isAmpleFamily_of_genericPoints X Z hZ hinj η hη
-    fun K => (reesSituation K).twistTransition 1
+    fun K => (AlgebraicGeometry.reesSituation K).twistTransition 1
 
 end Stacks.DenseOpenAdmissibleBlowup
 

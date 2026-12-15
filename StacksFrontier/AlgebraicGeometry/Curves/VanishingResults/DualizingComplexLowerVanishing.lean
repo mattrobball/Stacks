@@ -56,7 +56,7 @@ Everything is at the locally small `AlgebraicGeometry.Scheme.Modules.hasDerivedC
 -- This file uses the locally small derived-category models below, which are not
 -- global instances (see `StacksFrontier.Homology.DerivedCategory.LocallySmall`):
 -- `D(𝒪_X)` for a scheme.
-attribute [local instance] AlgebraicGeometry.Scheme.Modules.hasDerivedCategory
+attribute [local instance] Stacks.AlgebraicGeometry.Scheme.Modules.hasDerivedCategory
 
 @[expose] public noncomputable section
 
@@ -196,15 +196,15 @@ namespace AlgebraicGeometry.CohenMacaulayCurveSituation
 
 /-- **The dualizing complex of Situation [Stacks, Tag 0B5D] has no cohomology below degree
 `-1`.** -/
-theorem isZero_homology_dualizingComplexOverField_of_le_neg_two
-    (S : CohenMacaulayCurveSituation.{u}) (j : ℤ) (hj : j ≤ -2) :
+theorem _root_.Stacks.AlgebraicGeometry.CohenMacaulayCurveSituation.isZero_homology_dualizingComplexOverField_of_le_neg_two
+    (S : Stacks.AlgebraicGeometry.CohenMacaulayCurveSituation.{u}) (j : ℤ) (hj : j ≤ -2) :
     IsZero ((DerivedCategory.homologyFunctor S.X.Modules j).obj
       (Stacks.Duality.dualizingComplexOverField S.f).obj) :=
   Stacks.Duality.isZero_homology_dualizingComplexOverField_of_le_neg_two S.f
     (le_of_eq S.dimension_one) j hj
 
 /-- **The dualizing complex of Situation [Stacks, Tag 0B5D] lies in `D^{≥ -1}`.** -/
-theorem isGE_dualizingComplexOverField (S : CohenMacaulayCurveSituation.{u}) :
+theorem _root_.Stacks.AlgebraicGeometry.CohenMacaulayCurveSituation.isGE_dualizingComplexOverField (S : Stacks.AlgebraicGeometry.CohenMacaulayCurveSituation.{u}) :
     (Stacks.Duality.dualizingComplexOverField S.f).obj.IsGE (-1) :=
   Stacks.Duality.isGE_dualizingComplexOverField S.f (le_of_eq S.dimension_one)
 

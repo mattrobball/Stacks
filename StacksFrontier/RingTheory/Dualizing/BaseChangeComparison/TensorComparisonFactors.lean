@@ -59,9 +59,10 @@ shape the comparison consumes them.
 * [Stacks Project, Tag 06Y1](https://stacks.math.columbia.edu/tag/06Y1)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Functor StacksDraft.DerivedHom
+open _root_.CategoryTheory _root_.CategoryTheory.Functor StacksDraft.DerivedHom
 
 namespace Dualizing
 
@@ -321,3 +322,4 @@ theorem derivedExtendRestrictScalarsTensorIso_hom_app_of_iso
 end Dualizing
 
 end
+end Stacks

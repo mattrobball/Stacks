@@ -28,15 +28,17 @@ The equivalence is the composite of the affine reconstruction
 * [Stacks Project, Tag 01I7](https://stacks.math.columbia.edu/tag/01I7)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     (U : BigFppfOver B S hS)
 
 /-- **Modules over the ring of global functions of an affine representable algebraic space are
@@ -44,15 +46,16 @@ its quasi-coherent `𝒪`-modules.**  Let `U` be an object of the big fppf site 
 underlying scheme `T` is affine.  Then `Mod(Γ(T, ⊤)) ≌ QCoh(𝒪_{yoneda.obj U})`, with modules in
 the scheme universe `u` on both sides. -/
 noncomputable def affineRepresentedQuasicoherentModulesEquivalence
-    (hU : IsAffine ((BigFppfOver.toScheme B S hS).obj U)) :
+    (hU : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj U)) :
     ModuleCat.{u} Γ((BigFppfOver.toScheme B S hS).obj U, ⊤) ≌
       Space.QuasicoherentSheaves.{u, u} B S hS (yoneda.obj U)
         (AlgebraicGeometry.isAlgebraicSpace_yoneda B S hS U) :=
   letI := hU
-  (_root_.AlgebraicGeometry.affineQuasicoherentModulesEquiv
+  (affineQuasicoherentModulesEquiv
       ((BigFppfOver.toScheme B S hS).obj U)).trans
     (representedQuasicoherentSchemeEquivalence B S hS U)
 
 end AlgebraicGeometry.Space
 
 end
+end Stacks

@@ -48,6 +48,7 @@ how it is inherited, proves it when the base `Y` is locally Noetherian, and show
 * [Stacks Project, Tag 0DND](https://stacks.math.columbia.edu/tag/0DND)
 -/
 
+namespace Stacks
 attribute [local instance 10000] AlgebraicGeometry.Space.modules_abelian
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify_over
@@ -59,20 +60,21 @@ attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsL
 
 @[expose] public noncomputable section
 
-open CategoryTheory Topology
+open _root_.CategoryTheory _root_.Topology
 
 universe u v
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- **A family of functions on the points of a scheme is locally pulled back from a locally
 Noetherian scheme at a point `t`**: there is a morphism of schemes `p : T' ⟶ T`, open on points,
 and a point `t'` over `t`, such that near `t'` the family `χ ∘ p` is the pullback, along a map
 continuous at `t'`, of a family of locally constant functions on a locally Noetherian scheme. -/
-def IsLocallyNoetherianPullbackAt {ι : Sort*} {β : Type*} {T : Scheme.{u}} (χ : ι → T → β)
+def IsLocallyNoetherianPullbackAt {ι : Sort*} {β : Type*} {T : AlgebraicGeometry.Scheme.{u}} (χ : ι → T → β)
     (t : T) : Prop :=
-  ∃ (T' : Scheme.{u}) (p : T' ⟶ T) (t' : T'), p t' = t ∧ IsOpenMap p ∧ ∃ V ∈ 𝓝 t',
-    ∃ (T₀ : Scheme.{u}) (_ : IsLocallyNoetherian T₀) (g : T' → T₀) (χ₀ : ι → T₀ → β),
+  ∃ (T' : AlgebraicGeometry.Scheme.{u}) (p : T' ⟶ T) (t' : T'), p t' = t ∧ IsOpenMap p ∧ ∃ V ∈ 𝓝 t',
+    ∃ (T₀ : AlgebraicGeometry.Scheme.{u}) (_ : AlgebraicGeometry.IsLocallyNoetherian T₀) (g : T' → T₀) (χ₀ : ι → T₀ → β),
       ContinuousAt g t' ∧ (∀ i, IsLocallyConstant (χ₀ i)) ∧
         ∀ i, ∀ y ∈ V, χ i (p y) = χ₀ i (g y)
 
@@ -83,25 +85,25 @@ variable {ι : Sort*} {β : Type*}
 /-- **The property descends along a morphism open on points**: if `χ ∘ q = χ₁` for a morphism
 of schemes `q : T₁ ⟶ T` that is open on points, and `χ₁` is locally pulled back from a locally
 Noetherian scheme at `t₁`, then so is `χ` at `q t₁`. -/
-theorem of_comp {T T₁ : Scheme.{u}} {χ : ι → T → β} {χ₁ : ι → T₁ → β} (q : T₁ ⟶ T)
+theorem of_comp {T T₁ : AlgebraicGeometry.Scheme.{u}} {χ : ι → T → β} {χ₁ : ι → T₁ → β} (q : T₁ ⟶ T)
     (hq : IsOpenMap q) (hχ : ∀ i y, χ i (q y) = χ₁ i y) {t₁ : T₁}
     (h : IsLocallyNoetherianPullbackAt χ₁ t₁) : IsLocallyNoetherianPullbackAt χ (q t₁) := by
   obtain ⟨T', p, t', hpt, hp, V, hV, T₀, hT₀, g, χ₀, hg, hχ₀, hfac⟩ := h
-  refine ⟨T', p ≫ q, t', by rw [Scheme.Hom.comp_apply, hpt], ?_, V, hV, T₀, hT₀, g, χ₀, hg,
+  refine ⟨T', p ≫ q, t', by rw [AlgebraicGeometry.Scheme.Hom.comp_apply, hpt], ?_, V, hV, T₀, hT₀, g, χ₀, hg,
     hχ₀, fun i y hy => ?_⟩
-  · rw [Scheme.Hom.comp_base, TopCat.coe_comp]
+  · rw [AlgebraicGeometry.Scheme.Hom.comp_base, TopCat.coe_comp]
     exact hq.comp hp
-  · rw [Scheme.Hom.comp_apply, hχ i, hfac i y hy]
+  · rw [AlgebraicGeometry.Scheme.Hom.comp_apply, hχ i, hfac i y hy]
 
 /-- The property only depends on the family of functions. -/
-theorem congr {T : Scheme.{u}} {χ χ' : ι → T → β} (hχ : ∀ i y, χ i y = χ' i y) {t : T}
+theorem congr {T : AlgebraicGeometry.Scheme.{u}} {χ χ' : ι → T → β} (hχ : ∀ i y, χ i y = χ' i y) {t : T}
     (h : IsLocallyNoetherianPullbackAt χ t) : IsLocallyNoetherianPullbackAt χ' t :=
   of_comp (𝟙 T) IsOpenMap.id (fun i y => (hχ i y).symm) h
 
 /-- **A family that is, after an open base change hitting the point, the pullback of locally
 constant functions on a locally Noetherian scheme along a morphism of schemes, has the
 property.** -/
-theorem of_hom {T T' T₀ : Scheme.{u}} [IsLocallyNoetherian T₀] {χ : ι → T → β} (p : T' ⟶ T)
+theorem of_hom {T T' T₀ : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsLocallyNoetherian T₀] {χ : ι → T → β} (p : T' ⟶ T)
     (hp : IsOpenMap p) (q : T' ⟶ T₀) (χ₀ : ι → T₀ → β) (hχ₀ : ∀ i, IsLocallyConstant (χ₀ i))
     (hfac : ∀ i y, χ i (p y) = χ₀ i (q y)) (t' : T') :
     IsLocallyNoetherianPullbackAt χ (p t') :=
@@ -114,7 +116,7 @@ namespace Space
 
 attribute [local instance] pointTopology
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S} {D : CoherentSituation B S hS}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S} {D : CoherentSituation B S hS}
 
 /-- The base change of a separated morphism of the standing data is separated (Stacks 03KL). -/
 theorem CoherentSituation.isSeparated_baseChange (hf : IsSeparated B S hS D.f.hom)
@@ -178,7 +180,7 @@ The test scheme of `A'` is an affine étale neighbourhood `V` of `t` on which `T
 through an affine étale chart `W` of `Y`, and its module is that of `A` restricted to `V` and
 read on `X_W ×_W V ≅ X ×_Y V`. -/
 theorem exists_affine_baseChange_numericalEuler (A : CoherentObject D) (t : A.testScheme) :
-    ∃ (W : BigFppfOver B S hS) (_ : IsAffine ((BigFppfOver.toScheme B S hS).obj W))
+    ∃ (W : BigFppfOver B S hS) (_ : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj W))
       (g : (schemeSpaceFunctor B S hS).obj W ⟶ D.Y) (A' : CoherentObject (D.baseChange g))
       (q : A'.testScheme ⟶ A.testScheme) (t' : A'.testScheme),
       q t' = t ∧ IsOpenMap q ∧ ∀ n y,
@@ -219,18 +221,18 @@ theorem exists_affine_baseChange_numericalEuler (A : CoherentObject D) (t : A.te
   let b := (pullbackHom' hst A h).base.left
   have hφ : φ.baseScheme = G.map L.hom.base.left ≫ G.map b := G.map_comp _ _
   have : IsIso (G.map L.hom.base.left) := by rw [L.hom_base_left]; infer_instance
-  have : Etale (G.map b) := hev
+  have : AlgebraicGeometry.Etale (G.map b) := hev
   have hφopen : IsOpenMap φ.baseScheme := by
-    rw [hφ, Scheme.Hom.comp_base, TopCat.coe_comp]
+    rw [hφ, AlgebraicGeometry.Scheme.Hom.comp_base, TopCat.coe_comp]
     exact (G.map b).isOpenMap.comp (G.map L.hom.base.left).isOpenMap
   obtain ⟨v, hv⟩ : t ∈ Set.range (G.map b) := ht
   refine ⟨W i, hWaff i, gW, L.obj, φ.baseScheme, inv (G.map L.hom.base.left) v, ?_, hφopen,
     fun n y => ?_⟩
   · have key : (G.map L.hom.base.left ≫ G.map b) (inv (G.map L.hom.base.left) v) = t := by
       have hinv : G.map L.hom.base.left (inv (G.map L.hom.base.left) v) = v := by
-        rw [← Scheme.Hom.comp_apply, IsIso.inv_hom_id]
+        rw [← AlgebraicGeometry.Scheme.Hom.comp_apply, IsIso.inv_hom_id]
         rfl
-      rw [Scheme.Hom.comp_apply, hinv, hv]
+      rw [AlgebraicGeometry.Scheme.Hom.comp_apply, hinv, hv]
     exact (congrArg (fun k : G.obj (D.baseChangeObject' hst gW L.obj).T.left ⟶ G.obj A.T.left =>
       k (inv (G.map L.hom.base.left) v)) hφ).trans key
   · exact (congrFun (numericalEuler_baseChange D gW hf (isSeparated_baseChange hf gW) E hE P
@@ -242,7 +244,7 @@ affine scheme `W` of the site with a morphism `g : W ⟶ Y` the numerical invari
 of `Coh_{X_W/W}` for the perfect objects `E_{j,W}` are everywhere locally pulled back from a
 locally Noetherian scheme, then so are those of the objects of `Coh_{X/Y}`. -/
 theorem isLocallyNoetherianPullbackAt_of_affine_baseChange
-    (h : ∀ (W : BigFppfOver B S hS) (_ : IsAffine ((BigFppfOver.toScheme B S hS).obj W))
+    (h : ∀ (W : BigFppfOver B S hS) (_ : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj W))
       (g : (schemeSpaceFunctor B S hS).obj W ⟶ D.Y) (A' : CoherentObject (D.baseChange g))
       (t' : A'.testScheme),
       IsLocallyNoetherianPullbackAt (schemePointsFunction (ofDerivedTensorPowerProducts
@@ -265,3 +267,4 @@ end Space
 end AlgebraicGeometry
 
 end
+end Stacks

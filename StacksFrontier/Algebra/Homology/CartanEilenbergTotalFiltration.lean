@@ -43,16 +43,17 @@ That last point is the geometric content: `K^n` enters `Tot(I)^n` through the si
 * [Stacks Project, Tag 0133](https://stacks.math.columbia.edu/tag/0133)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe v u
 
 namespace StacksDraft.CartanEilenbergResolutions
 
 variable {A : Type u} [Category.{v} A] [Abelian A]
-  {K : CochainComplex A ℤ} (I : K.CartanEilenbergResolution)
+  {K : CochainComplex A ℤ} (I : (Stacks.CochainComplex.CartanEilenbergResolution K))
   [I.bicomplex.HasTotal (ComplexShape.up ℤ)]
 
 /-- **The first total filtration of a Cartan-Eilenberg resolution is finite in every degree.**
@@ -60,14 +61,14 @@ On each antidiagonal only finitely many terms of `I` are nonzero
 (`finite_not_isZero_bicomplex`), so the first coordinates occurring in `Tot(I)^n` are bounded
 both ways. -/
 lemma isDegreewiseFinite_totalFiltration₁ :
-    I.bicomplex.totalFiltration₁.filtration.IsDegreewiseFinite :=
+    (CategoryTheory.Filtration.IsDegreewiseFinite (HomologicalComplex₂.totalFiltration₁ I.bicomplex).filtration) :=
   HomologicalComplex₂.isDegreewiseFinite_totalFiltration₁ _
     (fun n => finite_not_isZero_bicomplex I n)
 
 /-- The first total filtration is bounded below, by the bound of condition (1) of
 [Stacks, Tag 015H] for `I`. -/
 lemma exists_isStrictlyGE_totalFiltration₁ :
-    ∃ b : ℤ, I.bicomplex.totalFiltration₁.X.IsStrictlyGE b :=
+    ∃ b : ℤ, (HomologicalComplex₂.totalFiltration₁ I.bicomplex).X.IsStrictlyGE b :=
   plus_total I
 
 /-- **The terms of the graded pieces of the first total filtration are injective.** The `p`-th
@@ -80,8 +81,8 @@ which `FilteredComplexSpectralSequence.exists_iso_gradedPiece_zeroPage` identifi
 graded pieces and `HomologicalComplex₂.exists_iso_pages_totalFiltration₁` ([Stacks, Tag 0130])
 identifies with the terms of `I`. -/
 lemma injective_gradedPiece_totalFiltration₁_X (p n : ℤ) :
-    Injective (((FilteredObject.gr p).obj I.bicomplex.totalFiltration₁).X n) := by
-  let T := I.bicomplex.totalFiltration₁
+    Injective (((CategoryTheory.FilteredObject.gr p).obj (HomologicalComplex₂.totalFiltration₁ I.bicomplex)).X n) := by
+  let T := (HomologicalComplex₂.totalFiltration₁ I.bicomplex)
   let F : ∀ (_p n : ℤ), Subobject (T.X.X n) := fun p n =>
     CochainComplex.filtrationSubobject T p n
   have hF (p n : ℤ) : F p n = Subobject.mk ((T.filtration.ι.app (op p)).f n) := rfl
@@ -105,15 +106,15 @@ lemma injective_gradedPiece_totalFiltration₁_X (p n : ℤ) :
         ← Category.assoc, FilteredComplexSpectralSequence.π_comp_pageMap, Category.assoc]⟩)
   obtain ⟨α, -⟩ := hpages.1
   obtain ⟨β, -⟩ := FilteredComplexSpectralSequence.exists_iso_gradedPiece_zeroPage T F hF hanti
-  have e : ((FilteredObject.gr p).obj T).X n ≅ (I.bicomplex.X p).X (n - p) :=
+  have e : ((CategoryTheory.FilteredObject.gr p).obj T).X n ≅ (I.bicomplex.X p).X (n - p) :=
     (β p (n - p) n (by omega)).symm ≪≫ α p (n - p)
   exact Injective.of_iso e.symm (I.injective p (n - p))
 
 /-- **The first total filtration of a Cartan-Eilenberg resolution is a complex of filtered
 injective objects**: it is finite in every degree and its graded pieces have injective terms. -/
 lemma isFilteredInjective_evalFil_totalFiltration₁ (n : ℤ) :
-    (CochainComplex.evalFil I.bicomplex.totalFiltration₁ n).IsFilteredInjective :=
-  (CochainComplex.isFilteredInjective_evalFil_iff I.bicomplex.totalFiltration₁ n).2
+    (CategoryTheory.FilteredObject.IsFilteredInjective (CochainComplex.evalFil (HomologicalComplex₂.totalFiltration₁ I.bicomplex) n)) :=
+  (CochainComplex.isFilteredInjective_evalFil_iff (HomologicalComplex₂.totalFiltration₁ I.bicomplex) n).2
     ⟨isDegreewiseFinite_totalFiltration₁ I n,
       fun p => injective_gradedPiece_totalFiltration₁_X I p n⟩
 
@@ -129,13 +130,13 @@ abbrev totalFiltration₁Pred (p : ℤᵒᵖ) : ℤ → ℤ → Prop := fun i _ 
 `CochainComplex.filtrationStepι`, whose ascribed type crosses the `Functor.const` seam in the
 codomain of `CategoryTheory.FilteredObject.Filtration.ι` once and for all. -/
 abbrev totalFiltration₁ι (p : ℤᵒᵖ) (n : ℤ) :
-    (I.bicomplex.totalFiltration₁.filtration.obj p).X n ⟶
+    ((HomologicalComplex₂.totalFiltration₁ I.bicomplex).filtration.obj p).X n ⟶
       (I.bicomplex.total (ComplexShape.up ℤ)).X n :=
-  (CochainComplex.filtrationStepι I.bicomplex.totalFiltration₁ p).f n
+  (CochainComplex.filtrationStepι (HomologicalComplex₂.totalFiltration₁ I.bicomplex) p).f n
 
 instance (p : ℤᵒᵖ) (n : ℤ) : Mono (totalFiltration₁ι I p n) :=
   inferInstanceAs
-    (Mono (imageSubobject (I.bicomplex.totalProjector (totalFiltration₁Pred p) n)).arrow)
+    (Mono (imageSubobject ((HomologicalComplex₂.totalProjector I.bicomplex (totalFiltration₁Pred p) n))).arrow)
 
 /-- The inclusion `(σ_{≥ p}K^•)^n ⟶ K^n`, at the spelling consumers present; see
 `totalFiltration₁ι`. -/
@@ -151,10 +152,10 @@ the projector cutting out `F^pTot(I)^n` fixes the composite; for `p > n` the sou
 `(σ_{≥ p}K^•)^n` vanishes and the composite is zero.  Either way the composite is fixed by the
 projector, hence factors through its image, which is the required factorization. -/
 lemma factors_totalAugmentation (p : ℤᵒᵖ) (n : ℤ) :
-    (imageSubobject (I.bicomplex.totalProjector (totalFiltration₁Pred p) n)).Factors
+    (imageSubobject ((HomologicalComplex₂.totalProjector I.bicomplex (totalFiltration₁Pred p) n))).Factors
       (stupidTruncationFiltrationι (K := K) p n ≫ totalAugmentationf I n) := by
   set g := stupidTruncationFiltrationι (K := K) p n ≫ totalAugmentationf I n with hg
-  have h : g ≫ I.bicomplex.totalProjector (totalFiltration₁Pred p) n = g := by
+  have h : g ≫ (HomologicalComplex₂.totalProjector I.bicomplex (totalFiltration₁Pred p) n) = g := by
     rw [hg]
     by_cases hp : p.unop ≤ n
     · dsimp only [totalAugmentationf]
@@ -166,9 +167,9 @@ lemma factors_totalAugmentation (p : ℤᵒᵖ) (n : ℤ) :
           (K.stupidTrunc (ComplexShape.embeddingUpIntGE p.unop)) p.unop n (by omega)
       rw [hz.eq_of_src (stupidTruncationFiltrationι (K := K) p n) 0, zero_comp, zero_comp]
   have hle : imageSubobject g ≤
-      imageSubobject (I.bicomplex.totalProjector (totalFiltration₁Pred p) n) := by
+      imageSubobject ((HomologicalComplex₂.totalProjector I.bicomplex (totalFiltration₁Pred p) n)) := by
     apply imageSubobject_le g
-      (g ≫ factorThruImageSubobject (I.bicomplex.totalProjector (totalFiltration₁Pred p) n))
+      (g ≫ factorThruImageSubobject ((HomologicalComplex₂.totalProjector I.bicomplex (totalFiltration₁Pred p) n)))
     rw [Category.assoc, imageSubobject_arrow_comp]
     exact h
   exact Subobject.factors_of_le g hle
@@ -177,9 +178,9 @@ lemma factors_totalAugmentation (p : ℤᵒᵖ) (n : ℤ) :
 /-- The inclusion of the `p`-th step of the first total filtration commutes with the
 differentials, stated at the spelling the step map's commutation square presents. -/
 lemma totalFiltration₁_d_ι (p : ℤᵒᵖ) (n n' : ℤ) :
-    (I.bicomplex.totalFiltration₁.filtration.obj p).d n n' ≫ totalFiltration₁ι I p n' =
+    ((HomologicalComplex₂.totalFiltration₁ I.bicomplex).filtration.obj p).d n n' ≫ totalFiltration₁ι I p n' =
       totalFiltration₁ι I p n ≫ (I.bicomplex.total (ComplexShape.up ℤ)).d n n' :=
-  CochainComplex.filtrationStepι_comm I.bicomplex.totalFiltration₁ p n n'
+  CochainComplex.filtrationStepι_comm (HomologicalComplex₂.totalFiltration₁ I.bicomplex) p n n'
 
 /-- The inclusion of the `p`-th brutal truncation step commutes with the differentials, stated at
 the spelling the step map's commutation square presents. -/
@@ -192,7 +193,7 @@ lemma stupidTruncationFiltration_d_ι (p : ℤᵒᵖ) (n n' : ℤ) :
 /-- The degree-`n` component of the `p`-th step of the filtered augmentation. -/
 def filteredTotalAugmentationStepf (p : ℤᵒᵖ) (n : ℤ) :
     ((CochainComplex.stupidTruncationFiltration K).filtration.obj p).X n ⟶
-      (I.bicomplex.totalFiltration₁.filtration.obj p).X n :=
+      ((HomologicalComplex₂.totalFiltration₁ I.bicomplex).filtration.obj p).X n :=
   Subobject.factorThru _ _ (factors_totalAugmentation I p n)
 
 lemma filteredTotalAugmentationStepf_ι (p : ℤᵒᵖ) (n : ℤ) :
@@ -203,7 +204,7 @@ lemma filteredTotalAugmentationStepf_ι (p : ℤᵒᵖ) (n : ℤ) :
 /-- The `p`-th step of the filtered augmentation, `σ_{≥ p}K^• ⟶ F^pTot(I)`. -/
 def filteredTotalAugmentationStep (p : ℤᵒᵖ) :
     (CochainComplex.stupidTruncationFiltration K).filtration.obj p ⟶
-      I.bicomplex.totalFiltration₁.filtration.obj p where
+      (HomologicalComplex₂.totalFiltration₁ I.bicomplex).filtration.obj p where
   f n := filteredTotalAugmentationStepf I p n
   comm' n n' _ := by
     have h : totalAugmentationf I n ≫ (I.bicomplex.total (ComplexShape.up ℤ)).d n n' =
@@ -222,7 +223,7 @@ first total filtration of a Cartan-Eilenberg resolution of `K^•`, whose spectr
 first spectral sequence of [Stacks, Tag 015J].  This is the morphism of filtered complexes which
 compares the two, and its underlying map is the augmentation `K^• ⟶ Tot(I)`. -/
 def filteredTotalAugmentation :
-    CochainComplex.stupidTruncationFiltration K ⟶ I.bicomplex.totalFiltration₁ :=
+    CochainComplex.stupidTruncationFiltration K ⟶ (HomologicalComplex₂.totalFiltration₁ I.bicomplex) :=
   FilteredObject.homMk (totalAugmentation I) (filteredTotalAugmentationStep I)
     (fun p => by
       apply HomologicalComplex.Hom.ext
@@ -244,3 +245,4 @@ end Augmentation
 end StacksDraft.CartanEilenbergResolutions
 
 end
+end Stacks

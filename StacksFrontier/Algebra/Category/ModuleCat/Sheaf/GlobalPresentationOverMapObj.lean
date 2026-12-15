@@ -31,10 +31,10 @@ variable {C : Type u} [Category.{v} C] {J : GrothendieckTopology C} {R : Sheaf J
 /-- **A global presentation restricts along an arrow of the site**, for any module on the
 larger slice. -/
 theorem hasGlobalPresentation_overMap_obj_globalPresentationOverMapObj {X Y : C} (f : X ⟶ Y)
-    (P : SheafOfModules.{w} (R.over Y)) (h : P.HasGlobalPresentation) :
-    ((SheafOfModules.overMap.{w} R f).obj P).HasGlobalPresentation := by
+    (P : SheafOfModules.{w} (R.over Y)) (h : (HasGlobalPresentation P)) :
+    (HasGlobalPresentation ((SheafOfModules.overMap.{w} R f).obj P)) := by
   have h1 (Z : C) : HasSheafify (J.over Z) AddCommGrpCat.{max u v w} :=
-    GrothendieckTopology.hasSheafify_addCommGrpCat.{max u v w, v, max u v} (J.over Z)
+    CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat.{max u v w, v, max u v} (J.over Z)
   have h2 (Z : C) : (J.over Z).WEqualsLocallyBijective AddCommGrpCat.{max u v w} :=
     AlgebraicGeometry.SheafOfModules.wEqualsLocallyBijective_addCommGrpCat.{max u v w,
       max u v, v} (J.over Z)

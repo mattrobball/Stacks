@@ -88,19 +88,21 @@ change `AlgebraicGeometry.Space.GroupAlgebraicSpace.baseChange` of **Stacks 043I
 * [Stacks Project, Tag 0DSJ](https://stacks.math.columbia.edu/tag/0DSJ)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 open MonObj MonoidalCategory CartesianMonoidalCategory
 open scoped CategoryTheory.MonObj CategoryTheory.MonoidalCategory
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] pointTopology
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- Pullbacks of presheaves on `BigFppfOver B S hS`, given directly: instance search for them
 times out under Lean v4.35.0. -/
@@ -135,7 +137,7 @@ private theorem range_pointsMap_preimage
       (ObjectProperty.homMk f : (⟨F', hF'⟩ : AlgebraicSpaces B S hS) ⟶ ⟨F, hF⟩) :=
     IsPullback.of_map_of_faithful
       (F := ObjectProperty.ι (fun T : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u =>
-        IsAlgebraicSpace B S hS T)) (Subfunctor.isPullback_preimage f V)
+        IsAlgebraicSpace B S hS T)) (CategoryTheory.Subfunctor.isPullback_preimage f V)
   refine Set.eq_of_subset_of_subset ?_ ?_
   · rintro x ⟨z, rfl⟩
     refine ⟨pointsMap B S hS (V.preimage f).toFunctor (V.fromPreimage f) z, ?_⟩
@@ -174,7 +176,7 @@ private theorem isUnramified_fromPreimage (hX : IsAlgebraicSpace B S hS X)
       (ObjectProperty.homMk V.ι : (⟨V.toFunctor, hV.1⟩ : AlgebraicSpaces B S hS) ⟶ ⟨Y, hY⟩)
       from IsPullback.of_map_of_faithful
         (F := ObjectProperty.ι (fun T : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u =>
-          IsAlgebraicSpace B S hS T)) (Subfunctor.isPullback_preimage f V).flip) hf
+          IsAlgebraicSpace B S hS T)) (CategoryTheory.Subfunctor.isPullback_preimage f V).flip) hf
 
 /-- The restriction of a morphism of algebraic spaces over `S` above an open subspace of its
 target is unramified exactly when the morphism itself is unramified on the inverse image of that
@@ -190,12 +192,12 @@ private theorem isUnramified_pullbackSnd_iff (hX : IsAlgebraicSpace B S hS X)
       IsUnramified B S hS ((V.preimage f).ι ≫ f) := by
   have hpre : IsOpenSubspace B S hS (V.preimage f) :=
     isOpenSubspace_preimage B S hS f V hY hX hV
-  have hsq := (Subfunctor.isPullback_preimage f V).flip
+  have hsq := (CategoryTheory.Subfunctor.isPullback_preimage f V).flip
   have hsnd : (hsq.isoIsPullback _ _ (IsPullback.of_hasPullback f V.ι)).hom ≫
       pullback.snd f V.ι = V.fromPreimage f :=
     IsPullback.isoIsPullback_hom_snd _ _ hsq (IsPullback.of_hasPullback f V.ι)
   have hiso := (holdsOnEveryEtaleChart_precomp_iso B S hS
-    (@_root_.AlgebraicGeometry.Unramified.{u} : MorphismProperty Scheme.{u})
+    (@Unramified.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
     (hsq.isoIsPullback _ _ (IsPullback.of_hasPullback f V.ι)) (pullback.snd f V.ι)).trans
       (Iff.of_eq (congrArg (IsUnramified B S hS) hsnd))
   refine hiso.trans ?_
@@ -317,7 +319,7 @@ the group over the image of the point. -/
 private theorem pointsMap_fst_one_baseChange (G : GroupAlgebraicSpace B S hS Bs hBs)
     {Bt : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (hBt : IsAlgebraicSpace B S hS Bt) (f : Bt ⟶ Bs)
     (b : points B S hS Bt) :
-    pointsMap B S hS (pullback G.obj.X.hom f) (pullback.fst G.obj.X.hom f)
+    pointsMap B S hS (Limits.pullback G.obj.X.hom f) (pullback.fst G.obj.X.hom f)
         (pointsMap B S hS Bt
           (MonObj.one (X := (GroupAlgebraicSpace.baseChange B S hS hBt f G).obj.X)).left b) =
       pointsMap B S hS Bs (MonObj.one (X := G.obj.X)).left (pointsMap B S hS Bt f b) := by
@@ -344,10 +346,10 @@ private theorem isQuasiFiniteAt_one_baseChange_iff (G : GroupAlgebraicSpace B S 
       (ObjectProperty.homMk G.obj.X.hom :
         (⟨G.obj.X.left, G.property⟩ : AlgebraicSpaces B S hS) ⟶ ⟨Bs, hBs⟩)
       (ObjectProperty.homMk f : (⟨Bt, hBt⟩ : AlgebraicSpaces B S hS) ⟶ ⟨Bs, hBs⟩)) hG
-  have hiff : ∀ x : points B S hS (pullback G.obj.X.hom f),
+  have hiff : ∀ x : points B S hS (Limits.pullback G.obj.X.hom f),
       IsQuasiFiniteAt B S hS (pullback.snd G.obj.X.hom f) x ↔
         IsQuasiFiniteAt B S hS G.obj.X.hom
-          (pointsMap B S hS (pullback G.obj.X.hom f) (pullback.fst G.obj.X.hom f) x) :=
+          (pointsMap B S hS (Limits.pullback G.obj.X.hom f) (pullback.fst G.obj.X.hom f) x) :=
     fun x => Set.ext_iff.mp hlocus x
   have hpoint := pointsMap_fst_one_baseChange B S hS G hBt f b
   exact (hiff _).trans (Iff.of_eq (congrArg (IsQuasiFiniteAt B S hS G.obj.X.hom) hpoint))
@@ -546,10 +548,10 @@ private theorem isUnramifiedAt_one_baseChange_iff (G : GroupAlgebraicSpace B S h
       (ObjectProperty.homMk G.obj.X.hom :
         (⟨G.obj.X.left, G.property⟩ : AlgebraicSpaces B S hS) ⟶ ⟨Bs, hBs⟩)
       (ObjectProperty.homMk f : (⟨Bt, hBt⟩ : AlgebraicSpaces B S hS) ⟶ ⟨Bs, hBs⟩)) hG
-  have hiff : ∀ x : points B S hS (pullback G.obj.X.hom f),
+  have hiff : ∀ x : points B S hS (Limits.pullback G.obj.X.hom f),
       IsUnramifiedAt B S hS (pullback.snd G.obj.X.hom f) x ↔
         IsUnramifiedAt B S hS G.obj.X.hom
-          (pointsMap B S hS (pullback G.obj.X.hom f) (pullback.fst G.obj.X.hom f) x) :=
+          (pointsMap B S hS (Limits.pullback G.obj.X.hom f) (pullback.fst G.obj.X.hom f) x) :=
     fun x => Set.ext_iff.mp hlocus x
   have hpoint := pointsMap_fst_one_baseChange B S hS G hBt f b
   exact (hiff _).trans (Iff.of_eq (congrArg (IsUnramifiedAt B S hS G.obj.X.hom) hpoint))
@@ -676,3 +678,4 @@ theorem mem_unramifiedBaseLocus_iff (G : GroupAlgebraicSpace B S hS Bs hBs)
 end AlgebraicGeometry.Space
 
 end
+end Stacks

@@ -73,7 +73,7 @@ abbrev univQuot : Type u :=
 
 /-- The coefficient ring `univBase n d` in universe `u` is isomorphic to
 `AlgebraicGeometry.universalCoefficientRing n d`. -/
-def univBaseEquiv : univBase.{u} n d ≃+* universalCoefficientRing n d :=
+def univBaseEquiv : univBase.{u} n d ≃+* AlgebraicGeometry.universalCoefficientRing n d :=
   MvPolynomial.mapEquiv _ ULift.ringEquiv
 
 /-- `Stacks.TateMap.univBaseEquiv` is a left inverse of `Stacks.TateMap.univBaseMap`. -/
@@ -85,13 +85,13 @@ theorem univBaseEquiv_comp_univBaseMap :
 `AlgebraicGeometry.universalCoefficientRing n d`. -/
 def univPolyRingEquiv :
     MvPolynomial (Fin n) (univBase.{u} n d) ≃+*
-      MvPolynomial (Fin n) (universalCoefficientRing n d) :=
+      MvPolynomial (Fin n) (AlgebraicGeometry.universalCoefficientRing n d) :=
   MvPolynomial.mapEquiv _ (univBaseEquiv.{u} n d)
 
 /-- `Stacks.TateMap.univPolyRingEquiv` sends the universal polynomial `univPoly n d i` to
 `AlgebraicGeometry.universalPolynomial n d i`. -/
 theorem univPolyRingEquiv_univPoly (i : Fin n) :
-    univPolyRingEquiv.{u} n d (univPoly n d i) = universalPolynomial n d i := by
+    univPolyRingEquiv.{u} n d (univPoly n d i) = AlgebraicGeometry.universalPolynomial n d i := by
   rw [univPolyRingEquiv, MvPolynomial.mapEquiv_apply, univPoly, MvPolynomial.map_map]
   change MvPolynomial.map ((univBaseEquiv.{u} n d).toRingHom.comp (univBaseMap.{u} n d)) _ = _
   rw [univBaseEquiv_comp_univBaseMap, MvPolynomial.map_id]
@@ -100,26 +100,26 @@ theorem univPolyRingEquiv_univPoly (i : Fin n) :
 `AlgebraicGeometry.universalRelationIdeal n d`. -/
 theorem map_univPolyRingEquiv_span :
     Ideal.map (univPolyRingEquiv.{u} n d) (Ideal.span (Set.range (univPoly n d))) =
-      universalRelationIdeal n d := by
+      AlgebraicGeometry.universalRelationIdeal n d := by
   rw [Ideal.map_span, ← Set.range_comp]
   exact congrArg (fun s ↦ Ideal.span (Set.range s)) (funext (univPolyRingEquiv_univPoly n d))
 
 /-- The universal quotient ring `univQuot n d` is isomorphic to
 `AlgebraicGeometry.universalQuotientRing n d`. -/
-def univQuotEquiv : univQuot.{u} n d ≃+* universalQuotientRing n d :=
+def univQuotEquiv : univQuot.{u} n d ≃+* AlgebraicGeometry.universalQuotientRing n d :=
   Ideal.quotientEquiv _ _ (univPolyRingEquiv.{u} n d) (map_univPolyRingEquiv_span n d).symm
 
 /-- The universal quotient ring is a domain. -/
 instance : IsDomain (univQuot.{u} n d) := by
-  obtain ⟨e⟩ := universalQuotientRing_polynomial n d
+  obtain ⟨e⟩ := AlgebraicGeometry.universalQuotientRing_polynomial n d
   exact ((univQuotEquiv.{u} n d).trans e).isDomain_iff.mpr inferInstance
 
 /-- The Jacobian determinant commutes with a change of coefficients. -/
 theorem map_jacobianDet {R S : Type*} [CommRing R] [CommRing S] (φ : R →+* S) {m : ℕ}
     (v : Fin m → MvPolynomial (Fin m) R) :
-    MvPolynomial.map φ (FullRankJacobianSituation.jacobianDet v) =
-      FullRankJacobianSituation.jacobianDet (fun i ↦ MvPolynomial.map φ (v i)) := by
-  rw [FullRankJacobianSituation.jacobianDet, RingHom.map_det]
+    MvPolynomial.map φ (AlgebraicGeometry.FullRankJacobianSituation.jacobianDet v) =
+      AlgebraicGeometry.FullRankJacobianSituation.jacobianDet (fun i ↦ MvPolynomial.map φ (v i)) := by
+  rw [AlgebraicGeometry.FullRankJacobianSituation.jacobianDet, RingHom.map_det]
   congr 1
   ext i j
   simp [MvPolynomial.pderiv_map]
@@ -128,29 +128,29 @@ theorem map_jacobianDet {R S : Type*} [CommRing R] [CommRing S] (φ : R →+* S)
 ring, for a positive degree bound. -/
 theorem jacobianDet_univPoly_ne_zero [NeZero d] :
     Ideal.Quotient.mk (Ideal.span (Set.range (univPoly.{u} n d)))
-      (FullRankJacobianSituation.jacobianDet (univPoly.{u} n d)) ≠ 0 := by
+      (AlgebraicGeometry.FullRankJacobianSituation.jacobianDet (univPoly.{u} n d)) ≠ 0 := by
   by_cases hn : n = 0
   · subst hn
-    rw [FullRankJacobianSituation.jacobianDet, Matrix.det_isEmpty, map_one]
+    rw [AlgebraicGeometry.FullRankJacobianSituation.jacobianDet, Matrix.det_isEmpty, map_one]
     exact one_ne_zero
   have : NeZero n := ⟨hn⟩
   intro h
   rw [Ideal.Quotient.eq_zero_iff_mem] at h
-  have heq : univPolyRingEquiv.{u} n d (FullRankJacobianSituation.jacobianDet (univPoly n d)) =
-      FullRankJacobianSituation.jacobianDet (universalPolynomial n d) := by
+  have heq : univPolyRingEquiv.{u} n d (AlgebraicGeometry.FullRankJacobianSituation.jacobianDet (univPoly n d)) =
+      AlgebraicGeometry.FullRankJacobianSituation.jacobianDet (AlgebraicGeometry.universalPolynomial n d) := by
     rw [univPolyRingEquiv, MvPolynomial.mapEquiv_apply, map_jacobianDet]
     congr 1
     exact funext (univPolyRingEquiv_univPoly n d)
   have hmem := Ideal.mem_map_of_mem (univPolyRingEquiv.{u} n d) h
   rw [map_univPolyRingEquiv_span, heq] at hmem
-  exact universalJacobian_ne_zero n d (Ideal.Quotient.eq_zero_iff_mem.mpr hmem)
+  exact AlgebraicGeometry.universalJacobian_ne_zero n d (Ideal.Quotient.eq_zero_iff_mem.mpr hmem)
 
 /-- The universal quotient ring is unramified over the coefficient ring at its generic point. -/
 theorem isUnramifiedAt_bot_univQuot [NeZero d] :
     Algebra.IsUnramifiedAt (univBase.{u} n d) (⊥ : Ideal (univQuot.{u} n d)) := by
   set J := Ideal.Quotient.mk (Ideal.span (Set.range (univPoly.{u} n d)))
-    (FullRankJacobianSituation.jacobianDet (univPoly.{u} n d))
-  have h := FullRankJacobianSituation.etale_away_jacobianDet (univPoly.{u} n d)
+    (AlgebraicGeometry.FullRankJacobianSituation.jacobianDet (univPoly.{u} n d))
+  have h := AlgebraicGeometry.FullRankJacobianSituation.etale_away_jacobianDet (univPoly.{u} n d)
     (I := Ideal.span (Set.range (univPoly.{u} n d))) rfl (Localization.Away J)
   rw [← IsScalarTower.algebraMap_eq, RingHom.etale_algebraMap] at h
   exact isUnramifiedAt_bot_of_formallyUnramified_away J (jacobianDet_univPoly_ne_zero n d)
@@ -168,7 +168,7 @@ theorem isNiceChart_localizedCompleteIntersection {A : Type u} [CommRing A] [IsN
     [IsDomain (MvPolynomial (Fin m) A ⧸ Ideal.span (Set.range f))]
     [Algebra.IsUnramifiedAt A (⊥ : Ideal (MvPolynomial (Fin m) A ⧸ Ideal.span (Set.range f)))] :
     IsNiceChart A (localizedCompleteIntersection A m h f) := by
-  have e := localizedQuotientEquiv A m h f
+  have e := Discriminant.localizedQuotientEquiv A m h f
   have hloc := isLocalization_away_localizedQuotient A m h f
   have : IsScalarTower A (MvPolynomial (Fin m) A ⧸ Ideal.span (Set.range f))
       (localizedQuotient A m h f) := IsScalarTower.of_algebraMap_eq fun _ ↦ rfl

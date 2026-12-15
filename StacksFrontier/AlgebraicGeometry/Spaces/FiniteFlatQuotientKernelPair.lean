@@ -217,14 +217,14 @@ Together with finite local freeness and surjectivity of `f` this is what
 `AlgebraicGeometry.finiteFlatQuotientOfIsPullback` consumes; the existence of `f` is the
 content of Stacks 07S6 and is a hypothesis here, so nothing in this file carries that tag. -/
 @[sga "3 IV 4.6.5" "Converse direction"]
-theorem isPullback_of_quotientSheaf_isRepresented {S : Scheme.{u}} (G : GroupoidScheme S)
+theorem _root_.Stacks.AlgebraicGeometry.isPullback_of_quotientSheaf_isRepresented {S : Scheme.{u}} (G : GroupoidScheme S)
     [IsEquivalenceRelation G.target G.source] {M : Over S} (f : G.objects ⟶ M)
-    (B : BigFppfSite.{u}) (hS : B.Contains S)
+    (B : Stacks.AlgebraicGeometry.BigFppfSite.{u}) (hS : B.Contains S)
     (hU : B.Contains G.objects.left) (hR : B.Contains G.arrows.left)
-    [HasSheafify (BigFppfOver.topology B S hS) (Type u)]
+    [HasSheafify (Stacks.AlgebraicGeometry.BigFppfOver.topology B S hS) (Type u)]
     (hrep :
-      let F : BigFppfOver B S hS ⥤ Over S := Over.post B.inclusion
-      let J := BigFppfOver.topology B S hS
+      let F : Stacks.AlgebraicGeometry.BigFppfOver B S hS ⥤ Over S := Over.post B.inclusion
+      let J := Stacks.AlgebraicGeometry.BigFppfOver.topology B S hS
       let j : PreRelation G.arrows G.objects := prod.lift G.target G.source
       ∃ hM : Presheaf.IsSheaf J (points F M),
         ∃ q : quotientSheaf J F j ⟶ (⟨points F M, hM⟩ : Sheaf J (Type u)),
@@ -241,8 +241,8 @@ theorem isPullback_of_quotientSheaf_isRepresented {S : Scheme.{u}} (G : Groupoid
     rw [htgt, hsrc]; infer_instance
   have hsplit := (isEquivalenceRelation_iff_mono_and_isPreEquivalenceRelation
     (prod.lift G.target G.source : PreRelation G.arrows G.objects)).mp hequiv
-  have hinj : ∀ (T : (BigFppfOver B S hS)ᵒᵖ)
-      (x y : ToType ((quotientSheaf (BigFppfOver.topology B S hS) (Over.post B.inclusion)
+  have hinj : ∀ (T : (Stacks.AlgebraicGeometry.BigFppfOver B S hS)ᵒᵖ)
+      (x y : ToType ((quotientSheaf (Stacks.AlgebraicGeometry.BigFppfOver.topology B S hS) (Over.post B.inclusion)
         (prod.lift G.target G.source : PreRelation G.arrows G.objects)).obj.obj T)),
       q.hom.app T x = q.hom.app T y → x = y := by
     intro T x y h
@@ -250,10 +250,10 @@ theorem isPullback_of_quotientSheaf_isRepresented {S : Scheme.{u}} (G : Groupoid
     exact ((isIso_iff_bijective (q.hom.app T)).mp inferInstance).1 h
   have hPB : B.Contains (pullback f f).left :=
     lt_of_eq_of_lt
-      (Scheme.size_congr (X := (pullback f f).left) (PreservesPullback.iso (Over.forget S) f f))
-      (Scheme.size_pullback_lt f.left f.left hU hU)
+      (Stacks.AlgebraicGeometry.Scheme.size_congr (X := (pullback f f).left) (PreservesPullback.iso (Over.forget S) f f))
+      (Stacks.AlgebraicGeometry.Scheme.size_pullback_lt f.left f.left hU hU)
   have hw := target_comp_eq_source_comp_of_quotientSheafFactor
-    (BigFppfOver.topology B S hS) (Over.post (X := B.obj hS) B.inclusion)
+    (Stacks.AlgebraicGeometry.BigFppfOver.topology B S hS) (Over.post (X := B.obj hS) B.inclusion)
     (Over.mk (X := B.obj hS) (Y := (⟨G.objects.left, hU⟩ : B.Schemes))
       (ObjectProperty.homMk G.objects.hom)) rfl
     (prod.lift G.target G.source) f q.hom hfac
@@ -263,13 +263,13 @@ theorem isPullback_of_quotientSheaf_isRepresented {S : Scheme.{u}} (G : Groupoid
       (PreRelation.target (prod.lift G.target G.source : PreRelation G.arrows G.objects))
       (PreRelation.source (prod.lift G.target G.source : PreRelation G.arrows G.objects))
       f f :=
-    isPullback_of_quotientSheafFactor (BigFppfOver.topology B S hS)
+    isPullback_of_quotientSheafFactor (Stacks.AlgebraicGeometry.BigFppfOver.topology B S hS)
       (Over.post (X := B.obj hS) B.inclusion)
       (Over.mk (X := B.obj hS) (Y := (⟨G.objects.left, hU⟩ : B.Schemes))
         (ObjectProperty.homMk G.objects.hom)) rfl
       (prod.lift G.target G.source) (hmonoj := hsplit.1) hsplit.2
-      (BigFppfOver.isSheaf_post_inclusion_op_comp_yoneda_obj B S hS G.arrows)
-      (BigFppfOver.isSheaf_post_inclusion_op_comp_yoneda_obj B S hS G.objects)
+      (Stacks.AlgebraicGeometry.BigFppfOver.isSheaf_post_inclusion_op_comp_yoneda_obj B S hS G.arrows)
+      (Stacks.AlgebraicGeometry.BigFppfOver.isSheaf_post_inclusion_op_comp_yoneda_obj B S hS G.objects)
       f hw q.hom hinj hfac
       (Y := Over.mk (X := B.obj hS) (Y := (⟨(pullback f f).left, hPB⟩ : B.Schemes))
         (ObjectProperty.homMk (pullback f f).hom)) (Iso.refl _)

@@ -47,16 +47,18 @@ Everything is read at `CategoryTheory.HasDerivedCategory.standard`, the model at
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 open Stacks.Cohomology.DerivedAdjunctionOnRingedSpaces RingedSpaceModuleAdjunction
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance 100000] HasDerivedCategory.standard
 
-variable (R : Type u) [CommRing R] {X Y : Over (Spec (.of R))} (f : X ⟶ Y)
+variable (R : Type u) [CommRing R] {X Y : Over (AlgebraicGeometry.Spec (.of R))} (f : X ⟶ Y)
 
 /-- **The derived direct image along a morphism of schemes over `Spec R` is `R`-linear.** -/
 theorem derivedPushforward_linear :
@@ -71,7 +73,7 @@ theorem derivedPushforward_linear :
     modulesLinear R Y
   have : (RingedSpaceModuleAdjunction.modulePushforward f.left.toLRSHom.toShHom).Linear R :=
     over_pushforward_linear R f
-  exact Functor.linear_of_isRightDerivedFunctor R
+  exact CategoryTheory.Functor.linear_of_isRightDerivedFunctor R
     (HomotopyCategory.quasiIso _ (ComplexShape.up ℤ))
     (derivedPushforward f.left.toLRSHom.toShHom)
     ((pushforwardToDerivedCategory f.left.toLRSHom.toShHom).totalRightDerivedUnit
@@ -90,7 +92,7 @@ theorem derivedPullback_linear :
     modulesLinear R Y
   have : (RingedSpaceModuleAdjunction.modulePullback f.left.toLRSHom.toShHom).Linear R :=
     over_pullback_linear R f
-  exact Functor.linear_of_isLeftDerivedFunctor R
+  exact CategoryTheory.Functor.linear_of_isLeftDerivedFunctor R
     (HomotopyCategory.quasiIso _ (ComplexShape.up ℤ))
     (derivedPullback f.left.toLRSHom.toShHom)
     ((pullbackOnHomotopy f.left.toLRSHom.toShHom).totalLeftDerivedCounit
@@ -100,7 +102,7 @@ theorem derivedPullback_linear :
 
 section Tensor
 
-variable (Z : Over (Spec (.of R)))
+variable (Z : Over (AlgebraicGeometry.Spec (.of R)))
 
 /-- **Tensoring on the right with a fixed module sheaf on an `R`-scheme is `R`-linear**: it is
 isomorphic to tensoring on the left (`Stacks.SheafOfModules.Tensor.sheafTensorBraiding`), which
@@ -170,21 +172,21 @@ end Tensor
 /-! ### The Fourier-Mukai functor -/
 
 /-- The fibre product `A ×_R B` of two schemes over `Spec R`, as a scheme over `Spec R`. -/
-abbrev overPullback (A B : Over (Spec (.of R))) : Over (Spec (.of R)) :=
+abbrev overPullback (A B : Over (AlgebraicGeometry.Spec (.of R))) : Over (AlgebraicGeometry.Spec (.of R)) :=
   Over.mk (pullback.fst A.hom B.hom ≫ A.hom)
 
 /-- **The Fourier-Mukai functor of a kernel on `A ×_R B` is `R`-linear**, for schemes `A` and
 `B` over `Spec R`: it is the composite of the derived pullback along the first projection, the
 derived tensor product with the kernel and the derived direct image along the second projection,
 each of which is `R`-linear. -/
-theorem fourierMukai_linear (A B : Over (Spec (.of R)))
-    (M : DerivedCategory (pullback A.hom B.hom).Modules) :
+theorem fourierMukai_linear (A B : Over (AlgebraicGeometry.Spec (.of R)))
+    (M : DerivedCategory (Limits.pullback A.hom B.hom).Modules) :
     letI : Linear R A.left.Modules := modulesLinear R A
     letI : Linear R B.left.Modules := modulesLinear R B
     (fourierMukai A.hom B.hom M).Linear R := by
   let : Linear R A.left.Modules := modulesLinear R A
   let : Linear R B.left.Modules := modulesLinear R B
-  let : Linear R (pullback A.hom B.hom).Modules := modulesLinear R (overPullback R A B)
+  let : Linear R (Limits.pullback A.hom B.hom).Modules := modulesLinear R (overPullback R A B)
   have h₁ : (fourierMukaiPullback A.hom B.hom).Linear R := derivedPullback_linear R
     (Over.homMk (pullback.fst A.hom B.hom) rfl : overPullback R A B ⟶ A)
   have h₃ : (fourierMukaiPushforward A.hom B.hom).Linear R := derivedPushforward_linear R
@@ -205,24 +207,24 @@ open Stacks.Perfect.BoundedLocallyFreeComplexes (PerfectDerivedCategory)
 flat, proper and of finite presentation and a Noetherian second factor: `L pr_1^*E` is perfect,
 so is its derived tensor product with the kernel ([Stacks, Tag 09J5]), and `pr₂`, a base change of
 the first factor, is flat, proper and of finite presentation, so [Stacks, Tag 0B6G] applies. -/
-theorem isPerfect_fourierMukai_obj {S X Y : Scheme.{u}} (f : X ⟶ S) (g : Y ⟶ S) [IsNoetherian Y]
-    [Flat f] [IsProper f] [LocallyOfFinitePresentation f]
-    {M : DerivedCategory (pullback f g).Modules}
-    (hM : IsPerfect (X := (pullback f g).toRingedSpace) M)
+theorem isPerfect_fourierMukai_obj {S X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S) (g : Y ⟶ S) [AlgebraicGeometry.IsNoetherian Y]
+    [AlgebraicGeometry.Flat f] [AlgebraicGeometry.IsProper f] [AlgebraicGeometry.LocallyOfFinitePresentation f]
+    {M : DerivedCategory (Limits.pullback f g).Modules}
+    (hM : IsPerfect (X := (Limits.pullback f g).toRingedSpace) M)
     {E : DerivedCategory X.Modules} (hE : IsPerfect (X := X.toRingedSpace) E) :
     IsPerfect (X := Y.toRingedSpace) ((fourierMukai f g M).obj E) := by
-  have i1 : Flat (pullback.snd f g) := inferInstance
-  have i2 : IsProper (pullback.snd f g) := inferInstance
-  have i3 : LocallyOfFinitePresentation (pullback.snd f g) := inferInstance
-  have h1 : IsPerfect (X := (pullback f g).toRingedSpace) ((fourierMukaiPullback f g).obj E) :=
+  have i1 : AlgebraicGeometry.Flat (pullback.snd f g) := inferInstance
+  have i2 : AlgebraicGeometry.IsProper (pullback.snd f g) := inferInstance
+  have i3 : AlgebraicGeometry.LocallyOfFinitePresentation (pullback.snd f g) := inferInstance
+  have h1 : IsPerfect (X := (Limits.pullback f g).toRingedSpace) ((fourierMukaiPullback f g).obj E) :=
     RingedSpace.KFlatDerivedPullback.isPerfect_derivedPullback _ E hE
   have h2 := isPerfect_dtenR _ _ h1 hM
   exact isPerfect_dpush_of_perfect_of_isProper (pullback.snd f g) _ h2
 
-variable (A B : Over (Spec (.of R))) [Flat A.hom] [IsProper A.hom]
-  [LocallyOfFinitePresentation A.hom] [IsNoetherian B.left]
-  {M : DerivedCategory (pullback A.hom B.hom).Modules}
-  (hM : IsPerfect (X := (pullback A.hom B.hom).toRingedSpace) M)
+variable (A B : Over (AlgebraicGeometry.Spec (.of R))) [AlgebraicGeometry.Flat A.hom] [AlgebraicGeometry.IsProper A.hom]
+  [AlgebraicGeometry.LocallyOfFinitePresentation A.hom] [AlgebraicGeometry.IsNoetherian B.left]
+  {M : DerivedCategory (Limits.pullback A.hom B.hom).Modules}
+  (hM : IsPerfect (X := (Limits.pullback A.hom B.hom).toRingedSpace) M)
 
 /-- **The Fourier-Mukai functor `Φ_M : D_perf(𝒪_A) ⥤ D_perf(𝒪_B)`** of a perfect kernel, for `A`
 flat, proper and of finite presentation over `Spec R` and `B` Noetherian. -/
@@ -246,3 +248,4 @@ theorem perfectFourierMukaiOver_linear :
 end Perfect
 
 end AlgebraicGeometry
+end Stacks

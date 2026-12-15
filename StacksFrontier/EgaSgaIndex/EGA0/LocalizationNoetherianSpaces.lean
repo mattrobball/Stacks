@@ -84,7 +84,7 @@ add_to_ega "0 1.0.5" "partial" IsIntegral.of_mem_of_fg
 add_to_ega "0 1.0.5" Module.Finite
 add_to_ega "0 1.0.5" "partial" Module.Finite.finiteType
 add_to_ega "0 1.0.5" Module.FinitePresentation
-add_to_ega "0 1.0.5" "partial" Module.FinitePresentation.of_exact_third
+add_to_ega "0 1.0.5" "partial" Stacks.Module.FinitePresentation.of_exact_third
 add_to_ega "0 1.0.5" "partial" Module.Presentation.finite
 add_to_ega "0 1.0.5" "partial" Module.Presentation.finitePresentation
 add_to_ega "0 1.0.5" "partial" Module.exists_finite_presentation

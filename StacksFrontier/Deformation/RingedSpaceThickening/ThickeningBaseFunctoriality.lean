@@ -17,9 +17,10 @@ solutions of (08U7) related by a morphism of solutions.
 * [Stacks Project, Tag 08U7](https://stacks.math.columbia.edu/tag/08U7)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits Opposite TopologicalSpace
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite _root_.TopologicalSpace
 open RingedSpaceModuleAdjunction
 
 universe u
@@ -90,3 +91,4 @@ theorem thickeningBase_comp_thickeningBase {X₀ X₁ X₂ : RingedSpace.{u, u}}
 end AlgebraicGeometry.RingedSpaceThickening
 
 end
+end Stacks

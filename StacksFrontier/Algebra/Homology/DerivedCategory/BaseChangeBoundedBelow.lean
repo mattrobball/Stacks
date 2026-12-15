@@ -56,10 +56,10 @@ variable {A : Type uA} [Category.{vA} A] [Abelian A] [HasDerivedCategory.{wA} A]
   [PreservesFiniteColimits F]
 
 /-- For an exact functor the right derived functor on `D⁺` is the induced functor. -/
-def rightDerivedFunctorPlusIsoMapDerivedCategoryPlus :
-    F.rightDerivedFunctorPlus ≅ F.mapDerivedCategoryPlus :=
+def _root_.Stacks.CategoryTheory.Functor.rightDerivedFunctorPlusIsoMapDerivedCategoryPlus :
+    F.rightDerivedFunctorPlus ≅ (Stacks.CategoryTheory.Functor.mapDerivedCategoryPlus F) :=
   haveI : IsIso F.rightDerivedFunctorPlusUnith :=
-    isIso_rightDerivedFunctorPlusUnit_of_preservesHomology F
+    Stacks.CategoryTheory.Functor.isIso_rightDerivedFunctorPlusUnit_of_preservesHomology F
   haveI : Localization.Lifting (DerivedCategory.Plus.Qh (C := A))
       (HomotopyCategory.Plus.quasiIso A)
       (F.mapHomotopyCategoryPlus ⋙ DerivedCategory.Plus.Qh) F.rightDerivedFunctorPlus :=
@@ -67,12 +67,12 @@ def rightDerivedFunctorPlusIsoMapDerivedCategoryPlus :
   Localization.liftNatIso DerivedCategory.Plus.Qh (HomotopyCategory.Plus.quasiIso A)
     (F.mapHomotopyCategoryPlus ⋙ DerivedCategory.Plus.Qh)
     (F.mapHomotopyCategoryPlus ⋙ DerivedCategory.Plus.Qh)
-    F.rightDerivedFunctorPlus F.mapDerivedCategoryPlus (Iso.refl _)
+    F.rightDerivedFunctorPlus (Stacks.CategoryTheory.Functor.mapDerivedCategoryPlus F) (Iso.refl _)
 
 /-- Every object is right acyclic for an exact functor. -/
-theorem rightAcyclic_of_exact (X : A) : F.rightAcyclic X := by
+theorem _root_.Stacks.CategoryTheory.Functor.rightAcyclic_of_exact (X : A) : (Stacks.CategoryTheory.Functor.rightAcyclic F X) := by
   have : IsIso F.rightDerivedFunctorPlusUnith :=
-    isIso_rightDerivedFunctorPlusUnit_of_preservesHomology F
+    Stacks.CategoryTheory.Functor.isIso_rightDerivedFunctorPlusUnit_of_preservesHomology F
   have hd := (F.rightDerivedFunctorPlus.isRightDerivedFunctor_iff_isIso_rightDerivedDesc
     F.rightDerivedFunctorPlusUnith (HomotopyCategory.Plus.quasiIso A) _
     ((F.mapHomotopyCategoryPlus ⋙ DerivedCategory.Plus.Qh).totalRightDerivedUnit
@@ -107,18 +107,18 @@ enough injectives, let `F : A ⥤ B` and `F' : A' ⥤ B'` be additive, let `α �
 that `α` carries every injective object of `A` to an object right acyclic for `F'`. Then
 `Dα ⋙ RF' ≅ RF ⋙ Dβ` as functors `D⁺(A) ⥤ D⁺(B')`. -/
 def derivedBaseChangePlusIso (e : α ⋙ F' ≅ F ⋙ β)
-    (hacyclic : ∀ I : A, Injective I → F'.rightAcyclic (α.obj I)) :
-    α.mapDerivedCategoryPlus ⋙ F'.rightDerivedFunctorPlus ≅
-      F.rightDerivedFunctorPlus ⋙ β.mapDerivedCategoryPlus :=
+    (hacyclic : ∀ I : A, Injective I → (CategoryTheory.Functor.rightAcyclic F' (α.obj I))) :
+    (CategoryTheory.Functor.mapDerivedCategoryPlus α) ⋙ F'.rightDerivedFunctorPlus ≅
+      F.rightDerivedFunctorPlus ⋙ (CategoryTheory.Functor.mapDerivedCategoryPlus β) :=
   Functor.isoWhiskerRight
-      (Functor.rightDerivedFunctorPlusIsoMapDerivedCategoryPlus α).symm
+      (CategoryTheory.Functor.rightDerivedFunctorPlusIsoMapDerivedCategoryPlus α).symm
       F'.rightDerivedFunctorPlus ≪≫
-    (Functor.rightDerivedFunctorPlusCompIsoOfRightAcyclic α F' hacyclic).symm ≪≫
-    Functor.rightDerivedFunctorPlusNatIso e ≪≫
-    Functor.rightDerivedFunctorPlusCompIsoOfRightAcyclic F β
-      (fun I _ ↦ Functor.rightAcyclic_of_exact β (F.obj I)) ≪≫
+    (CategoryTheory.Functor.rightDerivedFunctorPlusCompIsoOfRightAcyclic α F' hacyclic).symm ≪≫
+    CategoryTheory.Functor.rightDerivedFunctorPlusNatIso e ≪≫
+    CategoryTheory.Functor.rightDerivedFunctorPlusCompIsoOfRightAcyclic F β
+      (fun I _ ↦ CategoryTheory.Functor.rightAcyclic_of_exact β (F.obj I)) ≪≫
     Functor.isoWhiskerLeft F.rightDerivedFunctorPlus
-      (Functor.rightDerivedFunctorPlusIsoMapDerivedCategoryPlus β)
+      (CategoryTheory.Functor.rightDerivedFunctorPlusIsoMapDerivedCategoryPlus β)
 
 end BaseChange
 

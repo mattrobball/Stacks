@@ -161,8 +161,8 @@ theorem derivedTwoSquare_eq_pullbackComparison {K : B ⥤ A'} [K.Additive]
     (c₁ : E' ⋙ Lf' ≅ K) (c₂ : Lf ⋙ E ≅ K) :
     derivedTwoSquare (TwoSquare.mk _ _ _ _ (c₁.hom ≫ c₂.inv)) =
       Stacks.CategoryTheory.BaseChange.pullbackComparison
-        (Functor.mapDerivedCategoryCompIsoOfIso c₁).symm
-        (Functor.mapDerivedCategoryCompIsoOfIso c₂).symm := by
+        (CategoryTheory.Functor.mapDerivedCategoryCompIsoOfIso c₁).symm
+        (CategoryTheory.Functor.mapDerivedCategoryCompIsoOfIso c₂).symm := by
   have hh : ∀ X : HomotopyCategory B (ComplexShape.up ℤ),
       (homotopyTwoSquare (TwoSquare.mk _ _ _ _ (c₁.hom ≫ c₂.inv))).app X =
         (Functor.mapHomotopyCategoryCompIso c₁ (ComplexShape.up ℤ)).hom.app X ≫
@@ -182,8 +182,8 @@ theorem derivedTwoSquare_eq_pullbackComparison {K : B ⥤ A'} [K.Additive]
     (HomotopyCategory.quasiIso B (ComplexShape.up ℤ)) (fun X => ?_)
   rw [derivedTwoSquare_app_Qh, hh]
   simp only [Stacks.CategoryTheory.BaseChange.pullbackComparison, NatTrans.comp_app,
-    Iso.symm_hom, Iso.symm_inv, Functor.mapDerivedCategoryCompIsoOfIso_inv_app,
-    Functor.mapDerivedCategoryCompIsoOfIso_hom_app, Category.assoc, Iso.inv_hom_id_app_assoc,
+    Iso.symm_hom, Iso.symm_inv, CategoryTheory.Functor.mapDerivedCategoryCompIsoOfIso_inv_app,
+    CategoryTheory.Functor.mapDerivedCategoryCompIsoOfIso_hom_app, Category.assoc, Iso.inv_hom_id_app_assoc,
     Functor.map_comp]
 
 end Square
@@ -215,11 +215,11 @@ theorem homotopy_mateEquiv_counit (K : HomotopyCategory A (ComplexShape.up ℤ))
           NatTrans.mapHomotopyCategory (mateEquiv adjf adjf' α) (ComplexShape.up ℤ) ≫
           (Functor.mapHomotopyCategoryCompIso (Iso.refl (E ⋙ F'))
             (ComplexShape.up ℤ)).inv).app K) ≫
-      (Adjunction.mapHomotopyCategoryAdjunction adjf' (ComplexShape.up ℤ)).counit.app
+      (CategoryTheory.Adjunction.mapHomotopyCategoryAdjunction adjf' (ComplexShape.up ℤ)).counit.app
         ((E.mapHomotopyCategory (ComplexShape.up ℤ)).obj K) =
     (homotopyTwoSquare α).app ((F.mapHomotopyCategory (ComplexShape.up ℤ)).obj K) ≫
       (E.mapHomotopyCategory (ComplexShape.up ℤ)).map
-        ((Adjunction.mapHomotopyCategoryAdjunction adjf (ComplexShape.up ℤ)).counit.app K) := by
+        ((CategoryTheory.Adjunction.mapHomotopyCategoryAdjunction adjf (ComplexShape.up ℤ)).counit.app K) := by
   obtain ⟨K⟩ := K
   have h : (Lf'.mapHomologicalComplex (ComplexShape.up ℤ)).map
         (((Functor.mapHomologicalComplexCompIso (Iso.refl (F ⋙ E')) (ComplexShape.up ℤ)).hom ≫
@@ -227,7 +227,7 @@ theorem homotopy_mateEquiv_counit (K : HomotopyCategory A (ComplexShape.up ℤ))
             (ComplexShape.up ℤ) ≫
           (Functor.mapHomologicalComplexCompIso (Iso.refl (E ⋙ F'))
             (ComplexShape.up ℤ)).inv).app K) ≫
-      (Adjunction.mapHomologicalComplexAdjunction adjf' (ComplexShape.up ℤ)).counit.app
+      (CategoryTheory.Adjunction.mapHomologicalComplexAdjunction adjf' (ComplexShape.up ℤ)).counit.app
         ((E.mapHomologicalComplex (ComplexShape.up ℤ)).obj K) =
       ((Functor.mapHomologicalComplexCompIso (Iso.refl (E' ⋙ Lf')) (ComplexShape.up ℤ)).hom ≫
           NatTrans.mapHomologicalComplex α (ComplexShape.up ℤ) ≫
@@ -235,9 +235,9 @@ theorem homotopy_mateEquiv_counit (K : HomotopyCategory A (ComplexShape.up ℤ))
             (ComplexShape.up ℤ)).inv).app
           ((F.mapHomologicalComplex (ComplexShape.up ℤ)).obj K) ≫
         (E.mapHomologicalComplex (ComplexShape.up ℤ)).map
-          ((Adjunction.mapHomologicalComplexAdjunction adjf (ComplexShape.up ℤ)).counit.app K) := by
+          ((CategoryTheory.Adjunction.mapHomologicalComplexAdjunction adjf (ComplexShape.up ℤ)).counit.app K) := by
     ext n
-    dsimp [Adjunction.mapHomologicalComplexAdjunction]
+    dsimp [CategoryTheory.Adjunction.mapHomologicalComplexAdjunction]
     simp
   exact congrArg (HomotopyCategory.quotient A' (ComplexShape.up ℤ)).map h
 
@@ -285,7 +285,7 @@ theorem mateEquiv_derivedTwoSquare_fac (K : HomotopyCategory A (ComplexShape.up 
   simp only [Functor.comp_map, Functor.comp_obj] at hnat
   have hcounit := Stacks.DerivedFunctor.derivedAdjunction_counit_app adjf RF β hA K
   have hE := E.mapDerivedCategoryFactorsh.inv.naturality
-    ((Adjunction.mapHomotopyCategoryAdjunction adjf (ComplexShape.up ℤ)).counit.app K)
+    ((CategoryTheory.Adjunction.mapHomotopyCategoryAdjunction adjf (ComplexShape.up ℤ)).counit.app K)
   simp only [Functor.comp_map, Functor.comp_obj] at hE
   rw [reassoc_of% hnat, ← E.mapDerivedCategory.map_comp, hcounit, derivedTwoSquare_app_Qh]
   simp only [Category.assoc, Functor.map_comp]

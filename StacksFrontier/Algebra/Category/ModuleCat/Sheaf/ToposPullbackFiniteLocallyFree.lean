@@ -115,8 +115,8 @@ exactly colimit preservation, a unit comparison and an identification of the ima
 `extendScalarsOverObjIso` supply. -/
 theorem isFiniteFree_extendScalarsOver
     (M : _root_.SheafOfModules.{w} (commRingSheaf J A₁ h₁)) (V : C)
-    (hM : _root_.SheafOfModules.IsFiniteFree ((commRingSheaf J A₁ h₁).over V) (M.over V)) :
-    _root_.SheafOfModules.IsFiniteFree ((commRingSheaf J A₂ h₂).over V)
+    (hM : Stacks.SheafOfModules.IsFiniteFree ((commRingSheaf J A₁ h₁).over V) (M.over V)) :
+    Stacks.SheafOfModules.IsFiniteFree ((commRingSheaf J A₂ h₂).over V)
       (((extendScalars J θ h₁ h₂).obj M).over V) := by
   have : PreservesColimitsOfSize.{0, 0} (extendScalarsOver θ h₁ h₂ V) :=
     preservesColimitsOfSize_shrink _
@@ -157,9 +157,9 @@ index `ℕ` of that family is formed. -/
 theorem exists_cover_isFiniteFree_inverseImage
     (f : MorphismOfTopoi (Sheaf J (Type w)) (Sheaf K (Type w')))
     (R : Sheaf K RingCat.{w'}) (P : ToposPullback.PullbackModuleData J K f R)
-    (M : SheafOfModules.{w'} R) (hM : _root_.SheafOfModules.IsFiniteLocallyFreeOnSite M) (U : C) :
+    (M : SheafOfModules.{w'} R) (hM : Stacks.SheafOfModules.IsFiniteLocallyFreeOnSite M) (U : C) :
     ∃ T : J.Cover U, ∀ (V : C) (g : V ⟶ U), T g →
-      _root_.SheafOfModules.IsFiniteFree (P.ring.over V) ((P.moduleFunctor.obj M).over V) := by
+      Stacks.SheafOfModules.IsFiniteFree (P.ring.over V) ((P.moduleFunctor.obj M).over V) := by
   obtain ⟨T, hT⟩ := exists_cover_inverseImage_sections f
     (fun n : ℕ => presDataSheaf M n 0) (jointlyLocallyInhabited_presDataSheaf_zero M hM) U
   refine ⟨T, fun V g hg => ?_⟩
@@ -175,7 +175,7 @@ end Stacks.Sheaves.PresentationTransport
 
 namespace Stacks.Sheaves.FinitePresentation
 
-open AlgebraicGeometry Stacks.Sheaves.PresentationTransport
+open _root_.AlgebraicGeometry Stacks.Sheaves.PresentationTransport
 open Stacks.Sheaves.RingedToposModules Stacks.Sheaves.ToposPullback
 open Stacks.Sheaves.ToposPushforward
 
@@ -195,8 +195,8 @@ extension of scalars along `f⁻¹O_D ⟶ O_C`. -/
   ega "0 5.4.5" "locally free clause",
   ega "II 6.4.8" "more general",
   ega "III 7.7.9" "partial"]
-theorem isFiniteLocallyFreeOnSite_pullbackModules {X : RingedSite.{u, v, w}}
-    {Y : RingedSite.{u', v', w}}
+theorem isFiniteLocallyFreeOnSite_pullbackModules {X : AlgebraicGeometry.RingedSite.{u, v, w}}
+    {Y : AlgebraicGeometry.RingedSite.{u', v', w}}
     [X.J.HasSheafCompose (forget₂ CommRingCat.{w} RingCat.{w})]
     [Y.J.HasSheafCompose (forget₂ CommRingCat.{w} RingCat.{w})]
     [X.J.HasSheafCompose (forget RingCat.{w})]
@@ -212,8 +212,8 @@ theorem isFiniteLocallyFreeOnSite_pullbackModules {X : RingedSite.{u, v, w}}
     [∀ Z : Y.C, (Y.J.over Z).WEqualsLocallyBijective AddCommGrpCat.{w}]
     (f : RingedToposModules.RingedToposHom X Y)
     (F : SheafOfModules.{w} (Stacks.SheafOfModules.Tensor.ringSheaf Y.O))
-    (hF : _root_.SheafOfModules.IsFiniteLocallyFreeOnSite F) :
-    _root_.SheafOfModules.IsFiniteLocallyFreeOnSite (f.pullbackModules.obj F) := by
+    (hF : Stacks.SheafOfModules.IsFiniteLocallyFreeOnSite F) :
+    Stacks.SheafOfModules.IsFiniteLocallyFreeOnSite (f.pullbackModules.obj F) := by
   intro U
   obtain ⟨T, hT⟩ := exists_cover_isFiniteFree_inverseImage f.toToposHom
     (Stacks.SheafOfModules.Tensor.ringSheaf Y.O)

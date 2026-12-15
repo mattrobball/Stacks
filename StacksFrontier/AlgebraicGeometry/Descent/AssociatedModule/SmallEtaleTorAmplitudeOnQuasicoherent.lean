@@ -64,22 +64,24 @@ between the two spellings.
 * [Stacks Project, Tag 01CU](https://stacks.math.columbia.edu/tag/01CU)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.SmallEtale.hasLeftDerivedFunctor_toZariskiSmallModel
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.SmallEtale
+open scoped _root_.AlgebraicGeometry
 
 open Stacks.Cohomology.CohomologicalDescent Stacks.Cohomology.DerivedPullbackPushforwardAdjunction
 open Stacks.SheafOfModules Stacks.SheafOfModules.DerivedTensorProduct
 
 attribute [local instance 20000] HasDerivedCategory.standard
 
-variable (B : BigEtaleSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigEtaleSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-! ### The comparison with the model, at the spelling of the reindexing -/
 
@@ -143,22 +145,22 @@ becomes `Lε^*E₀`, and the tests at the quasi-coherent modules `ε^*𝓕₀` b
 conclusion is reindexed back. -/
 theorem hasTorAmplitude_of_hasTorAmplitudeOnQuasicoherent [QuasiSeparatedSpace S]
     (T : DerivedTensorProduct.{u + 1, u, u, u + 1}
-      (_root_.AlgebraicGeometry.smallEtaleRingedSite B S hS))
+      (smallEtaleRingedSite B S hS))
     (E : RingedSite.DerivedModules.{u + 1, u, u, u + 1}
-      (_root_.AlgebraicGeometry.smallEtaleRingedSite B S hS))
+      (smallEtaleRingedSite B S hS))
     (a b : ℤ)
-    (hqc : ∀ n : ℤ, ((DerivedCategory.homologyFunctor
-      (RingedSite.Modules (_root_.AlgebraicGeometry.smallEtaleRingedSite B S hS)) n).obj
-        E).IsQuasicoherentOnSite)
-    (h : ∀ G : RingedSite.Modules (_root_.AlgebraicGeometry.smallEtaleRingedSite B S hS),
-      G.IsQuasicoherentOnSite → ∀ i : ℤ, i ∉ Set.Icc a b →
+    (hqc : ∀ n : ℤ, (IsQuasicoherentOnSite ((DerivedCategory.homologyFunctor
+      (RingedSite.Modules (smallEtaleRingedSite B S hS)) n).obj
+        E)))
+    (h : ∀ G : RingedSite.Modules (smallEtaleRingedSite B S hS),
+      (IsQuasicoherentOnSite G) → ∀ i : ℤ, i ∉ Set.Icc a b →
         IsZero ((DerivedCategory.homologyFunctor
-            (RingedSite.Modules (_root_.AlgebraicGeometry.smallEtaleRingedSite B S hS)) i).obj
+            (RingedSite.Modules (smallEtaleRingedSite B S hS)) i).obj
           ((T.tensor.obj E).obj ((DerivedCategory.singleFunctor
-            (RingedSite.Modules (_root_.AlgebraicGeometry.smallEtaleRingedSite B S hS)) 0).obj
+            (RingedSite.Modules (smallEtaleRingedSite B S hS)) 0).obj
               G)))) :
     HasTorAmplitude T E a b := by
-  let X := _root_.AlgebraicGeometry.smallEtaleRingedSite B S hS
+  let X := smallEtaleRingedSite B S hS
   let X' := (smallModelRingedTopos B S hS)
   let e : RingedSite.Modules X ≌ RingedSite.Modules X' := modelModulesReindex B S hS
   have : e.functor.Additive := e.functor.additive_of_preserves_binary_products
@@ -184,8 +186,8 @@ theorem hasTorAmplitude_of_hasTorAmplitudeOnQuasicoherent [QuasiSeparatedSpace S
   -- The model is a ringed site at its diagonal universe, where Mathlib's plus construction
   -- applies: its two hypotheses are named here, so that the instance arguments of the tensor
   -- product on the model are found in one step.
-  have := GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal X'.J
-  have := GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal X'.J
+  have := CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal X'.J
+  have := CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal X'.J
   let T' := canonicalDerivedTensorProduct X'
   -- A K-flat representative of `E`.
   obtain ⟨K, pr, hK, hqi⟩ := Stacks.SheafOfModules.KFlatResolution.exists_kFlat_quasiIso_ofSize
@@ -217,3 +219,4 @@ theorem hasTorAmplitude_of_hasTorAmplitudeOnQuasicoherent [QuasiSeparatedSpace S
 end AlgebraicGeometry.SmallEtale
 
 end
+end Stacks

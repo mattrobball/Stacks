@@ -19,15 +19,17 @@ is multiplication by `c` on `f_*K`.
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Sheaf Opposite
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.Sheaf Opposite
 open Stacks.Sheaves.ToposPullback
 open Stacks.Cohomology.SiteModules (globalSmul)
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {X Y : AlgebraicSpaces B S hS}
 
 /-- **The direct image of multiplication by `f♯ c` is multiplication by `c`.** For a morphism
@@ -45,25 +47,25 @@ theorem modulePushforward_map_globalSmul_globalSectionsRingHomSite (f : X ⟶ Y)
   change SmallEtale B S hS Y.obj at V
   refine moduleChartProjection_ext B S hS f V (moduleSetSheaf B S hS X K) (fun j ↦ ?_)
   have hP : PreservesFiniteProducts (smallEtaleDirectImage B S hS f ⋙
-      sectionsFunctor.{u} (SmallEtale.topology B S hS Y.obj) (op V)) := inferInstance
+      CategoryTheory.Sheaf.sectionsFunctor.{u} (SmallEtale.topology B S hS Y.obj) (op V)) := inferInstance
   have hQ : PreservesFiniteProducts
-      (sectionsFunctor.{u} (SmallEtale.topology B S hS X.obj) j.right) := inferInstance
+      (CategoryTheory.Sheaf.sectionsFunctor.{u} (SmallEtale.topology B S hS X.obj) j.right) := inferInstance
   have hR : (SmallEtale.topology B S hS X.obj).HasSheafCompose
       (forget RingCat.{u}) := inferInstance
   have hA : (SmallEtale.topology B S hS X.obj).HasSheafCompose
       (forget AddCommGrpCat.{u}) := inferInstance
-  refine (Functor.natTrans_app_map_apply (moduleChartProjection B S hS f V j)
-    ((Sheaf.moduleSheafFunctor (structureRingSheaf B S hS X)).map
+  refine (CategoryTheory.Functor.natTrans_app_map_apply (moduleChartProjection B S hS f V j)
+    ((CategoryTheory.Sheaf.moduleSheafFunctor (structureRingSheaf B S hS X)).map
       (globalSmul _ (globalSectionsRingHomSite B S hS f c) K)) x).trans ?_
-  refine Eq.trans ?_ (@moduleSMulObj_naturality _ _ _ hR hA
+  refine Eq.trans ?_ (@CategoryTheory.Sheaf.moduleSMulObj_naturality _ _ _ hR hA
     (structureRingSheaf B S hS X) K _ hP _ hQ
     (moduleChartProjection B S hS f V j)
     (((structureSharp B S hS f).hom.app (op V)).hom (c.val (op V)) :
       ((smallEtaleDirectImage B S hS f ⋙
-        sectionsFunctor.{u} (SmallEtale.topology B S hS Y.obj) (op V)).obj
+        CategoryTheory.Sheaf.sectionsFunctor.{u} (SmallEtale.topology B S hS Y.obj) (op V)).obj
       (structureSetSheaf B S hS X))) x).symm
   rw [moduleChartProjection_app_structureSharp B S hS f V j]
-  refine Eq.trans ?_ (sectionsFunctor_map_moduleSMulHom
+  refine Eq.trans ?_ (CategoryTheory.Sheaf.sectionsFunctor_map_moduleSMulHom
     (structureRingSheaf B S hS X) K j.right (chartPullback B S hS f V j (c.val (op V)))
     ((moduleChartProjection B S hS f V j).app (moduleSetSheaf B S hS X K) x)).symm
   have key : chartPullback B S hS f V j (c.val (op V)) =
@@ -73,3 +75,4 @@ theorem modulePushforward_map_globalSmul_globalSectionsRingHomSite (f : X ⟶ Y)
   rfl
 
 end AlgebraicGeometry.Space
+end Stacks

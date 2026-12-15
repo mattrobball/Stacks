@@ -71,13 +71,13 @@ variable {S : Type u} {M : Type v} {σ : Type w} {τ : Type t}
 omit [DirectSum.Decomposition 𝒨] in
 /-- **A zero associated sheaf has trivial sections over every open.** -/
 theorem subsingleton_moduleSections_of_isZero
-    (hzero : Limits.IsZero (associatedModuleSheaf 𝒜 𝒨))
+    (hzero : Limits.IsZero (ProjectiveSpectrum.Proj.associatedModuleSheaf 𝒜 𝒨))
     (U : Opens (ProjectiveSpectrum.top 𝒜)) :
-    Subsingleton (moduleSections 𝒜 𝒨 U) := by
+    Subsingleton (ProjectiveSpectrum.Proj.moduleSections 𝒜 𝒨 U) := by
   rw [Limits.IsZero.iff_id_eq_zero] at hzero
-  have hall : ∀ a : (associatedModuleSheaf 𝒜 𝒨).val.obj (op U), a = 0 := fun a =>
+  have hall : ∀ a : (ProjectiveSpectrum.Proj.associatedModuleSheaf 𝒜 𝒨).val.obj (op U), a = 0 := fun a =>
     congrArg
-      (fun φ : associatedModuleSheaf 𝒜 𝒨 ⟶ associatedModuleSheaf 𝒜 𝒨 =>
+      (fun φ : ProjectiveSpectrum.Proj.associatedModuleSheaf 𝒜 𝒨 ⟶ ProjectiveSpectrum.Proj.associatedModuleSheaf 𝒜 𝒨 =>
         (φ.val.app (op U)).hom a) hzero
   exact ⟨fun a b => (hall a).trans (hall b).symm⟩
 
@@ -85,14 +85,14 @@ theorem subsingleton_moduleSections_of_isZero
 when the associated sheaf vanishes.** This is the converse of
 `exists_pow_smul_eq_zero_of_gradeEventuallyZero`. -/
 theorem exists_pow_smul_eq_zero_of_isZero_associatedModuleSheaf
-    (hzero : Limits.IsZero (associatedModuleSheaf 𝒜 𝒨))
+    (hzero : Limits.IsZero (ProjectiveSpectrum.Proj.associatedModuleSheaf 𝒜 𝒨))
     {k : ℕ} (hk : 0 < k) {f : S} (hf : f ∈ 𝒜 k)
     {n : ℕ} {x : M} (hx : x ∈ 𝒨 (n • (k : ℤ))) :
     ∃ j : ℕ, f ^ j • x = 0 := by
   have := subsingleton_moduleSections_of_isZero 𝒜 𝒨 hzero (ProjectiveSpectrum.basicOpen 𝒜 f)
-  have hfrac : degreeZeroFraction 𝒜 𝒨 hf n x hx = 0 :=
-    degreeZeroToSection_injective 𝒜 𝒨 hf hk
-      ((Subsingleton.elim _ _).trans (map_zero (degreeZeroToSection 𝒜 𝒨 f)).symm)
+  have hfrac : ProjectiveSpectrum.Proj.degreeZeroFraction 𝒜 𝒨 hf n x hx = 0 :=
+    ProjectiveSpectrum.Proj.degreeZeroToSection_injective 𝒜 𝒨 hf hk
+      ((Subsingleton.elim _ _).trans (map_zero (ProjectiveSpectrum.Proj.degreeZeroToSection 𝒜 𝒨 f)).symm)
   have hmk : (LocalizedModule.mk x ⟨f ^ n, ⟨n, rfl⟩⟩ :
       LocalizedModule.Away (R := S) f M) = 0 := congrArg Subtype.val hfrac
   rw [← LocalizedModule.zero_mk (1 : Submonoid.powers f), LocalizedModule.mk_eq] at hmk
@@ -104,7 +104,7 @@ theorem exists_pow_smul_eq_zero_of_isZero_associatedModuleSheaf
 /-- **A homogeneous element whose degree is divisible by `deg f`, possibly negative, is killed by
 a power of `f`, when the associated sheaf vanishes.** -/
 theorem exists_pow_smul_eq_zero_of_isZero_of_dvd
-    (hzero : Limits.IsZero (associatedModuleSheaf 𝒜 𝒨))
+    (hzero : Limits.IsZero (ProjectiveSpectrum.Proj.associatedModuleSheaf 𝒜 𝒨))
     {k : ℕ} (hk : 0 < k) {f : S} (hf : f ∈ 𝒜 k)
     {c : ℤ} (hc : (k : ℤ) ∣ c) {x : M} (hx : x ∈ 𝒨 c) :
     ∃ j : ℕ, f ^ j • x = 0 := by

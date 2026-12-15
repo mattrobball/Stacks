@@ -33,9 +33,10 @@ category whose image under the derived tensor bifunctor is intended.
 * [Stacks Project, Tag 0A8J](https://stacks.math.columbia.edu/tag/0A8J)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u
 
@@ -83,3 +84,4 @@ theorem derivedInternalHomComposition_natural
 end StacksDraft.DerivedHom
 
 end
+end Stacks

@@ -127,7 +127,7 @@ for the proper — hence quasi-compact and quasi-separated — morphism `fbar = 
 theorem preservesColimit_derivedLowerShriek_of_isGE {X Y : Scheme.{u}} {f : X ⟶ Y}
     [LocallyOfFiniteType f] [QuasiCompact f] [IsSeparated f]
     [CompactSpace X] [QuasiSeparatedSpace X] [CompactSpace Y] [QuasiSeparatedSpace Y]
-    (j : CompactificationOf (Over.mk f)) (Λ : Type r) [Ring Λ]
+    (j : AlgebraicGeometry.CompactificationOf (Over.mk f)) (Λ : Type r) [Ring Λ]
     {I : Type w} (K : I → DerivedCategory.Plus (EtaleModules.{u, r} Λ X))
     (a : ℤ) (hK : ∀ i, (K i).IsGE a)
     {Uj : DerivedCategory.Plus (EtaleModules.{u, r} Λ j.space) ⥤

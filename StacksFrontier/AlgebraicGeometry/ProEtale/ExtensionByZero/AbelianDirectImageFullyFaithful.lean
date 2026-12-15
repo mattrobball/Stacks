@@ -75,13 +75,15 @@ along `u` conjugated by the two equivalences.
 * [Stacks Project, Tag 097Z](https://stacks.math.columbia.edu/tag/097Z)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe w w' u v
 
 namespace AlgebraicGeometry.ProEtale
+open scoped _root_.AlgebraicGeometry
 
 /-! ### The two spellings of the affine ind-étale site -/
 
@@ -95,7 +97,7 @@ The ind-étale halves are the two sides of
 `AlgebraicGeometry.ProEtale.indEtale_iff_ind_etale_underMk` at the algebra structure that
 `IsAppSmall` supplies, namely the one read off the structure morphism on global sections; the
 affineness halves are the same proposition. -/
-public theorem isAppSmall_iff_isAffineIndEtaleAlgebra (S : Scheme.{u}) (V : S.ProEt) :
+public theorem isAppSmall_iff_isAffineIndEtaleAlgebra (S : AlgebraicGeometry.Scheme.{u}) (V : S.ProEt) :
     IsAppSmall S V ↔ IsAffineIndEtaleAlgebra S V := by
   let : Algebra ↥Γ(S, ⊤) ↥Γ(V.left, ⊤) := V.hom.appTop.hom.toAlgebra
   exact and_congr_right fun _ ↦ indEtale_iff_ind_etale_underMk
@@ -113,8 +115,8 @@ sieves are equal sieves and not merely equivalent ones.
 Registered as an instance, so that the dense-subsite property for the induced topology — and
 through `CategoryTheory.Functor.IsDenseSubsite.sheafEquiv` the equivalence of topoi — is found
 by instance search for this spelling too. -/
-public instance AppSmallProetale.inclusion_isCoverDense (S : Scheme.{u}) [IsAffine S] :
-    (AppSmallProetale.inclusion S).IsCoverDense (Scheme.ProEt.topology S) := by
+public instance AppSmallProetale.inclusion_isCoverDense (S : AlgebraicGeometry.Scheme.{u}) [AlgebraicGeometry.IsAffine S] :
+    (AppSmallProetale.inclusion S).IsCoverDense (AlgebraicGeometry.Scheme.ProEt.topology S) := by
   refine ⟨fun V ↦ ?_⟩
   have h : Sieve.coverByImage (AppSmallProetale.inclusion S) V =
       Sieve.coverByImage (AppProetale.inclusion S) V := by
@@ -130,7 +132,7 @@ public instance AppSmallProetale.inclusion_isCoverDense (S : Scheme.{u}) [IsAffi
 
 /-! ### Base change on `S_app` and on the small pro-étale site -/
 
-variable {X Z : Scheme.{u}} (i : Z ⟶ X) [IsAffine X] [IsAffine Z]
+variable {X Z : AlgebraicGeometry.Scheme.{u}} (i : Z ⟶ X) [AlgebraicGeometry.IsAffine X] [AlgebraicGeometry.IsAffine Z]
 
 /-- Base change on the sites `S_app` is the restriction of pro-étale base change on the
 unrestricted small pro-étale sites; the identification is definitional. -/
@@ -151,31 +153,31 @@ equivalence; restricting that sheaf along `X_app ⥤ X_proétale ⥤ Z_proétale
 followed by the inclusion of `Z_app` — again gives a sheaf, both factors being continuous. -/
 public instance isContinuous_appProetaleBaseChange_inducedTopology :
     (appProetaleBaseChange i).IsContinuous
-      ((AppSmallProetale.inclusion X).inducedTopology (Scheme.ProEt.topology X))
-      ((AppSmallProetale.inclusion Z).inducedTopology (Scheme.ProEt.topology Z)) := by
+      ((AppSmallProetale.inclusion X).inducedTopology (AlgebraicGeometry.Scheme.ProEt.topology X))
+      ((AppSmallProetale.inclusion Z).inducedTopology (AlgebraicGeometry.Scheme.ProEt.topology Z)) := by
   refine ⟨fun G ↦ ?_⟩
-  let JX := (AppSmallProetale.inclusion X).inducedTopology (Scheme.ProEt.topology X)
+  let JX := (AppSmallProetale.inclusion X).inducedTopology (AlgebraicGeometry.Scheme.ProEt.topology X)
   let RZ := (AppSmallProetale.inclusion Z).sheafPushforwardContinuous
     (Type (max (u + 1) u u (u + 1)))
-    ((AppSmallProetale.inclusion Z).inducedTopology (Scheme.ProEt.topology Z))
-    (Scheme.ProEt.topology Z)
+    ((AppSmallProetale.inclusion Z).inducedTopology (AlgebraicGeometry.Scheme.ProEt.topology Z))
+    (AlgebraicGeometry.Scheme.ProEt.topology Z)
   have hRZ : RZ.IsEquivalence := inferInstance
   let G' := RZ.objPreimage G
   have e : G.obj ≅ (AppSmallProetale.inclusion Z).op ⋙ G'.obj :=
     (sheafToPresheaf _ _).mapIso (RZ.objObjPreimageIso G).symm
   have hc : (AppSmallProetale.inclusion X ⋙ Scheme.proetaleBaseChange i).IsContinuous
-      JX (Scheme.ProEt.topology Z) :=
-    Functor.isContinuous_comp _ _ _ (Scheme.ProEt.topology X) _
+      JX (AlgebraicGeometry.Scheme.ProEt.topology Z) :=
+    Functor.isContinuous_comp _ _ _ (AlgebraicGeometry.Scheme.ProEt.topology X) _
   have hsh : Presieve.IsSheaf JX
       ((AppSmallProetale.inclusion X ⋙ Scheme.proetaleBaseChange i).op ⋙ G'.obj) :=
-    Functor.op_comp_isSheaf_of_types _ JX (Scheme.ProEt.topology Z) G'
+    Functor.op_comp_isSheaf_of_types _ JX (AlgebraicGeometry.Scheme.ProEt.topology Z) G'
   exact Presieve.isSheaf_iso JX (Functor.associator (appProetaleBaseChange i).op
     (AppSmallProetale.inclusion Z).op G'.obj ≪≫
       Functor.isoWhiskerLeft (appProetaleBaseChange i).op e.symm) hsh
 
 /-! ### Full faithfulness of the direct image -/
 
-variable [IsClosedImmersion i]
+variable [AlgebraicGeometry.IsClosedImmersion i]
 
 /-- **Stacks 09BL (6) for the direct image `i_*`, on the unrestricted small pro-étale site.**
 For a closed immersion `i : Z ⟶ X` of affine schemes, restriction of sheaves along pro-étale
@@ -198,38 +200,38 @@ public noncomputable def fullyFaithful_sheafPushforwardContinuous_proetaleBaseCh
     [∀ W, Limits.HasLimitsOfShape
       (StructuredArrow W (AppSmallProetale.inclusion Z).op) A] :
     ((Scheme.proetaleBaseChange i).sheafPushforwardContinuous A
-      (Scheme.ProEt.topology X) (Scheme.ProEt.topology Z)).FullyFaithful := by
-  let JX := (AppSmallProetale.inclusion X).inducedTopology (Scheme.ProEt.topology X)
-  let JZ := (AppSmallProetale.inclusion Z).inducedTopology (Scheme.ProEt.topology Z)
+      (AlgebraicGeometry.Scheme.ProEt.topology X) (AlgebraicGeometry.Scheme.ProEt.topology Z)).FullyFaithful := by
+  let JX := (AppSmallProetale.inclusion X).inducedTopology (AlgebraicGeometry.Scheme.ProEt.topology X)
+  let JZ := (AppSmallProetale.inclusion Z).inducedTopology (AlgebraicGeometry.Scheme.ProEt.topology Z)
   let RX := (AppSmallProetale.inclusion X).sheafPushforwardContinuous A JX
-    (Scheme.ProEt.topology X)
+    (AlgebraicGeometry.Scheme.ProEt.topology X)
   let RZ := (AppSmallProetale.inclusion Z).sheafPushforwardContinuous A JZ
-    (Scheme.ProEt.topology Z)
+    (AlgebraicGeometry.Scheme.ProEt.topology Z)
   have hRX : RX.IsEquivalence := inferInstance
   have hRZ : RZ.IsEquivalence := inferInstance
   let eX := RX.asEquivalence
   let Su := (appProetaleBaseChange i).sheafPushforwardContinuous A JX JZ
   let SG := (Scheme.proetaleBaseChange i).sheafPushforwardContinuous A
-    (Scheme.ProEt.topology X) (Scheme.ProEt.topology Z)
+    (AlgebraicGeometry.Scheme.ProEt.topology X) (AlgebraicGeometry.Scheme.ProEt.topology Z)
   have hc : (AppSmallProetale.inclusion X ⋙ Scheme.proetaleBaseChange i).IsContinuous
-      JX (Scheme.ProEt.topology Z) :=
-    Functor.isContinuous_comp _ _ _ (Scheme.ProEt.topology X) _
+      JX (AlgebraicGeometry.Scheme.ProEt.topology Z) :=
+    Functor.isContinuous_comp _ _ _ (AlgebraicGeometry.Scheme.ProEt.topology X) _
   let PFG := Functor.sheafPushforwardContinuous
     (AppSmallProetale.inclusion X ⋙ Scheme.proetaleBaseChange i) A JX
-    (Scheme.ProEt.topology Z)
+    (AlgebraicGeometry.Scheme.ProEt.topology Z)
   have c1 : SG ⋙ RX ≅ PFG :=
     Functor.sheafPushforwardContinuousComp' (eFG := Iso.refl _) (A := A) (J := JX)
-      (K := Scheme.ProEt.topology X) (L := Scheme.ProEt.topology Z)
+      (K := AlgebraicGeometry.Scheme.ProEt.topology X) (L := AlgebraicGeometry.Scheme.ProEt.topology Z)
   have c2 : RZ ⋙ Su ≅ PFG :=
     Functor.sheafPushforwardContinuousComp'
       (eFG := eqToIso (appProetaleBaseChange_comp_inclusion i))
-      (A := A) (J := JX) (K := JZ) (L := Scheme.ProEt.topology Z)
+      (A := A) (J := JX) (K := JZ) (L := AlgebraicGeometry.Scheme.ProEt.topology Z)
   have iso : RZ.asEquivalence.functor ⋙ (Su ⋙ eX.inverse) ≅ SG :=
     (Functor.associator RZ.asEquivalence.functor Su eX.inverse).symm ≪≫
       Functor.isoWhiskerRight (c2 ≪≫ c1.symm) eX.inverse ≪≫
       Functor.associator SG RX eX.inverse ≪≫
       Functor.isoWhiskerLeft SG eX.unitIso.symm ≪≫ SG.rightUnitor
-  have hffSu := Functor.fullyFaithfulSheafPushforwardContinuousOfAdjoint A
+  have hffSu := CategoryTheory.Functor.fullyFaithfulSheafPushforwardContinuousOfAdjoint A
     (appProetaleBaseChange i) (appProetaleLiftAdjunction i) JX JZ
   exact (RZ.asEquivalence.fullyFaithfulFunctor.comp
     (hffSu.comp eX.fullyFaithfulInverse)).ofIso iso
@@ -243,9 +245,10 @@ This is `fullyFaithful_sheafPushforwardContinuous_proetaleBaseChange` at `AddCom
 limits of the required shapes exist. -/
 public noncomputable def Abelian.fullyFaithful_proetaleDirectImage :
     ((Scheme.proetaleBaseChange i).sheafPushforwardContinuous AddCommGrpCat.{max (u + 1) v}
-      (Scheme.ProEt.topology X) (Scheme.ProEt.topology Z)).FullyFaithful :=
+      (AlgebraicGeometry.Scheme.ProEt.topology X) (AlgebraicGeometry.Scheme.ProEt.topology Z)).FullyFaithful :=
   fullyFaithful_sheafPushforwardContinuous_proetaleBaseChange i AddCommGrpCat.{max (u + 1) v}
 
 end AlgebraicGeometry.ProEtale
 
 end
+end Stacks

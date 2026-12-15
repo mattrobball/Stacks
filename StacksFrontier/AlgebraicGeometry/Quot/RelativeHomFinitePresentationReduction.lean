@@ -32,30 +32,32 @@ same holds for every such situation.
 * [Stacks Project, Tag 03I5](https://stacks.math.columbia.edu/tag/03I5)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space.HomSituation
+open scoped _root_.AlgebraicGeometry
 
 open CoherentSituation
 
 section BaseChange
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S} (s : HomSituation B S hS)
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S} (s : HomSituation B S hS)
   {base' : AlgebraicSpaces B S hS} (p : base' ⟶ s.base)
 
 /-- Finite presentation of the morphism and of the two modules, flatness of `G` over the base and
 properness of its support are kept by base change of the base along `p`. -/
 theorem finitePresentationHypotheses_baseChangedSituation
-    (hf : IsFinitePresentation B S hS s.f.hom) (hF : s.F.IsFinitePresentationOnSite)
-    (hG : s.G.IsFinitePresentationOnSite) (hflat : IsFlatOver B S hS s.X.property s.f.hom s.G)
+    (hf : IsFinitePresentation B S hS s.f.hom) (hF : (SheafOfModules.IsFinitePresentationOnSite s.F))
+    (hG : (SheafOfModules.IsFinitePresentationOnSite s.G)) (hflat : IsFlatOver B S hS s.X.property s.f.hom s.G)
     (hproper : HasProperSupportOver s.f s.G) :
     IsFinitePresentation B S hS (s.baseChangedSituation p).f.hom ∧
-      (s.baseChangedSituation p).F.IsFinitePresentationOnSite ∧
-      (s.baseChangedSituation p).G.IsFinitePresentationOnSite ∧
+      (SheafOfModules.IsFinitePresentationOnSite (s.baseChangedSituation p).F) ∧
+      (SheafOfModules.IsFinitePresentationOnSite (s.baseChangedSituation p).G) ∧
       IsFlatOver B S hS (s.baseChangedSituation p).X.property (s.baseChangedSituation p).f.hom
         (s.baseChangedSituation p).G ∧
       HasProperSupportOver (s.baseChangedSituation p).f (s.baseChangedSituation p).G := by
@@ -73,18 +75,18 @@ end BaseChange
 
 section Relocalize
 
-variable {B : BigFppfSite.{u}} {W S : Scheme.{u}} {hW : B.Contains W} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {W S : AlgebraicGeometry.Scheme.{u}} {hW : B.Contains W} {hS : B.Contains S}
   (h : B.obj hW ⟶ B.obj hS) (s : HomSituation B W hW)
 
 /-- Finite presentation of the morphism and of the two modules, flatness of `G` over the base and
 properness of its support are kept by relocalization of the base scheme along `h : W ⟶ S`. -/
 theorem finitePresentationHypotheses_relocalize
-    (hf : IsFinitePresentation B W hW s.f.hom) (hF : s.F.IsFinitePresentationOnSite)
-    (hG : s.G.IsFinitePresentationOnSite) (hflat : IsFlatOver B W hW s.X.property s.f.hom s.G)
+    (hf : IsFinitePresentation B W hW s.f.hom) (hF : (SheafOfModules.IsFinitePresentationOnSite s.F))
+    (hG : (SheafOfModules.IsFinitePresentationOnSite s.G)) (hflat : IsFlatOver B W hW s.X.property s.f.hom s.G)
     (hproper : HasProperSupportOver s.f s.G) :
     IsFinitePresentation B S hS (s.relocalize h).f.hom ∧
-      (s.relocalize h).F.IsFinitePresentationOnSite ∧
-      (s.relocalize h).G.IsFinitePresentationOnSite ∧
+      (SheafOfModules.IsFinitePresentationOnSite (s.relocalize h).F) ∧
+      (SheafOfModules.IsFinitePresentationOnSite (s.relocalize h).G) ∧
       IsFlatOver B S hS (s.relocalize h).X.property (s.relocalize h).f.hom (s.relocalize h).G ∧
       HasProperSupportOver (s.relocalize h).f (s.relocalize h).G := by
   refine ⟨⟨(Space.holdsOnEveryEtaleChart_relocalizeMap_iff B W S hW hS h _ s.f.hom).2 hf.1,
@@ -103,7 +105,7 @@ end Relocalize
 
 section Reduction
 
-variable {B : BigFppfSite.{u}} {W : Scheme.{u}} {hW : B.Contains W}
+variable {B : BigFppfSite.{u}} {W : AlgebraicGeometry.Scheme.{u}} {hW : B.Contains W}
 
 /-- Let `(f : X ⟶ B, F, G)` be a relative Hom situation over a scheme `W` of the site with `f` of
 finite presentation, `F` and `G` of finite presentation, `G` flat over `B` and with support proper
@@ -111,18 +113,18 @@ over `B`. If the relative Hom functor is an algebraic space affine and of finite
 the base for every such situation over `Spec ℤ` whose base is an affine scheme of finite type over
 `ℤ`, then `Hom(F, G)` is an algebraic space affine and of finite presentation over `B`. -/
 theorem isAffineFinitePresentationAlgebraicSpaceOverBase_of_stages_of_isFinitePresentation
-    (hZ : B.Contains (⊤_ Scheme.{u}))
-    (hstage : ∀ (T₀ : BigAffineFppf B (⊤_ Scheme.{u}) hZ),
-      LocallyOfFiniteType (terminal.from ((BigAffineFppf.toScheme _ _ hZ).obj T₀)) →
-      ∀ (v : HomSituation B (⊤_ Scheme.{u}) hZ),
+    (hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u}))
+    (hstage : ∀ (T₀ : BigAffineFppf B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ),
+      AlgebraicGeometry.LocallyOfFiniteType (terminal.from ((BigAffineFppf.toScheme _ _ hZ).obj T₀)) →
+      ∀ (v : HomSituation B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ),
         v.base = (schemeSpaceFunctor B _ hZ).obj ((BigAffineFppf.inclusion _ _ hZ).obj T₀) →
-        IsFinitePresentation B _ hZ v.f.hom → v.F.IsFinitePresentationOnSite →
-        v.G.IsFinitePresentationOnSite → IsFlatOver B _ hZ v.X.property v.f.hom v.G →
+        IsFinitePresentation B _ hZ v.f.hom → (SheafOfModules.IsFinitePresentationOnSite v.F) →
+        (SheafOfModules.IsFinitePresentationOnSite v.G) → IsFlatOver B _ hZ v.X.property v.f.hom v.G →
         HasProperSupportOver v.f v.G →
         v.IsAffineFinitePresentationAlgebraicSpaceOverBase (modulePushforwardCoherence B _ hZ))
     (s : HomSituation B W hW) (hc : ModulePushforwardCoherence B W hW)
-    (hf : IsFinitePresentation B W hW s.f.hom) (hF : s.F.IsFinitePresentationOnSite)
-    (hG : s.G.IsFinitePresentationOnSite) (hflat : IsFlatOver B W hW s.X.property s.f.hom s.G)
+    (hf : IsFinitePresentation B W hW s.f.hom) (hF : (SheafOfModules.IsFinitePresentationOnSite s.F))
+    (hG : (SheafOfModules.IsFinitePresentationOnSite s.G)) (hflat : IsFlatOver B W hW s.X.property s.f.hom s.G)
     (hproper : HasProperSupportOver s.f s.G) :
     s.IsAffineFinitePresentationAlgebraicSpaceOverBase hc := by
   let h : B.obj hW ⟶ B.obj hZ := ⟨terminal.from W⟩
@@ -134,8 +136,8 @@ theorem isAffineFinitePresentationAlgebraicSpaceOverBase_of_stages_of_isFinitePr
       hproper₁
   obtain ⟨hf₃, hF₃, hG₃, hflat₃, hproper₃⟩ :=
     ((s.baseChangedSituation p).relocalize h).finitePresentationHypotheses_baseChangedSituation
-      (relocalizeSchemeSpaceHom B W (⊤_ Scheme.{u}) hW hZ h Z) hf₂ hF₂ hG₂ hflat₂ hproper₂
-  let T : BigAffineFppf B (⊤_ Scheme.{u}) hZ := ⟨(Over.map h).obj Z, hZaff⟩
+      (relocalizeSchemeSpaceHom B W (⊤_ AlgebraicGeometry.Scheme.{u}) hW hZ h Z) hf₂ hF₂ hG₂ hflat₂ hproper₂
+  let T : BigAffineFppf B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ := ⟨(Over.map h).obj Z, hZaff⟩
   exact (isAffineFinitePresentationAlgebraicSpaceOverBase_of_stages hZ hstage T _ (Iso.refl _)
     hf₃ hF₃ hG₃ hflat₃ hproper₃).exists_scheme
 
@@ -144,3 +146,4 @@ end Reduction
 end AlgebraicGeometry.Space.HomSituation
 
 end
+end Stacks

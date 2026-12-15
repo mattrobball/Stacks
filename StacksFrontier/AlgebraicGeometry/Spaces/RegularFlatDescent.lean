@@ -17,22 +17,24 @@ Noetherian. If `X` is regular at a point `x`, then `Y` is regular at the image o
   morphism of algebraic spaces with locally Noetherian target.
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 /-- Regularity at a point descends along a flat morphism of algebraic spaces: if `f : X ⟶ Y` is
 flat, `Y` is locally Noetherian and `X` is regular at `x`, then `Y` is regular at the image of
 `x` under `f`. -/
-theorem isRegularAt_of_isFlat (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+theorem isRegularAt_of_isFlat (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {X Y : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
     (hX : IsAlgebraicSpace B S hS X) (hY : IsAlgebraicSpace B S hS Y)
     (f : X ⟶ Y) (hf : IsFlat B S hS f)
-    (hN : HasEtaleLocalProperty B S hS Y (fun T : Scheme.{u} ↦ IsLocallyNoetherian T))
+    (hN : HasEtaleLocalProperty B S hS Y (fun T : AlgebraicGeometry.Scheme.{u} ↦ AlgebraicGeometry.IsLocallyNoetherian T))
     (x : points B S hS X) (hx : IsRegularAt B S hS X x) :
     IsRegularAt B S hS Y (pointsMap B S hS X f x) := by
   obtain ⟨xbar, hxbar, hreg⟩ := ((isRegularAt_tfae B S hS X hX x).out 1 3).mp hx
@@ -59,3 +61,4 @@ theorem isRegularAt_of_isFlat (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Con
 end AlgebraicGeometry.Space
 
 end
+end Stacks

@@ -107,15 +107,17 @@ along it is étale restriction by Stacks' Equation 03LW,
   surjective étale chart along a morphism.
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- The identification of Stacks 04CU for `f : X ⟶ Y`: in every commuting square of étale
 charts `a` of the source and `b` of the target, the restriction of `Ω_{X/Y}` to the chart `a` —
@@ -133,9 +135,9 @@ produces; the scheme-level comparison, Stacks 04CS, is a different statement, pr
 abbrev SheafOfDifferentialsEtaleChartComparison {X Y : AlgebraicSpaces B S hS} (f : X ⟶ Y) :
     Prop :=
   ∀ (U V : BigFppfOver B S hS) (a : yoneda.obj U ⟶ X.obj) (b : yoneda.obj V ⟶ Y.obj) (ψ : U ⟶ V),
-    (MorphismProperty.inverseImage (@Etale.{u} : MorphismProperty Scheme.{u})
+    (MorphismProperty.inverseImage (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf a →
-    (MorphismProperty.inverseImage (@Etale.{u} : MorphismProperty Scheme.{u})
+    (MorphismProperty.inverseImage (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf b →
     yoneda.map ψ ≫ b = a ≫ f.hom →
     Nonempty ((modulePullback B S hS
@@ -205,7 +207,7 @@ theorem isFiniteLocallyFreeOnSite_sheafOfDifferentials {X Y : AlgebraicSpaces B 
     isEtale_of_presheaf_etale B S hS haEtale
   have hcSurj : IsSurjective B S hS (ObjectProperty.homMk a : schemeSpace U ⟶ X).hom :=
     (presheafSurjective_iff_isSurjective_yoneda B S hS X.obj X.property U a).1 haSurj
-  have hψ : Smooth ((BigFppfOver.toScheme B S hS).map ψ) :=
+  have hψ : AlgebraicGeometry.Smooth ((BigFppfOver.toScheme B S hS).map ψ) :=
     hf U V a b ψ haEtale hbEtale hdiag.symm
   have hscheme : SheafOfModules.IsFiniteLocallyFreeOnSite
       (Scheme.Hom.relativeDifferentials ((BigFppfOver.toScheme B S hS).map ψ)) :=
@@ -223,3 +225,4 @@ theorem isFiniteLocallyFreeOnSite_sheafOfDifferentials {X Y : AlgebraicSpaces B 
 end AlgebraicGeometry.Space
 
 end
+end Stacks

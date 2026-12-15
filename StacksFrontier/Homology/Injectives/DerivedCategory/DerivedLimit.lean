@@ -71,7 +71,7 @@ universe w w₁ w₂ v₁ v₂ u₁ u₂
 
 namespace Stacks.Injectives
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Pretriangulated
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.Pretriangulated
 
 /-- A triangulated functor which preserves the countable product occurring in a derived limit
 carries the derived-limit triangle of an inverse system to a derived-limit triangle. The new
@@ -140,9 +140,9 @@ theorem isDerivedLimit_map_rightAdjoint
     [Pretriangulated C] [Pretriangulated D]
     (G : C ⥤ D) [G.IsRightAdjoint] [G.CommShift ℤ] [G.IsTriangulated]
     (X : ℕᵒᵖ ⥤ C) [HasProduct fun n : ℕ ↦ X.obj ⟨n⟩]
-    (K : C) (hK : IsDerivedLimit X K) :
+    (K : C) (hK : CategoryTheory.Pretriangulated.IsDerivedLimit X K) :
     ∃ h : HasProduct (fun n : ℕ ↦ G.obj (X.obj ⟨n⟩)),
-      @IsDerivedLimit D _ _ _ _ _ _ (X ⋙ G) h (G.obj K) := by
+      @CategoryTheory.Pretriangulated.IsDerivedLimit D _ _ _ _ _ _ (X ⋙ G) h (G.obj K) := by
   obtain ⟨p, δ, hT⟩ := hK
   have : PreservesLimitsOfSize.{0, 0} G :=
     (Adjunction.ofIsRightAdjoint G).rightAdjoint_preservesLimits
@@ -246,7 +246,7 @@ include F α in
 `DerivedCategory A` and the product in `DerivedCategory B` are computed as termwise products of
 K-injective representatives, where `F` preserves the product by hypothesis. -/
 lemma preservesLimit_discrete_of_isRightDerivedFunctor
-    (G : Functor (Discrete ℕ) (DerivedCategory A)) :
+    (G : CategoryTheory.Functor (Discrete ℕ) (DerivedCategory A)) :
     PreservesLimit G RF := by
   let I : ℕ → CochainComplex A ℤ := fun n ↦ resolution (G.obj ⟨n⟩)
   let e : Discrete.functor (fun n : ℕ ↦ DerivedCategory.Q.obj (I n)) ≅ G :=

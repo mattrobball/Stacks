@@ -58,9 +58,10 @@ base changed. Keep both until a common generalisation, with both edges variable,
 * [Stacks Project, Tag 07S6](https://stacks.math.columbia.edu/tag/07S6)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.CategoryTheory.Limits
 open Stacks.Morphisms
 
 universe u
@@ -139,8 +140,8 @@ theorem exists_chart_openSubspaceOfPoints {X : (BigFppfOver B S hS)ᵒᵖ ⥤ Ty
   have hmi : Mono (yoneda.map i) := inferInstance
   have hkey : Subfunctor.range (yoneda.map i) = Z.preimage φ :=
     range_yoneda_map_eq_preimage_openSubspaceOfPoints B S hS W φ i V₀ hirange hiuniv hpoints
-  have hiso := Subfunctor.isIso_lift hkey.le hkey.ge
-  have hsq := Subfunctor.isPullback_fromPreimage Z φ
+  have hiso := CategoryTheory.Subfunctor.isIso_lift hkey.le hkey.ge
+  have hsq := CategoryTheory.Subfunctor.isPullback_fromPreimage Z φ
   have hpb : IsPullback (Subfunctor.lift (yoneda.map i) hkey.le ≫ Z.fromPreimage φ)
       (yoneda.map i) Z.ι φ :=
     hsq.of_iso' (asIso (Subfunctor.lift (yoneda.map i) hkey.le)) (Iso.refl _) (Iso.refl _)
@@ -354,3 +355,4 @@ theorem exists_denseRange_isRepresentable_isOpenSubspace_of_boundedAffineChart
 end AlgebraicGeometry.Space
 
 end
+end Stacks

@@ -69,9 +69,10 @@ Separatedness of `Z` over `k` is not assumed: properness supplies it.
 * [Stacks Project, Tag 0G80](https://stacks.math.columbia.edu/tag/0G80)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 open Stacks.AlgebraicGeometry.ProperGeomConnected
 open Stacks.AlgebraicGeometry.ProperSectionsGeom
 open Stacks.HQuasiProjectiveDimensionOne
@@ -79,6 +80,7 @@ open Stacks.HQuasiProjectiveDimensionOne
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- **[Stacks, Tag 0GK5], clauses (4) and (5) at one component.** Let `Z` be a connected scheme,
 smooth and proper over a field `k`, of dimension at most one. Then there is a finite separable
@@ -96,18 +98,18 @@ components and transporting along the open immersion j of clause (3) -- is not d
 clauses (1) and (2) are carried by \
 AlgebraicGeometry.exists_isPurelyInseparable_smooth_normalization."]
 public theorem exists_isSeparable_smooth_isProjectiveMorphism_geometricallyIrreducible
-    (k : Type u) [Field k] {Z : Scheme.{u}} (q : Z ⟶ Spec (.of k))
-    [IsProper q] [Smooth q] [ConnectedSpace Z]
+    (k : Type u) [Field k] {Z : AlgebraicGeometry.Scheme.{u}} (q : Z ⟶ AlgebraicGeometry.Spec (.of k))
+    [AlgebraicGeometry.IsProper q] [AlgebraicGeometry.Smooth q] [ConnectedSpace Z]
     (hdim : topologicalKrullDim (Z : Type u) ≤ 1) :
     ∃ (K : Type u) (_ : Field K) (_ : Algebra k K) (_ : Module.Finite k K)
-      (_ : Algebra.IsSeparable k K) (r : Z ⟶ Spec (.of K)),
-      r ≫ Spec.map (CommRingCat.ofHom (algebraMap k K)) = q ∧
-        Smooth r ∧ IsProjectiveMorphism r ∧ GeometricallyIrreducible r ∧
+      (_ : Algebra.IsSeparable k K) (r : Z ⟶ AlgebraicGeometry.Spec (.of K)),
+      r ≫ AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k K)) = q ∧
+        AlgebraicGeometry.Smooth r ∧ IsProjectiveMorphism r ∧ AlgebraicGeometry.GeometricallyIrreducible r ∧
         topologicalKrullDim (Z : Type u) ≤ 1 := by
-  let alg : Algebra k Γ(Z, ⊤) := ((Scheme.ΓSpecIso (.of k)).inv ≫ q.appTop).hom.toAlgebra
+  let alg : Algebra k Γ(Z, ⊤) := ((AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).inv ≫ q.appTop).hom.toAlgebra
   -- `Z` is geometrically reduced, hence reduced, because it is smooth over `k`.
-  have hgred : GeometricallyReduced q := geometricallyReduced_of_smooth q
-  have hZred : AlgebraicGeometry.IsReduced Z := self_of_isIntegral_of_geometrically
+  have hgred : AlgebraicGeometry.GeometricallyReduced q := geometricallyReduced_of_smooth q
+  have hZred : AlgebraicGeometry.IsReduced Z := AlgebraicGeometry.self_of_isIntegral_of_geometrically
     (P := AlgebraicGeometry.IsReduced) hgred.geometrically_isReduced
   -- Clause (4): `Γ(Z, ⊤)` is a finite separable extension of `k`.
   let fieldK : Field Γ(Z, ⊤) :=
@@ -116,29 +118,29 @@ public theorem exists_isSeparable_smooth_isProjectiveMorphism_geometricallyIrred
   have hsep : Algebra.IsSeparable k Γ(Z, ⊤) :=
     isSeparable_globalSections_of_connectedSpace_of_geometricallyReduced k q
   -- The structure morphism factors through `Spec Γ(Z, ⊤)`.
-  have hfac : Z.toSpecΓ ≫ Spec.map (CommRingCat.ofHom (algebraMap k Γ(Z, ⊤))) = q := by
-    change Z.toSpecΓ ≫ Spec.map ((Scheme.ΓSpecIso (.of k)).inv ≫ q.appTop) = q
-    rw [Spec.map_comp, ← Category.assoc, ← Scheme.toSpecΓ_naturality, Category.assoc,
-      toSpecΓ_SpecMap_ΓSpecIso_inv, Category.comp_id]
+  have hfac : Z.toSpecΓ ≫ AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k Γ(Z, ⊤))) = q := by
+    change Z.toSpecΓ ≫ AlgebraicGeometry.Spec.map ((AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).inv ≫ q.appTop) = q
+    rw [AlgebraicGeometry.Spec.map_comp, ← Category.assoc, ← AlgebraicGeometry.Scheme.toSpecΓ_naturality, Category.assoc,
+      AlgebraicGeometry.toSpecΓ_SpecMap_ΓSpecIso_inv, Category.comp_id]
   -- The second factor is etale, `Γ(Z, ⊤)` being a finite separable extension of `k`.
   obtain ⟨hetaleAlg, -⟩ := etale_globalSections_of_geometricallyReduced k q
-  have hetale : Etale (Spec.map (CommRingCat.ofHom (algebraMap k Γ(Z, ⊤)))) :=
-    HasRingHomProperty.Spec_iff.mpr (RingHom.etale_algebraMap.mpr hetaleAlg)
+  have hetale : AlgebraicGeometry.Etale (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k Γ(Z, ⊤)))) :=
+    AlgebraicGeometry.HasRingHomProperty.Spec_iff.mpr (RingHom.etale_algebraMap.mpr hetaleAlg)
   -- Clause (5), smoothness: cancel the etale factor off the smooth composite.
-  have hsmcomp : Smooth (Z.toSpecΓ ≫ Spec.map (CommRingCat.ofHom (algebraMap k Γ(Z, ⊤)))) := by
+  have hsmcomp : AlgebraicGeometry.Smooth (Z.toSpecΓ ≫ AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k Γ(Z, ⊤)))) := by
     rw [hfac]
     infer_instance
-  have hsm : Smooth Z.toSpecΓ :=
+  have hsm : AlgebraicGeometry.Smooth Z.toSpecΓ :=
     @Smooth.of_comp_of_etale _ _ _ Z.toSpecΓ _ hsmcomp hetale
   -- Clause (5), properness and hence H-projectivity.
-  have hproper : IsProper Z.toSpecΓ := isProper_toSpecΓ q
+  have hproper : AlgebraicGeometry.IsProper Z.toSpecΓ := isProper_toSpecΓ q
   have hproj : IsProjectiveMorphism Z.toSpecΓ :=
     isProjectiveMorphism_iff_isHQuasiProjective_and_isProper.mpr
       ⟨isHQuasiProjective_of_topologicalKrullDim_le_one Z.toSpecΓ hdim, hproper⟩
   -- Clause (5), geometric irreducibility: geometrically connected fibres plus smoothness.
-  have hgc : GeometricallyConnected Z.toSpecΓ :=
+  have hgc : AlgebraicGeometry.GeometricallyConnected Z.toSpecΓ :=
     geometricallyConnected_toSpecΓ_of_isProper_over_field k Z q
-  have hgi : GeometricallyIrreducible Z.toSpecΓ :=
+  have hgi : AlgebraicGeometry.GeometricallyIrreducible Z.toSpecΓ :=
     @geometricallyIrreducible_of_geometricallyConnected_of_smooth _ _ Z.toSpecΓ hsm
       inferInstance inferInstance hgc
   exact ⟨Γ(Z, ⊤), fieldK, alg, hfin, hsep, Z.toSpecΓ, hfac, hsm, hproj, hgi, hdim⟩
@@ -146,3 +148,4 @@ public theorem exists_isSeparable_smooth_isProjectiveMorphism_geometricallyIrred
 end AlgebraicGeometry
 
 end
+end Stacks

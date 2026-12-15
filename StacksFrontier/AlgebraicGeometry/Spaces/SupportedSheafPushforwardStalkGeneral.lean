@@ -53,15 +53,17 @@ composition isomorphism of the general direct image.
 * [Stacks Project, Tag 04CA](https://stacks.math.columbia.edu/tag/04CA)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 variable {X Y Z W : AlgebraicSpaces B S hS}
 
@@ -129,7 +131,7 @@ theorem isIso_app_smallEtaleAbelianDirectImageStalkMap_of_support (f : Y ⟶ X) 
     have : IsIso ((smallEtaleAbelianInverseImageAdjunction B S hS f' hf'r).counit.app K') :=
       smallEtaleAdjunctionCounitIsIsoAbelianOfIntegralUniversallyInjective.{u + 1}
         B S hS f' hf'int hf'inj K'
-    exact Adjunction.isIso_counit_app_of_comp
+    exact CategoryTheory.Adjunction.isIso_counit_app_of_comp
       (smallEtaleAbelianInverseImageAdjunction B S hS i hi.rep)
       (smallEtaleAbelianInverseImageAdjunction B S hS f' hf'r)
       (smallEtaleAbelianGeneralAdjunction B S hS (i' ≫ f))
@@ -142,7 +144,7 @@ theorem isIso_app_smallEtaleAbelianDirectImageStalkMap_of_support (f : Y ⟶ X) 
     have : IsIso ((smallEtaleAbelianInverseImageAdjunction B S hS i' hi'.rep).counit.app K') := by
       have := hεi'
       infer_instance
-    exact Adjunction.isIso_map_counit_app_of_comp
+    exact CategoryTheory.Adjunction.isIso_map_counit_app_of_comp
       (smallEtaleAbelianGeneralAdjunction B S hS f)
       (smallEtaleAbelianInverseImageAdjunction B S hS i' hi'.rep)
       (smallEtaleAbelianGeneralAdjunction B S hS (i' ≫ f))
@@ -178,3 +180,4 @@ theorem isIso_app_smallEtaleAbelianDirectImageStalkMap_of_support (f : Y ⟶ X) 
 end AlgebraicGeometry.Space
 
 end
+end Stacks

@@ -35,8 +35,8 @@ that bring the locally small model into scope, and the main file
 -/
 
 attribute [local instance high]
-  CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
-  CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
+  Stacks.CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
+  Stacks.CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
 
 @[expose] public noncomputable section
 
@@ -51,7 +51,7 @@ variable {C : Type*} [Category C] [Abelian C] [HasDerivedCategory C]
 
 /-- **The third vertex of a distinguished triangle whose first map is an isomorphism on `Hⁱ` for
 `i ≥ a` lies in `D^{≤ a - 1}`.** -/
-theorem isLE_obj₃_of_isIso_homologyMap_mor₁ (T : Triangle (DerivedCategory C))
+theorem _root_.Stacks.DerivedCategory.isLE_obj₃_of_isIso_homologyMap_mor₁ (T : Triangle (DerivedCategory C))
     (hT : T ∈ distTriang _) (a : ℤ)
     (h : ∀ i : ℤ, a ≤ i → IsIso ((homologyFunctor C i).map T.mor₁)) : T.obj₃.IsLE (a - 1) := by
   rw [isLE_iff]
@@ -119,7 +119,7 @@ theorem isLE_derivedDual_pushforward_sheafHom [CompactSpace S] (Q E : DStd X)
   obtain ⟨b, hb⟩ := Stacks.DerivedQCoh.exists_isLE_derivedDual S
     ((pushStd f).obj (((derivedSheafHom X.sheaf).obj (op Q)).obj E))
     (isPerfect_ringedSpace_of_isPerfectSite hN)
-  refine isLE_of_subsingleton_hom_single
+  refine DerivedCategory.isLE_of_subsingleton_hom_single
     (fun M : StructureSheafModules S.sheaf => M.IsQuasicoherent)
     (fun e hM => (SheafOfModules.isQuasicoherent _).prop_of_iso e hM) _ b (q - a) hb
     (fun j => Stacks.DerivedQCoh.isQuasicoherent_homology_derivedDual S _
@@ -155,18 +155,18 @@ theorem isIso_homology_dualSystem_map [CompactSpace S] (F : ℕ ⥤ DStd X)
     (k : ℕ) (i : ℤ) (hi : -(k : ℤ) - a + 1 ≤ i) :
     IsIso ((HStd S i).map ((dualSystem (pushforwardSheafHomSystem f F E)).map
       (homOfLE (Nat.le_succ k)))) := by
-  obtain ⟨Q, g, h, hT⟩ := distinguished_cocone_triangle (F.map (homOfLE (Nat.le_succ k)))
+  obtain ⟨Q, g, h, hT⟩ := Pretriangulated.distinguished_cocone_triangle (F.map (homOfLE (Nat.le_succ k)))
   have hQ : IsPerfectSite Q := isPerfectSite_of_isPerfect_ringedSpace
     (@Stacks.Cohomology.PerfectComplexTriangles.isPerfect_obj₃_of_distinguished X.toRingedSpace
       (HasDerivedCategory.standard _) (Triangle.mk (F.map (homOfLE (Nat.le_succ k))) g h) hT
       (isPerfect_ringedSpace_of_isPerfectSite (hF k))
       (isPerfect_ringedSpace_of_isPerfectSite (hF (k + 1))))
   have hQle : Q.IsLE (-(k : ℤ) - 1) :=
-    isLE_obj₃_of_isIso_homologyMap_mor₁ _ hT (-(k : ℤ)) (htr k)
+    DerivedCategory.isLE_obj₃_of_isIso_homologyMap_mor₁ _ hT (-(k : ℤ)) (htr k)
   obtain ⟨δ, hTd⟩ := exists_distinguished_dual_pushforward_sheafHom f E _ hT
   have hD := isLE_derivedDual_pushforward_sheafHom f Q E hQ (hpush Q hQ) (-(k : ℤ) - 1) a hQle hE
     (proj Q hQ)
-  exact isIso_homologyMap_mor₁_of_isLE _ hTd (-(k : ℤ) - 1 - a) hD i (by omega)
+  exact DerivedCategory.isIso_homologyMap_mor₁_of_isLE _ hTd (-(k : ℤ) - 1 - a) hD i (by omega)
 
 end StandardModel
 

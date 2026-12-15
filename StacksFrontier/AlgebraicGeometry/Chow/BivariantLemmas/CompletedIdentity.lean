@@ -61,7 +61,7 @@ namespace AlgebraicGeometry.Scheme.Hom
 
 /-- The identity of a locally connected scheme induces the identity on its connected
 components. -/
-theorem connectedComponentsMap_id (X : Scheme.{u}) [LocallyConnectedSpace X] :
+theorem _root_.Stacks.AlgebraicGeometry.Scheme.Hom.connectedComponentsMap_id (X : Scheme.{u}) [LocallyConnectedSpace X] :
     (𝟙 X : X ⟶ X).continuous.connectedComponentsMap = id := by
   funext i
   obtain ⟨x, rfl⟩ := ConnectedComponents.surjective_coe i
@@ -135,8 +135,8 @@ private theorem bivariantCompositeOfInvertible_cap_pushforward_heq (C : ChowSitu
     (a : BivariantClass C (gysinSystemOfInvertible C) sX sY f hf p)
     (b : BivariantClass C (gysinSystemOfInvertible C) sY sZ g hg q) (t : T ⟶ Z)
     [LocallyOfFiniteType t] (k : ℤ) (α : chowGroup C (t ≫ sZ) k) {sA : A ⟶ C.S}
-    [LocallyOfFiniteType sA] (u : A ⟶ pullback f (pullback.fst g t)) [IsIso u]
-    (hu : u ≫ (pullback.fst f (pullback.fst g t) ≫ sX) = sA) (w : pullback (f ≫ g) t ⟶ A)
+    [LocallyOfFiniteType sA] (u : A ⟶ Limits.pullback f (pullback.fst g t)) [IsIso u]
+    (hu : u ≫ (pullback.fst f (pullback.fst g t) ≫ sX) = sA) (w : Limits.pullback (f ≫ g) t ⟶ A)
     [IsIso w] (hw : w ≫ sA = pullback.fst (f ≫ g) t ≫ sX)
     (huw : (u ≫ (pullbackRightPullbackFstIso g t f).hom) ≫ w = 𝟙 A) {m : ℤ} (x : chowGroup C sA m)
     (hm : k - q - p = m)
@@ -254,9 +254,9 @@ theorem bivariantConnectedComponentRestriction_bivariantIdentityClassOfInvertibl
     bivariantConnectedComponentRestriction C (gysinSystemOfInvertible C) sY sY (𝟙 Y)
         (Category.id_comp sY) 0 (gysinSystemOfInvertible_isNaturalUnderOpenImmersion C)
         (bivariantIdentityClassOfInvertible C sY) j ≍
-      bivariantIdentityClassOfInvertible C ((Y.connectedComponentOpens j).ι ≫ sY) :=
-  bivariantPieceRestriction_bivariantIdentityClassOfInvertible_heq C sY Y.connectedComponentOpens
-    _ (Scheme.Hom.connectedComponentsMap_id Y) _ j
+      bivariantIdentityClassOfInvertible C (((AlgebraicGeometry.Scheme.connectedComponentOpens Y j)).ι ≫ sY) :=
+  bivariantPieceRestriction_bivariantIdentityClassOfInvertible_heq C sY (AlgebraicGeometry.Scheme.connectedComponentOpens Y)
+    _ (AlgebraicGeometry.Scheme.Hom.connectedComponentsMap_id Y) _ j
 
 end Restriction
 
@@ -291,7 +291,7 @@ theorem completedIdentityClass_apply (i : _root_.ConnectedComponents X) :
 `1 ∈ A^0(X_i)`. -/
 theorem completedIdentityClass_apply_heq (i : _root_.ConnectedComponents X) :
     completedIdentityClass C sX i 0 ≍
-      bivariantIdentityClassOfInvertible C ((X.connectedComponentOpens i).ι ≫ sX) := by
+      bivariantIdentityClassOfInvertible C (((AlgebraicGeometry.Scheme.connectedComponentOpens X i)).ι ≫ sX) := by
   rw [completedIdentityClass_apply, DirectSum.of_eq_same]
   exact bivariantConnectedComponentRestriction_bivariantIdentityClassOfInvertible_heq C sX i
 
@@ -325,10 +325,10 @@ theorem completedBivariantCompositeOfInvertible_completedIdentityClass
   rw [bivariantCompositeBilinear_apply]
   set a := f.continuous.connectedComponentsMap i
   have ha : (𝟙 Y : Y ⟶ Y).continuous.connectedComponentsMap a = a :=
-    congrFun (Scheme.Hom.connectedComponentsMap_id Y) a
+    congrFun (AlgebraicGeometry.Scheme.Hom.connectedComponentsMap_id Y) a
   refine (bivariantCompositeOfInvertible_heq_of_target_component C (sW := sY) (hj := ha)
-    (ψ₂ := 𝟙 _) (hψ := Scheme.Hom.heq_of_comp_connectedComponentOpens_ι ha _ _ (by
-      rw [Scheme.Hom.resConnectedComponent_comp_ι, Category.comp_id, Category.id_comp]))
+    (ψ₂ := 𝟙 _) (hψ := AlgebraicGeometry.Scheme.Hom.heq_of_comp_connectedComponentOpens_ι ha _ _ (by
+      rw [AlgebraicGeometry.Scheme.Hom.resConnectedComponent_comp_ι, Category.comp_id, Category.id_comp]))
     (hψ₂ := Category.id_comp _)
     (hb := bivariantConnectedComponentRestriction_bivariantIdentityClassOfInvertible_heq C sY
       a) (a := c i (n - 0))).trans ?_
@@ -349,10 +349,10 @@ theorem completedIdentityClass_completedBivariantCompositeOfInvertible
   refine (directSumBilinear_of_left_apply_heq _ _ _ _ n).trans ?_
   rw [bivariantCompositeBilinear_apply]
   have hi : (𝟙 X : X ⟶ X).continuous.connectedComponentsMap i = i :=
-    congrFun (Scheme.Hom.connectedComponentsMap_id X) i
+    congrFun (AlgebraicGeometry.Scheme.Hom.connectedComponentsMap_id X) i
   refine (bivariantCompositeOfInvertible_heq_of_source_component C _ sX sY f hf hi _
-    (𝟙 _) (Scheme.Hom.heq_of_comp_connectedComponentOpens_ι hi _ _ (by
-      rw [Scheme.Hom.resConnectedComponent_comp_ι, Category.comp_id, Category.id_comp])) _
+    (𝟙 _) (AlgebraicGeometry.Scheme.Hom.heq_of_comp_connectedComponentOpens_ι hi _ _ (by
+      rw [AlgebraicGeometry.Scheme.Hom.resConnectedComponent_comp_ι, Category.comp_id, Category.id_comp])) _
     (Category.id_comp _) _ _ _ _
     (bivariantConnectedComponentRestriction_bivariantIdentityClassOfInvertible_heq C sX i) _ _
     (congr_arg_heq (fun j ↦ c j (n - 0)) hi)).trans ?_

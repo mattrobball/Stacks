@@ -74,12 +74,13 @@ an equivalence only when it lifts by the algebras' own universe.
 * [The Stacks Project, Tag 0BYI](https://stacks.math.columbia.edu/tag/0BYI)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 open CochainComplex.DerivedExtensionScalars
 open StacksDraft.TorAmplitude
-open scoped TensorProduct
+open scoped _root_.TensorProduct
 
 namespace PseudoCoherence
 
@@ -423,3 +424,4 @@ end ObjectDescent
 end PseudoCoherence
 
 end
+end Stacks

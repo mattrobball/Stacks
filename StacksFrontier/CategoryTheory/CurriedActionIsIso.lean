@@ -30,53 +30,56 @@ multiplication is invertible once `R𝓗om(Δ_*𝒪_X, E)` is abstractly isomorp
 
 @[expose] public section
 
+namespace Stacks
 namespace CategoryTheory
+open scoped _root_.CategoryTheory
 
-variable {C : Type*} [Category C] {B D E : C} (T : C ⥤ C)
+variable {C : Type*} [CategoryTheory.Category C] {B D E : C} (T : C ⥤ C)
   (curry : ∀ Z : C, (Z ⟶ D) ≃ (T.obj Z ⟶ E))
   (hcurry : ∀ {Z Z' : C} (c : Z' ⟶ Z) (g : Z ⟶ D), curry Z' (c ≫ g) = T.map c ≫ curry Z g)
   (mul : T.obj B ⟶ B) (s : B ⟶ T.obj B) (hs : ∀ c : B ⟶ B, s ≫ T.map c = c ≫ s)
-  [IsIso (s ≫ mul)] (hcomm : ∀ c d : B ⟶ B, c ≫ d = d ≫ c)
+  [CategoryTheory.IsIso (s ≫ mul)] (hcomm : ∀ c d : B ⟶ B, c ≫ d = d ≫ c)
   (θ : B ⟶ E) (hθ : Function.Bijective (fun c : B ⟶ B => c ≫ θ)) (ψ : B ≅ D)
 
 include hcurry hs hcomm hθ ψ in
 /-- **A curried action out of a rank-one object is invertible.** With the data above, the map
 `B ⟶ D` corresponding under `curry` to `mul ≫ θ` is an isomorphism. -/
-theorem isIso_curry_symm_mul_comp : IsIso ((curry B).symm (mul ≫ θ)) := by
+theorem isIso_curry_symm_mul_comp : CategoryTheory.IsIso ((curry B).symm (mul ≫ θ)) := by
   set a := (curry B).symm (mul ≫ θ) with ha
   set α : B ⟶ B := a ≫ ψ.inv with hα
   obtain ⟨β, hβ⟩ := hθ.2 (s ≫ curry B ψ.hom)
-  have haα : a = α ≫ ψ.hom := by rw [hα, Category.assoc, ψ.inv_hom_id, Category.comp_id]
+  have haα : a = α ≫ ψ.hom := by rw [hα, CategoryTheory.Category.assoc, ψ.inv_hom_id, CategoryTheory.Category.comp_id]
   have key : (α ≫ β) ≫ θ = (s ≫ mul) ≫ θ := by
     have h1 : s ≫ curry B a = s ≫ mul ≫ θ := by rw [ha, Equiv.apply_symm_apply]
-    rw [haα, hcurry, ← Category.assoc, hs, Category.assoc] at h1
+    rw [haα, hcurry, ← CategoryTheory.Category.assoc, hs, CategoryTheory.Category.assoc] at h1
     have hβ' : β ≫ θ = s ≫ curry B ψ.hom := hβ
-    rw [Category.assoc, hβ', h1, Category.assoc]
+    rw [CategoryTheory.Category.assoc, hβ', h1, CategoryTheory.Category.assoc]
   have hu : α ≫ β = s ≫ mul := hθ.1 key
-  have hαiso : IsIso α := by
-    refine ⟨β ≫ inv (s ≫ mul), ?_, ?_⟩
-    · rw [← Category.assoc, hu, IsIso.hom_inv_id]
-    · rw [Category.assoc, hcomm (inv (s ≫ mul)) α, ← Category.assoc, hcomm β α, hu,
-        IsIso.hom_inv_id]
+  have hαiso : CategoryTheory.IsIso α := by
+    refine ⟨β ≫ CategoryTheory.inv (s ≫ mul), ?_, ?_⟩
+    · rw [← CategoryTheory.Category.assoc, hu, CategoryTheory.IsIso.hom_inv_id]
+    · rw [CategoryTheory.Category.assoc, hcomm (CategoryTheory.inv (s ≫ mul)) α, ← CategoryTheory.Category.assoc, hcomm β α, hu,
+        CategoryTheory.IsIso.hom_inv_id]
   rw [haα]
   infer_instance
 
 /-- `CategoryTheory.isIso_curry_symm_mul_comp` for bijections that are additive, in a
 preadditive category. -/
-theorem isIso_curry_symm_mul_comp_of_addEquiv [Preadditive C]
+theorem isIso_curry_symm_mul_comp_of_addEquiv [CategoryTheory.Preadditive C]
     (curry : ∀ Z : C, (Z ⟶ D) ≃+ (T.obj Z ⟶ E))
     (hcurry : ∀ {Z Z' : C} (c : Z' ⟶ Z) (g : Z ⟶ D), curry Z' (c ≫ g) = T.map c ≫ curry Z g)
     (mul : T.obj B ⟶ B) (s : B ⟶ T.obj B) (hs : ∀ c : B ⟶ B, s ≫ T.map c = c ≫ s)
-    (hsm : IsIso (s ≫ mul)) (hcomm : ∀ c d : B ⟶ B, c ≫ d = d ≫ c)
+    (hsm : CategoryTheory.IsIso (s ≫ mul)) (hcomm : ∀ c d : B ⟶ B, c ≫ d = d ≫ c)
     (θ : B ⟶ E) (hθ : Function.Bijective (fun c : B ⟶ B => c ≫ θ)) (ψ : B ≅ D) :
-    IsIso ((curry B).symm (mul ≫ θ)) :=
+    CategoryTheory.IsIso ((curry B).symm (mul ≫ θ)) :=
   isIso_curry_symm_mul_comp T (fun Z => (curry Z).toEquiv) hcurry mul s hs hcomm θ hθ ψ
 
 end CategoryTheory
 
 namespace CategoryTheory
+open scoped _root_.CategoryTheory
 
-variable {C : Type*} [Category C]
+variable {C : Type*} [CategoryTheory.Category C]
 
 /-- `Hom(B, E)` is free of rank one over the commutative ring `End(B)`: the endomorphisms of
 `B` commute, and some `θ : B ⟶ E` makes `c ↦ c ≫ θ` a bijection `End(B) ≃ Hom(B, E)`. -/
@@ -89,7 +92,7 @@ variable {B E B' E' : C}
 
 /-- Endomorphisms of `O` that commute still commute after applying a functor that is surjective
 on them. -/
-private theorem comm_of_surjective_map {D : Type*} [Category D] {F : C ⥤ D} {O : C}
+private theorem comm_of_surjective_map {D : Type*} [CategoryTheory.Category D] {F : C ⥤ D} {O : C}
     (hcomm : ∀ c d : O ⟶ O, c ≫ d = d ≫ c)
     (hsurj : Function.Surjective (fun c : O ⟶ O => F.map c)) (c d : F.obj O ⟶ F.obj O) :
     c ≫ d = d ≫ c := by
@@ -115,7 +118,7 @@ theorem of_iso (h : IsRankOneHom B E) (e : B ≅ B') (e' : E ≅ E') : IsRankOne
     simp [reassoc_of% hc']
 
 /-- Being free of rank one is reflected by a fully faithful functor. -/
-theorem of_fullyFaithful {D : Type*} [Category D] {F : C ⥤ D} (hF : F.FullyFaithful)
+theorem of_fullyFaithful {D : Type*} [CategoryTheory.Category D] {F : C ⥤ D} (hF : F.FullyFaithful)
     (h : IsRankOneHom (F.obj B) (F.obj E)) : IsRankOneHom B E := by
   obtain ⟨hcomm, θ, hθ⟩ := h
   refine ⟨fun c d => hF.map_injective (by simpa using hcomm (F.map c) (F.map d)),
@@ -131,7 +134,7 @@ theorem of_fullyFaithful {D : Type*} [Category D] {F : C ⥤ D} (hF : F.FullyFai
     simp [hc']
 
 /-- Being free of rank one is preserved by a fully faithful functor. -/
-theorem map {D : Type*} [Category D] {F : C ⥤ D} (hF : F.FullyFaithful)
+theorem map {D : Type*} [CategoryTheory.Category D] {F : C ⥤ D} (hF : F.FullyFaithful)
     (h : IsRankOneHom B E) : IsRankOneHom (F.obj B) (F.obj E) := by
   obtain ⟨hcomm, θ, hθ⟩ := h
   refine ⟨comm_of_surjective_map hcomm hF.map_surjective, F.map θ, ?_, ?_⟩
@@ -148,7 +151,7 @@ theorem map {D : Type*} [Category D] {F : C ⥤ D} (hF : F.FullyFaithful)
 /-- **Rank one through an adjunction.** For `L ⊣ R`, an object `O` with commuting
 endomorphisms on which `L` is surjective, and `E` with `R E ≅ O`, the group `Hom(L O, E)` is
 free of rank one over `End(L O)`. -/
-theorem of_adjunction {D : Type*} [Category D] {L : C ⥤ D} {R : D ⥤ C} (adj : L ⊣ R)
+theorem of_adjunction {D : Type*} [CategoryTheory.Category D] {L : C ⥤ D} {R : D ⥤ C} (adj : L ⊣ R)
     {O : C} {E : D} (hcomm : ∀ c d : O ⟶ O, c ≫ d = d ≫ c)
     (hsurj : Function.Surjective (fun c : O ⟶ O => L.map c)) (φ : R.obj E ≅ O) :
     IsRankOneHom (L.obj O) E := by
@@ -157,18 +160,19 @@ theorem of_adjunction {D : Type*} [Category D] {L : C ⥤ D} {R : D ⥤ C} (adj 
     obtain ⟨c, rfl⟩ := hsurj c
     obtain ⟨d, rfl⟩ := hsurj d
     dsimp only at hcd ⊢
-    rw [← Adjunction.homEquiv_naturality_left_symm, ← Adjunction.homEquiv_naturality_left_symm]
+    rw [← CategoryTheory.Adjunction.homEquiv_naturality_left_symm, ← CategoryTheory.Adjunction.homEquiv_naturality_left_symm]
       at hcd
     have := (adj.homEquiv O E).symm.injective hcd
     have := congrArg (fun t => t ≫ φ.hom) this
-    simp only [Category.assoc, Iso.inv_hom_id, Category.comp_id] at this
+    simp only [CategoryTheory.Category.assoc, CategoryTheory.Iso.inv_hom_id, CategoryTheory.Category.comp_id] at this
     rw [this]
   · intro g
     refine ⟨L.map (adj.homEquiv O E g ≫ φ.hom), ?_⟩
     dsimp only
-    rw [← Adjunction.homEquiv_naturality_left_symm, Category.assoc, Iso.hom_inv_id,
-      Category.comp_id, Equiv.symm_apply_apply]
+    rw [← CategoryTheory.Adjunction.homEquiv_naturality_left_symm, CategoryTheory.Category.assoc, CategoryTheory.Iso.hom_inv_id,
+      CategoryTheory.Category.comp_id, Equiv.symm_apply_apply]
 
 end IsRankOneHom
 
 end CategoryTheory
+end Stacks

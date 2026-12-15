@@ -146,7 +146,7 @@ theorem isPullbackDefined_of_flat {X Y : Scheme.{u}} (f : X ⟶ Y)
     rw [Stacks.IdealSheaf.ideal_comap_appLE D f Va Ua hUV, hDideal, Ideal.map_span]
     simp
   have htU : IsRegular ((f.appLE Va Ua hUV).hom t) :=
-    isRegular_map_of_flat (f.appLE Va Ua hUV).hom (f.flat_appLE hV hU hUV) ht
+    AlgebraicGeometry.isRegular_map_of_flat (f.appLE Va Ua hUV).hom (f.flat_appLE hV hU hUV) ht
   obtain ⟨eJ, heJ⟩ :=
     exists_quotient_chart_of_ideal_span (D.comap f) U hU
       ((f.appLE Va Ua hUV).hom t) hJideal

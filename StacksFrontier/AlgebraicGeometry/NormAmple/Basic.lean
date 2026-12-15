@@ -46,15 +46,15 @@ open Stacks.SheafOfModules Stacks.SheafOfModules.Invertible
 universe u
 
 /-- A nonvanishing locus contained in an affine open is affine. -/
-theorem AlgebraicGeometry.Scheme.Modules.isAffineOpen_nonvanishingOpen_of_le
+theorem _root_.Stacks.AlgebraicGeometry.Scheme.Modules.isAffineOpen_nonvanishingOpen_of_le
     {X : Scheme.{u}} (L : X.Modules)
     [Stacks.SheafOfModules.IsInvertible X.presheaf
-      (structureSheafRing X.toRingedSpace).property L]
+      (Stacks.structureSheafRing X.toRingedSpace).property L]
     (s : L.sections) (U : X.Opens) (hU : IsAffineOpen U)
     (hle : Stacks.SheafOfModules.nonvanishingOpen (X := X.toRingedSpace) L s ≤ U) :
     IsAffineOpen (Stacks.SheafOfModules.nonvanishingOpen (X := X.toRingedSpace) L s) :=
   inf_eq_right.2 hle ▸
-    AlgebraicGeometry.Scheme.Modules.isAffineOpen_inf_nonvanishingOpen L s U hU
+    Stacks.AlgebraicGeometry.Scheme.Modules.isAffineOpen_inf_nonvanishingOpen L s U hU
 
 namespace Stacks.Divisors
 

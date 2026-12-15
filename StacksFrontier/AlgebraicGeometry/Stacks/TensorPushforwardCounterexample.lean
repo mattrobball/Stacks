@@ -74,6 +74,7 @@ General lemmas used on the way:
 * [Stacks Project, Tag 0FLQ](https://stacks.math.columbia.edu/tag/0FLQ)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
 open CategoryTheory MvPolynomial TopologicalSpace Opposite TensorProduct
@@ -81,19 +82,20 @@ open CategoryTheory MvPolynomial TopologicalSpace Opposite TensorProduct
 universe u
 
 namespace AlgebraicGeometry.TensorPushforwardCounterexample
+open scoped _root_.AlgebraicGeometry
 
 /-! ### Two general facts about sections of the structure sheaf of a spectrum -/
 
 /-- For a ring map `φ : R ⟶ S`, the map `Spec.map φ` on sections carries `algebraMap R` to
 `algebraMap S ∘ φ`. -/
-lemma SpecMap_appLE_algebraMap {R S : CommRingCat.{u}} (φ : R ⟶ S) (U : (Spec R).Opens)
-    (V : (Spec S).Opens) (e : V ≤ Spec.map φ ⁻¹ᵁ U) (r : R) :
-    (Spec.map φ).appLE U V e (algebraMap R Γ(Spec R, U) r) =
-      algebraMap S Γ(Spec S, V) (φ r) := by
-  have h : (Scheme.ΓSpecIso R).inv ≫ (Spec R).presheaf.map (homOfLE le_top).op ≫
-      (Spec.map φ).appLE U V e =
-      φ ≫ (Scheme.ΓSpecIso S).inv ≫ (Spec S).presheaf.map (homOfLE le_top).op := by
-    rw [Scheme.Hom.map_appLE, Scheme.ΓSpecIso_inv_naturality_assoc]
+lemma SpecMap_appLE_algebraMap {R S : CommRingCat.{u}} (φ : R ⟶ S) (U : (AlgebraicGeometry.Spec R).Opens)
+    (V : (AlgebraicGeometry.Spec S).Opens) (e : V ≤ AlgebraicGeometry.Spec.map φ ⁻¹ᵁ U) (r : R) :
+    (AlgebraicGeometry.Spec.map φ).appLE U V e (algebraMap R Γ(AlgebraicGeometry.Spec R, U) r) =
+      algebraMap S Γ(AlgebraicGeometry.Spec S, V) (φ r) := by
+  have h : (AlgebraicGeometry.Scheme.ΓSpecIso R).inv ≫ (AlgebraicGeometry.Spec R).presheaf.map (homOfLE le_top).op ≫
+      (AlgebraicGeometry.Spec.map φ).appLE U V e =
+      φ ≫ (AlgebraicGeometry.Scheme.ΓSpecIso S).inv ≫ (AlgebraicGeometry.Spec S).presheaf.map (homOfLE le_top).op := by
+    rw [AlgebraicGeometry.Scheme.Hom.map_appLE, AlgebraicGeometry.Scheme.ΓSpecIso_inv_naturality_assoc]
     rfl
   exact congr(($h).hom r)
 
@@ -101,54 +103,54 @@ lemma SpecMap_appLE_algebraMap {R S : CommRingCat.{u}} (φ : R ⟶ S) (U : (Spec
 `V ⊆ Spec S` with `V ⊆ (Spec φ)⁻¹ U`, typed with the sections of `Spec.structureSheaf`. -/
 def sectionsMap {R S : Type u} [CommRing R] [CommRing S] (φ : R →+* S)
     (U : Opens (PrimeSpectrum R)) (V : Opens (PrimeSpectrum S))
-    (e : V ≤ Spec.map (CommRingCat.ofHom φ) ⁻¹ᵁ U) :
-    (Spec.structureSheaf R).obj.obj (op U) →+* (Spec.structureSheaf S).obj.obj (op V) :=
-  ((Spec.map (CommRingCat.ofHom φ)).appLE U V e).hom
+    (e : V ≤ AlgebraicGeometry.Spec.map (CommRingCat.ofHom φ) ⁻¹ᵁ U) :
+    (AlgebraicGeometry.Spec.structureSheaf R).obj.obj (op U) →+* (AlgebraicGeometry.Spec.structureSheaf S).obj.obj (op V) :=
+  ((AlgebraicGeometry.Spec.map (CommRingCat.ofHom φ)).appLE U V e).hom
 
 /-- `sectionsMap φ` carries `algebraMap R r` to `algebraMap S (φ r)`. -/
 lemma sectionsMap_algebraMap {R S : Type u} [CommRing R] [CommRing S] (φ : R →+* S)
     (U : Opens (PrimeSpectrum R)) (V : Opens (PrimeSpectrum S))
-    (e : V ≤ Spec.map (CommRingCat.ofHom φ) ⁻¹ᵁ U) (r : R) :
+    (e : V ≤ AlgebraicGeometry.Spec.map (CommRingCat.ofHom φ) ⁻¹ᵁ U) (r : R) :
     sectionsMap φ U V e (algebraMap R _ r) = algebraMap S _ (φ r) :=
   SpecMap_appLE_algebraMap (CommRingCat.ofHom φ) U V e r
 
 /-- `sectionsMap` commutes with restriction. -/
 lemma sectionsMap_restrict {R S : Type u} [CommRing R] [CommRing S] (φ : R →+* S)
     {U U' : Opens (PrimeSpectrum R)} {V V' : Opens (PrimeSpectrum S)}
-    (e : V ≤ Spec.map (CommRingCat.ofHom φ) ⁻¹ᵁ U)
-    (e' : V' ≤ Spec.map (CommRingCat.ofHom φ) ⁻¹ᵁ U') (hU : U' ≤ U) (hV : V' ≤ V)
-    (s : (Spec.structureSheaf R).obj.obj (op U)) :
-    (Spec.structureSheaf S).obj.map (homOfLE hV).op (sectionsMap φ U V e s) =
-      sectionsMap φ U' V' e' ((Spec.structureSheaf R).obj.map (homOfLE hU).op s) :=
-  congr(($((Scheme.Hom.appLE_map (Spec.map (CommRingCat.ofHom φ)) e (homOfLE hV).op).trans
-    (Scheme.Hom.map_appLE (Spec.map (CommRingCat.ofHom φ)) e' (homOfLE hU).op).symm)).hom s)
+    (e : V ≤ AlgebraicGeometry.Spec.map (CommRingCat.ofHom φ) ⁻¹ᵁ U)
+    (e' : V' ≤ AlgebraicGeometry.Spec.map (CommRingCat.ofHom φ) ⁻¹ᵁ U') (hU : U' ≤ U) (hV : V' ≤ V)
+    (s : (AlgebraicGeometry.Spec.structureSheaf R).obj.obj (op U)) :
+    (AlgebraicGeometry.Spec.structureSheaf S).obj.map (homOfLE hV).op (sectionsMap φ U V e s) =
+      sectionsMap φ U' V' e' ((AlgebraicGeometry.Spec.structureSheaf R).obj.map (homOfLE hU).op s) :=
+  congr(($((AlgebraicGeometry.Scheme.Hom.appLE_map (AlgebraicGeometry.Spec.map (CommRingCat.ofHom φ)) e (homOfLE hV).op).trans
+    (AlgebraicGeometry.Scheme.Hom.map_appLE (AlgebraicGeometry.Spec.map (CommRingCat.ofHom φ)) e' (homOfLE hU).op).symm)).hom s)
 
 /-- A pair of fractions `a / f` on `D(f)` and `b / g` on `D(g)` with `g a = f b` glues to a
 section of the structure sheaf of `Spec R` over `D(f) ∪ D(g)`. -/
 lemma exists_section_basicOpen_sup {R : Type u} [CommRing R] (f g a b : R) (h : g * a = f * b) :
-    ∃ s : (Spec.structureSheaf R).obj.obj
+    ∃ s : (AlgebraicGeometry.Spec.structureSheaf R).obj.obj
         (op (PrimeSpectrum.basicOpen f ⊔ PrimeSpectrum.basicOpen g)),
-      (Spec.structureSheaf R).obj.map (homOfLE le_sup_left).op s *
-          algebraMap R ((Spec.structureSheaf R).obj.obj (op (PrimeSpectrum.basicOpen f))) f =
-        algebraMap R ((Spec.structureSheaf R).obj.obj (op (PrimeSpectrum.basicOpen f))) a ∧
-      (Spec.structureSheaf R).obj.map (homOfLE le_sup_right).op s *
-          algebraMap R ((Spec.structureSheaf R).obj.obj (op (PrimeSpectrum.basicOpen g))) g =
-        algebraMap R ((Spec.structureSheaf R).obj.obj (op (PrimeSpectrum.basicOpen g))) b := by
-  have hsf := IsLocalization.mk'_spec ((Spec.structureSheaf R).obj.obj
+      (AlgebraicGeometry.Spec.structureSheaf R).obj.map (homOfLE le_sup_left).op s *
+          algebraMap R ((AlgebraicGeometry.Spec.structureSheaf R).obj.obj (op (PrimeSpectrum.basicOpen f))) f =
+        algebraMap R ((AlgebraicGeometry.Spec.structureSheaf R).obj.obj (op (PrimeSpectrum.basicOpen f))) a ∧
+      (AlgebraicGeometry.Spec.structureSheaf R).obj.map (homOfLE le_sup_right).op s *
+          algebraMap R ((AlgebraicGeometry.Spec.structureSheaf R).obj.obj (op (PrimeSpectrum.basicOpen g))) g =
+        algebraMap R ((AlgebraicGeometry.Spec.structureSheaf R).obj.obj (op (PrimeSpectrum.basicOpen g))) b := by
+  have hsf := IsLocalization.mk'_spec ((AlgebraicGeometry.Spec.structureSheaf R).obj.obj
     (op (PrimeSpectrum.basicOpen f))) a (⟨f, Submonoid.mem_powers f⟩ : Submonoid.powers f)
-  have hsg := IsLocalization.mk'_spec ((Spec.structureSheaf R).obj.obj
+  have hsg := IsLocalization.mk'_spec ((AlgebraicGeometry.Spec.structureSheaf R).obj.obj
     (op (PrimeSpectrum.basicOpen g))) b (⟨g, Submonoid.mem_powers g⟩ : Submonoid.powers g)
-  set sf := IsLocalization.mk' ((Spec.structureSheaf R).obj.obj
+  set sf := IsLocalization.mk' ((AlgebraicGeometry.Spec.structureSheaf R).obj.obj
     (op (PrimeSpectrum.basicOpen f))) a (⟨f, Submonoid.mem_powers f⟩ : Submonoid.powers f)
-  set sg := IsLocalization.mk' ((Spec.structureSheaf R).obj.obj
+  set sg := IsLocalization.mk' ((AlgebraicGeometry.Spec.structureSheaf R).obj.obj
     (op (PrimeSpectrum.basicOpen g))) b (⟨g, Submonoid.mem_powers g⟩ : Submonoid.powers g)
-  have hf := IsLocalization.Away.algebraMap_isUnit (S := (Spec.structureSheaf R).obj.obj
+  have hf := IsLocalization.Away.algebraMap_isUnit (S := (AlgebraicGeometry.Spec.structureSheaf R).obj.obj
     (op (PrimeSpectrum.basicOpen f))) f
-  have hg := IsLocalization.Away.algebraMap_isUnit (S := (Spec.structureSheaf R).obj.obj
+  have hg := IsLocalization.Away.algebraMap_isUnit (S := (AlgebraicGeometry.Spec.structureSheaf R).obj.obj
     (op (PrimeSpectrum.basicOpen g))) g
-  set ρf := (Spec.structureSheaf R).obj.map
+  set ρf := (AlgebraicGeometry.Spec.structureSheaf R).obj.map
     (homOfLE inf_le_left : PrimeSpectrum.basicOpen f ⊓ PrimeSpectrum.basicOpen g ⟶ _).op
-  set ρg := (Spec.structureSheaf R).obj.map
+  set ρg := (AlgebraicGeometry.Spec.structureSheaf R).obj.map
     (homOfLE inf_le_right : PrimeSpectrum.basicOpen f ⊓ PrimeSpectrum.basicOpen g ⟶ _).op
   have huf := hf.map ρf.hom
   have hug := hg.map ρg.hom
@@ -157,9 +159,9 @@ lemma exists_section_basicOpen_sup {R : Type u} [CommRing R] (f g a b : R) (h : 
   rw [map_mul] at h1 h2
   change ρf sf * algebraMap R _ f = algebraMap R _ a at h1
   change ρg sg * algebraMap R _ g = algebraMap R _ b at h2
-  change IsUnit (algebraMap R ((Spec.structureSheaf R).obj.obj
+  change IsUnit (algebraMap R ((AlgebraicGeometry.Spec.structureSheaf R).obj.obj
     (op (PrimeSpectrum.basicOpen f ⊓ PrimeSpectrum.basicOpen g))) f) at huf
-  change IsUnit (algebraMap R ((Spec.structureSheaf R).obj.obj
+  change IsUnit (algebraMap R ((AlgebraicGeometry.Spec.structureSheaf R).obj.obj
     (op (PrimeSpectrum.basicOpen f ⊓ PrimeSpectrum.basicOpen g))) g) at hug
   have heq : ρf sf = ρg sg := by
     refine ((huf.mul hug).mul_left_inj).mp ?_
@@ -169,7 +171,7 @@ lemma exists_section_basicOpen_sup {R : Type u} [CommRing R] (f g a b : R) (h : 
       _ = algebraMap R _ (f * b) := by rw [h]
       _ = (ρg sg * algebraMap R _ g) * algebraMap R _ f := by rw [h2, ← map_mul, mul_comm]
       _ = ρg sg * (algebraMap R _ f * algebraMap R _ g) := by ring
-  refine ⟨((Spec.structureSheaf R).objSupIsoProdEqLocus _ _).inv ⟨(sf, sg), heq⟩, ?_, ?_⟩
+  refine ⟨((AlgebraicGeometry.Spec.structureSheaf R).objSupIsoProdEqLocus _ _).inv ⟨(sf, sg), heq⟩, ?_, ?_⟩
   · rwa [TopCat.Sheaf.objSupIsoProdEqLocus_inv_fst]
   · rwa [TopCat.Sheaf.objSupIsoProdEqLocus_inv_snd]
 
@@ -205,7 +207,7 @@ def coneOpen : Opens (PrimeSpectrum (coneRing k)) :=
   PrimeSpectrum.basicOpen (coneX k) ⊔ PrimeSpectrum.basicOpen (coneZ k)
 
 /-- The ring `Γ(V, 𝒪)` of functions on `V = D(x) ∪ D(z) ⊆ Spec A`, an `A`-algebra. -/
-abbrev coneSections : Type u := (Spec.structureSheaf (coneRing k)).obj.obj (op (coneOpen k))
+abbrev coneSections : Type u := (AlgebraicGeometry.Spec.structureSheaf (coneRing k)).obj.obj (op (coneOpen k))
 
 /-- The section `t` of `𝒪` over `V`, equal to `w / x` on `D(x)` and to `y / z` on `D(z)`. -/
 def ratioSection : coneSections k :=
@@ -214,15 +216,15 @@ def ratioSection : coneSections k :=
 
 /-- On `D(x)` the section `t` satisfies `t x = w`, and on `D(z)` it satisfies `t z = y`. -/
 lemma ratioSection_spec :
-    (Spec.structureSheaf (coneRing k)).obj.map (homOfLE le_sup_left).op (ratioSection k) *
-          algebraMap (coneRing k) ((Spec.structureSheaf (coneRing k)).obj.obj
+    (AlgebraicGeometry.Spec.structureSheaf (coneRing k)).obj.map (homOfLE le_sup_left).op (ratioSection k) *
+          algebraMap (coneRing k) ((AlgebraicGeometry.Spec.structureSheaf (coneRing k)).obj.obj
             (op (PrimeSpectrum.basicOpen (coneX k)))) (coneX k) =
-        algebraMap (coneRing k) ((Spec.structureSheaf (coneRing k)).obj.obj
+        algebraMap (coneRing k) ((AlgebraicGeometry.Spec.structureSheaf (coneRing k)).obj.obj
             (op (PrimeSpectrum.basicOpen (coneX k)))) (coneW k) ∧
-      (Spec.structureSheaf (coneRing k)).obj.map (homOfLE le_sup_right).op (ratioSection k) *
-          algebraMap (coneRing k) ((Spec.structureSheaf (coneRing k)).obj.obj
+      (AlgebraicGeometry.Spec.structureSheaf (coneRing k)).obj.map (homOfLE le_sup_right).op (ratioSection k) *
+          algebraMap (coneRing k) ((AlgebraicGeometry.Spec.structureSheaf (coneRing k)).obj.obj
             (op (PrimeSpectrum.basicOpen (coneZ k)))) (coneZ k) =
-        algebraMap (coneRing k) ((Spec.structureSheaf (coneRing k)).obj.obj
+        algebraMap (coneRing k) ((AlgebraicGeometry.Spec.structureSheaf (coneRing k)).obj.obj
             (op (PrimeSpectrum.basicOpen (coneZ k)))) (coneY k) :=
   (exists_section_basicOpen_sup (coneX k) (coneZ k) (coneW k) (coneY k)
     (coneZ_mul_coneW k)).choose_spec
@@ -262,27 +264,27 @@ def affineOpen : Opens (PrimeSpectrum (MvPolynomial (Fin 3) k)) :=
   PrimeSpectrum.basicOpen (X 0) ⊔ PrimeSpectrum.basicOpen (X 1)
 
 /-- The morphism `𝔸³ → Spec A` of `toAffineSpace`. -/
-abbrev affineSpaceMap : Spec (.of (MvPolynomial (Fin 3) k)) ⟶ Spec (.of (coneRing k)) :=
-  Spec.map (CommRingCat.ofHom (toAffineSpace k))
+abbrev affineSpaceMap : AlgebraicGeometry.Spec (.of (MvPolynomial (Fin 3) k)) ⟶ AlgebraicGeometry.Spec (.of (coneRing k)) :=
+  AlgebraicGeometry.Spec.map (CommRingCat.ofHom (toAffineSpace k))
 
 /-- The open `D(x)` of `𝔸³` lies in the preimage of `D(x) ⊆ Spec A` under `affineSpaceMap`. -/
 lemma basicOpen_X_zero_le :
     PrimeSpectrum.basicOpen (X 0 : MvPolynomial (Fin 3) k) ≤
       affineSpaceMap k ⁻¹ᵁ PrimeSpectrum.basicOpen (coneX k) := by
-  rw [SpecMap_preimage_basicOpen]
+  rw [AlgebraicGeometry.SpecMap_preimage_basicOpen]
   simp only [CommRingCat.hom_ofHom, toAffineSpace_coneX, le_refl]
 
 /-- The open `D(z)` of `𝔸³` lies in the preimage of `D(z) ⊆ Spec A` under `affineSpaceMap`. -/
 lemma basicOpen_X_one_le :
     PrimeSpectrum.basicOpen (X 1 : MvPolynomial (Fin 3) k) ≤
       affineSpaceMap k ⁻¹ᵁ PrimeSpectrum.basicOpen (coneZ k) := by
-  rw [SpecMap_preimage_basicOpen]
+  rw [AlgebraicGeometry.SpecMap_preimage_basicOpen]
   simp only [CommRingCat.hom_ofHom, toAffineSpace_coneZ, le_refl]
 
 /-- The open `affineOpen` of `𝔸³` lies in the preimage of `V` under `affineSpaceMap`. -/
 lemma affineOpen_le : affineOpen k ≤ affineSpaceMap k ⁻¹ᵁ coneOpen k :=
-  sup_le ((basicOpen_X_zero_le k).trans (Scheme.Hom.preimage_mono _ le_sup_left))
-    ((basicOpen_X_one_le k).trans (Scheme.Hom.preimage_mono _ le_sup_right))
+  sup_le ((basicOpen_X_zero_le k).trans (AlgebraicGeometry.Scheme.Hom.preimage_mono _ le_sup_left))
+    ((basicOpen_X_one_le k).trans (AlgebraicGeometry.Scheme.Hom.preimage_mono _ le_sup_right))
 
 /-- In `k[x, z, t]`, `x` does not divide `z`. -/
 lemma not_X_zero_dvd_X_one : ¬ (X 0 : MvPolynomial (Fin 3) k) ∣ X 1 := by
@@ -292,7 +294,7 @@ lemma not_X_zero_dvd_X_one : ¬ (X 0 : MvPolynomial (Fin 3) k) ∣ X 1 := by
 /-- Every function on `𝔸³ ∖ {x = z = 0}` is a polynomial. -/
 lemma algebraMap_affineOpen_bijective :
     Function.Bijective (algebraMap (MvPolynomial (Fin 3) k)
-      ((Spec.structureSheaf (MvPolynomial (Fin 3) k)).obj.obj (op (affineOpen k)))) := by
+      ((AlgebraicGeometry.Spec.structureSheaf (MvPolynomial (Fin 3) k)).obj.obj (op (affineOpen k)))) := by
   let := UniqueFactorizationMonoid.strongNormalizationMonoid (α := MvPolynomial (Fin 3) k)
   refine Stacks.PicardUFD.algebraMap_bijective_two_basicOpens _ (X 0) (X 1)
     (X_ne_zero (R := k) (σ := Fin 3) 0) (X_ne_zero (R := k) (σ := Fin 3) 1) ?_
@@ -306,7 +308,7 @@ lemma algebraMap_affineOpen_bijective :
 
 /-- The identification `k[x, z, t] ≅ Γ(𝔸³ ∖ {x = z = 0}, 𝒪)`. -/
 def affineOpenEquiv : MvPolynomial (Fin 3) k ≃+*
-    (Spec.structureSheaf (MvPolynomial (Fin 3) k)).obj.obj (op (affineOpen k)) :=
+    (AlgebraicGeometry.Spec.structureSheaf (MvPolynomial (Fin 3) k)).obj.obj (op (affineOpen k)) :=
   RingEquiv.ofBijective (algebraMap (MvPolynomial (Fin 3) k) _)
     (algebraMap_affineOpen_bijective k)
 
@@ -314,16 +316,16 @@ def affineOpenEquiv : MvPolynomial (Fin 3) k ≃+*
 pullback of `s` restricted to `V'` is `c`. -/
 private lemma sectionsMap_restrict_eq_of_mul {R S : Type u} [CommRing R] [CommRing S]
     (φ : R →+* S) {U U' : Opens (PrimeSpectrum R)} {V V' : Opens (PrimeSpectrum S)}
-    (e : V ≤ Spec.map (CommRingCat.ofHom φ) ⁻¹ᵁ U)
-    (e' : V' ≤ Spec.map (CommRingCat.ofHom φ) ⁻¹ᵁ U') (hU : U' ≤ U) (hV : V' ≤ V)
-    (s : (Spec.structureSheaf R).obj.obj (op U)) (f g : R)
+    (e : V ≤ AlgebraicGeometry.Spec.map (CommRingCat.ofHom φ) ⁻¹ᵁ U)
+    (e' : V' ≤ AlgebraicGeometry.Spec.map (CommRingCat.ofHom φ) ⁻¹ᵁ U') (hU : U' ≤ U) (hV : V' ≤ V)
+    (s : (AlgebraicGeometry.Spec.structureSheaf R).obj.obj (op U)) (f g : R)
     (c : S)
-    (hu : IsUnit (algebraMap S ((Spec.structureSheaf S).obj.obj (op V')) (φ f)))
-    (hs : (Spec.structureSheaf R).obj.map (homOfLE hU).op s *
-      algebraMap R ((Spec.structureSheaf R).obj.obj (op U')) f =
-        algebraMap R ((Spec.structureSheaf R).obj.obj (op U')) g)
+    (hu : IsUnit (algebraMap S ((AlgebraicGeometry.Spec.structureSheaf S).obj.obj (op V')) (φ f)))
+    (hs : (AlgebraicGeometry.Spec.structureSheaf R).obj.map (homOfLE hU).op s *
+      algebraMap R ((AlgebraicGeometry.Spec.structureSheaf R).obj.obj (op U')) f =
+        algebraMap R ((AlgebraicGeometry.Spec.structureSheaf R).obj.obj (op U')) g)
     (hc : c * φ f = φ g) :
-    (Spec.structureSheaf S).obj.map (homOfLE hV).op (sectionsMap φ U V e s) =
+    (AlgebraicGeometry.Spec.structureSheaf S).obj.map (homOfLE hV).op (sectionsMap φ U V e s) =
       algebraMap S _ c := by
   rw [sectionsMap_restrict φ e e' hU hV]
   refine hu.mul_left_inj.mp ?_
@@ -336,7 +338,7 @@ lemma sectionsMap_ratioSection :
         (ratioSection k) =
       algebraMap (MvPolynomial (Fin 3) k) _ (X 2) := by
   obtain ⟨hx, hz⟩ := ratioSection_spec k
-  refine (Spec.structureSheaf (MvPolynomial (Fin 3) k)).eq_of_locally_eq₂
+  refine (AlgebraicGeometry.Spec.structureSheaf (MvPolynomial (Fin 3) k)).eq_of_locally_eq₂
     (homOfLE le_sup_left : PrimeSpectrum.basicOpen (X 0) ⟶ affineOpen k)
     (homOfLE le_sup_right : PrimeSpectrum.basicOpen (X 1) ⟶ affineOpen k) le_rfl _ _ ?_ ?_
   · refine sectionsMap_restrict_eq_of_mul _ _ (basicOpen_X_zero_le k) _ _ _ (coneX k) (coneW k) _
@@ -428,3 +430,4 @@ theorem not_injective_lmul'_coneSections :
 end AlgebraicGeometry.TensorPushforwardCounterexample
 
 end
+end Stacks

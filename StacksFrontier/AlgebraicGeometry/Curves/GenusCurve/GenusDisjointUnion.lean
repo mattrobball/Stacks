@@ -44,15 +44,17 @@ the sum of the dimensions.
 * [Stacks Project, Tag 02O6](https://stacks.math.columbia.edu/tag/02O6)
 * [Stacks Project, Tag 0BY7](https://stacks.math.columbia.edu/tag/0BY7)
 -/
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite TopologicalSpace
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite _root_.TopologicalSpace
 open Stacks.AlgebraicGeometry.CurveEulerBridge
 open Stacks.AlgebraicGeometry.ProperCohomologyFinite
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] HasDerivedCategory.standard
 attribute [local instance] hasFiniteBiproducts_modules
@@ -63,16 +65,16 @@ attribute [local instance] hasFiniteBiproducts_modules
 restricting a section of `𝒪_Y` over an open `V` to the pieces is a bijection onto families of
 sections of the `𝒪_{X i}` over the `f i ⁻¹ V`. -/
 theorem sections_bijective_of_disjoint_cover
-    {ι : Type u} {Y : Scheme.{u}} (X : ι → Scheme.{u})
-    (f : ∀ i, X i ⟶ Y) [∀ i, IsOpenImmersion (f i)]
+    {ι : Type u} {Y : AlgebraicGeometry.Scheme.{u}} (X : ι → AlgebraicGeometry.Scheme.{u})
+    (f : ∀ i, X i ⟶ Y) [∀ i, AlgebraicGeometry.IsOpenImmersion (f i)]
     (hcover : ∀ y : Y, ∃ i x, (f i).base x = y)
-    (hdisj : Pairwise fun i j ↦ Disjoint (Set.range (f i).base) (Set.range (f j).base))
+    (hdisj : _root_.Pairwise fun i j ↦ Disjoint (Set.range (f i).base) (Set.range (f j).base))
     (V : Y.Opens) :
     Function.Bijective (fun s : Γ(Y, V) ↦ fun i ↦ (f i).app V s) := by
   classical
   let U : ι → Y.Opens := fun i ↦ f i ''ᵁ (f i ⁻¹ᵁ V)
   let e (i) := (f i).appIso (f i ⁻¹ᵁ V)
-  have hUV (i) : U i ≤ V := (Scheme.Hom.image_preimage_eq_opensRange_inf ..).trans_le inf_le_right
+  have hUV (i) : U i ≤ V := (AlgebraicGeometry.Scheme.Hom.image_preimage_eq_opensRange_inf ..).trans_le inf_le_right
   have hsup : V ≤ iSup U := by
     intro y hy
     obtain ⟨i, x, rfl⟩ := hcover y
@@ -110,22 +112,22 @@ theorem sections_bijective_of_disjoint_cover
 the pieces.**  For finitely many open immersions `f i : X i ⟶ Y` with pairwise disjoint ranges
 covering `Y`, the canonical map `𝒪_Y ⟶ ∏ᶜ (f i)_* 𝒪_{X i}` is an isomorphism. -/
 noncomputable def structureSheafDisjointCoverIso
-    {ι : Type u} [Fintype ι] {Y : Scheme.{u}} (X : ι → Scheme.{u})
-    (f : ∀ i, X i ⟶ Y) [∀ i, IsOpenImmersion (f i)]
+    {ι : Type u} [Fintype ι] {Y : AlgebraicGeometry.Scheme.{u}} (X : ι → AlgebraicGeometry.Scheme.{u})
+    (f : ∀ i, X i ⟶ Y) [∀ i, AlgebraicGeometry.IsOpenImmersion (f i)]
     (hcover : ∀ y : Y, ∃ i x, (f i).base x = y)
-    (hdisj : Pairwise fun i j ↦ Disjoint (Set.range (f i).base) (Set.range (f j).base)) :
+    (hdisj : _root_.Pairwise fun i j ↦ Disjoint (Set.range (f i).base) (Set.range (f j).base)) :
     SheafOfModules.unit Y.ringCatSheaf ≅
-      ∏ᶜ (fun i ↦ (Scheme.Modules.pushforward (f i)).obj
+      ∏ᶜ (fun i ↦ (AlgebraicGeometry.Scheme.Modules.pushforward (f i)).obj
         (SheafOfModules.unit (X i).ringCatSheaf)) := by
-  let A := fun i ↦ (Scheme.Modules.pushforward (f i)).obj
+  let A := fun i ↦ (AlgebraicGeometry.Scheme.Modules.pushforward (f i)).obj
     (SheafOfModules.unit (X i).ringCatSheaf)
   let q : SheafOfModules.unit Y.ringCatSheaf ⟶ ∏ᶜ A :=
     Pi.lift (fun i ↦ SheafOfModules.unitToPushforwardObjUnit (f i).toRingCatSheafHom)
   have hq : IsIso q := by
-    apply Scheme.Modules.Hom.isIso_iff_isIso_app.mpr
+    apply AlgebraicGeometry.Scheme.Modules.Hom.isIso_iff_isIso_app.mpr
     intro U
     let E : Y.Modules ⥤ ModuleCat.{u} Γ(Y, U) :=
-      SheafOfModules.evaluation Y.ringCatSheaf (Opposite.op U)
+      _root_.SheafOfModules.evaluation Y.ringCatSheaf (Opposite.op U)
     have : E.Additive := ⟨by intro M N a b; ext x; rfl⟩
     have : PreservesLimitsOfShape (Discrete ι) E :=
       preservesLimitsOfShape_of_equiv (Discrete.equivalence (Fintype.equivFin ι).symm) E
@@ -157,22 +159,22 @@ noncomputable def structureSheafDisjointCoverIso
   exact asIso q
 
 /-- The inclusion of a piece into a disjoint union of schemes is a closed immersion. -/
-theorem isClosedImmersion_sigmaι {ι : Type u} (X : ι → Scheme.{u}) (i : ι) :
-    IsClosedImmersion (Limits.Sigma.ι X i) := by
+theorem isClosedImmersion_sigmaι {ι : Type u} (X : ι → AlgebraicGeometry.Scheme.{u}) (i : ι) :
+    AlgebraicGeometry.IsClosedImmersion (Limits.Sigma.ι X i) := by
   classical
-  apply IsClosedImmersion.of_isPreimmersion
+  apply AlgebraicGeometry.IsClosedImmersion.of_isPreimmersion
   have he : (Set.range (Limits.Sigma.ι X i).base)ᶜ = ⋃ j : {j : ι // j ≠ i},
       Set.range (Limits.Sigma.ι X j.val).base := by
     ext y
-    obtain ⟨⟨j, x⟩, rfl⟩ := (sigmaMk X).surjective y
-    simp only [sigmaMk_mk]
+    obtain ⟨⟨j, x⟩, rfl⟩ := (AlgebraicGeometry.sigmaMk X).surjective y
+    simp only [AlgebraicGeometry.sigmaMk_mk]
     constructor
     · intro hy
       have hji : j ≠ i := by rintro rfl; exact hy ⟨x, rfl⟩
       exact Set.mem_iUnion.mpr ⟨⟨j, hji⟩, x, rfl⟩
     · rintro hy ⟨z, hz⟩
       obtain ⟨⟨l, hli⟩, w, hw⟩ := Set.mem_iUnion.mp hy
-      have := (sigmaι_eq_iff X l i w z).mp (hw.trans hz.symm)
+      have := (AlgebraicGeometry.sigmaι_eq_iff X l i w z).mp (hw.trans hz.symm)
       exact hli (congrArg Sigma.fst this)
   rw [← isOpen_compl_iff, he]
   exact isOpen_iUnion fun j ↦ (Limits.Sigma.ι X j.val).isOpenEmbedding.isOpen_range
@@ -182,7 +184,7 @@ theorem isClosedImmersion_sigmaι {ι : Type u} (X : ι → Scheme.{u}) (i : ι)
 /-- **The dimension of the cohomology of a finite biproduct is the sum of the dimensions**, given
 that each summand has finite-dimensional cohomology. -/
 theorem finrank_cohomologyOverField_biproduct (k : Type u) [Field k]
-    {X : Scheme.{u}} (f : X ⟶ Spec (.of k)) {J : Type u} [Fintype J] (E : J → X.Modules)
+    {X : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ AlgebraicGeometry.Spec (.of k)) {J : Type u} [Fintype J] (E : J → X.Modules)
     [HasBiproduct E] (n : ℕ)
     (hfin : ∀ j, FiniteDimensional k (cohomologyOverField k f (E j) n)) :
     Module.finrank k (cohomologyOverField k f (⨁ E) n) =
@@ -194,7 +196,7 @@ theorem finrank_cohomologyOverField_biproduct (k : Type u) [Field k]
     biproduct.whiskerEquiv d fun j ↦ eqToIso (congrArg E (d.symm_apply_apply j))
   have hfin' (j : Fin (Fintype.card J)) :
       Module.Finite k ((ModuleCat.restrictScalars
-          ((Scheme.ΓSpecIso (.of k)).inv ≫ f.appTop).hom).obj
+          ((AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).inv ≫ f.appTop).hom).obj
         (((moduleGlobalSections X).rightDerived n).obj (E' j))) :=
     cohomologyOverField_eq_restrictScalars_appTop k f (E' j) n ▸ hfin (d.symm j)
   obtain ⟨e⟩ := nonempty_cohomology_ringBase_biproduct_linearEquiv k f E' n
@@ -211,7 +213,7 @@ theorem finrank_cohomologyOverField_biproduct (k : Type u) [Field k]
 /-- **The dimension of the cohomology of a finite product is the sum of the dimensions**, given
 that each factor has finite-dimensional cohomology. -/
 theorem finrank_cohomologyOverField_pi (k : Type u) [Field k]
-    {X : Scheme.{u}} (f : X ⟶ Spec (.of k)) {J : Type u} [Fintype J] (E : J → X.Modules)
+    {X : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ AlgebraicGeometry.Spec (.of k)) {J : Type u} [Fintype J] (E : J → X.Modules)
     (n : ℕ) (hfin : ∀ j, FiniteDimensional k (cohomologyOverField k f (E j) n)) :
     Module.finrank k (cohomologyOverField k f (∏ᶜ E) n) =
       ∑ j, Module.finrank k (cohomologyOverField k f (E j) n) := by
@@ -228,16 +230,16 @@ be finitely many immersions, each open and closed, whose ranges are pairwise dis
 `Y`, and let `p : Y ⟶ Spec k` be proper.  Then
 `dim_k H¹(Y, 𝒪_Y) = ∑ i, dim_k H¹(A i, 𝒪_{A i})`. -/
 theorem genus_eq_sum_of_disjoint_cover {k : Type u} [Field k] {ι : Type u} [Fintype ι]
-    {Y : Scheme.{u}} {A : ι → Scheme.{u}} (f : ∀ i, A i ⟶ Y)
-    [∀ i, IsOpenImmersion (f i)] [∀ i, IsClosedImmersion (f i)]
+    {Y : AlgebraicGeometry.Scheme.{u}} {A : ι → AlgebraicGeometry.Scheme.{u}} (f : ∀ i, A i ⟶ Y)
+    [∀ i, AlgebraicGeometry.IsOpenImmersion (f i)] [∀ i, AlgebraicGeometry.IsClosedImmersion (f i)]
     (hcover : ∀ y : Y, ∃ i x, (f i).base x = y)
-    (hdisj : Pairwise fun i j ↦ Disjoint (Set.range (f i).base) (Set.range (f j).base))
-    (p : Y ⟶ Spec (.of k)) [IsProper p] :
+    (hdisj : _root_.Pairwise fun i j ↦ Disjoint (Set.range (f i).base) (Set.range (f j).base))
+    (p : Y ⟶ AlgebraicGeometry.Spec (.of k)) [AlgebraicGeometry.IsProper p] :
     genus p = ∑ i, genus (f i ≫ p) := by
   classical
-  have : ∀ i, IsFinite (f i) := fun i ↦ inferInstance
-  have hpi : ∀ i, IsProper (f i ≫ p) := fun i ↦ inferInstance
-  let B : ι → Y.Modules := fun i ↦ (Scheme.Modules.pushforward (f i)).obj
+  have : ∀ i, AlgebraicGeometry.IsFinite (f i) := fun i ↦ inferInstance
+  have hpi : ∀ i, AlgebraicGeometry.IsProper (f i ≫ p) := fun i ↦ inferInstance
+  let B : ι → Y.Modules := fun i ↦ (AlgebraicGeometry.Scheme.Modules.pushforward (f i)).obj
     (SheafOfModules.unit (A i).ringCatSheaf)
   have ecov : SheafOfModules.unit Y.ringCatSheaf ≅ ∏ᶜ B :=
     structureSheafDisjointCoverIso A f hcover hdisj
@@ -264,15 +266,16 @@ theorem genus_eq_sum_of_disjoint_cover {k : Type u} [Field k] {ι : Type u} [Fin
 with a proper structure morphism `p : ∐ X ⟶ Spec k` on their coproduct,
 `dim_k H¹(∐ X, 𝒪) = ∑ i, dim_k H¹(X i, 𝒪)`. -/
 theorem genus_sigma {k : Type u} [Field k] {ι : Type u} [Fintype ι]
-    (X : ι → Scheme.{u}) (p : (∐ X) ⟶ Spec (.of k)) [IsProper p] :
+    (X : ι → AlgebraicGeometry.Scheme.{u}) (p : (∐ X) ⟶ AlgebraicGeometry.Spec (.of k)) [AlgebraicGeometry.IsProper p] :
     genus p = ∑ i, genus (Limits.Sigma.ι X i ≫ p) := by
-  have : ∀ i, IsClosedImmersion (Limits.Sigma.ι X i) := isClosedImmersion_sigmaι X
+  have : ∀ i, AlgebraicGeometry.IsClosedImmersion (Limits.Sigma.ι X i) := isClosedImmersion_sigmaι X
   refine genus_eq_sum_of_disjoint_cover (Limits.Sigma.ι X) (fun y ↦ ?_) (fun i j hij ↦ ?_) p
-  · obtain ⟨⟨i, x⟩, hx⟩ := (sigmaMk X).surjective y
+  · obtain ⟨⟨i, x⟩, hx⟩ := (AlgebraicGeometry.sigmaMk X).surjective y
     exact ⟨i, x, by simpa using hx⟩
   · exact Set.disjoint_left.mpr fun y hy hj ↦
-      (disjoint_opensRange_sigmaι X i j hij).le_bot ⟨hy, hj⟩
+      (AlgebraicGeometry.disjoint_opensRange_sigmaι X i j hij).le_bot ⟨hy, hj⟩
 
 end AlgebraicGeometry
 
 end
+end Stacks

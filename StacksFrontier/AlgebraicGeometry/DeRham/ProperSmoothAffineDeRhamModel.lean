@@ -86,31 +86,31 @@ variable {A : CommRingCat.{u}} {X : Scheme.{u}} (f : X ⟶ Spec A)
 relative de Rham complex, read in the unbounded derived category, with the quasi-coherence of its
 cohomology sheaves ([Stacks, Tag 0FLX]). -/
 def affineDeRhamDirectImageQCoh [QuasiCompact f] [QuasiSeparated f] :
-    (StandardModel.derivedQuasicoherent A).FullSubcategory :=
+    (AlgebraicGeometry.StandardModel.derivedQuasicoherent A).FullSubcategory :=
   ⟨DerivedCategory.Plus.ι.obj (derivedDeRhamDirectImage f),
     fun n => isQuasicoherent_homology_derivedDeRhamDirectImage f n⟩
 
 /-- **`RΓ(Spec A, Rπ_*Ω^•_{X/A})`**, the de Rham complex of `X` over `A` as an object of `D(A)`:
 the derived global sections of the derived direct image of the relative de Rham complex. -/
 def affineDeRhamModel [QuasiCompact f] [QuasiSeparated f] : DerivedCategory (ModuleCat.{u} A) :=
-  (derivedGlobalSectionsQuasicoherent A).obj (affineDeRhamDirectImageQCoh f)
+  (AlgebraicGeometry.derivedGlobalSectionsQuasicoherent A).obj (affineDeRhamDirectImageQCoh f)
 
 /-- **The cohomology of the model is the global sections of the de Rham cohomology sheaves**:
 `H^n(RΓ(Spec A, Rπ_*Ω^•_{X/A})) ≅ Γ(Spec A, ℋ^n_dR(X/A))` as `A`-modules. -/
 def affineDeRhamModelHomologyIso [QuasiCompact f] [QuasiSeparated f] (n : ℤ) :
     (DerivedCategory.homologyFunctor (ModuleCat.{u} A) n).obj (affineDeRhamModel f) ≅
       (moduleSpecΓFunctor (R := A)).obj (deRhamCohomologySheaf f n) :=
-  (derivedGlobalSectionsQuasicoherentCompHomologyIso A n).app (affineDeRhamDirectImageQCoh f) ≪≫
-    (moduleSpecΓIsoGlobalSectionsOver A).symm.app (deRhamCohomologySheaf f n)
+  (AlgebraicGeometry.derivedGlobalSectionsQuasicoherentCompHomologyIso A n).app (affineDeRhamDirectImageQCoh f) ≪≫
+    (AlgebraicGeometry.moduleSpecΓIsoGlobalSectionsOver A).symm.app (deRhamCohomologySheaf f n)
 
 /-- **The complex of sheaves associated to the model is `Rπ_*Ω^•_{X/A}`.** The counit of the
 derived Spec–Γ adjunction is invertible on `D_QCoh(𝒪_{Spec A})`. -/
 def affineDeRhamModelTildeIso [QuasiCompact f] [QuasiSeparated f] :
     (tilde.functor A).mapDerivedCategory.obj (affineDeRhamModel f) ≅
       DerivedCategory.Plus.ι.obj (derivedDeRhamDirectImage f) :=
-  ((derivedTildeCompι A).app (affineDeRhamModel f)).symm ≪≫
-    (StandardModel.derivedQuasicoherent A).ι.mapIso
-      (asIso ((StandardModel.derivedTildeQuasicoherentAdjunction A).counit.app
+  ((AlgebraicGeometry.derivedTildeCompι A).app (affineDeRhamModel f)).symm ≪≫
+    (AlgebraicGeometry.StandardModel.derivedQuasicoherent A).ι.mapIso
+      (asIso ((AlgebraicGeometry.StandardModel.derivedTildeQuasicoherentAdjunction A).counit.app
         (affineDeRhamDirectImageQCoh f)))
 
 /-- **The model computes the unbounded `Rπ_*Ω^•_{X/A}`**, the object of [Stacks, Tag 0FM0]: the
@@ -118,17 +118,17 @@ complex of sheaves associated to the model is the unbounded derived direct image
 de Rham complex. -/
 def affineDeRhamModelTildeUnboundedIso [QuasiCompact f] [QuasiSeparated f] :
     (tilde.functor A).mapDerivedCategory.obj (affineDeRhamModel f) ≅
-      DeRhamCohomologyDirectImage.derivedDeRhamDirectImageUnbounded f :=
-  affineDeRhamModelTildeIso f ≪≫ DeRhamCohomologyDirectImage.derivedDeRhamDirectImageUnboundedIso f
+      AlgebraicGeometry.DeRhamCohomologyDirectImage.derivedDeRhamDirectImageUnbounded f :=
+  affineDeRhamModelTildeIso f ≪≫ AlgebraicGeometry.DeRhamCohomologyDirectImage.derivedDeRhamDirectImageUnboundedIso f
 
 /-- **The model of a proper smooth morphism is perfect** ([Stacks, Tag 0FM0] read through
 [Stacks, Tag 08EB]). -/
 theorem isPerfect_affineDeRhamModel [IsProper f] [Smooth f] :
     StacksDraft.Perfect.IsPerfect (affineDeRhamModel f) :=
-  (isPerfect_tilde_iff_of_model (affineDeRhamModel f)).1
+  (AlgebraicGeometry.isPerfect_tilde_iff_of_model (affineDeRhamModel f)).1
     (Stacks.Cohomology.PerfectComplexTriangles.isPerfect_of_iso.{u, u + 1}
       (affineDeRhamModelTildeUnboundedIso f).symm
-      (ProperSmoothDeRham.isPerfect_derivedPushforward_deRhamComplex f))
+      (AlgebraicGeometry.ProperSmoothDeRham.isPerfect_derivedPushforward_deRhamComplex f))
 
 /-- **The de Rham cohomology modules of a proper smooth scheme over a Noetherian ring are
 finite**: they are the cohomology modules of the perfect model. -/
@@ -180,9 +180,9 @@ square `X' = X ×_S S'`: `Lg^*Rπ_*Ω^•_{X/S} ≅ Rπ'_*Ω^•_{X'/S'}` ([Stac
 def deRhamUnboundedBaseChangeIsoOfIsPullback [IsProper p] [Smooth p] {X' : Scheme.{u}}
     (g' : X' ⟶ X) (p' : X' ⟶ S') (hsq : IsPullback g' p' p g) :
     (derivedPullback g.toLRSHom.toShHom).obj
-        (DeRhamCohomologyDirectImage.derivedDeRhamDirectImageUnbounded p) ≅
-      DeRhamCohomologyDirectImage.derivedDeRhamDirectImageUnbounded p' :=
-  have := ProperSmoothDeRham.isIso_derivedBaseChangeMap_deRhamComplex hsq
+        (AlgebraicGeometry.DeRhamCohomologyDirectImage.derivedDeRhamDirectImageUnbounded p) ≅
+      AlgebraicGeometry.DeRhamCohomologyDirectImage.derivedDeRhamDirectImageUnbounded p' :=
+  have := AlgebraicGeometry.ProperSmoothDeRham.isIso_derivedBaseChangeMap_deRhamComplex hsq
   (derivedPullback g.toLRSHom.toShHom).mapIso
       ((derivedPushforward (inverseImageBaseProjection p)).mapIso
         ((DerivedCategory.quotientCompQhIso _).app _).symm) ≪≫
@@ -200,17 +200,17 @@ variable {B : CommRingCat.{u}} (φ : A ⟶ B)
 smooth and any cartesian square: [Stacks, Tag 0FM0]. -/
 def affineDeRhamUnboundedBaseChangeIsoOfIsPullback [IsProper f] [Smooth f] {X' : Scheme.{u}}
     (g' : X' ⟶ X) (f' : X' ⟶ Spec B) (hsq : IsPullback g' f' f (Spec.map φ)) :
-    (StandardModel.specDerivedPullback φ).obj
-        (DeRhamCohomologyDirectImage.derivedDeRhamDirectImageUnbounded f) ≅
-      DeRhamCohomologyDirectImage.derivedDeRhamDirectImageUnbounded f' :=
+    (AlgebraicGeometry.StandardModel.specDerivedPullback φ).obj
+        (AlgebraicGeometry.DeRhamCohomologyDirectImage.derivedDeRhamDirectImageUnbounded f) ≅
+      AlgebraicGeometry.DeRhamCohomologyDirectImage.derivedDeRhamDirectImageUnbounded f' :=
   deRhamUnboundedBaseChangeIsoOfIsPullback f (Spec.map φ) g' f' hsq
 
 /-- **Base change for the unbounded `Rπ_*Ω^•_{X/A}`** along `Spec B ⟶ Spec A`, for `f` proper and
 smooth: [Stacks, Tag 0FM0] at the cartesian square of `pullback f (Spec.map φ)`. -/
 def affineDeRhamUnboundedBaseChangeIso [IsProper f] [Smooth f] :
-    (StandardModel.specDerivedPullback φ).obj
-        (DeRhamCohomologyDirectImage.derivedDeRhamDirectImageUnbounded f) ≅
-      DeRhamCohomologyDirectImage.derivedDeRhamDirectImageUnbounded
+    (AlgebraicGeometry.StandardModel.specDerivedPullback φ).obj
+        (AlgebraicGeometry.DeRhamCohomologyDirectImage.derivedDeRhamDirectImageUnbounded f) ≅
+      AlgebraicGeometry.DeRhamCohomologyDirectImage.derivedDeRhamDirectImageUnbounded
         (pullback.snd f (Spec.map φ)) :=
   affineDeRhamUnboundedBaseChangeIsoOfIsPullback f φ _ _ (IsPullback.of_hasPullback f (Spec.map φ))
 
@@ -224,11 +224,11 @@ def affineDeRhamModelBaseChangeIsoOfIsPullback [IsProper f] [Smooth f] {X' : Sch
     affineDeRhamModel f' ≅
       (CochainComplex.DerivedExtensionScalars.totalDerivedExtensionScalars.{u, u, u}
         φ.hom).functor.obj (affineDeRhamModel f) :=
-  (StandardModel.mapDerivedCategoryFullyFaithful B).preimageIso
+  (AlgebraicGeometry.StandardModel.mapDerivedCategoryFullyFaithful B).preimageIso
     (affineDeRhamModelTildeUnboundedIso f' ≪≫
       (affineDeRhamUnboundedBaseChangeIsoOfIsPullback f φ g' f' hsq).symm ≪≫
-      (StandardModel.specDerivedPullback φ).mapIso (affineDeRhamModelTildeUnboundedIso f).symm ≪≫
-      (StandardModel.affinePullbackComparison A B φ).app (affineDeRhamModel f))
+      (AlgebraicGeometry.StandardModel.specDerivedPullback φ).mapIso (affineDeRhamModelTildeUnboundedIso f).symm ≪≫
+      (AlgebraicGeometry.StandardModel.affinePullbackComparison A B φ).app (affineDeRhamModel f))
 
 /-- **Base change for the model**, for `f` proper and smooth: the model of the base change
 `X ×_{Spec A} Spec B ⟶ Spec B` is the derived base change of the model,

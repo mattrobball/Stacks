@@ -32,11 +32,13 @@ equivalence is fully faithful.
 
 @[expose] public section
 
+namespace Stacks
 universe w u v
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 namespace MoritaEquivalence
+open scoped _root_.MoritaEquivalence
 
 variable {R : Type u} [CommSemiring R] {A : Type v} [Ring A] [Algebra R A]
   {B : Type w} [Ring B] [Algebra R B]
@@ -46,11 +48,11 @@ variable {R : Type u} [CommSemiring R] {A : Type v} [Ring A] [Algebra R A]
 noncomputable def endRingEquiv (e : MoritaEquivalence R A B) (M : ModuleCat A) :
     Module.End A M ≃+* Module.End B (e.eqv.functor.obj M) :=
   (ModuleCat.endRingEquiv M).symm.trans <|
-    (e.eqv.fullyFaithfulFunctor.ringEquivEnd M).trans (ModuleCat.endRingEquiv _)
+    ((CategoryTheory.Functor.FullyFaithful.ringEquivEnd e.eqv.fullyFaithfulFunctor M)).trans (ModuleCat.endRingEquiv _)
 
 @[simp]
 lemma endRingEquiv_apply_apply (e : MoritaEquivalence R A B) (M : ModuleCat A)
-    (f : Module.End A M) (x : e.eqv.functor.obj M) : (e.endRingEquiv M f) x =
+    (f : Module.End A M) (x : e.eqv.functor.obj M) : ((Stacks.MoritaEquivalence.endRingEquiv e M f)) x =
     (e.eqv.functor.map (ModuleCat.ofHom f)).hom x := rfl
 
 end MoritaEquivalence
@@ -104,10 +106,10 @@ equivalence between `D` and `Mₙ(D)`. -/
 noncomputable def Module.End.matAlgEquiv (n : ℕ) [NeZero n] (D : Type w)
     [DivisionRing D] [Algebra k D] :
     Module.End D D ≃ₐ[k] Module.End (Matrix (Fin n) (Fin n) D) (Fin n → D) :=
-  .ofCommutes ((moritaEquivalenceMatrix D k (ι := Fin n) 0).endRingEquiv (.of D D))
+  .ofCommutes ((Stacks.MoritaEquivalence.endRingEquiv (moritaEquivalenceMatrix D k (ι := Fin n) 0) (.of D D)))
     fun _ ↦ LinearMap.ext <| fun _ ↦ MoritaEquivalence.endRingEquiv_apply_apply ..
 
-open IsSimpleRing
+open IsSimpleRing _root_.IsSimpleRing
 
 @[stacks 074E "(3) first part"]
 noncomputable def endSimpleModOfWedderburn (n : ℕ) [NeZero n] (D : Type w) [DivisionRing D]
@@ -205,7 +207,7 @@ omit [IsSimpleRing A] in
 lemma IsBalanced.congr_aux (M N : Type*) [AddCommGroup M] [AddCommGroup N] [Module A M] [Module A N]
     (l : M ≃ₗ[A] N) (h : IsBalanced A M) : IsBalanced A N := by
   refine ⟨fun a => ?_⟩
-  obtain ⟨b, hb⟩ := h.surj <| l.conjAddEquiv.symm a
+  obtain ⟨b, hb⟩ := h.surj <| (LinearEquiv.conjAddEquiv l).symm a
   refine ⟨b, LinearMap.ext fun n ↦ ?_⟩
   have := congr(l $(by simpa using congr($hb <| l.symm n)))
   simp_all
@@ -228,7 +230,7 @@ private noncomputable def Module.End.End_map {ι} (M : Type*) [AddCommGroup M] [
   __ := Finsupp.mapRange.linearMap g
   map_smul' f v := Finsupp.ext fun i ↦ by
     classical
-    simp only [End.smul_def, AddHom.toFun_eq_coe, LinearMap.coe_toAddHom,
+    simp only [_root_.Module.End.smul_def, AddHom.toFun_eq_coe, LinearMap.coe_toAddHom,
       Finsupp.mapRange.linearMap_apply, Finsupp.mapRange_apply, RingHom.id_apply]
     have eq (i j k : ι) : g ((f (.single i (v k))) j) = (f (.single i (g (v k)))) j := by
       simpa using g.map_smul (Module.End.of_coord A M f i j) (v k)
@@ -302,3 +304,4 @@ theorem finrank_mul_finrank_end (M : Type v) [AddCommGroup M] [Module A M] [IsSi
   ring
 
 end dimensionFormula
+end Stacks

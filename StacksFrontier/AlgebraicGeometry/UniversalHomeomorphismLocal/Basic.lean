@@ -29,6 +29,7 @@ target is one.
 * [Stacks Project, Tag 04DF](https://stacks.math.columbia.edu/tag/04DF)
 -/
 
+namespace Stacks
 @[expose] public section
 
 open CategoryTheory
@@ -36,61 +37,63 @@ open CategoryTheory
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- The class of universal homeomorphisms is the morphism property
 `(topologically @IsHomeomorph).universally`. -/
 theorem universalHomeomorphism_eq_universally_isHomeomorph :
-    (@UniversalHomeomorphism.{u} : MorphismProperty Scheme.{u}) =
-      (topologically @IsHomeomorph).universally := by
+    (@UniversalHomeomorphism.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}) =
+      (AlgebraicGeometry.topologically @IsHomeomorph).universally := by
   ext X Y f
   exact universalHomeomorphism_iff f
 
 /-- Being a universal homeomorphism respects isomorphisms. -/
 instance :
-    MorphismProperty.RespectsIso (@UniversalHomeomorphism.{u} : MorphismProperty Scheme.{u}) := by
+    MorphismProperty.RespectsIso (@UniversalHomeomorphism.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}) := by
   rw [universalHomeomorphism_eq_universally_isHomeomorph]
   infer_instance
 
 /-- Being a universal homeomorphism is stable under base change. -/
 instance : MorphismProperty.IsStableUnderBaseChange
-    (@UniversalHomeomorphism.{u} : MorphismProperty Scheme.{u}) := by
+    (@UniversalHomeomorphism.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}) := by
   rw [universalHomeomorphism_eq_universally_isHomeomorph]
   infer_instance
 
 /-- Being an integral morphism is Zariski-local at the target. -/
 @[sga "4 IV 8.5.5" "special case"]
 instance isZariskiLocalAtTarget_isIntegralHom :
-    IsZariskiLocalAtTarget (@IsIntegralHom.{u}) :=
-  @HasAffineProperty.instIsZariskiLocalAtTarget _ _ IsIntegralHom.hasAffineProperty
+    AlgebraicGeometry.IsZariskiLocalAtTarget (@AlgebraicGeometry.IsIntegralHom.{u}) :=
+  @AlgebraicGeometry.HasAffineProperty.instIsZariskiLocalAtTarget _ _ AlgebraicGeometry.IsIntegralHom.hasAffineProperty
 
 /-- Being a universal homeomorphism is Zariski-local at the target. -/
-instance : IsZariskiLocalAtTarget (@UniversalHomeomorphism.{u}) := by
-  apply IsZariskiLocalAtTarget.mk'
+instance : AlgebraicGeometry.IsZariskiLocalAtTarget (@UniversalHomeomorphism.{u}) := by
+  apply AlgebraicGeometry.IsZariskiLocalAtTarget.mk'
   · intro X Y f U hf
     exact MorphismProperty.IsStableUnderBaseChange.of_isPullback
-      (isPullback_morphismRestrict f U).flip hf
+      (AlgebraicGeometry.isPullback_morphismRestrict f U).flip hf
   · intro X Y f ι U hU hf
-    have h : ∀ i, IsIntegralHom (f ∣_ U i) ∧ UniversallyInjective (f ∣_ U i) ∧
-        Surjective (f ∣_ U i) := fun i ↦
+    have h : ∀ i, AlgebraicGeometry.IsIntegralHom (f ∣_ U i) ∧ AlgebraicGeometry.UniversallyInjective (f ∣_ U i) ∧
+        AlgebraicGeometry.Surjective (f ∣_ U i) := fun i ↦
       (universalHomeomorphism_iff_integral_universallyInjective_surjective
         (f ∣_ U i)).1 (hf i)
     exact (universalHomeomorphism_iff_integral_universallyInjective_surjective f).2
-      ⟨IsZariskiLocalAtTarget.of_iSup_eq_top (P := @IsIntegralHom) U hU fun i ↦ (h i).1,
-        IsZariskiLocalAtTarget.of_iSup_eq_top (P := @UniversallyInjective) U hU fun i ↦ (h i).2.1,
-        IsZariskiLocalAtTarget.of_iSup_eq_top (P := @Surjective) U hU fun i ↦ (h i).2.2⟩
+      ⟨AlgebraicGeometry.IsZariskiLocalAtTarget.of_iSup_eq_top (P := @AlgebraicGeometry.IsIntegralHom) U hU fun i ↦ (h i).1,
+        AlgebraicGeometry.IsZariskiLocalAtTarget.of_iSup_eq_top (P := @AlgebraicGeometry.UniversallyInjective) U hU fun i ↦ (h i).2.1,
+        AlgebraicGeometry.IsZariskiLocalAtTarget.of_iSup_eq_top (P := @AlgebraicGeometry.Surjective) U hU fun i ↦ (h i).2.2⟩
 
 /-- A morphism whose base change along every member of an open cover of the target is a
 universal homeomorphism is a universal homeomorphism. -/
-theorem universalHomeomorphism_of_openCover {X Y : Scheme.{u}} (f : X ⟶ Y) (𝒰 : Y.OpenCover)
+theorem universalHomeomorphism_of_openCover {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y) (𝒰 : Y.OpenCover)
     (h : ∀ i, UniversalHomeomorphism (𝒰.pullbackHom f i)) : UniversalHomeomorphism f :=
-  IsZariskiLocalAtTarget.of_openCover 𝒰 h
+  AlgebraicGeometry.IsZariskiLocalAtTarget.of_openCover 𝒰 h
 
 /-- A morphism is a universal homeomorphism exactly when its base change along every member of
 an open cover of the target is one. -/
-theorem universalHomeomorphism_iff_openCover {X Y : Scheme.{u}} (f : X ⟶ Y) (𝒰 : Y.OpenCover) :
+theorem universalHomeomorphism_iff_openCover {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y) (𝒰 : Y.OpenCover) :
     UniversalHomeomorphism f ↔ ∀ i, UniversalHomeomorphism (𝒰.pullbackHom f i) :=
-  IsZariskiLocalAtTarget.iff_of_openCover 𝒰
+  AlgebraicGeometry.IsZariskiLocalAtTarget.iff_of_openCover 𝒰
 
 end AlgebraicGeometry
 
 end
+end Stacks

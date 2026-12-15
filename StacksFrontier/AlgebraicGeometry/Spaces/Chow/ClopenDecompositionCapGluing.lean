@@ -64,11 +64,13 @@ canonical isomorphism, which is flat of relative dimension `0`.
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 /-! ### Two composites of flat pullbacks along equal composites -/
 
@@ -198,7 +200,7 @@ theorem isProper_fromPreimage_preimage {Y₁ Y₂ : D.Ambient} (g : Y₁ ⟶ X)
     IsProper D.site D.base D.base_mem (((V i).preimage g).fromPreimage h) :=
   isProper_of_isPullback D.site D.base D.base_mem ((hV.preimage (h ≫ g) hY₂).isGoodPiece i).1
     hY₂.1 ((hV.preimage g hY₁).isGoodPiece i).1 hY₁.1
-    (Subfunctor.isPullback_preimage h ((V i).preimage g)).flip hh
+    (CategoryTheory.Subfunctor.isPullback_preimage h ((V i).preimage g)).flip hh
 
 include hV in
 /-- The base change `g'^{-1}(X_i) ⟶ g^{-1}(X_i)` of a flat `h : Y₂ ⟶ Y₁` of relative dimension
@@ -213,7 +215,7 @@ theorem isFlat_and_hasRelativeDimension_fromPreimage_preimage {Y₁ Y₂ : D.Amb
     (((V i).preimage (h ≫ g)).ι ≫ (h ≫ g) ≫ sX) ((hV.preimage (h ≫ g) hY₂).isGoodPiece i)
     (((V i).preimage g).ι ≫ g ≫ sX) ((hV.preimage g hY₁).isGoodPiece i) ((h ≫ g) ≫ sX) hY₂
     (g ≫ sX) hY₁ rfl (Category.assoc h g sX).symm
-    (Subfunctor.isPullback_preimage h ((V i).preimage g)) m hhf hhr
+    (CategoryTheory.Subfunctor.isPullback_preimage h ((V i).preimage g)) m hhf hhr
   ⟨H.2.1, H.2.2⟩
 
 /-- **Restriction to a piece commutes with proper pushforward** (Stacks 0EPD): for a proper
@@ -241,7 +243,7 @@ theorem chowGroupCanonicalPieceRestrict_properPushforward {Y₁ Y₂ : D.Ambient
       rfl rfl (Category.assoc h g sX).symm rfl 0
       (isFlat_and_hasRelativeDimension_zero_ι (hV.preimage g hY₁) i).1
       (isFlat_and_hasRelativeDimension_zero_ι (hV.preimage g hY₁) i).2
-      (Subfunctor.isPullback_preimage h ((V i).preimage g)).flip hh k k (by simp) a)
+      (CategoryTheory.Subfunctor.isPullback_preimage h ((V i).preimage g)).flip hh k k (by simp) a)
 
 /-- **Restriction to a piece commutes with flat pullback** (Stacks 0EPA): for `h : Y₂ ⟶ Y₁` flat
 of relative dimension `m`, `(h^*α)|_{Y₂,i} = h_i^*(α|_{Y₁,i})`. -/
@@ -352,7 +354,7 @@ def pieceVanishingLocusIso :
           ((hV.preimage g hY).isGoodPiece i) (pieceInclusion hV g hY i) M)
         (pullbackGlobalSection D (g ≫ sX) hY ((V i).fromPreimage g ≫ (V i).ι ≫ sX)
           ((hV.preimage g hY).isGoodPiece i) (pieceInclusion hV g hY i) M t)).val.toFunctor :=
-  (Subfunctor.isPullback_preimage (vanishingLocus D (g ≫ sX) hY M t).val.ι
+  (CategoryTheory.Subfunctor.isPullback_preimage (vanishingLocus D (g ≫ sX) hY M t).val.ι
     ((V i).preimage g)).flip.isoIsPullback _ _
     (isPullback_pullbackVanishingLocusProjection D (g ≫ sX) hY
       ((V i).fromPreimage g ≫ (V i).ι ≫ sX) ((hV.preimage g hY).isGoodPiece i)
@@ -655,3 +657,4 @@ theorem clopenGluedCap_sectionGysinChowGroupMap
 end Glue
 
 end AlgebraicGeometry.Space
+end Stacks

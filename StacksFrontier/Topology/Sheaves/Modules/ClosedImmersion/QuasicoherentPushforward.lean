@@ -64,7 +64,8 @@ Everything is read at `RingedSpace.{u, u}`, as required by
 
 @[expose] public section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits TopologicalSpace
+namespace Stacks
+open _root_.AlgebraicGeometry CategoryTheory CategoryTheory.Limits TopologicalSpace
 open RingedSpaceModuleAdjunction
 open scoped ZeroObject
 
@@ -214,7 +215,7 @@ private theorem overPushforward_preservesColimits
 
 section Presentations
 
-open SheafOfModules
+open _root_.SheafOfModules _root_.Stacks.AlgebraicGeometry.SheafOfModules
 
 variable {C : Type u} [Category.{u} C] {J : GrothendieckTopology C}
   {R : Sheaf J RingCat.{u}} [HasSheafify J AddCommGrpCat.{u}]
@@ -299,9 +300,9 @@ private noncomputable def restrictGenerators
 sheaf of the closed immersion `i` there: the structure-sheaf map is an epimorphism, so `i_* 𝒪_Z`
 is the cokernel of the inclusion of its kernel, and the generators present that kernel. -/
 private noncomputable def presentationPushforwardUnit
-    {X Z : RingedSpace.{u, u}} (i : Z ⟶ X) [SheafOfModules.IsClosedImmersion i]
+    {X Z : RingedSpace.{u, u}} (i : Z ⟶ X) [AlgebraicGeometry.SheafOfModules.IsClosedImmersion i]
     (U : Opens X.carrier)
-    (g : ((SheafOfModules.idealSheaf i).over U).GeneratingSections) :
+    (g : ((AlgebraicGeometry.SheafOfModules.idealSheaf i).over U).GeneratingSections) :
     ((overPushforward i U).obj (SheafOfModules.unit
       ((structureSheafRing Z).over ((Opens.map i.hom.base).obj U)))).Presentation := by
   let q := SheafOfModules.unitToPushforwardObjUnit (structureSheafHom i)
@@ -372,13 +373,13 @@ private theorem isZero_pushforward_over_compl_range
 closed immersion is locally a cokernel of quasi-coherent modules. -/
 @[stacks 01C3]
 theorem exists_local_cokernel_presentation_pushforward
-    {X Z : RingedSpace.{u, u}} (i : Z ⟶ X) [SheafOfModules.IsClosedImmersion i]
+    {X Z : RingedSpace.{u, u}} (i : Z ⟶ X) [AlgebraicGeometry.SheafOfModules.IsClosedImmersion i]
     (F : SheafOfModules.{u} (structureSheafRing Z)) [F.IsQuasicoherent] (x : X.carrier) :
     ∃ U : Opens X.carrier, x ∈ U ∧
       ∃ (A B : SheafOfModules.{u} ((structureSheafRing X).over U)),
         A.IsQuasicoherent ∧ B.IsQuasicoherent ∧
           ∃ (f : A ⟶ B), Nonempty (cokernel f ≅ ((modulePushforward i).obj F).over U) := by
-  have hi := SheafOfModules.IsClosedImmersion.isClosedEmbedding (i := i)
+  have hi := AlgebraicGeometry.SheafOfModules.IsClosedImmersion.isClosedEmbedding (i := i)
   by_cases hx : x ∈ Set.range i.hom.base
   · obtain ⟨z, rfl⟩ := hx
     obtain ⟨P⟩ := SheafOfModules.IsQuasicoherent.nonempty_quasicoherentData (M := F)
@@ -391,7 +392,7 @@ theorem exists_local_cokernel_presentation_pushforward
       rintro ⟨z', hz', heq⟩
       obtain rfl := hi.injective heq
       exact hz' ha
-    obtain ⟨D⟩ := SheafOfModules.IsClosedImmersion.kernel_locallyGenerated (i := i)
+    obtain ⟨D⟩ := AlgebraicGeometry.SheafOfModules.IsClosedImmersion.kernel_locallyGenerated (i := i)
     obtain ⟨b, hb⟩ := exists_mem_of_coversTop D.X D.coversTop (i.hom.base z)
     let U := U₀ ⊓ D.X b
     have hUV : (Opens.map i.hom.base).obj U ≤ V := by
@@ -413,3 +414,4 @@ theorem exists_local_cokernel_presentation_pushforward
       ⟨(isZero_cokernel_of_epi (𝟙 A)).iso (isZero_pushforward_over_compl_range i hi F)⟩⟩
 
 end ClosedImmersionSheaves
+end Stacks

@@ -59,7 +59,7 @@ universe w
 
 attribute [local instance] HasDerivedCategory.standard
 
-variable {X Y : RingedSite.{w, w, w}}
+variable {X Y : AlgebraicGeometry.RingedSite.{w, w, w}}
   [X.J.HasSheafCompose (forget RingCat.{w})] [Y.J.HasSheafCompose (forget RingCat.{w})]
   [X.J.HasSheafCompose (forget₂ CommRingCat.{w} RingCat.{w})]
   [Y.J.HasSheafCompose (forget₂ CommRingCat.{w} RingCat.{w})]
@@ -67,7 +67,7 @@ variable {X Y : RingedSite.{w, w, w}}
   [Y.J.HasSheafCompose (forget AddCommGrpCat.{w})]
   [HasSheafify X.J AddCommGrpCat.{w}] [X.J.WEqualsLocallyBijective AddCommGrpCat.{w}]
   [HasSheafify Y.J AddCommGrpCat.{w}] [Y.J.WEqualsLocallyBijective AddCommGrpCat.{w}]
-  (f : RingedToposHom X Y)
+  (f : AlgebraicGeometry.RingedToposHom X Y)
 
 omit [HasSheafify Y.J AddCommGrpCat] [Y.J.WEqualsLocallyBijective AddCommGrpCat] in
 /-- **Stacks 04JC for the pullback of modules of a morphism of ringed topoi**: along a flat
@@ -75,7 +75,7 @@ morphism the pullback of sheaves of modules is left exact. -/
 theorem preservesFiniteLimits_pullbackModules
     (hf : f.IsFlat) :
     PreservesFiniteLimits f.toModulesHom.pullbackModules := by
-  rw [RingedToposHom.pullbackModules_eq_pullbackModules_toRingedToposModulesHom]
+  rw [AlgebraicGeometry.RingedToposHom.pullbackModules_eq_pullbackModules_toRingedToposModulesHom]
   exact ((exactFunctor_iff _).mp
     (Stacks.Sheaves.RingedToposModules.pullbackModules_exact_of_isFlatMap f hf)).1
 
@@ -89,9 +89,9 @@ derived functors of degreewise pullback followed by localization, the second bec
 functor inverts the quasi-isomorphisms. -/
 def derivedPullbackNatIso :
     DerivedPullbackOfToposHom.derivedPullback f ≅
-      (letI := RingedToposHom.pullbackModules_preservesFiniteColimits f
+      (letI := AlgebraicGeometry.RingedToposHom.pullbackModules_preservesFiniteColimits f
        f.toModulesHom.pullbackModules.mapDerivedCategory) :=
-  letI := RingedToposHom.pullbackModules_preservesFiniteColimits f
+  letI := AlgebraicGeometry.RingedToposHom.pullbackModules_preservesFiniteColimits f
   haveI : f.toModulesHom.pullbackModules.mapDerivedCategory.IsLeftDerivedFunctor
       f.toModulesHom.pullbackModules.mapDerivedCategoryFactorsh.hom
       (DerivedPullbackOfToposHom.quasiIsoTarget (Y := Y)) :=
@@ -109,7 +109,7 @@ theorem isGE_derivedPullback_obj
     (K : DerivedCategory (SheafOfModules.{w}
       ((Stacks.SheafOfModules.Tensor.ringSheaf (J := Y.J) Y.O)))) (n : ℤ)
     (hK : K.IsGE n) : ((DerivedPullbackOfToposHom.derivedPullback f).obj K).IsGE n :=
-  let := RingedToposHom.pullbackModules_preservesFiniteColimits f
+  let := AlgebraicGeometry.RingedToposHom.pullbackModules_preservesFiniteColimits f
   isGE_obj_of_iso_adjunctionBoundedBelowDescent f.toModulesHom.pullbackModules
     (derivedPullbackNatIso f) K n hK
 

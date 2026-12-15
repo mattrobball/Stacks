@@ -16,10 +16,11 @@ declarations beside the ones there: over more general coefficient universes, or 
 that are carried there as hypotheses discharged, together with the new results built on them.
 -/
 
+namespace Stacks
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits Opposite
-open scoped AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
@@ -27,7 +28,7 @@ namespace AlgebraicGeometry
 
 /-- On global sections, `𝒪_Y ⟶ f_* 𝒪_X` followed by the identification of `f⁻¹(⊤)` with `⊤` is
 the map on global functions. -/
-lemma unitToPushforwardUnit_app_top {X Y : Scheme.{u}} (f : X ⟶ Y) (y : Γ(Y, ⊤)) :
+lemma unitToPushforwardUnit_app_top {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y) (y : Γ(Y, ⊤)) :
     (Scheme.unitModule X).presheaf.map (eqToHom (show (⊤ : X.Opens) = f ⁻¹ᵁ ⊤ by simp)).op
         ((Scheme.Modules.unitToPushforwardUnit f).app ⊤ y) = f.appTop y := by
   have h := congrArg (fun φ : (Scheme.unitModule X).presheaf.obj (Opposite.op ⊤) ⟶
@@ -38,29 +39,29 @@ lemma unitToPushforwardUnit_app_top {X Y : Scheme.{u}} (f : X ⟶ Y) (y : Γ(Y, 
 
 /-- The morphism of modules underlying `AlgebraicGeometry.pullbackSectionsMap` for the structure
 sheaf, followed by `pullbackUnitIso`, is `pullbackUnitIso` followed by `𝒪_B ⟶ g_* 𝒪_A`. -/
-private lemma pullbackUnitIso_sectionMorphism {S : Scheme.{u}} {A B : Over S} (g : A ⟶ B) :
-    ((Scheme.Modules.pullbackPushforwardAdjunction g.left).unit.app
-        ((Scheme.Modules.pullback B.hom).obj (Scheme.unitModule S)) ≫
-      (Scheme.Modules.pushforward g.left).map
-        ((Scheme.Modules.pullbackComp g.left B.hom).hom.app (Scheme.unitModule S) ≫
-          (Scheme.Modules.pullbackCongr (Over.w g)).hom.app (Scheme.unitModule S))) ≫
-      (Scheme.Modules.pushforward g.left).map (Scheme.Modules.pullbackUnitIso A.hom).hom =
+private lemma pullbackUnitIso_sectionMorphism {S : AlgebraicGeometry.Scheme.{u}} {A B : Over S} (g : A ⟶ B) :
+    ((AlgebraicGeometry.Scheme.Modules.pullbackPushforwardAdjunction g.left).unit.app
+        ((AlgebraicGeometry.Scheme.Modules.pullback B.hom).obj (Scheme.unitModule S)) ≫
+      (AlgebraicGeometry.Scheme.Modules.pushforward g.left).map
+        ((AlgebraicGeometry.Scheme.Modules.pullbackComp g.left B.hom).hom.app (Scheme.unitModule S) ≫
+          (AlgebraicGeometry.Scheme.Modules.pullbackCongr (Over.w g)).hom.app (Scheme.unitModule S))) ≫
+      (AlgebraicGeometry.Scheme.Modules.pushforward g.left).map (Scheme.Modules.pullbackUnitIso A.hom).hom =
     (Scheme.Modules.pullbackUnitIso B.hom).hom ≫ Scheme.Modules.unitToPushforwardUnit g.left := by
   have hc := Scheme.Modules.pullbackUnitIso_comp_eq g.left B.hom A.hom (Over.w g)
-  have ha : ((Scheme.Modules.pullbackComp g.left B.hom).hom.app (Scheme.unitModule S) ≫
-        (Scheme.Modules.pullbackCongr (Over.w g)).hom.app (Scheme.unitModule S)) ≫
+  have ha : ((AlgebraicGeometry.Scheme.Modules.pullbackComp g.left B.hom).hom.app (Scheme.unitModule S) ≫
+        (AlgebraicGeometry.Scheme.Modules.pullbackCongr (Over.w g)).hom.app (Scheme.unitModule S)) ≫
       (Scheme.Modules.pullbackUnitIso A.hom).hom =
-      (Scheme.Modules.pullback g.left).map (Scheme.Modules.pullbackUnitIso B.hom).hom ≫
+      (AlgebraicGeometry.Scheme.Modules.pullback g.left).map (Scheme.Modules.pullbackUnitIso B.hom).hom ≫
         (Scheme.Modules.pullbackUnitIso g.left).hom := by
     rw [← hc]
     simp only [Category.assoc, Iso.hom_inv_id_app_assoc]
   have hu : ∀ (N : A.left.Modules)
-      (f : (Scheme.Modules.pullback g.left).obj
-        ((Scheme.Modules.pullback B.hom).obj (Scheme.unitModule S)) ⟶ N),
-      (Scheme.Modules.pullbackPushforwardAdjunction g.left).unit.app
-          ((Scheme.Modules.pullback B.hom).obj (Scheme.unitModule S)) ≫
-        (Scheme.Modules.pushforward g.left).map f =
-      (Scheme.Modules.pullbackPushforwardAdjunction g.left).homEquiv _ _ f :=
+      (f : (AlgebraicGeometry.Scheme.Modules.pullback g.left).obj
+        ((AlgebraicGeometry.Scheme.Modules.pullback B.hom).obj (Scheme.unitModule S)) ⟶ N),
+      (AlgebraicGeometry.Scheme.Modules.pullbackPushforwardAdjunction g.left).unit.app
+          ((AlgebraicGeometry.Scheme.Modules.pullback B.hom).obj (Scheme.unitModule S)) ≫
+        (AlgebraicGeometry.Scheme.Modules.pushforward g.left).map f =
+      (AlgebraicGeometry.Scheme.Modules.pullbackPushforwardAdjunction g.left).homEquiv _ _ f :=
     fun _ f ↦ (Adjunction.homEquiv_unit _ _ _ f).symm
   rw [Category.assoc, ← Functor.map_comp, ha, hu,
     Adjunction.homEquiv_naturality_left, Scheme.Modules.pullbackUnitIso_homEquiv]
@@ -69,16 +70,16 @@ private lemma pullbackUnitIso_sectionMorphism {S : Scheme.{u}} {A B : Over S} (g
 global functions.** For a morphism `g : A ⟶ B` of schemes over `S`, identifying
 `Γ(T, T.hom⁺ 𝒪_S)` with `Γ(T, 𝒪_T)` by `pullbackUnitIso` turns
 `AlgebraicGeometry.pullbackSectionsMap` into `g.left.appTop`. -/
-lemma Scheme.Modules.pullbackUnitIso_app_pullbackSectionsMap {S : Scheme.{u}} {A B : Over S}
-    (g : A ⟶ B) (x : Γ((Scheme.Modules.pullback B.hom).obj (Scheme.unitModule S), ⊤)) :
+lemma Scheme.Modules.pullbackUnitIso_app_pullbackSectionsMap {S : AlgebraicGeometry.Scheme.{u}} {A B : Over S}
+    (g : A ⟶ B) (x : Γ((AlgebraicGeometry.Scheme.Modules.pullback B.hom).obj (Scheme.unitModule S), ⊤)) :
     (Scheme.Modules.pullbackUnitIso A.hom).hom.app ⊤ (pullbackSectionsMap _ g x) =
       g.left.appTop ((Scheme.Modules.pullbackUnitIso B.hom).hom.app ⊤ x) := by
   have key : (Scheme.Modules.pullbackUnitIso A.hom).hom.app (g.left ⁻¹ᵁ ⊤)
-      (((Scheme.Modules.pullbackPushforwardAdjunction g.left).unit.app
-        ((Scheme.Modules.pullback B.hom).obj (Scheme.unitModule S)) ≫
-      (Scheme.Modules.pushforward g.left).map
-        ((Scheme.Modules.pullbackComp g.left B.hom).hom.app (Scheme.unitModule S) ≫
-          (Scheme.Modules.pullbackCongr (Over.w g)).hom.app (Scheme.unitModule S))).app ⊤ x) =
+      (((AlgebraicGeometry.Scheme.Modules.pullbackPushforwardAdjunction g.left).unit.app
+        ((AlgebraicGeometry.Scheme.Modules.pullback B.hom).obj (Scheme.unitModule S)) ≫
+      (AlgebraicGeometry.Scheme.Modules.pushforward g.left).map
+        ((AlgebraicGeometry.Scheme.Modules.pullbackComp g.left B.hom).hom.app (Scheme.unitModule S) ≫
+          (AlgebraicGeometry.Scheme.Modules.pullbackCongr (Over.w g)).hom.app (Scheme.unitModule S))).app ⊤ x) =
       (Scheme.Modules.unitToPushforwardUnit g.left).app ⊤
         ((Scheme.Modules.pullbackUnitIso B.hom).hom.app ⊤ x) :=
     congrArg (fun φ ↦ (φ.app ⊤).hom x) (pullbackUnitIso_sectionMorphism g)
@@ -90,3 +91,4 @@ lemma Scheme.Modules.pullbackUnitIso_app_pullbackSectionsMap {S : Scheme.{u}} {A
 end AlgebraicGeometry
 
 end
+end Stacks

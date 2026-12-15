@@ -61,7 +61,7 @@ namespace Stacks.Divisors
 proper modification which is unchanged over the rational map's domain. -/
 @[stacks 0C4V]
 theorem exists_proper_modification_resolving_partialMap
-    {S X Y : Scheme.{u}} (sX : X ⟶ S) (sY : Y ⟶ S) [IsNoetherian X]
+    {S X Y : Scheme.{u}} (sX : X ⟶ S) (sY : Y ⟶ S) [AlgebraicGeometry.IsNoetherian X]
     [IsProper sY] (f : X.PartialMap Y) [f.IsOver sX sY] :
     ∃ (X' : Scheme.{u}) (p : X' ⟶ X) (f' : X' ⟶ Y),
       IsProper p ∧

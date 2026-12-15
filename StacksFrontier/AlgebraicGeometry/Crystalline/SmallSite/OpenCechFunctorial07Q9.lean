@@ -39,6 +39,7 @@ tower maps).  On rings `τ n e` is the map of finite levels
 * [Stacks Project, Tag 07Q9](https://stacks.math.columbia.edu/tag/07Q9)
 -/
 
+namespace Stacks
 attribute [local instance high]
   CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
   CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
@@ -51,7 +52,7 @@ attribute [local instance high]
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits AlgebraicGeometry Opposite Simplicial
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.AlgebraicGeometry Opposite Simplicial
 
 universe u
 
@@ -140,12 +141,12 @@ abbrev openSystemShift07Q9 : ℕ := uniformLevel (openAffineSituation₂07Q9 S h
 
 /-- The finite level `D(n)/(p)^{N + e}` of the system of `X/S`. -/
 abbrev levelObj07Q9 (n e : ℕ) :
-    _root_.Crystalline.CrystallineThickening.{u, u, u} (openAffineSituation07Q9 S hW hVW) :=
+    Crystalline.CrystallineThickening.{u, u, u} (openAffineSituation07Q9 S hW hVW) :=
   ((affineLevelSystem _ g hg).obj ⦋n⦌).obj (op e)
 
 /-- The finite level `D'(n)/(p)^{N' + e}` of the system of `X'/S`. -/
 abbrev levelObj₂07Q9 (n e : ℕ) :
-    _root_.Crystalline.CrystallineThickening.{u, u, u} (openAffineSituation₂07Q9 S hVW f hW₂) :=
+    Crystalline.CrystallineThickening.{u, u, u} (openAffineSituation₂07Q9 S hVW f hW₂) :=
   ((affineLevelSystem _ g₂ hg₂).obj ⦋n⦌).obj (op e)
 
 /-- **The map of finite levels `D(n)/(p)^{N + e + N'} ⟶ D'(n)/(p)^{N' + e}`** induced by the
@@ -471,3 +472,4 @@ end Crystalline.GlobalCrystallineSituation.SmallSite
 end
 
 end
+end Stacks

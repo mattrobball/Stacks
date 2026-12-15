@@ -55,7 +55,7 @@ arbitrary model of each derived category.
 @[expose] public noncomputable section
 
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits
-open RingedSpaceModuleAdjunction Stacks.DeRhamDirectImage Stacks.DeRhamSmooth
+open _root_.Stacks.RingedSpaceModuleAdjunction Stacks.DeRhamDirectImage Stacks.DeRhamSmooth
 
 universe u
 
@@ -159,7 +159,7 @@ def chain {Y Y' : Scheme.{u}} (g : Y' ⟶ Y) (s : Y ⟶ S) :
       ComplexShape.embeddingUpNat
       (show CochainComplex
           (SheafOfModules.{u} (structureSheafRing (inverseImageBase (g ≫ s)))) ℕ from
-        Scheme.Hom.deRhamComplex (g ≫ s))).hom
+        AlgebraicGeometry.Scheme.Hom.deRhamComplex (g ≫ s))).hom
 
 /-- The canonical map `Ω^•_{X'/S} ⟶ j_*Ω^•_{E/S}`, with `E` read over `S` through the centre. -/
 def inclusionChain :

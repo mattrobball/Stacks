@@ -16,6 +16,7 @@ Mathlib's `ENat.natCast_ne_top` is the statement one level down, in `ℕ∞`; th
 * `eq_natCast_unbotD_toNat`
 -/
 
+namespace Stacks
 @[expose] public section
 
 /-- A natural number, cast into `WithBot ℕ∞`, is not `⊤`. -/
@@ -34,3 +35,4 @@ theorem eq_natCast_unbotD_toNat {d : WithBot ℕ∞} (hbot : d ≠ ⊥) (htop : 
     simpa using (congrArg (fun z : ℕ∞ => (z : WithBot ℕ∞)) (ENat.natCast_toNat hd)).symm
 
 end
+end Stacks

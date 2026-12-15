@@ -86,7 +86,7 @@ universe u v
 /-- Postcomposition with `g : L ⟶ L'`, as a morphism of Hom complexes
 `Hom^•(K, L) ⟶ Hom^•(K, L')`. Degreewise it is `cocyclePostcompAddMonoidHom`, and on homology it
 induces `cohomologyClassPostcomp`. -/
-noncomputable def homComplexPostcomp {A : Type u} [Category.{v} A] [Abelian A]
+noncomputable def _root_.Stacks.homComplexPostcomp {A : Type u} [Category.{v} A] [Abelian A]
     (K : CochainComplex A ℤ) {L L' : CochainComplex A ℤ} (g : L ⟶ L') :
     CochainComplex.HomComplex K L ⟶ CochainComplex.HomComplex K L' where
   f n := AddCommGrpCat.ofHom
@@ -101,12 +101,12 @@ noncomputable def homComplexPostcomp {A : Type u} [Category.{v} A] [Abelian A]
 /-- The identification `Hⁿ(Hom^•(K, L)) ≃+ CohomologyClass K L n` of
 `CochainComplex.HomComplex.homologyAddEquiv` turns the map induced on homology by
 `homComplexPostcomp K g` into `cohomologyClassPostcomp K g n`. -/
-theorem homologyAddEquiv_postcomp {A : Type u} [Category.{v} A] [Abelian A]
+theorem _root_.Stacks.homologyAddEquiv_postcomp {A : Type u} [Category.{v} A] [Abelian A]
     (K : CochainComplex A ℤ) {L L' : CochainComplex A ℤ} (g : L ⟶ L') (n : ℤ)
     (η : (K.HomComplex L).homology n) :
-    cohomologyClassPostcomp K g n (CochainComplex.HomComplex.homologyAddEquiv K L n η) =
+    Stacks.cohomologyClassPostcomp K g n (CochainComplex.HomComplex.homologyAddEquiv K L n η) =
       CochainComplex.HomComplex.homologyAddEquiv K L' n
-        ((HomologicalComplex.homologyMap (homComplexPostcomp K g) n) η) := by
+        ((HomologicalComplex.homologyMap (Stacks.homComplexPostcomp K g) n) η) := by
   have key (M : CochainComplex A ℤ) (w : (K.HomComplex M).cycles n) :
       CochainComplex.HomComplex.homologyAddEquiv K M n ((K.HomComplex M).homologyπ n w) =
         CochainComplex.HomComplex.CohomologyClass.mk
@@ -121,14 +121,14 @@ theorem homologyAddEquiv_postcomp {A : Type u} [Category.{v} A] [Abelian A]
     (CochainComplex.HomComplex.leftHomologyData K L n).cyclesIso.hom z
   have hmap :
       (CochainComplex.HomComplex.leftHomologyData K L' n).cyclesIso.hom
-          ((HomologicalComplex.cyclesMap (homComplexPostcomp K g) n) z) =
+          ((HomologicalComplex.cyclesMap (Stacks.homComplexPostcomp K g) n) z) =
         a.postcomp g := by
     apply Subtype.ext
     have h1 := ConcreteCategory.congr_hom
       (CochainComplex.HomComplex.leftHomologyData K L' n).cyclesIso_hom_comp_i
-      ((HomologicalComplex.cyclesMap (homComplexPostcomp K g) n) z)
+      ((HomologicalComplex.cyclesMap (Stacks.homComplexPostcomp K g) n) z)
     have h2 := ConcreteCategory.congr_hom
-      (HomologicalComplex.cyclesMap_i (homComplexPostcomp K g) n) z
+      (HomologicalComplex.cyclesMap_i (Stacks.homComplexPostcomp K g) n) z
     have h3 := ConcreteCategory.congr_hom
       (CochainComplex.HomComplex.leftHomologyData K L n).cyclesIso_hom_comp_i z
     simp only [ConcreteCategory.comp_apply] at h1 h2 h3
@@ -138,10 +138,10 @@ theorem homologyAddEquiv_postcomp {A : Type u} [Category.{v} A] [Abelian A]
       a.val.comp _ (add_zero n)
     congr 1
   have hnat := ConcreteCategory.congr_hom
-    (HomologicalComplex.homologyπ_naturality (homComplexPostcomp K g) n) z
+    (HomologicalComplex.homologyπ_naturality (Stacks.homComplexPostcomp K g) n) z
   simp only [ConcreteCategory.comp_apply] at hnat
   rw [hnat, key L z, key L', hmap]
-  exact cohomologyClassPostcomp_mk K g n a
+  exact Stacks.cohomologyClassPostcomp_mk K g n a
 
 namespace Stacks.Cohomology
 

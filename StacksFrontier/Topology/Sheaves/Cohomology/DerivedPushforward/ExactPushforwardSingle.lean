@@ -34,7 +34,7 @@ two derived categories.
 @[expose] public section
 
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits
-open RingedSpaceModuleAdjunction
+open _root_.Stacks.RingedSpaceModuleAdjunction
 
 namespace Stacks.Cohomology.DerivedAdjunctionOnRingedSpaces
 
@@ -68,7 +68,7 @@ def derivedPushforwardSingleIso :
   Functor.isoWhiskerLeft (modulePushforward f)
       (DerivedCategory.singleFunctorIsoCompQh _ 0) ≪≫
     (Functor.associator _ _ _).symm ≪≫
-    Functor.isoWhiskerRight ((modulePushforward f).mapHomotopyCategorySingleFunctorIso 0).symm
+    Functor.isoWhiskerRight ((CategoryTheory.Functor.mapHomotopyCategorySingleFunctorIso (modulePushforward f) 0)).symm
       DerivedCategory.Qh ≪≫
     Functor.associator _ _ _ ≪≫
     Functor.isoWhiskerLeft (HomotopyCategory.singleFunctor _ 0)
@@ -84,7 +84,7 @@ theorem derivedPushforwardSingleIso_hom_app (F : SheafOfModules.{u} (structureSh
     (derivedPushforwardSingleIso f).hom.app F =
       (DerivedCategory.singleFunctorIsoCompQh _ 0).hom.app ((modulePushforward f).obj F) ≫
         DerivedCategory.Qh.map
-          (((modulePushforward f).mapHomotopyCategorySingleFunctorIso 0).inv.app F) ≫
+          (((CategoryTheory.Functor.mapHomotopyCategorySingleFunctorIso (modulePushforward f) 0)).inv.app F) ≫
         (derivedPushforwardUnit f).app ((HomotopyCategory.singleFunctor _ 0).obj F) ≫
         (derivedPushforward f).map ((DerivedCategory.singleFunctorIsoCompQh _ 0).inv.app F) := by
   simp [derivedPushforwardSingleIso]

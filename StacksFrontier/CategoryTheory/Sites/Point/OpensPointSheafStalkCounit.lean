@@ -67,9 +67,10 @@ universe `max u v w` of the tower is `u`.
 * [Stacks Project, Tag 0E1Y](https://stacks.math.columbia.edu/tag/0E1Y)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite TopologicalSpace
+open _root_.CategoryTheory CategoryTheory.Limits Opposite TopologicalSpace
 open Stacks.Sheaves.RingedToposModules
 open Stacks.PresheafOfModules.ChangeOfRings
 
@@ -78,6 +79,7 @@ universe u
 noncomputable section
 
 namespace Opens
+open scoped _root_.Opens
 
 variable {X : TopCat.{u}} (x : X)
   [(Opens.grothendieckTopology X).HasSheafCompose (forget₂ CommRingCat.{u} RingCat.{u})]
@@ -102,9 +104,9 @@ def restrictScalarsStalkFunctorIso :
             (Stacks.commRingSheafToRingSheaf C) x ⋙
           ModuleCat.restrictScalars.{u} (commRingFiberStalkHom x C).hom) ⋙
         ModuleCat.restrictScalars.{u}
-          (Stacks.SitePointBaseChange.stalkRingHom b.hom (pointGrothendieckTopology x)) :=
+          (Stacks.SitePointBaseChange.stalkRingHom b.hom (Opens.pointGrothendieckTopology x)) :=
   Functor.isoWhiskerLeft _ (sheafStalkFunctorIso x B).symm ≪≫
-    Stacks.Sheaves.StalkPullback.restrictScalarsSheafStalkNatIso (pointGrothendieckTopology x)
+    Stacks.Sheaves.StalkPullback.restrictScalarsSheafStalkNatIso (Opens.pointGrothendieckTopology x)
       b.hom (Stacks.commRingSheafToRingSheaf B).property
       (Stacks.commRingSheafToRingSheaf C).property ≪≫
     Functor.isoWhiskerRight (sheafStalkFunctorIso x C) _
@@ -115,13 +117,13 @@ theorem unit_square_stalkFunctor
     (N : SheafOfModules.{u} (Stacks.commRingSheafToRingSheaf B)) :
     (ModuleCat.extendRestrictScalarsAdj
             (Stacks.SitePointBaseChange.stalkRingHom b.hom
-              (pointGrothendieckTopology x))).unit.app
+              (Opens.pointGrothendieckTopology x))).unit.app
           ((AlgebraicGeometry.SheafOfModules.stalkFunctor
               (Stacks.commRingSheafToRingSheaf B) x ⋙
             ModuleCat.restrictScalars.{u} (commRingFiberStalkHom x B).hom).obj N) ≫
         (ModuleCat.restrictScalars.{u}
             (Stacks.SitePointBaseChange.stalkRingHom b.hom
-              (pointGrothendieckTopology x))).map
+              (Opens.pointGrothendieckTopology x))).map
           ((extendScalarsStalkFunctorIso x B C b).inv.app N) =
       (AlgebraicGeometry.SheafOfModules.stalkFunctor
             (Stacks.commRingSheafToRingSheaf B) x ⋙
@@ -133,8 +135,8 @@ theorem unit_square_stalkFunctor
           ((extendScalars (Opens.grothendieckTopology X) b.hom
             (Stacks.commRingSheafToRingSheaf B).property
             (Stacks.commRingSheafToRingSheaf C).property).obj N) :=
-  unit_square_whisker _ _ (sheafStalkFunctorIso x B) (sheafStalkFunctorIso x C) _ _
-    (Stacks.Sheaves.StalkPullback.unit_square (pointGrothendieckTopology x) b.hom
+  CategoryTheory.unit_square_whisker _ _ (sheafStalkFunctorIso x B) (sheafStalkFunctorIso x C) _ _
+    (Stacks.Sheaves.StalkPullback.unit_square (Opens.pointGrothendieckTopology x) b.hom
       (Stacks.commRingSheafToRingSheaf B).property
       (Stacks.commRingSheafToRingSheaf C).property) N
 
@@ -150,10 +152,10 @@ theorem mateEquiv_symm_restrictScalarsStalkFunctorIso :
             (Stacks.commRingSheafToRingSheaf C).property)
           (ModuleCat.extendRestrictScalarsAdj
             (Stacks.SitePointBaseChange.stalkRingHom b.hom
-              (pointGrothendieckTopology x)))).symm
+              (Opens.pointGrothendieckTopology x)))).symm
         (restrictScalarsStalkFunctorIso x B C b).hom =
       (extendScalarsStalkFunctorIso x B C b).inv :=
-  mateEquiv_symm_eq_of_unit _ _ _ _ (unit_square_stalkFunctor x B C b)
+  CategoryTheory.mateEquiv_symm_eq_of_unit _ _ _ _ (unit_square_stalkFunctor x B C b)
 
 /-- **The counit square.**  The restriction-of-scalars square, extended along the stalk of `b`
 and followed by the multiplication map, is the interchange read backwards followed by the stalk
@@ -162,11 +164,11 @@ theorem map_restrictScalarsStalkFunctorIso_comp_counit
     (M : SheafOfModules.{u} (Stacks.commRingSheafToRingSheaf C)) :
     (ModuleCat.extendScalars
             (Stacks.SitePointBaseChange.stalkRingHom b.hom
-              (pointGrothendieckTopology x))).map
+              (Opens.pointGrothendieckTopology x))).map
           ((restrictScalarsStalkFunctorIso x B C b).hom.app M) ≫
         (ModuleCat.extendRestrictScalarsAdj
             (Stacks.SitePointBaseChange.stalkRingHom b.hom
-              (pointGrothendieckTopology x))).counit.app
+              (Opens.pointGrothendieckTopology x))).counit.app
           ((AlgebraicGeometry.SheafOfModules.stalkFunctor
               (Stacks.commRingSheafToRingSheaf C) x ⋙
             ModuleCat.restrictScalars.{u} (commRingFiberStalkHom x C).hom).obj M) =
@@ -181,7 +183,7 @@ theorem map_restrictScalarsStalkFunctorIso_comp_counit
           ((extendRestrictScalarsAdjunction (Opens.grothendieckTopology X) b.hom
             (Stacks.commRingSheafToRingSheaf B).property
             (Stacks.commRingSheafToRingSheaf C).property).counit.app M) :=
-  map_counit_comp_of_unit _ _ _ _ (unit_square_stalkFunctor x B C b) M
+  CategoryTheory.map_counit_comp_of_unit _ _ _ _ (unit_square_stalkFunctor x B C b) M
 
 /-- **The topological stalk of the counit of Stacks 03CZ is the multiplication map.**  Read
 through `Opens.extendScalarsStalkFunctorIso` and `Opens.restrictScalarsStalkFunctorIso`, the
@@ -203,11 +205,11 @@ theorem stalkFunctor_map_counit_eq
                 (Stacks.commRingSheafToRingSheaf C).property)).obj M) ≫
           (ModuleCat.extendScalars
               (Stacks.SitePointBaseChange.stalkRingHom b.hom
-                (pointGrothendieckTopology x))).map
+                (Opens.pointGrothendieckTopology x))).map
             ((restrictScalarsStalkFunctorIso x B C b).hom.app M)) ≫
         (ModuleCat.extendRestrictScalarsAdj
             (Stacks.SitePointBaseChange.stalkRingHom b.hom
-              (pointGrothendieckTopology x))).counit.app
+              (Opens.pointGrothendieckTopology x))).counit.app
           ((AlgebraicGeometry.SheafOfModules.stalkFunctor
               (Stacks.commRingSheafToRingSheaf C) x ⋙
             ModuleCat.restrictScalars.{u} (commRingFiberStalkHom x C).hom).obj M) := by
@@ -250,11 +252,11 @@ theorem stalkFunctor_map_towerCounit_eq
                 (Stacks.commRingSheafToRingSheaf C).property)).obj M) ≫
           (ModuleCat.extendScalars
               (Stacks.SitePointBaseChange.stalkRingHom b.hom
-                (pointGrothendieckTopology x))).map
+                (Opens.pointGrothendieckTopology x))).map
             ((restrictScalarsStalkFunctorIso x B C b).hom.app M)) ≫
         (ModuleCat.extendRestrictScalarsAdj
             (Stacks.SitePointBaseChange.stalkRingHom b.hom
-              (pointGrothendieckTopology x))).counit.app
+              (Opens.pointGrothendieckTopology x))).counit.app
           ((AlgebraicGeometry.SheafOfModules.stalkFunctor
               (Stacks.commRingSheafToRingSheaf C) x ⋙
             ModuleCat.restrictScalars.{u} (commRingFiberStalkHom x C).hom).obj M) :=
@@ -265,3 +267,4 @@ end Opens
 end
 
 end
+end Stacks

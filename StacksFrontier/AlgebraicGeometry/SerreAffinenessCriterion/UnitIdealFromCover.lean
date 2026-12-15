@@ -169,10 +169,10 @@ theorem isZero_hgroup_one_subobject_biprod
   have hS : (ShortComplex.mk (kernel.ι (factorThruImageSubobject (I.arrow ≫ biprod.snd)))
       (factorThruImageSubobject (I.arrow ≫ biprod.snd))
       (kernel.condition _)).ShortExact :=
-    ShortComplex.shortExact_mk_kernel_ι _
+    CategoryTheory.ShortComplex.shortExact_mk_kernel_ι _
   have himageQC : (Subobject.underlying.obj
       (imageSubobject (I.arrow ≫ biprod.snd))).IsQuasicoherent :=
-    imageSubobject_isQuasicoherent _
+    AlgebraicGeometry.imageSubobject_isQuasicoherent _
   have hkerQC : (kernel (factorThruImageSubobject (I.arrow ≫ biprod.snd))).IsQuasicoherent :=
     Stacks.AlgebraicGeometry.QcohLimits.isQuasicoherent_kernel _
   have hker : IsZero (Hgroup X.ringCatSheaf ⊤ 1
@@ -310,7 +310,7 @@ theorem span_eq_top_of_forall_mem_basicOpen
     isZero_hgroup_one_of_mono (kernel.ι q ≫ eFree.hom) hkerQC
       (isZero_hgroup_one_subobject_free hH₁ n)
   have hS : (ShortComplex.mk (kernel.ι q) q (kernel.condition q)).ShortExact :=
-    ShortComplex.shortExact_mk_kernel_ι q
+    CategoryTheory.ShortComplex.shortExact_mk_kernel_ι q
   obtain ⟨t, ht⟩ := Stacks.SerreAffinenessCriterion.surjective_app_of_isZero_hgroup_one
     X ⊤ hS hKzero (1 : Γ(X, ⊤))
   obtain ⟨a, ha⟩ := Stacks.SheafOfModules.exists_eq_sum_smul_freeHomEquiv q (op ⊤) t

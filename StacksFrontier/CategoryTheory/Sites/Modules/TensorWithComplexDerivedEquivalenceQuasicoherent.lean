@@ -35,17 +35,19 @@ triangulated subcategory of `D(O)` closed under direct sums. Let `K` be a K-inje
 * [Stacks Project, Tag 09J1](https://stacks.math.columbia.edu/tag/09J1)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.RingedSite.tensorWEqualsLocallyBijective
 attribute [local instance] Stacks.Sites.FibredCategory.hasSheafify_addCommGrpCat
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Pretriangulated
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.Pretriangulated
 open DifferentialGradedModule
 
 universe u v w t s
 
 namespace AlgebraicGeometry.RingedSite
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] HasDerivedCategory.standard
 attribute [local instance 10000] DifferentialGradedModule.instPretriangulatedHomotopyCategory
@@ -163,7 +165,7 @@ def tensorWithComplexDerivedFullyFaithfulOver [(liftComplex.{u, v, w, t, s} X K)
     X R K
   letI : (CategoryTheory.signTwist (DerivedCategory (TensorModO.{u, v, w, t, s} X)) ⋙
       derivedHomWithComplexOver.{u, v, w, t, s, max u v w t s} X R K).IsTriangulated :=
-    adj.compSignTwist.isTriangulated_rightAdjoint
+    (CategoryTheory.Adjunction.compSignTwist adj).isTriangulated_rightAdjoint
   letI : IsGrothendieckAbelian.{max u v w t s} (TensorModO.{u, v, w, t, s} X) :=
     Stacks.SheafOfModules.sheafModulesGrothendieck.{u, v, w, max t s} X.J
       (Stacks.SheafOfModules.Tensor.ringSheaf X.O)
@@ -176,11 +178,11 @@ def tensorWithComplexDerivedFullyFaithfulOver [(liftComplex.{u, v, w, t, s} X K)
   show (tensorWithComplexDerived.{u, v, w, t, s, max u v w t s} X R K ⋙
       CategoryTheory.signTwist
         (DerivedCategory (TensorModO.{u, v, w, t, s} X))).FullyFaithful from
-    CategoryTheory.Adjunction.fullyFaithfulL_of_devissage_of_preservesColimit adj.compSignTwist
+    CategoryTheory.Adjunction.fullyFaithfulL_of_devissage_of_preservesColimit (CategoryTheory.Adjunction.compSignTwist adj)
       (fun {ι} Z => by
         classical
         exact CategoryTheory.Pretriangulated.preservesColimit_discrete_of_bijective_cofanMap
-          adj.compSignTwist (repRegularDerivedOver.{u, v, w, t, s, max u v w t s} X R K)
+          (CategoryTheory.Adjunction.compSignTwist adj) (repRegularDerivedOver.{u, v, w, t, s, max u v w t s} X R K)
           hgen (General.isCompactObject_q_regularModule_arbitraryUniverse.{max u v w t s,
             max u v w t s, max u v w t s} (Rep.{u, v, w, t, s, max u v w t s} X R K).algebra)
           (fun i => (tensorWithComplexDerived.{u, v, w, t, s, max u v w t s} X R K).obj (Z i))
@@ -225,7 +227,7 @@ theorem isIso_tensorWithComplexDerived_adj_counit_appOver
     X R K
   let : (CategoryTheory.signTwist (DerivedCategory (TensorModO.{u, v, w, t, s} X)) ⋙
       derivedHomWithComplexOver.{u, v, w, t, s, max u v w t s} X R K).IsTriangulated :=
-    adj.compSignTwist.isTriangulated_rightAdjoint
+    (CategoryTheory.Adjunction.compSignTwist adj).isTriangulated_rightAdjoint
   let hff := tensorWithComplexDerivedFullyFaithfulOver.{u, v, w, t, s} X R K 𝒬 hcoprod hK
     hcompact
   have hF := prop_tensorWithComplexDerived_objOver.{u, v, w, t, s} X R K 𝒬 hcoprod hK
@@ -249,11 +251,11 @@ theorem isIso_tensorWithComplexDerived_adj_counit_appOver
     have h0 : e.hom ≫ f = 0 :=
       (adj.homEquiv _ L).injective (hz.eq_of_tgt _ _)
     simpa using congrArg (e.inv ≫ ·) h0
-  exact _root_.isIso_counit_app_of_fullyFaithful_of_ker_eq_zero
+  exact isIso_counit_app_of_fullyFaithful_of_ker_eq_zero
     (tensorWithComplexDerived.{u, v, w, t, s, max u v w t s} X R K ⋙
       CategoryTheory.signTwist (DerivedCategory (TensorModO.{u, v, w, t, s} X)))
     (CategoryTheory.signTwist (DerivedCategory (TensorModO.{u, v, w, t, s} X)) ⋙
-      derivedHomWithComplexOver.{u, v, w, t, s, max u v w t s} X R K) adj.compSignTwist 𝒬 hF
+      derivedHomWithComplexOver.{u, v, w, t, s, max u v w t s} X R K) (CategoryTheory.Adjunction.compSignTwist adj) 𝒬 hF
     hker L hL
 
 /-- The derived category of `E` is `𝒬`. Let `K` be a K-injective complex of `O`-modules, let `𝒬` be
@@ -305,3 +307,5 @@ theorem tensorWithComplexDerivedEquivalenceOver_functor_comp_ι
   rfl
 
 end AlgebraicGeometry.RingedSite
+end
+end Stacks

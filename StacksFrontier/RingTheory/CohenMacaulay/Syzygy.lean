@@ -335,14 +335,14 @@ The source states the third alternative as `depth(K) = depth(M) = d` and the mid
 arbitrary finite free module `F`; the alternative `M = 0` is the hypothesis `[Nontrivial M]`;
 and `depth(K) = depth(M) = d` is maximal Cohen-Macaulayness of `K` and of `M`. See the module
 docstring."]
-public theorem IsMaximalCohenMacaulay.depth_lt_depth_or_isMaximalCohenMacaulay_of_exact
+public theorem _root_.Stacks.Module.IsMaximalCohenMacaulay.depth_lt_depth_or_isMaximalCohenMacaulay_of_exact
     {R : Type*} [CommRing R] [IsNoetherianRing R] [IsLocalRing R]
-    (hR : IsMaximalCohenMacaulay R R) {K F M : Type*} [AddCommGroup K] [Module R K]
+    (hR : Stacks.Module.IsMaximalCohenMacaulay R R) {K F M : Type*} [AddCommGroup K] [Module R K]
     [AddCommGroup F] [Module R F] [Module.Free R F] [Module.Finite R F] [AddCommGroup M]
     [Module R M] [Nontrivial M] {f : K →ₗ[R] F} {g : F →ₗ[R] M} (h : Function.Exact f g)
     (hf : Function.Injective f) (hg : Function.Surjective g) :
-    depth R (maximalIdeal R) M < depth R (maximalIdeal R) K ∨
-      (IsMaximalCohenMacaulay R K ∧ IsMaximalCohenMacaulay R M) :=
+    Stacks.Module.depth R (maximalIdeal R) M < Stacks.Module.depth R (maximalIdeal R) K ∨
+      (Stacks.Module.IsMaximalCohenMacaulay R K ∧ Stacks.Module.IsMaximalCohenMacaulay R M) :=
   Stacks.CohenMacaulay.SyzygyDepth.solution (g := g) (f := f) (F := F) hR h hf hg
 
 end Module

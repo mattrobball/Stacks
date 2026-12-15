@@ -39,13 +39,15 @@ multiplicativity is the same expansion carried out in both factors.
 * [Stacks Project, Tag 05YQ](https://stacks.math.columbia.edu/tag/05YQ)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u
 
 namespace AlgebraicGeometry.FiniteFreeAlgebra
+open scoped _root_.AlgebraicGeometry
 
 variable {R A : Type u} [CommRing R] [CommRing A] [Algebra R A] {d : ℕ} [NeZero d]
 
@@ -118,3 +120,4 @@ noncomputable def specOverIsoSpecCoverOfBasis (b : Module.Basis (Fin d) R A) (hb
 end AlgebraicGeometry.FiniteFreeAlgebra
 
 end
+end Stacks

@@ -68,15 +68,17 @@ hypothesis into one about the opens of `S` alone.
 * [Stacks Project, Tag 0GN7](https://stacks.math.columbia.edu/tag/0GN7)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory Opposite
+open _root_.CategoryTheory Opposite
 
 universe u
 
 namespace AlgebraicGeometry.BigFppfOver
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **Descent, Proposition 03DX (1) read on the counit**: at a module quasi-coherent on the big
 `τ`-site of `S` the counit `(𝒢|_{S_Zar})^a ⟶ 𝒢` of the associated-module adjunction is
@@ -91,15 +93,15 @@ closed under isomorphism. -/
 public theorem isQuasicoherentOnSite_le_counitIsIso (τ : SiteKind) :
     SheafOfModules.isQuasicoherentOnSite.{u + 1, u, u, u}
         (FibredSite.baseRingStructureSheaf B S hS τ) ≤
-      (baseAssociatedModuleAdjunction B S hS τ).counitIsIso := by
-  let := Adjunction.isClosedUnderIsomorphisms_counitIsIso
+      (CategoryTheory.Adjunction.counitIsIso (baseAssociatedModuleAdjunction B S hS τ)) := by
+  let := CategoryTheory.Adjunction.isClosedUnderIsomorphisms_counitIsIso
     (baseAssociatedModuleAdjunction B S hS τ)
   intro G hG
   obtain ⟨𝓕, ⟨i⟩⟩ := baseQuasicoherentIsEssImageAssociatedModule B S hS τ G hG
   have : 𝓕.obj.IsQuasicoherent := 𝓕.property
   exact ObjectProperty.prop_of_iso _ i
-    ((baseAssociatedModuleAdjunction B S hS τ).isIso_counit_app_obj_of_isIso_unit_app 𝓕.obj
-      (isIso_baseUnit_app B S hS τ 𝓕.obj))
+    ((CategoryTheory.Adjunction.isIso_counit_app_obj_of_isIso_unit_app (baseAssociatedModuleAdjunction B S hS τ) 𝓕.obj
+      (isIso_baseUnit_app B S hS τ 𝓕.obj)))
 
 /-- **Restriction to the small Zariski site of `S` is fully faithful on the modules
 quasi-coherent on the big `τ`-site**, with no hypothesis: a right adjoint is fully faithful on
@@ -110,15 +112,15 @@ public noncomputable def fullyFaithfulιCompBaseRestrictModule (τ : SiteKind) :
     ((SheafOfModules.isQuasicoherentOnSite.{u + 1, u, u, u}
           (FibredSite.baseRingStructureSheaf B S hS τ)).ι ⋙
         baseRestrictModule B S hS τ).FullyFaithful :=
-  (baseAssociatedModuleAdjunction B S hS τ).fullyFaithfulιCompRightAdjointOfLE
-    (isQuasicoherentOnSite_le_counitIsIso B S hS τ)
+  (CategoryTheory.Adjunction.fullyFaithfulιCompRightAdjointOfLE (baseAssociatedModuleAdjunction B S hS τ)
+    (isQuasicoherentOnSite_le_counitIsIso B S hS τ))
 
 /-- **Restriction to the small Zariski site of `S` reflects isomorphisms between modules
 quasi-coherent on the big `τ`-site**, with no hypothesis: it is fully faithful there, and a fully
 faithful functor reflects isomorphisms. -/
 public theorem isIso_of_isIso_baseRestrictModule_map (τ : SiteKind)
     {M N : SheafOfModules.{u} (FibredSite.baseRingStructureSheaf B S hS τ)}
-    (hM : M.IsQuasicoherentOnSite) (hN : N.IsQuasicoherentOnSite) (φ : M ⟶ N)
+    (hM : (Stacks.SheafOfModules.IsQuasicoherentOnSite M)) (hN : (Stacks.SheafOfModules.IsQuasicoherentOnSite N)) (φ : M ⟶ N)
     (h : IsIso ((baseRestrictModule B S hS τ).map φ)) : IsIso φ := by
   let ψ := ObjectProperty.homMk (X := ⟨M, hM⟩) (Y := ⟨N, hN⟩) φ
   have : IsIso (((SheafOfModules.isQuasicoherentOnSite.{u + 1, u, u, u}
@@ -150,7 +152,7 @@ small part of the objects of `(Sch/S)_τ`, and the components there already dete
 morphism, because both modules are pulled back from the small Zariski site. -/
 public theorem isIso_of_isIso_val_app_opensToBig (τ : SiteKind)
     {M N : SheafOfModules.{u} (FibredSite.baseRingStructureSheaf B S hS τ)}
-    (hM : M.IsQuasicoherentOnSite) (hN : N.IsQuasicoherentOnSite) (φ : M ⟶ N)
+    (hM : (Stacks.SheafOfModules.IsQuasicoherentOnSite M)) (hN : (Stacks.SheafOfModules.IsQuasicoherentOnSite N)) (φ : M ⟶ N)
     (h : ∀ U : S.Opens, IsIso (φ.val.app (op ((opensToBig B S hS).obj U)))) :
     IsIso φ :=
   isIso_of_isIso_baseRestrictModule_map B S hS τ hM hN φ
@@ -159,3 +161,4 @@ public theorem isIso_of_isIso_val_app_opensToBig (τ : SiteKind)
 end AlgebraicGeometry.BigFppfOver
 
 end
+end Stacks

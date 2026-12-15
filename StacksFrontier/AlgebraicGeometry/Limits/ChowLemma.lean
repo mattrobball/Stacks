@@ -82,26 +82,28 @@ chart `AlgebraicGeometry.ProjectiveSpace.basicOpenXIsoAffineSpace` over the inte
 * [Stacks Project, Tag 0200](https://stacks.math.columbia.edu/tag/0200)
 -/
 
+namespace Stacks
 @[expose] public section
 
 open CategoryTheory Limits
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
 /-- The conclusion of **Chow's lemma** for a morphism `f : X ⟶ S`: there are an `n`, a scheme
 `X'`, a proper surjective morphism `π : X' ⟶ X` and an immersion `i : X' ⟶ ℙⁿ_S` such that the
 triangle over `S` commutes. -/
-def HasChowModification {X S : Scheme.{u}} (f : X ⟶ S) : Prop :=
-  ∃ (n : ℕ) (X' : Scheme.{u}) (π : X' ⟶ X) (i : X' ⟶ ProjectiveSpace n S),
-    IsProper π ∧ Surjective π ∧ IsImmersion i ∧ π ≫ f = i ≫ (ProjectiveSpace n S ↘ S)
+def HasChowModification {X S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S) : Prop :=
+  ∃ (n : ℕ) (X' : AlgebraicGeometry.Scheme.{u}) (π : X' ⟶ X) (i : X' ⟶ ProjectiveSpace n S),
+    AlgebraicGeometry.IsProper π ∧ AlgebraicGeometry.Surjective π ∧ AlgebraicGeometry.IsImmersion i ∧ π ≫ f = i ≫ (ProjectiveSpace n S ↘ S)
 
 /-- **Chow's lemma is trivial for a morphism that is already projectively immersed.** If `f`
 factors as an immersion `i : X ⟶ ℙⁿ_S` followed by the structure morphism of `ℙⁿ_S`, then `f`
 admits a Chow modification, namely the identity of `X`. -/
-theorem HasChowModification.of_isImmersion {X S : Scheme.{u}} {n : ℕ} {f : X ⟶ S}
-    (i : X ⟶ ProjectiveSpace n S) [IsImmersion i] (h : i ≫ (ProjectiveSpace n S ↘ S) = f) :
+theorem HasChowModification.of_isImmersion {X S : AlgebraicGeometry.Scheme.{u}} {n : ℕ} {f : X ⟶ S}
+    (i : X ⟶ ProjectiveSpace n S) [AlgebraicGeometry.IsImmersion i] (h : i ≫ (ProjectiveSpace n S ↘ S) = f) :
     HasChowModification f :=
   ⟨n, X, 𝟙 X, i, inferInstance, inferInstance, inferInstance, by rw [Category.id_comp, h]⟩
 
@@ -111,8 +113,8 @@ modification of `Y` back along `j`.
 
 This is the opening reduction in the Stacks proof of 0202, which replaces `X` by a scheme that
 is separated and of finite presentation over `S`. -/
-theorem HasChowModification.of_isClosedImmersion {X Y S : Scheme.{u}} {j : X ⟶ Y} {g : Y ⟶ S}
-    {f : X ⟶ S} [IsClosedImmersion j] (hf : j ≫ g = f) (hg : HasChowModification g) :
+theorem HasChowModification.of_isClosedImmersion {X Y S : AlgebraicGeometry.Scheme.{u}} {j : X ⟶ Y} {g : Y ⟶ S}
+    {f : X ⟶ S} [AlgebraicGeometry.IsClosedImmersion j] (hf : j ≫ g = f) (hg : HasChowModification g) :
     HasChowModification f := by
   obtain ⟨n, Y', πY, iY, _, _, _, hCommutesY⟩ := hg
   refine ⟨n, pullback j πY, pullback.fst j πY, pullback.snd j πY ≫ iY, ?_, ?_, ?_, ?_⟩
@@ -131,7 +133,7 @@ the immersion `Y ⟶ ℙⁿ_S` along `ℙⁿ_{S'} ⟶ ℙⁿ_S`, hence an immers
 
 This is the second of the two reductions in the Stacks proof of 0202: having written
 `S = lim Sᵢ` and `X = S ×_{Sᵢ} Xᵢ`, the assertion for `Xᵢ ⟶ Sᵢ` gives the assertion for `f`. -/
-theorem HasChowModification.of_isPullback {X S X' S' : Scheme.{u}} {f : X ⟶ S} {g : S' ⟶ S}
+theorem HasChowModification.of_isPullback {X S X' S' : AlgebraicGeometry.Scheme.{u}} {f : X ⟶ S} {g : S' ⟶ S}
     {f' : X' ⟶ S'} {p : X' ⟶ X} (hsq : IsPullback p f' f g) (hf : HasChowModification f) :
     HasChowModification f' := by
   obtain ⟨n, Y, π, i, _, _, himm, hcomm⟩ := hf
@@ -148,9 +150,9 @@ theorem HasChowModification.of_isPullback {X S X' S' : Scheme.{u}} {f : X ⟶ S}
       (ProjectiveSpace.baseChangeIso n g).hom, ?_, ?_, ?_, ?_⟩
   · infer_instance
   · infer_instance
-  · have : IsImmersion (t.lift (pullback.snd π p ≫ f') (pullback.fst π p ≫ i)
+  · have : AlgebraicGeometry.IsImmersion (t.lift (pullback.snd π p ≫ f') (pullback.fst π p ≫ i)
         (by rw [hs.w, Category.assoc])) :=
-      MorphismProperty.IsStableUnderBaseChange.of_isPullback (P := @IsImmersion)
+      MorphismProperty.IsStableUnderBaseChange.of_isPullback (P := @AlgebraicGeometry.IsImmersion)
         (IsPullback.of_right' hs t).flip himm
     infer_instance
   · rw [Category.assoc, ProjectiveSpace.baseChangeIso_hom_over, t.lift_fst]
@@ -158,30 +160,31 @@ theorem HasChowModification.of_isPullback {X S X' S' : Scheme.{u}} {f : X ⟶ S}
 /-- A quasi-compact scheme that is locally of finite type over the terminal scheme is
 Noetherian. The terminal scheme is `Spec (ULift ℤ)`, so this says that a scheme of finite type
 over the integers is Noetherian. -/
-theorem isNoetherian_of_locallyOfFiniteType_terminal_from (T : Scheme.{u})
-    [LocallyOfFiniteType (terminal.from T)] [QuasiCompact (terminal.from T)] :
-    IsNoetherian T := by
-  let e : (⊤_ Scheme.{u}) ≅ Spec (CommRingCat.of (ULift.{u} ℤ)) :=
-    (specULiftZIsTerminal.uniqueUpToIso terminalIsTerminal).symm
+theorem isNoetherian_of_locallyOfFiniteType_terminal_from (T : AlgebraicGeometry.Scheme.{u})
+    [AlgebraicGeometry.LocallyOfFiniteType (terminal.from T)] [AlgebraicGeometry.QuasiCompact (terminal.from T)] :
+    AlgebraicGeometry.IsNoetherian T := by
+  let e : (⊤_ AlgebraicGeometry.Scheme.{u}) ≅ AlgebraicGeometry.Spec (CommRingCat.of (ULift.{u} ℤ)) :=
+    (AlgebraicGeometry.specULiftZIsTerminal.uniqueUpToIso terminalIsTerminal).symm
   have : IsNoetherianRing (ULift.{u} ℤ) := isNoetherianRing_of_ringEquiv ℤ ULift.ringEquiv.symm
-  have : IsLocallyNoetherian (⊤_ Scheme.{u}) := LocallyOfFiniteType.isLocallyNoetherian e.hom
-  have : IsLocallyNoetherian T := LocallyOfFiniteType.isLocallyNoetherian (terminal.from T)
-  have : CompactSpace (⊤_ Scheme.{u}) := QuasiCompact.compactSpace_of_compactSpace e.hom
-  have : CompactSpace T := QuasiCompact.compactSpace_of_compactSpace (terminal.from T)
+  have : AlgebraicGeometry.IsLocallyNoetherian (⊤_ AlgebraicGeometry.Scheme.{u}) := AlgebraicGeometry.LocallyOfFiniteType.isLocallyNoetherian e.hom
+  have : AlgebraicGeometry.IsLocallyNoetherian T := AlgebraicGeometry.LocallyOfFiniteType.isLocallyNoetherian (terminal.from T)
+  have : CompactSpace (⊤_ AlgebraicGeometry.Scheme.{u}) := AlgebraicGeometry.QuasiCompact.compactSpace_of_compactSpace e.hom
+  have : CompactSpace T := AlgebraicGeometry.QuasiCompact.compactSpace_of_compactSpace (terminal.from T)
   exact {}
 
 /-- An empty scheme is locally of finite type over the integers: it is affine, and its ring of
 global functions is the zero ring, which is a quotient of the integers. -/
-lemma locallyOfFiniteType_terminal_from_of_isEmpty (Z : Scheme.{u}) [IsEmpty Z] :
-    LocallyOfFiniteType (terminal.from Z) := by
-  rw [HasRingHomProperty.iff_of_isAffine (P := @LocallyOfFiniteType)]
+lemma locallyOfFiniteType_terminal_from_of_isEmpty (Z : AlgebraicGeometry.Scheme.{u}) [IsEmpty Z] :
+    AlgebraicGeometry.LocallyOfFiniteType (terminal.from Z) := by
+  rw [AlgebraicGeometry.HasRingHomProperty.iff_of_isAffine (P := @AlgebraicGeometry.LocallyOfFiniteType)]
   exact RingHom.FiniteType.of_surjective _ fun _ ↦ ⟨0, Subsingleton.elim _ _⟩
 
 /-- An empty scheme is quasi-compact over the integers. -/
-lemma quasiCompact_terminal_from_of_isEmpty (Z : Scheme.{u}) [IsEmpty Z] :
-    QuasiCompact (terminal.from Z) :=
-  (compactSpace_iff_quasiCompact Z).mp inferInstance
+lemma quasiCompact_terminal_from_of_isEmpty (Z : AlgebraicGeometry.Scheme.{u}) [IsEmpty Z] :
+    AlgebraicGeometry.QuasiCompact (terminal.from Z) :=
+  (AlgebraicGeometry.compactSpace_iff_quasiCompact Z).mp inferInstance
 
 end AlgebraicGeometry
 
 end
+end Stacks

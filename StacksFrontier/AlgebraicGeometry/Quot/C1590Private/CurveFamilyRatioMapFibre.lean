@@ -24,11 +24,13 @@ the closed fibre (`AlgebraicGeometry.C1590Private.SchemeNearFibreOfGoodDivisors`
 * [Stacks Project, Tag 0E6F](https://stacks.math.columbia.edu/tag/0E6F)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite TopologicalSpace
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.Opposite _root_.TopologicalSpace
 
 namespace AlgebraicGeometry.C1590Private
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
@@ -38,14 +40,14 @@ generating `Γ(Z, U)` over the restrictions of the global functions (the generat
 `ψ (C a)` = the restriction of the pullback of `α a`. Then `ψ` is finite (`Γ(Z, ⊤)` is finite
 over `K` by properness). -/
 def FibreRatioRingHomFinite : Prop :=
-  ∀ {Z : Scheme.{u}} {K : Type u} [Field K] (fZ : Z ⟶ Spec (.of K)) [IsProper fZ]
-    (U : Z.Opens) (_ : IsAffineOpen U) {n : ℕ} (f : Fin n → Γ(Z, U)),
+  ∀ {Z : AlgebraicGeometry.Scheme.{u}} {K : Type u} [Field K] (fZ : Z ⟶ AlgebraicGeometry.Spec (.of K)) [AlgebraicGeometry.IsProper fZ]
+    (U : Z.Opens) (_ : AlgebraicGeometry.IsAffineOpen U) {n : ℕ} (f : Fin n → Γ(Z, U)),
     Subring.closure (Set.range (Z.presheaf.map (homOfLE (le_top : U ≤ ⊤)).op) ∪
       Set.range f) = ⊤ →
     ∀ {R : Type u} [CommRing R] (α : R →+* K), Function.Surjective α →
     ∀ ψ : MvPolynomial (Fin n) R →+* Γ(Z, U), (∀ j, ψ (MvPolynomial.X j) = f j) →
       (∀ a, ψ (MvPolynomial.C a) = Z.presheaf.map (homOfLE (le_top : U ≤ ⊤)).op
-        (fZ.appTop ((Scheme.ΓSpecIso (.of K)).inv (α a)))) →
+        (fZ.appTop ((AlgebraicGeometry.Scheme.ΓSpecIso (.of K)).inv (α a)))) →
       ψ.Finite
 
 /-- **(Q1).** The ring map from the polynomial ring to the functions on the complement of a good
@@ -56,7 +58,7 @@ type over the field, finite over the polynomial ring. -/
 theorem fibreRatioRingHomFinite : FibreRatioRingHomFinite := by
   intro Z K _ fZ _ U hU n f hgen R _ α hα ψ hψX hψC
   set r : Γ(Z, ⊤) →+* Γ(Z, U) := (Z.presheaf.map (homOfLE (le_top : U ≤ ⊤)).op).hom with hr
-  set κ : K →+* Γ(Z, U) := r.comp (fZ.appTop.hom.comp (Scheme.ΓSpecIso (.of K)).inv.hom) with hκ
+  set κ : K →+* Γ(Z, U) := r.comp (fZ.appTop.hom.comp (AlgebraicGeometry.Scheme.ΓSpecIso (.of K)).inv.hom) with hκ
   let : Algebra (MvPolynomial (Fin n) R) Γ(Z, U) := ψ.toAlgebra
   let : Algebra R Γ(Z, U) := (ψ.comp MvPolynomial.C).toAlgebra
   let : Algebra K Γ(Z, U) := κ.toAlgebra
@@ -68,15 +70,15 @@ theorem fibreRatioRingHomFinite : FibreRatioRingHomFinite := by
   -- integrality
   have hint : ∀ g : Γ(Z, ⊤), _root_.IsIntegral (MvPolynomial (Fin n) R) (r g) := by
     intro g
-    obtain ⟨p, hp, hpe⟩ := isIntegral_appTop_of_universallyClosed fZ g
+    obtain ⟨p, hp, hpe⟩ := AlgebraicGeometry.isIntegral_appTop_of_universallyClosed fZ g
     have hK : _root_.IsIntegral K (r g) := by
-      refine ⟨p.map (Scheme.ΓSpecIso (.of K)).hom.hom, hp.map _, ?_⟩
+      refine ⟨p.map (AlgebraicGeometry.Scheme.ΓSpecIso (.of K)).hom.hom, hp.map _, ?_⟩
       rw [Polynomial.eval₂_map]
-      have hcomp : (algebraMap K Γ(Z, U)).comp (Scheme.ΓSpecIso (.of K)).hom.hom =
+      have hcomp : (algebraMap K Γ(Z, U)).comp (AlgebraicGeometry.Scheme.ΓSpecIso (.of K)).hom.hom =
           r.comp fZ.appTop.hom := by
         ext a
         simp only [κ, RingHom.algebraMap_toAlgebra, RingHom.comp_apply]
-        have : (Scheme.ΓSpecIso (.of K)).inv.hom ((Scheme.ΓSpecIso (.of K)).hom.hom a) = a := by
+        have : (AlgebraicGeometry.Scheme.ΓSpecIso (.of K)).inv.hom ((AlgebraicGeometry.Scheme.ΓSpecIso (.of K)).hom.hom a) = a := by
           rw [← CommRingCat.comp_apply, Iso.hom_inv_id, CommRingCat.id_apply]
         rw [this]
       rw [hcomp, ← Polynomial.hom_eval₂, hpe, map_zero]
@@ -96,13 +98,13 @@ theorem fibreRatioRingHomFinite : FibreRatioRingHomFinite := by
   -- finite type
   have hft : Algebra.FiniteType (MvPolynomial (Fin n) R) Γ(Z, U) := by
     have hle : U ≤ fZ ⁻¹ᵁ ⊤ := le_top
-    have happLE := fZ.finiteType_appLE (isAffineOpen_top _) hU hle
+    have happLE := fZ.finiteType_appLE (AlgebraicGeometry.isAffineOpen_top _) hU hle
     have hκft : κ.FiniteType := by
-      have : κ = (fZ.appLE ⊤ U hle).hom.comp (Scheme.ΓSpecIso (.of K)).inv.hom := by
+      have : κ = (fZ.appLE ⊤ U hle).hom.comp (AlgebraicGeometry.Scheme.ΓSpecIso (.of K)).inv.hom := by
         ext a; rfl
       rw [this]
       exact happLE.comp (RingHom.FiniteType.of_surjective _
-        (ConcreteCategory.bijective_of_isIso (Scheme.ΓSpecIso (.of K)).inv).2)
+        (ConcreteCategory.bijective_of_isIso (AlgebraicGeometry.Scheme.ΓSpecIso (.of K)).inv).2)
     have hC : (ψ.comp MvPolynomial.C).FiniteType := by
       have : ψ.comp MvPolynomial.C = κ.comp α := by ext a; exact hψC a
       rw [this]
@@ -142,13 +144,14 @@ theorem rangeLeOpenComplementOfPreimage : RangeLeOpenComplementOfPreimage B hZ :
       (E.support : Set _) := by
     have hz' : z ≫ Space.closedSubschemeOverι B integerBase hZ V E =
         (yoneda.obj Vo).map b x ≫ ι := hz
-    rw [← hz', Functor.map_comp, Scheme.Hom.comp_apply, ← Scheme.IdealSheafData.range_subschemeι]
+    rw [← hz', Functor.map_comp, AlgebraicGeometry.Scheme.Hom.comp_apply, ← AlgebraicGeometry.Scheme.IdealSheafData.range_subschemeι]
     exact ⟨_, rfl⟩
   have h2 := hι (show (BigFppfOver.toScheme B integerBase hZ).map ((yoneda.obj Vo).map b x) p ∈
     (⊤ : Opens _) from trivial)
-  rw [Functor.map_comp, Scheme.Hom.comp_apply] at h1
+  rw [Functor.map_comp, AlgebraicGeometry.Scheme.Hom.comp_apply] at h1
   exact h2 h1
 
 end AlgebraicGeometry.C1590Private
 
 end
+end Stacks

@@ -37,11 +37,13 @@ structure morphism of Stacks 050D.
 * [Stacks Project, Tag 0DSY](https://stacks.math.columbia.edu/tag/0DSY)
 -/
 
+namespace Stacks
 @[expose] public section
 
 universe u w
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 variable (B : BigFppfSite.{u}) (hZ : B.Contains integerBase)
 
@@ -58,3 +60,4 @@ theorem isSmoothOverIntegers_curvesNodal :
 end AlgebraicGeometry
 
 end
+end Stacks

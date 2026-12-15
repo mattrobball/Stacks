@@ -23,6 +23,7 @@ Tags covered: 05UX.
 
 @[expose] public section
 
+namespace Stacks
 open CategoryTheory Limits
 
 universe v u
@@ -97,3 +98,4 @@ theorem epsilon_comp_eta (E : Type v) : p.epsilon E ∘ p.eta E = id := by
     (default : p.pInv.obj (p.pStar.obj PUnit.{v+1}))
 
 end ToposPoint
+end Stacks

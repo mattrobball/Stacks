@@ -39,22 +39,24 @@ of presheaves"; its vocabulary is tags 00V6, 00V8 and 00VA.
 
 @[expose] public section
 
+namespace Stacks
 universe w v u
 
 namespace CategoryTheory.Presheaf
+open scoped _root_.CategoryTheory
 
-variable {C : Type u} [Category.{v} C] {F G : Cᵒᵖ ⥤ Type w}
+variable {C : Type u} [CategoryTheory.Category.{v} C] {F G : Cᵒᵖ ⥤ Type w}
 
 /-- A subpresheaf `G' ⊆ G` through which `φ : F ⟶ G` factors, with the first map `ψ : F ⟶ G'`
 surjective on sections over every object, is the pointwise image `Subfunctor.range φ` of `φ` —
 the uniqueness half of Stacks 00V9. -/
-theorem eq_range_of_surjective_factorization {φ : F ⟶ G} {G' : Subfunctor G}
+theorem eq_range_of_surjective_factorization {φ : F ⟶ G} {G' : CategoryTheory.Subfunctor G}
     (ψ : F ⟶ G'.toFunctor) (hψ : ∀ U, Function.Surjective (ψ.app U)) (hfac : ψ ≫ G'.ι = φ) :
-    G' = Subfunctor.range φ := by
-  have hψ' : Subfunctor.range ψ = ⊤ := by
+    G' = CategoryTheory.Subfunctor.range φ := by
+  have hψ' : CategoryTheory.Subfunctor.range ψ = ⊤ := by
     ext U x
     simpa using hψ U x
-  rw [← hfac, Subfunctor.range_comp, hψ', Subfunctor.image_top, Subfunctor.range_ι]
+  rw [← hfac, CategoryTheory.Subfunctor.range_comp, hψ', CategoryTheory.Subfunctor.image_top, CategoryTheory.Subfunctor.range_ι]
 
 /-- **Stacks 00V9.** A map of presheaves of sets `φ : F ⟶ G` factors as `F ⟶ G' ⟶ G` with
 `G' ⊆ G` a subpresheaf and the first map surjective on sections over every object, and the
@@ -63,11 +65,12 @@ subpresheaf `G'` doing this is unique: it is the pointwise image `U ↦ φ_U (F(
   objectwise surjective first map, stated as `∃!` over `Subfunctor G`; the witness is the
   pointwise image `Subfunctor.range φ` with `Subfunctor.toRange φ`.", sga "3 VIB 7.3.0"]
 theorem existsUnique_subfunctor_surjective_factorization (φ : F ⟶ G) :
-    ∃! G' : Subfunctor G, ∃ ψ : F ⟶ G'.toFunctor,
+    ∃! G' : CategoryTheory.Subfunctor G, ∃ ψ : F ⟶ G'.toFunctor,
       (∀ U, Function.Surjective (ψ.app U)) ∧ ψ ≫ G'.ι = φ := by
-  refine ⟨Subfunctor.range φ, ⟨Subfunctor.toRange φ, fun U y ↦ ?_, Subfunctor.toRange_ι φ⟩,
+  refine ⟨CategoryTheory.Subfunctor.range φ, ⟨CategoryTheory.Subfunctor.toRange φ, fun U y ↦ ?_, CategoryTheory.Subfunctor.toRange_ι φ⟩,
     fun G' ⟨ψ, hψ, hfac⟩ ↦ eq_range_of_surjective_factorization ψ hψ hfac⟩
   obtain ⟨x, hx⟩ := y.property
-  exact ⟨x, Subtype.ext ((Subfunctor.toRange_app_val φ x).trans hx)⟩
+  exact ⟨x, Subtype.ext ((CategoryTheory.Subfunctor.toRange_app_val φ x).trans hx)⟩
 
 end CategoryTheory.Presheaf
+end Stacks

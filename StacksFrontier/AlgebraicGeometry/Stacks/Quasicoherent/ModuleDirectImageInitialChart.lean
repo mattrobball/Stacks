@@ -34,9 +34,11 @@ the first projection of a terminal object of the fibre of `f` over the chart of 
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
@@ -50,10 +52,10 @@ private theorem map_app_comp_comm {𝒞 : Type*} [Category 𝒞] {𝒟 : Type*} 
     (Φ.map a).app T ≫ (Φ.map b).app T = (Φ.map c).app T ≫ (Φ.map d).app T := by
   rw [← NatTrans.comp_app, ← NatTrans.comp_app, ← Φ.map_comp, ← Φ.map_comp, h]
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
   {𝒵 : Type (u + 1)} [Category.{u} 𝒵] {𝒲 : Type (u + 1)} [Category.{u} 𝒲]
   (p : 𝒵 ⥤ BigFppfOver B S hS) (q : 𝒲 ⥤ BigFppfOver B S hS)
-  (hp : p.IsFiberedInGroupoids) (hq : q.IsFiberedInGroupoids) (F : 𝒵 ⥤ 𝒲) (hF : F ⋙ q = p)
+  (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p)) (hq : (CategoryTheory.Functor.IsFiberedInGroupoids q)) (F : 𝒵 ⥤ 𝒲) (hF : F ⋙ q = p)
 
 attribute [local irreducible] ringStructureSheafCore
 
@@ -162,23 +164,23 @@ private theorem comp₃_square {𝒞 : Type*} [Category 𝒞] {A₀ B₀ C₀ D�
   rw [reassoc_of% h₁, reassoc_of% h₂, h₃]
   simp
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
   {𝒳 : Type (u + 1)} [Category.{u} 𝒳] {𝒴' : Type (u + 1)} [Category.{u} 𝒴']
   {𝒴 : Type (u + 1)} [Category.{u} 𝒴]
   (p𝒳 : 𝒳 ⥤ BigFppfOver B S hS) (p𝒴' : 𝒴' ⥤ BigFppfOver B S hS)
   (p𝒴 : 𝒴 ⥤ BigFppfOver B S hS) (f : 𝒳 ⥤ 𝒴) (g : 𝒴' ⥤ 𝒴)
-  (h𝒳 : p𝒳.IsFiberedInGroupoids) (h𝒴' : p𝒴'.IsFiberedInGroupoids)
-  (h𝒴 : p𝒴.IsFiberedInGroupoids) (hfc : f ⋙ p𝒴 = p𝒳) (hgc : g ⋙ p𝒴 = p𝒴')
+  (h𝒳 : (CategoryTheory.Functor.IsFiberedInGroupoids p𝒳)) (h𝒴' : (CategoryTheory.Functor.IsFiberedInGroupoids p𝒴'))
+  (h𝒴 : (CategoryTheory.Functor.IsFiberedInGroupoids p𝒴)) (hfc : f ⋙ p𝒴 = p𝒳) (hgc : g ⋙ p𝒴 = p𝒴')
 
 attribute [local irreducible] ringStructureSheafCore moduleSheafPushforward
 
-variable {z₀ : 𝒴'} (hz₀ : IsTerminal z₀) {t : TwoFibreProductOver p𝒳 p𝒴' p𝒴 f g}
+variable {z₀ : 𝒴'} (hz₀ : IsTerminal z₀) {t : CategoryTheory.TwoFibreProductOver p𝒳 p𝒴' p𝒴 f g}
   (ht : IsTerminal t) {y : 𝒴} (c : g.obj z₀ ≅ y)
 
 /-- The initial structured arrow from a terminal object `z₀` of `𝒴'` along the second
 projection, at a terminal object `t` of the apex. -/
-abbrev fibreTerminalChart : StructuredArrow (op z₀) (TwoFibreProductOver.snd p𝒳 p𝒴' p𝒴 f g).op :=
-  StructuredArrow.mk (Y := op t) (hz₀.from ((TwoFibreProductOver.snd p𝒳 p𝒴' p𝒴 f g).obj t)).op
+abbrev fibreTerminalChart : StructuredArrow (op z₀) (CategoryTheory.TwoFibreProductOver.snd p𝒳 p𝒴' p𝒴 f g).op :=
+  StructuredArrow.mk (Y := op t) (hz₀.from ((CategoryTheory.TwoFibreProductOver.snd p𝒳 p𝒴' p𝒴 f g).obj t)).op
 
 /-- **The direct image at an object, as the sections over a terminal object of the fibre.** For
 the canonical 2-cartesian square of `f` and `g`, an object `z₀` terminal in `𝒴'`, an object `t`
@@ -200,15 +202,15 @@ noncomputable def moduleSheafPushforwardEvaluationIsoOfTerminal
       ((fppfModuleDirectImageBaseChangeIso B S hS p𝒳 p𝒴' p𝒴 f g h𝒳 h𝒴' h𝒴 hfc hgc).app I)).app
         (op z₀) ≪≫
     @asIso _ _ _ _ (moduleSheafPushforwardEvaluation B S hS _ p𝒴'
-      (TwoFibreProductOver.isFiberedInGroupoids p𝒳 p𝒴' p𝒴 f g h𝒳 h𝒴' h𝒴 hfc hgc) h𝒴'
-      (TwoFibreProductOver.snd p𝒳 p𝒴' p𝒴 f g) TwoFibreProductOver.snd_comp_eq
+      (CategoryTheory.TwoFibreProductOver.isFiberedInGroupoids p𝒳 p𝒴' p𝒴 f g h𝒳 h𝒴' h𝒴 hfc hgc) h𝒴'
+      (CategoryTheory.TwoFibreProductOver.snd p𝒳 p𝒴' p𝒴 f g) CategoryTheory.TwoFibreProductOver.snd_comp_eq
       ((modulePullback.{u, u + 1, u, u + 1, u + 1, u} B S hS
-        (TwoFibreProductOver.structureFunctor p𝒳 p𝒴' p𝒴 f g) p𝒳
-        (TwoFibreProductOver.isFiberedInGroupoids p𝒳 p𝒴' p𝒴 f g h𝒳 h𝒴' h𝒴 hfc hgc) h𝒳
-        (TwoFibreProductOver.fst p𝒳 p𝒴' p𝒴 f g) TwoFibreProductOver.fst_comp_eq
+        (CategoryTheory.TwoFibreProductOver.structureFunctor p𝒳 p𝒴' p𝒴 f g) p𝒳
+        (CategoryTheory.TwoFibreProductOver.isFiberedInGroupoids p𝒳 p𝒴' p𝒴 f g h𝒳 h𝒴' h𝒴 hfc hgc) h𝒳
+        (CategoryTheory.TwoFibreProductOver.fst p𝒳 p𝒴' p𝒴 f g) CategoryTheory.TwoFibreProductOver.fst_comp_eq
         B.topology le_rfl).obj I) (fibreTerminalChart B S hS p𝒳 p𝒴' p𝒴 f g hz₀ (t := t)))
       (isIso_moduleSheafPushforwardEvaluation B S hS _ p𝒴' _ h𝒴' _ _ _ _
-        (isInitialStructuredArrowOfIsTerminal (TwoFibreProductOver.snd p𝒳 p𝒴' p𝒴 f g) hz₀ ht))
+        (isInitialStructuredArrowOfIsTerminal (CategoryTheory.TwoFibreProductOver.snd p𝒳 p𝒴' p𝒴 f g) hz₀ ht))
 
 /-- The underlying morphism of
 `AlgebraicGeometry.Stack.moduleSheafPushforwardEvaluationIsoOfTerminal`. -/
@@ -223,12 +225,12 @@ theorem moduleSheafPushforwardEvaluationIsoOfTerminal_hom
           ((fppfModuleDirectImageBaseChangeIso B S hS p𝒳 p𝒴' p𝒴 f g h𝒳 h𝒴' h𝒴 hfc hgc).hom.app
             I)).app (op z₀) ≫
         moduleSheafPushforwardEvaluation B S hS _ p𝒴'
-          (TwoFibreProductOver.isFiberedInGroupoids p𝒳 p𝒴' p𝒴 f g h𝒳 h𝒴' h𝒴 hfc hgc) h𝒴'
-          (TwoFibreProductOver.snd p𝒳 p𝒴' p𝒴 f g) TwoFibreProductOver.snd_comp_eq
+          (CategoryTheory.TwoFibreProductOver.isFiberedInGroupoids p𝒳 p𝒴' p𝒴 f g h𝒳 h𝒴' h𝒴 hfc hgc) h𝒴'
+          (CategoryTheory.TwoFibreProductOver.snd p𝒳 p𝒴' p𝒴 f g) CategoryTheory.TwoFibreProductOver.snd_comp_eq
           ((modulePullback.{u, u + 1, u, u + 1, u + 1, u} B S hS
-            (TwoFibreProductOver.structureFunctor p𝒳 p𝒴' p𝒴 f g) p𝒳
-            (TwoFibreProductOver.isFiberedInGroupoids p𝒳 p𝒴' p𝒴 f g h𝒳 h𝒴' h𝒴 hfc hgc) h𝒳
-            (TwoFibreProductOver.fst p𝒳 p𝒴' p𝒴 f g) TwoFibreProductOver.fst_comp_eq
+            (CategoryTheory.TwoFibreProductOver.structureFunctor p𝒳 p𝒴' p𝒴 f g) p𝒳
+            (CategoryTheory.TwoFibreProductOver.isFiberedInGroupoids p𝒳 p𝒴' p𝒴 f g h𝒳 h𝒴' h𝒴 hfc hgc) h𝒳
+            (CategoryTheory.TwoFibreProductOver.fst p𝒳 p𝒴' p𝒴 f g) CategoryTheory.TwoFibreProductOver.fst_comp_eq
             B.topology le_rfl).obj I) (fibreTerminalChart B S hS p𝒳 p𝒴' p𝒴 f g hz₀ (t := t)) :=
   rfl
 
@@ -271,24 +273,24 @@ theorem moduleSheafPushforwardEvaluationIsoOfTerminal_naturality
             I)).app (op z₀) ≫
         ((SheafOfModules.forget _ ⋙ PresheafOfModules.toPresheaf _).map
           ((moduleSheafPushforward.{u, u + 1, u, u, u + 1, u} B S hS _ p𝒴'
-            (TwoFibreProductOver.isFiberedInGroupoids p𝒳 p𝒴' p𝒴 f g h𝒳 h𝒴' h𝒴 hfc hgc) h𝒴'
-            (TwoFibreProductOver.snd p𝒳 p𝒴' p𝒴 f g) TwoFibreProductOver.snd_comp_eq
+            (CategoryTheory.TwoFibreProductOver.isFiberedInGroupoids p𝒳 p𝒴' p𝒴 f g h𝒳 h𝒴' h𝒴 hfc hgc) h𝒴'
+            (CategoryTheory.TwoFibreProductOver.snd p𝒳 p𝒴' p𝒴 f g) CategoryTheory.TwoFibreProductOver.snd_comp_eq
             B.topology le_rfl).map
             ((modulePullback.{u, u + 1, u, u + 1, u + 1, u} B S hS
-              (TwoFibreProductOver.structureFunctor p𝒳 p𝒴' p𝒴 f g) p𝒳
-              (TwoFibreProductOver.isFiberedInGroupoids p𝒳 p𝒴' p𝒴 f g h𝒳 h𝒴' h𝒴 hfc hgc) h𝒳
-              (TwoFibreProductOver.fst p𝒳 p𝒴' p𝒴 f g) TwoFibreProductOver.fst_comp_eq
+              (CategoryTheory.TwoFibreProductOver.structureFunctor p𝒳 p𝒴' p𝒴 f g) p𝒳
+              (CategoryTheory.TwoFibreProductOver.isFiberedInGroupoids p𝒳 p𝒴' p𝒴 f g h𝒳 h𝒴' h𝒴 hfc hgc) h𝒳
+              (CategoryTheory.TwoFibreProductOver.fst p𝒳 p𝒴' p𝒴 f g) CategoryTheory.TwoFibreProductOver.fst_comp_eq
               B.topology le_rfl).map φ))).app (op z₀) := by
     exact map_app_comp_comm (SheafOfModules.forget _ ⋙ PresheafOfModules.toPresheaf _)
       ((fppfModuleDirectImageBaseChangeIso B S hS p𝒳 p𝒴' p𝒴 f g h𝒳 h𝒴' h𝒴 hfc hgc).hom.naturality
         φ) (op z₀)
   have n₃ := moduleSheafPushforwardEvaluation_naturality B S hS _ p𝒴'
-    (TwoFibreProductOver.isFiberedInGroupoids p𝒳 p𝒴' p𝒴 f g h𝒳 h𝒴' h𝒴 hfc hgc) h𝒴'
-    (TwoFibreProductOver.snd p𝒳 p𝒴' p𝒴 f g) TwoFibreProductOver.snd_comp_eq
+    (CategoryTheory.TwoFibreProductOver.isFiberedInGroupoids p𝒳 p𝒴' p𝒴 f g h𝒳 h𝒴' h𝒴 hfc hgc) h𝒴'
+    (CategoryTheory.TwoFibreProductOver.snd p𝒳 p𝒴' p𝒴 f g) CategoryTheory.TwoFibreProductOver.snd_comp_eq
     ((modulePullback.{u, u + 1, u, u + 1, u + 1, u} B S hS
-        (TwoFibreProductOver.structureFunctor p𝒳 p𝒴' p𝒴 f g) p𝒳
-        (TwoFibreProductOver.isFiberedInGroupoids p𝒳 p𝒴' p𝒴 f g h𝒳 h𝒴' h𝒴 hfc hgc) h𝒳
-        (TwoFibreProductOver.fst p𝒳 p𝒴' p𝒴 f g) TwoFibreProductOver.fst_comp_eq
+        (CategoryTheory.TwoFibreProductOver.structureFunctor p𝒳 p𝒴' p𝒴 f g) p𝒳
+        (CategoryTheory.TwoFibreProductOver.isFiberedInGroupoids p𝒳 p𝒴' p𝒴 f g h𝒳 h𝒴' h𝒴 hfc hgc) h𝒳
+        (CategoryTheory.TwoFibreProductOver.fst p𝒳 p𝒴' p𝒴 f g) CategoryTheory.TwoFibreProductOver.fst_comp_eq
         B.topology le_rfl).map φ) (fibreTerminalChart B S hS p𝒳 p𝒴' p𝒴 f g hz₀ (t := t))
   rw [moduleSheafPushforwardEvaluationIsoOfTerminal_hom,
     moduleSheafPushforwardEvaluationIsoOfTerminal_hom]
@@ -298,24 +300,25 @@ end FibreEvaluation
 
 section ChartIso
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
-  {𝒴 : Type (u + 1)} [Category.{u} 𝒴] (q : 𝒴 ⥤ BigFppfOver B S hS) (hq : q.IsFiberedInGroupoids)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
+  {𝒴 : Type (u + 1)} [Category.{u} 𝒴] (q : 𝒴 ⥤ BigFppfOver B S hS) (hq : (CategoryTheory.Functor.IsFiberedInGroupoids q))
 
 /-- The functor `Sch/V ⥤ 𝒴` of the chosen cartesian lifts of an object `y` over `V` sends the
 terminal object `V = V` to an object isomorphic to `y`: the chosen lift lies over an identity. -/
 noncomputable def liftFunctorTerminalIso (y : 𝒴) :
-    (Functor.TwoYoneda.liftFunctor q hq (q.obj y) (Functor.Fiber.mk (a := y) rfl)).obj
+    (CategoryTheory.Functor.TwoYoneda.liftFunctor q hq (q.obj y) (Functor.Fiber.mk (a := y) rfl)).obj
         (Over.mk (𝟙 (q.obj y))) ≅ y :=
   haveI : q.IsFibered := hq.isFibered
   have hcart : q.IsStronglyCartesian (𝟙 (q.obj y))
-      ((Functor.TwoYoneda.chosenLift q hq (q.obj y) (Functor.Fiber.mk (a := y) rfl)
+      ((CategoryTheory.Functor.TwoYoneda.chosenLift q hq (q.obj y) (Functor.Fiber.mk (a := y) rfl)
         (Over.mk (𝟙 (q.obj y)))).φ : _ ⟶ y) :=
-    (Functor.TwoYoneda.chosenLift q hq (q.obj y) (Functor.Fiber.mk (a := y) rfl)
+    (CategoryTheory.Functor.TwoYoneda.chosenLift q hq (q.obj y) (Functor.Fiber.mk (a := y) rfl)
       (Over.mk (𝟙 (q.obj y)))).isStronglyCartesian
-  @asIso _ _ _ _ ((Functor.TwoYoneda.chosenLift q hq (q.obj y) (Functor.Fiber.mk (a := y) rfl)
+  @asIso _ _ _ _ ((CategoryTheory.Functor.TwoYoneda.chosenLift q hq (q.obj y) (Functor.Fiber.mk (a := y) rfl)
       (Over.mk (𝟙 (q.obj y)))).φ : _ ⟶ y)
     (@Functor.IsStronglyCartesian.isIso_of_base_isIso _ _ _ _ q _ _ _ _ (𝟙 (q.obj y)) _ hcart _)
 
 end ChartIso
 
 end AlgebraicGeometry.Stack
+end Stacks

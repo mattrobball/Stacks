@@ -44,6 +44,7 @@ isomorphisms `φₙ`; this file proves both.
 * [Stacks Project, Tag 0CX4](https://stacks.math.columbia.edu/tag/0CX4)
 -/
 
+namespace Stacks
 attribute [local instance]
   AlgebraicGeometry.Space.FlatSheafExistenceSituation.hasProduct_derivedSystem
 attribute [local instance] AlgebraicGeometry.Space.additive_shiftFunctor_spaceDerivedCategory
@@ -51,14 +52,15 @@ attribute [local instance] AlgebraicGeometry.Space.pretriangulated_spaceDerivedC
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Pretriangulated Opposite
-open AlgebraicGeometry.GrothendieckExistence (limitBase)
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.Pretriangulated Opposite
+open _root_.Stacks.AlgebraicGeometry.GrothendieckExistence (limitBase)
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 attribute [local instance] pointTopology
 
@@ -103,7 +105,7 @@ theorem modulePullback_map_homEquiv_symm_comp_of_comp_eq {X X' X'' : AlgebraicSp
   rw [← Iso.app_hom, ← Iso.inv_comp_eq, Iso.app_inv]
   apply ((modulePullbackAdjunction B S hS (t ≫ i')).homEquiv _ _).injective
   rw [Equiv.apply_symm_apply, ← hd]
-  have key := Adjunction.homEquiv_leftAdjointCompIso_inv_app
+  have key := CategoryTheory.Adjunction.homEquiv_leftAdjointCompIso_inv_app
     (modulePullbackAdjunction B S hS i') (modulePullbackAdjunction B S hS t)
     (modulePullbackAdjunction B S hS (t ≫ i')) (modulePushforwardCompIso B S hS t i')
     (((modulePullbackAdjunction B S hS i').homEquiv _ _).symm d'') φ.hom
@@ -349,3 +351,4 @@ end DerivedLimit
 end AlgebraicGeometry.Space
 
 end
+end Stacks

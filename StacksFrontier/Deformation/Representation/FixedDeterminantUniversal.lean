@@ -72,6 +72,7 @@ representation admits unramified twists, which already in rank one produce infin
 deformations, and the deformation ring is then not finite over `ℤ_[ℓ]`.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
 universe u v
@@ -186,3 +187,4 @@ end IsUniversalFixedDeterminantDeformation
 end Deformation
 
 end
+end Stacks

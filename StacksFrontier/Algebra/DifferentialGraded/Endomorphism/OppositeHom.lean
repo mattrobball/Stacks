@@ -34,6 +34,7 @@ separately.
 
 @[expose] public section
 
+namespace Stacks
 universe u
 
 namespace DifferentialGradedAlgebra
@@ -96,3 +97,4 @@ noncomputable def oppositeHom {B C : DifferentialGradedAlgebra R} (OB : Opposite
   simp [l, OB.map_d, OC.map_d, f.map_d]
 
 end DifferentialGradedAlgebra
+end Stacks

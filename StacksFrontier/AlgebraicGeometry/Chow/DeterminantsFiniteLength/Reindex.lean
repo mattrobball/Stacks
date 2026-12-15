@@ -23,9 +23,11 @@ module of the same length.
 
 @[expose] public section
 
+namespace Stacks
 noncomputable section
 
 namespace Module.FiniteLength
+open scoped _root_.Module
 
 universe u v
 
@@ -74,3 +76,4 @@ public lemma admissible_cast {R : Type u} {M : Type v} [CommRing R] [IsLocalRing
 end Module.FiniteLength
 
 end
+end Stacks

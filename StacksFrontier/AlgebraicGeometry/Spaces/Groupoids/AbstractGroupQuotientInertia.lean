@@ -97,9 +97,10 @@ is not equivalent to the inertia stack.
 * [Stacks Project, Tag 034I](https://stacks.math.columbia.edu/tag/034I)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory CategoryTheory.Limits Opposite
 
 namespace CategoryTheory
 
@@ -152,12 +153,13 @@ lemma constantSheafOfGroupsUnit_central [CommGroup G] [HasWeakSheafify J GrpCat.
 end CategoryTheory
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 universe t z w u
 
 section FixedScheme
 
-variable (S : Scheme.{u}) (G : Type w) [CommGroup G]
+variable (S : AlgebraicGeometry.Scheme.{u}) (G : Type w) [CommGroup G]
 
 /-- **Stacks 0374.** The fixed-point scheme `Y^g = {y ∈ Y | g(y) = y}` of the automorphism
 of `Y` attached to a group element `g`, as the fibre product
@@ -287,7 +289,7 @@ end FixedScheme
 
 section Points
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- The functor of points of a scheme over `S`, restricted to the big fppf site
 `(Sch/S)_fppf`: a scheme `Z` over `S` goes to the presheaf `V ↦ (V ⟶ Z)` of morphisms over
@@ -317,7 +319,7 @@ namespace AbstractGroupQuotientStack
 
 section MapTarget
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S} {G : Type w} [Group G]
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S} {G : Type w} [Group G]
   [HasWeakSheafify (BigFppfOver.topology B S hS) GrpCat.{w}]
   {X X' : (BigFppfOver B S hS)ᵒᵖ ⥤ Type z} {ρ : G →* Aut X} {ρ' : G →* Aut X'}
 
@@ -368,7 +370,7 @@ end MapTarget
 
 section Translation
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S} {G : Type w} [CommGroup G]
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S} {G : Type w} [CommGroup G]
   [HasWeakSheafify (BigFppfOver.topology B S hS) GrpCat.{w}]
   {X : (BigFppfOver B S hS)ᵒᵖ ⥤ Type z} {ρ : G →* Aut X}
   (A : AbstractGroupQuotientStack.{t} B S hS G X ρ)
@@ -377,7 +379,7 @@ variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S} {G : Type w}
 object of the site. -/
 @[simp]
 lemma totalSmul_fst {V : (BigFppfOver B S hS)ᵒᵖ}
-    (γ : (constantSheafOfGroups (BigFppfOver.topology B S hS) G).presheaf.obj V)
+    (γ : (CategoryTheory.constantSheafOfGroups (BigFppfOver.topology B S hS) G).presheaf.obj V)
     (p : A.Total V) : (A.totalSmul γ p).1 = p.1 := rfl
 
 /-- The identity section acts trivially on the total space of the torsor of `A`. -/
@@ -387,7 +389,7 @@ lemma totalSmul_one {V : (BigFppfOver B S hS)ᵒᵖ} (p : A.Total V) : A.totalSm
 /-- The action on the total space of the torsor of `A` is compatible with multiplication of
 sections: `(γ * δ) • p = γ • (δ • p)`. -/
 lemma totalSmul_mul {V : (BigFppfOver B S hS)ᵒᵖ}
-    (γ δ : (constantSheafOfGroups (BigFppfOver.topology B S hS) G).presheaf.obj V)
+    (γ δ : (CategoryTheory.constantSheafOfGroups (BigFppfOver.topology B S hS) G).presheaf.obj V)
     (p : A.Total V) : A.totalSmul (γ * δ) p = A.totalSmul γ (A.totalSmul δ p) :=
   congrArg (fun s => (⟨p.1, s⟩ : A.Total V))
     (A.torsor.mul_act (op (Over.mk p.1)) γ δ p.2)
@@ -395,10 +397,10 @@ lemma totalSmul_mul {V : (BigFppfOver B S hS)ᵒᵖ}
 /-- The action on the total space of the torsor of `A` commutes with restriction along
 `h : V ⟶ W`, the section `γ` being restricted along `h` as well. -/
 lemma totalMap_totalSmul {V W : (BigFppfOver B S hS)ᵒᵖ} (h : V ⟶ W)
-    (γ : (constantSheafOfGroups (BigFppfOver.topology B S hS) G).presheaf.obj V)
+    (γ : (CategoryTheory.constantSheafOfGroups (BigFppfOver.topology B S hS) G).presheaf.obj V)
     (p : A.Total V) :
     A.totalMap h (A.totalSmul γ p) =
-      A.totalSmul ((constantSheafOfGroups (BigFppfOver.topology B S hS) G).presheaf.map h γ)
+      A.totalSmul ((CategoryTheory.constantSheafOfGroups (BigFppfOver.topology B S hS) G).presheaf.map h γ)
         (A.totalMap h p) :=
   congrArg (fun s => (⟨h.unop ≫ p.1, s⟩ : A.Total W))
     (A.torsor.naturality (Over.homMk h.unop :
@@ -407,7 +409,7 @@ lemma totalMap_totalSmul {V W : (BigFppfOver B S hS)ᵒᵖ} (h : V ⟶ W)
 /-- Multiplication by `g ∈ G` on the torsor of an object of `[[X/G]]`, read on total
 spaces. -/
 def translationMap (g : G) (V : (BigFppfOver B S hS)ᵒᵖ) (p : A.Total V) : A.Total V :=
-  A.totalSmul (constantSheafOfGroupsUnit (BigFppfOver.topology B S hS) G V g) p
+  A.totalSmul (CategoryTheory.constantSheafOfGroupsUnit (BigFppfOver.topology B S hS) G V g) p
 
 /-- Multiplication by `g` on the total space of the torsor of `A` lies over the same object
 of the site. -/
@@ -447,10 +449,10 @@ def translationHom (g : G)
   map := A.translationMap g
   map_naturality := fun {V W} h p => by
     rw [translationMap, translationMap, totalMap_totalSmul,
-      constantSheafOfGroupsUnit_naturality]
+      CategoryTheory.constantSheafOfGroupsUnit_naturality]
   map_equivariant := fun V γ p => by
     rw [translationMap, translationMap, ← totalSmul_mul, ← totalSmul_mul,
-      constantSheafOfGroupsUnit_central]
+      CategoryTheory.constantSheafOfGroupsUnit_central]
   bijOn_map := fun V c => by
     refine ⟨fun p hp => ?_, fun p _ q _ hpq => ?_, fun q hq => ?_⟩
     · change (A.translationMap g V p).1 = c ≫ 𝟙 A.base
@@ -528,7 +530,7 @@ section Inertia
 
 open AbstractGroupQuotientStack
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S) (G : Type w) [CommGroup G]
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S) (G : Type w) [CommGroup G]
   [HasWeakSheafify (BigFppfOver.topology B S hS) GrpCat.{w}] (Y : Over S) (a : G →* Aut Y)
 
 /-- The quotient `[Y/G]` of a scheme over `S` by an abstract group action, as the quotient of
@@ -615,7 +617,7 @@ automorphism given by multiplication by `g` on `P`. -/
 @[stacks 0374 "the g-th summand of the morphism to the inertia stack"]
 def fixedQuotientToInertia (g : G) :
     fixedSchemeQuotient.{t} B S hS G Y a g ⥤
-      AbsoluteInertia (schemeQuotientProjection.{t} B S hS G Y a) where
+      CategoryTheory.AbsoluteInertia (schemeQuotientProjection.{t} B S hS G Y a) where
   obj A :=
     { obj := (fixedSchemeQuotientToQuotient.{t} B S hS G Y a g).obj A
       auto := translation g (totalToTarget_fixed.{t} B S hS G Y a g A)
@@ -628,14 +630,14 @@ def fixedQuotientToInertia (g : G) :
         funext V p
         change A'.translationMap g V (f.map V p) = f.map V (A.translationMap g V p)
         exact (f.map_equivariant V _ p).symm) }
-  map_id _ := RelativeInertiaHom.ext (by simp)
-  map_comp _ _ := RelativeInertiaHom.ext (by simp)
+  map_id _ := CategoryTheory.RelativeInertiaHom.ext (by simp)
+  map_comp _ _ := CategoryTheory.RelativeInertiaHom.ext (by simp)
 
 end Inertia
 
 namespace AbstractGroupQuotientStack
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S) (G : Type w) [CommGroup G]
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S) (G : Type w) [CommGroup G]
   [HasWeakSheafify (BigFppfOver.topology B S hS) GrpCat.{w}] (Y : Over S) (a : G →* Aut Y)
 
 /-- **Stacks 0374.** The morphism `∐_{g ∈ G} [Y^g/G] → I_{[Y/G]}` of the source, assembled
@@ -644,8 +646,8 @@ from its summands. On `T`-points it is the source's recipe: a `G`-torsor `P → 
 @[stacks 0374 "the morphism from the disjoint union of the [X^g/G] to the inertia stack"]
 def inertiaComparison :
     (Σ g : G, fixedSchemeQuotient.{t} B S hS G Y a g) ⥤
-      AbsoluteInertia (schemeQuotientProjection.{t} B S hS G Y a) :=
-  Sigma.desc (fixedQuotientToInertia.{t} B S hS G Y a)
+      CategoryTheory.AbsoluteInertia (schemeQuotientProjection.{t} B S hS G Y a) :=
+  CategoryTheory.Sigma.desc (fixedQuotientToInertia.{t} B S hS G Y a)
 
 /-- The `g`-th summand of the comparison morphism is the functor
 `[Y^g/G] ⥤ I_{[Y/G]}` of `AlgebraicGeometry.fixedQuotientToInertia`. -/
@@ -661,7 +663,7 @@ automorphism `α` changes the object of the site attached to a triple. -/
 @[stacks 0374 "the comparison is a morphism over the big fppf site"]
 lemma inertiaComparison_comp_struct (g : G) :
     Sigma.incl g ⋙ inertiaComparison.{t} B S hS G Y a ⋙
-        relativeInertiaStruct (schemeQuotientProjection.{t} B S hS G Y a)
+        CategoryTheory.relativeInertiaStruct (schemeQuotientProjection.{t} B S hS G Y a)
           (schemeQuotientProjection.{t} B S hS G Y a) =
       schemeQuotientProjection.{t} B S hS G (fixedScheme S G Y a g)
         (fixedSchemeAut Y a g) :=
@@ -672,3 +674,4 @@ end AbstractGroupQuotientStack
 end AlgebraicGeometry
 
 end
+end Stacks

@@ -101,7 +101,7 @@ sections of `ℐᵏ` are pinned down, is its image under the ring map of `f : X 
 which is how the inverse image of a section of `Ĩᵏ` is computed. At `⊤` the restriction in
 `baseRingToSections` is along the identity. -/
 public theorem ringSectionToGamma_baseRingToSections_top (a : A) :
-    ringSectionToGamma (baseRingToSections A X (op (⊤ : X.left.Opens)) a) =
+    ringSectionToGamma (AlgebraicGeometry.baseRingToSections A X (op (⊤ : X.left.Opens)) a) =
       (X.hom.app (⊤ : (Spec (.of A)).Opens)) (specTopEquiv a) := by
   have h1 : (TopologicalSpace.Opens.leTop (⊤ : X.left.Opens)).op =
       𝟙 (op (⊤ : X.left.Opens)) := rfl
@@ -119,7 +119,7 @@ private theorem psi_app_unit_gen {K : X.left.IdealSheafData}
     (hK : K = (specIdealSheaf I).comap X.hom) (k : ℕ) (b : ↥(reesGrading I k))
     (σ : (reesPiece K (k : ℤ)).val.obj (op (⊤ : X.left.Opens)))
     (hσ : reesPieceAmbient K (k : ℤ) ⊤ σ =
-      ringSectionToGamma (baseRingToSections A X (op ⊤) (reesElt I b))) :
+      ringSectionToGamma (AlgebraicGeometry.baseRingToSections A X (op ⊤) (reesElt I b))) :
     (hK ▸ reesComapPullbackHom X.hom (specIdealSheaf I) :
         (algebraPullback X.hom).obj (specReesAlgebraSheaf I) ⟶
           reesAlgebraSheaf K).right.hom.app (op ⊤)

@@ -99,9 +99,10 @@ the absolute form while the over-`𝒞` form in
 * [Stacks Project, Tag 0040](https://stacks.math.columbia.edu/tag/0040)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 namespace CategoryTheory.TwoFibreProductOver
 
@@ -518,7 +519,7 @@ noncomputable def counitFstIso (e : DiagonalBaseChange hh hs) :
     (by
       change (snd p𝒳 p𝒱 p𝒴 h s).map (𝟙 e.x.x) ≫ e.x.iso.hom
         = 𝟙 ((snd p𝒳 p𝒱 p𝒴 h s).obj e.x.x) ≫ (snd p𝒳 p𝒱 p𝒴 h s).map (theta hh hs e).hom
-      simp only [Functor.map_id, Category.id_comp]
+      simp only [CategoryTheory.Functor.map_id, Category.id_comp]
       rfl)
 
 /-- The `𝒳`-component of the counit is an identity. -/
@@ -598,11 +599,11 @@ Only `Nonempty` is asserted, as in
 `StacksRepresentableCFG.nonempty_equivalenceOver_of_isEquivalence`, because the quasi-inverse over
 `𝒞` is produced by a choice inside an existential. -/
 theorem nonempty_equivalenceOver_diagonalBaseChange
-    (h₁ : (structureFunctor p𝒳 p𝒱 p𝒴 h s).IsFiberedInGroupoids)
-    (h₂ : (structureFunctor
+    (h₁ : (Functor.IsFiberedInGroupoids (structureFunctor p𝒳 p𝒱 p𝒴 h s)))
+    (h₂ : (Functor.IsFiberedInGroupoids (structureFunctor
       (structureFunctor (structureFunctor p𝒳 p𝒱 p𝒴 h s) (structureFunctor p𝒳 p𝒱 p𝒴 h s) p𝒱
         (snd p𝒳 p𝒱 p𝒴 h s) (snd p𝒳 p𝒱 p𝒴 h s))
-      p𝒳 (structureFunctor p𝒳 p𝒳 p𝒴 h h) (mapDiag hs) (diagonal hh)).IsFiberedInGroupoids) :
+      p𝒳 (structureFunctor p𝒳 p𝒳 p𝒴 h h) (mapDiag hs) (diagonal hh)))) :
     Nonempty (StacksRepresentableCFG.EquivalenceOver (structureFunctor p𝒳 p𝒱 p𝒴 h s)
       (structureFunctor
         (structureFunctor (structureFunctor p𝒳 p𝒱 p𝒴 h s) (structureFunctor p𝒳 p𝒱 p𝒴 h s) p𝒱
@@ -618,3 +619,4 @@ end BaseChange
 end CategoryTheory.TwoFibreProductOver
 
 end
+end Stacks

@@ -32,16 +32,18 @@ For the conormal algebra `𝒞_{Z/X,*} = k^*(⨁ 𝓘ⁿ)` of Stacks 09RN this s
 * [Stacks Project, Tag 0FQX](https://stacks.math.columbia.edu/tag/0FQX)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory Opposite
+open _root_.CategoryTheory Opposite
 open Stacks.Sheaves.GradedAlgebraPullback (toposPullbackGradedAlgebra)
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {X Z : AlgebraicSpaces B S hS}
 
 /-- **The chart projection of the direct image is natural in the sheaf of sets**, read on a
@@ -76,3 +78,4 @@ theorem modulePullbackChartSection_mul (k : Z ⟶ X)
 end AlgebraicGeometry.Space
 
 end
+end Stacks

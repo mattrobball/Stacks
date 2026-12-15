@@ -50,13 +50,15 @@ faithful.
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.BigEtaleSpaceSite
+open scoped _root_.AlgebraicGeometry
 
-variable {S : Scheme.{u}} (E : BigEtaleSpaceSite S)
+variable {S : AlgebraicGeometry.Scheme.{u}} (E : BigEtaleSpaceSite S)
 
 /-- **The unit `𝓕 ⟶ π_{X,*}π_X^*𝓕` is an isomorphism** for every `𝒪_X`-module `𝓕` on the
 spaces-étale site of `X`: the inclusion of the spaces-étale site into the big étale site is
@@ -132,7 +134,7 @@ private theorem isIso_siteTransitionPullback_app_unit_of_eq
       SheafOfModules.unit (Stacks.SheafOfModules.Tensor.ringSheaf (J := Y'.J) Y'.O))
     (hB : (SheafOfModules.pushforward.{u} ψ).obj (SheafOfModules.unit R) =
       SheafOfModules.unit (Stacks.SheafOfModules.Tensor.ringSheaf (J := X'.J) X'.O))
-    (hβ : (Sheaf.moduleSheafFunctor (Stacks.SheafOfModules.Tensor.ringSheaf (J := Y'.J) Y'.O)).map
+    (hβ : (CategoryTheory.Sheaf.moduleSheafFunctor (Stacks.SheafOfModules.Tensor.ringSheaf (J := Y'.J) Y'.O)).map
         ((φ.siteTransition R τ ψ ψ' hτ).app (SheafOfModules.unit R)) ≍
       (sheafCompose Y'.J (forget RingCat.{u})).map φ.toRingedToposSiteHom.fSharpRing) :
     IsIso ((φ.siteTransitionPullback R τ ψ ψ' hτ).app (SheafOfModules.unit R)) := by
@@ -154,7 +156,7 @@ theorem isIso_siteTransitionPullback_app_unit :
 quasi-coherent `𝒪_X`-module `𝓕`: `π_X^*𝓕` is globally presented over the objects of a covering of
 every object of `X_{spaces,étale}` (Stacks 0D7M). -/
 theorem isIso_siteTransitionPullback_app_pullback
-    (F : SheafOfModules.{u + 1} (spacesEtaleRingSheaf E X)) [hF : F.IsQuasicoherentOnSite] :
+    (F : SheafOfModules.{u + 1} (spacesEtaleRingSheaf E X)) [hF : (Stacks.SheafOfModules.IsQuasicoherentOnSite F)] :
     IsIso (((Space.spacesEtaleRingedSiteHom E.fppfSite S E.fppf_mem g).siteTransitionPullback
       (bigEtaleRingSheaf E X) (inclusionTransition E g) (inclusionFunctorSharp E g)
       (restrictSharp E X) (ringCompatible_inclusionTransition E g)).app
@@ -175,7 +177,7 @@ of `π_X^*𝓕` to the spaces-étale site of `Y` along the inclusion `i_g` of St
 image of `𝓕` along `g_{small}`. It is the unit `𝓕 ≅ π_{X,*}π_X^*𝓕` followed by the transition
 `g_{small}^*(π_{X,*}π_X^*𝓕) ≅ i_g^*(π_X^*𝓕)`. -/
 def pullbackTopos_iso_restriction_pullbackTopos
-    (F : SheafOfModules.{u + 1} (spacesEtaleRingSheaf E X)) [F.IsQuasicoherentOnSite] :
+    (F : SheafOfModules.{u + 1} (spacesEtaleRingSheaf E X)) [(Stacks.SheafOfModules.IsQuasicoherentOnSite F)] :
     (smallEtaleRingedSiteHom E g).pullbackTopos.obj F ≅
       (SheafOfModules.pushforward.{u + 1} (inclusionFunctorSharp E g)).obj
         ((spacesEtaleRestrictionRingedSiteHom E X).toRingedToposSiteHom.pullbackTopos.obj F) :=
@@ -200,8 +202,9 @@ def pullbackTopos_iso_restriction_pullbackTopos
 end AlgebraicGeometry.BigEtaleSpaceSite
 
 namespace AlgebraicGeometry.BigEtaleSpaceSite
+open scoped _root_.AlgebraicGeometry
 
-variable {S : Scheme.{u}} (E : BigEtaleSpaceSite S) {X Y Z : E.Spaces} (h : Z ⟶ Y) (f : Y ⟶ X)
+variable {S : AlgebraicGeometry.Scheme.{u}} (E : BigEtaleSpaceSite S) {X Y Z : E.Spaces} (h : Z ⟶ Y) (f : Y ⟶ X)
 
 /-- The projections `V ×_Y Z ⟶ V`, for `h : Z ⟶ Y` and `f : Y ⟶ X`, as a transformation from base
 change along `h` followed by the inclusion `i_{h ≫ f}` to the inclusion `i_f` of Stacks 0DF2. -/
@@ -238,7 +241,7 @@ quasi-coherent `𝒪_X`-module `𝓕`: over the base changes to `Y` of the objec
 `X_{spaces,étale}` on which `𝓕` is globally presented, `π_X^*𝓕` restricted along `i_f` is globally
 presented (Stacks 0D7M). -/
 theorem isIso_inclusionFunctorTransitionPullback_app_pullback
-    (F : SheafOfModules.{u + 1} (spacesEtaleRingSheaf E X)) [hF : F.IsQuasicoherentOnSite] :
+    (F : SheafOfModules.{u + 1} (spacesEtaleRingSheaf E X)) [hF : (Stacks.SheafOfModules.IsQuasicoherentOnSite F)] :
     IsIso (((Space.spacesEtaleRingedSiteHom E.fppfSite S E.fppf_mem h).siteTransitionPullback
       (bigEtaleRingSheaf E X) (inclusionFunctorTransition E h f) (inclusionFunctorSharp E (h ≫ f))
       (inclusionFunctorSharp E f) (ringCompatible_inclusionFunctorTransition E h f)).app
@@ -251,9 +254,9 @@ theorem isIso_inclusionFunctorTransitionPullback_app_pullback
     (Space.spacesEtaleRingedSiteHom E.fppfSite S E.fppf_mem f).u
     (Space.SpacesEtale.topology E.fppfSite S E.fppf_mem X)
     (Space.SpacesEtale.topology E.fppfSite S E.fppf_mem Y)
-  have hcov := GrothendieckTopology.coversTop_obj_subtype
+  have hcov := CategoryTheory.GrothendieckTopology.coversTop_obj_subtype
     (Space.spacesEtaleRingedSiteHom E.fppfSite S E.fppf_mem f).u _ _ hTop
-    (fun V ↦ (F.over V).HasGlobalPresentation) (fun U ↦ by
+    (fun V ↦ (Stacks.SheafOfModules.HasGlobalPresentation (F.over V))) (fun U ↦ by
       obtain ⟨I, V, φ, hφ, hpres⟩ := hF.locally_hasGlobalPresentation U
       exact ⟨Presieve.ofArrows V φ, hφ, fun W a ⟨i⟩ ↦ hpres i⟩)
   refine (Space.spacesEtaleRingedSiteHom E.fppfSite S E.fppf_mem
@@ -268,3 +271,4 @@ theorem isIso_inclusionFunctorTransitionPullback_app_pullback
     (hasGlobalPresentation_over_pullback E X F V hV)
 
 end AlgebraicGeometry.BigEtaleSpaceSite
+end Stacks

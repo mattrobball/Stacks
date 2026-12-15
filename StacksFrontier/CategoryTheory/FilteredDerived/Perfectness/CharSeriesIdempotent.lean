@@ -35,10 +35,11 @@ determinant half of the reduction of Tag 03UZ to local coefficient rings.
 * [Stacks Project, Tag 03UZ](https://stacks.math.columbia.edu/tag/03UZ)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
-open scoped TensorProduct ZeroObject
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
+open scoped _root_.TensorProduct ZeroObject
 
 universe w u v
 
@@ -354,3 +355,4 @@ end Derived
 end CategoryTheory.FilteredDerived
 
 end
+end Stacks

@@ -71,11 +71,13 @@ has eventually proper stage morphisms".
 * [Stacks Project, Tag 0CNV](https://stacks.math.columbia.edu/tag/0CNV)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory CategoryTheory.Limits Opposite
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 universe v u
 
@@ -87,14 +89,14 @@ and compatible with `f : X ⟶ Y`. Then `f` is induced by a morphism of the two 
 scheme-theoretic images every one of whose stage morphisms is proper. -/
 theorem exists_morphismAt_isProper_of_isProper_model {I : Type v} [Preorder I] [Nonempty I]
     [IsDirected I (· ≤ ·)] (D : LimitNoetherianSituation.{v, u} I)
-    {X Y : Scheme.{u}} {pX : X ⟶ D.limitScheme} {pY : Y ⟶ D.limitScheme}
+    {X Y : AlgebraicGeometry.Scheme.{u}} {pX : X ⟶ D.limitScheme} {pY : Y ⟶ D.limitScheme}
     (f : X ⟶ Y) (hf : f ≫ pY = pX)
     (GX : GoodDiagram D pX) (GY : GoodDiagram D pY)
-    (hi : GX.index = GY.index) (m : GX.W ⟶ GY.W) [IsProper m]
+    (hi : GX.index = GY.index) (m : GX.W ⟶ GY.W) [AlgebraicGeometry.IsProper m]
     (hm : m ≫ GY.modelMap = GX.modelMap ≫ D.system.map (eqToHom (congrArg op hi)))
     (ht : GX.toModel ≫ m = f ≫ GY.toModel) :
     ∃ (i : I) (hx : GX.index ≤ i) (hy : GY.index ≤ i)
-      (F : MorphismAt D f GX GY i hx hy), ∀ j, IsProper (F.maps.app j) := by
+      (F : MorphismAt D f GX GY i hx hy), ∀ j, AlgebraicGeometry.IsProper (F.maps.app j) := by
   rcases GX with ⟨ix, WX, mx, tx, cx, lx, qx, ex⟩
   rcases GY with ⟨iy, WY, my, ty, cy, ly, qy, ey⟩
   dsimp at hi hm ht m
@@ -110,9 +112,9 @@ theorem exists_morphismAt_isProper_of_isProper_model {I : Type v} [Preorder I] [
     (pullback.lift_fst _ _ _).trans (Category.comp_id _)
   have bs (j : Over (op ix)) : b j ≫ pullback.snd _ _ = pullback.snd _ _ ≫ m :=
     pullback.lift_snd _ _ _
-  have hb (j : Over (op ix)) : IsProper (b j) :=
-    MorphismProperty.pullbackMap (P := @IsProper)
-      (inferInstance : IsProper (𝟙 _)) (inferInstance : IsProper m) (by simp) hm.symm
+  have hb (j : Over (op ix)) : AlgebraicGeometry.IsProper (b j) :=
+    MorphismProperty.pullbackMap (P := @AlgebraicGeometry.IsProper)
+      (inferInstance : AlgebraicGeometry.IsProper (𝟙 _)) (inferInstance : AlgebraicGeometry.IsProper m) (by simp) hm.symm
   -- the two stage maps and `f` fit into a square over `b j`
   have hc (j : Over (op ix)) :
       GoodDiagram.stageMap GX j ≫ b j = f ≫ GoodDiagram.stageMap GY j := by
@@ -180,3 +182,4 @@ end LimitNoetherianSituation
 end AlgebraicGeometry
 
 end
+end Stacks

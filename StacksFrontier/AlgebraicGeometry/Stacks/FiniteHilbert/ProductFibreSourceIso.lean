@@ -83,22 +83,24 @@ under `F` of the morphism of `𝒳`, which lies over the cover component because
 * [Stacks Project, Tag 05YH](https://stacks.math.columbia.edu/tag/05YH)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 open CategoryTheory.TwoFibreProductOver.DiagonalFibre
 
 universe u w v₂ u₂
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 attribute [local implicit_reducible] BasedCategory.ofFunctor absoluteHilbertTargetProduct
   absoluteHilbertTargetProductProjection finiteHilbertCategory absoluteHilbertCategory
   absoluteHilbertProjection finiteHilbertProjection productCoverFunctor
   CategoryTheory.Over.iteratedSliceBackward
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S} {d : ℕ}
-  {𝒳 𝒴 : StackInGroupoids.{w, u, v₂, u + 1, u₂} (BigFppfOver B S hS)
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S} {d : ℕ}
+  {𝒳 𝒴 : CategoryTheory.StackInGroupoids.{w, u, v₂, u + 1, u₂} (BigFppfOver B S hS)
     (BigFppfOver.topology B S hS)}
   {F : 𝒳.toBasedCategory ⥤ᵇ 𝒴.toBasedCategory}
 
@@ -186,7 +188,7 @@ transition morphisms of the family of chosen restrictions. -/
 theorem coverSourceArrow_naturality {A A' : Over P.Z.left} (h : A ⟶ A') :
     (coverSourceSlice (F := F) P).map h ≫ coverSourceArrow (F := F) P A' =
       coverSourceArrow (F := F) P A :=
-  Functor.pullbackFiberMap_fac 𝒴.toBasedCategory.p _ ((Over.iteratedSliceBackward P.Z).map h)
+  CategoryTheory.Functor.pullbackFiberMap_fac 𝒴.toBasedCategory.p _ ((Over.iteratedSliceBackward P.Z).map h)
 
 /-- **The image under `F` of the object of `𝒳` carried by a member of the universal family is
 the chosen restriction of `F x` to the corresponding member of the family of covers**: both are
@@ -266,7 +268,7 @@ noncomputable def productFamilySourceNatIso :
     have hr : 𝒴.toBasedCategory.p.IsHomLift
         ((Over.map P.Z.hom).map ((productFamilyCover P y hy).map f))
         ((coverSourceSlice (F := F) P).map ((productFamilyCover P y hy).map f)) :=
-      Functor.isHomLift_map_of_comp_eq (Functor.backward_pullbackSliceFunctor_comp
+      CategoryTheory.Functor.isHomLift_map_of_comp_eq (CategoryTheory.Functor.backward_pullbackSliceFunctor_comp
         𝒴.toBasedCategory.p P.Z (Functor.Fiber.mk
           (AbsoluteHilbert.Object.obj_map_over (𝒴 := 𝒴) (F := F) P))) _ _
     have haa := ((productFamily P y hy).map f).a.a_over
@@ -324,7 +326,7 @@ theorem productFamilyCoverTargetSlice_comp :
     (productFamilyCover P y hy ⋙ coverTargetSlice P yZ hyZ) ⋙ 𝒴.toBasedCategory.p =
       productFamilyCover P y hy ⋙ Over.map P.Z.hom := by
   rw [CategoryTheory.Functor.assoc,
-    Functor.backward_pullbackSliceFunctor_comp 𝒴.toBasedCategory.p P.Z (Functor.Fiber.mk hyZ)]
+    CategoryTheory.Functor.backward_pullbackSliceFunctor_comp 𝒴.toBasedCategory.p P.Z (Functor.Fiber.mk hyZ)]
 
 /-- The family of chosen restrictions of `F x` along the family of covers is a 1-morphism over
 the big fppf site. -/
@@ -332,7 +334,7 @@ theorem productFamilyCoverSourceSlice_comp :
     (productFamilyCover P y hy ⋙ coverSourceSlice (F := F) P) ⋙ 𝒴.toBasedCategory.p =
       productFamilyCover P y hy ⋙ Over.map P.Z.hom := by
   rw [CategoryTheory.Functor.assoc,
-    Functor.backward_pullbackSliceFunctor_comp 𝒴.toBasedCategory.p P.Z
+    CategoryTheory.Functor.backward_pullbackSliceFunctor_comp 𝒴.toBasedCategory.p P.Z
       (Functor.Fiber.mk (AbsoluteHilbert.Object.obj_map_over (𝒴 := 𝒴) (F := F) P))]
 
 /-- **The fibre presheaf of Stacks 05YH in its cleavage-free shape**: the presheaf on the big
@@ -403,7 +405,7 @@ abbrev FibreIsVertHomSourceElements [𝒴.toBasedCategory.p.IsFibered] : Prop :=
     𝒴.toBasedCategory.p.IsHomLift P.q φ →
     ∀ hyZ : 𝒴.toBasedCategory.p.obj yZ = P.Z,
       Nonempty (StacksRepresentableCFG.EquivalenceOver
-        (TwoFibreProductOver.fst (Over.map P.U.hom)
+        (CategoryTheory.TwoFibreProductOver.fst (Over.map P.U.hom)
           (finiteHilbertCategory (B := B) (S := S) (hS := hS) (𝒳 := 𝒳) (𝒴 := 𝒴) (F := F)
             (d := d)).p
           (absoluteHilbertTargetProduct (B := B) (S := S) (hS := hS) (d := d) (𝒳 := 𝒳)
@@ -411,7 +413,7 @@ abbrev FibreIsVertHomSourceElements [𝒴.toBasedCategory.p.IsFibered] : Prop :=
           (productFamily P y hy)
           (forgetToProduct (B := B) (S := S) (hS := hS) (d := d) (𝒳 := 𝒳) (𝒴 := 𝒴)
             (F := F)).toFunctor)
-        (presheafOfCategories
+        (CategoryTheory.presheafOfCategories
           (productFibrePresheafSource (F := F) P y hy yZ hyZ ⋙ typeToCat)).p)
 
 /-- **The cleavage-free form of the remaining statement implies the form stated with the Isom
@@ -423,7 +425,7 @@ theorem fibreIsVertHomElements_of_source [𝒴.toBasedCategory.p.IsFibered]
     FibreIsVertHomElements B S hS d 𝒳 𝒴 F := by
   intro P y hy yZ φ hφ hyZ
   exact ⟨(h P y hy yZ φ hφ hyZ).some.trans
-    (PresheafOfCategories.equivalenceOverOfIso
+    (CategoryTheory.PresheafOfCategories.equivalenceOverOfIso
       (productFibrePresheafSourceIso (F := F) P y hy yZ hyZ))⟩
 
 /-- **The fibre identification of Stacks 05YH follows from the cleavage-free statement about
@@ -447,3 +449,4 @@ theorem fibres_absoluteHilbertTargetProduct_forgetToProduct_of_fibreIsVertHomSou
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

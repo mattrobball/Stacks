@@ -43,9 +43,10 @@ modules preserves colimits.
 * [Stacks Project, Tag 05NA](https://stacks.math.columbia.edu/tag/05NA)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u v r m t ku kv
 
@@ -67,16 +68,17 @@ noncomputable def isColimit_cofan_ulift {D : Type u} [Category.{v} D] {I : Type*
 end CategoryTheory.Limits
 
 namespace ModuleCat
+open scoped _root_.ModuleCat
 
 /-- **Raising the universe of a module preserves colimits.** -/
 theorem preservesColimitsOfSize_uliftFunctor (A : Type r) [Ring A] :
-    PreservesColimitsOfSize.{max r m, max r m} (uliftFunctor.{t, max r m} A) :=
-  let e : uliftFunctor.{t, max r m} A ⋙
+    PreservesColimitsOfSize.{max r m, max r m} (ModuleCat.uliftFunctor.{t, max r m} A) :=
+  let e : ModuleCat.uliftFunctor.{t, max r m} A ⋙
         forget₂ (ModuleCat.{max r m t} A) AddCommGrpCat.{max r m t} ≅
       forget₂ (ModuleCat.{max r m} A) AddCommGrpCat.{max r m} ⋙
         AddCommGrpCat.uliftFunctor.{t, max r m} := Iso.refl _
   let _hp : PreservesColimitsOfSize.{max r m, max r m}
-      (uliftFunctor.{t, max r m} A ⋙
+      (ModuleCat.uliftFunctor.{t, max r m} A ⋙
         forget₂ (ModuleCat.{max r m t} A) AddCommGrpCat.{max r m t}) :=
     preservesColimits_of_natIso e.symm
   let _hr : ReflectsColimitsOfSize.{max r m, max r m}
@@ -88,6 +90,7 @@ theorem preservesColimitsOfSize_uliftFunctor (A : Type r) [Ring A] :
 end ModuleCat
 
 namespace PresheafOfModules
+open scoped _root_.PresheafOfModules
 
 variable {C : Type u} [Category.{v} C] {R₀ : Cᵒᵖ ⥤ RingCat.{r}}
 
@@ -96,12 +99,12 @@ sectionwise. -/
 private theorem preservesColimitsOfShape_ulift_of_forall {K : Type ku} [Category.{kv} K]
     [HasColimitsOfShape K (PresheafOfModules.{max r m} R₀)]
     (h : ∀ X, PreservesColimitsOfShape K
-      (evaluation.{max r m, v, u, r} R₀ X ⋙ ModuleCat.uliftFunctor.{t, max r m} (R₀.obj X))) :
+      (_root_.PresheafOfModules.evaluation.{max r m, v, u, r} R₀ X ⋙ ModuleCat.uliftFunctor.{t, max r m} (R₀.obj X))) :
     PreservesColimitsOfShape K (ulift.{t, max r m, v, u, r} (R₀ := R₀)) where
   preservesColimit := fun {F} ↦ by
     refine preservesColimit_of_preserves_colimit_cocone (colimit.isColimit F) ?_
-    refine evaluationJointlyReflectsColimits _ _ (fun X ↦ ?_)
-    exact isColimitOfPreserves (evaluation.{max r m, v, u, r} R₀ X ⋙
+    refine _root_.PresheafOfModules.evaluationJointlyReflectsColimits _ _ (fun X ↦ ?_)
+    exact isColimitOfPreserves (_root_.PresheafOfModules.evaluation.{max r m, v, u, r} R₀ X ⋙
       ModuleCat.uliftFunctor.{t, max r m} (R₀.obj X)) (colimit.isColimit F)
 
 /-- **Raising the universe of the sections of a presheaf of modules preserves colimits** over
@@ -124,6 +127,7 @@ theorem preservesFiniteColimits_ulift :
 end PresheafOfModules
 
 namespace SheafOfModules
+open scoped _root_.SheafOfModules
 
 variable {C : Type u} [Category.{v} C] {J : GrothendieckTopology C} {R : Sheaf J RingCat.{r}}
 
@@ -146,6 +150,7 @@ instance preservesZeroMorphisms_uliftForPresentationFunctor :
 end SheafOfModules
 
 namespace PresheafOfModules
+open scoped _root_.PresheafOfModules
 
 variable {C : Type u} [Category.{v} C] {J : GrothendieckTopology C}
   {R : Sheaf J RingCat.{r}}
@@ -165,46 +170,46 @@ presheaf. -/
 theorem uliftSheafificationUnit_naturality {M N : PresheafOfModules.{m} R₀} (φ : M ⟶ N) :
     ulift.{t}.map φ ≫ uliftSheafificationUnit.{u, v, r, m, t} α N =
       uliftSheafificationUnit.{u, v, r, m, t} α M ≫
-        (SheafOfModules.forget R ⋙ restrictScalars α).map
+        (SheafOfModules.forget R ⋙ _root_.PresheafOfModules.restrictScalars α).map
           (SheafOfModules.uliftForPresentationFunctor.{u, v, r, m, t}.map
-            ((sheafification.{m} α).map φ)) :=
-  Eq.trans (Eq.symm (ulift.{t}.map_comp φ ((sheafificationAdjunction.{m} α).unit.app N)))
-    (Eq.trans (congrArg ulift.{t}.map ((sheafificationAdjunction.{m} α).unit.naturality φ))
+            ((_root_.PresheafOfModules.sheafification.{m} α).map φ)) :=
+  Eq.trans (Eq.symm (ulift.{t}.map_comp φ ((_root_.PresheafOfModules.sheafificationAdjunction.{m} α).unit.app N)))
+    (Eq.trans (congrArg ulift.{t}.map ((_root_.PresheafOfModules.sheafificationAdjunction.{m} α).unit.naturality φ))
       (ulift.{t}.map_comp _ _))
 
 /-- **Raising the universe of the sections commutes with sheafification of presheaves of
 modules, naturally in the presheaf.**  This is `PresheafOfModules.sheafificationUliftObjIso`
 promoted to an isomorphism of functors. -/
 noncomputable def sheafificationUliftObjNatIso :
-    ulift.{t} ⋙ sheafification.{max t m} α ≅
-      sheafification.{m} α ⋙ SheafOfModules.uliftForPresentationFunctor.{u, v, r, m, t} :=
+    ulift.{t} ⋙ _root_.PresheafOfModules.sheafification.{max t m} α ≅
+      _root_.PresheafOfModules.sheafification.{m} α ⋙ SheafOfModules.uliftForPresentationFunctor.{u, v, r, m, t} :=
   NatIso.ofComponents (fun M ↦ sheafificationUliftObjIso.{u, v, r, m, t} α M) (by
     intro M N φ
-    have h : (sheafification.{max t m} α).map (ulift.{t}.map φ) ≫
-          (sheafification.{max t m} α).map (uliftSheafificationUnit.{u, v, r, m, t} α N) =
-        (sheafification.{max t m} α).map (uliftSheafificationUnit.{u, v, r, m, t} α M) ≫
-          (sheafification.{max t m} α).map
-            ((SheafOfModules.forget R ⋙ restrictScalars α).map
+    have h : (_root_.PresheafOfModules.sheafification.{max t m} α).map (ulift.{t}.map φ) ≫
+          (_root_.PresheafOfModules.sheafification.{max t m} α).map (uliftSheafificationUnit.{u, v, r, m, t} α N) =
+        (_root_.PresheafOfModules.sheafification.{max t m} α).map (uliftSheafificationUnit.{u, v, r, m, t} α M) ≫
+          (_root_.PresheafOfModules.sheafification.{max t m} α).map
+            ((SheafOfModules.forget R ⋙ _root_.PresheafOfModules.restrictScalars α).map
               (SheafOfModules.uliftForPresentationFunctor.{u, v, r, m, t}.map
-                ((sheafification.{m} α).map φ))) :=
-      Eq.trans (Eq.symm ((sheafification.{max t m} α).map_comp _ _))
-        (Eq.trans (congrArg (sheafification.{max t m} α).map
+                ((_root_.PresheafOfModules.sheafification.{m} α).map φ))) :=
+      Eq.trans (Eq.symm ((_root_.PresheafOfModules.sheafification.{max t m} α).map_comp _ _))
+        (Eq.trans (congrArg (_root_.PresheafOfModules.sheafification.{max t m} α).map
           (uliftSheafificationUnit_naturality α φ))
-          ((sheafification.{max t m} α).map_comp _ _))
-    change (sheafification.{max t m} α).map (ulift.{t}.map φ) ≫
-        ((sheafification.{max t m} α).map (uliftSheafificationUnit.{u, v, r, m, t} α N) ≫
-          (sheafificationAdjunction.{max t m} α).counit.app _) =
-      ((sheafification.{max t m} α).map (uliftSheafificationUnit.{u, v, r, m, t} α M) ≫
-          (sheafificationAdjunction.{max t m} α).counit.app _) ≫
+          ((_root_.PresheafOfModules.sheafification.{max t m} α).map_comp _ _))
+    change (_root_.PresheafOfModules.sheafification.{max t m} α).map (ulift.{t}.map φ) ≫
+        ((_root_.PresheafOfModules.sheafification.{max t m} α).map (uliftSheafificationUnit.{u, v, r, m, t} α N) ≫
+          (_root_.PresheafOfModules.sheafificationAdjunction.{max t m} α).counit.app _) =
+      ((_root_.PresheafOfModules.sheafification.{max t m} α).map (uliftSheafificationUnit.{u, v, r, m, t} α M) ≫
+          (_root_.PresheafOfModules.sheafificationAdjunction.{max t m} α).counit.app _) ≫
         SheafOfModules.uliftForPresentationFunctor.{u, v, r, m, t}.map
-          ((sheafification.{m} α).map φ)
+          ((_root_.PresheafOfModules.sheafification.{m} α).map φ)
     rw [← Category.assoc, h]
     exact Eq.trans (Category.assoc _ _ _)
-      (Eq.trans (congrArg (fun g ↦ (sheafification.{max t m} α).map
+      (Eq.trans (congrArg (fun g ↦ (_root_.PresheafOfModules.sheafification.{max t m} α).map
             (uliftSheafificationUnit.{u, v, r, m, t} α M) ≫ g)
-          ((sheafificationAdjunction.{max t m} α).counit.naturality
+          ((_root_.PresheafOfModules.sheafificationAdjunction.{max t m} α).counit.naturality
             (SheafOfModules.uliftForPresentationFunctor.{u, v, r, m, t}.map
-              ((sheafification.{m} α).map φ))))
+              ((_root_.PresheafOfModules.sheafification.{m} α).map φ))))
         (Category.assoc _ _ _).symm))
 
 end
@@ -224,34 +229,35 @@ theorem preservesColimitsOfShape_uliftForPresentationFunctor
     PreservesColimitsOfShape K
       (SheafOfModules.uliftForPresentationFunctor.{u, v, r, max r m, t} (R := R)) where
   preservesColimit {D} := by
-    have _ : PreservesColimitsOfShape K (sheafification.{max r m} α) :=
-      ((sheafificationAdjunction.{max r m}
+    have _ : PreservesColimitsOfShape K (_root_.PresheafOfModules.sheafification.{max r m} α) :=
+      ((_root_.PresheafOfModules.sheafificationAdjunction.{max r m}
         α).leftAdjoint_preservesColimits).preservesColimitsOfShape
-    have _ : PreservesColimitsOfShape K (sheafification.{max r m t} α) :=
-      ((sheafificationAdjunction.{max r m t}
+    have _ : PreservesColimitsOfShape K (_root_.PresheafOfModules.sheafification.{max r m t} α) :=
+      ((_root_.PresheafOfModules.sheafificationAdjunction.{max r m t}
         α).leftAdjoint_preservesColimits).preservesColimitsOfShape
-    have e : (D ⋙ (SheafOfModules.forget R ⋙ restrictScalars α)) ⋙
-        sheafification.{max r m} α ≅ D :=
-      Functor.isoWhiskerLeft D (asIso (sheafificationAdjunction.{max r m} α).counit) ≪≫
+    have e : (D ⋙ (SheafOfModules.forget R ⋙ _root_.PresheafOfModules.restrictScalars α)) ⋙
+        _root_.PresheafOfModules.sheafification.{max r m} α ≅ D :=
+      Functor.isoWhiskerLeft D (asIso (_root_.PresheafOfModules.sheafificationAdjunction.{max r m} α).counit) ≪≫
         D.rightUnitor
-    have _ : PreservesColimit (D ⋙ (SheafOfModules.forget R ⋙ restrictScalars α))
-        (sheafification.{max r m} α ⋙
+    have _ : PreservesColimit (D ⋙ (SheafOfModules.forget R ⋙ _root_.PresheafOfModules.restrictScalars α))
+        (_root_.PresheafOfModules.sheafification.{max r m} α ⋙
           SheafOfModules.uliftForPresentationFunctor.{u, v, r, max r m, t}) :=
       preservesColimit_of_natIso _ (sheafificationUliftObjNatIso.{u, v, r, max r m, t} α)
     have _ : PreservesColimit
-        ((D ⋙ (SheafOfModules.forget R ⋙ restrictScalars α)) ⋙ sheafification.{max r m} α)
+        ((D ⋙ (SheafOfModules.forget R ⋙ _root_.PresheafOfModules.restrictScalars α)) ⋙ _root_.PresheafOfModules.sheafification.{max r m} α)
         (SheafOfModules.uliftForPresentationFunctor.{u, v, r, max r m, t} (R := R)) :=
       preservesColimit_of_preserves_colimit_cocone
-        (isColimitOfPreserves (sheafification.{max r m} α)
-          (colimit.isColimit (D ⋙ (SheafOfModules.forget R ⋙ restrictScalars α))))
-        (isColimitOfPreserves (sheafification.{max r m} α ⋙
+        (isColimitOfPreserves (_root_.PresheafOfModules.sheafification.{max r m} α)
+          (colimit.isColimit (D ⋙ (SheafOfModules.forget R ⋙ _root_.PresheafOfModules.restrictScalars α))))
+        (isColimitOfPreserves (_root_.PresheafOfModules.sheafification.{max r m} α ⋙
           SheafOfModules.uliftForPresentationFunctor.{u, v, r, max r m, t})
-          (colimit.isColimit (D ⋙ (SheafOfModules.forget R ⋙ restrictScalars α))))
+          (colimit.isColimit (D ⋙ (SheafOfModules.forget R ⋙ _root_.PresheafOfModules.restrictScalars α))))
     exact preservesColimit_of_iso_diagram _ e
 
 end PresheafOfModules
 
 namespace SheafOfModules
+open scoped _root_.SheafOfModules
 
 variable {C : Type u} [Category.{v} C] {J : GrothendieckTopology C} {R : Sheaf J RingCat.{r}}
 
@@ -314,15 +320,15 @@ end
 an arbitrary amount.**  At the amount `max u v r` this is
 `SheafOfModules.hasGlobalPresentation_uliftForPresentation`. -/
 theorem hasGlobalPresentation_uliftForPresentation' {M : SheafOfModules.{m} R}
-    (h : M.HasGlobalPresentation) :
-    (uliftForPresentation.{u, v, r, m, t} M).HasGlobalPresentation := by
+    (h : (HasGlobalPresentation M)) :
+    (HasGlobalPresentation (uliftForPresentation.{u, v, r, m, t} M)) := by
   obtain ⟨I, K, P, Q, ι, κ, ⟨hP⟩, ⟨hQ⟩, a, b, hab, ⟨hb⟩⟩ := h
   have hs₁ : HasSheafify J AddCommGrpCat.{max u v r m} :=
-    GrothendieckTopology.hasSheafify_addCommGrpCat.{max u v r m, v, u} J
+    CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat.{max u v r m, v, u} J
   have hw₁ : J.WEqualsLocallyBijective AddCommGrpCat.{max u v r m} :=
     AlgebraicGeometry.SheafOfModules.wEqualsLocallyBijective_addCommGrpCat.{max u v r m, u, v} J
   have hs₂ : HasSheafify J AddCommGrpCat.{max u v r t m} :=
-    GrothendieckTopology.hasSheafify_addCommGrpCat.{max u v r t m, v, u} J
+    CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat.{max u v r t m, v, u} J
   have hw₂ : J.WEqualsLocallyBijective AddCommGrpCat.{max u v r t m} :=
     AlgebraicGeometry.SheafOfModules.wEqualsLocallyBijective_addCommGrpCat.{max u v r t m, u, v} J
   have _ : PreservesColimitsOfSize.{max u v r m, max u v r m}
@@ -332,9 +338,9 @@ theorem hasGlobalPresentation_uliftForPresentation' {M : SheafOfModules.{m} R}
       (uliftForPresentationFunctor.{u, v, r, max u v r m, t} (R := R)) :=
     preservesFiniteColimits_uliftForPresentationFunctor.{u, v, r, max u v m, t}
   let Φ := uliftForPresentationFunctor.{u, v, r, max u v r m, t} (R := R)
-  let γ : Φ.obj (uliftForPresentation.{u, v, r, r, max u v m} (unit R)) ≅
-      uliftForPresentation.{u, v, r, r, max u v t m} (unit R) :=
-    uliftForPresentationCompIso.{u, v, r, r, max u v m, t} (unit R)
+  let γ : Φ.obj (uliftForPresentation.{u, v, r, r, max u v m} (SheafOfModules.unit R)) ≅
+      uliftForPresentation.{u, v, r, r, max u v t m} (SheafOfModules.unit R) :=
+    uliftForPresentationCompIso.{u, v, r, r, max u v m, t} (SheafOfModules.unit R)
   let δ : Φ.obj (uliftForPresentation.{u, v, r, m, max u v r} M) ≅
       uliftForPresentation.{u, v, r, max t m, max u v r}
         (uliftForPresentation.{u, v, r, m, t} M) :=
@@ -342,9 +348,9 @@ theorem hasGlobalPresentation_uliftForPresentation' {M : SheafOfModules.{m} R}
       (uliftForPresentationCompIso.{u, v, r, m, t, max u v r} M).symm
   refine ⟨ULift.{t} I, ULift.{t} K, Φ.obj P, Φ.obj Q,
     fun j ↦ γ.inv ≫ Φ.map (ι j.down), fun j ↦ γ.inv ≫ Φ.map (κ j.down),
-    ⟨isColimit_cofan_ulift _ (isColimit_cofan_comp_iso γ.symm _
+    ⟨CategoryTheory.Limits.isColimit_cofan_ulift _ (CategoryTheory.Limits.isColimit_cofan_comp_iso γ.symm _
       (isColimitCofanMkObjOfIsColimit Φ _ ι hP))⟩,
-    ⟨isColimit_cofan_ulift _ (isColimit_cofan_comp_iso γ.symm _
+    ⟨CategoryTheory.Limits.isColimit_cofan_ulift _ (CategoryTheory.Limits.isColimit_cofan_comp_iso γ.symm _
       (isColimitCofanMkObjOfIsColimit Φ _ κ hQ))⟩,
     Φ.map a, Φ.map b ≫ δ.hom, ?_, ⟨?_⟩⟩
   · rw [← Category.assoc, ← Φ.map_comp, hab, Functor.map_zero, zero_comp]
@@ -353,8 +359,8 @@ theorem hasGlobalPresentation_uliftForPresentation' {M : SheafOfModules.{m} R}
 /-- **Quasi-coherence of a sheaf of modules is quasi-coherence of the universe lift of its
 sections, by an arbitrary amount.** -/
 theorem isQuasicoherentOnSite_uliftForPresentation' {M : SheafOfModules.{m} R}
-    (h : M.IsQuasicoherentOnSite) :
-    (uliftForPresentation.{u, v, r, m, t} M).IsQuasicoherentOnSite where
+    (h : (IsQuasicoherentOnSite M)) :
+    (IsQuasicoherentOnSite (uliftForPresentation.{u, v, r, m, t} M)) where
   locally_hasGlobalPresentation U := by
     obtain ⟨I, V, f, hcover, hpres⟩ := h.locally_hasGlobalPresentation U
     exact ⟨I, V, f, hcover,
@@ -363,3 +369,4 @@ theorem isQuasicoherentOnSite_uliftForPresentation' {M : SheafOfModules.{m} R}
 end SheafOfModules
 
 end
+end Stacks

@@ -51,6 +51,7 @@ factor at the image point, which is
 * [Stacks Project, Tag 0GDX](https://stacks.math.columbia.edu/tag/0GDX)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
 open CategoryTheory
@@ -58,38 +59,39 @@ open CategoryTheory
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- The isomorphism `κ(s) ≅ κ(x)` attached to a point `x` over `s` at which `f` is trivial on
 residue fields. -/
-public abbrev residueFieldSectionIso {X S : Scheme.{u}} (f : X ⟶ S) {x : X} {s : S}
+public abbrev residueFieldSectionIso {X S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S) {x : X} {s : S}
     (hfx : f x = s) : S.residueField s ⟶ X.residueField x :=
   (S.residueFieldCongr hfx).inv ≫ f.residueFieldMap x
 
 /-- The map `κ(s) ⟶ κ(x)` of `residueFieldSectionIso` is an isomorphism when `f` is trivial on
 residue fields at `x`. -/
-public instance isIso_residueFieldSectionIso {X S : Scheme.{u}} (f : X ⟶ S) {x : X} {s : S}
+public instance isIso_residueFieldSectionIso {X S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S) {x : X} {s : S}
     (hfx : f x = s) [IsIso (f.residueFieldMap x)] :
     IsIso (residueFieldSectionIso f hfx) :=
   IsIso.comp_isIso' inferInstance inferInstance
 
 /-- The canonical morphism `Spec κ(s) ⟶ X` attached to a point `x` over `s` at which `f` is
 trivial on residue fields. -/
-public def specResidueFieldSection {X S : Scheme.{u}} (f : X ⟶ S) {x : X} {s : S}
-    (hfx : f x = s) (h : IsIso (f.residueFieldMap x)) : Spec (S.residueField s) ⟶ X :=
+public def specResidueFieldSection {X S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S) {x : X} {s : S}
+    (hfx : f x = s) (h : IsIso (f.residueFieldMap x)) : AlgebraicGeometry.Spec (S.residueField s) ⟶ X :=
   haveI := h
-  Spec.map (inv (residueFieldSectionIso f hfx)) ≫ X.fromSpecResidueField x
+  AlgebraicGeometry.Spec.map (inv (residueFieldSectionIso f hfx)) ≫ X.fromSpecResidueField x
 
 /-- The section carries the unique point of `Spec κ(s)` to `x`. -/
 @[simp]
-public lemma specResidueFieldSection_apply {X S : Scheme.{u}} (f : X ⟶ S) {x : X} {s : S}
-    (hfx : f x = s) (h : IsIso (f.residueFieldMap x)) (z : Spec (S.residueField s)) :
+public lemma specResidueFieldSection_apply {X S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S) {x : X} {s : S}
+    (hfx : f x = s) (h : IsIso (f.residueFieldMap x)) (z : AlgebraicGeometry.Spec (S.residueField s)) :
     specResidueFieldSection f hfx h z = x := by
-  change X.fromSpecResidueField x (Spec.map (inv (residueFieldSectionIso f hfx)) z) = x
-  exact Scheme.fromSpecResidueField_apply x _
+  change X.fromSpecResidueField x (AlgebraicGeometry.Spec.map (inv (residueFieldSectionIso f hfx)) z) = x
+  exact AlgebraicGeometry.Scheme.fromSpecResidueField_apply x _
 
 /-- The section depends on the point only through the point itself: the hypotheses are
 propositions, so they are irrelevant. -/
-public theorem specResidueFieldSection_congr {X S : Scheme.{u}} (f : X ⟶ S) {x x' : X} {s : S}
+public theorem specResidueFieldSection_congr {X S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S) {x x' : X} {s : S}
     (hxx : x = x') (hfx : f x = s) (hfx' : f x' = s)
     (h : IsIso (f.residueFieldMap x)) (h' : IsIso (f.residueFieldMap x')) :
     specResidueFieldSection f hfx h = specResidueFieldSection f hfx' h' := by
@@ -97,7 +99,7 @@ public theorem specResidueFieldSection_congr {X S : Scheme.{u}} (f : X ⟶ S) {x
   rfl
 
 /-- The section depends on the morphism only through the morphism itself. -/
-public theorem specResidueFieldSection_congr_hom {X S : Scheme.{u}} {f f' : X ⟶ S}
+public theorem specResidueFieldSection_congr_hom {X S : AlgebraicGeometry.Scheme.{u}} {f f' : X ⟶ S}
     (hff : f = f') {x : X} {s : S} (hfx : f x = s) (hfx' : f' x = s)
     (h : IsIso (f.residueFieldMap x)) (h' : IsIso (f'.residueFieldMap x)) :
     specResidueFieldSection f hfx h = specResidueFieldSection f' hfx' h' := by
@@ -106,18 +108,18 @@ public theorem specResidueFieldSection_congr_hom {X S : Scheme.{u}} {f f' : X �
 
 /-- Postcomposing the section with `a` is `Spec` of a residue field map followed by the canonical
 morphism at `a x`. -/
-private theorem specResidueFieldSection_comp_hom {X D S : Scheme.{u}} (f : X ⟶ S) (a : X ⟶ D)
+private theorem specResidueFieldSection_comp_hom {X D S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S) (a : X ⟶ D)
     {x : X} {s : S} (hfx : f x = s) (h : IsIso (f.residueFieldMap x)) :
     specResidueFieldSection f hfx h ≫ a =
-      Spec.map (a.residueFieldMap x ≫ inv (residueFieldSectionIso f hfx)) ≫
+      AlgebraicGeometry.Spec.map (a.residueFieldMap x ≫ inv (residueFieldSectionIso f hfx)) ≫
         D.fromSpecResidueField (a x) := by
   have := h
-  change Spec.map (inv (residueFieldSectionIso f hfx)) ≫ X.fromSpecResidueField x ≫ a = _
-  rw [← Scheme.Hom.SpecMap_residueFieldMap_fromSpecResidueField a x, ← Spec.map_comp_assoc]
+  change AlgebraicGeometry.Spec.map (inv (residueFieldSectionIso f hfx)) ≫ X.fromSpecResidueField x ≫ a = _
+  rw [← AlgebraicGeometry.Scheme.Hom.SpecMap_residueFieldMap_fromSpecResidueField a x, ← AlgebraicGeometry.Spec.map_comp_assoc]
 
 /-- **The section of a composite, followed by the first factor, is the section of the second
 factor.** -/
-public theorem specResidueFieldSection_comp_eq {X D S : Scheme.{u}} (a : X ⟶ D) (q : D ⟶ S)
+public theorem specResidueFieldSection_comp_eq {X D S : AlgebraicGeometry.Scheme.{u}} (a : X ⟶ D) (q : D ⟶ S)
     {x : X} {s : S} (hx : (a ≫ q) x = s) (h : IsIso ((a ≫ q).residueFieldMap x)) :
     specResidueFieldSection (a ≫ q) hx h ≫ a =
       specResidueFieldSection q (hx : q (a x) = s)
@@ -127,7 +129,7 @@ public theorem specResidueFieldSection_comp_eq {X D S : Scheme.{u}} (a : X ⟶ D
     isIso_residueFieldMap_of_isIso_residueFieldMap_comp a q x h
   have hfac : residueFieldSectionIso (a ≫ q) hx =
       residueFieldSectionIso q (hx : q (a x) = s) ≫ a.residueFieldMap x :=
-    by simp [residueFieldSectionIso, Scheme.residueFieldMap_comp]; rfl
+    by simp [residueFieldSectionIso, AlgebraicGeometry.Scheme.residueFieldMap_comp]; rfl
   have hring : a.residueFieldMap x ≫ inv (residueFieldSectionIso (a ≫ q) hx) =
       inv (residueFieldSectionIso q (hx : q (a x) = s)) := by
     rw [IsIso.comp_inv_eq, hfac, ← Category.assoc, IsIso.inv_hom_id, Category.id_comp]
@@ -135,7 +137,7 @@ public theorem specResidueFieldSection_comp_eq {X D S : Scheme.{u}} (a : X ⟶ D
   rfl
 
 /-- **Two sections from the residue field of the base point into a common target agree.** -/
-public theorem specResidueFieldSection_comp_eq_comp {A B D S : Scheme.{u}}
+public theorem specResidueFieldSection_comp_eq_comp {A B D S : AlgebraicGeometry.Scheme.{u}}
     (a : A ⟶ D) (b : B ⟶ D) (q : D ⟶ S) {α : A} {β : B} {s : S}
     (hd : a α = b β)
     (hα : (a ≫ q) α = s) (hβ : (b ≫ q) β = s)
@@ -146,7 +148,7 @@ public theorem specResidueFieldSection_comp_eq_comp {A B D S : Scheme.{u}}
   exact specResidueFieldSection_congr q hd _ _ _ _
 
 /-- The section is a section of `f` over the canonical morphism from the residue field of `s`. -/
-public theorem specResidueFieldSection_comp_self {X S : Scheme.{u}} (f : X ⟶ S) {x : X} {s : S}
+public theorem specResidueFieldSection_comp_self {X S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S) {x : X} {s : S}
     (hfx : f x = s) (h : IsIso (f.residueFieldMap x)) :
     specResidueFieldSection f hfx h ≫ f = S.fromSpecResidueField s := by
   have := h
@@ -155,8 +157,9 @@ public theorem specResidueFieldSection_comp_self {X S : Scheme.{u}} (f : X ⟶ S
     change f.residueFieldMap x ≫ inv ((S.residueFieldCongr hfx).inv ≫ f.residueFieldMap x) = _
     rw [IsIso.comp_inv_eq, ← Category.assoc, Iso.hom_inv_id, Category.id_comp]
   rw [specResidueFieldSection_comp_hom f f hfx h, hring]
-  exact Scheme.residueFieldCongr_fromSpecResidueField hfx
+  exact AlgebraicGeometry.Scheme.residueFieldCongr_fromSpecResidueField hfx
 
 end AlgebraicGeometry
 
 end
+end Stacks

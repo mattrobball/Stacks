@@ -64,7 +64,7 @@ open CategoryTheory Category Limits
 
 namespace Stacks.BottomHomologyEdge
 
-open DerivedCategory
+open _root_.DerivedCategory _root_.Stacks.CategoryTheory.DerivedCategory
 
 variable {C₁ : Type u₁} [Category.{v₁} C₁] [Abelian C₁] [HasDerivedCategory.{w₁} C₁]
   {C₂ : Type u₂} [Category.{v₂} C₂] [Abelian C₂] [HasDerivedCategory.{w₂} C₂]
@@ -74,8 +74,8 @@ variable {C₁ : Type u₁} [Category.{v₁} C₁] [Abelian C₁] [HasDerivedCat
 instance isGE_mapDerivedCategory_obj (c : ℤ) (K : DerivedCategory C₁) [K.IsGE c] :
     (F.mapDerivedCategory.obj K).IsGE c :=
   (DerivedCategory.isGE_iff _ c).2 fun i hi =>
-    F.isZero_homologyFunctor_mapDerivedCategory_obj K i
-      ((DerivedCategory.isGE_iff K c).1 inferInstance i hi)
+    (CategoryTheory.Functor.isZero_homologyFunctor_mapDerivedCategory_obj F K i
+      ((DerivedCategory.isGE_iff K c).1 inferInstance i hi))
 
 /-- The rearrangement of the diagram chase below, at an abstract category: `h1` replaces the last
 factor, `h2` cancels the two comparisons of the single functor against each other and `h3` is the
@@ -99,36 +99,36 @@ By `eq_of_homologyMap_eq` this is checked on `H ᶜ`, where it is the coherence
 identifications of `H ᶜ(Φ(A[-c]))` with `Φ A`, together with `homologyMap_eq` and three
 naturalities. -/
 theorem mapDerivedCategory_edge (c : ℤ) (K : DerivedCategory C₁) [K.IsGE c] :
-    (singleFunctor C₂ c).map ((F.mapDerivedCategoryHomologyIso c).hom.app K) ≫
+    (singleFunctor C₂ c).map (((CategoryTheory.Functor.mapDerivedCategoryHomologyIso F c)).hom.app K) ≫
         (F.mapDerivedCategorySingleFunctor c).inv.app ((homologyFunctor C₁ c).obj K) ≫
           F.mapDerivedCategory.map
-            ((truncGELTIsoHomologyFunctorCompSingleFunctor c).inv.app K ≫
+            ((Stacks.DerivedCategory.truncGELTIsoHomologyFunctorCompSingleFunctor c).inv.app K ≫
               (TStructure.t.truncGE c).map ((TStructure.t.truncLTι (c + 1)).app K) ≫
                 inv ((TStructure.t.truncGEπ c).app K)) =
-      (truncGELTIsoHomologyFunctorCompSingleFunctor c).inv.app (F.mapDerivedCategory.obj K) ≫
+      (Stacks.DerivedCategory.truncGELTIsoHomologyFunctorCompSingleFunctor c).inv.app (F.mapDerivedCategory.obj K) ≫
         (TStructure.t.truncGE c).map
             ((TStructure.t.truncLTι (c + 1)).app (F.mapDerivedCategory.obj K)) ≫
           inv ((TStructure.t.truncGEπ c).app (F.mapDerivedCategory.obj K)) := by
   refine eq_of_homologyMap_eq c (F.mapDerivedCategory.obj K) _ ?_
-  refine (cancel_mono ((F.mapDerivedCategoryHomologyIso c).hom.app K)).1 ?_
+  refine (cancel_mono (((CategoryTheory.Functor.mapDerivedCategoryHomologyIso F c)).hom.app K)).1 ?_
   have h1 : (homologyFunctor C₂ c).map
           (F.mapDerivedCategory.map
-            ((truncGELTIsoHomologyFunctorCompSingleFunctor c).inv.app K ≫
+            ((Stacks.DerivedCategory.truncGELTIsoHomologyFunctorCompSingleFunctor c).inv.app K ≫
               (TStructure.t.truncGE c).map ((TStructure.t.truncLTι (c + 1)).app K) ≫
                 inv ((TStructure.t.truncGEπ c).app K))) ≫
-        (F.mapDerivedCategoryHomologyIso c).hom.app K =
+        ((CategoryTheory.Functor.mapDerivedCategoryHomologyIso F c)).hom.app K =
       (homologyFunctor C₂ c).map
           ((F.mapDerivedCategorySingleFunctor c).hom.app ((homologyFunctor C₁ c).obj K)) ≫
         (singleFunctorCompHomologyFunctorIso C₂ c).hom.app
           (F.obj ((homologyFunctor C₁ c).obj K)) :=
     Eq.trans
-      ((F.mapDerivedCategoryHomologyIso c).hom.naturality
-        ((truncGELTIsoHomologyFunctorCompSingleFunctor c).inv.app K ≫
+      (((CategoryTheory.Functor.mapDerivedCategoryHomologyIso F c)).hom.naturality
+        ((Stacks.DerivedCategory.truncGELTIsoHomologyFunctorCompSingleFunctor c).inv.app K ≫
           (TStructure.t.truncGE c).map ((TStructure.t.truncLTι (c + 1)).app K) ≫
             inv ((TStructure.t.truncGEπ c).app K)))
       (Eq.trans
         (congrArg
-          (fun t => (F.mapDerivedCategoryHomologyIso c).hom.app
+          (fun t => ((CategoryTheory.Functor.mapDerivedCategoryHomologyIso F c)).hom.app
             ((singleFunctor C₁ c).obj ((homologyFunctor C₁ c).obj K)) ≫ t)
           (congrArg F.map (homologyMap_eq c K)))
         (Stacks.ExactFunctorSingleHomology.homologyMap_mapDerivedCategorySingleFunctor F c
@@ -147,7 +147,7 @@ theorem mapDerivedCategory_edge (c : ℤ) (K : DerivedCategory C₁) [K.IsGE c] 
   rw [Functor.map_comp, Functor.map_comp]
   exact edge_formal _ _ _ _ _ _ _ h1 h2
     ((singleFunctorCompHomologyFunctorIso C₂ c).hom.naturality
-      ((F.mapDerivedCategoryHomologyIso c).hom.app K))
+      (((CategoryTheory.Functor.mapDerivedCategoryHomologyIso F c)).hom.app K))
 
 end Stacks.BottomHomologyEdge
 

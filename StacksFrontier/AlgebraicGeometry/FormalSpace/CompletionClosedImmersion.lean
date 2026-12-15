@@ -60,15 +60,17 @@ arbitrary set of points, as are the results of
 * [Stacks Project, Tag 02YW](https://stacks.math.columbia.edu/tag/02YW)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.FormalSpace
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- A relative morphism property along a functor `i` transfers to the image of the morphism
 under a fully faithful functor `H` preserving fibre products, read relatively to `i ⋙ H`: the
@@ -105,7 +107,7 @@ theorem isClosedImmersion_completionSheafMap
   let J := BigFppfOver.topology B S hS
   let H := (Functor.whiskeringRight Cᵒᵖ (Type u) (Type (u + 1))).obj uliftFunctor.{u + 1}
   let R := MorphismProperty.inverseImage
-    (@AlgebraicGeometry.IsClosedImmersion.{u} : MorphismProperty Scheme.{u})
+    (@AlgebraicGeometry.IsClosedImmersion.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
     (BigFppfOver.toScheme B S hS)
   let Q := R.relative (uliftYoneda.{u + 1})
   have hQ : Q (H.map f) := relative_map yoneda H R f hf
@@ -139,3 +141,4 @@ theorem isClosedImmersion_completionSheafMap
 end AlgebraicGeometry.FormalSpace
 
 end
+end Stacks

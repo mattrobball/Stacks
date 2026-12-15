@@ -16,17 +16,19 @@ instances taken as binders, so that it also holds in the locally small model.
   scalar, in any model of the two derived categories.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite TopologicalSpace
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite _root_.TopologicalSpace
 
 universe u w₁ w₂
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance 10000] HasDerivedCategory.standard
 
-variable {A : Type u} [CommRing A] (X : Over (Spec (CommRingCat.of A)))
+variable {A : Type u} [CommRing A] (X : Over (AlgebraicGeometry.Spec (CommRingCat.of A)))
 
 /-- **`A`-linear derived global sections carries multiplication by a base scalar to
 multiplication by that scalar, in any model of the two derived categories.** The underived
@@ -65,3 +67,4 @@ theorem derivedGlobalSectionsOver_map_smul_id_of_hasDerivedCategory
 end AlgebraicGeometry
 
 end
+end Stacks

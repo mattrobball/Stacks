@@ -22,23 +22,26 @@ when `Γ(X, U)` is reduced.
 
 @[expose] public section
 
+namespace Stacks
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- **The Krull dimension of an affine open is that of its ring of functions.** -/
-theorem IsAffineOpen.topologicalKrullDim_eq {X : Scheme} {U : X.Opens} (hU : IsAffineOpen U) :
+theorem IsAffineOpen.topologicalKrullDim_eq {X : AlgebraicGeometry.Scheme} {U : X.Opens} (hU : AlgebraicGeometry.IsAffineOpen U) :
     topologicalKrullDim U = ringKrullDim Γ(X, U) := by
   rw [← PrimeSpectrum.topologicalKrullDim_eq_ringKrullDim]
   exact IsHomeomorph.topologicalKrullDim_eq _ hU.isoSpec.hom.homeomorph.isHomeomorph
 
 /-- An affine open whose ring of functions is a domain is irreducible. -/
-theorem IsAffineOpen.irreducibleSpace {X : Scheme} {U : X.Opens} (hU : IsAffineOpen U)
+theorem IsAffineOpen.irreducibleSpace {X : AlgebraicGeometry.Scheme} {U : X.Opens} (hU : AlgebraicGeometry.IsAffineOpen U)
     [IsDomain Γ(X, U)] : IrreducibleSpace U :=
   (hU.isoSpec.hom.homeomorph.irreducibleSpace_iff).mpr inferInstance
 
 /-- An affine open whose ring of functions is reduced is a reduced scheme. -/
 @[ega "I 5.1.4" "partial"]
-theorem IsAffineOpen.isReduced {X : Scheme} {U : X.Opens} (hU : IsAffineOpen U)
-    [_root_.IsReduced Γ(X, U)] : IsReduced U.toScheme :=
-  isReduced_of_isOpenImmersion hU.isoSpec.hom
+theorem IsAffineOpen.isReduced {X : AlgebraicGeometry.Scheme} {U : X.Opens} (hU : AlgebraicGeometry.IsAffineOpen U)
+    [_root_.IsReduced Γ(X, U)] : AlgebraicGeometry.IsReduced U.toScheme :=
+  AlgebraicGeometry.isReduced_of_isOpenImmersion hU.isoSpec.hom
 
 end AlgebraicGeometry
+end Stacks

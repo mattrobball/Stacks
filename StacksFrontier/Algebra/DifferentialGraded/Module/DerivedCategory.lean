@@ -62,9 +62,10 @@ pretriangulated structures on `K(A, d)` and cannot be mixed.
 * [Stacks Project, Tag 09KX](https://stacks.math.columbia.edu/tag/09KX)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 /- This file is stated against the admissible-sequence pretriangulated structure of Tag 09KH,
 which is not an instance; it is activated here explicitly. -/
@@ -104,7 +105,7 @@ add_to_stacks 09KX "factorization of degree-zero cohomology through the derived 
 subcategory of acyclic differential graded modules. -/
 @[stacks 09KX "Verdier quotient"]
 theorem derivedCategory_eq_verdierQuotient' :
-    derivedCategory' A = (acyclic' A).verdierQuotient :=
+    derivedCategory' A = (CategoryTheory.ObjectProperty.verdierQuotient (acyclic' A)) :=
   congrArg MorphismProperty.Localization (acyclic_trW_eq_quasiIsomorphisms' A).symm
 
 /-- Degree-zero cohomology on the derived category is the unique descent of degree-zero
@@ -137,3 +138,4 @@ theorem degreeZeroCohomology_unique' (G : derivedCategory' A ⥤ ModuleCat.{u} R
 end DifferentialGradedModule
 
 end
+end Stacks

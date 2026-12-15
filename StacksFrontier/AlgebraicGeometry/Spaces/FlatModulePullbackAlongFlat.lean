@@ -31,15 +31,17 @@ use, where `g` is a base change of a member of an fpqc covering, hence flat.
 * [Stacks Project, Tag 05VV](https://stacks.math.columbia.edu/tag/05VV)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **Relative flatness is preserved by pullback along a flat morphism.**  For a flat morphism
 `g : V ⟶ W` of algebraic spaces over `Z` and a quasi-coherent `𝒪_W`-module `M` flat over `Z`,
@@ -49,11 +51,11 @@ Both sides are read pointwise, and at each point of `|V|` this is the pointwise 
 Stacks 05VY for the flat morphism `g`. -/
 theorem isFlatOver_modulePullback_of_isFlat {V W Z : AlgebraicSpaces B S hS} {w : W ⟶ Z}
     {v : V ⟶ Z} (g : V ⟶ W) (hg : IsFlat B S hS g.hom) (hgw : g ≫ w = v)
-    (M : Modules.{u, u} B S hS W.obj W.property) (hM : M.IsQuasicoherentOnSite)
+    (M : Modules.{u, u} B S hS W.obj W.property) (hM : (SheafOfModules.IsQuasicoherentOnSite M))
     (hflat : IsFlatOver B S hS W.property w.hom M) :
     IsFlatOver B S hS V.property v.hom ((modulePullback B S hS g).obj M) := by
   subst hgw
-  have : M.IsQuasicoherentOnSite := hM
+  have : (SheafOfModules.IsQuasicoherentOnSite M) := hM
   refine (isFlatOver_iff_forall_isFlatOverAtPoint B S hS (g ≫ w) _
     (isQuasicoherentOnSite_modulePullback_of_isQuasicoherentOnSite B S hS g M hM)).2
     fun x => ?_
@@ -64,3 +66,4 @@ theorem isFlatOver_modulePullback_of_isFlat {V W Z : AlgebraicSpaces B S hS} {w 
 end AlgebraicGeometry.Space
 
 end
+end Stacks

@@ -16,6 +16,7 @@ the `Λ`-algebra endomorphism of `Λ[[x_1, …, x_n]]` sending `X i ↦ X i + C 
 limit, proves the composition law for these translations, and shows they are bijective.
 -/
 
+namespace Stacks
 open IsLocalRing MvPowerSeries
 
 /-- If `g N ∈ R ⧸ I ^ N` is a family compatible under the projections
@@ -323,3 +324,4 @@ lemma shiftAlgHom_bijective (d : Fin n → Λ) (hd : ∀ i, d i ∈ I) :
     (shiftAlgHom_comp_eq_id I (-d) d hnd hd (by simp))).bijective
 
 end ShiftConstr
+end Stacks

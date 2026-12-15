@@ -46,21 +46,23 @@ generality here, since the stage `i₀` is an explicit argument and already exhi
 * [Stacks Project, Tag 0CNU](https://stacks.math.columbia.edu/tag/0CNU)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe v u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 namespace LimitNoetherianSituation
 
 private lemma smooth_overPullback_of_isPullback
-    {X Y A B : Scheme.{u}} (f : X ⟶ Y) (a : X ⟶ A) (b : Y ⟶ B)
+    {X Y A B : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y) (a : X ⟶ A) (b : Y ⟶ B)
     (c : A ⟶ B) (h : IsPullback f a b c) :
-    Smooth ((Over.pullback b).map
-      (Over.homMk (U := Over.mk c) (V := Over.mk (𝟙 B)) c)).left ↔ Smooth f := by
+    AlgebraicGeometry.Smooth ((Over.pullback b).map
+      (Over.homMk (U := Over.mk c) (V := Over.mk (𝟙 B)) c)).left ↔ AlgebraicGeometry.Smooth f := by
   let eX := h.isoPullback ≪≫ pullbackSymmetry b c
   have hY : IsPullback (𝟙 Y) b b (𝟙 B) := IsPullback.of_id_fst
   let eY := hY.isoPullback ≪≫ pullbackSymmetry b (𝟙 B)
@@ -74,11 +76,11 @@ private lemma smooth_overPullback_of_isPullback
   have hcomm : eX.hom ≫ m = f ≫ eY.hom := by
     apply pullback.hom_ext <;> dsimp [m] <;>
       simp [reassoc_of% hXfst, hXsnd, hYfst, hYsnd, h.w]
-  have : MorphismProperty.RespectsIso (@Smooth) :=
+  have : MorphismProperty.RespectsIso (@AlgebraicGeometry.Smooth) :=
     MorphismProperty.IsStableUnderBaseChange.respectsIso
   simpa [Over.pullback, Over.homMk, Over.mk, m] using
-    (MorphismProperty.arrow_mk_iso_iff (@Smooth) (Arrow.isoMk eX eY hcomm) :
-      Smooth f ↔ Smooth m).symm
+    (MorphismProperty.arrow_mk_iso_iff (@AlgebraicGeometry.Smooth) (Arrow.isoMk eX eY hcomm) :
+      AlgebraicGeometry.Smooth f ↔ AlgebraicGeometry.Smooth m).symm
 
 /-! ### A small model for the index of an image system -/
 
@@ -132,22 +134,22 @@ stage. The hypotheses that Tag 0C0C takes as instances are explicit here, becaus
 use they are available only for the given stage and not for its counterpart in the model. -/
 private lemma exists_smooth_baseChange_of_smooth_limitBaseChange_of_equiv
     {K : Type v} [Category.{v} K] {K' : Type u} [Category.{u} K']
-    (E : K' ≌ K) [IsCofiltered K'] (Dg : K ⥤ Scheme.{u}) (c : Cone Dg) (hc : IsLimit c)
+    (E : K' ≌ K) [IsCofiltered K'] (Dg : K ⥤ AlgebraicGeometry.Scheme.{u}) (c : Cone Dg) (hc : IsLimit c)
     (k₀ : K') (i₀ : K) (hk₀ : E.functor.obj k₀ = i₀)
     (X₀ Y₀ : Over (Dg.obj i₀)) (f₀ : X₀ ⟶ Y₀)
-    (haff : ∀ {a b : K} (g : a ⟶ b), IsAffineHom (Dg.map g))
+    (haff : ∀ {a b : K} (g : a ⟶ b), AlgebraicGeometry.IsAffineHom (Dg.map g))
     (hcpt : CompactSpace (Dg.obj i₀)) (hqs : QuasiSeparatedSpace (Dg.obj i₀))
     (hcptX : CompactSpace X₀.left) (hqsX : QuasiSeparatedSpace X₀.left)
     (hcptY : CompactSpace Y₀.left) (hqsY : QuasiSeparatedSpace Y₀.left)
-    (hfp : LocallyOfFinitePresentation f₀.left)
-    (hsm : Smooth ((Over.pullback (c.π.app i₀)).map f₀).left) :
-    ∃ (a : K) (g : a ⟶ i₀), Smooth ((Over.pullback (Dg.map g)).map f₀).left := by
+    (hfp : AlgebraicGeometry.LocallyOfFinitePresentation f₀.left)
+    (hsm : AlgebraicGeometry.Smooth ((Over.pullback (c.π.app i₀)).map f₀).left) :
+    ∃ (a : K) (g : a ⟶ i₀), AlgebraicGeometry.Smooth ((Over.pullback (Dg.map g)).map f₀).left := by
   subst hk₀
-  have haff' : ∀ {a b : K'} (g : a ⟶ b), IsAffineHom ((E.functor ⋙ Dg).map g) :=
+  have haff' : ∀ {a b : K'} (g : a ⟶ b), AlgebraicGeometry.IsAffineHom ((E.functor ⋙ Dg).map g) :=
     fun _ => haff _
   have hcpt' : CompactSpace ((E.functor ⋙ Dg).obj k₀) := hcpt
   have hqs' : QuasiSeparatedSpace ((E.functor ⋙ Dg).obj k₀) := hqs
-  have hsm' : Smooth ((Over.pullback ((c.whisker E.functor).π.app k₀)).map f₀).left := hsm
+  have hsm' : AlgebraicGeometry.Smooth ((Over.pullback ((c.whisker E.functor).π.app k₀)).map f₀).left := hsm
   obtain ⟨a, g, hg⟩ := exists_smooth_baseChange_of_smooth_limitBaseChange
     (E.functor ⋙ Dg) (c.whisker E.functor) k₀ X₀ Y₀ f₀ (hc.whiskerEquivalence E)
   exact ⟨E.functor.obj a, E.functor.map g, hg⟩
@@ -155,28 +157,28 @@ private lemma exists_smooth_baseChange_of_smooth_limitBaseChange_of_equiv
 private lemma stageImage_isNoetherian
     {I : Type v} [Preorder I] [Nonempty I] [IsDirected I (· ≤ ·)]
     (D : LimitNoetherianSituation.{v, u} I)
-    {X : Scheme.{u}} {p : X ⟶ D.limitScheme} (G : GoodDiagram D p)
+    {X : AlgebraicGeometry.Scheme.{u}} {p : X ⟶ D.limitScheme} (G : GoodDiagram D p)
     (j : Over (op G.index)) :
-    IsNoetherian (GoodDiagram.stageMap G j).image := by
+    AlgebraicGeometry.IsNoetherian (GoodDiagram.stageMap G j).image := by
   let m := GoodDiagram.stageMap G j
   let q := pullback.fst (D.system.map j.hom) G.modelMap
   let b := m.imageι ≫ q
-  have : LocallyOfFiniteType G.modelMap := G.locallyOfFiniteType
-  have : QuasiCompact G.modelMap := G.quasiCompact
-  have : IsNoetherian (D.system.obj j.left) := D.noetherian (unop j.left)
-  exact { toIsLocallyNoetherian := LocallyOfFiniteType.isLocallyNoetherian b
-          toCompactSpace := QuasiCompact.compactSpace_of_compactSpace b }
+  have : AlgebraicGeometry.LocallyOfFiniteType G.modelMap := G.locallyOfFiniteType
+  have : AlgebraicGeometry.QuasiCompact G.modelMap := G.quasiCompact
+  have : AlgebraicGeometry.IsNoetherian (D.system.obj j.left) := D.noetherian (unop j.left)
+  exact { toIsLocallyNoetherian := AlgebraicGeometry.LocallyOfFiniteType.isLocallyNoetherian b
+          toCompactSpace := AlgebraicGeometry.QuasiCompact.compactSpace_of_compactSpace b }
 
 private lemma morphismAt_locallyOfFinitePresentation
     {I : Type v} [Preorder I] [Nonempty I] [IsDirected I (· ≤ ·)]
     (D : LimitNoetherianSituation.{v, u} I)
-    {X Y : Scheme.{u}} {pX : X ⟶ D.limitScheme} {pY : Y ⟶ D.limitScheme}
+    {X Y : AlgebraicGeometry.Scheme.{u}} {pX : X ⟶ D.limitScheme} {pY : Y ⟶ D.limitScheme}
     (f : X ⟶ Y)
     (GX : GoodDiagram D pX) (GY : GoodDiagram D pY)
     (i₀ : I) (hX : GX.index ≤ i₀) (hY : GY.index ≤ i₀)
     (F : MorphismAt D (X := X) (Y := Y) (pX := pX) (pY := pY) f GX GY i₀ hX hY)
     (j : Over (op i₀)) :
-    LocallyOfFinitePresentation (F.maps.app j) := by
+    AlgebraicGeometry.LocallyOfFinitePresentation (F.maps.app j) := by
   let jX := (Over.map ((homOfLE hX).op)).obj j
   let jY := (Over.map ((homOfLE hY).op)).obj j
   let mX := GoodDiagram.stageMap GX jX
@@ -186,23 +188,23 @@ private lemma morphismAt_locallyOfFinitePresentation
   let bX := mX.imageι ≫ qX
   let bY := mY.imageι ≫ qY
   let f₀ := F.maps.app j
-  have : LocallyOfFiniteType GX.modelMap := GX.locallyOfFiniteType
-  have : LocallyOfFiniteType GY.modelMap := GY.locallyOfFiniteType
-  have hcomp : LocallyOfFiniteType (f₀ ≫ bY) := by
+  have : AlgebraicGeometry.LocallyOfFiniteType GX.modelMap := GX.locallyOfFiniteType
+  have : AlgebraicGeometry.LocallyOfFiniteType GY.modelMap := GY.locallyOfFiniteType
+  have hcomp : AlgebraicGeometry.LocallyOfFiniteType (f₀ ≫ bY) := by
     rw [show f₀ ≫ bY = bX from F.over_base j]
     infer_instance
-  have : LocallyOfFiniteType f₀ := locallyOfFiniteType_of_comp f₀ bY
-  have : IsNoetherian
+  have : AlgebraicGeometry.LocallyOfFiniteType f₀ := AlgebraicGeometry.locallyOfFiniteType_of_comp f₀ bY
+  have : AlgebraicGeometry.IsNoetherian
       ((Over.map ((homOfLE hY).op) ⋙ GoodDiagram.imageSystem GY).obj j) :=
     stageImage_isNoetherian D GY jY
-  exact LocallyOfFinitePresentation.iff_locallyOfFiniteType.mpr inferInstance
+  exact AlgebraicGeometry.LocallyOfFinitePresentation.iff_locallyOfFiniteType.mpr inferInstance
 
 private lemma stageTargetMap_isAffineHom
     {I : Type v} [Preorder I] [Nonempty I] [IsDirected I (· ≤ ·)]
     (D : LimitNoetherianSituation.{v, u} I)
-    {X : Scheme.{u}} {p : X ⟶ D.limitScheme} (G : GoodDiagram D p)
+    {X : AlgebraicGeometry.Scheme.{u}} {p : X ⟶ D.limitScheme} (G : GoodDiagram D p)
     {j k : Over (op G.index)} (a : j ⟶ k) :
-    IsAffineHom (GoodDiagram.stageTargetMap G a) := by
+    AlgebraicGeometry.IsAffineHom (GoodDiagram.stageTargetMap G a) := by
   have hcomp : D.system.map a.left ≫ D.system.map k.hom = D.system.map j.hom := by
     rw [← D.system.map_comp, Over.w a]
   have hpull : IsPullback (GoodDiagram.stageTargetMap G a)
@@ -219,31 +221,31 @@ private lemma stageTargetMap_isAffineHom
 private lemma imageTransition_isAffineHom
     {I : Type v} [Preorder I] [Nonempty I] [IsDirected I (· ≤ ·)]
     (D : LimitNoetherianSituation.{v, u} I)
-    {X : Scheme.{u}} {p : X ⟶ D.limitScheme} (G : GoodDiagram D p)
+    {X : AlgebraicGeometry.Scheme.{u}} {p : X ⟶ D.limitScheme} (G : GoodDiagram D p)
     {j k : Over (op G.index)} (a : j ⟶ k) :
-    IsAffineHom ((GoodDiagram.imageSystem G).map a) := by
-  change IsAffineHom (GoodDiagram.imageTransition G a)
+    AlgebraicGeometry.IsAffineHom ((GoodDiagram.imageSystem G).map a) := by
+  change AlgebraicGeometry.IsAffineHom (GoodDiagram.imageTransition G a)
   have := stageTargetMap_isAffineHom D G a
-  have : IsAffineHom
+  have : AlgebraicGeometry.IsAffineHom
       (GoodDiagram.imageTransition G a ≫ (GoodDiagram.stageMap G k).imageι) := by
     rw [GoodDiagram.imageTransition_imageι]
     infer_instance
-  exact IsAffineHom.comp_iff.mp this
+  exact AlgebraicGeometry.IsAffineHom.comp_iff.mp this
 
 /-- Tag 0C0C for the image system of a good diagram, applied in a model of its index living in
 the universe of the schemes. -/
 private lemma exists_smooth_imageSystem_baseChange
     {I : Type v} [Preorder I] [Nonempty I] [IsDirected I (· ≤ ·)] [Small.{u} I]
     (D : LimitNoetherianSituation.{v, u} I)
-    {Y : Scheme.{u}} {pY : Y ⟶ D.limitScheme}
-    [QuasiSeparated pY] [LocallyOfFiniteType pY] [QuasiCompact pY]
+    {Y : AlgebraicGeometry.Scheme.{u}} {pY : Y ⟶ D.limitScheme}
+    [AlgebraicGeometry.QuasiSeparated pY] [AlgebraicGeometry.LocallyOfFiniteType pY] [AlgebraicGeometry.QuasiCompact pY]
     (GY : GoodDiagram D pY) (j : Over (op GY.index))
     (X₀ Y₀ : Over ((GoodDiagram.imageSystem GY).obj j)) (f₀ : X₀ ⟶ Y₀)
-    [IsNoetherian ((GoodDiagram.imageSystem GY).obj j)] [IsNoetherian X₀.left]
-    [IsNoetherian Y₀.left] [LocallyOfFinitePresentation f₀.left]
-    (hsm : Smooth ((Over.pullback ((GoodDiagram.imageCone GY).π.app j)).map f₀).left) :
+    [AlgebraicGeometry.IsNoetherian ((GoodDiagram.imageSystem GY).obj j)] [AlgebraicGeometry.IsNoetherian X₀.left]
+    [AlgebraicGeometry.IsNoetherian Y₀.left] [AlgebraicGeometry.LocallyOfFinitePresentation f₀.left]
+    (hsm : AlgebraicGeometry.Smooth ((Over.pullback ((GoodDiagram.imageCone GY).π.app j)).map f₀).left) :
     ∃ (k : Over (op GY.index)) (g : k ⟶ j),
-      Smooth ((Over.pullback ((GoodDiagram.imageSystem GY).map g)).map f₀).left := by
+      AlgebraicGeometry.Smooth ((Over.pullback ((GoodDiagram.imageSystem GY).map g)).map f₀).left := by
   let eT := orderIsoShrink.{u} (IndexTail I GY.index)
   have : Nonempty (Shrink.{u} (IndexTail I GY.index)) := eT.symm.toEquiv.nonempty
   let E : (Shrink.{u} (IndexTail I GY.index))ᵒᵖ ≌ Over (op GY.index) :=
@@ -267,20 +269,20 @@ and that phrasing presupposes the index `i₀`. The hypothesis is the source's o
 theorem eventually_smooth_morphismAt {I : Type v} [Preorder I] [Nonempty I]
     [IsDirected I (· ≤ ·)] [Small.{u} I] [FinallySmall.{u} I]
     (D : LimitNoetherianSituation.{v, u} I)
-    {X Y : Scheme.{u}} {pX : X ⟶ D.limitScheme} {pY : Y ⟶ D.limitScheme}
+    {X Y : AlgebraicGeometry.Scheme.{u}} {pX : X ⟶ D.limitScheme} {pY : Y ⟶ D.limitScheme}
     (f : X ⟶ Y) (hf : f ≫ pY = pX)
-    [QuasiSeparated pX] [LocallyOfFiniteType pX] [QuasiCompact pX]
-    [QuasiSeparated pY] [LocallyOfFiniteType pY] [QuasiCompact pY]
-    [Smooth f]
+    [AlgebraicGeometry.QuasiSeparated pX] [AlgebraicGeometry.LocallyOfFiniteType pX] [AlgebraicGeometry.QuasiCompact pX]
+    [AlgebraicGeometry.QuasiSeparated pY] [AlgebraicGeometry.LocallyOfFiniteType pY] [AlgebraicGeometry.QuasiCompact pY]
+    [AlgebraicGeometry.Smooth f]
     (GX : GoodDiagram D pX) (GY : GoodDiagram D pY)
     (i₀ : I) (hX : GX.index ≤ i₀) (hY : GY.index ≤ i₀)
     (F : MorphismAt D f GX GY i₀ hX hY) :
     ∃ (i₃ : I) (_ : i₀ ≤ i₃),
-      ∀ (j : Over (op i₀)), i₃ ≤ unop j.left → Smooth (F.maps.app j) := by
-  have : QuasiSeparated (f ≫ pY) := hf ▸ inferInstance
-  have : QuasiSeparated f := QuasiSeparated.of_comp f pY
-  have : QuasiCompact (f ≫ pY) := hf ▸ inferInstance
-  have : QuasiCompact f := QuasiCompact.of_comp f pY
+      ∀ (j : Over (op i₀)), i₃ ≤ unop j.left → AlgebraicGeometry.Smooth (F.maps.app j) := by
+  have : AlgebraicGeometry.QuasiSeparated (f ≫ pY) := hf ▸ inferInstance
+  have : AlgebraicGeometry.QuasiSeparated f := AlgebraicGeometry.QuasiSeparated.of_comp f pY
+  have : AlgebraicGeometry.QuasiCompact (f ≫ pY) := hf ▸ inferInstance
+  have : AlgebraicGeometry.QuasiCompact f := AlgebraicGeometry.QuasiCompact.of_comp f pY
   have hfp : FinitePresentation f := FinitePresentation.mk inferInstance inferInstance inferInstance
   obtain ⟨i₃, hi₃, hpb⟩ :=
     eventually_isPullback_limit_morphismAt D f hf hfp GX GY i₀ hX hY F
@@ -296,11 +298,11 @@ theorem eventually_smooth_morphismAt {I : Type v} [Preorder I] [Nonempty I]
   let X₀ : Over (Dimg.obj jY₅) := Over.mk (F.maps.app j₅)
   let Y₀ : Over (Dimg.obj jY₅) := Over.mk (𝟙 (Dimg.obj jY₅))
   let f₀ : X₀ ⟶ Y₀ := Over.homMk (U := X₀) (V := Y₀) (F.maps.app j₅) (Category.comp_id _)
-  have : IsNoetherian (X₀.left) := stageImage_isNoetherian D GX
+  have : AlgebraicGeometry.IsNoetherian (X₀.left) := stageImage_isNoetherian D GX
     ((Over.map ((homOfLE hX).op)).obj j₅)
-  have : IsNoetherian (Dimg.obj jY₅) := stageImage_isNoetherian D GY jY₅
-  have : IsNoetherian (Y₀.left) := stageImage_isNoetherian D GY jY₅
-  have : LocallyOfFinitePresentation f₀.left :=
+  have : AlgebraicGeometry.IsNoetherian (Dimg.obj jY₅) := stageImage_isNoetherian D GY jY₅
+  have : AlgebraicGeometry.IsNoetherian (Y₀.left) := stageImage_isNoetherian D GY jY₅
+  have : AlgebraicGeometry.LocallyOfFinitePresentation f₀.left :=
     morphismAt_locallyOfFinitePresentation D f GX GY i₀ hX hY F j₅
   have hpb₅ : IsPullback f
       ((GoodDiagram.imageCone GX).π.app ((Over.map ((homOfLE hX).op)).obj j₅))
@@ -319,11 +321,11 @@ theorem eventually_smooth_morphismAt {I : Type v} [Preorder I] [Nonempty I]
       ((Over.map ((homOfLE hX).op) ⋙ GoodDiagram.imageSystem GX).map aₖ₅)
       (Dimg.map g) (F.maps.app j₅) := by
     simpa [Dimg, haₖ₅] using hcart aₖ₅ (by simpa [jₖ] using hi4k) hi₄₅
-  have hsmoothₖ : Smooth (F.maps.app jₖ) :=
+  have hsmoothₖ : AlgebraicGeometry.Smooth (F.maps.app jₖ) :=
     (smooth_overPullback_of_isPullback _ _ _ _ hcartₖ₅').mp (by simpa [f₀, X₀, Y₀] using hdesc)
   refine ⟨unop k.left, hi₀k, fun l hl => ?_⟩
   let aₗₖ : l ⟶ jₖ := Over.homMk ((homOfLE hl).op) (Subsingleton.elim _ _)
-  exact MorphismProperty.of_isPullback (P := @Smooth) (hcart aₗₖ (hi4k.trans hl) hi4k).flip
+  exact MorphismProperty.of_isPullback (P := @AlgebraicGeometry.Smooth) (hcart aₗₖ (hi4k.trans hl) hi4k).flip
     hsmoothₖ
 
 end LimitNoetherianSituation
@@ -331,3 +333,4 @@ end LimitNoetherianSituation
 end AlgebraicGeometry
 
 end
+end Stacks

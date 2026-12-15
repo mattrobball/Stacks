@@ -46,17 +46,19 @@ morphism `X → Spec(k)`, so the hypotheses are exactly those of the source.
 * [Stacks Project, Tag 0E0E](https://stacks.math.columbia.edu/tag/0E0E)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 universe u v₂ u₂
 
 namespace Stack
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-- **A 1-morphism factors through a strictly full subcategory exactly when its image lies in
 it.** For a property `Q` of the objects of a category `𝒟` over the big fppf site, closed under
@@ -110,8 +112,8 @@ most one, and let `z : (Sch/Spec(k)) → Curves` classify its family of curves. 
 (o), `z` factors through `Curves^P` if and only if the family of curves `X → Spec(k)` has `P`. -/
 theorem factorsThrough_curvesSubstack_over_field_iff (hP : IsOpenCurvesLocus B hZ P)
     {T W : BigFppfOver B integerBase hZ} (g : T ⟶ W) (k : Type u) [Field k]
-    (hW : (BigFppfOver.toScheme B integerBase hZ).obj W = Spec (.of k))
-    (hproper : IsProper ((BigFppfOver.toScheme B integerBase hZ).map g))
+    (hW : (BigFppfOver.toScheme B integerBase hZ).obj W = AlgebraicGeometry.Spec (.of k))
+    (hproper : AlgebraicGeometry.IsProper ((BigFppfOver.toScheme B integerBase hZ).map g))
     (hdim : topologicalKrullDim ((BigFppfOver.toScheme B integerBase hZ).obj T) ≤ 1)
     (z : BigFppfOver B W.left.obj W.left.property ⥤ (curvesFiberedCategory B hZ).val.obj)
     (hz : z ⋙ (curvesFiberedCategory B hZ).val.p = Over.map W.hom)
@@ -136,3 +138,4 @@ theorem factorsThrough_curvesSubstack_over_field_iff (hP : IsOpenCurvesLocus B h
 end AlgebraicGeometry
 
 end
+end Stacks

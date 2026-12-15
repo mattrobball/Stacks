@@ -40,15 +40,17 @@ the bound applies to `s₀`, and the étale local rings at `s` and at `s₀` are
 * [Stacks Project, Tag 03PS](https://stacks.math.columbia.edu/tag/03PS)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Cardinal
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.Cardinal
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigEtaleSite.{u}) {S : Scheme.{u}} (hS : B.Contains S)
+variable (B : BigEtaleSite.{u}) {S : AlgebraicGeometry.Scheme.{u}} (hS : B.Contains S)
 
 /-- **The étale local ring only sees the étale neighbourhoods.** For geometric points `s` and `t`
 of `S` and a morphism `f` from the source of `s` to the source of `t` over `S`, the étale local
@@ -57,7 +59,7 @@ neighbourhoods of `t` with those of `s`. -/
 def etaleLocalRingIsoOfExtension (s t : GeometricPoint S) (f : s.source ⟶ t.source)
     (hf : f ≫ t.hom = s.hom) : etaleLocalRing B S hS s ≅ etaleLocalRing B S hS t :=
   (Functor.Final.colimitIso
-    (CategoryOfElements.equivalenceOfNatIso
+    (CategoryTheory.CategoryOfElements.equivalenceOfNatIso
       (geometricPointFiberIsoOfExtension B S hS s t f hf)).op.functor
     ((Functor.Elements.π (geometricPointFiber B S hS s)).op ⋙
       (SmallEtale.structureSheaf B S hS).obj)).symm
@@ -66,22 +68,22 @@ def etaleLocalRingIsoOfExtension (s t : GeometricPoint S) (f : s.source ⟶ t.so
 extension of fields, from a geometric point whose field has at most `max ℵ₀ #R` elements: the
 algebraic closure, inside the field of the given point, of the image of `R`. -/
 theorem exists_geometricPoint_small_extension (s : GeometricPoint S) {R : CommRingCat.{u}}
-    (ι₀ : Spec R ⟶ S) (s₀ : s.source ⟶ Spec R) (hs₀ : s₀ ≫ ι₀ = s.hom) :
+    (ι₀ : AlgebraicGeometry.Spec R ⟶ S) (s₀ : s.source ⟶ AlgebraicGeometry.Spec R) (hs₀ : s₀ ≫ ι₀ = s.hom) :
     ∃ (t : GeometricPoint S) (f : s.source ⟶ t.source) (_ : f ≫ t.hom = s.hom)
-      (t₀ : t.source ⟶ Spec R) (_ : t₀ ≫ ι₀ = t.hom), #t.residueField ≤ max ℵ₀ #R := by
-  let φ : R →+* s.residueField := (Spec.preimage s₀).hom
+      (t₀ : t.source ⟶ AlgebraicGeometry.Spec R) (_ : t₀ ≫ ι₀ = t.hom), #t.residueField ≤ max ℵ₀ #R := by
+  let φ : R →+* s.residueField := (AlgebraicGeometry.Spec.preimage s₀).hom
   let K : Subfield s.residueField := Subfield.closure (Set.range φ)
   let L : IntermediateField K s.residueField := algebraicClosure K s.residueField
   have : IsAlgClosed L := IsAlgClosure.isAlgClosed K
   let φL : R →+* L := φ.codRestrict L.toSubalgebra.toSubring fun r =>
     L.algebraMap_mem ⟨φ r, Subfield.subset_closure ⟨r, rfl⟩⟩
-  let t : GeometricPoint S := ⟨L, Spec.map (CommRingCat.ofHom φL) ≫ ι₀⟩
+  let t : GeometricPoint S := ⟨L, AlgebraicGeometry.Spec.map (CommRingCat.ofHom φL) ≫ ι₀⟩
   let incl : L →+* s.residueField := L.val.toRingHom
   have hcomp : incl.comp φL = φ := RingHom.ext fun _ => rfl
-  refine ⟨t, Spec.map (CommRingCat.ofHom incl), ?_, Spec.map (CommRingCat.ofHom φL), rfl, ?_⟩
-  · change Spec.map (CommRingCat.ofHom incl) ≫ Spec.map (CommRingCat.ofHom φL) ≫ ι₀ = s.hom
-    rw [← Category.assoc, ← Spec.map_comp, ← CommRingCat.ofHom_comp, hcomp,
-      CommRingCat.ofHom_hom, Spec.map_preimage, hs₀]
+  refine ⟨t, AlgebraicGeometry.Spec.map (CommRingCat.ofHom incl), ?_, AlgebraicGeometry.Spec.map (CommRingCat.ofHom φL), rfl, ?_⟩
+  · change AlgebraicGeometry.Spec.map (CommRingCat.ofHom incl) ≫ AlgebraicGeometry.Spec.map (CommRingCat.ofHom φL) ≫ ι₀ = s.hom
+    rw [← Category.assoc, ← AlgebraicGeometry.Spec.map_comp, ← CommRingCat.ofHom_comp, hcomp,
+      CommRingCat.ofHom_hom, AlgebraicGeometry.Spec.map_preimage, hs₀]
   · change #L ≤ max ℵ₀ #R
     have : Module.IsTorsionFree K L := DivisionSemiring.to_moduleIsTorsionFree
     exact (Algebra.IsAlgebraic.cardinalMk_le_max K L).trans
@@ -94,10 +96,10 @@ geometric point factors through an affine open `Spec R` of `S` and its field has
 `max ℵ₀ #R` elements, the bounded family of affine étale neighbourhoods has fewer members than
 the cutoff, and its stages are no larger than `S`, so its limit is in `B`. -/
 theorem contains_strictHenselization_of_small (t : GeometricPoint S) {R : CommRingCat.{u}}
-    (ι₀ : Spec R ⟶ S) [IsOpenImmersion ι₀] (t₀ : t.source ⟶ Spec R) (ht₀ : t₀ ≫ ι₀ = t.hom)
+    (ι₀ : AlgebraicGeometry.Spec R ⟶ S) [AlgebraicGeometry.IsOpenImmersion ι₀] (t₀ : t.source ⟶ AlgebraicGeometry.Spec R) (ht₀ : t₀ ≫ ι₀ = t.hom)
     (ht : #t.residueField ≤ max ℵ₀ #R) :
     B.Contains (strictHenselization B S hS t) := by
-  have hRle : max ℵ₀ #R ≤ S.size := by
+  have hRle : max ℵ₀ #R ≤ (AlgebraicGeometry.Scheme.size S) := by
     rw [← Scheme.size_Spec]
     exact Scheme.size_le_of_isOpenImmersion ι₀
   have hm : max ℵ₀ #R < B.cutoff := hRle.trans_lt hS
@@ -110,7 +112,7 @@ theorem contains_strictHenselization_of_small (t : GeometricPoint S) {R : CommRi
   change B.Contains (strictHenselizationBoundedCone B hS t ι₀).pt
   exact Scheme.size_lt_of_isLimit_of_isAffine_of_size_le B.aleph0_lt_cutoff
     (etaleNeighborhoodBoundedFunctor B hS t ι₀ ⋙ etaleNeighborhoodDiagram B S hS t)
-    (fun j ↦ inferInstanceAs (IsAffine (Spec (boundedPresRing j.val.1))))
+    (fun j ↦ inferInstanceAs (AlgebraicGeometry.IsAffine (AlgebraicGeometry.Spec (boundedPresRing j.val.1))))
     hJ hS (fun j ↦ size_spec_boundedPresRing_le ι₀ j.val.1)
     (strictHenselizationBoundedConeIsLimit B hS t₀ ht₀)
 
@@ -120,17 +122,18 @@ theorem contains_strictHenselization_of_contains (s : GeometricPoint S) :
     B.Contains (strictHenselization B S hS s) := by
   obtain ⟨R, ι₀, hι₀, s₀, hs₀⟩ := Space.exists_affine_open_geometricPoint s
   obtain ⟨t, f, hf, t₀, ht₀, ht⟩ := exists_geometricPoint_small_extension s ι₀ s₀ hs₀
-  have hsize : (strictHenselization B S hS t).size = (strictHenselization B S hS s).size :=
-    Scheme.size_congr (Scheme.Spec.mapIso
+  have hsize : (AlgebraicGeometry.Scheme.size (strictHenselization B S hS t)) = (AlgebraicGeometry.Scheme.size (strictHenselization B S hS s)) :=
+    Scheme.size_congr (AlgebraicGeometry.Scheme.Spec.mapIso
       (etaleLocalRingIsoOfExtension B hS s t f hf).ringCatIsoToRingEquiv.toCommRingCatIso.op)
   exact hsize.symm.trans_lt (contains_strictHenselization_of_small B hS t ι₀ t₀ ht₀ ht)
 
 /-- The base change `X ×_S Spec 𝒪^{sh}_{S,s}` of a morphism from a scheme of `B` to the strict
 henselization at a geometric point lies in `B`. -/
-theorem contains_strictHenselizationBaseChange {X : Scheme.{u}} (hX : B.Contains X) (f : X ⟶ S)
+theorem contains_strictHenselizationBaseChange {X : AlgebraicGeometry.Scheme.{u}} (hX : B.Contains X) (f : X ⟶ S)
     (s : GeometricPoint S) : B.Contains (strictHenselizationBaseChange B hS f s) :=
   Scheme.size_pullback_lt _ _ hX (contains_strictHenselization_of_contains B hS s)
 
 end AlgebraicGeometry
 
 end
+end Stacks

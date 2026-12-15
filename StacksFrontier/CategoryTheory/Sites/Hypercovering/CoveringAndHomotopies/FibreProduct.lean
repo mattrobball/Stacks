@@ -67,18 +67,18 @@ variable {C : Type u₁} [Category.{v₁} C] {D : Type u} [Category.{v} D] {F G 
   (f : F ⟶ H) (g : G ⟶ H) [∀ d, HasPullback (f.app d) (g.app d)]
 
 /-- The first projection of a pointwise fibre product of functors. -/
-@[simps] noncomputable def pointwisePullback.fst : pointwisePullback f g ⟶ F where
+@[simps] noncomputable def _root_.Stacks.CategoryTheory.Limits.pointwisePullback.fst : Stacks.CategoryTheory.Limits.pointwisePullback f g ⟶ F where
   app d := pullback.fst (f.app d) (g.app d)
   naturality _ _ _ := pullback.lift_fst _ _ _
 
 /-- The second projection of a pointwise fibre product of functors. -/
-@[simps] noncomputable def pointwisePullback.snd : pointwisePullback f g ⟶ G where
+@[simps] noncomputable def _root_.Stacks.CategoryTheory.Limits.pointwisePullback.snd : Stacks.CategoryTheory.Limits.pointwisePullback f g ⟶ G where
   app d := pullback.snd (f.app d) (g.app d)
   naturality _ _ _ := pullback.lift_snd _ _ _
 
 /-- A pointwise fibre product of functors is a fibre product in the functor category. -/
-theorem isPullback_pointwisePullback :
-    IsPullback (pointwisePullback.fst f g) (pointwisePullback.snd f g) f g :=
+theorem _root_.Stacks.CategoryTheory.Limits.isPullback_pointwisePullback :
+    IsPullback (Stacks.CategoryTheory.Limits.pointwisePullback.fst f g) (Stacks.CategoryTheory.Limits.pointwisePullback.snd f g) f g :=
   IsPullback.of_forall_isPullback_app fun d ↦ IsPullback.of_hasPullback (f.app d) (g.app d)
 
 end CategoryTheory.Limits
@@ -255,7 +255,7 @@ objects. -/
 noncomputable def matchingObjectFibreProductIso (a : K ⟶ L) (b : M ⟶ L) (n : ℕ) :
     (matchingObjectFunctor n).obj (SimplicialObject.fibreProduct a b) ≅
       Limits.pullback ((matchingObjectFunctor n).map a) ((matchingObjectFunctor n).map b) :=
-  ((isPullback_pointwisePullback a b).map (matchingObjectFunctor n)).isoIsPullback _ _
+  ((Limits.isPullback_pointwisePullback a b).map (matchingObjectFunctor n)).isoIsPullback _ _
     (IsPullback.of_hasPullback _ _)
 
 /-- A fibre product with a hypercovering is a hypercovering when the other morphism is covering
@@ -304,20 +304,20 @@ theorem isHypercovering_fibreProduct (J : Pretopology C)
         hp hr (hK.2 n) (hmatching n)
     let e := matchingObjectFibreProductIso a b n
     have hproj₁ : e.hom ≫ Limits.pullback.fst (F.map a) (F.map b) =
-        F.map (pointwisePullback.fst a b) :=
-      ((isPullback_pointwisePullback a b).map F).isoIsPullback_hom_fst _ _
+        F.map (Limits.pointwisePullback.fst a b) :=
+      ((Limits.isPullback_pointwisePullback a b).map F).isoIsPullback_hom_fst _ _
         (IsPullback.of_hasPullback (F.map a) (F.map b))
     have hproj₂ : e.hom ≫ Limits.pullback.snd (F.map a) (F.map b) =
-        F.map (pointwisePullback.snd a b) :=
-      ((isPullback_pointwisePullback a b).map F).isoIsPullback_hom_snd _ _
+        F.map (Limits.pointwisePullback.snd a b) :=
+      ((Limits.isPullback_pointwisePullback a b).map F).isoIsPullback_hom_snd _ _
         (IsPullback.of_hasPullback (F.map a) (F.map b))
     let u := ((SimplicialObject.coskAdj n).unit.app (SimplicialObject.fibreProduct a b)).app i
     have heq : u ≫ e.hom = c := by
       apply Limits.pullback.hom_ext
       · rw [Category.assoc, hproj₁]
-        exact (nat (pointwisePullback.fst a b)).trans (Limits.pullback.lift_fst _ _ _).symm
+        exact (nat (Limits.pointwisePullback.fst a b)).trans (Limits.pullback.lift_fst _ _ _).symm
       · rw [Category.assoc, hproj₂]
-        exact (nat (pointwisePullback.snd a b)).trans (Limits.pullback.lift_snd _ _ _).symm
+        exact (nat (Limits.pointwisePullback.snd a b)).trans (Limits.pullback.lift_snd _ _ _).symm
     change IsCoveringOver J u
     exact IsCoveringOver.of_comp_isIso J e.hom (heq ▸ hrel)
 

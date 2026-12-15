@@ -71,7 +71,7 @@ variable (C : ChowSituation.{u}) {P X : Scheme.{u}} (sX : X ⟶ C.S) [LocallyOfF
 /-- The inverse images under `π` of a pairwise disjoint family of opens of `Z` present the inverse
 image of their union as a decomposition into open and closed subschemes. -/
 private theorem isClopenDecomposition_homOfLE_preimage_iSup {P Z : Scheme.{u}} (π : P ⟶ Z)
-    {I : Type u} (V : I → Z.Opens) (hdisj : Pairwise fun i j ↦ Disjoint (V i) (V j)) :
+    {I : Type u} (V : I → Z.Opens) (hdisj : _root_.Pairwise fun i j ↦ Disjoint (V i) (V j)) :
     IsClopenDecomposition fun i ↦
       (P.homOfLE (Scheme.Hom.preimage_mono π (le_iSup V i))).opensRange := by
   refine isClopenDecomposition_of_isOpenImmersion_cover _ (fun x ↦ ?_) fun i l hil ↦ ?_
@@ -86,7 +86,7 @@ private theorem isClopenDecomposition_homOfLE_preimage_iSup {P Z : Scheme.{u}} (
 /-- A pairwise disjoint family of opens presents a decomposition of their union into open and
 closed subschemes, by the inclusions of its members. -/
 theorem isClopenDecomposition_homOfLE_iSup {Z : Scheme.{u}} {I : Type u} (V : I → Z.Opens)
-    (hdisj : Pairwise fun i j ↦ Disjoint (V i) (V j)) :
+    (hdisj : _root_.Pairwise fun i j ↦ Disjoint (V i) (V j)) :
     IsClopenDecomposition fun i ↦ (Z.homOfLE (le_iSup V i)).opensRange := by
   exact isClopenDecomposition_homOfLE_preimage_iSup (𝟙 Z) V hdisj
 
@@ -139,7 +139,7 @@ restricts to zero over every `V_i`, hence over their union, so it is pushed forw
 inverse image of `Y` (Stacks 02RX again); there it is in the image by hypothesis, and the map of
 Stacks 02TX commutes with that pushforward. -/
 theorem bundleMap_surjective_of_pieces {I : Type u} (V : I → X.Opens)
-    (hdisj : Pairwise fun i j ↦ Disjoint (V i) (V j)) (Y : X.IdealSheafData)
+    (hdisj : _root_.Pairwise fun i j ↦ Disjoint (V i) (V j)) (Y : X.IdealSheafData)
     (hY : (Y.support : Set X) = (⋃ i, (V i : Set X))ᶜ) (k : ℤ)
     (hV : ∀ i, letI := isInvertible_presheaf_modulePullback L (π ⁻¹ᵁ V i).ι
       Function.Surjective (bundleMap C ((V i).ι ≫ sX) ((π ⁻¹ᵁ V i).ι ≫ sP) (π ∣_ V i)
@@ -294,7 +294,7 @@ theorem bundleMap_surjective_of_relativeDimension_lt (C : ChowSituation.{u})
       fun Z ↦ Z.property.1.isGenericPoint_genericPoint (hclosed Z)
     choose W hηW htower using fun Z : I ↦ hL (η Z)
     have hloc : LocallyFinite fun Z : I ↦ (Z : Set X) := by
-      simpa using locallyFinite_irreducibleComponents_image (𝟙 X)
+      simpa using AlgebraicGeometry.locallyFinite_irreducibleComponents_image (𝟙 X)
     have hO : ∀ Z : I, IsClosed (⋃ Z' : {Z' : I // Z' ≠ Z}, (Z'.val : Set X)) := fun Z ↦
       (hloc.comp_injective Subtype.val_injective).isClosed_iUnion fun Z' ↦ hclosed Z'.val
     set V : I → X.Opens := fun Z ↦ W Z ⊓ ⟨_, (hO Z).isOpen_compl⟩ with hVdef
@@ -315,7 +315,7 @@ theorem bundleMap_surjective_of_relativeDimension_lt (C : ChowSituation.{u})
         rw [← (hη Z).def]
         exact (hclosed Z').closure_subset_iff.2 (Set.singleton_subset_iff.2 hZ')
       exact hne (Subtype.ext (Z.property.eq_of_le Z'.property.1 hsub).symm)
-    have hdisj : Pairwise fun Z Z' ↦ Disjoint (V Z) (V Z') := by
+    have hdisj : _root_.Pairwise fun Z Z' ↦ Disjoint (V Z) (V Z') := by
       intro Z Z' hne
       refine Opens.coe_disjoint.1 (Set.disjoint_left.2 fun x hx hx' ↦ hne ?_)
       obtain ⟨Z'', hZ''⟩ := hcomp x

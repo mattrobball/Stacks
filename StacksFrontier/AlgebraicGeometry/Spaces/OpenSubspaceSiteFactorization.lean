@@ -30,15 +30,17 @@ The conclusions are existentials: the scheme of the site is the one chosen by
 * [Stacks Project, Tag 02YU](https://stacks.math.columbia.edu/tag/02YU)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **A subfunctor of a scheme of the site whose inclusion is an open immersion is a scheme of the
 site.** Base-changing the inclusion along the identity presents the subfunctor as the functor of
@@ -78,3 +80,4 @@ theorem exists_isOpenImmersion_forall_factorsThrough_iff {T : BigFppfOver B S hS
 end AlgebraicGeometry.Space
 
 end
+end Stacks

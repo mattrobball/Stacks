@@ -30,6 +30,7 @@ is the object to which the proof of Stacks 08JY applies Stacks 08JX.
 * [Stacks Project, Tag 0DKK](https://stacks.math.columbia.edu/tag/0DKK)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.modulePushforward_additive
 attribute [local instance 10000] AlgebraicGeometry.Space.modules_abelian
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
@@ -40,11 +41,12 @@ attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsL
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space.HomSituation
+open scoped _root_.AlgebraicGeometry
 
 open CoherentSituation
 
@@ -52,13 +54,13 @@ attribute [local instance 10000] HasDerivedCategory.standard
 attribute [local instance] smallEtaleRingedSite_essentiallySmall
   Stacks.hasSheafCompose_forget₂_commRingCat pointTopology isGrothendieckAbelian_modules
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S} (s : HomSituation B S hS)
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S} (s : HomSituation B S hS)
 
 /-- **`K = Rf_* RSheafHom(P, 𝒢)` is perfect** (Stacks 08JY, by Stacks 0DKK): the base is
 Noetherian, `f` is locally of finite type and quasi-separated, `P` is perfect, and `𝒢` is
 coherent — quasi-coherent of finite type on the locally Noetherian space `X` — flat over the base
 with support proper over it. -/
-theorem isPerfect_derivedHomDirectImage (hTop : B.Contains (⊤_ Scheme.{u}))
+theorem isPerfect_derivedHomDirectImage (hTop : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u}))
     (hB : IsNoetherian B S hS hTop s.base.obj) (hf : IsLocallyOfFiniteType B S hS s.f.hom)
     (hfqs : IsQuasiSeparated B S hS s.f.hom) (hGft : SheafOfModules.IsFiniteTypeOnSite s.G)
     (hflat : IsFlatOver B S hS s.X.property s.f.hom s.G) (hproper : HasProperSupportOver s.f s.G)
@@ -71,7 +73,7 @@ theorem isPerfect_derivedHomDirectImage (hTop : B.Contains (⊤_ Scheme.{u}))
           (op P)).obj (DerivedCategory.Q.obj
             ((HomologicalComplex.single _ (ComplexShape.up ℤ) 0).obj s.G)))) := by
   have : Fact (HasEtaleLocalProperty B S hS s.X.obj
-      (fun V : Scheme.{u} => IsLocallyNoetherian V)) :=
+      (fun V : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsLocallyNoetherian V)) :=
     ⟨isLocallyNoetherian_of_isLocallyOfFiniteType B S hS s.X.property s.base.property s.f.hom
         hf hB.2.2⟩
   have := s.quasicoherent_G
@@ -83,7 +85,7 @@ theorem isPerfect_derivedHomDirectImage (hTop : B.Contains (⊤_ Scheme.{u}))
     (flatProperSupportComplex_single B S hS s.f hf s.G hGc hflat hcl hpr)
 
 /-- **`K = Rf_* RSheafHom(P, 𝒢)` is pseudo-coherent**, being perfect. -/
-theorem isPseudoCoherent_derivedHomDirectImage (hTop : B.Contains (⊤_ Scheme.{u}))
+theorem isPseudoCoherent_derivedHomDirectImage (hTop : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u}))
     (hB : IsNoetherian B S hS hTop s.base.obj) (hf : IsLocallyOfFiniteType B S hS s.f.hom)
     (hfqs : IsQuasiSeparated B S hS s.f.hom) (hGft : SheafOfModules.IsFiniteTypeOnSite s.G)
     (hflat : IsFlatOver B S hS s.X.property s.f.hom s.G) (hproper : HasProperSupportOver s.f s.G)
@@ -117,3 +119,4 @@ theorem isGE_derivedHomDirectImage
 end AlgebraicGeometry.Space.HomSituation
 
 end
+end Stacks

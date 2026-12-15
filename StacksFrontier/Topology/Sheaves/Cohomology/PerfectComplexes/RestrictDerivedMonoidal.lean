@@ -93,7 +93,7 @@ def mapDerivedCategoryMonoidalOfSheafTensor (F : Mod R ⥤ Mod R') [F.Additive]
     letI := derivedMonoidal R
     letI := derivedMonoidal R'
     F.mapDerivedCategory.Monoidal :=
-  Functor.mapDerivedCategoryMonoidal F hF (exists_kFlat_resolution R) (exists_kFlat_resolution R')
+  CategoryTheory.Functor.mapDerivedCategoryMonoidal F hF (exists_kFlat_resolution R) (exists_kFlat_resolution R')
 
 end Generic
 
@@ -105,7 +105,7 @@ variable (X : RingedSpace.{u, u}) (U : Opens X)
 
 /-- Restriction of `O_X`-modules to the open subspace `X|_U`, in the spelling of the module
 categories that the derived tensor product of Stacks 0FPB is stated at. -/
-abbrev restrictMod : Mod X.sheaf ⥤ Mod (X.restrict U.isOpenEmbedding).sheaf :=
+abbrev restrictMod : SheafOfModules.DerivedMonoidal.Mod X.sheaf ⥤ SheafOfModules.DerivedMonoidal.Mod (X.restrict U.isOpenEmbedding).sheaf :=
   Stacks.Cohomology.ClosedSupportPerfect.restrictModulesRing X U
 
 /-- Restriction to an open is additive. -/
@@ -134,8 +134,8 @@ instance restrictMod_preservesFiniteLimits : PreservesFiniteLimits (restrictMod 
 /-- **Derived restriction to an open of a ringed space is a strong monoidal functor** for the
 derived tensor product of Stacks 0FPB on `D(O_X)` and on `D(O_{X|_U})`. -/
 @[instance_reducible]
-def restrictDerivedMonoidal [HasDerivedCategory.{d} (Mod X.sheaf)]
-    [HasDerivedCategory.{d'} (Mod (X.restrict U.isOpenEmbedding).sheaf)] :
+def restrictDerivedMonoidal [HasDerivedCategory.{d} (SheafOfModules.DerivedMonoidal.Mod X.sheaf)]
+    [HasDerivedCategory.{d'} (SheafOfModules.DerivedMonoidal.Mod (X.restrict U.isOpenEmbedding).sheaf)] :
     letI := derivedCategoryMonoidalCategory X
     letI := derivedCategoryMonoidalCategory (X.restrict U.isOpenEmbedding)
     (restrictMod X U).mapDerivedCategory.Monoidal :=
@@ -146,8 +146,8 @@ def restrictDerivedMonoidal [HasDerivedCategory.{d} (Mod X.sheaf)]
 derived tensor product of Stacks 0FPB, then `N|_U` is a left dual of `M|_U` in `D(O_{X|_U})`:
 this is `CategoryTheory.ExactPairing.map` along `restrictDerivedMonoidal`. -/
 @[instance_reducible]
-def exactPairingRestrictOpen [HasDerivedCategory.{d} (Mod X.sheaf)]
-    [HasDerivedCategory.{d'} (Mod (X.restrict U.isOpenEmbedding).sheaf)]
+def exactPairingRestrictOpen [HasDerivedCategory.{d} (SheafOfModules.DerivedMonoidal.Mod X.sheaf)]
+    [HasDerivedCategory.{d'} (SheafOfModules.DerivedMonoidal.Mod (X.restrict U.isOpenEmbedding).sheaf)]
     (M N : DerivedModules X.sheaf)
     (pair : letI := derivedCategoryMonoidalCategory X; ExactPairing M N) :
     letI := derivedCategoryMonoidalCategory (X.restrict U.isOpenEmbedding)
@@ -156,6 +156,6 @@ def exactPairingRestrictOpen [HasDerivedCategory.{d} (Mod X.sheaf)]
   letI := derivedCategoryMonoidalCategory X
   letI := derivedCategoryMonoidalCategory (X.restrict U.isOpenEmbedding)
   letI := restrictDerivedMonoidal X U
-  ExactPairing.map _ M N
+  CategoryTheory.ExactPairing.map _ M N
 
 end Stacks.Cohomology.LeftDualPerfect

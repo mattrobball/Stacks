@@ -19,6 +19,7 @@ with homology, and they jointly reflect isomorphisms.
 * `CategoryTheory.ObjectProperty.IsConservativeFamilyOfPoints.quasiIso_of_sheafFiber`
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits
@@ -26,6 +27,7 @@ open CategoryTheory CategoryTheory.Limits
 universe w v v' u u'
 
 namespace CategoryTheory.ObjectProperty.IsConservativeFamilyOfPoints
+open scoped _root_.CategoryTheory.ObjectProperty _root_.CategoryTheory.ObjectProperty.IsConservativeFamilyOfPoints
 
 variable {C : Type u} [Category.{v} C] {J : GrothendieckTopology C} {R : Type u'} [Ring R]
   {P : ObjectProperty (GrothendieckTopology.Point.{max u' w} J)}
@@ -78,3 +80,4 @@ theorem quasiIso_of_sheafFiber {ι : Type*} {c : ComplexShape ι}
 end CategoryTheory.ObjectProperty.IsConservativeFamilyOfPoints
 
 end
+end Stacks

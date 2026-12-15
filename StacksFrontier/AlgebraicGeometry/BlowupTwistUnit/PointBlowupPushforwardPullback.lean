@@ -71,13 +71,13 @@ universe u
 
 namespace Stacks.BlowupTwistUnit
 
-variable {W : Scheme.{u}} [AlgebraicGeometry.IsIntegral W] [IsNoetherian W]
+variable {W : Scheme.{u}} [AlgebraicGeometry.IsIntegral W] [AlgebraicGeometry.IsNoetherian W]
 
 /-- **`b_*𝒪_{W'} ≅ 𝒪_W`** for the blowing up `b : W' ⟶ W` of an integral regular Noetherian
 surface at a closed point, this being
 `AlgebraicGeometry.isIso_unitToPushforwardObjUnit_blowUpToBase_vanishingIdeal_singleton`
 read as an isomorphism. -/
-def pushforwardUnitIsoUnit (hreg : IsRegular W) (hdim : topologicalKrullDim W = 2) (w : W)
+def pushforwardUnitIsoUnit (hreg : AlgebraicGeometry.IsRegular W) (hdim : topologicalKrullDim W = 2) (w : W)
     (hw : IsClosed ({w} : Set W)) :
     (Scheme.Modules.pushforward (AlgebraicGeometry.blowUpToBase
         (Scheme.IdealSheafData.vanishingIdeal (⟨{w}, hw⟩ : Closeds W)))).obj
@@ -96,7 +96,7 @@ at a closed point and `L` an invertible `𝒪_W`-module.
 The left unitor presents `b^*L` as `𝒪_{W'} ⊗ b^*L`, the projection formula of [Stacks, Tag 0FZE]
 in degree zero turns its direct image into `(b_*𝒪_{W'}) ⊗ L`, and
 `Stacks.BlowupTwistUnit.pushforwardUnitIsoUnit` followed by the left unitor again gives `L`. -/
-def pushforwardPullbackIso (hreg : IsRegular W) (hdim : topologicalKrullDim W = 2) (w : W)
+def pushforwardPullbackIso (hreg : AlgebraicGeometry.IsRegular W) (hdim : topologicalKrullDim W = 2) (w : W)
     (hw : IsClosed ({w} : Set W)) (L : W.Modules)
     [Stacks.SheafOfModules.IsInvertible W.presheaf W.ringCatSheaf.property L] :
     (Scheme.Modules.pushforward (AlgebraicGeometry.blowUpToBase

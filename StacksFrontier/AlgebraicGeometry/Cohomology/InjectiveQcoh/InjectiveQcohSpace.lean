@@ -125,12 +125,13 @@ chart that make the four inputs legitimate.
 * [Stacks Project, Tag 03LU](https://stacks.math.columbia.edu/tag/03LU)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsLocallyBijective
 
 @[expose] public section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
@@ -180,7 +181,7 @@ The hypothesis is the content of Stacks 03M9 for `j`; for a quasi-compact and qu
 `j` it is `AlgebraicGeometry.Space.isQuasicoherentOnSite_modulePushforward_of_qcqs`. -/
 noncomputable def chartQuasicoherentPushforward (j : Y ⟶ X)
     (hqc : ∀ M : QuasicoherentSheaves.{u, u} B S hS Y.obj Y.property,
-      ((modulePushforward B S hS j).obj M.obj).IsQuasicoherentOnSite) :
+      (SheafOfModules.IsQuasicoherentOnSite ((modulePushforward B S hS j).obj M.obj))) :
     QuasicoherentSheaves.{u, u} B S hS Y.obj Y.property ⥤
       QuasicoherentSheaves.{u, u} B S hS X.obj X.property :=
   ObjectProperty.lift _ (ObjectProperty.ι _ ⋙ modulePushforward B S hS j) hqc
@@ -196,7 +197,7 @@ structure ChartArtinianPresentation (X Y : AlgebraicSpaces B S hS) (j : Y ⟶ X)
   /-- **Stacks 03M9** for the chart: the direct image along `j` of a quasi-coherent module is
   quasi-coherent. -/
   pushforwardQuasicoherent : ∀ M : QuasicoherentSheaves.{u, u} B S hS Y.obj Y.property,
-    ((modulePushforward B S hS j).obj M.obj).IsQuasicoherentOnSite
+    (SheafOfModules.IsQuasicoherentOnSite ((modulePushforward B S hS j).obj M.obj))
   /-- **Stacks 077V** for the chart: the quasi-coherent modules on `Y` have enough
   injectives. -/
   enoughInjectives : EnoughInjectives (QuasicoherentSheaves.{u, u} B S hS Y.obj Y.property)
@@ -226,7 +227,7 @@ modules are fully faithful and both restrictions commute with them on the nose, 
 `CategoryTheory.Adjunction.restrictFullyFaithful` at two identity comparisons. -/
 noncomputable def chartQuasicoherentAdjunction (j : Y ⟶ X) (hjet : IsEtale B S hS j.hom)
     (hqc : ∀ M : QuasicoherentSheaves.{u, u} B S hS Y.obj Y.property,
-      ((modulePushforward B S hS j).obj M.obj).IsQuasicoherentOnSite) :
+      (SheafOfModules.IsQuasicoherentOnSite ((modulePushforward B S hS j).obj M.obj))) :
     quasicoherentPullbackOfIsEtale B S hS j hjet ⊣
       chartQuasicoherentPushforward B S hS j hqc :=
   (modulePullbackAdjunction B S hS j).restrictFullyFaithful
@@ -360,3 +361,4 @@ theorem exists_filtered_colimit_artinian_pushforwards_retract
 end AlgebraicGeometry.Space
 
 end
+end Stacks

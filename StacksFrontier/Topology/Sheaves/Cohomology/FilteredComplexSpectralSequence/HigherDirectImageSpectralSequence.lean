@@ -68,7 +68,7 @@ ringed-space module API requires.
 @[expose] public noncomputable section
 
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits Opposite TopologicalSpace
-open RingedSpaceModuleAdjunction
+open _root_.Stacks.RingedSpaceModuleAdjunction
 
 universe u
 
@@ -160,7 +160,7 @@ lemma hasPointwiseRightDerivedFunctor_homotopyPushforward :
       (HomotopyCategory.quasiIso (SheafOfModules.{u} (structureSheafRing X))
         (ComplexShape.up ℤ)) := by
   have : IsGrothendieckAbelian.{u} (SheafOfModules.{u} (structureSheafRing X)) := inferInstance
-  have h := Functor.hasPointwiseRightDerivedFunctor_and_isIso_app_of_exists_quasiIso_isKInjective
+  have h := CategoryTheory.Functor.hasPointwiseRightDerivedFunctor_and_isIso_app_of_exists_quasiIso_isKInjective
     (A := SheafOfModules.{u} (structureSheafRing X)) (homotopyPushforward f)
     (Stacks.Injectives.exists_quasiIso_isKInjective_of_isGrothendieckAbelian _)
   have := h.2 (D := DerivedCategory (SheafOfModules.{u} (structureSheafRing X)))
@@ -177,7 +177,7 @@ lemma isIso_pushforwardUnit_app_of_isKInjective
     IsIso (η.app ((HomotopyCategory.quotient
       (SheafOfModules.{u} (structureSheafRing X)) (ComplexShape.up ℤ)).obj I)) := by
   have : IsGrothendieckAbelian.{u} (SheafOfModules.{u} (structureSheafRing X)) := inferInstance
-  have h := Functor.hasPointwiseRightDerivedFunctor_and_isIso_app_of_exists_quasiIso_isKInjective
+  have h := CategoryTheory.Functor.hasPointwiseRightDerivedFunctor_and_isIso_app_of_exists_quasiIso_isKInjective
     (A := SheafOfModules.{u} (structureSheafRing X)) (homotopyPushforward f)
     (Stacks.Injectives.exists_quasiIso_isKInjective_of_isGrothendieckAbelian _)
   exact h.2 DerivedCategory.Qh Rf η I hI
@@ -234,7 +234,7 @@ complex of `O_X`-modules. -/
 def pushforwardFilteredComplex
     (J : CochainComplex.Filtered (SheafOfModules.{u} (structureSheafRing X))) :
     CochainComplex.Filtered (SheafOfModules.{u} (structureSheafRing Y)) :=
-  J.mapOfMono (pushforwardComplexFunctor f) (fun _ => inferInstance)
+  (CategoryTheory.FilteredObject.mapOfMono (A := J) (pushforwardComplexFunctor f) (fun _ => inferInstance))
 
 /-- The underlying complex of `pushforwardFilteredComplex f J` is the pushforward `f_*` of the
 underlying complex of `J`. -/
@@ -275,7 +275,7 @@ graded pieces. -/
 lemma nonempty_firstPageIso_gradedPieceHomology {C : Type*} [Category* C] [Abelian C]
     (M : CochainComplex.Filtered C) (p q : ℤ) :
     Nonempty (((CochainComplex.Filtered.spectralSequenceFunctor.obj M).page 1
-        (by omega)).X (p, q) ≅ ((FilteredObject.gr p).obj M).homology (p + q)) := by
+        (by omega)).X (p, q) ≅ ((CategoryTheory.FilteredObject.gr p).obj M).homology (p + q)) := by
   obtain ⟨_, _, _, h⟩ := FilteredComplexSpectralSequence.exists_iso_gradedPiece_zeroPage
     M (CochainComplex.filtrationSubobject M) (fun _ _ => rfl)
     (CochainComplex.filtrationSubobject_antitone M)
@@ -387,26 +387,26 @@ higher direct images of the graded pieces of `K`. -/
 lemma nonempty_pushforwardFirstPageIso (p q : ℤ) :
     Nonempty
       (((pushforwardSpectralSequence f R.obj).page 1 (by omega)).X (p, q) ≅
-        higherDirectImage (X := X) (Y := Y) Rf ((FilteredObject.gr p).obj K) (p + q)) := by
+        higherDirectImage (X := X) (Y := Y) Rf ((CategoryTheory.FilteredObject.gr p).obj K) (p + q)) := by
   obtain ⟨ePage⟩ := nonempty_firstPageIso_gradedPieceHomology
     (C := SheafOfModules.{u} (structureSheafRing Y)) (pushforwardFilteredComplex f R.obj) p q
   have := R.isKInjective_gr p
-  have : QuasiIso ((FilteredObject.gr p).map R.map) := R.quasiIso_gr p
-  let egr : (FilteredObject.gr p).obj (pushforwardFilteredComplex f R.obj) ≅
-      (pushforwardComplexFunctor f).obj ((FilteredObject.gr p).obj R.obj) := by
+  have : QuasiIso ((CategoryTheory.FilteredObject.gr p).map R.map) := R.quasiIso_gr p
+  let egr : (CategoryTheory.FilteredObject.gr p).obj (pushforwardFilteredComplex f R.obj) ≅
+      (pushforwardComplexFunctor f).obj ((CategoryTheory.FilteredObject.gr p).obj R.obj) := by
     change cokernel ((pushforwardComplexFunctor f).map
-        (R.obj.filtration.step (FilteredObject.succHom p))) ≅
+        ((CategoryTheory.Filtration.step R.obj.filtration (CategoryTheory.FilteredObject.succHom p)))) ≅
       (pushforwardComplexFunctor f).obj
-        (cokernel (R.obj.filtration.step (FilteredObject.succHom p)))
+        (cokernel ((CategoryTheory.Filtration.step R.obj.filtration (CategoryTheory.FilteredObject.succHom p))))
     exact CochainComplex.cokernelMapIsoOfInjective (modulePushforward f)
-      (R.obj.filtration.step (FilteredObject.succHom p))
+      ((CategoryTheory.Filtration.step R.obj.filtration (CategoryTheory.FilteredObject.succHom p)))
       (fun n => R.injective_step (p + 1) n)
   exact ⟨ePage ≪≫
     (HomologicalComplex.homologyFunctor _ (ComplexShape.up ℤ) (p + q)).mapIso egr ≪≫
     (higherDirectImageIsoPushforwardHomology f Rf η
-      ((FilteredObject.gr p).obj R.obj) (p + q)).symm ≪≫
+      ((CategoryTheory.FilteredObject.gr p).obj R.obj) (p + q)).symm ≪≫
     ((DerivedCategory.homologyFunctor (SheafOfModules.{u} (structureSheafRing Y)) (p + q)).mapIso
-      (Rf.mapIso (asIso (DerivedCategory.Q.map ((FilteredObject.gr p).map R.map))))).symm⟩
+      (Rf.mapIso (asIso (DerivedCategory.Q.map ((CategoryTheory.FilteredObject.gr p).map R.map))))).symm⟩
 
 include η in
 /-- Eventual vanishing and eventual invertibility of the higher direct images of the filtration
@@ -433,7 +433,7 @@ private lemma antitone_imageSubobject_higherDirectImageMap (n : ℤ) :
         Subobject (higherDirectImage Rf K.X n))) := by
   intro p p' hpp'
   have hcomp : K.filtration.diagram.map (homOfLE hpp').op ≫ K.filtration.ι.app (op p) =
-      K.filtration.ι.app (op p') := K.filtration.diagram_map_comp_ι_app _
+      K.filtration.ι.app (op p') := (CategoryTheory.Filtration.diagram_map_comp_ι_app K.filtration _)
   have hmap : higherDirectImageMap Rf (K.filtration.diagram.map (homOfLE hpp').op) n ≫
       higherDirectImageMap Rf (K.filtration.ι.app (op p)) n =
       higherDirectImageMap Rf (K.filtration.ι.app (op p')) n := by
@@ -458,7 +458,7 @@ private lemma exists_imageSubobject_higherDirectImageMap_eq_top_eq_bot {n p₀ p
       imageSubobject (higherDirectImageMap Rf (K.filtration.ι.app (op b)) n) = ⊥ := by
   refine ⟨p₀, max p₀ p₁, le_max_left _ _, ?_, ?_⟩
   · have := hiso p₀ le_rfl
-    exact Subobject.imageSubobject_eq_top_of_epi _
+    exact CategoryTheory.Subobject.imageSubobject_eq_top_of_epi _
   · rw [show higherDirectImageMap Rf (K.filtration.ι.app (op (max p₀ p₁))) n = 0 from
       (hzero _ (le_max_right _ _)).eq_of_src _ _, imageSubobject_zero]
 
@@ -473,7 +473,7 @@ private lemma mapIsoToOrderIso_inducedFiltrationStep (n s : ℤ) :
       (Subobject.map (pushforwardCmpTotal f Rf η R n).hom).obj (imageSubobject
           (higherDirectImageMap Rf (K.filtration.ι.app (op s)) n)) =
         (pushforwardFilteredComplex f R.obj).inducedFiltrationStep n s := by
-    rw [Subobject.map_imageSubobject (higherDirectImageMap Rf (K.filtration.ι.app (op s)) n)
+    rw [CategoryTheory.Subobject.map_imageSubobject (higherDirectImageMap Rf (K.filtration.ι.app (op s)) n)
       (pushforwardCmpTotal f Rf η R n)]
     calc
       _ = imageSubobject ((pushforwardCmpStep f Rf η R s n).hom ≫
@@ -505,9 +505,9 @@ lemma pushforward_converges
         (∀ n p : ℤ, F n p = imageSubobject
           (higherDirectImageMap Rf (K.filtration.ι.app (op p)) n)) ∧
         (∀ n : ℤ, ∃ a b : ℤ, a ≤ b ∧ F n a = ⊤ ∧ F n b = ⊥) ∧
-        (∀ p q : ℤ, (pushforwardSpectralSequence f R.obj).HasPageInfinityAt (p, q)) ∧
+        (∀ p q : ℤ, (CategoryTheory.SpectralSequence.HasPageInfinityAt (pushforwardSpectralSequence f R.obj) (p, q))) ∧
         ∀ p q : ℤ, Nonempty
-          ((pushforwardSpectralSequence f R.obj).pageInfinity (p, q) ≅
+          ((CategoryTheory.SpectralSequence.pageInfinity (pushforwardSpectralSequence f R.obj) (p, q)) ≅
             cokernel (Subobject.ofLE (F (p + q) (p + 1)) (F (p + q) p)
               (hF (p + q) (by omega)))) := by
   classical
@@ -527,8 +527,8 @@ lemma pushforward_converges
         (pushforwardFilteredComplex f R.obj).inducedFiltrationStep (p + q) p :=
     (pushforwardFilteredComplex f R.obj).inducedFiltrationStep_antitone (p + q) (by omega)
   exact ⟨eGr ≪≫
-    Subobject.cokernelMapIso (pushforwardCmpTotal f Rf η R (p + q)).symm _ _ hleFH ≪≫
-    Subobject.cokernelOfLEIsoOfEq
+    CategoryTheory.Subobject.cokernelMapIso (pushforwardCmpTotal f Rf η R (p + q)).symm _ _ hleFH ≪≫
+    CategoryTheory.Subobject.cokernelOfLEIsoOfEq
       ((Subobject.mapIsoToOrderIso
         (pushforwardCmpTotal f Rf η R (p + q)).symm).map_rel_iff'.2 hleFH)
       (antitone_imageSubobject_higherDirectImageMap Rf (p + q) (show p ≤ p + 1 by omega))
@@ -555,15 +555,15 @@ theorem relativeSpectralSequence_of_filteredKInjectiveResolution
     (j : K ⟶ J)
     (hj : QuasiIso j.hom)
     (hjStep : ∀ p : ℤ, QuasiIso (j.natTrans.app (op p)))
-    (hjGraded : ∀ p : ℤ, QuasiIso ((FilteredObject.gr p).map j))
+    (hjGraded : ∀ p : ℤ, QuasiIso ((CategoryTheory.FilteredObject.gr p).map j))
     (hStepInjective : ∀ p n : ℤ, Injective ((J.filtration.obj (op p)).X n))
     (hKInjective : J.X.IsKInjective)
     (hStepKInjective : ∀ p : ℤ, (J.filtration.obj (op p)).IsKInjective)
-    (hGradedKInjective : ∀ p : ℤ, ((FilteredObject.gr p).obj J).IsKInjective) :
+    (hGradedKInjective : ∀ p : ℤ, ((CategoryTheory.FilteredObject.gr p).obj J).IsKInjective) :
     let E := pushforwardSpectralSequence f J
     (∀ p q : ℤ, Nonempty
       ((E.page 1 (by omega)).X (p, q) ≅
-        higherDirectImage (X := X) (Y := Y) Rf ((FilteredObject.gr p).obj K) (p + q))) ∧
+        higherDirectImage (X := X) (Y := Y) Rf ((CategoryTheory.FilteredObject.gr p).obj K) (p + q))) ∧
       ((∀ n : ℤ, ∃ p₀ : ℤ, ∀ p : ℤ, p₀ ≤ p →
           IsZero (higherDirectImage Rf (K.filtration.obj (op p)) n)) →
         (∀ n : ℤ, ∃ p₁ : ℤ, ∀ p : ℤ, p ≤ p₁ →
@@ -574,9 +574,9 @@ theorem relativeSpectralSequence_of_filteredKInjectiveResolution
             (∀ n p : ℤ, F n p = imageSubobject
               (higherDirectImageMap Rf (K.filtration.ι.app (op p)) n)) ∧
             (∀ n : ℤ, ∃ a b : ℤ, a ≤ b ∧ F n a = ⊤ ∧ F n b = ⊥) ∧
-            (∀ p q : ℤ, E.HasPageInfinityAt (p, q)) ∧
+            (∀ p q : ℤ, (CategoryTheory.SpectralSequence.HasPageInfinityAt E (p, q))) ∧
             ∀ p q : ℤ, Nonempty
-              (E.pageInfinity (p, q) ≅
+              ((CategoryTheory.SpectralSequence.pageInfinity E (p, q)) ≅
                 cokernel (Subobject.ofLE (F (p + q) (p + 1)) (F (p + q) p)
                   (hF (p + q) (by omega))))) := by
   let R : FilteredKInjectiveResolution X K :=
@@ -601,13 +601,13 @@ theorem exists_relativeSpectralSequence_of_filteredComplex :
       ∃ (J : CochainComplex.Filtered (SheafOfModules.{u} (structureSheafRing X))) (j : K ⟶ J),
       QuasiIso j.hom ∧
       (∀ p : ℤ, QuasiIso (j.natTrans.app (op p))) ∧
-      (∀ p : ℤ, QuasiIso ((FilteredObject.gr p).map j)) ∧
+      (∀ p : ℤ, QuasiIso ((CategoryTheory.FilteredObject.gr p).map j)) ∧
       (∀ n : ℤ, Injective (J.X.X n)) ∧
       (∀ p n : ℤ, Injective ((J.filtration.obj (op p)).X n)) ∧
-      (∀ p n : ℤ, Injective (((FilteredObject.gr p).obj J).X n)) ∧
+      (∀ p n : ℤ, Injective (((CategoryTheory.FilteredObject.gr p).obj J).X n)) ∧
       (∀ p q : ℤ, Nonempty
         (((pushforwardSpectralSequence f J).page 1 (by omega)).X (p, q) ≅
-          higherDirectImage (X := X) (Y := Y) Rf ((FilteredObject.gr p).obj K) (p + q))) ∧
+          higherDirectImage (X := X) (Y := Y) Rf ((CategoryTheory.FilteredObject.gr p).obj K) (p + q))) ∧
       ((∀ n : ℤ, ∃ p₀ : ℤ, ∀ p : ℤ, p₀ ≤ p →
           IsZero (higherDirectImage Rf (K.filtration.obj (op p)) n)) →
         (∀ n : ℤ, ∃ p₁ : ℤ, ∀ p : ℤ, p ≤ p₁ →
@@ -619,9 +619,9 @@ theorem exists_relativeSpectralSequence_of_filteredComplex :
             (∀ n p : ℤ, F n p = imageSubobject
               (higherDirectImageMap Rf (K.filtration.ι.app (op p)) n)) ∧
             (∀ n : ℤ, ∃ a b : ℤ, a ≤ b ∧ F n a = ⊤ ∧ F n b = ⊥) ∧
-            (∀ p q : ℤ, (pushforwardSpectralSequence f J).HasPageInfinityAt (p, q)) ∧
+            (∀ p q : ℤ, (CategoryTheory.SpectralSequence.HasPageInfinityAt (pushforwardSpectralSequence f J) (p, q))) ∧
             ∀ p q : ℤ, Nonempty
-              ((pushforwardSpectralSequence f J).pageInfinity (p, q) ≅
+              ((CategoryTheory.SpectralSequence.pageInfinity (pushforwardSpectralSequence f J) (p, q)) ≅
                 cokernel (Subobject.ofLE (F (p + q) (p + 1)) (F (p + q) p)
                   (hF (p + q) (by omega))))) := by
   have hpt := hasPointwiseRightDerivedFunctor_homotopyPushforward f
@@ -635,11 +635,11 @@ theorem exists_relativeSpectralSequence_of_filteredComplex :
   have hKIStep := h.2.2.2.2.2.1
   have hj := h.2.2.2.2.2.2.2.2.1
   have hjStep := h.2.2.2.2.2.2.2.2.2.1
-  have hIGraded (p n : ℤ) : Injective (((FilteredObject.gr p).obj J).X n) :=
+  have hIGraded (p n : ℤ) : Injective (((CategoryTheory.FilteredObject.gr p).obj J).X n) :=
     h.2.2.2.1 p (p + 1) (by omega) n
-  have hKIGraded (p : ℤ) : ((FilteredObject.gr p).obj J).IsKInjective :=
+  have hKIGraded (p : ℤ) : ((CategoryTheory.FilteredObject.gr p).obj J).IsKInjective :=
     h.2.2.2.2.2.2.2.1 p (p + 1) (by omega)
-  have hjGraded (p : ℤ) : QuasiIso ((FilteredObject.gr p).map j) :=
+  have hjGraded (p : ℤ) : QuasiIso ((CategoryTheory.FilteredObject.gr p).map j) :=
     h.2.2.2.2.2.2.2.2.2.2.2 p (p + 1) (by omega)
   -- The derived-functor property is synthesized once and then used twice.
   have hRf : ((homotopyPushforward f).totalRightDerived DerivedCategory.Qh

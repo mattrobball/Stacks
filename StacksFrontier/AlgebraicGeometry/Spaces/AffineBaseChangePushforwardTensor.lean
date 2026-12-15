@@ -45,14 +45,16 @@ This is the identification `g'_* ℱ_B = ℱ ⊗_{\underline{A}} \underline{B}` 
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite TensorProduct
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite _root_.TensorProduct
 open Stacks.Cohomology.SiteModules
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
   {V W : BigFppfOver B S hS} {X X' : AlgebraicSpaces B S hS}
 
 /-- The ring `R = Γ(W, 𝒪)` of an object of the site over `V`, as a module over `A = Γ(V, 𝒪)`
@@ -127,7 +129,7 @@ theorem chartDiagramRestrict_pullbackToGlobalFunctions (U : SmallEtale B S hS X.
         (op (baseChangeChart B S hS pr hrep U)) := by
   have h := congrArg (fun f => ((BigFppfOver.toScheme B S hS).map f).appTop a)
     (preimage_comp_eq_of_isPullback B S hS p q sq hrep U)
-  simp only [Functor.map_comp, Scheme.Hom.comp_appTop, CommRingCat.comp_apply] at h
+  simp only [Functor.map_comp, AlgebraicGeometry.Scheme.Hom.comp_appTop, CommRingCat.comp_apply] at h
   exact h
 
 /-! ### The comparison of presheaves -/
@@ -279,24 +281,24 @@ def sectionsTensorToPushforwardPullback :
 
 section Bijective
 
-variable [IsAffine ((BigFppfOver.toScheme B S hS).obj V)]
-  [IsAffine ((BigFppfOver.toScheme B S hS).obj W)]
+variable [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj V)]
+  [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj W)]
 
 include sq in
 /-- **The comparison is bijective over the affine charts** when `ℱ` is quasi-coherent: there
 `U ×_X X'` is affine with ring `Γ(U) ⊗_A R`, and the sections of `pr^* ℱ` over it are
 `(Γ(U) ⊗_A R) ⊗_{Γ(U)} ℱ(U) = ℱ(U) ⊗_A R`. -/
-theorem bijective_sectionsTensorToPushforwardPullbackApp (hF : F.IsQuasicoherentOnSite)
+theorem bijective_sectionsTensorToPushforwardPullbackApp (hF : (SheafOfModules.IsQuasicoherentOnSite F))
     (U : SmallEtale B S hS X.obj)
-    (hU : IsAffine ((SmallEtale.toOver B S hS X.obj ⋙ BigFppfOver.toScheme B S hS).obj U)) :
+    (hU : AlgebraicGeometry.IsAffine ((SmallEtale.toOver B S hS X.obj ⋙ BigFppfOver.toScheme B S hS).obj U)) :
     Function.Bijective (sectionsTensorToPushforwardPullbackApp B S hS p q pr' sq hrep F U) := by
   have hpr : IsAffineHom B S hS pr.hom :=
     IsAffineHom.of_isPullback (AlgebraicSpaces.isPullback_hom _ _ _ sq)
       (isAffineHom_yoneda_map B S hS q)
   have hU' := isAffine_smallBaseChange_obj B S hS pr hrep hpr U hU
-  have : IsAffine ((BigFppfOver.toScheme B S hS).obj U.obj.left) := hU
+  have : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj U.obj.left) := hU
   set d := baseChangeChartDiagram B S hS pr hrep U
-  have hpo := isPushout_appTop_of_isPullback
+  have hpo := AlgebraicGeometry.isPushout_appTop_of_isPullback
     ((isPullback_smallBaseChange_of_isPullback B S hS p q sq hrep U).map
       (BigFppfOver.toScheme B S hS))
   let : Algebra Γ((BigFppfOver.toScheme B S hS).obj V, ⊤)
@@ -434,7 +436,7 @@ theorem sectionsTensorSheaf_map_toSpanSingleton_comp_unitIso_hom
           (globalSmul _ (baseFunctionsToGlobalSections B S hS p a) F)).hom := by
     ext U ⟨z⟩
     exact congrArg ULift.up (rid_lTensor_toSpanSingleton _ a z)
-  exact presheafToSheaf_map_comp_counit_of_comp_eq _ _ _ _ hw
+  exact CategoryTheory.presheafToSheaf_map_comp_counit_of_comp_eq _ _ _ _ hw
 
 /-! ### The isomorphism of sheaves -/
 
@@ -442,8 +444,8 @@ include sq in
 /-- **`ℱ ⊗_A R ≅ pr_* pr^* ℱ`** for a quasi-coherent `ℱ`: the comparison
 `AlgebraicGeometry.Space.sectionsTensorToPushforwardPullback`, sheafified, as an isomorphism of
 abelian sheaves on the small étale site of `X`. -/
-def sectionsTensorPushforwardPullbackIso [IsAffine ((BigFppfOver.toScheme B S hS).obj V)]
-    [IsAffine ((BigFppfOver.toScheme B S hS).obj W)] (hF : F.IsQuasicoherentOnSite) :
+def sectionsTensorPushforwardPullbackIso [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj V)]
+    [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj W)] (hF : (SheafOfModules.IsQuasicoherentOnSite F)) :
     (sectionsTensorSheaf B S hS X (baseFunctionsToGlobalSections B S hS p) F).obj
         (baseChangeTensorModule B S hS q) ≅
       (moduleToAbelianSheaf B S hS X).obj
@@ -516,8 +518,8 @@ include sq in
 /-- **The isomorphism `ℱ ⊗_A R ≅ pr_* pr^* ℱ` carries multiplication by `r ∈ R` to
 multiplication by `pr'^♯ r`.** -/
 theorem sectionsTensorPushforwardPullbackIso_hom_naturality
-    [IsAffine ((BigFppfOver.toScheme B S hS).obj V)]
-    [IsAffine ((BigFppfOver.toScheme B S hS).obj W)] (hF : F.IsQuasicoherentOnSite)
+    [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj V)]
+    [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj W)] (hF : (SheafOfModules.IsQuasicoherentOnSite F))
     (r : Γ((BigFppfOver.toScheme B S hS).obj W, ⊤)) :
     (sectionsTensorSheaf B S hS X (baseFunctionsToGlobalSections B S hS p) F).map
         (baseChangeTensorModuleMul B S hS q r) ≫
@@ -525,7 +527,7 @@ theorem sectionsTensorPushforwardPullbackIso_hom_naturality
       (sectionsTensorPushforwardPullbackIso B S hS p q pr' sq hrep F hF).hom ≫
         (moduleToAbelianSheaf B S hS X).map ((modulePushforward B S hS pr).map
           (globalSmul _ (pullbackFunction B S hS pr' r) ((modulePullback B S hS pr).obj F))) := by
-  have hgen := presheafToSheaf_map_comp_counit_of_comp_eq
+  have hgen := CategoryTheory.presheafToSheaf_map_comp_counit_of_comp_eq
     (sectionsTensorToPushforwardPullback B S hS p q pr' sq hrep F)
     (sectionsTensorToPushforwardPullback B S hS p q pr' sq hrep F) _
     ((moduleToAbelianSheaf B S hS X).map ((smallBaseChangeModulePushforward B S hS pr hrep).map
@@ -553,3 +555,4 @@ theorem sectionsTensorPushforwardPullbackIso_hom_naturality
     ((Category.assoc _ _ _).trans ((congrArg (_ ≫ ·) h3).trans (Category.assoc _ _ _).symm)))
 
 end AlgebraicGeometry.Space
+end Stacks

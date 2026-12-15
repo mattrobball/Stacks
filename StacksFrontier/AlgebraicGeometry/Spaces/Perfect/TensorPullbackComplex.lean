@@ -33,17 +33,19 @@ naturally in `M`: Stacks 03EL in each bidegree
   isomorphism of functors.
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.pullbackModules_smallEtale_additive
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
   {X X' Y : AlgebraicSpaces B S hS}
 
 attribute [local instance] smallEtaleRingedSite_hasSheafify
@@ -125,3 +127,4 @@ def tensorPullbackComplexPullbackIso (j : X' ⟶ X) (f : X ⟶ Y)
 end AlgebraicGeometry.Space
 
 end
+end Stacks

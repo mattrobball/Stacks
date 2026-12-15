@@ -159,14 +159,14 @@ public theorem cosplit_app_comp_map_op_map {V V' : Aᵒᵖ} (f : V ⟶ V') :
 /-- Opposites commute with iteration: the `n`-fold composite of `F.op` is the opposite of the
 `n`-fold composite of `F`. -/
 public theorem op_iterate {C : Type u₁} [Category.{v₁} C] (F : C ⥤ C) :
-    ∀ n : ℕ, F.op.iterate n = (F.iterate n).op
+    ∀ n : ℕ, (CategoryTheory.Functor.iterate F.op n) = ((CategoryTheory.Functor.iterate F n)).op
   | 0 => rfl
   | n + 1 => congrArg (· ⋙ F.op) (op_iterate F n)
 
 /-- On objects, the `n`-fold composite of `F.op` sends `op W` to the opposite of the `n`-fold
 composite of `F` at `W`. -/
 public theorem op_iterate_obj {C : Type u₁} [Category.{v₁} C] (F : C ⥤ C) (n : ℕ) (W : C) :
-    (F.op.iterate n).obj (op W) = op ((F.iterate n).obj W) := by
+    ((CategoryTheory.Functor.iterate F.op n)).obj (op W) = op (((CategoryTheory.Functor.iterate F n)).obj W) := by
   rw [op_iterate]
   rfl
 
@@ -179,29 +179,29 @@ components at `op X` of Godement's faces `Godement.face (cod adj)`, its degenera
 counit `cod adj`, i.e. the unit `η_X : X ⟶ T X` of the adjunction. -/
 public theorem exists_augmented_cobar (X : A) :
     ∃ (Z : SimplicialObject.Augmented Aᵒᵖ)
-      (h : ∀ n : ℕ, Z.left.obj (op ⦋n⦌) = ((mnd L R).op.iterate (n + 1)).obj (op X))
+      (h : ∀ n : ℕ, Z.left.obj (op ⦋n⦌) = ((CategoryTheory.Functor.iterate (mnd L R).op (n + 1))).obj (op X))
       (hZ : Z.right = op X),
-      (∀ n : ℕ, Z.left.obj (op ⦋n⦌) = op (((mnd L R).iterate (n + 1)).obj X)) ∧
+      (∀ n : ℕ, Z.left.obj (op ⦋n⦌) = op (((CategoryTheory.Functor.iterate (mnd L R) (n + 1))).obj X)) ∧
       (∀ (n : ℕ) (j : Fin (n + 2)),
         Z.left.δ j = eqToHom (h (n + 1)) ≫
-          (Godement.face (cod adj) (n + 1) j).app (op X) ≫ eqToHom (h n).symm) ∧
+          (CategoryTheory.Godement.face (cod adj) (n + 1) j).app (op X) ≫ eqToHom (h n).symm) ∧
       (∀ (n : ℕ) (j : Fin (n + 1)),
         Z.left.σ j = eqToHom (h n) ≫
-          (Godement.degeneracy (cos adj) n j).app (op X) ≫ eqToHom (h (n + 1)).symm) ∧
+          (CategoryTheory.Godement.degeneracy (cos adj) n j).app (op X) ≫ eqToHom (h (n + 1)).symm) ∧
       Z.hom.app (op ⦋0⦌) = eqToHom (h 0) ≫ (cod adj).app (op X) ≫ eqToHom hZ.symm := by
   obtain ⟨Y, hY, hYr, hδ, hσ, hhom⟩ :=
-    Godement.exists_augmented_standardResolution_whisker (cod adj) (cos adj) (𝟭 Aᵒᵖ) (𝟭 Aᵒᵖ)
+    CategoryTheory.Godement.exists_augmented_standardResolution_whisker (cod adj) (cos adj) (𝟭 Aᵒᵖ) (𝟭 Aᵒᵖ)
       (cos_comp_whiskerLeft_cod adj) (cos_comp_whiskerRight_cod adj) (cos_coassoc adj)
   set W : (Aᵒᵖ ⥤ Aᵒᵖ) ⥤ Aᵒᵖ := (evaluation Aᵒᵖ Aᵒᵖ).obj (op X) with hW
   set Z : SimplicialObject.Augmented Aᵒᵖ :=
     (SimplicialObject.Augmented.whiskeringObj _ _ W).obj Y with hZdef
-  have h : ∀ n : ℕ, Z.left.obj (op ⦋n⦌) = ((mnd L R).op.iterate (n + 1)).obj (op X) :=
+  have h : ∀ n : ℕ, Z.left.obj (op ⦋n⦌) = ((CategoryTheory.Functor.iterate (mnd L R).op (n + 1))).obj (op X) :=
     fun n => congrArg W.obj (hY n)
   have hZ : Z.right = op X := congrArg W.obj hYr
   refine ⟨Z, h, hZ, fun n => (h n).trans (op_iterate_obj _ _ _), fun n j => ?_, fun n j => ?_, ?_⟩
-  · exact Godement.Prep.map_eq_eqToHom_comp W (hδ n j)
-  · exact Godement.Prep.map_eq_eqToHom_comp W (hσ n j)
-  · exact (Category.comp_id _).trans (Godement.Prep.map_eq_eqToHom_comp W hhom)
+  · exact CategoryTheory.Godement.Prep.map_eq_eqToHom_comp W (hδ n j)
+  · exact CategoryTheory.Godement.Prep.map_eq_eqToHom_comp W (hσ n j)
+  · exact (Category.comp_id _).trans (CategoryTheory.Godement.Prep.map_eq_eqToHom_comp W hhom)
 
 /-! ### The extra degeneracy after applying the left adjoint -/
 
@@ -224,7 +224,7 @@ section Contraction
 
 variable (X : A) (Z : SimplicialObject.Augmented Bᵒᵖ)
   (h : ∀ n : ℕ,
-    Z.left.obj (op ⦋n⦌) = L.op.obj (((mnd L R).op.iterate (n + 1)).obj (op X)))
+    Z.left.obj (op ⦋n⦌) = L.op.obj (((CategoryTheory.Functor.iterate (mnd L R).op (n + 1))).obj (op X)))
   (hZ : Z.right = L.op.obj (op X))
 
 /-- **The contraction of the cobar resolution.**
@@ -240,16 +240,16 @@ it commute with the augmentation, with all the remaining faces and with the dege
 public def extraDegeneracy
     (hδ : ∀ (n : ℕ) (j : Fin (n + 2)),
       Z.left.δ j = eqToHom (h (n + 1)) ≫
-        L.op.map ((Godement.face (cod adj) (n + 1) j).app (op X)) ≫ eqToHom (h n).symm)
+        L.op.map ((CategoryTheory.Godement.face (cod adj) (n + 1) j).app (op X)) ≫ eqToHom (h n).symm)
     (hσ : ∀ (n : ℕ) (j : Fin (n + 1)),
       Z.left.σ j = eqToHom (h n) ≫
-        L.op.map ((Godement.degeneracy (cos adj) n j).app (op X)) ≫ eqToHom (h (n + 1)).symm)
+        L.op.map ((CategoryTheory.Godement.degeneracy (cos adj) n j).app (op X)) ≫ eqToHom (h (n + 1)).symm)
     (hhom : Z.hom.app (op ⦋0⦌)
       = eqToHom (h 0) ≫ L.op.map ((cod adj).app (op X)) ≫ eqToHom hZ.symm) :
     SimplicialObject.Augmented.ExtraDegeneracy Z where
   s' := eqToHom hZ ≫ (cosplit adj).app (op X) ≫ eqToHom (h 0).symm
   s n := eqToHom (h n) ≫
-    (cosplit adj).app (((mnd L R).op.iterate (n + 1)).obj (op X)) ≫ eqToHom (h (n + 1)).symm
+    (cosplit adj).app (((CategoryTheory.Functor.iterate (mnd L R).op (n + 1))).obj (op X)) ≫ eqToHom (h (n + 1)).symm
   s'_comp_ε := by
     rw [hhom]
     simp only [Category.assoc, eqToHom_trans_assoc, eqToHom_refl, Category.id_comp]
@@ -259,19 +259,19 @@ public def extraDegeneracy
     simp only [Category.assoc, eqToHom_trans_assoc, eqToHom_refl, Category.id_comp]
     exact cosplit_comp_op_map_comp adj ((cod adj).app (op X)) _ _
   s_comp_δ₀ n := by
-    rw [hδ, Godement.Prep.face_zero]
+    rw [hδ, CategoryTheory.Godement.Prep.face_zero]
     simp only [Category.assoc, eqToHom_trans_assoc, eqToHom_refl, Category.id_comp]
     exact cosplit_comp_cod_comp adj _ _ (by simp)
   s_comp_δ n i := by
     rw [hδ, hδ]
     simp only [Category.assoc, eqToHom_trans_assoc, eqToHom_refl, Category.id_comp]
     exact cosplit_comp_op_map_comp adj
-      ((Godement.face (cod adj) (n + 1) i).app (op X)) _ _
+      ((CategoryTheory.Godement.face (cod adj) (n + 1) i).app (op X)) _ _
   s_comp_σ n i := by
     rw [hσ, hσ]
     simp only [Category.assoc, eqToHom_trans_assoc, eqToHom_refl, Category.id_comp]
     exact cosplit_comp_op_map_comp adj
-      ((Godement.degeneracy (cos adj) n i).app (op X)) _ _
+      ((CategoryTheory.Godement.degeneracy (cos adj) n i).app (op X)) _ _
 
 end Contraction
 
@@ -288,7 +288,7 @@ equivalent, hence quasi-isomorphic, to `op (L X)` concentrated in degree `0`; in
 public theorem exists_homotopyEquiv_alternatingFaceMapComplex
     [Preadditive B] [HasZeroObject B] (X : A) :
     ∃ Z : SimplicialObject.Augmented Aᵒᵖ,
-      (∀ n : ℕ, Z.left.obj (op ⦋n⦌) = op (((mnd L R).iterate (n + 1)).obj X)) ∧
+      (∀ n : ℕ, Z.left.obj (op ⦋n⦌) = op (((CategoryTheory.Functor.iterate (mnd L R) (n + 1))).obj X)) ∧
       Z.right = op X ∧
       Nonempty (HomotopyEquiv
         (AlternatingFaceMapComplex.obj (SimplicialObject.Augmented.drop.obj
@@ -297,14 +297,14 @@ public theorem exists_homotopyEquiv_alternatingFaceMapComplex
   obtain ⟨Z, h, hZ, hobj, hδ, hσ, hhom⟩ := exists_augmented_cobar adj X
   have h' : ∀ n : ℕ,
       ((SimplicialObject.Augmented.whiskeringObj Aᵒᵖ Bᵒᵖ L.op).obj Z).left.obj (op ⦋n⦌)
-        = L.op.obj (((mnd L R).op.iterate (n + 1)).obj (op X)) :=
+        = L.op.obj (((CategoryTheory.Functor.iterate (mnd L R).op (n + 1))).obj (op X)) :=
     fun n => congrArg L.op.obj (h n)
   have hZ' : ((SimplicialObject.Augmented.whiskeringObj Aᵒᵖ Bᵒᵖ L.op).obj Z).right
       = L.op.obj (op X) := congrArg L.op.obj hZ
   have ed := extraDegeneracy adj X _ h' hZ'
-    (fun n j => Godement.Prep.map_eq_eqToHom_comp L.op (hδ n j))
-    (fun n j => Godement.Prep.map_eq_eqToHom_comp L.op (hσ n j))
-    ((Category.comp_id _).trans (Godement.Prep.map_eq_eqToHom_comp L.op hhom))
+    (fun n j => CategoryTheory.Godement.Prep.map_eq_eqToHom_comp L.op (hδ n j))
+    (fun n j => CategoryTheory.Godement.Prep.map_eq_eqToHom_comp L.op (hσ n j))
+    ((Category.comp_id _).trans (CategoryTheory.Godement.Prep.map_eq_eqToHom_comp L.op hhom))
   have hpt : _ = op (L.obj X) := hZ'
   exact ⟨Z, hobj, hZ, ⟨hpt ▸ ed.homotopyEquiv⟩⟩
 

@@ -128,19 +128,21 @@ square of `CategoryTheory.Subfunctor.isPullback_preimage` is an instance of the 
 * [Stacks Project, Tag 083Q](https://stacks.math.columbia.edu/tag/083Q)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 /-! ### The inverse image of a locally closed subspace -/
 
 /-- The preimage square of a subfunctor, as a cartesian square of algebraic spaces. -/
 private theorem isPullback_homMk_preimage
-    (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+    (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {X Y : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (f : Y ⟶ X) (Z : Subfunctor X)
     (hX : IsAlgebraicSpace B S hS X) (hY : IsAlgebraicSpace B S hS Y)
     (hZ : IsAlgebraicSpace B S hS Z.toFunctor)
@@ -155,7 +157,7 @@ private theorem isPullback_homMk_preimage
   IsPullback.of_map_of_faithful
     (F := ObjectProperty.ι (fun T : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u =>
       IsAlgebraicSpace B S hS T))
-    (Subfunctor.isPullback_preimage f Z)
+    (CategoryTheory.Subfunctor.isPullback_preimage f Z)
 
 /-- **Stacks 04CO, the locally closed clause.**  The inverse image of a locally closed subspace
 of an algebraic space along a morphism of algebraic spaces over `S` is a locally closed subspace
@@ -166,13 +168,13 @@ subspace of `U`; no étaleness is needed, the inverse image being the fibre prod
 Stacks 083Q and immersions being stable under base change by Stacks 02YW. -/
 @[stacks 04CO "Z_U = U ×_X Z is a locally closed subspace of U"]
 theorem isLocallyClosedSubspace_preimage
-    (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+    (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {X Y : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
     (f : Y ⟶ X) (Z : Subfunctor X)
     (hX : IsAlgebraicSpace B S hS X) (hY : IsAlgebraicSpace B S hS Y)
     (hZ : IsLocallyClosedSubspace B S hS Z) :
     IsLocallyClosedSubspace B S hS (Z.preimage f) := by
-  have hsq := Subfunctor.isPullback_preimage f Z
+  have hsq := CategoryTheory.Subfunctor.isPullback_preimage f Z
   have hP : IsAlgebraicSpace B S hS (Z.preimage f).toFunctor :=
     isAlgebraicSpace_of_iso B S hS hsq.isoPullback.symm
       (isAlgebraicSpace_pullback B S hS Z.ι f hZ.1 hY hX)
@@ -183,7 +185,7 @@ section Immersion
 
 attribute [local instance] pointTopology
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {U V X Z ZU ZV : AlgebraicSpaces B S hS}
 
 /-! ### The ambient open subspace of an immersion -/
@@ -395,3 +397,4 @@ end Immersion
 end AlgebraicGeometry.Space
 
 end
+end Stacks

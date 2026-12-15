@@ -68,12 +68,12 @@ theorem map_edge_comp_moduleComparison_rightDerivedCompIso_hom (n : ℕ) (M : A)
 /-- **The edge morphism commutes with pulling an exact functor out of the right derived
 functors.** -/
 theorem rightDerivedCompIso_hom_comp_map_edge (n : ℕ) (M : A) :
-    (Γ.rightDerivedCompIso U n).hom.app (P.obj M) ≫ U.map ((edge P Γ n).app M) =
-      (edge P (Γ ⋙ U) n).app M ≫ ((P ⋙ Γ).rightDerivedCompIso U n).hom.app M := by
+    ((CategoryTheory.Functor.rightDerivedCompIso Γ U n)).hom.app (P.obj M) ≫ U.map ((edge P Γ n).app M) =
+      (edge P (Γ ⋙ U) n).app M ≫ ((CategoryTheory.Functor.rightDerivedCompIso (P ⋙ Γ) U n)).hom.app M := by
   have h := map_edge_comp_moduleComparison_rightDerivedCompIso_hom P Γ U n M
   rw [Stacks.DerivedIndexing.moduleComparison_rightDerivedCompIso_refl_app,
     Stacks.DerivedIndexing.moduleComparison_rightDerivedCompIso_refl_app] at h
-  rw [← cancel_mono (((P ⋙ Γ).rightDerivedCompIso U n).inv.app M), Category.assoc, h,
+  rw [← cancel_mono (((CategoryTheory.Functor.rightDerivedCompIso (P ⋙ Γ) U n)).inv.app M), Category.assoc, h,
     Iso.hom_inv_id_app_assoc, Category.assoc, Iso.hom_inv_id_app]
   exact (Category.comp_id _).symm
 
@@ -97,12 +97,12 @@ variable [HasDerivedCategory A] [HasDerivedCategory B]
 map induced by `σ : P ⋙ Γ ⟶ Γ` is the edge morphism of `(P, Γ ⋙ U)` followed by the map induced
 by `σ ▷ U`. -/
 theorem rightDerivedCompIso_hom_map_rightDerivedIso_edgePlus (σ : P ⋙ Γ ⟶ Γ) (n : ℕ) (M : A) :
-    (Γ.rightDerivedCompIso U n).hom.app (P.obj M) ≫
+    ((CategoryTheory.Functor.rightDerivedCompIso Γ U n)).hom.app (P.obj M) ≫
         U.map ((Stacks.DerivedIndexing.rightDerivedIso Γ n).hom.app (P.obj M)) ≫
         U.map ((Stacks.DerivedIndexing.rightDerivedPlusEdge P Γ (n : ℤ)).app M ≫
           (Stacks.DerivedIndexing.rightDerivedPlusNatTrans σ (n : ℤ)).app M) =
       (edge P (Γ ⋙ U) n).app M ≫ (NatTrans.rightDerived (Functor.whiskerRight σ U) n).app M ≫
-        (Γ.rightDerivedCompIso U n).hom.app M ≫
+        ((CategoryTheory.Functor.rightDerivedCompIso Γ U n)).hom.app M ≫
         U.map ((Stacks.DerivedIndexing.rightDerivedIso Γ n).hom.app M) :=
   pasting_aux U (Stacks.DerivedIndexing.edge_comp_rightDerivedIso P Γ n M)
     (NatTrans.congr_app (Stacks.DerivedIndexing.rightDerivedIso_hom_naturality σ n) M)

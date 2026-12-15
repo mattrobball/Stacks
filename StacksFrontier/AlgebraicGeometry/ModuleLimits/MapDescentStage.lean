@@ -68,7 +68,7 @@ universe u
 
 namespace Stacks.AlgebraicGeometry.ModuleLimits
 
-open Scheme.Modules
+open _root_.AlgebraicGeometry.Scheme.Modules
 
 /-! ### The canonical identification as an isomorphism -/
 

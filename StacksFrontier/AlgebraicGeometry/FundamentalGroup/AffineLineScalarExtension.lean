@@ -62,7 +62,7 @@ abbrev artinSchreierCoverRing (p : ℕ) (a : Γ(T, ⊤)) : Type u :=
 /-- **The Artin–Schreier cover `y ^ p - y = a`** of an affine scheme `T` of characteristic `p`,
 as a finite étale cover: `Spec Γ(T)[y]/(y ^ p - y - a) ⟶ Spec Γ(T) ≅ T`. -/
 @[sga "1 X 1.10" "partial"]
-def artinSchreierCover : FiniteEtaleOver T :=
+def artinSchreierCover : AlgebraicGeometry.FiniteEtaleOver T :=
   have := finite_adjoinRootAS a hp
   have := etale_adjoinRootAS a hp hT
   MorphismProperty.Over.mk ⊤
@@ -207,7 +207,7 @@ theorem mem_range_algebraMap_of_ringHom_artinSchreierCoverRing {p : ℕ} [hp : F
       ← hφ, ← he, RingEquiv.symm_apply_apply]
   -- so `σ(μ) / μ ∈ 𝐅_p`, and then `μ ∈ k`
   obtain ⟨i, -, hi⟩ := exists_castHom_eq_of_pow_eq hp.out (CharP.cast_eq_zero k' p) _
-    (pow_eq_self_of_ringArtinSchreier_eq_C_mul _ _ hw)
+    (Polynomial.pow_eq_self_of_ringArtinSchreier_eq_C_mul _ _ hw)
   refine ⟨((i : k) - 1)⁻¹, ?_⟩
   rw [map_inv₀, map_sub, map_natCast, map_one, ← hi, hσ, add_mul, mul_inv_cancel₀ hμ0,
     one_mul, add_sub_cancel_left, inv_inv]
@@ -222,9 +222,9 @@ geometric point `x` of `𝐀¹_{k'}` the map of étale fundamental groups
   sga "1 XIII 2.13" "partial"]
 theorem not_bijective_etaleFundamentalGroupMap_affineLine {p : ℕ} [hp : Fact p.Prime] [CharP k p]
     [IsAlgClosed k] [IsAlgClosed k'] (hk : ¬ Function.Surjective (algebraMap k k'))
-    (x : GeometricPoint (scalarExtension k k' (affineLineStructure k))) :
+    (x : AlgebraicGeometry.GeometricPoint (scalarExtension k k' (affineLineStructure k))) :
     ¬ Function.Bijective
-      (etaleFundamentalGroupMap (scalarExtensionFst k k' (affineLineStructure k)) x) := by
+      (AlgebraicGeometry.etaleFundamentalGroupMap (scalarExtensionFst k k' (affineLineStructure k)) x) := by
   intro hbij
   have : CharP k' p := charP_of_injective_algebraMap' k p
   let g := scalarExtensionFst k k' (affineLineStructure k)
@@ -240,14 +240,14 @@ theorem not_bijective_etaleFundamentalGroupMap_affineLine {p : ℕ} [hp : Fact p
   let a := e.symm (C μ * Polynomial.X)
   let V := artinSchreierCover hp.out.one_lt hX' a
   obtain ⟨U, ⟨α⟩⟩ :=
-    (essSurj_finiteEtaleBaseChange_of_bijective_etaleFundamentalGroupMap g x hbij).mem_essImage V
+    (AlgebraicGeometry.essSurj_finiteEtaleBaseChange_of_bijective_etaleFundamentalGroupMap g x hbij).mem_essImage V
   -- the action of `σ` on `U ×_k k'`, transported to `V`
   let τ := scalarExtensionAffineLineMap σ.toAlgHom
-  let τU : pullback U.hom g ⟶ pullback U.hom g := pullback.map U.hom g U.hom g (𝟙 _) τ (𝟙 _)
+  let τU : Limits.pullback U.hom g ⟶ Limits.pullback U.hom g := pullback.map U.hom g U.hom g (𝟙 _) τ (𝟙 _)
     (by simp) (by rw [Category.comp_id, scalarExtensionAffineLineMap_fst])
   have hτU : τU ≫ pullback.snd U.hom g = pullback.snd U.hom g ≫ τ := pullback.lift_snd _ _ _
-  let αh : pullback U.hom g ⟶ V.left := α.hom.left
-  let αi : V.left ⟶ pullback U.hom g := α.inv.left
+  let αh : Limits.pullback U.hom g ⟶ V.left := α.hom.left
+  let αi : V.left ⟶ Limits.pullback U.hom g := α.inv.left
   have h₁ : αh ≫ V.hom = pullback.snd U.hom g := MorphismProperty.Over.w α.hom
   have h₂ : αi ≫ pullback.snd U.hom g = V.hom := MorphismProperty.Over.w α.inv
   let ψ : V.left ⟶ V.left := αi ≫ τU ≫ αh
@@ -273,9 +273,9 @@ the content of that conclusion for the invariants `π₁` and `H¹` of the homot
 theorem exists_not_bijective_etaleFundamentalGroupMap_affineLine {p : ℕ} [Fact p.Prime]
     [CharP k p] [IsAlgClosed k] :
     ∃ (k' : Type u) (_ : Field k') (_ : Algebra k k') (_ : IsAlgClosed k'),
-      ∀ x : GeometricPoint (scalarExtension k k' (affineLineStructure k)),
+      ∀ x : AlgebraicGeometry.GeometricPoint (scalarExtension k k' (affineLineStructure k)),
         ¬ Function.Bijective
-          (etaleFundamentalGroupMap (scalarExtensionFst k k' (affineLineStructure k)) x) :=
+          (AlgebraicGeometry.etaleFundamentalGroupMap (scalarExtensionFst k k' (affineLineStructure k)) x) :=
   ⟨AlgebraicClosure (RatFunc k), inferInstance, inferInstance, inferInstance,
     not_bijective_etaleFundamentalGroupMap_affineLine k (AlgebraicClosure (RatFunc k)) (p := p)
       (not_surjective_algebraMap_algebraicClosure_ratFunc k)⟩

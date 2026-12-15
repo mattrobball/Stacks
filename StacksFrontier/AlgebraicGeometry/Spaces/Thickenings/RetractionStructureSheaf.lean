@@ -27,15 +27,17 @@ any part of its statement.
 * [Stacks Project, Tag 0DLL](https://stacks.math.columbia.edu/tag/0DLL)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
   {X X' : AlgebraicSpaces B S hS} {i : X ⟶ X'} (hi : IsThickeningHom B S hS i)
   {q : X' ⟶ X} (h : i ≫ q = 𝟙 X) (hq : yoneda.relativelyRepresentable q.hom)
 
@@ -69,12 +71,12 @@ abbrev thickeningRetractionRestriction :
 functions composing to the identity. -/
 theorem Γ_map_op_comp_three_eq_id {P Q R : BigFppfOver B S hS} (f : P ⟶ Q) (g : Q ⟶ R)
     (e : R ⟶ P) (hfg : f ≫ g ≫ e = 𝟙 P) :
-    Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map e).op ≫
-      Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map g).op ≫
-        Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map f).op = 𝟙 _ := by
-  rw [← Scheme.Γ.map_comp, ← Scheme.Γ.map_comp, ← op_comp, ← op_comp,
+    AlgebraicGeometry.Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map e).op ≫
+      AlgebraicGeometry.Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map g).op ≫
+        AlgebraicGeometry.Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map f).op = 𝟙 _ := by
+  rw [← AlgebraicGeometry.Scheme.Γ.map_comp, ← AlgebraicGeometry.Scheme.Γ.map_comp, ← op_comp, ← op_comp,
     ← (BigFppfOver.toScheme B S hS).map_comp, ← (BigFppfOver.toScheme B S hS).map_comp,
-    Category.assoc, hfg, CategoryTheory.Functor.map_id, op_id, Scheme.Γ.map_id]
+    Category.assoc, hfg, CategoryTheory.Functor.map_id, op_id, AlgebraicGeometry.Scheme.Γ.map_id]
 
 /-- **`s ≫ r = 𝟙`**: pulling a function on `U` back to `U ×_X X'` and restricting it to the
 section `U ⟶ U ×_X X'` gives it back. -/
@@ -113,3 +115,4 @@ theorem isPullback_toScheme_smallBaseChange_of_isPullback {T T₀ : BigFppfOver 
 end AlgebraicGeometry.Space
 
 end
+end Stacks

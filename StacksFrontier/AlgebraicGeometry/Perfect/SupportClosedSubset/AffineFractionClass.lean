@@ -117,6 +117,7 @@ tildes is the tilde of a cokernel and global sections read it off.
 * [Stacks Project, Tag 0G7R](https://stacks.math.columbia.edu/tag/0G7R)
 -/
 
+namespace Stacks
 @[expose] public section
 
 universe u v
@@ -135,12 +136,12 @@ theorem eq_topIndex (s : {s : Finset (Fin (d + 1)) // s.card = d + 1}) :
 /-- The differential `Cech.cechD f M d` is the last nonzero differential of the extended
 alternating Čech complex, the one landing in the top degree `c = d + 1`. -/
 theorem cechComplex_d_last :
-    (cechComplex f M).d d (d + 1) = ModuleCat.ofHom (cechD f M d) := by
-  simp [cechComplex]
+    (Root.Cech.cechComplex f M).d d (d + 1) = ModuleCat.ofHom (cechD f M d) := by
+  simp [Root.Cech.cechComplex]
 
 /-- The fraction `m/(f₁⋯f_c)`, as an element of the top term `M_{f₁⋯f_c}` of the extended
 alternating Čech complex of `M`. -/
-noncomputable def topFraction : M →ₗ[R] cechTerm f M (d + 1) :=
+noncomputable def topFraction : M →ₗ[R] Root.Cech.cechTerm f M (d + 1) :=
   (DirectSum.lof R {s : Finset (Fin (d + 1)) // s.card = d + 1} (fun s => cechMod f M s.val)
       ⟨Finset.univ, Finset.card_fin _⟩).comp
     ((LocalizedModule.divBy
@@ -267,7 +268,7 @@ This is the map by which Tag 0G7R describes `c_{f₁,…,f_c}` of Tag 0G7Q when 
 implementation notes. -/
 noncomputable def supportedFraction :
     (M ⧸ Ideal.span (Set.range f) • (⊤ : Submodule R M)) →ₗ[R]
-      cechTerm f M (d + 1) ⧸ LinearMap.range (cechD f M d) :=
+      Root.Cech.cechTerm f M (d + 1) ⧸ LinearMap.range (cechD f M d) :=
   Submodule.liftQ _ ((LinearMap.range (cechD f M d)).mkQ.comp (topFraction f M))
     (smul_top_le_ker f M)
 
@@ -285,3 +286,4 @@ theorem supportedFraction_mk (s : M) :
 end Cech
 
 end
+end Stacks

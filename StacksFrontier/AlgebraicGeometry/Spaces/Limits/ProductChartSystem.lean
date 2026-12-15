@@ -26,19 +26,21 @@ change to `c.pt`. A kernel pair of `a₀` base changes to a kernel pair of each 
 * `AlgebraicGeometry.Space.isPullback_productChartKernelPair`: base change of a kernel pair.
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] IsCofiltered.isConnected preservesLimitsOfShape_walkingCospan_toScheme
 
 section BaseChange
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
   {I : Type u} [Category.{u} I] (T : I ⥤ BigFppfOver B S hS) (c : Cone T) (i₀ : I)
   {U₀ : BigFppfOver B S hS} (p : U₀ ⟶ T.obj i₀)
 
@@ -60,18 +62,18 @@ noncomputable def isLimitPostPullbackCone [IsCofiltered I]
   have h₂ := isLimitOfPreserves
     (Over.pullback ((BigFppfOver.toScheme B S hS).map p) ⋙ Over.forget _) h₁
   exact IsLimit.mapConeEquiv (Functor.isoWhiskerRight
-    (Over.postPullbackIso (BigFppfOver.toScheme B S hS) p).symm (Over.forget _)) h₂
+    (CategoryTheory.Over.postPullbackIso (BigFppfOver.toScheme B S hS) p).symm (Over.forget _)) h₂
 
 end BaseChange
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S} (X₀ : AlgebraicSpaces B S hS)
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S} (X₀ : AlgebraicSpaces B S hS)
   {I : Type u} [Category.{u} I] (T : I ⥤ BigFppfOver B S hS) (i₀ : I)
   {U₀ : BigFppfOver B S hS} (a₀ : yoneda.obj U₀ ⟶ (productSpace X₀ (T.obj i₀)).obj)
 
 /-- The system of charts `U₀ ×_{T i₀} T j` of the base changes `h_{T j} ⨯ X₀`, indexed by the
 morphisms `j ⟶ i₀`. -/
 noncomputable def productChartSystem : Over i₀ ⥤ BigFppfOver B S hS where
-  obj k := pullback (productChartBase X₀ a₀) (T.map k.hom)
+  obj k := Limits.pullback (productChartBase X₀ a₀) (T.map k.hom)
   map {k k'} f := pullback.map _ _ _ _ (𝟙 _) (T.map f.left) (𝟙 _)
     (by rw [Category.comp_id, Category.id_comp])
     (by rw [Category.comp_id, ← T.map_comp, Over.w f])
@@ -83,12 +85,12 @@ noncomputable def productChartSystem : Over i₀ ⥤ BigFppfOver B S hS where
 /-- The object of `AlgebraicGeometry.Space.productChartSystem` at `k : j ⟶ i₀` is the fibre
 product `U₀ ×_{T i₀} T j`. -/
 theorem productChartSystem_obj (k : Over i₀) :
-    (productChartSystem X₀ T i₀ a₀).obj k = pullback (productChartBase X₀ a₀) (T.map k.hom) :=
+    (productChartSystem X₀ T i₀ a₀).obj k = Limits.pullback (productChartBase X₀ a₀) (T.map k.hom) :=
   rfl
 
 /-- The chart `U₀ ×_{T i₀} c.pt` of the base change to the cone point. -/
 noncomputable def productChartCone (c : Cone T) : Cone (productChartSystem X₀ T i₀ a₀) where
-  pt := pullback (productChartBase X₀ a₀) (c.π.app i₀)
+  pt := Limits.pullback (productChartBase X₀ a₀) (c.π.app i₀)
   π :=
     { app k := pullback.map _ _ _ _ (𝟙 _) (c.π.app k.left) (𝟙 _)
         (by rw [Category.comp_id, Category.id_comp]) (by rw [Category.comp_id, c.w])
@@ -240,7 +242,7 @@ theorem productChartBase_comp {R₀ : BigFppfOver B S hS} (g : R₀ ⟶ U₀)
 noncomputable def productChartPairMap {R₀ : BigFppfOver B S hS} (g : R₀ ⟶ U₀)
     (a₂ : yoneda.obj R₀ ⟶ (productSpace X₀ T₀).obj) (hg : yoneda.map g ≫ a₁ = a₂)
     {V : BigFppfOver B S hS} (k : V ⟶ T₀) :
-    pullback (productChartBase X₀ a₂) k ⟶ pullback (productChartBase X₀ a₁) k :=
+    Limits.pullback (productChartBase X₀ a₂) k ⟶ Limits.pullback (productChartBase X₀ a₁) k :=
   pullback.map _ _ _ _ g (𝟙 _) (𝟙 _)
     (by rw [Category.comp_id, productChartBase_comp X₀ a₁ g a₂ hg])
     (by rw [Category.comp_id, Category.id_comp])
@@ -298,7 +300,7 @@ theorem isPullback_productChartKernelPair {R₀ : BigFppfOver B S hS} {s₀ t₀
     IsPullback (yoneda.map (productChartPairMap X₀ a₁ s₀ a₂ hs k))
       (yoneda.map (productChartPairMap X₀ a₁ t₀ a₂ ht k))
       (productChartMap X₀ a₁ k) (productChartMap X₀ a₁ k) := by
-  refine IsPullback.of_isPullback_kernelPair hk (isPullback_productChartMap X₀ a₁ k)
+  refine CategoryTheory.IsPullback.of_isPullback_kernelPair hk (isPullback_productChartMap X₀ a₁ k)
     (ρ := yoneda.map (pullback.fst (productChartBase X₀ a₂) k)) ?_ ?_ ?_ ?_
   · rw [← Functor.map_comp, ← Functor.map_comp, productChartPairMap_fst]
   · rw [← Functor.map_comp, ← Functor.map_comp, productChartPairMap_fst]
@@ -333,7 +335,7 @@ theorem isPullback_toScheme_productChartSystem_obj (k : Over i₀) :
       ((BigFppfOver.toScheme B S hS).map (T.map k.hom)) :=
   (IsPullback.of_hasPullback _ _).map _
 
-variable [∀ i, IsAffine ((BigFppfOver.toScheme B S hS).obj (T.obj i))]
+variable [∀ i, AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj (T.obj i))]
 
 /-- For a system of affine schemes, the transition morphisms of the system of charts are
 affine. -/
@@ -342,7 +344,7 @@ instance isAffineHom_productChartSystem_map {k k' : Over i₀} (f : k ⟶ k') :
       ((BigFppfOver.toScheme B S hS).map ((productChartSystem X₀ T i₀ a₀).map f)) :=
   MorphismProperty.of_isPullback (P := @_root_.AlgebraicGeometry.IsAffineHom)
     ((isPullback_productChartSystem_map X₀ T i₀ a₀ f).map (BigFppfOver.toScheme B S hS)).flip
-    (isAffineHom_of_isAffine ((BigFppfOver.toScheme B S hS).map (T.map f.left)))
+    (AlgebraicGeometry.isAffineHom_of_isAffine ((BigFppfOver.toScheme B S hS).map (T.map f.left)))
 
 /-- For a system of affine schemes and quasi-compact `U₀`, every chart of the system is
 quasi-compact. -/
@@ -350,34 +352,34 @@ instance compactSpace_productChartSystem_obj
     [CompactSpace ((BigFppfOver.toScheme B S hS).obj U₀)] (k : Over i₀) :
     CompactSpace ((BigFppfOver.toScheme B S hS).obj ((productChartSystem X₀ T i₀ a₀).obj k)) := by
   have : _root_.AlgebraicGeometry.IsAffineHom
-      ((BigFppfOver.toScheme B S hS).map (T.map k.hom)) := isAffineHom_of_isAffine _
+      ((BigFppfOver.toScheme B S hS).map (T.map k.hom)) := AlgebraicGeometry.isAffineHom_of_isAffine _
   have : _root_.AlgebraicGeometry.QuasiCompact ((BigFppfOver.toScheme B S hS).map
       (pullback.fst (productChartBase X₀ a₀) (T.map k.hom))) :=
     MorphismProperty.of_isPullback (P := @_root_.AlgebraicGeometry.QuasiCompact)
       (isPullback_toScheme_productChartSystem_obj X₀ T i₀ a₀ k).flip inferInstance
-  exact @QuasiCompact.compactSpace_of_compactSpace _ _
+  exact @AlgebraicGeometry.QuasiCompact.compactSpace_of_compactSpace _ _
     ((BigFppfOver.toScheme B S hS).map (pullback.fst (productChartBase X₀ a₀) (T.map k.hom)))
     this inferInstance
 
 /-- For a system of affine schemes and affine `U₀`, every chart of the system is affine. -/
-instance isAffine_productChartSystem_obj [IsAffine ((BigFppfOver.toScheme B S hS).obj U₀)]
+instance isAffine_productChartSystem_obj [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj U₀)]
     (k : Over i₀) :
-    IsAffine ((BigFppfOver.toScheme B S hS).obj ((productChartSystem X₀ T i₀ a₀).obj k)) := by
+    AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj ((productChartSystem X₀ T i₀ a₀).obj k)) := by
   have hP := isPullback_toScheme_productChartSystem_obj X₀ T i₀ a₀ k
-  exact @IsAffine.of_isIso _ _ hP.isoPullback.hom (Iso.isIso_hom _) inferInstance
+  exact @AlgebraicGeometry.IsAffine.of_isIso _ _ hP.isoPullback.hom (Iso.isIso_hom _) inferInstance
 
 /-- For a system of affine schemes with limit `c` and affine `U₀`, the chart over `c.pt` is
 affine. -/
-theorem isAffine_productChartCone_pt [IsAffine ((BigFppfOver.toScheme B S hS).obj U₀)]
+theorem isAffine_productChartCone_pt [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj U₀)]
     (c : Cone T) (hc : IsLimit ((BigFppfOver.toScheme B S hS).mapCone c)) :
-    IsAffine ((BigFppfOver.toScheme B S hS).obj (productChartCone X₀ T i₀ a₀ c).pt) := by
-  have : ∀ i, IsAffine ((T ⋙ BigFppfOver.toScheme B S hS).obj i) := fun i =>
-    inferInstanceAs (IsAffine ((BigFppfOver.toScheme B S hS).obj (T.obj i)))
-  have h₁ : IsAffine ((BigFppfOver.toScheme B S hS).obj c.pt) :=
-    Scheme.isAffine_of_isLimit (D := T ⋙ BigFppfOver.toScheme B S hS) _ hc
+    AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj (productChartCone X₀ T i₀ a₀ c).pt) := by
+  have : ∀ i, AlgebraicGeometry.IsAffine ((T ⋙ BigFppfOver.toScheme B S hS).obj i) := fun i =>
+    inferInstanceAs (AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj (T.obj i)))
+  have h₁ : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj c.pt) :=
+    AlgebraicGeometry.Scheme.isAffine_of_isLimit (D := T ⋙ BigFppfOver.toScheme B S hS) _ hc
   have hP := (IsPullback.of_hasPullback (productChartBase X₀ a₀) (c.π.app i₀)).map
     (BigFppfOver.toScheme B S hS)
-  exact @IsAffine.of_isIso _ _ hP.isoPullback.hom (Iso.isIso_hom _)
+  exact @AlgebraicGeometry.IsAffine.of_isIso _ _ hP.isoPullback.hom (Iso.isIso_hom _)
     (@AlgebraicGeometry.Scheme.Pullback.isAffine_of_isAffine_isAffine_isAffine _ _ _ _ _
       inferInstance h₁ inferInstance)
 
@@ -386,3 +388,4 @@ end Finiteness
 end AlgebraicGeometry.Space
 
 end
+end Stacks

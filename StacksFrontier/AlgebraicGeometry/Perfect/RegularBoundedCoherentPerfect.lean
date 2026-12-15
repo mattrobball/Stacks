@@ -77,7 +77,7 @@ perfect.
 @[expose] public noncomputable section
 
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits CategoryTheory.Pretriangulated
-open StrictlyPerfect
+open _root_.Stacks.StrictlyPerfect
 
 universe w v z u d
 
@@ -92,7 +92,7 @@ cohomology sequence of the truncation triangle. -/
 /-- **Cohomology below the truncation degree is unchanged by `τ^{<c}`.** For `i < c` the map
 `H^i(τ^{<c}K) ⟶ H^i(K)` induced by the inclusion of the truncation is an isomorphism, because the
 two neighbouring cohomology sheaves of `τ^{≥c}K` in the long exact sequence vanish. -/
-theorem isIso_homologyMap_truncLTι {C : Type w} [Category.{v} C] [Abelian C]
+theorem _root_.Stacks.AlgebraicGeometry.isIso_homologyMap_truncLTι {C : Type w} [Category.{v} C] [Abelian C]
     [HasDerivedCategory.{z} C] (c i : ℤ) (hi : i < c) (K : DerivedCategory C) :
     IsIso ((DerivedCategory.homologyFunctor C i).map
       ((DerivedCategory.TStructure.t.truncLTι c).app K)) := by
@@ -109,7 +109,7 @@ theorem isIso_homologyMap_truncLTι {C : Type w} [Category.{v} C] [Abelian C]
 /-- **Cohomology above the truncation degree is unchanged by `τ^{≥c}`.** For `c ≤ i` the map
 `H^i(K) ⟶ H^i(τ^{≥c}K)` induced by the projection to the truncation is an isomorphism, because
 the two neighbouring cohomology sheaves of `τ^{<c}K` in the long exact sequence vanish. -/
-theorem isIso_homologyMap_truncGEπ {C : Type w} [Category.{v} C] [Abelian C]
+theorem _root_.Stacks.AlgebraicGeometry.isIso_homologyMap_truncGEπ {C : Type w} [Category.{v} C] [Abelian C]
     [HasDerivedCategory.{z} C] (c i : ℤ) (hi : c ≤ i) (K : DerivedCategory C) :
     IsIso ((DerivedCategory.homologyFunctor C i).map
       ((DerivedCategory.TStructure.t.truncGEπ c).app K)) := by
@@ -126,9 +126,9 @@ theorem isIso_homologyMap_truncGEπ {C : Type w} [Category.{v} C] [Abelian C]
 /-! ### Perfectness by induction on the length of the cohomological interval -/
 
 /-- Coherence of modules on a ringed space transfers along an isomorphism. -/
-private theorem isCoherent_of_iso_oxMod {X : Scheme.{u}} {M N : OXMod.{u, u} X.toRingedSpace}
-    (e : M ≅ N) (h : M.IsCoherent) : N.IsCoherent :=
-  ObjectProperty.prop_of_iso (fun M : OXMod.{u, u} X.toRingedSpace => M.IsCoherent) e h
+private theorem _root_.Stacks.AlgebraicGeometry.isCoherent_of_iso_oxMod {X : Scheme.{u}} {M N : OXMod.{u, u} X.toRingedSpace}
+    (e : M ≅ N) (h : (Stacks.Root.SheafOfModules.IsCoherent M)) : (Stacks.Root.SheafOfModules.IsCoherent N) :=
+  ObjectProperty.prop_of_iso (fun M : OXMod.{u, u} X.toRingedSpace => (Stacks.Root.SheafOfModules.IsCoherent M)) e h
 
 /-- **An object concentrated in a single degree with coherent cohomology is perfect.** On a
 regular scheme an object `K` of the derived category of `𝒪_X`-modules which is both `≤ c` and
@@ -138,22 +138,22 @@ Such a `K` is isomorphic to its `c`-th cohomology sheaf placed in degree `c`, wh
 shift of that sheaf placed in degree `0`; the latter is perfect by
 `AlgebraicGeometry.isPerfect_single_of_isCoherent_of_isRegular`, and perfectness is stable under
 shifts and isomorphisms. -/
-theorem isPerfect_of_isCoherentHomology_of_isGE_of_isLE_self {X : Scheme.{u}} (hX : IsRegular X)
+theorem _root_.Stacks.AlgebraicGeometry.isPerfect_of_isCoherentHomology_of_isGE_of_isLE_self {X : Scheme.{u}} (hX : Stacks.AlgebraicGeometry.IsRegular X)
     [i : HasDerivedCategory.{d} (OXMod.{u, u} X.toRingedSpace)]
     (K : DerivedCategory (OXMod.{u, u} X.toRingedSpace)) (c : ℤ) [K.IsGE c] [K.IsLE c]
-    (hcoh : ((DerivedCategory.homologyFunctor
-      (OXMod.{u, u} X.toRingedSpace) c).obj K).IsCoherent) :
-    RingedSpace.IsPerfect (X := X.toRingedSpace) K := by
+    (hcoh : (Stacks.Root.SheafOfModules.IsCoherent ((DerivedCategory.homologyFunctor
+      (OXMod.{u, u} X.toRingedSpace) c).obj K))) :
+    Stacks.AlgebraicGeometry.RingedSpace.IsPerfect (X := X.toRingedSpace) K := by
   obtain ⟨Y, ⟨e⟩⟩ := DerivedCategory.exists_iso_singleFunctor_obj_of_isGE_of_isLE K c
-  have hY : Y.IsCoherent :=
-    isCoherent_of_iso_oxMod
+  have hY : (Stacks.Root.SheafOfModules.IsCoherent Y) :=
+    Stacks.AlgebraicGeometry.isCoherent_of_iso_oxMod
       ((DerivedCategory.homologyFunctor (OXMod.{u, u} X.toRingedSpace) c).mapIso e ≪≫
         (DerivedCategory.singleFunctorCompHomologyFunctorIso
           (OXMod.{u, u} X.toRingedSpace) c).app Y) hcoh
-  have hbase : RingedSpace.IsPerfect (X := X.toRingedSpace)
+  have hbase : Stacks.AlgebraicGeometry.RingedSpace.IsPerfect (X := X.toRingedSpace)
       ((DerivedCategory.singleFunctor (OXMod.{u, u} X.toRingedSpace) 0).obj Y) :=
-    @isPerfect_single_of_isCoherent_of_isRegular.{u, d} X hX i Y hY
-  exact RingedSpace.IsPerfect.of_iso (X := X.toRingedSpace)
+    @Stacks.AlgebraicGeometry.isPerfect_single_of_isCoherent_of_isRegular.{u, d} X hX i Y hY
+  exact Stacks.AlgebraicGeometry.RingedSpace.IsPerfect.of_iso (X := X.toRingedSpace)
     (Stacks.Cohomology.PerfectComplexTriangles.isPerfect_shift hbase (-c))
     (((DerivedCategory.singleFunctors (OXMod.{u, u} X.toRingedSpace)).shiftIso
       (-c) c 0 (by omega)).app Y ≪≫ e.symm)
@@ -165,40 +165,40 @@ is `≥ c` and `≤ c + n` for the canonical t-structure is perfect.
 The step truncates at the top of the interval: `τ^{≥(c+n+1)}K` is concentrated in the single
 degree `c + n + 1`, `τ^{<(c+n+1)}K` is `≥ c` and `≤ c + n`, and both have coherent cohomology by
 the comparison of cohomology with that of `K`. -/
-theorem isPerfect_of_isCoherentHomology_of_isGE_of_isLE_add_natCast {X : Scheme.{u}}
-    (hX : IsRegular X) [HasDerivedCategory.{d} (OXMod.{u, u} X.toRingedSpace)] (c : ℤ)
+theorem _root_.Stacks.AlgebraicGeometry.isPerfect_of_isCoherentHomology_of_isGE_of_isLE_add_natCast {X : Scheme.{u}}
+    (hX : Stacks.AlgebraicGeometry.IsRegular X) [HasDerivedCategory.{d} (OXMod.{u, u} X.toRingedSpace)] (c : ℤ)
     (n : ℕ) (K : DerivedCategory (OXMod.{u, u} X.toRingedSpace))
     [K.IsGE c] [hle : K.IsLE (c + n)]
-    (hcoh : ∀ j : ℤ, ((DerivedCategory.homologyFunctor
-      (OXMod.{u, u} X.toRingedSpace) j).obj K).IsCoherent) :
-    RingedSpace.IsPerfect (X := X.toRingedSpace) K := by
+    (hcoh : ∀ j : ℤ, (Stacks.Root.SheafOfModules.IsCoherent ((DerivedCategory.homologyFunctor
+      (OXMod.{u, u} X.toRingedSpace) j).obj K))) :
+    Stacks.AlgebraicGeometry.RingedSpace.IsPerfect (X := X.toRingedSpace) K := by
   induction n generalizing K with
   | zero =>
       have : K.IsLE c := by simpa only [Nat.cast_zero, add_zero] using hle
-      exact isPerfect_of_isCoherentHomology_of_isGE_of_isLE_self hX K c (hcoh c)
+      exact Stacks.AlgebraicGeometry.isPerfect_of_isCoherentHomology_of_isGE_of_isLE_self hX K c (hcoh c)
   | succ n ih =>
       set d : ℤ := c + n + 1
-      have hLT : RingedSpace.IsPerfect (X := X.toRingedSpace)
+      have hLT : Stacks.AlgebraicGeometry.RingedSpace.IsPerfect (X := X.toRingedSpace)
           ((DerivedCategory.TStructure.t.truncLT d).obj K) := by
         have : ((DerivedCategory.TStructure.t.truncLT d).obj K).IsLE (c + (n : ℤ)) :=
           DerivedCategory.TStructure.t.isLE_of_le _ (d - 1) _ (by omega)
         refine ih _ fun j => ?_
         by_cases hj : j < d
-        · have := isIso_homologyMap_truncLTι d j hj K
-          exact isCoherent_of_iso_oxMod
+        · have := Stacks.AlgebraicGeometry.isIso_homologyMap_truncLTι d j hj K
+          exact Stacks.AlgebraicGeometry.isCoherent_of_iso_oxMod
             (asIso ((DerivedCategory.homologyFunctor
               (OXMod.{u, u} X.toRingedSpace) j).map
                 ((DerivedCategory.TStructure.t.truncLTι d).app K))).symm (hcoh j)
         · exact ObjectProperty.prop_of_isZero
-            (fun M : OXMod.{u, u} X.toRingedSpace => M.IsCoherent)
+            (fun M : OXMod.{u, u} X.toRingedSpace => (Stacks.Root.SheafOfModules.IsCoherent M))
             (DerivedCategory.isZero_of_isLE _ (d - 1) j (by omega))
       have : K.IsLE d :=
         DerivedCategory.TStructure.t.isLE_of_le _ (c + ((n + 1 : ℕ) : ℤ)) d (by push_cast; omega)
-      have hGE : RingedSpace.IsPerfect (X := X.toRingedSpace)
+      have hGE : Stacks.AlgebraicGeometry.RingedSpace.IsPerfect (X := X.toRingedSpace)
           ((DerivedCategory.TStructure.t.truncGE d).obj K) := by
-        have := isIso_homologyMap_truncGEπ d d (le_refl d) K
-        exact isPerfect_of_isCoherentHomology_of_isGE_of_isLE_self hX _ d
-          (isCoherent_of_iso_oxMod
+        have := Stacks.AlgebraicGeometry.isIso_homologyMap_truncGEπ d d (le_refl d) K
+        exact Stacks.AlgebraicGeometry.isPerfect_of_isCoherentHomology_of_isGE_of_isLE_self hX _ d
+          (Stacks.AlgebraicGeometry.isCoherent_of_iso_oxMod
             (asIso ((DerivedCategory.homologyFunctor (OXMod.{u, u} X.toRingedSpace) d).map
               ((DerivedCategory.TStructure.t.truncGEπ d).app K))) (hcoh d))
       exact Stacks.Cohomology.PerfectComplexTriangles.isPerfect_obj₂_of_distinguished
@@ -211,17 +211,17 @@ are coherent, then `K` is perfect.
 
 No relation between `a` and `b` is assumed; when `b < a` all cohomology of `K` vanishes, so `K`
 is a zero object and perfect. -/
-theorem isPerfect_of_isCoherentHomology_of_isGE_of_isLE {X : Scheme.{u}} (hX : IsRegular X)
+theorem _root_.Stacks.AlgebraicGeometry.isPerfect_of_isCoherentHomology_of_isGE_of_isLE {X : Scheme.{u}} (hX : Stacks.AlgebraicGeometry.IsRegular X)
     [HasDerivedCategory.{d} (OXMod.{u, u} X.toRingedSpace)]
     (K : DerivedCategory (OXMod.{u, u} X.toRingedSpace)) (a b : ℤ) [K.IsGE a] [K.IsLE b]
-    (hcoh : ∀ j : ℤ, ((DerivedCategory.homologyFunctor
-      (OXMod.{u, u} X.toRingedSpace) j).obj K).IsCoherent) :
-    RingedSpace.IsPerfect (X := X.toRingedSpace) K := by
+    (hcoh : ∀ j : ℤ, (Stacks.Root.SheafOfModules.IsCoherent ((DerivedCategory.homologyFunctor
+      (OXMod.{u, u} X.toRingedSpace) j).obj K))) :
+    Stacks.AlgebraicGeometry.RingedSpace.IsPerfect (X := X.toRingedSpace) K := by
   by_cases hab : a ≤ b
   · have : K.IsLE (a + ((b - a).toNat : ℤ)) :=
       DerivedCategory.TStructure.t.isLE_of_le _ b _ (by omega)
-    exact isPerfect_of_isCoherentHomology_of_isGE_of_isLE_add_natCast hX a (b - a).toNat K hcoh
-  · exact RingedSpace.isPerfect_of_isZero
+    exact Stacks.AlgebraicGeometry.isPerfect_of_isCoherentHomology_of_isGE_of_isLE_add_natCast hX a (b - a).toNat K hcoh
+  · exact Stacks.AlgebraicGeometry.RingedSpace.isPerfect_of_isZero
       (DerivedCategory.TStructure.t.isZero K b a (by omega))
 
 end AlgebraicGeometry
@@ -242,7 +242,7 @@ theorem isPerfect_of_isBoundedCoherent_of_isRegular {X : Scheme.{u}} (hX : IsReg
     [HasDerivedCategory.{d} (StrictlyPerfect.OXMod.{u, u} X.toRingedSpace)]
     (K : DerivedCategory (StrictlyPerfect.OXMod.{u, u} X.toRingedSpace))
     (hK : DerivedCategoryB.derivedCategoryBBounded
-      (fun M : StrictlyPerfect.OXMod.{u, u} X.toRingedSpace => M.IsCoherent) K) :
+      (fun M : StrictlyPerfect.OXMod.{u, u} X.toRingedSpace => (Root.SheafOfModules.IsCoherent M)) K) :
     RingedSpace.IsPerfect (X := X.toRingedSpace) K := by
   obtain ⟨⟨⟨a, ha⟩, ⟨b, hb⟩⟩, hcoh⟩ := hK
   have : K.IsGE a := (DerivedCategory.isGE_iff K a).2 ha
@@ -265,7 +265,7 @@ theorem isPerfect_iff_isBoundedCoherent_of_isRegular {X : Scheme.{u}} (hX : IsRe
     (K : DerivedCategory (StrictlyPerfect.OXMod.{u, u} X.toRingedSpace)) :
     RingedSpace.IsPerfect (X := X.toRingedSpace) K ↔
       DerivedCategoryB.derivedCategoryBBounded
-        (fun M : StrictlyPerfect.OXMod.{u, u} X.toRingedSpace => M.IsCoherent) K :=
+        (fun M : StrictlyPerfect.OXMod.{u, u} X.toRingedSpace => (Root.SheafOfModules.IsCoherent M)) K :=
   ⟨isBoundedCoherent_of_isPerfect_of_isRegular X hX K,
     isPerfect_of_isBoundedCoherent_of_isRegular hX K⟩
 

@@ -92,13 +92,13 @@ instance rather than introduced inside the proof.
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry Category
-open RingedSpaceModuleAdjunction
+open _root_.Stacks.RingedSpaceModuleAdjunction
 
 namespace Stacks.AlgebraicGeometry.TopDegreeBaseChange
 
 universe u
 
-open DerivedCategory
+open _root_.DerivedCategory
 
 attribute [local instance] HasDerivedCategory.standard
 attribute [local instance]

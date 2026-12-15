@@ -47,7 +47,7 @@ smooth over `S` its class in `Ext¹(Ω_{X/S}, 𝒞_{X/X'})`, pushed forward alon
 
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits TopologicalSpace Opposite
 open AlgebraicGeometry.SheafOfModules Stacks.AlgebraicGeometry.RegularIdealSheaf
-open RingedSpaceModuleAdjunction
+open _root_.Stacks.RingedSpaceModuleAdjunction
 
 universe u
 
@@ -60,14 +60,14 @@ attribute [local instance] moduleSectionsScheme
 derivation to the other. -/
 theorem eqToHom_relativeDifferentials_app_d {X S : Scheme.{u}} {g g' : X ⟶ S} (h : g = g')
     (V : X.Opens) (t : Γ(X, V)) :
-    ((eqToHom (congrArg Scheme.Hom.relativeDifferentials h)).val.app (op V)).hom
-        ((Scheme.Hom.universalRelativeDerivation g).d t) =
-      (Scheme.Hom.universalRelativeDerivation g').d t := by
+    ((eqToHom (congrArg AlgebraicGeometry.Scheme.Hom.relativeDifferentials h)).val.app (op V)).hom
+        ((AlgebraicGeometry.Scheme.Hom.universalRelativeDerivation g).d t) =
+      (AlgebraicGeometry.Scheme.Hom.universalRelativeDerivation g').d t := by
   subst h
   rfl
 
 variable {X S : Scheme.{u}} {f : X ⟶ S} {M E : X.Modules} {j : M ⟶ E}
-  {p : E ⟶ Scheme.Hom.relativeDifferentials f} [M.IsQuasicoherent] (w : j ≫ p = 0)
+  {p : E ⟶ AlgebraicGeometry.Scheme.Hom.relativeDifferentials f} [M.IsQuasicoherent] (w : j ≫ p = 0)
   (hT : (ShortComplex.mk j p w).ShortExact)
 
 /-- **The second projection `(a, e) ↦ e`**, a derivation of `𝒪_{X'}` with values in `i_*𝓔`
@@ -88,45 +88,45 @@ def thickeningDerivationAlong :
 /-- `thickeningDerivationAlong`, as a derivation relative to `X'` over `S` in the sense of the
 sheaf of relative differentials. -/
 def thickeningDerivation :
-    SheafOfModules.SheafDerivation (inverseImageStructureMap (differentialsThickeningToBase w hT))
+    AlgebraicGeometry.SheafOfModules.SheafDerivation (AlgebraicGeometry.inverseImageStructureMap (differentialsThickeningToBase w hT))
       ((Scheme.Modules.pushforward (differentialsThickeningι w hT)).obj E) :=
   Stacks.AlgebraicGeometry.AffineDifferentialsIso.toStructuralDerivation _ _
     (thickeningDerivationAlong w hT)
 
 /-- The morphism `Ω_{X'/S} ⟶ i_*𝓔` induced by the second projection. -/
 def thickeningDifferentialsHom :
-    Scheme.Hom.relativeDifferentials (differentialsThickeningToBase w hT) ⟶
+    AlgebraicGeometry.Scheme.Hom.relativeDifferentials (differentialsThickeningToBase w hT) ⟶
       (Scheme.Modules.pushforward (differentialsThickeningι w hT)).obj E :=
-  (SheafOfModules.universalDerivation_isUniversal _).desc (thickeningDerivation w hT)
+  (AlgebraicGeometry.SheafOfModules.universalDerivation_isUniversal _).desc (thickeningDerivation w hT)
 
 /-- `Ω_{X'/S} ⟶ i_*𝓔` sends `d (a, e)` to `e`. -/
 theorem thickeningDifferentialsHom_d (V : (differentialsThickening w hT).Opens)
     (s : Γ(differentialsThickening w hT, V)) :
     ((thickeningDifferentialsHom w hT).val.app (op V)).hom
-        ((Scheme.Hom.universalRelativeDerivation (differentialsThickeningToBase w hT)).d s) =
+        ((AlgebraicGeometry.Scheme.Hom.universalRelativeDerivation (differentialsThickeningToBase w hT)).d s) =
       (show (extensionSheaf f p).presheaf.obj (op V) from s).val.snd :=
-  congrArg (fun D : SheafOfModules.SheafDerivation _ _ => D.d s)
-    ((SheafOfModules.universalDerivation_isUniversal _).postcomp_desc (thickeningDerivation w hT))
+  congrArg (fun D : AlgebraicGeometry.SheafOfModules.SheafDerivation _ _ => D.d s)
+    ((AlgebraicGeometry.SheafOfModules.universalDerivation_isUniversal _).postcomp_desc (thickeningDerivation w hT))
 
 /-- **The morphism `i^*Ω_{X'/S} ⟶ 𝓔`** induced by the second projection. -/
 def thickeningDifferentialsMap :
     (Scheme.Modules.pullback (differentialsThickeningι w hT)).obj
-        (Scheme.Hom.relativeDifferentials (differentialsThickeningToBase w hT)) ⟶ E :=
+        (AlgebraicGeometry.Scheme.Hom.relativeDifferentials (differentialsThickeningToBase w hT)) ⟶ E :=
   ((Scheme.Modules.pullbackPushforwardAdjunction (differentialsThickeningι w hT)).homEquiv _ _).symm
     (thickeningDifferentialsHom w hT)
 
 /-- The identification `Ω_{X/S} = Ω_{X/S}` of the two spellings `X ⟶ X' ⟶ S` and `f` of the
 structure morphism. -/
 abbrev thickeningDifferentialsEq :
-    Scheme.Hom.relativeDifferentials
+    AlgebraicGeometry.Scheme.Hom.relativeDifferentials
         (differentialsThickeningι w hT ≫ differentialsThickeningToBase w hT) ⟶
-      Scheme.Hom.relativeDifferentials f :=
-  eqToHom (congrArg Scheme.Hom.relativeDifferentials (differentialsThickeningι_comp_toBase w hT))
+      AlgebraicGeometry.Scheme.Hom.relativeDifferentials f :=
+  eqToHom (congrArg AlgebraicGeometry.Scheme.Hom.relativeDifferentials (differentialsThickeningι_comp_toBase w hT))
 
 /-- **`i^*Ω_{X'/S} ⟶ 𝓔 ⟶ Ω_{X/S}` is the canonical map**: on `d (a, e)` both give `p e = d a`. -/
 theorem thickeningDifferentialsMap_comp :
     thickeningDifferentialsMap w hT ≫ p =
-      Scheme.Hom.relativeDifferentialsMap (differentialsThickeningι w hT)
+      AlgebraicGeometry.Scheme.Hom.relativeDifferentialsMap (differentialsThickeningι w hT)
         (differentialsThickeningToBase w hT)
         (differentialsThickeningι w hT ≫ differentialsThickeningToBase w hT) (𝟙 S)
         (by simp) ≫ thickeningDifferentialsEq w hT := by
@@ -138,7 +138,7 @@ theorem thickeningDifferentialsMap_comp :
   refine (congrArg (fun y => (p.val.app (op V)).hom y)
     (thickeningDifferentialsHom_d w hT V t)).trans ?_
   refine Eq.trans ?_ (congrArg (fun y => ((thickeningDifferentialsEq w hT).val.app (op V)).hom y)
-    (Scheme.Hom.relativeDifferentialsMap_app_d (f := differentialsThickeningι w hT)
+    (AlgebraicGeometry.Scheme.Hom.relativeDifferentialsMap_app_d (f := differentialsThickeningι w hT)
     (p := differentialsThickeningToBase w hT)
     (p' := differentialsThickeningι w hT ≫ differentialsThickeningToBase w hT) (𝟙 S) (by simp)
     V t)).symm

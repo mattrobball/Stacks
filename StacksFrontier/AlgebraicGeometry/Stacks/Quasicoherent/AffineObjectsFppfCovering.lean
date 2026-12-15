@@ -26,20 +26,22 @@ which a direct image computed on such objects consumes them:
 
 @[expose] public section
 
-open CategoryTheory
+namespace Stacks
+open _root_.CategoryTheory
 
 universe v w u
 
 namespace AlgebraicGeometry.FibredSite
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
-  {𝒳 : Type v} [Category.{w} 𝒳] (p : 𝒳 ⥤ BigFppfOver B S hS) (hp : p.IsFiberedInGroupoids)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
+  {𝒳 : Type v} [Category.{w} 𝒳] (p : 𝒳 ⥤ BigFppfOver B S hS) (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p))
 
 include hp in
 /-- **Every sieve containing all the arrows out of objects lying over affine schemes is a
 covering sieve** of the associated fppf site. -/
 theorem mem_of_forall_isAffine (U : 𝒳) (T : Sieve U)
-    (hT : ∀ ⦃V : 𝒳⦄ (f : V ⟶ U), IsAffine ((BigFppfOver.toScheme B S hS).obj (p.obj V)) →
+    (hT : ∀ ⦃V : 𝒳⦄ (f : V ⟶ U), AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj (p.obj V)) →
       T f) :
     T ∈ BigFppfOver.associatedTopology B S hS p .fppf U := by
   obtain ⟨I, y, φ, haff, hcov, -⟩ := exists_affine_fppf_ofArrows B S hS p hp U
@@ -52,8 +54,8 @@ include hp in
 site (Stacks 090H): every covering family is refined by a covering family with finitely many
 members. -/
 theorem isQuasiCompactObject_of_isAffine (x : 𝒳)
-    (hx : IsAffine ((BigFppfOver.toScheme B S hS).obj (p.obj x))) :
-    (BigFppfOver.associatedTopology B S hS p .fppf).IsQuasiCompactObject x := by
+    (hx : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj (p.obj x))) :
+    (CategoryTheory.GrothendieckTopology.IsQuasiCompactObject (BigFppfOver.associatedTopology B S hS p .fppf) x) := by
   intro 𝒰 h𝒰
   obtain ⟨n, W, g, hg, hcov⟩ :=
     BigFppfOver.hasFiniteSubcovering_associatedTopology B S hS p hp x hx _ h𝒰
@@ -69,3 +71,4 @@ theorem isQuasiCompactObject_of_isAffine (x : 𝒳)
     Set.finite_range _⟩
 
 end AlgebraicGeometry.FibredSite
+end Stacks

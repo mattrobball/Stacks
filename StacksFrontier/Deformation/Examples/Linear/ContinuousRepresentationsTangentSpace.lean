@@ -83,7 +83,7 @@ variable {R : Type t} [Ring R] {C : Type u'} [Category.{v'} C] [Abelian C] [Line
   [HasExt.{w₁} C] [HasExt.{w₂} C]
 
 /-- Changing the auxiliary universe of an `Ext`-group commutes with the scalar action. -/
-theorem extChgUniv_smul {X Y : C} {n : ℕ} (r : R) (e : Ext.{w₁} X Y n) :
+theorem extChgUniv_smul {X Y : C} {n : ℕ} (r : R) (e : CategoryTheory.Abelian.Ext.{w₁} X Y n) :
     Ext.chgUniv.{w₂} (r • e) = r • Ext.chgUniv.{w₂} e := by
   let := HasDerivedCategory.standard C
   refine (Ext.homEquiv (X := X) (Y := Y) (n := n)).injective ?_
@@ -96,7 +96,7 @@ theorem extChgUniv_smul {X Y : C} {n : ℕ} (r : R) (e : Ext.{w₁} X Y n) :
 computed with the smallness hypotheses `h₁` and `h₂` are `R`-linearly equivalent. -/
 def extChgUnivLinearEquivOfHasExt {R : Type t} [Ring R] {C : Type u'} [Category.{v'} C]
     [Abelian C] [Linear R C] (h₁ : HasExt.{w₁} C) (h₂ : HasExt.{w₂} C) (X Y : C) (n : ℕ) :
-    @Ext C _ _ h₁ X Y n ≃ₗ[R] @Ext C _ _ h₂ X Y n :=
+    @CategoryTheory.Abelian.Ext C _ _ h₁ X Y n ≃ₗ[R] @CategoryTheory.Abelian.Ext C _ _ h₂ X Y n :=
   letI := h₁
   letI := h₂
   AddEquiv.toLinearEquiv Stacks.Cohomology.SimplicialComponent.extChgUnivAddEquiv
@@ -306,7 +306,7 @@ theorem continuousModuleToGroupAlgebra_mapExt_injective
   let := continuousModuleToGroupAlgebra_preservesFiniteColimits.{u, v, w} k G
   let := continuousModuleToGroupAlgebra_full.{u, v, w} k G
   let := continuousModuleToGroupAlgebra_faithful.{u, v, w} k G
-  exact Functor.mapExtAddHom_injective_of_fullyFaithful _ A B
+  exact CategoryTheory.Functor.mapExtAddHom_injective_of_fullyFaithful _ A B
 
 /-- The class of an extension over the group algebra of two continuous discrete modules whose
 middle term has continuous orbit maps lies in the image of `Ext¹` of continuous discrete
@@ -329,7 +329,7 @@ theorem extClass_mem_range_of_orbit_continuous
   let := continuousModuleToGroupAlgebra_preservesFiniteColimits.{u, v, w} k G
   let := continuousModuleToGroupAlgebra_full.{u, v, w} k G
   let := continuousModuleToGroupAlgebra_faithful.{u, v, w} k G
-  exact Functor.exists_mapExtAddHom_eq_of_essImage _ A B hexact.extClass
+  exact CategoryTheory.Functor.exists_mapExtAddHom_eq_of_essImage _ A B hexact.extClass
     ⟨E, i, p, hzero, hexact, rfl,
       continuousModuleToGroupAlgebra_essImage_of_orbit_continuous.{u, v, w} k G E hcont⟩
 
@@ -371,7 +371,7 @@ private theorem orbit_continuous_of_extClass_mem_range
   let := continuousModuleToGroupAlgebra_preservesFiniteColimits.{u, v, w} k G
   rintro ⟨ξ, hξ⟩
   obtain ⟨E', i', p', hzero', hexact', hclass'⟩ :=
-    (Ext.extClass_surjective_and_eq_iff_iso_and_baerSum
+    (CategoryTheory.Abelian.Ext.extClass_surjective_and_eq_iff_iso_and_baerSum
       (Stacks.Injectives.ContinuousModule.{u, v, w} k G) A B).1 ξ
   let F := continuousModuleToGroupAlgebra.{u, v, w} k G
   have hmap : ((ShortComplex.mk i' p' hzero').map F).ShortExact :=
@@ -384,7 +384,7 @@ private theorem orbit_continuous_of_extClass_mem_range
       _ = F.mapExtAddHom A B 1 ξ := congrArg _ hclass'
       _ = hexact.extClass := hξ
   obtain ⟨iso, -, -⟩ :=
-    (Ext.extClass_surjective_and_eq_iff_iso_and_baerSum
+    (CategoryTheory.Abelian.Ext.extClass_surjective_and_eq_iff_iso_and_baerSum
       (ModuleCat.{w} (MonoidAlgebra k G)) (F.obj A) (F.obj B)).2.1
       _ E _ _ _ i p hzero hmap hexact |>.1 hmapClass
   exact module_orbit_continuous_of_iso k G iso
@@ -433,24 +433,24 @@ variable {Λ : Type u} {k Γ : Type w} [CommRing Λ] [Field k] [Algebra Λ k] [G
 
 /-- A finite projective representation of `Γ`, read in the second presentation of Stacks 0D3J:
 the two presentations have the same fields, so the reading is the identity. -/
-def toRepresentationCategory (X : FiniteProjectiveRepresentation.{u, w, w, w} Λ k Γ) :
-    Deformation.RepresentationCategory.{u, w, w, w, w} Λ k Γ where
+def _root_.Stacks.Deformation.Examples.FiniteProjectiveRepresentation.toRepresentationCategory (X : Stacks.Deformation.Examples.FiniteProjectiveRepresentation.{u, w, w, w} Λ k Γ) :
+    Stacks.Deformation.RepresentationCategory.{u, w, w, w, w} Λ k Γ where
   base := X.base
   carrier := X.carrier
   action := X.action
 
 /-- A representation in the second presentation of Stacks 0D3J, read in the first. -/
-def ofRepresentationCategory (X : Deformation.RepresentationCategory.{u, w, w, w, w} Λ k Γ) :
-    FiniteProjectiveRepresentation.{u, w, w, w} Λ k Γ where
+def _root_.Stacks.Deformation.Examples.FiniteProjectiveRepresentation.ofRepresentationCategory (X : Stacks.Deformation.RepresentationCategory.{u, w, w, w, w} Λ k Γ) :
+    Stacks.Deformation.Examples.FiniteProjectiveRepresentation.{u, w, w, w} Λ k Γ where
   base := X.base
   carrier := X.carrier
   action := X.action
 
 /-- A morphism of finite projective representations, read in the second presentation. -/
-def toRepresentationCategoryHom {X Y : FiniteProjectiveRepresentation.{u, w, w, w} Λ k Γ}
-    (f : FiniteProjectiveRepresentation.Hom X Y) :
-    Deformation.RepresentationCategory.Hom (toRepresentationCategory X)
-      (toRepresentationCategory Y) where
+def _root_.Stacks.Deformation.Examples.FiniteProjectiveRepresentation.toRepresentationCategoryHom {X Y : Stacks.Deformation.Examples.FiniteProjectiveRepresentation.{u, w, w, w} Λ k Γ}
+    (f : Stacks.Deformation.Examples.FiniteProjectiveRepresentation.Hom X Y) :
+    Stacks.Deformation.RepresentationCategory.Hom (Stacks.Deformation.Examples.FiniteProjectiveRepresentation.toRepresentationCategory X)
+      (Stacks.Deformation.Examples.FiniteProjectiveRepresentation.toRepresentationCategory Y) where
   base := f.base
   map := f.map
   map_smul := f.map_smul
@@ -458,11 +458,11 @@ def toRepresentationCategoryHom {X Y : FiniteProjectiveRepresentation.{u, w, w, 
   isBaseChange := f.isBaseChange
 
 /-- A morphism in the second presentation, read in the first. -/
-def ofRepresentationCategoryHom
-    {X Y : Deformation.RepresentationCategory.{u, w, w, w, w} Λ k Γ}
-    (f : Deformation.RepresentationCategory.Hom X Y) :
-    FiniteProjectiveRepresentation.Hom (ofRepresentationCategory X)
-      (ofRepresentationCategory Y) where
+def _root_.Stacks.Deformation.Examples.FiniteProjectiveRepresentation.ofRepresentationCategoryHom
+    {X Y : Stacks.Deformation.RepresentationCategory.{u, w, w, w, w} Λ k Γ}
+    (f : Stacks.Deformation.RepresentationCategory.Hom X Y) :
+    Stacks.Deformation.Examples.FiniteProjectiveRepresentation.Hom (Stacks.Deformation.Examples.FiniteProjectiveRepresentation.ofRepresentationCategory X)
+      (Stacks.Deformation.Examples.FiniteProjectiveRepresentation.ofRepresentationCategory Y) where
   base := f.base
   map := f.map
   map_smul := f.map_smul
@@ -472,123 +472,123 @@ def ofRepresentationCategoryHom
 /-- Forgetting continuity and changing presentation, as a functor from the category of
 continuous finite projective representations of Stacks 0D3K to the second presentation of the
 category of Stacks 0D3J. -/
-def forgetContinuityPresentation :
-    (continuousObjects.{u, w, w, w} Λ k Γ).FullSubcategory ⥤
-      Deformation.RepresentationCategory.{u, w, w, w, w} Λ k Γ where
-  obj X := toRepresentationCategory X.obj
-  map f := toRepresentationCategoryHom f.hom
+def _root_.Stacks.Deformation.Examples.FiniteProjectiveRepresentation.forgetContinuityPresentation :
+    (Stacks.Deformation.Examples.FiniteProjectiveRepresentation.continuousObjects.{u, w, w, w} Λ k Γ).FullSubcategory ⥤
+      Stacks.Deformation.RepresentationCategory.{u, w, w, w, w} Λ k Γ where
+  obj X := Stacks.Deformation.Examples.FiniteProjectiveRepresentation.toRepresentationCategory X.obj
+  map f := Stacks.Deformation.Examples.FiniteProjectiveRepresentation.toRepresentationCategoryHom f.hom
   map_id _ := rfl
   map_comp _ _ := rfl
 
 /-- Forgetting continuity and changing presentation is a full functor. -/
-theorem full_forgetContinuityPresentation :
-    (forgetContinuityPresentation.{u, w} (Λ := Λ) (k := k) (Γ := Γ)).Full where
-  map_surjective g := ⟨ObjectProperty.homMk (ofRepresentationCategoryHom g), rfl⟩
+theorem _root_.Stacks.Deformation.Examples.FiniteProjectiveRepresentation.full_forgetContinuityPresentation :
+    (Stacks.Deformation.Examples.FiniteProjectiveRepresentation.forgetContinuityPresentation.{u, w} (Λ := Λ) (k := k) (Γ := Γ)).Full where
+  map_surjective g := ⟨ObjectProperty.homMk (Stacks.Deformation.Examples.FiniteProjectiveRepresentation.ofRepresentationCategoryHom g), rfl⟩
 
 /-- Forgetting continuity and changing presentation is a faithful functor. -/
-theorem faithful_forgetContinuityPresentation :
-    (forgetContinuityPresentation.{u, w} (Λ := Λ) (k := k) (Γ := Γ)).Faithful where
+theorem _root_.Stacks.Deformation.Examples.FiniteProjectiveRepresentation.faithful_forgetContinuityPresentation :
+    (Stacks.Deformation.Examples.FiniteProjectiveRepresentation.forgetContinuityPresentation.{u, w} (Λ := Λ) (k := k) (Γ := Γ)).Faithful where
   map_injective h := by
     apply ObjectProperty.hom_ext
-    apply FiniteProjectiveRepresentation.Hom.ext
+    apply Stacks.Deformation.Examples.FiniteProjectiveRepresentation.Hom.ext
     · exact congrArg (·.base) h
     · exact congrArg (·.map) h
 
 /-- The inclusion of the deformation category of Stacks 0D3K into the deformation category of
 Stacks 0D3J: it forgets that the action is continuous and changes presentation. -/
-def forgetContinuity (V : Type w) [AddCommGroup V] [Module k V] [Module.Finite k V]
-    (ρ₀ : Representation k Γ V) (hρ₀ : IsContinuousRepresentation ρ₀) :
+def _root_.Stacks.Deformation.Examples.FiniteProjectiveRepresentation.forgetContinuity (V : Type w) [AddCommGroup V] [Module k V] [Module.Finite k V]
+    (ρ₀ : Representation k Γ V) (hρ₀ : Stacks.Deformation.Examples.IsContinuousRepresentation ρ₀) :
     BasedFunctor
-      (BasedCategory.ofFunctor (continuousDeformationProjection (Λ := Λ) V ρ₀ hρ₀))
-      (BasedCategory.ofFunctor (deformationCategoryProjection (Λ := Λ) V ρ₀)) where
-  toFunctor := Over.post (X := continuousSpecialFiber (Λ := Λ) V ρ₀ hρ₀)
-    (forgetContinuityPresentation.{u, w} (Λ := Λ) (k := k) (Γ := Γ))
+      (BasedCategory.ofFunctor (Stacks.Deformation.Examples.FiniteProjectiveRepresentation.continuousDeformationProjection (Λ := Λ) V ρ₀ hρ₀))
+      (BasedCategory.ofFunctor (Stacks.Deformation.deformationCategoryProjection (Λ := Λ) V ρ₀)) where
+  toFunctor := Over.post (X := Stacks.Deformation.Examples.FiniteProjectiveRepresentation.continuousSpecialFiber (Λ := Λ) V ρ₀ hρ₀)
+    (Stacks.Deformation.Examples.FiniteProjectiveRepresentation.forgetContinuityPresentation.{u, w} (Λ := Λ) (k := k) (Γ := Γ))
   w := rfl
 
 /-- The inclusion of the deformation category of Stacks 0D3K into that of Stacks 0D3J is
 faithful. -/
-theorem forgetContinuity_faithful (V : Type w) [AddCommGroup V] [Module k V]
+theorem _root_.Stacks.Deformation.Examples.FiniteProjectiveRepresentation.forgetContinuity_faithful (V : Type w) [AddCommGroup V] [Module k V]
     [Module.Finite k V] (ρ₀ : Representation k Γ V)
-    (hρ₀ : IsContinuousRepresentation ρ₀) :
-    (forgetContinuity (Λ := Λ) V ρ₀ hρ₀).toFunctor.Faithful := by
-  let := faithful_forgetContinuityPresentation.{u, w} (Λ := Λ) (k := k) (Γ := Γ)
-  change (Over.post (X := continuousSpecialFiber (Λ := Λ) V ρ₀ hρ₀)
-    (forgetContinuityPresentation.{u, w} (Λ := Λ) (k := k) (Γ := Γ))).Faithful
+    (hρ₀ : Stacks.Deformation.Examples.IsContinuousRepresentation ρ₀) :
+    (Stacks.Deformation.Examples.FiniteProjectiveRepresentation.forgetContinuity (Λ := Λ) V ρ₀ hρ₀).toFunctor.Faithful := by
+  let := Stacks.Deformation.Examples.FiniteProjectiveRepresentation.faithful_forgetContinuityPresentation.{u, w} (Λ := Λ) (k := k) (Γ := Γ)
+  change (Over.post (X := Stacks.Deformation.Examples.FiniteProjectiveRepresentation.continuousSpecialFiber (Λ := Λ) V ρ₀ hρ₀)
+    (Stacks.Deformation.Examples.FiniteProjectiveRepresentation.forgetContinuityPresentation.{u, w} (Λ := Λ) (k := k) (Γ := Γ))).Faithful
   infer_instance
 
 /-- The inclusion of the deformation category of Stacks 0D3K into that of Stacks 0D3J is
 full. -/
-theorem forgetContinuity_full (V : Type w) [AddCommGroup V] [Module k V]
+theorem _root_.Stacks.Deformation.Examples.FiniteProjectiveRepresentation.forgetContinuity_full (V : Type w) [AddCommGroup V] [Module k V]
     [Module.Finite k V] (ρ₀ : Representation k Γ V)
-    (hρ₀ : IsContinuousRepresentation ρ₀) :
-    (forgetContinuity (Λ := Λ) V ρ₀ hρ₀).toFunctor.Full := by
-  let := faithful_forgetContinuityPresentation.{u, w} (Λ := Λ) (k := k) (Γ := Γ)
-  let := full_forgetContinuityPresentation.{u, w} (Λ := Λ) (k := k) (Γ := Γ)
-  change (Over.post (X := continuousSpecialFiber (Λ := Λ) V ρ₀ hρ₀)
-    (forgetContinuityPresentation.{u, w} (Λ := Λ) (k := k) (Γ := Γ))).Full
+    (hρ₀ : Stacks.Deformation.Examples.IsContinuousRepresentation ρ₀) :
+    (Stacks.Deformation.Examples.FiniteProjectiveRepresentation.forgetContinuity (Λ := Λ) V ρ₀ hρ₀).toFunctor.Full := by
+  let := Stacks.Deformation.Examples.FiniteProjectiveRepresentation.faithful_forgetContinuityPresentation.{u, w} (Λ := Λ) (k := k) (Γ := Γ)
+  let := Stacks.Deformation.Examples.FiniteProjectiveRepresentation.full_forgetContinuityPresentation.{u, w} (Λ := Λ) (k := k) (Γ := Γ)
+  change (Over.post (X := Stacks.Deformation.Examples.FiniteProjectiveRepresentation.continuousSpecialFiber (Λ := Λ) V ρ₀ hρ₀)
+    (Stacks.Deformation.Examples.FiniteProjectiveRepresentation.forgetContinuityPresentation.{u, w} (Λ := Λ) (k := k) (Γ := Γ))).Full
   infer_instance
 
 /-- A deformation of `(V, ρ₀)` whose action is continuous, read as an object of the
 deformation category of Stacks 0D3K. -/
-def fiberObjectOfContinuous (V : Type w) [AddCommGroup V] [Module k V] [Module.Finite k V]
-    (ρ₀ : Representation k Γ V) (hρ₀ : IsContinuousRepresentation ρ₀)
-    (A : ArtinianLocalAlgCat.{u, w, w} Λ k)
-    (x : (deformationCategoryProjection (Λ := Λ) V ρ₀).Fiber A)
-    (hx : IsContinuousRepresentation x.val.left.action) :
-    (continuousDeformationProjection (Λ := Λ) V ρ₀ hρ₀).Fiber A := by
-  let X : (continuousObjects.{u, w, w, w} Λ k Γ).FullSubcategory :=
-    ⟨ofRepresentationCategory x.val.left, hx⟩
-  let f : X ⟶ continuousSpecialFiber (Λ := Λ) V ρ₀ hρ₀ :=
-    ObjectProperty.homMk (ofRepresentationCategoryHom x.val.hom)
+def _root_.Stacks.Deformation.Examples.FiniteProjectiveRepresentation.fiberObjectOfContinuous (V : Type w) [AddCommGroup V] [Module k V] [Module.Finite k V]
+    (ρ₀ : Representation k Γ V) (hρ₀ : Stacks.Deformation.Examples.IsContinuousRepresentation ρ₀)
+    (A : Stacks.Deformation.ArtinianLocalAlgCat.{u, w, w} Λ k)
+    (x : (Stacks.Deformation.deformationCategoryProjection (Λ := Λ) V ρ₀).Fiber A)
+    (hx : Stacks.Deformation.Examples.IsContinuousRepresentation x.val.left.action) :
+    (Stacks.Deformation.Examples.FiniteProjectiveRepresentation.continuousDeformationProjection (Λ := Λ) V ρ₀ hρ₀).Fiber A := by
+  let X : (Stacks.Deformation.Examples.FiniteProjectiveRepresentation.continuousObjects.{u, w, w, w} Λ k Γ).FullSubcategory :=
+    ⟨Stacks.Deformation.Examples.FiniteProjectiveRepresentation.ofRepresentationCategory x.val.left, hx⟩
+  let f : X ⟶ Stacks.Deformation.Examples.FiniteProjectiveRepresentation.continuousSpecialFiber (Λ := Λ) V ρ₀ hρ₀ :=
+    ObjectProperty.homMk (Stacks.Deformation.Examples.FiniteProjectiveRepresentation.ofRepresentationCategoryHom x.val.hom)
   exact ⟨Over.mk f, x.property⟩
 
 /-- A deformation with continuous action, read in the deformation category of Stacks 0D3K and
 sent back by the inclusion, is the deformation it started from. -/
-theorem forgetContinuity_fiberObjectOfContinuous (V : Type w) [AddCommGroup V] [Module k V]
+theorem _root_.Stacks.Deformation.Examples.FiniteProjectiveRepresentation.forgetContinuity_fiberObjectOfContinuous (V : Type w) [AddCommGroup V] [Module k V]
     [Module.Finite k V] (ρ₀ : Representation k Γ V)
-    (hρ₀ : IsContinuousRepresentation ρ₀)
-    (A : ArtinianLocalAlgCat.{u, w, w} Λ k)
-    (x : (deformationCategoryProjection (Λ := Λ) V ρ₀).Fiber A)
-    (hx : IsContinuousRepresentation x.val.left.action) :
-    (fiberFunctor (forgetContinuity (Λ := Λ) V ρ₀ hρ₀) A).obj
-      (fiberObjectOfContinuous V ρ₀ hρ₀ A x hx) = x :=
+    (hρ₀ : Stacks.Deformation.Examples.IsContinuousRepresentation ρ₀)
+    (A : Stacks.Deformation.ArtinianLocalAlgCat.{u, w, w} Λ k)
+    (x : (Stacks.Deformation.deformationCategoryProjection (Λ := Λ) V ρ₀).Fiber A)
+    (hx : Stacks.Deformation.Examples.IsContinuousRepresentation x.val.left.action) :
+    (Stacks.Deformation.fiberFunctor (Stacks.Deformation.Examples.FiniteProjectiveRepresentation.forgetContinuity (Λ := Λ) V ρ₀ hρ₀) A).obj
+      (Stacks.Deformation.Examples.FiniteProjectiveRepresentation.fiberObjectOfContinuous V ρ₀ hρ₀ A x hx) = x :=
   Subtype.ext rfl
 
 /-- The isomorphism class of a deformation whose action is continuous lies in the image of the
 isomorphism classes of the deformation category of Stacks 0D3K. -/
-theorem classOf_mem_range_forgetContinuity (V : Type w) [AddCommGroup V] [Module k V]
+theorem _root_.Stacks.Deformation.Examples.FiniteProjectiveRepresentation.classOf_mem_range_forgetContinuity (V : Type w) [AddCommGroup V] [Module k V]
     [Module.Finite k V] (ρ₀ : Representation k Γ V)
-    (hρ₀ : IsContinuousRepresentation ρ₀)
-    (hcont : IsCofiberedInGroupoids
-      (BasedCategory.ofFunctor (continuousDeformationProjection (Λ := Λ) V ρ₀ hρ₀)).p)
-    (hord : IsCofiberedInGroupoids
-      (BasedCategory.ofFunctor (deformationCategoryProjection (Λ := Λ) V ρ₀)).p)
-    (A : ArtinianLocalAlgCat.{u, w, w} Λ k)
-    (x : (deformationCategoryProjection (Λ := Λ) V ρ₀).Fiber A)
-    (hx : IsContinuousRepresentation x.val.left.action) :
-    classOf (BasedCategory.ofFunctor (deformationCategoryProjection (Λ := Λ) V ρ₀)) hord x ∈
-      Set.range (mapIsomorphismClasses hcont hord
-        (forgetContinuity (Λ := Λ) V ρ₀ hρ₀) A) :=
-  ⟨classOf (BasedCategory.ofFunctor (continuousDeformationProjection (Λ := Λ) V ρ₀ hρ₀)) hcont
-      (fiberObjectOfContinuous V ρ₀ hρ₀ A x hx),
-    (mapIsomorphismClasses_classOf hcont hord (forgetContinuity (Λ := Λ) V ρ₀ hρ₀) _).trans
-      (congrArg (classOf _ hord) (forgetContinuity_fiberObjectOfContinuous V ρ₀ hρ₀ A x hx))⟩
+    (hρ₀ : Stacks.Deformation.Examples.IsContinuousRepresentation ρ₀)
+    (hcont : Stacks.Deformation.IsCofiberedInGroupoids
+      (BasedCategory.ofFunctor (Stacks.Deformation.Examples.FiniteProjectiveRepresentation.continuousDeformationProjection (Λ := Λ) V ρ₀ hρ₀)).p)
+    (hord : Stacks.Deformation.IsCofiberedInGroupoids
+      (BasedCategory.ofFunctor (Stacks.Deformation.deformationCategoryProjection (Λ := Λ) V ρ₀)).p)
+    (A : Stacks.Deformation.ArtinianLocalAlgCat.{u, w, w} Λ k)
+    (x : (Stacks.Deformation.deformationCategoryProjection (Λ := Λ) V ρ₀).Fiber A)
+    (hx : Stacks.Deformation.Examples.IsContinuousRepresentation x.val.left.action) :
+    Stacks.Deformation.classOf (BasedCategory.ofFunctor (Stacks.Deformation.deformationCategoryProjection (Λ := Λ) V ρ₀)) hord x ∈
+      Set.range (Stacks.Deformation.mapIsomorphismClasses hcont hord
+        (Stacks.Deformation.Examples.FiniteProjectiveRepresentation.forgetContinuity (Λ := Λ) V ρ₀ hρ₀) A) :=
+  ⟨Stacks.Deformation.classOf (BasedCategory.ofFunctor (Stacks.Deformation.Examples.FiniteProjectiveRepresentation.continuousDeformationProjection (Λ := Λ) V ρ₀ hρ₀)) hcont
+      (Stacks.Deformation.Examples.FiniteProjectiveRepresentation.fiberObjectOfContinuous V ρ₀ hρ₀ A x hx),
+    (Stacks.Deformation.mapIsomorphismClasses_classOf hcont hord (Stacks.Deformation.Examples.FiniteProjectiveRepresentation.forgetContinuity (Λ := Λ) V ρ₀ hρ₀) _).trans
+      (congrArg (Stacks.Deformation.classOf _ hord) (Stacks.Deformation.Examples.FiniteProjectiveRepresentation.forgetContinuity_fiberObjectOfContinuous V ρ₀ hρ₀ A x hx))⟩
 
 /-! ### Continuity of a deformation and of its associated extension -/
 
 /-- A representation additively isomorphic to a continuous action is continuous. -/
-theorem representation_isContinuous_of_addEquiv {R : Type*} [CommSemiring R] {G : Type*}
+theorem _root_.Stacks.Deformation.Examples.FiniteProjectiveRepresentation.representation_isContinuous_of_addEquiv {R : Type*} [CommSemiring R] {G : Type*}
     [Group G] [TopologicalSpace G] [IsTopologicalGroup G]
     {M : Type*} [AddCommMonoid M] [TopologicalSpace M]
     [DiscreteTopology M] {N : Type*} [AddCommMonoid N] [Module R N] [Module.Finite R N]
     (ρ : Representation R G N) (action : G → M → M)
     (hcont : ∀ z, Continuous (fun γ => action γ z))
     (equiv : M ≃+ N) (hequiv : ∀ γ z, equiv (action γ z) = ρ γ (equiv z)) :
-    IsContinuousRepresentation ρ := by
+    Stacks.Deformation.Examples.IsContinuousRepresentation ρ := by
   let : TopologicalSpace N := ⊥
   let : DiscreteTopology N := ⟨rfl⟩
   let : MulAction G N := MulAction.compHom N ρ.asGroupHom
-  refine (continuous_representation_iff_continuousSMul R N G ρ.asGroupHom).mpr ⟨?_⟩
+  refine (Stacks.Deformation.Examples.continuous_representation_iff_continuousSMul R N G ρ.asGroupHom).mpr ⟨?_⟩
   refine continuous_prod_of_discrete_right.mpr fun z => ?_
   exact ((continuous_of_discreteTopology : Continuous equiv).comp (hcont (equiv.symm z))).congr
     fun γ => by
@@ -597,36 +597,36 @@ theorem representation_isContinuous_of_addEquiv {R : Type*} [CommSemiring R] {G 
 
 /-- If the extension associated to a dual-number deformation has continuous orbit maps then the
 deformation is continuous. -/
-theorem associatedSelfExtension_isContinuous [IsTopologicalGroup Γ]
+theorem _root_.Stacks.Deformation.Examples.FiniteProjectiveRepresentation.associatedSelfExtension_isContinuous [IsTopologicalGroup Γ]
     (V : Type w) [AddCommGroup V] [Module k V] [Module.Finite k V]
     (ρ₀ : Representation k Γ V)
-    (x : (deformationCategoryProjection (Λ := Λ) V ρ₀).Fiber
-      (augmentedDualNumbers (Λ := Λ) (k := k)))
+    (x : (Stacks.Deformation.deformationCategoryProjection (Λ := Λ) V ρ₀).Fiber
+      (Stacks.Deformation.augmentedDualNumbers (Λ := Λ) (k := k)))
     (M : ModuleCat.{w} (MonoidAlgebra k Γ))
     (f : (Rep.equivalenceModuleMonoidAlgebra (k := k) (G := Γ)).functor.obj (Rep.of ρ₀) ⟶ M)
     (g : M ⟶ (Rep.equivalenceModuleMonoidAlgebra (k := k) (G := Γ)).functor.obj (Rep.of ρ₀))
-    (hass : IsAssociatedSelfExtension V ρ₀ x M f g)
+    (hass : Stacks.Deformation.IsAssociatedSelfExtension V ρ₀ x M f g)
     (hcont : letI : TopologicalSpace M := ⊥
       ∀ z : M, Continuous (fun γ : Γ => (MonoidAlgebra.single γ (1 : k)) • z)) :
-    IsContinuousRepresentation x.val.left.action := by
+    Stacks.Deformation.Examples.IsContinuousRepresentation x.val.left.action := by
   obtain ⟨equiv, -, hequiv, -, -⟩ := hass
   let : TopologicalSpace M := ⊥
   let : DiscreteTopology M := ⟨rfl⟩
-  exact representation_isContinuous_of_addEquiv x.val.left.action
+  exact Stacks.Deformation.Examples.FiniteProjectiveRepresentation.representation_isContinuous_of_addEquiv x.val.left.action
     (fun γ z => (MonoidAlgebra.single γ (1 : k)) • z) hcont equiv hequiv
 
 /-- If a dual-number deformation is continuous then the extension associated to it has
 continuous orbit maps. -/
-theorem associatedSelfExtension_orbit_continuous [IsTopologicalGroup Γ]
+theorem _root_.Stacks.Deformation.Examples.FiniteProjectiveRepresentation.associatedSelfExtension_orbit_continuous [IsTopologicalGroup Γ]
     (V : Type w) [AddCommGroup V] [Module k V] [Module.Finite k V]
     (ρ₀ : Representation k Γ V)
-    (x : (deformationCategoryProjection (Λ := Λ) V ρ₀).Fiber
-      (augmentedDualNumbers (Λ := Λ) (k := k)))
+    (x : (Stacks.Deformation.deformationCategoryProjection (Λ := Λ) V ρ₀).Fiber
+      (Stacks.Deformation.augmentedDualNumbers (Λ := Λ) (k := k)))
     (M : ModuleCat.{w} (MonoidAlgebra k Γ))
     (f : (Rep.equivalenceModuleMonoidAlgebra (k := k) (G := Γ)).functor.obj (Rep.of ρ₀) ⟶ M)
     (g : M ⟶ (Rep.equivalenceModuleMonoidAlgebra (k := k) (G := Γ)).functor.obj (Rep.of ρ₀))
-    (hass : IsAssociatedSelfExtension V ρ₀ x M f g)
-    (hx : IsContinuousRepresentation x.val.left.action) :
+    (hass : Stacks.Deformation.IsAssociatedSelfExtension V ρ₀ x M f g)
+    (hx : Stacks.Deformation.Examples.IsContinuousRepresentation x.val.left.action) :
     letI : TopologicalSpace M := ⊥
     ∀ z : M, Continuous (fun γ : Γ => (MonoidAlgebra.single γ (1 : k)) • z) := by
   obtain ⟨equiv, -, hequiv, -, -⟩ := hass
@@ -635,7 +635,7 @@ theorem associatedSelfExtension_orbit_continuous [IsTopologicalGroup Γ]
   let : MulAction Γ x.val.left.carrier :=
     MulAction.compHom _ x.val.left.action.asGroupHom
   let : ContinuousSMul Γ x.val.left.carrier :=
-    (continuous_representation_iff_continuousSMul
+    (Stacks.Deformation.Examples.continuous_representation_iff_continuousSMul
       x.val.left.base x.val.left.carrier Γ x.val.left.action.asGroupHom).mp hx
   intro z
   exact continuous_bot_of_comp_eq equiv.symm
@@ -645,15 +645,15 @@ theorem associatedSelfExtension_orbit_continuous [IsTopologicalGroup Γ]
 /-! ### The tangent space as continuous self-extensions -/
 
 /-- A finite-dimensional continuous representation as a continuous discrete module. -/
-def continuousModuleOfContinuousRepresentation [IsTopologicalGroup Γ]
+def _root_.Stacks.Deformation.Examples.FiniteProjectiveRepresentation.continuousModuleOfContinuousRepresentation [IsTopologicalGroup Γ]
     (V : Type w) [AddCommGroup V] [Module k V] [Module.Finite k V]
-    (ρ₀ : Representation k Γ V) (hρ₀ : IsContinuousRepresentation ρ₀) :
+    (ρ₀ : Representation k Γ V) (hρ₀ : Stacks.Deformation.Examples.IsContinuousRepresentation ρ₀) :
     Stacks.Injectives.ContinuousModule.{w, w, w} k Γ := by
   letI : TopologicalSpace V := ⊥
   letI : DiscreteTopology V := ⟨rfl⟩
   letI : MulAction Γ V := MulAction.compHom V ρ₀.asGroupHom
   letI : ContinuousSMul Γ V :=
-    (continuous_representation_iff_continuousSMul k V Γ ρ₀.asGroupHom).mp hρ₀
+    (Stacks.Deformation.Examples.continuous_representation_iff_continuousSMul k V Γ ρ₀.asGroupHom).mp hρ₀
   exact continuousModuleOfRepOrbits k Γ (Rep.of ρ₀)
     (fun _ => continuous_id.smul continuous_const)
 
@@ -665,34 +665,34 @@ Both sides inject into `Ext¹_{k[Γ]}(V, V)`: the left by the differential of
 Stacks 06IJ, and the right by the comparison of the exact fully faithful functor
 `continuousModuleToGroupAlgebra`. The images agree because a deformation is continuous exactly
 when its associated extension has continuous orbit maps. -/
-def tangentSpaceEquivContinuousSelfExt [IsTopologicalGroup Γ]
+def _root_.Stacks.Deformation.Examples.FiniteProjectiveRepresentation.tangentSpaceEquivContinuousSelfExt [IsTopologicalGroup Γ]
     (V : Type w) [AddCommGroup V] [Module k V] [Module.Finite k V]
-    (ρ₀ : Representation k Γ V) (hρ₀ : IsContinuousRepresentation ρ₀)
-    (hpre : IsPredeformationCategory
-      (continuousDeformationProjection (Λ := Λ) V ρ₀ hρ₀))
-    (hS2 : SchlessingerConditionS2 (Functor.Elements.π (isomorphismClasses
-      (BasedCategory.ofFunctor (continuousDeformationProjection (Λ := Λ) V ρ₀ hρ₀))
+    (ρ₀ : Representation k Γ V) (hρ₀ : Stacks.Deformation.Examples.IsContinuousRepresentation ρ₀)
+    (hpre : Stacks.Deformation.IsPredeformationCategory
+      (Stacks.Deformation.Examples.FiniteProjectiveRepresentation.continuousDeformationProjection (Λ := Λ) V ρ₀ hρ₀))
+    (hS2 : Stacks.Deformation.SchlessingerConditionS2 (Functor.Elements.π (Stacks.Deformation.isomorphismClasses
+      (BasedCategory.ofFunctor (Stacks.Deformation.Examples.FiniteProjectiveRepresentation.continuousDeformationProjection (Λ := Λ) V ρ₀ hρ₀))
       hpre.cofibered))) :
-    let 𝓕 := BasedCategory.ofFunctor (continuousDeformationProjection (Λ := Λ) V ρ₀ hρ₀)
-    letI : Fact (IsPredeformationCategory 𝓕.p) := ⟨hpre⟩
-    letI : Fact (SchlessingerConditionS2
-      (Functor.Elements.π (isomorphismClasses 𝓕 hpre.cofibered))) := ⟨hS2⟩
+    let 𝓕 := BasedCategory.ofFunctor (Stacks.Deformation.Examples.FiniteProjectiveRepresentation.continuousDeformationProjection (Λ := Λ) V ρ₀ hρ₀)
+    letI : Fact (Stacks.Deformation.IsPredeformationCategory 𝓕.p) := ⟨hpre⟩
+    letI : Fact (Stacks.Deformation.SchlessingerConditionS2
+      (Functor.Elements.π (Stacks.Deformation.isomorphismClasses 𝓕 hpre.cofibered))) := ⟨hS2⟩
     letI := hasExt_of_enoughInjectives.{w + 1, w, w + 1}
       (Stacks.Injectives.ContinuousModule.{w, w, w} k Γ)
-    let M := continuousModuleOfContinuousRepresentation V ρ₀ hρ₀
-    artinianTangentSpace Λ k (isomorphismClasses 𝓕 hpre.cofibered) ≃ₗ[k]
+    let M := Stacks.Deformation.Examples.FiniteProjectiveRepresentation.continuousModuleOfContinuousRepresentation V ρ₀ hρ₀
+    Stacks.Deformation.artinianTangentSpace Λ k (Stacks.Deformation.isomorphismClasses 𝓕 hpre.cofibered) ≃ₗ[k]
       Abelian.Ext M M 1 := by
-  let φ := forgetContinuity (Λ := Λ) V ρ₀ hρ₀
-  let 𝓕 := BasedCategory.ofFunctor (continuousDeformationProjection (Λ := Λ) V ρ₀ hρ₀)
-  let 𝓖 := BasedCategory.ofFunctor (deformationCategoryProjection (Λ := Λ) V ρ₀)
-  letI : Fact (IsPredeformationCategory 𝓕.p) := ⟨hpre⟩
-  letI : Fact (SchlessingerConditionS2
-    (Functor.Elements.π (isomorphismClasses 𝓕 hpre.cofibered))) := ⟨hS2⟩
+  let φ := Stacks.Deformation.Examples.FiniteProjectiveRepresentation.forgetContinuity (Λ := Λ) V ρ₀ hρ₀
+  let 𝓕 := BasedCategory.ofFunctor (Stacks.Deformation.Examples.FiniteProjectiveRepresentation.continuousDeformationProjection (Λ := Λ) V ρ₀ hρ₀)
+  let 𝓖 := BasedCategory.ofFunctor (Stacks.Deformation.deformationCategoryProjection (Λ := Λ) V ρ₀)
+  letI : Fact (Stacks.Deformation.IsPredeformationCategory 𝓕.p) := ⟨hpre⟩
+  letI : Fact (Stacks.Deformation.SchlessingerConditionS2
+    (Functor.Elements.π (Stacks.Deformation.isomorphismClasses 𝓕 hpre.cofibered))) := ⟨hS2⟩
   obtain ⟨hord, hordS2, ordinaryEquiv, hrep, hclass⟩ :=
-    Deformation.tangentSpaceEquivSelfExt (Λ := Λ) V ρ₀
-  letI : Fact (IsPredeformationCategory 𝓖.p) := ⟨hord⟩
-  letI : Fact (SchlessingerConditionS2
-    (Functor.Elements.π (isomorphismClasses 𝓖 hord.cofibered))) := ⟨hordS2⟩
+    Stacks.Deformation.tangentSpaceEquivSelfExt (Λ := Λ) V ρ₀
+  letI : Fact (Stacks.Deformation.IsPredeformationCategory 𝓖.p) := ⟨hord⟩
+  letI : Fact (Stacks.Deformation.SchlessingerConditionS2
+    (Functor.Elements.π (Stacks.Deformation.isomorphismClasses 𝓖 hord.cofibered))) := ⟨hordS2⟩
   letI := HasExt.standard (ModuleCat.{w} (MonoidAlgebra k Γ))
   letI := hasExt_of_enoughInjectives.{w + 1, w, w + 1}
     (Stacks.Injectives.ContinuousModule.{w, w, w} k Γ)
@@ -700,34 +700,34 @@ def tangentSpaceEquivContinuousSelfExt [IsTopologicalGroup Γ]
   letI := continuousModuleToGroupAlgebra_linear.{w, w, w} k Γ
   letI := continuousModuleToGroupAlgebra_preservesFiniteLimits.{w, w, w} k Γ
   letI := continuousModuleToGroupAlgebra_preservesFiniteColimits.{w, w, w} k Γ
-  letI := forgetContinuity_full (Λ := Λ) V ρ₀ hρ₀
-  letI := forgetContinuity_faithful (Λ := Λ) V ρ₀ hρ₀
-  let M := continuousModuleOfContinuousRepresentation V ρ₀ hρ₀
-  let dφ : artinianTangentSpace Λ k (isomorphismClasses 𝓕 hpre.cofibered) →ₗ[k]
-      artinianTangentSpace Λ k (isomorphismClasses 𝓖 hord.cofibered) :=
-    IsLinearMap.mk' _ (differential_isLinearMap 𝓕 𝓖 hpre hord hS2 hordS2 φ)
+  letI := Stacks.Deformation.Examples.FiniteProjectiveRepresentation.forgetContinuity_full (Λ := Λ) V ρ₀ hρ₀
+  letI := Stacks.Deformation.Examples.FiniteProjectiveRepresentation.forgetContinuity_faithful (Λ := Λ) V ρ₀ hρ₀
+  let M := Stacks.Deformation.Examples.FiniteProjectiveRepresentation.continuousModuleOfContinuousRepresentation V ρ₀ hρ₀
+  let dφ : Stacks.Deformation.artinianTangentSpace Λ k (Stacks.Deformation.isomorphismClasses 𝓕 hpre.cofibered) →ₗ[k]
+      Stacks.Deformation.artinianTangentSpace Λ k (Stacks.Deformation.isomorphismClasses 𝓖 hord.cofibered) :=
+    IsLinearMap.mk' _ (Stacks.Deformation.differential_isLinearMap 𝓕 𝓖 hpre hord hS2 hordS2 φ)
   let tangentMap := ordinaryEquiv.toLinearMap.comp dφ
   let extensionMap := (continuousModuleToGroupAlgebra k Γ).mapExtLinearMap k M M 1
   have htangent : Function.Injective tangentMap :=
     ordinaryEquiv.injective.comp
-      (mapIsomorphismClasses_injective hpre.cofibered hord.cofibered φ _)
+      (Stacks.Deformation.mapIsomorphismClasses_injective hpre.cofibered hord.cofibered φ _)
   have hextension : Function.Injective extensionMap :=
     continuousModuleToGroupAlgebra_mapExt_injective k Γ M M
   have hrange : LinearMap.range tangentMap = LinearMap.range extensionMap := by
     refine Submodule.ext fun ξ => ⟨?_, ?_⟩
     · rintro ⟨t, rfl⟩
-      obtain ⟨x, rfl⟩ := classOf_surjective 𝓕 hpre.cofibered _ t
-      let y := (fiberFunctor φ _).obj x
+      obtain ⟨x, rfl⟩ := Stacks.Deformation.classOf_surjective 𝓕 hpre.cofibered _ t
+      let y := (Stacks.Deformation.fiberFunctor φ _).obj x
       obtain ⟨E, i, p, hzero, hexact, hass⟩ := hrep y
-      have hvalue : tangentMap (classOf 𝓕 hpre.cofibered x) = hexact.extClass :=
+      have hvalue : tangentMap (Stacks.Deformation.classOf 𝓕 hpre.cofibered x) = hexact.extClass :=
         (congrArg ordinaryEquiv
-            (mapIsomorphismClasses_classOf hpre.cofibered hord.cofibered φ x)).trans
+            (Stacks.Deformation.mapIsomorphismClasses_classOf hpre.cofibered hord.cofibered φ x)).trans
           (hclass y E i p hzero hexact hass)
       obtain ⟨η, hη⟩ := extClass_mem_range_of_orbit_continuous k Γ M M E i p hzero hexact
-        (associatedSelfExtension_orbit_continuous V ρ₀ y E i p hass x.val.left.property)
+        (Stacks.Deformation.Examples.FiniteProjectiveRepresentation.associatedSelfExtension_orbit_continuous V ρ₀ y E i p hass x.val.left.property)
       exact ⟨η, hη.trans hvalue.symm⟩
     · rintro ⟨ξ, rfl⟩
-      obtain ⟨x, hx⟩ := classOf_surjective 𝓖 hord.cofibered _
+      obtain ⟨x, hx⟩ := Stacks.Deformation.classOf_surjective 𝓖 hord.cofibered _
         (ordinaryEquiv.symm (extensionMap ξ))
       obtain ⟨E, i, p, hzero, hexact, hass⟩ := hrep x
       have hvalue : hexact.extClass = extensionMap ξ :=
@@ -735,8 +735,8 @@ def tangentSpaceEquivContinuousSelfExt [IsTopologicalGroup Γ]
           ((congrArg ordinaryEquiv hx).trans (ordinaryEquiv.apply_symm_apply _))
       have hcont := (extClass_mem_range_iff_orbit_continuous k Γ M M E i p hzero
         hexact).mp ⟨ξ, hvalue.symm⟩
-      obtain ⟨t, ht⟩ := classOf_mem_range_forgetContinuity V ρ₀ hρ₀ hpre.cofibered
-        hord.cofibered _ x (associatedSelfExtension_isContinuous V ρ₀ x E i p hass hcont)
+      obtain ⟨t, ht⟩ := Stacks.Deformation.Examples.FiniteProjectiveRepresentation.classOf_mem_range_forgetContinuity V ρ₀ hρ₀ hpre.cofibered
+        hord.cofibered _ x (Stacks.Deformation.Examples.FiniteProjectiveRepresentation.associatedSelfExtension_isContinuous V ρ₀ x E i p hass hcont)
       exact ⟨t, (congrArg ordinaryEquiv ht).trans
         ((hclass x E i p hzero hexact hass).trans hvalue)⟩
   exact ((LinearEquiv.ofInjective tangentMap htangent).trans
@@ -748,17 +748,17 @@ def tangentSpaceEquivContinuousSelfExt [IsTopologicalGroup Γ]
 
 /-- The coefficient module of the comparison is `End_k(V)` with the conjugation action: the
 dual tensor module `Vᵛ ⊗_k V` of Stacks 0DVE is equivariantly `Representation.linHom ρ₀ ρ₀`. -/
-def dualTensorRepEquivLinHom [IsTopologicalGroup Γ]
+def _root_.Stacks.Deformation.Examples.FiniteProjectiveRepresentation.dualTensorRepEquivLinHom [IsTopologicalGroup Γ]
     (V : Type w) [AddCommGroup V] [Module k V] [Module.Finite k V]
-    (ρ₀ : Representation k Γ V) (hρ₀ : IsContinuousRepresentation ρ₀) :
-    let M := continuousModuleOfContinuousRepresentation V ρ₀ hρ₀
+    (ρ₀ : Representation k Γ V) (hρ₀ : Stacks.Deformation.Examples.IsContinuousRepresentation ρ₀) :
+    let M := Stacks.Deformation.Examples.FiniteProjectiveRepresentation.continuousModuleOfContinuousRepresentation V ρ₀ hρ₀
     letI : Module.Finite k (M.obj.obj.V : Type w) := inferInstanceAs (Module.Finite k V)
     letI : Module.Projective k (M.obj.obj.V : Type w) :=
       inferInstanceAs (Module.Projective k V)
     (Stacks.ContinuousCohomology.rep k Γ
       (Stacks.ContinuousCohomology.dualTensorContinuousModule k Γ M M)).Equiv
         (Representation.linHom ρ₀ ρ₀) :=
-  let M := continuousModuleOfContinuousRepresentation V ρ₀ hρ₀
+  let M := Stacks.Deformation.Examples.FiniteProjectiveRepresentation.continuousModuleOfContinuousRepresentation V ρ₀ hρ₀
   letI : Module.Finite k (M.obj.obj.V : Type w) := inferInstanceAs (Module.Finite k V)
   letI : Module.Projective k (M.obj.obj.V : Type w) :=
     inferInstanceAs (Module.Projective k V)
@@ -770,14 +770,14 @@ by itself, computed in continuous discrete modules, is the first continuous coho
 dual tensor module `Vᵛ ⊗_k V`. The auxiliary universe of the `Ext`-group is moved from the one
 Stacks 0DVT's comparison is stated at down to the morphism universe, which is the one Stacks
 0DVE is stated at. -/
-def continuousSelfExtEquivCohomology [IsTopologicalGroup Γ]
+def _root_.Stacks.Deformation.Examples.FiniteProjectiveRepresentation.continuousSelfExtEquivCohomology [IsTopologicalGroup Γ]
     [HasDerivedCategory.{d} (Stacks.Injectives.ContinuousModule.{w, w, w} k Γ)]
     [HasDerivedCategory.{d} (ModuleCat.{w} k)]
     (V : Type w) [AddCommGroup V] [Module k V] [Module.Finite k V]
-    (ρ₀ : Representation k Γ V) (hρ₀ : IsContinuousRepresentation ρ₀) :
+    (ρ₀ : Representation k Γ V) (hρ₀ : Stacks.Deformation.Examples.IsContinuousRepresentation ρ₀) :
     letI := hasExt_of_enoughInjectives.{w + 1, w, w + 1}
       (Stacks.Injectives.ContinuousModule.{w, w, w} k Γ)
-    let M := continuousModuleOfContinuousRepresentation V ρ₀ hρ₀
+    let M := Stacks.Deformation.Examples.FiniteProjectiveRepresentation.continuousModuleOfContinuousRepresentation V ρ₀ hρ₀
     letI : Module.Finite k (M.obj.obj.V : Type w) := inferInstanceAs (Module.Finite k V)
     letI : Module.Projective k (M.obj.obj.V : Type w) :=
       inferInstanceAs (Module.Projective k V)
@@ -787,7 +787,7 @@ def continuousSelfExtEquivCohomology [IsTopologicalGroup Γ]
   letI := hasExt_of_enoughInjectives.{w + 1, w, w + 1}
     (Stacks.Injectives.ContinuousModule.{w, w, w} k Γ)
   letI := Stacks.ContinuousCohomology.hasExt_continuousModule.{w, w, w} k Γ
-  let M := continuousModuleOfContinuousRepresentation V ρ₀ hρ₀
+  let M := Stacks.Deformation.Examples.FiniteProjectiveRepresentation.continuousModuleOfContinuousRepresentation V ρ₀ hρ₀
   letI : Module.Finite k (M.obj.obj.V : Type w) := inferInstanceAs (Module.Finite k V)
   letI : Module.Projective k (M.obj.obj.V : Type w) :=
     inferInstanceAs (Module.Projective k V)
@@ -811,47 +811,47 @@ The proof is the one of Stacks 0DVT: `tangentSpaceEquivContinuousSelfExt` identi
 tangent space with `Ext¹` of `V` by itself in continuous discrete modules, and Stacks 0DVE turns
 that `Ext¹` into continuous cohomology of `Vᵛ ⊗_k V`. -/
 @[stacks 0DVW "tangent_space"]
-def tangentSpaceEquivContinuousCohomology [IsTopologicalGroup Γ]
+def _root_.Stacks.Deformation.Examples.FiniteProjectiveRepresentation.tangentSpaceEquivContinuousCohomology [IsTopologicalGroup Γ]
     [HasDerivedCategory.{d} (Stacks.Injectives.ContinuousModule.{w, w, w} k Γ)]
     [HasDerivedCategory.{d} (ModuleCat.{w} k)]
     (V : Type w) [AddCommGroup V] [Module k V] [Module.Finite k V]
-    (ρ₀ : Representation k Γ V) (hρ₀ : IsContinuousRepresentation ρ₀) :
-    let 𝓕 := BasedCategory.ofFunctor (continuousDeformationProjection (Λ := Λ) V ρ₀ hρ₀)
-    let hD := isDeformationCategory_continuousDeformationCategory (Λ := Λ) V ρ₀ hρ₀
-    letI : Fact (IsPredeformationCategory 𝓕.p) := ⟨hD.predeformation⟩
-    letI : Fact (SchlessingerConditionS2
+    (ρ₀ : Representation k Γ V) (hρ₀ : Stacks.Deformation.Examples.IsContinuousRepresentation ρ₀) :
+    let 𝓕 := BasedCategory.ofFunctor (Stacks.Deformation.Examples.FiniteProjectiveRepresentation.continuousDeformationProjection (Λ := Λ) V ρ₀ hρ₀)
+    let hD := Stacks.Deformation.Examples.FiniteProjectiveRepresentation.isDeformationCategory_continuousDeformationCategory (Λ := Λ) V ρ₀ hρ₀
+    letI : Fact (Stacks.Deformation.IsPredeformationCategory 𝓕.p) := ⟨hD.predeformation⟩
+    letI : Fact (Stacks.Deformation.SchlessingerConditionS2
         (Functor.Elements.π
-          (isomorphismClasses 𝓕 hD.predeformation.cofibered))) :=
-      ⟨Deformation.Artin.schlessingerConditionS2_isomorphismClasses_of_isDeformationCategory
+          (Stacks.Deformation.isomorphismClasses 𝓕 hD.predeformation.cofibered))) :=
+      ⟨Stacks.Deformation.Artin.schlessingerConditionS2_isomorphismClasses_of_isDeformationCategory
         𝓕 hD⟩
     letI := Stacks.ContinuousCohomology.hasExt_continuousModule.{w, w, w} k Γ
-    let M := continuousModuleOfContinuousRepresentation V ρ₀ hρ₀
+    let M := Stacks.Deformation.Examples.FiniteProjectiveRepresentation.continuousModuleOfContinuousRepresentation V ρ₀ hρ₀
     letI : Module.Finite k (M.obj.obj.V : Type w) := inferInstanceAs (Module.Finite k V)
     letI : Module.Projective k (M.obj.obj.V : Type w) :=
       inferInstanceAs (Module.Projective k V)
-    Σ' _ : artinianTangentSpace Λ k
-          (isomorphismClasses 𝓕 hD.predeformation.cofibered) ≃ₗ[k]
+    Σ' _ : Stacks.Deformation.artinianTangentSpace Λ k
+          (Stacks.Deformation.isomorphismClasses 𝓕 hD.predeformation.cofibered) ≃ₗ[k]
         (Stacks.ContinuousCohomology.cohomologyFunctor.{d, w, w, w} k Γ 1).obj
           (Stacks.ContinuousCohomology.dualTensorContinuousModule k Γ M M),
       (Stacks.ContinuousCohomology.rep k Γ
         (Stacks.ContinuousCohomology.dualTensorContinuousModule k Γ M M)).Equiv
           (Representation.linHom ρ₀ ρ₀) := by
-  let 𝓕 := BasedCategory.ofFunctor (continuousDeformationProjection (Λ := Λ) V ρ₀ hρ₀)
-  let hD := isDeformationCategory_continuousDeformationCategory (Λ := Λ) V ρ₀ hρ₀
-  letI : Fact (IsPredeformationCategory 𝓕.p) := ⟨hD.predeformation⟩
-  letI : Fact (SchlessingerConditionS2
-      (Functor.Elements.π (isomorphismClasses 𝓕 hD.predeformation.cofibered))) :=
-    ⟨Deformation.Artin.schlessingerConditionS2_isomorphismClasses_of_isDeformationCategory
+  let 𝓕 := BasedCategory.ofFunctor (Stacks.Deformation.Examples.FiniteProjectiveRepresentation.continuousDeformationProjection (Λ := Λ) V ρ₀ hρ₀)
+  let hD := Stacks.Deformation.Examples.FiniteProjectiveRepresentation.isDeformationCategory_continuousDeformationCategory (Λ := Λ) V ρ₀ hρ₀
+  letI : Fact (Stacks.Deformation.IsPredeformationCategory 𝓕.p) := ⟨hD.predeformation⟩
+  letI : Fact (Stacks.Deformation.SchlessingerConditionS2
+      (Functor.Elements.π (Stacks.Deformation.isomorphismClasses 𝓕 hD.predeformation.cofibered))) :=
+    ⟨Stacks.Deformation.Artin.schlessingerConditionS2_isomorphismClasses_of_isDeformationCategory
       𝓕 hD⟩
   letI := Stacks.ContinuousCohomology.hasExt_continuousModule.{w, w, w} k Γ
-  let M := continuousModuleOfContinuousRepresentation V ρ₀ hρ₀
+  let M := Stacks.Deformation.Examples.FiniteProjectiveRepresentation.continuousModuleOfContinuousRepresentation V ρ₀ hρ₀
   letI : Module.Finite k (M.obj.obj.V : Type w) := inferInstanceAs (Module.Finite k V)
   letI : Module.Projective k (M.obj.obj.V : Type w) :=
     inferInstanceAs (Module.Projective k V)
-  exact ⟨(tangentSpaceEquivContinuousSelfExt (Λ := Λ) V ρ₀ hρ₀ hD.predeformation
-      (Deformation.Artin.schlessingerConditionS2_isomorphismClasses_of_isDeformationCategory
-        𝓕 hD)).trans (continuousSelfExtEquivCohomology V ρ₀ hρ₀),
-    dualTensorRepEquivLinHom V ρ₀ hρ₀⟩
+  exact ⟨(Stacks.Deformation.Examples.FiniteProjectiveRepresentation.tangentSpaceEquivContinuousSelfExt (Λ := Λ) V ρ₀ hρ₀ hD.predeformation
+      (Stacks.Deformation.Artin.schlessingerConditionS2_isomorphismClasses_of_isDeformationCategory
+        𝓕 hD)).trans (Stacks.Deformation.Examples.FiniteProjectiveRepresentation.continuousSelfExtEquivCohomology V ρ₀ hρ₀),
+    Stacks.Deformation.Examples.FiniteProjectiveRepresentation.dualTensorRepEquivLinHom V ρ₀ hρ₀⟩
 
 end Deformation.Examples.FiniteProjectiveRepresentation
 

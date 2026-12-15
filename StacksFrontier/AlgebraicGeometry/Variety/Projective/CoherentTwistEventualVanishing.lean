@@ -26,46 +26,48 @@ which `Hⁱ(ℙⁿ_k, ℱ(d))` vanishes for every `i > 0` at once.
 * [Stacks Project, Tag 08AG](https://stacks.math.columbia.edu/tag/08AG)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits TopologicalSpace
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.TopologicalSpace
 open Stacks.AlgebraicGeometry.ProjTwistTensorPow (tensorPowModuleProjectiveTwistIso)
 open Stacks.RelativeVeryAmple (tensorModulesMapIso)
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] HasDerivedCategory.standard
 
 /-- For a coherent sheaf `ℱ` on projective `n`-space over a field there is a degree `d₀` such
 that `Hⁱ(ℙⁿ_k, ℱ(d)) = 0` for every `d ≥ d₀` and every `i > 0`. -/
 theorem exists_isZero_Hgroup_projectiveTwist (k : Type u) [Field k] (n : ℕ)
-    (F : (projectiveSpaceOverRing n (CommRingCat.of k)).Modules) [F.IsCoherent] :
+    (F : (projectiveSpaceOverRing n (CommRingCat.of k)).Modules) [(Root.SheafOfModules.IsCoherent F)] :
     ∃ d₀ : ℤ, ∀ d : ℤ, d₀ ≤ d → ∀ p : ℕ, 0 < p →
       IsZero (Hgroup (projectiveSpaceOverRing n (CommRingCat.of k)).ringCatSheaf ⊤ p
         (projectiveTwist n F d)) := by
   obtain ⟨d₀, hd₀⟩ :=
     Stacks.AlgebraicGeometry.ProperAmpleCohomology.exists_isZero_Hgroup_tensorPowTwist
-      (projectiveSpaceOverRing n (CommRingCat.of k) ↘ Spec (CommRingCat.of k)) F
+      (projectiveSpaceOverRing n (CommRingCat.of k) ↘ AlgebraicGeometry.Spec (CommRingCat.of k)) F
       (Stacks.AmpleProjectiveImmersion.projectiveSpaceTwistingSheaf n
-        (Spec (CommRingCat.of k)))
+        (AlgebraicGeometry.Spec (CommRingCat.of k)))
       (Stacks.ProjectiveSpace.isAmple_projectiveSpaceTwistingSheaf n
-        (Spec (CommRingCat.of k)))
+        (AlgebraicGeometry.Spec (CommRingCat.of k)))
   refine ⟨(d₀ : ℤ), fun d hd p hp => (hd₀ d.toNat p (by omega) hp).of_iso
     ((Hfunctor (projectiveSpaceOverRing n (CommRingCat.of k)).ringCatSheaf ⊤ p).mapIso ?_)⟩
   exact eqToIso (congrArg (projectiveTwist n F) (by omega : d = ((d.toNat : ℕ) : ℤ))) ≪≫
     tensorModulesMapIso (projectiveSpaceOverRing n (CommRingCat.of k)) (Iso.refl F)
-      (tensorPowModuleProjectiveTwistIso n (Spec (CommRingCat.of k))
+      (tensorPowModuleProjectiveTwistIso n (AlgebraicGeometry.Spec (CommRingCat.of k))
         ((d.toNat : ℕ) : ℤ)).symm
 
 /-- For a coherent sheaf `ℱ` on `ℙⁿ_k` there is a degree `d₀` beyond which `Hⁱ(ℙⁿ_k, ℱ(d))`
 vanishes as a `k`-module for every `i > 0`. -/
 theorem exists_isZero_cohomologyOverField_projectiveTwist (k : Type u) [Field k] (n : ℕ)
-    (F : (projectiveSpaceOverRing n (CommRingCat.of k)).Modules) [F.IsCoherent] :
+    (F : (projectiveSpaceOverRing n (CommRingCat.of k)).Modules) [(Root.SheafOfModules.IsCoherent F)] :
     ∃ d₀ : ℤ, ∀ d : ℤ, d₀ ≤ d → ∀ p : ℕ, 0 < p →
       IsZero (cohomologyOverField k
-        (projectiveSpaceOverRing n (CommRingCat.of k) ↘ Spec (CommRingCat.of k))
+        (projectiveSpaceOverRing n (CommRingCat.of k) ↘ AlgebraicGeometry.Spec (CommRingCat.of k))
         (projectiveTwist n F d) p) := by
   obtain ⟨d₀, hd₀⟩ := exists_isZero_Hgroup_projectiveTwist k n F
   exact ⟨d₀, fun d hd p hp ↦
@@ -74,3 +76,4 @@ theorem exists_isZero_cohomologyOverField_projectiveTwist (k : Type u) [Field k]
 end AlgebraicGeometry
 
 end
+end Stacks

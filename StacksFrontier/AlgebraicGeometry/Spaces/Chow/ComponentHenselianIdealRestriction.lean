@@ -56,17 +56,19 @@ existential form quantifies `w i` together with everything said about it.
 * [Stacks Project, Tag 0EQA](https://stacks.math.columbia.edu/tag/0EQA)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory TopologicalSpace
+open _root_.CategoryTheory _root_.TopologicalSpace
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] pointTopology
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {X : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (hX : IsAlgebraicSpace B S hS X)
     (hXd : IsDecentSpace B S hS X) (x : points B S hS X)
     (V : ElementaryEtaleNeighborhood B S hS X hX x)
@@ -223,8 +225,9 @@ theorem exists_ringEquiv_henselianLocalRing_quotient_sectionsToHenselianLocalRin
       congrArg (fun φ : V.scheme.left.obj.presheaf.obj (Opposite.op ⊤) ⟶ _ => φ.hom s)
         (V.scheme.left.obj.presheaf.germ_stalkSpecializes (U := ⊤) trivial
           (Inseparable.of_eq hj.symm).ge)]
-  exact Scheme.Hom.germ_stalkMap_apply j.left.hom ⊤ U.point trivial s
+  exact AlgebraicGeometry.Scheme.Hom.germ_stalkMap_apply j.left.hom ⊤ U.point trivial s
 
 end AlgebraicGeometry.Space
 
 end
+end Stacks

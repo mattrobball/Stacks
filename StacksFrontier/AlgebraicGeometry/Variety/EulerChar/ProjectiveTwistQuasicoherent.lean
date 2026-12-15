@@ -49,11 +49,13 @@ with its arguments supplied explicitly.
 * [Stacks Project, Tag 01YS](https://stacks.math.columbia.edu/tag/01YS)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory Limits
+open _root_.CategoryTheory Limits
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
@@ -68,15 +70,16 @@ public instance isQuasicoherent_projectiveTwist {R : Type u} [CommRing R] (n : �
     MvPolynomial.gradedAlgebra
   have htw : SheafOfModules.IsQuasicoherent.{u, u, u} (ProjectiveSpectrum.Proj.twistingSheaf
       (MvPolynomial.homogeneousSubmodule (Fin (n + 1)) (ULift.{u} ℤ)) d) := inferInstance
-  have hG : ((Scheme.Modules.pullback
-      (projectiveSpaceOver.toIntegralAtUniverse n (Spec (.of R)))).obj
+  have hG : ((AlgebraicGeometry.Scheme.Modules.pullback
+      (projectiveSpaceOver.toIntegralAtUniverse n (AlgebraicGeometry.Spec (.of R)))).obj
       (ProjectiveSpectrum.Proj.twistingSheaf
         (MvPolynomial.homogeneousSubmodule (Fin (n + 1)) (ULift.{u} ℤ)) d)).IsQuasicoherent :=
     @SheafOfModules.modulePullback_isQuasicoherent _ _
-      (projectiveSpaceOver.toIntegralAtUniverse n (Spec (.of R))).toLRSHom.toShHom _ htw
+      (projectiveSpaceOver.toIntegralAtUniverse n (AlgebraicGeometry.Spec (.of R))).toLRSHom.toShHom _ htw
   exact @tensorSheaf_isQuasicoherent
     (projectiveSpaceOverRing n (.of R)).toRingedSpace F _ ‹_› hG
 
 end AlgebraicGeometry
 
 end
+end Stacks

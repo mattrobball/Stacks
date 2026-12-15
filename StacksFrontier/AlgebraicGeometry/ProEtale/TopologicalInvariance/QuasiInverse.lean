@@ -64,13 +64,15 @@ two isomorphism conditions that make it one.
 * [Stacks Project, Tag 09YZ](https://stacks.math.columbia.edu/tag/09YZ)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u
 
 namespace AlgebraicGeometry.ProEtale
+open scoped _root_.AlgebraicGeometry
 
 variable (B : BigProetaleSite.{u}) (T S : B.Scheme) (f : T ⟶ S)
 
@@ -87,9 +89,9 @@ further hypotheses. -/
 @[stacks 09AB "unit and counit of f^{-1} -| f_* are isomorphisms; unconditional: only f
 integral, universally injective, surjective; 04DZ and 09YZ are proved and supplied, not assumed"]
 theorem smallProetaleMorphism_isIso_unit_and_counit
-    (hIntegral : IsIntegralHom (B.inclusion.map f))
-    (hInjective : UniversallyInjective (B.inclusion.map f))
-    (hSurjective : Surjective (B.inclusion.map f)) :
+    (hIntegral : AlgebraicGeometry.IsIntegralHom (B.inclusion.map f))
+    (hInjective : AlgebraicGeometry.UniversallyInjective (B.inclusion.map f))
+    (hSurjective : AlgebraicGeometry.Surjective (B.inclusion.map f)) :
     IsIso (smallProetaleMorphism B T S f).adj.unit ∧
       IsIso (smallProetaleMorphism B T S f).adj.counit := by
   have : (smallProetaleMorphism B T S f).pushforward.IsEquivalence :=
@@ -118,8 +120,8 @@ further hypotheses. -/
 @[stacks 09AB "direct image f_* is an equivalence; unconditional: only f integral, universally
 injective, surjective; 04DZ and 09YZ are proved and supplied, not assumed"]
 theorem smallProetalePushforward_isEquivalence_of_isIntegralHom
-    [IsIntegralHom (B.inclusion.map f)] [UniversallyInjective (B.inclusion.map f)]
-    [Surjective (B.inclusion.map f)] :
+    [AlgebraicGeometry.IsIntegralHom (B.inclusion.map f)] [AlgebraicGeometry.UniversallyInjective (B.inclusion.map f)]
+    [AlgebraicGeometry.Surjective (B.inclusion.map f)] :
     (smallProetaleMorphism B T S f).pushforward.IsEquivalence := by
   obtain ⟨_, _⟩ := smallProetaleMorphism_isIso_unit_and_counit B T S f
     inferInstance inferInstance inferInstance
@@ -138,8 +140,8 @@ further hypotheses. -/
 @[stacks 09AB "inverse image f^{-1} is an equivalence; unconditional: only f integral,
 universally injective, surjective; 04DZ and 09YZ are proved and supplied, not assumed"]
 theorem smallProetaleInverseImage_isEquivalence_of_isIntegralHom
-    [IsIntegralHom (B.inclusion.map f)] [UniversallyInjective (B.inclusion.map f)]
-    [Surjective (B.inclusion.map f)] :
+    [AlgebraicGeometry.IsIntegralHom (B.inclusion.map f)] [AlgebraicGeometry.UniversallyInjective (B.inclusion.map f)]
+    [AlgebraicGeometry.Surjective (B.inclusion.map f)] :
     (smallProetaleMorphism B T S f).inverseImage.IsEquivalence := by
   have := smallProetalePushforward_isEquivalence_of_isIntegralHom B T S f
   exact (smallProetaleMorphism B T S f).adj.isEquivalence_left_of_isEquivalence_right
@@ -157,9 +159,9 @@ the base's conditional statements take as section hypotheses, are supplied by
 @[stacks 09AB "f^{-1} and f_* as quasi-inverse equivalences of the small pro-etale topoi;
 unconditional: only f integral, universally injective, surjective"]
 noncomputable def smallProetaleEquivalence
-    (hIntegral : IsIntegralHom (B.inclusion.map f))
-    (hInjective : UniversallyInjective (B.inclusion.map f))
-    (hSurjective : Surjective (B.inclusion.map f)) :
+    (hIntegral : AlgebraicGeometry.IsIntegralHom (B.inclusion.map f))
+    (hInjective : AlgebraicGeometry.UniversallyInjective (B.inclusion.map f))
+    (hSurjective : AlgebraicGeometry.Surjective (B.inclusion.map f)) :
     Sheaf (SmallProetale.topology B S.obj S.property) (Type (u + 1)) ≌
       Sheaf (SmallProetale.topology B T.obj T.property) (Type (u + 1)) :=
   haveI := (smallProetaleMorphism_isIso_unit_and_counit B T S f
@@ -171,9 +173,9 @@ noncomputable def smallProetaleEquivalence
 /-- The functor of `smallProetaleEquivalence` is the inverse image `f⁻¹`. -/
 @[simp]
 lemma smallProetaleEquivalence_functor
-    (hIntegral : IsIntegralHom (B.inclusion.map f))
-    (hInjective : UniversallyInjective (B.inclusion.map f))
-    (hSurjective : Surjective (B.inclusion.map f)) :
+    (hIntegral : AlgebraicGeometry.IsIntegralHom (B.inclusion.map f))
+    (hInjective : AlgebraicGeometry.UniversallyInjective (B.inclusion.map f))
+    (hSurjective : AlgebraicGeometry.Surjective (B.inclusion.map f)) :
     (smallProetaleEquivalence B T S f hIntegral hInjective hSurjective).functor =
       (smallProetaleMorphism B T S f).inverseImage :=
   rfl
@@ -181,9 +183,9 @@ lemma smallProetaleEquivalence_functor
 /-- The inverse of `smallProetaleEquivalence` is the direct image `f_*`. -/
 @[simp]
 lemma smallProetaleEquivalence_inverse
-    (hIntegral : IsIntegralHom (B.inclusion.map f))
-    (hInjective : UniversallyInjective (B.inclusion.map f))
-    (hSurjective : Surjective (B.inclusion.map f)) :
+    (hIntegral : AlgebraicGeometry.IsIntegralHom (B.inclusion.map f))
+    (hInjective : AlgebraicGeometry.UniversallyInjective (B.inclusion.map f))
+    (hSurjective : AlgebraicGeometry.Surjective (B.inclusion.map f)) :
     (smallProetaleEquivalence B T S f hIntegral hInjective hSurjective).inverse =
       (smallProetaleMorphism B T S f).pushforward :=
   rfl
@@ -191,9 +193,9 @@ lemma smallProetaleEquivalence_inverse
 /-- The unit of `smallProetaleEquivalence` is the unit of the adjunction `f⁻¹ ⊣ f_*`. -/
 @[simp]
 lemma smallProetaleEquivalence_unit
-    (hIntegral : IsIntegralHom (B.inclusion.map f))
-    (hInjective : UniversallyInjective (B.inclusion.map f))
-    (hSurjective : Surjective (B.inclusion.map f)) :
+    (hIntegral : AlgebraicGeometry.IsIntegralHom (B.inclusion.map f))
+    (hInjective : AlgebraicGeometry.UniversallyInjective (B.inclusion.map f))
+    (hSurjective : AlgebraicGeometry.Surjective (B.inclusion.map f)) :
     (smallProetaleEquivalence B T S f hIntegral hInjective hSurjective).unit =
       (smallProetaleMorphism B T S f).adj.unit :=
   rfl
@@ -201,9 +203,9 @@ lemma smallProetaleEquivalence_unit
 /-- The counit of `smallProetaleEquivalence` is the counit of the adjunction `f⁻¹ ⊣ f_*`. -/
 @[simp]
 lemma smallProetaleEquivalence_counit
-    (hIntegral : IsIntegralHom (B.inclusion.map f))
-    (hInjective : UniversallyInjective (B.inclusion.map f))
-    (hSurjective : Surjective (B.inclusion.map f)) :
+    (hIntegral : AlgebraicGeometry.IsIntegralHom (B.inclusion.map f))
+    (hInjective : AlgebraicGeometry.UniversallyInjective (B.inclusion.map f))
+    (hSurjective : AlgebraicGeometry.Surjective (B.inclusion.map f)) :
     (smallProetaleEquivalence B T S f hIntegral hInjective hSurjective).counit =
       (smallProetaleMorphism B T S f).adj.counit :=
   rfl
@@ -211,3 +213,4 @@ lemma smallProetaleEquivalence_counit
 end AlgebraicGeometry.ProEtale
 
 end
+end Stacks

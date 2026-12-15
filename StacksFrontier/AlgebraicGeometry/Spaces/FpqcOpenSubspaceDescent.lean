@@ -47,11 +47,13 @@ open subspaces `W i ⊆ T i` of the members of a covering `{T i ⟶ T}` whose tw
 * [Stacks Project, Tag 03H5](https://stacks.math.columbia.edu/tag/03H5)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 universe u v
 
@@ -62,7 +64,7 @@ attribute [local instance] pointTopology
 /-- The homeomorphism between the points of the scheme representing an object of the site and
 the points of the presheaf it represents. -/
 private noncomputable abbrev schemePointHomeomorph
-    (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+    (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     (U : BigFppfOver B S hS) :
     (BigFppfOver.toScheme B S hS).obj U ≃ₜ points B S hS (yoneda.obj U) :=
   (schemePointsHomeomorph B S hS U).symm
@@ -70,7 +72,7 @@ private noncomputable abbrev schemePointHomeomorph
 /-- The point of the presheaf attached to a point of the representing scheme is the class of
 the canonical field-valued representative at that point. -/
 private theorem schemePointHomeomorph_apply_representative
-    (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+    (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     (U : BigFppfOver B S hS) (x : (BigFppfOver.toScheme B S hS).obj U) :
     schemePointHomeomorph B S hS U x =
       (schemePointRepresentative B S hS U x).class B S hS (yoneda.obj U) :=
@@ -80,7 +82,7 @@ private theorem schemePointHomeomorph_apply_representative
 /-- The class of a field-valued point of a represented presheaf is the point attached to its
 underlying point of the representing scheme. -/
 private theorem schemePointHomeomorph_schemePoint
-    (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+    (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     (U : BigFppfOver B S hS) (p : FieldValuedPoint B S hS (yoneda.obj U)) :
     schemePointHomeomorph B S hS U (schemePoint B S hS U p) =
       p.class B S hS (yoneda.obj U) :=
@@ -88,7 +90,7 @@ private theorem schemePointHomeomorph_schemePoint
 
 /-- The identification of points with scheme points is natural in the site object. -/
 private theorem schemePointHomeomorph_map
-    (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+    (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {U V : BigFppfOver B S hS} (h : U ⟶ V)
     (x : (BigFppfOver.toScheme B S hS).obj U) :
     pointsMap B S hS (yoneda.obj U) (yoneda.map h) (schemePointHomeomorph B S hS U x) =
@@ -102,7 +104,7 @@ private theorem schemePointHomeomorph_map
 /-! ### Preimages of open subspaces -/
 
 private lemma pointsRange_preimage_iff
-    (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+    (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {X Y : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
     (f : Y ⟶ X) (Z : Subfunctor X) (x : points B S hS Y) :
     x ∈ Set.range (pointsMap B S hS (Z.preimage f).toFunctor
@@ -182,7 +184,7 @@ private lemma pointsRange_preimage_iff
 /-- The preimage of an open subspace along a morphism of algebraic spaces is an open subspace of
 the source. -/
 public theorem isOpenSubspace_preimage
-    (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+    (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {X Y : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
     (f : Y ⟶ X) (Z : Subfunctor X)
     (hX : IsAlgebraicSpace B S hS X)
@@ -195,9 +197,9 @@ public theorem isOpenSubspace_preimage
 /-- A subset of a scheme whose preimage along every member of an fpqc covering family is open
 is itself open. -/
 theorem isOpen_of_fpqc_preimages
-    {Y : Scheme.{u}} {I : Type v} {X : I → Scheme.{u}}
+    {Y : AlgebraicGeometry.Scheme.{u}} {I : Type v} {X : I → AlgebraicGeometry.Scheme.{u}}
     (f : ∀ i, X i ⟶ Y)
-    (hf : Presieve.ofArrows X f ∈ Scheme.fpqcPrecoverage Y)
+    (hf : Presieve.ofArrows X f ∈ AlgebraicGeometry.Scheme.fpqcPrecoverage Y)
     (W : Set Y) (hW : ∀ i, IsOpen ((f i) ⁻¹' W)) : IsOpen W := by
   obtain ⟨V, heq, -⟩ := existsUnique_isOpen_preimage_eq_of_mem_fpqcPrecoverage X f hf
     (fun i => ⟨(f i) ⁻¹' W, hW i⟩) (fun i j => TopologicalSpace.Opens.ext (by
@@ -212,7 +214,7 @@ theorem isOpen_of_fpqc_preimages
   exact hVW ▸ V.is_open'
 
 private theorem isOpen_preimage_affine_of_fpqcCovering
-    (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+    (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {I : Type v} {X : I → (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
     {Y : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
     (f : ∀ i, X i ⟶ Y) (hf : IsFpqcCovering B S hS f)
@@ -220,7 +222,7 @@ private theorem isOpen_preimage_affine_of_fpqcCovering
     (hW : ∀ i, @IsOpen _ (pointTopology B S hS (X i))
       (pointsMap B S hS (X i) (f i) ⁻¹' W))
     (A : BigFppfOver B S hS)
-    (hA : IsAffine ((BigFppfOver.toScheme B S hS).obj A))
+    (hA : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj A))
     (g : yoneda.obj A ⟶ Y) :
     @IsOpen _ (pointTopology B S hS (yoneda.obj A))
       (pointsMap B S hS (yoneda.obj A) g ⁻¹' W) := by
@@ -229,7 +231,7 @@ private theorem isOpen_preimage_affine_of_fpqcCovering
   let A' : BigAffineFppf B S hS := ⟨A, hA⟩
   obtain ⟨U, _, hU, hfactor⟩ := hf.2 A' g
   have hcover : Presieve.ofArrows (fun j => G.obj (J.obj (U.X j)))
-      (fun j => G.map (J.map (U.f j))) ∈ Scheme.fpqcPrecoverage (G.obj A) := by
+      (fun j => G.map (J.map (U.f j))) ∈ AlgebraicGeometry.Scheme.fpqcPrecoverage (G.obj A) := by
     simpa [PreZeroHypercover.presieve₀, Presieve.map_ofArrows,
       BigAffineFppf.toScheme, G, J, A'] using hU
   let : TopologicalSpace (points B S hS (yoneda.obj A)) :=
@@ -270,7 +272,7 @@ private theorem isOpen_preimage_affine_of_fpqcCovering
 
 /-- An fpqc covering family of algebraic spaces over `S` is jointly surjective on points. -/
 theorem jointly_surjective_points_of_fpqcCovering
-    (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+    (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {I : Type v} {X : I → (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
     {Y : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
     (f : ∀ i, X i ⟶ Y) (hf : IsFpqcCovering B S hS f)
@@ -280,7 +282,7 @@ theorem jointly_surjective_points_of_fpqcCovering
   | _ p =>
     let A := p.siteObject B S hS Y
     let A' : BigAffineFppf B S hS := ⟨A, by
-      change IsAffine (Spec (.of p.carrier))
+      change AlgebraicGeometry.IsAffine (AlgebraicGeometry.Spec (.of p.carrier))
       infer_instance⟩
     let g : yoneda.obj A ⟶ Y := yonedaEquiv.symm p.value
     let q : FieldValuedPoint B S hS (yoneda.obj A) :=
@@ -295,7 +297,7 @@ theorem jointly_surjective_points_of_fpqcCovering
     let J := BigAffineFppf.inclusion B S hS
     let G := BigFppfOver.toScheme B S hS
     have hcover : Presieve.ofArrows (fun j => G.obj (J.obj (U.X j)))
-        (fun j => G.map (J.map (U.f j))) ∈ Scheme.fpqcPrecoverage (G.obj A) := by
+        (fun j => G.map (J.map (U.f j))) ∈ AlgebraicGeometry.Scheme.fpqcPrecoverage (G.obj A) := by
       simpa [PreZeroHypercover.presieve₀, Presieve.map_ofArrows,
       BigAffineFppf.toScheme, G, J, A'] using hU
     obtain ⟨j, x, hx⟩ := AlgebraicGeometry.fpqc_jointly_surjective _ hcover
@@ -316,7 +318,7 @@ theorem jointly_surjective_points_of_fpqcCovering
 /-- A set of points of an algebraic space over `S` whose preimage along every member of an fpqc
 covering family is open is itself open. -/
 theorem isOpen_of_fpqcCovering_preimages
-    (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+    (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {I : Type v} {X : I → (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
     {Y : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
     (hY : IsAlgebraicSpace B S hS Y)
@@ -343,7 +345,7 @@ theorem isOpen_of_fpqcCovering_preimages
     let : AlgebraicGeometry.IsOpenImmersion fi := by
       dsimp [fi, Z]
       infer_instance
-    have hAi : (Z.affineCover.X i).size < B.cutoff :=
+    have hAi : (AlgebraicGeometry.Scheme.size (Z.affineCover.X i)) < B.cutoff :=
       Scheme.size_lt_of_isOpenImmersion fi U.left.property
     let A₀ : B.Schemes := B.obj hAi
     let b : A₀ ⟶ U.left := B.inclusion.preimage
@@ -354,8 +356,8 @@ theorem isOpen_of_fpqcCovering_preimages
       change B.inclusion.map b = fi
       rw [B.inclusion.map_preimage]
     let gi : yoneda.obj A ⟶ Y := yoneda.map j ≫ a
-    have hAaff : IsAffine (G.obj A) := by
-      change IsAffine (Z.affineCover.X i)
+    have hAaff : AlgebraicGeometry.IsAffine (G.obj A) := by
+      change AlgebraicGeometry.IsAffine (Z.affineCover.X i)
       infer_instance
     have hAiopen := isOpen_preimage_affine_of_fpqcCovering B S hS f hf T hT A hAaff gi
     let eA := schemePointHomeomorph B S hS A
@@ -398,7 +400,7 @@ theorem isOpen_of_fpqcCovering_preimages
   exact (isOpenMap_pointsMap_of_etale B S hS hY U a haEtale) W hWopen
 
 private theorem openSubspace_ext
-    (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+    (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
     (hF : IsAlgebraicSpace B S hS F)
     {V W : Subfunctor F} (hV : IsOpenSubspace B S hS V)
@@ -418,7 +420,7 @@ two pullbacks to each `Tᵢ i ×_T Tᵢ j` agree is the family of preimages of a
 of `T`. -/
 @[stacks 04P1]
 public theorem existsUnique_openSubspace_of_fpqcCovering
-    (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+    (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {I : Type v} {T : AlgebraicSpaces B S hS}
     {Tᵢ : I → AlgebraicSpaces B S hS}
     (f : ∀ i, Tᵢ i ⟶ T)
@@ -497,3 +499,4 @@ public theorem existsUnique_openSubspace_of_fpqcCovering
 end AlgebraicGeometry.Space
 
 end
+end Stacks

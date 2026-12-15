@@ -13,10 +13,11 @@ public import StacksFrontier.AlgebraicGeometry.VanishingSystemImmersion.Restrict
 # The morphism to a plane Weierstrass cubic given by three sections of an invertible module
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits AlgebraicGeometry TopologicalSpace Opposite
-open HomogeneousLocalization
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.AlgebraicGeometry _root_.TopologicalSpace Opposite
+open _root_.HomogeneousLocalization
 open Stacks.ProjGlobalSectionsAppTop
 
 universe u
@@ -598,3 +599,4 @@ end Cubic
 end AlgebraicGeometry.ModuliEllipticCurves.Weierstrass
 
 end
+end Stacks

@@ -70,6 +70,7 @@ site `X` is the case `R := X.ringSheaf`.
 * [Stacks Project, Tag 0FR4](https://stacks.math.columbia.edu/tag/0FR4)
 -/
 
+namespace Stacks
 @[expose] public section
 
 open CategoryTheory
@@ -77,6 +78,7 @@ open CategoryTheory
 universe t a w z s v u
 
 namespace SheafOfModules
+open scoped _root_.SheafOfModules
 
 variable {C : Type u} [Category.{v} C] {J : GrothendieckTopology C} {R : Sheaf J RingCat.{t}}
   {A B : GradedAlgebra.{t, a} R}
@@ -374,3 +376,4 @@ end IsGradedTensorProduct
 end SheafOfModules
 
 end
+end Stacks

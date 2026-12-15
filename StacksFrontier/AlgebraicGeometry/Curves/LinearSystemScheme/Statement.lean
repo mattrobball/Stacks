@@ -42,65 +42,65 @@ universe u
 namespace Stacks.LinearSystemScheme
 
 variable (k : Type u) [Field k] {X : Scheme.{u}} (f : X ⟶ Spec (.of k))
-  [IsAlgClosed k] [IsCurve k f] [IsProjectiveVariety k f] [Smooth f]
+  [IsAlgClosed k] [AlgebraicGeometry.IsCurve k f] [AlgebraicGeometry.IsProjectiveVariety k f] [Smooth f]
   (D : X.IdealSheafData) [Stacks.Divisors.IsEffectiveCartierDivisor D]
 
 /-- The space of global sections `H⁰(X, 𝒪_X(D))` is finite-dimensional over `k`. -/
 instance finiteDimensional_globalSections :
-    FiniteDimensional k (cohomologyOverField k f (Stacks.Divisors.modulesInvertibleSheaf D) 0) :=
+    FiniteDimensional k (AlgebraicGeometry.cohomologyOverField k f (Stacks.Divisors.modulesInvertibleSheaf D) 0) :=
   have : IsLocallyNoetherian X := LocallyOfFiniteType.isLocallyNoetherian f
-  have : (Stacks.Divisors.modulesInvertibleSheaf D).IsCoherent :=
+  have : (Root.SheafOfModules.IsCoherent (Stacks.Divisors.modulesInvertibleSheaf D)) :=
     Stacks.AlgebraicGeometry.CoherenceCriteria.isCoherent_of_isInvertible X _
-  finiteDimensional_cohomologyOverField_of_isProper k f _ 0
+  AlgebraicGeometry.finiteDimensional_cohomologyOverField_of_isProper k f _ 0
 
 /-- The dual `H⁰(X, 𝒪_X(D))^∨` of the space of global sections is nontrivial. -/
 instance nontrivial_dual_globalSections :
     Nontrivial (Module.Dual k
-      (cohomologyOverField k f (Stacks.Divisors.modulesInvertibleSheaf D) 0)) := by
+      (AlgebraicGeometry.cohomologyOverField k f (Stacks.Divisors.modulesInvertibleSheaf D) 0)) := by
   rw [← Module.finrank_pos_iff (R := k), Subspace.dual_finrank_eq]
   exact one_le_finrank_globalSections k f D
 
 /-- The structure morphism `𝐏(H⁰(X, 𝒪_X(D))^∨) ⟶ Spec k` is locally of finite type. -/
 instance locallyOfFiniteType_linearSystemScheme :
-    LocallyOfFiniteType (projectiveSpaceOfModuleToSpec k (Module.Dual k
-      (cohomologyOverField k f (Stacks.Divisors.modulesInvertibleSheaf D) 0))) :=
+    LocallyOfFiniteType (AlgebraicGeometry.projectiveSpaceOfModuleToSpec k (Module.Dual k
+      (AlgebraicGeometry.cohomologyOverField k f (Stacks.Divisors.modulesInvertibleSheaf D) 0))) :=
   have := AlgebraicGeometry.ProjectiveSpaceOfModule.isProper_projectiveSpaceOfModuleToSpec k
-    (Module.Dual k (cohomologyOverField k f (Stacks.Divisors.modulesInvertibleSheaf D) 0))
+    (Module.Dual k (AlgebraicGeometry.cohomologyOverField k f (Stacks.Divisors.modulesInvertibleSheaf D) 0))
   inferInstance
 
 /-- `H⁰(X, 𝒪_X(D))^∨`. -/
 abbrev dualSections : Type u :=
-  Module.Dual k (cohomologyOverField k f (Stacks.Divisors.modulesInvertibleSheaf D) 0)
+  Module.Dual k (AlgebraicGeometry.cohomologyOverField k f (Stacks.Divisors.modulesInvertibleSheaf D) 0)
 
 /-- `𝐏(H⁰(X, 𝒪_X(D))^∨)`, the representing scheme of the fibre of the Abel map. -/
 abbrev linearSystemScheme : Scheme.{u} :=
-  projectiveSpaceOfModule k (dualSections k f D)
+  AlgebraicGeometry.projectiveSpaceOfModule k (dualSections k f D)
 
-omit [IsAlgClosed k] [IsCurve k f] [IsProjectiveVariety k f] [Smooth f]
+omit [IsAlgClosed k] [AlgebraicGeometry.IsCurve k f] [AlgebraicGeometry.IsProjectiveVariety k f] [Smooth f]
   [Divisors.IsEffectiveCartierDivisor D] in
 /-- The structure morphism of `linearSystemScheme k f D` over `Spec k` is
 `projectiveSpaceOfModuleToSpec k (dualSections k f D)`. -/
 lemma over_linearSystemScheme :
     linearSystemScheme k f D ↘ Spec (.of k) =
-      projectiveSpaceOfModuleToSpec k (dualSections k f D) := rfl
+      AlgebraicGeometry.projectiveSpaceOfModuleToSpec k (dualSections k f D) := rfl
 
-omit [IsAlgClosed k] [IsCurve k f] [Smooth f] in
+omit [IsAlgClosed k] [AlgebraicGeometry.IsCurve k f] [Smooth f] in
 /-- For a nonzero `s ∈ H⁰(X, 𝒪_X(D))`, the evaluation functional at `s` on `H⁰(X, 𝒪_X(D))^∨` is
 nonzero. -/
 theorem eval_ne_zero
-    {s : cohomologyOverField k f (Stacks.Divisors.modulesInvertibleSheaf D) 0} (hs : s ≠ 0) :
+    {s : AlgebraicGeometry.cohomologyOverField k f (Stacks.Divisors.modulesInvertibleSheaf D) 0} (hs : s ≠ 0) :
     Module.Dual.eval k _ s ≠ 0 :=
   fun h => hs ((Module.eval_apply_eq_zero_iff k s).mp h)
 
 /-- The `k`-point of `𝐏(H⁰(X, 𝒪_X(D))^∨)` at the closed point cut out by evaluation at a nonzero
 `s ∈ H⁰(X, 𝒪_X(D))`. -/
-def sectionPoint {s : cohomologyOverField k f (Stacks.Divisors.modulesInvertibleSheaf D) 0}
+def sectionPoint {s : AlgebraicGeometry.cohomologyOverField k f (Stacks.Divisors.modulesInvertibleSheaf D) 0}
     (hs : s ≠ 0) : fieldPoint k ⟶ (linearSystemScheme k f D).asOver (Spec (.of k)) :=
-  Over.homMk (@pointOfClosedPoint _ _ _ _ (projectiveSpaceOfModuleToSpec k (dualSections k f D))
+  Over.homMk (@pointOfClosedPoint _ _ _ _ (AlgebraicGeometry.projectiveSpaceOfModuleToSpec k (dualSections k f D))
     (locallyOfFiniteType_linearSystemScheme k f D)
-    (ProjectiveSpaceOfModule.linearFunctionalPoint k _ (Module.Dual.eval k _ s)
+    (AlgebraicGeometry.ProjectiveSpaceOfModule.linearFunctionalPoint k _ (Module.Dual.eval k _ s)
       (eval_ne_zero k f D hs))
-    (ProjectiveSpaceOfModule.linearFunctionalPoint_isClosed k _ _ (eval_ne_zero k f D hs)))
+    (AlgebraicGeometry.ProjectiveSpaceOfModule.linearFunctionalPoint_isClosed k _ _ (eval_ne_zero k f D hs)))
     (@pointOfClosedPoint_comp _ _ _ _ _ (locallyOfFiniteType_linearSystemScheme k f D) _ _)
 
 /-- **The canonical representability bijection.** The fibre of the Abel map over `𝒪_X(D)` is
@@ -108,19 +108,19 @@ represented by `𝐏(H⁰(X, 𝒪_X(D))^∨)` through the bijection that sends t
 evaluation at a nonzero `s ∈ H⁰(X, 𝒪_X(D))` to the family over `Spec k` whose image in `X` is
 the zero scheme `Z(s)`. -/
 theorem exists_abelFibre_equiv_projectiveSpace_canonical {d : ℕ}
-    (hd : invertibleCurveDegree k f (topologicalKrullDim_le_one k f)
+    (hd : AlgebraicGeometry.invertibleCurveDegree k f (topologicalKrullDim_le_one k f)
       (Stacks.Divisors.modulesInvertibleSheaf D) = d) :
     ∃ e : ∀ T : Over (Spec (.of k)),
         (T ⟶ (linearSystemScheme k f D).asOver (Spec (.of k))) ≃ abelFibre f D d T,
       (∀ (T T' : Over (Spec (.of k))) (h : T' ⟶ T)
           (g : T ⟶ (linearSystemScheme k f D).asOver (Spec (.of k))),
         (e T' (h ≫ g)).val.ideal = (e T g).val.ideal.comap (familyBaseChangeMap (curveOver f) h)) ∧
-      ∀ (s : cohomologyOverField k f (Stacks.Divisors.modulesInvertibleSheaf D) 0) (hs : s ≠ 0),
+      ∀ (s : AlgebraicGeometry.cohomologyOverField k f (Stacks.Divisors.modulesInvertibleSheaf D) 0) (hs : s ≠ 0),
         (e (fieldPoint k) (sectionPoint k f D hs)).val.ideal.comap
             (inv (pullback.fst f (𝟙 (Spec (.of k))))) =
-          zeroScheme X (Stacks.Divisors.modulesInvertibleSheaf D)
+          AlgebraicGeometry.zeroScheme X (Stacks.Divisors.modulesInvertibleSheaf D)
             (sectionOf k f (Stacks.Divisors.modulesInvertibleSheaf D) s) := by
-  set H0 := cohomologyOverField k f (Stacks.Divisors.modulesInvertibleSheaf D) 0
+  set H0 := AlgebraicGeometry.cohomologyOverField k f (Stacks.Divisors.modulesInvertibleSheaf D) 0
   obtain ⟨n, hn⟩ : ∃ n, Module.finrank k H0 = n + 1 :=
     ⟨Module.finrank k H0 - 1, (Nat.sub_add_cancel (one_le_finrank_globalSections k f D)).symm⟩
   let b := Module.finBasisOfFinrankEq k H0 hn
@@ -143,7 +143,7 @@ theorem exists_abelFibre_equiv_projectiveSpace_canonical {d : ℕ}
       fun i => by simp only [c, bV, Module.Dual.eval_apply, Module.Basis.dualBasis_apply]
     have hg : sectionPoint k f D hs ≫ φ.hom = coordHom k (T := fieldPoint k) c hc := by
       ext1
-      change _ ≫ (projectiveSpaceOfModuleIsoProjMvPolynomial bV).hom = coordMor (𝟙 _) c hc
+      change _ ≫ (AlgebraicGeometry.projectiveSpaceOfModuleIsoProjMvPolynomial bV).hom = coordMor (𝟙 _) c hc
       change pointOfClosedPoint _ _ _ ≫ _ = _
       rw [← coordMor_comp_inv_eq_pointOfClosedPoint k bV (Module.Dual.eval k H0 s)
         (eval_ne_zero k f D hs) c hc hcφ, Category.assoc, Iso.inv_hom_id, Category.comp_id]
@@ -164,7 +164,7 @@ the scheme `𝐏(H⁰(X, 𝒪_X(D))^∨)` — a natural bijection between its `T
 divisors linearly equivalent to `D`, a closed point corresponding to the image in `X` of the
 family over `Spec k` it classifies. -/
 theorem completeLinearSystem_eq_closedPoints_abelFibre {d : ℕ}
-    (hd : invertibleCurveDegree k f (topologicalKrullDim_le_one k f)
+    (hd : AlgebraicGeometry.invertibleCurveDegree k f (topologicalKrullDim_le_one k f)
       (Stacks.Divisors.modulesInvertibleSheaf D) = d) :
     ∃ e : ∀ T : Over (Spec (.of k)),
         (T ⟶ (linearSystemScheme k f D).asOver (Spec (.of k))) ≃ abelFibre f D d T,
@@ -175,23 +175,23 @@ theorem completeLinearSystem_eq_closedPoints_abelFibre {d : ℕ}
         (∀ x : closedPoints (linearSystemScheme k f D),
           (c x : X.IdealSheafData) =
             (e (fieldPoint k) (Over.homMk (@pointOfClosedPoint _ _ _ _
-              (projectiveSpaceOfModuleToSpec k (dualSections k f D))
+              (AlgebraicGeometry.projectiveSpaceOfModuleToSpec k (dualSections k f D))
               (locallyOfFiniteType_linearSystemScheme k f D) x.val x.property)
               (@pointOfClosedPoint_comp _ _ _ _ _
                 (locallyOfFiniteType_linearSystemScheme k f D) x.val x.property))).val.ideal.comap
               (inv (pullback.fst f (𝟙 (Spec (.of k)))))) ∧
-        ∀ (s : cohomologyOverField k f (Stacks.Divisors.modulesInvertibleSheaf D) 0)
+        ∀ (s : AlgebraicGeometry.cohomologyOverField k f (Stacks.Divisors.modulesInvertibleSheaf D) 0)
           (hs : s ≠ 0),
-          (c ⟨ProjectiveSpaceOfModule.linearFunctionalPoint k _ (Module.Dual.eval k _ s)
+          (c ⟨AlgebraicGeometry.ProjectiveSpaceOfModule.linearFunctionalPoint k _ (Module.Dual.eval k _ s)
               (eval_ne_zero k f D hs),
-            ProjectiveSpaceOfModule.linearFunctionalPoint_isClosed k _ _
+            AlgebraicGeometry.ProjectiveSpaceOfModule.linearFunctionalPoint_isClosed k _ _
               (eval_ne_zero k f D hs)⟩ : X.IdealSheafData) =
-            zeroScheme X (Stacks.Divisors.modulesInvertibleSheaf D)
+            AlgebraicGeometry.zeroScheme X (Stacks.Divisors.modulesInvertibleSheaf D)
               (sectionOf k f (Stacks.Divisors.modulesInvertibleSheaf D) s) := by
   obtain ⟨e, he, hpin⟩ := exists_abelFibre_equiv_projectiveSpace_canonical k f D hd
   refine ⟨e, he, ?_⟩
   let sec : {p : Spec (.of k) ⟶ linearSystemScheme k f D //
-      p ≫ projectiveSpaceOfModuleToSpec k (dualSections k f D) = 𝟙 _} ≃
+      p ≫ AlgebraicGeometry.projectiveSpaceOfModuleToSpec k (dualSections k f D) = 𝟙 _} ≃
       (fieldPoint k ⟶ (linearSystemScheme k f D).asOver (Spec (.of k))) :=
     { toFun := fun p => Over.homMk p.val (by
         change p.val ≫ linearSystemScheme k f D ↘ Spec (.of k) = 𝟙 _
@@ -200,7 +200,7 @@ theorem completeLinearSystem_eq_closedPoints_abelFibre {d : ℕ}
       invFun := fun g => ⟨g.left, Over.w g⟩
       left_inv := fun p => rfl
       right_inv := fun g => by ext; rfl }
-  refine ⟨(pointEquivClosedPoint (projectiveSpaceOfModuleToSpec k (dualSections k f D))).symm.trans
+  refine ⟨(pointEquivClosedPoint (AlgebraicGeometry.projectiveSpaceOfModuleToSpec k (dualSections k f D))).symm.trans
     (sec.trans ((e (fieldPoint k)).trans (abelFibreSpecEquiv k f D hd))), fun x => rfl,
     fun s hs => hpin s hs⟩
 
@@ -215,30 +215,30 @@ by evaluation at a nonzero `s ∈ H⁰(X, 𝒪_X(D))` to the family whose image 
 @[stacks 0CCT "|D| is isomorphic to P^m_k with m + 1 = h^0(O_X(D)); canonically \
 |D| = P(H^0(X, O_X(D))^dual)"]
 theorem completeLinearSystem_iso_projectiveSpace {d m : ℕ}
-    (hd : invertibleCurveDegree k f (topologicalKrullDim_le_one k f)
+    (hd : AlgebraicGeometry.invertibleCurveDegree k f (topologicalKrullDim_le_one k f)
       (Stacks.Divisors.modulesInvertibleSheaf D) = d)
     (hm : Module.finrank k
-      (cohomologyOverField k f (Stacks.Divisors.modulesInvertibleSheaf D) 0) = m + 1) :
+      (AlgebraicGeometry.cohomologyOverField k f (Stacks.Divisors.modulesInvertibleSheaf D) 0) = m + 1) :
     Nonempty ((linearSystemScheme k f D).asOver (Spec (.of k)) ≅
-      (projectiveSpaceOverRing m (.of k)).asOver (Spec (.of k))) ∧
+      (AlgebraicGeometry.projectiveSpaceOverRing m (.of k)).asOver (Spec (.of k))) ∧
     (∃ e : ∀ T : Over (Spec (.of k)),
-        (T ⟶ (projectiveSpaceOverRing m (.of k)).asOver (Spec (.of k))) ≃ abelFibre f D d T,
+        (T ⟶ (AlgebraicGeometry.projectiveSpaceOverRing m (.of k)).asOver (Spec (.of k))) ≃ abelFibre f D d T,
       ∀ (T T' : Over (Spec (.of k))) (h : T' ⟶ T)
-          (g : T ⟶ (projectiveSpaceOverRing m (.of k)).asOver (Spec (.of k))),
+          (g : T ⟶ (AlgebraicGeometry.projectiveSpaceOverRing m (.of k)).asOver (Spec (.of k))),
         (e T' (h ≫ g)).val.ideal = (e T g).val.ideal.comap (familyBaseChangeMap (curveOver f) h)) ∧
     ∃ e : ∀ T : Over (Spec (.of k)),
         (T ⟶ (linearSystemScheme k f D).asOver (Spec (.of k))) ≃ abelFibre f D d T,
       (∀ (T T' : Over (Spec (.of k))) (h : T' ⟶ T)
           (g : T ⟶ (linearSystemScheme k f D).asOver (Spec (.of k))),
         (e T' (h ≫ g)).val.ideal = (e T g).val.ideal.comap (familyBaseChangeMap (curveOver f) h)) ∧
-      ∀ (s : cohomologyOverField k f (Stacks.Divisors.modulesInvertibleSheaf D) 0) (hs : s ≠ 0),
+      ∀ (s : AlgebraicGeometry.cohomologyOverField k f (Stacks.Divisors.modulesInvertibleSheaf D) 0) (hs : s ≠ 0),
         (e (fieldPoint k) (sectionPoint k f D hs)).val.ideal.comap
             (inv (pullback.fst f (𝟙 (Spec (.of k))))) =
-          zeroScheme X (Stacks.Divisors.modulesInvertibleSheaf D)
+          AlgebraicGeometry.zeroScheme X (Stacks.Divisors.modulesInvertibleSheaf D)
             (sectionOf k f (Stacks.Divisors.modulesInvertibleSheaf D) s) := by
   have hV : Module.finrank k (dualSections k f D) = m + 1 := by
     rw [Subspace.dual_finrank_eq, hm]
-  let φ := basisProjectiveSpaceOfModuleIso (Module.finBasisOfFinrankEq k _ hV)
+  let φ := AlgebraicGeometry.basisProjectiveSpaceOfModuleIso (Module.finBasisOfFinrankEq k _ hV)
   obtain ⟨e, he, hpin⟩ := exists_abelFibre_equiv_projectiveSpace_canonical k f D hd
   refine ⟨⟨φ⟩, ⟨fun T => (Iso.homCongr (Iso.refl T) φ.symm).trans (e T), fun T T' h g => ?_⟩,
     e, he, hpin⟩

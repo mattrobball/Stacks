@@ -39,24 +39,26 @@ the trivialisation of `ℒ^{⊗ -1} ⊗ ℒ` to that of `(x^*ℒ)^{⊗ -1} ⊗ x
 * [Stacks Project, Tag 0B4I](https://stacks.math.columbia.edu/tag/0B4I)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
 
-open CategoryTheory CategoryTheory.Limits MonoidalCategory
-open AlgebraicGeometry.SheafOfModules (IsInvertible)
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.MonoidalCategory
+open _root_.Stacks.AlgebraicGeometry.SheafOfModules (IsInvertible)
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] modulesMonoidalCategory
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 section Naturality
 
 /-- A square with invertible vertical sides, read with the inverses. -/
-theorem _root_.CategoryTheory.Iso.inv_comp_eq_of_comp_hom {𝒞 : Type*} [Category 𝒞]
+theorem _root_.Stacks.CategoryTheory.Iso.inv_comp_eq_of_comp_hom {𝒞 : Type*} [Category 𝒞]
     {A B A' B' : 𝒞} (e : A ≅ A') (e' : B ≅ B') (f : A ⟶ B) (g : A' ⟶ B')
     (h : f ≫ e'.hom = e.hom ≫ g) : g ≫ e'.inv = e.inv ≫ f := by
   rw [Iso.comp_inv_eq, Category.assoc, h, Iso.inv_hom_id_assoc]
@@ -67,8 +69,8 @@ variable (T : BigFppfOver B S hS)
 sides written through the tensor product sheaf bifunctors. -/
 theorem zariskiReadingTensorIso_hom_naturality
     {P P' Q Q' : Modules.{u, u} B S hS (yoneda.obj T) (isAlgebraicSpace_yoneda B S hS T)}
-    (a : P ⟶ P') (b : Q ⟶ Q') (hP : P.IsQuasicoherentOnSite) (hQ : Q.IsQuasicoherentOnSite)
-    (hP' : P'.IsQuasicoherentOnSite) (hQ' : Q'.IsQuasicoherentOnSite) :
+    (a : P ⟶ P') (b : Q ⟶ Q') (hP : (SheafOfModules.IsQuasicoherentOnSite P)) (hQ : (SheafOfModules.IsQuasicoherentOnSite Q))
+    (hP' : (SheafOfModules.IsQuasicoherentOnSite P')) (hQ' : (SheafOfModules.IsQuasicoherentOnSite Q')) :
     (zariskiReadingFunctor T).map
         (((Stacks.SheafOfModules.Tensor.sheafTensor.{u + 1, u, u, u, u}
             (structureSheaf B S hS (yoneda.obj T)
@@ -79,18 +81,18 @@ theorem zariskiReadingTensorIso_hom_naturality
         (zariskiReadingTensorIso T P' Q' hP' hQ').hom =
       (zariskiReadingTensorIso T P Q hP hQ).hom ≫
         (((Stacks.SheafOfModules.Tensor.sheafTensor.{u, u, u, u, u}
-            ((BigFppfOver.toScheme B S hS).obj T).zariskiRingedSite.toRingedTopos.O).map
+            (AlgebraicGeometry.Scheme.zariskiRingedSite ((BigFppfOver.toScheme B S hS).obj T)).toRingedTopos.O).map
             ((zariskiReadingFunctor T).map a)).app _ ≫
           ((Stacks.SheafOfModules.Tensor.sheafTensor.{u, u, u, u, u}
-            ((BigFppfOver.toScheme B S hS).obj T).zariskiRingedSite.toRingedTopos.O).obj _).map
+            (AlgebraicGeometry.Scheme.zariskiRingedSite ((BigFppfOver.toScheme B S hS).obj T)).toRingedTopos.O).obj _).map
             ((zariskiReadingFunctor T).map b)) := by
   have e : ∀ (P Q : Modules.{u, u} B S hS (yoneda.obj T) (isAlgebraicSpace_yoneda B S hS T))
-      (hP : P.IsQuasicoherentOnSite) (hQ : Q.IsQuasicoherentOnSite),
+      (hP : (SheafOfModules.IsQuasicoherentOnSite P)) (hQ : (SheafOfModules.IsQuasicoherentOnSite Q)),
       (zariskiReadingTensorIso T P Q hP hQ).hom =
         (zariskiReadingFunctor T).map
             (modulesTensorObjIso B S hS (yoneda.obj T) (isAlgebraicSpace_yoneda B S hS T) P Q).inv ≫
           (zariskiReadingTensorObjIso T P Q hP hQ).hom := fun P Q hP hQ =>
-    Functor.eq_map_inv_comp_of_eq_map_hom_comp (zariskiReadingFunctor T)
+    CategoryTheory.Functor.eq_map_inv_comp_of_eq_map_hom_comp (zariskiReadingFunctor T)
       (modulesTensorObjIso B S hS (yoneda.obj T) (isAlgebraicSpace_yoneda B S hS T) P Q) _ _ rfl
   have hm := modulesTensorObjIso_hom_naturality_tensorHom B S hS (yoneda.obj T)
     (isAlgebraicSpace_yoneda B S hS T) a b
@@ -102,7 +104,7 @@ theorem zariskiReadingTensorIso_hom_naturality
         (modulesTensorObjIso B S hS (yoneda.obj T) (isAlgebraicSpace_yoneda B S hS T) P' Q').inv =
       (modulesTensorObjIso B S hS (yoneda.obj T) (isAlgebraicSpace_yoneda B S hS T) P Q).inv ≫
         (a ⊗ₘ b) :=
-    Iso.inv_comp_eq_of_comp_hom _ _ _ _ hm
+    CategoryTheory.Iso.inv_comp_eq_of_comp_hom _ _ _ _ hm
   have hn := zariskiReadingTensorObjIso_hom_naturality' T a b hP hQ hP' hQ'
   rw [e P' Q' hP' hQ']
   refine (Category.assoc _ _ _).symm.trans ?_
@@ -176,3 +178,4 @@ end Point
 end AlgebraicGeometry.Space
 
 end
+end Stacks

@@ -34,7 +34,7 @@ universe u
 
 namespace Stacks.AlgebraicGeometry.ModuleLimits
 
-open Scheme.Modules
+open _root_.AlgebraicGeometry.Scheme.Modules
 
 /-- **`restrictLEIso` is the pullback composition comparison.**  For `V ≤ W` in `X`, the
 comparison between restricting to `W` and then along `X.homOfLE e` and restricting to `V`

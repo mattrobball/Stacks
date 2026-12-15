@@ -89,15 +89,17 @@ Transport along the isomorphism is
 * [Stacks Project, Tag 0BS4](https://stacks.math.columbia.edu/tag/0BS4)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
-variable {k : Type u} [Field k] {X : Scheme.{u}} (f : X ⟶ Spec (.of k)) [IsProper f]
+variable {k : Type u} [Field k] {X : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ AlgebraicGeometry.Spec (.of k)) [AlgebraicGeometry.IsProper f]
 
 /-- **The twist `ℰ ↦ ℰ^∨ ⊗ ω_X`** by the dualizing sheaf `ω_X = H^{-1}(f^×(𝒪_{Spec k}))` of
 [Stacks, Tag 0BS2], at the spelling of the tensor product and of the dual that
@@ -141,3 +143,4 @@ public theorem finrank_cohomologyOverField_zero_eq_one_dualTensorDualizingSheafO
 end AlgebraicGeometry
 
 end
+end Stacks

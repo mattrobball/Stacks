@@ -36,18 +36,20 @@ support zero.
 * [Stacks Project, Tag 08CB](https://stacks.math.columbia.edu/tag/08CB)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits StrictlyPerfect TopologicalSpace
+open _root_.CategoryTheory _root_.CategoryTheory.Limits StrictlyPerfect _root_.TopologicalSpace
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 universe d u
 
 /-- **On a quasi-compact scheme the cohomology of an `m`-pseudo-coherent object of the derived
 category of `𝒪_X`-modules vanishes in all sufficiently large degrees.** -/
 @[sga "6 III 1.2.1" "special case"]
-public theorem isBoundedAbove_of_isPseudoCoherentFrom (X : Scheme.{u})
+public theorem isBoundedAbove_of_isPseudoCoherentFrom (X : AlgebraicGeometry.Scheme.{u})
     [CompactSpace X.toRingedSpace.carrier]
     [HasDerivedCategory.{d} (OXMod.{u, u} X.toRingedSpace)]
     [∀ U : Opens X.toRingedSpace.carrier,
@@ -76,3 +78,4 @@ public theorem isBoundedAbove_of_isPseudoCoherentFrom (X : Scheme.{u})
 end AlgebraicGeometry
 
 end
+end Stacks

@@ -219,19 +219,19 @@ assumed exact instead. The two are the two ways the acyclicity hypothesis of [St
 is met, and they are the comparisons the two directions of pasting the derived base change
 comparison consume. -/
 @[sga "4 V 2.2" "more general"]
-def rightDerivedFunctorPlusCompIsoOfPreservesInjectives :
+def _root_.Stacks.CategoryTheory.Functor.rightDerivedFunctorPlusCompIsoOfPreservesInjectives :
     F.rightDerivedFunctorPlus ⋙ G.rightDerivedFunctorPlus ≅ H.rightDerivedFunctorPlus :=
-  (rightDerivedFunctorPlusCompIsoOfRightAcyclic F G
-      (fun I hI => rightAcyclic_obj_of_preservesInjectiveObjects F G I hI)).symm ≪≫
-    rightDerivedFunctorPlusNatIso e
+  (Stacks.CategoryTheory.Functor.rightDerivedFunctorPlusCompIsoOfRightAcyclic F G
+      (fun I hI => Stacks.CategoryTheory.Functor.rightAcyclic_obj_of_preservesInjectiveObjects F G I hI)).symm ≪≫
+    Stacks.CategoryTheory.Functor.rightDerivedFunctorPlusNatIso e
 
 /-- `rightDerivedFunctorPlusCompIsoOfPreservesInjectives` unfolded, so that the canonical
 comparison transformation and the invariance comparison can be handled separately. -/
-theorem rightDerivedFunctorPlusCompIsoOfPreservesInjectives_hom :
-    (rightDerivedFunctorPlusCompIsoOfPreservesInjectives F G H e).hom =
-      (rightDerivedFunctorPlusCompIsoOfRightAcyclic F G
-          (fun I hI => rightAcyclic_obj_of_preservesInjectiveObjects F G I hI)).inv ≫
-        (rightDerivedFunctorPlusNatIso e).hom := rfl
+theorem _root_.Stacks.CategoryTheory.Functor.rightDerivedFunctorPlusCompIsoOfPreservesInjectives_hom :
+    (Stacks.CategoryTheory.Functor.rightDerivedFunctorPlusCompIsoOfPreservesInjectives F G H e).hom =
+      (Stacks.CategoryTheory.Functor.rightDerivedFunctorPlusCompIsoOfRightAcyclic F G
+          (fun I hI => Stacks.CategoryTheory.Functor.rightAcyclic_obj_of_preservesInjectiveObjects F G I hI)).inv ≫
+        (Stacks.CategoryTheory.Functor.rightDerivedFunctorPlusNatIso e).hom := rfl
 
 /-- **The characterizing factorization of
 `rightDerivedFunctorPlusCompIsoOfPreservesInjectives`.** On a bounded below complex `N`, the
@@ -242,41 +242,41 @@ unit of `RH`.
 Since `RH` is a right derived functor with that unit, this determines the comparison. The proof
 is that of `CategoryTheory.Functor.rightDerivedFunctorPlusCompIsoOfExact_fac`, with the
 acyclicity witness replaced. -/
-theorem rightDerivedFunctorPlusCompIsoOfPreservesInjectives_fac (N : HomotopyCategory.Plus A) :
+theorem _root_.Stacks.CategoryTheory.Functor.rightDerivedFunctorPlusCompIsoOfPreservesInjectives_fac (N : HomotopyCategory.Plus A) :
     G.rightDerivedFunctorPlusUnith.app (F.mapHomotopyCategoryPlus.obj N) ≫
         G.rightDerivedFunctorPlus.map (F.rightDerivedFunctorPlusUnith.app N) ≫
-          (rightDerivedFunctorPlusCompIsoOfPreservesInjectives F G H e).hom.app
+          (Stacks.CategoryTheory.Functor.rightDerivedFunctorPlusCompIsoOfPreservesInjectives F G H e).hom.app
             (DerivedCategory.Plus.Qh.obj N) =
       DerivedCategory.Plus.Qh.map ((mapHomotopyCategoryPlusCompIso e).hom.app N) ≫
         H.rightDerivedFunctorPlusUnith.app N := by
-  have hhom : (rightDerivedFunctorPlusCompIsoOfRightAcyclic F G
-      (fun I hI => rightAcyclic_obj_of_preservesInjectiveObjects F G I hI)).hom =
-      rightDerivedFunctorPlusComp F G := rfl
+  have hhom : (Stacks.CategoryTheory.Functor.rightDerivedFunctorPlusCompIsoOfRightAcyclic F G
+      (fun I hI => Stacks.CategoryTheory.Functor.rightAcyclic_obj_of_preservesInjectiveObjects F G I hI)).hom =
+      Stacks.CategoryTheory.Functor.rightDerivedFunctorPlusComp F G := rfl
   have h1 : G.rightDerivedFunctorPlusUnith.app (F.mapHomotopyCategoryPlus.obj N) ≫
       G.rightDerivedFunctorPlus.map (F.rightDerivedFunctorPlusUnith.app N) =
       DerivedCategory.Plus.Qh.map
           ((mapHomotopyCategoryPlusCompIso (Iso.refl (F ⋙ G))).hom.app N) ≫
         (F ⋙ G).rightDerivedFunctorPlusUnith.app N ≫
-          (rightDerivedFunctorPlusCompIsoOfRightAcyclic F G
-            (fun I hI => rightAcyclic_obj_of_preservesInjectiveObjects F G I hI)).hom.app
+          (Stacks.CategoryTheory.Functor.rightDerivedFunctorPlusCompIsoOfRightAcyclic F G
+            (fun I hI => Stacks.CategoryTheory.Functor.rightAcyclic_obj_of_preservesInjectiveObjects F G I hI)).hom.app
               (DerivedCategory.Plus.Qh.obj N) := by
-    rw [hhom, rightDerivedFunctorPlusComp_fac_app F G N, ← Category.assoc,
+    rw [hhom, Stacks.CategoryTheory.Functor.rightDerivedFunctorPlusComp_fac_app F G N, ← Category.assoc,
       ← DerivedCategory.Plus.Qh.map_comp, Iso.hom_inv_id_app,
       CategoryTheory.Functor.map_id, Category.id_comp]
   have h2 := rightDerivedNatTrans_app (F ⋙ G).rightDerivedFunctorPlus
     H.rightDerivedFunctorPlus (F ⋙ G).rightDerivedFunctorPlusUnith
     H.rightDerivedFunctorPlusUnith (HomotopyCategory.Plus.quasiIso A)
-    (isoWhiskerRight (mapHomotopyCategoryPlusNatIso e) DerivedCategory.Plus.Qh).hom N
+    (isoWhiskerRight (Stacks.CategoryTheory.Functor.mapHomotopyCategoryPlusNatIso e) DerivedCategory.Plus.Qh).hom N
   have h3 : (mapHomotopyCategoryPlusCompIso (Iso.refl (F ⋙ G))).hom.app N ≫
-      (mapHomotopyCategoryPlusNatIso e).hom.app N =
+      (Stacks.CategoryTheory.Functor.mapHomotopyCategoryPlusNatIso e).hom.app N =
       (mapHomotopyCategoryPlusCompIso e).hom.app N := by
-    rw [mapHomotopyCategoryPlusNatIso_hom]
+    rw [Stacks.CategoryTheory.Functor.mapHomotopyCategoryPlusNatIso_hom]
     exact Stacks.Cohomology.BaseChange.mapHomotopyCategoryPlusCompIso_refl_hom_comp
       (Stacks.Cohomology.BaseChange.mapPlus e.hom |>.app N)
-  rw [rightDerivedFunctorPlusCompIsoOfPreservesInjectives_hom, NatTrans.comp_app,
+  rw [Stacks.CategoryTheory.Functor.rightDerivedFunctorPlusCompIsoOfPreservesInjectives_hom, NatTrans.comp_app,
     ← Category.assoc, ← Category.assoc, h1]
   simp only [Category.assoc]
-  rw [Iso.hom_inv_id_app_assoc, rightDerivedFunctorPlusNatIso, rightDerivedNatIso_hom, h2,
+  rw [Iso.hom_inv_id_app_assoc, Stacks.CategoryTheory.Functor.rightDerivedFunctorPlusNatIso, rightDerivedNatIso_hom, h2,
     ← Category.assoc, isoWhiskerRight_hom, Functor.whiskerRight_app,
     ← DerivedCategory.Plus.Qh.map_comp, h3]
 
@@ -284,10 +284,10 @@ theorem rightDerivedFunctorPlusCompIsoOfPreservesInjectives_fac (N : HomotopyCat
 comparison of the composite *source* legs enters the descent along the derived-functor unit
 contravariantly, and this is the form that descent consumes. Only the comparison itself and the
 degreewise comparison are inverted; no derived-functor unit is assumed invertible. -/
-theorem rightDerivedFunctorPlusCompIsoOfPreservesInjectives_inv_fac
+theorem _root_.Stacks.CategoryTheory.Functor.rightDerivedFunctorPlusCompIsoOfPreservesInjectives_inv_fac
     (N : HomotopyCategory.Plus A) :
     H.rightDerivedFunctorPlusUnith.app N ≫
-        (rightDerivedFunctorPlusCompIsoOfPreservesInjectives F G H e).inv.app
+        (Stacks.CategoryTheory.Functor.rightDerivedFunctorPlusCompIsoOfPreservesInjectives F G H e).inv.app
           (DerivedCategory.Plus.Qh.obj N) =
       DerivedCategory.Plus.Qh.map ((mapHomotopyCategoryPlusCompIso e).inv.app N) ≫
         G.rightDerivedFunctorPlusUnith.app (F.mapHomotopyCategoryPlus.obj N) ≫
@@ -300,9 +300,9 @@ theorem rightDerivedFunctorPlusCompIsoOfPreservesInjectives_inv_fac
   exact Stacks.Cohomology.BaseChange.invFacAux
     (G.rightDerivedFunctorPlusUnith.app (F.mapHomotopyCategoryPlus.obj N) ≫
       G.rightDerivedFunctorPlus.map (F.rightDerivedFunctorPlusUnith.app N))
-    ((rightDerivedFunctorPlusCompIsoOfPreservesInjectives F G H e).hom_inv_id_app _) hp
+    ((Stacks.CategoryTheory.Functor.rightDerivedFunctorPlusCompIsoOfPreservesInjectives F G H e).hom_inv_id_app _) hp
     ((Category.assoc _ _ _).trans
-      (rightDerivedFunctorPlusCompIsoOfPreservesInjectives_fac F G H e N))
+      (Stacks.CategoryTheory.Functor.rightDerivedFunctorPlusCompIsoOfPreservesInjectives_fac F G H e N))
 
 end PreservesInjectivesComposition
 
@@ -443,7 +443,7 @@ theorem derivedVPaste_target_fac (K : HomotopyCategory.Plus A₀) :
                 ((derived P₁ P₁' U₁ U₀ τ₁
                   (asIso U₁.rightDerivedFunctorPlusUnith)).app
                     (DerivedCategory.Plus.Qh.obj K)) ≫
-              (Functor.rightDerivedFunctorPlusCompIsoOfPreservesInjectives
+              (CategoryTheory.Functor.rightDerivedFunctorPlusCompIsoOfPreservesInjectives
                   P₁' P₂' P' cP').hom.app
                 (U₀.rightDerivedFunctorPlus.obj (DerivedCategory.Plus.Qh.obj K)) =
       DerivedCategory.Plus.Qh.map
@@ -480,9 +480,9 @@ theorem derivedVPaste_target_fac (K : HomotopyCategory.Plus A₀) :
     exact (mapComp₃ P₂'.rightDerivedFunctorPlus _ _ _).symm
   exact vTargetChase h1
     (P₂'.rightDerivedFunctorPlusUnith.naturality ((mapPlus τ₁).app K))
-    ((Functor.rightDerivedFunctorPlusCompIsoOfPreservesInjectives P₁' P₂' P' cP').hom.naturality
+    ((CategoryTheory.Functor.rightDerivedFunctorPlusCompIsoOfPreservesInjectives P₁' P₂' P' cP').hom.naturality
       (U₀.rightDerivedFunctorPlusUnith.app K))
-    (Functor.rightDerivedFunctorPlusCompIsoOfPreservesInjectives_fac
+    (CategoryTheory.Functor.rightDerivedFunctorPlusCompIsoOfPreservesInjectives_fac
       P₁' P₂' P' cP' (U₀.mapHomotopyCategoryPlus.obj K))
 
 end VTarget
@@ -516,7 +516,7 @@ def derivedVPaste :
     P.rightDerivedFunctorPlus ⋙ U₂.rightDerivedFunctorPlus ⟶
       U₀.rightDerivedFunctorPlus ⋙ P'.rightDerivedFunctorPlus :=
   Functor.whiskerRight
-      (Functor.rightDerivedFunctorPlusCompIsoOfPreservesInjectives P₁ P₂ P cP).inv
+      (CategoryTheory.Functor.rightDerivedFunctorPlusCompIsoOfPreservesInjectives P₁ P₂ P cP).inv
       U₂.rightDerivedFunctorPlus ≫
     (Functor.associator _ _ _).hom ≫
     Functor.whiskerLeft P₁.rightDerivedFunctorPlus
@@ -526,19 +526,19 @@ def derivedVPaste :
       P₂'.rightDerivedFunctorPlus ≫
     (Functor.associator _ _ _).hom ≫
     Functor.whiskerLeft U₀.rightDerivedFunctorPlus
-      (Functor.rightDerivedFunctorPlusCompIsoOfPreservesInjectives P₁' P₂' P' cP').hom
+      (CategoryTheory.Functor.rightDerivedFunctorPlusCompIsoOfPreservesInjectives P₁' P₂' P' cP').hom
 
 /-- The components of `Stacks.Cohomology.BaseChange.derivedVPaste`. -/
 theorem derivedVPaste_app (M : DerivedCategory.Plus A₀) :
     (derivedVPaste P₁ P₂ P P₁' P₂' P' U₀ U₁ U₂ cP cP' τ₁ τ₂).app M =
       U₂.rightDerivedFunctorPlus.map
-          ((Functor.rightDerivedFunctorPlusCompIsoOfPreservesInjectives
+          ((CategoryTheory.Functor.rightDerivedFunctorPlusCompIsoOfPreservesInjectives
             P₁ P₂ P cP).inv.app M) ≫
         (derived P₂ P₂' U₂ U₁ τ₂ (asIso U₂.rightDerivedFunctorPlusUnith)).app
             (P₁.rightDerivedFunctorPlus.obj M) ≫
           P₂'.rightDerivedFunctorPlus.map
               ((derived P₁ P₁' U₁ U₀ τ₁ (asIso U₁.rightDerivedFunctorPlusUnith)).app M) ≫
-            (Functor.rightDerivedFunctorPlusCompIsoOfPreservesInjectives
+            (CategoryTheory.Functor.rightDerivedFunctorPlusCompIsoOfPreservesInjectives
                 P₁' P₂' P' cP').hom.app
               (U₀.rightDerivedFunctorPlus.obj M) := by
   simp only [derivedVPaste, NatTrans.comp_app, Functor.whiskerLeft_app, Functor.whiskerRight_app,
@@ -557,7 +557,7 @@ theorem unit_comp_derivedVPaste_app
       (onHomotopy P P' U₂ U₀ τ (asIso U₂.rightDerivedFunctorPlusUnith)).app K := by
   have hA : U₂.rightDerivedFunctorPlus.map (P.rightDerivedFunctorPlusUnith.app K) ≫
       U₂.rightDerivedFunctorPlus.map
-        ((Functor.rightDerivedFunctorPlusCompIsoOfPreservesInjectives P₁ P₂ P cP).inv.app
+        ((CategoryTheory.Functor.rightDerivedFunctorPlusCompIsoOfPreservesInjectives P₁ P₂ P cP).inv.app
           (DerivedCategory.Plus.Qh.obj K)) =
       U₂.rightDerivedFunctorPlus.map
           (DerivedCategory.Plus.Qh.map
@@ -567,7 +567,7 @@ theorem unit_comp_derivedVPaste_app
           U₂.rightDerivedFunctorPlus.map
             (P₂.rightDerivedFunctorPlus.map (P₁.rightDerivedFunctorPlusUnith.app K)) := by
     simp only [← Functor.map_comp,
-      Functor.rightDerivedFunctorPlusCompIsoOfPreservesInjectives_inv_fac P₁ P₂ P cP K]
+      CategoryTheory.Functor.rightDerivedFunctorPlusCompIsoOfPreservesInjectives_inv_fac P₁ P₂ P cP K]
   have hfac2 : U₂.rightDerivedFunctorPlus.map
         (P₂.rightDerivedFunctorPlusUnith.app (P₁.mapHomotopyCategoryPlus.obj K)) ≫
       (derived P₂ P₂' U₂ U₁ τ₂ (asIso U₂.rightDerivedFunctorPlusUnith)).app
@@ -648,13 +648,13 @@ theorem derived_eq_derivedVPaste_app
     (M : DerivedCategory.Plus A₀) :
     (derived P P' U₂ U₀ τ (asIso U₂.rightDerivedFunctorPlusUnith)).app M =
       U₂.rightDerivedFunctorPlus.map
-          ((Functor.rightDerivedFunctorPlusCompIsoOfPreservesInjectives
+          ((CategoryTheory.Functor.rightDerivedFunctorPlusCompIsoOfPreservesInjectives
             P₁ P₂ P cP).inv.app M) ≫
         (derived P₂ P₂' U₂ U₁ τ₂ (asIso U₂.rightDerivedFunctorPlusUnith)).app
             (P₁.rightDerivedFunctorPlus.obj M) ≫
           P₂'.rightDerivedFunctorPlus.map
               ((derived P₁ P₁' U₁ U₀ τ₁ (asIso U₁.rightDerivedFunctorPlusUnith)).app M) ≫
-            (Functor.rightDerivedFunctorPlusCompIsoOfPreservesInjectives
+            (CategoryTheory.Functor.rightDerivedFunctorPlusCompIsoOfPreservesInjectives
                 P₁' P₂' P' cP').hom.app
               (U₀.rightDerivedFunctorPlus.obj M) := by
   rw [derived_eq_derivedVPaste P₁ P₂ P P₁' P₂' P' U₀ U₁ U₂ cP cP' τ τ₁ τ₂ hτ,
@@ -689,7 +689,7 @@ public def smallEtaleDerivedPushforwardAbCompIso' (a : X ⟶ Y) (b : Y ⟶ Z) (a
     (smallEtalePushforwardAb a).rightDerivedFunctorPlus ⋙
         (smallEtalePushforwardAb b).rightDerivedFunctorPlus ≅
       (smallEtalePushforwardAb ab).rightDerivedFunctorPlus :=
-  Functor.rightDerivedFunctorPlusCompIsoOfPreservesInjectives (smallEtalePushforwardAb a)
+  CategoryTheory.Functor.rightDerivedFunctorPlusCompIsoOfPreservesInjectives (smallEtalePushforwardAb a)
     (smallEtalePushforwardAb b) (smallEtalePushforwardAb ab)
     (smallEtalePushforwardAbCompIso' a b ab hab)
 

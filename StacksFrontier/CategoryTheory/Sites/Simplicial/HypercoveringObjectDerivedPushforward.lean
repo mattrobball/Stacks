@@ -103,9 +103,10 @@ of this module.
 * [Stacks Project, Tag 00XL](https://stacks.math.columbia.edu/tag/00XL)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
@@ -376,3 +377,4 @@ theorem isIso_derivedAugmentationUnitOver_app
 end CategoryTheory.SimplicialSemiRepresentable
 
 end
+end Stacks

@@ -57,13 +57,14 @@ point's field, rather than an abstract copy thereof.
 * [Stacks Project, Tag 04HX](https://stacks.math.columbia.edu/tag/04HX)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits Opposite IsLocalRing
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite _root_.IsLocalRing
 
 universe u
 
-open scoped TensorProduct
+open scoped _root_.TensorProduct
 
 namespace AlgebraicGeometry
 
@@ -1035,7 +1036,7 @@ public noncomputable def etaleLocalRing_strictHenselization_canonical
     let π : H →ₐ[A] K := πR.restrictScalars A
     have hind : (CommAlgCat.etale.{u} A).ind.{u} (CommAlgCat.of A H) :=
       CommAlgCat.ind_etale_comp (CommAlgCat.ind_etale_atPrime A R p)
-        (IsHenselization.ind_etale_of_universe_le L)
+        (IsLocalRing.IsHenselization.ind_etale_of_universe_le L)
     obtain ⟨e, he, hπ⟩ := exists_stalk_equiv_of_augmentedEtale B S hS s A H j hj π hind
       (existsUnique_lift_augmentedEtale eL π fun _ => rfl)
     let C₀ : CommAlgCat.AugmentedEtale A K :=
@@ -1123,3 +1124,4 @@ public theorem etaleLocalRing_strictHenselization_unique
 end AlgebraicGeometry
 
 end
+end Stacks

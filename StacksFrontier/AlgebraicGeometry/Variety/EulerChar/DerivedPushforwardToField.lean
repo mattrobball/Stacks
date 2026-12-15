@@ -40,21 +40,23 @@ step of the proof of [Stacks, Tag 0B9T].
 * [Stacks Project, Tag 0B9T](https://stacks.math.columbia.edu/tag/0B9T)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite TopologicalSpace
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite TopologicalSpace
 open RingedSpaceModuleAdjunction
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] HasDerivedCategory.standard
 
 /-- `Rq_*(M[0])` is the bounded-below right derived functor of `q_*` applied to `M[0]`. -/
 private theorem nonempty_derivedPushforward_single_iso_rightDerivedFunctorPlus {K : Type u}
     [Field K]
-    {Y : Scheme.{u}} (q : Y ⟶ Spec (.of K)) (M : Y.Modules) :
+    {Y : AlgebraicGeometry.Scheme.{u}} (q : Y ⟶ AlgebraicGeometry.Spec (.of K)) (M : Y.Modules) :
     Nonempty ((Stacks.Cohomology.DerivedAdjunctionOnRingedSpaces.derivedPushforward
         q.toLRSHom.toShHom).obj ((DerivedCategory.singleFunctor Y.Modules 0).obj M) ≅
       ((modulePushforward q.toLRSHom.toShHom).rightDerivedFunctorPlus.obj
@@ -73,24 +75,24 @@ open Stacks.Cohomology.DerivedAdjunctionOnRingedSpaces in
 /-- **`Γ(Spec K, H^n(Rq_*(M[0]))) ≅ H^n(Y, M)`** as `K`-vector spaces, for a quasi-compact
 quasi-separated `q : Y ⟶ Spec K` and a quasi-coherent `M`. -/
 theorem nonempty_homology_derivedPushforward_linearEquiv_cohomologyOverField (K : Type u)
-    [Field K] {Y : Scheme.{u}} (q : Y ⟶ Spec (.of K)) [QuasiCompact q] [QuasiSeparated q]
+    [Field K] {Y : AlgebraicGeometry.Scheme.{u}} (q : Y ⟶ AlgebraicGeometry.Spec (.of K)) [AlgebraicGeometry.QuasiCompact q] [AlgebraicGeometry.QuasiSeparated q]
     (M : Y.Modules) [M.IsQuasicoherent] (n : ℕ) :
-    Nonempty (((moduleSpecΓFunctor (R := .of K)).obj
-        ((DerivedCategory.homologyFunctor (Spec (.of K)).Modules n).obj
+    Nonempty (((AlgebraicGeometry.moduleSpecΓFunctor (R := .of K)).obj
+        ((DerivedCategory.homologyFunctor (AlgebraicGeometry.Spec (.of K)).Modules n).obj
           ((derivedPushforward q.toLRSHom.toShHom).obj
             ((DerivedCategory.singleFunctor Y.Modules 0).obj M)))) ≃ₗ[K]
       cohomologyOverField K q M n) := by
   obtain ⟨e⟩ := nonempty_derivedPushforward_single_iso_rightDerivedFunctorPlus q M
-  let e' : (DerivedCategory.homologyFunctor (Spec (.of K)).Modules n).obj
+  let e' : (DerivedCategory.homologyFunctor (AlgebraicGeometry.Spec (.of K)).Modules n).obj
         ((derivedPushforward q.toLRSHom.toShHom).obj
           ((DerivedCategory.singleFunctor Y.Modules 0).obj M)) ≅
-      ((Scheme.Modules.pushforward q).rightDerived n).obj M :=
-    (DerivedCategory.homologyFunctor (Spec (.of K)).Modules n).mapIso e ≪≫
+      ((AlgebraicGeometry.Scheme.Modules.pushforward q).rightDerived n).obj M :=
+    (DerivedCategory.homologyFunctor (AlgebraicGeometry.Spec (.of K)).Modules n).mapIso e ≪≫
       Stacks.AlgebraicGeometry.HigherDirectImageQcoh.derivedPlusIsoNat
-        (Scheme.Modules.pushforward q) M n
+        (AlgebraicGeometry.Scheme.Modules.pushforward q) M n
   exact ⟨(eqToIso (Stacks.Conormal.CotangentAppIso.moduleSpecΓFunctor_obj_eq _) ≪≫
-    (ModuleCat.restrictScalars (Scheme.ΓSpecIso (.of K)).inv.hom).mapIso
-      ((SheafOfModules.evaluation (Spec (.of K)).ringCatSheaf (op ⊤)).mapIso e' ≪≫
+    (ModuleCat.restrictScalars (AlgebraicGeometry.Scheme.ΓSpecIso (.of K)).inv.hom).mapIso
+      ((SheafOfModules.evaluation (AlgebraicGeometry.Spec (.of K)).ringCatSheaf (op ⊤)).mapIso e' ≪≫
         (Stacks.AlgebraicGeometry.HigherDirectImageQcoh.sectionsRightDerivedPushforwardIso
           q M n).symm) ≪≫
       (ModuleCat.restrictScalarsComp'App _ _ _
@@ -101,10 +103,10 @@ open Stacks.Cohomology.DerivedAdjunctionOnRingedSpaces in
 /-- **`dim_K Γ(Spec K, H^n(Rq_*(M[0]))) = dim_K H^n(Y, M)`** for a quasi-compact quasi-separated
 `q : Y ⟶ Spec K` and a quasi-coherent `M`. -/
 theorem finrank_homology_derivedPushforward_eq_finrank_cohomologyOverField (K : Type u) [Field K]
-    {Y : Scheme.{u}} (q : Y ⟶ Spec (.of K)) [QuasiCompact q] [QuasiSeparated q]
+    {Y : AlgebraicGeometry.Scheme.{u}} (q : Y ⟶ AlgebraicGeometry.Spec (.of K)) [AlgebraicGeometry.QuasiCompact q] [AlgebraicGeometry.QuasiSeparated q]
     (M : Y.Modules) [M.IsQuasicoherent] (n : ℕ) :
-    Module.finrank K ((moduleSpecΓFunctor (R := .of K)).obj
-        ((DerivedCategory.homologyFunctor (Spec (.of K)).Modules n).obj
+    Module.finrank K ((AlgebraicGeometry.moduleSpecΓFunctor (R := .of K)).obj
+        ((DerivedCategory.homologyFunctor (AlgebraicGeometry.Spec (.of K)).Modules n).obj
           ((derivedPushforward q.toLRSHom.toShHom).obj
             ((DerivedCategory.singleFunctor Y.Modules 0).obj M)))) =
       Module.finrank K (cohomologyOverField K q M n) :=
@@ -114,27 +116,27 @@ open Stacks.Cohomology.DerivedAdjunctionOnRingedSpaces in
 /-- The cohomology sheaves of `Rq_*(M[0])` vanish in negative degrees, so their global sections
 have dimension zero. -/
 theorem finrank_homology_derivedPushforward_of_neg (K : Type u) [Field K]
-    {Y : Scheme.{u}} (q : Y ⟶ Spec (.of K)) (M : Y.Modules) (i : ℤ) (hi : i < 0) :
-    Module.finrank K ((moduleSpecΓFunctor (R := .of K)).obj
-        ((DerivedCategory.homologyFunctor (Spec (.of K)).Modules i).obj
+    {Y : AlgebraicGeometry.Scheme.{u}} (q : Y ⟶ AlgebraicGeometry.Spec (.of K)) (M : Y.Modules) (i : ℤ) (hi : i < 0) :
+    Module.finrank K ((AlgebraicGeometry.moduleSpecΓFunctor (R := .of K)).obj
+        ((DerivedCategory.homologyFunctor (AlgebraicGeometry.Spec (.of K)).Modules i).obj
           ((derivedPushforward q.toLRSHom.toShHom).obj
             ((DerivedCategory.singleFunctor Y.Modules 0).obj M)))) = 0 := by
   obtain ⟨e⟩ := nonempty_derivedPushforward_single_iso_rightDerivedFunctorPlus q M
-  have hN : IsZero ((DerivedCategory.homologyFunctor (Spec (.of K)).Modules i).obj
+  have hN : IsZero ((DerivedCategory.homologyFunctor (AlgebraicGeometry.Spec (.of K)).Modules i).obj
         ((derivedPushforward q.toLRSHom.toShHom).obj
           ((DerivedCategory.singleFunctor Y.Modules 0).obj M))) :=
     (Stacks.RightDerivedPlus.isZero_rightDerivedPlus_obj
-        (Scheme.Modules.pushforward q) i hi M).of_iso
-      ((DerivedCategory.homologyFunctor (Spec (.of K)).Modules i).mapIso e)
-  have hz : IsZero ((ModuleCat.restrictScalars (Scheme.ΓSpecIso (.of K)).inv.hom).obj
-      ((SheafOfModules.evaluation (Spec (.of K)).ringCatSheaf (op ⊤)).obj
-        ((DerivedCategory.homologyFunctor (Spec (.of K)).Modules i).obj
+        (AlgebraicGeometry.Scheme.Modules.pushforward q) i hi M).of_iso
+      ((DerivedCategory.homologyFunctor (AlgebraicGeometry.Spec (.of K)).Modules i).mapIso e)
+  have hz : IsZero ((ModuleCat.restrictScalars (AlgebraicGeometry.Scheme.ΓSpecIso (.of K)).inv.hom).obj
+      ((SheafOfModules.evaluation (AlgebraicGeometry.Spec (.of K)).ringCatSheaf (op ⊤)).obj
+        ((DerivedCategory.homologyFunctor (AlgebraicGeometry.Spec (.of K)).Modules i).obj
           ((derivedPushforward q.toLRSHom.toShHom).obj
             ((DerivedCategory.singleFunctor Y.Modules 0).obj M))))) :=
-    (ModuleCat.restrictScalars (Scheme.ΓSpecIso (.of K)).inv.hom).map_isZero
-      ((SheafOfModules.evaluation (Spec (.of K)).ringCatSheaf (op ⊤)).map_isZero hN)
-  have : Subsingleton ((moduleSpecΓFunctor (R := .of K)).obj
-      ((DerivedCategory.homologyFunctor (Spec (.of K)).Modules i).obj
+    (ModuleCat.restrictScalars (AlgebraicGeometry.Scheme.ΓSpecIso (.of K)).inv.hom).map_isZero
+      ((SheafOfModules.evaluation (AlgebraicGeometry.Spec (.of K)).ringCatSheaf (op ⊤)).map_isZero hN)
+  have : Subsingleton ((AlgebraicGeometry.moduleSpecΓFunctor (R := .of K)).obj
+      ((DerivedCategory.homologyFunctor (AlgebraicGeometry.Spec (.of K)).Modules i).obj
         ((derivedPushforward q.toLRSHom.toShHom).obj
           ((DerivedCategory.singleFunctor Y.Modules 0).obj M)))) :=
     (ModuleCat.isZero_iff_subsingleton).1 hz
@@ -144,17 +146,17 @@ open Stacks.Cohomology.DerivedAdjunctionOnRingedSpaces in
 /-- **The Euler characteristic of a coherent module on a scheme proper over a field, read off the
 derived pushforward to the point.** -/
 theorem eulerCharacteristic_eq_finsum_homology_derivedPushforward (K : Type u) [Field K]
-    {Y : Scheme.{u}} (q : Y ⟶ Spec (.of K)) [IsProper q] (M : Y.Modules) [M.IsCoherent] :
+    {Y : AlgebraicGeometry.Scheme.{u}} (q : Y ⟶ AlgebraicGeometry.Spec (.of K)) [AlgebraicGeometry.IsProper q] (M : Y.Modules) [(Root.SheafOfModules.IsCoherent M)] :
     eulerCharacteristic K q M =
-      ∑ᶠ i : ℤ, (i.negOnePow : ℤ) * (Module.finrank K ((moduleSpecΓFunctor (R := .of K)).obj
-        ((DerivedCategory.homologyFunctor (Spec (.of K)).Modules i).obj
+      ∑ᶠ i : ℤ, (i.negOnePow : ℤ) * (Module.finrank K ((AlgebraicGeometry.moduleSpecΓFunctor (R := .of K)).obj
+        ((DerivedCategory.homologyFunctor (AlgebraicGeometry.Spec (.of K)).Modules i).obj
           ((derivedPushforward q.toLRSHom.toShHom).obj
             ((DerivedCategory.singleFunctor Y.Modules 0).obj M)))) : ℤ) := by
   have : M.IsQuasicoherent :=
     (Stacks.AlgebraicGeometry.CoherentTFAE.isQuasicoherent_isFiniteType_of_isCoherent M).1
   set g : ℤ → ℤ := fun i => (i.negOnePow : ℤ) * (Module.finrank K
-    ((moduleSpecΓFunctor (R := .of K)).obj
-      ((DerivedCategory.homologyFunctor (Spec (.of K)).Modules i).obj
+    ((AlgebraicGeometry.moduleSpecΓFunctor (R := .of K)).obj
+      ((DerivedCategory.homologyFunctor (AlgebraicGeometry.Spec (.of K)).Modules i).obj
         ((derivedPushforward q.toLRSHom.toShHom).obj
           ((DerivedCategory.singleFunctor Y.Modules 0).obj M)))) : ℤ) with hg
   have hsupp : Function.support g ⊆ Set.range (Nat.cast : ℕ → ℤ) := by
@@ -177,3 +179,4 @@ theorem eulerCharacteristic_eq_finsum_homology_derivedPushforward (K : Type u) [
 end AlgebraicGeometry
 
 end
+end Stacks

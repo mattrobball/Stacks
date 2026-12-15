@@ -60,9 +60,10 @@ spectrum of the extension field and its arrow space *is*
 * [Stacks Project, Tag 06DU](https://stacks.math.columbia.edu/tag/06DU)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
@@ -75,8 +76,9 @@ local instance (priority := high) hasPullback_presheaf_unibranchArrowsMinimalPri
   HasLimitsOfShape.has_limit _
 
 namespace AlgebraicGeometry.GroupoidInAlgebraicSpaces
+open scoped _root_.AlgebraicGeometry
 
-variable {C : BigFppfSite.{u}} {S : Scheme.{u}} {hS : C.Contains S}
+variable {C : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : C.Contains S}
   {B : AlgebraicSpaces C S hS}
 
 /-- **Tag 06DU for the étale local rings at an identity arrow.** Write `A` for the étale local
@@ -88,31 +90,31 @@ minimal prime of `C` is the smallest prime containing the images of its two cont
 def MinimalPrimesSplitAtIdentityArrow (G : GroupoidInAlgebraicSpaces C S hS B)
     (z : Space.GeometricPoint C S hS G.objects.obj) : Prop :=
   Set.BijOn
-      (fun q : Ideal (Space.etaleLocalRing C S hS (pullback G.source.hom G.target.hom)
+      (fun q : Ideal (Space.etaleLocalRing C S hS (Limits.pullback G.source.hom G.target.hom)
           (identityPairPoint G z)) =>
         (q.comap (identityPairLeft G z), q.comap (identityPairRight G z)))
-      (minimalPrimes (Space.etaleLocalRing C S hS (pullback G.source.hom G.target.hom)
+      (minimalPrimes (Space.etaleLocalRing C S hS (Limits.pullback G.source.hom G.target.hom)
         (identityPairPoint G z)))
       (minimalPrimes (Space.etaleLocalRing C S hS G.arrows.obj (identityArrowPoint G z)) ×ˢ
         minimalPrimes (Space.etaleLocalRing C S hS G.arrows.obj (identityArrowPoint G z))) ∧
     ∀ q ∈ minimalPrimes (Space.etaleLocalRing C S hS
-        (pullback G.source.hom G.target.hom) (identityPairPoint G z)),
-      ∀ P : Ideal (Space.etaleLocalRing C S hS (pullback G.source.hom G.target.hom)
+        (Limits.pullback G.source.hom G.target.hom) (identityPairPoint G z)),
+      ∀ P : Ideal (Space.etaleLocalRing C S hS (Limits.pullback G.source.hom G.target.hom)
         (identityPairPoint G z)), P.IsPrime →
       (q.comap (identityPairLeft G z)).map (identityPairLeft G z) ≤ P →
       (q.comap (identityPairRight G z)).map (identityPairRight G z) ≤ P → q ≤ P
 
 section Restriction
 
-variable (C) (hS) {k : Type u} [Field k] (hk : C.Contains (Spec (.of k)))
-  (structureMap : Spec (.of k) ⟶ S) (G : GroupoidInAlgebraicSpaces C S hS B)
+variable (C) (hS) {k : Type u} [Field k] (hk : C.Contains (AlgebraicGeometry.Spec (.of k)))
+  (structureMap : AlgebraicGeometry.Spec (.of k) ⟶ S) (G : GroupoidInAlgebraicSpaces C S hS B)
   (hU : G.objects = Space.fieldSpace C hS hk structureMap)
 
 /-- The tautological geometric point of the object space of the restriction of a groupoid over a
 field along an algebraically closed extension field: the identity section of the spectrum of that
 extension. -/
 def extensionTautologicalGeometricPoint {k' : Type u} [Field k'] (alg' : IsAlgClosed k')
-    (hk' : C.Contains (Spec (.of k'))) (i : k →+* k') :
+    (hk' : C.Contains (AlgebraicGeometry.Spec (.of k'))) (i : k →+* k') :
     Space.GeometricPoint C S hS
       (extensionRestriction C hS hk structureMap G hU hk' i).objects.obj :=
   ⟨extensionTautologicalPoint C hS hk structureMap G hU hk' i, alg'⟩
@@ -123,7 +125,7 @@ tautological geometric point of the object space has a unique minimal prime, the
 étale local ring at every geometric point above the point of that identity arrow. -/
 theorem hasUniqueMinimalPrimeAtGeometricPoints_restrictionIdentityArrow
     {k' : Type u} [Field k'] (alg' : IsAlgClosed k')
-    (hk' : C.Contains (Spec (.of k'))) (i : k →+* k')
+    (hk' : C.Contains (AlgebraicGeometry.Spec (.of k'))) (i : k →+* k')
     (h : ∃! q : Ideal (Space.etaleLocalRing C S hS
         (extensionRestriction C hS hk structureMap G hU hk' i).arrows.obj
         (identityArrowPoint (extensionRestriction C hS hk structureMap G hU hk' i)
@@ -148,7 +150,7 @@ geometric point of the object space has a unique minimal prime.  Then the arrow 
 geometrically unibranch. -/
 theorem isGeometricallyUnibranch_arrows_of_identityArrowMinimalPrimes
     (hres : ∀ (k' : Type u) (_ : Field k') (alg' : IsAlgClosed k') (i : k →+* k')
-      (hk' : C.Contains (Spec (.of k'))),
+      (hk' : C.Contains (AlgebraicGeometry.Spec (.of k'))),
       ∃! q : Ideal (Space.etaleLocalRing C S hS
           (extensionRestriction C hS hk structureMap G hU hk' i).arrows.obj
           (identityArrowPoint (extensionRestriction C hS hk structureMap G hU hk' i)
@@ -167,7 +169,7 @@ of composable pairs at the pair of identity arrows satisfy
 space of `G` is geometrically unibranch. -/
 theorem isGeometricallyUnibranch_arrows_of_minimalPrimesSplit
     (h06DU : ∀ (k' : Type u) (_ : Field k') (alg' : IsAlgClosed k') (i : k →+* k')
-      (hk' : C.Contains (Spec (.of k'))),
+      (hk' : C.Contains (AlgebraicGeometry.Spec (.of k'))),
       MinimalPrimesSplitAtIdentityArrow
         (extensionRestriction C hS hk structureMap G hU hk' i)
         (extensionTautologicalGeometricPoint C hS hk structureMap G hU alg' hk' i)) :
@@ -181,9 +183,9 @@ theorem isGeometricallyUnibranch_arrows_of_minimalPrimesSplit
       (identityArrowPoint G' z)) :=
     Space.isLocalRing_etaleLocalRing C S hS G'.arrows.obj G'.arrows.property _
   exact existsUnique_minimalPrimes_etaleLocalRing_identityArrow G' z
-    (Scheme.Spec.map (CommRingCat.ofHom i).op ≫ structureMap) hk' rfl
+    (AlgebraicGeometry.Scheme.Spec.map (CommRingCat.ofHom i).op ≫ structureMap) hk' rfl
     (fun w => Space.isField_etaleLocalRing_fieldSpace C hS hk'
-      (Scheme.Spec.map (CommRingCat.ofHom i).op ≫ structureMap) w)
+      (AlgebraicGeometry.Scheme.Spec.map (CommRingCat.ofHom i).op ≫ structureMap) w)
     hbij hsmallest
 
 end Restriction
@@ -191,3 +193,4 @@ end Restriction
 end AlgebraicGeometry.GroupoidInAlgebraicSpaces
 
 end
+end Stacks

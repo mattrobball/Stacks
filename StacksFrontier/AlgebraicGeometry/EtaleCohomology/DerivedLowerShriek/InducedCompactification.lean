@@ -70,34 +70,34 @@ variable {X Y : Scheme.{u}} {f : X ⟶ Y}
 
 /-- The structure morphism of a compactification restricts to `f` on the interior. -/
 @[reassoc (attr := simp)]
-lemma immersion_toBase (j : CompactificationOf (Over.mk f)) : j.immersion ≫ j.toBase = f :=
+lemma _root_.Stacks.AlgebraicGeometry.CompactificationOf.immersion_toBase (j : Stacks.AlgebraicGeometry.CompactificationOf (Over.mk f)) : j.immersion ≫ j.toBase = f :=
   Over.w j.obj.hom
 
 /-! ### The compactification induced on an open -/
 
 section Open
 
-variable (j : CompactificationOf (Over.mk f)) {U : Scheme.{u}} (jU : U ⟶ X) [IsOpenImmersion jU]
+variable (j : Stacks.AlgebraicGeometry.CompactificationOf (Over.mk f)) {U : Scheme.{u}} (jU : U ⟶ X) [IsOpenImmersion jU]
 
 /-- The compactification of an open `j_U : U ⟶ X` induced by a compactification `j : X ⟶ X̄`
 over `Y`: the open immersion `j ∘ j_U : U ⟶ X̄`, into the same scheme proper over `Y`. -/
-def restrictOpen : CompactificationOf (Over.mk (jU ≫ f)) :=
+def _root_.Stacks.AlgebraicGeometry.CompactificationOf.restrictOpen : Stacks.AlgebraicGeometry.CompactificationOf (Over.mk (jU ≫ f)) :=
   ⟨StructuredArrow.mk (Y := j.obj.right)
       (Over.homMk (U := Over.mk (jU ≫ f)) (V := j.obj.right) (jU ≫ j.immersion)
-        (by simp [Over.mk, CompactificationOf.immersion])),
+        (by simp [Over.mk, Stacks.AlgebraicGeometry.CompactificationOf.immersion])),
     ⟨(inferInstance : IsOpenImmersion (jU ≫ j.immersion)), j.property.2⟩⟩
 
 /-- The compactification induced on an open has the same ambient scheme. -/
 @[simp]
-lemma restrictOpen_space : (j.restrictOpen jU).space = j.space := rfl
+lemma _root_.Stacks.AlgebraicGeometry.CompactificationOf.restrictOpen_space : (j.restrictOpen jU).space = j.space := rfl
 
 /-- The open immersion of the compactification induced on an open is `j ∘ j_U`. -/
 @[simp]
-lemma restrictOpen_immersion : (j.restrictOpen jU).immersion = jU ≫ j.immersion := rfl
+lemma _root_.Stacks.AlgebraicGeometry.CompactificationOf.restrictOpen_immersion : (j.restrictOpen jU).immersion = jU ≫ j.immersion := rfl
 
 /-- The compactification induced on an open has the same structure morphism to `Y`. -/
 @[simp]
-lemma restrictOpen_toBase : (j.restrictOpen jU).toBase = j.toBase := rfl
+lemma _root_.Stacks.AlgebraicGeometry.CompactificationOf.restrictOpen_toBase : (j.restrictOpen jU).toBase = j.toBase := rfl
 
 end Open
 
@@ -105,30 +105,30 @@ end Open
 
 section Closed
 
-variable (j : CompactificationOf (Over.mk f)) [QuasiCompact f]
+variable (j : Stacks.AlgebraicGeometry.CompactificationOf (Over.mk f)) [QuasiCompact f]
   {Z : Scheme.{u}} (i : Z ⟶ X) [IsClosedImmersion i]
 
 /-- The open immersion of a compactification over a quasi-separated base is quasi-compact as soon
 as `f` is: it is the first factor of `f = f̄ ∘ j` with `f̄` separated. -/
-instance quasiCompact_immersion : QuasiCompact j.immersion := by
-  have : QuasiCompact (j.immersion ≫ j.toBase) := by rw [immersion_toBase]; infer_instance
+instance _root_.Stacks.AlgebraicGeometry.CompactificationOf.quasiCompact_immersion : QuasiCompact j.immersion := by
+  have : QuasiCompact (j.immersion ≫ j.toBase) := by rw [Stacks.AlgebraicGeometry.CompactificationOf.immersion_toBase]; infer_instance
   exact QuasiCompact.of_comp j.immersion j.toBase
 
 /-- The composite `j ∘ i` of the closed immersion with the open immersion of the
 compactification, a quasi-compact immersion. -/
-abbrev closedImmersion : Z ⟶ j.space := i ≫ j.immersion
+abbrev _root_.Stacks.AlgebraicGeometry.CompactificationOf.closedImmersion : Z ⟶ j.space := i ≫ j.immersion
 
 /-- The ambient scheme of the compactification induced on `Z`: the scheme-theoretic image of
 `j ∘ i`. -/
-abbrev closedSpace : Scheme.{u} := (j.closedImmersion i).image
+abbrev _root_.Stacks.AlgebraicGeometry.CompactificationOf.closedSpace : Scheme.{u} := (j.closedImmersion i).image
 
 /-- The closed immersion of the scheme-theoretic image of `j ∘ i` into `X̄`. -/
-abbrev closedSpaceι : j.closedSpace i ⟶ j.space := (j.closedImmersion i).imageι
+abbrev _root_.Stacks.AlgebraicGeometry.CompactificationOf.closedSpaceι : j.closedSpace i ⟶ j.space := (j.closedImmersion i).imageι
 
 /-- The compactification of a closed subscheme `i : Z ⟶ X` induced by a compactification
 `j : X ⟶ X̄` over `Y`: the open immersion of `Z` into the scheme-theoretic image of `j ∘ i`, which
 is a closed subscheme of `X̄` and hence proper over `Y`. -/
-def restrictClosed : CompactificationOf (Over.mk (i ≫ f)) :=
+def _root_.Stacks.AlgebraicGeometry.CompactificationOf.restrictClosed : Stacks.AlgebraicGeometry.CompactificationOf (Over.mk (i ≫ f)) :=
   ⟨StructuredArrow.mk (Y := Over.mk (j.closedSpaceι i ≫ j.toBase))
       (Over.homMk (U := Over.mk (i ≫ f)) (V := Over.mk (j.closedSpaceι i ≫ j.toBase))
         (j.closedImmersion i).toImage (by simp)),
@@ -138,24 +138,24 @@ def restrictClosed : CompactificationOf (Over.mk (i ≫ f)) :=
 /-- The ambient scheme of the compactification induced on `Z` is the scheme-theoretic image
 of `j ∘ i`. -/
 @[simp]
-lemma restrictClosed_space : (j.restrictClosed i).space = j.closedSpace i := rfl
+lemma _root_.Stacks.AlgebraicGeometry.CompactificationOf.restrictClosed_space : (j.restrictClosed i).space = j.closedSpace i := rfl
 
 /-- The open immersion of the compactification induced on `Z` is the map of `Z` into the
 scheme-theoretic image of `j ∘ i`. -/
 @[simp]
-lemma restrictClosed_immersion :
+lemma _root_.Stacks.AlgebraicGeometry.CompactificationOf.restrictClosed_immersion :
     (j.restrictClosed i).immersion = (j.closedImmersion i).toImage := rfl
 
 /-- The structure morphism of the compactification induced on `Z` is the closed immersion into
 `X̄` followed by the structure morphism of `X̄`. -/
 @[simp]
-lemma restrictClosed_toBase : (j.restrictClosed i).toBase = j.closedSpaceι i ≫ j.toBase := rfl
+lemma _root_.Stacks.AlgebraicGeometry.CompactificationOf.restrictClosed_toBase : (j.restrictClosed i).toBase = j.closedSpaceι i ≫ j.toBase := rfl
 
 /-- The square of `i : Z ⟶ X`, of the open immersion `t : Z ⟶ Z̄` of the induced
 compactification, of `j : X ⟶ X̄` and of the closed immersion `Z̄ ⟶ X̄` is cartesian: the
 scheme-theoretic image of `Z` in `X̄`, restricted to the open `X`, is the scheme-theoretic image of
 `Z` in `X`, which is `Z` itself. -/
-theorem isPullback_restrictClosed :
+theorem _root_.Stacks.AlgebraicGeometry.CompactificationOf.isPullback_restrictClosed :
     IsPullback i (j.closedImmersion i).toImage j.immersion (j.closedSpaceι i) := by
   refine isPullback_of_isClosedImmersion _ _ _ _ (by simp) ?_
   rw [show (j.closedSpaceι i).ker = (j.closedImmersion i).ker from
@@ -171,7 +171,7 @@ end AlgebraicGeometry.CompactificationOf
 
 namespace Stacks.EtaleCohomology
 
-open AlgebraicGeometry.Scheme.Etale
+open _root_.AlgebraicGeometry.Scheme.Etale
 
 attribute [local instance] AlgebraicGeometry.Etale.isStableUnderComposition
 
@@ -186,7 +186,7 @@ variable {U X W : Scheme.{u}} (a : U ⟶ X) (b : X ⟶ W) [Etale a] [Etale b]
 /-- Composing with `a ≫ b` is composing with `a` and then with `b`, as functors of small étale
 sites; each component is the identity of the underlying scheme. -/
 def smallEtaleComposeCompIso :
-    smallEtaleCompose (a ≫ b) ≅ smallEtaleCompose a ⋙ smallEtaleCompose b :=
+    AlgebraicGeometry.Scheme.Etale.smallEtaleCompose (a ≫ b) ≅ AlgebraicGeometry.Scheme.Etale.smallEtaleCompose a ⋙ AlgebraicGeometry.Scheme.Etale.smallEtaleCompose b :=
   MorphismProperty.Over.mapComp (P := @Etale) (Q := ⊤) ‹Etale a› ‹Etale b›
 
 /-- Restriction along `a ≫ b` is restriction along `b` followed by restriction along `a`, on
@@ -291,7 +291,7 @@ instance isIso_etaleModuleExtensionByZeroDirectImageHom (sq : IsPullback i t j �
     intro F
     refine isIso_etaleModuleInverseImageAdj_unit_app_of_isZero Λ ι O.ι hO _ ?_
     let P := IsPullback.of_hasPullback j O.ι
-    have : Etale (pullback.snd j O.ι) := etale_of_isPullback_snd P
+    have : Etale (pullback.snd j O.ι) := AlgebraicGeometry.Scheme.Etale.etale_of_isPullback_snd P
     have hdisj : Disjoint (Set.range (pullback.fst j O.ι).base) (Set.range i.base) := by
       rw [Set.disjoint_left]
       rintro _ ⟨w, rfl⟩ ⟨z, hz⟩
@@ -342,7 +342,7 @@ attribute [local instance] HasDerivedCategory.standard
 
 open Stacks.DerivedFunctor
 
-variable {X Y : Scheme.{u}} {f : X ⟶ Y} (j : CompactificationOf (Over.mk f))
+variable {X Y : Scheme.{u}} {f : X ⟶ Y} (j : AlgebraicGeometry.CompactificationOf (Over.mk f))
 
 /-- **The derived lower shriek of the restriction to an open.** For an open immersion
 `j_U : U ⟶ X` and the induced compactification `j ∘ j_U` of `U`, the derived lower shriek of
@@ -351,7 +351,7 @@ variable {X Y : Scheme.{u}} {f : X ⟶ Y} (j : CompactificationOf (Over.mk f))
 def derivedLowerShriekRestrictOpenIso {U : Scheme.{u}} (jU : U ⟶ X) [IsOpenImmersion jU] :
     derivedLowerShriek.{u, r} (jU ≫ f) (j.restrictOpen jU) Λ ≅
       etaleModuleDerivedExtensionByZero.{u, r} Λ jU ⋙ derivedLowerShriek.{u, r} f j Λ :=
-  Functor.isoWhiskerRight (Functor.rightDerivedFunctorPlusCompIsoOfExact
+  Functor.isoWhiskerRight (CategoryTheory.Functor.rightDerivedFunctorPlusCompIsoOfExact
       (etaleModuleExtensionByZero.{u, r} Λ jU) (etaleModuleExtensionByZero.{u, r} Λ j.immersion)
       (etaleModuleExtensionByZero.{u, r} Λ (jU ≫ j.immersion))
       (etaleModuleExtensionByZeroCompIso.{u, r} Λ jU j.immersion).symm).symm
@@ -372,12 +372,12 @@ def derivedLowerShriekRestrictClosedIso [QuasiCompact f] {Z : Scheme.{u}} (i : Z
       (etaleModuleDerivedDirectImageComp.{u, r} Λ (j.closedSpaceι i) j.toBase _ rfl) ≪≫
     (Functor.associator _ _ _).symm ≪≫
     Functor.isoWhiskerRight
-      (Functor.rightDerivedFunctorPlusCompIsoOfExact
+      (CategoryTheory.Functor.rightDerivedFunctorPlusCompIsoOfExact
         (etaleModuleExtensionByZero.{u, r} Λ (j.closedImmersion i).toImage)
         (etaleModuleDirectImage.{u, r} Λ (j.closedSpaceι i)) _
         (etaleModuleExtensionByZeroDirectImageIso.{u, r} Λ i (j.closedImmersion i).toImage
           j.immersion (j.closedSpaceι i) (j.isPullback_restrictClosed i)).symm ≪≫
-      (Functor.rightDerivedFunctorPlusCompIsoOfExact
+      (CategoryTheory.Functor.rightDerivedFunctorPlusCompIsoOfExact
         (etaleModuleDirectImage.{u, r} Λ i) (etaleModuleExtensionByZero.{u, r} Λ j.immersion) _
         (Iso.refl _)).symm)
       (etaleModuleDerivedDirectImage.{u, r} Λ j.toBase) ≪≫
@@ -391,7 +391,7 @@ section DerivedUnbounded
 
 attribute [local instance] HasDerivedCategory.standard
 
-variable {X Y : Scheme.{u}} {f : X ⟶ Y} (j : CompactificationOf (Over.mk f))
+variable {X Y : Scheme.{u}} {f : X ⟶ Y} (j : AlgebraicGeometry.CompactificationOf (Over.mk f))
 
 /-- **The derived lower shriek of the restriction to an open, on `D(X_étale, Λ)`.** For an open
 immersion `j_U : U ⟶ X` and the induced compactification `j ∘ j_U` of `U`, the derived lower

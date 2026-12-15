@@ -602,7 +602,7 @@ form a weak Serre subcategory. -/
 theorem isWeakSerreClass_of_isClosedUnderExtensions
     [ObjectProperty.IsClosedUnderExtensions
       (IsFiniteTypeLocallyConstantModuleSheaf.{v, u, w} J Λ)] :
-    ObjectProperty.IsWeakSerreClass
+    CategoryTheory.ObjectProperty.IsWeakSerreClass
       (IsFiniteTypeLocallyConstantModuleSheaf.{v, u, w} J Λ) where
 
 end Closure

@@ -36,6 +36,7 @@ Let `U = Spec A` be affine, `X` a quasi-compact and quasi-separated algebraic sp
 * [Stacks Project, Tag 0CWH](https://stacks.math.columbia.edu/tag/0CWH)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.additive_representedAffineSections
 attribute [local instance] AlgebraicGeometry.Space.hasRightDerivedFunctor_representedAffineSections
 attribute [local instance] AlgebraicGeometry.Space.isClosedUnderIsomorphisms_qcohDerived
@@ -50,16 +51,17 @@ attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsL
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite Pretriangulated
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite Pretriangulated
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance 10000] HasDerivedCategory.standard
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S} {U : BigFppfOver B S hS}
-  [IsAffine ((BigFppfOver.toScheme B S hS).obj U)]
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S} {U : BigFppfOver B S hS}
+  [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj U)]
 
 /-- The representable algebraic space of an affine object of the site is quasi-compact and
 quasi-separated. -/
@@ -147,7 +149,7 @@ theorem isPseudoCoherent_representedAffineDerivedSections_tensor
       (((smallEtaleDerivedTensor B S hS X).flip.obj K).map_distinguished _ hT))
   have hZK : (((smallEtaleDerivedTensor B S hS X).obj Z).obj K).IsLE (c - 1 + b) :=
     Stacks.SheafOfModules.DerivedTensorProduct.isLE_tensor_general T Z K (c - 1) b
-  refine _root_.PseudoCoherence.isPseudoCoherent_of_distinguished_two m _ hT'
+  refine PseudoCoherence.isPseudoCoherent_of_distinguished_two m _ hT'
     ((StacksDraft.PseudoCoherence.pseudoCoherent_iff_all _).1 (h P hP) m) ?_
   refine StacksDraft.PseudoCoherence.isPseudoCoherentFrom_of_homology_isZero _ m fun i hi => ?_
   exact hN _ (qcohDerived_smallEtaleDerivedTensor X Z K hZq hK) (c - 1 + b) hZK i (by omega)
@@ -155,3 +157,4 @@ theorem isPseudoCoherent_representedAffineDerivedSections_tensor
 end AlgebraicGeometry.Space
 
 end
+end Stacks

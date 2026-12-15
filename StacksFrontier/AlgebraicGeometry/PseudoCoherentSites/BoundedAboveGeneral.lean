@@ -36,13 +36,15 @@ terms, so the cohomology of `E|_V` vanishes above the larger of `m` and the top 
 * [Stacks Project, Tag 08FT](https://stacks.math.columbia.edu/tag/08FT)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u v w d d'
 
 namespace AlgebraicGeometry.RingedSite
+open scoped _root_.AlgebraicGeometry
 
 /-- **A strictly perfect complex has vanishing terms in all sufficiently large degrees.** Only
 finitely many of its terms are nonzero, and a finite set of integers is bounded above. -/
@@ -119,3 +121,4 @@ end Main
 end AlgebraicGeometry.RingedSite
 
 end
+end Stacks

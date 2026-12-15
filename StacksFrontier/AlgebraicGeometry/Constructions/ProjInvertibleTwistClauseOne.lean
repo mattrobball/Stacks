@@ -365,19 +365,19 @@ theorem fractionLift [Module.Invertible R ↥(𝓛 1)] (hℓ : ℓ ∈ 𝓛 1) :
     exact pow_mul_pow_mul_notMem (ambientPoint 𝒜 ℬ (tw.twistHomOf h𝓛 hℓ) y).isPrime hμ hsy k K
   by_cases hi : 0 ≤ (K : ℤ) + m
   · have hb' : b ∈ ℬ ((K : ℤ) + m).toNat := by
-      simpa [integerGrading, hi] using hb
+      simpa [AlgebraicGeometry.ProjectiveSpectrum.Proj.integerGrading, hi] using hb
     obtain ⟨β₀, hβ₀, hβ₀e⟩ := tw.exists_mem_twistHomOf_eq_smul h𝓛 μ hℓ
       ((K : ℤ) + m).toNat hb'
     refine ⟨(μ ⟨ℓ, hℓ⟩ ^ K) • β₀, algebraMap R A (μ ⟨ℓ, hℓ⟩ ^ ((K : ℤ) + m).toNat) * γ, ?_,
       hmul _, hnot _, ?_⟩
     · have h : (μ ⟨ℓ, hℓ⟩ ^ K) • β₀ ∈ 𝒜 ((K : ℤ) + m).toNat := Submodule.smul_mem _ _ hβ₀
-      simpa [integerGrading, hi] using h
+      simpa [AlgebraicGeometry.ProjectiveSpectrum.Proj.integerGrading, hi] using h
     · rw [tw.twistHomOf_smul_of_mem h𝓛 hℓ _ hβ₀, ← hβ₀e, map_mul,
         tw.twistHomOf_algebraMap h𝓛 hℓ, ← hγe]
       simp only [Algebra.smul_def, map_pow]
       ring
   · have hb0 : b = 0 := by
-      have h : b ∈ (⊥ : Submodule ℤ B) := by simpa [integerGrading, hi] using hb
+      have h : b ∈ (⊥ : Submodule ℤ B) := by simpa [AlgebraicGeometry.ProjectiveSpectrum.Proj.integerGrading, hi] using hb
       simpa using h
     refine ⟨0, algebraMap R A (μ ⟨ℓ, hℓ⟩ ^ 0) * γ, zero_mem _, hmul _, hnot _, ?_⟩
     rw [hb0, map_zero, mul_zero, mul_zero]

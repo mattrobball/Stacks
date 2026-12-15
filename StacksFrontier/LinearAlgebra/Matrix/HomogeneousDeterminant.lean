@@ -16,9 +16,11 @@ of `N` entries, one from each column.
   degree `d` indexed by a finite type is homogeneous of degree `Fintype.card * d`.
 -/
 
+namespace Stacks
 @[expose] public section
 
 namespace Matrix
+open scoped _root_.Matrix
 
 /-- The determinant of a square matrix whose entries are homogeneous polynomials of degree `d`
 is homogeneous of degree `Fintype.card ι * d`. -/
@@ -35,3 +37,4 @@ protected theorem IsHomogeneous.det {ι R σ : Type*} [Fintype ι] [DecidableEq 
 end Matrix
 
 end
+end Stacks

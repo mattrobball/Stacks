@@ -30,9 +30,11 @@ the constant field.
   dominating another one with the same fraction field equals it.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
 namespace IsDiscreteValuationRing
+open scoped _root_.IsDiscreteValuationRing
 
 section Span
 
@@ -243,7 +245,7 @@ theorem irreducible_algebraMap_integralClosure_of_card_pow_le {k₃ : Type*} [Fi
       have h2 := (FiniteMultiplicity.of_not_isUnit (Ideal.isUnit_iff.not.mpr hm.ne_top)
         hmapne).pow_dvd_iff_le_multiplicity.mp (Ideal.dvd_iff_le.mpr h)
       omega
-  have hmaxA := (irreducible_iff_uniformizer π).1 hπ
+  have hmaxA := (IsDiscreteValuationRing.irreducible_iff_uniformizer π).1 hπ
   set x := algebraMap A (integralClosure A F) π
   have hxm : x ∈ m :=
     hmap (Ideal.mem_map_of_mem _ (hmaxA ▸ Ideal.mem_span_singleton_self π))
@@ -322,7 +324,7 @@ theorem mem_range_of_mem_range_of_dominates {R S K : Type*} [CommRing R] [IsDoma
       exact Ideal.IsPrime.mem_of_pow_mem inferInstance j
         ((inferInstance : P.IsPrime).mem_or_mem hr₀P |>.resolve_left hu)
     intro r hr
-    rw [(irreducible_iff_uniformizer ϖ).1 hϖ] at hr
+    rw [(IsDiscreteValuationRing.irreducible_iff_uniformizer ϖ).1 hϖ] at hr
     exact (Ideal.span_singleton_le_iff_mem P).2 hϖP hr
   rcases eq_or_ne s 0 with rfl | hs0
   · exact ⟨0, by simp⟩
@@ -344,3 +346,4 @@ end Domination
 end IsDiscreteValuationRing
 
 end
+end Stacks

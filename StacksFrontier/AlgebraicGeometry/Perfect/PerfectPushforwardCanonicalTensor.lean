@@ -54,7 +54,7 @@ categories, the model [Stacks, Tag 08EV] and [Stacks, Tag 0B6G] are stated in; i
 
 @[expose] public noncomputable section
 
-open CategoryTheory AlgebraicGeometry StrictlyPerfect
+open CategoryTheory AlgebraicGeometry _root_.Stacks.StrictlyPerfect
 open Stacks.Cohomology.ProperSupportPerfection (derivedPushforwardOX)
 open Stacks.DerivedTensor.RingedSite (derivedTensorProductFunctor)
 
@@ -73,7 +73,7 @@ complex of coherent `𝒪_X`-modules, flat over `S`, with support proper over `S
 (`Stacks.Cohomology.PerfectPushforward.FlatProperSupportComplex`). Then
 `Rf_*(E ⊗^L_{𝒪_X} 𝒢)` is a perfect object of `D(𝒪_S)`. -/
 @[stacks 0DJQ]
-theorem isPerfect_derivedPushforward_derivedTensorProductFunctor [IsNoetherian S]
+theorem isPerfect_derivedPushforward_derivedTensorProductFunctor [AlgebraicGeometry.IsNoetherian S]
     [LocallyOfFiniteType f] (G : CochainComplex (OXMod.{u, u} X.toRingedSpace) ℤ)
     (hG : FlatProperSupportComplex f G) :
     letI := HasDerivedCategory.standard (OXMod.{u, u} X.toRingedSpace)
@@ -81,8 +81,8 @@ theorem isPerfect_derivedPushforward_derivedTensorProductFunctor [IsNoetherian S
       (Stacks.DerivedTensor.RingedSite.Modules X.toRingedSpace.sheaf)
     letI := HasDerivedCategory.standard (OXMod.{u, u} S.toRingedSpace)
     ∀ E : DerivedCategory (OXMod.{u, u} X.toRingedSpace),
-      RingedSpace.IsPerfect (X := X.toRingedSpace) E →
-        RingedSpace.IsPerfect (X := S.toRingedSpace)
+      AlgebraicGeometry.RingedSpace.IsPerfect (X := X.toRingedSpace) E →
+        AlgebraicGeometry.RingedSpace.IsPerfect (X := S.toRingedSpace)
           ((derivedPushforwardOX f).obj
             (((derivedTensorProductFunctor X.toRingedSpace.sheaf).obj E).obj
               (DerivedCategory.Q.obj G))) :=
@@ -95,12 +95,12 @@ theorem isPerfect_derivedPushforward_derivedTensorProductFunctor [IsNoetherian S
 of schemes. Let `E` be a perfect object of `D(𝒪_X)`. Then `Rf_*E` is a perfect object of
 `D(𝒪_S)`. -/
 @[stacks 0B6F]
-theorem isPerfect_derivedPushforward_of_flat_of_isProper [IsNoetherian S] [Flat f] [IsProper f] :
+theorem isPerfect_derivedPushforward_of_flat_of_isProper [AlgebraicGeometry.IsNoetherian S] [Flat f] [IsProper f] :
     letI := HasDerivedCategory.standard (OXMod.{u, u} X.toRingedSpace)
     letI := HasDerivedCategory.standard (OXMod.{u, u} S.toRingedSpace)
     ∀ E : DerivedCategory (OXMod.{u, u} X.toRingedSpace),
-      RingedSpace.IsPerfect (X := X.toRingedSpace) E →
-        RingedSpace.IsPerfect (X := S.toRingedSpace) ((derivedPushforwardOX f).obj E) :=
+      AlgebraicGeometry.RingedSpace.IsPerfect (X := X.toRingedSpace) E →
+        AlgebraicGeometry.RingedSpace.IsPerfect (X := S.toRingedSpace) ((derivedPushforwardOX f).obj E) :=
   fun E hE =>
     Stacks.AlgebraicGeometry.PerfectProperDirectImage.isPerfect_derivedPushforward_of_isPerfect
       f E hE

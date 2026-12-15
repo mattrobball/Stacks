@@ -29,7 +29,7 @@ fixed by `Spec (a ↦ a ^ q ^ d)`, `d` the degree of its image
 
 @[expose] public noncomputable section
 
-open CategoryTheory Limits AlgebraicGeometry AlgebraicGeometry.WeilBound
+open CategoryTheory Limits AlgebraicGeometry _root_.Stacks.AlgebraicGeometry.WeilBound
   Stacks.EtaleCohomology
 
 open scoped Pointwise
@@ -59,7 +59,7 @@ theorem isClosed_and_dvd_of_fixed [LocallyOfFiniteType f] (t : fieldValuedPoints
     (ht : Spec.map (CommRingCat.ofHom (iterateFrobenius Ω p (e * D))) ≫ t.val = t.val) :
     IsClosed ({(Scheme.SpecToEquivOfField Ω X t.val).1} : Set X) ∧
       residueDegree f (Scheme.SpecToEquivOfField Ω X t.val).1 ∣ D := by
-  obtain ⟨K, _, _, _, hK⟩ := FrobeniusSplitting.exists_finrank_eq k hD
+  obtain ⟨K, _, _, _, hK⟩ := AlgebraicGeometry.FrobeniusSplitting.exists_finrank_eq k hD
   have : Algebra.IsAlgebraic k K := Algebra.IsAlgebraic.of_finite k K
   let j : K →ₐ[k] Ω := IsAlgClosed.lift
   set τ := frobeniusAlgEquiv Ω p e hq ^ D
@@ -76,15 +76,15 @@ theorem isClosed_and_dvd_of_fixed [LocallyOfFiniteType f] (t : fieldValuedPoints
   have hτ : ∀ a : Ω, τ.toAlgHom a = a → a ∈ Set.range j := fun a ha => by
     change τ a = a at ha
     rw [frobeniusAlgEquiv_pow_apply, ← hcardK] at ha
-    exact mem_range_of_pow_card_eq j.toRingHom ha
-  obtain ⟨s, hs⟩ := (fixedFieldValuedPointsEquiv f j τ.toAlgHom hj hτ).surjective
+    exact AlgebraicGeometry.mem_range_of_pow_card_eq j.toRingHom ha
+  obtain ⟨s, hs⟩ := (AlgebraicGeometry.fixedFieldValuedPointsEquiv f j τ.toAlgHom hj hτ).surjective
     ⟨t, Subtype.ext (by
       change Spec.map (CommRingCat.ofHom (τ.toAlgHom : Ω →+* Ω)) ≫ t.val = t.val
       rwa [hτ'])⟩
   have hst : Spec.map (CommRingCat.ofHom j.toRingHom) ≫ s.val = t.val :=
     congrArg (fun u => u.val.val) hs
   have hpt : (Scheme.SpecToEquivOfField Ω X t.val).1 = (Scheme.SpecToEquivOfField K X s.val).1 := by
-    rw [← hst, Scheme.SpecToEquivOfField_specMap_comp]
+    rw [← hst, AlgebraicGeometry.Scheme.SpecToEquivOfField_specMap_comp]
   set xι := Scheme.SpecToEquivOfField K X s.val
   have hσ : residueEmbeddings f K xι.1 := ⟨xι.2, by
     have hs2 := s.property
@@ -104,7 +104,7 @@ theorem specMap_iterateFrobenius_residueDegree_comp [LocallyOfFiniteType f]
         (e * residueDegree f (Scheme.SpecToEquivOfField Ω X t.val).1))) ≫ t.val = t.val := by
   set y := (Scheme.SpecToEquivOfField Ω X t.val).1
   set ι := (Scheme.SpecToEquivOfField Ω X t.val).2
-  let : Algebra k (X.residueField y) := (fieldToResidue f y).hom.toAlgebra
+  let : Algebra k (X.residueField y) := (AlgebraicGeometry.fieldToResidue f y).hom.toAlgebra
   have : Module.Finite k (X.residueField y) :=
     Module.finite_of_finrank_pos (Nat.pos_of_ne_zero hd)
   have : Finite (X.residueField y) := Module.finite_of_finite k
@@ -127,13 +127,13 @@ whose image in `X` is a closed point of degree `D ≥ 1` with `z ≫ σ = Spec (
 Then there are Frobenius data `c` at that point and a point `w` of the fibre of `Z` at the base
 point with `c.element • w = σ w`. -/
 theorem exists_frobeniusData_element_smul_eq [ConnectedSpace X] [LocallyOfFiniteType f]
-    [Algebra.IsAlgebraic k Ω] (base : GeometricPoint X) (Z : FiniteEtaleOver X) (σ : Z ⟶ Z)
+    [Algebra.IsAlgebraic k Ω] (base : AlgebraicGeometry.GeometricPoint X) (Z : AlgebraicGeometry.FiniteEtaleOver X) (σ : Z ⟶ Z)
     (z : Spec (.of Ω) ⟶ Z.left) (hz : z ≫ Z.hom ≫ f = baseMap k Ω) {D : ℕ} (hD : D ≠ 0)
     (htw : z ≫ σ.left = Spec.map (CommRingCat.ofHom (iterateFrobenius Ω p (e * D))) ≫ z)
     (hdeg : residueDegree f (Scheme.SpecToEquivOfField Ω X (z ≫ Z.hom)).1 = D) :
     ∃ (hx : IsClosed ({(Scheme.SpecToEquivOfField Ω X (z ≫ Z.hom)).1} : Set X))
-      (c : FrobeniusData base ⟨_, hx⟩) (w : (finiteEtaleFiberFunctor base).obj Z),
-      c.element • w = (finiteEtaleFiberFunctor base).map σ w := by
+      (c : AlgebraicGeometry.FrobeniusData base ⟨_, hx⟩) (w : (AlgebraicGeometry.finiteEtaleFiberFunctor base).obj Z),
+      c.element • w = (AlgebraicGeometry.finiteEtaleFiberFunctor base).map σ w := by
   set t : fieldValuedPoints f Ω := ⟨z ≫ Z.hom, by rwa [Category.assoc]⟩
   have hfix : Spec.map (CommRingCat.ofHom (iterateFrobenius Ω p (e * D))) ≫ t.val = t.val := by
     change _ ≫ z ≫ Z.hom = z ≫ Z.hom
@@ -143,28 +143,28 @@ theorem exists_frobeniusData_element_smul_eq [ConnectedSpace X] [LocallyOfFinite
   set ι := (Scheme.SpecToEquivOfField Ω X (z ≫ Z.hom)).2
   have hι : Spec.map ι ≫ X.fromSpecResidueField y = z ≫ Z.hom :=
     specMap_comp_fromSpecResidueField_eq Ω (z ≫ Z.hom)
-  let : Algebra k (X.residueField y) := (fieldToResidue f y).hom.toAlgebra
+  let : Algebra k (X.residueField y) := (AlgebraicGeometry.fieldToResidue f y).hom.toAlgebra
   let : Algebra (X.residueField y) Ω := ι.hom.toAlgebra
   have : Module.Finite k (X.residueField y) :=
     Module.finite_of_finrank_pos (show 0 < residueDegree f y by omega)
   have hfin : Finite (X.residueField y) := Module.finite_of_finite k
   let := Fintype.ofFinite (X.residueField y)
-  have hover : fieldToResidue f y ≫ ι = CommRingCat.ofHom (algebraMap k Ω) := by
+  have hover : AlgebraicGeometry.fieldToResidue f y ≫ ι = CommRingCat.ofHom (algebraMap k Ω) := by
     rwa [← fromSpecResidueField_comp_eq_iff, hι, Category.assoc]
   have : IsScalarTower k (X.residueField y) Ω := IsScalarTower.of_algebraMap_eq fun c =>
     (congrArg (fun φ => φ.hom c) hover).symm
   have : Algebra.IsAlgebraic (X.residueField y) Ω :=
     Algebra.IsAlgebraic.tower_top (K := k) (X.residueField y)
   have : IsAlgClosure (X.residueField y) Ω := ⟨inferInstance, inferInstance⟩
-  obtain ⟨path⟩ := nonempty_finiteEtaleFiberFunctorIso
-    (x := (algebraicClosureGeometricPoint (X.residueField y) Ω).map (X.fromSpecResidueField y))
+  obtain ⟨path⟩ := AlgebraicGeometry.nonempty_finiteEtaleFiberFunctorIso
+    (x := (AlgebraicGeometry.algebraicClosureGeometricPoint (X.residueField y) Ω).map (X.fromSpecResidueField y))
     (x' := base)
-  let c : FrobeniusData base ⟨y, hcl⟩ :=
+  let c : AlgebraicGeometry.FrobeniusData base ⟨y, hcl⟩ :=
     { closure := Ω
       finite_residueField := hfin
       path := path }
   have hzq : z ≫ Z.hom = c.geometricPoint.hom := hι.symm
-  set qz : finiteEtaleFiber c.geometricPoint Z := ⟨z, hzq⟩
+  set qz : AlgebraicGeometry.finiteEtaleFiber c.geometricPoint Z := ⟨z, hzq⟩
   have hcard : Fintype.card (X.residueField y) = p ^ (e * D) := by
     rw [Module.card_eq_pow_finrank (K := k), hq, ← pow_mul]
     change p ^ (e * residueDegree f y) = _
@@ -175,9 +175,9 @@ theorem exists_frobeniusData_element_smul_eq [ConnectedSpace X] [LocallyOfFinite
     convert congrArg (a ^ ·) hcard using 2
   have hloc :
       (c.localElement.asIso.app Z).hom qz =
-        (finiteEtaleFiberFunctor c.geometricPoint).map σ qz := by
+        (AlgebraicGeometry.finiteEtaleFiberFunctor c.geometricPoint).map σ qz := by
     apply Subtype.ext
-    rw [FrobeniusData.localElement_app_apply c Z qz, hfrob]
+    rw [AlgebraicGeometry.FrobeniusData.localElement_app_apply c Z qz, hfrob]
     exact htw.symm
   refine ⟨hcl, c, path.hom.app Z qz, ?_⟩
   change ((path.conjAut c.localElement).asIso.app Z).hom (path.hom.app Z qz) = _
@@ -190,23 +190,23 @@ the base point whose stabilizer is `U` and on whose fibre `π₁` acts transitiv
 endomorphism of `Z` with `σ z₀ = g • z₀`. If Frobenius data `c` at `x` and a point `w` satisfy
 `c.element • w = σ w`, some Frobenius element at `x` lies in `g U`. -/
 theorem exists_frobeniusData_element_mem_smul {X : Scheme.{u}} [ConnectedSpace X]
-    {base : GeometricPoint X} {x : closedPoints X} (Z : FiniteEtaleOver X) (σ : Z ⟶ Z)
-    (U : Subgroup (EtaleFundamentalGroup X base)) (g : EtaleFundamentalGroup X base)
-    (z₀ : (finiteEtaleFiberFunctor base).obj Z)
-    (hstab : ∀ γ : EtaleFundamentalGroup X base, γ • z₀ = z₀ ↔ γ ∈ U)
-    (htrans : ∀ w : (finiteEtaleFiberFunctor base).obj Z, ∃ γ : EtaleFundamentalGroup X base,
+    {base : AlgebraicGeometry.GeometricPoint X} {x : closedPoints X} (Z : AlgebraicGeometry.FiniteEtaleOver X) (σ : Z ⟶ Z)
+    (U : Subgroup (AlgebraicGeometry.EtaleFundamentalGroup X base)) (g : AlgebraicGeometry.EtaleFundamentalGroup X base)
+    (z₀ : (AlgebraicGeometry.finiteEtaleFiberFunctor base).obj Z)
+    (hstab : ∀ γ : AlgebraicGeometry.EtaleFundamentalGroup X base, γ • z₀ = z₀ ↔ γ ∈ U)
+    (htrans : ∀ w : (AlgebraicGeometry.finiteEtaleFiberFunctor base).obj Z, ∃ γ : AlgebraicGeometry.EtaleFundamentalGroup X base,
       γ • z₀ = w)
-    (hσ : (finiteEtaleFiberFunctor base).map σ z₀ = g • z₀) (c : FrobeniusData base x)
-    (w : (finiteEtaleFiberFunctor base).obj Z)
-    (hw : c.element • w = (finiteEtaleFiberFunctor base).map σ w) :
-    ∃ c' : FrobeniusData base x, c'.element ∈ g • (U : Set (EtaleFundamentalGroup X base)) := by
+    (hσ : (AlgebraicGeometry.finiteEtaleFiberFunctor base).map σ z₀ = g • z₀) (c : AlgebraicGeometry.FrobeniusData base x)
+    (w : (AlgebraicGeometry.finiteEtaleFiberFunctor base).obj Z)
+    (hw : c.element • w = (AlgebraicGeometry.finiteEtaleFiberFunctor base).map σ w) :
+    ∃ c' : AlgebraicGeometry.FrobeniusData base x, c'.element ∈ g • (U : Set (AlgebraicGeometry.EtaleFundamentalGroup X base)) := by
   obtain ⟨γ, rfl⟩ := htrans w
-  have hnat : ∀ (δ : EtaleFundamentalGroup X base) (v : (finiteEtaleFiberFunctor base).obj Z),
-      (finiteEtaleFiberFunctor base).map σ (δ • v) = δ • (finiteEtaleFiberFunctor base).map σ v :=
+  have hnat : ∀ (δ : AlgebraicGeometry.EtaleFundamentalGroup X base) (v : (AlgebraicGeometry.finiteEtaleFiberFunctor base).obj Z),
+      (AlgebraicGeometry.finiteEtaleFiberFunctor base).map σ (δ • v) = δ • (AlgebraicGeometry.finiteEtaleFiberFunctor base).map σ v :=
     fun δ v => (congrArg (fun φ => φ v) (δ.asIso.hom.naturality σ)).symm
   rw [hnat, hσ] at hw
-  refine ⟨{ c with path := c.path ≪≫ (γ⁻¹ : EtaleFundamentalGroup X base).asIso }, ?_⟩
-  rw [FrobeniusData.element_path_trans, inv_inv, mem_leftCoset_iff, SetLike.mem_coe, ← hstab,
+  refine ⟨{ c with path := c.path ≪≫ (γ⁻¹ : AlgebraicGeometry.EtaleFundamentalGroup X base).asIso }, ?_⟩
+  rw [AlgebraicGeometry.FrobeniusData.element_path_trans, inv_inv, mem_leftCoset_iff, SetLike.mem_coe, ← hstab,
     mul_smul, mul_smul, mul_smul, hw, inv_smul_smul, inv_smul_smul]
 
 end Stacks.Drinfeld

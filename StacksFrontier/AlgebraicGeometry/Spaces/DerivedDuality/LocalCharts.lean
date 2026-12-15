@@ -70,38 +70,40 @@ isomorphism, and since `D` reflects isomorphisms on `D_Coh(O)` (again read on th
 * [Stacks Project, Tag 08JB](https://stacks.math.columbia.edu/tag/08JB)
 -/
 
+namespace Stacks
 attribute [local instance]
   Stacks.DerivedTensor.ExtensionByZero.OfEssentiallySmall.additive_restriction
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Pretriangulated Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.Pretriangulated Opposite
 
 universe u
 
 namespace AlgebraicGeometry.RingedSite
+open scoped _root_.AlgebraicGeometry
 
 /-! ### Affine Noetherian schemes -/
 
 /-- `D(𝒪_T)` at the standard model, the model at which Stacks 0A89 is stated. -/
-abbrev SchemeStdDerived (T : Scheme.{u}) : Type (u + 1) :=
+abbrev SchemeStdDerived (T : AlgebraicGeometry.Scheme.{u}) : Type (u + 1) :=
   @DerivedCategory T.Modules _ _ (HasDerivedCategory.standard _)
 
 /-- The cohomology sheaves on `D(𝒪_T)` at the standard model. -/
-abbrev schemeStdHomology (T : Scheme.{u}) (n : ℤ) : SchemeStdDerived T ⥤ T.Modules :=
+abbrev schemeStdHomology (T : AlgebraicGeometry.Scheme.{u}) (n : ℤ) : SchemeStdDerived T ⥤ T.Modules :=
   @DerivedCategory.homologyFunctor _ _ _ (HasDerivedCategory.standard _) n
 
 /-- `R𝓗om_{𝒪_T}(X, ω)`. -/
-abbrev schemeDual (T : Scheme.{u}) (ω X : SchemeStdDerived T) : SchemeStdDerived T :=
+abbrev schemeDual (T : AlgebraicGeometry.Scheme.{u}) (ω X : SchemeStdDerived T) : SchemeStdDerived T :=
   ((Stacks.SheafOfModules.derivedSheafHom T.sheaf).obj (op X)).obj ω
 
 /-- An object of `D(𝒪_T)` has coherent cohomology sheaves. -/
-def SchemeCoherent (T : Scheme.{u}) (X : SchemeStdDerived T) : Prop :=
-  ∀ n : ℤ, ((schemeStdHomology T n).obj X).IsCoherent
+def SchemeCoherent (T : AlgebraicGeometry.Scheme.{u}) (X : SchemeStdDerived T) : Prop :=
+  ∀ n : ℤ, (Root.SheafOfModules.IsCoherent ((schemeStdHomology T n).obj X))
 
 /-- An object with coherent cohomology sheaves has quasi-coherent cohomology sheaves. -/
-private theorem isQuasicoherent_homology_of_schemeCoherent {T : Scheme.{u}}
-    [IsLocallyNoetherian T] {X : SchemeStdDerived T} (hX : SchemeCoherent T X) (n : ℤ) :
+private theorem isQuasicoherent_homology_of_schemeCoherent {T : AlgebraicGeometry.Scheme.{u}}
+    [AlgebraicGeometry.IsLocallyNoetherian T] {X : SchemeStdDerived T} (hX : SchemeCoherent T X) (n : ℤ) :
     ((schemeStdHomology T n).obj X).IsQuasicoherent :=
   have := hX n
   isQuasicoherent_of_isCoherent _
@@ -111,7 +113,7 @@ affine Noetherian scheme `T`. On cohomology it is a split epimorphism of coheren
 global sections it is a surjective endomorphism of a finite module, hence injective, and a
 morphism of quasi-coherent modules on an affine scheme which is bijective on global sections is
 invertible. -/
-theorem isIso_of_isSplitEpi_of_schemeCoherent {T : Scheme.{u}} [IsAffine T] [IsNoetherian T]
+theorem isIso_of_isSplitEpi_of_schemeCoherent {T : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsAffine T] [AlgebraicGeometry.IsNoetherian T]
     {X : SchemeStdDerived T} (hX : SchemeCoherent T X) (r : X ⟶ X) [IsSplitEpi r] :
     IsIso r := by
   let : HasDerivedCategory T.Modules := HasDerivedCategory.standard _
@@ -120,15 +122,15 @@ theorem isIso_of_isSplitEpi_of_schemeCoherent {T : Scheme.{u}} [IsAffine T] [IsN
   let M := (schemeStdHomology T n).obj X
   let e : M ⟶ M := (schemeStdHomology T n).map r
   have hs : IsSplitEpi e := inferInstanceAs (IsSplitEpi ((schemeStdHomology T n).map r))
-  have hcoh : M.IsCoherent := hX n
+  have hcoh : (Root.SheafOfModules.IsCoherent M) := hX n
   have : M.IsQuasicoherent := isQuasicoherent_homology_of_schemeCoherent hX n
-  have : M.IsFiniteType := SheafOfModules.IsCoherent.isFiniteType
+  have : M.IsFiniteType := Root.SheafOfModules.IsCoherent.isFiniteType
   have : Module.Finite Γ(T, ⊤) Γ(M, ⊤) :=
-    Stacks.AlgebraicGeometry.CoherentFinite.finite_sections M (isAffineOpen_top T)
+    Stacks.AlgebraicGeometry.CoherentFinite.finite_sections M (AlgebraicGeometry.isAffineOpen_top T)
   let f : Γ(M, ⊤) →ₗ[Γ(T, ⊤)] Γ(M, ⊤) :=
     { toFun := e.app ⊤
       map_add' := fun x y => map_add _ x y
-      map_smul' := fun a x => Scheme.Modules.Hom.app_smul e a x }
+      map_smul' := fun a x => AlgebraicGeometry.Scheme.Modules.Hom.app_smul e a x }
   have hsurj : Function.Surjective f := by
     intro y
     refine ⟨(section_ e).app ⊤ y, ?_⟩
@@ -140,7 +142,7 @@ theorem isIso_of_isSplitEpi_of_schemeCoherent {T : Scheme.{u}} [IsAffine T] [IsN
       (OrzechProperty.bijective_of_surjective_endomorphism f hsurj))
 
 /-- A dualizing complex on a locally Noetherian scheme has coherent cohomology (Stacks 0A89). -/
-theorem schemeCoherent_of_isDualizingComplex {T : Scheme.{u}} [IsLocallyNoetherian T]
+theorem schemeCoherent_of_isDualizingComplex {T : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsLocallyNoetherian T]
     {ω : SchemeStdDerived T}
     (hω : letI : HasDerivedCategory T.Modules := HasDerivedCategory.standard _
       Stacks.Duality.IsDualizingComplex ω) :
@@ -149,7 +151,7 @@ theorem schemeCoherent_of_isDualizingComplex {T : Scheme.{u}} [IsLocallyNoetheri
   Stacks.Duality.mem_coherentDerivedCategory_of_isDualizingComplex T hω
 
 /-- The dual of an object with coherent cohomology has coherent cohomology (Stacks 0A89). -/
-theorem schemeCoherent_schemeDual {T : Scheme.{u}} [IsLocallyNoetherian T]
+theorem schemeCoherent_schemeDual {T : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsLocallyNoetherian T]
     {ω : SchemeStdDerived T}
     (hω : letI : HasDerivedCategory T.Modules := HasDerivedCategory.standard _
       Stacks.Duality.IsDualizingComplex ω) {X : SchemeStdDerived T}
@@ -158,7 +160,7 @@ theorem schemeCoherent_schemeDual {T : Scheme.{u}} [IsLocallyNoetherian T]
 
 /-- **Biduality on a locally Noetherian scheme** (Stacks 0A89): `X ≅ R𝓗om(R𝓗om(X, ω), ω)` for
 `X` with coherent cohomology. -/
-def schemeBidualityIso {T : Scheme.{u}} [IsLocallyNoetherian T]
+def schemeBidualityIso {T : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsLocallyNoetherian T]
     {ω : SchemeStdDerived T}
     (hω : letI : HasDerivedCategory T.Modules := HasDerivedCategory.standard _
       Stacks.Duality.IsDualizingComplex ω) {X : SchemeStdDerived T}
@@ -168,14 +170,14 @@ def schemeBidualityIso {T : Scheme.{u}} [IsLocallyNoetherian T]
 
 /-- `D_Coh(𝒪_T)` is closed under cones on a locally Noetherian scheme: coherent modules form a
 weak Serre subcategory (Stacks 01BY). -/
-theorem schemeCoherent_obj₃ {T : Scheme.{u}} [IsLocallyNoetherian T]
+theorem schemeCoherent_obj₃ {T : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsLocallyNoetherian T]
     (Tr : Triangle (SchemeStdDerived T))
     (hTr : letI : HasDerivedCategory T.Modules := HasDerivedCategory.standard _
       Tr ∈ distTriang (SchemeStdDerived T))
     (h₁ : SchemeCoherent T Tr.obj₁) (h₂ : SchemeCoherent T Tr.obj₂) :
     SchemeCoherent T Tr.obj₃ := by
   let : HasDerivedCategory T.Modules := HasDerivedCategory.standard _
-  have : (Stacks.Duality.isCoherentSheaf T).IsWeakSerreClass := by
+  have : (CategoryTheory.ObjectProperty.IsWeakSerreClass (Stacks.Duality.isCoherentSheaf T)) := by
     rw [show Stacks.Duality.isCoherentSheaf T =
         Stacks.SheafOfModules.coherentModules T.ringCatSheaf from
       AlgebraicGeometry.CoherentAbelian.coherentModules_eq]
@@ -188,7 +190,7 @@ theorem schemeCoherent_obj₃ {T : Scheme.{u}} [IsLocallyNoetherian T]
     (DerivedCategoryB.derivedCategoryB (Stacks.Duality.isCoherentSheaf T)) Tr hTr h₁ h₂
 
 /-- The dual of a zero object is zero. -/
-theorem isZero_schemeDual {T : Scheme.{u}} (ω : SchemeStdDerived T) {Z : SchemeStdDerived T}
+theorem isZero_schemeDual {T : AlgebraicGeometry.Scheme.{u}} (ω : SchemeStdDerived T) {Z : SchemeStdDerived T}
     (hZ : IsZero Z) : IsZero (schemeDual T ω Z) := by
   let : HasDerivedCategory T.Modules := HasDerivedCategory.standard _
   let := HasDerivedCategory.standard (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf
@@ -196,7 +198,7 @@ theorem isZero_schemeDual {T : Scheme.{u}} (ω : SchemeStdDerived T) {Z : Scheme
   let D := (Stacks.SheafOfModules.derivedSheafHom T.sheaf).flip.obj ω
   obtain ⟨δ, hδ⟩ := @RingedSite.exists_distinguished_derivedSheafHom
     (Stacks.SheafOfModules.ringedSite T.sheaf) _ (HasDerivedCategory.standard _) ω _
-    (contractible_distinguished Z)
+    (Pretriangulated.contractible_distinguished Z)
   have h0 : IsZero (D.obj (op (contractibleTriangle Z).obj₃)) :=
     (Triangle.isZero₁_iff_isIso₂ _ hδ).2 (D.mapIso (Iso.refl _)).isIso_hom
   exact h0.of_iso (D.mapIso (hZ.iso (isZero_zero _)).op).symm
@@ -223,11 +225,11 @@ def coherentDerived : ObjectProperty (StdDerived Y) :=
 from `𝒪_T`-modules to `O`-modules. -/
 structure ChartFunctor where
   /-- The scheme of the chart. -/
-  T : Scheme.{u}
+  T : AlgebraicGeometry.Scheme.{u}
   /-- The scheme of the chart is affine. -/
-  isAffine : IsAffine T
+  isAffine : AlgebraicGeometry.IsAffine T
   /-- The scheme of the chart is Noetherian. -/
-  isNoetherian : IsNoetherian T
+  isNoetherian : AlgebraicGeometry.IsNoetherian T
   /-- The comparison of modules, `ε^*` in the application. -/
   Φ : T.Modules ⥤ SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf.{u, u, u} Y.O)
   /-- The comparison of modules is additive. -/
@@ -251,7 +253,7 @@ def ChartFunctor.derived (c : ChartFunctor Y) : SchemeStdDerived c.T ⥤ StdDeri
 
 /-- A class of objects of `D(𝒪_T)`, one for every scheme `T`: the objects at which a duality
 chart is asked to compare the duals. -/
-abbrev ChartClass : Type (u + 1) := ∀ T : Scheme.{u}, SchemeStdDerived T → Prop
+abbrev ChartClass : Type (u + 1) := ∀ T : AlgebraicGeometry.Scheme.{u}, SchemeStdDerived T → Prop
 
 /-- The class of all objects. -/
 def ChartClass.all : ChartClass.{u} := fun _ _ => True
@@ -266,13 +268,13 @@ between objects with coherent cohomology. -/
 structure ChartClass.IsStable (P : ChartClass.{u}) : Prop where
   /-- The dual `R𝓗om(X, ω)` of an object `X` of the class with coherent cohomology lies in the
   class. -/
-  dual : ∀ {T : Scheme.{u}} [IsAffine T] [IsNoetherian T] (ω : SchemeStdDerived T)
+  dual : ∀ {T : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsAffine T] [AlgebraicGeometry.IsNoetherian T] (ω : SchemeStdDerived T)
     (_ : letI : HasDerivedCategory T.Modules := HasDerivedCategory.standard _
       Stacks.Duality.IsDualizingComplex ω)
     {X : SchemeStdDerived T}, SchemeCoherent T X → P T X → P T (schemeDual T ω X)
   /-- The third vertex of a distinguished triangle whose first two vertices have coherent
   cohomology and lie in the class lies in the class. -/
-  obj₃ : ∀ {T : Scheme.{u}} [IsAffine T] [IsNoetherian T] (Tr : Triangle (SchemeStdDerived T))
+  obj₃ : ∀ {T : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsAffine T] [AlgebraicGeometry.IsNoetherian T] (Tr : Triangle (SchemeStdDerived T))
     (_ : letI : HasDerivedCategory T.Modules := HasDerivedCategory.standard _
       Tr ∈ distTriang (SchemeStdDerived T)),
     SchemeCoherent T Tr.obj₁ → SchemeCoherent T Tr.obj₂ → P T Tr.obj₁ → P T Tr.obj₂ →
@@ -292,7 +294,7 @@ structure DualityChart (K : StdDerived Y) (P : ChartClass.{u}) extends ChartFunc
   /-- A quasi-coherent `𝒪_T`-module is coherent if and only if its image under `ε^*` is of
   finite presentation. -/
   isCoherent_iff : ∀ M : T.Modules, M.IsQuasicoherent →
-    (M.IsCoherent ↔ (Φ.obj M).IsFinitePresentation)
+    ((Root.SheafOfModules.IsCoherent M) ↔ (Φ.obj M).IsFinitePresentation)
   /-- A quasi-coherent `𝒪_T`-module whose image under `ε^*` is zero is zero. -/
   isZero_of_isZero : ∀ M : T.Modules, M.IsQuasicoherent → IsZero (Φ.obj M) → IsZero M
   /-- Every object of `D(O)` whose cohomology sheaves are of finite presentation is isomorphic
@@ -421,8 +423,8 @@ def stdRestrictHomologyIso (U : Y.C) (n : ℤ) (L : StdDerived Y) :
   letI : HasDerivedCategory
       (SheafOfModules.{u} ((Stacks.SheafOfModules.Tensor.ringSheaf.{u, u, u} Y.O).over U)) :=
     HasDerivedCategory.standard _
-  ((SheafOfModules.overFunctor.{u} (Stacks.SheafOfModules.Tensor.ringSheaf Y.O)
-    U).mapDerivedCategoryHomologyIso n).app L
+  ((CategoryTheory.Functor.mapDerivedCategoryHomologyIso (SheafOfModules.overFunctor.{u} (Stacks.SheafOfModules.Tensor.ringSheaf Y.O)
+    U) n)).app L
 
 omit [(Stacks.SheafOfModules.Tensor.sheafTensor.{u, u, u, u, u} Y.O).Additive]
   [∀ A, ((Stacks.SheafOfModules.Tensor.sheafTensor.{u, u, u, u, u} Y.O).obj A).Additive]
@@ -470,8 +472,8 @@ theorem isIso_of_isIso_stdRestrict {ι : Type*} {V : ι → Y.C} (hV : Y.J.Cover
       (V i)).mapDerivedCategory ⋙ DerivedCategory.homologyFunctor _ n).map f) :=
     inferInstanceAs (IsIso ((DerivedCategory.homologyFunctor _ n).map
       ((stdRestrict Y (V i)).map f)))
-  exact (NatIso.isIso_map_iff ((SheafOfModules.overFunctor.{u}
-    (Stacks.SheafOfModules.Tensor.ringSheaf Y.O) (V i)).mapDerivedCategoryHomologyIso n) f).1 h'
+  exact (NatIso.isIso_map_iff ((CategoryTheory.Functor.mapDerivedCategoryHomologyIso (SheafOfModules.overFunctor.{u}
+    (Stacks.SheafOfModules.Tensor.ringSheaf Y.O) (V i)) n)) f).1 h'
 
 omit [(Stacks.SheafOfModules.Tensor.sheafTensor.{u, u, u, u, u} Y.O).Additive]
   [∀ A, ((Stacks.SheafOfModules.Tensor.sheafTensor.{u, u, u, u, u} Y.O).obj A).Additive]
@@ -512,7 +514,7 @@ def ChartFunctor.derivedHomologyIso (c : ChartFunctor Y) (n : ℤ) (X : SchemeSt
   letI : HasDerivedCategory
       (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf.{u, u, u} Y.O)) :=
     HasDerivedCategory.standard _
-  (c.Φ.mapDerivedCategoryHomologyIso n).app X
+  ((CategoryTheory.Functor.mapDerivedCategoryHomologyIso c.Φ n)).app X
 
 variable {Y} in
 omit [(Stacks.SheafOfModules.Tensor.sheafTensor.{u, u, u, u, u} Y.O).Additive]
@@ -1019,3 +1021,4 @@ end Slices
 end AlgebraicGeometry.RingedSite
 
 end
+end Stacks

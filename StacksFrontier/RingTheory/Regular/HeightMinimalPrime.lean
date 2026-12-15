@@ -26,6 +26,7 @@ Stacks 00KW).
 * [Stacks Project, Tag 0BBZ](https://stacks.math.columbia.edu/tag/0BBZ)
 -/
 
+namespace Stacks
 @[expose] public section
 
 open RingTheory.Sequence Ideal
@@ -61,3 +62,4 @@ theorem height_eq_length_of_mem_minimalPrimes_ofList {rs : List R}
 end Ideal
 
 end
+end Stacks

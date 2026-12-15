@@ -24,22 +24,24 @@ and `f^*D = f^*D₁ + f^*D₂`.
 * [Stacks Project, Tag 01WW](https://stacks.math.columbia.edu/tag/01WW)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory Stacks.Divisors
+open _root_.CategoryTheory Stacks.Divisors
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- **Scheme-theoretic inverse image commutes with products of ideal sheaves.**  For a morphism
 of schemes `f : X ⟶ Y` and quasi-coherent ideal sheaves `I`, `J` on `Y`, the inverse image of
 `I * J` is the product of the inverse images.  In divisor language: the pullback of a sum of
 effective Cartier divisors is the sum of their pullbacks. -/
 @[stacks 01WW "pullback of the sum"]
-theorem comap_mul {X Y : Scheme.{u}} (f : X ⟶ Y) (I J : Y.IdealSheafData) :
+theorem comap_mul {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y) (I J : Y.IdealSheafData) :
     (I * J).comap f = I.comap f * J.comap f := by
-  refine Scheme.IdealSheafData.ext_of_iSup_eq_top
+  refine AlgebraicGeometry.Scheme.IdealSheafData.ext_of_iSup_eq_top
     (ι := Σ U : Y.affineOpens, {V : X.affineOpens // (V : X.Opens) ≤ f ⁻¹ᵁ (U : Y.Opens)})
     (fun i ↦ i.2.val) (top_le_iff.mp fun x _ ↦ ?_) ?_
   · obtain ⟨-, ⟨U, hU, rfl⟩, hxU, -⟩ :=
@@ -57,7 +59,7 @@ theorem comap_mul {X Y : Scheme.{u}} (f : X ⟶ Y) (I J : Y.IdealSheafData) :
 /-- If the pullbacks of two effective Cartier divisors along a morphism of schemes are defined,
 then so is the pullback of their sum. -/
 @[stacks 01WW "definedness of the pullback"]
-theorem isPullbackDefined_mul {X Y : Scheme.{u}} (f : X ⟶ Y) (I J : Y.IdealSheafData)
+theorem isPullbackDefined_mul {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y) (I J : Y.IdealSheafData)
     (hI : IsPullbackDefined f I) (hJ : IsPullbackDefined f J) :
     IsPullbackDefined f (I * J) := by
   simpa only [← comap_mul] using isEffectiveCartierDivisor_mul _ _ hI hJ
@@ -65,3 +67,4 @@ theorem isPullbackDefined_mul {X Y : Scheme.{u}} (f : X ⟶ Y) (I J : Y.IdealShe
 end AlgebraicGeometry
 
 end
+end Stacks

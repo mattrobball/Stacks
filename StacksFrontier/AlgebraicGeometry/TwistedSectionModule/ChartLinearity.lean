@@ -349,7 +349,7 @@ theorem openDivision_gsmul_chartRingMap {d : ℕ} (s : powSections L d) (V : X.O
     openDivision F L s V hV (m + n)
         (twistCongr (nsmul_add_degree d m n) (gsmul a t))
       = chartRingMap L s hV
-          (HomogeneousLocalization.Away.mk (grading L)
+          (HomogeneousLocalization.Away.mk (AmpleFiniteAvoidance.grading L)
             (Stacks.ExternalGrading.of_mem_summand d s) m
             (DirectSum.of (powSections L) (m • d) a) ⟨a, rfl⟩)
         • openDivision F L s V hV n t := by

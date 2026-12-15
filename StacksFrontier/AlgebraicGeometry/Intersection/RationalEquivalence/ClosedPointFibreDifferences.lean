@@ -119,7 +119,7 @@ def closedPointFibreDifferences (Kf : Type u) [Field Kf] [IsAlgClosed Kf]
       (ha : IsClosed ({a} : Set (relativeProjectiveLine C.S)))
       (hb : IsClosed ({b} : Set (relativeProjectiveLine C.S))), a ≠ b ∧
     ∃ W : (projectiveLineProduct p).IdealSheafData,
-      IsIntegral W.subscheme ∧
+      AlgebraicGeometry.IsIntegral W.subscheme ∧
       (∀ ξ : genericPoints W.subscheme,
         relativeDimension C.dimensionFunction (familyBase p W) ξ.val = k + 1) ∧
       (¬ Set.range W.subschemeι ⊆ Set.range (closedPointSection Kf hC a ha p)) ∧
@@ -206,7 +206,7 @@ theorem rationalEquivalencesByClosedPoints_eq_rationalEquivalencesByFibres (Kf :
 subschemes `V ⊆ X` of delta-dimension `k + 1`, pushed forward to `k`-cycles on `X`. -/
 def principalDivisorCycles (C : ChowSituation.{u}) {X : Scheme.{u}} (p : X ⟶ C.S)
     [LocallyOfFiniteType p] (k : ℤ) : Set (CycleGroup C p k) :=
-  {γ | ∃ (V : X.IdealSheafData) (hV : IsIntegral V.subscheme)
+  {γ | ∃ (V : X.IdealSheafData) (hV : AlgebraicGeometry.IsIntegral V.subscheme)
     (hDim : schemeDeltaDimension C (V.subschemeι ≫ p) = ((k + 1 : ℤ) : EInt))
     (f : (rationalFunctions V.subscheme)ˣ),
     γ = ⟨principalDivisorPushforward C p V hV f,

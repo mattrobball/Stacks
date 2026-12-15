@@ -59,9 +59,10 @@ derived sections, which is invariant under isomorphism in `D(A, d)`.
 * [Stacks Project, Definition 24.33.1 (Tag 0GZ9)](https://stacks.math.columbia.edu/tag/0GZ9)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Sheaf
+open _root_.CategoryTheory _root_.CategoryTheory.Sheaf
 
 universe m u
 
@@ -162,6 +163,7 @@ end Square
 end DifferentialGraded.Bimodule
 
 namespace SheafOfModules.DifferentialGradedModule
+open scoped _root_.SheafOfModules
 
 attribute [local instance] GradedAlgebra.sectionsGOne GradedAlgebra.sectionsGMul
   GradedAlgebra.sectionsGRing Stacks.uliftIntAlgebra
@@ -206,14 +208,14 @@ omit [(⊥ : GrothendieckTopology C).HasSheafCompose (forget₂ CommRingCat.{u} 
 `P(u U') ⊗_{A(u U')} A'(U')`, and extension of scalars preserves K-projectivity. -/
 theorem leftOrthogonal_sectionModule_pullbackFunctor (P : DifferentialGradedModule.{u, m, m} A)
     (U' : C'ᵒᵖ)
-    (hP : (_root_.DifferentialGradedModule.acyclic' (A.sectionAlgebra (F.op.obj U'))).leftOrthogonal
-      ((_root_.DifferentialGradedModule.toHomotopyCategory _).obj
+    (hP : (Stacks.DifferentialGradedModule.acyclic' (A.sectionAlgebra (F.op.obj U'))).leftOrthogonal
+      ((Stacks.DifferentialGradedModule.toHomotopyCategory _).obj
         (P.sectionModule (F.op.obj U')))) :
-    (_root_.DifferentialGradedModule.acyclic' (A'.sectionAlgebra U')).leftOrthogonal
-      ((_root_.DifferentialGradedModule.toHomotopyCategory _).obj
+    (Stacks.DifferentialGradedModule.acyclic' (A'.sectionAlgebra U')).leftOrthogonal
+      ((Stacks.DifferentialGradedModule.toHomotopyCategory _).obj
         (((pullbackFunctor φ).obj P).sectionModule U')) :=
-  (_root_.DifferentialGradedModule.acyclic' (A'.sectionAlgebra U')).leftOrthogonal.prop_of_iso
-    ((_root_.DifferentialGradedModule.toHomotopyCategory _).mapIso
+  (Stacks.DifferentialGradedModule.acyclic' (A'.sectionAlgebra U')).leftOrthogonal.prop_of_iso
+    ((Stacks.DifferentialGradedModule.toHomotopyCategory _).mapIso
       ((pullbackSystem φ P).sectionsIso U')).symm
     (DifferentialGraded.Bimodule.leftOrthogonal_tensorCompFunctor_obj (φ.sectionHom U') hP)
 
@@ -223,8 +225,8 @@ omit [(⊥ : GrothendieckTopology C).HasSheafCompose (forget₂ CommRingCat.{u} 
 it.** Over a morphism `a' : V' ⟶ U'` of `C'ᵒᵖ` the comparison map of `g^*P` is, up to the
 identifications of its source, the comparison map of `P` along `u a'` tensored with `A'(U')`. -/
 theorem isQCModule_pullbackFunctor (P : DifferentialGradedModule.{u, m, m} A)
-    (hP : ∀ U : Cᵒᵖ, (_root_.DifferentialGradedModule.acyclic' (A.sectionAlgebra U)).leftOrthogonal
-      ((_root_.DifferentialGradedModule.toHomotopyCategory _).obj (P.sectionModule U)))
+    (hP : ∀ U : Cᵒᵖ, (Stacks.DifferentialGradedModule.acyclic' (A.sectionAlgebra U)).leftOrthogonal
+      ((Stacks.DifferentialGradedModule.toHomotopyCategory _).obj (P.sectionModule U)))
     (hQC : Chaotic.IsQCModule P) : Chaotic.IsQCModule ((pullbackFunctor φ).obj P) := by
   intro U' V' a
   rw [Chaotic.isIso_sectionComparison_iff_quasiIso _ a
@@ -247,7 +249,7 @@ theorem isQCModule_pullbackFunctor (P : DifferentialGradedModule.{u, m, m} A)
       ((pullbackSystem φ P).sectionsIso U')
       (plainSectionComparison_pullbackFunctor φ P a).symm
   exact (quasiIso_iff_of_arrow_mk_iso _ _
-    ((_root_.DifferentialGradedModule.forgetToCochainComplex (A'.sectionAlgebra U')).mapArrow.mapIso
+    ((Stacks.DifferentialGradedModule.forgetToCochainComplex (A'.sectionAlgebra U')).mapArrow.mapIso
       e)).2 hsq
 
 /-- The derived pullback maps the quasi-coherent objects for the section datum to quasi-coherent
@@ -331,3 +333,4 @@ end Tag
 end SheafOfModules.DifferentialGradedModule
 
 end
+end Stacks

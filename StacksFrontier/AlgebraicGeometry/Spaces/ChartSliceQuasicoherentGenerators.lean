@@ -78,6 +78,7 @@ those colimits on the slice is not what is being asserted.
 * [Stacks Project, Tag 08AI](https://stacks.math.columbia.edu/tag/08AI)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.hasCokernel_modules
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasWeakSheafify
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsLocallyBijective
@@ -86,11 +87,12 @@ attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsL
 
 universe u w
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     (X : AlgebraicSpaces B S hS) (U : SmallEtale B S hS X.obj)
 
 /-- **The identity chart of the chart space of an étale chart.**  The object of the small étale
@@ -114,8 +116,8 @@ particular it is affine as soon as `U` is, which is what
 The comparison equivalence of Stacks 04M0 leaves the underlying object of the big fppf site of
 `S` unchanged, and that is an equality of functors, not merely an isomorphism. -/
 theorem isAffine_chartIdChart
-    (hU : IsAffine ((SmallEtale.toOver B S hS X.obj ⋙ BigFppfOver.toScheme B S hS).obj U)) :
-    IsAffine ((SmallEtale.toOver B S hS (chartSpace B S hS X U).obj ⋙
+    (hU : AlgebraicGeometry.IsAffine ((SmallEtale.toOver B S hS X.obj ⋙ BigFppfOver.toScheme B S hS).obj U)) :
+    AlgebraicGeometry.IsAffine ((SmallEtale.toOver B S hS (chartSpace B S hS X U).obj ⋙
       BigFppfOver.toScheme B S hS).obj (chartIdChart B S hS X U)) := by
   have h2 : (SmallEtale.toOver B S hS (chartSpace B S hS X U).obj ⋙
         BigFppfOver.toScheme B S hS).obj (chartIdChart B S hS X U) =
@@ -139,9 +141,9 @@ It is the step that produces the *relations* in the hard direction of the quasi-
 criterion of Stacks 08AI, where the module in question is the kernel of the morphism from the
 free module on the generators and lives on the slice. -/
 noncomputable def chartSliceGeneratingSections
-    (hU : IsAffine ((SmallEtale.toOver B S hS X.obj ⋙ BigFppfOver.toScheme B S hS).obj U))
+    (hU : AlgebraicGeometry.IsAffine ((SmallEtale.toOver B S hS X.obj ⋙ BigFppfOver.toScheme B S hS).obj U))
     (K : SheafOfModules.{u} ((structureRingSheaf B S hS X).over U))
-    (hK : K.IsQuasicoherentOnSite) : K.GeneratingSections := by
+    (hK : (SheafOfModules.IsQuasicoherentOnSite K)) : K.GeneratingSections := by
   letI e := SmallEtale.chartLocalizationEquivalence B S hS X.obj U
   letI hc1 : e.functor.IsContinuous (SmallEtale.topology B S hS (chartSpace B S hS X U).obj)
       ((SmallEtale.topology B S hS X.obj).over U) :=
@@ -186,8 +188,8 @@ The comparison equivalence of Stacks 04M0 preserves colimits and quasi-coherence
 directions, and on the chart space the direct-sum clause holds unconditionally. -/
 theorem isQuasicoherentOnSite_of_isColimit_cofan_over_chart {ι : Type w}
     {Gs : ι → SheafOfModules.{u} ((structureRingSheaf B S hS X).over U)}
-    (c : Cofan Gs) (hc : IsColimit c) (hGs : ∀ i, (Gs i).IsQuasicoherentOnSite) :
-    c.pt.IsQuasicoherentOnSite := by
+    (c : Cofan Gs) (hc : IsColimit c) (hGs : ∀ i, (SheafOfModules.IsQuasicoherentOnSite (Gs i))) :
+    (SheafOfModules.IsQuasicoherentOnSite c.pt) := by
   let E := chartModuleSliceReindex B S hS X U
   have hpres : PreservesColimit (Discrete.functor Gs) E :=
     ((Adjunction.isEquivalence_preservesColimits.{w, w} E).preservesColimitsOfShape
@@ -208,8 +210,8 @@ theorem isQuasicoherentOnSite_of_isColimit_cokernelCofork_over_chart
     {K₁ K₂ T : SheafOfModules.{u} ((structureRingSheaf B S hS X).over U)}
     {f : K₁ ⟶ K₂} {π : K₂ ⟶ T} (hfπ : f ≫ π = 0)
     (hπ : IsColimit (CokernelCofork.ofπ π hfπ))
-    (h₁ : K₁.IsQuasicoherentOnSite) (h₂ : K₂.IsQuasicoherentOnSite) :
-    T.IsQuasicoherentOnSite := by
+    (h₁ : (SheafOfModules.IsQuasicoherentOnSite K₁)) (h₂ : (SheafOfModules.IsQuasicoherentOnSite K₂)) :
+    (SheafOfModules.IsQuasicoherentOnSite T) := by
   let E := chartModuleSliceReindex B S hS X U
   let _ : PreservesFiniteColimits E := PreservesColimitsOfSize.preservesFiniteColimits _
   let _ : E.PreservesZeroMorphisms := { map_zero := fun _ _ ↦ rfl }
@@ -225,3 +227,4 @@ theorem isQuasicoherentOnSite_of_isColimit_cokernelCofork_over_chart
 end AlgebraicGeometry.Space
 
 end
+end Stacks

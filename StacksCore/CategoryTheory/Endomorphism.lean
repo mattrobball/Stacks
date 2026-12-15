@@ -14,28 +14,31 @@ it to a ring isomorphism (for additive functors between preadditive categories) 
 
 @[expose] public section
 
+namespace Stacks
 namespace CategoryTheory.Functor.FullyFaithful
+open scoped _root_.CategoryTheory _root_.CategoryTheory.Functor _root_.CategoryTheory.Functor.FullyFaithful
 
 open CategoryTheory.Linear
 
 universe v₁ v₂ u₁ u₂
 
-variable {C : Type u₁} [Category.{v₁} C] {D : Type u₂} [Category.{v₂} D]
-  [Preadditive C] [Preadditive D] {F : C ⥤ D} [F.Additive] (hF : F.FullyFaithful) (X : C)
+variable {C : Type u₁} [CategoryTheory.Category.{v₁} C] {D : Type u₂} [CategoryTheory.Category.{v₂} D]
+  [CategoryTheory.Preadditive C] [CategoryTheory.Preadditive D] {F : C ⥤ D} [F.Additive] (hF : F.FullyFaithful) (X : C)
 
 /-- `mulEquivEnd` as an isomorphism between endomorphism rings. -/
 @[simps!]
-noncomputable def ringEquivEnd : End X ≃+* End (F.obj X) where
+noncomputable def ringEquivEnd : CategoryTheory.End X ≃+* CategoryTheory.End (F.obj X) where
   __ := hF.mulEquivEnd X
-  map_add' _ _ := by ext; simp [mulEquivEnd]
+  map_add' _ _ := by ext; simp [CategoryTheory.Functor.FullyFaithful.mulEquivEnd]
 
 /-- `mulEquivEnd` as an isomorphism between endomorphism algebras. -/
 @[simps!]
 noncomputable def algEquivEnd (R : Type*) [CommSemiring R] [CategoryTheory.Linear R C]
-    [CategoryTheory.Linear R D] [F.Linear R] : End X ≃ₐ[R] End (F.obj X) where
-  __ := hF.ringEquivEnd X
+    [CategoryTheory.Linear R D] [F.Linear R] : CategoryTheory.End X ≃ₐ[R] CategoryTheory.End (F.obj X) where
+  __ := (FullyFaithful.ringEquivEnd hF X)
   map_smul' r f := by
     ext
     simp
 
 end CategoryTheory.Functor.FullyFaithful
+end Stacks

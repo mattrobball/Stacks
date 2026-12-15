@@ -118,7 +118,7 @@ universe u
 namespace Stacks.Algebraization
 
 variable (A : Type u) [CommRing A] [IsNoetherianRing A] (I : Ideal A)
-  {X : Scheme.{u}} [IsNoetherian X] (f : X ⟶ Spec (.of A)) (F : X.Modules) [F.IsCoherent]
+  {X : Scheme.{u}} [AlgebraicGeometry.IsNoetherian X] (f : X ⟶ Spec (.of A)) (F : X.Modules) [(Root.SheafOfModules.IsCoherent F)]
 
 omit [AlgebraicGeometry.IsNoetherian X] in
 /-- **The properness clause of [Stacks, Tag 0A0M], with nothing assumed.** Let `A` be a
@@ -152,7 +152,7 @@ public theorem isZero_firstDerivedLimit_cohomology_adicQuotients_of_isProper
     (hf : AlgebraicGeometry.IsProper f) (q : ℕ) :
     IsZero (CompletionSequences.firstDerivedLimit A
       ((adicQuotientSystem (baseIdealSheaf A I f) F ⋙
-          DerivedCategory.singleFunctor X.Modules 0 ⋙ derivedGlobalSectionsOver f) ⋙
+          DerivedCategory.singleFunctor X.Modules 0 ⋙ AlgebraicGeometry.derivedGlobalSectionsOver f) ⋙
         DerivedCategory.homologyFunctor (ModuleCat.{u} A) (q : ℤ))) := by
   obtain ⟨-, -, hML, -⟩ :=
     Stacks.Cohomology.FormalFunctions.exists_uniform_bound_idealPowerQuotient_of_reesFinite
@@ -173,16 +173,16 @@ hypothesis `h02O8` — [Stacks, Tag 02O8] — discharged by
 public theorem exists_iso_cohomology_limit_adicQuotients_of_isProper
     (hfinite : ∀ p : ℤ, Module.Finite A
       ((DerivedCategory.homologyFunctor (ModuleCat.{u} A) p).obj
-        ((derivedGlobalSectionsOver f).obj
+        ((AlgebraicGeometry.derivedGlobalSectionsOver f).obj
           ((DerivedCategory.singleFunctor X.Modules 0).obj F))))
     (hf : AlgebraicGeometry.IsProper f) (q : ℕ) :
     Nonempty
       ((DerivedCategory.homologyFunctor (ModuleCat.{u} A) ((q : ℤ) + 1)).obj
-          ((derivedGlobalSectionsOver f).obj
+          ((AlgebraicGeometry.derivedGlobalSectionsOver f).obj
             ((DerivedCategory.singleFunctor X.Modules 0).obj
               (limit (adicQuotientSystem (baseIdealSheaf A I f) F)))) ≅
         limit ((adicQuotientSystem (baseIdealSheaf A I f) F ⋙
-              DerivedCategory.singleFunctor X.Modules 0 ⋙ derivedGlobalSectionsOver f) ⋙
+              DerivedCategory.singleFunctor X.Modules 0 ⋙ AlgebraicGeometry.derivedGlobalSectionsOver f) ⋙
           DerivedCategory.homologyFunctor (ModuleCat.{u} A) ((q : ℤ) + 1))) :=
   exists_iso_cohomology_limit_adicQuotients_of_reesFinite A I f F hfinite hf q
     Stacks.FormalFunctions.isReesFinite_cohomologyIdealPowerSystem

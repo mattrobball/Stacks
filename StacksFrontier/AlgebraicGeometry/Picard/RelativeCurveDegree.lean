@@ -94,23 +94,25 @@ the degree additivity this file consumes already carries [Stacks, Tag 0AYX] wher
 * [Stacks Project, Tag 01CD](https://stacks.math.columbia.edu/tag/01CD)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- The map from the scheme-theoretic fibre of a proper morphism to the residue field of the
 point is proper: it is a base change of the morphism, and properness is stable under base
 change. -/
-instance isProper_fiberToSpecResidueField {Y T : Scheme.{u}} (π : Y ⟶ T) [IsProper π] (t : T) :
-    IsProper (π.fiberToSpecResidueField t) :=
-  MorphismProperty.IsStableUnderBaseChange.of_isPullback (P := @IsProper)
+instance isProper_fiberToSpecResidueField {Y T : AlgebraicGeometry.Scheme.{u}} (π : Y ⟶ T) [AlgebraicGeometry.IsProper π] (t : T) :
+    AlgebraicGeometry.IsProper (π.fiberToSpecResidueField t) :=
+  MorphismProperty.IsStableUnderBaseChange.of_isPullback (P := @AlgebraicGeometry.IsProper)
     (IsPullback.of_hasPullback π (T.fromSpecResidueField t)) ‹_›
 
-variable {Y T : Scheme.{u}} (π : Y ⟶ T) [IsProper π]
+variable {Y T : AlgebraicGeometry.Scheme.{u}} (π : Y ⟶ T) [AlgebraicGeometry.IsProper π]
   (hdim : ∀ t : T, topologicalKrullDim ↥(π.fiber t) ≤ 1)
 
 /-! ### The degree of a Picard class on a relative curve -/
@@ -235,7 +237,7 @@ theorem relativeDegreeComponent_eq_vadd_relativeDegreeZero {φ : T → ℤ}
 
 /-- **Distinct degree components are disjoint.** -/
 theorem relativeDegreeComponent_pairwise_disjoint :
-    Pairwise (Function.onFun Disjoint (relativeDegreeComponent π hdim)) := by
+    _root_.Pairwise (Function.onFun Disjoint (relativeDegreeComponent π hdim)) := by
   intro φ ψ hne
   rw [Function.onFun, Set.disjoint_left]
   intro x hx hx'
@@ -317,3 +319,4 @@ theorem exists_mem_relativeDegreeComponentConst_of_isLocallyConstant [Preconnect
 end AlgebraicGeometry
 
 end
+end Stacks

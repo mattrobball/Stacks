@@ -89,13 +89,15 @@ rewrites with their patterns entered are accepted in seconds.
 * [Stacks Project, Tag 03LU](https://stacks.math.columbia.edu/tag/03LU)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory Opposite
+open _root_.CategoryTheory Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 /-- A commutative square two of whose edges are invertible, read with the two invertible edges
 moved to the other side. -/
@@ -115,7 +117,7 @@ private theorem whiskerLeft_inv_hom_assoc {C D E : Type*} [Category C] [Category
 statement of `whiskerLeft_inv_hom_assoc` as a declaration downstream modules may use. -/
 public alias whiskerLeft_inv_hom_cancel := whiskerLeft_inv_hom_assoc
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-! ### Coherence of the composition comparison of inverse images -/
 
@@ -344,3 +346,4 @@ theorem conormalPullbackCompIso_paste_app (M : Modules.{u, u} B S hS X''.obj X''
 end AlgebraicGeometry.Space
 
 end
+end Stacks

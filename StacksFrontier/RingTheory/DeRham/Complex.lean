@@ -55,9 +55,11 @@ category and not a choice.
 * [Stacks 0FKG](https://stacks.math.columbia.edu/tag/0FKG), formula (26): the differentials
 -/
 
+namespace Stacks
 open CategoryTheory
 
 namespace KaehlerDifferential
+open scoped _root_.KaehlerDifferential
 
 universe u
 
@@ -95,8 +97,8 @@ public noncomputable def deRhamComplex (A B : Type u) [CommRing A] [CommRing B]
 the degree-zero arrow is the universal derivation. -/
 public theorem deRhamComplex_d_smul_ιMulti_D (p : ℕ) (b : Fin (p + 1) → B) :
     ((deRhamComplex A B).d p (p + 1)).hom
-        (b 0 • exteriorPower.ιMulti B p fun i ↦ D A B (b i.succ)) =
-      exteriorPower.ιMulti B (p + 1) fun i ↦ D A B (b i) := by
+        (b 0 • exteriorPower.ιMulti B p fun i ↦ KaehlerDifferential.D A B (b i.succ)) =
+      exteriorPower.ιMulti B (p + 1) fun i ↦ KaehlerDifferential.D A B (b i) := by
   rw [deRhamComplex_d]
   exact deRhamDifferential_smul_ιMulti_D p b
 
@@ -106,8 +108,8 @@ into `deRhamComplex A B`, whatever proof of the square-zero property it is suppl
 public theorem deRhamComplex_unique
     (d' : ∀ p : ℕ, ⋀[B]^p (Ω[B⁄A]) →ₗ[A] ⋀[B]^(p + 1) (Ω[B⁄A]))
     (hd' : ∀ (p : ℕ) (b : Fin (p + 1) → B),
-      d' p (b 0 • exteriorPower.ιMulti B p fun i ↦ D A B (b i.succ)) =
-        exteriorPower.ιMulti B (p + 1) fun i ↦ D A B (b i))
+      d' p (b 0 • exteriorPower.ιMulti B p fun i ↦ KaehlerDifferential.D A B (b i.succ)) =
+        exteriorPower.ιMulti B (p + 1) fun i ↦ KaehlerDifferential.D A B (b i))
     (hsq : ∀ p : ℕ, ModuleCat.ofHom (d' p) ≫ ModuleCat.ofHom (d' (p + 1)) = 0) :
     CochainComplex.of (fun p ↦ ModuleCat.of A ↥(⋀[B]^p (Ω[B⁄A])))
         (fun p ↦ ModuleCat.ofHom (d' p)) hsq = deRhamComplex A B := by
@@ -119,3 +121,4 @@ public theorem deRhamComplex_unique
 end Complex
 
 end KaehlerDifferential
+end Stacks

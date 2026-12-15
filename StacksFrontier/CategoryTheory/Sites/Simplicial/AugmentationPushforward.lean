@@ -63,9 +63,10 @@ The unit and cocycle laws for the simplicial compositors are
 * [Stacks Project, Tag 0D70](https://stacks.math.columbia.edu/tag/0D70)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory CategoryTheory.Limits
 
 universe u
 
@@ -382,3 +383,4 @@ end SimplicialSiteSituation
 end CategoryTheory
 
 end
+end Stacks

@@ -79,7 +79,7 @@ namespace Stacks.ProjectiveSpace.Cohomology
 def polynomialSectionsRingEquiv (R : Type u) [CommRing R] (n : ℕ) :
     letI := gradedRing (MvPolynomial.homogeneousSubmodule (Fin (n + 1)) R)
     MvPolynomial (Fin (n + 1)) R ≃+*
-      (⨁ k : ℕ, twistGlobalSections (MvPolynomial.homogeneousSubmodule (Fin (n + 1)) R) k) :=
+      (⨁ k : ℕ, AlgebraicGeometry.ProjectiveSpectrum.Proj.twistGlobalSections (MvPolynomial.homogeneousSubmodule (Fin (n + 1)) R) k) :=
   sectionsRingEquiv (MvPolynomial.homogeneousSubmodule (Fin (n + 1)) R)
     (fun k => bijective_degreeSection_mvPolynomial R n k)
 
@@ -87,7 +87,7 @@ def polynomialSectionsRingEquiv (R : Type u) [CommRing R] (n : ℕ) :
 theorem coe_polynomialSectionsRingEquiv (R : Type u) [CommRing R] (n : ℕ) :
     letI := gradedRing (MvPolynomial.homogeneousSubmodule (Fin (n + 1)) R)
     (polynomialSectionsRingEquiv R n : MvPolynomial (Fin (n + 1)) R →
-        (⨁ k : ℕ, twistGlobalSections (MvPolynomial.homogeneousSubmodule (Fin (n + 1)) R) k))
+        (⨁ k : ℕ, AlgebraicGeometry.ProjectiveSpectrum.Proj.twistGlobalSections (MvPolynomial.homogeneousSubmodule (Fin (n + 1)) R) k))
       = sectionsRingHom (MvPolynomial.homogeneousSubmodule (Fin (n + 1)) R) := rfl
 
 /-- On a homogeneous polynomial of degree `k` the isomorphism is the canonical section, in the
@@ -96,8 +96,8 @@ theorem polynomialSectionsRingEquiv_apply_homogeneous (R : Type u) [CommRing R] 
     (a : MvPolynomial.homogeneousSubmodule (Fin (n + 1)) R k) :
     letI := gradedRing (MvPolynomial.homogeneousSubmodule (Fin (n + 1)) R)
     polynomialSectionsRingEquiv R n (a : MvPolynomial (Fin (n + 1)) R)
-      = DirectSum.of (twistGlobalSections (MvPolynomial.homogeneousSubmodule (Fin (n + 1)) R)) k
-        (degreeSection (MvPolynomial.homogeneousSubmodule (Fin (n + 1)) R) k a) :=
+      = DirectSum.of (AlgebraicGeometry.ProjectiveSpectrum.Proj.twistGlobalSections (MvPolynomial.homogeneousSubmodule (Fin (n + 1)) R)) k
+        (AlgebraicGeometry.ProjectiveSpectrum.Proj.degreeSection (MvPolynomial.homogeneousSubmodule (Fin (n + 1)) R) k a) :=
   sectionsRingHom_apply_homogeneous (MvPolynomial.homogeneousSubmodule (Fin (n + 1)) R) k a
 
 /-- **The graded section ring `⨁_{k ≥ 0} Γ(ℙⁿ_R, 𝒪(k))` is a finite `S`-module**, for
@@ -109,7 +109,7 @@ theorem moduleFinite_polynomialTwistSectionRing (R : Type u) [CommRing R] (n : �
     letI := gradedRing (MvPolynomial.homogeneousSubmodule (Fin (n + 1)) R)
     letI := (sectionsRingHom (MvPolynomial.homogeneousSubmodule (Fin (n + 1)) R)).toModule
     Module.Finite (MvPolynomial (Fin (n + 1)) R)
-      (⨁ k : ℕ, twistGlobalSections
+      (⨁ k : ℕ, AlgebraicGeometry.ProjectiveSpectrum.Proj.twistGlobalSections
         (MvPolynomial.homogeneousSubmodule (Fin (n + 1)) R) k) := by
   let := gradedRing (MvPolynomial.homogeneousSubmodule (Fin (n + 1)) R)
   let := (sectionsRingHom (MvPolynomial.homogeneousSubmodule (Fin (n + 1)) R)).toModule
@@ -119,7 +119,7 @@ theorem moduleFinite_polynomialTwistSectionRing (R : Type u) [CommRing R] (n : �
        map_smul' := fun s x => by
          simp [RingHom.toModule_smul, smul_eq_mul] } :
       MvPolynomial (Fin (n + 1)) R →ₗ[MvPolynomial (Fin (n + 1)) R]
-        (⨁ k : ℕ, twistGlobalSections
+        (⨁ k : ℕ, AlgebraicGeometry.ProjectiveSpectrum.Proj.twistGlobalSections
           (MvPolynomial.homogeneousSubmodule (Fin (n + 1)) R) k))
     (bijective_sectionsRingHom (MvPolynomial.homogeneousSubmodule (Fin (n + 1)) R)
       (fun k => bijective_degreeSection_mvPolynomial R n k)).surjective

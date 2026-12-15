@@ -58,9 +58,11 @@ part only if it is zero, and the divided powers of zero are `0` and `1`, both in
 * [Stacks Project, Tag 0F4I](https://stacks.math.columbia.edu/tag/0F4I)
 -/
 
+namespace Stacks
 @[expose] public section
 
 namespace DividedPowers.TateResolution
+open scoped _root_.DividedPowers
 
 universe u v w x y
 
@@ -267,3 +269,4 @@ end Map
 end DividedPowers.TateResolution
 
 end
+end Stacks

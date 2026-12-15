@@ -25,10 +25,11 @@ triangle of a two-term complex, and the assembly of the class on `NL_{A/Λ}` tha
 all obstruction elements.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Pretriangulated NaiveCotangent
-open ComplexShape (upIntRelNegOneZero)
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.CategoryTheory.Pretriangulated NaiveCotangent
+open _root_.Stacks.ComplexShape (upIntRelNegOneZero)
 
 namespace Deformation.Artin
 
@@ -38,8 +39,8 @@ attribute [local instance] HasDerivedCategory.standard
 
 section ConnectingMorphism
 
-open CategoryTheory.Category CategoryTheory.Limits CategoryTheory.Preadditive
-  HomologicalComplex CochainComplex CochainComplex.HomComplex
+open CategoryTheory.Category _root_.CategoryTheory.Limits _root_.CategoryTheory.Preadditive
+  _root_.HomologicalComplex _root_.CochainComplex CochainComplex.HomComplex
 
 /-! ### The connecting morphism of a degreewise split short exact sequence -/
 
@@ -47,7 +48,7 @@ section DegreewiseSplit
 
 variable {C : Type u} [Category.{v} C] [Abelian C]
   (S : ShortComplex (CochainComplex C ℤ))
-  (σ : ∀ n, (S.map (eval C (ComplexShape.up ℤ) n)).Splitting)
+  (σ : ∀ n, (S.map (HomologicalComplex.eval C (ComplexShape.up ℤ) n)).Splitting)
 
 /-- The third morphism of the standard triangle of `S.f`, with its target spelled
 `S.X₁⟦1⟧` rather than through the triangle. -/
@@ -149,7 +150,7 @@ variable {A : Type u} [CommRing A] {N M : ModuleCat.{u} A}
 /-- The degreewise splittings of the short complex `M[0] ⟶ (N ⟶ M) ⟶ N[-1]` of a two-term
 complex. -/
 public def twoTermSplitting (d : N ⟶ M) (i : ℤ) :
-    ((twoTermShortComplex d).map (eval (ModuleCat.{u} A) (ComplexShape.up ℤ) i)).Splitting :=
+    ((twoTermShortComplex d).map (HomologicalComplex.eval (ModuleCat.{u} A) (ComplexShape.up ℤ) i)).Splitting :=
   if h₀ : i = 0 then h₀ ▸ twoTermSplitting₀ d
   else if h₁ : i = -1 then h₁ ▸ twoTermSplitting₁ d
   else twoTermSplitting₂ d i h₀ h₁
@@ -370,7 +371,7 @@ public def pushoutKernelHom (E : Algebra.Extension.{u} Λ A) :
     (isDeformationSituation_cotangentPushout E).2
   ModuleCat.ofHom (pushoutKernelMap E)
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : AlgebraicGeometry.BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
   (toS : Spec (.of A) ⟶ S) (hA : B.Contains (Spec (.of A)))
 
 /-- Two morphisms out of the kernel of a square-zero thickening agree as soon as they agree
@@ -387,9 +388,9 @@ end Assembly
 section ClauseOne
 
 variable (Λ A : Type u) [CommRing Λ] [CommRing A] [Algebra Λ A]
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S) [IsLocallyNoetherian S]
+variable (B : AlgebraicGeometry.BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S) [IsLocallyNoetherian S]
 variable (toS : Spec (.of A) ⟶ S) (hA : B.Contains (Spec (.of A)))
-variable (X : Type v) [Category.{w} X] (p : X ⥤ BigFppfOver B S hS)
+variable (X : Type v) [Category.{w} X] (p : X ⥤ AlgebraicGeometry.BigFppfOver B S hS)
 variable (sit : DualDeformationSituation A Λ B S hS toS hA X p)
 
 /-- **The class of 07YY clause (1), built from a chosen presentation.** For every
@@ -583,3 +584,4 @@ end ClauseOne
 end Deformation.Artin
 
 end
+end Stacks

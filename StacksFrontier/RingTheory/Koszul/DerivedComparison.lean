@@ -61,13 +61,14 @@ quasi-isomorphism, hence invertible after localization; that is
 
 @[expose] public noncomputable section
 
+namespace Stacks
 namespace Koszul
 
 universe u
 
-open scoped ExteriorAlgebra TensorProduct
+open scoped _root_.ExteriorAlgebra TensorProduct
 
-open CategoryTheory DifferentialGradedAlgebra DifferentialGradedModule
+open _root_.CategoryTheory DifferentialGradedAlgebra DifferentialGradedModule
 open DifferentialGraded.Bimodule
 
 variable {R : Type u} [CommRing R] {r : ℕ}
@@ -257,3 +258,4 @@ theorem exists_derivedComparisonArrow (f : Fin r → R) {n t : ℕ} (ht : 1 ≤ 
 end Main
 
 end Koszul
+end Stacks

@@ -76,7 +76,8 @@ exactness, applied to the single module `N = X^∨ / g^∨(Y^∨)`, as in the pr
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 namespace StacksDraft.TorAmplitude
 
@@ -672,7 +673,7 @@ theorem isTruncatedFreeResolution_stupidTrunc (K : CochainComplex (ModuleCat.{v}
         ModuleCat.isZero_iff_subsingleton.mp
           (CochainComplex.isZero_of_isStrictlyGE _ (-(m : ℤ)) q (by omega))
       exact ⟨inferInstance, inferInstance⟩
-  · have := K.isIso_homologyMap_ιStupidTrunc_embeddingUpIntGE (-(m : ℤ)) q hq₁
+  · have := (HomologicalComplex.isIso_homologyMap_ιStupidTrunc_embeddingUpIntGE K (-(m : ℤ)) q hq₁)
     rw [HomologicalComplex.exactAt_iff_isZero_homology]
     exact ((HomologicalComplex.exactAt_iff_isZero_homology _ _).1 (hex q hq₂)).of_iso
       (asIso (HomologicalComplex.homologyMap
@@ -742,3 +743,4 @@ theorem projective_cokernel_of_isZero_homology_mapBifunctor [Finite Λ]
   exact hex x hx
 
 end StacksDraft.TorAmplitude
+end Stacks

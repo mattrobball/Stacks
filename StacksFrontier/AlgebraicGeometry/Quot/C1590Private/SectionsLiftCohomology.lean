@@ -29,6 +29,7 @@ a module killed by `𝔪` by one killed by `𝔪ᴺ`, both again quotients of fi
   modules killed by a power of the ideal, from the vanishing for modules killed by the ideal.
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.hasCokernel_modules
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasWeakSheafify
@@ -36,16 +37,17 @@ attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsL
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 open Stacks.Cohomology.SiteModules
 
 universe u
 
 namespace AlgebraicGeometry.C1590Private
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] Space.hasInjectiveResolutions_modules
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
   {X : AlgebraicSpaces B S hS} {A : Type u} [CommRing A]
   (φ : A →+* ↥(GlobalSectionRing ((Stacks.SheafOfModules.Tensor.ringSheaf
     (Space.smallEtaleRingedSite B S hS X.obj X.property).O))))
@@ -105,7 +107,7 @@ variable (φ) in
 /-- Multiplication by finitely many functions `φ (g i)`, as one morphism out of a direct sum. -/
 abbrev generatorsSmul {s : ℕ} (g : Fin s → A) (G : Space.Modules.{u, u} B S hS X.obj X.property) :
     (∐ fun _ : Fin s => G) ⟶ G :=
-  Sigma.desc fun i => globalSmul _ (φ (g i)) G
+  Limits.Sigma.desc fun i => globalSmul _ (φ (g i)) G
 
 /-- The short exact sequence `0 ⟶ 𝔪 G ⟶ G ⟶ G / 𝔪 G ⟶ 0` for the image `𝔪 G` of
 multiplication by finitely many functions. -/
@@ -148,11 +150,11 @@ of copies of `F` which is killed by `𝔪`.  Then `H¹(X, G) = 0` for every such
 some power `𝔪ᴺ`. -/
 theorem isZero_cohomology_one_of_isKilledBy_pow (F : Space.Modules.{u, u} B S hS X.obj X.property)
     (m : Ideal A) (hm : m.FG)
-    (H₀ : ∀ G : Space.Modules.{u, u} B S hS X.obj X.property, G.IsQuasicoherentOnSite →
+    (H₀ : ∀ G : Space.Modules.{u, u} B S hS X.obj X.property, (SheafOfModules.IsQuasicoherentOnSite G) →
       IsFiniteQuotient F G → IsKilledBy φ m G →
         IsZero (((globalSectionsFunctor.{u + 1, u, u, u} (Stacks.SheafOfModules.Tensor.ringSheaf
           (Space.smallEtaleRingedSite B S hS X.obj X.property).O)).rightDerived 1).obj G)) :
-    ∀ (N : ℕ) (G : Space.Modules.{u, u} B S hS X.obj X.property), G.IsQuasicoherentOnSite →
+    ∀ (N : ℕ) (G : Space.Modules.{u, u} B S hS X.obj X.property), (SheafOfModules.IsQuasicoherentOnSite G) →
       IsFiniteQuotient F G → IsKilledBy φ (m ^ N) G →
         IsZero (((globalSectionsFunctor.{u + 1, u, u, u} (Stacks.SheafOfModules.Tensor.ringSheaf
           (Space.smallEtaleRingedSite B S hS X.obj X.property).O)).rightDerived 1).obj G) := by
@@ -171,12 +173,12 @@ theorem isZero_cohomology_one_of_isKilledBy_pow (F : Space.Modules.{u, u} B S hS
     set Γ := globalSectionsFunctor.{u + 1, u, u, u} O
     have := hG
     let v := generatorsSmul φ g G
-    have : (∐ fun _ : Fin s => G).IsQuasicoherentOnSite :=
+    have : (SheafOfModules.IsQuasicoherentOnSite (∐ fun _ : Fin s => G)) :=
       Space.isQuasicoherentOnSite_of_isColimit_cofan B S hS X.obj X.property _
         (coproductIsCoproduct fun _ : Fin s => G) fun _ => hG
-    have hQ : (cokernel v).IsQuasicoherentOnSite :=
+    have hQ : (SheafOfModules.IsQuasicoherentOnSite (cokernel v)) :=
       Space.isQuasicoherentOnSite_cokernel_unconditional B S hS X.obj X.property v
-    have hK : (kernel (cokernel.π v)).IsQuasicoherentOnSite :=
+    have hK : (SheafOfModules.IsQuasicoherentOnSite (kernel (cokernel.π v))) :=
       Space.isQuasicoherentOnSite_kernel_of_quasicoherent B S hS X.obj X.property (cokernel.π v)
     let w : (∐ fun _ : Fin s => G) ⟶ kernel (cokernel.π v) :=
       kernel.lift _ v (cokernel.condition v)
@@ -208,7 +210,7 @@ theorem isFiniteQuotient_idealMultiple (F : Space.Modules.{u, u} B S hS X.obj
   obtain ⟨s, g, hg⟩ := Submodule.fg_iff_exists_fin_generating_family.1 hJ
   have hgJ : ∀ i, g i ∈ J := fun i => hg ▸ Submodule.subset_span ⟨i, rfl⟩
   let p : (∐ fun _ : Fin s => F) ⟶ Space.idealMultiple φ F J :=
-    Sigma.desc fun i => Space.idealMultipleFactor φ F J (hgJ i)
+    Limits.Sigma.desc fun i => Space.idealMultipleFactor φ F J (hgJ i)
   refine ⟨Fin s, inferInstance, p, ⟨fun {Z} h h' e => ?_⟩⟩
   refine Space.idealMultiple_hom_ext φ F J fun a ha => ?_
   obtain ⟨c, rfl⟩ := (Submodule.mem_span_range_iff_exists_fun A).1 (hg ▸ ha)
@@ -279,12 +281,12 @@ The vanishing for `G = 𝔪 F / 𝔪^{c+2} F` makes `H¹(X, 𝔪^{c+2} F) ⟶ H�
 `H⁰(X, F / 𝔪 F) ⟶ H¹(X, 𝔪 F)` is linear, `r` acts as `1` on its source and as `0` on its
 target, so it vanishes. -/
 theorem epi_rightDerived_zero_map_idealQuotientπ (F : Space.Modules.{u, u} B S hS X.obj X.property)
-    (hF : F.IsQuasicoherentOnSite) (m : Ideal A) (hm : m.FG)
+    (hF : (SheafOfModules.IsQuasicoherentOnSite F)) (m : Ideal A) (hm : m.FG)
     (hfin : Module.Finite A (Space.cohomologyRes φ 1 (Space.idealMultiple φ F (m ^ 1))))
     (c : ℕ) (hc : LinearMap.range (Space.cohomologyIdealPowerTr φ F m 1
       (Nat.le_add_right 1 (c + 1))) ≤ m ^ (c + 1 - c) • (⊤ : Submodule A
         (Space.cohomologyIdealPower φ F m 1 1)))
-    (hvan : ∀ (N : ℕ) (G : Space.Modules.{u, u} B S hS X.obj X.property), G.IsQuasicoherentOnSite →
+    (hvan : ∀ (N : ℕ) (G : Space.Modules.{u, u} B S hS X.obj X.property), (SheafOfModules.IsQuasicoherentOnSite G) →
       IsFiniteQuotient F G → IsKilledBy φ (m ^ N) G →
         IsZero (((globalSectionsFunctor.{u + 1, u, u, u} (Stacks.SheafOfModules.Tensor.ringSheaf
           (Space.smallEtaleRingedSite B S hS X.obj X.property).O)).rightDerived 1).obj G)) :
@@ -335,3 +337,4 @@ theorem epi_rightDerived_zero_map_idealQuotientπ (F : Space.Modules.{u, u} B S 
 end AlgebraicGeometry.C1590Private
 
 end
+end Stacks

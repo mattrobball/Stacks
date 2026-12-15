@@ -67,6 +67,7 @@ does too.
   algebras.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
 universe u
@@ -161,6 +162,7 @@ theorem Hom.bijective_cohomologyMap_degreeZero {E : DifferentialGradedAlgebra.{u
 end DifferentialGradedAlgebra
 
 namespace DividedPowers.TateResolution
+open scoped _root_.DividedPowers
 
 variable {R S : Type u} [CommRing R] [CommRing S] [Algebra R S]
   {A : Type u} [Ring A] [Algebra R A] (𝒜 : ℕ → Submodule R A) [GradedAlgebra 𝒜]
@@ -356,3 +358,4 @@ end Resolution
 end DividedPowers.TateResolution
 
 end
+end Stacks

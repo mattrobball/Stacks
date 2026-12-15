@@ -46,13 +46,13 @@ attribute [local instance] Stacks.hasSheafCompose_forget₂_commRingCat
 
 namespace Stacks.SheafOfModules.DerivedTensorProduct
 
-variable {Y : RingedSite.{u, w, w}} [LocallySmall.{w} Y.C]
+variable {Y : AlgebraicGeometry.RingedSite.{u, w, w}} [LocallySmall.{w} Y.C]
   [HasSheafify Y.J AddCommGrpCat.{w}]
   [Y.J.WEqualsLocallyBijective AddCommGrpCat.{w}]
-  [hd : HasDerivedCategory.{d} (RingedSite.Modules.{u, w, w} Y)]
+  [hd : HasDerivedCategory.{d} (AlgebraicGeometry.RingedSite.Modules.{u, w, w} Y)]
   [(Stacks.SheafOfModules.Tensor.sheafTensor.{u, w, w, w, w} Y.O).Additive]
   [∀ M, ((Stacks.SheafOfModules.Tensor.sheafTensor.{u, w, w, w, w} Y.O).obj M).Additive]
-  [∀ (K L : CochainComplex (RingedSite.Modules.{u, w, w} Y) ℤ),
+  [∀ (K L : CochainComplex (AlgebraicGeometry.RingedSite.Modules.{u, w, w} Y) ℤ),
     HomologicalComplex.HasMapBifunctor K L (Stacks.SheafOfModules.Tensor.sheafTensor Y.O)
       (ComplexShape.up ℤ)]
 
@@ -64,7 +64,7 @@ ringed site, then for every point `Φ` of the site its derived stalk `E_Φ` has 
   sga "6 III 3.3" "(i)=>(ii), f=id",
   sga "4 XVII 4.2.8" "(iii) f=id, forward"]
 theorem hasTorAmplitudeCanonical_derivedModuleFiber_canonical
-    (E : RingedSite.DerivedModules.{u, w, w, d} Y) (a b : ℤ)
+    (E : AlgebraicGeometry.RingedSite.DerivedModules.{u, w, w, d} Y) (a b : ℤ)
     (hamp : HasTorAmplitude
       (Stacks.SheafOfModules.canonicalDerivedTensorProduct.{u, w, d} Y) E a b)
     (Φ : Y.J.Point.{w}) :
@@ -82,8 +82,8 @@ derived stalk at every point of the site does. -/
   sga "6 I 5.6.2" "converse, enough points",
   sga "6 III 3.3" "(ii)=>(i), f=id", sga "4 XVII 4.2.8" "(iii) f=id, converse"]
 theorem hasTorAmplitude_canonical_of_forall_derivedModuleFiber
-    (E : RingedSite.DerivedModules.{u, w, w, d} Y) (a b : ℤ)
-    (hY : Y.J.HasConservativeFamily.{w})
+    (E : AlgebraicGeometry.RingedSite.DerivedModules.{u, w, w, d} Y) (a b : ℤ)
+    (hY : (CategoryTheory.GrothendieckTopology.HasConservativeFamily.{w} Y.J))
     (hE : ∀ Φ : Y.J.Point.{w},
       letI : HasDerivedCategory.{d}
           (SheafOfModules.{w} (Stacks.commRingSheafToRingSheaf.{w, u, w} Y.O)) := hd

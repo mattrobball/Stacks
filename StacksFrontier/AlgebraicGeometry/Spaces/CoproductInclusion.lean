@@ -73,31 +73,33 @@ of a big fppf site in the form needed to produce a covering sieve.
 * [Stacks Project, Tag 0F15](https://stacks.math.columbia.edu/tag/0F15)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite Cardinal
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite _root_.Cardinal
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-! ### Size bounds and covering families -/
 
 /-- The size cutoff of a big fppf site is closed under the coproduct of a scheme with
 itself. -/
-theorem BigFppfSite.contains_coprod_self (B : BigFppfSite.{u}) {S : Scheme.{u}}
+theorem BigFppfSite.contains_coprod_self (B : BigFppfSite.{u}) {S : AlgebraicGeometry.Scheme.{u}}
     (hS : B.Contains S) : B.Contains (S ⨿ S) := by
-  let Y : ULift.{u} WalkingPair → Scheme.{u} := fun i => i.down.casesOn S S
-  have hY : ∀ i, (Y i).size < B.cutoff := by
+  let Y : ULift.{u} WalkingPair → AlgebraicGeometry.Scheme.{u} := fun i => i.down.casesOn S S
+  have hY : ∀ i, (AlgebraicGeometry.Scheme.size (Y i)) < B.cutoff := by
     rintro ⟨_ | _⟩ <;> simpa [Y] using hS
   have hι : Cardinal.mk (ULift.{u} WalkingPair) ≤ ℵ₀ := Cardinal.mk_le_aleph0
-  have hsum : (∐ Y).size < B.cutoff :=
+  have hsum : (AlgebraicGeometry.Scheme.size (∐ Y)) < B.cutoff :=
     Scheme.size_sigmaObj_lt B.aleph0_lt_cutoff B.aleph0_lt_cutoff_cof hι Y hY
-  simpa [Scheme.size_congr (coprodIsoSigma S S)] using hsum
+  simpa [Scheme.size_congr (AlgebraicGeometry.coprodIsoSigma S S)] using hsum
 
 /-- The size cutoff of a big fppf site contains the coproduct of two copies of the base,
 written through the inclusion of the site's underlying category into schemes. -/
-theorem BigFppfSite.contains_coprod_base (B : BigFppfSite.{u}) {S : Scheme.{u}}
+theorem BigFppfSite.contains_coprod_base (B : BigFppfSite.{u}) {S : AlgebraicGeometry.Scheme.{u}}
     (hS : B.Contains S) :
     B.Contains (B.inclusion.obj (B.obj hS) ⨿ B.inclusion.obj (B.obj hS)) :=
   B.contains_coprod_self hS
@@ -110,11 +112,11 @@ alias BigFppfSite.generate_mem_topology_of_isFppfCovering := BigFppfSite.generat
 
 /-- The first inclusion of a scheme into a binary coproduct is a closed immersion: its
 complement is the range of the other inclusion, which is open. -/
-theorem isClosedImmersion_coprod_inl (X Y : Scheme.{u}) :
-    IsClosedImmersion (coprod.inl : X ⟶ X ⨿ Y) := by
-  apply IsClosedImmersion.of_isPreimmersion
-  rw [(isCompl_range_inl_inr X Y).eq_compl]
-  exact (IsOpenImmersion.isOpen_range (coprod.inr : Y ⟶ X ⨿ Y)).isClosed_compl
+theorem isClosedImmersion_coprod_inl (X Y : AlgebraicGeometry.Scheme.{u}) :
+    AlgebraicGeometry.IsClosedImmersion (coprod.inl : X ⟶ X ⨿ Y) := by
+  apply AlgebraicGeometry.IsClosedImmersion.of_isPreimmersion
+  rw [(AlgebraicGeometry.isCompl_range_inl_inr X Y).eq_compl]
+  exact (AlgebraicGeometry.IsOpenImmersion.isOpen_range (coprod.inr : Y ⟶ X ⨿ Y)).isClosed_compl
 
 /-- The van Kampen property of a finitary extensive category, in the form used here: given a
 binary coproduct `H` of `F` and `G` and maps `f : F ⟶ T`, `g : G ⟶ T` into the first and
@@ -135,7 +137,7 @@ theorem isPullback_inl_of_isColimit_binaryCofan {C : Type*} [Category C] [Finita
 
 namespace BigFppfOver
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- The base `S`, regarded as the final object of the big fppf site of `S`. -/
 abbrev terminalObj : BigFppfOver B S hS := Over.mk (𝟙 (B.obj hS))
@@ -209,27 +211,27 @@ theorem isFppfCovering_doubleBaseCover :
     doubleBaseInl_left_hom B S hS
   have hright : E0.f (ULift.up WalkingPair.right) = (coprod.inr : T0 ⟶ T0 ⨿ T0) :=
     doubleBaseInr_left_hom B S hS
-  have hZ : E0.presieve₀ ∈ Scheme.zariskiPrecoverage (T0 ⨿ T0) := by
-    change Presieve.ofArrows E0.X E0.f ∈ Scheme.zariskiPrecoverage (T0 ⨿ T0)
-    apply (Scheme.ofArrows_mem_precoverage_iff
-      (@IsOpenImmersion.{u} : MorphismProperty Scheme.{u})).2
+  have hZ : E0.presieve₀ ∈ AlgebraicGeometry.Scheme.zariskiPrecoverage (T0 ⨿ T0) := by
+    change Presieve.ofArrows E0.X E0.f ∈ AlgebraicGeometry.Scheme.zariskiPrecoverage (T0 ⨿ T0)
+    apply (AlgebraicGeometry.Scheme.ofArrows_mem_precoverage_iff
+      (@AlgebraicGeometry.IsOpenImmersion.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})).2
     refine ⟨?_, ?_⟩
     · intro x
-      rcases (coprodMk T0 T0).surjective x with ⟨y | y, rfl⟩
-      · exact ⟨ULift.up WalkingPair.left, y, by rw [hleft, coprodMk_inl]; rfl⟩
-      · exact ⟨ULift.up WalkingPair.right, y, by rw [hright, coprodMk_inr]; rfl⟩
+      rcases (AlgebraicGeometry.coprodMk T0 T0).surjective x with ⟨y | y, rfl⟩
+      · exact ⟨ULift.up WalkingPair.left, y, by rw [hleft, AlgebraicGeometry.coprodMk_inl]; rfl⟩
+      · exact ⟨ULift.up WalkingPair.right, y, by rw [hright, AlgebraicGeometry.coprodMk_inr]; rfl⟩
     · rintro ⟨_ | _⟩
-      · change IsOpenImmersion (E0.f (ULift.up WalkingPair.left))
+      · change AlgebraicGeometry.IsOpenImmersion (E0.f (ULift.up WalkingPair.left))
         rw [hleft]
-        exact inferInstanceAs (IsOpenImmersion (coprod.inl : T0 ⟶ T0 ⨿ T0))
-      · change IsOpenImmersion (E0.f (ULift.up WalkingPair.right))
+        exact inferInstanceAs (AlgebraicGeometry.IsOpenImmersion (coprod.inl : T0 ⟶ T0 ⨿ T0))
+      · change AlgebraicGeometry.IsOpenImmersion (E0.f (ULift.up WalkingPair.right))
         rw [hright]
-        exact inferInstanceAs (IsOpenImmersion (coprod.inr : T0 ⟶ T0 ⨿ T0))
+        exact inferInstanceAs (AlgebraicGeometry.IsOpenImmersion (coprod.inr : T0 ⟶ T0 ⨿ T0))
   unfold IsFppfCovering
   rw [Precoverage.mem_comap_iff]
   simpa [E0, doubleBaseCover, PreZeroHypercover.presieve₀_map, schemeBelowInclusion,
     toScheme, Over.forget, Functor.map_comp, doubleBase, BigFppfSite.obj, T0] using
-    Scheme.zariskiPrecoverage_le_fppfPrecoverage (T0 ⨿ T0) hZ
+    AlgebraicGeometry.Scheme.zariskiPrecoverage_le_fppfPrecoverage (T0 ⨿ T0) hZ
 
 /-- The two inclusions of the base into `S ⨿ S`, as a cofan of the site. -/
 noncomputable def doubleBaseCofan :
@@ -260,21 +262,21 @@ end BigFppfOver
 /-! ### Initial objects of the site and the empty covering -/
 
 /-- The empty scheme, regarded as an object of the big fppf site of `S`. -/
-noncomputable def BigFppfOver.initialObj (B : BigFppfSite.{u}) (S : Scheme.{u})
+noncomputable def BigFppfOver.initialObj (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u})
     (hS : B.Contains S) : BigFppfOver B S hS :=
   Over.mk (B.inclusion.preimage (X := B.obj B.contains_empty) (Y := B.obj hS)
-    (Scheme.emptyTo (B.inclusion.obj (B.obj hS))))
+    (AlgebraicGeometry.Scheme.emptyTo (B.inclusion.obj (B.obj hS))))
 
 /-- The empty scheme is an initial object of the big fppf site of `S`. -/
-noncomputable def BigFppfOver.isInitial_initialObj (B : BigFppfSite.{u}) (S : Scheme.{u})
+noncomputable def BigFppfOver.isInitial_initialObj (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u})
     (hS : B.Contains S) : IsInitial (BigFppfOver.initialObj B S hS) :=
-  Over.isInitialOfIsInitialLeft (Y := BigFppfOver.initialObj B S hS)
+  CategoryTheory.Over.isInitialOfIsInitialLeft (Y := BigFppfOver.initialObj B S hS)
     (isInitial_schemeBelow B
-      (by change IsInitial (∅ : Scheme.{u}); exact AlgebraicGeometry.emptyIsInitial))
+      (by change IsInitial (∅ : AlgebraicGeometry.Scheme.{u}); exact AlgebraicGeometry.emptyIsInitial))
 
 namespace BigFppfOver
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- The representable sheaf of `S ⨿ S` is the coproduct of two copies of the representable
 sheaf of `S`, i.e. it is the sheaf `2`.
@@ -321,7 +323,7 @@ noncomputable def isColimit_yoneda_doubleBaseCofan
         intro f g hpb hab'
         have hP : IsInitial (pullback f g) :=
           IsInitial.ofIso initialIsInitial hpb.isoPullback
-        exact ⟨Over.isInitialOfIsInitialLeft (Y := Y) (isInitial_schemeBelow B
+        exact ⟨CategoryTheory.Over.isInitialOfIsInitialLeft (Y := Y) (isInitial_schemeBelow B
           (IsInitial.ofStrict (pullback.lift _ _ hab') hP))⟩
       have hpbLR : IsPullback (initial.to _) (initial.to _)
           (coprod.inl : T0 ⟶ T0 ⨿ T0) coprod.inr :=
@@ -362,7 +364,7 @@ end BigFppfOver
 
 /-! ### Stacks 0F15 -/
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 variable (F G H : Sheaf (BigFppfOver.topology B S hS) (Type u))
 variable (iF : F ⟶ H) (iG : G ⟶ H)
 
@@ -377,8 +379,8 @@ theorem coproductInl_pullback_rep (hc : IsColimit (BinaryCofan.mk iF iG))
     {A : BigFppfOver B S hS} (γ : yoneda.obj A ⟶ H.obj) :
     ∃ (P : BigFppfOver B S hS) (m : P ⟶ A) (f : yoneda.obj P ⟶ F.obj),
       IsPullback f (yoneda.map m) iF.hom γ ∧
-        IsOpenImmersion ((BigFppfOver.toScheme B S hS).map m) ∧
-        IsClosedImmersion ((BigFppfOver.toScheme B S hS).map m) := by
+        AlgebraicGeometry.IsOpenImmersion ((BigFppfOver.toScheme B S hS).map m) ∧
+        AlgebraicGeometry.IsClosedImmersion ((BigFppfOver.toScheme B S hS).map m) := by
   let J := BigFppfOver.topology B S hS
   let T := BigFppfOver.toScheme B S hS
   let _ : J.Subcanonical := bigFppfOver_subcanonical B S hS
@@ -386,7 +388,7 @@ theorem coproductInl_pullback_rep (hc : IsColimit (BinaryCofan.mk iF iG))
     inferInstanceAs (EssentiallySmall.{u} (CostructuredArrow (𝟭 B.Schemes) (B.obj hS)))
   let _ : HasSheafify J (Type u) := hasSheafifyEssentiallySmallSite.{_, _, _, _, u} J _
   let _ : (MorphismProperty.inverseImage
-      (@IsOpenImmersion.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.IsOpenImmersion.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).RespectsIso :=
     MorphismProperty.RespectsIso.inverseImage _ _
   let I := BigFppfOver.terminalObj B S hS
@@ -428,12 +430,12 @@ theorem coproductInl_pullback_rep (hc : IsColimit (BinaryCofan.mk iF iG))
     let _ : PreservesLimitsOfShape WalkingCospan B.inclusion := inferInstance
     let _ : PreservesLimit (cospan inl d) T := inferInstance
     exact hpb₂site.map T
-  have hOpenInl : IsOpenImmersion (T.map inl) := by
-    change IsOpenImmersion inl.left.hom
+  have hOpenInl : AlgebraicGeometry.IsOpenImmersion (T.map inl) := by
+    change AlgebraicGeometry.IsOpenImmersion inl.left.hom
     rw [BigFppfOver.doubleBaseInl_left_hom]
     infer_instance
-  have hClosedInl : IsClosedImmersion (T.map inl) := by
-    change IsClosedImmersion inl.left.hom
+  have hClosedInl : AlgebraicGeometry.IsClosedImmersion (T.map inl) := by
+    change AlgebraicGeometry.IsClosedImmersion inl.left.hom
     rw [BigFppfOver.doubleBaseInl_left_hom]
     exact isClosedImmersion_coprod_inl _ _
   refine ⟨P, m, f.hom, ?_, MorphismProperty.IsStableUnderBaseChange.of_isPullback hpb₂T
@@ -448,11 +450,11 @@ inclusion. -/
 @[stacks 0F15 "open immersion"]
 theorem coproductInl_isOpenImmersion (hc : IsColimit (BinaryCofan.mk iF iG)) :
     (MorphismProperty.presheaf (MorphismProperty.inverseImage
-      (@IsOpenImmersion.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.IsOpenImmersion.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS))) iF.hom := by
   let _ : (BigFppfOver.topology B S hS).Subcanonical := bigFppfOver_subcanonical B S hS
   let _ : (MorphismProperty.inverseImage
-      (@IsOpenImmersion.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.IsOpenImmersion.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).RespectsIso :=
     MorphismProperty.RespectsIso.inverseImage _ _
   refine MorphismProperty.relative.of_exists fun A γ => ?_
@@ -466,14 +468,14 @@ inclusion. -/
 @[stacks 0F15 "closed immersion"]
 theorem coproductInl_isClosedImmersion (hc : IsColimit (BinaryCofan.mk iF iG)) :
     (MorphismProperty.presheaf (MorphismProperty.inverseImage
-      (@IsClosedImmersion.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.IsClosedImmersion.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS))) iF.hom := by
   let _ : MorphismProperty.RespectsIso
-      (@IsClosedImmersion.{u} : MorphismProperty Scheme.{u}) := by
+      (@AlgebraicGeometry.IsClosedImmersion.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}) := by
     apply MorphismProperty.RespectsIso.mk <;>
       intro X Y Z e g hg <;> infer_instance
   let _ : (MorphismProperty.inverseImage
-      (@IsClosedImmersion.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.IsClosedImmersion.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).RespectsIso :=
     MorphismProperty.RespectsIso.inverseImage _ _
   let _ : (BigFppfOver.topology B S hS).Subcanonical := bigFppfOver_subcanonical B S hS
@@ -485,3 +487,4 @@ theorem coproductInl_isClosedImmersion (hc : IsColimit (BinaryCofan.mk iF iG)) :
 end AlgebraicGeometry
 
 end
+end Stacks

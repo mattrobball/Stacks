@@ -41,15 +41,17 @@ the argument of Stacks 0DUQ
   **Stacks 0DUS**.
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 universe u w
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 namespace ChartBaseChange
 
@@ -70,42 +72,42 @@ arbitrary (not necessarily affine) `W`: the fibre product `V ×_{s, U} W`, whose
 are finite locally free when those of `R` are. -/
 theorem exists_relation'_representation_general {V : BigFppfOver B S hS}
     (eR : StacksRepresentableCFG.EquivalenceOver (rel x).val.p
-      (presheafOfCategories (yoneda.obj V ⋙ typeToCat)).p)
+      (CategoryTheory.presheafOfCategories (yoneda.obj V ⋙ typeToCat)).p)
     (s t : V ⟶ U)
     (hs : yoneda.map s = SelfIntersection.relationSourceMap
       (U := ⟨yoneda.obj U, isAlgebraicSpace_yoneda B S hS U⟩)
       (R := ⟨yoneda.obj V, isAlgebraicSpace_yoneda B S hS V⟩)
-      (PresheafOfCategories.sliceElementsEquivalenceOver U) eR)
+      (CategoryTheory.PresheafOfCategories.sliceElementsEquivalenceOver U) eR)
     (ht : yoneda.map t = SelfIntersection.relationTargetMap
       (U := ⟨yoneda.obj U, isAlgebraicSpace_yoneda B S hS U⟩)
       (R := ⟨yoneda.obj V, isAlgebraicSpace_yoneda B S hS V⟩)
-      (PresheafOfCategories.sliceElementsEquivalenceOver U) eR)
+      (CategoryTheory.PresheafOfCategories.sliceElementsEquivalenceOver U) eR)
     (hsF : Stacks.Morphisms.IsFiniteLocallyFree ((BigFppfOver.toScheme B S hS).map s))
     (htF : Stacks.Morphisms.IsFiniteLocallyFree ((BigFppfOver.toScheme B S hS).map t))
     (fU : W ⟶ U)
     (hfU : yoneda.map fU = representingMap B S hS _ _ (yoneda.obj W) (yoneda.obj U)
-      (PresheafOfCategories.sliceElementsEquivalenceOver W)
-      (PresheafOfCategories.sliceElementsEquivalenceOver U) (chartMap h x eK)) :
+      (CategoryTheory.PresheafOfCategories.sliceElementsEquivalenceOver W)
+      (CategoryTheory.PresheafOfCategories.sliceElementsEquivalenceOver U) (chartMap h x eK)) :
     ∃ (V' : BigFppfOver B S hS)
       (eR' : StacksRepresentableCFG.EquivalenceOver (rel' h x eK).val.p
-        (presheafOfCategories (yoneda.obj V' ⋙ typeToCat)).p)
+        (CategoryTheory.presheafOfCategories (yoneda.obj V' ⋙ typeToCat)).p)
       (s' t' : V' ⟶ W) (fV : V' ⟶ V),
       yoneda.map s' = SelfIntersection.relationSourceMap
         (U := ⟨yoneda.obj W, isAlgebraicSpace_yoneda B S hS W⟩)
         (R := ⟨yoneda.obj V', isAlgebraicSpace_yoneda B S hS V'⟩)
-        (PresheafOfCategories.sliceElementsEquivalenceOver W) eR' ∧
+        (CategoryTheory.PresheafOfCategories.sliceElementsEquivalenceOver W) eR' ∧
       yoneda.map t' = SelfIntersection.relationTargetMap
         (U := ⟨yoneda.obj W, isAlgebraicSpace_yoneda B S hS W⟩)
         (R := ⟨yoneda.obj V', isAlgebraicSpace_yoneda B S hS V'⟩)
-        (PresheafOfCategories.sliceElementsEquivalenceOver W) eR' ∧
+        (CategoryTheory.PresheafOfCategories.sliceElementsEquivalenceOver W) eR' ∧
       yoneda.map fV = representingMap B S hS _ _ (yoneda.obj V') (yoneda.obj V) eR' eR
         (relationMap h x eK) ∧
       IsPullback (yoneda.map fV) (yoneda.map s') (yoneda.map s) (yoneda.map fU) ∧
       IsPullback (yoneda.map fV) (yoneda.map t') (yoneda.map t) (yoneda.map fU) ∧
       Stacks.Morphisms.IsFiniteLocallyFree ((BigFppfOver.toScheme B S hS).map s') ∧
       Stacks.Morphisms.IsFiniteLocallyFree ((BigFppfOver.toScheme B S hS).map t') := by
-  let eU := PresheafOfCategories.sliceElementsEquivalenceOver U
-  let eW := PresheafOfCategories.sliceElementsEquivalenceOver W
+  let eU := CategoryTheory.PresheafOfCategories.sliceElementsEquivalenceOver U
+  let eW := CategoryTheory.PresheafOfCategories.sliceElementsEquivalenceOver W
   -- the relation `R'` is represented by an algebraic space (Stacks 04T4 (1))
   obtain ⟨F, hF, ⟨eF⟩⟩ :=
     SelfIntersection.isRepresentableByAlgebraicSpace_relation_of_isAlgebraicStack B S hS
@@ -119,38 +121,38 @@ theorem exists_relation'_representation_general {V : BigFppfOver B S hS}
   rw [← hs, ← hfU] at hpb₀
   have hyP : IsPullback (yoneda.map (pullback.fst s fU)) (yoneda.map (pullback.snd s fU))
       (yoneda.map s) (yoneda.map fU) := (IsPullback.of_hasPullback s fU).map yoneda
-  let i : F ≅ yoneda.obj (pullback s fU) := hpb₀.isoIsPullback _ _ hyP
+  let i : F ≅ yoneda.obj (Limits.pullback s fU) := hpb₀.isoIsPullback _ _ hyP
   let eR' : StacksRepresentableCFG.EquivalenceOver (rel' h x eK).val.p
-      (presheafOfCategories (yoneda.obj (pullback s fU) ⋙ typeToCat)).p :=
-    eF.trans (PresheafOfCategories.equivalenceOverOfIso i)
+      (CategoryTheory.presheafOfCategories (yoneda.obj (Limits.pullback s fU) ⋙ typeToCat)).p :=
+    eF.trans (CategoryTheory.PresheafOfCategories.equivalenceOverOfIso i)
   -- the two squares for the new representation
   have hsq := isPullback_relationSource (U₀ := ⟨yoneda.obj U, isAlgebraicSpace_yoneda B S hS U⟩)
     (U₀' := ⟨yoneda.obj W, isAlgebraicSpace_yoneda B S hS W⟩)
     (R₀ := ⟨yoneda.obj V, isAlgebraicSpace_yoneda B S hS V⟩)
-    (R₀' := ⟨yoneda.obj (pullback s fU), isAlgebraicSpace_yoneda B S hS _⟩) h x eK eU eW eR eR'
+    (R₀' := ⟨yoneda.obj (Limits.pullback s fU), isAlgebraicSpace_yoneda B S hS _⟩) h x eK eU eW eR eR'
   have htq := isPullback_relationTarget (U₀ := ⟨yoneda.obj U, isAlgebraicSpace_yoneda B S hS U⟩)
     (U₀' := ⟨yoneda.obj W, isAlgebraicSpace_yoneda B S hS W⟩)
     (R₀ := ⟨yoneda.obj V, isAlgebraicSpace_yoneda B S hS V⟩)
-    (R₀' := ⟨yoneda.obj (pullback s fU), isAlgebraicSpace_yoneda B S hS _⟩) h x eK eU eW eR eR'
+    (R₀' := ⟨yoneda.obj (Limits.pullback s fU), isAlgebraicSpace_yoneda B S hS _⟩) h x eK eU eW eR eR'
   rw [← hs, ← hfU] at hsq
   rw [← ht, ← hfU] at htq
-  obtain ⟨s', hs'⟩ : ∃ s' : pullback s fU ⟶ W, yoneda.map s' =
+  obtain ⟨s', hs'⟩ : ∃ s' : Limits.pullback s fU ⟶ W, yoneda.map s' =
       SelfIntersection.relationSourceMap
         (U := ⟨yoneda.obj W, isAlgebraicSpace_yoneda B S hS W⟩)
-        (R := ⟨yoneda.obj (pullback s fU), isAlgebraicSpace_yoneda B S hS _⟩) eW eR' :=
+        (R := ⟨yoneda.obj (Limits.pullback s fU), isAlgebraicSpace_yoneda B S hS _⟩) eW eR' :=
     ⟨_, yoneda.map_preimage _⟩
-  obtain ⟨t', ht'⟩ : ∃ t' : pullback s fU ⟶ W, yoneda.map t' =
+  obtain ⟨t', ht'⟩ : ∃ t' : Limits.pullback s fU ⟶ W, yoneda.map t' =
       SelfIntersection.relationTargetMap
         (U := ⟨yoneda.obj W, isAlgebraicSpace_yoneda B S hS W⟩)
-        (R := ⟨yoneda.obj (pullback s fU), isAlgebraicSpace_yoneda B S hS _⟩) eW eR' :=
+        (R := ⟨yoneda.obj (Limits.pullback s fU), isAlgebraicSpace_yoneda B S hS _⟩) eW eR' :=
     ⟨_, yoneda.map_preimage _⟩
-  obtain ⟨fV, hfV⟩ : ∃ fV : pullback s fU ⟶ V, yoneda.map fV =
-      representingMap B S hS _ _ (yoneda.obj (pullback s fU)) (yoneda.obj V) eR' eR
+  obtain ⟨fV, hfV⟩ : ∃ fV : Limits.pullback s fU ⟶ V, yoneda.map fV =
+      representingMap B S hS _ _ (yoneda.obj (Limits.pullback s fU)) (yoneda.obj V) eR' eR
         (relationMap h x eK) :=
     ⟨_, yoneda.map_preimage _⟩
   rw [← hs', ← hfV] at hsq
   rw [← ht', ← hfV] at htq
-  exact ⟨pullback s fU, eR', s', t', fV, hs', ht', hfV, hsq, htq,
+  exact ⟨Limits.pullback s fU, eR', s', t', fV, hs', ht', hfV, hsq, htq,
     isFiniteLocallyFree_of_isPullback (isPullback_toScheme_of_isPullback_yoneda hsq) hsF,
     isFiniteLocallyFree_of_isPullback (isPullback_toScheme_of_isPullback_yoneda htq) htF⟩
 
@@ -184,9 +186,9 @@ theorem exists_isTwoFibreProduct_moduliSpace_of_isEtale_of_isSeparated
       (f' : 𝒳' ⟶
         algebraicSpaceStack.{u, w} B S hS (yoneda.obj M') (isAlgebraicSpace_yoneda B S hS M'))
       (g : M' ⟶ M) (hcomm : f'.hom ≫ (associatedMap B S hS (yoneda.map g)).val = h.hom ≫ f.hom),
-      Etale ((BigFppfOver.toScheme B S hS).map g) ∧
+      AlgebraicGeometry.Etale ((BigFppfOver.toScheme B S hS).map g) ∧
       _root_.AlgebraicGeometry.IsSeparated ((BigFppfOver.toScheme B S hS).map g) ∧
-      Nonempty (Bicategory.IsTwoFibreProduct
+      Nonempty (CategoryTheory.Bicategory.IsTwoFibreProduct
         (ChartBaseChange.moduliSquare h g f.hom f'.hom hcomm)) ∧
       (IsUniformCategoricalModuliSpaceIn B S hS (fun W => Space.IsAffineSpace B S hS W.obj)
           ⟨yoneda.obj M, isAlgebraicSpace_yoneda B S hS M⟩ f.hom ∧
@@ -202,13 +204,13 @@ theorem exists_isTwoFibreProduct_moduliSpace_of_isEtale_of_isSeparated
   have := Ein.isEquivalence
   have hhf := faithful_homFunctor_of_isDM B S hS h hu.1 hauto
   have hAut : ∀ a : 𝒳'.val.val.obj, Function.Surjective (automorphismGroupMap B S hS h a) :=
-    fun a => (Functor.bijective_verticalAutMap 𝒳'.val.val.p 𝒳.val.val.p
-      (CatFiberedInGroupoids.homFunctor h.hom) (CatFiberedInGroupoids.homFunctor_comp_p h.hom)
+    fun a => (CategoryTheory.Functor.bijective_verticalAutMap 𝒳'.val.val.p 𝒳.val.val.p
+      (CategoryTheory.CatFiberedInGroupoids.homFunctor h.hom) (CategoryTheory.CatFiberedInGroupoids.homFunctor_comp_p h.hom)
         a).2
   -- a chart `x : U ⟶ 𝒳` and an affine representing object `V` of `R = U ×_𝒳 U`
   obtain ⟨U, hU, x, hsurj, hflat, hfin, hrfp⟩ := h𝒳
   obtain ⟨V, hV, ⟨eR⟩⟩ := ChartBaseChange.exists_isAffine_representation_rel x hU hfin
-  let eU := PresheafOfCategories.sliceElementsEquivalenceOver U
+  let eU := CategoryTheory.PresheafOfCategories.sliceElementsEquivalenceOver U
   obtain ⟨s, hs⟩ : ∃ s : V ⟶ U, yoneda.map s = SelfIntersection.relationSourceMap
       (U := ⟨yoneda.obj U, isAlgebraicSpace_yoneda B S hS U⟩)
       (R := ⟨yoneda.obj V, isAlgebraicSpace_yoneda B S hS V⟩) eU eR :=
@@ -223,12 +225,12 @@ theorem exists_isTwoFibreProduct_moduliSpace_of_isEtale_of_isSeparated
     ChartBaseChange.exists_etale_isSeparated_chartBaseChange h x he hsep hauto
   let k : schemeStack.{u, w} B S hS W ⟶ (chartBaseChangeSquare h x).pt :=
     Bicategory.InducedBicategory.mkHom (ChartBaseChange.comparison h x eK)
-  have hk : (CatFiberedInGroupoids.homFunctor k.hom).IsEquivalence :=
+  have hk : (CategoryTheory.CatFiberedInGroupoids.homFunctor k.hom).IsEquivalence :=
     eK.toEquivalence.isEquivalence_functor
   obtain ⟨hsurj', hflat', hfin', hrfp'⟩ :=
     chartBaseChange_properties h x k hk hsurj hflat hfin hrfp
   let x' : schemeStack.{u, w} B S hS W ⟶ 𝒳' := k ≫ (chartBaseChangeSquare h x).fst
-  let eW := PresheafOfCategories.sliceElementsEquivalenceOver W
+  let eW := CategoryTheory.PresheafOfCategories.sliceElementsEquivalenceOver W
   -- `R' = W ×_{𝒳'} W` is represented by `V' = V ×_{s, U} W`
   obtain ⟨V', eR', s', t', fV, hs', ht', hfV, hsq, htq, hs'F, ht'F⟩ :=
     ChartBaseChange.exists_relation'_representation_general h x eK eR s t hs ht
@@ -236,10 +238,10 @@ theorem exists_isTwoFibreProduct_moduliSpace_of_isEtale_of_isSeparated
   obtain ⟨c', hG', hc'⟩ := WellNighAffineChart.exists_composition_transport _ _
     (WellNighAffineChart.relCompositionLaw x' eR')
     (WellNighAffineChart.relCompositionLaw_pointwise x' eR') s' t' hs' ht'
-  have hset : (schemeStack.{u, w} B S hS U).val.val.p.IsFiberedInSetoids :=
+  have hset : (CategoryTheory.Functor.IsFiberedInSetoids (schemeStack.{u, w} B S hS U).val.val.p) :=
     SelfIntersection.isFiberedInSetoids_source
       (U := ⟨yoneda.obj U, isAlgebraicSpace_yoneda B S hS U⟩) eU
-  have hset' : (schemeStack.{u, w} B S hS W).val.val.p.IsFiberedInSetoids :=
+  have hset' : (CategoryTheory.Functor.IsFiberedInSetoids (schemeStack.{u, w} B S hS W).val.val.p) :=
     SelfIntersection.isFiberedInSetoids_source
       (U := ⟨yoneda.obj W, isAlgebraicSpace_yoneda B S hS W⟩) eW
   -- the morphism of groupoid schemes `(W, R', s', t', c') ⟶ (U, R, s, t, c)`
@@ -274,7 +276,7 @@ theorem exists_isTwoFibreProduct_moduliSpace_of_isEtale_of_isSeparated
     Space.representedGroupoidSchemeHom s t K.c K.pointwise s' t' c' hG' fU fV hsV htV hc
   have : Stacks.Morphisms.IsFiniteLocallyFree G'.source.left := hs'F
   have : Stacks.Morphisms.IsFiniteLocallyFree G'.target.left := ht'F
-  have : Etale F.mapObjects.left := hfUet
+  have : AlgebraicGeometry.Etale F.mapObjects.left := hfUet
   have : _root_.AlgebraicGeometry.IsSeparated F.mapObjects.left := hfUsep
   -- the source, target and stabilizer conditions of Stacks 0DT9
   have hsource : IsPullback F.mapArrows.left G'.source.left
@@ -312,7 +314,7 @@ theorem exists_isTwoFibreProduct_moduliSpace_of_isEtale_of_isSeparated
       (congrArg (r ≫ ·) ((Space.siteToOver B hS).map_comp _ _)).trans
         (hr.trans (congrArg (r ≫ ·) ((Space.siteToOver B hS).map_comp _ _)).symm)
     exact Space.comp_eq_of_forall_site B hS (fV ≫ t) (fV ≫ s) t' s' hstabsite r hr'
-  have hsrc : ∀ {T : Scheme.{u}} (r : T ⟶ G'.arrows.left),
+  have hsrc : ∀ {T : AlgebraicGeometry.Scheme.{u}} (r : T ⟶ G'.arrows.left),
       (r ≫ F.mapArrows.left) ≫ K.groupoidScheme.source.left =
         (r ≫ F.mapArrows.left) ≫ K.groupoidScheme.target.left →
       r ≫ G'.source.left = r ≫ G'.target.left := by
@@ -325,7 +327,7 @@ theorem exists_isTwoFibreProduct_moduliSpace_of_isEtale_of_isSeparated
   let I := {Q : G'.objects.left.affineOpens // Stacks.Groupoids.IsInvariantOpen G' Q.val}
   let Q : I → G'.objects.left.Opens := fun i => i.val.val
   have hQ : ∀ i, Stacks.Groupoids.IsInvariantOpen G' (Q i) := fun i => i.property
-  have hQa : ∀ i, IsAffineOpen (Q i) := fun i => i.val.property
+  have hQa : ∀ i, AlgebraicGeometry.IsAffineOpen (Q i) := fun i => i.val.property
   have hcov : ∀ w, ∃ i, w ∈ Q i := fun w => by
     obtain ⟨Q₀, hQ₀, hQ₀a, hw⟩ :=
       GroupoidScheme.exists_isInvariantOpen_isAffineOpen_mem_of_etale G' F.mapObjects.left w
@@ -358,7 +360,7 @@ theorem exists_isTwoFibreProduct_moduliSpace_of_isEtale_of_isSeparated
       ((BigFppfOver.toScheme B S hS).map K.quotientMap) ((BigFppfOver.toScheme B S hS).map gM) :=
     ChartBaseChange.isPullback_of_eq hpbS.flip rfl hq'S K.toScheme_map_quotientMap hgM
   have hH2 := ChartBaseChange.isPullback_yoneda_of_isPullback_toScheme hpb'
-  have hgEt : Etale ((BigFppfOver.toScheme B S hS).map gM) :=
+  have hgEt : AlgebraicGeometry.Etale ((BigFppfOver.toScheme B S hS).map gM) :=
     etale_toBase G' Q hQ hQa F hsource htarget hsrc
   have hgSep : _root_.AlgebraicGeometry.IsSeparated ((BigFppfOver.toScheme B S hS).map gM) :=
     isSeparated_toBase G' Q hQ hQa F hsource htarget hsrc hcov
@@ -398,3 +400,4 @@ end Main
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

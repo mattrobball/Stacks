@@ -40,6 +40,7 @@ the resulting double sum is symmetric in the two exponents, which is the vanishi
 
 @[expose] public section
 
+namespace Stacks
 open CategoryTheory
 
 universe u v
@@ -452,3 +453,4 @@ public theorem isFiniteLength_homology_and_periodicLength_powers_eq_zero_of_nilp
     exact powerKer_quotient_length_ne_top φ n hnil hbase (n - i) i (Nat.sub_add_cancel hi)
 
 end AlgebraicGeometry
+end Stacks

@@ -53,7 +53,7 @@ of the relative Mayer--Vietoris sequence of Stacks 01EC, and computes its maps o
 @[expose] public noncomputable section
 
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits Opposite TopologicalSpace
-open RingedSpaceModuleAdjunction
+open _root_.Stacks.RingedSpaceModuleAdjunction
 
 universe u
 

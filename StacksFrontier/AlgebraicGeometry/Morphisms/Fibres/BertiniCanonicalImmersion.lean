@@ -80,7 +80,7 @@ theorem iSup_nonvanishingOpen_eq_top_of_generates (hgen : D.Generates) :
 system of the standing situation, whose image generates `L`. It is
 `Stacks.AlgebraicGeometry.ProjectiveSpaceGeneratingSections.morphismOfGeneratingSections`, which
 involves no choice of basis. -/
-def canonicalMorphism (hgen : D.Generates) : D.X ⟶ projectiveSpaceOfModule D.k D.V :=
+def canonicalMorphism (hgen : D.Generates) : D.X ⟶ AlgebraicGeometry.projectiveSpaceOfModule D.k D.V :=
   morphismOfGeneratingSections D.k D.V D.L D.linearSections
     (D.iSup_nonvanishingOpen_eq_top_of_generates hgen)
 
@@ -89,7 +89,7 @@ morphism followed by the coordinate isomorphism `𝐏(V) ≅ ℙⁿ_k` of a basi
 `ℙⁿ_k` of [Stacks, Tag 01ND] for the sections of that basis. -/
 theorem canonicalMorphism_comp_basisProjectiveSpaceOfModuleIso (hgen : D.Generates) {n : ℕ}
     (b : Module.Basis (Fin (n + 1)) D.k D.V) :
-    D.canonicalMorphism hgen ≫ (basisProjectiveSpaceOfModuleIso b).hom.left =
+    D.canonicalMorphism hgen ≫ (AlgebraicGeometry.basisProjectiveSpaceOfModuleIso b).hom.left =
       Stacks.ProjectiveFromSections.toProjectiveSpaceOver (fun i => D.sectionOf (b i))
         (D.generatesBy_basis hgen b) D.toBase :=
   morphismOfGeneratingSections_comp_basisProjectiveSpaceOfModuleIso b D.linearSections
@@ -103,10 +103,10 @@ theorem isImmersive_iff_isImmersion_canonicalMorphism (hgen : D.Generates) {n : 
     D.IsImmersive b (D.generatesBy_basis hgen b) ↔ IsImmersion (D.canonicalMorphism hgen) := by
   rw [D.isImmersive_iff_isImmersion_toProjectiveSpaceOver,
     ← D.canonicalMorphism_comp_basisProjectiveSpaceOfModuleIso hgen b]
-  have : IsIso (basisProjectiveSpaceOfModuleIso b).hom.left :=
-    ((Over.forget _).mapIso (basisProjectiveSpaceOfModuleIso b)).isIso_hom
-  have : IsOpenImmersion (basisProjectiveSpaceOfModuleIso b).hom.left := IsOpenImmersion.of_isIso _
-  have hi : IsImmersion (basisProjectiveSpaceOfModuleIso b).hom.left := inferInstance
+  have : IsIso (AlgebraicGeometry.basisProjectiveSpaceOfModuleIso b).hom.left :=
+    ((Over.forget _).mapIso (AlgebraicGeometry.basisProjectiveSpaceOfModuleIso b)).isIso_hom
+  have : IsOpenImmersion (AlgebraicGeometry.basisProjectiveSpaceOfModuleIso b).hom.left := IsOpenImmersion.of_isIso _
+  have hi : IsImmersion (AlgebraicGeometry.basisProjectiveSpaceOfModuleIso b).hom.left := inferInstance
   exact @IsImmersion.comp_iff _ _ _ _ _ hi
 
 /-- **[Stacks, Tag 0FD6].** In the standing situation of [Stacks, Tag 0G47] — a field `k`, a

@@ -179,9 +179,10 @@ operator, hence in the image of `Eᵛ ⊗ V`, exactly when `V` is finite-dimensi
 * [Stacks Project, Tag 0B2W](https://stacks.math.columbia.edu/tag/0B2W)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open AlgebraicGeometry CategoryTheory TensorProduct TopologicalSpace
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.TensorProduct _root_.TopologicalSpace
 open Stacks.AlgebraicGeometry.ProjShared Stacks.AlgebraicGeometry.ProjTwistChain
 
 namespace AlgebraicGeometry.ProjectiveSpaceOfModule
@@ -201,7 +202,7 @@ This is the generic form of
 `AlgebraicGeometry.ProjectiveSpaceOfModule.mem_endProjection_iff`. -/
 private theorem mem_mapHom_iff (ψ : 𝒜 →+*ᵍ ℬ) (y : (mapDomain 𝒜 ℬ ψ).toScheme) {d : ℕ}
     (hd : 0 < d) {x : A} (hx : x ∈ 𝒜 d) :
-    x ∈ ((mapHom 𝒜 ℬ ψ).base y).asHomogeneousIdeal ↔ ψ x ∈ (y.val : Proj ℬ).asHomogeneousIdeal := by
+    x ∈ ((mapHom 𝒜 ℬ ψ).base y).asHomogeneousIdeal ↔ ψ x ∈ (y.val : AlgebraicGeometry.Proj ℬ).asHomogeneousIdeal := by
   have h := congrArg (y ∈ ·) (mapHom_preimage_basicOpen 𝒜 ℬ ψ x d hx hd)
   simp only [Scheme.Hom.mem_preimage, Proj.mem_basicOpen, eq_iff_iff] at h
   exact not_iff_not.mp h
@@ -692,3 +693,4 @@ public def universalFamilySpaceIso :
 end AlgebraicGeometry.ProjectiveSpaceOfModule
 
 end
+end Stacks

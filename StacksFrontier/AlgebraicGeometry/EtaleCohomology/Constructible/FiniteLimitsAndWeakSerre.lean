@@ -47,15 +47,17 @@ statement names: instance search does not find it in the quantified form the pre
 * [Stacks Project, Tag 0754](https://stacks.math.columbia.edu/tag/0754)
 -/
 
+namespace Stacks
 attribute [local instance high]
   CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
   CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 universe v u w r
 
@@ -97,10 +99,10 @@ public theorem isConstructibleSetSheaf_limit_colimit_and_isWeakSerreClass_abelia
         (∀ i, IsConstructibleSetSheaf B X (F.obj i)) →
           IsConstructibleSetSheaf B X (limit F) ∧
             IsConstructibleSetSheaf B X (colimit F)) ∧
-      ObjectProperty.IsWeakSerreClass
+      CategoryTheory.ObjectProperty.IsWeakSerreClass
         (fun F : Sheaf (SmallEtale.topology B X.obj X.property) AddCommGrpCat.{u + 1} =>
           IsConstructibleAbelianSheaf B X F) ∧
-      ObjectProperty.IsWeakSerreClass
+      CategoryTheory.ObjectProperty.IsWeakSerreClass
         (fun F : Sheaf (SmallEtale.topology B X.obj X.property)
           (ModuleCat.{max (u + 1) w} Λ) => IsConstructibleModuleSheaf B X Λ F) :=
   haveI := SmallEtale.isRightAdjoint_smallEtalePushforward_addCommGrpCat.{u, 0} B
@@ -112,3 +114,4 @@ public theorem isConstructibleSetSheaf_limit_colimit_and_isWeakSerreClass_abelia
 end AlgebraicGeometry
 
 end
+end Stacks

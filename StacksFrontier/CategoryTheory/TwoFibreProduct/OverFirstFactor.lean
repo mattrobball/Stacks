@@ -32,9 +32,10 @@ inverting the comparison isomorphism of an object is an equivalence
 * [Stacks Project, Tag 02XA](https://stacks.math.columbia.edu/tag/02XA)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 namespace CategoryTheory.TwoFibreProductOver
 
@@ -138,8 +139,8 @@ lemma precomposeFst_comp_structureFunctor :
 
 /-- `CategoryTheory.TwoFibreProductOver.isEquivalence_precomposeSnd` with the first factor
 exchanged and the comparison equivalence given as an explicit argument. -/
-private theorem isEquivalence_precomposeSnd_swapped (hpT' : pT'.IsFiberedInGroupoids)
-    (hpT : pT.IsFiberedInGroupoids) (hp𝒜 : p𝒜.IsFiberedInGroupoids) (hte : t.IsEquivalence)
+private theorem isEquivalence_precomposeSnd_swapped (hpT' : (Functor.IsFiberedInGroupoids pT'))
+    (hpT : (Functor.IsFiberedInGroupoids pT)) (hp𝒜 : (Functor.IsFiberedInGroupoids p𝒜)) (hte : t.IsEquivalence)
     (hGl : Gl ⋙ pℬ = pT) :
     (precomposeSnd (pT := p𝒜) (pℬ := pℬ) Fl Gl t ht).IsEquivalence := by
   have _ := hte
@@ -150,8 +151,8 @@ private theorem isEquivalence_precomposeSnd_swapped (hpT' : pT'.IsFiberedInGroup
 equivalence.** The hypotheses are those of
 `CategoryTheory.TwoFibreProductOver.isEquivalence_precomposeSnd` with the two factors exchanged;
 `hGl` says that the leg out of the factor being replaced is a 1-morphism over `𝒞`. -/
-theorem isEquivalence_precomposeFst (hp𝒜 : p𝒜.IsFiberedInGroupoids)
-    (hpT' : pT'.IsFiberedInGroupoids) (hpT : pT.IsFiberedInGroupoids) (hte : t.IsEquivalence)
+theorem isEquivalence_precomposeFst (hp𝒜 : (Functor.IsFiberedInGroupoids p𝒜))
+    (hpT' : (Functor.IsFiberedInGroupoids pT')) (hpT : (Functor.IsFiberedInGroupoids pT)) (hte : t.IsEquivalence)
     (hGl : Gl ⋙ pℬ = pT) : (precomposeFst pT' pT p𝒜 pℬ Gl Fl t ht).IsEquivalence := by
   have := isEquivalence_precomposeSnd_swapped pT' pT p𝒜 pℬ Gl Fl t ht hpT' hpT hp𝒜 hte hGl
   exact inferInstanceAs ((swap pT' p𝒜 pℬ (t ⋙ Gl) Fl ⋙
@@ -160,8 +161,8 @@ theorem isEquivalence_precomposeFst (hp𝒜 : p𝒜.IsFiberedInGroupoids)
 /-- Changing the second factor of a 2-fibre product over `𝒞` along an equivalence over `𝒞` is an
 equivalence: `CategoryTheory.TwoFibreProductOver.isEquivalence_precomposeSnd`, with the hypothesis
 that the comparison 1-morphism is an equivalence supplied as an explicit argument. -/
-theorem isEquivalence_precomposeSnd' (hpT' : pT'.IsFiberedInGroupoids)
-    (hpT : pT.IsFiberedInGroupoids) (hp𝒜 : p𝒜.IsFiberedInGroupoids) (hte : t.IsEquivalence)
+theorem isEquivalence_precomposeSnd' (hpT' : (Functor.IsFiberedInGroupoids pT'))
+    (hpT : (Functor.IsFiberedInGroupoids pT)) (hp𝒜 : (Functor.IsFiberedInGroupoids p𝒜)) (hte : t.IsEquivalence)
     (hGl : Gl ⋙ pℬ = pT) :
     (precomposeSnd (pT := p𝒜) (pℬ := pℬ) Fl Gl t ht).IsEquivalence := by
   exact isEquivalence_precomposeSnd_swapped pT' pT p𝒜 pℬ Gl Fl t ht hpT' hpT hp𝒜 hte hGl
@@ -171,3 +172,4 @@ end PrecomposeFst
 end CategoryTheory.TwoFibreProductOver
 
 end
+end Stacks

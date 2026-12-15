@@ -49,7 +49,7 @@ attribute [local instance] SheafOfModules.monoidalCategorySheafTensor
   SheafOfModules.symmetricCategorySheafTensor SheafOfModules.monoidalPreadditiveSheafTensor
   CochainComplex.symmetricCategory
 
-variable {X : RingedSite.{c, u, u}} {Y : RingedSite.{c', u, u}}
+variable {X : AlgebraicGeometry.RingedSite.{c, u, u}} {Y : AlgebraicGeometry.RingedSite.{c', u, u}}
   [X.J.HasSheafCompose (forget RingCat.{u})] [Y.J.HasSheafCompose (forget RingCat.{u})]
   [X.J.HasSheafCompose (forget₂ CommRingCat.{u} RingCat.{u})]
   [Y.J.HasSheafCompose (forget₂ CommRingCat.{u} RingCat.{u})]
@@ -58,7 +58,7 @@ variable {X : RingedSite.{c, u, u}} {Y : RingedSite.{c', u, u}}
   [HasSheafify X.J AddCommGrpCat.{u}] [X.J.WEqualsLocallyBijective AddCommGrpCat.{u}]
   [HasSheafify Y.J AddCommGrpCat.{u}] [Y.J.WEqualsLocallyBijective AddCommGrpCat.{u}]
   [HasSheafify X.J (Type u)] [HasSheafify Y.J (Type u)]
-  (f : RingedToposHom X Y)
+  (f : AlgebraicGeometry.RingedToposHom X Y)
 
 section Complexes
 
@@ -109,7 +109,7 @@ theorem pullbackTensorComplexμ_braiding
       (β_ (((pullbackModulesTensor f).mapHomologicalComplex _).obj K)
           (((pullbackModulesTensor f).mapHomologicalComplex _).obj L)).hom ≫
         (pullbackTensorComplexμ f L K).hom :=
-  Functor.mapHomologicalComplex_koszulBraiding_of_ι (pullbackModulesTensor f)
+  CategoryTheory.Functor.mapHomologicalComplex_koszulBraiding_of_ι (pullbackModulesTensor f)
     (pullbackTensorμ f) (pullbackTensorμ_braiding f)
     (fun K L ↦ (pullbackTensorComplexμ f K L).hom)
     (fun K L p q n h ↦ ι_pullbackTensorComplexμ_hom f K L p q n h) K L

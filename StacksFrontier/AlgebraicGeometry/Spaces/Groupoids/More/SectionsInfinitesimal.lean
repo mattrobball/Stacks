@@ -151,15 +151,17 @@ existence of a unique element of `Γ₀` with a prescribed difference from a giv
 -/
 
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (C : BigFppfSite.{u}) (S : Scheme.{u}) (hS : C.Contains S)
+variable (C : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : C.Contains S)
 
 /-- The inclusion of a closed subspace of an algebraic space is a monomorphism. -/
 theorem mono_subspaceInclusion {X : AlgebraicSpaces C S hS} (Z : ClosedSubspaces C S hS X.obj) :
@@ -210,10 +212,11 @@ theorem isPullback_subspaceInclusion_preimage {X X' : AlgebraicSpaces C S hS} (�
 end AlgebraicGeometry.Space
 
 namespace AlgebraicGeometry.GroupoidInAlgebraicSpaces
+open scoped _root_.AlgebraicGeometry
 
 open AlgebraicGeometry.Space
 
-variable {C : BigFppfSite.{u}} {S : Scheme.{u}} {hS : C.Contains S}
+variable {C : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : C.Contains S}
   {Bas : AlgebraicSpaces C S hS} (G : GroupoidInAlgebraicSpaces C S hS Bas)
   (U₀ : ClosedSubspaces C S hS G.objects.obj)
 
@@ -514,7 +517,7 @@ abbrev InfinitesimalSectionsHom :=
 /-- **The acting sheaf of [Stacks Project, Tag 061C] in the groupoid situation:**
 `SheafHom_{𝒪_{U₀}}(e₀^*Ω_{R₀/U₀}, 𝒞_{U₀/U})`, the internal Hom of the two modules whose global
 morphisms are `InfinitesimalSectionsHom`. -/
-def infinitesimalSectionsActionSheaf : Modules C S hS U₀.val.toFunctor U₀.property.1 :=
+def infinitesimalSectionsActionSheaf : Space.Modules C S hS U₀.val.toFunctor U₀.property.1 :=
   liftActionSheaf C S hS U₀ (preimageProjection C S hS G.source U₀) (restrictedUnit G U₀)
 
 /-- **The sheaf of lifts of [Stacks Project, Tag 0CK7] in the groupoid situation:** on an étale
@@ -584,7 +587,7 @@ one element of `Γ₀`. -/
 theorem existsUnique_infinitesimalSection_of_mem_liftSheaf
     (U₁ : Space.SmallEtale C S hS G.objects.obj)
     (hsurj : (MorphismProperty.presheaf (MorphismProperty.inverseImage
-      (@AlgebraicGeometry.Surjective.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.Surjective.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme C S hS))) U₁.obj.hom)
     (α : yoneda.obj ((Space.SmallEtale.toOver C S hS G.objects.obj).obj U₁) ⟶ G.arrows.obj)
     (hα : yonedaEquiv α ∈ (infinitesimalSectionsLiftSheaf G U₀).obj (op U₁))
@@ -767,3 +770,4 @@ end InfinitesimalSectionDifference
 end AlgebraicGeometry.GroupoidInAlgebraicSpaces
 
 end
+end Stacks

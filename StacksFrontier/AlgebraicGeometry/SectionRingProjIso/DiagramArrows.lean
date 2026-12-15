@@ -150,18 +150,18 @@ theorem nonnegToIntegerTwistAlgebraSheafHom_eq_inclusion {A : Type u} {σ : Type
 is `⨁_{m ≥ 0} 𝓛^{⊗ m} ⊆ ⨁_{m ∈ ℤ} 𝓛^{⊗ m}`. -/
 theorem algebraPullback_map_comp_algebraPullbackTwistIsoLaurent_hom :
     (algebraPullback (projHomOfIsAmple L hL)).map
-        (nonnegToIntegerTwistAlgebraSheafHom (grading L)) ≫
+        (nonnegToIntegerTwistAlgebraSheafHom (AmpleFiniteAvoidance.grading L)) ≫
         (algebraPullbackTwistIsoLaurent L hL).hom =
       (algebraPullbackNonnegTwistIsoNonnegLaurent L hL).hom ≫
         nonnegLaurentToLaurentAlgebraSheafHom L := by
   refine (congrArg (fun a => (algebraPullback (projHomOfIsAmple L hL)).map a ≫
       (algebraPullbackTwistIsoLaurent L hL).hom)
-      (nonnegToIntegerTwistAlgebraSheafHom_eq_inclusion (grading L))).trans ?_
+      (nonnegToIntegerTwistAlgebraSheafHom_eq_inclusion (AmpleFiniteAvoidance.grading L))).trans ?_
   unfold algebraPullbackNonnegTwistIsoNonnegLaurent pbNonnegTwistAlgebraSheafIsoNonnegLaurent
     algebraPullbackTwistIsoLaurent pbTwistAlgebraSheafIsoLaurent
     nonnegLaurentToLaurentAlgebraSheafHom
   exact Stacks.GradedRealizationPullback.algebraPullback_map_inclusion_comp_hom
-    (projHomOfIsAmple L hL) (integerTwistAlgebra (grading L)) (heq_twistMul_comm (grading L))
+    (projHomOfIsAmple L hL) (integerTwistAlgebra (AmpleFiniteAvoidance.grading L)) (heq_twistMul_comm (AmpleFiniteAvoidance.grading L))
     (laurent L) _ (gradedTwistUnitalComparison L hL)
     (hψ := isIso_gradedTwistUnitalComparison_app L hL)
 
@@ -174,7 +174,7 @@ def laurentToNonnegLaurentRelativeSpec :
     laurentRelativeSpecOver L hL ⟶ nonnegLaurentRelativeSpecOver L hL :=
   haveI := isQuasicoherent_laurentAlgebraSheaf L hL
   haveI := isQuasicoherent_nonnegLaurentAlgebraSheaf L hL
-  relativeSpecMapOfAlgebraHom (nonnegLaurentAlgebraSheaf L) (laurentAlgebraSheaf L)
+  AlgebraicGeometry.relativeSpecMapOfAlgebraHom (nonnegLaurentAlgebraSheaf L) (laurentAlgebraSheaf L)
     (nonnegLaurentToLaurentAlgebraSheafHom L)
 
 /-- The base change along `r` of the top arrow of [Stacks, Tag 0EKG], read through the
@@ -186,25 +186,25 @@ theorem relativeSpecOverIso_inv_comp_baseChange :
     haveI := isQuasicoherent_nonnegLaurentAlgebraSheaf L hL
     (relativeSpecOverIso (algebraPullbackTwistIsoLaurent L hL)).inv ≫
         (relativeSpecBaseChangeIso (projHomOfIsAmple L hL)
-          (integerTwistAlgebraSheaf (grading L))).inv ≫
+          (integerTwistAlgebraSheaf (AmpleFiniteAvoidance.grading L))).inv ≫
         (Over.pullback (projHomOfIsAmple L hL)).map
-          (puncturedToConeRelativeSpecTwistAlgebra (grading L)) =
-      relativeSpecMapOfAlgebraHom (nonnegLaurentAlgebraSheaf L) (laurentAlgebraSheaf L)
+          (puncturedToConeRelativeSpecTwistAlgebra (AmpleFiniteAvoidance.grading L)) =
+      AlgebraicGeometry.relativeSpecMapOfAlgebraHom (nonnegLaurentAlgebraSheaf L) (laurentAlgebraSheaf L)
           (nonnegLaurentToLaurentAlgebraSheafHom L) ≫
         (relativeSpecOverIso (algebraPullbackNonnegTwistIsoNonnegLaurent L hL)).inv ≫
         (relativeSpecBaseChangeIso (projHomOfIsAmple L hL)
-          (nonnegTwistAlgebraSheaf (grading L))).inv := by
+          (nonnegTwistAlgebraSheaf (AmpleFiniteAvoidance.grading L))).inv := by
   have := isQuasicoherent_laurentAlgebraSheaf L hL
   have := isQuasicoherent_nonnegLaurentAlgebraSheaf L hL
-  have : IsAffineHom (Over.mk (relativeSpecToBase (nonnegTwistAlgebraSheaf (grading L)))).hom :=
+  have : IsAffineHom (Over.mk (relativeSpecToBase (nonnegTwistAlgebraSheaf (AmpleFiniteAvoidance.grading L)))).hom :=
     isAffineHom_relativeSpecToBase _
   have : IsAffineHom ((Over.pullback (projHomOfIsAmple L hL)).obj
-      (Over.mk (relativeSpecToBase (nonnegTwistAlgebraSheaf (grading L))))).hom :=
+      (Over.mk (relativeSpecToBase (nonnegTwistAlgebraSheaf (AmpleFiniteAvoidance.grading L))))).hom :=
     isAffineHom_overPullback_hom _ _
   have hiso := isIso_baseChangeAlgebraHom (projHomOfIsAmple L hL)
-    (Over.mk (relativeSpecToBase (nonnegTwistAlgebraSheaf (grading L))))
+    (Over.mk (relativeSpecToBase (nonnegTwistAlgebraSheaf (AmpleFiniteAvoidance.grading L))))
   have hepi : Epi (baseChangeAlgebraHom (projHomOfIsAmple L hL)
-      (Over.mk (relativeSpecToBase (nonnegTwistAlgebraSheaf (grading L))))) :=
+      (Over.mk (relativeSpecToBase (nonnegTwistAlgebraSheaf (AmpleFiniteAvoidance.grading L))))) :=
     @IsIso.epi_of_iso _ _ _ _ _ hiso
   refine eq_of_pushforwardAlgebraMap_eq ?_
   refine hepi.left_cancellation _ _ ?_
@@ -212,11 +212,11 @@ theorem relativeSpecOverIso_inv_comp_baseChange :
     pushforwardAlgebraMap_comp]
   simp only [Category.assoc]
   rw [← Category.assoc (baseChangeAlgebraHom _ _), ← baseChangeAlgebraHom_naturality,
-    puncturedToConeRelativeSpecTwistAlgebra, pushforwardAlgebraMap_relativeSpecMapOfAlgebraHom,
+    puncturedToConeRelativeSpecTwistAlgebra, AlgebraicGeometry.pushforwardAlgebraMap_relativeSpecMapOfAlgebraHom,
     pushforwardAlgebraMap_relativeSpecBaseChangeIso_inv,
     pushforwardAlgebraMap_relativeSpecBaseChangeIso_inv,
     pushforwardAlgebraMap_relativeSpecOverIso_inv, pushforwardAlgebraMap_relativeSpecOverIso_inv,
-    pushforwardAlgebraMap_relativeSpecMapOfAlgebraHom]
+    AlgebraicGeometry.pushforwardAlgebraMap_relativeSpecMapOfAlgebraHom]
   simp only [Category.assoc, Iso.inv_hom_id_assoc]
   rw [← Category.assoc (baseChangeAlgebraHom _ _) (pullbackAlgebraIso _ _).hom,
     baseChangeAlgebraHom_comp_pullbackAlgebraIso_hom,
@@ -234,12 +234,12 @@ change of the open immersion `U ⟶ L` along `r` is the morphism induced by the 
 algebras, under `puncturedConeBaseChangeIsoLaurent` and `coneBaseChangeIsoNonnegLaurent`. -/
 theorem puncturedConeBaseChangeIsoLaurent_inv_comp :
     (puncturedConeBaseChangeIsoLaurent L hL).inv ≫
-        (Over.pullback (projHomOfIsAmple L hL)).map (openUInLOver (grading L)) =
+        (Over.pullback (projHomOfIsAmple L hL)).map (openUInLOver (AmpleFiniteAvoidance.grading L)) =
       laurentToNonnegLaurentRelativeSpec L hL ≫ (coneBaseChangeIsoNonnegLaurent L hL).inv := by
   have := isQuasicoherent_laurentAlgebraSheaf L hL
   have := isQuasicoherent_nonnegLaurentAlgebraSheaf L hL
   have h1 := congrArg (Over.pullback (projHomOfIsAmple L hL)).map
-    (puncturedToConeRelativeSpecTwistAlgebra_comp (grading L))
+    (puncturedToConeRelativeSpecTwistAlgebra_comp (AmpleFiniteAvoidance.grading L))
   have aux := relativeSpecOverIso_inv_comp_baseChange L hL
   refine (Category.assoc _ _ _).trans ((Category.assoc _ _ _).trans ?_)
   refine (congrArg (_ ≫ _ ≫ ·) ((Functor.map_comp _ _ _).symm.trans
@@ -256,9 +256,9 @@ variable {R : CommRingCat.{u}} (f : X ⟶ Spec R) [IsProper f]
 /-- The open immersion `U ⟶ L` of the punctured cone in the cone, as a morphism over `P` through
 the identification `P = Proj A`. -/
 def openUInLOverOfIsProper :
-    Over.mk ((openUInL (grading L)).ι ≫ pi (grading L) ≫ (projIsoOfIsProper L hL f).inv) ⟶
-      Over.mk (pi (grading L) ≫ (projIsoOfIsProper L hL f).inv) :=
-  Over.homMk (openUInL (grading L)).ι rfl
+    Over.mk ((openUInL (AmpleFiniteAvoidance.grading L)).ι ≫ AlgebraicGeometry.ProjAndSpecTruncation.pi (AmpleFiniteAvoidance.grading L) ≫ (projIsoOfIsProper L hL f).inv) ⟶
+      Over.mk (AlgebraicGeometry.ProjAndSpecTruncation.pi (AmpleFiniteAvoidance.grading L) ≫ (projIsoOfIsProper L hL f).inv) :=
+  Over.homMk (openUInL (AmpleFiniteAvoidance.grading L)).ι rfl
 
 /-- **The top square of [Stacks, Tag 0EKI]**: for `P` proper, the open immersion `U ⟶ L`, read
 over `P` through `P = Proj A`, is the morphism `Spec_P(⨁_{m ∈ ℤ} 𝓛^{⊗ m}) ⟶
@@ -269,8 +269,8 @@ theorem puncturedConeIsoLaurentOfIsProper_inv_comp :
       laurentToNonnegLaurentRelativeSpec L hL ≫ (coneIsoNonnegLaurentOfIsProper L hL f).inv := by
   have := isIso_projHomOfIsAmple_of_isProper L hL f
   have hnat := Stacks.AlgebraicGeometry.OverBaseChange.overPullbackIsoOfIsIso_hom_comp
-    ((openUInL (grading L)).ι ≫ pi (grading L)) (pi (grading L)) (projHomOfIsAmple L hL)
-    (openUInLOver (grading L))
+    ((openUInL (AmpleFiniteAvoidance.grading L)).ι ≫ AlgebraicGeometry.ProjAndSpecTruncation.pi (AmpleFiniteAvoidance.grading L)) (AlgebraicGeometry.ProjAndSpecTruncation.pi (AmpleFiniteAvoidance.grading L)) (projHomOfIsAmple L hL)
+    (openUInLOver (AmpleFiniteAvoidance.grading L))
   refine (Category.assoc _ _ _).trans ?_
   refine (congrArg (_ ≫ ·) hnat).trans ?_
   refine (Category.assoc _ _ _).symm.trans ?_
@@ -281,16 +281,16 @@ theorem puncturedConeIsoLaurentOfIsProper_inv_comp :
 `σ : L ⟶ X` is the identification of `Spec_P(⨁_{m ∈ ℤ} 𝓛^{⊗ m})` with `U` followed by `U ⊆ X`. -/
 theorem laurentToNonnegLaurentRelativeSpec_left_comp_toSpecA :
     (laurentToNonnegLaurentRelativeSpec L hL).left ≫
-        (coneIsoNonnegLaurentOfIsProper L hL f).inv.left ≫ toSpecA (grading L) =
+        (coneIsoNonnegLaurentOfIsProper L hL f).inv.left ≫ toSpecA (AmpleFiniteAvoidance.grading L) =
       ((puncturedConeIsoLaurentOfIsProper L hL f).inv.left ≫
-        (toSpecA (grading L) ∣_ Stacks.AlgebraicGeometry.ProjAndSpec.openU (grading L))) ≫
-        (Stacks.AlgebraicGeometry.ProjAndSpec.openU (grading L)).ι := by
+        (toSpecA (AmpleFiniteAvoidance.grading L) ∣_ Stacks.AlgebraicGeometry.ProjAndSpec.openU (AmpleFiniteAvoidance.grading L))) ≫
+        (Stacks.AlgebraicGeometry.ProjAndSpec.openU (AmpleFiniteAvoidance.grading L)).ι := by
   have h := congrArg (fun φ => φ.left) (puncturedConeIsoLaurentOfIsProper_inv_comp L hL f)
   simp only [Over.comp_left] at h
   refine (Category.assoc _ _ _).symm.trans ?_
-  refine (congrArg (· ≫ toSpecA (grading L)) h.symm).trans ?_
+  refine (congrArg (· ≫ toSpecA (AmpleFiniteAvoidance.grading L)) h.symm).trans ?_
   refine (Category.assoc _ _ _).trans ?_
-  refine (congrArg (_ ≫ ·) (openUInL_ι_comp_toSpecA (grading L))).trans ?_
+  refine (congrArg (_ ≫ ·) (openUInL_ι_comp_toSpecA (AmpleFiniteAvoidance.grading L))).trans ?_
   exact (Category.assoc _ _ _).symm
 
 /-- **The right square of the diagram of [Stacks, Tag 0EKI] commutes**: the projection of
@@ -298,18 +298,18 @@ theorem laurentToNonnegLaurentRelativeSpec_left_comp_toSpecA :
 `X ⟶ Z`. -/
 theorem nonnegLaurentRelativeSpecOver_hom_comp_toSpecZero :
     (nonnegLaurentRelativeSpecOver L hL).hom ≫ (projIsoOfIsProper L hL f).hom ≫
-        Proj.toSpecZero (grading L) =
-      (coneIsoNonnegLaurentOfIsProper L hL f).inv.left ≫ toSpecA (grading L) ≫
-        Stacks.AlgebraicGeometry.ProjAndSpec.xToZ (grading L) := by
+        Proj.toSpecZero (AmpleFiniteAvoidance.grading L) =
+      (coneIsoNonnegLaurentOfIsProper L hL f).inv.left ≫ toSpecA (AmpleFiniteAvoidance.grading L) ≫
+        Stacks.AlgebraicGeometry.ProjAndSpec.xToZ (AmpleFiniteAvoidance.grading L) := by
   have hw := Over.w (coneIsoNonnegLaurentOfIsProper L hL f).inv
   refine (congrArg (· ≫ _) hw.symm).trans ?_
   refine (Category.assoc _ _ _).trans ?_
   refine congrArg (_ ≫ ·) ?_
   refine (Category.assoc _ _ _).trans ?_
-  refine (congrArg (pi (grading L) ≫ ·) ((Category.assoc _ _ _).symm.trans
-    ((congrArg (· ≫ Proj.toSpecZero (grading L)) (Iso.inv_hom_id _)).trans
+  refine (congrArg (AlgebraicGeometry.ProjAndSpecTruncation.pi (AmpleFiniteAvoidance.grading L) ≫ ·) ((Category.assoc _ _ _).symm.trans
+    ((congrArg (· ≫ Proj.toSpecZero (AmpleFiniteAvoidance.grading L)) (Iso.inv_hom_id _)).trans
       (Category.id_comp _)))).trans ?_
-  exact pi_comp_toSpecZero (grading L)
+  exact pi_comp_toSpecZero (AmpleFiniteAvoidance.grading L)
 
 /-- The left component of an isomorphism of schemes over `X` is an isomorphism. -/
 private theorem isIso_left_of_isIso {Y Z : Over X} (e : Y ⟶ Z) [IsIso e] : IsIso e.left :=
@@ -332,7 +332,7 @@ theorem isOpenImmersion_laurentToNonnegLaurentRelativeSpec_left :
   have : IsOpenImmersion (coneIsoNonnegLaurentOfIsProper L hL f).hom.left :=
     IsOpenImmersion.of_isIso _
   have : IsOpenImmersion (openUInLOverOfIsProper L hL f).left :=
-    inferInstanceAs (IsOpenImmersion (openUInL (grading L)).ι)
+    inferInstanceAs (IsOpenImmersion (openUInL (AmpleFiniteAvoidance.grading L)).ι)
   infer_instance
 
 /-- **Stacks Project, Tag 0EKI: for `P` proper over `R` and `𝓛` ample, diagram 0EKG is the
@@ -368,23 +368,23 @@ theorem projAndSpecDiagram_eq_laurentDiagram_of_isProper :
     (puncturedConeIsoLaurentOfIsProper L hL f).inv ≫ openUInLOverOfIsProper L hL f =
       laurentToNonnegLaurentRelativeSpec L hL ≫ (coneIsoNonnegLaurentOfIsProper L hL f).inv ∧
     (coneIsoNonnegLaurentOfIsProper L hL f).hom.left ≫ (nonnegLaurentRelativeSpecOver L hL).hom =
-      pi (grading L) ≫ (projIsoOfIsProper L hL f).inv ∧
+      AlgebraicGeometry.ProjAndSpecTruncation.pi (AmpleFiniteAvoidance.grading L) ≫ (projIsoOfIsProper L hL f).inv ∧
     (puncturedConeIsoLaurentOfIsProper L hL f).hom.left ≫ (laurentRelativeSpecOver L hL).hom =
-      (openUInL (grading L)).ι ≫ pi (grading L) ≫ (projIsoOfIsProper L hL f).inv ∧
+      (openUInL (AmpleFiniteAvoidance.grading L)).ι ≫ AlgebraicGeometry.ProjAndSpecTruncation.pi (AmpleFiniteAvoidance.grading L) ≫ (projIsoOfIsProper L hL f).inv ∧
     (laurentToNonnegLaurentRelativeSpec L hL).left ≫ (nonnegLaurentRelativeSpecOver L hL).hom =
       (laurentRelativeSpecOver L hL).hom ∧
     IsOpenImmersion (laurentToNonnegLaurentRelativeSpec L hL).left ∧
     IsIso ((puncturedConeIsoLaurentOfIsProper L hL f).inv.left ≫
-      (toSpecA (grading L) ∣_ Stacks.AlgebraicGeometry.ProjAndSpec.openU (grading L))) ∧
+      (toSpecA (AmpleFiniteAvoidance.grading L) ∣_ Stacks.AlgebraicGeometry.ProjAndSpec.openU (AmpleFiniteAvoidance.grading L))) ∧
     (laurentToNonnegLaurentRelativeSpec L hL).left ≫
-        (coneIsoNonnegLaurentOfIsProper L hL f).inv.left ≫ toSpecA (grading L) =
+        (coneIsoNonnegLaurentOfIsProper L hL f).inv.left ≫ toSpecA (AmpleFiniteAvoidance.grading L) =
       ((puncturedConeIsoLaurentOfIsProper L hL f).inv.left ≫
-        (toSpecA (grading L) ∣_ Stacks.AlgebraicGeometry.ProjAndSpec.openU (grading L))) ≫
-        (Stacks.AlgebraicGeometry.ProjAndSpec.openU (grading L)).ι ∧
+        (toSpecA (AmpleFiniteAvoidance.grading L) ∣_ Stacks.AlgebraicGeometry.ProjAndSpec.openU (AmpleFiniteAvoidance.grading L))) ≫
+        (Stacks.AlgebraicGeometry.ProjAndSpec.openU (AmpleFiniteAvoidance.grading L)).ι ∧
     (nonnegLaurentRelativeSpecOver L hL).hom ≫ (projIsoOfIsProper L hL f).hom ≫
-        Proj.toSpecZero (grading L) =
-      (coneIsoNonnegLaurentOfIsProper L hL f).inv.left ≫ toSpecA (grading L) ≫
-        Stacks.AlgebraicGeometry.ProjAndSpec.xToZ (grading L) := by
+        Proj.toSpecZero (AmpleFiniteAvoidance.grading L) =
+      (coneIsoNonnegLaurentOfIsProper L hL f).inv.left ≫ toSpecA (AmpleFiniteAvoidance.grading L) ≫
+        Stacks.AlgebraicGeometry.ProjAndSpec.xToZ (AmpleFiniteAvoidance.grading L) := by
   have := isIso_left_of_isIso (puncturedConeIsoLaurentOfIsProper L hL f).inv
   exact ⟨isIso_projHomOfIsAmple_of_isProper L hL f,
     puncturedConeIsoLaurentOfIsProper_inv_comp L hL f,
@@ -392,7 +392,7 @@ theorem projAndSpecDiagram_eq_laurentDiagram_of_isProper :
     Over.w (puncturedConeIsoLaurentOfIsProper L hL f).hom,
     Over.w (laurentToNonnegLaurentRelativeSpec L hL),
     isOpenImmersion_laurentToNonnegLaurentRelativeSpec_left L hL f,
-    IsIso.comp_isIso' inferInstance (isIso_toSpecA_restrict (grading L)),
+    IsIso.comp_isIso' inferInstance (isIso_toSpecA_restrict (AmpleFiniteAvoidance.grading L)),
     laurentToNonnegLaurentRelativeSpec_left_comp_toSpecA L hL f,
     nonnegLaurentRelativeSpecOver_hom_comp_toSpecZero L hL f⟩
 

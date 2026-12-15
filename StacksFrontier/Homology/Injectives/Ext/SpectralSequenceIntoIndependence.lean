@@ -238,8 +238,8 @@ variable (M : DerivedCategory A) {K L : CochainComplex.Filtered A} (f : K ⟶ L)
 /-- The morphism `(j_K, f ≫ j_L) : K^• ⟶ J_K^• ⊕ J_L^•` into the direct sum of the two chosen
 filtered K-injective resolutions. -/
 def resolutionSumMap :
-    K ⟶ FilteredObject.biprodObj (extIntoSetup.{w', w} M K).J (extIntoSetup.{w', w} M L).J :=
-  FilteredObject.biprodObjLift (extIntoResolution.{w', w} M K)
+    K ⟶ CategoryTheory.FilteredObject.biprodObj (extIntoSetup.{w', w} M K).J (extIntoSetup.{w', w} M L).J :=
+  CategoryTheory.FilteredObject.biprodObjLift (extIntoResolution.{w', w} M K)
     (f ≫ extIntoResolution.{w', w} M L)
 
 /-- The filtered complex into which both chosen resolutions map: the mapping cone of
@@ -249,11 +249,11 @@ def resolutionCone : CochainComplex.Filtered A :=
 
 /-- The leg `J_K^• ⟶ D^•` of the comparison. -/
 def resolutionConeFst : (extIntoSetup.{w', w} M K).J ⟶ resolutionCone.{w', w} M f :=
-  (FilteredObject.biprodBicone _ _).inl ≫ filteredMappingConeInr (resolutionSumMap.{w', w} M f)
+  (CategoryTheory.FilteredObject.biprodBicone _ _).inl ≫ filteredMappingConeInr (resolutionSumMap.{w', w} M f)
 
 /-- The leg `J_L^• ⟶ D^•` of the comparison. -/
 def resolutionConeSnd : (extIntoSetup.{w', w} M L).J ⟶ resolutionCone.{w', w} M f :=
-  (FilteredObject.biprodBicone _ _).inr ≫ filteredMappingConeInr (resolutionSumMap.{w', w} M f)
+  (CategoryTheory.FilteredObject.biprodBicone _ _).inr ≫ filteredMappingConeInr (resolutionSumMap.{w', w} M f)
 
 /-- On the `p`-th filtration step, `(j_K, f ≫ j_L)` is the pairing of the `p`-th steps. -/
 lemma resolutionSumMap_natTrans_app (i : ℤᵒᵖ) :

@@ -69,11 +69,11 @@ theorem isTrivial_pullback_zeroScheme_pullbackGlobalSections {X X' : Scheme.{u}}
       ((Scheme.Modules.pullback (zeroScheme X L s).subschemeι).obj L)) :
     AlgebraicGeometry.SheafOfModules.IsTrivial
       (zeroScheme X' ((Scheme.Modules.pullback φ).obj L)
-          (pullbackGlobalSections φ L s)).subscheme.sheaf.obj
+          (AlgebraicGeometry.pullbackGlobalSections φ L s)).subscheme.sheaf.obj
       (zeroScheme X' ((Scheme.Modules.pullback φ).obj L)
-          (pullbackGlobalSections φ L s)).subscheme.ringCatSheaf.property
+          (AlgebraicGeometry.pullbackGlobalSections φ L s)).subscheme.ringCatSheaf.property
       ((Scheme.Modules.pullback (zeroScheme X' ((Scheme.Modules.pullback φ).obj L)
-          (pullbackGlobalSections φ L s)).subschemeι).obj
+          (AlgebraicGeometry.pullbackGlobalSections φ L s)).subschemeι).obj
         ((Scheme.Modules.pullback φ).obj L)) :=
   isTrivial_pullback_subschemeι_comap φ (zeroScheme X L s) L _ (zeroScheme_pullback φ L s) h
 

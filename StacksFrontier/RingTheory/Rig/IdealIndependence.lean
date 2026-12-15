@@ -43,6 +43,7 @@ complexes attached to the two presentations are isomorphic.
 * [Stacks Project, Remark 0GBX](https://stacks.math.columbia.edu/tag/0GBX)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
 open CategoryTheory
@@ -463,3 +464,4 @@ end CompletedPolynomialPresentation
 end Rig
 
 end
+end Stacks

@@ -31,20 +31,22 @@ sort, so it applies to such a subtype directly.
 * [Stacks Project, Tag 0E38](https://stacks.math.columbia.edu/tag/0E38)
 -/
 
+namespace Stacks
 @[expose] public section
 
 namespace TopologicalSpace
+open scoped _root_.TopologicalSpace
 
 /-- **The supremum in the lattice of closed sets of a family of closed sets whose union is
 closed is that union.** -/
 theorem coe_iSup_closure_eq_iUnion_of_isClosed
     {X : Type*} [TopologicalSpace X] {ι : Sort*} (C : ι → Set X)
     (hC : ∀ i, IsClosed (C i)) (hUnion : IsClosed (⋃ i, C i)) :
-    (↑(⨆ i, Closeds.closure (C i)) : Set X) = ⋃ i, C i := by
-  have hSet : (⋃₀ ((↑) '' Set.range fun i => Closeds.closure (C i))) = ⋃ i, C i := by
+    (↑(⨆ i, _root_.TopologicalSpace.Closeds.closure (C i)) : Set X) = ⋃ i, C i := by
+  have hSet : (⋃₀ ((↑) '' Set.range fun i => _root_.TopologicalSpace.Closeds.closure (C i))) = ⋃ i, C i := by
     ext x
-    simp [Closeds.coe_closure]
-  rw [iSup, Closeds.coe_sSup, hSet, hUnion.closure_eq]
+    simp [_root_.TopologicalSpace.Closeds.coe_closure]
+  rw [iSup, _root_.TopologicalSpace.Closeds.coe_sSup, hSet, hUnion.closure_eq]
 
 /-- **A subfamily of a locally finite family of irreducible components is locally finite.** -/
 theorem locallyFinite_component_subfamily
@@ -60,3 +62,4 @@ theorem locallyFinite_component_subfamily
 end TopologicalSpace
 
 end
+end Stacks

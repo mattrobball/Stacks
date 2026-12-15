@@ -105,23 +105,25 @@ condition, so that the number of branches is `⊤`.
 * [Stacks Project, Tag 0DQ9](https://stacks.math.columbia.edu/tag/0DQ9)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 /-! ### Irreducible components through a point under an open embedding -/
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
   (X : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u) (hX : IsAlgebraicSpace B S hS X)
   (x : points B S hS X)
 
 /-- The residue field map of an elementary étale neighbourhood is an isomorphism at its point. -/
-private theorem isIso_residueFieldMap_of_isElementary {X : Scheme.{u}} {x : X}
-    (V : _root_.AlgebraicGeometry.EtaleNeighborhood X x) (hV : V.IsElementary) :
+private theorem isIso_residueFieldMap_of_isElementary {X : AlgebraicGeometry.Scheme.{u}} {x : X}
+    (V : AlgebraicGeometry.EtaleNeighborhood X x) (hV : V.IsElementary) :
     IsIso (V.toBase.residueFieldMap V.point) :=
   (isIso_comp_left_iff (X.residueFieldCongr V.map_point).inv
     (V.toBase.residueFieldMap V.point)).mp hV
@@ -130,7 +132,7 @@ private theorem isIso_residueFieldMap_of_isElementary {X : Scheme.{u}} {x : X}
 an elementary étale neighbourhood of `x` with that neighbourhood, taken over `x` again. -/
 private def ElementaryEtaleNeighborhood.compScheme
     (U : ElementaryEtaleNeighborhood B S hS X hX x)
-    (V : _root_.AlgebraicGeometry.EtaleNeighborhood U.scheme.left.obj U.point)
+    (V : AlgebraicGeometry.EtaleNeighborhood U.scheme.left.obj U.point)
     (hV : V.IsElementary) (hsmall : B.Contains V.scheme) :
     ElementaryEtaleNeighborhood B S hS X hX x := by
   let T : BigFppfOver B S hS := Over.mk (⟨V.toBase ≫ U.scheme.hom.hom⟩ : B.obj hsmall ⟶ B.obj hS)
@@ -166,7 +168,7 @@ private def ElementaryEtaleNeighborhood.compScheme
         (B.residueField_spec_contains U.scheme.left.property (f.left.hom V.point))) ≫
             U.toSpace) := by
       have hm : ∀ (p : U.scheme.left.obj), p = U.point →
-          ∀ (hc : B.Contains (Spec (.of (U.scheme.left.obj.residueField p)))),
+          ∀ (hc : B.Contains (AlgebraicGeometry.Spec (.of (U.scheme.left.obj.residueField p)))),
           Mono (yoneda.map (residueFieldMap B S hS U.scheme p hc) ≫ U.toSpace) := by
         rintro p rfl hc
         exact U.mono_residueField
@@ -184,7 +186,7 @@ affine open around the distinguished point is small enough for the chosen big si
 immersion matches the components through corresponding points. -/
 theorem exists_elementaryEtaleNeighborhood_componentsThrough_equiv
     (U : ElementaryEtaleNeighborhood B S hS X hX x)
-    (V : _root_.AlgebraicGeometry.EtaleNeighborhood U.scheme.left.obj U.point)
+    (V : AlgebraicGeometry.EtaleNeighborhood U.scheme.left.obj U.point)
     (hV : V.IsElementary) :
     ∃ W : ElementaryEtaleNeighborhood B S hS X hX x,
       Nonempty ({C : Set W.scheme.left.obj //
@@ -193,8 +195,8 @@ theorem exists_elementaryEtaleNeighborhood_componentsThrough_equiv
   obtain ⟨_, ⟨O₀, hO, rfl⟩, hpO, -⟩ :=
     V.scheme.isBasis_affineOpens.exists_subset_of_mem_open (Set.mem_univ V.point) isOpen_univ
   let O : V.scheme.Opens := O₀
-  let p : (O : Scheme.{u}) := ⟨V.point, hpO⟩
-  let V' : _root_.AlgebraicGeometry.EtaleNeighborhood U.scheme.left.obj U.point :=
+  let p : (O : AlgebraicGeometry.Scheme.{u}) := ⟨V.point, hpO⟩
+  let V' : AlgebraicGeometry.EtaleNeighborhood U.scheme.left.obj U.point :=
     { scheme := O
       point := p
       toBase := O.ι ≫ V.toBase
@@ -202,11 +204,11 @@ theorem exists_elementaryEtaleNeighborhood_componentsThrough_equiv
   have hV' : V'.IsElementary := by
     change IsIso ((U.scheme.left.obj.residueFieldCongr V'.map_point).inv ≫
       (O.ι ≫ V.toBase).residueFieldMap p)
-    rw [Scheme.residueFieldMap_comp]
+    rw [AlgebraicGeometry.Scheme.residueFieldMap_comp]
     have hv : IsIso (V.toBase.residueFieldMap (O.ι p)) :=
       isIso_residueFieldMap_of_isElementary V hV
     exact IsIso.comp_isIso' inferInstance (IsIso.comp_isIso' hv inferInstance)
-  have : IsAffine (O : Scheme.{u}) := hO
+  have : AlgebraicGeometry.IsAffine (O : AlgebraicGeometry.Scheme.{u}) := hO
   have hsmall : B.Contains V'.scheme :=
     (Scheme.size_le_of_locallyOfFiniteType V'.toBase).trans_lt U.scheme.left.property
   exact ⟨ElementaryEtaleNeighborhood.compScheme B S hS X hX x U V' hV' hsmall,
@@ -226,7 +228,7 @@ theorem forall_existsUnique_minimalPrimes_iff_forall_existsUnique_component :
         ∃! Z : irreducibleComponents U.scheme.left.obj,
           U.point ∈ (Z : Set U.scheme.left.obj) := by
   refine forall_congr' fun U ↦ (existsUnique_mem_iff_encard_eq_one _).trans ?_
-  rw [← _root_.AlgebraicGeometry.encard_irreducibleComponentsThrough_eq_minimalPrimes_stalk]
+  rw [← encard_irreducibleComponentsThrough_eq_minimalPrimes_stalk]
   exact (existsUnique_mem_iff_encard_eq_one _).symm.trans
     (componentsThroughPack U.point).existsUnique_subtype_congr.symm
 
@@ -241,20 +243,20 @@ theorem forall_existsUnique_component_iff_forall_isUnibranchAt :
         ∃! Z : irreducibleComponents U.scheme.left.obj,
           U.point ∈ (Z : Set U.scheme.left.obj)) ↔
       ∀ U : ElementaryEtaleNeighborhood B S hS X hX x,
-        _root_.AlgebraicGeometry.IsUnibranchAt U.scheme.left.obj U.point := by
+        AlgebraicGeometry.IsUnibranchAt U.scheme.left.obj U.point := by
   constructor
   · intro h U
-    refine (_root_.AlgebraicGeometry.isUnibranchAt_iff_existsUnique_irreducibleComponent
+    refine (isUnibranchAt_iff_existsUnique_irreducibleComponent
       U.scheme.left.obj U.point).mpr fun V hV ↦ ?_
     obtain ⟨W, ⟨e⟩⟩ :=
       exists_elementaryEtaleNeighborhood_componentsThrough_equiv B S hS X hX x U V hV
     exact ((componentsThroughPack W.point).trans
       (e.trans (componentsThroughPack V.point).symm)).existsUnique_subtype_congr.mp (h W)
   · intro h U
-    exact (_root_.AlgebraicGeometry.isUnibranchAt_iff_existsUnique_irreducibleComponent
+    exact (isUnibranchAt_iff_existsUnique_irreducibleComponent
         U.scheme.left.obj U.point).mp (h U)
-      (_root_.AlgebraicGeometry.EtaleNeighborhood.self U.scheme.left.obj U.point)
-      (_root_.AlgebraicGeometry.EtaleNeighborhood.isElementary_self U.scheme.left.obj U.point)
+      (AlgebraicGeometry.EtaleNeighborhood.self U.scheme.left.obj U.point)
+      (EtaleNeighborhood.isElementary_self U.scheme.left.obj U.point)
 
 /-! ### The three counted conditions of Tag 0DQ8 -/
 
@@ -280,9 +282,9 @@ def HasComponentCountOnElementaryNeighborhoods (n : ℕ) : Prop :=
 branches at its distinguished point, and some such neighbourhood has exactly `n`. -/
 def HasBranchCountOnElementaryNeighborhoods (n : ℕ) : Prop :=
   (∀ U : ElementaryEtaleNeighborhood B S hS X hX x,
-      _root_.AlgebraicGeometry.numberOfBranches U.scheme.left.obj U.point ≤ (n : ℕ∞)) ∧
+      AlgebraicGeometry.numberOfBranches U.scheme.left.obj U.point ≤ (n : ℕ∞)) ∧
     ∃ U : ElementaryEtaleNeighborhood B S hS X hX x,
-      _root_.AlgebraicGeometry.numberOfBranches U.scheme.left.obj U.point = (n : ℕ∞)
+      AlgebraicGeometry.numberOfBranches U.scheme.left.obj U.point = (n : ℕ∞)
 
 /-- **Stacks 0DQ8, conditions (1) and (2).** A point of a presheaf on the big fppf site has
 minimal-prime count `n` on its elementary étale neighbourhoods exactly when it has
@@ -294,7 +296,7 @@ theorem hasMinimalPrimeCount_iff_hasComponentCount (n : ℕ) :
       HasComponentCountOnElementaryNeighborhoods B S hS X hX x n := by
   simp only [HasMinimalPrimeCountOnElementaryNeighborhoods,
     HasComponentCountOnElementaryNeighborhoods,
-    ← _root_.AlgebraicGeometry.encard_irreducibleComponentsThrough_eq_minimalPrimes_stalk]
+    ← encard_irreducibleComponentsThrough_eq_minimalPrimes_stalk]
 
 /-- A bound on the number of irreducible components through the distinguished point of every
 elementary étale neighbourhood of `x` bounds the number of branches of every such neighbourhood
@@ -305,8 +307,8 @@ private theorem numberOfBranches_le_of_forall_componentCount_le (n : ℕ∞)
     (hall : ∀ U : ElementaryEtaleNeighborhood B S hS X hX x,
       Set.encard {Z ∈ irreducibleComponents U.scheme.left.obj | U.point ∈ Z} ≤ n)
     (U : ElementaryEtaleNeighborhood B S hS X hX x) :
-    _root_.AlgebraicGeometry.numberOfBranches U.scheme.left.obj U.point ≤ n := by
-  rw [_root_.AlgebraicGeometry.numberOfBranches_eq_iSup_encard_irreducibleComponentsThrough]
+    AlgebraicGeometry.numberOfBranches U.scheme.left.obj U.point ≤ n := by
+  rw [numberOfBranches_eq_iSup_encard_irreducibleComponentsThrough]
   refine iSup_le fun V ↦ iSup_le fun hV ↦ ?_
   obtain ⟨W, ⟨e⟩⟩ :=
     exists_elementaryEtaleNeighborhood_componentsThrough_equiv B S hS X hX x U V hV
@@ -319,22 +321,22 @@ elementary étale neighbourhood of the distinguished point, which a neighbourhoo
 matches. -/
 private theorem exists_componentCount_eq_of_numberOfBranches_eq (n : ℕ)
     (U : ElementaryEtaleNeighborhood B S hS X hX x)
-    (hU : _root_.AlgebraicGeometry.numberOfBranches U.scheme.left.obj U.point = (n : ℕ∞)) :
+    (hU : AlgebraicGeometry.numberOfBranches U.scheme.left.obj U.point = (n : ℕ∞)) :
     ∃ W : ElementaryEtaleNeighborhood B S hS X hX x,
       Set.encard {Z ∈ irreducibleComponents W.scheme.left.obj | W.point ∈ Z} = (n : ℕ∞) := by
   classical
-  let I := {V : _root_.AlgebraicGeometry.EtaleNeighborhood U.scheme.left.obj U.point //
+  let I := {V : AlgebraicGeometry.EtaleNeighborhood U.scheme.left.obj U.point //
     V.IsElementary}
   let c : I → ℕ∞ := fun V ↦
     Set.encard {Z ∈ irreducibleComponents V.val.scheme | V.val.point ∈ Z}
   have : Nonempty I :=
-    ⟨⟨_root_.AlgebraicGeometry.EtaleNeighborhood.self U.scheme.left.obj U.point,
-      _root_.AlgebraicGeometry.EtaleNeighborhood.isElementary_self U.scheme.left.obj U.point⟩⟩
+    ⟨⟨AlgebraicGeometry.EtaleNeighborhood.self U.scheme.left.obj U.point,
+      EtaleNeighborhood.isElementary_self U.scheme.left.obj U.point⟩⟩
   have hsup : (⨆ V : I, c V) = (n : ℕ∞) := by
     rw [← hU,
-      _root_.AlgebraicGeometry.numberOfBranches_eq_iSup_encard_irreducibleComponentsThrough]
+      numberOfBranches_eq_iSup_encard_irreducibleComponentsThrough]
     exact (iSup_subtype'
-      (p := fun V : _root_.AlgebraicGeometry.EtaleNeighborhood U.scheme.left.obj U.point ↦
+      (p := fun V : AlgebraicGeometry.EtaleNeighborhood U.scheme.left.obj U.point ↦
         V.IsElementary)
       (f := fun V _ ↦ Set.encard {Z ∈ irreducibleComponents V.scheme | V.point ∈ Z})).symm
   obtain ⟨V, hV⟩ := ENat.exists_eq_iSup_of_lt_top (hsup.trans_lt (ENat.natCast_lt_top n))
@@ -353,10 +355,10 @@ theorem hasComponentCount_iff_hasBranchCount (n : ℕ) :
   · rintro ⟨hall, U, hU⟩
     have hb := numberOfBranches_le_of_forall_componentCount_le B S hS X hX x (n : ℕ∞) hall
     exact ⟨hb, U, le_antisymm (hb U) (hU.symm.trans_le
-      (_root_.AlgebraicGeometry.encard_irreducibleComponentsThrough_le_numberOfBranches _ _))⟩
+      (encard_irreducibleComponentsThrough_le_numberOfBranches _ _))⟩
   · rintro ⟨hall, U, hU⟩
     exact ⟨fun W ↦
-        (_root_.AlgebraicGeometry.encard_irreducibleComponentsThrough_le_numberOfBranches
+        (encard_irreducibleComponentsThrough_le_numberOfBranches
           _ W.point).trans (hall W),
       exists_componentCount_eq_of_numberOfBranches_eq B S hS X hX x n U hU⟩
 
@@ -369,10 +371,10 @@ a ring isomorphism matches minimal primes. -/
 theorem encard_minimalPrimes_henselianLocalRing (hDecent : IsDecentSpace B S hS X)
     (U : ElementaryEtaleNeighborhood B S hS X hX x) :
     Set.encard (minimalPrimes (henselianLocalRing B S hS X hX x hDecent : Type (u + 1))) =
-      _root_.AlgebraicGeometry.numberOfBranches U.scheme.left.obj U.point := by
-  rw [_root_.AlgebraicGeometry.numberOfBranches_eq_numberOfBranchesOfLocalRing,
+      AlgebraicGeometry.numberOfBranches U.scheme.left.obj U.point := by
+  rw [numberOfBranches_eq_numberOfBranchesOfLocalRing,
     numberOfBranchesOfLocalRing_eq_encard_minimalPrimes]
-  obtain ⟨ι, -, -, -, ⟨hc⟩⟩ := _root_.AlgebraicGeometry.isColimit_globalSections
+  obtain ⟨ι, -, -, -, ⟨hc⟩⟩ := isColimit_globalSections
     U.scheme.left.obj U.point
     (henselizationData (U.scheme.left.obj.presheaf.stalk U.point)).carrier
   obtain ⟨e, -⟩ := exists_henselianLocalRing_equiv B S hS X hX x hDecent U _ ι hc
@@ -384,7 +386,7 @@ henselian local ring at `x` has exactly `m` minimal primes. -/
 private theorem forall_numberOfBranches_eq_iff_encard_minimalPrimes_henselianLocalRing
     (hDecent : IsDecentSpace B S hS X) (m : ℕ∞) :
     (∀ U : ElementaryEtaleNeighborhood B S hS X hX x,
-        _root_.AlgebraicGeometry.numberOfBranches U.scheme.left.obj U.point = m) ↔
+        AlgebraicGeometry.numberOfBranches U.scheme.left.obj U.point = m) ↔
       Set.encard (minimalPrimes (henselianLocalRing B S hS X hX x hDecent : Type (u + 1))) = m := by
   refine ⟨fun h ↦ ?_, fun h U ↦ (encard_minimalPrimes_henselianLocalRing B S hS X hX x hDecent
     U).symm.trans h⟩
@@ -400,12 +402,12 @@ algebraic space has one. -/
 theorem forall_isUnibranchAt_iff_existsUnique_minimalPrimes_henselianLocalRing
     (hDecent : IsDecentSpace B S hS X) :
     (∀ U : ElementaryEtaleNeighborhood B S hS X hX x,
-        _root_.AlgebraicGeometry.IsUnibranchAt U.scheme.left.obj U.point) ↔
+        AlgebraicGeometry.IsUnibranchAt U.scheme.left.obj U.point) ↔
       ∃! p : Ideal (henselianLocalRing B S hS X hX x hDecent : Type (u + 1)),
         p ∈ minimalPrimes (henselianLocalRing B S hS X hX x hDecent : Type (u + 1)) := by
   rw [existsUnique_mem_iff_encard_eq_one,
     ← forall_numberOfBranches_eq_iff_encard_minimalPrimes_henselianLocalRing B S hS X hX x hDecent]
-  exact forall_congr' fun U ↦ (_root_.AlgebraicGeometry.numberOfBranches_eq_one_iff _ _).symm
+  exact forall_congr' fun U ↦ (numberOfBranches_eq_one_iff _ _).symm
 
 /-- **Stacks 0DQ6.** For a point of a decent algebraic space the four conditions of the source are
 equivalent: every elementary étale neighbourhood has a local ring with a unique minimal prime, has
@@ -421,7 +423,7 @@ theorem tfae_localIrreducibility (hDecent : IsDecentSpace B S hS X) :
           ∃! Z : irreducibleComponents U.scheme.left.obj,
             U.point ∈ (Z : Set U.scheme.left.obj),
         ∀ U : ElementaryEtaleNeighborhood B S hS X hX x,
-          _root_.AlgebraicGeometry.IsUnibranchAt U.scheme.left.obj U.point,
+          AlgebraicGeometry.IsUnibranchAt U.scheme.left.obj U.point,
         ∃! p : Ideal (henselianLocalRing B S hS X hX x hDecent : Type (u + 1)),
           p ∈ minimalPrimes (henselianLocalRing B S hS X hX x hDecent : Type (u + 1))] := by
   tfae_have 1 ↔ 2 :=
@@ -476,7 +478,7 @@ unibranch, which is condition (3) of Tag 0DQ6. -/
 @[stacks 0DQ7 "unibranch at a point"]
 abbrev IsUnibranchAt (_hDecent : IsDecentSpace B S hS X) : Prop :=
   ∀ U : ElementaryEtaleNeighborhood B S hS X hX x,
-    _root_.AlgebraicGeometry.IsUnibranchAt U.scheme.left.obj U.point
+    AlgebraicGeometry.IsUnibranchAt U.scheme.left.obj U.point
 
 /-- **Stacks 0DQ7, unibranch.** A decent algebraic space is *unibranch* when it is unibranch at
 every one of its points. -/
@@ -543,3 +545,4 @@ theorem numberOfBranches_eq_nat_iff (hDecent : IsDecentSpace B S hS X) (n : ℕ)
 end AlgebraicGeometry.Space
 
 end
+end Stacks

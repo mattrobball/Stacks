@@ -28,14 +28,14 @@ constant system, and so are their tensor products with any `K ∈ D(C, Λ)`:
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits MonoidalCategory CochainComplex.KFlatBifunctor
-open NoetherianAdicCompletion
+open CategoryTheory CategoryTheory.Limits MonoidalCategory _root_.Stacks.CochainComplex.KFlatBifunctor
+open _root_.Stacks.NoetherianAdicCompletion
 
 universe t w v u
 
 namespace Stacks.ModuleSheaf
 
-open AlgebraicGeometry.ProEtale (adicQuotientCone)
+open _root_.Stacks.AlgebraicGeometry.ProEtale (adicQuotientCone)
 
 attribute [local instance] Sheaf.monoidalCategory Sheaf.symmetricCategory monoidalClosed
   CochainComplex.braidedCategory derivedMonoidal

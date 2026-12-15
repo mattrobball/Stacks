@@ -12,10 +12,12 @@ integral closures of a solution.
 
 @[expose] public section
 
+namespace Stacks
 namespace IsDiscreteValuationRing
+open scoped _root_.IsDiscreteValuationRing
 
-open Polynomial IntermediateField
-open scoped TensorProduct
+open _root_.Polynomial _root_.IntermediateField
+open scoped _root_.TensorProduct
 
 private theorem localizationEq_of_isLocalization_away
     (R S T : Type*) [CommRing R] [CommRing S] [CommRing T]
@@ -806,3 +808,4 @@ theorem exists_injective_finite_adjoinRoot_of_integralClosure_equiv
     (fun x => (congrArg (fun y : S => (eS y : L ⊗[K] E)) (hc x)).trans (hb x)) hr r
 
 end IsDiscreteValuationRing
+end Stacks

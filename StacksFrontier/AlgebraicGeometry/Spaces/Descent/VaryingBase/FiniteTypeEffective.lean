@@ -43,15 +43,17 @@ upstream of the proof of Stacks 04S6 condition (3).
 * [Stacks Project, Tag 04S6](https://stacks.math.columbia.edu/tag/04S6)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Cardinal
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.Cardinal
 
 universe u
 
 namespace AlgebraicGeometry.SpacesDescent
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-- The normalized structure morphism of an object of the fibre of `spacesProjection` is of finite
 type exactly when its structure morphism is. -/
@@ -90,11 +92,11 @@ Stacks 04TU for the full subcategory of finite-type algebraic spaces: an object 
 pullbacks along a covering family are of finite type is of finite type. -/
 theorem locallyClosed_isFiniteTypeSpace :
     haveI := spacesProjection_isFibered B S hS
-    Functor.LocallyClosed (spacesProjection B S hS) (isFiniteTypeSpace B S hS)
+    CategoryTheory.Functor.LocallyClosed (spacesProjection B S hS) (isFiniteTypeSpace B S hS)
       (BigFppfOver.topology B S hS) := by
   have := spacesProjection_isFibered B S hS
   intro U ι Ui fi hgen x hx
-  apply Functor.isoOverId_of_prop
+  apply CategoryTheory.Functor.isoOverId_of_prop
   obtain ⟨I, Wb, m, hmR, hflat, hlfp, hsurj⟩ := exists_family_of_mem_topology B S hS hgen
   let W : I → BigFppfOver B S hS := fun i => Over.mk (m i ≫ U.hom)
   let g : ∀ i, W i ⟶ U := fun i => Over.homMk (m i)
@@ -103,16 +105,16 @@ theorem locallyClosed_isFiniteTypeSpace :
     exact ⟨k, h, hcomp⟩
   choose k h hh using hfac
   have hpb : ∀ i, Space.IsFiniteType B S hS
-      (fiberHom (Functor.pullbackFiber (spacesProjection B S hS) x (fi (k i)))) := fun i =>
+      (fiberHom (CategoryTheory.Functor.pullbackFiber (spacesProjection B S hS) x (fi (k i)))) := fun i =>
     isFiniteType_fiberHom _ (by
       obtain ⟨y', hy', e, -⟩ := hx (k i)
       exact isFiniteTypeSpace_of_iso e hy')
   let X : I → (BigFppfOver B S hS)ᵒᵖ ⥤ Type u := fun i =>
-    pullback (fiberHom (Functor.pullbackFiber (spacesProjection B S hS) x (fi (k i))))
+    Limits.pullback (fiberHom (CategoryTheory.Functor.pullbackFiber (spacesProjection B S hS) x (fi (k i))))
       (yoneda.map (h i))
   have hX : ∀ i, IsAlgebraicSpace B S hS (X i) := fun i =>
     isAlgebraicSpace_pullback B S hS _ _
-      (Functor.pullbackFiber (spacesProjection B S hS) x (fi (k i))).val.left.property
+      (CategoryTheory.Functor.pullbackFiber (spacesProjection B S hS) x (fi (k i))).val.left.property
       (isAlgebraicSpace_yoneda B S hS _) (isAlgebraicSpace_yoneda B S hS _)
   have hsq : ∀ i, IsPullback
       (pullback.fst _ _ ≫ (Functor.IsPreFibered.pullbackMap x.property (fi (k i))).left.hom)
@@ -122,7 +124,7 @@ theorem locallyClosed_isFiniteTypeSpace :
     exact (IsPullback.of_hasPullback _ _).paste_horiz (isPullback_pullbackMap x (fi (k i)))
   have hft : ∀ i, Space.IsFiniteType B S hS (pullback.snd _ _ : X i ⟶ yoneda.obj (W i)) :=
     fun i => isFiniteType_of_isPullback_of_isFiniteType (hX i) (isAlgebraicSpace_yoneda B S hS _)
-      (Functor.pullbackFiber (spacesProjection B S hS) x (fi (k i))).val.left.property
+      (CategoryTheory.Functor.pullbackFiber (spacesProjection B S hS) x (fi (k i))).val.left.property
       (isAlgebraicSpace_yoneda B S hS _) (IsPullback.of_hasPullback _ _) (hpb i)
   exact (isFiniteType_fiberHom_iff x).1 <| isFiniteType_of_forall_isPullback
     x.val.left.property (fiberHom x) W g hflat hlfp hsurj X hX _ _ hsq hft
@@ -130,10 +132,11 @@ theorem locallyClosed_isFiniteTypeSpace :
 end AlgebraicGeometry.SpacesDescent
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 open SpacesDescent
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **Stacks 04UD.** The projection from finite-type algebraic spaces over varying base schemes
 is a stack over the big fppf site of `S`: it satisfies all three conditions of Stacks 026F.
@@ -152,21 +155,21 @@ effectivity back to the full subcategory
 (`CategoryTheory.Functor.SieveDescentDatum.isEffective_of_isEffective_mapι`). -/
 @[stacks 04UD]
 theorem finiteTypeSpacesProjection_isStack_of_bootstrap :
-    (finiteTypeSpacesProjection B S hS).IsStack (BigFppfOver.topology B S hS) := by
+    (CategoryTheory.Functor.IsStack (finiteTypeSpacesProjection B S hS) (BigFppfOver.topology B S hS)) := by
   have := spacesProjection_isFibered B S hS
   refine ⟨finiteTypeSpacesProjection_isFibered B S hS,
     finiteTypeSpacesProjection_isMorSheaf B S hS, fun U R hR D => ?_⟩
   have := finiteTypeSpacesProjection_isFibered B S hS
-  refine Functor.SieveDescentDatum.isEffective_of_isEffective_mapι (spacesProjection B S hS)
+  refine CategoryTheory.Functor.SieveDescentDatum.isEffective_of_isEffective_mapι (spacesProjection B S hS)
     (BigFppfOver.topology B S hS) (isFiniteTypeSpace B S hS)
     (closedUnderStronglyCartesian_isFiniteTypeSpace B S hS) locallyClosed_isFiniteTypeSpace hR D ?_
-  obtain ⟨G⟩ := nonempty_sheafGlueing (Functor.SieveDescentDatum.mapι (spacesProjection B S hS)
+  obtain ⟨G⟩ := nonempty_sheafGlueing (CategoryTheory.Functor.SieveDescentDatum.mapι (spacesProjection B S hS)
     (isFiniteTypeSpace B S hS) (closedUnderStronglyCartesian_isFiniteTypeSpace B S hS) D) hR
   refine SheafGlueing.isEffective _ G ?_
   obtain ⟨K, W, V, j, f, hfR, hWaff, -, hflat, hlfp, hcov, hK, hsize⟩ :=
     exists_affine_refinement hR
   have hR' : ∀ k, R.arrows (j k ≫ f k) := fun k => R.downward_closed (hfR k) (j k)
-  have hUcut : ((BigFppfOver.toScheme B S hS).obj U).size < B.cutoff := U.left.property
+  have hUcut : (AlgebraicGeometry.Scheme.size ((BigFppfOver.toScheme B S hS).obj U)) < B.cutoff := U.left.property
   exact isAlgebraicSpace_of_isPullback_of_isFiniteType G.isSheaf G.π W
     (fun k => j k ≫ f k) hWaff hflat hlfp hcov
     ((Scheme.aleph0_le_size _).trans (Cardinal.cantor _).le)
@@ -193,11 +196,12 @@ theorem exists_small_finiteTypeSpaces_stack_unconditional :
       (∀ T : BigFppfOver B S hS,
         Small.{u} ((P.ι ⋙ finiteTypeSpacesProjection B S hS).Fiber T)) ∧
         P.ι.EssSurj ∧
-        (P.ι ⋙ finiteTypeSpacesProjection B S hS).IsStack
-          (BigFppfOver.topology B S hS) :=
+        (CategoryTheory.Functor.IsStack (P.ι ⋙ finiteTypeSpacesProjection B S hS)
+          (BigFppfOver.topology B S hS)) :=
   exists_small_finiteTypeSpaces_stack B S hS
     (finiteTypeSpacesProjection_isStack_of_bootstrap B S hS)
 
 end AlgebraicGeometry
 
 end
+end Stacks

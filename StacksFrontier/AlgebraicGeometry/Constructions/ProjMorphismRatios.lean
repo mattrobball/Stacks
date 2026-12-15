@@ -131,7 +131,7 @@ theorem map_pullbackSection {n : ℤ} {α : AlgebraicGeometry.Proj 𝒜 ⟶ Alge
     (w : B) (hw : w ∈ ℬ 1) (U : (AlgebraicGeometry.Proj ℬ).Opens) :
     (Stacks.ProjTwistSection.twistingModule 𝒜 n).presheaf.map
         (homOfLE (le_top : α ⁻¹ᵁ U ≤ ⊤)).op (pullbackSection 𝒜 ℬ e w hw) =
-      e.inv.app (α ⁻¹ᵁ U) (pullbackSectionHom α (Stacks.ProjTwistSection.twistingModule ℬ 1)
+      e.inv.app (α ⁻¹ᵁ U) (AlgebraicGeometry.pullbackSectionHom α (Stacks.ProjTwistSection.twistingModule ℬ 1)
         U (α ⁻¹ᵁ U) le_rfl (homogeneousSectionOn ℬ w hw U)) := by
   refine (Stacks.AlgebraicGeometry.ProjChartRatioPullback.app_map e.inv
     (homOfLE (le_top : α ⁻¹ᵁ U ≤ ⊤)) _).symm.trans (congrArg (fun z => e.inv.app (α ⁻¹ᵁ U) z) ?_)
@@ -142,7 +142,7 @@ theorem map_pullbackSection {n : ℤ} {α : AlgebraicGeometry.Proj 𝒜 ⟶ Alge
     (Stacks.AlgebraicGeometry.ProjChartRatioPullback.top_le_preimage_top α)
     (le_top.trans (Stacks.AlgebraicGeometry.ProjChartRatioPullback.top_le_preimage_top α))
     (homogeneousSectionOn ℬ w hw ⊤)
-  have h3 := pullbackSectionHom_map α (Stacks.ProjTwistSection.twistingModule ℬ 1) ⊤ U le_top
+  have h3 := AlgebraicGeometry.pullbackSectionHom_map α (Stacks.ProjTwistSection.twistingModule ℬ 1) ⊤ U le_top
     (α ⁻¹ᵁ U) le_rfl
     (le_top.trans (Stacks.AlgebraicGeometry.ProjChartRatioPullback.top_le_preimage_top α))
     (homogeneousSectionOn ℬ w hw ⊤)
@@ -169,10 +169,10 @@ theorem smul_value_pullbackSection {n : ℤ}
         (pullbackSection 𝒜 ℬ e v hv).val ⟨x, trivial⟩ =
       (pullbackSection 𝒜 ℬ e w hw).val ⟨x, trivial⟩ := by
   have hrel := congrArg (fun z => e.inv.app (α ⁻¹ᵁ Proj.basicOpen ℬ v)
-      (pullbackSectionHom α (Stacks.ProjTwistSection.twistingModule ℬ 1)
+      (AlgebraicGeometry.pullbackSectionHom α (Stacks.ProjTwistSection.twistingModule ℬ 1)
         (Proj.basicOpen ℬ v) (α ⁻¹ᵁ Proj.basicOpen ℬ v) le_rfl z))
     (awayToSection_smul_homogeneousSection ℬ hv hw)
-  simp only [pullbackSectionHom_smul, Scheme.Modules.Hom.app_smul] at hrel
+  simp only [AlgebraicGeometry.pullbackSectionHom_smul, Scheme.Modules.Hom.app_smul] at hrel
   rw [← map_pullbackSection, ← map_pullbackSection] at hrel
   exact congrArg (fun z => z.val ⟨x, hx⟩) hrel
 
@@ -228,14 +228,14 @@ theorem notMem_of_mem_nonvanishingLocus {n : ℤ} {f : A} (hf : f ∈ 𝒜 1)
   have ha' : a ∈ 𝒜 (m • 1) := by simpa using ha
   set r : Γ(AlgebraicGeometry.Proj 𝒜, U) :=
     (AlgebraicGeometry.Proj.awayToSection 𝒜 f).hom (Away.mk 𝒜 hf m a ha')
-  have hfm : f ^ m ∈ twistGrading 𝒜 n (N • ((1 : ℕ) : ℤ)) := by
+  have hfm : f ^ m ∈ AlgebraicGeometry.ProjectiveSpectrum.Proj.twistGrading 𝒜 n (N • ((1 : ℕ) : ℤ)) := by
     have h0 : (0 : ℤ) ≤ N • ((1 : ℕ) : ℤ) + n := by simp; omega
     have h1 : (N • ((1 : ℕ) : ℤ) + n).toNat = m := by simp; omega
-    simp only [twistGrading, integerGrading, h0, ite_true, h1]
+    simp only [AlgebraicGeometry.ProjectiveSpectrum.Proj.twistGrading, AlgebraicGeometry.ProjectiveSpectrum.Proj.integerGrading, h0, ite_true, h1]
     simpa using SetLike.pow_mem_graded m hf
   set g : Γ(Stacks.ProjTwistSection.twistingModule 𝒜 n, U) :=
-    degreeZeroToSection 𝒜 (twistGrading 𝒜 n) f
-      (degreeZeroFraction 𝒜 (twistGrading 𝒜 n) hf N (f ^ m) hfm)
+    AlgebraicGeometry.ProjectiveSpectrum.Proj.degreeZeroToSection 𝒜 (AlgebraicGeometry.ProjectiveSpectrum.Proj.twistGrading 𝒜 n) f
+      (AlgebraicGeometry.ProjectiveSpectrum.Proj.degreeZeroFraction 𝒜 (AlgebraicGeometry.ProjectiveSpectrum.Proj.twistGrading 𝒜 n) hf N (f ^ m) hfm)
   have hres : (Stacks.ProjTwistSection.twistingModule 𝒜 n).presheaf.map
       (homOfLE (le_top : U ≤ ⊤)).op t = r • g := by
     apply Subtype.ext
@@ -246,7 +246,7 @@ theorem notMem_of_mem_nonvanishingLocus {n : ℤ} {f : A} (hf : f ∈ 𝒜 1)
     have hg : g.val y = (LocalizedModule.mk (f ^ m)
         ⟨f ^ N, y.val.asHomogeneousIdeal.toIdeal.primeCompl.pow_mem y.property N⟩ :
           LocalizedModule y.val.asHomogeneousIdeal.toIdeal.primeCompl A) :=
-      degreeZeroToSection_fraction 𝒜 (twistGrading 𝒜 n) hf N (f ^ m) hfm y
+      AlgebraicGeometry.ProjectiveSpectrum.Proj.degreeZeroToSection_fraction 𝒜 (AlgebraicGeometry.ProjectiveSpectrum.Proj.twistGrading 𝒜 n) hf N (f ^ m) hfm y
     rw [show HomogeneousLocalization.val (r.val y) = _ from val_awayToSection_mk 𝒜 hf m a ha' y,
       hg, LocalizedModule.mk_smul_mk, LocalizedModule.mk_eq]
     refine ⟨1, ?_⟩
@@ -291,22 +291,22 @@ theorem exists_eq_mk_of_mem_degreeOne {n : ℤ} {f : A} (hf : f ∈ 𝒜 1)
         t.val ⟨y, trivial⟩ = LocalizedModule.mk a
           ⟨f ^ N, y.asHomogeneousIdeal.toIdeal.primeCompl.pow_mem hy N⟩ := by
   set U : (AlgebraicGeometry.Proj 𝒜).Opens := Proj.basicOpen 𝒜 f
-  obtain ⟨z, hz⟩ := degreeZeroToSection_surjective 𝒜 (twistGrading 𝒜 n) hf one_pos
+  obtain ⟨z, hz⟩ := AlgebraicGeometry.ProjectiveSpectrum.Proj.degreeZeroToSection_surjective 𝒜 (AlgebraicGeometry.ProjectiveSpectrum.Proj.twistGrading 𝒜 n) hf one_pos
     ((Stacks.ProjTwistSection.twistingModule 𝒜 n).presheaf.map (homOfLE (le_top : U ≤ ⊤)).op t)
   obtain ⟨N, a, ha, hza⟩ :=
-    Stacks.SheafOfModules.degreeZeroLocalization_exists_fraction 𝒜 (twistGrading 𝒜 n) hf z
+    Stacks.SheafOfModules.degreeZeroLocalization_exists_fraction 𝒜 (AlgebraicGeometry.ProjectiveSpectrum.Proj.twistGrading 𝒜 n) hf z
   have hval : ∀ (y : AlgebraicGeometry.Proj 𝒜) (hy : f ∉ y.asHomogeneousIdeal),
       t.val ⟨y, trivial⟩ = LocalizedModule.mk a
         ⟨f ^ N, y.asHomogeneousIdeal.toIdeal.primeCompl.pow_mem hy N⟩ := by
     intro y hy
     have h := congrArg (fun s => s.val ⟨y, hy⟩) hz
-    change moduleToFiber 𝒜 f ⟨y, hy⟩ z.val = t.val ⟨y, trivial⟩ at h
-    rw [← h, hza, moduleToFiber_mk]
+    change AlgebraicGeometry.ProjectiveSpectrum.Proj.moduleToFiber 𝒜 f ⟨y, hy⟩ z.val = t.val ⟨y, trivial⟩ at h
+    rw [← h, hza, AlgebraicGeometry.ProjectiveSpectrum.Proj.moduleToFiber_mk]
   by_cases hN : 0 ≤ (N : ℤ) + n
   · refine ⟨N, ((N : ℤ) + n).toNat, a, by omega, ?_, hval⟩
-    simpa [twistGrading, integerGrading, hN] using ha
+    simpa [AlgebraicGeometry.ProjectiveSpectrum.Proj.twistGrading, AlgebraicGeometry.ProjectiveSpectrum.Proj.integerGrading, hN] using ha
   · have ha0 : a = 0 := by
-      have : a ∈ (⊥ : Submodule ℤ A) := by simpa [twistGrading, integerGrading, hN] using ha
+      have : a ∈ (⊥ : Submodule ℤ A) := by simpa [AlgebraicGeometry.ProjectiveSpectrum.Proj.twistGrading, AlgebraicGeometry.ProjectiveSpectrum.Proj.integerGrading, hN] using ha
       simpa using this
     refine ⟨N + (-((N : ℤ) + n)).toNat, 0, 0, by omega, zero_mem _, fun y hy => ?_⟩
     rw [hval y hy, ha0, LocalizedModule.zero_mk, LocalizedModule.zero_mk]

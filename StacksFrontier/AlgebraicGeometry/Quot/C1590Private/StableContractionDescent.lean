@@ -39,13 +39,15 @@ and holds for a stable model glued from local ones.
 * [Stacks Project, Tag 0D2P](https://stacks.math.columbia.edu/tag/0D2P)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Stacks.AlgebraicGeometry.TopDegreeBaseChange
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Stacks.AlgebraicGeometry.TopDegreeBaseChange
 
 attribute [local instance 2000] HasDerivedCategory.standard
 
 namespace AlgebraicGeometry.C1590Private
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
@@ -55,22 +57,22 @@ over `K`, with `X` proper of dimension at most one and `W` a proper nodal curve 
 `H⁰(W, 𝒪_W) = K`. If the base change `c' : X' ⟶ W'` of `c` along `Spec K' ⟶ Spec K` is a
 stable contraction, then so is `c`. -/
 theorem isStableContraction_of_isPullback_spec {K K' : Type u} [Field K] [Field K']
-    [Algebra K K'] {X W X' W' : Scheme.{u}} {f : X ⟶ Spec (.of K)} {gW : W ⟶ Spec (.of K)}
-    {c : X ⟶ W} (hc : c ≫ gW = f) {f' : X' ⟶ Spec (.of K')} {gW' : W' ⟶ Spec (.of K')}
+    [Algebra K K'] {X W X' W' : AlgebraicGeometry.Scheme.{u}} {f : X ⟶ AlgebraicGeometry.Spec (.of K)} {gW : W ⟶ AlgebraicGeometry.Spec (.of K)}
+    {c : X ⟶ W} (hc : c ≫ gW = f) {f' : X' ⟶ AlgebraicGeometry.Spec (.of K')} {gW' : W' ⟶ AlgebraicGeometry.Spec (.of K')}
     {c' : X' ⟶ W'} (pX : X' ⟶ X) (pW : W' ⟶ W)
-    (hW : IsPullback pW gW' gW (Spec.map (CommRingCat.ofHom (algebraMap K K'))))
-    (hcsq : IsPullback pX c' c pW) [IsProper f] (hdimX : topologicalKrullDim X ≤ 1)
-    [IsProper gW] (hdimW : topologicalKrullDim W = 1)
-    [IsIso ((Scheme.ΓSpecIso (.of K)).inv ≫ gW.appTop)]
-    (hnodal : letI : W.Over (Spec (.of K)) := ⟨gW⟩; Stacks.Curves.HasAtWorstNodalSingularities K W)
+    (hW : IsPullback pW gW' gW (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap K K'))))
+    (hcsq : IsPullback pX c' c pW) [AlgebraicGeometry.IsProper f] (hdimX : topologicalKrullDim X ≤ 1)
+    [AlgebraicGeometry.IsProper gW] (hdimW : topologicalKrullDim W = 1)
+    [IsIso ((AlgebraicGeometry.Scheme.ΓSpecIso (.of K)).inv ≫ gW.appTop)]
+    (hnodal : letI : W.Over (AlgebraicGeometry.Spec (.of K)) := ⟨gW⟩; Stacks.Curves.HasAtWorstNodalSingularities K W)
     (h' : IsStableContraction f' gW' c') : IsStableContraction f gW c := by
-  let gK : Spec (.of K') ⟶ Spec (.of K) := Spec.map (CommRingCat.ofHom (algebraMap K K'))
-  have : Flat gK := Flat.SpecMap_iff.mpr (RingHom.flat_algebraMap_iff.mpr inferInstance)
-  have : Surjective gK := ⟨fun _ => ⟨Classical.arbitrary _, Subsingleton.elim _ _⟩⟩
-  have : Flat pW := MorphismProperty.of_isPullback hW.flip inferInstance
-  have : Surjective pW := MorphismProperty.of_isPullback hW.flip inferInstance
-  have : IsProper (c ≫ gW) := hc ▸ ‹IsProper f›
-  have : IsProper c := IsProper.of_comp c gW
+  let gK : AlgebraicGeometry.Spec (.of K') ⟶ AlgebraicGeometry.Spec (.of K) := AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap K K'))
+  have : AlgebraicGeometry.Flat gK := AlgebraicGeometry.Flat.SpecMap_iff.mpr (RingHom.flat_algebraMap_iff.mpr inferInstance)
+  have : AlgebraicGeometry.Surjective gK := ⟨fun _ => ⟨Classical.arbitrary _, Subsingleton.elim _ _⟩⟩
+  have : AlgebraicGeometry.Flat pW := MorphismProperty.of_isPullback hW.flip inferInstance
+  have : AlgebraicGeometry.Surjective pW := MorphismProperty.of_isPullback hW.flip inferInstance
+  have : AlgebraicGeometry.IsProper (c ≫ gW) := hc ▸ ‹AlgebraicGeometry.IsProper f›
+  have : AlgebraicGeometry.IsProper c := AlgebraicGeometry.IsProper.of_comp c gW
   have hdimc : ∀ y : W, topologicalKrullDim (c.fiber y) ≤ ((1 : ℕ) : WithBot ℕ∞) := fun y =>
     (Topology.IsInducing.topologicalKrullDim_le (c.fiberι y).isEmbedding.isInducing).trans hdimX
   obtain ⟨hR, hU⟩ := isZero_and_isIso_of_isPullback_of_surjective hcsq hdimc
@@ -84,18 +86,18 @@ theorem isStableContraction_of_isPullback_spec {K K' : Type u} [Field K] [Field 
       isIso_unitToPushforwardObjUnit := hU
       isZero_rightDerived_one := (Stacks.DerivedIndexing.isZero_rightDerived_obj_iff _ 1 _).2 hR
       isAmple := ?_ }
-  have : IsProper gW' := h'.isProper
+  have : AlgebraicGeometry.IsProper gW' := h'.isProper
   obtain ⟨hω', hL'⟩ := h'.isAmple
-  let : W.Over (Spec (.of K)) := ⟨gW⟩
-  have : IsProper (W ↘ Spec (.of K)) := inferInstanceAs (IsProper gW)
-  have : IsIso ((Scheme.ΓSpecIso (.of K)).inv ≫ (W ↘ Spec (.of K)).appTop) :=
-    inferInstanceAs (IsIso ((Scheme.ΓSpecIso (.of K)).inv ≫ gW.appTop))
+  let : W.Over (AlgebraicGeometry.Spec (.of K)) := ⟨gW⟩
+  have : AlgebraicGeometry.IsProper (W ↘ AlgebraicGeometry.Spec (.of K)) := inferInstanceAs (AlgebraicGeometry.IsProper gW)
+  have : IsIso ((AlgebraicGeometry.Scheme.ΓSpecIso (.of K)).inv ≫ (W ↘ AlgebraicGeometry.Spec (.of K)).appTop) :=
+    inferInstanceAs (IsIso ((AlgebraicGeometry.Scheme.ΓSpecIso (.of K)).inv ≫ gW.appTop))
   have : ConnectedSpace W := connectedSpace_of_isIso_globalSections K gW
   have hω : AlgebraicGeometry.SheafOfModules.IsInvertible W.presheaf W.ringCatSheaf.property
       (Stacks.Duality.dualizingSheafOverField gW) :=
     isInvertible_dualizingSheafOverField_of_hasAtWorstNodalSingularities K W hdimW hnodal
-  have : CompactSpace W := QuasiCompact.compactSpace_of_compactSpace gW
-  have : QuasiSeparatedSpace W := quasiSeparatedSpace_of_quasiSeparated gW
+  have : CompactSpace W := AlgebraicGeometry.QuasiCompact.compactSpace_of_compactSpace gW
+  have : QuasiSeparatedSpace W := AlgebraicGeometry.quasiSeparatedSpace_of_quasiSeparated gW
   have := hω'
   let e : Stacks.Duality.dualizingSheafOverField gW' ≅
       Stacks.AmpleLocallyClosed.pullbackModule pW (Stacks.Duality.dualizingSheafOverField gW) :=
@@ -106,8 +108,8 @@ theorem isStableContraction_of_isPullback_spec {K K' : Type u} [Field K] [Field 
     (Stacks.RelativeVeryAmple.isAmple_congr _ _ e).1
       (Stacks.PowerFamilyBridge.isAmple_of_modulesIsAmple W' _ hL')
   have hA : Stacks.Ample.IsAmple W (Stacks.Duality.dualizingSheafOverField gW) :=
-    Stacks.Descent.isAmple_of_forall_isAmple_pullbackModule_of_affineFlatCover (V := Spec (.of K))
-      gW _ (m := 1) (T := fun _ => Spec (.of K')) (t := fun _ => gK)
+    Stacks.Descent.isAmple_of_forall_isAmple_pullbackModule_of_affineFlatCover (V := AlgebraicGeometry.Spec (.of K))
+      gW _ (m := 1) (T := fun _ => AlgebraicGeometry.Spec (.of K')) (t := fun _ => gK)
       (fun v => ⟨0, gK.surjective v⟩) (Y' := fun _ => W') (pr := fun _ => pW)
       (q' := fun _ => gW') (fun _ => hW) (fun _ => hA')
   exact ⟨hω, Stacks.PowerFamilyBridge.modulesIsAmple_of_isAmple W _ hA⟩
@@ -157,16 +159,16 @@ theorem IsFibrewiseStableContraction.of_cover {A D : AlgebraicSpaces B integerBa
     (hA : ∀ (P : Space.FieldValuedPoint B integerBase hZ (schemeSpace U).obj)
       ⦃V : BigFppfOver B integerBase hZ⦄ (v : V ⟶ P.siteObject) (q : yoneda.obj V ⟶ A.obj),
       IsPullback q (yoneda.map v) (a ≫ p).hom (yonedaEquiv.symm P.value) →
-        IsProper ((BigFppfOver.toScheme B integerBase hZ).map v) ∧
+        AlgebraicGeometry.IsProper ((BigFppfOver.toScheme B integerBase hZ).map v) ∧
           topologicalKrullDim ((BigFppfOver.toScheme B integerBase hZ).obj V) ≤ 1)
     (hD : ∀ (P : Space.FieldValuedPoint B integerBase hZ (schemeSpace U).obj)
       ⦃W : BigFppfOver B integerBase hZ⦄ (w : W ⟶ P.siteObject) (r : yoneda.obj W ⟶ D.obj),
       IsPullback r (yoneda.map w) p.hom (yonedaEquiv.symm P.value) →
-        let fW : (BigFppfOver.toScheme B integerBase hZ).obj W ⟶ Spec (.of P.carrier) :=
+        let fW : (BigFppfOver.toScheme B integerBase hZ).obj W ⟶ AlgebraicGeometry.Spec (.of P.carrier) :=
           (BigFppfOver.toScheme B integerBase hZ).map w
-        IsProper fW ∧ topologicalKrullDim ((BigFppfOver.toScheme B integerBase hZ).obj W) = 1 ∧
-          IsIso ((Scheme.ΓSpecIso (.of P.carrier)).inv ≫ fW.appTop) ∧
-          (letI : ((BigFppfOver.toScheme B integerBase hZ).obj W).Over (Spec (.of P.carrier)) :=
+        AlgebraicGeometry.IsProper fW ∧ topologicalKrullDim ((BigFppfOver.toScheme B integerBase hZ).obj W) = 1 ∧
+          IsIso ((AlgebraicGeometry.Scheme.ΓSpecIso (.of P.carrier)).inv ≫ fW.appTop) ∧
+          (letI : ((BigFppfOver.toScheme B integerBase hZ).obj W).Over (AlgebraicGeometry.Spec (.of P.carrier)) :=
               ⟨fW⟩;
             Stacks.Curves.HasAtWorstNodalSingularities P.carrier
               ((BigFppfOver.toScheme B integerBase hZ).obj W)))
@@ -185,14 +187,14 @@ theorem IsFibrewiseStableContraction.of_cover {A D : AlgebraicSpaces B integerBa
   have : PreservesLimitsOfShape WalkingCospan T :=
     Space.preservesLimitsOfShape_walkingCospan_toScheme B integerBase hZ
   let t : P.siteObject ⟶ U := P.value
-  obtain ⟨x₀⟩ : Nonempty (T.obj P.siteObject) := inferInstanceAs (Nonempty (Spec (.of P.carrier)))
+  obtain ⟨x₀⟩ : Nonempty (T.obj P.siteObject) := inferInstanceAs (Nonempty (AlgebraicGeometry.Spec (.of P.carrier)))
   obtain ⟨i, s', hs'⟩ := hsurj (T.map t x₀)
   have hE := (IsPullback.of_hasPullback t (u i)).map T
-  obtain ⟨z₀, -, -⟩ := Scheme.Pullback.exists_preimage_pullback x₀ s' hs'.symm
-  let z : T.obj (pullback t (u i)) := hE.isoPullback.inv z₀
+  obtain ⟨z₀, -, -⟩ := AlgebraicGeometry.Scheme.Pullback.exists_preimage_pullback x₀ s' hs'.symm
+  let z : T.obj (Limits.pullback t (u i)) := hE.isoPullback.inv z₀
   let P' := residuePointVia (pullback.snd t (u i)) z
-  let ν : P'.siteObject ⟶ pullback t (u i) :=
-    Space.residueFieldMap B integerBase hZ (pullback t (u i)) z _
+  let ν : P'.siteObject ⟶ Limits.pullback t (u i) :=
+    Space.residueFieldMap B integerBase hZ (Limits.pullback t (u i)) z _
   let ρ : P'.siteObject ⟶ P.siteObject := ν ≫ pullback.fst t (u i)
   have hbot : yoneda.map ρ ≫ yonedaEquiv.symm P.value =
       yonedaEquiv.symm P'.value ≫ (schemeSpaceMap (u i)).hom := by
@@ -205,7 +207,7 @@ theorem IsFibrewiseStableContraction.of_cover {A D : AlgebraicSpaces B integerBa
   let sV := pullback.snd v ρ
   let fW := pullback.fst w ρ
   let sW := pullback.snd w ρ
-  let m' : pullback v ρ ⟶ pullback w ρ := pullback.map v ρ w ρ m (𝟙 _) (𝟙 _)
+  let m' : Limits.pullback v ρ ⟶ Limits.pullback w ρ := pullback.map v ρ w ρ m (𝟙 _) (𝟙 _)
     (by rw [Category.comp_id, hmw]) (by simp)
   have hm'w : m' ≫ sW = sV := (pullback.lift_snd _ _ _).trans (Category.comp_id _)
   have hm'f : m' ≫ fW = fV ≫ m := pullback.lift_fst _ _ _
@@ -224,12 +226,12 @@ theorem IsFibrewiseStableContraction.of_cover {A D : AlgebraicSpaces B integerBa
         Category.assoc]
       exact hq'g.symm
   have hstab := ((h i) P').2 sV sW q' r' m' hq' hr' hm'w hm'r
-  let ρT : Spec (.of P'.carrier) ⟶ Spec (.of P.carrier) := T.map ρ
-  let : Algebra P.carrier P'.carrier := (Spec.preimage ρT).hom.toAlgebra
-  have hρ : Spec.map (CommRingCat.ofHom (algebraMap P.carrier P'.carrier)) = T.map ρ :=
-    Spec.map_preimage ρT
+  let ρT : AlgebraicGeometry.Spec (.of P'.carrier) ⟶ AlgebraicGeometry.Spec (.of P.carrier) := T.map ρ
+  let : Algebra P.carrier P'.carrier := (AlgebraicGeometry.Spec.preimage ρT).hom.toAlgebra
+  have hρ : AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap P.carrier P'.carrier)) = T.map ρ :=
+    AlgebraicGeometry.Spec.map_preimage ρT
   have hWs : IsPullback (T.map fW) (T.map sW) (T.map w)
-      (Spec.map (CommRingCat.ofHom (algebraMap P.carrier P'.carrier))) := by
+      (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap P.carrier P'.carrier))) := by
     rw [hρ]
     exact (IsPullback.of_hasPullback w ρ).map T
   have hcsq : IsPullback fV m' m fW := by
@@ -300,7 +302,7 @@ theorem isFibrewiseStableContraction_of_cover {g : ℕ} {X x : CurveFamily B hZ}
     exact ⟨hp, hd.le⟩
   · obtain ⟨i, y, hy⟩ := hsurj (T.map (inv b) s)
     refine ⟨i, T.map (bi i) y, ?_⟩
-    rw [← Scheme.Hom.comp_apply, ← T.map_comp, hψb i, T.map_comp, Scheme.Hom.comp_apply, hy]
+    rw [← AlgebraicGeometry.Scheme.Hom.comp_apply, ← T.map_comp, hψb i, T.map_comp, AlgebraicGeometry.Scheme.Hom.comp_apply, hy]
     change (T.map (inv b) ≫ T.map b) s = s
     rw [← T.map_comp, IsIso.inv_hom_id, T.map_id]
     rfl
@@ -344,8 +346,8 @@ theorem isStableCurveFamily_of_isFibrewiseStableContraction {g : ℕ} {X x : Cur
     obtain ⟨hprop, hdim, hH0, -⟩ := fibre_properties_of_isPrestableCurveFamily hX
       (Space.FieldValuedPoint.map B integerBase hZ (schemeSpace x.base).obj
         (schemeSpaceMap (inv b)).hom P) v q hq₀
-    have : IsProper ((BigFppfOver.toScheme B integerBase hZ).map v) := hprop
-    have : IsIso ((Scheme.ΓSpecIso (.of P.carrier)).inv ≫
+    have : AlgebraicGeometry.IsProper ((BigFppfOver.toScheme B integerBase hZ).map v) := hprop
+    have : IsIso ((AlgebraicGeometry.Scheme.ΓSpecIso (.of P.carrier)).inv ≫
         ((BigFppfOver.toScheme B integerBase hZ).map v).appTop) := hH0
     have hgV : genus ((BigFppfOver.toScheme B integerBase hZ).map v) = g :=
       (hgen (Space.FieldValuedPoint.map B integerBase hZ (schemeSpace x.base).obj
@@ -361,3 +363,4 @@ theorem isStableCurveFamily_of_isFibrewiseStableContraction {g : ℕ} {X x : Cur
 end AlgebraicGeometry.C1590Private
 
 end
+end Stacks

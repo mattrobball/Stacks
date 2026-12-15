@@ -32,15 +32,17 @@ descent (`Stacks.RangeDescent.mem_range_of_isPushout_cover`) shows that `b` come
 * [Stacks Project, Tag 0D16](https://stacks.math.columbia.edu/tag/0D16)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-- The structure map of a representable morphism, read through the base-changed charts, is
 locally surjective as soon as the structure map is. -/
@@ -78,10 +80,10 @@ theorem surjective_appTop_snd_of_isLocallySurjective_fSharp {Z Z' : AlgebraicSpa
     (i : Z ⟶ Z') (hrep : yoneda.relativelyRepresentable i.hom)
     (hsurj : Presheaf.IsLocallySurjective (SmallEtale.topology B S hS Z'.obj)
       (smallEtaleRingedToposHom B S hS i).fSharp.hom)
-    (haff : ∀ W : SmallEtale B S hS Z'.obj, IsAffine
+    (haff : ∀ W : SmallEtale B S hS Z'.obj, AlgebraicGeometry.IsAffine
         (((BigFppfOver.toScheme B S hS).obj W.obj.left)) →
-      IsAffine ((BigFppfOver.toScheme B S hS).obj (hrep.pullback W.obj.hom)))
-    (V : SmallEtale B S hS Z'.obj) (hV : IsAffine
+      AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj (hrep.pullback W.obj.hom)))
+    (V : SmallEtale B S hS Z'.obj) (hV : AlgebraicGeometry.IsAffine
         (((BigFppfOver.toScheme B S hS).obj V.obj.left))) :
     Function.Surjective ((BigFppfOver.toScheme B S hS).map (hrep.snd V.obj.hom)).appTop := by
   classical
@@ -92,11 +94,11 @@ theorem surjective_appTop_snd_of_isLocallySurjective_fSharp {Z Z' : AlgebraicSpa
     SmallEtale.exists_finite_affine_etale_ofArrows_le B S hS Z'.obj hV
       (Presheaf.imageSieve_mem (SmallEtale.topology B S hS Z'.obj)
         (cartesianProjectionSharp B S hS i hrep).hom b)
-  obtain ⟨hjs, het⟩ := (Scheme.ofArrows_mem_precoverage_iff (P := @Etale)).1 hcov
+  obtain ⟨hjs, het⟩ := (AlgebraicGeometry.Scheme.ofArrows_mem_precoverage_iff (P := @AlgebraicGeometry.Etale)).1 hcov
   have := hV
-  have : IsAffine ((BigFppfOver.toScheme B S hS).obj (hrep.pullback V.obj.hom)) := haff V hV
-  have : ∀ k, IsAffine (((BigFppfOver.toScheme B S hS).obj (z k).obj.left)) := hzaff
-  have : ∀ k, IsAffine ((BigFppfOver.toScheme B S hS).obj (hrep.pullback (z k).obj.hom)) :=
+  have : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj (hrep.pullback V.obj.hom)) := haff V hV
+  have : ∀ k, AlgebraicGeometry.IsAffine (((BigFppfOver.toScheme B S hS).obj (z k).obj.left)) := hzaff
+  have : ∀ k, AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj (hrep.pullback (z k).obj.hom)) :=
     fun k => haff (z k) (hzaff k)
   let fV := ((BigFppfOver.toScheme B S hS).map (hrep.snd V.obj.hom)).appTop
   let fz : ∀ k, _ := fun k => ((BigFppfOver.toScheme B S hS).map (hrep.snd (z k).obj.hom)).appTop
@@ -124,7 +126,7 @@ theorem surjective_appTop_snd_of_isLocallySurjective_fSharp {Z Z' : AlgebraicSpa
       ((BigFppfOver.toScheme B S hS).map (φ k).hom.left) :=
     fun k => isPullback_smallBaseChange_map B S hS i hrep (φ k)
   have hpush : ∀ k, IsPushout fV (gφ k) (hφ k) (fz k) :=
-    fun k => isPushout_appTop_of_isPullback (hsq k)
+    fun k => AlgebraicGeometry.isPushout_appTop_of_isPullback (hsq k)
   have : ∀ k, IsScalarTower Γ(((BigFppfOver.toScheme B S hS).obj V.obj.left), ⊤)
       Γ(((BigFppfOver.toScheme B S hS).obj (z k).obj.left), ⊤)
       Γ((BigFppfOver.toScheme B S hS).obj (hrep.pullback (z k).obj.hom), ⊤) :=
@@ -140,8 +142,8 @@ theorem surjective_appTop_snd_of_isLocallySurjective_fSharp {Z Z' : AlgebraicSpa
     fun k => (CommRingCat.isPushout_iff_isPushout).1 (hpush k).flip
   have : ∀ k, Module.Flat Γ(((BigFppfOver.toScheme B S hS).obj V.obj.left), ⊤)
       Γ(((BigFppfOver.toScheme B S hS).obj (z k).obj.left), ⊤) := fun k =>
-    have : Etale ((BigFppfOver.toScheme B S hS).map (φ k).hom.left) := het k
-    HasRingHomProperty.appTop @Flat (f := (BigFppfOver.toScheme B S hS).map (φ k).hom.left)
+    have : AlgebraicGeometry.Etale ((BigFppfOver.toScheme B S hS).map (φ k).hom.left) := het k
+    AlgebraicGeometry.HasRingHomProperty.appTop @AlgebraicGeometry.Flat (f := (BigFppfOver.toScheme B S hS).map (φ k).hom.left)
       inferInstance
   have hcovp : ∀ p : PrimeSpectrum Γ(((BigFppfOver.toScheme B S hS).obj V.obj.left), ⊤), ∃ k,
       ∃ q : PrimeSpectrum Γ(((BigFppfOver.toScheme B S hS).obj (z k).obj.left), ⊤),
@@ -151,11 +153,11 @@ theorem surjective_appTop_snd_of_isLocallySurjective_fSharp {Z Z' : AlgebraicSpa
     obtain ⟨k, w, hw⟩ := hjs ((((BigFppfOver.toScheme B S hS).obj V.obj.left)).isoSpec.inv.base p)
     refine ⟨k, (((BigFppfOver.toScheme B S hS).obj (z k).obj.left)).toSpecΓ.base w, ?_⟩
     have h := congrArg (fun m => m.base w)
-      (Scheme.toSpecΓ_naturality ((BigFppfOver.toScheme B S hS).map (φ k).hom.left))
-    simp only [Scheme.Hom.comp_base, TopCat.comp_app] at h
+      (AlgebraicGeometry.Scheme.toSpecΓ_naturality ((BigFppfOver.toScheme B S hS).map (φ k).hom.left))
+    simp only [AlgebraicGeometry.Scheme.Hom.comp_base, TopCat.comp_app] at h
     change ((BigFppfOver.toScheme B S hS).map (φ k).hom.left) w = _ at hw
     rw [hw] at h
-    change (Spec.map (gφ k)).base _ = p
+    change (AlgebraicGeometry.Spec.map (gφ k)).base _ = p
     rw [← h]
     have hi := congrArg (fun f => f.base p)
       ((BigFppfOver.toScheme B S hS).obj V.obj.left).isoSpec.inv_hom_id
@@ -177,3 +179,4 @@ theorem surjective_appTop_snd_of_isLocallySurjective_fSharp {Z Z' : AlgebraicSpa
 end AlgebraicGeometry.Space
 
 end
+end Stacks

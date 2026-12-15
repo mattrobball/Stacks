@@ -115,8 +115,8 @@ theorem stalk_isDomain_of_smoothAt (k : Type u) [Field k] (X : Scheme.{u})
   have hform : Algebra.IsSmoothAt A q.asIdeal :=
     (AlgebraicGeometry.formallySmooth_stalkMap_iff V hV U hU hVU hxU).symm.mpr
       (hsm.formallySmooth_stalkMap f x)
-  exact ((Algebra.isSmoothAt_tfae_localKrullDim_and_isRegularLocalRing q
-      (X.presheaf.stalk x)).2 hform).isDomain _
+  exact (letI := ((Algebra.isSmoothAt_tfae_localKrullDim_and_isRegularLocalRing q
+      (X.presheaf.stalk x)).2 hform); IsRegularLocalRing.isDomain _)
 
 /-- An irreducible set meeting an open set lies in any closed set containing that intersection. -/
 private theorem subset_of_isPreirreducible_of_inter_subset {X : Type*} [TopologicalSpace X]
@@ -213,13 +213,13 @@ private theorem exists_mem_irreducibleComponents_of_mem_support_vanishingIdeal
     ∃ C ∈ irreducibleComponents X, P C ∧ x ∈ C := by
   let S := {C : Set X // C ∈ irreducibleComponents X ∧ P C}
   have hcomponents : LocallyFinite (fun C : irreducibleComponents X => (C : Set X)) := by
-    simpa using locallyFinite_irreducibleComponents_image (𝟙 X)
+    simpa using AlgebraicGeometry.locallyFinite_irreducibleComponents_image (𝟙 X)
   have hclosed : IsClosed (⋃ C : S, (C.val : Set X)) :=
-    (locallyFinite_component_subfamily hcomponents P).isClosed_iUnion fun C =>
+    (TopologicalSpace.locallyFinite_component_subfamily hcomponents P).isClosed_iUnion fun C =>
       isClosed_of_mem_irreducibleComponents C.val C.property.1
   change x ∈ ((Scheme.IdealSheafData.vanishingIdeal
     (⨆ C : S, Closeds.closure C.val)).support : Set X) at hx
-  rw [Scheme.IdealSheafData.coe_support_vanishingIdeal, coe_iSup_closure_eq_iUnion_of_isClosed
+  rw [Scheme.IdealSheafData.coe_support_vanishingIdeal, TopologicalSpace.coe_iSup_closure_eq_iUnion_of_isClosed
     (fun C : S => C.val) (fun C => isClosed_of_mem_irreducibleComponents C.val C.property.1)
         hclosed] at hx
   obtain ⟨C, hxC⟩ := Set.mem_iUnion.mp hx
@@ -232,11 +232,11 @@ over a field with at worst nodal singularities, is a node of the ambient curve. 
 theorem isNode_of_mem_intersection_complementaryCurve
     {k : Type u} [Field k] {X : Scheme.{u}} [X.Over (Spec (.of k))]
     [LocallyOfFiniteType (X ↘ Spec (.of k))]
-    (hX_equidimensional : Equidimensional X)
+    (hX_equidimensional : TopologicalSpace.Equidimensional X)
     (hX_dimension : topologicalKrullDim X = 1)
     (hX_nodal : HasAtWorstNodalSingularities k X)
-    (I : X.IdealSheafData) [IsReduced I.subscheme]
-    (hY_equidimensional : Equidimensional I.subscheme)
+    (I : X.IdealSheafData) [AlgebraicGeometry.IsReduced I.subscheme]
+    (hY_equidimensional : TopologicalSpace.Equidimensional I.subscheme)
     (hY_dimension : topologicalKrullDim I.subscheme = 1) :
     let U : X.Opens := ⟨I.supportᶜ, I.support.isClosed.isOpen_compl⟩
     ∀ y : (I ⊔ U.ι.ker).subscheme, IsNode k X ((I ⊔ U.ι.ker).subschemeι.base y) := by

@@ -69,17 +69,19 @@ The conclusion is stated for covering families indexed in every universe `w`.
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe w u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 open SpacesDescent
 
 section Spaces
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- An algebraic space over a scheme in the big fppf site of `S` whose structure morphism is of
 finite presentation, flat, proper and of relative dimension at most one: the condition cutting
@@ -157,10 +159,10 @@ of Stacks 0D1G (`AlgebraicGeometry.cartesianProperFlatProjection_isStackInGroupo
 bound on the relative dimension added to the three conditions, as the proof of Stacks 0D52
 asks. -/
 theorem cartesianCurveSpacesProjection_isStackInGroupoids :
-    (cartesianCurveSpacesProjection B S hS).IsStackInGroupoids.{w}
-      (BigFppfOver.topology B S hS) :=
+    (CategoryTheory.Functor.IsStackInGroupoids.{w} (cartesianCurveSpacesProjection B S hS)
+      (BigFppfOver.topology B S hS)) :=
   have := spacesProjection_isFibered B S hS
-  Functor.isStackInGroupoids_wideSubcategory_of_isStack_restrict (spacesProjection B S hS)
+  CategoryTheory.Functor.isStackInGroupoids_wideSubcategory_of_isStack_restrict (spacesProjection B S hS)
     (isFiniteTypeSpace B S hS) (closedUnderStronglyCartesian_isFiniteTypeSpace B S hS)
     (isCurveSpace B S hS) (isCurveSpace_le_isFiniteTypeSpace B S hS)
     (BigFppfOver.topology B S hS) (finiteTypeSpacesProjection_isStack_of_bootstrap B S hS)
@@ -224,17 +226,17 @@ flat, proper and of relative dimension at most one over their base, with cartesi
 morphisms. Both functors are the identity on underlying data, and the two composites are the
 identity functors on the nose. -/
 def curveFamilyEquivalence :
-    BasedCategory.Equivalence (BasedCategory.ofFunctor (cartesianCurveSpacesProjection B
+    CategoryTheory.BasedCategory.Equivalence (BasedCategory.ofFunctor (cartesianCurveSpacesProjection B
       integerBase hZ)) (BasedCategory.ofFunctor (curvesProjectionOver B hZ)) where
   functor := { toFunctor := cartesianCurveSpacesToCurveFamily B hZ, w := rfl }
   inverse := { toFunctor := curveFamilyToCartesianCurveSpaces B hZ, w := rfl }
-  unitIso := eqToIso (BasedCategory.BasedFunctor.ext' rfl)
-  counitIso := eqToIso (BasedCategory.BasedFunctor.ext' rfl)
+  unitIso := eqToIso (CategoryTheory.BasedCategory.BasedFunctor.ext' rfl)
+  counitIso := eqToIso (CategoryTheory.BasedCategory.BasedFunctor.ext' rfl)
 
 /-- The category of families of curves is a stack over the big fppf site of `Spec(ℤ)`, through
 its projection to that site: Stacks 042W applied to `AlgebraicGeometry.curveFamilyEquivalence`. -/
 theorem curvesProjectionOver_isStack :
-    (curvesProjectionOver B hZ).IsStack (BigFppfOver.topology B integerBase hZ) :=
+    (CategoryTheory.Functor.IsStack (curvesProjectionOver B hZ) (BigFppfOver.topology B integerBase hZ)) :=
   (curveFamilyEquivalence B hZ).isStack_of_isStackInGroupoids
     (cartesianCurveSpacesProjection_isStackInGroupoids.{u + 1} B integerBase hZ)
 
@@ -246,8 +248,8 @@ The projection of Stacks 0D4Z is the projection to the slice over `Spec(ℤ)` fo
 forgetful functor of the slice, so this is Stacks 04WV applied to
 `AlgebraicGeometry.curvesProjectionOver_isStack`, the representable presheaf of `Spec(ℤ)` being a
 sheaf because the fppf topology is subcanonical. -/
-theorem curvesProjection_isStack : (curvesProjection B hZ).IsStack B.topology :=
-  Functor.isStack_comp_forget (curvesProjectionOver B hZ)
+theorem curvesProjection_isStack : (CategoryTheory.Functor.IsStack (curvesProjection B hZ) B.topology) :=
+  CategoryTheory.Functor.isStack_comp_forget (curvesProjectionOver B hZ)
     ((isSheaf_iff_isSheaf_of_type _ _).2
       (GrothendieckTopology.Subcanonical.isSheaf_of_isRepresentable _))
     (curvesProjectionOver_isStack B hZ)
@@ -260,8 +262,9 @@ groupoids (Stacks 0D51, `AlgebraicGeometry.curvesProjection_isFiberedInGroupoids
 stack is a stack in groupoids by the implication (3) ⟹ (1) of Stacks 02ZJ. -/
 @[stacks 0D52]
 theorem curvesProjection_isStackInGroupoids :
-    (curvesProjection B hZ).IsStackInGroupoids.{w} B.topology :=
+    (CategoryTheory.Functor.IsStackInGroupoids.{w} (curvesProjection B hZ) B.topology) :=
   (curvesProjection_isStack B hZ).isStackInGroupoids
     (curvesProjection_isFiberedInGroupoids B hZ)
 
 end AlgebraicGeometry
+end Stacks

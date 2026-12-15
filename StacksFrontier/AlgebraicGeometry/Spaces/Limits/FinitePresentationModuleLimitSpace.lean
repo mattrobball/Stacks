@@ -42,15 +42,17 @@ algebraic space with a limiting cone, so that algebraicity is part of its data.
 * [Stacks Project, Tag 07SF](https://stacks.math.columbia.edu/tag/07SF)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Cardinal
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.Cardinal
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **The standing hypothesis of Stacks 07SK, read in the site.** The transition morphisms of the
 inverse system `D` are affine, its limit is an algebraic space over `S`, and the affine charts of
@@ -112,7 +114,7 @@ private theorem eventually_eq_of_chartSystem' {i₀ : I} {U₀ : BigAffineFppf B
       (BigFppfOver.toScheme B S hS)).presheaf f₀)
     (M N : Modules.{u, u} B S hS (stageAlgebraicSpace B S hS D hD i₀).obj
       (stageAlgebraicSpace B S hS D hD i₀).property)
-    (hM : M.IsFinitePresentationOnSite) (hN : N.IsFinitePresentationOnSite) (φ ψ : M ⟶ N)
+    (hM : (SheafOfModules.IsFinitePresentationOnSite M)) (hN : (SheafOfModules.IsFinitePresentationOnSite N)) (φ ψ : M ⟶ N)
     (h : (modulePullback B S hS (limitSpaceProjection B S hS D hL hD i₀)).map φ =
         (modulePullback B S hS (limitSpaceProjection B S hS D hL hD i₀)).map ψ) :
     ∃ (j : I) (e : j ⟶ i₀),
@@ -186,7 +188,7 @@ theorem eventually_eq_of_modulePullback_limitSpaceProjection_eq (i : I)
     (hQc : IsQuasiCompactSpace B S hS (D.obj i))
     (M N : Modules.{u, u} B S hS (stageAlgebraicSpace B S hS D hD i).obj
       (stageAlgebraicSpace B S hS D hD i).property)
-    (hM : M.IsFinitePresentationOnSite) (hN : N.IsFinitePresentationOnSite) (φ ψ : M ⟶ N)
+    (hM : (SheafOfModules.IsFinitePresentationOnSite M)) (hN : (SheafOfModules.IsFinitePresentationOnSite N)) (φ ψ : M ⟶ N)
     (h : (modulePullback B S hS (limitSpaceProjection B S hS D hL hD i)).map φ =
         (modulePullback B S hS (limitSpaceProjection B S hS D hL hD i)).map ψ) :
     ∃ (j : I) (e : j ⟶ i),
@@ -204,3 +206,4 @@ end Faithfulness
 end AlgebraicGeometry.Space
 
 end
+end Stacks

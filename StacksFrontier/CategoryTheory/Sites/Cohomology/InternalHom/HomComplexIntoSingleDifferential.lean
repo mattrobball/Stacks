@@ -16,11 +16,13 @@ Hom complex `𝓗om^•(E, M[0])`, whose degree-`n` term has a single component
 
 @[expose] public noncomputable section
 
-open CategoryTheory Opposite CochainComplex.HomComplex
+namespace Stacks
+open _root_.CategoryTheory Opposite _root_.CochainComplex.HomComplex
 
 universe u
 
 namespace AlgebraicGeometry.RingedSite
+open scoped _root_.AlgebraicGeometry
 
 variable (X : RingedSite.{u, u, u})
   (E : CochainComplex (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf X.O)) ℤ)
@@ -194,3 +196,4 @@ theorem evalSingle_homMap
   exact eqToHom_single_map_f_val_app X g (p + n) hp V _
 
 end AlgebraicGeometry.RingedSite
+end Stacks

@@ -38,7 +38,7 @@ noncomputable abbrev structMap (f : X ⟶ Spec (.of k)) : k →+* Γ(X, ⊤) :=
   ((Scheme.ΓSpecIso (.of k)).inv ≫ f.appTop).hom
 
 /-- The ring of global sections of an integral scheme is a domain. -/
-theorem isDomain_globalSections [IsIntegral X] : IsDomain Γ(X, ⊤) :=
+theorem isDomain_globalSections [AlgebraicGeometry.IsIntegral X] : IsDomain Γ(X, ⊤) :=
   have : Nonempty (⊤ : X.Opens) :=
     ⟨⟨(inferInstance : IrreducibleSpace X).toNonempty.some, trivial⟩⟩
   AlgebraicGeometry.IsIntegral.component_integral ⊤

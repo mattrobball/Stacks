@@ -36,6 +36,7 @@ irreducible. The spectrum of a domain is irreducible.
 * [Stacks Project, Tag 0559](https://stacks.math.columbia.edu/tag/0559)
 -/
 
+namespace Stacks
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits
@@ -45,6 +46,7 @@ open scoped TensorProduct
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- **Step F of Stacks Tag 0559.** If the coefficientwise image of `P : MvPolynomial ι R` in
 `K[xᵢ]` is irreducible for every homomorphism from `R` to a field `K`, then the hypersurface
@@ -52,12 +54,12 @@ namespace AlgebraicGeometry
 public theorem geometricallyIrreducible_specMap_mvPolynomialQuotient {R : Type u} [CommRing R]
     {ι : Type u} (P : MvPolynomial ι R)
     (hP : ∀ (K : Type u) [Field K] (φ : R →+* K), Irreducible (P.map φ)) :
-    GeometricallyIrreducible (Spec.map (CommRingCat.ofHom
+    AlgebraicGeometry.GeometricallyIrreducible (AlgebraicGeometry.Spec.map (CommRingCat.ofHom
       (algebraMap R (MvPolynomial ι R ⧸ Ideal.span {P})))) := by
-  refine ⟨geometrically_iff_of_commRing_of_isClosedUnderIsomorphisms.mpr fun K _ _ ↦ ?_⟩
+  refine ⟨AlgebraicGeometry.geometrically_iff_of_commRing_of_isClosedUnderIsomorphisms.mpr fun K _ _ ↦ ?_⟩
   have : IsDomain ((MvPolynomial ι R ⧸ Ideal.span {P}) ⊗[R] K) :=
     MvPolynomial.isDomain_quotientSpan_tensor R ι P (hP K (algebraMap R K))
-  exact (pullbackSpecIso R (MvPolynomial ι R ⧸ Ideal.span {P}) K).hom.homeomorph
+  exact (AlgebraicGeometry.pullbackSpecIso R (MvPolynomial ι R ⧸ Ideal.span {P}) K).hom.homeomorph
     |>.irreducibleSpace_iff.mpr inferInstance
 
 /-- **Step F of Stacks Tag 0559**, combined with **Stacks Tag 0557**. Let `A` be a domain with
@@ -70,7 +72,7 @@ public theorem exists_away_geometricallyIrreducible_mvPolynomialQuotient (A : Ty
     [Field Fbar] [Algebra F Fbar] [IsAlgClosed Fbar] (ι : Type u) [Finite ι]
     (P : MvPolynomial ι A)
     (hP : Irreducible (P.map ((algebraMap F Fbar).comp (algebraMap A F)))) :
-    ∃ a : A, a ≠ 0 ∧ GeometricallyIrreducible (Spec.map (CommRingCat.ofHom
+    ∃ a : A, a ≠ 0 ∧ AlgebraicGeometry.GeometricallyIrreducible (AlgebraicGeometry.Spec.map (CommRingCat.ofHom
       (algebraMap (Localization.Away a) (MvPolynomial ι (Localization.Away a) ⧸
         Ideal.span {P.map (algebraMap A (Localization.Away a))})))) := by
   obtain ⟨a, ha, h⟩ := MvPolynomial.exists_away_irreducible_map A F Fbar ι P hP
@@ -81,3 +83,4 @@ public theorem exists_away_geometricallyIrreducible_mvPolynomialQuotient (A : Ty
 end AlgebraicGeometry
 
 end
+end Stacks

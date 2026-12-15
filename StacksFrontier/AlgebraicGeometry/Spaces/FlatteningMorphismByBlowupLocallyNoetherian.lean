@@ -40,15 +40,17 @@ Noetherian base, each with the same argument as the general step it repeats.
 * [Stacks Project, Tag 06G4](https://stacks.math.columbia.edu/tag/06G4)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 attribute [local instance] pointTopology
 
@@ -62,7 +64,7 @@ is of finite type and separated, hence of finite presentation over the locally N
 (Stacks 06G4). -/
 theorem exists_isOpenImmersion_isFinitePresentation_of_isQuasiFinite_of_noetherian
     {X Y : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
-    (hN : HasEtaleLocalProperty B S hS Y (fun T : Scheme.{u} => IsLocallyNoetherian T))
+    (hN : HasEtaleLocalProperty B S hS Y (fun T : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsLocallyNoetherian T))
     (f : X ⟶ Y) (hX : IsAlgebraicSpace B S hS X) (hY : IsAlgebraicSpace B S hS Y)
     (hqf : IsQuasiFinite B S hS f) (hsep : IsSeparated B S hS f)
     (hYqc : IsQuasiCompactSpace B S hS Y)
@@ -103,7 +105,7 @@ presentation (Stacks 0874); over a locally Noetherian base that factorization is
 `Space.exists_isOpenImmersion_isFinitePresentation_of_isQuasiFinite_of_noetherian`. -/
 theorem exists_isFiniteTypeQuasicoherentIdeal_chartSectionsIdeal_eq_mul_of_noetherian
     {X W : AlgebraicSpaces B S hS} (hXqc : IsQuasiCompactSpace B S hS X.obj)
-    (hN : HasEtaleLocalProperty B S hS X.obj (fun T : Scheme.{u} => IsLocallyNoetherian T))
+    (hN : HasEtaleLocalProperty B S hS X.obj (fun T : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsLocallyNoetherian T))
     (hXqs : IsAbsolutelyQuasiSeparated B S hS B.contains_terminal X.obj)
     (φ : W ⟶ X) (hφqc : IsQuasiCompact B S hS φ.hom) (hφsep : IsSeparated B S hS φ.hom)
     (hφet : IsEtale B S hS φ.hom)
@@ -119,11 +121,11 @@ theorem exists_isFiniteTypeQuasicoherentIdeal_chartSectionsIdeal_eq_mul_of_noeth
         ∃ I' : (SheafOfModules.unit (structureRingSheaf B S hS W)).Submodule,
           IsFiniteTypeQuasicoherentIdeal B S hS W I' ∧
             ∀ V : SmallEtale B S hS W.obj,
-              IsAffine ((SmallEtale.toOver B S hS W.obj ⋙ BigFppfOver.toScheme B S hS).obj V) →
+              AlgebraicGeometry.IsAffine ((SmallEtale.toOver B S hS W.obj ⋙ BigFppfOver.toScheme B S hS).obj V) →
                 chartSectionsIdeal B S hS W (etaleIdealRestrict B S hS φ hφet J) V =
                   chartSectionsIdeal B S hS W I V * chartSectionsIdeal B S hS W I' V := by
   classical
-  have hZ : B.Contains (⊤_ Scheme.{u}) := B.contains_terminal
+  have hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u}) := B.contains_terminal
   have hWqc : IsQuasiCompactSpace B S hS W.obj :=
     isQuasiCompactSpace_source_of_isQuasiCompact B S hS X.property hXqc hφqc
   -- Stacks 0874: `φ = π ∘ j`, `j` a quasi-compact open immersion, `π` finite of finite
@@ -170,12 +172,12 @@ theorem exists_isFiniteTypeQuasicoherentIdeal_chartSectionsIdeal_eq_mul_of_noeth
     isClosedSubspace_preimage B S hS (inv jV) ZI.val W.property hVj.1 ZI.property
   have hZ'fp : IsFinitePresentation B S hS Z'.ι :=
     isFinitePresentation_of_isPullback B S hS hZ'c.1 ZI.property.1 hVj.1 W.property
-      (Subfunctor.isPullback_preimage (inv jV) ZI.val) hZIfp
+      (CategoryTheory.Subfunctor.isPullback_preimage (inv jV) ZI.val) hZIfp
   -- The inverse image `π⁻¹(U)`, a quasi-compact open subspace of `Y`.
   set UY : Subfunctor Y := U.preimage π with hUYdef
   have hUY : IsOpenSubspace B S hS UY := isOpenSubspace_preimage B S hS π U X.property hY hU
   have hUYqc : IsQuasiCompactSpace B S hS UY.toFunctor :=
-    isQuasiCompactSpace_of_iso B S hS (Subfunctor.isPullback_preimage π U).isoPullback.symm
+    isQuasiCompactSpace_of_iso B S hS (CategoryTheory.Subfunctor.isPullback_preimage π U).isoPullback.symm
       (hπfp.2.1 U.toFunctor hU.1 hUqc U.ι)
   -- `V(𝓘)` avoids `π⁻¹(U) ∩ j(W)`.
   have hWU : Disjoint (subspacePointSet B S hS Vj.toFunctor (UY.preimage Vj.ι))
@@ -218,12 +220,12 @@ theorem exists_isFiniteTypeQuasicoherentIdeal_chartSectionsIdeal_eq_mul_of_noeth
   refine ⟨fittingIdeal B S hS X.obj X.property (finiteDirectImageUnit τ hτ) 0,
     isFiniteTypeQuasicoherentIdeal_fittingIdeal X _
       (isQuasicoherentOnSite_smallBaseChangeModulePushforward B S hS τ hτ _
-        (SheafOfModules.isQuasicoherentOnSite_unit _))
+        (Root.SheafOfModules.isQuasicoherentOnSite_unit _))
       (fun A hA => moduleFinitePresentation_sections_finiteDirectImageUnit τ hτ hτfp A hA) 0,
     disjoint_idealZeroLocus_fittingIdeal_zero τ hτ U hU hτU, ?_⟩
   -- The graph of `j` over `π` splits `W ×_X Z`.
   set T := graphPoints j π φ.hom hfac Z with hTdef
-  have hP : IsAlgebraicSpace B S hS (pullback φ.hom τ.hom) := isAlgebraicSpace_pullback_hom φ τ
+  have hP : IsAlgebraicSpace B S hS (Limits.pullback φ.hom τ.hom) := isAlgebraicSpace_pullback_hom φ τ
   have hT : IsClopen T :=
     (isClopen_range_pointsMap_graph B S hS W.property hY X.property j π
         (isEtale_of_isOpenImmersion B S hS hj)
@@ -270,7 +272,7 @@ theorem exists_isFiniteTypeQuasicoherentIdeal_chartSectionsIdeal_eq_mul_of_noeth
   -- The computation of the inverse-image ideal on the affine charts of `W`.
   refine ⟨_, isFiniteTypeQuasicoherentIdeal_fittingIdeal W _
     (isQuasicoherentOnSite_smallBaseChangeModulePushforward B S hS _ he₂ _
-      (SheafOfModules.isQuasicoherentOnSite_unit _))
+      (Root.SheafOfModules.isQuasicoherentOnSite_unit _))
     (fun A hA => moduleFinitePresentation_sections_finiteDirectImageUnit _ he₂ he₂fp A hA) 0,
     fun V hV => ?_⟩
   have h := chartSectionsIdeal_etaleIdealRestrict_fittingIdeal_eq_mul φ hφet τ hτ T hT he₁ he₂ V hV
@@ -287,9 +289,9 @@ The proof is that of
 `AlgebraicGeometry.Space.exists_isFinitePresentation_preimageClosedSubspace_eq_sumClosedSubspaces`,
 with the construction on the affine charts taken over the locally Noetherian base. -/
 theorem exists_isFinitePresentation_preimageClosedSubspace_eq_sum_of_noetherian
-    (hZ : B.Contains (⊤_ Scheme.{u})) {X W : AlgebraicSpaces B S hS} (φ : W ⟶ X)
+    (hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u})) {X W : AlgebraicSpaces B S hS} (φ : W ⟶ X)
     (U : OpenSubspaces B S hS X.obj) (hXqc : IsQuasiCompactSpace B S hS X.obj)
-    (hN : HasEtaleLocalProperty B S hS X.obj (fun T : Scheme.{u} => IsLocallyNoetherian T))
+    (hN : HasEtaleLocalProperty B S hS X.obj (fun T : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsLocallyNoetherian T))
     (hXqs : IsAbsolutelyQuasiSeparated B S hS hZ X.obj)
     (hφqc : IsQuasiCompact B S hS φ.hom) (hφsep : IsSeparated B S hS φ.hom)
     (hφet : IsEtale B S hS φ.hom) (hUqc : IsQuasiCompactSpace B S hS U.val.toFunctor)
@@ -323,7 +325,7 @@ theorem exists_isFinitePresentation_preimageClosedSubspace_eq_sum_of_noetherian
       ⟨CostructuredArrow.mk (atlasHom B S hS W), atlasHom_etale B S hS W⟩
       ((presheafSurjective_iff_isSurjective_yoneda B S hS W.obj W.property _ _).1
         (atlasHom_surjective B S hS W)) _ _ fun A hA m => ?_
-    have : IsAffine ((BigFppfOver.toScheme B S hS).obj A.obj.left) := hA
+    have : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj A.obj.left) := hA
     have h₁ : definingIdealAt B S hS W (preimageClosedSubspace φ ZX) (op A) =
         chartSectionsIdeal B S hS W (etaleIdealRestrict B S hS φ hφet J) A := by
       refine (definingIdealAt_preimage_eq_definingIdealAt_postcomp B S hS φ hφet ZX A).trans ?_
@@ -344,9 +346,9 @@ is a `U`-admissible blowup of `A` flattening `F`.
 The proof is that of `AlgebraicGeometry.Space.exists_isFlatteningBlowup_of_isRepresentableSpace`,
 with Stacks 087B taken over the locally Noetherian base. -/
 theorem exists_isFlatteningBlowup_of_isRepresentableSpace_of_noetherian
-    (hZ : B.Contains (⊤_ Scheme.{u}))
+    (hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u}))
     {A : AlgebraicSpaces B S hS} (hAqc : IsQuasiCompactSpace B S hS A.obj)
-    (hN : HasEtaleLocalProperty B S hS A.obj (fun T : Scheme.{u} => IsLocallyNoetherian T))
+    (hN : HasEtaleLocalProperty B S hS A.obj (fun T : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsLocallyNoetherian T))
     (hAqs : IsAbsolutelyQuasiSeparated B S hS hZ A.obj) (U : OpenSubspaces B S hS A.obj)
     (hUqc : IsQuasiCompactSpace B S hS U.val.toFunctor)
     (hscheme : ∀ (A X : AlgebraicSpaces B S hS),
@@ -354,18 +356,18 @@ theorem exists_isFlatteningBlowup_of_isRepresentableSpace_of_noetherian
       ∀ (f : X ⟶ A), IsQuasiCompactSpace B S hS X.obj →
         IsLocallyOfFinitePresentation B S hS f.hom →
       ∀ (F : Modules.{u, u} B S hS X.obj X.property),
-          F.IsQuasicoherentOnSite → F.IsFiniteTypeOnSite →
+          (SheafOfModules.IsQuasicoherentOnSite F) → (SheafOfModules.IsFiniteTypeOnSite F) →
       ∀ (U : OpenSubspaces B S hS A.obj), IsQuasiCompactSpace B S hS U.val.toFunctor →
-        ((modulePullback B S hS (restrictOverι f U)).obj F).IsFinitePresentationOnSite →
+        (SheafOfModules.IsFinitePresentationOnSite ((modulePullback B S hS (restrictOverι f U)).obj F)) →
         IsFlatOver B S hS (restrictOver f U).property (restrictOverHom f U).hom
           ((modulePullback B S hS (restrictOverι f U)).obj F) →
       ∃ (Z : ClosedSubspaces B S hS A.obj) (A' : AlgebraicSpaces B S hS) (b : A' ⟶ A),
         IsFlatteningBlowup f F U Z b)
     {X : AlgebraicSpaces B S hS} (hXrep : IsRepresentableSpace B S hS X) (f : X ⟶ A)
     (hXqc : IsQuasiCompactSpace B S hS X.obj) (hf : IsLocallyOfFinitePresentation B S hS f.hom)
-    (F : Modules.{u, u} B S hS X.obj X.property) (hFqc : F.IsQuasicoherentOnSite)
-    (hFft : F.IsFiniteTypeOnSite)
-    (hFUfp : ((modulePullback B S hS (restrictOverι f U)).obj F).IsFinitePresentationOnSite)
+    (F : Modules.{u, u} B S hS X.obj X.property) (hFqc : (SheafOfModules.IsQuasicoherentOnSite F))
+    (hFft : (SheafOfModules.IsFiniteTypeOnSite F))
+    (hFUfp : (SheafOfModules.IsFinitePresentationOnSite ((modulePullback B S hS (restrictOverι f U)).obj F)))
     (hFUflat : IsFlatOver B S hS (restrictOver f U).property (restrictOverHom f U).hom
       ((modulePullback B S hS (restrictOverι f U)).obj F)) :
     ∃ (Z : ClosedSubspaces B S hS A.obj) (A' : AlgebraicSpaces B S hS) (b : A' ⟶ A),
@@ -418,9 +420,9 @@ and `F` a quasi-coherent `𝒪_X`-module of finite type whose restriction over `
 presentation and flat over `U`. Given the case of an affine base (`hscheme`), there is a
 `U`-admissible blowup of `A` flattening `F`. The proof is that of
 `AlgebraicGeometry.Space.exists_isFlatteningBlowup_of_schemeCase`. -/
-theorem exists_isFlatteningBlowup_of_schemeCase_of_noetherian (hZ : B.Contains (⊤_ Scheme.{u}))
+theorem exists_isFlatteningBlowup_of_schemeCase_of_noetherian (hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u}))
     {A : AlgebraicSpaces B S hS} (hAqc : IsQuasiCompactSpace B S hS A.obj)
-    (hN : HasEtaleLocalProperty B S hS A.obj (fun T : Scheme.{u} => IsLocallyNoetherian T))
+    (hN : HasEtaleLocalProperty B S hS A.obj (fun T : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsLocallyNoetherian T))
     (hAqs : IsAbsolutelyQuasiSeparated B S hS hZ A.obj) (U : OpenSubspaces B S hS A.obj)
     (hUqc : IsQuasiCompactSpace B S hS U.val.toFunctor)
     (hscheme : ∀ (A X : AlgebraicSpaces B S hS),
@@ -428,18 +430,18 @@ theorem exists_isFlatteningBlowup_of_schemeCase_of_noetherian (hZ : B.Contains (
       ∀ (f : X ⟶ A), IsQuasiCompactSpace B S hS X.obj →
         IsLocallyOfFinitePresentation B S hS f.hom →
       ∀ (F : Modules.{u, u} B S hS X.obj X.property),
-          F.IsQuasicoherentOnSite → F.IsFiniteTypeOnSite →
+          (SheafOfModules.IsQuasicoherentOnSite F) → (SheafOfModules.IsFiniteTypeOnSite F) →
       ∀ (U : OpenSubspaces B S hS A.obj), IsQuasiCompactSpace B S hS U.val.toFunctor →
-        ((modulePullback B S hS (restrictOverι f U)).obj F).IsFinitePresentationOnSite →
+        (SheafOfModules.IsFinitePresentationOnSite ((modulePullback B S hS (restrictOverι f U)).obj F)) →
         IsFlatOver B S hS (restrictOver f U).property (restrictOverHom f U).hom
           ((modulePullback B S hS (restrictOverι f U)).obj F) →
       ∃ (Z : ClosedSubspaces B S hS A.obj) (A' : AlgebraicSpaces B S hS) (b : A' ⟶ A),
         IsFlatteningBlowup f F U Z b)
     {X : AlgebraicSpaces B S hS} (f : X ⟶ A)
     (hXqc : IsQuasiCompactSpace B S hS X.obj) (hf : IsLocallyOfFinitePresentation B S hS f.hom)
-    (F : Modules.{u, u} B S hS X.obj X.property) (hFqc : F.IsQuasicoherentOnSite)
-    (hFft : F.IsFiniteTypeOnSite)
-    (hFUfp : ((modulePullback B S hS (restrictOverι f U)).obj F).IsFinitePresentationOnSite)
+    (F : Modules.{u, u} B S hS X.obj X.property) (hFqc : (SheafOfModules.IsQuasicoherentOnSite F))
+    (hFft : (SheafOfModules.IsFiniteTypeOnSite F))
+    (hFUfp : (SheafOfModules.IsFinitePresentationOnSite ((modulePullback B S hS (restrictOverι f U)).obj F)))
     (hFUflat : IsFlatOver B S hS (restrictOver f U).property (restrictOverHom f U).hom
       ((modulePullback B S hS (restrictOverι f U)).obj F)) :
     ∃ (Z : ClosedSubspaces B S hS A.obj) (A' : AlgebraicSpaces B S hS) (b : A' ⟶ A),
@@ -459,16 +461,16 @@ presentation and flat over `U`. Then there is a blowup `b : A' ⟶ A` in a finit
 closed subspace `Z` disjoint from `U` such that the strict transform of `F` is of finite
 presentation and flat over `A'`. The proof is that of
 `AlgebraicGeometry.Space.exists_isFlatteningBlowup`, the affine case being Stacks 0815. -/
-theorem exists_isFlatteningBlowup_of_noetherian (hZ : B.Contains (⊤_ Scheme.{u}))
+theorem exists_isFlatteningBlowup_of_noetherian (hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u}))
     {A : AlgebraicSpaces B S hS} (hAqc : IsQuasiCompactSpace B S hS A.obj)
-    (hN : HasEtaleLocalProperty B S hS A.obj (fun T : Scheme.{u} => IsLocallyNoetherian T))
+    (hN : HasEtaleLocalProperty B S hS A.obj (fun T : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsLocallyNoetherian T))
     (hAqs : IsAbsolutelyQuasiSeparated B S hS hZ A.obj) (U : OpenSubspaces B S hS A.obj)
     (hUqc : IsQuasiCompactSpace B S hS U.val.toFunctor)
     {X : AlgebraicSpaces B S hS} (f : X ⟶ A)
     (hXqc : IsQuasiCompactSpace B S hS X.obj) (hf : IsLocallyOfFinitePresentation B S hS f.hom)
-    (F : Modules.{u, u} B S hS X.obj X.property) (hFqc : F.IsQuasicoherentOnSite)
-    (hFft : F.IsFiniteTypeOnSite)
-    (hFUfp : ((modulePullback B S hS (restrictOverι f U)).obj F).IsFinitePresentationOnSite)
+    (F : Modules.{u, u} B S hS X.obj X.property) (hFqc : (SheafOfModules.IsQuasicoherentOnSite F))
+    (hFft : (SheafOfModules.IsFiniteTypeOnSite F))
+    (hFUfp : (SheafOfModules.IsFinitePresentationOnSite ((modulePullback B S hS (restrictOverι f U)).obj F)))
     (hFUflat : IsFlatOver B S hS (restrictOver f U).property (restrictOverHom f U).hom
       ((modulePullback B S hS (restrictOverι f U)).obj F)) :
     ∃ (Z : ClosedSubspaces B S hS A.obj) (A' : AlgebraicSpaces B S hS) (b : A' ⟶ A),
@@ -487,9 +489,9 @@ of `W` is flat and locally of finite presentation over `A'`. The proof is that o
 `Space.exists_isBlowupAlong_isFlat_strictTransformSpaceToBlowUp_of_closedSubspace`.
 -/
 theorem exists_isBlowupAlong_isFlat_strictTransform_of_closedSubspace_of_noetherian
-    (hZ : B.Contains (⊤_ Scheme.{u}))
+    (hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u}))
     {A Y : AlgebraicSpaces B S hS} (g : Y ⟶ A) (hg : IsFinitePresentation B S hS g.hom)
-    (hN : HasEtaleLocalProperty B S hS A.obj (fun T : Scheme.{u} => IsLocallyNoetherian T))
+    (hN : HasEtaleLocalProperty B S hS A.obj (fun T : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsLocallyNoetherian T))
     (hAqc : IsQuasiCompactSpace B S hS A.obj) (hAqs : IsAbsolutelyQuasiSeparated B S hS hZ A.obj)
     (U : OpenSubspaces B S hS A.obj) (hUqc : IsQuasiCompactSpace B S hS U.val.toFunctor)
     (W : ClosedSubspaces B S hS Y.obj)
@@ -508,9 +510,9 @@ theorem exists_isBlowupAlong_isFlat_strictTransform_of_closedSubspace_of_noether
   have hYqc : IsQuasiCompactSpace B S hS Y.obj :=
     isQuasiCompactSpace_source_of_isQuasiCompact B S hS A.property hAqc hg.2.1
   -- the module `F = i_*𝒪_W` on `Y`
-  have hFqc : (pushforwardStructureSheaf B S hS Y W).IsQuasicoherentOnSite :=
+  have hFqc : (SheafOfModules.IsQuasicoherentOnSite (pushforwardStructureSheaf B S hS Y W)) :=
     isQuasicoherentOnSite_pushforwardStructureSheaf B S hS Y W
-  have hFft : (pushforwardStructureSheaf B S hS Y W).IsFiniteTypeOnSite :=
+  have hFft : (SheafOfModules.IsFiniteTypeOnSite (pushforwardStructureSheaf B S hS Y W)) :=
     @isFiniteTypeOnSite_of_epi B S hS Y.obj Y.property _ _ (structureProjection B S hS Y W)
       (epi_structureProjection B S hS Y W) (isFiniteTypeOnSite_unit_structureRingSheaf B S hS Y)
   -- its restriction over `U` is `i_*𝒪_{W_U}`, of finite presentation and flat over `U`
@@ -526,8 +528,8 @@ theorem exists_isBlowupAlong_isFlat_strictTransform_of_closedSubspace_of_noether
   have hker := (isFinitePresentation_ι_iff_definingIdealSheaf WU).1
     ((isFinitePresentation_iff_isLocallyOfFinitePresentation B S hS
       (subspaceInclusion B S hS (restrictOver g U) WU) WU.property.2).2 hincl)
-  have hFUfp : ((modulePullback B S hS (restrictOverι g U)).obj
-      (pushforwardStructureSheaf B S hS Y W)).IsFinitePresentationOnSite :=
+  have hFUfp : (SheafOfModules.IsFinitePresentationOnSite ((modulePullback B S hS (restrictOverι g U)).obj
+      (pushforwardStructureSheaf B S hS Y W))) :=
     SheafOfModules.IsFinitePresentationOnSite.of_iso eU.symm
       (isFinitePresentationOnSite_pushforwardStructureSheaf B S hS _ WU hker)
   have hFUflat : IsFlatOver B S hS (restrictOver g U).property (restrictOverHom g U).hom
@@ -543,7 +545,7 @@ theorem exists_isBlowupAlong_isFlat_strictTransform_of_closedSubspace_of_noether
   obtain ⟨-, e, -⟩ := exists_modulePushforward_strictTransformSheaf_iso_unconditional B S hS
     (subspaceInclusion B S hS Y W) g b Z
     (SheafOfModules.unit (structureRingSheaf B S hS ⟨W.val.toFunctor, W.property.1⟩))
-    (SheafOfModules.isQuasicoherentOnSite_unit _) hb
+    (Root.SheafOfModules.isQuasicoherentOnSite_unit _) hb
     (isAffineHom_of_isClosedImmersion B S hS _ W.property.2)
   obtain ⟨e₀⟩ := nonempty_strictTransformSheaf_unit_iso (subspaceInclusion B S hS Y W ≫ g) b hb
   set i' := strictTransformPullbackMap B S hS (subspaceInclusion B S hS Y W) g b with hi'
@@ -597,9 +599,9 @@ There, Stacks 0873 embeds an affine étale chart `V` of `X`, separated and of fi
 Noetherian `A` the chart itself is of finite presentation over `A` (Stacks 06G4), so the
 embedding is the identity of `V`. -/
 theorem exists_isBlowupAlong_isFlat_isFinitePresentation_strictTransform_of_noetherian
-    (hZ : B.Contains (⊤_ Scheme.{u}))
+    (hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u}))
     {A X : AlgebraicSpaces B S hS} (f : X ⟶ A) (U : OpenSubspaces B S hS A.obj)
-    (hN : HasEtaleLocalProperty B S hS A.obj (fun T : Scheme.{u} => IsLocallyNoetherian T))
+    (hN : HasEtaleLocalProperty B S hS A.obj (fun T : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsLocallyNoetherian T))
     (hAqc : IsQuasiCompactSpace B S hS A.obj) (hAqs : IsAbsolutelyQuasiSeparated B S hS hZ A.obj)
     (hUqc : IsQuasiCompactSpace B S hS U.val.toFunctor)
     (hft : IsFiniteType B S hS f.hom) (hqs : IsQuasiSeparated B S hS f.hom)
@@ -666,9 +668,9 @@ theorem exists_isBlowupAlong_isFlat_isFinitePresentation_strictTransform_of_noet
       W.val.fromPreimage (restrictOverι g U).hom ≫ W.val.ι :=
     (Subfunctor.fromPreimage_ι W.val (restrictOverι g U).hom).symm
   have hu : u.hom ≫ f.hom = W.val.ι ≫ g.hom := congrArg (fun k => k.hom) hcomm
-  have hXU : IsAlgebraicSpace B S hS (pullback f.hom U.val.ι) :=
+  have hXU : IsAlgebraicSpace B S hS (Limits.pullback f.hom U.val.ι) :=
     isAlgebraicSpace_pullback B S hS f.hom U.val.ι X.property U.property.1 A.property
-  let t : (W.val.preimage (restrictOverι g U).hom).toFunctor ⟶ pullback f.hom U.val.ι :=
+  let t : (W.val.preimage (restrictOverι g U).hom).toFunctor ⟶ Limits.pullback f.hom U.val.ι :=
     pullback.lift (W.val.fromPreimage (restrictOverι g U).hom ≫ u.hom)
       ((W.val.preimage (restrictOverι g U).hom).ι ≫ (restrictOverHom g U).hom) (by
         rw [Category.assoc, hu, ← Category.assoc, ← hfst, Category.assoc, hsqg.w,
@@ -682,7 +684,7 @@ theorem exists_isBlowupAlong_isFlat_isFinitePresentation_strictTransform_of_noet
     have houter : IsPullback (t ≫ pullback.snd f.hom U.val.ι)
         (W.val.fromPreimage (restrictOverι g U).hom) U.val.ι (u.hom ≫ f.hom) := by
       rw [ht_snd, hu]
-      exact (Subfunctor.isPullback_preimage (restrictOverι g U).hom W.val).flip.paste_horiz
+      exact (CategoryTheory.Subfunctor.isPullback_preimage (restrictOverι g U).hom W.val).flip.paste_horiz
         hsqg.flip
     exact IsPullback.of_right houter (pullback.lift_fst _ _ _)
       (IsPullback.of_hasPullback f.hom U.val.ι).flip
@@ -722,3 +724,4 @@ theorem exists_isBlowupAlong_isFlat_isFinitePresentation_strictTransform_of_noet
 end AlgebraicGeometry.Space
 
 end
+end Stacks

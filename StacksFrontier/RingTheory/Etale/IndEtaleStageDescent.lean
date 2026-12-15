@@ -62,10 +62,11 @@ being the stage the first statement returns.
 ind-étale, filtered colimit, descent, étale stage, base change
 -/
 
+namespace Stacks
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits
-open scoped TensorProduct
+open scoped _root_.TensorProduct
 
 universe u
 
@@ -191,3 +192,4 @@ theorem exists_etale_stage_eq_of_indEtale {M D : Type u} [CommRing M] [CommRing 
 end StacksDraft
 
 end
+end Stacks

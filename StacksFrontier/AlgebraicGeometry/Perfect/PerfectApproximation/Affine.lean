@@ -157,11 +157,11 @@ cohomology supported on `T` in all degrees `≥ b`, then so does the third.
 The stalk functor at a point outside `T` is exact, so it carries the exact sequence
 `H^i(E₂) ⟶ H^i(E₃) ⟶ H^{i+1}(E₁)` of cohomology sheaves to an exact sequence of modules whose
 outer terms vanish. -/
-theorem isZero_stalk_homology_obj₃_of_distinguished {X : TopCat.{u}}
+theorem _root_.Stacks.AlgebraicGeometry.isZero_stalk_homology_obj₃_of_distinguished {X : TopCat.{u}}
     (O : Sheaf (Opens.grothendieckTopology X) RingCat.{u}) (T : Set X) (b : ℤ)
     (S : Triangle (DerivedCategory (_root_.SheafOfModules.{u} O)))
     (hS : S ∈ distTriang (DerivedCategory (_root_.SheafOfModules.{u} O)))
-    (h₁ : CohomologySupportedOn O T S.obj₁)
+    (h₁ : Stacks.AlgebraicGeometry.CohomologySupportedOn O T S.obj₁)
     (h₂ : ∀ i : ℤ, b ≤ i → ∀ x : X, x ∉ T →
       IsZero (TopCat.Presheaf.stalk (X := X)
         (((DerivedCategory.homologyFunctor (_root_.SheafOfModules.{u} O) i).obj
@@ -170,11 +170,11 @@ theorem isZero_stalk_homology_obj₃_of_distinguished {X : TopCat.{u}}
     IsZero (TopCat.Presheaf.stalk (X := X)
       (((DerivedCategory.homologyFunctor (_root_.SheafOfModules.{u} O) i).obj
         S.obj₃).val.presheaf) x) := by
-  rw [← SheafOfModules.isZero_stalkFunctor_obj_iff O x]
+  rw [← Stacks.AlgebraicGeometry.SheafOfModules.isZero_stalkFunctor_obj_iff O x]
   exact ((DerivedCategory.HomologySequence.exact₃ S hS i (i + 1) rfl).map
-    (SheafOfModules.stalkFunctor O x)).isZero_of_both_isZero
-    ((SheafOfModules.isZero_stalkFunctor_obj_iff O x _).2 (h₂ i hi x hx))
-    ((SheafOfModules.isZero_stalkFunctor_obj_iff O x _).2 (h₁ (i + 1) x hx))
+    (Stacks.AlgebraicGeometry.SheafOfModules.stalkFunctor O x)).isZero_of_both_isZero
+    ((Stacks.AlgebraicGeometry.SheafOfModules.isZero_stalkFunctor_obj_iff O x _).2 (h₂ i hi x hx))
+    ((Stacks.AlgebraicGeometry.SheafOfModules.isZero_stalkFunctor_obj_iff O x _).2 (h₁ (i + 1) x hx))
 
 end AlgebraicGeometry
 
@@ -188,54 +188,54 @@ variable (X : Scheme.{u})
 
 /-- **A perfect object has quasi-coherent cohomology.** Perfectness implies pseudo-coherence,
 and the cohomology sheaves of a pseudo-coherent object are quasi-coherent by Tag 08E5. -/
-theorem isQuasicoherent_homology_of_isPerfect (P : DerivedCategory.{u + 1} X.Modules)
+theorem _root_.Stacks.AlgebraicGeometry.PerfectApproximation.isQuasicoherent_homology_of_isPerfect (P : DerivedCategory.{u + 1} X.Modules)
     (hP : Stacks.Cohomology.PerfectComplexes.IsPerfect (X := X.toRingedSpace) P) (i : ℤ) :
     ((DerivedCategory.homologyFunctor X.Modules i).obj P).IsQuasicoherent :=
-  isQuasicoherentDerived_of_isPseudoCoherent.{u, u + 1} X P
+  Stacks.AlgebraicGeometry.isQuasicoherentDerived_of_isPseudoCoherent.{u, u + 1} X P
     (((Stacks.Cohomology.PerfectComplexes.isPerfect_iff_ringedSpace
       (X := X.toRingedSpace) P).1 hP).isPseudoCoherent) i
 
 /-- The cohomology of a shift: `H^a(E⟦n⟧) ≅ H^{n+a}(E)`, naturally in `E`. This is the shift
 sequence of `CategoryTheory.DerivedCategory.homologyFunctor`, read through
 `CategoryTheory.DerivedCategory.shift_homologyFunctor`. -/
-def homologyShiftIso (C : Type*) [Category C] [Abelian C] [HasDerivedCategory C]
+def _root_.Stacks.AlgebraicGeometry.PerfectApproximation.homologyShiftIso (C : Type*) [Category C] [Abelian C] [HasDerivedCategory C]
     (n a a' : ℤ) (h : n + a = a') :
     shiftFunctor (DerivedCategory C) n ⋙ DerivedCategory.homologyFunctor C a ≅
       DerivedCategory.homologyFunctor C a' :=
   (DerivedCategory.homologyFunctor C 0).shiftIso n a a' h
 
 /-- The stalks of `H^i(P⟦n⟧)` vanish where those of `H^{n+i}(P)` do. -/
-private theorem isZero_stalk_homology_shift {P : DerivedCategory.{u + 1} X.Modules} (n i : ℤ)
+private theorem _root_.Stacks.AlgebraicGeometry.PerfectApproximation.isZero_stalk_homology_shift {P : DerivedCategory.{u + 1} X.Modules} (n i : ℤ)
     {x : X} (h : IsZero (TopCat.Presheaf.stalk (X := X)
       (((DerivedCategory.homologyFunctor X.Modules (n + i)).obj P).val.presheaf) x)) :
     IsZero (TopCat.Presheaf.stalk (X := X)
       (((DerivedCategory.homologyFunctor X.Modules i).obj (P⟦n⟧)).val.presheaf) x) :=
   h.of_iso ((Scheme.Modules.toPresheaf X ⋙
     TopCat.Presheaf.stalkFunctor AddCommGrpCat.{u} x).mapIso
-      ((homologyShiftIso X.Modules n i (n + i) rfl).app P))
+      ((Stacks.AlgebraicGeometry.PerfectApproximation.homologyShiftIso X.Modules n i (n + i) rfl).app P))
 
 /-- The cohomology sheaves of `P⟦n⟧` are quasi-coherent if those of `P` are. -/
-private theorem isQuasicoherent_homology_shift {P : DerivedCategory.{u + 1} X.Modules}
+private theorem _root_.Stacks.AlgebraicGeometry.PerfectApproximation.isQuasicoherent_homology_shift {P : DerivedCategory.{u + 1} X.Modules}
     (h : ∀ i : ℤ, ((DerivedCategory.homologyFunctor X.Modules i).obj P).IsQuasicoherent) (n i : ℤ) :
     ((DerivedCategory.homologyFunctor X.Modules i).obj (P⟦n⟧)).IsQuasicoherent :=
   (SheafOfModules.isQuasicoherent X.ringCatSheaf).prop_of_iso
-    ((homologyShiftIso X.Modules n i (n + i) rfl).app P).symm (h (n + i))
+    ((Stacks.AlgebraicGeometry.PerfectApproximation.homologyShiftIso X.Modules n i (n + i) rfl).app P).symm (h (n + i))
 
 /-- **A shift of an admissible approximating object is admissible.** Perfectness is stable under
 shifting, and the cohomology of `P⟦n⟧` in degree `i` is that of `P` in degree `n + i`, so the
 support condition is preserved. -/
-theorem isAdmissible_shift (T : Set X) {P : DerivedCategory.{u + 1} X.Modules}
-    (hP : IsAdmissible X T P) (n : ℤ) : IsAdmissible X T (P⟦n⟧) :=
+theorem _root_.Stacks.AlgebraicGeometry.PerfectApproximation.isAdmissible_shift (T : Set X) {P : DerivedCategory.{u + 1} X.Modules}
+    (hP : Stacks.AlgebraicGeometry.PerfectApproximation.IsAdmissible X T P) (n : ℤ) : Stacks.AlgebraicGeometry.PerfectApproximation.IsAdmissible X T (P⟦n⟧) :=
   ⟨Stacks.Cohomology.PerfectComplexTriangles.isPerfect_shift hP.1 n, fun i x hx =>
-    isZero_stalk_homology_shift X n i (hP.2 (n + i) x hx)⟩
+    Stacks.AlgebraicGeometry.PerfectApproximation.isZero_stalk_homology_shift X n i (hP.2 (n + i) x hx)⟩
 
 /-- **The objects to which Tag 08EQ applies.** An object of the derived category of
 `𝒪_X`-modules with quasi-coherent cohomology which is `m`-pseudo-coherent and whose cohomology
 is supported on `T` in all degrees `≥ b`. Tag 08EQ is the case `b = m - r + 1`, where the
 complement of `T` is covered by `r` affine opens. -/
-def ApproximationClass (T : Set X) (m b : ℤ) (F : DerivedCategory.{u + 1} X.Modules) : Prop :=
+def _root_.Stacks.AlgebraicGeometry.PerfectApproximation.ApproximationClass (T : Set X) (m b : ℤ) (F : DerivedCategory.{u + 1} X.Modules) : Prop :=
   (∀ i : ℤ, ((DerivedCategory.homologyFunctor X.Modules i).obj F).IsQuasicoherent) ∧
-    RingedSpace.IsPseudoCoherentFrom (X := X.toRingedSpace) F m ∧
+    Stacks.AlgebraicGeometry.RingedSpace.IsPseudoCoherentFrom (X := X.toRingedSpace) F m ∧
       ∀ i : ℤ, b ≤ i → ∀ x : X, x ∉ T →
         IsZero (TopCat.Presheaf.stalk (X := X)
           (((DerivedCategory.homologyFunctor X.Modules i).obj F).val.presheaf) x)
@@ -248,21 +248,21 @@ the induction of Tag 08EQ runs.
 Quasi-coherence of the cohomology is a Serre condition, so it propagates along the cohomology
 sequence; pseudo-coherence propagates by Tag 08CD, an admissible object being pseudo-coherent in
 every degree; and the support condition propagates by exactness of the stalk functor. -/
-theorem approximationClass_obj₃_of_distinguished (T : Set X) (m b : ℤ)
+theorem _root_.Stacks.AlgebraicGeometry.PerfectApproximation.approximationClass_obj₃_of_distinguished (T : Set X) (m b : ℤ)
     (S : Triangle (DerivedCategory.{u + 1} X.Modules))
     (hS : S ∈ distTriang (DerivedCategory.{u + 1} X.Modules))
-    (h₁ : IsAdmissible X T S.obj₁) (h₂ : ApproximationClass X T m b S.obj₂) :
-    ApproximationClass X T m b S.obj₃ := by
+    (h₁ : Stacks.AlgebraicGeometry.PerfectApproximation.IsAdmissible X T S.obj₁) (h₂ : Stacks.AlgebraicGeometry.PerfectApproximation.ApproximationClass X T m b S.obj₂) :
+    Stacks.AlgebraicGeometry.PerfectApproximation.ApproximationClass X T m b S.obj₃ := by
   obtain ⟨hqc, hpc, hsupp⟩ := h₂
-  refine ⟨?_, ?_, isZero_stalk_homology_obj₃_of_distinguished X.ringCatSheaf T b S hS h₁.2 hsupp⟩
-  · exact DerivedCategoryB.derivedCategoryB_mem_obj₂_of_distinguished
+  refine ⟨?_, ?_, Stacks.AlgebraicGeometry.isZero_stalk_homology_obj₃_of_distinguished X.ringCatSheaf T b S hS h₁.2 hsupp⟩
+  · exact Stacks.DerivedCategoryB.derivedCategoryB_mem_obj₂_of_distinguished
       (SheafOfModules.isQuasicoherent X.ringCatSheaf)
       (Stacks.AlgebraicGeometry.QuasicoherentWeakSerre.isQuasicoherent_isWeakSerre X)
       S.rotate (rot_of_distTriang S hS) hqc
-      (DerivedCategoryB.derivedCategoryB_shift_mem _
+      (Stacks.DerivedCategoryB.derivedCategoryB_shift_mem _
         (Stacks.AlgebraicGeometry.QuasicoherentWeakSerre.isQuasicoherent_isWeakSerre X) 1
-        (isQuasicoherent_homology_of_isPerfect X S.obj₁ h₁.1))
-  · refine RingedSpace.isPseudoCoherentFrom_obj₃_of_distinguished.{u, u + 1} m S hS ?_ hpc
+        (Stacks.AlgebraicGeometry.PerfectApproximation.isQuasicoherent_homology_of_isPerfect X S.obj₁ h₁.1))
+  · refine Stacks.AlgebraicGeometry.RingedSpace.isPseudoCoherentFrom_obj₃_of_distinguished.{u, u + 1} m S hS ?_ hpc
     exact (((Stacks.Cohomology.PerfectComplexes.isPerfect_iff_ringedSpace
       (X := X.toRingedSpace) S.obj₁).1 h₁.1).isPseudoCoherent).isPseudoCoherentFrom (m + 1)
 
@@ -278,18 +278,18 @@ hypothesis `hcone` discharged by
 `AlgebraicGeometry.PerfectApproximation.approximationClass_obj₃_of_distinguished`. On `Spec R`
 the remaining hypothesis `hstep` is
 `Stacks.AffineTilde.exists_isAdmissible_epi_homology_of_approximationClass`. -/
-theorem approximationHolds_of_oneStep_approximationClass (T : Set X) (m b : ℤ)
-    (hstep : ∀ F : DerivedCategory.{u + 1} X.Modules, ApproximationClass X T m b F →
+theorem _root_.Stacks.AlgebraicGeometry.PerfectApproximation.approximationHolds_of_oneStep_approximationClass (T : Set X) (m b : ℤ)
+    (hstep : ∀ F : DerivedCategory.{u + 1} X.Modules, Stacks.AlgebraicGeometry.PerfectApproximation.ApproximationClass X T m b F →
       ∀ t : ℤ, m ≤ t →
       (∀ i : ℤ, t < i → IsZero ((DerivedCategory.homologyFunctor X.Modules i).obj F)) →
-      ∃ P : DerivedCategory.{u + 1} X.Modules, IsAdmissible X T P ∧
+      ∃ P : DerivedCategory.{u + 1} X.Modules, Stacks.AlgebraicGeometry.PerfectApproximation.IsAdmissible X T P ∧
         (∀ i : ℤ, t < i → IsZero ((DerivedCategory.homologyFunctor X.Modules i).obj P)) ∧
         ∃ α : P ⟶ F, Epi ((DerivedCategory.homologyFunctor X.Modules t).map α))
-    (E : DerivedCategory.{u + 1} X.Modules) (hE : ApproximationClass X T m b E) (t : ℤ)
+    (E : DerivedCategory.{u + 1} X.Modules) (hE : Stacks.AlgebraicGeometry.PerfectApproximation.ApproximationClass X T m b E) (t : ℤ)
     (hvan : ∀ i : ℤ, t < i → IsZero ((DerivedCategory.homologyFunctor X.Modules i).obj E)) :
-    ApproximationHolds X T E m :=
-  approximationHolds_of_oneStep X T m (ApproximationClass X T m b)
-    (fun S hS hA hQ => approximationClass_obj₃_of_distinguished X T m b S hS hA hQ)
+    Stacks.AlgebraicGeometry.PerfectApproximation.ApproximationHolds X T E m :=
+  Stacks.AlgebraicGeometry.PerfectApproximation.approximationHolds_of_oneStep X T m (Stacks.AlgebraicGeometry.PerfectApproximation.ApproximationClass X T m b)
+    (fun S hS hA hQ => Stacks.AlgebraicGeometry.PerfectApproximation.approximationClass_obj₃_of_distinguished X T m b S hS hA hQ)
     hstep E hE t hvan
 
 end AlgebraicGeometry.PerfectApproximation
@@ -441,7 +441,7 @@ private theorem exists_iso_Q_obj_mapHomologicalComplex_tilde_of_isQuasicoherent 
   exact ⟨DerivedCategory.Q.objPreimage M,
     ⟨((tilde.functor R).mapDerivedCategoryFactors.app _).symm ≪≫
       (tilde.functor R).mapDerivedCategory.mapIso (DerivedCategory.Q.objObjPreimageIso M) ≪≫
-      ((Functor.mapDerivedCategoryCompIsoOfCompIso (Iso.refl _ : (tildeEquiv (R := R)).functor ⋙
+      ((CategoryTheory.Functor.mapDerivedCategoryCompIsoOfCompIso (Iso.refl _ : (tildeEquiv (R := R)).functor ⋙
         ObjectProperty.ι (SheafOfModules.isQuasicoherent (Spec R).ringCatSheaf) ≅
           tilde.functor R)).app M).symm ≪≫ e⟩⟩
 
@@ -519,7 +519,7 @@ theorem exists_isAdmissible_koszulPowerTilde_lift_of_isZero_stalk_homology
           (((DerivedCategory.homologyFunctor (Spec R).Modules n).obj F).val.presheaf) x)) →
       ∀ s : DerivedCategory.Q.obj (structureSheafSingleComplex R) ⟶ F,
       ∃ e : ℕ, ∃ t : DerivedCategory.Q.obj (koszulPowerTildeComplex f e) ⟶ F,
-        PerfectApproximation.IsAdmissible (Spec R) (PrimeSpectrum.zeroLocus (Set.range f))
+        AlgebraicGeometry.PerfectApproximation.IsAdmissible (Spec R) (PrimeSpectrum.zeroLocus (Set.range f))
             (DerivedCategory.Q.obj (koszulPowerTildeComplex f e)) ∧
           s = DerivedCategory.Q.map (koszulPowerUnitTilde f e) ≫ t := by
   intro _inst F hqc hvan s
@@ -549,12 +549,12 @@ theorem exists_isAdmissible_epi_homology_zero
       (∀ n : ℤ, ((DerivedCategory.homologyFunctor (Spec R).Modules n).obj G).IsQuasicoherent) →
       (∀ s : DerivedCategory.Q.obj (structureSheafSingleComplex R) ⟶ G,
         ∃ e : ℕ, ∃ t : DerivedCategory.Q.obj (koszulPowerTildeComplex f e) ⟶ G,
-          PerfectApproximation.IsAdmissible (Spec R) (PrimeSpectrum.zeroLocus (Set.range f))
+          AlgebraicGeometry.PerfectApproximation.IsAdmissible (Spec R) (PrimeSpectrum.zeroLocus (Set.range f))
               (DerivedCategory.Q.obj (koszulPowerTildeComplex f e)) ∧
             s = DerivedCategory.Q.map (koszulPowerUnitTilde f e) ≫ t) →
       ((DerivedCategory.homologyFunctor (Spec R).Modules 0).obj G).IsFiniteType →
       ∃ P : DerivedCategory (Spec R).Modules,
-        PerfectApproximation.IsAdmissible (Spec R)
+        AlgebraicGeometry.PerfectApproximation.IsAdmissible (Spec R)
             (PrimeSpectrum.zeroLocus (Set.range f)) P ∧
           (∀ i : ℤ, 0 < i →
             IsZero ((DerivedCategory.homologyFunctor (Spec R).Modules i).obj P)) ∧
@@ -576,7 +576,7 @@ theorem exists_isAdmissible_epi_homology_zero
     ⟨(Φ.app E).symm ≪≫
       (DerivedCategory.homologyFunctor (Spec R).Modules 0).mapIso hEG, rfl⟩
   have := hft
-  have hfin : Module.Finite R M₀ := (tilde_isFiniteType_iff M₀).1
+  have hfin : Module.Finite R M₀ := (AlgebraicGeometry.tilde_isFiniteType_iff M₀).1
     (Stacks.SheafOfModules.isFiniteType_of_iso.{u} ν.symm)
   obtain ⟨k, g, hg⟩ := Module.Finite.exists_fin (R := (R : Type u)) (M := (M₀ : Type u))
   obtain ⟨σ, hσ⟩ : ∃ σ : Fin k → ((DerivedCategory.singleFunctor (ModuleCat.{u} R) 0).obj
@@ -597,12 +597,12 @@ theorem exists_isAdmissible_epi_homology_zero
           (ModuleCat.of R R))).symm⟩
   have hlift : ∀ j : Fin k, ∃ e : ℕ,
       ∃ t : DerivedCategory.Q.obj (koszulPowerTildeComplex f e) ⟶ G,
-      PerfectApproximation.IsAdmissible (Spec R) (PrimeSpectrum.zeroLocus (Set.range f))
+      AlgebraicGeometry.PerfectApproximation.IsAdmissible (Spec R) (PrimeSpectrum.zeroLocus (Set.range f))
           (DerivedCategory.Q.obj (koszulPowerTildeComplex f e)) ∧
         ι.hom ≫ (tilde.functor R).mapDerivedCategory.map (σ j) ≫ hEG.hom =
           DerivedCategory.Q.map (koszulPowerUnitTilde f e) ≫ t := fun j => hlift _
   choose ee tt hadm hfact using hlift
-  refine PerfectApproximation.exists_isAdmissible_epi_homology_of_fin (Spec R)
+  refine AlgebraicGeometry.PerfectApproximation.exists_isAdmissible_epi_homology_of_fin (Spec R)
     (PrimeSpectrum.zeroLocus (Set.range f)) 0 G k
     (fun j => DerivedCategory.Q.obj (koszulPowerTildeComplex f (ee j))) hadm
     (fun j i hi => isZero_homology_Q_obj_tildeComplex_extend_seqComplex
@@ -666,18 +666,18 @@ theorem exists_isAdmissible_epi_homology_of_lift
     [HasDerivedCategory.{w} (ModuleCat.{u} R)] (f : Fin r → R) (m b : ℤ) :
     let _inst : HasDerivedCategory (Spec R).Modules := HasDerivedCategory.standard _
     ∀ F : DerivedCategory (Spec R).Modules,
-      PerfectApproximation.ApproximationClass (Spec R)
+      AlgebraicGeometry.PerfectApproximation.ApproximationClass (Spec R)
           (PrimeSpectrum.zeroLocus (Set.range f)) m b F →
       ∀ t : ℤ, m ≤ t →
       (∀ i : ℤ, t < i →
         IsZero ((DerivedCategory.homologyFunctor (Spec R).Modules i).obj F)) →
       (∀ s : DerivedCategory.Q.obj (structureSheafSingleComplex R) ⟶ F⟦t⟧,
         ∃ e : ℕ, ∃ t' : DerivedCategory.Q.obj (koszulPowerTildeComplex f e) ⟶ F⟦t⟧,
-          PerfectApproximation.IsAdmissible (Spec R) (PrimeSpectrum.zeroLocus (Set.range f))
+          AlgebraicGeometry.PerfectApproximation.IsAdmissible (Spec R) (PrimeSpectrum.zeroLocus (Set.range f))
               (DerivedCategory.Q.obj (koszulPowerTildeComplex f e)) ∧
             s = DerivedCategory.Q.map (koszulPowerUnitTilde f e) ≫ t') →
       ∃ P : DerivedCategory (Spec R).Modules,
-        PerfectApproximation.IsAdmissible (Spec R)
+        AlgebraicGeometry.PerfectApproximation.IsAdmissible (Spec R)
             (PrimeSpectrum.zeroLocus (Set.range f)) P ∧
           (∀ i : ℤ, t < i →
             IsZero ((DerivedCategory.homologyFunctor (Spec R).Modules i).obj P)) ∧
@@ -690,7 +690,7 @@ theorem exists_isAdmissible_epi_homology_of_lift
     (StrictlyPerfect.OXMod.{u, u} (Spec R).toRingedSpace) := _inst
   have hftF : _root_.SheafOfModules.IsFiniteType.{u, u, u}
       ((DerivedCategory.homologyFunctor (Spec R).Modules t).obj F) :=
-    RingedSpace.isFiniteType_homology_of_isPseudoCoherentFrom
+    AlgebraicGeometry.RingedSpace.isFiniteType_homology_of_isPseudoCoherentFrom
       (X := (Spec R).toRingedSpace) F t (hpc.mono hmt) hvanF
   have hft0 : _root_.SheafOfModules.IsFiniteType.{u, u, u}
       ((DerivedCategory.homologyFunctor (Spec R).Modules 0).obj (F⟦t⟧)) := by
@@ -731,13 +731,13 @@ theorem exists_isAdmissible_epi_homology_of_approximationClass
     [HasDerivedCategory.{w} (ModuleCat.{u} R)] (f : Fin r → R) (m : ℤ) :
     let _inst : HasDerivedCategory (Spec R).Modules := HasDerivedCategory.standard _
     ∀ F : DerivedCategory (Spec R).Modules,
-      PerfectApproximation.ApproximationClass (Spec R)
+      AlgebraicGeometry.PerfectApproximation.ApproximationClass (Spec R)
           (PrimeSpectrum.zeroLocus (Set.range f)) m (m - (r : ℤ) + 1) F →
       ∀ t : ℤ, m ≤ t →
       (∀ i : ℤ, t < i →
         IsZero ((DerivedCategory.homologyFunctor (Spec R).Modules i).obj F)) →
       ∃ P : DerivedCategory (Spec R).Modules,
-        PerfectApproximation.IsAdmissible (Spec R)
+        AlgebraicGeometry.PerfectApproximation.IsAdmissible (Spec R)
             (PrimeSpectrum.zeroLocus (Set.range f)) P ∧
           (∀ i : ℤ, t < i →
             IsZero ((DerivedCategory.homologyFunctor (Spec R).Modules i).obj P)) ∧
@@ -775,24 +775,24 @@ The cohomology of `E` is bounded above because `Spec R` is quasi-compact and `E`
 `AlgebraicGeometry.PerfectApproximation.approximationHolds_of_oneStep_approximationClass` applies,
 with its one-step hypothesis discharged by
 `Stacks.AffineTilde.exists_isAdmissible_epi_homology_of_approximationClass`. -/
-theorem approximationHolds_of_zeroLocus (R : CommRingCat.{u}) {r : ℕ} (f : Fin r → R)
+theorem _root_.Stacks.AlgebraicGeometry.PerfectApproximation.approximationHolds_of_zeroLocus (R : CommRingCat.{u}) {r : ℕ} (f : Fin r → R)
     (E : DerivedCategory.{u + 1} (Spec R).Modules) (m : ℤ)
     (hqc : ∀ i : ℤ,
       ((DerivedCategory.homologyFunctor (Spec R).Modules i).obj E).IsQuasicoherent)
-    (hpc : RingedSpace.IsPseudoCoherentFrom (X := (Spec R).toRingedSpace) E m)
+    (hpc : Stacks.AlgebraicGeometry.RingedSpace.IsPseudoCoherentFrom (X := (Spec R).toRingedSpace) E m)
     (hsupp : ∀ i : ℤ, m - (r : ℤ) + 1 ≤ i → ∀ x : PrimeSpectrum R,
       x ∉ PrimeSpectrum.zeroLocus (Set.range f) →
       IsZero (TopCat.Presheaf.stalk (X := Spec R)
         (((DerivedCategory.homologyFunctor (Spec R).Modules i).obj E).val.presheaf) x)) :
-    ApproximationHolds (Spec R) (PrimeSpectrum.zeroLocus (Set.range f)) E m := by
+    Stacks.AlgebraicGeometry.PerfectApproximation.ApproximationHolds (Spec R) (PrimeSpectrum.zeroLocus (Set.range f)) E m := by
   let _instOX : HasDerivedCategory.{u + 1}
-    (StrictlyPerfect.OXMod.{u, u} (Spec R).toRingedSpace) := inferInstance
+    (Stacks.StrictlyPerfect.OXMod.{u, u} (Spec R).toRingedSpace) := inferInstance
   let _instM : HasDerivedCategory.{u + 1} (ModuleCat.{u} R) := HasDerivedCategory.standard _
   have hcpt : CompactSpace (Spec R).toRingedSpace.carrier :=
     inferInstanceAs (CompactSpace (Spec R))
-  obtain ⟨b, hb⟩ := RingedSpace.exists_isZero_homology_of_isPseudoCoherentFrom
+  obtain ⟨b, hb⟩ := Stacks.AlgebraicGeometry.RingedSpace.exists_isZero_homology_of_isPseudoCoherentFrom
     (X := (Spec R).toRingedSpace) E m hpc
-  exact approximationHolds_of_oneStep_approximationClass (Spec R)
+  exact Stacks.AlgebraicGeometry.PerfectApproximation.approximationHolds_of_oneStep_approximationClass (Spec R)
     (PrimeSpectrum.zeroLocus (Set.range f)) m (m - (r : ℤ) + 1)
     (fun F hF t hmt hvan =>
       Stacks.AffineTilde.exists_isAdmissible_epi_homology_of_approximationClass
@@ -807,8 +807,8 @@ A closed subset of `Spec R` with retrocompact complement is the zero locus of a 
 subset, the hypotheses of
 `AlgebraicGeometry.PerfectApproximation.approximationHolds_of_zeroLocus` follow from those of
 [Stacks, Tag 08EN] because `m`-pseudo-coherence is monotone in `m`. -/
-theorem approximationByPerfectComplexes_spec (R : CommRingCat.{u}) :
-    ApproximationByPerfectComplexes (Spec R) := by
+theorem _root_.Stacks.AlgebraicGeometry.PerfectApproximation.approximationByPerfectComplexes_spec (R : CommRingCat.{u}) :
+    Stacks.AlgebraicGeometry.PerfectApproximation.ApproximationByPerfectComplexes (Spec R) := by
   classical
   intro T hT hTc
   obtain ⟨s, hs⟩ := PrimeSpectrum.isCompact_isOpen_iff.1 ⟨hTc.isCompact, hT.isOpen_compl⟩
@@ -824,14 +824,14 @@ theorem approximationByPerfectComplexes_spec (R : CommRingCat.{u}) :
     exact (not_iff_not.1 (Set.ext_iff.1 hs x)).symm
   refine ⟨(s.card : ℤ), fun E m hqc hpc hsupp => ?_⟩
   rw [hTz]
-  exact approximationHolds_of_zeroLocus R f E m hqc (hpc.mono (by omega))
+  exact Stacks.AlgebraicGeometry.PerfectApproximation.approximationHolds_of_zeroLocus R f E m hqc (hpc.mono (by omega))
     fun i hi x hx => hsupp i x (by omega) (hTz ▸ hx)
 
 /-- **Approximation by perfect complexes holds on `Spec R`**, in the encoding of
 `AlgebraicGeometry.HasApproximationByPerfectComplexes`. -/
-theorem hasApproximationByPerfectComplexes_spec (R : CommRingCat.{u}) :
-    HasApproximationByPerfectComplexes (Spec R) :=
-  (approximationByPerfectComplexes_iff (Spec R)).1 (approximationByPerfectComplexes_spec R)
+theorem _root_.Stacks.AlgebraicGeometry.PerfectApproximation.hasApproximationByPerfectComplexes_spec (R : CommRingCat.{u}) :
+    Stacks.AlgebraicGeometry.HasApproximationByPerfectComplexes (Spec R) :=
+  (Stacks.AlgebraicGeometry.PerfectApproximation.approximationByPerfectComplexes_iff (Spec R)).1 (Stacks.AlgebraicGeometry.PerfectApproximation.approximationByPerfectComplexes_spec R)
 
 end AlgebraicGeometry.PerfectApproximation
 

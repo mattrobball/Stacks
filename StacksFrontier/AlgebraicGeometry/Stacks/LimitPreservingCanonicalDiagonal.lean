@@ -59,25 +59,27 @@ categories to commute with 2-fibre products, which are proved in
 * [Stacks Project, Tag 04Z7](https://stacks.math.columbia.edu/tag/04Z7)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Bicategory Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.Bicategory Opposite
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 universe u v w uX vX uC vC wC
 
 attribute [local implicit_reducible] Bicategory.InducedBicategory Functor.Fiber
-  Functor.Fiber.fiberInclusion Functor.SplitFiber.restrict Deformation.Artin.fiberDiagram
-  Functor.splitPresheaf Cat.asSmallFunctor
+  Functor.Fiber.fiberInclusion CategoryTheory.Functor.SplitFiber.restrict Deformation.Artin.fiberDiagram
+  CategoryTheory.Functor.splitPresheaf Cat.asSmallFunctor
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
-  {𝒳 𝒴 : CatFiberedInGroupoids.{u, vX, u + 1, uX} (BigFppfOver B S hS)}
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
+  {𝒳 𝒴 : CategoryTheory.CatFiberedInGroupoids.{u, vX, u + 1, uX} (BigFppfOver B S hS)}
   {I : Type v} [Category.{w} I]
 
 /-- The nerve of the strict diagram of split fibres has a colimit: simplicial sets have all
 colimits, and the index category is small enough to shrink to. -/
-lemma hasColimit_fiberDiagram_comp_nerveFunctor (𝒵 : CatFiberedInGroupoids.{u, vX, u + 1, uX}
+lemma hasColimit_fiberDiagram_comp_nerveFunctor (𝒵 : CategoryTheory.CatFiberedInGroupoids.{u, vX, u + 1, uX}
     (BigFppfOver B S hS)) (E : I ⥤ BigFppfOver B S hS) :
     letI : 𝒵.val.p.IsFibered := 𝒵.property.isFibered
     HasColimit (Deformation.Artin.fiberDiagram 𝒵.val.p E ⋙
@@ -90,17 +92,17 @@ lemma hasColimit_fiberDiagram_comp_nerveFunctor (𝒵 : CatFiberedInGroupoids.{u
 /-- **The colimit of the stage fibres of a category fibred in groupoids is a groupoid.** Each
 stage is a split fibre, whose morphisms are morphisms of a fibre of a category fibred in
 groupoids, and the index category of the colimit is filtered. -/
-lemma isGroupoid_colimit_fiberDiagram (𝒵 : CatFiberedInGroupoids.{u, vX, u + 1, uX}
+lemma isGroupoid_colimit_fiberDiagram (𝒵 : CategoryTheory.CatFiberedInGroupoids.{u, vX, u + 1, uX}
     (BigFppfOver B S hS)) (E : I ⥤ BigFppfOver B S hS) [IsCofiltered I] :
     letI : 𝒵.val.p.IsFibered := 𝒵.property.isFibered
     IsGroupoid ↑(colimit (Deformation.Artin.fiberDiagram 𝒵.val.p E)) := by
   let : 𝒵.val.p.IsFibered := 𝒵.property.isFibered
   have := hasColimit_fiberDiagram_comp_nerveFunctor B S hS 𝒵 E
   have (V : BigFppfOver B S hS) : IsGroupoid (𝒵.val.p.Fiber V) := 𝒵.property.fiber_isGroupoid V
-  refine Cat.isGroupoid_colimit.{max v w vX (u + 1) uX u, v, w}
+  refine CategoryTheory.Cat.isGroupoid_colimit.{max v w vX (u + 1) uX u, v, w}
     (Deformation.Artin.fiberDiagram 𝒵.val.p E) fun j => ?_
   exact inferInstanceAs
-    (IsGroupoid (AsSmall.{max v w} (𝒵.val.p.SplitFiber (E.obj j.unop))))
+    (IsGroupoid (AsSmall.{max v w} ((CategoryTheory.Functor.SplitFiber 𝒵.val.p (E.obj j.unop)))))
 
 /-- A morphism of a universe-lifted category is determined by its image under the lift, the lift
 and its inverse being strictly mutually inverse. -/
@@ -114,11 +116,11 @@ private alias asSmall_down_map_inj := asSmall_down_map_injective
 
 /-- Every object of a stage of the strict diagram of split fibres of Stacks 004A is the universe
 lift of an object of that split fibre. -/
-private lemma exists_asSmall_up_obj (𝒵 : CatFiberedInGroupoids.{u, vX, u + 1, uX}
+private lemma exists_asSmall_up_obj (𝒵 : CategoryTheory.CatFiberedInGroupoids.{u, vX, u + 1, uX}
     (BigFppfOver B S hS)) (E : I ⥤ BigFppfOver B S hS) (j : Iᵒᵖ) :
     letI : 𝒵.val.p.IsFibered := 𝒵.property.isFibered
     ∀ a : ↑((Deformation.Artin.fiberDiagram 𝒵.val.p E).obj j),
-      ∃ x : 𝒵.val.p.SplitFiber (E.obj j.unop),
+      ∃ x : (CategoryTheory.Functor.SplitFiber 𝒵.val.p (E.obj j.unop)),
         AsSmall.up.{vX, max (u + 1) uX, max v w}.obj x = a :=
   let : 𝒵.val.p.IsFibered := 𝒵.property.isFibered
   fun a => ⟨AsSmall.down.{vX, max (u + 1) uX, max v w}.obj a, rfl⟩
@@ -142,7 +144,7 @@ private lemma eq_canonicalTwoCellUp_of_pinned (f : 𝒳 ⟶ 𝒴) (E : I ⥤ Big
     (η : type_of% (canonicalTwoCellUp.{u, v, w, uX, vX} B S hS f E d))
     (hη : letI : 𝒳.val.p.IsFibered := 𝒳.property.isFibered
       letI : 𝒴.val.p.IsFibered := 𝒴.property.isFibered
-      ∀ (i : I) (x : 𝒳.val.p.SplitFiber (E.obj i)),
+      ∀ (i : I) (x : (CategoryTheory.Functor.SplitFiber 𝒳.val.p (E.obj i))),
         HEq
           (AsSmall.down.map
             ((η.app ((colimit.ι (Deformation.Artin.fiberDiagram 𝒳.val.p E)
@@ -151,7 +153,7 @@ private lemma eq_canonicalTwoCellUp_of_pinned (f : 𝒳 ⟶ 𝒴) (E : I ⥤ Big
     η = canonicalTwoCellUp B S hS f E d := by
   let : 𝒳.val.p.IsFibered := 𝒳.property.isFibered
   have := hasColimit_fiberDiagram_comp_nerveFunctor B S hS 𝒳 E
-  refine Cat.natIso_ext_of_colimit.{max v w vX (u + 1) uX u, v, w} η _ fun j a => ?_
+  refine CategoryTheory.Cat.natIso_ext_of_colimit.{max v w vX (u + 1) uX u, v, w} η _ fun j a => ?_
   obtain ⟨x, rfl⟩ := exists_asSmall_up_obj B S hS 𝒳 E j a
   exact asSmall_down_map_inj (eq_of_heq ((hη j.unop x).trans
     (canonicalTwoCellUp_app_ι B S hS f _ _ j.unop x).symm))
@@ -166,10 +168,10 @@ theorem fullyFaithful_canonicalSquare_of_isFullyFaithfulOnAffineLimits (f : 𝒳
     (hf : IsFullyFaithfulOnAffineLimits.{u, v, w, uX, vX} B S hS f)
     (J : Type v) [Category.{w} J] [IsCofiltered J] (D : J ⥤ BigAffineFppf B S hS) (c : Cone D)
     (hc : IsLimit ((BigAffineFppf.toScheme B S hS).mapCone c)) :
-    (Cat.toCategoricalPullbackFunctor (canonicalSquare.{u, v, w, uX, vX} B S hS f
+    (CategoryTheory.Cat.toCategoricalPullbackFunctor (canonicalSquare.{u, v, w, uX, vX} B S hS f
           (D ⋙ BigAffineFppf.inclusion B S hS)
           ((BigAffineFppf.inclusion B S hS).mapCone c))).Full ∧
-      (Cat.toCategoricalPullbackFunctor (canonicalSquare.{u, v, w, uX, vX} B S hS f
+      (CategoryTheory.Cat.toCategoricalPullbackFunctor (canonicalSquare.{u, v, w, uX, vX} B S hS f
           (D ⋙ BigAffineFppf.inclusion B S hS)
           ((BigAffineFppf.inclusion B S hS).mapCone c))).Faithful := by
   let : 𝒳.val.p.IsFibered := 𝒳.property.isFibered
@@ -190,7 +192,7 @@ theorem isTwoFibreProduct_canonicalSquare_of_isLimitPreserving (f : 𝒳 ⟶ �
     (hf : IsLimitPreserving.{u, v, w, uX, vX} B S hS f)
     (J : Type v) [Category.{w} J] [IsCofiltered J] (D : J ⥤ BigAffineFppf B S hS) (c : Cone D)
     (hc : IsLimit ((BigAffineFppf.toScheme B S hS).mapCone c)) :
-    Nonempty (Bicategory.IsTwoFibreProduct
+    Nonempty (CategoryTheory.Bicategory.IsTwoFibreProduct
       (canonicalSquare.{u, v, w, uX, vX} B S hS f (D ⋙ BigAffineFppf.inclusion B S hS)
         ((BigAffineFppf.inclusion B S hS).mapCone c))) := by
   let : 𝒳.val.p.IsFibered := 𝒳.property.isFibered
@@ -210,7 +212,7 @@ theorem isLimitPreserving_iff_isTwoFibreProduct_canonicalSquare (f : 𝒳 ⟶ �
       ∀ (I : Type v) [Category.{w} I] [IsCofiltered I]
         (D : I ⥤ BigAffineFppf B S hS) (c : Cone D),
         IsLimit ((BigAffineFppf.toScheme B S hS).mapCone c) →
-        Nonempty (Bicategory.IsTwoFibreProduct
+        Nonempty (CategoryTheory.Bicategory.IsTwoFibreProduct
           (canonicalSquare.{u, v, w, uX, vX} B S hS f (D ⋙ BigAffineFppf.inclusion B S hS)
             ((BigAffineFppf.inclusion B S hS).mapCone c))) :=
   ⟨fun hf J _ _ D c hc =>
@@ -225,7 +227,7 @@ theorem isFullyFaithfulOnAffineLimits_of_isEquivalence_squareDiagonalComparison 
     (h : ∀ (I : Type v) [Category.{w} I] [IsCofiltered I]
       (D : I ⥤ BigAffineFppf B S hS) (c : Cone D),
       IsLimit ((BigAffineFppf.toScheme B S hS).mapCone c) →
-      (Cat.squareDiagonalComparison
+      (CategoryTheory.Cat.squareDiagonalComparison
         (canonicalSquare.{u, v, w, uX, vX} B S hS f (D ⋙ BigAffineFppf.inclusion B S hS)
           ((BigAffineFppf.inclusion B S hS).mapCone c))).IsEquivalence) :
     IsFullyFaithfulOnAffineLimits.{u, v, w, uX, vX} B S hS f := by
@@ -237,7 +239,7 @@ theorem isFullyFaithfulOnAffineLimits_of_isEquivalence_squareDiagonalComparison 
       ((BigAffineFppf.inclusion B S hS).mapCone c).pt) :=
     𝒳.property.fiber_isGroupoid _
   have := isGroupoid_colimit_fiberDiagram B S hS 𝒴 (D ⋙ BigAffineFppf.inclusion B S hS)
-  exact (Cat.fullyFaithful_toCategoricalPullbackFunctor_iff _).mpr (h I D c hc)
+  exact (CategoryTheory.Cat.fullyFaithful_toCategoricalPullbackFunctor_iff _).mpr (h I D c hc)
 
 /-- **Condition (2) of Stacks 0CMW is the diagonal of the canonical square being an
 equivalence.** The canonical functor `colim 𝒳_{Uᵢ} ⟶ 𝒳_U ×_{𝒴_U} colim 𝒴_{Uᵢ}` is fully faithful
@@ -254,7 +256,7 @@ theorem isFullyFaithfulOnAffineLimits_iff_isEquivalence_squareDiagonalComparison
       ∀ (I : Type v) [Category.{w} I] [IsCofiltered I]
         (D : I ⥤ BigAffineFppf B S hS) (c : Cone D),
         IsLimit ((BigAffineFppf.toScheme B S hS).mapCone c) →
-        (Cat.squareDiagonalComparison
+        (CategoryTheory.Cat.squareDiagonalComparison
           (canonicalSquare.{u, v, w, uX, vX} B S hS f (D ⋙ BigAffineFppf.inclusion B S hS)
             ((BigAffineFppf.inclusion B S hS).mapCone c))).IsEquivalence := by
   refine ⟨fun hf J _ _ D c hc => ?_,
@@ -265,9 +267,10 @@ theorem isFullyFaithfulOnAffineLimits_iff_isEquivalence_squareDiagonalComparison
       ((BigAffineFppf.inclusion B S hS).mapCone c).pt) :=
     𝒳.property.fiber_isGroupoid _
   have := isGroupoid_colimit_fiberDiagram B S hS 𝒴 (D ⋙ BigAffineFppf.inclusion B S hS)
-  exact (Cat.fullyFaithful_toCategoricalPullbackFunctor_iff _).mp
+  exact (CategoryTheory.Cat.fullyFaithful_toCategoricalPullbackFunctor_iff _).mp
     (fullyFaithful_canonicalSquare_of_isFullyFaithfulOnAffineLimits B S hS f hf J D c hc)
 
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

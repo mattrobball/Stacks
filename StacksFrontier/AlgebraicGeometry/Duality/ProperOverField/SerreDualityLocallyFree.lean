@@ -70,8 +70,8 @@ finite dimensional ([Stacks, Tag 02O6]).
 -/
 
 attribute [local instance high]
-  CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
-  CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
+  Stacks.CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
+  Stacks.CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
 
 @[expose] public noncomputable section
 
@@ -123,7 +123,7 @@ def hasRightDualOfFiniteLocallyFree (E : X.Modules)
     @HasRightDual (Stacks.SheafOfModules.DerivedMonoidal.Mod X.sheaf) _
       (SheafOfModules.monoidalCategorySheafTensor X.sheaf) E :=
   @HasRightDual.mk _ _ (SheafOfModules.monoidalCategorySheafTensor X.sheaf) E (dualModule E)
-    (@ExactPairing.map _ _ _ _
+    (@CategoryTheory.ExactPairing.map _ _ _ _
       (Stacks.SheafOfModules.Strict.monoidalCategory X.sheaf.obj
         (Stacks.SheafOfModules.Strict.isSheaf_ringSheaf X.sheaf))
       (SheafOfModules.monoidalCategorySheafTensor X.sheaf) (𝟭 _)
@@ -140,7 +140,7 @@ theorem evaluation_hasRightDualOfFiniteLocallyFree (E : X.Modules)
         (@HasRightDual.exact _ _ (SheafOfModules.monoidalCategorySheafTensor X.sheaf) E
           (hasRightDualOfFiniteLocallyFree E hE)) =
       Stacks.SheafOfModules.evaluation X.presheaf X.ringCatSheaf.property E := by
-  refine (@ExactPairing.map_evaluation _ _ _ _
+  refine (@CategoryTheory.ExactPairing.map_evaluation _ _ _ _
     (Stacks.SheafOfModules.Strict.monoidalCategory X.sheaf.obj
       (Stacks.SheafOfModules.Strict.isSheaf_ringSheaf X.sheaf))
     (SheafOfModules.monoidalCategorySheafTensor X.sheaf) (𝟭 _)
@@ -368,7 +368,7 @@ private theorem isQuasicoherent_of_isFiniteLocallyFree (E : X.Modules)
     (hE : AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFree.{u, u, u} E) :
     E.IsQuasicoherent :=
   have := AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFree.isFinitePresentation E hE
-  _root_.isQuasicoherent_of_isFinitePresentation E
+  isQuasicoherent_of_isFinitePresentation E
 
 /-- **The pairing is perfect on the left**: every linear form on `Hʲ(X, ℰ)` is `η ↦ ⟨ξ, η⟩` for
 exactly one `ξ ∈ Hⁱ(X, ω_X ⊗ ℰ^∨)`. -/
@@ -395,39 +395,39 @@ theorem bijective_serrePairing (hCM : AlgebraicGeometry.IsCohenMacaulay X)
     rfl
   -- duality against the trace
   have hZ : ∀ n : ℤ, ((@DerivedCategory.homologyFunctor X.Modules _ _
-      (Scheme.Modules.hasDerivedCategory X) n).obj
-      ((Scheme.Modules.derivedModelEquiv X).functor.obj Z)).IsQuasicoherent := by
+      (AlgebraicGeometry.Scheme.Modules.hasDerivedCategory X) n).obj
+      ((AlgebraicGeometry.Scheme.Modules.derivedModelEquiv X).functor.obj Z)).IsQuasicoherent := by
     have hEq := isQuasicoherent_of_isFiniteLocallyFree E hE
-    let eZ : (Scheme.Modules.derivedModelEquiv X).functor.obj Z ≅
-        ((@DerivedCategory.singleFunctor X.Modules _ _ (Scheme.Modules.hasDerivedCategory X) 0).obj
+    let eZ : (AlgebraicGeometry.Scheme.Modules.derivedModelEquiv X).functor.obj Z ≅
+        ((@DerivedCategory.singleFunctor X.Modules _ _ (AlgebraicGeometry.Scheme.Modules.hasDerivedCategory X) 0).obj
           E)⟦-i⟧ :=
-      (Scheme.Modules.derivedModelEquiv X).functor.mapIso
+      (AlgebraicGeometry.Scheme.Modules.derivedModelEquiv X).functor.mapIso
           ((tensorPullbackBaseShiftIso X.toRingedSpace i).app E0) ≪≫
-        ((Scheme.Modules.derivedModelEquiv X).functor.commShiftIso (-i)).app E0 ≪≫
-        (shiftFunctor _ (-i)).mapIso ((Scheme.Modules.derivedModelEquivCompQIso X).app
+        ((AlgebraicGeometry.Scheme.Modules.derivedModelEquiv X).functor.commShiftIso (-i)).app E0 ≪≫
+        (shiftFunctor _ (-i)).mapIso ((AlgebraicGeometry.Scheme.Modules.derivedModelEquivCompQIso X).app
           ((CochainComplex.singleFunctor X.Modules 0).obj E))
     have hq : ∀ m : ℤ, ((@DerivedCategory.homologyFunctor X.Modules _ _
-        (Scheme.Modules.hasDerivedCategory X) m).obj ((@DerivedCategory.singleFunctor X.Modules _ _
-          (Scheme.Modules.hasDerivedCategory X) 0).obj E)).IsQuasicoherent := by
-      let := Scheme.Modules.hasDerivedCategory X
+        (AlgebraicGeometry.Scheme.Modules.hasDerivedCategory X) m).obj ((@DerivedCategory.singleFunctor X.Modules _ _
+          (AlgebraicGeometry.Scheme.Modules.hasDerivedCategory X) 0).obj E)).IsQuasicoherent := by
+      let := AlgebraicGeometry.Scheme.Modules.hasDerivedCategory X
       intro m
       rcases lt_trichotomy m 0 with hm | rfl | hm
-      · exact isQuasicoherent_of_isZero X _
+      · exact AlgebraicGeometry.isQuasicoherent_of_isZero X _
           (DerivedCategory.isZero_of_isGE
             ((DerivedCategory.singleFunctor X.Modules 0).obj E) 0 m hm)
       · exact (SheafOfModules.isQuasicoherent X.ringCatSheaf).prop_of_iso
           ((DerivedCategory.singleFunctorCompHomologyFunctorIso X.Modules 0).app E).symm hEq
-      · exact isQuasicoherent_of_isZero X _
+      · exact AlgebraicGeometry.isQuasicoherent_of_isZero X _
           (DerivedCategory.isZero_of_isLE
             ((DerivedCategory.singleFunctor X.Modules 0).obj E) 0 m hm)
     intro n
     let iso₁ := ((@DerivedCategory.homologyFunctor X.Modules _ _
-      (Scheme.Modules.hasDerivedCategory X) 0).shiftIso (-i) n (-i + n) rfl).app
-        ((@DerivedCategory.singleFunctor X.Modules _ _ (Scheme.Modules.hasDerivedCategory X) 0).obj
+      (AlgebraicGeometry.Scheme.Modules.hasDerivedCategory X) 0).shiftIso (-i) n (-i + n) rfl).app
+        ((@DerivedCategory.singleFunctor X.Modules _ _ (AlgebraicGeometry.Scheme.Modules.hasDerivedCategory X) 0).obj
           E)
     exact (SheafOfModules.isQuasicoherent X.ringCatSheaf).prop_of_iso
       (iso₁.symm ≪≫ (@DerivedCategory.homologyFunctor X.Modules _ _
-        (Scheme.Modules.hasDerivedCategory X) n).mapIso eZ.symm)
+        (AlgebraicGeometry.Scheme.Modules.hasDerivedCategory X) n).mapIso eZ.symm)
       (hq (-i + n))
   have hB3 := bijective_map_comp_topTrace f hCM hequi d hd Z hZ
   -- `η ↦ gᵢ ∪ η`
@@ -537,7 +537,7 @@ the cup product. -/
 def homologyBaseSectionsSingleIso (n : ℤ) :
     DerivedCategory.singleFunctor X.Modules 0 ⋙ baseSections X.toRingedSpace ⋙
         DerivedCategory.homologyFunctor (ModuleCat.{u} (baseRing X.toRingedSpace)) n ≅
-      (Stacks.Cohomology.DerivedSectionsLeray.sectionsOverOpen X.toRingedSpace ⊤).rightDerivedPlus
+      (CategoryTheory.Functor.rightDerivedPlus (Stacks.Cohomology.DerivedSectionsLeray.sectionsOverOpen X.toRingedSpace ⊤))
         n :=
   Functor.isoWhiskerRight (Stacks.DerivedFunctor.singleIsoResCompQh (A := X.Modules))
       (Stacks.Cohomology.DerivedSectionsLeray.derivedSectionsOverOpen X.toRingedSpace ⊤ ⋙
@@ -571,7 +571,7 @@ theorem isZero_cohomologyModule_singleModule_of_neg (F : X.Modules) {n : ℤ} (h
 
 /-- **`Hⁿ(X, ℱ)` is finite dimensional** for `ℱ` coherent on `X` proper over `k`
 ([Stacks, Tag 02O6]), read in the framework of the cup product through `cohomologyBridge`. -/
-theorem finiteDimensional_sheafCohomology (F : X.Modules) [F.IsCoherent] (n : ℤ) :
+theorem finiteDimensional_sheafCohomology (F : X.Modules) [(Root.SheafOfModules.IsCoherent F)] (n : ℤ) :
     FiniteDimensional k (sheafCohomology f F n) := by
   rcases lt_or_ge n 0 with hn | hn
   · have : Subsingleton (cohomologyModule (singleModule F) n) :=
@@ -579,12 +579,12 @@ theorem finiteDimensional_sheafCohomology (F : X.Modules) [F.IsCoherent] (n : �
     have : Subsingleton (sheafCohomology f F n) := this
     exact Module.Finite.of_finite
   · obtain ⟨m, rfl⟩ := Int.eq_ofNat_of_zero_le hn
-    have hfin := finiteDimensional_cohomologyOverField_of_isProper k f F m
+    have hfin := AlgebraicGeometry.finiteDimensional_cohomologyOverField_of_isProper k f F m
     let e₁ := ((cohomologyBridge f m).app (singleModule F)).toLinearEquiv
     let e₂ := ((@DerivedCategory.homologyFunctor (ModuleCat.{u} k) _ _ ModuleCat.hasDerivedCategory
-      (m : ℤ)).mapIso ((@derivedGlobalSectionsOver k _ X f (Scheme.Modules.hasDerivedCategory X)
+      (m : ℤ)).mapIso ((@AlgebraicGeometry.derivedGlobalSectionsOver k _ X f (AlgebraicGeometry.Scheme.Modules.hasDerivedCategory X)
         ModuleCat.hasDerivedCategory).mapIso
-        ((Scheme.Modules.derivedModelEquivCompQIso X).app
+        ((AlgebraicGeometry.Scheme.Modules.derivedModelEquivCompQIso X).app
           ((CochainComplex.singleFunctor X.Modules 0).obj F)))).toLinearEquiv
     let e₃ := (cohomologyOverFieldLinearEquivDerivedCohomologyOverField k f F m).symm
     exact Module.Finite.equiv (e₁.trans (e₂.trans e₃)).symm
@@ -611,7 +611,7 @@ theorem serrePairing_isPerfPair (hCM : AlgebraicGeometry.IsCohenMacaulay X)
     ⟨hE.exists_isFiniteLocallyFreeData⟩
   have : E.IsFiniteType :=
     (Stacks.FiniteLocallyFree.isLocallyFree_isFiniteType_isFinitePresentation E).2.1
-  have : E.IsCoherent :=
+  have : (Root.SheafOfModules.IsCoherent E) :=
     Stacks.AlgebraicGeometry.CoherentOfFiniteType.isCoherent_of_isQuasicoherent_of_isFiniteType E
   have := finiteDimensional_sheafCohomology f E j
   exact LinearMap.IsPerfPair.of_bijective _ (bijective_serrePairing f hCM hequi d hd E hE i j hij)

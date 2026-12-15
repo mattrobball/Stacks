@@ -5,7 +5,9 @@ public import StacksFrontier.AlgebraicGeometry.Spaces.ChartSubmodules
 public import StacksFrontier.AlgebraicGeometry.Spaces.FinitePushforwardFiniteType
 public import StacksFrontier.AlgebraicGeometry.Spaces.ClosedSubspaceIdealCartesian
 
+namespace Stacks
 namespace AlgebraicGeometry.Space.C1573
+open scoped _root_.AlgebraicGeometry
 end AlgebraicGeometry.Space.C1573
 
 /-!
@@ -35,14 +37,15 @@ charts (`AlgebraicGeometry.Space.ChartSubmodule.isCartesianOnAffineCharts_toSubm
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-open _root_.AlgebraicGeometry.Space.C1573
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+open _root_.Stacks.AlgebraicGeometry.Space.C1573
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
   {X Y : AlgebraicSpaces B S hS} (f : Y ⟶ X) (hf : yoneda.relativelyRepresentable f.hom)
   (I : (SheafOfModules.unit (smallEtaleRingSheaf B S hS X.obj X.property)).Submodule)
 
@@ -51,11 +54,11 @@ which the inverse-image ideal is spanned by finitely many sections, as soon as t
 sections of `I` over the affine charts of `X` are finitely generated. -/
 theorem C1573.isSpannedAt_pullbackIdealSubsheaf
     (hI : IsCartesianOnAffineCharts (hF := X.property) I.toSheafOfModules)
-    (hfg : ∀ Q : SmallEtale B S hS X.obj, IsAffine (chartScheme Q) →
+    (hfg : ∀ Q : SmallEtale B S hS X.obj, AlgebraicGeometry.IsAffine (chartScheme Q) →
       (chartSectionsIdeal B S hS X I Q).FG)
-    (Q : SmallEtale B S hS X.obj) (hQ : IsAffine (chartScheme Q))
+    (Q : SmallEtale B S hS X.obj) (hQ : AlgebraicGeometry.IsAffine (chartScheme Q))
     (T₁ : SmallEtale B S hS Y.obj) (v : T₁ ⟶ (smallBaseChange B S hS f hf).obj Q)
-    (hT₁ : IsAffine (chartScheme T₁)) :
+    (hT₁ : AlgebraicGeometry.IsAffine (chartScheme T₁)) :
     IsSpannedAt (X := Y.obj) (hX :=
         Y.property) (SheafOfModules.unit (smallEtaleRingSheaf B S hS Y.obj Y.property))
       (π := 𝟙 Y.obj) (fun T _ _ => (pullbackIdealSubsheaf B S hS f hf I).obj (op T))
@@ -83,8 +86,8 @@ affine chart of `X` is covering.**  The base changes of the affine charts of `X`
 by affine ones (`AlgebraicGeometry.Space.SmallEtale.exists_affine_etale_ofArrows`). -/
 theorem C1573.mem_topology_of_affine_over_smallBaseChange (T : SmallEtale B S hS
     Y.obj) (R : Sieve T)
-    (hR : ∀ {T₁ : SmallEtale B S hS Y.obj} (g : T₁ ⟶ T), IsAffine (chartScheme T₁) →
-      ∀ (Q : SmallEtale B S hS X.obj), IsAffine (chartScheme Q) →
+    (hR : ∀ {T₁ : SmallEtale B S hS Y.obj} (g : T₁ ⟶ T), AlgebraicGeometry.IsAffine (chartScheme T₁) →
+      ∀ (Q : SmallEtale B S hS X.obj), AlgebraicGeometry.IsAffine (chartScheme Q) →
         (T₁ ⟶ (smallBaseChange B S hS f hf).obj Q) → R g) :
     R ∈ SmallEtale.topology B S hS Y.obj T := by
   have hcov := (coversTop_smallBaseChange_affineCharts B S hS f hf) T
@@ -99,7 +102,7 @@ theorem C1573.mem_topology_of_affine_over_smallBaseChange (T : SmallEtale B S hS
 /-- **The inverse-image ideal as a locally spanned family of submodules of `𝒪_Y`.** -/
 def C1573.pullbackIdealChartSubmodule
     (hI : IsCartesianOnAffineCharts (hF := X.property) I.toSheafOfModules)
-    (hfg : ∀ Q : SmallEtale B S hS X.obj, IsAffine (chartScheme Q) →
+    (hfg : ∀ Q : SmallEtale B S hS X.obj, AlgebraicGeometry.IsAffine (chartScheme Q) →
       (chartSectionsIdeal B S hS X I Q).FG) :
     ChartSubmodule (X := Y.obj) (hX := Y.property)
       (SheafOfModules.unit (smallEtaleRingSheaf B S hS Y.obj Y.property)) (𝟙 Y.obj) where
@@ -121,7 +124,7 @@ def C1573.pullbackIdealChartSubmodule
 finitely generated ideals of sections over the affine charts, is cartesian on affine charts.** -/
 theorem C1573.isCartesianOnAffineCharts_pullbackIdealSubsheaf
     (hI : IsCartesianOnAffineCharts (hF := X.property) I.toSheafOfModules)
-    (hfg : ∀ Q : SmallEtale B S hS X.obj, IsAffine (chartScheme Q) →
+    (hfg : ∀ Q : SmallEtale B S hS X.obj, AlgebraicGeometry.IsAffine (chartScheme Q) →
       (chartSectionsIdeal B S hS X I Q).FG) :
     IsCartesianOnAffineCharts (hF := Y.property)
       (pullbackIdealSubsheaf B S hS f hf I).toSheafOfModules := by
@@ -132,3 +135,4 @@ theorem C1573.isCartesianOnAffineCharts_pullbackIdealSubsheaf
 end AlgebraicGeometry.Space
 
 end
+end Stacks

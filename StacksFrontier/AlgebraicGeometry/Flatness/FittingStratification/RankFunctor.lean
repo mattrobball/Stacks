@@ -41,6 +41,7 @@ representability statements.
 * [Stacks Project, Tag 05P8](https://stacks.math.columbia.edu/tag/05P8)
 -/
 
+namespace Stacks
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits TopologicalSpace
@@ -48,18 +49,19 @@ open CategoryTheory CategoryTheory.Limits TopologicalSpace
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- Transport the rank condition from one scheme over `S` to another along a morphism over `S`,
 by comparing the two iterated pullbacks of the module. -/
-private theorem rank_restrict (S : Scheme.{u}) (F : S.Modules)
+private theorem rank_restrict (S : AlgebraicGeometry.Scheme.{u}) (F : S.Modules)
     (r : ℕ) {T T' : (Over S)ᵒᵖ} (f : T ⟶ T')
     (h : SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u}
-      ((Scheme.Modules.pullback T.unop.hom).obj F) r) :
+      ((AlgebraicGeometry.Scheme.Modules.pullback T.unop.hom).obj F) r) :
     SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u}
-      ((Scheme.Modules.pullback T'.unop.hom).obj F) r := by
+      ((AlgebraicGeometry.Scheme.Modules.pullback T'.unop.hom).obj F) r := by
   refine SheafOfModules.IsFiniteLocallyFreeOfRank.of_iso.{u, u, u}
-    ((Scheme.Modules.pullbackComp f.unop.left T.unop.hom).app F ≪≫
-      (Scheme.Modules.pullbackCongr f.unop.w).app F) ?_
+    ((AlgebraicGeometry.Scheme.Modules.pullbackComp f.unop.left T.unop.hom).app F ≪≫
+      (AlgebraicGeometry.Scheme.Modules.pullbackCongr f.unop.w).app F) ?_
   exact AlgebraicGeometry.Grassmannian.isFiniteLocallyFreeOfRank_pullback f.unop.left.base
     f.unop.left.toRingCatSheafHom _ r h
 
@@ -67,11 +69,11 @@ private theorem rank_restrict (S : Scheme.{u}) (F : S.Modules)
 over `S` whose value is a singleton exactly when the pullback of `F` is finite locally free of
 rank `r`, and is empty otherwise. -/
 @[implicit_reducible]
-noncomputable def rankRFunctor (S : Scheme.{u}) (F : S.Modules) (r : ℕ) :
+noncomputable def rankRFunctor (S : AlgebraicGeometry.Scheme.{u}) (F : S.Modules) (r : ℕ) :
     (Over S)ᵒᵖ ⥤ Type u :=
   { obj T := ULift.{u, 0} (PLift
       (SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u}
-        ((Scheme.Modules.pullback T.unop.hom).obj F) r))
+        ((AlgebraicGeometry.Scheme.Modules.pullback T.unop.hom).obj F) r))
     map f := ↾fun h ↦ ⟨⟨by exact rank_restrict S F r f h.down.down⟩⟩
     map_id _ := by ext; apply Subsingleton.elim
     map_comp _ _ := by ext; apply Subsingleton.elim }
@@ -79,11 +81,12 @@ noncomputable def rankRFunctor (S : Scheme.{u}) (F : S.Modules) (r : ℕ) :
 /-- The rank `r` functor has one element exactly at those schemes over `S` whose pullback of `F`
 is finite locally free of rank `r`. -/
 @[simp]
-theorem rankRFunctor_obj (S : Scheme.{u}) (F : S.Modules) (r : ℕ) (T : (Over S)ᵒᵖ) :
+theorem rankRFunctor_obj (S : AlgebraicGeometry.Scheme.{u}) (F : S.Modules) (r : ℕ) (T : (Over S)ᵒᵖ) :
     (rankRFunctor S F r).obj T = ULift.{u, 0} (PLift
       (SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u}
-        ((Scheme.Modules.pullback T.unop.hom).obj F) r)) := rfl
+        ((AlgebraicGeometry.Scheme.Modules.pullback T.unop.hom).obj F) r)) := rfl
 
 end AlgebraicGeometry
 
 end
+end Stacks

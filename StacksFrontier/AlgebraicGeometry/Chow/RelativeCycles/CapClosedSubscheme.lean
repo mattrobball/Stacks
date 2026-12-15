@@ -69,7 +69,7 @@ namespace Stacks.Chow
 /-- Isomorphic coherent modules have the same associated cycle: the coefficient at a point is
 the multiplicity there, and isomorphic modules have the same multiplicity. -/
 theorem cycleAssociatedToCoherentSheaf_eq_of_iso (C : ChowSituation.{u}) {X : Scheme.{u}}
-    (f : X ⟶ C.S) [LocallyOfFiniteType f] {M N : X.Modules} [M.IsCoherent] [N.IsCoherent]
+    (f : X ⟶ C.S) [LocallyOfFiniteType f] {M N : X.Modules} [(Root.SheafOfModules.IsCoherent M)] [(Root.SheafOfModules.IsCoherent N)]
     (e : M ≅ N) (k : ℤ)
     (hM : schemeDeltaDimension C ((reducedSupport M).subschemeι ≫ f) ≤ (k : EInt))
     (hN : schemeDeltaDimension C ((reducedSupport N).subschemeι ≫ f) ≤ (k : EInt)) :
@@ -89,8 +89,8 @@ point is the local ring of `A` there, and flatness of `q` is flatness of that lo
 the local ring of `B`. -/
 @[ega "0 6.7.1" "partial", ega "IV 2.1.1" "partial"]
 theorem isFlatOver_unitModule {A B : Scheme.{u}} (q : A ⟶ B) [Flat q] :
-    IsFlatOver q.toLRSHom.toShHom (Ample.unitModule A) := fun x =>
-  (MorphismOfGerms.flat_stalkMap_iff_isFlatOverAt_unit q x).mp
+    AlgebraicGeometry.IsFlatOver q.toLRSHom.toShHom (Ample.unitModule A) := fun x =>
+  (AlgebraicGeometry.MorphismOfGerms.flat_stalkMap_iff_isFlatOverAt_unit q x).mp
     ((Flat.iff_flat_stalkMap q).mp inferInstance x)
 
 /-- The direct image of the structure sheaf of a closed subscheme `i : Z ⟶ X` is flat over `Y`
@@ -98,8 +98,8 @@ as soon as `Z` is flat over `Y`: the closed immersion is affine, so flatness ove
 between `𝒪_Z` and `i_* 𝒪_Z` by Stacks 0FLM. -/
 theorem isFlatOver_pushforwardStructureSheaf {X Y Z : Scheme.{u}} (i : Z ⟶ X)
     [IsClosedImmersion i] (f : X ⟶ Y) [Flat (i ≫ f)] :
-    IsFlatOver f.toLRSHom.toShHom ((Scheme.Modules.pushforward i).obj (Ample.unitModule Z)) :=
-  (isFlatOver_pushforward_iff i f (Ample.unitModule Z)).mp (isFlatOver_unitModule (i ≫ f))
+    AlgebraicGeometry.IsFlatOver f.toLRSHom.toShHom ((Scheme.Modules.pushforward i).obj (Ample.unitModule Z)) :=
+  (AlgebraicGeometry.isFlatOver_pushforward_iff i f (Ample.unitModule Z)).mp (isFlatOver_unitModule (i ≫ f))
 
 /-! ### Base change of the structure sheaf of a closed subscheme -/
 
@@ -131,10 +131,10 @@ product, the left unitor cancels `𝒪_Z`, and the base-change isomorphism of St
 identifies `(i ≫ f)^* j_* 𝒪_W` with the direct image of the structure sheaf of `Z ×_Y W`. -/
 def tensorPullbackStructureSheavesIso {X Y Z W : Scheme.{u}} (i : Z ⟶ X) [IsClosedImmersion i]
     (f : X ⟶ Y) (j : W ⟶ Y) [IsClosedImmersion j] :
-    tensorPullback f ((Scheme.Modules.pushforward i).obj (Ample.unitModule Z))
+    AlgebraicGeometry.tensorPullback f ((Scheme.Modules.pushforward i).obj (Ample.unitModule Z))
         ((Scheme.Modules.pushforward j).obj (Ample.unitModule W)) ≅
       (Scheme.Modules.pushforward (pullback.fst (i ≫ f) j ≫ i)).obj
-        (Ample.unitModule (pullback (i ≫ f) j)) :=
+        (Ample.unitModule (Limits.pullback (i ≫ f) j)) :=
   haveI : IsAffineHom i := inferInstance
   haveI : IsAffineHom j := inferInstance
   let G : Y.Modules := (Scheme.Modules.pushforward j).obj (Ample.unitModule W)
@@ -147,7 +147,7 @@ def tensorPullbackStructureSheavesIso {X Y Z W : Scheme.{u}} (i : Z ⟶ X) [IsCl
         (Scheme.Modules.pullbackComp i f).app G ≪≫
         pullbackPushforwardStructureSheafIso ((IsPullback.of_hasPullback (i ≫ f) j).flip)) ≪≫
     (Scheme.Modules.pushforwardComp (pullback.fst (i ≫ f) j) i).app
-      (Ample.unitModule (pullback (i ≫ f) j))
+      (Ample.unitModule (Limits.pullback (i ≫ f) j))
 
 /-- A module isomorphic to `m_* 𝒪_P` for a closed immersion `m` has support the image of `m`. -/
 private theorem supp_eq_range_of_iso_pushforwardStructureSheaf {X P : Scheme.{u}} (m : P ⟶ X)
@@ -178,7 +178,7 @@ supports of `i_* 𝒪_Z` that the associated family of cycles requires: that sup
 `Z_y`, which is homeomorphic to `Z_y` because `Z_y ⟶ X_y` is a closed immersion. -/
 theorem topologicalKrullDim_supp_pullback_fiberι_le {r : ℕ}
     (hZ : ∀ y : Y,
-      topologicalKrullDim (pullback i (f.fiberι y) : Scheme.{u}) ≤ (r : WithBot ℕ∞)) (y : Y) :
+      topologicalKrullDim (Limits.pullback i (f.fiberι y) : Scheme.{u}) ≤ (r : WithBot ℕ∞)) (y : Y) :
     topologicalKrullDim (SheafOfModules.supp ((Scheme.Modules.pullback (f.fiberι y)).obj
         ((Scheme.Modules.pushforward i).obj (Ample.unitModule Z)))) ≤ (r : WithBot ℕ∞) := by
   rw [supp_pullback_fiberι_pushforwardStructureSheaf i f y]
@@ -193,7 +193,7 @@ variable [IsLocallyNoetherian X] [LocallyOfFiniteType f]
 the dimension of that support. -/
 theorem schemeDeltaDimension_fiber_closedSubscheme_le {r : ℕ}
     (hZ : ∀ y : Y,
-      topologicalKrullDim (pullback i (f.fiberι y) : Scheme.{u}) ≤ (r : WithBot ℕ∞)) (y : Y) :
+      topologicalKrullDim (Limits.pullback i (f.fiberι y) : Scheme.{u}) ≤ (r : WithBot ℕ∞)) (y : Y) :
     schemeDeltaDimension (fieldChowSituation (Y.residueField y))
         (pullback.snd i (f.fiberι y) ≫ f.fiberToSpecResidueField y) ≤ ((r : ℤ) : EInt) := by
   have : IsLocallyNoetherian (f.fiber y) :=
@@ -215,7 +215,7 @@ Example 0H4S's description of `[Z/X/Y]_r`. On the fibre this is Stacks 02QY toge
 base change identifying the restriction of `i_* 𝒪_Z` with the direct image of `𝒪_{Z_y}`. -/
 theorem familyAssociatedToModule_pushforwardStructureSheaf_apply (r : ℕ)
     (hZ : ∀ y : Y,
-      topologicalKrullDim (pullback i (f.fiberι y) : Scheme.{u}) ≤ (r : WithBot ℕ∞)) (y : Y) :
+      topologicalKrullDim (Limits.pullback i (f.fiberι y) : Scheme.{u}) ≤ (r : WithBot ℕ∞)) (y : Y) :
     letI F : X.Modules := (Scheme.Modules.pushforward i).obj (Ample.unitModule Z)
     letI : F.IsFiniteType := isFiniteType_of_isCoherent F
     letI : F.IsQuasicoherent := isQuasicoherent_of_isCoherent F
@@ -240,7 +240,7 @@ theorem familyAssociatedToModule_pushforwardStructureSheaf_apply (r : ℕ)
 fibrewise this is `familyAssociatedToModule_pushforwardStructureSheaf_apply`. -/
 theorem familyAssociatedToModule_pushforwardStructureSheaf (r : ℕ)
     (hZ : ∀ y : Y,
-      topologicalKrullDim (pullback i (f.fiberι y) : Scheme.{u}) ≤ (r : WithBot ℕ∞)) :
+      topologicalKrullDim (Limits.pullback i (f.fiberι y) : Scheme.{u}) ≤ (r : WithBot ℕ∞)) :
     letI F : X.Modules := (Scheme.Modules.pushforward i).obj (Ample.unitModule Z)
     letI : F.IsFiniteType := isFiniteType_of_isCoherent F
     letI : F.IsQuasicoherent := isQuasicoherent_of_isCoherent F
@@ -271,7 +271,7 @@ sheaf of `Z ×_Y W` pushed forward to `X`. -/
 theorem cap_familyAssociatedToClosedSubscheme (C : ChowSituation.{u}) {X Y Z W : Scheme.{u}}
     (sY : Y ⟶ C.S) [LocallyOfFiniteType sY] (f : X ⟶ Y) [LocallyOfFiniteType f] (r : ℕ) (e : ℤ)
     (i : Z ⟶ X) [IsClosedImmersion i] [Flat (i ≫ f)]
-    (hZ : ∀ y : Y, topologicalKrullDim (pullback i (f.fiberι y) : Scheme.{u}) ≤ (r : WithBot ℕ∞))
+    (hZ : ∀ y : Y, topologicalKrullDim (Limits.pullback i (f.fiberι y) : Scheme.{u}) ≤ (r : WithBot ℕ∞))
     (j : W ⟶ Y) [IsClosedImmersion j]
     (hWe : schemeDeltaDimension C (j ≫ sY) ≤ (e : EInt)) :
     cap C sY f (familyAssociatedToClosedSubscheme f i r)
@@ -284,16 +284,16 @@ theorem cap_familyAssociatedToClosedSubscheme (C : ChowSituation.{u}) {X Y Z W :
   let G : Y.Modules := (Scheme.Modules.pushforward j).obj (Ample.unitModule W)
   let : F.IsFiniteType := isFiniteType_of_isCoherent F
   let : F.IsQuasicoherent := isQuasicoherent_of_isCoherent F
-  let m : pullback (i ≫ f) j ⟶ X := pullback.fst (i ≫ f) j ≫ i
+  let m : Limits.pullback (i ≫ f) j ⟶ X := pullback.fst (i ≫ f) j ≫ i
   have hdim := topologicalKrullDim_supp_pullback_fiberι_le i f hZ
   have hGe : schemeDeltaDimension C ((reducedSupport G).subschemeι ≫ sY) ≤ (e : EInt) :=
     schemeDeltaDimension_reducedSupport_pushforwardStructureSheaf_le C sY j hWe
-  have hsupp : SheafOfModules.supp (tensorPullback f F G) =
+  have hsupp : SheafOfModules.supp (AlgebraicGeometry.tensorPullback f F G) =
       Set.range (ConcreteCategory.hom m.base) :=
     supp_eq_range_of_iso_pushforwardStructureSheaf m (tensorPullbackStructureSheavesIso i f j)
   have hmdim : schemeDeltaDimension C (m ≫ (f ≫ sY)) ≤ (((r : ℤ) + e : ℤ) : EInt) :=
     schemeDeltaDimension_le_of_forall_relativeDimension_le C (f ≫ sY) m fun p =>
-      relativeDimension_le_of_mem_supp C (f ≫ sY) (tensorPullback f F G)
+      relativeDimension_le_of_mem_supp C (f ≫ sY) (AlgebraicGeometry.tensorPullback f F G)
         (schemeDeltaDimension_tensorPullback_le C sY f r e F hdim G hGe) (hsupp ▸ ⟨p, rfl⟩)
   rw [← familyAssociatedToModule_pushforwardStructureSheaf i f r hZ,
     cycleAssociatedToClosedSubscheme_eq_cycleAssociatedToCoherentSheaf C sY j e hWe,

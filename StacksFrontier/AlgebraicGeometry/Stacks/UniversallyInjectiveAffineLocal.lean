@@ -70,17 +70,19 @@ is any 2-fibre product of the cospan, so the statement is independent of the mod
 * [Stacks Project, Tag 0DTN](https://stacks.math.columbia.edu/tag/0DTN)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 attribute [local implicit_reducible] CategoryTheory.BasedCategory.ofFunctor
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 universe u w
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 variable {𝒳 𝒴 : AlgebraicStacks.{u, w} B S hS}
 
 /-- **A universally injective 1-morphism of algebraic stacks is injective on points.** Its
@@ -98,8 +100,8 @@ of a field. -/
 theorem isAffine_base_of_fieldValuedPoint
     {𝒲 : BasedCategory.{u, u + 1} (BigFppfOver B S hS)}
     (p : FieldValuedPoint B S hS 𝒲) :
-    IsAffine ((BigFppfOver.toScheme B S hS).obj p.base) :=
-  IsAffine.of_isIso p.isSpec.hom
+    AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj p.base) :=
+  AlgebraicGeometry.IsAffine.of_isIso p.isSpec.hom
 
 /-- **Stacks 0DTN.** A 1-morphism `f : 𝒳 ⟶ 𝒴` of algebraic stacks over `S` is universally
 injective if and only if for every affine scheme `U` of the big fppf site over `S` and every
@@ -111,9 +113,9 @@ neither side depends on a chosen model. -/
 @[stacks 0DTN]
 theorem universallyInjective_iff_affineBaseChange (f : 𝒳 ⟶ 𝒴) :
     UniversallyInjective B S hS f ↔
-      ∀ (U : BigFppfOver B S hS), IsAffine ((BigFppfOver.toScheme B S hS).obj U) →
-        ∀ (g : schemeStack.{u, w} B S hS U ⟶ 𝒴) (P : Bicategory.TwoCommSq g f),
-          Bicategory.IsTwoFibreProduct P → UniversallyInjective B S hS P.fst := by
+      ∀ (U : BigFppfOver B S hS), AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj U) →
+        ∀ (g : schemeStack.{u, w} B S hS U ⟶ 𝒴) (P : CategoryTheory.Bicategory.TwoCommSq g f),
+          CategoryTheory.Bicategory.IsTwoFibreProduct P → UniversallyInjective B S hS P.fst := by
   refine ⟨fun hf U _ g P hP => universallyInjective_baseChange B S hS f g hf P hP,
     fun hlocal 𝒲 g P hP t₁ t₂ ht => ?_⟩
   -- a representative field-valued point of the common image of `t₁` and `t₂` in `|𝒲|`
@@ -135,7 +137,7 @@ theorem universallyInjective_iff_affineBaseChange (f : 𝒳 ⟶ 𝒴) :
       AlgebraicStacks.pointsMap B S hS P.fst t₁ := by
     rw [← hpw]
     exact Quotient.sound ⟨_, ⟨𝟙 _⟩,
-      ⟨(Functor.TwoYoneda.chosenLift 𝒲.val.val.p 𝒲.val.isFiberedInGroupoids U y₁
+      ⟨(CategoryTheory.Functor.TwoYoneda.chosenLift 𝒲.val.val.p 𝒲.val.isFiberedInGroupoids U y₁
         (Over.mk (𝟙 U))).φ⟩⟩
   -- the base change of `P.pt ⟶ 𝒲` along `u`, which is also a base change of `f` to `U`
   let Q := AlgebraicStacks.twoFibreProductSquare B S hS u P.fst
@@ -146,9 +148,10 @@ theorem universallyInjective_iff_affineBaseChange (f : 𝒳 ⟶ 𝒴) :
     (Quotient.mk _ z₀) t₂ (hz₀.trans ht)
   have hs : s₁ = s₂ := injective_pointsMap_of_universallyInjective B S hS Q.fst
     (hlocal U (isAffine_base_of_fieldValuedPoint B S hS pw) (u ≫ g) (P.pasteFst Q)
-      (Bicategory.isTwoFibreProduct_pasteFst P hP Q hQ)) (hs₁a.trans hs₂a.symm)
+      (CategoryTheory.Bicategory.isTwoFibreProduct_pasteFst P hP Q hQ)) (hs₁a.trans hs₂a.symm)
   rw [← hs₁b, ← hs₂b, hs]
 
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

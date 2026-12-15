@@ -30,6 +30,7 @@ perfect residue field, and hence for its fraction field.
 
 @[expose] public section
 
+namespace Stacks
 open PowerSeries
 
 /-- **`κ⟦X⟧` is `p`-spanned by `X` when `κ` is perfect of characteristic `p`.**
@@ -80,3 +81,4 @@ theorem PowerSeries.isPSpannedBy_X {κ : Type*} [Field κ] (p : ℕ) [hp : Fact 
       omega
     · rfl
     · rfl
+end Stacks

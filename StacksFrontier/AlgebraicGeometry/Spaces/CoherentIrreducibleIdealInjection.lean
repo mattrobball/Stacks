@@ -74,21 +74,23 @@ the isomorphism of a basis.
 * [Stacks Project, Tag 07UD](https://stacks.math.columbia.edu/tag/07UD)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.hasCokernel_modules
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsLocallyBijective
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] pointTopology
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-! ### Sections over the affine charts -/
 
@@ -100,7 +102,7 @@ variable (X : AlgebraicSpaces B S hS)
 The affine charts cover, by [Stacks, Tag 04JS], and a sheaf is separated. -/
 theorem eq_zero_of_forall_affine_map_eq_zero {P : Modules.{u, u} B S hS X.obj X.property}
     {W : SmallEtale B S hS X.obj} (s : P.val.obj (op W))
-    (h : ∀ A : SmallEtale B S hS X.obj, IsAffine (chartScheme A) → ∀ g : A ⟶ W,
+    (h : ∀ A : SmallEtale B S hS X.obj, AlgebraicGeometry.IsAffine (chartScheme A) → ∀ g : A ⟶ W,
       P.val.map g.op s = 0) : s = 0 := by
   refine (Presheaf.IsSheaf.isSeparated P.isSheaf) W _
     ((SmallEtale.isCoverDense_affineEtaleInclusion B S hS X.obj X.property).is_cover W) s 0 ?_
@@ -121,13 +123,13 @@ from the affine charts to every chart carrying the unit ideal by
 a chart carries the unit ideal too; the statement for every chart is
 `AlgebraicGeometry.Space.eq_zero_of_val_app_eq_zero_on_idealUnitCharts`. -/
 theorem eq_zero_of_val_app_eq_zero_on_affine_idealUnitCharts
-    (hred : HasEtaleLocalProperty B S hS X.obj (fun Y : Scheme.{u} => IsReduced Y))
+    (hred : HasEtaleLocalProperty B S hS X.obj (fun Y : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsReduced Y))
     (hirr : IrreducibleSpace (points B S hS X.obj))
     (J : (SheafOfModules.unit (structureRingSheaf B S hS X)).Submodule)
     (hJ : (idealUnitLocus B S hS X J).Nonempty)
     {K : Modules.{u, u} B S hS X.obj X.property}
     (θ : K ⟶ spaceStructureSheafModule B S hS X)
-    (hθ : ∀ W : SmallEtale B S hS X.obj, IsAffine (chartScheme W) → J.obj (op W) = ⊤ →
+    (hθ : ∀ W : SmallEtale B S hS X.obj, AlgebraicGeometry.IsAffine (chartScheme W) → J.obj (op W) = ⊤ →
       ∀ x : K.val.obj (op W), θ.val.app (op W) x = 0) :
     θ = 0 := by
   refine eq_zero_of_val_app_eq_zero_on_idealUnitCharts B S hS X hred hirr J hJ θ
@@ -144,7 +146,7 @@ the cokernel over every affine chart above its own chart, where it comes from th
 theorem supportOfSheaf_cokernel_subset_idealZeroLocus_of_surjective_affine
     (J : (SheafOfModules.unit (structureRingSheaf B S hS X)).Submodule)
     {P F : Modules.{u, u} B S hS X.obj X.property} (φ : P ⟶ F)
-    (hsurj : ∀ W : SmallEtale B S hS X.obj, IsAffine (chartScheme W) → J.obj (op W) = ⊤ →
+    (hsurj : ∀ W : SmallEtale B S hS X.obj, AlgebraicGeometry.IsAffine (chartScheme W) → J.obj (op W) = ⊤ →
       ∀ s : F.val.obj (op W), ∃ y : P.val.obj (op W), φ.val.app (op W) y = s) :
     supportOfSheaf B S hS X.obj ((SheafOfModules.toSheaf _).obj
         (cokernel (C := Modules.{u, u} B S hS X.obj X.property) φ)) ⊆
@@ -199,7 +201,7 @@ If `ψ : L ⟶ ⨁ J` is killed by the map, the coordinates of `ψ`, read as mor
 vanish on the sections over every affine chart carrying the unit ideal, so they vanish by
 `AlgebraicGeometry.Space.eq_zero_of_val_app_eq_zero_on_affine_idealUnitCharts`. -/
 theorem mono_biproduct_desc_of_injective_on_affine_idealUnitCharts
-    (hred : HasEtaleLocalProperty B S hS X.obj (fun Y : Scheme.{u} => IsReduced Y))
+    (hred : HasEtaleLocalProperty B S hS X.obj (fun Y : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsReduced Y))
     (hirr : IrreducibleSpace (points B S hS X.obj))
     (I : (SheafOfModules.unit (structureRingSheaf B S hS X)).Submodule)
     (hI : (idealUnitLocus B S hS X I).Nonempty) {r : ℕ}
@@ -208,7 +210,7 @@ theorem mono_biproduct_desc_of_injective_on_affine_idealUnitCharts
         (smallEtaleRingedSite B S hS X.obj X.property).O))).Submodule)
     {G : Modules.{u, u} B S hS X.obj X.property}
     (Φ : Fin r → (J.toSheafOfModules ⟶ G))
-    (hinj : ∀ W : SmallEtale B S hS X.obj, IsAffine (chartScheme W) → I.obj (op W) = ⊤ →
+    (hinj : ∀ W : SmallEtale B S hS X.obj, AlgebraicGeometry.IsAffine (chartScheme W) → I.obj (op W) = ⊤ →
       ∀ y : Fin r → J.toSheafOfModules.val.obj (op W),
         ∑ k, (Φ k).val.app (op W) (y k) = 0 → ∀ k, y k = 0) :
     Mono (biproduct.desc Φ) := by
@@ -363,8 +365,8 @@ there `Ψ` is read off its restriction. -/
 theorem exists_idealPowModule_hom_val_app_one
     (hIC : idealUnitLocus B S hS Y I =
       Set.range (pointsMap B S hS (yoneda.obj C.obj.left) C.obj.hom))
-    (hIc : IsCartesianOnAffineCharts I.toSheafOfModules) (hZt : B.Contains (⊤_ Scheme.{u}))
-    (hN : IsNoetherian B S hS hZt Y.obj) (hIq : I.toSheafOfModules.IsQuasicoherentOnSite)
+    (hIc : IsCartesianOnAffineCharts I.toSheafOfModules) (hZt : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u}))
+    (hN : IsNoetherian B S hS hZt Y.obj) (hIq : (SheafOfModules.IsQuasicoherentOnSite I.toSheafOfModules))
     (G : Modules.{u, u} B S hS Y.obj Y.property) (hG : IsCoherent B S hS Y.obj Y.property G)
     (s : G.val.obj (op C)) :
     ∃ (n : ℕ) (Ψ : idealPowModule I n (SheafOfModules.unit
@@ -379,7 +381,7 @@ theorem exists_idealPowModule_hom_val_app_one
               (smallEtaleRingedSite B S hS Y.obj Y.property).O)))).obj (op W)),
         Ψ.val.app (op W) ⟨_, h1⟩ = G.val.map g.op s := by
   have : Fact (HasEtaleLocalProperty B S hS Y.obj
-    (fun V : Scheme.{u} => IsLocallyNoetherian V)) := ⟨hN.2.2⟩
+    (fun V : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsLocallyNoetherian V)) := ⟨hN.2.2⟩
   obtain ⟨σ, hσ⟩ := exists_sections_restrictToIdealComplement B S hS Y I hC hIC.le G s
   let θ : (restrictToIdealComplement B S hS Y I).obj (SheafOfModules.unit
         ((Stacks.SheafOfModules.Tensor.ringSheaf
@@ -410,7 +412,7 @@ end Extension
 
 section Integral
 
-variable (hZt : B.Contains (⊤_ Scheme.{u})) (Y : AlgebraicSpaces B S hS)
+variable (hZt : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u})) (Y : AlgebraicSpaces B S hS)
 
 /-! The two tests of the map `(ℐᴺ)^{⊕ r} → G` of [Stacks, Tag 07UQ] -- injectivity and
 surjectivity over the affine charts carrying the unit ideal -- are stated here for an arbitrary
@@ -424,7 +426,7 @@ restrict the basis to the chart with
 is injective over the affine charts carrying the unit ideal.**  A family of sections killed by
 the sum is a family of coordinates killed by the restricted basis, so it vanishes. -/
 theorem forall_eq_zero_of_sum_val_app_eq_zero_of_val_app_eq_smul
-    {C : SmallEtale B S hS Y.obj} (hCaff : IsAffine (chartScheme C))
+    {C : SmallEtale B S hS Y.obj} (hCaff : AlgebraicGeometry.IsAffine (chartScheme C))
     {G : Modules.{u, u} B S hS Y.obj Y.property} (hGcart : IsCartesianOnAffineCharts G)
     {n : ℕ} (b : Module.Basis (Fin n) (chartRing B S hS Y.obj Y.property C) (G.val.obj (op C)))
     (I : IdealSheaves B S hS Y.obj Y.property)
@@ -436,7 +438,7 @@ theorem forall_eq_zero_of_sum_val_app_eq_zero_of_val_app_eq_smul
     (hval : ∀ (k : Fin n) (W : SmallEtale B S hS Y.obj) (g : W ⟶ C)
       (a : chartRing B S hS Y.obj Y.property W) (ha : SheafOfModules.unitOf a ∈ J.obj (op W)),
       (Φ k).val.app (op W) ⟨_, ha⟩ = a • chartRestrictLinear G g (b k)) :
-    ∀ W : SmallEtale B S hS Y.obj, IsAffine (chartScheme W) → I.obj (op W) = ⊤ →
+    ∀ W : SmallEtale B S hS Y.obj, AlgebraicGeometry.IsAffine (chartScheme W) → I.obj (op W) = ⊤ →
       ∀ y : Fin n → J.toSheafOfModules.val.obj (op W),
         ∑ k, (Φ k).val.app (op W) (y k) = 0 → ∀ k, y k = 0 := by
   intro W hW hWtop y hy k
@@ -453,7 +455,7 @@ has surjective sum over the affine charts carrying the unit ideal.**  The coordi
 section against the restricted basis are the sections of the submodule which the sum carries to
 it, since over such a chart the submodule carries the unit ideal. -/
 theorem exists_biproduct_desc_val_app_eq_of_val_app_eq_smul
-    {C : SmallEtale B S hS Y.obj} (hCaff : IsAffine (chartScheme C))
+    {C : SmallEtale B S hS Y.obj} (hCaff : AlgebraicGeometry.IsAffine (chartScheme C))
     {G : Modules.{u, u} B S hS Y.obj Y.property} (hGcart : IsCartesianOnAffineCharts G)
     {n : ℕ} (b : Module.Basis (Fin n) (chartRing B S hS Y.obj Y.property C) (G.val.obj (op C)))
     (I : IdealSheaves B S hS Y.obj Y.property)
@@ -467,7 +469,7 @@ theorem exists_biproduct_desc_val_app_eq_of_val_app_eq_smul
     (hval : ∀ (k : Fin n) (W : SmallEtale B S hS Y.obj) (g : W ⟶ C)
       (a : chartRing B S hS Y.obj Y.property W) (ha : SheafOfModules.unitOf a ∈ J.obj (op W)),
       (Φ k).val.app (op W) ⟨_, ha⟩ = a • chartRestrictLinear G g (b k)) :
-    ∀ W : SmallEtale B S hS Y.obj, IsAffine (chartScheme W) → I.obj (op W) = ⊤ →
+    ∀ W : SmallEtale B S hS Y.obj, AlgebraicGeometry.IsAffine (chartScheme W) → I.obj (op W) = ⊤ →
       ∀ t : G.val.obj (op W), ∃ z, (biproduct.desc Φ).val.app (op W) z = t := by
   intro W hW hWtop t
   obtain ⟨g⟩ := hmapC W hWtop
@@ -502,21 +504,21 @@ cokernel is supported in `T` by
 If `r` were `0` the cokernel would be `G`, whose support is everything. -/
 theorem exists_mono_biproduct_idealSheaf_cokernel_support_subset
     (hN : IsNoetherian B S hS hZt Y.obj)
-    (hred : HasEtaleLocalProperty B S hS Y.obj (fun V : Scheme.{u} => IsReduced V))
+    (hred : HasEtaleLocalProperty B S hS Y.obj (fun V : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsReduced V))
     (hirr : IrreducibleSpace (points B S hS Y.obj))
     (G : Modules.{u, u} B S hS Y.obj Y.property) (hG : IsCoherent B S hS Y.obj Y.property G)
     (hsupp : supportOfSheaf B S hS Y.obj ((SheafOfModules.toSheaf _).obj G) = Set.univ) :
     ∃ (r : ℕ) (J : (SheafOfModules.unit
         ((Stacks.SheafOfModules.Tensor.ringSheaf
           (smallEtaleRingedSite B S hS Y.obj Y.property).O))).Submodule),
-      J.toSheafOfModules.IsQuasicoherentOnSite ∧ 0 < r ∧ J ≠ ⊥ ∧
+      (SheafOfModules.IsQuasicoherentOnSite J.toSheafOfModules) ∧ 0 < r ∧ J ≠ ⊥ ∧
       ∃ ψ : (⨁ fun _ : Fin r => J.toSheafOfModules) ⟶ G,
         Mono ψ ∧ ∃ (Q : Modules.{u, u} B S hS Y.obj Y.property) (q : G ⟶ Q) (hq : ψ ≫ q = 0),
           Nonempty (IsColimit (CokernelCofork.ofπ q hq)) ∧
           ∃ T : Set (points B S hS Y.obj), IsClosed T ∧ T ≠ Set.univ ∧
             supportOfSheaf B S hS Y.obj ((SheafOfModules.toSheaf _).obj Q) ⊆ T := by
   have : Fact (HasEtaleLocalProperty B S hS Y.obj
-    (fun V : Scheme.{u} => IsLocallyNoetherian V)) := ⟨hN.2.2⟩
+    (fun V : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsLocallyNoetherian V)) := ⟨hN.2.2⟩
   obtain ⟨x⟩ : Nonempty (points B S hS Y.obj) := inferInstance
   obtain ⟨C, hCoi, hCaff, ⟨c⟩, n, ⟨b⟩⟩ :=
     exists_isOpenImmersion_isAffine_chart_basis B S hS Y hZt hN hred x G hG
@@ -536,7 +538,7 @@ theorem exists_mono_biproduct_idealSheaf_cokernel_support_subset
     have h1 : (idealZeroLocus B S hS Y I)ᶜ = idealUnitLocus B S hS Y I := compl_compl _
     rw [hzl, hTdef, compl_compl] at h1
     exact h1.symm
-  have hIq : I.toSheafOfModules.IsQuasicoherentOnSite :=
+  have hIq : (SheafOfModules.IsQuasicoherentOnSite I.toSheafOfModules) :=
     isQuasicoherentOnSite_reducedIdealSheaf B S hS Y T hT
   have hIc : IsCartesianOnAffineCharts I.toSheafOfModules :=
     isCartesianOnAffineCharts_of_isQuasicoherentOnSite B S hS Y.obj Y.property _ hIq
@@ -573,7 +575,7 @@ theorem exists_mono_biproduct_idealSheaf_cokernel_support_subset
     calc (Φ k).val.app (op W) ⟨_, ha⟩ = (Φ k).val.app (op W) (a • ⟨_, h1⟩) := congrArg _ hy
       _ = a • (Φ k).val.app (op W) ⟨_, h1⟩ := ((Φ k).val.app (op W)).hom.map_smul a _
       _ = a • chartRestrictLinear G g (b k) := congrArg (a • ·) (hΨ k W g _)
-  have hJq : J.toSheafOfModules.IsQuasicoherentOnSite :=
+  have hJq : (SheafOfModules.IsQuasicoherentOnSite J.toSheafOfModules) :=
     isQuasicoherentOnSite_idealPowModule B S hS Y I _ hZt hN hIq
       (isCoherent_structureSheaf B S hS Y.obj Y.property) N
   clear_value Φ J
@@ -632,12 +634,12 @@ direct image `i_*𝒪_Z`, which is coherent by
 `AlgebraicGeometry.Space.isCoherent_structureSheafPushforward`, so this is the submodule clause
 of [Stacks, Tag 07UD]. -/
 theorem isCoherent_modulePushforward_quasicoherentIdeal
-    (hX : HasEtaleLocalProperty B S hS X.obj (fun T : Scheme.{u} => IsLocallyNoetherian T))
+    (hX : HasEtaleLocalProperty B S hS X.obj (fun T : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsLocallyNoetherian T))
     (i : Z ⟶ X) (hi : IsClosedImmersion B S hS i.hom) (I : QuasicoherentIdeals B S hS Z) :
     IsCoherent B S hS X.obj X.property ((modulePushforward B S hS i).obj
         I.val.toSheafOfModules) := by
   have : Fact (HasEtaleLocalProperty B S hS X.obj
-    (fun V : Scheme.{u} => IsLocallyNoetherian V)) := ⟨hX⟩
+    (fun V : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsLocallyNoetherian V)) := ⟨hX⟩
   have _ : Mono ((modulePushforward B S hS i).map I.val.ι) :=
     mono_modulePushforward_map B S hS i _ (SheafOfModules.Submodule.mono_ι_via_forget I.val)
   exact isCoherent_of_mono_of_isQuasicoherentOnSite B S hS X.obj X.property
@@ -649,7 +651,7 @@ theorem isCoherent_modulePushforward_quasicoherentIdeal
 because an immersion into a Noetherian space has quasi-compact source, quasi-separated because a
 closed immersion is, and locally Noetherian because a closed immersion is locally of finite
 type. -/
-theorem isNoetherian_closedSubfunctor (hZt : B.Contains (⊤_ Scheme.{u}))
+theorem isNoetherian_closedSubfunctor (hZt : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u}))
     (X : AlgebraicSpaces B S hS) (hX : IsNoetherian B S hS hZt X.obj) {Z : Subfunctor X.obj}
     (hZ : IsClosedSubspace B S hS Z) : IsNoetherian B S hS hZt Z.toFunctor :=
   ⟨isQuasiCompactSpace_of_isImmersion_of_isNoetherian B S hS hZt X.property hZ.1 hX Z.ι
@@ -665,7 +667,7 @@ end Pushforward
 
 section Tag07UQ
 
-variable (hZt : B.Contains (⊤_ Scheme.{u})) (X : AlgebraicSpaces B S hS)
+variable (hZt : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u})) (X : AlgebraicSpaces B S hS)
 
 /-- **[Stacks, Tag 07UQ].**  Let `X` be a Noetherian algebraic space over `S` and let `ℱ` be a
 coherent `𝒪_X`-module whose scheme-theoretic support `i : Z → X` is reduced with `|Z|`
@@ -693,7 +695,7 @@ theorem exists_mono_modulePushforward_idealSum_of_schemeTheoreticSupport
           (smallEtaleRingedSite B S hS
           (closedSubfunctorSpace B S hS hZ).obj
               (closedSubfunctorSpace B S hS hZ).property).O))).Submodule),
-        I.toSheafOfModules.IsQuasicoherentOnSite ∧ 0 < r ∧ I ≠ ⊥ ∧
+        (SheafOfModules.IsQuasicoherentOnSite I.toSheafOfModules) ∧ 0 < r ∧ I ≠ ⊥ ∧
         IsCoherent B S hS X.obj X.property ((modulePushforward B S hS
             (closedSubfunctorι B S hS hZ)).obj
           (⨁ fun _ : Fin r => I.toSheafOfModules)) ∧
@@ -707,7 +709,7 @@ theorem exists_mono_modulePushforward_idealSum_of_schemeTheoreticSupport
                 pointsMap B S hS _ (closedSubfunctorι B S hS hZ).hom '' T := by
   have _ := coh
   have hfact : Fact (HasEtaleLocalProperty B S hS X.obj
-    (fun V : Scheme.{u} => IsLocallyNoetherian V)) := ⟨noeth.2.2⟩
+    (fun V : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsLocallyNoetherian V)) := ⟨noeth.2.2⟩
   have hFft : SheafOfModules.IsFiniteTypeOnSite F :=
     isFiniteTypeOnSite_of_isCoherentOnSite B S hS X F
   obtain ⟨hZ, hid⟩ := exists_isClosedSubspace_schemeTheoreticSupport B S hS X F
@@ -747,7 +749,7 @@ theorem exists_mono_modulePushforward_idealSum_of_schemeTheoreticSupport
   have hJc : IsCoherent B S hS (closedSubfunctorSpace B S hS hZ).obj
       (closedSubfunctorSpace B S hS hZ).property J.toSheafOfModules := by
     have : Fact (HasEtaleLocalProperty B S hS (closedSubfunctorSpace B S hS hZ).obj
-      (fun V : Scheme.{u} => IsLocallyNoetherian V)) :=
+      (fun V : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsLocallyNoetherian V)) :=
       ⟨(isNoetherian_closedSubfunctor B S hS hZt X noeth hZ).2.2⟩
     have _ : Mono J.ι := SheafOfModules.Submodule.mono_ι_via_forget J
     exact isCoherent_of_mono_of_isQuasicoherentOnSite B S hS _ _ J.ι hJq
@@ -784,3 +786,4 @@ end Tag07UQ
 end AlgebraicGeometry.Space
 
 end
+end Stacks

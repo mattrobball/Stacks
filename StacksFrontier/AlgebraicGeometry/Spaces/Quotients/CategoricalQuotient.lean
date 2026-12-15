@@ -36,15 +36,17 @@ the quotient maps — in the ambient category and in a full subcategory alike.
 * [Stacks Project, Tag 048K](https://stacks.math.columbia.edu/tag/048K)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable {site : BigFppfSite.{u}} {S : Scheme.{u}} {hS : site.Contains S}
+variable {site : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : site.Contains S}
   {B : AlgebraicSpaces site S hS}
 
 /-! ### The three quotient properties -/
@@ -74,7 +76,7 @@ schemes when it equalizes the target and the source of the pre-relation and ever
 `U` which does so factors uniquely through it. -/
 @[stacks 048J "part (3): schemes",
   stacks 049V "items (2)-(5): the separated, quasi-separated, locally separated and decent"]
-noncomputable abbrev IsCategoricalQuotientInSchemes {T : Scheme.{u}} {R U X : Over T}
+noncomputable abbrev IsCategoricalQuotientInSchemes {T : AlgebraicGeometry.Scheme.{u}} {R U X : Over T}
     (j : Stacks.Groupoids.PreRelation R U) (φ : U ⟶ X) : Prop :=
   (j.target ≫ φ = j.source ≫ φ) ∧
     ∀ (Y : Over T) (ψ : U ⟶ Y), (j.target ≫ ψ = j.source ≫ ψ) → ∃! χ : X ⟶ Y, φ ≫ χ = ψ
@@ -121,3 +123,4 @@ theorem categoricalQuotientIn_unique (P : ObjectProperty (Over B)) {R U X Y : Ov
 end AlgebraicGeometry.Space
 
 end
+end Stacks

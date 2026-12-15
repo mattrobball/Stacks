@@ -52,6 +52,7 @@ The identification `Koszul.homologyZeroIso : H₀(K_•(f)) ≅ R ⧸ (f₁, …
 * [Stacks Project, Tag 062E](https://stacks.math.columbia.edu/tag/062E)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits
@@ -212,3 +213,4 @@ theorem augmentation_quasiIso (f : Fin r → R) (hf : Koszul.IsKoszulRegular f) 
 end Koszul
 
 end
+end Stacks

@@ -17,6 +17,7 @@ hence so is the left-hand one.
 
 @[expose] public section
 
+namespace Stacks
 open CategoryTheory CategoryTheory.Limits
 
 namespace CategoryTheory.Limits
@@ -34,3 +35,4 @@ theorem isPullback_chart_into_pullback {C : Type*} [Category* C]
   (IsPullback.of_right' hW.flip hH.flip).flip
 
 end CategoryTheory.Limits
+end Stacks

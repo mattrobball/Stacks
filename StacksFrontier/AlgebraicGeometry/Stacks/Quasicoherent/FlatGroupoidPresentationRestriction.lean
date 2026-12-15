@@ -52,19 +52,21 @@ This file supplies `q₂` and its properties:
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u v w
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 section Admissible
 
-variable {C : BigFppfSite.{u}} {S : Scheme.{u}} {hS : C.Contains S}
+variable {C : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : C.Contains S}
   {A : AlgebraicSpaces C S hS} {G : GroupoidInAlgebraicSpaces C S hS A}
-  {𝒳 : Type v} [Category.{w} 𝒳] {p : 𝒳 ⥤ BigFppfOver C S hS} (hp : p.IsFiberedInGroupoids)
+  {𝒳 : Type v} [Category.{w} 𝒳] {p : 𝒳 ⥤ BigFppfOver C S hS} (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p))
   (F : PointwiseFibration G ⥤ 𝒳)
-  (hF : F ⋙ p = (presheafOfGroupoids (evaluationGroupoidFunctor G.toGroupoidInFunctors)).p)
+  (hF : F ⋙ p = (CategoryTheory.presheafOfGroupoids (evaluationGroupoidFunctor G.toGroupoidInFunctors)).p)
 
 /-- The composition of a groupoid is flat when the source is. -/
 theorem isFlat_groupoid_comp (hs : Space.IsFlat C S hS G.source.hom) :
@@ -103,8 +105,9 @@ end Admissible
 end AlgebraicGeometry.Stack
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 variable (B S hS) in
 /-- **`LQCoh^fbc(𝒪_𝒳) ⊆ Mod(𝒪_𝒳)`** for an algebraic stack, with the flat base change property
@@ -133,8 +136,9 @@ abbrev quasicoherentInclusion (𝒳 : AlgebraicStacks.{u, w} B S hS) :
 end AlgebraicGeometry.Stack
 
 namespace AlgebraicGeometry.Stack.FlatGroupoidPresentation
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
   {𝒳 : AlgebraicStacks.{u, w} B S hS} (P : FlatGroupoidPresentation 𝒳)
 
 /-- **`q₂ : LQCoh^fbc(𝒪_𝒳) ⥤ QCoh(U, R, s, t, c)`** of the proof of Stacks 0778:
@@ -179,7 +183,7 @@ theorem flatBaseChangeRestriction_obj_alpha (N : (lqcFbcFppf B S hS 𝒳).FullSu
 /-- **Stacks 076S read through `q₂`**: for `𝒢` quasi-coherent and `ℱ` in `LQCoh^fbc`, the map
 `Hom(𝒢, ℱ) ⟶ Hom(q₂ 𝒢, q₂ ℱ)` is bijective. -/
 theorem bijective_flatBaseChangeRestriction_map (M N : (lqcFbcFppf B S hS 𝒳).FullSubcategory)
-    (hM : M.obj.IsQuasicoherentOnSite) :
+    (hM : (SheafOfModules.IsQuasicoherentOnSite M.obj)) :
     Function.Bijective (fun f : M ⟶ N => P.flatBaseChangeRestriction.map f) := by
   have := P.full
   have := P.faithful
@@ -223,7 +227,7 @@ theorem chartRestriction_eq : P.chartRestriction =
 
 /-- `LQCoh^fbc(𝒪_𝒳) ⊆ Mod(𝒪_𝒳)` is a weak Serre subcategory (Stacks 0771 (2)). -/
 instance isWeakSerreClass_lqcFbcFppf :
-    (lqcFbcFppf B S hS 𝒳).IsWeakSerreClass :=
+    (CategoryTheory.ObjectProperty.IsWeakSerreClass (lqcFbcFppf B S hS 𝒳)) :=
   isWeakSerreClass_locallyQuasicoherentFlatBaseChangeSheafFppf_essentiallySmall B
     (associatedBigEtaleSite B) rfl S hS 𝒳.val.val.p 𝒳.val.isFiberedInGroupoids
 
@@ -263,7 +267,7 @@ theorem preservesFiniteLimits_chartRestriction : PreservesFiniteLimits P.chartRe
   let : (associatedTopology B S hS 𝒳.val.val.p (etaleTopology B)).WEqualsLocallyBijective
       AddCommGrpCat.{u} :=
     GrothendieckTopology.WEqualsLocallyBijective.ofEssentiallySmall.{u, u, u + 1, u + 1, u} _
-  have h1 := (lqcFbcFppf B S hS 𝒳).preservesFiniteLimits_ι_of_isWeakSerreClass
+  have h1 := (CategoryTheory.ObjectProperty.preservesFiniteLimits_ι_of_isWeakSerreClass (lqcFbcFppf B S hS 𝒳))
   have h2 : PreservesFiniteLimits
       (fppfToEtaleSheafOfModules B S hS 𝒳.val.val.p 𝒳.val.isFiberedInGroupoids) := inferInstance
   have h3 := (Space.exactFunctor_etaleRestrictedModuleInverseImageFunctor B S hS
@@ -284,8 +288,8 @@ theorem preservesFiniteColimits_chartRestriction :
     GrothendieckTopology.WEqualsLocallyBijective.ofEssentiallySmall.{u, u, u + 1, u + 1, u} _
   have := isWeakSerreClass_locallyQuasicoherentFlatBaseChangeSheaf_etale B
     (associatedBigEtaleSite B) rfl S hS 𝒳.val.val.p 𝒳.val.isFiberedInGroupoids
-  have h0 := (locallyQuasicoherentFlatBaseChangeSheaf B (associatedBigEtaleSite B) rfl S hS
-    𝒳.val.val.p 𝒳.val.isFiberedInGroupoids).preservesFiniteColimits_ι_of_isWeakSerreClass
+  have h0 := (CategoryTheory.ObjectProperty.preservesFiniteColimits_ι_of_isWeakSerreClass (locallyQuasicoherentFlatBaseChangeSheaf B (associatedBigEtaleSite B) rfl S hS
+    𝒳.val.val.p 𝒳.val.isFiberedInGroupoids))
   have h1 : PreservesFiniteColimits ((lqcFbcFppf B S hS 𝒳).ι ⋙
       fppfToEtaleSheafOfModules B S hS 𝒳.val.val.p 𝒳.val.isFiberedInGroupoids) :=
     @comp_preservesFiniteColimits _ _ _ _ _ _ (lqcFbcToEtale (𝒳 := 𝒳)) (ObjectProperty.ι _)
@@ -302,3 +306,4 @@ end Exactness
 
 
 end AlgebraicGeometry.Stack.FlatGroupoidPresentation
+end Stacks

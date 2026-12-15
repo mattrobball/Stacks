@@ -54,8 +54,9 @@ quasi-finite.
 
 @[expose] public noncomputable section
 
+namespace Stacks
 open scoped BigOperators
-open AlgebraicGeometry CategoryTheory
+open _root_.AlgebraicGeometry CategoryTheory
 
 namespace AlgebraicGeometry
 
@@ -177,8 +178,8 @@ instance universalQuasiFiniteMorphism_locallyOfFiniteType
 instance universalQuasiFiniteMorphism_quasiCompact
     (n d : ℕ) [NeZero n] [NeZero d] :
     QuasiCompact (universalQuasiFiniteMorphism n d) := by
-  have : IsNoetherian (universalAmbientScheme n d) := by
-    change IsNoetherian (Spec (.of (universalQuotientRing n d)))
+  have : AlgebraicGeometry.IsNoetherian (universalAmbientScheme n d) := by
+    change AlgebraicGeometry.IsNoetherian (Spec (.of (universalQuotientRing n d)))
     infer_instance
   have : TopologicalSpace.NoetherianSpace (universalQuasiFiniteScheme n d) := by
     change TopologicalSpace.NoetherianSpace (universalQuasiFiniteOpen n d : Scheme)
@@ -213,3 +214,4 @@ theorem universalQuasiFiniteOpen_greatest
   exact hq'
 
 end AlgebraicGeometry
+end Stacks

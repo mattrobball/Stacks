@@ -70,19 +70,21 @@ source's case I rather than any tag's setup.
 * [Stacks Project, Tag 0BGC](https://stacks.math.columbia.edu/tag/0BGC)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory MvPolynomial
+open _root_.CategoryTheory _root_.MvPolynomial
 
 universe u v
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-! ### Residue field maps which are isomorphisms -/
 
 /-- **A residue field map is an isomorphism exactly when it is surjective.** It is a homomorphism
 of fields, hence injective. -/
-public theorem isIso_residueFieldMap_iff_surjective {X Y : Scheme.{u}} (f : X ⟶ Y) (x : X) :
+public theorem isIso_residueFieldMap_iff_surjective {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y) (x : X) :
     IsIso (f.residueFieldMap x) ↔ Function.Surjective (f.residueFieldMap x).hom :=
   ⟨fun _ => ((ConcreteCategory.isIso_iff_bijective (f.residueFieldMap x)).mp ‹_›).2,
     fun hsurj => (ConcreteCategory.isIso_iff_bijective _).mpr
@@ -92,12 +94,12 @@ public theorem isIso_residueFieldMap_iff_surjective {X Y : Scheme.{u}} (f : X �
 target of the stalk map is surjective, and the square relating it to the residue field map
 commutes, so the residue field map is an isomorphism as soon as the composite of the stalk map
 with the residue map is surjective. -/
-public theorem isIso_residueFieldMap_of_surjective_stalkMap_residue {X Y : Scheme.{u}}
+public theorem isIso_residueFieldMap_of_surjective_stalkMap_residue {X Y : AlgebraicGeometry.Scheme.{u}}
     (f : X ⟶ Y) (x : X)
     (h : Function.Surjective (f.stalkMap x ≫ X.residue x).hom) :
     IsIso (f.residueFieldMap x) := by
   refine (isIso_residueFieldMap_iff_surjective f x).mpr fun z => ?_
-  rw [← Scheme.residue_residueFieldMap] at h
+  rw [← AlgebraicGeometry.Scheme.residue_residueFieldMap] at h
   obtain ⟨b, hb⟩ := h z
   exact ⟨Y.residue (f.base x) b, hb⟩
 
@@ -105,7 +107,7 @@ public theorem isIso_residueFieldMap_of_surjective_stalkMap_residue {X Y : Schem
 point.** The germ map factors the stalk map of the target, so this is
 `AlgebraicGeometry.isIso_residueFieldMap_of_surjective_stalkMap_residue` with the test made on a
 ring of sections over `U` instead of on the local ring at the image point. -/
-public theorem isIso_residueFieldMap_of_surjective_germ_residue {X Y : Scheme.{u}}
+public theorem isIso_residueFieldMap_of_surjective_germ_residue {X Y : AlgebraicGeometry.Scheme.{u}}
     (f : X ⟶ Y) (x : X) (U : Y.Opens) (hU : f.base x ∈ U)
     (h : Function.Surjective
       (Y.presheaf.germ U (f.base x) hU ≫ f.stalkMap x ≫ X.residue x).hom) :
@@ -147,8 +149,8 @@ public theorem bijective_algebraMap_quotient_of_not_isScalarSqLinear {k : Type u
     (a : Fin 3 → Fin 3 → k) (hupper : ∀ p q, q < p → a p q = 0)
     (hunit : ∃ p q, p ≤ q ∧ a p q ≠ 0) (hcase : ¬ IsScalarSqLinear a)
     (I : Ideal (MvPolynomial (Fin 2) k)) (hI : I ≠ ⊤)
-    (hmem : (C (a 0 0) + C (a 0 1) * X 0 + C (a 0 2) * X 1 + C (a 1 1) * X 0 ^ 2 +
-      C (a 1 2) * X 0 * X 1 + C (a 2 2) * X 1 ^ 2 : MvPolynomial (Fin 2) k) ∈ I ^ 2) :
+    (hmem : (C (a 0 0) + C (a 0 1) * _root_.MvPolynomial.X 0 + C (a 0 2) * _root_.MvPolynomial.X 1 + C (a 1 1) * _root_.MvPolynomial.X 0 ^ 2 +
+      C (a 1 2) * _root_.MvPolynomial.X 0 * _root_.MvPolynomial.X 1 + C (a 2 2) * _root_.MvPolynomial.X 1 ^ 2 : MvPolynomial (Fin 2) k) ∈ I ^ 2) :
     Function.Bijective (algebraMap k (MvPolynomial (Fin 2) k ⧸ I)) :=
   let : Nontrivial (MvPolynomial (Fin 2) k ⧸ I) := Ideal.Quotient.nontrivial_iff.mpr hI
   bijective_algebraMap_of_rank_le_one k _
@@ -157,3 +159,4 @@ public theorem bijective_algebraMap_quotient_of_not_isScalarSqLinear {k : Type u
 end AlgebraicGeometry
 
 end
+end Stacks

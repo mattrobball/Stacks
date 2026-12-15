@@ -33,26 +33,29 @@ Stacks 05Q6, and a functor whose opposite preserves finite limits preserves fini
 
 @[expose] public section
 
+namespace Stacks
 namespace CategoryTheory.MorphismProperty
+open scoped _root_.CategoryTheory _root_.CategoryTheory.MorphismProperty
 
 /-- A localization functor at a left multiplicative system preserves finite colimits. -/
 @[sga "5 V 2.3.4" "more general"]
 theorem preservesFiniteColimits_of_hasLeftCalculusOfFractions
-    {C : Type*} [Category C] {D : Type*} [Category D]
-    (W : MorphismProperty C) [W.HasLeftCalculusOfFractions]
+    {C : Type*} [CategoryTheory.Category C] {D : Type*} [CategoryTheory.Category D]
+    (W : CategoryTheory.MorphismProperty C) [W.HasLeftCalculusOfFractions]
     (L : C ⥤ D) [L.IsLocalization W] :
-    Limits.PreservesFiniteColimits L :=
-  have : Limits.PreservesFiniteLimits L.op :=
+    CategoryTheory.Limits.PreservesFiniteColimits L :=
+  have : CategoryTheory.Limits.PreservesFiniteLimits L.op :=
     preservesFiniteLimits_of_hasRightCalculusOfFractions W.op L.op
-  Limits.preservesFiniteColimits_of_op L
+  CategoryTheory.Limits.preservesFiniteColimits_of_op L
 
 /-- **Stacks 05Q2.** For a left multiplicative system `W` on `C`, the localization functor
 `Q : C ⥤ W⁻¹C` commutes with finite colimits. This does not assert that `W⁻¹C` has finite
 colimits: only that `Q` carries a finite colimit cocone of `C` to a colimit cocone. -/
 @[stacks 05Q2, sga "5 V 2.3.4" "first assertion"]
 theorem Q_preservesFiniteColimits
-    {C : Type*} [Category C] (W : MorphismProperty C) [W.HasLeftCalculusOfFractions] :
-    Limits.PreservesFiniteColimits W.Q :=
+    {C : Type*} [CategoryTheory.Category C] (W : CategoryTheory.MorphismProperty C) [W.HasLeftCalculusOfFractions] :
+    CategoryTheory.Limits.PreservesFiniteColimits W.Q :=
   preservesFiniteColimits_of_hasLeftCalculusOfFractions W W.Q
 
 end CategoryTheory.MorphismProperty
+end Stacks

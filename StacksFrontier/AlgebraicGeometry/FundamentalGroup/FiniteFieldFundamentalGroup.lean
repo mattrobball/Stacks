@@ -38,9 +38,11 @@ kernel of the induced map to `π₁(Spec k)`, the geometric fundamental group: t
 
 @[expose] public section
 
+namespace Stacks
 universe u
 
 namespace FiniteField
+open scoped _root_.FiniteField
 
 /-- **The Galois group of an algebraic extension of a finite field is commutative.** Two
 automorphisms agree in either order on every element `x`, because both restrict to the finite
@@ -63,17 +65,18 @@ theorem algEquiv_mul_comm (K L : Type*) [Field K] [Finite K] [Field L] [Algebra 
 end FiniteField
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 /-- **The étale fundamental group of a finite field is commutative**, at every geometric point:
 it is isomorphic to the étale fundamental group at the geometric point given by an algebraic
 closure (Stacks 0BND (2)), which is the absolute Galois group (Stacks 0BNE (2)), commutative by
 `FiniteField.algEquiv_mul_comm`. -/
 theorem etaleFundamentalGroup_mul_comm_of_finite (k : Type u) [Field k] [Finite k]
-    (x : GeometricPoint (Spec (.of k))) (σ τ : EtaleFundamentalGroup (Spec (.of k)) x) :
+    (x : GeometricPoint (AlgebraicGeometry.Spec (.of k))) (σ τ : EtaleFundamentalGroup (AlgebraicGeometry.Spec (.of k)) x) :
     σ * τ = τ * σ := by
-  obtain ⟨e⟩ := nonempty_etaleFundamentalGroupContinuousMulEquiv (Spec (.of k)) x
+  obtain ⟨e⟩ := nonempty_etaleFundamentalGroupContinuousMulEquiv (AlgebraicGeometry.Spec (.of k)) x
     (algebraicClosureGeometricPoint k (AlgebraicClosure k))
   let g := (galoisEquivEtaleFundamentalGroup k (AlgebraicClosure k) (AlgebraicClosure k)).symm
   apply e.injective
@@ -84,8 +87,8 @@ theorem etaleFundamentalGroup_mul_comm_of_finite (k : Type u) [Field k] [Finite 
 /-- **The geometric fundamental group contains every commutator.** For a morphism `f : X ⟶ Spec k`
 from a connected scheme to the spectrum of a finite field, every commutator of `π₁(X, x)` lies in
 the kernel of the induced map `π₁(X, x) → π₁(Spec k)`, because the target is commutative. -/
-theorem commutator_mem_ker_etaleFundamentalGroupMap_of_finite {X : Scheme.{u}}
-    [ConnectedSpace X] (k : Type u) [Field k] [Finite k] (f : X ⟶ Spec (.of k))
+theorem commutator_mem_ker_etaleFundamentalGroupMap_of_finite {X : AlgebraicGeometry.Scheme.{u}}
+    [ConnectedSpace X] (k : Type u) [Field k] [Finite k] (f : X ⟶ AlgebraicGeometry.Spec (.of k))
     (x : GeometricPoint X) (a b : EtaleFundamentalGroup X x) :
     a * b * a⁻¹ * b⁻¹ ∈ (etaleFundamentalGroupMap f x).toMonoidHom.ker := by
   rw [MonoidHom.mem_ker, map_mul, map_mul, map_mul, map_inv, map_inv,
@@ -93,3 +96,4 @@ theorem commutator_mem_ker_etaleFundamentalGroupMap_of_finite {X : Scheme.{u}}
   group
 
 end AlgebraicGeometry
+end Stacks

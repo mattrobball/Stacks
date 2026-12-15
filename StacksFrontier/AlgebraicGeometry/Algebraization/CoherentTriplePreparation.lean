@@ -172,8 +172,8 @@ public theorem homEquiv_baseChangeNatTrans {X' X S' S : Scheme.{u}} {g' : X' ⟶
 /-- **The ideal-power multiple of a coherent module is coherent.** It is a quasi-coherent
 submodule of a coherent module on a locally Noetherian scheme. -/
 public theorem isCoherent_idealPowerMultiple {X : Scheme.{u}} [IsLocallyNoetherian X]
-    (I : X.IdealSheafData) (n : ℕ) (G : X.Modules) [G.IsCoherent] [G.IsQuasicoherent] :
-    (idealPowerMultiple I n G).toSheafOfModules.IsCoherent :=
+    (I : X.IdealSheafData) (n : ℕ) (G : X.Modules) [(Root.SheafOfModules.IsCoherent G)] [G.IsQuasicoherent] :
+    (Root.SheafOfModules.IsCoherent (idealPowerMultiple I n G).toSheafOfModules) :=
   Stacks.AlgebraicGeometry.IdealPowerSmul.isCoherent_of_isQuasicoherent_submodule G
     (idealPowerMultiple I n G)
     (Stacks.AlgebraicGeometry.IdealPowerComparison.isQuasicoherent_idealPowerMultiple I n G)
@@ -219,16 +219,16 @@ as a quasi-coherent subobject of `(j_*F)|_U` of finite type, so the extension th
 the monomorphism into `j_*F` is what the injectivity statement downstream consumes. -/
 @[sga "6 0 2.5" "more general"]
 public theorem exists_coherent_subobject_pushforward {X : Scheme.{u}}
-    [AlgebraicGeometry.IsNoetherian X] (U : X.Opens) (F : U.toScheme.Modules) [F.IsCoherent] :
-    ∃ (G : X.Modules) (_ : G.IsCoherent)
+    [AlgebraicGeometry.IsNoetherian X] (U : X.Opens) (F : U.toScheme.Modules) [(Root.SheafOfModules.IsCoherent F)] :
+    ∃ (G : X.Modules) (_ : (Root.SheafOfModules.IsCoherent G))
       (g : G ⟶ (Scheme.Modules.pushforward U.ι).obj F) (_ : Mono g),
       Nonempty ((Scheme.Modules.restrictFunctor U.ι).obj G ≅ F) := by
   classical
   have htfae := Stacks.AlgebraicGeometry.CoherenceCriteria.coherent_tfae U.toScheme F
-  obtain ⟨hFqc, hFft⟩ := (htfae.out 1 2).mp ‹F.IsCoherent›
-  have hFfp : F.IsFinitePresentation := (htfae.out 1 3).mp ‹F.IsCoherent›
+  obtain ⟨hFqc, hFft⟩ := (htfae.out 1 2).mp ‹(Root.SheafOfModules.IsCoherent F)›
+  have hFfp : F.IsFinitePresentation := (htfae.out 1 3).mp ‹(Root.SheafOfModules.IsCoherent F)›
   have hUc : IsCompact (U : Set X) := NoetherianSpace.isCompact _
-  have hqc : QuasiCompact U.ι := quasiCompact_opens_ι hUc
+  have hqc : QuasiCompact U.ι := AlgebraicGeometry.quasiCompact_opens_ι hUc
   have hPqc : ((Scheme.Modules.pushforward U.ι).obj F).IsQuasicoherent := inferInstance
   let e : (Scheme.Modules.restrictFunctor U.ι).obj
       ((Scheme.Modules.pushforward U.ι).obj F) ≅ F :=
@@ -243,7 +243,7 @@ public theorem exists_coherent_subobject_pushforward {X : Scheme.{u}}
   have hSft : (S : U.toScheme.Modules).IsFiniteType :=
     Stacks.SheafOfModules.isFiniteType_of_iso (M := F) (N := (S : U.toScheme.Modules)) eS.symm
   obtain ⟨K, hKqc, hKft, eK, _⟩ :=
-    exists_finiteTypeQuasicoherentSubobject_extension
+    AlgebraicGeometry.exists_finiteTypeQuasicoherentSubobject_extension
       ((Scheme.Modules.pushforward U.ι).obj F) U hUc S
   exact ⟨(K : X.Modules),
     ((Stacks.AlgebraicGeometry.CoherenceCriteria.coherent_tfae X (K : X.Modules)).out 2 1).mp
@@ -268,8 +268,8 @@ public theorem nonempty_preparedExtension (A : Type u) [CommRing A]
   let i := closedImmersion A f
   let j₀ := (puncturedClosedFibre A f).ι
   let k := morphismRestrict i U
-  have hTF : T.F.IsCoherent := T.coherent_F
-  have hTF₀ : T.F₀.IsCoherent := T.coherent_F₀
+  have hTF : (Root.SheafOfModules.IsCoherent T.F) := T.coherent_F
+  have hTF₀ : (Root.SheafOfModules.IsCoherent T.F₀) := T.coherent_F₀
   obtain ⟨hF₀qc, -⟩ :=
     ((Stacks.AlgebraicGeometry.CoherenceCriteria.coherent_tfae (closedFibre A f) T.F₀).out
       1 2).mp T.coherent_F₀

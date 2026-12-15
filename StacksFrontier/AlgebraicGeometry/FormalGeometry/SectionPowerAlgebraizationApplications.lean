@@ -175,7 +175,7 @@ structure ZeroSchemeAlgebraizationInput (k : Type u) [Field k] (X : Scheme.{u}) 
   hf : f ∈ I
   /-- The primes of the punctured cone lie over the complement of the zero scheme of `s`. -/
   hproj : ∀ p : PrimeSpectrum A, p ∉ PrimeSpectrum.zeroLocus (I : Set A) →
-    proj p ∉ ((zeroScheme X L s).support : Set X)
+    proj p ∉ ((AlgebraicGeometry.zeroScheme X L s).support : Set X)
   /-- The fibre dichotomy of the punctured cone: a point of `Spec A ∖ V(I)` is either the generic
   point of its fibre, where the depth is that of the base point and the relative dimension is one
   more, or a closed point of it, where the depth is one more and the relative dimension is that
@@ -213,7 +213,7 @@ theorem ZeroSchemeAlgebraizationInput.isIso_zeroSchemeComparison
     {I : Ideal A} {r : ℕ} {fam : Fin r → A} {f : A} [IsAdicComplete (Ideal.span {f}) A]
     {proj : PrimeSpectrum A → X}
     (hin : ZeroSchemeAlgebraizationInput k X L s F σ A M I fam f proj)
-    (hdepth : ∀ x : X, x ∉ ((zeroScheme X L s).support : Set X) →
+    (hdepth : ∀ x : X, x ∉ ((AlgebraicGeometry.zeroScheme X L s).support : Set X) →
       enatToEInt (sheafDepthAt F x) + krullDimToEInt (dimClosureAt X x) > ((σ : ℤ) : EInt))
     (i : ℕ) (hi : i < σ) :
     IsIso (zeroSchemeComparison X L s F i) :=
@@ -236,7 +236,7 @@ structure OpenNeighbourhoodSections (k : Type u) [Field k] {X : Scheme.{u}}
     [Stacks.Ample.IsInvertibleModule X L] (hL : Stacks.Ample.IsAmple X L) (s : Γ(L, ⊤))
     (F : X.Modules) (V : X.Opens) : Prop where
   /-- `V` contains the zero scheme `Y = Z(s)`, which is the source's hypothesis on `V`. -/
-  support_subset : ((zeroScheme X L s).support : Set X) ⊆ (V : Set X)
+  support_subset : ((AlgebraicGeometry.zeroScheme X L s).support : Set X) ⊆ (V : Set X)
   /-- Restriction of sections `Γ(X, 𝓕) ⟶ Γ(V, 𝓕)` along `V ⊆ X` is bijective. -/
   isIso_Hrestrict : IsIso (Hrestrict X.ringCatSheaf (le_top : V ≤ ⊤) 0 F)
 
@@ -257,7 +257,7 @@ theorem isIso_openNeighbourhoodComparison_of_depthAddDim_gt
     {k : Type u} [Field k] {X : Scheme.{u}} (fX : X ⟶ Spec (CommRingCat.of k)) [IsProper fX]
     {L : X.Modules} [Stacks.Ample.IsInvertibleModule X L] (hL : Stacks.Ample.IsAmple X L)
     {s : Γ(L, ⊤)} {F : X.Modules} [F.IsQuasicoherent]
-    (hdepth : ∀ x : X, x ∉ ((zeroScheme X L s).support : Set X) →
+    (hdepth : ∀ x : X, x ∉ ((AlgebraicGeometry.zeroScheme X L s).support : Set X) →
       enatToEInt (sheafDepthAt F x) + krullDimToEInt (dimClosureAt X x) > ((1 : ℤ) : EInt))
     {A : Type u} [CommRing A] [IsNoetherianRing A] [Algebra k A] [Algebra.FiniteType k A]
     {M : Type u} [AddCommGroup M] [Module A M] [Module.Finite A M]
@@ -296,9 +296,9 @@ This is then [Stacks, Tag 0EL1] at `σ = d - 1`: the bound `≥ d` is strictly g
 `d - 1`. The source spells out `d = 1, 2, 3`; the first gives an empty range of degrees. -/
 theorem isIso_zeroSchemeComparison_of_cohenMacaulayDepthDimBound
     {k : Type u} [Field k] {X : Scheme.{u}} (fX : X ⟶ Spec (CommRingCat.of k))
-    [IsProperVariety k fX]
+    [AlgebraicGeometry.IsProperVariety k fX]
     {L : X.Modules} [Stacks.Ample.IsInvertibleModule X L] {s : Γ(L, ⊤)} {E : X.Modules}
-    [E.IsQuasicoherent] [_root_.AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFree.{u, u, u} E]
+    [E.IsQuasicoherent] [AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFree.{u, u, u} E]
     {σ : ℕ} (hCM : AlgebraicGeometry.IsCohenMacaulay X)
     (hdim : ((σ + 1 : ℕ) : WithBot ℕ∞) ≤ topologicalKrullDim X)
     {A : Type u} [CommRing A] [IsNoetherianRing A] [Algebra k A] [Algebra.FiniteType k A]
@@ -331,9 +331,9 @@ lim H^0(Y_n,E_n) is an isomorphism; the depth-dimension bound is proved from the
 condition and the dimension formula, hin bundles the three inputs of 0EL1"]
 theorem isIso_zeroSchemeComparison_zero_of_cohenMacaulaySurface
     {k : Type u} [Field k] {X : Scheme.{u}} (fX : X ⟶ Spec (CommRingCat.of k))
-    [IsProperVariety k fX]
+    [AlgebraicGeometry.IsProperVariety k fX]
     {L : X.Modules} [Stacks.Ample.IsInvertibleModule X L] {s : Γ(L, ⊤)} {E : X.Modules}
-    [E.IsQuasicoherent] [_root_.AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFree.{u, u, u} E]
+    [E.IsQuasicoherent] [AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFree.{u, u, u} E]
     (hCM : AlgebraicGeometry.IsCohenMacaulay X)
     (hdim : topologicalKrullDim X = ((2 : ℕ) : WithBot ℕ∞))
     {A : Type u} [CommRing A] [IsNoetherianRing A] [Algebra k A] [Algebra.FiniteType k A]
@@ -361,9 +361,9 @@ isomorphism for i = 0 and i = 1; the depth-dimension bound is proved from the Co
 condition and the dimension formula, hin bundles the three inputs of 0EL1"]
 theorem isIso_zeroSchemeComparison_of_cohenMacaulayThreefold
     {k : Type u} [Field k] {X : Scheme.{u}} (fX : X ⟶ Spec (CommRingCat.of k))
-    [IsProperVariety k fX]
+    [AlgebraicGeometry.IsProperVariety k fX]
     {L : X.Modules} [Stacks.Ample.IsInvertibleModule X L] {s : Γ(L, ⊤)} {E : X.Modules}
-    [E.IsQuasicoherent] [_root_.AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFree.{u, u, u} E]
+    [E.IsQuasicoherent] [AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFree.{u, u, u} E]
     (hCM : AlgebraicGeometry.IsCohenMacaulay X)
     (hdim : topologicalKrullDim X = ((3 : ℕ) : WithBot ℕ∞))
     {A : Type u} [CommRing A] [IsNoetherianRing A] [Algebra k A] [Algebra.FiniteType k A]

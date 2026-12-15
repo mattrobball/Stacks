@@ -27,13 +27,15 @@ the left unit constraint `𝒪 ⊗^L K ≅ K` under the tensor–Hom bijection o
   uncurrying is a quasi-isomorphism is one.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.RingedSite
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] HasDerivedCategory.standard
 
@@ -426,3 +428,4 @@ end Transport
 end AlgebraicGeometry.RingedSite
 
 end
+end Stacks

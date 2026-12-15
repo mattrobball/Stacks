@@ -42,7 +42,7 @@ canonically as the image of `J` under `A → A / I`.
 
 namespace Stacks.CompleteIntersection
 
-open CategoryTheory RingTheory.Sequence
+open _root_.CategoryTheory _root_.RingTheory.Sequence
 
 universe u
 
@@ -58,9 +58,9 @@ theorem exists_isRegular_of_finite_torDimension
       ∀ (N : ModuleCat.{u} (A ⧸ I)) (i : ℕ), b < i →
         Limits.IsZero (((Tor (ModuleCat.{u} (A ⧸ I)) i).obj
           (ModuleCat.of (A ⧸ I) (A ⧸ J))).obj N))
-    (hJreg : ∃ rs : List A, IsRegular A rs ∧ Ideal.ofList rs = J) :
-    (∃ rs : List A, IsRegular A rs ∧ Ideal.ofList rs = I) ∧
-      ∃ qs : List (A ⧸ I), IsRegular (A ⧸ I) qs ∧
+    (hJreg : ∃ rs : List A, RingTheory.Sequence.IsRegular A rs ∧ Ideal.ofList rs = J) :
+    (∃ rs : List A, RingTheory.Sequence.IsRegular A rs ∧ Ideal.ofList rs = I) ∧
+      ∃ qs : List (A ⧸ I), RingTheory.Sequence.IsRegular (A ⧸ I) qs ∧
         Ideal.ofList qs = J.map (Ideal.Quotient.mk I) :=
   Koszul.exists_isRegular_ofList_eq_of_injective_mapQ_maximalIdeal I J hI hJ hIJ
     (StacksDraft.Rodicio.injective_mapQ_maximalIdeal_of_finite_torDimension
@@ -79,9 +79,9 @@ theorem exists_isRegular_of_finite_projectiveDimension
     (hpd : ∃ n : ℕ,
       letI : Algebra (A ⧸ I) (A ⧸ J) := (Ideal.Quotient.factor hIJ).toAlgebra
       HasProjectiveDimensionLE (ModuleCat.of (A ⧸ I) (A ⧸ J)) n)
-    (hJreg : ∃ rs : List A, IsRegular A rs ∧ Ideal.ofList rs = J) :
-    (∃ rs : List A, IsRegular A rs ∧ Ideal.ofList rs = I) ∧
-      ∃ qs : List (A ⧸ I), IsRegular (A ⧸ I) qs ∧
+    (hJreg : ∃ rs : List A, RingTheory.Sequence.IsRegular A rs ∧ Ideal.ofList rs = J) :
+    (∃ rs : List A, RingTheory.Sequence.IsRegular A rs ∧ Ideal.ofList rs = I) ∧
+      ∃ qs : List (A ⧸ I), RingTheory.Sequence.IsRegular (A ⧸ I) qs ∧
         Ideal.ofList qs = J.map (Ideal.Quotient.mk I) := by
   obtain ⟨n, hn⟩ := hpd
   exact Koszul.exists_isRegular_ofList_eq_of_injective_mapQ_maximalIdeal I J hI hJ hIJ

@@ -33,7 +33,9 @@ preserving finite projective modules.
 
 @[expose] public section
 
+namespace Stacks
 namespace ZMod
+open scoped _root_.ZMod
 
 variable (n : ℕ) [NeZero n]
 
@@ -168,3 +170,4 @@ noncomputable def evalEquiv (M : Type*) [AddCommGroup M] [Module (ZMod n) M] [Fi
       ((natCard_dual_le n _ _ rfl).trans (natCard_dual_le n _ M rfl))).2⟩
 
 end ZMod
+end Stacks

@@ -46,7 +46,7 @@ groupoid, hence an identity.
 
 @[expose] public section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits AlgebraicGeometry.Space
+open AlgebraicGeometry CategoryTheory CategoryTheory.Limits _root_.Stacks.AlgebraicGeometry.Space
 
 universe u
 
@@ -56,7 +56,7 @@ variable {D : Type*} [Category D]
 
 /-- **An idempotent arrow of an evaluated groupoid is the identity.** If the composite of an arrow
 `e : x ⟶ x` with itself is `e`, then `e` is the identity arrow at `x`. -/
-theorem eq_identity_of_compose_self (G : GroupoidInFunctors D) (T : D) (x : G.Evaluation T)
+theorem _root_.Stacks.Deformation.GroupoidInFunctors.eq_identity_of_compose_self (G : Stacks.Deformation.GroupoidInFunctors D) (T : D) (x : G.Evaluation T)
     (e : G.arrows.obj T) (hs : G.source.app T e = x) (ht : G.target.app T e = x)
     (he : G.compose T e e (hs.trans ht.symm) = e) : e = G.identity T x := by
   let f : x ⟶ x := (G.evaluationArrowEquiv T x x).symm ⟨e, hs, ht⟩
@@ -65,23 +65,23 @@ theorem eq_identity_of_compose_self (G : GroupoidInFunctors D) (T : D) (x : G.Ev
   have hff : f ≫ f = f := by
     apply (G.evaluationArrowEquiv T x x).injective
     apply Subtype.ext
-    rw [evaluationArrowEquiv_comp]
+    rw [Stacks.Deformation.GroupoidInFunctors.evaluationArrowEquiv_comp]
     simpa only [hf] using he
   have h1 : f = 𝟙 x := by
     simpa using congrArg (· ≫ inv f) hff
-  rw [← hf, h1, evaluationArrowEquiv_id]
+  rw [← hf, h1, Stacks.Deformation.GroupoidInFunctors.evaluationArrowEquiv_id]
 
 end Deformation.GroupoidInFunctors
 
 namespace Stacks.Groupoids.GroupoidScheme.Hom
 
-variable {S : Scheme.{u}} (C : BigFppfSite.{u}) (hS : C.Contains S)
+variable {S : Scheme.{u}} (C : AlgebraicGeometry.BigFppfSite.{u}) (hS : C.Contains S)
 
 /-- On generalized points, the composition of the realization of a groupoid scheme is the
 composition of generalized points of the groupoid scheme. -/
 theorem yonedaSchemePointEquiv_realization_compose (G : GroupoidScheme S)
     (hU : C.Contains G.objects.left) (hR : C.Contains G.arrows.left)
-    (hP : C.Contains (pullback G.source G.target).left) (T : (BigFppfOver C S hS)ᵒᵖ)
+    (hP : C.Contains (pullback G.source G.target).left) (T : (AlgebraicGeometry.BigFppfOver C S hS)ᵒᵖ)
     (a b : (G.realization C hS hU hR hP).arrows.obj.obj T)
     (h : (G.realization C hS hU hR hP).toGroupoidInFunctors.source.app T a =
       (G.realization C hS hU hR hP).toGroupoidInFunctors.target.app T b)
@@ -100,7 +100,7 @@ variable {G H : GroupoidScheme S} (φ : Hom G H)
 
 /-- The arrow map of the realization of `φ` preserves composition: on generalized points it is
 composition with the map on arrow schemes, which preserves composition of generalized arrows. -/
-theorem realization_compose_map (T : (BigFppfOver C S hS)ᵒᵖ)
+theorem realization_compose_map (T : (AlgebraicGeometry.BigFppfOver C S hS)ᵒᵖ)
     (a b : (G.realization C hS hGU hGR hGP).arrows.obj.obj T)
     (h : (G.realization C hS hGU hGR hGP).toGroupoidInFunctors.source.app T a =
       (G.realization C hS hGU hGR hGP).toGroupoidInFunctors.target.app T b)
@@ -140,7 +140,7 @@ theorem realization_compose_map (T : (BigFppfOver C S hS)ᵒᵖ)
   exact hcongr _ _ _ _ ha hb _ _
 
 /-- Yoneda images of a commuting square of arrow-to-object maps commute on generalized points. -/
-private theorem yoneda_map_app_comm (T : (BigFppfOver C S hS)ᵒᵖ)
+private theorem yoneda_map_app_comm (T : (AlgebraicGeometry.BigFppfOver C S hS)ᵒᵖ)
     (a : (G.realization C hS hGU hGR hGP).arrows.obj.obj T) (f : G.arrows ⟶ G.objects)
     (g : H.arrows ⟶ H.objects) (hfg : φ.mapArrows ≫ g = f ≫ φ.mapObjects) :
     (yoneda.map (schemeSiteMap C hS hHR hHU g)).app T
@@ -154,7 +154,7 @@ private theorem yoneda_map_app_comm (T : (BigFppfOver C S hS)ᵒᵖ)
     yonedaSchemePointEquiv_map C hS hGR hGU f T a, Category.assoc, Category.assoc, hfg]
 
 /-- The map on arrow spaces of the realization of `φ` is compatible with the source maps. -/
-theorem realization_map_source (T : (BigFppfOver C S hS)ᵒᵖ)
+theorem realization_map_source (T : (AlgebraicGeometry.BigFppfOver C S hS)ᵒᵖ)
     (a : (G.realization C hS hGU hGR hGP).arrows.obj.obj T) :
     (H.realization C hS hHU hHR hHP).toGroupoidInFunctors.source.app T
         ((yoneda.map (schemeSiteMap C hS hGR hHR φ.mapArrows)).app T a) =
@@ -163,7 +163,7 @@ theorem realization_map_source (T : (BigFppfOver C S hS)ᵒᵖ)
   yoneda_map_app_comm C hS φ hGU hGR hGP hHU hHR T a _ _ φ.map_source
 
 /-- The map on arrow spaces of the realization of `φ` is compatible with the target maps. -/
-theorem realization_map_target (T : (BigFppfOver C S hS)ᵒᵖ)
+theorem realization_map_target (T : (AlgebraicGeometry.BigFppfOver C S hS)ᵒᵖ)
     (a : (G.realization C hS hGU hGR hGP).arrows.obj.obj T) :
     (H.realization C hS hHU hHR hHP).toGroupoidInFunctors.target.app T
         ((yoneda.map (schemeSiteMap C hS hGR hHR φ.mapArrows)).app T a) =
@@ -228,7 +228,7 @@ theorem realization_mapArrows :
 
 /-- On generalized points, the map on arrows of the realization of `φ` is composition with the
 map on arrow schemes of `φ`. -/
-theorem yonedaSchemePointEquiv_realization_mapArrows (T : (BigFppfOver C S hS)ᵒᵖ)
+theorem yonedaSchemePointEquiv_realization_mapArrows (T : (AlgebraicGeometry.BigFppfOver C S hS)ᵒᵖ)
     (a : (G.realization C hS hGU hGR hGP).arrows.obj.obj T) :
     yonedaSchemePointEquiv C hS hHR T
         ((realization C hS φ hGU hGR hGP hHU hHR hHP).toGroupoidHom.mapArrows.app T a) =
@@ -237,7 +237,7 @@ theorem yonedaSchemePointEquiv_realization_mapArrows (T : (BigFppfOver C S hS)�
 
 /-- On generalized points, the map on objects of the realization of `φ` is composition with the
 map on object schemes of `φ`. -/
-theorem yonedaSchemePointEquiv_realization_mapObjects (T : (BigFppfOver C S hS)ᵒᵖ)
+theorem yonedaSchemePointEquiv_realization_mapObjects (T : (AlgebraicGeometry.BigFppfOver C S hS)ᵒᵖ)
     (x : (G.realization C hS hGU hGR hGP).objects.obj.obj T) :
     yonedaSchemePointEquiv C hS hHU T
         ((realization C hS φ hGU hGR hGP hHU hHR hHP).toGroupoidHom.mapObjects.app T x) =

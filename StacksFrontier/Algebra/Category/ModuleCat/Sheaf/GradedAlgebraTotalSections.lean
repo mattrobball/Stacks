@@ -63,6 +63,7 @@ initiality half of `SheafOfModules.GradedAlgebra.IsExteriorAlgebra`; it is there
 * [Stacks Project, Tag 0FKM](https://stacks.math.columbia.edu/tag/0FKM)
 -/
 
+namespace Stacks
 @[expose] public section
 
 open CategoryTheory
@@ -70,6 +71,7 @@ open CategoryTheory
 universe t a v₁ u₁
 
 namespace SheafOfModules.GradedAlgebra
+open scoped _root_.SheafOfModules
 
 variable {C : Type u₁} [Category.{v₁} C] {J : GrothendieckTopology C} {R : Sheaf J RingCat.{t}}
 
@@ -183,3 +185,4 @@ theorem of_generator_mul_listProd_eq_zero {A : GradedAlgebra.{t, a} R} {ι : M �
 end SheafOfModules.GradedAlgebra
 
 end
+end Stacks

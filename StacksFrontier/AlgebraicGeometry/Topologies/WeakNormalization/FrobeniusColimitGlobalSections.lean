@@ -85,13 +85,15 @@ of sets on schemes.
 * [Stacks Project, Tag 0EVK](https://stacks.math.columbia.edu/tag/0EVK)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace CategoryTheory.Presheaf
+open scoped _root_.CategoryTheory.Presheaf
 
 variable {C : Type*} [Category* C] (G : Cᵒᵖ ⥤ CommRingCat.{u}) (p : ℕ)
 
@@ -137,7 +139,7 @@ public theorem frobeniusTower_map_add (n k : ℕ) (X : Cᵒᵖ) (a : ToType (G.o
     ((frobeniusTower G p).map (homOfLE (Nat.le_add_right n k))).app X a = a ^ p ^ k := by
   induction k with
   | zero =>
-    rw [Subsingleton.elim (homOfLE (Nat.le_add_right n 0)) (𝟙 n), Functor.map_id, pow_zero, pow_one]
+    rw [Subsingleton.elim (homOfLE (Nat.le_add_right n 0)) (𝟙 n), CategoryTheory.Functor.map_id, pow_zero, pow_one]
     rfl
   | succ k ih =>
     rw [Subsingleton.elim (homOfLE (Nat.le_add_right n (k + 1)))
@@ -247,18 +249,19 @@ public theorem bijective_frobeniusColimit_map_of_surjective_of_pow_eq_zero (hp :
 end CategoryTheory.Presheaf
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- The presheaf `colim_F Γ(-, 𝒪)` on the big h category over `S` is the Frobenius colimit of its
 presheaf of rings of global functions. -/
-public theorem BigHOver.frobeniusColimitSections_eq (B : BigHSite.{u}) (S : Scheme.{u})
+public theorem BigHOver.frobeniusColimitSections_eq (B : BigHSite.{u}) (S : AlgebraicGeometry.Scheme.{u})
     (hS : B.Contains S) (p : ℕ) :
     BigHOver.frobeniusColimitSections B S hS p =
       CategoryTheory.Presheaf.frobeniusColimit (BigHOver.sectionsRingPresheaf B S hS) p :=
   rfl
 
 /-- The presheaf `colim_F Γ(-, 𝒪)` on the category of all schemes. -/
-public abbrev frobeniusColimitGlobalSections (p : ℕ) : Scheme.{u}ᵒᵖ ⥤ Type u :=
-  CategoryTheory.Presheaf.frobeniusColimit Scheme.Γ.{u} p
+public abbrev frobeniusColimitGlobalSections (p : ℕ) : AlgebraicGeometry.Scheme.{u}ᵒᵖ ⥤ Type u :=
+  CategoryTheory.Presheaf.frobeniusColimit AlgebraicGeometry.Scheme.Γ.{u} p
 
 /-- **A square-zero thickening does not change the Frobenius colimit of global functions.** If
 restriction of global functions along `f : X ⟶ Y` is surjective with kernel of square zero and
@@ -268,13 +271,13 @@ functions.
 This is the Frobenius-colimit counterpart of
 `AlgebraicGeometry.bijective_frobeniusLimit_of_surjective_of_ker_sq_eq_bot`. -/
 public theorem bijective_frobeniusColimit_of_surjective_of_ker_sq_eq_bot
-    (p : ℕ) (hp : p.Prime) {X Y : Scheme.{u}} (f : X ⟶ Y)
+    (p : ℕ) (hp : p.Prime) {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y)
     (hChar : (p : Γ(Y, ⊤)) = 0)
-    (hsurj : Function.Surjective (Scheme.Γ.map f.op).hom)
-    (hker : RingHom.ker (Scheme.Γ.map f.op).hom ^ 2 = ⊥) :
+    (hsurj : Function.Surjective (AlgebraicGeometry.Scheme.Γ.map f.op).hom)
+    (hker : RingHom.ker (AlgebraicGeometry.Scheme.Γ.map f.op).hom ^ 2 = ⊥) :
     Function.Bijective ((frobeniusColimitGlobalSections p).map f.op) := by
   refine CategoryTheory.Presheaf.bijective_frobeniusColimit_map_of_surjective_of_pow_eq_zero
-    Scheme.Γ.{u} p hp f.op hsurj hChar ⟨2, fun x hx => ?_⟩
+    AlgebraicGeometry.Scheme.Γ.{u} p hp f.op hsurj hChar ⟨2, fun x hx => ?_⟩
   simpa only [hker, Ideal.mem_bot] using Ideal.pow_mem_pow (RingHom.mem_ker.mpr hx) 2
 
 attribute [local instance] MvPolynomial.gradedAlgebra
@@ -292,10 +295,10 @@ This is the identification
 used by the proof of Stacks 0EXD. -/
 public theorem isPullback_frobeniusColimit_twoGeneratorModel (p : ℕ) (hp : p.Prime)
     (A : Type u) [CommRing A] (f₁ f₂ : A)
-    (hcast : (p : Γ(Spec (.of A), ⊤)) = 0) (E : Scheme.{u}) :
+    (hcast : (p : Γ(AlgebraicGeometry.Spec (.of A), ⊤)) = 0) (E : AlgebraicGeometry.Scheme.{u}) :
     letI := (Stacks.AlmostBlowUp.twoGeneratorSquare A f₁ f₂).modificationGraded
-    ∀ (dm : E ⟶ Proj (Stacks.AlmostBlowUp.modificationGrading A f₁ f₂))
-      (em : E ⟶ Spec (.of (Stacks.AlmostBlowUp.centerRing A f₁ f₂))),
+    ∀ (dm : E ⟶ AlgebraicGeometry.Proj (Stacks.AlmostBlowUp.modificationGrading A f₁ f₂))
+      (em : E ⟶ AlgebraicGeometry.Spec (.of (Stacks.AlmostBlowUp.centerRing A f₁ f₂))),
       IsPullback em dm (Stacks.AlmostBlowUp.centerToBase A f₁ f₂)
           (Stacks.AlmostBlowUp.modificationToBase A f₁ f₂) →
         IsPullback
@@ -320,3 +323,4 @@ public theorem isPullback_frobeniusColimit_twoGeneratorModel (p : ℕ) (hp : p.P
 end AlgebraicGeometry
 
 end
+end Stacks

@@ -65,13 +65,15 @@ family is then also `Type (max u v a w)`, being a shrinking of the subobjects of
 * [Stacks Project, Tag 0FSS](https://stacks.math.columbia.edu/tag/0FSS)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory CategoryTheory.Limits
 
 universe w a t v u
 
 namespace SheafOfModules
+open scoped _root_.SheafOfModules
 
 variable {C : Type u} [Category.{v} C] {J : GrothendieckTopology C} {R : Sheaf J RingCat.{t}}
   [HasWeakSheafify J (Type max u v a w)]
@@ -94,7 +96,7 @@ theorem exists_monomorphisms_injective_iff (A : GradedAlgebra.{t, a} R) :
       (∀ s, Mono (i s)) ∧
         ∀ I : GradedModule.{t, a, max u v a w} A,
           Injective I ↔ ∀ (s : T) (f : N s ⟶ I), ∃ g : N' s ⟶ I, i s ≫ g = f :=
-  _root_.CategoryTheory.exists_monomorphisms_injective_iff _
+  CategoryTheory.exists_monomorphisms_injective_iff _
 
 end GradedModule
 
@@ -127,7 +129,7 @@ theorem exists_acyclic_monomorphisms_gradedInjective_iff
     fun s ↦ have := hj s; dgHull_map_mono (j s),
     fun s ↦ dgHull_acyclic A (N s), fun s ↦ dgHull_acyclic A (N' s), fun I ↦ ?_⟩
   exact (hiff _).trans <| forall_congr' fun s ↦
-    (Adjunction.exists_extension_map_iff
+    (CategoryTheory.Adjunction.exists_extension_map_iff
       (Adjunction.ofIsRightAdjoint (forgetToGradedModule.{t, a, max u v a w} A)) (j s) I).symm
 
 end DifferentialGradedModule
@@ -135,3 +137,4 @@ end DifferentialGradedModule
 end SheafOfModules
 
 end
+end Stacks

@@ -93,15 +93,17 @@ used is at `E = 𝒪_S`, and that is proved.
 * [Stacks Project, Tag 0ATI](https://stacks.math.columbia.edu/tag/0ATI)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
   Stacks.Cohomology.DerivedInternalHomPullback
 open scoped CategoryTheory.Pretriangulated.Opposite
 
 universe u
 
 namespace AlgebraicGeometry.SmallEtale
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance 2000] HasDerivedCategory.standard
 
@@ -117,7 +119,7 @@ attribute [local instance 2000] HasDerivedCategory.standard
 -- `StacksFrontier.Topology.Sheaves.Cohomology.DerivedPushforward.InternalHomPullbackMap`, where
 -- these functors are built, carries for the same reason.
 
-variable (B : BigEtaleSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigEtaleSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
   [PreservesFiniteLimits (associatedModuleOfSheaf B S hS)]
 
 /-- **The structure sheaf `𝒪_S` as an object of `D(𝒪_S)`**, placed in degree zero: the free sheaf
@@ -164,7 +166,7 @@ at `ε`: the unit case is the computation `ε^* R𝓗om(𝒪_S, F) = ε^* F = R�
 dévissage carries it to the thick triangulated closure of `𝒪_S`. -/
 theorem isIso_derivedSheafHomPullbackComparisonAtStandardModel
     (hn₁ : MixedTranspose.TensorHomEquivNatural (Stacks.SheafOfModules.derivedSheafHom S.sheaf)
-      (internalHomTensorUncurried S.toRingedSpace) (tensorHomEquiv S.toRingedSpace))
+      (internalHomTensorUncurried S.toRingedSpace) (Cohomology.DerivedInternalHomPullback.tensorHomEquiv S.toRingedSpace))
     (hr₁ : MixedTranspose.RightUnitorNatural (internalHomTensorUncurried S.toRingedSpace)
       (zariskiUnitObj S) r₁)
     (hn₂ : MixedTranspose.MixedTensorHomEquivNatural (derivedModuleULift B S hS)
@@ -202,7 +204,7 @@ theorem isIso_derivedSheafHomPullbackComparisonAtStandardModel
   MixedTranspose.isIso_homComparison_of_generatedByOp
     (derivedAssociatedModuleFunctorStandardModel B S hS) (derivedModuleULift B S hS)
     (Stacks.SheafOfModules.derivedSheafHom S.sheaf) (derivedSheafHomBifunctor B S hS)
-    (internalHomTensorUncurried S.toRingedSpace) T₂ (tensorHomEquiv S.toRingedSpace) e₂ m
+    (internalHomTensorUncurried S.toRingedSpace) T₂ (Cohomology.DerivedInternalHomPullback.tensorHomEquiv S.toRingedSpace) e₂ m
     (zariskiUnitObj S) r₁ r₂ hn₁ hr₁ hn₂ hr₂ hm F η hη E hE
 
 /-- **Stacks 08JP, case (2), over the mixed-universe data `T₂`, `e₂`, `m`.**
@@ -224,7 +226,7 @@ for the canonical map is the conclusion for the comparison at the standard model
 @[stacks 08JP "case (2), E in the thick closure of 𝒪_S, over the data T₂, e₂, m"]
 theorem isIso_derivedAssociatedModuleDerivedSheafHomComparison
     (hn₁ : MixedTranspose.TensorHomEquivNatural (Stacks.SheafOfModules.derivedSheafHom S.sheaf)
-      (internalHomTensorUncurried S.toRingedSpace) (tensorHomEquiv S.toRingedSpace))
+      (internalHomTensorUncurried S.toRingedSpace) (Cohomology.DerivedInternalHomPullback.tensorHomEquiv S.toRingedSpace))
     (hr₁ : MixedTranspose.RightUnitorNatural (internalHomTensorUncurried S.toRingedSpace)
       (zariskiUnitObj S) r₁)
     (hn₂ : MixedTranspose.MixedTensorHomEquivNatural (derivedModuleULift B S hS)
@@ -277,3 +279,4 @@ end Comparison
 end AlgebraicGeometry.SmallEtale
 
 end
+end Stacks

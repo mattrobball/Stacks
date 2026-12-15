@@ -14,6 +14,7 @@ import StacksCore.Tactic.EgaSgaAttribute
 
 @[expose] public section
 
+namespace Stacks
 set_option backward.isDefEq.respectTransparency false
 /-!
 # Degreewise exactness of the Čech complex of presheaves of modules
@@ -275,3 +276,4 @@ theorem cech_functor_exact (p : ℕ) (S : ShortComplex (PresheafOfModules R))
   have : PreservesFiniteLimits (cechObj R 𝒰 p) := by unfold cechObj; infer_instance
   have : PreservesFiniteColimits (cechObj R 𝒰 p) := by unfold cechObj; infer_instance
   exact hS.map_of_exact _
+end Stacks

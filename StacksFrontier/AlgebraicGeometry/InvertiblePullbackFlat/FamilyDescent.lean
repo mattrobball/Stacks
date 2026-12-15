@@ -106,11 +106,11 @@ theorem exists_isInvertible_pullback_iso_of_isPullMeromorphicFamily [IsLocallyNo
     (hL : AlgebraicGeometry.SheafOfModules.IsInvertible X.sheaf.obj
       (Stacks.Sheaves.Differentials.ringSheaf (J := Opens.grothendieckTopology X) X.sheaf).property
         L)
-    (s : MeromorphicSection X.sheaf L)
+    (s : AlgebraicGeometry.MeromorphicSection X.sheaf L)
     {ι : Type*} {A : ι → Y.Opens}
-    (g : ∀ i, (totalQuotientSheafAsModule Y).val.obj (op (A i)))
+    (g : ∀ i, (AlgebraicGeometry.totalQuotientSheafAsModule Y).val.obj (op (A i)))
     (t : ∀ i, L.val.obj (op ((f ⁻¹ᵁ A i : X.Opens) : Opens X.toRingedSpace.carrier)))
-    (hs : IsRegularMeromorphicSection X.sheaf L s)
+    (hs : AlgebraicGeometry.IsRegularMeromorphicSection X.sheaf L s)
     (ht : IsPullMeromorphicFamily f L s g t)
     (hex : ∀ z : X.toRingedSpace.carrier, ∃ i, z ∈ generatingLocus L (t i))
     (hfibre : ∀ y : Y, AlgebraicGeometry.IsIntegral (f.fiber y))
@@ -122,7 +122,7 @@ theorem exists_isInvertible_pullback_iso_of_isPullMeromorphicFamily [IsLocallyNo
         Nonempty ((Scheme.Modules.pullback f).obj N ≅ L) := by
   classical
   have hne : ∀ y : Y, Nonempty (f.fiber y) := fun y => (hfibre y).nonempty
-  have hsurj : Function.Surjective f.base := (Surjective.of_nonempty_fiber f hne).surj
+  have hsurj : Function.Surjective f.base := (AlgebraicGeometry.Surjective.of_nonempty_fiber f hne).surj
   have hirr : ∀ y : Y, IsIrreducible (f.base ⁻¹' {y}) := by
     intro y
     have := hfibre y
@@ -192,7 +192,7 @@ source's hypotheses. The unconditional form, which produces the family and carri
 in `StacksFrontier.AlgebraicGeometry.InvertiblePullbackFlat.LocalFamilyAgreement`. -/
 theorem exists_isInvertible_pullback_iso_of_isTrivial_genericFiber
     [IsLocallyNoetherian X] [IsLocallyNoetherian Y]
-    [AlgebraicGeometry.IsIntegral Y] [IsNormal Y]
+    [AlgebraicGeometry.IsIntegral Y] [AlgebraicGeometry.IsNormal Y]
     (hL : AlgebraicGeometry.SheafOfModules.IsInvertible X.sheaf.obj
       (Stacks.Sheaves.Differentials.ringSheaf (J := Opens.grothendieckTopology X) X.sheaf).property
         L)
@@ -205,17 +205,17 @@ theorem exists_isInvertible_pullback_iso_of_isTrivial_genericFiber
       ((Scheme.Modules.pullback (f.fiberι (genericPoint Y))).obj L))
     (hfam :
       letI : AlgebraicGeometry.IsIntegral (f.fiber (genericPoint Y)) := hfibre (genericPoint Y)
-      letI : AlgebraicGeometry.IsIntegral X := isIntegral_of_flat_of_isIntegral_genericFiber f
+      letI : AlgebraicGeometry.IsIntegral X := AlgebraicGeometry.isIntegral_of_flat_of_isIntegral_genericFiber f
       letI : Module (ringStalk X.toRingedSpace (genericPoint X))
           (grpStalk X.toRingedSpace L.val (genericPoint X)) :=
         Stacks.SheafOfModules.TensorStalkRingedSpace.stalkModule X.toRingedSpace L.val
           (genericPoint X)
       (∃ m : grpStalk X.toRingedSpace L.val (genericPoint X),
         Submodule.span (ringStalk X.toRingedSpace (genericPoint X)) {m} = ⊤) →
-      ∃ (s : MeromorphicSection X.sheaf L) (ι : Type u) (A : ι → Y.Opens)
-        (g : ∀ i, (totalQuotientSheafAsModule Y).val.obj (op (A i)))
+      ∃ (s : AlgebraicGeometry.MeromorphicSection X.sheaf L) (ι : Type u) (A : ι → Y.Opens)
+        (g : ∀ i, (AlgebraicGeometry.totalQuotientSheafAsModule Y).val.obj (op (A i)))
         (t : ∀ i, L.val.obj (op ((f ⁻¹ᵁ A i : X.Opens) : Opens X.toRingedSpace.carrier))),
-        IsRegularMeromorphicSection X.sheaf L s ∧
+        AlgebraicGeometry.IsRegularMeromorphicSection X.sheaf L s ∧
           IsPullMeromorphicFamily f L s g t ∧
             ∀ z : X.toRingedSpace.carrier, ∃ i, z ∈ generatingLocus L (t i)) :
     ∃ N : Y.Modules,
@@ -225,11 +225,11 @@ theorem exists_isInvertible_pullback_iso_of_isTrivial_genericFiber
         Nonempty ((Scheme.Modules.pullback f).obj N ≅ L) := by
   have hne : ∀ y : Y, Nonempty (f.fiber y) := fun y => (hfibre y).nonempty
   have hsurj : Function.Surjective f.base :=
-    (Surjective.of_nonempty_fiber f hne).surj
+    (AlgebraicGeometry.Surjective.of_nonempty_fiber f hne).surj
   have : AlgebraicGeometry.IsIntegral (f.fiber (genericPoint Y)) := hfibre (genericPoint Y)
-  have : AlgebraicGeometry.IsIntegral X := isIntegral_of_flat_of_isIntegral_genericFiber f
+  have : AlgebraicGeometry.IsIntegral X := AlgebraicGeometry.isIntegral_of_flat_of_isIntegral_genericFiber f
   obtain ⟨s, ι, A, g, t, hs, ht, hex⟩ := hfam
-    (exists_span_eq_top_stalk_genericPoint_of_isTrivial_genericFiber f hsurj L hgeneric)
+    (AlgebraicGeometry.exists_span_eq_top_stalk_genericPoint_of_isTrivial_genericFiber f hsurj L hgeneric)
   exact exists_isInvertible_pullback_iso_of_isPullMeromorphicFamily f L hL s g t hs ht hex
     hfibre hfinite
 
@@ -248,7 +248,7 @@ and that some `t i` generates `ℒ` at every point. They are the penultimate par
 source's proof and are still owed. -/
 theorem exists_isInvertible_pullback_iso_of_isTrivial_genericFiber_of_named_section
     [IsLocallyNoetherian X] [IsLocallyNoetherian Y]
-    [AlgebraicGeometry.IsIntegral Y] [IsNormal Y]
+    [AlgebraicGeometry.IsIntegral Y] [AlgebraicGeometry.IsNormal Y]
     (hL : AlgebraicGeometry.SheafOfModules.IsInvertible X.sheaf.obj
       (Stacks.Sheaves.Differentials.ringSheaf (J := Opens.grothendieckTopology X) X.sheaf).property
         L)
@@ -261,7 +261,7 @@ theorem exists_isInvertible_pullback_iso_of_isTrivial_genericFiber_of_named_sect
       ((Scheme.Modules.pullback (f.fiberι (genericPoint Y))).obj L))
     (hfam :
       letI : AlgebraicGeometry.IsIntegral (f.fiber (genericPoint Y)) := hfibre (genericPoint Y)
-      letI : AlgebraicGeometry.IsIntegral X := isIntegral_of_flat_of_isIntegral_genericFiber f
+      letI : AlgebraicGeometry.IsIntegral X := AlgebraicGeometry.isIntegral_of_flat_of_isIntegral_genericFiber f
       letI : Module (ringStalk X.toRingedSpace (genericPoint X))
           (grpStalk X.toRingedSpace L.val (genericPoint X)) :=
         Stacks.SheafOfModules.TensorStalkRingedSpace.stalkModule X.toRingedSpace L.val
@@ -271,10 +271,10 @@ theorem exists_isInvertible_pullback_iso_of_isTrivial_genericFiber_of_named_sect
       (∃ m : grpStalk X.toRingedSpace L.val (genericPoint X),
         Submodule.span (ringStalk X.toRingedSpace (genericPoint X)) {m} = ⊤) →
       ∃ (m : grpStalk X.toRingedSpace L.val (genericPoint X)) (ι : Type u) (A : ι → Y.Opens)
-        (g : ∀ i, (totalQuotientSheafAsModule Y).val.obj (op (A i)))
+        (g : ∀ i, (AlgebraicGeometry.totalQuotientSheafAsModule Y).val.obj (op (A i)))
         (t : ∀ i, L.val.obj (op ((f ⁻¹ᵁ A i : X.Opens) : Opens X.toRingedSpace.carrier))),
         Submodule.span (ringStalk X.toRingedSpace (genericPoint X)) {m} = ⊤ ∧
-          IsPullMeromorphicFamily f L (meromorphicSectionOfGenericStalk X L m) g t ∧
+          IsPullMeromorphicFamily f L (AlgebraicGeometry.meromorphicSectionOfGenericStalk X L m) g t ∧
             ∀ z : X.toRingedSpace.carrier, ∃ i, z ∈ generatingLocus L (t i)) :
     ∃ N : Y.Modules,
       AlgebraicGeometry.SheafOfModules.IsInvertible Y.presheaf
@@ -283,14 +283,14 @@ theorem exists_isInvertible_pullback_iso_of_isTrivial_genericFiber_of_named_sect
         Nonempty ((Scheme.Modules.pullback f).obj N ≅ L) := by
   have hne : ∀ y : Y, Nonempty (f.fiber y) := fun y => (hfibre y).nonempty
   have hsurj : Function.Surjective f.base :=
-    (Surjective.of_nonempty_fiber f hne).surj
+    (AlgebraicGeometry.Surjective.of_nonempty_fiber f hne).surj
   have : AlgebraicGeometry.IsIntegral (f.fiber (genericPoint Y)) := hfibre (genericPoint Y)
-  have : AlgebraicGeometry.IsIntegral X := isIntegral_of_flat_of_isIntegral_genericFiber f
+  have : AlgebraicGeometry.IsIntegral X := AlgebraicGeometry.isIntegral_of_flat_of_isIntegral_genericFiber f
   have : L.IsQuasicoherent :=
     Stacks.SheafOfModules.Scheme.isQuasicoherent_of_isInvertible X L
   have : AlgebraicGeometry.SheafOfModules.IsInvertible X.presheaf X.ringCatSheaf.property L := hL
   obtain ⟨m, ι, A, g, t, hm, ht, hex⟩ := hfam
-    (exists_span_eq_top_stalk_genericPoint_of_isTrivial_genericFiber f hsurj L hgeneric)
+    (AlgebraicGeometry.exists_span_eq_top_stalk_genericPoint_of_isTrivial_genericFiber f hsurj L hgeneric)
   exact exists_isInvertible_pullback_iso_of_isPullMeromorphicFamily f L hL _ g t
     (AlgebraicGeometry.isRegularMeromorphicSection_of_span_eq_top_grpStalk X L m hm) ht hex
     hfibre hfinite

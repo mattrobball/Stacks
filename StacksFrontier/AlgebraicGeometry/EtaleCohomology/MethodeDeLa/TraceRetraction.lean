@@ -71,58 +71,58 @@ theorem exists_retraction_directImage_pullback_of_finiteEtale (Λ : Type v) [Com
       (r : (etaleModuleDirectImage.{u, v} Λ f).obj ((smallEtalePullbackModuleCat Λ f).obj G) ⟶ G),
       i ≫ r = 𝟙 G := by
   let A := ModuleCat.{max (u + 1) v} Λ
-  let B := BigEtaleSite.containing U
-  let hU : B.Contains U := BigEtaleSite.contains_containing U
+  let B := AlgebraicGeometry.BigEtaleSite.containing U
+  let hU : B.Contains U := AlgebraicGeometry.BigEtaleSite.contains_containing U
   have hV : B.Contains V :=
-    (Scheme.size_le_of_locallyOfFiniteType_of_quasiCompact f).trans_lt hU
+    (AlgebraicGeometry.Scheme.size_le_of_locallyOfFiniteType_of_quasiCompact f).trans_lt hU
   let S : B.Scheme := B.obj U hU
   let T : B.Scheme := B.obj V hV
   let fB : T ⟶ S := ObjectProperty.homMk f
-  let Ub : SmallEtale B U hU := ⟨Over.mk fB, (inferInstance : Etale f)⟩
+  let Ub : AlgebraicGeometry.SmallEtale B U hU := ⟨Over.mk fB, (inferInstance : Etale f)⟩
   have : IsFinite (B.inclusion.map Ub.obj.hom) := (inferInstance : IsFinite f)
   have : Stacks.Morphisms.IsFiniteLocallyFreeOfRank (B.inclusion.map Ub.obj.hom) d :=
     (inferInstance : Stacks.Morphisms.IsFiniteLocallyFreeOfRank f d)
-  let ρU := (SmallEtale.toEtaleSite B S.obj S.property).sheafPushforwardContinuous A
-    (SmallEtale.topology B S.obj S.property) S.obj.smallEtaleTopology
+  let ρU := (AlgebraicGeometry.SmallEtale.toEtaleSite B S.obj S.property).sheafPushforwardContinuous A
+    (AlgebraicGeometry.SmallEtale.topology B S.obj S.property) S.obj.smallEtaleTopology
   let adjU := (smallEtaleBaseChange f).sheafAdjunctionContinuous A
     U.smallEtaleTopology V.smallEtaleTopology
   have := AlgebraicGeometry.smallEtaleBaseChange_isContinuous B Ub.obj.hom
-  have := smallEtalePostcompose_isContinuous B U hU Ub
+  have := AlgebraicGeometry.smallEtalePostcompose_isContinuous B U hU Ub
   have := AlgebraicGeometry.smallEtaleBaseChange_isContinuous B fB
   have : Etale (B.inclusion.map Ub.obj.hom) := Ub.property
   let adjSite :
-      smallEtalePostcompose B U hU Ub ⊣ AlgebraicGeometry.smallEtaleBaseChange B Ub.obj.hom :=
-    smallEtalePostcomposeBaseChangeAdjunction B Ub.obj.hom
+      AlgebraicGeometry.smallEtalePostcompose B U hU Ub ⊣ AlgebraicGeometry.smallEtaleBaseChange B Ub.obj.hom :=
+    AlgebraicGeometry.smallEtalePostcomposeBaseChangeAdjunction B Ub.obj.hom
   let adjB := adjSite.sheafPushforwardContinuous
-    (E := A) (SmallEtale.topology B Ub.obj.left.obj Ub.obj.left.property)
-    (SmallEtale.topology B U hU)
-  let e₁ := (SmallEtale.toEtaleSitePushforwardBaseChangeIso B fB A).app
+    (E := A) (AlgebraicGeometry.SmallEtale.topology B Ub.obj.left.obj Ub.obj.left.property)
+    (AlgebraicGeometry.SmallEtale.topology B U hU)
+  let e₁ := (AlgebraicGeometry.SmallEtale.toEtaleSitePushforwardBaseChangeIso B fB A).app
     ((smallEtalePullbackModuleCat Λ f).obj G)
-  let e₂ := (SmallEtale.restrictionPullbackBaseChangeIso B A fB (adjU := adjU) (adjB := adjB)).app G
+  let e₂ := (AlgebraicGeometry.SmallEtale.restrictionPullbackBaseChangeIso B A fB (adjU := adjU) (adjB := adjB)).app G
   let fB_ := (AlgebraicGeometry.smallEtaleBaseChange B fB).sheafPushforwardContinuous A
-    (SmallEtale.topology B S.obj S.property) (SmallEtale.topology B T.obj T.property)
+    (AlgebraicGeometry.SmallEtale.topology B S.obj S.property) (AlgebraicGeometry.SmallEtale.topology B T.obj T.property)
   let φ : ρU.obj ((etaleModuleDirectImage.{u, v} Λ f).obj
       ((smallEtalePullbackModuleCat Λ f).obj G)) ≅
-      fB_.obj ((moduleRestriction B U hU Ub Λ).obj (ρU.obj G)) :=
+      fB_.obj ((AlgebraicGeometry.moduleRestriction B U hU Ub Λ).obj (ρU.obj G)) :=
     e₁ ≪≫ fB_.mapIso e₂.symm
   let H := ρU.obj G
-  have : ρU.IsEquivalence := (SmallEtale.sheafEquiv B S.obj S.property A).isEquivalence_inverse
+  have : ρU.IsEquivalence := (AlgebraicGeometry.SmallEtale.sheafEquiv B S.obj S.property A).isEquivalence_inverse
   have : ρU.Additive := Functor.additive_of_preserves_binary_products _
   have hH : IsIso (d • 𝟙 H) := by
     have : ρU.map (d • 𝟙 G) = d • 𝟙 H := by
       rw [Functor.map_nsmul, CategoryTheory.Functor.map_id]
     rw [← this]
     infer_instance
-  have hres := moduleRestrictionUnit_comp_moduleTrace B U hU Ub Λ d H
+  have hres := AlgebraicGeometry.moduleRestrictionUnit_comp_moduleTrace B U hU Ub Λ d H
   let e := @asIso _ _ _ _ (d • 𝟙 H) hH
-  let ff := (SmallEtale.sheafEquiv B S.obj S.property A).fullyFaithfulInverse
-  refine ⟨ff.preimage ((moduleRestrictionUnit B U hU Ub Λ).app H ≫ φ.inv),
-    ff.preimage (φ.hom ≫ (moduleTrace B U hU Ub Λ).app H ≫ e.inv), ?_⟩
+  let ff := (AlgebraicGeometry.SmallEtale.sheafEquiv B S.obj S.property A).fullyFaithfulInverse
+  refine ⟨ff.preimage ((AlgebraicGeometry.moduleRestrictionUnit B U hU Ub Λ).app H ≫ φ.inv),
+    ff.preimage (φ.hom ≫ (AlgebraicGeometry.moduleTrace B U hU Ub Λ).app H ≫ e.inv), ?_⟩
   apply ff.map_injective
   rw [Functor.map_comp, ff.map_preimage, ff.map_preimage, CategoryTheory.Functor.map_id]
-  calc ((moduleRestrictionUnit B U hU Ub Λ).app H ≫ φ.inv) ≫ φ.hom ≫
-        (moduleTrace B U hU Ub Λ).app H ≫ e.inv =
-      ((moduleRestrictionUnit B U hU Ub Λ).app H ≫ (moduleTrace B U hU Ub Λ).app H) ≫ e.inv := by
+  calc ((AlgebraicGeometry.moduleRestrictionUnit B U hU Ub Λ).app H ≫ φ.inv) ≫ φ.hom ≫
+        (AlgebraicGeometry.moduleTrace B U hU Ub Λ).app H ≫ e.inv =
+      ((AlgebraicGeometry.moduleRestrictionUnit B U hU Ub Λ).app H ≫ (AlgebraicGeometry.moduleTrace B U hU Ub Λ).app H) ≫ e.inv := by
         simp only [Category.assoc, Iso.inv_hom_id_assoc]
     _ = 𝟙 H := by rw [hres]; exact e.hom_inv_id
 
@@ -134,26 +134,26 @@ attribute [local instance] moduleCat_hasLimitsOfSize AlgebraicGeometry.moduleShe
 
 /-- Sheaves of `Λ`-modules on the small étale site of Tag 021B form a Grothendieck abelian
 category: the site is essentially small at the coefficient universe. -/
-instance isGrothendieckAbelian_sheaf_smallEtale_moduleCat (B : BigEtaleSite.{u}) (X : Scheme.{u})
+instance isGrothendieckAbelian_sheaf_smallEtale_moduleCat (B : AlgebraicGeometry.BigEtaleSite.{u}) (X : Scheme.{u})
     (hX : B.Contains X) (Λ : Type v) [Ring Λ] :
     IsGrothendieckAbelian.{max (u + 1) v}
-      (Sheaf (SmallEtale.topology B X hX) (ModuleCat.{max (u + 1) v} Λ)) :=
-  have : ∀ W : (SmallEtale B X hX)ᵒᵖ,
+      (Sheaf (AlgebraicGeometry.SmallEtale.topology B X hX) (ModuleCat.{max (u + 1) v} Λ)) :=
+  have : ∀ W : (AlgebraicGeometry.SmallEtale B X hX)ᵒᵖ,
       HasLimitsOfShape (StructuredArrow W
-        (equivSmallModel.{max (u + 1) v} (SmallEtale B X hX)).inverse.op)
+        (equivSmallModel.{max (u + 1) v} (AlgebraicGeometry.SmallEtale B X hX)).inverse.op)
         (ModuleCat.{max (u + 1) v} Λ) := fun _ ↦ inferInstance
-  Sheaf.isGrothendieckAbelian_of_essentiallySmall.{max (u + 1) v} (SmallEtale.topology B X hX) _
+  Sheaf.isGrothendieckAbelian_of_essentiallySmall.{max (u + 1) v} (AlgebraicGeometry.SmallEtale.topology B X hX) _
 
 /-- Sheaves of `Λ`-modules on the small étale site of Tag 021B have injective resolutions. -/
-instance hasInjectiveResolutions_sheaf_smallEtale_moduleCat (B : BigEtaleSite.{u})
+instance hasInjectiveResolutions_sheaf_smallEtale_moduleCat (B : AlgebraicGeometry.BigEtaleSite.{u})
     (X : Scheme.{u}) (hX : B.Contains X) (Λ : Type v) [Ring Λ] :
     HasInjectiveResolutions
-      (Sheaf (SmallEtale.topology B X hX) (ModuleCat.{max (u + 1) v} Λ)) :=
+      (Sheaf (AlgebraicGeometry.SmallEtale.topology B X hX) (ModuleCat.{max (u + 1) v} Λ)) :=
   have := IsGrothendieckAbelian.enoughInjectives
-    (C := Sheaf (SmallEtale.topology B X hX) (ModuleCat.{max (u + 1) v} Λ))
+    (C := Sheaf (AlgebraicGeometry.SmallEtale.topology B X hX) (ModuleCat.{max (u + 1) v} Λ))
   inferInstance
 
-variable (B : BigEtaleSite.{u}) (X : Scheme.{u}) (hX : B.Contains X) (U : SmallEtale B X hX)
+variable (B : AlgebraicGeometry.BigEtaleSite.{u}) (X : Scheme.{u}) (hX : B.Contains X) (U : AlgebraicGeometry.SmallEtale B X hX)
   (Λ : Type v) [CommRing Λ] [IsFinite (B.inclusion.map U.obj.hom)]
 
 /-- The direct image along a finite étale morphism is exact on sheaves of `Λ`-modules: it is a
@@ -161,7 +161,7 @@ right adjoint, and it is isomorphic to extension by zero (Stacks 03S7), a left a
 higher right derived functors vanish. -/
 @[sga "4½ Arcata 2.3.6" "special case"]
 theorem isZero_rightDerived_modulePushforward_of_finiteEtale
-    (𝒢 : Sheaf (SmallEtale.topology B U.obj.left.obj U.obj.left.property)
+    (𝒢 : Sheaf (AlgebraicGeometry.SmallEtale.topology B U.obj.left.obj U.obj.left.property)
       (ModuleCat.{max (u + 1) v} Λ)) (q : ℕ) (hq : 0 < q) :
     haveI := modulePushforward_additive.{u, v} B Λ U.obj.hom
     IsZero (((modulePushforward.{u, v} B Λ U.obj.hom).rightDerived q).obj 𝒢) := by
@@ -179,7 +179,7 @@ theorem isZero_rightDerived_modulePushforward_of_finiteEtale
       ⟨fun _ _ _ => inferInstance⟩
     preservesFiniteColimits_of_natIso
       (AlgebraicGeometry.moduleExtensionByZeroIsoPushforward B X hX U Λ)
-  exact Functor.isZero_rightDerived_of_exact _ 𝒢 q hq
+  exact CategoryTheory.Functor.isZero_rightDerived_of_exact _ 𝒢 q hq
 
 omit [IsFinite (B.inclusion.map U.obj.hom)] in
 /-- The direct image along an étale morphism is a right adjoint, of restriction. -/
@@ -188,10 +188,10 @@ theorem isRightAdjoint_modulePushforward_smallEtale :
   have := AlgebraicGeometry.smallEtaleBaseChange_isContinuous B U.obj.hom
   have : Etale (B.inclusion.map U.obj.hom) := U.property
   let adjSite :
-      smallEtalePostcompose B X hX U ⊣ AlgebraicGeometry.smallEtaleBaseChange B U.obj.hom :=
+      AlgebraicGeometry.smallEtalePostcompose B X hX U ⊣ AlgebraicGeometry.smallEtaleBaseChange B U.obj.hom :=
     AlgebraicGeometry.smallEtalePostcomposeBaseChangeAdjunction B U.obj.hom
   ⟨_, ⟨adjSite.sheafPushforwardContinuous (E := ModuleCat.{max (u + 1) v} Λ)
-      (SmallEtale.topology B U.obj.left.obj U.obj.left.property) (SmallEtale.topology B X hX)⟩⟩
+      (AlgebraicGeometry.SmallEtale.topology B U.obj.left.obj U.obj.left.property) (AlgebraicGeometry.SmallEtale.topology B X hX)⟩⟩
 
 /-- **Stacks, Section 03SH: the méthode de la trace.** Let `f : Y ⟶ X` be a finite étale
 morphism of constant degree `d` and let `ℱ` be a sheaf of `Λ`-modules on `X_étale` on which
@@ -204,7 +204,7 @@ one given by the vanishing of the higher direct images of `f` and the Leray spec
 (`Stacks.EtaleCohomology.TorsionModules.moduleCohomologyPushforwardIso`). -/
 theorem injective_moduleCohomology_restriction_of_finiteEtale (d : ℕ)
     [Stacks.Morphisms.IsFiniteLocallyFreeOfRank (B.inclusion.map U.obj.hom) d]
-    (F : Sheaf (SmallEtale.topology B X hX) (ModuleCat.{max (u + 1) v} Λ)) [IsIso (d • 𝟙 F)]
+    (F : Sheaf (AlgebraicGeometry.SmallEtale.topology B X hX) (ModuleCat.{max (u + 1) v} Λ)) [IsIso (d • 𝟙 F)]
     (n : ℕ) :
     haveI := isRightAdjoint_modulePushforward_smallEtale B X hX U Λ
     Function.Injective

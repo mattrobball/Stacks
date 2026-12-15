@@ -88,7 +88,7 @@ separately, which is what makes it interchangeable with the hypercover total com
 the implementation notes of
 `StacksFrontier.CategoryTheory.Sites.Hypercovering.DerivedComparisonBoundedBelow`. -/
 @[sga "4 Vbis 2.3.2" "partial"]
-def totalComplexFunctor :
+def _root_.Stacks.StacksDraft.TotalComplexQuasiIso.totalComplexFunctor :
     HomologicalComplex₂ A (ComplexShape.up ℤ) (ComplexShape.up ℤ) ⥤ CochainComplex A ℤ where
   obj Z := Z.total (ComplexShape.up ℤ)
   map f := HomologicalComplex₂.total.map f (ComplexShape.up ℤ)
@@ -105,14 +105,14 @@ it spans in the column `0`. This is `totalSingleColumnUnit` and `totalSingleColu
 assembled, and assembling them is what makes the identification usable, since the two total
 complexes of a naturality square then carry the *same* `HasTotal` term rather than two
 independently synthesized ones. -/
-def shiftIsoTotalSingleColumn :
+def _root_.Stacks.StacksDraft.TotalComplexQuasiIso.shiftIsoTotalSingleColumn :
     CategoryTheory.shiftFunctor (CochainComplex A ℤ) (-0 : ℤ) ≅
       HomologicalComplex.single (CochainComplex A ℤ) (ComplexShape.up ℤ) 0 ⋙
-        totalComplexFunctor A :=
+        Stacks.StacksDraft.TotalComplexQuasiIso.totalComplexFunctor A :=
   NatIso.ofComponents
-    (fun W ↦ @asIso _ _ _ _ (totalSingleColumnUnit W (0 : ℤ))
-      (isIso_totalSingleColumnUnit W 0))
-    (fun g ↦ totalSingleColumnUnit_naturality g 0)
+    (fun W ↦ @asIso _ _ _ _ (Stacks.StacksDraft.TotalComplexQuasiIso.totalSingleColumnUnit W (0 : ℤ))
+      (Stacks.StacksDraft.TotalComplexQuasiIso.isIso_totalSingleColumnUnit W 0))
+    (fun g ↦ Stacks.StacksDraft.TotalComplexQuasiIso.totalSingleColumnUnit_naturality g 0)
 
 end StacksDraft.TotalComplexQuasiIso
 
@@ -212,7 +212,7 @@ def hypercoverTotalDerivedFunctor :
 
 section Augmentation
 
-open StacksDraft.TotalComplexQuasiIso
+open _root_.StacksDraft.TotalComplexQuasiIso
 
 /-- The action of `hypercoverTotalCochainFunctor` on a morphism is the total complex of the
 action of `hypercoverBicomplexFunctor`. -/
@@ -227,15 +227,15 @@ lemma hypercoverTotalCochainFunctor_map
 lemma sectionsRowZeroUnit_naturality
     {E E' : CochainComplex (Sheaf J.toGrothendieck AddCommGrpCat.{max u v w}) ℤ} (f : E ⟶ E') :
     ((sheafSectionsFunctor J U).mapHomologicalComplex (up ℤ)).map f ≫
-        totalSingleRowZeroUnit
+        StacksDraft.TotalComplexQuasiIso.totalSingleRowZeroUnit
           (((sheafSectionsFunctor J U).mapHomologicalComplex (up ℤ)).obj E') =
-      totalSingleRowZeroUnit
+      StacksDraft.TotalComplexQuasiIso.totalSingleRowZeroUnit
           (((sheafSectionsFunctor J U).mapHomologicalComplex (up ℤ)).obj E) ≫
         HomologicalComplex₂.total.map
           (((HomologicalComplex.single AddCommGrpCat.{max u v w} (up ℤ) 0).mapHomologicalComplex
             (up ℤ)).map (((sheafSectionsFunctor J U).mapHomologicalComplex (up ℤ)).map f))
           (up ℤ) :=
-  (totalSingleRowZeroUnit_naturality _).symm
+  (StacksDraft.TotalComplexQuasiIso.totalSingleRowZeroUnit_naturality _).symm
 
 variable [HasSheafify J.toGrothendieck AddCommGrpCat.{max u v w}]
 
@@ -243,7 +243,7 @@ variable [HasSheafify J.toGrothendieck AddCommGrpCat.{max u v w}]
 hypercover cochain complex of Stacks 01GV and 01GW. -/
 def hypercoverBicomplexComparison (hK : IsHypercovering J K)
     (E : CochainComplex (Sheaf J.toGrothendieck AddCommGrpCat.{max u v w}) ℤ) :
-    singleRowZero (((sheafSectionsFunctor J U).mapHomologicalComplex (up ℤ)).obj E) ⟶
+    StacksDraft.TotalComplexQuasiIso.singleRowZero (((sheafSectionsFunctor J U).mapHomologicalComplex (up ℤ)).obj E) ⟶
       (hypercoverBicomplexFunctor J U K).obj E :=
   (NatTrans.mapHomologicalComplex (sectionsComparisonInt J U K hK) (up ℤ)).app E
 
@@ -262,17 +262,17 @@ sections, at the level of cochain complexes and natural in the complex `E`. -/
 def hypercoverAugCochain (hK : IsHypercovering J K) :
     (sheafSectionsFunctor J U).mapHomologicalComplex (up ℤ) ⟶
       hypercoverTotalCochainFunctor J U K where
-  app E := totalSingleRowZeroUnit
+  app E := StacksDraft.TotalComplexQuasiIso.totalSingleRowZeroUnit
       (((sheafSectionsFunctor J U).mapHomologicalComplex (up ℤ)).obj E) ≫
     HomologicalComplex₂.total.map (hypercoverBicomplexComparison J U K hK E) (up ℤ)
   naturality E E' f := by
     have key :
         ((sheafSectionsFunctor J U).mapHomologicalComplex (up ℤ)).map f ≫
-            (totalSingleRowZeroUnit
+            (StacksDraft.TotalComplexQuasiIso.totalSingleRowZeroUnit
                 (((sheafSectionsFunctor J U).mapHomologicalComplex (up ℤ)).obj E') ≫
               HomologicalComplex₂.total.map
                 (hypercoverBicomplexComparison J U K hK E') (up ℤ)) =
-          (totalSingleRowZeroUnit
+          (StacksDraft.TotalComplexQuasiIso.totalSingleRowZeroUnit
                 (((sheafSectionsFunctor J U).mapHomologicalComplex (up ℤ)).obj E) ≫
               HomologicalComplex₂.total.map
                 (hypercoverBicomplexComparison J U K hK E) (up ℤ)) ≫
@@ -309,7 +309,7 @@ end Augmentation
 
 section Comparison
 
-open StacksDraft.TotalComplexQuasiIso
+open _root_.StacksDraft.TotalComplexQuasiIso
 
 variable [HasSheafify J.toGrothendieck AddCommGrpCat.{max u v w}]
 
@@ -340,9 +340,9 @@ lemma quasiIso_hypercoverAugCochain (hK : IsHypercovering J K)
     (I : CochainComplex (Sheaf J.toGrothendieck AddCommGrpCat.{max u v w}) ℤ) (n : ℤ)
     [I.IsStrictlyGE n] [∀ p, Injective (I.X p)] :
     QuasiIso ((hypercoverAugCochain J U K hK).app I) := by
-  have h₁ : QuasiIso (totalSingleRowZeroUnit
+  have h₁ : QuasiIso (StacksDraft.TotalComplexQuasiIso.totalSingleRowZeroUnit
       (((sheafSectionsFunctor J U).mapHomologicalComplex (up ℤ)).obj I)) :=
-    have := isIso_totalSingleRowZeroUnit
+    have := StacksDraft.TotalComplexQuasiIso.isIso_totalSingleRowZeroUnit
       (((sheafSectionsFunctor J U).mapHomologicalComplex (up ℤ)).obj I)
     quasiIso_of_isIso _
   have h₂ := quasiIso_total_hypercoverBicomplexComparison J U K hK I n
@@ -473,7 +473,7 @@ end Comparison
 
 section Identification
 
-open StacksDraft.TotalComplexQuasiIso DerivedCategory.Plus
+open _root_.StacksDraft.TotalComplexQuasiIso _root_.DerivedCategory.Plus
 
 variable [HasSheafify J.toGrothendieck AddCommGrpCat.{max u v w}]
   [J.toGrothendieck.WEqualsLocallyBijective AddCommGrpCat.{max u v w}]
@@ -489,7 +489,7 @@ def hypercoverCochainTotalSingleIso :
     Functor.isoWhiskerLeft _
       (CategoryTheory.shiftFunctorZero' (CochainComplex AddCommGrpCat.{max u v w} ℤ)
         (-0 : ℤ) neg_zero).symm ≪≫
-    Functor.isoWhiskerLeft _ (shiftIsoTotalSingleColumn AddCommGrpCat.{max u v w}) ≪≫
+    Functor.isoWhiskerLeft _ (StacksDraft.TotalComplexQuasiIso.shiftIsoTotalSingleColumn AddCommGrpCat.{max u v w}) ≪≫
     (Functor.associator _ _ _).symm ≪≫
     Functor.isoWhiskerRight (HomologicalComplex.singleMapHomologicalComplex
       (hypercoverCochainIntFunctor J U K) (up ℤ) 0).symm _ ≪≫

@@ -45,9 +45,10 @@ agree (`Stacks.RightDerivedComp.objIsoOfAcyclicImage`).
 * [Stacks Project, Tag 09X8](https://stacks.math.columbia.edu/tag/09X8)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite Stacks.CategoryTheory.Hypercovering
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite Stacks.CategoryTheory.Hypercovering
 
 universe u
 
@@ -192,7 +193,7 @@ end CategoryTheory.SimplicialOver
 
 namespace CategoryTheory.SimplicialOver
 
-open AlgebraicGeometry
+open _root_.AlgebraicGeometry
 
 variable {C : Type u} [SmallCategory C] [HasPullbacks C] {U : SimplicialObject C} {X : C}
   {a : U ⟶ (SimplicialObject.const C).obj X} {J : GrothendieckTopology C}
@@ -254,16 +255,16 @@ so the vanishing is the abelian one,
 theorem isZero_rightDerived_pushforwardModules_pullbackModules_overSimplicialObjectHigherDirectImage
     {O : Sheaf (totalTopology J U) CommRingCat.{u}}
     {OX : Sheaf (J.over X) CommRingCat.{u}}
-    (f : RingedToposHom { C := Grothendieck (slices U), J := totalTopology J U, O := O }
+    (f : AlgebraicGeometry.RingedToposHom { C := Grothendieck (slices U), J := totalTopology J U, O := O }
       { C := Over X, J := J.over X, O := OX })
     [hf : IsIso f.fSharpInverseImage]
     (e : f.toToposHom.inverseImage ≅ (augmentationFunctor U a).sheafPushforwardContinuous (Type u)
       (totalTopology J U) (J.over X))
     (E : SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf OX)) (n : ℕ) (hn : 0 < n) :
-    haveI := RingedToposHom.pushforwardModules_additive f
-    IsZero (((RingedToposHom.pushforwardModules f).rightDerived n).obj
+    haveI := AlgebraicGeometry.RingedToposHom.pushforwardModules_additive f
+    IsZero (((AlgebraicGeometry.RingedToposHom.pushforwardModules f).rightDerived n).obj
       (f.toModulesHom.pullbackModules.obj E)) := by
-  have := RingedToposHom.pushforwardModules_additive f
+  have := AlgebraicGeometry.RingedToposHom.pushforwardModules_additive f
   let R₁ := Stacks.SheafOfModules.Tensor.ringSheaf O
   let R₂ := Stacks.SheafOfModules.Tensor.ringSheaf OX
   let W := SheafOfModules.toSheaf.{u} R₁
@@ -277,7 +278,7 @@ theorem isZero_rightDerived_pushforwardModules_pullbackModules_overSimplicialObj
   let adjT := F₂.sheafAdjunctionCocontinuous AddCommGrpCat.{u} (totalTopology J U) (J.over X)
   have : T.Additive := additive_sheafPushforwardCocontinuous_ab _ _ F₂
   have : T.IsRightAdjoint := adjT.isRightAdjoint
-  have : f.toModulesHom.pullbackModules.Additive := RingedToposHom.pullbackModules_additive f
+  have : f.toModulesHom.pullbackModules.Additive := AlgebraicGeometry.RingedToposHom.pullbackModules_additive f
   have : fP.Additive :=
     (Stacks.Sheaves.RingedToposModules.pullbackAdjPushforwardModules
       f.toModulesHom).right_adjoint_additive
@@ -309,7 +310,7 @@ theorem isZero_rightDerived_pushforwardModules_pullbackModules_overSimplicialObj
     Stacks.Cohomology.abelianSheafNatIsoOfUnderlying (totalTopology J U)
       (f.toModulesHom.pullbackModules ⋙ W)
       (W' ⋙ Sites.abelianInverseImage (J := totalTopology J U) f.toToposHom)
-      (RingedToposHom.pullbackUnderlyingIsoOfIsIso f) ≪≫ Functor.isoWhiskerLeft W' eAb
+      (AlgebraicGeometry.RingedToposHom.pullbackUnderlyingIsoOfIsIso f) ≪≫ Functor.isoWhiskerLeft W' eAb
   have hab : IsZero ((T.rightDerived n).obj (W.obj (f.toModulesHom.pullbackModules.obj E))) :=
     (isZero_rightDerived_augmentationFunctor_obj_overSimplicialObjectHigherDirectImage P hJ h
       (W'.obj E) n hn).of_iso ((T.rightDerived n).mapIso (ePB.app E))
@@ -335,3 +336,4 @@ theorem isZero_rightDerived_pushforwardModules_pullbackModules_overSimplicialObj
 end CategoryTheory.SimplicialOver
 
 end
+end Stacks

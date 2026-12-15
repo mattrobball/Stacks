@@ -44,6 +44,7 @@ triangulated one.
 * [The Stacks Project, Definition 15.85.1 (0DHS)](https://stacks.math.columbia.edu/tag/0DHS)
 -/
 
+namespace Stacks
 open CategoryTheory
 
 namespace PseudoCoherence
@@ -80,3 +81,4 @@ public def IsRelativelyPerfect
       ((ModuleCat.restrictScalars (algebraMap R A)).mapDerivedCategory.obj K)
 
 end PseudoCoherence
+end Stacks

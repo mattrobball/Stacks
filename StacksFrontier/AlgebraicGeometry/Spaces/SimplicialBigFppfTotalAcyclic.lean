@@ -54,16 +54,18 @@ In the namespace `AlgebraicGeometry.Space.SimplicialSpacesEtaleSite`:
 * [Stacks Project, Tag 072W](https://stacks.math.columbia.edu/tag/072W)
 -/
 
+namespace Stacks
 attribute [local instance]
   AlgebraicGeometry.Space.SimplicialSpacesEtaleSite.degreeHomSquare_guitartExact
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe w u
 
 namespace AlgebraicGeometry.RingedToposSiteHom
+open scoped _root_.AlgebraicGeometry
 
 section RingIso
 
@@ -105,6 +107,7 @@ end RingIso
 end AlgebraicGeometry.RingedToposSiteHom
 
 namespace AlgebraicGeometry.RingedSite
+open scoped _root_.AlgebraicGeometry
 
 variable (Z : RingedSite.{u, u, u}) {C' : Type u} [Category.{u} C'] (J' : GrothendieckTopology C')
   (j : C' ⥤ Z.C) [j.IsContinuous J' Z.J]
@@ -131,6 +134,7 @@ def toSheafRestrictModulesAlongIso
 end AlgebraicGeometry.RingedSite
 
 namespace AlgebraicGeometry.Space.SimplicialSpacesEtaleSite
+open scoped _root_.AlgebraicGeometry
 
 section Component
 
@@ -145,28 +149,28 @@ private theorem isZero_H'_of_iso {C : Type*} [Category C] {J : GrothendieckTopol
 simplicial-site situation over an object of degree `n` vanishes as soon as the cohomology of the
 restriction to degree `n` vanishes there; the component topology may be given by any topology
 equal to it. -/
-theorem isZero_sheafCohomology_componentFunctor_obj (C : SimplicialSiteSituation.{u})
+theorem isZero_sheafCohomology_componentFunctor_obj (C : CategoryTheory.SimplicialSiteSituation.{u})
     (n : SimplexCategory)
     (K : GrothendieckTopology (C.component n)) (hK : C.componentTopology n = K)
     {_ : HasSheafify C.totalTopology AddCommGrpCat.{u}} {_ : HasSheafify K AddCommGrpCat.{u}}
     {_ : HasExt.{w} (Sheaf C.totalTopology AddCommGrpCat.{u})}
     {_ : HasExt.{w} (Sheaf K AddCommGrpCat.{u})}
-    [(SimplicialSiteSituation.componentFunctor C n).IsContinuous K C.totalTopology]
+    [(CategoryTheory.SimplicialSiteSituation.componentFunctor C n).IsContinuous K C.totalTopology]
     (F : Sheaf C.totalTopology AddCommGrpCat.{u}) (p : ℕ) (V : C.component n)
     (h : IsZero (Sheaf.H'.{w}
-      (((SimplicialSiteSituation.componentFunctor C n).sheafPushforwardContinuous
+      (((CategoryTheory.SimplicialSiteSituation.componentFunctor C n).sheafPushforwardContinuous
         AddCommGrpCat.{u} K C.totalTopology).obj F) p V)) :
-    IsZero (Sheaf.H'.{w} F p ((SimplicialSiteSituation.componentFunctor C n).obj V)) := by
+    IsZero (Sheaf.H'.{w} F p ((CategoryTheory.SimplicialSiteSituation.componentFunctor C n).obj V)) := by
   subst hK
   refine IsZero.of_iso ?_ (Stacks.Cohomology.SimplicialComponent.cohomologyObj_iso_component.{w}
     C n V F p)
   exact isZero_H'_of_iso
-    ((Functor.sheafPullbackCocontinuousIsoSheafPushforwardContinuous _ _ _ _).app F) h
+    ((CategoryTheory.Functor.sheafPullbackCocontinuousIsoSheafPushforwardContinuous _ _ _ _).app F) h
 
 end Component
 
 
-variable {S : Scheme.{u}} {T : BigFppfSpaceSite S} {U : SimplicialObject T.Spaces} {X : T.Spaces}
+variable {S : AlgebraicGeometry.Scheme.{u}} {T : BigFppfSpaceSite S} {U : SimplicialObject T.Spaces} {X : T.Spaces}
   (a : U ⟶ (SimplicialObject.const T.Spaces).obj X)
 
 section Degree
@@ -189,7 +193,7 @@ theorem isZero_sheafCohomology_degreeRingedSiteHom_pullbackTopos
         (degreeInclusion U n)).O))
     (W : SpacesEtale T.schemeSite S T.scheme_mem (U.obj (op n)))
     (hW : SpacesEtale.IsAffineScheme T.schemeSite S T.scheme_mem (U.obj (op n)) W)
-    (hG : (G.over W).HasGlobalPresentation) (p : ℕ) (hp : 0 < p)
+    (hG : (Stacks.SheafOfModules.HasGlobalPresentation (G.over W))) (p : ℕ) (hp : 0 < p)
     [HasExt.{w} (Sheaf (BigFppfSpaceOver.topology T (U.obj (op n))) AddCommGrpCat.{u + 1})] :
     IsZero (Sheaf.H'.{w} ((SheafOfModules.toSheaf _).obj
       ((degreeRingedSiteHom a n).toRingedToposSiteHom.pullbackTopos.obj G)) p
@@ -222,8 +226,8 @@ theorem isZero_sheafCohomology_bigFppfTotal_pullbackModules
       (Stacks.SheafOfModules.Tensor.ringSheaf.{u + 1, u + 1, u + 1} (ringedSite U).O))
     (W : SpacesEtale T.schemeSite S T.scheme_mem (U.obj (op n)))
     (hW : SpacesEtale.IsAffineScheme T.schemeSite S T.scheme_mem (U.obj (op n)) W)
-    (hG : (((degreeRestrictModules n).obj G).over W).HasGlobalPresentation) (p : ℕ) (hp : 0 < p)
-    [HasExt.{w} (Sheaf (SimplicialOver.totalTopology T.topology U) AddCommGrpCat.{u + 1})]
+    (hG : (Stacks.SheafOfModules.HasGlobalPresentation (((degreeRestrictModules n).obj G).over W))) (p : ℕ) (hp : 0 < p)
+    [HasExt.{w} (Sheaf (CategoryTheory.SimplicialOver.totalTopology T.topology U) AddCommGrpCat.{u + 1})]
     [HasExt.{w} (Sheaf (BigFppfSpaceOver.topology T (U.obj (op n))) AddCommGrpCat.{u + 1})] :
     IsZero (Sheaf.H'.{w} ((SheafOfModules.toSheaf _).obj
       ((Stacks.Sheaves.RingedToposModules.RingedToposHom.pullbackModules.{u + 1, u + 1, u + 1,
@@ -248,7 +252,7 @@ theorem isZero_sheafCohomology_bigFppfTotal_pullbackModules
   have h₁ := isZero_sheafCohomology_degreeRingedSiteHom_pullbackTopos.{w} a n
     ((degreeRestrictModules n).obj G) W hW hG p hp
   have h₂ : IsZero (Sheaf.H'.{w} (((slicesι U n).sheafPushforwardContinuous AddCommGrpCat.{u + 1}
-      (BigFppfSpaceOver.topology T (U.obj (op n))) (SimplicialOver.totalTopology T.topology U)).obj
+      (BigFppfSpaceOver.topology T (U.obj (op n))) (CategoryTheory.SimplicialOver.totalTopology T.topology U)).obj
         ((SheafOfModules.toSheaf _).obj
           ((Stacks.Sheaves.RingedToposModules.RingedToposHom.pullbackModules.{u + 1, u + 1, u + 1,
             u + 1, u + 1, u + 1} f.ringedToposHom.toModulesHom).obj G))) p
@@ -257,12 +261,12 @@ theorem isZero_sheafCohomology_bigFppfTotal_pullbackModules
       ((RingedSite.toSheafRestrictModulesAlongIso (bigFppfTotalRingedSite a)
           (BigFppfSpaceOver.topology T (U.obj (op n))) (slicesι U n) _).symm ≪≫
         (SheafOfModules.toSheaf _).mapIso ((asIso (NatTrans.app α G)).symm ≪≫ β.app _)) h₁
-  have : ((SimplicialOver.situation T.topology U).componentFunctor n).IsContinuous
+  have : ((CategoryTheory.SimplicialOver.situation T.topology U).componentFunctor n).IsContinuous
       (BigFppfSpaceOver.topology T (U.obj (op n)))
-      (SimplicialOver.situation T.topology U).totalTopology := slicesι_isContinuous U n
-  exact isZero_sheafCohomology_componentFunctor_obj.{w} (SimplicialOver.situation T.topology U) n
+      (CategoryTheory.SimplicialOver.situation T.topology U).totalTopology := slicesι_isContinuous U n
+  exact isZero_sheafCohomology_componentFunctor_obj.{w} (CategoryTheory.SimplicialOver.situation T.topology U) n
     (BigFppfSpaceOver.topology T (U.obj (op n)))
-    (SimplicialOver.componentTopology_eq T.topology U n) _ p _ h₂
+    (CategoryTheory.SimplicialOver.componentTopology_eq T.topology U n) _ p _ h₂
 
 /-- The affine objects of `(U_n)_{spaces,étale}` over `V` over which the restriction of `G` to
 degree `n` has a global presentation. -/
@@ -271,13 +275,13 @@ def degreePresentedAffinePresieve
       (Stacks.SheafOfModules.Tensor.ringSheaf.{u + 1, u + 1, u + 1} (ringedSite U).O))
     (V : SpacesEtale T.schemeSite S T.scheme_mem (U.obj (op n))) : Presieve V :=
   fun W _ ↦ SpacesEtale.IsAffineScheme T.schemeSite S T.scheme_mem (U.obj (op n)) W ∧
-    (((degreeRestrictModules n).obj G).over W).HasGlobalPresentation
+    (Stacks.SheafOfModules.HasGlobalPresentation (((degreeRestrictModules n).obj G).over W))
 
 /-- For a quasi-coherent `G` these affine objects cover every object of `(U_n)_{spaces,étale}`. -/
 theorem generate_degreePresentedAffinePresieve_mem
     (G : SheafOfModules.{u + 1}
       (Stacks.SheafOfModules.Tensor.ringSheaf.{u + 1, u + 1, u + 1} (ringedSite U).O))
-    [G.IsQuasicoherentOnSite] (V : SpacesEtale T.schemeSite S T.scheme_mem (U.obj (op n))) :
+    [(Stacks.SheafOfModules.IsQuasicoherentOnSite G)] (V : SpacesEtale T.schemeSite S T.scheme_mem (U.obj (op n))) :
     Sieve.generate (degreePresentedAffinePresieve n G V) ∈
       SpacesEtale.topology T.schemeSite S T.scheme_mem (U.obj (op n)) V := by
   obtain ⟨I, Vi, fi, hcov, hpres⟩ :=
@@ -327,13 +331,13 @@ applies to the continuous functor `u` of `h`. -/
 theorem isZero_rightDerived_bigFppfTotal_pushforward_pullbackModules
     (G : SheafOfModules.{u + 1}
       (Stacks.SheafOfModules.Tensor.ringSheaf.{u + 1, u + 1, u + 1} (ringedSite U).O))
-    [G.IsQuasicoherentOnSite] (p : ℕ) (hp : 0 < p) :
+    [(Stacks.SheafOfModules.IsQuasicoherentOnSite G)] (p : ℕ) (hp : 0 < p) :
     IsZero (((bigFppfTotalRingedSiteHom a).toRingedToposSiteHom.pushforwardTopos.rightDerived p).obj
         ((Stacks.Sheaves.RingedToposModules.RingedToposHom.pullbackModules.{u + 1, u + 1, u + 1,
           u + 1, u + 1, u + 1} (bigFppfTotalRingedSiteHom a).ringedToposHom.toModulesHom).obj
             G)) := by
   have := Stacks.Cohomology.ModuleDirectImageOnACover.hasExt_morphismUniverse
-    (Sheaf (SimplicialOver.totalTopology T.topology U) AddCommGrpCat.{u + 1})
+    (Sheaf (CategoryTheory.SimplicialOver.totalTopology T.topology U) AddCommGrpCat.{u + 1})
   have := (bigFppfTotalRingedSiteHom a).toRingedToposSiteHom.isContinuous
   refine Stacks.Cohomology.ModuleDirectImageOnACover.isZero_rightDerived_pushforward_of_presieve.{
     u + 1, u + 1, u + 1, u + 1, u + 1, u + 1}
@@ -353,8 +357,8 @@ theorem isZero_rightDerived_bigFppfTotal_pushforward_pullbackModules
     -- The total ringed site is at its diagonal universe, where Mathlib's plus construction
     -- applies: its two hypotheses are named here, so that the `HasExt` argument below is found
     -- in one step.
-    have := GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal (bigFppfTotalRingedSite a).J
-    have := GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
+    have := CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal (bigFppfTotalRingedSite a).J
+    have := CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
       (bigFppfTotalRingedSite a).J
     open Stacks.Cohomology.ModuleDirectImageOnACover in
     exact isZero_rightDerived_evaluation_of_isZero_H'_chgUniv _
@@ -368,3 +372,4 @@ end Degree
 end AlgebraicGeometry.Space.SimplicialSpacesEtaleSite
 
 end
+end Stacks

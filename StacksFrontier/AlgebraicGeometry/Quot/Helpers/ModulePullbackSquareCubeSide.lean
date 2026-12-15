@@ -34,13 +34,13 @@ namespace CategoryTheory.Adjunction
 variable {C₀ C₁ C₂ : Type*} [Category* C₀] [Category* C₁] [Category* C₂]
 
 /-- Retyping the left adjoint of an adjunction along the identity equality changes nothing. -/
-private theorem ofNatIsoLeft_eqToIso_rfl {L : C₀ ⥤ C₁} {R : C₁ ⥤ C₀} (a : L ⊣ R) :
+private theorem _root_.Stacks.CategoryTheory.Adjunction.ofNatIsoLeft_eqToIso_rfl {L : C₀ ⥤ C₁} {R : C₁ ⥤ C₀} (a : L ⊣ R) :
     a.ofNatIsoLeft (eqToIso rfl) = a :=
   Adjunction.ext (NatTrans.ext (funext fun X => by simp [Adjunction.ofNatIsoLeft]))
 
 /-- **A comparison of left adjoints is unchanged by retyping the left adjoints along equalities
 of functors**, up to the identifications of the objects these equalities give. -/
-theorem leftAdjointCompIso_hom_app_of_eq_ofNatIsoLeft_eqToIso {L₁ L₁' : C₀ ⥤ C₁} {R₁ : C₁ ⥤ C₀}
+theorem _root_.Stacks.CategoryTheory.Adjunction.leftAdjointCompIso_hom_app_of_eq_ofNatIsoLeft_eqToIso {L₁ L₁' : C₀ ⥤ C₁} {R₁ : C₁ ⥤ C₀}
     {L₂ L₂' : C₁ ⥤ C₂} {R₂ : C₂ ⥤ C₁} {L₃ L₃' : C₀ ⥤ C₂} {R₃ : C₂ ⥤ C₀} (a₁ : L₁ ⊣ R₁)
     (a₂ : L₂ ⊣ R₂) (a₃ : L₃ ⊣ R₃) (a₁' : L₁' ⊣ R₁) (a₂' : L₂' ⊣ R₂) (a₃' : L₃' ⊣ R₃)
     (h₁ : L₁ = L₁') (h₂ : L₂ = L₂') (h₃ : L₃ = L₃')
@@ -51,7 +51,7 @@ theorem leftAdjointCompIso_hom_app_of_eq_ofNatIsoLeft_eqToIso {L₁ L₁' : C₀
         (leftAdjointCompIso a₁ a₂ a₃ e).hom.app X ≫
         eqToHom (congrArg (fun F => F.obj X) h₃) := by
   subst h₁ h₂ h₃ ha₁ ha₂ ha₃
-  rw [ofNatIsoLeft_eqToIso_rfl, ofNatIsoLeft_eqToIso_rfl, ofNatIsoLeft_eqToIso_rfl]
+  rw [Stacks.CategoryTheory.Adjunction.ofNatIsoLeft_eqToIso_rfl, Stacks.CategoryTheory.Adjunction.ofNatIsoLeft_eqToIso_rfl, Stacks.CategoryTheory.Adjunction.ofNatIsoLeft_eqToIso_rfl]
   simp
 
 end CategoryTheory.Adjunction
@@ -63,7 +63,7 @@ around the square.** If two isomorphisms `τ₁ : M_k ≅ M_f ⋙ M_i` and `τ�
 between functors equal to the left adjoints, have inverses the comparisons of left adjoints of
 the two triangles, then `τ₁⁻¹ ≫ τ₂` at an object is `Deformation.ToposThickening.cubeSideIso`,
 between the identifications of the objects. -/
-theorem inv_app_comp_hom_app_eq_cubeSideIso_hom_app {𝒱 𝒴 𝒯 𝒯' : Type*} [Category* 𝒱]
+theorem _root_.Stacks.Deformation.ToposThickening.inv_app_comp_hom_app_eq_cubeSideIso_hom_app {𝒱 𝒴 𝒯 𝒯' : Type*} [Category* 𝒱]
     [Category* 𝒴] [Category* 𝒯] [Category* 𝒯'] {Li : 𝒴 ⥤ 𝒱} {Ri : 𝒱 ⥤ 𝒴} (ai : Li ⊣ Ri)
     {Lf : 𝒯' ⥤ 𝒴} {Rf : 𝒴 ⥤ 𝒯'} (af : Lf ⊣ Rf) {Lt : 𝒯' ⥤ 𝒯} {Rt : 𝒯 ⥤ 𝒯'} (at' : Lt ⊣ Rt)
     {Lp : 𝒯 ⥤ 𝒱} {Rp : 𝒱 ⥤ 𝒯} (ap : Lp ⊣ Rp) {Lk : 𝒯' ⥤ 𝒱} {Rk : 𝒱 ⥤ 𝒯'} (ak : Lk ⊣ Rk)
@@ -80,14 +80,14 @@ theorem inv_app_comp_hom_app_eq_cubeSideIso_hom_app {𝒱 𝒴 𝒯 𝒯' : Type
         eqToHom (congrArg (fun F => F.obj N) hk)) :
     τ₁.inv.app N ≫ τ₂.hom.app N =
       eqToHom (congrArg (fun F => F.obj N) (congrArg₂ (· ⋙ ·) hf hi)).symm ≫
-        (cubeSideIso ap ai af at' ak a b).hom.app N ≫
+        (Stacks.Deformation.ToposThickening.cubeSideIso ap ai af at' ak a b).hom.app N ≫
         eqToHom (congrArg (fun F => F.obj N) (congrArg₂ (· ⋙ ·) ht hp)) := by
   subst hi hf ht hp hk
   simp only [eqToHom_refl, Category.id_comp, Category.comp_id] at h₁ h₂ ⊢
   have e := (Iso.inv_eq_inv (τ₂.app N)
     ((Adjunction.leftAdjointCompIso at' ap ak b).app N).symm).1 h₂
   simp only [Iso.app_hom, Iso.symm_hom, Iso.app_inv] at e
-  simp only [cubeSideIso, Iso.trans_hom, Iso.symm_hom, NatTrans.comp_app, h₁, e]
+  simp only [Stacks.Deformation.ToposThickening.cubeSideIso, Iso.trans_hom, Iso.symm_hom, NatTrans.comp_app, h₁, e]
 
 end Deformation.ToposThickening
 
@@ -126,80 +126,80 @@ universe u
 
 namespace AlgebraicGeometry.Space
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : Stacks.AlgebraicGeometry.BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
 
-variable {X Y Z : AlgebraicSpaces B S hS}
+variable {X Y Z : Stacks.AlgebraicGeometry.AlgebraicSpaces B S hS}
 
 /-- The pullback of modules along the morphism of small étale ringed topoi of a morphism of
 algebraic spaces is the inverse image of modules of Stacks 03LU. -/
-theorem pullbackModules_toModulesHom_eq_modulePullback (f : X ⟶ Y) :
-    (smallEtaleRingedToposHom B S hS f).toModulesHom.pullbackModules = modulePullback B S hS f :=
+theorem _root_.Stacks.AlgebraicGeometry.Space.pullbackModules_toModulesHom_eq_modulePullback (f : X ⟶ Y) :
+    (Stacks.AlgebraicGeometry.Space.smallEtaleRingedToposHom B S hS f).toModulesHom.pullbackModules = Stacks.AlgebraicGeometry.Space.modulePullback B S hS f :=
   congrArg (fun ψ : Stacks.Sheaves.RingedToposModules.RingedToposHom
-    (smallEtaleRingedTopos B S hS X) (smallEtaleRingedTopos B S hS Y) ↦ ψ.pullbackModules)
-      (smallEtaleRingedToposHom B S hS f).toModulesHom_eq_toRingedToposModulesHom
+    (Stacks.AlgebraicGeometry.Space.smallEtaleRingedTopos B S hS X) (Stacks.AlgebraicGeometry.Space.smallEtaleRingedTopos B S hS Y) ↦ ψ.pullbackModules)
+      (Stacks.AlgebraicGeometry.Space.smallEtaleRingedToposHom B S hS f).toModulesHom_eq_toRingedToposModulesHom
 
 /-- The adjunction of the morphism of small étale ringed topoi through the four-field reading
 `AlgebraicGeometry.RingedToposHom.toRingedToposModulesHom` is the one through
 `AlgebraicGeometry.RingedToposHom.toModulesHom`, with its left adjoint retyped along the equality
 of the two pullbacks. -/
-theorem etaleModuleAdjunction_eq_spaceModuleAdj_ofNatIsoLeft (f : X ⟶ Y) :
-    etaleModuleAdjunction f = (spaceModuleAdj f).ofNatIsoLeft
-      (eqToIso (pullbackModules_toModulesHom_eq_modulePullback f)) :=
+theorem _root_.Stacks.AlgebraicGeometry.Space.etaleModuleAdjunction_eq_spaceModuleAdj_ofNatIsoLeft (f : X ⟶ Y) :
+    Stacks.AlgebraicGeometry.Space.etaleModuleAdjunction f = (Stacks.AlgebraicGeometry.Space.spaceModuleAdj f).ofNatIsoLeft
+      (eqToIso (Stacks.AlgebraicGeometry.Space.pullbackModules_toModulesHom_eq_modulePullback f)) :=
   Stacks.Sheaves.RingedToposModules.pullbackAdjPushforwardModules_ofNatIsoRight_eq_ofNatIsoLeft
-    (smallEtaleRingedToposHom B S hS f).toModulesHom_eq_toRingedToposModulesHom _ _
-    (RingedToposHom.eqToIso_trans_pushforwardModulesIso (smallEtaleRingedToposHom B S hS f))
+    (Stacks.AlgebraicGeometry.Space.smallEtaleRingedToposHom B S hS f).toModulesHom_eq_toRingedToposModulesHom _ _
+    (Stacks.AlgebraicGeometry.RingedToposHom.eqToIso_trans_pushforwardModulesIso (Stacks.AlgebraicGeometry.Space.smallEtaleRingedToposHom B S hS f))
 
 /-- **The comparison `g^* ⋙ f^* ≅ (f ≫ g)^*` of Stacks 03LU in the two spellings**, at an
 object: it is the comparison of left adjoints of the adjunctions
 `AlgebraicGeometry.Space.spaceModuleAdj`, between the identifications of the two spellings of
 the iterated inverse images. -/
-theorem modulePullbackCompIso_hom_app_eq_leftAdjointCompIso_hom_app (f : X ⟶ Y) (g : Y ⟶ Z)
-    (N : Modules.{u, u} B S hS Z.obj Z.property) :
-    (modulePullbackCompIso B S hS f g).hom.app N =
+theorem _root_.Stacks.AlgebraicGeometry.Space.modulePullbackCompIso_hom_app_eq_leftAdjointCompIso_hom_app (f : X ⟶ Y) (g : Y ⟶ Z)
+    (N : Stacks.AlgebraicGeometry.Space.Modules.{u, u} B S hS Z.obj Z.property) :
+    (Stacks.AlgebraicGeometry.Space.modulePullbackCompIso B S hS f g).hom.app N =
       eqToHom (congrArg (fun F => F.obj N)
-          (congrArg₂ (· ⋙ ·) (pullbackModules_toModulesHom_eq_modulePullback g)
-            (pullbackModules_toModulesHom_eq_modulePullback f))).symm ≫
-        (Adjunction.leftAdjointCompIso (spaceModuleAdj g) (spaceModuleAdj f)
-          (spaceModuleAdj (f ≫ g)) (modulePushforwardCompIso' B S hS f g)).hom.app N ≫
+          (congrArg₂ (· ⋙ ·) (Stacks.AlgebraicGeometry.Space.pullbackModules_toModulesHom_eq_modulePullback g)
+            (Stacks.AlgebraicGeometry.Space.pullbackModules_toModulesHom_eq_modulePullback f))).symm ≫
+        (Adjunction.leftAdjointCompIso (Stacks.AlgebraicGeometry.Space.spaceModuleAdj g) (Stacks.AlgebraicGeometry.Space.spaceModuleAdj f)
+          (Stacks.AlgebraicGeometry.Space.spaceModuleAdj (f ≫ g)) (Stacks.AlgebraicGeometry.Space.modulePushforwardCompIso' B S hS f g)).hom.app N ≫
         eqToHom (congrArg (fun F => F.obj N)
-          (pullbackModules_toModulesHom_eq_modulePullback (f ≫ g))) := by
-  rw [← pushforwardModulesCompAt_eq_modulePushforwardCompIso']
+          (Stacks.AlgebraicGeometry.Space.pullbackModules_toModulesHom_eq_modulePullback (f ≫ g))) := by
+  rw [← Stacks.AlgebraicGeometry.Space.pushforwardModulesCompAt_eq_modulePushforwardCompIso']
   exact (congrArg (fun i => i.hom.app N)
-    (modulePullbackCompIso_eq_leftAdjointCompIso_etale f g)).trans
-    (Adjunction.leftAdjointCompIso_hom_app_of_eq_ofNatIsoLeft_eqToIso _ _ _ _ _ _
-      (pullbackModules_toModulesHom_eq_modulePullback g)
-      (pullbackModules_toModulesHom_eq_modulePullback f)
-      (pullbackModules_toModulesHom_eq_modulePullback (f ≫ g))
-      (etaleModuleAdjunction_eq_spaceModuleAdj_ofNatIsoLeft g)
-      (etaleModuleAdjunction_eq_spaceModuleAdj_ofNatIsoLeft f)
-      (etaleModuleAdjunction_eq_spaceModuleAdj_ofNatIsoLeft (f ≫ g)) _ N)
+    (Stacks.AlgebraicGeometry.Space.modulePullbackCompIso_eq_leftAdjointCompIso_etale f g)).trans
+    (Stacks.CategoryTheory.Adjunction.leftAdjointCompIso_hom_app_of_eq_ofNatIsoLeft_eqToIso _ _ _ _ _ _
+      (Stacks.AlgebraicGeometry.Space.pullbackModules_toModulesHom_eq_modulePullback g)
+      (Stacks.AlgebraicGeometry.Space.pullbackModules_toModulesHom_eq_modulePullback f)
+      (Stacks.AlgebraicGeometry.Space.pullbackModules_toModulesHom_eq_modulePullback (f ≫ g))
+      (Stacks.AlgebraicGeometry.Space.etaleModuleAdjunction_eq_spaceModuleAdj_ofNatIsoLeft g)
+      (Stacks.AlgebraicGeometry.Space.etaleModuleAdjunction_eq_spaceModuleAdj_ofNatIsoLeft f)
+      (Stacks.AlgebraicGeometry.Space.etaleModuleAdjunction_eq_spaceModuleAdj_ofNatIsoLeft (f ≫ g)) _ N)
 
 /-- **The comparison `k^* ≅ g^* ⋙ f^*` of Stacks 03LU for `f ≫ g = k` in the two spellings**, at an
 object. -/
-theorem modulePullbackTriangle_inv_app_eq_leftAdjointCompIso_hom_app (f : X ⟶ Y) (g : Y ⟶ Z)
-    (k : X ⟶ Z) (hk : f ≫ g = k) (N : Modules.{u, u} B S hS Z.obj Z.property) :
-    (modulePullbackTriangle B S hS hk).inv.app N =
+theorem _root_.Stacks.AlgebraicGeometry.Space.modulePullbackTriangle_inv_app_eq_leftAdjointCompIso_hom_app (f : X ⟶ Y) (g : Y ⟶ Z)
+    (k : X ⟶ Z) (hk : f ≫ g = k) (N : Stacks.AlgebraicGeometry.Space.Modules.{u, u} B S hS Z.obj Z.property) :
+    (Stacks.AlgebraicGeometry.Space.modulePullbackTriangle B S hS hk).inv.app N =
       eqToHom (congrArg (fun F => F.obj N)
-          (congrArg₂ (· ⋙ ·) (pullbackModules_toModulesHom_eq_modulePullback g)
-            (pullbackModules_toModulesHom_eq_modulePullback f))).symm ≫
-        (Adjunction.leftAdjointCompIso (spaceModuleAdj g) (spaceModuleAdj f)
-          (spaceModuleAdj k) (modulePushforwardCompIsoOfEq f g k hk)).hom.app N ≫
+          (congrArg₂ (· ⋙ ·) (Stacks.AlgebraicGeometry.Space.pullbackModules_toModulesHom_eq_modulePullback g)
+            (Stacks.AlgebraicGeometry.Space.pullbackModules_toModulesHom_eq_modulePullback f))).symm ≫
+        (Adjunction.leftAdjointCompIso (Stacks.AlgebraicGeometry.Space.spaceModuleAdj g) (Stacks.AlgebraicGeometry.Space.spaceModuleAdj f)
+          (Stacks.AlgebraicGeometry.Space.spaceModuleAdj k) (Stacks.AlgebraicGeometry.Space.modulePushforwardCompIsoOfEq f g k hk)).hom.app N ≫
         eqToHom (congrArg (fun F => F.obj N)
-          (pullbackModules_toModulesHom_eq_modulePullback k)) := by
+          (Stacks.AlgebraicGeometry.Space.pullbackModules_toModulesHom_eq_modulePullback k)) := by
   subst hk
   have hc :
-      modulePushforwardCompIsoOfEq f g (f ≫ g) rfl = modulePushforwardCompIso' B S hS f g := by
-    simp [modulePushforwardCompIsoOfEq]
-  rw [modulePullbackTriangle_rfl, Iso.symm_inv, hc]
-  exact modulePullbackCompIso_hom_app_eq_leftAdjointCompIso_hom_app f g N
+      Stacks.AlgebraicGeometry.Space.modulePushforwardCompIsoOfEq f g (f ≫ g) rfl = Stacks.AlgebraicGeometry.Space.modulePushforwardCompIso' B S hS f g := by
+    simp [Stacks.AlgebraicGeometry.Space.modulePushforwardCompIsoOfEq]
+  rw [Stacks.AlgebraicGeometry.Space.modulePullbackTriangle_rfl, Iso.symm_inv, hc]
+  exact Stacks.AlgebraicGeometry.Space.modulePullbackCompIso_hom_app_eq_leftAdjointCompIso_hom_app f g N
 
 /-- `AlgebraicGeometry.Space.modulePullbackSquare` at an object, as the composite of its two
 triangles. -/
-theorem modulePullbackSquare_hom_app_eq_comp {V W T T' : AlgebraicSpaces B S hS}
+theorem _root_.Stacks.AlgebraicGeometry.Space.modulePullbackSquare_hom_app_eq_comp {V W T T' : Stacks.AlgebraicGeometry.AlgebraicSpaces B S hS}
     {p : V ⟶ T} {i : V ⟶ W} {f : W ⟶ T'} {t : T ⟶ T'} {kk : V ⟶ T'} (hf : i ≫ f = kk)
-    (ht : p ≫ t = kk) (N : Modules.{u, u} B S hS T'.obj T'.property) :
-    (modulePullbackSquare B S hS hf ht).hom.app N =
-      (modulePullbackTriangle B S hS hf).inv.app N ≫ (modulePullbackTriangle B S hS ht).hom.app N :=
+    (ht : p ≫ t = kk) (N : Stacks.AlgebraicGeometry.Space.Modules.{u, u} B S hS T'.obj T'.property) :
+    (Stacks.AlgebraicGeometry.Space.modulePullbackSquare B S hS hf ht).hom.app N =
+      (Stacks.AlgebraicGeometry.Space.modulePullbackTriangle B S hS hf).inv.app N ≫ (Stacks.AlgebraicGeometry.Space.modulePullbackTriangle B S hS ht).hom.app N :=
   rfl
 
 /-- **The comparison of iterated inverse images around a commuting square `i ≫ f = k = p ≫ t`
@@ -207,32 +207,32 @@ in the two spellings**: `AlgebraicGeometry.Space.modulePullbackSquare` is
 `Deformation.ToposThickening.cubeSideIso` of the adjunctions
 `AlgebraicGeometry.Space.spaceModuleAdj` (the body of `AlgebraicGeometry.Space.spaceCubeSideIso`)
 between the identifications of the two spellings of the iterated inverse images. -/
-theorem modulePullbackSquare_hom_app_eq_cubeSideIso_hom_app {V W T T' : AlgebraicSpaces B S hS}
+theorem _root_.Stacks.AlgebraicGeometry.Space.modulePullbackSquare_hom_app_eq_cubeSideIso_hom_app {V W T T' : Stacks.AlgebraicGeometry.AlgebraicSpaces B S hS}
     (p : V ⟶ T) (i : V ⟶ W) (f : W ⟶ T') (t : T ⟶ T') (kk : V ⟶ T') (hf : i ≫ f = kk)
-    (ht : p ≫ t = kk) (N : Modules.{u, u} B S hS T'.obj T'.property) :
-    (modulePullbackSquare B S hS hf ht).hom.app N =
+    (ht : p ≫ t = kk) (N : Stacks.AlgebraicGeometry.Space.Modules.{u, u} B S hS T'.obj T'.property) :
+    (Stacks.AlgebraicGeometry.Space.modulePullbackSquare B S hS hf ht).hom.app N =
       eqToHom (congrArg (fun F => F.obj N)
-          (congrArg₂ (· ⋙ ·) (pullbackModules_toModulesHom_eq_modulePullback f)
-            (pullbackModules_toModulesHom_eq_modulePullback i))).symm ≫
-        (Deformation.ToposThickening.cubeSideIso (spaceModuleAdj p) (spaceModuleAdj i)
-          (spaceModuleAdj f) (spaceModuleAdj t) (spaceModuleAdj kk)
-          (modulePushforwardCompIsoOfEq i f kk hf)
-          (modulePushforwardCompIsoOfEq p t kk ht)).hom.app N ≫
+          (congrArg₂ (· ⋙ ·) (Stacks.AlgebraicGeometry.Space.pullbackModules_toModulesHom_eq_modulePullback f)
+            (Stacks.AlgebraicGeometry.Space.pullbackModules_toModulesHom_eq_modulePullback i))).symm ≫
+        (Stacks.Deformation.ToposThickening.cubeSideIso (Stacks.AlgebraicGeometry.Space.spaceModuleAdj p) (Stacks.AlgebraicGeometry.Space.spaceModuleAdj i)
+          (Stacks.AlgebraicGeometry.Space.spaceModuleAdj f) (Stacks.AlgebraicGeometry.Space.spaceModuleAdj t) (Stacks.AlgebraicGeometry.Space.spaceModuleAdj kk)
+          (Stacks.AlgebraicGeometry.Space.modulePushforwardCompIsoOfEq i f kk hf)
+          (Stacks.AlgebraicGeometry.Space.modulePushforwardCompIsoOfEq p t kk ht)).hom.app N ≫
         eqToHom (congrArg (fun F => F.obj N)
-          (congrArg₂ (· ⋙ ·) (pullbackModules_toModulesHom_eq_modulePullback t)
-            (pullbackModules_toModulesHom_eq_modulePullback p))) := by
-  have k₁ := modulePullbackTriangle_inv_app_eq_leftAdjointCompIso_hom_app i f kk hf N
-  have k₂ := modulePullbackTriangle_inv_app_eq_leftAdjointCompIso_hom_app p t kk ht N
-  have k := Deformation.ToposThickening.inv_app_comp_hom_app_eq_cubeSideIso_hom_app
-    (spaceModuleAdj i) (spaceModuleAdj f) (spaceModuleAdj t) (spaceModuleAdj p) (spaceModuleAdj kk)
-    (modulePushforwardCompIsoOfEq i f kk hf) (modulePushforwardCompIsoOfEq p t kk ht)
-    (pullbackModules_toModulesHom_eq_modulePullback i)
-    (pullbackModules_toModulesHom_eq_modulePullback f)
-    (pullbackModules_toModulesHom_eq_modulePullback t)
-    (pullbackModules_toModulesHom_eq_modulePullback p)
-    (pullbackModules_toModulesHom_eq_modulePullback kk)
-    (modulePullbackTriangle B S hS hf) (modulePullbackTriangle B S hS ht) N k₁ k₂
-  rw [modulePullbackSquare_hom_app_eq_comp]
+          (congrArg₂ (· ⋙ ·) (Stacks.AlgebraicGeometry.Space.pullbackModules_toModulesHom_eq_modulePullback t)
+            (Stacks.AlgebraicGeometry.Space.pullbackModules_toModulesHom_eq_modulePullback p))) := by
+  have k₁ := Stacks.AlgebraicGeometry.Space.modulePullbackTriangle_inv_app_eq_leftAdjointCompIso_hom_app i f kk hf N
+  have k₂ := Stacks.AlgebraicGeometry.Space.modulePullbackTriangle_inv_app_eq_leftAdjointCompIso_hom_app p t kk ht N
+  have k := Stacks.Deformation.ToposThickening.inv_app_comp_hom_app_eq_cubeSideIso_hom_app
+    (Stacks.AlgebraicGeometry.Space.spaceModuleAdj i) (Stacks.AlgebraicGeometry.Space.spaceModuleAdj f) (Stacks.AlgebraicGeometry.Space.spaceModuleAdj t) (Stacks.AlgebraicGeometry.Space.spaceModuleAdj p) (Stacks.AlgebraicGeometry.Space.spaceModuleAdj kk)
+    (Stacks.AlgebraicGeometry.Space.modulePushforwardCompIsoOfEq i f kk hf) (Stacks.AlgebraicGeometry.Space.modulePushforwardCompIsoOfEq p t kk ht)
+    (Stacks.AlgebraicGeometry.Space.pullbackModules_toModulesHom_eq_modulePullback i)
+    (Stacks.AlgebraicGeometry.Space.pullbackModules_toModulesHom_eq_modulePullback f)
+    (Stacks.AlgebraicGeometry.Space.pullbackModules_toModulesHom_eq_modulePullback t)
+    (Stacks.AlgebraicGeometry.Space.pullbackModules_toModulesHom_eq_modulePullback p)
+    (Stacks.AlgebraicGeometry.Space.pullbackModules_toModulesHom_eq_modulePullback kk)
+    (Stacks.AlgebraicGeometry.Space.modulePullbackTriangle B S hS hf) (Stacks.AlgebraicGeometry.Space.modulePullbackTriangle B S hS ht) N k₁ k₂
+  rw [Stacks.AlgebraicGeometry.Space.modulePullbackSquare_hom_app_eq_comp]
   exact k
 
 end AlgebraicGeometry.Space

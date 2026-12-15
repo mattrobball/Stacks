@@ -99,13 +99,14 @@ inclusions, which are flat open immersions.
 * [Stacks Project, Tag 01BQ](https://stacks.math.columbia.edu/tag/01BQ)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
-open AlgebraicGeometry
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
+open _root_.AlgebraicGeometry
 open AlgebraicGeometry.ElementaryEtaleFlatness
-open scoped AlgebraicGeometry
-open scoped TensorProduct
+open scoped _root_.AlgebraicGeometry
+open scoped _root_.TensorProduct
 
 universe u
 
@@ -250,7 +251,7 @@ an affine scheme `Y` over `Spec R` has free sections over `R`, then its further 
 base change of `Y` along `Spec S ⟶ Spec R` has free sections over `S`. -/
 private lemma free_sections_pullback_base_change (R S : CommRingCat.{u}) (φ : R ⟶ S)
     {X Y : Scheme.{u}} [IsAffine Y] (q : Y ⟶ Spec R) (g₀ : Y ⟶ X) (F : X.Modules)
-    [F.IsQuasicoherent] (g : pullback q (Spec.map φ) ⟶ X)
+    [F.IsQuasicoherent] (g : Limits.pullback q (Spec.map φ) ⟶ X)
     (hg : pullback.fst q (Spec.map φ) ≫ g₀ = g)
     (hfree :
       letI : Module R Γ((Scheme.Modules.pullback g₀).obj F, ⊤) :=
@@ -291,7 +292,7 @@ private lemma local_chart_at_fiber_point {X S : Scheme.{u}} (f : X ⟶ S)
     (hflat : ∀ y : f.fiber s, IsFlatOverAt f.toLRSHom.toShHom F (f.fiberι s y)) :
     ∃ (U : EtaleNeighborhood S s) (_ : U.IsElementary)
       (Y : Scheme.{u}) (y : Y)
-      (p : Y ⟶ pullback f (U.scheme.fromSpecStalk U.point ≫ U.toBase))
+      (p : Y ⟶ Limits.pullback f (U.scheme.fromSpecStalk U.point ≫ U.toBase))
       (_ : Etale p) (_ : IsAffine Y)
       (_ : (p ≫ pullback.fst f
         (U.scheme.fromSpecStalk U.point ≫ U.toBase)) y = f.fiberι s x)
@@ -422,13 +423,13 @@ theorem neighborhood_base_residueFieldMap_isIso {S : Scheme.{u}} {s : S}
 
 /-- The morphism of fibres induced by a chart over the base change. -/
 private def chartFiberMap {X S T Y : Scheme.{u}}
-    (f : X ⟶ S) (a : T ⟶ S) (p : Y ⟶ pullback f a) (t : T) :
+    (f : X ⟶ S) (a : T ⟶ S) (p : Y ⟶ Limits.pullback f a) (t : T) :
     (p ≫ pullback.snd f a).fiber t ⟶ (pullback.snd f a).fiber t :=
   pullback.map _ _ _ _ p (𝟙 _) (𝟙 _) (by simp) (by simp)
 
 /-- The map of base changes along `r` induced by an étale chart `p` is étale. -/
 private lemma etale_pullback_map_chart {X S T T' Y : Scheme.{u}}
-    (f : X ⟶ S) (a : T ⟶ S) (r : T' ⟶ T) (p : Y ⟶ pullback f a) (q : Y ⟶ T)
+    (f : X ⟶ S) (a : T ⟶ S) (r : T' ⟶ T) (p : Y ⟶ Limits.pullback f a) (q : Y ⟶ T)
     (hq : p ≫ pullback.snd f a = q) [Etale p] :
     Etale (pullback.map q r (pullback.snd f a) r p (𝟙 _) (𝟙 _) (by simp [hq]) (by simp)) := by
   apply MorphismProperty.pullbackMap (P := @Etale)
@@ -439,13 +440,13 @@ private lemma etale_pullback_map_chart {X S T T' Y : Scheme.{u}}
 
 /-- The morphism of fibres induced by an étale chart is étale. -/
 private lemma chartFiberMap_etale {X S T Y : Scheme.{u}}
-    (f : X ⟶ S) (a : T ⟶ S) (p : Y ⟶ pullback f a) (t : T)
+    (f : X ⟶ S) (a : T ⟶ S) (p : Y ⟶ Limits.pullback f a) (t : T)
     [Etale p] : Etale (chartFiberMap f a p t) :=
   etale_pullback_map_chart f a _ p _ rfl
 
 /-- The morphism of fibres induced by a chart is compatible with the inclusions of the fibres. -/
 private lemma chartFiberMap_fiberι {X S T Y : Scheme.{u}}
-    (f : X ⟶ S) (a : T ⟶ S) (p : Y ⟶ pullback f a) (t : T) :
+    (f : X ⟶ S) (a : T ⟶ S) (p : Y ⟶ Limits.pullback f a) (t : T) :
     chartFiberMap f a p t ≫ (pullback.snd f a).fiberι t =
       (p ≫ pullback.snd f a).fiberι t ≫ p := by
   simp only [chartFiberMap, pullback.map, Category.comp_id, Scheme.Hom.fiberι]
@@ -453,7 +454,7 @@ private lemma chartFiberMap_fiberι {X S T Y : Scheme.{u}}
 
 /-- The image in the fibre of the original morphism of the fibre of an étale chart is open. -/
 private lemma isOpen_range_chartFiberMap {X S T Y : Scheme.{u}}
-    (f : X ⟶ S) (a : T ⟶ S) (p : Y ⟶ pullback f a) (t : T)
+    (f : X ⟶ S) (a : T ⟶ S) (p : Y ⟶ Limits.pullback f a) (t : T)
     [Etale p] [IsIso (a.residueFieldMap t)] :
     IsOpen (Set.range (chartFiberMap f a p t ≫ baseChangeFiberMap f a t)) := by
   have : Etale (chartFiberMap f a p t) := chartFiberMap_etale f a p t
@@ -464,7 +465,7 @@ private lemma isOpen_range_chartFiberMap {X S T Y : Scheme.{u}}
 
 /-- The set of points of the fibre `X_{a t}` hit by an étale chart over `t` is open. -/
 private lemma isOpen_chart_closedFiber_image {X S T Y : Scheme.{u}}
-    (f : X ⟶ S) (a : T ⟶ S) (p : Y ⟶ pullback f a) (t : T)
+    (f : X ⟶ S) (a : T ⟶ S) (p : Y ⟶ Limits.pullback f a) (t : T)
     [Etale p] [IsIso (a.residueFieldMap t)] :
     IsOpen {x : f.fiber (a t) |
       ∃ y : Y, (p ≫ pullback.snd f a) y = t ∧
@@ -501,7 +502,7 @@ private lemma isOpen_chart_closedFiber_image {X S T Y : Scheme.{u}}
 `Spec 𝒪_{S', s'}` is open, for `(S', s')` an elementary étale neighbourhood of `(S, s)`. -/
 private lemma isOpen_local_chart_fiber_image {X S Y : Scheme.{u}}
     (f : X ⟶ S) (s : S) (U : EtaleNeighborhood S s) [U.IsElementary]
-    (p : Y ⟶ pullback f (U.scheme.fromSpecStalk U.point ≫ U.toBase)) [Etale p] :
+    (p : Y ⟶ Limits.pullback f (U.scheme.fromSpecStalk U.point ≫ U.toBase)) [Etale p] :
     IsOpen {x : f.fiber s |
       ∃ y : Y, (p ≫ pullback.snd f (U.scheme.fromSpecStalk U.point ≫ U.toBase)) y =
           IsLocalRing.closedPoint (U.scheme.presheaf.stalk U.point) ∧
@@ -527,8 +528,8 @@ private lemma image_closed_fiber_subset {X S T Y : Scheme.{u}}
 
 /-- The base change of a chart over the base change of its base. -/
 private def baseChangeChartMap {X S T T' Y : Scheme.{u}}
-    (f : X ⟶ S) (a : T ⟶ S) (r : T' ⟶ T) (p : Y ⟶ pullback f a) :
-    pullback (p ≫ pullback.snd f a) r ⟶ pullback f (r ≫ a) :=
+    (f : X ⟶ S) (a : T ⟶ S) (r : T' ⟶ T) (p : Y ⟶ Limits.pullback f a) :
+    Limits.pullback (p ≫ pullback.snd f a) r ⟶ Limits.pullback f (r ≫ a) :=
   pullback.lift
     (pullback.fst (p ≫ pullback.snd f a) r ≫ p ≫ pullback.fst f a)
     (pullback.snd (p ≫ pullback.snd f a) r)
@@ -545,10 +546,10 @@ private def baseChangeChartMap {X S T T' Y : Scheme.{u}}
 
 /-- The base change of an étale chart is étale. -/
 private lemma baseChangeChartMap_etale {X S T T' Y : Scheme.{u}}
-    (f : X ⟶ S) (a : T ⟶ S) (r : T' ⟶ T) (p : Y ⟶ pullback f a) [Etale p] :
+    (f : X ⟶ S) (a : T ⟶ S) (r : T' ⟶ T) (p : Y ⟶ Limits.pullback f a) [Etale p] :
     Etale (baseChangeChartMap f a r p) := by
   let q : Y ⟶ T := p ≫ pullback.snd f a
-  let b : pullback q r ⟶ pullback (pullback.snd f a) r :=
+  let b : Limits.pullback q r ⟶ Limits.pullback (pullback.snd f a) r :=
     pullback.map q r (pullback.snd f a) r p (𝟙 _) (𝟙 _) (by simp [q]) (by simp)
   have hb : Etale b := etale_pullback_map_chart f a r p q rfl
   have he : baseChangeChartMap f a r p = b ≫ (pullbackLeftPullbackSndIso f a r).hom := by
@@ -562,7 +563,7 @@ private lemma baseChangeChartMap_etale {X S T T' Y : Scheme.{u}}
 
 /-- A morphism out of a coproduct is étale when each of its components is. -/
 private lemma etale_sigma_desc {ι : Type u} (X : Scheme.{u})
-    (Y : ι → Scheme.{u}) (f : ∀ i, Y i ⟶ X) [∀ i, Etale (f i)] : Etale (Sigma.desc f) := by
+    (Y : ι → Scheme.{u}) (f : ∀ i, Y i ⟶ X) [∀ i, Etale (f i)] : Etale (Limits.Sigma.desc f) := by
   let : HasRingHomProperty @Etale RingHom.Etale := inferInstance
   let : IsZariskiLocalAtSource @Etale :=
     HasRingHomProperty.instIsZariskiLocalAtSource (P := @Etale) (Q := RingHom.Etale)
@@ -573,7 +574,7 @@ is. -/
 private lemma locallyOfFinitePresentation_sigma_desc {ι : Type u} {X : Scheme.{u}}
     {Y : ι → Scheme.{u}} (f : ∀ i, Y i ⟶ X)
     [∀ i, LocallyOfFinitePresentation (f i)] :
-    LocallyOfFinitePresentation (Sigma.desc f) := by
+    LocallyOfFinitePresentation (Limits.Sigma.desc f) := by
   let : HasRingHomProperty @LocallyOfFinitePresentation RingHom.FinitePresentation :=
     inferInstance
   let : IsZariskiLocalAtSource @LocallyOfFinitePresentation :=
@@ -587,19 +588,19 @@ soon as it is locally of finite presentation. -/
 private lemma finitePresentation_sigma_desc {ι : Type u} {T : Scheme.{u}} [IsAffine T]
     (Z : ι → Scheme.{u}) [∀ i, IsAffine (Z i)] [Finite ι] (qChart : ∀ i, Z i ⟶ T)
     (hq : ∀ i, LocallyOfFinitePresentation (qChart i)) :
-    FinitePresentation (Sigma.desc qChart) := by
+    FinitePresentation (Limits.Sigma.desc qChart) := by
   have : IsAffine (∐ Z) := inferInstance
   have (i : ι) : LocallyOfFinitePresentation (qChart i) := hq i
-  have hlfp : LocallyOfFinitePresentation (Sigma.desc qChart) :=
+  have hlfp : LocallyOfFinitePresentation (Limits.Sigma.desc qChart) :=
     locallyOfFinitePresentation_sigma_desc qChart
-  let : IsAffineHom (Sigma.desc qChart) := inferInstance
+  let : IsAffineHom (Limits.Sigma.desc qChart) := inferInstance
   exact FinitePresentation.mk hlfp inferInstance inferInstance
 
 /-- The componentwise restriction map on global sections of a pullback is additive. -/
 private lemma componentSectionMap_add {ι : Type u} (Y : ι → Scheme.{u})
     {X : Scheme.{u}} (g₀ : ∀ i, Y i ⟶ X) (F : X.Modules) (i : ι)
-    (x y : Γ((Scheme.Modules.pullback (Sigma.desc g₀)).obj F, ⊤)) :
-    let M := (Scheme.Modules.pullback (Sigma.desc g₀)).obj F
+    (x y : Γ((Scheme.Modules.pullback (Limits.Sigma.desc g₀)).obj F, ⊤)) :
+    let M := (Scheme.Modules.pullback (Limits.Sigma.desc g₀)).obj F
     let q (z : Γ(M, ⊤)) :=
       (componentSectionIso Y g₀ F i).hom
         (M.presheaf.map (homOfLE (le_top : Sigma.ι Y i ''ᵁ ⊤ ≤ ⊤)).op z)
@@ -631,14 +632,14 @@ private lemma free_globalSections_sigma {ι : Type u} [Finite ι] {X : Scheme.{u
       letI : Module R Γ((Scheme.Modules.pullback (gChart i)).obj F, ⊤) :=
         Module.compHom _ ((Scheme.ΓSpecIso R).inv ≫ (b i).appTop).hom
       Module.Free R Γ((Scheme.Modules.pullback (gChart i)).obj F, ⊤)) :
-    letI : Module R Γ((Scheme.Modules.pullback (Sigma.desc gChart)).obj F, ⊤) :=
+    letI : Module R Γ((Scheme.Modules.pullback (Limits.Sigma.desc gChart)).obj F, ⊤) :=
       Module.compHom _ ((Scheme.ΓSpecIso R).inv ≫ c.appTop).hom
-    Module.Free R Γ((Scheme.Modules.pullback (Sigma.desc gChart)).obj F, ⊤) := by
+    Module.Free R Γ((Scheme.Modules.pullback (Limits.Sigma.desc gChart)).obj F, ⊤) := by
   let B (i : ι) := Γ((Scheme.Modules.pullback (gChart i)).obj F, ⊤)
   let (i : ι) : Module R (B i) :=
     Module.compHom _ ((Scheme.ΓSpecIso R).inv ≫ (b i).appTop).hom
   have (i : ι) : Module.Free R (B i) := hfree i
-  let M := (Scheme.Modules.pullback (Sigma.desc gChart)).obj F
+  let M := (Scheme.Modules.pullback (Limits.Sigma.desc gChart)).obj F
   let : Module R Γ(M, ⊤) := Module.compHom _ ((Scheme.ΓSpecIso R).inv ≫ c.appTop).hom
   let qSection : Γ(M, ⊤) → (∀ i, B i) := fun x i =>
     (componentSectionIso Z gChart F i).hom
@@ -664,10 +665,10 @@ inclusions, which are flat open immersions. -/
 private lemma isFinitePresentation_sigma {ι : Type u} {X : Scheme.{u}}
     (Z : ι → Scheme.{u}) (gChart : ∀ i, Z i ⟶ X) (F : X.Modules) [F.IsQuasicoherent]
     (hcomp : ∀ i, ((Scheme.Modules.pullback (gChart i)).obj F).IsFinitePresentation) :
-    ((Scheme.Modules.pullback (Sigma.desc gChart)).obj F).IsFinitePresentation := by
+    ((Scheme.Modules.pullback (Limits.Sigma.desc gChart)).obj F).IsFinitePresentation := by
   classical
-  let M := (Scheme.Modules.pullback (Sigma.desc gChart)).obj F
-  have : M.IsQuasicoherent := pullback_isQuasicoherent' (Sigma.desc gChart) F
+  let M := (Scheme.Modules.pullback (Limits.Sigma.desc gChart)).obj F
+  have : M.IsQuasicoherent := pullback_isQuasicoherent' (Limits.Sigma.desc gChart) F
   let O : ι → (∐ Z).Opens := fun i => Sigma.ι Z i ''ᵁ ⊤
   have hO : ⨆ i, O i = ⊤ := by
     simp only [O, Scheme.Hom.image_top_eq_opensRange]
@@ -715,7 +716,7 @@ private lemma exists_free_sections_of_charts {X S : Scheme.{u}} (f : X ⟶ S) [Q
     (F : X.Modules) [F.IsQuasicoherent] (s : S)
     (U : f.fiber s → EtaleNeighborhood S s) (hU : ∀ x, (U x).IsElementary)
     (Y : f.fiber s → Scheme.{u}) (y : ∀ x, Y x)
-    (p : ∀ x, Y x ⟶ pullback f ((U x).scheme.fromSpecStalk (U x).point ≫ (U x).toBase))
+    (p : ∀ x, Y x ⟶ Limits.pullback f ((U x).scheme.fromSpecStalk (U x).point ≫ (U x).toBase))
     (hp : ∀ x, Etale (p x)) (hAff : ∀ x, IsAffine (Y x))
     (hx : ∀ x, (p x ≫ pullback.fst f
       ((U x).scheme.fromSpecStalk (U x).point ≫ (U x).toBase)) (y x) = f.fiberι s x)
@@ -778,20 +779,20 @@ private lemma exists_free_sections_of_charts {X S : Scheme.{u}} (f : X ⟶ S) [Q
   have hr (i : ι) : r i ≫ aMap i = aV := neighborhoodStalkMap_over_base (h i)
   let q (i : ι) : Y i.val ⟶ Spec (.of ((U i.val).scheme.presheaf.stalk (U i.val).point)) :=
     p i.val ≫ pullback.snd f (aMap i)
-  let Z (i : ι) : Scheme.{u} := pullback (q i) (r i)
+  let Z (i : ι) : Scheme.{u} := Limits.pullback (q i) (r i)
   have (i : ι) : IsAffine (Y i.val) := hAff i.val
   have (i : ι) : Etale (p i.val) := hp i.val
   have (i : ι) : IsAffine (Z i) := by
     dsimp [Z]
     infer_instance
   have : IsAffine (∐ Z) := inferInstance
-  let pChart (i : ι) : Z i ⟶ pullback f aV :=
+  let pChart (i : ι) : Z i ⟶ Limits.pullback f aV :=
     baseChangeChartMap f (aMap i) (r i) (p i.val) ≫ (pullback.congrHom rfl (hr i)).hom
   have (i : ι) : Etale (pChart i) := by
     dsimp [pChart]
     exact MorphismProperty.comp_mem @Etale _ _
       (baseChangeChartMap_etale f (aMap i) (r i) (p i.val)) inferInstance
-  let P : (∐ Z) ⟶ pullback f aV := Sigma.desc pChart
+  let P : (∐ Z) ⟶ Limits.pullback f aV := Limits.Sigma.desc pChart
   have : Etale P := etale_sigma_desc _ Z pChart
   have hpChart_fst (i : ι) : pChart i ≫ pullback.fst f aV =
       pullback.fst (q i) (r i) ≫ p i.val ≫ pullback.fst f (aMap i) := by
@@ -805,12 +806,12 @@ private lemma exists_free_sections_of_charts {X S : Scheme.{u}} (f : X ⟶ S) [Q
   have hcomm : (P ≫ pullback.fst f aV) ≫ f = (P ≫ pullback.snd f aV) ≫ aV := by
     simp only [Category.assoc, pullback.condition]
   let gChart (i : ι) : Z i ⟶ X := pChart i ≫ pullback.fst f aV
-  have hdescG : Sigma.desc gChart = P ≫ pullback.fst f aV := by
+  have hdescG : Limits.Sigma.desc gChart = P ≫ pullback.fst f aV := by
     apply Sigma.hom_ext
     intro i
     simp [gChart, P, ← Category.assoc]
   let qChart (i : ι) : Z i ⟶ T := pullback.snd (q i) (r i)
-  have hdescQ : Sigma.desc qChart = P ≫ pullback.snd f aV := by
+  have hdescQ : Limits.Sigma.desc qChart = P ≫ pullback.snd f aV := by
     apply Sigma.hom_ext
     intro i
     simp [qChart, P, ← Category.assoc, hpChart_snd]
@@ -979,7 +980,7 @@ private lemma local_chart_at_fiber_point_of_locallyOfFiniteType {X S : Scheme.{u
     (hflat : ∀ y : f.fiber s, IsFlatOverAt f.toLRSHom.toShHom F (f.fiberι s y)) :
     ∃ (U : EtaleNeighborhood S s) (_ : U.IsElementary)
       (Y : Scheme.{u}) (y : Y)
-      (p : Y ⟶ pullback f (U.scheme.fromSpecStalk U.point ≫ U.toBase))
+      (p : Y ⟶ Limits.pullback f (U.scheme.fromSpecStalk U.point ≫ U.toBase))
       (_ : Etale p) (_ : IsAffine Y)
       (_ : (p ≫ pullback.fst f
         (U.scheme.fromSpecStalk U.point ≫ U.toBase)) y = f.fiberι s x)
@@ -1131,10 +1132,10 @@ theorem exists_free_sections_along_fibre_of_neighborhoodHom {X S : Scheme.{u}} (
   let r : Spec (.of (V.scheme.presheaf.stalk V.point)) ⟶
       Spec (.of (U.scheme.presheaf.stalk U.point)) := Spec.map φ
   have hr : r ≫ aU = aV := neighborhoodStalkMap_over_base h
-  let p : X' ⟶ pullback f aU := pullback.lift g q hcomm
+  let p : X' ⟶ Limits.pullback f aU := pullback.lift g q hcomm
   have : Etale p := het
   have hq : p ≫ pullback.snd f aU = q := pullback.lift_snd _ _ _
-  let Z : Scheme.{u} := pullback q r
+  let Z : Scheme.{u} := Limits.pullback q r
   have : IsAffine Z := by dsimp [Z]; infer_instance
   let g' : Z ⟶ X := pullback.fst q r ≫ g
   let q' : Z ⟶ Spec (.of (V.scheme.presheaf.stalk V.point)) := pullback.snd q r
@@ -1143,7 +1144,7 @@ theorem exists_free_sections_along_fibre_of_neighborhoodHom {X S : Scheme.{u}} (
     rw [← Category.assoc (pullback.fst q r), pullback.condition, Category.assoc]
   refine ⟨Z, q', g', hcomm', ?_, ?_, inferInstance, ?_⟩
   · -- the induced morphism is the base change of `p`, up to the identification of bases
-    let m : Z ⟶ pullback (pullback.snd f aU) r :=
+    let m : Z ⟶ Limits.pullback (pullback.snd f aU) r :=
       pullback.map q r (pullback.snd f aU) r p (𝟙 _) (𝟙 _)
         (by simp [hq]) (by simp)
     have hm : Etale m := etale_pullback_map_chart f aU r p q hq
@@ -1182,3 +1183,4 @@ theorem exists_free_sections_along_fibre_of_neighborhoodHom {X S : Scheme.{u}} (
 end AlgebraicGeometry
 
 end
+end Stacks

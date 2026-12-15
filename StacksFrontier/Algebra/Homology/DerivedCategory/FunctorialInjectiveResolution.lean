@@ -81,9 +81,10 @@ satisfiable, and part (1) then produces a resolution functor for it through part
 * [Stacks, Tag 0141]
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory Limits ZeroObject
+open _root_.CategoryTheory Limits ZeroObject
 
 namespace StacksDraft.FunctorialInjectiveResolutions
 
@@ -1021,6 +1022,7 @@ end Main
 end StacksDraft.FunctorialInjectiveResolutions
 
 namespace CochainComplex.Plus
+open scoped _root_.CochainComplex _root_.CochainComplex.Plus
 
 variable (C : Type*) [Category C] [Abelian C]
 
@@ -1082,3 +1084,4 @@ public theorem exists_functorial_injective_resolution_isStrictlyGE
 end CochainComplex.Plus
 
 end
+end Stacks

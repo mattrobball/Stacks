@@ -163,6 +163,7 @@ over-claims, and the comparison proved here is not a clause of that tag either.
 * [Stacks Project, Tag 015Z](https://stacks.math.columbia.edu/tag/015Z)
 -/
 
+namespace Stacks
 attribute [local instance high]
   CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
   CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
@@ -174,7 +175,7 @@ attribute [local instance high]
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits AlgebraicGeometry Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.AlgebraicGeometry Opposite
 
 universe v₁ v₂ v₃ u
 
@@ -240,7 +241,7 @@ the left exact half of [Stacks, Tag 04BD](2), transported along
 This is the asymmetry the file turns on: the *other* leg of the retraction, the module-level
 `i_!`, is not left exact, and not for want of a proof — see the module documentation. -/
 instance preservesFiniteLimits_moduleRestrictι : PreservesFiniteLimits (moduleRestrictι S) :=
-  haveI := SheafOfModules.preservesFiniteLimits_pushforward.{u + 1} (crisInclusionStructureHom S)
+  haveI := Root.SheafOfModules.preservesFiniteLimits_pushforward.{u + 1} (crisInclusionStructureHom S)
   preservesFiniteLimits_of_natIso (crisRestrictModulesIsoModuleRestrictι S)
 
 /-- `i_*` on modules is additive, being a right adjoint between additive categories. -/
@@ -482,12 +483,12 @@ No left exactness of the global sections is needed here, which is why this holds
 `...SmallSite.preservesFiniteLimits_baseModuleGlobalSections` of `SmallSite/VanishingTransfer.lean`
 is in scope. -/
 theorem rightAcyclic_moduleDirectImageι_obj (I : ModuleSheaf S) (hI : Injective I) :
-    (bigBaseModuleGlobalSections S).rightAcyclic ((moduleDirectImageι S).obj I) := by
+    (CategoryTheory.Functor.rightAcyclic (bigBaseModuleGlobalSections S) ((moduleDirectImageι S).obj I)) := by
   have : Injective I := hI
   have := preservesInjectiveObjects_moduleDirectImageι S
   have : Injective ((moduleDirectImageι S).obj I) :=
     (moduleDirectImageι S).injective_obj I
-  exact Functor.rightAcyclic_of_injective _ _
+  exact CategoryTheory.Functor.rightAcyclic_of_injective _ _
 
 /-- **The comparison of derived global sections across the inclusion, at module coefficients:**
 `RΓ(Cris(X/S), -) ≅ R i_* ⋙ RΓ(CRIS(X/S), -)` as functors between bounded below derived
@@ -500,7 +501,7 @@ through `R i_*`. -/
 def derivedModuleGlobalSectionsFunctorIsoDirectImage :
     (baseModuleGlobalSections S).rightDerivedFunctorPlus ≅
       derivedModuleDirectImageι S ⋙ derivedBigModuleGlobalSectionsFunctor S :=
-  (Functor.rightDerivedFunctorPlusNatIso (moduleDirectImageιGlobalSectionsIso S)).symm ≪≫
+  (CategoryTheory.Functor.rightDerivedFunctorPlusNatIso (moduleDirectImageιGlobalSectionsIso S)).symm ≪≫
     Stacks.Cohomology.DerivedPushforwardSections.compIso (moduleDirectImageι S)
       (bigBaseModuleGlobalSections S) (rightAcyclic_moduleDirectImageι_obj S)
 
@@ -536,3 +537,4 @@ end Crystalline.GlobalCrystallineSituation.SmallSite
 end
 
 end
+end Stacks

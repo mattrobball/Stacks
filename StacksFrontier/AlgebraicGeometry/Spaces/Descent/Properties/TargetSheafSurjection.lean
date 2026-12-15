@@ -69,13 +69,15 @@ Stacks 041T — are all already in the library, and are used below.
 * [Stacks Project, Tag 06PL](https://stacks.math.columbia.edu/tag/06PL)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 /-- An fppf covering of an algebraic space over `S`, every member of which factors through a
 given morphism which is surjective as a map of fppf sheaves.
@@ -85,7 +87,7 @@ local surjectivity of `ψ` refines `U` by a covering family of the site every me
 carries a lift of that section to `B'`, and the composite of the two families is the covering.
 Its members are `k i ≫ ψ` on the nose. -/
 theorem exists_fppfCovering_factorization_of_locallySurjective
-    (C : BigFppfSite.{u}) (S : Scheme.{u}) (hS : C.Contains S)
+    (C : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : C.Contains S)
     {B B' : AlgebraicSpaces C S hS} (ψ : B' ⟶ B)
     (hψ : Presheaf.IsLocallySurjective (BigFppfOver.topology C S hS) ψ.hom) :
     ∃ (I : Type (u + 1)) (V : I → AlgebraicSpaces C S hS) (k : ∀ i, V i ⟶ B'),
@@ -134,7 +136,7 @@ The covering of `B` by members factoring through `ψ` is
 `k i ≫ ψ` the base change of `q` is the base change along `k i` of the base change along `ψ`, by
 `CategoryTheory.Limits.pullbackLeftPullbackSndIso`. -/
 theorem holdsAtTarget_of_isPullback_of_locallySurjective
-    (C : BigFppfSite.{u}) (S : Scheme.{u}) (hS : C.Contains S)
+    (C : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : C.Contains S)
     (Q : MorphismProperty (AlgebraicSpaces C S hS))
     [Q.IsStableUnderBaseChange]
     [Q.IsLocalAtTarget (Topology.fppf.precoverage.{u, u + 1} C S hS)]
@@ -155,7 +157,7 @@ theorem holdsAtTarget_of_isPullback_of_locallySurjective
 /-- `AlgebraicGeometry.Space.holdsAtTarget_of_isPullback_of_locallySurjective` for a pullback
 square of the underlying presheaves. -/
 private theorem holdsAtTarget_of_isPullback_of_locallySurjective_of_map
-    (C : BigFppfSite.{u}) (S : Scheme.{u}) (hS : C.Contains S)
+    (C : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : C.Contains S)
     (Q : MorphismProperty (AlgebraicSpaces C S hS))
     [Q.IsStableUnderBaseChange]
     [Q.IsLocalAtTarget (Topology.fppf.precoverage.{u, u + 1} C S hS)]
@@ -171,7 +173,7 @@ morphism is surjective as a map of fppf sheaves. This is
 `AlgebraicGeometry.Space.holdsAtTarget_of_isPullback_of_locallySurjective` at flatness, which is
 local at the target for the fpqc precoverage by **Stacks 041W** and hence for the fppf one. -/
 theorem isFlat_of_isPullback_of_locallySurjective
-    (C : BigFppfSite.{u}) (S : Scheme.{u}) (hS : C.Contains S)
+    (C : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : C.Contains S)
     {B G B' P : (BigFppfOver C S hS)ᵒᵖ ⥤ Type u}
     (hB : IsAlgebraicSpace C S hS B) (hG : IsAlgebraicSpace C S hS G)
     (hB' : IsAlgebraicSpace C S hS B') (hP : IsAlgebraicSpace C S hS P)
@@ -193,7 +195,7 @@ change whose base morphism is surjective as a map of fppf sheaves. This is
 presentation, which is local at the target for the fpqc precoverage by **Stacks 041T** and hence
 for the fppf one. -/
 theorem isLocallyOfFinitePresentation_of_isPullback_of_locallySurjective
-    (C : BigFppfSite.{u}) (S : Scheme.{u}) (hS : C.Contains S)
+    (C : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : C.Contains S)
     {B G B' P : (BigFppfOver C S hS)ᵒᵖ ⥤ Type u}
     (hB : IsAlgebraicSpace C S hS B) (hG : IsAlgebraicSpace C S hS G)
     (hB' : IsAlgebraicSpace C S hS B') (hP : IsAlgebraicSpace C S hS P)
@@ -214,3 +216,4 @@ theorem isLocallyOfFinitePresentation_of_isPullback_of_locallySurjective
 end AlgebraicGeometry.Space
 
 end
+end Stacks

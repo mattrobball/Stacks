@@ -59,12 +59,14 @@ the `n`-torsion of that group is written additively, as Mathlib's `AddSubgroup.t
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits MonoidalCategory CartesianMonoidalCategory
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits MonoidalCategory CartesianMonoidalCategory
 open scoped CategoryTheory.MonObj
 
 universe v u
 
 namespace CategoryTheory.GrpObj
+open scoped _root_.CategoryTheory.GrpObj
 
 variable {C : Type u} [Category.{v} C] [CartesianMonoidalCategory C] [BraidedCategory C]
   (G : C) [GrpObj G] [IsCommMonObj G]
@@ -118,15 +120,16 @@ theorem torsionPointsEquiv_apply_coe (X : C) (n : ℤ) (t : X ⟶ (torsion G n).
 end CategoryTheory.GrpObj
 
 namespace AlgebraicGeometry
-variable {S : Scheme.{u}} (G : Over S) [GrpObj G] [IsCommMonObj G]
+open scoped _root_.AlgebraicGeometry
+variable {S : AlgebraicGeometry.Scheme.{u}} (G : Over S) [GrpObj G] [IsCommMonObj G]
 
 /-- The `n`-torsion of a commutative group scheme is the scheme-theoretic fibre of
 multiplication by `n` over the identity section. -/
 @[sga "3 XI 2.4" "partial"]
 theorem isPullback_torsion_left (n : ℤ) :
-    IsPullback (GrpObj.torsionι G n).left (GrpObj.torsion G n).X.hom ((𝟙 G) ^ n).left
+    IsPullback (CategoryTheory.GrpObj.torsionι G n).left (CategoryTheory.GrpObj.torsion G n).X.hom ((𝟙 G) ^ n).left
       (η[G]).left := by
-  have := (GrpObj.isPullback_torsion G n).map (Over.forget S)
+  have := (CategoryTheory.GrpObj.isPullback_torsion G n).map (Over.forget S)
   simpa using this
 
 /-- Sections of an object `Y` over `S` are the morphisms from the terminal object `𝟙_ (Over S)`
@@ -142,39 +145,40 @@ noncomputable def sectionsEquivHomFromUnit (Y : Over S) :
 multiplication by `n` is: it is a base change of multiplication by `n` (Tag 02KA). -/
 theorem isFiniteLocallyFreeOfRank_torsion_hom (n : ℤ) (r : ℕ)
     [Stacks.Morphisms.IsFiniteLocallyFreeOfRank ((𝟙 G) ^ n).left r] :
-    Stacks.Morphisms.IsFiniteLocallyFreeOfRank (GrpObj.torsion G n).X.hom r :=
+    Stacks.Morphisms.IsFiniteLocallyFreeOfRank (CategoryTheory.GrpObj.torsion G n).X.hom r :=
   Stacks.Morphisms.IsFiniteLocallyFreeOfRank.of_isPullback (isPullback_torsion_left G n)
 
 /-- The `n`-torsion of a commutative group scheme is étale as soon as multiplication by `n` is:
 it is a base change of multiplication by `n`. -/
 @[sga "3 X 8.5" "kernel clause"]
-theorem etale_torsion_hom (n : ℤ) [Etale ((𝟙 G) ^ n).left] :
-    Etale (GrpObj.torsion G n).X.hom :=
+theorem etale_torsion_hom (n : ℤ) [AlgebraicGeometry.Etale ((𝟙 G) ^ n).left] :
+    AlgebraicGeometry.Etale (CategoryTheory.GrpObj.torsion G n).X.hom :=
   MorphismProperty.IsStableUnderBaseChange.of_isPullback (isPullback_torsion_left G n) ‹_›
 
 /-- The inclusion of the `n`-torsion sends its identity to the identity. -/
 theorem torsionι_left_unit_apply (n : ℤ) (s : S) :
-    (GrpObj.torsionι G n).left ((η[(GrpObj.torsion G n).X]).left s) = (η[G]).left s := by
-  rw [← Scheme.Hom.comp_apply, ← Over.comp_left, IsMonHom.one_hom]
+    (CategoryTheory.GrpObj.torsionι G n).left ((η[(CategoryTheory.GrpObj.torsion G n).X]).left s) = (η[G]).left s := by
+  rw [← AlgebraicGeometry.Scheme.Hom.comp_apply, ← Over.comp_left, IsMonHom.one_hom]
 
 end AlgebraicGeometry
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
-variable {k : Type u} [Field k] (G : Over (Spec (.of k))) [GrpObj G] [IsCommMonObj G]
+variable {k : Type u} [Field k] (G : Over (AlgebraicGeometry.Spec (.of k))) [GrpObj G] [IsCommMonObj G]
 
 /-- The `n`-torsion points of `G(k)`, written additively, are the morphisms from the terminal
 object to the `n`-torsion group scheme `G[n]`. -/
 noncomputable def torsionByEquivHomTorsion (n : ℤ) :
-    AddSubgroup.torsionBy (Additive (𝟙_ (Over (Spec (.of k))) ⟶ G)) n ≃
-      (𝟙_ (Over (Spec (.of k))) ⟶ (GrpObj.torsion G n).X) :=
-  have hmem : ∀ x : Additive (𝟙_ (Over (Spec (.of k))) ⟶ G),
+    AddSubgroup.torsionBy (Additive (𝟙_ (Over (AlgebraicGeometry.Spec (.of k))) ⟶ G)) n ≃
+      (𝟙_ (Over (AlgebraicGeometry.Spec (.of k))) ⟶ (CategoryTheory.GrpObj.torsion G n).X) :=
+  have hmem : ∀ x : Additive (𝟙_ (Over (AlgebraicGeometry.Spec (.of k))) ⟶ G),
       x ∈ AddSubgroup.torsionBy _ n ↔ x.toMul ^ n = 1 := fun x =>
     (Submodule.mem_torsionBy_iff n x).trans <| by
       rw [← toMul_zsmul, ← toMul_zero, Additive.toMul.injective.eq_iff]
-  { toFun x := (GrpObj.torsionPointsEquiv G _ n).symm ⟨x.val.toMul, (hmem x.val).mp x.property⟩
-    invFun t := ⟨Additive.ofMul (GrpObj.torsionPointsEquiv G _ n t : _ ⟶ G), (hmem _).mpr
-      (GrpObj.torsionPointsEquiv G _ n t).property⟩
+  { toFun x := (CategoryTheory.GrpObj.torsionPointsEquiv G _ n).symm ⟨x.val.toMul, (hmem x.val).mp x.property⟩
+    invFun t := ⟨Additive.ofMul (CategoryTheory.GrpObj.torsionPointsEquiv G _ n t : _ ⟶ G), (hmem _).mpr
+      (CategoryTheory.GrpObj.torsionPointsEquiv G _ n t).property⟩
     left_inv x := Subtype.ext (by simp)
     right_inv t := by
       rw [Equiv.symm_apply_eq]
@@ -182,22 +186,22 @@ noncomputable def torsionByEquivHomTorsion (n : ℤ) :
 
 /-- The `n`-torsion points of `G(k)` are the sections of the `n`-torsion group scheme. -/
 noncomputable def torsionByEquivSections (n : ℤ) :
-    AddSubgroup.torsionBy (Additive (𝟙_ (Over (Spec (.of k))) ⟶ G)) n ≃
-      {σ : Spec (.of k) ⟶ (GrpObj.torsion G n).X.left //
-        σ ≫ (GrpObj.torsion G n).X.hom = 𝟙 _} :=
+    AddSubgroup.torsionBy (Additive (𝟙_ (Over (AlgebraicGeometry.Spec (.of k))) ⟶ G)) n ≃
+      {σ : AlgebraicGeometry.Spec (.of k) ⟶ (CategoryTheory.GrpObj.torsion G n).X.left //
+        σ ≫ (CategoryTheory.GrpObj.torsion G n).X.hom = 𝟙 _} :=
   (torsionByEquivHomTorsion G n).trans (sectionsEquivHomFromUnit _).symm
 
 omit [IsCommMonObj G] in
 /-- **Points of a group scheme along a surjective multiplication map.** If multiplication by `n`
 on a commutative group scheme `G`, locally of finite type over an algebraically closed field
 `k`, is surjective, then every `k`-point of `G` is an `n`-th power. -/
-theorem exists_zpow_eq_of_surjective [IsAlgClosed k] [LocallyOfFiniteType G.hom] (n : ℤ)
-    [Surjective ((𝟙 G) ^ n).left] (x : 𝟙_ (Over (Spec (.of k))) ⟶ G) :
-    ∃ y : 𝟙_ (Over (Spec (.of k))) ⟶ G, y ^ n = x := by
+theorem exists_zpow_eq_of_surjective [IsAlgClosed k] [AlgebraicGeometry.LocallyOfFiniteType G.hom] (n : ℤ)
+    [AlgebraicGeometry.Surjective ((𝟙 G) ^ n).left] (x : 𝟙_ (Over (AlgebraicGeometry.Spec (.of k))) ⟶ G) :
+    ∃ y : 𝟙_ (Over (AlgebraicGeometry.Spec (.of k))) ⟶ G, y ^ n = x := by
   obtain ⟨y, hy, hyx⟩ := exists_comp_eq_of_surjective_of_isAlgClosed G.hom G.hom
     ((𝟙 G) ^ n).left (Over.w _) x.left (by simp)
   refine ⟨Over.homMk y hy, ?_⟩
-  rw [← Category.comp_id (Over.homMk y hy : 𝟙_ (Over (Spec (.of k))) ⟶ G), ← GrpObj.comp_zpow]
+  rw [← Category.comp_id (Over.homMk y hy : 𝟙_ (Over (AlgebraicGeometry.Spec (.of k))) ⟶ G), ← GrpObj.comp_zpow]
   ext
   simpa using hyx
 
@@ -214,25 +218,25 @@ commutative group scheme over an algebraically closed field `k` and `n ≠ 0`.  
 `G[ℓ]` is étale and finite locally free of rank `ℓ ^ r` over `k`.  Then the `n`-torsion of
 `G(k)` is isomorphic to `(ℤ/nℤ)^r`. -/
 theorem nonempty_torsionBy_addEquiv_of_etale [IsAlgClosed k] (n : ℕ) (hn : n ≠ 0) (r : ℕ)
-    (hdiv : ∀ ℓ : ℕ, ℓ.Prime → ℓ ∣ n → ∀ x : 𝟙_ (Over (Spec (.of k))) ⟶ G,
+    (hdiv : ∀ ℓ : ℕ, ℓ.Prime → ℓ ∣ n → ∀ x : 𝟙_ (Over (AlgebraicGeometry.Spec (.of k))) ⟶ G,
       ∃ y, y ^ (ℓ : ℤ) = x)
-    (htors : ∀ ℓ : ℕ, ℓ.Prime → ℓ ∣ n → Etale (GrpObj.torsion G ℓ).X.hom ∧
-      Stacks.Morphisms.IsFiniteLocallyFreeOfRank (GrpObj.torsion G ℓ).X.hom (ℓ ^ r)) :
-    Nonempty (AddSubgroup.torsionBy (Additive (𝟙_ (Over (Spec (.of k))) ⟶ G)) n ≃+
+    (htors : ∀ ℓ : ℕ, ℓ.Prime → ℓ ∣ n → AlgebraicGeometry.Etale (CategoryTheory.GrpObj.torsion G ℓ).X.hom ∧
+      Stacks.Morphisms.IsFiniteLocallyFreeOfRank (CategoryTheory.GrpObj.torsion G ℓ).X.hom (ℓ ^ r)) :
+    Nonempty (AddSubgroup.torsionBy (Additive (𝟙_ (Over (AlgebraicGeometry.Spec (.of k))) ⟶ G)) n ≃+
       (Fin r → ZMod n)) := by
   refine AddCommGroup.nonempty_torsionBy_addEquiv_of_divisible hn (fun ℓ hℓ hd x => ?_)
     (fun ℓ hℓ hd => ?_)
   · exact exists_zsmul_eq_of_forall_exists_zpow_eq (hdiv ℓ hℓ hd) x
   · obtain ⟨het, hrk⟩ := htors ℓ hℓ hd
-    have hcard : Nat.card (AddSubgroup.torsionBy (Additive (𝟙_ (Over (Spec (.of k))) ⟶ G))
+    have hcard : Nat.card (AddSubgroup.torsionBy (Additive (𝟙_ (Over (AlgebraicGeometry.Spec (.of k))) ⟶ G))
         (ℓ : ℤ)) = ℓ ^ r := by
       rw [Nat.card_congr (torsionByEquivSections G ℓ)]
       exact Stacks.Morphisms.card_sections_of_etale_of_isAlgClosed _ _ hrk het
-    have : Finite (AddSubgroup.torsionBy (Additive (𝟙_ (Over (Spec (.of k))) ⟶ G))
+    have : Finite (AddSubgroup.torsionBy (Additive (𝟙_ (Over (AlgebraicGeometry.Spec (.of k))) ⟶ G))
         (ℓ : ℤ)) :=
       Nat.finite_of_card_ne_zero (by rw [hcard]; exact pow_ne_zero _ hℓ.ne_zero)
     obtain ⟨f, hf, ⟨e⟩⟩ := AddCommGroup.exists_torsionBy_prime_addEquiv hℓ (G :=
-      Additive (𝟙_ (Over (Spec (.of k))) ⟶ G))
+      Additive (𝟙_ (Over (AlgebraicGeometry.Spec (.of k))) ⟶ G))
     obtain rfl : f = r := Nat.pow_right_injective hℓ.two_le (hf.trans hcard)
     exact ⟨e⟩
 
@@ -241,15 +245,15 @@ be a commutative group scheme over an algebraically closed field `k`, and `p` a 
 every `k`-point of `G` is a `p`-th power and the `p`-torsion points of `G(k)` are finite in
 number, at most `p ^ g`.  Then there is `f ≤ g` with `G(k)[p ^ m] ≅ (ℤ/p^mℤ)^f` for every `m`. -/
 theorem exists_torsionBy_prime_pow_addEquiv [IsAlgClosed k] (p : ℕ) (hp : p.Prime) (g : ℕ)
-    (hdiv : ∀ x : 𝟙_ (Over (Spec (.of k))) ⟶ G, ∃ y, y ^ (p : ℤ) = x)
-    [Finite (AddSubgroup.torsionBy (Additive (𝟙_ (Over (Spec (.of k))) ⟶ G)) p)]
-    (hcard : Nat.card (AddSubgroup.torsionBy (Additive (𝟙_ (Over (Spec (.of k))) ⟶ G)) p) ≤
+    (hdiv : ∀ x : 𝟙_ (Over (AlgebraicGeometry.Spec (.of k))) ⟶ G, ∃ y, y ^ (p : ℤ) = x)
+    [Finite (AddSubgroup.torsionBy (Additive (𝟙_ (Over (AlgebraicGeometry.Spec (.of k))) ⟶ G)) p)]
+    (hcard : Nat.card (AddSubgroup.torsionBy (Additive (𝟙_ (Over (AlgebraicGeometry.Spec (.of k))) ⟶ G)) p) ≤
       p ^ g) :
     ∃ f ≤ g, ∀ m : ℕ, Nonempty
-      (AddSubgroup.torsionBy (Additive (𝟙_ (Over (Spec (.of k))) ⟶ G)) ((p ^ m : ℕ) : ℤ) ≃+
+      (AddSubgroup.torsionBy (Additive (𝟙_ (Over (AlgebraicGeometry.Spec (.of k))) ⟶ G)) ((p ^ m : ℕ) : ℤ) ≃+
         (Fin f → ZMod (p ^ m))) := by
   obtain ⟨f, hf, ⟨e⟩⟩ := AddCommGroup.exists_torsionBy_prime_addEquiv hp (G :=
-    Additive (𝟙_ (Over (Spec (.of k))) ⟶ G))
+    Additive (𝟙_ (Over (AlgebraicGeometry.Spec (.of k))) ⟶ G))
   refine ⟨f, (Nat.pow_le_pow_iff_right hp.two_le).mp (hf ▸ hcard), fun m => ?_⟩
   have hprime : ∀ ℓ : ℕ, ℓ.Prime → ℓ ∣ p ^ m → ℓ = p := fun ℓ hℓ hd =>
     (Nat.prime_dvd_prime_iff_eq hℓ hp).mp (hℓ.dvd_of_dvd_pow hd)
@@ -261,3 +265,4 @@ theorem exists_torsionBy_prime_pow_addEquiv [IsAlgClosed k] (p : ℕ) (hp : p.Pr
     exact ⟨e⟩
 
 end AlgebraicGeometry
+end Stacks

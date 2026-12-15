@@ -29,9 +29,10 @@ target: `e` is faithful and the source of `e`, an algebraic stack, has equalizer
 (**Stacks 06WY**).
 -/
 
+namespace Stacks
 @[expose] public section
 
-open AlgebraicGeometry CategoryTheory
+open _root_.AlgebraicGeometry _root_.CategoryTheory
 
 universe u t
 
@@ -41,7 +42,7 @@ variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
 
 /-- The inverse image of sheaves of modules along the identity functor is the identity. -/
 noncomputable def modulePullbackIdIso {𝒴 : Type (u + 1)} [Category.{u} 𝒴]
-    (q : 𝒴 ⥤ BigFppfOver B S hS) (hq : q.IsFiberedInGroupoids)
+    (q : 𝒴 ⥤ BigFppfOver B S hS) (hq : (CategoryTheory.Functor.IsFiberedInGroupoids q))
     (τ : GrothendieckTopology B.Schemes) (hτ : τ ≤ B.topology) :
     modulePullback.{u, u + 1, u, u + 1, u + 1, u} B S hS q q hq hq (𝟭 𝒴) rfl τ hτ ≅ 𝟭 _ :=
   Iso.refl _
@@ -50,69 +51,69 @@ variable {𝒲' 𝒲 𝒴 : AlgebraicStacks.{u, t} B S hS} (e : 𝒲' ⟶ 𝒲) 
 
 /-- The square with sides `e`, `f ∘ e`, `f` and the identity of `𝒴`, filled by the identity. -/
 abbrev equivalenceSquare :
-    TwoSquare (CatFiberedInGroupoids.homFunctor e.hom)
-      (CatFiberedInGroupoids.homFunctor e.hom ⋙ CatFiberedInGroupoids.homFunctor f.hom)
-      (CatFiberedInGroupoids.homFunctor f.hom) (𝟭 _) :=
+    TwoSquare (CategoryTheory.CatFiberedInGroupoids.homFunctor e.hom)
+      (CategoryTheory.CatFiberedInGroupoids.homFunctor e.hom ⋙ CategoryTheory.CatFiberedInGroupoids.homFunctor f.hom)
+      (CategoryTheory.CatFiberedInGroupoids.homFunctor f.hom) (𝟭 _) :=
   TwoSquare.mk _ _ _ _ (𝟙 _)
 
 /-- **Higher direct images along a 1-morphism precomposed with an equivalence.** For `e` an
 equivalence, `Rⁱ(f ∘ e)_*(e⁻¹ℱ) ≅ Rⁱf_*ℱ` on sheaves of modules on the étale sites. -/
 noncomputable def moduleHigherDirectImageEquivalenceIso
-    [(CatFiberedInGroupoids.homFunctor e.hom).IsEquivalence] (i : ℕ)
+    [(CategoryTheory.CatFiberedInGroupoids.homFunctor e.hom).IsEquivalence] (i : ℕ)
     (F : SheafOfModules.{u + 1} (ringStructureSheafCore B S hS
-      (CatFiberedInGroupoids.homFunctor f.hom ⋙ 𝒴.val.val.p)
+      (CategoryTheory.CatFiberedInGroupoids.homFunctor f.hom ⋙ 𝒴.val.val.p)
       (AlgebraicStacks.isFiberedInGroupoids_strict B S hS f) (etaleTopology B)
       (etaleTopology_le_topology B))) :
     letI := hasSheafify_associatedTopology_of_category_succ B S hS
-      (CatFiberedInGroupoids.homFunctor e.hom ⋙ CatFiberedInGroupoids.homFunctor f.hom ⋙
+      (CategoryTheory.CatFiberedInGroupoids.homFunctor e.hom ⋙ CategoryTheory.CatFiberedInGroupoids.homFunctor f.hom ⋙
         𝒴.val.val.p)
     letI := wEqualsLocallyBijective_associatedTopology_of_category_succ B S hS
-      (CatFiberedInGroupoids.homFunctor e.hom ⋙ CatFiberedInGroupoids.homFunctor f.hom ⋙
+      (CategoryTheory.CatFiberedInGroupoids.homFunctor e.hom ⋙ CategoryTheory.CatFiberedInGroupoids.homFunctor f.hom ⋙
         𝒴.val.val.p)
     letI := hasSheafify_associatedTopology_of_category_succ B S hS
-      (CatFiberedInGroupoids.homFunctor f.hom ⋙ 𝒴.val.val.p)
+      (CategoryTheory.CatFiberedInGroupoids.homFunctor f.hom ⋙ 𝒴.val.val.p)
     letI := wEqualsLocallyBijective_associatedTopology_of_category_succ B S hS
-      (CatFiberedInGroupoids.homFunctor f.hom ⋙ 𝒴.val.val.p)
+      (CategoryTheory.CatFiberedInGroupoids.homFunctor f.hom ⋙ 𝒴.val.val.p)
     letI := hasSheafify_associatedTopology_of_category_succ B S hS 𝒴.val.val.p
     letI := wEqualsLocallyBijective_associatedTopology_of_category_succ B S hS 𝒴.val.val.p
     (moduleSheafHigherDirectImage.{u, u + 1, u, u + 1, u} B S hS
-        (CatFiberedInGroupoids.homFunctor e.hom ⋙ CatFiberedInGroupoids.homFunctor f.hom ⋙
+        (CategoryTheory.CatFiberedInGroupoids.homFunctor e.hom ⋙ CategoryTheory.CatFiberedInGroupoids.homFunctor f.hom ⋙
           𝒴.val.val.p) 𝒴.val.val.p
         (AlgebraicStacks.isFiberedInGroupoids_strict₂ B S hS e f) 𝒴.val.isFiberedInGroupoids
-        (CatFiberedInGroupoids.homFunctor e.hom ⋙ CatFiberedInGroupoids.homFunctor f.hom) rfl
+        (CategoryTheory.CatFiberedInGroupoids.homFunctor e.hom ⋙ CategoryTheory.CatFiberedInGroupoids.homFunctor f.hom) rfl
         (etaleTopology B) (etaleTopology_le_topology B) i).obj
         ((modulePullback.{u, u + 1, u, u + 1, u + 1, u} B S hS
-          (CatFiberedInGroupoids.homFunctor e.hom ⋙ CatFiberedInGroupoids.homFunctor f.hom ⋙
+          (CategoryTheory.CatFiberedInGroupoids.homFunctor e.hom ⋙ CategoryTheory.CatFiberedInGroupoids.homFunctor f.hom ⋙
             𝒴.val.val.p)
-          (CatFiberedInGroupoids.homFunctor f.hom ⋙ 𝒴.val.val.p)
+          (CategoryTheory.CatFiberedInGroupoids.homFunctor f.hom ⋙ 𝒴.val.val.p)
           (AlgebraicStacks.isFiberedInGroupoids_strict₂ B S hS e f)
           (AlgebraicStacks.isFiberedInGroupoids_strict B S hS f)
-          (CatFiberedInGroupoids.homFunctor e.hom) rfl (etaleTopology B)
+          (CategoryTheory.CatFiberedInGroupoids.homFunctor e.hom) rfl (etaleTopology B)
           (etaleTopology_le_topology B)).obj F) ≅
       (moduleSheafHigherDirectImage.{u, u + 1, u, u + 1, u} B S hS
-        (CatFiberedInGroupoids.homFunctor f.hom ⋙ 𝒴.val.val.p) 𝒴.val.val.p
+        (CategoryTheory.CatFiberedInGroupoids.homFunctor f.hom ⋙ 𝒴.val.val.p) 𝒴.val.val.p
         (AlgebraicStacks.isFiberedInGroupoids_strict B S hS f) 𝒴.val.isFiberedInGroupoids
-        (CatFiberedInGroupoids.homFunctor f.hom) rfl (etaleTopology B)
+        (CategoryTheory.CatFiberedInGroupoids.homFunctor f.hom) rfl (etaleTopology B)
         (etaleTopology_le_topology B) i).obj F := by
   letI := hasSheafify_associatedTopology_of_category_succ B S hS
-    (CatFiberedInGroupoids.homFunctor e.hom ⋙ CatFiberedInGroupoids.homFunctor f.hom ⋙
+    (CategoryTheory.CatFiberedInGroupoids.homFunctor e.hom ⋙ CategoryTheory.CatFiberedInGroupoids.homFunctor f.hom ⋙
       𝒴.val.val.p)
   letI := wEqualsLocallyBijective_associatedTopology_of_category_succ B S hS
-    (CatFiberedInGroupoids.homFunctor e.hom ⋙ CatFiberedInGroupoids.homFunctor f.hom ⋙
+    (CategoryTheory.CatFiberedInGroupoids.homFunctor e.hom ⋙ CategoryTheory.CatFiberedInGroupoids.homFunctor f.hom ⋙
       𝒴.val.val.p)
   letI := hasSheafify_associatedTopology_of_category_succ B S hS
-    (CatFiberedInGroupoids.homFunctor f.hom ⋙ 𝒴.val.val.p)
+    (CategoryTheory.CatFiberedInGroupoids.homFunctor f.hom ⋙ 𝒴.val.val.p)
   letI := wEqualsLocallyBijective_associatedTopology_of_category_succ B S hS
-    (CatFiberedInGroupoids.homFunctor f.hom ⋙ 𝒴.val.val.p)
+    (CategoryTheory.CatFiberedInGroupoids.homFunctor f.hom ⋙ 𝒴.val.val.p)
   letI := hasSheafify_associatedTopology_of_category_succ B S hS 𝒴.val.val.p
   letI := wEqualsLocallyBijective_associatedTopology_of_category_succ B S hS 𝒴.val.val.p
   have hw : TwoSquareIsVertical B S hS
-      (CatFiberedInGroupoids.homFunctor e.hom ⋙ CatFiberedInGroupoids.homFunctor f.hom ⋙
+      (CategoryTheory.CatFiberedInGroupoids.homFunctor e.hom ⋙ CategoryTheory.CatFiberedInGroupoids.homFunctor f.hom ⋙
         𝒴.val.val.p)
-      (CatFiberedInGroupoids.homFunctor f.hom ⋙ 𝒴.val.val.p) 𝒴.val.val.p 𝒴.val.val.p
-      (CatFiberedInGroupoids.homFunctor e.hom)
-      (CatFiberedInGroupoids.homFunctor e.hom ⋙ CatFiberedInGroupoids.homFunctor f.hom)
-      (CatFiberedInGroupoids.homFunctor f.hom) (𝟭 _) rfl rfl rfl rfl
+      (CategoryTheory.CatFiberedInGroupoids.homFunctor f.hom ⋙ 𝒴.val.val.p) 𝒴.val.val.p 𝒴.val.val.p
+      (CategoryTheory.CatFiberedInGroupoids.homFunctor e.hom)
+      (CategoryTheory.CatFiberedInGroupoids.homFunctor e.hom ⋙ CategoryTheory.CatFiberedInGroupoids.homFunctor f.hom)
+      (CategoryTheory.CatFiberedInGroupoids.homFunctor f.hom) (𝟭 _) rfl rfl rfl rfl
       (equivalenceSquare B S hS e f) := fun _ => by
     simp [equivalenceSquare]
   exact (moduleHigherDirectImageGuitartBaseChangeIso B S hS _ _ _ _
@@ -136,16 +137,16 @@ isomorphisms. -/
 theorem preservedBy_of_isEquivalence_comp (M : StackEtaleModuleRule B S hS)
     (hserre : IsWeakSerre.{u, t} B S hS M)
     (hpull : IsStableUnderSmoothPullback.{u, t} B S hS M)
-    (he : (CatFiberedInGroupoids.homFunctor e.hom).IsEquivalence) (i : ℕ)
+    (he : (CategoryTheory.CatFiberedInGroupoids.homFunctor e.hom).IsEquivalence) (i : ℕ)
     (h : PreservedBy B S hS M (e ≫ f) i) : PreservedBy B S hS M f i := by
   intro F hF
   have key := h ((modulePullback.{u, u + 1, u, u + 1, u + 1, u} B S hS
-      (CatFiberedInGroupoids.homFunctor e.hom ⋙ CatFiberedInGroupoids.homFunctor f.hom ⋙
+      (CategoryTheory.CatFiberedInGroupoids.homFunctor e.hom ⋙ CategoryTheory.CatFiberedInGroupoids.homFunctor f.hom ⋙
         𝒴.val.val.p)
-      (CatFiberedInGroupoids.homFunctor f.hom ⋙ 𝒴.val.val.p)
+      (CategoryTheory.CatFiberedInGroupoids.homFunctor f.hom ⋙ 𝒴.val.val.p)
       (AlgebraicStacks.isFiberedInGroupoids_strict₂ B S hS e f)
       (AlgebraicStacks.isFiberedInGroupoids_strict B S hS f)
-      (CatFiberedInGroupoids.homFunctor e.hom) rfl (etaleTopology B)
+      (CategoryTheory.CatFiberedInGroupoids.homFunctor e.hom) rfl (etaleTopology B)
       (etaleTopology_le_topology B)).obj F) (hpull (strictChart B S hS e f)
         (isSmooth_strictChart B S hS e f
           (AlgebraicStacks.isSmooth_of_isEquivalence B S hS e he)) F hF)
@@ -154,7 +155,7 @@ theorem preservedBy_of_isEquivalence_comp (M : StackEtaleModuleRule B S hS)
   let : Abelian (SheafOfModules.{u + 1} (ringStructureSheafCore B S hS 𝒴.val.val.p
       𝒴.val.isFiberedInGroupoids (etaleTopology B) (etaleTopology_le_topology B))) :=
     SheafOfModules.instAbelian.{u + 1, u, u, u + 1} _
-  have : (toObjectProperty.{u, t} B S hS M 𝒴).IsWeakSerreClass := hserre 𝒴
+  have : (CategoryTheory.ObjectProperty.IsWeakSerreClass (toObjectProperty.{u, t} B S hS M 𝒴)) := hserre 𝒴
   exact (toObjectProperty.{u, t} B S hS M 𝒴).prop_of_iso
     (moduleHigherDirectImageEquivalenceIso B S hS e f i F) key
 
@@ -179,7 +180,7 @@ theorem preservedBy_of_isAffineRepresentable (M : StackEtaleModuleRule B S hS)
   let e : schemeStack.{u, t} B S hS U ⟶ 𝒳 :=
     Bicategory.InducedBicategory.mkHom (Bicategory.InducedBicategory.mkHom
       ⟨E.inv.functor, E.inv.w⟩)
-  have he : (CatFiberedInGroupoids.homFunctor e.hom).IsEquivalence :=
+  have he : (CategoryTheory.CatFiberedInGroupoids.homFunctor e.hom).IsEquivalence :=
     (CategoryTheory.Equivalence.mk E.hom.functor E.inv.functor E.unitIso
       E.counitIso).isEquivalence_inverse
   exact preservedBy_of_isEquivalence_comp B S hS e f M hserre hpull he i
@@ -190,3 +191,4 @@ end StackEtaleModuleRule
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

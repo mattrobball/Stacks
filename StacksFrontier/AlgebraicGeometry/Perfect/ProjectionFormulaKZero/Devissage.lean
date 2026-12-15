@@ -36,11 +36,13 @@ windows being shifted into degrees `0` and `1` by even amounts that `χ` does no
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Pretriangulated Topology
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.Pretriangulated _root_.Topology
 
 universe u w
 
 namespace AlgebraicGeometry.ParityEulerClass
+open scoped _root_.AlgebraicGeometry
 
 /-! ### Isomorphisms of coproducts -/
 
@@ -114,7 +116,7 @@ end Coproducts
 
 section Support
 
-variable {X : Scheme.{u}}
+variable {X : AlgebraicGeometry.Scheme.{u}}
 
 /-- A point is outside the support of a module iff the stalk functor kills the module there. -/
 private theorem notMem_supp_iff_isZero_stalkFunctor_obj (M : X.Modules) (x : X) :
@@ -157,7 +159,7 @@ section LocallyBounded
 
 attribute [local instance 100000] HasDerivedCategory.standard
 
-variable {X : Scheme.{u}}
+variable {X : AlgebraicGeometry.Scheme.{u}}
 
 /-- The cohomology of a direct sum in the derived category is the sum of the cohomologies. -/
 private def homologyFunctorSigmaIso {J : Type u} (K : J → DerivedCategory X.Modules) (n : ℤ) :
@@ -179,7 +181,7 @@ theorem IsLocallyBoundedCoherent.of_homology {K L : DerivedCategory X.Modules}
   · rcases h n with hz | hne
     · exact Stacks.AlgebraicGeometry.CoherentDevissage.isCoherent_of_isZero hz
     · obtain ⟨e⟩ := hne
-      exact ObjectProperty.prop_of_iso (P := fun M => SheafOfModules.IsCoherent M) e.symm
+      exact ObjectProperty.prop_of_iso (P := fun M => Root.SheafOfModules.IsCoherent M) e.symm
         (hK.1 (σ n))
   · rcases h n with hz | hne
     · exact (supp_eq_empty_of_isZero hz).le.trans (Set.empty_subset _)
@@ -191,7 +193,7 @@ many summands have nonzero cohomology and the supports of all of them lie in tho
 with locally bounded coherent cohomology. -/
 theorem isLocallyBoundedCoherent_sigma {J : Type u} (K : J → DerivedCategory X.Modules)
     (M : DerivedCategory X.Modules) (hM : IsLocallyBoundedCoherent M)
-    (hK : ∀ j n, ((DerivedCategory.homologyFunctor X.Modules n).obj (K j)).IsCoherent)
+    (hK : ∀ j n, (Root.SheafOfModules.IsCoherent ((DerivedCategory.homologyFunctor X.Modules n).obj (K j))))
     (hsupp : ∀ j n, SheafOfModules.supp ((DerivedCategory.homologyFunctor X.Modules n).obj (K j)) ⊆
       SheafOfModules.supp ((DerivedCategory.homologyFunctor X.Modules n).obj M))
     (hfin : ∀ n, {j | ¬ IsZero ((DerivedCategory.homologyFunctor X.Modules n).obj (K j))}.Finite) :
@@ -203,7 +205,7 @@ theorem isLocallyBoundedCoherent_sigma {J : Type u} (K : J → DerivedCategory X
   refine ⟨fun n => ?_, hM.2.subset fun n => ?_⟩
   · have : Finite {j | ¬ IsZero ((DerivedCategory.homologyFunctor X.Modules n).obj (K j))} :=
       (hfin n).to_subtype
-    refine ObjectProperty.prop_of_iso (P := fun M => SheafOfModules.IsCoherent M)
+    refine ObjectProperty.prop_of_iso (P := fun M => Root.SheafOfModules.IsCoherent M)
       ((sigmaSubtypeIsoOfIsZero _ _ (hz n)).trans (homologyFunctorSigmaIso K n).symm) ?_
     exact CoherentAbelian.isCoherent_of_stacksIsCoherent
       (Stacks.SheafOfModules.isCoherent_sigma _ fun j =>
@@ -219,14 +221,14 @@ degrees outside a finite set and, in each degree, the supports of their cohomolo
 locally finite family. -/
 theorem isLocallyBoundedCoherent_sigma_of_degrees {J : Type u}
     (K : J → DerivedCategory X.Modules)
-    (hK : ∀ j n, ((DerivedCategory.homologyFunctor X.Modules n).obj (K j)).IsCoherent)
+    (hK : ∀ j n, (Root.SheafOfModules.IsCoherent ((DerivedCategory.homologyFunctor X.Modules n).obj (K j))))
     (N : Finset ℤ)
     (hN : ∀ j n, n ∉ N → IsZero ((DerivedCategory.homologyFunctor X.Modules n).obj (K j)))
     (hlf : ∀ n, LocallyFinite fun j =>
       SheafOfModules.supp ((DerivedCategory.homologyFunctor X.Modules n).obj (K j))) :
     IsLocallyBoundedCoherent (∐ K) := by
   refine ⟨fun n => ?_, fun x => ⟨Set.univ, Filter.univ_mem, (N.finite_toSet).subset fun n hn => ?_⟩⟩
-  · exact ObjectProperty.prop_of_iso (P := fun M => SheafOfModules.IsCoherent M)
+  · exact ObjectProperty.prop_of_iso (P := fun M => Root.SheafOfModules.IsCoherent M)
       (homologyFunctorSigmaIso K n).symm
       (isCoherent_sigma_of_locallyFinite _ (fun j => hK j n) (hlf n))
   · by_contra hnN
@@ -288,7 +290,7 @@ theorem isLocallyBoundedCoherent_of_isZero {K : DerivedCategory X.Modules} (hK :
     ⟨Set.univ, Filter.univ_mem, by simp [supp_eq_empty_of_isZero (hz _)]⟩⟩
 
 /-- A coherent module placed in degree `0` has locally bounded coherent cohomology. -/
-theorem isLocallyBoundedCoherent_single (F : X.Modules) (hF : F.IsCoherent) :
+theorem isLocallyBoundedCoherent_single (F : X.Modules) (hF : (Root.SheafOfModules.IsCoherent F)) :
     IsLocallyBoundedCoherent ((DerivedCategory.singleFunctor X.Modules 0).obj F) := by
   refine ⟨TorFormula.isCoherent_homology_singleFunctor_obj X F hF, fun x =>
     ⟨Set.univ, Filter.univ_mem, (Set.finite_singleton (0 : ℤ)).subset fun n hn => ?_⟩⟩
@@ -339,11 +341,11 @@ theorem supp_subset_of_isZero_or_iso {M N : X.Modules} (h : IsZero M ∨ Nonempt
 
 /-- A module that is zero or isomorphic to a coherent module `N` is coherent. -/
 theorem isCoherent_of_isZero_or_iso {M N : X.Modules} (h : IsZero M ∨ Nonempty (M ≅ N))
-    (hN : N.IsCoherent) : M.IsCoherent := by
+    (hN : (Root.SheafOfModules.IsCoherent N)) : (Root.SheafOfModules.IsCoherent M) := by
   rcases h with h | he
   · exact Stacks.AlgebraicGeometry.CoherentDevissage.isCoherent_of_isZero h
   · obtain ⟨e⟩ := he
-    exact ObjectProperty.prop_of_iso (P := fun M => SheafOfModules.IsCoherent M) e.symm hN
+    exact ObjectProperty.prop_of_iso (P := fun M => Root.SheafOfModules.IsCoherent M) e.symm hN
 
 /-- **A direct sum has locally bounded coherent cohomology** when the cohomology of each summand is
 zero or that of one object with locally bounded coherent cohomology, and finitely many summands
@@ -386,7 +388,7 @@ attribute [local instance 100000] HasDerivedCategory.standard
 
 open ZeroObject
 
-variable {X : Scheme.{u}}
+variable {X : AlgebraicGeometry.Scheme.{u}}
 
 /-- The union of two locally finite families of sets, index by index, is locally finite. -/
 theorem locallyFinite_union {ι : Type*} {f g : ι → Set X} (hf : LocallyFinite f)
@@ -407,13 +409,13 @@ theorem IsLocallyBoundedCoherent.obj₂ (T : Triangle (DerivedCategory X.Modules
     (hT : T ∈ distTriang _) (h₁ : IsLocallyBoundedCoherent T.obj₁)
     (h₃ : IsLocallyBoundedCoherent T.obj₃) : IsLocallyBoundedCoherent T.obj₂ := by
   refine ⟨?_, (locallyFinite_union h₁.2 h₃.2).subset fun n => ?_⟩
-  · have := DerivedCategoryB.derivedCategoryB_isTriangulated (fun M : X.Modules => M.IsCoherent)
+  · have := DerivedCategoryB.derivedCategoryB_isTriangulated (fun M : X.Modules => (Root.SheafOfModules.IsCoherent M))
       (Stacks.AlgebraicGeometry.ProperSupportCoherent.isCoherent_isWeakSerre X)
     have := DerivedCategoryB.derivedCategoryB_isClosedUnderIsomorphisms
-      (fun M : X.Modules => M.IsCoherent)
+      (fun M : X.Modules => (Root.SheafOfModules.IsCoherent M))
       (Stacks.AlgebraicGeometry.ProperSupportCoherent.isCoherent_isWeakSerre X)
     exact (DerivedCategoryB.derivedCategoryB
-      (fun M : X.Modules => M.IsCoherent)).ext_of_isTriangulatedClosed₂ T hT h₁.1 h₃.1
+      (fun M : X.Modules => (Root.SheafOfModules.IsCoherent M))).ext_of_isTriangulatedClosed₂ T hT h₁.1 h₃.1
   · intro x hx
     by_contra hn
     simp only [Set.mem_union, not_or] at hn
@@ -431,7 +433,7 @@ theorem IsLocallyBoundedCoherent.biprod {A B : DerivedCategory X.Modules}
   IsLocallyBoundedCoherent.obj₂ _ (binaryBiproductTriangle_distinguished A B) hA hB
 
 /-- The parity Euler class of a zero object vanishes. -/
-theorem parityEulerClass_of_isZero [IsLocallyNoetherian X] {K : DerivedCategory X.Modules}
+theorem parityEulerClass_of_isZero [AlgebraicGeometry.IsLocallyNoetherian X] {K : DerivedCategory X.Modules}
     (hK : IsZero K) :
     parityEulerClass K = 0 := by
   have hz := isLocallyBoundedCoherent_of_isZero hK
@@ -445,7 +447,7 @@ theorem parityEulerClass_of_isZero [IsLocallyNoetherian X] {K : DerivedCategory 
   simpa using h
 
 /-- **The parity Euler class changes sign under the shift by one.** -/
-theorem parityEulerClass_shift_one [IsLocallyNoetherian X] {K : DerivedCategory X.Modules}
+theorem parityEulerClass_shift_one [AlgebraicGeometry.IsLocallyNoetherian X] {K : DerivedCategory X.Modules}
     (hK : IsLocallyBoundedCoherent K) : parityEulerClass (K⟦(1 : ℤ)⟧) = -parityEulerClass K := by
   have h := parityEulerClass_obj₂ _ (contractible_distinguished₂ K) hK
     (isLocallyBoundedCoherent_of_isZero (isZero_zero _)) (hK.shift 1)
@@ -455,7 +457,7 @@ theorem parityEulerClass_shift_one [IsLocallyNoetherian X] {K : DerivedCategory 
   exact eq_neg_of_add_eq_zero_right h.symm
 
 /-- **The parity Euler class changes sign under the shift by minus one.** -/
-theorem parityEulerClass_shift_neg_one [IsLocallyNoetherian X] {K : DerivedCategory X.Modules}
+theorem parityEulerClass_shift_neg_one [AlgebraicGeometry.IsLocallyNoetherian X] {K : DerivedCategory X.Modules}
     (hK : IsLocallyBoundedCoherent K) :
     parityEulerClass (K⟦(-1 : ℤ)⟧) = -parityEulerClass K := by
   have h := parityEulerClass_shift_one (hK.shift (-1))
@@ -506,7 +508,7 @@ attribute [local instance 100000] HasDerivedCategory.standard
 
 open ZeroObject
 
-variable {X Y : Scheme.{u}} [IsLocallyNoetherian Y]
+variable {X Y : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsLocallyNoetherian Y]
   (Φ : DerivedCategory X.Modules ⥤ DerivedCategory Y.Modules) [Φ.CommShift ℤ] [Φ.IsTriangulated]
   (hΦ : ∀ K, IsLocallyBoundedCoherent K → IsLocallyBoundedCoherent (Φ.obj K))
 
@@ -551,7 +553,7 @@ theorem map_truncGE_zero (M : DerivedCategory X.Modules) (hM : IsLocallyBoundedC
     (t.truncGE (2 * (k.down : ℤ))).obj M
   let T : ULift.{u} ℕ → Triangle (DerivedCategory X.Modules) := fun k =>
     (t.triangleLTGE (2 * ((k.down + 1 : ℕ) : ℤ))).obj (A k)
-  have hT := coproductTriangle_distinguished T fun k => t.triangleLTGE_distinguished _ _
+  have hT := CategoryTheory.Pretriangulated.coproductTriangle_distinguished T fun k => t.triangleLTGE_distinguished _ _
   have e₃ : (∐ fun k => (T k).obj₃) ≅ ∐ fun k : ULift.{u} ℕ => A ⟨k.down + 1⟩ :=
     Limits.Sigma.mapIso fun k =>
       have := t.isIso_truncGE_map_truncGEπ_app (2 * ((k.down + 1 : ℕ) : ℤ))
@@ -596,7 +598,7 @@ theorem map_truncLT_zero (M : DerivedCategory X.Modules) (hM : IsLocallyBoundedC
   let T : ULift.{u} ℕ → Triangle (DerivedCategory X.Modules) := fun k =>
     (t.triangleLTLTGELT (-(2 * ((k.down + 1 : ℕ) : ℤ))) (-(2 * (k.down : ℤ)))
       (by push_cast; omega)).obj M
-  have hT := coproductTriangle_distinguished T fun k => t.triangleLTLTGELT_distinguished _ _ _ _
+  have hT := CategoryTheory.Pretriangulated.coproductTriangle_distinguished T fun k => t.triangleLTLTGELT_distinguished _ _ _ _
   have hA : ∀ c : ULift.{u} ℕ → ℤ, (∀ k, c k ≤ -(2 * (k.down : ℤ))) →
       IsLocallyBoundedCoherent (∐ fun k => (t.truncLT (c k)).obj M) := fun c hc =>
     isLocallyBoundedCoherent_sigma_of_isZero_or_iso _ M hM (fun k n => homology_truncLT M _ n)
@@ -622,7 +624,7 @@ variable (hΦσ : ∀ K : ULift.{u} ℕ → DerivedCategory X.Modules,
   (∀ k, IsLocallyBoundedCoherent (K k)) → IsIso (sigmaComparison Φ K))
 
 include hΦσ in
-omit [IsLocallyNoetherian Y] [Φ.IsTriangulated] in
+omit [AlgebraicGeometry.IsLocallyNoetherian Y] [Φ.IsTriangulated] in
 /-- **Even shifts of the summands do not change `χ ∘ Φ` of a direct sum.** -/
 theorem map_sigma_shift (W : ULift.{u} ℕ → DerivedCategory X.Modules) (m : ULift.{u} ℕ → ℤ)
     (hW : ∀ k, IsLocallyBoundedCoherent (W k)) (h : IsLocallyBoundedCoherent (∐ W))
@@ -788,7 +790,7 @@ theorem parityEulerClass_map_eq (M : DerivedCategory X.Modules)
       (Φ.obj ((DerivedCategory.singleFunctor X.Modules 0).obj (paritySum M 1))) := by
     obtain ⟨e⟩ := nonempty_iso_singleFunctor_homology ((t.truncGE 1).obj Q) 1
     have := StacksDraft.ExtremalDegrees.isIso_homology_truncGE 1 1 le_rfl Q
-    have hs : (paritySum M 1).IsCoherent := isCoherent_paritySum hM 1
+    have hs : (Root.SheafOfModules.IsCoherent (paritySum M 1)) := isCoherent_paritySum hM 1
     rw [parityEulerClass_congr (Φ.mapIso (e ≪≫ (DerivedCategory.singleFunctor X.Modules 1).mapIso
       ((asIso ((H 1).map ((t.truncGEπ 1).app Q))).symm ≪≫ eQ 1 zero_le_one le_rfl))),
       parityEulerClass_congr (StacksDraft.ExtremalDegrees.mapSingleShiftIso Φ (paritySum M 1) 1),
@@ -815,3 +817,4 @@ end Devissage
 
 
 end AlgebraicGeometry.ParityEulerClass
+end Stacks

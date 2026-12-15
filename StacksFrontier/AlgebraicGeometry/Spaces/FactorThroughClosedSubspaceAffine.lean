@@ -82,31 +82,33 @@ being based changed, so the motive of a rewrite in either position fails to type
 * [Stacks Project, Tag 03FX](https://stacks.math.columbia.edu/tag/03FX)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe v u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-! ### Joint surjectivity of a family presenting a coproduct -/
 
 /-- A family of morphisms `g i : Y i ⟶ T` of schemes which, under an isomorphism of `T` with
 the coproduct of the `Y i`, becomes the family of coproduct inclusions is jointly surjective:
 every point of `T` is in the image of some `g i`. -/
-theorem Scheme.exists_mem_range_of_coproductIso {I : Type u} (Y : I → Scheme.{u})
-    (T : Scheme.{u}) (e : (∐ Y) ≅ T) (g : ∀ i, Y i ⟶ T)
+theorem Scheme.exists_mem_range_of_coproductIso {I : Type u} (Y : I → AlgebraicGeometry.Scheme.{u})
+    (T : AlgebraicGeometry.Scheme.{u}) (e : (∐ Y) ≅ T) (g : ∀ i, Y i ⟶ T)
     (hg : ∀ i, Sigma.ι Y i ≫ e.hom = g i) (x : T) :
     ∃ i, x ∈ Set.range (g i) := by
-  rcases hiz : (sigmaMk Y).symm (e.inv.base x) with ⟨i, z⟩
+  rcases hiz : (AlgebraicGeometry.sigmaMk Y).symm (e.inv.base x) with ⟨i, z⟩
   refine ⟨i, z, ?_⟩
   have hz : Sigma.ι Y i z = e.inv.base x := by
-    rw [← sigmaMk_mk Y i z, ← hiz, Homeomorph.apply_symm_apply]
-  rw [← hg i, Scheme.Hom.comp_apply, hz, ← Scheme.Hom.comp_apply, e.inv_hom_id]
+    rw [← AlgebraicGeometry.sigmaMk_mk Y i z, ← hiz, Homeomorph.apply_symm_apply]
+  rw [← hg i, AlgebraicGeometry.Scheme.Hom.comp_apply, hz, ← AlgebraicGeometry.Scheme.Hom.comp_apply, e.inv_hom_id]
   rfl
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-! ### Covering a base change by the members of an open covering -/
 
@@ -122,12 +124,12 @@ The `Q i` are the preimages `φ ⁻¹ᵁ (j i).opensRange` as open subschemes of
 theorem BigFppfOver.exists_openCover_lift_of_isOpenImmersion
     {I : Type v} {W : I → BigFppfOver B S hS} {U P : BigFppfOver B S hS}
     (j : ∀ i, W i ⟶ U)
-    (hj : ∀ i, IsOpenImmersion ((BigFppfOver.toScheme B S hS).map (j i)))
+    (hj : ∀ i, AlgebraicGeometry.IsOpenImmersion ((BigFppfOver.toScheme B S hS).map (j i)))
     (hcov : ∀ x : (BigFppfOver.toScheme B S hS).obj U,
       ∃ i, x ∈ Set.range ((BigFppfOver.toScheme B S hS).map (j i)))
     (φ : P ⟶ U) :
     ∃ (Q : I → BigFppfOver B S hS) (π : ∀ i, Q i ⟶ P) (ψ : ∀ i, Q i ⟶ W i),
-      (∀ i, IsOpenImmersion ((BigFppfOver.toScheme B S hS).map (π i))) ∧
+      (∀ i, AlgebraicGeometry.IsOpenImmersion ((BigFppfOver.toScheme B S hS).map (π i))) ∧
         Sieve.ofArrows Q π ∈ BigFppfOver.topology B S hS P ∧
         ∀ i, ψ i ≫ j i = π i ≫ φ := by
   have := hj
@@ -147,21 +149,21 @@ theorem BigFppfOver.exists_openCover_lift_of_isOpenImmersion
       Set.range ((BigFppfOver.toScheme B S hS).map (j i)) := by
     rintro i _ ⟨y, rfl⟩
     exact y.property
-  set χ : ∀ i, (↑(Vo i) : Scheme.{u}) ⟶ (BigFppfOver.toScheme B S hS).obj (W i) := fun i =>
-    IsOpenImmersion.lift ((BigFppfOver.toScheme B S hS).map (j i))
+  set χ : ∀ i, (↑(Vo i) : AlgebraicGeometry.Scheme.{u}) ⟶ (BigFppfOver.toScheme B S hS).obj (W i) := fun i =>
+    AlgebraicGeometry.IsOpenImmersion.lift ((BigFppfOver.toScheme B S hS).map (j i))
       ((Vo i).ι ≫ (BigFppfOver.toScheme B S hS).map φ) (hrange i) with hχ
   have hfac : ∀ i, χ i ≫ (BigFppfOver.toScheme B S hS).map (j i) =
       (Vo i).ι ≫ (BigFppfOver.toScheme B S hS).map φ := fun i =>
-    IsOpenImmersion.lift_fac _ _ (hrange i)
+    AlgebraicGeometry.IsOpenImmersion.lift_fac _ _ (hrange i)
   have hqw : ∀ i, χ i ≫ B.inclusion.map (W i).hom =
       (Vo i).ι ≫ B.inclusion.map P.hom := fun i => by
     rw [← hw (j i), ← Category.assoc, hfac i, Category.assoc, hw φ]
   have hψ : ∀ i, ∃ q : Q i ⟶ W i, (BigFppfOver.toScheme B S hS).map q = χ i := fun i =>
     BigFppfOver.exists_hom_of_comp_eq B S hS (X := Q i) (Y := W i) (χ i) (hqw i)
   choose ψ hψmap using hψ
-  have hπimm : ∀ i, IsOpenImmersion ((BigFppfOver.toScheme B S hS).map (π i)) := fun i => by
+  have hπimm : ∀ i, AlgebraicGeometry.IsOpenImmersion ((BigFppfOver.toScheme B S hS).map (π i)) := fun i => by
     rw [hπmap i]
-    exact (inferInstance : IsOpenImmersion (Vo i).ι)
+    exact (inferInstance : AlgebraicGeometry.IsOpenImmersion (Vo i).ι)
   refine ⟨Q, π, ψ, hπimm, ?_, fun i => ?_⟩
   · refine BigFppfOver.ofArrows_mem_topology_of_isOpenImmersion B S hS π hπimm fun x => ?_
     obtain ⟨i, hi⟩ := hcov ((BigFppfOver.toScheme B S hS).map φ x)
@@ -169,7 +171,7 @@ theorem BigFppfOver.exists_openCover_lift_of_isOpenImmersion
     have hrng : Set.range ((BigFppfOver.toScheme B S hS).map (π i)) =
         (↑(Vo i) : Set ((BigFppfOver.toScheme B S hS).obj P)) := by
       rw [hπmap i]
-      exact Scheme.Opens.range_ι (Vo i)
+      exact AlgebraicGeometry.Scheme.Opens.range_ι (Vo i)
     rw [hrng]
     exact hi
   · refine (BigFppfOver.toScheme B S hS).map_injective ?_
@@ -213,11 +215,11 @@ theorem exists_comp_eq_iff_forall_isAffine_definingIdealAt_le
     (∃ g : Y ⟶ (⟨Z.val.toFunctor, Z.property.1⟩ : AlgebraicSpaces B S hS),
         g ≫ ObjectProperty.homMk Z.val.ι = h) ↔
       ∀ (U : SmallEtale B S hS X.obj),
-        IsAffine ((BigFppfOver.toScheme B S hS).obj U.obj.left) →
+        AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj U.obj.left) →
         ∀ (a : BigFppfOver B S hS) (k : a ⟶ U.obj.left) (y : yoneda.obj a ⟶ Y.obj),
           yoneda.map k ≫ U.obj.hom = y ≫ h.hom →
             definingIdealAt B S hS X Z (op U) ≤
-              RingHom.ker (Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map k).op).hom := by
+              RingHom.ker (AlgebraicGeometry.Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map k).op).hom := by
   refine ⟨fun ⟨g, hg⟩ U _ a k y hy =>
     definingIdealAt_le_ker_of_comp_eq B S hS X Y Z h g hg U k y hy, fun hker => ?_⟩
   have hrange : Subfunctor.range h.hom ≤ Z.val := by
@@ -249,7 +251,7 @@ theorem exists_comp_eq_iff_forall_isAffine_definingIdealAt_le
     rintro V m ⟨_, l, p, ⟨i⟩, rfl⟩
     set Uaff : SmallEtale B S hS X.obj :=
       ⟨CostructuredArrow.mk (yoneda.map (jj i) ≫ f), hjetale i⟩
-    have haff : IsAffine ((BigFppfOver.toScheme B S hS).obj Uaff.obj.left) := hWaff i
+    have haff : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj Uaff.obj.left) := hWaff i
     have hkey : (l ≫ π i) ≫ hfE.rep.fst' τ = (l ≫ ψ i) ≫ jj i := by
       rw [Category.assoc, ← hcomm i, Category.assoc]
     rw [map_op_app_eq_app_comp, hkey]
@@ -273,3 +275,4 @@ end Space
 end AlgebraicGeometry
 
 end
+end Stacks

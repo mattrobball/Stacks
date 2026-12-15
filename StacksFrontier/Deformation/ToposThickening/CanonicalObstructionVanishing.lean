@@ -40,9 +40,10 @@ identification.
 
 @[expose] public section
 
+namespace Stacks
 public section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.MonoidalCategory HomologicalComplex
+open _root_.CategoryTheory _root_.CategoryTheory.Limits CategoryTheory.MonoidalCategory _root_.HomologicalComplex
   CochainComplex.DerivedExtensionScalars
 attribute [local instance] HasDerivedCategory.standard
 
@@ -126,7 +127,7 @@ private theorem isZero_derivedTensor_single_of_isStrictlyLE
     {R : Type u} [CommRing R]
     (T : CochainComplex.DerivedTensor.DerivedTensorProduct R)
     (E : CochainComplex (ModuleCat.{u} R) ℤ) (b : ℤ) (hb : E.IsStrictlyLE b)
-    (hE : E.KFlat) (M : ModuleCat.{u} R) (i : ℤ) (hi : b < i) :
+    (hE : (Stacks.CochainComplex.KFlat E)) (M : ModuleCat.{u} R) (i : ℤ) (hi : b < i) :
     IsZero ((DerivedCategory.homologyFunctor (ModuleCat.{u} R) i).obj
       ((T.tensor.obj (DerivedCategory.Q.obj E)).obj
         ((DerivedCategory.singleFunctor (ModuleCat.{u} R) 0).obj M))) := by
@@ -134,7 +135,7 @@ private theorem isZero_derivedTensor_single_of_isStrictlyLE
     StacksDraft.TorAmplitude.exists_projective_representative_of_isLE
       ((DerivedCategory.singleFunctor (ModuleCat.{u} R) 0).obj M) 0
       ((DerivedCategory.isLE_iff _ 0).1 inferInstance)
-  have hPKF : P.KFlat := StacksDraft.TorAmplitude.kFlat_of_isStrictlyLE_projective P 0 hPproj
+  have hPKF : (Stacks.CochainComplex.KFlat P) := StacksDraft.TorAmplitude.kFlat_of_isStrictlyLE_projective P 0 hPproj
   have hbdd : (E ⊗ P).IsStrictlyLE (b + 0) :=
     TotalTensorComplex.tensor_isStrictlyLE E P b 0
   have : (E ⊗ P).IsStrictlyLE b := by simpa using hbdd
@@ -157,7 +158,7 @@ private theorem isLE_of_nilpotent_reduction
   have hEproj : ∀ i : ℤ, Projective (E.X i) := fun i => by
     have := hEprojective i
     infer_instance
-  have hEKF : E.KFlat := StacksDraft.TorAmplitude.kFlat_of_isStrictlyLE_projective
+  have hEKF : (Stacks.CochainComplex.KFlat E) := StacksDraft.TorAmplitude.kFlat_of_isStrictlyLE_projective
     E b hEproj
   have : D.functor.IsLeftDerivedFunctor
       (show DerivedCategory.Q (C := ModuleCat.{u} R') ⋙ D.functor ⟶
@@ -776,3 +777,4 @@ theorem canonicalObstructionMap_eq_zero_iff_exists_lift
 end Deformation.Obstruction
 
 end
+end Stacks

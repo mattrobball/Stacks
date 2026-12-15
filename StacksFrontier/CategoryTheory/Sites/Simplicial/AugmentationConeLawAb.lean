@@ -48,9 +48,10 @@ This file supplies the abelian form.
 -/
 
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 open Stacks.Topos.AbelianPushforward
 open scoped Simplicial
 
@@ -413,3 +414,4 @@ theorem abelianHomEquiv_abelianCosimplicialPushforward_iff_fiberTransitionAb'
 end CategoryTheory.SimplicialSiteSituation.Augmentation
 
 end
+end Stacks

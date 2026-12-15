@@ -114,9 +114,9 @@ work that needed it.
 -- `D(R)` for `R`-modules.
 -- `D(R)` for sheaves of modules on a small site.
 -- `D(𝒪_X)` for a scheme.
-attribute [local instance] ModuleCat.hasDerivedCategory
-attribute [local instance] SheafOfModules.hasDerivedCategory
-attribute [local instance] AlgebraicGeometry.Scheme.Modules.hasDerivedCategory
+attribute [local instance] Stacks.ModuleCat.hasDerivedCategory
+attribute [local instance] Stacks.SheafOfModules.hasDerivedCategory
+attribute [local instance] Stacks.AlgebraicGeometry.Scheme.Modules.hasDerivedCategory
 
 @[expose] public noncomputable section
 
@@ -176,10 +176,10 @@ theorem exists_isPerfect_isWeakTriangulatedGenerator_supported_of_two_opens {X :
     (hgenU : ∃ P : Stacks.Duality.QuasiCoherentSupportedDerivedCategory U.toScheme
         (⇑U.ι.base ⁻¹' T),
       IsPerfect (X := U.toScheme.toRingedSpace) P.obj ∧
-        (ObjectProperty.singleton P).IsWeakTriangulatedGenerator) :
+        (CategoryTheory.ObjectProperty.IsWeakTriangulatedGenerator (ObjectProperty.singleton P))) :
     ∃ G : Stacks.Duality.QuasiCoherentSupportedDerivedCategory X T,
       IsPerfect (X := X.toRingedSpace) G.obj ∧
-        (ObjectProperty.singleton G).IsWeakTriangulatedGenerator := by
+        (CategoryTheory.ObjectProperty.IsWeakTriangulatedGenerator (ObjectProperty.singleton G)) := by
   classical
   let : CompactSpace U.toScheme := isCompact_iff_compactSpace.mp hU
   let : IsAffine V.toScheme := IsAffine.of_isIso e.hom
@@ -272,7 +272,7 @@ theorem exists_isPerfect_isWeakTriangulatedGenerator_supported_of_two_opens {X :
     have hMVzero : IsZero ((Scheme.Modules.restrictFunctor V.ι).mapDerivedCategory.obj M) := by
       refine hKVdet _ (quasiCoherentSupported_derivedRestrict V.ι S M
         ⟨hM.1, derivedSupported_of_cohomologySupportedOn _ _ _ hMS⟩) fun n => ⟨fun a b => ?_⟩
-      have hz := (rightOrthogonal_shiftClosure_singleton_iff_forall_hom_eq_zero _ _).1 hMV n
+      have hz := (CategoryTheory.ObjectProperty.rightOrthogonal_shiftClosure_singleton_iff_forall_hom_eq_zero _ _).1 hMV n
       exact (hz a).trans (hz b).symm
     exact isZero_of_isZero_derivedRestrict_of_cover U V hcover hMU hMVzero
   -- The generator, and the two assertions about it.
@@ -287,7 +287,7 @@ theorem exists_isPerfect_isWeakTriangulatedGenerator_supported_of_two_opens {X :
   let Qo : AX.FullSubcategory := ⟨Q, hQmem⟩
   let Ko : AX.FullSubcategory := ⟨K, hKmem⟩
   have hret : Retract P ((liftDerivedRestrict U.ι AX BU hres).obj Qo) :=
-    ObjectProperty.retractOfι BU i p hip
+    CategoryTheory.ObjectProperty.retractOfι BU i p hip
   let : HasBinaryBiproducts AX.FullSubcategory := HasBinaryBiproducts.of_hasBinaryProducts
   let G : AX.FullSubcategory := Qo ⊞ Ko
   refine ⟨G, ?_, ?_⟩

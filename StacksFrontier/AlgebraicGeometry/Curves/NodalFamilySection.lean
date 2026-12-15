@@ -41,9 +41,10 @@ separably closed residue field has a rational point" used in [Stacks, Tag 0CEH].
 * [Stacks Project, Tag 0CEH](https://stacks.math.columbia.edu/tag/0CEH)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory Limits AlgebraicGeometry Opposite TopologicalSpace IsLocalRing
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.AlgebraicGeometry Opposite _root_.TopologicalSpace _root_.IsLocalRing
 
 universe u
 
@@ -141,8 +142,8 @@ theorem exists_smoothLocus_point_of_nodal {R' : Type u} [CommRing R'] [IsLocalRi
   set s : Spec (.of R') := closedPoint R'
   set κ := (Spec (.of R')).residueField s
   set f' := q.fiberToSpecResidueField s
-  have hGR : GeometricallyReduced f' := geometricallyReduced_fiber_of_nodal q hq s hne
-  have : IsReduced (q.fiber s) := isReduced_of_geometricallyReduced (k := κ) f'
+  have hGR : AlgebraicGeometry.GeometricallyReduced f' := geometricallyReduced_fiber_of_nodal q hq s hne
+  have : AlgebraicGeometry.IsReduced (q.fiber s) := isReduced_of_geometricallyReduced (k := κ) f'
   have : LocallyOfFinitePresentation f' :=
     MorphismProperty.IsStableUnderBaseChange.of_isPullback
       (IsPullback.of_hasPullback q ((Spec (.of R')).fromSpecResidueField s)) inferInstance
@@ -203,3 +204,4 @@ theorem exists_section_of_nodal {R' : Type u} [CommRing R'] [HenselianLocalRing 
 end AlgebraicGeometry
 
 end
+end Stacks

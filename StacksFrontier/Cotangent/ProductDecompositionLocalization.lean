@@ -77,11 +77,13 @@ attaching all of it to the product-decomposition files.
 * [Stacks Project, Tag 08SC](https://stacks.math.columbia.edu/tag/08SC)
 -/
 
+namespace Stacks
 @[expose] public section
 
 universe u
 
 namespace IsLocalization
+open scoped _root_.IsLocalization
 
 variable {R B C : Type u} [CommRing R] [CommRing B] [CommRing C] [Algebra R B] [Algebra R C]
   {x : R}
@@ -202,8 +204,9 @@ theorem isPushout_of_isUnit (R' : Type u) [CommRing R'] [Algebra R R'] [IsLocali
 end IsLocalization
 
 namespace CommAlgCat
+open scoped _root_.CommAlgCat
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 variable {R : Type u} [CommRing R]
 
@@ -221,3 +224,4 @@ theorem torIndependent_localization_away (x : R) (R' : Type u) [CommRing R'] [Al
 end CommAlgCat
 
 end
+end Stacks

@@ -60,15 +60,17 @@ flatness at a stage) allows.
 * [Stacks Project, Tag 03XP](https://stacks.math.columbia.edu/tag/03XP)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space.QuotientSituation
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-- **Stacks 082Q, corrected.**  In Situation 082M assume that (a) `f : X ⟶ Y` is quasi-compact
 and quasi-separated, and also locally of finite presentation, and (b) `F` is of finite
@@ -86,7 +88,7 @@ theorem finitePresentationQuotientsFunctor_limitPreserving_of_isLocallyOfFiniteP
     (D : QuotientSituation B S hS) (hqc : IsQuasiCompact B S hS D.f.hom)
     (hqs : IsQuasiSeparated B S hS D.f.hom)
     (hlfp : IsLocallyOfFinitePresentation B S hS D.f.hom)
-    (hF : D.F.IsFinitePresentationOnSite) :
+    (hF : (SheafOfModules.IsFinitePresentationOnSite D.F)) :
     LimitPreserving.{u, u + 1, u, u} D.testScheme D.finitePresentationQuotientsFunctor :=
   D.limitPreserving_finitePresentationQuotientsFunctor_of_affineCase hF ⟨hlfp, hqc, hqs⟩
     limitPreserving_finitePresentationQuotientsFunctor_affine
@@ -94,3 +96,4 @@ theorem finitePresentationQuotientsFunctor_limitPreserving_of_isLocallyOfFiniteP
 end AlgebraicGeometry.Space.QuotientSituation
 
 end
+end Stacks

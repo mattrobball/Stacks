@@ -22,14 +22,16 @@ extension restricts to the given morphism on `U` because `ℙ¹_k` is reduced an
 * `AlgebraicGeometry.exists_section_eq_comp_of_opens_projectiveLineProj`: the constancy.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 open Stacks.AlgebraicGeometry.ProjPolyChart
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 variable {k : Type u} [Field k]
 
@@ -37,15 +39,15 @@ variable {k : Type u} [Field k]
 constant.** Let `G` be a group scheme over a field `k` which is a proper variety over `k` and let
 `U` be a nonempty open of `ℙ¹_k`. A morphism `f : U ⟶ G` over `k` is the structure morphism of
 `U` followed by a section of `G ⟶ Spec k`. -/
-theorem exists_section_eq_comp_of_opens_projectiveLineProj (G : Over (Spec (.of k)))
+theorem exists_section_eq_comp_of_opens_projectiveLineProj (G : Over (AlgebraicGeometry.Spec (.of k)))
     [GrpObj G] [IsProperVariety k G.hom] (U : (projectiveLineProj k).Opens)
     (hU : (U : Set (projectiveLineProj k)).Nonempty) (f : U.toScheme ⟶ G.left)
     (hf : f ≫ G.hom = U.ι ≫ projToSpecCoeff k 1) :
-    ∃ c : Spec (.of k) ⟶ G.left, c ≫ G.hom = 𝟙 _ ∧ f = U.ι ≫ projToSpecCoeff k 1 ≫ c := by
-  let X : Over (Spec (.of k)) := Over.mk (projToSpecCoeff k 1)
+    ∃ c : AlgebraicGeometry.Spec (.of k) ⟶ G.left, c ≫ G.hom = 𝟙 _ ∧ f = U.ι ≫ projToSpecCoeff k 1 ≫ c := by
+  let X : Over (AlgebraicGeometry.Spec (.of k)) := Over.mk (projToSpecCoeff k 1)
   have : IsCurve k X.hom := isCurve_projToSpecCoeff_one k
   have : IsNormal X.left := Stacks.ResolutionOfSurfaces.isNormal_projectiveLineProj k
-  have : IsIntegral X.left := inferInstanceAs (IsIntegral (projectiveLineProj k))
+  have : AlgebraicGeometry.IsIntegral X.left := inferInstanceAs (AlgebraicGeometry.IsIntegral (projectiveLineProj k))
   have : IrreducibleSpace (projectiveLineProj k) := inferInstanceAs (IrreducibleSpace X.left)
   have hdense : Dense (U : Set (projectiveLineProj k)) := U.is_open'.dense hU
   let p : X.left.PartialMap G.left := ⟨U, hdense, f⟩
@@ -53,12 +55,13 @@ theorem exists_section_eq_comp_of_opens_projectiveLineProj (G : Over (Spec (.of 
   obtain ⟨g, hg⟩ := (toRationalMap_bijective k X G).2 ⟨p.toRationalMap, inferInstance⟩
   have hgp : g.left.toRationalMap = p.toRationalMap := congrArg Subtype.val hg
   have heq : p.equiv g.left.toPartialMap :=
-    (Scheme.PartialMap.toRationalMap_eq_iff).mp hgp.symm
+    (AlgebraicGeometry.Scheme.PartialMap.toRationalMap_eq_iff).mp hgp.symm
   have hfg : f = U.ι ≫ g.left :=
-    (Scheme.PartialMap.equiv_toPartialMap_iff_of_isSeparated X.hom G.hom (Over.w g)).mp heq
+    (AlgebraicGeometry.Scheme.PartialMap.equiv_toPartialMap_iff_of_isSeparated X.hom G.hom (Over.w g)).mp heq
   obtain ⟨c, hc, hgc⟩ := exists_section_eq_comp_of_projectiveLineProj G g.left (Over.w g)
   exact ⟨c, hc, by rw [hfg, hgc]⟩
 
 end AlgebraicGeometry
 
 end
+end Stacks

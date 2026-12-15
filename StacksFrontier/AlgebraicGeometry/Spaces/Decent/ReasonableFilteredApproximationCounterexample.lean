@@ -65,9 +65,10 @@ the forward direction of
 * [Stacks Project, Tag 03BS](https://stacks.math.columbia.edu/tag/03BS)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
@@ -175,3 +176,4 @@ theorem exists_quasiCompact_reasonable_isEmpty_directedApproximation (k : Type u
 end AlgebraicGeometry.Space
 
 end
+end Stacks

@@ -72,9 +72,10 @@ the tag sits on the discharged forms in
 * [Stacks Project, Tag 02WW](https://stacks.math.columbia.edu/tag/02WW)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits Opposite
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
@@ -151,3 +152,4 @@ noncomputable def quotientPresentation_of_coveringSieveDescent
 end AlgebraicGeometry.Space
 
 end
+end Stacks

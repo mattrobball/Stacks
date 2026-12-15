@@ -128,55 +128,55 @@ end Stacks.Groupoids
 
 namespace AlgebraicGeometry
 
-add_to_stacks 022Q "the relation on points" Function.SourceTargetRel
+add_to_stacks 022Q "the relation on points" Stacks.Function.SourceTargetRel
 
 variable {S : Scheme.{u}}
 
 namespace PreRelation
 
 /-- A field-valued point of an `S`-scheme, regarded as an `S`-scheme itself. -/
-private noncomputable def pointOver {X : Over S} (p : FieldValuedPoint X.left) : Over S :=
+private noncomputable def _root_.Stacks.AlgebraicGeometry.PreRelation.pointOver {X : Over S} (p : Stacks.AlgebraicGeometry.FieldValuedPoint X.left) : Over S :=
   Over.mk (p.map ≫ X.hom)
 
 /-- A field-valued point of an `S`-scheme, regarded as a morphism of `S`-schemes. -/
-private noncomputable def pointHom {X : Over S} (p : FieldValuedPoint X.left) :
-    pointOver p ⟶ X :=
+private noncomputable def _root_.Stacks.AlgebraicGeometry.PreRelation.pointHom {X : Over S} (p : Stacks.AlgebraicGeometry.FieldValuedPoint X.left) :
+    Stacks.AlgebraicGeometry.PreRelation.pointOver p ⟶ X :=
   Over.homMk p.map
 
-private lemma pointHom_point {X : Over S} (p : FieldValuedPoint X.left) :
-    (pointHom p).left.base (IsLocalRing.closedPoint p.carrier) = p.point := rfl
+private lemma _root_.Stacks.AlgebraicGeometry.PreRelation.pointHom_point {X : Over S} (p : Stacks.AlgebraicGeometry.FieldValuedPoint X.left) :
+    (Stacks.AlgebraicGeometry.PreRelation.pointHom p).left.base (IsLocalRing.closedPoint p.carrier) = p.point := rfl
 
-private lemma pointHom_comp_point {X Y : Over S} (p : FieldValuedPoint X.left) (f : X ⟶ Y) :
-    (pointHom p ≫ f).left.base (IsLocalRing.closedPoint p.carrier) = f.left.base p.point := rfl
+private lemma _root_.Stacks.AlgebraicGeometry.PreRelation.pointHom_comp_point {X Y : Over S} (p : Stacks.AlgebraicGeometry.FieldValuedPoint X.left) (f : X ⟶ Y) :
+    (Stacks.AlgebraicGeometry.PreRelation.pointHom p ≫ f).left.base (IsLocalRing.closedPoint p.carrier) = f.left.base p.point := rfl
 
 /-- The image of a field-valued point under a morphism of schemes. -/
-private noncomputable def mapFieldPoint {X Y : Scheme.{u}} (f : X ⟶ Y)
-    (p : FieldValuedPoint X) : FieldValuedPoint Y where
+private noncomputable def _root_.Stacks.AlgebraicGeometry.PreRelation.mapFieldPoint {X Y : Scheme.{u}} (f : X ⟶ Y)
+    (p : Stacks.AlgebraicGeometry.FieldValuedPoint X) : Stacks.AlgebraicGeometry.FieldValuedPoint Y where
   carrier := p.carrier
   map := p.map ≫ f
 
-private lemma mapFieldPoint_point {X Y : Scheme.{u}} (f : X ⟶ Y) (p : FieldValuedPoint X) :
-    (mapFieldPoint f p).point = f.base p.point :=
+private lemma _root_.Stacks.AlgebraicGeometry.PreRelation.mapFieldPoint_point {X Y : Scheme.{u}} (f : X ⟶ Y) (p : Stacks.AlgebraicGeometry.FieldValuedPoint X) :
+    (Stacks.AlgebraicGeometry.PreRelation.mapFieldPoint f p).point = f.base p.point :=
   rfl
 
-private lemma canonicalFieldPoint_point {X : Scheme.{u}} (x : X) :
-    (FieldValuedPoint.canonical X x).point = x :=
+private lemma _root_.Stacks.AlgebraicGeometry.PreRelation.canonicalFieldPoint_point {X : Scheme.{u}} (x : X) :
+    (Stacks.AlgebraicGeometry.FieldValuedPoint.canonical X x).point = x :=
   Scheme.fromSpecResidueField_apply x _
 
-private lemma point_eq_of_dominates {X : Scheme.{u}}
-    {p q : FieldValuedPoint X} (h : p.Dominates q) : p.point = q.point :=
-  (FieldValuedPoint.hasCommonExtension_iff_point_eq p q).mp ⟨p, ⟨𝟙 _, by simp⟩, h⟩
+private lemma _root_.Stacks.AlgebraicGeometry.PreRelation.point_eq_of_dominates {X : Scheme.{u}}
+    {p q : Stacks.AlgebraicGeometry.FieldValuedPoint X} (h : p.Dominates q) : p.point = q.point :=
+  (Stacks.AlgebraicGeometry.FieldValuedPoint.hasCommonExtension_iff_point_eq p q).mp ⟨p, ⟨𝟙 _, by simp⟩, h⟩
 
-private lemma mapFieldPoint_canonical_point {X Y : Scheme.{u}} (f : X ⟶ Y) (x : X) :
-    (mapFieldPoint f (FieldValuedPoint.canonical X x)).point = f.base x := by
-  rw [mapFieldPoint_point, canonicalFieldPoint_point]
+private lemma _root_.Stacks.AlgebraicGeometry.PreRelation.mapFieldPoint_canonical_point {X Y : Scheme.{u}} (f : X ⟶ Y) (x : X) :
+    (Stacks.AlgebraicGeometry.PreRelation.mapFieldPoint f (Stacks.AlgebraicGeometry.FieldValuedPoint.canonical X x)).point = f.base x := by
+  rw [Stacks.AlgebraicGeometry.PreRelation.mapFieldPoint_point, Stacks.AlgebraicGeometry.PreRelation.canonicalFieldPoint_point]
 
 /-- A field-valued point of `U` lifted through a morphism `g : R ⟶ U` along a factorization
 of its map. -/
-private noncomputable def liftPointMap {R U : Over S} (g : R ⟶ U)
-    (q : FieldValuedPoint R.left) (p : FieldValuedPoint U.left)
+private noncomputable def _root_.Stacks.AlgebraicGeometry.PreRelation.liftPointMap {R U : Over S} (g : R ⟶ U)
+    (q : Stacks.AlgebraicGeometry.FieldValuedPoint R.left) (p : Stacks.AlgebraicGeometry.FieldValuedPoint U.left)
     (f : Spec (.of p.carrier) ⟶ Spec (.of q.carrier))
-    (h : f ≫ q.map ≫ g.left = p.map) : pointOver p ⟶ R :=
+    (h : f ≫ q.map ≫ g.left = p.map) : Stacks.AlgebraicGeometry.PreRelation.pointOver p ⟶ R :=
   Over.homMk (f ≫ q.map) (by
     calc
       (f ≫ q.map) ≫ R.hom = (f ≫ q.map ≫ g.left) ≫ U.hom := by
@@ -184,113 +184,113 @@ private noncomputable def liftPointMap {R U : Over S} (g : R ⟶ U)
         simp [Category.assoc]
       _ = p.map ≫ U.hom := by rw [h])
 
-private lemma liftPointMap_comp {R U : Over S} (g : R ⟶ U)
-    (q : FieldValuedPoint R.left) (p : FieldValuedPoint U.left)
+private lemma _root_.Stacks.AlgebraicGeometry.PreRelation.liftPointMap_comp {R U : Over S} (g : R ⟶ U)
+    (q : Stacks.AlgebraicGeometry.FieldValuedPoint R.left) (p : Stacks.AlgebraicGeometry.FieldValuedPoint U.left)
     (f : Spec (.of p.carrier) ⟶ Spec (.of q.carrier))
     (h : f ≫ q.map ≫ g.left = p.map) :
-    liftPointMap g q p f h ≫ g = pointHom p := by
+    Stacks.AlgebraicGeometry.PreRelation.liftPointMap g q p f h ≫ g = Stacks.AlgebraicGeometry.PreRelation.pointHom p := by
   ext
   exact h
 
 /-- Composing a lifted point with `k` gives a point with the same image as the lifted point
 under `k`. -/
-private lemma liftPointMap_point {R U V : Over S} (g : R ⟶ U) (k : R ⟶ V)
-    (q : FieldValuedPoint R.left) (p : FieldValuedPoint U.left)
+private lemma _root_.Stacks.AlgebraicGeometry.PreRelation.liftPointMap_point {R U V : Over S} (g : R ⟶ U) (k : R ⟶ V)
+    (q : Stacks.AlgebraicGeometry.FieldValuedPoint R.left) (p : Stacks.AlgebraicGeometry.FieldValuedPoint U.left)
     (f : Spec (.of p.carrier) ⟶ Spec (.of q.carrier))
     (h : f ≫ q.map ≫ g.left = p.map) :
-    (⟨p.carrier, (liftPointMap g q p f h ≫ k).left⟩ : FieldValuedPoint V.left).point =
-      (mapFieldPoint k.left q).point :=
-  point_eq_of_dominates ⟨f, (Category.assoc _ _ _).symm⟩
+    (⟨p.carrier, (Stacks.AlgebraicGeometry.PreRelation.liftPointMap g q p f h ≫ k).left⟩ : Stacks.AlgebraicGeometry.FieldValuedPoint V.left).point =
+      (Stacks.AlgebraicGeometry.PreRelation.mapFieldPoint k.left q).point :=
+  Stacks.AlgebraicGeometry.PreRelation.point_eq_of_dominates ⟨f, (Category.assoc _ _ _).symm⟩
 
-private lemma point_rel_of_rel {R U X : Over S} (j : Stacks.Groupoids.PreRelation R U)
-    (p : FieldValuedPoint X.left) {a b : pointOver p ⟶ U}
+private lemma _root_.Stacks.AlgebraicGeometry.PreRelation.point_rel_of_rel {R U X : Over S} (j : Stacks.Groupoids.PreRelation R U)
+    (p : Stacks.AlgebraicGeometry.FieldValuedPoint X.left) {a b : Stacks.AlgebraicGeometry.PreRelation.pointOver p ⟶ U}
     (h : j.Rel a b) :
-    Function.SourceTargetRel j.source.left.base j.target.left.base
+    Stacks.Function.SourceTargetRel j.source.left.base j.target.left.base
       (a.left.base (IsLocalRing.closedPoint p.carrier))
       (b.left.base (IsLocalRing.closedPoint p.carrier)) := by
   rcases h with ⟨r, hrt, hrs⟩
-  let c : (pointOver p).left := IsLocalRing.closedPoint p.carrier
+  let c : (Stacks.AlgebraicGeometry.PreRelation.pointOver p).left := IsLocalRing.closedPoint p.carrier
   change Spec (.of p.carrier) at c
   refine ⟨r.left.base c, ?_, ?_⟩
   · change j.target.left.base (r.left.base c) = a.left.base c
     change (r.left ≫ j.target.left) c = a.left.base c
-    exact congrArg (fun f : _ => f c) (congrArg (fun f : pointOver p ⟶ U => f.left) hrt)
+    exact congrArg (fun f : _ => f c) (congrArg (fun f : Stacks.AlgebraicGeometry.PreRelation.pointOver p ⟶ U => f.left) hrt)
   · change j.source.left.base (r.left.base c) = b.left.base c
     change (r.left ≫ j.source.left) c = b.left.base c
-    exact congrArg (fun f : _ => f c) (congrArg (fun f : pointOver p ⟶ U => f.left) hrs)
+    exact congrArg (fun f : _ => f c) (congrArg (fun f : Stacks.AlgebraicGeometry.PreRelation.pointOver p ⟶ U => f.left) hrs)
 
 /-- **Stacks Project, Tag 022Q.** A pre-equivalence relation induces an equivalence relation on
 the underlying points of the scheme. -/
 @[stacks 022Q]
-theorem equivalence_sourceTargetRel {R U : Over S} (j : Stacks.Groupoids.PreRelation R U)
+theorem _root_.Stacks.AlgebraicGeometry.PreRelation.equivalence_sourceTargetRel {R U : Over S} (j : Stacks.Groupoids.PreRelation R U)
     (hj : Stacks.Groupoids.IsPreEquivalenceRelation j) :
-    Equivalence (Function.SourceTargetRel j.source.left.base j.target.left.base) := by
+    _root_.Equivalence (Stacks.Function.SourceTargetRel j.source.left.base j.target.left.base) := by
   constructor
   · intro x
-    let p := FieldValuedPoint.canonical U.left x
-    have hrel : j.Rel (pointHom p) (pointHom p) := (hj (pointOver p)).refl _
-    have hpoint := point_rel_of_rel j p hrel
-    rw [pointHom_point] at hpoint
-    simpa [p, canonicalFieldPoint_point] using hpoint
+    let p := Stacks.AlgebraicGeometry.FieldValuedPoint.canonical U.left x
+    have hrel : j.Rel (Stacks.AlgebraicGeometry.PreRelation.pointHom p) (Stacks.AlgebraicGeometry.PreRelation.pointHom p) := (hj (Stacks.AlgebraicGeometry.PreRelation.pointOver p)).refl _
+    have hpoint := Stacks.AlgebraicGeometry.PreRelation.point_rel_of_rel j p hrel
+    rw [Stacks.AlgebraicGeometry.PreRelation.pointHom_point] at hpoint
+    simpa [p, Stacks.AlgebraicGeometry.PreRelation.canonicalFieldPoint_point] using hpoint
   · intro x y hxy
     rcases hxy with ⟨r, hrt, hrs⟩
-    let q := FieldValuedPoint.canonical R.left r
-    let qt := mapFieldPoint j.target.left q
-    let qs := mapFieldPoint j.source.left q
-    have hqt : qt.point = x := (mapFieldPoint_canonical_point _ _).trans hrt
-    have hqs : qs.point = y := (mapFieldPoint_canonical_point _ _).trans hrs
-    have hrel : j.Rel (pointHom q ≫ j.target) (pointHom q ≫ j.source) :=
-      ⟨pointHom q, rfl, rfl⟩
-    have hsym := (hj (pointOver q)).symm hrel
-    have hpoint := point_rel_of_rel j q hsym
-    rw [pointHom_comp_point, pointHom_comp_point] at hpoint
+    let q := Stacks.AlgebraicGeometry.FieldValuedPoint.canonical R.left r
+    let qt := Stacks.AlgebraicGeometry.PreRelation.mapFieldPoint j.target.left q
+    let qs := Stacks.AlgebraicGeometry.PreRelation.mapFieldPoint j.source.left q
+    have hqt : qt.point = x := (Stacks.AlgebraicGeometry.PreRelation.mapFieldPoint_canonical_point _ _).trans hrt
+    have hqs : qs.point = y := (Stacks.AlgebraicGeometry.PreRelation.mapFieldPoint_canonical_point _ _).trans hrs
+    have hrel : j.Rel (Stacks.AlgebraicGeometry.PreRelation.pointHom q ≫ j.target) (Stacks.AlgebraicGeometry.PreRelation.pointHom q ≫ j.source) :=
+      ⟨Stacks.AlgebraicGeometry.PreRelation.pointHom q, rfl, rfl⟩
+    have hsym := (hj (Stacks.AlgebraicGeometry.PreRelation.pointOver q)).symm hrel
+    have hpoint := Stacks.AlgebraicGeometry.PreRelation.point_rel_of_rel j q hsym
+    rw [Stacks.AlgebraicGeometry.PreRelation.pointHom_comp_point, Stacks.AlgebraicGeometry.PreRelation.pointHom_comp_point] at hpoint
     rw [← hqt, ← hqs]
     exact hpoint
   · intro x y z hxy hyz
     rcases hxy with ⟨r₁, hr₁t, hr₁s⟩
     rcases hyz with ⟨r₂, hr₂t, hr₂s⟩
-    let q₁ := FieldValuedPoint.canonical R.left r₁
-    let q₂ := FieldValuedPoint.canonical R.left r₂
-    let q₁t := mapFieldPoint j.target.left q₁
-    let q₁s := mapFieldPoint j.source.left q₁
-    let q₂t := mapFieldPoint j.target.left q₂
-    let q₂s := mapFieldPoint j.source.left q₂
-    have hq₁t : q₁t.point = x := (mapFieldPoint_canonical_point _ _).trans hr₁t
-    have hq₁s : q₁s.point = y := (mapFieldPoint_canonical_point _ _).trans hr₁s
-    have hq₂t : q₂t.point = y := (mapFieldPoint_canonical_point _ _).trans hr₂t
-    have hq₂s : q₂s.point = z := (mapFieldPoint_canonical_point _ _).trans hr₂s
+    let q₁ := Stacks.AlgebraicGeometry.FieldValuedPoint.canonical R.left r₁
+    let q₂ := Stacks.AlgebraicGeometry.FieldValuedPoint.canonical R.left r₂
+    let q₁t := Stacks.AlgebraicGeometry.PreRelation.mapFieldPoint j.target.left q₁
+    let q₁s := Stacks.AlgebraicGeometry.PreRelation.mapFieldPoint j.source.left q₁
+    let q₂t := Stacks.AlgebraicGeometry.PreRelation.mapFieldPoint j.target.left q₂
+    let q₂s := Stacks.AlgebraicGeometry.PreRelation.mapFieldPoint j.source.left q₂
+    have hq₁t : q₁t.point = x := (Stacks.AlgebraicGeometry.PreRelation.mapFieldPoint_canonical_point _ _).trans hr₁t
+    have hq₁s : q₁s.point = y := (Stacks.AlgebraicGeometry.PreRelation.mapFieldPoint_canonical_point _ _).trans hr₁s
+    have hq₂t : q₂t.point = y := (Stacks.AlgebraicGeometry.PreRelation.mapFieldPoint_canonical_point _ _).trans hr₂t
+    have hq₂s : q₂s.point = z := (Stacks.AlgebraicGeometry.PreRelation.mapFieldPoint_canonical_point _ _).trans hr₂s
     have hmid : q₁s.point = q₂t.point := hq₁s.trans hq₂t.symm
-    rcases (FieldValuedPoint.hasCommonExtension_iff_point_eq q₁s q₂t).2 hmid with
+    rcases (Stacks.AlgebraicGeometry.FieldValuedPoint.hasCommonExtension_iff_point_eq q₁s q₂t).2 hmid with
       ⟨p, ⟨f₁, hf₁⟩, ⟨f₂, hf₂⟩⟩
-    let r₁' := liftPointMap j.source q₁ p f₁ hf₁
-    let r₂' := liftPointMap j.target q₂ p f₂ hf₂
-    have h₁ : j.Rel (r₁' ≫ j.target) (pointHom p) :=
-      ⟨r₁', rfl, liftPointMap_comp j.source q₁ p f₁ hf₁⟩
-    have h₂ : j.Rel (pointHom p) (r₂' ≫ j.source) :=
-      ⟨r₂', liftPointMap_comp j.target q₂ p f₂ hf₂, rfl⟩
-    have htr := (hj (pointOver p)).trans h₁ h₂
-    let xExt : FieldValuedPoint U.left :=
+    let r₁' := Stacks.AlgebraicGeometry.PreRelation.liftPointMap j.source q₁ p f₁ hf₁
+    let r₂' := Stacks.AlgebraicGeometry.PreRelation.liftPointMap j.target q₂ p f₂ hf₂
+    have h₁ : j.Rel (r₁' ≫ j.target) (Stacks.AlgebraicGeometry.PreRelation.pointHom p) :=
+      ⟨r₁', rfl, Stacks.AlgebraicGeometry.PreRelation.liftPointMap_comp j.source q₁ p f₁ hf₁⟩
+    have h₂ : j.Rel (Stacks.AlgebraicGeometry.PreRelation.pointHom p) (r₂' ≫ j.source) :=
+      ⟨r₂', Stacks.AlgebraicGeometry.PreRelation.liftPointMap_comp j.target q₂ p f₂ hf₂, rfl⟩
+    have htr := (hj (Stacks.AlgebraicGeometry.PreRelation.pointOver p)).trans h₁ h₂
+    let xExt : Stacks.AlgebraicGeometry.FieldValuedPoint U.left :=
       { carrier := p.carrier, map := (r₁' ≫ j.target).left }
-    let zExt : FieldValuedPoint U.left :=
+    let zExt : Stacks.AlgebraicGeometry.FieldValuedPoint U.left :=
       { carrier := p.carrier, map := (r₂' ≫ j.source).left }
-    have hfinal : Function.SourceTargetRel j.source.left.base j.target.left.base
+    have hfinal : Stacks.Function.SourceTargetRel j.source.left.base j.target.left.base
         xExt.point zExt.point :=
-      point_rel_of_rel j p htr
-    have hx : xExt.point = x := (liftPointMap_point j.source j.target q₁ p f₁ hf₁).trans hq₁t
-    have hz : zExt.point = z := (liftPointMap_point j.target j.source q₂ p f₂ hf₂).trans hq₂s
+      Stacks.AlgebraicGeometry.PreRelation.point_rel_of_rel j p htr
+    have hx : xExt.point = x := (Stacks.AlgebraicGeometry.PreRelation.liftPointMap_point j.source j.target q₁ p f₁ hf₁).trans hq₁t
+    have hz : zExt.point = z := (Stacks.AlgebraicGeometry.PreRelation.liftPointMap_point j.target j.source q₂ p f₂ hf₂).trans hq₂s
     simpa [hx, hz] using hfinal
 
 variable {R U U' : Over S} (j : Stacks.Groupoids.PreRelation R U)
 
 /-- The scheme underlying the restriction of a pre-relation along `g`. -/
-noncomputable abbrev restriction (g : U' ⟶ U) : Over S :=
+noncomputable abbrev _root_.Stacks.AlgebraicGeometry.PreRelation.restriction (g : U' ⟶ U) : Over S :=
   pullback (prod.map g g) j
 
 /-- The restriction of a pre-relation along `g`. -/
 @[stacks 02V8 "the restricted pre-relation",
   stacks 02V9 "the restriction R|_{U'} of a pre-relation along U' -> U"]
-noncomputable abbrev restrict (g : U' ⟶ U) :
-    Stacks.Groupoids.PreRelation (restriction j g) U' :=
+noncomputable abbrev _root_.Stacks.AlgebraicGeometry.PreRelation.restrict (g : U' ⟶ U) :
+    Stacks.Groupoids.PreRelation (Stacks.AlgebraicGeometry.PreRelation.restriction j g) U' :=
   pullback.fst (prod.map g g) j
 
 add_to_stacks 02V8 "preservation of relations" CategoryTheory.Limits.pullback.fst_of_mono
@@ -298,11 +298,11 @@ add_to_ega "I 3.3.12" "more general" CategoryTheory.Limits.pullback.fst_of_mono
 
 /-- Restriction preserves pre-equivalence relations. -/
 @[stacks 02V8 "preservation of pre-equivalence relations"]
-theorem isPreEquivalenceRelation_restrict (g : U' ⟶ U)
+theorem _root_.Stacks.AlgebraicGeometry.PreRelation.isPreEquivalenceRelation_restrict (g : U' ⟶ U)
     (hj : Stacks.Groupoids.IsPreEquivalenceRelation j) :
-    Stacks.Groupoids.IsPreEquivalenceRelation (restrict j g) := by
+    Stacks.Groupoids.IsPreEquivalenceRelation (Stacks.AlgebraicGeometry.PreRelation.restrict j g) := by
   intro T
-  let liftRel : ∀ {x y : T ⟶ U'}, j.Rel (x ≫ g) (y ≫ g) → (restrict j g).Rel x y := by
+  let liftRel : ∀ {x y : T ⟶ U'}, j.Rel (x ≫ g) (y ≫ g) → (Stacks.AlgebraicGeometry.PreRelation.restrict j g).Rel x y := by
     rintro x y ⟨r, hr₁, hr₂⟩
     have hcomm : prod.lift x y ≫ prod.map g g = r ≫ j := by
       apply prod.hom_ext
@@ -310,24 +310,24 @@ theorem isPreEquivalenceRelation_restrict (g : U' ⟶ U)
     refine ⟨pullback.lift (prod.lift x y) r hcomm, ?_, ?_⟩
     all_goals rw [← Category.assoc, pullback.lift_fst]; simp
   let forgetRel : ∀ {x y : T ⟶ U'},
-      (restrict j g).Rel x y → j.Rel (x ≫ g) (y ≫ g) := by
+      (Stacks.AlgebraicGeometry.PreRelation.restrict j g).Rel x y → j.Rel (x ≫ g) (y ≫ g) := by
     rintro x y ⟨r, hr₁, hr₂⟩
     refine ⟨r ≫ pullback.snd (prod.map g g) j, ?_, ?_⟩
     all_goals rw [Category.assoc, ← pullback.condition_assoc]
-    · simpa [restrict, Category.assoc] using congrArg (fun k => k ≫ g) hr₁
-    · simpa [restrict, Category.assoc] using congrArg (fun k => k ≫ g) hr₂
+    · simpa [Stacks.AlgebraicGeometry.PreRelation.restrict, Category.assoc] using congrArg (fun k => k ≫ g) hr₁
+    · simpa [Stacks.AlgebraicGeometry.PreRelation.restrict, Category.assoc] using congrArg (fun k => k ≫ g) hr₂
   exact ⟨fun x => liftRel ((hj T).refl (x ≫ g)),
     fun {_ _} h => liftRel ((hj T).symm (forgetRel h)),
     fun {_ _ _} hxy hyz => liftRel ((hj T).trans (forgetRel hxy) (forgetRel hyz))⟩
 
 /-- Restriction preserves equivalence relations. -/
 @[stacks 02V8 "preservation of equivalence relations"]
-instance isEquivalenceRelation_restrict (g : U' ⟶ U)
+instance _root_.Stacks.AlgebraicGeometry.PreRelation.isEquivalenceRelation_restrict (g : U' ⟶ U)
     [hj : CategoryTheory.IsEquivalenceRelation j.target j.source] :
-    CategoryTheory.IsEquivalenceRelation (restrict j g).target (restrict j g).source := by
+    CategoryTheory.IsEquivalenceRelation (Stacks.AlgebraicGeometry.PreRelation.restrict j g).target (Stacks.AlgebraicGeometry.PreRelation.restrict j g).source := by
   rw [Stacks.Groupoids.isEquivalenceRelation_iff_mono_and_isPreEquivalenceRelation] at hj ⊢
   let _ : Mono j := hj.1
-  exact ⟨inferInstance, isPreEquivalenceRelation_restrict j g hj.2⟩
+  exact ⟨inferInstance, Stacks.AlgebraicGeometry.PreRelation.isPreEquivalenceRelation_restrict j g hj.2⟩
 
 end PreRelation
 

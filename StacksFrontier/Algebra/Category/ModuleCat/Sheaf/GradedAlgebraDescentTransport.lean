@@ -60,13 +60,15 @@ for a chain of presentations of one sheaf of graded algebras.
 * [Stacks Project, Tag 0FQW](https://stacks.math.columbia.edu/tag/0FQW)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory Opposite
+open _root_.CategoryTheory Opposite
 
 universe t a v u
 
 namespace SheafOfModules.GradedAlgebra
+open scoped _root_.SheafOfModules
 
 section Transport
 
@@ -145,3 +147,4 @@ end Link
 end SheafOfModules.GradedAlgebra
 
 end
+end Stacks

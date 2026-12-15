@@ -173,9 +173,10 @@ privately and for the other Milnor functor, as `isIso_milnorMap_of_proIso` of
 * [Stacks Project, Tag 0CQH](https://stacks.math.columbia.edu/tag/0CQH)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Pretriangulated Opposite
+open _root_.CategoryTheory CategoryTheory.Limits _root_.CategoryTheory.Pretriangulated Opposite
 
 universe u
 
@@ -263,3 +264,4 @@ theorem isIso_pinnedAdicComparison_of_leftOrthogonal_cone
 end AlgebraicGeometry.RingedSite
 
 end
+end Stacks

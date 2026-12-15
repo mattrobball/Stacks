@@ -54,33 +54,35 @@ minimal prime, which the Stacks proof deduces from irreducibility, is already pa
 * [Stacks Project, Tag 0GIQ](https://stacks.math.columbia.edu/tag/0GIQ)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory TopologicalSpace
+open _root_.CategoryTheory _root_.TopologicalSpace
 open Stacks.NormalizationStalkAmbient
 
 universe u
 
 namespace AlgebraicGeometry.Scheme
+open scoped _root_.AlgebraicGeometry _root_.AlgebraicGeometry.Scheme
 
 /-- Every quasi-compact open of an irreducible scheme has finitely many irreducible components,
 so the normalization of an irreducible scheme is defined. -/
-public theorem finite_irreducibleComponents_of_irreducibleSpace (X : Scheme.{u})
+public theorem finite_irreducibleComponents_of_irreducibleSpace (X : AlgebraicGeometry.Scheme.{u})
     [IrreducibleSpace X] (U : X.Opens) (_hU : IsCompact (U : Set X)) :
     (irreducibleComponents U).Finite :=
   finite_irreducibleComponents_isOpen_of_irreducibleSpace U.isOpen
 
 /-- The normalization morphism of a scheme whose quasi-compact opens have finitely many
 irreducible components is surjective: it is integral, hence closed, and dominant. -/
-public instance surjective_normalization (X : Scheme.{u})
+public instance surjective_normalization (X : AlgebraicGeometry.Scheme.{u})
     (hX : ∀ U : X.Opens, IsCompact (U : Set X) → (irreducibleComponents U).Finite) :
-    Surjective (normalization X hX) := by
-  let : QuasiCompact (fromGenericPointResidueFields X) :=
+    AlgebraicGeometry.Surjective (normalization X hX) := by
+  let : AlgebraicGeometry.QuasiCompact (fromGenericPointResidueFields X) :=
     quasiCompactFromGenericPointResidueFields X hX
-  let : QuasiSeparated (fromGenericPointResidueFields X) :=
+  let : AlgebraicGeometry.QuasiSeparated (fromGenericPointResidueFields X) :=
     quasiSeparatedFromGenericPointResidueFields X
-  let : IsDominant (fromGenericPointResidueFields X).fromNormalization :=
-    IsDominant.of_comp (fromGenericPointResidueFields X).toNormalization _ (H := by
+  let : AlgebraicGeometry.IsDominant (fromGenericPointResidueFields X).fromNormalization :=
+    AlgebraicGeometry.IsDominant.of_comp (fromGenericPointResidueFields X).toNormalization _ (H := by
       rw [(fromGenericPointResidueFields X).toNormalization_fromNormalization]
       infer_instance)
   infer_instance
@@ -91,7 +93,7 @@ unibranch scheme is a universal homeomorphism. -/
   ega "0 23.2.2" "sufficiency + homeo",
   sga "3 X 5.14.0" "univ. homeomorphism",
   sga "4 VIII 1.3" "1.3 c), special case"]
-public theorem universalHomeomorphism_normalization (X : Scheme.{u}) [IrreducibleSpace X]
+public theorem universalHomeomorphism_normalization (X : AlgebraicGeometry.Scheme.{u}) [IrreducibleSpace X]
     (hX : IsGeometricallyUnibranch X) :
     UniversalHomeomorphism
       (normalization X (finite_irreducibleComponents_of_irreducibleSpace X)) := by
@@ -115,11 +117,11 @@ public theorem universalHomeomorphism_normalization (X : Scheme.{u}) [Irreducibl
       (normalizationStalkAlgEquivIntegralClosureFractionRing X hfin x)
   rw [universalHomeomorphism_iff_integral_universallyInjective_surjective]
   refine ⟨inferInstance, ?_, surjective_normalization X hfin⟩
-  have htfae := (tfae_universallyInjective ν).out 1 3
+  have htfae := (AlgebraicGeometry.tfae_universallyInjective ν).out 1 3
   refine htfae.mpr ⟨?_, ?_⟩
   · -- `ν` is injective: the fibre over `x` is the maximal spectrum of a local ring.
     intro y₁ y₂ hy
-    obtain ⟨e, -⟩ := ν.exists_fibreEquivMaximalSpectrum (ν y₁)
+    obtain ⟨e, -⟩ := (Hom.exists_fibreEquivMaximalSpectrum ν (ν y₁))
     obtain ⟨hloc, -, -⟩ := hstalk (ν y₁)
     let : IsLocalRing ((ν.base _* (normalizationScheme X hfin).presheaf).stalk (ν y₁)) := hloc
     have hEq : e ⟨y₁, rfl⟩ = e ⟨y₂, hy.symm⟩ := MaximalSpectrum.ext (by
@@ -128,7 +130,7 @@ public theorem universalHomeomorphism_normalization (X : Scheme.{u}) [Irreducibl
     exact congrArg Subtype.val (e.injective hEq)
   · -- The residue-field extensions of `ν` are purely inseparable.
     intro y
-    obtain ⟨e, hres⟩ := ν.exists_fibreEquivMaximalSpectrum (ν y)
+    obtain ⟨e, hres⟩ := (Hom.exists_fibreEquivMaximalSpectrum ν (ν y))
     obtain ⟨hloc, hlh, hpure⟩ := hstalk (ν y)
     let A := X.presheaf.stalk (ν y)
     let S := (ν.base _* (normalizationScheme X hfin).presheaf).stalk (ν y)
@@ -175,3 +177,4 @@ public theorem universalHomeomorphism_normalization (X : Scheme.{u}) [Irreducibl
 end AlgebraicGeometry.Scheme
 
 end
+end Stacks

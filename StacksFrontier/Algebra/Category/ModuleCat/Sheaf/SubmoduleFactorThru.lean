@@ -35,6 +35,7 @@ on the nose. Uniqueness needs no computation: `N.ι` is a monomorphism.
 * [Stacks Project, Tag 01AP](https://stacks.math.columbia.edu/tag/01AP)
 -/
 
+namespace Stacks
 @[expose] public section
 
 universe v v₁ u₁ u
@@ -42,6 +43,7 @@ universe v v₁ u₁ u
 open CategoryTheory Opposite
 
 namespace PresheafOfModules.Submodule
+open scoped _root_.PresheafOfModules _root_.PresheafOfModules.Submodule
 
 variable {C : Type u₁} [Category.{v₁} C] {R : Cᵒᵖ ⥤ RingCat.{u}}
   {M : PresheafOfModules.{v} R} (N : M.Submodule)
@@ -55,25 +57,26 @@ noncomputable def factorThru {P : PresheafOfModules.{v} R} (f : P ⟶ M)
   naturality {X Y} g := by
     ext x
     apply Subtype.ext
-    exact naturality_apply f g x
+    exact _root_.PresheafOfModules.naturality_apply f g x
 
 /-- The factorization of `f` through `N` has the same values as `f`. -/
 @[simp]
 lemma factorThru_app_val {P : PresheafOfModules.{v} R} (f : P ⟶ M)
     (hf : ∀ (X : Cᵒᵖ) (x : P.obj X), f.app X x ∈ N.obj X) (X : Cᵒᵖ) (x : P.obj X) :
-    dsimp% ((N.factorThru f hf).app X x).val = f.app X x := rfl
+    dsimp% (((Submodule.factorThru N f hf)).app X x).val = f.app X x := rfl
 
 /-- The factorization of `f` through `N`, composed with the inclusion of `N`, is `f`. -/
 @[reassoc (attr := simp)]
 lemma factorThru_ι {P : PresheafOfModules.{v} R} (f : P ⟶ M)
     (hf : ∀ (X : Cᵒᵖ) (x : P.obj X), f.app X x ∈ N.obj X) :
-    N.factorThru f hf ≫ N.ι = f := by
+    (Submodule.factorThru N f hf) ≫ N.ι = f := by
   ext X x
   rfl
 
 end PresheafOfModules.Submodule
 
 namespace SheafOfModules.Submodule
+open scoped _root_.SheafOfModules _root_.SheafOfModules.Submodule
 
 variable {C : Type u₁} [Category.{v₁} C] {J : GrothendieckTopology C} {R : Sheaf J RingCat.{u}}
   {M : SheafOfModules.{v} R} (N : M.Submodule)
@@ -83,28 +86,29 @@ variable {C : Type u₁} [Category.{v₁} C] {J : GrothendieckTopology C} {R : S
 noncomputable def factorThru {P : SheafOfModules.{v} R} (f : P ⟶ M)
     (hf : ∀ (X : Cᵒᵖ) (x : P.val.obj X), f.val.app X x ∈ N.obj X) :
     P ⟶ N.toSheafOfModules :=
-  ⟨N.toSubmodule.factorThru f.val hf⟩
+  ⟨(Stacks.PresheafOfModules.Submodule.factorThru N.toSubmodule f.val hf)⟩
 
 /-- The factorization of `f` through `N`, composed with the inclusion of `N`, is `f`. -/
 @[reassoc (attr := simp)]
 lemma factorThru_ι {P : SheafOfModules.{v} R} (f : P ⟶ M)
     (hf : ∀ (X : Cᵒᵖ) (x : P.val.obj X), f.val.app X x ∈ N.obj X) :
-    N.factorThru f hf ≫ N.ι = f :=
-  SheafOfModules.hom_ext (N.toSubmodule.factorThru_ι f.val hf)
+    (Submodule.factorThru N f hf) ≫ N.ι = f :=
+  SheafOfModules.hom_ext ((Stacks.PresheafOfModules.Submodule.factorThru_ι N.toSubmodule f.val hf))
 
 /-- Any morphism into `N` whose composite with the inclusion is `f` is the factorization of `f`,
 because the inclusion is a monomorphism. -/
 lemma eq_factorThru {P : SheafOfModules.{v} R} (f : P ⟶ M)
     (hf : ∀ (X : Cᵒᵖ) (x : P.val.obj X), f.val.app X x ∈ N.obj X)
-    (g : P ⟶ N.toSheafOfModules) (hg : g ≫ N.ι = f) : g = N.factorThru f hf := by
+    (g : P ⟶ N.toSheafOfModules) (hg : g ≫ N.ι = f) : g = (Submodule.factorThru N f hf) := by
   rw [← cancel_mono N.ι, hg, factorThru_ι]
 
 /-- A morphism whose values lie in `N` factors through `N` in exactly one way. -/
 lemma existsUnique_factorThru {P : SheafOfModules.{v} R} (f : P ⟶ M)
     (hf : ∀ (X : Cᵒᵖ) (x : P.val.obj X), f.val.app X x ∈ N.obj X) :
     ∃! g : P ⟶ N.toSheafOfModules, g ≫ N.ι = f :=
-  ⟨N.factorThru f hf, N.factorThru_ι f hf, N.eq_factorThru f hf⟩
+  ⟨(Submodule.factorThru N f hf), (Submodule.factorThru_ι N f hf), (Submodule.eq_factorThru N f hf)⟩
 
 end SheafOfModules.Submodule
 
 end
+end Stacks

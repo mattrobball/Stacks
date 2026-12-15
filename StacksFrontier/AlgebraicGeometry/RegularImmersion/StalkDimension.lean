@@ -79,8 +79,8 @@ theorem ringKrullDim_stalk_eq_add_fiberRank_conormalModule {Z X : Scheme.{u}}
     rw [ideal_ofList_ofFn, ← stalkIdeal_definingIdealOfHom_eq_ker,
       stalkIdeal_eq_Jid_germFamily _ U₀ g hgen (j z) hxU₀]
     rfl
-  have hrs : IsRegular (U.toScheme.presheaf.stalk (j z)) rs := by
-    refine (isRegular_iff _ _).mpr ⟨isWeaklyRegular_germFamily_of_isRegularSequenceOn _ U₀ g
+  have hrs : RingTheory.Sequence.IsRegular (U.toScheme.presheaf.stalk (j z)) rs := by
+    refine (RingTheory.Sequence.isRegular_iff _ _).mpr ⟨isWeaklyRegular_germFamily_of_isRegularSequenceOn _ U₀ g
       hgreg (j z) hxU₀, ?_⟩
     intro htop
     rw [show Ideal.ofList rs • (⊤ : Submodule (U.toScheme.presheaf.stalk (j z))

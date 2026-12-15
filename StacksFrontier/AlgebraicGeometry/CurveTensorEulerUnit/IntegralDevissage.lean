@@ -25,9 +25,10 @@ coherent module supported in a proper closed subset is finite-dimensional, then
 * [Stacks Project, Tag 02O6](https://stacks.math.columbia.edu/tag/02O6)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory Opposite TopologicalSpace
+open _root_.CategoryTheory Opposite _root_.TopologicalSpace
 open _root_.AlgebraicGeometry
 
 universe u
@@ -43,20 +44,20 @@ public theorem exists_eulerCharacteristic_tensorSheaf_eq_fiberRank_mul_curveDegr
     [IsCurve k f] [IsProper f] (E : X.Modules) (n : ℕ)
     [SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} E n]
     (hclosed : ∀ (G : X.Modules) (Z : Set X), IsClosed Z → Z ≠ Set.univ →
-      _root_.SheafOfModules.supp G ⊆ Z → SheafOfModules.IsCoherent G →
+      SheafOfModules.supp G ⊆ Z → Root.SheafOfModules.IsCoherent G →
         ∀ m, FiniteDimensional k (cohomologyOverField k f G m))
     (hunit : ∀ m,
       FiniteDimensional k (cohomologyOverField k f (SheafOfModules.unit X.ringCatSheaf) m))
-    (F : X.Modules) [SheafOfModules.IsCoherent F] :
-    ∃ h : ((((Stacks.SheafOfModules.Tensor.sheafTensor ⟨((X.toRingedSpace)).presheaf,
-      ((X.toRingedSpace)).IsSheaf⟩).obj (E)).obj (F))).IsCoherent,
+    (F : X.Modules) [Root.SheafOfModules.IsCoherent F] :
+    ∃ h : (Root.SheafOfModules.IsCoherent ((((Stacks.SheafOfModules.Tensor.sheafTensor ⟨((X.toRingedSpace)).presheaf,
+      ((X.toRingedSpace)).IsSheaf⟩).obj (E)).obj (F)))),
       @eulerCharacteristic k _ X f _
         ((((Stacks.SheafOfModules.Tensor.sheafTensor ⟨((X.toRingedSpace)).presheaf,
           ((X.toRingedSpace)).IsSheaf⟩).obj (E)).obj (F))) h =
         (Scheme.Modules.fiberRank F (genericPoint X) : ℤ) *
             curveDegree k f (le_of_eq (IsCurve.topologicalKrullDim_eq_one (f := f))) E n +
           (n : ℤ) * eulerCharacteristic k f F :=
-  have _ : IsNoetherian X :=
+  have _ : AlgebraicGeometry.IsNoetherian X :=
     Stacks.AlgebraicGeometry.ComponentDegrees.isNoetherian_of_isProper_over_field k f
   exists_eulerCharacteristic_tensorSheaf_eq_fiberRank_mul_curveDegree_add_of_devissage_rank
     k f E n
@@ -66,3 +67,4 @@ public theorem exists_eulerCharacteristic_tensorSheaf_eq_fiberRank_mul_curveDegr
 end AlgebraicGeometry
 
 end
+end Stacks

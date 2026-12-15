@@ -65,13 +65,15 @@ chart.
 * [Stacks Project, Tag 083U](https://stacks.math.columbia.edu/tag/083U)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace CategoryTheory.Equivalence
+open scoped _root_.CategoryTheory.Equivalence
 
 /-- An equivalence of categories carries monomorphisms to monomorphisms. -/
 theorem mono_functor_map {C D : Type*} [Category C] [Category D] (e : C ≌ D)
@@ -81,39 +83,40 @@ theorem mono_functor_map {C D : Type*} [Category C] [Category D] (e : C ≌ D)
 end CategoryTheory.Equivalence
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- The closed subscheme cut out by the kernel of a closed immersion presents the same
 subobject as the closed immersion itself. -/
-theorem Scheme.subobject_mk_ker_subschemeι {Z Y : Scheme.{u}} (f : Z ⟶ Y)
-    [IsClosedImmersion f] :
+theorem Scheme.subobject_mk_ker_subschemeι {Z Y : AlgebraicGeometry.Scheme.{u}} (f : Z ⟶ Y)
+    [AlgebraicGeometry.IsClosedImmersion f] :
     Subobject.mk f.ker.subschemeι = Subobject.mk f := by
-  have h : f.ker.subschemeι.ker = f.ker := Scheme.IdealSheafData.ker_subschemeι _
-  have := IsClosedImmersion.isIso_lift f.ker.subschemeι f h
+  have h : f.ker.subschemeι.ker = f.ker := AlgebraicGeometry.Scheme.IdealSheafData.ker_subschemeι _
+  have := AlgebraicGeometry.IsClosedImmersion.isIso_lift f.ker.subschemeι f h
   exact (Subobject.mk_eq_mk_of_comm f f.ker.subschemeι
-    (asIso (IsClosedImmersion.lift f.ker.subschemeι f h.le))
-    (IsClosedImmersion.lift_fac _ _ _)).symm
+    (asIso (AlgebraicGeometry.IsClosedImmersion.lift f.ker.subschemeι f h.le))
+    (AlgebraicGeometry.IsClosedImmersion.lift_fac _ _ _)).symm
 
 /-- The ideal sheaf of a product of ideals of the global sections is the product of their
 ideal sheaves. -/
-theorem Scheme.IdealSheafData.ofIdealTop_mul {X : Scheme.{u}} (I J : Ideal Γ(X, ⊤)) :
-    ofIdealTop I * ofIdealTop J = ofIdealTop (I * J) := by
+theorem Scheme.IdealSheafData.ofIdealTop_mul {X : AlgebraicGeometry.Scheme.{u}} (I J : Ideal Γ(X, ⊤)) :
+    AlgebraicGeometry.Scheme.IdealSheafData.ofIdealTop I * AlgebraicGeometry.Scheme.IdealSheafData.ofIdealTop J = AlgebraicGeometry.Scheme.IdealSheafData.ofIdealTop (I * J) := by
   ext U : 2
   simp [Ideal.map_mul]
 
 /-- On an affine scheme the closed subscheme cut out by an ideal of the global sections kills
 exactly that ideal. -/
-theorem Scheme.IdealSheafData.ker_appTop_subschemeι_ofIdealTop {X : Scheme.{u}} [IsAffine X]
+theorem Scheme.IdealSheafData.ker_appTop_subschemeι_ofIdealTop {X : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsAffine X]
     (I : Ideal Γ(X, ⊤)) :
-    RingHom.ker ((ofIdealTop I).subschemeι.appTop).hom = I := by
-  have h : RingHom.ker ((ofIdealTop I).subschemeι.appTop).hom =
-      (ofIdealTop I).ideal ⟨⊤, isAffineOpen_top X⟩ :=
-    ker_subschemeι_app _ ⟨⊤, isAffineOpen_top X⟩
+    RingHom.ker ((AlgebraicGeometry.Scheme.IdealSheafData.ofIdealTop I).subschemeι.appTop).hom = I := by
+  have h : RingHom.ker ((AlgebraicGeometry.Scheme.IdealSheafData.ofIdealTop I).subschemeι.appTop).hom =
+      (AlgebraicGeometry.Scheme.IdealSheafData.ofIdealTop I).ideal ⟨⊤, AlgebraicGeometry.isAffineOpen_top X⟩ :=
+    AlgebraicGeometry.Scheme.IdealSheafData.ker_subschemeι_app _ ⟨⊤, AlgebraicGeometry.isAffineOpen_top X⟩
   rw [h]
   simp
 
 namespace Space
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
   (X : AlgebraicSpaces B S hS)
 
 /-! ### The ideal sheaf of a closed subspace on a scheme chart -/
@@ -165,10 +168,10 @@ section Chart
 
 variable {U : BigFppfOver B S hS} {φ : yoneda.obj U ⟶ X.obj}
     (hs : (MorphismProperty.presheaf (MorphismProperty.inverseImage
-      (@Surjective.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.Surjective.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS))) φ)
     (he : (MorphismProperty.presheaf (MorphismProperty.inverseImage
-      (@Etale.{u} : MorphismProperty Scheme.{u}) (BigFppfOver.toScheme B S hS))) φ)
+      (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}) (BigFppfOver.toScheme B S hS))) φ)
 
 include hs in
 /-- The closed subscheme cut out by the product of the chart ideal sheaves of two closed
@@ -229,7 +232,7 @@ chart is the ideal cut out there by the product of the chart ideal sheaves of `D
 the sum of `D₁` and `D₂`. -/
 theorem eq_sumOfChart_of_definingIdealAt (D₁ D₂ Z : ClosedSubspaces B S hS X.obj)
     (h : ∀ A : SmallEtale B S hS X.obj,
-      IsAffine ((BigFppfOver.toScheme B S hS).obj ((SmallEtale.toOver B S hS X.obj).obj A)) →
+      AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj ((SmallEtale.toOver B S hS X.obj).obj A)) →
       ∀ _ : A ⟶ (⟨CostructuredArrow.mk φ, he⟩ : SmallEtale B S hS X.obj),
       definingIdealAt B S hS X Z (op A) =
         RingHom.ker ((chartKer B S hS X D₁ A.obj.hom *
@@ -254,14 +257,14 @@ noncomputable def atlasHom : yoneda.obj (atlasObj B S hS X) ⟶ X.obj :=
 /-- The chart of an algebraic space is surjective after every representable base change. -/
 theorem atlasHom_surjective :
     (MorphismProperty.presheaf (MorphismProperty.inverseImage
-      (@Surjective.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.Surjective.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS))) (atlasHom B S hS X) :=
   X.property.exists_atlas.choose_spec.choose_spec.1
 
 /-- The chart of an algebraic space is étale after every representable base change. -/
 theorem atlasHom_etale :
     (MorphismProperty.presheaf (MorphismProperty.inverseImage
-      (@Etale.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS))) (atlasHom B S hS X) :=
   X.property.exists_atlas.choose_spec.choose_spec.2
 
@@ -293,16 +296,16 @@ the defining ideals of the summands. -/
 @[stacks 083U "the sum of two effective Cartier divisors, for arbitrary closed subspaces"]
 theorem definingIdealAt_sumClosedSubspaces_of_isAffine (D₁ D₂ : ClosedSubspaces B S hS X.obj)
     (A : SmallEtale B S hS X.obj)
-    [IsAffine ((BigFppfOver.toScheme B S hS).obj A.obj.left)]
+    [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj A.obj.left)]
     (m : A ⟶ (⟨CostructuredArrow.mk (atlasHom B S hS X), atlasHom_etale B S hS X⟩ :
       SmallEtale B S hS X.obj)) :
     definingIdealAt B S hS X (sumClosedSubspaces B S hS X D₁ D₂) (op A) =
       definingIdealAt B S hS X D₁ (op A) * definingIdealAt B S hS X D₂ (op A) := by
   have h : ∀ D : ClosedSubspaces B S hS X.obj, chartKer B S hS X D A.obj.hom =
-      Scheme.IdealSheafData.ofIdealTop (definingIdealAt B S hS X D (op A)) :=
+      AlgebraicGeometry.Scheme.IdealSheafData.ofIdealTop (definingIdealAt B S hS X D (op A)) :=
     fun D => ker_rep_snd_eq_ofIdealTop_definingIdealAt B S hS X D A
   have h₃ : chartKer B S hS X D₁ A.obj.hom * chartKer B S hS X D₂ A.obj.hom =
-      Scheme.IdealSheafData.ofIdealTop (definingIdealAt B S hS X D₁ (op A) *
+      AlgebraicGeometry.Scheme.IdealSheafData.ofIdealTop (definingIdealAt B S hS X D₁ (op A) *
         definingIdealAt B S hS X D₂ (op A)) := by
     rw [h D₁, h D₂]
     exact Scheme.IdealSheafData.ofIdealTop_mul _ _
@@ -358,3 +361,4 @@ end Space
 end AlgebraicGeometry
 
 end
+end Stacks

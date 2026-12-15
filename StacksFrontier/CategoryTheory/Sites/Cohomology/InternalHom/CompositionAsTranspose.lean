@@ -66,9 +66,10 @@ that the two sides meet without `Int` arithmetic inside a section type.
 * [Stacks Project, Tag 0FPC](https://stacks.math.columbia.edu/tag/0FPC)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite CochainComplex.HomComplex
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite CochainComplex.HomComplex
 
 namespace AlgebraicGeometry.RingedSite
 
@@ -171,3 +172,4 @@ theorem curryHomEquiv_doubleContraction :
 end AlgebraicGeometry.RingedSite
 
 end
+end Stacks

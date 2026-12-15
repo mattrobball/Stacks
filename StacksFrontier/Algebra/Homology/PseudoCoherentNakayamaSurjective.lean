@@ -22,7 +22,8 @@ and isomorphisms between pseudo-coherent objects.
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Pretriangulated
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.Pretriangulated
   CochainComplex.DerivedExtensionScalars
 open scoped ZeroObject TensorProduct
 
@@ -167,3 +168,4 @@ theorem IsPseudoCoherentIn.isIso_of_isIso_totalDerivedExtensionScalars_map_of_su
 end ExtensionScalars
 
 end StacksDraft.PseudoCoherence
+end Stacks

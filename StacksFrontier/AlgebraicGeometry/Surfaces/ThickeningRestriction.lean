@@ -53,65 +53,67 @@ on one thickening is lifted step by step to a compatible sequence on all of them
 * [Stacks Project, Tag 0C4T](https://stacks.math.columbia.edu/tag/0C4T)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Scheme.IdealSheafData
+open scoped _root_.AlgebraicGeometry _root_.AlgebraicGeometry.Scheme _root_.AlgebraicGeometry.Scheme.IdealSheafData
 
-variable {X : Scheme.{u}}
+variable {X : AlgebraicGeometry.Scheme.{u}}
 
 /-! ### Restriction on global functions -/
 
 /-- The powers of an ideal sheaf decrease: `D ^ (j + 1) ≤ D ^ (i + 1)` for `i ≤ j`. -/
 theorem pow_succ_le_pow_succ (D : X.IdealSheafData) {i j : ℕ} (h : i ≤ j) :
     D ^ (j + 1) ≤ D ^ (i + 1) :=
-  le_def.mpr fun U ↦ by
-    simp only [ideal_pow]
+  AlgebraicGeometry.Scheme.IdealSheafData.le_def.mpr fun U ↦ by
+    simp only [AlgebraicGeometry.Scheme.IdealSheafData.ideal_pow]
     exact Ideal.pow_le_pow_right (by omega)
 
 /-- A positive power of an ideal sheaf is contained in it: the `(n + 1)`-st thickening of `D`
 contains `V(D)`, so a function on it restricts to `V(D)`. -/
 theorem pow_succ_le_self (D : X.IdealSheafData) (n : ℕ) : D ^ (n + 1) ≤ D :=
-  le_def.mpr fun _ ↦ Ideal.pow_le_self (by simp)
+  AlgebraicGeometry.Scheme.IdealSheafData.le_def.mpr fun _ ↦ Ideal.pow_le_self (by simp)
 
 /-- **Restricting a global function to a closed subscheme and then to a smaller one restricts it
 to the smaller one.** The transitivity of
 `AlgebraicGeometry.Scheme.IdealSheafData.inclusion_comp`, read on global functions. -/
 theorem inclusion_appTop_inclusion_appTop {I J K : X.IdealSheafData} (h₁ : I ≤ J) (h₂ : J ≤ K)
     (w : Γ(I.subscheme, (⊤ : I.subscheme.Opens))) :
-    (inclusion h₂).appTop.hom ((inclusion h₁).appTop.hom w) =
-      (inclusion (h₁.trans h₂)).appTop.hom w := by
-  rw [← inclusion_comp h₁ h₂, Scheme.Hom.comp_appTop]
+    (AlgebraicGeometry.Scheme.IdealSheafData.inclusion h₂).appTop.hom ((AlgebraicGeometry.Scheme.IdealSheafData.inclusion h₁).appTop.hom w) =
+      (AlgebraicGeometry.Scheme.IdealSheafData.inclusion (h₁.trans h₂)).appTop.hom w := by
+  rw [← AlgebraicGeometry.Scheme.IdealSheafData.inclusion_comp h₁ h₂, AlgebraicGeometry.Scheme.Hom.comp_appTop]
   rfl
 
 /-- **Restricting a global function along the identity inclusion does nothing.** -/
 theorem inclusion_appTop_rfl {I : X.IdealSheafData} (h : I ≤ I)
-    (w : Γ(I.subscheme, (⊤ : I.subscheme.Opens))) : (inclusion h).appTop.hom w = w := by
-  rw [inclusion_id]
+    (w : Γ(I.subscheme, (⊤ : I.subscheme.Opens))) : (AlgebraicGeometry.Scheme.IdealSheafData.inclusion h).appTop.hom w = w := by
+  rw [AlgebraicGeometry.Scheme.IdealSheafData.inclusion_id]
   rfl
 
 /-- **Restriction along an equality of ideal sheaves is bijective**, the inverse being
 restriction along the equality the other way round. -/
 theorem inclusion_appTop_inclusion_appTop_of_eq {I J : X.IdealSheafData} (h : I = J)
     (w : Γ(I.subscheme, (⊤ : I.subscheme.Opens))) :
-    (inclusion h.ge).appTop.hom ((inclusion h.le).appTop.hom w) = w :=
+    (AlgebraicGeometry.Scheme.IdealSheafData.inclusion h.ge).appTop.hom ((AlgebraicGeometry.Scheme.IdealSheafData.inclusion h.le).appTop.hom w) = w :=
   (inclusion_appTop_inclusion_appTop h.le h.ge w).trans (inclusion_appTop_rfl _ w)
 
 /-- `AlgebraicGeometry.Scheme.IdealSheafData.inclusion_appTop_inclusion_appTop_of_eq` the other
 way round. -/
 theorem inclusion_appTop_inclusion_appTop_of_eq_symm {I J : X.IdealSheafData} (h : I = J)
     (w : Γ(J.subscheme, (⊤ : J.subscheme.Opens))) :
-    (inclusion h.le).appTop.hom ((inclusion h.ge).appTop.hom w) = w :=
+    (AlgebraicGeometry.Scheme.IdealSheafData.inclusion h.le).appTop.hom ((AlgebraicGeometry.Scheme.IdealSheafData.inclusion h.ge).appTop.hom w) = w :=
   inclusion_appTop_inclusion_appTop_of_eq h.symm w
 
 /-- Restriction between successive thickenings is restriction along `D ^ (n + 2) ≤ D ^ (n + 1)`,
 at whichever proof of that inequality is at hand. -/
 theorem thickeningRestriction_eq_inclusion_appTop (D : X.IdealSheafData) (n : ℕ)
     (h : D ^ (n + 2) ≤ D ^ (n + 1)) (v : Γ(thickening D (n + 1), ⊤)) :
-    thickeningRestriction D n v = (inclusion h).appTop.hom v := rfl
+    thickeningRestriction D n v = (AlgebraicGeometry.Scheme.IdealSheafData.inclusion h).appTop.hom v := rfl
 
 private lemma comp_app_apply_aux {M N K : X.Modules} (f : M ⟶ N) (g : N ⟶ K) (U : X.Opens)
     (m : Γ(M, U)) : (f ≫ g).app U m = g.app U (f.app U m) := rfl
@@ -121,19 +123,19 @@ private lemma eqToHom_app_heq_aux {N K : X.Modules} (e : N = K) (U : X.Opens) (n
   subst e
   exact eq_of_heq hk
 
-private lemma pushforwardComp_app_apply_aux {Y Z : Scheme.{u}} (p : X ⟶ Y) (q : Y ⟶ Z)
+private lemma pushforwardComp_app_apply_aux {Y Z : AlgebraicGeometry.Scheme.{u}} (p : X ⟶ Y) (q : Y ⟶ Z)
     (M : X.Modules) (U : Z.Opens)
-    (m : Γ((Scheme.Modules.pushforward q).obj ((Scheme.Modules.pushforward p).obj M), U)) :
-    ((Scheme.Modules.pushforwardComp p q).hom.app M).app U m = m := rfl
+    (m : Γ((AlgebraicGeometry.Scheme.Modules.pushforward q).obj ((AlgebraicGeometry.Scheme.Modules.pushforward p).obj M), U)) :
+    ((AlgebraicGeometry.Scheme.Modules.pushforwardComp p q).hom.app M).app U m = m := rfl
 
-private lemma pushforward_map_app_apply_aux {Z : Scheme.{u}} (q : X ⟶ Z) {M N : X.Modules}
-    (φ : M ⟶ N) (U : Z.Opens) (m : Γ((Scheme.Modules.pushforward q).obj M, U)) :
-    ((Scheme.Modules.pushforward q).map φ).app U m = φ.app (q ⁻¹ᵁ U) m := rfl
+private lemma pushforward_map_app_apply_aux {Z : AlgebraicGeometry.Scheme.{u}} (q : X ⟶ Z) {M N : X.Modules}
+    (φ : M ⟶ N) (U : Z.Opens) (m : Γ((AlgebraicGeometry.Scheme.Modules.pushforward q).obj M, U)) :
+    ((AlgebraicGeometry.Scheme.Modules.pushforward q).map φ).app U m = φ.app (q ⁻¹ᵁ U) m := rfl
 
-private lemma unitToPushforward_app_apply_aux {Z : Scheme.{u}} (r : X ⟶ Z) (U : Z.Opens)
+private lemma unitToPushforward_app_apply_aux {Z : AlgebraicGeometry.Scheme.{u}} (r : X ⟶ Z) (U : Z.Opens)
     (a : Γ(Z, U)) :
-    Scheme.Modules.Hom.app (M := SheafOfModules.unit Z.ringCatSheaf)
-      (N := (Scheme.Modules.pushforward r).obj (SheafOfModules.unit X.ringCatSheaf))
+    AlgebraicGeometry.Scheme.Modules.Hom.app (M := SheafOfModules.unit Z.ringCatSheaf)
+      (N := (AlgebraicGeometry.Scheme.Modules.pushforward r).obj (SheafOfModules.unit X.ringCatSheaf))
       (SheafOfModules.unitToPushforwardObjUnit r.toRingCatSheafHom) U a = r.app U a := rfl
 
 /-- **On global functions, restriction between nested closed subschemes is the structure-sheaf
@@ -141,7 +143,7 @@ map of the inclusion.** For `I ≤ J` the map `𝒪_{V(I)} ⟶ 𝒪_{V(J)}` of `
 the total open is the ring map induced by `V(J) ⟶ V(I)`. -/
 theorem closedSubschemeRestriction_appTop {I J : X.IdealSheafData} (h : I ≤ J)
     (x : Γ(closedSubschemeStructureSheaf I, (⊤ : X.Opens))) :
-    (closedSubschemeRestriction h).app ⊤ x = (inclusion h).appTop x := by
+    (closedSubschemeRestriction h).app ⊤ x = (AlgebraicGeometry.Scheme.IdealSheafData.inclusion h).appTop x := by
   rw [closedSubschemeRestriction]
   refine Eq.trans (comp_app_apply_aux _ _ ⊤ x) ?_
   refine Eq.trans (comp_app_apply_aux _ _ ⊤ _) ?_
@@ -149,7 +151,7 @@ theorem closedSubschemeRestriction_appTop {I J : X.IdealSheafData} (h : I ≤ J)
   refine heq_of_eq ?_
   refine Eq.trans (pushforwardComp_app_apply_aux _ _ _ ⊤ _) ?_
   refine Eq.trans (pushforward_map_app_apply_aux _ _ ⊤ _) ?_
-  exact unitToPushforward_app_apply_aux (inclusion h) (I.subschemeι ⁻¹ᵁ ⊤) x
+  exact unitToPushforward_app_apply_aux (AlgebraicGeometry.Scheme.IdealSheafData.inclusion h) (I.subschemeι ⁻¹ᵁ ⊤) x
 
 /-! ### Extending functions across an effective Cartier divisor -/
 
@@ -163,9 +165,9 @@ The short exact sequence `0 ⟶ 𝒪_X(-D)|_C ⟶ 𝒪_{D'} ⟶ 𝒪_D ⟶ 0` is
 theorem surjective_inclusion_appTop (D D' C : X.IdealSheafData)
     (hD : IsEffectiveCartierDivisor D) (hsub : D' ≤ D) (hsum : D' = D * C)
     (h : IsZero (((Stacks.Cohomology.sectionsFunctor X ⊤).rightDerived 1).obj
-      ((Scheme.Modules.pushforward C.subschemeι).obj
-        ((Scheme.Modules.pullback C.subschemeι).obj (negativeTwist D))))) :
-    Function.Surjective (inclusion hsub).appTop.hom := by
+      ((AlgebraicGeometry.Scheme.Modules.pushforward C.subschemeι).obj
+        ((AlgebraicGeometry.Scheme.Modules.pullback C.subschemeι).obj (negativeTwist D))))) :
+    Function.Surjective (AlgebraicGeometry.Scheme.IdealSheafData.inclusion hsub).appTop.hom := by
   obtain ⟨_, _, hse⟩ := addEffectiveCartierDivisor_shortExact D D' C hD hsub hsum
   intro b
   obtain ⟨a, ha⟩ :=
@@ -182,8 +184,8 @@ sequence of sheaf cohomology. -/
 theorem surjective_thickeningRestriction (D : X.IdealSheafData) [IsEffectiveCartierDivisor D]
     (n : ℕ)
     (h : IsZero (((Stacks.Cohomology.sectionsFunctor X ⊤).rightDerived 1).obj
-      ((Scheme.Modules.pushforward D.subschemeι).obj
-        ((Scheme.Modules.pullback D.subschemeι).obj (negativeTwist (D ^ (n + 1))))))) :
+      ((AlgebraicGeometry.Scheme.Modules.pushforward D.subschemeι).obj
+        ((AlgebraicGeometry.Scheme.Modules.pullback D.subschemeι).obj (negativeTwist (D ^ (n + 1))))))) :
     Function.Surjective (thickeningRestriction D n) :=
   surjective_inclusion_appTop (D ^ (n + 1)) (D ^ (n + 2)) D inferInstance
     (pow_succ_le_pow_succ D (Nat.le_succ n)) (pow_succ D (n + 1)) h
@@ -194,7 +196,7 @@ theorem surjective_thickeningRestriction (D : X.IdealSheafData) [IsEffectiveCart
 `(i + 1)`-st, for `i ≤ j`. -/
 def thickeningRestrictionLE (D : X.IdealSheafData) {i j : ℕ} (h : i ≤ j) :
     Γ(thickening D j, ⊤) →+* Γ(thickening D i, ⊤) :=
-  (inclusion (pow_succ_le_pow_succ D h)).appTop.hom
+  (AlgebraicGeometry.Scheme.IdealSheafData.inclusion (pow_succ_le_pow_succ D h)).appTop.hom
 
 /-- Restriction from an infinitesimal thickening to itself is the identity. -/
 @[simp]
@@ -263,3 +265,4 @@ theorem surjective_formalNeighborhoodProjection (D : X.IdealSheafData)
 end AlgebraicGeometry.Scheme.IdealSheafData
 
 end
+end Stacks

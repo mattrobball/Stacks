@@ -41,9 +41,10 @@ localization functors and `w` is the identity.
 * [Stacks Project, Tag 03D7](https://stacks.math.columbia.edu/tag/03D7)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 open Stacks.Sheaves.RingedToposModules Stacks.Sheaves.ToposPullback
   Stacks.Sheaves.ToposPushforward
 
@@ -98,7 +99,7 @@ noncomputable abbrev Hom.restrictPushforwardSheafRestrictionSquarePullbackMate
     Sheaf JY' (Type u) :=
   (jY.sheafPushforwardContinuous (Type u) JY' Y.J).obj
     (f.ringedToposHom.toToposHom.pushforward.obj
-      (Sheaf.moduleSheaf.{u, u, u} ((Stacks.SheafOfModules.Tensor.ringSheaf (J := X.J) X.O)) M))
+      (CategoryTheory.Sheaf.moduleSheaf.{u, u, u} ((Stacks.SheafOfModules.Tensor.ringSheaf (J := X.J) X.O)) M))
 
 /-- The underlying sheaf of sets of `f'_*(M|_{X'})`. -/
 noncomputable abbrev Hom.pushforwardRestrictSheafRestrictionSquarePullbackMate
@@ -106,7 +107,7 @@ noncomputable abbrev Hom.pushforwardRestrictSheafRestrictionSquarePullbackMate
     Sheaf JY' (Type u) :=
   f'.ringedToposHom.toToposHom.pushforward.obj
     ((jX.sheafPushforwardContinuous (Type u) JX' X.J).obj
-      (Sheaf.moduleSheaf.{u, u, u} ((Stacks.SheafOfModules.Tensor.ringSheaf (J := X.J) X.O)) M))
+      (CategoryTheory.Sheaf.moduleSheaf.{u, u, u} ((Stacks.SheafOfModules.Tensor.ringSheaf (J := X.J) X.O)) M))
 
 /-- The comparison of underlying sheaves of sets `(f_*M)|_{Y'} ⟶ f'_*(M|_{X'})`: restriction
 along the components of `w`. -/
@@ -116,14 +117,14 @@ noncomputable abbrev Hom.restrictPushforwardSheafMapRestrictionSquarePullbackMat
       f'.pushforwardRestrictSheafRestrictionSquarePullbackMate JX' JY' jX jY M :=
   (Stacks.Sites.CocontinuousExchange.restrictionTwoSquareRestrictionSquareMate (Type u) JY' JX' Y.J
     X.J w).app
-    (Sheaf.moduleSheaf.{u, u, u} ((Stacks.SheafOfModules.Tensor.ringSheaf (J := X.J) X.O)) M)
+    (CategoryTheory.Sheaf.moduleSheaf.{u, u, u} ((Stacks.SheafOfModules.Tensor.ringSheaf (J := X.J) X.O)) M)
 
 /-- The comparison of underlying sheaves of sets, on a section: restriction along the
 component of `w`. -/
 theorem Hom.sectionsFunctor_map_restrictPushforwardSheafMap_restrictionSquarePullbackMate
     (M : SheafOfModules.{u} ((Stacks.SheafOfModules.Tensor.ringSheaf (J := X.J) X.O))) (V : CY'ᵒᵖ)
     (x : M.val.obj (f.u.op.obj (jY.op.obj V))) :
-    (Sheaf.sectionsFunctor JY' V).map
+    (CategoryTheory.Sheaf.sectionsFunctor JY' V).map
       (f.restrictPushforwardSheafMapRestrictionSquarePullbackMate JX' JY' jX jY f' w M) x =
       M.val.map (w.app V.unop).op x :=
   rfl
@@ -142,20 +143,20 @@ noncomputable def Hom.restrictPushforwardSquareAppRestrictionSquarePullbackMate
     (f.restrictPushforwardSheafMapRestrictionSquarePullbackMate JX' JY' jX jY f' w M)
     (fun V x y => by
       have h1 := f.ringedToposHom.pushforwardModules_add M (Opposite.op (jY.obj V.unop)) x y
-      have h1' := Sheaf.app_moduleAddObj ((Stacks.SheafOfModules.Tensor.ringSheaf (J := X.J) X.O)) M
+      have h1' := CategoryTheory.Sheaf.app_moduleAddObj ((Stacks.SheafOfModules.Tensor.ringSheaf (J := X.J) X.O)) M
         (f.sectionsComparison (Opposite.op (jY.obj V.unop))) x y
       have h2 := f'.ringedToposHom.pushforwardModules_add
         ((X.restrictModulesAlongRestrictRestrictionSquarePullbackMate JX' jX).obj M) V
-        ((Sheaf.sectionsFunctor JY' V).map
+        ((CategoryTheory.Sheaf.sectionsFunctor JY' V).map
           (f.restrictPushforwardSheafMapRestrictionSquarePullbackMate JX' JY' jX jY f' w M) x)
-        ((Sheaf.sectionsFunctor JY' V).map
+        ((CategoryTheory.Sheaf.sectionsFunctor JY' V).map
           (f.restrictPushforwardSheafMapRestrictionSquarePullbackMate JX' JY' jX jY f' w M) y)
-      have h2' := Sheaf.app_moduleAddObj _
+      have h2' := CategoryTheory.Sheaf.app_moduleAddObj _
         ((X.restrictModulesAlongRestrictRestrictionSquarePullbackMate JX' jX).obj M)
         (f'.sectionsComparison V)
-        ((Sheaf.sectionsFunctor JY' V).map
+        ((CategoryTheory.Sheaf.sectionsFunctor JY' V).map
           (f.restrictPushforwardSheafMapRestrictionSquarePullbackMate JX' JY' jX jY f' w M) x)
-        ((Sheaf.sectionsFunctor JY' V).map
+        ((CategoryTheory.Sheaf.sectionsFunctor JY' V).map
           (f.restrictPushforwardSheafMapRestrictionSquarePullbackMate JX' JY' jX jY f' w M) y)
       refine (congrArg (M.val.map (w.app V.unop).op) (h1.trans h1')).trans ?_
       exact (LinearMap.map_add (M.val.map (w.app V.unop).op).hom
@@ -164,18 +165,18 @@ noncomputable def Hom.restrictPushforwardSquareAppRestrictionSquarePullbackMate
     (fun V r x => by
       have e1 := (f.ringedToposHom.pushforwardModules_smul M
         (Opposite.op (jY.obj V.unop)) r x).trans
-        (Sheaf.app_moduleSMulObj ((Stacks.SheafOfModules.Tensor.ringSheaf (J := X.J) X.O)) M
+        (CategoryTheory.Sheaf.app_moduleSMulObj ((Stacks.SheafOfModules.Tensor.ringSheaf (J := X.J) X.O)) M
           (f.sectionsComparison (Opposite.op (jY.obj V.unop))) _ x)
       have e2 :=
         (f'.ringedToposHom.pushforwardModules_smul
         ((X.restrictModulesAlongRestrictRestrictionSquarePullbackMate JX' jX).obj M) V r
-        ((Sheaf.sectionsFunctor JY' V).map
+        ((CategoryTheory.Sheaf.sectionsFunctor JY' V).map
           (f.restrictPushforwardSheafMapRestrictionSquarePullbackMate JX' JY' jX jY f' w M)
             x)).trans
-        (Sheaf.app_moduleSMulObj _
+        (CategoryTheory.Sheaf.app_moduleSMulObj _
           ((X.restrictModulesAlongRestrictRestrictionSquarePullbackMate JX' jX).obj M)
             (f'.sectionsComparison V) _
-          ((Sheaf.sectionsFunctor JY' V).map
+          ((CategoryTheory.Sheaf.sectionsFunctor JY' V).map
             (f.restrictPushforwardSheafMapRestrictionSquarePullbackMate JX' JY' jX jY f' w M) x))
       refine (congrArg (M.val.map (w.app V.unop).op) e1).trans ?_
       refine (M.val.map_smul (w.app V.unop).op _ x).trans ?_
@@ -197,13 +198,13 @@ noncomputable def Hom.restrictPushforwardSquareRestrictionSquarePullbackMate :
       naturality := fun M M' φ => by
         refine hom_ext_moduleSheafFunctor (R := (Stacks.SheafOfModules.Tensor.ringSheaf (J := JY')
           (Y.restrictRestrictionSquarePullbackMate JY' jY).O)) ?_
-        exact Sheaf.hom_ext_sections (J := JY') fun V x ↦
+        exact CategoryTheory.Sheaf.hom_ext_sections (J := JY') fun V x ↦
           (ConcreteCategory.congr_hom (φ.val.naturality (w.app V.unop).op) x).symm }
 
 /-- The underlying morphism of sheaves of sets of the square is restriction along `w`. -/
 theorem Hom.moduleSheafFunctor_map_restrictPushforwardSquare_app_restrictionSquarePullbackMate
     (M : SheafOfModules.{u} ((Stacks.SheafOfModules.Tensor.ringSheaf (J := X.J) X.O))) :
-    (Sheaf.moduleSheafFunctor
+    (CategoryTheory.Sheaf.moduleSheafFunctor
       ((Stacks.SheafOfModules.Tensor.ringSheaf (J := JY')
         (Y.restrictRestrictionSquarePullbackMate JY' jY).O))).map
         ((f.restrictPushforwardSquareRestrictionSquarePullbackMate JX' JY' jX jY f' w hw).app M) =
@@ -215,7 +216,7 @@ underlying sheaves of sets. -/
 theorem Hom.moduleSheaf_restrictScalars_restrictPushforwardSquare_heq_restrictionSquarePullbackMate
     [jY.IsCocontinuous JY' Y.J]
     (M : SheafOfModules.{u} ((Stacks.SheafOfModules.Tensor.ringSheaf (J := X.J) X.O))) :
-    (Sheaf.moduleSheafFunctor.{u, u, u} (inverseImageRingSheaf.{u, u, u, u, u, u}
+    (CategoryTheory.Sheaf.moduleSheafFunctor.{u, u, u} (inverseImageRingSheaf.{u, u, u, u, u, u}
         (restrictionMorphism.{u, u, u, u, u} JY' Y.J jY
           (jY.sheafAdjunctionCocontinuous (Type u) JY' Y.J))
             ((Stacks.SheafOfModules.Tensor.ringSheaf (J := Y.J) Y.O)))).map
@@ -224,7 +225,7 @@ theorem Hom.moduleSheaf_restrictScalars_restrictPushforwardSquare_heq_restrictio
           ((f.restrictPushforwardSquareRestrictionSquarePullbackMate JX' JY' jX jY f' w hw).app
             M)) ≍
       f.restrictPushforwardSheafMapRestrictionSquarePullbackMate JX' JY' jX jY f' w M :=
-  (conj_eqToHom_iff_heq _ _ rfl rfl).mp (Sheaf.hom_ext_sections fun _ _ ↦ rfl)
+  (conj_eqToHom_iff_heq _ _ rfl rfl).mp (CategoryTheory.Sheaf.hom_ext_sections fun _ _ ↦ rfl)
 
 namespace Hom
 
@@ -236,7 +237,7 @@ theorem
     {N N' : SheafOfModules.{u}
       ((Stacks.SheafOfModules.Tensor.ringSheaf (J := JX')
         (X.restrictRestrictionSquarePullbackMate JX' jX).O))} (c : N ⟶ N') :
-    (Sheaf.moduleSheafFunctor.{u, u, u} (inverseImageRingSheaf.{u, u, u, u, u, u}
+    (CategoryTheory.Sheaf.moduleSheafFunctor.{u, u, u} (inverseImageRingSheaf.{u, u, u, u, u, u}
         (restrictionMorphism.{u, u, u, u, u} JY' Y.J jY
           (jY.sheafAdjunctionCocontinuous (Type u) JY' Y.J))
             ((Stacks.SheafOfModules.Tensor.ringSheaf (J := Y.J) Y.O)))).map
@@ -244,13 +245,13 @@ theorem
         ((Stacks.SheafOfModules.Tensor.ringSheaf (J := Y.J) Y.O))).hom).map
           ((RingedToposHom.pushforwardModules.{u, u, u, u, u, u} f'.ringedToposHom).map c)) ≍
       f'.ringedToposHom.toToposHom.pushforward.map
-        ((Sheaf.moduleSheafFunctor.{u, u, u} (inverseImageRingSheaf.{u, u, u, u, u, u}
+        ((CategoryTheory.Sheaf.moduleSheafFunctor.{u, u, u} (inverseImageRingSheaf.{u, u, u, u, u, u}
           (restrictionMorphism.{u, u, u, u, u} JX' X.J jX
             (jX.sheafAdjunctionCocontinuous (Type u) JX' X.J))
               ((Stacks.SheafOfModules.Tensor.ringSheaf (J := X.J) X.O)))).map
           ((SheafOfModules.restrictScalars (restrictionRingIso.{u} JX' X.J jX
             ((Stacks.SheafOfModules.Tensor.ringSheaf (J := X.J) X.O))).hom).map c)) :=
-  (conj_eqToHom_iff_heq _ _ rfl rfl).mp (Sheaf.hom_ext_sections fun _ _ ↦ rfl)
+  (conj_eqToHom_iff_heq _ _ rfl rfl).mp (CategoryTheory.Sheaf.hom_ext_sections fun _ _ ↦ rfl)
 
 end Hom
 
@@ -270,7 +271,7 @@ theorem Hom.moduleSheaf_restrictPushforwardSquareMate_source_restrictionSquarePu
     (N : SheafOfModules.{u}
       ((Stacks.SheafOfModules.Tensor.ringSheaf (J := JX')
         (X.restrictRestrictionSquarePullbackMate JX' jX).O))) :
-    (Sheaf.moduleSheafFunctor.{u, u, u}
+    (CategoryTheory.Sheaf.moduleSheafFunctor.{u, u, u}
       ((Stacks.SheafOfModules.Tensor.ringSheaf (J := Y.J) Y.O))).obj
         (((SheafOfModules.restrictScalars (restrictionRingIso.{u} JX' X.J jX
             ((Stacks.SheafOfModules.Tensor.ringSheaf (J := X.J) X.O))).hom ⋙
@@ -280,7 +281,7 @@ theorem Hom.moduleSheaf_restrictPushforwardSquareMate_source_restrictionSquarePu
           RingedToposHom.pushforwardModules.{u, u, u, u, u, u} f.ringedToposHom).obj N) =
       (f.u.sheafPushforwardContinuous (Type u) Y.J X.J).obj
         ((jX.sheafPushforwardCocontinuous (Type u) JX' X.J).obj
-          ((Sheaf.moduleSheafFunctor.{u, u, u}
+          ((CategoryTheory.Sheaf.moduleSheafFunctor.{u, u, u}
             ((Stacks.SheafOfModules.Tensor.ringSheaf (J := JX')
               (X.restrictRestrictionSquarePullbackMate JX' jX).O))).obj N)) :=
   rfl
@@ -291,14 +292,14 @@ theorem moduleSheaf_restrictModulesAdjunction_rightAdjoint_obj_restrictionSquare
     (N : SheafOfModules.{u}
       ((Stacks.SheafOfModules.Tensor.ringSheaf (J := JX')
         (X.restrictRestrictionSquarePullbackMate JX' jX).O))) :
-    Sheaf.moduleSheaf.{u, u, u} ((Stacks.SheafOfModules.Tensor.ringSheaf (J := X.J) X.O))
+    CategoryTheory.Sheaf.moduleSheaf.{u, u, u} ((Stacks.SheafOfModules.Tensor.ringSheaf (J := X.J) X.O))
         ((SheafOfModules.restrictScalars (restrictionRingIso.{u} JX' X.J jX
             ((Stacks.SheafOfModules.Tensor.ringSheaf (J := X.J) X.O))).hom ⋙
           directImageModules (restrictionMorphism JX' X.J jX
             (jX.sheafAdjunctionCocontinuous (Type u) JX' X.J))
               ((Stacks.SheafOfModules.Tensor.ringSheaf (J := X.J) X.O))).obj N) =
       (jX.sheafPushforwardCocontinuous (Type u) JX' X.J).obj
-        ((Sheaf.moduleSheafFunctor.{u, u, u}
+        ((CategoryTheory.Sheaf.moduleSheafFunctor.{u, u, u}
           ((Stacks.SheafOfModules.Tensor.ringSheaf (J := JX')
             (X.restrictRestrictionSquarePullbackMate JX' jX).O))).obj N) :=
   rfl
@@ -310,14 +311,14 @@ theorem Hom.moduleSheaf_restrictPushforwardSquareMate_target_restrictionSquarePu
     (N : SheafOfModules.{u}
       ((Stacks.SheafOfModules.Tensor.ringSheaf (J := JX')
         (X.restrictRestrictionSquarePullbackMate JX' jX).O))) :
-    (Sheaf.moduleSheafFunctor.{u, u, u} (pullbackRingSheaf.{u, u, u, u, u, u} JY'
+    (CategoryTheory.Sheaf.moduleSheafFunctor.{u, u, u} (pullbackRingSheaf.{u, u, u, u, u, u} JY'
         (jY.sheafPushforwardContinuous (Type u) JY' Y.J)
           ((Stacks.SheafOfModules.Tensor.ringSheaf (J := Y.J) Y.O)))).obj
         ((SheafOfModules.restrictScalars (restrictionRingIso.{u} JY' Y.J jY
           ((Stacks.SheafOfModules.Tensor.ringSheaf (J := Y.J) Y.O))).hom).obj
           ((RingedToposHom.pushforwardModules.{u, u, u, u, u, u} f'.ringedToposHom).obj N)) =
       (f'.u.sheafPushforwardContinuous (Type u) JY' JX').obj
-        ((Sheaf.moduleSheafFunctor.{u, u, u}
+        ((CategoryTheory.Sheaf.moduleSheafFunctor.{u, u, u}
           ((Stacks.SheafOfModules.Tensor.ringSheaf (J := JX')
             (X.restrictRestrictionSquarePullbackMate JX' jX).O))).obj N) :=
   rfl
@@ -329,7 +330,7 @@ theorem Hom.moduleSheaf_restrictScalars_pushforwardModules_map_counit_heq_cocont
     (N : SheafOfModules.{u}
       ((Stacks.SheafOfModules.Tensor.ringSheaf (J := JX')
         (X.restrictRestrictionSquarePullbackMate JX' jX).O))) :
-    (Sheaf.moduleSheafFunctor.{u, u, u} (inverseImageRingSheaf.{u, u, u, u, u, u}
+    (CategoryTheory.Sheaf.moduleSheafFunctor.{u, u, u} (inverseImageRingSheaf.{u, u, u, u, u, u}
         (restrictionMorphism.{u, u, u, u, u} JY' Y.J jY
           (jY.sheafAdjunctionCocontinuous (Type u) JY' Y.J))
             ((Stacks.SheafOfModules.Tensor.ringSheaf (J := Y.J) Y.O)))).map
@@ -339,7 +340,7 @@ theorem Hom.moduleSheaf_restrictScalars_pushforwardModules_map_counit_heq_cocont
             ((X.restrictModulesAdjunctionRestrictionSquarePullbackMate JX' jX).counit.app N))) ≍
       (f'.u.sheafPushforwardContinuous (Type u) JY' JX').map
         ((jX.sheafAdjunctionCocontinuous (Type u) JX' X.J).counit.app
-          ((Sheaf.moduleSheafFunctor.{u, u, u}
+          ((CategoryTheory.Sheaf.moduleSheafFunctor.{u, u, u}
             ((Stacks.SheafOfModules.Tensor.ringSheaf (J := JX')
               (X.restrictRestrictionSquarePullbackMate JX' jX).O))).obj N)) := by
   refine
@@ -357,7 +358,7 @@ theorem
     (N : SheafOfModules.{u}
       ((Stacks.SheafOfModules.Tensor.ringSheaf (J := JX')
         (X.restrictRestrictionSquarePullbackMate JX' jX).O))) :
-    (Sheaf.moduleSheafFunctor.{u, u, u}
+    (CategoryTheory.Sheaf.moduleSheafFunctor.{u, u, u}
       ((Stacks.SheafOfModules.Tensor.ringSheaf (J := Y.J) Y.O))).map
         ((f.restrictPushforwardSquareMateRestrictionSquarePullbackMate JX' JY' jX jY f' w hw).app
           N) =
@@ -367,7 +368,7 @@ theorem
           (jY.sheafAdjunctionCocontinuous (Type u) JY' Y.J)
           (Stacks.Sites.CocontinuousExchange.restrictionTwoSquareRestrictionSquareMate (Type u) JY'
             JX' Y.J X.J w)).app
-            ((Sheaf.moduleSheafFunctor.{u, u, u}
+            ((CategoryTheory.Sheaf.moduleSheafFunctor.{u, u, u}
               ((Stacks.SheafOfModules.Tensor.ringSheaf (J := JX')
                 (X.restrictRestrictionSquarePullbackMate JX' jX).O))).obj N) ≫
         eqToHom (congrArg (jY.sheafPushforwardCocontinuous (Type u) JY' Y.J).obj
@@ -378,7 +379,7 @@ theorem
       (Y.restrictModulesAdjunctionRestrictionSquarePullbackMate JY' jY)
     (f.restrictPushforwardSquareRestrictionSquarePullbackMate JX' JY' jX jY f' w hw) N
   rw [Adjunction.homEquiv_unit] at h1
-  have h2 := (Sheaf.moduleSheafFunctor.{u, u, u}
+  have h2 := (CategoryTheory.Sheaf.moduleSheafFunctor.{u, u, u}
     ((Stacks.SheafOfModules.Tensor.ringSheaf (J := Y.J) Y.O))).congr_map h1
   rw [Functor.map_comp, moduleSheafFunctor_map_restrictionModulesAdjunction_unit_app,
     Functor.comp_map (SheafOfModules.restrictScalars _),
@@ -388,7 +389,7 @@ theorem
     (jY.sheafAdjunctionCocontinuous (Type u) JY' Y.J)
     (Stacks.Sites.CocontinuousExchange.restrictionTwoSquareRestrictionSquareMate (Type u) JY' JX'
       Y.J X.J w)
-    ((Sheaf.moduleSheafFunctor.{u, u, u}
+    ((CategoryTheory.Sheaf.moduleSheafFunctor.{u, u, u}
       ((Stacks.SheafOfModules.Tensor.ringSheaf (J := JX')
         (X.restrictRestrictionSquarePullbackMate JX' jX).O))).obj N)).trans
     ((jY.sheafAdjunctionCocontinuous (Type u) JY' Y.J).homEquiv_unit _ _ _)
@@ -423,7 +424,7 @@ theorem
     (N : SheafOfModules.{u}
       ((Stacks.SheafOfModules.Tensor.ringSheaf (J := JX')
         (X.restrictRestrictionSquarePullbackMate JX' jX).O))) :
-    IsIso ((Sheaf.moduleSheafFunctor.{u, u, u}
+    IsIso ((CategoryTheory.Sheaf.moduleSheafFunctor.{u, u, u}
       ((Stacks.SheafOfModules.Tensor.ringSheaf (J := Y.J) Y.O))).map
       ((f.restrictPushforwardSquareMateRestrictionSquarePullbackMate JX' JY' jX jY f' w hw).app
         N)) := by
@@ -436,7 +437,7 @@ theorem
       (jY.sheafAdjunctionCocontinuous (Type u) JY' Y.J)
       (Stacks.Sites.CocontinuousExchange.restrictionTwoSquareRestrictionSquareMate (Type u)
         JY' JX' Y.J X.J w)).app
-        ((Sheaf.moduleSheafFunctor.{u, u, u}
+        ((CategoryTheory.Sheaf.moduleSheafFunctor.{u, u, u}
           ((Stacks.SheafOfModules.Tensor.ringSheaf (J := JX')
             (X.restrictRestrictionSquarePullbackMate JX' jX).O))).obj N)) :=
     NatIso.isIso_app_of_isIso _ _
@@ -548,7 +549,7 @@ theorem Hom.isIso_restrictPushforwardSquare_app_restrictionSquarePullbackMate [I
   have := Functor.isContinuous_comp jY f.u JY' Y.J X.J
   exact inferInstanceAs (IsIso ((Functor.sheafPushforwardContinuousIso (asIso w) (Type u)
     JY' X.J).inv.app
-      (Sheaf.moduleSheaf.{u, u, u} ((Stacks.SheafOfModules.Tensor.ringSheaf (J := X.J) X.O)) M)))
+      (CategoryTheory.Sheaf.moduleSheaf.{u, u, u} ((Stacks.SheafOfModules.Tensor.ringSheaf (J := X.J) X.O)) M)))
 
 include hw in
 /-- **The restricted unit is invertible if and only if the unit of `f'` is**, for a Guitart exact
@@ -579,3 +580,4 @@ end Invertibility
 end AlgebraicGeometry.RingedSite
 
 end
+end Stacks

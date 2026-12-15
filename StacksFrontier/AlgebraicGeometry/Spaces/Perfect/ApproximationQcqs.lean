@@ -40,6 +40,7 @@ assumed to lie in the big fppf site.
 * [Stacks Project, Tag 073B](https://stacks.math.columbia.edu/tag/073B)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify_over
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsLocallyBijective
@@ -47,13 +48,14 @@ attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsL
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 attribute [local instance 10000] HasDerivedCategory.standard smallEtaleRingedSite_hasSheafify
   smallEtaleRingedSite_wEqualsLocallyBijective smallEtaleRingedSite_hasSheafify_over
@@ -62,7 +64,7 @@ attribute [local instance 10000] HasDerivedCategory.standard smallEtaleRingedSit
 /-- **Stacks 08HP.**  Let `S` be a scheme and let `X` be a quasi-compact and quasi-separated
 algebraic space over `S`.  Then approximation by perfect complexes holds on `X`. -/
 @[stacks 08HP]
-theorem approximationByPerfectComplexes_of_qcqs (hZ : B.Contains (⊤_ Scheme.{u}))
+theorem approximationByPerfectComplexes_of_qcqs (hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u}))
     (X : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u) (hX : IsAlgebraicSpace B S hS X)
     (hXqc : IsQuasiCompactSpace B S hS X) (hXqs : IsAbsolutelyQuasiSeparated B S hS hZ X) :
     ApproximationByPerfectComplexes.{u, u} B S hS X hX := by
@@ -73,10 +75,12 @@ theorem approximationByPerfectComplexes_of_qcqs (hZ : B.Contains (⊤_ Scheme.{u
     exact approximationByPerfectComplexes_of_isAffineSpace B S hS V.obj.left.obj hY hVaff
   · intro W V U f _ hsq _ hWqs hUqc hVaff hPU _ _ hW
     have hUVqc : IsQuasiCompactSpace B S hS (U.preimage f).toFunctor :=
-      isQuasiCompactSpace_of_iso B S hS (Subfunctor.isPullback_preimage f U).isoPullback.symm
+      isQuasiCompactSpace_of_iso B S hS (CategoryTheory.Subfunctor.isPullback_preimage f U).isoPullback.symm
         (isQuasiCompactSpace_pullback B S hS hZ U.ι f hsq.isOpenSubspace.1 W.obj.left.property
           hUqc hVaff.isQuasiCompactSpace hWqs)
     exact approximationByPerfectComplexes_of_isElementaryDistinguishedSquare B S hS hW U f hsq
       hUqc hVaff hUVqc (hPU hsq.isOpenSubspace.1)
 
 end AlgebraicGeometry.Space
+end
+end Stacks

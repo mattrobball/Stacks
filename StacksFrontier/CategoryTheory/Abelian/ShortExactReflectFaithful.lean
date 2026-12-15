@@ -23,20 +23,22 @@ short exactness forward along the same hypotheses.
 * [Stacks Project, Tag 0754](https://stacks.math.columbia.edu/tag/0754)
 -/
 
+namespace Stacks
 @[expose] public section
 
 universe v₁ v₂ u₁ u₂
 
 namespace CategoryTheory
+open scoped _root_.CategoryTheory
 
-open Limits
+open _root_.CategoryTheory.Limits
 
 /-- **A faithful functor between abelian categories which preserves finite limits and finite
 colimits reflects short exactness.** -/
-theorem ShortComplex.shortExact_of_shortExact_map {A : Type u₁} {B : Type u₂} [Category.{v₁} A]
-    [Category.{v₂} B] [Abelian A] [Abelian B] (F : A ⥤ B) [F.Faithful]
+theorem ShortComplex.shortExact_of_shortExact_map {A : Type u₁} {B : Type u₂} [CategoryTheory.Category.{v₁} A]
+    [CategoryTheory.Category.{v₂} B] [CategoryTheory.Abelian A] [CategoryTheory.Abelian B] (F : A ⥤ B) [F.Faithful]
     [F.PreservesZeroMorphisms] [PreservesFiniteLimits F] [PreservesFiniteColimits F]
-    ⦃S : ShortComplex A⦄ (hS : (S.map F).ShortExact) : S.ShortExact where
+    ⦃S : CategoryTheory.ShortComplex A⦄ (hS : (S.map F).ShortExact) : S.ShortExact where
   exact := (S.exact_map_iff_of_faithful F).mp hS.exact
   mono_f := F.mono_of_mono_map hS.mono_f
   epi_g := F.epi_of_epi_map hS.epi_g
@@ -44,3 +46,4 @@ theorem ShortComplex.shortExact_of_shortExact_map {A : Type u₁} {B : Type u₂
 end CategoryTheory
 
 end
+end Stacks

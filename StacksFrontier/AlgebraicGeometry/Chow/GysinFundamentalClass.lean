@@ -72,7 +72,7 @@ theorem gysinChowOfInvertible_fundamentalChowClass
 from its zero scheme**: on the zero scheme the restricted section vanishes identically, so the
 Gysin map there is capping with the first Chern class of a trivial module (Stacks 02T9). -/
 theorem gysinChowOfInvertible_pushforward_eq_zero
-    (φ : L ≅ Scheme.unitModule T)
+    (φ : L ≅ AlgebraicGeometry.Scheme.unitModule T)
     (δ : chowGroup C ((Stacks.Divisors.zeroScheme T L s).subschemeι ≫ p) (k + 1)) :
     gysinChowOfInvertible C p k L s
       (chowPushforwardOfIsClosedImmersion C _ p (Stacks.Divisors.zeroScheme T L s).subschemeι rfl
@@ -89,8 +89,8 @@ theorem gysinChowOfInvertible_pushforward_eq_zero
     rw [Stacks.Divisors.zeroScheme_pullback, Stacks.Divisors.comap_eq_bot_iff_le]
   have : IsIso (Stacks.Divisors.zeroScheme D.subscheme L' s').subschemeι :=
     (Scheme.isIso_subschemeι_iff_eq_bot _).2 hD'
-  have hφ' : L' ≅ Scheme.unitModule D.subscheme :=
-    (Scheme.Modules.pullback D.subschemeι).mapIso φ ≪≫ Scheme.Modules.pullbackUnitIso _
+  have hφ' : L' ≅ AlgebraicGeometry.Scheme.unitModule D.subscheme :=
+    (Scheme.Modules.pullback D.subschemeι).mapIso φ ≪≫ AlgebraicGeometry.Scheme.Modules.pullbackUnitIso _
   have hzero : gysinChowOfInvertible C (D.subschemeι ≫ p) k L' s' δ = 0 := by
     refine chowPushforwardOfIso_injective C _ (D.subschemeι ≫ p)
       (Stacks.Divisors.zeroScheme D.subscheme L' s').subschemeι rfl k ?_

@@ -32,12 +32,13 @@ This module is a helper and carries no `@[stacks]` attribute.
 * [Stacks Project, Tag 0CYF](https://stacks.math.columbia.edu/tag/0CYF)
 -/
 
+namespace Stacks
 attribute [local instance 10000]
   AlgebraicGeometry.Space.QuotientSituation.relBaseBottom_hasWeakSheafify
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 open Stacks.Sheaves.ToposPushforward (pushforwardCommRingFunctor pushforwardModuleFunctor)
 open Deformation.ToposThickening
 
@@ -48,10 +49,11 @@ attribute [local instance 5000] Abelian.has_kernels Abelian.has_cokernels
 universe e e' u
 
 namespace AlgebraicGeometry.Space.CoherentSituation
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] pointTopology
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S} {D : CoherentSituation B S hS}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S} {D : CoherentSituation B S hS}
 
 section Bridge
 
@@ -329,7 +331,7 @@ end Naturality
 section Chart
 
 variable (hY : IsTerminal D.Y)
-  {A : Type u} [CommRing A] {toS : Spec (.of A) ⟶ S} {hA : B.Contains (Spec (.of A))}
+  {A : Type u} [CommRing A] {toS : AlgebraicGeometry.Spec (.of A) ⟶ S} {hA : B.Contains (AlgebraicGeometry.Spec (.of A))}
   {A₁ A₂ : Type u} [CommRing A₁] [CommRing A₂]
   {T₁ : Deformation.Artin.SquareZeroThickening A B S hS toS hA A₁}
   {T₂ : Deformation.Artin.SquareZeroThickening A B S hS toS hA A₂}
@@ -354,3 +356,4 @@ end Chart
 end AlgebraicGeometry.Space.CoherentSituation
 
 end
+end Stacks

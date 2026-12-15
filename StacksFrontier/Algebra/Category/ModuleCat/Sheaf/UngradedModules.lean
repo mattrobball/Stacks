@@ -354,13 +354,13 @@ variable {C : Type u} [Category.{v} C] {J : GrothendieckTopology C}
 
 section Presheaf
 
-variable {R : Sheaf J RingCat.{t}} {A : GradedAlgebra.{t, w} R}
+variable {R : Sheaf J RingCat.{t}} {A : Stacks.SheafOfModules.GradedAlgebra.{t, w} R}
 
 /-- A graded module over a sheaf of graded algebras, read as a graded module of presheaves of
 modules, so that the ungraded realization applies to it. The action and its laws are the same
 data: only the sheaf conditions on the pieces are forgotten, and they play no part in the
 realization. -/
-def GradedModule.toPresheafRightGradedModule (F : GradedModule.{t, w, m} A) :
+def _root_.Stacks.SheafOfModules.GradedModule.toPresheafRightGradedModule (F : Stacks.SheafOfModules.GradedModule.{t, w, m} A) :
     Stacks.RightGradedModule A.toPresheafGradedAlgebra fun n : ℤ => (F.piece n).val where
   smul := F.smul
   smul_smul_left := F.smul_smul_left
@@ -375,7 +375,7 @@ section Sheaf
 
 variable {R : Sheaf J RingCat.{w}} [HasSheafify J RingCat.{w}]
   [J.WEqualsLocallyBijective RingCat.{w}] [HasWeakSheafify J AddCommGrpCat.{m}]
-  [J.WEqualsLocallyBijective AddCommGrpCat.{m}] {A : GradedAlgebra.{w, w} R}
+  [J.WEqualsLocallyBijective AddCommGrpCat.{m}] {A : Stacks.SheafOfModules.GradedAlgebra.{w, w} R}
 
 /-- **The ungraded realization of a graded module over a sheaf of graded algebras, as a sheaf of
 modules over `SheafOfModules.GradedAlgebra.ungradedSheaf`.**
@@ -388,7 +388,7 @@ ungraded realization of the algebra as a sheaf of rings.
 The hypothesis `hc` is graded commutativity of the algebra, which is what reads the right action
 of a `SheafOfModules.GradedModule` as a left module structure; see the implementation notes. It
 is the same hypothesis `Stacks.RelativeSpec.gradedAlgebraSheaf` carries. -/
-noncomputable def GradedModule.ungradedSheafModule (F : GradedModule.{w, w, m} A)
+noncomputable def _root_.Stacks.SheafOfModules.GradedModule.ungradedSheafModule (F : Stacks.SheafOfModules.GradedModule.{w, w, m} A)
     (hc : ∀ (i j : ℤ) (W : Cᵒᵖ) (a : (A.piece i).val.obj W) (b : (A.piece j).val.obj W),
       HEq ((A.mul i j).app W a b) ((A.mul j i).app W b a)) :
     SheafOfModules.{m} A.ungradedSheaf :=

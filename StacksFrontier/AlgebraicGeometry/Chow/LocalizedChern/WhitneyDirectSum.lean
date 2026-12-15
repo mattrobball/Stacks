@@ -108,7 +108,7 @@ degree at least its cutoff.
 @[expose] public noncomputable section
 
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits CategoryTheory.Pretriangulated
-open StrictlyPerfect
+open _root_.Stacks.StrictlyPerfect
 open Stacks.Cohomology.DerivedAdjunctionOnRingedSpaces (derivedPullback)
 
 universe u
@@ -201,7 +201,7 @@ theorem exists_closedImmersion_inter_preimage
     (modificationInclusionAtInfinity f b ≫ g₁)
   let τ₃ := pullback.snd (t₃ ≫ modificationInclusionAtInfinity f b₃)
     (modificationInclusionAtInfinity f b ≫ g₃)
-  refine ⟨pullback τ₁ τ₃, pullback.fst τ₁ τ₃ ≫ τ₁, inferInstance,
+  refine ⟨Limits.pullback τ₁ τ₃, pullback.fst τ₁ τ₃ ≫ τ₁, inferInstance,
     pullback.fst τ₁ τ₃ ≫ pullback.fst _ _, pullback.snd τ₁ τ₃ ≫ pullback.fst _ _,
     fun w hw => ?_, ?_, ?_⟩
   · obtain ⟨x₁, hx₁⟩ := mem_range_pullbackSnd_of_notMem_range f g₁ hb₁ z t₁ hT₁ w hw
@@ -426,7 +426,7 @@ end WhitneyCutoff
 section GraphPullback
 
 variable {X S W : Scheme.{u}} (f : X ⟶ S) (E : DerivedCategory X.Modules)
-  (hE : RingedSpace.IsPerfect (X := X.toRingedSpace) E) {b : W ⟶ projectiveLineProduct f}
+  (hE : AlgebraicGeometry.RingedSpace.IsPerfect (X := X.toRingedSpace) E) {b : W ⟶ projectiveLineProduct f}
   (g : W ⟶ graphBlowup f E hE) (hb : g ≫ graphBlowupToBase f E hE = b)
 
 include hb in

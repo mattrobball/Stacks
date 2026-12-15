@@ -116,17 +116,19 @@ sum of the stalks, Tag 01AH), the degreewise `SheafOfModules.tensorPowerStalkEqu
 * [Stacks Project, Section 17.21](https://stacks.math.columbia.edu/tag/01CF)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory Opposite TopologicalSpace
+open _root_.CategoryTheory Opposite TopologicalSpace
 
-open scoped Pointwise DirectSum
+open scoped Pointwise _root_.DirectSum
 
 universe u
 
 /-! ### Ordered tensors of vectors, and the grading of the tensor algebra -/
 
 namespace TensorAlgebra
+open scoped _root_.TensorAlgebra
 
 section IotaMulti
 
@@ -240,6 +242,7 @@ end Grading
 end TensorAlgebra
 
 namespace PresheafOfModules
+open scoped _root_.PresheafOfModules
 
 variable {X : TopCat.{u}} {R : X.Presheaf CommRingCat.{u}}
   (F : PresheafOfModules.{u} (R ⋙ forget₂ CommRingCat.{u} RingCat.{u})) (x : X)
@@ -259,7 +262,7 @@ noncomputable def tensorAlg : X.Presheaf RingCat.{u} where
       (fun r => congrArg (fun φ : (R ⋙ forget₂ CommRingCat.{u} RingCat.{u}).obj U ⟶
           (R ⋙ forget₂ CommRingCat.{u} RingCat.{u}).obj U => (ConcreteCategory.hom φ) r)
         ((R ⋙ forget₂ CommRingCat.{u} RingCat.{u}).map_id U))
-      (fun m => F.map_id_apply_ungraded U m) y
+      (fun m => (map_id_apply_ungraded F U m)) y
   map_comp {U _ W} f g := by
     refine RingCat.hom_ext (RingHom.ext fun y => ?_)
     exact TensorAlgebra.mapₛₗ_eq_comp (F.restrictₛₗ f) (F.restrictₛₗ g) (F.restrictₛₗ (f ≫ g))
@@ -804,7 +807,7 @@ noncomputable def tensorPowStalkEquivOfStalkIso (n : ℕ)
     {Q : PresheafOfModules.{u} (R ⋙ forget₂ CommRingCat.{u} RingCat.{u})}
     (φ : tensorPow n F ⟶ Q)
     (h : IsIso ((TopCat.Presheaf.stalkFunctor AddCommGrpCat.{u} x).map
-      ((toPresheaf _).map φ))) :
+      ((_root_.PresheafOfModules.toPresheaf _).map φ))) :
     ↑(TopCat.Presheaf.stalk Q.presheaf x) ≃ₗ[↑(R.stalk x)]
       TensorAlgebra.gradedPiece ↑(R.stalk x) n ↑(TopCat.Presheaf.stalk F.presheaf x) :=
   (stalkLinearEquiv x φ h).symm.trans (tensorPowStalkEquiv F x n)
@@ -815,7 +818,7 @@ theorem tensorPowStalkEquivOfStalkIso_germ_ιMulti (n : ℕ)
     {Q : PresheafOfModules.{u} (R ⋙ forget₂ CommRingCat.{u} RingCat.{u})}
     (φ : tensorPow n F ⟶ Q)
     (h : IsIso ((TopCat.Presheaf.stalkFunctor AddCommGrpCat.{u} x).map
-      ((toPresheaf _).map φ)))
+      ((_root_.PresheafOfModules.toPresheaf _).map φ)))
     (U : Opens X) (hx : x ∈ U) (s : Fin n → F.obj (op U)) :
     tensorPowStalkEquivOfStalkIso F x n φ h (TopCat.Presheaf.germ Q.presheaf U x hx
         (φ.app (op U) (TensorAlgebra.ιMultiPow
@@ -831,6 +834,7 @@ end PresheafOfModules
 /-! ### Transporting the tensor-algebra universal property along an isomorphism -/
 
 namespace SheafOfModules.GradedAlgebra
+open scoped _root_.SheafOfModules
 
 section Transport
 
@@ -855,9 +859,10 @@ end SheafOfModules.GradedAlgebra
 
 /-! ### Tag 01CH, tensor clause, for a sheaf of modules -/
 
-open CategoryTheory.Limits CategoryTheory.Sheaf
+open CategoryTheory.Limits _root_.CategoryTheory.Sheaf
 
 namespace SheafOfModules
+open scoped _root_.SheafOfModules
 
 section TensorSheaf
 
@@ -867,7 +872,7 @@ variable {X : TopCat.{u}} {Osharp : Sheaf (Opens.grothendieckTopology ↥X) Comm
 `N` at `x` is the `n`-th tensor power of the stalk of `F`. -/
 noncomputable def tensorPowStalkEquivOfIso
     {F : PresheafOfModules.{u} (Osharp.obj ⋙ forget₂ CommRingCat.{u} RingCat.{u})} (n : ℕ)
-    {N : SheafOfModules.{u} (toRingCat (Opens.grothendieckTopology ↥X) Osharp)}
+    {N : SheafOfModules.{u} (CategoryTheory.Sheaf.toRingCat (Opens.grothendieckTopology ↥X) Osharp)}
     (e : N ≅ (PresheafOfModules.moduleSheafification (Opens.grothendieckTopology ↥X)
       (𝟙 Osharp.obj)).obj (PresheafOfModules.tensorPow n F))
     (x : ↥X) :
@@ -882,7 +887,7 @@ noncomputable def tensorPowStalkEquivOfIso
 `sheafifyStalkLinearEquiv`, followed by `PresheafOfModules.tensorPowStalkEquiv`. -/
 theorem tensorPowStalkEquivOfIso_apply
     {F : PresheafOfModules.{u} (Osharp.obj ⋙ forget₂ CommRingCat.{u} RingCat.{u})} (n : ℕ)
-    {N : SheafOfModules.{u} (toRingCat (Opens.grothendieckTopology ↥X) Osharp)}
+    {N : SheafOfModules.{u} (CategoryTheory.Sheaf.toRingCat (Opens.grothendieckTopology ↥X) Osharp)}
     (e : N ≅ (PresheafOfModules.moduleSheafification (Opens.grothendieckTopology ↥X)
       (𝟙 Osharp.obj)).obj (PresheafOfModules.tensorPow n F))
     (x : ↥X) (t : ↑(TopCat.Presheaf.stalk N.val.presheaf x)) :
@@ -896,14 +901,14 @@ theorem tensorPowStalkEquivOfIso_apply
 `y` along the germ maps. -/
 theorem tensorPowStalkEquivOfIso_germ
     {F : PresheafOfModules.{u} (Osharp.obj ⋙ forget₂ CommRingCat.{u} RingCat.{u})} (n : ℕ)
-    {N : SheafOfModules.{u} (toRingCat (Opens.grothendieckTopology ↥X) Osharp)}
+    {N : SheafOfModules.{u} (CategoryTheory.Sheaf.toRingCat (Opens.grothendieckTopology ↥X) Osharp)}
     (e : N ≅ (PresheafOfModules.moduleSheafification (Opens.grothendieckTopology ↥X)
       (𝟙 Osharp.obj)).obj (PresheafOfModules.tensorPow n F))
     (x : ↥X) (U : Opens ↥X) (hx : x ∈ U) (y : (PresheafOfModules.tensorPow n F).obj (op U)) :
     tensorPowStalkEquivOfIso n e x (TopCat.Presheaf.germ N.val.presheaf U x hx
         (PresheafOfModules.Hom.app e.inv.val (op U)
           (PresheafOfModules.Hom.app (PresheafOfModules.sheafifyUnit
-            (toRingCatMap (Opens.grothendieckTopology ↥X) (𝟙 Osharp.obj))
+            (CategoryTheory.Sheaf.toRingCatMap (Opens.grothendieckTopology ↥X) (𝟙 Osharp.obj))
             (PresheafOfModules.tensorPow n F)) (op U) y))) =
       PresheafOfModules.tensorPowStalkEquiv F x n
         (TopCat.Presheaf.germ (PresheafOfModules.tensorPow n F).presheaf U x hx y) := by
@@ -915,14 +920,14 @@ theorem tensorPowStalkEquivOfIso_germ
 tensor of the germs of the `sᵢ`. -/
 theorem tensorPowStalkEquivOfIso_germ_ιMulti
     {F : PresheafOfModules.{u} (Osharp.obj ⋙ forget₂ CommRingCat.{u} RingCat.{u})} (n : ℕ)
-    {N : SheafOfModules.{u} (toRingCat (Opens.grothendieckTopology ↥X) Osharp)}
+    {N : SheafOfModules.{u} (CategoryTheory.Sheaf.toRingCat (Opens.grothendieckTopology ↥X) Osharp)}
     (e : N ≅ (PresheafOfModules.moduleSheafification (Opens.grothendieckTopology ↥X)
       (𝟙 Osharp.obj)).obj (PresheafOfModules.tensorPow n F))
     (x : ↥X) (U : Opens ↥X) (hx : x ∈ U) (s : Fin n → F.obj (op U)) :
     tensorPowStalkEquivOfIso n e x (TopCat.Presheaf.germ N.val.presheaf U x hx
         (PresheafOfModules.Hom.app e.inv.val (op U)
           (PresheafOfModules.Hom.app (PresheafOfModules.sheafifyUnit
-              (toRingCatMap (Opens.grothendieckTopology ↥X) (𝟙 Osharp.obj))
+              (CategoryTheory.Sheaf.toRingCatMap (Opens.grothendieckTopology ↥X) (𝟙 Osharp.obj))
               (PresheafOfModules.tensorPow n F)) (op U)
             (TensorAlgebra.ιMultiPow
               ((Osharp.obj ⋙ forget₂ CommRingCat.{u} RingCat.{u}).obj (op U)) n s)))) =
@@ -931,8 +936,8 @@ theorem tensorPowStalkEquivOfIso_germ_ιMulti
   (tensorPowStalkEquivOfIso_germ n e x U hx _).trans
     (PresheafOfModules.tensorPowStalkL_germ_ιMulti F x n U hx s)
 
-variable {M : SheafOfModules.{u} (toRingCat (Opens.grothendieckTopology ↥X) Osharp)}
-  (A : GradedAlgebra.{u, u} (toRingCat (Opens.grothendieckTopology ↥X) Osharp))
+variable {M : SheafOfModules.{u} (CategoryTheory.Sheaf.toRingCat (Opens.grothendieckTopology ↥X) Osharp)}
+  (A : GradedAlgebra.{u, u} (CategoryTheory.Sheaf.toRingCat (Opens.grothendieckTopology ↥X) Osharp))
   (gen : M ⟶ A.piece 1) (hA : GradedAlgebra.IsTensorAlgebra A gen)
 
 /-- The degree-`n` piece of a tensor algebra `A` of `M` is the sheafification of the presheaf
@@ -961,7 +966,7 @@ theorem tensorPowerStalkEquiv_germ_ιMulti (n : ℕ) (x : ↥X) (U : Opens ↥X)
         (TopCat.Presheaf.germ (A.piece (n : ℤ)).val.presheaf U x hx
           (PresheafOfModules.Hom.app (tensorAlgPieceIso A gen hA (n : ℤ)).hom.val (op U)
             (PresheafOfModules.Hom.app (PresheafOfModules.sheafifyUnit
-                (toRingCatMap (Opens.grothendieckTopology ↥X) (𝟙 Osharp.obj))
+                (CategoryTheory.Sheaf.toRingCatMap (Opens.grothendieckTopology ↥X) (𝟙 Osharp.obj))
                 (PresheafOfModules.tensorPow n M.val)) (op U)
               (TensorAlgebra.ιMultiPow
                 ((Osharp.obj ⋙ forget₂ CommRingCat.{u} RingCat.{u}).obj (op U)) n s)))) =
@@ -992,7 +997,7 @@ theorem tensorPower_stalk (n : ℕ) (x : ↥X) :
         cmp (TopCat.Presheaf.germ (A.piece (n : ℤ)).val.presheaf U x hx
               (PresheafOfModules.Hom.app (tensorAlgPieceIso A gen hA (n : ℤ)).hom.val (op U)
                 (PresheafOfModules.Hom.app (PresheafOfModules.sheafifyUnit
-                    (toRingCatMap (Opens.grothendieckTopology ↥X) (𝟙 Osharp.obj))
+                    (CategoryTheory.Sheaf.toRingCatMap (Opens.grothendieckTopology ↥X) (𝟙 Osharp.obj))
                     (PresheafOfModules.tensorPow n M.val)) (op U)
                   (TensorAlgebra.ιMultiPow
                     ((Osharp.obj ⋙ forget₂ CommRingCat.{u} RingCat.{u}).obj (op U)) n s)))) =
@@ -1026,7 +1031,7 @@ theorem tensorAlgebraStalkEquiv_germ_ιMulti (x : ↥X) (n : ℕ) (U : Opens ↥
           ((Sigma.ι (fun m : ℕ => A.piece (m : ℤ)) n).val.app (op U)
             (PresheafOfModules.Hom.app (tensorAlgPieceIso A gen hA (n : ℤ)).hom.val (op U)
               (PresheafOfModules.Hom.app (PresheafOfModules.sheafifyUnit
-                  (toRingCatMap (Opens.grothendieckTopology ↥X) (𝟙 Osharp.obj))
+                  (CategoryTheory.Sheaf.toRingCatMap (Opens.grothendieckTopology ↥X) (𝟙 Osharp.obj))
                   (PresheafOfModules.tensorPow n M.val)) (op U)
                 (TensorAlgebra.ιMultiPow
                   ((Osharp.obj ⋙ forget₂ CommRingCat.{u} RingCat.{u}).obj (op U)) n s))))) =
@@ -1072,7 +1077,7 @@ theorem tensorAlgebra_stalk (x : ↥X) :
             ((Sigma.ι (fun m : ℕ => A.piece (m : ℤ)) n).val.app (op U)
               (PresheafOfModules.Hom.app (tensorAlgPieceIso A gen hA (n : ℤ)).hom.val (op U)
                 (PresheafOfModules.Hom.app (PresheafOfModules.sheafifyUnit
-                    (toRingCatMap (Opens.grothendieckTopology ↥X) (𝟙 Osharp.obj))
+                    (CategoryTheory.Sheaf.toRingCatMap (Opens.grothendieckTopology ↥X) (𝟙 Osharp.obj))
                     (PresheafOfModules.tensorPow n M.val)) (op U)
                   (TensorAlgebra.ιMultiPow
                     ((Osharp.obj ⋙ forget₂ CommRingCat.{u} RingCat.{u}).obj (op U)) n s))))) =
@@ -1088,9 +1093,10 @@ end SheafOfModules
 /-! ### The comparison for a package of the three algebras, and on a ringed space -/
 
 namespace SheafOfModules.TensorExteriorSymmetricAlgebras
+open scoped _root_.SheafOfModules
 
 variable {X : TopCat.{u}} {Osharp : Sheaf (Opens.grothendieckTopology ↥X) CommRingCat.{u}}
-  {G : SheafOfModules.{u} (toRingCat (Opens.grothendieckTopology ↥X) Osharp)}
+  {G : SheafOfModules.{u} (CategoryTheory.Sheaf.toRingCat (Opens.grothendieckTopology ↥X) Osharp)}
 
 /-- For a package of the three algebras of Section 17.21, the stalk of the degree-`n` tensor
 power `Tⁿ G` supplied by the package is `Tⁿ` of the stalk of `G`. -/
@@ -1115,8 +1121,9 @@ noncomputable def tensorAlgebraStalkEquiv
 end SheafOfModules.TensorExteriorSymmetricAlgebras
 
 namespace SheafOfModules
+open scoped _root_.SheafOfModules
 
-open AlgebraicGeometry RingedSpaceModuleAdjunction
+open _root_.AlgebraicGeometry RingedSpaceModuleAdjunction
 
 /- The two declarations below state the ring as the stalk of `Y.sheaf.obj`, while the module they
 are about -- a piece of `SheafOfModules.ringedSpaceAlgebras Y G` -- lives over the presheaf of
@@ -1134,7 +1141,7 @@ raised here since this project forbids `set_option`. -/
 Section 17.21, the stalk of the degree-`n` tensor power of a sheaf of modules on a ringed space is
 `Tⁿ` of the stalk. -/
 noncomputable def ringedSpaceTensorPowerStalkEquiv (Y : RingedSpace.{u, u})
-    (G : SheafOfModules.{u} (toRingCat (Opens.grothendieckTopology ↥Y.carrier) Y.sheaf))
+    (G : SheafOfModules.{u} (CategoryTheory.Sheaf.toRingCat (Opens.grothendieckTopology ↥Y.carrier) Y.sheaf))
     (n : ℕ) (x : ↥Y.carrier) :
     ↑(TopCat.Presheaf.stalk ((ringedSpaceAlgebras Y G).tensor.piece (n : ℤ)).val.presheaf x)
         ≃ₗ[↑(TopCat.Presheaf.stalk Y.sheaf.obj x)]
@@ -1146,7 +1153,7 @@ noncomputable def ringedSpaceTensorPowerStalkEquiv (Y : RingedSpace.{u, u})
 Section 17.21, the stalk of the tensor algebra of a sheaf of modules on a ringed space is the
 tensor algebra of the stalk. -/
 noncomputable def ringedSpaceTensorAlgebraStalkEquiv (Y : RingedSpace.{u, u})
-    (G : SheafOfModules.{u} (toRingCat (Opens.grothendieckTopology ↥Y.carrier) Y.sheaf))
+    (G : SheafOfModules.{u} (CategoryTheory.Sheaf.toRingCat (Opens.grothendieckTopology ↥Y.carrier) Y.sheaf))
     (x : ↥Y.carrier) :
     ↑(TopCat.Presheaf.stalk (ringedSpaceAlgebras Y G).tensorAlgebraSheaf.val.presheaf x)
         ≃ₗ[↑(TopCat.Presheaf.stalk Y.sheaf.obj x)]
@@ -1157,3 +1164,4 @@ noncomputable def ringedSpaceTensorAlgebraStalkEquiv (Y : RingedSpace.{u, u})
 end SheafOfModules
 
 end
+end Stacks

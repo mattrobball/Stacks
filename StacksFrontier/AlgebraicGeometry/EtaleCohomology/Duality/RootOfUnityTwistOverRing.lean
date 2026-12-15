@@ -182,7 +182,7 @@ theorem rootsOfUnityPullbackMap_extForgetSheafH {X Y : Scheme.{u}} (fX : X ⟶ S
     (hg : g ≫ fX = fY ≫ Spec.map (CommRingCat.ofHom τ)) (hτ : τ ζ = ζ ^ w)
     [HasExt.{u + 1} (Sheaf X.smallEtaleTopology AddCommGrpCat.{u + 1})]
     [HasExt.{u + 1} (Sheaf Y.smallEtaleTopology AddCommGrpCat.{u + 1})] {i : ℕ}
-    (e : Ext (Stacks.Cohomology.GlobalSections.constantModuleSheaf (ZMod n) X.smallEtaleTopology)
+    (e : Abelian.Ext (Stacks.Cohomology.GlobalSections.constantModuleSheaf (ZMod n) X.smallEtaleTopology)
       (Stacks.Cohomology.GlobalSections.constantModuleSheaf (ZMod n) X.smallEtaleTopology) i) :
     rootsOfUnityPullbackMap.{u, 0, u + 1} g n i
         (Sheaf.H.map (etaleModuleConstantUnderlyingIso hζ hn hsep hnR fX).hom i

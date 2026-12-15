@@ -18,14 +18,16 @@ restriction comparison of total tensor complexes.
 * `AlgebraicGeometry.RingedSite.restrictComplexMap_curryMap`: the compatibility.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite CochainComplex.HomComplex
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite _root_.CochainComplex.HomComplex
 open Stacks.SheafOfModules.Tensor
 
 universe u
 
 namespace AlgebraicGeometry.RingedSite
+open scoped _root_.AlgebraicGeometry
 
 attribute [local implicit_reducible]
   Stacks.SheafOfModules.Tensor.ringSheaf
@@ -109,3 +111,4 @@ theorem restrictComplexMap_curryMap
 end AlgebraicGeometry.RingedSite
 
 end
+end Stacks

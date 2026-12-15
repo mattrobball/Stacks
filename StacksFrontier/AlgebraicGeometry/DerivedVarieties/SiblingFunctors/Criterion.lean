@@ -33,9 +33,10 @@ inclusion of the abelian category and the sibling relation are those of
 * [Stacks Project, Tag 0FZU](https://stacks.math.columbia.edu/tag/0FZU)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Pretriangulated
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.Pretriangulated
 
 universe w v v' u u'
 
@@ -785,3 +786,4 @@ public lemma areSiblings_of_restrictionIso_of_negative_ext
 end AlgebraicGeometry
 
 end
+end Stacks

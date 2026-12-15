@@ -52,26 +52,28 @@ Nothing here raises a compiler limit or disables a linter.
 * [Stacks Project, Tag 03LU](https://stacks.math.columbia.edu/tag/03LU)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory
+open _root_.CategoryTheory
 open Stacks.SheafOfModules.RingedToposPullback (pullbackUnitComparison)
 open Stacks.Sheaves.RingedToposModules (pullbackModulesObjUnitIso)
 
 universe u
 
 namespace AlgebraicGeometry.BigFppfOver
+open scoped _root_.AlgebraicGeometry
 
-open AlgebraicGeometry.SmallEtale (zariskiStructureIsSheaf)
+open _root_.Stacks.AlgebraicGeometry.SmallEtale (zariskiStructureIsSheaf)
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- Continuity of the inclusion of the small Zariski site, in the shape instance search keys on:
 `AlgebraicGeometry.RingedSite.HomGeneral.toRingedToposSiteHom` does not unfold at instance
 transparency, so the field is not found at that spelling. -/
 local instance isContinuous_baseToZariskiRingedSiteHom_u (τ : SiteKind) :
     (baseToZariskiRingedSiteHom B S hS τ).toRingedToposSiteHom.u.IsContinuous
-      (RingedSite.toRingedTopos S.zariskiRingedSite).J
+      (RingedSite.toRingedTopos (AlgebraicGeometry.Scheme.zariskiRingedSite S)).J
       (RingedSite.toRingedTopos (baseRingedSite B S hS τ)).J :=
   (baseToZariskiRingedSiteHom B S hS τ).toRingedToposSiteHom.isContinuous
 
@@ -86,7 +88,7 @@ private theorem c2 (τ : SiteKind) :
           (zariskiStructureIsSheaf S))) =
       (baseToZariskiRingedSiteHom B S hS τ).pullbackModulesToposIsoGeneral.inv.app
         (SheafOfModules.unit (Stacks.SheafOfModules.Tensor.ringSheaf
-          (RingedSite.toRingedTopos S.zariskiRingedSite).O)) := rfl
+          (RingedSite.toRingedTopos (AlgebraicGeometry.Scheme.zariskiRingedSite S)).O)) := rfl
 
 private theorem c3 (τ : SiteKind) :
     (pullbackUnitComparison (baseRingedToposModulesHom B S hS τ)).hom =
@@ -98,12 +100,12 @@ private theorem cgen (τ : SiteKind) :
         (baseToZariskiRingedSiteHom B S hS τ).toRingedToposSiteHom.fSharpRing =
       (baseToZariskiRingedSiteHom B S hS τ).pullbackModulesToposIsoGeneral.inv.app
           (SheafOfModules.unit (Stacks.SheafOfModules.Tensor.ringSheaf
-            (RingedSite.toRingedTopos S.zariskiRingedSite).O)) ≫
+            (RingedSite.toRingedTopos (AlgebraicGeometry.Scheme.zariskiRingedSite S)).O)) ≫
         (pullbackModulesObjUnitIso
           (baseToZariskiRingedSiteHom B S hS τ).toRingedToposHom.toRingedToposModulesHom).inv :=
   ((Iso.inv_comp_eq ((baseToZariskiRingedSiteHom B S hS τ).pullbackModulesToposIsoGeneral.app
       (SheafOfModules.unit (Stacks.SheafOfModules.Tensor.ringSheaf
-        (RingedSite.toRingedTopos S.zariskiRingedSite).O)))).mpr
+        (RingedSite.toRingedTopos (AlgebraicGeometry.Scheme.zariskiRingedSite S)).O)))).mpr
     (RingedSite.HomGeneral.pullbackModulesToposIsoGeneral_hom_app_unit
       (baseToZariskiRingedSiteHom B S hS τ)).symm).symm
 
@@ -144,3 +146,4 @@ public theorem baseAssociatedModuleTensorIso'_rightUnitor (τ : SiteKind) :
 end AlgebraicGeometry.BigFppfOver
 
 end
+end Stacks

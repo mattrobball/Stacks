@@ -45,9 +45,10 @@ of a Noetherian space is Noetherian.
 * [Stacks Project, Tag 0B1T](https://stacks.math.columbia.edu/tag/0B1T)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open AlgebraicGeometry CategoryTheory Limits TopologicalSpace
+open _root_.AlgebraicGeometry _root_.CategoryTheory Limits _root_.TopologicalSpace
 
 namespace AlgebraicGeometry.ProjectiveSpaceOfModule
 
@@ -80,7 +81,7 @@ public theorem noetherianSpace_movingAmbient : NoetherianSpace (movingAmbient k 
     LocallyOfFiniteType.isLocallyNoetherian (movingAmbientToSpec k V L)
   have h4 : CompactSpace (movingAmbient k V L) :=
     QuasiCompact.compactSpace_of_compactSpace (movingAmbientToSpec k V L)
-  have h5 : IsNoetherian (movingAmbient k V L) := ⟨⟩
+  have h5 : AlgebraicGeometry.IsNoetherian (movingAmbient k V L) := ⟨⟩
   infer_instance
 
 omit [IsAlgClosed k] [Nontrivial V] in
@@ -158,3 +159,4 @@ public theorem topologicalKrullDim_add_one_le_movingFamilySet {ι : Type*} [Fint
 end AlgebraicGeometry.ProjectiveSpaceOfModule
 
 end
+end Stacks

@@ -33,9 +33,11 @@ genus one.
 
 @[expose] public section
 
+namespace Stacks
 open scoped BigOperators
 
 namespace AlgebraicGeometry.NumericalType
+open scoped _root_.AlgebraicGeometry
 
 /-! ### A component meeting three or more others -/
 
@@ -163,3 +165,4 @@ public theorem isMinimal_and_genus_eq_one_iff (T : NumericalType) :
   · exact isMinimal_and_genus_eq_one_iff_of_five_le_componentCount T h
 
 end AlgebraicGeometry.NumericalType
+end Stacks

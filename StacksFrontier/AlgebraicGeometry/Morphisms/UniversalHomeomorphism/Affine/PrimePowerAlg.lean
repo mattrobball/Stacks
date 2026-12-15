@@ -36,6 +36,7 @@ comparison between scheme-theoretic and algebraic residue fields.
 * [Stacks Project, Tag 0EUI](https://stacks.math.columbia.edu/tag/0EUI)
 -/
 
+namespace Stacks
 @[expose] public section
 
 open CategoryTheory
@@ -43,6 +44,7 @@ open CategoryTheory
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 private abbrev pPowerAlgebra (A : Type u) [CommRing A] (x y : A) (p : ℕ) :=
   Polynomial A ⧸ Ideal.span
@@ -66,7 +68,7 @@ private theorem adjoin_quotient_polynomial_generator {A : Type u} [CommRing A]
 
 /-- In an algebraically closed field, if `p ^ p * a = b ^ p` for a prime `p`, then there is `t`
 with `t ^ p = a` and `p * t = b`. -/
-private theorem _root_.IsAlgClosed.exists_pow_eq_and_natCast_mul_eq {L : Type*} [Field L]
+private theorem _root_.Stacks.IsAlgClosed.exists_pow_eq_and_natCast_mul_eq {L : Type*} [Field L]
     [IsAlgClosed L] {p : ℕ} (hp : p.Prime) {a b : L} (h : (p : L) ^ p * a = b ^ p) :
     ∃ t, t ^ p = a ∧ (p : L) * t = b := by
   by_cases hp0 : (p : L) = 0
@@ -152,30 +154,30 @@ private theorem pPowerAlgebra_isIntegral
 /-- The residue-field maps of `Spec.map f` are purely inseparable whenever the corresponding
 maps of algebraic residue fields are. -/
 private theorem specResidueFieldMap_isPurelyInseparable_of_idealResidueFieldMap
-    {R S : CommRingCat.{u}} (f : R ⟶ S) (q : Spec S)
-    (hpq : (Spec.map f q).asIdeal = q.asIdeal.comap f.hom)
+    {R S : CommRingCat.{u}} (f : R ⟶ S) (q : AlgebraicGeometry.Spec S)
+    (hpq : (AlgebraicGeometry.Spec.map f q).asIdeal = q.asIdeal.comap f.hom)
     (hf : (Ideal.ResidueField.map _ _ f.hom hpq).IsPurelyInseparable) :
-    ((Spec.map f).residueFieldMap q).hom.IsPurelyInseparable := by
-  let ePiso := Scheme.Spec.residueFieldIso R (Spec.map f q)
-  let eQiso := Scheme.Spec.residueFieldIso S q
+    ((AlgebraicGeometry.Spec.map f).residueFieldMap q).hom.IsPurelyInseparable := by
+  let ePiso := AlgebraicGeometry.Scheme.Spec.residueFieldIso R (AlgebraicGeometry.Spec.map f q)
+  let eQiso := AlgebraicGeometry.Scheme.Spec.residueFieldIso S q
   let eP := ePiso.commRingCatIsoToRingEquiv
   let eQ := eQiso.commRingCatIsoToRingEquiv
   have hP : eP.symm.toRingHom = ePiso.inv.hom := rfl
   have hQ : eQ.toRingHom = eQiso.hom.hom := rfl
-  have hbridge : eQ.toRingHom.comp (((Spec.map f).residueFieldMap q).hom.comp
+  have hbridge : eQ.toRingHom.comp (((AlgebraicGeometry.Spec.map f).residueFieldMap q).hom.comp
       eP.symm.toRingHom) = Ideal.ResidueField.map _ _ f.hom hpq := by
     rw [← RingHom.comp_assoc, hQ, hP]
     simpa only [CommRingCat.hom_comp] using specResidueFieldMap_bridge f q
-  have hmap : ((Spec.map f).residueFieldMap q).hom =
+  have hmap : ((AlgebraicGeometry.Spec.map f).residueFieldMap q).hom =
       eQ.symm.toRingHom.comp ((Ideal.ResidueField.map _ _ f.hom hpq).comp eP.toRingHom) := by
     ext a
     apply eQ.injective
-    have heval' : eQ.toRingHom (((Spec.map f).residueFieldMap q).hom a) =
+    have heval' : eQ.toRingHom (((AlgebraicGeometry.Spec.map f).residueFieldMap q).hom a) =
         Ideal.ResidueField.map _ _ f.hom hpq (eP a) := by
       simpa only [RingHom.comp_apply, RingEquiv.toRingHom_eq_coe,
         RingEquiv.coe_toRingHom, RingEquiv.symm_apply_apply] using
         congrArg (fun g => g (eP a)) hbridge
-    change eQ.toRingHom (((Spec.map f).residueFieldMap q).hom a) =
+    change eQ.toRingHom (((AlgebraicGeometry.Spec.map f).residueFieldMap q).hom a) =
       eQ.toRingHom (eQ.symm.toRingHom (Ideal.ResidueField.map _ _ f.hom hpq (eP.toRingHom a)))
     exact heval'.trans (eQ.apply_symm_apply _).symm
   rw [hmap]
@@ -192,14 +194,14 @@ theorem universalHomeomorphism_spec_quotient_of_pPower_mul
       {Polynomial.X ^ p - Polynomial.C x,
         Polynomial.C (p : A) * Polynomial.X - Polynomial.C y}
     UniversalHomeomorphism
-      (Scheme.Spec.map (CommRingCat.ofHom (algebraMap A B)).op) := by
+      (AlgebraicGeometry.Scheme.Spec.map (CommRingCat.ofHom (algebraMap A B)).op) := by
   classical
   let B := pPowerAlgebra A x y p
-  let f := Scheme.Spec.map (CommRingCat.ofHom (algebraMap A B)).op
+  let f := AlgebraicGeometry.Scheme.Spec.map (CommRingCat.ofHom (algebraMap A B)).op
   change UniversalHomeomorphism f
   have : Algebra.IsIntegral A B := pPowerAlgebra_isIntegral x y p hp
   have hdata :=
-    @isHomeomorph_comap_and_isPurelyInseparable_and_baseChange_of_adjoin_pow_eq_top.{u,
+    @PrimeSpectrum.isHomeomorph_comap_and_isPurelyInseparable_and_baseChange_of_adjoin_pow_eq_top.{u,
       u, u, u} A B _ _ _ p hp (ker_algebraMap_pPowerAlgebra_le_nilradical x y p hp hxy)
       (pPowerAlgebra_adjoin_powNsmulSet_eq_top x y p)
   have hfinj : Function.Injective f := by
@@ -207,24 +209,25 @@ theorem universalHomeomorphism_spec_quotient_of_pPower_mul
     change PrimeSpectrum.comap (algebraMap A B) z =
       PrimeSpectrum.comap (algebraMap A B) w at hzw
     exact hdata.1.bijective.injective hzw
-  have hres : ∀ z : Spec (CommRingCat.of B),
+  have hres : ∀ z : AlgebraicGeometry.Spec (CommRingCat.of B),
       (f.residueFieldMap z).hom.IsPurelyInseparable := by
     intro z
-    have hpq : (Spec.map (CommRingCat.ofHom (algebraMap A B)) z).asIdeal =
+    have hpq : (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap A B)) z).asIdeal =
         z.asIdeal.comap (algebraMap A B) := by
-      simpa [Spec.map_apply] using PrimeSpectrum.comap_asIdeal (algebraMap A B) z
+      simpa [AlgebraicGeometry.Spec.map_apply] using PrimeSpectrum.comap_asIdeal (algebraMap A B) z
     refine specResidueFieldMap_isPurelyInseparable_of_idealResidueFieldMap _ z hpq ?_
-    have : (Spec.map (CommRingCat.ofHom (algebraMap A B)) z).asIdeal.IsPrime :=
-      (Spec.map (CommRingCat.ofHom (algebraMap A B)) z).isPrime
+    have : (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap A B)) z).asIdeal.IsPrime :=
+      (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap A B)) z).isPrime
     have : (z.asIdeal : Ideal B).IsPrime := z.isPrime
     rcases hdata.2.1 _ _ hpq with hsurj | ⟨_, hpure⟩
     · exact RingHom.isPurelyInseparable_of_surjective _ hsurj
     · exact hpure
   exact (universalHomeomorphism_iff_integral_universallyInjective_surjective f).mpr
-    ⟨IsIntegralHom.SpecMap_iff.mpr (algebraMap_isIntegral_iff.mpr inferInstance),
-      ((tfae_universallyInjective f).out 1 3).mpr (by exact ⟨hfinj, hres⟩),
+    ⟨AlgebraicGeometry.IsIntegralHom.SpecMap_iff.mpr (algebraMap_isIntegral_iff.mpr inferInstance),
+      ((AlgebraicGeometry.tfae_universallyInjective f).out 1 3).mpr (by exact ⟨hfinj, hres⟩),
       ⟨hdata.1.bijective.2⟩⟩
 
 end AlgebraicGeometry
 
 end
+end Stacks

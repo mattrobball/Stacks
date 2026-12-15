@@ -78,6 +78,7 @@ required to lie over the residue field, which makes the fibre containing `x₀` 
 * [Stacks Project, Tag 06L5](https://stacks.math.columbia.edu/tag/06L5)
 -/
 
+namespace Stacks
 @[expose] public section
 
 namespace Deformation
@@ -85,7 +86,7 @@ namespace Deformation
 /-! ### Classes in the tangent module -/
 
 section TangentClass
-open CategoryTheory CategoryTheory.Functor
+open _root_.CategoryTheory _root_.CategoryTheory.Functor
 universe u v w u₁ v₁ u₂ v₂
 
 variable {Λ : Type u} {k : Type w} [CommRing Λ] [Field k] [Algebra Λ k]
@@ -192,7 +193,7 @@ end TangentClass
 /-! ### The tangent row of the six-term sequence -/
 
 section TangentRow
-open CategoryTheory CategoryTheory.Functor
+open _root_.CategoryTheory _root_.CategoryTheory.Functor
 universe u v w u₁ v₁ u₂ v₂ u₃ v₃
 
 variable {Λ : Type u} {k : Type w} [CommRing Λ] [Field k] [Algebra Λ k]
@@ -203,21 +204,21 @@ variable {Λ : Type u} {k : Type w} [CommRing Λ] [Field k] [Algebra Λ k]
 are taken over their own projections `f ⋙ pF` and `g ⋙ pF`. -/
 public abbrev productBased (pF : F ⥤ ArtinianLocalAlgCat.{u, max v w, w} Λ k)
     (f : H ⥤ F) (g : G ⥤ F) :=
-  BasedCategory.ofFunctor (TwoFibreProductOver.structureFunctor (f ⋙ pF) (g ⋙ pF) pF f g)
+  BasedCategory.ofFunctor (CategoryTheory.TwoFibreProductOver.structureFunctor (f ⋙ pF) (g ⋙ pF) pF f g)
 
 /-- The first projection `𝒲 → ℋ`, as a `1`-morphism over `𝒞_Λ`. -/
 public def productFst (pF : F ⥤ ArtinianLocalAlgCat.{u, max v w, w} Λ k)
     (f : H ⥤ F) (g : G ⥤ F) :
     productBased.{u, v, w} pF f g ⥤ᵇ BasedCategory.ofFunctor (f ⋙ pF) where
-  toFunctor := TwoFibreProductOver.fst (f ⋙ pF) (g ⋙ pF) pF f g
-  w := TwoFibreProductOver.fst_comp_eq
+  toFunctor := CategoryTheory.TwoFibreProductOver.fst (f ⋙ pF) (g ⋙ pF) pF f g
+  w := CategoryTheory.TwoFibreProductOver.fst_comp_eq
 
 /-- The second projection `𝒲 → 𝒢`, as a `1`-morphism over `𝒞_Λ`. -/
 public def productSnd (pF : F ⥤ ArtinianLocalAlgCat.{u, max v w, w} Λ k)
     (f : H ⥤ F) (g : G ⥤ F) :
     productBased.{u, v, w} pF f g ⥤ᵇ BasedCategory.ofFunctor (g ⋙ pF) where
-  toFunctor := TwoFibreProductOver.snd (f ⋙ pF) (g ⋙ pF) pF f g
-  w := TwoFibreProductOver.snd_comp_eq
+  toFunctor := CategoryTheory.TwoFibreProductOver.snd (f ⋙ pF) (g ⋙ pF) pF f g
+  w := CategoryTheory.TwoFibreProductOver.snd_comp_eq
 
 /-- The first outer leg `f : ℋ → ℱ`, as a `1`-morphism over `𝒞_Λ`. -/
 public def firstLegBased (pF : F ⥤ ArtinianLocalAlgCat.{u, max v w, w} Λ k) (f : H ⥤ F) :
@@ -240,14 +241,14 @@ public theorem isDeformationCategory_productBased
     (hG : IsDeformationCategory.{u, v, w} (g ⋙ pF))
     (hF : IsDeformationCategory.{u, v, w} pF) :
     IsDeformationCategory.{u, v, w}
-      (TwoFibreProductOver.structureFunctor (f ⋙ pF) (g ⋙ pF) pF f g) :=
+      (CategoryTheory.TwoFibreProductOver.structureFunctor (f ⋙ pF) (g ⋙ pF) pF f g) :=
   isDeformationCategory_twoFibreProductOver (f ⋙ pF) (g ⋙ pF) pF f g rfl rfl hH hG hF
 
 /-- The comparison isomorphism carried by an object of the fibre of the `2`-fibre product over
 `U` is vertical over `U`. -/
 public theorem isHomLift_fibre_iso
     {U : ArtinianLocalAlgCat.{u, max v w, w} Λ k}
-    (W : (TwoFibreProductOver.structureFunctor (f ⋙ pF) (g ⋙ pF) pF f g).Fiber U) :
+    (W : (CategoryTheory.TwoFibreProductOver.structureFunctor (f ⋙ pF) (g ⋙ pF) pF f g).Fiber U) :
     pF.IsHomLift (𝟙 U) W.val.iso.hom := by
   obtain ⟨W, hW⟩ := W
   subst hW
@@ -399,7 +400,7 @@ end TangentRow
 /-! ### The zero of the tangent module, on chosen pushforwards -/
 
 section PushforwardZero
-open CategoryTheory CategoryTheory.Functor
+open _root_.CategoryTheory _root_.CategoryTheory.Functor
 universe u v w u₁ v₁
 
 variable {Λ : Type u} {k : Type w} [CommRing Λ] [Field k] [Algebra Λ k]
@@ -440,7 +441,7 @@ end PushforwardZero
 /-! ### Vertical isomorphisms as isomorphisms of a fibre -/
 
 section FiberIso
-open CategoryTheory CategoryTheory.Functor
+open _root_.CategoryTheory _root_.CategoryTheory.Functor
 universe u₁ v₁ u₂ v₂
 
 /-- A vertical isomorphism of the total category is an isomorphism of the fibre. -/
@@ -481,7 +482,7 @@ end FiberIso
 /-! ### Over a thin fibre every automorphism of a pushforward is infinitesimal -/
 
 section AllInfinitesimal
-open CategoryTheory CategoryTheory.Functor
+open _root_.CategoryTheory _root_.CategoryTheory.Functor
 universe u v w u₁ v₁ u₂ v₂
 
 /-- If the fibre over `A₀` is thin, then every automorphism of a chosen pushforward of `x₀`
@@ -534,7 +535,7 @@ end AllInfinitesimal
 /-! ### The boundary map lands in the kernel at `T𝒲` -/
 
 section BoundaryKernel
-open CategoryTheory CategoryTheory.Functor
+open _root_.CategoryTheory _root_.CategoryTheory.Functor
 universe u v w u₁ v₁ u₂ v₂ u₃ v₃
 
 variable {Λ : Type u} {k : Type w} [CommRing Λ] [Field k] [Algebra Λ k]
@@ -604,8 +605,8 @@ private theorem exists_vertical_iso_pushforward_of_tangentClassAt_eq_zero
     i.inv.val := i.inv.property
   exact ⟨⟨i.hom.val, i.inv.val, congrArg Subtype.val i.hom_inv_id,
       congrArg Subtype.val i.inv_hom_id⟩, i.hom.property,
-    Functor.isHomLift_map_of_comp_eq (rfl : f ⋙ pF = f ⋙ pF) _ i.hom.val,
-    Functor.isHomLift_map_of_comp_eq (rfl : f ⋙ pF = f ⋙ pF) _ i.inv.val⟩
+    CategoryTheory.Functor.isHomLift_map_of_comp_eq (rfl : f ⋙ pF = f ⋙ pF) _ i.hom.val,
+    CategoryTheory.Functor.isHomLift_map_of_comp_eq (rfl : f ⋙ pF = f ⋙ pF) _ i.inv.val⟩
 
 /-- Every element of the kernel of `c` is in the image of the boundary map: it is the class of
 `(k[M], y'₀, z'₀, c' ∘ α ∘ b')` for an automorphism `α` of `x'₀`. -/
@@ -619,7 +620,7 @@ public theorem exists_aut_boundaryObject_tangentClassAt_eq
     (hcmp : pF.IsHomLift (𝟙 ((f ⋙ pF).obj y₀)) cmp.hom)
     (PH : ChosenPushforwardsAt (f ⋙ pF) y₀) (PG : ChosenPushforwardsAt (g ⋙ pF) z₀)
     (PF : ChosenPushforwardsAt pF (f.obj y₀)) (M : FGModuleCat.{max v w} k)
-    (W : (TwoFibreProductOver.structureFunctor (f ⋙ pF) (g ⋙ pF) pF f g).Fiber
+    (W : (CategoryTheory.TwoFibreProductOver.structureFunctor (f ⋙ pF) (g ⋙ pF) pF f g).Fiber
       ((squareZeroExtensionArtinian.{u, w, max v w} Λ k).obj M))
     (hker : tangentProjPair.{u, v, w} pF f g hH hG hF M
       (tangentClassAt.{u, v, w} (productBased.{u, v, w} pF f g)
@@ -683,7 +684,7 @@ public theorem exists_aut_boundaryObject_tangentClassAt_eq
   refine (tangentClassAt_eq_iff.{u, v, w} (productBased.{u, v, w} pF f g)
     (isDeformationCategory_productBased.{u, v, w} pF f g hH hG hF) M _ _).mpr
     ⟨(fiberIsoOfVertical W _
-      (TwoFibreProductOver.isoMkVertical iI jI hiI0 hjI0 ?_) ?_).symm⟩
+      (CategoryTheory.TwoFibreProductOver.isoMkVertical iI jI hiI0 hjI0 ?_) ?_).symm⟩
   · dsimp only [boundaryObject]
     change f.map iI.hom ≫
         (boundaryCompareFst.{u, v, w} f PH PF hF.predeformation.cofibered M).inv ≫
@@ -695,7 +696,7 @@ public theorem exists_aut_boundaryObject_tangentClassAt_eq
               hF.predeformation.cofibered M).hom) =
       W.val.iso.hom ≫ g.map jI.hom
     simp
-  · exact TwoFibreProductOver.structureFunctor_isHomLift _ (𝟙 _) hiI0
+  · exact CategoryTheory.TwoFibreProductOver.structureFunctor_isHomLift _ (𝟙 _) hiI0
 
 /-- Exactness at `T𝒲` for the boundary map read as a map of sets: in the row
 `Inf(ℱ) → T𝒲 → Tℋ ⊕ T𝒢` of the six-term sequence of `𝒲 = ℋ ×_ℱ 𝒢`, the kernel of the pair of
@@ -757,3 +758,4 @@ end Deformation
 
 end
 
+end Stacks

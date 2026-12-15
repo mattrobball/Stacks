@@ -97,9 +97,9 @@ namespace Stacks.AlgebraicGeometry.GradedProperCohomology
 image in the ungraded realization: the transport is the identity once the equality is
 substituted. -/
 theorem ungradedIncl_castHom {X : Scheme.{u}}
-    (𝓑 : _root_.SheafOfModules.GradedAlgebra.{u, u} X.ringCatSheaf) {i j : ℤ} (h : i = j)
+    (𝓑 : SheafOfModules.GradedAlgebra.{u, u} X.ringCatSheaf) {i j : ℤ} (h : i = j)
     (U : (Opens ↥X)ᵒᵖ) (x : (𝓑.piece i).val.obj U) :
-    𝓑.ungradedIncl j (_root_.SheafOfModules.castHom 𝓑.piece h U x) = 𝓑.ungradedIncl i x := by
+    𝓑.ungradedIncl j (SheafOfModules.castHom 𝓑.piece h U x) = 𝓑.ungradedIncl i x := by
   subst h; rfl
 
 /-- **A ring map between the sections of two algebra sheaves, as a morphism of commutative
@@ -118,7 +118,7 @@ abbrev algebraSpecToBase (A : Type u) [CommRing A] (B : Type u) [CommRing B] [Al
 
 namespace HomogeneousSections
 
-variable {X : Scheme.{u}} {𝓑 : _root_.SheafOfModules.GradedAlgebra.{u, u} X.ringCatSheaf}
+variable {X : Scheme.{u}} {𝓑 : SheafOfModules.GradedAlgebra.{u, u} X.ringCatSheaf}
   {A : Type u} [CommRing A] {B : Type u} [CommRing B] [Algebra A B]
   {𝒜 : ℕ → Submodule A B} [_root_.GradedAlgebra 𝒜]
 
@@ -351,7 +351,7 @@ theorem relSpecToPullbackOver_eq (D : GradedQcohAlgebra X)
 /-- `GradedQcohAlgebra.relSpecToPullbackOver` on underlying schemes. -/
 def relSpecToPullback (D : GradedQcohAlgebra X)
     (ψ : (algebraPullback f).obj (pushforwardAlgebra (algebraSpecToBase A B)) ⟶ D.sheaf) :
-    D.relSpec.left ⟶ pullback (algebraSpecToBase A B) f :=
+    D.relSpec.left ⟶ Limits.pullback (algebraSpecToBase A B) f :=
   (relSpecToPullbackOver B f D ψ).left
 
 /-- **A locally surjective `ψ : f^* 𝔅 ⟶ 𝓐` exhibits `X' = Spec_X(𝓐)` as a closed subscheme of

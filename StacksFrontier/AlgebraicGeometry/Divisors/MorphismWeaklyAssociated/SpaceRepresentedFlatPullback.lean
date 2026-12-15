@@ -45,15 +45,17 @@ trades the finite generation of the maximal ideal of the local ring for quasi-co
 * [Stacks Project, Tag 05F0](https://stacks.math.columbia.edu/tag/05F0)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **A weakly associated point of a quasi-coherent module on a represented algebraic space has
 a weakly associated preimage under a flat surjective morphism of the site.** For
@@ -66,49 +68,50 @@ theorem exists_isWeaklyAssociatedPoint_modulePullback_representedSpaceMap
     (hflat : _root_.AlgebraicGeometry.Flat ((BigFppfOver.toScheme B S hS).map ρ))
     (hsurj : _root_.AlgebraicGeometry.Surjective ((BigFppfOver.toScheme B S hS).map ρ))
     (N : Modules.{u, u} B S hS (yoneda.obj U)
-      (_root_.AlgebraicGeometry.isAlgebraicSpace_yoneda B S hS U))
-    (hN : N.IsQuasicoherentOnSite)
+      (isAlgebraicSpace_yoneda B S hS U))
+    (hN : (SheafOfModules.IsQuasicoherentOnSite N))
     {u : points B S hS (yoneda.obj U)}
     (hu : IsWeaklyAssociatedPoint B S hS
-      ⟨yoneda.obj U, _root_.AlgebraicGeometry.isAlgebraicSpace_yoneda B S hS U⟩ N u) :
+      ⟨yoneda.obj U, isAlgebraicSpace_yoneda B S hS U⟩ N u) :
     ∃ u' : points B S hS (yoneda.obj U'),
       pointsMap B S hS (yoneda.obj U') (yoneda.map ρ) u' = u ∧
         IsWeaklyAssociatedPoint B S hS
-          ⟨yoneda.obj U', _root_.AlgebraicGeometry.isAlgebraicSpace_yoneda B S hS U'⟩
+          ⟨yoneda.obj U', isAlgebraicSpace_yoneda B S hS U'⟩
           ((modulePullback B S hS (representedSpaceMap B S hS ρ)).obj N) u' := by
   have := hflat
   have := hsurj
   have := hN
-  have hN' : ((modulePullback B S hS (representedSpaceMap B S hS ρ)).obj N).IsQuasicoherentOnSite :=
+  have hN' : (SheafOfModules.IsQuasicoherentOnSite ((modulePullback B S hS (representedSpaceMap B S hS ρ)).obj N)) :=
     isQuasicoherentOnSite_modulePullback_of_isQuasicoherentOnSite B S hS
       (representedSpaceMap B S hS ρ) N hN
   set t := pointsEquivScheme B S hS U u with ht
   have hut : (pointsEquivScheme B S hS U).symm t = u := by rw [ht, Equiv.symm_apply_apply]
   have key : ∀ (V : BigFppfOver B S hS)
       (M : Modules.{u, u} B S hS (yoneda.obj V)
-        (_root_.AlgebraicGeometry.isAlgebraicSpace_yoneda B S hS V))
-      [M.IsQuasicoherentOnSite] t,
+        (isAlgebraicSpace_yoneda B S hS V))
+      [(SheafOfModules.IsQuasicoherentOnSite M)] t,
       IsWeaklyAssociatedPoint B S hS
-        ⟨yoneda.obj V, _root_.AlgebraicGeometry.isAlgebraicSpace_yoneda B S hS V⟩ M
+        ⟨yoneda.obj V, isAlgebraicSpace_yoneda B S hS V⟩ M
         ((pointsEquivScheme B S hS V).symm t) ↔
       Stacks.Divisors.IsWeaklyAssociatedPoint
         (restrictToChartScheme B S hS (yoneda.obj V)
-          (_root_.AlgebraicGeometry.isAlgebraicSpace_yoneda B S hS V) M
+          (isAlgebraicSpace_yoneda B S hS V) M
           (idEtaleChart B S hS V)) t := fun V M _ t =>
     (isWeaklyAssociatedPoint_restrictToChart_idEtaleChart_iff B S hS V M t).symm.trans
-      (_root_.AlgebraicGeometry.isWeaklyAssociatedPoint_iff_of_iso
+      (isWeaklyAssociatedPoint_iff_of_iso
         (restrictToChartIsoRestrictToChartScheme B S hS
-          (_root_.AlgebraicGeometry.isAlgebraicSpace_yoneda B S hS V) M
+          (isAlgebraicSpace_yoneda B S hS V) M
           (idEtaleChart B S hS V)) t)
   have h2 := (key U N t).1 (hut ▸ hu)
   obtain ⟨t', ht', h3⟩ :=
-    _root_.AlgebraicGeometry.exists_isWeaklyAssociatedPoint_pullback_of_flat_of_surjective
+    exists_isWeaklyAssociatedPoint_pullback_of_flat_of_surjective
       ((BigFppfOver.toScheme B S hS).map ρ) _ h2
   obtain ⟨e⟩ := nonempty_restrictToChartScheme_baseChange_of_isQuasicoherent ρ N hN
-  have h4 := (_root_.AlgebraicGeometry.isWeaklyAssociatedPoint_iff_of_iso e t').2 h3
+  have h4 := (isWeaklyAssociatedPoint_iff_of_iso e t').2 h3
   refine ⟨(pointsEquivScheme B S hS U').symm t', ?_, (key U' _ t').2 h4⟩
   rw [← pointsEquivScheme_symm_map B S hS ρ t', ht', hut]
 
 end AlgebraicGeometry.Space
 
 end
+end Stacks

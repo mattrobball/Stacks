@@ -46,14 +46,16 @@ is proved, namely
 * [Stacks Project, Tag 01XJ](https://stacks.math.columbia.edu/tag/01XJ)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 open RingedSpaceModuleAdjunction
 
 attribute [local instance 2000] HasDerivedCategory.standard
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
@@ -67,11 +69,12 @@ object property defining `AlgebraicGeometry.QuasicoherentDerivedCategory`. -/
 public theorem preservesQuasicoherentOnCompactTarget :
     PreservesQuasicoherentOnCompactTarget.{u} := by
   intro X S f hqc hqs hcs _ E n
-  let _ : QuasiCompact f := hqc
-  let _ : QuasiSeparated f := hqs
+  let _ : AlgebraicGeometry.QuasiCompact f := hqc
+  let _ : AlgebraicGeometry.QuasiSeparated f := hqs
   let _ : CompactSpace S := hcs
   exact isQuasicoherent_homologyFunctor_derivedPushforward f E.obj E.property n
 
 end AlgebraicGeometry
 
 end
+end Stacks

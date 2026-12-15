@@ -16,10 +16,11 @@ which uses a formally étale chart of the arrows near the identity) with the ide
 `f ⊗ m` is `j(f) • (g, ψ)_* m` (`Deformation.Artin.ChartLift.exists_bijective_modBaseChange`).
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open scoped TensorProduct
-open CategoryTheory
+open scoped _root_.TensorProduct
+open _root_.CategoryTheory
 open AlgebraicGeometry.Stack.GroupoidLift AlgebraicGeometry.Space.ChartDescent
 
 namespace Deformation.Artin.ChartLift
@@ -27,7 +28,7 @@ namespace Deformation.Artin.ChartLift
 universe u
 
 variable {A' : Type u} [CommRing A'] {κ : Cardinal.{u}} {P : Type u} [CommRing P] [Algebra A' P]
-  {G : Groupoid A' κ P}
+  {G : AlgebraicGeometry.Stack.GroupoidLift.Groupoid A' κ P}
 
 section Iso
 
@@ -38,7 +39,7 @@ variable {C' C D' D : SmallAlg A' κ} {e : SqZero C' C} {e₂ : SqZero D' D}
 private theorem modMap_modMap_of_left_inverse (φ : SqZero.Hom e e₂) (φ' : SqZero.Hom e₂ e)
     (h : ∀ x, φ'.top.hom.hom (φ.top.hom.hom x) = x) {w : P →ₐ[A'] C.obj}
     {w₂ : P →ₐ[A'] D.obj} (hw : φ.bot.hom.hom.comp w = w₂) (hw' : φ'.bot.hom.hom.comp w₂ = w)
-    (m : Mod G e w) : modMap (G := G) φ' hw' (modMap φ hw m) = m := by
+    (m : AlgebraicGeometry.Stack.GroupoidLift.Mod G e w) : modMap (G := G) φ' hw' (modMap φ hw m) = m := by
   induction m using Submodule.Quotient.induction_on with
   | H D'' =>
   obtain ⟨Dv, hD⟩ := D''
@@ -59,7 +60,7 @@ end Iso
 /-- A map of thickenings induces an `A'`-linear map of the modules `Mod`. -/
 def modMapₗ {C' C D' D : SmallAlg A' κ} {e : SqZero C' C} {e₂ : SqZero D' D}
     (φ : SqZero.Hom e e₂) {w : P →ₐ[A'] C.obj} {w₂ : P →ₐ[A'] D.obj}
-    (hw : φ.bot.hom.hom.comp w = w₂) : Mod G e w →ₗ[A'] Mod G e₂ w₂ where
+    (hw : φ.bot.hom.hom.comp w = w₂) : AlgebraicGeometry.Stack.GroupoidLift.Mod G e w →ₗ[A'] AlgebraicGeometry.Stack.GroupoidLift.Mod G e₂ w₂ where
   toFun := modMap (G := G) φ hw
   map_add' := map_add _
   map_smul' a m := by
@@ -172,7 +173,7 @@ def sqzTensorHom : SqZero.Hom (sqzE X M hM) (sqzTensorE g ψ hM hN j hL) where
 
 /-- The thickening `X[M] ⊗[A'] F → Y` is the base change of `X[M] → X` along `F`. -/
 theorem isBaseChange_sqzTensor :
-    IsBaseChange (sqzE X M hM) F (sqzTensorE g ψ hM hN j hL) (sqzTensorHom g ψ hM hN j hL) where
+    AlgebraicGeometry.Stack.GroupoidLift.IsBaseChange (sqzE X M hM) F (sqzTensorE g ψ hM hN j hL) (sqzTensorHom g ψ hM hN j hL) where
   ker_eq := by
     have hle : extIdeal F (RingHom.ker ((sqzE X M hM).q.hom.hom :
           (sqzAlg X M hM).obj →+* X.obj)) ≤
@@ -247,8 +248,8 @@ near the identity of `w`, the map `F ⊗[A'] Mod w → Mod (g ∘ w)`, `f ⊗ m 
 bijective. -/
 theorem exists_bijective_modBaseChange {w : P →ₐ[A'] X.obj} {v : Q →ₐ[A'] X.obj}
     (hv : b.app X v = G.idt w) :
-    ∃ β : F ⊗[A'] Mod G (sqzE X M hM) w →ₗ[A'] Mod G (sqzE Y N hN) (g.hom.hom.comp w),
-      Function.Bijective β ∧ ∀ (f : F) (m : Mod G (sqzE X M hM) w),
+    ∃ β : F ⊗[A'] AlgebraicGeometry.Stack.GroupoidLift.Mod G (sqzE X M hM) w →ₗ[A'] AlgebraicGeometry.Stack.GroupoidLift.Mod G (sqzE Y N hN) (g.hom.hom.comp w),
+      Function.Bijective β ∧ ∀ (f : F) (m : AlgebraicGeometry.Stack.GroupoidLift.Mod G (sqzE X M hM) w),
         β (f ⊗ₜ m) = sqzInl Y N hN (j f) • modMap (G := G) (sqzBaseHom g ψ hM hN) rfl m := by
   have hB := isBaseChange_sqzTensor g ψ hM hN j hL
   have hℓ : (sqzE X M hM).q.hom.hom.comp ((sqzInl X M hM).comp w) = w := by
@@ -262,18 +263,18 @@ theorem exists_bijective_modBaseChange {w : P →ₐ[A'] X.obj} {v : Q →ₐ[A'
     (fun x ↦ (AlgEquiv.ofBijective (sqzTensorLift g ψ hM hN j) hL).symm_apply_apply x)
     (fun y ↦ (AlgEquiv.ofBijective (sqzTensorLift g ψ hM hN j) hL).apply_symm_apply y)
     (w := g.hom.hom.comp w) rfl rfl
-  let β₁ : F ⊗[A'] Mod G (sqzE X M hM) w →ₗ[A'] Mod G (sqzTensorE g ψ hM hN j hL)
+  let β₁ : F ⊗[A'] AlgebraicGeometry.Stack.GroupoidLift.Mod G (sqzE X M hM) w →ₗ[A'] AlgebraicGeometry.Stack.GroupoidLift.Mod G (sqzTensorE g ψ hM hN j hL)
       (g.hom.hom.comp w) :=
     modBC (G := G) (hY := card_sqzTensor_lt g ψ hM hN j hL) (φ := sqzTensorHom g ψ hM hN j hL)
       (w₂ := g.hom.hom.comp w) rfl
-  let β₂ : Mod G (sqzTensorE g ψ hM hN j hL) (g.hom.hom.comp w) →ₗ[A']
-      Mod G (sqzE Y N hN) (g.hom.hom.comp w) :=
+  let β₂ : AlgebraicGeometry.Stack.GroupoidLift.Mod G (sqzTensorE g ψ hM hN j hL) (g.hom.hom.comp w) →ₗ[A']
+      AlgebraicGeometry.Stack.GroupoidLift.Mod G (sqzE Y N hN) (g.hom.hom.comp w) :=
     modMapₗ (G := G) (sqzTensorIso g ψ hM hN j hL) (w := g.hom.hom.comp w)
       (w₂ := g.hom.hom.comp w) rfl
   refine ⟨β₂.comp β₁, hiso.comp hbc, fun f m ↦ ?_⟩
   have e₁ : β₁ (f ⊗ₜ m) = ((1 : (sqzAlg X M hM).obj) ⊗ₜ[A'] f : (sqzAlg X M hM).obj ⊗[A'] F) •
       modMap (G := G) (sqzTensorHom g ψ hM hN j hL) rfl m := modBC_tmul _ f m
-  have e₂ : ∀ (c : (sqzAlg X M hM).obj ⊗[A'] F) (n : Mod G (sqzTensorE g ψ hM hN j hL)
+  have e₂ : ∀ (c : (sqzAlg X M hM).obj ⊗[A'] F) (n : AlgebraicGeometry.Stack.GroupoidLift.Mod G (sqzTensorE g ψ hM hN j hL)
       (g.hom.hom.comp w)), β₂ (c • n) = sqzTensorLift g ψ hM hN j c • β₂ n :=
     fun c n ↦ map_smulₛₗ (modMap (G := G) (sqzTensorIso g ψ hM hN j hL) rfl) c n
   have e₃ : β₂ (modMap (G := G) (sqzTensorHom g ψ hM hN j hL) rfl m) =
@@ -289,3 +290,4 @@ end BaseChange
 end Deformation.Artin.ChartLift
 
 end
+end Stacks

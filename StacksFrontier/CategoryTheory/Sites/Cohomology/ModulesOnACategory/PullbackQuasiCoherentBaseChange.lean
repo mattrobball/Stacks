@@ -82,7 +82,7 @@ both site universes and the ring universe, so `t` is `max u v u' v'`.
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits
-open CochainComplex.DerivedExtensionScalars
+open _root_.Stacks.CochainComplex.DerivedExtensionScalars
 open Stacks.ModulesOnACategory.QuasiCoherentEquivalence
 open Stacks.ModulesOnACategory.CartesianObjects (commRingOfComm dRestrictCompIso)
 open Stacks.ModulesOnACategory.PullbackPreservesQuasiCoherent

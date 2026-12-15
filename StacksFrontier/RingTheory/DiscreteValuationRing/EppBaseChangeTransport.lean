@@ -29,7 +29,7 @@ open scoped TensorProduct
 
 namespace Stacks.EppTheorem
 
-open IsDiscreteValuationRing
+open _root_.IsDiscreteValuationRing
 
 universe u
 
@@ -200,19 +200,19 @@ theorem exists_field_factor_isWeakSolution_of_baseChange
     [IsScalarTower R k K] [IsScalarTower R k L] [IsScalarTower R K L]
     [IsScalarTower R A K] [IsScalarTower R A L] [IsScalarTower R B L]
     [IsScalarTower A K L] [IsScalarTower A B L]
-    [IsExtension R A] [IsExtension A B] [IsExtension R B]
+    [IsDiscreteValuationRing.IsExtension R A] [IsDiscreteValuationRing.IsExtension A B] [IsDiscreteValuationRing.IsExtension R B]
     [IsFractionRing R k] [IsFractionRing A K] [IsFractionRing B L]
     (E : Type u) [Field E] [Algebra k E] [Algebra R E]
     [IsScalarTower R k E] [Module.Finite k E]
-    (DE : IntegralClosureBaseChange.{u, u, u, u, u, u, u, u} R B k L E)
+    (DE : IsDiscreteValuationRing.IntegralClosureBaseChange.{u, u, u, u, u, u, u, u} R B k L E)
     (hDE : DE.IsWeakSolution) :
     ∃ (F : Type u) (_ : Field F) (_ : Algebra K F) (_ : Algebra A F)
       (_ : IsScalarTower A K F) (_ : Module.Finite K F),
       ∃ g : K ⊗[k] E →ₐ[K] F, Function.Surjective g ∧
-        ∃ D : IntegralClosureBaseChange.{u, u, u, u, u, u, u, u} A B K L F,
+        ∃ D : IsDiscreteValuationRing.IntegralClosureBaseChange.{u, u, u, u, u, u, u, u} A B K L F,
           D.IsWeakSolution := by
   classical
-  let D₀ := canonicalBaseChange R B k L E
+  let D₀ := IsDiscreteValuationRing.canonicalBaseChange R B k L E
   have hD₀ : D₀.IsWeakSolution :=
     isWeakSolution_canonicalBaseChange_of_isWeakSolution R B k L E DE hDE
   obtain ⟨F, hFfield, hKF, hfinF, g, hg⟩ :=
@@ -232,11 +232,11 @@ theorem exists_field_factor_isWeakSolution_of_baseChange
   let : IsScalarTower R k F := IsScalarTower.to₁₂₄ R k K F
   let : IsScalarTower R A F := IsScalarTower.to₁₂₄ R A K F
   let : IsScalarTower R E F := IsScalarTower.to₁₃₄ R k E F
-  let D₁ := canonicalBaseChange A B K L F
+  let D₁ := IsDiscreteValuationRing.canonicalBaseChange A B K L F
   refine ⟨F, inferInstance, inferInstance, inferInstance, inferInstance, inferInstance,
     g, hg, D₁, ?_⟩
-  let S := reducedCompositum k L E
-  let T := reducedCompositum K L F
+  let S := IsDiscreteValuationRing.reducedCompositum k L E
+  let T := IsDiscreteValuationRing.reducedCompositum K L F
   let R₁ := integralClosure R E
   let A₁ := integralClosure A F
   let B₀ := integralClosure B S
@@ -299,15 +299,15 @@ theorem exists_finite_extension_isWeakSolution_of_baseChange
     [IsScalarTower R k K] [IsScalarTower R k L] [IsScalarTower R K L]
     [IsScalarTower R A K] [IsScalarTower R A L] [IsScalarTower R B L]
     [IsScalarTower A K L] [IsScalarTower A B L]
-    [IsExtension R A] [IsExtension A B] [IsExtension R B]
+    [IsDiscreteValuationRing.IsExtension R A] [IsDiscreteValuationRing.IsExtension A B] [IsDiscreteValuationRing.IsExtension R B]
     [IsFractionRing R k] [IsFractionRing A K] [IsFractionRing B L]
     (h : ∃ (E : Type u) (_ : Field E) (_ : Algebra k E) (_ : Algebra R E)
       (_ : IsScalarTower R k E) (_ : Module.Finite k E),
-      ∃ D : IntegralClosureBaseChange.{u, u, u, u, u, u, u, u} R B k L E,
+      ∃ D : IsDiscreteValuationRing.IntegralClosureBaseChange.{u, u, u, u, u, u, u, u} R B k L E,
         D.IsWeakSolution) :
     ∃ (F : Type u) (_ : Field F) (_ : Algebra K F) (_ : Algebra A F)
       (_ : IsScalarTower A K F) (_ : Module.Finite K F),
-      ∃ D : IntegralClosureBaseChange.{u, u, u, u, u, u, u, u} A B K L F,
+      ∃ D : IsDiscreteValuationRing.IntegralClosureBaseChange.{u, u, u, u, u, u, u, u} A B K L F,
         D.IsWeakSolution := by
   obtain ⟨E, _, _, _, _, _, DE, hDE⟩ := h
   obtain ⟨F, _, _, _, _, _, _, _, D, hD⟩ :=

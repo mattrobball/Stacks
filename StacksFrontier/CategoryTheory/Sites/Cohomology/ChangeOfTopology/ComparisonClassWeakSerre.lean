@@ -115,9 +115,9 @@ theorem abelianComparisonPushforward_rightAcyclic_of_fineWeakSerre
     (S : CohomologyComparison C) (hV : ∀ n : ℕ, S.vanishingCondition n) (X : C)
     (F : Sheaf (S.fineCoverage.toGrothendieck.over X) Ab.{max u v})
     (hF : S.fineWeakSerre X F) :
-    (abelianComparisonPushforward S.fineCoverage S.coarseCoverage
-      S.coarse_le_fine X).rightAcyclic F := by
-  apply ((Functor.rightAcyclic_iff_isIso_and_isZero_rightDerivedPlus
+    (CategoryTheory.Functor.rightAcyclic (abelianComparisonPushforward S.fineCoverage S.coarseCoverage
+      S.coarse_le_fine X) F) := by
+  apply ((CategoryTheory.Functor.rightAcyclic_iff_isIso_and_isZero_rightDerivedPlus
     (abelianComparisonPushforward S.fineCoverage S.coarseCoverage S.coarse_le_fine X) F).2
       inferInstance).mpr
   intro i hi

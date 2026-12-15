@@ -68,7 +68,7 @@ variable {X : TopCat.{u}} (Rc : TopCat.Sheaf CommRingCat.{u} X)
   {A : SheafOfModules.TensorExteriorSymmetricAlgebras (Opens.grothendieckTopology ↥X)
     (koszulFreeSheaf Rc r)}
   {φ : koszulFreeSheaf Rc r ⟶
-    SheafOfModules.unit (toRingCat (Opens.grothendieckTopology ↥X) Rc)}
+    SheafOfModules.unit (CategoryTheory.Sheaf.toRingCat (Opens.grothendieckTopology ↥X) Rc)}
   (K : KoszulChainData.{u, u, u} A φ) [QuasiIso K.augmentation]
 
 omit [HasWeakSheafify (Opens.grothendieckTopology ↥X) CommRingCat.{u}] in
@@ -88,10 +88,10 @@ theorem modStalkEquivOfIso_homologyPieceIsoExt_germ (m : ℕ) (x : ↥X) (U : Op
     modStalkEquivOfIso Rc (homologyPieceIsoExt Rc K ((m : ℕ) : ℤ)) x
         (germAt ((homologyGradedAlgebra Rc (cochain Rc K)).piece ((m : ℕ) : ℤ)) U x hx c) =
       (modStalkEquivOfIso Rc (extIsoInternalHomExteriorPower Rc K m) x).symm
-        (germAt (RingedSite.internalHomSheaf (ringedSite Rc) (A.exteriorPower m)
+        (germAt (AlgebraicGeometry.RingedSite.internalHomSheaf (ringedSite Rc) (A.exteriorPower m)
             (quotient Rc (φ := φ))) U x hx
           ((eqToHom (congrArg
-              (fun M => RingedSite.internalHomSheaf (ringedSite Rc) M (quotient Rc (φ := φ)))
+              (fun M => AlgebraicGeometry.RingedSite.internalHomSheaf (ringedSite Rc) M (quotient Rc (φ := φ)))
               (K.chain_X ((m : ℕ) : ℤ)))).val.app (op U)
             ((homIso Rc K ((m : ℕ) : ℤ)).hom.val.app (op U) c))) := by
   rw [LinearEquiv.eq_symm_apply, modStalkEquivOfIso_germ]
@@ -100,7 +100,7 @@ theorem modStalkEquivOfIso_homologyPieceIsoExt_germ (m : ℕ) (x : ↥X) (U : Op
   refine congrArg (germAt _ U x hx) ?_
   refine Eq.trans ?_ (congrArg
     (fun t => (eqToHom (congrArg
-        (fun M => RingedSite.internalHomSheaf (ringedSite Rc) M (quotient Rc (φ := φ)))
+        (fun M => AlgebraicGeometry.RingedSite.internalHomSheaf (ringedSite Rc) M (quotient Rc (φ := φ)))
         (K.chain_X ((m : ℕ) : ℤ)))).val.app (op U) t)
     (congrFun (congrArg (fun g => ⇑(ConcreteCategory.hom
       ((_root_.SheafOfModules.Hom.val g).app (op U))))

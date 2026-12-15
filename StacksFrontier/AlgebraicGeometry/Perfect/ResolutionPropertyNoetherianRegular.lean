@@ -83,13 +83,15 @@ affine.
 * [Stacks Project, Tag 056S](https://stacks.math.columbia.edu/tag/056S)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits TopologicalSpace Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.TopologicalSpace Opposite
 
 universe u v
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 open Stacks.AlgebraicGeometry.IdealPowerColimit
 
@@ -104,7 +106,7 @@ structure is not used, the Noetherian hypothesis supplying it. -/
 -- No `@[stacks 0F89]`: Tag 0F89 is not restricted to Noetherian schemes, so this proves a
 -- special case of its substantial direction, and a tag goes only on a declaration stating the
 -- whole tag.  The base registration of the immediate direction is untouched.
-theorem idealCoveringImpliesResolutionProperty_of_isNoetherian (X : Scheme.{u}) [IsNoetherian X]
+theorem idealCoveringImpliesResolutionProperty_of_isNoetherian (X : AlgebraicGeometry.Scheme.{u}) [AlgebraicGeometry.IsNoetherian X]
     {m : ℕ} (U : Fin m → X.Opens) (I : Fin m → X.IdealSheafData)
     (hcov : IsIdealAffineCovering X U I)
     (hq : ∀ j, ∃ (E : X.Modules)
@@ -128,8 +130,8 @@ Quasi-compactness is not a separate hypothesis here: `IsNoetherian X` carries `C
 -- No `@[stacks 0F8A]`: the tag assumes a quasi-compact regular scheme with affine diagonal and
 -- NOT Noetherianness (checked against the source), so this is a special case of it.
 @[sga "3 VIB 13.3" "more general"]
-theorem hasResolutionProperty_of_isRegular_of_isNoetherian (X : Scheme.{u}) [IsNoetherian X]
-    [IsAffineHom (pullback.diagonal (terminal.from X))] (hX : IsRegular X) :
+theorem hasResolutionProperty_of_isRegular_of_isNoetherian (X : AlgebraicGeometry.Scheme.{u}) [AlgebraicGeometry.IsNoetherian X]
+    [AlgebraicGeometry.IsAffineHom (pullback.diagonal (terminal.from X))] (hX : IsRegular X) :
     HasResolutionProperty X := by
   obtain ⟨_, _, hL⟩ := exists_isAmpleFamily_of_isRegular X hX
   exact Stacks.Chow.hasResolutionProperty_of_isAmpleFamily_of_isNoetherian hL
@@ -144,16 +146,17 @@ from separatedness, and `AlgebraicGeometry.IsRegular X` from smoothness by [Stac
 so nothing is assumed beyond `Smooth f` and `IsProper f`. -/
 @[sga "3 VIB 13.3" "special case"]
 theorem hasResolutionProperty_of_smooth_isProper_over_field {k : Type u} [Field k]
-    {X : Scheme.{u}} (f : X ⟶ Spec (.of k)) [Smooth f] [IsProper f] :
+    {X : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ AlgebraicGeometry.Spec (.of k)) [AlgebraicGeometry.Smooth f] [AlgebraicGeometry.IsProper f] :
     HasResolutionProperty X := by
-  have : IsNoetherian (Spec (CommRingCat.of k)) :=
-    isNoetherian_Spec.mpr (inferInstanceAs (IsNoetherianRing k))
-  have : IsNoetherian X := isNoetherian_of_locallyOfFiniteType f
-  have : IsSeparated (terminal.from X) := by
+  have : AlgebraicGeometry.IsNoetherian (AlgebraicGeometry.Spec (CommRingCat.of k)) :=
+    AlgebraicGeometry.isNoetherian_Spec.mpr (inferInstanceAs (IsNoetherianRing k))
+  have : AlgebraicGeometry.IsNoetherian X := isNoetherian_of_locallyOfFiniteType f
+  have : AlgebraicGeometry.IsSeparated (terminal.from X) := by
     rw [← terminal.comp_from f]; infer_instance
-  have : IsAffineHom (pullback.diagonal (terminal.from X)) := inferInstance
+  have : AlgebraicGeometry.IsAffineHom (pullback.diagonal (terminal.from X)) := inferInstance
   exact hasResolutionProperty_of_isRegular_of_isNoetherian X (isRegular_of_smooth_over_field f)
 
 end AlgebraicGeometry
 
 end
+end Stacks

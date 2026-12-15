@@ -95,27 +95,29 @@ it is the unique lift of its image in `V`, because `C` lies over the open comple
 * [Stacks Project, Tag 05Y3](https://stacks.math.columbia.edu/tag/05Y3)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 /-- Pullbacks of presheaves on the big fppf site over `S` (instance search times out without
 this shortcut). -/
 local instance hasPullbacks_presheaf_ModificationExcisionPushforward
-    (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S) :
+    (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S) :
     HasPullbacks ((BigFppfOver B S hS)ᵒᵖ ⥤ Type u) := inferInstance
 
 local instance (priority := high) hasPullback_presheaf_ModificationExcisionPushforward
-    {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+    {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
     {X Y Z : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (f : X ⟶ Z) (g : Y ⟶ Z) :
     HasLimit (cospan f g) :=
   HasLimitsOfShape.has_limit _
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
   {V W Y : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (f : V ⟶ W) (h : Y ⟶ V)
   (hV : IsAlgebraicSpace B S hS V) (hY : IsAlgebraicSpace B S hS Y)
   (hW : IsAlgebraicSpace B S hS W)
@@ -131,7 +133,7 @@ theorem restrict_morphism_comp_eq {T T' : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
       pullback.snd (RelativeMorphism.restrict t p).base f := by
   have key : (pullback.map (t ≫ p.base) f p.base f t (𝟙 V) (𝟙 W) (by simp) (by simp) ≫
       p.morphism) ≫ h = pullback.snd (t ≫ p.base) f := by
-    rw [Category.assoc, hp, pullback.map_snd, Category.comp_id]
+    rw [Category.assoc, hp, CategoryTheory.Limits.pullback.map_snd, Category.comp_id]
   exact key
 
 /-- Lying over `V` transfers along an equality of pairs. -/
@@ -301,34 +303,34 @@ theorem morphism_comp_eq_of_forall
   have hle : (⨆ i : Σ Z : BigFppfOver B S hS, {g : Z ⟶ U // R.arrows g},
         Subfunctor.range (pullback.fst (pullback.fst q.base f) (yoneda.map i.2.val))) ≤
       ⨆ i : Σ Z : BigFppfOver B S hS, {g : Z ⟶ U // R.arrows g},
-        Subfunctor.range (pullback.mapFst (yoneda.map i.2.val) q.base f) := by
+        Subfunctor.range (CategoryTheory.Limits.pullback.mapFst (yoneda.map i.2.val) q.base f) := by
     refine iSup_le fun i => ?_
-    have hsq := (pullback.isPullback_mapFst (yoneda.map i.2.val) q.base f).flip
+    have hsq := (CategoryTheory.Limits.pullback.isPullback_mapFst (yoneda.map i.2.val) q.base f).flip
     have hu : hsq.lift (pullback.fst (pullback.fst q.base f) (yoneda.map i.2.val))
           (pullback.snd (pullback.fst q.base f) (yoneda.map i.2.val)) pullback.condition ≫
-        pullback.mapFst (yoneda.map i.2.val) q.base f =
+        CategoryTheory.Limits.pullback.mapFst (yoneda.map i.2.val) q.base f =
           pullback.fst (pullback.fst q.base f) (yoneda.map i.2.val) :=
       hsq.lift_fst _ _ _
     rw [← hu]
     exact le_trans (Subfunctor.range_comp_le _ _)
       (le_iSup (fun j : Σ Z : BigFppfOver B S hS, {g : Z ⟶ U // R.arrows g} =>
-        Subfunctor.range (pullback.mapFst (yoneda.map j.2.val) q.base f)) i)
+        Subfunctor.range (CategoryTheory.Limits.pullback.mapFst (yoneda.map j.2.val) q.base f)) i)
   have hcov : (⨆ i : Σ Z : BigFppfOver B S hS, {g : Z ⟶ U // R.arrows g},
-      Subfunctor.range (pullback.mapFst (yoneda.map i.2.val) q.base f)).sheafify
+      Subfunctor.range (CategoryTheory.Limits.pullback.mapFst (yoneda.map i.2.val) q.base f)).sheafify
         (BigFppfOver.topology B S hS) = ⊤ :=
-    top_le_iff.1 (hcov₁.ge.trans (Subfunctor.sheafify_le_sheafify _ hle))
-  refine Presheaf.hom_ext_of_sheafify_iSup_range_eq_top (BigFppfOver.topology B S hS)
+    top_le_iff.1 (hcov₁.ge.trans (CategoryTheory.Subfunctor.sheafify_le_sheafify _ hle))
+  refine CategoryTheory.Presheaf.hom_ext_of_sheafify_iSup_range_eq_top (BigFppfOver.topology B S hS)
     (fun i : Σ Z : BigFppfOver B S hS, {g : Z ⟶ U // R.arrows g} =>
-      pullback.mapFst (yoneda.map i.2.val) q.base f) hcov hVsheaf ?_
+      CategoryTheory.Limits.pullback.mapFst (yoneda.map i.2.val) q.base f) hcov hVsheaf ?_
   rintro ⟨Z, g, hg⟩
   have hmap : pullback.map (yoneda.map g ≫ q.base) f q.base f (yoneda.map g) (𝟙 V) (𝟙 W)
-      (by simp) (by simp) = pullback.mapFst (yoneda.map g) q.base f :=
-    pullback.map_id_eq_mapFst _ _ _ _ _
-  have h2 : (pullback.mapFst (yoneda.map g) q.base f ≫ q.morphism) ≫ h =
+      (by simp) (by simp) = CategoryTheory.Limits.pullback.mapFst (yoneda.map g) q.base f :=
+    CategoryTheory.Limits.pullback.map_id_eq_mapFst _ _ _ _ _
+  have h2 : (CategoryTheory.Limits.pullback.mapFst (yoneda.map g) q.base f ≫ q.morphism) ≫ h =
       pullback.snd (yoneda.map g ≫ q.base) f := by
     rw [← hmap]
     exact hloc g hg
-  rw [← Category.assoc, h2, pullback.mapFst_snd]
+  rw [← Category.assoc, h2, CategoryTheory.Limits.pullback.mapFst_snd]
 
 /-- **The pushforward of `Y` along `f` is an fppf sheaf.** The relative morphism functor is a
 sheaf by Stacks 05Y3, so by `CategoryTheory.Subfunctor.isSheaf_iff` it is enough that a pair
@@ -371,14 +373,14 @@ theorem range_pullback_snd_le_preimage {A : (BigFppfOver B S hS)ᵒᵖ ⥤ Type 
 `a : A ⟶ W` lands in `W₀`, the projection `A ×_W V ⟶ V` lifts through `h`. -/
 theorem exists_excision_morphism (hY₀ : IsIso (pullback.snd h (W₀.preimage f).ι))
     {A : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (a : A ⟶ W) (ha : Subfunctor.range a ≤ W₀) :
-    ∃ y : pullback a f ⟶ Y, y ≫ h = pullback.snd a f :=
+    ∃ y : Limits.pullback a f ⟶ Y, y ≫ h = pullback.snd a f :=
   exists_lift_of_isIso_pullback_snd B S hS h hY₀ (pullback.snd a f)
     (Subfunctor.lift (pullback.snd a f) (range_pullback_snd_le_preimage B S hS f a ha)) rfl
 
 /-- **The second component of a pair over `W₀` is unique.** -/
 theorem excision_morphism_unique (hY₀ : IsIso (pullback.snd h (W₀.preimage f).ι))
     {A : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (a : A ⟶ W) (ha : Subfunctor.range a ≤ W₀)
-    (y₁ y₂ : pullback a f ⟶ Y) (h₁ : y₁ ≫ h = pullback.snd a f)
+    (y₁ y₂ : Limits.pullback a f ⟶ Y) (h₁ : y₁ ≫ h = pullback.snd a f)
     (h₂ : y₂ ≫ h = pullback.snd a f) : y₁ = y₂ :=
   lift_eq_of_isIso_pullback_snd B S hS h hY₀
     (Subfunctor.lift (pullback.snd a f) (range_pullback_snd_le_preimage B S hS f a ha))
@@ -445,7 +447,7 @@ theorem isIso_app_pullback_snd_excisionProjection
     (hY₀ : IsIso (pullback.snd h (W₀.preimage f).ι)) (T : BigFppfOver B S hS) :
     IsIso ((pullback.snd (excisionProjection B S hS f h hV hY hW) W₀.ι).app (op T)) := by
   rw [isIso_iff_bijective]
-  have hcond : ∀ c : (pullback (excisionProjection B S hS f h hV hY hW) W₀.ι).obj (op T),
+  have hcond : ∀ c : (Limits.pullback (excisionProjection B S hS f h hV hY hW) W₀.ι).obj (op T),
       (excisionProjection B S hS f h hV hY hW).app (op T)
           ((pullback.fst (excisionProjection B S hS f h hV hY hW) W₀.ι).app (op T) c) =
         ((pullback.snd (excisionProjection B S hS f h hV hY hW) W₀.ι).app (op T) c).val := by
@@ -484,7 +486,7 @@ end Untouched
 section Diagonal
 
 /-- The diagonal section `A ⟶ A ×_W V` of a morphism `v : A ⟶ V`: the pair `(𝟙, v)`. -/
-def diagSection {A : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (v : A ⟶ V) : A ⟶ pullback (v ≫ f) f :=
+def diagSection {A : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (v : A ⟶ V) : A ⟶ Limits.pullback (v ≫ f) f :=
   pullback.lift (𝟙 A) v (by rw [Category.id_comp])
 
 /-- The first projection of `diagSection B S hS f v` is the identity of `A`. -/
@@ -501,20 +503,20 @@ theorem diagSection_snd {A : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (v : A ⟶ V
 
 /-- The two members of the decomposition `V ×_W V = Δ(V) ⊔ C`, as a family indexed by
 `Bool`. -/
-def diagonalCoverObj (C : Subfunctor (pullback f f)) :
+def diagonalCoverObj (C : Subfunctor (Limits.pullback f f)) :
     Bool → ((BigFppfOver B S hS)ᵒᵖ ⥤ Type u)
   | false => V
   | true => C.toFunctor
 
 /-- The morphisms of that family to the fibre square `V ×_W V`. -/
-def diagonalCoverHom (C : Subfunctor (pullback f f)) :
-    ∀ b, diagonalCoverObj B S hS f C b ⟶ pullback f f
+def diagonalCoverHom (C : Subfunctor (Limits.pullback f f)) :
+    ∀ b, diagonalCoverObj B S hS f C b ⟶ Limits.pullback f f
   | false => pullback.diagonal f
   | true => C.ι
 
 /-- The subfunctor generated by the two-member family is the join of the range of the diagonal
 and the complementary piece. -/
-theorem iSup_range_diagonalCoverHom (C : Subfunctor (pullback f f)) :
+theorem iSup_range_diagonalCoverHom (C : Subfunctor (Limits.pullback f f)) :
     (⨆ b, Subfunctor.range (diagonalCoverHom B S hS f C b)) =
       Subfunctor.range (pullback.diagonal f) ⊔ C := by
   rw [iSup_bool_eq]
@@ -523,31 +525,31 @@ theorem iSup_range_diagonalCoverHom (C : Subfunctor (pullback f f)) :
   rw [Subfunctor.range_ι, sup_comm]
 
 /-- The base change to `A ×_W V` of the decomposition of `V ×_W V` is jointly covering. -/
-theorem sheafify_iSup_range_diagonalCover (C : Subfunctor (pullback f f))
+theorem sheafify_iSup_range_diagonalCover (C : Subfunctor (Limits.pullback f f))
     (hCtop : (Subfunctor.range (pullback.diagonal f) ⊔ C).sheafify
       (BigFppfOver.topology B S hS) = ⊤)
     {A : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (v : A ⟶ V) :
-    (⨆ b, Subfunctor.range (pullback.fst (pullback.mapFst v f f)
+    (⨆ b, Subfunctor.range (pullback.fst (CategoryTheory.Limits.pullback.mapFst v f f)
       (diagonalCoverHom B S hS f C b))).sheafify (BigFppfOver.topology B S hS) = ⊤ :=
   sheafify_iSup_range_pullback_fst_eq_top B S hS (diagonalCoverHom B S hS f C)
-    (by rw [iSup_range_diagonalCoverHom]; exact hCtop) (pullback.mapFst v f f)
+    (by rw [iSup_range_diagonalCoverHom]; exact hCtop) (CategoryTheory.Limits.pullback.mapFst v f f)
 
 /-- On the diagonal part of `A ×_W V` the projection to `V` is the projection to `A` followed
 by `v`. -/
 theorem fst_mapFst_diagonal_comp {A : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (v : A ⟶ V) :
-    pullback.fst (pullback.mapFst v f f) (pullback.diagonal f) ≫
+    pullback.fst (CategoryTheory.Limits.pullback.mapFst v f f) (pullback.diagonal f) ≫
         pullback.fst (v ≫ f) f ≫ v =
-      pullback.fst (pullback.mapFst v f f) (pullback.diagonal f) ≫
+      pullback.fst (CategoryTheory.Limits.pullback.mapFst v f f) (pullback.diagonal f) ≫
         pullback.snd (v ≫ f) f := by
-  rw [← pullback.mapFst_fst v f f, ← pullback.mapFst_snd v f f, ← Category.assoc,
+  rw [← CategoryTheory.Limits.pullback.mapFst_fst v f f, ← CategoryTheory.Limits.pullback.mapFst_snd v f f, ← Category.assoc,
     ← Category.assoc, pullback.condition, Category.assoc, Category.assoc,
     pullback.diagonal_fst, pullback.diagonal_snd]
 
 /-- The diagonal part of `A ×_W V` factors through the diagonal section. -/
 theorem fst_mapFst_diagonal_fac {A : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (v : A ⟶ V) :
-    (pullback.fst (pullback.mapFst v f f) (pullback.diagonal f) ≫ pullback.fst (v ≫ f) f) ≫
+    (pullback.fst (CategoryTheory.Limits.pullback.mapFst v f f) (pullback.diagonal f) ≫ pullback.fst (v ≫ f) f) ≫
         diagSection B S hS f v =
-      pullback.fst (pullback.mapFst v f f) (pullback.diagonal f) := by
+      pullback.fst (CategoryTheory.Limits.pullback.mapFst v f f) (pullback.diagonal f) := by
   refine pullback.hom_ext ?_ ?_
   · rw [Category.assoc, diagSection_fst, Category.comp_id]
   · rw [Category.assoc, diagSection_snd, Category.assoc]
@@ -555,28 +557,28 @@ theorem fst_mapFst_diagonal_fac {A : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (v :
 
 /-- The diagonal section factors through the diagonal part of `A ×_W V`. -/
 theorem exists_comp_fst_mapFst_diagonal {A : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (v : A ⟶ V) :
-    ∃ u : A ⟶ pullback (pullback.mapFst v f f) (pullback.diagonal f),
-      u ≫ pullback.fst (pullback.mapFst v f f) (pullback.diagonal f) =
+    ∃ u : A ⟶ Limits.pullback (CategoryTheory.Limits.pullback.mapFst v f f) (pullback.diagonal f),
+      u ≫ pullback.fst (CategoryTheory.Limits.pullback.mapFst v f f) (pullback.diagonal f) =
         diagSection B S hS f v := by
-  have hcond : diagSection B S hS f v ≫ pullback.mapFst v f f = v ≫ pullback.diagonal f := by
+  have hcond : diagSection B S hS f v ≫ CategoryTheory.Limits.pullback.mapFst v f f = v ≫ pullback.diagonal f := by
     refine pullback.hom_ext ?_ ?_
-    · rw [Category.assoc, pullback.mapFst_fst, ← Category.assoc, diagSection_fst,
+    · rw [Category.assoc, CategoryTheory.Limits.pullback.mapFst_fst, ← Category.assoc, diagSection_fst,
         Category.id_comp, Category.assoc, pullback.diagonal_fst, Category.comp_id]
-    · rw [Category.assoc, pullback.mapFst_snd, diagSection_snd, Category.assoc,
+    · rw [Category.assoc, CategoryTheory.Limits.pullback.mapFst_snd, diagSection_snd, Category.assoc,
         pullback.diagonal_snd, Category.comp_id]
   exact ⟨pullback.lift _ _ hcond, pullback.lift_fst _ _ _⟩
 
 /-- The complementary part of `A ×_W V` lies over the preimage of the open complement of `T`:
 its projection to `V` has composite with `f` factoring through that open subspace. -/
-theorem range_fst_mapFst_complement_le (C : Subfunctor (pullback f f)) (T : Subfunctor W)
+theorem range_fst_mapFst_complement_le (C : Subfunctor (Limits.pullback f f)) (T : Subfunctor W)
     (hCsnd : C ≤ (openComplement B S hS T).preimage (pullback.snd f f ≫ f))
     {A : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (v : A ⟶ V) :
-    Subfunctor.range (pullback.fst (pullback.mapFst v f f) C.ι ≫ pullback.snd (v ≫ f) f) ≤
+    Subfunctor.range (pullback.fst (CategoryTheory.Limits.pullback.mapFst v f f) C.ι ≫ pullback.snd (v ≫ f) f) ≤
       (openComplement B S hS T).preimage f := by
-  have hcomp : (pullback.fst (pullback.mapFst v f f) C.ι ≫ pullback.snd (v ≫ f) f) ≫ f =
-      pullback.snd (pullback.mapFst v f f) C.ι ≫ C.ι ≫ pullback.snd f f ≫ f := by
-    rw [← pullback.mapFst_snd v f f, Category.assoc, ← Category.assoc,
-      ← Category.assoc (pullback.fst (pullback.mapFst v f f) C.ι), pullback.condition,
+  have hcomp : (pullback.fst (CategoryTheory.Limits.pullback.mapFst v f f) C.ι ≫ pullback.snd (v ≫ f) f) ≫ f =
+      pullback.snd (CategoryTheory.Limits.pullback.mapFst v f f) C.ι ≫ C.ι ≫ pullback.snd f f ≫ f := by
+    rw [← CategoryTheory.Limits.pullback.mapFst_snd v f f, Category.assoc, ← Category.assoc,
+      ← Category.assoc (pullback.fst (CategoryTheory.Limits.pullback.mapFst v f f) C.ι), pullback.condition,
       Category.assoc, Category.assoc]
   rw [← Subfunctor.image_le_iff, ← Subfunctor.range_comp, hcomp]
   refine le_trans (Subfunctor.range_comp_le _ _) ?_
@@ -587,7 +589,7 @@ theorem range_fst_mapFst_complement_le (C : Subfunctor (pullback f f)) (T : Subf
 `A ⟶ A ×_W V` whose two components are the identity and `v`. -/
 theorem exists_diag_of_base_eq {A : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (v : A ⟶ V)
     (q : RelativeMorphism B S hS V Y W f (h ≫ f) A) (hb : q.base = v ≫ f) :
-    ∃ d : A ⟶ pullback q.base f, d ≫ pullback.fst q.base f = 𝟙 A ∧
+    ∃ d : A ⟶ Limits.pullback q.base f, d ≫ pullback.fst q.base f = 𝟙 A ∧
       d ≫ pullback.snd q.base f = v :=
   ⟨pullback.lift (𝟙 A) v (by rw [hb, Category.id_comp]), pullback.lift_fst _ _ _,
     pullback.lift_snd _ _ _⟩
@@ -595,11 +597,11 @@ theorem exists_diag_of_base_eq {A : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (v : 
 /-- **The universal pair, restricted along `t : A ⟶ Y`, recovers `t` along the diagonal.** Here
 the universal pair is a morphism `m : Y ×_W V ⟶ Y` over `V` whose restriction to the diagonal is
 the identity of `Y`. -/
-theorem comp_restrict_morphism (m : pullback (h ≫ f) f ⟶ Y)
+theorem comp_restrict_morphism (m : Limits.pullback (h ≫ f) f ⟶ Y)
     (hmc : m ≫ (h ≫ f) = pullback.snd (h ≫ f) f ≫ f)
     (hmd : diagSection B S hS f h ≫ m = 𝟙 Y)
     {A : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (t : A ⟶ Y) (v : A ⟶ V) (hv : t ≫ h = v)
-    (d : A ⟶ pullback (t ≫ (h ≫ f)) f)
+    (d : A ⟶ Limits.pullback (t ≫ (h ≫ f)) f)
     (hdf : d ≫ pullback.fst (t ≫ (h ≫ f)) f = 𝟙 A)
     (hds : d ≫ pullback.snd (t ≫ (h ≫ f)) f = v) :
     d ≫ (RelativeMorphism.restrict t
@@ -607,9 +609,9 @@ theorem comp_restrict_morphism (m : pullback (h ≫ f) f ⟶ Y)
   have hkey : d ≫ pullback.map (t ≫ (h ≫ f)) f (h ≫ f) f t (𝟙 V) (𝟙 W)
       (by simp) (by simp) = t ≫ diagSection B S hS f h := by
     refine pullback.hom_ext ?_ ?_
-    · rw [Category.assoc, pullback.map_fst, ← Category.assoc, hdf, Category.id_comp,
+    · rw [Category.assoc, CategoryTheory.Limits.pullback.map_fst, ← Category.assoc, hdf, Category.id_comp,
         Category.assoc, diagSection_fst, Category.comp_id]
-    · rw [Category.assoc, pullback.map_snd, ← Category.assoc, hds, Category.comp_id,
+    · rw [Category.assoc, CategoryTheory.Limits.pullback.map_snd, ← Category.assoc, hds, Category.comp_id,
         Category.assoc, diagSection_snd, hv]
   have hgoal : d ≫ (pullback.map (t ≫ (h ≫ f)) f (h ≫ f) f t (𝟙 V) (𝟙 W)
       (by simp) (by simp) ≫ m) = t := by
@@ -625,42 +627,42 @@ complement of `T` is the unique lift of its image in `V`. -/
 theorem excision_morphism_unique_of_diagSection (hf : IsEtale B S hS f)
     (hsep : IsSeparated B S hS f) (T : Subfunctor W) (hT : IsIso (T.fromPreimage f))
     (hY₀ : IsIso (pullback.snd h ((openComplement B S hS T).preimage f).ι))
-    {A : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (v : A ⟶ V) (m₁ m₂ : pullback (v ≫ f) f ⟶ Y)
+    {A : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (v : A ⟶ V) (m₁ m₂ : Limits.pullback (v ≫ f) f ⟶ Y)
     (h₁ : m₁ ≫ h = pullback.snd (v ≫ f) f) (h₂ : m₂ ≫ h = pullback.snd (v ≫ f) f)
     (hd : diagSection B S hS f v ≫ m₁ = diagSection B S hS f v ≫ m₂) : m₁ = m₂ := by
   obtain ⟨C, hCtop, -, hCsnd⟩ := exists_subfunctor_sheafify_sup_range_diagonal_eq_top
     B S hS hV hW f hf hsep T hT
   have hYsheaf := isSheaf_of_isAlgebraicSpace B S hS hY
-  refine Presheaf.hom_ext_of_sheafify_iSup_range_eq_top (BigFppfOver.topology B S hS)
-    (fun b => pullback.fst (pullback.mapFst v f f) (diagonalCoverHom B S hS f C b))
+  refine CategoryTheory.Presheaf.hom_ext_of_sheafify_iSup_range_eq_top (BigFppfOver.topology B S hS)
+    (fun b => pullback.fst (CategoryTheory.Limits.pullback.mapFst v f f) (diagonalCoverHom B S hS f C b))
     (sheafify_iSup_range_diagonalCover B S hS f C hCtop v) hYsheaf ?_
   intro b
   cases b with
   | false =>
-    change pullback.fst (pullback.mapFst v f f) (pullback.diagonal f) ≫ m₁ =
-      pullback.fst (pullback.mapFst v f f) (pullback.diagonal f) ≫ m₂
-    calc pullback.fst (pullback.mapFst v f f) (pullback.diagonal f) ≫ m₁
-        = ((pullback.fst (pullback.mapFst v f f) (pullback.diagonal f) ≫
+    change pullback.fst (CategoryTheory.Limits.pullback.mapFst v f f) (pullback.diagonal f) ≫ m₁ =
+      pullback.fst (CategoryTheory.Limits.pullback.mapFst v f f) (pullback.diagonal f) ≫ m₂
+    calc pullback.fst (CategoryTheory.Limits.pullback.mapFst v f f) (pullback.diagonal f) ≫ m₁
+        = ((pullback.fst (CategoryTheory.Limits.pullback.mapFst v f f) (pullback.diagonal f) ≫
               pullback.fst (v ≫ f) f) ≫ diagSection B S hS f v) ≫ m₁ := by
           rw [fst_mapFst_diagonal_fac]
-      _ = (pullback.fst (pullback.mapFst v f f) (pullback.diagonal f) ≫
+      _ = (pullback.fst (CategoryTheory.Limits.pullback.mapFst v f f) (pullback.diagonal f) ≫
               pullback.fst (v ≫ f) f) ≫ (diagSection B S hS f v ≫ m₂) := by
           rw [Category.assoc, hd]
-      _ = ((pullback.fst (pullback.mapFst v f f) (pullback.diagonal f) ≫
+      _ = ((pullback.fst (CategoryTheory.Limits.pullback.mapFst v f f) (pullback.diagonal f) ≫
               pullback.fst (v ≫ f) f) ≫ diagSection B S hS f v) ≫ m₂ :=
           (Category.assoc _ _ _).symm
-      _ = pullback.fst (pullback.mapFst v f f) (pullback.diagonal f) ≫ m₂ := by
+      _ = pullback.fst (CategoryTheory.Limits.pullback.mapFst v f f) (pullback.diagonal f) ≫ m₂ := by
           rw [fst_mapFst_diagonal_fac]
   | true =>
-    change pullback.fst (pullback.mapFst v f f) C.ι ≫ m₁ =
-      pullback.fst (pullback.mapFst v f f) C.ι ≫ m₂
+    change pullback.fst (CategoryTheory.Limits.pullback.mapFst v f f) C.ι ≫ m₁ =
+      pullback.fst (CategoryTheory.Limits.pullback.mapFst v f f) C.ι ≫ m₂
     refine lift_eq_of_isIso_pullback_snd B S hS h hY₀
       (Subfunctor.lift _ (range_fst_mapFst_complement_le B S hS f C T hCsnd v)) _ _ ?_ ?_
-    · change (pullback.fst (pullback.mapFst v f f) C.ι ≫ m₁) ≫ h =
-        pullback.fst (pullback.mapFst v f f) C.ι ≫ pullback.snd (v ≫ f) f
+    · change (pullback.fst (CategoryTheory.Limits.pullback.mapFst v f f) C.ι ≫ m₁) ≫ h =
+        pullback.fst (CategoryTheory.Limits.pullback.mapFst v f f) C.ι ≫ pullback.snd (v ≫ f) f
       rw [Category.assoc, h₁]
-    · change (pullback.fst (pullback.mapFst v f f) C.ι ≫ m₂) ≫ h =
-        pullback.fst (pullback.mapFst v f f) C.ι ≫ pullback.snd (v ≫ f) f
+    · change (pullback.fst (CategoryTheory.Limits.pullback.mapFst v f f) C.ι ≫ m₂) ≫ h =
+        pullback.fst (CategoryTheory.Limits.pullback.mapFst v f f) C.ι ≫ pullback.snd (v ≫ f) f
       rw [Category.assoc, h₂]
 
 /-- **A morphism `A ⟶ Y` over `V` extends, uniquely, to a morphism `A ×_W V ⟶ Y` over `V`.**
@@ -672,7 +674,7 @@ theorem exists_excision_morphism_of_diagSection (hf : IsEtale B S hS f)
     (hsep : IsSeparated B S hS f) (T : Subfunctor W) (hT : IsIso (T.fromPreimage f))
     (hY₀ : IsIso (pullback.snd h ((openComplement B S hS T).preimage f).ι))
     {A : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (v : A ⟶ V) (y : A ⟶ Y) (hy : y ≫ h = v) :
-    ∃ m : pullback (v ≫ f) f ⟶ Y, m ≫ h = pullback.snd (v ≫ f) f ∧
+    ∃ m : Limits.pullback (v ≫ f) f ⟶ Y, m ≫ h = pullback.snd (v ≫ f) f ∧
       diagSection B S hS f v ≫ m = y := by
   obtain ⟨C, hCtop, -, hCsnd⟩ := exists_subfunctor_sheafify_sup_range_diagonal_eq_top
     B S hS hV hW f hf hsep T hT
@@ -680,63 +682,63 @@ theorem exists_excision_morphism_of_diagSection (hf : IsEtale B S hS f)
   have hVsheaf := isSheaf_of_isAlgebraicSpace B S hS hV
   have hCle := range_fst_mapFst_complement_le B S hS f C T hCsnd v
   obtain ⟨mC, hmC⟩ := exists_lift_of_isIso_pullback_snd B S hS h hY₀
-    (pullback.fst (pullback.mapFst v f f) C.ι ≫ pullback.snd (v ≫ f) f)
+    (pullback.fst (CategoryTheory.Limits.pullback.mapFst v f f) C.ι ≫ pullback.snd (v ≫ f) f)
     (Subfunctor.lift _ hCle) rfl
   obtain ⟨φ₀, hφfalse, hφtrue⟩ :
       ∃ φ₀ : ∀ b : Bool,
-          pullback (pullback.mapFst v f f) (diagonalCoverHom B S hS f C b) ⟶ Y,
-        φ₀ false = pullback.fst (pullback.mapFst v f f) (pullback.diagonal f) ≫
+          Limits.pullback (CategoryTheory.Limits.pullback.mapFst v f f) (diagonalCoverHom B S hS f C b) ⟶ Y,
+        φ₀ false = pullback.fst (CategoryTheory.Limits.pullback.mapFst v f f) (pullback.diagonal f) ≫
             pullback.fst (v ≫ f) f ≫ y ∧ φ₀ true = mC :=
     ⟨fun b => match b with
-      | false => pullback.fst (pullback.mapFst v f f) (pullback.diagonal f) ≫
+      | false => pullback.fst (CategoryTheory.Limits.pullback.mapFst v f f) (pullback.diagonal f) ≫
           pullback.fst (v ≫ f) f ≫ y
       | true => mC, rfl, rfl⟩
-  have hover : ∀ b, φ₀ b ≫ h = pullback.fst (pullback.mapFst v f f)
+  have hover : ∀ b, φ₀ b ≫ h = pullback.fst (CategoryTheory.Limits.pullback.mapFst v f f)
       (diagonalCoverHom B S hS f C b) ≫ pullback.snd (v ≫ f) f := by
     intro b
     cases b with
     | false =>
-      have e : (pullback.fst (pullback.mapFst v f f) (pullback.diagonal f) ≫
+      have e : (pullback.fst (CategoryTheory.Limits.pullback.mapFst v f f) (pullback.diagonal f) ≫
             pullback.fst (v ≫ f) f ≫ y) ≫ h =
-          pullback.fst (pullback.mapFst v f f) (pullback.diagonal f) ≫
+          pullback.fst (CategoryTheory.Limits.pullback.mapFst v f f) (pullback.diagonal f) ≫
             pullback.snd (v ≫ f) f := by
         rw [Category.assoc, Category.assoc, hy]
         exact fst_mapFst_diagonal_comp B S hS f v
       exact (congrArg (fun k => k ≫ h) hφfalse).trans e
     | true =>
       change φ₀ true ≫ h =
-        pullback.fst (pullback.mapFst v f f) C.ι ≫ pullback.snd (v ≫ f) f
+        pullback.fst (CategoryTheory.Limits.pullback.mapFst v f f) C.ι ≫ pullback.snd (v ≫ f) f
       rw [hφtrue]
       exact hmC
   have hover' : ∀ (yy : (BigFppfOver B S hS)ᵒᵖ) (b : Bool)
-      (c : (pullback (pullback.mapFst v f f) (diagonalCoverHom B S hS f C b)).obj yy),
+      (c : (Limits.pullback (CategoryTheory.Limits.pullback.mapFst v f f) (diagonalCoverHom B S hS f C b)).obj yy),
       h.app yy ((φ₀ b).app yy c) = (pullback.snd (v ≫ f) f).app yy
-        ((pullback.fst (pullback.mapFst v f f) (diagonalCoverHom B S hS f C b)).app yy c) := by
+        ((pullback.fst (CategoryTheory.Limits.pullback.mapFst v f f) (diagonalCoverHom B S hS f C b)).app yy c) := by
     intro yy b c
     have e : (φ₀ b ≫ h).app yy c =
-        (pullback.fst (pullback.mapFst v f f) (diagonalCoverHom B S hS f C b) ≫
+        (pullback.fst (CategoryTheory.Limits.pullback.mapFst v f f) (diagonalCoverHom B S hS f C b) ≫
           pullback.snd (v ≫ f) f).app yy c := by rw [hover b]
     rw [NatTrans.comp_app_apply, NatTrans.comp_app_apply] at e
     exact e
   have hmem : ∀ (yy : (BigFppfOver B S hS)ᵒᵖ)
-      (c : (pullback (pullback.mapFst v f f) C.ι).obj yy),
+      (c : (Limits.pullback (CategoryTheory.Limits.pullback.mapFst v f f) C.ι).obj yy),
       (pullback.snd (v ≫ f) f).app yy
-          ((pullback.fst (pullback.mapFst v f f) C.ι).app yy c) ∈
+          ((pullback.fst (CategoryTheory.Limits.pullback.mapFst v f f) C.ι).app yy c) ∈
         ((openComplement B S hS T).preimage f).obj yy := fun yy c => hCle yy ⟨c, rfl⟩
   have hconst : ∀ (yy : (BigFppfOver B S hS)ᵒᵖ) (b₁ b₂ : Bool)
-      (c₁ : (pullback (pullback.mapFst v f f) (diagonalCoverHom B S hS f C b₁)).obj yy)
-      (c₂ : (pullback (pullback.mapFst v f f) (diagonalCoverHom B S hS f C b₂)).obj yy),
-      (pullback.fst (pullback.mapFst v f f) (diagonalCoverHom B S hS f C b₁)).app yy c₁ =
-          (pullback.fst (pullback.mapFst v f f) (diagonalCoverHom B S hS f C b₂)).app yy c₂ →
+      (c₁ : (Limits.pullback (CategoryTheory.Limits.pullback.mapFst v f f) (diagonalCoverHom B S hS f C b₁)).obj yy)
+      (c₂ : (Limits.pullback (CategoryTheory.Limits.pullback.mapFst v f f) (diagonalCoverHom B S hS f C b₂)).obj yy),
+      (pullback.fst (CategoryTheory.Limits.pullback.mapFst v f f) (diagonalCoverHom B S hS f C b₁)).app yy c₁ =
+          (pullback.fst (CategoryTheory.Limits.pullback.mapFst v f f) (diagonalCoverHom B S hS f C b₂)).app yy c₂ →
         (φ₀ b₁).app yy c₁ = (φ₀ b₂).app yy c₂ := by
     intro yy b₁ b₂ c₁ c₂ hc
     cases b₁ with
     | false =>
       cases b₂ with
       | false =>
-        have e : ∀ c : (pullback (pullback.mapFst v f f) (pullback.diagonal f)).obj yy,
+        have e : ∀ c : (Limits.pullback (CategoryTheory.Limits.pullback.mapFst v f f) (pullback.diagonal f)).obj yy,
             (φ₀ false).app yy c = (pullback.fst (v ≫ f) f ≫ y).app yy
-              ((pullback.fst (pullback.mapFst v f f) (pullback.diagonal f)).app yy c) := by
+              ((pullback.fst (CategoryTheory.Limits.pullback.mapFst v f f) (pullback.diagonal f)).app yy c) := by
           intro c
           rw [hφfalse]
           exact NatTrans.comp_app_apply _ _ _ _
@@ -759,20 +761,20 @@ theorem exists_excision_morphism_of_diagSection (hf : IsEtale B S hS f)
           (hmem yy c₁) _ _ (hover' yy true c₁) ?_
         exact (hover' yy true c₂).trans
           (congrArg ((pullback.snd (v ≫ f) f).app yy) hc.symm)
-  obtain ⟨m, hm, -⟩ := Presheaf.existsUnique_hom_of_sheafify_iSup_range_eq_top
+  obtain ⟨m, hm, -⟩ := CategoryTheory.Presheaf.existsUnique_hom_of_sheafify_iSup_range_eq_top
     (BigFppfOver.topology B S hS)
-    (fun b => pullback.fst (pullback.mapFst v f f) (diagonalCoverHom B S hS f C b))
+    (fun b => pullback.fst (CategoryTheory.Limits.pullback.mapFst v f f) (diagonalCoverHom B S hS f C b))
     (sheafify_iSup_range_diagonalCover B S hS f C hCtop v) hYsheaf φ₀ hconst
   refine ⟨m, ?_, ?_⟩
-  · refine Presheaf.hom_ext_of_sheafify_iSup_range_eq_top (BigFppfOver.topology B S hS)
-      (fun b => pullback.fst (pullback.mapFst v f f) (diagonalCoverHom B S hS f C b))
+  · refine CategoryTheory.Presheaf.hom_ext_of_sheafify_iSup_range_eq_top (BigFppfOver.topology B S hS)
+      (fun b => pullback.fst (CategoryTheory.Limits.pullback.mapFst v f f) (diagonalCoverHom B S hS f C b))
       (sheafify_iSup_range_diagonalCover B S hS f C hCtop v) hVsheaf ?_
     intro b
     rw [← Category.assoc, hm b]
     exact hover b
   · obtain ⟨u, hu⟩ := exists_comp_fst_mapFst_diagonal B S hS f v
-    have hmfalse : pullback.fst (pullback.mapFst v f f) (pullback.diagonal f) ≫ m =
-        pullback.fst (pullback.mapFst v f f) (pullback.diagonal f) ≫
+    have hmfalse : pullback.fst (CategoryTheory.Limits.pullback.mapFst v f f) (pullback.diagonal f) ≫ m =
+        pullback.fst (CategoryTheory.Limits.pullback.mapFst v f f) (pullback.diagonal f) ≫
           pullback.fst (v ≫ f) f ≫ y := (hm false).trans hφfalse
     rw [← hu, Category.assoc, hmfalse, ← Category.assoc u, hu, ← Category.assoc,
       diagSection_fst, Category.id_comp]
@@ -787,7 +789,7 @@ theorem relativeMorphism_ext_of_diag (hf : IsEtale B S hS f) (hsep : IsSeparated
     (hb₁ : q₁.base = v ≫ f) (hb₂ : q₂.base = v ≫ f)
     (hm₁ : q₁.morphism ≫ h = pullback.snd q₁.base f)
     (hm₂ : q₂.morphism ≫ h = pullback.snd q₂.base f)
-    (d₁ : A ⟶ pullback q₁.base f) (d₂ : A ⟶ pullback q₂.base f)
+    (d₁ : A ⟶ Limits.pullback q₁.base f) (d₂ : A ⟶ Limits.pullback q₂.base f)
     (hd₁f : d₁ ≫ pullback.fst q₁.base f = 𝟙 A) (hd₁s : d₁ ≫ pullback.snd q₁.base f = v)
     (hd₂f : d₂ ≫ pullback.fst q₂.base f = 𝟙 A) (hd₂s : d₂ ≫ pullback.snd q₂.base f = v)
     (hd : d₁ ≫ q₁.morphism = d₂ ≫ q₂.morphism) : q₁ = q₂ := by
@@ -817,7 +819,7 @@ identity of `Y`. Its restrictions along the morphisms `yoneda.obj T' ⟶ Y` nami
 theorem exists_iso_pullback_excisionProjection (hf : IsEtale B S hS f)
     (hsep : IsSeparated B S hS f) (T : Subfunctor W) (hT : IsIso (T.fromPreimage f))
     (hY₀ : IsIso (pullback.snd h ((openComplement B S hS T).preimage f).ι)) :
-    ∃ e : pullback (excisionProjection B S hS f h hV hY hW) f ≅ Y,
+    ∃ e : Limits.pullback (excisionProjection B S hS f h hV hY hW) f ≅ Y,
       e.hom ≫ h = pullback.snd (excisionProjection B S hS f h hV hY hW) f := by
   classical
   -- the universal pair over `Y`
@@ -896,7 +898,7 @@ theorem exists_iso_pullback_excisionProjection (hf : IsEtale B S hS f)
   -- the transport used to compare two diagonal sections of equal pairs
   have hdiagkey : ∀ (A : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u) (v : A ⟶ V)
       (q q' : RelativeMorphism B S hS V Y W f (h ≫ f) A), q = q' →
-      ∀ (d : A ⟶ pullback q.base f) (d' : A ⟶ pullback q'.base f),
+      ∀ (d : A ⟶ Limits.pullback q.base f) (d' : A ⟶ Limits.pullback q'.base f),
         d ≫ pullback.fst q.base f = 𝟙 A → d ≫ pullback.snd q.base f = v →
         d' ≫ pullback.fst q'.base f = 𝟙 A → d' ≫ pullback.snd q'.base f = v →
         d ≫ q.morphism = d' ≫ q'.morphism := by
@@ -1004,3 +1006,4 @@ end Diagonal
 end AlgebraicGeometry.Space
 
 end
+end Stacks

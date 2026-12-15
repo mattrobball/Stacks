@@ -44,11 +44,12 @@ Nothing here is registered.
 * [Stacks Project, Tag 03LU](https://stacks.math.columbia.edu/tag/03LU)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.modulePullbackDataTopos_additive
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits TopologicalSpace
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.TopologicalSpace
 
 /-! ### Transport of the sheaf property along an equality of inverse images -/
 
@@ -99,10 +100,11 @@ end CategoryTheory.PullbackData
 /-! ### The cartesian square of two opens -/
 
 namespace AlgebraicGeometry.BigFppfOver
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-- **The square of the intersection of two opens is cartesian in the big fppf site.** -/
 theorem isPullback_openSubHomOfLE_inf (Z : BigFppfOver B S hS) {U V W : Z.left.obj.Opens}
@@ -117,15 +119,16 @@ theorem isPullback_openSubHomOfLE_inf (Z : BigFppfOver B S hS) {U V W : Z.left.o
     dsimp [BigFppfOver.toScheme, BigFppfOver.forget]
     infer_instance
   exact IsPullback.of_map_of_faithful (BigFppfOver.toScheme B S hS)
-    (isPullback_opens_inf_le (X := Z.left.obj) hU hV)
+    (AlgebraicGeometry.isPullback_opens_inf_le (X := Z.left.obj) hU hV)
 
 end AlgebraicGeometry.BigFppfOver
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-! ### The points of a covering family of opens -/
 
@@ -143,7 +146,7 @@ theorem exists_mem_range_pointsMap_openSubHomOfLE (Z : BigFppfOver B S hS)
   exact (ChartBranch.pointsEquivScheme_symm_pointsMap B S hS
     (BigFppfOver.openSubHomOfLE B S hS Z (hV i)) ⟨a.val, hi⟩).trans
     ((Equiv.symm_apply_eq _).2
-      (ha ▸ Subtype.ext (Scheme.homOfLE_apply (X := Z.left.obj) (hV i) ⟨a.val, hi⟩)))
+      (ha ▸ Subtype.ext (AlgebraicGeometry.Scheme.homOfLE_apply (X := Z.left.obj) (hV i) ⟨a.val, hi⟩)))
 
 variable {X Y : AlgebraicSpaces B S hS} (f : X ⟶ Y) (T : SchemesOver Y)
   {Z₀ : BigFppfOver B S hS} (h₀ : Z₀ ⟶ T.left)
@@ -208,7 +211,7 @@ theorem modulePullbackData_relHomOpens_zarCone_res
         (zarCone f T h₀) N N').res h x =
       QuasiCoherentDescent.restrictForm B S hS ((zarSpaces f T h₀).map (homOfLE h))
         ((zarCone f T h₀).leg W) ((zarCone f T h₀).leg W') ((zarCone f T h₀).w (homOfLE h)) x := by
-  rw [PullbackData.relHomOpens_res, PullbackData.relHomMap, modulePullbackData_triangle]
+  rw [CategoryTheory.PullbackData.relHomOpens_res, CategoryTheory.PullbackData.relHomMap, modulePullbackData_triangle]
   exact conjHom_modulePullbackTriangle_eq_restrictForm B S hS ((zarCone f T h₀).w (homOfLE h)) x
 
 /-- **The relative Hom presheaves of the inverse image of Stacks 03LU along the Zariski cone are
@@ -269,10 +272,11 @@ hypothesis `hsh` of `CategoryTheory.PullbackData.existsUnique_relHomMap_glue` at
 `AlgebraicGeometry.Space.modulePullbackDataTopos` and `AlgebraicGeometry.Space.zarCone f T h₀`
 holds. -/
 theorem zarConeRelHomIsSheaf : ZarConeRelHomIsSheaf f T h₀ := fun N N' =>
-  PullbackData.relHomOpens_isSheaf_ofEq (modulePullbackData B S hS)
+  CategoryTheory.PullbackData.relHomOpens_isSheaf_ofEq (modulePullbackData B S hS)
     (modulePullbackData_isCoherent B S hS) _ _ (modulePullbackDataTopos_isCoherent B S hS)
     (zarCone f T h₀) N N' (modulePullbackData_relHomOpens_zarCone_isSheaf f T h₀ N N')
 
 end AlgebraicGeometry.Space
 
 end
+end Stacks

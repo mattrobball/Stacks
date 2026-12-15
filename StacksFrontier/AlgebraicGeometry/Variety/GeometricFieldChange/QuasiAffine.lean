@@ -35,6 +35,7 @@ exactly quasi-affineness of the base-changed scheme.
 * [Stacks Project, Tag 0BDD](https://stacks.math.columbia.edu/tag/0BDD)
 -/
 
+namespace Stacks
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits CommRingCat
@@ -42,30 +43,32 @@ open CategoryTheory CategoryTheory.Limits CommRingCat
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- **Stacks Project, Tag 0BDD.** Quasi-affineness descends along an extension of the base
 field: if the base change of `X` to `K` is quasi-affine, then so is `X`. -/
 @[stacks 0BDD]
 theorem isQuasiAffine_of_isQuasiAffine_baseChange
     (k K : Type u) [Field k] [Field K] [Algebra k K]
-    {X : Scheme.{u}} (f : X ⟶ Spec (.of k))
-    (h : Scheme.IsQuasiAffine
-      (pullback f (Spec.map (ofHom (algebraMap k K))))) :
-    Scheme.IsQuasiAffine X := by
-  let s : Spec (.of K) ⟶ Spec (.of k) := Spec.map (ofHom (algebraMap k K))
-  obtain ⟨_, _⟩ : Flat s ∧ Surjective s :=
-    (flat_and_surjective_SpecMap_iff (ofHom (algebraMap k K))).2
+    {X : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ AlgebraicGeometry.Spec (.of k))
+    (h : AlgebraicGeometry.Scheme.IsQuasiAffine
+      (pullback f (AlgebraicGeometry.Spec.map (ofHom (algebraMap k K))))) :
+    AlgebraicGeometry.Scheme.IsQuasiAffine X := by
+  let s : AlgebraicGeometry.Spec (.of K) ⟶ AlgebraicGeometry.Spec (.of k) := AlgebraicGeometry.Spec.map (ofHom (algebraMap k K))
+  obtain ⟨_, _⟩ : AlgebraicGeometry.Flat s ∧ AlgebraicGeometry.Surjective s :=
+    (AlgebraicGeometry.flat_and_surjective_SpecMap_iff (ofHom (algebraMap k K))).2
       (RingHom.faithfullyFlat_algebraMap_iff.mpr inferInstance)
-  have : Scheme.IsQuasiAffine (⊤ : X.Opens).toScheme :=
+  have : AlgebraicGeometry.Scheme.IsQuasiAffine (⊤ : X.Opens).toScheme :=
     (MorphismProperty.IsLocalAtTarget.of_forall_pullbackSnd
       (P := @IsQuasiAffineHom) (f := f)
-      (Scheme.Hom.singleton_mem_fpqcPrecoverage s)
+      (AlgebraicGeometry.Scheme.Hom.singleton_mem_fpqcPrecoverage s)
       (by rintro U g inst ⟨⟩
           exact (isQuasiAffineHom_iff_isQuasiAffine _).mpr h)).isQuasiAffine_preimage
-      ⊤ (isAffineOpen_top _)
+      ⊤ (AlgebraicGeometry.isAffineOpen_top _)
   have : CompactSpace X := (TopCat.homeoOfIso (asIso X.topIso.hom.base)).compactSpace
-  exact Scheme.IsQuasiAffine.of_isImmersion X.topIso.inv
+  exact AlgebraicGeometry.Scheme.IsQuasiAffine.of_isImmersion X.topIso.inv
 
 end AlgebraicGeometry
 
 end
+end Stacks

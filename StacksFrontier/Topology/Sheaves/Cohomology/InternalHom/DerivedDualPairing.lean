@@ -150,7 +150,7 @@ category without any comparison. -/
 theorem tensorUnit_derivedMonoidalStructure :
     letI := derivedMonoidalStructure Rc
     (𝟙_ (DerivedCategory (StructureSheafModules Rc))) =
-      RingedSite.derivedStructureSheaf (ringedSite Rc) :=
+      AlgebraicGeometry.RingedSite.derivedStructureSheaf (ringedSite Rc) :=
   rfl
 
 /-- **The evaluation map of the derived dual.** For an object `K` of `D(O_X)` on a ringed space,
@@ -168,7 +168,7 @@ def derivedDualEvaluation (K : DerivedCategory (StructureSheafModules Rc)) :
     MonoidalCategoryStruct.tensorObj (C := DerivedCategory (StructureSheafModules Rc))
         (derivedDual Rc K) K ⟶
       𝟙_ (DerivedCategory (StructureSheafModules Rc)) :=
-  RingedSite.derivedDualEvaluation (ringedSite Rc) K
+  AlgebraicGeometry.RingedSite.derivedDualEvaluation (ringedSite Rc) K
 
 section LeftDual
 

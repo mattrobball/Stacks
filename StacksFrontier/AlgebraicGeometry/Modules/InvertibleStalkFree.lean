@@ -176,41 +176,41 @@ variable (F : X.Modules) {L : X.Modules} {x : X} {m : L.presheaf.stalk x}
 the comparison of Tag 01CB identifies `(F ⊗ L)_x` with `F_x ⊗ L_x`, the basis identifies `L_x`
 with `𝒪_{X, x}`, and a tensor product with the base ring collapses. -/
 def tensorStalkRightEquiv (hm : IsStalkBasis L x m) :
-    (Scheme.Modules.tensorObj F L).presheaf.stalk x ≃ₗ[X.presheaf.stalk x]
+    (AlgebraicGeometry.Scheme.Modules.tensorObj F L).presheaf.stalk x ≃ₗ[X.presheaf.stalk x]
       F.presheaf.stalk x :=
-  (tensorStalkEquiv F L x).trans
+  (AlgebraicGeometry.tensorStalkEquiv F L x).trans
     ((TensorProduct.congr (LinearEquiv.refl ↑(X.presheaf.stalk x) ↑(F.presheaf.stalk x))
       hm.coord).trans (TensorProduct.rid ↑(X.presheaf.stalk x) ↑(F.presheaf.stalk x)))
 
 /-- The isomorphism `(F ⊗ L)_x ≃ₗ F_x` reads off the coordinate of the second factor. -/
 theorem tensorStalkRightEquiv_tensorStalkTmul' (hm : IsStalkBasis L x m)
     (n : F.presheaf.stalk x) (p : L.presheaf.stalk x) :
-    tensorStalkRightEquiv F hm (tensorStalkTmul F L x n p) = hm.coord p • n := by
+    tensorStalkRightEquiv F hm (AlgebraicGeometry.tensorStalkTmul F L x n p) = hm.coord p • n := by
   change (TensorProduct.rid ↑(X.presheaf.stalk x) ↑(F.presheaf.stalk x))
       (TensorProduct.congr (LinearEquiv.refl ↑(X.presheaf.stalk x) ↑(F.presheaf.stalk x))
-        hm.coord (tensorStalkEquiv F L x (tensorStalkTmul F L x n p))) = _
-  rw [tensorStalkEquiv_tensorStalkTmul, TensorProduct.congr_tmul, TensorProduct.rid_tmul]
+        hm.coord (AlgebraicGeometry.tensorStalkEquiv F L x (AlgebraicGeometry.tensorStalkTmul F L x n p))) = _
+  rw [AlgebraicGeometry.tensorStalkEquiv_tensorStalkTmul, TensorProduct.congr_tmul, TensorProduct.rid_tmul]
   rfl
 
 /-- **The isomorphism `(F ⊗ L)_x ≃ₗ F_x` undoes the trivializing germ**: the product of
 `n ∈ F_x` with the stalk basis goes back to `n`. -/
 theorem tensorStalkRightEquiv_tensorStalkTmul (hm : IsStalkBasis L x m)
     (n : F.presheaf.stalk x) :
-    tensorStalkRightEquiv F hm (tensorStalkTmul F L x n m) = n := by
+    tensorStalkRightEquiv F hm (AlgebraicGeometry.tensorStalkTmul F L x n m) = n := by
   rw [tensorStalkRightEquiv_tensorStalkTmul' F hm n m, hm.coord_self, one_smul]
 
 /-- The inverse of `(F ⊗ L)_x ≃ₗ F_x` multiplies by the stalk basis. -/
 theorem tensorStalkRightEquiv_symm_apply (hm : IsStalkBasis L x m) (n : F.presheaf.stalk x) :
-    (tensorStalkRightEquiv F hm).symm n = tensorStalkTmul F L x n m :=
+    (tensorStalkRightEquiv F hm).symm n = AlgebraicGeometry.tensorStalkTmul F L x n m :=
   ((tensorStalkRightEquiv F hm).eq_symm_apply.2
     (tensorStalkRightEquiv_tensorStalkTmul F hm n)).symm
 
 /-- **The stalk of `L ⊗_{𝒪_X} F` is the stalk of `F`**, when `L` has a stalk basis at the
 point. -/
 def tensorStalkLeftEquiv (hm : IsStalkBasis L x m) :
-    (Scheme.Modules.tensorObj L F).presheaf.stalk x ≃ₗ[X.presheaf.stalk x]
+    (AlgebraicGeometry.Scheme.Modules.tensorObj L F).presheaf.stalk x ≃ₗ[X.presheaf.stalk x]
       F.presheaf.stalk x :=
-  (tensorStalkEquiv L F x).trans
+  (AlgebraicGeometry.tensorStalkEquiv L F x).trans
     ((TensorProduct.congr hm.coord
       (LinearEquiv.refl ↑(X.presheaf.stalk x) ↑(F.presheaf.stalk x))).trans
       (TensorProduct.lid ↑(X.presheaf.stalk x) ↑(F.presheaf.stalk x)))
@@ -218,25 +218,25 @@ def tensorStalkLeftEquiv (hm : IsStalkBasis L x m) :
 /-- **The isomorphism `(L ⊗ F)_x ≃ₗ F_x` undoes the trivializing germ.** -/
 theorem tensorStalkLeftEquiv_tensorStalkTmul (hm : IsStalkBasis L x m)
     (n : F.presheaf.stalk x) :
-    tensorStalkLeftEquiv F hm (tensorStalkTmul L F x m n) = n := by
+    tensorStalkLeftEquiv F hm (AlgebraicGeometry.tensorStalkTmul L F x m n) = n := by
   change (TensorProduct.lid ↑(X.presheaf.stalk x) ↑(F.presheaf.stalk x))
       (TensorProduct.congr hm.coord
         (LinearEquiv.refl ↑(X.presheaf.stalk x) ↑(F.presheaf.stalk x))
-        (tensorStalkEquiv L F x (tensorStalkTmul L F x m n))) = _
-  rw [tensorStalkEquiv_tensorStalkTmul, TensorProduct.congr_tmul, TensorProduct.lid_tmul,
+        (AlgebraicGeometry.tensorStalkEquiv L F x (AlgebraicGeometry.tensorStalkTmul L F x m n))) = _
+  rw [AlgebraicGeometry.tensorStalkEquiv_tensorStalkTmul, TensorProduct.congr_tmul, TensorProduct.lid_tmul,
     hm.coord_self, one_smul]
   rfl
 
 /-- The inverse of `(L ⊗ F)_x ≃ₗ F_x` multiplies by the stalk basis. -/
 theorem tensorStalkLeftEquiv_symm_apply (hm : IsStalkBasis L x m) (n : F.presheaf.stalk x) :
-    (tensorStalkLeftEquiv F hm).symm n = tensorStalkTmul L F x m n :=
+    (tensorStalkLeftEquiv F hm).symm n = AlgebraicGeometry.tensorStalkTmul L F x m n :=
   ((tensorStalkLeftEquiv F hm).eq_symm_apply.2
     (tensorStalkLeftEquiv_tensorStalkTmul F hm n)).symm
 
 /-- **`(F ⊗ L)_x ≃ₗ F_x` for an invertible `L`.** -/
 theorem nonempty_tensorStalkRightEquiv (L : X.Modules)
     [AlgebraicGeometry.SheafOfModules.IsInvertible X.presheaf X.ringCatSheaf.property L] (x : X) :
-    Nonempty ((Scheme.Modules.tensorObj F L).presheaf.stalk x ≃ₗ[X.presheaf.stalk x]
+    Nonempty ((AlgebraicGeometry.Scheme.Modules.tensorObj F L).presheaf.stalk x ≃ₗ[X.presheaf.stalk x]
       F.presheaf.stalk x) := by
   obtain ⟨_, _, _, he⟩ := exists_germ_isStalkBasis L x
   exact ⟨tensorStalkRightEquiv F he⟩
@@ -244,7 +244,7 @@ theorem nonempty_tensorStalkRightEquiv (L : X.Modules)
 /-- **`(L ⊗ F)_x ≃ₗ F_x` for an invertible `L`.** -/
 theorem nonempty_tensorStalkLeftEquiv (L : X.Modules)
     [AlgebraicGeometry.SheafOfModules.IsInvertible X.presheaf X.ringCatSheaf.property L] (x : X) :
-    Nonempty ((Scheme.Modules.tensorObj L F).presheaf.stalk x ≃ₗ[X.presheaf.stalk x]
+    Nonempty ((AlgebraicGeometry.Scheme.Modules.tensorObj L F).presheaf.stalk x ≃ₗ[X.presheaf.stalk x]
       F.presheaf.stalk x) := by
   obtain ⟨_, _, _, he⟩ := exists_germ_isStalkBasis L x
   exact ⟨tensorStalkLeftEquiv F he⟩

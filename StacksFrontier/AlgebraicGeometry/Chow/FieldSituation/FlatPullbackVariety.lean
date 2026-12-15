@@ -111,13 +111,13 @@ namespace AlgebraicGeometry
 /-- **The dimension of a variety is a natural number.** It is not `⊥` because a variety is
 nonempty, being integral, and not `⊤` because a scheme quasi-compact and locally of finite type
 over a field has finite dimension. -/
-theorem exists_topologicalKrullDim_eq_natCast_of_isVariety (k : Type u) [Field k]
-    {X : Scheme.{u}} (sX : X ⟶ Spec (.of k)) [IsVariety k sX] :
+theorem _root_.Stacks.AlgebraicGeometry.exists_topologicalKrullDim_eq_natCast_of_isVariety (k : Type u) [Field k]
+    {X : Scheme.{u}} (sX : X ⟶ Spec (.of k)) [Stacks.AlgebraicGeometry.IsVariety k sX] :
     ∃ n : ℕ, topologicalKrullDim X = (n : WithBot ℕ∞) := by
   classical
   have : CompactSpace X := QuasiCompact.compactSpace_of_compactSpace sX
   have hne : topologicalKrullDim X ≠ ⊤ :=
-    topologicalKrullDim_ne_top_of_locallyOfFiniteType k sX
+    Stacks.AlgebraicGeometry.topologicalKrullDim_ne_top_of_locallyOfFiniteType k sX
   have hnn : (0 : WithBot ℕ∞) ≤ topologicalKrullDim X :=
     have : Nonempty (IrreducibleCloseds X) :=
       ⟨⟨closure {Classical.arbitrary X}, isIrreducible_singleton.closure, isClosed_closure⟩⟩
@@ -136,8 +136,8 @@ theorem exists_topologicalKrullDim_eq_natCast_of_isVariety (k : Type u) [Field k
 
 /-- A morphism of varieties over `k` is locally of finite type: it is so after composing with the
 structure morphism of its target, which is the structure morphism of its source. -/
-theorem locallyOfFiniteType_of_isVariety_comp (k : Type u) [Field k] {X Y : Scheme.{u}}
-    (sX : X ⟶ Spec (.of k)) (sY : Y ⟶ Spec (.of k)) [IsVariety k sX] [IsVariety k sY]
+theorem _root_.Stacks.AlgebraicGeometry.locallyOfFiniteType_of_isVariety_comp (k : Type u) [Field k] {X Y : Scheme.{u}}
+    (sX : X ⟶ Spec (.of k)) (sY : Y ⟶ Spec (.of k)) [Stacks.AlgebraicGeometry.IsVariety k sX] [Stacks.AlgebraicGeometry.IsVariety k sY]
     (f : X ⟶ Y) (hbase : f ≫ sY = sX) : LocallyOfFiniteType f := by
   have : LocallyOfFiniteType (f ≫ sY) := by
     rw [hbase]
@@ -148,9 +148,9 @@ theorem locallyOfFiniteType_of_isVariety_comp (k : Type u) [Field k] {X Y : Sche
 
 /-- Over a one-point base the fibre of a morphism through a point is the whole source, so the
 local dimension of the fibre there is the local dimension of the source. -/
-private theorem fiber_topologicalKrullDimAt_eq {X S : Scheme.{u}} (p : X ⟶ S) [Subsingleton S]
+private theorem _root_.Stacks.AlgebraicGeometry.fiber_topologicalKrullDimAt_eq {X S : Scheme.{u}} (p : X ⟶ S) [Subsingleton S]
     (x : X) :
-    topologicalKrullDimAt (p.fiber (p.base x)) (p.asFiber x) = topologicalKrullDimAt X x := by
+    Stacks.topologicalKrullDimAt (p.fiber (p.base x)) (p.asFiber x) = Stacks.topologicalKrullDimAt X x := by
   have hpre : p.base ⁻¹' ({p.base x} : Set S) = Set.univ := by
     ext y
     exact ⟨fun _ => trivial, fun _ => Subsingleton.elim (p.base y) (p.base x)⟩
@@ -160,11 +160,11 @@ private theorem fiber_topologicalKrullDimAt_eq {X S : Scheme.{u}} (p : X ⟶ S) 
   have he : e (p.asFiber x) = x := by
     change ((p.fiberHomeo (p.base x)) (p.asFiber x)).val = x
     exact p.fiberι_asFiber x
-  exact (topologicalKrullDimAt_eq_of_homeomorph e (p.asFiber x)).trans (congrArg _ he)
+  exact (Stacks.topologicalKrullDimAt_eq_of_homeomorph e (p.asFiber x)).trans (congrArg _ he)
 
 /-- A point of the fibre of `f` over `s` is `f.asFiber` of its image, transported along the
 equality of base points. -/
-private theorem asFiber_fiberι {X S : Scheme.{u}} (f : X ⟶ S) (s : S) (z : f.fiber s)
+private theorem _root_.Stacks.AlgebraicGeometry.asFiber_fiberι {X S : Scheme.{u}} (f : X ⟶ S) (s : S) (z : f.fiber s)
     (h : f.base (f.fiberι s z) = s) : h ▸ f.asFiber (f.fiberι s z) = z := by
   apply (f.fiberHomeo s).injective
   apply Subtype.ext
@@ -176,15 +176,15 @@ private theorem asFiber_fiberι {X S : Scheme.{u}} (f : X ⟶ S) (s : S) (z : f.
   rw [htr h, Scheme.Hom.fiberι_asFiber]
 
 /-- Transport of the local dimension of a fibre along an equality of base points. -/
-private theorem fiber_topologicalKrullDimAt_transport {X S : Scheme.{u}} (f : X ⟶ S) {s t : S}
+private theorem _root_.Stacks.AlgebraicGeometry.fiber_topologicalKrullDimAt_transport {X S : Scheme.{u}} (f : X ⟶ S) {s t : S}
     (h : s = t) (z : f.fiber s) :
-    topologicalKrullDimAt (f.fiber t) (h ▸ z) = topologicalKrullDimAt (f.fiber s) z := by
+    Stacks.topologicalKrullDimAt (f.fiber t) (h ▸ z) = Stacks.topologicalKrullDimAt (f.fiber s) z := by
   subst h
   rfl
 
 /-- Solving for an unknown summand in `WithBot ℕ∞` when the other summand and the total are
 natural numbers: neither `⊥` nor `⊤` can occur, so the equation is one of natural numbers. -/
-private theorem withBot_enat_eq_natCast_sub {x : WithBot ℕ∞} {m n : ℕ}
+private theorem _root_.Stacks.AlgebraicGeometry.withBot_enat_eq_natCast_sub {x : WithBot ℕ∞} {m n : ℕ}
     (h : x + (n : WithBot ℕ∞) = (m : WithBot ℕ∞)) :
     x = ((m - n : ℕ) : WithBot ℕ∞) := by
   cases x with
@@ -202,74 +202,74 @@ private theorem withBot_enat_eq_natCast_sub {x : WithBot ℕ∞} {m n : ℕ}
 /-- **The fibre-dimension formula for a flat morphism of varieties, Stacks 02JS.** A flat
 morphism `f : X ⟶ Y` of varieties over `k` with `dim X = dim Y + r` has relative dimension `r`:
 every nonempty fibre is equidimensional of dimension `r`. -/
-theorem relativeDimension_of_flat_of_isVariety (k : Type u) [Field k] {X Y : Scheme.{u}}
-    (sX : X ⟶ Spec (.of k)) (sY : Y ⟶ Spec (.of k)) [IsVariety k sX] [IsVariety k sY]
+theorem _root_.Stacks.AlgebraicGeometry.relativeDimension_of_flat_of_isVariety (k : Type u) [Field k] {X Y : Scheme.{u}}
+    (sX : X ⟶ Spec (.of k)) (sY : Y ⟶ Spec (.of k)) [Stacks.AlgebraicGeometry.IsVariety k sX] [Stacks.AlgebraicGeometry.IsVariety k sY]
     (f : X ⟶ Y) [Flat f] (hbase : f ≫ sY = sX) (r : ℕ)
     (hr : topologicalKrullDim X = topologicalKrullDim Y + (r : WithBot ℕ∞)) :
-    letI : LocallyOfFiniteType f := locallyOfFiniteType_of_isVariety_comp k sX sY f hbase
-    RelativeDimension f r := by
-  let _ : LocallyOfFiniteType f := locallyOfFiniteType_of_isVariety_comp k sX sY f hbase
+    letI : LocallyOfFiniteType f := Stacks.AlgebraicGeometry.locallyOfFiniteType_of_isVariety_comp k sX sY f hbase
+    Stacks.AlgebraicGeometry.RelativeDimension f r := by
+  let _ : LocallyOfFiniteType f := Stacks.AlgebraicGeometry.locallyOfFiniteType_of_isVariety_comp k sX sY f hbase
   have : Subsingleton (Spec (.of k)) := by
     change Subsingleton (PrimeSpectrum k)
     exact PrimeSpectrum.subsingleton_iff_isField_of_isReduced.mpr (Field.toIsField k)
-  obtain ⟨dX, hdX⟩ := exists_topologicalKrullDim_eq_natCast_of_isVariety k sX
-  obtain ⟨dY, hdY⟩ := exists_topologicalKrullDim_eq_natCast_of_isVariety k sY
+  obtain ⟨dX, hdX⟩ := Stacks.AlgebraicGeometry.exists_topologicalKrullDim_eq_natCast_of_isVariety k sX
+  obtain ⟨dY, hdY⟩ := Stacks.AlgebraicGeometry.exists_topologicalKrullDim_eq_natCast_of_isVariety k sY
   have hdiff : dX - dY = r := by
     rw [hdX, hdY] at hr
     have : dX = dY + r := by exact_mod_cast hr
     omega
   have hpoint : ∀ x : X,
-      topologicalKrullDimAt (f.fiber (f.base x)) (f.asFiber x) = (r : WithBot ℕ∞) := by
+      Stacks.topologicalKrullDimAt (f.fiber (f.base x)) (f.asFiber x) = (r : WithBot ℕ∞) := by
     intro x
-    have hcomp := topologicalKrullDimAt_fiber_comp_eq_add_of_isFlatAt f sY x (Flat.stalkMap f x)
-    rw [fiber_topologicalKrullDimAt_eq (f ≫ sY) x,
-      fiber_topologicalKrullDimAt_eq sY (f.base x),
-      ← topologicalKrullDim_eq_topologicalKrullDimAt_of_irreducible k X sX x,
-      ← topologicalKrullDim_eq_topologicalKrullDimAt_of_irreducible k Y sY (f.base x),
+    have hcomp := Stacks.AlgebraicGeometry.topologicalKrullDimAt_fiber_comp_eq_add_of_isFlatAt f sY x (Flat.stalkMap f x)
+    rw [Stacks.AlgebraicGeometry.fiber_topologicalKrullDimAt_eq (f ≫ sY) x,
+      Stacks.AlgebraicGeometry.fiber_topologicalKrullDimAt_eq sY (f.base x),
+      ← Stacks.AlgebraicGeometry.topologicalKrullDim_eq_topologicalKrullDimAt_of_irreducible k X sX x,
+      ← Stacks.AlgebraicGeometry.topologicalKrullDim_eq_topologicalKrullDimAt_of_irreducible k Y sY (f.base x),
       hdX, hdY] at hcomp
-    rw [withBot_enat_eq_natCast_sub hcomp.symm, hdiff]
+    rw [Stacks.AlgebraicGeometry.withBot_enat_eq_natCast_sub hcomp.symm, hdiff]
   intro s hs
   have := hs
   have : LocallyOfFiniteType (f.fiberToSpecResidueField s) := by
     change LocallyOfFiniteType (CategoryTheory.Limits.pullback.snd f (Y.fromSpecResidueField s))
     infer_instance
-  have hall : ∀ z : f.fiber s, topologicalKrullDimAt (f.fiber s) z = (r : WithBot ℕ∞) := by
+  have hall : ∀ z : f.fiber s, Stacks.topologicalKrullDimAt (f.fiber s) z = (r : WithBot ℕ∞) := by
     intro z
     have hx : f.base (f.fiberι s z) = s := by
       simpa only [Set.mem_preimage, Set.mem_singleton_iff, Scheme.Hom.fiberHomeo_apply]
         using (f.fiberHomeo s z).property
     calc
-      topologicalKrullDimAt (f.fiber s) z =
-          topologicalKrullDimAt (f.fiber s) (hx ▸ f.asFiber (f.fiberι s z)) := by
-        rw [asFiber_fiberι f s z hx]
-      _ = topologicalKrullDimAt (f.fiber (f.base (f.fiberι s z)))
+      Stacks.topologicalKrullDimAt (f.fiber s) z =
+          Stacks.topologicalKrullDimAt (f.fiber s) (hx ▸ f.asFiber (f.fiberι s z)) := by
+        rw [Stacks.AlgebraicGeometry.asFiber_fiberι f s z hx]
+      _ = Stacks.topologicalKrullDimAt (f.fiber (f.base (f.fiberι s z)))
             (f.asFiber (f.fiberι s z)) :=
-        fiber_topologicalKrullDimAt_transport f hx (f.asFiber (f.fiberι s z))
+        Stacks.AlgebraicGeometry.fiber_topologicalKrullDimAt_transport f hx (f.asFiber (f.fiberι s z))
       _ = (r : WithBot ℕ∞) := hpoint (f.fiberι s z)
-  refine ⟨equidimensional_of_topologicalKrullDimAt_eq (Y.residueField s) (f.fiber s)
+  refine ⟨Stacks.AlgebraicGeometry.equidimensional_of_topologicalKrullDimAt_eq (Y.residueField s) (f.fiber s)
     (f.fiberToSpecResidueField s) hall, ?_⟩
-  rw [topologicalKrullDim_eq_iSup_localKrullDim]
-  have hlocal (z : f.fiber s) : localKrullDim (f.fiber s) z = (r : WithBot ℕ∞) := by
-    rw [← topologicalKrullDimAt_eq_localKrullDim, hall]
+  rw [Stacks.TopologicalSpace.topologicalKrullDim_eq_iSup_localKrullDim]
+  have hlocal (z : f.fiber s) : Stacks.TopologicalSpace.localKrullDim (f.fiber s) z = (r : WithBot ℕ∞) := by
+    rw [← Stacks.TopologicalSpace.topologicalKrullDimAt_eq_localKrullDim, hall]
   simp [hlocal]
 
 /-- **The relative dimension of a composite of flat morphisms of varieties.** If `f : X ⟶ Y` and
 `g : Y ⟶ Z` are flat morphisms of varieties over `k` with `dim X = dim Y + r` and
 `dim Y = dim Z + s`, then `f ≫ g` has relative dimension `r + s = dim X - dim Z`. -/
-theorem relativeDimension_comp_of_flat_of_isVariety (k : Type u) [Field k]
+theorem _root_.Stacks.AlgebraicGeometry.relativeDimension_comp_of_flat_of_isVariety (k : Type u) [Field k]
     {X Y Z : Scheme.{u}} (sX : X ⟶ Spec (.of k)) (sY : Y ⟶ Spec (.of k))
-    (sZ : Z ⟶ Spec (.of k)) [IsVariety k sX] [IsVariety k sY] [IsVariety k sZ]
+    (sZ : Z ⟶ Spec (.of k)) [Stacks.AlgebraicGeometry.IsVariety k sX] [Stacks.AlgebraicGeometry.IsVariety k sY] [Stacks.AlgebraicGeometry.IsVariety k sZ]
     (f : X ⟶ Y) [Flat f] (g : Y ⟶ Z) [Flat g] (hfbase : f ≫ sY = sX) (hgbase : g ≫ sZ = sY)
     (r s : ℕ)
     (hr : topologicalKrullDim X = topologicalKrullDim Y + (r : WithBot ℕ∞))
     (hs : topologicalKrullDim Y = topologicalKrullDim Z + (s : WithBot ℕ∞)) :
     letI : LocallyOfFiniteType (f ≫ g) :=
-      locallyOfFiniteType_of_isVariety_comp k sX sZ (f ≫ g)
+      Stacks.AlgebraicGeometry.locallyOfFiniteType_of_isVariety_comp k sX sZ (f ≫ g)
         (by rw [Category.assoc, hgbase, hfbase])
-    RelativeDimension (f ≫ g) (r + s) := by
+    Stacks.AlgebraicGeometry.RelativeDimension (f ≫ g) (r + s) := by
   have hrs : topologicalKrullDim X = topologicalKrullDim Z + ((r + s : ℕ) : WithBot ℕ∞) := by
     rw [hr, hs, Nat.cast_add, add_assoc, add_comm (s : WithBot ℕ∞)]
-  exact relativeDimension_of_flat_of_isVariety k sX sZ (f ≫ g)
+  exact Stacks.AlgebraicGeometry.relativeDimension_of_flat_of_isVariety k sX sZ (f ≫ g)
     (by rw [Category.assoc, hgbase, hfbase]) (r + s) hrs
 
 end AlgebraicGeometry
@@ -283,7 +283,7 @@ the support of a coherent sheaf on a scheme locally of finite type over `k` has 
 dimension at most `n`, then its delta-dimension for the base situation `Spec k` is at most `n`. -/
 theorem schemeDeltaDimension_reducedSupport_le_of_topologicalKrullDim_le (k : Type u) [Field k]
     {Y : Scheme.{u}} (sY : Y ⟶ (fieldChowSituation k).S) [LocallyOfFiniteType sY]
-    (F : Y.Modules) [F.IsCoherent] (n : ℕ)
+    (F : Y.Modules) [(Root.SheafOfModules.IsCoherent F)] (n : ℕ)
     (hFn : topologicalKrullDim (SheafOfModules.supp F) ≤ (n : WithBot ℕ∞)) :
     schemeDeltaDimension (fieldChowSituation k) ((reducedSupport F).subschemeι ≫ sY) ≤
       (((n : ℤ)) : EInt) := by
@@ -309,14 +309,14 @@ form. -/
 @[stacks 0AZF]
 theorem flatPullback_cycleAssociatedToCoherentSheaf_of_isVariety (k : Type u) [Field k]
     {X Y : Scheme.{u}} (sX : X ⟶ Spec (.of k)) (sY : Y ⟶ Spec (.of k))
-    [IsVariety k sX] [IsVariety k sY] (f : X ⟶ Y) [Flat f] (hbase : f ≫ sY = sX) (r : ℕ)
+    [AlgebraicGeometry.IsVariety k sX] [AlgebraicGeometry.IsVariety k sY] (f : X ⟶ Y) [Flat f] (hbase : f ≫ sY = sX) (r : ℕ)
     (hr : topologicalKrullDim X = topologicalKrullDim Y + (r : WithBot ℕ∞))
-    (F : Y.Modules) [hF : F.IsCoherent] (j : ℤ)
+    (F : Y.Modules) [hF : (Root.SheafOfModules.IsCoherent F)] (j : ℤ)
     (hFj : schemeDeltaDimension (fieldChowSituation k)
       ((reducedSupport F).subschemeι ≫ sY) ≤ (j : EInt)) :
-    letI : LocallyOfFiniteType f := locallyOfFiniteType_of_isVariety_comp k sX sY f hbase
+    letI : LocallyOfFiniteType f := AlgebraicGeometry.locallyOfFiniteType_of_isVariety_comp k sX sY f hbase
     flatPullback (fieldChowSituation k) sX sY f hbase r
-        (relativeDimension_of_flat_of_isVariety k sX sY f hbase r hr) j
+        (AlgebraicGeometry.relativeDimension_of_flat_of_isVariety k sX sY f hbase r hr) j
         (cycleAssociatedToCoherentSheaf (fieldChowSituation k) sY F j hFj) =
       @cycleAssociatedToCoherentSheaf X (fieldChowSituation k) sX inferInstance
         ((Scheme.Modules.pullback f).obj F)
@@ -324,21 +324,21 @@ theorem flatPullback_cycleAssociatedToCoherentSheaf_of_isVariety (k : Type u) [F
           (LocallyOfFiniteType.isLocallyNoetherian sX) f F hF)
         (j + (r : ℤ))
         (schemeDeltaDimension_support_pullback_le (fieldChowSituation k) sX sY f hbase r
-          (relativeDimension_of_flat_of_isVariety k sX sY f hbase r hr) F j hFj) := by
-  let _ : LocallyOfFiniteType f := locallyOfFiniteType_of_isVariety_comp k sX sY f hbase
+          (AlgebraicGeometry.relativeDimension_of_flat_of_isVariety k sX sY f hbase r hr) F j hFj) := by
+  let _ : LocallyOfFiniteType f := AlgebraicGeometry.locallyOfFiniteType_of_isVariety_comp k sX sY f hbase
   exact flatPullback_cycleAssociatedToCoherentSheaf (fieldChowSituation k) sX sY f hbase r
-    (relativeDimension_of_flat_of_isVariety k sX sY f hbase r hr) F j hFj
+    (AlgebraicGeometry.relativeDimension_of_flat_of_isVariety k sX sY f hbase r hr) F j hFj
 
 /-- **Stacks 0AZF, with the dimension of the support written topologically.** -/
 theorem flatPullback_cycleAssociatedToCoherentSheaf_of_isVariety' (k : Type u) [Field k]
     {X Y : Scheme.{u}} (sX : X ⟶ Spec (.of k)) (sY : Y ⟶ Spec (.of k))
-    [IsVariety k sX] [IsVariety k sY] (f : X ⟶ Y) [Flat f] (hbase : f ≫ sY = sX) (r : ℕ)
+    [AlgebraicGeometry.IsVariety k sX] [AlgebraicGeometry.IsVariety k sY] (f : X ⟶ Y) [Flat f] (hbase : f ≫ sY = sX) (r : ℕ)
     (hr : topologicalKrullDim X = topologicalKrullDim Y + (r : WithBot ℕ∞))
-    (F : Y.Modules) [hF : F.IsCoherent] (n : ℕ)
+    (F : Y.Modules) [hF : (Root.SheafOfModules.IsCoherent F)] (n : ℕ)
     (hFn : topologicalKrullDim (SheafOfModules.supp F) ≤ (n : WithBot ℕ∞)) :
-    letI : LocallyOfFiniteType f := locallyOfFiniteType_of_isVariety_comp k sX sY f hbase
+    letI : LocallyOfFiniteType f := AlgebraicGeometry.locallyOfFiniteType_of_isVariety_comp k sX sY f hbase
     flatPullback (fieldChowSituation k) sX sY f hbase r
-        (relativeDimension_of_flat_of_isVariety k sX sY f hbase r hr) (n : ℤ)
+        (AlgebraicGeometry.relativeDimension_of_flat_of_isVariety k sX sY f hbase r hr) (n : ℤ)
         (cycleAssociatedToCoherentSheaf (fieldChowSituation k) sY F (n : ℤ)
           (schemeDeltaDimension_reducedSupport_le_of_topologicalKrullDim_le k sY F n hFn)) =
       @cycleAssociatedToCoherentSheaf X (fieldChowSituation k) sX inferInstance
@@ -347,7 +347,7 @@ theorem flatPullback_cycleAssociatedToCoherentSheaf_of_isVariety' (k : Type u) [
           (LocallyOfFiniteType.isLocallyNoetherian sX) f F hF)
         ((n : ℤ) + (r : ℤ))
         (schemeDeltaDimension_support_pullback_le (fieldChowSituation k) sX sY f hbase r
-          (relativeDimension_of_flat_of_isVariety k sX sY f hbase r hr) F (n : ℤ)
+          (AlgebraicGeometry.relativeDimension_of_flat_of_isVariety k sX sY f hbase r hr) F (n : ℤ)
           (schemeDeltaDimension_reducedSupport_le_of_topologicalKrullDim_le k sY F n hFn)) :=
   flatPullback_cycleAssociatedToCoherentSheaf_of_isVariety k sX sY f hbase r hr F (n : ℤ)
     (schemeDeltaDimension_reducedSupport_le_of_topologicalKrullDim_le k sY F n hFn)
@@ -359,27 +359,27 @@ with composition, read off at a single point of `X`. The degrees are `j + s` aft
 `(j + s) + r` after `f`, with `r = dim X - dim Y` and `s = dim Y - dim Z`. -/
 theorem flatPullback_comp_apply_of_isVariety (k : Type u) [Field k] {X Y Z : Scheme.{u}}
     (sX : X ⟶ Spec (.of k)) (sY : Y ⟶ Spec (.of k)) (sZ : Z ⟶ Spec (.of k))
-    [IsVariety k sX] [IsVariety k sY] [IsVariety k sZ]
+    [AlgebraicGeometry.IsVariety k sX] [AlgebraicGeometry.IsVariety k sY] [AlgebraicGeometry.IsVariety k sZ]
     (f : X ⟶ Y) [Flat f] (g : Y ⟶ Z) [Flat g] (hfbase : f ≫ sY = sX) (hgbase : g ≫ sZ = sY)
     (r s : ℕ)
     (hr : topologicalKrullDim X = topologicalKrullDim Y + (r : WithBot ℕ∞))
     (hs : topologicalKrullDim Y = topologicalKrullDim Z + (s : WithBot ℕ∞))
     (j : ℤ) (c : CycleGroup (fieldChowSituation k) sZ j) (x : X) :
-    letI : LocallyOfFiniteType f := locallyOfFiniteType_of_isVariety_comp k sX sY f hfbase
-    letI : LocallyOfFiniteType g := locallyOfFiniteType_of_isVariety_comp k sY sZ g hgbase
+    letI : LocallyOfFiniteType f := AlgebraicGeometry.locallyOfFiniteType_of_isVariety_comp k sX sY f hfbase
+    letI : LocallyOfFiniteType g := AlgebraicGeometry.locallyOfFiniteType_of_isVariety_comp k sY sZ g hgbase
     (flatPullback (fieldChowSituation k) sX sY f hfbase r
-          (relativeDimension_of_flat_of_isVariety k sX sY f hfbase r hr) (j + (s : ℤ))
+          (AlgebraicGeometry.relativeDimension_of_flat_of_isVariety k sX sY f hfbase r hr) (j + (s : ℤ))
           (flatPullback (fieldChowSituation k) sY sZ g hgbase s
-            (relativeDimension_of_flat_of_isVariety k sY sZ g hgbase s hs) j c)).val x =
+            (AlgebraicGeometry.relativeDimension_of_flat_of_isVariety k sY sZ g hgbase s hs) j c)).val x =
       (flatPullback (fieldChowSituation k) sX sZ (f ≫ g)
         (by rw [Category.assoc, hgbase, hfbase]) (r + s)
-        (relativeDimension_comp_of_flat_of_isVariety k sX sY sZ f g hfbase hgbase r s hr hs)
+        (AlgebraicGeometry.relativeDimension_comp_of_flat_of_isVariety k sX sY sZ f g hfbase hgbase r s hr hs)
         j c).val x := by
-  let : LocallyOfFiniteType f := locallyOfFiniteType_of_isVariety_comp k sX sY f hfbase
-  let : LocallyOfFiniteType g := locallyOfFiniteType_of_isVariety_comp k sY sZ g hgbase
+  let : LocallyOfFiniteType f := AlgebraicGeometry.locallyOfFiniteType_of_isVariety_comp k sX sY f hfbase
+  let : LocallyOfFiniteType g := AlgebraicGeometry.locallyOfFiniteType_of_isVariety_comp k sY sZ g hgbase
   exact flatPullback_comp_apply (fieldChowSituation k) sX sY sZ f g hfbase hgbase r s
-    (relativeDimension_of_flat_of_isVariety k sX sY f hfbase r hr)
-    (relativeDimension_of_flat_of_isVariety k sY sZ g hgbase s hs) j c x
+    (AlgebraicGeometry.relativeDimension_of_flat_of_isVariety k sX sY f hfbase r hr)
+    (AlgebraicGeometry.relativeDimension_of_flat_of_isVariety k sY sZ g hgbase s hs) j c x
 
 /-- **Stacks 0B0P, the pullback identity.** Let `f : X ⟶ Y` and `g : Y ⟶ Z` be flat morphisms of
 varieties over a field `k`. Then `f^* ∘ g^* = (g ∘ f)^*` as maps
@@ -392,29 +392,29 @@ statement of both of its clauses, this identity together with the flatness of th
 `Stacks.Chow.flat_comp_and_flatPullback_comp_of_isVariety`. -/
 theorem flatPullback_comp_of_isVariety (k : Type u) [Field k] {X Y Z : Scheme.{u}}
     (sX : X ⟶ Spec (.of k)) (sY : Y ⟶ Spec (.of k)) (sZ : Z ⟶ Spec (.of k))
-    [IsVariety k sX] [IsVariety k sY] [IsVariety k sZ]
+    [AlgebraicGeometry.IsVariety k sX] [AlgebraicGeometry.IsVariety k sY] [AlgebraicGeometry.IsVariety k sZ]
     (f : X ⟶ Y) [Flat f] (g : Y ⟶ Z) [Flat g] (hfbase : f ≫ sY = sX) (hgbase : g ≫ sZ = sY)
     (r s : ℕ)
     (hr : topologicalKrullDim X = topologicalKrullDim Y + (r : WithBot ℕ∞))
     (hs : topologicalKrullDim Y = topologicalKrullDim Z + (s : WithBot ℕ∞))
     (j : ℤ) (hcast : j + (s : ℤ) + (r : ℤ) = j + ((r + s : ℕ) : ℤ))
     (c : CycleGroup (fieldChowSituation k) sZ j) :
-    letI : LocallyOfFiniteType f := locallyOfFiniteType_of_isVariety_comp k sX sY f hfbase
-    letI : LocallyOfFiniteType g := locallyOfFiniteType_of_isVariety_comp k sY sZ g hgbase
+    letI : LocallyOfFiniteType f := AlgebraicGeometry.locallyOfFiniteType_of_isVariety_comp k sX sY f hfbase
+    letI : LocallyOfFiniteType g := AlgebraicGeometry.locallyOfFiniteType_of_isVariety_comp k sY sZ g hgbase
     (hcast ▸ flatPullback (fieldChowSituation k) sX sY f hfbase r
-          (relativeDimension_of_flat_of_isVariety k sX sY f hfbase r hr) (j + (s : ℤ))
+          (AlgebraicGeometry.relativeDimension_of_flat_of_isVariety k sX sY f hfbase r hr) (j + (s : ℤ))
           (flatPullback (fieldChowSituation k) sY sZ g hgbase s
-            (relativeDimension_of_flat_of_isVariety k sY sZ g hgbase s hs) j c) :
+            (AlgebraicGeometry.relativeDimension_of_flat_of_isVariety k sY sZ g hgbase s hs) j c) :
         CycleGroup (fieldChowSituation k) sX (j + ((r + s : ℕ) : ℤ))) =
       flatPullback (fieldChowSituation k) sX sZ (f ≫ g)
         (by rw [Category.assoc, hgbase, hfbase]) (r + s)
-        (relativeDimension_comp_of_flat_of_isVariety k sX sY sZ f g hfbase hgbase r s hr hs)
+        (AlgebraicGeometry.relativeDimension_comp_of_flat_of_isVariety k sX sY sZ f g hfbase hgbase r s hr hs)
         j c := by
-  let : LocallyOfFiniteType f := locallyOfFiniteType_of_isVariety_comp k sX sY f hfbase
-  let : LocallyOfFiniteType g := locallyOfFiniteType_of_isVariety_comp k sY sZ g hgbase
+  let : LocallyOfFiniteType f := AlgebraicGeometry.locallyOfFiniteType_of_isVariety_comp k sX sY f hfbase
+  let : LocallyOfFiniteType g := AlgebraicGeometry.locallyOfFiniteType_of_isVariety_comp k sY sZ g hgbase
   exact flatPullback_comp (fieldChowSituation k) sX sY sZ f g hfbase hgbase r s
-    (relativeDimension_of_flat_of_isVariety k sX sY f hfbase r hr)
-    (relativeDimension_of_flat_of_isVariety k sY sZ g hgbase s hs) j hcast c
+    (AlgebraicGeometry.relativeDimension_of_flat_of_isVariety k sX sY f hfbase r hr)
+    (AlgebraicGeometry.relativeDimension_of_flat_of_isVariety k sY sZ g hgbase s hs) j hcast c
 
 /-! ### The whole of Stacks 0B0P -/
 
@@ -445,27 +445,27 @@ formula of Tag 02JS which the section's introduction invokes, and the coefficien
 the identity is `Stacks.Chow.flatPullback_comp_apply_of_isVariety`."]
 theorem flat_comp_and_flatPullback_comp_of_isVariety (k : Type u) [Field k] {X Y Z : Scheme.{u}}
     (sX : X ⟶ Spec (.of k)) (sY : Y ⟶ Spec (.of k)) (sZ : Z ⟶ Spec (.of k))
-    [IsVariety k sX] [IsVariety k sY] [IsVariety k sZ]
+    [AlgebraicGeometry.IsVariety k sX] [AlgebraicGeometry.IsVariety k sY] [AlgebraicGeometry.IsVariety k sZ]
     (f : X ⟶ Y) [Flat f] (g : Y ⟶ Z) [Flat g] (hfbase : f ≫ sY = sX) (hgbase : g ≫ sZ = sY)
     (r s : ℕ)
     (hr : topologicalKrullDim X = topologicalKrullDim Y + (r : WithBot ℕ∞))
     (hs : topologicalKrullDim Y = topologicalKrullDim Z + (s : WithBot ℕ∞))
     (j : ℤ) (hcast : j + (s : ℤ) + (r : ℤ) = j + ((r + s : ℕ) : ℤ))
     (c : CycleGroup (fieldChowSituation k) sZ j) :
-    letI : LocallyOfFiniteType f := locallyOfFiniteType_of_isVariety_comp k sX sY f hfbase
-    letI : LocallyOfFiniteType g := locallyOfFiniteType_of_isVariety_comp k sY sZ g hgbase
+    letI : LocallyOfFiniteType f := AlgebraicGeometry.locallyOfFiniteType_of_isVariety_comp k sX sY f hfbase
+    letI : LocallyOfFiniteType g := AlgebraicGeometry.locallyOfFiniteType_of_isVariety_comp k sY sZ g hgbase
     Flat (f ≫ g) ∧
       (hcast ▸ flatPullback (fieldChowSituation k) sX sY f hfbase r
-            (relativeDimension_of_flat_of_isVariety k sX sY f hfbase r hr) (j + (s : ℤ))
+            (AlgebraicGeometry.relativeDimension_of_flat_of_isVariety k sX sY f hfbase r hr) (j + (s : ℤ))
             (flatPullback (fieldChowSituation k) sY sZ g hgbase s
-              (relativeDimension_of_flat_of_isVariety k sY sZ g hgbase s hs) j c) :
+              (AlgebraicGeometry.relativeDimension_of_flat_of_isVariety k sY sZ g hgbase s hs) j c) :
           CycleGroup (fieldChowSituation k) sX (j + ((r + s : ℕ) : ℤ))) =
         flatPullback (fieldChowSituation k) sX sZ (f ≫ g)
           (by rw [Category.assoc, hgbase, hfbase]) (r + s)
-          (relativeDimension_comp_of_flat_of_isVariety k sX sY sZ f g hfbase hgbase r s hr hs)
+          (AlgebraicGeometry.relativeDimension_comp_of_flat_of_isVariety k sX sY sZ f g hfbase hgbase r s hr hs)
           j c := by
-  let : LocallyOfFiniteType f := locallyOfFiniteType_of_isVariety_comp k sX sY f hfbase
-  let : LocallyOfFiniteType g := locallyOfFiniteType_of_isVariety_comp k sY sZ g hgbase
+  let : LocallyOfFiniteType f := AlgebraicGeometry.locallyOfFiniteType_of_isVariety_comp k sX sY f hfbase
+  let : LocallyOfFiniteType g := AlgebraicGeometry.locallyOfFiniteType_of_isVariety_comp k sY sZ g hgbase
   exact ⟨inferInstance,
     flatPullback_comp_of_isVariety k sX sY sZ f g hfbase hgbase r s hr hs j hcast c⟩
 

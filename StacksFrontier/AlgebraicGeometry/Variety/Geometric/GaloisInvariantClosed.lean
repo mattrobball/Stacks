@@ -51,37 +51,39 @@ to the Galois action on `A ⊗[k] K`.
 
 @[expose] public section
 
+namespace Stacks
 open CategoryTheory Limits
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
 /-- The self-map of `X ×_{Spec k} Spec K` induced by a `k`-automorphism of `K`. -/
 public noncomputable def galoisBaseChangeMap
     (k K : Type u) [Field k] [Field K] [Algebra k K]
-    (X : Scheme.{u}) (f : X ⟶ Spec (.of k)) (σ : K ≃ₐ[k] K) :
-    pullback f (Spec.map (CommRingCat.ofHom (algebraMap k K))) ⟶
-      pullback f (Spec.map (CommRingCat.ofHom (algebraMap k K))) :=
-  pullback.map f (Spec.map (CommRingCat.ofHom (algebraMap k K)))
-    f (Spec.map (CommRingCat.ofHom (algebraMap k K))) (𝟙 X)
-    (Spec.map (CommRingCat.ofHom σ.toRingEquiv.toRingHom)) (𝟙 _)
+    (X : AlgebraicGeometry.Scheme.{u}) (f : X ⟶ AlgebraicGeometry.Spec (.of k)) (σ : K ≃ₐ[k] K) :
+    pullback f (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k K))) ⟶
+      pullback f (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k K))) :=
+  pullback.map f (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k K)))
+    f (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k K))) (𝟙 X)
+    (AlgebraicGeometry.Spec.map (CommRingCat.ofHom σ.toRingEquiv.toRingHom)) (𝟙 _)
     (by simp) (by
       have h : (CommRingCat.ofHom (algebraMap k K)) ≫
           CommRingCat.ofHom σ.toRingEquiv.toRingHom =
           CommRingCat.ofHom (algebraMap k K) := by
         ext x
         exact σ.commutes x
-      rw [Category.comp_id, ← Spec.map_comp, h])
+      rw [Category.comp_id, ← AlgebraicGeometry.Spec.map_comp, h])
 
 /-- The induced self-map of a base change leaves the projection to the original scheme
 unchanged. -/
 public theorem galoisBaseChangeMap_fst
     (k K : Type u) [Field k] [Field K] [Algebra k K]
-    (X : Scheme.{u}) (f : X ⟶ Spec (.of k)) (σ : K ≃ₐ[k] K) :
+    (X : AlgebraicGeometry.Scheme.{u}) (f : X ⟶ AlgebraicGeometry.Spec (.of k)) (σ : K ≃ₐ[k] K) :
     galoisBaseChangeMap k K X f σ ≫
-        pullback.fst f (Spec.map (CommRingCat.ofHom (algebraMap k K))) =
-      pullback.fst f (Spec.map (CommRingCat.ofHom (algebraMap k K))) := by
+        pullback.fst f (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k K))) =
+      pullback.fst f (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k K))) := by
   dsimp only [galoisBaseChangeMap, pullback.map]
   rw [pullback.lift_fst, Category.comp_id]
 
@@ -89,11 +91,11 @@ public theorem galoisBaseChangeMap_fst
 change is the spectrum of the given automorphism. -/
 public theorem galoisBaseChangeMap_snd
     (k K : Type u) [Field k] [Field K] [Algebra k K]
-    (X : Scheme.{u}) (f : X ⟶ Spec (.of k)) (σ : K ≃ₐ[k] K) :
+    (X : AlgebraicGeometry.Scheme.{u}) (f : X ⟶ AlgebraicGeometry.Spec (.of k)) (σ : K ≃ₐ[k] K) :
     galoisBaseChangeMap k K X f σ ≫
-        pullback.snd f (Spec.map (CommRingCat.ofHom (algebraMap k K))) =
-      pullback.snd f (Spec.map (CommRingCat.ofHom (algebraMap k K))) ≫
-        Spec.map (CommRingCat.ofHom σ.toRingEquiv.toRingHom) := by
+        pullback.snd f (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k K))) =
+      pullback.snd f (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k K))) ≫
+        AlgebraicGeometry.Spec.map (CommRingCat.ofHom σ.toRingEquiv.toRingHom) := by
   dsimp only [galoisBaseChangeMap, pullback.map]
   exact pullback.lift_snd _ _ _
 
@@ -105,14 +107,14 @@ open scoped TensorProduct Pointwise
 extension is integral. -/
 private theorem galoisBaseChangeProjection_isClosedMap
     (k K : Type u) [Field k] [Field K] [Algebra k K] [IsGalois k K]
-    (X : Scheme.{u}) (f : X ⟶ Spec (.of k)) :
+    (X : AlgebraicGeometry.Scheme.{u}) (f : X ⟶ AlgebraicGeometry.Spec (.of k)) :
     IsClosedMap
-      (pullback.fst f (Spec.map (CommRingCat.ofHom (algebraMap k K)))) := by
+      (pullback.fst f (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k K)))) := by
   have : Algebra.IsAlgebraic k K := Algebra.IsSeparable.isAlgebraic k K
-  have : IsIntegralHom (Spec.map (CommRingCat.ofHom (algebraMap k K))) :=
-    (IsIntegralHom.SpecMap_iff).2
+  have : AlgebraicGeometry.IsIntegralHom (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k K))) :=
+    (AlgebraicGeometry.IsIntegralHom.SpecMap_iff).2
       (algebraMap_isIntegral_iff.mpr Algebra.IsAlgebraic.isIntegral)
-  exact Scheme.Hom.isClosedMap _
+  exact AlgebraicGeometry.Scheme.Hom.isClosedMap _
 
 /-- A set stable under a group action whose orbits are the fibres of a map is the inverse image
 of its own image. -/
@@ -338,48 +340,48 @@ private theorem includeRight_comp_tensorGaloisAut
 private theorem galoisBaseChangeMap_pullbackSpecIso_fst
     (k K A : Type u) [Field k] [Field K] [CommRing A]
     [Algebra k K] [Algebra k A] (σ : K ≃ₐ[k] K) :
-    galoisBaseChangeMap k K (Spec (.of A))
-          (Spec.map (CommRingCat.ofHom (algebraMap k A))) σ ≫
-        pullback.fst (Spec.map (CommRingCat.ofHom (algebraMap k A)))
-          (Spec.map (CommRingCat.ofHom (algebraMap k K))) =
-      ((pullbackSpecIso k A K).hom ≫
-          Spec.map (CommRingCat.ofHom
+    galoisBaseChangeMap k K (AlgebraicGeometry.Spec (.of A))
+          (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k A))) σ ≫
+        pullback.fst (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k A)))
+          (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k K))) =
+      ((AlgebraicGeometry.pullbackSpecIso k A K).hom ≫
+          AlgebraicGeometry.Spec.map (CommRingCat.ofHom
             (tensorGaloisAut k K A σ).toRingEquiv.toRingHom) ≫
-          (pullbackSpecIso k A K).inv) ≫
-        pullback.fst (Spec.map (CommRingCat.ofHom (algebraMap k A)))
-          (Spec.map (CommRingCat.ofHom (algebraMap k K))) := by
-  rw [galoisBaseChangeMap_fst, Category.assoc, Category.assoc, pullbackSpecIso_inv_fst,
-    ← Spec.map_comp, includeLeft_comp_tensorGaloisAut, pullbackSpecIso_hom_fst]
+          (AlgebraicGeometry.pullbackSpecIso k A K).inv) ≫
+        pullback.fst (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k A)))
+          (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k K))) := by
+  rw [galoisBaseChangeMap_fst, Category.assoc, Category.assoc, AlgebraicGeometry.pullbackSpecIso_inv_fst,
+    ← AlgebraicGeometry.Spec.map_comp, includeLeft_comp_tensorGaloisAut, AlgebraicGeometry.pullbackSpecIso_hom_fst]
 
 /-- The two self-maps of the base change of `Spec A` agree on the second projection. -/
 private theorem galoisBaseChangeMap_pullbackSpecIso_snd
     (k K A : Type u) [Field k] [Field K] [CommRing A]
     [Algebra k K] [Algebra k A] (σ : K ≃ₐ[k] K) :
-    galoisBaseChangeMap k K (Spec (.of A))
-          (Spec.map (CommRingCat.ofHom (algebraMap k A))) σ ≫
-        pullback.snd (Spec.map (CommRingCat.ofHom (algebraMap k A)))
-          (Spec.map (CommRingCat.ofHom (algebraMap k K))) =
-      ((pullbackSpecIso k A K).hom ≫
-          Spec.map (CommRingCat.ofHom
+    galoisBaseChangeMap k K (AlgebraicGeometry.Spec (.of A))
+          (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k A))) σ ≫
+        pullback.snd (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k A)))
+          (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k K))) =
+      ((AlgebraicGeometry.pullbackSpecIso k A K).hom ≫
+          AlgebraicGeometry.Spec.map (CommRingCat.ofHom
             (tensorGaloisAut k K A σ).toRingEquiv.toRingHom) ≫
-          (pullbackSpecIso k A K).inv) ≫
-        pullback.snd (Spec.map (CommRingCat.ofHom (algebraMap k A)))
-          (Spec.map (CommRingCat.ofHom (algebraMap k K))) := by
-  rw [galoisBaseChangeMap_snd, Category.assoc, Category.assoc, pullbackSpecIso_inv_snd,
-    ← Spec.map_comp, includeRight_comp_tensorGaloisAut, Spec.map_comp, ← Category.assoc,
-    pullbackSpecIso_hom_snd]
+          (AlgebraicGeometry.pullbackSpecIso k A K).inv) ≫
+        pullback.snd (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k A)))
+          (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k K))) := by
+  rw [galoisBaseChangeMap_snd, Category.assoc, Category.assoc, AlgebraicGeometry.pullbackSpecIso_inv_snd,
+    ← AlgebraicGeometry.Spec.map_comp, includeRight_comp_tensorGaloisAut, AlgebraicGeometry.Spec.map_comp, ← Category.assoc,
+    AlgebraicGeometry.pullbackSpecIso_hom_snd]
 
 /-- On the spectrum of a `k`-algebra, the induced self-map of the base change is the spectrum
 of the Galois action on the tensor product. -/
 public theorem galoisBaseChangeMap_pullbackSpecIso
     (k K A : Type u) [Field k] [Field K] [CommRing A]
     [Algebra k K] [Algebra k A] (σ : K ≃ₐ[k] K) :
-    galoisBaseChangeMap k K (Spec (.of A))
-        (Spec.map (CommRingCat.ofHom (algebraMap k A))) σ =
-      (pullbackSpecIso k A K).hom ≫
-        Spec.map (CommRingCat.ofHom
+    galoisBaseChangeMap k K (AlgebraicGeometry.Spec (.of A))
+        (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k A))) σ =
+      (AlgebraicGeometry.pullbackSpecIso k A K).hom ≫
+        AlgebraicGeometry.Spec.map (CommRingCat.ofHom
           (tensorGaloisAut k K A σ).toRingEquiv.toRingHom) ≫
-        (pullbackSpecIso k A K).inv :=
+        (AlgebraicGeometry.pullbackSpecIso k A K).inv :=
   pullback.hom_ext (galoisBaseChangeMap_pullbackSpecIso_fst k K A σ)
     (galoisBaseChangeMap_pullbackSpecIso_snd k K A σ)
 
@@ -388,24 +390,24 @@ of the Galois group. -/
 private theorem galoisBaseChangeMap_Spec_fiber_orbit
     (k K R : Type u) [Field k] [Field K] [CommRing R] [Algebra k K] [Algebra k R]
     [IsGalois k K]
-    (y z : (pullback (Spec.map (CommRingCat.ofHom (algebraMap k R)))
-      (Spec.map (CommRingCat.ofHom (algebraMap k K))) : Scheme))
-    (hyz : pullback.fst (Spec.map (CommRingCat.ofHom (algebraMap k R)))
-        (Spec.map (CommRingCat.ofHom (algebraMap k K))) y =
-      pullback.fst (Spec.map (CommRingCat.ofHom (algebraMap k R)))
-        (Spec.map (CommRingCat.ofHom (algebraMap k K))) z) :
-    ∃ σ : K ≃ₐ[k] K, galoisBaseChangeMap k K (Spec (.of R))
-      (Spec.map (CommRingCat.ofHom (algebraMap k R))) σ y = z := by
-  let e := pullbackSpecIso k R K
+    (y z : (pullback (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k R)))
+      (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k K))) : AlgebraicGeometry.Scheme))
+    (hyz : pullback.fst (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k R)))
+        (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k K))) y =
+      pullback.fst (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k R)))
+        (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k K))) z) :
+    ∃ σ : K ≃ₐ[k] K, galoisBaseChangeMap k K (AlgebraicGeometry.Spec (.of R))
+      (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k R))) σ y = z := by
+  let e := AlgebraicGeometry.pullbackSpecIso k R K
   let p : PrimeSpectrum (R ⊗[k] K) := e.hom.base y
   let p' : PrimeSpectrum (R ⊗[k] K) := e.hom.base z
   have hfirst (w) : PrimeSpectrum.comap (Algebra.TensorProduct.includeLeftRingHom
       (R := k) (A := R) (B := K)) (e.hom.base w) =
-      pullback.fst (Spec.map (CommRingCat.ofHom (algebraMap k R)))
-        (Spec.map (CommRingCat.ofHom (algebraMap k K))) w := by
-    change ((e.hom ≫ Spec.map (CommRingCat.ofHom
+      pullback.fst (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k R)))
+        (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k K))) w := by
+    change ((e.hom ≫ AlgebraicGeometry.Spec.map (CommRingCat.ofHom
       (Algebra.TensorProduct.includeLeftRingHom (R := k) (A := R) (B := K)))).base w) = _
-    rw [pullbackSpecIso_hom_fst k R K]
+    rw [AlgebraicGeometry.pullbackSpecIso_hom_fst k R K]
   have hpq : p.asIdeal.under R = p'.asIdeal.under R := by
     change (PrimeSpectrum.comap (Algebra.TensorProduct.includeLeftRingHom (R := k)
       (A := R) (B := K)) p).asIdeal =
@@ -432,14 +434,14 @@ private theorem galoisBaseChangeMap_Spec_fiber_orbit
 morphism over `Spec k`. -/
 private theorem pullbackMap_comp_galoisBaseChangeMap
     (k K : Type u) [Field k] [Field K] [Algebra k K]
-    {X Y : Scheme.{u}} (f : X ⟶ Spec (.of k)) (f' : Y ⟶ Spec (.of k)) (i : Y ⟶ X)
+    {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ AlgebraicGeometry.Spec (.of k)) (f' : Y ⟶ AlgebraicGeometry.Spec (.of k)) (i : Y ⟶ X)
     (h : f' = i ≫ f) (σ : K ≃ₐ[k] K) :
-    pullback.map f' (Spec.map (CommRingCat.ofHom (algebraMap k K))) f
-        (Spec.map (CommRingCat.ofHom (algebraMap k K))) i (𝟙 _) (𝟙 _)
+    pullback.map f' (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k K))) f
+        (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k K))) i (𝟙 _) (𝟙 _)
         (by rw [Category.comp_id, h]) (by simp) ≫ galoisBaseChangeMap k K X f σ =
       galoisBaseChangeMap k K Y f' σ ≫
-        pullback.map f' (Spec.map (CommRingCat.ofHom (algebraMap k K))) f
-          (Spec.map (CommRingCat.ofHom (algebraMap k K))) i (𝟙 _) (𝟙 _)
+        pullback.map f' (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k K))) f
+          (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k K))) i (𝟙 _) (𝟙 _)
           (by rw [Category.comp_id, h]) (by simp) := by
   apply pullback.hom_ext
   · rw [Category.assoc, galoisBaseChangeMap_fst, Category.assoc]
@@ -454,29 +456,29 @@ private theorem pullbackMap_comp_galoisBaseChangeMap
 /-- Two points of the base change with the same image are in one orbit of the Galois group. -/
 private theorem galoisBaseChangeMap_fiber_orbit
     (k K : Type u) [Field k] [Field K] [Algebra k K] [IsGalois k K]
-    (X : Scheme.{u}) (f : X ⟶ Spec (.of k))
-    (y z : (pullback f (Spec.map (CommRingCat.ofHom (algebraMap k K))) : Scheme))
-    (hyz : pullback.fst f (Spec.map (CommRingCat.ofHom (algebraMap k K))) y =
-      pullback.fst f (Spec.map (CommRingCat.ofHom (algebraMap k K))) z) :
+    (X : AlgebraicGeometry.Scheme.{u}) (f : X ⟶ AlgebraicGeometry.Spec (.of k))
+    (y z : (pullback f (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k K))) : AlgebraicGeometry.Scheme))
+    (hyz : pullback.fst f (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k K))) y =
+      pullback.fst f (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k K))) z) :
     ∃ σ : K ≃ₐ[k] K,
       galoisBaseChangeMap k K X f σ y = z := by
-  let x := pullback.fst f (Spec.map (CommRingCat.ofHom (algebraMap k K))) y
-  obtain ⟨R, i, hi, a, ha⟩ := Scheme.exists_Spec_apply_eq x
-  let φ : CommRingCat.of k ⟶ CommRingCat.of R := Spec.preimage (i ≫ f)
-  have hφ : Spec.map φ = i ≫ f := Spec.map_preimage _
+  let x := pullback.fst f (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k K))) y
+  obtain ⟨R, i, hi, a, ha⟩ := AlgebraicGeometry.Scheme.exists_Spec_apply_eq x
+  let φ : CommRingCat.of k ⟶ CommRingCat.of R := AlgebraicGeometry.Spec.preimage (i ≫ f)
+  have hφ : AlgebraicGeometry.Spec.map φ = i ≫ f := AlgebraicGeometry.Spec.map_preimage _
   let : Algebra k R := φ.hom.toAlgebra
-  have hbase : Spec.map (CommRingCat.ofHom (algebraMap k R)) = i ≫ f := by
+  have hbase : AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k R)) = i ≫ f := by
     rw [show CommRingCat.ofHom (algebraMap k R) = φ from rfl, hφ]
-  let g := Spec.map (CommRingCat.ofHom (algebraMap k K))
+  let g := AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k K))
   let q := pullback.fst f g
-  let qR := pullback.fst (Spec.map (CommRingCat.ofHom (algebraMap k R))) g
-  let m : pullback (Spec.map (CommRingCat.ofHom (algebraMap k R))) g ⟶ pullback f g :=
-    pullback.map (Spec.map (CommRingCat.ofHom (algebraMap k R))) g f g i (𝟙 _) (𝟙 _)
+  let qR := pullback.fst (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k R))) g
+  let m : pullback (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k R))) g ⟶ pullback f g :=
+    pullback.map (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k R))) g f g i (𝟙 _) (𝟙 _)
       (by rw [Category.comp_id, hbase]) (by simp)
   have hmap : Set.range m.base = q ⁻¹' Set.range i := by
-    change Set.range (pullback.map (Spec.map (CommRingCat.ofHom (algebraMap k R))) g f g
+    change Set.range (pullback.map (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k R))) g f g
       i (𝟙 _) (𝟙 _) _ _) = _
-    rw [Scheme.Pullback.range_map]
+    rw [AlgebraicGeometry.Scheme.Pullback.range_map]
     simp [q, g]
   have hlift (w) (hw : q w = q y) : w ∈ Set.range m.base := by
     rw [hmap, Set.mem_preimage, hw]
@@ -487,7 +489,7 @@ private theorem galoisBaseChangeMap_fiber_orbit
     dsimp [m, q, qR, pullback.map]
     rw [pullback.lift_fst]
   have hfst (w) : i.base (qR w) = q (m.base w) := by
-    have hh := congrArg (fun h : Scheme.Hom _ _ => h.base w) hmFst
+    have hh := congrArg (fun h : AlgebraicGeometry.Scheme.Hom _ _ => h.base w) hmFst
     change q (m w) = i (qR w) at hh
     exact hh.symm
   have hqR : qR yR = qR zR := by
@@ -495,12 +497,12 @@ private theorem galoisBaseChangeMap_fiber_orbit
     rw [hfst, hfst, hyR, hzR, hyz]
   obtain ⟨τ, hpoint⟩ := galoisBaseChangeMap_Spec_fiber_orbit k K R yR zR hqR
   have hcomm : m ≫ galoisBaseChangeMap k K X f τ =
-      galoisBaseChangeMap k K (Spec (.of R)) (Spec.map (CommRingCat.ofHom
+      galoisBaseChangeMap k K (AlgebraicGeometry.Spec (.of R)) (AlgebraicGeometry.Spec.map (CommRingCat.ofHom
         (algebraMap k R))) τ ≫ m :=
     pullbackMap_comp_galoisBaseChangeMap k K f _ i hbase τ
   refine ⟨τ, ?_⟩
   rw [← hyR, ← hzR, ← hpoint]
-  simpa [Scheme.Hom.comp_apply] using congrArg (fun h : Scheme.Hom _ _ => h.base yR) hcomm
+  simpa [AlgebraicGeometry.Scheme.Hom.comp_apply] using congrArg (fun h : AlgebraicGeometry.Scheme.Hom _ _ => h.base yR) hcomm
 
 end GaloisHelpers
 
@@ -509,16 +511,17 @@ Galois field extension descends if it is invariant under the Galois group. -/
 @[stacks 038B]
 public theorem exists_closed_subset_with_preimage_eq_of_galois_invariant
     (k K : Type u) [Field k] [Field K] [Algebra k K] [IsGalois k K]
-    (X : Scheme.{u}) (f : X ⟶ Spec (.of k))
-    (Tbar : Set (pullback f (Spec.map (CommRingCat.ofHom (algebraMap k K))) : Scheme))
+    (X : AlgebraicGeometry.Scheme.{u}) (f : X ⟶ AlgebraicGeometry.Spec (.of k))
+    (Tbar : Set (pullback f (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k K))) : AlgebraicGeometry.Scheme))
     (hTbar : IsClosed Tbar)
     (hstable : ∀ σ : K ≃ₐ[k] K,
       (galoisBaseChangeMap k K X f σ) ⁻¹' Tbar = Tbar) :
     ∃ T : Set X, IsClosed T ∧
-      (pullback.fst f (Spec.map (CommRingCat.ofHom (algebraMap k K)))) ⁻¹' T = Tbar := by
-  let q := pullback.fst f (Spec.map (CommRingCat.ofHom (algebraMap k K)))
+      (pullback.fst f (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k K)))) ⁻¹' T = Tbar := by
+  let q := pullback.fst f (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k K)))
   refine ⟨q '' Tbar, (galoisBaseChangeProjection_isClosedMap k K X f) _ hTbar, ?_⟩
   exact preimage_image_eq_of_fiber_orbits q (fun σ y => galoisBaseChangeMap k K X f σ y) Tbar
     hstable (galoisBaseChangeMap_fiber_orbit k K X f)
 
 end AlgebraicGeometry
+end Stacks

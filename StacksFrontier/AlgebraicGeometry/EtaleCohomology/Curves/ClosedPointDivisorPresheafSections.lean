@@ -124,7 +124,7 @@ coproduct -/
 
 section Section
 
-variable {X : Scheme.{u}} [IsIntegral X] (U : X.Etale) [IsIntegral U.left]
+variable {X : Scheme.{u}} [AlgebraicGeometry.IsIntegral X] (U : X.Etale) [AlgebraicGeometry.IsIntegral U.left]
   [IsLocallyNoetherian U.left] [NoetherianSpace U.left]
 
 /-- **The second map of the fundamental exact sequence of Stacks 03RI over an irreducible étale

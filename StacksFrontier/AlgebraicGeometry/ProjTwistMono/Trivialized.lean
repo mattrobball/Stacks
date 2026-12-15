@@ -230,8 +230,8 @@ theorem isIso_of_epi_of_trivializations {M N : X.Modules} (f : M ⟶ N) (hepi : 
 /-- **An epimorphism between invertible sheaves of modules on a scheme is an isomorphism.** -/
 @[sga "3 VIII 4.7" "partial"]
 theorem isIso_of_epi_of_isInvertible {M N : X.Modules} (f : M ⟶ N) (hepi : Epi f)
-    [SheafOfModules.IsInvertible X.presheaf X.ringCatSheaf.property M]
-    [SheafOfModules.IsInvertible X.presheaf X.ringCatSheaf.property N] :
+    [Stacks.SheafOfModules.IsInvertible X.presheaf X.ringCatSheaf.property M]
+    [Stacks.SheafOfModules.IsInvertible X.presheaf X.ringCatSheaf.property N] :
     IsIso f := by
   obtain ⟨VM, hVM, tM⟩ :=
     Stacks.SheafRankOne.exists_cover_trivialization_of_isInvertible

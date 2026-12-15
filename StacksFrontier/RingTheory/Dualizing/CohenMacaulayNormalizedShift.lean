@@ -62,9 +62,10 @@ here.
 * [Stacks Project, Tag 0B4R](https://stacks.math.columbia.edu/tag/0B4R)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 attribute [local instance] HasDerivedCategory.standard
 
@@ -141,7 +142,7 @@ theorem subsingleton_ext_residueField_single_of_ne_localRingDimension
     (hA : IsCohenMacaulayLocalRing A) (ω : ModuleCat.{u} A) (n : ℤ)
     (hn : IsDualizingComplex ((DerivedCategory.singleFunctor (ModuleCat.{u} A) n).obj ω))
     {i : ℤ} (hi : i ≠ (localRingDimension A : ℤ)) :
-    Subsingleton (DerivedCategory.Ext (residueFieldSingle.{u, 0} A)
+    Subsingleton (CategoryTheory.DerivedCategory.Ext (residueFieldSingle.{u, 0} A)
       ((DerivedCategory.singleFunctor (ModuleCat.{u} A) 0).obj ω) i) := by
   refine subsingleton_ext_residueField_of_normalizingShift
     ((DerivedCategory.singleFunctor (ModuleCat.{u} A) 0).obj ω)
@@ -153,3 +154,4 @@ theorem subsingleton_ext_residueField_single_of_ne_localRingDimension
 end Dualizing
 
 end
+end Stacks

@@ -53,19 +53,21 @@ Faithfulness enters only in the last statement, `prop_of_retractClosure_map_obj`
 * [Stacks project, Tag 0FX2](https://stacks.math.columbia.edu/tag/0FX2)
 -/
 
+namespace Stacks
 @[expose] public section
 
 universe v' u' v u
 
 namespace CategoryTheory.ObjectProperty
+open scoped _root_.CategoryTheory _root_.CategoryTheory.ObjectProperty
 
-open Category Limits Pretriangulated ZeroObject
+open _root_.CategoryTheory.Category _root_.CategoryTheory.Limits _root_.CategoryTheory.Pretriangulated ZeroObject
 
 /-! ### Closure properties of a retract closure -/
 
 section RetractClosure
 
-variable {C : Type u} [Category.{v} C] (P : ObjectProperty C)
+variable {C : Type u} [CategoryTheory.Category.{v} C] (P : CategoryTheory.ObjectProperty C)
 
 /-- The retract closure of a property containing a zero object contains one. -/
 instance retractClosure.instContainsZero [P.ContainsZero] : P.retractClosure.ContainsZero where
@@ -73,7 +75,7 @@ instance retractClosure.instContainsZero [P.ContainsZero] : P.retractClosure.Con
     obtain ⟨Z, hZ, hP⟩ := P.exists_prop_of_containsZero
     exact ⟨Z, hZ, P.le_retractClosure _ hP⟩
 
-variable {A : Type*} [AddMonoid A] [HasShift C A]
+variable {A : Type*} [AddMonoid A] [CategoryTheory.HasShift C A]
 
 /-- The retract closure of a property stable under the shift by `a` is stable under it: the
 shift functor carries a retract to a retract. -/
@@ -81,7 +83,7 @@ instance retractClosure.instIsStableUnderShiftBy (a : A) [P.IsStableUnderShiftBy
     P.retractClosure.IsStableUnderShiftBy a where
   le_shift := by
     rintro X ⟨Y, hY, ⟨r⟩⟩
-    exact ⟨Y⟦a⟧, P.le_shift a _ hY, ⟨r.map (shiftFunctor C a)⟩⟩
+    exact ⟨Y⟦a⟧, P.le_shift a _ hY, ⟨r.map (CategoryTheory.shiftFunctor C a)⟩⟩
 
 variable (A) in
 /-- The retract closure of a shift-stable property is shift-stable. -/
@@ -94,11 +96,11 @@ end RetractClosure
 
 section Map
 
-variable {C : Type u} [Category.{v} C] [HasZeroObject C] [HasShift C ℤ] [Preadditive C]
-  [∀ n : ℤ, (shiftFunctor C n).Additive] [Pretriangulated C]
-  {D : Type u'} [Category.{v'} D] [HasZeroObject D] [HasShift D ℤ] [Preadditive D]
-  [∀ n : ℤ, (shiftFunctor D n).Additive] [Pretriangulated D]
-  (P : ObjectProperty C) (F : C ⥤ D)
+variable {C : Type u} [CategoryTheory.Category.{v} C] [HasZeroObject C] [CategoryTheory.HasShift C ℤ] [CategoryTheory.Preadditive C]
+  [∀ n : ℤ, (CategoryTheory.shiftFunctor C n).Additive] [CategoryTheory.Pretriangulated C]
+  {D : Type u'} [CategoryTheory.Category.{v'} D] [HasZeroObject D] [CategoryTheory.HasShift D ℤ] [CategoryTheory.Preadditive D]
+  [∀ n : ℤ, (CategoryTheory.shiftFunctor D n).Additive] [CategoryTheory.Pretriangulated D]
+  (P : CategoryTheory.ObjectProperty C) (F : C ⥤ D)
 
 /-- The image of a shift-stable property under a functor commuting with the shift is
 shift-stable. -/
@@ -107,7 +109,7 @@ instance map.instIsStableUnderShiftBy (a : ℤ) [P.IsStableUnderShiftBy a] [F.Co
   le_shift := by
     rintro Y ⟨X, hX, ⟨e⟩⟩
     exact ⟨X⟦a⟧, P.le_shift a _ hX,
-      ⟨((F.commShiftIso a).app X).trans ((shiftFunctor D a).mapIso e)⟩⟩
+      ⟨((F.commShiftIso a).app X).trans ((CategoryTheory.shiftFunctor D a).mapIso e)⟩⟩
 
 /-- The image of a shift-stable property under a functor commuting with the shift is
 shift-stable. -/
@@ -123,7 +125,7 @@ the cone of `g` satisfies `P`, and `F` carries the triangle of `g` to a distingu
 triangles identifies the middle terms. -/
 lemma isTriangulatedClosed₂_map [P.IsClosedUnderIsomorphisms] [P.IsTriangulatedClosed₂]
     [F.Full] [F.CommShift ℤ] [F.IsTriangulated] : (P.map F).IsTriangulatedClosed₂ := by
-  refine IsTriangulatedClosed₂.mk' fun T hT h₁ h₃ ↦ ?_
+  refine CategoryTheory.ObjectProperty.IsTriangulatedClosed₂.mk' fun T hT h₁ h₃ ↦ ?_
   obtain ⟨X₁, hX₁, ⟨e₁⟩⟩ := h₁
   obtain ⟨X₃, hX₃, ⟨e₃⟩⟩ := h₃
   obtain ⟨g, hg⟩ := F.map_surjective
@@ -140,7 +142,7 @@ lemma isTriangulatedClosed₂_map [P.IsClosedUnderIsomorphisms] [P.IsTriangulate
   obtain ⟨β, hβ₁, hβ₂⟩ := complete_distinguished_triangle_morphism₂
     (Triangle.mk (F.map a) (F.map b) (F.map g ≫ (F.commShiftIso (1 : ℤ)).hom.app X₁)) T
     hFT' hT e₁.hom e₃.hom hcomm
-  have hβ : IsIso β :=
+  have hβ : CategoryTheory.IsIso β :=
     isIso₂_of_isIso₁₃
       (T := Triangle.mk (F.map a) (F.map b) (F.map g ≫ (F.commShiftIso (1 : ℤ)).hom.app X₁))
       (T' := T)
@@ -150,8 +152,8 @@ lemma isTriangulatedClosed₂_map [P.IsClosedUnderIsomorphisms] [P.IsTriangulate
         comm₁ := hβ₁
         comm₂ := hβ₂
         comm₃ := hcomm }
-      hFT' hT (inferInstanceAs (IsIso e₁.hom)) (inferInstanceAs (IsIso e₃.hom))
-  exact ⟨X₂, hX₂, ⟨asIso β⟩⟩
+      hFT' hT (inferInstanceAs (CategoryTheory.IsIso e₁.hom)) (inferInstanceAs (CategoryTheory.IsIso e₃.hom))
+  exact ⟨X₂, hX₂, ⟨CategoryTheory.asIso β⟩⟩
 
 /-- **The retract closure of the image of a thick subcategory is a triangulated subcategory.**
 Closure under extensions is [Stacks, Tag 0FX2]: an extension of a retract of an object of
@@ -162,31 +164,31 @@ lemma isTriangulated_retractClosure_map [P.IsClosedUnderIsomorphisms] [P.IsTrian
     (P.map F).retractClosure.IsTriangulated := by
   have := isTriangulatedClosed₂_map P F
   have : (P.map F).retractClosure.IsTriangulatedClosed₂ := by
-    refine IsTriangulatedClosed₂.mk' fun T hT h₁ h₃ ↦ ?_
-    have hep : extensionProduct (P.map F).retractClosure (P.map F).retractClosure T.obj₂ :=
+    refine CategoryTheory.ObjectProperty.IsTriangulatedClosed₂.mk' fun T hT h₁ h₃ ↦ ?_
+    have hep : CategoryTheory.ObjectProperty.extensionProduct (P.map F).retractClosure (P.map F).retractClosure T.obj₂ :=
       ⟨T.obj₁, T.obj₃, T.mor₁, T.mor₂, T.mor₃, hT, h₁, h₃⟩
-    refine monotone_retractClosure
-      (extensionProduct_le_of_isTriangulatedClosed₂ le_rfl le_rfl) _
-      (extensionProduct_retractClosure_retractClosure_le (P.map F) (P.map F) _ hep)
+    refine CategoryTheory.ObjectProperty.monotone_retractClosure
+      (CategoryTheory.ObjectProperty.extensionProduct_le_of_isTriangulatedClosed₂ le_rfl le_rfl) _
+      (CategoryTheory.ObjectProperty.extensionProduct_retractClosure_retractClosure_le (P.map F) (P.map F) _ hep)
   exact ⟨⟩
 
-omit [HasZeroObject C] [HasShift C ℤ] [Preadditive C] [∀ n : ℤ, (shiftFunctor C n).Additive]
-  [Pretriangulated C] [HasZeroObject D] [HasShift D ℤ] [Preadditive D]
-  [∀ n : ℤ, (shiftFunctor D n).Additive] [Pretriangulated D] in
+omit [HasZeroObject C] [CategoryTheory.HasShift C ℤ] [CategoryTheory.Preadditive C] [∀ n : ℤ, (CategoryTheory.shiftFunctor C n).Additive]
+  [CategoryTheory.Pretriangulated C] [HasZeroObject D] [CategoryTheory.HasShift D ℤ] [CategoryTheory.Preadditive D]
+  [∀ n : ℤ, (CategoryTheory.shiftFunctor D n).Additive] [CategoryTheory.Pretriangulated D] in
 /-- **An object lies in `P` as soon as its image lies in the thick closure of the image of `P`.**
 The image is a retract of some `F X'` with `P X'`, and full faithfulness turns that retract in
 `D` into a retract in `C`. -/
 lemma prop_of_retractClosure_map_obj [P.IsStableUnderRetracts] [F.Full] [F.Faithful] {X : C}
     (hX : (P.map F).retractClosure (F.obj X)) : P X := by
   obtain ⟨Y, ⟨X', hX', ⟨e⟩⟩, ⟨r⟩⟩ := hX
-  have r' : Retract (F.obj X) (F.obj X') := r.trans (Retract.ofIso e.symm)
+  have r' : CategoryTheory.Retract (F.obj X) (F.obj X') := r.trans (CategoryTheory.Retract.ofIso e.symm)
   refine P.prop_of_retract ⟨F.preimage r'.i, F.preimage r'.r, ?_⟩ hX'
   refine F.map_injective ?_
   rw [F.map_comp, F.map_preimage, F.map_preimage, r'.retract, F.map_id]
 
-omit [HasZeroObject C] [HasShift C ℤ] [Preadditive C] [∀ n : ℤ, (shiftFunctor C n).Additive]
-  [Pretriangulated C] [HasZeroObject D] [HasShift D ℤ] [Preadditive D]
-  [∀ n : ℤ, (shiftFunctor D n).Additive] [Pretriangulated D] in
+omit [HasZeroObject C] [CategoryTheory.HasShift C ℤ] [CategoryTheory.Preadditive C] [∀ n : ℤ, (CategoryTheory.shiftFunctor C n).Additive]
+  [CategoryTheory.Pretriangulated C] [HasZeroObject D] [CategoryTheory.HasShift D ℤ] [CategoryTheory.Preadditive D]
+  [∀ n : ℤ, (CategoryTheory.shiftFunctor D n).Additive] [CategoryTheory.Pretriangulated D] in
 /-- **The thick closure of the image of a thick subcategory meets the image of `F` in the image
 of `P`.** The two directions are `prop_of_retractClosure_map_obj` and the fact that the image of
 `P` is contained in its own retract closure. -/
@@ -200,3 +202,4 @@ end Map
 end CategoryTheory.ObjectProperty
 
 end
+end Stacks

@@ -122,12 +122,12 @@ theorem isIso_properDerivedImageComparison_of_rightAcyclic
         (((S.qcSite.inclusion ⋙ locallyQuasiCompactHausdorffToTop).map f) : X.obj → Y.obj))
     (hac : ∀ J : Sheaf (Opens.grothendieckTopology X.obj) AddCommGrpCat.{max (u + 1) v},
       Injective J →
-        ((Over.pullback f).sheafPushforwardContinuous AddCommGrpCat.{max (u + 1) v}
-            (S.zariskiTopology.over Y) (S.zariskiTopology.over X)).rightAcyclic
-          ((S.abelianComparisonInverseImage.{u, w, max (u + 1) v} X).obj J)) :
+        (CategoryTheory.Functor.rightAcyclic ((Over.pullback f).sheafPushforwardContinuous AddCommGrpCat.{max (u + 1) v}
+            (S.zariskiTopology.over Y) (S.zariskiTopology.over X))
+          ((S.abelianComparisonInverseImage.{u, w, max (u + 1) v} X).obj J))) :
     IsIso (properDerivedImageComparison.{u, w, v} S f) :=
   isIso_properDerivedImageComparison_of_properMap.{u, w, v} S f hf fun K =>
-    Functor.isIso_rightDerivedFunctorPlusUnit_app_of_rightAcyclic _ _
+    CategoryTheory.Functor.isIso_rightDerivedFunctorPlusUnit_app_of_rightAcyclic _ _
       fun n => hac _ (K.obj.as.X n).property
 
 /-- **Stacks 0DCU, the derived clause, with its remaining input in cohomological form.** For a
@@ -143,13 +143,13 @@ theorem isIso_properDerivedImageComparison_of_isZero_rightDerivedPlus
       IsProperMap
         (((S.qcSite.inclusion ⋙ locallyQuasiCompactHausdorffToTop).map f) : X.obj → Y.obj))
     (hac : ∀ J : Sheaf (Opens.grothendieckTopology X.obj) AddCommGrpCat.{max (u + 1) v},
-      Injective J → ∀ i > 0, IsZero ((((Over.pullback f).sheafPushforwardContinuous
+      Injective J → ∀ i > 0, IsZero (((CategoryTheory.Functor.rightDerivedPlus ((Over.pullback f).sheafPushforwardContinuous
           AddCommGrpCat.{max (u + 1) v} (S.zariskiTopology.over Y)
-          (S.zariskiTopology.over X)).rightDerivedPlus i).obj
+          (S.zariskiTopology.over X)) i)).obj
         ((S.abelianComparisonInverseImage.{u, w, max (u + 1) v} X).obj J))) :
     IsIso (properDerivedImageComparison.{u, w, v} S f) :=
   isIso_properDerivedImageComparison_of_rightAcyclic.{u, w, v} S f hf fun J hJ =>
-    ((Functor.rightAcyclic_iff_isIso_and_isZero_rightDerivedPlus _ _).2
+    ((CategoryTheory.Functor.rightAcyclic_iff_isIso_and_isZero_rightDerivedPlus _ _).2
       (preservesFiniteLimits_zariskiSlicePushforward.{u, w, v} S f)).2 (hac J hJ)
 
 end Derived

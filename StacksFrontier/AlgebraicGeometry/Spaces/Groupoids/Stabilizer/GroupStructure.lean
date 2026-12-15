@@ -40,14 +40,16 @@ All names are in the namespace `AlgebraicGeometry.GroupoidInAlgebraicSpaces`.
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 open CartesianMonoidalCategory MonoidalCategory MonObj
 
 universe u
 
 namespace AlgebraicGeometry.GroupoidInAlgebraicSpaces
+open scoped _root_.AlgebraicGeometry
 
-variable {C : BigFppfSite.{u}} {S : Scheme.{u}} {hS : C.Contains S}
+variable {C : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : C.Contains S}
   {B : AlgebraicSpaces C S hS}
 
 /-- The unit of the stabilizer: the identity arrow at each point of the object space. -/
@@ -370,3 +372,4 @@ noncomputable def stabilizerGroup (G : GroupoidInAlgebraicSpaces C S hS B) :
   ⟨⟨stabilizer G⟩, (stabilizerOverBase G).property⟩
 
 end AlgebraicGeometry.GroupoidInAlgebraicSpaces
+end Stacks

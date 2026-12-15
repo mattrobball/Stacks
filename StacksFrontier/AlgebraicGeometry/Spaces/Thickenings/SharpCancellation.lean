@@ -32,6 +32,7 @@ needs, so that each exists exactly once.
 * [Stacks Project, Tag 03G8](https://stacks.math.columbia.edu/tag/03G8), the structure map.
 -/
 
+namespace Stacks
 @[expose] public section
 
 open CategoryTheory
@@ -67,3 +68,4 @@ theorem ringSheafHom_comp_app_apply {Cc : Type uu} [Category.{vv} Cc]
 end AlgebraicGeometry.Space
 
 end
+end Stacks

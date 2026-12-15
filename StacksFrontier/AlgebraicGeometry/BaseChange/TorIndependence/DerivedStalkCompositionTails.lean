@@ -82,8 +82,8 @@ the isomorphism across it in term mode.
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits
-open AlgebraicGeometry RingedSpaceModuleAdjunction
-open CochainComplex.DerivedExtensionScalars
+open AlgebraicGeometry _root_.Stacks.RingedSpaceModuleAdjunction
+open _root_.Stacks.CochainComplex.DerivedExtensionScalars
 
 universe u
 
@@ -101,7 +101,7 @@ produced from `ModuleCat.restrictScalarsComp'` by uniqueness of left adjoints is
 
 Proved by substituting the equation, after which both sides are the mate of one and the same
 isomorphism of restriction-of-scalars functors. -/
-theorem leftAdjointCompIso_restrictScalarsComp'
+theorem _root_.Stacks.StacksDraft.DerivedExtensionScalarsComp.leftAdjointCompIso_restrictScalarsComp'
     (a : R →+* S) (b : S →+* T) (φ : R →+* T) (h : φ = b.comp a) :
     Adjunction.leftAdjointCompIso (ModuleCat.extendRestrictScalarsAdj.{u, u, u} a)
         (ModuleCat.extendRestrictScalarsAdj.{u, u, u} b)
@@ -119,10 +119,10 @@ derived extension of scalars along a homomorphism `φ` merely *equal* to `b ∘ 
 germ map of a composite presents itself.
 
 Proved by substituting the equation, after which the two `eqToHom`s are identities. -/
-theorem derivedExtensionScalarsCompIso_eqToIso_comp_comparison
+theorem _root_.Stacks.StacksDraft.DerivedExtensionScalarsComp.derivedExtensionScalarsCompIso_eqToIso_comp_comparison
     (a : R →+* S) (b : S →+* T) (φ : R →+* T) (h : φ = b.comp a)
     (C : CochainComplex (ModuleCat.{u} R) ℤ) :
-    (derivedExtensionScalarsCompIso a b ≪≫
+    (Stacks.StacksDraft.DerivedExtensionScalarsComp.derivedExtensionScalarsCompIso a b ≪≫
           eqToIso (congrArg
             (fun ψ => (totalDerivedExtensionScalars.{u, u, u} ψ).functor) h.symm)).hom.app
           (DerivedCategory.Q.obj C) ≫
@@ -131,12 +131,12 @@ theorem derivedExtensionScalarsCompIso_eqToIso_comp_comparison
           ((totalDerivedExtensionScalars.{u, u, u} a).comparison.app C) ≫
         (totalDerivedExtensionScalars.{u, u, u} b).comparison.app
           (((ModuleCat.extendScalars a).mapHomologicalComplex (ComplexShape.up ℤ)).obj C) ≫
-        (extensionScalarsComplexCompIso a b).hom.app C ≫
+        (Stacks.StacksDraft.DerivedExtensionScalarsComp.extensionScalarsComplexCompIso a b).hom.app C ≫
         eqToHom (congrArg (fun ψ => (extensionOfScalarsComplex.{u, u, u} ψ).obj C) h.symm) := by
   subst h
   simp only [eqToIso_refl, Iso.trans_refl, eqToHom_refl, extensionOfScalarsComplexGeneral,
     Category.comp_id]
-  exact derivedExtensionScalarsCompIso_hom_app_comp_comparison a b C
+  exact Stacks.StacksDraft.DerivedExtensionScalarsComp.derivedExtensionScalarsCompIso_hom_app_comp_comparison a b C
 
 /-- **The transported composition isomorphism, read backwards against the untransported one.**
 At an object `C` of the derived category of `R`-modules, the transport of
@@ -146,13 +146,13 @@ untransported isomorphism, is the transport alone.
 A chase that meets the transported merge on one side and — because that is what the characterizing
 equation produces — the untransported one on the other cancels the two with this and keeps only
 the transport.  Proved by substituting the equation, after which both sides are identities. -/
-theorem compIso_eqToIso_inv_app_comp_compIso_hom_app
+theorem _root_.Stacks.StacksDraft.DerivedExtensionScalarsComp.compIso_eqToIso_inv_app_comp_compIso_hom_app
     (a : R →+* S) (b : S →+* T) (φ : R →+* T) (h : φ = b.comp a)
     (C : DerivedCategory (ModuleCat.{u} R)) :
-    (derivedExtensionScalarsCompIso a b ≪≫
+    (Stacks.StacksDraft.DerivedExtensionScalarsComp.derivedExtensionScalarsCompIso a b ≪≫
             eqToIso (congrArg
               (fun ψ => (totalDerivedExtensionScalars.{u, u, u} ψ).functor) h.symm)).inv.app C ≫
-        (derivedExtensionScalarsCompIso a b).hom.app C =
+        (Stacks.StacksDraft.DerivedExtensionScalarsComp.derivedExtensionScalarsCompIso a b).hom.app C =
       eqToHom (congrArg
         (fun ψ => (totalDerivedExtensionScalars.{u, u, u} ψ).functor.obj C) h) := by
   subst h
@@ -254,20 +254,20 @@ the two-step stalk computation by the single tail that the one-step computation 
 carries.  It is
 `StacksDraft.DerivedExtensionScalarsComp.derivedExtensionScalarsCompIso_eqToIso_comp_comparison`
 at the two germ maps and `Stacks.ModuleSkyscraper.stalkMap_hom_comp`. -/
-theorem derivedStalkExtensionCompIso_hom_app_comp_comparison
+theorem _root_.Stacks.AlgebraicGeometry.derivedStalkExtensionCompIso_hom_app_comp_comparison
     (C : CochainComplex (ModuleCat.{u} (ToType (Z.presheaf.stalk (g (f x))))) ℤ) :
-    (derivedStalkExtensionCompIso f g x).hom.app (DerivedCategory.Q.obj C) ≫
+    (Stacks.AlgebraicGeometry.derivedStalkExtensionCompIso f g x).hom.app (DerivedCategory.Q.obj C) ≫
         (totalDerivedExtensionScalars.{u, u, u} ((f ≫ g).stalkMap x).hom).comparison.app C =
       (totalDerivedExtensionScalars.{u, u, u} (f.stalkMap x).hom).functor.map
           ((totalDerivedExtensionScalars.{u, u, u} (g.stalkMap (f x)).hom).comparison.app C) ≫
         (totalDerivedExtensionScalars.{u, u, u} (f.stalkMap x).hom).comparison.app
           (((ModuleCat.extendScalars (g.stalkMap (f x)).hom).mapHomologicalComplex
             (ComplexShape.up ℤ)).obj C) ≫
-        (StacksDraft.DerivedExtensionScalarsComp.extensionScalarsComplexCompIso
+        (Stacks.StacksDraft.DerivedExtensionScalarsComp.extensionScalarsComplexCompIso
           (g.stalkMap (f x)).hom (f.stalkMap x).hom).hom.app C ≫
         eqToHom (congrArg (fun ψ => (extensionOfScalarsComplex.{u, u, u} ψ).obj C)
           (Stacks.ModuleSkyscraper.stalkMap_hom_comp f g x).symm) :=
-  StacksDraft.DerivedExtensionScalarsComp.derivedExtensionScalarsCompIso_eqToIso_comp_comparison
+  Stacks.StacksDraft.DerivedExtensionScalarsComp.derivedExtensionScalarsCompIso_eqToIso_comp_comparison
     _ _ _ (Stacks.ModuleSkyscraper.stalkMap_hom_comp f g x) C
 
 /-- **The transported merge, read backwards against the untransported one.**  At an object `C` of
@@ -283,14 +283,14 @@ consumer converts between the two spellings of the germ map of a composite.
 
 This is `StacksDraft.DerivedExtensionScalarsComp.compIso_eqToIso_inv_app_comp_compIso_hom_app` at
 the two germ maps and `Stacks.ModuleSkyscraper.stalkMap_hom_comp`. -/
-theorem derivedStalkExtensionCompIso_inv_app_comp_compIso_hom_app
+theorem _root_.Stacks.AlgebraicGeometry.derivedStalkExtensionCompIso_inv_app_comp_compIso_hom_app
     (C : DerivedCategory (ModuleCat.{u} (ToType (Z.presheaf.stalk (g (f x)))))) :
-    (derivedStalkExtensionCompIso f g x).inv.app C ≫
-        (StacksDraft.DerivedExtensionScalarsComp.derivedExtensionScalarsCompIso
+    (Stacks.AlgebraicGeometry.derivedStalkExtensionCompIso f g x).inv.app C ≫
+        (Stacks.StacksDraft.DerivedExtensionScalarsComp.derivedExtensionScalarsCompIso
           (g.stalkMap (f x)).hom (f.stalkMap x).hom).hom.app C =
       eqToHom (congrArg (fun φ => (totalDerivedExtensionScalars.{u, u, u} φ).functor.obj C)
         (Stacks.ModuleSkyscraper.stalkMap_hom_comp f g x)) :=
-  StacksDraft.DerivedExtensionScalarsComp.compIso_eqToIso_inv_app_comp_compIso_hom_app
+  Stacks.StacksDraft.DerivedExtensionScalarsComp.compIso_eqToIso_inv_app_comp_compIso_hom_app
     _ _ _ (Stacks.ModuleSkyscraper.stalkMap_hom_comp f g x) C
 
 /-- **The untransported merge, read as the transported one.**
@@ -303,15 +303,15 @@ transported one on the other needs.  Stated here, in the module that owns the tr
 the target of the transported merge is spelled at `(f ≫ g).stalkMap x` and that is not
 interchangeable with the germ map at `g (f x)` at the transparency `rw` type-checks its motives
 at: a consumer that moved the inverse itself would be rewriting an ill-typed motive. -/
-theorem derivedExtensionScalarsCompIso_hom_app_eq
+theorem _root_.Stacks.AlgebraicGeometry.derivedExtensionScalarsCompIso_hom_app_eq
     (C : DerivedCategory (ModuleCat.{u} (ToType (Z.presheaf.stalk (g (f x)))))) :
-    (StacksDraft.DerivedExtensionScalarsComp.derivedExtensionScalarsCompIso
+    (Stacks.StacksDraft.DerivedExtensionScalarsComp.derivedExtensionScalarsCompIso
           (g.stalkMap (f x)).hom (f.stalkMap x).hom).hom.app C =
-      (derivedStalkExtensionCompIso f g x).hom.app C ≫
+      (Stacks.AlgebraicGeometry.derivedStalkExtensionCompIso f g x).hom.app C ≫
         eqToHom (congrArg (fun φ => (totalDerivedExtensionScalars.{u, u, u} φ).functor.obj C)
           (Stacks.ModuleSkyscraper.stalkMap_hom_comp f g x)) :=
-  (CategoryTheory.Iso.inv_comp_eq ((derivedStalkExtensionCompIso f g x).app C)).1
-    (derivedStalkExtensionCompIso_inv_app_comp_compIso_hom_app f g x C)
+  (CategoryTheory.Iso.inv_comp_eq ((Stacks.AlgebraicGeometry.derivedStalkExtensionCompIso f g x).app C)).1
+    (Stacks.AlgebraicGeometry.derivedStalkExtensionCompIso_inv_app_comp_compIso_hom_app f g x C)
 
 end AlgebraicGeometry
 

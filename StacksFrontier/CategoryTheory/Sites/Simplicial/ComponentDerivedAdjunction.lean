@@ -43,9 +43,10 @@ The lower shriek is written out rather than named through the reducible abbrevia
 * [Stacks Project, Tag 0D9G](https://stacks.math.columbia.edu/tag/0D9G)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Functor
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.Functor
 
 universe u v
 
@@ -72,3 +73,4 @@ noncomputable def componentLowerShriekDerivedAdjunction :
 end CategoryTheory.SimplicialSiteSituation
 
 end
+end Stacks

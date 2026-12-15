@@ -155,7 +155,7 @@ through the zero scheme and the restriction vanishes by Stacks 02OR (2); the con
 `Stacks.Chow.pullbackGlobalSections_subschemeι_ne_zero`. -/
 theorem pullbackGlobalSections_subschemeι_ne_zero_iff {X : Scheme.{u}} (L : X.Modules)
     [AlgebraicGeometry.SheafOfModules.IsInvertible X.sheaf.obj X.ringCatSheaf.property L]
-    (s : Γ(L, ⊤)) (T : X.IdealSheafData) (hT : IsIntegral T.subscheme) :
+    (s : Γ(L, ⊤)) (T : X.IdealSheafData) (hT : AlgebraicGeometry.IsIntegral T.subscheme) :
     AlgebraicGeometry.pullbackGlobalSections T.subschemeι L s ≠ 0 ↔
       ¬ Divisors.zeroScheme X L s ≤ T := by
   refine ⟨fun hne hle ↦ hne ?_, fun h ↦ pullbackGlobalSections_subschemeι_ne_zero L s T hT h⟩
@@ -192,7 +192,7 @@ theorem pullbackZeroScheme_le_integralComponentAt_iff {X X' : Scheme.{u}} (f : X
 value.** The first is defined as the second, the two coefficient specifications being the same
 statement; the rank-one hypothesis the second carries is a proposition and so does not enter. -/
 theorem divisorOfMeromorphicSectionCycle_eq_meromorphicDivisorCycle (C : ChowSituation.{u})
-    {V : Scheme.{u}} (q : V ⟶ C.S) [LocallyOfFiniteType q] [IsIntegral V] (n : ℤ)
+    {V : Scheme.{u}} (q : V ⟶ C.S) [LocallyOfFiniteType q] [AlgebraicGeometry.IsIntegral V] (n : ℤ)
     (hn : schemeDeltaDimension C q = (n : EInt)) (N : V.Modules)
     [AlgebraicGeometry.SheafOfModules.IsInvertible V.sheaf.obj V.ringCatSheaf.property N]
     (σ : AlgebraicGeometry.MeromorphicSection V.sheaf N)
@@ -206,8 +206,8 @@ theorem divisorOfMeromorphicSectionCycle_eq_meromorphicDivisorCycle (C : ChowSit
 /-- **The germ at the generic point of a pulled-back global section is the pullback of its germ.**
 Along a dominant morphism of integral schemes the generic point lies over the generic point, and
 the pullback of a stalk element carries germs of sections to germs of their pullbacks. -/
-theorem germ_genericPoint_pullbackGlobalSections {V V' : Scheme.{u}} [IsIntegral V]
-    [IsIntegral V'] (ρ : V' ⟶ V) [IsDominant ρ] (N : V.Modules) (b : Γ(N, ⊤)) :
+theorem germ_genericPoint_pullbackGlobalSections {V V' : Scheme.{u}} [AlgebraicGeometry.IsIntegral V]
+    [AlgebraicGeometry.IsIntegral V'] (ρ : V' ⟶ V) [IsDominant ρ] (N : V.Modules) (b : Γ(N, ⊤)) :
     ((Scheme.Modules.pullback ρ).obj N).presheaf.germ ⊤ (genericPoint V') trivial
         (AlgebraicGeometry.pullbackGlobalSections ρ N b) =
       genericStalkPullback ρ N (N.presheaf.germ ⊤ (genericPoint V) trivial b) := by
@@ -218,7 +218,7 @@ theorem germ_genericPoint_pullbackGlobalSections {V V' : Scheme.{u}} [IsIntegral
 cycle of the zero scheme of a nonzero global section of an invertible module is the divisor cycle
 of the germ of that section at the generic point. -/
 theorem cycleAssociatedToZeroScheme_eq_meromorphicDivisorCycle (C : ChowSituation.{u})
-    {V : Scheme.{u}} (q : V ⟶ C.S) [LocallyOfFiniteType q] [IsIntegral V] (n : ℤ)
+    {V : Scheme.{u}} (q : V ⟶ C.S) [LocallyOfFiniteType q] [AlgebraicGeometry.IsIntegral V] (n : ℤ)
     (hn : schemeDeltaDimension C q = (n : EInt)) (N : V.Modules)
     [AlgebraicGeometry.SheafOfModules.IsInvertible V.sheaf.obj V.ringCatSheaf.property N]
     (b : Γ(N, ⊤)) (hb : b ≠ 0) (hN : ∀ x : V, IsTrivializedNear N x) :
@@ -246,13 +246,13 @@ Both cycles are divisor cycles by Stacks 02SK, and the identity is the first dis
 of Stacks 02ST. -/
 theorem properPushforward_cycleAssociatedToZeroScheme (C : ChowSituation.{u})
     {V V' : Scheme.{u}} (q : V ⟶ C.S) [LocallyOfFiniteType q] (q' : V' ⟶ C.S)
-    [LocallyOfFiniteType q'] [IsIntegral V] [IsIntegral V'] {n : ℤ}
+    [LocallyOfFiniteType q'] [AlgebraicGeometry.IsIntegral V] [AlgebraicGeometry.IsIntegral V'] {n : ℤ}
     (hn : schemeDeltaDimension C q = (n : EInt))
     (hn' : schemeDeltaDimension C q' = (n : EInt)) (ρ : V' ⟶ V) [IsProper ρ] [IsDominant ρ]
     (hρ : ρ ≫ q = q') (N : V.Modules)
     [AlgebraicGeometry.SheafOfModules.IsInvertible V.sheaf.obj V.ringCatSheaf.property N]
     (b : Γ(N, ⊤)) (hb : b ≠ 0) :
-    letI : Algebra V.functionField V'.functionField := (dominantFunctionFieldMap ρ).toAlgebra
+    letI : Algebra V.functionField V'.functionField := (AlgebraicGeometry.dominantFunctionFieldMap ρ).toAlgebra
     properPushforward C q' q ρ hρ (n - 1)
         (cycleAssociatedToClosedSubscheme C q'
           (Divisors.zeroScheme V' ((Scheme.Modules.pullback ρ).obj N)
@@ -261,7 +261,7 @@ theorem properPushforward_cycleAssociatedToZeroScheme (C : ChowSituation.{u})
         cycleAssociatedToClosedSubscheme C q (Divisors.zeroScheme V N b).subschemeι (n - 1) := by
   have _ : IsLocallyNoetherian V := LocallyOfFiniteType.isLocallyNoetherian q
   have _ : IsLocallyNoetherian V' := LocallyOfFiniteType.isLocallyNoetherian q'
-  let _ : Algebra V.functionField V'.functionField := (dominantFunctionFieldMap ρ).toAlgebra
+  let _ : Algebra V.functionField V'.functionField := (AlgebraicGeometry.dominantFunctionFieldMap ρ).toAlgebra
   have _ := Stacks.Divisors.isInvertible_presheaf N
   have hN : ∀ x : V, IsTrivializedNear N x := isTrivializedNear_of_isInvertible N
   have hN' : ∀ x : V', IsTrivializedNear ((Scheme.Modules.pullback ρ).obj N) x :=
@@ -304,15 +304,15 @@ Both intersections are formed inside the component rather than inside the zero s
 restricted sections, and the identity becomes
 `Stacks.Chow.properPushforward_cycleAssociatedToZeroScheme` along `ρ`. -/
 theorem properPushforward_cycleAssociatedToClosedSubscheme_comap_zeroScheme {n : ℤ}
-    (W : X.IdealSheafData) (hW : IsIntegral W.subscheme) (W' : X'.IdealSheafData)
-    (hW' : IsIntegral W'.subscheme)
+    (W : X.IdealSheafData) (hW : AlgebraicGeometry.IsIntegral W.subscheme) (W' : X'.IdealSheafData)
+    (hW' : AlgebraicGeometry.IsIntegral W'.subscheme)
     (hnW : schemeDeltaDimension C (W.subschemeι ≫ p) = (n : EInt))
     (hnW' : schemeDeltaDimension C (W'.subschemeι ≫ p') = (n : EInt))
     (ρ : W'.subscheme ⟶ W.subscheme) [IsProper ρ] [IsDominant ρ]
     (hρ : ρ ≫ W.subschemeι = W'.subschemeι ≫ f)
     (hnotle : ¬ Divisors.zeroScheme X L s ≤ W) :
     letI : Algebra W.subscheme.functionField W'.subscheme.functionField :=
-      (dominantFunctionFieldMap ρ).toAlgebra
+      (AlgebraicGeometry.dominantFunctionFieldMap ρ).toAlgebra
     properPushforward C p' p f hf (n - 1)
         (cycleAssociatedToClosedSubscheme C p'
           ((W'.comap (pullbackZeroScheme f L s).subschemeι).subschemeι ≫
@@ -321,10 +321,10 @@ theorem properPushforward_cycleAssociatedToClosedSubscheme_comap_zeroScheme {n :
         cycleAssociatedToClosedSubscheme C p
           ((W.comap (Divisors.zeroScheme X L s).subschemeι).subschemeι ≫
             (Divisors.zeroScheme X L s).subschemeι) (n - 1) := by
-  have _ : IsIntegral W.subscheme := hW
-  have _ : IsIntegral W'.subscheme := hW'
+  have _ : AlgebraicGeometry.IsIntegral W.subscheme := hW
+  have _ : AlgebraicGeometry.IsIntegral W'.subscheme := hW'
   let _ : Algebra W.subscheme.functionField W'.subscheme.functionField :=
-    (dominantFunctionFieldMap ρ).toAlgebra
+    (AlgebraicGeometry.dominantFunctionFieldMap ρ).toAlgebra
   have hρq : ρ ≫ (W.subschemeι ≫ p) = W'.subschemeι ≫ p' := by
     rw [← Category.assoc, hρ, Category.assoc, hf]
   have ht : AlgebraicGeometry.pullbackGlobalSections W.subschemeι L s ≠ 0 :=
@@ -406,7 +406,7 @@ theorem properPushforward_zeroSchemePullbackMap_cycleAssociatedToClosedSubscheme
     rw [schemeDeltaDimension_integralComponentAt, hx', hnn]
   let _ : Algebra (integralComponentAt (f.base x')).subscheme.functionField
       (integralComponentAt x').subscheme.functionField :=
-    (dominantFunctionFieldMap (integralComponentMap f x')).toAlgebra
+    (AlgebraicGeometry.dominantFunctionFieldMap (integralComponentMap f x')).toAlgebra
   have hwt : pushforwardWeight C p' p f x' =
       (Module.finrank (integralComponentAt (f.base x')).subscheme.functionField
         (integralComponentAt x').subscheme.functionField : ℤ) :=

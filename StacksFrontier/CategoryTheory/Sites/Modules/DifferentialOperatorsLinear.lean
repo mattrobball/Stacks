@@ -32,6 +32,7 @@ local sections and compatible with restriction, so it is a morphism of the sheav
 
 @[expose] public section
 
+namespace Stacks
 open CategoryTheory Opposite
 
 namespace DiffOp
@@ -118,3 +119,4 @@ lemma GlobalOp.restrictScalarsHom_app_apply (X : Cᵒᵖ) (s : F.val.obj X) :
 end
 
 end DiffOp
+end Stacks

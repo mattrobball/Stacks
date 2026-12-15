@@ -31,6 +31,7 @@ unit of the adjunction between associated modules and sections is invertible, th
 module functor being fully faithful.
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.isClosedUnderCokernels_quasicoherentSheaves'
 attribute [local instance]
   AlgebraicGeometry.Space.isClosedUnderKernels_quasicoherentSheaves_schemeUniverse'
@@ -44,19 +45,20 @@ attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsL
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance 10000] HasDerivedCategory.standard
 
 attribute [local instance] hasProductsOfShape_nat_modules_ringUniverse
   enoughInjectives_modules_ringUniverse isGrothendieckAbelian_modules_ringUniverse
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S) (U : BigFppfOver B S hS)
-  [IsAffine ((BigFppfOver.toScheme B S hS).obj U)]
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S) (U : BigFppfOver B S hS)
+  [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj U)]
 
 /-- The unit of the adjunction between associated modules and sections is invertible. -/
 theorem isIso_representedAffineAssociatedAdjunction_unit :
@@ -82,7 +84,7 @@ def representedAffineDerivedSectionsHomologyIso
   (asIso ((representedAffineAssociatedAdjunction B S hS U).unit.app
       ((DerivedCategory.homologyFunctor _ i).obj M))) ≪≫
     (representedAffineSections B S hS U).mapIso
-      (((representedAffineAssociated B S hS U).mapDerivedCategoryHomologyIso i).app M).symm ≪≫
+      (((CategoryTheory.Functor.mapDerivedCategoryHomologyIso (representedAffineAssociated B S hS U) i)).app M).symm ≪≫
     (representedAffineSections B S hS U).mapIso ((DerivedCategory.homologyFunctor _ i).mapIso c)
 
 /-- The sections functor, restricted to quasi-coherent modules, is the inverse of the equivalence
@@ -100,7 +102,7 @@ def representedAffineAssocInverseIso :
 quasi-coherent modules to a surjection. -/
 theorem epi_representedAffineSections_map
     {M N : Modules.{u, u} B S hS (yoneda.obj U) (isAlgebraicSpace_yoneda B S hS U)}
-    (g : M ⟶ N) [Epi g] (hM : M.IsQuasicoherentOnSite) (hN : N.IsQuasicoherentOnSite) :
+    (g : M ⟶ N) [Epi g] (hM : (SheafOfModules.IsQuasicoherentOnSite M)) (hN : (SheafOfModules.IsQuasicoherentOnSite N)) :
     Epi ((representedAffineSections B S hS U).map g) := by
   let P := SheafOfModules.isQuasicoherentOnSite.{u + 1, u, u, u}
     ((Stacks.SheafOfModules.Tensor.ringSheaf (smallEtaleRingedSite B S hS (yoneda.obj U)
@@ -117,12 +119,12 @@ theorem epi_representedAffineSections_map
   exact @epi_comp _ _ _ _ _ _ (IsIso.epi_of_iso _) _
     (@epi_comp _ _ _ _ _ _ h₁ _ (IsIso.epi_of_iso _))
 
-omit [IsAffine ((BigFppfOver.toScheme B S hS).obj U)] in
+omit [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj U)] in
 /-- Generators of the sections of a quasi-coherent module `N` over a final affine chart `T` give an
 epimorphism from a finite free module onto `N`. -/
 theorem epi_freeHomEquiv_symm_of_span_eq_top
     (N : Modules.{u, u} B S hS (yoneda.obj U) (isAlgebraicSpace_yoneda B S hS U))
-    (hN : N.IsQuasicoherentOnSite) (T : SmallEtale B S hS (yoneda.obj U)) (hT : IsTerminal T)
+    (hN : (SheafOfModules.IsQuasicoherentOnSite N)) (T : SmallEtale B S hS (yoneda.obj U)) (hT : IsTerminal T)
     (hTa : IsAffineChart B S hS (yoneda.obj U) T) {k : ℕ} (g : Fin k → N.val.obj (op T))
     (hg : Submodule.span (chartRing B S hS (yoneda.obj U) (isAlgebraicSpace_yoneda B S hS U) T)
       (Set.range g) = ⊤) :
@@ -167,7 +169,7 @@ sections functor is exact on quasi-coherent modules, and the sections of the fin
 are `R^n`. -/
 theorem moduleFinite_representedAffineSections
     (N : Modules.{u, u} B S hS (yoneda.obj U) (isAlgebraicSpace_yoneda B S hS U))
-    (hN : N.IsQuasicoherentOnSite) (T : SmallEtale B S hS (yoneda.obj U)) (hT : IsTerminal T)
+    (hN : (SheafOfModules.IsQuasicoherentOnSite N)) (T : SmallEtale B S hS (yoneda.obj U)) (hT : IsTerminal T)
     (hTa : IsAffineChart B S hS (yoneda.obj U) T)
     (hfin : Module.Finite (chartRing B S hS (yoneda.obj U) (isAlgebraicSpace_yoneda B S hS U) T)
       (N.val.obj (op T))) :
@@ -200,3 +202,4 @@ theorem moduleFinite_representedAffineSections
 end AlgebraicGeometry.Space
 
 end
+end Stacks

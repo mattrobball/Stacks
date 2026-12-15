@@ -39,6 +39,7 @@ notion defined here.
 
 @[expose] public section
 
+namespace Stacks
 open CategoryTheory CategoryTheory.Limits
 
 universe u v w
@@ -76,3 +77,4 @@ public instance {C : Type u} [Category.{v, u} C] (F : C ⥤ Type w) [IsGaloisCat
     PreservesFiniteColimits F := IsGaloisCategory.exact.2
 
 end CategoryTheory
+end Stacks

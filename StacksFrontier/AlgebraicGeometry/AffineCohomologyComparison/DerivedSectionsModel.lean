@@ -134,7 +134,7 @@ open CategoryTheory CategoryTheory.Limits AlgebraicGeometry Opposite Topological
 open Stacks.Cohomology.AffineBase
 open Stacks.Cohomology.DerivedAdjunctionOnRingedSpaces
 open Stacks.Cohomology.DerivedSectionsLeray
-open RingedSpaceModuleAdjunction
+open _root_.Stacks.RingedSpaceModuleAdjunction
 
 namespace Stacks.Cohomology.AffineComparison
 
@@ -179,11 +179,11 @@ theorem cohomologyIsoPushforward_hom_eq_lerayComparison :
                   (ModuleCat.{u} ((structureSheafRing S.toSheafedSpace).obj.obj (op ⊤)))
                   (n : ℤ)).map
                 ((derivedSectionsOverOpen S.toSheafedSpace ⊤).map
-                  ((modulePushforward f.toLRSHom.toShHom).singleCollapse
+                  ((CategoryTheory.Functor.singleCollapse (modulePushforward f.toLRSHom.toShHom)
                     (derivedPushforward f.toLRSHom.toShHom)
                     (derivedPushforwardUnit f.toLRSHom.toShHom)
                     (exists_quasiIso_isKInjective X.toSheafedSpace) F
-                    (rightAcyclic_pushforward_of_isAffineHom f F))) ≫
+                    (rightAcyclic_pushforward_of_isAffineHom f F)))) ≫
               (Stacks.DerivedFunctor.singleCompDerivedCompHomologyIsoRightDerived
                   (sectionsOverOpen S.toSheafedSpace ⊤)
                   (derivedSectionsOverOpen S.toSheafedSpace ⊤)
@@ -261,11 +261,11 @@ theorem cohomologyIsoPushforward_inv_eq_lerayComparison
       (derivedPushforward f.toLRSHom.toShHom).obj
         ((DerivedCategory.singleFunctor
           (SheafOfModules.{u} (structureSheafRing X.toSheafedSpace)) 0).obj F)}
-    (hc : c ≫ (modulePushforward f.toLRSHom.toShHom).singleCollapse
+    (hc : c ≫ (CategoryTheory.Functor.singleCollapse (modulePushforward f.toLRSHom.toShHom)
         (derivedPushforward f.toLRSHom.toShHom)
         (derivedPushforwardUnit f.toLRSHom.toShHom)
         (exists_quasiIso_isKInjective X.toSheafedSpace) F
-        (rightAcyclic_pushforward_of_isAffineHom f F) = 𝟙 _)
+        (rightAcyclic_pushforward_of_isAffineHom f F)) = 𝟙 _)
     {lInv : (DerivedCategory.homologyFunctor
           (ModuleCat.{u} ((structureSheafRing S.toSheafedSpace).obj.obj (op ⊤))) (n : ℤ)).obj
         ((derivedSectionsOverOpen S.toSheafedSpace ⊤).obj
@@ -308,9 +308,9 @@ theorem cohomologyIsoPushforward_inv_eq_lerayComparison
       (derivedPreimageSectionsUnit f.toLRSHom.toShHom ⊤)
       (exists_quasiIso_isKInjective X.toSheafedSpace) n).app F)
     hl
-    (map_comp_cancel (DerivedCategory.homologyFunctor
+    (CategoryTheory.map_comp_cancel (DerivedCategory.homologyFunctor
         (ModuleCat.{u} ((structureSheafRing S.toSheafedSpace).obj.obj (op ⊤))) (n : ℤ))
-      (map_comp_cancel (derivedSectionsOverOpen S.toSheafedSpace ⊤) hc))
+      (CategoryTheory.map_comp_cancel (derivedSectionsOverOpen S.toSheafedSpace ⊤) hc))
     ((Stacks.DerivedFunctor.singleCompDerivedCompHomologyIsoRightDerived
       (sectionsOverOpen S.toSheafedSpace ⊤) (derivedSectionsOverOpen S.toSheafedSpace ⊤)
       (derivedSectionsOverOpenUnit S.toSheafedSpace ⊤)

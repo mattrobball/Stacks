@@ -53,6 +53,7 @@ submodule-level rewriting at the bundled type does not fire at all.
 * [Stacks Project, Tag 09K3](https://stacks.math.columbia.edu/tag/09K3)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
 open CategoryTheory
@@ -217,3 +218,4 @@ theorem dualMap_exact {K L M : LeftModule A} (i : K ⟶ L) (p : L ⟶ M)
 end DifferentialGraded.LeftModule
 
 end
+end Stacks

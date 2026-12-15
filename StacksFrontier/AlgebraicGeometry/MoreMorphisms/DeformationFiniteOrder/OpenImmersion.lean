@@ -66,7 +66,7 @@ theorem isPullback_pullbackMap_self {X X' Y Y' : Scheme.{u}} {i : X ⟶ X'} {f :
       pullback.fst f f ≫ i := pullback.lift_fst _ _ _
   have hmsnd : pullback.map f f f' f' i i j e e ≫ pullback.snd f' f' =
       pullback.snd f f ≫ i := pullback.lift_snd _ _ _
-  refine IsPullback.of_isLimit (PullbackCone.IsLimit.mk (W := pullback f f)
+  refine IsPullback.of_isLimit (PullbackCone.IsLimit.mk (W := Limits.pullback f f)
     (f := pullback.fst f' f' ≫ f') (g := j)
     (fst := pullback.map f f f' f' i i j e e) (snd := pullback.fst f f ≫ f)
     ?_ ?_ ?_ ?_ ?_)
@@ -96,9 +96,9 @@ theorem isOpenImmersion_iff (D : CartesianFiniteOrderDeformationDiagram.{u}) :
     IsOpenImmersion D.f ↔ IsOpenImmersion D.f' := by
   refine ⟨fun _ ↦ ?_, property_of_baseChange @IsOpenImmersion.{u} D⟩
   have : Etale D.f' := D.etale_iff.1 inferInstance
-  have : UniversallyInjective D.f' := (universallyInjective_left_iff_right D.iX_thickening
+  have : AlgebraicGeometry.UniversallyInjective D.f' := (universallyInjective_left_iff_right D.iX_thickening
     D.iY_thickening (Arrow.homMk D.f D.f' D.f_thickening_comm)).1
-      (inferInstance : UniversallyInjective D.f)
+      (inferInstance : AlgebraicGeometry.UniversallyInjective D.f)
   infer_instance
 
 /-- Being an isomorphism is invariant under a cartesian finite-order deformation with flat ambient
@@ -126,8 +126,8 @@ noncomputable def diagonalDiagram (D : CartesianFiniteOrderDeformationDiagram.{u
   X' := D.X'
   iX := D.iX
   iX_thickening := D.iX_thickening
-  Y := pullback D.f D.f
-  Y' := pullback D.f' D.f'
+  Y := Limits.pullback D.f D.f
+  Y' := Limits.pullback D.f' D.f'
   iY := pullback.map D.f D.f D.f' D.f' D.iX D.iX D.iY D.f_thickening_comm D.f_thickening_comm
   iY_thickening := by
     have heq : pullback.map D.f D.f D.f' D.f' D.iX D.iX D.iY
@@ -177,7 +177,7 @@ theorem isOpenImmersion_iff (D : FlatDeformationDiagram.{u}) :
     IsOpenImmersion D.f ↔ IsOpenImmersion D.f' := by
   refine ⟨fun _ ↦ ?_, MorphismProperty.of_isPullback D.isPullback_f⟩
   have : Etale D.f' := D.etale_iff.1 inferInstance
-  have : UniversallyInjective D.f' := D.universallyInjective_iff.1 inferInstance
+  have : AlgebraicGeometry.UniversallyInjective D.f' := D.universallyInjective_iff.1 inferInstance
   infer_instance
 
 /-- Being an isomorphism is invariant under a flat deformation diagram. -/

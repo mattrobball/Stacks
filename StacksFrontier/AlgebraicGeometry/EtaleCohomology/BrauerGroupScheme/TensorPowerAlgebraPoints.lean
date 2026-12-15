@@ -66,7 +66,7 @@ and using `exact` at the scheme spelling, which unifies at default transparency.
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits MonoidalCategory AlgebraicGeometry TopologicalSpace
+open CategoryTheory CategoryTheory.Limits MonoidalCategory _root_.Stacks.CategoryTheory.MonoidalCategory AlgebraicGeometry TopologicalSpace
 open Stacks.SheafOfModules
 
 universe u
@@ -81,20 +81,20 @@ variable {C : Type*} [Category C] [MonoidalCategory C]
 with every object a variable, so that it applies at a spelling where `rw` cannot build its
 motive; see the implementation notes of
 `StacksFrontier.AlgebraicGeometry.EtaleCohomology.BrauerGroupScheme.TensorPowerAlgebraPoints`. -/
-theorem whiskerLeft_unit_eq_conj {X Y : C} (g : X ⟶ Y) :
+theorem _root_.Stacks.CategoryTheory.MonoidalCategory.whiskerLeft_unit_eq_conj {X Y : C} (g : X ⟶ Y) :
     𝟙_ C ◁ g = (λ_ X).hom ≫ g ≫ (λ_ Y).inv := by
   rw [← Category.assoc, Iso.eq_comp_inv]
   exact leftUnitor_naturality g
 
 /-- **A point tensored with the identity of the unit, read through the left unitor, is the
 point.** -/
-theorem leftUnitorInv_id_tensorHom_leftUnitor {Y : C} (g : 𝟙_ C ⟶ Y) :
+theorem _root_.Stacks.CategoryTheory.MonoidalCategory.leftUnitorInv_id_tensorHom_leftUnitor {Y : C} (g : 𝟙_ C ⟶ Y) :
     (λ_ (𝟙_ C)).inv ≫ (𝟙 (𝟙_ C) ⊗ₘ g) ≫ (λ_ Y).hom = g := by
   rw [id_tensorHom, leftUnitor_naturality, Iso.inv_hom_id_assoc]
 
 /-- `CategoryTheory.MonoidalCategory.leftUnitorInv_id_tensorHom_leftUnitor` with a further
 factor on the right. -/
-theorem leftUnitorInv_id_tensorHom_leftUnitor_comp {Y Z : C} (g : 𝟙_ C ⟶ Y) (t : Y ⟶ Z) :
+theorem _root_.Stacks.CategoryTheory.MonoidalCategory.leftUnitorInv_id_tensorHom_leftUnitor_comp {Y Z : C} (g : 𝟙_ C ⟶ Y) (t : Y ⟶ Z) :
     (λ_ (𝟙_ C)).inv ≫ (𝟙 (𝟙_ C) ⊗ₘ g) ≫ ((λ_ Y).hom ≫ t) = g ≫ t :=
   calc (λ_ (𝟙_ C)).inv ≫ (𝟙 (𝟙_ C) ⊗ₘ g) ≫ ((λ_ Y).hom ≫ t)
       = ((λ_ (𝟙_ C)).inv ≫ (𝟙 (𝟙_ C) ⊗ₘ g) ≫ (λ_ Y).hom) ≫ t := by
@@ -102,7 +102,7 @@ theorem leftUnitorInv_id_tensorHom_leftUnitor_comp {Y Z : C} (g : 𝟙_ C ⟶ Y)
     _ = g ≫ t := congrArg (fun z => z ≫ t) (leftUnitorInv_id_tensorHom_leftUnitor g)
 
 /-- **Absorbing a factor into the left half of a tensor of two points.** -/
-theorem leftUnitorInv_tensorHom_comp_tensorHom_id {A B A' Z : C} (P : 𝟙_ C ⟶ A) (q : 𝟙_ C ⟶ B)
+theorem _root_.Stacks.CategoryTheory.MonoidalCategory.leftUnitorInv_tensorHom_comp_tensorHom_id {A B A' Z : C} (P : 𝟙_ C ⟶ A) (q : 𝟙_ C ⟶ B)
     (x : A ⟶ A') (t : A' ⊗ B ⟶ Z) :
     (λ_ (𝟙_ C)).inv ≫ (P ⊗ₘ q) ≫ ((x ⊗ₘ 𝟙 B) ≫ t)
       = (λ_ (𝟙_ C)).inv ≫ ((P ≫ x) ⊗ₘ q) ≫ t := by
@@ -116,16 +116,16 @@ variable {C : Type*} [Category C] [MonoidalCategory C] [MonoidalClosed C]
 
 /-- **Conjugating a point of an internal endomorphism monoid by the isomorphism induced by an
 isomorphism `e : X ≅ Y` of objects conjugates the underlying endomorphism.** -/
-theorem curry'_comp_internalEndCongr_hom {X Y : C} (e : X ≅ Y) (f : X ⟶ X) :
-    curry' f ≫ (internalEndCongr e).hom.hom = curry' (e.inv ≫ f ≫ e.hom) :=
-  (curry'_pointMap (internalEndCongr e).hom f).symm.trans
-    (congrArg curry' (pointMap_internalEndCongr e f))
+theorem _root_.Stacks.CategoryTheory.MonoidalClosed.curry'_comp_internalEndCongr_hom {X Y : C} (e : X ≅ Y) (f : X ⟶ X) :
+    curry' f ≫ (Stacks.CategoryTheory.MonoidalClosed.internalEndCongr e).hom.hom = curry' (e.inv ≫ f ≫ e.hom) :=
+  (Stacks.CategoryTheory.MonoidalClosed.curry'_pointMap (Stacks.CategoryTheory.MonoidalClosed.internalEndCongr e).hom f).symm.trans
+    (congrArg curry' (Stacks.CategoryTheory.MonoidalClosed.pointMap_internalEndCongr e f))
 
 /-- `CategoryTheory.MonoidalClosed.curry'_comp_internalEndCongr_hom` for the inverse
 isomorphism. -/
-theorem curry'_comp_internalEndCongr_inv {X Y : C} (e : X ≅ Y) (f : Y ⟶ Y) :
-    curry' f ≫ (internalEndCongr e).inv.hom = curry' (e.hom ≫ f ≫ e.inv) :=
-  curry'_comp_internalEndCongr_hom e.symm f
+theorem _root_.Stacks.CategoryTheory.MonoidalClosed.curry'_comp_internalEndCongr_inv {X Y : C} (e : X ≅ Y) (f : Y ⟶ Y) :
+    curry' f ≫ (Stacks.CategoryTheory.MonoidalClosed.internalEndCongr e).inv.hom = curry' (e.hom ≫ f ≫ e.inv) :=
+  Stacks.CategoryTheory.MonoidalClosed.curry'_comp_internalEndCongr_hom e.symm f
 
 end CategoryTheory.MonoidalClosed
 
@@ -140,20 +140,20 @@ the transported point of `curry' f`, followed by the internal-hom comparison
 
 This is the currying rule `CategoryTheory.MonoidalClosed.curry_comp_ihomFunctorComparison`
 together with the right unitality of `F`. -/
-theorem mapPoint_curry' {X : C} (f : X ⟶ X) :
-    mapPoint F (C := MonoidalClosed.internalEnd X) (MonoidalClosed.curry' f) ≫
-        MonoidalClosed.ihomFunctorComparison F X X
+theorem _root_.Stacks.CategoryTheory.Mon.mapPoint_curry' {X : C} (f : X ⟶ X) :
+    Stacks.CategoryTheory.Mon.mapPoint F (C := Stacks.CategoryTheory.MonoidalClosed.internalEnd X) (MonoidalClosed.curry' f) ≫
+        Stacks.CategoryTheory.MonoidalClosed.ihomFunctorComparison F X X
       = MonoidalClosed.curry' (F.map f) := by
-  have h1 : F.map (MonoidalClosed.curry' f) ≫ MonoidalClosed.ihomFunctorComparison F X X
+  have h1 : F.map (MonoidalClosed.curry' f) ≫ Stacks.CategoryTheory.MonoidalClosed.ihomFunctorComparison F X X
       = MonoidalClosed.curry (Functor.LaxMonoidal.μ F X (𝟙_ C) ≫ F.map ((ρ_ X).hom ≫ f)) :=
-    MonoidalClosed.curry_comp_ihomFunctorComparison F ((ρ_ X).hom ≫ f)
+    Stacks.CategoryTheory.MonoidalClosed.curry_comp_ihomFunctorComparison F ((ρ_ X).hom ≫ f)
   have h2 : (ρ_ (F.obj X)).hom ≫ F.map f
       = (F.obj X ◁ Functor.LaxMonoidal.ε F) ≫
         (Functor.LaxMonoidal.μ F X (𝟙_ C) ≫ F.map ((ρ_ X).hom ≫ f)) := by
     rw [Functor.LaxMonoidal.right_unitality F X, Functor.map_comp]
     simp only [Category.assoc]
   change (Functor.LaxMonoidal.ε F ≫ F.map (MonoidalClosed.curry' f)) ≫
-      MonoidalClosed.ihomFunctorComparison F X X
+      Stacks.CategoryTheory.MonoidalClosed.ihomFunctorComparison F X X
     = MonoidalClosed.curry ((ρ_ (F.obj X)).hom ≫ F.map f)
   rw [Category.assoc, h1, h2, MonoidalClosed.curry_natural_left]
 
@@ -230,11 +230,11 @@ theorem natTensorPowPoint_curry' {E : ModuleSheaf S}
       (id_tensorHom _ _).trans (whiskerLeft_unit_eq_conj _)
     change (λ_ (𝟙_ (ModuleSheaf S))).inv ≫
         (𝟙 (𝟙_ (ModuleSheaf S)) ⊗ₘ MonoidalClosed.curry' (f (Fin.last 0))) ≫
-        ((λ_ ((MonoidalClosed.internalEnd E).X)).hom ≫
-          (MonoidalClosed.internalEndCongr (λ_ E).symm).hom.hom)
+        ((λ_ ((CategoryTheory.MonoidalClosed.internalEnd E).X)).hom ≫
+          (CategoryTheory.MonoidalClosed.internalEndCongr (λ_ E).symm).hom.hom)
       = MonoidalClosed.curry' (𝟙 (𝟙_ (ModuleSheaf S)) ⊗ₘ f (Fin.last 0))
     exact (leftUnitorInv_id_tensorHom_leftUnitor_comp _ _).trans
-      ((MonoidalClosed.curry'_comp_internalEndCongr_hom _ _).trans
+      ((CategoryTheory.MonoidalClosed.curry'_comp_internalEndCongr_hom _ _).trans
         (congrArg MonoidalClosed.curry' h1.symm))
   | n + 1, f => by
     have ih := natTensorPowPoint_curry' hE n (Fin.init f)
@@ -242,15 +242,15 @@ theorem natTensorPowPoint_curry' {E : ModuleSheaf S}
         (natTensorPowPoint (n + 1) (fun j => MonoidalClosed.curry' (Fin.init f j)) ⊗ₘ
           MonoidalClosed.curry' (f (Fin.last (n + 1)))) ≫
         (((natTensorPowEndAlgebraIso hE n).hom.hom ⊗ₘ
-            𝟙 ((MonoidalClosed.internalEnd E).X)) ≫
-          MonoidalClosed.tensorInternalEnd (Stacks.TensorPowers.natTensorPow E (n + 1)) E)
+            𝟙 ((CategoryTheory.MonoidalClosed.internalEnd E).X)) ≫
+          CategoryTheory.MonoidalClosed.tensorInternalEnd (Stacks.TensorPowers.natTensorPow E (n + 1)) E)
       = MonoidalClosed.curry' (natTensorPowFam (n + 1) (Fin.init f) ⊗ₘ f (Fin.last (n + 1)))
     exact (leftUnitorInv_tensorHom_comp_tensorHom_id _ _ _ _).trans
       ((congrArg (fun z => (λ_ (𝟙_ (ModuleSheaf S))).inv ≫
           (z ⊗ₘ MonoidalClosed.curry' (f (Fin.last (n + 1)))) ≫
-          MonoidalClosed.tensorInternalEnd
+          CategoryTheory.MonoidalClosed.tensorInternalEnd
             (Stacks.TensorPowers.natTensorPow E (n + 1)) E) ih).trans
-        (MonoidalClosed.curry'_tensorHom _ _).symm)
+        (CategoryTheory.MonoidalClosed.curry'_tensorHom _ _).symm)
 
 /-! ### A matrix unit of the big algebra is a tensor of matrix units of the small one -/
 
@@ -274,7 +274,7 @@ theorem natTensorPowPoint_matIncl (T : Scheme.{u}) (d n : ℕ) (c e : Fin (n + 1
     (Category.assoc _ _ _)
   exact key.trans ((congrArg MonoidalClosed.curry'
         (conj_natTensorPowFreeIso_uncurry'_matIncl T d (n + 1) c e).symm).trans
-      ((MonoidalClosed.curry'_comp_internalEndCongr_inv
+      ((CategoryTheory.MonoidalClosed.curry'_comp_internalEndCongr_inv
           (natTensorPowFreeIso T d (n + 1)) _).symm.trans
         (congrArg
           (fun z => z ≫ (endAlgebraCongr (natTensorPowFreeIso T d (n + 1))).inv.hom)

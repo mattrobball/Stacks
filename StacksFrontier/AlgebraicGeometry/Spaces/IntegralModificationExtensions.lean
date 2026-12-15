@@ -21,17 +21,19 @@ base file is unchanged: 1 declaration(s) that the base file does not have, with 
 variables, namespaces and options they are stated in.
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] pointTopology
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- A modification of an integral algebraic space is an alteration (Stacks 0ADA): source and
 target are integral, the morphism is proper, it is dominant because it is birational, and by
@@ -53,3 +55,4 @@ theorem IsIntegralModification.isAlteration {X' X : (BigFppfOver B S hS)ᵒᵖ �
 end AlgebraicGeometry.Space
 
 end
+end Stacks

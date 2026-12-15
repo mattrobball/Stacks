@@ -42,15 +42,17 @@ rearrangement of the equation is available.
 -/
 
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 universe u w
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-! ### Stacks 0DRM at a recognised fibre -/
 
@@ -68,8 +70,8 @@ theorem dimensionAtPoint_eq_relativeStackDimensionAt_of_isTwoFibreProduct
     (p : FieldValuedPoint B S hS 𝒳.val.val)
     (hp : pointClass B S hS 𝒳.val.val 𝒳.val.property p =
       pointsMap B S hS 𝒯.val.val 𝒯.val.property 𝒳.val.property f.hom.hom t)
-    {R : Bicategory.TwoCommSq f.hom (fieldValuedPointMorphism B S hS 𝒳.val p)}
-    (hR : Bicategory.IsTwoFibreProduct R)
+    {R : CategoryTheory.Bicategory.TwoCommSq f.hom (fieldValuedPointMorphism B S hS 𝒳.val p)}
+    (hR : CategoryTheory.Bicategory.IsTwoFibreProduct R)
     (hRalg : IsAlgebraicStack.{u, w} B S hS R.pt.val)
     (hRN : IsLocallyNoetherianStack.{u, w} B S hS ⟨R.pt, hRalg⟩)
     (y : points B S hS R.pt.val R.pt.property)
@@ -102,7 +104,7 @@ the composite `a ≫ b` at `κ`, by
 private noncomputable abbrev pastedFieldFibreInner {𝒜 ℬ 𝒞 : AlgebraicStacks.{u, w} B S hS}
     (a : 𝒜 ⟶ ℬ) (b : ℬ ⟶ 𝒞)
     (κ : FieldValuedPoint B S hS 𝒞.val.val) :
-    Bicategory.TwoCommSq (fieldFibreStackSquare B S hS b κ).snd a :=
+    CategoryTheory.Bicategory.TwoCommSq (fieldFibreStackSquare B S hS b κ).snd a :=
   twoFibreProductSquareAlgebraicStacks B S hS (fieldFibreStackSquare B S hS b κ).snd a
 
 /-- **The fibre of a composite, recognised one base change at a time.** Pasting the square
@@ -111,17 +113,17 @@ product of the cospan `(Spec κ ⟶ 𝒞, a ≫ b)`, whose apex is `𝒜 ×_ℬ 
 private noncomputable def isTwoFibreProduct_pastedFieldFibreStackSquare
     {𝒜 ℬ 𝒞 : AlgebraicStacks.{u, w} B S hS} (a : 𝒜 ⟶ ℬ) (b : ℬ ⟶ 𝒞)
     (κ : FieldValuedPoint B S hS 𝒞.val.val) :
-    Bicategory.IsTwoFibreProduct (Bicategory.TwoCommSq.underlying (F := Subtype.val)
+    CategoryTheory.Bicategory.IsTwoFibreProduct (CategoryTheory.Bicategory.TwoCommSq.underlying (F := Subtype.val)
       ((fieldFibreStackSquare B S hS b κ).paste (pastedFieldFibreInner B S hS a b κ))) :=
-  Bicategory.isTwoFibreProduct_underlying
+  CategoryTheory.Bicategory.isTwoFibreProduct_underlying
     (twoFibreProductSquareAlgebraicStacks B S hS
       (fieldValuedPointStackMorphism.{u, w} B S hS 𝒞 κ) (a ≫ b))
-    (Bicategory.isTwoFibreProduct_paste
+    (CategoryTheory.Bicategory.isTwoFibreProduct_paste
       (isTwoFibreProduct_twoFibreProductSquareAlgebraicStacks B S hS
         (fieldValuedPointStackMorphism.{u, w} B S hS 𝒞 κ) b)
       (isTwoFibreProduct_twoFibreProductSquareAlgebraicStacks B S hS
         (fieldFibreStackSquare B S hS b κ).snd a))
-    (CatFiberedInGroupoids.isTwoFibreProduct_twoFibreProductSquare.{u, u, u + 1, u + 1}
+    (CategoryTheory.CatFiberedInGroupoids.isTwoFibreProduct_twoFibreProductSquare.{u, u, u + 1, u + 1}
       (fieldValuedPointStackMorphism.{u, w} B S hS 𝒞 κ).hom (a ≫ b).hom)
 
 /-- **Additivity of the relative dimension of Stacks 0DRL along a composite whose first factor is
@@ -177,9 +179,9 @@ theorem relativeStackDimensionAt_comp_of_isSmooth
       relativeStackDimensionAt.{u, w} B S hS (a ≫ b) hab h𝒜 h𝒞 p :=
     dimensionAtPoint_eq_relativeStackDimensionAt_of_isTwoFibreProduct.{u, w} B S hS (a ≫ b) hab
       h𝒜 h𝒞 p κ hκab
-      (R := (Bicategory.TwoCommSq.underlying (F := Subtype.val)
+      (R := (CategoryTheory.Bicategory.TwoCommSq.underlying (F := Subtype.val)
         ((fieldFibreStackSquare B S hS b κ).paste T)).swap)
-      (Bicategory.isTwoFibreProduct_swap
+      (CategoryTheory.Bicategory.isTwoFibreProduct_swap
         (isTwoFibreProduct_pastedFieldFibreStackSquare B S hS a b κ))
       T.pt.property hTN t' ht'₂
   have htgt : dimensionAtPoint B S hS (fieldFibreStackSquare B S hS b κ).pt hℬκ q' =
@@ -195,3 +197,4 @@ end Composition
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

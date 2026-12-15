@@ -60,6 +60,7 @@ The 'if' parts of Tag 0BAA are the library's
 * [Stacks Project, Tag 0BAC](https://stacks.math.columbia.edu/tag/0BAC)
 -/
 
+namespace Stacks
 @[expose] public section
 
 open CategoryTheory
@@ -67,12 +68,13 @@ open CategoryTheory
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- An irreducible scheme, regarded as an object of the category of irreducible schemes and
 dominant rational maps. -/
 structure IrreducibleScheme where
   /-- The underlying scheme. -/
-  toScheme : Scheme.{u}
+  toScheme : AlgebraicGeometry.Scheme.{u}
   /-- The underlying scheme is irreducible. -/
   [irreducibleSpace : IrreducibleSpace toScheme]
 
@@ -100,18 +102,18 @@ lemma IrreducibleScheme.Hom.ext {X Y : IrreducibleScheme.{u}} (f g : X.Hom Y)
 composition of rational maps. -/
 noncomputable instance IrreducibleScheme.instCategory : Category IrreducibleScheme.{u} where
   Hom := IrreducibleScheme.Hom
-  id X := ⟨Scheme.RationalMap.id X.toScheme⟩
+  id X := ⟨AlgebraicGeometry.Scheme.RationalMap.id X.toScheme⟩
   comp f g := ⟨f.toRationalMap.comp g.toRationalMap⟩
-  id_comp f := IrreducibleScheme.Hom.ext _ _ (Scheme.RationalMap.id_comp f.toRationalMap)
-  comp_id f := IrreducibleScheme.Hom.ext _ _ (Scheme.RationalMap.comp_id f.toRationalMap)
+  id_comp f := IrreducibleScheme.Hom.ext _ _ (AlgebraicGeometry.Scheme.RationalMap.id_comp f.toRationalMap)
+  comp_id f := IrreducibleScheme.Hom.ext _ _ (AlgebraicGeometry.Scheme.RationalMap.comp_id f.toRationalMap)
   assoc f g h := IrreducibleScheme.Hom.ext _ _
-    (Scheme.RationalMap.comp_assoc f.toRationalMap g.toRationalMap h.toRationalMap)
+    (AlgebraicGeometry.Scheme.RationalMap.comp_assoc f.toRationalMap g.toRationalMap h.toRationalMap)
 
 /-- An irreducible scheme over `S`, regarded as an object of the category of irreducible
 schemes over `S` and dominant `S`-rational maps. -/
-structure IrreducibleOverScheme (S : Scheme.{u}) where
+structure IrreducibleOverScheme (S : AlgebraicGeometry.Scheme.{u}) where
   /-- The underlying scheme. -/
-  toScheme : Scheme.{u}
+  toScheme : AlgebraicGeometry.Scheme.{u}
   /-- The structure morphism to `S`. -/
   [over : toScheme.Over S]
   /-- The underlying scheme is irreducible. -/
@@ -120,7 +122,7 @@ structure IrreducibleOverScheme (S : Scheme.{u}) where
 attribute [instance] IrreducibleOverScheme.over IrreducibleOverScheme.irreducibleSpace
 
 /-- A dominant `S`-rational map between irreducible schemes over `S`. -/
-structure IrreducibleOverScheme.Hom {S : Scheme.{u}} (X Y : IrreducibleOverScheme S) where
+structure IrreducibleOverScheme.Hom {S : AlgebraicGeometry.Scheme.{u}} (X Y : IrreducibleOverScheme S) where
   /-- The underlying rational map. -/
   toRationalMap : X.toScheme ⤏ Y.toScheme
   /-- The rational map is dominant. -/
@@ -132,7 +134,7 @@ attribute [instance] IrreducibleOverScheme.Hom.isDominant IrreducibleOverScheme.
 
 /-- Two dominant `S`-rational maps are equal if their underlying rational maps are equal. -/
 @[ext]
-lemma IrreducibleOverScheme.Hom.ext {S : Scheme.{u}} {X Y : IrreducibleOverScheme S}
+lemma IrreducibleOverScheme.Hom.ext {S : AlgebraicGeometry.Scheme.{u}} {X Y : IrreducibleOverScheme S}
     (f g : X.Hom Y) (h : f.toRationalMap = g.toRationalMap) : f = g := by
   cases f
   cases g
@@ -141,34 +143,35 @@ lemma IrreducibleOverScheme.Hom.ext {S : Scheme.{u}} {X Y : IrreducibleOverSchem
 
 /-- Irreducible schemes over `S` form a category whose morphisms are the dominant `S`-rational
 maps, with composition of rational maps. -/
-noncomputable instance IrreducibleOverScheme.instCategory (S : Scheme.{u}) :
+noncomputable instance IrreducibleOverScheme.instCategory (S : AlgebraicGeometry.Scheme.{u}) :
     Category (IrreducibleOverScheme S) where
   Hom := IrreducibleOverScheme.Hom
   id X :=
-    { toRationalMap := Scheme.RationalMap.id X.toScheme
-      isOver := Scheme.RationalMap.isOver_iff.mpr (Scheme.RationalMap.id_compHom _) }
+    { toRationalMap := AlgebraicGeometry.Scheme.RationalMap.id X.toScheme
+      isOver := AlgebraicGeometry.Scheme.RationalMap.isOver_iff.mpr (AlgebraicGeometry.Scheme.RationalMap.id_compHom _) }
   comp f g :=
     { toRationalMap := f.toRationalMap.comp g.toRationalMap
-      isOver := Scheme.RationalMap.isOver_comp _ f.isOver _ g.isOver }
-  id_comp f := IrreducibleOverScheme.Hom.ext _ _ (Scheme.RationalMap.id_comp f.toRationalMap)
-  comp_id f := IrreducibleOverScheme.Hom.ext _ _ (Scheme.RationalMap.comp_id f.toRationalMap)
+      isOver := AlgebraicGeometry.Scheme.RationalMap.isOver_comp _ f.isOver _ g.isOver }
+  id_comp f := IrreducibleOverScheme.Hom.ext _ _ (AlgebraicGeometry.Scheme.RationalMap.id_comp f.toRationalMap)
+  comp_id f := IrreducibleOverScheme.Hom.ext _ _ (AlgebraicGeometry.Scheme.RationalMap.comp_id f.toRationalMap)
   assoc f g h := IrreducibleOverScheme.Hom.ext _ _
-    (Scheme.RationalMap.comp_assoc f.toRationalMap g.toRationalMap h.toRationalMap)
+    (AlgebraicGeometry.Scheme.RationalMap.comp_assoc f.toRationalMap g.toRationalMap h.toRationalMap)
 
 namespace Scheme
+open scoped _root_.AlgebraicGeometry.Scheme
 
 /-- Two irreducible schemes are **birational** if they are isomorphic in the category of
 irreducible schemes and dominant rational maps. -/
-def DominantBirational (X Y : Scheme.{u}) [IrreducibleSpace X] [IrreducibleSpace Y] : Prop :=
+def DominantBirational (X Y : AlgebraicGeometry.Scheme.{u}) [IrreducibleSpace X] [IrreducibleSpace Y] : Prop :=
   Nonempty (IrreducibleScheme.mk X ≅ IrreducibleScheme.mk Y)
 
 /-- Two irreducible schemes over `S` are **`S`-birational** if they are isomorphic in the
 category of irreducible schemes over `S` and dominant `S`-rational maps. -/
-def DominantBirationalOver (S X Y : Scheme.{u}) [X.Over S] [Y.Over S] [IrreducibleSpace X]
+def DominantBirationalOver (S X Y : AlgebraicGeometry.Scheme.{u}) [X.Over S] [Y.Over S] [IrreducibleSpace X]
     [IrreducibleSpace Y] : Prop :=
   Nonempty (IrreducibleOverScheme.mk (S := S) X ≅ IrreducibleOverScheme.mk Y)
 
-variable {S X Y : Scheme.{u}}
+variable {S X Y : AlgebraicGeometry.Scheme.{u}}
 
 /-- Two irreducible schemes are birational, that is, isomorphic in the category of irreducible
 schemes and dominant rational maps, if and only if there is a birational map between them. -/
@@ -223,7 +226,7 @@ category of irreducible schemes over `S` and dominant `S`-rational maps. -/
 theorem dominantBirationalOver_of_isBirational [X.Over S] [Y.Over S] (f : X ⟶ Y) [f.IsOver S]
     [Finite (irreducibleComponents X)] [Finite (irreducibleComponents Y)]
     [IrreducibleSpace X] [IrreducibleSpace Y] (hf : IsBirational f)
-    (hfin : (LocallyOfFiniteType f ∧ IsReduced Y) ∨ LocallyOfFinitePresentation f) :
+    (hfin : (AlgebraicGeometry.LocallyOfFiniteType f ∧ AlgebraicGeometry.IsReduced Y) ∨ AlgebraicGeometry.LocallyOfFinitePresentation f) :
     DominantBirationalOver S X Y := by
   obtain ⟨p, hp⟩ := birationalOver_of_isBirational (X ↘ S) (Y ↘ S) f hf (comp_over f S) hfin
   exact dominantBirationalOver_of_partialIso p hp
@@ -232,16 +235,16 @@ theorem dominantBirationalOver_of_isBirational [X.Over S] [Y.Over S] (f : X ⟶ 
 then on a dense open `W` inside the domain of `F`, the map `F` lands in the domain of `G` and is
 followed by `G` to the inclusion of `W`. -/
 private theorem exists_retraction_of_comp_equiv_id [IrreducibleSpace X] [Nonempty Y]
-    (F : X.PartialMap Y) [IsDominant F.hom] (G : Y.PartialMap X)
-    (h : (F.comp G).equiv (PartialMap.id X)) :
+    (F : X.PartialMap Y) [AlgebraicGeometry.IsDominant F.hom] (G : Y.PartialMap X)
+    (h : (F.comp G).equiv (AlgebraicGeometry.Scheme.PartialMap.id X)) :
     ∃ (W : X.Opens) (_ : Dense (W : Set X)) (h₁ : W ≤ F.domain)
       (a : W.toScheme ⟶ G.domain.toScheme),
       a ≫ G.domain.ι = X.homOfLE h₁ ≫ F.hom ∧ a ≫ G.hom = W.ι := by
-  obtain ⟨W, hW, hWl, e⟩ := (PartialMap.equiv_id_iff _).1 h
+  obtain ⟨W, hW, hWl, e⟩ := (AlgebraicGeometry.Scheme.PartialMap.equiv_id_iff _).1 h
   refine ⟨W, hW, hWl.trans (F.domain.ι_image_le _),
     X.homOfLE (V := F.domain.ι ''ᵁ F.hom ⁻¹ᵁ G.domain) hWl ≫
       (F.domain.ι.isoImage _).inv ≫ F.hom ∣_ G.domain, ?_, ?_⟩
-  · rw [Category.assoc, Category.assoc, morphismRestrict_ι, Opens.isoImage_ι_inv_ι_assoc]
+  · rw [Category.assoc, Category.assoc, AlgebraicGeometry.morphismRestrict_ι, AlgebraicGeometry.Scheme.Opens.isoImage_ι_inv_ι_assoc]
     exact X.homOfLE_homOfLE_assoc _ _ _
   · simp only [Category.assoc]
     exact e
@@ -276,13 +279,13 @@ private theorem exists_iso_of_retractions {A : X.Opens} {B : Y.Opens}
     rintro _ ⟨x, rfl⟩
     rw [V.range_ι]
     obtain ⟨z, hz, hzx⟩ := x.property.2
-    have e1 : (X.homOfLE hU ≫ A.ι) x = U.ι x := by rw [homOfLE_ι]
+    have e1 : (X.homOfLE hU ≫ A.ι) x = U.ι x := by rw [AlgebraicGeometry.Scheme.homOfLE_ι]
     have hz' : X.homOfLE hU x = z := A.ι.isOpenEmbedding.injective
-      ((Scheme.Hom.comp_apply _ _ _).symm.trans (e1.trans hzx.symm))
+      ((AlgebraicGeometry.Scheme.Hom.comp_apply _ _ _).symm.trans (e1.trans hzx.symm))
     have hc : X.homOfLE hUW ≫ a ≫ B.ι = X.homOfLE hU ≫ φ := by
-      rw [ha, homOfLE_homOfLE_assoc]
+      rw [ha, AlgebraicGeometry.Scheme.homOfLE_homOfLE_assoc]
     refine ⟨?_, ?_⟩
-    · rw [hc, Scheme.Hom.comp_apply, hz']
+    · rw [hc, AlgebraicGeometry.Scheme.Hom.comp_apply, hz']
       exact hz
     · refine ⟨a (X.homOfLE hUW x), ?_, by simp⟩
       change ψ (a _) ∈ W₁
@@ -292,32 +295,32 @@ private theorem exists_iso_of_retractions {A : X.Opens} {B : Y.Opens}
     rintro _ ⟨y, rfl⟩
     rw [U.range_ι]
     obtain ⟨z, hz, hzy⟩ := y.property.2
-    have e1 : (Y.homOfLE hV ≫ B.ι) y = V.ι y := by rw [homOfLE_ι]
+    have e1 : (Y.homOfLE hV ≫ B.ι) y = V.ι y := by rw [AlgebraicGeometry.Scheme.homOfLE_ι]
     have hz' : Y.homOfLE hV y = z := B.ι.isOpenEmbedding.injective
-      ((Scheme.Hom.comp_apply _ _ _).symm.trans (e1.trans hzy.symm))
+      ((AlgebraicGeometry.Scheme.Hom.comp_apply _ _ _).symm.trans (e1.trans hzy.symm))
     have hc : Y.homOfLE hVW ≫ b ≫ A.ι = Y.homOfLE hV ≫ ψ := by
-      rw [hb, homOfLE_homOfLE_assoc]
+      rw [hb, AlgebraicGeometry.Scheme.homOfLE_homOfLE_assoc]
     refine ⟨?_, ?_⟩
-    · rw [hc, Scheme.Hom.comp_apply, hz']
+    · rw [hc, AlgebraicGeometry.Scheme.Hom.comp_apply, hz']
       exact hz
     · refine ⟨b (Y.homOfLE hVW y), ?_, by simp⟩
       change φ (b _) ∈ W₂
       rw [pb']
       exact (Y.homOfLE hVW y).property
-  set α := IsOpenImmersion.lift V.ι _ rα
-  set β := IsOpenImmersion.lift U.ι _ rβ
-  have hα : α ≫ V.ι = X.homOfLE hUW ≫ a ≫ B.ι := IsOpenImmersion.lift_fac _ _ _
-  have hβ : β ≫ U.ι = Y.homOfLE hVW ≫ b ≫ A.ι := IsOpenImmersion.lift_fac _ _ _
+  set α := AlgebraicGeometry.IsOpenImmersion.lift V.ι _ rα
+  set β := AlgebraicGeometry.IsOpenImmersion.lift U.ι _ rβ
+  have hα : α ≫ V.ι = X.homOfLE hUW ≫ a ≫ B.ι := AlgebraicGeometry.IsOpenImmersion.lift_fac _ _ _
+  have hβ : β ≫ U.ι = Y.homOfLE hVW ≫ b ≫ A.ι := AlgebraicGeometry.IsOpenImmersion.lift_fac _ _ _
   have hαB : α ≫ Y.homOfLE (hVW.trans h₂) = X.homOfLE hUW ≫ a := by
-    rw [← cancel_mono B.ι, Category.assoc, homOfLE_ι, hα, Category.assoc]
+    rw [← cancel_mono B.ι, Category.assoc, AlgebraicGeometry.Scheme.homOfLE_ι, hα, Category.assoc]
   have hβA : β ≫ X.homOfLE hU = Y.homOfLE hVW ≫ b := by
-    rw [← cancel_mono A.ι, Category.assoc, homOfLE_ι, hβ, Category.assoc]
+    rw [← cancel_mono A.ι, Category.assoc, AlgebraicGeometry.Scheme.homOfLE_ι, hβ, Category.assoc]
   refine ⟨V, hU, { hom := α, inv := β, hom_inv_id := ?_, inv_hom_id := ?_ }, ?_⟩
-  · rw [← cancel_mono U.ι, Category.assoc, hβ, Category.id_comp, hb, homOfLE_homOfLE_assoc,
-      ← Category.assoc, hαB, Category.assoc, ha', homOfLE_ι]
-  · rw [← cancel_mono V.ι, Category.assoc, hα, Category.id_comp, ha, homOfLE_homOfLE_assoc,
-      ← Category.assoc, hβA, Category.assoc, hb', homOfLE_ι]
-  · rw [hα, ha, homOfLE_homOfLE_assoc]
+  · rw [← cancel_mono U.ι, Category.assoc, hβ, Category.id_comp, hb, AlgebraicGeometry.Scheme.homOfLE_homOfLE_assoc,
+      ← Category.assoc, hαB, Category.assoc, ha', AlgebraicGeometry.Scheme.homOfLE_ι]
+  · rw [← cancel_mono V.ι, Category.assoc, hα, Category.id_comp, ha, AlgebraicGeometry.Scheme.homOfLE_homOfLE_assoc,
+      ← Category.assoc, hβA, Category.assoc, hb', AlgebraicGeometry.Scheme.homOfLE_ι]
+  · rw [hα, ha, AlgebraicGeometry.Scheme.homOfLE_homOfLE_assoc]
 
 /-- Mutually inverse dominant rational maps between irreducible schemes restrict to an
 isomorphism of dense open subschemes, given on its source by a representative of the first
@@ -325,13 +328,13 @@ map. -/
 private theorem exists_partialIso_of_comp_eq_id [IrreducibleSpace X] [IrreducibleSpace Y]
     (F : X.PartialMap Y) (G : Y.PartialMap X) [F.toRationalMap.IsDominant]
     [G.toRationalMap.IsDominant]
-    (h₁ : F.toRationalMap.comp G.toRationalMap = RationalMap.id X)
-    (h₂ : G.toRationalMap.comp F.toRationalMap = RationalMap.id Y) :
+    (h₁ : F.toRationalMap.comp G.toRationalMap = AlgebraicGeometry.Scheme.RationalMap.id X)
+    (h₂ : G.toRationalMap.comp F.toRationalMap = AlgebraicGeometry.Scheme.RationalMap.id Y) :
     ∃ (p : X.PartialIso Y) (hp : p.source ≤ F.domain),
       p.iso.hom ≫ p.target.ι = X.homOfLE hp ≫ F.hom := by
-  have : IsDominant F.hom := (PartialMap.isDominant_toRationalMap_iff F).1 inferInstance
-  have : IsDominant G.hom := (PartialMap.isDominant_toRationalMap_iff G).1 inferInstance
-  rw [RationalMap.toRationalMap_comp, PartialMap.toRationalMap_eq_iff] at h₁ h₂
+  have : AlgebraicGeometry.IsDominant F.hom := (AlgebraicGeometry.Scheme.PartialMap.isDominant_toRationalMap_iff F).1 inferInstance
+  have : AlgebraicGeometry.IsDominant G.hom := (AlgebraicGeometry.Scheme.PartialMap.isDominant_toRationalMap_iff G).1 inferInstance
+  rw [AlgebraicGeometry.Scheme.RationalMap.toRationalMap_comp, AlgebraicGeometry.Scheme.PartialMap.toRationalMap_eq_iff] at h₁ h₂
   obtain ⟨W₁, hW₁, k₁, a, ha, ha'⟩ := exists_retraction_of_comp_equiv_id F G h₁
   obtain ⟨W₂, hW₂, k₂, b, hb, hb'⟩ := exists_retraction_of_comp_equiv_id G F h₂
   obtain ⟨V, hU, e, he⟩ := exists_iso_of_retractions F.hom G.hom k₁ a ha ha' k₂ b hb hb'
@@ -350,11 +353,11 @@ private theorem exists_partialIso_of_comp_eq_id [IrreducibleSpace X] [Irreducibl
 /-- For irreducible schemes, birationality in the sense of mutually inverse dominant rational
 maps agrees with the existence of an isomorphism of dense open subschemes. -/
 theorem dominantBirational_iff_birational [IrreducibleSpace X] [IrreducibleSpace Y] :
-    DominantBirational X Y ↔ Birational X Y := by
+    DominantBirational X Y ↔ AlgebraicGeometry.Scheme.Birational X Y := by
   refine ⟨fun h => ?_, fun ⟨p⟩ => dominantBirational_of_partialIso p⟩
   obtain ⟨⟨f, g, h₁, h₂⟩⟩ := dominantBirational_iff_nonempty_birationalMap.1 h
-  obtain ⟨F, rfl⟩ := PartialMap.toRationalMap_surjective f
-  obtain ⟨G, rfl⟩ := PartialMap.toRationalMap_surjective g
+  obtain ⟨F, rfl⟩ := AlgebraicGeometry.Scheme.PartialMap.toRationalMap_surjective f
+  obtain ⟨G, rfl⟩ := AlgebraicGeometry.Scheme.PartialMap.toRationalMap_surjective g
   obtain ⟨p, -, -⟩ := exists_partialIso_of_comp_eq_id F G h₁ h₂
   exact ⟨p⟩
 
@@ -363,16 +366,16 @@ dominant `S`-rational maps agrees with the existence of an `S`-isomorphism of de
 subschemes. -/
 theorem dominantBirationalOver_iff_birationalOver [X.Over S] [Y.Over S] [IrreducibleSpace X]
     [IrreducibleSpace Y] :
-    DominantBirationalOver S X Y ↔ BirationalOver (X ↘ S) (Y ↘ S) := by
+    DominantBirationalOver S X Y ↔ AlgebraicGeometry.Scheme.BirationalOver (X ↘ S) (Y ↘ S) := by
   refine ⟨fun h => ?_, fun ⟨p, hp⟩ => dominantBirationalOver_of_partialIso p hp⟩
   obtain ⟨⟨f, g, h₁, h₂⟩, _⟩ := dominantBirationalOver_iff_exists_birationalMap.1 h
   obtain ⟨F, hF, rfl⟩ := f.exists_partialMap_over (X ↘ S) (Y ↘ S)
-  obtain ⟨G, rfl⟩ := PartialMap.toRationalMap_surjective g
+  obtain ⟨G, rfl⟩ := AlgebraicGeometry.Scheme.PartialMap.toRationalMap_surjective g
   obtain ⟨p, hp, hpF⟩ := exists_partialIso_of_comp_eq_id F G h₁ h₂
   have hF' : F.hom ≫ Y ↘ S = F.domain.ι ≫ X ↘ S := hF.over
   refine ⟨p, ?_⟩
   change p.iso.hom ≫ p.target.ι ≫ Y ↘ S = p.source.ι ≫ X ↘ S
-  rw [← Category.assoc, hpF, Category.assoc, hF', ← Category.assoc, homOfLE_ι]
+  rw [← Category.assoc, hpF, Category.assoc, hF', ← Category.assoc, AlgebraicGeometry.Scheme.homOfLE_ι]
 
 /-- Two irreducible schemes are birational, in the sense of being isomorphic in the category of
 irreducible schemes and dominant rational maps, if and only if they have isomorphic nonempty
@@ -403,3 +406,4 @@ end Scheme
 end AlgebraicGeometry
 
 end
+end Stacks

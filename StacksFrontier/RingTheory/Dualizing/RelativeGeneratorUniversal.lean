@@ -39,10 +39,11 @@ change along `B → B' = A' ⊗[R'] A'` of such a generator `ξ : A ⟶ M` is a 
 * [Stacks Project, Tag 0E2F](https://stacks.math.columbia.edu/tag/0E2F)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
-open scoped TensorProduct
+open _root_.CategoryTheory
+open scoped _root_.TensorProduct
 open CochainComplex.DerivedExtensionScalars
 
 attribute [local instance] HasDerivedCategory.standard
@@ -249,3 +250,4 @@ end Diagonal
 end Dualizing
 
 end
+end Stacks

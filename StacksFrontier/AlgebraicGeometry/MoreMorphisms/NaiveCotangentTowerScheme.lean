@@ -79,7 +79,7 @@ variable {X P Y : Scheme.{u}} (i : X ⟶ P) (g : P ⟶ Y)
 /-- **The identification of `NL_{X/Y}` with the naive cotangent complex of the polynomial
 presentation of `𝒪_X` on the sections of `i⁻¹𝒪_P`, over the iterated inverse image.** -/
 def schemePresentationIso [SurjectiveOnStalks i] :
-    Scheme.naiveCotangentComplex (i ≫ g) ≅
+    AlgebraicGeometry.Scheme.naiveCotangentComplex (i ≫ g) ≅
       naiveCotangentComplex.{u, u, u, u} (Opens.grothendieckTopology X.toRingedSpace.carrier)
         (inverseImageBaseRing (ringedSpaceHom i) (ringedSpaceHom g)) X.toRingedSpace.sheaf
         (inverseImageFirstRingMap (ringedSpaceHom i) (ringedSpaceHom g) ≫

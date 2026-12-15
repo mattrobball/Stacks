@@ -57,29 +57,29 @@ universe u
 namespace AlgebraicGeometry
 
 /-- **A finite locally free sheaf of rank `r` isomorphic to `𝒪_X^{⊞ r}` has degree zero.** -/
-public theorem curveDegree_eq_zero_of_iso_biprodPow (k : Type u) [Field k] {X : Scheme.{u}}
+public theorem _root_.Stacks.AlgebraicGeometry.curveDegree_eq_zero_of_iso_biprodPow (k : Type u) [Field k] {X : Scheme.{u}}
     (f : X ⟶ Spec (.of k)) [IsProper f] (hX : topologicalKrullDim X ≤ 1) (E : X.Modules)
-    (rank : ℕ) [SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} E rank]
-    (e : E ≅ Scheme.Modules.biprodPow (X := X) (SheafOfModules.unit X.ringCatSheaf) rank) :
-    curveDegree k f hX E rank = 0 := by
-  rw [curveDegree, sub_eq_zero, mul_finsum]
+    (rank : ℕ) [Stacks.AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} E rank]
+    (e : E ≅ Stacks.AlgebraicGeometry.Scheme.Modules.biprodPow (X := X) (SheafOfModules.unit X.ringCatSheaf) rank) :
+    Stacks.AlgebraicGeometry.curveDegree k f hX E rank = 0 := by
+  rw [Stacks.AlgebraicGeometry.curveDegree, sub_eq_zero, mul_finsum]
   refine finsum_congr fun n => ?_
-  rw [finrank_cohomologyOverField_eq_of_iso k f e n,
-    finrank_cohomologyOverField_biprodPow k f
+  rw [Stacks.AlgebraicGeometry.finrank_cohomologyOverField_eq_of_iso k f e n,
+    Stacks.AlgebraicGeometry.finrank_cohomologyOverField_biprodPow k f
       (X := X) (SheafOfModules.unit X.ringCatSheaf) rank n]
   push_cast
   ring
 
 /-- **An invertible sheaf on a scheme with discrete underlying space has degree zero.** -/
-public theorem invertibleCurveDegree_eq_zero_of_discreteTopology (k : Type u) [Field k]
+public theorem _root_.Stacks.AlgebraicGeometry.invertibleCurveDegree_eq_zero_of_discreteTopology (k : Type u) [Field k]
     {X : Scheme.{u}} (f : X ⟶ Spec (.of k)) [IsProper f] [DiscreteTopology (X : Type u)]
     (hX : topologicalKrullDim X ≤ 1) (L : X.Modules)
-    [SheafOfModules.IsInvertible X.presheaf X.ringCatSheaf.property L] :
-    invertibleCurveDegree k f hX L = 0 := by
+    [Stacks.AlgebraicGeometry.SheafOfModules.IsInvertible X.presheaf X.ringCatSheaf.property L] :
+    Stacks.AlgebraicGeometry.invertibleCurveDegree k f hX L = 0 := by
   have : Stacks.SheafOfModules.IsInvertible X.presheaf X.ringCatSheaf.property L :=
     Stacks.InvertibleBridge.stacksIsInvertible_of_algebraicGeometryIsInvertible
   obtain ⟨e⟩ := Stacks.SheafOfModules.nonempty_iso_unit_of_discreteTopology X L
-  exact invertibleCurveDegree_eq_zero_of_iso_unit k f hX L e
+  exact Stacks.AlgebraicGeometry.invertibleCurveDegree_eq_zero_of_iso_unit k f hX L e
 
 end AlgebraicGeometry
 
@@ -117,23 +117,23 @@ space.** -/
 public theorem discreteTopology_of_isProper_of_topologicalKrullDim_le_zero (k : Type u) [Field k]
     {X : Scheme.{u}} (f : X ⟶ Spec (.of k)) [IsProper f] (hX0 : topologicalKrullDim X ≤ 0) :
     DiscreteTopology (X : Type u) :=
-  have : IsNoetherian X := isNoetherian_of_isProper_over_field k f
-  _root_.AlgebraicGeometry.discrete_of_noetherian_topologicalKrullDim_le_zero hX0
+  have : AlgebraicGeometry.IsNoetherian X := isNoetherian_of_isProper_over_field k f
+  discrete_of_noetherian_topologicalKrullDim_le_zero hX0
 
 /-- **The component formula of Stacks Tag 0AYW for an invertible sheaf on a scheme of dimension
 at most zero.** -/
 public theorem curveDegree_eq_finsum_componentDegree_of_isInvertible_of_topologicalKrullDim_le_zero
     (k : Type u) [Field k] {X : Scheme.{u}} (f : X ⟶ Spec (.of k)) [IsProper f]
     (hX : topologicalKrullDim X ≤ 1) (hX0 : topologicalKrullDim X ≤ 0) (L : X.Modules)
-    [_root_.AlgebraicGeometry.SheafOfModules.IsInvertible X.presheaf X.ringCatSheaf.property L] :
+    [SheafOfModules.IsInvertible X.presheaf X.ringCatSheaf.property L] :
     curveDegree k f hX L 1 =
       ∑ᶠ ξ : genericPointsOne X,
         (componentMultiplicity X ξ : ℤ) * componentDegree k f hX L 1 ξ := by
   rw [finsum_genericPointsOne_eq_zero_of_topologicalKrullDim_le_zero X hX0
     (fun ξ => (componentMultiplicity X ξ : ℤ) * componentDegree k f hX L 1 ξ)]
   have := discreteTopology_of_isProper_of_topologicalKrullDim_le_zero k f hX0
-  rw [← _root_.AlgebraicGeometry.invertibleCurveDegree_eq_curveDegree_one k f hX L]
-  exact _root_.AlgebraicGeometry.invertibleCurveDegree_eq_zero_of_discreteTopology k f hX L
+  rw [← invertibleCurveDegree_eq_curveDegree_one k f hX L]
+  exact AlgebraicGeometry.invertibleCurveDegree_eq_zero_of_discreteTopology k f hX L
 
 /-- **The conclusion of Stacks Tag 0AYW for an invertible sheaf on a scheme of dimension at most
 zero**, in the existential form the tag states: the components are proper of dimension at most
@@ -142,11 +142,11 @@ formula holds. -/
 public theorem exists_curveDegree_eq_finsum_of_isInvertible_of_topologicalKrullDim_le_zero
     (k : Type u) [Field k] {X : Scheme.{u}} (f : X ⟶ Spec (.of k)) [IsProper f]
     (hX : topologicalKrullDim X ≤ 1) (hX0 : topologicalKrullDim X ≤ 0) (L : X.Modules)
-    [_root_.AlgebraicGeometry.SheafOfModules.IsInvertible X.presheaf X.ringCatSheaf.property L] :
+    [SheafOfModules.IsInvertible X.presheaf X.ringCatSheaf.property L] :
     ∃ (hproper : ∀ ξ : genericPointsOne X, IsProper (reducedComponentι X ξ ≫ f))
       (hdimC : ∀ ξ : genericPointsOne X, topologicalKrullDim (reducedComponent X ξ) ≤ 1)
       (hrank : ∀ ξ : genericPointsOne X,
-        _root_.AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u}
+        SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u}
           ((Scheme.Modules.pullback (reducedComponentι X ξ)).obj L) 1),
       curveDegree k f hX L 1 =
         ∑ᶠ ξ : genericPointsOne X,
@@ -164,15 +164,15 @@ public theorem curveDegree_eq_finsum_componentDegree_of_topologicalKrullDim_le_z
     (k : Type u) [Field k] {X : Scheme.{u}} (f : X ⟶ Spec (.of k)) [IsProper f]
     (hX : topologicalKrullDim X ≤ 1) (hX0 : topologicalKrullDim X ≤ 0) (E : X.Modules)
     (rank : ℕ)
-    [_root_.AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} E rank]
-    (e : E ≅ _root_.AlgebraicGeometry.Scheme.Modules.biprodPow (X := X)
+    [SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} E rank]
+    (e : E ≅ AlgebraicGeometry.Scheme.Modules.biprodPow (X := X)
       (_root_.SheafOfModules.unit X.ringCatSheaf) rank) :
     curveDegree k f hX E rank =
       ∑ᶠ ξ : genericPointsOne X,
         (componentMultiplicity X ξ : ℤ) * componentDegree k f hX E rank ξ := by
   rw [finsum_genericPointsOne_eq_zero_of_topologicalKrullDim_le_zero X hX0
     (fun ξ => (componentMultiplicity X ξ : ℤ) * componentDegree k f hX E rank ξ)]
-  exact _root_.AlgebraicGeometry.curveDegree_eq_zero_of_iso_biprodPow k f hX E rank e
+  exact AlgebraicGeometry.curveDegree_eq_zero_of_iso_biprodPow k f hX E rank e
 
 /-- **The conclusion of Stacks Tag 0AYW for a scheme of dimension at most zero carrying a
 globally free sheaf**, in the existential form the tag states. -/
@@ -180,13 +180,13 @@ public theorem exists_curveDegree_eq_finsum_of_topologicalKrullDim_le_zero
     (k : Type u) [Field k] {X : Scheme.{u}} (f : X ⟶ Spec (.of k)) [IsProper f]
     (hX : topologicalKrullDim X ≤ 1) (hX0 : topologicalKrullDim X ≤ 0) (E : X.Modules)
     (rank : ℕ)
-    [_root_.AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} E rank]
-    (e : E ≅ _root_.AlgebraicGeometry.Scheme.Modules.biprodPow (X := X)
+    [SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} E rank]
+    (e : E ≅ AlgebraicGeometry.Scheme.Modules.biprodPow (X := X)
       (_root_.SheafOfModules.unit X.ringCatSheaf) rank) :
     ∃ (hproper : ∀ ξ : genericPointsOne X, IsProper (reducedComponentι X ξ ≫ f))
       (hdimC : ∀ ξ : genericPointsOne X, topologicalKrullDim (reducedComponent X ξ) ≤ 1)
       (hrank : ∀ ξ : genericPointsOne X,
-        _root_.AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u}
+        SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u}
           ((Scheme.Modules.pullback (reducedComponentι X ξ)).obj E) rank),
       curveDegree k f hX E rank =
         ∑ᶠ ξ : genericPointsOne X,

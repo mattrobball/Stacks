@@ -18,11 +18,13 @@ complex of `R`-modules: for an acyclic complex `L` of `R`-modules,
 
 @[expose] public noncomputable section
 
+namespace Stacks
 open CategoryTheory MonoidalCategory
 
 universe u
 
 namespace CochainComplex
+open scoped _root_.CochainComplex
 
 variable {R A : Type u} [CommRing R] [CommRing A]
 
@@ -35,8 +37,8 @@ theorem acyclic_tensorObj_comm {K L : CochainComplex (ModuleCat.{u} R) ℤ}
 K-flat complex of `A`-modules and `N` is a complex of `A`-modules which is K-flat over `R`, then
 `M ⊗_A N` is K-flat over `R`. -/
 theorem kFlat_restrictScalars_tensorObj (φ : R →+* A) {M N : CochainComplex (ModuleCat.{u} A) ℤ}
-    (hM : M.KFlat) (hN : ((CochainComplex.restrictScalars φ).obj N).KFlat) :
-    ((CochainComplex.restrictScalars φ).obj (M ⊗ N)).KFlat := by
+    (hM : (CochainComplex.KFlat M)) (hN : (CochainComplex.KFlat ((CochainComplex.restrictScalars φ).obj N))) :
+    (CochainComplex.KFlat ((CochainComplex.restrictScalars φ).obj (M ⊗ N))) := by
   intro L hL
   -- `N ⊗_A (A ⊗_R L)` is acyclic, being `N ⊗_R L` after restriction to `R`.
   have hNL : (N ⊗ (CochainComplex.extendScalars φ).obj L).Acyclic := by
@@ -57,3 +59,4 @@ theorem kFlat_restrictScalars_tensorObj (φ : R →+* A) {M N : CochainComplex (
     (HomologicalComplex.Acyclic.of_iso (baseChangeTensorIso φ L (M ⊗ N)) h₃)
 
 end CochainComplex
+end Stacks

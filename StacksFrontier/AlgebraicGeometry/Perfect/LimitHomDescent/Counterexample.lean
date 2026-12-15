@@ -20,9 +20,10 @@ zero, while the identity and the zero endomorphism of `E_0` are different at eve
 * `AlgebraicGeometry.DescentSituation.exists_not_isHomColimit`: the counterexample.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits AlgebraicGeometry Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.AlgebraicGeometry Opposite
 open Stacks.EmptyLimitCounterexample
 
 attribute [local instance 10000] HasDerivedCategory.standard
@@ -66,7 +67,7 @@ theorem not_isZero_unitObj (X : Scheme.{u}) [Nontrivial Γ(X, ⊤)] : ¬ IsZero 
             ((DerivedCategory.singleFunctor X.Modules 0).map_zero _ _).symm)))
   exact not_subsingleton Γ(X, ⊤)
     (ModuleCat.subsingleton_of_isZero
-      ((SheafOfModules.evaluation X.ringCatSheaf (op ⊤)).map_isZero h₁))
+      ((_root_.SheafOfModules.evaluation X.ringCatSheaf (op ⊤)).map_isZero h₁))
 
 /-- On an empty scheme the structure sheaf in degree zero is zero. -/
 theorem isZero_unitObj (X : Scheme.{u}) [IsEmpty X] : IsZero (unitObj X) := by
@@ -138,3 +139,4 @@ theorem exists_not_isHomColimit :
 end AlgebraicGeometry.DescentSituation
 
 end
+end Stacks

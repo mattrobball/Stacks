@@ -68,15 +68,17 @@ through `X'`, and the inclusions are then morphisms over `B` by construction.
 * [Stacks Project, Tag 03G2](https://stacks.math.columbia.edu/tag/03G2)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory Opposite
+open _root_.CategoryTheory Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S) {X : AlgebraicSpaces B S hS}
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S) {X : AlgebraicSpaces B S hS}
 
 /-- The square of the extension of `J^{k+1}` lies in the extension of `J^{k+2}`. -/
 private theorem map_pow_succ_sq_le {R T : Type*} [CommSemiring R] [CommSemiring T]
@@ -90,7 +92,7 @@ with affine underlying scheme, the defining ideal of the `(k+1)`-fold sum of a c
 `Z` with itself is the `(k+1)`st power of the defining ideal of `Z`. -/
 theorem definingIdealAt_succMultipleClosedSubspaces_of_isAffine (Z : ClosedSubspaces B S hS X.obj)
     (k : ℕ) (A : SmallEtale B S hS X.obj)
-    (hA : IsAffine ((SmallEtale.toOver B S hS X.obj ⋙ BigFppfOver.toScheme B S hS).obj A)) :
+    (hA : AlgebraicGeometry.IsAffine ((SmallEtale.toOver B S hS X.obj ⋙ BigFppfOver.toScheme B S hS).obj A)) :
     definingIdealAt B S hS X (succMultipleClosedSubspaces B S hS X Z k) (op A) =
       definingIdealAt B S hS X Z (op A) ^ (k + 1) := by
   have hZ := isQuasicoherentOnSite_definingIdealSheaf B S hS X Z
@@ -100,7 +102,7 @@ theorem definingIdealAt_succMultipleClosedSubspaces_of_isAffine (Z : ClosedSubsp
   refine h.trans ?_
   refine (chartSubmodule_idealPowSubmodule_eq_of_isQuasicoherentOnSite B S hS X.obj X.property
     (definingIdealSheaf B S hS X Z) (k + 1) _
-    (SheafOfModules.isQuasicoherentOnSite_unit _) hZ A hA).trans ?_
+    (Root.SheafOfModules.isQuasicoherentOnSite_unit _) hZ A hA).trans ?_
   exact Ideal.mul_top _
 
 /-- The closed subspaces `X_k` grow with `k`. -/
@@ -158,8 +160,8 @@ theorem isFirstOrderThickening_succMultipleClosedSubspaces {G : Subfunctor X.obj
   refine ⟨isThickening_preimage B S hS _ ι hk, fun U => ?_⟩
   obtain ⟨J, Wf, a, d, hdU, hWaff, hVaff, hcov⟩ := exists_affine_chartDiagram_ofArrows B S hS ι U
   refine definingIdealAt_pow_eq_bot_of_ofArrows B S hS W _ 1 U Wf a hcov fun i => ?_
-  have hVa : IsAffine ((BigFppfOver.toScheme B S hS).obj (d i).V.obj.left) := hVaff i
-  have hUa : IsAffine ((BigFppfOver.toScheme B S hS).obj (d i).U.obj.left) := by
+  have hVa : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj (d i).V.obj.left) := hVaff i
+  have hUa : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj (d i).U.obj.left) := by
     rw [hdU i]; exact hWaff i
   have hkey := definingIdealAt_preimage_eq_map B S hS ι
     (succMultipleClosedSubspaces B S hS X Z k) (d i).V (d i).U (d i).g (d i).comm.symm
@@ -217,3 +219,4 @@ theorem exists_idealPow_firstOrderThickening_filtration {n : ℕ} {G : Subfuncto
 end AlgebraicGeometry.Space
 
 end
+end Stacks

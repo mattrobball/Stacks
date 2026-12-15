@@ -49,9 +49,10 @@ isomorphism**: the sheafification of `U ↦ P'_n(U)` is `P_n`.
 * [Stacks Project, Tag 08TU](https://stacks.math.columbia.edu/tag/08TU)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite Simplicial
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite Simplicial
 
 open Stacks.Sites.FreeAlgebra (polynomialPresheaf polynomialPresheafMap polynomialVariable
   underlyingPresheaf freeAlgebraSheafVariable freeAlgebraSheafCoefficientMap)
@@ -59,6 +60,7 @@ open Stacks.Sites.FreeAlgebra (polynomialPresheaf polynomialPresheafMap polynomi
 universe t u v w
 
 namespace CategoryTheory.Sheaf
+open scoped _root_.CategoryTheory.Sheaf
 
 /-! ## Sheafification of presheaves of sets and of rings in a large coefficient universe -/
 
@@ -106,8 +108,8 @@ variable {A B : Sheaf J CommRingCat.{max u v w}} (f : A ⟶ B)
 /-- The stage-`n` tower of iterated free algebra sheaves, `A[A[⋯[B]⋯]]` with `n` pairs of
 brackets. The degree-`n` term of the standard resolution is stage `n + 1`. -/
 noncomputable abbrev sheafTower (n : ℕ) : Under A :=
-  (((standardResolutionComonad.{v, u, w} J A : Comonad (Under A)) :
-    Under A ⥤ Under A).iterate n).obj (Under.mk f)
+  ((Functor.iterate ((standardResolutionComonad.{v, u, w} J A : Comonad (Under A)) :
+    Under A ⥤ Under A) n)).obj (Under.mk f)
 
 /-- The presheaf of stage-`n` towers of iterated polynomial algebras on the sections, with the
 tower maps of the restriction squares as restriction maps. -/
@@ -389,3 +391,4 @@ noncomputable def resolutionTermSheafifiedIso (n : ℕ) :
 end CategoryTheory.Sheaf
 
 end
+end Stacks

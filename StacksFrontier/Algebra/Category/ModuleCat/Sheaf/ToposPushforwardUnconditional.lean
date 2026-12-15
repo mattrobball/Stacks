@@ -44,7 +44,7 @@ namespace ModuleObj
 
 open scoped RingObj
 
-variable {R M : C} [RingObj R] [ModuleObj R M] {X : C}
+variable {R M : C} [RingObj R] [Stacks.CategoryTheory.ModuleObj R M] {X : C}
 
 end ModuleObj
 
@@ -71,7 +71,7 @@ end CategoryTheory
 
 namespace Stacks.InternalObj
 
-open CategoryTheory MonoidalCategory CartesianMonoidalCategory
+open _root_.CategoryTheory MonoidalCategory CartesianMonoidalCategory
 open scoped MonObj AddMonObj CommRingObj ModuleObj RingObj
 
 section Evaluation
@@ -91,7 +91,7 @@ end Stacks.InternalObj
 
 namespace Stacks
 
-open CategoryTheory CategoryTheory.Limits MonoidalCategory CartesianMonoidalCategory
+open _root_.CategoryTheory CategoryTheory.Limits MonoidalCategory CartesianMonoidalCategory
 open scoped MonObj AddMonObj CommRingObj RingObj ModuleObj
 open Stacks.InternalObj
 
@@ -113,13 +113,13 @@ universe tt ww ww' vv uu vv' uu'
 open CategoryTheory Limits
 
 variable {E : Type uu} [Category.{vv} E] {F : Type uu'} [Category.{vv'} F]
-  (f : MorphismOfTopoi E F)
+  (f : Stacks.MorphismOfTopoi E F)
 
 end MorphismOfTopoi
 
 namespace Stacks.Sheaves.ToposPushforward
 
-open CategoryTheory Limits Functor Opposite Stacks.Sheaves.ToposPullback
+open _root_.CategoryTheory Limits Functor Opposite Stacks.Sheaves.ToposPullback
 
 universe tt ww ww' vv uu vv' uu'
 
@@ -135,7 +135,7 @@ end Stacks.Sheaves.ToposPushforward
 
 namespace Stacks.Sheaves.ToposPushforward
 
-open CategoryTheory Limits Functor Opposite Stacks.Sheaves.ToposPullback
+open _root_.CategoryTheory Limits Functor Opposite Stacks.Sheaves.ToposPullback
 
 universe tt ww ww' vv uu vv' uu'
 
@@ -147,7 +147,7 @@ end Stacks.Sheaves.ToposPushforward
 
 namespace Stacks.Sheaves.ToposPushforward
 
-open CategoryTheory Limits Functor Opposite Stacks.Sheaves.ToposPullback
+open _root_.CategoryTheory Limits Functor Opposite Stacks.Sheaves.ToposPullback
 
 universe tt ww ww' vv uu vv' uu'
 
@@ -161,7 +161,7 @@ end Stacks.Sheaves.ToposPushforward
 
 namespace Stacks.Sheaves.ToposPushforward
 
-open CategoryTheory Limits Functor Opposite Stacks.Sheaves.ToposPullback
+open _root_.CategoryTheory Limits Functor Opposite Stacks.Sheaves.ToposPullback
 
 universe tt ww ww' vv uu vv' uu'
 
@@ -177,7 +177,7 @@ end Stacks.Sheaves.ToposPushforward
 
 namespace Stacks.Sheaves.ToposPushforward
 
-open CategoryTheory Limits Functor Opposite Stacks.Sheaves.ToposPullback
+open _root_.CategoryTheory Limits Functor Opposite Stacks.Sheaves.ToposPullback
 
 universe tt ww ww' vv uu vv' uu'
 
@@ -192,7 +192,7 @@ end Stacks.Sheaves.ToposPushforward
 
 namespace Stacks.Sheaves.ToposPushforward
 
-open CategoryTheory Limits Functor Opposite Stacks.Sheaves.ToposPullback
+open _root_.CategoryTheory Limits Functor Opposite Stacks.Sheaves.ToposPullback
 
 universe tt ww ww' vv uu vv' uu'
 

@@ -38,12 +38,13 @@ unfolds directly to the smoothness condition used by downstream lifting argument
 
 @[expose] public section
 
+namespace Stacks
 namespace Deformation
 
 /-! ### Versal formal objects -/
 
 section
-open CategoryTheory
+open _root_.CategoryTheory
 universe u v w uF vF u₁ v₁ u₂ v₂
 
 
@@ -98,3 +99,4 @@ public abbrev IsVersal (hp : IsCofiberedInGroupoids p)
 end
 
 end Deformation
+end Stacks

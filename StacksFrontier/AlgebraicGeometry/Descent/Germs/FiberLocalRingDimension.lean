@@ -43,10 +43,12 @@ excluding the bottom value that `ringKrullDim` also admits for a zero ring.
 
 @[expose] public section
 
+namespace Stacks
 universe u
 
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 open CategoryTheory
 open MorphismOfGerms
@@ -56,7 +58,7 @@ private noncomputable def representativeFiberKrullDimensionAt
     (x : r.source.toScheme) : WithBot ℕ∞ :=
   ringKrullDim ((r.hom.fiber (r.hom x)).presheaf.stalk (r.hom.asFiber x))
 
-private noncomputable def schemeFiberDimensionAt {X Y : Scheme.{u}}
+private noncomputable def schemeFiberDimensionAt {X Y : AlgebraicGeometry.Scheme.{u}}
     (f : X ⟶ Y) (x : X) : WithBot ℕ∞ :=
   ringKrullDim ((f.fiber (f x)).presheaf.stalk (f.asFiber x))
 
@@ -64,13 +66,13 @@ private noncomputable def representativeFiberKrullDimension
     {X Y : GermOfScheme.{u}} (r : MorphismOfGerms.Representative X Y) : WithBot ℕ∞ :=
   representativeFiberKrullDimensionAt r ⟨X.point, r.mem_source⟩
 
-private theorem fiberι_cast_point {X Y : Scheme.{u}} (f : X ⟶ Y)
+private theorem fiberι_cast_point {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y)
     {y₁ y₂ : Y} (e : y₁ = y₂) (p : f.fiber y₁) :
     f.fiberι y₂ (e ▸ p) = f.fiberι y₁ p := by
   cases e
   rfl
 
-private theorem fiberStalkDim_cast {X Y : Scheme.{u}} (f : X ⟶ Y)
+private theorem fiberStalkDim_cast {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y)
     {y₁ y₂ : Y} (e : y₁ = y₂) (p : f.fiber y₁) :
     ringKrullDim ((f.fiber y₂).presheaf.stalk (e ▸ p)) =
       ringKrullDim ((f.fiber y₁).presheaf.stalk p) := by
@@ -79,7 +81,7 @@ private theorem fiberStalkDim_cast {X Y : Scheme.{u}} (f : X ⟶ Y)
 
 /-- The morphism of fibres induced by a commutative square, followed by the embedding of the
 target fibre, is the embedding of the source fibre followed by the left vertical arrow. -/
-lemma fiberMap_fiberι {U' U V' V : Scheme.{u}}
+lemma fiberMap_fiberι {U' U V' V : AlgebraicGeometry.Scheme.{u}}
     (f' : U' ⟶ V') (g' : U' ⟶ U) (g : V' ⟶ V) (f : U ⟶ V)
     (h : g' ≫ f = f' ≫ g) (v' : V') :
     fiberMap f' g' g f h v' ≫ f.fiberι (g v') = f'.fiberι v' ≫ g' :=
@@ -89,15 +91,15 @@ lemma fiberMap_fiberι {U' U V' V : Scheme.{u}}
 fibre of the top arrow at a point of its source has the same Krull dimension as the local ring
 of the fibre of the bottom arrow at the image of that point. -/
 theorem ringKrullDim_stalk_fiber_eq_of_etale_square
-    {U' U V' V : Scheme.{u}}
+    {U' U V' V : AlgebraicGeometry.Scheme.{u}}
     (f' : U' ⟶ V') (g' : U' ⟶ U) (g : V' ⟶ V) (f : U ⟶ V)
-    [Etale g'] [Etale g] (h : g' ≫ f = f' ≫ g) (x' : U') :
+    [AlgebraicGeometry.Etale g'] [AlgebraicGeometry.Etale g] (h : g' ≫ f = f' ≫ g) (x' : U') :
     ringKrullDim ((f'.fiber (f' x')).presheaf.stalk (f'.asFiber x')) =
       ringKrullDim ((f.fiber (f (g' x'))).presheaf.stalk (f.asFiber (g' x'))) := by
   have hg : g (f' x') = f (g' x') := by
-    simpa [Scheme.Hom.comp_apply] using (congrArg (fun q : U' ⟶ V => q x') h).symm
+    simpa [AlgebraicGeometry.Scheme.Hom.comp_apply] using (congrArg (fun q : U' ⟶ V => q x') h).symm
   let fm := fiberMap f' g' g f h (f' x')
-  have : Etale fm := etale_fiberMap f' g' g f h (f' x')
+  have : AlgebraicGeometry.Etale fm := etale_fiberMap f' g' g f h (f' x')
   have hp : hg ▸ fm (f'.asFiber x') = f.asFiber (g' x') := by
     apply (f.fiberι (f (g' x'))).isEmbedding.injective
     calc
@@ -117,12 +119,12 @@ private theorem restrictRepresentative_fiberKrullDimension
       representativeFiberKrullDimension f := by
   have hpoint : X.scheme.homOfLE hWf ⟨X.point, hxW⟩ = ⟨X.point, f.mem_source⟩ :=
     Subtype.ext (by simp)
-  have : Etale (X.scheme.homOfLE hWf) :=
-    HasRingHomProperty.of_isOpenImmersion RingHom.Etale.containsIdentities
-  have : Etale (𝟙 Y.scheme) := inferInstance
+  have : AlgebraicGeometry.Etale (X.scheme.homOfLE hWf) :=
+    AlgebraicGeometry.HasRingHomProperty.of_isOpenImmersion RingHom.Etale.containsIdentities
+  have : AlgebraicGeometry.Etale (𝟙 Y.scheme) := inferInstance
   have hd := @ringKrullDim_stalk_fiber_eq_of_etale_square _ _ _ _
     (restrictRepresentative f W hxW hWf).hom (X.scheme.homOfLE hWf) (𝟙 Y.scheme) f.hom
-    (inferInstance : Etale (X.scheme.homOfLE hWf)) (inferInstance : Etale (𝟙 Y.scheme))
+    (inferInstance : AlgebraicGeometry.Etale (X.scheme.homOfLE hWf)) (inferInstance : AlgebraicGeometry.Etale (𝟙 Y.scheme))
     (by rfl) ⟨X.point, hxW⟩
   unfold representativeFiberKrullDimension
   rw [← hpoint]
@@ -136,7 +138,7 @@ private theorem representativeFiberKrullDimension_eq_of_agreeNear
   let fW := restrictRepresentative f W hxW hWf
   let gW := restrictRepresentative g W hxW hWg
   have hfg : fW = gW := representative_ext_of_source_hom (f := fW) (g := gW) rfl
-    (by simpa [fW, gW, restrictRepresentative, Scheme.isoOfEq_rfl] using heq)
+    (by simpa [fW, gW, restrictRepresentative, AlgebraicGeometry.Scheme.isoOfEq_rfl] using heq)
   rw [← restrictRepresentative_fiberKrullDimension f W hxW hWf,
     ← restrictRepresentative_fiberKrullDimension g W hxW hWg]
   exact congrArg _ hfg
@@ -144,7 +146,7 @@ private theorem representativeFiberKrullDimension_eq_of_agreeNear
 private theorem representativeFiberKrullDimension_comp_source
     {X Y Z : GermOfScheme.{u}}
     (a : MorphismOfGerms.Representative X Y)
-    (r : MorphismOfGerms.Representative Y Z) [Etale a.hom] :
+    (r : MorphismOfGerms.Representative Y Z) [AlgebraicGeometry.Etale a.hom] :
     representativeFiberKrullDimension (compRepresentative a r) =
       representativeFiberKrullDimension r := by
   let c := compRepresentative a r
@@ -154,18 +156,18 @@ private theorem representativeFiberKrullDimension_comp_source
     apply Subtype.ext
     change r.source.ι ((a.hom ∣_ r.source)
       ((a.source.ι.isoImage (a.hom ⁻¹ᵁ r.source)).inv ⟨X.point, _⟩)) = Y.point
-    rw [← a.map_point, ← Scheme.Hom.comp_apply, morphismRestrict_ι]
+    rw [← a.map_point, ← AlgebraicGeometry.Scheme.Hom.comp_apply, AlgebraicGeometry.morphismRestrict_ι]
     change (((a.source.ι.isoImage _).inv ≫ (a.hom ⁻¹ᵁ r.source).ι ≫ a.hom)
       ⟨X.point, c.mem_source⟩) = a.hom ⟨X.point, a.mem_source⟩
-    rw [← Category.assoc, Scheme.Opens.isoImage_ι_inv_ι]
+    rw [← Category.assoc, AlgebraicGeometry.Scheme.Opens.isoImage_ι_inv_ι]
     change a.hom (X.scheme.homOfLE _ ⟨X.point, c.mem_source⟩) = _
     congr 1
-    exact Subtype.ext (Scheme.homOfLE_apply _ ⟨X.point, c.mem_source⟩)
-  have : Etale k := by dsimp [k]; infer_instance
-  have : Etale (𝟙 Z.scheme) := inferInstance
+    exact Subtype.ext (AlgebraicGeometry.Scheme.homOfLE_apply _ ⟨X.point, c.mem_source⟩)
+  have : AlgebraicGeometry.Etale k := by dsimp [k]; infer_instance
+  have : AlgebraicGeometry.Etale (𝟙 Z.scheme) := inferInstance
   let x : c.source.toScheme := ⟨X.point, c.mem_source⟩
   have hd := @ringKrullDim_stalk_fiber_eq_of_etale_square _ _ _ _ c.hom k (𝟙 Z.scheme) r.hom
-    (inferInstance : Etale k) (inferInstance : Etale (𝟙 Z.scheme)) hk x
+    (inferInstance : AlgebraicGeometry.Etale k) (inferInstance : AlgebraicGeometry.Etale (𝟙 Z.scheme)) hk x
   change representativeFiberKrullDimensionAt c x =
     representativeFiberKrullDimensionAt r (k x) at hd
   have hp' : k x = ⟨Y.point, r.mem_source⟩ := hp
@@ -175,7 +177,7 @@ private theorem representativeFiberKrullDimension_comp_source
 private theorem representativeFiberKrullDimension_comp_target
     {X Y Z : GermOfScheme.{u}}
     (r : MorphismOfGerms.Representative X Y)
-    (b : MorphismOfGerms.Representative Y Z) [Etale b.hom] :
+    (b : MorphismOfGerms.Representative Y Z) [AlgebraicGeometry.Etale b.hom] :
     representativeFiberKrullDimension (compRepresentative r b) =
       representativeFiberKrullDimension r := by
   let c := compRepresentative r b
@@ -187,7 +189,7 @@ private theorem representativeFiberKrullDimension_comp_target
       i ≫ r.hom = (r.source.ι.isoImage W).inv ≫ W.ι ≫ r.hom := by
         simp [i]
       _ = (r.source.ι.isoImage W).inv ≫ ((r.hom ∣_ b.source) ≫ b.source.ι) := by
-        rw [morphismRestrict_ι]
+        rw [AlgebraicGeometry.morphismRestrict_ι]
       _ = j ≫ b.source.ι := by simp [j, Category.assoc]
   have hcomp : j ≫ b.hom = c.hom := by
     dsimp [j, c, W, compRepresentative]
@@ -195,20 +197,20 @@ private theorem representativeFiberKrullDimension_comp_target
   let x : c.source.toScheme := ⟨X.point, c.mem_source⟩
   have hinc : i ≫ r.source.ι = c.source.ι := by
     dsimp [i, c, W, compRepresentative]
-    rw [Scheme.Opens.isoImage_ι_inv_ι]
+    rw [AlgebraicGeometry.Scheme.Opens.isoImage_ι_inv_ι]
     simp
   have hi : i x = ⟨X.point, r.mem_source⟩ := by
     apply Subtype.ext
     change (i ≫ r.source.ι) x = X.point
     rw [hinc]
     change c.source.ι x = X.point
-    rw [Scheme.Opens.ι_apply]
-  have : Etale i := by dsimp [i]; infer_instance
-  have : Etale (𝟙 c.source.toScheme) := inferInstance
+    rw [AlgebraicGeometry.Scheme.Opens.ι_apply]
+  have : AlgebraicGeometry.Etale i := by dsimp [i]; infer_instance
+  have : AlgebraicGeometry.Etale (𝟙 c.source.toScheme) := inferInstance
   have htarget : schemeFiberDimensionAt j x = schemeFiberDimensionAt c.hom x := by
     have hd := @ringKrullDim_stalk_fiber_eq_of_etale_square _ _ _ _ j (𝟙 c.source.toScheme)
-      b.hom c.hom (inferInstance : Etale (𝟙 c.source.toScheme))
-      (inferInstance : Etale b.hom) hcomp.symm x
+      b.hom c.hom (inferInstance : AlgebraicGeometry.Etale (𝟙 c.source.toScheme))
+      (inferInstance : AlgebraicGeometry.Etale b.hom) hcomp.symm x
     change schemeFiberDimensionAt j x =
       schemeFiberDimensionAt c.hom ((𝟙 c.source.toScheme) x) at hd
     have hxid : (𝟙 c.source.toScheme) x = x := by simp
@@ -216,7 +218,7 @@ private theorem representativeFiberKrullDimension_comp_target
   have hsource : schemeFiberDimensionAt j x = schemeFiberDimensionAt r.hom (i x) := by
     simpa [schemeFiberDimensionAt] using
       @ringKrullDim_stalk_fiber_eq_of_etale_square _ _ _ _ j i b.source.ι r.hom
-        (inferInstance : Etale i) (inferInstance : Etale b.source.ι) hsquare x
+        (inferInstance : AlgebraicGeometry.Etale i) (inferInstance : AlgebraicGeometry.Etale b.source.ι) hsquare x
   change schemeFiberDimensionAt c.hom x =
     schemeFiberDimensionAt r.hom ⟨X.point, r.mem_source⟩
   rw [← hi]
@@ -254,7 +256,7 @@ private theorem hasFiberLocalRingDimension_comp_source
   have hc : MorphismOfGerms.mk c = comp a h := by
     rw [← haR, ← hr]
     exact comp_mk aR r
-  have : Etale aR.hom := haEtale
+  have : AlgebraicGeometry.Etale aR.hom := haEtale
   rw [hasFiberLocalRingDimension_iff_representation d (comp a h) c hc,
     hasFiberLocalRingDimension_iff_representation d h r hr,
     representativeFiberKrullDimension_comp_source aR r]
@@ -271,7 +273,7 @@ private theorem hasFiberLocalRingDimension_comp_target
   have hc : MorphismOfGerms.mk c = comp h b := by
     rw [← hr, ← hbR]
     exact comp_mk r bR
-  have : Etale bR.hom := hbEtale
+  have : AlgebraicGeometry.Etale bR.hom := hbEtale
   rw [hasFiberLocalRingDimension_iff_representation d (comp h b) c hc,
     hasFiberLocalRingDimension_iff_representation d h r hr,
     representativeFiberKrullDimension_comp_target r bR]
@@ -289,3 +291,4 @@ public theorem fiberLocalRingDimension_isEtaleLocalOnSourceAndTarget (d : ℕ∞
   exact hsource.symm.trans (hasFiberLocalRingDimension_comp_target d h' b hb)
 
 end AlgebraicGeometry
+end Stacks

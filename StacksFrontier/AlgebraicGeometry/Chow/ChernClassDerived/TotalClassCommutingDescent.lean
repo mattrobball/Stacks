@@ -228,7 +228,7 @@ to `Y₁` commutes with `c` along `f₁ ≫ h`, then `x` commutes with `c` along
 test scheme of `Y` has a proper birational modification factoring through `f₁` (Stacks 0GUF),
 whose fundamental class is then killed by each difference of composites; Stacks 02UC concludes. -/
 theorem of_isEnvelope {Y₁ : Scheme.{u}} (f₁ : Y₁ ⟶ Y) [LocallyOfFiniteType f₁]
-    (hf₁ : IsEnvelope f₁) (sY₁ : Y₁ ⟶ C.S) [LocallyOfFiniteType sY₁] (hs : f₁ ≫ sY = sY₁)
+    (hf₁ : AlgebraicGeometry.IsEnvelope f₁) (sY₁ : Y₁ ⟶ C.S) [LocallyOfFiniteType sY₁] (hs : f₁ ≫ sY = sY₁)
     {x : TotalChowClass C sY}
     (hx : (res f₁ hs x).CommutesWith C sX g c (f₁ ≫ h) sY₁ (by rw [Category.assoc, hY, hs])) :
     x.CommutesWith C sX g c h sY hY := by

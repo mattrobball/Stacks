@@ -28,6 +28,7 @@ identifications `Cₙ^∧ ≅ B ⧸ aⁿ⁺¹ B` compatible with the transitions
   type `A ⧸ (aⁿ⁺¹)`-algebra smooth over the complement of `V(I)`.
 -/
 
+namespace Stacks
 @[expose] public section
 
 namespace Rig
@@ -130,3 +131,4 @@ end SmoothAlgebraizationTower
 end Rig
 
 end
+end Stacks

@@ -58,11 +58,13 @@ arbitrary ones. Its zeroth power is the structure sheaf, which is what lets the 
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits MonoidalCategory
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits MonoidalCategory
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 section RingedSpace
 
@@ -71,8 +73,8 @@ open Stacks.SheafOfModules.TensorStalkRingedSpace
 variable (X : AlgebraicGeometry.RingedSpace.{u, u})
 
 attribute [local instance] presheafOfModulesMonoidal
-  _root_.SheafOfModules.monoidalCategorySheafTensor
-  _root_.SheafOfModules.symmetricCategorySheafTensor
+  Stacks.SheafOfModules.monoidalCategorySheafTensor
+  Stacks.SheafOfModules.symmetricCategorySheafTensor
 
 /-- A pair of isomorphisms of modules on a ringed space induces an isomorphism of their tensor
 products, namely the induced map on tensor products. -/
@@ -89,24 +91,24 @@ noncomputable def tensorSheafMapIso {F F' G G' : SheafOfModules.{u} (structureSh
 -/
 noncomputable local instance ringedSpaceMonoidal :
     MonoidalCategory (SheafOfModules.{u} (structureSheafRing X)) :=
-  _root_.SheafOfModules.monoidalCategorySheafTensor X.sheaf
+  Stacks.SheafOfModules.monoidalCategorySheafTensor X.sheaf
 
 /-- The monoidal structure `ringedSpaceMonoidal` on modules over a ringed space is braided. -/
 noncomputable local instance ringedSpaceBraided :
     BraidedCategory (SheafOfModules.{u} (structureSheafRing X)) :=
-  (_root_.SheafOfModules.symmetricCategorySheafTensor X.sheaf).toBraidedCategory
+  (Stacks.SheafOfModules.symmetricCategorySheafTensor X.sheaf).toBraidedCategory
 
 /-- Tensoring with the structure sheaf on the left changes nothing. -/
 noncomputable def tensorSheafUnitLeft (F : SheafOfModules.{u} (structureSheafRing X)) :
     (((Stacks.SheafOfModules.Tensor.sheafTensor.{u, u, u, u, u} X.sheaf).obj
       ((SheafOfModules.unit (structureSheafRing X)))).obj (F)) ≅ F :=
-  (_root_.SheafOfModules.monoidalCategorySheafTensor X.sheaf).toMonoidalCategoryStruct.leftUnitor F
+  (Stacks.SheafOfModules.monoidalCategorySheafTensor X.sheaf).toMonoidalCategoryStruct.leftUnitor F
 
 /-- Tensoring with the structure sheaf on the right changes nothing. -/
 noncomputable def tensorSheafUnitRight (F : SheafOfModules.{u} (structureSheafRing X)) :
     (((Stacks.SheafOfModules.Tensor.sheafTensor.{u, u, u, u, u} X.sheaf).obj (F)).obj
       ((SheafOfModules.unit (structureSheafRing X)))) ≅ F :=
-  (_root_.SheafOfModules.monoidalCategorySheafTensor X.sheaf).toMonoidalCategoryStruct.rightUnitor F
+  (Stacks.SheafOfModules.monoidalCategorySheafTensor X.sheaf).toMonoidalCategoryStruct.rightUnitor F
 
 /-- The tensor product of modules on a ringed space is associative. -/
 noncomputable def tensorSheafAssoc (F G H : SheafOfModules.{u} (structureSheafRing X)) :
@@ -116,7 +118,7 @@ noncomputable def tensorSheafAssoc (F G H : SheafOfModules.{u} (structureSheafRi
       (((Stacks.SheafOfModules.Tensor.sheafTensor.{u, u, u, u, u} X.sheaf).obj (F)).obj
         (((((Stacks.SheafOfModules.Tensor.sheafTensor.{u, u, u, u, u} X.sheaf).obj (G)).obj
           (H))))) :=
-  (_root_.SheafOfModules.monoidalCategorySheafTensor X.sheaf).toMonoidalCategoryStruct.associator
+  (Stacks.SheafOfModules.monoidalCategorySheafTensor X.sheaf).toMonoidalCategoryStruct.associator
     F G H
 
 /-- The middle two factors of a fourfold tensor product of modules on a ringed space may be
@@ -160,7 +162,7 @@ end RingedSpace
 
 section Scheme
 
-variable {X Y S : Scheme.{u}} (f : X ⟶ S) (g : Y ⟶ S)
+variable {X Y S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S) (g : Y ⟶ S)
 
 /-- The external tensor product of the two structure sheaves is the structure sheaf of the
 fibre product. -/
@@ -205,3 +207,4 @@ noncomputable def externalTensorProductNPowIso (E : X.Modules) (G : Y.Modules) (
 end Scheme
 
 end AlgebraicGeometry
+end Stacks

@@ -46,15 +46,17 @@ the universes of the library's Tag 095R in the model `EtaleModules`.
 * [Stacks Project, Tag 095R](https://stacks.math.columbia.edu/tag/095R)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 attribute [-instance] Stacks.EtaleCohomology.preservesLeftKanExtensions_forget_smallEtaleBaseChange
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 open Stacks.EtaleCohomology
 
@@ -74,7 +76,7 @@ transported from Mathlib's small étale sites along the equivalences
 (`AlgebraicGeometry.SmallEtale.toEtaleSitePushforwardBaseChangeIso`). -/
 @[sga "4 IX 2.14" "(i), A-module variant", sga "5 I 1.14" "b)"]
 public theorem isConstructibleModuleSheaf_smallPushforward_of_isFinite
-    [IsFinite (B.inclusion.map p)] (hfp : FinitePresentation (B.inclusion.map p))
+    [AlgebraicGeometry.IsFinite (B.inclusion.map p)] (hfp : FinitePresentation (B.inclusion.map p))
     (F : Sheaf (SmallEtale.topology B T.obj T.property) (ModuleCat.{u + 1} Λ))
     (hF : IsConstructibleModuleSheaf B T Λ F) :
     IsConstructibleModuleSheaf B S Λ ((B.smallPushforward p (ModuleCat.{u + 1} Λ)).obj F) := by
@@ -94,3 +96,4 @@ public theorem isConstructibleModuleSheaf_smallPushforward_of_isFinite
 end AlgebraicGeometry
 
 end
+end Stacks

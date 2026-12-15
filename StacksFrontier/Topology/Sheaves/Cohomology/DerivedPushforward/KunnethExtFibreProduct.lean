@@ -62,9 +62,9 @@ theorem isIso_kunnethExtMap_fibreProduct
     [QuasiCompact a] [QuasiSeparated a] [QuasiCompact b] [QuasiSeparated b]
     (hTor : AlgebraicGeometry.TorIndependent a b)
     (K K' : DerivedCategory X.Modules) (M M' : DerivedCategory Y.Modules)
-    (hK : RingedSpace.IsPerfect (X := X.toRingedSpace) K)
+    (hK : AlgebraicGeometry.RingedSpace.IsPerfect (X := X.toRingedSpace) K)
     (hK' : IsDQCoh (R := X.ringCatSheaf) K')
-    (hM : RingedSpace.IsPerfect (X := Y.toRingedSpace) M)
+    (hM : AlgebraicGeometry.RingedSpace.IsPerfect (X := Y.toRingedSpace) M)
     (hM' : IsDQCoh (R := Y.ringCatSheaf) M') :
     IsIso (kunnethExtMap a.toLRSHom.toShHom b.toLRSHom.toShHom
       (pullback.fst a b).toLRSHom.toShHom (pullback.snd a b).toLRSHom.toShHom

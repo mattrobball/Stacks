@@ -81,9 +81,11 @@ hypotheses of the geometric corollary, which are precisely the source's two geom
 * [Stacks Project, Tag 0BEJ](https://stacks.math.columbia.edu/tag/0BEJ)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
 namespace MvPolynomial
+open scoped _root_.MvPolynomial
 
 variable {r : ℕ}
 
@@ -107,17 +109,17 @@ theorem exists_totalDegree_le_of_dimension_descent {S : Type*} (dim : S → ℕ)
     (chi : S → (Fin r → ℤ) → ℚ)
     (hbase : ∀ F : S, dim F = 0 →
       ∃ P : MvPolynomial (Fin r) ℚ, P.totalDegree ≤ 0 ∧
-        ∀ n : Fin r → ℤ, eval (fun j => (n j : ℚ)) P = chi F n)
+        ∀ n : Fin r → ℤ, _root_.MvPolynomial.eval (fun j => (n j : ℚ)) P = chi F n)
     (hstep : ∀ F : S, dim F ≠ 0 → ∀ i : Fin r,
       ∃ G₁ G₂ : S, dim G₁ < dim F ∧ dim G₂ < dim F ∧
         ∀ n : Fin r → ℤ,
           chi F (Function.update n i (n i + 1)) - chi F n = chi G₁ n - chi G₂ n)
     (F : S) :
     ∃ P : MvPolynomial (Fin r) ℚ, P.totalDegree ≤ dim F ∧
-      ∀ n : Fin r → ℤ, eval (fun j => (n j : ℚ)) P = chi F n := by
+      ∀ n : Fin r → ℤ, _root_.MvPolynomial.eval (fun j => (n j : ℚ)) P = chi F n := by
   suffices key : ∀ d : ℕ, ∀ F : S, dim F ≤ d →
       ∃ P : MvPolynomial (Fin r) ℚ, P.totalDegree ≤ dim F ∧
-        ∀ n : Fin r → ℤ, eval (fun j => (n j : ℚ)) P = chi F n from
+        ∀ n : Fin r → ℤ, _root_.MvPolynomial.eval (fun j => (n j : ℚ)) P = chi F n from
     key (dim F) F le_rfl
   intro d
   induction d using Nat.strong_induction_on with
@@ -128,14 +130,14 @@ theorem exists_totalDegree_le_of_dimension_descent {S : Type*} (dim : S → ℕ)
       exact ⟨P, by omega, hP⟩
     · choose G₁ G₂ hG₁ hG₂ hchi using hstep F h0
       have hdiff : ∀ i : Fin r, ∃ Q : MvPolynomial (Fin r) ℚ, Q.totalDegree ≤ dim F - 1 ∧
-          ∀ n : Fin r → ℤ, eval (fun j => (n j : ℚ)) Q
+          ∀ n : Fin r → ℤ, _root_.MvPolynomial.eval (fun j => (n j : ℚ)) Q
             = chi F (Function.update n i (n i + 1)) - chi F n := fun i => by
         have h₁ := hG₁ i
         have h₂ := hG₂ i
         obtain ⟨P₁, hd₁, hP₁⟩ := ih (dim (G₁ i)) (by omega) (G₁ i) le_rfl
         obtain ⟨P₂, hd₂, hP₂⟩ := ih (dim (G₂ i)) (by omega) (G₂ i) le_rfl
         refine ⟨P₁ - P₂, ?_, fun n => ?_⟩
-        · have := totalDegree_sub P₁ P₂
+        · have := _root_.MvPolynomial.totalDegree_sub P₁ P₂
           omega
         · simp only [map_sub, hP₁ n, hP₂ n]
           exact (hchi i n).symm
@@ -147,13 +149,14 @@ theorem exists_totalDegree_le_of_dimension_descent {S : Type*} (dim : S → ℕ)
 end MvPolynomial
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
-open CategoryTheory
+open _root_.CategoryTheory
 open Stacks.SheafOfModules.TensorSheafification
 
 universe u
 
-variable (k : Type u) [Field k] {X : Scheme.{u}} (f : X ⟶ Spec (.of k)) [IsProper f] {r : ℕ}
+variable (k : Type u) [Field k] {X : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ AlgebraicGeometry.Spec (.of k)) [AlgebraicGeometry.IsProper f] {r : ℕ}
   (L : Fin r → X.Modules)
   [∀ i, SheafOfModules.IsInvertible X.presheaf X.ringCatSheaf.property (L i)]
 
@@ -177,14 +180,14 @@ The hypothesis `hdim` is not a restriction on `F`: it fixes the meaning of `dim 
 realized by the support, which is what makes the conclusion's degree bound a statement about the
 support rather than about the chosen `dim`. -/
 theorem exists_eulerPolynomial_twistedSheaf_of_dimension_descent (dim : X.Modules → ℕ)
-    (hbase : ∀ (G : X.Modules) (hG : SheafOfModules.IsCoherent G), dim G = 0 →
+    (hbase : ∀ (G : X.Modules) (hG : Root.SheafOfModules.IsCoherent G), dim G = 0 →
       ∃ P : MvPolynomial (Fin r) ℚ, P.totalDegree ≤ 0 ∧
         ∀ n : Fin r → ℤ, MvPolynomial.eval (fun j => (n j : ℚ)) P
           = (@eulerCharacteristic k _ X f _ (twistedSheaf G L n)
               (@twistedSheaf_isCoherent X r G L _ hG n) : ℚ))
-    (hstep : ∀ (G : X.Modules) (hG : SheafOfModules.IsCoherent G), dim G ≠ 0 → ∀ i : Fin r,
-      ∃ (G₁ G₂ : X.Modules) (hG₁ : SheafOfModules.IsCoherent G₁)
-        (hG₂ : SheafOfModules.IsCoherent G₂), dim G₁ < dim G ∧ dim G₂ < dim G ∧
+    (hstep : ∀ (G : X.Modules) (hG : Root.SheafOfModules.IsCoherent G), dim G ≠ 0 → ∀ i : Fin r,
+      ∃ (G₁ G₂ : X.Modules) (hG₁ : Root.SheafOfModules.IsCoherent G₁)
+        (hG₂ : Root.SheafOfModules.IsCoherent G₂), dim G₁ < dim G ∧ dim G₂ < dim G ∧
         ∀ n : Fin r → ℤ,
           (@eulerCharacteristic k _ X f _ (twistedSheaf G L (Function.update n i (n i + 1)))
               (@twistedSheaf_isCoherent X r G L _ hG _) : ℚ)
@@ -194,7 +197,7 @@ theorem exists_eulerPolynomial_twistedSheaf_of_dimension_descent (dim : X.Module
                 (@twistedSheaf_isCoherent X r G₁ L _ hG₁ n) : ℚ)
               - (@eulerCharacteristic k _ X f _ (twistedSheaf G₂ L n)
                   (@twistedSheaf_isCoherent X r G₂ L _ hG₂ n) : ℚ))
-    (F : X.Modules) (hF : SheafOfModules.IsCoherent F)
+    (F : X.Modules) (hF : Root.SheafOfModules.IsCoherent F)
     (hdim : ((dim F : ℕ) : WithBot ℕ∞) ≤ topologicalKrullDim (SheafOfModules.supp F)) :
     ∃ P : MvPolynomial (Fin r) ℚ,
       (P = 0 ∨ (P.totalDegree : WithBot ℕ∞) ≤
@@ -204,7 +207,7 @@ theorem exists_eulerPolynomial_twistedSheaf_of_dimension_descent (dim : X.Module
             (@twistedSheaf_isCoherent X r F L _ hF n) : ℚ) := by
   obtain ⟨P, hdeg, hP⟩ :=
     MvPolynomial.exists_totalDegree_le_of_dimension_descent
-      (S := {G : X.Modules // SheafOfModules.IsCoherent G}) (fun G => dim G.val)
+      (S := {G : X.Modules // Root.SheafOfModules.IsCoherent G}) (fun G => dim G.val)
       (fun G n => (@eulerCharacteristic k _ X f _ (twistedSheaf G.val L n)
         (@twistedSheaf_isCoherent X r G.val L _ G.property n) : ℚ))
       (fun G hG => hbase G.val G.property hG)
@@ -217,3 +220,4 @@ theorem exists_eulerPolynomial_twistedSheaf_of_dimension_descent (dim : X.Module
 end AlgebraicGeometry
 
 end
+end Stacks

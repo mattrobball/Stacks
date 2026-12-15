@@ -55,14 +55,16 @@ by `AlgebraicGeometry.Scheme.Hom.locallyHasFiniteTorDimension_baseOpen_iff`.
 * [Stacks Project, Tag 0DI7](https://stacks.math.columbia.edu/tag/0DI7)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 open Stacks.Cohomology.DerivedAdjunctionOnRingedSpaces (derivedPullback)
 
 universe u
 
 namespace CategoryTheory.IsPullback
+open scoped _root_.CategoryTheory.IsPullback
 
 variable {C : Type*} [Category* C] {P X Y Z Z' : C} {fst : P ⟶ X} {snd : P ⟶ Y} {f : X ⟶ Z}
   {g : Y ⟶ Z}
@@ -76,6 +78,7 @@ theorem of_comp_isIso_target (e : Z ⟶ Z') [IsIso e] (h : IsPullback fst snd (f
 end CategoryTheory.IsPullback
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance 10000] HasDerivedCategory.standard
 
@@ -83,8 +86,8 @@ namespace RelativeDescentSituation
 
 attribute [local instance] isDirected_laterIndex
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
-  {hZ : B.Contains (⊤_ Scheme.{u})} {I : Type u} [Preorder I] [IsDirected I (· ≤ ·)]
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
+  {hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u})} {I : Type u} [Preorder I] [IsDirected I (· ≤ ·)]
   {D : RelativeDescentSituation B S hS hZ I}
 
 variable (D) in
@@ -156,12 +159,12 @@ theorem isIso_toScheme_q_laterIndexBase :
   have := RV.isIso_q_laterIndexBase
   infer_instance
 
-variable (hflat : Flat ((BigFppfOver.toScheme B S hS).map t))
-  (hlfp : LocallyOfFinitePresentation ((BigFppfOver.toScheme B S hS).map t))
+variable (hflat : AlgebraicGeometry.Flat ((BigFppfOver.toScheme B S hS).map t))
+  (hlfp : AlgebraicGeometry.LocallyOfFinitePresentation ((BigFppfOver.toScheme B S hS).map t))
 
 include hflat in
 /-- If `t` is flat on underlying schemes, then so is `chartMap t`. -/
-theorem flat_toScheme_chartMap : Flat ((BigFppfOver.toScheme B S hS).map (RV.chartMap t)) := by
+theorem flat_toScheme_chartMap : AlgebraicGeometry.Flat ((BigFppfOver.toScheme B S hS).map (RV.chartMap t)) := by
   have := RV.isIso_q_laterIndexBase
   rw [chartMap, Functor.map_comp, Functor.map_inv]
   infer_instance
@@ -173,7 +176,7 @@ theorem finitePresentation_toScheme_chartMap :
     FinitePresentation ((BigFppfOver.toScheme B S hS).map (RV.chartMap t)) := by
   have := RV.isIso_q_laterIndexBase
   have := RV.isAffine_W (laterIndexBase D)
-  have : IsAffine ((BigFppfOver.toScheme B S hS).obj ((BigAffineFppf.inclusion B S hS).obj Z')) :=
+  have : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj ((BigAffineFppf.inclusion B S hS).obj Z')) :=
     Z'.property
   refine FinitePresentation.mk ?_ inferInstance inferInstance
   rw [chartMap, Functor.map_comp, Functor.map_inv]
@@ -200,7 +203,7 @@ theorem isPullback_chartStage (j : D.LaterIndex) :
       ((BigFppfOver.toScheme B S hS).map
         (RV.W.map (homOfLE (show laterIndexBase D ≤ j from j.property)).op)) := by
   have := RV.isIso_toScheme_q_laterIndexBase
-  refine IsPullback.of_comp_isIso_target
+  refine CategoryTheory.IsPullback.of_comp_isIso_target
     ((BigFppfOver.toScheme B S hS).map (RV.q (laterIndexBase D))) ?_
   rw [toScheme_chartMap_comp, ← Functor.map_comp, RV.map_q]
   exact (RV.isPullback_mapOfComp R t ht j).flip
@@ -213,7 +216,7 @@ theorem isPullback_chartLimit :
       ((BigFppfOver.toScheme B S hS).map (RV.chartMap t))
       ((BigFppfOver.toScheme B S hS).map (RV.c.π.app (op (laterIndexBase D)))) := by
   have := RV.isIso_toScheme_q_laterIndexBase
-  refine IsPullback.of_comp_isIso_target
+  refine CategoryTheory.IsPullback.of_comp_isIso_target
     ((BigFppfOver.toScheme B S hS).map (RV.q (laterIndexBase D))) ?_
   rw [toScheme_chartMap_comp, ← Functor.map_comp, RV.π_q]
   exact (Stack.ChartBaseChange.isPullback_toScheme_of_isPullback_yoneda
@@ -522,8 +525,8 @@ theorem zariskiModelHomDescent_of_affineChart (hD : D.IsSchemeLimit) {V Z' : Big
     {z : yoneda.obj ((BigAffineFppf.inclusion B S hS).obj Z') ⟶ D.Y.obj (op D.i₀)}
     (w : yoneda.obj ((BigAffineFppf.inclusion B S hS).obj V) ⟶ D.Y.obj (op D.i₀))
     (t : (BigAffineFppf.inclusion B S hS).obj Z' ⟶ (BigAffineFppf.inclusion B S hS).obj V)
-    (ht : yoneda.map t ≫ w = z) (hflat : Flat ((BigFppfOver.toScheme B S hS).map t))
-    (hlfp : LocallyOfFinitePresentation ((BigFppfOver.toScheme B S hS).map t))
+    (ht : yoneda.map t ≫ w = z) (hflat : AlgebraicGeometry.Flat ((BigFppfOver.toScheme B S hS).map t))
+    (hlfp : AlgebraicGeometry.LocallyOfFinitePresentation ((BigFppfOver.toScheme B S hS).map t))
     (R : D.AffineBaseChangeRepresentation Z' z)
     (K L : DerivedCategory (SheafOfModules.{u} (structureSheafRing
       ((BigFppfOver.toScheme B S hS).obj ((BigAffineFppf.inclusion B S hS).obj Z')).toRingedSpace)))
@@ -548,7 +551,7 @@ theorem zariskiModelHomDescent_of_affineChart (hD : D.IsSchemeLimit) {V Z' : Big
   let RV := D.affineBaseChangeRepresentation V w hD.1
   have hRV := Classical.choice (hD.2 V w RV)
   have := RV.isIso_toScheme_q_laterIndexBase
-  have : IsAffine ((BigFppfOver.toScheme B S hS).obj ((BigAffineFppf.inclusion B S hS).obj Z')) :=
+  have : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj ((BigAffineFppf.inclusion B S hS).obj Z')) :=
     Z'.property
   have htor := (Scheme.Hom.locallyHasFiniteTorDimension_baseOpen_iff
     ((BigFppfOver.toScheme B S hS).map (RV.chartMap t))
@@ -563,3 +566,4 @@ end RelativeDescentSituation
 end AlgebraicGeometry.Space
 
 end
+end Stacks

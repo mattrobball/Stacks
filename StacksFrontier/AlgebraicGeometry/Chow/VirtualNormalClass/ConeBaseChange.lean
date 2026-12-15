@@ -40,7 +40,7 @@ Stacks 0FBK, read on the opens `C_{Z'}X' ⊆ W'_∞` and `C_ZX ⊆ W_∞`.
 @[expose] public noncomputable section
 
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits Opposite TopologicalSpace
-open RingedSpaceModuleAdjunction Stacks.AlgebraicGeometry.ReflexiveModules
+open _root_.Stacks.RingedSpaceModuleAdjunction Stacks.AlgebraicGeometry.ReflexiveModules
 open Stacks.Conormal (coborderIdeal)
 
 universe u
@@ -110,12 +110,12 @@ theorem Comparison.comm_degreeOne : Φ.map ≫ 𝒩'.surjectionDegreeOne =
 `N' = 𝐕(𝒩'^∨) ≅ 𝐕(g^*(𝒩^∨)) = N ×_Z Z' ⟶ N`, the first arrow induced by the comparison
 isomorphism and the second the projection. -/
 def Comparison.bundleMap :
-    Scheme.Modules.vectorBundle Z' (dualSheaf 𝒩'.bundle) ⟶
-      Scheme.Modules.vectorBundle Z (dualSheaf 𝒩.bundle) :=
-  (Scheme.Modules.vectorBundleMap Z'
+    AlgebraicGeometry.Scheme.Modules.vectorBundle Z' (dualSheaf 𝒩'.bundle) ⟶
+      AlgebraicGeometry.Scheme.Modules.vectorBundle Z (dualSheaf 𝒩.bundle) :=
+  (AlgebraicGeometry.Scheme.Modules.vectorBundleMap Z'
       (F := (Scheme.Modules.pullback g).obj (dualSheaf 𝒩.bundle))
       (G := dualSheaf 𝒩'.bundle) Φ.map).left ≫
-    Scheme.Modules.vectorBundleBaseChangeMap g (dualSheaf 𝒩.bundle)
+    AlgebraicGeometry.Scheme.Modules.vectorBundleBaseChangeMap g (dualSheaf 𝒩.bundle)
 
 /-- **The closed immersions `C_ZX ⟶ N` are compatible with base change**: the morphism of normal
 cones `C_{Z'}X' ⟶ C_ZX` followed by `C_ZX ⟶ N` is `C_{Z'}X' ⟶ N'` followed by `Ψ : N' ⟶ N`. -/
@@ -126,15 +126,15 @@ theorem normalConeMapOfSquare_comp_coneEmbedding :
     (Stacks.Conormal.conormalSheafDegreeOne i)
   have hg2 := Stacks.Conormal.normalConeMapOfSquare_comp_normalConeToNormalBundle
     i' i g h sq.w.symm
-  have hnat := Scheme.Modules.vectorBundleMap_pullback_comp_vectorBundleBaseChangeMap
+  have hnat := AlgebraicGeometry.Scheme.Modules.vectorBundleMap_pullback_comp_vectorBundleBaseChangeMap
     g (dualSheaf 𝒩.bundle) 𝒩.surjectionDegreeOne
-  have hc1 := Scheme.Modules.vectorBundleMap_comp Z'
+  have hc1 := AlgebraicGeometry.Scheme.Modules.vectorBundleMap_comp Z'
     ((Scheme.Modules.pullback g).map 𝒩.surjectionDegreeOne)
     (Stacks.Conormal.canonicalPullbackHomOne i' i g h sq.w.symm)
-  have hc2 := Scheme.Modules.vectorBundleMap_comp Z'
+  have hc2 := AlgebraicGeometry.Scheme.Modules.vectorBundleMap_comp Z'
     (F := (Scheme.Modules.pullback g).obj (dualSheaf 𝒩.bundle))
     (G := dualSheaf 𝒩'.bundle) Φ.map 𝒩'.surjectionDegreeOne
-  have hc2' := (congrArg (Scheme.Modules.vectorBundleMap Z'
+  have hc2' := (congrArg (AlgebraicGeometry.Scheme.Modules.vectorBundleMap Z'
     (F := (Scheme.Modules.pullback g).obj (dualSheaf 𝒩.bundle))
     (G := Stacks.Conormal.conormalSheafDegreeOne i')) Φ.comm_degreeOne).symm.trans hc2
   have hc := congrArg (fun φ => φ.left) (hc1.symm.trans hc2')

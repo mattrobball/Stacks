@@ -70,9 +70,10 @@ variable and which are applied by `exact`. No option is set and nothing is made 
   morphism `f`.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CochainComplex.HomComplex
+open _root_.CategoryTheory _root_.CochainComplex.HomComplex
 
 universe u
 
@@ -88,6 +89,7 @@ private theorem CategoryTheory.comp_comp_id {D : Type*} [Category D] {X Y Z : D}
   rw [Category.comp_id]
 
 namespace CochainComplex
+open scoped _root_.CochainComplex
 
 variable (A : Type u) [Category.{0} A] [Preadditive A] (K : CochainComplex A ℤ)
 
@@ -148,3 +150,4 @@ theorem map_comp_commShiftIso_mk (n : ℤ) (Y : CochainComplex A ℤ)
 end CochainComplex
 
 end
+end Stacks

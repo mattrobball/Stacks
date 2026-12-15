@@ -94,21 +94,23 @@ Stacks 05UK; the two are exchanged by `AlgebraicGeometry.Space.mono_hom_iff_mono
 * [Stacks Project, Tag 0AHJ](https://stacks.math.columbia.edu/tag/0AHJ)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 namespace AlgebraicGeometry.Stack.AlgebraicStacks
+open scoped _root_.AlgebraicGeometry
 
 universe u w
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {𝒳 𝒴 : AlgebraicStacks.{u, w} B S hS}
 
 /-- A monomorphism of algebraic stacks has a full and faithful underlying functor. -/
 private theorem full_and_faithful_of_isMonomorphism (g : 𝒳 ⟶ 𝒴) (hm : IsMonomorphism B S hS g) :
-    (CatFiberedInGroupoids.homFunctor g.hom).Full ∧
-      (CatFiberedInGroupoids.homFunctor g.hom).Faithful :=
+    (CategoryTheory.CatFiberedInGroupoids.homFunctor g.hom).Full ∧
+      (CategoryTheory.CatFiberedInGroupoids.homFunctor g.hom).Faithful :=
   Stack.full_and_faithful_homFunctor_of_mono_representingMaps B S hS g.hom hm.1
     fun U y hy F hF he => (Space.mono_hom_iff_mono B S hS _).2 (hm.2 U y hy F hF he)
 
@@ -140,10 +142,10 @@ the "if" direction is the implication (2) ⟹ (3) of **Stacks 04Y5** at `f`. -/
 theorem isMonomorphism_iff_isEquivalence_relativeDiagonal (f : 𝒳 ⟶ 𝒴) :
     IsMonomorphism B S hS f ↔
       Functor.IsEquivalence
-        (CatFiberedInGroupoids.homFunctor (relativeDiagonalAlgebraicStacks B S hS f).hom) := by
-  have hdiag := TwoFibreProductOver.full_and_faithful_iff_isEquivalence_diagonal
+        (CategoryTheory.CatFiberedInGroupoids.homFunctor (relativeDiagonalAlgebraicStacks B S hS f).hom) := by
+  have hdiag := CategoryTheory.TwoFibreProductOver.full_and_faithful_iff_isEquivalence_diagonal
     𝒳.val.isFiberedInGroupoids 𝒴.val.isFiberedInGroupoids
-    (CatFiberedInGroupoids.homFunctor_comp_p f.hom)
+    (CategoryTheory.CatFiberedInGroupoids.homFunctor_comp_p f.hom)
   refine ⟨fun hm => ?_, fun h => ?_⟩
   · exact hdiag.1 (full_and_faithful_of_isMonomorphism B S hS f hm)
   · exact isMonomorphism_of_full_and_faithful B S hS f (hdiag.2 h).1 (hdiag.2 h).2
@@ -164,8 +166,8 @@ theorem isRepresentableByAlgebraicSpaces_iff_isMonomorphism_relativeDiagonal (f 
       IsMonomorphism B S hS (relativeDiagonalAlgebraicStacks B S hS f) := by
   refine ⟨isMonomorphism_relativeDiagonal_of_isRepresentableByAlgebraicSpaces B S hS f,
     fun hm => isRepresentableByAlgebraicSpaces_of_faithful B S hS f ?_⟩
-  exact TwoFibreProductOver.faithful_of_full_diagonal
-    (CatFiberedInGroupoids.homFunctor_comp_p f.hom)
+  exact CategoryTheory.TwoFibreProductOver.faithful_of_full_diagonal
+    (CategoryTheory.CatFiberedInGroupoids.homFunctor_comp_p f.hom)
     (full_and_faithful_of_isMonomorphism B S hS _ hm).1
 
 /-- **Stacks 0AHJ, the final assertion.** The second relative diagonal `Δ_{f,2}` of any
@@ -185,3 +187,4 @@ theorem isMonomorphism_secondRelativeDiagonal (f : 𝒳 ⟶ 𝒴) :
 end AlgebraicGeometry.Stack.AlgebraicStacks
 
 end
+end Stacks

@@ -238,7 +238,7 @@ instance (d : ℕ) (τ : Option (Fin (d + 1))) : IsClosedImmersion (ε W z d τ)
 
 /-- The doubled lines over distinct pieces have disjoint images. -/
 theorem ε_disjoint (d : ℕ) :
-    Pairwise fun τ τ' ↦ Disjoint (Set.range (ε W z d τ)) (Set.range (ε W z d τ')) := by
+    _root_.Pairwise fun τ τ' ↦ Disjoint (Set.range (ε W z d τ)) (Set.range (ε W z d τ')) := by
   intro τ τ' h
   rw [range_ε, range_ε]
   exact (range_sigmaι_disjoint W z d h).preimage _
@@ -258,7 +258,7 @@ def coords₂ (d : ℕ) (a : Fin (d + 1)) : Fin (d - a) → Γ((component W z d 
 /-- The universal family over the piece over `W`: the zero scheme, in both charts, of the
 universal monic polynomial of degree `d`. -/
 def familyNone (d : ℕ) : HilbertFamily (doubledLine W) (component W z d none) d where
-  ideal := (zeroIdeal _ (monicOfCoeffs (coordsNone W z d))).comap (foldT W _)
+  ideal := (zeroIdeal _ (Polynomial.monicOfCoeffs (coordsNone W z d))).comap (foldT W _)
   isFiniteLocallyFreeOfRank := by
     have := isIso_chartT W _ (component_none_hom_mem W z d) true
     refine (isFiniteLocallyFreeOfRank_comap_iff_of_isIso (chartT W _ true) _ _
@@ -270,22 +270,22 @@ def familyNone (d : ℕ) : HilbertFamily (doubledLine W) (component W z d none) 
 universal monic polynomial of degree `d`. -/
 theorem familyNone_comap (d : ℕ) (b : Bool) :
     (familyNone W z d).ideal.comap (chartT W _ b) =
-      zeroIdeal _ (monicOfCoeffs (coordsNone W z d)) := by
+      zeroIdeal _ (Polynomial.monicOfCoeffs (coordsNone W z d)) := by
   rw [familyNone, ← Scheme.IdealSheafData.comap_comp, chartT_foldT,
     Scheme.IdealSheafData.comap_id]
 
 /-- The chart ideals of the universal family over the `a`-th piece over `Z`. -/
 def chartIdeals (d : ℕ) (a : Fin (d + 1)) :
     Bool → (ambient (component W z d (some a))).IdealSheafData
-  | true => zeroIdeal _ (monicOfCoeffs (coords₁ W z d a))
-  | false => zeroIdeal _ (monicOfCoeffs (coords₂ W z d a))
+  | true => zeroIdeal _ (Polynomial.monicOfCoeffs (coords₁ W z d a))
+  | false => zeroIdeal _ (Polynomial.monicOfCoeffs (coords₂ W z d a))
 
 variable (hzW : ∀ x, z x ∉ W)
 include hzW
 
 /-- Over a piece over `Z`, the two charts of the doubled line have disjoint images. -/
 theorem chartT_disjoint (d : ℕ) (a : Fin (d + 1)) :
-    Pairwise fun b b' : Bool ↦ Disjoint (Set.range (chartT W (component W z d (some a)) b))
+    _root_.Pairwise fun b b' : Bool ↦ Disjoint (Set.range (chartT W (component W z d (some a)) b))
       (Set.range (chartT W (component W z d (some a)) b')) := by
   have h := range_chartT_false_eq_compl W _ (component_some_hom_not_mem W z hzW d a)
   intro b b' hbb'
@@ -391,7 +391,7 @@ omit hzW [IsAffine Z] in
 /-- Over an affine base, monic polynomials cutting out the same subscheme of the affine line have
 the same coefficients. -/
 theorem eq_of_zeroIdeal_eq {V : Over S} [IsAffine V.left] {d : ℕ} {c c' : Fin d → Γ(V.left, ⊤)}
-    (h : zeroIdeal V (monicOfCoeffs c) = zeroIdeal V (monicOfCoeffs c')) : c = c' := by
+    (h : zeroIdeal V (Polynomial.monicOfCoeffs c) = zeroIdeal V (Polynomial.monicOfCoeffs c')) : c = c' := by
   obtain ⟨c₀, -, huniq⟩ := existsUnique_eq_monicFamily V (monicFamily V c')
   exact (huniq c (HilbertFamily.ext h)).trans (huniq c' rfl).symm
 
@@ -400,8 +400,8 @@ omit hzW [IsAffine Z] in
 is the zero scheme of the monic polynomial with coefficients the pullbacks of `c` along `g`. -/
 theorem comap_zeroIdeal_coords {V : Over S} {C : Over S} (g : V ⟶ C) {n : ℕ}
     (c : Fin n → Γ(C.left, ⊤)) :
-    (zeroIdeal C (monicOfCoeffs c)).comap (familyBaseChangeMap (line S) g) =
-      zeroIdeal V (monicOfCoeffs fun i ↦ g.left.appTop (c i)) := by
+    (zeroIdeal C (Polynomial.monicOfCoeffs c)).comap (familyBaseChangeMap (line S) g) =
+      zeroIdeal V (Polynomial.monicOfCoeffs fun i ↦ g.left.appTop (c i)) := by
   rw [comap_zeroIdeal, map_monicOfCoeffs]
 
 /-- The chart pieces of the pullback of the universal family over a piece over `Z` along `h` are
@@ -410,9 +410,9 @@ first and of the last coordinates. -/
 theorem comap_chartT_baseChange_some {V : Over S} {d : ℕ} {a : Fin (d + 1)}
     (h : V ⟶ component W z d (some a)) :
     (baseChange (doubledLine W) h (familySome W z hzW d a)).ideal.comap (chartT W V true) =
-        zeroIdeal V (monicOfCoeffs fun i ↦ h.left.appTop (coords₁ W z d a i)) ∧
+        zeroIdeal V (Polynomial.monicOfCoeffs fun i ↦ h.left.appTop (coords₁ W z d a i)) ∧
       (baseChange (doubledLine W) h (familySome W z hzW d a)).ideal.comap (chartT W V false) =
-        zeroIdeal V (monicOfCoeffs fun i ↦ h.left.appTop (coords₂ W z d a i)) := by
+        zeroIdeal V (Polynomial.monicOfCoeffs fun i ↦ h.left.appTop (coords₂ W z d a i)) := by
   refine ⟨?_, ?_⟩ <;> rw [comap_chartT_baseChange, familySome, glue_chartIdeals_comap W z hzW] <;>
     exact comap_zeroIdeal_coords h _
 
@@ -423,7 +423,7 @@ coordinates along `h`. -/
 theorem comap_chartT_baseChange_none {V : Over S} {d : ℕ} (h : V ⟶ component W z d none)
     (b : Bool) :
     (baseChange (doubledLine W) h (familyNone W z d)).ideal.comap (chartT W V b) =
-      zeroIdeal V (monicOfCoeffs fun i ↦ h.left.appTop (coordsNone W z d i)) := by
+      zeroIdeal V (Polynomial.monicOfCoeffs fun i ↦ h.left.appTop (coordsNone W z d i)) := by
   rw [comap_chartT_baseChange, familyNone_comap]
   exact comap_zeroIdeal_coords h _
 
@@ -534,7 +534,7 @@ theorem exists_classifying_of_mem {T : Over S} {d : ℕ} (D : HilbertFamily (dou
   rw [baseChange_comp_ιH]
   refine family_ext_of_charts W fun b ↦ ?_
   have hcoord : (fun i ↦ (homNone (z := z) hV c).left.appTop (coordsNone W z d i)) = c :=
-    funext fun i ↦ homNone_coord hV c i
+    _root_.funext fun i ↦ homNone_coord hV c i
   change _ = (baseChange (doubledLine W) (Over.restrictι T V) D).ideal.comap _
   rw [familyComponent, comap_chartT_baseChange_none, hcoord,
     ← chartT_true_eq_false' W (Over.restrict T V) hV b]
@@ -603,9 +603,9 @@ theorem exists_classifying_of_not_mem {T : Over S} {d : ℕ}
   refine ⟨V', i, hi, ⟨t₀, htV⟩, rfl, homSome hfac hV' a c₁ c₂ ≫ ιH W z d (some a), ?_⟩
   rw [baseChange_comp_ιH]
   have e₁ : (fun j ↦ (homSome hfac hV' a c₁ c₂).left.appTop (coords₁ W z d a j)) = c₁ :=
-    funext fun j ↦ homSome_coord hfac hV' a c₁ c₂ (Sum.inl j)
+    _root_.funext fun j ↦ homSome_coord hfac hV' a c₁ c₂ (Sum.inl j)
   have e₂ : (fun j ↦ (homSome hfac hV' a c₁ c₂).left.appTop (coords₂ W z d a j)) = c₂ :=
-    funext fun j ↦ homSome_coord hfac hV' a c₁ c₂ (Sum.inr j)
+    _root_.funext fun j ↦ homSome_coord hfac hV' a c₁ c₂ (Sum.inr j)
   refine family_ext_of_charts W fun b ↦ ?_
   cases b
   · rw [familyComponent, (comap_chartT_baseChange_some W z hzW _).2, e₂]

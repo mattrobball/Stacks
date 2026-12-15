@@ -74,9 +74,10 @@ Nothing here is a clause of Stacks 0FPY; everything is a step of the proof of it
   `(2) ⟹ (1)`, whose assembly consumes this identification.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits AlgebraicGeometry Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.AlgebraicGeometry Opposite
 
 universe u
 
@@ -109,7 +110,7 @@ product in
 local instance preservesColimitsOfShapeInt_overFunctor (V : X.C) :
     PreservesColimitsOfShape (Discrete ℤ)
       (SheafOfModules.overFunctor.{u} (Stacks.SheafOfModules.Tensor.ringSheaf X.O) V) :=
-  preservesColimitsOfShape_discrete_shrink.{u} _ _
+  CategoryTheory.Limits.preservesColimitsOfShape_discrete_shrink.{u} _ _
 
 /-- The objects of the site over which only finitely many factors of the decomposition have
 nonzero sections, as a family indexed by itself. -/
@@ -141,7 +142,7 @@ carries no `@[stacks]` attribute. -/
 theorem isIso_sigmaPiComparison_toOMod_unit (D : ProductDecomposition X)
     [HasCoproduct fun n : ℤ => (D.toOMod n).obj
       (SheafOfModules.unit (Stacks.SheafOfModules.Tensor.ringSheaf (D.factor n)))] :
-    IsIso (sigmaPiComparison fun n : ℤ => (D.toOMod n).obj
+    IsIso (CategoryTheory.Limits.sigmaPiComparison fun n : ℤ => (D.toOMod n).obj
       (SheafOfModules.unit (Stacks.SheafOfModules.Tensor.ringSheaf (D.factor n)))) := by
   classical
   have := Stacks.SheafOfModules.RingSheafProductFactor.hasProduct_factorModule D.presentation
@@ -154,8 +155,8 @@ theorem isIso_sigmaPiComparison_toOMod_unit (D : ProductDecomposition X)
           (SheafOfModules.unit (Stacks.SheafOfModules.Tensor.ringSheaf (D.factor n))))) :=
     fun n hn => D.isZero_over_toOMod n _ (not_not.mp hn)
   let : Finite {n : ℤ // ¬ Subsingleton ((D.factor n).obj.obj (op V.val))} := V.property.to_subtype
-  exact isIso_map_sigmaPiComparison _ _
-    (isIso_sigmaPiComparison_of_isZero _
+  exact CategoryTheory.Limits.isIso_map_sigmaPiComparison _ _
+    (CategoryTheory.Limits.isIso_sigmaPiComparison_of_isZero _
       (fun n : ℤ => ¬ Subsingleton ((D.factor n).obj.obj (op V.val))) hz)
 
 /-- The identification `∐_n O_n ≅ ∏_n O_n` of `isIso_sigmaPiComparison_toOMod_unit`. -/
@@ -169,7 +170,7 @@ def sigmaIsoPiToOModUnit (D : ProductDecomposition X)
         (SheafOfModules.unit (Stacks.SheafOfModules.Tensor.ringSheaf (D.factor n))) :=
   letI := Stacks.SheafOfModules.RingSheafProductFactor.hasProduct_factorModule D.presentation
   have := D.isIso_sigmaPiComparison_toOMod_unit
-  asIso (sigmaPiComparison _)
+  asIso (CategoryTheory.Limits.sigmaPiComparison _)
 
 /-- **The product of the factors of a product decomposition is the structure sheaf**:
 `∏_n O_n ≅ O` as `O`-modules.
@@ -214,3 +215,4 @@ theorem piIsoUnit_inv_comp_π (D : ProductDecomposition X) (n : ℤ) :
 end AlgebraicGeometry.RingedSite.InvertibleDerived.ProductDecomposition
 
 end
+end Stacks

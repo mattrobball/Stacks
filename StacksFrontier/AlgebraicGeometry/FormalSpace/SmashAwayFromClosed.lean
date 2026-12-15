@@ -144,17 +144,19 @@ file leaves `Type u`.
 * [Stacks Project, Tag 0DTF](https://stacks.math.columbia.edu/tag/0DTF)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.FormalSpace
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] Space.pointTopology
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
   [HasSheafify (BigFppfOver.topology B S hS) (Type u)]
   {X : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} {R U : Over X}
 
@@ -369,10 +371,10 @@ theorem exists_finiteTypeModification_of_isEtaleEquivalenceRelation
     (hX : IsAlgebraicSpace B S hS X) (hU : IsAlgebraicSpace B S hS U.left)
     (j : Space.PreRelation R U) [IsEquivalenceRelation j.target j.source]
     (ht : (MorphismProperty.inverseImage
-      (@AlgebraicGeometry.Etale.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf j.target.left)
     (hs : (MorphismProperty.inverseImage
-      (@AlgebraicGeometry.Etale.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf j.source.left)
     (hUft : Space.IsLocallyOfFiniteType B S hS U.hom)
     (T : Set (Space.points B S hS X)) (hT : IsClosed T)
@@ -414,3 +416,4 @@ theorem exists_finiteTypeModification_of_isEtaleEquivalenceRelation
 end AlgebraicGeometry.FormalSpace
 
 end
+end Stacks

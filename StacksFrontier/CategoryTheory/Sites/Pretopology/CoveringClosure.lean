@@ -45,7 +45,8 @@ representatives in Stacks 000X (3).
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Cardinal
+namespace Stacks
+open _root_.CategoryTheory CategoryTheory.Limits Cardinal
 
 universe w v u
 
@@ -286,3 +287,4 @@ public lemma closure_induction (P : Covering.{u, v, w} C → Prop) (h₀ : ∀ �
     exact ih c hc 𝒰 h
 
 end Covering
+end Stacks

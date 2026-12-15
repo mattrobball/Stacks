@@ -68,7 +68,7 @@ theorem smallEtaleBaseChange_obj_hom' (V : U.Etale) :
 
 /-- The base change of an étale `U`-scheme is the fibre product. -/
 theorem smallEtaleBaseChange_obj_left' (V : U.Etale) :
-    ((smallEtaleBaseChange g).obj V).left = pullback V.hom g := rfl
+    ((smallEtaleBaseChange g).obj V).left = Limits.pullback V.hom g := rfl
 
 /-- The base change map of `R^q g_*` along an étale `V ⟶ U` is invertible. -/
 theorem higherBaseChangeIsIso_smallEtaleBaseChange (V : U.Etale) :

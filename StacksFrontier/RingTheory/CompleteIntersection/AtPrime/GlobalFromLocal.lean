@@ -31,11 +31,12 @@ the implications (2) ⇒ (1)
 See `StacksFrontier.RingTheory.CompleteIntersection.AtPrime` for the overview and references.
 -/
 
+namespace Stacks
 @[expose] public section
 
 universe u v w
 
-open IsLocalRing RingTheory.Sequence
+open IsLocalRing _root_.RingTheory.Sequence
 
 variable {A : Type*} [CommRing A]
 
@@ -492,9 +493,10 @@ theorem Algebra.Generators.exists_isGlobalCompleteIntersection_away_of_exists_is
     (hc : (q.comap (algebraMap P.Ring S)).height = q.height + c)
     (A : Type*) [CommRing A] [Algebra P.Ring A]
     [IsLocalization.AtPrime A (q.comap (algebraMap P.Ring S))]
-    (h : ∃ rs : List A, IsRegular A rs ∧ Ideal.ofList rs = P.ker.map (algebraMap P.Ring A)) :
+    (h : ∃ rs : List A, RingTheory.Sequence.IsRegular A rs ∧ Ideal.ofList rs = P.ker.map (algebraMap P.Ring A)) :
     ∃ g ∉ q, IsGlobalCompleteIntersection k (Localization.Away g) :=
-  P.exists_isGlobalCompleteIntersection_away_of_spanFinrank_ker_map_le k S q c hc A
-    ((P.spanFinrank_ker_map_le_iff_exists_isRegular k S q c hc A).1.2 h)
+  (exists_isGlobalCompleteIntersection_away_of_spanFinrank_ker_map_le (P := P) k S q c hc A
+    (((spanFinrank_ker_map_le_iff_exists_isRegular (P := P) k S q c hc A)).1.2 h))
 
 end
+end Stacks

@@ -22,6 +22,7 @@ change `S ⊗[R] M` is free of rank one over `S`. Then `M` is free of rank one o
   `Module.Free` instance-shaped statement.
 -/
 
+namespace Stacks
 @[expose] public section
 
 universe u v w
@@ -29,6 +30,7 @@ universe u v w
 open scoped TensorProduct
 
 namespace Module
+open scoped _root_.Module
 
 variable {R : Type u} [CommRing R] (S : Type v) [CommRing S] [Algebra R S]
   {M : Type w} [AddCommGroup M] [Module R M]
@@ -115,3 +117,4 @@ theorem free_of_tensorProduct_of_faithfullyFlat [IsLocalRing S] [Module.Faithful
 end Module
 
 end
+end Stacks

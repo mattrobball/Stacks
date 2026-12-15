@@ -39,21 +39,23 @@ itself is `Stacks.IntertwinedFiltration.adicCompletionEquivTowerLimitOfEventualR
   by the projections.
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsLocallyBijective
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.Opposite
 open Stacks.Cohomology.SiteModules
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] hasInjectiveResolutions_modules
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 section Tower
 
@@ -146,7 +148,7 @@ end Tower
 
 section OverAffine
 
-variable (V : BigFppfOver B S hS) [IsAffine ((BigFppfOver.toScheme B S hS).obj V)]
+variable (V : BigFppfOver B S hS) [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj V)]
   [_root_.AlgebraicGeometry.IsLocallyNoetherian ((BigFppfOver.toScheme B S hS).obj V)]
   {X : AlgebraicSpaces B S hS} (f : X ⟶ schemeSpace V) (hf : IsProper B S hS f.hom)
   (F : Modules.{u, u} B S hS X.obj X.property) [IsCoherent B S hS X.obj X.property F]
@@ -155,15 +157,15 @@ variable (V : BigFppfOver B S hS) [IsAffine ((BigFppfOver.toScheme B S hS).obj V
 /-- The ring `Γ(V, 𝒪_V)` of global sections of an affine locally Noetherian `V` is Noetherian. -/
 instance isNoetherianRing_globalSections_of_isAffine :
     IsNoetherianRing Γ((BigFppfOver.toScheme B S hS).obj V, ⊤) :=
-  _root_.AlgebraicGeometry.IsLocallyNoetherian.component_noetherian ⟨⊤, isAffineOpen_top _⟩
+  _root_.AlgebraicGeometry.IsLocallyNoetherian.component_noetherian ⟨⊤, AlgebraicGeometry.isAffineOpen_top _⟩
 
-omit [IsAffine ((BigFppfOver.toScheme B S hS).obj V)] in
+omit [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj V)] in
 include hf in
 /-- An algebraic space proper over an affine locally Noetherian object of the site is
 étale-locally Noetherian. -/
 theorem hasEtaleLocalProperty_isLocallyNoetherian_of_isProper_of_isAffine :
     HasEtaleLocalProperty B S hS X.obj
-      (fun T : Scheme.{u} => _root_.AlgebraicGeometry.IsLocallyNoetherian T) :=
+      (fun T : AlgebraicGeometry.Scheme.{u} => _root_.AlgebraicGeometry.IsLocallyNoetherian T) :=
   hasEtaleLocalProperty_isLocallyNoetherian_of_isLocallyOfFiniteType B S hS X.property
     (isAlgebraicSpace_yoneda B S hS V) f.hom hf.2.1.1
     (hasEtaleLocalProperty_isLocallyNoetherian_yoneda inferInstance)
@@ -180,7 +182,7 @@ theorem exists_sectionsTower_bounds :
         LinearMap.range (sectionsTowerMap (pullbackRingHom B V f) F I n k h) =
           LinearMap.range (sectionsTowerProj (pullbackRingHom B V f) F I n) := by
   have : Fact (HasEtaleLocalProperty B S hS X.obj
-      (fun T : Scheme.{u} => _root_.AlgebraicGeometry.IsLocallyNoetherian T)) :=
+      (fun T : AlgebraicGeometry.Scheme.{u} => _root_.AlgebraicGeometry.IsLocallyNoetherian T)) :=
     ⟨hasEtaleLocalProperty_isLocallyNoetherian_of_isProper_of_isAffine V f hf⟩
   let φ := pullbackRingHom B V f
   have hrees : ∀ p, (cohomologyIdealPowerSystem φ F I p).IsReesFinite := fun p =>
@@ -241,3 +243,5 @@ theorem adicCompletionSectionsEquiv_of (x : cohomologyRes (pullbackRingHom B V f
 end OverAffine
 
 end AlgebraicGeometry.Space
+end
+end Stacks

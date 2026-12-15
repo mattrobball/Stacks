@@ -59,22 +59,22 @@ variable {D : Type uu''} [Category.{vv''} D] {K : GrothendieckTopology D}
 /-- The underlying morphism of sheaves of sets of a sum of two morphisms of sheaves of modules is
 the lift of the two underlying morphisms followed by the addition map of the target. -/
 lemma moduleSheafFunctor_map_add' (φ ψ : G ⟶ G') :
-    (moduleSheafFunctor O).map (φ + ψ) =
-      Limits.prod.lift ((moduleSheafFunctor O).map φ) ((moduleSheafFunctor O).map ψ) ≫
-        moduleAddHom O G' := by
-  refine hom_ext_sections (fun X s ↦ ?_)
+    (CategoryTheory.Sheaf.moduleSheafFunctor O).map (φ + ψ) =
+      Limits.prod.lift ((CategoryTheory.Sheaf.moduleSheafFunctor O).map φ) ((CategoryTheory.Sheaf.moduleSheafFunctor O).map ψ) ≫
+        CategoryTheory.Sheaf.moduleAddHom O G' := by
+  refine CategoryTheory.Sheaf.hom_ext_sections (fun X s ↦ ?_)
   rw [Functor.map_comp_apply, CategoryTheory.Functor.map_lift_apply,
-    sectionsFunctor_map_moduleAddHom]
+    CategoryTheory.Sheaf.sectionsFunctor_map_moduleAddHom]
   rfl
 
 /-- The image under a finite-product-preserving functor to types of the underlying morphism of
 sheaves of sets of a sum, read on elements: it is the transported addition of the two images. -/
 lemma map_moduleSheafFunctor_map_add (P : Sheaf K (Type ww'') ⥤ Type t)
-    [PreservesFiniteProducts P] (φ ψ : G ⟶ G') (x : P.obj (moduleSheaf O G)) :
-    P.map ((moduleSheafFunctor O).map (φ + ψ)) x =
-      moduleAddObj O G' P (P.map ((moduleSheafFunctor O).map φ) x)
-        (P.map ((moduleSheafFunctor O).map ψ) x) := by
-  simpa [moduleAddObj] using
+    [PreservesFiniteProducts P] (φ ψ : G ⟶ G') (x : P.obj (CategoryTheory.Sheaf.moduleSheaf O G)) :
+    P.map ((CategoryTheory.Sheaf.moduleSheafFunctor O).map (φ + ψ)) x =
+      CategoryTheory.Sheaf.moduleAddObj O G' P (P.map ((CategoryTheory.Sheaf.moduleSheafFunctor O).map φ) x)
+        (P.map ((CategoryTheory.Sheaf.moduleSheafFunctor O).map ψ) x) := by
+  simpa [CategoryTheory.Sheaf.moduleAddObj] using
     congrArg (fun m ↦ P.map m x) (moduleSheafFunctor_map_add' O φ ψ)
 
 end Additive

@@ -38,15 +38,17 @@ the closure of `g '' T` is contained in the image of `T'` under `|𝒬| → |�
 * [Stacks Project, Tag 0H29](https://stacks.math.columbia.edu/tag/0H29)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 namespace AlgebraicGeometry.Stack.AlgebraicStacks
+open scoped _root_.AlgebraicGeometry
 
 universe u w
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- For a 2-fibre product square of algebraic stacks over `S` with legs `fst : 𝒫 ⟶ 𝒳` and
 `snd : 𝒫 ⟶ 𝒬` over a cospan `g : 𝒳 ⟶ 𝒴`, `f : 𝒬 ⟶ 𝒴`, and for any subset `T` of `|𝒳|`, the
@@ -55,7 +57,7 @@ in `|𝒴|`. -/
 @[stacks 0H29 "the cartesian-square step of the proof, on points"]
 theorem image_preimage_eq_preimage_image_of_isTwoFibreProduct
     {𝒳 𝒬 𝒴 : Stack.AlgebraicStacks.{u, w} B S hS} {g : 𝒳 ⟶ 𝒴} {f : 𝒬 ⟶ 𝒴}
-    (P : Bicategory.TwoCommSq g f) (hP : Bicategory.IsTwoFibreProduct P)
+    (P : CategoryTheory.Bicategory.TwoCommSq g f) (hP : CategoryTheory.Bicategory.IsTwoFibreProduct P)
     (T : Set (points B S hS 𝒳)) :
     pointsMap B S hS P.snd '' (pointsMap B S hS P.fst ⁻¹' T) =
       pointsMap B S hS f ⁻¹' (pointsMap B S hS g '' T) := by
@@ -79,7 +81,7 @@ contained in the image of `T'` in `|𝒵|`. -/
 @[stacks 0H29 "the descent step of the proof, along a cartesian square with surjective open legs"]
 theorem image_closure_image_subset_of_isTwoFibreProduct
     {𝒳 𝒬 𝒴 𝒵 : Stack.AlgebraicStacks.{u, w} B S hS} {g : 𝒳 ⟶ 𝒴} {f : 𝒬 ⟶ 𝒴} (π : 𝒴 ⟶ 𝒵)
-    (P : Bicategory.TwoCommSq g f) (hP : Bicategory.IsTwoFibreProduct P)
+    (P : CategoryTheory.Bicategory.TwoCommSq g f) (hP : CategoryTheory.Bicategory.IsTwoFibreProduct P)
     (hsurj : Function.Surjective (pointsMap B S hS f))
     (hopen : letI := Stack.pointTopology B S hS 𝒬.val
       letI := Stack.pointTopology B S hS 𝒴.val
@@ -94,10 +96,11 @@ theorem image_closure_image_subset_of_isTwoFibreProduct
   let _ := Stack.pointTopology B S hS 𝒬.val
   let _ := Stack.pointTopology B S hS 𝒴.val
   rw [pointsMap_comp B S hS f π]
-  exact hopen.image_closure_subset_image_of_preimage_subset
+  exact (IsOpenMap.image_closure_subset_image_of_preimage_subset hopen
     (Stack.continuous_pointsMap B S hS 𝒬.val 𝒴.val f.hom.hom) hsurj (pointsMap B S hS π) hT'
-    ((image_preimage_eq_preimage_image_of_isTwoFibreProduct B S hS P hP T).ge.trans hsub)
+    ((image_preimage_eq_preimage_image_of_isTwoFibreProduct B S hS P hP T).ge.trans hsub))
 
 end AlgebraicGeometry.Stack.AlgebraicStacks
 
 end
+end Stacks

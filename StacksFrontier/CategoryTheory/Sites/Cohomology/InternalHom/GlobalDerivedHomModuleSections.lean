@@ -91,12 +91,14 @@ assembled in
 * [Stacks Project, Tag 071H](https://stacks.math.columbia.edu/tag/071H)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory Opposite CochainComplex.HomComplex Stacks.Cohomology.SiteModules
+open _root_.CategoryTheory Opposite _root_.CochainComplex.HomComplex Stacks.Cohomology.SiteModules
 open scoped IsMulCommutative
 
 namespace AlgebraicGeometry.RingedSite
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
@@ -231,3 +233,4 @@ def globalSectionsHomComplexModulesIso :
 end AlgebraicGeometry.RingedSite
 
 end
+end Stacks

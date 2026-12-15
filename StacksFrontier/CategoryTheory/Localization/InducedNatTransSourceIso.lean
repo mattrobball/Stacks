@@ -17,11 +17,14 @@ obtained by composing with `ε`.
   of the source along an isomorphism of the functors upstairs.
 -/
 
+namespace Stacks
 public section
 
 namespace CategoryTheory
+open scoped _root_.CategoryTheory
 
 namespace NatTrans.IsInducedBy
+open scoped _root_.CategoryTheory.NatTrans
 
 variable {C₁ : Type*} [Category* C₁] {C₂ : Type*} [Category* C₂] {D₁ : Type*} [Category* D₁]
   {D₂ : Type*} [Category* D₂] {L₁ : C₁ ⥤ D₁} {L₂ : C₂ ⥤ D₂} {X' Y' : D₁ ⥤ D₂}
@@ -31,7 +34,7 @@ variable {C₁ : Type*} [Category* C₁] {C₂ : Type*} [Category* C₂] {D₁ :
 induced by `ε.inv ≫ γ₀` along `ΦX ≪≫ Functor.isoWhiskerRight ε L₂` and `ΦY`. -/
 theorem trans_isoWhiskerRight_left {ΦX : L₁ ⋙ X' ≅ X₀ ⋙ L₂} {ΦY : L₁ ⋙ Y' ≅ Y₀ ⋙ L₂}
     {γ : X' ⟶ Y'} {γ₀ : X₀ ⟶ Y₀} (h : IsInducedBy ΦX ΦY γ γ₀) (ε : X₀ ≅ X₀') :
-    IsInducedBy (ΦX ≪≫ Functor.isoWhiskerRight ε L₂) ΦY γ (ε.inv ≫ γ₀) := fun c => by
+    IsInducedBy (ΦX ≪≫ CategoryTheory.Functor.isoWhiskerRight ε L₂) ΦY γ (ε.inv ≫ γ₀) := fun c => by
   simp [h c, ← L₂.map_comp_assoc]
 
 end NatTrans.IsInducedBy
@@ -39,3 +42,4 @@ end NatTrans.IsInducedBy
 end CategoryTheory
 
 end
+end Stacks

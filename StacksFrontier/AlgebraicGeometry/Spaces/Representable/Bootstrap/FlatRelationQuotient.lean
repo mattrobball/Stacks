@@ -131,9 +131,10 @@ lies in the chosen big fppf site.
 * [Stacks Project, Tag 04S6](https://stacks.math.columbia.edu/tag/04S6)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits Cardinal TopologicalSpace
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.Cardinal _root_.TopologicalSpace
 
 universe u v w
 
@@ -152,19 +153,19 @@ private noncomputable def pointsYonedaIso
 private theorem cofan_desc_eq_sigma_desc
     {D : Type v} [Category.{w} D] {I : Type u} (X : I → D)
     [HasCoproduct X] {A : D} (f : ∀ i, X i ⟶ A) :
-    Cofan.IsColimit.desc (coproductIsCoproduct X) f = Sigma.desc f := by
+    Cofan.IsColimit.desc (coproductIsCoproduct X) f = Limits.Sigma.desc f := by
   apply Sigma.hom_ext
   intro i
   calc
     Sigma.ι X i ≫ Cofan.IsColimit.desc (coproductIsCoproduct X) f = f i :=
       Cofan.IsColimit.fac (coproductIsCoproduct X) f i
-    _ = Sigma.ι X i ≫ Sigma.desc f := by rw [Sigma.ι_comp_desc]
+    _ = Sigma.ι X i ≫ Limits.Sigma.desc f := by rw [Sigma.ι_comp_desc]
 
 private theorem schemeBelowClosedIso (site : AlgebraicGeometry.BigFppfSite.{u}) :
     (AlgebraicGeometry.schemeSizeBelow site.cutoff).IsClosedUnderIsomorphisms :=
   ⟨by
     intro X Y e h
-    change Y.size < site.cutoff
+    change (AlgebraicGeometry.Scheme.size Y) < site.cutoff
     rwa [← Scheme.size_congr e]⟩
 
 attribute [local instance] schemeBelowClosedIso
@@ -173,7 +174,7 @@ private theorem schemeBelowClosedCospan (site : AlgebraicGeometry.BigFppfSite.{u
     (AlgebraicGeometry.schemeSizeBelow site.cutoff).IsClosedUnderLimitsOfShape WalkingCospan :=
   .mk' (by
     rintro _ ⟨F, hF⟩
-    change (limit F).size < site.cutoff
+    change (AlgebraicGeometry.Scheme.size (limit F)) < site.cutoff
     rw [Scheme.size_congr (HasLimit.isoOfNatIso (diagramIsoCospan F))]
     exact Scheme.size_pullback_lt _ _ (hF .left) (hF .right))
 
@@ -217,7 +218,7 @@ private theorem chartProperty_precomp_iso
   simpa only [Category.assoc] using hw
 
 private theorem mk_scheme_le_two_power_size (Y : Scheme.{u}) :
-    #Y ≤ 2 ^ Y.size := by
+    #Y ≤ 2 ^ (AlgebraicGeometry.Scheme.size Y) := by
   let f : Y → Set Y.affineOpens := fun y => {V | y ∈ V.val}
   have hf : Function.Injective f := by
     intro x y h
@@ -227,11 +228,11 @@ private theorem mk_scheme_le_two_power_size (Y : Scheme.{u}) :
   calc
     #Y ≤ #(Set Y.affineOpens) := mk_le_of_injective hf
     _ = 2 ^ #Y.affineOpens := mk_set
-    _ ≤ 2 ^ Y.size := power_le_power_left two_ne_zero Y.mk_affineOpens_le_size
+    _ ≤ 2 ^ (AlgebraicGeometry.Scheme.size Y) := power_le_power_left two_ne_zero (AlgebraicGeometry.Scheme.mk_affineOpens_le_size Y)
 
 private theorem size_le_two_power_of_injective_locallyOfFiniteType
     {X Y : Scheme.{u}} (f : X ⟶ Y) [LocallyOfFiniteType f]
-    (hf : Function.Injective f) : X.size ≤ 2 ^ Y.size := by
+    (hf : Function.Injective f) : (AlgebraicGeometry.Scheme.size X) ≤ 2 ^ (AlgebraicGeometry.Scheme.size Y) := by
   classical
   rcases isEmpty_or_nonempty X with hX | hX
   · let : CompactSpace X := inferInstance
@@ -254,12 +255,12 @@ private theorem size_le_two_power_of_injective_locallyOfFiniteType
 private theorem size_lt_of_injective_locallyOfFiniteType
     {X Y : Scheme.{u}} (f : X ⟶ Y) [LocallyOfFiniteType f]
     (hf : Function.Injective f) {κ : Cardinal.{u}} (hκ : IsStrongPrelimit κ)
-    (hY : Y.size < κ) : X.size < κ :=
+    (hY : (AlgebraicGeometry.Scheme.size Y) < κ) : (AlgebraicGeometry.Scheme.size X) < κ :=
   (size_le_two_power_of_injective_locallyOfFiniteType f hf).trans_lt (hκ hY)
 
 private theorem size_le_of_flat_surjective_affine
     {X Y : Scheme.{u}} (f : X ⟶ Y) [IsAffine X] [IsAffine Y]
-    [Flat f] [Surjective f] : Y.size ≤ X.size := by
+    [Flat f] [Surjective f] : (AlgebraicGeometry.Scheme.size Y) ≤ (AlgebraicGeometry.Scheme.size X) := by
   let : Epi f := Flat.epi_of_flat_of_surjective f
   have : Mono (Scheme.Γ.map f.op) := inferInstance
   rw [Scheme.size_of_isAffine X, Scheme.size_of_isAffine Y]
@@ -299,7 +300,7 @@ private lemma jointlyMono_of_relation {S : Scheme.{u}} (G : Stacks.Groupoids.Gro
 private lemma sourceDiagonal_isOpenImmersion {S : Scheme.{u}}
     (G : Stacks.Groupoids.GroupoidScheme S) [JointlyMono₂ G.target G.source]
     [IsOpenImmersion G.identity.left] : IsOpenImmersion (pullback.diagonal G.source.left) := by
-  let P := pullback G.source G.source
+  let P := Limits.pullback G.source G.source
   let d : P ⟶ G.arrows := pullback.lift (pullback.fst G.source G.source)
     (pullback.snd G.source G.source ≫ G.inverse) (by
       rw [Category.assoc, G.target_inverse, pullback.condition]) ≫ G.comp
@@ -557,7 +558,7 @@ private theorem exists_locallyQuasiFinite_groupoid_quotientSheaf_iso_of_contains
   have : Surjective (pullback.fst N.projection G₁.target).left :=
     MorphismProperty.of_isPullback (P := @Surjective) hpb.flip
       (inferInstance : Surjective G₁.target.left)
-  have hsrc : site.Contains (pullback N.projection G₁.target).left :=
+  have hsrc : site.Contains (Limits.pullback N.projection G₁.target).left :=
     (Scheme.size_congr ((Over.forget S).mapIso N.siteSourceIso)).symm.trans_lt
       N.siteSource.left.property
   have hobj : site.Contains R''.groupoid.objects.left := by
@@ -857,8 +858,8 @@ private theorem exists_atlas_quotient_of_open_identity
         (MorphismProperty.presheaf (MorphismProperty.inverseImage
           (@Etale.{u} : MorphismProperty Scheme.{u})
           (AlgebraicGeometry.BigFppfOver.toScheme site S hS))) a ∧
-        ((AlgebraicGeometry.BigFppfOver.toScheme site S hS).obj W).size ≤
-          G.objects.left.size := by
+        (AlgebraicGeometry.Scheme.size ((AlgebraicGeometry.BigFppfOver.toScheme site S hS).obj W)) ≤
+          (AlgebraicGeometry.Scheme.size G.objects.left) := by
   let := jointlyMono_of_relation G hrel
   have hs := etale_source_of_open_identity G
   have ht := etale_target_of_open_identity G
@@ -893,9 +894,9 @@ private theorem jointlyMono_of_flat_surjective_fullyFaithful_groupoid
   classical
   constructor
   intro T r₁ r₂ ht hs
-  let X := pullback i.mapObjects (r₁ ≫ H.source)
+  let X := Limits.pullback i.mapObjects (r₁ ≫ H.source)
   let f : X ⟶ T := pullback.snd i.mapObjects (r₁ ≫ H.source)
-  let Z := pullback i.mapObjects (f ≫ r₁ ≫ H.target)
+  let Z := Limits.pullback i.mapObjects (f ≫ r₁ ≫ H.target)
   let g : Z ⟶ X := pullback.snd i.mapObjects (f ≫ r₁ ≫ H.target)
   let c : Z ⟶ T := g ≫ f
   let x : G.Evaluation Z := g ≫ pullback.fst i.mapObjects (r₁ ≫ H.source)
@@ -994,8 +995,8 @@ private theorem exists_atlas_quotient_of_open_kernelPair
         (MorphismProperty.presheaf (MorphismProperty.inverseImage
           (@Etale.{u} : MorphismProperty Scheme.{u})
           (AlgebraicGeometry.BigFppfOver.toScheme site S hS))) a ∧
-        ((AlgebraicGeometry.BigFppfOver.toScheme site S hS).obj W).size ≤
-          H.objects.left.size := by
+        (AlgebraicGeometry.Scheme.size ((AlgebraicGeometry.BigFppfOver.toScheme site S hS).obj W)) ≤
+          (AlgebraicGeometry.Scheme.size H.objects.left) := by
   let : JointlyMono₂ G.target G.source := jointlyMono_of_relation G hrel
   let : JointlyMono₂ H.target H.source :=
     jointlyMono_of_flat_surjective_fullyFaithful_groupoid i hi
@@ -1199,7 +1200,7 @@ private theorem mono_of_jointlyMono_factor {C : Type*} [Category* C] {B : C}
 
 /-- `Over.post` preserves any connected limit that the base functor preserves. -/
 private theorem overPost_preservesLimitsOfShape {C D : Type*} [Category* C] [Category* D]
-    {J : Type*} [Category* J] [IsConnected J] (F : C ⥤ D) (X : C)
+    {J : Type*} [Category* J] [CategoryTheory.IsConnected J] (F : C ⥤ D) (X : C)
     [PreservesLimitsOfShape J F] :
     PreservesLimitsOfShape J (Over.post (X := X) F) := by
   have e : Over.post (X := X) F ⋙ Over.forget (F.obj X) ≅ Over.forget X ⋙ F :=
@@ -1220,7 +1221,7 @@ private theorem isPullback_restrict_proj {C : Type*} [Category* C]
     (hextP : ∀ {T : C} (a b : T ⟶ P), a ≫ p₁ = b ≫ p₁ → a ≫ p₂ = b ≫ p₂ → a = b)
     (hq₁ : gg ≫ p₁ = q₁ ≫ g) (hq₂ : gg ≫ p₂ = q₂ ≫ g)
     [HasPullback gg j] [HasPullback (j ≫ p₁) g]
-    (k : pullback gg j ⟶ pullback (j ≫ p₁) g)
+    (k : Limits.pullback gg j ⟶ Limits.pullback (j ≫ p₁) g)
     (hk₁ : k ≫ pullback.fst (j ≫ p₁) g = pullback.snd gg j)
     (hk₂ : k ≫ pullback.snd (j ≫ p₁) g = pullback.fst gg j ≫ q₁) :
     IsPullback k (pullback.fst gg j ≫ q₂)
@@ -1432,7 +1433,7 @@ private theorem generate_presieve₀_mem_bigFppf_topology
     obtain ⟨hX', hComb⟩ := hEquiv
     dsimp only at hX'
     subst X'
-    rw [PreZeroHypercover.presieve₀_eq_of_combinatoriallyEquivalent hComb]
+    rw [CategoryTheory.PreZeroHypercover.presieve₀_eq_of_combinatoriallyEquivalent hComb]
     exact ⟨E', rfl, hE'⟩
   exact Precoverage.generate_mem_toGrothendieck hpre
 
@@ -1901,8 +1902,8 @@ private theorem exists_atlas_quotient_of_division
         (MorphismProperty.presheaf (MorphismProperty.inverseImage
           (@Etale.{u} : MorphismProperty Scheme.{u})
           (AlgebraicGeometry.BigFppfOver.toScheme site S hS))) a ∧
-        ((AlgebraicGeometry.BigFppfOver.toScheme site S hS).obj W).size ≤
-          G.objects.left.size := by
+        (AlgebraicGeometry.Scheme.size ((AlgebraicGeometry.BigFppfOver.toScheme site S hS).obj W)) ≤
+          (AlgebraicGeometry.Scheme.size G.objects.left) := by
   classical
   have hdesc : D.descend.mapObjects =
       D.projection ≫ eqToHom D.descended_objects.symm := D.descend_objects
@@ -1925,7 +1926,7 @@ private theorem exists_atlas_quotient_of_division
     rw [D.descended_objects]
     exact D.quotient_affine
   let := hbaraff
-  have hsize : D.descended.objects.left.size ≤ G.objects.left.size :=
+  have hsize : (AlgebraicGeometry.Scheme.size D.descended.objects.left) ≤ (AlgebraicGeometry.Scheme.size G.objects.left) :=
     size_le_of_flat_surjective_affine D.descend.mapObjects.left
   have hUbar : site.Contains D.descended.objects.left := lt_of_le_of_lt hsize hU
   have hqt : i.mapArrows ≫ G.target = H.target ≫ eqToHom hobj := by
@@ -2037,7 +2038,7 @@ private theorem exists_affineEtale_finiteLocallyFree_subgroupoid
     (C : AlgebraicGeometry.BigFppfSite.{u}) (hS : C.Contains D.S)
     (hU : C.Contains D.groupoid.objects.left)
     (hR : C.Contains D.groupoid.arrows.left)
-    (hP : C.Contains (pullback D.groupoid.source D.groupoid.target).left)
+    (hP : C.Contains (Limits.pullback D.groupoid.source D.groupoid.target).left)
     (hK : C.Contains (Spec (D.groupoid.objects.left.residueField D.u)))
     [Flat D.groupoid.source.left] [Flat D.groupoid.target.left]
     [LocallyOfFinitePresentation D.groupoid.source.left]
@@ -2108,7 +2109,7 @@ private theorem exists_affineEtale_division
     (C : AlgebraicGeometry.BigFppfSite.{u}) (hS : C.Contains D.S)
     (hU : C.Contains D.groupoid.objects.left)
     (hR : C.Contains D.groupoid.arrows.left)
-    (hP : C.Contains (pullback D.groupoid.source D.groupoid.target).left)
+    (hP : C.Contains (Limits.pullback D.groupoid.source D.groupoid.target).left)
     (hK : C.Contains (Spec (D.groupoid.objects.left.residueField D.u)))
     [Flat D.groupoid.source.left] [Flat D.groupoid.target.left]
     [LocallyOfFinitePresentation D.groupoid.source.left]
@@ -2659,7 +2660,7 @@ private theorem isLocallySurjective_sigmaDesc_yoneda_of_mem
     (Ui : I → AlgebraicGeometry.BigFppfOver site S hS) (gi : ∀ i, Ui i ⟶ U)
     (hcov : Sieve.ofArrows Ui gi ∈ AlgebraicGeometry.BigFppfOver.topology site S hS U) :
     Presheaf.IsLocallySurjective (AlgebraicGeometry.BigFppfOver.topology site S hS)
-      (Sigma.desc (fun i ↦ yoneda.map (gi i))) := by
+      (Limits.Sigma.desc (fun i ↦ yoneda.map (gi i))) := by
   let C := AlgebraicGeometry.BigFppfOver site S hS
   let J := AlgebraicGeometry.BigFppfOver.topology site S hS
   let c := coproductIsCoproduct (fun i : I ↦ shrinkYoneda.{u}.obj (Ui i))
@@ -2668,8 +2669,8 @@ private theorem isLocallySurjective_sigmaDesc_yoneda_of_mem
     (J.ofArrows_mem_iff_isLocallySurjective_cofanIsColimitDesc_shrinkYoneda_map
       (fun i ↦ gi i) c).mp hcov
   let e := Sigma.mapIso (fun i ↦ (shrinkYonedaIsoYoneda.{u} (C := C)).app (Ui i))
-  have he : e.hom ≫ Sigma.desc (fun i ↦ yoneda.map (gi i)) =
-      Sigma.desc (fun i ↦ shrinkYoneda.{u}.map (gi i)) ≫
+  have he : e.hom ≫ Limits.Sigma.desc (fun i ↦ yoneda.map (gi i)) =
+      Limits.Sigma.desc (fun i ↦ shrinkYoneda.{u}.map (gi i)) ≫
         ((shrinkYonedaIsoYoneda.{u} (C := C)).app U).hom := by
     apply Sigma.hom_ext
     intro i
@@ -2681,20 +2682,20 @@ private theorem isLocallySurjective_sigmaDesc_yoneda_of_mem
           ((shrinkYonedaIsoYoneda.{u} (C := C)).app U).hom :=
         ((shrinkYonedaIsoYoneda.{u} (C := C)).hom.naturality (gi i)).symm
       _ = (Sigma.ι (fun i ↦ shrinkYoneda.{u}.obj (Ui i)) i ≫
-          Sigma.desc (fun i ↦ shrinkYoneda.{u}.map (gi i))) ≫
+          Limits.Sigma.desc (fun i ↦ shrinkYoneda.{u}.map (gi i))) ≫
           ((shrinkYonedaIsoYoneda.{u} (C := C)).app U).hom := by
         rw [Sigma.ι_comp_desc]
   let : Presheaf.IsLocallySurjective J
-      (Sigma.desc (fun i ↦ shrinkYoneda.{u}.map (gi i))) := by
+      (Limits.Sigma.desc (fun i ↦ shrinkYoneda.{u}.map (gi i))) := by
     rw [← cofan_desc_eq_sigma_desc]
     exact hs
   have hcomp : Presheaf.IsLocallySurjective J
-      (e.hom ≫ Sigma.desc (fun i ↦ yoneda.map (gi i))) := by
+      (e.hom ≫ Limits.Sigma.desc (fun i ↦ yoneda.map (gi i))) := by
     rw [he]
     exact Presheaf.isLocallySurjective_comp J
-      (Sigma.desc (fun i ↦ shrinkYoneda.{u}.map (gi i))) _
+      (Limits.Sigma.desc (fun i ↦ shrinkYoneda.{u}.map (gi i))) _
   let : Presheaf.IsLocallySurjective J
-      (e.hom ≫ Sigma.desc (fun i ↦ yoneda.map (gi i))) := hcomp
+      (e.hom ≫ Limits.Sigma.desc (fun i ↦ yoneda.map (gi i))) := hcomp
   rw [← cofan_desc_eq_sigma_desc]
   exact Presheaf.isLocallySurjective_of_isLocallySurjective_fac J he
 
@@ -2885,9 +2886,9 @@ private theorem exists_atlas_quotient_of_siteCover
       Stacks.Groupoids.restrictQuotientSheafMap, Equiv.apply_symm_apply,
       types_comp_apply, hmapid, Stacks.Groupoids.points] using hpoint'
   let α : (∐ fun i : I ↦ yoneda.obj (Ui i)) ⟶ G.obj :=
-    Sigma.desc (fun i ↦ pUi i ≫ (ι i).hom)
+    Limits.Sigma.desc (fun i ↦ pUi i ≫ (ι i).hom)
   have hfac : α ≫ g.hom =
-      Sigma.desc (fun i ↦ yoneda.map (gi i)) ≫ q := by
+      Limits.Sigma.desc (fun i ↦ yoneda.map (gi i)) ≫ q := by
     apply Sigma.hom_ext
     intro i
     dsimp [α]
@@ -2895,14 +2896,14 @@ private theorem exists_atlas_quotient_of_siteCover
       congrArg (fun f : Fi i ⟶ Q => f.hom) (Cofan.IsColimit.fac hcG ιF i)
     calc
       (Sigma.ι (fun i ↦ yoneda.obj (Ui i)) i ≫
-          Sigma.desc (fun i ↦ pUi i ≫ (ι i).hom)) ≫ g.hom =
+          Limits.Sigma.desc (fun i ↦ pUi i ≫ (ι i).hom)) ≫ g.hom =
         (pUi i ≫ (ι i).hom) ≫ g.hom := by rw [Sigma.ι_comp_desc]
       _ = pUi i ≫ (ιF i).hom := by rw [Category.assoc, hι]
       _ = yoneda.map (gi i) ≫ q := hqfac i
       _ = (Sigma.ι (fun i ↦ yoneda.obj (Ui i)) i ≫
-          Sigma.desc (fun i ↦ yoneda.map (gi i))) ≫ q := by rw [Sigma.ι_comp_desc]
+          Limits.Sigma.desc (fun i ↦ yoneda.map (gi i))) ≫ q := by rw [Sigma.ι_comp_desc]
   let : Presheaf.IsLocallySurjective J q := hq
-  let : Presheaf.IsLocallySurjective J (Sigma.desc (fun i ↦ yoneda.map (gi i))) :=
+  let : Presheaf.IsLocallySurjective J (Limits.Sigma.desc (fun i ↦ yoneda.map (gi i))) :=
     isLocallySurjective_sigmaDesc_yoneda_of_mem site S hS Ui gi hcov
   have hlocal : Presheaf.IsLocallySurjective J (α ≫ g.hom) := by
     rw [hfac]
@@ -2968,9 +2969,9 @@ private theorem exists_atlas_quotient_of_coveringAtlases
     (haetale : ∀ i, (MorphismProperty.presheaf (MorphismProperty.inverseImage
       (@Etale.{u} : MorphismProperty Scheme.{u})
       (AlgebraicGeometry.BigFppfOver.toScheme site S hS))) (ai i))
-    (hI : Cardinal.mk I ≤ ((AlgebraicGeometry.BigFppfOver.toScheme site S hS).obj U).size)
-    (hsizeW : ∀ i, ((AlgebraicGeometry.BigFppfOver.toScheme site S hS).obj (Wi i)).size ≤
-      ((AlgebraicGeometry.BigFppfOver.toScheme site S hS).obj U).size) :
+    (hI : Cardinal.mk I ≤ (AlgebraicGeometry.Scheme.size ((AlgebraicGeometry.BigFppfOver.toScheme site S hS).obj U)))
+    (hsizeW : ∀ i, (AlgebraicGeometry.Scheme.size ((AlgebraicGeometry.BigFppfOver.toScheme site S hS).obj (Wi i))) ≤
+      (AlgebraicGeometry.Scheme.size ((AlgebraicGeometry.BigFppfOver.toScheme site S hS).obj U))) :
     ∃ (W : AlgebraicGeometry.BigFppfOver site S hS)
       (a : yoneda.obj W ⟶
         (Stacks.Groupoids.quotientSheaf (AlgebraicGeometry.BigFppfOver.topology site S hS)
@@ -2984,8 +2985,8 @@ private theorem exists_atlas_quotient_of_coveringAtlases
         (MorphismProperty.presheaf (MorphismProperty.inverseImage
           (@Etale.{u} : MorphismProperty Scheme.{u})
           (AlgebraicGeometry.BigFppfOver.toScheme site S hS))) a ∧
-        ((AlgebraicGeometry.BigFppfOver.toScheme site S hS).obj W).size ≤
-          ((AlgebraicGeometry.BigFppfOver.toScheme site S hS).obj U).size := by
+        (AlgebraicGeometry.Scheme.size ((AlgebraicGeometry.BigFppfOver.toScheme site S hS).obj W)) ≤
+          (AlgebraicGeometry.Scheme.size ((AlgebraicGeometry.BigFppfOver.toScheme site S hS).obj U)) := by
   classical
   let C := AlgebraicGeometry.BigFppfOver site S hS
   let J := AlgebraicGeometry.BigFppfOver.topology site S hS
@@ -2993,13 +2994,13 @@ private theorem exists_atlas_quotient_of_coveringAtlases
   let X : Scheme.{u} := (AlgebraicGeometry.BigFppfOver.toScheme site S hS).obj U
   -- the coproduct of the atlases lies in the site
   let Y (i : I) : Scheme.{u} := (AlgebraicGeometry.BigFppfOver.toScheme site S hS).obj (Wi i)
-  have hVle : (∐ Y).size ≤ X.size :=
-    schemeSize_coproduct_le Y X.size X.aleph0_le_size hI hsizeW
-  have hVsize : (∐ Y).size < site.cutoff := hVle.trans_lt U.left.property
+  have hVle : (AlgebraicGeometry.Scheme.size (∐ Y)) ≤ (AlgebraicGeometry.Scheme.size X) :=
+    schemeSize_coproduct_le Y (AlgebraicGeometry.Scheme.size X) (AlgebraicGeometry.Scheme.aleph0_le_size X) hI hsizeW
+  have hVsize : (AlgebraicGeometry.Scheme.size (∐ Y)) < site.cutoff := hVle.trans_lt U.left.property
   let hVObj : site.Contains (∐ Y) := hVsize
   let Vbase : site.obj hVObj ⟶ site.obj hS :=
     site.inclusion.preimage (show site.inclusion.obj (site.obj hVObj) ⟶
-      site.inclusion.obj (site.obj hS) from Sigma.desc (fun i ↦
+      site.inclusion.obj (site.obj hS) from Limits.Sigma.desc (fun i ↦
         site.inclusion.map (Wi i).hom))
   let V : C := Over.mk Vbase
   let baseι (i : I) : (Wi i).left ⟶ site.obj hVObj :=
@@ -3077,7 +3078,7 @@ private theorem exists_affineEtale_division_of_groupoid
     {S : Scheme.{u}} (G : Stacks.Groupoids.GroupoidScheme S)
     (C : AlgebraicGeometry.BigFppfSite.{u}) (hS : C.Contains S)
     (hU : C.Contains G.objects.left) (hR : C.Contains G.arrows.left)
-    (hP : C.Contains (pullback G.source G.target).left)
+    (hP : C.Contains (Limits.pullback G.source G.target).left)
     [IsAffine G.objects.left] [Mono (AlgebraicGeometry.groupoidPreRelation G)]
     [Flat G.source.left] [Flat G.target.left]
     [LocallyOfFinitePresentation G.source.left]
@@ -3139,8 +3140,8 @@ private theorem exists_atlas_quotient_affine_at_point
     ∃ (Ui : AlgebraicGeometry.BigFppfOver site S hS) (gi : Ui ⟶ U),
       Etale ((Over.post site.inclusion).map gi).left ∧
       (∃ y, ((Over.post site.inclusion).map gi).left.base y = u) ∧
-      ((AlgebraicGeometry.BigFppfOver.toScheme site S hS).obj Ui).size ≤
-        ((AlgebraicGeometry.BigFppfOver.toScheme site S hS).obj U).size ∧
+      (AlgebraicGeometry.Scheme.size ((AlgebraicGeometry.BigFppfOver.toScheme site S hS).obj Ui)) ≤
+        (AlgebraicGeometry.Scheme.size ((AlgebraicGeometry.BigFppfOver.toScheme site S hS).obj U)) ∧
       ∃ (W : AlgebraicGeometry.BigFppfOver site S hS)
         (a : yoneda.obj W ⟶
           (Stacks.Groupoids.quotientSheaf (AlgebraicGeometry.BigFppfOver.topology site S hS)
@@ -3158,8 +3159,8 @@ private theorem exists_atlas_quotient_affine_at_point
           (MorphismProperty.presheaf (MorphismProperty.inverseImage
             (@Etale.{u} : MorphismProperty Scheme.{u})
             (AlgebraicGeometry.BigFppfOver.toScheme site S hS))) a ∧
-          ((AlgebraicGeometry.BigFppfOver.toScheme site S hS).obj W).size ≤
-            ((AlgebraicGeometry.BigFppfOver.toScheme site S hS).obj Ui).size := by
+          (AlgebraicGeometry.Scheme.size ((AlgebraicGeometry.BigFppfOver.toScheme site S hS).obj W)) ≤
+            (AlgebraicGeometry.Scheme.size ((AlgebraicGeometry.BigFppfOver.toScheme site S hS).obj Ui)) := by
   classical
   let F : AlgebraicGeometry.BigFppfOver site S hS ⥤ Over S :=
     Over.post (X := site.obj hS) site.inclusion
@@ -3199,7 +3200,7 @@ private theorem exists_atlas_quotient_affine_at_point
       (AlgebraicGeometry.groupoidPreRelation H).source := by
     rw [hj]; infer_instance
   have hRH : site.Contains H.arrows.left := groupoid_arrows_mem_site site H hUH hrelH
-  have hPH : site.Contains (pullback H.source H.target).left :=
+  have hPH : site.Contains (Limits.pullback H.source H.target).left :=
     (Scheme.size_congr (PreservesPullback.iso (Over.forget S) H.source H.target)).trans_lt
       (Scheme.size_pullback_lt _ _ hRH hRH)
   let u₀ : H.objects.left := u
@@ -3224,8 +3225,8 @@ private theorem exists_atlas_quotient_affine_at_point
   have hpt0 : ∃ y, g₀.left.base y = u := by
     rw [hg₀]
     exact exists_preimage_eqToHom_comp Gr.objects_eq g ⟨u', hpt⟩
-  have hGrsize : Gr.groupoid.objects.left.size ≤
-      ((AlgebraicGeometry.BigFppfOver.toScheme site S hS).obj U).size := by
+  have hGrsize : (AlgebraicGeometry.Scheme.size Gr.groupoid.objects.left) ≤
+      (AlgebraicGeometry.Scheme.size ((AlgebraicGeometry.BigFppfOver.toScheme site S hS).obj U)) := by
     have h1 : LocallyOfFiniteType g₀.left := inferInstance
     have h2 : CompactSpace (Gr.groupoid.objects.left : Scheme.{u}) := inferInstance
     exact @Scheme.size_le_of_locallyOfFiniteType _ _ g₀.left h1 h2
@@ -3304,15 +3305,15 @@ private theorem exists_atlas_quotient_affine
         (MorphismProperty.presheaf (MorphismProperty.inverseImage
           (@Etale.{u} : MorphismProperty Scheme.{u})
           (AlgebraicGeometry.BigFppfOver.toScheme site S hS))) a ∧
-        ((AlgebraicGeometry.BigFppfOver.toScheme site S hS).obj W).size ≤
-          ((AlgebraicGeometry.BigFppfOver.toScheme site S hS).obj U).size := by
+        (AlgebraicGeometry.Scheme.size ((AlgebraicGeometry.BigFppfOver.toScheme site S hS).obj W)) ≤
+          (AlgebraicGeometry.Scheme.size ((AlgebraicGeometry.BigFppfOver.toScheme site S hS).obj U)) := by
   classical
   let F : AlgebraicGeometry.BigFppfOver site S hS ⥤ Over S :=
     Over.post (X := site.obj hS) site.inclusion
   let X : Scheme.{u} := (AlgebraicGeometry.BigFppfOver.toScheme site S hS).obj U
   have key : ∀ u : X, ∃ (Ui : AlgebraicGeometry.BigFppfOver site S hS) (gi : Ui ⟶ U),
       Etale (F.map gi).left ∧ (∃ y, (F.map gi).left.base y = u) ∧
-      ((AlgebraicGeometry.BigFppfOver.toScheme site S hS).obj Ui).size ≤ X.size ∧
+      (AlgebraicGeometry.Scheme.size ((AlgebraicGeometry.BigFppfOver.toScheme site S hS).obj Ui)) ≤ (AlgebraicGeometry.Scheme.size X) ∧
       ∃ (W : AlgebraicGeometry.BigFppfOver site S hS)
         (a : yoneda.obj W ⟶
           (Stacks.Groupoids.quotientSheaf (AlgebraicGeometry.BigFppfOver.topology site S hS)
@@ -3330,8 +3331,8 @@ private theorem exists_atlas_quotient_affine
           (MorphismProperty.presheaf (MorphismProperty.inverseImage
             (@Etale.{u} : MorphismProperty Scheme.{u})
             (AlgebraicGeometry.BigFppfOver.toScheme site S hS))) a ∧
-          ((AlgebraicGeometry.BigFppfOver.toScheme site S hS).obj W).size ≤
-            ((AlgebraicGeometry.BigFppfOver.toScheme site S hS).obj Ui).size :=
+          (AlgebraicGeometry.Scheme.size ((AlgebraicGeometry.BigFppfOver.toScheme site S hS).obj W)) ≤
+            (AlgebraicGeometry.Scheme.size ((AlgebraicGeometry.BigFppfOver.toScheme site S hS).obj Ui)) :=
     fun u => exists_atlas_quotient_affine_at_point site S hS U j u
   choose Ui gi hgiet hgipt hgisize Wi ai hFi hasurj haetale hsizeW using key
   -- each member of the family is flat, locally of finite presentation and open
@@ -3361,17 +3362,17 @@ private theorem exists_atlas_quotient_affine
       AlgebraicGeometry.BigFppfOver.topology site S hS U :=
     flat_cover_mem_bigFppfOver_topology site S hS (fun i : I => Ui i.val)
       (fun i : I => gi i.val) (fun i => hflat i.val) (fun i => hlfp i.val) hsurj
-  have hI : Cardinal.mk I ≤ X.size :=
-    Cardinal.mk_le_aleph0.trans X.aleph0_le_size
+  have hI : Cardinal.mk I ≤ (AlgebraicGeometry.Scheme.size X) :=
+    Cardinal.mk_le_aleph0.trans (AlgebraicGeometry.Scheme.aleph0_le_size X)
   have hsizeW' (i : I) :
-      ((AlgebraicGeometry.BigFppfOver.toScheme site S hS).obj (Wi i.val)).size ≤ X.size :=
+      (AlgebraicGeometry.Scheme.size ((AlgebraicGeometry.BigFppfOver.toScheme site S hS).obj (Wi i.val))) ≤ (AlgebraicGeometry.Scheme.size X) :=
     (hsizeW i.val).trans (hgisize i.val)
   exact exists_atlas_quotient_of_coveringAtlases site S hS j (fun i : I => Ui i.val)
     (fun i : I => gi i.val) (fun i => hflat i.val) (fun i => hlfp i.val) hcov
     (fun i => hFi i.val) (fun i => Wi i.val) (fun i => ai i.val) (fun i => hasurj i.val)
     (fun i => haetale i.val) hI hsizeW'
 
-open Cardinal in
+open _root_.Cardinal in
 /-- Reduction of condition (2) of Tag 04S6 to the case of an affine object scheme: cover
 the object scheme by its affine opens, restrict the relation to each, and glue. -/
 private theorem isAlgebraicSpace_quotient_locallyQuasiFinite
@@ -3430,8 +3431,8 @@ private theorem isAlgebraicSpace_quotient_locallyQuasiFinite
         (MorphismProperty.presheaf (MorphismProperty.inverseImage
           (@Etale.{u} : MorphismProperty Scheme.{u})
           (AlgebraicGeometry.BigFppfOver.toScheme site S hS))) a ∧
-        ((AlgebraicGeometry.BigFppfOver.toScheme site S hS).obj W).size ≤
-          ((AlgebraicGeometry.BigFppfOver.toScheme site S hS).obj (Ui i)).size := by
+        (AlgebraicGeometry.Scheme.size ((AlgebraicGeometry.BigFppfOver.toScheme site S hS).obj W)) ≤
+          (AlgebraicGeometry.Scheme.size ((AlgebraicGeometry.BigFppfOver.toScheme site S hS).obj (Ui i))) := by
     intro i
     let := hUiAffine i
     let : Flat (AlgebraicGeometry.PreRelation.restrict j (F.map (gi i))).source.left :=
@@ -3470,11 +3471,11 @@ private theorem isAlgebraicSpace_quotient_locallyQuasiFinite
     change (site.inclusion.map (fUi i)) ⟨x, hxi⟩ = x
     rw [site.inclusion.map_preimage _]
     rfl
-  have hI : Cardinal.mk I ≤ X.size := Scheme.mk_affineOpens_le_size X
-  have hsizeW' (i : I) : ((AlgebraicGeometry.BigFppfOver.toScheme site S hS).obj (Wi i)).size ≤
-      X.size := by
+  have hI : Cardinal.mk I ≤ (AlgebraicGeometry.Scheme.size X) := Scheme.mk_affineOpens_le_size X
+  have hsizeW' (i : I) : (AlgebraicGeometry.Scheme.size ((AlgebraicGeometry.BigFppfOver.toScheme site S hS).obj (Wi i))) ≤
+      (AlgebraicGeometry.Scheme.size X) := by
     refine (hsizeW i).trans ?_
-    change ((i.val : Scheme.{u})).size ≤ X.size
+    change (AlgebraicGeometry.Scheme.size ((i.val : Scheme.{u}))) ≤ (AlgebraicGeometry.Scheme.size X)
     exact Scheme.size_coe_opens_le X i.val
   obtain ⟨-, -, hres, -, -, -⟩ := exists_atlas_quotient_of_coveringAtlases site S hS j Ui gi
     hgflat hglfp hCoverI hFi Wi ai hasurj haetale hI hsizeW'
@@ -3691,12 +3692,12 @@ theorem mono_prodLift_pullback_of_jointlyMono {C : Type*} [Category* C] {X U R :
     simpa using congrArg (· ≫ prod.fst) hf
   have h₂ : f₁ ≫ p₂ ≫ pullback.snd s a = f₂ ≫ p₂ ≫ pullback.snd s a := by
     simpa using congrArg (· ≫ prod.snd) hf
-  have e₁ : ∀ f : W ⟶ pullback (pullback.snd a t) (pullback.fst s a),
+  have e₁ : ∀ f : W ⟶ Limits.pullback (pullback.snd a t) (pullback.fst s a),
       (f ≫ p₁ ≫ pullback.snd a t) ≫ t = (f ≫ p₁ ≫ pullback.fst a t) ≫ a := by
     intro f
     simp only [Category.assoc]
     rw [pullback.condition (f := a) (g := t)]
-  have e₂ : ∀ f : W ⟶ pullback (pullback.snd a t) (pullback.fst s a),
+  have e₂ : ∀ f : W ⟶ Limits.pullback (pullback.snd a t) (pullback.fst s a),
       (f ≫ p₁ ≫ pullback.snd a t) ≫ s = (f ≫ p₂ ≫ pullback.snd s a) ≫ a := by
     intro f
     simp only [Category.assoc, p₁, p₂]
@@ -3752,15 +3753,15 @@ theorem bootstrap04S6QuotientSheaf (site : BigFppfSite.{u}) (S : Scheme.{u})
   have hpA := IsPullback.of_hasPullback a t
   have hpD := IsPullback.of_hasPullback s a
   have hpP := IsPullback.of_hasPullback (pullback.snd a t) (pullback.fst s a)
-  let P := pullback (pullback.snd a t) (pullback.fst s a)
-  let p₁ : P ⟶ pullback a t := pullback.fst _ _
-  let p₂ : P ⟶ pullback s a := pullback.snd _ _
+  let P := Limits.pullback (pullback.snd a t) (pullback.fst s a)
+  let p₁ : P ⟶ Limits.pullback a t := pullback.fst _ _
+  let p₂ : P ⟶ Limits.pullback s a := pullback.snd _ _
   let tP : P ⟶ yoneda.obj Us := p₁ ≫ pullback.fst a t
   let sP : P ⟶ yoneda.obj Us := p₂ ≫ pullback.snd s a
   have hyU := isAlgebraicSpace_yoneda site S hS Us
-  have hA : IsAlgebraicSpace site S hS (pullback a t) :=
+  have hA : IsAlgebraicSpace site S hS (Limits.pullback a t) :=
     isAlgebraicSpace_pullback site S hS a t hyU hR hU
-  have hD : IsAlgebraicSpace site S hS (pullback s a) :=
+  have hD : IsAlgebraicSpace site S hS (Limits.pullback s a) :=
     isAlgebraicSpace_pullback site S hS s a hR hyU hU
   have hP : IsAlgebraicSpace site S hS P := isAlgebraicSpace_pullback site S hS _ _ hA hD hR
   -- the restricted relation in the slice over `Z`
@@ -3785,7 +3786,7 @@ theorem bootstrap04S6QuotientSheaf (site : BigFppfSite.{u}) (S : Scheme.{u})
   have hd' : IsPullback d₁ d₂ j.source g := IsPullback.of_map_of_faithful (Over.forget Z) hpD
   have hp' : IsPullback o₁ o₂ a₂ d₁ := IsPullback.of_map_of_faithful (Over.forget Z) hpP
   have hfin : IsPullback (prod.lift (o₁ ≫ a₁) (o₂ ≫ d₂)) (o₁ ≫ a₂) (prod.map g g) j := by
-    have h := isPullback_prodLift_of_isPullback ha' hd' hp'
+    have h := CategoryTheory.Limits.isPullback_prodLift_of_isPullback ha' hd' hp'
     have hjj : (prod.lift j.target j.source : R ⟶ U ⨯ U) = j :=
       prod.hom_ext (by simp) (by simp)
     rwa [hjj] at h
@@ -3839,7 +3840,7 @@ theorem bootstrap04S6QuotientSheaf (site : BigFppfSite.{u}) (S : Scheme.{u})
     isLocallyOfFinitePresentation_comp site S hS hP hD hyU _ _
       (isLocallyOfFinitePresentation_of_etale_presheaf' site S hS p₂ hP hD hep₂) hLd₂
   -- `P` is representable, by Stacks 03XX
-  have hrelL : IsEquivalenceRelation t s := isEquivalenceRelation_left _ _ hrel
+  have hrelL : IsEquivalenceRelation t s := CategoryTheory.isEquivalenceRelation_left _ _ hrel
   obtain ⟨erL⟩ := hrelL.nonempty_equivalenceRelation
   have hmonoP : Mono (prod.lift tP sP) :=
     mono_prodLift_pullback_of_jointlyMono a erL.toJointlyMono₂
@@ -3876,9 +3877,9 @@ theorem bootstrap04S6QuotientSheaf (site : BigFppfSite.{u}) (S : Scheme.{u})
     simp [i]
   have hrelR : IsEquivalenceRelation (i.hom ≫ yoneda.map ts) (i.hom ≫ yoneda.map ss) := by
     rw [← htgt, ← hsrc]
-    exact isEquivalenceRelation_left _ _ inferInstance
+    exact CategoryTheory.isEquivalenceRelation_left _ _ inferInstance
   have hsite : IsEquivalenceRelation ts ss :=
-    isEquivalenceRelation_of_map_of_iso yoneda i ts ss hrelR
+    CategoryTheory.isEquivalenceRelation_of_map_of_iso yoneda i ts ss hrelR
   have htarget : (relation site S hS ss ts).target =
       (Over.post (X := site.obj hS) site.inclusion).map ts := prod.lift_fst _ _
   have hsource : (relation site S hS ss ts).source =
@@ -3886,7 +3887,7 @@ theorem bootstrap04S6QuotientSheaf (site : BigFppfSite.{u}) (S : Scheme.{u})
   have : IsEquivalenceRelation (relation site S hS ss ts).target
       (relation site S hS ss ts).source := by
     rw [htarget, hsource]
-    exact isEquivalenceRelation_map (Over.post (X := site.obj hS) site.inclusion) ts ss hsite
+    exact CategoryTheory.isEquivalenceRelation_map (Over.post (X := site.obj hS) site.inclusion) ts ss hsite
   have hFs : HoldsOnEveryEtaleChart site S hS (@Flat.{u} : MorphismProperty Scheme.{u})
       (yoneda.map ss) := by
     rw [hss]
@@ -3929,3 +3930,4 @@ namespace AlgebraicGeometry.Bootstrap04S6
 end AlgebraicGeometry.Bootstrap04S6
 
 end
+end Stacks

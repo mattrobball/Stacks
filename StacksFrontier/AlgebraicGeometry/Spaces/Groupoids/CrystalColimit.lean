@@ -97,7 +97,7 @@ def isColimit_of_mono_of_locallySurjective {X : Scheme.{u}} {J : Type w} [Catego
   have : IsFiltered (SmallModel J) := IsFiltered.of_equivalence (equivSmallModel _)
   have : HasExactColimitsOfShape J X.Modules :=
     HasExactColimitsOfShape.of_domain_equivalence X.Modules (equivSmallModel _).symm
-  have : IsConnected J := IsFiltered.isConnected _
+  have : CategoryTheory.IsConnected J := IsFiltered.isConnected _
   have : Mono c.ι := NatTrans.mono_of_mono_app _
   have hmcm : Mono (colimMap c.ι) := by
     rw [colimMap_eq]

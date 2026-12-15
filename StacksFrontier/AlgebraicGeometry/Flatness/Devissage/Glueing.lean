@@ -63,49 +63,51 @@ chosen, which is how the source speaks of "the point `(y', s'')`".
 * [Stacks Project, Tag 05HE](https://stacks.math.columbia.edu/tag/05HE)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits TopologicalSpace
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.TopologicalSpace
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-! ### A smooth morphism filling a square of étale morphisms -/
 
 /-- If a composite `r ≫ g` is étale and `g` is étale, then `r` is étale. -/
-private theorem etale_of_comp_eq {A B C : Scheme.{u}} (r : A ⟶ B) (g : B ⟶ C) {k : A ⟶ C}
-    (hk : r ≫ g = k) [Etale k] [Etale g] : Etale r := by
+private theorem etale_of_comp_eq {A B C : AlgebraicGeometry.Scheme.{u}} (r : A ⟶ B) (g : B ⟶ C) {k : A ⟶ C}
+    (hk : r ≫ g = k) [AlgebraicGeometry.Etale k] [AlgebraicGeometry.Etale g] : AlgebraicGeometry.Etale r := by
   subst hk
-  exact Etale.of_comp r g
+  exact AlgebraicGeometry.Etale.of_comp r g
 
 /-- A monomorphism `r` whose composite with an étale `g` is étale is an open immersion. -/
-private theorem isOpenImmersion_of_mono_of_comp_eq_etale {A B C : Scheme.{u}} (r : A ⟶ B)
-    (g : B ⟶ C) {k : A ⟶ C} (hk : r ≫ g = k) [Mono r] [Etale k] [Etale g] :
-    IsOpenImmersion r := by
+private theorem isOpenImmersion_of_mono_of_comp_eq_etale {A B C : AlgebraicGeometry.Scheme.{u}} (r : A ⟶ B)
+    (g : B ⟶ C) {k : A ⟶ C} (hk : r ≫ g = k) [Mono r] [AlgebraicGeometry.Etale k] [AlgebraicGeometry.Etale g] :
+    AlgebraicGeometry.IsOpenImmersion r := by
   have := etale_of_comp_eq r g hk
-  exact IsOpenImmersion.of_flat_of_mono r
+  exact AlgebraicGeometry.IsOpenImmersion.of_flat_of_mono r
 
 /-- A morphism `h` filling a commutative square `v ≫ g = h ≫ u` in which `v` and `u` are étale
 and `g` is smooth is itself smooth: it factors as an open immersion into the base change of `g`
 along `u`, which is smooth. -/
 theorem smooth_of_etale_square
-    {V Y U S : Scheme.{u}} (v : V ⟶ Y) (g : Y ⟶ S) (u : U ⟶ S)
-    (h : V ⟶ U) [Etale v] [Smooth g] [Etale u]
-    (hc : v ≫ g = h ≫ u) : Smooth h := by
+    {V Y U S : AlgebraicGeometry.Scheme.{u}} (v : V ⟶ Y) (g : Y ⟶ S) (u : U ⟶ S)
+    (h : V ⟶ U) [AlgebraicGeometry.Etale v] [AlgebraicGeometry.Smooth g] [AlgebraicGeometry.Etale u]
+    (hc : v ≫ g = h ≫ u) : AlgebraicGeometry.Smooth h := by
   let k := v ≫ g
-  let r : V ⟶ pullback u k := pullback.lift h (𝟙 V) (by simpa [k] using hc.symm)
+  let r : V ⟶ Limits.pullback u k := pullback.lift h (𝟙 V) (by simpa [k] using hc.symm)
   have hr : r ≫ pullback.snd u k = 𝟙 V := pullback.lift_snd _ _ _
   have : Mono r := (SplitMono.mk (pullback.snd u k) hr).mono
-  have : IsOpenImmersion r := isOpenImmersion_of_mono_of_comp_eq_etale r (pullback.snd u k) hr
+  have : AlgebraicGeometry.IsOpenImmersion r := isOpenImmersion_of_mono_of_comp_eq_etale r (pullback.snd u k) hr
   have hfactor : h = r ≫ pullback.fst u k := (pullback.lift_fst _ _ _).symm
-  have : Smooth k := by
+  have : AlgebraicGeometry.Smooth k := by
     dsimp [k]
     infer_instance
-  have : MorphismProperty.IsStableUnderBaseChangeAlong (@Smooth) u := ⟨fun sq hk =>
+  have : MorphismProperty.IsStableUnderBaseChangeAlong (@AlgebraicGeometry.Smooth) u := ⟨fun sq hk =>
     MorphismProperty.IsStableUnderBaseChange.of_isPullback sq hk⟩
-  have : Smooth (pullback.fst u k) := MorphismProperty.pullback_fst u k inferInstance
-  have : Smooth r := by infer_instance
+  have : AlgebraicGeometry.Smooth (pullback.fst u k) := MorphismProperty.pullback_fst u k inferInstance
+  have : AlgebraicGeometry.Smooth r := by infer_instance
   rw [hfactor]
   infer_instance
 
@@ -114,7 +116,7 @@ theorem smooth_of_etale_square
 /-- A purely transcendental residue field extension recorded by a one-step dévissage may be
 transported along an equality of the base points. -/
 private lemma purelyTranscendental_residueFieldCongr
-    {Y S : Scheme.{u}} (g : Y ⟶ S) (y : Y) (s t : S)
+    {Y S : AlgebraicGeometry.Scheme.{u}} (g : Y ⟶ S) (y : Y) (s t : S)
     (hs : g y = s) (ht : g y = t) (hst : s = t)
     (h : letI : Algebra (S.residueField s) (Y.residueField y) :=
         ((S.residueFieldCongr hs).inv ≫ g.residueFieldMap y).hom.toAlgebra
@@ -128,8 +130,8 @@ private lemma purelyTranscendental_residueFieldCongr
 /-- The purely transcendental residue field extension of a one-step dévissage at a point
 transports to any dévissage heterogeneously equal to it over an equal base point. This is how the
 conclusion of Tag 05H8, which identifies the base-changed dévissage only up to `HEq`, is used. -/
-private theorem purelyTranscendental_of_heq {X S : Scheme.{u}} (g : X ⟶ S) (F : X.Modules)
-    (x : X) [LocallyOfFiniteType g] [F.IsQuasicoherent] [F.IsFiniteType]
+private theorem purelyTranscendental_of_heq {X S : AlgebraicGeometry.Scheme.{u}} (g : X ⟶ S) (F : X.Modules)
+    (x : X) [AlgebraicGeometry.LocallyOfFiniteType g] [F.IsQuasicoherent] [F.IsFiniteType]
     (E : OneStepDevissageAt g F x) (t : S) (ht : g x = t) (C : OneStepDevissage g F t) (cy : C.Y)
     (hC : HEq E.toOneStepDevissage C) (hcy : HEq E.y cy) (hgy : C.g cy = t) :
     letI : Algebra (S.residueField t) (C.Y.residueField cy) :=
@@ -143,7 +145,7 @@ private theorem purelyTranscendental_of_heq {X S : Scheme.{u}} (g : X ⟶ S) (F 
 /-- In a cartesian square over a morphism whose fibre over a point is a single point, the fibre
 of the base change over a point lying above it is again a single point, provided the residue
 field extension of the right-hand morphism there is trivial. -/
-private theorem preimage_singleton_of_isPullback {Z Y Z' Y' : Scheme.{u}} {π : Z ⟶ Y}
+private theorem preimage_singleton_of_isPullback {Z Y Z' Y' : AlgebraicGeometry.Scheme.{u}} {π : Z ⟶ Y}
     {pZ : Z' ⟶ Z} {π' : Z' ⟶ Y'} {pY : Y' ⟶ Y} (sq : IsPullback pZ π' π pY) (z : Z) (y : Y)
     (hfib : π ⁻¹' {y} = {z}) (z' : Z') (y' : Y') (hz : pZ z' = z) (hy : pY y' = y)
     (hπ : π' z' = y') (hiso : IsIso (pY.residueFieldMap y')) : π' ⁻¹' {y'} = {z'} := by
@@ -151,19 +153,19 @@ private theorem preimage_singleton_of_isPullback {Z Y Z' Y' : Scheme.{u}} {π : 
     intro w hw
     have hsq := congrArg (fun k : Z' ⟶ Y => k w) sq.w
     have hval : π (pZ w) = pY (π' w) := by
-      simpa only [Scheme.Hom.comp_apply] using hsq
+      simpa only [AlgebraicGeometry.Scheme.Hom.comp_apply] using hsq
     have hmem : pZ w ∈ π ⁻¹' {y} := by
       simp only [Set.mem_preimage, Set.mem_singleton_iff, hval, hw, hy]
     rwa [hfib] at hmem
   have hfst : ∀ w, pullback.fst π pY (sq.isoPullback.hom w) = pZ w := fun w => by
-    rw [← Scheme.Hom.comp_apply, sq.isoPullback_hom_fst]
+    rw [← AlgebraicGeometry.Scheme.Hom.comp_apply, sq.isoPullback_hom_fst]
   have hsnd : ∀ w, pullback.snd π pY (sq.isoPullback.hom w) = π' w := fun w => by
-    rw [← Scheme.Hom.comp_apply, sq.isoPullback_hom_snd]
+    rw [← AlgebraicGeometry.Scheme.Hom.comp_apply, sq.isoPullback_hom_snd]
   ext w
   simp only [Set.mem_preimage, Set.mem_singleton_iff]
   refine ⟨fun hw => ?_, fun hw => by rwa [hw]⟩
-  refine (Scheme.Hom.homeomorph sq.isoPullback.hom).injective ?_
-  simp only [Scheme.Hom.homeomorph_apply]
+  refine (AlgebraicGeometry.Scheme.Hom.homeomorph sq.isoPullback.hom).injective ?_
+  simp only [AlgebraicGeometry.Scheme.Hom.homeomorph_apply]
   refine pullback_point_ext_of_isIso_residueFieldMap π pY _ _ ?_ ?_ ?_
   · rw [hfst, hfst, hw' w hw, hz]
   · rw [hsnd, hsnd, hw, hπ]
@@ -171,7 +173,7 @@ private theorem preimage_singleton_of_isPullback {Z Y Z' Y' : Scheme.{u}} {π : 
 
 /-- Pure transcendence of a residue field extension is inherited by a morphism `k` factoring as
 `u ≫ g`, provided `u` induces an isomorphism of residue fields at the point in question. -/
-private theorem purelyTranscendental_of_isIso_residueFieldMap_comp {Y Y' S : Scheme.{u}}
+private theorem purelyTranscendental_of_isIso_residueFieldMap_comp {Y Y' S : AlgebraicGeometry.Scheme.{u}}
     (g : Y ⟶ S) (u : Y' ⟶ Y) (k : Y' ⟶ S) (hk : u ≫ g = k) (y' : Y') (y : Y) (s : S)
     (hu : u y' = y) (hg : g y = s) (hks : k y' = s)
     (hiso : IsIso ((Y.residueFieldCongr hu).inv ≫ u.residueFieldMap y'))
@@ -199,9 +201,9 @@ private theorem purelyTranscendental_of_isIso_residueFieldMap_comp {Y Y' S : Sch
   let : Algebra K L := φold.hom.toAlgebra
   let : Algebra K L' := φnew.hom.toAlgebra
   let : PurelyTranscendental K L := hPT
-  exact (AlgEquiv.ofCommutes (asIso β).commRingCatIsoToRingEquiv
+  exact (AlgEquiv.purelyTranscendental (AlgEquiv.ofCommutes (asIso β).commRingCatIsoToRingEquiv
     (fun a => congrArg (fun q : CommRingCat.of K ⟶ CommRingCat.of L' => q.hom a)
-      hpath)).purelyTranscendental
+      hpath)))
 
 /-- The two transports of pure transcendence needed by the `residueField_purelyTranscendental`
 field of the glued dévissage, in one step: along a morphism `k` factoring as `u ≫ g` with `u`
@@ -212,7 +214,7 @@ This is stated separately only so that the field of the dévissage built in
 proof has a very large local context there, and discharging the field in place makes the
 definitional unfolding of the two `letI`-bound `Algebra` instances the dominant cost of the
 whole declaration. -/
-private theorem purelyTranscendental_comp_congr {Y Y' S : Scheme.{u}}
+private theorem purelyTranscendental_comp_congr {Y Y' S : AlgebraicGeometry.Scheme.{u}}
     (g : Y ⟶ S) (u : Y' ⟶ Y) (k : Y' ⟶ S) (hk : u ≫ g = k) (y' : Y') (y : Y) (s t : S)
     (hu : u y' = y) (hg : g y = s) (hks : k y' = s) (hst : s = t)
     (hiso : IsIso ((Y.residueFieldCongr hu).inv ≫ u.residueFieldMap y'))
@@ -230,8 +232,8 @@ private theorem purelyTranscendental_comp_congr {Y Y' S : Scheme.{u}}
 /-- The square of residue field extensions attached to the commutative square of a dévissage and
 a compatible pair of étale neighbourhoods commutes. -/
 private theorem residueFieldMap_etaleNeighborhood_square
-    {X S : Scheme.{u}} (f : X ⟶ S) (F : X.Modules) (x : X)
-    [LocallyOfFiniteType f] [F.IsQuasicoherent] [F.IsFiniteType]
+    {X S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S) (F : X.Modules) (x : X)
+    [AlgebraicGeometry.LocallyOfFiniteType f] [F.IsQuasicoherent] [F.IsFiniteType]
     (D : OneStepDevissageAt f F x)
     (U : EtaleNeighborhood S (f x))
     (V : EtaleNeighborhood D.toOneStepDevissage.Y D.y)
@@ -281,8 +283,8 @@ private theorem isAlgClosedIn_of_isIso_square {K E K' E' : Type u} [Field K] [Fi
 a one-step dévissage stays algebraically closed in the residue field of the smooth scheme: both
 residue fields are unchanged, and the original extension is purely transcendental. -/
 private theorem isAlgClosedIn_etaleNeighborhood_residueField
-    {X S : Scheme.{u}} (f : X ⟶ S) (F : X.Modules) (x : X)
-    [LocallyOfFiniteType f] [F.IsQuasicoherent] [F.IsFiniteType]
+    {X S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S) (F : X.Modules) (x : X)
+    [AlgebraicGeometry.LocallyOfFiniteType f] [F.IsQuasicoherent] [F.IsFiniteType]
     (D : OneStepDevissageAt f F x)
     (U : EtaleNeighborhood S (f x)) (hU : U.IsElementary)
     (V : EtaleNeighborhood D.toOneStepDevissage.Y D.y)
@@ -312,32 +314,32 @@ immersion of `Y''` into `Y' ×_{S'} S''`.
 The neighbourhood is affine and elementary, `Y''` is affine, the morphism `Y'' ⟶ Y'` is étale and
 induces an isomorphism of residue fields at the distinguished point, and the morphism
 `Y'' ⟶ S''` is smooth with geometrically irreducible fibres. -/
-private theorem exists_etaleShrinking_of_oneStepDevissageAt {X S : Scheme.{u}} (f : X ⟶ S)
-    (F : X.Modules) (x : X) [LocallyOfFiniteType f] [F.IsQuasicoherent] [F.IsFiniteType]
+private theorem exists_etaleShrinking_of_oneStepDevissageAt {X S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S)
+    (F : X.Modules) (x : X) [AlgebraicGeometry.LocallyOfFiniteType f] [F.IsQuasicoherent] [F.IsFiniteType]
     (D : OneStepDevissageAt f F x) (U : EtaleNeighborhood S (f x)) (hU : U.IsElementary)
     (V : EtaleNeighborhood D.toOneStepDevissage.Y D.y) (hV : V.IsElementary)
     (h : V.scheme ⟶ U.scheme)
     (hcomm : V.toBase ≫ D.toOneStepDevissage.g = h ≫ U.toBase)
     (hpoint : h V.point = U.point) :
-    ∃ (W : EtaleNeighborhood U.scheme U.point) (_ : W.IsElementary) (_ : IsAffine W.scheme)
-      (P : Scheme.{u}) (p : P) (_ : IsAffine P) (a : P ⟶ V.scheme) (c : P ⟶ W.scheme)
-      (_ : Etale a) (_ : Smooth c) (j : P ⟶ pullback h W.toBase) (_ : IsOpenImmersion j),
-      GeometricallyIrreducible c ∧ a ≫ h = c ≫ W.toBase ∧ a p = V.point ∧ c p = W.point ∧
+    ∃ (W : EtaleNeighborhood U.scheme U.point) (_ : W.IsElementary) (_ : AlgebraicGeometry.IsAffine W.scheme)
+      (P : AlgebraicGeometry.Scheme.{u}) (p : P) (_ : AlgebraicGeometry.IsAffine P) (a : P ⟶ V.scheme) (c : P ⟶ W.scheme)
+      (_ : AlgebraicGeometry.Etale a) (_ : AlgebraicGeometry.Smooth c) (j : P ⟶ Limits.pullback h W.toBase) (_ : AlgebraicGeometry.IsOpenImmersion j),
+      AlgebraicGeometry.GeometricallyIrreducible c ∧ a ≫ h = c ≫ W.toBase ∧ a p = V.point ∧ c p = W.point ∧
         IsIso (a.residueFieldMap p) ∧ j ≫ pullback.fst h W.toBase = a ∧
         j ≫ pullback.snd h W.toBase = c := by
-  let : Smooth D.toOneStepDevissage.g := D.toOneStepDevissage.smooth
-  let : Smooth V.toBase := by infer_instance
-  let : Smooth U.toBase := by infer_instance
-  let : Smooth h := smooth_of_etale_square V.toBase D.toOneStepDevissage.g U.toBase h hcomm
+  let : AlgebraicGeometry.Smooth D.toOneStepDevissage.g := D.toOneStepDevissage.smooth
+  let : AlgebraicGeometry.Smooth V.toBase := by infer_instance
+  let : AlgebraicGeometry.Smooth U.toBase := by infer_instance
+  let : AlgebraicGeometry.Smooth h := smooth_of_etale_square V.toBase D.toOneStepDevissage.g U.toBase h hcomm
   have hclosed := isAlgClosedIn_etaleNeighborhood_residueField
     f F x D U hU V hV h hcomm hpoint
   obtain ⟨U₀, hU₀aff, hU₀, -⟩ :=
-    exists_isAffineOpen_mem_and_subset (U := (⊤ : U.scheme.Opens)) (Set.mem_univ U.point)
+    AlgebraicGeometry.exists_isAffineOpen_mem_and_subset (U := (⊤ : U.scheme.Opens)) (Set.mem_univ U.point)
   let pre : V.scheme.Opens := h ⁻¹ᵁ U₀
   have hvpre : V.point ∈ pre := by
     change h V.point ∈ U₀
     rwa [hpoint]
-  obtain ⟨V₀, hV₀aff, hV₀, hV₀sub⟩ := exists_isAffineOpen_mem_and_subset (U := pre) hvpre
+  obtain ⟨V₀, hV₀aff, hV₀, hV₀sub⟩ := AlgebraicGeometry.exists_isAffineOpen_mem_and_subset (U := pre) hvpre
   have hV₀le : V₀ ≤ pre := hV₀sub
   let v₀ : V₀.toScheme := ⟨V.point, hV₀⟩
   let h₀ : V₀.toScheme ⟶ U₀.toScheme :=
@@ -349,20 +351,20 @@ private theorem exists_etaleShrinking_of_oneStepDevissageAt {X S : Scheme.{u}} (
       h₀ ≫ U₀.ι = V.scheme.homOfLE hV₀le ≫
           ((h ∣_ U₀) ≫ U₀.ι) := by simp [h₀, Category.assoc]
       _ = V.scheme.homOfLE hV₀le ≫ (pre.ι ≫ h) := by
-        rw [morphismRestrict_ι]
+        rw [AlgebraicGeometry.morphismRestrict_ι]
       _ = V₀.ι ≫ h := by
-        rw [← Category.assoc, Scheme.homOfLE_ι]
+        rw [← Category.assoc, AlgebraicGeometry.Scheme.homOfLE_ι]
   have hu : U₀.ι u₀ = U.point := by
     have hh := congrArg (fun g : V₀.toScheme ⟶ U.scheme => g v₀) hcomm₀
-    simpa [Scheme.Hom.comp_apply, hpoint, hvu] using hh
-  have : Smooth (h ∣_ U₀) :=
+    simpa [AlgebraicGeometry.Scheme.Hom.comp_apply, hpoint, hvu] using hh
+  have : AlgebraicGeometry.Smooth (h ∣_ U₀) :=
     MorphismProperty.IsStableUnderBaseChange.of_isPullback
-      (isPullback_morphismRestrict h U₀).flip inferInstance
-  have : IsOpenImmersion (V.scheme.homOfLE hV₀le) := inferInstance
-  have : Smooth h₀ := by infer_instance
-  have : IsAffine V₀.toScheme := hV₀aff
-  have : IsAffine U₀.toScheme := hU₀aff
-  have : IsAffineHom h₀ := isAffineHom_of_isAffine h₀
+      (AlgebraicGeometry.isPullback_morphismRestrict h U₀).flip inferInstance
+  have : AlgebraicGeometry.IsOpenImmersion (V.scheme.homOfLE hV₀le) := inferInstance
+  have : AlgebraicGeometry.Smooth h₀ := by infer_instance
+  have : AlgebraicGeometry.IsAffine V₀.toScheme := hV₀aff
+  have : AlgebraicGeometry.IsAffine U₀.toScheme := hU₀aff
+  have : AlgebraicGeometry.IsAffineHom h₀ := AlgebraicGeometry.isAffineHom_of_isAffine h₀
   have hhfp : AlgebraicGeometry.FinitePresentation h₀ :=
     ⟨inferInstance, inferInstance, inferInstance⟩
   have hclosed₀ :
@@ -372,7 +374,7 @@ private theorem exists_etaleShrinking_of_oneStepDevissageAt {X S : Scheme.{u}} (
       IsAlgClosedIn (U₀.toScheme.residueField (h₀ v₀))
         (V₀.toScheme.residueField v₀) := by
     have hp₁ : (V₀.ι ≫ h) v₀ = U.point := by
-      simpa [Scheme.Hom.comp_apply, hvu] using hpoint
+      simpa [AlgebraicGeometry.Scheme.Hom.comp_apply, hvu] using hpoint
     have hp₂ : (h₀ ≫ U₀.ι) v₀ = U.point := by rwa [hcomm₀]
     let α : U.scheme.residueField U.point ⟶ V.scheme.residueField V.point :=
       (U.scheme.residueFieldCongr hpoint).inv ≫ h.residueFieldMap V.point
@@ -409,7 +411,7 @@ private theorem exists_etaleShrinking_of_oneStepDevissageAt {X S : Scheme.{u}} (
   obtain ⟨T₀, hT₀v, hT₀geom⟩ :=
     exists_geometricallyIrreducible_open_fibre_of_isAlgClosedIn h₀ v₀ hclosed₀
   obtain ⟨W, hW, hWaff, O, hOqc, hOgeom, hOfiber⟩ :=
-    exists_etaleNeighborhood_geometricallyIntegral h₀ u₀ T₀ hhfp h₀.isNormal_of_smooth
+    exists_etaleNeighborhood_geometricallyIntegral h₀ u₀ T₀ hhfp (AlgebraicGeometry.Scheme.Hom.isNormal_of_smooth h₀)
   let W' : EtaleNeighborhood U.scheme U.point :=
     { scheme := W.scheme
       point := W.point
@@ -422,7 +424,7 @@ private theorem exists_etaleShrinking_of_oneStepDevissageAt {X S : Scheme.{u}} (
   have hW' : W'.IsElementary := by
     rw [EtaleNeighborhood.isElementary_iff]
     exact isIso_residueFieldMap_comp W.toBase U₀.ι W.point (W.isElementary_iff.1 hW) inferInstance
-  let qPt : (pullback h₀ W.toBase : Scheme).carrier :=
+  let qPt : (Limits.pullback h₀ W.toBase : AlgebraicGeometry.Scheme).carrier :=
     pullbackPointOfIsIsoResidueFieldMap h₀ W.toBase v₀ W.point u₀ rfl W.map_point hW
   have hqPtW : pullback.snd h₀ W.toBase qPt = W.point :=
     pullbackPointOfIsIsoResidueFieldMap_snd h₀ W.toBase v₀ W.point u₀ rfl W.map_point hW
@@ -436,21 +438,21 @@ private theorem exists_etaleShrinking_of_oneStepDevissageAt {X S : Scheme.{u}} (
     refine ⟨h₀.asFiber v₀, hT₀v, ?_⟩
     change h₀.fiberι u₀ (h₀.asFiber v₀) = pullback.fst h₀ W.toBase qPtInFiber
     calc
-      h₀.fiberι u₀ (h₀.asFiber v₀) = v₀ := Scheme.Hom.fiberι_asFiber h₀ v₀
+      h₀.fiberι u₀ (h₀.asFiber v₀) = v₀ := AlgebraicGeometry.Scheme.Hom.fiberι_asFiber h₀ v₀
       _ = pullback.fst h₀ W.toBase qPtInFiber := by
         rw [hqPtFiberι]
         exact (pullbackPointOfIsIsoResidueFieldMap_fst h₀ W.toBase v₀ W.point u₀
           rfl W.map_point hW).symm
-  obtain ⟨O₀, hO₀aff, hO₀, hO₀sub⟩ := exists_isAffineOpen_mem_and_subset (U := O) hqPtInO
+  obtain ⟨O₀, hO₀aff, hO₀, hO₀sub⟩ := AlgebraicGeometry.exists_isAffineOpen_mem_and_subset (U := O) hqPtInO
   have hO₀le : O₀ ≤ O := hO₀sub
   let m : O₀.toScheme ⟶ W.scheme :=
     O₀.ι ≫ pullback.snd h₀ W.toBase
-  have : Smooth (pullback.snd h₀ W.toBase) := by infer_instance
-  have : Smooth O₀.ι := by infer_instance
-  have : Smooth m := by infer_instance
-  have : Flat m := by infer_instance
-  have : LocallyOfFinitePresentation m := by infer_instance
-  have : UniversallyOpen m := inferInstance
+  have : AlgebraicGeometry.Smooth (pullback.snd h₀ W.toBase) := by infer_instance
+  have : AlgebraicGeometry.Smooth O₀.ι := by infer_instance
+  have : AlgebraicGeometry.Smooth m := by infer_instance
+  have : AlgebraicGeometry.Flat m := by infer_instance
+  have : AlgebraicGeometry.LocallyOfFinitePresentation m := by infer_instance
+  have : AlgebraicGeometry.UniversallyOpen m := inferInstance
   let Wimage : W.scheme.Opens := ⟨Set.range m, m.isOpenMap.isOpen_range⟩
   let o₀ : O₀.toScheme := ⟨qPtInFiber, hO₀⟩
   have hmPoint : m o₀ = W.point := by
@@ -459,16 +461,16 @@ private theorem exists_etaleShrinking_of_oneStepDevissageAt {X S : Scheme.{u}} (
     exact hqPtW
   have hWpoint : W.point ∈ Wimage := ⟨o₀, hmPoint⟩
   obtain ⟨a, haWimage, haWpoint⟩ :=
-    (isAffineOpen_top W.scheme).exists_basicOpen_le
+    (AlgebraicGeometry.isAffineOpen_top W.scheme).exists_basicOpen_le
       (⟨W.point, hWpoint⟩ : Wimage) (by simp)
   let Wsmall : W.scheme.Opens := W.scheme.basicOpen a
-  have hWsmallAffine : IsAffine Wsmall.toScheme := (isAffineOpen_top W.scheme).basicOpen a
+  have hWsmallAffine : AlgebraicGeometry.IsAffine Wsmall.toScheme := (AlgebraicGeometry.isAffineOpen_top W.scheme).basicOpen a
   have hWsmallPoint : W.point ∈ Wsmall := haWpoint
-  have : IsAffine O₀.toScheme := hO₀aff
-  have : IsAffine W.scheme := hWaff
-  have : IsAffineHom m := inferInstance
+  have : AlgebraicGeometry.IsAffine O₀.toScheme := hO₀aff
+  have : AlgebraicGeometry.IsAffine W.scheme := hWaff
+  have : AlgebraicGeometry.IsAffineHom m := inferInstance
   let O₁ : O₀.toScheme.Opens := m ⁻¹ᵁ Wsmall
-  have hO₁aff : IsAffine O₁.toScheme := ((isAffineOpen_top W.scheme).basicOpen a).preimage m
+  have hO₁aff : AlgebraicGeometry.IsAffine O₁.toScheme := ((AlgebraicGeometry.isAffineOpen_top W.scheme).basicOpen a).preimage m
   let o₁ : O₁.toScheme := ⟨o₀, by change m o₀ ∈ Wsmall; rw [hmPoint]; exact hWsmallPoint⟩
   let Wnew : EtaleNeighborhood U.scheme U.point :=
     { scheme := Wsmall.toScheme
@@ -478,13 +480,13 @@ private theorem exists_etaleShrinking_of_oneStepDevissageAt {X S : Scheme.{u}} (
   have hWnew : Wnew.IsElementary := by
     rw [EtaleNeighborhood.isElementary_iff] at hW' ⊢
     exact isIso_residueFieldMap_comp Wsmall.ι W'.toBase _ inferInstance
-      ((W'.toBase.isIso_residueFieldMap_congr rfl).mpr hW')
+      (((AlgebraicGeometry.Scheme.Hom.isIso_residueFieldMap_congr W'.toBase rfl)).mpr hW')
   let vPart : O₁.toScheme ⟶ V.scheme :=
     O₁.ι ≫ O₀.ι ≫ pullback.fst h₀ W.toBase ≫ V₀.ι
   let wPart : O₁.toScheme ⟶ Wsmall.toScheme := m ∣_ Wsmall
   have hwPart : wPart ≫ Wsmall.ι = O₁.ι ≫ m := by
     dsimp [wPart, O₁]
-    rw [morphismRestrict_ι]
+    rw [AlgebraicGeometry.morphismRestrict_ι]
   have hvwPart : vPart ≫ h = wPart ≫ Wnew.toBase := by
     dsimp [vPart, Wnew]
     calc
@@ -505,7 +507,7 @@ private theorem exists_etaleShrinking_of_oneStepDevissageAt {X S : Scheme.{u}} (
       _ = (wPart ≫ Wsmall.ι) ≫ W'.toBase :=
         congrArg (fun q => q ≫ W'.toBase) hwPart.symm
       _ = wPart ≫ Wsmall.ι ≫ W'.toBase := by cat_disch
-  let jRaw : O₁.toScheme ⟶ pullback h Wnew.toBase :=
+  let jRaw : O₁.toScheme ⟶ Limits.pullback h Wnew.toBase :=
     pullback.lift vPart wPart hvwPart
   have hjRaw_fst : jRaw ≫ pullback.fst h Wnew.toBase = vPart := pullback.lift_fst _ _ _
   have hjRaw_snd : jRaw ≫ pullback.snd h Wnew.toBase = wPart := pullback.lift_snd _ _ _
@@ -543,16 +545,16 @@ private theorem exists_etaleShrinking_of_oneStepDevissageAt {X S : Scheme.{u}} (
         (pullback.fst h₀ W.toBase ≫ V₀.ι) (O₁.ι o₁) h2 h₃₄
     exact isIso_residueFieldMap_comp O₁.ι
       (O₀.ι ≫ pullback.fst h₀ W.toBase ≫ V₀.ι) o₁ h1 h₂₃₄
-  have hwgeom : GeometricallyIrreducible wPart := by
+  have hwgeom : AlgebraicGeometry.GeometricallyIrreducible wPart := by
     let fullMap : O.toScheme ⟶ W.scheme := O.ι ≫ pullback.snd h₀ W.toBase
     let fullOpen : O.toScheme.Opens := fullMap ⁻¹ᵁ Wsmall
     let rO : O₀.toScheme ⟶ O.toScheme :=
-      (pullback h₀ W.toBase).homOfLE hO₀le
+      (Limits.pullback h₀ W.toBase).homOfLE hO₀le
     have hrO : rO ≫ fullMap = m := by
       dsimp [rO, fullMap, m]
-      rw [← Category.assoc, Scheme.homOfLE_ι]
+      rw [← Category.assoc, AlgebraicGeometry.Scheme.homOfLE_ι]
     let jO1 : O₁.toScheme ⟶ O.toScheme := O₁.ι ≫ rO
-    have hsurj : Surjective wPart := by
+    have hsurj : AlgebraicGeometry.Surjective wPart := by
       refine ⟨fun y => ?_⟩
       have hy : Wsmall.ι y ∈ Wimage := haWimage y.property
       change Wsmall.ι y ∈ Set.range m at hy
@@ -566,40 +568,40 @@ private theorem exists_etaleShrinking_of_oneStepDevissageAt {X S : Scheme.{u}} (
       rwa [show O₁.ι x' = x from rfl, hx] at hc
     have hrange : Set.range jO1 ⊆ Set.range fullOpen.ι := by
       rintro y ⟨x, rfl⟩
-      rw [Scheme.Opens.range_ι]
+      rw [AlgebraicGeometry.Scheme.Opens.range_ι]
       change fullMap (rO (O₁.ι x)) ∈ Wsmall
-      rw [← Scheme.Hom.comp_apply, hrO]
+      rw [← AlgebraicGeometry.Scheme.Hom.comp_apply, hrO]
       exact x.property
     let jO : O₁.toScheme ⟶ fullOpen.toScheme :=
-      IsOpenImmersion.lift fullOpen.ι jO1 hrange
+      AlgebraicGeometry.IsOpenImmersion.lift fullOpen.ι jO1 hrange
     have hjO : jO ≫ fullOpen.ι = jO1 :=
-      IsOpenImmersion.lift_fac fullOpen.ι jO1 hrange
-    have : IsOpenImmersion rO := by infer_instance
-    have : IsOpenImmersion jO1 := by dsimp [jO1]; infer_instance
-    have : IsOpenImmersion (jO ≫ fullOpen.ι) := by rw [hjO]; infer_instance
-    have : IsOpenImmersion fullOpen.ι := by infer_instance
-    have : IsOpenImmersion jO := IsOpenImmersion.of_comp jO fullOpen.ι
+      AlgebraicGeometry.IsOpenImmersion.lift_fac fullOpen.ι jO1 hrange
+    have : AlgebraicGeometry.IsOpenImmersion rO := by infer_instance
+    have : AlgebraicGeometry.IsOpenImmersion jO1 := by dsimp [jO1]; infer_instance
+    have : AlgebraicGeometry.IsOpenImmersion (jO ≫ fullOpen.ι) := by rw [hjO]; infer_instance
+    have : AlgebraicGeometry.IsOpenImmersion fullOpen.ι := by infer_instance
+    have : AlgebraicGeometry.IsOpenImmersion jO := AlgebraicGeometry.IsOpenImmersion.of_comp jO fullOpen.ι
     let fFull : fullOpen.toScheme ⟶ Wsmall.toScheme := fullMap ∣_ Wsmall
-    let : GeometricallyIntegral fullMap := hOgeom
-    let : GeometricallyIntegral fFull := by
+    let : AlgebraicGeometry.GeometricallyIntegral fullMap := hOgeom
+    let : AlgebraicGeometry.GeometricallyIntegral fFull := by
       dsimp [fFull, fullMap]
       infer_instance
     have hjFactor : jO ≫ fFull = wPart := by
       apply (cancel_mono Wsmall.ι).1
       calc
         jO ≫ fFull ≫ Wsmall.ι = jO ≫ fullOpen.ι ≫ fullMap :=
-          congrArg (fun k => jO ≫ k) (morphismRestrict_ι fullMap Wsmall)
+          congrArg (fun k => jO ≫ k) (AlgebraicGeometry.morphismRestrict_ι fullMap Wsmall)
         _ = jO1 ≫ fullMap := by rw [← Category.assoc, hjO]
         _ = O₁.ι ≫ m := by
           change (O₁.ι ≫ rO) ≫ fullMap = O₁.ι ≫ m
           rw [Category.assoc, hrO]
         _ = wPart ≫ Wsmall.ι := hwPart.symm
-    have : Surjective (jO ≫ fFull) := by
+    have : AlgebraicGeometry.Surjective (jO ≫ fFull) := by
       rw [hjFactor]
       exact hsurj
-    have hgi : GeometricallyIrreducible (jO ≫ fFull) := by infer_instance
+    have hgi : AlgebraicGeometry.GeometricallyIrreducible (jO ≫ fFull) := by infer_instance
     rwa [hjFactor] at hgi
-  have hjOpen : IsOpenImmersion jRaw := by
+  have hjOpen : AlgebraicGeometry.IsOpenImmersion jRaw := by
     have : Mono jRaw := ⟨by
       intro T a c hac
       apply (cancel_mono O₁.ι).1
@@ -613,10 +615,10 @@ private theorem exists_etaleShrinking_of_oneStepDevissageAt {X S : Scheme.{u}} (
             congrArg (fun k => k ≫ pullback.snd h Wnew.toBase) hac
         have hw' := congrArg (fun k => k ≫ Wsmall.ι) hw
         simpa only [Category.assoc, hwPart, m] using hw'⟩
-    have : Etale vPart := by dsimp [vPart]; infer_instance
+    have : AlgebraicGeometry.Etale vPart := by dsimp [vPart]; infer_instance
     exact isOpenImmersion_of_mono_of_comp_eq_etale jRaw (pullback.fst h Wnew.toBase) hjRaw_fst
-  have : Etale vPart := by dsimp [vPart]; infer_instance
-  have : Smooth wPart := by dsimp [wPart]; infer_instance
+  have : AlgebraicGeometry.Etale vPart := by dsimp [vPart]; infer_instance
+  have : AlgebraicGeometry.Smooth wPart := by dsimp [wPart]; infer_instance
   exact ⟨Wnew, hWnew, hWsmallAffine, O₁.toScheme, o₁, hO₁aff, vPart, wPart, inferInstance,
     inferInstance, jRaw, hjOpen, hwgeom, hvwPart, hvPartPoint, hwPartPoint, hvPartIso,
     hjRaw_fst, hjRaw_snd⟩
@@ -628,8 +630,8 @@ the base change of the given neighbourhood, the new closed subscheme is the base
 old one, and the new module is the pullback of the old one. -/
 @[stacks 05HE]
 theorem exists_oneStepDevissageAt_of_etaleNeighborhood
-    {X S : Scheme.{u}} (f : X ⟶ S) (F : X.Modules) (x : X)
-    [LocallyOfFiniteType f] [F.IsQuasicoherent] [F.IsFiniteType]
+    {X S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S) (F : X.Modules) (x : X)
+    [AlgebraicGeometry.LocallyOfFiniteType f] [F.IsQuasicoherent] [F.IsFiniteType]
     (D : OneStepDevissageAt f F x)
     (U : EtaleNeighborhood S (f x)) (hU : U.IsElementary)
     (V : EtaleNeighborhood D.toOneStepDevissage.Y D.y)
@@ -642,16 +644,16 @@ theorem exists_oneStepDevissageAt_of_etaleNeighborhood
       (b : A.scheme ⟶ W.scheme),
       b A.point = W.point ∧
       A.toBase ≫ f = b ≫ W.toBase ≫ U.toBase ∧
-      ∃ (hl : LocallyOfFiniteType b)
-        (hq : ((Scheme.Modules.pullback A.toBase).obj F).IsQuasicoherent)
-        (ht : ((Scheme.Modules.pullback A.toBase).obj F).IsFiniteType),
+      ∃ (hl : AlgebraicGeometry.LocallyOfFiniteType b)
+        (hq : ((AlgebraicGeometry.Scheme.Modules.pullback A.toBase).obj F).IsQuasicoherent)
+        (ht : ((AlgebraicGeometry.Scheme.Modules.pullback A.toBase).obj F).IsFiniteType),
         letI := hl
         letI := hq
         letI := ht
-        ∃ (D' : OneStepDevissageAt b ((Scheme.Modules.pullback A.toBase).obj F) A.point)
-          (j : D'.toOneStepDevissage.Y ⟶ pullback h W.toBase)
+        ∃ (D' : OneStepDevissageAt b ((AlgebraicGeometry.Scheme.Modules.pullback A.toBase).obj F) A.point)
+          (j : D'.toOneStepDevissage.Y ⟶ Limits.pullback h W.toBase)
           (p : D'.toOneStepDevissage.Z ⟶ D.toOneStepDevissage.Z),
-          IsOpenImmersion j ∧
+          AlgebraicGeometry.IsOpenImmersion j ∧
           D'.toOneStepDevissage.g = j ≫ pullback.snd h W.toBase ∧
           (j ≫ pullback.fst h W.toBase) D'.y = V.point ∧
           p D'.z = D.z ∧
@@ -662,11 +664,11 @@ theorem exists_oneStepDevissageAt_of_etaleNeighborhood
           IsPullback p D'.toOneStepDevissage.π D.toOneStepDevissage.π
             (j ≫ pullback.fst h W.toBase ≫ V.toBase) ∧
           Nonempty (D'.toOneStepDevissage.G ≅
-            (Scheme.Modules.pullback p).obj D.toOneStepDevissage.G) := by
-  let : Smooth D.toOneStepDevissage.g := D.toOneStepDevissage.smooth
-  let : Smooth V.toBase := by infer_instance
-  let : Smooth U.toBase := by infer_instance
-  let : Smooth h := smooth_of_etale_square V.toBase D.toOneStepDevissage.g U.toBase h hcomm
+            (AlgebraicGeometry.Scheme.Modules.pullback p).obj D.toOneStepDevissage.G) := by
+  let : AlgebraicGeometry.Smooth D.toOneStepDevissage.g := D.toOneStepDevissage.smooth
+  let : AlgebraicGeometry.Smooth V.toBase := by infer_instance
+  let : AlgebraicGeometry.Smooth U.toBase := by infer_instance
+  let : AlgebraicGeometry.Smooth h := smooth_of_etale_square V.toBase D.toOneStepDevissage.g U.toBase h hcomm
   obtain ⟨Wnew, hWnew, hWsmallAffine, O₁, o₁, hO₁aff, vPart, wPart, hvPartEt, hwPartSm,
       jRaw, hjOpen, hwgeom, hvwPart, hvPartPoint, hwPartPoint, hvPartIso, hjRaw_fst,
       hjRaw_snd⟩ :=
@@ -677,18 +679,18 @@ theorem exists_oneStepDevissageAt_of_etaleNeighborhood
       toBase := Wnew.toBase ≫ U.toBase
       map_point := (U.comp Wnew).map_point }
   have hW_S : W_S.IsElementary := hU.comp hWnew
-  let : IsAffine W_S.scheme := hWsmallAffine
+  let : AlgebraicGeometry.IsAffine W_S.scheme := hWsmallAffine
   let hs : W_S.toBase W_S.point = f x := W_S.map_point
   have hWraw : IsIso (W_S.toBase.residueFieldMap W_S.point) := W_S.isElementary_iff.1 hW_S
   let B : OneStepDevissage.BaseChangeData f F (f x) W_S.point W_S.toBase hs
       D.toOneStepDevissage :=
     OneStepDevissage.baseChange f F (f x) W_S.point
       W_S.toBase hs D.toOneStepDevissage
-  let : LocallyOfFiniteType (pullback.snd f W_S.toBase) := B.locallyOfFiniteType
-  let F₀ := (Scheme.Modules.pullback (pullback.fst f W_S.toBase)).obj F
+  let : AlgebraicGeometry.LocallyOfFiniteType (pullback.snd f W_S.toBase) := B.locallyOfFiniteType
+  let F₀ := (AlgebraicGeometry.Scheme.Modules.pullback (pullback.fst f W_S.toBase)).obj F
   let : F₀.IsQuasicoherent := B.quasicoherent
   let : F₀.IsFiniteType := B.finiteType
-  let yPB : (pullback D.toOneStepDevissage.g W_S.toBase : Scheme).carrier :=
+  let yPB : (Limits.pullback D.toOneStepDevissage.g W_S.toBase : AlgebraicGeometry.Scheme).carrier :=
     pullbackPointOfIsIsoResidueFieldMap D.toOneStepDevissage.g W_S.toBase
       D.y W_S.point (f x) D.g_y hs hW_S
   let yE : B.devissage.Y := B.y_square.isoPullback.inv yPB
@@ -704,7 +706,7 @@ theorem exists_oneStepDevissageAt_of_etaleNeighborhood
   have hYiso : IsIso ((D.toOneStepDevissage.Y.residueFieldCongr hyE).inv ≫
       B.pY.residueFieldMap yE) :=
     IsIso.comp_isIso' ((D.toOneStepDevissage.Y.residueFieldCongr hyE).isIso_inv) hpYiso
-  let zPB : (pullback D.toOneStepDevissage.π B.pY : Scheme).carrier :=
+  let zPB : (Limits.pullback D.toOneStepDevissage.π B.pY : AlgebraicGeometry.Scheme).carrier :=
     pullbackPointOfIsIsoResidueFieldMap D.toOneStepDevissage.π B.pY
       D.z yE D.y D.π_z hyE hYiso
   let zE : B.devissage.Z := B.z_square.isoPullback.inv zPB
@@ -714,14 +716,14 @@ theorem exists_oneStepDevissageAt_of_etaleNeighborhood
   have hπE : B.devissage.π zE = yE :=
     isPullbackPointOfIsIsoResidueFieldMap_snd B.z_square D.z yE D.y
       D.π_z hyE hYiso
-  let xE : (pullback f W_S.toBase : Scheme).carrier :=
+  let xE : (Limits.pullback f W_S.toBase : AlgebraicGeometry.Scheme).carrier :=
     pullbackPointOfIsIsoResidueFieldMap f W_S.toBase x W_S.point (f x) rfl hs hW_S
   have hxE : pullback.fst f W_S.toBase xE = x :=
     pullbackPointOfIsIsoResidueFieldMap_fst f W_S.toBase x W_S.point (f x) rfl hs hW_S
   have hxsE : pullback.snd f W_S.toBase xE = W_S.point :=
     pullbackPointOfIsIsoResidueFieldMap_snd f W_S.toBase x W_S.point (f x) rfl hs hW_S
   have hzsE : (B.devissage.π ≫ B.devissage.g) zE = W_S.point := by
-    rw [Scheme.Hom.comp_apply, hπE]
+    rw [AlgebraicGeometry.Scheme.Hom.comp_apply, hπE]
     exact hysE
   let : IsIso ((S.residueFieldCongr hs).inv ≫ W_S.toBase.residueFieldMap W_S.point) := hW_S
   obtain ⟨E, hEdev, -, hEy⟩ := OneStepDevissageAt.exists_baseChange f F x D W_S.point
@@ -735,7 +737,7 @@ theorem exists_oneStepDevissageAt_of_etaleNeighborhood
       _ = (wPart ≫ Wnew.toBase) ≫ U.toBase := by rw [hvwPart]
       _ = wPart ≫ W_S.toBase := by rfl
   let uPB : O₁ ⟶
-      pullback D.toOneStepDevissage.g W_S.toBase :=
+      Limits.pullback D.toOneStepDevissage.g W_S.toBase :=
     pullback.lift (vPart ≫ V.toBase) wPart hucond
   let u : O₁ ⟶ B.devissage.Y :=
     uPB ≫ B.y_square.isoPullback.inv
@@ -745,32 +747,32 @@ theorem exists_oneStepDevissageAt_of_etaleNeighborhood
   have hu_g : u ≫ B.devissage.g = wPart := by
     dsimp [u, uPB]
     rw [Category.assoc, B.y_square.isoPullback_inv_snd, pullback.lift_snd]
-  have huEt : Etale u := by
-    have : Etale vPart := hvPartEt
-    have : Etale B.pY := by
+  have huEt : AlgebraicGeometry.Etale u := by
+    have : AlgebraicGeometry.Etale vPart := hvPartEt
+    have : AlgebraicGeometry.Etale B.pY := by
       rw [← B.y_square.isoPullback_hom_fst]
       infer_instance
     exact etale_of_comp_eq u B.pY hu_pY
-  let Z₀ : Scheme.{u} := pullback B.devissage.π u
+  let Z₀ : AlgebraicGeometry.Scheme.{u} := Limits.pullback B.devissage.π u
   let p₀ : Z₀ ⟶ B.devissage.Z := pullback.fst B.devissage.π u
-  have hp₀Et : Etale p₀ := by
+  have hp₀Et : AlgebraicGeometry.Etale p₀ := by
     dsimp [p₀, Z₀]
     infer_instance
-  have : IsAffine B.devissage.Z := B.devissage.affine_Z
-  have : IsAffine B.devissage.Y := B.devissage.affine_Y
-  have : IsAffine O₁ := hO₁aff
-  have : IsFinite B.devissage.π := B.devissage.finite
-  have : IsAffineHom B.devissage.π := by infer_instance
-  have hZ₀aff : IsAffine Z₀ := by
+  have : AlgebraicGeometry.IsAffine B.devissage.Z := B.devissage.affine_Z
+  have : AlgebraicGeometry.IsAffine B.devissage.Y := B.devissage.affine_Y
+  have : AlgebraicGeometry.IsAffine O₁ := hO₁aff
+  have : AlgebraicGeometry.IsFinite B.devissage.π := B.devissage.finite
+  have : AlgebraicGeometry.IsAffineHom B.devissage.π := by infer_instance
+  have hZ₀aff : AlgebraicGeometry.IsAffine Z₀ := by
     dsimp [Z₀]
-    exact Scheme.Pullback.isAffine_of_isAffine_isAffine_isAffine
+    exact AlgebraicGeometry.Scheme.Pullback.isAffine_of_isAffine_isAffine_isAffine
       B.devissage.π u
   have hLiftExist := by
-    have : IsAffine B.devissage.Z := B.devissage.affine_Z
-    have : IsAffine (pullback f W_S.toBase : Scheme.{u}) := B.devissage.affine_X
-    have : IsAffine Z₀ := hZ₀aff
-    have : IsClosedImmersion B.devissage.i := B.devissage.closed_immersion
-    have : Etale p₀ := hp₀Et
+    have : AlgebraicGeometry.IsAffine B.devissage.Z := B.devissage.affine_Z
+    have : AlgebraicGeometry.IsAffine (Limits.pullback f W_S.toBase : AlgebraicGeometry.Scheme.{u}) := B.devissage.affine_X
+    have : AlgebraicGeometry.IsAffine Z₀ := hZ₀aff
+    have : AlgebraicGeometry.IsClosedImmersion B.devissage.i := B.devissage.closed_immersion
+    have : AlgebraicGeometry.Etale p₀ := hp₀Et
     exact Stacks.Etale.exists_etale_lift_of_isClosedImmersion B.devissage.i p₀
   obtain ⟨X₁, q, hX₁aff, hqEt, e, he⟩ := hLiftExist
   have hxy : D.toOneStepDevissage.g D.y = W_S.toBase W_S.point := by
@@ -830,7 +832,7 @@ theorem exists_oneStepDevissageAt_of_etaleNeighborhood
     rw [residueFieldCongr_inv_residueFieldMap_eq_of_eq hu_pY o₁ D.y huPointFst hvPointFst]
     infer_instance
   have hpyPoint : B.pY (u o₁) = D.y := by
-    rw [← Scheme.Hom.comp_apply]
+    rw [← AlgebraicGeometry.Scheme.Hom.comp_apply]
     exact huPointFst
   have hpYpt : IsIso (B.pY.residueFieldMap (u o₁)) := by
     rw [huPoint]
@@ -863,7 +865,7 @@ theorem exists_oneStepDevissageAt_of_etaleNeighborhood
       congrArg (fun k : B.devissage.Z ⟶ X => k zE) heq
     have hproj : pullback.fst f W_S.toBase (B.devissage.i zE) =
         D.toOneStepDevissage.i (B.pZ zE) := by
-      simpa only [Scheme.Hom.comp_apply] using hh.symm
+      simpa only [AlgebraicGeometry.Scheme.Hom.comp_apply] using hh.symm
     rwa [hzE, D.i_z] at hproj
   have hBixSnd : pullback.snd f W_S.toBase (B.devissage.i zE) = W_S.point := by
     calc
@@ -872,7 +874,7 @@ theorem exists_oneStepDevissageAt_of_etaleNeighborhood
       _ = (B.devissage.π ≫ B.devissage.g) zE := by
         have hh := congrArg (fun k : B.devissage.Z ⟶ W_S.scheme => k zE)
           B.devissage.over_base
-        simpa only [Scheme.Hom.comp_apply] using hh
+        simpa only [AlgebraicGeometry.Scheme.Hom.comp_apply] using hh
       _ = W_S.point := hzsE
   have hBix : B.devissage.i zE = xE :=
     (pullback_point_eq_of_isIso_residueFieldMap f W_S.toBase x W_S.point
@@ -887,8 +889,8 @@ theorem exists_oneStepDevissageAt_of_etaleNeighborhood
       _ = i₁ ≫ q := by dsimp [i₁]; cat_disch
   have hLiftSq : IsPullback p₀ i₁ B.devissage.i q :=
     IsPullback.of_iso_pullback ⟨hLiftComm⟩ e he rfl
-  have hI₁closed : IsClosedImmersion i₁ := by
-    let : IsClosedImmersion B.devissage.i := B.devissage.closed_immersion
+  have hI₁closed : AlgebraicGeometry.IsClosedImmersion i₁ := by
+    let : AlgebraicGeometry.IsClosedImmersion B.devissage.i := B.devissage.closed_immersion
     exact MorphismProperty.IsStableUnderBaseChange.of_isPullback hLiftSq
       B.devissage.closed_immersion
   let p₁ : Z₀ ⟶ D.toOneStepDevissage.Z := p₀ ≫ B.pZ
@@ -903,7 +905,7 @@ theorem exists_oneStepDevissageAt_of_etaleNeighborhood
       point := x₁
       toBase := q ≫ pullback.fst f W_S.toBase
       etale_toBase := by
-        let : Etale (pullback.fst f W_S.toBase) := by infer_instance
+        let : AlgebraicGeometry.Etale (pullback.fst f W_S.toBase) := by infer_instance
         infer_instance
       map_point := by
         change pullback.fst f W_S.toBase (q x₁) = x
@@ -915,10 +917,10 @@ theorem exists_oneStepDevissageAt_of_etaleNeighborhood
   have hp₀raw : IsIso (p₀.residueFieldMap z₁) :=
     isIso_residueFieldMap_pullback_fst_of_right B.devissage.π u z₁ (by rw [hπ₁]; exact huRaw)
   have hBimap : IsIso (B.devissage.i.residueFieldMap zE) := by
-    let : IsClosedImmersion B.devissage.i := B.devissage.closed_immersion
+    let : AlgebraicGeometry.IsClosedImmersion B.devissage.i := B.devissage.closed_immersion
     exact isIso_residueFieldMap_of_isPreimmersion B.devissage.i zE
   have hi₁raw : IsIso (i₁.residueFieldMap z₁) := by
-    let : IsClosedImmersion i₁ := hI₁closed
+    let : AlgebraicGeometry.IsClosedImmersion i₁ := hI₁closed
     exact isIso_residueFieldMap_of_isPreimmersion i₁ z₁
   have hcompPointR : (p₀ ≫ B.devissage.i) z₁ = xE := by
     change B.devissage.i (p₀ z₁) = xE
@@ -928,14 +930,14 @@ theorem exists_oneStepDevissageAt_of_etaleNeighborhood
   have hcompNormR := residueFieldCongr_inv_residueFieldMap_comp p₀ B.devissage.i
     z₁ zE xE hz₁ hBix hcompPointR
   have hcompNormRiso : IsIso
-      (((pullback f W_S.toBase).residueFieldCongr hcompPointR).inv ≫
+      (((Limits.pullback f W_S.toBase).residueFieldCongr hcompPointR).inv ≫
         (p₀ ≫ B.devissage.i).residueFieldMap z₁) := by
     rw [hcompNormR]
     infer_instance
   have hcompNormEq := residueFieldCongr_inv_residueFieldMap_eq_of_eq hLiftSq.w z₁ xE
     hcompPointR hcompPointL
   have hcompNormLiso : IsIso
-      (((pullback f W_S.toBase).residueFieldCongr hcompPointL).inv ≫
+      (((Limits.pullback f W_S.toBase).residueFieldCongr hcompPointL).inv ≫
         (i₁ ≫ q).residueFieldMap z₁) := by
     rw [← hcompNormEq]
     exact hcompNormRiso
@@ -945,7 +947,7 @@ theorem exists_oneStepDevissageAt_of_etaleNeighborhood
       ((X₁.residueFieldCongr rfl).inv ≫ i₁.residueFieldMap z₁) := by
     infer_instance
   have hqNorm : IsIso
-      (((pullback f W_S.toBase).residueFieldCongr hqX₁).inv ≫
+      (((Limits.pullback f W_S.toBase).residueFieldCongr hqX₁).inv ≫
         q.residueFieldMap x₁) := by
     rw [hqNormComp] at hcompNormLiso
     exact IsIso.of_isIso_comp_right _
@@ -964,7 +966,7 @@ theorem exists_oneStepDevissageAt_of_etaleNeighborhood
         A.toBase.residueFieldMap A.point =
       ((X.residueFieldCongr hxE).inv ≫
         (pullback.fst f W_S.toBase).residueFieldMap xE) ≫
-        (((pullback f W_S.toBase).residueFieldCongr hqX₁).inv ≫
+        (((Limits.pullback f W_S.toBase).residueFieldCongr hqX₁).inv ≫
           q.residueFieldMap x₁) := by
       have hbase : q ≫ pullback.fst f W_S.toBase = A.toBase := rfl
       have hnormComp :=
@@ -977,18 +979,18 @@ theorem exists_oneStepDevissageAt_of_etaleNeighborhood
   -- invalidates the local instance cache, and the sheaf-of-modules instances over the new
   -- schemes are expensive to re-synthesize, so no instance is introduced after this point
   -- except by copying an already elaborated type (`haveI := h`).
-  let : LocallyOfFiniteType (pullback.snd f W_S.toBase) := B.locallyOfFiniteType
-  let : Etale q := hqEt
+  let : AlgebraicGeometry.LocallyOfFiniteType (pullback.snd f W_S.toBase) := B.locallyOfFiniteType
+  let : AlgebraicGeometry.Etale q := hqEt
   have := B.devissage.quasi_coherent_G
   have := B.devissage.finite_type_G
-  have : IsClosedImmersion B.devissage.i := B.devissage.closed_immersion
-  have : IsAffineHom B.devissage.i := inferInstance
+  have : AlgebraicGeometry.IsClosedImmersion B.devissage.i := B.devissage.closed_immersion
+  have : AlgebraicGeometry.IsAffineHom B.devissage.i := inferInstance
   have := Stacks.AlgebraicGeometry.AffineBaseChangeIso.isIso_baseChangeNatTrans_of_isAffineHom
     hLiftSq B.devissage.G
-  let F' := (Scheme.Modules.pullback A.toBase).obj F
+  let F' := (AlgebraicGeometry.Scheme.Modules.pullback A.toBase).obj F
   let π₀ := pullback.snd B.devissage.π u
-  let G₀ := (Scheme.Modules.pullback p₀).obj B.devissage.G
-  let hl : LocallyOfFiniteType b := by dsimp [b]; infer_instance
+  let G₀ := (AlgebraicGeometry.Scheme.Modules.pullback p₀).obj B.devissage.G
+  let hl : AlgebraicGeometry.LocallyOfFiniteType b := by dsimp [b]; infer_instance
   -- The types of these four are deliberately left to be inferred from the lemmas: writing
   -- `F'.IsQuasicoherent` out re-synthesizes the sheafification instances of the site of the
   -- new scheme, which is the single most expensive step in this proof.
@@ -1000,21 +1002,21 @@ theorem exists_oneStepDevissageAt_of_etaleNeighborhood
     B.devissage.finite_type_G
   have hZsq : IsPullback p₀ π₀ B.devissage.π u :=
     IsPullback.of_hasPullback B.devissage.π u
-  have hmodule : F' ≅ (Scheme.Modules.pushforward i₁).obj G₀ :=
-    ((Scheme.Modules.pullbackComp q (pullback.fst f W_S.toBase)).app F).symm ≪≫
-      (Scheme.Modules.pullback q).mapIso B.devissage.module_iso ≪≫
+  have hmodule : F' ≅ (AlgebraicGeometry.Scheme.Modules.pushforward i₁).obj G₀ :=
+    ((AlgebraicGeometry.Scheme.Modules.pullbackComp q (pullback.fst f W_S.toBase)).app F).symm ≪≫
+      (AlgebraicGeometry.Scheme.Modules.pullback q).mapIso B.devissage.module_iso ≪≫
       asIso ((Stacks.AlgebraicGeometry.AffinePushforward.baseChangeNatTrans
         hLiftSq.w).app B.devissage.G)
   have hGiso : Nonempty
-      (G₀ ≅ (Scheme.Modules.pullback p₁).obj D.toOneStepDevissage.G) := by
+      (G₀ ≅ (AlgebraicGeometry.Scheme.Modules.pullback p₁).obj D.toOneStepDevissage.G) := by
     have hsource : G₀ =
-        (Scheme.Modules.pullback p₀).obj
-          ((Scheme.Modules.pullback B.pZ).obj D.toOneStepDevissage.G) := by
+        (AlgebraicGeometry.Scheme.Modules.pullback p₀).obj
+          ((AlgebraicGeometry.Scheme.Modules.pullback B.pZ).obj D.toOneStepDevissage.G) := by
       dsimp [G₀]
       rw [B.module_eq]
     refine ⟨(eqToIso hsource) ≪≫ ?_⟩
-    simpa [p₁] using (Scheme.Modules.pullbackComp p₀ B.pZ).app D.toOneStepDevissage.G
-  have hfinite₀ : IsFinite π₀ :=
+    simpa [p₁] using (AlgebraicGeometry.Scheme.Modules.pullbackComp p₀ B.pZ).app D.toOneStepDevissage.G
+  have hfinite₀ : AlgebraicGeometry.IsFinite π₀ :=
     MorphismProperty.IsStableUnderBaseChange.of_isPullback hZsq B.devissage.finite
   have hfinitePres₁ : AlgebraicGeometry.FinitePresentation i₁ :=
     ⟨MorphismProperty.IsStableUnderBaseChange.of_isPullback hLiftSq
@@ -1028,16 +1030,16 @@ theorem exists_oneStepDevissageAt_of_etaleNeighborhood
       Set.preimage_preimage]
     rfl
   have hxSupport : (pullback.snd f W_S.toBase).asFiber (q x₁) ∈
-      SheafOfModules.supp ((Scheme.Modules.pullback
+      SheafOfModules.supp ((AlgebraicGeometry.Scheme.Modules.pullback
         ((pullback.snd f W_S.toBase).fiberι ((pullback.snd f W_S.toBase) (q x₁)))).obj F₀) := by
     rw [hqX₁]
     exact E.mem_fiber_support
   have hxDimension : topologicalKrullDimAt
-      (SheafOfModules.supp ((Scheme.Modules.pullback
+      (SheafOfModules.supp ((AlgebraicGeometry.Scheme.Modules.pullback
         ((pullback.snd f W_S.toBase).fiberι ((pullback.snd f W_S.toBase) (q x₁)))).obj F₀))
       ⟨(pullback.snd f W_S.toBase).asFiber (q x₁), hxSupport⟩ =
       topologicalKrullDim
-        (SheafOfModules.supp ((Scheme.Modules.pullback
+        (SheafOfModules.supp ((AlgebraicGeometry.Scheme.Modules.pullback
           ((pullback.snd f W_S.toBase).fiberι ((pullback.snd f W_S.toBase) (q x₁)))).obj F₀)) := by
     revert hxSupport
     rw [hqX₁]
@@ -1046,13 +1048,13 @@ theorem exists_oneStepDevissageAt_of_etaleNeighborhood
   obtain ⟨hxNew, hdimNew, hdimAtNew⟩ := exists_mem_supp_fiber_dimension_of_etale
     q (pullback.snd f W_S.toBase) F₀ F' hFN x₁ hxSupport hxDimension
   have hdimSupport : topologicalKrullDim
-      (SheafOfModules.supp ((Scheme.Modules.pullback (b.fiberι (b A.point))).obj F')) =
+      (SheafOfModules.supp ((AlgebraicGeometry.Scheme.Modules.pullback (b.fiberι (b A.point))).obj F')) =
       topologicalKrullDim
-        (SheafOfModules.supp ((Scheme.Modules.pullback
+        (SheafOfModules.supp ((AlgebraicGeometry.Scheme.Modules.pullback
           ((pullback.snd f W_S.toBase).fiberι W_S.point)).obj F₀)) :=
     hdimNew.trans (congrArg (fun t : W_S.scheme =>
       topologicalKrullDim
-        (SheafOfModules.supp ((Scheme.Modules.pullback
+        (SheafOfModules.supp ((AlgebraicGeometry.Scheme.Modules.pullback
           ((pullback.snd f W_S.toBase).fiberι t)).obj F₀)))
       ((congrArg (pullback.snd f W_S.toBase) hqX₁).trans hxsE))
   have hPTold := purelyTranscendental_of_heq (pullback.snd f W_S.toBase) F₀ xE E
@@ -1096,10 +1098,10 @@ theorem exists_oneStepDevissageAt_of_etaleNeighborhood
       fiber_dimension := by
         intro t
         rw [hdimSupport]
-        let : Etale u := huEt
-        let : Smooth B.devissage.g := B.devissage.smooth
-        let : GeometricallyIrreducible B.devissage.g := B.devissage.geometrically_irreducible
-        have : GeometricallyIrreducible (u ≫ B.devissage.g) := by
+        let : AlgebraicGeometry.Etale u := huEt
+        let : AlgebraicGeometry.Smooth B.devissage.g := B.devissage.smooth
+        let : AlgebraicGeometry.GeometricallyIrreducible B.devissage.g := B.devissage.geometrically_irreducible
+        have : AlgebraicGeometry.GeometricallyIrreducible (u ≫ B.devissage.g) := by
           rw [hu_g]
           exact hwgeom
         calc
@@ -1121,16 +1123,16 @@ theorem exists_oneStepDevissageAt_of_etaleNeighborhood
     fiber_eq_singleton := by
       refine preimage_singleton_of_isPullback (hZsq.paste_horiz B.z_square) D.z D.y
         D.fiber_eq_singleton z₁ o₁ ?_ ?_ hπ₁ ?_
-      · rw [Scheme.Hom.comp_apply, hz₁]
+      · rw [AlgebraicGeometry.Scheme.Hom.comp_apply, hz₁]
         exact hzE
-      · rw [Scheme.Hom.comp_apply, huPoint]
+      · rw [AlgebraicGeometry.Scheme.Hom.comp_apply, huPoint]
         exact hyE
-      · rw [Scheme.residueFieldMap_comp]
+      · rw [AlgebraicGeometry.Scheme.residueFieldMap_comp]
         exact IsIso.comp_isIso' hpYpt huRaw
     residueField_purelyTranscendental :=
       purelyTranscendental_comp_congr B.devissage.g u wPart hu_g o₁ yE W_S.point
         (b A.point) huPoint hysE hwPartPoint hbPoint.symm huField hPTold }
-  let j : D'.toOneStepDevissage.Y ⟶ pullback h Wnew.toBase := jRaw
+  let j : D'.toOneStepDevissage.Y ⟶ Limits.pullback h Wnew.toBase := jRaw
   let p : D'.toOneStepDevissage.Z ⟶ D.toOneStepDevissage.Z := p₁
   have hPBX : IsPullback p₁ i₁ D.toOneStepDevissage.i A.toBase := by
     dsimp [p₁, A]
@@ -1155,7 +1157,7 @@ theorem exists_oneStepDevissageAt_of_etaleNeighborhood
     rwa [hjRaw_fst]
   have hzFst : p₁ z₁ = D.z := by
     change (p₀ ≫ B.pZ) z₁ = D.z
-    rw [Scheme.Hom.comp_apply, hz₁]
+    rw [AlgebraicGeometry.Scheme.Hom.comp_apply, hz₁]
     exact hzE
   exact ⟨Wnew, hWnew, A, hAelementary, b, hbPoint, hbaseeq, hl, hFqc, hFft, D', j, p,
     hjOpen, hjRaw_snd.symm, hyFst, hzFst, hPBX.w.symm, hPBX, hPBπ, hGiso⟩
@@ -1163,3 +1165,4 @@ theorem exists_oneStepDevissageAt_of_etaleNeighborhood
 end AlgebraicGeometry
 
 end
+end Stacks

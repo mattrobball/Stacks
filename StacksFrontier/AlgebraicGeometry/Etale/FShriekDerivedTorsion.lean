@@ -71,16 +71,18 @@ The hypotheses on `f`, `Λ`, the lift `fShriekMod`, the comparison `hlift` and t
 * [Stacks Project, Tag 0DD7](https://stacks.math.columbia.edu/tag/0DD7)
 -/
 
+namespace Stacks
 attribute [local instance high]
   AlgebraicGeometry.hasSheafify_smallEtaleTopology
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Stacks.Torsion
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Stacks.Torsion
 
 universe u v w r
 
 namespace AlgebraicGeometry.SmallEtale
+open scoped _root_.AlgebraicGeometry
 
 /-- The property that an étale sheaf of `Λ`-modules is torsion: its underlying abelian sheaf is a
 torsion abelian sheaf in the sense of Stacks 0DD7. -/
@@ -97,7 +99,7 @@ public def moduleTorsionCohomologyProperty (B : BigEtaleSite.{u}) (S : B.Scheme)
     ((DerivedCategory.homologyFunctor (ModuleSheaf.{u, v, r} B S Λ) i).obj K)
 
 variable (B : BigEtaleSite.{u}) (Λ : Type r) [Ring Λ] {X Y : B.Scheme} (f : X ⟶ Y)
-  [LocallyOfFiniteType (B.inclusion.map f)] [LocallyQuasiFinite (B.inclusion.map f)]
+  [AlgebraicGeometry.LocallyOfFiniteType (B.inclusion.map f)] [AlgebraicGeometry.LocallyQuasiFinite (B.inclusion.map f)]
 
 /-- Torsion of abelian étale sheaves on `Y` is invariant under isomorphism. -/
 private theorem torsionSheafProperty_of_iso (B : BigEtaleSite.{u}) {Y : B.Scheme}
@@ -139,7 +141,7 @@ public def moduleFShriekDerivedFunctorCompHomologyFunctorIso
   have := preservesFiniteLimits_of_forgetModuleSheafIso.{u, v, r} B Λ f fShriekMod hlift
   have := isLeftAdjoint_of_forgetModuleSheafIso.{u, v, r} B Λ f fShriekMod hlift
   have : PreservesFiniteColimits fShriekMod := ⟨fun _ _ _ => inferInstance⟩
-  fShriekMod.mapDerivedCategoryCompHomologyFunctorIso i
+  (CategoryTheory.Functor.mapDerivedCategoryCompHomologyFunctorIso fShriekMod) i
 
 /-- **Stacks 0GJX.** Let `f : X ⟶ Y` be a locally quasi-finite morphism of schemes and let `Λ` be
 a ring. The functor `f_! : D(X_étale, Λ) ⥤ D(Y_étale, Λ)` of Stacks 0F5N sends a complex with
@@ -170,3 +172,4 @@ public theorem moduleTorsionCohomologyProperty_moduleFShriekDerivedFunctor
 end AlgebraicGeometry.SmallEtale
 
 end
+end Stacks

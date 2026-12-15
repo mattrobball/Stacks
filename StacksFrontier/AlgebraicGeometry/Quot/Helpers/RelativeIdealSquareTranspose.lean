@@ -30,7 +30,8 @@ This module is a helper and carries no `@[stacks]` attribute.
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 open Deformation.ToposThickening
 open Stacks.Sheaves.RingedToposModules.RingedToposHom (pullbackModules)
 
@@ -39,8 +40,9 @@ attribute [local instance 2000] CategoryTheory.instHasWeakSheafifyOfHasSheafify
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 section EBridge
 
@@ -98,7 +100,7 @@ identifications `ρₖ : Fₖ ≅ fₖ^*Nₖ`: `Deformation.ToposThickening.cube
 under `f₁^* ⊣ f₁_*` of `κ` followed by `γ_*` of the unit of `f₂` and `γ_*f₂_* ≅ f₁_*j_*`) read
 through `ρ₁` and `j_*ρ₂⁻¹`, in the shape `CategoryTheory.isoConjugateMap`. -/
 def cubeIdealTranspose : F₁ ⟶ (smallEtaleRingedToposHom B S hS j).pushforwardModules.obj F₂ :=
-  isoConjugateMap (smallEtaleRingedToposHom B S hS j).pushforwardModules Z₁ ρ₁
+  CategoryTheory.isoConjugateMap (smallEtaleRingedToposHom B S hS j).pushforwardModules Z₁ ρ₁
     (congrArg (fun φ : Stacks.Sheaves.RingedToposModules.RingedToposHom
         (smallEtaleRingedTopos B S hS X) (smallEtaleRingedTopos B S hS T₁) =>
           (pullbackModules φ).obj N₁)
@@ -114,14 +116,14 @@ end Cube
 
 section Spelling
 
-variable {U U' : BigFppfOver B S hS} [IsAffine ((BigFppfOver.toScheme B S hS).obj U)]
-  [IsAffine ((BigFppfOver.toScheme B S hS).obj U')] (h : U ⟶ U')
+variable {U U' : BigFppfOver B S hS} [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj U)]
+  [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj U')] (h : U ⟶ U')
   (hiso : IsIso (Subfunctor.toRange (representedSpaceMap B S hS h).hom))
   (hfo : IsFirstOrderThickening B S hS ⟨yoneda.obj U', isAlgebraicSpace_yoneda B S hS U'⟩
     (Subfunctor.range (representedSpaceMap B S hS h).hom))
 
-omit [IsAffine ((BigFppfOver.toScheme B S hS).obj U)]
-  [IsAffine ((BigFppfOver.toScheme B S hS).obj U')] in
+omit [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj U)]
+  [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj U')] in
 /-- `AlgebraicGeometry.Space.representedThickeningIdealPullbackSpellingIso` is the
 identification of the objects given by
 `AlgebraicGeometry.Space.pullbackModules_toModulesHom_eq_pullbackModules_toRingedToposModulesHom`.
@@ -133,8 +135,8 @@ theorem representedThickeningIdealPullbackSpellingIso_hom_eq :
           (representedSpaceMap B S hS h))).symm :=
   rfl
 
-omit [IsAffine ((BigFppfOver.toScheme B S hS).obj U)]
-  [IsAffine ((BigFppfOver.toScheme B S hS).obj U')] in
+omit [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj U)]
+  [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj U')] in
 /-- The inverse of `AlgebraicGeometry.Space.representedThickeningIdealPullbackSpellingIso` is the
 identification of the objects given by
 `AlgebraicGeometry.Space.pullbackModules_toModulesHom_eq_pullbackModules_toRingedToposModulesHom`.
@@ -150,9 +152,9 @@ end Spelling
 
 section IdealMapMate
 
-variable {U U'₁ U'₂ : BigFppfOver B S hS} [IsAffine ((BigFppfOver.toScheme B S hS).obj U)]
-  [IsAffine ((BigFppfOver.toScheme B S hS).obj U'₁)]
-  [IsAffine ((BigFppfOver.toScheme B S hS).obj U'₂)]
+variable {U U'₁ U'₂ : BigFppfOver B S hS} [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj U)]
+  [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj U'₁)]
+  [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj U'₂)]
   (h₁ : U ⟶ U'₁) (h₂ : U ⟶ U'₂) (g : U'₂ ⟶ U'₁) (hg : h₂ ≫ g = h₁)
   (hiso₁ : IsIso (Subfunctor.toRange ((schemeSpaceFunctor B S hS).map h₁).hom))
   (hfo₁ : IsFirstOrderThickening B S hS ((schemeSpaceFunctor B S hS).obj U'₁)
@@ -184,3 +186,4 @@ theorem homEquiv_spaceModuleAdj_thickeningIdealMap :
 end IdealMapMate
 
 end AlgebraicGeometry.Space
+end Stacks

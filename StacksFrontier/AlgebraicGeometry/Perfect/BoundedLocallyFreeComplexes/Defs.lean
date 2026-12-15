@@ -44,7 +44,7 @@ derived category, and the system of quasi-isomorphisms of `K^b(A)`.
 
 @[expose] public noncomputable section
 
-open AlgebraicGeometry CategoryTheory TopologicalSpace StrictlyPerfect
+open AlgebraicGeometry CategoryTheory TopologicalSpace _root_.Stacks.StrictlyPerfect
   Stacks.Cohomology.PerfectComplexes
 
 universe u d

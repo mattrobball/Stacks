@@ -59,9 +59,10 @@ group is a `ℤ`-module, so both cases are instances of the same construction ov
 -/
 
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits AlgebraicGeometry Opposite
+open _root_.CategoryTheory CategoryTheory.Limits _root_.AlgebraicGeometry Opposite
 
 universe t t' u r w
 
@@ -243,3 +244,4 @@ end Adic
 end AlgebraicGeometry.GaloisSheaf
 
 end
+end Stacks

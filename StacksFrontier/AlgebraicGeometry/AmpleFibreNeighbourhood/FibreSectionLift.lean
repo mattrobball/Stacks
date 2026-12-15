@@ -142,7 +142,7 @@ private def fibreComparison {P Q R Z : Scheme.{u}} (ε : P ≅ Q) (i : Q ⟶ Z) 
   Scheme.Modules.Hom.app ((Scheme.Modules.pullbackComp v g).inv.app M) ⊤
     (Scheme.Modules.Hom.app ((Scheme.Modules.pullbackCongr hcomp).hom.app M) ⊤
       (Scheme.Modules.Hom.app ((Scheme.Modules.pullbackComp ε.hom i).hom.app M) ⊤
-        (pullbackGlobalSections ε.hom ((Scheme.Modules.pullback i).obj M) t)))
+        (AlgebraicGeometry.pullbackGlobalSections ε.hom ((Scheme.Modules.pullback i).obj M) t)))
 
 /-- Sections over any open of an isomorphism of modules are in bijection. -/
 private theorem bijective_app_of_isIso {X : Scheme.{u}} {M N : X.Modules} (φ : M ⟶ N) [IsIso φ]
@@ -187,11 +187,11 @@ private theorem exists_mem_pullbackSection_pullbackFst_eq {X S : Scheme.{u}} (f 
     [QuasiCompact f] [QuasiSeparated f] (M : X.Modules) [M.IsQuasicoherent] (y : S)
     (s : Γ((Scheme.Modules.pullback (pullback.fst f (S.fromSpecStalk y))).obj M, ⊤)) :
     ∃ (U : S.Opens) (hy : y ∈ U) (a : Γ(M, f ⁻¹ᵁ U)),
-      Scheme.Modules.pullbackSection (pullback.fst f (S.fromSpecStalk y)) M (f ⁻¹ᵁ U) ⊤
+      AlgebraicGeometry.Scheme.Modules.pullbackSection (pullback.fst f (S.fromSpecStalk y)) M (f ⁻¹ᵁ U) ⊤
         (Stacks.FormalFunctions.top_le_preimage_pullbackFst f y U hy) a = s := by
   have : ((Scheme.Modules.pushforward f).obj M).IsQuasicoherent :=
     isQuasicoherent_pushforward_of_qcqs f M
-  have : Flat (S.fromSpecStalk y) := flat_fromSpecStalk S y
+  have : Flat (S.fromSpecStalk y) := AlgebraicGeometry.flat_fromSpecStalk S y
   have H : IsPullback (pullback.fst f (S.fromSpecStalk y))
       (pullback.snd f (S.fromSpecStalk y)) f (S.fromSpecStalk y) :=
     IsPullback.of_hasPullback f (S.fromSpecStalk y)
@@ -209,7 +209,7 @@ private theorem exists_mem_pullbackSection_pullbackFst_eq {X S : Scheme.{u}} (f 
     exact hz'
   refine ⟨U, hy, a, ?_⟩
   exact (baseChangeNatTrans_app_pullbackSection H.w M U ⊤
-    (le_preimage_fromSpecStalk_of_mem y U hy) hpre
+    (AlgebraicGeometry.le_preimage_fromSpecStalk_of_mem y U hy) hpre
     (Stacks.FormalFunctions.top_le_preimage_pullbackFst f y U hy) a).symm.trans
       ((congrArg (fun z => Scheme.Modules.Hom.app ((baseChangeNatTrans H.w).app M)
         (⊤ : (Spec (S.presheaf.stalk y)).Opens) z) ha).trans hn)
@@ -241,10 +241,10 @@ private theorem pullbackSection_eq_of_pullbackGlobalSections_eq {P Q R Z : Schem
     (hg : (⊤ : R.Opens) ≤ g ⁻¹ᵁ U) (x : Γ(M, U))
     (t : Γ((Scheme.Modules.pullback i).obj M, ⊤))
     (s : Γ((Scheme.Modules.pullback g).obj M, ⊤))
-    (hs : Scheme.Modules.pullbackSection g M U ⊤ hg x = s)
-    (hA : pullbackGlobalSections v ((Scheme.Modules.pullback g).obj M) s =
+    (hs : AlgebraicGeometry.Scheme.Modules.pullbackSection g M U ⊤ hg x = s)
+    (hA : AlgebraicGeometry.pullbackGlobalSections v ((Scheme.Modules.pullback g).obj M) s =
       fibreComparison ε i v g hcomp M t) :
-    Scheme.Modules.pullbackSection i M U ⊤ hi x = t := by
+    AlgebraicGeometry.Scheme.Modules.pullbackSection i M U ⊤ hi x = t := by
   have hε : (⊤ : P.Opens) ≤ ε.hom ⁻¹ᵁ (⊤ : Q.Opens) := ε.hom.preimage_top.ge
   have hv : (⊤ : P.Opens) ≤ v ⁻¹ᵁ (⊤ : R.Opens) := v.preimage_top.ge
   have hεi := top_le_comp_preimage ε.hom i U hi
@@ -252,41 +252,41 @@ private theorem pullbackSection_eq_of_pullbackGlobalSections_eq {P Q R Z : Schem
   -- The restriction of `x` to `P`, computed along `ε.hom ≫ i`.
   have hL : Scheme.Modules.Hom.app ((Scheme.Modules.pullbackCongr hcomp).hom.app M) ⊤
         (Scheme.Modules.Hom.app ((Scheme.Modules.pullbackComp ε.hom i).hom.app M) ⊤
-          (pullbackGlobalSections ε.hom ((Scheme.Modules.pullback i).obj M)
-            (Scheme.Modules.pullbackSection i M U ⊤ hi x))) =
-      Scheme.Modules.pullbackSection (v ≫ g) M U ⊤ hvg x :=
+          (AlgebraicGeometry.pullbackGlobalSections ε.hom ((Scheme.Modules.pullback i).obj M)
+            (AlgebraicGeometry.Scheme.Modules.pullbackSection i M U ⊤ hi x))) =
+      AlgebraicGeometry.Scheme.Modules.pullbackSection (v ≫ g) M U ⊤ hvg x :=
     (congrArg (fun z => Scheme.Modules.Hom.app
           ((Scheme.Modules.pullbackCongr hcomp).hom.app M) (⊤ : P.Opens) z)
-        (Scheme.Modules.pullbackSection_comp ε.hom i M U ⊤ ⊤ hi hε hεi x)).trans
-      (Scheme.Modules.pullbackSection_congr hcomp M U ⊤ hεi hvg x)
+        (AlgebraicGeometry.Scheme.Modules.pullbackSection_comp ε.hom i M U ⊤ ⊤ hi hε hεi x)).trans
+      (AlgebraicGeometry.Scheme.Modules.pullbackSection_congr hcomp M U ⊤ hεi hvg x)
   -- The comparison of `t`, with `Stacks.AmpleFibreNeighbourhood.fibreComparison` unfolded, is the
   -- restriction along `v` of the restriction of `x` along `g`.
   have hx : Scheme.Modules.Hom.app ((Scheme.Modules.pullbackComp v g).inv.app M) ⊤
         (Scheme.Modules.Hom.app ((Scheme.Modules.pullbackCongr hcomp).hom.app M) ⊤
           (Scheme.Modules.Hom.app ((Scheme.Modules.pullbackComp ε.hom i).hom.app M) ⊤
-            (pullbackGlobalSections ε.hom ((Scheme.Modules.pullback i).obj M) t))) =
-      pullbackGlobalSections v ((Scheme.Modules.pullback g).obj M)
-        (Scheme.Modules.pullbackSection g M U ⊤ hg x) :=
+            (AlgebraicGeometry.pullbackGlobalSections ε.hom ((Scheme.Modules.pullback i).obj M) t))) =
+      AlgebraicGeometry.pullbackGlobalSections v ((Scheme.Modules.pullback g).obj M)
+        (AlgebraicGeometry.Scheme.Modules.pullbackSection g M U ⊤ hg x) :=
     hA.symm.trans (congrArg
-      (fun z => pullbackGlobalSections v ((Scheme.Modules.pullback g).obj M) z) hs.symm)
+      (fun z => AlgebraicGeometry.pullbackGlobalSections v ((Scheme.Modules.pullback g).obj M) z) hs.symm)
   -- The same element, computed along `v ≫ g` from the section `s` that came from `U`.
   have hcv : Scheme.Modules.Hom.app ((Scheme.Modules.pullbackComp v g).hom.app M) ⊤
         (Scheme.Modules.Hom.app ((Scheme.Modules.pullbackComp v g).inv.app M) ⊤
           (Scheme.Modules.Hom.app ((Scheme.Modules.pullbackCongr hcomp).hom.app M) ⊤
             (Scheme.Modules.Hom.app ((Scheme.Modules.pullbackComp ε.hom i).hom.app M) ⊤
-              (pullbackGlobalSections ε.hom ((Scheme.Modules.pullback i).obj M) t)))) =
-      Scheme.Modules.pullbackSection (v ≫ g) M U ⊤ hvg x :=
+              (AlgebraicGeometry.pullbackGlobalSections ε.hom ((Scheme.Modules.pullback i).obj M) t)))) =
+      AlgebraicGeometry.Scheme.Modules.pullbackSection (v ≫ g) M U ⊤ hvg x :=
     (congrArg (fun z => Scheme.Modules.Hom.app
           ((Scheme.Modules.pullbackComp v g).hom.app M) (⊤ : P.Opens) z) hx).trans
-      (Scheme.Modules.pullbackSection_comp v g M U ⊤ ⊤ hg hv hvg x)
+      (AlgebraicGeometry.Scheme.Modules.pullbackSection_comp v g M U ⊤ ⊤ hg hv hvg x)
   have hR : Scheme.Modules.Hom.app ((Scheme.Modules.pullbackCongr hcomp).hom.app M) ⊤
         (Scheme.Modules.Hom.app ((Scheme.Modules.pullbackComp ε.hom i).hom.app M) ⊤
-          (pullbackGlobalSections ε.hom ((Scheme.Modules.pullback i).obj M) t)) =
-      Scheme.Modules.pullbackSection (v ≫ g) M U ⊤ hvg x :=
-    (SectionsEqualizer.moduleIso_hom_inv_app ((Scheme.Modules.pullbackComp v g).app M)
+          (AlgebraicGeometry.pullbackGlobalSections ε.hom ((Scheme.Modules.pullback i).obj M) t)) =
+      AlgebraicGeometry.Scheme.Modules.pullbackSection (v ≫ g) M U ⊤ hvg x :=
+    (AlgebraicGeometry.SectionsEqualizer.moduleIso_hom_inv_app ((Scheme.Modules.pullbackComp v g).app M)
       (Scheme.Modules.Hom.app ((Scheme.Modules.pullbackCongr hcomp).hom.app M) ⊤
         (Scheme.Modules.Hom.app ((Scheme.Modules.pullbackComp ε.hom i).hom.app M) ⊤
-          (pullbackGlobalSections ε.hom
+          (AlgebraicGeometry.pullbackGlobalSections ε.hom
             ((Scheme.Modules.pullback i).obj M) t)))).symm.trans hcv
   exact injective_pullbackGlobalSections_of_isIso ε.hom ((Scheme.Modules.pullback i).obj M)
     ((bijective_app_of_isIso ((Scheme.Modules.pullbackComp ε.hom i).hom.app M) ⊤).injective

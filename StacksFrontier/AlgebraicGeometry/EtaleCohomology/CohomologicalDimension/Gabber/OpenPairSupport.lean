@@ -48,19 +48,21 @@ of that theory which the dévissage of Travaux de Gabber, Exposé XVIII-A, Lemma
   Astérisque 363–364 (2014)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite TopologicalSpace
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite _root_.TopologicalSpace
 
 universe u
 
 namespace AlgebraicGeometry.Scheme
+open scoped _root_.AlgebraicGeometry _root_.AlgebraicGeometry.Scheme
 
-variable {X : Scheme.{u}}
+variable {X : AlgebraicGeometry.Scheme.{u}}
 
 /-- An inclusion of open subschemes is a monomorphism of the small étale site. -/
 theorem mono_opensToEtale_map {V W : X.Opens} (f : W ⟶ V) : Mono ((opensToEtale X).map f) := by
-  apply Functor.mono_of_mono_map (Scheme.Etale.forget X ⋙ Over.forget X)
+  apply Functor.mono_of_mono_map (AlgebraicGeometry.Scheme.Etale.forget X ⋙ Over.forget X)
   change Mono (X.homOfLE f.le)
   infer_instance
 
@@ -179,7 +181,7 @@ by definition, and the second map is surjective because restriction of sections 
 sheaf along the monomorphism `W' ⟶ V` of the site is surjective (Stacks 093X). -/
 theorem shortExact_opensSupport_of_injective
     (I : Sheaf X.smallEtaleTopology AddCommGrpCat.{u + 1}) [Injective I] :
-    (NatTrans.appShortComplex _ _ (opensSupportRestrict_comp_eq_zero hWW' hW'V) I).ShortExact := by
+    (CategoryTheory.NatTrans.appShortComplex _ _ (opensSupportRestrict_comp_eq_zero hWW' hW'V) I).ShortExact := by
   have hmono : Mono ((opensSupportRestrict hW'V (hWW'.trans hW'V) le_rfl hWW').app I) := by
     rw [AddCommGrpCat.mono_iff_injective]
     intro s t hst
@@ -212,7 +214,7 @@ theorem exists_rightDerived_opensSupportRestrict_eq
     ∃ y : ((opensSupport hW'V).rightDerived i).obj F,
       (NatTrans.rightDerived (opensSupportRestrict hW'V (hWW'.trans hW'V) le_rfl
         hWW') i).app F y = x := by
-  have hex := exact_rightDerived_composableArrows₅ _ _ (opensSupportRestrict_comp_eq_zero hWW' hW'V)
+  have hex := CategoryTheory.exact_rightDerived_composableArrows₅ _ _ (opensSupportRestrict_comp_eq_zero hWW' hW'V)
     (fun I hI => by
       have := hI
       exact shortExact_opensSupport_of_injective hWW' hW'V I) (injectiveResolution F) i
@@ -335,3 +337,4 @@ theorem subsingleton_sheafH_of_isZero_rightDerived_opensSupport_bot
 end AlgebraicGeometry.Scheme
 
 end
+end Stacks

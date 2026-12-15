@@ -92,7 +92,7 @@ variable {C : Type u} [Category.{v} C] {C' : Type u} [Category.{v} C']
   [J'.HasSheafCompose (forget₂ CommRingCat.{w} RingCat.{w})]
   (e : C' ≌ C) [e.functor.IsContinuous J' J] [e.inverse.IsContinuous J J']
   (O : Sheaf J CommRingCat.{w})
-  [hmos : _root_.IsMorphismOfSites.{w} e.inverse J J']
+  [hmos : IsMorphismOfSites.{w} e.inverse J J']
   [J.HasSheafCompose (forget RingCat.{w})] [J'.HasSheafCompose (forget RingCat.{w})]
   [J.HasSheafCompose (forget AddCommGrpCat.{w})] [J'.HasSheafCompose (forget AddCommGrpCat.{w})]
   [HasWeakSheafify J AddCommGrpCat.{w}] [J.WEqualsLocallyBijective AddCommGrpCat.{w}]
@@ -195,129 +195,129 @@ namespace AlgebraicGeometry.Space
 
 universe u
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S) (U : BigFppfOver B S hS)
+variable (B : Stacks.AlgebraicGeometry.BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S) (U : Stacks.AlgebraicGeometry.BigFppfOver B S hS)
 
 /-- **The inverse of the comparison of Stacks 04M0 preserves quasi-coherence**: for a
 quasi-coherent `𝒪`-module `𝓟` on the small étale site of `yoneda.obj U`, the module it is read as
 on the small étale site of the scheme underlying `U` is quasi-coherent. -/
-theorem isQuasicoherentOnSite_representedSmallEtaleModuleEquivalence_inverse_obj
-    (P : Modules.{u, u} B S hS (yoneda.obj U)
-      (AlgebraicGeometry.isAlgebraicSpace_yoneda B S hS U))
-    (hP : P.IsQuasicoherentOnSite) :
-    ((representedSmallEtaleModuleEquivalence B S hS U).inverse.obj P).IsQuasicoherentOnSite :=
-  (isQuasicoherentOnSite_representedSmallEtaleModule_iff B S hS U
-      ((representedSmallEtaleModuleEquivalence B S hS U).inverse.obj P)).1
-    (SheafOfModules.IsQuasicoherentOnSite.of_iso
-      ((representedSmallEtaleModuleEquivalence B S hS U).counitIso.app P).symm hP)
+theorem _root_.Stacks.AlgebraicGeometry.Space.isQuasicoherentOnSite_representedSmallEtaleModuleEquivalence_inverse_obj
+    (P : Stacks.AlgebraicGeometry.Space.Modules.{u, u} B S hS (yoneda.obj U)
+      (Stacks.AlgebraicGeometry.isAlgebraicSpace_yoneda B S hS U))
+    (hP : (Stacks.SheafOfModules.IsQuasicoherentOnSite P)) :
+    (Stacks.SheafOfModules.IsQuasicoherentOnSite ((Stacks.AlgebraicGeometry.Space.representedSmallEtaleModuleEquivalence B S hS U).inverse.obj P)) :=
+  (Stacks.AlgebraicGeometry.Space.isQuasicoherentOnSite_representedSmallEtaleModule_iff B S hS U
+      ((Stacks.AlgebraicGeometry.Space.representedSmallEtaleModuleEquivalence B S hS U).inverse.obj P)).1
+    (Stacks.SheafOfModules.IsQuasicoherentOnSite.of_iso
+      ((Stacks.AlgebraicGeometry.Space.representedSmallEtaleModuleEquivalence B S hS U).counitIso.app P).symm hP)
 
 /-- **The lax comparison of the inverse of the comparison of Stacks 04M0 with tensor products**:
 `E⁻¹𝓟 ⊗ E⁻¹𝓠 ⟶ E⁻¹(𝓟 ⊗ 𝓠)` on the small étale site of the scheme underlying `U`, for the
 equivalence `E` of `AlgebraicGeometry.Space.representedSmallEtaleModuleEquivalence`. It is
 `AlgebraicGeometry.RingedSite.HomGeneral.tensorCounitComposite` at the reindexing: the unit of
 `E`, Stacks 03EL at the reindexing, and the two counits of `E`. -/
-def representedSmallEtaleModuleInverseTensorHom
-    (P Q : Modules.{u, u} B S hS (yoneda.obj U)
-      (AlgebraicGeometry.isAlgebraicSpace_yoneda B S hS U)) :
+def _root_.Stacks.AlgebraicGeometry.Space.representedSmallEtaleModuleInverseTensorHom
+    (P Q : Stacks.AlgebraicGeometry.Space.Modules.{u, u} B S hS (yoneda.obj U)
+      (Stacks.AlgebraicGeometry.isAlgebraicSpace_yoneda B S hS U)) :
     ((Stacks.SheafOfModules.Tensor.sheafTensor
-    (representedSchemeCommRingStructureSheaf B S hS U)).obj
-        ((representedSmallEtaleModuleEquivalence B S hS U).inverse.obj P)).obj
-        ((representedSmallEtaleModuleEquivalence B S hS U).inverse.obj Q) ⟶
-      (representedSmallEtaleModuleEquivalence B S hS U).inverse.obj
+    (Stacks.AlgebraicGeometry.Space.representedSchemeCommRingStructureSheaf B S hS U)).obj
+        ((Stacks.AlgebraicGeometry.Space.representedSmallEtaleModuleEquivalence B S hS U).inverse.obj P)).obj
+        ((Stacks.AlgebraicGeometry.Space.representedSmallEtaleModuleEquivalence B S hS U).inverse.obj Q) ⟶
+      (Stacks.AlgebraicGeometry.Space.representedSmallEtaleModuleEquivalence B S hS U).inverse.obj
         (((Stacks.SheafOfModules.Tensor.sheafTensor.{u + 1, u, u, u, u}
-          (structureSheaf B S hS (yoneda.obj U)
-            (AlgebraicGeometry.isAlgebraicSpace_yoneda B S hS U))).obj P).obj Q) :=
-  (Stacks.SheafOfModules.reindexRingedSiteHom (SmallEtale.topology B S hS (yoneda.obj U))
-      (representedSmallEtaleEquivalence B S hS U)
-      (representedSchemeCommRingStructureSheaf B S hS U)).tensorCounitComposite
-    (Stacks.SheafOfModules.pullbackModulesReindexIso (SmallEtale.topology B S hS (yoneda.obj U))
-      (representedSmallEtaleEquivalence B S hS U)
-      (representedSchemeCommRingStructureSheaf B S hS U))
-    (φ := Stacks.SheafOfModules.reindexBackSharp (representedSmallEtaleEquivalence B S hS U)
-      (representedSchemeStructureSheaf B S hS U))
-    (representedSmallEtaleModuleEquivalence B S hS U).toAdjunction P Q
+          (Stacks.AlgebraicGeometry.Space.structureSheaf B S hS (yoneda.obj U)
+            (Stacks.AlgebraicGeometry.isAlgebraicSpace_yoneda B S hS U))).obj P).obj Q) :=
+  (Stacks.SheafOfModules.reindexRingedSiteHom (Stacks.AlgebraicGeometry.Space.SmallEtale.topology B S hS (yoneda.obj U))
+      (Stacks.AlgebraicGeometry.Space.representedSmallEtaleEquivalence B S hS U)
+      (Stacks.AlgebraicGeometry.Space.representedSchemeCommRingStructureSheaf B S hS U)).tensorCounitComposite
+    (Stacks.SheafOfModules.pullbackModulesReindexIso (Stacks.AlgebraicGeometry.Space.SmallEtale.topology B S hS (yoneda.obj U))
+      (Stacks.AlgebraicGeometry.Space.representedSmallEtaleEquivalence B S hS U)
+      (Stacks.AlgebraicGeometry.Space.representedSchemeCommRingStructureSheaf B S hS U))
+    (φ := Stacks.SheafOfModules.reindexBackSharp (Stacks.AlgebraicGeometry.Space.representedSmallEtaleEquivalence B S hS U)
+      (Stacks.AlgebraicGeometry.Space.representedSchemeStructureSheaf B S hS U))
+    (Stacks.AlgebraicGeometry.Space.representedSmallEtaleModuleEquivalence B S hS U).toAdjunction P Q
 
 /-- The map exhibiting the tensor product of two `𝒪`-modules on the small étale site of
 `yoneda.obj U` as a sheafification, on a pure tensor, is the same whether the structure sheaf is
 spelled as the structure sheaf of the algebraic space or as the structure sheaf of the scheme
 underlying `U` transported along the comparison of Stacks 04M0: the two are equal by `rfl`. -/
-theorem tensorSheafUnit_reindexCommRing_app_tmul
-    (P Q : Modules.{u, u} B S hS (yoneda.obj U)
-      (AlgebraicGeometry.isAlgebraicSpace_yoneda B S hS U))
-    (W : (SmallEtale B S hS (yoneda.obj U))ᵒᵖ) (a : P.val.obj W) (b : Q.val.obj W) :
-    (PresheafOfModules.tensorSheafUnit (Osharp := Stacks.SheafOfModules.reindexCommRing
-      (SmallEtale.topology B S hS (yoneda.obj U)) (representedSmallEtaleEquivalence B S hS U)
-      (representedSchemeCommRingStructureSheaf B S hS U)) P Q).app W (a ⊗ₜ b) =
-    (PresheafOfModules.tensorSheafUnit (Osharp := (structureSheaf B S hS (yoneda.obj U)
-      (AlgebraicGeometry.isAlgebraicSpace_yoneda B S hS U))) P Q).app W (a ⊗ₜ b) := rfl
+theorem _root_.Stacks.AlgebraicGeometry.Space.tensorSheafUnit_reindexCommRing_app_tmul
+    (P Q : Stacks.AlgebraicGeometry.Space.Modules.{u, u} B S hS (yoneda.obj U)
+      (Stacks.AlgebraicGeometry.isAlgebraicSpace_yoneda B S hS U))
+    (W : (Stacks.AlgebraicGeometry.Space.SmallEtale B S hS (yoneda.obj U))ᵒᵖ) (a : P.val.obj W) (b : Q.val.obj W) :
+    (Stacks.PresheafOfModules.tensorSheafUnit (Osharp := Stacks.SheafOfModules.reindexCommRing
+      (Stacks.AlgebraicGeometry.Space.SmallEtale.topology B S hS (yoneda.obj U)) (Stacks.AlgebraicGeometry.Space.representedSmallEtaleEquivalence B S hS U)
+      (Stacks.AlgebraicGeometry.Space.representedSchemeCommRingStructureSheaf B S hS U)) P Q).app W (a ⊗ₜ b) =
+    (Stacks.PresheafOfModules.tensorSheafUnit (Osharp := (Stacks.AlgebraicGeometry.Space.structureSheaf B S hS (yoneda.obj U)
+      (Stacks.AlgebraicGeometry.isAlgebraicSpace_yoneda B S hS U))) P Q).app W (a ⊗ₜ b) := rfl
 
 /-- The map exhibiting a tensor product on the small étale site of the scheme underlying `U` as
 a sheafification, on a pure tensor of sections of two modules read through the inverse of the
 comparison of Stacks 04M0, is the same whether that inverse is spelled as
 `AlgebraicGeometry.Space.representedSmallEtaleModuleEquivalence` or as the reindexing
 equivalence it is defined to be. -/
-theorem sheafificationUnit_representedSmallEtaleModuleEquivalence_inverse_tmul
-    (P Q : Modules.{u, u} B S hS (yoneda.obj U)
-      (AlgebraicGeometry.isAlgebraicSpace_yoneda B S hS U))
-    (W : (_root_.AlgebraicGeometry.SmallEtale (associatedBigEtaleSite B)
-      ((BigFppfOver.toScheme B S hS).obj U) U.left.property)ᵒᵖ)
-    (a : ((representedSmallEtaleModuleEquivalence B S hS U).inverse.obj P).val.obj W)
-    (b : ((representedSmallEtaleModuleEquivalence B S hS U).inverse.obj Q).val.obj W) :
+theorem _root_.Stacks.AlgebraicGeometry.Space.sheafificationUnit_representedSmallEtaleModuleEquivalence_inverse_tmul
+    (P Q : Stacks.AlgebraicGeometry.Space.Modules.{u, u} B S hS (yoneda.obj U)
+      (Stacks.AlgebraicGeometry.isAlgebraicSpace_yoneda B S hS U))
+    (W : (Stacks.AlgebraicGeometry.SmallEtale (Stacks.AlgebraicGeometry.associatedBigEtaleSite B)
+      ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj U) U.left.property)ᵒᵖ)
+    (a : ((Stacks.AlgebraicGeometry.Space.representedSmallEtaleModuleEquivalence B S hS U).inverse.obj P).val.obj W)
+    (b : ((Stacks.AlgebraicGeometry.Space.representedSmallEtaleModuleEquivalence B S hS U).inverse.obj Q).val.obj W) :
     _root_.PresheafOfModules.Hom.app ((Stacks.SheafOfModules.Tensor.sheafificationForgetAdjunction
-        (representedSchemeCommRingStructureSheaf B S hS U)).unit.app
-      (PresheafOfModules.tensorObj (O := (representedSchemeCommRingStructureSheaf B S hS U).obj)
-        ((representedSmallEtaleModuleEquivalence B S hS U).inverse.obj P).val
-        ((representedSmallEtaleModuleEquivalence B S hS U).inverse.obj Q).val)) W
-      (a ⊗ₜ[((representedSchemeCommRingStructureSheaf B S hS U).obj ⋙
+        (Stacks.AlgebraicGeometry.Space.representedSchemeCommRingStructureSheaf B S hS U)).unit.app
+      (Stacks.PresheafOfModules.tensorObj (O := (Stacks.AlgebraicGeometry.Space.representedSchemeCommRingStructureSheaf B S hS U).obj)
+        ((Stacks.AlgebraicGeometry.Space.representedSmallEtaleModuleEquivalence B S hS U).inverse.obj P).val
+        ((Stacks.AlgebraicGeometry.Space.representedSmallEtaleModuleEquivalence B S hS U).inverse.obj Q).val)) W
+      (a ⊗ₜ[((Stacks.AlgebraicGeometry.Space.representedSchemeCommRingStructureSheaf B S hS U).obj ⋙
         forget₂ CommRingCat RingCat).obj W] b) =
     _root_.PresheafOfModules.Hom.app ((Stacks.SheafOfModules.Tensor.sheafificationForgetAdjunction
-        (representedSchemeCommRingStructureSheaf B S hS U)).unit.app
-      (PresheafOfModules.tensorObj (O := (representedSchemeCommRingStructureSheaf B S hS U).obj)
+        (Stacks.AlgebraicGeometry.Space.representedSchemeCommRingStructureSheaf B S hS U)).unit.app
+      (Stacks.PresheafOfModules.tensorObj (O := (Stacks.AlgebraicGeometry.Space.representedSchemeCommRingStructureSheaf B S hS U).obj)
         ((Stacks.SheafOfModules.reindexEquivalence.{u, u, u + 1, u, u + 1, u}
-          (J' := SmallEtale.topology B S hS (yoneda.obj U))
-          (representedSmallEtaleEquivalence B S hS U)
+          (J' := Stacks.AlgebraicGeometry.Space.SmallEtale.topology B S hS (yoneda.obj U))
+          (Stacks.AlgebraicGeometry.Space.representedSmallEtaleEquivalence B S hS U)
           (Stacks.SheafOfModules.Tensor.ringSheaf
-            (representedSchemeCommRingStructureSheaf B S hS U))).inverse.obj P).val
+            (Stacks.AlgebraicGeometry.Space.representedSchemeCommRingStructureSheaf B S hS U))).inverse.obj P).val
         ((Stacks.SheafOfModules.reindexEquivalence.{u, u, u + 1, u, u + 1, u}
-          (J' := SmallEtale.topology B S hS (yoneda.obj U))
-          (representedSmallEtaleEquivalence B S hS U)
+          (J' := Stacks.AlgebraicGeometry.Space.SmallEtale.topology B S hS (yoneda.obj U))
+          (Stacks.AlgebraicGeometry.Space.representedSmallEtaleEquivalence B S hS U)
           (Stacks.SheafOfModules.Tensor.ringSheaf
-            (representedSchemeCommRingStructureSheaf B S hS U))).inverse.obj Q).val)) W
-      (a ⊗ₜ[((representedSchemeCommRingStructureSheaf B S hS U).obj ⋙
+            (Stacks.AlgebraicGeometry.Space.representedSchemeCommRingStructureSheaf B S hS U))).inverse.obj Q).val)) W
+      (a ⊗ₜ[((Stacks.AlgebraicGeometry.Space.representedSchemeCommRingStructureSheaf B S hS U).obj ⋙
         forget₂ CommRingCat RingCat).obj W] b) := rfl
 
 /-- **The lax comparison of the inverse of the comparison of Stacks 04M0 on pure tensors**: it
 sends `a ⊗ b` to `a ⊗ b`, a local section over the étale scheme `W` being a local section over the
 corresponding object of the small étale site of `yoneda.obj U`. -/
-theorem representedSmallEtaleModuleInverseTensorHom_val_app_unit_tmul
-    (P Q : Modules.{u, u} B S hS (yoneda.obj U)
-      (AlgebraicGeometry.isAlgebraicSpace_yoneda B S hS U))
-    (W : (_root_.AlgebraicGeometry.SmallEtale (associatedBigEtaleSite B)
-      ((BigFppfOver.toScheme B S hS).obj U) U.left.property)ᵒᵖ)
-    (a : ((representedSmallEtaleModuleEquivalence B S hS U).inverse.obj P).val.obj W)
-    (b : ((representedSmallEtaleModuleEquivalence B S hS U).inverse.obj Q).val.obj W) :
-    (representedSmallEtaleModuleInverseTensorHom B S hS U P Q).val.app W
+theorem _root_.Stacks.AlgebraicGeometry.Space.representedSmallEtaleModuleInverseTensorHom_val_app_unit_tmul
+    (P Q : Stacks.AlgebraicGeometry.Space.Modules.{u, u} B S hS (yoneda.obj U)
+      (Stacks.AlgebraicGeometry.isAlgebraicSpace_yoneda B S hS U))
+    (W : (Stacks.AlgebraicGeometry.SmallEtale (Stacks.AlgebraicGeometry.associatedBigEtaleSite B)
+      ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj U) U.left.property)ᵒᵖ)
+    (a : ((Stacks.AlgebraicGeometry.Space.representedSmallEtaleModuleEquivalence B S hS U).inverse.obj P).val.obj W)
+    (b : ((Stacks.AlgebraicGeometry.Space.representedSmallEtaleModuleEquivalence B S hS U).inverse.obj Q).val.obj W) :
+    (Stacks.AlgebraicGeometry.Space.representedSmallEtaleModuleInverseTensorHom B S hS U P Q).val.app W
         (_root_.PresheafOfModules.Hom.app
             ((Stacks.SheafOfModules.Tensor.sheafificationForgetAdjunction
-            (representedSchemeCommRingStructureSheaf B S hS U)).unit.app
-          (PresheafOfModules.tensorObj (O := (representedSchemeCommRingStructureSheaf B S hS U).obj)
-            ((representedSmallEtaleModuleEquivalence B S hS U).inverse.obj P).val
-            ((representedSmallEtaleModuleEquivalence B S hS U).inverse.obj Q).val)) W
-          (a ⊗ₜ[((representedSchemeCommRingStructureSheaf B S hS U).obj ⋙
+            (Stacks.AlgebraicGeometry.Space.representedSchemeCommRingStructureSheaf B S hS U)).unit.app
+          (Stacks.PresheafOfModules.tensorObj (O := (Stacks.AlgebraicGeometry.Space.representedSchemeCommRingStructureSheaf B S hS U).obj)
+            ((Stacks.AlgebraicGeometry.Space.representedSmallEtaleModuleEquivalence B S hS U).inverse.obj P).val
+            ((Stacks.AlgebraicGeometry.Space.representedSmallEtaleModuleEquivalence B S hS U).inverse.obj Q).val)) W
+          (a ⊗ₜ[((Stacks.AlgebraicGeometry.Space.representedSchemeCommRingStructureSheaf B S hS U).obj ⋙
             forget₂ CommRingCat RingCat).obj W] b)) =
-      (PresheafOfModules.tensorSheafUnit (Osharp := (structureSheaf B S hS (yoneda.obj U)
-          (AlgebraicGeometry.isAlgebraicSpace_yoneda B S hS U))) P Q).app
-        ((representedSmallEtaleEquivalence B S hS U).inverse.op.obj W)
-        ((a : P.val.obj ((representedSmallEtaleEquivalence B S hS U).inverse.op.obj W)) ⊗ₜ
-          (b : Q.val.obj ((representedSmallEtaleEquivalence B S hS U).inverse.op.obj W))) := by
-  rw [sheafificationUnit_representedSmallEtaleModuleEquivalence_inverse_tmul]
+      (Stacks.PresheafOfModules.tensorSheafUnit (Osharp := (Stacks.AlgebraicGeometry.Space.structureSheaf B S hS (yoneda.obj U)
+          (Stacks.AlgebraicGeometry.isAlgebraicSpace_yoneda B S hS U))) P Q).app
+        ((Stacks.AlgebraicGeometry.Space.representedSmallEtaleEquivalence B S hS U).inverse.op.obj W)
+        ((a : P.val.obj ((Stacks.AlgebraicGeometry.Space.representedSmallEtaleEquivalence B S hS U).inverse.op.obj W)) ⊗ₜ
+          (b : Q.val.obj ((Stacks.AlgebraicGeometry.Space.representedSmallEtaleEquivalence B S hS U).inverse.op.obj W))) := by
+  rw [Stacks.AlgebraicGeometry.Space.sheafificationUnit_representedSmallEtaleModuleEquivalence_inverse_tmul]
   exact Stacks.SheafOfModules.val_app_unit_tmul_of_eq_tensorCounitComposite_reindex
-    (SmallEtale.topology B S hS (yoneda.obj U)) (representedSmallEtaleEquivalence B S hS U)
-    (representedSchemeCommRingStructureSheaf B S hS U) P Q
-    (representedSmallEtaleModuleInverseTensorHom B S hS U P Q) rfl W a b
+    (Stacks.AlgebraicGeometry.Space.SmallEtale.topology B S hS (yoneda.obj U)) (Stacks.AlgebraicGeometry.Space.representedSmallEtaleEquivalence B S hS U)
+    (Stacks.AlgebraicGeometry.Space.representedSchemeCommRingStructureSheaf B S hS U) P Q
+    (Stacks.AlgebraicGeometry.Space.representedSmallEtaleModuleInverseTensorHom B S hS U P Q) rfl W a b
 
 /-- The value on a section of a composite of four morphisms of sheaves of modules, from the values
 of its four factors. -/
-private theorem comp_comp_comp_val_app_eq {C : Type*} {_ : Category C}
+private theorem _root_.Stacks.AlgebraicGeometry.Space.comp_comp_comp_val_app_eq {C : Type*} {_ : Category C}
     {J : GrothendieckTopology C} {R : Sheaf J RingCat.{u}}
     {M₀ M₁ M₂ M₃ M₄ : SheafOfModules.{u} R} (f₁ : M₀ ⟶ M₁) (f₂ : M₁ ⟶ M₂) (f₃ : M₂ ⟶ M₃)
     (f₄ : M₃ ⟶ M₄) (V : Cᵒᵖ) {z₀ : M₀.val.obj V} {z₁ : M₁.val.obj V} {z₂ : M₂.val.obj V}
@@ -333,83 +333,83 @@ with the Zariski restriction (`AlgebraicGeometry.Space.selfOpensPushforwardIso`)
 `t` sending `a ⊗ b` to `a ⊗ b` (`ht`), such as the lax comparison
 `AlgebraicGeometry.Space.representedSmallEtaleModuleInverseTensorHom`: it sends `x ⊗ y` to
 `x ⊗ y`. -/
-theorem zariskiReadingTensor_comp_val_app_unit_tmul
-    (P Q : Modules.{u, u} B S hS (yoneda.obj U)
-      (AlgebraicGeometry.isAlgebraicSpace_yoneda B S hS U))
-    (hP' : ((representedSmallEtaleModuleEquivalence B S hS U).inverse.obj P).IsQuasicoherentOnSite)
-    (hQ' : ((representedSmallEtaleModuleEquivalence B S hS U).inverse.obj Q).IsQuasicoherentOnSite)
+theorem _root_.Stacks.AlgebraicGeometry.Space.zariskiReadingTensor_comp_val_app_unit_tmul
+    (P Q : Stacks.AlgebraicGeometry.Space.Modules.{u, u} B S hS (yoneda.obj U)
+      (Stacks.AlgebraicGeometry.isAlgebraicSpace_yoneda B S hS U))
+    (hP' : (Stacks.SheafOfModules.IsQuasicoherentOnSite ((Stacks.AlgebraicGeometry.Space.representedSmallEtaleModuleEquivalence B S hS U).inverse.obj P)))
+    (hQ' : (Stacks.SheafOfModules.IsQuasicoherentOnSite ((Stacks.AlgebraicGeometry.Space.representedSmallEtaleModuleEquivalence B S hS U).inverse.obj Q)))
     (t : ((Stacks.SheafOfModules.Tensor.sheafTensor
-    (representedSchemeCommRingStructureSheaf B S hS U)).obj
-    ((representedSmallEtaleModuleEquivalence B S hS U).inverse.obj P)).obj
-        ((representedSmallEtaleModuleEquivalence B S hS U).inverse.obj Q) ⟶
-      (representedSmallEtaleModuleEquivalence B S hS U).inverse.obj
+    (Stacks.AlgebraicGeometry.Space.representedSchemeCommRingStructureSheaf B S hS U)).obj
+    ((Stacks.AlgebraicGeometry.Space.representedSmallEtaleModuleEquivalence B S hS U).inverse.obj P)).obj
+        ((Stacks.AlgebraicGeometry.Space.representedSmallEtaleModuleEquivalence B S hS U).inverse.obj Q) ⟶
+      (Stacks.AlgebraicGeometry.Space.representedSmallEtaleModuleEquivalence B S hS U).inverse.obj
       (((Stacks.SheafOfModules.Tensor.sheafTensor.{u + 1, u, u, u, u}
-        (structureSheaf B S hS (yoneda.obj U)
-          (AlgebraicGeometry.isAlgebraicSpace_yoneda B S hS U))).obj P).obj Q))
-    (ht : ∀ (W : (_root_.AlgebraicGeometry.SmallEtale (associatedBigEtaleSite B)
-        ((BigFppfOver.toScheme B S hS).obj U) U.left.property)ᵒᵖ)
-        (a : ((representedSmallEtaleModuleEquivalence B S hS U).inverse.obj P).val.obj W)
-        (b : ((representedSmallEtaleModuleEquivalence B S hS U).inverse.obj Q).val.obj W),
+        (Stacks.AlgebraicGeometry.Space.structureSheaf B S hS (yoneda.obj U)
+          (Stacks.AlgebraicGeometry.isAlgebraicSpace_yoneda B S hS U))).obj P).obj Q))
+    (ht : ∀ (W : (Stacks.AlgebraicGeometry.SmallEtale (Stacks.AlgebraicGeometry.associatedBigEtaleSite B)
+        ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj U) U.left.property)ᵒᵖ)
+        (a : ((Stacks.AlgebraicGeometry.Space.representedSmallEtaleModuleEquivalence B S hS U).inverse.obj P).val.obj W)
+        (b : ((Stacks.AlgebraicGeometry.Space.representedSmallEtaleModuleEquivalence B S hS U).inverse.obj Q).val.obj W),
       t.val.app W
           (_root_.PresheafOfModules.Hom.app
               ((Stacks.SheafOfModules.Tensor.sheafificationForgetAdjunction
-              (representedSchemeCommRingStructureSheaf B S hS U)).unit.app
-            (PresheafOfModules.tensorObj
-              (O := (representedSchemeCommRingStructureSheaf B S hS U).obj)
-              ((representedSmallEtaleModuleEquivalence B S hS U).inverse.obj P).val
-              ((representedSmallEtaleModuleEquivalence B S hS U).inverse.obj Q).val)) W
-            (a ⊗ₜ[((representedSchemeCommRingStructureSheaf B S hS U).obj ⋙
+              (Stacks.AlgebraicGeometry.Space.representedSchemeCommRingStructureSheaf B S hS U)).unit.app
+            (Stacks.PresheafOfModules.tensorObj
+              (O := (Stacks.AlgebraicGeometry.Space.representedSchemeCommRingStructureSheaf B S hS U).obj)
+              ((Stacks.AlgebraicGeometry.Space.representedSmallEtaleModuleEquivalence B S hS U).inverse.obj P).val
+              ((Stacks.AlgebraicGeometry.Space.representedSmallEtaleModuleEquivalence B S hS U).inverse.obj Q).val)) W
+            (a ⊗ₜ[((Stacks.AlgebraicGeometry.Space.representedSchemeCommRingStructureSheaf B S hS U).obj ⋙
               forget₂ CommRingCat RingCat).obj W] b)) =
-        (PresheafOfModules.tensorSheafUnit (Osharp := (structureSheaf B S hS (yoneda.obj U)
-            (AlgebraicGeometry.isAlgebraicSpace_yoneda B S hS U))) P Q).app
-          ((representedSmallEtaleEquivalence B S hS U).inverse.op.obj W)
-          ((a : P.val.obj ((representedSmallEtaleEquivalence B S hS U).inverse.op.obj W)) ⊗ₜ
-            (b : Q.val.obj ((representedSmallEtaleEquivalence B S hS U).inverse.op.obj W))))
-    (V : (((BigFppfOver.toScheme B S hS).obj U).zariskiRingedSite).Cᵒᵖ)
-    (x : ((SheafOfModules.pushforward.{u} (selfOpensStructureMap B S hS U)).obj P).val.obj V)
-    (y : ((SheafOfModules.pushforward.{u} (selfOpensStructureMap B S hS U)).obj Q).val.obj V) :
+        (Stacks.PresheafOfModules.tensorSheafUnit (Osharp := (Stacks.AlgebraicGeometry.Space.structureSheaf B S hS (yoneda.obj U)
+            (Stacks.AlgebraicGeometry.isAlgebraicSpace_yoneda B S hS U))) P Q).app
+          ((Stacks.AlgebraicGeometry.Space.representedSmallEtaleEquivalence B S hS U).inverse.op.obj W)
+          ((a : P.val.obj ((Stacks.AlgebraicGeometry.Space.representedSmallEtaleEquivalence B S hS U).inverse.op.obj W)) ⊗ₜ
+            (b : Q.val.obj ((Stacks.AlgebraicGeometry.Space.representedSmallEtaleEquivalence B S hS U).inverse.op.obj W))))
+    (V : ((Stacks.AlgebraicGeometry.Scheme.zariskiRingedSite ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj U))).Cᵒᵖ)
+    (x : ((SheafOfModules.pushforward.{u} (Stacks.AlgebraicGeometry.Space.selfOpensStructureMap B S hS U)).obj P).val.obj V)
+    (y : ((SheafOfModules.pushforward.{u} (Stacks.AlgebraicGeometry.Space.selfOpensStructureMap B S hS U)).obj Q).val.obj V) :
     (((Functor.uncurry.obj
       (Stacks.SheafOfModules.Tensor.sheafTensor.{u, u, u, u, u}
-        ((BigFppfOver.toScheme B S hS).obj U).zariskiRingedSite.toRingedTopos.O)).mapIso
-      (Iso.prod (selfOpensPushforwardIso B S hS U P).symm
-        (selfOpensPushforwardIso B S hS U Q).symm)).hom ≫
-      (_root_.AlgebraicGeometry.SmallEtale.restrictModuleTensorIso (associatedBigEtaleSite B)
-        ((BigFppfOver.toScheme B S hS).obj U) U.left.property
-        ((representedSmallEtaleModuleEquivalence B S hS U).inverse.obj P)
-        ((representedSmallEtaleModuleEquivalence B S hS U).inverse.obj Q) hP' hQ').inv ≫
-      (_root_.AlgebraicGeometry.SmallEtale.restrictModule (associatedBigEtaleSite B)
-        ((BigFppfOver.toScheme B S hS).obj U) U.left.property).map t ≫
-      (selfOpensPushforwardIso B S hS U
+        (Stacks.AlgebraicGeometry.Scheme.zariskiRingedSite ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj U)).toRingedTopos.O)).mapIso
+      (Iso.prod (Stacks.AlgebraicGeometry.Space.selfOpensPushforwardIso B S hS U P).symm
+        (Stacks.AlgebraicGeometry.Space.selfOpensPushforwardIso B S hS U Q).symm)).hom ≫
+      (Stacks.AlgebraicGeometry.SmallEtale.restrictModuleTensorIso (Stacks.AlgebraicGeometry.associatedBigEtaleSite B)
+        ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj U) U.left.property
+        ((Stacks.AlgebraicGeometry.Space.representedSmallEtaleModuleEquivalence B S hS U).inverse.obj P)
+        ((Stacks.AlgebraicGeometry.Space.representedSmallEtaleModuleEquivalence B S hS U).inverse.obj Q) hP' hQ').inv ≫
+      (Stacks.AlgebraicGeometry.SmallEtale.restrictModule (Stacks.AlgebraicGeometry.associatedBigEtaleSite B)
+        ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj U) U.left.property).map t ≫
+      (Stacks.AlgebraicGeometry.Space.selfOpensPushforwardIso B S hS U
         (((Stacks.SheafOfModules.Tensor.sheafTensor.{u + 1, u, u, u, u}
-        (structureSheaf B S hS (yoneda.obj U)
-          (AlgebraicGeometry.isAlgebraicSpace_yoneda B S hS U))).obj P).obj Q)).hom).val.app V
+        (Stacks.AlgebraicGeometry.Space.structureSheaf B S hS (yoneda.obj U)
+          (Stacks.AlgebraicGeometry.isAlgebraicSpace_yoneda B S hS U))).obj P).obj Q)).hom).val.app V
         (_root_.PresheafOfModules.Hom.app
             ((Stacks.SheafOfModules.Tensor.sheafificationForgetAdjunction
-            ((BigFppfOver.toScheme B S hS).obj U).zariskiRingedSite.toRingedTopos.O).unit.app
-          (PresheafOfModules.tensorObj
-          (O := ((BigFppfOver.toScheme B S hS).obj U).zariskiRingedSite.toRingedTopos.O.obj)
-            ((SheafOfModules.pushforward.{u} (selfOpensStructureMap B S hS U)).obj P).val
-            ((SheafOfModules.pushforward.{u} (selfOpensStructureMap B S hS U)).obj Q).val)) V
-          (x ⊗ₜ[(((BigFppfOver.toScheme B S hS).obj U).zariskiRingedSite.toRingedTopos.O.obj ⋙
+            (Stacks.AlgebraicGeometry.Scheme.zariskiRingedSite ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj U)).toRingedTopos.O).unit.app
+          (Stacks.PresheafOfModules.tensorObj
+          (O := (Stacks.AlgebraicGeometry.Scheme.zariskiRingedSite ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj U)).toRingedTopos.O.obj)
+            ((SheafOfModules.pushforward.{u} (Stacks.AlgebraicGeometry.Space.selfOpensStructureMap B S hS U)).obj P).val
+            ((SheafOfModules.pushforward.{u} (Stacks.AlgebraicGeometry.Space.selfOpensStructureMap B S hS U)).obj Q).val)) V
+          (x ⊗ₜ[((Stacks.AlgebraicGeometry.Scheme.zariskiRingedSite ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj U)).toRingedTopos.O.obj ⋙
           forget₂ CommRingCat RingCat).obj V]
             y)) =
-      (PresheafOfModules.tensorSheafUnit (Osharp := (structureSheaf B S hS (yoneda.obj U)
-          (AlgebraicGeometry.isAlgebraicSpace_yoneda B S hS U))) P Q).app
-        ((selfOpensFunctor B S hS U).op.obj V)
-        ((x : P.val.obj ((selfOpensFunctor B S hS U).op.obj V)) ⊗ₜ
-          (y : Q.val.obj ((selfOpensFunctor B S hS U).op.obj V))) := by
-  apply comp_comp_comp_val_app_eq
+      (Stacks.PresheafOfModules.tensorSheafUnit (Osharp := (Stacks.AlgebraicGeometry.Space.structureSheaf B S hS (yoneda.obj U)
+          (Stacks.AlgebraicGeometry.isAlgebraicSpace_yoneda B S hS U))) P Q).app
+        ((Stacks.AlgebraicGeometry.Space.selfOpensFunctor B S hS U).op.obj V)
+        ((x : P.val.obj ((Stacks.AlgebraicGeometry.Space.selfOpensFunctor B S hS U).op.obj V)) ⊗ₜ
+          (y : Q.val.obj ((Stacks.AlgebraicGeometry.Space.selfOpensFunctor B S hS U).op.obj V))) := by
+  apply Stacks.AlgebraicGeometry.Space.comp_comp_comp_val_app_eq
   case h₁ =>
     exact Stacks.SheafOfModules.sheafTensor_uncurry_map_val_app_unit_tmul_forget₂
-      (X := ((BigFppfOver.toScheme B S hS).obj U).zariskiRingedSite.toRingedTopos)
-      (selfOpensPushforwardIso B S hS U P).inv (selfOpensPushforwardIso B S hS U Q).inv V x y
+      (X := (Stacks.AlgebraicGeometry.Scheme.zariskiRingedSite ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj U)).toRingedTopos)
+      (Stacks.AlgebraicGeometry.Space.selfOpensPushforwardIso B S hS U P).inv (Stacks.AlgebraicGeometry.Space.selfOpensPushforwardIso B S hS U Q).inv V x y
   case h₂ =>
-    exact _root_.AlgebraicGeometry.SmallEtale.restrictModuleTensorIso_inv_val_app_unit_tmul
-      (associatedBigEtaleSite B) ((BigFppfOver.toScheme B S hS).obj U) U.left.property
-      ((representedSmallEtaleModuleEquivalence B S hS U).inverse.obj P)
-      ((representedSmallEtaleModuleEquivalence B S hS U).inverse.obj Q)
-      hP' hQ' V ((selfOpensPushforwardIso B S hS U P).inv.val.app V x)
-      ((selfOpensPushforwardIso B S hS U Q).inv.val.app V y)
+    exact Stacks.AlgebraicGeometry.SmallEtale.restrictModuleTensorIso_inv_val_app_unit_tmul
+      (Stacks.AlgebraicGeometry.associatedBigEtaleSite B) ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj U) U.left.property
+      ((Stacks.AlgebraicGeometry.Space.representedSmallEtaleModuleEquivalence B S hS U).inverse.obj P)
+      ((Stacks.AlgebraicGeometry.Space.representedSmallEtaleModuleEquivalence B S hS U).inverse.obj Q)
+      hP' hQ' V ((Stacks.AlgebraicGeometry.Space.selfOpensPushforwardIso B S hS U P).inv.val.app V x)
+      ((Stacks.AlgebraicGeometry.Space.selfOpensPushforwardIso B S hS U Q).inv.val.app V y)
   case h₃ => exact ht _ _ _
   case h₄ => rfl
 
@@ -420,50 +420,50 @@ theorem zariskiReadingTensor_comp_val_app_unit_tmul
 `AlgebraicGeometry.Space.zariskiReadingTensor_comp_val_app_unit_tmul`, whose middle factor is the
 Zariski restriction of the lax comparison
 `AlgebraicGeometry.Space.representedSmallEtaleModuleInverseTensorHom`. -/
-theorem exists_zariskiReadingTensorHom
-    (P Q : Modules.{u, u} B S hS (yoneda.obj U)
-      (AlgebraicGeometry.isAlgebraicSpace_yoneda B S hS U))
-    (hP : P.IsQuasicoherentOnSite) (hQ : Q.IsQuasicoherentOnSite) :
+theorem _root_.Stacks.AlgebraicGeometry.Space.exists_zariskiReadingTensorHom
+    (P Q : Stacks.AlgebraicGeometry.Space.Modules.{u, u} B S hS (yoneda.obj U)
+      (Stacks.AlgebraicGeometry.isAlgebraicSpace_yoneda B S hS U))
+    (hP : (Stacks.SheafOfModules.IsQuasicoherentOnSite P)) (hQ : (Stacks.SheafOfModules.IsQuasicoherentOnSite Q)) :
     ∃ c : ((Stacks.SheafOfModules.Tensor.sheafTensor.{u, u, u, u, u}
-      ((BigFppfOver.toScheme B S hS).obj U).zariskiRingedSite.toRingedTopos.O).obj
-      ((SheafOfModules.pushforward.{u} (selfOpensStructureMap B S hS U)).obj P)).obj
-      ((SheafOfModules.pushforward.{u} (selfOpensStructureMap B S hS U)).obj Q) ⟶
-      (SheafOfModules.pushforward.{u} (selfOpensStructureMap B S hS U)).obj
+      (Stacks.AlgebraicGeometry.Scheme.zariskiRingedSite ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj U)).toRingedTopos.O).obj
+      ((SheafOfModules.pushforward.{u} (Stacks.AlgebraicGeometry.Space.selfOpensStructureMap B S hS U)).obj P)).obj
+      ((SheafOfModules.pushforward.{u} (Stacks.AlgebraicGeometry.Space.selfOpensStructureMap B S hS U)).obj Q) ⟶
+      (SheafOfModules.pushforward.{u} (Stacks.AlgebraicGeometry.Space.selfOpensStructureMap B S hS U)).obj
       (((Stacks.SheafOfModules.Tensor.sheafTensor.{u + 1, u, u, u, u}
-      (structureSheaf B S hS (yoneda.obj U)
-      (AlgebraicGeometry.isAlgebraicSpace_yoneda B S hS U))).obj P).obj Q), IsIso c ∧
-      ∀ (V : (((BigFppfOver.toScheme B S hS).obj U).zariskiRingedSite).Cᵒᵖ)
-        (x : ((SheafOfModules.pushforward.{u} (selfOpensStructureMap B S hS U)).obj P).val.obj V)
-        (y : ((SheafOfModules.pushforward.{u} (selfOpensStructureMap B S hS U)).obj Q).val.obj V),
+      (Stacks.AlgebraicGeometry.Space.structureSheaf B S hS (yoneda.obj U)
+      (Stacks.AlgebraicGeometry.isAlgebraicSpace_yoneda B S hS U))).obj P).obj Q), IsIso c ∧
+      ∀ (V : ((Stacks.AlgebraicGeometry.Scheme.zariskiRingedSite ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj U))).Cᵒᵖ)
+        (x : ((SheafOfModules.pushforward.{u} (Stacks.AlgebraicGeometry.Space.selfOpensStructureMap B S hS U)).obj P).val.obj V)
+        (y : ((SheafOfModules.pushforward.{u} (Stacks.AlgebraicGeometry.Space.selfOpensStructureMap B S hS U)).obj Q).val.obj V),
         c.val.app V
             (_root_.PresheafOfModules.Hom.app
                 ((Stacks.SheafOfModules.Tensor.sheafificationForgetAdjunction
-                ((BigFppfOver.toScheme B S hS).obj U).zariskiRingedSite.toRingedTopos.O).unit.app
-              (PresheafOfModules.tensorObj
-              (O := ((BigFppfOver.toScheme B S hS).obj U).zariskiRingedSite.toRingedTopos.O.obj)
-              ((SheafOfModules.pushforward.{u} (selfOpensStructureMap B S hS U)).obj P).val
-              ((SheafOfModules.pushforward.{u} (selfOpensStructureMap B S hS U)).obj Q).val)) V
-              (x ⊗ₜ[(((BigFppfOver.toScheme B S hS).obj U).zariskiRingedSite.toRingedTopos.O.obj ⋙
+                (Stacks.AlgebraicGeometry.Scheme.zariskiRingedSite ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj U)).toRingedTopos.O).unit.app
+              (Stacks.PresheafOfModules.tensorObj
+              (O := (Stacks.AlgebraicGeometry.Scheme.zariskiRingedSite ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj U)).toRingedTopos.O.obj)
+              ((SheafOfModules.pushforward.{u} (Stacks.AlgebraicGeometry.Space.selfOpensStructureMap B S hS U)).obj P).val
+              ((SheafOfModules.pushforward.{u} (Stacks.AlgebraicGeometry.Space.selfOpensStructureMap B S hS U)).obj Q).val)) V
+              (x ⊗ₜ[((Stacks.AlgebraicGeometry.Scheme.zariskiRingedSite ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj U)).toRingedTopos.O.obj ⋙
               forget₂ CommRingCat RingCat).obj V] y)) =
-          (PresheafOfModules.tensorSheafUnit (Osharp := (structureSheaf B S hS (yoneda.obj U)
-          (AlgebraicGeometry.isAlgebraicSpace_yoneda B S hS U))) P Q).app
-            ((selfOpensFunctor B S hS U).op.obj V)
-            ((x : P.val.obj ((selfOpensFunctor B S hS U).op.obj V)) ⊗ₜ
-              (y : Q.val.obj ((selfOpensFunctor B S hS U).op.obj V))) := by
-  refine ⟨_, ?_, fun V x y => zariskiReadingTensor_comp_val_app_unit_tmul B S hS U P Q
-    (isQuasicoherentOnSite_representedSmallEtaleModuleEquivalence_inverse_obj B S hS U P hP)
-    (isQuasicoherentOnSite_representedSmallEtaleModuleEquivalence_inverse_obj B S hS U Q hQ)
-    (representedSmallEtaleModuleInverseTensorHom B S hS U P Q)
-    (representedSmallEtaleModuleInverseTensorHom_val_app_unit_tmul B S hS U P Q) V x y⟩
-  have hm : IsIso (representedSmallEtaleModuleInverseTensorHom B S hS U P Q) :=
+          (Stacks.PresheafOfModules.tensorSheafUnit (Osharp := (Stacks.AlgebraicGeometry.Space.structureSheaf B S hS (yoneda.obj U)
+          (Stacks.AlgebraicGeometry.isAlgebraicSpace_yoneda B S hS U))) P Q).app
+            ((Stacks.AlgebraicGeometry.Space.selfOpensFunctor B S hS U).op.obj V)
+            ((x : P.val.obj ((Stacks.AlgebraicGeometry.Space.selfOpensFunctor B S hS U).op.obj V)) ⊗ₜ
+              (y : Q.val.obj ((Stacks.AlgebraicGeometry.Space.selfOpensFunctor B S hS U).op.obj V))) := by
+  refine ⟨_, ?_, fun V x y => Stacks.AlgebraicGeometry.Space.zariskiReadingTensor_comp_val_app_unit_tmul B S hS U P Q
+    (Stacks.AlgebraicGeometry.Space.isQuasicoherentOnSite_representedSmallEtaleModuleEquivalence_inverse_obj B S hS U P hP)
+    (Stacks.AlgebraicGeometry.Space.isQuasicoherentOnSite_representedSmallEtaleModuleEquivalence_inverse_obj B S hS U Q hQ)
+    (Stacks.AlgebraicGeometry.Space.representedSmallEtaleModuleInverseTensorHom B S hS U P Q)
+    (Stacks.AlgebraicGeometry.Space.representedSmallEtaleModuleInverseTensorHom_val_app_unit_tmul B S hS U P Q) V x y⟩
+  have hm : IsIso (Stacks.AlgebraicGeometry.Space.representedSmallEtaleModuleInverseTensorHom B S hS U P Q) :=
     Stacks.SheafOfModules.isIso_tensorCounitComposite_reindex
-      (SmallEtale.topology B S hS (yoneda.obj U)) (representedSmallEtaleEquivalence B S hS U)
-      (representedSchemeCommRingStructureSheaf B S hS U) P Q
+      (Stacks.AlgebraicGeometry.Space.SmallEtale.topology B S hS (yoneda.obj U)) (Stacks.AlgebraicGeometry.Space.representedSmallEtaleEquivalence B S hS U)
+      (Stacks.AlgebraicGeometry.Space.representedSchemeCommRingStructureSheaf B S hS U) P Q
   exact IsIso.comp_isIso' (Iso.isIso_hom _) (IsIso.comp_isIso' (Iso.isIso_inv _)
-    (IsIso.comp_isIso' (((_root_.AlgebraicGeometry.SmallEtale.restrictModule
-    (associatedBigEtaleSite B)
-        ((BigFppfOver.toScheme B S hS).obj U) U.left.property).mapIso
-        (@asIso _ _ _ _ (representedSmallEtaleModuleInverseTensorHom B S hS U P Q) hm)).isIso_hom)
+    (IsIso.comp_isIso' (((Stacks.AlgebraicGeometry.SmallEtale.restrictModule
+    (Stacks.AlgebraicGeometry.associatedBigEtaleSite B)
+        ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj U) U.left.property).mapIso
+        (@asIso _ _ _ _ (Stacks.AlgebraicGeometry.Space.representedSmallEtaleModuleInverseTensorHom B S hS U P Q) hm)).isIso_hom)
       (Iso.isIso_hom _)))
 
 /-- **The comparison of the Zariski reading with tensor products**: for quasi-coherent
@@ -472,56 +472,56 @@ isomorphism `𝓟|_T ⊗ 𝓠|_T ⟶ (𝓟 ⊗ 𝓠)|_T` on the Zariski site of 
 `x ⊗ y` to `x ⊗ y`, where `(-)|_T` is the direct image along
 `AlgebraicGeometry.Space.selfOpensFunctor`. It is determined by its values on pure tensors
 (`AlgebraicGeometry.Space.zariskiReadingTensorHom_val_app_unit_tmul`), which generate. -/
-def zariskiReadingTensorHom
-    (P Q : Modules.{u, u} B S hS (yoneda.obj U)
-      (AlgebraicGeometry.isAlgebraicSpace_yoneda B S hS U))
-    (hP : P.IsQuasicoherentOnSite) (hQ : Q.IsQuasicoherentOnSite) :
+def _root_.Stacks.AlgebraicGeometry.Space.zariskiReadingTensorHom
+    (P Q : Stacks.AlgebraicGeometry.Space.Modules.{u, u} B S hS (yoneda.obj U)
+      (Stacks.AlgebraicGeometry.isAlgebraicSpace_yoneda B S hS U))
+    (hP : (Stacks.SheafOfModules.IsQuasicoherentOnSite P)) (hQ : (Stacks.SheafOfModules.IsQuasicoherentOnSite Q)) :
     ((Stacks.SheafOfModules.Tensor.sheafTensor.{u, u, u, u, u}
-    ((BigFppfOver.toScheme B S hS).obj U).zariskiRingedSite.toRingedTopos.O).obj
-    ((SheafOfModules.pushforward.{u} (selfOpensStructureMap B S hS U)).obj P)).obj
-    ((SheafOfModules.pushforward.{u} (selfOpensStructureMap B S hS U)).obj Q) ⟶
-    (SheafOfModules.pushforward.{u} (selfOpensStructureMap B S hS U)).obj
+    (Stacks.AlgebraicGeometry.Scheme.zariskiRingedSite ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj U)).toRingedTopos.O).obj
+    ((SheafOfModules.pushforward.{u} (Stacks.AlgebraicGeometry.Space.selfOpensStructureMap B S hS U)).obj P)).obj
+    ((SheafOfModules.pushforward.{u} (Stacks.AlgebraicGeometry.Space.selfOpensStructureMap B S hS U)).obj Q) ⟶
+    (SheafOfModules.pushforward.{u} (Stacks.AlgebraicGeometry.Space.selfOpensStructureMap B S hS U)).obj
     (((Stacks.SheafOfModules.Tensor.sheafTensor.{u + 1, u, u, u, u}
-    (structureSheaf B S hS (yoneda.obj U)
-    (AlgebraicGeometry.isAlgebraicSpace_yoneda B S hS U))).obj P).obj Q) :=
-  (exists_zariskiReadingTensorHom B S hS U P Q hP hQ).choose
+    (Stacks.AlgebraicGeometry.Space.structureSheaf B S hS (yoneda.obj U)
+    (Stacks.AlgebraicGeometry.isAlgebraicSpace_yoneda B S hS U))).obj P).obj Q) :=
+  (Stacks.AlgebraicGeometry.Space.exists_zariskiReadingTensorHom B S hS U P Q hP hQ).choose
 
 /-- The comparison of the Zariski reading with tensor products is an isomorphism. -/
-theorem isIso_zariskiReadingTensorHom
-    (P Q : Modules.{u, u} B S hS (yoneda.obj U)
-      (AlgebraicGeometry.isAlgebraicSpace_yoneda B S hS U))
-    (hP : P.IsQuasicoherentOnSite) (hQ : Q.IsQuasicoherentOnSite) :
-    IsIso (zariskiReadingTensorHom B S hS U P Q hP hQ) :=
-  (exists_zariskiReadingTensorHom B S hS U P Q hP hQ).choose_spec.1
+theorem _root_.Stacks.AlgebraicGeometry.Space.isIso_zariskiReadingTensorHom
+    (P Q : Stacks.AlgebraicGeometry.Space.Modules.{u, u} B S hS (yoneda.obj U)
+      (Stacks.AlgebraicGeometry.isAlgebraicSpace_yoneda B S hS U))
+    (hP : (Stacks.SheafOfModules.IsQuasicoherentOnSite P)) (hQ : (Stacks.SheafOfModules.IsQuasicoherentOnSite Q)) :
+    IsIso (Stacks.AlgebraicGeometry.Space.zariskiReadingTensorHom B S hS U P Q hP hQ) :=
+  (Stacks.AlgebraicGeometry.Space.exists_zariskiReadingTensorHom B S hS U P Q hP hQ).choose_spec.1
 
-attribute [local instance] AlgebraicGeometry.Space.isIso_zariskiReadingTensorHom
+attribute [local instance] Stacks.AlgebraicGeometry.Space.isIso_zariskiReadingTensorHom
 
 /-- **The comparison of the Zariski reading with tensor products on pure tensors**: it sends
 `x ⊗ y` to `x ⊗ y`, a local section over the Zariski open `V` being a local section over the
 corresponding étale chart. -/
-theorem zariskiReadingTensorHom_val_app_unit_tmul
-    (P Q : Modules.{u, u} B S hS (yoneda.obj U)
-      (AlgebraicGeometry.isAlgebraicSpace_yoneda B S hS U))
-    (hP : P.IsQuasicoherentOnSite) (hQ : Q.IsQuasicoherentOnSite)
-    (V : (((BigFppfOver.toScheme B S hS).obj U).zariskiRingedSite).Cᵒᵖ)
-    (x : ((SheafOfModules.pushforward.{u} (selfOpensStructureMap B S hS U)).obj P).val.obj V)
-    (y : ((SheafOfModules.pushforward.{u} (selfOpensStructureMap B S hS U)).obj Q).val.obj V) :
-    (zariskiReadingTensorHom B S hS U P Q hP hQ).val.app V
+theorem _root_.Stacks.AlgebraicGeometry.Space.zariskiReadingTensorHom_val_app_unit_tmul
+    (P Q : Stacks.AlgebraicGeometry.Space.Modules.{u, u} B S hS (yoneda.obj U)
+      (Stacks.AlgebraicGeometry.isAlgebraicSpace_yoneda B S hS U))
+    (hP : (Stacks.SheafOfModules.IsQuasicoherentOnSite P)) (hQ : (Stacks.SheafOfModules.IsQuasicoherentOnSite Q))
+    (V : ((Stacks.AlgebraicGeometry.Scheme.zariskiRingedSite ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj U))).Cᵒᵖ)
+    (x : ((SheafOfModules.pushforward.{u} (Stacks.AlgebraicGeometry.Space.selfOpensStructureMap B S hS U)).obj P).val.obj V)
+    (y : ((SheafOfModules.pushforward.{u} (Stacks.AlgebraicGeometry.Space.selfOpensStructureMap B S hS U)).obj Q).val.obj V) :
+    (Stacks.AlgebraicGeometry.Space.zariskiReadingTensorHom B S hS U P Q hP hQ).val.app V
         (_root_.PresheafOfModules.Hom.app
             ((Stacks.SheafOfModules.Tensor.sheafificationForgetAdjunction
-            ((BigFppfOver.toScheme B S hS).obj U).zariskiRingedSite.toRingedTopos.O).unit.app
-          (PresheafOfModules.tensorObj
-          (O := ((BigFppfOver.toScheme B S hS).obj U).zariskiRingedSite.toRingedTopos.O.obj)
-          ((SheafOfModules.pushforward.{u} (selfOpensStructureMap B S hS U)).obj P).val
-          ((SheafOfModules.pushforward.{u} (selfOpensStructureMap B S hS U)).obj Q).val)) V
-          (x ⊗ₜ[(((BigFppfOver.toScheme B S hS).obj U).zariskiRingedSite.toRingedTopos.O.obj ⋙
+            (Stacks.AlgebraicGeometry.Scheme.zariskiRingedSite ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj U)).toRingedTopos.O).unit.app
+          (Stacks.PresheafOfModules.tensorObj
+          (O := (Stacks.AlgebraicGeometry.Scheme.zariskiRingedSite ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj U)).toRingedTopos.O.obj)
+          ((SheafOfModules.pushforward.{u} (Stacks.AlgebraicGeometry.Space.selfOpensStructureMap B S hS U)).obj P).val
+          ((SheafOfModules.pushforward.{u} (Stacks.AlgebraicGeometry.Space.selfOpensStructureMap B S hS U)).obj Q).val)) V
+          (x ⊗ₜ[((Stacks.AlgebraicGeometry.Scheme.zariskiRingedSite ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj U)).toRingedTopos.O.obj ⋙
           forget₂ CommRingCat RingCat).obj V] y)) =
-      (PresheafOfModules.tensorSheafUnit (Osharp := (structureSheaf B S hS (yoneda.obj U)
-      (AlgebraicGeometry.isAlgebraicSpace_yoneda B S hS U))) P Q).app
-        ((selfOpensFunctor B S hS U).op.obj V)
-        ((x : P.val.obj ((selfOpensFunctor B S hS U).op.obj V)) ⊗ₜ
-          (y : Q.val.obj ((selfOpensFunctor B S hS U).op.obj V))) :=
-  (exists_zariskiReadingTensorHom B S hS U P Q hP hQ).choose_spec.2 V x y
+      (Stacks.PresheafOfModules.tensorSheafUnit (Osharp := (Stacks.AlgebraicGeometry.Space.structureSheaf B S hS (yoneda.obj U)
+      (Stacks.AlgebraicGeometry.isAlgebraicSpace_yoneda B S hS U))) P Q).app
+        ((Stacks.AlgebraicGeometry.Space.selfOpensFunctor B S hS U).op.obj V)
+        ((x : P.val.obj ((Stacks.AlgebraicGeometry.Space.selfOpensFunctor B S hS U).op.obj V)) ⊗ₜ
+          (y : Q.val.obj ((Stacks.AlgebraicGeometry.Space.selfOpensFunctor B S hS U).op.obj V))) :=
+  (Stacks.AlgebraicGeometry.Space.exists_zariskiReadingTensorHom B S hS U P Q hP hQ).choose_spec.2 V x y
 
 end AlgebraicGeometry.Space
 

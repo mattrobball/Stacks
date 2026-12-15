@@ -130,21 +130,23 @@ of this file leaks into instance search of any module that imports it.
 * [Stacks Project, Tag 03LU](https://stacks.math.columbia.edu/tag/03LU)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.modulePushforward_additive
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsLocallyBijective
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] isContinuous_smallBaseChange
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {Z X : AlgebraicSpaces B S hS}
 
 /-! ### The underlying sheaf of sets of a direct image of modules -/
@@ -158,7 +160,7 @@ sets on the other. -/
 theorem epi_iff_epi_moduleSheafFunctor_map (W : AlgebraicSpaces B S hS)
     {M N : Modules.{u, u} B S hS W.obj W.property} (alpha : M ⟶ N) :
     Epi alpha ↔
-      Epi ((Sheaf.moduleSheafFunctor (structureRingSheaf B S hS W)).map alpha) := by
+      Epi ((CategoryTheory.Sheaf.moduleSheafFunctor (structureRingSheaf B S hS W)).map alpha) := by
   rw [← Sheaf.isLocallySurjective_iff_epi,
     Stacks.SheafOfModules.EpiMono.epi_iff_isLocallySurjective alpha,
     Presheaf.isLocallySurjective_iff_whisker_forget]
@@ -185,7 +187,7 @@ theorem preservesEpimorphisms_sheafPushforward_smallBaseChange_of_isAlmostCocont
     have h2 : Sheaf.IsLocallySurjective
         (((smallBaseChange B S hS f hf).sheafPushforwardContinuous (Type u)
           (SmallEtale.topology B S hS X.obj) (SmallEtale.topology B S hS Z.obj)).map alpha) :=
-      Sheaf.isLocallySurjective_sheafPushforwardContinuous_map_of_isAlmostCocontinuous
+      CategoryTheory.Sheaf.isLocallySurjective_sheafPushforwardContinuous_map_of_isAlmostCocontinuous
         (A := Type u) _ _ _ ha h1
     infer_instance
 
@@ -229,7 +231,7 @@ theorem preservesEpimorphisms_modulePushforward_of_isAlmostCocontinuous (f : Z �
   preserves {M N} alpha halpha := by
     have hdi := preservesEpimorphisms_smallEtaleDirectImage_of_isAlmostCocontinuous
       B S hS f hf ha
-    have : Epi ((Sheaf.moduleSheafFunctor (structureRingSheaf B S hS Z)).map alpha) :=
+    have : Epi ((CategoryTheory.Sheaf.moduleSheafFunctor (structureRingSheaf B S hS Z)).map alpha) :=
       (epi_iff_epi_moduleSheafFunctor_map B S hS Z alpha).1 halpha
     refine (epi_iff_epi_moduleSheafFunctor_map B S hS X
       ((modulePushforward B S hS f).map alpha)).2 ?_
@@ -309,3 +311,4 @@ theorem exactFunctor_modulePushforward_of_isClosedImmersion_viaAlmostCocontinuit
 end AlgebraicGeometry.Space
 
 end
+end Stacks

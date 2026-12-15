@@ -13,6 +13,7 @@ characterized by the transports of lifts (`transModAt_mk`), it is the identity a
 identity arrow, and it commutes with `modMap`.
 -/
 
+namespace Stacks
 @[expose] public section
 
 open CategoryTheory
@@ -277,3 +278,4 @@ end MapComp
 end AlgebraicGeometry.Stack.GroupoidLift
 
 end
+end Stacks

@@ -52,15 +52,17 @@ it leaves the universe unifier nothing to solve. That is what distinguishes it f
 * [Stacks Project, Tag 04BH](https://stacks.math.columbia.edu/tag/04BH)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u v
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
-variable (B : AlgebraicGeometry.BigEtaleSite.{u}) (X : Scheme.{u}) (hX : B.Contains X)
+variable (B : AlgebraicGeometry.BigEtaleSite.{u}) (X : AlgebraicGeometry.Scheme.{u}) (hX : B.Contains X)
 
 /-- The small étale site of a scheme of a big étale site has equalizers: it has a terminal object
 and fibre products, hence binary products, and equalizers are built from those. -/
@@ -120,3 +122,4 @@ public instance moduleExtensionByZero_preservesFiniteLimits :
 end AlgebraicGeometry
 
 end
+end Stacks

@@ -35,14 +35,16 @@ two-field morphisms of ringed topoi.
 * [Stacks Project, Tag 07A5](https://stacks.math.columbia.edu/tag/07A5)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 open Stacks.Cohomology.DerivedPullbackPushforwardAdjunction
 
 universe u
 
 namespace AlgebraicGeometry.RingedSite
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] HasDerivedCategory.standard
 attribute [local instance] AlgebraicGeometry.RingedSite.hasSheafCompose_forget₂_ringCat
@@ -143,3 +145,4 @@ def Hom.derivedPushforwardToposIso :
 end AlgebraicGeometry.RingedSite
 
 end
+end Stacks

@@ -56,11 +56,13 @@ is the generality in which the 2-category is a bicategory at all.
 * [Stacks Project, Tag 003O](https://stacks.math.columbia.edu/tag/003O)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Functor CategoryTheory.Limits
+open _root_.CategoryTheory CategoryTheory.Functor CategoryTheory.Limits
 
 namespace CategoryTheory.Bicategory
+open scoped _root_.CategoryTheory.Bicategory
 
 universe w v u
 
@@ -291,3 +293,4 @@ def squareIsTerminal [Z.p.Faithful]
 end CategoryTheory.Bicategory
 
 end
+end Stacks

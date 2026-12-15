@@ -68,7 +68,7 @@ normalized one, which is all the uniqueness statements
 
 @[expose] public noncomputable section
 
-open CategoryTheory Opposite StacksDraft.DerivedHom
+open CategoryTheory Opposite _root_.Stacks.StacksDraft.DerivedHom
 
 attribute [local instance] HasDerivedCategory.standard
 
@@ -85,12 +85,12 @@ of contravariant functors on `D(A)`.
 This is `Dualizing.dualizingDerivedHomShiftIso`, which is proved for the universe-polymorphic
 adjunction, conjugated by `Dualizing.derivedHomIntoFunctorNatIso` to bring it to the
 same-universe adjunction that `Dualizing.derivedHomIntoFunctor` is built from. -/
-def derivedHomIntoFunctorShift (ω : DerivedCategory (ModuleCat.{u} A)) (k : ℤ) :
-    derivedHomIntoFunctor (ω⟦k⟧) ≅
-      derivedHomIntoFunctor ω ⋙
+def _root_.Stacks.Dualizing.derivedHomIntoFunctorShift (ω : DerivedCategory (ModuleCat.{u} A)) (k : ℤ) :
+    Stacks.Dualizing.derivedHomIntoFunctor (ω⟦k⟧) ≅
+      Stacks.Dualizing.derivedHomIntoFunctor ω ⋙
         CategoryTheory.shiftFunctor (DerivedCategory (ModuleCat.{u} A)) k :=
-  derivedHomIntoFunctorNatIso _ ≪≫ dualizingDerivedHomShiftIso.{u, u} A ω k ≪≫
-    Functor.isoWhiskerRight (derivedHomIntoFunctorNatIso ω).symm _
+  Stacks.Dualizing.derivedHomIntoFunctorNatIso _ ≪≫ Stacks.Dualizing.dualizingDerivedHomShiftIso.{u, u} A ω k ≪≫
+    Functor.isoWhiskerRight (Stacks.Dualizing.derivedHomIntoFunctorNatIso ω).symm _
 
 end Dualizing
 

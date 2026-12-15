@@ -44,15 +44,17 @@ category of families of curves.
 * [Stacks Project, Tag 02ZW](https://stacks.math.columbia.edu/tag/02ZW)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u v₁ v₂ v₃ w₁ w₂ w₃
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **A fully faithful 1-morphism reflects representability by algebraic spaces.** If
 `b : 𝒴 ⟶ 𝒵` is a 1-morphism of categories over the big fppf site of `S` whose underlying functor
@@ -74,7 +76,7 @@ theorem isRepresentableByAlgebraicSpaces_of_comp_fullyFaithful
     IsRepresentableByAlgebraicSpaces B S hS f := by
   intro U 𝒰 p𝒰 y hy
   obtain ⟨F, hF, ⟨e⟩⟩ := h U (y ⋙ b.toFunctor) (by rw [Functor.assoc, b.w]; exact hy)
-  exact ⟨F, hF, ⟨(TwoFibreProductOver.mapBaseFstEquivalenceOver
+  exact ⟨F, hF, ⟨(CategoryTheory.TwoFibreProductOver.mapBaseFstEquivalenceOver
     (G := y) (F := f.toFunctor) b.w).trans e⟩⟩
 
 /-- **Condition (3) of Stacks 045G passes to the source of a fully faithful 1-morphism.** If
@@ -83,8 +85,8 @@ algebraic spaces, and `j : 𝒳 ⟶ 𝒴` is fully faithful, then every 1-morphi
 category represented by a scheme is representable by algebraic spaces: compose it with `j` and
 apply `AlgebraicGeometry.Stack.isRepresentableByAlgebraicSpaces_of_comp_fullyFaithful`. -/
 theorem isRepresentableFromSchemes_of_fullyFaithful
-    {𝒳 : CatFiberedInGroupoids.{u, v₁, u + 1, w₁} (BigFppfOver B S hS)}
-    {𝒴 : CatFiberedInGroupoids.{u, v₂, u + 1, w₂} (BigFppfOver B S hS)}
+    {𝒳 : CategoryTheory.CatFiberedInGroupoids.{u, v₁, u + 1, w₁} (BigFppfOver B S hS)}
+    {𝒴 : CategoryTheory.CatFiberedInGroupoids.{u, v₂, u + 1, w₂} (BigFppfOver B S hS)}
     (j : 𝒳.val ⥤ᵇ 𝒴.val) [j.toFunctor.Full] [j.toFunctor.Faithful]
     (h : IsRepresentableFromSchemes B S hS 𝒴) :
     IsRepresentableFromSchemes B S hS 𝒳 := fun U x =>
@@ -100,8 +102,8 @@ equivalence of conditions (1), (2) and (3) of Stacks 045G. In particular the dia
 strictly full subcategory of a category fibred in groupoids is representable as soon as the
 diagonal of the ambient category is. -/
 theorem hasRepresentableDiagonal_of_fullyFaithful
-    {𝒳 : CatFiberedInGroupoids.{u, v₁, u + 1, w₁} (BigFppfOver B S hS)}
-    {𝒴 : CatFiberedInGroupoids.{u, v₂, u + 1, w₂} (BigFppfOver B S hS)}
+    {𝒳 : CategoryTheory.CatFiberedInGroupoids.{u, v₁, u + 1, w₁} (BigFppfOver B S hS)}
+    {𝒴 : CategoryTheory.CatFiberedInGroupoids.{u, v₂, u + 1, w₂} (BigFppfOver B S hS)}
     (j : 𝒳.val ⥤ᵇ 𝒴.val) [j.toFunctor.Full] [j.toFunctor.Faithful]
     (h : HasRepresentableDiagonal B S hS 𝒴) :
     HasRepresentableDiagonal B S hS 𝒳 :=
@@ -114,3 +116,4 @@ theorem hasRepresentableDiagonal_of_fullyFaithful
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

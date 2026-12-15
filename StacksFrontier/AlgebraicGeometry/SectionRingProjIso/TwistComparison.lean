@@ -34,7 +34,7 @@ pulled back an isomorphism.
 @[expose] public noncomputable section
 
 open AlgebraicGeometry CategoryTheory
-open AlgebraicGeometry.ProjectiveSpectrum.Proj (twistingSheaf)
+open _root_.Stacks.AlgebraicGeometry.ProjectiveSpectrum.Proj (twistingSheaf)
 open Stacks.Ample (IsInvertibleModule tensorPowModule)
 open Stacks.AmpleFiniteAvoidance (grading)
 
@@ -63,7 +63,7 @@ isomorphic to `𝓛^{⊗ m}`. -/
 def twistIsoTensorPow (hL : Stacks.Ample.IsAmple X L) {R : CommRingCat.{u}} (f : X ⟶ Spec R)
     [IsProper f] (m : ℤ) :
     (Scheme.Modules.pullback (projIsoOfIsProper L hL f).hom).obj
-        (twistingSheaf (grading L) m) ≅
+        (twistingSheaf (AmpleFiniteAvoidance.grading L) m) ≅
       tensorPowModule X L m :=
   Stacks.SectionRingVeroneseChart.twistComparisonIso L hL m
 

@@ -55,7 +55,7 @@ This is the computation behind Section 43.23 of the source (Tag 0B0H): for the g
 @[expose] public noncomputable section
 
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits TopologicalSpace
-open Stacks.Chow AlgebraicGeometry.TorFormula
+open Stacks.Chow _root_.Stacks.AlgebraicGeometry.TorFormula
 
 universe u
 
@@ -77,12 +77,12 @@ theorem inv_toImage_comp (s : X ⟶ P) [IsClosedImmersion s] :
 closed immersion such that `s ≫ p` is flat. For every ideal sheaf `I` on `T` the closed
 subschemes `p⁻¹(V(I))` and `s(X)` of `P` are Tor independent. -/
 theorem torIndependent_comap_ker (p : P ⟶ T) [Flat p] [Flat (s ≫ p)] (I : T.IdealSheafData) :
-    TorIndependent (I.comap p).subschemeι s.ker.subschemeι := by
+    AlgebraicGeometry.TorIndependent (I.comap p).subschemeι s.ker.subschemeι := by
   have : Flat (s.ker.subschemeι ≫ p) := by
     rw [← inv_toImage_comp s, Category.assoc]
     infer_instance
-  simpa only [Scheme.IdealSheafData.comapIso_hom_fst] using TorIndependent.iso_left
-    (I.comapIso p) (torIndependent_pullback_fst_of_flat I.subschemeι p s.ker.subschemeι)
+  simpa only [Scheme.IdealSheafData.comapIso_hom_fst] using AlgebraicGeometry.TorIndependent.iso_left
+    (I.comapIso p) (AlgebraicGeometry.torIndependent_pullback_fst_of_flat I.subschemeι p s.ker.subschemeι)
 
 omit [IsClosedImmersion s] in
 /-- The inverse image `p⁻¹(V(I))` pulled back along the closed immersion `s` is
@@ -113,7 +113,7 @@ theorem exists_iso_comap_sup_ker (p : P ⟶ T) (I : T.IdealSheafData) :
     hpb₁.of_iso (Iso.refl _) (asIso s.toImage) (Iso.refl _) (Iso.refl _) (by simp) (by simp)
       (by simp only [Iso.refl_hom, Category.comp_id, asIso_hom]
           exact (Scheme.Hom.toImage_imageι s).symm) (by simp)
-  have hpb₃ := (Scheme.IdealSheafData.isPullback_subscheme_sup P W J).flip
+  have hpb₃ := (AlgebraicGeometry.Scheme.IdealSheafData.isPullback_subscheme_sup P W J).flip
   refine ⟨hpb₂.isoIsPullback _ _ hpb₃, ?_⟩
   rw [← Scheme.IdealSheafData.inclusion_subschemeι (le_sup_right : J ≤ W ⊔ J),
     IsPullback.isoIsPullback_hom_fst_assoc, Category.assoc]
@@ -122,14 +122,14 @@ theorem exists_iso_comap_sup_ker (p : P ⟶ T) (I : T.IdealSheafData) :
 /-- The underlying space of a closed immersion has the same dimension as its range. -/
 private theorem topologicalKrullDim_range_eq (s : X ⟶ P) [IsClosedImmersion s] :
     topologicalKrullDim (Set.range s.base) = topologicalKrullDim X := by
-  rw [← Set.image_univ, topologicalKrullDim_image_eq_of_isEmbedding s.isClosedEmbedding.isEmbedding]
+  rw [← Set.image_univ, AlgebraicGeometry.topologicalKrullDim_image_eq_of_isEmbedding s.isClosedEmbedding.isEmbedding]
   exact IsHomeomorph.topologicalKrullDim_eq _ (Homeomorph.Set.univ X).isHomeomorph
 
 end ClosedImmersion
 
 /-- Dimensions of `P` and `X` over a variety `T` differ by the relative dimensions. -/
 private theorem dim_add_eq_of_relative_dim (K : Type u) [Field K] {X Y T : Scheme.{u}}
-    (sT : T ⟶ Spec (.of K)) [IsVariety K sT] (dP dX ep eq : ℕ)
+    (sT : T ⟶ Spec (.of K)) [AlgebraicGeometry.IsVariety K sT] (dP dX ep eq : ℕ)
     (hdP : topologicalKrullDim Y = (dP : WithBot ℕ∞))
     (hdX : topologicalKrullDim X = (dX : WithBot ℕ∞))
     (hep : topologicalKrullDim Y = topologicalKrullDim T + (ep : WithBot ℕ∞))
@@ -137,7 +137,7 @@ private theorem dim_add_eq_of_relative_dim (K : Type u) [Field K] {X Y T : Schem
     dP + eq = dX + ep := by
   have h1 := hdP.symm.trans hep
   have h2 := hdX.symm.trans heq
-  obtain ⟨dT, hdT⟩ := exists_topologicalKrullDim_eq_natCast_of_isVariety K sT
+  obtain ⟨dT, hdT⟩ := AlgebraicGeometry.exists_topologicalKrullDim_eq_natCast_of_isVariety K sT
   rw [hdT] at h1 h2
   have h1' : dP = dT + ep := by exact_mod_cast h1
   have h2' : dX = dT + eq := by exact_mod_cast h2
@@ -145,7 +145,7 @@ private theorem dim_add_eq_of_relative_dim (K : Type u) [Field K] {X Y T : Schem
 
 /-- If a point of a variety has relative dimension `d`, then `d` is a natural number. -/
 private theorem exists_natCast_of_relativeDimension_eq (K : Type u) [Field K] {T : Scheme.{u}}
-    (sT : T ⟶ Spec (.of K)) [IsVariety K sT] (t : T) (d : ℤ)
+    (sT : T ⟶ Spec (.of K)) [AlgebraicGeometry.IsVariety K sT] (t : T) (d : ℤ)
     (h : relativeDimension (fieldChowSituation K).dimensionFunction sT t = d) :
     ∃ d' : ℕ, d = (d' : ℤ) :=
   ⟨d.toNat, by
@@ -157,11 +157,11 @@ private theorem exists_natCast_of_relativeDimension_eq (K : Type u) [Field K] {T
 section Transversal
 
 variable (K : Type u) [Field K] [IsAlgClosed K] {X P T : Scheme.{u}} (sX : X ⟶ Spec (.of K))
-  (sP : P ⟶ Spec (.of K)) (sT : T ⟶ Spec (.of K)) [IsVariety K sX] [IsVariety K sP]
-  [IsVariety K sT] (s : X ⟶ P) [IsClosedImmersion s] (hs : s ≫ sP = sX)
+  (sP : P ⟶ Spec (.of K)) (sT : T ⟶ Spec (.of K)) [AlgebraicGeometry.IsVariety K sX] [AlgebraicGeometry.IsVariety K sP]
+  [AlgebraicGeometry.IsVariety K sT] (s : X ⟶ P) [IsClosedImmersion s] (hs : s ≫ sP = sX)
   (p : P ⟶ T) [Flat p] (hp : p ≫ sT = sP)
 
-omit [IsAlgClosed K] [IsVariety K sP] [Flat p] in
+omit [IsAlgClosed K] [AlgebraicGeometry.IsVariety K sP] [Flat p] in
 include hs sT hp in
 /-- The image under the closed immersion `s` of `(s ≫ p)⁻¹(Z)` is the intersection of `s(X)`
 with `p⁻¹(Z)`, and so has dimension at most `dim Z + e` when `s ≫ p` is flat of relative
@@ -175,7 +175,7 @@ theorem topologicalKrullDim_preimage_inter_range_le [Flat (s ≫ p)] (e : ℕ)
   have himg : p.base ⁻¹' (Z : Set T) ∩ Set.range s.base =
       s.base '' ((s ≫ p).base ⁻¹' (Z : Set T)) :=
     (Set.image_preimage_eq_inter_range (f := s.base) (t := p.base ⁻¹' (Z : Set T))).symm
-  rw [himg, topologicalKrullDim_image_eq_of_isEmbedding s.isClosedEmbedding.isEmbedding]
+  rw [himg, AlgebraicGeometry.topologicalKrullDim_image_eq_of_isEmbedding s.isClosedEmbedding.isEmbedding]
   exact Stacks.Intersection.CycleFlatPullback.topologicalKrullDim_preimage_le K sX sT (s ≫ p)
     hq e he Z d hZ
 
@@ -189,13 +189,13 @@ of dimension at most `d`,
 `[p⁻¹(Z)]_{d + ep} · [X]_{dX} = s_*[(s ≫ p)⁻¹(Z)]_{d + eq}`
 
 as cycles on `P`. -/
-theorem torFormulaCycleIntersectionProduct_comap_closedImmersion (hP : IsRegular P)
+theorem torFormulaCycleIntersectionProduct_comap_closedImmersion (hP : AlgebraicGeometry.IsRegular P)
     [Flat (s ≫ p)] (dP dX ep eq d : ℕ) (hdP : topologicalKrullDim P = (dP : WithBot ℕ∞))
     (hdX : topologicalKrullDim X = (dX : WithBot ℕ∞))
     (hep : topologicalKrullDim P = topologicalKrullDim T + (ep : WithBot ℕ∞))
     (heq : topologicalKrullDim X = topologicalKrullDim T + (eq : WithBot ℕ∞))
     (I : T.IdealSheafData) (hI : topologicalKrullDim (I.support : Set T) ≤ (d : WithBot ℕ∞)) :
-    letI : IsLocallyNoetherian P := isLocallyNoetherian_of_isRegular hP
+    letI : IsLocallyNoetherian P := AlgebraicGeometry.isLocallyNoetherian_of_isRegular hP
     torFormulaCycleIntersectionProduct (fieldChowSituation K) sP hP ((d + eq : ℕ) : ℤ)
         (cycleAssociatedToClosedSubscheme (fieldChowSituation K) sP (I.comap p).subschemeι
           ((d + ep : ℕ) : ℤ)).val
@@ -203,7 +203,7 @@ theorem torFormulaCycleIntersectionProduct_comap_closedImmersion (hP : IsRegular
       (properPushforward (fieldChowSituation K) sX sP s hs ((d + eq : ℕ) : ℤ)
         (cycleAssociatedToClosedSubscheme (fieldChowSituation K) sX
           (I.comap (s ≫ p)).subschemeι ((d + eq : ℕ) : ℤ))).val := by
-  have : IsLocallyNoetherian P := isLocallyNoetherian_of_isRegular hP
+  have : IsLocallyNoetherian P := AlgebraicGeometry.isLocallyNoetherian_of_isRegular hP
   set W := I.comap p with hW
   set J := s.ker with hJ
   have hWsupp : (W.support : Set P) = p.base ⁻¹' (I.support : Set T) := by
@@ -259,7 +259,7 @@ theorem torFormulaCycleIntersectionProduct_comap_closedImmersion (hP : IsRegular
       ((d + eq : ℕ) : ℤ) fun w hw => relativeDimension_le_of_topologicalKrullDim_le
         (fieldChowSituation K) (fun _ _ => rfl) sP ((SheafOfModules.isClosed_supp _).inter
           (SheafOfModules.isClosed_supp _)) hFG hw)
-    (fun z _ hzW hzJ i hi => tor_subsingleton_stalk_of_torIndependent W J
+    (fun z _ hzW hzJ i hi => AlgebraicGeometry.tor_subsingleton_stalk_of_torIndependent W J
       (torIndependent_comap_ker s p I) z hzW hzJ i hi)
   refine hCM.symm.trans ?_
   obtain ⟨e, he⟩ := exists_iso_comap_sup_ker s p I
@@ -275,33 +275,33 @@ on `T`,
 `p^*(w) · [X] = s_*((s ≫ p)^*(w))`
 
 as cycles on `P`, the products and pullbacks being graded by `d + ep`, `dX` and `d + eq`. -/
-theorem torFormulaCycleIntersectionProduct_flatPullback_closedImmersion (hP : IsRegular P)
+theorem torFormulaCycleIntersectionProduct_flatPullback_closedImmersion (hP : AlgebraicGeometry.IsRegular P)
     [Flat (s ≫ p)] (dP dX ep eq : ℕ) (hdP : topologicalKrullDim P = (dP : WithBot ℕ∞))
     (hdX : topologicalKrullDim X = (dX : WithBot ℕ∞))
     (hep : topologicalKrullDim P = topologicalKrullDim T + (ep : WithBot ℕ∞))
     (heq : topologicalKrullDim X = topologicalKrullDim T + (eq : WithBot ℕ∞)) (d : ℤ)
     (w : CycleGroup (fieldChowSituation K) sT d) :
-    letI : IsLocallyNoetherian P := isLocallyNoetherian_of_isRegular hP
-    letI : LocallyOfFiniteType p := locallyOfFiniteType_of_isVariety_comp K sP sT p hp
-    letI : LocallyOfFiniteType (s ≫ p) := locallyOfFiniteType_of_isVariety_comp K sX sT (s ≫ p)
+    letI : IsLocallyNoetherian P := AlgebraicGeometry.isLocallyNoetherian_of_isRegular hP
+    letI : LocallyOfFiniteType p := AlgebraicGeometry.locallyOfFiniteType_of_isVariety_comp K sP sT p hp
+    letI : LocallyOfFiniteType (s ≫ p) := AlgebraicGeometry.locallyOfFiniteType_of_isVariety_comp K sX sT (s ≫ p)
       (by rw [Category.assoc, hp, hs])
     torFormulaCycleIntersectionProduct (fieldChowSituation K) sP hP (d + (eq : ℤ))
         (flatPullback (fieldChowSituation K) sP sT p hp ep
-          (relativeDimension_of_flat_of_isVariety K sP sT p hp ep hep) d w).val
+          (AlgebraicGeometry.relativeDimension_of_flat_of_isVariety K sP sT p hp ep hep) d w).val
         (cycleAssociatedToClosedSubscheme (fieldChowSituation K) sP s (dX : ℤ)).val =
       (properPushforward (fieldChowSituation K) sX sP s hs (d + (eq : ℤ))
         (flatPullback (fieldChowSituation K) sX sT (s ≫ p) (by rw [Category.assoc, hp, hs]) eq
-          (relativeDimension_of_flat_of_isVariety K sX sT (s ≫ p)
+          (AlgebraicGeometry.relativeDimension_of_flat_of_isVariety K sX sT (s ≫ p)
             (by rw [Category.assoc, hp, hs]) eq heq) d w)).val := by
   classical
-  let : IsLocallyNoetherian P := isLocallyNoetherian_of_isRegular hP
-  let : LocallyOfFiniteType p := locallyOfFiniteType_of_isVariety_comp K sP sT p hp
+  let : IsLocallyNoetherian P := AlgebraicGeometry.isLocallyNoetherian_of_isRegular hP
+  let : LocallyOfFiniteType p := AlgebraicGeometry.locallyOfFiniteType_of_isVariety_comp K sP sT p hp
   have hq : (s ≫ p) ≫ sT = sX := by rw [Category.assoc, hp, hs]
-  let : LocallyOfFiniteType (s ≫ p) := locallyOfFiniteType_of_isVariety_comp K sX sT (s ≫ p) hq
+  let : LocallyOfFiniteType (s ≫ p) := AlgebraicGeometry.locallyOfFiniteType_of_isVariety_comp K sX sT (s ≫ p) hq
   have : CompactSpace T := QuasiCompact.compactSpace_of_compactSpace sT
   have : CompactSpace P := QuasiCompact.compactSpace_of_compactSpace sP
-  set hrelp := relativeDimension_of_flat_of_isVariety K sP sT p hp ep hep
-  set hrelq := relativeDimension_of_flat_of_isVariety K sX sT (s ≫ p) hq eq heq
+  set hrelp := AlgebraicGeometry.relativeDimension_of_flat_of_isVariety K sP sT p hp ep hep
+  set hrelq := AlgebraicGeometry.relativeDimension_of_flat_of_isVariety K sX sT (s ≫ p) hq eq heq
   have hw : (Function.support w.val).Finite := finite_support_of_compactSpace w.val
   have hprime : ∀ v ∈ hw.toFinset,
       torFormulaCycleIntersectionProduct (fieldChowSituation K) sP hP (d + (eq : ℤ))
@@ -351,14 +351,14 @@ theorem intersectProperly_flatPullback_closedImmersion [Flat (s ≫ p)] (dP dX e
     (hep : topologicalKrullDim P = topologicalKrullDim T + (ep : WithBot ℕ∞))
     (heq : topologicalKrullDim X = topologicalKrullDim T + (eq : WithBot ℕ∞)) (d : ℤ)
     (w : CycleGroup (fieldChowSituation K) sT d) :
-    letI : LocallyOfFiniteType p := locallyOfFiniteType_of_isVariety_comp K sP sT p hp
-    AlgebraicCycle.IntersectProperly
+    letI : LocallyOfFiniteType p := AlgebraicGeometry.locallyOfFiniteType_of_isVariety_comp K sP sT p hp
+    AlgebraicGeometry.AlgebraicCycle.IntersectProperly
         (flatPullback (fieldChowSituation K) sP sT p hp ep
-          (relativeDimension_of_flat_of_isVariety K sP sT p hp ep hep) d w).val
+          (AlgebraicGeometry.relativeDimension_of_flat_of_isVariety K sP sT p hp ep hep) d w).val
         (cycleAssociatedToClosedSubscheme (fieldChowSituation K) sP s (dX : ℤ)).val := by
   classical
-  let : LocallyOfFiniteType p := locallyOfFiniteType_of_isVariety_comp K sP sT p hp
-  have : IsIntegral X := IsVariety.toIsIntegral (k := K) (f := sX)
+  let : LocallyOfFiniteType p := AlgebraicGeometry.locallyOfFiniteType_of_isVariety_comp K sP sT p hp
+  have : AlgebraicGeometry.IsIntegral X := AlgebraicGeometry.IsVariety.toIsIntegral (k := K) (f := sX)
   intro W' V hW' hV
   have hVgen : V.isIrreducible.genericPoint = s.base (genericPoint X) := by
     by_contra hne
@@ -371,7 +371,7 @@ theorem intersectProperly_flatPullback_closedImmersion [Flat (s ≫ p)] (dP dX e
     rw [hVset, topologicalKrullDim_range_eq, hdX]
   have hW'mem := (mem_cyclesOfDimension (fieldChowSituation K) sP (d + (ep : ℤ)) _).1
     (flatPullback (fieldChowSituation K) sP sT p hp ep
-      (relativeDimension_of_flat_of_isVariety K sP sT p hp ep hep) d w).property W' hW'
+      (AlgebraicGeometry.relativeDimension_of_flat_of_isVariety K sP sT p hp ep hep) d w).property W' hW'
   rw [flatPullback_apply] at hW'
   obtain ⟨hwt, -⟩ := mul_ne_zero_iff.1 hW'
   set t := p.base W'.isIrreducible.genericPoint with ht

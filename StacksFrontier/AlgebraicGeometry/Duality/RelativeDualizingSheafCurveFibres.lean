@@ -72,7 +72,7 @@ through `Stacks.Duality.StandardModel.relativeDualizingComplexModelIso` and
 -- This file uses the locally small derived-category models below, which are not
 -- global instances (see `StacksFrontier.Homology.DerivedCategory.LocallySmall`):
 -- `D(𝒪_X)` for a scheme.
-attribute [local instance] AlgebraicGeometry.Scheme.Modules.hasDerivedCategory
+attribute [local instance] Stacks.AlgebraicGeometry.Scheme.Modules.hasDerivedCategory
 
 @[expose] public noncomputable section
 
@@ -142,18 +142,18 @@ theorem nonempty_relativeDualizingComplex_baseChange_iso {k : Type u} [Field k] 
     have : CompactSpace X := QuasiCompact.compactSpace_of_compactSpace f
     have : QuasiSeparatedSpace X := quasiSeparatedSpace_of_quasiSeparated f
     Nonempty ((StandardModel.relativeDualizingComplex g).obj ≅
-      Scheme.Hom.DiagonalOpen.baseChangeComplex h
+      AlgebraicGeometry.Scheme.Hom.DiagonalOpen.baseChangeComplex h
         (StandardModel.relativeDualizingComplex f).obj) := by
   have : CompactSpace X := QuasiCompact.compactSpace_of_compactSpace f
   have : QuasiSeparatedSpace X := quasiSeparatedSpace_of_quasiSeparated f
-  have : CompactSpace (pullback f f : Scheme.{u}) :=
+  have : CompactSpace (Limits.pullback f f : Scheme.{u}) :=
     QuasiCompact.compactSpace_of_compactSpace (pullback.fst f f)
-  have : QuasiSeparatedSpace (pullback f f : Scheme.{u}) :=
+  have : QuasiSeparatedSpace (Limits.pullback f f : Scheme.{u}) :=
     quasiSeparatedSpace_of_quasiSeparated (pullback.fst f f)
-  obtain ⟨φ, -, -⟩ := Scheme.Hom.existsUnique_relativeDualizingComplex_iso_baseChange f
+  obtain ⟨φ, -, -⟩ := AlgebraicGeometry.Scheme.Hom.existsUnique_relativeDualizingComplex_iso_baseChange f
     (isRelativeDualizingComplex_relativeDualizingComplex f) hpb
-    (Scheme.Hom.DiagonalOpen.ofIsSeparated _) (Scheme.Hom.pullbackMapOfIsPullback hpb)
-    (by simp [Scheme.Hom.DiagonalOpen.ofIsSeparated])
+    (AlgebraicGeometry.Scheme.Hom.DiagonalOpen.ofIsSeparated _) (AlgebraicGeometry.Scheme.Hom.pullbackMapOfIsPullback hpb)
+    (by simp [AlgebraicGeometry.Scheme.Hom.DiagonalOpen.ofIsSeparated])
   exact ⟨φ⟩
 
 /-- **The relative dualizing complex restricted to a fibre** (Stacks 0E4P at `Spec κ(s) ⟶ S`).
@@ -163,7 +163,7 @@ theorem nonempty_relativeDualizingComplex_fiber_iso (s : S) :
     have : CompactSpace X := QuasiCompact.compactSpace_of_compactSpace f
     have : QuasiSeparatedSpace X := quasiSeparatedSpace_of_quasiSeparated f
     Nonempty ((StandardModel.relativeDualizingComplex (f.fiberToSpecResidueField s)).obj ≅
-      Scheme.Hom.DiagonalOpen.baseChangeComplex (f.fiberι s)
+      AlgebraicGeometry.Scheme.Hom.DiagonalOpen.baseChangeComplex (f.fiberι s)
         (StandardModel.relativeDualizingComplex f).obj) := by
   exact nonempty_relativeDualizingComplex_baseChange_iso f
     (g := fiberToSpecOf f s) (IsPullback.of_hasPullback _ _)
@@ -181,7 +181,7 @@ models carries `a(𝒪_{Spec k})` at the standard model to `a(𝒪_{Spec k})` at
 model, which is `Stacks.Duality.dualizingComplexOverField` by definition. -/
 def relativeDualizingComplexModelIsoOverField :
     (StacksDraft.DerivedModel.modelEquiv (HasDerivedCategory.standard C.Modules)
-        (Scheme.Modules.hasDerivedCategory C)).functor.obj
+        (AlgebraicGeometry.Scheme.Modules.hasDerivedCategory C)).functor.obj
         (StandardModel.relativeDualizingComplex g).obj ≅
       (dualizingComplexOverField g).obj :=
   (ObjectProperty.ι _).mapIso (StandardModel.relativeDualizingComplexModelIso g)
@@ -193,7 +193,7 @@ def homologyRelativeDualizingComplexIsoOverField (n : ℤ) :
         (StandardModel.relativeDualizingComplex g).obj ≅
       (DerivedCategory.homologyFunctor C.Modules n).obj (dualizingComplexOverField g).obj :=
   ((StacksDraft.DerivedModel.modelEquivCompHomologyFunctorIso
-      (HasDerivedCategory.standard C.Modules) (Scheme.Modules.hasDerivedCategory C) n).app
+      (HasDerivedCategory.standard C.Modules) (AlgebraicGeometry.Scheme.Modules.hasDerivedCategory C) n).app
         (StandardModel.relativeDualizingComplex g).obj).symm ≪≫
     (DerivedCategory.homologyFunctor C.Modules n).mapIso
       (relativeDualizingComplexModelIsoOverField g)
@@ -217,12 +217,12 @@ free module of rank one (Stacks 0BS6): its open subscheme of Stacks 0BDK in degr
 theorem top_le_singleDegreeRankOpen_relativeDualizingComplex_of_isGorenstein
     (hG : AlgebraicGeometry.IsGorenstein C) (hequi : TopologicalSpace.Equidimensional C)
     (hdim : topologicalKrullDim C = 1) :
-    ⊤ ≤ Scheme.Modules.singleDegreeRankOpen (StandardModel.relativeDualizingComplex g).obj (-1) 1 :=
-  Scheme.Modules.le_singleDegreeRankOpen _ _ _
+    ⊤ ≤ AlgebraicGeometry.Scheme.Modules.singleDegreeRankOpen (StandardModel.relativeDualizingComplex g).obj (-1) 1 :=
+  AlgebraicGeometry.Scheme.Modules.le_singleDegreeRankOpen _ _ _
     ⟨fun j hj => Functor.map_isZero _ (isZero_homology_relativeDualizingComplex_of_isCohenMacaulay
         g (AlgebraicGeometry.isCohenMacaulay_of_isGorenstein C) hequi hdim j hj),
-      (Scheme.Modules.isFiniteLocallyFreeOfRank_iff _ 1).1
-        (((Scheme.Modules.isFiniteLocallyFreeOfRank_iff _ 1).2
+      (AlgebraicGeometry.Scheme.Modules.isFiniteLocallyFreeOfRank_iff _ 1).1
+        (((AlgebraicGeometry.Scheme.Modules.isFiniteLocallyFreeOfRank_iff _ 1).2
           ((isInvertible_dualizingSheafOverField_of_isGorenstein g hG hequi hdim).2.of_iso
             (homologyRelativeDualizingComplexIsoOverField g (-1)).symm)).restrict _)⟩
 
@@ -248,7 +248,7 @@ presentation is pseudo-coherent: it is `S`-perfect (Stacks 0E4L). -/
 theorem isPseudoCoherent_relativeDualizingComplex :
     have : CompactSpace X := QuasiCompact.compactSpace_of_compactSpace f
     have : QuasiSeparatedSpace X := quasiSeparatedSpace_of_quasiSeparated f
-    @RingedSpace.IsPseudoCoherent X.toRingedSpace (HasDerivedCategory.standard _)
+    @AlgebraicGeometry.RingedSpace.IsPseudoCoherent X.toRingedSpace (HasDerivedCategory.standard _)
       (StandardModel.relativeDualizingComplex f).obj :=
   (StandardModel.isPerfectRelativeTo_relativeDualizingComplex f).1
 
@@ -261,7 +261,7 @@ theorem derivedFiberBetti_relativeDualizingComplex (hG : HasGorensteinCurveFibre
     (x : X) :
     have : CompactSpace X := QuasiCompact.compactSpace_of_compactSpace f
     have : QuasiSeparatedSpace X := quasiSeparatedSpace_of_quasiSeparated f
-    DerivedFibreBetti.derivedFiberBetti X (StandardModel.relativeDualizingComplex f).obj
+    AlgebraicGeometry.DerivedFibreBetti.derivedFiberBetti X (StandardModel.relativeDualizingComplex f).obj
       (isPseudoCoherent_relativeDualizingComplex f) j x = if j = -1 then 1 else 0 := by
   have : CompactSpace X := QuasiCompact.compactSpace_of_compactSpace f
   have : QuasiSeparatedSpace X := quasiSeparatedSpace_of_quasiSeparated f
@@ -279,21 +279,21 @@ theorem derivedFiberBetti_relativeDualizingComplex (hG : HasGorensteinCurveFibre
     exact f.fiberι_asFiber x
   obtain ⟨e⟩ := nonempty_relativeDualizingComplex_baseChange_iso f hpb
   have hpcF := isPseudoCoherent_relativeDualizingComplex g
-  have hmem : y ∈ Scheme.Modules.singleDegreeRankOpen
+  have hmem : y ∈ AlgebraicGeometry.Scheme.Modules.singleDegreeRankOpen
       (StandardModel.relativeDualizingComplex g).obj (-1) 1 :=
     top_le_singleDegreeRankOpen_relativeDualizingComplex_of_isGorenstein g hGs hequi hdim trivial
-  have hF : DerivedFibreBetti.derivedFiberBetti C
+  have hF : AlgebraicGeometry.DerivedFibreBetti.derivedFiberBetti C
       (StandardModel.relativeDualizingComplex g).obj hpcF j y = if j = -1 then 1 else 0 := by
     split_ifs with hj
     · subst hj
-      exact Scheme.Modules.derivedFiberBetti_eq_rank_of_mem_singleDegreeRankOpen _ hpcF _ _ hmem
-    · exact Scheme.Modules.derivedFiberBetti_eq_zero_of_mem_singleDegreeRankOpen _ hpcF _ _ j hj
+      exact AlgebraicGeometry.Scheme.Modules.derivedFiberBetti_eq_rank_of_mem_singleDegreeRankOpen _ hpcF _ _ hmem
+    · exact AlgebraicGeometry.Scheme.Modules.derivedFiberBetti_eq_zero_of_mem_singleDegreeRankOpen _ hpcF _ _ j hj
         hmem
   have hpc := isPseudoCoherent_relativeDualizingComplex f
-  have hbc := congrFun (DerivedFibreBetti.derivedFiberBetti_derivedPullback h
+  have hbc := congrFun (AlgebraicGeometry.DerivedFibreBetti.derivedFiberBetti_derivedPullback h
     (StandardModel.relativeDualizingComplex f).obj hpc j) y
-  have hiso := congrFun (FibreBetti.derivedFiberBetti_eq_of_iso C hpcF
-    (DerivedFibreBetti.isPseudoCoherent_derivedPullback h _ hpc) e j) y
+  have hiso := congrFun (AlgebraicGeometry.FibreBetti.derivedFiberBetti_eq_of_iso C hpcF
+    (AlgebraicGeometry.DerivedFibreBetti.isPseudoCoherent_derivedPullback h _ hpc) e j) y
   rw [← hF, hiso, hbc]
   simp only [Function.comp_apply, hy]
 
@@ -302,11 +302,11 @@ one: it is pseudo-coherent and its derived fibres are concentrated in degree `-1
 theorem isPerfect_relativeDualizingComplex (hG : HasGorensteinCurveFibres f) :
     have : CompactSpace X := QuasiCompact.compactSpace_of_compactSpace f
     have : QuasiSeparatedSpace X := quasiSeparatedSpace_of_quasiSeparated f
-    @RingedSpace.IsPerfect X.toRingedSpace (HasDerivedCategory.standard _)
+    @AlgebraicGeometry.RingedSpace.IsPerfect X.toRingedSpace (HasDerivedCategory.standard _)
       (StandardModel.relativeDualizingComplex f).obj := by
   have : CompactSpace X := QuasiCompact.compactSpace_of_compactSpace f
   have : QuasiSeparatedSpace X := quasiSeparatedSpace_of_quasiSeparated f
-  exact Scheme.Modules.isPerfect_of_isPseudoCoherent_of_finrank_derivedFibre _
+  exact AlgebraicGeometry.Scheme.Modules.isPerfect_of_isPseudoCoherent_of_finrank_derivedFibre _
     (isPseudoCoherent_relativeDualizingComplex f) (-1) (-1) fun x j hj =>
       (derivedFiberBetti_relativeDualizingComplex f hG j x).trans (ite_eq_right (by omega))
 
@@ -317,11 +317,11 @@ perfect object. -/
 theorem singleDegreeRankOpen_relativeDualizingComplex_eq_top (hG : HasGorensteinCurveFibres f) :
     have : CompactSpace X := QuasiCompact.compactSpace_of_compactSpace f
     have : QuasiSeparatedSpace X := quasiSeparatedSpace_of_quasiSeparated f
-    Scheme.Modules.singleDegreeRankOpen (StandardModel.relativeDualizingComplex f).obj (-1) 1 =
+    AlgebraicGeometry.Scheme.Modules.singleDegreeRankOpen (StandardModel.relativeDualizingComplex f).obj (-1) 1 =
       ⊤ := by
   have : CompactSpace X := QuasiCompact.compactSpace_of_compactSpace f
   have : QuasiSeparatedSpace X := quasiSeparatedSpace_of_quasiSeparated f
-  exact eq_top_iff.2 fun x _ => (Scheme.Modules.mem_singleDegreeRankOpen_iff _ (-1) 1
+  exact eq_top_iff.2 fun x _ => (AlgebraicGeometry.Scheme.Modules.mem_singleDegreeRankOpen_iff _ (-1) 1
     (isPerfect_relativeDualizingComplex f hG) x).2 fun j =>
       derivedFiberBetti_relativeDualizingComplex f hG j x
 
@@ -340,9 +340,9 @@ Stacks 0BDK on which this holds is `⊤`. -/
 theorem isSingleDegreeRank_top_relativeDualizingComplex (hG : HasGorensteinCurveFibres f) :
     have : CompactSpace X := QuasiCompact.compactSpace_of_compactSpace f
     have : QuasiSeparatedSpace X := quasiSeparatedSpace_of_quasiSeparated f
-    Scheme.Modules.IsSingleDegreeRank (StandardModel.relativeDualizingComplex f).obj (-1) 1 ⊤ :=
-  Scheme.Modules.IsSingleDegreeRank.mono _ _ _
-    (Scheme.Modules.isSingleDegreeRank_singleDegreeRankOpen _ _ _)
+    AlgebraicGeometry.Scheme.Modules.IsSingleDegreeRank (StandardModel.relativeDualizingComplex f).obj (-1) 1 ⊤ :=
+  AlgebraicGeometry.Scheme.Modules.IsSingleDegreeRank.mono _ _ _
+    (AlgebraicGeometry.Scheme.Modules.isSingleDegreeRank_singleDegreeRankOpen _ _ _)
     (singleDegreeRankOpen_relativeDualizingComplex_eq_top f hG).ge
 
 /-- **The relative dualizing sheaf is invertible** (Stacks 0E6R): for a family with Gorenstein
@@ -351,9 +351,9 @@ theorem isFiniteLocallyFreeOfRank_properFlatDualizingSheaf (hG : HasGorensteinCu
     AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u}
       (properFlatDualizingSheaf f) 1 :=
   have := Stacks.RelativeAmpleAffineBase.isIso_ι_top X
-  (Scheme.Modules.isFiniteLocallyFreeOfRank_iff _ 1).1
-    (Scheme.Modules.isFiniteLocallyFreeOfRank_of_restrict_isIso (⊤ : X.Opens).ι
-      ((Scheme.Modules.isFiniteLocallyFreeOfRank_iff _ 1).2
+  (AlgebraicGeometry.Scheme.Modules.isFiniteLocallyFreeOfRank_iff _ 1).1
+    (AlgebraicGeometry.Scheme.Modules.isFiniteLocallyFreeOfRank_of_restrict_isIso (⊤ : X.Opens).ι
+      ((AlgebraicGeometry.Scheme.Modules.isFiniteLocallyFreeOfRank_iff _ 1).2
         (isSingleDegreeRank_top_relativeDualizingComplex f hG).2))
 
 /-- **`ω_{X/S}^• = ω_{X/S}[1]`** (the Gorenstein special case of Stacks 0E6P, whose full form with
@@ -367,7 +367,7 @@ theorem isZero_homology_relativeDualizingComplex (hG : HasGorensteinCurveFibres 
     IsZero ((@DerivedCategory.homologyFunctor X.Modules _ _ (HasDerivedCategory.standard _) j).obj
       (StandardModel.relativeDualizingComplex f).obj) :=
   have := Stacks.RelativeAmpleAffineBase.isIso_ι_top X
-  Scheme.Modules.isZero_of_isZero_restrict_isIso (⊤ : X.Opens).ι
+  AlgebraicGeometry.Scheme.Modules.isZero_of_isZero_restrict_isIso (⊤ : X.Opens).ι
     ((isSingleDegreeRank_top_relativeDualizingComplex f hG).1 j hj)
 
 /-- The pullback of `ω_{X/S}` along `h : C ⟶ X` is the dualizing sheaf of `C` over `k`, given the
@@ -378,7 +378,7 @@ private theorem nonempty_pullback_properFlatDualizingSheaf_iso_of_iso
     (e : (StandardModel.relativeDualizingComplex g).obj ≅
       have : CompactSpace X := QuasiCompact.compactSpace_of_compactSpace f
       have : QuasiSeparatedSpace X := quasiSeparatedSpace_of_quasiSeparated f
-      Scheme.Hom.DiagonalOpen.baseChangeComplex h
+      AlgebraicGeometry.Scheme.Hom.DiagonalOpen.baseChangeComplex h
         (StandardModel.relativeDualizingComplex f).obj) :
     Nonempty ((RingedSpaceModuleAdjunction.modulePullback h.toLRSHom.toShHom).obj
         (properFlatDualizingSheaf f) ≅ dualizingSheafOverField g) := by

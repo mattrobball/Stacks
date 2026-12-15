@@ -476,11 +476,11 @@ Definition 032R. -/
   source's proof calls universally Nagata, is stated as the quantification over finite-type \
   `R`-algebras rather than through a predicate of its own. See the module docstring.",
   ega "IV 7.7.2" "a) <=> b)", ega "IV 10.4.10" "more general"]
-public theorem isNagataRing_tfae {R : Type u} [CommRing R] :
+public theorem _root_.Stacks.isNagataRing_tfae {R : Type u} [CommRing R] :
     List.TFAE
-      [ IsNagataRing R,
-        ∀ (S : Type u) [CommRing S] [Algebra R S] [Algebra.FiniteType R S], IsNagataRing S,
-        IsUniversallyJapaneseRing R ∧ IsNoetherianRing R ] :=
+      [ Stacks.IsNagataRing R,
+        ∀ (S : Type u) [CommRing S] [Algebra R S] [Algebra.FiniteType R S], Stacks.IsNagataRing S,
+        Stacks.IsUniversallyJapaneseRing R ∧ IsNoetherianRing R ] :=
   Stacks.Nagata.FiniteTypeTFAE.solution
 
 end

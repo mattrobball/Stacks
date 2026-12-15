@@ -41,7 +41,9 @@ generalized multiplicities referred to in the source are
 
 @[expose] public section
 
+namespace Stacks
 namespace Ideal
+open scoped _root_.Ideal
 
 /-- A prime lies in the support of `R ⧸ I` exactly when it contains `I`. -/
 private lemma mem_support_quotient_iff_le {R : Type*} [CommRing R] [IsNoetherianRing R]
@@ -183,3 +185,4 @@ theorem generalizedHilbertFunction_eq_sum
       rw [add_comm]
 
 end Ideal
+end Stacks

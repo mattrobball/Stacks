@@ -42,15 +42,17 @@ ring of the fibre at `x`, so the two conditions both say that the last summand v
 * [Stacks Project, Tag 00ON](https://stacks.math.columbia.edu/tag/00ON)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory Order TopologicalSpace
+open _root_.CategoryTheory _root_.Order _root_.TopologicalSpace
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
-variable {X S : Scheme.{u}}
+variable {X S : AlgebraicGeometry.Scheme.{u}}
 
 /-- **A point is a generic point of its own fibre exactly when no proper generalization of it
 lies in the same fibre.** The scheme-theoretic fibre through `x` is homeomorphic to the
@@ -61,7 +63,7 @@ theorem mem_genericPoints_asFiber_iff (f : X ⟶ S) (x : X) :
       ∀ x' : X, x' ⤳ x → f.base x' = f.base x → x' = x := by
   have hle : ∀ a b : f.fiber (f.base x), a ≤ b ↔ f.fiberι (f.base x) b ⤳ f.fiberι (f.base x) a :=
     fun a b => by
-      rw [Scheme.le_iff_specializes, (f.fiberι (f.base x)).isEmbedding.isInducing.specializes_iff]
+      rw [AlgebraicGeometry.Scheme.le_iff_specializes, (f.fiberι (f.base x)).isEmbedding.isInducing.specializes_iff]
   have hrange := f.range_fiberι (f.base x)
   rw [mem_genericPoints_iff_isMax]
   constructor
@@ -85,7 +87,7 @@ fibre of `π ≫ f`, then `π y` is a generic point of its own fibre of `f`.
 
 A generalization `x'` of `π y` lying over `f (π y)` lifts to a generalization `y'` of `y`, and
 that `y'` lies over `f (π y)` too, so it is `y` and `x'` is `π y`. -/
-theorem mem_genericPoints_asFiber_of_generalizingMap {Y : Scheme.{u}} (π : Y ⟶ X) (f : X ⟶ S)
+theorem mem_genericPoints_asFiber_of_generalizingMap {Y : AlgebraicGeometry.Scheme.{u}} (π : Y ⟶ X) (f : X ⟶ S)
     (hπ : GeneralizingMap π.base) {y : Y}
     (hy : (π ≫ f).asFiber y ∈ genericPoints ↥((π ≫ f).fiber ((π ≫ f).base y))) :
     f.asFiber (π.base y) ∈ genericPoints ↥(f.fiber (f.base (π.base y))) := by
@@ -94,7 +96,7 @@ theorem mem_genericPoints_asFiber_of_generalizingMap {Y : Scheme.{u}} (π : Y �
   obtain ⟨y', hy', rfl⟩ := hπ hspec
   have : y' = y := by
     refine hy y' hy' ?_
-    rw [Scheme.Hom.comp_apply, Scheme.Hom.comp_apply]
+    rw [AlgebraicGeometry.Scheme.Hom.comp_apply, AlgebraicGeometry.Scheme.Hom.comp_apply]
     exact hfx
   rw [this]
 
@@ -102,13 +104,13 @@ theorem mem_genericPoints_asFiber_of_generalizingMap {Y : Scheme.{u}} (π : Y �
 its own fibre.** This is the converse of
 `AlgebraicGeometry.coheight_eq_coheight_base_of_asFiber_mem_genericPoints`; the coheight of the
 image has to be finite, since the dimension formula is cancelled by it. -/
-theorem mem_genericPoints_asFiber_of_coheight_eq (f : X ⟶ S) [Flat f] [IsLocallyNoetherian X]
-    [IsLocallyNoetherian S] {x : X} (hne : coheight (f.base x) ≠ ⊤)
+theorem mem_genericPoints_asFiber_of_coheight_eq (f : X ⟶ S) [AlgebraicGeometry.Flat f] [AlgebraicGeometry.IsLocallyNoetherian X]
+    [AlgebraicGeometry.IsLocallyNoetherian S] {x : X} (hne : coheight (f.base x) ≠ ⊤)
     (h : coheight x = coheight (f.base x)) :
     f.asFiber x ∈ genericPoints ↥(f.fiber (f.base x)) := by
   set d := ringKrullDim ((f.fiber (f.base x)).presheaf.stalk (f.asFiber x)) with hd
   have key := ringKrullDim_stalk_eq_add_ringKrullDim_stalk_fiber_of_flat f x
-  rw [ringKrullDim_stalk_eq_coheight, ringKrullDim_stalk_eq_coheight, h] at key
+  rw [AlgebraicGeometry.ringKrullDim_stalk_eq_coheight, AlgebraicGeometry.ringKrullDim_stalk_eq_coheight, h] at key
   rw [← ringKrullDim_stalk_eq_zero_iff_mem_genericPoints, ← hd]
   refine add_right_cancel_of_ne_top_of_ne_bot
     (c := ((coheight (f.base x) : ℕ∞) : WithBot ℕ∞)) (by simpa using hne) WithBot.coe_ne_bot ?_
@@ -117,8 +119,8 @@ theorem mem_genericPoints_asFiber_of_coheight_eq (f : X ⟶ S) [Flat f] [IsLocal
 
 /-- **The coheight of a point of a flat morphism equals that of its image exactly when the point
 is a generic point of its own fibre**, the coheight of the image being finite. -/
-theorem coheight_eq_coheight_base_iff_asFiber_mem_genericPoints (f : X ⟶ S) [Flat f]
-    [IsLocallyNoetherian X] [IsLocallyNoetherian S] {x : X} (hne : coheight (f.base x) ≠ ⊤) :
+theorem coheight_eq_coheight_base_iff_asFiber_mem_genericPoints (f : X ⟶ S) [AlgebraicGeometry.Flat f]
+    [AlgebraicGeometry.IsLocallyNoetherian X] [AlgebraicGeometry.IsLocallyNoetherian S] {x : X} (hne : coheight (f.base x) ≠ ⊤) :
     coheight x = coheight (f.base x) ↔
       f.asFiber x ∈ genericPoints ↥(f.fiber (f.base x)) :=
   ⟨mem_genericPoints_asFiber_of_coheight_eq f hne,
@@ -127,3 +129,4 @@ theorem coheight_eq_coheight_base_iff_asFiber_mem_genericPoints (f : X ⟶ S) [F
 end AlgebraicGeometry
 
 end
+end Stacks

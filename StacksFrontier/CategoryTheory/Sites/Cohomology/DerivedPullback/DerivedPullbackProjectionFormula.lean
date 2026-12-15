@@ -60,12 +60,12 @@ variable {C : Type*} [Category C] [Abelian C] [HasDerivedCategory C]
 
 /-- **The unit of the derived adjunction at the image of a complex** is the image of the
 degreewise unit, read through the comparisons `Q ⋙ L_D ≅ L_c ⋙ Q` and `Q ⋙ R_D ≅ R_c ⋙ Q`. -/
-theorem mapDerivedCategory_unit_app_Q (adj : L ⊣ R) (K : CochainComplex C ℤ) :
-    adj.mapDerivedCategory.unit.app (DerivedCategory.Q.obj K) =
-      DerivedCategory.Q.map ((adj.mapHomologicalComplex (ComplexShape.up ℤ)).unit.app K) ≫
+theorem _root_.Stacks.CategoryTheory.Adjunction.mapDerivedCategory_unit_app_Q (adj : L ⊣ R) (K : CochainComplex C ℤ) :
+    (Stacks.CategoryTheory.Adjunction.mapDerivedCategory adj).unit.app (DerivedCategory.Q.obj K) =
+      DerivedCategory.Q.map (((Stacks.CategoryTheory.Adjunction.mapHomologicalComplex adj (ComplexShape.up ℤ))).unit.app K) ≫
         R.mapDerivedCategoryFactors.inv.app ((L.mapHomologicalComplex (ComplexShape.up ℤ)).obj K) ≫
           R.mapDerivedCategory.map (L.mapDerivedCategoryFactors.inv.app K) := by
-  rw [Adjunction.mapDerivedCategory, Adjunction.localization_unit_app]
+  rw [Stacks.CategoryTheory.Adjunction.mapDerivedCategory, Adjunction.localization_unit_app]
   rfl
 
 end CategoryTheory.Adjunction
@@ -149,7 +149,7 @@ namespace Stacks.Cohomology.DerivedPullbackOfToposHom
 universe c c'
 attribute [local instance 10000] HasDerivedCategory.standard
 attribute [local instance] hasLeftDerivedFunctor_pullbackOnHomotopy
-variable {X : RingedSite.{c, u, u}} {Y : RingedSite.{c', u, u}}
+variable {X : AlgebraicGeometry.RingedSite.{c, u, u}} {Y : AlgebraicGeometry.RingedSite.{c', u, u}}
   [X.J.HasSheafCompose (forget RingCat.{u})] [Y.J.HasSheafCompose (forget RingCat.{u})]
   [X.J.HasSheafCompose (forget₂ CommRingCat.{u} RingCat.{u})]
   [Y.J.HasSheafCompose (forget₂ CommRingCat.{u} RingCat.{u})]
@@ -158,7 +158,7 @@ variable {X : RingedSite.{c, u, u}} {Y : RingedSite.{c', u, u}}
   [HasSheafify X.J AddCommGrpCat.{u}] [X.J.WEqualsLocallyBijective AddCommGrpCat.{u}]
   [HasSheafify Y.J AddCommGrpCat.{u}] [Y.J.WEqualsLocallyBijective AddCommGrpCat.{u}]
   [HasSheafify X.J (Type u)] [HasSheafify Y.J (Type u)]
-  (f : RingedToposHom X Y)
+  (f : AlgebraicGeometry.RingedToposHom X Y)
   {G : SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf (J := Y.J) Y.O) ⥤
     SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf (J := X.J) X.O)}
   [hGa : G.Additive] [hGl : PreservesFiniteLimits G] [hGc : PreservesFiniteColimits G]
@@ -317,9 +317,9 @@ variable {E : SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf (J := X
 abbrev pullbackTensorIsoOfIso :
     Functor.uncurry.obj (Stacks.SheafOfModules.Tensor.sheafTensor Y.O) ⋙ G ≅
       G.prod G ⋙ Functor.uncurry.obj (Stacks.SheafOfModules.Tensor.sheafTensor X.O) :=
-  PullbackInternalHom.tensorIsoOfNatIsoRight _ _ e.symm (pullbackTensorIsoUncurried f)
+  CategoryTheory.PullbackInternalHom.tensorIsoOfNatIsoRight _ _ e.symm (pullbackTensorIsoUncurried f)
 
-variable (hπ : ∀ A M, IsIso (PullbackInternalHom.leftAdjointProjectionMap adj
+variable (hπ : ∀ A M, IsIso (CategoryTheory.PullbackInternalHom.leftAdjointProjectionMap adj
     (Stacks.SheafOfModules.Tensor.sheafTensor Y.O) (Stacks.SheafOfModules.Tensor.sheafTensor X.O)
     (pullbackTensorIsoOfIso f e) A M))
 
@@ -351,11 +351,11 @@ theorem unit_comp_map_projectionTotalIso
       (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf (J := X.J) X.O)) ℤ)
     (P : CochainComplex
       (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf (J := Y.J) Y.O)) ℤ) :
-    (adj.mapHomologicalComplex (ComplexShape.up ℤ)).unit.app (HomologicalComplex.mapBifunctor W
+    ((CategoryTheory.Adjunction.mapHomologicalComplex adj (ComplexShape.up ℤ))).unit.app (HomologicalComplex.mapBifunctor W
         ((G.mapHomologicalComplex (ComplexShape.up ℤ)).obj P)
         (Stacks.SheafOfModules.Tensor.sheafTensor X.O) (ComplexShape.up ℤ)) ≫
       (G.mapHomologicalComplex (ComplexShape.up ℤ)).map
-        (PullbackInternalHom.projectionTotalIso adj _ _ (pullbackTensorIsoOfIso f e) hπ W P).hom ≫
+        (CategoryTheory.PullbackInternalHom.projectionTotalIso adj _ _ (pullbackTensorIsoOfIso f e) hπ W P).hom ≫
       (NatTrans.mapHomologicalComplex e.inv (ComplexShape.up ℤ)).app _ ≫
       (pullbackTensorTotalComplexIso f
         ((E.mapHomologicalComplex (ComplexShape.up ℤ)).obj W) P).hom ≫
@@ -364,7 +364,7 @@ theorem unit_comp_map_projectionTotalIso
         ((NatTrans.mapHomologicalComplex e.hom (ComplexShape.up ℤ)).app P)
         (Stacks.SheafOfModules.Tensor.sheafTensor X.O) (ComplexShape.up ℤ) =
       HomologicalComplex.mapBifunctorMap
-        ((adj.mapHomologicalComplex (ComplexShape.up ℤ)).unit.app W)
+        (((CategoryTheory.Adjunction.mapHomologicalComplex adj (ComplexShape.up ℤ))).unit.app W)
         (𝟙 ((G.mapHomologicalComplex (ComplexShape.up ℤ)).obj P))
         (Stacks.SheafOfModules.Tensor.sheafTensor X.O) (ComplexShape.up ℤ) := by
   refine HomologicalComplex.hom_ext _ _ (fun n => ?_)
@@ -375,11 +375,11 @@ theorem unit_comp_map_projectionTotalIso
   simp only [HomologicalComplex.comp_f]
   have hηf : ∀ (Z : CochainComplex
       (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf (J := X.J) X.O)) ℤ) (m : ℤ),
-      ((adj.mapHomologicalComplex (ComplexShape.up ℤ)).unit.app Z).f m = adj.unit.app (Z.X m) :=
-    fun Z m => by simp [Adjunction.mapHomologicalComplex]
+      (((CategoryTheory.Adjunction.mapHomologicalComplex adj (ComplexShape.up ℤ))).unit.app Z).f m = adj.unit.app (Z.X m) :=
+    fun Z m => by simp [CategoryTheory.Adjunction.mapHomologicalComplex]
   have hu : HomologicalComplex.ιMapBifunctor W ((G.mapHomologicalComplex (ComplexShape.up ℤ)).obj P)
         (Stacks.SheafOfModules.Tensor.sheafTensor X.O) (ComplexShape.up ℤ) p q n hpq ≫
-      ((adj.mapHomologicalComplex (ComplexShape.up ℤ)).unit.app (HomologicalComplex.mapBifunctor W
+      (((CategoryTheory.Adjunction.mapHomologicalComplex adj (ComplexShape.up ℤ))).unit.app (HomologicalComplex.mapBifunctor W
         ((G.mapHomologicalComplex (ComplexShape.up ℤ)).obj P)
         (Stacks.SheafOfModules.Tensor.sheafTensor X.O) (ComplexShape.up ℤ))).f n =
       adj.unit.app _ ≫ G.map (E.map (HomologicalComplex.ιMapBifunctor W
@@ -391,18 +391,18 @@ theorem unit_comp_map_projectionTotalIso
         ((G.mapHomologicalComplex (ComplexShape.up ℤ)).obj P)
         (Stacks.SheafOfModules.Tensor.sheafTensor X.O) (ComplexShape.up ℤ) p q n hpq)) ≫
       ((G.mapHomologicalComplex (ComplexShape.up ℤ)).map
-        (PullbackInternalHom.projectionTotalIso adj _ _ (pullbackTensorIsoOfIso f e) hπ W
+        (CategoryTheory.PullbackInternalHom.projectionTotalIso adj _ _ (pullbackTensorIsoOfIso f e) hπ W
           P).hom).f n =
-      G.map (PullbackInternalHom.leftAdjointProjectionMap adj _ _ (pullbackTensorIsoOfIso f e)
+      G.map (CategoryTheory.PullbackInternalHom.leftAdjointProjectionMap adj _ _ (pullbackTensorIsoOfIso f e)
           (W.X p) (P.X q)) ≫
         G.map (HomologicalComplex.ιMapBifunctor
           ((E.mapHomologicalComplex (ComplexShape.up ℤ)).obj W) P
           (Stacks.SheafOfModules.Tensor.sheafTensor Y.O) (ComplexShape.up ℤ) p q n hpq) := by
     rw [Functor.mapHomologicalComplex_map_f, ← G.map_comp,
-      PullbackInternalHom.ι_projectionTotalIso_hom, G.map_comp]
-  have hpi := PullbackInternalHom.unit_comp_map_leftAdjointProjectionMap adj _ _
+      CategoryTheory.PullbackInternalHom.ι_projectionTotalIso_hom, G.map_comp]
+  have hpi := CategoryTheory.PullbackInternalHom.unit_comp_map_leftAdjointProjectionMap adj _ _
     (pullbackTensorIsoOfIso f e) (W.X p) (P.X q)
-  rw [PullbackInternalHom.tensorIsoOfNatIsoRight_inv_app] at hpi
+  rw [CategoryTheory.PullbackInternalHom.tensorIsoOfNatIsoRight_inv_app] at hpi
   have he := e.inv.naturality (HomologicalComplex.ιMapBifunctor
     ((E.mapHomologicalComplex (ComplexShape.up ℤ)).obj W) P
     (Stacks.SheafOfModules.Tensor.sheafTensor Y.O) (ComplexShape.up ℤ) p q n hpq)
@@ -424,11 +424,11 @@ theorem unit_comp_map_projectionTotalIso
         (f.toModulesHom.pullbackModules.obj (P.X q)) ≫
       ((Stacks.SheafOfModules.Tensor.sheafTensor X.O).obj (G.obj (E.obj (W.X p)))).map
         (e.hom.app (P.X q)) = 𝟙 _ := by
-    rw [PullbackInternalHom.bifunctor_map_comp_map, Iso.inv_hom_id_app, Iso.inv_hom_id_app,
+    rw [CategoryTheory.PullbackInternalHom.bifunctor_map_comp_map, Iso.inv_hom_id_app, Iso.inv_hom_id_app,
       CategoryTheory.Functor.map_id, NatTrans.id_app, CategoryTheory.Functor.map_id,
       Category.id_comp]
   have hR := HomologicalComplex.ι_mapBifunctorMap
-    ((adj.mapHomologicalComplex (ComplexShape.up ℤ)).unit.app W)
+    (((CategoryTheory.Adjunction.mapHomologicalComplex adj (ComplexShape.up ℤ))).unit.app W)
     (𝟙 ((G.mapHomologicalComplex (ComplexShape.up ℤ)).obj P))
     (Stacks.SheafOfModules.Tensor.sheafTensor X.O) (ComplexShape.up ℤ) p q n hpq
   rw [hηf] at hR
@@ -515,7 +515,7 @@ private theorem gmfLeft_naturality
         DerivedCategory.Q.map (HomologicalComplex.mapBifunctorMap ((pullbackComplex f).map s)
           (𝟙 ((pullbackComplex f).obj P)) (Stacks.SheafOfModules.Tensor.sheafTensor X.O)
           (ComplexShape.up ℤ)) := by
-  have n1 := PullbackInternalHom.uncurry_natTrans_app_fst TY.tensor (derivedPullback f)
+  have n1 := CategoryTheory.PullbackInternalHom.uncurry_natTrans_app_fst TY.tensor (derivedPullback f)
     (derivedPullback f) (derivedPullback f) TX.tensor (derivedPullbackTensorIso f TX TY).hom
     (DerivedCategory.Q.map s) (DerivedCategory.Q.obj P)
   have n2 : (TX.tensor.map ((derivedPullback f).map (DerivedCategory.Q.map s))).app
@@ -641,7 +641,7 @@ theorem pullbackTensorIsoOfIso_derived_hom_app_comp_comparisonRight
     (K P : CochainComplex (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf Y.O)) ℤ)
     (hP : CochainComplex.KFlatBifunctor.KFlat (Stacks.SheafOfModules.Tensor.sheafTensor Y.O) P)
     (hflatP : ∀ i : ℤ, AlgebraicGeometry.SheafOfModules.IsFlat.{u, c', u, u} (O := Y.O) (P.X i)) :
-    (PullbackInternalHom.tensorIsoOfNatIsoRight TY.tensor TX.tensor
+    (CategoryTheory.PullbackInternalHom.tensorIsoOfNatIsoRight TY.tensor TX.tensor
         (Stacks.Homology.leftDerivedIsoMapDerivedCategoryOfIso f.toModulesHom.pullbackModules G
             (derivedPullback f) (derivedPullbackComparison f) e).symm
         (derivedPullbackTensorIso f TX TY)).hom.app
@@ -671,10 +671,10 @@ theorem pullbackTensorIsoOfIso_derived_hom_app_comp_comparisonRight
       derivedPullbackQComparison f L ≫
         DerivedCategory.Q.map ((NatTrans.mapHomologicalComplex e.hom (ComplexShape.up ℤ)).app L) :=
     fun L => by rw [hι L]; exact cancel3 (Iso.inv_hom_id_app _ _)
-  have hab := (PullbackInternalHom.bifunctor_map_comp_map TX.tensor _ _ _ _).trans
+  have hab := (CategoryTheory.PullbackInternalHom.bifunctor_map_comp_map TX.tensor _ _ _ _).trans
     ((congrArg₂ (fun x y => (TX.tensor.map x).app _ ≫ (TX.tensor.obj _).map y) (hιf K)
       (hιf P)).trans
-      (PullbackInternalHom.bifunctor_map_comp_map TX.tensor _ _ _ _).symm)
+      (CategoryTheory.PullbackInternalHom.bifunctor_map_comp_map TX.tensor _ _ _ _).symm)
   have hcn := TX.comparisonRight_naturality
     ((NatTrans.mapHomologicalComplex e.hom (ComplexShape.up ℤ)).app K)
     ((NatTrans.mapHomologicalComplex e.hom (ComplexShape.up ℤ)).app P)
@@ -697,7 +697,7 @@ theorem pullbackTensorIsoOfIso_derived_hom_app_comp_comparisonRight
     rw [← Functor.map_comp, ← NatTrans.comp_app, ← NatTrans.mapHomologicalComplex_comp,
       Iso.hom_inv_id, NatTrans.mapHomologicalComplex_id, NatTrans.id_app,
       CategoryTheory.Functor.map_id]
-  rw [PullbackInternalHom.tensorIsoOfNatIsoRight_hom_app]
+  rw [CategoryTheory.PullbackInternalHom.tensorIsoOfNatIsoRight_hom_app]
   exact gmfG_chase hab hcn hgmf hιn.symm hιT
 
 end GMF
@@ -710,7 +710,7 @@ variable (TX : Stacks.SheafOfModules.DerivedTensorProduct.{c, u, u} X)
     SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf (J := Y.J) Y.O)}
   [hEa : E.Additive] [hEl : PreservesFiniteLimits E] [hEc : PreservesFiniteColimits E]
   (adj : E ⊣ G)
-  (hπ : ∀ A M, IsIso (PullbackInternalHom.leftAdjointProjectionMap adj
+  (hπ : ∀ A M, IsIso (CategoryTheory.PullbackInternalHom.leftAdjointProjectionMap adj
     (Stacks.SheafOfModules.Tensor.sheafTensor Y.O) (Stacks.SheafOfModules.Tensor.sheafTensor X.O)
     (pullbackTensorIsoOfIso f e) A M))
 
@@ -775,7 +775,7 @@ def projectionDerivedIso
           ((G.mapHomologicalComplex (ComplexShape.up ℤ)).obj P)
           (Stacks.SheafOfModules.Tensor.sheafTensor X.O) (ComplexShape.up ℤ)) ≪≫
   DerivedCategory.Q.mapIso
-    (PullbackInternalHom.projectionTotalIso adj _ _ (pullbackTensorIsoOfIso f e) hπ W P) ≪≫
+    (CategoryTheory.PullbackInternalHom.projectionTotalIso adj _ _ (pullbackTensorIsoOfIso f e) hπ W P) ≪≫
   (TY.comparisonRight ((E.mapHomologicalComplex (ComplexShape.up ℤ)).obj W) P hP).symm ≪≫
   ((TY.tensor.mapIso (E.mapDerivedCategoryFactors.app W)).app (DerivedCategory.Q.obj P)).symm
 
@@ -858,7 +858,7 @@ private theorem map_projectionDerivedIso_hom
           (HomologicalComplex.mapBifunctor W ((G.mapHomologicalComplex (ComplexShape.up ℤ)).obj P)
             (Stacks.SheafOfModules.Tensor.sheafTensor X.O) (ComplexShape.up ℤ))) ≫
         G.mapDerivedCategory.map (DerivedCategory.Q.map
-          (PullbackInternalHom.projectionTotalIso adj _ _ (pullbackTensorIsoOfIso f e) hπ W
+          (CategoryTheory.PullbackInternalHom.projectionTotalIso adj _ _ (pullbackTensorIsoOfIso f e) hπ W
             P).hom) ≫
         G.mapDerivedCategory.map
           (TY.comparisonRight ((E.mapHomologicalComplex (ComplexShape.up ℤ)).obj W) P hP).inv ≫
@@ -870,7 +870,7 @@ private theorem map_projectionDerivedIso_hom
         ((G.mapHomologicalComplex (ComplexShape.up ℤ)).obj P)
         (Stacks.SheafOfModules.Tensor.sheafTensor X.O) (ComplexShape.up ℤ)) ≫
       DerivedCategory.Q.map
-        (PullbackInternalHom.projectionTotalIso adj _ _ (pullbackTensorIsoOfIso f e) hπ W P).hom ≫
+        (CategoryTheory.PullbackInternalHom.projectionTotalIso adj _ _ (pullbackTensorIsoOfIso f e) hπ W P).hom ≫
       (TY.comparisonRight ((E.mapHomologicalComplex (ComplexShape.up ℤ)).obj W) P hP).inv ≫
       (TY.tensor.map (E.mapDerivedCategoryFactors.inv.app W)).app (DerivedCategory.Q.obj P) := rfl
   rw [hφ]
@@ -887,7 +887,7 @@ private theorem unit_comp_map_projectionDerivedIso_aux1
     (hP : CochainComplex.KFlatBifunctor.KFlat (Stacks.SheafOfModules.Tensor.sheafTensor Y.O) P)
     (hflatP : ∀ i : ℤ, AlgebraicGeometry.SheafOfModules.IsFlat.{u, c', u, u} (O := Y.O) (P.X i)) :
     G.mapDerivedCategory.map (projectionDerivedIso f e TX TY adj hπ W P hP hflatP).hom ≫
-      (PullbackInternalHom.tensorIsoOfNatIsoRight TY.tensor TX.tensor
+      (CategoryTheory.PullbackInternalHom.tensorIsoOfNatIsoRight TY.tensor TX.tensor
       (Stacks.Homology.leftDerivedIsoMapDerivedCategoryOfIso f.toModulesHom.pullbackModules G
         (derivedPullback f) (derivedPullbackComparison f) e).symm
       (derivedPullbackTensorIso f TX TY)).hom.app
@@ -898,7 +898,7 @@ private theorem unit_comp_map_projectionDerivedIso_aux1
           (HomologicalComplex.mapBifunctor W ((G.mapHomologicalComplex (ComplexShape.up ℤ)).obj P)
             (Stacks.SheafOfModules.Tensor.sheafTensor X.O) (ComplexShape.up ℤ))) ≫
         G.mapDerivedCategory.map (DerivedCategory.Q.map
-          (PullbackInternalHom.projectionTotalIso adj _ _ (pullbackTensorIsoOfIso f e) hπ W
+          (CategoryTheory.PullbackInternalHom.projectionTotalIso adj _ _ (pullbackTensorIsoOfIso f e) hπ W
             P).hom) ≫
         G.mapDerivedCategoryFactors.hom.app (HomologicalComplex.mapBifunctor
           ((E.mapHomologicalComplex (ComplexShape.up ℤ)).obj W) P
@@ -913,14 +913,14 @@ private theorem unit_comp_map_projectionDerivedIso_aux1
           (Stacks.SheafOfModules.Tensor.sheafTensor X.O) (ComplexShape.up ℤ))) := by
   have hGP := kFlat_mapHomologicalComplex_of_iso f e P hP hflatP
   have Fphi := map_projectionDerivedIso_hom f e TX TY adj hπ W P hP hflatP
-  have Fnat := PullbackInternalHom.uncurry_natTrans_app_fst TY.tensor G.mapDerivedCategory
+  have Fnat := CategoryTheory.PullbackInternalHom.uncurry_natTrans_app_fst TY.tensor G.mapDerivedCategory
     G.mapDerivedCategory G.mapDerivedCategory TX.tensor
-    (PullbackInternalHom.tensorIsoOfNatIsoRight TY.tensor TX.tensor
+    (CategoryTheory.PullbackInternalHom.tensorIsoOfNatIsoRight TY.tensor TX.tensor
       (Stacks.Homology.leftDerivedIsoMapDerivedCategoryOfIso f.toModulesHom.pullbackModules G
         (derivedPullback f) (derivedPullbackComparison f) e).symm
       (derivedPullbackTensorIso f TX TY)).hom
     (E.mapDerivedCategoryFactors.inv.app W) (DerivedCategory.Q.obj P)
-  have Fk := PullbackInternalHom.bifunctor_map_inv_hom_app TX.tensor G.mapDerivedCategory
+  have Fk := CategoryTheory.PullbackInternalHom.bifunctor_map_inv_hom_app TX.tensor G.mapDerivedCategory
     (E.mapDerivedCategoryFactors.app W) (G.mapDerivedCategory.obj (DerivedCategory.Q.obj P))
     (((TX.tensor.map (G.mapDerivedCategoryFactors.hom.app _)).app
           (G.mapDerivedCategory.obj (DerivedCategory.Q.obj P)) ≫
@@ -946,13 +946,13 @@ private theorem unit_comp_map_projectionDerivedIso_aux2
     (P : CochainComplex (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf Y.O)) ℤ)
     (hP : CochainComplex.KFlatBifunctor.KFlat (Stacks.SheafOfModules.Tensor.sheafTensor Y.O) P)
     (hflatP : ∀ i : ℤ, AlgebraicGeometry.SheafOfModules.IsFlat.{u, c', u, u} (O := Y.O) (P.X i)) :
-    adj.mapDerivedCategory.unit.app _ ≫
+    (CategoryTheory.Adjunction.mapDerivedCategory adj).unit.app _ ≫
         G.mapDerivedCategory.map (E.mapDerivedCategory.map (psiMap f e TX W P hP hflatP)) ≫
         G.mapDerivedCategory.map (E.mapDerivedCategoryFactors.hom.app
           (HomologicalComplex.mapBifunctor W ((G.mapHomologicalComplex (ComplexShape.up ℤ)).obj P)
             (Stacks.SheafOfModules.Tensor.sheafTensor X.O) (ComplexShape.up ℤ))) ≫
         G.mapDerivedCategory.map (DerivedCategory.Q.map
-          (PullbackInternalHom.projectionTotalIso adj _ _ (pullbackTensorIsoOfIso f e) hπ W
+          (CategoryTheory.PullbackInternalHom.projectionTotalIso adj _ _ (pullbackTensorIsoOfIso f e) hπ W
             P).hom) ≫
         G.mapDerivedCategoryFactors.hom.app (HomologicalComplex.mapBifunctor
           ((E.mapHomologicalComplex (ComplexShape.up ℤ)).obj W) P
@@ -966,12 +966,12 @@ private theorem unit_comp_map_projectionDerivedIso_aux2
           ((NatTrans.mapHomologicalComplex e.hom (ComplexShape.up ℤ)).app P)
           (Stacks.SheafOfModules.Tensor.sheafTensor X.O) (ComplexShape.up ℤ))) =
       psiMap f e TX W P hP hflatP ≫ DerivedCategory.Q.map (HomologicalComplex.mapBifunctorMap
-          ((adj.mapHomologicalComplex (ComplexShape.up ℤ)).unit.app W)
+          (((CategoryTheory.Adjunction.mapHomologicalComplex adj (ComplexShape.up ℤ))).unit.app W)
           (𝟙 ((G.mapHomologicalComplex (ComplexShape.up ℤ)).obj P))
           (Stacks.SheafOfModules.Tensor.sheafTensor X.O) (ComplexShape.up ℤ)) := by
   have hGP := kFlat_mapHomologicalComplex_of_iso f e P hP hflatP
-  have Funitnat := adj.mapDerivedCategory.unit.naturality (psiMap f e TX W P hP hflatP)
-  have Funit := Adjunction.mapDerivedCategory_unit_app_Q adj (HomologicalComplex.mapBifunctor W
+  have Funitnat := (CategoryTheory.Adjunction.mapDerivedCategory adj).unit.naturality (psiMap f e TX W P hP hflatP)
+  have Funit := CategoryTheory.Adjunction.mapDerivedCategory_unit_app_Q adj (HomologicalComplex.mapBifunctor W
           ((G.mapHomologicalComplex (ComplexShape.up ℤ)).obj P)
           (Stacks.SheafOfModules.Tensor.sheafTensor X.O) (ComplexShape.up ℤ))
   have Ffe : G.mapDerivedCategory.map (E.mapDerivedCategoryFactors.inv.app
@@ -982,7 +982,7 @@ private theorem unit_comp_map_projectionDerivedIso_aux2
           (Stacks.SheafOfModules.Tensor.sheafTensor X.O) (ComplexShape.up ℤ))) = 𝟙 _ := by
     rw [← Functor.map_comp, Iso.inv_hom_id_app, CategoryTheory.Functor.map_id]
   have Ffg := G.mapDerivedCategoryFactors_hom_naturality
-    (PullbackInternalHom.projectionTotalIso adj _ _ (pullbackTensorIsoOfIso f e) hπ W P).hom
+    (CategoryTheory.PullbackInternalHom.projectionTotalIso adj _ _ (pullbackTensorIsoOfIso f e) hπ W P).hom
   have Ffgi := G.mapDerivedCategoryFactors.inv_hom_id_app
     ((E.mapHomologicalComplex (ComplexShape.up ℤ)).obj (HomologicalComplex.mapBifunctor W
           ((G.mapHomologicalComplex (ComplexShape.up ℤ)).obj P)
@@ -997,15 +997,15 @@ private theorem unit_comp_map_projectionDerivedIso_aux3
     (P : CochainComplex (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf Y.O)) ℤ)
     (hP : CochainComplex.KFlatBifunctor.KFlat (Stacks.SheafOfModules.Tensor.sheafTensor Y.O) P)
     (hflatP : ∀ i : ℤ, AlgebraicGeometry.SheafOfModules.IsFlat.{u, c', u, u} (O := Y.O) (P.X i)) :
-    (TX.tensor.map (adj.mapDerivedCategory.unit.app (DerivedCategory.Q.obj W))).app
+    (TX.tensor.map ((CategoryTheory.Adjunction.mapDerivedCategory adj).unit.app (DerivedCategory.Q.obj W))).app
         (G.mapDerivedCategory.obj (DerivedCategory.Q.obj P)) ≫ kMap f e TX (E := E) W P hP hflatP =
       psiMap f e TX W P hP hflatP ≫ DerivedCategory.Q.map (HomologicalComplex.mapBifunctorMap
-          ((adj.mapHomologicalComplex (ComplexShape.up ℤ)).unit.app W)
+          (((CategoryTheory.Adjunction.mapHomologicalComplex adj (ComplexShape.up ℤ))).unit.app W)
           (𝟙 ((G.mapHomologicalComplex (ComplexShape.up ℤ)).obj P))
           (Stacks.SheafOfModules.Tensor.sheafTensor X.O) (ComplexShape.up ℤ)) := by
   have hGP := kFlat_mapHomologicalComplex_of_iso f e P hP hflatP
   have hcn : (TX.tensor.map (DerivedCategory.Q.map
-        ((adj.mapHomologicalComplex (ComplexShape.up ℤ)).unit.app W))).app
+        (((CategoryTheory.Adjunction.mapHomologicalComplex adj (ComplexShape.up ℤ))).unit.app W))).app
         (DerivedCategory.Q.obj ((G.mapHomologicalComplex (ComplexShape.up ℤ)).obj P)) ≫
         (TX.comparisonRight ((G.mapHomologicalComplex (ComplexShape.up ℤ)).obj
             ((E.mapHomologicalComplex (ComplexShape.up ℤ)).obj W))
@@ -1015,15 +1015,15 @@ private theorem unit_comp_map_projectionDerivedIso_aux3
           ((G.mapHomologicalComplex (ComplexShape.up ℤ)).obj P)
           (Stacks.SheafOfModules.Tensor.sheafTensor X.O) (ComplexShape.up ℤ))) ≫
         DerivedCategory.Q.map (HomologicalComplex.mapBifunctorMap
-          ((adj.mapHomologicalComplex (ComplexShape.up ℤ)).unit.app W)
+          (((CategoryTheory.Adjunction.mapHomologicalComplex adj (ComplexShape.up ℤ))).unit.app W)
           (𝟙 ((G.mapHomologicalComplex (ComplexShape.up ℤ)).obj P))
           (Stacks.SheafOfModules.Tensor.sheafTensor X.O) (ComplexShape.up ℤ)) :=
     TX.comparisonRight_naturality_left _ hGP
-  have h1 : adj.mapDerivedCategory.unit.app (DerivedCategory.Q.obj W) ≫
+  have h1 : (CategoryTheory.Adjunction.mapDerivedCategory adj).unit.app (DerivedCategory.Q.obj W) ≫
       G.mapDerivedCategory.map (E.mapDerivedCategoryFactors.hom.app W) ≫
         G.mapDerivedCategoryFactors.hom.app ((E.mapHomologicalComplex (ComplexShape.up ℤ)).obj W) =
-      DerivedCategory.Q.map ((adj.mapHomologicalComplex (ComplexShape.up ℤ)).unit.app W) := by
-    rw [Adjunction.mapDerivedCategory_unit_app_Q]
+      DerivedCategory.Q.map (((CategoryTheory.Adjunction.mapHomologicalComplex adj (ComplexShape.up ℤ))).unit.app W) := by
+    rw [CategoryTheory.Adjunction.mapDerivedCategory_unit_app_Q]
     exact unit_chase ((G.mapDerivedCategory.map_comp _ _).symm.trans
       ((congrArg G.mapDerivedCategory.map (Iso.inv_hom_id_app _ _)).trans
         (G.mapDerivedCategory.map_id _))) (Iso.inv_hom_id_app _ _)
@@ -1036,16 +1036,16 @@ theorem unit_comp_map_projectionDerivedIso
     (P : CochainComplex (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf Y.O)) ℤ)
     (hP : CochainComplex.KFlatBifunctor.KFlat (Stacks.SheafOfModules.Tensor.sheafTensor Y.O) P)
     (hflatP : ∀ i : ℤ, AlgebraicGeometry.SheafOfModules.IsFlat.{u, c', u, u} (O := Y.O) (P.X i)) :
-    adj.mapDerivedCategory.unit.app _ ≫
+    (CategoryTheory.Adjunction.mapDerivedCategory adj).unit.app _ ≫
         G.mapDerivedCategory.map (projectionDerivedIso f e TX TY adj hπ W P hP hflatP).hom =
-      (TX.tensor.map (adj.mapDerivedCategory.unit.app (DerivedCategory.Q.obj W))).app
+      (TX.tensor.map ((CategoryTheory.Adjunction.mapDerivedCategory adj).unit.app (DerivedCategory.Q.obj W))).app
           (G.mapDerivedCategory.obj (DerivedCategory.Q.obj P)) ≫
-        (PullbackInternalHom.tensorIsoOfNatIsoRight TY.tensor TX.tensor
+        (CategoryTheory.PullbackInternalHom.tensorIsoOfNatIsoRight TY.tensor TX.tensor
           (Stacks.Homology.leftDerivedIsoMapDerivedCategoryOfIso f.toModulesHom.pullbackModules G
             (derivedPullback f) (derivedPullbackComparison f) e).symm
           (derivedPullbackTensorIso f TX TY)).inv.app
           (E.mapDerivedCategory.obj (DerivedCategory.Q.obj W), DerivedCategory.Q.obj P) :=
-  main_chase_c ((PullbackInternalHom.tensorIsoOfNatIsoRight TY.tensor TX.tensor
+  main_chase_c ((CategoryTheory.PullbackInternalHom.tensorIsoOfNatIsoRight TY.tensor TX.tensor
       (Stacks.Homology.leftDerivedIsoMapDerivedCategoryOfIso f.toModulesHom.pullbackModules G
         (derivedPullback f) (derivedPullbackComparison f) e).symm
       (derivedPullbackTensorIso f TX TY)).app
@@ -1076,17 +1076,17 @@ theorem isIso_leftAdjointProjectionMap_mapDerivedCategory
     (Z : DerivedCategory
       (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf (J := X.J) X.O)))
     (M : DerivedCategory (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf Y.O))) :
-    IsIso (PullbackInternalHom.leftAdjointProjectionMap
-      (adj.mapDerivedCategory.ofNatIsoRight
+    IsIso (CategoryTheory.PullbackInternalHom.leftAdjointProjectionMap
+      ((CategoryTheory.Adjunction.mapDerivedCategory adj).ofNatIsoRight
         (Stacks.Homology.leftDerivedIsoMapDerivedCategoryOfIso f.toModulesHom.pullbackModules G
           (derivedPullback f) (derivedPullbackComparison f) e).symm)
       TY.tensor TX.tensor (derivedPullbackTensorIso f TX TY) Z M) := by
-  rw [PullbackInternalHom.isIso_leftAdjointProjectionMap_ofNatIsoRight_iff]
+  rw [CategoryTheory.PullbackInternalHom.isIso_leftAdjointProjectionMap_ofNatIsoRight_iff]
   obtain ⟨P, ⟨hP, hflatP⟩, ⟨eP⟩⟩ := exists_flatKFlatComplexes_iso (Y := Y) M
-  have := PullbackInternalHom.isIso_leftAdjointProjectionMap_of_unit_comp _ _ _ _
+  have := CategoryTheory.PullbackInternalHom.isIso_leftAdjointProjectionMap_of_unit_comp _ _ _ _
     (projectionDerivedIso f e TX TY adj hπ (DerivedCategory.Q.objPreimage Z) P hP hflatP)
     (unit_comp_map_projectionDerivedIso f e TX TY adj hπ _ P hP hflatP)
-  exact PullbackInternalHom.isIso_leftAdjointProjectionMap_of_iso _ _ _ _
+  exact CategoryTheory.PullbackInternalHom.isIso_leftAdjointProjectionMap_of_iso _ _ _ _
     (DerivedCategory.Q.objObjPreimageIso Z).symm eP.symm
 
 end Main

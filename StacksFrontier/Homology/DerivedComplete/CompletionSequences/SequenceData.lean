@@ -21,12 +21,13 @@ truncations, and the structure `PrincipalCompletionSequences` recording the two 
 of Stacks 0BKG together with the uniqueness of their normalized arrows.
 -/
 
+namespace Stacks
 section
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Pretriangulated
-  CategoryTheory.Preadditive CategoryTheory.Linear DerivedCategory PrincipalTorsionTower
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.Pretriangulated
+  CategoryTheory.Preadditive CategoryTheory.Linear _root_.DerivedCategory _root_.CategoryTheory.DerivedCategory PrincipalTorsionTower
 
 universe u v w x
 
@@ -273,7 +274,7 @@ public def CompletionShift.singleIso (s : CompletionShift A F η)
 
 section ConeShift
 
-open CochainComplex CochainComplex.HomComplex
+open _root_.CochainComplex CochainComplex.HomComplex
 
 variable {C : Type w} [Category.{x} C] [Preadditive C] [HasBinaryBiproducts C]
   {K L : CochainComplex C ℤ} (φ : K ⟶ L)
@@ -520,7 +521,7 @@ private lemma moduleDerivedLimit_isDerivedLimit
     (A : Type u) [CommRing A]
     [HasProductsOfShape ℕ (DerivedCategory (ModuleCat.{v} A))]
     (E : ℕᵒᵖ ⥤ ModuleCat.{v} A) :
-    IsDerivedLimit (E ⋙ single A 0) (moduleDerivedLimit A E) := by
+    CategoryTheory.Pretriangulated.IsDerivedLimit (E ⋙ single A 0) (moduleDerivedLimit A E) := by
   let X : ℕ → CochainComplex (ModuleCat.{v} A) ℤ := fun n => moduleComplex A (E.obj ⟨n⟩)
   let c := piComparison DerivedCategory.Q X
   have := Stacks.DerivedProducts.preservesLimitsOfShape_Q (A := ModuleCat.{v} A) (I := ℕ)
@@ -560,3 +561,4 @@ end CompletionSequences
 end
 
 end
+end Stacks

@@ -80,9 +80,9 @@ def RankOneLimitDescent : Prop :=
     [∀ {a b : J} (g : a ⟶ b), IsAffineHom (E.map g)]
     [∀ a : J, CompactSpace (E.obj a)] [∀ a : J, QuasiSeparatedSpace (E.obj a)]
     (t : Cone E), IsLimit t → ∀ (F : t.pt.Modules),
-      SheafOfModules.IsFiniteLocallyFreeOfRank (R := t.pt.ringCatSheaf) F 1 →
+      AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank (R := t.pt.ringCatSheaf) F 1 →
         ∃ (a : J) (Fa : (E.obj a).Modules),
-          SheafOfModules.IsFiniteLocallyFreeOfRank (R := (E.obj a).ringCatSheaf) Fa 1 ∧
+          AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank (R := (E.obj a).ringCatSheaf) Fa 1 ∧
             Nonempty (F ≅ (Scheme.Modules.pullback (t.π.app a)).obj Fa)
 
 /-- **Descent of invertible modules through a limit.** An invertible module on the limit of a

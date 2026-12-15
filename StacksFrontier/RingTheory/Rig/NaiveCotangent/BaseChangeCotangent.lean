@@ -62,9 +62,10 @@ the image of `J₁ / J₁²` and needs that image to span.
 * [Stacks Project, Tag 0GAE](https://stacks.math.columbia.edu/tag/0GAE)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 namespace Rig
 
@@ -302,3 +303,4 @@ public theorem smul_id_baseChange_presentation_of_ker_le
 end Rig
 
 end
+end Stacks

@@ -30,6 +30,7 @@ use whichever structure it has already built.
 * [Stacks Project, Tag 0DZ2](https://stacks.math.columbia.edu/tag/0DZ2)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
 open scoped TensorProduct
@@ -37,6 +38,7 @@ open scoped TensorProduct
 universe u
 
 namespace IsLocalization.Away
+open scoped _root_.IsLocalization _root_.IsLocalization.Away
 
 attribute [local instance] Algebra.TensorProduct.rightAlgebra
 
@@ -74,3 +76,4 @@ theorem tensorBaseChange (A' A P' Pg' : Type u) [CommRing A'] [CommRing A] [Comm
 end IsLocalization.Away
 
 end
+end Stacks

@@ -127,7 +127,7 @@ as instantiations of already-elaborated statements.
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits TopologicalSpace AlgebraicGeometry
-open RingedSpaceModuleAdjunction Stacks.RingedSpace Stacks.PullbackTensor
+open _root_.Stacks.RingedSpaceModuleAdjunction Stacks.RingedSpace Stacks.PullbackTensor
 
 open scoped TensorProduct
 
@@ -232,11 +232,11 @@ theorem pullbackTensorPowStep_hom_unit_tmul (n : ℕ)
         (pullbackUnit f (tensorPow Y F (n + 2)) U
           (((Stacks.SheafOfModules.Tensor.sheafificationAdjunction
             ⟨Y.presheaf, Y.IsSheaf⟩).unit.app
-              (_root_.PresheafOfModules.tensorObj F.val (tensorPow Y F (n + 1)).val)).app U
+              (PresheafOfModules.tensorObj F.val (tensorPow Y F (n + 1)).val)).app U
                 (s ⊗ₜ x))) =
       ((Stacks.SheafOfModules.Tensor.sheafificationAdjunction
         ⟨X.presheaf, X.IsSheaf⟩).unit.app
-          (_root_.PresheafOfModules.tensorObj ((pullbackFunctor f).obj F).val
+          (PresheafOfModules.tensorObj ((pullbackFunctor f).obj F).val
             (tensorPow X ((pullbackFunctor f).obj F) (n + 1)).val)).app ((opensMap f).op.obj U)
         (pullbackUnit f F U s ⊗ₜ
           e.hom.val.app ((opensMap f).op.obj U)
@@ -259,7 +259,7 @@ theorem pullbackTensorPowStep_hom_unit_tmul (n : ℕ)
           ⟨X.presheaf, X.IsSheaf⟩).obj ((pullbackFunctor f).obj F)).map e.hom)
       ((Stacks.SheafOfModules.Tensor.sheafTensor.{u, u, u, u, u}
         ⟨X.presheaf, X.IsSheaf⟩).map_id ((pullbackFunctor f).obj F))).trans (Category.id_comp _)
-  exact (_root_.SheafOfModules.hom_congr_app_apply mapIdentity
+  exact (Stacks.SheafOfModules.hom_congr_app_apply mapIdentity
     ((opensMap f).op.obj U) _).symm.trans
     (tensorSheaf_map_unit_tmul X (𝟙 ((pullbackFunctor f).obj F)) e.hom
       ((opensMap f).op.obj U) (pullbackUnit f F U s)
@@ -299,11 +299,11 @@ theorem pullbackTensorPowIso_hom_unit_tmul (n : ℕ) (U : (Opens Y.carrier)ᵒ�
         (pullbackUnit f (tensorPow Y F (n + 2)) U
           (((Stacks.SheafOfModules.Tensor.sheafificationAdjunction
             ⟨Y.presheaf, Y.IsSheaf⟩).unit.app
-              (_root_.PresheafOfModules.tensorObj F.val (tensorPow Y F (n + 1)).val)).app U
+              (PresheafOfModules.tensorObj F.val (tensorPow Y F (n + 1)).val)).app U
                 (s ⊗ₜ x))) =
       ((Stacks.SheafOfModules.Tensor.sheafificationAdjunction
         ⟨X.presheaf, X.IsSheaf⟩).unit.app
-          (_root_.PresheafOfModules.tensorObj ((pullbackFunctor f).obj F).val
+          (PresheafOfModules.tensorObj ((pullbackFunctor f).obj F).val
             (tensorPow X ((pullbackFunctor f).obj F) (n + 1)).val)).app ((opensMap f).op.obj U)
         (pullbackUnit f F U s ⊗ₜ
           (pullbackTensorPowIso f F (n + 1)).hom.val.app ((opensMap f).op.obj U)
@@ -359,7 +359,7 @@ theorem pullbackTensorPieceIso_generator (U : (Opens Y.carrier)ᵒᵖ) (s : F.va
         (pullbackUnit f (S.tensor.piece 1) U (S.tensorGenerator.val.app U s)) =
       T.tensorGenerator.val.app ((opensMap f).op.obj U) (pullbackUnit f F U s) := by
   have hS : (S.tensorPieceIso 1).hom.val.app U (S.tensorGenerator.val.app U s) = s :=
-    _root_.SheafOfModules.hom_congr_app_apply S.tensorPieceIso_one U s
+    Stacks.SheafOfModules.hom_congr_app_apply S.tensorPieceIso_one U s
   have hT : T.tensorGenerator = (T.tensorPieceIso 1).inv :=
     (Iso.comp_hom_eq_id (T.tensorPieceIso 1)).mp T.tensorPieceIso_one
   rw [hT]
@@ -374,7 +374,7 @@ theorem pullbackTensorPieceIso_unit (U : (Opens Y.carrier)ᵒᵖ) :
         (pullbackUnit f (S.tensor.piece 0) U (S.tensor.one.eval U)) =
       T.tensor.one.eval ((opensMap f).op.obj U) := by
   refine (pullbackTensorPieceIso_hom_pullbackUnit f F S T 0 U _).trans ?_
-  refine Eq.trans ?_ (_root_.SheafOfModules.iso_inv_hom_app_apply (T.tensorPieceIso 0) _
+  refine Eq.trans ?_ (Stacks.SheafOfModules.iso_inv_hom_app_apply (T.tensorPieceIso 0) _
     (T.tensor.one.eval ((opensMap f).op.obj U)))
   refine congrArg ((T.tensorPieceIso 0).inv.val.app ((opensMap f).op.obj U)) ?_
   rw [T.tensorPieceIso_zero ((opensMap f).op.obj U), pullbackTensorPowIso_zero,

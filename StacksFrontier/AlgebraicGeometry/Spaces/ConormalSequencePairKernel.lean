@@ -15,15 +15,17 @@ public import StacksFrontier.AlgebraicGeometry.Spaces.Thickenings.LiftDifference
 # Kernel scratch
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 
 section Injective
@@ -119,7 +121,7 @@ theorem injective_app_ringCounit_of_fullyFaithful (g : X ⟶ X')
   have := hg.faithful
   fun _ _ h ↦ Stacks.Sheaves.ToposPullback.injective_sections_of_iso
     ((asIso (smallToposMorphismTypeU B S hS g).adj.counit).app
-      (Sheaf.ringSheaf.{u, u, u + 1} T)) U h
+      (CategoryTheory.Sheaf.ringSheaf.{u, u, u + 1} T)) U h
 
 end Counit
 
@@ -222,11 +224,11 @@ theorem exists_inverseImage_definingIdealSheaf_eq_of_mem (hZ : IsThickening B S 
     (U : (SmallEtale B S hS X.obj)ᵒᵖ) (c : (structureRingSheafInverseImage B S hS g).obj.obj U)
     (hc : ((structureSharpRingInverseImage B S hS g).hom.app U).hom c ∈
       definingIdealAt B S hS X Z U) :
-    ∃ m : (Sheaf.sectionsFunctor (SmallEtale.topology B S hS X.obj) U).obj
+    ∃ m : (CategoryTheory.Sheaf.sectionsFunctor (SmallEtale.topology B S hS X.obj) U).obj
         ((smallToposMorphismTypeU B S hS g).inverseImage.obj
-          (Sheaf.moduleSheaf.{u, u, u + 1} (structureRingSheaf B S hS X')
+          (CategoryTheory.Sheaf.moduleSheaf.{u, u, u + 1} (structureRingSheaf B S hS X')
             (definingIdealSheaf B S hS X' W).toSheafOfModules)),
-      (Sheaf.sectionsFunctor (SmallEtale.topology B S hS X.obj) U).map
+      (CategoryTheory.Sheaf.sectionsFunctor (SmallEtale.topology B S hS X.obj) U).map
         ((smallToposMorphismTypeU B S hS g).inverseImage.map
           (Stacks.Sheaves.ToposPullback.submoduleInclSheafSets
             (definingIdealSheaf B S hS X' W))) m = c := by
@@ -325,9 +327,9 @@ theorem isLocallySurjective_structureSharpRingInverseImage_comp (hZ : IsThickeni
           (subspaceInclusion B S hS X Z))).obj
               (structureRingSheaf B S hS ⟨Z.val.toFunctor, Z.property.1⟩))) :=
     isLocallySurjective_of_surjective _ fun U ↦
-      ((Sheaf.sectionsFunctor (SmallEtale.topology B S hS X.obj) U).mapIso
+      ((CategoryTheory.Sheaf.sectionsFunctor (SmallEtale.topology B S hS X.obj) U).mapIso
         ((asIso (smallToposMorphismTypeU B S hS g).adj.counit).app
-          (Sheaf.ringSheaf.{u, u, u + 1} ((Stacks.Sheaves.ToposPushforward.pushforwardRingFunctor
+          (CategoryTheory.Sheaf.ringSheaf.{u, u, u + 1} ((Stacks.Sheaves.ToposPushforward.pushforwardRingFunctor
             (smallToposMorphismTypeU B S hS (subspaceInclusion B S hS X Z))).obj
               (structureRingSheaf B S hS ⟨Z.val.toFunctor, Z.property.1⟩))))).toEquiv.surjective
   rw [structureSharpRingInverseImage_comp_structureSharp]
@@ -380,7 +382,7 @@ theorem map_submoduleInclSheafSets_moduleFMapSection_idealSheafFMap
   refine moduleChartProjection_ext B S hS g V (structureSetSheaf B S hS X) (fun j ↦ ?_)
   refine Eq.trans (NatTrans.naturality_apply (moduleChartProjection B S hS g V j)
     (Stacks.Sheaves.ToposPullback.submoduleInclSheafSets (definingIdealSheaf B S hS X Z)) _) ?_
-  refine Eq.trans (congrArg (fun x ↦ ((Sheaf.sectionsFunctor _ j.right).map
+  refine Eq.trans (congrArg (fun x ↦ ((CategoryTheory.Sheaf.sectionsFunctor _ j.right).map
     (Stacks.Sheaves.ToposPullback.submoduleInclSheafSets (definingIdealSheaf B S hS X Z))) x)
     (moduleChartProjection_app_moduleFMapSection B S hS g _ _ _ V j s)) ?_
   exact (moduleChartProjection_app_structureSharp B S hS g V j s.val).symm
@@ -397,14 +399,14 @@ theorem homEquiv_idealSheafMap :
 followed by the direct image of the inclusion of the defining ideal sheaf of `Z` is the
 inclusion of the defining ideal sheaf of `W` followed by the structure map of `g`. -/
 theorem moduleSheafFunctor_map_homEquiv_idealSheafMap_comp :
-    (Sheaf.moduleSheafFunctor (structureRingSheaf B S hS X')).map
+    (CategoryTheory.Sheaf.moduleSheafFunctor (structureRingSheaf B S hS X')).map
         ((modulePullbackAdjunction B S hS g).homEquiv _ _ (idealSheafMap B S hS Z W g f hsq)) ≫
       (smallToposMorphismTypeU B S hS g).pushforward.map
         (Stacks.Sheaves.ToposPullback.submoduleInclSheafSets (definingIdealSheaf B S hS X Z)) =
     Stacks.Sheaves.ToposPullback.submoduleInclSheafSets (definingIdealSheaf B S hS X' W) ≫
       structureSharpSet B S hS g := by
   rw [homEquiv_idealSheafMap]
-  refine Sheaf.hom_ext_sections fun V s ↦ ?_
+  refine CategoryTheory.Sheaf.hom_ext_sections fun V s ↦ ?_
   exact map_submoduleInclSheafSets_moduleFMapSection_idealSheafFMap B S hS Z W g f hsq V.unop s
 
 /-- The inverse-image form of the structure map, as a morphism of sheaves of sets, is the
@@ -416,7 +418,7 @@ theorem homEquiv_structureSharpRingInverseImage_set :
       structureSharpSet B S hS g := by
   have h : (sheafCompose (SmallEtale.topology B S hS X.obj) (forget RingCat.{u})).map
       (structureSharpRingInverseImage B S hS g) = structureSharpInverseImageSet B S hS g :=
-    Sheaf.hom_ext_sections fun V x ↦ structureSharpRingInverseImage_app B S hS g V x
+    CategoryTheory.Sheaf.hom_ext_sections fun V x ↦ structureSharpRingInverseImage_app B S hS g V x
   rw [h]
   exact homEquiv_structureSharpInverseImageSet B S hS g
 
@@ -425,12 +427,12 @@ with the inverse image of modules: the transpose along `g^{-1} ⊣ g_*` of the u
 `g^* ⊣ g_*`, read on underlying sheaves of sets. -/
 noncomputable def inverseImageDefiningIdealToPullback :
     (smallToposMorphismTypeU B S hS g).inverseImage.obj
-        (Sheaf.moduleSheaf.{u, u, u + 1} (structureRingSheaf B S hS X')
+        (CategoryTheory.Sheaf.moduleSheaf.{u, u, u + 1} (structureRingSheaf B S hS X')
           (definingIdealSheaf B S hS X' W).toSheafOfModules) ⟶
-      Sheaf.moduleSheaf.{u, u, u + 1} (structureRingSheaf B S hS X)
+      CategoryTheory.Sheaf.moduleSheaf.{u, u, u + 1} (structureRingSheaf B S hS X)
         ((modulePullback B S hS g).obj (definingIdealSheaf B S hS X' W).toSheafOfModules) :=
   ((smallToposMorphismTypeU B S hS g).adj.homEquiv _ _).symm
-    ((Sheaf.moduleSheafFunctor (structureRingSheaf B S hS X')).map
+    ((CategoryTheory.Sheaf.moduleSheafFunctor (structureRingSheaf B S hS X')).map
       ((modulePullbackAdjunction B S hS g).unit.app _))
 
 /-- **The inverse image of the inclusion of the defining ideal of `W`, followed by `g^♯`,
@@ -442,17 +444,17 @@ theorem inverseImage_map_submoduleInclSheafSets_comp_structureSharpRingInverseIm
       (sheafCompose (SmallEtale.topology B S hS X.obj) (forget RingCat.{u})).map
         (structureSharpRingInverseImage B S hS g) =
     inverseImageDefiningIdealToPullback B S hS W g ≫
-      (Sheaf.moduleSheafFunctor (structureRingSheaf B S hS X)).map
+      (CategoryTheory.Sheaf.moduleSheafFunctor (structureRingSheaf B S hS X)).map
         (idealSheafMap B S hS Z W g f hsq) ≫
       Stacks.Sheaves.ToposPullback.submoduleInclSheafSets (definingIdealSheaf B S hS X Z) := by
-  have e : (Sheaf.moduleSheafFunctor (structureRingSheaf B S hS X')).map
+  have e : (CategoryTheory.Sheaf.moduleSheafFunctor (structureRingSheaf B S hS X')).map
         ((modulePullbackAdjunction B S hS g).homEquiv _ _ (idealSheafMap B S hS Z W g f hsq)) =
-      (Sheaf.moduleSheafFunctor (structureRingSheaf B S hS X')).map
+      (CategoryTheory.Sheaf.moduleSheafFunctor (structureRingSheaf B S hS X')).map
           ((modulePullbackAdjunction B S hS g).unit.app _) ≫
         (smallToposMorphismTypeU B S hS g).pushforward.map
-          ((Sheaf.moduleSheafFunctor (structureRingSheaf B S hS X)).map
+          ((CategoryTheory.Sheaf.moduleSheafFunctor (structureRingSheaf B S hS X)).map
             (idealSheafMap B S hS Z W g f hsq)) :=
-    (congrArg (Sheaf.moduleSheafFunctor (structureRingSheaf B S hS X')).map
+    (congrArg (CategoryTheory.Sheaf.moduleSheafFunctor (structureRingSheaf B S hS X')).map
       (Adjunction.homEquiv_unit _ _ _ _)).trans (Functor.map_comp _ _ _)
   refine ((smallToposMorphismTypeU B S hS g).adj.homEquiv _ _).injective ?_
   refine ((Adjunction.homEquiv_naturality_left _ _ _).trans ?_).trans
@@ -462,7 +464,7 @@ theorem inverseImage_map_submoduleInclSheafSets_comp_structureSharpRingInverseIm
         (homEquiv_structureSharpRingInverseImage_set B S hS g)).trans ?_
   refine (moduleSheafFunctor_map_homEquiv_idealSheafMap_comp B S hS Z W g f hsq).symm.trans ?_
   refine Eq.trans ?_ (congrArg (fun φ ↦ φ ≫ (smallToposMorphismTypeU B S hS g).pushforward.map
-    ((Sheaf.moduleSheafFunctor (structureRingSheaf B S hS X)).map
+    ((CategoryTheory.Sheaf.moduleSheafFunctor (structureRingSheaf B S hS X)).map
       (idealSheafMap B S hS Z W g f hsq) ≫
       Stacks.Sheaves.ToposPullback.submoduleInclSheafSets (definingIdealSheaf B S hS X Z)))
     (Equiv.apply_symm_apply _ _).symm)
@@ -527,3 +529,4 @@ end Vanishing
 end AlgebraicGeometry.Space
 
 end
+end Stacks

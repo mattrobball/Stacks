@@ -71,13 +71,14 @@ vanishing of the higher direct images, Stacks 073H,
 * [Stacks Project, Lemma 69.3.3 (Tag 073H)](https://stacks.math.columbia.edu/tag/073H)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.modulePushforward_additive
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsLocallyBijective
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Abelian
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.Abelian
 open Stacks.Cohomology.SiteModules Stacks.Topos.AbelianPushforward
 
 attribute [local instance] AlgebraicGeometry.Space.enoughInjectives_sheaf_smallEtale
@@ -88,8 +89,9 @@ attribute [local instance] AlgebraicGeometry.Space.enoughInjectives_sheaf_smallE
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {X Y : AlgebraicSpaces B S hS}
 
 /-- The abelian sheaf underlying the direct image of an `𝒪_X`-module along a morphism of
@@ -141,7 +143,7 @@ and `𝓕` a quasi-coherent `𝒪_X`-module. For every étale scheme chart `V` o
 degree. -/
 theorem chartwiseIsZeroHigherDirectImage_of_isQuasicoherent (f : X ⟶ Y)
     (hf : IsAffineHom B S hS f.hom) (F : Modules.{u, u} B S hS X.obj X.property)
-    (hF : F.IsQuasicoherentOnSite) (n : ℕ) (hn : 0 < n) :
+    (hF : (SheafOfModules.IsQuasicoherentOnSite F)) (n : ℕ) (hn : 0 < n) :
     ChartwiseIsZeroHigherDirectImage B S hS f (relativelyRepresentable_of_isAffineHom B S hS f hf)
       F n := fun V =>
   isZero_rightDerived_modulePushforward_of_isAffineHom_of_isQuasicoherent B S hS
@@ -163,7 +165,7 @@ and the acyclicity of the direct image of an injective is
 `AlgebraicGeometry.Space.acyclicPushforwardOfInjective`. -/
 def cohomologyCollapseIsoOfIsAffineHomOfIsQuasicoherent (f : X ⟶ Y)
     (hf : IsAffineHom B S hS f.hom) (F : Modules.{u, u} B S hS X.obj X.property)
-    (hF : F.IsQuasicoherentOnSite) (i : ℕ) :
+    (hF : (SheafOfModules.IsQuasicoherentOnSite F)) (i : ℕ) :
     have := hasInjectiveResolutions_modules B S hS X.obj X.property
     have := enoughInjectives_modules B S hS Y.obj Y.property
     (((modulePushforward B S hS f ⋙ globalSectionsFunctor.{u + 1, u, u, u}
@@ -182,3 +184,5 @@ def cohomologyCollapseIsoOfIsAffineHomOfIsQuasicoherent (f : X ⟶ Y)
     (acyclicPushforwardOfInjective B S hS f) i
 
 end AlgebraicGeometry.Space
+end
+end Stacks

@@ -27,10 +27,11 @@ separable degree is a weighting.
 
 public section
 
-open AlgebraicGeometry
-open IsLocalRing
-open CategoryTheory
-open scoped TensorProduct
+namespace Stacks
+open _root_.AlgebraicGeometry
+open _root_.IsLocalRing
+open _root_.CategoryTheory
+open scoped _root_.TensorProduct
 
 universe u
 
@@ -382,7 +383,7 @@ private theorem isLocallyConstant_weightedFiberSum_of_isAffine
   have hcomposed := hconstant.comp_continuous V.isoSpec.hom.continuous
   simpa [Function.comp_def, ← Scheme.Hom.comp_apply] using hcomposed
 
-open CategoryTheory.Limits in
+open _root_.CategoryTheory.Limits in
 private theorem isLocallyConstant_weightedFiberSum_of_affineFinite
     (haffine : ∀ {U V : Scheme.{u}} [IsAffine U] [IsAffine V]
       (π : U ⟶ V) [IsFinite π] [IsLocallyNoetherian V]
@@ -410,7 +411,7 @@ private theorem isLocallyConstant_weightedFiberSum_of_affineFinite
     baseMap pullback.condition hY]
   exact haffine projection hV
 
-open CategoryTheory.Limits in
+open _root_.CategoryTheory.Limits in
 private theorem isWeighting_genericSeparableDegree_of_finite
     (hfinite : ∀ {U V : Scheme.{u}} (π : U ⟶ V) [IsFinite π]
       [IsLocallyNoetherian V] (hV : IsGeometricallyUnibranch V),
@@ -607,3 +608,4 @@ public theorem isWeighting_genericSeparableDegreeWeight
   exact isLocallyConstant_weightedFiberSum_of_isAffine π hV
 
 end AlgebraicGeometry
+end Stacks

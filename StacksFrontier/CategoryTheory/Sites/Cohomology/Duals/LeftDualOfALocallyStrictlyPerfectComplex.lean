@@ -86,37 +86,37 @@ variable {D : Type*} [Category D] [MonoidalCategory D] [Preadditive D]
   [∀ (X₁ X₂ X₃ X₄ : GradedObject ℤ D), GradedObject.HasTensor₄ObjExt X₁ X₂ X₃ X₄]
   (K : CochainComplex D ℤ) (E : ℤ → D) (q : ∀ i j : ℤ, i + j = 0 → ExactPairing (K.X i) (E j))
   (coev : 𝟙_ D ⟶ GradedObject.Monoidal.tensorObj K.X E 0)
-  (hc : GradedObject.Monoidal.IsAssembledCoev K.X E (dualPairing K E q) coev)
-  (hsep : IsSeparatedDegOne K (dualComplex K E q))
+  (hc : Stacks.CategoryTheory.GradedObject.Monoidal.IsAssembledCoev K.X E (Stacks.CochainComplex.dualPairing K E q) coev)
+  (hsep : Stacks.CochainComplex.IsSeparatedDegOne K (Stacks.CochainComplex.dualComplex K E q))
 
 /-- **The coevaluation of `exactPairingDualComplexOfComponents` has the prescribed components**:
 in degree zero, on the summand `K^n ⊗ E^{-n}`, it is the degreewise coevaluation `ηₙ`. -/
-theorem coevaluation_comp_πTensorObj_exactPairingDualComplexOfComponents (n : ℤ) :
-    (@ExactPairing.coevaluation' _ _ _ K (dualComplex K E q)
-        (exactPairingDualComplexOfComponents K E q coev hc hsep)).f 0 ≫
-        GradedObject.Monoidal.πTensorObj K.X E n (-n) 0 (add_neg_cancel n) =
+theorem _root_.Stacks.CochainComplex.coevaluation_comp_πTensorObj_exactPairingDualComplexOfComponents (n : ℤ) :
+    (@ExactPairing.coevaluation' _ _ _ K (Stacks.CochainComplex.dualComplex K E q)
+        (Stacks.CochainComplex.exactPairingDualComplexOfComponents K E q coev hc hsep)).f 0 ≫
+        Stacks.CategoryTheory.GradedObject.Monoidal.πTensorObj K.X E n (-n) 0 (add_neg_cancel n) =
       ((HomologicalComplex.tensorUnitIso D (ComplexShape.up ℤ)).inv 0 ≫
-        GradedObject.Monoidal.tensorUnit₀.hom) ≫ (dualPairing K E q n).coevaluation' := by
-  have h0 : (@ExactPairing.coevaluation' _ _ _ K (dualComplex K E q)
-      (exactPairingDualComplexOfComponents K E q coev hc hsep)).f 0 =
+        GradedObject.Monoidal.tensorUnit₀.hom) ≫ (Stacks.CochainComplex.dualPairing K E q n).coevaluation' := by
+  have h0 : (@ExactPairing.coevaluation' _ _ _ K (Stacks.CochainComplex.dualComplex K E q)
+      (Stacks.CochainComplex.exactPairingDualComplexOfComponents K E q coev hc hsep)).f 0 =
         (HomologicalComplex.tensorUnitIso D (ComplexShape.up ℤ)).inv 0 ≫
           GradedObject.Monoidal.tensorUnit₀.hom ≫ coev := by
     change (HomologicalComplex.tensorUnitIso D (ComplexShape.up ℤ)).inv 0 ≫
-        GradedObject.Monoidal.gradedCoevOf K.X E coev 0 = _
-    exact whisker_eq _ (GradedObject.Monoidal.gradedCoevOf_zero K.X E coev)
+        Stacks.CategoryTheory.GradedObject.Monoidal.gradedCoevOf K.X E coev 0 = _
+    exact whisker_eq _ (Stacks.CategoryTheory.GradedObject.Monoidal.gradedCoevOf_zero K.X E coev)
   rw [h0]
   exact (Category.assoc _ _ _).trans ((whisker_eq _ ((Category.assoc _ _ _).trans
     (whisker_eq _ (hc n)))).trans (Category.assoc _ _ _).symm)
 
 /-- **The evaluation of `exactPairingDualComplexOfComponents` is `ε = ∑ εₙ`**: in degree zero,
 on the summand `E^{-n} ⊗ K^n`, it is the degreewise evaluation `εₙ`. -/
-theorem ιTensorObj_comp_evaluation_exactPairingDualComplexOfComponents (n : ℤ) :
-    HomologicalComplex.ιTensorObj (dualComplex K E q) K (-n) n 0 (neg_add_cancel n) ≫
-        (@ExactPairing.evaluation' _ _ _ K (dualComplex K E q)
-          (exactPairingDualComplexOfComponents K E q coev hc hsep)).f 0 =
-      (dualPairing K E q n).evaluation' ≫ GradedObject.Monoidal.tensorUnit₀.inv ≫
+theorem _root_.Stacks.CochainComplex.ιTensorObj_comp_evaluation_exactPairingDualComplexOfComponents (n : ℤ) :
+    HomologicalComplex.ιTensorObj (Stacks.CochainComplex.dualComplex K E q) K (-n) n 0 (neg_add_cancel n) ≫
+        (@ExactPairing.evaluation' _ _ _ K (Stacks.CochainComplex.dualComplex K E q)
+          (Stacks.CochainComplex.exactPairingDualComplexOfComponents K E q coev hc hsep)).f 0 =
+      (Stacks.CochainComplex.dualPairing K E q n).evaluation' ≫ GradedObject.Monoidal.tensorUnit₀.inv ≫
         (HomologicalComplex.tensorUnitIso D (ComplexShape.up ℤ)).hom 0 :=
-  ι_evaluationHom_f_zero K (dualComplex K E q) (dualPairing K E q) _ n
+  Stacks.CochainComplex.ι_evaluationHom_f_zero K (Stacks.CochainComplex.dualComplex K E q) (Stacks.CochainComplex.dualPairing K E q) _ n
 
 end Components
 
@@ -218,7 +218,7 @@ theorem exists_isAssembledCoev (hK : IsLocallyStrictlyPerfect R K) :
       Stacks.SheafOfModules.Strict.monoidalCategory R.obj
         (Stacks.SheafOfModules.Tensor.ringSheaf R).property
     ∃ coev : 𝟙_ (Mod R) ⟶ GradedObject.Monoidal.tensorObj K.X (dualComplexX R K) 0,
-      GradedObject.Monoidal.IsAssembledCoev K.X (dualComplexX R K)
+      CategoryTheory.GradedObject.Monoidal.IsAssembledCoev K.X (dualComplexX R K)
         (CochainComplex.dualPairing K (dualComplexX R K) (dualComplexPairing R K hF)) coev := by
   classical
   let : MonoidalCategory (_root_.SheafOfModules.{max u v}
@@ -228,11 +228,11 @@ theorem exists_isAssembledCoev (hK : IsLocallyStrictlyPerfect R K) :
   obtain ⟨u, hu⟩ := CoproductSheafification.exists_hom_comp_eq
     (Stacks.SheafOfModules.Tensor.ringSheaf R) (tensorSummands R K (dualComplex R K hF) 0)
     (isLocallyFinitelySupported_tensorSummands R K (dualComplex R K hF) hK 0)
-    (fun idx => GradedObject.Monoidal.πTensorObj K.X (dualComplexX R K)
+    (fun idx => CategoryTheory.GradedObject.Monoidal.πTensorObj K.X (dualComplexX R K)
       (idx : ℤ × ℤ).1 (idx : ℤ × ℤ).2 0 idx.property)
-    (fun idx => GradedObject.Monoidal.ιTensorObj_πTensorObj_self K.X (dualComplexX R K)
+    (fun idx => CategoryTheory.GradedObject.Monoidal.ιTensorObj_πTensorObj_self K.X (dualComplexX R K)
       (idx : ℤ × ℤ).1 (idx : ℤ × ℤ).2 0 idx.property)
-    (fun idx jdx hne => GradedObject.Monoidal.ιTensorObj_πTensorObj_ne K.X (dualComplexX R K)
+    (fun idx jdx hne => CategoryTheory.GradedObject.Monoidal.ιTensorObj_πTensorObj_ne K.X (dualComplexX R K)
       (idx : ℤ × ℤ).1 (idx : ℤ × ℤ).2 (jdx : ℤ × ℤ).1 (jdx : ℤ × ℤ).2 0 jdx.property idx.property
       (fun hcon => hne (Subtype.ext (show (jdx : ℤ × ℤ) = (idx : ℤ × ℤ) from
         Prod.ext_iff.2 ⟨hcon.1, hcon.2⟩))))
@@ -262,11 +262,11 @@ theorem isSeparatedDegOne_dualComplex (hK : IsLocallyStrictlyPerfect R K) :
   exact CoproductSheafification.hom_ext_of_comp_eq
     (Stacks.SheafOfModules.Tensor.ringSheaf R) (tensorSummands R K (dualComplex R K hF) 1)
     (isLocallyFinitelySupported_tensorSummands R K (dualComplex R K hF) hK 1)
-    (fun idx => GradedObject.Monoidal.πTensorObj K.X (dualComplexX R K)
+    (fun idx => CategoryTheory.GradedObject.Monoidal.πTensorObj K.X (dualComplexX R K)
       (idx : ℤ × ℤ).1 (idx : ℤ × ℤ).2 1 idx.property)
-    (fun idx => GradedObject.Monoidal.ιTensorObj_πTensorObj_self K.X (dualComplexX R K)
+    (fun idx => CategoryTheory.GradedObject.Monoidal.ιTensorObj_πTensorObj_self K.X (dualComplexX R K)
       (idx : ℤ × ℤ).1 (idx : ℤ × ℤ).2 1 idx.property)
-    (fun idx jdx hne => GradedObject.Monoidal.ιTensorObj_πTensorObj_ne K.X (dualComplexX R K)
+    (fun idx jdx hne => CategoryTheory.GradedObject.Monoidal.ιTensorObj_πTensorObj_ne K.X (dualComplexX R K)
       (idx : ℤ × ℤ).1 (idx : ℤ × ℤ).2 (jdx : ℤ × ℤ).1 (jdx : ℤ × ℤ).2 1 jdx.property idx.property
       (fun hcon => hne (Subtype.ext (show (jdx : ℤ × ℤ) = (idx : ℤ × ℤ) from
         Prod.ext_iff.2 ⟨hcon.1, hcon.2⟩))))
@@ -341,7 +341,7 @@ theorem coevaluation_comp_πTensorObj_exactPairingDualComplexOfLocallyStrictlyPe
     (@ExactPairing.coevaluation' _ _ inferInstance K
         (dualComplexOfLocallyStrictlyPerfect R K hK)
         (exactPairingDualComplexOfLocallyStrictlyPerfect hK)).f 0 ≫
-        GradedObject.Monoidal.πTensorObj K.X (dualComplexX R K) n (-n) 0 (add_neg_cancel n) =
+        CategoryTheory.GradedObject.Monoidal.πTensorObj K.X (dualComplexX R K) n (-n) 0 (add_neg_cancel n) =
       ((HomologicalComplex.tensorUnitIso (Mod R) (ComplexShape.up ℤ)).inv 0 ≫
         GradedObject.Monoidal.tensorUnit₀.hom) ≫
         (dualComplexPairing R K
@@ -474,7 +474,7 @@ theorem isLeftDual_dualComplexOfLocallyStrictlyPerfect (hK : IsLocallyStrictlyPe
         (dualComplexOfLocallyStrictlyPerfect R K hK),
       (∀ n : ℤ, (@ExactPairing.coevaluation' _ _ inferInstance K
           (dualComplexOfLocallyStrictlyPerfect R K hK) P).f 0 ≫
-          GradedObject.Monoidal.πTensorObj K.X (dualComplexX R K) n (-n) 0 (add_neg_cancel n) =
+          CategoryTheory.GradedObject.Monoidal.πTensorObj K.X (dualComplexX R K) n (-n) 0 (add_neg_cancel n) =
         ((HomologicalComplex.tensorUnitIso (Mod R) (ComplexShape.up ℤ)).inv 0 ≫
           GradedObject.Monoidal.tensorUnit₀.hom) ≫
           (dualComplexPairing R K

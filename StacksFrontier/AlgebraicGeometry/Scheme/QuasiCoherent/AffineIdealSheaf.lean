@@ -60,49 +60,51 @@ sheaf itself. The statement is an existential rather than a named isomorphism be
 classification offers no canonical choice.
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 open Stacks.LocalCohomology (specIdealSheaf coe_support_specIdealSheaf)
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- The ideal of global sections of the ideal sheaf cut out by `I` is the ideal `I` pushed
 forward along `A ≅ Γ(Spec A, ⊤)`. -/
 theorem ideal_specIdealSheaf_top {A : Type u} [CommRing A] (I : Ideal A) :
-    (specIdealSheaf A I).ideal ⟨⊤, isAffineOpen_top _⟩ =
-      I.map (Scheme.ΓSpecIso (CommRingCat.of A)).inv.hom := by
+    (specIdealSheaf A I).ideal ⟨⊤, AlgebraicGeometry.isAffineOpen_top _⟩ =
+      I.map (AlgebraicGeometry.Scheme.ΓSpecIso (CommRingCat.of A)).inv.hom := by
   simp [specIdealSheaf]
 
 /-- The inverse of `AlgebraicGeometry.Scheme.ΓSpecIso` is injective, being an isomorphism. -/
 private theorem injective_ΓSpecIso_inv (A : Type u) [CommRing A] :
-    Function.Injective (Scheme.ΓSpecIso (CommRingCat.of A)).inv.hom :=
-  (ConcreteCategory.bijective_of_isIso (Scheme.ΓSpecIso (CommRingCat.of A)).inv).1
+    Function.Injective (AlgebraicGeometry.Scheme.ΓSpecIso (CommRingCat.of A)).inv.hom :=
+  (ConcreteCategory.bijective_of_isIso (AlgebraicGeometry.Scheme.ΓSpecIso (CommRingCat.of A)).inv).1
 
 private theorem surjective_ΓSpecIso_inv (A : Type u) [CommRing A] :
-    Function.Surjective (Scheme.ΓSpecIso (CommRingCat.of A)).inv.hom :=
-  (ConcreteCategory.bijective_of_isIso (Scheme.ΓSpecIso (CommRingCat.of A)).inv).2
+    Function.Surjective (AlgebraicGeometry.Scheme.ΓSpecIso (CommRingCat.of A)).inv.hom :=
+  (ConcreteCategory.bijective_of_isIso (AlgebraicGeometry.Scheme.ΓSpecIso (CommRingCat.of A)).inv).2
 
 /-- Pushing an ideal of `A` forward to `Γ(Spec A, ⊤)` and pulling it back again gives it
 back. -/
 private theorem map_ΓSpecIso_hom_map_inv {A : Type u} [CommRing A] (I : Ideal A) :
-    (I.map (Scheme.ΓSpecIso (CommRingCat.of A)).inv.hom).map
-        (Scheme.ΓSpecIso (CommRingCat.of A)).hom.hom = I := by
+    (I.map (AlgebraicGeometry.Scheme.ΓSpecIso (CommRingCat.of A)).inv.hom).map
+        (AlgebraicGeometry.Scheme.ΓSpecIso (CommRingCat.of A)).hom.hom = I := by
   rw [Ideal.map_map]
   refine (congrArg (Ideal.map · I) ?_).trans (Ideal.map_id I)
-  change (Scheme.ΓSpecIso (CommRingCat.of A)).hom.hom.comp
-    (Scheme.ΓSpecIso (CommRingCat.of A)).inv.hom = RingHom.id A
-  rw [← CommRingCat.hom_comp, (Scheme.ΓSpecIso (CommRingCat.of A)).inv_hom_id]
+  change (AlgebraicGeometry.Scheme.ΓSpecIso (CommRingCat.of A)).hom.hom.comp
+    (AlgebraicGeometry.Scheme.ΓSpecIso (CommRingCat.of A)).inv.hom = RingHom.id A
+  rw [← CommRingCat.hom_comp, (AlgebraicGeometry.Scheme.ΓSpecIso (CommRingCat.of A)).inv_hom_id]
   rfl
 
 /-- **The dictionary is order reflecting.** -/
 @[simp]
 theorem specIdealSheaf_le_iff {A : Type u} [CommRing A] {I J : Ideal A} :
     specIdealSheaf A I ≤ specIdealSheaf A J ↔ I ≤ J := by
-  refine ⟨fun h => ?_, fun h => Scheme.IdealSheafData.le_of_isAffine ?_⟩
-  · have h' := h ⟨⊤, isAffineOpen_top _⟩
+  refine ⟨fun h => ?_, fun h => AlgebraicGeometry.Scheme.IdealSheafData.le_of_isAffine ?_⟩
+  · have h' := h ⟨⊤, AlgebraicGeometry.isAffineOpen_top _⟩
     rw [ideal_specIdealSheaf_top, ideal_specIdealSheaf_top] at h'
     rw [← map_ΓSpecIso_hom_map_inv I, ← map_ΓSpecIso_hom_map_inv J]
     exact Ideal.map_mono h'
@@ -116,22 +118,22 @@ theorem specIdealSheaf_injective (A : Type u) [CommRing A] :
 
 /-- **Every quasi-coherent ideal sheaf on `Spec A` is cut out by an ideal of `A`.** -/
 theorem exists_eq_specIdealSheaf (A : Type u) [CommRing A]
-    (J : (Spec (CommRingCat.of A)).IdealSheafData) :
+    (J : (AlgebraicGeometry.Spec (CommRingCat.of A)).IdealSheafData) :
     ∃ I : Ideal A, J = specIdealSheaf A I := by
-  refine ⟨(J.ideal ⟨⊤, isAffineOpen_top _⟩).map
-    (Scheme.ΓSpecIso (CommRingCat.of A)).hom.hom, Scheme.IdealSheafData.ext_of_isAffine ?_⟩
+  refine ⟨(J.ideal ⟨⊤, AlgebraicGeometry.isAffineOpen_top _⟩).map
+    (AlgebraicGeometry.Scheme.ΓSpecIso (CommRingCat.of A)).hom.hom, AlgebraicGeometry.Scheme.IdealSheafData.ext_of_isAffine ?_⟩
   rw [ideal_specIdealSheaf_top, Ideal.map_map]
-  refine Eq.symm ((congrArg (Ideal.map · (J.ideal ⟨⊤, isAffineOpen_top _⟩)) ?_).trans
+  refine Eq.symm ((congrArg (Ideal.map · (J.ideal ⟨⊤, AlgebraicGeometry.isAffineOpen_top _⟩)) ?_).trans
     (Ideal.map_id _))
-  change (Scheme.ΓSpecIso (CommRingCat.of A)).inv.hom.comp
-    (Scheme.ΓSpecIso (CommRingCat.of A)).hom.hom = RingHom.id _
-  rw [← CommRingCat.hom_comp, (Scheme.ΓSpecIso (CommRingCat.of A)).hom_inv_id]
+  change (AlgebraicGeometry.Scheme.ΓSpecIso (CommRingCat.of A)).inv.hom.comp
+    (AlgebraicGeometry.Scheme.ΓSpecIso (CommRingCat.of A)).hom.hom = RingHom.id _
+  rw [← CommRingCat.hom_comp, (AlgebraicGeometry.Scheme.ΓSpecIso (CommRingCat.of A)).hom_inv_id]
   rfl
 
 /-- **The ideals of `A` and the quasi-coherent ideal sheaves on `Spec A` are the same ordered
 set.** -/
 noncomputable def specIdealSheafOrderIso (A : Type u) [CommRing A] :
-    Ideal A ≃o (Spec (CommRingCat.of A)).IdealSheafData :=
+    Ideal A ≃o (AlgebraicGeometry.Spec (CommRingCat.of A)).IdealSheafData :=
   RelIso.ofSurjective ⟨⟨specIdealSheaf A, specIdealSheaf_injective A⟩, specIdealSheaf_le_iff⟩
     fun J => (exists_eq_specIdealSheaf A J).imp fun _ h => h.symm
 
@@ -145,7 +147,7 @@ theorem specIdealSheafOrderIso_apply {A : Type u} [CommRing A] (I : Ideal A) :
 @[simp]
 theorem specIdealSheaf_bot (A : Type u) [CommRing A] :
     specIdealSheaf A (⊥ : Ideal A) = ⊥ := by
-  refine Scheme.IdealSheafData.ext_of_isAffine ?_
+  refine AlgebraicGeometry.Scheme.IdealSheafData.ext_of_isAffine ?_
   rw [ideal_specIdealSheaf_top]
   simp
 
@@ -153,9 +155,9 @@ theorem specIdealSheaf_bot (A : Type u) [CommRing A] :
 @[simp]
 theorem specIdealSheaf_top (A : Type u) [CommRing A] :
     specIdealSheaf A (⊤ : Ideal A) = ⊤ := by
-  refine Scheme.IdealSheafData.ext_of_isAffine ?_
+  refine AlgebraicGeometry.Scheme.IdealSheafData.ext_of_isAffine ?_
   rw [ideal_specIdealSheaf_top]
-  simpa using Ideal.map_top (Scheme.ΓSpecIso (CommRingCat.of A)).inv.hom
+  simpa using Ideal.map_top (AlgebraicGeometry.Scheme.ΓSpecIso (CommRingCat.of A)).inv.hom
 
 /-- **The closed subscheme cut out by `I` is empty exactly when `I` is the improper ideal.** -/
 theorem specIdealSheaf_eq_top_iff {A : Type u} [CommRing A] {I : Ideal A} :
@@ -166,12 +168,12 @@ theorem specIdealSheaf_eq_top_iff {A : Type u} [CommRing A] {I : Ideal A} :
 /-- **The ideal sheaf cut out by `I` is of finite type exactly when `I` is finitely
 generated.** -/
 theorem isFiniteType_specIdealSheaf_iff {A : Type u} [CommRing A] {I : Ideal A} :
-    (specIdealSheaf A I).IsFiniteType ↔ I.FG := by
+    (Scheme.IdealSheafData.IsFiniteType (specIdealSheaf A I)) ↔ I.FG := by
   refine ⟨fun h => ?_, fun h U => ?_⟩
-  · have hmap := h ⟨⊤, isAffineOpen_top _⟩
+  · have hmap := h ⟨⊤, AlgebraicGeometry.isAffineOpen_top _⟩
     rw [ideal_specIdealSheaf_top] at hmap
     exact map_ΓSpecIso_hom_map_inv I ▸ hmap.map _
-  · rw [specIdealSheaf, Scheme.IdealSheafData.ofIdealTop_ideal, Ideal.map_map]
+  · rw [specIdealSheaf, AlgebraicGeometry.Scheme.IdealSheafData.ofIdealTop_ideal, Ideal.map_map]
     exact h.map _
 
 /-- **The inclusion of the closed subscheme cut out by `I` is a thickening exactly when `I` is
@@ -185,42 +187,43 @@ theorem isThickening_subschemeι_specIdealSheaf_iff {A : Type u} [CommRing A] {I
 /-- Pulling an ideal of `A` back along `Γ(Spec A, ⊤) ≅ A` is pushing it forward along the
 inverse isomorphism. -/
 private theorem comap_ΓSpecIso_hom {A : Type u} [CommRing A] (I : Ideal A) :
-    I.comap (Scheme.ΓSpecIso (CommRingCat.of A)).hom.hom =
-      I.map (Scheme.ΓSpecIso (CommRingCat.of A)).inv.hom :=
-  (Ideal.map_symm (Scheme.ΓSpecIso (CommRingCat.of A)).commRingCatIsoToRingEquiv).symm
+    I.comap (AlgebraicGeometry.Scheme.ΓSpecIso (CommRingCat.of A)).hom.hom =
+      I.map (AlgebraicGeometry.Scheme.ΓSpecIso (CommRingCat.of A)).inv.hom :=
+  (Ideal.map_symm (AlgebraicGeometry.Scheme.ΓSpecIso (CommRingCat.of A)).commRingCatIsoToRingEquiv).symm
 
 /-- **The ideal sheaf cut out by `I` is the kernel of the spectrum of the quotient map.** -/
 theorem ker_specMap_quotientMk {A : Type u} [CommRing A] (I : Ideal A) :
-    (Spec.map (CommRingCat.ofHom (Ideal.Quotient.mk I))).ker = specIdealSheaf A I := by
-  rw [Scheme.ker_of_isAffine, specIdealSheaf]
+    (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (Ideal.Quotient.mk I))).ker = specIdealSheaf A I := by
+  rw [AlgebraicGeometry.Scheme.ker_of_isAffine, specIdealSheaf]
   congr 1
-  have happ : (Spec.map (CommRingCat.ofHom (Ideal.Quotient.mk I))).appTop =
-      (Scheme.ΓSpecIso (CommRingCat.of A)).hom ≫
+  have happ : (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (Ideal.Quotient.mk I))).appTop =
+      (AlgebraicGeometry.Scheme.ΓSpecIso (CommRingCat.of A)).hom ≫
         CommRingCat.ofHom (Ideal.Quotient.mk I) ≫
-          (Scheme.ΓSpecIso (CommRingCat.of (A ⧸ I))).inv := by
+          (AlgebraicGeometry.Scheme.ΓSpecIso (CommRingCat.of (A ⧸ I))).inv := by
     simp
   rw [happ]
-  change RingHom.ker ((Scheme.ΓSpecIso (CommRingCat.of (A ⧸ I))).inv.hom.comp
-    ((Ideal.Quotient.mk I).comp (Scheme.ΓSpecIso (CommRingCat.of A)).hom.hom)) = _
+  change RingHom.ker ((AlgebraicGeometry.Scheme.ΓSpecIso (CommRingCat.of (A ⧸ I))).inv.hom.comp
+    ((Ideal.Quotient.mk I).comp (AlgebraicGeometry.Scheme.ΓSpecIso (CommRingCat.of A)).hom.hom)) = _
   rw [RingHom.ker_comp_of_injective _ (injective_ΓSpecIso_inv (A ⧸ I)),
     ← RingHom.comap_ker, Ideal.mk_ker, comap_ΓSpecIso_hom]
 
 /-- **The closed subscheme cut out by `I` is the spectrum of `A ⧸ I`.** The inclusion of the
 closed subscheme into `Spec A` becomes the spectrum of the quotient map `A → A ⧸ I`. -/
 theorem exists_subschemeIso_specIdealSheaf {A : Type u} [CommRing A] (I : Ideal A) :
-    ∃ e : (specIdealSheaf A I).subscheme ≅ Spec (CommRingCat.of (A ⧸ I)),
+    ∃ e : (specIdealSheaf A I).subscheme ≅ AlgebraicGeometry.Spec (CommRingCat.of (A ⧸ I)),
       (specIdealSheaf A I).subschemeι =
-        e.hom ≫ Spec.map (CommRingCat.ofHom (Ideal.Quotient.mk I)) := by
+        e.hom ≫ AlgebraicGeometry.Spec.map (CommRingCat.ofHom (Ideal.Quotient.mk I)) := by
   obtain ⟨J, e, he⟩ :=
-    IsClosedImmersion.Spec_iff.mp
-      (inferInstance : IsClosedImmersion (specIdealSheaf A I).subschemeι)
+    AlgebraicGeometry.IsClosedImmersion.Spec_iff.mp
+      (inferInstance : AlgebraicGeometry.IsClosedImmersion (specIdealSheaf A I).subschemeι)
   have hJ : J = I := by
     refine specIdealSheaf_injective A ?_
-    rw [← ker_specMap_quotientMk J, ← Scheme.Hom.ker_comp_of_isIso e.hom, ← he,
-      Scheme.IdealSheafData.ker_subschemeι]
+    rw [← ker_specMap_quotientMk J, ← AlgebraicGeometry.Scheme.Hom.ker_comp_of_isIso e.hom, ← he,
+      AlgebraicGeometry.Scheme.IdealSheafData.ker_subschemeι]
   subst hJ
   exact ⟨e, he⟩
 
 end AlgebraicGeometry
 
 end
+end Stacks

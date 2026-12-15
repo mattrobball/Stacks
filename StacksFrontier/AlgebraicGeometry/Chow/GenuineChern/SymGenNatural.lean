@@ -44,8 +44,8 @@ variable {X : Scheme.{u}} {E₁ E₂ : X.Modules} (g : E₁ ⟶ E₂)
 `Stacks.SymGraded.siteGen`, precomposed with the identification of the sheafification of `ℰ`
 with `ℰ`. -/
 theorem symmetricAlgebraGen_eq (E : X.Modules) :
-    Scheme.Modules.symmetricAlgebraGen X E =
-      (Scheme.Modules.sheafificationIso X E).inv ≫
+    AlgebraicGeometry.Scheme.Modules.symmetricAlgebraGen X E =
+      (AlgebraicGeometry.Scheme.Modules.sheafificationIso X E).inv ≫
         (PresheafOfModules.sheafification (𝟙 X.ringCatSheaf.obj)).map
           (Stacks.SymGraded.siteGen E.val) :=
   rfl
@@ -59,8 +59,8 @@ theorem iso_inv_hom_val_app {A B : X.Modules} (e : A ≅ B) (U : (Opens X.carrie
 sections. -/
 theorem sheafificationIso_inv_naturality_apply (U : X.Opens) (x : Γ(E₁, U)) :
     ((PresheafOfModules.sheafification (𝟙 X.ringCatSheaf.obj)).map g.val).val.app (op U)
-        ((Scheme.Modules.sheafificationIso X E₁).inv.val.app (op U) x) =
-      (Scheme.Modules.sheafificationIso X E₂).inv.val.app (op U) (g.val.app (op U) x) :=
+        ((AlgebraicGeometry.Scheme.Modules.sheafificationIso X E₁).inv.val.app (op U) x) =
+      (AlgebraicGeometry.Scheme.Modules.sheafificationIso X E₂).inv.val.app (op U) (g.val.app (op U) x) :=
   congrArg (fun θ ↦ θ.val.app (op U) x)
     ((asIso (PresheafOfModules.sheafificationAdjunction
       (𝟙 X.ringCatSheaf.obj)).counit).inv.naturality g).symm
@@ -69,8 +69,8 @@ theorem sheafificationIso_inv_naturality_apply (U : X.Opens) (x : Γ(E₁, U)) :
 of `ℰ₁` over any open. -/
 theorem schemeSymAlgebraHom_symmetricAlgebraGen_apply (U : X.Opens) (x : Γ(E₁, U)) :
     ((Stacks.SymGraded.schemeSymAlgebraHom g).app 1).val.app (op U)
-        ((Scheme.Modules.symmetricAlgebraGen X E₁).val.app (op U) x) =
-      (Scheme.Modules.symmetricAlgebraGen X E₂).val.app (op U) (g.val.app (op U) x) := by
+        ((AlgebraicGeometry.Scheme.Modules.symmetricAlgebraGen X E₁).val.app (op U) x) =
+      (AlgebraicGeometry.Scheme.Modules.symmetricAlgebraGen X E₂).val.app (op U) (g.val.app (op U) x) := by
   have hpre : Stacks.SymGraded.siteGen E₁.val ≫ Stacks.SymGraded.siteGradedPieceMap g.val 1 =
       g.val ≫ Stacks.SymGraded.siteGen E₂.val := by
     ext ⟨W⟩ m
@@ -89,19 +89,19 @@ theorem schemeSymAlgebraHom_symmetricAlgebraGen_apply (U : X.Opens) (x : Γ(E₁
   change ((Stacks.SymGraded.schemeSymAlgebraHom g).app 1).val.app (op U)
       (((PresheafOfModules.sheafification (𝟙 X.ringCatSheaf.obj)).map
         (Stacks.SymGraded.siteGen E₁.val)).val.app (op U)
-          ((Scheme.Modules.sheafificationIso X E₁).inv.val.app (op U) x)) =
+          ((AlgebraicGeometry.Scheme.Modules.sheafificationIso X E₁).inv.val.app (op U) x)) =
     ((PresheafOfModules.sheafification (𝟙 X.ringCatSheaf.obj)).map
         (Stacks.SymGraded.siteGen E₂.val)).val.app (op U)
-      ((Scheme.Modules.sheafificationIso X E₂).inv.val.app (op U) (g.val.app (op U) x))
+      ((AlgebraicGeometry.Scheme.Modules.sheafificationIso X E₂).inv.val.app (op U) (g.val.app (op U) x))
   rw [← sheafificationIso_inv_naturality_apply]
   exact congrArg (fun θ ↦ θ.val.app (op U)
-    ((Scheme.Modules.sheafificationIso X E₁).inv.val.app (op U) x)) hS
+    ((AlgebraicGeometry.Scheme.Modules.sheafificationIso X E₁).inv.val.app (op U) x)) hS
 
 /-- **The degree-one generator of the symmetric algebra is natural**: `ι_{ℰ₁} ≫ Sym(g)₁ =
 g ≫ ι_{ℰ₂}`. -/
 theorem symmetricAlgebraGen_comp_schemeSymAlgebraHom :
-    Scheme.Modules.symmetricAlgebraGen X E₁ ≫ (Stacks.SymGraded.schemeSymAlgebraHom g).app 1 =
-      g ≫ Scheme.Modules.symmetricAlgebraGen X E₂ := by
+    AlgebraicGeometry.Scheme.Modules.symmetricAlgebraGen X E₁ ≫ (Stacks.SymGraded.schemeSymAlgebraHom g).app 1 =
+      g ≫ AlgebraicGeometry.Scheme.Modules.symmetricAlgebraGen X E₂ := by
   ext U x
   exact schemeSymAlgebraHom_symmetricAlgebraGen_apply g U.unop x
 
@@ -113,9 +113,9 @@ theorem sectionHom_of_symmetricAlgebraGen
     (hqc₂ : Stacks.SymGraded.IsQuasicoherentPieces E₂) (U : X.Opens) (x : Γ(E₁, U)) :
     (Stacks.SymGraded.schemeSheafGradedAlgebraHom g hqc₁ hqc₂).sectionHom U
         (DirectSum.of ((Stacks.SymGraded.schemeSheafGradedAlgebra E₁ hqc₁).sectionPieces U) 1
-          ((Scheme.Modules.symmetricAlgebraGen X E₁).val.app (op U) x)) =
+          ((AlgebraicGeometry.Scheme.Modules.symmetricAlgebraGen X E₁).val.app (op U) x)) =
       DirectSum.of ((Stacks.SymGraded.schemeSheafGradedAlgebra E₂ hqc₂).sectionPieces U) 1
-        ((Scheme.Modules.symmetricAlgebraGen X E₂).val.app (op U) (g.val.app (op U) x)) :=
+        ((AlgebraicGeometry.Scheme.Modules.symmetricAlgebraGen X E₂).val.app (op U) (g.val.app (op U) x)) :=
   (Stacks.AlgebraicGeometry.RelativeProjMapDomain.SheafGradedAlgebraHom.sectionHom_of
     (Stacks.SymGraded.schemeSheafGradedAlgebraHom g hqc₁ hqc₂) U _).trans
     (congrArg (DirectSum.of _ 1) (schemeSymAlgebraHom_symmetricAlgebraGen_apply g U x))

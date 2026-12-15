@@ -21,13 +21,15 @@ algebraic content of (1) ⟹ (2) of Stacks 0DJ8, through Algebra, Lemma 00HN.
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits MonoidalCategory
-open scoped TensorProduct ChangeOfRings
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits MonoidalCategory
+open scoped _root_.TensorProduct ChangeOfRings
 open CochainComplex.DerivedExtensionScalars
 
 universe u
 
 namespace RingTheory.TorIndependence
+open scoped _root_.RingTheory
 
 attribute [local instance 10000] HasDerivedCategory.standard
 attribute [local instance] Algebra.TensorProduct.rightAlgebra
@@ -46,7 +48,7 @@ theorem bijective_localizedModule_map_of_isIso_local
     (hpush : Function.Bijective (baseChangeTensorRingMap (R := R) (A := A) (R' := R') (A' := A')))
     {F : CochainComplex (ModuleCat.{u} R₀) ℤ}
     (ε : F ⟶ (CochainComplex.singleFunctor (ModuleCat.{u} R₀) 0).obj (ModuleCat.of R₀ R'))
-    (hF : F.KFlat) [QuasiIso ε]
+    (hF : (Stacks.CochainComplex.KFlat F)) [QuasiIso ε]
     (M : CochainComplex (ModuleCat.{u} A) ℤ) (N : CochainComplex (ModuleCat.{u} A') ℤ)
     (ψ₀ : ((ModuleCat.extendScalars (algebraMap A A')).mapHomologicalComplex
       (ComplexShape.up ℤ)).obj M ⟶ N)
@@ -95,7 +97,7 @@ theorem quasiIso_of_bijective_localizedModule_map
     (hpush : Function.Bijective (baseChangeTensorRingMap (R := R) (A := A) (R' := R') (A' := A')))
     {F : CochainComplex (ModuleCat.{u} R₀) ℤ}
     (ε : F ⟶ (CochainComplex.singleFunctor (ModuleCat.{u} R₀) 0).obj (ModuleCat.of R₀ R'))
-    (hF : F.KFlat) [QuasiIso ε]
+    (hF : (Stacks.CochainComplex.KFlat F)) [QuasiIso ε]
     (M : CochainComplex (ModuleCat.{u} A) ℤ) (N : CochainComplex (ModuleCat.{u} A') ℤ)
     (ψ₀ : ((ModuleCat.extendScalars (algebraMap A A')).mapHomologicalComplex
       (ComplexShape.up ℤ)).obj M ⟶ N)
@@ -104,7 +106,7 @@ theorem quasiIso_of_bijective_localizedModule_map
         ((DerivedCategory.homologyFunctor (ModuleCat.{u} B₀) n).map
           (DerivedCategory.Q.map (modelKappa (R := R) (A := A) (R' := R') (A' := A') (R₀ := R₀)
             ε M N ψ₀))).hom))
-    (P : CochainComplex (ModuleCat.{u} R) ℤ) (hP : P.KFlat)
+    (P : CochainComplex (ModuleCat.{u} R) ℤ) (hP : (Stacks.CochainComplex.KFlat P))
     (π : P ⟶ ((ModuleCat.restrictScalars (algebraMap R A)).mapHomologicalComplex
       (ComplexShape.up ℤ)).obj M) [QuasiIso π]
     (κ₀ : ((ModuleCat.extendScalars (algebraMap R R')).mapHomologicalComplex
@@ -119,3 +121,4 @@ theorem quasiIso_of_bijective_localizedModule_map
       fun q _ => h n q
 
 end RingTheory.TorIndependence
+end Stacks

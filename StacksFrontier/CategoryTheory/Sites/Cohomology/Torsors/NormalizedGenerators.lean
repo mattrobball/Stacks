@@ -86,7 +86,7 @@ universe u v w
 
 namespace Stacks.Cohomology.Torsors.Generators
 
-variable (X : RingedSite.{u, v, w})
+variable (X : AlgebraicGeometry.RingedSite.{u, v, w})
     [X.J.WEqualsLocallyBijective AddCommGrpCat.{w}]
     [HasWeakSheafify X.J AddCommGrpCat.{w}]
 
@@ -229,7 +229,7 @@ theorem mem_generatorSieve_iff (L : SheafOfModules.{w} (Stacks.SheafOfModules.Te
     (generatorSieve X L U).arrows f ↔ Nonempty (GeneratorSections' X L V) := Iff.rfl
 
 /-- On a locally ringed site the generator sieve of an invertible module covers. -/
-theorem generatorSieve_mem (hX : RingedSite.IsLocallyRinged X)
+theorem generatorSieve_mem (hX : AlgebraicGeometry.RingedSite.IsLocallyRinged X)
     (L : SheafOfModules.{w} (Stacks.SheafOfModules.Tensor.ringSheaf X.O))
     (hL : IsInvertible X.O.obj (Stacks.SheafOfModules.Tensor.ringSheaf X.O).property L) (U : X.C) :
     generatorSieve X L U ∈ X.J U := by
@@ -241,7 +241,7 @@ theorem generatorSieve_mem (hX : RingedSite.IsLocallyRinged X)
 /-- **The normalized local generators exist locally.** Given local `n`-th roots of units, every
 object of a locally ringed site is covered by objects over which the pair has a normalized local
 generator. -/
-theorem exists_cover_normalized (hX : RingedSite.IsLocallyRinged X)
+theorem exists_cover_normalized (hX : AlgebraicGeometry.RingedSite.IsLocallyRinged X)
     (L : SheafOfModules.{w} (Stacks.SheafOfModules.Tensor.ringSheaf X.O))
     (hL : IsInvertible X.O.obj (Stacks.SheafOfModules.Tensor.ringSheaf X.O).property L) (n : ℕ)
     (al : tpow X L n ≅ SheafOfModules.unit (Stacks.SheafOfModules.Tensor.ringSheaf X.O))

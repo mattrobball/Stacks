@@ -83,11 +83,13 @@ Transparency gotchas:
 
 @[expose] public section
 
+namespace Stacks
 open CategoryTheory CategoryTheory.Limits TopologicalSpace Opposite
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- **Step (ii) of the one-affine-open step of Tag 07RN, from the shrinking condition.**  Let the
 vertex of a limiting cone over a cofiltered diagram of qcqs schemes with affine transitions be an
@@ -96,33 +98,34 @@ open subscheme of an affine scheme `Y`, and let the standard opens of finitely m
 immersion into the spectrum of the fibre product of `Γ(Y, ⊤)` with the sections of that stage
 over the sections of the vertex. -/
 lemma exists_stage_isOpenImmersion_toSpecΓ_comp_SpecMap_snd {I : Type u} [Category.{u} I]
-    [IsCofiltered I] (D : I ⥤ Scheme.{u}) (c : Cone D) (hc : IsLimit c)
-    [∀ {i j : I} (f : i ⟶ j), IsAffineHom (D.map f)]
+    [IsCofiltered I] (D : I ⥤ AlgebraicGeometry.Scheme.{u}) (c : Cone D) (hc : IsLimit c)
+    [∀ {i j : I} (f : i ⟶ j), AlgebraicGeometry.IsAffineHom (D.map f)]
     [∀ i, CompactSpace (D.obj i)] [∀ i, QuasiSeparatedSpace (D.obj i)]
-    {Y : Scheme.{u}} [IsAffine Y] (jVY : c.pt ⟶ Y) [IsOpenImmersion jVY]
+    {Y : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsAffine Y] (jVY : c.pt ⟶ Y) [AlgebraicGeometry.IsOpenImmersion jVY]
     {n : ℕ} (g : Fin n → Γ(Y, ⊤)) (hin : ∀ l, Y.basicOpen (g l) ≤ jVY.opensRange)
     (hcover : jVY.opensRange ≤ ⨆ l, Y.basicOpen (g l)) :
     ∃ (j : I) (f : Fin n → Γ(D.obj j, ⊤)),
       (∀ l, (c.π.app j).appTop (f l) = jVY.appTop (g l)) ∧
-        IsOpenImmersion ((D.obj j).toSpecΓ ≫ Spec.map (Stacks.FibreProduct.snd jVY.appTop
-          ((Scheme.Γ.mapCocone c.op).ι.app (op j)))) := by
-  have hcpt : CompactSpace c.pt := Scheme.compactSpace_of_isLimit D c hc
-  have : c.pt.IsQuasiAffine := Scheme.IsQuasiAffine.of_isImmersion jVY
-  have haff : ∀ l, IsAffineOpen (c.pt.basicOpen (jVY.appTop (g l))) := fun l ↦ by
-    rw [← Scheme.preimage_basicOpen_top,
-      ← Scheme.Hom.isAffineOpen_iff_of_isOpenImmersion jVY,
+        AlgebraicGeometry.IsOpenImmersion ((D.obj j).toSpecΓ ≫ AlgebraicGeometry.Spec.map (Stacks.FibreProduct.snd jVY.appTop
+          ((AlgebraicGeometry.Scheme.Γ.mapCocone c.op).ι.app (op j)))) := by
+  have hcpt : CompactSpace c.pt := AlgebraicGeometry.Scheme.compactSpace_of_isLimit D c hc
+  have : c.pt.IsQuasiAffine := AlgebraicGeometry.Scheme.IsQuasiAffine.of_isImmersion jVY
+  have haff : ∀ l, AlgebraicGeometry.IsAffineOpen (c.pt.basicOpen (jVY.appTop (g l))) := fun l ↦ by
+    rw [← AlgebraicGeometry.Scheme.preimage_basicOpen_top,
+      ← AlgebraicGeometry.Scheme.Hom.isAffineOpen_iff_of_isOpenImmersion jVY,
       show jVY ''ᵁ (jVY ⁻¹ᵁ Y.basicOpen (g l)) = Y.basicOpen (g l) from
         Opens.ext (Set.image_preimage_eq_of_subset fun x hx ↦ hin l hx)]
-    exact (isAffineOpen_top Y).basicOpen (g l)
+    exact (AlgebraicGeometry.isAffineOpen_top Y).basicOpen (g l)
   have hcov : ⨆ l, c.pt.basicOpen (jVY.appTop (g l)) = ⊤ := by
     refine top_unique fun x _ ↦ Opens.mem_iSup.mpr ?_
     obtain ⟨l, hl⟩ := Opens.mem_iSup.mp (hcover ⟨x, rfl⟩)
-    exact ⟨l, (Scheme.preimage_basicOpen_top jVY (g l)).le hl⟩
+    exact ⟨l, (AlgebraicGeometry.Scheme.preimage_basicOpen_top jVY (g l)).le hl⟩
   obtain ⟨j, f, hf, haff', hcov'⟩ :=
     exists_stage_affine_basicOpen_cover D c hc (fun l ↦ jVY.appTop (g l)) haff hcov
   have : (D.obj j).IsQuasiAffine :=
     Scheme.isQuasiAffine_of_iSup_basicOpen_eq_top (D.obj j) f haff' hcov'
   exact ⟨j, f, hf, isOpenImmersion_toSpecΓ_comp_SpecMap_snd_of_basicOpen_le jVY
-    (Scheme.Γ.mapCocone c.op).ι j g hin f hf haff' hcov'⟩
+    (AlgebraicGeometry.Scheme.Γ.mapCocone c.op).ι j g hin f hf haff' hcov'⟩
 
 end AlgebraicGeometry
+end Stacks

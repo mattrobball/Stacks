@@ -68,9 +68,10 @@ The two size estimates are proved through the cardinality bridge
 re-derives a closure property of the cutoff.
 -/
 
+namespace Stacks
 @[expose] public section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits
+open _root_.AlgebraicGeometry _root_.CategoryTheory CategoryTheory.Limits
 
 universe u
 
@@ -149,7 +150,7 @@ theorem exists_specOver (B : BigFppfSite.{u}) {R : CommRingCat.{u}}
       Nonempty (T ≅ specOver B hX hA φ) := by
   have : IsAffine T.left.obj := hT
   have hA : B.Contains (Spec Γ(T.left.obj, ⊤)) := by
-    change (Spec Γ(T.left.obj, ⊤)).size < B.cutoff
+    change (Scheme.size (Spec Γ(T.left.obj, ⊤))) < B.cutoff
     rw [← Scheme.size_congr T.left.obj.isoSpec]
     exact T.left.property
   refine ⟨Γ(T.left.obj, ⊤), hA,
@@ -347,3 +348,4 @@ end BigFppfOver
 end AlgebraicGeometry
 
 end
+end Stacks

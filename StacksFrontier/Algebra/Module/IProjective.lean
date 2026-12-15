@@ -52,6 +52,7 @@ through a projective `R`-module.
   ([stacks 0G96]).
 -/
 
+namespace Stacks
 universe u v w p
 
 /-- An `R`-linear map `φ : M →ₗ[R] N` *factors through a projective `R`-module* if there are a
@@ -383,3 +384,5 @@ theorem Module.IsIProjective.dual (R : Type u) [CommRing R] (I : Ideal R) (M : T
   simp only [LinearMap.coe_comp, Function.comp_apply, LinearEquiv.coe_toLinearMap]
   rw [c.apply_symm_apply, e.symm_apply_apply]
   simpa only [LinearMap.coe_comp, Function.comp_apply] using LinearMap.congr_fun hdual φ
+end
+end Stacks

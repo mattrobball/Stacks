@@ -27,13 +27,15 @@ the source's argument with the algebraicity as its only input.
 * [Stacks Project, Tag 0D04](https://stacks.math.columbia.edu/tag/0D04)
 -/
 
+namespace Stacks
 @[expose] public section
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 universe u w
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-- **Stacks 0DPJ: the Picard stack is smooth in relative dimension `≤ 1`.** Let `f : X ⟶ Y` be a
 morphism of algebraic spaces over `S` which is flat, proper, of finite presentation (a field of the
@@ -54,3 +56,4 @@ theorem isSmooth_picardStructureMorphism (D : CoherentSituation B S hS)
 end AlgebraicGeometry.Space
 
 end
+end Stacks

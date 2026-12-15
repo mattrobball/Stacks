@@ -103,10 +103,10 @@ ideals of the resulting finite algebra, the order of vanishing of `f` with the `
 corresponding localization and the residue degree with the degree of a residue-field extension.
 The identity to be proved is therefore the determinant computation of Stacks 02MJ, proved as
 `ord_norm_eq_sum_inertiaDeg_mul_ord`. -/
-theorem finsum_ord_mul_residueDegree_of_isFinite {X Y : Scheme.{u}} [IsIntegral X] [IsIntegral Y]
+theorem finsum_ord_mul_residueDegree_of_isFinite {X Y : Scheme.{u}} [AlgebraicGeometry.IsIntegral X] [AlgebraicGeometry.IsIntegral Y]
     [IsLocallyNoetherian X] [IsLocallyNoetherian Y] (g : X ⟶ Y) [IsFinite g] [IsDominant g]
     [Algebra Y.functionField X.functionField]
-    (halg : algebraMap Y.functionField X.functionField = dominantFunctionFieldMap g)
+    (halg : algebraMap Y.functionField X.functionField = AlgebraicGeometry.dominantFunctionFieldMap g)
     (f : X.functionField) (hf : f ≠ 0) (y : Y) (hy : Order.coheight y = 1)
     (hfibercoh : ∀ x : X, g.base x = y → Order.coheight x = 1) :
     (∑ᶠ x ∈ g.base ⁻¹' {y}, X.ord f x * (g.residueDegree x : ℤ)) =
@@ -316,12 +316,12 @@ theorem finsum_ord_mul_residueDegree_of_isFinite {X Y : Scheme.{u}} [IsIntegral 
       _ = algebraMap B X.functionField (algebraMap B₀ B (φ a)) := by rw [← hABeval a]
       _ = algebraMap B₀ X.functionField (φ a) := by
         rw [← IsScalarTower.algebraMap_apply B₀ B X.functionField]
-      _ = (dominantFunctionFieldMap g) ((Y.germToFunctionField W).hom a) := by
+      _ = (AlgebraicGeometry.dominantFunctionFieldMap g) ((Y.germToFunctionField W).hom a) := by
         have h := congrArg (fun k : A₀ →+* X.functionField => k a) hfieldCompat
         calc
           algebraMap B₀ X.functionField (φ a) =
               (X.germToFunctionField (g ⁻¹ᵁ W)).hom (φ a) := hB₀L (φ a)
-          _ = (dominantFunctionFieldMap g) ((Y.germToFunctionField W).hom a) := by
+          _ = (AlgebraicGeometry.dominantFunctionFieldMap g) ((Y.germToFunctionField W).hom a) := by
             simpa [A₀, B₀, φ, Scheme.Hom.appLE_eq_app] using h
       _ = algebraMap Y.functionField X.functionField
             (algebraMap A Y.functionField (algebraMap A₀ A a)) := by
@@ -633,10 +633,10 @@ The restriction `p ∣_ V` is finite and dominant and its fibre over `y` is the 
 back to `Y` and `X` — of the order of vanishing, of the residue degree, and of the norm — uses the
 transport lemmas of
 `StacksFrontier.AlgebraicGeometry.Chow.PrincipalDivisorPushforward.StalkTransport`. -/
-theorem finsum_ord_mul_residueDegree_of_coheight_eq_one {X Y : Scheme.{u}} [IsIntegral X]
-    [IsIntegral Y] [IsLocallyNoetherian X] [IsLocallyNoetherian Y] (p : X ⟶ Y) [IsProper p]
+theorem finsum_ord_mul_residueDegree_of_coheight_eq_one {X Y : Scheme.{u}} [AlgebraicGeometry.IsIntegral X]
+    [AlgebraicGeometry.IsIntegral Y] [IsLocallyNoetherian X] [IsLocallyNoetherian Y] (p : X ⟶ Y) [IsProper p]
     [IsDominant p] [Algebra Y.functionField X.functionField]
-    (halg : algebraMap Y.functionField X.functionField = dominantFunctionFieldMap p)
+    (halg : algebraMap Y.functionField X.functionField = AlgebraicGeometry.dominantFunctionFieldMap p)
     (f : X.functionField) (hf : f ≠ 0) (y : Y) (hy : Order.coheight y = 1)
     (hfibercoh : ∀ x : X, p.base x = y → Order.coheight x = 1)
     (V : Y.Opens) (hyV : y ∈ V) (hfinite : IsFinite (p ∣_ V)) :
@@ -648,7 +648,7 @@ theorem finsum_ord_mul_residueDegree_of_coheight_eq_one {X Y : Scheme.{u}} [IsIn
   let iY : V.toScheme ⟶ Y := V.ι
   let iX : (p ⁻¹ᵁ V).toScheme ⟶ X := (p ⁻¹ᵁ V).ι
   have hpgen : p.base (genericPoint X) = genericPoint Y :=
-    ((tfae_isDominant_of_isIntegral p).out 1 2).mp (inferInstance : IsDominant p)
+    ((AlgebraicGeometry.tfae_isDominant_of_isIntegral p).out 1 2).mp (inferInstance : IsDominant p)
   have hgenX : genericPoint X ∈ p ⁻¹ᵁ V := by
     change p.base (genericPoint X) ∈ V
     rw [hpgen]
@@ -668,15 +668,15 @@ theorem finsum_ord_mul_residueDegree_of_coheight_eq_one {X Y : Scheme.{u}} [IsIn
       rw [morphismRestrict_ι]
       infer_instance
     exact IsDominant.of_comp_of_isOpenImmersion g iY
-  let _ : IsIntegral (p ⁻¹ᵁ V).toScheme := inferInstance
-  let _ : IsIntegral V.toScheme := inferInstance
+  let _ : AlgebraicGeometry.IsIntegral (p ⁻¹ᵁ V).toScheme := inferInstance
+  let _ : AlgebraicGeometry.IsIntegral V.toScheme := inferInstance
   let _ : Algebra V.toScheme.functionField (p ⁻¹ᵁ V).toScheme.functionField :=
-    (dominantFunctionFieldMap g).toAlgebra
+    (AlgebraicGeometry.dominantFunctionFieldMap g).toAlgebra
   have halgG : algebraMap V.toScheme.functionField (p ⁻¹ᵁ V).toScheme.functionField =
-      dominantFunctionFieldMap g := RingHom.algebraMap_toAlgebra _
-  let z : (p ⁻¹ᵁ V).toScheme.functionField := dominantFunctionFieldMap iX f
+      AlgebraicGeometry.dominantFunctionFieldMap g := RingHom.algebraMap_toAlgebra _
+  let z : (p ⁻¹ᵁ V).toScheme.functionField := AlgebraicGeometry.dominantFunctionFieldMap iX f
   have hz : z ≠ 0 := fun hz0 =>
-    hf (RingHom.injective (dominantFunctionFieldMap iX) (by simpa only [map_zero] using hz0))
+    hf (RingHom.injective (AlgebraicGeometry.dominantFunctionFieldMap iX) (by simpa only [map_zero] using hz0))
   have hyVcoh : Order.coheight yV = 1 := by
     rwa [← AlgebraicGeometry.coheight_eq_of_isOpenImmersion iY]
   have hbase (x : (p ⁻¹ᵁ V).toScheme) : (g.base x).val = p.base (iX.base x) :=
@@ -699,16 +699,16 @@ theorem finsum_ord_mul_residueDegree_of_coheight_eq_one {X Y : Scheme.{u}} [IsIn
           Ebase.toRingHom =
         Esrc.toRingHom.comp (algebraMap Y.functionField X.functionField) := by
     ext a
-    change dominantFunctionFieldMap g (dominantFunctionFieldMap iY a) =
-      dominantFunctionFieldMap iX (algebraMap Y.functionField X.functionField a)
+    change AlgebraicGeometry.dominantFunctionFieldMap g (AlgebraicGeometry.dominantFunctionFieldMap iY a) =
+      AlgebraicGeometry.dominantFunctionFieldMap iX (algebraMap Y.functionField X.functionField a)
     rw [halg]
     symm
-    calc dominantFunctionFieldMap iX (dominantFunctionFieldMap p a)
-        = dominantFunctionFieldMap (iX ≫ p) a :=
+    calc AlgebraicGeometry.dominantFunctionFieldMap iX (AlgebraicGeometry.dominantFunctionFieldMap p a)
+        = AlgebraicGeometry.dominantFunctionFieldMap (iX ≫ p) a :=
           congrArg (fun q : Y.functionField →+* (p ⁻¹ᵁ V).toScheme.functionField => q a)
             (dominantFunctionFieldMap_comp iX p).symm
-      _ = dominantFunctionFieldMap (g ≫ iY) a := by simp only [hfac]
-      _ = dominantFunctionFieldMap g (dominantFunctionFieldMap iY a) :=
+      _ = AlgebraicGeometry.dominantFunctionFieldMap (g ≫ iY) a := by simp only [hfac]
+      _ = AlgebraicGeometry.dominantFunctionFieldMap g (AlgebraicGeometry.dominantFunctionFieldMap iY a) :=
           congrArg (fun q : Y.functionField →+* (p ⁻¹ᵁ V).toScheme.functionField => q a)
             (dominantFunctionFieldMap_comp g iY)
   have hnormBridge : Ebase (Algebra.norm Y.functionField f) =
@@ -757,7 +757,7 @@ theorem finsum_ord_mul_residueDegree_of_coheight_eq_one {X Y : Scheme.{u}} [IsIn
 private theorem relativeDimension_eq_iff_coheight_eq_one_of_coheight_eq_one
     (C : ChowSituation.{u}) {X Y : Scheme.{u}}
     (sX : X ⟶ C.S) [LocallyOfFiniteType sX] (sY : Y ⟶ C.S) [LocallyOfFiniteType sY]
-    [IsIntegral X] [IsIntegral Y] {n : ℤ}
+    [AlgebraicGeometry.IsIntegral X] [AlgebraicGeometry.IsIntegral Y] {n : ℤ}
     (hnX : schemeDeltaDimension C sX = (n : EInt))
     (hnY : schemeDeltaDimension C sY = (n : EInt))
     (p : X ⟶ Y) {x : X} {y : Y} (hx : Order.coheight x = 1) (hxy : p.base x = y) :
@@ -771,7 +771,7 @@ codimension is not one, the coefficient of the proper pushforward of `div(f)` va
 the order of vanishing there of every rational function on `Y`. -/
 theorem finsum_ord_mul_weight_of_coheight_ne_one (C : ChowSituation.{u}) {X Y : Scheme.{u}}
     (sX : X ⟶ C.S) [LocallyOfFiniteType sX] (sY : Y ⟶ C.S) [LocallyOfFiniteType sY]
-    [IsIntegral X] [IsIntegral Y] [IsLocallyNoetherian X] [IsLocallyNoetherian Y] {n : ℤ}
+    [AlgebraicGeometry.IsIntegral X] [AlgebraicGeometry.IsIntegral Y] [IsLocallyNoetherian X] [IsLocallyNoetherian Y] {n : ℤ}
     (hnX : schemeDeltaDimension C sX = (n : EInt))
     (hnY : schemeDeltaDimension C sY = (n : EInt))
     (p : X ⟶ Y) [IsProper p] (f : X.functionField) (gg : Y.functionField)
@@ -801,17 +801,17 @@ the extension `R(Y) ⊆ R(X)` of function fields. -/
 @[stacks 02RT]
 theorem properPushforward_principalDivisorCycle (C : ChowSituation.{u}) {X Y : Scheme.{u}}
     (sX : X ⟶ C.S) [LocallyOfFiniteType sX] (sY : Y ⟶ C.S) [LocallyOfFiniteType sY]
-    [IsIntegral X] [IsIntegral Y] {n : ℤ}
+    [AlgebraicGeometry.IsIntegral X] [AlgebraicGeometry.IsIntegral Y] {n : ℤ}
     (hnX : schemeDeltaDimension C sX = (n : EInt))
     (hnY : schemeDeltaDimension C sY = (n : EInt))
     (p : X ⟶ Y) [IsProper p] [IsDominant p] (hp : p ≫ sY = sX)
     (f : X.functionField) (hf : f ≠ 0) :
-    letI : Algebra Y.functionField X.functionField := (dominantFunctionFieldMap p).toAlgebra
+    letI : Algebra Y.functionField X.functionField := (AlgebraicGeometry.dominantFunctionFieldMap p).toAlgebra
     properPushforward C sX sY p hp (n - 1) (principalDivisorCycle C sX hnX f) =
       principalDivisorCycle C sY hnY (Algebra.norm Y.functionField f) := by
   classical
-  let _ : Algebra Y.functionField X.functionField := (dominantFunctionFieldMap p).toAlgebra
-  have halg : algebraMap Y.functionField X.functionField = dominantFunctionFieldMap p :=
+  let _ : Algebra Y.functionField X.functionField := (AlgebraicGeometry.dominantFunctionFieldMap p).toAlgebra
+  have halg : algebraMap Y.functionField X.functionField = AlgebraicGeometry.dominantFunctionFieldMap p :=
     RingHom.algebraMap_toAlgebra _
   change properPushforward C sX sY p hp (n - 1) (principalDivisorCycle C sX hnX f) =
     principalDivisorCycle C sY hnY (Algebra.norm Y.functionField f)

@@ -24,17 +24,19 @@ restricts over the limit to the given one**.
 * [Stacks Project, Tag 081E](https://stacks.math.columbia.edu/tag/081E)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory CategoryTheory.Limits
 
 universe w v u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 variable {I : Type v} [Category.{w} I] [IsCofiltered I] [EssentiallySmall.{u} I]
-  (D : I ⥤ Scheme.{u}) (c : Cone D) (hc : IsLimit c)
-  [∀ {i j : I} (e : i ⟶ j), IsAffineHom (D.map e)]
+  (D : I ⥤ AlgebraicGeometry.Scheme.{u}) (c : Cone D) (hc : IsLimit c)
+  [∀ {i j : I} (e : i ⟶ j), AlgebraicGeometry.IsAffineHom (D.map e)]
   [∀ i : I, CompactSpace (D.obj i)] [∀ i : I, QuasiSeparatedSpace (D.obj i)]
 
 include hc in
@@ -42,14 +44,14 @@ include hc in
 objects over the stage `i₁` abstract and the second of them presented as a base change of `q` by
 a hypothesis rather than formed as a chosen fibre product. -/
 private theorem exists_stage_isPullback_aux (i₁ i : I) (j₁ : i₁ ⟶ i)
-    {Zy : Scheme.{u}} (q : Zy ⟶ D.obj i)
+    {Zy : AlgebraicGeometry.Scheme.{u}} (q : Zy ⟶ D.obj i)
     (X Y : Over (D.obj i₁)) (hX : FinitePresentation X.hom) (hY : FinitePresentation Y.hom)
     (πY : Y.left ⟶ Zy) (hYsq : IsPullback πY Y.hom q (D.map j₁))
-    {Plim : Scheme.{u}} {a : Plim ⟶ X.left} {plim : Plim ⟶ c.pt}
+    {Plim : AlgebraicGeometry.Scheme.{u}} {a : Plim ⟶ X.left} {plim : Plim ⟶ c.pt}
     (hP : IsPullback a plim X.hom (c.π.app i₁))
     {glim : Plim ⟶ Zy} (hg : IsPullback glim plim q (c.π.app i₁ ≫ D.map j₁)) :
     ∃ (i₂ : I) (e : i₂ ⟶ i₁),
-      ∀ {P₂ : Scheme.{u}} {b : P₂ ⟶ X.left} {p₂ : P₂ ⟶ D.obj i₂}
+      ∀ {P₂ : AlgebraicGeometry.Scheme.{u}} {b : P₂ ⟶ X.left} {p₂ : P₂ ⟶ D.obj i₂}
         (_ : IsPullback b p₂ X.hom (D.map e)) {k : Plim ⟶ P₂}
         (_ : k ≫ b = a) (_ : k ≫ p₂ = plim ≫ c.π.app i₂),
         ∃ h : P₂ ⟶ Zy,
@@ -90,7 +92,7 @@ private theorem exists_stage_isPullback_aux (i₁ i : I) (j₁ : i₁ ⟶ i)
       q (D.map e₀ ≫ D.map j₁) := hYjsq.paste_horiz hYsq
   have hαid : α.inv.left ≫ α.hom.left = 𝟙 _ := by
     rw [← Over.comp_left, α.inv_hom_id]; rfl
-  have hαcancel : ∀ {Z : Scheme.{u}} (t : ((Over.pullback (c.π.app i₁)).obj X).left ⟶ Z),
+  have hαcancel : ∀ {Z : AlgebraicGeometry.Scheme.{u}} (t : ((Over.pullback (c.π.app i₁)).obj X).left ⟶ Z),
       α.inv.left ≫ α.hom.left ≫ t = t := by
     intro Z t
     rw [← Category.assoc, hαid, Category.id_comp]
@@ -130,9 +132,9 @@ private theorem exists_stage_isPullback_aux (i₁ i : I) (j₁ : i₁ ⟶ i)
     compactSpace_and_quasiSeparatedSpace_left ((Over.pullback (D.map e₀)).obj X) hXjfp
   obtain ⟨hYjc, hYjq⟩ :=
     compactSpace_and_quasiSeparatedSpace_left ((Over.pullback (D.map e₀)).obj Y) hYjfp
-  have : LocallyOfFinitePresentation ((Over.pullback (D.map e₀)).obj Y).hom := hYjfp.1
-  have : LocallyOfFinitePresentation g.left := by
-    have : LocallyOfFinitePresentation (g.left ≫ ((Over.pullback (D.map e₀)).obj Y).hom) := by
+  have : AlgebraicGeometry.LocallyOfFinitePresentation ((Over.pullback (D.map e₀)).obj Y).hom := hYjfp.1
+  have : AlgebraicGeometry.LocallyOfFinitePresentation g.left := by
+    have : AlgebraicGeometry.LocallyOfFinitePresentation (g.left ≫ ((Over.pullback (D.map e₀)).obj Y).hom) := by
       rw [Over.w g]; exact hXjfp.1
     exact locallyOfFinitePresentation_of_comp g.left ((Over.pullback (D.map e₀)).obj Y).hom
   have hge : (Over.pullback (c.π.app j)).map g = (α.hom ≫ fiso.hom) ≫ β.inv := by
@@ -233,13 +235,13 @@ conclusion produces a stage `i₂` over `i₁` and, for *any* base change `p₂ 
 `h : P₂ ⟶ Zy` presenting `P₂` as the base change of `q` along `D.map e ≫ D.map j₁` whose
 restriction along `k` is the given comparison `glim`. -/
 theorem exists_stage_isPullback_of_isPullback_limit (i₁ i : I) (j₁ : i₁ ⟶ i)
-    {P Zy : Scheme.{u}} (pP : P ⟶ D.obj i₁) (q : Zy ⟶ D.obj i)
+    {P Zy : AlgebraicGeometry.Scheme.{u}} (pP : P ⟶ D.obj i₁) (q : Zy ⟶ D.obj i)
     (hpP : FinitePresentation pP) (hq : FinitePresentation q)
-    {Plim : Scheme.{u}} {a : Plim ⟶ P} {plim : Plim ⟶ c.pt}
+    {Plim : AlgebraicGeometry.Scheme.{u}} {a : Plim ⟶ P} {plim : Plim ⟶ c.pt}
     (hP : IsPullback a plim pP (c.π.app i₁))
     {glim : Plim ⟶ Zy} (hg : IsPullback glim plim q (c.π.app i₁ ≫ D.map j₁)) :
     ∃ (i₂ : I) (e : i₂ ⟶ i₁),
-      ∀ {P₂ : Scheme.{u}} {b : P₂ ⟶ P} {p₂ : P₂ ⟶ D.obj i₂}
+      ∀ {P₂ : AlgebraicGeometry.Scheme.{u}} {b : P₂ ⟶ P} {p₂ : P₂ ⟶ D.obj i₂}
         (_ : IsPullback b p₂ pP (D.map e)) {k : Plim ⟶ P₂}
         (_ : k ≫ b = a) (_ : k ≫ p₂ = plim ≫ c.π.app i₂),
         ∃ h : P₂ ⟶ Zy,
@@ -252,3 +254,4 @@ theorem exists_stage_isPullback_of_isPullback_limit (i₁ i : I) (j₁ : i₁ �
 end AlgebraicGeometry
 
 end
+end Stacks

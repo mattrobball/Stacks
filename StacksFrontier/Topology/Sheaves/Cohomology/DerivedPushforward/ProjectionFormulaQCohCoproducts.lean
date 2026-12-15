@@ -372,7 +372,7 @@ theorem isIso_sigmaComparison_lhsFunctor {X Y : Scheme.{u}} (f : X ⟶ Y)
     IsIso (sigmaComparison (lhsFunctor f E) Z) := by
   have hp : PreservesColimitsOfShape (Discrete I) (lhsFunctor f E) :=
     preservesColimitsOfShape_derivedTensor_obj Y.toRingedSpace I _
-  exact isIso_sigmaComparison_of_preservesColimit _ _ inferInstance
+  exact CategoryTheory.Limits.isIso_sigmaComparison_of_preservesColimit _ _ inferInstance
 
 /-- **The target of the projection-formula morphism preserves direct sums of complexes with
 quasi-coherent cohomology.**  `Lf^*` is a left adjoint, `E ⊗^𝐋_{𝒪_X} -` preserves direct sums by
@@ -400,7 +400,7 @@ theorem isIso_sigmaComparison_rhsFunctor {X Y : Scheme.{u}} (f : X ⟶ Y)
   have hfst : IsIso (sigmaComparison (derivedPullback f.toLRSHom.toShHom ⋙
       (Stacks.DerivedTensor.RingedSite.derivedTensorProductFunctor
         X.toRingedSpace.sheaf).obj E) Z) :=
-    isIso_sigmaComparison_of_preservesColimit _ _ inferInstance
+    CategoryTheory.Limits.isIso_sigmaComparison_of_preservesColimit _ _ inferInstance
   have hqc : ∀ (i : I) (j : ℤ), ((DerivedCategory.homologyFunctor
       (SheafOfModules.{u} (structureSheafRing X.toRingedSpace)) j).obj
         ((derivedPullback f.toLRSHom.toShHom ⋙
@@ -415,7 +415,7 @@ theorem isIso_sigmaComparison_rhsFunctor {X Y : Scheme.{u}} (f : X ⟶ Y)
   have hgoal : IsIso (sigmaComparison ((derivedPullback f.toLRSHom.toShHom ⋙
       (Stacks.DerivedTensor.RingedSite.derivedTensorProductFunctor
         X.toRingedSpace.sheaf).obj E) ⋙ derivedPushforward f.toLRSHom.toShHom) Z) := by
-    rw [sigmaComparison_comp]
+    rw [CategoryTheory.Limits.sigmaComparison_comp]
     have := hfst
     have := hpush
     infer_instance

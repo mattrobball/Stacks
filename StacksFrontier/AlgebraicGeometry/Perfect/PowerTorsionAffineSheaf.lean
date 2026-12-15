@@ -73,7 +73,7 @@ namespace AlgebraicGeometry.Scheme.Modules
 
 /-- Sheaves of modules on a scheme `X`, at the spelling `X.Modules`, are linear over the ring of
 global sections. -/
-instance linearGlobalSectionRing (X : Scheme.{u}) :
+instance _root_.Stacks.AlgebraicGeometry.Scheme.Modules.linearGlobalSectionRing (X : Scheme.{u}) :
     Linear ↥(GlobalSectionRing X.ringCatSheaf) X.Modules :=
   inferInstanceAs (Linear ↥(GlobalSectionRing X.ringCatSheaf)
     (SheafOfModules.{u} X.ringCatSheaf))
@@ -90,7 +90,7 @@ variable {R : CommRingCat.{u}}
 `R ≅ Γ(Spec R, 𝒪)`. -/
 @[instance_reducible]
 def linearSpec (R : CommRingCat.{u}) : Linear R (Spec R).Modules :=
-  letI := Scheme.linearOfRingHom.{u, u} (Spec R) R (Scheme.ΓSpecIso R).inv.hom
+  letI := AlgebraicGeometry.Scheme.linearOfRingHom.{u, u} (Spec R) R (Scheme.ΓSpecIso R).inv.hom
   inferInstanceAs (Linear R (SheafOfModules.{u} (Spec R).ringCatSheaf))
 
 attribute [local instance 20000] linearSpec
@@ -100,7 +100,7 @@ theorem moduleSpecΓFunctor_linear :
     Functor.Linear R (moduleSpecΓFunctor (R := R)) :=
   ⟨fun f a => by
     ext x
-    exact Scheme.smul_val_app_top.{u, u} (Spec R) R (Scheme.ΓSpecIso R).inv.hom a f x⟩
+    exact AlgebraicGeometry.Scheme.smul_val_app_top.{u, u} (Spec R) R (Scheme.ΓSpecIso R).inv.hom a f x⟩
 
 /-- Sheafification `M ↦ M̃` is `R`-linear. -/
 theorem tilde_functor_linear : Functor.Linear R (tilde.functor R) := by
@@ -180,11 +180,11 @@ theorem exists_pow_smul_eq_zero_mapDerivedCategory (g : R)
       (tilde.functor R).mapDerivedCategory.obj N) :
     ∃ n : ℕ, Stacks.ExtensionByZero.globalScalar (Spec R).ringCatSheaf
       ((Scheme.ΓSpecIso R).inv g) ^ n • φ = 0 := by
-  have hmap : (tilde.functor R).mapDerivedCategory.map (StandardModel.homEquiv R M N φ) = φ :=
-    (StandardModel.mapDerivedCategoryFullyFaithful R).homEquiv.apply_symm_apply φ
+  have hmap : (tilde.functor R).mapDerivedCategory.map (AlgebraicGeometry.StandardModel.homEquiv R M N φ) = φ :=
+    (AlgebraicGeometry.StandardModel.mapDerivedCategoryFullyFaithful R).homEquiv.apply_symm_apply φ
   obtain ⟨n, hn⟩ :=
     StacksDraft.Perfect.exists_pow_smul_eq_zero_of_isPerfect_of_support_subset_zeroLocus
-      g hM hN (StandardModel.homEquiv R M N φ)
+      g hM hN (AlgebraicGeometry.StandardModel.homEquiv R M N φ)
   have hscalar : Stacks.ExtensionByZero.globalScalar (Spec R).ringCatSheaf
       ((Scheme.ΓSpecIso R).inv g) ^ n =
       Stacks.ExtensionByZero.globalScalar (Spec R).ringCatSheaf
@@ -213,7 +213,7 @@ private theorem isPerfect_of_iso_mapDerivedCategory {M : DerivedCategory (Module
         Stacks.Cohomology.PerfectComplexes.IsPerfect (X := (Spec R).toRingedSpace) K) :=
     @Stacks.Cohomology.PerfectComplexes.isClosedUnderIsomorphisms_isPerfect.{u, u, u + 1}
       (Spec R).toRingedSpace inferInstance
-  exact (isPerfect_tilde_iff M).1 (hiso.of_iso e.symm hE)
+  exact (AlgebraicGeometry.isPerfect_tilde_iff M).1 (hiso.of_iso e.symm hE)
 
 /-- Let `R` be a commutative ring, let `g ∈ R` and let `T = V(g)`. Let `E` and `E'` be objects of
 `D(𝒪_{Spec R})` with quasi-coherent cohomology such that `E` is perfect and `E'` is
@@ -231,8 +231,8 @@ theorem exists_pow_smul_eq_zero_of_isPerfect_of_cohomologySupportedOn (g : R)
     (α : E ⟶ E') :
     ∃ n : ℕ, Stacks.ExtensionByZero.globalScalar (Spec R).ringCatSheaf
       ((Scheme.ΓSpecIso R).inv g) ^ n • α = 0 := by
-  obtain ⟨M, ⟨eM⟩⟩ := StandardModel.exists_iso_mapDerivedCategory R E hEqc
-  obtain ⟨N, ⟨eN⟩⟩ := StandardModel.exists_iso_mapDerivedCategory R E' hE'qc
+  obtain ⟨M, ⟨eM⟩⟩ := AlgebraicGeometry.StandardModel.exists_iso_mapDerivedCategory R E hEqc
+  obtain ⟨N, ⟨eN⟩⟩ := AlgebraicGeometry.StandardModel.exists_iso_mapDerivedCategory R E' hE'qc
   have hM : StacksDraft.Perfect.IsPerfect M := isPerfect_of_iso_mapDerivedCategory eM hE
   have hN : ∀ p : ℤ, Module.support R
       ((DerivedCategory.homologyFunctor (ModuleCat.{u} R) p).obj N) ⊆
@@ -256,7 +256,7 @@ example (α : (tilde.functor (CommRingCat.of ℤ)).mapDerivedCategory.obj
   exists_pow_smul_eq_zero_of_isPerfect_of_cohomologySupportedOn (2 : ℤ)
     (fun n => AlgebraicGeometry.isQuasicoherent_homology_mapDerivedCategory_obj _ _ n)
     (fun n => AlgebraicGeometry.isQuasicoherent_homology_mapDerivedCategory_obj _ _ n)
-    ((isPerfect_tilde_iff _).2 (StacksDraft.Perfect.isPerfect_extend_koszul _))
+    ((AlgebraicGeometry.isPerfect_tilde_iff _).2 (StacksDraft.Perfect.isPerfect_extend_koszul _))
     (cohomologySupportedOn_mapDerivedCategory_tilde _ _
       StacksDraft.Perfect.support_homology_subset_zeroLocus_zmodTwoSingle)
     α

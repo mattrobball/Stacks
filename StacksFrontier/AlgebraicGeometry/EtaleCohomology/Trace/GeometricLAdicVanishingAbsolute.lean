@@ -93,7 +93,7 @@ theorem subsingleton_sheafH_spec_of_isSepClosed (K : Type u) [Field K] [IsSepClo
   have : (Sheaf.Γ (Spec (.of K)).smallEtaleTopology AddCommGrpCat.{u + 1}).Additive :=
     Stacks.Cohomology.GlobalSections.additive_Γ.{0, u, u + 1} _
   rw [Stacks.Cohomology.GlobalSections.subsingleton_sheafH_iff_isZero_rightDerivedΓ.{0, u, u + 1}]
-  exact Functor.isZero_rightDerived_of_exact _ F p hp
+  exact CategoryTheory.Functor.isZero_rightDerived_of_exact _ F p hp
 
 /-- **The absolute form of [Stacks, Tag 095U] over a separably closed field, from Tag 095U.**
 Let `Y` be proper over a separably closed field `K` with `dim Y ≤ n`, and `F` a torsion abelian
@@ -169,11 +169,11 @@ theorem isZero_homology_derivedDirectImageSections_of_subsingleton_sheafH (Λ : 
   refine IsZero.of_iso ?_
     ((DerivedCategory.homologyFunctor _ (q : ℤ)).mapIso
       (derivedDirectImageSectionsIsoDerivedGlobalSections Λ g G))
-  change IsZero (((etaleModuleGlobalSections.{u, 0} Λ Y).rightDerivedPlus (q : ℤ)).obj G)
+  change IsZero (((CategoryTheory.Functor.rightDerivedPlus (etaleModuleGlobalSections.{u, 0} Λ Y) (q : ℤ))).obj G)
   have e := (etaleModuleRightDerivedPlusIsoExt Λ Y G q).addCommGroupIsoToAddEquiv.trans
     (extConstantAddEquivSheafH Y G q)
-  have : Subsingleton (((etaleModuleGlobalSections.{u, 0} Λ Y).rightDerivedPlus
-      (q : ℤ)).obj G) := e.toEquiv.subsingleton
+  have : Subsingleton (((CategoryTheory.Functor.rightDerivedPlus (etaleModuleGlobalSections.{u, 0} Λ Y)
+      (q : ℤ))).obj G) := e.toEquiv.subsingleton
   exact ModuleCat.isZero_of_subsingleton _
 
 /-- **The module form of the absolute case of [Stacks, Tag 095U], from the abelian form.**

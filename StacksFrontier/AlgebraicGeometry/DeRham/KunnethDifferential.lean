@@ -59,12 +59,13 @@ across the two spellings cannot build its motive, as recorded in
 * [Stacks Project, Tag 0FM2](https://stacks.math.columbia.edu/tag/0FM2)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits TopologicalSpace Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.TopologicalSpace Opposite
 open Stacks.FibreProductAffineChart
 open Stacks.Tag01VSPullbackTensor
-open scoped TensorProduct
+open scoped _root_.TensorProduct
 
 universe u
 
@@ -79,13 +80,14 @@ theorem CategoryTheory.Preadditive.units_neg_one_pow_smul_comp {C : Type*} [Cate
     (Preadditive.zsmul_comp _ _ _)
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] hasColimits_sheafOfModules_toRingCat
 attribute [local instance] HasFiniteBiproducts.of_hasFiniteProducts
 
 namespace FiniteOrderDifferentialOperatorCategory
 
-variable {X Y S : Scheme.{u}} {a : X ⟶ S} {b : Y ⟶ S}
+variable {X Y S : AlgebraicGeometry.Scheme.{u}} {a : X ⟶ S} {b : Y ⟶ S}
 
 /-- **Two finite-order differential operators out of `F ⊠ G` into an arbitrary quasi-coherent
 module which agree on the sections attached to pairs of local sections over every affine chart are
@@ -114,18 +116,19 @@ theorem hom_ext_of_externalTensorSection_target
   have h₁ : c.ι.opensRange ≤ pullback.fst a b ⁻¹ᵁ c.left := c.opensRange_ι.le.trans inf_le_left
   have h₂ : c.ι.opensRange ≤ pullback.snd a b ⁻¹ᵁ c.right := c.opensRange_ι.le.trans inf_le_right
   exact c.ext_of_externalTensorSection_of_eq F.module G.module
-    (by rw [Scheme.Hom.image_top_eq_opensRange, Scheme.Hom.opensRange_comp_of_isIso]) h₁ h₂
+    (by rw [AlgebraicGeometry.Scheme.Hom.image_top_eq_opensRange, AlgebraicGeometry.Scheme.Hom.opensRange_comp_of_isIso]) h₁ h₂
     (P.val (op c.ι.opensRange)) (Q.val (op c.ι.opensRange)) (fun s t ↦ h c s t h₁ h₂) x
 
 end FiniteOrderDifferentialOperatorCategory
 
 namespace Scheme.Hom
+open scoped _root_.AlgebraicGeometry.Scheme _root_.AlgebraicGeometry.Scheme.Hom
 
 open FiniteOrderDifferentialOperatorCategory
 
 /-! ### Reading the de Rham differential of a scheme morphism in three spellings -/
 
-variable {Z T : Scheme.{u}} (c : Z ⟶ T)
+variable {Z T : AlgebraicGeometry.Scheme.{u}} (c : Z ⟶ T)
 
 /-- The de Rham differential read as a finite-order differential operator acts on local sections
 as the differential of the relative de Rham complex. -/
@@ -178,7 +181,7 @@ theorem deRhamComplex_d_formProduct (p q : ℕ) (U : (Z.Opens)ᵒᵖ)
 
 /-! ### The Künneth comparison on one summand -/
 
-variable {X Y S : Scheme.{u}} (a : X ⟶ S) (b : Y ⟶ S)
+variable {X Y S : AlgebraicGeometry.Scheme.{u}} (a : X ⟶ S) (b : Y ⟶ S)
 
 /-- The index `(p, q)` of the antidiagonal of `m`, as an element of the index type of the
 degree-`m` term of a total complex. -/
@@ -208,7 +211,7 @@ theorem ιTotal_comp_deRhamBoxTotalDegreeIso_wedgeHom (m p q : ℕ) (h : p + q =
 wedge product of the two pullbacks**, with its degree transported along `p + q = m`. -/
 theorem deRhamBoxWedgeHom_externalTensorSection (m p q : ℕ) (h : p + q = m)
     {U : X.Opens} {V : Y.Opens} (ω : Γ(relativeDifferentialForms a (p : ℤ), U))
-    (η : Γ(relativeDifferentialForms b (q : ℤ), V)) (W : (pullback a b).Opens)
+    (η : Γ(relativeDifferentialForms b (q : ℤ), V)) (W : (Limits.pullback a b).Opens)
     (hW₁ : W ≤ pullback.fst a b ⁻¹ᵁ U) (hW₂ : W ≤ pullback.snd a b ⁻¹ᵁ V) :
     (deRhamBoxWedgeHom a b m p q h).val (op W)
         (externalTensorSection a b (relativeDifferentialForms a (p : ℤ))
@@ -230,7 +233,7 @@ theorem deRhamBoxWedgeHom_externalTensorSection (m p q : ℕ) (h : p + q = m)
 /-- **The pullback along `pr₁` of the differential of a form, restricted to an open of the fibre
 product, is the differential of the restricted pullback.** -/
 theorem deRhamComplex_d_deRhamBoxLeftPullback_restrict (p : ℕ) {U : X.Opens}
-    (ω : Γ(relativeDifferentialForms a (p : ℤ), U)) (W : (pullback a b).Opens)
+    (ω : Γ(relativeDifferentialForms a (p : ℤ), U)) (W : (Limits.pullback a b).Opens)
     (hW₁ : W ≤ pullback.fst a b ⁻¹ᵁ U) :
     (relativeDifferentialForms (pullback.fst a b ≫ a) ((p : ℤ) + 1)).presheaf.map
         (homOfLE hW₁).op
@@ -251,7 +254,7 @@ theorem deRhamComplex_d_deRhamBoxLeftPullback_restrict (p : ℕ) {U : X.Opens}
 /-- **The pullback along `pr₂` of the differential of a form, restricted to an open of the fibre
 product, is the differential of the restricted pullback.** -/
 theorem deRhamComplex_d_deRhamBoxRightPullback_restrict (q : ℕ) {V : Y.Opens}
-    (η : Γ(relativeDifferentialForms b (q : ℤ), V)) (W : (pullback a b).Opens)
+    (η : Γ(relativeDifferentialForms b (q : ℤ), V)) (W : (Limits.pullback a b).Opens)
     (hW₂ : W ≤ pullback.snd a b ⁻¹ᵁ V) :
     (relativeDifferentialForms (pullback.fst a b ≫ a) ((q : ℤ) + 1)).presheaf.map
         (homOfLE hW₂).op
@@ -277,7 +280,7 @@ section Leibniz
 variable (p q : ℕ) {U : X.Opens} {V : Y.Opens}
   (ω : Γ(relativeDifferentialForms a (p : ℤ), U))
   (η : Γ(relativeDifferentialForms b (q : ℤ), V))
-  (W : (pullback a b).Opens) (hW₁ : W ≤ pullback.fst a b ⁻¹ᵁ U)
+  (W : (Limits.pullback a b).Opens) (hW₁ : W ≤ pullback.fst a b ⁻¹ᵁ U)
   (hW₂ : W ≤ pullback.snd a b ⁻¹ᵁ V)
 
 /-- **The left-hand side of the Leibniz rule on a pure external tensor section**: the Künneth
@@ -631,3 +634,4 @@ end Scheme.Hom
 end AlgebraicGeometry
 
 end
+end Stacks

@@ -59,17 +59,19 @@ coproduct over which the single chart is read as a jointly surjective family.
 * [Stacks Project, Tag 06NF](https://stacks.math.columbia.edu/tag/06NF)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] pointTopology
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- Pullbacks of presheaves on the big fppf site over `S` (instance search times out
 without this shortcut). -/
@@ -130,12 +132,12 @@ theorem isVeryReasonableSpace_iff_exists_isZariskiCover_quasiCompact_chart
       exists_isOpenSubspace_quasiCompact_chart_of_isEtale B S hS hX (U i) (φ i) (hprops i).1
         (hprops i).2.1
     refine ⟨I, Xᵢ, ⟨hXᵢ, ?_⟩, U, ψ, fun i ↦ ⟨hψetale i, hψsurj i, hψqc i⟩⟩
-    have hcomp : (Sigma.desc fun i ↦ ψ i ≫ Sigma.ι (fun i ↦ (Xᵢ i).toFunctor) i) ≫
-        (Sigma.desc fun i ↦ (Xᵢ i).ι) = Sigma.desc φ :=
+    have hcomp : (Limits.Sigma.desc fun i ↦ ψ i ≫ Sigma.ι (fun i ↦ (Xᵢ i).toFunctor) i) ≫
+        (Limits.Sigma.desc fun i ↦ (Xᵢ i).ι) = Limits.Sigma.desc φ :=
       Sigma.hom_ext _ _ fun i ↦ by
         rw [← Category.assoc, Sigma.ι_comp_desc, Category.assoc, Sigma.ι_comp_desc,
           Sigma.ι_comp_desc, hfac i]
-    have : Presheaf.IsLocallySurjective (BigFppfOver.topology B S hS) (Sigma.desc φ) := hsurj
+    have : Presheaf.IsLocallySurjective (BigFppfOver.topology B S hS) (Limits.Sigma.desc φ) := hsurj
     exact Presheaf.isLocallySurjective_of_isLocallySurjective_fac _ hcomp
   · rintro ⟨I, Xᵢ, hcover, U, φ, hφ⟩
     refine isVeryReasonableSpace_of_isZariskiCover B S hS X I Xᵢ hcover fun i ↦ ?_
@@ -153,3 +155,4 @@ theorem isVeryReasonableSpace_iff_exists_isZariskiCover_quasiCompact_chart
 end AlgebraicGeometry.Space
 
 end
+end Stacks

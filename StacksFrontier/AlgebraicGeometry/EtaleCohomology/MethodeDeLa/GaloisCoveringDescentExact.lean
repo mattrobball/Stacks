@@ -64,7 +64,7 @@ namespace AlgebraicGeometry
 
 namespace EtaleGaloisCovering
 
-variable {X : Scheme.{u}} {H : Type w} [Group H] (G : EtaleGaloisCovering X H) {Λ : Type r}
+variable {X : Scheme.{u}} {H : Type w} [Group H] (G : Stacks.AlgebraicGeometry.EtaleGaloisCovering X H) {Λ : Type r}
   [Ring Λ]
 
 /-! ### Functoriality in the module -/
@@ -76,7 +76,7 @@ variable {N N' : Type (max (u + 1) r)} [AddCommGroup N] [Module Λ N] [AddCommGr
 
 /-- **Descent carries a short exact sequence of modules with `H`-action to a short exact sequence
 of sheaves.** -/
-theorem shortExact_descentSheafMap {N₁ N₂ N₃ : Type (max (u + 1) r)} [AddCommGroup N₁]
+theorem _root_.Stacks.AlgebraicGeometry.EtaleGaloisCovering.shortExact_descentSheafMap {N₁ N₂ N₃ : Type (max (u + 1) r)} [AddCommGroup N₁]
     [Module Λ N₁] [AddCommGroup N₂] [Module Λ N₂] [AddCommGroup N₃] [Module Λ N₃]
     {ρ₁ : H →* Module.End Λ N₁} {ρ₂ : H →* Module.End Λ N₂} {ρ₃ : H →* Module.End Λ N₃}
     (φ : N₁ →ₗ[Λ] N₂) (hφ : ∀ h x, φ (ρ₁ h x) = ρ₂ h (φ x))
@@ -84,7 +84,7 @@ theorem shortExact_descentSheafMap {N₁ N₂ N₃ : Type (max (u + 1) r)} [AddC
     (hinj : Function.Injective φ) (hsurj : Function.Surjective ψ)
     (hex : LinearMap.range φ = LinearMap.ker ψ) :
     (ShortComplex.mk (G.descentSheafMap φ hφ) (G.descentSheafMap ψ hψ) (by
-      rw [descentSheafMap_comp]
+      rw [Stacks.AlgebraicGeometry.EtaleGaloisCovering.descentSheafMap_comp]
       ext W f
       refine Subtype.ext (LocallyConstant.ext fun z ↦ ?_)
       change ψ (φ (f.val z)) = 0
@@ -109,12 +109,12 @@ end Map
 section Iso
 
 /-- The automorphism of the covering given by `1 : H` is the identity. -/
-theorem actHom_one : G.actHom 1 = 𝟙 G.cover :=
+theorem _root_.Stacks.AlgebraicGeometry.EtaleGaloisCovering.actHom_one : G.actHom 1 = 𝟙 G.cover :=
   MorphismProperty.Over.Hom.ext G.act_one
 
 /-- The automorphism of the covering given by `a * b` is the composite of those given by `b`
 and by `a`. -/
-theorem actHom_mul (a b : H) : G.actHom (a * b) = G.actHom b ≫ G.actHom a :=
+theorem _root_.Stacks.AlgebraicGeometry.EtaleGaloisCovering.actHom_mul (a b : H) : G.actHom (a * b) = G.actHom b ≫ G.actHom a :=
   MorphismProperty.Over.Hom.ext (G.act_mul a b)
 
 variable {F F' : Sheaf (Scheme.smallEtaleTopology X) (ModuleCat.{max (u + 1) r} Λ)}
@@ -122,7 +122,7 @@ variable {F F' : Sheaf (Scheme.smallEtaleTopology X) (ModuleCat.{max (u + 1) r} 
 
 /-- **Two sheaves constant on the covering whose sections over the covering are equivariantly
 isomorphic are isomorphic.** -/
-theorem nonempty_iso_of_iso_app_cover
+theorem _root_.Stacks.AlgebraicGeometry.EtaleGaloisCovering.nonempty_iso_of_iso_app_cover
     (e : (constantSheaf ((Scheme.smallEtaleTopology X).over G.cover)
       (ModuleCat.{max (u + 1) r} Λ)).obj M ≅
         ((Scheme.smallEtaleTopology X).overPullback _ G.cover).obj F)
@@ -145,7 +145,7 @@ theorem nonempty_iso_of_iso_app_cover
 
 /-- The action of `H` on the sections over the covering of a sheaf, through the restriction maps
 along the automorphisms of the covering. -/
-def coverRep (F : Sheaf (Scheme.smallEtaleTopology X) (ModuleCat.{max (u + 1) r} Λ)) :
+def _root_.Stacks.AlgebraicGeometry.EtaleGaloisCovering.coverRep (F : Sheaf (Scheme.smallEtaleTopology X) (ModuleCat.{max (u + 1) r} Λ)) :
     H →* Module.End Λ (F.obj.obj (op G.cover)) where
   toFun h := (F.obj.map (G.actHom h⁻¹).op).hom
   map_one' := by
@@ -157,14 +157,14 @@ def coverRep (F : Sheaf (Scheme.smallEtaleTopology X) (ModuleCat.{max (u + 1) r}
 
 /-- `h : H` acts on the sections over the covering by restriction along the automorphism given by
 `h⁻¹`. -/
-theorem coverRep_apply (h : H) (x : F.obj.obj (op G.cover)) :
+theorem _root_.Stacks.AlgebraicGeometry.EtaleGaloisCovering.coverRep_apply (h : H) (x : F.obj.obj (op G.cover)) :
     G.coverRep F h x = (F.obj.map (G.actHom h⁻¹).op).hom x :=
   rfl
 
 /-- **A sheaf constant on a connected covering is the descent sheaf of its sections over the
 covering**, with `H` acting through the restriction maps along the automorphisms of the
 covering. -/
-theorem nonempty_iso_descentSheaf_coverRep [ConnectedSpace G.cover.left]
+theorem _root_.Stacks.AlgebraicGeometry.EtaleGaloisCovering.nonempty_iso_descentSheaf_coverRep [ConnectedSpace G.cover.left]
     (e : (constantSheaf ((Scheme.smallEtaleTopology X).over G.cover)
       (ModuleCat.{max (u + 1) r} Λ)).obj M ≅
         ((Scheme.smallEtaleTopology X).overPullback _ G.cover).obj F) :
@@ -178,11 +178,11 @@ theorem nonempty_iso_descentSheaf_coverRep [ConnectedSpace G.cover.left]
   change ε (ε.symm ((F.obj.map (G.actHom h).op).hom n)) =
     ε (((G.descentPresheaf Λ N (G.coverRep F)).map (G.actHom h).op).hom (ε.symm n))
   rw [G.descentSectionsEquiv_map_actHom, LinearEquiv.apply_symm_apply,
-    LinearEquiv.apply_symm_apply, coverRep_apply, inv_inv]
+    LinearEquiv.apply_symm_apply, Stacks.AlgebraicGeometry.EtaleGaloisCovering.coverRep_apply, inv_inv]
 
 /-- **The descent sheaf of a module with trivial action on a connected covering is the constant
 sheaf.** -/
-theorem nonempty_iso_constantSheaf_descentSheaf_one [ConnectedSpace G.cover.left]
+theorem _root_.Stacks.AlgebraicGeometry.EtaleGaloisCovering.nonempty_iso_constantSheaf_descentSheaf_one [ConnectedSpace G.cover.left]
     (N : Type (max (u + 1) r)) [AddCommGroup N] [Module Λ N] :
     Nonempty (G.descentSheaf Λ N 1 ≅ (constantSheaf (Scheme.smallEtaleTopology X)
       (ModuleCat.{max (u + 1) r} Λ)).obj (ModuleCat.of Λ N)) := by
@@ -190,7 +190,7 @@ theorem nonempty_iso_constantSheaf_descentSheaf_one [ConnectedSpace G.cover.left
   let ε := G.descentSectionsEquiv (Λ := Λ) N 1
   let t := (toSheafify J ((Functor.const (X.Etale)ᵒᵖ).obj (ModuleCat.of Λ N))).app (op G.cover)
   have ht : Function.Bijective t.hom :=
-    Scheme.bijective_toSheafify_const_app_of_irreducibleSpace Λ (ModuleCat.of Λ N) G.cover
+    Stacks.AlgebraicGeometry.Scheme.bijective_toSheafify_const_app_of_irreducibleSpace Λ (ModuleCat.of Λ N) G.cover
   let τ : N ≃ₗ[Λ] ((constantSheaf J (ModuleCat.{max (u + 1) r} Λ)).obj
       (ModuleCat.of Λ N)).obj.obj (op G.cover) := LinearEquiv.ofBijective t.hom ht
   have hnat : ∀ (h : H) (n : N), (((constantSheaf J (ModuleCat.{max (u + 1) r} Λ)).obj

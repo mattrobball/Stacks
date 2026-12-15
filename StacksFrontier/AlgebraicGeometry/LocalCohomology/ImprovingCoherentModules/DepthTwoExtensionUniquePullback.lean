@@ -24,13 +24,15 @@ preimage of `T`.
 * [Stacks Project, Tag 0EI3](https://stacks.math.columbia.edu/tag/0EI3)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory TopologicalSpace
+open _root_.CategoryTheory _root_.TopologicalSpace
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- **Stacks Project, Tag 0EI3.**  Let `X` be a Noetherian scheme which locally has a dualizing
 complex, let `T ⊆ X` be stable under specialization and let `F` be a coherent `𝒪_X`-module with
@@ -42,27 +44,28 @@ to it by a unique isomorphism under `F`; and for every Cohen–Macaulay morphism
 @[stacks 0EI3 "existence, uniqueness and the Cohen-Macaulay pullback clause, at the source's \
 hypotheses"]
 public theorem existsUnique_isDepthTwoExtension_and_pullback
-    (X : Scheme.{u}) [IsNoetherian X] (hdual : HasDualizingComplexOnAffineCover X)
-    (T : Set X) (hT : StableUnderSpecialization T) (F : X.Modules) [F.IsCoherent]
-    (himm : ∀ x x' : X, IsImmediateSpecialization x x' → x' ∈ T → x ∉ T →
+    (X : AlgebraicGeometry.Scheme.{u}) [AlgebraicGeometry.IsNoetherian X] (hdual : HasDualizingComplexOnAffineCover X)
+    (T : Set X) (hT : StableUnderSpecialization T) (F : X.Modules) [(Root.SheafOfModules.IsCoherent F)]
+    (himm : ∀ x x' : X, TopologicalSpace.IsImmediateSpecialization x x' → x' ∈ T → x ∉ T →
       (1 : ℕ∞) ≤ Module.depth (X.presheaf.stalk x)
         (IsLocalRing.maximalIdeal (X.presheaf.stalk x)) (F.presheaf.stalk x)) :
     ∃ (G : X.Modules) (φ : F ⟶ G), IsDepthTwoExtension T φ ∧
       (∀ (H : X.Modules) (ψ : F ⟶ H), IsDepthTwoExtension T ψ →
         ∃! e : G ≅ H, φ ≫ e.hom = ψ) ∧
-      ∀ (Y : Scheme.{u}) [IsNoetherian Y] (f : Y ⟶ X),
-        f.IsCohenMacaulay (fun x ↦ isLocallyNoetherian_fiber f x) →
-        IsDepthTwoExtension (f ⁻¹' T) ((Scheme.Modules.pullback f).map φ) ∧
-          ∀ (H : Y.Modules) (ψ : (Scheme.Modules.pullback f).obj F ⟶ H),
+      ∀ (Y : AlgebraicGeometry.Scheme.{u}) [AlgebraicGeometry.IsNoetherian Y] (f : Y ⟶ X),
+        (AlgebraicGeometry.Scheme.Hom.IsCohenMacaulay f (fun x ↦ Root.AlgebraicGeometry.isLocallyNoetherian_fiber f x)) →
+        IsDepthTwoExtension (f ⁻¹' T) ((AlgebraicGeometry.Scheme.Modules.pullback f).map φ) ∧
+          ∀ (H : Y.Modules) (ψ : (AlgebraicGeometry.Scheme.Modules.pullback f).obj F ⟶ H),
             IsDepthTwoExtension (f ⁻¹' T) ψ →
-              ∃! e : (Scheme.Modules.pullback f).obj G ≅ H,
-                (Scheme.Modules.pullback f).map φ ≫ e.hom = ψ := by
+              ∃! e : (AlgebraicGeometry.Scheme.Modules.pullback f).obj G ≅ H,
+                (AlgebraicGeometry.Scheme.Modules.pullback f).map φ ≫ e.hom = ψ := by
   obtain ⟨G, φ, hφ, huniq⟩ :=
     existsUnique_isDepthTwoExtension_of_hasDualizingComplex X hdual T hT F himm
   refine ⟨G, φ, hφ, huniq, fun Y _ f hcm ↦ ?_⟩
-  have hpb := depthTwoExtension_pullback T F G φ hφ f (fun x ↦ isLocallyNoetherian_fiber f x) hcm
+  have hpb := depthTwoExtension_pullback T F G φ hφ f (fun x ↦ Root.AlgebraicGeometry.isLocallyNoetherian_fiber f x) hcm
   exact ⟨hpb, fun H ψ hψ ↦ depthTwoExtension_unique Y (f ⁻¹' T) _ _ H _ ψ hpb hψ⟩
 
 end AlgebraicGeometry
 
 end
+end Stacks

@@ -28,7 +28,8 @@ colimit cocones are canonically isomorphic, the retraction and cofinality data t
 
 @[expose] public section
 
-open CategoryTheory Limits Opposite CategoryTheory.EssentiallyConstantInd
+namespace Stacks
+open _root_.CategoryTheory Limits Opposite CategoryTheory.EssentiallyConstantInd
 
 variable {I : Type*} [Category I] {J : Type*} [Category J] {C : Type*} [Category C]
   {D : Type*} [Category D]
@@ -136,3 +137,4 @@ constancy of `M` precomposed with `Prod.snd I J`. -/
 theorem isEssentiallyConstantInd_iff_comp_prod_snd [IsFiltered I] (M : J ⥤ C) :
     IsEssentiallyConstantInd M ↔ IsEssentiallyConstantInd (CategoryTheory.Prod.snd I J ⋙ M) :=
   ⟨fun h => h.comp_prod_snd, fun h => h.of_comp_prod_snd⟩
+end Stacks

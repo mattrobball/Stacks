@@ -36,6 +36,7 @@ proved with the universal property of `D(1)` and the stratification.
 * [Stacks Project, Lemma 60.17.5, Tag 07L5](https://stacks.math.columbia.edu/tag/07L5)
 -/
 
+namespace Stacks
 attribute [local instance high]
   CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
   CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
@@ -45,7 +46,7 @@ attribute [local instance high]
 
 @[expose] public noncomputable section
 
-open CategoryTheory DividedPowers Simplicial
+open _root_.CategoryTheory _root_.DividedPowers Simplicial
 
 universe u
 
@@ -205,9 +206,9 @@ theorem quasiIso_baseChangeHom_smoothPresentationOfTower
     (htower : ∃ (n : ℕ) (q : MvPolynomial (Fin (n + 1) × ι₀) s.A →ₐ[s.A] P'),
       Function.Surjective q ∧ f'.comp q = tensorPowerPresentation s f₀ n)
     (a : AdicCompletion
-        (pAdicIdeal (A := (tensorPowerEnvelope s (f₀) 0).object) s.p)
+        (DividedPowers.pAdicIdeal (A := (tensorPowerEnvelope s (f₀) 0).object) s.p)
         (tensorPowerEnvelope s (f₀) 0).object →ₐ[(s.A : Type u)]
-      AdicCompletion (pAdicIdeal (A := (presentationEnvelope s f').object) s.p)
+      AdicCompletion (DividedPowers.pAdicIdeal (A := (presentationEnvelope s f').object) s.p)
         (presentationEnvelope s f').object)
     (ha : IsDPMorphism (completionDividedPowers s.p
         (tensorPowerEnvelope s (f₀) 0).object.dividedPowers
@@ -236,7 +237,7 @@ theorem quasiIso_baseChangeHom_smoothPresentationOfTower
       (completionDividedPowers s.p (presentationEnvelope s f').object.dividedPowers hp')
       (completionDividedPowers s.p (presentationEnvelope s f').object.dividedPowers hp')
       (AlgHom.id (s.A : Type u) (AdicCompletion
-        (pAdicIdeal (A := (presentationEnvelope s f').object) s.p)
+        (DividedPowers.pAdicIdeal (A := (presentationEnvelope s f').object) s.p)
         (presentationEnvelope s f').object)).toRingHom := by
     rw [← hAB]
     exact hA₀.comp _ hB₀
@@ -330,9 +331,9 @@ theorem exists_smoothPresentationMapOfTower {P' : Type u} [CommRing P'] [Algebra
     (htower : ∃ (n : ℕ) (q : MvPolynomial (Fin (n + 1) × ι₀) s.A →ₐ[s.A] P'),
       Function.Surjective q ∧ f'.comp q = tensorPowerPresentation s f₀ n) :
     ∃ (a : AdicCompletion
-        (pAdicIdeal (A := (tensorPowerEnvelope s (f₀) 0).object) s.p)
+        (DividedPowers.pAdicIdeal (A := (tensorPowerEnvelope s (f₀) 0).object) s.p)
         (tensorPowerEnvelope s (f₀) 0).object →ₐ[(s.A : Type u)]
-      AdicCompletion (pAdicIdeal (A := (presentationEnvelope s f').object) s.p)
+      AdicCompletion (DividedPowers.pAdicIdeal (A := (presentationEnvelope s f').object) s.p)
         (presentationEnvelope s f').object),
       IsDPMorphism (completionDividedPowers s.p
           (tensorPowerEnvelope s (f₀) 0).object.dividedPowers
@@ -435,9 +436,9 @@ theorem quasiIso_baseChangeHom_smoothPresentation
     {P' : Type u} [CommRing P'] [Algebra s.A P'] [Algebra.Smooth (s.A : Type u) P']
     (f' : P' →ₐ[s.A] s.C) (hf' : Function.Surjective f')
     (a : AdicCompletion
-        (pAdicIdeal (A := (tensorPowerEnvelope s (canonicalPresentation s) 0).object) s.p)
+        (DividedPowers.pAdicIdeal (A := (tensorPowerEnvelope s (canonicalPresentation s) 0).object) s.p)
         (tensorPowerEnvelope s (canonicalPresentation s) 0).object →ₐ[(s.A : Type u)]
-      AdicCompletion (pAdicIdeal (A := (presentationEnvelope s f').object) s.p)
+      AdicCompletion (DividedPowers.pAdicIdeal (A := (presentationEnvelope s f').object) s.p)
         (presentationEnvelope s f').object)
     (ha : IsDPMorphism (completionDividedPowers s.p
         (tensorPowerEnvelope s (canonicalPresentation s) 0).object.dividedPowers
@@ -460,9 +461,9 @@ of the variables of the canonical presentation to `P'`. -/
 theorem exists_smoothPresentationMap {P' : Type u} [CommRing P'] [Algebra s.A P']
     [Algebra.Smooth (s.A : Type u) P'] (f' : P' →ₐ[s.A] s.C) (hf' : Function.Surjective f') :
     ∃ (a : AdicCompletion
-        (pAdicIdeal (A := (tensorPowerEnvelope s (canonicalPresentation s) 0).object) s.p)
+        (DividedPowers.pAdicIdeal (A := (tensorPowerEnvelope s (canonicalPresentation s) 0).object) s.p)
         (tensorPowerEnvelope s (canonicalPresentation s) 0).object →ₐ[(s.A : Type u)]
-      AdicCompletion (pAdicIdeal (A := (presentationEnvelope s f').object) s.p)
+      AdicCompletion (DividedPowers.pAdicIdeal (A := (presentationEnvelope s f').object) s.p)
         (presentationEnvelope s f').object),
       IsDPMorphism (completionDividedPowers s.p
           (tensorPowerEnvelope s (canonicalPresentation s) 0).object.dividedPowers
@@ -480,3 +481,4 @@ end Canonical
 end Crystalline
 
 end
+end Stacks

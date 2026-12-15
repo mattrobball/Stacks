@@ -28,7 +28,8 @@ fibres of a fibred category over a commutative square, and proves that the canon
 
 @[expose] public noncomputable section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits
+namespace Stacks
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u v w
 
@@ -117,10 +118,10 @@ private theorem comparisonSpec_isPushout
 
 section FiberSquare
 
-open Functor
+open _root_.Functor _root_.CategoryTheory.Functor
 
 variable {C : Type*} [Category C] {Y : Type*} [Category Y]
-variable (q : Y ⥤ C) (c : q.ChoiceOfPullbacks)
+variable (q : Y ⥤ C) (c : (CategoryTheory.Functor.ChoiceOfPullbacks q))
 variable {U V W Z : C} (f : U ⟶ V) (g : U ⟶ W)
 variable (i : V ⟶ Z) (j : W ⟶ Z) (w : f ≫ i = g ≫ j)
 
@@ -134,10 +135,10 @@ private theorem fiberSquareComparison_hom_ext
   apply (Deformation.Artin.fiberSquareComparison q c f g i j w).map_injective
   apply CategoricalPullback.hom_ext
   · change c.homMap i α = c.homMap i β
-    apply fiber_hom_ext_of_cartesian i (c.map i b) inferInstance
+    apply CategoryTheory.Functor.fiber_hom_ext_of_cartesian i (c.map i b) inferInstance
     simpa only [c.homMap_fac] using hi
   · change c.homMap j α = c.homMap j β
-    apply fiber_hom_ext_of_cartesian j (c.map j b) inferInstance
+    apply CategoryTheory.Functor.fiber_hom_ext_of_cartesian j (c.map j b) inferInstance
     simpa only [c.homMap_fac] using hj
 
 private theorem fiberSquareComparison_hom_exists
@@ -163,7 +164,7 @@ private theorem fiberSquareComparison_hom_exists
 
 private theorem pullbackFunctor_eqToHom_fac
     {C : Type*} [Category C] {Y : Type*} [Category Y]
-    {q : Y ⥤ C} (c : q.ChoiceOfPullbacks) {U V : C}
+    {q : Y ⥤ C} (c : (CategoryTheory.Functor.ChoiceOfPullbacks q)) {U V : C}
     {f g : U ⟶ V} (h : f = g) (x : q.Fiber V) :
     Functor.Fiber.fiberInclusion.map
       ((eqToIso (congrArg c.pullbackFunctor h)).hom.app x) ≫ c.map g x = c.map f x := by
@@ -190,7 +191,7 @@ private theorem fiberSquareComparison_iso_fac (x : q.Fiber Z) :
   simp
 
 private theorem fiberSquareComparison_glue
-    (hq : q.IsFiberedInGroupoids)
+    (hq : (CategoryTheory.Functor.IsFiberedInGroupoids q))
     [(Deformation.Artin.fiberSquareComparison q c f g i j w).EssSurj]
     (x : q.Fiber U) (y : q.Fiber V) (z : q.Fiber W)
     (α : x.val ⟶ y.val) (β : x.val ⟶ z.val)
@@ -201,8 +202,8 @@ private theorem fiberSquareComparison_glue
     (hq.isStronglyCartesian_homLift f α).isCartesian_of_isStronglyCartesian
   have : q.IsCartesian g β :=
     (hq.isStronglyCartesian_homLift g β).isCartesian_of_isStronglyCartesian
-  let eV : c.obj f y ≅ x := fiberIsoOfCartesian f (c.map f y) α inferInstance inferInstance
-  let eW : c.obj g z ≅ x := fiberIsoOfCartesian g (c.map g z) β inferInstance inferInstance
+  let eV : c.obj f y ≅ x := CategoryTheory.Functor.fiberIsoOfCartesian f (c.map f y) α inferInstance inferInstance
+  let eW : c.obj g z ≅ x := CategoryTheory.Functor.fiberIsoOfCartesian g (c.map g z) β inferInstance inferInstance
   let d : CategoricalPullback (c.pullbackFunctor f) (c.pullbackFunctor g) :=
     ⟨y, z, eV ≪≫ eW.symm⟩
   let t := (Deformation.Artin.fiberSquareComparison q c f g i j w).objPreimage d
@@ -216,9 +217,9 @@ private theorem fiberSquareComparison_glue
   refine ⟨t, γ, δ, inferInstance, inferInstance, ?_⟩
   apply (cancel_epi (Fiber.fiberInclusion.map eV.hom)).mp
   have heV : Fiber.fiberInclusion.map eV.hom ≫ α = c.map f y :=
-    fiberIsoOfCartesian_hom_fac f (c.map f y) α inferInstance inferInstance
+    CategoryTheory.Functor.fiberIsoOfCartesian_hom_fac f (c.map f y) α inferInstance inferInstance
   have heW : Fiber.fiberInclusion.map eW.inv ≫ c.map g z = β :=
-    fiberIsoOfCartesian_inv_fac g (c.map g z) β inferInstance inferInstance
+    CategoryTheory.Functor.fiberIsoOfCartesian_inv_fac g (c.map g z) β inferInstance inferInstance
   have hw := congrArg
     (fun m => Fiber.fiberInclusion.map m ≫ c.map g (c.obj j t) ≫ c.map j t) e.inv.w
   change Fiber.fiberInclusion.map
@@ -247,17 +248,17 @@ private theorem fiberSquareComparison_glue
 /-- Two fibre morphisms agreeing after precomposition with a cartesian lift agree after
 precomposition with the chosen pullback arrow. -/
 private theorem chosenPullback_cancel_of_lift
-    (hq : q.IsFiberedInGroupoids) {a b : q.Fiber Z} (y : q.Fiber V)
+    (hq : (CategoryTheory.Functor.IsFiberedInGroupoids q)) {a b : q.Fiber Z} (y : q.Fiber V)
     (r : y.val ⟶ a.val) [q.IsHomLift i r] {α β : a ⟶ b}
     (h : r ≫ Fiber.fiberInclusion.map α = r ≫ Fiber.fiberInclusion.map β) :
     c.map i a ≫ Fiber.fiberInclusion.map α = c.map i a ≫ Fiber.fiberInclusion.map β := by
   have := (hq.isStronglyCartesian_homLift i r).isCartesian_of_isStronglyCartesian
-  let e : c.obj i a ≅ y := fiberIsoOfCartesian i (c.map i a) r inferInstance inferInstance
-  simpa only [← Category.assoc, e, fiberIsoOfCartesian_hom_fac] using
+  let e : c.obj i a ≅ y := CategoryTheory.Functor.fiberIsoOfCartesian i (c.map i a) r inferInstance inferInstance
+  simpa only [← Category.assoc, e, CategoryTheory.Functor.fiberIsoOfCartesian_hom_fac] using
     congrArg (fun m => Fiber.fiberInclusion.map e.hom ≫ m) h
 
 private theorem fiberSquareComparison_hom_ext_of_lifts
-    (hq : q.IsFiberedInGroupoids)
+    (hq : (CategoryTheory.Functor.IsFiberedInGroupoids q))
     [(Deformation.Artin.fiberSquareComparison q c f g i j w).Faithful]
     {a b : q.Fiber Z} (y : q.Fiber V) (z : q.Fiber W)
     (r : y.val ⟶ a.val) (s : z.val ⟶ a.val)
@@ -269,7 +270,7 @@ private theorem fiberSquareComparison_hom_ext_of_lifts
     (chosenPullback_cancel_of_lift q c i hq y r hi) (chosenPullback_cancel_of_lift q c j hq z s hj)
 
 private theorem fiberSquareComparison_desc
-    (hq : q.IsFiberedInGroupoids)
+    (hq : (CategoryTheory.Functor.IsFiberedInGroupoids q))
     [(Deformation.Artin.fiberSquareComparison q c f g i j w).Full]
     {a b : q.Fiber Z}
     (r : (c.obj i a).val ⟶ b.val) (s : (c.obj j a).val ⟶ b.val)
@@ -284,15 +285,15 @@ private theorem fiberSquareComparison_desc
   have := (hq.isStronglyCartesian_homLift i r).isCartesian_of_isStronglyCartesian
   have := (hq.isStronglyCartesian_homLift j s).isCartesian_of_isStronglyCartesian
   let α : c.obj i a ⟶ c.obj i b :=
-    (fiberIsoOfCartesian i r (c.map i b) inferInstance inferInstance).hom
+    (CategoryTheory.Functor.fiberIsoOfCartesian i r (c.map i b) inferInstance inferInstance).hom
   let β : c.obj j a ⟶ c.obj j b :=
-    (fiberIsoOfCartesian j s (c.map j b) inferInstance inferInstance).hom
+    (CategoryTheory.Functor.fiberIsoOfCartesian j s (c.map j b) inferInstance inferInstance).hom
   have hα : Fiber.fiberInclusion.map α ≫ c.map i b = r :=
-    fiberIsoOfCartesian_hom_fac _ _ _ _ _
+    CategoryTheory.Functor.fiberIsoOfCartesian_hom_fac _ _ _ _ _
   have hβ : Fiber.fiberInclusion.map β ≫ c.map j b = s :=
-    fiberIsoOfCartesian_hom_fac _ _ _ _ _
+    CategoryTheory.Functor.fiberIsoOfCartesian_hom_fac _ _ _ _ _
   obtain ⟨γ, hγi, hγj⟩ := fiberSquareComparison_hom_exists q c f g i j w α β (by
-    apply fiber_hom_ext_of_cartesian (g ≫ j) (c.map g (c.obj j b) ≫ c.map j b)
+    apply CategoryTheory.Functor.fiber_hom_ext_of_cartesian (g ≫ j) (c.map g (c.obj j b) ≫ c.map j b)
       (hq.isStronglyCartesian_homLift _ _).isCartesian_of_isStronglyCartesian
     simp only [Functor.map_comp, Category.assoc, fiberSquareComparison_iso_fac]
     calc
@@ -307,7 +308,7 @@ private theorem fiberSquareComparison_desc
   exact ⟨γ, hγi.trans hα, hγj.trans hβ⟩
 
 private theorem fiberSquareComparison_pointed_hom_exists
-    (hq : q.IsFiberedInGroupoids)
+    (hq : (CategoryTheory.Functor.IsFiberedInGroupoids q))
     [(Deformation.Artin.fiberSquareComparison q c f g i j w).Full]
     {a b : q.Fiber Z} (x : q.Fiber U) (y : q.Fiber V) (z : q.Fiber W)
     (α : x.val ⟶ y.val) (β : x.val ⟶ z.val)
@@ -323,17 +324,17 @@ private theorem fiberSquareComparison_pointed_hom_exists
   have := hq.isStronglyCartesian_homLift i r
   have := hq.isStronglyCartesian_homLift j s
   have := hq.isStronglyCartesian_homLift (f ≫ i) (α ≫ r)
-  let eV : c.obj i a ≅ y := fiberIsoOfCartesian i (c.map i a) r inferInstance inferInstance
-  let eW : c.obj j a ≅ z := fiberIsoOfCartesian j (c.map j a) s inferInstance inferInstance
-  let e : c.obj f (c.obj i a) ≅ x := fiberIsoOfCartesian (f ≫ i)
+  let eV : c.obj i a ≅ y := CategoryTheory.Functor.fiberIsoOfCartesian i (c.map i a) r inferInstance inferInstance
+  let eW : c.obj j a ≅ z := CategoryTheory.Functor.fiberIsoOfCartesian j (c.map j a) s inferInstance inferInstance
+  let e : c.obj f (c.obj i a) ≅ x := CategoryTheory.Functor.fiberIsoOfCartesian (f ≫ i)
     (c.map f (c.obj i a) ≫ c.map i a) (α ≫ r)
     (hq.isStronglyCartesian_homLift _ _).isCartesian_of_isStronglyCartesian inferInstance
   have he : Fiber.fiberInclusion.map e.hom ≫ (α ≫ r) =
-      c.map f (c.obj i a) ≫ c.map i a := fiberIsoOfCartesian_hom_fac _ _ _ _ _
+      c.map f (c.obj i a) ≫ c.map i a := CategoryTheory.Functor.fiberIsoOfCartesian_hom_fac _ _ _ _ _
   have heV : Fiber.fiberInclusion.map eV.hom ≫ r = c.map i a :=
-    fiberIsoOfCartesian_hom_fac _ _ _ _ _
+    CategoryTheory.Functor.fiberIsoOfCartesian_hom_fac _ _ _ _ _
   have heW : Fiber.fiberInclusion.map eW.hom ≫ s = c.map j a :=
-    fiberIsoOfCartesian_hom_fac _ _ _ _ _
+    CategoryTheory.Functor.fiberIsoOfCartesian_hom_fac _ _ _ _ _
   have hα : Fiber.fiberInclusion.map e.hom ≫ α =
       c.map f (c.obj i a) ≫ Fiber.fiberInclusion.map eV.hom := by
     apply IsStronglyCartesian.ext q i r f
@@ -360,7 +361,7 @@ private theorem fiberSquareComparison_pointed_hom_exists
     simpa only [← Category.assoc, heW] using hj
 
 private theorem fiberSquareComparison_arrow_ext
-    (hq : q.IsFiberedInGroupoids)
+    (hq : (CategoryTheory.Functor.IsFiberedInGroupoids q))
     [(Deformation.Artin.fiberSquareComparison q c f g i j w).Faithful]
     {a : q.Fiber Z} {b : Y} (h : Z ⟶ q.obj b)
     (y : q.Fiber V) (z : q.Fiber W)
@@ -374,12 +375,12 @@ private theorem fiberSquareComparison_arrow_ext
   have := hq.isStronglyCartesian_homLift h α
   have := hq.isStronglyCartesian_homLift h β
   have := hq.isStronglyCartesian_homLift h l
-  let eα : a ≅ b' := fiberIsoOfCartesian h α l inferInstance inferInstance
-  let eβ : a ≅ b' := fiberIsoOfCartesian h β l inferInstance inferInstance
+  let eα : a ≅ b' := CategoryTheory.Functor.fiberIsoOfCartesian h α l inferInstance inferInstance
+  let eβ : a ≅ b' := CategoryTheory.Functor.fiberIsoOfCartesian h β l inferInstance inferInstance
   have hα : Fiber.fiberInclusion.map eα.hom ≫ l = α :=
-    fiberIsoOfCartesian_hom_fac _ _ _ _ _
+    CategoryTheory.Functor.fiberIsoOfCartesian_hom_fac _ _ _ _ _
   have hβ : Fiber.fiberInclusion.map eβ.hom ≫ l = β :=
-    fiberIsoOfCartesian_hom_fac _ _ _ _ _
+    CategoryTheory.Functor.fiberIsoOfCartesian_hom_fac _ _ _ _ _
   have he : eα.hom = eβ.hom := by
     apply fiberSquareComparison_hom_ext_of_lifts q c f g i j w hq y z r s
     · apply IsStronglyCartesian.ext q h l i
@@ -389,7 +390,7 @@ private theorem fiberSquareComparison_arrow_ext
   rw [← hα, ← hβ, he]
 
 private theorem fiberSquareComparison_pointed_arrow_exists
-    (hq : q.IsFiberedInGroupoids)
+    (hq : (CategoryTheory.Functor.IsFiberedInGroupoids q))
     [(Deformation.Artin.fiberSquareComparison q c f g i j w).Full]
     {a : q.Fiber Z} {b : Y} (h : Z ⟶ q.obj b)
     (x : q.Fiber U) (y : q.Fiber V) (z : q.Fiber W)
@@ -486,7 +487,7 @@ private theorem schemeMap_isClosedImmersion
 
 omit [IsLocallyNoetherian S] in
 private theorem satisfiesRS_comparison_isEquivalence
-    (hp : p.IsFiberedInGroupoids)
+    (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p))
     (hfinite : LocallyOfFiniteType
         (Spec.map (CommRingCat.ofHom (algebraMap T.Λ T.k)) ≫ iΛ) ∧
       QuasiCompact (Spec.map (CommRingCat.ofHom (algebraMap T.Λ T.k)) ≫ iΛ))
@@ -514,7 +515,7 @@ private theorem satisfiesRS_comparison_isEquivalence
     (hj : schemeMap (Over.post B.inclusion) hW hZ j =
       Spec.map (CommRingCat.ofHom (comparisonProjection T A))) :
     letI : p.IsFibered := hp.isFibered
-    (Deformation.Artin.fiberSquareComparison p p.chosenPullbacks f g i j w).IsEquivalence := by
+    (Deformation.Artin.fiberSquareComparison p (CategoryTheory.Functor.chosenPullbacks p) f g i j w).IsEquivalence := by
   have : p.IsFibered := hp.isFibered
   have hfiniteL := changeFieldPoint_finiteType T iΛ hfinite
   apply hRS g f j i w.symm
@@ -553,7 +554,7 @@ private theorem schemeMap_of_homLift
 
 omit [IsLocallyNoetherian S] in
 private theorem exists_deformation_restricting_to
-    (hp : p.IsFiberedInGroupoids)
+    (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p))
     (hηbase : eqToHom (congrArg Over.left hxₗ).symm ≫
       ((p ⋙ Over.post B.inclusion).map η).left ≫
       eqToHom (congrArg Over.left hx₀) =
@@ -610,7 +611,7 @@ private theorem exists_deformation_restricting_to
   have : p.IsFibered := hp.isFibered
   let := satisfiesRS_comparison_isEquivalence T iΛ B hS p hp hfinite hRS A
     hxₗ hx₀ d.base hZ (p.map η) (p.map d.arrow) i j hw hf hg hi hj
-  obtain ⟨z, r, s, hr, hs, he⟩ := fiberSquareComparison_glue p p.chosenPullbacks
+  obtain ⟨z, r, s, hr, hs, he⟩ := fiberSquareComparison_glue p (CategoryTheory.Functor.chosenPullbacks p)
     (p.map η) (p.map d.arrow) i j hw hp
     (Functor.Fiber.mk (p := p) (a := xₗ) rfl)
     (Functor.Fiber.mk (p := p) (a := x₀) rfl)
@@ -627,7 +628,7 @@ private theorem deformationMorphism_exists_of_common_restriction
     {S : Scheme.{u}} (iΛ : Spec (.of Λ) ⟶ S)
     (B : AlgebraicGeometry.BigFppfSite.{u}) (hS : B.Contains S)
     {X : Type v} [Category.{w} X] (p : X ⥤ AlgebraicGeometry.BigFppfOver B S hS)
-    (hp : p.IsFiberedInGroupoids)
+    (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p))
     (x : X) (hx : (p ⋙ Over.post B.inclusion).obj x =
       Over.mk (Spec.map (CommRingCat.ofHom (algebraMap Λ k)) ≫ iΛ))
     (a b : Deformation.Artin.DeformationObject iΛ (p ⋙ Over.post B.inclusion) x hx)
@@ -712,7 +713,7 @@ private theorem isIso_of_cofibered_map_isIso
 
 omit [IsLocallyNoetherian S] in
 private theorem changeOfFieldFunctor_essSurj
-    (hp : p.IsFiberedInGroupoids)
+    (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p))
     (hηbase : eqToHom (congrArg Over.left hxₗ).symm ≫
       ((p ⋙ Over.post B.inclusion).map η).left ≫
       eqToHom (congrArg Over.left hx₀) =
@@ -782,3 +783,4 @@ private theorem changeOfFieldFunctor_essSurj
 end Equivalence
 
 end Deformation.Artin.Site
+end Stacks

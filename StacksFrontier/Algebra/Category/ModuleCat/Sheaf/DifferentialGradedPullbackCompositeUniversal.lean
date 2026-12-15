@@ -52,13 +52,15 @@ of sites.
 * [Stacks Project, Tag 0FSA](https://stacks.math.columbia.edu/tag/0FSA)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe t a a' a'' m v u v' u' v'' u''
 
 namespace SheafOfModules
+open scoped _root_.SheafOfModules
 
 namespace DifferentialGradedModule
 
@@ -129,3 +131,4 @@ end DifferentialGradedModule
 end SheafOfModules
 
 end
+end Stacks

@@ -114,10 +114,11 @@ from the site of `𝒞`.  The base ringed topos `(Sh(ℬ), 𝒪_ℬ)` is unconst
   morphisms.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
-open AlgebraicGeometry (RingedSite RingedToposHom)
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
+open _root_.Stacks.AlgebraicGeometry (RingedSite RingedToposHom)
 open Stacks.Sheaves.Differentials (underlyingRingSheaf)
 open Stacks.Sheaves.ToposPushforward (inverseImageCommRingFunctor pushforwardCommRingFunctor
   commRingImageAdjunction)
@@ -188,7 +189,7 @@ structure Data (f : RingedToposHom X B) (g : RingedToposHom Y X) where
   /-- The `f⁻¹𝒪_ℬ`-algebra structure of `𝒪_{𝒞'}`. -/
   fromBase : baseRing f ⟶ OC'
   /-- The ideal `𝒢` of the back extension, read as a module over `g⁻¹𝒪_{𝒞'}`. -/
-  G : SheafOfModules.{u} (underlyingRingSheaf ((invImage g).obj OC'))
+  G : SheafOfModules.{u} (Sheaves.Differentials.underlyingRingSheaf ((invImage g).obj OC'))
   /-- The prescribed map `c : g⁻¹ℱ ⟶ 𝒢`, out of the kernel ideal of `g⁻¹`(reduction) and in the
   form the pushout of **Stacks 08UC** consumes. -/
   c : PushoutData ((invImage g).map reduction) G
@@ -410,3 +411,4 @@ end Data
 end Deformation.ToposThickening.InverseImageExtension
 
 end
+end Stacks

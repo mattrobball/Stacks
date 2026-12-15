@@ -70,7 +70,7 @@ def properFieldBaseChangeComplexIso (M : CochainComplex.Plus (EtaleModules.{u, 0
         ((etaleModuleInverseImage.{u, 0} Λ (fieldBaseChangeProj Z kbar)).mapCochainComplexPlus.obj
           M) :=
   haveI := isIso_etaleModuleBaseChange_fieldBaseChangeMap_of_isProper Λ i kbar
-  Functor.baseChangePlusIso (etaleModuleDirectImage.{u, 0} Λ (fieldBaseChangeMap i kbar))
+  CategoryTheory.Functor.baseChangePlusIso (etaleModuleDirectImage.{u, 0} Λ (fieldBaseChangeMap i kbar))
     (etaleModuleDirectImage.{u, 0} Λ i.left)
     (etaleModuleInverseImage.{u, 0} Λ (fieldBaseChangeProj Y kbar))
     (etaleModuleInverseImage.{u, 0} Λ (fieldBaseChangeProj Z kbar))
@@ -89,21 +89,21 @@ lemma properFieldBaseChangeComplexIso_hom_naturality
         ((etaleModuleInverseImage.{u, 0} Λ (fieldBaseChangeProj Z kbar)).mapCochainComplexPlus.map
           φ) := by
   have := isIso_etaleModuleBaseChange_fieldBaseChangeMap_of_isProper Λ i kbar
-  exact Functor.baseChangePlusIso_hom_naturality _ _ _ _ _ φ
+  exact CategoryTheory.Functor.baseChangePlusIso_hom_naturality _ _ _ _ _ φ
 
 /-- The restrictions `Mⁿ|_{Z_k̄}` of the terms of `M` are acyclic for the direct image along
 `i_k̄ : Z_k̄ ⟶ Y_k̄`. -/
 def FieldBaseChangeDirectImageAcyclic (M : CochainComplex.Plus (EtaleModules.{u, 0} Λ Z.left)) :
     Prop :=
-  ∀ n, (etaleModuleDirectImage.{u, 0} Λ (fieldBaseChangeMap i kbar)).rightAcyclic
-    ((etaleModuleInverseImage.{u, 0} Λ (fieldBaseChangeProj Z kbar)).obj (M.obj.X n))
+  ∀ n, (CategoryTheory.Functor.rightAcyclic (etaleModuleDirectImage.{u, 0} Λ (fieldBaseChangeMap i kbar))
+    ((etaleModuleInverseImage.{u, 0} Λ (fieldBaseChangeProj Z kbar)).obj (M.obj.X n)))
 
 omit [Fintype k] [IsProper i.left] in
 /-- On such a complex the degreewise direct image along `i_k̄` computes the derived one. -/
 lemma isIso_mapCochainComplexPlusDerivedUnit_app_fieldBaseChangeMap
     (M : CochainComplex.Plus (EtaleModules.{u, 0} Λ Z.left))
     (hM : FieldBaseChangeDirectImageAcyclic Λ i kbar M) :
-    IsIso ((Functor.mapCochainComplexPlusDerivedUnit
+    IsIso ((CategoryTheory.Functor.mapCochainComplexPlusDerivedUnit
       (etaleModuleDirectImage.{u, 0} Λ (fieldBaseChangeMap i kbar))).app
         ((etaleModuleInverseImage.{u, 0} Λ (fieldBaseChangeProj Z kbar)).mapCochainComplexPlus.obj
           M)) :=
@@ -124,7 +124,7 @@ def frobeniusRestrictionProperDirectImageIso
           (fieldBaseChangeRestriction.{u, 0} Λ Y kbar
             ((etaleModuleDirectImage.{u, 0} Λ i.left).mapCochainComplexPlus.obj M))) :=
   haveI := isIso_mapCochainComplexPlusDerivedUnit_app_fieldBaseChangeMap Λ i kbar M hM
-  Functor.acyclicTwistTransportIso
+  CategoryTheory.Functor.acyclicTwistTransportIso
       (etaleModuleDirectImage.{u, 0} Λ (pullback.snd Y.hom (specAlgebraMap k kbar)))
       (etaleModuleGlobalSections.{u, 0} Λ (Spec (.of kbar)))
       (etaleModuleDirectImage.{u, 0} Λ (fieldBaseChangeMap i kbar))
@@ -155,7 +155,7 @@ theorem frobeniusRestrictionProperDirectImageIso_hom_naturality
             ((etaleModuleDirectImage.{u, 0} Λ i.left).mapCochainComplexPlus.map φ))) := by
   have := isIso_mapCochainComplexPlusDerivedUnit_app_fieldBaseChangeMap Λ i kbar M hM
   have := isIso_mapCochainComplexPlusDerivedUnit_app_fieldBaseChangeMap Λ i kbar M' hM'
-  have hT := Functor.acyclicTwistTransportIso_hom_naturality
+  have hT := CategoryTheory.Functor.acyclicTwistTransportIso_hom_naturality
     (F₁ := etaleModuleDirectImage.{u, 0} Λ (pullback.snd Y.hom (specAlgebraMap k kbar)))
     (F₂ := etaleModuleGlobalSections.{u, 0} Λ (Spec (.of kbar)))
     (Φ := etaleModuleDirectImage.{u, 0} Λ (fieldBaseChangeMap i kbar))
@@ -201,7 +201,7 @@ theorem frobeniusRestrictionProperDirectImageIso_hom_frobenius
     etaleModuleDirectImageComp.{u, 0} Λ _ _ _ rfl ≪≫
       (etaleModuleDirectImageComp.{u, 0} Λ _ _ _
         (geometricFrobeniusBaseChange_comp_fieldBaseChangeMap i p q hcard kbar)).symm
-  have hT := Functor.derivedTwistEndo_acyclicTransport
+  have hT := CategoryTheory.Functor.derivedTwistEndo_acyclicTransport
     (P := etaleModuleDirectImage.{u, 0} Λ (geometricFrobeniusBaseChange Y kbar p q hcard))
     (F₁ := etaleModuleDirectImage.{u, 0} Λ (pullback.snd Y.hom (specAlgebraMap k kbar)))
     (F₂ := etaleModuleGlobalSections.{u, 0} Λ (Spec (.of kbar)))
@@ -229,7 +229,7 @@ theorem frobeniusRestrictionProperDirectImageIso_hom_frobenius
     ((etaleModuleInverseImage.{u, 0} Λ (fieldBaseChangeProj Z kbar)).mapCochainComplexPlus.obj M)
     (zTwist Λ kbar p q hcard M)
   have := isIso_etaleModuleBaseChange_fieldBaseChangeMap_of_isProper Λ i kbar
-  have hN := Functor.derivedTwistEndo_baseChangePlusIso
+  have hN := CategoryTheory.Functor.derivedTwistEndo_baseChangePlusIso
     (etaleModuleDirectImage.{u, 0} Λ (geometricFrobeniusBaseChange Y kbar p q hcard))
     (etaleModuleDirectImage.{u, 0} Λ (pullback.snd Y.hom (specAlgebraMap k kbar)))
     (etaleModuleGlobalSections.{u, 0} Λ (Spec (.of kbar)))

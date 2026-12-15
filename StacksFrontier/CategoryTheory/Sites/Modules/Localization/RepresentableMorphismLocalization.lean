@@ -116,9 +116,10 @@ return a sheaf equivalence.
 * [Stacks Project, Tag 04J3](https://stacks.math.columbia.edu/tag/04J3)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 open Stacks.Sheaves.ToposPullback Stacks.Sheaves.ToposPushforward
 
 namespace AlgebraicGeometry.RingedToposHom
@@ -218,7 +219,7 @@ noncomputable def Hom.sliceInverseImageIso :
       CategoryTheory.OverShriek.sheafFunctorToOver (U := V) Y.J ⋙
         Over.post f.toposHom.inverseImage ⋙
           Over.map (f.inverseImageRepresentableSheafIso V).hom :=
-  Over.natIsoOfForgetIso (CategoryTheory.SliceTopos.underlyingIso Y.J X.J f.u V)
+  CategoryTheory.Over.natIsoOfForgetIso (CategoryTheory.SliceTopos.underlyingIso Y.J X.J f.u V)
     (CategoryTheory.SliceTopos.underlyingIso_hom_app_comp_hom f.isMorphismOfSites V)
 
 /-- **Stacks 04IU, read through `Over.forget`.** The underlying map of a component of
@@ -365,3 +366,4 @@ theorem Hom.localizedRepresentable_forgetFSharp :
 end AlgebraicGeometry.RingedSite
 
 end
+end Stacks

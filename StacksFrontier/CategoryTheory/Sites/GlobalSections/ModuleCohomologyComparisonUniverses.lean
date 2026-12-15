@@ -39,9 +39,10 @@ sheaves and module sheaves have sections in `Type (max u r m)`.
 * [Stacks: Tag 03FD](https://stacks.math.columbia.edu/tag/03FD)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory Opposite Limits CategoryTheory.Abelian
+open _root_.CategoryTheory Opposite Limits CategoryTheory.Abelian
 
 namespace ModuleSheafCohomology.Univ
 
@@ -529,3 +530,4 @@ end SiteGlobal
 end ModuleSheafCohomology.Univ
 
 end
+end Stacks

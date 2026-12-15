@@ -94,13 +94,13 @@ variable {A : Type u} [CommRing A] (X : Over (Spec (CommRingCat.of A)))
 /-- The shift of an object of `D^+_Coh(𝒪_X)` is an object of `D^+_Coh(𝒪_X)`. -/
 theorem derivedCategoryBPlus_isCoherent_shift {Y : Scheme.{u}}
     (L : DerivedCategory Y.Modules)
-    (hL : DerivedCategoryB.derivedCategoryBPlus (fun M : Y.Modules => M.IsCoherent) L) (n : ℤ) :
-    DerivedCategoryB.derivedCategoryBPlus (fun M : Y.Modules => M.IsCoherent) (L⟦n⟧) := by
+    (hL : DerivedCategoryB.derivedCategoryBPlus (fun M : Y.Modules => (Root.SheafOfModules.IsCoherent M)) L) (n : ℤ) :
+    DerivedCategoryB.derivedCategoryBPlus (fun M : Y.Modules => (Root.SheafOfModules.IsCoherent M)) (L⟦n⟧) := by
   refine ⟨DerivedCategoryB.isBoundedBelow_shift n hL.1, fun i => ?_⟩
   have e : (DerivedCategory.homologyFunctor Y.Modules i).obj (L⟦n⟧) ≅
       (DerivedCategory.homologyFunctor Y.Modules (n + i)).obj L :=
     ((DerivedCategory.homologyFunctor Y.Modules 0).shiftIso n i (n + i) rfl).app L
-  exact _root_.AlgebraicGeometry.isCoherent_of_modulesIso e.symm (hL.2 (n + i))
+  exact isCoherent_of_modulesIso e.symm (hL.2 (n + i))
 
 /-! ### The `A`-module `H^0(X, R𝓗om(K, -))` -/
 
@@ -114,7 +114,7 @@ needed, and `AlgebraicGeometry.derivedSheafHomFunctor_map_smul_id` of
 it that is not formal. -/
 def extModuleFunctor (K : DerivedCategory X.left.Modules) :
     DerivedCategory X.left.Modules ⥤ ModuleCat.{u} A :=
-  _root_.AlgebraicGeometry.derivedSheafHomFunctor X K ⋙
+  derivedSheafHomFunctor X K ⋙
     derivedGlobalSectionsOver X.hom ⋙ DerivedCategory.homologyFunctor (ModuleCat.{u} A) 0
 
 /-! ### Stacks 08DK over the base ring -/
@@ -125,7 +125,7 @@ and `Hom_{D(𝒪_X)}(K, M)`. -/
 def extAddEquiv (K M : DerivedCategory X.left.Modules) :
     ((extModuleFunctor X K).obj M : Type u) ≃+ (K ⟶ M) :=
   ((homologyZeroForgetIso X.hom
-      ((_root_.AlgebraicGeometry.derivedSheafHomFunctor X K).obj
+      ((derivedSheafHomFunctor X K).obj
         M)).addCommGroupIsoToAddEquiv).trans
     (Stacks.SheafOfModules.derivedSheafHomGlobalSectionsEquiv X.left.sheaf K M)
 
@@ -176,30 +176,30 @@ theorem extAddEquiv_map_smul (K M : DerivedCategory X.left.Modules) (a : A)
         a • 𝟙 ((extModuleFunctor X K).obj M) := by
       change (DerivedCategory.homologyFunctor (ModuleCat.{u} A) 0).map
           ((derivedGlobalSectionsOver X.hom).map
-            ((_root_.AlgebraicGeometry.derivedSheafHomFunctor X K).map (a • 𝟙 M))) = _
-      rw [_root_.AlgebraicGeometry.derivedSheafHomFunctor_map_smul_id,
-        _root_.AlgebraicGeometry.derivedGlobalSectionsOver_map_smul_id,
+            ((derivedSheafHomFunctor X K).map (a • 𝟙 M))) = _
+      rw [derivedSheafHomFunctor_map_smul_id,
+        derivedGlobalSectionsOver_map_smul_id,
         Functor.Linear.map_smul, CategoryTheory.Functor.map_id]
       rfl
     rw [hfun]
     rfl
   have key := homologyZeroForget_naturality_apply X
-    ((_root_.AlgebraicGeometry.derivedSheafHomFunctor X K).obj M)
+    ((derivedSheafHomFunctor X K).obj M)
     (((Stacks.SheafOfModules.derivedSheafHom X.left.sheaf).obj (op K)).map (a • 𝟙 M)) x
   have key2 : (homologyZeroForgetIso X.hom
-        ((_root_.AlgebraicGeometry.derivedSheafHomFunctor X K).obj M)).hom (a • x) =
+        ((derivedSheafHomFunctor X K).obj M)).hom (a • x) =
       ((DerivedCategory.homologyFunctor AddCommGrpCat.{u} 0).map
         ((derivedModuleGlobalSections
           (Stacks.SheafOfModules.ringedSite X.left.sheaf)).map
             (((Stacks.SheafOfModules.derivedSheafHom X.left.sheaf).obj (op K)).map (a • 𝟙 M))))
         ((homologyZeroForgetIso X.hom
-          ((_root_.AlgebraicGeometry.derivedSheafHomFunctor X K).obj M)).hom x) :=
+          ((derivedSheafHomFunctor X K).obj M)).hom x) :=
     (congrArg (fun y => (homologyZeroForgetIso X.hom
-      ((_root_.AlgebraicGeometry.derivedSheafHomFunctor X K).obj M)).hom y) hsmul).symm.trans key
+      ((derivedSheafHomFunctor X K).obj M)).hom y) hsmul).symm.trans key
   have h08DK := Stacks.SheafOfModules.derivedSheafHomGlobalSectionsEquiv_naturality_target
     X.left.sheaf K (a • 𝟙 M)
     ((homologyZeroForgetIso X.hom
-      ((_root_.AlgebraicGeometry.derivedSheafHomFunctor X K).obj M)).hom x)
+      ((derivedSheafHomFunctor X K).obj M)).hom x)
   have hlast : ∀ g : K ⟶ M, g ≫ (a • 𝟙 M) = a • g := fun g => by
     rw [Linear.comp_smul, Category.comp_id]
   exact (congrArg (fun y => Stacks.SheafOfModules.derivedSheafHomGlobalSectionsEquiv
@@ -217,13 +217,13 @@ global sections. -/
 @[ega "III 3.2.3" "more general", ega "III 6.2.5" "special case"]
 theorem moduleFinite_homologyZero_derivedGlobalSections_of_proper [IsNoetherianRing A]
     [IsProper X.hom] (H : DerivedCategory X.left.Modules)
-    (hH : DerivedCategoryB.derivedCategoryBPlus (fun M : X.left.Modules => M.IsCoherent) H) :
+    (hH : DerivedCategoryB.derivedCategoryBPlus (fun M : X.left.Modules => (Root.SheafOfModules.IsCoherent M)) H) :
     Module.Finite A ((DerivedCategory.homologyFunctor (ModuleCat.{u} A) 0).obj
       ((derivedGlobalSectionsOver X.hom).obj H)) := by
   have : IsLocallyNoetherian (Spec (CommRingCat.of A)) := inferInstance
-  have : IsNoetherian (Spec (CommRingCat.of A)) := inferInstance
+  have : AlgebraicGeometry.IsNoetherian (Spec (CommRingCat.of A)) := inferInstance
   have : LocallyOfFiniteType X.hom := inferInstance
-  have hsupp : ∀ j : ℤ, _root_.AlgebraicGeometry.IsProperOver X.hom
+  have hsupp : ∀ j : ℤ, IsProperOver X.hom
       ⟨SheafOfModules.supp ((DerivedCategory.homologyFunctor X.left.Modules j).obj H),
         @SheafOfModules.isClosed_supp _ _ _ (hH.2 j).isFiniteType⟩ := by
     intro j
@@ -239,7 +239,7 @@ theorem moduleFinite_homologyZero_derivedGlobalSections_of_proper [IsNoetherianR
   let := hfin'
   exact Module.Finite.equiv
     (((DerivedCategory.homologyFunctor (ModuleCat.{u} A) 0).mapIso
-      ((_root_.AlgebraicGeometry.derivedGlobalSectionsOverPushforwardIso
+      ((derivedGlobalSectionsOverPushforwardIso
         X.hom).app H)).toLinearEquiv).symm
 
 /-! ### Stacks 0D0D -/
@@ -260,26 +260,26 @@ theorem moduleFinite_ext_of_proper {A : Type u} [CommRing A] [IsNoetherianRing A
     (X : Over (Spec (CommRingCat.of A))) [IsProper X.hom]
     (K L : DerivedCategory X.left.Modules)
     (hK : DerivedCategoryB.derivedCategoryBMinus
-      (fun M : X.left.Modules => M.IsCoherent) K)
+      (fun M : X.left.Modules => (Root.SheafOfModules.IsCoherent M)) K)
     (hL : DerivedCategoryB.derivedCategoryBPlus
-      (fun M : X.left.Modules => M.IsCoherent) L)
+      (fun M : X.left.Modules => (Root.SheafOfModules.IsCoherent M)) L)
     (n : ℤ) :
     letI : Linear A X.left.Modules := modulesLinear A X
-    Module.Finite A (DerivedCategory.Ext K L n) := by
+    Module.Finite A (CategoryTheory.DerivedCategory.Ext K L n) := by
   let : Linear A X.left.Modules := modulesLinear A X
   have : IsLocallyNoetherian X.left := LocallyOfFiniteType.isLocallyNoetherian X.hom
   have hM := derivedCategoryBPlus_isCoherent_shift L hL n
   have hH : DerivedCategoryB.derivedCategoryBPlus
-      (fun M : X.left.Modules => M.IsCoherent)
-      ((_root_.AlgebraicGeometry.derivedSheafHomFunctor X K).obj (L⟦n⟧)) := by
-    have e : (fun M : X.left.Modules => M.IsCoherent) =
+      (fun M : X.left.Modules => (Root.SheafOfModules.IsCoherent M))
+      ((derivedSheafHomFunctor X K).obj (L⟦n⟧)) := by
+    have e : (fun M : X.left.Modules => (Root.SheafOfModules.IsCoherent M)) =
         Stacks.SheafOfModules.coherentModules X.left.ringCatSheaf :=
       CoherentAbelian.coherentModules_eq
     rw [e] at hK hM ⊢
-    exact _root_.AlgebraicGeometry.derivedCategoryBPlus_isCoherent_derivedSheafHom X.left
+    exact derivedCategoryBPlus_isCoherent_derivedSheafHom X.left
       K (L⟦n⟧) hK hM
   have hfin := moduleFinite_homologyZero_derivedGlobalSections_of_proper X
-    ((_root_.AlgebraicGeometry.derivedSheafHomFunctor X K).obj (L⟦n⟧)) hH
+    ((derivedSheafHomFunctor X K).obj (L⟦n⟧)) hH
   exact moduleFinite_of_addEquiv (extAddEquiv X K (L⟦n⟧))
     (fun a x => extAddEquiv_map_smul X K (L⟦n⟧) a x) hfin
 

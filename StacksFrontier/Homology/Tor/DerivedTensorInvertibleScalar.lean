@@ -44,7 +44,7 @@ since then the zero endomorphism is an isomorphism and the identity is zero.
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits CategoryTheory.MonoidalCategory
-open CochainComplex.DerivedTensor
+open _root_.Stacks.CochainComplex.DerivedTensor
 
 universe u
 

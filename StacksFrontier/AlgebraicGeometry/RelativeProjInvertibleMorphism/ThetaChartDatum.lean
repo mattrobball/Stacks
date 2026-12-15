@@ -79,7 +79,7 @@ the cover rung `…RelativeProjChartGlue.existsUnique_hom_of_nested_affineOpens`
 @[expose] public noncomputable section
 
 open AlgebraicGeometry CategoryTheory TopologicalSpace Opposite
-open AlgebraicGeometry.ProjectiveSpectrum.Proj (twistingSheaf)
+open _root_.Stacks.AlgebraicGeometry.ProjectiveSpectrum.Proj (twistingSheaf)
 open Stacks.AmpleProjectiveImmersion (tensorPowerModule)
 open Stacks.AlgebraicGeometry.ModuleHomGlue
 open Stacks.AlgebraicGeometry.ProjChartFullGraded (GradedSections)

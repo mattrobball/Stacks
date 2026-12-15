@@ -62,15 +62,17 @@ cones. The condition quantifies over all integers rather than over `n ≥ 0`; th
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
 namespace AbstractCone
 
-variable {S : Scheme.{u}}
+variable {S : AlgebraicGeometry.Scheme.{u}}
 
 /-! ### The comparison of a cone with the symmetric algebra on its degree-one piece -/
 
@@ -154,7 +156,7 @@ def id (X : AbstractCone S) : Hom X X where
 
 /-- On sections, the composite of two maps on direct images that realize the pullback of
 functions along two morphisms over `S` realizes the pullback along their composite. -/
-theorem comp_pullback_app {CX CY CZ : Scheme.{u}} {pX : CX ⟶ S} {pY : CY ⟶ S}
+theorem comp_pullback_app {CX CY CZ : AlgebraicGeometry.Scheme.{u}} {pX : CX ⟶ S} {pY : CY ⟶ S}
     {pZ : CZ ⟶ S} {k : CX ⟶ CY} {l : CY ⟶ CZ} (hk : k ≫ pY = pX) (hl : l ≫ pZ = pY)
     {Pk : Stacks.Morphisms.pushforwardStructureSheaf pY ⟶
       Stacks.Morphisms.pushforwardStructureSheaf pX}
@@ -220,7 +222,7 @@ end AbstractCone
 /-- A vector bundle over `S`: a cone whose direct-image algebra is generated in degree one in the
 strongest sense, namely that every canonical map `Sym^n(ℰ_1) ⟶ ℰ_n` is an isomorphism. -/
 @[stacks 062M "vector bundles"]
-structure VectorBundle (S : Scheme.{u}) extends AbstractCone S where
+structure VectorBundle (S : AlgebraicGeometry.Scheme.{u}) extends AbstractCone S where
   /-- The canonical maps from the symmetric powers of the degree-one piece to the homogeneous
   pieces are isomorphisms. -/
   isIso_symmetricPowerComparison (n : ℤ) :
@@ -228,7 +230,7 @@ structure VectorBundle (S : Scheme.{u}) extends AbstractCone S where
 
 namespace VectorBundle
 
-variable {S : Scheme.{u}}
+variable {S : AlgebraicGeometry.Scheme.{u}}
 
 /-- Vector bundles over a fixed base form a category, with the morphisms of the underlying
 cones as its morphisms. -/
@@ -301,3 +303,4 @@ theorem isSymmetricAlgebra (V : VectorBundle S) :
 end VectorBundle
 
 end AlgebraicGeometry
+end Stacks

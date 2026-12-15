@@ -65,7 +65,7 @@ The model of the derived category is `HasDerivedCategory.standard` as a local in
 
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits TopologicalSpace
 open Stacks.Sheaves.RingedSpaceDifferentials (inverseImageStructureMap)
-open AlgebraicGeometry.RingedSpaceThickening (relativeNaiveCotangentObj)
+open _root_.Stacks.AlgebraicGeometry.RingedSpaceThickening (relativeNaiveCotangentObj)
 
 universe u
 
@@ -80,7 +80,7 @@ instance isGE_relativeNaiveCotangentObj (f : X ⟶ S) :
     DerivedCategory.TStructure.t.IsGE (relativeNaiveCotangentObj f) (-1) := by
   refine (DerivedCategory.isGE_Q_obj_iff _ _).2 ((CochainComplex.isGE_iff _ _).2 fun i hi => ?_)
   exact HomologicalComplex.ExactAt.of_isZero
-    (RingedSpace.naiveCotangentComplex_isZero_X f i (by omega) (by omega))
+    (AlgebraicGeometry.RingedSpace.naiveCotangentComplex_isZero_X f i (by omega) (by omega))
 
 /-- After the truncation `τ_{≥ -1}`, the canonical map `L_{X/S} ⟶ NL_{X/S}` becomes an
 isomorphism in `D(𝒪_X)`. -/
@@ -90,9 +90,9 @@ instance isIso_truncGE_map_Q_canonicalNaiveComparison (f : X ⟶ S) :
   rw [DerivedCategory.isIso_iff]
   intro i
   by_cases hi : -1 ≤ i
-  · have h₁ := DerivedCategory.isIso_homologyMap_truncGEπ_app (-1) i hi
+  · have h₁ := Root.DerivedCategory.isIso_homologyMap_truncGEπ_app (-1) i hi
       (cotangentComplexDerived.{u, u + 1} f)
-    have h₂ := DerivedCategory.isIso_homologyMap_truncGEπ_app (-1) i hi
+    have h₂ := Root.DerivedCategory.isIso_homologyMap_truncGEπ_app (-1) i hi
       (relativeNaiveCotangentObj f)
     have h₃ : IsIso ((DerivedCategory.homologyFunctor _ i).map
         (DerivedCategory.Q.map (canonicalNaiveComparison f))) :=
@@ -146,7 +146,7 @@ theorem truncGEπ_comp_naiveCotangentDerivedIsoTrunc_inv (f : X ⟶ S) :
 in those degrees. -/
 noncomputable def naiveExtCotangentAddEquiv (f : X ⟶ S)
     (G : SheafOfModules.{u} (structureSheafRing X)) {i : ℤ} (hi : i ≤ 1) :
-    DerivedCategory.Ext (relativeNaiveCotangentObj f)
+    CategoryTheory.DerivedCategory.Ext (relativeNaiveCotangentObj f)
         ((DerivedCategory.singleFunctor (SheafOfModules.{u} (structureSheafRing X)) 0).obj G) i ≃+
       cotangentExt f G i :=
   (Stacks.Injectives.homCongrAddEquiv (naiveCotangentDerivedIsoTrunc f) (Iso.refl _)).trans
@@ -156,7 +156,7 @@ noncomputable def naiveExtCotangentAddEquiv (f : X ⟶ S)
 canonical map `L_{X/S} ⟶ NL_{X/S}`. -/
 theorem naiveExtCotangentAddEquiv_apply (f : X ⟶ S)
     (G : SheafOfModules.{u} (structureSheafRing X)) {i : ℤ} (hi : i ≤ 1)
-    (ξ : DerivedCategory.Ext (relativeNaiveCotangentObj f)
+    (ξ : CategoryTheory.DerivedCategory.Ext (relativeNaiveCotangentObj f)
       ((DerivedCategory.singleFunctor (SheafOfModules.{u} (structureSheafRing X)) 0).obj G) i) :
     naiveExtCotangentAddEquiv f G hi ξ =
       DerivedCategory.Q.map (canonicalNaiveComparison f) ≫ ξ := by

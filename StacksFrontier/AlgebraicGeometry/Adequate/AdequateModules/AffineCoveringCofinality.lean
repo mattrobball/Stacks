@@ -50,26 +50,26 @@ jointly surjective, indexed by a type in `Type 0`.
 This is `AlgebraicGeometry.exists_isOverStandardCovering_sieve₀_le` with its conclusion
 reindexed by `CategoryTheory.PreZeroHypercover.reindex` along a bijection of the finite index
 type with a `Fin`, which changes neither the generated presieve nor the generated sieve. -/
-private theorem exists_finite_affine_covering_le (τ : CoveringTopology)
-    (𝔅 : AlgebraicGeometry.BigSite.{u} τ) (S : Scheme.{u}) (hS : S.size < cutoff τ 𝔅)
-    {U : Over (base 𝔅 S hS)} (hU : IsAffine U.left.obj) {R : Sieve U}
-    (hR : R ∈ overTopology τ 𝔅 S hS U) :
-    ∃ E : PreZeroHypercover.{0} U, E.sieve₀ ∈ overTopology τ 𝔅 S hS U ∧ Finite E.I₀ ∧
+private theorem exists_finite_affine_covering_le (τ : AlgebraicGeometry.CoveringTopology)
+    (𝔅 : AlgebraicGeometry.BigSite.{u} τ) (S : Scheme.{u}) (hS : (AlgebraicGeometry.Scheme.size S) < AlgebraicGeometry.cutoff τ 𝔅)
+    {U : Over (AlgebraicGeometry.base 𝔅 S hS)} (hU : IsAffine U.left.obj) {R : Sieve U}
+    (hR : R ∈ AlgebraicGeometry.overTopology τ 𝔅 S hS U) :
+    ∃ E : PreZeroHypercover.{0} U, E.sieve₀ ∈ AlgebraicGeometry.overTopology τ 𝔅 S hS U ∧ Finite E.I₀ ∧
       (∀ i, IsAffine (E.X i).left.obj) ∧
-      (∀ i, coveringMorphismProperty τ
-        ((schemeBelowInclusion (cutoff τ 𝔅)).map (E.f i).left)) ∧
+      (∀ i, AlgebraicGeometry.coveringMorphismProperty τ
+        ((AlgebraicGeometry.schemeBelowInclusion (AlgebraicGeometry.cutoff τ 𝔅)).map (E.f i).left)) ∧
       (∀ x : U.left.obj, ∃ i,
-        x ∈ Set.range ((schemeBelowInclusion (cutoff τ 𝔅)).map (E.f i).left)) ∧
+        x ∈ Set.range ((AlgebraicGeometry.schemeBelowInclusion (AlgebraicGeometry.cutoff τ 𝔅)).map (E.f i).left)) ∧
       E.sieve₀ ≤ R := by
   classical
-  obtain ⟨E, hEstd, hER⟩ := exists_isOverStandardCovering_sieve₀_le τ 𝔅 S hS hU hR
-  have hmem : E.sieve₀ ∈ overTopology τ 𝔅 S hS U :=
-    IsOverStandardCovering.sieve₀_mem_overTopology τ 𝔅 S hS E hEstd
+  obtain ⟨E, hEstd, hER⟩ := AlgebraicGeometry.exists_isOverStandardCovering_sieve₀_le τ 𝔅 S hS hU hR
+  have hmem : E.sieve₀ ∈ AlgebraicGeometry.overTopology τ 𝔅 S hS U :=
+    AlgebraicGeometry.IsOverStandardCovering.sieve₀_mem_overTopology τ 𝔅 S hS E hEstd
   obtain ⟨hUaff, hstd⟩ := hEstd
-  have : IsAffine (overScheme τ 𝔅 S hS U) := hUaff
+  have : IsAffine (AlgebraicGeometry.overScheme τ 𝔅 S hS U) := hUaff
   have hfin : Finite E.I₀ := hstd.finite_index
   obtain ⟨hsurj, hprop⟩ := (Scheme.ofArrows_mem_precoverage_iff
-    (P := coveringMorphismProperty τ)).mp (hstd.ofArrows_mem_precoverage τ _ _)
+    (P := AlgebraicGeometry.coveringMorphismProperty τ)).mp (hstd.ofArrows_mem_precoverage τ _ _)
   let eI : Fin (Nat.card E.I₀) ≃ E.I₀ := (Finite.equivFin E.I₀).symm
   have hsieve : (E.reindex eI).sieve₀ = E.sieve₀ :=
     congrArg Sieve.generate (E.presieve₀_reindex eI)
@@ -86,7 +86,7 @@ surjective.
 
 This is [Stacks, Tag 03XA], cofinality of the standard `τ`-coverings, read on the localized
 big site whose topology the chosen big site carries. -/
-public theorem BigSite.affineCovCofinal {τ : CoveringTopology} {S : Scheme.{u}}
+public theorem BigSite.affineCovCofinal {τ : AlgebraicGeometry.CoveringTopology} {S : Scheme.{u}}
     (B : BigSite τ S) : B.AffineCovCofinal := by
   obtain ⟨cut, base_mem, J, isSheaf, chosen⟩ := B
   rcases chosen with ⟨hτ, C, hC, he, hJ⟩ | ⟨hτ, C, hC, he, hJ⟩ | ⟨hτ, C, hC, he, hJ⟩ |

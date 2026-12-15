@@ -77,14 +77,16 @@ statement.  The declarations below are therefore left untagged.
 * [Stacks Project, Tag 06UN](https://stacks.math.columbia.edu/tag/06UN)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Functor Opposite
+open _root_.CategoryTheory CategoryTheory.Limits _root_.CategoryTheory.Functor Opposite
 open Stacks.Sheaves.ToposPullback Stacks.Sheaves.ToposPushforward
 
 universe w v u v' u'
 
 namespace CategoryTheory.Sheaf
+open scoped _root_.CategoryTheory.Sheaf
 
 section TerminalObject
 
@@ -157,16 +159,16 @@ of the sheaf itself over the terminal object of the source site. -/
 noncomputable def pushforwardTerminalSectionsEquiv (hT : IsTerminal T) (hT' : IsTerminal T')
     (E : Sheaf J (Type w)) :
     (g.pushforward.obj E).obj.obj (op T') ≃ E.obj.obj (op T) :=
-  (Sheaf.terminalObjHomEquiv hT' (g.pushforward.obj E)).trans
-    ((g.pushforwardTerminalHomEquiv E).trans (Sheaf.terminalObjHomEquiv hT E).symm)
+  (CategoryTheory.Sheaf.terminalObjHomEquiv hT' (g.pushforward.obj E)).trans
+    ((g.pushforwardTerminalHomEquiv E).trans (CategoryTheory.Sheaf.terminalObjHomEquiv hT E).symm)
 
 /-- `MorphismOfTopoi.pushforwardTerminalSectionsEquiv` written out as the composite of its three
 steps. -/
 lemma pushforwardTerminalSectionsEquiv_apply (hT : IsTerminal T) (hT' : IsTerminal T')
     (E : Sheaf J (Type w)) (x : (g.pushforward.obj E).obj.obj (op T')) :
     g.pushforwardTerminalSectionsEquiv hT hT' E x =
-      (Sheaf.terminalObjHomEquiv hT E).symm (g.pushforwardTerminalHomEquiv E
-        (Sheaf.terminalObjHomEquiv hT' (g.pushforward.obj E) x)) :=
+      (CategoryTheory.Sheaf.terminalObjHomEquiv hT E).symm (g.pushforwardTerminalHomEquiv E
+        (CategoryTheory.Sheaf.terminalObjHomEquiv hT' (g.pushforward.obj E) x)) :=
   rfl
 
 /-- `MorphismOfTopoi.pushforwardTerminalSectionsEquiv` is natural in the sheaf. -/
@@ -177,14 +179,14 @@ lemma pushforwardTerminalSectionsEquiv_naturality (hT : IsTerminal T) (hT' : IsT
         ((g.pushforward.map m).hom.app (op T') x) =
       m.hom.app (op T) (g.pushforwardTerminalSectionsEquiv hT hT' E x) := by
   rw [pushforwardTerminalSectionsEquiv_apply, pushforwardTerminalSectionsEquiv_apply,
-    ← Sheaf.terminalObjHomEquiv_comp hT' x (g.pushforward.map m),
-    g.pushforwardTerminalHomEquiv_comp m, Sheaf.terminalObjHomEquiv_symm_comp]
+    ← CategoryTheory.Sheaf.terminalObjHomEquiv_comp hT' x (g.pushforward.map m),
+    g.pushforwardTerminalHomEquiv_comp m, CategoryTheory.Sheaf.terminalObjHomEquiv_symm_comp]
 
 /-- `MorphismOfTopoi.pushforwardTerminalSectionsEquiv`, packaged as a natural transformation of
 finite-product-preserving functors from sheaves of sets on the source site to types. This is
 the shape in which the transported algebraic structure is compared. -/
 noncomputable def pushforwardTerminalSectionsNatTrans (hT : IsTerminal T) (hT' : IsTerminal T') :
-    g.pushforward ⋙ Sheaf.sectionsFunctor K (op T') ⟶ Sheaf.sectionsFunctor J (op T) where
+    g.pushforward ⋙ CategoryTheory.Sheaf.sectionsFunctor K (op T') ⟶ CategoryTheory.Sheaf.sectionsFunctor J (op T) where
   app E := ↾fun x ↦ g.pushforwardTerminalSectionsEquiv hT hT' E x
   naturality E E' m := by
     ext x
@@ -219,22 +221,22 @@ noncomputable def pushforwardCommRingTerminalSectionsRingEquiv (hT : IsTerminal 
     ToType (((pushforwardCommRingFunctor g).obj O).obj.obj (op T')) ≃+*
       ToType (O.obj.obj (op T)) where
   toFun x := (g.pushforwardTerminalSectionsNatTrans hT hT').app
-    (Sheaf.ringSheaf ((Stacks.SheafOfModules.Tensor.ringSheaf (J := J)) O)) x
+    (CategoryTheory.Sheaf.ringSheaf ((Stacks.SheafOfModules.Tensor.ringSheaf (J := J)) O)) x
   invFun := (g.pushforwardTerminalSectionsEquiv hT hT'
-    (Sheaf.ringSheaf ((Stacks.SheafOfModules.Tensor.ringSheaf (J := J)) O))).symm
+    (CategoryTheory.Sheaf.ringSheaf ((Stacks.SheafOfModules.Tensor.ringSheaf (J := J)) O))).symm
   left_inv x := (g.pushforwardTerminalSectionsEquiv hT hT'
-    (Sheaf.ringSheaf ((Stacks.SheafOfModules.Tensor.ringSheaf (J := J)) O))).left_inv x
+    (CategoryTheory.Sheaf.ringSheaf ((Stacks.SheafOfModules.Tensor.ringSheaf (J := J)) O))).left_inv x
   right_inv x := (g.pushforwardTerminalSectionsEquiv hT hT'
-    (Sheaf.ringSheaf ((Stacks.SheafOfModules.Tensor.ringSheaf (J := J)) O))).right_inv x
+    (CategoryTheory.Sheaf.ringSheaf ((Stacks.SheafOfModules.Tensor.ringSheaf (J := J)) O))).right_inv x
   map_add' x y :=
-    (Sheaf.ringAddObj_naturality ((Stacks.SheafOfModules.Tensor.ringSheaf (J := J)) O)
+    (CategoryTheory.Sheaf.ringAddObj_naturality ((Stacks.SheafOfModules.Tensor.ringSheaf (J := J)) O)
         (g.pushforwardTerminalSectionsNatTrans hT hT') x y).trans
-      (Sheaf.sectionsFunctor_map_ringAddHom ((Stacks.SheafOfModules.Tensor.ringSheaf (J := J)) O)
+      (CategoryTheory.Sheaf.sectionsFunctor_map_ringAddHom ((Stacks.SheafOfModules.Tensor.ringSheaf (J := J)) O)
         (op T) _ _)
   map_mul' x y :=
-    (Sheaf.ringMulObj_naturality ((Stacks.SheafOfModules.Tensor.ringSheaf (J := J)) O)
+    (CategoryTheory.Sheaf.ringMulObj_naturality ((Stacks.SheafOfModules.Tensor.ringSheaf (J := J)) O)
         (g.pushforwardTerminalSectionsNatTrans hT hT') x y).trans
-      (Sheaf.sectionsFunctor_map_ringMulHom ((Stacks.SheafOfModules.Tensor.ringSheaf (J := J)) O)
+      (CategoryTheory.Sheaf.sectionsFunctor_map_ringMulHom ((Stacks.SheafOfModules.Tensor.ringSheaf (J := J)) O)
         (op T) _ _)
 
 /-- **`Γ(⊤, g_*ℱ) ≅ Γ(⊤, ℱ)`.** For a morphism of topoi `g` presented by sites whose underlying
@@ -254,7 +256,7 @@ lemma pushforwardCommRingTerminalSectionsIso_hom_apply (hT : IsTerminal T) (hT' 
     (x : ToType (((pushforwardCommRingFunctor g).obj O).obj.obj (op T'))) :
     (g.pushforwardCommRingTerminalSectionsIso hT hT' O).hom.hom x =
       g.pushforwardTerminalSectionsEquiv hT hT'
-        (Sheaf.ringSheaf ((Stacks.SheafOfModules.Tensor.ringSheaf (J := J)) O)) x :=
+        (CategoryTheory.Sheaf.ringSheaf ((Stacks.SheafOfModules.Tensor.ringSheaf (J := J)) O)) x :=
   rfl
 
 end CommRing
@@ -287,10 +289,11 @@ lemma globalSectionsMap_hom_apply (hT : IsTerminal T) (hT' : IsTerminal T')
     (s : ToType (Y.O.obj.obj (op T'))) :
     (f.globalSectionsMap hT hT').hom s =
       f.toToposHom.pushforwardTerminalSectionsEquiv hT hT'
-        (Sheaf.ringSheaf ((Stacks.SheafOfModules.Tensor.ringSheaf (J := X.J)) X.O))
+        (CategoryTheory.Sheaf.ringSheaf ((Stacks.SheafOfModules.Tensor.ringSheaf (J := X.J)) X.O))
         ((f.fSharp.hom.app (op T')).hom s) :=
   rfl
 
 end AlgebraicGeometry.RingedToposHom
 
 end
+end Stacks

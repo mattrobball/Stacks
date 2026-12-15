@@ -50,13 +50,15 @@ Stacks 04H9.
 * [Stacks Project, Tag 04I6](https://stacks.math.columbia.edu/tag/04I6)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 variable (B : BigEtaleSite.{u})
 
@@ -99,7 +101,7 @@ end LocallyRinged
 
 /-! ### The stalks are strictly henselian -/
 
-variable (S : Scheme.{u}) (hS : B.Contains S)
+variable (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- The stalk of the structure sheaf of the small étale site of `S` at a point of that site, as
 a commutative ring. At a geometric point this is the étale local ring of Stacks 03PS. -/
@@ -158,7 +160,7 @@ Both stalks are strictly henselian local rings by
 step (3) of the proof of Stacks 04I6 the map `φ` is the stalk of `g^♯`, which is local by
 `AlgebraicGeometry.isLocalHom_sheafFiber_fSharpInverseImage_of_isLocallyRinged`, and this
 bijection is the stalk of the comparison `g⁻¹h_V ⟶ h_{X ×_Y V}`. -/
-theorem bijective_homOverMap_smallEtaleStalkRing {X Y : Scheme.{u}} (hX : B.Contains X)
+theorem bijective_homOverMap_smallEtaleStalkRing {X Y : AlgebraicGeometry.Scheme.{u}} (hX : B.Contains X)
     (hY : B.Contains Y) (p : (SmallEtale.topology B X hX).Point.{u})
     (q : (SmallEtale.topology B Y hY).Point.{u})
     (φ : ↥(smallEtaleStalkRing B Y hY q) →+* ↥(smallEtaleStalkRing B X hX p))
@@ -175,3 +177,4 @@ theorem bijective_homOverMap_smallEtaleStalkRing {X Y : Scheme.{u}} (hX : B.Cont
 end AlgebraicGeometry
 
 end
+end Stacks

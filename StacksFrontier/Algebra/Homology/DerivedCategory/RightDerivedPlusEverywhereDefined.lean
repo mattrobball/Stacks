@@ -41,9 +41,11 @@ of the value at such an index is both split epi and mono.
 
 @[expose] public section
 
-open CategoryTheory Limits
+namespace Stacks
+open _root_.CategoryTheory Limits
 
 namespace CategoryTheory.Functor
+open scoped _root_.CategoryTheory.Functor
 
 open _root_.DerivedCategory
 
@@ -53,7 +55,7 @@ variable {A B : Type*} [Category* A] [Category* B] [Abelian A] [Abelian B]
 
 /-- The quasi-isomorphisms of `K⁺(A)` form a saturated class. -/
 private lemma plusQuasiIso_isSaturated :
-    (HomotopyCategory.Plus.quasiIso A).IsSaturated := by
+    (MorphismProperty.IsSaturated (HomotopyCategory.Plus.quasiIso A)) := by
   have hleft : (HomotopyCategory.Plus.quasiIso A).HasLeftCalculusOfFractions := by
     rw [HomotopyCategory.Plus.quasiIso_eq_subcategoryAcyclic_trW]
     infer_instance
@@ -161,8 +163,8 @@ private lemma isGE_pt_of_isRightDerivedValueAt (X : A)
       ((HomotopyCategory.Plus.singleFunctor A 0).obj X) ⋙
       Under.forget ((HomotopyCategory.Plus.singleFunctor A 0).obj X) ⋙
       (F.mapHomotopyCategoryPlus ⋙ Plus.Qh)))
-    (hc : (F.mapHomotopyCategoryPlus ⋙ Plus.Qh).IsRightDerivedValueAt
-      (HomotopyCategory.Plus.quasiIso A) ((HomotopyCategory.Plus.singleFunctor A 0).obj X) c) :
+    (hc : (IsRightDerivedValueAt (F.mapHomotopyCategoryPlus ⋙ Plus.Qh)
+      (HomotopyCategory.Plus.quasiIso A) ((HomotopyCategory.Plus.singleFunctor A 0).obj X) c)) :
     c.pt.IsGE 0 := by
   obtain ⟨s₀, r, hr, -⟩ := hc
   obtain ⟨t, u, -, ht⟩ := exists_under_isStrictlyGE F X s₀
@@ -220,8 +222,8 @@ private lemma isIso_homologyFunctor_map_ι_app_id [PreservesFiniteLimits F] (X :
       ((HomotopyCategory.Plus.singleFunctor A 0).obj X) ⋙
       Under.forget ((HomotopyCategory.Plus.singleFunctor A 0).obj X) ⋙
       (F.mapHomotopyCategoryPlus ⋙ Plus.Qh)))
-    (hc : (F.mapHomotopyCategoryPlus ⋙ Plus.Qh).IsRightDerivedValueAt
-      (HomotopyCategory.Plus.quasiIso A) ((HomotopyCategory.Plus.singleFunctor A 0).obj X) c) :
+    (hc : (IsRightDerivedValueAt (F.mapHomotopyCategoryPlus ⋙ Plus.Qh)
+      (HomotopyCategory.Plus.quasiIso A) ((HomotopyCategory.Plus.singleFunctor A 0).obj X) c)) :
     IsIso ((Plus.homologyFunctor B 0).map (c.ι.app (MorphismProperty.Under.mk ⊤
       (𝟙 ((HomotopyCategory.Plus.singleFunctor A 0).obj X))
       (MorphismProperty.id_mem _ _)))) := by
@@ -301,7 +303,7 @@ private lemma isIso_homologyFunctor_map_ι_app_id [PreservesFiniteLimits F] (X :
   exact IsIso.comp_isIso' i₀ this
 
 variable [HasDerivedCategory A]
-  (hF : (F.mapHomotopyCategoryPlus ⋙ Plus.Qh).IsRightDerivable (HomotopyCategory.Plus.quasiIso A))
+  (hF : (IsRightDerivable (F.mapHomotopyCategoryPlus ⋙ Plus.Qh) (HomotopyCategory.Plus.quasiIso A)))
   (RF : DerivedCategory.Plus A ⥤ DerivedCategory.Plus B)
   (α : F.mapHomotopyCategoryPlus ⋙ Plus.Qh ⟶ Plus.Qh ⋙ RF)
   [RF.IsRightDerivedFunctor α (HomotopyCategory.Plus.quasiIso A)]
@@ -365,12 +367,12 @@ private lemma isIso_homologyFunctor_map_α_app_iff_of_isRightDerivable
         (F.mapHomotopyCategoryPlus ⋙ Plus.Qh) (HomotopyCategory.Plus.quasiIso A) Plus.Qh RF α
           X₀).ι.app (MorphismProperty.Under.mk ⊤ (𝟙 X₀) (MorphismProperty.id_mem _ _))) =
         (Plus.homologyFunctor B 0).map (α.app X₀) ≫ (Plus.homologyFunctor B 0).map
-          (RF.map (((HomotopyCategory.Plus.quasiIso A).underIso Plus.Qh X₀
-            (MorphismProperty.Under.mk ⊤ (𝟙 X₀) (MorphismProperty.id_mem _ _))).inv)) :=
+          (RF.map (((MorphismProperty.underIso (HomotopyCategory.Plus.quasiIso A) Plus.Qh X₀
+            (MorphismProperty.Under.mk ⊤ (𝟙 X₀) (MorphismProperty.id_mem _ _)))).inv)) :=
       (congrArg (Plus.homologyFunctor B 0).map hι).trans ((Plus.homologyFunctor B 0).map_comp _ _)
     have hfg : IsIso ((Plus.homologyFunctor B 0).map (α.app X₀) ≫ (Plus.homologyFunctor B 0).map
-        (RF.map (((HomotopyCategory.Plus.quasiIso A).underIso Plus.Qh X₀
-          (MorphismProperty.Under.mk ⊤ (𝟙 X₀) (MorphismProperty.id_mem _ _))).inv))) := by
+        (RF.map (((MorphismProperty.underIso (HomotopyCategory.Plus.quasiIso A) Plus.Qh X₀
+          (MorphismProperty.Under.mk ⊤ (𝟙 X₀) (MorphismProperty.id_mem _ _)))).inv))) := by
       have h₃ : IsIso ((Plus.homologyFunctor B 0).map ((derivedUnitCocone
           (F.mapHomotopyCategoryPlus ⋙ Plus.Qh) (HomotopyCategory.Plus.quasiIso A) Plus.Qh RF α
             X₀).ι.app (MorphismProperty.Under.mk ⊤ (𝟙 X₀) (MorphismProperty.id_mem _ _)))) :=
@@ -378,14 +380,14 @@ private lemma isIso_homologyFunctor_map_α_app_iff_of_isRightDerivable
       rw [e] at h₃
       exact h₃
     have hg : IsIso ((Plus.homologyFunctor B 0).map
-        (RF.map (((HomotopyCategory.Plus.quasiIso A).underIso Plus.Qh X₀
-          (MorphismProperty.Under.mk ⊤ (𝟙 X₀) (MorphismProperty.id_mem _ _))).inv))) :=
+        (RF.map (((MorphismProperty.underIso (HomotopyCategory.Plus.quasiIso A) Plus.Qh X₀
+          (MorphismProperty.Under.mk ⊤ (𝟙 X₀) (MorphismProperty.id_mem _ _)))).inv))) :=
       Iso.isIso_hom ((Plus.homologyFunctor B 0).mapIso
-        (RF.mapIso (((HomotopyCategory.Plus.quasiIso A).underIso Plus.Qh X₀
-          (MorphismProperty.Under.mk ⊤ (𝟙 X₀) (MorphismProperty.id_mem _ _))).symm)))
+        (RF.mapIso (((MorphismProperty.underIso (HomotopyCategory.Plus.quasiIso A) Plus.Qh X₀
+          (MorphismProperty.Under.mk ⊤ (𝟙 X₀) (MorphismProperty.id_mem _ _)))).symm)))
     exact @IsIso.of_isIso_comp_right _ _ _ _ _ ((Plus.homologyFunctor B 0).map (α.app X₀))
-      ((Plus.homologyFunctor B 0).map (RF.map (((HomotopyCategory.Plus.quasiIso A).underIso
-        Plus.Qh X₀ (MorphismProperty.Under.mk ⊤ (𝟙 X₀) (MorphismProperty.id_mem _ _))).inv)))
+      ((Plus.homologyFunctor B 0).map (RF.map (((MorphismProperty.underIso (HomotopyCategory.Plus.quasiIso A)
+        Plus.Qh X₀ (MorphismProperty.Under.mk ⊤ (𝟙 X₀) (MorphismProperty.id_mem _ _)))).inv)))
       hg hfg
 
 end
@@ -404,8 +406,8 @@ constant ([Stacks, Tag 05SV]). Let `RF`, with unit `α`, be the right derived fu
 public theorem isZero_and_preservesFiniteLimits_and_isIso_iff_of_isRightDerivable
     {A B : Type*} [Category* A] [Category* B] [Abelian A] [Abelian B]
     [HasDerivedCategory A] [HasDerivedCategory B] (F : A ⥤ B) [F.Additive]
-    (hF : (F.mapHomotopyCategoryPlus ⋙ DerivedCategory.Plus.Qh).IsRightDerivable
-      (HomotopyCategory.Plus.quasiIso A))
+    (hF : (IsRightDerivable (F.mapHomotopyCategoryPlus ⋙ DerivedCategory.Plus.Qh)
+      (HomotopyCategory.Plus.quasiIso A)))
     (RF : DerivedCategory.Plus A ⥤ DerivedCategory.Plus B)
     (α : F.mapHomotopyCategoryPlus ⋙ DerivedCategory.Plus.Qh ⟶
       DerivedCategory.Plus.Qh ⋙ RF)
@@ -449,3 +451,4 @@ public theorem isZero_and_preservesFiniteLimits_and_isIso_iff_of_isRightDerivabl
     h₂, isIso_homologyFunctor_map_α_app_iff_of_isRightDerivable F hF RF α h₂⟩
 
 end CategoryTheory.Functor
+end Stacks

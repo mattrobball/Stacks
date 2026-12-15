@@ -57,15 +57,17 @@ affine points, which is the same limit
 (`AlgebraicGeometry.FormalSpace.ThickeningPresentation.ringOfFunctionsIso`).
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.FormalSpace
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S} {X : FppfSheaf B S hS}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S} {X : FppfSheaf B S hS}
 
 /-- The forgetful functor from the affine étale formal charts over `X` to fppf sheaves. -/
 noncomputable abbrev AffineEtaleFormalCharts.forget (X : FppfSheaf B S hS) :
@@ -79,7 +81,7 @@ variable (R : Reduction B S hS X)
 /-- A *reduction square* for an affine étale formal chart `U ⟶ X` and an affine object `W` of
 `X_affine,étale`: a morphism `a : W ⟶ U` exhibiting `W` as the fibre product `U ×_X X_red`. -/
 abbrev IsReductionSquare (U : AffineEtaleFormalCharts B S hS X) (W : R.AffineEtale)
-    (a : (Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).obj (R.affineChartObj W) ⟶
+    (a : (CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).obj (R.affineChartObj W) ⟶
       U.obj.left) : Prop :=
   IsPullback a (R.affineChartMap W) U.obj.hom R.inclusion
 
@@ -89,17 +91,17 @@ reduction, every affine object of `X_affine,étale` is the reduction of a chart,
 reductions lifts uniquely to a morphism of charts. -/
 structure AffineEtaleCorrespondence : Prop where
   exists_square : ∀ U : AffineEtaleFormalCharts B S hS X, ∃ (W : R.AffineEtale)
-    (a : (Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).obj (R.affineChartObj W) ⟶
+    (a : (CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).obj (R.affineChartObj W) ⟶
       U.obj.left), R.IsReductionSquare U W a
   exists_chart : ∀ W : R.AffineEtale, ∃ (U : AffineEtaleFormalCharts B S hS X)
-    (a : (Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).obj (R.affineChartObj W) ⟶
+    (a : (CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).obj (R.affineChartObj W) ⟶
       U.obj.left), R.IsReductionSquare U W a
   existsUnique_hom : ∀ ⦃U V : AffineEtaleFormalCharts B S hS X⦄ ⦃W W' : R.AffineEtale⦄
-    ⦃a : (Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).obj (R.affineChartObj W) ⟶
+    ⦃a : (CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).obj (R.affineChartObj W) ⟶
       U.obj.left⦄
-    ⦃a' : (Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).obj (R.affineChartObj W') ⟶
+    ⦃a' : (CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).obj (R.affineChartObj W') ⟶
       V.obj.left⦄, R.IsReductionSquare U W a → R.IsReductionSquare V W' a' →
-    ∀ h : W ⟶ W', ∃! g : U ⟶ V, (Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).map
+    ∀ h : W ⟶ W', ∃! g : U ⟶ V, (CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).map
       ((Space.AffineEtale.toOver B S hS R.space.obj).map h) ≫ a' = a ≫ g.hom.left
 
 namespace AffineEtaleCorrespondence
@@ -112,7 +114,7 @@ noncomputable def chart (W : R.AffineEtale) : AffineEtaleFormalCharts B S hS X :
 
 /-- The reduction square of `U_W`. -/
 noncomputable def chartMap (W : R.AffineEtale) :
-    (Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).obj (R.affineChartObj W) ⟶
+    (CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).obj (R.affineChartObj W) ⟶
       (hC.chart W).obj.left :=
   (hC.exists_chart W).choose_spec.choose
 
@@ -129,7 +131,7 @@ noncomputable def chartHom {W W' : R.AffineEtale} (h : W ⟶ W') : hC.chart W �
 /-- The morphism of charts `hC.chartHom h` is compatible with `h` through the reduction squares. -/
 @[reassoc]
 theorem chartHom_comm {W W' : R.AffineEtale} (h : W ⟶ W') :
-    (Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).map
+    (CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).map
         ((Space.AffineEtale.toOver B S hS R.space.obj).map h) ≫ hC.chartMap W' =
       hC.chartMap W ≫ (hC.chartHom h).hom.left :=
   (hC.existsUnique_hom (hC.isReductionSquare_chart W) (hC.isReductionSquare_chart W')
@@ -137,7 +139,7 @@ theorem chartHom_comm {W W' : R.AffineEtale} (h : W ⟶ W') :
 
 /-- A morphism of charts compatible with `h` through the reduction squares is `hC.chartHom h`. -/
 theorem eq_chartHom {W W' : R.AffineEtale} (h : W ⟶ W') (g : hC.chart W ⟶ hC.chart W')
-    (hg : (Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).map
+    (hg : (CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).map
         ((Space.AffineEtale.toOver B S hS R.space.obj).map h) ≫ hC.chartMap W' =
       hC.chartMap W ≫ g.hom.left) : g = hC.chartHom h :=
   (hC.existsUnique_hom (hC.isReductionSquare_chart W) (hC.isReductionSquare_chart W') h).unique
@@ -151,7 +153,7 @@ noncomputable def chartFunctor : R.AffineEtale ⥤ AffineEtaleFormalCharts B S h
     rw [CategoryTheory.Functor.map_id, CategoryTheory.Functor.map_id]
     exact (Category.id_comp _).trans (Category.comp_id _).symm)).symm
   map_comp {W W' W''} f g := (hC.eq_chartHom (f ≫ g) (hC.chartHom f ≫ hC.chartHom g) (by
-    let sY := Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)
+    let sY := CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)
     let toOver := Space.AffineEtale.toOver B S hS R.space.obj
     calc sY.map (toOver.map (f ≫ g)) ≫ hC.chartMap W''
         = sY.map (toOver.map f) ≫ (sY.map (toOver.map g) ≫ hC.chartMap W'') := by
@@ -205,7 +207,7 @@ theorem mem_of_mem_functorPushforward {Y Z : R.AffineEtale} {Sv : Sieve Y} (g : 
 point of `U_Y` lifts, locally on its affine test object, to the chart of a member of `Sv`. -/
 theorem liftSieve_mem {Y : R.AffineEtale} {Sv : Sieve Y} (hSv : Sv ∈ R.affineEtaleTopology Y)
     (T : BigAffineFppf B S hS) (a : (hC.pointsFunctor.obj Y).obj (op T)) :
-    Presieve.LocalLifts.liftSieve hC.pointsFunctor Sv a ∈ BigAffineFppf.topology B S hS T := by
+    CategoryTheory.Presieve.LocalLifts.liftSieve hC.pointsFunctor Sv a ∈ BigAffineFppf.topology B S hS T := by
   let G := Space.AffineEtale.inclusion B S hS R.space.obj
   have hdense : G.IsDenseSubsite (Space.AffineEtale.topology B S hS R.space.obj)
       (Space.SmallEtale.topology B S hS R.space.obj) :=
@@ -221,7 +223,7 @@ theorem liftSieve_mem {Y : R.AffineEtale} {Sv : Sieve Y} (hSv : Sv ∈ R.affineE
     simpa only [Category.comp_id] using hPle (E.f k) ⟨k⟩)
   have hf : ∀ y : (BigFppfOver.toScheme B S hS).obj (R.affineChartObj Y), ∃ k r,
       (BigFppfOver.toScheme B S hS).map ((Space.AffineEtale.toOver B S hS R.space.obj).map
-        (E.f k)) r = y := ((Scheme.presieve₀_mem_precoverage_iff _).mp hE.1.2).1
+        (E.f k)) r = y := ((AlgebraicGeometry.Scheme.presieve₀_mem_precoverage_iff _).mp hE.1.2).1
   have hpoints := R.exists_pointsMapULift_eq_of_isPullback E.f hf (fun k => hC.chartHom (E.f k))
     (hC.isReductionSquare_chart Y) (fun k => hC.chartHom_comm (E.f k))
   refine (BigAffineFppf.topology B S hS).superset_covering ?_
@@ -241,7 +243,7 @@ theorem exists_common_lift {Y Z₁ Z₂ : R.AffineEtale} (g₁ : Z₁ ⟶ Y) (g�
         (hC.chartHom h₁).hom.left.hom.app _ c = b₁ ∧
         (hC.chartHom h₂).hom.left.hom.app _ c = b₂ := by
   let J := BigFppfOver.topology B S hS
-  let sY := Sheaf.sheafifiedYoneda J
+  let sY := CategoryTheory.Sheaf.sheafifiedYoneda J
   let incl := BigAffineFppf.inclusion B S hS
   let toOver := Space.AffineEtale.toOver B S hS R.space.obj
   let u₁ := hC.chartHom g₁
@@ -269,14 +271,14 @@ theorem exists_common_lift {Y Z₁ Z₂ : R.AffineEtale} (g₁ : Z₁ ⟶ Y) (g�
       (AffineEtaleFormalCharts.pullbackFst u₁ u₂ ≫ u₁) (hstep h₁ _ g₁ hh₁)
       (by rw [hpb]; exact hstep h₂ _ g₂ hh₂)
   -- the point of the fibre product
-  have hb' : (Sheaf.sectionEquiv J).symm b₁ ≫ u₁.hom.left =
-      (Sheaf.sectionEquiv J).symm b₂ ≫ u₂.hom.left := by
-    apply (Sheaf.sectionEquiv J).injective
-    simpa only [Sheaf.sectionEquiv_comp, Equiv.apply_symm_apply] using hb
+  have hb' : (CategoryTheory.Sheaf.sectionEquiv J).symm b₁ ≫ u₁.hom.left =
+      (CategoryTheory.Sheaf.sectionEquiv J).symm b₂ ≫ u₂.hom.left := by
+    apply (CategoryTheory.Sheaf.sectionEquiv J).injective
+    simpa only [CategoryTheory.Sheaf.sectionEquiv_comp, Equiv.apply_symm_apply] using hb
   obtain ⟨p, hp₁, hp₂⟩ : ∃ p : sY.obj (incl.obj T) ⟶ V.obj.left,
-      p ≫ (AffineEtaleFormalCharts.pullbackFst u₁ u₂).hom.left = (Sheaf.sectionEquiv J).symm b₁ ∧
+      p ≫ (AffineEtaleFormalCharts.pullbackFst u₁ u₂).hom.left = (CategoryTheory.Sheaf.sectionEquiv J).symm b₁ ∧
         p ≫ (AffineEtaleFormalCharts.pullbackSnd u₁ u₂).hom.left =
-          (Sheaf.sectionEquiv J).symm b₂ :=
+          (CategoryTheory.Sheaf.sectionEquiv J).symm b₂ :=
     ⟨pullback.lift _ _ hb', pullback.lift_fst _ _ _, pullback.lift_snd _ _ _⟩
   -- the chart `U_W` is the fibre product
   obtain ⟨φ, hφ⟩ := (hC.existsUnique_hom haW (hC.isReductionSquare_chart W) (𝟙 W)).exists
@@ -284,17 +286,17 @@ theorem exists_common_lift {Y Z₁ Z₂ : R.AffineEtale} (g₁ : Z₁ ⟶ Y) (g�
   have hpoint : ∀ {Z' : R.AffineEtale} (h : W ⟶ Z') (q : V ⟶ hC.chart Z')
       (b : (hC.chart Z').obj.left.obj.obj (op (incl.obj T))),
       sY.map (toOver.map h) ≫ hC.chartMap Z' = aW ≫ q.hom.left →
-      p ≫ q.hom.left = (Sheaf.sectionEquiv J).symm b →
-      (hC.chartHom h).hom.left.hom.app _ (Sheaf.sectionEquiv J (p ≫ φ.hom.left)) = b := by
+      p ≫ q.hom.left = (CategoryTheory.Sheaf.sectionEquiv J).symm b →
+      (hC.chartHom h).hom.left.hom.app _ (CategoryTheory.Sheaf.sectionEquiv J (p ≫ φ.hom.left)) = b := by
     intro Z' h q b hq hpq
     have hφq : φ ≫ hC.chartHom h = q := by
       refine (hC.existsUnique_hom haW (hC.isReductionSquare_chart Z') h).unique ?_ hq
       simpa only [Category.id_comp] using hstep (𝟙 W) φ h hφ
-    rw [← Sheaf.sectionEquiv_comp, Category.assoc,
+    rw [← CategoryTheory.Sheaf.sectionEquiv_comp, Category.assoc,
       show φ.hom.left ≫ (hC.chartHom h).hom.left = q.hom.left from
         congrArg (fun k => k.hom.left) hφq,
       hpq, Equiv.apply_symm_apply]
-  exact ⟨W, h₁, h₂, hcomm, Sheaf.sectionEquiv J (p ≫ φ.hom.left), hpoint h₁ _ b₁ hh₁ hp₁,
+  exact ⟨W, h₁, h₂, hcomm, CategoryTheory.Sheaf.sectionEquiv J (p ≫ φ.hom.left), hpoint h₁ _ b₁ hh₁ hp₁,
     hpoint h₂ _ b₂ hh₂ hp₂⟩
 
 /-- **Stacks 0DEJ on `X_affine,étale`.** Under the correspondence of Stacks 0DEH, the rule of
@@ -303,7 +305,7 @@ theorem isSheaf_affinePresheaf : Presheaf.IsSheaf R.affineEtaleTopology hC.affin
   intro E
   refine Presieve.isSheaf_iso _ (hC.affinePresheafCompCoyonedaIso E).symm ?_
   intro Y Sv hSv
-  refine Presieve.isSheafFor_op_comp_yoneda_of_localLifts (Φ := hC.pointsFunctor) (S := Sv)
+  refine CategoryTheory.Presieve.isSheafFor_op_comp_yoneda_of_localLifts (Φ := hC.pointsFunctor) (S := Sv)
     (isSheaf_discreteFunctions_comp_coyoneda E) (hC.liftSieve_mem hSv) ?_
   intro Z₁ Z₂ g₁ g₂ _ _ T b₁ b₂ hb
   obtain ⟨Z, h₁, h₂, hcomm, c, rfl, rfl⟩ := hC.exists_common_lift g₁ g₂ T b₁ b₂ hb
@@ -318,3 +320,4 @@ end Reduction
 end AlgebraicGeometry.FormalSpace
 
 end
+end Stacks

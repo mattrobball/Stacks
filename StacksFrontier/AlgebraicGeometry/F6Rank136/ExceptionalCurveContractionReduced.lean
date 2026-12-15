@@ -118,13 +118,15 @@ that eventually takes it.
 * [Stacks Project, Tag 0BFP](https://stacks.math.columbia.edu/tag/0BFP)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory TopologicalSpace
+open _root_.CategoryTheory _root_.TopologicalSpace
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- **No generic point is carried to a point whose inverse-image ideal is an effective Cartier
 divisor.** If `I` is an ideal sheaf on `Y` whose support is the single point `y`, and the inverse
@@ -136,15 +138,15 @@ The support of an effective Cartier divisor contains no generic point
 elements of a minimal prime are zerodivisors, so no reducedness is needed — and the support of
 `I · 𝒪_X` is `f^{-1}` of the support of `I`. -/
 public theorem base_ne_of_mem_genericPoints_of_isEffectiveCartierDivisor_comap
-    {X Y : Scheme.{u}} (I : Y.IdealSheafData) (f : X ⟶ Y)
+    {X Y : AlgebraicGeometry.Scheme.{u}} (I : Y.IdealSheafData) (f : X ⟶ Y)
     (hcart : Stacks.Divisors.IsEffectiveCartierDivisor (I.comap f))
     (y : Y) (hsupp : I.supportSet = ({y} : Set Y))
     {x : X} (hx : x ∈ genericPoints X) :
     f.base x ≠ y := by
   intro hxy
   refine notMem_support_of_mem_genericPoints_of_isEffectiveCartierDivisor _ hcart hx ?_
-  simp only [Scheme.IdealSheafData.mem_supportSet_iff_mem_support,
-    Scheme.IdealSheafData.support_comap]
+  simp only [AlgebraicGeometry.Scheme.IdealSheafData.mem_supportSet_iff_mem_support,
+    AlgebraicGeometry.Scheme.IdealSheafData.support_comap]
   change f.base x ∈ I.supportSet
   rw [hsupp]
   exact hxy
@@ -153,32 +155,32 @@ public theorem base_ne_of_mem_genericPoints_of_isEffectiveCartierDivisor_comap
 isomorphism over `b^{-1}(Y ∖ {y})`, and that open contains every generic point of the blowup and
 receives every generic point of `X`, both by
 `AlgebraicGeometry.base_ne_of_mem_genericPoints_of_isEffectiveCartierDivisor_comap`. -/
-public theorem isBirational_blowUpClassifying_of_isIso_c {X Y : Scheme.{u}}
+public theorem isBirational_blowUpClassifying_of_isIso_c {X Y : AlgebraicGeometry.Scheme.{u}}
     {D : X.IdealSheafData} {k : Type u} [Field k]
-    {e : projectiveLineProj k ≅ D.subscheme} (hE : D.IsExceptionalCurveOfFirstKind k e)
-    (f : X ⟶ Y) [IsProper f] [IsIso f.c] (y : Y) (hy : IsClosed ({y} : Set Y))
+    {e : projectiveLineProj k ≅ D.subscheme} (hE : (AlgebraicGeometry.Scheme.IdealSheafData.IsExceptionalCurveOfFirstKind D k e))
+    (f : X ⟶ Y) [AlgebraicGeometry.IsProper f] [IsIso f.c] (y : Y) (hy : IsClosed ({y} : Set Y))
     (hmaps : ∀ x ∈ (D.support : Set X), f.base x = y)
     (hqf : ∀ x ∉ (D.support : Set X), quasiFiniteAt f x)
-    (hfibre : D = (Scheme.IdealSheafData.vanishingIdeal (⟨{y}, hy⟩ : Closeds Y)).comap f)
+    (hfibre : D = (AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal (⟨{y}, hy⟩ : Closeds Y)).comap f)
     (g : X ⟶ AlgebraicGeometry.blowUp
-      (Scheme.IdealSheafData.vanishingIdeal (⟨{y}, hy⟩ : Closeds Y)))
+      (AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal (⟨{y}, hy⟩ : Closeds Y)))
     (hg : g ≫ AlgebraicGeometry.blowUpToBase
-      (Scheme.IdealSheafData.vanishingIdeal (⟨{y}, hy⟩ : Closeds Y)) = f) :
+      (AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal (⟨{y}, hy⟩ : Closeds Y)) = f) :
     IsBirational g := by
   obtain ⟨W, hWc⟩ : ∃ W : Y.Opens, (W : Set Y) = ({y} : Set Y)ᶜ :=
     ⟨⟨{y}ᶜ, hy.isOpen_compl⟩, rfl⟩
   have hW : ∀ w : AlgebraicGeometry.blowUp
-      (Scheme.IdealSheafData.vanishingIdeal (⟨{y}, hy⟩ : Closeds Y)),
+      (AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal (⟨{y}, hy⟩ : Closeds Y)),
       (AlgebraicGeometry.blowUpToBase
-        (Scheme.IdealSheafData.vanishingIdeal (⟨{y}, hy⟩ : Closeds Y))).base w ≠ y →
+        (AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal (⟨{y}, hy⟩ : Closeds Y))).base w ≠ y →
       (AlgebraicGeometry.blowUpToBase
-        (Scheme.IdealSheafData.vanishingIdeal (⟨{y}, hy⟩ : Closeds Y))).base w ∈ W :=
+        (AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal (⟨{y}, hy⟩ : Closeds Y))).base w ∈ W :=
     fun w hw ↦ by rw [← SetLike.mem_coe, hWc]; exact hw
   refine isBirational_of_isIso_morphismRestrict g _
     (isIso_morphismRestrict_blowUpClassifying (D := D) f y hy hmaps hqf g hg W hWc) ?_ ?_
   · intro x hx
     refine hW _ ?_
-    rw [← Scheme.Hom.comp_apply, hg]
+    rw [← AlgebraicGeometry.Scheme.Hom.comp_apply, hg]
     exact base_ne_of_mem_genericPoints_of_isEffectiveCartierDivisor_comap _ f
       (hfibre ▸ hE.isEffectiveCartierDivisor) y (supportSet_vanishingIdeal_singleton hy) hx
   · intro w hw
@@ -192,29 +194,29 @@ nonvanishing `hI0` of the centre and the birationality `hbir` of `f` are all gon
 `IsBirational g` is produced by
 `AlgebraicGeometry.isBirational_blowUpClassifying_of_isIso_c` instead of being routed through
 [Stacks, Tag 02OS]. -/
-public theorem isIso_blowUpClassifying_of_steinSetup_of_isReduced {X Y : Scheme.{u}}
-    [IsReduced X] {D : X.IdealSheafData} {k : Type u} [Field k]
-    {e : projectiveLineProj k ≅ D.subscheme} (hE : D.IsExceptionalCurveOfFirstKind k e)
-    (f : X ⟶ Y) (y : Y) (hsetup : D.IsSteinContractionSetup f y)
+public theorem isIso_blowUpClassifying_of_steinSetup_of_isReduced {X Y : AlgebraicGeometry.Scheme.{u}}
+    [AlgebraicGeometry.IsReduced X] {D : X.IdealSheafData} {k : Type u} [Field k]
+    {e : projectiveLineProj k ≅ D.subscheme} (hE : (AlgebraicGeometry.Scheme.IdealSheafData.IsExceptionalCurveOfFirstKind D k e))
+    (f : X ⟶ Y) (y : Y) (hsetup : (AlgebraicGeometry.Scheme.IdealSheafData.IsSteinContractionSetup D f y))
     (hy : IsClosed ({y} : Set Y))
     (hreg : IsRegularLocalRing (Y.presheaf.stalk y))
     (hdim : ringKrullDim (Y.presheaf.stalk y) = 2)
-    (hfibre : D = (Scheme.IdealSheafData.vanishingIdeal (⟨{y}, hy⟩ : Closeds Y)).comap f)
+    (hfibre : D = (AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal (⟨{y}, hy⟩ : Closeds Y)).comap f)
     (g : X ⟶ AlgebraicGeometry.blowUp
-      (Scheme.IdealSheafData.vanishingIdeal (⟨{y}, hy⟩ : Closeds Y)))
+      (AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal (⟨{y}, hy⟩ : Closeds Y)))
     (hg : g ≫ AlgebraicGeometry.blowUpToBase
-      (Scheme.IdealSheafData.vanishingIdeal (⟨{y}, hy⟩ : Closeds Y)) = f)
+      (AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal (⟨{y}, hy⟩ : Closeds Y)) = f)
     (hqfE : ∀ w : AlgebraicGeometry.blowUp
-        (Scheme.IdealSheafData.vanishingIdeal (⟨{y}, hy⟩ : Closeds Y)),
+        (AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal (⟨{y}, hy⟩ : Closeds Y)),
       AlgebraicGeometry.blowUpToBase
-          (Scheme.IdealSheafData.vanishingIdeal (⟨{y}, hy⟩ : Closeds Y)) w = y →
+          (AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal (⟨{y}, hy⟩ : Closeds Y)) w = y →
         ∃ x : X, g.base x = w ∧ g.QuasiFiniteAt x) :
     IsIso g :=
   have := hsetup.isNoetherian
   have := hsetup.isProper
   have := hsetup.isIso_c
   have hsupp : ∀ x ∈ (D.support : Set X), f.base x = y :=
-    (D.forall_subschemeι_base_eq_iff_forall_mem_support f y).1 hsetup.base_eq
+    ((AlgebraicGeometry.Scheme.IdealSheafData.forall_subschemeι_base_eq_iff_forall_mem_support D f y)).1 hsetup.base_eq
   isIso_of_comp_blowUpToBase_eq_of_isBirational _ y hy rfl hreg hdim f g hg
     (isBirational_blowUpClassifying_of_isIso_c hE f y hy hsupp hsetup.quasiFinite_of_notMem
       hfibre g hg)
@@ -238,28 +240,28 @@ Against
 the binders `hintegral`, `hI0` and `hbir` are all gone, and `[IsIntegral X]` has weakened to
 `[IsReduced X]`. -/
 public theorem isContractionOfExceptionalCurve_toNormalization_of_steinSetup_of_isReduced
-    {X Y : Scheme.{u}} [IsNoetherian Y] [IsReduced X] {D : X.IdealSheafData} {k : Type u}
-    [Field k] {e : projectiveLineProj k ≅ D.subscheme} (hE : D.IsExceptionalCurveOfFirstKind k e)
-    (f : X ⟶ Y) [IsProper f] (y : Y)
+    {X Y : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsNoetherian Y] [AlgebraicGeometry.IsReduced X] {D : X.IdealSheafData} {k : Type u}
+    [Field k] {e : projectiveLineProj k ≅ D.subscheme} (hE : (AlgebraicGeometry.Scheme.IdealSheafData.IsExceptionalCurveOfFirstKind D k e))
+    (f : X ⟶ Y) [AlgebraicGeometry.IsProper f] (y : Y)
     (hmaps : ∀ z : D.subscheme, f.base (D.subschemeι.base z) = y)
     (hqf : ∀ x ∉ (D.support : Set X), quasiFiniteAt f x)
-    (hreg : ∀ (Y' : Scheme.{u}) (f' : X ⟶ Y') (y' : Y'),
-      D.IsSteinContractionSetup f' y' → IsRegularLocalRing (Y'.presheaf.stalk y'))
-    (hdim : ∀ (Y' : Scheme.{u}) (f' : X ⟶ Y') (y' : Y'),
-      D.IsSteinContractionSetup f' y' → ringKrullDim (Y'.presheaf.stalk y') = 2)
-    (hfibre : ∀ (Y' : Scheme.{u}) (f' : X ⟶ Y') (y' : Y'),
-      D.IsSteinContractionSetup f' y' → ∀ hy' : IsClosed ({y'} : Set Y'),
-        D = (Scheme.IdealSheafData.vanishingIdeal (⟨{y'}, hy'⟩ : Closeds Y')).comap f')
-    (hqfE : ∀ (Y' : Scheme.{u}) (f' : X ⟶ Y') (y' : Y'),
-      D.IsSteinContractionSetup f' y' → ∀ (hy' : IsClosed ({y'} : Set Y'))
+    (hreg : ∀ (Y' : AlgebraicGeometry.Scheme.{u}) (f' : X ⟶ Y') (y' : Y'),
+      (AlgebraicGeometry.Scheme.IdealSheafData.IsSteinContractionSetup D f' y') → IsRegularLocalRing (Y'.presheaf.stalk y'))
+    (hdim : ∀ (Y' : AlgebraicGeometry.Scheme.{u}) (f' : X ⟶ Y') (y' : Y'),
+      (AlgebraicGeometry.Scheme.IdealSheafData.IsSteinContractionSetup D f' y') → ringKrullDim (Y'.presheaf.stalk y') = 2)
+    (hfibre : ∀ (Y' : AlgebraicGeometry.Scheme.{u}) (f' : X ⟶ Y') (y' : Y'),
+      (AlgebraicGeometry.Scheme.IdealSheafData.IsSteinContractionSetup D f' y') → ∀ hy' : IsClosed ({y'} : Set Y'),
+        D = (AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal (⟨{y'}, hy'⟩ : Closeds Y')).comap f')
+    (hqfE : ∀ (Y' : AlgebraicGeometry.Scheme.{u}) (f' : X ⟶ Y') (y' : Y'),
+      (AlgebraicGeometry.Scheme.IdealSheafData.IsSteinContractionSetup D f' y') → ∀ (hy' : IsClosed ({y'} : Set Y'))
         (g : X ⟶ AlgebraicGeometry.blowUp
-          (Scheme.IdealSheafData.vanishingIdeal (⟨{y'}, hy'⟩ : Closeds Y'))),
+          (AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal (⟨{y'}, hy'⟩ : Closeds Y'))),
         g ≫ AlgebraicGeometry.blowUpToBase
-            (Scheme.IdealSheafData.vanishingIdeal (⟨{y'}, hy'⟩ : Closeds Y')) = f' →
+            (AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal (⟨{y'}, hy'⟩ : Closeds Y')) = f' →
         ∀ w : AlgebraicGeometry.blowUp
-            (Scheme.IdealSheafData.vanishingIdeal (⟨{y'}, hy'⟩ : Closeds Y')),
+            (AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal (⟨{y'}, hy'⟩ : Closeds Y')),
           AlgebraicGeometry.blowUpToBase
-              (Scheme.IdealSheafData.vanishingIdeal (⟨{y'}, hy'⟩ : Closeds Y')) w = y' →
+              (AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal (⟨{y'}, hy'⟩ : Closeds Y')) w = y' →
             ∃ x : X, g.base x = w ∧ g.QuasiFiniteAt x) :
     IsContractionOfExceptionalCurve D f.toNormalization :=
   isContractionOfExceptionalCurve_toNormalization_of_steinSetup hE f y hmaps hqf hreg hdim
@@ -271,3 +273,4 @@ public theorem isContractionOfExceptionalCurve_toNormalization_of_steinSetup_of_
 end AlgebraicGeometry
 
 end
+end Stacks

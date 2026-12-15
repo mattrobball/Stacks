@@ -41,31 +41,33 @@ here needs no separate treatment of the diagonal.
 * [Stacks Project, Tag 02VM](https://stacks.math.columbia.edu/tag/02VM)
 -/
 
+namespace Stacks
 @[expose] public section
 
 open CategoryTheory
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
 /-- Being formally unramified is fpqc local on the target of a morphism of schemes. -/
 instance formallyUnramified_isLocalAtTarget_fpqc :
     MorphismProperty.IsLocalAtTarget
-      (@FormallyUnramified : MorphismProperty Scheme.{u}) Scheme.fpqcPrecoverage :=
-  have : IsZariskiLocalAtTarget (@FormallyUnramified : MorphismProperty Scheme.{u}) :=
-    HasRingHomProperty.instIsZariskiLocalAtTarget (P := @FormallyUnramified)
+      (@AlgebraicGeometry.FormallyUnramified : MorphismProperty AlgebraicGeometry.Scheme.{u}) AlgebraicGeometry.Scheme.fpqcPrecoverage :=
+  have : AlgebraicGeometry.IsZariskiLocalAtTarget (@AlgebraicGeometry.FormallyUnramified : MorphismProperty AlgebraicGeometry.Scheme.{u}) :=
+    AlgebraicGeometry.HasRingHomProperty.instIsZariskiLocalAtTarget (P := @AlgebraicGeometry.FormallyUnramified)
   have := Stacks.Descent.isStableUnderFlatBaseChange_of_isStableUnderBaseChange
-    (@FormallyUnramified : MorphismProperty Scheme.{u})
+    (@AlgebraicGeometry.FormallyUnramified : MorphismProperty AlgebraicGeometry.Scheme.{u})
   Stacks.Descent.isLocalAtTarget_fpqcPrecoverage _
 
 /-- **Stacks Project, Tag 02VM.** Unramifiedness of morphisms of schemes is fpqc local on the
 base. -/
 @[stacks 02VM "unramified", ega "IV 17.7.3" "special case"]
 instance unramified_isLocalAtTarget_fpqc :
-    MorphismProperty.IsLocalAtTarget (@Unramified : MorphismProperty Scheme.{u})
-      Scheme.fpqcPrecoverage := by
-  rw [MorphismProperty.ext _ (@LocallyOfFiniteType ⊓ @FormallyUnramified)
+    MorphismProperty.IsLocalAtTarget (@Unramified : MorphismProperty AlgebraicGeometry.Scheme.{u})
+      AlgebraicGeometry.Scheme.fpqcPrecoverage := by
+  rw [MorphismProperty.ext _ (@AlgebraicGeometry.LocallyOfFiniteType ⊓ @AlgebraicGeometry.FormallyUnramified)
     fun _ _ f ↦ unramified_iff_locallyOfFiniteType_and_formallyUnramified f]
   exact .inf _ _
 
@@ -76,12 +78,13 @@ base. -/
   sga "3 VIB 2.1.2" "Remark 2.1.2",
   sga "4 IV 8.5.5" "partial"]
 instance gUnramified_isLocalAtTarget_fpqc :
-    MorphismProperty.IsLocalAtTarget (@GUnramified : MorphismProperty Scheme.{u})
-      Scheme.fpqcPrecoverage := by
-  rw [MorphismProperty.ext _ (@LocallyOfFinitePresentation ⊓ @FormallyUnramified)
+    MorphismProperty.IsLocalAtTarget (@GUnramified : MorphismProperty AlgebraicGeometry.Scheme.{u})
+      AlgebraicGeometry.Scheme.fpqcPrecoverage := by
+  rw [MorphismProperty.ext _ (@AlgebraicGeometry.LocallyOfFinitePresentation ⊓ @AlgebraicGeometry.FormallyUnramified)
     fun _ _ f ↦ gUnramified_iff_locallyOfFinitePresentation_and_formallyUnramified f]
   exact .inf _ _
 
 end AlgebraicGeometry
 
 end
+end Stacks

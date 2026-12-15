@@ -58,19 +58,19 @@ theorem isDenseSubsite_of_equivalence {C : Type*} [Category* C] {D : Type*} [Cat
 
 section Affine
 
-variable (B : BigEtaleSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : AlgebraicGeometry.BigEtaleSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
 
 /-- The small affine étale site of Stacks 021B inside Mathlib's small étale site. -/
-abbrev affineToEtale : SmallAffineEtale B S hS ⥤ S.Etale :=
-  SmallAffineEtale.inclusion B S hS ⋙ SmallEtale.toEtaleSite B S hS
+abbrev affineToEtale : AlgebraicGeometry.SmallAffineEtale B S hS ⥤ S.Etale :=
+  AlgebraicGeometry.SmallAffineEtale.inclusion B S hS ⋙ AlgebraicGeometry.SmallEtale.toEtaleSite B S hS
 
 /-- **Stacks 04HR, read in Mathlib's small étale site.** The small affine étale site is a dense
 subsite of `S.Etale`. -/
 instance affineToEtale_isDenseSubsite :
-    (affineToEtale B S hS).IsDenseSubsite (SmallAffineEtale.topology B S hS)
+    (affineToEtale B S hS).IsDenseSubsite (AlgebraicGeometry.SmallAffineEtale.topology B S hS)
       S.smallEtaleTopology :=
-  haveI := (SmallAffineEtale.inclusion_isSpecialCocontinuous B S hS).2
-  Functor.isDenseSubsite_comp _ (SmallEtale.topology B S hS) _ _ _
+  haveI := (AlgebraicGeometry.SmallAffineEtale.inclusion_isSpecialCocontinuous B S hS).2
+  CategoryTheory.Functor.isDenseSubsite_comp _ (AlgebraicGeometry.SmallEtale.topology B S hS) _ _ _
 
 end Affine
 
@@ -142,7 +142,7 @@ section System
 
 variable {I : Type v} [Preorder I] [Nonempty I] [IsDirected I (· ≤ ·)]
   (D : Iᵒᵖ ⥤ Scheme.{max u v}) (c : Cone D)
-  (B : BigEtaleSite.{max u v})
+  (B : AlgebraicGeometry.BigEtaleSite.{max u v})
   (hD : ∀ i, B.Contains (D.obj i)) (hX : B.Contains c.pt)
   (hc : IsLimit c)
   [∀ {i j : Iᵒᵖ} (a : i ⟶ j), IsAffineHom (D.map a)]
@@ -173,7 +173,7 @@ abbrev levelToEtale (i : (sys D c B hD hX hc).I) :
 /-- The level equivalence of Stacks 0EYL is a dense subsite inclusion. -/
 instance levelEquiv_isDenseSubsite (i : (sys D c B hD hX hc).I) :
     ((affineEtaleSiteColimit D c B hD hX hc).levelEquiv i).functor.IsDenseSubsite
-      ((sys D c B hD hX hc).J i) (SmallAffineEtale.topology B (lvl D c B hD hX hc i) (hD _)) :=
+      ((sys D c B hD hX hc).J i) (AlgebraicGeometry.SmallAffineEtale.topology B (lvl D c B hD hX hc i) (hD _)) :=
   isDenseSubsite_of_equivalence _ _ _ fun Y R =>
     affineEtaleSiteColimit_level_cover D c B hD hX hc i Y R
 
@@ -182,7 +182,7 @@ the scheme it models. -/
 instance levelToEtale_isDenseSubsite (i : (sys D c B hD hX hc).I) :
     (levelToEtale D c B hD hX hc i).IsDenseSubsite ((sys D c B hD hX hc).J i)
       (lvl D c B hD hX hc i).smallEtaleTopology :=
-  Functor.isDenseSubsite_comp _ (SmallAffineEtale.topology B (lvl D c B hD hX hc i) (hD _)) _ _ _
+  CategoryTheory.Functor.isDenseSubsite_comp _ (AlgebraicGeometry.SmallAffineEtale.topology B (lvl D c B hD hX hc i) (hD _)) _ _ _
 
 /-- **The embedding of the small affine étale site of the limit**, raised to the universe of the
 levels, into Mathlib's small étale site of the limit. -/
@@ -194,9 +194,9 @@ instance limitToEtale_isDenseSubsite :
     (limitToEtale D c B hX).IsDenseSubsite (limitSitePrecoverage D c B hX).toGrothendieck
       c.pt.smallEtaleTopology :=
   haveI : (AsSmall.down : limitSite D c B hX ⥤ _).IsDenseSubsite
-      (limitSitePrecoverage D c B hX).toGrothendieck (SmallAffineEtale.topology B c.pt hX) :=
-    asSmall_down_isDenseSubsite.{max u v + 1} (SmallAffineEtale.precoverage B c.pt hX)
-  Functor.isDenseSubsite_comp _ (SmallAffineEtale.topology B c.pt hX) _ _ _
+      (limitSitePrecoverage D c B hX).toGrothendieck (AlgebraicGeometry.SmallAffineEtale.topology B c.pt hX) :=
+    asSmall_down_isDenseSubsite.{max u v + 1} (AlgebraicGeometry.SmallAffineEtale.precoverage B c.pt hX)
+  CategoryTheory.Functor.isDenseSubsite_comp _ (AlgebraicGeometry.SmallAffineEtale.topology B c.pt hX) _ _ _
 
 /-- The underlying scheme of the embedding of an object of a level. -/
 theorem levelToEtale_obj_hom (i : (sys D c B hD hX hc).I) (Y : (sys D c B hD hX hc).C i) :

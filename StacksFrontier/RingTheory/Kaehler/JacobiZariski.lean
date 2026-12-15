@@ -141,7 +141,7 @@ induced by `A[x_s, y_t] → B[y_t]`, i.e. with the kernel of `H₁(L_{C/A}) → 
 @[stacks 00S2 "Exactness at `H₁(L_{C/A})`, the one node of the six term sequence that is not
 in Mathlib; the term on the left is the source's `H₁(NL_{B/A} ⊗_B C)`, so no `Tor` vanishing
 hypothesis is needed. See the module docstring."]
-public theorem map_ker_baseChange_cotangentComplex (Q : Generators S T ι)
+public theorem _root_.Stacks.Algebra.Generators.Cotangent.map_ker_baseChange_cotangentComplex (Q : Generators S T ι)
     (P : Generators R S σ) :
     Submodule.map ((Extension.Cotangent.map (Q.toComp P).toExtensionHom).liftBaseChange T)
         (LinearMap.ker (P.toExtension.cotangentComplex.baseChange T)) =
@@ -164,7 +164,7 @@ in Mathlib; the other two are `KaehlerDifferential.exact_mapBaseChange_map` and
 `KaehlerDifferential.map_surjective`. Stated under `H₁(L_{C/B}) = 0`, the hypothesis the
 source's second proof uses, which the tag's smoothness gives by instance inference. See the
 module docstring.", sga "6 VIII 2.6" "partial"]
-public theorem KaehlerDifferential.mapBaseChange_injective (R : Type*) [CommRing R]
+public theorem _root_.Stacks.KaehlerDifferential.mapBaseChange_injective (R : Type*) [CommRing R]
     (A B : Type*) [CommRing A] [CommRing B] [Algebra R A] [Algebra A B] [Algebra R B]
     [IsScalarTower R A B] [Subsingleton (Algebra.H1Cotangent A B)] :
     Function.Injective (KaehlerDifferential.mapBaseChange R A B) :=
@@ -175,7 +175,7 @@ namespace Stacks.KaehlerDifferential.LeftExactness
 
 /-- For a tower `R → A → B` with `H₁(L_{B/A}) = 0`, the canonical map
 `B ⊗[A] Ω[A⁄R] → Ω[B⁄R]` is injective. -/
-public alias solution := _root_.KaehlerDifferential.mapBaseChange_injective
+public alias solution := mapBaseChange_injective
 
 end Stacks.KaehlerDifferential.LeftExactness
 

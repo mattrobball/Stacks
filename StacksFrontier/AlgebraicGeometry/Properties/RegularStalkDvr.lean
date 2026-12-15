@@ -23,23 +23,26 @@ normality supplies it again inside the proof.
 * [Stacks Project, Tag 02IS](https://stacks.math.columbia.edu/tag/02IS)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- **The local ring of a regular integral scheme at a point of codimension one is a discrete
 valuation ring.**  A regular scheme is normal, and a locally Noetherian normal scheme has
 discrete valuation rings for its local rings at codimension-one points. -/
 @[sga "6 X 7.17.4" "O_{S_{i+1}"]
-theorem isDiscreteValuationRing_stalk_of_isRegular {X : Scheme.{u}} [IsIntegral X]
+theorem isDiscreteValuationRing_stalk_of_isRegular {X : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsIntegral X]
     (hX : IsRegular X) {x : X} (hx : Order.coheight x = 1) :
     IsDiscreteValuationRing (X.presheaf.stalk x) := by
-  have : IsLocallyNoetherian X := (((isRegular_tfae X).out 1 2 rfl rfl).mp hX).1
+  have : AlgebraicGeometry.IsLocallyNoetherian X := (((isRegular_tfae X).out 1 2 rfl rfl).mp hX).1
   have : IsNormal X := isNormal_of_isRegular X hX
   exact isDiscreteValuationRing_stalk_of_coheight_eq_one hx
 
 end AlgebraicGeometry
 
 end
+end Stacks

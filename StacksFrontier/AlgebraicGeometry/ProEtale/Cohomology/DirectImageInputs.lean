@@ -114,7 +114,7 @@ finite presentation over the base. -/
 theorem finitePresentation_relativeSpecToBase
     (hAfin : Stacks.RelativeSpec.AlgebraSheaf.IsFinite A)
     (hAfp : Stacks.RelativeSpec.AlgebraSheaf.IsFinitePresentation A) :
-    FinitePresentation (relativeSpecToBase A) :=
+    AlgebraicGeometry.FinitePresentation (relativeSpecToBase A) :=
   have := isFinite_relativeSpecToBase A hAfin
   ⟨locallyOfFinitePresentation_relativeSpecToBase A hAfp, inferInstance, inferInstance⟩
 

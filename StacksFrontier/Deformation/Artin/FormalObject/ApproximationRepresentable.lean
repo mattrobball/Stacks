@@ -90,11 +90,12 @@ What is **not** proved here, and what Stacks 07X8 needs beyond it:
 * [Stacks Project, Tag 07X6](https://stacks.math.columbia.edu/tag/07X6)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
 namespace Deformation.Artin
 
-open AlgebraicGeometry CategoryTheory IsLocalRing
+open _root_.AlgebraicGeometry _root_.CategoryTheory IsLocalRing
 
 universe u v w
 
@@ -110,23 +111,23 @@ restrictions to the infinitesimal thickenings of the closed point. -/
 public theorem hom_ext_of_adicThickening {R : Type u} [CommRing R] [IsLocalRing R]
     [IsAdicComplete (maximalIdeal R) R] {T : Scheme.{u}}
     {a b : Spec (.of R) ⟶ T}
-    (h : ∀ n, adicThickeningι R (maximalIdeal R) n ≫ a =
-      adicThickeningι R (maximalIdeal R) n ≫ b) : a = b := by
+    (h : ∀ n, AlgebraicGeometry.adicThickeningι R (maximalIdeal R) n ≫ a =
+      AlgebraicGeometry.adicThickeningι R (maximalIdeal R) n ≫ b) : a = b := by
   have : Nontrivial (R ⧸ maximalIdeal R ^ (0 + 1)) :=
     Ideal.Quotient.nontrivial_iff.mpr (by simpa only [zero_add, pow_one] using
       (maximalIdeal.isMaximal R).ne_top)
   have : IsLocalRing (R ⧸ maximalIdeal R ^ (0 + 1)) :=
     IsLocalRing.of_surjective' _ Ideal.Quotient.mk_surjective
-  have hcp : adicThickeningι R (maximalIdeal R) 0
+  have hcp : AlgebraicGeometry.adicThickeningι R (maximalIdeal R) 0
       (closedPoint (R ⧸ maximalIdeal R ^ (0 + 1))) = closedPoint R := by
     have : IsLocalHom (Ideal.Quotient.mk (maximalIdeal R ^ (0 + 1))) :=
       IsLocalHom.of_surjective _ Ideal.Quotient.mk_surjective
     exact Spec_closedPoint
   have hab : a (closedPoint R) = b (closedPoint R) := by
     have h0 := congrArg (fun e => e (closedPoint (R ⧸ maximalIdeal R ^ (0 + 1)))) (h 0)
-    change a ((adicThickeningι R (maximalIdeal R) 0)
+    change a ((AlgebraicGeometry.adicThickeningι R (maximalIdeal R) 0)
       (closedPoint (R ⧸ maximalIdeal R ^ (0 + 1)))) =
-      b ((adicThickeningι R (maximalIdeal R) 0)
+      b ((AlgebraicGeometry.adicThickeningι R (maximalIdeal R) 0)
       (closedPoint (R ⧸ maximalIdeal R ^ (0 + 1)))) at h0
     simpa only [hcp] using h0
   obtain ⟨_, ⟨U, hU, rfl⟩, haU, -⟩ := T.isBasis_affineOpens.exists_subset_of_mem_open
@@ -140,8 +141,8 @@ public theorem hom_ext_of_adicThickening {R : Type u} [CommRing R] [IsLocalRing 
     (Spec (.of R)).isoSpec.hom ≫ Spec.map (b.appLE U ⊤ ib)
   have ha : aU ≫ hU.fromSpec = a := isoSpec_hom_comp_fromSpec hU a ia
   have hb : bU ≫ hU.fromSpec = b := isoSpec_hom_comp_fromSpec hU b ib
-  have habU : ∀ n, adicThickeningι R (maximalIdeal R) n ≫ aU =
-      adicThickeningι R (maximalIdeal R) n ≫ bU :=
+  have habU : ∀ n, AlgebraicGeometry.adicThickeningι R (maximalIdeal R) n ≫ aU =
+      AlgebraicGeometry.adicThickeningι R (maximalIdeal R) n ≫ bU :=
     fun n => (cancel_mono hU.fromSpec).mp (by simpa [ha, hb] using h n)
   obtain ⟨φ, hφ⟩ := Spec.map_surjective aU
   obtain ⟨ψ, hψ⟩ := Spec.map_surjective bU
@@ -153,7 +154,7 @@ public theorem hom_ext_of_adicThickening {R : Type u} [CommRing R] [IsLocalRing 
     intro n x
     have hn := habU n
     rw [← hφ, ← hψ] at hn
-    simpa [Spec.preimage_comp, adicThickeningι] using
+    simpa [Spec.preimage_comp, AlgebraicGeometry.adicThickeningι] using
       congrArg (fun k => k.hom x) (congrArg Spec.preimage hn)
   rw [← ha, ← hb, ← hφ, ← hψ, heq]
 
@@ -179,7 +180,7 @@ public instance isLocalHom_factorPow_maximalIdeal {R : Type u} [CommRing R]
 closed point. -/
 public theorem adicThickeningι_closedPoint {R : Type u} [CommRing R] [IsLocalRing R]
     (n : ℕ) :
-    adicThickeningι R (maximalIdeal R) n
+    AlgebraicGeometry.adicThickeningι R (maximalIdeal R) n
         (closedPoint (R ⧸ maximalIdeal R ^ (n + 1))) = closedPoint R := by
   have : IsLocalHom (Ideal.Quotient.mk (maximalIdeal R ^ (n + 1))) :=
     IsLocalHom.of_surjective _ Ideal.Quotient.mk_surjective
@@ -189,7 +190,7 @@ public theorem adicThickeningι_closedPoint {R : Type u} [CommRing R] [IsLocalRi
 the closed point. -/
 public theorem adicThickeningSucc_closedPoint {R : Type u} [CommRing R] [IsLocalRing R]
     (n : ℕ) :
-    adicThickeningSucc R (maximalIdeal R) n
+    AlgebraicGeometry.adicThickeningSucc R (maximalIdeal R) n
         (closedPoint (R ⧸ maximalIdeal R ^ (n + 1))) =
       closedPoint (R ⧸ maximalIdeal R ^ (n + 1 + 1)) := by
   have : IsLocalHom (CommRingCat.ofHom
@@ -203,9 +204,9 @@ spectrum. -/
 @[sga "3 XI 3.3" "partial", sga "3 XV 1.4" "Surjectivity of (∗)"]
 public theorem exists_lift_of_adicThickening {R : Type u} [CommRing R] [IsLocalRing R]
     [IsAdicComplete (maximalIdeal R) R] {T : Scheme.{u}}
-    (a : ∀ n, adicThickening R (maximalIdeal R) n ⟶ T)
-    (ha : ∀ n, adicThickeningSucc R (maximalIdeal R) n ≫ a (n + 1) = a n) :
-    ∃ b : Spec (.of R) ⟶ T, ∀ n, adicThickeningι R (maximalIdeal R) n ≫ b = a n := by
+    (a : ∀ n, AlgebraicGeometry.adicThickening R (maximalIdeal R) n ⟶ T)
+    (ha : ∀ n, AlgebraicGeometry.adicThickeningSucc R (maximalIdeal R) n ≫ a (n + 1) = a n) :
+    ∃ b : Spec (.of R) ⟶ T, ∀ n, AlgebraicGeometry.adicThickeningι R (maximalIdeal R) n ≫ b = a n := by
   -- every level carries the closed point to one and the same point of `T`
   have hpt : ∀ n, a n (closedPoint (R ⧸ maximalIdeal R ^ (n + 1))) =
       a 0 (closedPoint (R ⧸ maximalIdeal R ^ (0 + 1))) := by
@@ -213,9 +214,9 @@ public theorem exists_lift_of_adicThickening {R : Type u} [CommRing R] [IsLocalR
     induction n with
     | zero => rfl
     | succ k hk =>
-      have h := congrArg (fun e : adicThickening R (maximalIdeal R) k ⟶ T =>
+      have h := congrArg (fun e : AlgebraicGeometry.adicThickening R (maximalIdeal R) k ⟶ T =>
         e (closedPoint (R ⧸ maximalIdeal R ^ (k + 1)))) (ha k)
-      change a (k + 1) (adicThickeningSucc R (maximalIdeal R) k
+      change a (k + 1) (AlgebraicGeometry.adicThickeningSucc R (maximalIdeal R) k
         (closedPoint (R ⧸ maximalIdeal R ^ (k + 1)))) = _ at h
       rw [adicThickeningSucc_closedPoint] at h
       exact h.trans hk
@@ -225,22 +226,22 @@ public theorem exists_lift_of_adicThickening {R : Type u} [CommRing R] [IsLocalR
   -- each level factors through the chosen affine open
   let ia := fun n =>
     (Scheme.preimage_eq_top_of_closedPoint_mem (U := U) (a n) ((hpt n) ▸ haU)).ge
-  let aU : ∀ n, adicThickening R (maximalIdeal R) n ⟶ Spec Γ(T, U) := fun n =>
-    (adicThickening R (maximalIdeal R) n).isoSpec.hom ≫
+  let aU : ∀ n, AlgebraicGeometry.adicThickening R (maximalIdeal R) n ⟶ Spec Γ(T, U) := fun n =>
+    (AlgebraicGeometry.adicThickening R (maximalIdeal R) n).isoSpec.hom ≫
       Spec.map ((a n).appLE U ⊤ (ia n))
   have haUfac : ∀ n, aU n ≫ hU.fromSpec = a n := fun n =>
     isoSpec_hom_comp_fromSpec hU (a n) (ia n)
   -- the induced ring maps to the levels form a compatible family
   let f : ∀ n, Γ(T, U) →+* R ⧸ maximalIdeal R ^ (n + 1) := fun n =>
     (Spec.preimage (aU n)).hom
-  have hsuccU : ∀ n, adicThickeningSucc R (maximalIdeal R) n ≫ aU (n + 1) = aU n :=
+  have hsuccU : ∀ n, AlgebraicGeometry.adicThickeningSucc R (maximalIdeal R) n ≫ aU (n + 1) = aU n :=
     fun n => (cancel_mono hU.fromSpec).mp (by rw [Category.assoc, haUfac, haUfac, ha n])
   have hf : ∀ {m : ℕ},
       (Ideal.Quotient.factorPow (maximalIdeal R) (Nat.le_succ (m + 1))).comp (f (m + 1)) =
         f m := by
     intro m
     have h := congrArg Spec.preimage (hsuccU m)
-    rw [Spec.preimage_comp, adicThickeningSucc, Spec.preimage_map] at h
+    rw [Spec.preimage_comp, AlgebraicGeometry.adicThickeningSucc, Spec.preimage_map] at h
     apply RingHom.ext
     intro x
     simpa [f] using congrArg (fun k : Γ(T, U) ⟶
@@ -251,10 +252,10 @@ public theorem exists_lift_of_adicThickening {R : Type u} [CommRing R] [IsLocalR
   refine ⟨Spec.map (CommRingCat.ofHom φ) ≫ hU.fromSpec, fun n => ?_⟩
   rw [← haUfac n, ← Category.assoc]
   congr 1
-  calc adicThickeningι R (maximalIdeal R) n ≫ Spec.map (CommRingCat.ofHom φ)
+  calc AlgebraicGeometry.adicThickeningι R (maximalIdeal R) n ≫ Spec.map (CommRingCat.ofHom φ)
       = Spec.map (CommRingCat.ofHom ((Ideal.Quotient.mk
           (maximalIdeal R ^ (n + 1))).comp φ)) := by
-        rw [adicThickeningι, ← Spec.map_comp]
+        rw [AlgebraicGeometry.adicThickeningι, ← Spec.map_comp]
         rfl
     _ = Spec.map (Spec.preimage (aU n)) := by
         rw [IsAdicComplete.StrictMono.mk_comp_liftRingHom (maximalIdeal R) hs f (fun {m} => hf)]
@@ -263,7 +264,7 @@ public theorem exists_lift_of_adicThickening {R : Type u} [CommRing R] [IsLocalR
 
 /-- The inclusion of an infinitesimal thickening is a monomorphism. -/
 public instance isClosedImmersion_adicThickeningι {R : Type u} [CommRing R] (I : Ideal R)
-    (n : ℕ) : IsClosedImmersion (adicThickeningι R I n) :=
+    (n : ℕ) : IsClosedImmersion (AlgebraicGeometry.adicThickeningι R I n) :=
   (IsClosedImmersion.spec_of_surjective (CommRingCat.ofHom
     (Ideal.Quotient.mk (I ^ (n + 1)))) Ideal.Quotient.mk_surjective :
       IsClosedImmersion (Spec.map (CommRingCat.ofHom
@@ -271,13 +272,13 @@ public instance isClosedImmersion_adicThickeningι {R : Type u} [CommRing R] (I 
 
 /-- The inclusion of an infinitesimal thickening is a monomorphism. -/
 public instance mono_adicThickeningι {R : Type u} [CommRing R] (I : Ideal R) (n : ℕ) :
-    Mono (adicThickeningι R I n) := inferInstance
+    Mono (AlgebraicGeometry.adicThickeningι R I n) := inferInstance
 
 /-- The spectrum of an infinitesimal thickening of the closed point has only the closed
 point: the maximal ideal of `R ⧸ 𝔪 ^ (n + 1)` is nilpotent, hence contained in every
 prime. -/
 public theorem eq_closedPoint_of_adicThickening {R : Type u} [CommRing R] [IsLocalRing R]
-    (n : ℕ) (z : adicThickening R (maximalIdeal R) n) :
+    (n : ℕ) (z : AlgebraicGeometry.adicThickening R (maximalIdeal R) n) :
     z = closedPoint (R ⧸ maximalIdeal R ^ (n + 1)) := by
   have key : ∀ w : PrimeSpectrum (R ⧸ maximalIdeal R ^ (n + 1)),
       w = closedPoint (R ⧸ maximalIdeal R ^ (n + 1)) := by
@@ -354,8 +355,8 @@ private theorem eqToHom_cancel_left {C : Type*} [Category C] {X Y Z : C} (h : X 
 
 section
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
-    {F : Type v} [Category.{w} F] (p : F ⥤ BigFppfOver B S hS)
+variable (B : AlgebraicGeometry.BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+    {F : Type v} [Category.{w} F] (p : F ⥤ AlgebraicGeometry.BigFppfOver B S hS)
 
 /-- The restriction maps of an approximation functor, read in schemes, are the inclusions
 of the infinitesimal thickenings of the complete local base. -/
@@ -364,13 +365,13 @@ public theorem toScheme_restriction
     {r : ∀ (x : CompleteLocalObjects B S hS p) (n : ℕ), (G.obj x).level n ⟶ x.obj.obj}
     {hb : ∀ x, (G.obj x).base = chosenBase B S hS p x.obj}
     (hι : ∀ x n,
-      (BigFppfOver.toScheme B S hS).map
+      (AlgebraicGeometry.BigFppfOver.toScheme B S hS).map
           (eqToHom ((G.obj x).level_eq n).symm ≫ p.map (r x n) ≫
             eqToHom (chosenBase_eq B S hS p x.obj)) =
-        adicThickeningι (G.obj x).base.R (maximalIdeal (G.obj x).base.R) n ≫
+        AlgebraicGeometry.adicThickeningι (G.obj x).base.R (maximalIdeal (G.obj x).base.R) n ≫
           eqToHom (congrArg (fun A : FormalBase S ↦ Spec (.of A.R)) (hb x)))
     (x : CompleteLocalObjects B S hS p)
-    {Z : BigFppfOver B S hS} (u v : baseOver B S hS (chosenBase B S hS p x.obj)
+    {Z : AlgebraicGeometry.BigFppfOver B S hS} (u v : baseOver B S hS (chosenBase B S hS p x.obj)
       (chosenContains B S hS p x.obj) ⟶ Z)
     (huv : ∀ n, (eqToHom ((G.obj x).level_eq n).symm ≫ p.map (r x n) ≫
       eqToHom (chosenBase_eq B S hS p x.obj)) ≫ u =
@@ -379,19 +380,19 @@ public theorem toScheme_restriction
     u = v := by
   have : IsAdicComplete (maximalIdeal (G.obj x).base.R) (G.obj x).base.R :=
     (G.obj x).base.complete
-  have hmap : (BigFppfOver.toScheme B S hS).map u = (BigFppfOver.toScheme B S hS).map v := by
+  have hmap : (AlgebraicGeometry.BigFppfOver.toScheme B S hS).map u = (AlgebraicGeometry.BigFppfOver.toScheme B S hS).map v := by
     have hcancel :
         eqToHom (congrArg (fun A : FormalBase S ↦ Spec (.of A.R)) (hb x)) ≫
-            (BigFppfOver.toScheme B S hS).map u =
+            (AlgebraicGeometry.BigFppfOver.toScheme B S hS).map u =
           eqToHom (congrArg (fun A : FormalBase S ↦ Spec (.of A.R)) (hb x)) ≫
-            (BigFppfOver.toScheme B S hS).map v := by
+            (AlgebraicGeometry.BigFppfOver.toScheme B S hS).map v := by
       apply hom_ext_of_adicThickening (R := (G.obj x).base.R)
       intro n
-      have h := congrArg (fun z => (BigFppfOver.toScheme B S hS).map z) (huv n)
+      have h := congrArg (fun z => (AlgebraicGeometry.BigFppfOver.toScheme B S hS).map z) (huv n)
       simp only [Functor.map_comp, hι x n] at h
       exact ((Category.assoc _ _ _).symm.trans h).trans (Category.assoc _ _ _)
     exact eqToHom_cancel_left _ hcancel
-  exact (BigFppfOver.toScheme B S hS).map_injective hmap
+  exact (AlgebraicGeometry.BigFppfOver.toScheme B S hS).map_injective hmap
 
 /-- **Faithfulness of the functor (Stacks 07X6)** for a category fibred in groupoids whose
 structure functor is faithful, i.e. one fibred in setoids. A morphism out of the spectrum
@@ -438,7 +439,7 @@ faithfulness of that functor as an added hypothesis the source lacks; this cover
 category represented by an object of the site, but neither fullness, nor essential \
 surjectivity, nor a general algebraic stack"]
 public theorem faithful_approximationFunctor [p.Faithful]
-    (hp : p.IsFiberedInGroupoids) :
+    (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p)) :
     (approximationFunctor B S hS p hp).Faithful :=
   faithful_of_isApproximationFunctor B S hS p (approximationFunctorData B S hS p hp).property
 
@@ -449,7 +450,7 @@ end
 
 section Representable
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : AlgebraicGeometry.BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
 
 /-- **Fullness of the functor (Stacks 07X6)** for the category fibred in groupoids
 represented by an object `Xo` of the big fppf site over `S`, i.e. by a scheme over `S`.
@@ -457,7 +458,7 @@ represented by an object `Xo` of the big fppf site over `S`, i.e. by a scheme ov
 A morphism of formal objects induces a morphism of their complete local bases, and the
 triangle over `Xo` commutes because it does so after restriction to every infinitesimal
 thickening, which determines a morphism out of the spectrum of a complete local ring. -/
-public theorem full_of_isApproximationFunctor_representable (Xo : BigFppfOver B S hS)
+public theorem full_of_isApproximationFunctor_representable (Xo : AlgebraicGeometry.BigFppfOver B S hS)
     {G : CompleteLocalObjects B S hS (Over.forget Xo) ⥤
       FormalObject B S hS (Over.forget Xo)}
     (hG : IsApproximationFunctor B S hS (Over.forget Xo) G) : G.Full := by
@@ -478,7 +479,7 @@ public theorem full_of_isApproximationFunctor_representable (Xo : BigFppfOver B 
         (chosenContains B S hS (Over.forget Xo) x.obj) ⟶
       baseOver B S hS (chosenBase B S hS (Over.forget Xo) y.obj)
         (chosenContains B S hS (Over.forget Xo) y.obj),
-      (BigFppfOver.toScheme B S hS).map ab =
+      (AlgebraicGeometry.BigFppfOver.toScheme B S hS).map ab =
         eqToHom (congrArg (fun A : FormalBase S ↦ Spec (.of A.R)) (hb x)).symm ≫
           Φ.baseMap ≫
             eqToHom (congrArg (fun A : FormalBase S ↦ Spec (.of A.R)) (hb y)) :=
@@ -487,11 +488,11 @@ public theorem full_of_isApproximationFunctor_representable (Xo : BigFppfOver B 
         (Y := B.obj (chosenContains B S hS (Over.forget Xo) y.obj)) _)
       (by apply ObjectProperty.hom_ext; exact hαS), rfl⟩
   -- the level maps of `Φ` lie over the reductions of its base map
-  have hψ : ∀ n, (BigFppfOver.toScheme B S hS).map
+  have hψ : ∀ n, (AlgebraicGeometry.BigFppfOver.toScheme B S hS).map
         (eqToHom ((G.obj x).level_eq n).symm ≫ (Over.forget Xo).map (Φ.app n) ≫
           eqToHom ((G.obj y).level_eq n)) ≫
-        adicThickeningι (G.obj y).base.R (maximalIdeal (G.obj y).base.R) n =
-      adicThickeningι (G.obj x).base.R (maximalIdeal (G.obj x).base.R) n ≫ Φ.baseMap :=
+        AlgebraicGeometry.adicThickeningι (G.obj y).base.R (maximalIdeal (G.obj y).base.R) n =
+      AlgebraicGeometry.adicThickeningι (G.obj x).base.R (maximalIdeal (G.obj x).base.R) n ≫ Φ.baseMap :=
     fun n => Φ.baseMap_spec.2 n
   -- the restriction maps intertwine the base map with the level maps
   have hρab : ∀ n,
@@ -502,7 +503,7 @@ public theorem full_of_isApproximationFunctor_representable (Xo : BigFppfOver B 
           (eqToHom ((G.obj y).level_eq n).symm ≫ (Over.forget Xo).map (r y n) ≫
             eqToHom (chosenBase_eq B S hS (Over.forget Xo) y.obj)) := by
     intro n
-    refine (BigFppfOver.toScheme B S hS).map_injective ?_
+    refine (AlgebraicGeometry.BigFppfOver.toScheme B S hS).map_injective ?_
     rw [Functor.map_comp, hι x n, hab, Functor.map_comp, hι y n]
     refine (comp_eqToHom_cancel_assoc _ _ _).trans ?_
     exact (Category.assoc _ _ _).symm.trans
@@ -527,17 +528,17 @@ public theorem full_of_isApproximationFunctor_representable (Xo : BigFppfOver B 
   -- the base map preserves the closed point
   have hΦcp : Φ.baseMap (closedPoint (G.obj x).base.R) =
       closedPoint (G.obj y).base.R := by
-    have hpt : adicThickeningι (G.obj y).base.R (maximalIdeal (G.obj y).base.R) 0
-          ((BigFppfOver.toScheme B S hS).map (eqToHom ((G.obj x).level_eq 0).symm ≫
+    have hpt : AlgebraicGeometry.adicThickeningι (G.obj y).base.R (maximalIdeal (G.obj y).base.R) 0
+          ((AlgebraicGeometry.BigFppfOver.toScheme B S hS).map (eqToHom ((G.obj x).level_eq 0).symm ≫
             (Over.forget Xo).map (Φ.app 0) ≫ eqToHom ((G.obj y).level_eq 0))
             (closedPoint ((G.obj x).base.R ⧸ maximalIdeal (G.obj x).base.R ^ (0 + 1)))) =
-        Φ.baseMap (adicThickeningι (G.obj x).base.R (maximalIdeal (G.obj x).base.R) 0
+        Φ.baseMap (AlgebraicGeometry.adicThickeningι (G.obj x).base.R (maximalIdeal (G.obj x).base.R) 0
           (closedPoint ((G.obj x).base.R ⧸ maximalIdeal (G.obj x).base.R ^ (0 + 1)))) :=
-      congrArg (fun e : adicThickening (G.obj x).base.R
+      congrArg (fun e : AlgebraicGeometry.adicThickening (G.obj x).base.R
           (maximalIdeal (G.obj x).base.R) 0 ⟶ Spec (.of (G.obj y).base.R) =>
         e (closedPoint ((G.obj x).base.R ⧸ maximalIdeal (G.obj x).base.R ^ (0 + 1))))
         (hψ 0)
-    have hz : (BigFppfOver.toScheme B S hS).map
+    have hz : (AlgebraicGeometry.BigFppfOver.toScheme B S hS).map
         (eqToHom ((G.obj x).level_eq 0).symm ≫ (Over.forget Xo).map (Φ.app 0) ≫
           eqToHom ((G.obj y).level_eq 0))
         (closedPoint ((G.obj x).base.R ⧸ maximalIdeal (G.obj x).base.R ^ (0 + 1))) =
@@ -554,14 +555,14 @@ public theorem full_of_isApproximationFunctor_representable (Xo : BigFppfOver B 
       rw [hw]
       exact eqToHom_cancel_assoc _ _)), rfl⟩
   have hbm : baseMap B S hS (Over.forget Xo) fm =
-      (BigFppfOver.toScheme B S hS).map ab := by
+      (AlgebraicGeometry.BigFppfOver.toScheme B S hS).map ab := by
     have hinner : eqToHom (chosenBase_eq B S hS (Over.forget Xo) x.obj).symm ≫
         (eqToHom (chosenBase_eq B S hS (Over.forget Xo) x.obj) ≫ ab ≫
           eqToHom (chosenBase_eq B S hS (Over.forget Xo) y.obj).symm) ≫
           eqToHom (chosenBase_eq B S hS (Over.forget Xo) y.obj) = ab := by
       simp only [Category.assoc, eqToHom_cancel_assoc', eqToHom_trans, eqToHom_refl,
         Category.comp_id]
-    change (BigFppfOver.toScheme B S hS).map
+    change (AlgebraicGeometry.BigFppfOver.toScheme B S hS).map
       (eqToHom (chosenBase_eq B S hS (Over.forget Xo) x.obj).symm ≫
         (Over.forget Xo).map fm.hom ≫
         eqToHom (chosenBase_eq B S hS (Over.forget Xo) y.obj)) = _
@@ -616,25 +617,25 @@ public theorem full_of_isApproximationFunctor_representable (Xo : BigFppfOver B 
       _ = (eqToHom ((G.obj x).level_eq n).symm ≫ (Over.forget Xo).map (r x n) ≫
             eqToHom (chosenBase_eq B S hS (Over.forget Xo) x.obj)) ≫ ab := by
           simp only [Category.assoc, eqToHom_trans, eqToHom_refl, Category.comp_id]
-  have hψ' : (BigFppfOver.toScheme B S hS).map
+  have hψ' : (AlgebraicGeometry.BigFppfOver.toScheme B S hS).map
         (eqToHom ((G.obj x).level_eq n).symm ≫
           (Over.forget Xo).map ((G.map (⟨fm, hloc⟩ : x ⟶ y)).app n) ≫
           eqToHom ((G.obj y).level_eq n)) ≫
-        adicThickeningι (G.obj y).base.R (maximalIdeal (G.obj y).base.R) n =
-      adicThickeningι (G.obj x).base.R (maximalIdeal (G.obj x).base.R) n ≫ Φ.baseMap := by
+        AlgebraicGeometry.adicThickeningι (G.obj y).base.R (maximalIdeal (G.obj y).base.R) n =
+      AlgebraicGeometry.adicThickeningι (G.obj x).base.R (maximalIdeal (G.obj x).base.R) n ≫ Φ.baseMap := by
     refine eqToHom_cancel_right
       (congrArg (fun A : FormalBase S ↦ Spec (.of A.R)) (hb y)) ?_
-    have h : (BigFppfOver.toScheme B S hS).map
+    have h : (AlgebraicGeometry.BigFppfOver.toScheme B S hS).map
           (eqToHom ((G.obj x).level_eq n).symm ≫
             (Over.forget Xo).map ((G.map (⟨fm, hloc⟩ : x ⟶ y)).app n) ≫
             eqToHom ((G.obj y).level_eq n)) ≫
-          (BigFppfOver.toScheme B S hS).map
+          (AlgebraicGeometry.BigFppfOver.toScheme B S hS).map
             (eqToHom ((G.obj y).level_eq n).symm ≫ (Over.forget Xo).map (r y n) ≫
               eqToHom (chosenBase_eq B S hS (Over.forget Xo) y.obj)) =
-        (BigFppfOver.toScheme B S hS).map
+        (AlgebraicGeometry.BigFppfOver.toScheme B S hS).map
             (eqToHom ((G.obj x).level_eq n).symm ≫ (Over.forget Xo).map (r x n) ≫
               eqToHom (chosenBase_eq B S hS (Over.forget Xo) x.obj)) ≫
-          (BigFppfOver.toScheme B S hS).map ab := by
+          (AlgebraicGeometry.BigFppfOver.toScheme B S hS).map ab := by
       rw [← Functor.map_comp, ← Functor.map_comp, hstep]
     rw [hι x n, hι y n, hab] at h
     exact (Category.assoc _ _ _).trans
@@ -644,8 +645,8 @@ public theorem full_of_isApproximationFunctor_representable (Xo : BigFppfOver B 
         eqToHom ((G.obj y).level_eq n)) =
       (eqToHom ((G.obj x).level_eq n).symm ≫ (Over.forget Xo).map (Φ.app n) ≫
         eqToHom ((G.obj y).level_eq n)) := by
-    refine (BigFppfOver.toScheme B S hS).map_injective ?_
-    exact (cancel_mono (adicThickeningι (G.obj y).base.R
+    refine (AlgebraicGeometry.BigFppfOver.toScheme B S hS).map_injective ?_
+    exact (cancel_mono (AlgebraicGeometry.adicThickeningι (G.obj y).base.R
       (maximalIdeal (G.obj y).base.R) n)).mp (hψ'.trans (hψ n).symm)
   have hfinal := congrArg (fun z => eqToHom ((G.obj x).level_eq n) ≫ z ≫
     eqToHom ((G.obj y).level_eq n).symm) hlevel
@@ -662,27 +663,28 @@ The source's hypothesis that `S` is locally Noetherian is not needed. -/
 groupoids represented by an object of the big fppf site over S, i.e. by a scheme over S; \
 this is half of Case I of the source proof, and covers neither essential surjectivity \
 nor the algebraic space of Case II nor the general algebraic stack of Case III"]
-public theorem full_approximationFunctor_representable (Xo : BigFppfOver B S hS) :
+public theorem full_approximationFunctor_representable (Xo : AlgebraicGeometry.BigFppfOver B S hS) :
     (approximationFunctor B S hS (Over.forget Xo)
-      (Functor.IsFiberedInGroupoids.over_forget Xo)).Full :=
+      (CategoryTheory.Functor.IsFiberedInGroupoids.over_forget Xo)).Full :=
   full_of_isApproximationFunctor_representable Xo
     (approximationFunctorData B S hS (Over.forget Xo)
-      (Functor.IsFiberedInGroupoids.over_forget Xo)).property
+      (CategoryTheory.Functor.IsFiberedInGroupoids.over_forget Xo)).property
 
 /-- The approximation functor of the category fibred in groupoids represented by an object
 of the big fppf site over `S` is fully faithful. -/
 public theorem fullyFaithful_approximationFunctor_representable
-    (Xo : BigFppfOver B S hS) :
+    (Xo : AlgebraicGeometry.BigFppfOver B S hS) :
     (approximationFunctor B S hS (Over.forget Xo)
-        (Functor.IsFiberedInGroupoids.over_forget Xo)).Full ∧
+        (CategoryTheory.Functor.IsFiberedInGroupoids.over_forget Xo)).Full ∧
       (approximationFunctor B S hS (Over.forget Xo)
-        (Functor.IsFiberedInGroupoids.over_forget Xo)).Faithful :=
+        (CategoryTheory.Functor.IsFiberedInGroupoids.over_forget Xo)).Faithful :=
   ⟨full_approximationFunctor_representable Xo,
     faithful_approximationFunctor B S hS (Over.forget Xo)
-      (Functor.IsFiberedInGroupoids.over_forget Xo)⟩
+      (CategoryTheory.Functor.IsFiberedInGroupoids.over_forget Xo)⟩
 
 end Representable
 
 end Deformation.Artin
 
 end
+end Stacks

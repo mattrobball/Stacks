@@ -140,7 +140,7 @@ section Terms
 
 open ZeroObject
 
-variable (B : BigEtaleSite.{u}) (X : B.Scheme) (Λ : Type r) [CommRing Λ]
+variable (B : AlgebraicGeometry.BigEtaleSite.{u}) (X : B.Scheme) (Λ : Type r) [CommRing Λ]
 
 /-- A sheaf of `Λ`-modules on the small étale site of `X` which is isomorphic to a finite direct
 sum of sheaves `j_{U!} Λ-underline` with `U` an affine object of that site.
@@ -150,15 +150,15 @@ each term of the representing complex, named so that it can be handed to the res
 `Stacks.Homology.BoundedAboveResolution.exists_quasiIso_isStrictlyLE_of_coversEpis` as the class
 of allowed terms. -/
 public def IsAffineShriekSum
-    (M : Sheaf (SmallEtale.topology B X.obj X.property)
+    (M : Sheaf (AlgebraicGeometry.SmallEtale.topology B X.obj X.property)
       (ModuleCat.{max (u + 1) r} Λ)) : Prop :=
-  ∃ (n : ℕ) (U : Fin n → SmallEtale B X.obj X.property),
-    (∀ j, IsAffine ((SmallEtale.toScheme B X.obj X.property).obj (U j))) ∧
-      Nonempty (M ≅ ∐ fun j ↦ moduleShriekConstant.{u, r, r} B X Λ (U j))
+  ∃ (n : ℕ) (U : Fin n → AlgebraicGeometry.SmallEtale B X.obj X.property),
+    (∀ j, IsAffine ((AlgebraicGeometry.SmallEtale.toScheme B X.obj X.property).obj (U j))) ∧
+      Nonempty (M ≅ ∐ fun j ↦ AlgebraicGeometry.moduleShriekConstant.{u, r, r} B X Λ (U j))
 
 /-- A sheaf isomorphic to a finite direct sum of affine shriek constants is itself one. -/
 public theorem isAffineShriekSum_of_iso
-    {M N : Sheaf (SmallEtale.topology B X.obj X.property) (ModuleCat.{max (u + 1) r} Λ)}
+    {M N : Sheaf (AlgebraicGeometry.SmallEtale.topology B X.obj X.property) (ModuleCat.{max (u + 1) r} Λ)}
     (e : M ≅ N) (hM : IsAffineShriekSum.{u, r} B X Λ M) :
     IsAffineShriekSum.{u, r} B X Λ N := by
   obtain ⟨n, U, hU, ⟨eM⟩⟩ := hM
@@ -166,37 +166,37 @@ public theorem isAffineShriekSum_of_iso
 
 /-- The zero sheaf is the empty direct sum of affine shriek constants. -/
 public theorem isAffineShriekSum_zero
-    [HasZeroObject (Sheaf (SmallEtale.topology B X.obj X.property)
+    [HasZeroObject (Sheaf (AlgebraicGeometry.SmallEtale.topology B X.obj X.property)
       (ModuleCat.{max (u + 1) r} Λ))] :
     IsAffineShriekSum.{u, r} B X Λ
-      (0 : Sheaf (SmallEtale.topology B X.obj X.property) (ModuleCat.{max (u + 1) r} Λ)) := by
+      (0 : Sheaf (AlgebraicGeometry.SmallEtale.topology B X.obj X.property) (ModuleCat.{max (u + 1) r} Λ)) := by
   refine ⟨0, Fin.elim0, (fun j ↦ j.elim0), ⟨HasZeroObject.zeroIsoIsInitial (IsInitial.ofUniqueHom
-    (fun _ ↦ Sigma.desc (fun j : Fin 0 ↦ Fin.elim0 j)) (fun _ f ↦ ?_))⟩⟩
+    (fun _ ↦ Limits.Sigma.desc (fun j : Fin 0 ↦ Fin.elim0 j)) (fun _ f ↦ ?_))⟩⟩
   exact Sigma.hom_ext _ _ (fun j ↦ Fin.elim0 j)
 
 /-- A binary biproduct of finite direct sums of affine shriek constants is again one: the two
 index sets are concatenated along `finSumFinEquiv`. -/
 public theorem isAffineShriekSum_biprod
-    [HasSheafify (SmallEtale.topology B X.obj X.property) (ModuleCat.{max (u + 1) r} Λ)]
-    {M N : Sheaf (SmallEtale.topology B X.obj X.property) (ModuleCat.{max (u + 1) r} Λ)}
+    [HasSheafify (AlgebraicGeometry.SmallEtale.topology B X.obj X.property) (ModuleCat.{max (u + 1) r} Λ)]
+    {M N : Sheaf (AlgebraicGeometry.SmallEtale.topology B X.obj X.property) (ModuleCat.{max (u + 1) r} Λ)}
     (hM : IsAffineShriekSum.{u, r} B X Λ M) (hN : IsAffineShriekSum.{u, r} B X Λ N) :
     IsAffineShriekSum.{u, r} B X Λ (M ⊞ N) := by
   classical
-  let _ : HasFiniteBiproducts (Sheaf (SmallEtale.topology B X.obj X.property)
+  let _ : HasFiniteBiproducts (Sheaf (AlgebraicGeometry.SmallEtale.topology B X.obj X.property)
     (ModuleCat.{max (u + 1) r} Λ)) := Abelian.hasFiniteBiproducts
   obtain ⟨n, U, hU, ⟨eM⟩⟩ := hM
   obtain ⟨m, V, hV, ⟨eN⟩⟩ := hN
-  let F : Fin n → Sheaf (SmallEtale.topology B X.obj X.property)
-      (ModuleCat.{max (u + 1) r} Λ) := fun i ↦ moduleShriekConstant.{u, r, r} B X Λ (U i)
-  let G : Fin m → Sheaf (SmallEtale.topology B X.obj X.property)
-      (ModuleCat.{max (u + 1) r} Λ) := fun i ↦ moduleShriekConstant.{u, r, r} B X Λ (V i)
-  let H : Fin n ⊕ Fin m → Sheaf (SmallEtale.topology B X.obj X.property)
+  let F : Fin n → Sheaf (AlgebraicGeometry.SmallEtale.topology B X.obj X.property)
+      (ModuleCat.{max (u + 1) r} Λ) := fun i ↦ AlgebraicGeometry.moduleShriekConstant.{u, r, r} B X Λ (U i)
+  let G : Fin m → Sheaf (AlgebraicGeometry.SmallEtale.topology B X.obj X.property)
+      (ModuleCat.{max (u + 1) r} Λ) := fun i ↦ AlgebraicGeometry.moduleShriekConstant.{u, r, r} B X Λ (V i)
+  let H : Fin n ⊕ Fin m → Sheaf (AlgebraicGeometry.SmallEtale.topology B X.obj X.property)
       (ModuleCat.{max (u + 1) r} Λ) := Sum.elim F G
   let W : WalkingPair → Type := fun i ↦
     match i with
     | WalkingPair.left => Fin n
     | WalkingPair.right => Fin m
-  let T : (i : WalkingPair) → W i → Sheaf (SmallEtale.topology B X.obj X.property)
+  let T : (i : WalkingPair) → W i → Sheaf (AlgebraicGeometry.SmallEtale.topology B X.obj X.property)
       (ModuleCat.{max (u + 1) r} Λ) := fun i ↦
     match i with
     | WalkingPair.left => F
@@ -224,10 +224,10 @@ public theorem isAffineShriekSum_biprod
       (Sigma.whiskerEquiv (f := fun p : Σ i : WalkingPair, W i => T p.1 p.2) (g := H)
         eindex (fun x ↦ by cases x with | mk i j => cases i <;> rfl))
   let eFin := finSumFinEquiv (m := n) (n := m)
-  let U' : Fin (n + m) → SmallEtale B X.obj X.property := fun i => (eFin.symm i).elim U V
-  let eH : (∐ H) ≅ ∐ (fun i : Fin (n + m) => moduleShriekConstant.{u, r, r} B X Λ (U' i)) :=
+  let U' : Fin (n + m) → AlgebraicGeometry.SmallEtale B X.obj X.property := fun i => (eFin.symm i).elim U V
+  let eH : (∐ H) ≅ ∐ (fun i : Fin (n + m) => AlgebraicGeometry.moduleShriekConstant.{u, r, r} B X Λ (U' i)) :=
     Sigma.whiskerEquiv (f := H)
-      (g := fun i : Fin (n + m) => moduleShriekConstant.{u, r, r} B X Λ (U' i))
+      (g := fun i : Fin (n + m) => AlgebraicGeometry.moduleShriekConstant.{u, r, r} B X Λ (U' i))
       eFin (fun i ↦ eqToIso (by cases i <;> simp [U', H, F, G]))
   refine ⟨n + m, U', fun i => ?_, ⟨ebiprod.trans (esum.trans eH)⟩⟩
   cases hi : eFin.symm i with
@@ -238,13 +238,13 @@ end Terms
 
 section Covers
 
-variable (B : BigEtaleSite.{u}) (X : B.Scheme) (Λ : Type r) [CommRing Λ] [IsNoetherianRing Λ]
+variable (B : AlgebraicGeometry.BigEtaleSite.{u}) (X : B.Scheme) (Λ : Type r) [CommRing Λ] [IsNoetherianRing Λ]
   [∀ (S T : B.Scheme) (g : T ⟶ S),
-    ((smallEtaleBaseChange B g).sheafPushforwardContinuous (ModuleCat.{max (u + 1) r} Λ)
-      (SmallEtale.topology B S.obj S.property)
-      (SmallEtale.topology B T.obj T.property)).IsRightAdjoint]
-  [∀ (T : B.Scheme) (V : SmallEtale B T.obj T.property),
-    HasWeakSheafify ((SmallEtale.topology B T.obj T.property).over V)
+    ((AlgebraicGeometry.smallEtaleBaseChange B g).sheafPushforwardContinuous (ModuleCat.{max (u + 1) r} Λ)
+      (AlgebraicGeometry.SmallEtale.topology B S.obj S.property)
+      (AlgebraicGeometry.SmallEtale.topology B T.obj T.property)).IsRightAdjoint]
+  [∀ (T : B.Scheme) (V : AlgebraicGeometry.SmallEtale B T.obj T.property),
+    HasWeakSheafify ((AlgebraicGeometry.SmallEtale.topology B T.obj T.property).over V)
       (ModuleCat.{max (u + 1) r} Λ)]
 
 /-- The finite direct sums of affine shriek constants cover epimorphisms onto constructible
@@ -257,30 +257,30 @@ epimorphic. That the refining object is itself constructible, which the covering
 asks for, is `AlgebraicGeometry.isConstructibleModuleSheaf_sigma_moduleShriekConstant`. -/
 public theorem coversEpis_isAffineShriekSum [CompactSpace X.obj] [QuasiSeparatedSpace X.obj] :
     Stacks.Homology.BoundedAboveResolution.CoversEpis
-      (isConstructibleModuleSheafProperty.{u, max (u + 1) r, r} B X Λ)
+      (AlgebraicGeometry.isConstructibleModuleSheafProperty.{u, max (u + 1) r, r} B X Λ)
       (IsAffineShriekSum.{u, r} B X Λ) := by
   intro V W f hf hW
   have := hf
   obtain ⟨n, U, hU, g, hg⟩ :=
-    exists_finite_epi_comp_sigma_moduleShriekConstant_affine B X Λ f hW
+    AlgebraicGeometry.exists_finite_epi_comp_sigma_moduleShriekConstant_affine B X Λ f hW
   exact ⟨_, g, ⟨n, U, hU, ⟨Iso.refl _⟩⟩,
-    isConstructibleModuleSheaf_sigma_moduleShriekConstant B X Λ U hU, hg⟩
+    AlgebraicGeometry.isConstructibleModuleSheaf_sigma_moduleShriekConstant B X Λ U hU, hg⟩
 
 end Covers
 
 section Shriek
 
-open DerivedCategory
+open _root_.DerivedCategory _root_.CategoryTheory.DerivedCategory
 
-variable (B : BigEtaleSite.{u}) (X : B.Scheme) (Λ : Type r) [CommRing Λ] [IsNoetherianRing Λ]
+variable (B : AlgebraicGeometry.BigEtaleSite.{u}) (X : B.Scheme) (Λ : Type r) [CommRing Λ] [IsNoetherianRing Λ]
   [∀ (S T : B.Scheme) (g : T ⟶ S),
-    ((smallEtaleBaseChange B g).sheafPushforwardContinuous (ModuleCat.{max (u + 1) r} Λ)
-      (SmallEtale.topology B S.obj S.property)
-      (SmallEtale.topology B T.obj T.property)).IsRightAdjoint]
-  [∀ (T : B.Scheme) (V : SmallEtale B T.obj T.property),
-    HasWeakSheafify ((SmallEtale.topology B T.obj T.property).over V)
+    ((AlgebraicGeometry.smallEtaleBaseChange B g).sheafPushforwardContinuous (ModuleCat.{max (u + 1) r} Λ)
+      (AlgebraicGeometry.SmallEtale.topology B S.obj S.property)
+      (AlgebraicGeometry.SmallEtale.topology B T.obj T.property)).IsRightAdjoint]
+  [∀ (T : B.Scheme) (V : AlgebraicGeometry.SmallEtale B T.obj T.property),
+    HasWeakSheafify ((AlgebraicGeometry.SmallEtale.topology B T.obj T.property).over V)
       (ModuleCat.{max (u + 1) r} Λ)]
-  [HasSheafify (SmallEtale.topology B X.obj X.property) (ModuleCat.{max (u + 1) r} Λ)]
+  [HasSheafify (AlgebraicGeometry.SmallEtale.topology B X.obj X.property) (ModuleCat.{max (u + 1) r} Λ)]
 
 /-- **Tag 0960, the implication (1) ⟹ (2).** Let `X` be a quasi-compact and quasi-separated
 scheme, let `Λ` be a Noetherian ring and let `K ∈ D^-(X_étale, Λ)` have constructible cohomology
@@ -306,13 +306,13 @@ kernels against is the constructible sheaves of `Λ`-modules, Stacks 03RZ (3), s
 @[stacks 0960 "the implication (1) => (2)"]
 public theorem isRepresentedByAffineShriekSumComplex_of_isConstructible
     [CompactSpace X.obj] [QuasiSeparatedSpace X.obj]
-    (K : DerivedCategory (Sheaf (SmallEtale.topology B X.obj X.property)
+    (K : DerivedCategory (Sheaf (AlgebraicGeometry.SmallEtale.topology B X.obj X.property)
       (ModuleCat.{max (u + 1) r} Λ))) (hK : IsConstructible B X Λ K) (b : ℤ)
     (hvan : ∀ i : ℤ, b < i → IsZero ((DerivedCategory.homologyFunctor
-      (Sheaf (SmallEtale.topology B X.obj X.property) (ModuleCat.{max (u + 1) r} Λ)) i).obj K)) :
+      (Sheaf (AlgebraicGeometry.SmallEtale.topology B X.obj X.property) (ModuleCat.{max (u + 1) r} Λ)) i).obj K)) :
     IsRepresentedByAffineShriekSumComplex.{u, r} B X Λ K := by
-  have := isWeakSerreClass_isConstructibleModuleSheafProperty B X Λ
-  set P := isConstructibleModuleSheafProperty.{u, max (u + 1) r, r} B X Λ with hP
+  have := AlgebraicGeometry.isWeakSerreClass_isConstructibleModuleSheafProperty B X Λ
+  set P := AlgebraicGeometry.isConstructibleModuleSheafProperty.{u, max (u + 1) r, r} B X Λ with hP
   have hLE : K.IsLE b := by rw [DerivedCategory.isLE_iff]; exact hvan
   obtain ⟨A, hA, ⟨e⟩⟩ := K.exists_iso_Q_obj_of_isLE b
   have hAhom : ∀ i : ℤ, P (A.homology i) := fun i =>
@@ -345,10 +345,10 @@ steps are unconditional. -/
 @[stacks 0960 "the implication (1) => (3)", sga "4½ Rapport 4.7" "partial"]
 public theorem isRepresentedByBoundedAboveConstructibleFlatComplex_of_isConstructible
     [CompactSpace X.obj] [QuasiSeparatedSpace X.obj]
-    (K : DerivedCategory (Sheaf (SmallEtale.topology B X.obj X.property)
+    (K : DerivedCategory (Sheaf (AlgebraicGeometry.SmallEtale.topology B X.obj X.property)
       (ModuleCat.{max (u + 1) r} Λ))) (hK : IsConstructible B X Λ K) (b : ℤ)
     (hvan : ∀ i : ℤ, b < i → IsZero ((DerivedCategory.homologyFunctor
-      (Sheaf (SmallEtale.topology B X.obj X.property) (ModuleCat.{max (u + 1) r} Λ)) i).obj K)) :
+      (Sheaf (AlgebraicGeometry.SmallEtale.topology B X.obj X.property) (ModuleCat.{max (u + 1) r} Λ)) i).obj K)) :
     IsRepresentedByBoundedAboveConstructibleFlatComplex.{u, max (u + 1) r, r} B X Λ K :=
   isRepresentedByBoundedAboveConstructibleFlatComplex_of_shriekSum B X Λ K
     (isRepresentedByAffineShriekSumComplex_of_isConstructible B X Λ K hK b hvan)
@@ -367,7 +367,7 @@ above some degree `a`, and `DerivedCategory.isLE_Q_obj_iff` transports that boun
 @[stacks 0960 "the implication (3) => (2)"]
 public theorem isRepresentedByAffineShriekSumComplex_of_constructibleFlat
     [CompactSpace X.obj] [QuasiSeparatedSpace X.obj]
-    (K : DerivedCategory (Sheaf (SmallEtale.topology B X.obj X.property)
+    (K : DerivedCategory (Sheaf (AlgebraicGeometry.SmallEtale.topology B X.obj X.property)
       (ModuleCat.{max (u + 1) r} Λ)))
     (hK : IsRepresentedByBoundedAboveConstructibleFlatComplex.{u, max (u + 1) r, r} B X Λ K) :
     IsRepresentedByAffineShriekSumComplex.{u, r} B X Λ K := by
@@ -375,7 +375,7 @@ public theorem isRepresentedByAffineShriekSumComplex_of_constructibleFlat
   have hLE : K.IsLE a := DerivedCategory.TStructure.t.isLE_of_iso e a
   refine isRepresentedByAffineShriekSumComplex_of_isConstructible B X Λ K
     (isConstructible_of_isRepresentedByBoundedAboveConstructibleFlatComplex B X Λ
-      (isWeakSerreClass_isConstructibleModuleSheafProperty B X Λ) K
+      (AlgebraicGeometry.isWeakSerreClass_isConstructibleModuleSheafProperty B X Λ) K
       ⟨L, ⟨a, hLa⟩, hterm, ⟨e⟩⟩) a (fun i hi => ?_)
   exact DerivedCategory.isZero_of_isLE K a i hi
 
@@ -399,10 +399,10 @@ implications are also stated separately, as the composites they are; `hvan` is u
 @[stacks 0960, sga "4½ Rapport 4.7" "(1) ⇒ (3)"]
 public theorem isConstructible_tfae
     [CompactSpace X.obj] [QuasiSeparatedSpace X.obj]
-    (K : DerivedCategory (Sheaf (SmallEtale.topology B X.obj X.property)
+    (K : DerivedCategory (Sheaf (AlgebraicGeometry.SmallEtale.topology B X.obj X.property)
       (ModuleCat.{max (u + 1) r} Λ))) (b : ℤ)
     (hvan : ∀ i : ℤ, b < i → IsZero ((DerivedCategory.homologyFunctor
-      (Sheaf (SmallEtale.topology B X.obj X.property) (ModuleCat.{max (u + 1) r} Λ)) i).obj K)) :
+      (Sheaf (AlgebraicGeometry.SmallEtale.topology B X.obj X.property) (ModuleCat.{max (u + 1) r} Λ)) i).obj K)) :
     List.TFAE
       [IsConstructible B X Λ K,
         IsRepresentedByAffineShriekSumComplex.{u, r} B X Λ K,
@@ -413,7 +413,7 @@ public theorem isConstructible_tfae
     isRepresentedByBoundedAboveConstructibleFlatComplex_of_shriekSum B X Λ K hK
   tfae_have 3 → 1 := fun hK =>
     isConstructible_of_isRepresentedByBoundedAboveConstructibleFlatComplex B X Λ
-      (isWeakSerreClass_isConstructibleModuleSheafProperty B X Λ) K hK
+      (AlgebraicGeometry.isWeakSerreClass_isConstructibleModuleSheafProperty B X Λ) K hK
   tfae_finish
 
 end Shriek

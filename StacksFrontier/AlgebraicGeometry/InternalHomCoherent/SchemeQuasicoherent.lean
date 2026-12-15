@@ -94,14 +94,14 @@ of finite presentation, and the sheaf-hom out of a module of finite presentation
 module is coherent. -/
 @[sga "2 VI 2.1" "Z = X"]
 public theorem isCoherent_internalHomSheaf [IsLocallyNoetherian X] (F G : X.Modules)
-    [_root_.SheafOfModules.IsCoherent F] [_root_.SheafOfModules.IsCoherent G] :
-    _root_.SheafOfModules.IsCoherent (internalHomSheaf F G) := by
+    [Root.SheafOfModules.IsCoherent F] [Root.SheafOfModules.IsCoherent G] :
+    Root.SheafOfModules.IsCoherent (internalHomSheaf F G) := by
   let : _root_.SheafOfModules.IsFinitePresentation
       (R := (Stacks.SheafOfModules.Tensor.ringSheaf (spaceRingedSite X.sheaf).O)) F :=
-    _root_.isFinitePresentation_of_isCoherent F
-  let : _root_.SheafOfModules.IsCoherent
+    isFinitePresentation_of_isCoherent F
+  let : Root.SheafOfModules.IsCoherent
       (R := (Stacks.SheafOfModules.Tensor.ringSheaf (spaceRingedSite X.sheaf).O)) G :=
-    ‹_root_.SheafOfModules.IsCoherent G›
+    ‹Root.SheafOfModules.IsCoherent G›
   exact isCoherent_sheafInternalHom' X.sheaf F G
 
 /-- **The sheaf-hom of two coherent modules on a locally Noetherian scheme is quasi-coherent.**
@@ -111,9 +111,9 @@ the generality in which that clause is applied on a Noetherian scheme.
 It is `isCoherent_internalHomSheaf` followed by the implication (1) ⇒ (2) of
 [Stacks, Tag 01XZ]. -/
 public theorem isQuasicoherent_internalHomSheaf [IsLocallyNoetherian X] (F G : X.Modules)
-    [_root_.SheafOfModules.IsCoherent F] [_root_.SheafOfModules.IsCoherent G] :
+    [Root.SheafOfModules.IsCoherent F] [Root.SheafOfModules.IsCoherent G] :
     (internalHomSheaf F G).IsQuasicoherent :=
-  have : _root_.SheafOfModules.IsCoherent (internalHomSheaf F G) :=
+  have : Root.SheafOfModules.IsCoherent (internalHomSheaf F G) :=
     isCoherent_internalHomSheaf F G
   (Stacks.AlgebraicGeometry.CoherentTFAE.isQuasicoherent_isFiniteType_of_isCoherent
     (internalHomSheaf F G)).1
@@ -121,11 +121,11 @@ public theorem isQuasicoherent_internalHomSheaf [IsLocallyNoetherian X] (F G : X
 /-- The sheaf-hom of two coherent modules on a locally Noetherian scheme is of finite
 presentation: it is coherent, and a coherent module is of finite presentation. -/
 public theorem isFinitePresentation_internalHomSheaf [IsLocallyNoetherian X] (F G : X.Modules)
-    [_root_.SheafOfModules.IsCoherent F] [_root_.SheafOfModules.IsCoherent G] :
+    [Root.SheafOfModules.IsCoherent F] [Root.SheafOfModules.IsCoherent G] :
     (internalHomSheaf F G).IsFinitePresentation :=
-  have : _root_.SheafOfModules.IsCoherent (internalHomSheaf F G) :=
+  have : Root.SheafOfModules.IsCoherent (internalHomSheaf F G) :=
     isCoherent_internalHomSheaf F G
-  _root_.isFinitePresentation_of_isCoherent (internalHomSheaf F G)
+  isFinitePresentation_of_isCoherent (internalHomSheaf F G)
 
 end Stacks.AlgebraicGeometry.InternalHomScheme
 

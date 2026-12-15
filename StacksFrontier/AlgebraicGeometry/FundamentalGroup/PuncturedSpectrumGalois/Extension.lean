@@ -57,9 +57,10 @@ splitting of the cover along `σ|_U`
 * [Stacks Project, Tag 0EYJ](https://stacks.math.columbia.edu/tag/0EYJ)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits IsLocalRing
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.IsLocalRing
 open Stacks.FundamentalGroup Stacks.FundamentalGroup.ExtendedEtaleFold Stacks.RelativeSpec
 open Stacks.Algebraization (IsInfinitesimalSectionsComplete
   CompletionFullyFaithfulOnFiniteLocallyFree)
@@ -67,15 +68,16 @@ open Stacks.Algebraization (IsInfinitesimalSectionsComplete
 universe v u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- The canonical map `Spec Γ(Spec A, ⊤) ⟶ Spec A` sends the closed point to the closed point. -/
 private theorem IsAffineOpen.fromSpec_top_closedPoint {A : Type u} [CommRing A] [IsLocalRing A]
-    (hU : IsAffineOpen (⊤ : (Spec (.of A)).Opens)) [IsLocalRing Γ(Spec (.of A), ⊤)] :
-    hU.fromSpec (closedPoint Γ(Spec (.of A), ⊤)) = closedPoint A := by
+    (hU : AlgebraicGeometry.IsAffineOpen (⊤ : (AlgebraicGeometry.Spec (.of A)).Opens)) [IsLocalRing Γ(AlgebraicGeometry.Spec (.of A), ⊤)] :
+    hU.fromSpec (closedPoint Γ(AlgebraicGeometry.Spec (.of A), ⊤)) = closedPoint A := by
   obtain ⟨t, ht⟩ : closedPoint A ∈ Set.range hU.fromSpec := by
     rw [hU.range_fromSpec]
     trivial
-  have hsp : closedPoint A ⤳ hU.fromSpec (closedPoint Γ(Spec (.of A), ⊤)) := by
+  have hsp : closedPoint A ⤳ hU.fromSpec (closedPoint Γ(AlgebraicGeometry.Spec (.of A), ⊤)) := by
     rw [← ht]
     exact (IsLocalRing.specializes_closedPoint t).map hU.fromSpec.continuous
   exact PrimeSpectrum.ext
@@ -84,45 +86,45 @@ private theorem IsAffineOpen.fromSpec_top_closedPoint {A : Type u} [CommRing A] 
 
 /-- Depth at least two of the local rings of a finite `E ⟶ X` off an open `U` is preserved by flat
 base change. -/
-private theorem two_le_depth_stalk_pullback_of_finite_of_flat {E X T : Scheme.{u}}
-    [IsLocallyNoetherian T] (g : E ⟶ X) [IsFinite g] (U : X.Opens)
+private theorem two_le_depth_stalk_pullback_of_finite_of_flat {E X T : AlgebraicGeometry.Scheme.{u}}
+    [AlgebraicGeometry.IsLocallyNoetherian T] (g : E ⟶ X) [AlgebraicGeometry.IsFinite g] (U : X.Opens)
     (hg : ∀ y : E, g y ∉ U →
       (2 : ℕ∞) ≤ Module.depth (E.presheaf.stalk y) (maximalIdeal (E.presheaf.stalk y))
         (E.presheaf.stalk y))
-    (φ : T ⟶ X) [Flat φ] (e : (pullback g φ : Scheme.{u}))
+    (φ : T ⟶ X) [AlgebraicGeometry.Flat φ] (e : (Limits.pullback g φ : AlgebraicGeometry.Scheme.{u}))
     (he : pullback.snd g φ e ∉ φ ⁻¹ᵁ U) :
-    (2 : ℕ∞) ≤ Module.depth ((pullback g φ).presheaf.stalk e)
-      (maximalIdeal ((pullback g φ).presheaf.stalk e)) ((pullback g φ).presheaf.stalk e) := by
+    (2 : ℕ∞) ≤ Module.depth ((Limits.pullback g φ).presheaf.stalk e)
+      (maximalIdeal ((Limits.pullback g φ).presheaf.stalk e)) ((Limits.pullback g φ).presheaf.stalk e) := by
   have hP := IsPullback.of_hasPullback g φ
-  have : IsFinite (pullback.snd g φ) := MorphismProperty.of_isPullback hP inferInstance
-  have : Flat (pullback.fst g φ) := MorphismProperty.of_isPullback hP.flip inferInstance
-  have : IsLocallyNoetherian (pullback g φ) :=
-    LocallyOfFiniteType.isLocallyNoetherian (pullback.snd g φ)
+  have : AlgebraicGeometry.IsFinite (pullback.snd g φ) := MorphismProperty.of_isPullback hP inferInstance
+  have : AlgebraicGeometry.Flat (pullback.fst g φ) := MorphismProperty.of_isPullback hP.flip inferInstance
+  have : AlgebraicGeometry.IsLocallyNoetherian (Limits.pullback g φ) :=
+    AlgebraicGeometry.LocallyOfFiniteType.isLocallyNoetherian (pullback.snd g φ)
   refine (hg _ fun h => he ?_).trans (depth_stalk_le_depth_stalk_of_flat (pullback.fst g φ) e)
   change φ (pullback.snd g φ e) ∈ U
-  rwa [← Scheme.Hom.comp_apply, ← pullback.condition, Scheme.Hom.comp_apply]
+  rwa [← AlgebraicGeometry.Scheme.Hom.comp_apply, ← pullback.condition, AlgebraicGeometry.Scheme.Hom.comp_apply]
 
 /-- Commuting squares of schemes commute pointwise. -/
-private theorem apply_eq_of_comp_eq {X Y Z W : Scheme.{u}} {a : X ⟶ Y} {b : Y ⟶ Z} {c : X ⟶ W}
+private theorem apply_eq_of_comp_eq {X Y Z W : AlgebraicGeometry.Scheme.{u}} {a : X ⟶ Y} {b : Y ⟶ Z} {c : X ⟶ W}
     {d : W ⟶ Z} (h : a ≫ b = c ≫ d) (x : X) : b (a x) = d (c x) := by
-  simpa only [Scheme.Hom.comp_apply] using congrArg (fun h => h x) h
+  simpa only [AlgebraicGeometry.Scheme.Hom.comp_apply] using congrArg (fun h => h x) h
 
 /-- A section `σ` of `f` satisfies `f (σ s) = s` pointwise. -/
-private theorem apply_section_apply {S X : Scheme.{u}} {f : X ⟶ S} {σ : S ⟶ X}
+private theorem apply_section_apply {S X : AlgebraicGeometry.Scheme.{u}} {f : X ⟶ S} {σ : S ⟶ X}
     (hσ : σ ≫ f = 𝟙 S) (s : S) : f (σ s) = s := by
-  rw [← Scheme.Hom.comp_apply, hσ]
+  rw [← AlgebraicGeometry.Scheme.Hom.comp_apply, hσ]
   rfl
 
 /-- A finite étale cover that is a split covering is the base change of a finite étale cover along
 any morphism to its base. -/
-private theorem exists_iso_finiteEtaleBaseChange_of_isSplitCover {S U : Scheme.{u}} (k : U ⟶ S)
+private theorem exists_iso_finiteEtaleBaseChange_of_isSplitCover {S U : AlgebraicGeometry.Scheme.{u}} (k : U ⟶ S)
     (H : FiniteEtaleOver U) (hH : Stacks.Etale.IsSplitCover H.hom) :
     ∃ F₀ : FiniteEtaleOver S, Nonempty (H ≅ (finiteEtaleBaseChange k).obj F₀) := by
   obtain ⟨ι, hι, eS, heS⟩ := hH
   have hP := (Stacks.Etale.isPullback_sigmaDesc_id (ι := ι) k).flip
   have hK : IsPullback (finiteEtaleBaseChangeProj k (splitCover S ι))
       ((finiteEtaleBaseChange k).obj (splitCover S ι)).hom
-      (Sigma.desc fun _ : ι => 𝟙 S) k := IsPullback.of_hasPullback _ k
+      (Limits.Sigma.desc fun _ : ι => 𝟙 S) k := IsPullback.of_hasPullback _ k
   exact ⟨splitCover S ι, ⟨MorphismProperty.Over.isoMk (eS ≪≫ (hK.isoIsPullback _ _ hP).symm) (by
     refine Eq.trans ?_ heS
     rw [Iso.trans_hom, Iso.symm_hom, Category.assoc]
@@ -131,7 +133,7 @@ private theorem exists_iso_finiteEtaleBaseChange_of_isSplitCover {S U : Scheme.{
 /-- Let `Y` be a finite étale cover of `f⁻¹(U)` that splits along a section `σU` over `U` of
 `f : X ⟶ S`. If `s₀ ≫ φ = α ≫ σ`, the base change of `Y` along `φ`, restricted along `s₀`, is the
 base change of a finite étale cover of `S'`. -/
-private theorem exists_iso_finiteEtaleBaseChange_of_isSplitCover_section {S X T S' : Scheme.{u}}
+private theorem exists_iso_finiteEtaleBaseChange_of_isSplitCover_section {S X T S' : AlgebraicGeometry.Scheme.{u}}
     (f : X ⟶ S) (σ : S ⟶ X) (hσ : σ ≫ f = 𝟙 S) (U : S.Opens)
     (Yobj : FiniteEtaleOver (f ⁻¹ᵁ U).toScheme) (σU : U.toScheme ⟶ (f ⁻¹ᵁ U).toScheme)
     (hσU : σU ≫ (f ⁻¹ᵁ U).ι = U.ι ≫ σ)
@@ -146,20 +148,20 @@ private theorem exists_iso_finiteEtaleBaseChange_of_isSplitCover_section {S X T 
   let W := (finiteEtaleBaseChange φV).obj Yobj
   let i := s₀ ∣_ (φ ⁻¹ᵁ XU)
   let k := (s₀ ⁻¹ᵁ φ ⁻¹ᵁ XU).ι
-  have hφV : φV ≫ XU.ι = (φ ⁻¹ᵁ XU).ι ≫ φ := morphismRestrict_ι φ XU
+  have hφV : φV ≫ XU.ι = (φ ⁻¹ᵁ XU).ι ≫ φ := AlgebraicGeometry.morphismRestrict_ι φ XU
   have hfφs : ∀ t, f (φ (s₀ t)) = α t := fun t => by
     rw [apply_eq_of_comp_eq hφs, apply_section_apply hσ]
   have hrange : Set.range (k ≫ α) ⊆ U.ι.opensRange := by
     rintro _ ⟨t', rfl⟩
-    rw [Scheme.Opens.opensRange_ι]
+    rw [AlgebraicGeometry.Scheme.Opens.opensRange_ι]
     have h1 : k t' ∈ s₀ ⁻¹ᵁ φ ⁻¹ᵁ XU := t'.property
     change f (φ (s₀ (k t'))) ∈ U at h1
     rwa [hfφs] at h1
-  let m := IsOpenImmersion.lift U.ι (k ≫ α) hrange
-  have hm : m ≫ U.ι = k ≫ α := IsOpenImmersion.lift_fac _ _ _
+  let m := AlgebraicGeometry.IsOpenImmersion.lift U.ι (k ≫ α) hrange
+  have hm : m ≫ U.ι = k ≫ α := AlgebraicGeometry.IsOpenImmersion.lift_fac _ _ _
   have hiφ : i ≫ φV = m ≫ σU := by
     rw [← cancel_mono XU.ι, Category.assoc, Category.assoc, hφV, hσU, ← Category.assoc i,
-      morphismRestrict_ι, Category.assoc, hφs, reassoc_of% hm]
+      AlgebraicGeometry.morphismRestrict_ι, Category.assoc, hφs, reassoc_of% hm]
   have hsqφ : IsPullback (finiteEtaleBaseChangeProj φV Yobj) W.hom Yobj.hom φV :=
     IsPullback.of_hasPullback Yobj.hom φV
   have hsqi : IsPullback (finiteEtaleBaseChangeProj i W) ((finiteEtaleBaseChange i).obj W).hom
@@ -175,39 +177,39 @@ exactly at the closed point, the base change along `φ` of the extension of [Sta
 cover of `X_U` that splits along `σ|_U` is étale. -/
 private theorem etale_pullback_snd_extendedEtale_of_powerSeries_chart
     (A : Type u) [CommRing A] [IsLocalRing A] [IsNoetherianRing A]
-    {X : Scheme.{u}} (f : X ⟶ Spec (.of A)) (σ : Spec (.of A) ⟶ X) (hσ : σ ≫ f = 𝟙 _)
+    {X : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ AlgebraicGeometry.Spec (.of A)) (σ : AlgebraicGeometry.Spec (.of A) ⟶ X) (hσ : σ ≫ f = 𝟙 _)
     (Yobj : FiniteEtaleOver (f ⁻¹ᵁ Stacks.puncturedSpectrum A).toScheme)
-    [IsFinite Yobj.hom] [Etale Yobj.hom]
+    [AlgebraicGeometry.IsFinite Yobj.hom] [AlgebraicGeometry.Etale Yobj.hom]
     (σU : (Stacks.puncturedSpectrum A).toScheme ⟶ (f ⁻¹ᵁ Stacks.puncturedSpectrum A).toScheme)
     (hσU : σU ≫ (f ⁻¹ᵁ Stacks.puncturedSpectrum A).ι = (Stacks.puncturedSpectrum A).ι ≫ σ)
     (htriv : Stacks.Etale.IsSplitCover (pullback.snd Yobj.hom σU))
-    [IsLocallyNoetherian X]
+    [AlgebraicGeometry.IsLocallyNoetherian X]
     (hd : ∀ x : X, x ∉ ((f ⁻¹ᵁ Stacks.puncturedSpectrum A).ι.opensRange : Set X) →
       (2 : ℕ∞) ≤ Module.depth (X.presheaf.stalk x) (maximalIdeal (X.presheaf.stalk x))
         (X.presheaf.stalk x))
     (A' : CommRingCat.{u}) [IsLocalRing A'] [IsNoetherianRing A']
     (hdepthA' : (2 : ℕ∞) ≤ Module.depth A' (maximalIdeal A') A')
-    (α : Spec (.of A') ⟶ Spec (.of A)) (hα : ∀ t, α t = closedPoint A ↔ t = closedPoint A')
-    (d : ℕ) (φ : Spec (.of (MvPowerSeries (Fin d) A')) ⟶ X) [Flat φ]
-    (hφs : Spec.map (CommRingCat.ofHom
+    (α : AlgebraicGeometry.Spec (.of A') ⟶ AlgebraicGeometry.Spec (.of A)) (hα : ∀ t, α t = closedPoint A ↔ t = closedPoint A')
+    (d : ℕ) (φ : AlgebraicGeometry.Spec (.of (MvPowerSeries (Fin d) A')) ⟶ X) [AlgebraicGeometry.Flat φ]
+    (hφs : AlgebraicGeometry.Spec.map (CommRingCat.ofHom
       (MvPowerSeries.constantCoeff : MvPowerSeries (Fin d) A' →+* A')) ≫ φ = α ≫ σ) :
-    Etale (pullback.snd (gluedSpectrum (extendedEtaleSituation
+    AlgebraicGeometry.Etale (pullback.snd (gluedSpectrum (extendedEtaleSituation
       (f ⁻¹ᵁ Stacks.puncturedSpectrum A).ι Yobj.hom hd)).toBase φ) := by
   classical
   let XU := f ⁻¹ᵁ Stacks.puncturedSpectrum A
   let E := gluedSpectrum (extendedEtaleSituation XU.ι Yobj.hom hd)
   let g : E.scheme ⟶ X := E.toBase
-  have : IsFinite g := isFinite_relativeSpectrum_extendedEtaleSituation XU.ι Yobj.hom hd
+  have : AlgebraicGeometry.IsFinite g := isFinite_relativeSpectrum_extendedEtaleSituation XU.ι Yobj.hom hd
   let cW := extendedEtaleCoverMap XU.ι Yobj.hom hd
   have hE : IsPullback Yobj.hom cW XU.ι g := extendedEtaleCoverMap_isPullback XU.ι Yobj.hom hd
   -- the power series scheme `T`, its zero section and the inverse image `V` of `X_U`
-  let T : Scheme.{u} := Spec (.of (MvPowerSeries (Fin d) A'))
-  let s₀ : Spec (.of A') ⟶ T := Spec.map (CommRingCat.ofHom
+  let T : AlgebraicGeometry.Scheme.{u} := AlgebraicGeometry.Spec (.of (MvPowerSeries (Fin d) A'))
+  let s₀ : AlgebraicGeometry.Spec (.of A') ⟶ T := AlgebraicGeometry.Spec.map (CommRingCat.ofHom
     (MvPowerSeries.constantCoeff : MvPowerSeries (Fin d) A' →+* A'))
   let VT : T.Opens := φ ⁻¹ᵁ XU
   have hfφs : ∀ t, f (φ (s₀ t)) = α t := fun t => by
     rw [apply_eq_of_comp_eq hφs, apply_section_apply hσ]
-  have hV : (s₀ ⁻¹ᵁ VT : Set (Spec (.of A'))) = {closedPoint A'}ᶜ := by
+  have hV : (s₀ ⁻¹ᵁ VT : Set (AlgebraicGeometry.Spec (.of A'))) = {closedPoint A'}ᶜ := by
     refine Set.ext fun t => ⟨fun h h' => ?_, fun h => ?_⟩
     · have h1 : f (φ (s₀ t)) ∈ Stacks.puncturedSpectrum A := h
       rw [hfφs, (hα t).2 h'] at h1
@@ -218,17 +220,17 @@ private theorem etale_pullback_snd_extendedEtale_of_powerSeries_chart
   have hdepthT : ∀ q : T, q ∉ VT →
       (2 : ℕ∞) ≤ Module.depth (T.presheaf.stalk q) (maximalIdeal (T.presheaf.stalk q))
         (T.presheaf.stalk q) := fun q hq =>
-    (hd (φ q) (by rwa [Scheme.Opens.opensRange_ι])).trans (depth_stalk_le_depth_stalk_of_flat φ q)
+    (hd (φ q) (by rwa [AlgebraicGeometry.Scheme.Opens.opensRange_ι])).trans (depth_stalk_le_depth_stalk_of_flat φ q)
   -- the base change `E ×_X T`
   have hET : IsPullback (pullback.fst g φ) (pullback.snd g φ) g φ := IsPullback.of_hasPullback g φ
-  have : IsFinite (pullback.snd g φ) := MorphismProperty.of_isPullback hET inferInstance
+  have : AlgebraicGeometry.IsFinite (pullback.snd g φ) := MorphismProperty.of_isPullback hET inferInstance
   -- its restriction over `V` is the base change `W` of `Y`
   let φV := φ ∣_ XU
   let W := (finiteEtaleBaseChange φV).obj Yobj
-  have hφV : φV ≫ XU.ι = VT.ι ≫ φ := morphismRestrict_ι φ XU
+  have hφV : φV ≫ XU.ι = VT.ι ≫ φ := AlgebraicGeometry.morphismRestrict_ι φ XU
   have hbig : IsPullback (finiteEtaleBaseChangeProj φV Yobj ≫ cW) W.hom g (φV ≫ XU.ι) :=
     (IsPullback.of_hasPullback Yobj.hom φV).paste_horiz hE.flip
-  let c : W.left ⟶ pullback g φ := pullback.lift (finiteEtaleBaseChangeProj φV Yobj ≫ cW)
+  let c : W.left ⟶ Limits.pullback g φ := pullback.lift (finiteEtaleBaseChangeProj φV Yobj ≫ cW)
     (W.hom ≫ VT.ι) (by rw [hbig.w, hφV, Category.assoc])
   have hc' : IsPullback c W.hom (pullback.snd g φ) VT.ι := by
     refine IsPullback.of_right ?_ (pullback.lift_snd _ _ _) hET
@@ -238,7 +240,7 @@ private theorem etale_pullback_snd_extendedEtale_of_powerSeries_chart
     (Stacks.puncturedSpectrum A) Yobj σU hσU htriv φ s₀ α hφs
   exact etale_of_isPullback_of_zeroSection_iso A' d hdepthA' VT hV hdepthT (pullback.snd g φ)
     (two_le_depth_stalk_pullback_of_finite_of_flat g XU (fun y hy =>
-      extendedEtale_depth_ge_two XU.ι Yobj.hom hd y (by rwa [Scheme.Opens.opensRange_ι])) φ)
+      extendedEtale_depth_ge_two XU.ι Yobj.hom hd y (by rwa [AlgebraicGeometry.Scheme.Opens.opensRange_ι])) φ)
     W c hc'.flip F₀ e₀
 
 /-- **The extension of a cover of `X_U` is étale above `σ(𝔪)`.** Let `(A, 𝔪)` be a Noetherian
@@ -257,13 +259,13 @@ the flat `φ` to the points of `E` above `φ(𝔪_T) = σ(𝔪)`. -/
 theorem etaleAt_extendedEtale_of_isSplitCover
     (A : Type u) [CommRing A] [IsLocalRing A] [IsNoetherianRing A]
     (hdepthA : (2 : ℕ∞) ≤ Module.depth A (maximalIdeal A) A)
-    {X : Scheme.{u}} (f : X ⟶ Spec (.of A)) [Smooth f] (σ : Spec (.of A) ⟶ X) (hσ : σ ≫ f = 𝟙 _)
+    {X : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ AlgebraicGeometry.Spec (.of A)) [AlgebraicGeometry.Smooth f] (σ : AlgebraicGeometry.Spec (.of A) ⟶ X) (hσ : σ ≫ f = 𝟙 _)
     (Yobj : FiniteEtaleOver (f ⁻¹ᵁ Stacks.puncturedSpectrum A).toScheme)
-    [IsFinite Yobj.hom] [Etale Yobj.hom]
+    [AlgebraicGeometry.IsFinite Yobj.hom] [AlgebraicGeometry.Etale Yobj.hom]
     (σU : (Stacks.puncturedSpectrum A).toScheme ⟶ (f ⁻¹ᵁ Stacks.puncturedSpectrum A).toScheme)
     (hσU : σU ≫ (f ⁻¹ᵁ Stacks.puncturedSpectrum A).ι = (Stacks.puncturedSpectrum A).ι ≫ σ)
     (htriv : Stacks.Etale.IsSplitCover (pullback.snd Yobj.hom σU))
-    [IsLocallyNoetherian X]
+    [AlgebraicGeometry.IsLocallyNoetherian X]
     (hd : ∀ x : X, x ∉ ((f ⁻¹ᵁ Stacks.puncturedSpectrum A).ι.opensRange : Set X) →
       (2 : ℕ∞) ≤ Module.depth (X.presheaf.stalk x) (maximalIdeal (X.presheaf.stalk x))
         (X.presheaf.stalk x))
@@ -277,8 +279,8 @@ theorem etaleAt_extendedEtale_of_isSplitCover
   let XU := f ⁻¹ᵁ Stacks.puncturedSpectrum A
   let E := gluedSpectrum (extendedEtaleSituation XU.ι Yobj.hom hd)
   let g : E.scheme ⟶ X := E.toBase
-  have : IsFinite g := isFinite_relativeSpectrum_extendedEtaleSituation XU.ι Yobj.hom hd
-  have : IsLocallyNoetherian E.scheme := LocallyOfFiniteType.isLocallyNoetherian g
+  have : AlgebraicGeometry.IsFinite g := isFinite_relativeSpectrum_extendedEtaleSituation XU.ι Yobj.hom hd
+  have : AlgebraicGeometry.IsLocallyNoetherian E.scheme := AlgebraicGeometry.LocallyOfFiniteType.isLocallyNoetherian g
   -- the chart along `σ`
   obtain ⟨U₀, hU₀, hsU₀, d, φ, hφflat, -, hφs⟩ :=
     exists_flat_powerSeries_chart_of_section f σ hσ (closedPoint A)
@@ -286,8 +288,8 @@ theorem etaleAt_extendedEtale_of_isSplitCover
     (IsLocalRing.specializes_closedPoint t).mem_open U₀.isOpen hsU₀
   subst hU₀top
   -- the ring `A' = Γ(Spec A, ⊤)` of the chart
-  let A' := Γ(Spec (.of A), ⊤)
-  let eΓ : A' ≃+* A := (Scheme.ΓSpecIso (.of A)).commRingCatIsoToRingEquiv
+  let A' := Γ(AlgebraicGeometry.Spec (.of A), ⊤)
+  let eΓ : A' ≃+* A := (AlgebraicGeometry.Scheme.ΓSpecIso (.of A)).commRingCatIsoToRingEquiv
   have : Nontrivial A' := eΓ.toEquiv.nontrivial
   have : IsLocalRing A' := IsLocalRing.of_surjective' eΓ.symm.toRingHom eΓ.symm.surjective
   have : IsNoetherianRing A' := isNoetherianRing_of_ringEquiv A eΓ.symm
@@ -295,8 +297,8 @@ theorem etaleAt_extendedEtale_of_isSplitCover
     rwa [Module.depth_self_eq_of_ringEquiv eΓ]
   let α := hU₀.fromSpec
   have hαc : α (closedPoint A') = closedPoint A := IsAffineOpen.fromSpec_top_closedPoint hU₀
-  let T : Scheme.{u} := Spec (.of (MvPowerSeries (Fin d) A'))
-  let s₀ : Spec (.of A') ⟶ T := Spec.map (CommRingCat.ofHom
+  let T : AlgebraicGeometry.Scheme.{u} := AlgebraicGeometry.Spec (.of (MvPowerSeries (Fin d) A'))
+  let s₀ : AlgebraicGeometry.Spec (.of A') ⟶ T := AlgebraicGeometry.Spec.map (CommRingCat.ofHom
     (MvPowerSeries.constantCoeff : MvPowerSeries (Fin d) A' →+* A'))
   have hφs' := apply_eq_of_comp_eq hφs
   have hetT := etale_pullback_snd_extendedEtale_of_powerSeries_chart A f σ hσ Yobj σU hσU htriv
@@ -304,24 +306,24 @@ theorem etaleAt_extendedEtale_of_isSplitCover
     (fun t => ⟨fun ht => α.isOpenEmbedding.injective (ht.trans hαc.symm), fun ht => ht ▸ hαc⟩)
     d φ hφs
   -- étaleness descends along the flat `φ`
-  let pA' : Spec (.of A') := closedPoint (CommRingCat.of A')
+  let pA' : AlgebraicGeometry.Spec (.of A') := closedPoint (CommRingCat.of A')
   have hφpT : φ (s₀ pA') = σ (closedPoint A) := (hφs' pA').trans (congrArg σ hαc)
-  have : LocallyOfFinitePresentation g := inferInstance
-  obtain ⟨e', he'1, -⟩ := Scheme.Pullback.exists_preimage_pullback e (s₀ pA')
+  have : AlgebraicGeometry.LocallyOfFinitePresentation g := inferInstance
+  obtain ⟨e', he'1, -⟩ := AlgebraicGeometry.Scheme.Pullback.exists_preimage_pullback e (s₀ pA')
     (he.trans hφpT.symm)
   exact (congrArg (fun x => EtaleAt g x) he'1).mp
     ((etaleAt_iff_of_isPullback (IsPullback.of_hasPullback g φ) (Or.inr hφflat) e').2
       ((etale_iff_forall_etaleAt _).1 hetT e'))
 
 /-- A Galois cover `Y ⟶ S` splits after base change along `t ≫ Y ⟶ S`, for any `t : W ⟶ Y`. -/
-private theorem Abhyankar.isSplitCover_pullback_snd_comp_hom {S W : Scheme.{u}} {G : Type v}
+private theorem Abhyankar.isSplitCover_pullback_snd_comp_hom {S W : AlgebraicGeometry.Scheme.{u}} {G : Type v}
     [Group G] [Finite G] (Y : FiniteEtaleGaloisCover S G) (t : W ⟶ Y.obj.left) :
     Stacks.Etale.IsSplitCover (pullback.snd Y.obj.hom (t ≫ Y.obj.hom)) := by
   let aY := ((MorphismProperty.Over.forget _ ⊤ _).mapAut Y.obj).comp Y.action
   have := Abhyankar.isIso_sigmaDesc_translateSection Y.obj.hom aY t
   obtain ⟨n, ⟨eG⟩⟩ := Finite.exists_equiv_fin G
   let eι : ULift.{u} (Fin n) ≃ G := Equiv.ulift.trans eG.symm
-  let E1 : (∐ fun _ : G ↦ W) ≅ pullback (t ≫ Y.obj.hom) Y.obj.hom :=
+  let E1 : (∐ fun _ : G ↦ W) ≅ Limits.pullback (t ≫ Y.obj.hom) Y.obj.hom :=
     asIso (Limits.Sigma.desc (Abhyankar.translateSection Y.obj.hom aY t))
   let E2 : (∐ fun _ : ULift.{u} (Fin n) ↦ W) ≅ ∐ fun _ : G ↦ W :=
     Sigma.whiskerEquiv eι (fun _ ↦ Iso.refl W)
@@ -343,17 +345,17 @@ whose local ring has depth at most one lies over the punctured spectrum. -/
 private theorem preimage_singleton_subset_puncturedSpectrum_of_depth_le_one
     (A : Type u) [CommRing A] [IsLocalRing A]
     (hdepthA : (2 : ℕ∞) ≤ Module.depth A (maximalIdeal A) A)
-    {X : Scheme.{u}} (f : X ⟶ Spec (.of A)) (s : Spec (.of A))
-    (hs : Module.depth ((Spec (.of A)).presheaf.stalk s)
-      (maximalIdeal ((Spec (.of A)).presheaf.stalk s)) ((Spec (.of A)).presheaf.stalk s) ≤ 1) :
+    {X : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ AlgebraicGeometry.Spec (.of A)) (s : AlgebraicGeometry.Spec (.of A))
+    (hs : Module.depth ((AlgebraicGeometry.Spec (.of A)).presheaf.stalk s)
+      (maximalIdeal ((AlgebraicGeometry.Spec (.of A)).presheaf.stalk s)) ((AlgebraicGeometry.Spec (.of A)).presheaf.stalk s) ≤ 1) :
     f.base ⁻¹' {s} ⊆ (f ⁻¹ᵁ Stacks.puncturedSpectrum A : Set X) := by
   intro x hx
   by_cases hsc : s = closedPoint A
   · exfalso
-    have hloc : IsLocalRing ((Spec (.of A)).presheaf.stalk s) := inferInstance
-    have eA : (Spec (.of A)).presheaf.stalk s ≃+* A := by
+    have hloc : IsLocalRing ((AlgebraicGeometry.Spec (.of A)).presheaf.stalk s) := inferInstance
+    have eA : (AlgebraicGeometry.Spec (.of A)).presheaf.stalk s ≃+* A := by
       subst hsc
-      exact (stalkClosedPointIso (.of A)).commRingCatIsoToRingEquiv
+      exact (AlgebraicGeometry.stalkClosedPointIso (.of A)).commRingCatIsoToRingEquiv
     rw [@Module.depth_self_eq_of_ringEquiv _ _ _ _ hloc _ eA] at hs
     exact absurd (hdepthA.trans hs) (by norm_num)
   · change f x ∈ Stacks.puncturedSpectrum A
@@ -364,11 +366,11 @@ private theorem preimage_singleton_subset_puncturedSpectrum_of_depth_le_one
 is a specialization of a point over the punctured spectrum. -/
 private theorem exists_specializes_mem_preimage_puncturedSpectrum
     (A : Type u) [CommRing A] [IsLocalRing A] [IsDomain A] (hdim : 2 ≤ ringKrullDim A)
-    {X : Scheme.{u}} (f : X ⟶ Spec (.of A)) [Flat f] (x : X) :
+    {X : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ AlgebraicGeometry.Spec (.of A)) [AlgebraicGeometry.Flat f] (x : X) :
     ∃ x' : X, x' ⤳ x ∧ x' ∈ f ⁻¹ᵁ Stacks.puncturedSpectrum A := by
-  let η : Spec (.of A) := ⟨⊥, Ideal.isPrime_bot⟩
+  let η : AlgebraicGeometry.Spec (.of A) := ⟨⊥, Ideal.isPrime_bot⟩
   have hηx : η ⤳ f x := (PrimeSpectrum.le_iff_specializes _ _).1 bot_le
-  obtain ⟨x', hx'x, hx'η⟩ := Flat.generalizingMap f hηx
+  obtain ⟨x', hx'x, hx'η⟩ := AlgebraicGeometry.Flat.generalizingMap f hηx
   refine ⟨x', hx'x, ?_⟩
   change f x' ∈ Stacks.puncturedSpectrum A
   rw [hx'η]
@@ -383,13 +385,13 @@ an open of `X` containing `X_U` and `σ(𝔪)`. -/
 private theorem exists_opens_etaleAt_extendedEtale
     (A : Type u) [CommRing A] [IsLocalRing A] [IsNoetherianRing A]
     (hdepthA : (2 : ℕ∞) ≤ Module.depth A (maximalIdeal A) A)
-    {X : Scheme.{u}} (f : X ⟶ Spec (.of A)) [Smooth f] (σ : Spec (.of A) ⟶ X) (hσ : σ ≫ f = 𝟙 _)
+    {X : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ AlgebraicGeometry.Spec (.of A)) [AlgebraicGeometry.Smooth f] (σ : AlgebraicGeometry.Spec (.of A) ⟶ X) (hσ : σ ≫ f = 𝟙 _)
     (Yobj : FiniteEtaleOver (f ⁻¹ᵁ Stacks.puncturedSpectrum A).toScheme)
-    [IsFinite Yobj.hom] [Etale Yobj.hom]
+    [AlgebraicGeometry.IsFinite Yobj.hom] [AlgebraicGeometry.Etale Yobj.hom]
     (σU : (Stacks.puncturedSpectrum A).toScheme ⟶ (f ⁻¹ᵁ Stacks.puncturedSpectrum A).toScheme)
     (hσU : σU ≫ (f ⁻¹ᵁ Stacks.puncturedSpectrum A).ι = (Stacks.puncturedSpectrum A).ι ≫ σ)
     (htriv : Stacks.Etale.IsSplitCover (pullback.snd Yobj.hom σU))
-    [IsLocallyNoetherian X]
+    [AlgebraicGeometry.IsLocallyNoetherian X]
     (hd : ∀ x : X, x ∉ ((f ⁻¹ᵁ Stacks.puncturedSpectrum A).ι.opensRange : Set X) →
       (2 : ℕ∞) ≤ Module.depth (X.presheaf.stalk x) (maximalIdeal (X.presheaf.stalk x))
         (X.presheaf.stalk x)) :
@@ -400,16 +402,16 @@ private theorem exists_opens_etaleAt_extendedEtale
   let XU := f ⁻¹ᵁ Stacks.puncturedSpectrum A
   let E := gluedSpectrum (extendedEtaleSituation XU.ι Yobj.hom hd)
   let g : E.scheme ⟶ X := E.toBase
-  have : IsFinite g := isFinite_relativeSpectrum_extendedEtaleSituation XU.ι Yobj.hom hd
-  have : LocallyOfFinitePresentation g := inferInstance
+  have : AlgebraicGeometry.IsFinite g := isFinite_relativeSpectrum_extendedEtaleSituation XU.ι Yobj.hom hd
+  have : AlgebraicGeometry.LocallyOfFinitePresentation g := inferInstance
   let cW := extendedEtaleCoverMap XU.ι Yobj.hom hd
   have hE : IsPullback Yobj.hom cW XU.ι g := extendedEtaleCoverMap_isPullback XU.ι Yobj.hom hd
-  have : IsOpenImmersion cW := MorphismProperty.of_isPullback hE inferInstance
+  have : AlgebraicGeometry.IsOpenImmersion cW := MorphismProperty.of_isPullback hE inferInstance
   let Bad : Set X := g.base '' {e | ¬ EtaleAt g e}
   have hBad : IsClosed Bad := g.isClosedMap _ (isOpen_setOf_etaleAt g).isClosed_compl
   refine ⟨⟨Badᶜ, hBad.isOpen_compl⟩, ?_, ?_, fun e he => by_contra fun h => he ⟨e, h, rfl⟩⟩
   · rintro x hx ⟨e, he, rfl⟩
-    obtain ⟨w, -, rfl⟩ := Scheme.exists_preimage_of_isPullback hE (⟨g e, hx⟩ : XU.toScheme) e rfl
+    obtain ⟨w, -, rfl⟩ := AlgebraicGeometry.Scheme.exists_preimage_of_isPullback hE (⟨g e, hx⟩ : XU.toScheme) e rfl
     refine he (etaleAt_of_etaleAt_isOpenImmersion_comp cW g w ?_)
     rw [← hE.w]
     exact (etale_iff_forall_etaleAt _).1 inferInstance w
@@ -418,16 +420,16 @@ private theorem exists_opens_etaleAt_extendedEtale
 
 /-- Let `F` and `Y` be the restrictions of `g : E ⟶ X` to opens `V ⊇ U`. If `F` is the base change
 of `Y₁` to `V`, then `Y` is the base change of `Y₁` to `U`. -/
-private theorem nonempty_iso_finiteEtaleBaseChange_of_isPullback {X E : Scheme.{u}} {U V : X.Opens}
+private theorem nonempty_iso_finiteEtaleBaseChange_of_isPullback {X E : AlgebraicGeometry.Scheme.{u}} {U V : X.Opens}
     (hle : U ≤ V) (g : E ⟶ X) (Y : FiniteEtaleOver U.toScheme) (cY : Y.left ⟶ E)
     (hY : IsPullback Y.hom cY U.ι g) (F : FiniteEtaleOver V.toScheme) (cF : F.left ⟶ E)
     (hF : IsPullback F.hom cF V.ι g) (Y₁ : FiniteEtaleOver X)
     (β : (finiteEtaleBaseChange V.ι).obj Y₁ ≅ F) :
     Nonempty ((finiteEtaleBaseChange U.ι).obj Y₁ ≅ Y) := by
-  let c := hF.lift (Y.hom ≫ X.homOfLE hle) cY (by rw [Category.assoc, Scheme.homOfLE_ι, hY.w])
+  let c := hF.lift (Y.hom ≫ X.homOfLE hle) cY (by rw [Category.assoc, AlgebraicGeometry.Scheme.homOfLE_ι, hY.w])
   have hsq1 : IsPullback c Y.hom F.hom (X.homOfLE hle) := by
     refine IsPullback.of_right ?_ (hF.lift_fst _ _ _) hF.flip
-    rw [hF.lift_snd, Scheme.homOfLE_ι]
+    rw [hF.lift_snd, AlgebraicGeometry.Scheme.homOfLE_ι]
     exact hY.flip
   have hK2 : IsPullback (finiteEtaleBaseChangeProj V.ι Y₁)
       ((finiteEtaleBaseChange V.ι).obj Y₁).hom Y₁.hom V.ι := IsPullback.of_hasPullback _ _
@@ -448,7 +450,7 @@ private theorem nonempty_iso_finiteEtaleBaseChange_of_isPullback {X E : Scheme.{
   have hsq : IsPullback (c ≫ β.inv.left ≫ finiteEtaleBaseChangeProj V.ι Y₁) Y.hom
       Y₁.hom U.ι := by
     convert hsq1.paste_horiz hsq2 using 1
-    exact (Scheme.homOfLE_ι X hle).symm
+    exact (AlgebraicGeometry.Scheme.homOfLE_ι X hle).symm
   have hK1 : IsPullback (finiteEtaleBaseChangeProj U.ι Y₁)
       ((finiteEtaleBaseChange U.ι).obj Y₁).hom Y₁.hom U.ι := IsPullback.of_hasPullback _ _
   exact ⟨MorphismProperty.Over.isoMk (hK1.isoIsPullback _ _ hsq)
@@ -460,10 +462,10 @@ covering is the restriction of a finite étale cover of `X` ([Stacks, Tags 0EY6,
 private theorem exists_finiteEtaleOver_extending_puncturedSpectrum
     (A : Type u) [CommRing A] [IsLocalRing A] [IsNoetherianRing A]
     (hdepthA : (2 : ℕ∞) ≤ Module.depth A (maximalIdeal A) A)
-    {X : Scheme.{u}} (f : X ⟶ Spec (.of A)) [Smooth f] [GeometricallyConnected f]
-    (σ : Spec (.of A) ⟶ X) (hσ : σ ≫ f = 𝟙 _)
+    {X : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ AlgebraicGeometry.Spec (.of A)) [AlgebraicGeometry.Smooth f] [AlgebraicGeometry.GeometricallyConnected f]
+    (σ : AlgebraicGeometry.Spec (.of A) ⟶ X) (hσ : σ ≫ f = 𝟙 _)
     (Yobj : FiniteEtaleOver (f ⁻¹ᵁ Stacks.puncturedSpectrum A).toScheme)
-    [IsFinite Yobj.hom] [Etale Yobj.hom]
+    [AlgebraicGeometry.IsFinite Yobj.hom] [AlgebraicGeometry.Etale Yobj.hom]
     (σU : (Stacks.puncturedSpectrum A).toScheme ⟶ (f ⁻¹ᵁ Stacks.puncturedSpectrum A).toScheme)
     (hσU : σU ≫ (f ⁻¹ᵁ Stacks.puncturedSpectrum A).ι = (Stacks.puncturedSpectrum A).ι ≫ σ)
     (htriv : Stacks.Etale.IsSplitCover (pullback.snd Yobj.hom σU)) :
@@ -472,12 +474,12 @@ private theorem exists_finiteEtaleOver_extending_puncturedSpectrum
   classical
   let U := Stacks.puncturedSpectrum A
   let XU := f ⁻¹ᵁ U
-  have : IsLocallyNoetherian X := LocallyOfFiniteType.isLocallyNoetherian f
+  have : AlgebraicGeometry.IsLocallyNoetherian X := AlgebraicGeometry.LocallyOfFiniteType.isLocallyNoetherian f
   have hfibS := preimage_singleton_subset_puncturedSpectrum_of_depth_le_one A hdepthA f
   have hdX := two_le_depth_stalk_of_notMem_of_fibre_subset f XU hfibS
   have hd : ∀ x : X, x ∉ (XU.ι.opensRange : Set X) →
       (2 : ℕ∞) ≤ Module.depth (X.presheaf.stalk x) (maximalIdeal (X.presheaf.stalk x))
-        (X.presheaf.stalk x) := fun x hx => hdX x (by rwa [Scheme.Opens.opensRange_ι] at hx)
+        (X.presheaf.stalk x) := fun x hx => hdX x (by rwa [AlgebraicGeometry.Scheme.Opens.opensRange_ι] at hx)
   -- the open `Good` above which `E` is étale
   obtain ⟨Good, hle, hσGood, hgood⟩ :=
     exists_opens_etaleAt_extendedEtale A hdepthA f σ hσ Yobj σU hσU htriv hd
@@ -485,15 +487,15 @@ private theorem exists_finiteEtaleOver_extending_puncturedSpectrum
   -- the extension `E` of `Y`
   let E := gluedSpectrum (extendedEtaleSituation XU.ι Yobj.hom hd)
   let g : E.scheme ⟶ X := E.toBase
-  have hgfin : IsFinite g := isFinite_relativeSpectrum_extendedEtaleSituation XU.ι Yobj.hom hd
-  have : LocallyOfFinitePresentation g := inferInstance
+  have hgfin : AlgebraicGeometry.IsFinite g := isFinite_relativeSpectrum_extendedEtaleSituation XU.ι Yobj.hom hd
+  have : AlgebraicGeometry.LocallyOfFinitePresentation g := inferInstance
   -- the hypotheses of [Stacks, Tag 0EYB] for `Good`
-  have hfibG : ∀ s : Spec (.of A), Module.depth ((Spec (.of A)).presheaf.stalk s)
-      (maximalIdeal ((Spec (.of A)).presheaf.stalk s)) ((Spec (.of A)).presheaf.stalk s) ≤ 1 →
+  have hfibG : ∀ s : AlgebraicGeometry.Spec (.of A), Module.depth ((AlgebraicGeometry.Spec (.of A)).presheaf.stalk s)
+      (maximalIdeal ((AlgebraicGeometry.Spec (.of A)).presheaf.stalk s)) ((AlgebraicGeometry.Spec (.of A)).presheaf.stalk s) ≤ 1 →
         f.base ⁻¹' {s} ⊆ (Good : Set X) := fun s hs x hx => hXUGood x (hfibS s hs hx)
   have hirr : IsIrreducible (f.base ⁻¹' {closedPoint A}) :=
-    Abhyankar.isIrreducible_preimage_of_smooth f (closedPoint A : Spec (.of A))
-  have hdenseG : ∀ s : Spec (.of A),
+    Abhyankar.isIrreducible_preimage_of_smooth f (closedPoint A : AlgebraicGeometry.Spec (.of A))
+  have hdenseG : ∀ s : AlgebraicGeometry.Spec (.of A),
       f.base ⁻¹' {s} ⊆ closure ((Good : Set X) ∩ f.base ⁻¹' {s}) := by
     intro s
     by_cases hsc : s = closedPoint A
@@ -508,9 +510,9 @@ private theorem exists_finiteEtaleOver_extending_puncturedSpectrum
       exact hsc
   -- `E` over `Good`
   have hres : IsPullback (g ⁻¹ᵁ Good).ι (g ∣_ Good) g Good.ι :=
-    (isPullback_morphismRestrict g Good).flip
-  have : IsFinite (g ∣_ Good) := MorphismProperty.of_isPullback hres hgfin
-  have : Etale (g ∣_ Good) := (etale_iff_forall_etaleAt _).2 fun e' =>
+    (AlgebraicGeometry.isPullback_morphismRestrict g Good).flip
+  have : AlgebraicGeometry.IsFinite (g ∣_ Good) := MorphismProperty.of_isPullback hres hgfin
+  have : AlgebraicGeometry.Etale (g ∣_ Good) := (etale_iff_forall_etaleAt _).2 fun e' =>
     (etaleAt_iff_of_isPullback hres (Or.inr inferInstance) e').1 (hgood _ e'.property)
   let EGood : FiniteEtaleOver Good.toScheme :=
     MorphismProperty.Over.mk ⊤ (g ∣_ Good) ⟨inferInstance, inferInstance⟩
@@ -522,20 +524,20 @@ private theorem exists_finiteEtaleOver_extending_puncturedSpectrum
 
 /-- A finite étale cover of `X` is connected if its base change to an open `U` is, provided every
 point of `X` specializes from a point of `U`. -/
-private theorem connectedSpace_left_of_finiteEtaleBaseChange_iso {X : Scheme.{u}} (U : X.Opens)
+private theorem connectedSpace_left_of_finiteEtaleBaseChange_iso {X : AlgebraicGeometry.Scheme.{u}} (U : X.Opens)
     (hU : ∀ x : X, ∃ x' : X, x' ⤳ x ∧ x' ∈ U) (Y₁ : FiniteEtaleOver X)
     (Y : FiniteEtaleOver U.toScheme) [ConnectedSpace Y.left]
     (e : (finiteEtaleBaseChange U.ι).obj Y₁ ≅ Y) : ConnectedSpace Y₁.left := by
-  have : IsFinite Y₁.hom := Y₁.prop.1
-  have : Etale Y₁.hom := Y₁.prop.2
+  have : AlgebraicGeometry.IsFinite Y₁.hom := Y₁.prop.1
+  have : AlgebraicGeometry.Etale Y₁.hom := Y₁.prop.2
   have hK1 : IsPullback (finiteEtaleBaseChangeProj U.ι Y₁)
       ((finiteEtaleBaseChange U.ι).obj Y₁).hom Y₁.hom U.ι := IsPullback.of_hasPullback _ _
   let a := e.inv.left ≫ finiteEtaleBaseChangeProj U.ι Y₁
   have hdense : Dense (Set.range a) := by
     intro y
     obtain ⟨x', hx'y, hx'⟩ := hU (Y₁.hom y)
-    obtain ⟨y', hy'y, hy'x'⟩ := Flat.generalizingMap Y₁.hom hx'y
-    obtain ⟨p, hp, -⟩ := Scheme.exists_preimage_of_isPullback hK1 y' (⟨x', hx'⟩ : U.toScheme)
+    obtain ⟨y', hy'y, hy'x'⟩ := AlgebraicGeometry.Flat.generalizingMap Y₁.hom hx'y
+    obtain ⟨p, hp, -⟩ := AlgebraicGeometry.Scheme.exists_preimage_of_isPullback hK1 y' (⟨x', hx'⟩ : U.toScheme)
       hy'x'
     refine hy'y.mem_closed isClosed_closure (subset_closure ⟨e.hom.left p, ?_⟩)
     change (e.hom.left ≫ e.inv.left ≫ finiteEtaleBaseChangeProj U.ι Y₁) p = y'
@@ -566,8 +568,8 @@ The order of `G` is not used: the source needs it only for codimension-one point
 theorem Abhyankar.exists_finiteEtaleGaloisCover_extending_puncturedSpectrum
     (A : Type u) [CommRing A] [IsLocalRing A] [IsNoetherianRing A] [IsDomain A]
     [IsIntegrallyClosed A] (hdim : 2 ≤ ringKrullDim A)
-    {X : Scheme.{u}} (f : X ⟶ Spec (.of A)) [Smooth f] [GeometricallyConnected f]
-    (σ : Spec (.of A) ⟶ X) (hσ : σ ≫ f = 𝟙 _)
+    {X : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ AlgebraicGeometry.Spec (.of A)) [AlgebraicGeometry.Smooth f] [AlgebraicGeometry.GeometricallyConnected f]
+    (σ : AlgebraicGeometry.Spec (.of A) ⟶ X) (hσ : σ ≫ f = 𝟙 _)
     (G : Type v) [Group G] [Finite G] (_hG : IsUnit (Nat.card G : A))
     (Y : FiniteEtaleGaloisCover (f ⁻¹ᵁ Stacks.puncturedSpectrum A).toScheme G)
     (t : (Stacks.puncturedSpectrum A).toScheme ⟶ Y.obj.left)
@@ -580,21 +582,21 @@ theorem Abhyankar.exists_finiteEtaleGaloisCover_extending_puncturedSpectrum
   classical
   let U := Stacks.puncturedSpectrum A
   let XU := f ⁻¹ᵁ U
-  have : IsLocallyNoetherian X := LocallyOfFiniteType.isLocallyNoetherian f
-  have : IsFinite Y.obj.hom := Y.obj.prop.1
-  have : Etale Y.obj.hom := Y.obj.prop.2
+  have : AlgebraicGeometry.IsLocallyNoetherian X := AlgebraicGeometry.LocallyOfFiniteType.isLocallyNoetherian f
+  have : AlgebraicGeometry.IsFinite Y.obj.hom := Y.obj.prop.1
+  have : AlgebraicGeometry.Etale Y.obj.hom := Y.obj.prop.2
   -- depth
   have hdepthA : (2 : ℕ∞) ≤ Module.depth A (maximalIdeal A) A :=
     Stacks.NormalDepth.two_le_depth_of_isIntegrallyClosed A hdim
   -- the section `σ` over `U`
   have hσrange : Set.range (U.ι ≫ σ) ⊆ XU.ι.opensRange := by
     rintro _ ⟨u, rfl⟩
-    rw [Scheme.Opens.opensRange_ι]
+    rw [AlgebraicGeometry.Scheme.Opens.opensRange_ι]
     change f (σ (U.ι u)) ∈ U
     rw [apply_section_apply hσ]
     exact u.property
-  let σU := IsOpenImmersion.lift XU.ι (U.ι ≫ σ) hσrange
-  have hσU : σU ≫ XU.ι = U.ι ≫ σ := IsOpenImmersion.lift_fac _ _ _
+  let σU := AlgebraicGeometry.IsOpenImmersion.lift XU.ι (U.ι ≫ σ) hσrange
+  have hσU : σU ≫ XU.ι = U.ι ≫ σ := AlgebraicGeometry.IsOpenImmersion.lift_fac _ _ _
   -- `Y` splits along `σ|_U`, because the torsor `Y` has the section `t` there
   have htσ : t ≫ Y.obj.hom = σU := by rw [← cancel_mono XU.ι, Category.assoc, ht, hσU]
   have htriv := Abhyankar.isSplitCover_pullback_snd_comp_hom Y t
@@ -609,7 +611,7 @@ theorem Abhyankar.exists_finiteEtaleGaloisCover_extending_puncturedSpectrum
   have hfinite : ∀ V : X.Opens, IsCompact (V : Set X) → (irreducibleComponents V).Finite := by
     intro V hV
     have : CompactSpace V := isCompact_iff_compactSpace.mp hV
-    have : IsNoetherian V := { __ := isLocallyNoetherian_of_isOpenImmersion V.ι }
+    have : AlgebraicGeometry.IsNoetherian V := { __ := AlgebraicGeometry.isLocallyNoetherian_of_isOpenImmersion V.ι }
     exact TopologicalSpace.NoetherianSpace.finite_irreducibleComponents
   obtain ⟨hff⟩ := fullyFaithful_finiteEtaleBaseChange_of_finite_irreducibleComponents X XU
     hfinite hdenseXU fun x hx => isConnectedPuncturedStrictHenselization_of_two_le_depth _
@@ -622,3 +624,4 @@ theorem Abhyankar.exists_finiteEtaleGaloisCover_extending_puncturedSpectrum
 end AlgebraicGeometry
 
 end
+end Stacks

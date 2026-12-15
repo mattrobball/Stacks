@@ -142,15 +142,17 @@ private definition rather than a second public copy.
 * [Stacks Project, Tag 05LX](https://stacks.math.columbia.edu/tag/05LX)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u w w'
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 attribute [local instance] IsFiltered.isConnected
 
@@ -227,8 +229,8 @@ theorem isLocallyOfFinitePresentation_terminal_of_affineLimit_surjective
     (hsurj : ∀ (I : Type u) [Category.{u} I] [IsCofiltered I]
       (D : I ⥤ BigFppfOver B S hS) (c : Cone D),
       IsLimit ((BigFppfOver.toScheme B S hS).mapCone c) →
-      (∀ i, IsAffine ((BigFppfOver.toScheme B S hS).obj (D.obj i))) →
-      IsAffine ((BigFppfOver.toScheme B S hS).obj c.pt) →
+      (∀ i, AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj (D.obj i))) →
+      AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj c.pt) →
       ∀ x : X.obj (op c.pt), ∃ z : colimit (D.op ⋙ X),
         colimit.desc (D.op ⋙ X) (X.mapCocone c.op) z = x) :
     IsLocallyOfFinitePresentation B S hS (terminal.from X) := by
@@ -298,3 +300,4 @@ theorem isLocallyOfFinitePresentation_terminal_iff_limitPreserving
 end AlgebraicGeometry.Space
 
 end
+end Stacks

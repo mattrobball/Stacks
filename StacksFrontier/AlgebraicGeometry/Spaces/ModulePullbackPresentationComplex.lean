@@ -156,15 +156,17 @@ Nothing here raises a compiler limit or disables a linter.
 * [Stacks Project, Tag 03D7](https://stacks.math.columbia.edu/tag/03D7)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory Opposite
+open _root_.CategoryTheory Opposite
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {Z X Y : AlgebraicSpaces B S hS}
 
 /-- **The unit of the composite adjunction of Stacks 03LU, split into its three factors**: the
@@ -183,7 +185,7 @@ theorem moduleCompAdjunction_unit_app (g : Z ⟶ X) (i : X ⟶ Y)
       (fun A : modulePullback B S hS i ⋙ modulePullback B S hS g ⊣
           modulePushforward B S hS (g ≫ i) ↦ A.unit.app F)
       (moduleCompAdjunction_eq B S hS g i)).trans
-    (Adjunction.comp_ofNatIsoRight_unit_app (modulePullbackAdjunction B S hS i)
+    (CategoryTheory.Adjunction.comp_ofNatIsoRight_unit_app (modulePullbackAdjunction B S hS i)
       (modulePullbackAdjunction B S hS g) (modulePushforwardCompIso B S hS g i) F)
 
 /-- **The composition law for the units of the Stacks 03LU adjunction, at a single module.**
@@ -436,3 +438,4 @@ end Sequence
 end AlgebraicGeometry.Space
 
 end
+end Stacks

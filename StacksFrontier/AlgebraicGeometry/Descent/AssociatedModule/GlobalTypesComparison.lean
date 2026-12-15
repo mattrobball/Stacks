@@ -51,12 +51,12 @@ variable {Φ}
 
 omit [HasWeakSheafify J₁ AddCommGrpCat.{w}] [J₁.WEqualsLocallyBijective AddCommGrpCat.{w}] in
 /-- Freeness is invariant under isomorphism. -/
-theorem isFree_of_iso {F G : SheafOfModules.{w} R₁} (e : F ≅ G) (h : G.IsFree) : F.IsFree := by
+theorem isFree_of_iso {F G : SheafOfModules.{w} R₁} (e : F ≅ G) (h : (Stacks.SheafOfModules.IsFree G)) : (Stacks.SheafOfModules.IsFree F) := by
   obtain ⟨B, ι, ⟨hc⟩⟩ := h
   exact ⟨B, fun b ↦ ι b ≫ e.inv, ⟨hc.ofIsoColimit (Cocone.ext e.symm fun b ↦ by simp)⟩⟩
 
 /-- A free module is free. -/
-theorem isFree_free (I : Type w) : (SheafOfModules.free (R := R₁) I).IsFree :=
+theorem isFree_free (I : Type w) : (Stacks.SheafOfModules.IsFree (SheafOfModules.free (R := R₁) I)) :=
   ⟨I, SheafOfModules.ιFree, ⟨SheafOfModules.isColimitFreeCofan I⟩⟩
 
 /-- The free module on `ULift (Fin n)` is a coproduct of `n` copies of the structure sheaf,
@@ -94,7 +94,7 @@ include hff hfree u in
 functor itself.**  A module with the property `P` is free if and only if its image under the
 comparison is free. -/
 theorem isFree_iff {F : SheafOfModules.{w} R₁} (hF : P F) :
-    F.IsFree ↔ (Φ.obj F).IsFree := by
+    (Stacks.SheafOfModules.IsFree F) ↔ (Stacks.SheafOfModules.IsFree (Φ.obj F)) := by
   constructor
   · rintro ⟨B, ι, ⟨hc⟩⟩
     exact ⟨B, _, ⟨GlobalTypeComparison.isColimitCofanMap Φ u ι hc⟩⟩
@@ -133,32 +133,32 @@ universe u
 
 namespace BigFppfOver
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : Stacks.AlgebraicGeometry.BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
 
 /-- The associated-module functor of the indicated big site preserves all colimits, recorded
 at the retyping `AlgebraicGeometry.BigFppfOver.baseAssociatedModuleOfSheaf`. -/
-theorem preservesColimitsOfSize_baseAssociatedModuleOfSheaf.{w, w'} (τ : SiteKind) :
-    PreservesColimitsOfSize.{w, w'} (baseAssociatedModuleOfSheaf B S hS τ) :=
-  inferInstanceAs (PreservesColimitsOfSize.{w, w'} (baseAssociatedModule B S hS τ))
+theorem _root_.Stacks.AlgebraicGeometry.BigFppfOver.preservesColimitsOfSize_baseAssociatedModuleOfSheaf.{w, w'} (τ : Stacks.AlgebraicGeometry.SiteKind) :
+    PreservesColimitsOfSize.{w, w'} (Stacks.AlgebraicGeometry.BigFppfOver.baseAssociatedModuleOfSheaf B S hS τ) :=
+  inferInstanceAs (PreservesColimitsOfSize.{w, w'} (Stacks.AlgebraicGeometry.BigFppfOver.baseAssociatedModule B S hS τ))
 
 /-- The associated module of the structure sheaf of `S` is the structure sheaf of the
 indicated big site. -/
-def baseAssociatedModuleUnitIso (τ : SiteKind) :
-    (baseAssociatedModuleOfSheaf B S hS τ).obj (SheafOfModules.unit S.ringCatSheaf) ≅
-      SheafOfModules.unit (FibredSite.baseRingStructureSheaf B S hS τ) :=
-  @asIso _ _ _ _ (SheafOfModules.pullbackObjUnitToUnit.{u} (baseStructureMap B S hS τ))
-    (isIso_basePullbackObjUnitToUnit B S hS τ)
+def _root_.Stacks.AlgebraicGeometry.BigFppfOver.baseAssociatedModuleUnitIso (τ : Stacks.AlgebraicGeometry.SiteKind) :
+    (Stacks.AlgebraicGeometry.BigFppfOver.baseAssociatedModuleOfSheaf B S hS τ).obj (SheafOfModules.unit S.ringCatSheaf) ≅
+      SheafOfModules.unit (Stacks.AlgebraicGeometry.FibredSite.baseRingStructureSheaf B S hS τ) :=
+  @asIso _ _ _ _ (SheafOfModules.pullbackObjUnitToUnit.{u} (Stacks.AlgebraicGeometry.BigFppfOver.baseStructureMap B S hS τ))
+    (Stacks.AlgebraicGeometry.BigFppfOver.isIso_basePullbackObjUnitToUnit B S hS τ)
 
 /-- **Descent, Lemma 05VG for Modules on Sites, Definition 03DE (1), on the big site.**  A
 quasi-coherent `𝒪_S`-module is free if and only if `𝓕^a` is free as an `𝒪`-module on
 `(Sch/S)_τ`. -/
 @[stacks 05VG "free, big site (Sch/S)_τ at every τ, at the comparison functor of 03DX itself"]
-theorem isFree_iff_baseAssociatedModule (τ : SiteKind)
+theorem _root_.Stacks.AlgebraicGeometry.BigFppfOver.isFree_iff_baseAssociatedModule (τ : Stacks.AlgebraicGeometry.SiteKind)
     (F : (SheafOfModules.isQuasicoherent S.ringCatSheaf).FullSubcategory) :
-    F.obj.IsFree ↔ ((baseAssociatedModuleQcoh B S hS τ).obj F).IsFree :=
-  have := preservesColimitsOfSize_baseAssociatedModuleOfSheaf.{u, u} B S hS τ
-  Stacks.Sheaves.QcohTypeComparison.isFree_iff _ (baseAssociatedModuleUnitIso B S hS τ) _
-    (fullyFaithfulBaseAssociatedModuleQcoh B S hS τ)
+    (Stacks.SheafOfModules.IsFree F.obj) ↔ (Stacks.SheafOfModules.IsFree ((Stacks.AlgebraicGeometry.BigFppfOver.baseAssociatedModuleQcoh B S hS τ).obj F)) :=
+  have := Stacks.AlgebraicGeometry.BigFppfOver.preservesColimitsOfSize_baseAssociatedModuleOfSheaf.{u, u} B S hS τ
+  Stacks.Sheaves.QcohTypeComparison.isFree_iff _ (Stacks.AlgebraicGeometry.BigFppfOver.baseAssociatedModuleUnitIso B S hS τ) _
+    (Stacks.AlgebraicGeometry.BigFppfOver.fullyFaithfulBaseAssociatedModuleQcoh B S hS τ)
     (fun I ↦ Stacks.AlgebraicGeometry.AffineQcohEquivalence.isQuasicoherent_free I) F.property
 
 /-- **Descent, Lemma 05VG for Modules on Sites, Definition 03DE (2), on the big site.**  A
@@ -166,61 +166,61 @@ quasi-coherent `𝒪_S`-module is finite free if and only if `𝓕^a` is finite 
 `𝒪`-module on `(Sch/S)_τ`, and with the same rank. -/
 @[stacks 05VG "finite free, big site (Sch/S)_τ at every τ, at the comparison functor of 03DX \
 itself"]
-theorem isFiniteFree_iff_baseAssociatedModule (τ : SiteKind)
+theorem _root_.Stacks.AlgebraicGeometry.BigFppfOver.isFiniteFree_iff_baseAssociatedModule (τ : Stacks.AlgebraicGeometry.SiteKind)
     (F : (SheafOfModules.isQuasicoherent S.ringCatSheaf).FullSubcategory) :
-    SheafOfModules.IsFiniteFree S.ringCatSheaf F.obj ↔
-      SheafOfModules.IsFiniteFree (FibredSite.baseRingStructureSheaf B S hS τ)
-        ((baseAssociatedModuleQcoh B S hS τ).obj F) :=
-  have := preservesColimitsOfSize_baseAssociatedModuleOfSheaf.{u, u} B S hS τ
-  Stacks.Sheaves.QcohTypeComparison.isFiniteFree_iff _ (baseAssociatedModuleUnitIso B S hS τ) _
-    (fullyFaithfulBaseAssociatedModuleQcoh B S hS τ)
+    Stacks.SheafOfModules.IsFiniteFree S.ringCatSheaf F.obj ↔
+      Stacks.SheafOfModules.IsFiniteFree (Stacks.AlgebraicGeometry.FibredSite.baseRingStructureSheaf B S hS τ)
+        ((Stacks.AlgebraicGeometry.BigFppfOver.baseAssociatedModuleQcoh B S hS τ).obj F) :=
+  have := Stacks.AlgebraicGeometry.BigFppfOver.preservesColimitsOfSize_baseAssociatedModuleOfSheaf.{u, u} B S hS τ
+  Stacks.Sheaves.QcohTypeComparison.isFiniteFree_iff _ (Stacks.AlgebraicGeometry.BigFppfOver.baseAssociatedModuleUnitIso B S hS τ) _
+    (Stacks.AlgebraicGeometry.BigFppfOver.fullyFaithfulBaseAssociatedModuleQcoh B S hS τ)
     (fun I ↦ Stacks.AlgebraicGeometry.AffineQcohEquivalence.isQuasicoherent_free I) F.property
 
 end BigFppfOver
 
 namespace SmallEtale
 
-variable (B : BigEtaleSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : Stacks.AlgebraicGeometry.BigEtaleSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
 
 /-- The associated-module functor of the small étale site preserves all colimits, recorded at
 the retyping `AlgebraicGeometry.SmallEtale.associatedModuleOfSheaf`. -/
-theorem preservesColimitsOfSize_associatedModuleOfSheaf.{w, w'} :
-    PreservesColimitsOfSize.{w, w'} (associatedModuleOfSheaf B S hS) :=
-  inferInstanceAs (PreservesColimitsOfSize.{w, w'} (associatedModule B S hS))
+theorem _root_.Stacks.AlgebraicGeometry.SmallEtale.preservesColimitsOfSize_associatedModuleOfSheaf.{w, w'} :
+    PreservesColimitsOfSize.{w, w'} (Stacks.AlgebraicGeometry.SmallEtale.associatedModuleOfSheaf B S hS) :=
+  inferInstanceAs (PreservesColimitsOfSize.{w, w'} (Stacks.AlgebraicGeometry.SmallEtale.associatedModule B S hS))
 
 /-- The associated module of the structure sheaf of `S` is the structure sheaf of the small
 étale site. -/
-def associatedModuleUnitIso :
-    (AlgebraicGeometry.SmallEtale.associatedModuleOfSheaf B S hS).obj
+def _root_.Stacks.AlgebraicGeometry.SmallEtale.associatedModuleUnitIso :
+    (Stacks.AlgebraicGeometry.SmallEtale.associatedModuleOfSheaf B S hS).obj
         (SheafOfModules.unit S.ringCatSheaf) ≅
-      SheafOfModules.unit (AlgebraicGeometry.SmallEtale.structureSheaf B S hS) :=
-  @asIso _ _ _ _ (SheafOfModules.pullbackObjUnitToUnit.{u} (structureMap B S hS))
-    (isIso_pullbackObjUnitToUnit B S hS)
+      SheafOfModules.unit (Stacks.AlgebraicGeometry.SmallEtale.structureSheaf B S hS) :=
+  @asIso _ _ _ _ (SheafOfModules.pullbackObjUnitToUnit.{u} (Stacks.AlgebraicGeometry.SmallEtale.structureMap B S hS))
+    (Stacks.AlgebraicGeometry.SmallEtale.isIso_pullbackObjUnitToUnit B S hS)
 
 /-- **Descent, Lemma 05VG for Modules on Sites, Definition 03DE (1), on the small étale
 site.**  A quasi-coherent `𝒪_S`-module is free if and only if `𝓕^a` is free as an
 `𝒪`-module on `S_étale`. -/
 @[stacks 05VG "free, small site at τ = étale, at the comparison functor of 03DX itself"]
-theorem isFree_iff_associatedModule
+theorem _root_.Stacks.AlgebraicGeometry.SmallEtale.isFree_iff_associatedModule
     (F : (SheafOfModules.isQuasicoherent S.ringCatSheaf).FullSubcategory) :
-    F.obj.IsFree ↔ ((associatedModuleQcoh B S hS).obj F).IsFree :=
-  have := preservesColimitsOfSize_associatedModuleOfSheaf.{u, u} B S hS
-  Stacks.Sheaves.QcohTypeComparison.isFree_iff _ (associatedModuleUnitIso B S hS) _
-    (fullyFaithfulAssociatedModuleQcoh' B S hS)
+    (Stacks.SheafOfModules.IsFree F.obj) ↔ (Stacks.SheafOfModules.IsFree ((Stacks.AlgebraicGeometry.SmallEtale.associatedModuleQcoh B S hS).obj F)) :=
+  have := Stacks.AlgebraicGeometry.SmallEtale.preservesColimitsOfSize_associatedModuleOfSheaf.{u, u} B S hS
+  Stacks.Sheaves.QcohTypeComparison.isFree_iff _ (Stacks.AlgebraicGeometry.SmallEtale.associatedModuleUnitIso B S hS) _
+    (Stacks.AlgebraicGeometry.SmallEtale.fullyFaithfulAssociatedModuleQcoh' B S hS)
     (fun I ↦ Stacks.AlgebraicGeometry.AffineQcohEquivalence.isQuasicoherent_free I) F.property
 
 /-- **Descent, Lemma 05VG for Modules on Sites, Definition 03DE (2), on the small étale
 site.**  A quasi-coherent `𝒪_S`-module is finite free if and only if `𝓕^a` is finite free as
 an `𝒪`-module on `S_étale`, and with the same rank. -/
 @[stacks 05VG "finite free, small site at τ = étale, at the comparison functor of 03DX itself"]
-theorem isFiniteFree_iff_associatedModule
+theorem _root_.Stacks.AlgebraicGeometry.SmallEtale.isFiniteFree_iff_associatedModule
     (F : (SheafOfModules.isQuasicoherent S.ringCatSheaf).FullSubcategory) :
-    SheafOfModules.IsFiniteFree S.ringCatSheaf F.obj ↔
-      SheafOfModules.IsFiniteFree (structureSheaf B S hS)
-        ((associatedModuleQcoh B S hS).obj F) :=
-  have := preservesColimitsOfSize_associatedModuleOfSheaf.{u, u} B S hS
-  Stacks.Sheaves.QcohTypeComparison.isFiniteFree_iff _ (associatedModuleUnitIso B S hS) _
-    (fullyFaithfulAssociatedModuleQcoh' B S hS)
+    Stacks.SheafOfModules.IsFiniteFree S.ringCatSheaf F.obj ↔
+      Stacks.SheafOfModules.IsFiniteFree (Stacks.AlgebraicGeometry.SmallEtale.structureSheaf B S hS)
+        ((Stacks.AlgebraicGeometry.SmallEtale.associatedModuleQcoh B S hS).obj F) :=
+  have := Stacks.AlgebraicGeometry.SmallEtale.preservesColimitsOfSize_associatedModuleOfSheaf.{u, u} B S hS
+  Stacks.Sheaves.QcohTypeComparison.isFiniteFree_iff _ (Stacks.AlgebraicGeometry.SmallEtale.associatedModuleUnitIso B S hS) _
+    (Stacks.AlgebraicGeometry.SmallEtale.fullyFaithfulAssociatedModuleQcoh' B S hS)
     (fun I ↦ Stacks.AlgebraicGeometry.AffineQcohEquivalence.isQuasicoherent_free I) F.property
 
 end SmallEtale

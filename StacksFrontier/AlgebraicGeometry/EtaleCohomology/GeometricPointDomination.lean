@@ -32,9 +32,10 @@ isomorphism.
 * [Stacks Project, Tag 04FN](https://stacks.math.columbia.edu/tag/04FN)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits
+open _root_.AlgebraicGeometry _root_.CategoryTheory CategoryTheory.Limits
 
 universe u v w
 
@@ -100,3 +101,4 @@ public theorem etaleStalkPresheafFunctorIsoOfEqBase_naturality (B : BigEtaleSite
 end AlgebraicGeometry
 
 end
+end Stacks

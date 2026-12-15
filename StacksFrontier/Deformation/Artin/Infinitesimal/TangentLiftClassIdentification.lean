@@ -51,9 +51,10 @@ so it is not an instance.
 * [Stacks Project, Remark 0D1P](https://stacks.math.columbia.edu/tag/0D1P)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u v w u₁
 
@@ -61,7 +62,7 @@ namespace Deformation.Artin
 
 section Biproducts
 
-variable (A : Type u) [CommRing A] (B : BigFppfSite.{u})
+variable (A : Type u) [CommRing A] (B : AlgebraicGeometry.BigFppfSite.{u})
 
 /-- The site modules have binary biproducts: they are closed under binary products in `Mod_A`,
 which is preadditive. -/
@@ -74,9 +75,9 @@ theorem siteModule_hasBinaryBiproducts (hA : B.Contains (Spec (.of A))) :
 
 end Biproducts
 
-variable {A : Type u} [CommRing A] {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {A : Type u} [CommRing A] {B : AlgebraicGeometry.BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
   {toS : Spec (.of A) ⟶ S} {hA : B.Contains (Spec (.of A))}
-  {X : Type v} [Category.{w} X] {p : X ⥤ BigFppfOver B S hS} {x : X}
+  {X : Type v} [Category.{w} X] {p : X ⥤ AlgebraicGeometry.BigFppfOver B S hS} {x : X}
   {hx : p.obj x = algebraOver A B S hS toS hA}
   (T : TangentFunctorData A B S hS toS hA p x hx)
   (F : ModuleCat.{u} A ⥤ ModuleCat.{u₁} A) [F.Additive] [F.Linear A]
@@ -124,3 +125,4 @@ theorem tangentLinearEquivOfLiftClassEquiv_natural {M N : SiteModule A B} (f : M
 end Deformation.Artin
 
 end
+end Stacks

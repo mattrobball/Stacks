@@ -97,9 +97,9 @@ germs outside `T` equal to zero. -/
 @[stacks 0A6T "degree zero"]
 theorem mem_sectionsWithSupportIn_iff (T : Set (PrimeSpectrum R)) (m : M) :
     m ∈ Stacks.LocalCohomology.sectionsWithSupportIn R T M ↔
-      (tilde.toOpen M ⊤) m ∈ (supportedSectionsSubmodule T (tilde M)).obj (op ⊤) := by
+      (tilde.toOpen M ⊤) m ∈ (AlgebraicGeometry.Scheme.Modules.supportedSectionsSubmodule T (tilde M)).obj (op ⊤) := by
   rw [Stacks.LocalCohomology.mem_sectionsWithSupportIn_iff]
-  refine Iff.trans ?_ (mem_supportedSectionsSubmodule_iff T (tilde M) ⊤ _).symm
+  refine Iff.trans ?_ (AlgebraicGeometry.Scheme.Modules.mem_supportedSectionsSubmodule_iff T (tilde M) ⊤ _).symm
   constructor
   · intro h x _ hxT
     exact (germ_toOpen_eq_zero_iff M m x).mpr fun hx ↦ hxT (h hx)
@@ -116,7 +116,7 @@ theorem bijective_toOpen_top : Function.Bijective (tilde.toOpen M ⊤).hom :=
 @[stacks 0A6T "degree zero"]
 theorem image_sectionsWithSupportIn (T : Set (PrimeSpectrum R)) :
     (tilde.toOpen M ⊤).hom '' (Stacks.LocalCohomology.sectionsWithSupportIn R T M : Set M) =
-      ((supportedSectionsSubmodule T (tilde M)).obj (op ⊤) :
+      ((AlgebraicGeometry.Scheme.Modules.supportedSectionsSubmodule T (tilde M)).obj (op ⊤) :
         Set ((tilde M).val.obj (op ⊤))) := by
   ext s
   constructor
@@ -135,7 +135,7 @@ has all its germs outside `V(I)` equal to zero, for a finitely generated ideal `
 theorem mem_primaryComponent_iff (m : M) :
     m ∈ I.primaryComponent M ↔
       (tilde.toOpen M ⊤) m ∈
-        (supportedSectionsSubmodule (zeroLocus (I : Set R)) (tilde M)).obj (op ⊤) := by
+        (AlgebraicGeometry.Scheme.Modules.supportedSectionsSubmodule (zeroLocus (I : Set R)) (tilde M)).obj (op ⊤) := by
   rw [← Module.sectionsWithSupportIn_zeroLocus R hI M]
   exact mem_sectionsWithSupportIn_iff M _ m
 
@@ -146,7 +146,7 @@ with support in `Z`. -/
 @[stacks 0A6T "degree zero"]
 theorem image_primaryComponent :
     (tilde.toOpen M ⊤).hom '' (I.primaryComponent M : Set M) =
-      ((supportedSectionsSubmodule (zeroLocus (I : Set R)) (tilde M)).obj (op ⊤) :
+      ((AlgebraicGeometry.Scheme.Modules.supportedSectionsSubmodule (zeroLocus (I : Set R)) (tilde M)).obj (op ⊤) :
         Set ((tilde M).val.obj (op ⊤))) := by
   rw [← Module.sectionsWithSupportIn_zeroLocus R hI M]
   exact image_sectionsWithSupportIn M _
@@ -155,7 +155,7 @@ theorem image_primaryComponent :
 from the `I`-power-torsion submodule onto the global sections of `M̃` with support in `V(I)`. -/
 theorem bijOn_primaryComponent :
     Set.BijOn (tilde.toOpen M ⊤).hom (I.primaryComponent M : Set M)
-      ((supportedSectionsSubmodule (zeroLocus (I : Set R)) (tilde M)).obj (op ⊤) :
+      ((AlgebraicGeometry.Scheme.Modules.supportedSectionsSubmodule (zeroLocus (I : Set R)) (tilde M)).obj (op ⊤) :
         Set ((tilde M).val.obj (op ⊤))) :=
   ⟨Set.mapsTo_iff_image_subset.mpr (image_primaryComponent M hI).le,
     (bijective_toOpen_top M).1.injOn,

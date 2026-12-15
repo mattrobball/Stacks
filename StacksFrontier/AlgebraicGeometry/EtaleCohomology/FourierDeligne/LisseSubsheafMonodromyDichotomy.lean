@@ -134,43 +134,43 @@ integral normal scheme in a big étale site `B`, `F'` locally constant of finite
 suppose that at every geometric point the monodromy module of `F'` satisfies the dichotomy at
 `ℓ, N, c₀`: every `π₁`-stable submodule `W` with `ℓ^N W ≠ 0` contains `ℓ^{c₀}` times the
 module. If `ℓ^N • κ ≠ 0`, then `ℓ^{c₀} • 𝟙` on `F'|_U` factors through `κ|_U`. -/
-theorem exists_inverseImage_comp_eq_nsmul_of_monodromy (B : BigEtaleSite.{u}) {X : Scheme.{u}}
-    (hXB : B.Contains X) [IsIntegral X] [IsNormal X] {K F' : EtaleModules.{u, 0} Λ X}
+theorem exists_inverseImage_comp_eq_nsmul_of_monodromy (B : AlgebraicGeometry.BigEtaleSite.{u}) {X : Scheme.{u}}
+    (hXB : B.Contains X) [AlgebraicGeometry.IsIntegral X] [AlgebraicGeometry.IsNormal X] {K F' : EtaleModules.{u, 0} Λ X}
     (κ : K ⟶ F') [Mono κ]
     (hF' : Stacks.ConstantSheaf.IsFiniteTypeLocallyConstant Λ X.smallEtaleTopology F')
     (U : X.Opens) [Nonempty U]
     (hK : Stacks.ConstantSheaf.IsFiniteTypeLocallyConstant Λ U.toScheme.smallEtaleTopology
       ((etaleModuleInverseImage.{u, 0} Λ U.ι).obj K)) (ℓ N c₀ : ℕ)
-    (hdich : ∀ x : GeometricPoint X, ContinuousModuleLevelDichotomy
-      ((finiteTypeLocallyConstantModuleSheafEquivalenceEtaleSite B (B.obj X hXB) x Λ).functor.obj
+    (hdich : ∀ x : AlgebraicGeometry.GeometricPoint X, ContinuousModuleLevelDichotomy
+      ((AlgebraicGeometry.finiteTypeLocallyConstantModuleSheafEquivalenceEtaleSite B (B.obj X hXB) x Λ).functor.obj
         ⟨F', hF'⟩) ℓ N c₀)
     (hκ : ℓ ^ N • κ ≠ 0) :
     ∃ r : (etaleModuleInverseImage.{u, 0} Λ U.ι).obj F' ⟶
         (etaleModuleInverseImage.{u, 0} Λ U.ι).obj K,
       r ≫ (etaleModuleInverseImage.{u, 0} Λ U.ι).map κ = ℓ ^ c₀ • 𝟙 _ := by
   let XB := B.obj X hXB
-  let UB := B.obj U.toScheme (Scheme.size_lt_of_isOpenImmersion U.ι hXB)
+  let UB := B.obj U.toScheme (AlgebraicGeometry.Scheme.size_lt_of_isOpenImmersion U.ι hXB)
   let f : UB ⟶ XB := ObjectProperty.homMk U.ι
   have : ConnectedSpace XB.obj := (inferInstance : ConnectedSpace X)
   have : ConnectedSpace UB.obj := (inferInstance : ConnectedSpace U.toScheme)
-  let y : GeometricPoint U.toScheme := GeometricPoint.ofPoint U.toScheme (Classical.arbitrary U)
-  let EU := finiteTypeLocallyConstantModuleSheafEquivalenceEtaleSite B UB y Λ
-  obtain ⟨α⟩ := nonempty_finiteTypeLocallyConstantModuleSheafEquivalenceEtaleSite_pullbackIso
+  let y : AlgebraicGeometry.GeometricPoint U.toScheme := AlgebraicGeometry.GeometricPoint.ofPoint U.toScheme (Classical.arbitrary U)
+  let EU := AlgebraicGeometry.finiteTypeLocallyConstantModuleSheafEquivalenceEtaleSite B UB y Λ
+  obtain ⟨α⟩ := AlgebraicGeometry.nonempty_finiteTypeLocallyConstantModuleSheafEquivalenceEtaleSite_pullbackIso
     B f Λ y
   let L := etaleModuleInverseImage.{u, 0} Λ U.ι
   have : L.Additive := Functor.additive_of_preserves_binary_products _
-  let e : L.obj F' ≅ (etaleSiteSheafPullbackModule B f Λ).obj F' :=
+  let e : L.obj F' ≅ (AlgebraicGeometry.etaleSiteSheafPullbackModule B f Λ).obj F' :=
     ((etaleModuleInverseImageAdj.{u, 0} Λ U.ι).leftAdjointUniq
-      (etaleSiteSheafPullbackModuleAdjunction B f Λ)).app F'
+      (AlgebraicGeometry.etaleSiteSheafPullbackModuleAdjunction B f Λ)).app F'
   let F'X : ObjectProperty.FullSubcategory
       (fun F => Stacks.ConstantSheaf.IsFiniteTypeLocallyConstant Λ XB.obj.smallEtaleTopology F) :=
     ⟨F', hF'⟩
-  let F'U := (etaleSiteFiniteTypeLocallyConstantModuleSheafPullback B f Λ).obj F'X
+  let F'U := (AlgebraicGeometry.etaleSiteFiniteTypeLocallyConstantModuleSheafPullback B f Λ).obj F'X
   let KU : ObjectProperty.FullSubcategory
       (fun F => Stacks.ConstantSheaf.IsFiniteTypeLocallyConstant Λ UB.obj.smallEtaleTopology F) :=
     ⟨L.obj K, hK⟩
   let e' : L.obj F' ≅ F'U.obj := e ≪≫ eqToIso (Functor.congr_obj
-    (etaleSiteFiniteTypeLocallyConstantModuleSheafPullback_comp_ι B f Λ) F'X).symm
+    (AlgebraicGeometry.etaleSiteFiniteTypeLocallyConstantModuleSheafPullback_comp_ι B f Λ) F'X).symm
   let κU : KU ⟶ F'U := ObjectProperty.homMk (L.map κ ≫ e'.hom)
   have : Mono κU := (ObjectProperty.ι _).mono_of_mono_map (mono_comp (L.map κ) e'.hom)
   let ι := EU.functor.map κU ≫ (α.app F'X).inv
@@ -197,9 +197,9 @@ theorem exists_inverseImage_comp_eq_nsmul_of_monodromy (B : BigEtaleSite.{u}) {X
     refine ((etaleModuleInverseImageAdj.{u, 0} Λ U.ι).unit_naturality (ℓ ^ N • κ)).symm.trans ?_
     rw [show (etaleModuleInverseImage.{u, 0} Λ U.ι).map (ℓ ^ N • κ) = 0 from h3,
       Functor.map_zero, comp_zero]
-  · obtain ⟨r₀, hr₀⟩ := exists_comp_eq_nsmul_of_forall_submodule (etaleFundamentalGroupMap f.hom y)
-      (surjective_etaleFundamentalGroupMap_opensι_of_isGeometricallyUnibranch X
-        isGeometricallyUnibranch_of_isNormal U y) ι ℓ N c₀ (hdich (y.map f.hom)) h1
+  · obtain ⟨r₀, hr₀⟩ := exists_comp_eq_nsmul_of_forall_submodule (AlgebraicGeometry.etaleFundamentalGroupMap f.hom y)
+      (AlgebraicGeometry.surjective_etaleFundamentalGroupMap_opensι_of_isGeometricallyUnibranch X
+        AlgebraicGeometry.isGeometricallyUnibranch_of_isNormal U y) ι ℓ N c₀ (hdich (y.map f.hom)) h1
     let s := (α.app F'X).inv ≫ r₀
     have hs : s ≫ EU.functor.map κU = ℓ ^ c₀ • 𝟙 _ := by
       have h5 : r₀ ≫ EU.functor.map κU = ℓ ^ c₀ • (α.app F'X).hom := by

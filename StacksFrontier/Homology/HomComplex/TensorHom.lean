@@ -82,7 +82,7 @@ the indexed product whose `p`-th factor is `Hom_R(M^p, L^{p+n})`.  In the Stacks
 indexing `Hom^n(M, L) = ∏_{r+s=n} Hom_R(M^{-s}, L^r)`, the `p`-th Mathlib factor
 `M^p ⟶ L^{p+n}` is the `(r, s) = (p+n, -p)` Stacks factor. -/
 theorem HomComplexR_X (M L : CochainComplex (ModuleCat R) ℤ) (n : ℤ) :
-    (HomComplexR R M L).X n = ModuleCat.of R (Cochain M L n) := rfl
+    (Stacks.CochainComplex.HomComplexR R M L).X n = ModuleCat.of R (Cochain M L n) := rfl
 
 /-- The component of a degree-`n` cochain at the Stacks index `(r, s)` with
 `r + s = n` is the map `z.v (-s) r : M^{-s} ⟶ L^r`: the degree condition `(-s) + n = r`
@@ -95,10 +95,10 @@ theorem HomComplexR_v_stacks_index (n : ℤ)
 `f.v p (q-1) ≫ d_L + (-1)^{n+1} (d_M ≫ f.v (p+1) q)`. -/
 theorem HomComplexR_d_v (M L : CochainComplex (ModuleCat R) ℤ) (n : ℤ) (z : Cochain M L n)
     (p q : ℤ) (hpq : p + (n + 1) = q) :
-    (((HomComplexR R M L).d n (n + 1)).hom z).v p q hpq
+    (((Stacks.CochainComplex.HomComplexR R M L).d n (n + 1)).hom z).v p q hpq
       = z.v p (q - 1) (by omega) ≫ L.d (q - 1) q
         + (n + 1).negOnePow • (M.d p (p + 1) ≫ z.v (p + 1) q (by omega)) := by
-  rw [HomComplexR_d_apply]
+  rw [Stacks.CochainComplex.HomComplexR_d_apply]
   exact δ_v n (n + 1) rfl z p q hpq (q - 1) (p + 1) (by omega) rfl
 
 /-! ## Functoriality of the Hom complex
@@ -131,18 +131,18 @@ complexes. -/
 theorem HomCxMap_comm (M M' L L' : CochainComplex (ModuleCat R) ℤ)
     (f : M' ⟶ M) (g : L ⟶ L') :
     ∀ i j, (ComplexShape.up ℤ).Rel i j →
-      ModuleCat.ofHom (HomCxMapDeg M M' L L' f g i) ≫ (HomComplexR R M' L').d i j
-        = (HomComplexR R M L).d i j ≫ ModuleCat.ofHom (HomCxMapDeg M M' L L' f g j) := by
+      ModuleCat.ofHom (HomCxMapDeg M M' L L' f g i) ≫ (Stacks.CochainComplex.HomComplexR R M' L').d i j
+        = (Stacks.CochainComplex.HomComplexR R M L).d i j ≫ ModuleCat.ofHom (HomCxMapDeg M M' L L' f g j) := by
   rintro i j rfl
   apply ModuleCat.hom_ext
   apply LinearMap.ext
   intro z
   apply Cochain.ext
   intro p q hpq
-  change (((HomComplexR R M' L').d i (i + 1)).hom (HomCxMapDeg M M' L L' f g i z)).v p q hpq
-      = (HomCxMapDeg M M' L L' f g (i + 1) (((HomComplexR R M L).d i (i + 1)).hom z)).v p q hpq
+  change (((Stacks.CochainComplex.HomComplexR R M' L').d i (i + 1)).hom (HomCxMapDeg M M' L L' f g i z)).v p q hpq
+      = (HomCxMapDeg M M' L L' f g (i + 1) (((Stacks.CochainComplex.HomComplexR R M L).d i (i + 1)).hom z)).v p q hpq
   rw [HomComplexR_d_v M' L' i (HomCxMapDeg M M' L L' f g i z) p q hpq,
-    HomCxMapDeg_v M M' L L' f g (i + 1) (((HomComplexR R M L).d i (i + 1)).hom z) p q hpq,
+    HomCxMapDeg_v M M' L L' f g (i + 1) (((Stacks.CochainComplex.HomComplexR R M L).d i (i + 1)).hom z) p q hpq,
     HomComplexR_d_v M L i z p q hpq,
     HomCxMapDeg_v M M' L L' f g i z p (q - 1) (by omega),
     HomCxMapDeg_v M M' L L' f g i z (p + 1) q (by omega)]
@@ -156,13 +156,13 @@ theorem HomCxMap_comm (M M' L L' : CochainComplex (ModuleCat R) ℤ)
 /-- The morphism of complexes `Hom^•(M, L) ⟶ Hom^•(M', L')`, `z ↦ g ∘ z ∘ f`, induced by
 `f : M' ⟶ M` and `g : L ⟶ L'`. -/
 noncomputable def HomCxMap (M M' L L' : CochainComplex (ModuleCat R) ℤ)
-    (f : M' ⟶ M) (g : L ⟶ L') : HomComplexR R M L ⟶ HomComplexR R M' L' :=
+    (f : M' ⟶ M) (g : L ⟶ L') : Stacks.CochainComplex.HomComplexR R M L ⟶ Stacks.CochainComplex.HomComplexR R M' L' :=
   HomologicalComplex.Hom.mk (fun n => ModuleCat.ofHom (HomCxMapDeg M M' L L' f g n))
     (HomCxMap_comm M M' L L' f g)
 
 /-- `Hom^•(id, id) = id`. -/
 theorem HomCxMap_id (M L : CochainComplex (ModuleCat R) ℤ) :
-    HomCxMap M M L L (𝟙 M) (𝟙 L) = 𝟙 (HomComplexR R M L) := by
+    HomCxMap M M L L (𝟙 M) (𝟙 L) = 𝟙 (Stacks.CochainComplex.HomComplexR R M L) := by
   apply HomologicalComplex.hom_ext
   intro n
   apply ModuleCat.hom_ext
@@ -232,8 +232,8 @@ noncomputable def thetaBilin (K L M : CochainComplex (ModuleCat R) ℤ) (p q : �
 /-- The degree-`n` component of `Θ`, as a morphism in `ModuleCat R` out of the
 term `Tot^n(K ⊗ Hom^•(M, L))`, given on each summand by `thetaBilin`. -/
 noncomputable def thetaDeg (K L M : CochainComplex (ModuleCat R) ℤ) (n : ℤ) :
-    (K ⊗ HomComplexR R M L).X n ⟶ (HomComplexR R M (K ⊗ L)).X n :=
-  GradedObject.Monoidal.tensorObjDesc (X₁ := K.X) (X₂ := (HomComplexR R M L).X)
+    (K ⊗ Stacks.CochainComplex.HomComplexR R M L).X n ⟶ (Stacks.CochainComplex.HomComplexR R M (K ⊗ L)).X n :=
+  GradedObject.Monoidal.tensorObjDesc (X₁ := K.X) (X₂ := (Stacks.CochainComplex.HomComplexR R M L).X)
     (fun p q h =>
       ModuleCat.ofHom
         (show TensorProduct R (K.X p) (Cochain M L q) →ₗ[R] Cochain M (K ⊗ L) n from
@@ -245,18 +245,18 @@ noncomputable def thetaDeg (K L M : CochainComplex (ModuleCat R) ℤ) (n : ℤ) 
 theorem theta_apply (K L M : CochainComplex (ModuleCat R) ℤ) (n p q : ℤ) (h : p + q = n)
     (x : K.X p) (φ : Cochain M L q) (a b : ℤ) (hab : a + n = b) (m : M.X a) :
     (((thetaDeg K L M n).hom
-        ((HomologicalComplex.ιTensorObj K (HomComplexR R M L) p q n h).hom
+        ((HomologicalComplex.ιTensorObj K (Stacks.CochainComplex.HomComplexR R M L) p q n h).hom
           (TensorProduct.tmul R x φ))) : Cochain M (K ⊗ L) n).v a b (by omega) m
       = (HomologicalComplex.ιTensorObj K L p (b - p) b (by omega)).hom
           (canonicalC (K.X p) (L.X (b - p)) (M.X a)
             (TensorProduct.tmul R x ((φ.v a (b - p) (by omega)).hom)) m) := by
   subst h
-  have key : HomologicalComplex.ιTensorObj K (HomComplexR R M L) p q (p + q) rfl
+  have key : HomologicalComplex.ιTensorObj K (Stacks.CochainComplex.HomComplexR R M L) p q (p + q) rfl
         ≫ thetaDeg K L M (p + q)
       = ModuleCat.ofHom (TensorProduct.lift (thetaBilin K L M p q)) :=
-    GradedObject.Monoidal.ι_tensorObjDesc (X₁ := K.X) (X₂ := (HomComplexR R M L).X) _ p q rfl
+    GradedObject.Monoidal.ι_tensorObjDesc (X₁ := K.X) (X₂ := (Stacks.CochainComplex.HomComplexR R M L).X) _ p q rfl
   have key2 : (thetaDeg K L M (p + q)).hom
-        ((HomologicalComplex.ιTensorObj K (HomComplexR R M L) p q (p + q) rfl).hom
+        ((HomologicalComplex.ιTensorObj K (Stacks.CochainComplex.HomComplexR R M L) p q (p + q) rfl).hom
           (TensorProduct.tmul R x φ))
       = (TensorProduct.lift (thetaBilin K L M p q)) (TensorProduct.tmul R x φ) := by
     rw [← ModuleCat.hom_ofHom (TensorProduct.lift (thetaBilin K L M p q)), ← key]
@@ -321,8 +321,8 @@ private theorem tensorObj_d_ι_tmul (K L : CochainComplex (ModuleCat R) ℤ) (p 
 `Hom^•(M, Tot(K ⊗ L))`. -/
 theorem thetaDeg_comm (K L M : CochainComplex (ModuleCat R) ℤ) :
     ∀ i j, (ComplexShape.up ℤ).Rel i j →
-      thetaDeg K L M i ≫ (HomComplexR R M (K ⊗ L)).d i j
-        = (K ⊗ HomComplexR R M L).d i j ≫ thetaDeg K L M j := by
+      thetaDeg K L M i ≫ (Stacks.CochainComplex.HomComplexR R M (K ⊗ L)).d i j
+        = (K ⊗ Stacks.CochainComplex.HomComplexR R M L).d i j ≫ thetaDeg K L M j := by
   rintro i j rfl
   apply GradedObject.Monoidal.tensorObj_ext
   intro p q hpq
@@ -334,19 +334,19 @@ theorem thetaDeg_comm (K L M : CochainComplex (ModuleCat R) ℤ) :
   apply ModuleCat.hom_ext
   apply LinearMap.ext
   intro m
-  change ((((GradedObject.Monoidal.ιTensorObj K.X (HomComplexR R M L).X p q i hpq
-            ≫ thetaDeg K L M i ≫ (HomComplexR R M (K ⊗ L)).d i (i + 1)).hom)
+  change ((((GradedObject.Monoidal.ιTensorObj K.X (Stacks.CochainComplex.HomComplexR R M L).X p q i hpq
+            ≫ thetaDeg K L M i ≫ (Stacks.CochainComplex.HomComplexR R M (K ⊗ L)).d i (i + 1)).hom)
           (x ⊗ₜ[R] φ)).v a b hab).hom m
-      = ((((GradedObject.Monoidal.ιTensorObj K.X (HomComplexR R M L).X p q i hpq
-            ≫ (K ⊗ HomComplexR R M L).d i (i + 1) ≫ thetaDeg K L M (i + 1)).hom)
+      = ((((GradedObject.Monoidal.ιTensorObj K.X (Stacks.CochainComplex.HomComplexR R M L).X p q i hpq
+            ≫ (K ⊗ Stacks.CochainComplex.HomComplexR R M L).d i (i + 1) ≫ thetaDeg K L M (i + 1)).hom)
           (x ⊗ₜ[R] φ)).v a b hab).hom m
   set θval : Cochain M (K ⊗ L) i :=
     (thetaDeg K L M i).hom
-      ((HomologicalComplex.ιTensorObj K (HomComplexR R M L) p q i hpq).hom (x ⊗ₜ[R] φ))
+      ((HomologicalComplex.ιTensorObj K (Stacks.CochainComplex.HomComplexR R M L) p q i hpq).hom (x ⊗ₜ[R] φ))
       with hθval
-  have lhs1 : ((GradedObject.Monoidal.ιTensorObj K.X (HomComplexR R M L).X p q i hpq
-            ≫ thetaDeg K L M i ≫ (HomComplexR R M (K ⊗ L)).d i (i + 1)).hom) (x ⊗ₜ[R] φ)
-      = ((HomComplexR R M (K ⊗ L)).d i (i+1)).hom θval := by
+  have lhs1 : ((GradedObject.Monoidal.ιTensorObj K.X (Stacks.CochainComplex.HomComplexR R M L).X p q i hpq
+            ≫ thetaDeg K L M i ≫ (Stacks.CochainComplex.HomComplexR R M (K ⊗ L)).d i (i + 1)).hom) (x ⊗ₜ[R] φ)
+      = ((Stacks.CochainComplex.HomComplexR R M (K ⊗ L)).d i (i+1)).hom θval := by
     rw [hθval]; simp only [ModuleCat.comp_apply]; rfl
   rw [lhs1]
   rw [HomComplexR_d_v M (K ⊗ L) i θval a b hab]
@@ -371,25 +371,25 @@ theorem thetaDeg_comm (K L M : CochainComplex (ModuleCat R) ℤ) :
   have dι1e := tensorObj_d_ι_tmul K L p (b - 1 - p) (b - 1) b (by omega) (by omega) x
     ((φ.v a (b - 1 - p) (by omega)).hom m)
   rw [dι1e]
-  have dsrce := tensorObj_d_ι_tmul K (HomComplexR R M L) p q i (i + 1) hpq rfl x φ
-  rw [show (GradedObject.Monoidal.ιTensorObj K.X (HomComplexR R M L).X p q i hpq)
-        = HomologicalComplex.ιTensorObj K (HomComplexR R M L) p q i hpq from rfl]
+  have dsrce := tensorObj_d_ι_tmul K (Stacks.CochainComplex.HomComplexR R M L) p q i (i + 1) hpq rfl x φ
+  rw [show (GradedObject.Monoidal.ιTensorObj K.X (Stacks.CochainComplex.HomComplexR R M L).X p q i hpq)
+        = HomologicalComplex.ιTensorObj K (Stacks.CochainComplex.HomComplexR R M L) p q i hpq from rfl]
   have rhsval : (thetaDeg K L M (i+1)).hom
-        (((K ⊗ HomComplexR R M L).d i (i+1)).hom
-          ((HomologicalComplex.ιTensorObj K (HomComplexR R M L) p q i hpq).hom (x ⊗ₜ[R] φ)))
+        (((K ⊗ Stacks.CochainComplex.HomComplexR R M L).d i (i+1)).hom
+          ((HomologicalComplex.ιTensorObj K (Stacks.CochainComplex.HomComplexR R M L) p q i hpq).hom (x ⊗ₜ[R] φ)))
       = (thetaDeg K L M (i+1)).hom
-          ((HomologicalComplex.ιTensorObj K (HomComplexR R M L) (p+1) q (i+1) (by omega)).hom
+          ((HomologicalComplex.ιTensorObj K (Stacks.CochainComplex.HomComplexR R M L) (p+1) q (i+1) (by omega)).hom
             ((K.d p (p+1)).hom x ⊗ₜ[R] φ))
         + p.negOnePow • (thetaDeg K L M (i+1)).hom
-            ((HomologicalComplex.ιTensorObj K (HomComplexR R M L) p (q+1) (i+1) (by omega)).hom
-              (x ⊗ₜ[R] (((HomComplexR R M L).d q (q+1)).hom φ))) := by
+            ((HomologicalComplex.ιTensorObj K (Stacks.CochainComplex.HomComplexR R M L) p (q+1) (i+1) (by omega)).hom
+              (x ⊗ₜ[R] (((Stacks.CochainComplex.HomComplexR R M L).d q (q+1)).hom φ))) := by
     rw [dsrce, map_add, LinearMap.CompatibleSMul.map_smul]
   erw [rhsval]
   rw [Cochain.add_v]
   rw [Cochain.units_smul_v]
   simp only [ModuleCat.hom_add, ModuleCat.hom_smul, LinearMap.add_apply, LinearMap.smul_apply]
   rw [theta_apply K L M (i+1) (p+1) q (by omega) ((K.d p (p+1)).hom x) φ a b (by omega) m,
-    theta_apply K L M (i+1) p (q+1) (by omega) x (((HomComplexR R M L).d q (q+1)).hom φ) a b
+    theta_apply K L M (i+1) p (q+1) (by omega) x (((Stacks.CochainComplex.HomComplexR R M L).d q (q+1)).hom φ) a b
       (by omega) m]
   simp only [canonicalC_apply]
   rw [HomComplexR_d_v M L q φ a (b - p) (by omega)]
@@ -427,7 +427,7 @@ The canonical morphism of complexes `Θ : Tot(K ⊗_R Hom^•(M, L)) ⟶ Hom^•
 given in degree `n` by `thetaDeg`. -/
 @[stacks 0BYM]
 noncomputable def theta (K L M : CochainComplex (ModuleCat R) ℤ) :
-    (K ⊗ HomComplexR R M L) ⟶ HomComplexR R M (K ⊗ L) :=
+    (K ⊗ Stacks.CochainComplex.HomComplexR R M L) ⟶ Stacks.CochainComplex.HomComplexR R M (K ⊗ L) :=
   HomologicalComplex.Hom.mk (fun n => thetaDeg K L M n) (thetaDeg_comm K L M)
 
 /-! ## Naturality of `Θ` -/
@@ -462,7 +462,7 @@ For `fK : K ⟶ K'`, `Θ ≫ Hom^•(id_M, fK ▷ L) = (fK ▷ Hom^•(M, L)) �
 @[stacks 0BYM]
 theorem theta_natural_K (K K' L M : CochainComplex (ModuleCat R) ℤ) (fK : K ⟶ K') :
     theta K L M ≫ HomCxMap M M (K ⊗ L) (K' ⊗ L) (𝟙 M) (fK ▷ L)
-      = (fK ▷ HomComplexR R M L) ≫ theta K' L M := by
+      = (fK ▷ Stacks.CochainComplex.HomComplexR R M L) ≫ theta K' L M := by
   apply HomologicalComplex.hom_ext
   intro n
   apply GradedObject.Monoidal.tensorObj_ext
@@ -481,8 +481,8 @@ theorem theta_natural_K (K K' L M : CochainComplex (ModuleCat R) ℤ) (fK : K �
   simp only [HomologicalComplex.id_f, Category.id_comp, ModuleCat.hom_comp, LinearMap.comp_apply]
   rw [show ((theta K L M).f n) = thetaDeg K L M n from rfl,
     show ((theta K' L M).f n) = thetaDeg K' L M n from rfl,
-    show (GradedObject.Monoidal.ιTensorObj K.X (HomComplexR R M L).X p q n hpq)
-        = HomologicalComplex.ιTensorObj K (HomComplexR R M L) p q n hpq from rfl]
+    show (GradedObject.Monoidal.ιTensorObj K.X (Stacks.CochainComplex.HomComplexR R M L).X p q n hpq)
+        = HomologicalComplex.ιTensorObj K (Stacks.CochainComplex.HomComplexR R M L) p q n hpq from rfl]
   erw [theta_apply K L M n p q hpq x φ a b hab m, whiskerRight_f_ι, whiskerRight_f_ι]
   simp only [ModuleCat.MonoidalCategory.tensorHom_tmul]
   erw [theta_apply K' L M n p q hpq (fK.f p x) φ a b hab m]
@@ -512,8 +512,8 @@ theorem theta_natural_L (K L L' M : CochainComplex (ModuleCat R) ℤ) (gL : L �
   simp only [HomologicalComplex.id_f, Category.id_comp, ModuleCat.hom_comp, LinearMap.comp_apply]
   rw [show ((theta K L M).f n) = thetaDeg K L M n from rfl,
     show ((theta K L' M).f n) = thetaDeg K L' M n from rfl,
-    show (GradedObject.Monoidal.ιTensorObj K.X (HomComplexR R M L).X p q n hpq)
-        = HomologicalComplex.ιTensorObj K (HomComplexR R M L) p q n hpq from rfl]
+    show (GradedObject.Monoidal.ιTensorObj K.X (Stacks.CochainComplex.HomComplexR R M L).X p q n hpq)
+        = HomologicalComplex.ιTensorObj K (Stacks.CochainComplex.HomComplexR R M L) p q n hpq from rfl]
   erw [theta_apply K L M n p q hpq x φ a b hab m, whiskerLeft_f_ι, whiskerLeft_f_ι]
   simp only [ModuleCat.MonoidalCategory.tensorHom_tmul]
   erw [theta_apply K L' M n p q hpq x ((HomCxMap M M L L' (𝟙 M) gL).f q φ) a b hab m,
@@ -544,8 +544,8 @@ theorem theta_natural_M (K L M M' : CochainComplex (ModuleCat R) ℤ) (hM : M' �
   simp only [HomologicalComplex.id_f, Category.comp_id, ModuleCat.hom_comp, LinearMap.comp_apply]
   rw [show ((theta K L M).f n) = thetaDeg K L M n from rfl,
     show ((theta K L M').f n) = thetaDeg K L M' n from rfl,
-    show (GradedObject.Monoidal.ιTensorObj K.X (HomComplexR R M L).X p q n hpq)
-        = HomologicalComplex.ιTensorObj K (HomComplexR R M L) p q n hpq from rfl]
+    show (GradedObject.Monoidal.ιTensorObj K.X (Stacks.CochainComplex.HomComplexR R M L).X p q n hpq)
+        = HomologicalComplex.ιTensorObj K (Stacks.CochainComplex.HomComplexR R M L) p q n hpq from rfl]
   erw [theta_apply K L M n p q hpq x φ a b hab (hM.f a m'), whiskerLeft_f_ι]
   simp only [ModuleCat.MonoidalCategory.tensorHom_tmul]
   erw [theta_apply K L M' n p q hpq x ((HomCxMap M M' L L hM (𝟙 L)).f q φ) a b hab m',

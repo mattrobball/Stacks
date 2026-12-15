@@ -120,19 +120,21 @@ and nonemptiness of the first to the second, in which [Stacks, Tag 0H78] is stat
 * [Stacks Project, Tag 0BEF](https://stacks.math.columbia.edu/tag/0BEF)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite TopologicalSpace
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite _root_.TopologicalSpace
 open RingedSpaceModuleAdjunction
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
-variable (k : Type u) [Field k] {X : Scheme.{u}} (f : X ⟶ Spec (.of k))
+variable (k : Type u) [Field k] {X : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ AlgebraicGeometry.Spec (.of k))
 
 /-- An invertible module in the `SheafOfModules` sense is invertible in the `Stacks` sense. -/
-private theorem isInvertible_presheaf_of_isInvertible {X : Scheme.{u}} {L : X.Modules}
+private theorem isInvertible_presheaf_of_isInvertible {X : AlgebraicGeometry.Scheme.{u}} {L : X.Modules}
     (hL : SheafOfModules.IsInvertible X.sheaf.obj X.ringCatSheaf.property L) :
     Stacks.SheafOfModules.IsInvertible X.presheaf
       (structureSheafRing X.toRingedSpace).property L := hL
@@ -160,7 +162,7 @@ public theorem exists_isClosed_smoothAt_mem_nonvanishingLocus [PerfectField k] [
     exact Stacks.SheafOfModules.isOpen_nonvanishingLocus (X := X.toRingedSpace) L _
   have hVne : (Stacks.Ample.nonvanishingLocus L s).Nonempty :=
     hbridge ▸ nonempty_nonvanishingLocus_of_ne_zero L s hs
-  have : JacobsonSpace X := LocallyOfFiniteType.jacobsonSpace f
+  have : JacobsonSpace X := AlgebraicGeometry.LocallyOfFiniteType.jacobsonSpace f
   obtain ⟨x, hxW, hxc⟩ := nonempty_inter_closedPoints
     ((dense_smoothAt_locus k f).inter_open_nonempty _ hVo hVne)
     (hVo.inter (isOpen_smoothAt_locus f)).isLocallyClosed
@@ -177,15 +179,15 @@ The subscheme `Z` has one point, so the invertible module `i^* ℒ` on it is tri
 `dim_k H⁰(Z, 𝒪_Z) = dim_k Γ(Z, 𝒪_Z)`. That ring is a domain, `Z` being integral, and finite over
 `k`, `Z` being proper over `k`; a finite integral extension domain over an algebraically closed
 field is that field. -/
-public theorem finrank_cohomologyOverField_pullback_eq_one [IsAlgClosed k] [IsProper f]
-    [IsIntegral X] {x : X} (hx : IsClosed ({x} : Set X)) (L : X.Modules)
+public theorem finrank_cohomologyOverField_pullback_eq_one [IsAlgClosed k] [AlgebraicGeometry.IsProper f]
+    [AlgebraicGeometry.IsIntegral X] {x : X} (hx : IsClosed ({x} : Set X)) (L : X.Modules)
     (hL : SheafOfModules.IsInvertible X.sheaf.obj X.ringCatSheaf.property L) :
     Module.finrank k (cohomologyOverField k
-      ((Scheme.IdealSheafData.vanishingIdeal (⟨{x}, hx⟩ : Closeds X)).subschemeι ≫ f)
-      ((Scheme.Modules.pullback
-        (Scheme.IdealSheafData.vanishingIdeal (⟨{x}, hx⟩ : Closeds X)).subschemeι).obj L) 0)
+      ((AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal (⟨{x}, hx⟩ : Closeds X)).subschemeι ≫ f)
+      ((AlgebraicGeometry.Scheme.Modules.pullback
+        (AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal (⟨{x}, hx⟩ : Closeds X)).subschemeι).obj L) 0)
       = 1 := by
-  set C : X.IdealSheafData := Scheme.IdealSheafData.vanishingIdeal (⟨{x}, hx⟩ : Closeds X)
+  set C : X.IdealSheafData := AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal (⟨{x}, hx⟩ : Closeds X)
     with hC
   have hrange : Set.range C.subschemeι.base = {x} :=
     Scheme.IdealSheafData.range_subschemeι_vanishingIdeal (⟨{x}, hx⟩ : Closeds X)
@@ -193,29 +195,29 @@ public theorem finrank_cohomologyOverField_pullback_eq_one [IsAlgClosed k] [IsPr
     rw [← Set.mem_singleton_iff, ← hrange]
     exact Set.mem_range_self z
   have _ : Subsingleton (C.subscheme : Type u) :=
-    ⟨fun z z' => (IsClosedImmersion.isClosedEmbedding C.subschemeι).injective
+    ⟨fun z z' => (AlgebraicGeometry.IsClosedImmersion.isClosedEmbedding C.subschemeι).injective
       ((hmem z).trans (hmem z').symm)⟩
   have _ : Stacks.SheafOfModules.IsInvertible C.subscheme.presheaf
       (structureSheafRing C.subscheme.toRingedSpace).property
-      ((Scheme.Modules.pullback C.subschemeι).obj L) :=
+      ((AlgebraicGeometry.Scheme.Modules.pullback C.subschemeι).obj L) :=
     Stacks.AlgebraicGeometry.Tag09NY.isInvertible_modulePullback C.subschemeι L
       (isInvertible_presheaf_of_isInvertible hL)
   obtain ⟨e⟩ := Stacks.SheafOfModules.nonempty_iso_unit_of_discreteTopology C.subscheme
-    ((Scheme.Modules.pullback C.subschemeι).obj L)
-  have e' : (Scheme.Modules.pullback C.subschemeι).obj L ≅
+    ((AlgebraicGeometry.Scheme.Modules.pullback C.subschemeι).obj L)
+  have e' : (AlgebraicGeometry.Scheme.Modules.pullback C.subschemeι).obj L ≅
       SheafOfModules.unit C.subscheme.ringCatSheaf := e
   rw [finrank_cohomologyOverField_eq_of_iso k (C.subschemeι ≫ f) e' 0,
     finrank_cohomologyOverField_zero_unit_eq_finrank_globalSections]
   have _ : IrreducibleSpace (C.subscheme : Type u) :=
     Scheme.IdealSheafData.irreducibleSpace_subscheme X C
       (by rw [hC, hrange]; exact isIrreducible_singleton)
-  have _ : IsReduced C.subscheme :=
+  have _ : AlgebraicGeometry.IsReduced C.subscheme :=
     hC ▸ Scheme.IdealSheafData.isReduced_subscheme_vanishingIdeal (⟨{x}, hx⟩ : Closeds X)
   have _ : AlgebraicGeometry.IsIntegral C.subscheme :=
-    isIntegral_of_irreducibleSpace_of_isReduced C.subscheme
-  have _ : IsProper (C.subschemeι ≫ f) := inferInstance
+    AlgebraicGeometry.isIntegral_of_irreducibleSpace_of_isReduced C.subscheme
+  have _ : AlgebraicGeometry.IsProper (C.subschemeι ≫ f) := inferInstance
   let : Algebra k Γ(C.subscheme, ⊤) :=
-    ((Scheme.ΓSpecIso (.of k)).inv ≫ (C.subschemeι ≫ f).appTop).hom.toAlgebra
+    ((AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).inv ≫ (C.subschemeι ≫ f).appTop).hom.toAlgebra
   have _ : Module.Finite k Γ(C.subscheme, ⊤) :=
     Stacks.AlgebraicGeometry.ProperSectionsGeom.moduleFinite_globalSections_of_isProper k
       (C.subschemeι ≫ f)
@@ -235,10 +237,10 @@ nonzero.
 The image of `s` under the unit, over `⊤`, *is* the pullback of `s`, so the nonvanishing locus of
 the one is the preimage of the nonvanishing locus of the other, [Stacks, Tag 0H78]; a section
 whose nonvanishing locus is inhabited has a nonzero germ there. -/
-public theorem app_top_unit_ne_zero_of_mem_nonvanishingLocus {Z : Scheme.{u}} (i : Z ⟶ X)
+public theorem app_top_unit_ne_zero_of_mem_nonvanishingLocus {Z : AlgebraicGeometry.Scheme.{u}} (i : Z ⟶ X)
     (L : X.Modules) (s : Γ(L, ⊤)) (z : Z)
     (hz : i.base z ∈ Stacks.Ample.nonvanishingLocus L s) :
-    (Scheme.Modules.Hom.app
+    (AlgebraicGeometry.Scheme.Modules.Hom.app
       ((modulePullbackPushforwardAdjunction i.toLRSHom.toShHom).unit.app L) ⊤) s ≠ 0 := by
   have hne := Stacks.Ample.Γgerm_ne_zero_of_mem_nonvanishingLocus
     ((Stacks.NonvanishingPullback.mem_nonvanishingLocus_pullback_iff i L s z).mpr hz)
@@ -261,16 +263,16 @@ some class of `H⁰(X, ℒ)` of nonzero image in `H⁰(X, i_* i^* ℒ)`.
 which a chosen nonzero section does not vanish; invertibility of `ℐ` is items (4) and (5) of
 [Stacks, Tag 0B8Y], and `dim_k H⁰(Z, i^* ℒ) = 1` is the `k`-rationality of that point, which is
 where algebraic closedness of `k` is used. -/
-public theorem exists_pointTwistDown [IsAlgClosed k] [IsProper f] [IsCurve k f] (L : X.Modules)
+public theorem exists_pointTwistDown [IsAlgClosed k] [AlgebraicGeometry.IsProper f] [IsCurve k f] (L : X.Modules)
     (hL : SheafOfModules.IsInvertible X.sheaf.obj X.ringCatSheaf.property L)
     (hpos : 0 < Module.finrank k (cohomologyOverField k f L 0)) :
-    ∃ (Z : Scheme.{u}) (i : Z ⟶ X) (_ : IsClosedImmersion i) (L' : X.Modules) (α : L' ⟶ L)
-      (β : L ⟶ (Scheme.Modules.pushforward i).obj ((Scheme.Modules.pullback i).obj L))
+    ∃ (Z : AlgebraicGeometry.Scheme.{u}) (i : Z ⟶ X) (_ : AlgebraicGeometry.IsClosedImmersion i) (L' : X.Modules) (α : L' ⟶ L)
+      (β : L ⟶ (AlgebraicGeometry.Scheme.Modules.pushforward i).obj ((AlgebraicGeometry.Scheme.Modules.pullback i).obj L))
       (w : α ≫ β = 0),
       (ShortComplex.mk α β w).ShortExact ∧
         SheafOfModules.IsInvertible X.sheaf.obj X.ringCatSheaf.property L' ∧
         Module.finrank k
-            (cohomologyOverField k (i ≫ f) ((Scheme.Modules.pullback i).obj L) 0) = 1 ∧
+            (cohomologyOverField k (i ≫ f) ((AlgebraicGeometry.Scheme.Modules.pullback i).obj L) 0) = 1 ∧
         ∃ a, cohomologyOverFieldMap k f β 0 a ≠ 0 := by
   have : Nontrivial (cohomologyOverField k f L 0 : Type u) := Module.nontrivial_of_finrank_pos hpos
   have _ : Nontrivial Γ(L, ⊤) :=
@@ -279,12 +281,12 @@ public theorem exists_pointTwistDown [IsAlgClosed k] [IsProper f] [IsCurve k f] 
   obtain ⟨x, hxc, hxsm, hxs⟩ :=
     exists_isClosed_smoothAt_mem_nonvanishingLocus k f L hL s hs
   have hCeff : Stacks.Divisors.IsEffectiveCartierDivisor
-      (Scheme.IdealSheafData.vanishingIdeal (⟨{x}, hxc⟩ : Closeds X)) :=
+      (AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal (⟨{x}, hxc⟩ : Closeds X)) :=
     (smoothAt_closedPoint_tfae_of_isCurve_of_perfectField k f hxc
       (InfinitesimalLifting.SmoothAt f x) (by simp)
       (Stacks.Divisors.IsEffectiveCartierDivisor
-        (Scheme.IdealSheafData.vanishingIdeal (⟨{x}, hxc⟩ : Closeds X))) (by simp)).mp hxsm
-  set C : X.IdealSheafData := Scheme.IdealSheafData.vanishingIdeal (⟨{x}, hxc⟩ : Closeds X)
+        (AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal (⟨{x}, hxc⟩ : Closeds X))) (by simp)).mp hxsm
+  set C : X.IdealSheafData := AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal (⟨{x}, hxc⟩ : Closeds X)
     with hC
   obtain ⟨w, hSE⟩ := Stacks.Divisors.exists_shortExact_invertibleTwist C L hL
   obtain ⟨z, hzx⟩ : x ∈ Set.range C.subschemeι.base := by
@@ -311,15 +313,16 @@ public theorem exists_pointTwistDown [IsAlgClosed k] [IsProper f] [IsCurve k f] 
     have key := cohomologyOverFieldZeroEquivSections_cohomologyOverFieldMap k f
       ((modulePullbackPushforwardAdjunction C.subschemeι.toLRSHom.toShHom).unit.app L)
       ((cohomologyOverFieldZeroEquivSections k f L).symm s)
-    exact ((congrArg (fun t => (Scheme.Modules.Hom.app
+    exact ((congrArg (fun t => (AlgebraicGeometry.Scheme.Modules.Hom.app
             ((modulePullbackPushforwardAdjunction C.subschemeι.toLRSHom.toShHom).unit.app L) ⊤) t)
           (Equiv.apply_symm_apply (cohomologyOverFieldZeroEquivSections k f L) s).symm).trans
         (key.symm.trans
           ((congrArg (cohomologyOverFieldZeroEquivSections k f
-              ((Scheme.Modules.pushforward C.subschemeι).obj
-                ((Scheme.Modules.pullback C.subschemeι).obj L))) hc).trans
+              ((AlgebraicGeometry.Scheme.Modules.pushforward C.subschemeι).obj
+                ((AlgebraicGeometry.Scheme.Modules.pullback C.subschemeι).obj L))) hc).trans
             (cohomologyOverFieldZeroEquivSections_zero k f _))))
 
 end AlgebraicGeometry
 
 end
+end Stacks

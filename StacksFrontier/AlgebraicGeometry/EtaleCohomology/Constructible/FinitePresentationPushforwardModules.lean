@@ -86,17 +86,19 @@ from the library's Stacks 0959 for abelian sheaves and for sheaves of modules on
 * [Stacks Project, Tag 03SI](https://stacks.math.columbia.edu/tag/03SI)
 -/
 
+namespace Stacks
 attribute [local instance high]
   CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
   CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe v' u' u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 variable (B : BigEtaleSite.{u})
 
@@ -224,12 +226,12 @@ variable (A : Type u') [Category.{v'} A] [HasLimitsOfSize.{u, u} A] [HasLimitsOf
   (hpull : ∀ {X Y : B.Scheme} (f : X ⟶ Y) (F : Sheaf (SmallEtale.topology B Y.obj Y.property) A),
     P Y F → P X ((B.smallInverseImage f A).obj F))
   (hopen : ∀ (X : B.Scheme) (F : Sheaf (SmallEtale.topology B X.obj X.property) A) {I : Type u}
-    (U : I → B.Scheme) (j : ∀ k, U k ⟶ X), (∀ k, IsOpenImmersion (B.inclusion.map (j k))) →
+    (U : I → B.Scheme) (j : ∀ k, U k ⟶ X), (∀ k, AlgebraicGeometry.IsOpenImmersion (B.inclusion.map (j k))) →
     Set.univ = ⋃ k, Set.range (B.inclusion.map (j k)).base →
     (∀ k, P (U k) ((B.smallInverseImage (j k) A).obj F)) → P X F)
   (himm : ∀ (X : B.Scheme), CompactSpace X.obj → QuasiSeparatedSpace X.obj →
     ∀ (F : Sheaf (SmallEtale.topology B X.obj X.property) A) {n : ℕ} (T : Fin n → B.Scheme)
-      (j : ∀ i, T i ⟶ X), (∀ i, IsImmersion (B.inclusion.map (j i))) →
+      (j : ∀ i, T i ⟶ X), (∀ i, AlgebraicGeometry.IsImmersion (B.inclusion.map (j i))) →
       (∀ i, Topology.IsConstructible (Set.range (B.inclusion.map (j i)).base)) →
       (Set.univ : Set X.obj) = ⋃ i, Set.range (B.inclusion.map (j i)).base →
       (∀ i, P (T i) ((B.smallInverseImage (j i) A).obj F)) → P X F)
@@ -237,12 +239,12 @@ variable (A : Type u') [Category.{v'} A] [HasLimitsOfSize.{u, u} A] [HasLimitsOf
     CompactSpace X.obj → QuasiSeparatedSpace X.obj → CompactSpace Y.obj →
     QuasiSeparatedSpace Y.obj → ∀ G : Sheaf (SmallEtale.topology B Y.obj Y.property) A,
       P X ((B.smallInverseImage f A).obj G) → P Y G)
-  (hetale : ∀ {T S : B.Scheme} (p : T ⟶ S), IsFinite (B.inclusion.map p) →
-    Etale (B.inclusion.map p) → ∀ F : Sheaf (SmallEtale.topology B T.obj T.property) A,
+  (hetale : ∀ {T S : B.Scheme} (p : T ⟶ S), AlgebraicGeometry.IsFinite (B.inclusion.map p) →
+    AlgebraicGeometry.Etale (B.inclusion.map p) → ∀ F : Sheaf (SmallEtale.topology B T.obj T.property) A,
       P T F → P S ((B.smallPushforward p A).obj F))
   (hbc : ∀ {S S' T T' : B.Scheme} (f : T ⟶ S) (g : S' ⟶ S) (f' : T' ⟶ S') (g' : T' ⟶ T),
     IsPullback (B.inclusion.map g') (B.inclusion.map f') (B.inclusion.map f)
-      (B.inclusion.map g) → IsFinite (B.inclusion.map f) →
+      (B.inclusion.map g) → AlgebraicGeometry.IsFinite (B.inclusion.map f) →
     ∀ F : Sheaf (SmallEtale.topology B T.obj T.property) A,
       Nonempty ((B.smallInverseImage g A).obj ((B.smallPushforward f A).obj F) ≅
         (B.smallPushforward f' A).obj ((B.smallInverseImage g' A).obj F)))
@@ -255,13 +257,13 @@ preserves `P`. Every sheaf on `T'` is the direct image of its inverse image to `
 reduction being a universal homeomorphism, so `f'_*` is `ν'_* q_*` of that inverse image, with
 `q : (T')_red ⟶ (S')_red` finite étale and `ν'` the reduction of `S'`. -/
 theorem prop_smallPushforward_of_split_reduction {T' S' : B.Scheme} (f' : T' ⟶ S')
-    [IsAffine (B.inclusion.obj S')] [IsAffine (B.inclusion.obj T')] {m : ℕ}
+    [AlgebraicGeometry.IsAffine (B.inclusion.obj S')] [AlgebraicGeometry.IsAffine (B.inclusion.obj T')] {m : ℕ}
     (q : (B.inclusion.obj T').nilradical.subscheme ⟶ (B.inclusion.obj S').nilradical.subscheme)
     (e : (B.inclusion.obj T').nilradical.subscheme ≅
       ∐ (fun _ : Fin m ↦ (B.inclusion.obj S').nilradical.subscheme))
     (hq : q ≫ (B.inclusion.obj S').nilradical.subschemeι =
       (B.inclusion.obj T').nilradical.subschemeι ≫ B.inclusion.map f')
-    (he : e.hom ≫ Sigma.desc (fun _ : Fin m ↦ 𝟙 (B.inclusion.obj S').nilradical.subscheme) = q)
+    (he : e.hom ≫ Limits.Sigma.desc (fun _ : Fin m ↦ 𝟙 (B.inclusion.obj S').nilradical.subscheme) = q)
     (G : Sheaf (SmallEtale.topology B T'.obj T'.property) A) (hG : P T' G) :
     P S' ((B.smallPushforward f' A).obj G) := by
   have hZ : B.Contains (B.inclusion.obj T').nilradical.subscheme :=
@@ -279,21 +281,21 @@ theorem prop_smallPushforward_of_split_reduction {T' S' : B.Scheme} (f' : T' ⟶
     inferInstanceAs (UniversalHomeomorphism (B.inclusion.obj T').nilradical.subschemeι)
   have : UniversalHomeomorphism (B.inclusion.map ν'B) :=
     inferInstanceAs (UniversalHomeomorphism (B.inclusion.obj S').nilradical.subschemeι)
-  have hqfin : IsFinite (B.inclusion.map qB) := by
-    change IsFinite q
+  have hqfin : AlgebraicGeometry.IsFinite (B.inclusion.map qB) := by
+    change AlgebraicGeometry.IsFinite q
     rw [← he]
     infer_instance
-  have hqet : Etale (B.inclusion.map qB) := by
-    change Etale q
+  have hqet : AlgebraicGeometry.Etale (B.inclusion.map qB) := by
+    change AlgebraicGeometry.Etale q
     rw [← he]
-    have : IsZariskiLocalAtSource @Etale :=
-      HasRingHomProperty.instIsZariskiLocalAtSource (P := @Etale) (Q := RingHom.Etale)
-    have : Etale (Sigma.desc (fun _ : Fin m ↦ 𝟙 (B.inclusion.obj S').nilradical.subscheme)) :=
-      IsZariskiLocalAtSource.sigmaDesc (P := @Etale.{u}) (fun _ => inferInstance)
+    have : AlgebraicGeometry.IsZariskiLocalAtSource @AlgebraicGeometry.Etale :=
+      AlgebraicGeometry.HasRingHomProperty.instIsZariskiLocalAtSource (P := @AlgebraicGeometry.Etale) (Q := RingHom.Etale)
+    have : AlgebraicGeometry.Etale (Limits.Sigma.desc (fun _ : Fin m ↦ 𝟙 (B.inclusion.obj S').nilradical.subscheme)) :=
+      AlgebraicGeometry.IsZariskiLocalAtSource.sigmaDesc (P := @AlgebraicGeometry.Etale.{u}) (fun _ => inferInstance)
     infer_instance
-  have : IsAffine S'rB.obj :=
-    isAffine_of_isAffineHom (B.inclusion.obj S').nilradical.subschemeι
-  have : IsAffine S'.obj := ‹IsAffine (B.inclusion.obj S')›
+  have : AlgebraicGeometry.IsAffine S'rB.obj :=
+    AlgebraicGeometry.isAffine_of_isAffineHom (B.inclusion.obj S').nilradical.subschemeι
+  have : AlgebraicGeometry.IsAffine S'.obj := ‹AlgebraicGeometry.IsAffine (B.inclusion.obj S')›
   let K := (B.smallInverseImage νB A).obj G
   let L := (B.smallPushforward qB A).obj K
   have := isIso_smallPullbackAdjunction_unit_app_of_universalHomeomorphism B νB A G
@@ -305,8 +307,8 @@ theorem prop_smallPushforward_of_split_reduction {T' S' : B.Scheme} (f' : T' ⟶
       ((smallEtaleSheafPushforwardCompIso B ZB S'rB S' qB ν'B A).app K).symm
   refine hiso S' φ.symm (hdesc ν'B
     (Stacks.Etale.surjective_of_universalHomeomorphism (B.inclusion.map ν'B)).surj
-    (Scheme.compactSpace_of_isAffine _) (quasiSeparatedSpace_of_isAffine _)
-    (Scheme.compactSpace_of_isAffine _) (quasiSeparatedSpace_of_isAffine _) _ ?_)
+    (AlgebraicGeometry.Scheme.compactSpace_of_isAffine _) (AlgebraicGeometry.quasiSeparatedSpace_of_isAffine _)
+    (AlgebraicGeometry.Scheme.compactSpace_of_isAffine _) (AlgebraicGeometry.quasiSeparatedSpace_of_isAffine _) _ ?_)
   exact hiso S'rB (asIso ((B.smallPullbackAdjunction ν'B A).counit.app L)).symm
     (hetale qB hqfin hqet K (hpull νB G hG))
 
@@ -317,36 +319,36 @@ a surjective finite locally free `S'_i ⟶ S_i` over which the reduction of the 
 is split. By Stacks 09YR, 095Q and 0959 it suffices that the direct image along the base change
 `T ×_S S'_i ⟶ S'_i` preserves `P`, which is `prop_smallPushforward_of_split_reduction`. -/
 theorem prop_smallPushforward_of_isAffine {T S : B.Scheme} (f : T ⟶ S)
-    [IsFinite (B.inclusion.map f)] (hfp : FinitePresentation (B.inclusion.map f))
-    [IsAffine (B.inclusion.obj S)] (F : Sheaf (SmallEtale.topology B T.obj T.property) A)
+    [AlgebraicGeometry.IsFinite (B.inclusion.map f)] (hfp : FinitePresentation (B.inclusion.map f))
+    [AlgebraicGeometry.IsAffine (B.inclusion.obj S)] (F : Sheaf (SmallEtale.topology B T.obj T.property) A)
     (hF : P T F) : P S ((B.smallPushforward f A).obj F) := by
   classical
-  have : IsAffine (B.inclusion.obj T) := isAffine_of_isAffineHom (B.inclusion.map f)
+  have : AlgebraicGeometry.IsAffine (B.inclusion.obj T) := AlgebraicGeometry.isAffine_of_isAffineHom (B.inclusion.map f)
   obtain ⟨n, Si, s, hS, -, hcover, hsplit⟩ :=
     exists_finite_affine_stratification_split_reduction (B.inclusion.map f) hfp
-  have : ∀ i, IsAffine (Si i) := fun i => (hS i).1
-  have : ∀ i, IsImmersion (s i) := fun i => (hS i).2.1
+  have : ∀ i, AlgebraicGeometry.IsAffine (Si i) := fun i => (hS i).1
+  have : ∀ i, AlgebraicGeometry.IsImmersion (s i) := fun i => (hS i).2.1
   have hSi : ∀ i, B.Contains (Si i) := fun i =>
     Scheme.size_lt_of_mono_quasiCompact (s i) S.property
   let SB : Fin n → B.Scheme := fun i => B.obj (Si i) (hSi i)
   let sB : ∀ i, SB i ⟶ S := fun i => ObjectProperty.homMk (s i)
-  have : IsAffine S.obj := ‹IsAffine (B.inclusion.obj S)›
-  refine himm S (Scheme.compactSpace_of_isAffine _) (quasiSeparatedSpace_of_isAffine _) _ SB sB
+  have : AlgebraicGeometry.IsAffine S.obj := ‹AlgebraicGeometry.IsAffine (B.inclusion.obj S)›
+  refine himm S (AlgebraicGeometry.Scheme.compactSpace_of_isAffine _) (AlgebraicGeometry.quasiSeparatedSpace_of_isAffine _) _ SB sB
     (fun i => (hS i).2.1) (fun i => (hS i).2.2.2) hcover.symm fun i => ?_
   obtain ⟨S', g, hg, hgf, m, q, e, hq, he⟩ := hsplit i
-  have : IsFinite g :=
+  have : AlgebraicGeometry.IsFinite g :=
     ((Stacks.Morphisms.isFiniteLocallyFree_iff_isFinite_flat_locallyOfFinitePresentation g).mp
       hgf).1
-  have : IsAffine S' := isAffine_of_isAffineHom g
+  have : AlgebraicGeometry.IsAffine S' := AlgebraicGeometry.isAffine_of_isAffineHom g
   have hS' : B.Contains S' := Scheme.size_lt_of_locallyOfFiniteType_of_quasiCompact g (hSi i)
   let S'B : B.Scheme := B.obj S' hS'
   let gB : S'B ⟶ SB i := ObjectProperty.homMk g
-  have : IsAffine (SB i).obj := (hS i).1
-  have : IsAffine S'B.obj := ‹IsAffine S'›
-  refine hdesc gB hg.surj (Scheme.compactSpace_of_isAffine _) (quasiSeparatedSpace_of_isAffine _)
-    (Scheme.compactSpace_of_isAffine _) (quasiSeparatedSpace_of_isAffine _) _ ?_
+  have : AlgebraicGeometry.IsAffine (SB i).obj := (hS i).1
+  have : AlgebraicGeometry.IsAffine S'B.obj := ‹AlgebraicGeometry.IsAffine S'›
+  refine hdesc gB hg.surj (AlgebraicGeometry.Scheme.compactSpace_of_isAffine _) (AlgebraicGeometry.quasiSeparatedSpace_of_isAffine _)
+    (AlgebraicGeometry.Scheme.compactSpace_of_isAffine _) (AlgebraicGeometry.quasiSeparatedSpace_of_isAffine _) _ ?_
   refine hiso S'B ((smallEtaleSheafPullbackCompIso B S'B (SB i) S gB (sB i) A).app _).symm ?_
-  have hT' : B.Contains (pullback (B.inclusion.map f) (g ≫ s i)) :=
+  have hT' : B.Contains (Limits.pullback (B.inclusion.map f) (g ≫ s i)) :=
     Scheme.size_pullback_lt _ _ T.property hS'
   let T'B : B.Scheme := B.obj _ hT'
   let f'B : T'B ⟶ S'B := ObjectProperty.homMk (pullback.snd (B.inclusion.map f) (g ≫ s i))
@@ -354,10 +356,10 @@ theorem prop_smallPushforward_of_isAffine {T S : B.Scheme} (f : T ⟶ S)
   obtain ⟨φ⟩ := hbc f (gB ≫ sB i) f'B g'B
     (IsPullback.of_hasPullback (B.inclusion.map f) (g ≫ s i)) inferInstance F
   refine hiso S'B φ.symm ?_
-  have : IsAffine (B.inclusion.obj S'B) := ‹IsAffine S'›
-  have : IsFinite (B.inclusion.map f'B) :=
-    inferInstanceAs (IsFinite (pullback.snd (B.inclusion.map f) (g ≫ s i)))
-  have : IsAffine (B.inclusion.obj T'B) := isAffine_of_isAffineHom (B.inclusion.map f'B)
+  have : AlgebraicGeometry.IsAffine (B.inclusion.obj S'B) := ‹AlgebraicGeometry.IsAffine S'›
+  have : AlgebraicGeometry.IsFinite (B.inclusion.map f'B) :=
+    inferInstanceAs (AlgebraicGeometry.IsFinite (pullback.snd (B.inclusion.map f) (g ≫ s i)))
+  have : AlgebraicGeometry.IsAffine (B.inclusion.obj T'B) := AlgebraicGeometry.isAffine_of_isAffineHom (B.inclusion.map f'B)
   exact prop_smallPushforward_of_split_reduction B A P hiso hpull hdesc hetale f'B q e hq he _
     (hpull g'B F hF)
 
@@ -374,19 +376,19 @@ By the open covering condition and the base change of a finite direct image alon
 an affine open covering of the base, it suffices to treat an affine base, which is
 `prop_smallPushforward_of_isAffine`. -/
 theorem prop_smallPushforward_of_isFinite_of_finitePresentation {T S : B.Scheme} (f : T ⟶ S)
-    [IsFinite (B.inclusion.map f)] (hfp : FinitePresentation (B.inclusion.map f))
+    [AlgebraicGeometry.IsFinite (B.inclusion.map f)] (hfp : FinitePresentation (B.inclusion.map f))
     (F : Sheaf (SmallEtale.topology B T.obj T.property) A) (hF : P T F) :
     P S ((B.smallPushforward f A).obj F) := by
-  have : LocallyOfFinitePresentation (B.inclusion.map f) := hfp.1
-  have : QuasiCompact (B.inclusion.map f) := hfp.2.1
-  have : QuasiSeparated (B.inclusion.map f) := hfp.2.2
+  have : AlgebraicGeometry.LocallyOfFinitePresentation (B.inclusion.map f) := hfp.1
+  have : AlgebraicGeometry.QuasiCompact (B.inclusion.map f) := hfp.2.1
+  have : AlgebraicGeometry.QuasiSeparated (B.inclusion.map f) := hfp.2.2
   let 𝒰 := (B.inclusion.obj S).affineOpenCover.openCover
   have hUc : ∀ i, B.Contains (𝒰.X i) := fun i =>
     Scheme.size_lt_of_isOpenImmersion (𝒰.f i) S.property
   let U : 𝒰.I₀ → B.Scheme := fun i => B.obj (𝒰.X i) (hUc i)
   let j : ∀ i, U i ⟶ S := fun i => ObjectProperty.homMk (𝒰.f i)
   refine hopen S _ U j (fun i => 𝒰.map_prop i) 𝒰.iUnion_range.symm fun i => ?_
-  have hTi : B.Contains (pullback (B.inclusion.map f) (𝒰.f i)) :=
+  have hTi : B.Contains (Limits.pullback (B.inclusion.map f) (𝒰.f i)) :=
     Scheme.size_pullback_lt _ _ T.property (hUc i)
   let TB : B.Scheme := B.obj _ hTi
   let fB : TB ⟶ U i := ObjectProperty.homMk (pullback.snd (B.inclusion.map f) (𝒰.f i))
@@ -394,9 +396,9 @@ theorem prop_smallPushforward_of_isFinite_of_finitePresentation {T S : B.Scheme}
   obtain ⟨φ⟩ := hbc f (j i) fB gB
     (IsPullback.of_hasPullback (B.inclusion.map f) (𝒰.f i)) inferInstance F
   refine hiso (U i) φ.symm ?_
-  have : IsAffine (B.inclusion.obj (U i)) := Scheme.isAffine_affineCover (B.inclusion.obj S) i
-  have : IsFinite (B.inclusion.map fB) :=
-    inferInstanceAs (IsFinite (pullback.snd (B.inclusion.map f) (𝒰.f i)))
+  have : AlgebraicGeometry.IsAffine (B.inclusion.obj (U i)) := AlgebraicGeometry.Scheme.isAffine_affineCover (B.inclusion.obj S) i
+  have : AlgebraicGeometry.IsFinite (B.inclusion.map fB) :=
+    inferInstanceAs (AlgebraicGeometry.IsFinite (pullback.snd (B.inclusion.map f) (𝒰.f i)))
   have hfpB : FinitePresentation (B.inclusion.map fB) :=
     show FinitePresentation (pullback.snd (B.inclusion.map f) (𝒰.f i)) from
       ⟨inferInstance, inferInstance, inferInstance⟩
@@ -435,7 +437,7 @@ morphism of a big étale site. If `ℱ` is a constructible abelian sheaf on `T_�
 is a constructible abelian sheaf on `S_étale`. -/
 @[stacks 095R "abelian groups"]
 theorem isConstructibleAbelianSheaf_pushforward_of_isFinite_of_finitePresentation {T S : B.Scheme}
-    (f : T ⟶ S) [IsFinite (B.inclusion.map f)] (hfp : FinitePresentation (B.inclusion.map f))
+    (f : T ⟶ S) [AlgebraicGeometry.IsFinite (B.inclusion.map f)] (hfp : FinitePresentation (B.inclusion.map f))
     (F : Sheaf (SmallEtale.topology B T.obj T.property) AddCommGrpCat.{u + 1})
     (hF : IsConstructibleAbelianSheaf B T F) :
     IsConstructibleAbelianSheaf B S ((B.smallPushforward f AddCommGrpCat.{u + 1}).obj F) :=
@@ -481,8 +483,8 @@ omit [IsNoetherianRing Λ] in
 structure carries the module base change comparison to the abelian one
 (`Stacks.EtaleCohomology.etaleModuleForgetInverseImageIso_comp_map_etaleModuleBaseChange`), which
 is invertible for a finite morphism, and reflects isomorphisms. -/
-theorem isIso_etaleModuleBaseChange_app_of_isPullback_of_isFinite {X X' Y Y' : Scheme.{u}}
-    (f : X ⟶ Y) (g : Y' ⟶ Y) (g' : X' ⟶ X) (f' : X' ⟶ Y') (sq : IsPullback g' f' f g) [IsFinite f]
+theorem isIso_etaleModuleBaseChange_app_of_isPullback_of_isFinite {X X' Y Y' : AlgebraicGeometry.Scheme.{u}}
+    (f : X ⟶ Y) (g : Y' ⟶ Y) (g' : X' ⟶ X) (f' : X' ⟶ Y') (sq : IsPullback g' f' f g) [AlgebraicGeometry.IsFinite f]
     (M : Stacks.EtaleCohomology.EtaleModules.{u, u + 1} Λ X) :
     IsIso ((Stacks.EtaleCohomology.etaleModuleBaseChange Λ f f' g g' sq.w.symm).app M) := by
   have h1 : IsIso (Stacks.EtaleCohomology.etaleAbelianBaseChange.{u, u + 1} f g g' f' sq.w) :=
@@ -512,7 +514,7 @@ constructible sheaf of `Λ`-modules on `T_étale`, then `f_*ℱ` is a constructi
   sga "4 IX 2.14" "(i), A-module variant",
   sga "5 I 1.14" "b)"]
 theorem isConstructibleModuleSheaf_pushforward_of_isFinite_of_finitePresentation {T S : B.Scheme}
-    (f : T ⟶ S) [IsFinite (B.inclusion.map f)] (hfp : FinitePresentation (B.inclusion.map f))
+    (f : T ⟶ S) [AlgebraicGeometry.IsFinite (B.inclusion.map f)] (hfp : FinitePresentation (B.inclusion.map f))
     (F : Sheaf (SmallEtale.topology B T.obj T.property) (ModuleCat.{u + 1} Λ))
     (hF : IsConstructibleModuleSheaf B T Λ F) :
     IsConstructibleModuleSheaf B S Λ ((B.smallPushforward f (ModuleCat.{u + 1} Λ)).obj F) :=
@@ -544,3 +546,4 @@ end Modules
 end AlgebraicGeometry
 
 end
+end Stacks

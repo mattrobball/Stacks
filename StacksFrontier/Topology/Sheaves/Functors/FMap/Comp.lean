@@ -61,6 +61,7 @@ presheaf morphism `G ⟶ (pushforward f).obj F`; under this identification the c
 
 @[expose] public section
 
+namespace Stacks
 open TopologicalSpace CategoryTheory Opposite
 
 /-! ### `f`-maps -/
@@ -177,3 +178,4 @@ theorem fMapComp_app {C : Type*} [Category C] {X Y Z : TopCat}
     (fMapComp f g F G H φ ψ).hom.app W =
       ψ.hom.app W ≫ φ.hom.app (op ((Opens.map g).obj W.unop)) :=
   rfl
+end Stacks

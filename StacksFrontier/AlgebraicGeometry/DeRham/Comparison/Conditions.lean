@@ -196,77 +196,77 @@ variable {X Y : Scheme.{u}} (f : Y ⟶ X)
 
 /-- The graded algebra `f^*Ω^•_{X/ℤ}`: the pullback along `f` of the algebra of absolute
 differential forms of `X`. -/
-noncomputable abbrev pullbackFormsAlgebra :
-    SheafOfModules.GradedAlgebra.{u, u} Y.ringCatSheaf :=
-  Stacks.Conormal.gradedPullback f (absoluteDifferentialFormsAlgebra X)
+noncomputable abbrev _root_.Stacks.AlgebraicGeometry.Scheme.Hom.pullbackFormsAlgebra :
+    Stacks.SheafOfModules.GradedAlgebra.{u, u} Y.ringCatSheaf :=
+  Stacks.Conormal.gradedPullback f (Stacks.AlgebraicGeometry.Scheme.absoluteDifferentialFormsAlgebra X)
 
 /-- The sheaf `f^*Ω^n_{X/ℤ}` of pulled-back absolute differential `n`-forms. -/
-noncomputable abbrev pullbackForms (n : ℤ) : Y.Modules :=
-  (Scheme.Modules.pullback f).obj (absoluteDifferentialForms X n)
+noncomputable abbrev _root_.Stacks.AlgebraicGeometry.Scheme.Hom.pullbackForms (n : ℤ) : Y.Modules :=
+  (Scheme.Modules.pullback f).obj (Stacks.AlgebraicGeometry.Scheme.absoluteDifferentialForms X n)
 
 /-- The pieces of `f^*Ω^•_{X/ℤ}` are the sheaves `f^*Ω^n_{X/ℤ}`. -/
-theorem pullbackFormsAlgebra_piece (n : ℤ) :
-    (pullbackFormsAlgebra f).piece n = f.pullbackForms n :=
+theorem _root_.Stacks.AlgebraicGeometry.Scheme.Hom.pullbackFormsAlgebra_piece (n : ℤ) :
+    (Stacks.AlgebraicGeometry.Scheme.Hom.pullbackFormsAlgebra f).piece n = (Stacks.AlgebraicGeometry.Scheme.Hom.pullbackForms f n) :=
   rfl
 
 /-- The sheaf `f^*Ω^n_{X/ℤ} ⊗_{𝒪_Y} L`, the target of the maps of Section 0FL7. -/
-noncomputable abbrev twistedPullbackForms (L : Y.Modules) (n : ℤ) : Y.Modules :=
-  f.pullbackForms n ⊗ L
+noncomputable abbrev _root_.Stacks.AlgebraicGeometry.Scheme.Hom.twistedPullbackForms (L : Y.Modules) (n : ℤ) : Y.Modules :=
+  (Stacks.AlgebraicGeometry.Scheme.Hom.pullbackForms f n) ⊗ L
 
 /-- `f^*Ω^n_{X/ℤ} ⊗ L` is the tensor product sheaf. -/
-theorem twistedPullbackForms_eq (L : Y.Modules) (n : ℤ) :
-    f.twistedPullbackForms L n =
-      ((Stacks.SheafOfModules.Tensor.sheafTensor Y.sheaf).obj (f.pullbackForms n)).obj L :=
+theorem _root_.Stacks.AlgebraicGeometry.Scheme.Hom.twistedPullbackForms_eq (L : Y.Modules) (n : ℤ) :
+    (Stacks.AlgebraicGeometry.Scheme.Hom.twistedPullbackForms f L n) =
+      ((Stacks.SheafOfModules.Tensor.sheafTensor Y.sheaf).obj ((Stacks.AlgebraicGeometry.Scheme.Hom.pullbackForms f n))).obj L :=
   rfl
 
 variable (L : Y.Modules)
 
 /-- The local pure tensor `ω ⊗ t` of a local section `ω` of `f^*Ω^n_{X/ℤ}` and a local section
 `t` of `L`. -/
-noncomputable abbrev twistedPullbackFormsTmul (n : ℤ) (V : Y.Opens)
-    (ω : (f.pullbackForms n).val.obj (op V)) (t : L.val.obj (op V)) :
-    (f.twistedPullbackForms L n).val.obj (op V) :=
-  tmul Y.toRingedSpace (f.pullbackForms n) L (op V) ω t
+noncomputable abbrev _root_.Stacks.AlgebraicGeometry.Scheme.Hom.twistedPullbackFormsTmul (n : ℤ) (V : Y.Opens)
+    (ω : ((Stacks.AlgebraicGeometry.Scheme.Hom.pullbackForms f n)).val.obj (op V)) (t : L.val.obj (op V)) :
+    ((Stacks.AlgebraicGeometry.Scheme.Hom.twistedPullbackForms f L n)).val.obj (op V) :=
+  tmul Y.toRingedSpace ((Stacks.AlgebraicGeometry.Scheme.Hom.pullbackForms f n)) L (op V) ω t
 
 /-- Local pure tensors in `f^*Ω^n_{X/ℤ} ⊗ L` are the images of pure tensors under the unit of the
 sheafification defining the tensor product sheaf. -/
-theorem twistedPullbackFormsTmul_eq (n : ℤ) (V : Y.Opens) (ω : (f.pullbackForms n).val.obj (op V))
+theorem _root_.Stacks.AlgebraicGeometry.Scheme.Hom.twistedPullbackFormsTmul_eq (n : ℤ) (V : Y.Opens) (ω : ((Stacks.AlgebraicGeometry.Scheme.Hom.pullbackForms f n)).val.obj (op V))
     (t : L.val.obj (op V)) :
-    f.twistedPullbackFormsTmul L n V ω t =
-      PresheafOfModules.Hom.app (PresheafOfModules.tensorSheafUnit (f.pullbackForms n) L) (op V)
+    (Stacks.AlgebraicGeometry.Scheme.Hom.twistedPullbackFormsTmul f L n V ω t) =
+      PresheafOfModules.Hom.app (Stacks.PresheafOfModules.tensorSheafUnit ((Stacks.AlgebraicGeometry.Scheme.Hom.pullbackForms f n)) L) (op V)
         (ω ⊗ₜ t) :=
   rfl
 
 /-- **The maps of Stacks Section 0FL7**: a family of `𝒪_Y`-linear maps
 `c^p : Ω^p_{Y/ℤ} ⟶ f^*Ω^p_{X/ℤ} ⊗ L`, one for each `p ≥ 0`. -/
-abbrev GarelMaps : Type u :=
-  ∀ p : ℕ, absoluteDifferentialForms Y p ⟶ f.twistedPullbackForms L p
+abbrev _root_.Stacks.AlgebraicGeometry.Scheme.Hom.GarelMaps : Type u :=
+  ∀ p : ℕ, Stacks.AlgebraicGeometry.Scheme.absoluteDifferentialForms Y p ⟶ (Stacks.AlgebraicGeometry.Scheme.Hom.twistedPullbackForms f L p)
 
 end Scheme.Hom
 
 /-- The morphism `𝒪_Y ⟶ L` of a global section `δ` of `L`, carrying `1` to `δ`. -/
-noncomputable def Scheme.Modules.globalSectionHom {Y : Scheme.{u}} (L : Y.Modules)
+noncomputable def _root_.Stacks.AlgebraicGeometry.Scheme.Modules.globalSectionHom {Y : Scheme.{u}} (L : Y.Modules)
     (δ : Γ(L, ⊤)) : 𝟙_ Y.Modules ⟶ L :=
-  L.unitHomEquiv.symm (Scheme.Modules.sectionsTopEquiv L δ)
+  L.unitHomEquiv.symm (Stacks.AlgebraicGeometry.Scheme.Modules.sectionsTopEquiv L δ)
 
 namespace Scheme.Modules
 
 variable {Y : Scheme.{u}}
 
 /-- The morphism of a global section carries the global unit section to it. -/
-theorem globalSectionHom_val_app_oneSec (L : Y.Modules) (δ : Γ(L, ⊤)) :
-    (globalSectionHom L δ).val.app (op ⊤) (oneSec Y.toRingedSpace (op ⊤)) = δ := by
-  have h : (globalSectionHom L δ).val.app (op ⊤) (oneSec Y.toRingedSpace (op ⊤)) =
-      (1 : Y.ringCatSheaf.obj.obj (op ⊤)) • (sectionsTopEquiv L δ).eval (op ⊤) := rfl
+theorem _root_.Stacks.AlgebraicGeometry.Scheme.Modules.globalSectionHom_val_app_oneSec (L : Y.Modules) (δ : Γ(L, ⊤)) :
+    (Stacks.AlgebraicGeometry.Scheme.Modules.globalSectionHom L δ).val.app (op ⊤) (oneSec Y.toRingedSpace (op ⊤)) = δ := by
+  have h : (Stacks.AlgebraicGeometry.Scheme.Modules.globalSectionHom L δ).val.app (op ⊤) (oneSec Y.toRingedSpace (op ⊤)) =
+      (1 : Y.ringCatSheaf.obj.obj (op ⊤)) • (Stacks.AlgebraicGeometry.Scheme.Modules.sectionsTopEquiv L δ).eval (op ⊤) := rfl
   exact h.trans ((one_smul _ _).trans
     ((Stacks.SheafOfModules.FiniteTypeKernel.sectionsEquivOfTerminal L
       (Limits.isTerminalTop (α := Y.Opens))).apply_symm_apply δ))
 
 /-- Two morphisms out of the structure sheaf agreeing on the global unit section are equal. -/
-theorem unit_hom_ext {M : Y.Modules} {φ ψ : 𝟙_ Y.Modules ⟶ M}
+theorem _root_.Stacks.AlgebraicGeometry.Scheme.Modules.unit_hom_ext {M : Y.Modules} {φ ψ : 𝟙_ Y.Modules ⟶ M}
     (h : φ.val.app (op ⊤) (oneSec Y.toRingedSpace (op ⊤)) =
       ψ.val.app (op ⊤) (oneSec Y.toRingedSpace (op ⊤))) : φ = ψ :=
-  M.unitHomEquiv.injective ((sectionsTopEquiv M).symm.injective h)
+  M.unitHomEquiv.injective ((Stacks.AlgebraicGeometry.Scheme.Modules.sectionsTopEquiv M).symm.injective h)
 
 end Scheme.Modules
 
@@ -278,163 +278,163 @@ variable {X Y : Scheme.{u}} (f : Y ⟶ X) {L : Y.Modules}
 variable {f} in
 /-- **Condition (0H9C) of Stacks Section 0FL7**: `c^0(1) = 1 ⊗ δ`, as an equation of morphisms
 out of the structure sheaf. -/
-def GarelMaps.IsNormalized (δ : Γ(L, ⊤)) (c : f.GarelMaps L) : Prop :=
-  oneMorphism (absoluteDifferentialFormsAlgebra Y) ≫ c 0 =
-    Scheme.Modules.globalSectionHom L δ ≫ (λ_ L).inv ≫
-      (oneMorphism (pullbackFormsAlgebra f) ▷ L)
+def _root_.Stacks.AlgebraicGeometry.Scheme.Hom.GarelMaps.IsNormalized (δ : Γ(L, ⊤)) (c : (Stacks.AlgebraicGeometry.Scheme.Hom.GarelMaps f L)) : Prop :=
+  oneMorphism (Stacks.AlgebraicGeometry.Scheme.absoluteDifferentialFormsAlgebra Y) ≫ c 0 =
+    Stacks.AlgebraicGeometry.Scheme.Modules.globalSectionHom L δ ≫ (λ_ L).inv ≫
+      (oneMorphism (Stacks.AlgebraicGeometry.Scheme.Hom.pullbackFormsAlgebra f) ▷ L)
 
 /-- The left action of `f^*Ω^q_{X/ℤ}` on `Ω^p_{Y/ℤ}`: the canonical map
 `f^*Ω^q_{X/ℤ} ⟶ Ω^q_{Y/ℤ}` followed by the product of `Ω^•_{Y/ℤ}`, `ω ⊗ η ↦ ω ∧ η`. -/
-noncomputable def absoluteFormsAction (q p : ℕ) :
-    f.pullbackForms q ⊗ absoluteDifferentialForms Y p ⟶ absoluteDifferentialForms Y (q + p : ℕ) :=
-  (f.absoluteFormsMap q ▷ absoluteDifferentialForms Y p) ≫
-    mulHom (absoluteDifferentialFormsAlgebra Y) q p ≫
-      eqToHom (congrArg (absoluteDifferentialForms Y) (Nat.cast_add q p).symm)
+noncomputable def _root_.Stacks.AlgebraicGeometry.Scheme.Hom.absoluteFormsAction (q p : ℕ) :
+    (Stacks.AlgebraicGeometry.Scheme.Hom.pullbackForms f q) ⊗ Stacks.AlgebraicGeometry.Scheme.absoluteDifferentialForms Y p ⟶ Stacks.AlgebraicGeometry.Scheme.absoluteDifferentialForms Y (q + p : ℕ) :=
+  ((Stacks.AlgebraicGeometry.Scheme.Hom.absoluteFormsMap f q) ▷ Stacks.AlgebraicGeometry.Scheme.absoluteDifferentialForms Y p) ≫
+    mulHom (Stacks.AlgebraicGeometry.Scheme.absoluteDifferentialFormsAlgebra Y) q p ≫
+      eqToHom (congrArg (Stacks.AlgebraicGeometry.Scheme.absoluteDifferentialForms Y) (Nat.cast_add q p).symm)
 
 variable (L) in
 /-- The left action of `f^*Ω^q_{X/ℤ}` on `f^*Ω^p_{X/ℤ} ⊗ L`: the product of `f^*Ω^•_{X/ℤ}`
 tensored with the identity of `L`, `ω ⊗ (α ⊗ t) ↦ (ω ∧ α) ⊗ t`. -/
-noncomputable def twistedPullbackFormsMul (q p : ℕ) :
-    f.pullbackForms q ⊗ f.twistedPullbackForms L p ⟶ f.twistedPullbackForms L (q + p : ℕ) :=
-  (α_ _ _ _).inv ≫ (mulHom (pullbackFormsAlgebra f) q p ▷ L) ≫
-    eqToHom (congrArg (f.twistedPullbackForms L) (Nat.cast_add q p).symm)
+noncomputable def _root_.Stacks.AlgebraicGeometry.Scheme.Hom.twistedPullbackFormsMul (q p : ℕ) :
+    (Stacks.AlgebraicGeometry.Scheme.Hom.pullbackForms f q) ⊗ (Stacks.AlgebraicGeometry.Scheme.Hom.twistedPullbackForms f L p) ⟶ (Stacks.AlgebraicGeometry.Scheme.Hom.twistedPullbackForms f L (q + p : ℕ)) :=
+  (α_ _ _ _).inv ≫ (mulHom (Stacks.AlgebraicGeometry.Scheme.Hom.pullbackFormsAlgebra f) q p ▷ L) ≫
+    eqToHom (congrArg ((Stacks.AlgebraicGeometry.Scheme.Hom.twistedPullbackForms f L)) (Nat.cast_add q p).symm)
 
 variable {f} in
 /-- **Condition (0H9D) of Stacks Section 0FL7**: `c^{q+p}(ω ∧ η) = ω ∧ c^p(η)`, as an equation
 of morphisms out of `f^*Ω^q_{X/ℤ} ⊗ Ω^p_{Y/ℤ}`. -/
-def GarelMaps.IsMultiplicative (c : f.GarelMaps L) : Prop :=
-  ∀ q p : ℕ, absoluteFormsAction f q p ≫ c (q + p) =
-    (f.pullbackForms q ◁ c p) ≫ twistedPullbackFormsMul f L q p
+def _root_.Stacks.AlgebraicGeometry.Scheme.Hom.GarelMaps.IsMultiplicative (c : (Stacks.AlgebraicGeometry.Scheme.Hom.GarelMaps f L)) : Prop :=
+  ∀ q p : ℕ, Stacks.AlgebraicGeometry.Scheme.Hom.absoluteFormsAction f q p ≫ c (q + p) =
+    ((Stacks.AlgebraicGeometry.Scheme.Hom.pullbackForms f q) ◁ c p) ≫ Stacks.AlgebraicGeometry.Scheme.Hom.twistedPullbackFormsMul f L q p
 
 variable {f} in
 /-- **Condition (0H9C) on global sections**: the unit of `Ω^•_{Y/ℤ}` is carried to `1 ⊗ δ`. -/
-theorem GarelMaps.isNormalized_iff (δ : Γ(L, ⊤)) (c : f.GarelMaps L) :
+theorem _root_.Stacks.AlgebraicGeometry.Scheme.Hom.GarelMaps.isNormalized_iff (δ : Γ(L, ⊤)) (c : (Stacks.AlgebraicGeometry.Scheme.Hom.GarelMaps f L)) :
     c.IsNormalized δ ↔
-      (c 0).val.app (op ⊤) ((absoluteDifferentialFormsAlgebra Y).one.eval (op ⊤)) =
-        f.twistedPullbackFormsTmul L 0 ⊤ ((pullbackFormsAlgebra f).one.eval (op ⊤)) δ := by
-  have hL : (oneMorphism (absoluteDifferentialFormsAlgebra Y) ≫ c 0).val.app (op ⊤)
+      (c 0).val.app (op ⊤) ((Stacks.AlgebraicGeometry.Scheme.absoluteDifferentialFormsAlgebra Y).one.eval (op ⊤)) =
+        (Stacks.AlgebraicGeometry.Scheme.Hom.twistedPullbackFormsTmul f L 0) ⊤ ((Stacks.AlgebraicGeometry.Scheme.Hom.pullbackFormsAlgebra f).one.eval (op ⊤)) δ := by
+  have hL : (oneMorphism (Stacks.AlgebraicGeometry.Scheme.absoluteDifferentialFormsAlgebra Y) ≫ c 0).val.app (op ⊤)
       (oneSec Y.toRingedSpace (op ⊤)) =
-        (c 0).val.app (op ⊤) ((absoluteDifferentialFormsAlgebra Y).one.eval (op ⊤)) :=
+        (c 0).val.app (op ⊤) ((Stacks.AlgebraicGeometry.Scheme.absoluteDifferentialFormsAlgebra Y).one.eval (op ⊤)) :=
     congrArg ((c 0).val.app (op ⊤)) (oneMorphism_val_app_oneSec _ (op ⊤))
-  have hR : (Scheme.Modules.globalSectionHom L δ ≫ (λ_ L).inv ≫
-      (oneMorphism (pullbackFormsAlgebra f) ▷ L)).val.app (op ⊤)
+  have hR : (Stacks.AlgebraicGeometry.Scheme.Modules.globalSectionHom L δ ≫ (λ_ L).inv ≫
+      (oneMorphism (Stacks.AlgebraicGeometry.Scheme.Hom.pullbackFormsAlgebra f) ▷ L)).val.app (op ⊤)
       (oneSec Y.toRingedSpace (op ⊤)) =
-        f.twistedPullbackFormsTmul L 0 ⊤ ((pullbackFormsAlgebra f).one.eval (op ⊤)) δ := by
-    refine (congrArg (fun x => (oneMorphism (pullbackFormsAlgebra f) ▷ L).val.app (op ⊤)
-      ((λ_ L).inv.val.app (op ⊤) x)) (Scheme.Modules.globalSectionHom_val_app_oneSec L δ)).trans
+        (Stacks.AlgebraicGeometry.Scheme.Hom.twistedPullbackFormsTmul f L 0) ⊤ ((Stacks.AlgebraicGeometry.Scheme.Hom.pullbackFormsAlgebra f).one.eval (op ⊤)) δ := by
+    refine (congrArg (fun x => (oneMorphism (Stacks.AlgebraicGeometry.Scheme.Hom.pullbackFormsAlgebra f) ▷ L).val.app (op ⊤)
+      ((λ_ L).inv.val.app (op ⊤) x)) (Stacks.AlgebraicGeometry.Scheme.Modules.globalSectionHom_val_app_oneSec L δ)).trans
       ?_
-    refine (congrArg (fun x => (oneMorphism (pullbackFormsAlgebra f) ▷ L).val.app (op ⊤) x)
+    refine (congrArg (fun x => (oneMorphism (Stacks.AlgebraicGeometry.Scheme.Hom.pullbackFormsAlgebra f) ▷ L).val.app (op ⊤) x)
       (leftUnitor_inv_tmul (Z := Y.toRingedSpace) L (op ⊤) δ)).trans ?_
     refine (whiskerRight_tmul _ _ _ _).trans ?_
-    exact congrArg (fun x => tmul Y.toRingedSpace (f.pullbackForms 0) L (op ⊤) x δ)
+    exact congrArg (fun x => tmul Y.toRingedSpace ((Stacks.AlgebraicGeometry.Scheme.Hom.pullbackForms f 0)) L (op ⊤) x δ)
       (oneMorphism_val_app_oneSec _ (op ⊤))
   exact ⟨fun h => hL.symm.trans ((congrArg (fun φ => φ.val.app (op ⊤)
       (oneSec Y.toRingedSpace (op ⊤))) h).trans hR),
-    fun h => Scheme.Modules.unit_hom_ext (hL.trans (h.trans hR.symm))⟩
+    fun h => Stacks.AlgebraicGeometry.Scheme.Modules.unit_hom_ext (hL.trans (h.trans hR.symm))⟩
 
 /-- The action of `f^*Ω^q_{X/ℤ}` on `Ω^p_{Y/ℤ}` on a local pure tensor. -/
-theorem absoluteFormsAction_tmul (q p : ℕ) (V : Y.Opens) (ω : (f.pullbackForms q).val.obj (op V))
-    (η : (absoluteDifferentialForms Y p).val.obj (op V)) :
-    (f.absoluteFormsAction q p).val.app (op V)
-        (tmul Y.toRingedSpace (f.pullbackForms q) (absoluteDifferentialForms Y p) (op V) ω η) =
-      (eqToHom (congrArg (absoluteDifferentialForms Y) (Nat.cast_add q p).symm)).val.app (op V)
-        (((absoluteDifferentialFormsAlgebra Y).mul q p).app (op V)
-          ((f.absoluteFormsMap q).val.app (op V) ω) η) := by
-  have h1 : (f.absoluteFormsMap q ▷ absoluteDifferentialForms Y p).val.app (op V)
-      (tmul Y.toRingedSpace (f.pullbackForms q) (absoluteDifferentialForms Y p) (op V) ω η) =
-        tmul Y.toRingedSpace (absoluteDifferentialForms Y q) (absoluteDifferentialForms Y p)
-          (op V) ((f.absoluteFormsMap q).val.app (op V) ω) η :=
-    whiskerRight_tmul (Z := Y.toRingedSpace) (A := f.pullbackForms q)
-      (A' := absoluteDifferentialForms Y q) (B := absoluteDifferentialForms Y p)
-      (f.absoluteFormsMap q) (op V) ω η
-  have h2 := mulHom_tmul (absoluteDifferentialFormsAlgebra Y) q p (op V)
-    ((f.absoluteFormsMap q).val.app (op V) ω) η
-  have h3 := (congrArg ((mulHom (absoluteDifferentialFormsAlgebra Y) q p).val.app (op V))
+theorem _root_.Stacks.AlgebraicGeometry.Scheme.Hom.absoluteFormsAction_tmul (q p : ℕ) (V : Y.Opens) (ω : ((Stacks.AlgebraicGeometry.Scheme.Hom.pullbackForms f q)).val.obj (op V))
+    (η : (Stacks.AlgebraicGeometry.Scheme.absoluteDifferentialForms Y p).val.obj (op V)) :
+    ((Stacks.AlgebraicGeometry.Scheme.Hom.absoluteFormsAction f q p)).val.app (op V)
+        (tmul Y.toRingedSpace ((Stacks.AlgebraicGeometry.Scheme.Hom.pullbackForms f q)) (Stacks.AlgebraicGeometry.Scheme.absoluteDifferentialForms Y p) (op V) ω η) =
+      (eqToHom (congrArg (Stacks.AlgebraicGeometry.Scheme.absoluteDifferentialForms Y) (Nat.cast_add q p).symm)).val.app (op V)
+        (((Stacks.AlgebraicGeometry.Scheme.absoluteDifferentialFormsAlgebra Y).mul q p).app (op V)
+          (((Stacks.AlgebraicGeometry.Scheme.Hom.absoluteFormsMap f q)).val.app (op V) ω) η) := by
+  have h1 : ((Stacks.AlgebraicGeometry.Scheme.Hom.absoluteFormsMap f q) ▷ Stacks.AlgebraicGeometry.Scheme.absoluteDifferentialForms Y p).val.app (op V)
+      (tmul Y.toRingedSpace ((Stacks.AlgebraicGeometry.Scheme.Hom.pullbackForms f q)) (Stacks.AlgebraicGeometry.Scheme.absoluteDifferentialForms Y p) (op V) ω η) =
+        tmul Y.toRingedSpace (Stacks.AlgebraicGeometry.Scheme.absoluteDifferentialForms Y q) (Stacks.AlgebraicGeometry.Scheme.absoluteDifferentialForms Y p)
+          (op V) (((Stacks.AlgebraicGeometry.Scheme.Hom.absoluteFormsMap f q)).val.app (op V) ω) η :=
+    whiskerRight_tmul (Z := Y.toRingedSpace) (A := (Stacks.AlgebraicGeometry.Scheme.Hom.pullbackForms f q))
+      (A' := Stacks.AlgebraicGeometry.Scheme.absoluteDifferentialForms Y q) (B := Stacks.AlgebraicGeometry.Scheme.absoluteDifferentialForms Y p)
+      ((Stacks.AlgebraicGeometry.Scheme.Hom.absoluteFormsMap f q)) (op V) ω η
+  have h2 := mulHom_tmul (Stacks.AlgebraicGeometry.Scheme.absoluteDifferentialFormsAlgebra Y) q p (op V)
+    (((Stacks.AlgebraicGeometry.Scheme.Hom.absoluteFormsMap f q)).val.app (op V) ω) η
+  have h3 := (congrArg ((mulHom (Stacks.AlgebraicGeometry.Scheme.absoluteDifferentialFormsAlgebra Y) q p).val.app (op V))
     h1).trans h2
-  have h4 := congrArg ((eqToHom (congrArg (absoluteDifferentialForms Y)
+  have h4 := congrArg ((eqToHom (congrArg (Stacks.AlgebraicGeometry.Scheme.absoluteDifferentialForms Y)
     (Nat.cast_add q p).symm)).val.app (op V)) h3
   exact h4
 
 variable (L) in
 /-- The action of `f^*Ω^q_{X/ℤ}` on `f^*Ω^p_{X/ℤ} ⊗ L` on a local pure tensor. -/
-theorem twistedPullbackFormsMul_tmul (q p : ℕ) (V : Y.Opens)
-    (ω : (f.pullbackForms q).val.obj (op V)) (α : (f.pullbackForms p).val.obj (op V))
+theorem _root_.Stacks.AlgebraicGeometry.Scheme.Hom.twistedPullbackFormsMul_tmul (q p : ℕ) (V : Y.Opens)
+    (ω : ((Stacks.AlgebraicGeometry.Scheme.Hom.pullbackForms f q)).val.obj (op V)) (α : ((Stacks.AlgebraicGeometry.Scheme.Hom.pullbackForms f p)).val.obj (op V))
     (t : L.val.obj (op V)) :
-    (f.twistedPullbackFormsMul L q p).val.app (op V)
-        (tmul Y.toRingedSpace (f.pullbackForms q) (f.twistedPullbackForms L p) (op V) ω
-          (f.twistedPullbackFormsTmul L p V α t)) =
-      (eqToHom (congrArg (f.twistedPullbackForms L) (Nat.cast_add q p).symm)).val.app (op V)
-        (f.twistedPullbackFormsTmul L (q + p) V
-          (((pullbackFormsAlgebra f).mul q p).app (op V) ω α) t) := by
-  have h1 : (α_ (f.pullbackForms q) (f.pullbackForms p) L).inv.val.app (op V)
-      (tmul Y.toRingedSpace (f.pullbackForms q) (f.twistedPullbackForms L p) (op V) ω
-          (f.twistedPullbackFormsTmul L p V α t)) =
-        tmul Y.toRingedSpace (f.pullbackForms q ⊗ f.pullbackForms p) L (op V)
-          (tmul Y.toRingedSpace (f.pullbackForms q) (f.pullbackForms p) (op V) ω α) t :=
+    ((Stacks.AlgebraicGeometry.Scheme.Hom.twistedPullbackFormsMul f L q p)).val.app (op V)
+        (tmul Y.toRingedSpace ((Stacks.AlgebraicGeometry.Scheme.Hom.pullbackForms f q)) ((Stacks.AlgebraicGeometry.Scheme.Hom.twistedPullbackForms f L p)) (op V) ω
+          ((Stacks.AlgebraicGeometry.Scheme.Hom.twistedPullbackFormsTmul f L p V α t))) =
+      (eqToHom (congrArg ((Stacks.AlgebraicGeometry.Scheme.Hom.twistedPullbackForms f L)) (Nat.cast_add q p).symm)).val.app (op V)
+        ((Stacks.AlgebraicGeometry.Scheme.Hom.twistedPullbackFormsTmul f L (q + p) V
+          (((Stacks.AlgebraicGeometry.Scheme.Hom.pullbackFormsAlgebra f).mul q p).app (op V) ω α) t)) := by
+  have h1 : (α_ ((Stacks.AlgebraicGeometry.Scheme.Hom.pullbackForms f q)) ((Stacks.AlgebraicGeometry.Scheme.Hom.pullbackForms f p)) L).inv.val.app (op V)
+      (tmul Y.toRingedSpace ((Stacks.AlgebraicGeometry.Scheme.Hom.pullbackForms f q)) ((Stacks.AlgebraicGeometry.Scheme.Hom.twistedPullbackForms f L p)) (op V) ω
+          ((Stacks.AlgebraicGeometry.Scheme.Hom.twistedPullbackFormsTmul f L p V α t))) =
+        tmul Y.toRingedSpace ((Stacks.AlgebraicGeometry.Scheme.Hom.pullbackForms f q) ⊗ (Stacks.AlgebraicGeometry.Scheme.Hom.pullbackForms f p)) L (op V)
+          (tmul Y.toRingedSpace ((Stacks.AlgebraicGeometry.Scheme.Hom.pullbackForms f q)) ((Stacks.AlgebraicGeometry.Scheme.Hom.pullbackForms f p)) (op V) ω α) t :=
     associator_inv_tmul (op V) ω α t
-  have h2 : (mulHom (pullbackFormsAlgebra f) q p ▷ L).val.app (op V)
-      (tmul Y.toRingedSpace (f.pullbackForms q ⊗ f.pullbackForms p) L (op V)
-          (tmul Y.toRingedSpace (f.pullbackForms q) (f.pullbackForms p) (op V) ω α) t) =
-        tmul Y.toRingedSpace (f.pullbackForms (q + p)) L (op V)
-          ((mulHom (pullbackFormsAlgebra f) q p).val.app (op V)
-            (tmul Y.toRingedSpace (f.pullbackForms q) (f.pullbackForms p) (op V) ω α)) t :=
-    whiskerRight_tmul (mulHom (pullbackFormsAlgebra f) q p) (op V) _ t
-  have h3 := mulHom_tmul (pullbackFormsAlgebra f) q p (op V) ω α
-  have h4 := (congrArg ((mulHom (pullbackFormsAlgebra f) q p ▷ L).val.app (op V)) h1).trans
-    (h2.trans (congrArg (fun x => tmul Y.toRingedSpace (f.pullbackForms (q + p)) L (op V)
+  have h2 : (mulHom (Stacks.AlgebraicGeometry.Scheme.Hom.pullbackFormsAlgebra f) q p ▷ L).val.app (op V)
+      (tmul Y.toRingedSpace ((Stacks.AlgebraicGeometry.Scheme.Hom.pullbackForms f q) ⊗ (Stacks.AlgebraicGeometry.Scheme.Hom.pullbackForms f p)) L (op V)
+          (tmul Y.toRingedSpace ((Stacks.AlgebraicGeometry.Scheme.Hom.pullbackForms f q)) ((Stacks.AlgebraicGeometry.Scheme.Hom.pullbackForms f p)) (op V) ω α) t) =
+        tmul Y.toRingedSpace ((Stacks.AlgebraicGeometry.Scheme.Hom.pullbackForms f (q + p))) L (op V)
+          ((mulHom (Stacks.AlgebraicGeometry.Scheme.Hom.pullbackFormsAlgebra f) q p).val.app (op V)
+            (tmul Y.toRingedSpace ((Stacks.AlgebraicGeometry.Scheme.Hom.pullbackForms f q)) ((Stacks.AlgebraicGeometry.Scheme.Hom.pullbackForms f p)) (op V) ω α)) t :=
+    whiskerRight_tmul (mulHom (Stacks.AlgebraicGeometry.Scheme.Hom.pullbackFormsAlgebra f) q p) (op V) _ t
+  have h3 := mulHom_tmul (Stacks.AlgebraicGeometry.Scheme.Hom.pullbackFormsAlgebra f) q p (op V) ω α
+  have h4 := (congrArg ((mulHom (Stacks.AlgebraicGeometry.Scheme.Hom.pullbackFormsAlgebra f) q p ▷ L).val.app (op V)) h1).trans
+    (h2.trans (congrArg (fun x => tmul Y.toRingedSpace ((Stacks.AlgebraicGeometry.Scheme.Hom.pullbackForms f (q + p))) L (op V)
       x t) h3))
-  have h5 := congrArg ((eqToHom (congrArg (f.twistedPullbackForms L)
+  have h5 := congrArg ((eqToHom (congrArg ((Stacks.AlgebraicGeometry.Scheme.Hom.twistedPullbackForms f L))
     (Nat.cast_add q p).symm)).val.app (op V)) h4
   exact h5
 
 variable {f} in
 /-- **Condition (0H9D) on local sections**: `c^{q+p}(ω ∧ η) = ω ∧ c^p(η)` for all local sections
 `ω` of `f^*Ω^q_{X/ℤ}` and `η` of `Ω^p_{Y/ℤ}` over a common open. -/
-theorem GarelMaps.isMultiplicative_iff (c : f.GarelMaps L) :
-    c.IsMultiplicative ↔ ∀ (q p : ℕ) (V : Y.Opens) (ω : (f.pullbackForms q).val.obj (op V))
-      (η : (absoluteDifferentialForms Y p).val.obj (op V)),
-      (c (q + p)).val.app (op V) ((f.absoluteFormsAction q p).val.app (op V)
-          (tmul Y.toRingedSpace (f.pullbackForms q) (absoluteDifferentialForms Y p) (op V) ω η)) =
-        (f.twistedPullbackFormsMul L q p).val.app (op V)
-          (tmul Y.toRingedSpace (f.pullbackForms q) (f.twistedPullbackForms L p) (op V) ω
+theorem _root_.Stacks.AlgebraicGeometry.Scheme.Hom.GarelMaps.isMultiplicative_iff (c : (Stacks.AlgebraicGeometry.Scheme.Hom.GarelMaps f L)) :
+    c.IsMultiplicative ↔ ∀ (q p : ℕ) (V : Y.Opens) (ω : ((Stacks.AlgebraicGeometry.Scheme.Hom.pullbackForms f q)).val.obj (op V))
+      (η : (Stacks.AlgebraicGeometry.Scheme.absoluteDifferentialForms Y p).val.obj (op V)),
+      (c (q + p)).val.app (op V) (((Stacks.AlgebraicGeometry.Scheme.Hom.absoluteFormsAction f q p)).val.app (op V)
+          (tmul Y.toRingedSpace ((Stacks.AlgebraicGeometry.Scheme.Hom.pullbackForms f q)) (Stacks.AlgebraicGeometry.Scheme.absoluteDifferentialForms Y p) (op V) ω η)) =
+        ((Stacks.AlgebraicGeometry.Scheme.Hom.twistedPullbackFormsMul f L q p)).val.app (op V)
+          (tmul Y.toRingedSpace ((Stacks.AlgebraicGeometry.Scheme.Hom.pullbackForms f q)) ((Stacks.AlgebraicGeometry.Scheme.Hom.twistedPullbackForms f L p)) (op V) ω
             ((c p).val.app (op V) η)) := by
   refine ⟨fun h q p V ω η => ?_, fun h q p => ?_⟩
   · have h1 := congrArg (fun φ => φ.val.app (op V)
-      (tmul Y.toRingedSpace (f.pullbackForms q) (absoluteDifferentialForms Y p) (op V) ω η))
+      (tmul Y.toRingedSpace ((Stacks.AlgebraicGeometry.Scheme.Hom.pullbackForms f q)) (Stacks.AlgebraicGeometry.Scheme.absoluteDifferentialForms Y p) (op V) ω η))
       (h q p)
-    exact h1.trans (congrArg ((f.twistedPullbackFormsMul L q p).val.app (op V))
+    exact h1.trans (congrArg (((Stacks.AlgebraicGeometry.Scheme.Hom.twistedPullbackFormsMul f L q p)).val.app (op V))
       (whiskerLeft_tmul (c p) (op V) ω η))
-  · refine tensor_hom_ext (Z := Y.toRingedSpace) (A := f.pullbackForms q)
-      (B := absoluteDifferentialForms Y p) (Q := f.twistedPullbackForms L (q + p : ℕ))
-      (φ := f.absoluteFormsAction q p ≫ c (q + p))
-      (ψ := (f.pullbackForms q ◁ c p) ≫ f.twistedPullbackFormsMul L q p) fun V ω η => ?_
+  · refine tensor_hom_ext (Z := Y.toRingedSpace) (A := (Stacks.AlgebraicGeometry.Scheme.Hom.pullbackForms f q))
+      (B := Stacks.AlgebraicGeometry.Scheme.absoluteDifferentialForms Y p) (Q := (Stacks.AlgebraicGeometry.Scheme.Hom.twistedPullbackForms f L (q + p : ℕ)))
+      (φ := (Stacks.AlgebraicGeometry.Scheme.Hom.absoluteFormsAction f q p) ≫ c (q + p))
+      (ψ := ((Stacks.AlgebraicGeometry.Scheme.Hom.pullbackForms f q) ◁ c p) ≫ (Stacks.AlgebraicGeometry.Scheme.Hom.twistedPullbackFormsMul f L q p)) fun V ω η => ?_
     exact (h q p V.unop ω η).trans
-      (congrArg ((f.twistedPullbackFormsMul L q p).val.app V) (whiskerLeft_tmul (c p) V ω η).symm)
+      (congrArg (((Stacks.AlgebraicGeometry.Scheme.Hom.twistedPullbackFormsMul f L q p)).val.app V) (whiskerLeft_tmul (c p) V ω η).symm)
 
 variable {f} in
 /-- **Condition (0H9D) is local and may be checked on generators**: it suffices that
 `c^{q+p}(ω ∧ η) = ω ∧ c^p(η)` over the opens `V` of a basis, for `ω` in a set generating the
 sections of `f^*Ω^q_{X/ℤ}` over `V` as a `Γ(Y, V)`-module and arbitrary `η`. -/
-theorem GarelMaps.isMultiplicative_of_isBasis (c : f.GarelMaps L) {𝔅 : Set Y.Opens}
-    (h𝔅 : Opens.IsBasis 𝔅) (S : ∀ (q : ℕ) (V : Y.Opens), Set ((f.pullbackForms q).val.obj (op V)))
+theorem _root_.Stacks.AlgebraicGeometry.Scheme.Hom.GarelMaps.isMultiplicative_of_isBasis (c : (Stacks.AlgebraicGeometry.Scheme.Hom.GarelMaps f L)) {𝔅 : Set Y.Opens}
+    (h𝔅 : Opens.IsBasis 𝔅) (S : ∀ (q : ℕ) (V : Y.Opens), Set (((Stacks.AlgebraicGeometry.Scheme.Hom.pullbackForms f q)).val.obj (op V)))
     (hS : ∀ q : ℕ, ∀ V ∈ 𝔅, Submodule.span (Y.ringCatSheaf.obj.obj (op V)) (S q V) = ⊤)
-    (h : ∀ (q p : ℕ), ∀ V ∈ 𝔅, ∀ ω ∈ S q V, ∀ η : (absoluteDifferentialForms Y p).val.obj (op V),
-      (c (q + p)).val.app (op V) ((f.absoluteFormsAction q p).val.app (op V)
-          (tmul Y.toRingedSpace (f.pullbackForms q) (absoluteDifferentialForms Y p) (op V) ω η)) =
-        (f.twistedPullbackFormsMul L q p).val.app (op V)
-          (tmul Y.toRingedSpace (f.pullbackForms q) (f.twistedPullbackForms L p) (op V) ω
+    (h : ∀ (q p : ℕ), ∀ V ∈ 𝔅, ∀ ω ∈ S q V, ∀ η : (Stacks.AlgebraicGeometry.Scheme.absoluteDifferentialForms Y p).val.obj (op V),
+      (c (q + p)).val.app (op V) (((Stacks.AlgebraicGeometry.Scheme.Hom.absoluteFormsAction f q p)).val.app (op V)
+          (tmul Y.toRingedSpace ((Stacks.AlgebraicGeometry.Scheme.Hom.pullbackForms f q)) (Stacks.AlgebraicGeometry.Scheme.absoluteDifferentialForms Y p) (op V) ω η)) =
+        ((Stacks.AlgebraicGeometry.Scheme.Hom.twistedPullbackFormsMul f L q p)).val.app (op V)
+          (tmul Y.toRingedSpace ((Stacks.AlgebraicGeometry.Scheme.Hom.pullbackForms f q)) ((Stacks.AlgebraicGeometry.Scheme.Hom.twistedPullbackForms f L p)) (op V) ω
             ((c p).val.app (op V) η))) :
     c.IsMultiplicative := by
   intro q p
   refine tensor_hom_ext_of_isBasis_of_span (Z := Y.toRingedSpace)
-    (A := f.pullbackForms q)
-    (B := absoluteDifferentialForms Y p) (Q := f.twistedPullbackForms L (q + p : ℕ))
-    (φ := f.absoluteFormsAction q p ≫ c (q + p))
-    (ψ := (f.pullbackForms q ◁ c p) ≫ f.twistedPullbackFormsMul L q p) h𝔅 (S q) (hS q)
+    (A := (Stacks.AlgebraicGeometry.Scheme.Hom.pullbackForms f q))
+    (B := Stacks.AlgebraicGeometry.Scheme.absoluteDifferentialForms Y p) (Q := (Stacks.AlgebraicGeometry.Scheme.Hom.twistedPullbackForms f L (q + p : ℕ)))
+    (φ := (Stacks.AlgebraicGeometry.Scheme.Hom.absoluteFormsAction f q p) ≫ c (q + p))
+    (ψ := ((Stacks.AlgebraicGeometry.Scheme.Hom.pullbackForms f q) ◁ c p) ≫ (Stacks.AlgebraicGeometry.Scheme.Hom.twistedPullbackFormsMul f L q p)) h𝔅 (S q) (hS q)
     fun V hV a ha η => ?_
   refine Eq.trans ?_ ((h q p V hV a ha η).trans ?_)
   · rfl
-  · exact congrArg ((f.twistedPullbackFormsMul L q p).val.app (op V))
+  · exact congrArg (((Stacks.AlgebraicGeometry.Scheme.Hom.twistedPullbackFormsMul f L q p)).val.app (op V))
       (whiskerLeft_tmul (c p) (op V) a η).symm
 
 end Scheme.Hom

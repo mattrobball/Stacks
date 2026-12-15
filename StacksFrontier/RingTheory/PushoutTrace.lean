@@ -31,6 +31,7 @@ morphisms of pushout squares under the same `R₀ → K`.
 * `CommRingCat.pushoutTrace_naturality`: it commutes with morphisms of pushout squares.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits
@@ -38,6 +39,7 @@ open CategoryTheory CategoryTheory.Limits
 universe u
 
 namespace CommRingCat
+open scoped _root_.CommRingCat
 
 variable {R₀ A K B : CommRingCat.{u}} {a : R₀ ⟶ A} {c : R₀ ⟶ K} {α : A ⟶ B} {β : K ⟶ B}
   (h : IsPushout c a β α) (ℓ : K →+ R₀) (hℓ : ∀ r y, ℓ (c r * y) = r * ℓ y)
@@ -167,3 +169,4 @@ theorem pushoutTrace_naturality {A' B' : CommRingCat.{u}} {a' : R₀ ⟶ A'} {α
 end CommRingCat
 
 end
+end Stacks

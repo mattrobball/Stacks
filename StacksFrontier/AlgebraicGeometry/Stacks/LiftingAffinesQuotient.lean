@@ -32,7 +32,8 @@ It is the quotient `U' = ∐ U'_k / ∐ U'_{kk'}` of the source's proof of Stack
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 namespace CategoryTheory
 
@@ -70,10 +71,11 @@ theorem IsEquivalenceRelation.comp_iso {C : Type*} [Category C] {R X X' : C} {p�
 end CategoryTheory
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **The quotient of an étale equivalence relation on a representable algebraic space** (Stacks
 02WW and 02WV). -/
@@ -93,13 +95,13 @@ theorem exists_etaleQuotient_of_isEquivalenceRelation {R Y : AlgebraicSpaces B S
   have hs₀ : yoneda.map s₀ = iR.hom ≫ s.hom ≫ iY.inv := yoneda.map_preimage _
   have hE := isMultiplicative_presheaf_etale B S hS
   have etale₀ : ∀ g : R ⟶ Y, IsEtale B S hS g.hom →
-      (MorphismProperty.inverseImage (@AlgebraicGeometry.Etale.{u} : MorphismProperty Scheme.{u})
+      (MorphismProperty.inverseImage (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
         (BigFppfOver.toScheme B S hS)) (yoneda.preimage (iR.hom ≫ g.hom ≫ iY.inv)) := by
     intro g hg
     refine (presheaf_yoneda_map_etale_iff B S hS _).1 ?_
     rw [yoneda.map_preimage]
     have h₁ : (MorphismProperty.inverseImage
-        (@AlgebraicGeometry.Etale.{u} : MorphismProperty Scheme.{u})
+        (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
         (BigFppfOver.toScheme B S hS)).presheaf (iR.hom ≫ g.hom) :=
       (isEtale_iff_presheaf_of_yoneda B S hS _).1 (fun U φ hφ => by
         rw [← Category.assoc]
@@ -108,7 +110,7 @@ theorem exists_etaleQuotient_of_isEquivalenceRelation {R Y : AlgebraicSpaces B S
     exact MorphismProperty.comp_mem _ _ _ h₁ (presheaf_etale_of_iso B S hS iY.symm)
   have hrel' : IsEquivalenceRelation (iR.symm.hom ≫ yoneda.map t₀)
       (iR.symm.hom ≫ yoneda.map s₀) := by
-    have h := hrel.comp_iso iY.symm
+    have h := (CategoryTheory.IsEquivalenceRelation.comp_iso hrel iY.symm)
     rw [ht₀, hs₀]
     simpa using h
   have : Stacks.Groupoids.IsEtaleEquivalenceRelation (relation B S hS s₀ t₀) :=
@@ -129,3 +131,4 @@ theorem exists_etaleQuotient_of_isEquivalenceRelation {R Y : AlgebraicSpaces B S
         (quotientMap_surjective_unconditional B S hS s₀ t₀))
 
 end AlgebraicGeometry.Space
+end Stacks

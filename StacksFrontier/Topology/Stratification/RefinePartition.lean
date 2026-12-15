@@ -68,6 +68,7 @@ non-empty `Y_s` are ordered by inclusion of the underlying closed sets.
 -- `IsPartition`/`IsStratification` in `Topology/Stratification/LocallyFinite.lean` are two
 -- encodings of the same two notions; one should subsume the other (bundled `parts` vs. a
 -- predicate on a family), so the two tags share their vocabulary.
+namespace Stacks
 /-- A *partition* of a topological space `X` by a family of subsets indexed by `ι`:
 pairwise disjoint locally closed subsets whose union covers `X`. -/
 structure TopPartition (X : Type*) [TopologicalSpace X] (ι : Type*) where
@@ -368,3 +369,4 @@ theorem exists_finite_stratification_refining_finite_partition
     obtain ⟨j, rfl⟩ := enc_surj t ht_kept
     simp only [Set.mem_iUnion, exists_prop]
     exact ⟨j, ht_sub, hxYt⟩
+end Stacks

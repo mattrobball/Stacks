@@ -135,7 +135,7 @@ in neither distinguished section, the difference of the cycles of its two fibres
 equivalent to zero within `Stacks.Chow.fibreCarrier`: Stacks Tag 02S4 part (2), refined by a
 carrier. -/
 def FibreCyclesRationallyEquivalentWithin : Prop :=
-  ∀ W : (projectiveLineProduct f).IdealSheafData, IsIntegral W.subscheme →
+  ∀ W : (projectiveLineProduct f).IdealSheafData, AlgebraicGeometry.IsIntegral W.subscheme →
     (∀ ξ : genericPoints W.subscheme,
       relativeDimension C.dimensionFunction (familyBase f W) ξ.val = k + 1) →
     ¬ Set.range W.subschemeι ⊆ Set.range (zeroSection f) →

@@ -70,15 +70,17 @@ those statements take as hypotheses are proved here.
 * [Stacks Project, Tag 000R](https://stacks.math.columbia.edu/tag/000R)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite Cardinal
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite _root_.Cardinal
 
 universe u
 
 namespace AlgebraicGeometry.FormalSpace
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 attribute [local instance] sheaf_hasColimits
 
@@ -130,7 +132,7 @@ theorem satisfiesSetTheoreticCondition_of_mono_of_epi (X : AlgebraicSpaces B S h
   have hVa : Space.IsAlgebraicSpaceULift.{u + 1} B S hS (J.uliftYoneda.{u + 1}.obj V).obj :=
     Space.isAlgebraicSpaceULift_of_iso B S hS (J.uliftYonedaCompSheafToPresheaf.{u + 1}.app V)
       (Space.isAlgebraicSpaceULift_uliftYoneda.{u + 1} B S hS V)
-  have hPa : Space.IsAlgebraicSpaceULift.{u + 1} B S hS (pullback t t).obj := by
+  have hPa : Space.IsAlgebraicSpaceULift.{u + 1} B S hS (Limits.pullback t t).obj := by
     have hpre := Space.isAlgebraicSpaceULift_pullback.{u + 1} B S hS (G.map (t ≫ φ))
       (G.map (t ≫ φ)) hVa hVa (isAlgebraicSpaceULift_sheafifiedULift B S hS X)
     exact Space.isAlgebraicSpaceULift_of_iso B S hS
@@ -160,16 +162,16 @@ The family is the one of Stacks 03FX: the nonempty summands of an étale surject
 theorem exists_affine_etale_atlas_sheafifiedULift (X : AlgebraicSpaces B S hS) :
     ∃ (U : BigFppfOver B S hS) (I : Type u) (W : I → BigFppfOver B S hS)
       (f : ∀ i, (schemeSpaceFunctor B S hS).obj (W i) ⟶ X),
-      (∀ i, IsAffine ((BigFppfOver.toScheme B S hS).obj (W i))) ∧
+      (∀ i, AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj (W i))) ∧
       (∀ i, (Space.etaleOnSite B S hS).presheaf (f i).hom) ∧
       (∀ ⦃T : BigFppfOver B S hS⦄ (x : X.obj.obj (op T)), ∃ R : Sieve T,
         R ∈ BigFppfOver.topology B S hS T ∧ ∀ ⦃T' : BigFppfOver B S hS⦄ (h : T' ⟶ T), R h →
           ∃ (i : I) (k : T' ⟶ W i), (f i).hom.app (op T') k = X.obj.map h.op x) ∧
       Sheaf.IsLocallySurjective
-        (Sigma.desc fun i : ULift.{u + 1} I ↦ Space.sheafifiedULiftMap B S hS (f i.down).hom) ∧
-      #I ≤ 2 ^ ((BigFppfOver.toScheme B S hS).obj U).size ∧
-      ∀ i, ((BigFppfOver.toScheme B S hS).obj (W i)).size ≤
-        ((BigFppfOver.toScheme B S hS).obj U).size := by
+        (Limits.Sigma.desc fun i : ULift.{u + 1} I ↦ Space.sheafifiedULiftMap B S hS (f i.down).hom) ∧
+      #I ≤ 2 ^ (AlgebraicGeometry.Scheme.size ((BigFppfOver.toScheme B S hS).obj U)) ∧
+      ∀ i, (AlgebraicGeometry.Scheme.size ((BigFppfOver.toScheme B S hS).obj (W i))) ≤
+        (AlgebraicGeometry.Scheme.size ((BigFppfOver.toScheme B S hS).obj U)) := by
   classical
   obtain ⟨U, f₀, I₀, W₀, j₀, e, hfS, hfE, hWaff, hje, -, hjetale, -⟩ :=
     IsAlgebraicSpace.exists_affine_coproduct_atlas B S hS X.obj X.property
@@ -191,7 +193,7 @@ theorem exists_affine_etale_atlas_sheafifiedULift (X : AlgebraicSpaces B S hS) :
       obtain ⟨i, y, hy⟩ := hjcov x
       exact ⟨⟨i, ⟨y⟩⟩, y, hy⟩
     intro T x
-    refine Sheaf.exists_covering_of_comp (P := fun T' h ↦
+    refine CategoryTheory.Sheaf.exists_covering_of_comp (P := fun T' h ↦
       ∃ (i : I) (k : T' ⟶ W i), (f i).hom.app (op T') k = X.obj.map h.op x)
       (hf₀.imageSieve_mem x) ?_
     intro T' g hg
@@ -250,8 +252,8 @@ theorem exists_epi_uliftYoneda_completionSubspace (X : AlgebraicSpaces B S hS)
   obtain ⟨U, I, W, f, hWaff, -, hlift, -, hI, hWsize⟩ :=
     exists_affine_etale_atlas_sheafifiedULift B S hS X
   -- each chart presented as `Spec A_i`
-  have hpres : ∀ i, ∃ (A : Type u) (_ : CommRing A) (hA : B.Contains (Spec (.of A)))
-      (str : Spec (.of A) ⟶ S), Nonempty (affineOver B S hS hA str ≅ W i) := by
+  have hpres : ∀ i, ∃ (A : Type u) (_ : CommRing A) (hA : B.Contains (AlgebraicGeometry.Spec (.of A)))
+      (str : AlgebraicGeometry.Spec (.of A) ⟶ S), Nonempty (affineOver B S hS hA str ≅ W i) := by
     intro i
     have := hWaff i
     obtain ⟨A, hCR, hA, str, -, he⟩ := Space.exists_iso_affineOver B S hS (W i)
@@ -285,20 +287,20 @@ theorem exists_epi_uliftYoneda_completionSubspace (X : AlgebraicSpaces B S hS)
   let s : ∀ a, J.uliftYoneda.{u + 1}.obj (Q a) ⟶ Space.completionSubspace B S hS X Z :=
     fun a ↦ J.uliftYonedaEquiv.symm ((J.toSheafify C.toFunctor).app (op (Q a)) (sec a))
   -- the disjoint union of the stages is an object of the site
-  have h0 : ℵ₀ ≤ 2 ^ ((BigFppfOver.toScheme B S hS).obj U).size :=
+  have h0 : ℵ₀ ≤ 2 ^ (AlgebraicGeometry.Scheme.size ((BigFppfOver.toScheme B S hS).obj U)) :=
     (Scheme.aleph0_le_size _).trans (Cardinal.cantor _).le
-  have hlt : 2 ^ ((BigFppfOver.toScheme B S hS).obj U).size < B.cutoff :=
+  have hlt : 2 ^ (AlgebraicGeometry.Scheme.size ((BigFppfOver.toScheme B S hS).obj U)) < B.cutoff :=
     B.cutoff_isStrongPrelimit U.left.property
-  have hcard : #(I × ℕ) ≤ 2 ^ ((BigFppfOver.toScheme B S hS).obj U).size := by
+  have hcard : #(I × ℕ) ≤ 2 ^ (AlgebraicGeometry.Scheme.size ((BigFppfOver.toScheme B S hS).obj U)) := by
     simp only [Cardinal.mk_prod, Cardinal.lift_uzero, Cardinal.mk_nat, Cardinal.lift_aleph0]
     exact (Cardinal.mul_le_max _ _).trans (max_le (max_le hI h0) h0)
-  have hsize : ∀ a, ((BigFppfOver.toScheme B S hS).obj (Q a)).size ≤
-      2 ^ ((BigFppfOver.toScheme B S hS).obj U).size := by
+  have hsize : ∀ a, (AlgebraicGeometry.Scheme.size ((BigFppfOver.toScheme B S hS).obj (Q a))) ≤
+      2 ^ (AlgebraicGeometry.Scheme.size ((BigFppfOver.toScheme B S hS).obj U)) := by
     intro a
     have : _root_.AlgebraicGeometry.IsClosedImmersion
         ((BigFppfOver.toScheme B S hS).map (qA a)) := by
       rw [Space.toScheme_map_quotientToAffineOver]
-      exact IsClosedImmersion.spec_of_surjective _ Ideal.Quotient.mk_surjective
+      exact AlgebraicGeometry.IsClosedImmersion.spec_of_surjective _ Ideal.Quotient.mk_surjective
     have h1 := Scheme.size_le_of_mono_quasiCompact ((BigFppfOver.toScheme B S hS).map (qA a))
     rw [Scheme.size_congr ((BigFppfOver.toScheme B S hS).mapIso (e a.1))] at h1
     exact h1.trans ((hWsize a.1).trans (Cardinal.cantor _).le)
@@ -389,9 +391,9 @@ private theorem exists_completionSubspace_chartData {X : AlgebraicSpaces B S hS}
           (fun _ _ q ↦ Space.IsEtaleULift.{u + 1} B S hS q.hom)
           (Space.sheafifiedULiftMap B S hS (f i).hom).hom hfi) ∧
       Sheaf.IsLocallySurjective
-        (Sigma.desc fun i : ULift.{u + 1} I ↦ Space.sheafifiedULiftMap B S hS (f i.down).hom) ∧
-      ∀ i, ∃ (A : Type u) (_ : CommRing A) (str : Spec (.of A) ⟶ S)
-        (hA : B.Contains (Spec (.of A))) (K : Ideal A),
+        (Limits.Sigma.desc fun i : ULift.{u + 1} I ↦ Space.sheafifiedULiftMap B S hS (f i.down).hom) ∧
+      ∀ i, ∃ (A : Type u) (_ : CommRing A) (str : AlgebraicGeometry.Spec (.of A) ⟶ S)
+        (hA : B.Contains (AlgebraicGeometry.Spec (.of A))) (K : Ideal A),
         (∀ _ : _root_.AlgebraicGeometry.IsLocallyNoetherian
           ((BigFppfOver.toScheme B S hS).obj (W i)), IsNoetherianRing A) ∧
         (∀ _ : Space.IsLocallyOfFinitePresentation B S hS Z.ι, K.FG) ∧
@@ -464,7 +466,7 @@ Noetherian scheme and its ring of regular functions is Noetherian. -/
 theorem isLocallyNoetherian_completionSubspace_of_isClosedSubspace {X : AlgebraicSpaces B S hS}
     (Z : Subfunctor X.obj) (hZ : Space.IsClosedSubspace B S hS Z)
     (hXN : Space.HasEtaleLocalProperty B S hS X.obj
-      (fun T : Scheme.{u} ↦ _root_.AlgebraicGeometry.IsLocallyNoetherian T)) :
+      (fun T : AlgebraicGeometry.Scheme.{u} ↦ _root_.AlgebraicGeometry.IsLocallyNoetherian T)) :
     IsLocallyNoetherian B S hS (Space.completionSubspace B S hS X Z) := by
   obtain ⟨I, W, f, hfet, hf, hcov, hchart⟩ := exists_completionSubspace_chartData B S hS Z hZ
   refine isLocallyNoetherian_completionSubspace B S hS Z
@@ -473,9 +475,10 @@ theorem isLocallyNoetherian_completionSubspace_of_isClosedSubspace {X : Algebrai
     (satisfiesSetTheoreticCondition_completionSubspace B S hS X Z hZ)
   obtain ⟨A, hCR, str, hA, K, hN, -, he⟩ := hchart i.down
   exact ⟨A, hCR, str, hA, K, hN ((Space.exists_atlas_iff_forall_etale B S hS X.obj
-    (fun T : Scheme.{u} ↦ _root_.AlgebraicGeometry.IsLocallyNoetherian T) X.property).mp hXN
+    (fun T : AlgebraicGeometry.Scheme.{u} ↦ _root_.AlgebraicGeometry.IsLocallyNoetherian T) X.property).mp hXN
       (W i.down) (f i.down).hom (hfet i.down)), he⟩
 
 end AlgebraicGeometry.FormalSpace
 
 end
+end Stacks

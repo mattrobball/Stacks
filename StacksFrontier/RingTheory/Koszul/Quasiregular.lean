@@ -8,6 +8,7 @@ public import StacksFrontier.RingTheory.Sequence.QuasiRegular.Basic
 public import StacksFrontier.RingTheory.Sequence.QuasiRegular.Defs.Defs
 import StacksCore.Tactic.EgaSgaAttribute
 
+namespace Stacks
 @[expose] public section
 
 set_option backward.isDefEq.respectTransparency false
@@ -407,3 +408,4 @@ public theorem regular_koszulRegular_h1Regular_quasiRegular_tfae
 end Koszul
 
 end
+end Stacks

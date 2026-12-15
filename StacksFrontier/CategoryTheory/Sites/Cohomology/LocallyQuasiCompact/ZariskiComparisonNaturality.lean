@@ -441,7 +441,7 @@ def zariskiComparisonSquareIso :
     Adjunction.leftAdjointUniq (comparisonAdjunction.{u, w, t} S Y) adjY
   let eP : pOver.sheafPullback A KY KX ≅
       (Over.map f).sheafPushforwardContinuous A KX KY :=
-    (Over.mapPullbackAdj f).sheafPullbackIso A
+    (CategoryTheory.Adjunction.sheafPullbackIso (adj := (Over.mapPullbackAdj f)) A)
   exact Functor.isoWhiskerLeft (vOpen.sheafPullback A JY JX) eX ≪≫
     eSquarePullback ≪≫
       Functor.isoWhiskerRight eY.symm (pOver.sheafPullback A KY KX) ≪≫

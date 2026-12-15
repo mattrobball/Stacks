@@ -31,17 +31,19 @@ which `AlgebraicGeometry.exists_isFilteredColimit_isConstructibleAbelianSheaf_of
 * [Stacks Project, Tag 03SA](https://stacks.math.columbia.edu/tag/03SA)
 -/
 
+namespace Stacks
 attribute [local instance high]
   CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
   CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- Let `X` be a Noetherian scheme and let `E ⊆ X` be stable under specialization. A torsion
 abelian sheaf `F` on the small étale site of `X` whose support is contained in `E` is a filtered
@@ -50,7 +52,7 @@ of `E`. Here torsion is the local condition `Stacks.Torsion.torsionSheafProperty
 @[stacks 0F0N "part (1), torsion abelian sheaves, torsion in the local sense of Stacks 0DD7",
   sga "4½ Arcata 4.3.3" "more general"]
 public theorem exists_isFilteredColimit_isConstructibleAbelianSheaf_isClosed_support_of_torsion
-    (B : BigEtaleSite.{u}) (X : B.Scheme) [IsNoetherian X.obj]
+    (B : BigEtaleSite.{u}) (X : B.Scheme) [AlgebraicGeometry.IsNoetherian X.obj]
     (E : Set X.obj) (hE : StableUnderSpecialization E)
     (F : Sheaf (SmallEtale.topology B X.obj X.property) AddCommGrpCat.{u + 1})
     (hF : Stacks.Torsion.torsionSheafProperty (SmallEtale.topology B X.obj X.property) F)
@@ -61,10 +63,10 @@ public theorem exists_isFilteredColimit_isConstructibleAbelianSheaf_isClosed_sup
         ∀ i, IsConstructibleAbelianSheaf B X (D.obj i) ∧
           ∃ Z : Set X.obj, IsClosed Z ∧ Z ⊆ E ∧
             supportSheaf B X.obj X.property (D.obj i) ⊆ Z := by
-  have hNoeth := (AlgebraicGeometry.isNoetherian_iff X.obj).mp (inferInstance : IsNoetherian X.obj)
+  have hNoeth := (AlgebraicGeometry.isNoetherian_iff X.obj).mp (inferInstance : AlgebraicGeometry.IsNoetherian X.obj)
   let : CompactSpace X.obj := hNoeth.2
-  let : IsLocallyNoetherian X.obj := hNoeth.1
-  let : QuasiSeparatedSpace X.obj := IsLocallyNoetherian.quasiSeparatedSpace
+  let : AlgebraicGeometry.IsLocallyNoetherian X.obj := hNoeth.1
+  let : QuasiSeparatedSpace X.obj := AlgebraicGeometry.IsLocallyNoetherian.quasiSeparatedSpace
   exact exists_isFilteredColimit_isConstructibleAbelianSheaf_isClosed_support B X
     (fun G hG => exists_isFilteredColimit_isConstructibleAbelianSheaf_of_qcqs B X G hG)
     E hE F hF hsupp
@@ -72,3 +74,4 @@ public theorem exists_isFilteredColimit_isConstructibleAbelianSheaf_isClosed_sup
 end AlgebraicGeometry
 
 end
+end Stacks

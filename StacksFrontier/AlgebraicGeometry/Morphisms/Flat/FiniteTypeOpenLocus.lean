@@ -49,19 +49,21 @@ embedding `V → X` of the preimage of the affine flat locus under the homeomorp
 
 @[expose] public section
 
-open CategoryTheory Stacks.Divisors
+namespace Stacks
+open _root_.CategoryTheory Stacks.Divisors
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- **Openness of the pointwise flat locus of a morphism locally of finite type, reduced to the
 affine case.** Suppose that for every ring map `A → B` of finite type with `A` having finitely
 many weakly associated primes the locus of primes `q` of `B` at which `B_q` is flat over `A` is
 open in `Spec B`. Then for every morphism `f : X ⟶ S` locally of finite type whose base has
 locally finite weakly associated points, the set of points at which `f` is flat is open. -/
-theorem isOpen_setOf_isFlatAt_of_locallyOfFiniteType {X S : Scheme.{u}} (f : X ⟶ S)
-    [LocallyOfFiniteType f]
+theorem isOpen_setOf_isFlatAt_of_locallyOfFiniteType {X S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S)
+    [AlgebraicGeometry.LocallyOfFiniteType f]
     (hS : ∀ s : S, ∃ V : S.Opens, s ∈ V ∧
       (schemeWeaklyAssociatedPoints S ∩ (V : Set S)).Finite)
     (hring : ∀ (A B : Type u) [CommRing A] [CommRing B] [Algebra A B] [Algebra.FiniteType A B],
@@ -97,8 +99,8 @@ theorem isOpen_setOf_isFlatAt_of_locallyOfFiniteType {X S : Scheme.{u}} (f : X �
 /-- **Openness of the pointwise flat locus over an integral base, reduced to the affine case.**
 An integral scheme has a single weakly associated point, so the local finiteness hypothesis of
 `AlgebraicGeometry.isOpen_setOf_isFlatAt_of_locallyOfFiniteType` is automatic. -/
-theorem isOpen_setOf_isFlatAt_of_locallyOfFiniteType_of_isIntegral {X S : Scheme.{u}} (f : X ⟶ S)
-    [LocallyOfFiniteType f] [IsIntegral S]
+theorem isOpen_setOf_isFlatAt_of_locallyOfFiniteType_of_isIntegral {X S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S)
+    [AlgebraicGeometry.LocallyOfFiniteType f] [AlgebraicGeometry.IsIntegral S]
     (hring : ∀ (A B : Type u) [CommRing A] [CommRing B] [Algebra A B] [Algebra.FiniteType A B],
       (weaklyAssociatedPrimes A A).Finite →
       IsOpen {q : PrimeSpectrum B | Module.Flat A (LocalizedModule.AtPrime q.asIdeal B)}) :
@@ -108,3 +110,4 @@ theorem isOpen_setOf_isFlatAt_of_locallyOfFiniteType_of_isIntegral {X S : Scheme
       (schemeWeaklyAssociatedPoints_finite_of_isIntegral S).inter_of_left _⟩) hring
 
 end AlgebraicGeometry
+end Stacks

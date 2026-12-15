@@ -18,6 +18,7 @@ the generators of the decomposition; and the injectivity of the base change map 
 `B → B'` is universally injective. Part of the proof of Stacks, Tag 07Q7.
 -/
 
+namespace Stacks
 @[expose] public section
 
 open scoped TensorProduct DirectSum
@@ -647,3 +648,4 @@ theorem baseChangeMap_injective
 end Crystalline
 
 end
+end Stacks

@@ -56,13 +56,15 @@ with the inclusion of the summand of the untransported degree.
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Sheaf
+namespace Stacks
+open _root_.CategoryTheory CategoryTheory.Limits _root_.CategoryTheory.Sheaf
 
 open scoped TensorProduct
 
 universe t m v u
 
 namespace SheafOfModules
+open scoped _root_.SheafOfModules
 
 variable {C : Type u} [Category.{v} C] {J : GrothendieckTopology C}
   [J.HasSheafCompose (forget₂ CommRingCat.{t} RingCat.{t})] {Osharp : Sheaf J CommRingCat.{t}}
@@ -71,7 +73,7 @@ namespace RelativeTensor
 
 section Cast
 
-variable {A : GradedAlgebra.{t, m} (toRingCat J Osharp)} (P : GradedModule.{t, m, m} A)
+variable {A : GradedAlgebra.{t, m} (CategoryTheory.Sheaf.toRingCat J Osharp)} (P : GradedModule.{t, m, m} A)
   (N : LeftGradedModule.{t, m, m} A)
 
 /-- The inclusion of a summand applied to a section transported along an equality of degrees in
@@ -109,7 +111,7 @@ theorem balanceMap_relationSumι_apply {n : ℤ} (i : RelationIndex n) (X : Cᵒ
 
 end Cast
 
-variable {A : DifferentialGradedAlgebra.{t, m} (toRingCat J Osharp)}
+variable {A : DifferentialGradedAlgebra.{t, m} (CategoryTheory.Sheaf.toRingCat J Osharp)}
   (P : DifferentialGradedModule.{t, m, m} A) (N : LeftDifferentialGradedModule.{t, m, m} A)
 
 /-- The summand index `(p + 1, q)` in degree `n + 1`. -/
@@ -406,19 +408,19 @@ variable [J.WEqualsLocallyBijective AddCommGrpCat.{m}] [HasWeakSheafify J AddCom
 /-- Module sheafification is additive: it is a left adjoint, hence preserves binary coproducts,
 which in a preadditive category with binary biproducts forces additivity. -/
 instance sheafification_additive :
-    (PresheafOfModules.sheafification (R := toRingCat J Osharp)
-      (𝟙 (toRingCat J Osharp).obj)).Additive :=
+    (PresheafOfModules.sheafification (R := CategoryTheory.Sheaf.toRingCat J Osharp)
+      (𝟙 (CategoryTheory.Sheaf.toRingCat J Osharp).obj)).Additive :=
   have : PreservesBinaryBiproducts (PresheafOfModules.sheafification
-      (R := toRingCat J Osharp) (𝟙 (toRingCat J Osharp).obj)) :=
+      (R := CategoryTheory.Sheaf.toRingCat J Osharp) (𝟙 (CategoryTheory.Sheaf.toRingCat J Osharp).obj)) :=
     preservesBinaryBiproducts_of_preservesBinaryCoproducts _
   Functor.additive_of_preservesBinaryBiproducts _
 
 /-- The relative tensor product `P ⊗_A N` of a right differential graded `A`-module with a left
 differential graded `A`-module, as a cochain complex of sheaves of modules. -/
 @[stacks 0FRM "the relative tensor product as a complex of `O`-modules"]
-noncomputable def dgTensor : CochainComplex (SheafOfModules.{m} (toRingCat J Osharp)) ℤ :=
-  ((PresheafOfModules.sheafification (R := toRingCat J Osharp)
-    (𝟙 (toRingCat J Osharp).obj)).mapHomologicalComplex (ComplexShape.up ℤ)).obj
+noncomputable def dgTensor : CochainComplex (SheafOfModules.{m} (CategoryTheory.Sheaf.toRingCat J Osharp)) ℤ :=
+  ((PresheafOfModules.sheafification (R := CategoryTheory.Sheaf.toRingCat J Osharp)
+    (𝟙 (CategoryTheory.Sheaf.toRingCat J Osharp).obj)).mapHomologicalComplex (ComplexShape.up ℤ)).obj
       (dgTensorPre P N)
 
 /-- The term of degree `n` of `P ⊗_A N` is the relative tensor product of the underlying graded
@@ -444,7 +446,7 @@ end RelativeTensor
 
 namespace RelativeTensor
 
-variable {A : DifferentialGradedAlgebra.{t, m} (toRingCat J Osharp)}
+variable {A : DifferentialGradedAlgebra.{t, m} (CategoryTheory.Sheaf.toRingCat J Osharp)}
   {P P' P'' : DifferentialGradedModule.{t, m, m} A}
   (N : LeftDifferentialGradedModule.{t, m, m} A)
 
@@ -575,16 +577,16 @@ variable [J.WEqualsLocallyBijective AddCommGrpCat.{m}] [HasWeakSheafify J AddCom
 /-- Module sheafification applied degreewise to a cochain complex of presheaves of modules. -/
 noncomputable abbrev sheafifyComplex :
     CochainComplex (PresheafOfModules.{m} (Osharp.obj ⋙ forget₂ CommRingCat RingCat)) ℤ ⥤
-      CochainComplex (SheafOfModules.{m} (toRingCat J Osharp)) ℤ :=
-  (PresheafOfModules.sheafification (R := toRingCat J Osharp)
-    (𝟙 (toRingCat J Osharp).obj)).mapHomologicalComplex (ComplexShape.up ℤ)
+      CochainComplex (SheafOfModules.{m} (CategoryTheory.Sheaf.toRingCat J Osharp)) ℤ :=
+  (PresheafOfModules.sheafification (R := CategoryTheory.Sheaf.toRingCat J Osharp)
+    (𝟙 (CategoryTheory.Sheaf.toRingCat J Osharp).obj)).mapHomologicalComplex (ComplexShape.up ℤ)
 
 /-- The functor `- ⊗_A N` from right differential graded `A`-modules to complexes of
 `O`-modules, for a fixed left differential graded `A`-module `N`. -/
 @[stacks 0FRM "the functor `- ⊗_A N` to complexes of `O`-modules"]
 noncomputable def dgTensorFunctor :
     DifferentialGradedModule.{t, m, m} A ⥤
-      CochainComplex (SheafOfModules.{m} (toRingCat J Osharp)) ℤ where
+      CochainComplex (SheafOfModules.{m} (CategoryTheory.Sheaf.toRingCat J Osharp)) ℤ where
   obj Q := dgTensor Q N
   map h := sheafifyComplex.map (dgTensorPreMap N h)
   map_id Q := by rw [dgTensorPreMap_id]; exact sheafifyComplex.map_id _
@@ -601,3 +603,4 @@ end Sheafify
 end RelativeTensor
 
 end SheafOfModules
+end Stacks

@@ -78,8 +78,8 @@ localized module fiber `M_{p}` there. Sections of the associated sheaf are exact
 of fiber elements that are locally homogeneous fractions, so this is a projection of the
 section. -/
 def sectionValue (n : ℤ) (s : shiftedSectionsComponent 𝒮 𝒨 n)
-    (y : ProjectiveSpectrum.top 𝒮) : ModuleFiber (M := M) 𝒮 y :=
-  ((associatedModuleSheafSectionsEquiv 𝒮 (shiftedGrading 𝒨 n) ⊤).toFun s).val ⟨y, trivial⟩
+    (y : ProjectiveSpectrum.top 𝒮) : ProjectiveSpectrum.Proj.ModuleFiber (M := M) 𝒮 y :=
+  ((ProjectiveSpectrum.Proj.associatedModuleSheafSectionsEquiv 𝒮 (shiftedGrading 𝒨 n) ⊤).toFun s).val ⟨y, trivial⟩
 
 omit [Decomposition 𝒨] in
 /-- **The global section attached to a homogeneous element has value `m / 1` everywhere.** -/
@@ -108,7 +108,7 @@ the associated sheaf are functions into the localized module fibers. -/
 theorem shiftedSectionsComponent_ext {n : ℤ} {s t : shiftedSectionsComponent 𝒮 𝒨 n}
     (h : ∀ y : ProjectiveSpectrum.top 𝒮, sectionValue 𝒮 𝒨 n s y = sectionValue 𝒮 𝒨 n t y) :
     s = t := by
-  refine (associatedModuleSheafSectionsEquiv 𝒮 (shiftedGrading 𝒨 n) ⊤).injective
+  refine (ProjectiveSpectrum.Proj.associatedModuleSheafSectionsEquiv 𝒮 (shiftedGrading 𝒨 n) ⊤).injective
     (Subtype.ext (funext fun y => ?_))
   exact h y.val
 
@@ -126,28 +126,28 @@ theorem exists_forall_sectionValue_eq_mk {n : ℤ} (s : shiftedSectionsComponent
         sectionValue 𝒮 𝒨 n s y =
           LocalizedModule.mk m
             ⟨f ^ k, y.asHomogeneousIdeal.toIdeal.primeCompl.pow_mem hy k⟩ := by
-  obtain ⟨k, m, hm, hfrac⟩ := degreeZeroFraction_surjective 𝒮 (shiftedGrading 𝒨 n) hf
-    (associatedModuleSheafStandardOpenEquiv 𝒮 (shiftedGrading 𝒨 n) hf hc
-      ((associatedModuleSheaf 𝒮 (shiftedGrading 𝒨 n)).val.map
+  obtain ⟨k, m, hm, hfrac⟩ := ProjectiveSpectrum.Proj.degreeZeroFraction_surjective 𝒮 (shiftedGrading 𝒨 n) hf
+    (ProjectiveSpectrum.Proj.associatedModuleSheafStandardOpenEquiv 𝒮 (shiftedGrading 𝒨 n) hf hc
+      ((ProjectiveSpectrum.Proj.associatedModuleSheaf 𝒮 (shiftedGrading 𝒨 n)).val.map
         (homOfLE (le_top : ProjectiveSpectrum.basicOpen 𝒮 f ≤ ⊤)).op s))
   have hmdeg : m ∈ 𝒨 ((k * c : ℕ) + n) := by
     have hms : m ∈ shiftedGrading 𝒨 n (k • (c : ℤ)) := hm
     simpa only [shiftedGrading, nsmul_eq_mul, Nat.cast_mul] using hms
   refine ⟨k, m, hmdeg, fun y hy => ?_⟩
   have hyf : y ∈ ProjectiveSpectrum.basicOpen 𝒮 f := hy
-  have hres : (associatedModuleSheaf 𝒮 (shiftedGrading 𝒨 n)).val.map
+  have hres : (ProjectiveSpectrum.Proj.associatedModuleSheaf 𝒮 (shiftedGrading 𝒨 n)).val.map
       (homOfLE (le_top : ProjectiveSpectrum.basicOpen 𝒮 f ≤ ⊤)).op s =
-        degreeZeroToSection 𝒮 (shiftedGrading 𝒨 n) f
-          (degreeZeroFraction 𝒮 (shiftedGrading 𝒨 n) hf k m hm) := by
+        ProjectiveSpectrum.Proj.degreeZeroToSection 𝒮 (shiftedGrading 𝒨 n) f
+          (ProjectiveSpectrum.Proj.degreeZeroFraction 𝒮 (shiftedGrading 𝒨 n) hf k m hm) := by
     rw [hfrac]
-    exact ((associatedModuleSheafStandardOpenEquiv 𝒮 (shiftedGrading 𝒨 n) hf hc).symm_apply_apply
+    exact ((ProjectiveSpectrum.Proj.associatedModuleSheafStandardOpenEquiv 𝒮 (shiftedGrading 𝒨 n) hf hc).symm_apply_apply
       _).symm
-  have hval := congrArg (fun z => (associatedModuleSheafSectionsEquiv 𝒮 (shiftedGrading 𝒨 n)
+  have hval := congrArg (fun z => (ProjectiveSpectrum.Proj.associatedModuleSheafSectionsEquiv 𝒮 (shiftedGrading 𝒨 n)
     (ProjectiveSpectrum.basicOpen 𝒮 f) z).val ⟨y, hyf⟩) hres
   refine Eq.trans ?_ (hval.trans ?_)
-  · exact (associatedModuleSheaf_restrict_apply 𝒮 (shiftedGrading 𝒨 n)
+  · exact (ProjectiveSpectrum.Proj.associatedModuleSheaf_restrict_apply 𝒮 (shiftedGrading 𝒨 n)
       (homOfLE (le_top : ProjectiveSpectrum.basicOpen 𝒮 f ≤ ⊤)) s ⟨y, hyf⟩).symm
-  · exact degreeZeroToSection_fraction 𝒮 (shiftedGrading 𝒨 n) hf k m hm ⟨y, hyf⟩
+  · exact ProjectiveSpectrum.Proj.degreeZeroToSection_fraction 𝒮 (shiftedGrading 𝒨 n) hf k m hm ⟨y, hyf⟩
 
 end Stacks.AlgebraicGeometry.ProjLargeDegrees
 

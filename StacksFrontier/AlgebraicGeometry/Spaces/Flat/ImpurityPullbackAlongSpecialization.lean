@@ -47,23 +47,25 @@ of `ξ₁` lies over `t₁`, because its image would be a specialization of `ξ`
 * [Stacks Project, Tag 0CV2](https://stacks.math.columbia.edu/tag/0CV2)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 /-- Pullbacks of presheaves on the big fppf site (instance search times out without this
 shortcut). -/
 local instance (priority := high) hasPullback_presheaf_ImpurityPullbackAlongSpecialization
-    {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+    {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
     {X Y Z : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (f : X ⟶ Z) (g : Y ⟶ Z) :
     HasLimit (cospan f g) :=
   HasLimitsOfShape.has_limit (cospan f g)
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 attribute [local instance] pointTopology
 
@@ -78,8 +80,8 @@ a specialization `t₁' ⤳ t₁` in `T₁` with `t₁` over `t` and a point `ξ
     (k : yoneda.obj T₁ ⟶ yoneda.obj D.T) {t₁ t₁' : points B S hS (yoneda.obj T₁)}
     (hs : pointsToScheme B S hS T₁ t₁' ⤳ pointsToScheme B S hS T₁ t₁)
     (ht : pointsMap B S hS (yoneda.obj T₁) k t₁ = D.t)
-    (xi : points B S hS (pullback (k ≫ D.g) P.f))
-    (hxi : pointsMap B S hS (pullback (k ≫ D.g) P.f) (pullback.fst (k ≫ D.g) P.f) xi = t₁') :
+    (xi : points B S hS (Limits.pullback (k ≫ D.g) P.f))
+    (hxi : pointsMap B S hS (Limits.pullback (k ≫ D.g) P.f) (pullback.fst (k ≫ D.g) P.f) xi = t₁') :
     ImpurityDiagram P where
   T := T₁
   g := k ≫ D.g
@@ -100,8 +102,8 @@ theorem exists_isImpurity_pullbackAlong (D : ImpurityDiagram P) (hD : D.IsImpuri
     (hs : pointsToScheme B S hS T₁ t₁' ⤳ pointsToScheme B S hS T₁ t₁)
     (ht : pointsMap B S hS (yoneda.obj T₁) k t₁ = D.t)
     (ht' : pointsMap B S hS (yoneda.obj T₁) k t₁' = D.t') :
-    ∃ (xi : points B S hS (pullback (k ≫ D.g) P.f))
-      (hxi : pointsMap B S hS (pullback (k ≫ D.g) P.f) (pullback.fst (k ≫ D.g) P.f) xi = t₁'),
+    ∃ (xi : points B S hS (Limits.pullback (k ≫ D.g) P.f))
+      (hxi : pointsMap B S hS (Limits.pullback (k ≫ D.g) P.f) (pullback.fst (k ≫ D.g) P.f) xi = t₁'),
       (D.pullbackAlong k hs ht xi hxi).IsImpurity := by
   obtain ⟨hD₁, hDcl⟩ := hD
   -- The total space `T₁ ×_Y X` is the base change of `X_T` along `k`.
@@ -111,7 +113,7 @@ theorem exists_isImpurity_pullbackAlong (D : ImpurityDiagram P) (hD : D.IsImpuri
   have hΨT : Ψ ≫ D.toT = pullback.fst (k ≫ D.g) P.f ≫ k := tD.lift_snd _ _ _
   have sq : IsPullback Ψ (pullback.fst (k ≫ D.g) P.f) D.toT k :=
     IsPullback.of_right' (IsPullback.of_hasPullback (k ≫ D.g) P.f).flip tD
-  set Nspace : AlgebraicSpaces B S hS := ⟨pullback (k ≫ D.g) P.f,
+  set Nspace : AlgebraicSpaces B S hS := ⟨Limits.pullback (k ≫ D.g) P.f,
     isAlgebraicSpace_pullback B S hS (k ≫ D.g) P.f (isAlgebraicSpace_yoneda B S hS T₁) P.hX P.hY⟩
   set T₁space : AlgebraicSpaces B S hS := ⟨yoneda.obj T₁, isAlgebraicSpace_yoneda B S hS T₁⟩
   set NtoT : Nspace ⟶ T₁space := ObjectProperty.homMk (pullback.fst (k ≫ D.g) P.f)
@@ -125,7 +127,7 @@ theorem exists_isImpurity_pullbackAlong (D : ImpurityDiagram P) (hD : D.IsImpuri
   obtain ⟨xi₁, hxi₁ass, hxi₁X, hxi₁T⟩ :=
     exists_isRelativeWeaklyAssociatedPoint_baseChange B S hS (f := D.toTSpace)
       (g := kSpace) (f' := NtoT) (g' := ΨSpace) sq D.baseChangeModule q hqwit
-  have hxi₁X' : pointsMap B S hS (pullback (k ≫ D.g) P.f) Ψ xi₁ = D.xi := hxi₁X
+  have hxi₁X' : pointsMap B S hS (Limits.pullback (k ≫ D.g) P.f) Ψ xi₁ = D.xi := hxi₁X
   -- The pulled-back module on `T₁ ×_Y X` is the base change of `F`.
   have hpath : ΨSpace ≫ D.toXSpace = NtoX := ObjectProperty.hom_ext _ (tD.lift_fst _ _ _)
   have hmod : (modulePullback B S hS ΨSpace).obj D.baseChangeModule ≅
@@ -136,11 +138,11 @@ theorem exists_isImpurity_pullbackAlong (D : ImpurityDiagram P) (hD : D.IsImpuri
   refine ⟨xi₁, hxi₁T.trans hqclass,
     (isRelativeWeaklyAssociatedPoint_congr NtoT hmod xi₁).mp hxi₁ass, ?_⟩
   rintro ⟨θ, hθcl, hθT⟩
-  refine hDcl ⟨pointsMap B S hS (pullback (k ≫ D.g) P.f) Ψ θ, ?_, ?_⟩
+  refine hDcl ⟨pointsMap B S hS (Limits.pullback (k ≫ D.g) P.f) Ψ θ, ?_, ?_⟩
   · have hmem := image_closure_subset_closure_image
-      (continuous_pointsMap B S hS (F := pullback (k ≫ D.g) P.f) Ψ) (s := {xi₁}) ⟨θ, hθcl, rfl⟩
+      (continuous_pointsMap B S hS (F := Limits.pullback (k ≫ D.g) P.f) Ψ) (s := {xi₁}) ⟨θ, hθcl, rfl⟩
     rwa [Set.image_singleton, hxi₁X'] at hmem
-  · have hθT' : pointsMap B S hS (pullback (k ≫ D.g) P.f) (pullback.fst (k ≫ D.g) P.f) θ =
+  · have hθT' : pointsMap B S hS (Limits.pullback (k ≫ D.g) P.f) (pullback.fst (k ≫ D.g) P.f) θ =
         t₁ := hθT
     rw [← pointsMap_comp_apply, hΨT, pointsMap_comp_apply, hθT', ht]
 
@@ -237,14 +239,14 @@ theorem exists_isImpurity_of_isImpurity_ofTestScheme {P : PrePureSituation.{u, u
       pointsMap B S hS (yoneda.obj E.T) E.g u = y₀ → u = E.t) :
     ∃ (t' : points B S hS (yoneda.obj T₀))
       (hs : pointsToScheme B S hS T₀ t' ⤳ pointsToScheme B S hS T₀ y₀)
-      (xi : points B S hS (pullback g₀ P.f))
-      (hxi : pointsMap B S hS (pullback g₀ P.f) (pullback.fst g₀ P.f) xi = t'),
+      (xi : points B S hS (Limits.pullback g₀ P.f))
+      (hxi : pointsMap B S hS (Limits.pullback g₀ P.f) (pullback.fst g₀ P.f) xi = t'),
       ({ T := T₀, g := g₀, t' := t', t := y₀, specializes := hs, mapsToChosenPoint := hy₀,
           xi := xi, xi_liesOver := hxi } : ImpurityDiagram P).IsImpurity := by
   obtain ⟨kk, hkk⟩ : ∃ kk : E.T ⟶ T₀, yoneda.map kk = E.g := ⟨_, Functor.map_preimage _ _⟩
   have hsq : IsPullback E.toX E.toT (pullback.fst g₀ P.f) E.g :=
     (IsPullback.of_hasPullback E.g (pullback.fst g₀ P.f)).flip
-  have hcomm : ∀ z, pointsMap B S hS (pullback g₀ P.f) (pullback.fst g₀ P.f)
+  have hcomm : ∀ z, pointsMap B S hS (Limits.pullback g₀ P.f) (pullback.fst g₀ P.f)
       (pointsMap B S hS E.baseChange E.toX z) =
         pointsMap B S hS (yoneda.obj E.T) E.g (pointsMap B S hS E.baseChange E.toT z) := fun z => by
     rw [← pointsMap_comp_apply, ← pointsMap_comp_apply, hsq.w]
@@ -279,3 +281,4 @@ theorem exists_isImpurity_of_isImpurity_ofTestScheme {P : PrePureSituation.{u, u
 end AlgebraicGeometry.Space
 
 end
+end Stacks

@@ -19,6 +19,7 @@ annihilator. In general only the inclusion `Fit₀(M) ≤ Ann(M)` holds.
 * [Stacks Project, Tag 07ZA](https://stacks.math.columbia.edu/tag/07ZA)
 -/
 
+namespace Stacks
 universe u v
 
 @[expose] public section
@@ -52,3 +53,4 @@ theorem fittingIdeal_zero_eq_annihilator_of_span_singleton_eq_top {R : Type u} [
     (R := R) (M := R ⧸ Module.annihilator R M)).2.2.2.2.2.2.2]
 
 end
+end Stacks

@@ -220,9 +220,10 @@ badness of `g` is
 * [Stacks Project, Tag 01UA](https://stacks.math.columbia.edu/tag/01UA)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open AlgebraicGeometry CategoryTheory Limits TopologicalSpace Opposite
+open _root_.AlgebraicGeometry _root_.CategoryTheory Limits _root_.TopologicalSpace Opposite
 open Stacks.SheafOfModules Stacks.SheafOfModules.TensorStalkRingedSpace
 
 namespace AlgebraicGeometry.ProjectiveSpaceOfModule
@@ -237,7 +238,7 @@ variable (k V : Type u) [Field k] [AddCommGroup V] [Module k V]
 lives, formed as `(𝐏(V) ×_k 𝐏(V)) ×_k 𝐏` so that the projection to the first two factors is a
 single `pullback.fst`. -/
 public abbrev transitionProd : Scheme.{u} :=
-  pullback (prodTwoToSpec k V) (projectiveSpaceOfModuleToSpec k (ParameterModule k V))
+  Limits.pullback (prodTwoToSpec k V) (projectiveSpaceOfModuleToSpec k (ParameterModule k V))
 
 /-- The projection of `𝐏(V) ×_k 𝐏(V) ×_k 𝐏` to the product of the first two factors. -/
 public def tpFst : transitionProd k V ⟶ prodTwo k V := pullback.fst _ _
@@ -569,7 +570,7 @@ along that morphism of the projection to the first two factors. The base Tag 0B1
 product of the two closed subvarieties, `prodOfClosedToProdTwo k V X Y hX hY`; no restriction
 away from the diagonal is needed, unlike for the incidence variety of lines of Tag 0B1R. -/
 public def transitionVariety [FiniteDimensional k V] {S : Scheme.{u}} (f : S ⟶ prodTwo k V) :
-    Scheme.{u} := pullback (transitionProj k V) f
+    Scheme.{u} := Limits.pullback (transitionProj k V) f
 
 /-- The projection of the incidence correspondence over a base to that base. -/
 public def transitionVarietyToBase [FiniteDimensional k V] {S : Scheme.{u}}
@@ -688,3 +689,4 @@ end Content
 end AlgebraicGeometry.ProjectiveSpaceOfModule
 
 end
+end Stacks

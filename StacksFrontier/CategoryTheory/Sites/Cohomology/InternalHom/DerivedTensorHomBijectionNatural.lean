@@ -99,7 +99,7 @@ universe u
 
 attribute [local instance 10000] HasDerivedCategory.standard
 
-variable (Z : RingedSite.{u, u, u})
+variable (Z : AlgebraicGeometry.RingedSite.{u, u, u})
   [HasSheafify Z.J AddCommGrpCat.{u}]
   [Z.J.WEqualsLocallyBijective AddCommGrpCat.{u}]
   [(Stacks.SheafOfModules.Tensor.sheafTensor.{u, u, u, u, u} Z.O).Additive]
@@ -117,10 +117,10 @@ theorem naturalInSource_derivedTensorHomBijection :
     (derivedTensorHomBijection Z).NaturalInSource := by
   intro A A' B M u h
   rw [derivedTensorHomBijection_homEquiv, derivedTensorCurryHomEquiv_apply,
-    derivedTensorCurryHomEquiv_apply, RingedSite.derivedCurryHomEquiv_naturality_source,
+    derivedTensorCurryHomEquiv_apply, AlgebraicGeometry.RingedSite.derivedCurryHomEquiv_naturality_source,
     ← Category.assoc, ← Category.assoc]
   congr 1
-  exact (NatTrans.congr_app ((RingedSite.derivedTensorFunctorIso Z).inv.naturality u) B).symm
+  exact (NatTrans.congr_app ((AlgebraicGeometry.RingedSite.derivedTensorFunctorIso Z).inv.naturality u) B).symm
 
 /-- **The bijection of [Stacks, Tag 08J8] is natural in the object tensored with**: the
 three-variable naturality `AlgebraicGeometry.RingedSite.derivedCurryHomEquiv_naturality` at
@@ -129,13 +129,13 @@ identities in the source and the target, read across
 theorem naturalInMiddle_derivedTensorHomBijection :
     (derivedTensorHomBijection Z).NaturalInMiddle := by
   intro A B B' M g h
-  have key := RingedSite.derivedCurryHomEquiv_naturality Z (𝟙 A) g (𝟙 M) h
+  have key := AlgebraicGeometry.RingedSite.derivedCurryHomEquiv_naturality Z (𝟙 A) g (𝟙 M) h
   simp only [CategoryTheory.Functor.map_id, Category.comp_id, NatTrans.id_app,
     Category.id_comp] at key
   rw [derivedTensorHomBijection_homEquiv, derivedTensorCurryHomEquiv_apply,
     derivedTensorCurryHomEquiv_apply, key, ← Category.assoc, ← Category.assoc]
   congr 1
-  exact (((RingedSite.derivedTensorFunctorIso Z).inv.app A).naturality g).symm
+  exact (((AlgebraicGeometry.RingedSite.derivedTensorFunctorIso Z).inv.app A).naturality g).symm
 
 /-- **The bijection of [Stacks, Tag 08J8] is natural in the target**: this is
 `AlgebraicGeometry.RingedSite.derivedCurryHomEquiv_naturality_target`. -/
@@ -143,7 +143,7 @@ theorem naturalInTarget_derivedTensorHomBijection :
     (derivedTensorHomBijection Z).NaturalInTarget := by
   intro A B M M' h m
   rw [derivedTensorHomBijection_homEquiv, derivedTensorCurryHomEquiv_apply,
-    derivedTensorCurryHomEquiv_apply, RingedSite.derivedCurryHomEquiv_naturality_target,
+    derivedTensorCurryHomEquiv_apply, AlgebraicGeometry.RingedSite.derivedCurryHomEquiv_naturality_target,
     Category.assoc]
 
 /-- **The tensor–internal-Hom adjunction of [Stacks, Tag 08J8]** on a ringed site, at the derived
@@ -154,7 +154,7 @@ the three objects. -/
   sga "5 IIIB 5.2" "special case",
   sga "7 VIII 1.1" "more general"]
 def derivedTensorHomAdjunction :
-    TensorHomAdjunction (derivedTensorProductFunctor Z.O) (RingedSite.derivedSheafHomBifunctor Z) :=
+    TensorHomAdjunction (derivedTensorProductFunctor Z.O) (AlgebraicGeometry.RingedSite.derivedSheafHomBifunctor Z) :=
   TensorHomAdjunction.ofNatural (derivedTensorHomBijection Z)
     (naturalInSource_derivedTensorHomBijection Z) (naturalInMiddle_derivedTensorHomBijection Z)
     (naturalInTarget_derivedTensorHomBijection Z)

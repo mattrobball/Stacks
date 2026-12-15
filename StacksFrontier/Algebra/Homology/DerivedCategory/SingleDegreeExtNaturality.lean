@@ -62,6 +62,7 @@ splitting of a commutation isomorphism in a degree `c = a + b`,
 * [Stacks Project, Tag 0G2H](https://stacks.math.columbia.edu/tag/0G2H)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits CategoryTheory.Abelian
@@ -69,6 +70,7 @@ open CategoryTheory CategoryTheory.Limits CategoryTheory.Abelian
 universe w w' t t' v u v' u'
 
 namespace DerivedCategory
+open scoped _root_.DerivedCategory
 
 variable {𝒜 : Type u} [Category.{v} 𝒜] [Abelian 𝒜] [HasDerivedCategory.{w'} 𝒜] [HasExt.{w} 𝒜]
 
@@ -77,39 +79,40 @@ written out. -/
 public lemma singleHomEquivExt_symm_apply (A B : 𝒜) (p q : ℤ) (i : ℕ) (hi : q + (i : ℤ) = p)
     (ξ : Ext.{w} A B i) :
     (singleHomEquivExt A B p q i hi).symm ξ =
-      ((singleFunctors 𝒜).shiftIso (-p) p 0 (by lia)).inv.app A ≫
+      ((_root_.DerivedCategory.singleFunctors 𝒜).shiftIso (-p) p 0 (by lia)).inv.app A ≫
         (shiftFunctor (DerivedCategory 𝒜) (-p)).map ξ.hom ≫
           ((shiftFunctorAdd' (DerivedCategory 𝒜) (i : ℤ) (-p) (-q) (by lia)).inv.app
-              ((singleFunctor 𝒜 0).obj B) ≫
-            ((singleFunctors 𝒜).shiftIso (-q) q 0 (by lia)).hom.app B) := rfl
+              ((_root_.DerivedCategory.singleFunctor 𝒜 0).obj B) ≫
+            ((_root_.DerivedCategory.singleFunctors 𝒜).shiftIso (-q) q 0 (by lia)).hom.app B) := rfl
 
 /-- **Naturality in the source.** -/
 public lemma singleHomEquivExt_symm_mk₀_comp {A A' B : 𝒜} (a : A' ⟶ A) (p q : ℤ) (i : ℕ)
     (hi : q + (i : ℤ) = p) (ξ : Ext.{w} A B i) :
     (singleHomEquivExt A' B p q i hi).symm ((Ext.mk₀ a).comp ξ (zero_add i)) =
-      (singleFunctor 𝒜 p).map a ≫ (singleHomEquivExt A B p q i hi).symm ξ := by
+      (_root_.DerivedCategory.singleFunctor 𝒜 p).map a ≫ (singleHomEquivExt A B p q i hi).symm ξ := by
   rw [singleHomEquivExt_symm_apply, singleHomEquivExt_symm_apply]
-  have hh : ((Ext.mk₀ a).comp ξ (zero_add i)).hom = (singleFunctor 𝒜 0).map a ≫ ξ.hom := by
+  have hh : ((Ext.mk₀ a).comp ξ (zero_add i)).hom = (_root_.DerivedCategory.singleFunctor 𝒜 0).map a ≫ ξ.hom := by
     rw [Ext.comp_hom, Ext.mk₀_hom, ShiftedHom.mk₀_comp]
-  have hnat : (singleFunctor 𝒜 p).map a ≫
-        ((singleFunctors 𝒜).shiftIso (-p) p 0 (by lia)).inv.app A =
-      ((singleFunctors 𝒜).shiftIso (-p) p 0 (by lia)).inv.app A' ≫
-        (shiftFunctor (DerivedCategory 𝒜) (-p)).map ((singleFunctor 𝒜 0).map a) :=
-    (((singleFunctors 𝒜).shiftIso (-p) p 0 (by lia)).inv).naturality a
+  have hnat : (_root_.DerivedCategory.singleFunctor 𝒜 p).map a ≫
+        ((_root_.DerivedCategory.singleFunctors 𝒜).shiftIso (-p) p 0 (by lia)).inv.app A =
+      ((_root_.DerivedCategory.singleFunctors 𝒜).shiftIso (-p) p 0 (by lia)).inv.app A' ≫
+        (shiftFunctor (DerivedCategory 𝒜) (-p)).map ((_root_.DerivedCategory.singleFunctor 𝒜 0).map a) :=
+    (((_root_.DerivedCategory.singleFunctors 𝒜).shiftIso (-p) p 0 (by lia)).inv).naturality a
   rw [hh, Functor.map_comp]
   simp only [Category.assoc]
   conv_rhs => rw [← Category.assoc, hnat, Category.assoc]
 
 /-- **Naturality in the source, forward form.** -/
 public lemma singleHomEquivExt_singleFunctor_map_comp {A A' B : 𝒜} (a : A' ⟶ A) (p q : ℤ) (i : ℕ)
-    (hi : q + (i : ℤ) = p) (f : (singleFunctor 𝒜 p).obj A ⟶ (singleFunctor 𝒜 q).obj B) :
-    singleHomEquivExt A' B p q i hi ((singleFunctor 𝒜 p).map a ≫ f) =
+    (hi : q + (i : ℤ) = p) (f : (_root_.DerivedCategory.singleFunctor 𝒜 p).obj A ⟶ (_root_.DerivedCategory.singleFunctor 𝒜 q).obj B) :
+    singleHomEquivExt A' B p q i hi ((_root_.DerivedCategory.singleFunctor 𝒜 p).map a ≫ f) =
       (Ext.mk₀ a).comp (singleHomEquivExt A B p q i hi f) (zero_add i) := by
   rw [← Equiv.eq_symm_apply, singleHomEquivExt_symm_mk₀_comp, Equiv.symm_apply_apply]
 
 end DerivedCategory
 
 namespace CategoryTheory.Functor
+open scoped _root_.CategoryTheory.Functor
 
 section CommShift
 
@@ -125,7 +128,7 @@ public lemma commShiftIso_inv_app_map_shiftFunctorAdd'_inv_app (R : 𝒞 ⥤ �
         R.map ((shiftFunctorAdd' 𝒞 a b c h).inv.app Y) ≫ (R.commShiftIso c).hom.app Y =
       ((R.commShiftIso a).hom.app Y)⟦b⟧' ≫ (shiftFunctorAdd' 𝒟 a b c h).inv.app (R.obj Y) := by
   have hadd := NatTrans.congr_app (congr_arg Iso.hom (R.commShiftIso_add' h)) Y
-  simp only [CommShift.isoAdd'_hom_app] at hadd
+  simp only [Functor.CommShift.isoAdd'_hom_app] at hadd
   rw [hadd, ← Functor.map_comp_assoc, Iso.inv_hom_id_app]
   simp
 
@@ -144,16 +147,16 @@ which is what makes its compatibility with the shift available. -/
 public noncomputable def mapSingleFunctorIso (p : ℤ) :
     DerivedCategory.singleFunctor 𝒜 p ⋙ Φ.mapDerivedCategory ≅
       Φ ⋙ DerivedCategory.singleFunctor ℬ p :=
-  isoWhiskerRight ((DerivedCategory.singleFunctors 𝒜).shiftIso (-p) p 0 (by lia)).symm
+  Functor.isoWhiskerRight ((DerivedCategory.singleFunctors 𝒜).shiftIso (-p) p 0 (by lia)).symm
       Φ.mapDerivedCategory ≪≫
     Functor.associator _ _ _ ≪≫
-    isoWhiskerLeft (DerivedCategory.singleFunctor 𝒜 0)
+    Functor.isoWhiskerLeft (DerivedCategory.singleFunctor 𝒜 0)
       (Φ.mapDerivedCategory.commShiftIso (-p)) ≪≫
     (Functor.associator _ _ _).symm ≪≫
-    isoWhiskerRight (Φ.mapDerivedCategorySingleFunctor 0)
+    Functor.isoWhiskerRight (Φ.mapDerivedCategorySingleFunctor 0)
       (shiftFunctor (DerivedCategory ℬ) (-p)) ≪≫
     Functor.associator _ _ _ ≪≫
-    isoWhiskerLeft Φ ((DerivedCategory.singleFunctors ℬ).shiftIso (-p) p 0 (by lia))
+    Functor.isoWhiskerLeft Φ ((DerivedCategory.singleFunctors ℬ).shiftIso (-p) p 0 (by lia))
 
 /-- The component at `A` of `CategoryTheory.Functor.mapSingleFunctorIso`, written out as the
 composite of `Φ.mapDerivedCategory` applied to the inverse of the shift isomorphism of
@@ -161,7 +164,7 @@ composite of `Φ.mapDerivedCategory` applied to the inverse of the shift isomorp
 `-p`, the shifted degree-zero comparison `Φ.mapDerivedCategorySingleFunctor 0` and the shift
 isomorphism of `DerivedCategory.singleFunctors ℬ`. -/
 public lemma mapSingleFunctorIso_hom_app (p : ℤ) (A : 𝒜) :
-    (Φ.mapSingleFunctorIso p).hom.app A =
+    ((Functor.mapSingleFunctorIso Φ p)).hom.app A =
       Φ.mapDerivedCategory.map
           (((DerivedCategory.singleFunctors 𝒜).shiftIso (-p) p 0 (by lia)).inv.app A) ≫
         (Φ.mapDerivedCategory.commShiftIso (-p)).hom.app
@@ -175,7 +178,7 @@ public lemma mapSingleFunctorIso_hom_app (p : ℤ) (A : 𝒜) :
 out as the composite, in the reverse order, of the inverses of the four isomorphisms of
 `CategoryTheory.Functor.mapSingleFunctorIso_hom_app`. -/
 public lemma mapSingleFunctorIso_inv_app (p : ℤ) (A : 𝒜) :
-    (Φ.mapSingleFunctorIso p).inv.app A =
+    ((Functor.mapSingleFunctorIso Φ p)).inv.app A =
       ((DerivedCategory.singleFunctors ℬ).shiftIso (-p) p 0 (by lia)).inv.app (Φ.obj A) ≫
         (shiftFunctor (DerivedCategory ℬ) (-p)).map
             ((Φ.mapDerivedCategorySingleFunctor 0).inv.app A) ≫
@@ -188,10 +191,10 @@ public lemma mapSingleFunctorIso_inv_app (p : ℤ) (A : 𝒜) :
 /-- **Compatibility of `DerivedCategory.singleHomEquivExt` with an exact functor.** -/
 public lemma mapSingleFunctorIso_conj_singleHomEquivExt_symm [HasExt.{w} 𝒜] [HasExt.{t} ℬ]
     (A B : 𝒜) (p q : ℤ) (i : ℕ) (hi : q + (i : ℤ) = p) (ξ : Ext.{w} A B i) :
-    (Φ.mapSingleFunctorIso p).inv.app A ≫
+    ((Functor.mapSingleFunctorIso Φ p)).inv.app A ≫
         Φ.mapDerivedCategory.map
           ((DerivedCategory.singleHomEquivExt A B p q i hi).symm ξ) ≫
-        (Φ.mapSingleFunctorIso q).hom.app B =
+        ((Functor.mapSingleFunctorIso Φ q)).hom.app B =
       (DerivedCategory.singleHomEquivExt (Φ.obj A) (Φ.obj B) p q i hi).symm
         (ξ.mapExactFunctor Φ) := by
   have hpq : (i : ℤ) + -p = -q := by lia
@@ -208,8 +211,8 @@ public lemma mapSingleFunctorIso_conj_singleHomEquivExt_symm [HasExt.{w} 𝒜] [
       DerivedCategory.singleHomEquivExt_symm_apply]
     exact congrArg _ (by simp)
   conv_rhs => rw [DerivedCategory.singleHomEquivExt_symm_apply]
-  rw [Abelian.Ext.mapExactFunctor_hom, Φ.mapSingleFunctorIso_inv_app,
-    Φ.mapSingleFunctorIso_hom_app]
+  rw [Abelian.Ext.mapExactFunctor_hom, (Functor.mapSingleFunctorIso_inv_app Φ),
+    (Functor.mapSingleFunctorIso_hom_app Φ)]
   have middle :
       (Φ.mapDerivedCategory.commShiftIso (-p)).inv.app
             ((DerivedCategory.singleFunctor 𝒜 0).obj A) ≫
@@ -241,8 +244,8 @@ public lemma mapSingleFunctorIso_conj_singleHomEquivExt_symm [HasExt.{w} 𝒜] [
       ((shiftFunctorAdd' (DerivedCategory ℬ) (i : ℤ) (-p) (-q) hpq).inv.naturality
         ((Φ.mapDerivedCategorySingleFunctor 0).hom.app B)).symm
     rw [← Functor.commShiftIso_inv_naturality_assoc,
-      reassoc_of% (Φ.mapDerivedCategory.commShiftIso_inv_app_map_shiftFunctorAdd'_inv_app hpq
-        ((DerivedCategory.singleFunctor 𝒜 0).obj B)), hnat2]
+      reassoc_of% ((Functor.commShiftIso_inv_app_map_shiftFunctorAdd'_inv_app Φ.mapDerivedCategory hpq
+        ((DerivedCategory.singleFunctor 𝒜 0).obj B))), hnat2]
   simp only [ShiftedHom.map, Functor.map_comp, Category.assoc]
   rw [reassoc_of% hR, reassoc_of% middle]
 
@@ -255,13 +258,14 @@ public lemma singleHomEquivExt_mapSingleFunctorIso_conj [HasExt.{w} 𝒜] [HasEx
     (A B : 𝒜) (p q : ℤ) (i : ℕ) (hi : q + (i : ℤ) = p)
     (f : (DerivedCategory.singleFunctor 𝒜 p).obj A ⟶ (DerivedCategory.singleFunctor 𝒜 q).obj B) :
     DerivedCategory.singleHomEquivExt (Φ.obj A) (Φ.obj B) p q i hi
-        ((Φ.mapSingleFunctorIso p).inv.app A ≫ Φ.mapDerivedCategory.map f ≫
-          (Φ.mapSingleFunctorIso q).hom.app B) =
+        (((Functor.mapSingleFunctorIso Φ p)).inv.app A ≫ Φ.mapDerivedCategory.map f ≫
+          ((Functor.mapSingleFunctorIso Φ q)).hom.app B) =
       (DerivedCategory.singleHomEquivExt A B p q i hi f).mapExactFunctor Φ := by
   rw [← Equiv.eq_symm_apply,
-    ← Φ.mapSingleFunctorIso_conj_singleHomEquivExt_symm A B p q i hi
-      (DerivedCategory.singleHomEquivExt A B p q i hi f), Equiv.symm_apply_apply]
+    ← (mapSingleFunctorIso_conj_singleHomEquivExt_symm Φ A B p q i hi
+      (DerivedCategory.singleHomEquivExt A B p q i hi f)), Equiv.symm_apply_apply]
 
 end CategoryTheory.Functor
 
 end
+end Stacks

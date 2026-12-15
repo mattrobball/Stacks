@@ -34,14 +34,14 @@ universe u
 
 namespace Stacks.Duality.ClosedOpenProperFactorization
 
-variable {S : Scheme.{u}} [IsNoetherian S] {X Y : FTS S} (f : X ⟶ Y)
+variable {S : Scheme.{u}} [AlgebraicGeometry.IsNoetherian S] {X Y : AlgebraicGeometry.FTS S} (f : X ⟶ Y)
   {P : Scheme.{u}} (ι : X.left ⟶ P) [IsImmersion ι] (g : P ⟶ Y.left) [Smooth g] [IsProper g]
   (hfac : ι ≫ g = f.left)
 
 include hfac in
 /-- **The piece through `x₀`.** See the module docstring. -/
-theorem exists_piece_fundamentalClass (hlci : IsLocalCompleteIntersectionMorphism f.left)
-    (c : CompactificationOf (Over.mk f.left)) (x₀ : X.left) :
+theorem exists_piece_fundamentalClass (hlci : AlgebraicGeometry.IsLocalCompleteIntersectionMorphism f.left)
+    (c : AlgebraicGeometry.CompactificationOf (Over.mk f.left)) (x₀ : X.left) :
     ∃ (O : P.Opens) (r : ℤ), x₀ ∈ ι ⁻¹ᵁ O ∧
       IsClosed ((ι ⁻¹ᵁ O : X.left.Opens) : Set X.left) ∧
       (∀ (y : (ι ⁻¹ᵁ O).toScheme) (k : ℤ),
@@ -57,8 +57,8 @@ theorem exists_piece_fundamentalClass (hlci : IsLocalCompleteIntersectionMorphis
         Nonempty (ToType ((upperShriekHomology (pieceHom ι O ≫ f)
             (c.precompOpen (pieceHom ι O).left) (-r)).presheaf.stalk y) ≃ₗ[
           (ι ⁻¹ᵁ O).toScheme.presheaf.stalk y] (ι ⁻¹ᵁ O).toScheme.presheaf.stalk y)) ∧
-      ∃ φ : Scheme.Modules.exteriorPower
-          (Scheme.Hom.relativeDifferentials (pieceHom ι O ≫ f).left) r ⟶
+      ∃ φ : AlgebraicGeometry.Scheme.Modules.exteriorPower
+          (AlgebraicGeometry.Scheme.Hom.relativeDifferentials (pieceHom ι O ≫ f).left) r ⟶
           upperShriekHomology (pieceHom ι O ≫ f) (c.precompOpen (pieceHom ι O).left) (-r),
         ∀ y : (ι ⁻¹ᵁ O).toScheme, IsIso (AlgebraicGeometry.SheafOfModules.stalkMap
             (CategoryTheory.Sheaf.toRingCat (Opens.grothendieckTopology
@@ -69,9 +69,9 @@ theorem exists_piece_fundamentalClass (hlci : IsLocalCompleteIntersectionMorphis
   let C : X.left.Modules := Stacks.Conormal.conormalSheaf ι
   have : Stacks.FiniteLocallyFree.IsFiniteLocallyFree.{u, u, u} (R := X.left.ringCatSheaf) C :=
     AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFree.toFiniteLocallyFree C ‹_›
-  let mf : X.left → ℕ := Scheme.Modules.fiberRank C
-  have hmf : IsLocallyConstant mf := Scheme.Modules.isLocallyConstant_fiberRank C
-  let df : LocallyConstant P ℕ := relativeDimensionFunction g (isCohenMacaulay_fiber_of_smooth g)
+  let mf : X.left → ℕ := AlgebraicGeometry.Scheme.Modules.fiberRank C
+  have hmf : IsLocallyConstant mf := AlgebraicGeometry.Scheme.Modules.isLocallyConstant_fiberRank C
+  let df : LocallyConstant P ℕ := AlgebraicGeometry.relativeDimensionFunction g (AlgebraicGeometry.isCohenMacaulay_fiber_of_smooth g)
   have hdf : IsLocallyConstant (fun x : X.left => df (ι x)) :=
     df.isLocallyConstant.comp_continuous ι.continuous
   let m := mf x₀
@@ -85,7 +85,7 @@ theorem exists_piece_fundamentalClass (hlci : IsLocalCompleteIntersectionMorphis
   have hmem : ∀ x, x ∈ ι ⁻¹ᵁ O ↔ mf x = m ∧ df (ι x) = d := by
     intro x
     change (ι x ∈ T ∧ ι x ∈ dimensionOpen g d) ∧ ι x ∈ ι.coborderRange ↔ _
-    have h3 := mem_relativeDimensionOpen g (isCohenMacaulay_fiber_of_smooth g) d (ι x)
+    have h3 := AlgebraicGeometry.mem_relativeDimensionOpen g (AlgebraicGeometry.isCohenMacaulay_fiber_of_smooth g) d (ι x)
     exact ⟨fun h => ⟨(hT x).1 h.1.1, h3.1 h.1.2⟩,
       fun h => ⟨⟨(hT x).2 h.1, h3.2 h.2⟩, subset_coborder ⟨x, rfl⟩⟩⟩
   let i : (pieceFTS ι O).left ⟶ (pieceOpen g d O).toScheme := pieceImmersion ι g d O hOd

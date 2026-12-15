@@ -95,13 +95,15 @@ no hypothesis beyond the source's own.  Those two hold the `@[stacks 03LC]` regi
 * [Stacks Project, Tag 070R](https://stacks.math.columbia.edu/tag/070R)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.SmallEtale
+open scoped _root_.AlgebraicGeometry
 
 variable (B : BigEtaleSite.{u}) {X Y : B.Scheme} (a : X ⟶ Y)
 
@@ -126,9 +128,9 @@ public def restrictModuleSmallPushforwardAssociatedModuleIso
     (𝓕 : X.obj.Modules) [𝓕.IsQuasicoherent] :
     (restrictModule B Y.obj Y.property).obj
         ((smallPushforward B a).obj ((associatedModule B X.obj X.property).obj 𝓕)) ≅
-      (Scheme.Modules.pushforward (schemeHom B a)).obj 𝓕 :=
+      (AlgebraicGeometry.Scheme.Modules.pushforward (schemeHom B a)).obj 𝓕 :=
   (restrictModuleBaseChangeIso B a).app ((associatedModule B X.obj X.property).obj 𝓕) ≪≫
-    (Scheme.Modules.pushforward (schemeHom B a)).mapIso
+    (AlgebraicGeometry.Scheme.Modules.pushforward (schemeHom B a)).mapIso
       (@asIso _ _ _ _ _
         (unitIsoOnQuasicoherent B X.obj X.property ⟨𝓕, inferInstance⟩)).symm
 
@@ -142,7 +144,7 @@ discharge there.  It is **not** the second conjunct of Stacks 03LC (3), which as
 `f_{small, *}(𝓕^a)` be quasi-coherent on `Y_étale` and not that its restriction to the small
 Zariski site be quasi-coherent on `Y`. -/
 public theorem isQuasicoherent_restrictModule_smallPushforward_associatedModule
-    [QuasiCompact (schemeHom B a)] [QuasiSeparated (schemeHom B a)]
+    [AlgebraicGeometry.QuasiCompact (schemeHom B a)] [AlgebraicGeometry.QuasiSeparated (schemeHom B a)]
     (𝓕 : X.obj.Modules) [𝓕.IsQuasicoherent] :
     SheafOfModules.IsQuasicoherent (R := Y.obj.ringCatSheaf)
       ((restrictModule B Y.obj Y.property).obj
@@ -162,10 +164,10 @@ needed for one of them.  That computation is now available, in
 `AlgebraicGeometry.SmallEtale.isQuasicoherentOnSite_smallPushforward`, so the equivalence is no
 longer the end of the line. -/
 public theorem isQuasicoherentOnSite_associatedModule_pushforward
-    [QuasiCompact (schemeHom B a)] [QuasiSeparated (schemeHom B a)]
+    [AlgebraicGeometry.QuasiCompact (schemeHom B a)] [AlgebraicGeometry.QuasiSeparated (schemeHom B a)]
     (𝓕 : X.obj.Modules) [𝓕.IsQuasicoherent] :
-    ((associatedModule B Y.obj Y.property).obj
-      ((Scheme.Modules.pushforward (schemeHom B a)).obj 𝓕)).IsQuasicoherentOnSite :=
+    (SheafOfModules.IsQuasicoherentOnSite ((associatedModule B Y.obj Y.property).obj
+      ((AlgebraicGeometry.Scheme.Modules.pushforward (schemeHom B a)).obj 𝓕))) :=
   isQuasicoherentOnSite_associatedModule_of_isQuasicoherent B Y.obj Y.property _ inferInstance
 
 /-- **The square of Stacks 03LC part (3) at `τ = étale`, over the second conjunct of that part
@@ -191,12 +193,12 @@ discharged in
 `AlgebraicGeometry.SmallEtale.associatedModuleSmallPushforwardIsoOfQcqs` there is this
 isomorphism with that hypothesis supplied; it is the declaration that carries the tag. -/
 public def associatedModuleSmallPushforwardIso
-    [QuasiCompact (schemeHom B a)] [QuasiSeparated (schemeHom B a)]
+    [AlgebraicGeometry.QuasiCompact (schemeHom B a)] [AlgebraicGeometry.QuasiSeparated (schemeHom B a)]
     (𝓕 : X.obj.Modules) [𝓕.IsQuasicoherent]
-    (hG : ((smallPushforward B a).obj
-      ((associatedModule B X.obj X.property).obj 𝓕)).IsQuasicoherentOnSite) :
+    (hG : (SheafOfModules.IsQuasicoherentOnSite ((smallPushforward B a).obj
+      ((associatedModule B X.obj X.property).obj 𝓕)))) :
     (associatedModule B Y.obj Y.property).obj
-        ((Scheme.Modules.pushforward (schemeHom B a)).obj 𝓕) ≅
+        ((AlgebraicGeometry.Scheme.Modules.pushforward (schemeHom B a)).obj 𝓕) ≅
       (smallPushforward B a).obj ((associatedModule B X.obj X.property).obj 𝓕) :=
   (associatedModule B Y.obj Y.property).mapIso
       (restrictModuleSmallPushforwardAssociatedModuleIso B a 𝓕).symm ≪≫
@@ -206,3 +208,4 @@ public def associatedModuleSmallPushforwardIso
 end AlgebraicGeometry.SmallEtale
 
 end
+end Stacks

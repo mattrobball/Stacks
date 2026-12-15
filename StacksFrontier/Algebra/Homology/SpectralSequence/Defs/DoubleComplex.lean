@@ -71,11 +71,13 @@ form used here, as it refers to the filtered complex alone.
 
 @[expose] public section
 
+namespace Stacks
 universe v u
 
-open CategoryTheory Limits Opposite
+open _root_.CategoryTheory Limits Opposite
 
 namespace CategoryTheory.Filtration
+open scoped _root_.CategoryTheory.Filtration
 
 variable {C : Type u} [Category.{v} C] [HasZeroMorphisms C] [HasCokernels C]
   {I : Type*} [Category* I] {X : C}
@@ -94,7 +96,7 @@ noncomputable def quotientDiagram (F : Filtration X I) : I ⥤ C where
 
 /-- The cone from `X` to the quotients `X/F^iX`, by the projections. -/
 @[simps]
-noncomputable def quotientCone (F : Filtration X I) : Cone F.quotientDiagram where
+noncomputable def quotientCone (F : Filtration X I) : Cone (CategoryTheory.Filtration.quotientDiagram F) where
   pt := X
   π :=
     { app i := cokernel.π (F.ι.app i)
@@ -105,11 +107,12 @@ noncomputable def quotientCone (F : Filtration X I) : Cone F.quotientDiagram whe
 /-- A filtration `F` of `X` is *complete* if `X = lim_i X/F^iX`, that is, if the cone of
 projections `X ⟶ X/F^iX` is a limit cone. -/
 def IsComplete (F : Filtration X I) : Prop :=
-  Nonempty (IsLimit F.quotientCone)
+  Nonempty (IsLimit (CategoryTheory.Filtration.quotientCone F))
 
 end CategoryTheory.Filtration
 
 namespace CochainComplex.Filtered
+open scoped _root_.CochainComplex
 
 variable {C : Type u} [Category.{v} C] [Abelian C] (K : Filtered C)
 
@@ -141,7 +144,7 @@ weakly converges to `H^*(K^•)`, and for every `n` the induced filtration of `H
 separated, `⋂_p F^pH^n(K^•) = 0`, and exhaustive, `⋃_p F^pH^n(K^•) = H^n(K^•)`. -/
 def AbutsToHomology : Prop :=
   K.WeaklyConvergesToHomology ∧
-    ∀ n : ℤ, (K.inducedFiltration n).IsSeparated ∧ (K.inducedFiltration n).IsExhaustive
+    ∀ n : ℤ, (CategoryTheory.Filtration.IsSeparated (K.inducedFiltration n)) ∧ (CategoryTheory.Filtration.IsExhaustive (K.inducedFiltration n))
 
 /-- **The spectral sequence of a filtered complex is regular** ([Stacks, Tag 0BDU], in the form of
 [Stacks, Tag 0BDV]): for all `p` and `n`, the subobjects
@@ -158,7 +161,7 @@ def HasRegularSpectralSequence : Prop :=
 it is regular, it abuts to `H^*(K^•)`, and `H^n(K^•) = lim_p H^n(K^•)/F^pH^n(K^•)` for every
 `n`. -/
 def ConvergesToHomology : Prop :=
-  K.HasRegularSpectralSequence ∧ K.AbutsToHomology ∧ ∀ n : ℤ, (K.inducedFiltration n).IsComplete
+  K.HasRegularSpectralSequence ∧ K.AbutsToHomology ∧ ∀ n : ℤ, (CategoryTheory.Filtration.IsComplete (K.inducedFiltration n))
 
 variable {K}
 
@@ -170,13 +173,13 @@ lemma AbutsToHomology.weaklyConvergesToHomology (h : K.AbutsToHomology) :
 /-- If the spectral sequence of `K` abuts to `H^*(K^•)`, then the induced filtration of `H^n(K^•)`
 is separated: `⋂_p F^pH^n(K^•) = 0`. -/
 lemma AbutsToHomology.isSeparated (h : K.AbutsToHomology) (n : ℤ) :
-    (K.inducedFiltration n).IsSeparated :=
+    (CategoryTheory.Filtration.IsSeparated (K.inducedFiltration n)) :=
   (h.2 n).1
 
 /-- If the spectral sequence of `K` abuts to `H^*(K^•)`, then the induced filtration of `H^n(K^•)`
 is exhaustive: `⋃_p F^pH^n(K^•) = H^n(K^•)`. -/
 lemma AbutsToHomology.isExhaustive (h : K.AbutsToHomology) (n : ℤ) :
-    (K.inducedFiltration n).IsExhaustive :=
+    (CategoryTheory.Filtration.IsExhaustive (K.inducedFiltration n)) :=
   (h.2 n).2
 
 /-- If the spectral sequence of `K` converges to `H^*(K^•)`, it is regular. -/
@@ -196,7 +199,8 @@ lemma ConvergesToHomology.weaklyConvergesToHomology (h : K.ConvergesToHomology) 
 /-- If the spectral sequence of `K` converges to `H^*(K^•)`, then the induced filtration of
 `H^n(K^•)` is complete: `H^n(K^•) = lim_p H^n(K^•)/F^pH^n(K^•)`. -/
 lemma ConvergesToHomology.isComplete (h : K.ConvergesToHomology) (n : ℤ) :
-    (K.inducedFiltration n).IsComplete :=
+    (CategoryTheory.Filtration.IsComplete (K.inducedFiltration n)) :=
   h.2.2 n
 
 end CochainComplex.Filtered
+end Stacks

@@ -44,12 +44,14 @@ The proof is the one the tag gives ("the final assertion is the content of Lemma
 * [Stacks Project, Tag 0EXA](https://stacks.math.columbia.edu/tag/0EXA)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory Opposite
+open _root_.CategoryTheory Opposite
 open Stacks.Frobenius
 
 namespace CategoryTheory.ObjectProperty
+open scoped _root_.CategoryTheory.ObjectProperty
 
 universe v₁ u₁
 
@@ -66,17 +68,18 @@ def coreFullSubcategoryEquiv :
       map f := ⟨P.isoMk f.hom.iso⟩ }
   inverse :=
     { obj X := ⟨⟨X.of.obj⟩, X.of.property⟩
-      map f := homMk ⟨P.ι.mapIso f.iso⟩ }
+      map f := ObjectProperty.homMk ⟨P.ι.mapIso f.iso⟩ }
   unitIso := Iso.refl _
   counitIso := Iso.refl _
 
 end CategoryTheory.ObjectProperty
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
-variable (B : BigHSite.{u}) (S : Scheme.{u}) (hS : B.Contains S) (p : ℕ) [Fact p.Prime]
+variable (B : BigHSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S) (p : ℕ) [Fact p.Prime]
   (hpS : IsInCharacteristic S p)
 
 include hpS
@@ -102,7 +105,7 @@ def frobeniusVectorBundleGroupoidFiberEquivCoreColimitVect (U : BigHOver B S hS)
       Core (frobeniusColimitVect ((BigHOver.toScheme B S hS).obj U) p
         (isInCharacteristic_bigHOver B S hS p hpS U)) :=
   (frobeniusVectorBundleGroupoidFiberEquiv B S hS p hpS U).trans <|
-    (ObjectProperty.coreFullSubcategoryEquiv _).trans <|
+    (CategoryTheory.ObjectProperty.coreFullSubcategoryEquiv _).trans <|
       ((frobeniusColimitVectEquivalence ((BigHOver.toScheme B S hS).obj U) p
           (isInCharacteristic_bigHOver B S hS p hpS U)).symm.trans
         (frobeniusColimitVectModelEquivalence ((BigHOver.toScheme B S hS).obj U) p
@@ -111,3 +114,4 @@ def frobeniusVectorBundleGroupoidFiberEquivCoreColimitVect (U : BigHOver B S hS)
 end AlgebraicGeometry
 
 end
+end Stacks

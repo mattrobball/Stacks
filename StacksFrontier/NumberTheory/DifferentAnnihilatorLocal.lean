@@ -50,6 +50,7 @@ is not a hypothesis of Tag 024Z.
 * [Stacks Project, Tag 024Z](https://stacks.math.columbia.edu/tag/024Z)
 -/
 
+namespace Stacks
 @[expose] public section
 
 open NumberField Polynomial
@@ -245,3 +246,4 @@ end NumberField
 end
 
 end
+end Stacks

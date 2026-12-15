@@ -152,14 +152,14 @@ theorem of_unitSec : DirectSum.of (powSections L) 0 (unitSec L) = 1 := by
 
 /-- The comparison `(Γ_*(X, L))₀ →+* Γ(X, 𝒪_X)`, dividing a homogeneous element of degree zero
 by the unit section. -/
-noncomputable def degZeroRingHom : (grading L 0) →+* Γ(X, ⊤) where
+noncomputable def degZeroRingHom : (AmpleFiniteAvoidance.grading L 0) →+* Γ(X, ⊤) where
   toFun c := ratioR L (unitSec L) (le_nvOpen_unitSec L) (c : sectionRing L)
   map_one' := by
-    change ratioR L (unitSec L) (le_nvOpen_unitSec L) ((1 : grading L 0) : sectionRing L) = 1
-    rw [show ((1 : grading L 0) : sectionRing L) = 1 from rfl, ← of_unitSec L, ratioR_of_self]
+    change ratioR L (unitSec L) (le_nvOpen_unitSec L) ((1 : AmpleFiniteAvoidance.grading L 0) : sectionRing L) = 1
+    rw [show ((1 : AmpleFiniteAvoidance.grading L 0) : sectionRing L) = 1 from rfl, ← of_unitSec L, ratioR_of_self]
   map_mul' c c' := by
-    change ratioR L (unitSec L) _ (((c * c' : grading L 0)) : sectionRing L) = _
-    rw [show (((c * c' : grading L 0)) : sectionRing L)
+    change ratioR L (unitSec L) _ (((c * c' : AmpleFiniteAvoidance.grading L 0)) : sectionRing L) = _
+    rw [show (((c * c' : AmpleFiniteAvoidance.grading L 0)) : sectionRing L)
         = (c : sectionRing L) * (c' : sectionRing L) from rfl,
       ← ratioR_mul L (unitSec L) (unitSec L) (le_nvOpen_unitSec L) (le_nvOpen_unitSec L)
         (le_nvOpen_unitSec L) c.property c'.property]
@@ -201,15 +201,15 @@ theorem res_ratio {j : ℕ} (g : powSections L j) {V W : X.Opens} (hg : V ≤ nv
 
 /-- The chart ring map at `a` sends the fraction `c / 1`, with `c` homogeneous of degree zero, to
 the restriction to `X_a` of the function `degZeroRingHom L c`. -/
-theorem chartRingMap_fromZero {d : ℕ} (a : powSections L d) (c : grading L 0) :
+theorem chartRingMap_fromZero {d : ℕ} (a : powSections L d) (c : AmpleFiniteAvoidance.grading L 0) :
     chartRingMap L a (le_refl (nvOpen L a))
-        (HomogeneousLocalization.fromZeroRingHom (grading L)
+        (HomogeneousLocalization.fromZeroRingHom (AmpleFiniteAvoidance.grading L)
           (Submonoid.powers (DirectSum.of (powSections L) d a)) c)
       = X.presheaf.map (homOfLE (le_top : nvOpen L a ≤ ⊤)).op (degZeroRingHom L c) := by
-  have h0 : ((c : sectionRing L)) ∈ grading L (0 • d) := by simpa only [zero_smul] using c.property
-  have hmk : HomogeneousLocalization.fromZeroRingHom (grading L)
+  have h0 : ((c : sectionRing L)) ∈ AmpleFiniteAvoidance.grading L (0 • d) := by simpa only [zero_smul] using c.property
+  have hmk : HomogeneousLocalization.fromZeroRingHom (AmpleFiniteAvoidance.grading L)
         (Submonoid.powers (DirectSum.of (powSections L) d a)) c
-      = HomogeneousLocalization.Away.mk (grading L)
+      = HomogeneousLocalization.Away.mk (AmpleFiniteAvoidance.grading L)
           (Stacks.ExternalGrading.of_mem_summand d a) 0 (c : sectionRing L) h0 := by
     apply HomogeneousLocalization.val_injective
     rw [HomogeneousLocalization.Away.val_mk]
@@ -238,7 +238,7 @@ structure morphism `AlgebraicGeometry.Proj.toSpecZero` is the canonical morphism
 `X ⟶ Spec Γ(X, 𝒪_X)` followed by `Spec` of
 `Stacks.SectionRingProjMorphism.ToSpecZero.degZeroRingHom`. -/
 theorem projHomOfIsAmple_toSpecZero (hL : Stacks.Ample.IsAmple X L) :
-    projHomOfIsAmple L hL ≫ Proj.toSpecZero (grading L)
+    projHomOfIsAmple L hL ≫ Proj.toSpecZero (AmpleFiniteAvoidance.grading L)
       = X.toSpecΓ ≫ Spec.map (CommRingCat.ofHom (degZeroRingHom L)) := by
   refine (X.openCoverOfIsOpenCover (fun c : PosSection L => nvOpen L c.val)
       (nvUnion_eq_top_of_isAmple L hL)).hom_ext _ _ fun c => ?_
@@ -273,12 +273,12 @@ theorem isIso_projHomOfIsAmple (hL : Stacks.Ample.IsAmple X L)
       (ConcreteCategory.isIso_iff_bijective _).mpr (bijective_degZeroRingHom L)
     infer_instance
   have := AlgebraicGeometry.universallyClosed_respectsIso
-  have h1 : UniversallyClosed (projHomOfIsAmple L hL ≫ Proj.toSpecZero (grading L)) := by
+  have h1 : UniversallyClosed (projHomOfIsAmple L hL ≫ Proj.toSpecZero (AmpleFiniteAvoidance.grading L)) := by
     rwa [projHomOfIsAmple_toSpecZero,
       MorphismProperty.cancel_right_of_respectsIso (P := @UniversallyClosed)]
   have hoi := Stacks.SectionRingProjImmersion.isOpenImmersion_projHomOfIsAmple L hL
   have h2 : UniversallyClosed (projHomOfIsAmple L hL) :=
-    UniversallyClosed.of_comp_of_isSeparated _ (Proj.toSpecZero (grading L))
+    UniversallyClosed.of_comp_of_isSeparated _ (Proj.toSpecZero (AmpleFiniteAvoidance.grading L))
   have hclosed : IsClosed (Set.range (projHomOfIsAmple L hL).base) := by
     simpa only [Set.image_univ] using (projHomOfIsAmple L hL).isClosedMap _ isClosed_univ
   have hdense := Stacks.SectionRingProjImmersion.denseRange_projHomOfIsAmple L hL

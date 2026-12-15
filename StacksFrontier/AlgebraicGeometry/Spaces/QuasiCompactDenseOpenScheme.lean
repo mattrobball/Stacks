@@ -55,13 +55,15 @@ removing the other irreducible components, but nothing below needs it.
 * [Stacks Project, Tag 03E3](https://stacks.math.columbia.edu/tag/03E3)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-! ### Topological preliminaries -/
 
@@ -70,14 +72,14 @@ all of its generic points.**  A scheme is quasi-sober, so its generic points are
 with its irreducible components and are therefore finite in number; one affine open
 neighbourhood of each, united, is open, contains them all, and is quasi-compact because the
 union is finite. -/
-theorem exists_opens_isCompact_genericPoints_subset (T : Scheme.{u})
+theorem exists_opens_isCompact_genericPoints_subset (T : AlgebraicGeometry.Scheme.{u})
     (hfin : (irreducibleComponents T).Finite) :
     ∃ W : T.Opens, IsCompact (W : Set T) ∧ genericPoints T ⊆ (W : Set T) := by
   classical
   have hgen : (genericPoints T).Finite := genericPoints.finite hfin
   have _ : Finite (genericPoints T) := hgen.to_subtype
   choose A hAaff hAmem _ using fun x : genericPoints T =>
-    exists_isAffineOpen_mem_and_subset (X := T) (x := x.val) (U := ⊤)
+    AlgebraicGeometry.exists_isAffineOpen_mem_and_subset (X := T) (x := x.val) (U := ⊤)
       (show x.val ∈ (⊤ : T.Opens) from trivial)
   refine ⟨⨆ x : genericPoints T, A x, ?_, ?_⟩
   · rw [TopologicalSpace.Opens.coe_iSup]
@@ -88,7 +90,7 @@ theorem exists_opens_isCompact_genericPoints_subset (T : Scheme.{u})
 
 namespace Space
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 attribute [local instance] pointTopology
 
@@ -189,3 +191,4 @@ end Space
 end AlgebraicGeometry
 
 end
+end Stacks

@@ -257,7 +257,7 @@ include halg in
 theorem map_map_chartIdeal_eq_stalk_idealOnOpen :
     (S.I.map (algebraMap S.A (Localization.Away f))).map
         (algebraMap (Localization.Away f) (S.U.toScheme.presheaf.stalk y)) =
-      IdealSheafData.stalk (idealOnOpen S) y := by
+      AlgebraicGeometry.IdealSheafData.stalk (idealOnOpen S) y := by
   rw [Ideal.map_map, ← IsScalarTower.algebraMap_eq, halg, stalk_idealOnOpen_eq_map]
 
 variable [(chartPrimeOfPoint S y f).IsPrime]
@@ -354,7 +354,7 @@ lies over the ring comparison
 level. -/
 theorem nonempty_addEquiv_adicCompletion_completedChartPrime
     [IsLocalizedModule (completedChartPrime S y f hI).asIdeal.primeCompl fq] :
-    Nonempty (AdicCompletion (IdealSheafData.stalk (idealOnOpen S) y) Mp ≃+
+    Nonempty (AdicCompletion (AlgebraicGeometry.IdealSheafData.stalk (idealOnOpen S) y) Mp ≃+
       AdicCompletion ((S.I.map (algebraMap S.A (Localization.Away f))).map
         (algebraMap (Localization.Away f) Rq)) Mq) := by
   have := isLocalization_chartPrimeOfPoint S y f halg hf

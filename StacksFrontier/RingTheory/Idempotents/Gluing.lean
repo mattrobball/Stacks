@@ -46,6 +46,7 @@ induced map of colimits; `bijective_desc_iff_isBijectiveAt` records that transla
 
 @[expose] public section
 
+namespace Stacks
 open CategoryTheory CategoryTheory.Limits Opposite OrderDual
 
 universe w u
@@ -552,3 +553,4 @@ theorem bijective_iff_forall_bijective_germ (hK : IsAdditiveKernels K)
 end Kernels
 
 end StacksDraft.IdempotentGluing
+end Stacks

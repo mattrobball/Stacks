@@ -72,7 +72,7 @@ and is closed under addition and scalar multiples holds everywhere.** This is
 scalars: a tensor `s ⊗ m` is `s • (1 ⊗ m)` by `ModuleCat.ExtendScalars.smul_tmul`, and in the
 general setting `mul_one` fires on the scalar ring itself rather than on a type whose
 multiplication has been reached through a restriction of scalars. -/
-public theorem forall_of_one_tmul {R S : Type u} [CommRing R] [CommRing S] (φ : R →+* S)
+public theorem _root_.Stacks.ModuleCat.ExtendScalars.forall_of_one_tmul {R S : Type u} [CommRing R] [CommRing S] (φ : R →+* S)
     {M : ModuleCat.{u} R} (P : ((ModuleCat.extendScalars φ).obj M) → Prop)
     (hadd : ∀ x y, P x → P y → P (x + y))
     (hsmul : ∀ (s : S) (x), P x → P (s • x))

@@ -92,8 +92,8 @@ theorem module_finite_cohomology_of_forall_isIrreducible_opens
   have hV : (V : Set X) = ⋃ a, (W a : Set X) := TopologicalSpace.Opens.coe_iSup W
   have hrange : ∀ U : X.Opens, Set.range U.ι.base = (U : Set X) := fun U => U.range_ι
   -- Lemma 0GJE for the dense open `V`
-  let B := BigEtaleSite.containing X
-  have hXB : B.Contains X := BigEtaleSite.contains_containing X
+  let B := AlgebraicGeometry.BigEtaleSite.containing X
+  have hXB : B.Contains X := AlgebraicGeometry.BigEtaleSite.contains_containing X
   rw [module_finite_cohomology_iff_extensionByZero_of_dense B Λ (B.obj X hXB) π hX F hF V.ι
     (by rw [hrange, hV]; exact hdense) q]
   -- the decomposition of `j_! j^{-1} ℱ`

@@ -57,15 +57,17 @@ This is the pattern of
 * [Stacks Project, Tag 0B8Q](https://stacks.math.columbia.edu/tag/0B8Q)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory Opposite
+open _root_.CategoryTheory Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {X Y : AlgebraicSpaces B S hS} (f : X ⟶ Y) (hf : IsEtale B S hS f.hom)
     (M : Modules.{u, u} B S hS Y.obj Y.property) (V : SmallEtale B S hS X.obj)
     (eM : (W : SmallEtale B S hS Y.obj) →
@@ -153,14 +155,14 @@ theorem orderOfVanishingSection_canonicalLocalRatio_pushforwardOfIso_eq_of_postc
     (hXdec : IsDecentSpace B S hS X.obj) (hYdec : IsDecentSpace B S hS Y.obj)
     (Z : PrimeDivisor B S hS X.obj) (e : X ≅ Y)
     (hXint : IsIntegralSpace B S hS X.obj) (hYint : IsIntegralSpace B S hS Y.obj)
-    (hXN : HasEtaleLocalProperty B S hS X.obj (fun T : Scheme.{u} ↦ IsLocallyNoetherian T))
-    (hYN : HasEtaleLocalProperty B S hS Y.obj (fun T : Scheme.{u} ↦ IsLocallyNoetherian T))
+    (hXN : HasEtaleLocalProperty B S hS X.obj (fun T : AlgebraicGeometry.Scheme.{u} ↦ AlgebraicGeometry.IsLocallyNoetherian T))
+    (hYN : HasEtaleLocalProperty B S hS Y.obj (fun T : AlgebraicGeometry.Scheme.{u} ↦ AlgebraicGeometry.IsLocallyNoetherian T))
     (M : Modules.{u, u} B S hS Y.obj Y.property) (hM : IsInvertibleModule (B := B) Y M)
     (τ : MeromorphicSection.{u, u} B S hS Y.obj Y.property M)
     (hτ : IsRegularMeromorphicSection.{u, u} B S hS Y.obj Y.property M τ)
     (V : SmallEtale B S hS X.obj) (W' : SmallEtale B S hS Y.obj)
     (hVW : (smallEtalePostcomp B S hS e.hom (isEtale_hom_of_isIso B S hS e.hom)).obj V = W')
-    (hW' : IsAffine (chartScheme W'))
+    (hW' : AlgebraicGeometry.IsAffine (chartScheme W'))
     (eM : (W : SmallEtale B S hS Y.obj) → (W ⟶ W') → M.val.obj (op W))
     (hMcompat : ∀ (W W'' : SmallEtale B S hS Y.obj) (k : W ⟶ W') (g : W'' ⟶ W),
       (M.val.map g.op).hom (eM W k) = eM W'' (g ≫ k))
@@ -200,7 +202,7 @@ theorem orderOfVanishingSection_canonicalLocalRatio_pushforwardOfIso_eq_of_postc
         (Z.canonicalLocalRatio B S hS X.property hXdec ((modulePullback B S hS e.hom).obj M)
           (modulePullbackInvertible e.hom M hM) hXint hXN) := by
   subst hVW
-  have : IsLocallyNoetherian (chartScheme V) := isLocallyNoetherian_chartScheme B S hS X hXN V
+  have : AlgebraicGeometry.IsLocallyNoetherian (chartScheme V) := isLocallyNoetherian_chartScheme B S hS X hXN V
   have : IsNoetherianRing ((chartScheme V).presheaf.stalk v) := inferInstance
   have : Ring.KrullDimLE 1 ((chartScheme V).presheaf.stalk v) :=
     Z.krullDimLE_chartStalk B S hS X.property hXdec V v hv
@@ -257,8 +259,8 @@ theorem orderOfVanishingSection_canonicalLocalRatio_pushforwardOfIso_eq_uncondit
     (hXdec : IsDecentSpace B S hS X.obj) (hYdec : IsDecentSpace B S hS Y.obj)
     (Z : PrimeDivisor B S hS X.obj) (e : X ≅ Y)
     (hXint : IsIntegralSpace B S hS X.obj) (hYint : IsIntegralSpace B S hS Y.obj)
-    (hXN : HasEtaleLocalProperty B S hS X.obj (fun T : Scheme.{u} ↦ IsLocallyNoetherian T))
-    (hYN : HasEtaleLocalProperty B S hS Y.obj (fun T : Scheme.{u} ↦ IsLocallyNoetherian T))
+    (hXN : HasEtaleLocalProperty B S hS X.obj (fun T : AlgebraicGeometry.Scheme.{u} ↦ AlgebraicGeometry.IsLocallyNoetherian T))
+    (hYN : HasEtaleLocalProperty B S hS Y.obj (fun T : AlgebraicGeometry.Scheme.{u} ↦ AlgebraicGeometry.IsLocallyNoetherian T))
     (M : Modules.{u, u} B S hS Y.obj Y.property) (hM : IsInvertibleModule (B := B) Y M)
     (τ : MeromorphicSection.{u, u} B S hS Y.obj Y.property M)
     (hτ : IsRegularMeromorphicSection.{u, u} B S hS Y.obj Y.property M τ) :
@@ -325,3 +327,4 @@ end Transport
 end AlgebraicGeometry.Space
 
 end
+end Stacks

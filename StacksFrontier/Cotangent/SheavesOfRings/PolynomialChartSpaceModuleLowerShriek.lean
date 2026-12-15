@@ -32,6 +32,7 @@ All names are in the namespace `AlgebraicGeometry.Space.PolynomialChart`.
 * [Stacks Project, Tag 08Q9](https://stacks.math.columbia.edu/tag/08Q9)
 -/
 
+namespace Stacks
 attribute [local instance]
   Stacks.Sites.FibredCategory.FibredCategorySituation.hasSheafifyBaseTopology
 attribute [local instance] Stacks.Sites.FibredCategory.FibredCategorySituation.hasSheafifyTopology
@@ -43,18 +44,19 @@ attribute [local instance]
 
 @[expose] public noncomputable section
 
-open CategoryTheory Stacks.Cohomology.DerivedLowerShriek
+open _root_.CategoryTheory Stacks.Cohomology.DerivedLowerShriek
 
 universe u
 
 namespace AlgebraicGeometry.Space.PolynomialChart
+open scoped _root_.AlgebraicGeometry
 
 open Stacks.Sites.FibredCategory.FibredCategorySituation
 
 variable (Λ : Type u) [CommRing Λ] (B : BigFppfSite.{u})
-  (hS : B.Contains (Spec (CommRingCat.of Λ)))
-  (X : (BigFppfOver B (Spec (CommRingCat.of Λ)) hS)ᵒᵖ ⥤ Type u)
-  (hX : IsAlgebraicSpace B (Spec (CommRingCat.of Λ)) hS X)
+  (hS : B.Contains (AlgebraicGeometry.Spec (CommRingCat.of Λ)))
+  (X : (BigFppfOver B (AlgebraicGeometry.Spec (CommRingCat.of Λ)) hS)ᵒᵖ ⥤ Type u)
+  (hX : IsAlgebraicSpace B (AlgebraicGeometry.Spec (CommRingCat.of Λ)) hS X)
 
 attribute [local instance] HasDerivedCategory.standard
 
@@ -105,3 +107,4 @@ theorem standardResolutionChart_computes_derivedModuleLowerShriek
 end AlgebraicGeometry.Space.PolynomialChart
 
 end
+end Stacks

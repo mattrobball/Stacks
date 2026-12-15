@@ -45,18 +45,20 @@ This file proves two facts about `ĝ`:
 * [Stacks Project, Tag 0EQA](https://stacks.math.columbia.edu/tag/0EQA)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory IsLocalRing
+open _root_.CategoryTheory _root_.IsLocalRing
 open scoped nonZeroDivisors
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] pointTopology
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-! ### Restriction of the reading on a flat chart -/
 
@@ -64,8 +66,8 @@ section Restriction
 
 variable {Y : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (hY : IsAlgebraicSpace B S hS Y)
     (hintY : IsIntegralSpace B S hS Y)
-    {U V : BigFppfOver B S hS} [IsAffine U.left.obj] [IsLocallyNoetherian U.left.obj]
-    [IsAffine V.left.obj] [IsLocallyNoetherian V.left.obj]
+    {U V : BigFppfOver B S hS} [AlgebraicGeometry.IsAffine U.left.obj] [AlgebraicGeometry.IsLocallyNoetherian U.left.obj]
+    [AlgebraicGeometry.IsAffine V.left.obj] [AlgebraicGeometry.IsLocallyNoetherian V.left.obj]
 
 /-- **The reading of a rational function on a flat chart restricts along a morphism of flat
 charts.** If `cU : U → Y` and `cV : V → Y` are flat affine locally Noetherian charts of an
@@ -104,7 +106,7 @@ section Neighborhood
 
 variable {X : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (hX : IsAlgebraicSpace B S hS X)
     (hdec : IsDecentSpace B S hS X)
-    (hN : HasEtaleLocalProperty B S hS X (fun W : Scheme.{u} => IsLocallyNoetherian W))
+    (hN : HasEtaleLocalProperty B S hS X (fun W : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsLocallyNoetherian W))
     (Z : PrimeDivisor B S hS X)
 
 /-- An elementary étale neighbourhood is an étale chart, in the form in which the flatness of a
@@ -112,7 +114,7 @@ morphism of algebraic spaces is tested. -/
 theorem ElementaryEtaleNeighborhood.presheaf_etale_toSpace {x : points B S hS X}
     (U : ElementaryEtaleNeighborhood B S hS X hX x) :
     (MorphismProperty.inverseImage
-      (@AlgebraicGeometry.Etale.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf U.toSpace := by
   simpa using U.etale_toSpace U.scheme (𝟙 _) (presheaf_etale_id B S hS U.scheme)
 
@@ -129,16 +131,16 @@ theorem ElementaryEtaleNeighborhood.flat_hom {x : points B S hS X}
 /-- Restriction of global sections along a morphism of affine elementary étale neighbourhoods
 carries nonzerodivisors to nonzerodivisors, the morphism being flat. -/
 theorem ElementaryEtaleNeighborhood.nonZeroDivisors_le_comap_hom {x : points B S hS X}
-    {T U : ElementaryEtaleNeighborhood B S hS X hX x} [IsAffine T.scheme.left.obj]
-    [IsAffine U.scheme.left.obj] (c : T ⟶ U) :
+    {T U : ElementaryEtaleNeighborhood B S hS X hX x} [AlgebraicGeometry.IsAffine T.scheme.left.obj]
+    [AlgebraicGeometry.IsAffine U.scheme.left.obj] (c : T ⟶ U) :
     (Γ(U.scheme.left.obj, ⊤))⁰ ≤ ((Γ(T.scheme.left.obj, ⊤))⁰).comap
       (chartGlobalSectionsRestrict B S hS c.hom) := by
   have : AlgebraicGeometry.Flat ((BigFppfOver.toScheme B S hS).map c.hom) :=
     ElementaryEtaleNeighborhood.flat_hom B S hS hX c
-  have : IsAffine ((BigFppfOver.toScheme B S hS).obj T.scheme) := ‹IsAffine T.scheme.left.obj›
-  have : IsAffine ((BigFppfOver.toScheme B S hS).obj U.scheme) := ‹IsAffine U.scheme.left.obj›
+  have : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj T.scheme) := ‹AlgebraicGeometry.IsAffine T.scheme.left.obj›
+  have : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj U.scheme) := ‹AlgebraicGeometry.IsAffine U.scheme.left.obj›
   exact fun _ hc => Ring.map_mem_nonZeroDivisors_of_flatHom
-    (Scheme.Hom.flat_appTop ((BigFppfOver.toScheme B S hS).map c.hom)) hc
+    (AlgebraicGeometry.Scheme.Hom.flat_appTop ((BigFppfOver.toScheme B S hS).map c.hom)) hc
 
 /-- The map of total rings of fractions of Stacks 0EMY composed with restriction along a morphism
 of affine elementary étale neighbourhoods `c : T ⟶ U` of the generic point of a prime divisor is
@@ -147,7 +149,7 @@ neighbourhood. -/
 theorem PrimeDivisor.neighborhoodTotalFractionRingToGeneric_comp_chartFractionMap
     [IsLocalRing ↥(Z.genericHenselianLocalRing B S hS hX hdec)]
     {T U : ElementaryEtaleNeighborhood B S hS X hX (Z.genericPoint B S hS X)}
-    [IsAffine T.scheme.left.obj] [IsAffine U.scheme.left.obj] (c : T ⟶ U)
+    [AlgebraicGeometry.IsAffine T.scheme.left.obj] [AlgebraicGeometry.IsAffine U.scheme.left.obj] (c : T ⟶ U)
     (y : FractionRing Γ(U.scheme.left.obj, ⊤)) :
     Z.neighborhoodTotalFractionRingToGeneric B S hS hX hdec T
         (chartFractionMap B S hS c.hom
@@ -174,8 +176,8 @@ variable {T : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (hT : IsAlgebraicSpace B S 
 /-- The reading of a rational function of `T` on an elementary étale neighbourhood `U` of a
 point of `X`, the chart `U → X → T` being flat. -/
 abbrev neighborhoodFlatReading {x : points B S hS X}
-    (U : ElementaryEtaleNeighborhood B S hS X hX x) [IsAffine U.scheme.left.obj]
-    [IsLocallyNoetherian U.scheme.left.obj] :
+    (U : ElementaryEtaleNeighborhood B S hS X hX x) [AlgebraicGeometry.IsAffine U.scheme.left.obj]
+    [AlgebraicGeometry.IsLocallyNoetherian U.scheme.left.obj] :
     rationalFunctions B S hS hT →+* FractionRing Γ(U.scheme.left.obj, ⊤) :=
   rationalFunctionsToTotalFractionRingOfFlat B S hS hT hintT U.scheme (U.toSpace ≫ f)
     (isFlat_comp B S hS (isAlgebraicSpace_yoneda B S hS U.scheme) hX hT U.toSpace f
@@ -186,8 +188,8 @@ pushed into `Q(𝒪^h_{X, ξ})`, is unchanged by refining an affine neighbourhoo
 theorem PrimeDivisor.neighborhoodTotalFractionRingToGeneric_neighborhoodFlatReading_comp
     [IsLocalRing ↥(Z.genericHenselianLocalRing B S hS hX hdec)]
     {V U : ElementaryEtaleNeighborhood B S hS X hX (Z.genericPoint B S hS X)}
-    [IsAffine V.scheme.left.obj] [IsLocallyNoetherian V.scheme.left.obj]
-    [IsAffine U.scheme.left.obj] [IsLocallyNoetherian U.scheme.left.obj] (c : V ⟶ U)
+    [AlgebraicGeometry.IsAffine V.scheme.left.obj] [AlgebraicGeometry.IsLocallyNoetherian V.scheme.left.obj]
+    [AlgebraicGeometry.IsAffine U.scheme.left.obj] [AlgebraicGeometry.IsLocallyNoetherian U.scheme.left.obj] (c : V ⟶ U)
     (g : rationalFunctions B S hS hT) :
     Z.neighborhoodTotalFractionRingToGeneric B S hS hX hdec V
         (neighborhoodFlatReading B S hS hX hT hintT f hf V g) =
@@ -206,7 +208,7 @@ generic chart, is computed on any affine elementary étale neighbourhood of `ξ`
 refined by a common affine one (Stacks 0BGV), and refining does not change the value. -/
 theorem PrimeDivisor.rationalFunctionsToGenericTotalFractionRingOfFlat_eq_neighborhood
     (U : ElementaryEtaleNeighborhood B S hS X hX (Z.genericPoint B S hS X))
-    [IsAffine U.scheme.left.obj] (g : rationalFunctions B S hS hT) :
+    [AlgebraicGeometry.IsAffine U.scheme.left.obj] (g : rationalFunctions B S hS hT) :
     letI := Z.isLocallyNoetherian_chart B S hS hX hN U
     letI : IsLocalRing ↥(Z.genericHenselianLocalRing B S hS hX hdec) :=
       henselianLocalRing_isLocalRing B S hS X hX (Z.genericPoint B S hS X) hdec
@@ -239,7 +241,7 @@ section Square
 
 variable {Y : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (hY : IsAlgebraicSpace B S hS Y)
     (hdecY : IsDecentSpace B S hS Y) (hintY : IsIntegralSpace B S hS Y)
-    (hNY : HasEtaleLocalProperty B S hS Y (fun W : Scheme.{u} => IsLocallyNoetherian W))
+    (hNY : HasEtaleLocalProperty B S hS Y (fun W : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsLocallyNoetherian W))
     (W : PrimeDivisor B S hS Y) (f : X ⟶ Y) (hf : IsFlat B S hS f)
 
 /-- The image of the maximal ideal under an isomorphism of local rings is the maximal ideal. -/
@@ -253,8 +255,8 @@ private theorem map_maximalIdeal_of_iso {R R' : CommRingCat.{u}} [IsLocalRing R]
 morphism carries nonzerodivisors to nonzerodivisors. -/
 private theorem nonZeroDivisors_le_comap_of_isFlat_square (hf : IsFlat B S hS f)
     {x : points B S hS X} {y : points B S hS Y} (U : ElementaryEtaleNeighborhood B S hS X hX x)
-    (V : ElementaryEtaleNeighborhood B S hS Y hY y) [IsAffine U.scheme.left.obj]
-    [IsAffine V.scheme.left.obj] (j : U.scheme ⟶ V.scheme)
+    (V : ElementaryEtaleNeighborhood B S hS Y hY y) [AlgebraicGeometry.IsAffine U.scheme.left.obj]
+    [AlgebraicGeometry.IsAffine V.scheme.left.obj] (j : U.scheme ⟶ V.scheme)
     (hsq : yoneda.map j ≫ V.toSpace = U.toSpace ≫ f) :
     (Γ(V.scheme.left.obj, ⊤))⁰ ≤ ((Γ(U.scheme.left.obj, ⊤))⁰).comap
       (chartGlobalSectionsRestrict B S hS j) := by
@@ -262,10 +264,10 @@ private theorem nonZeroDivisors_le_comap_of_isFlat_square (hf : IsFlat B S hS f)
     hf U.scheme V.scheme U.toSpace V.toSpace j
       (ElementaryEtaleNeighborhood.presheaf_etale_toSpace B S hS hX U)
       (ElementaryEtaleNeighborhood.presheaf_etale_toSpace B S hS hY V) hsq
-  have : IsAffine ((BigFppfOver.toScheme B S hS).obj U.scheme) := ‹IsAffine U.scheme.left.obj›
-  have : IsAffine ((BigFppfOver.toScheme B S hS).obj V.scheme) := ‹IsAffine V.scheme.left.obj›
+  have : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj U.scheme) := ‹AlgebraicGeometry.IsAffine U.scheme.left.obj›
+  have : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj V.scheme) := ‹AlgebraicGeometry.IsAffine V.scheme.left.obj›
   exact fun _ hc => Ring.map_mem_nonZeroDivisors_of_flatHom
-    (Scheme.Hom.flat_appTop ((BigFppfOver.toScheme B S hS).map j)) hc
+    (AlgebraicGeometry.Scheme.Hom.flat_appTop ((BigFppfOver.toScheme B S hS).map j)) hc
 
 /-- A compatible local homomorphism of henselian local rings is compatible with the maps from the
 global sections of a square of neighbourhoods, the neighbourhood of the source being refined. -/
@@ -291,7 +293,7 @@ private theorem map_stalkToHenselianLocalRing_germ_eq_neighborhoodSections
     (j₀.left.hom.appTop a)
   rw [show chartGlobalSectionsRestrict B S hS (r.hom ≫ j₀) a =
       r.hom.left.hom.appTop (j₀.left.hom.appTop a) by
-    rw [chartGlobalSectionsRestrict, Functor.map_comp, Scheme.Hom.comp_appTop]; rfl, h2]
+    rw [chartGlobalSectionsRestrict, Functor.map_comp, AlgebraicGeometry.Scheme.Hom.comp_appTop]; rfl, h2]
   exact h1
 
 include hintY in
@@ -335,10 +337,10 @@ theorem PrimeDivisor.exists_henselianLocalRingHom_rationalFunctionsToGenericTota
   refine ⟨φ, hφloc, hφflat hf, ?_, U₀, V, j₀, hsq₀, ?_⟩
   · obtain ⟨U, r, hUaff⟩ := ElementaryEtaleNeighborhood.exists_affine_refinement B S hS X hX
       (Z.genericPoint B S hS X) U₀
-    have : IsAffine V.scheme.left.obj := hVaff
-    have : IsAffine U.scheme.left.obj := hUaff
-    have : IsAffine ((BigFppfOver.toScheme B S hS).obj U.scheme) := hUaff
-    have : IsAffine ((BigFppfOver.toScheme B S hS).obj V.scheme) := hVaff
+    have : AlgebraicGeometry.IsAffine V.scheme.left.obj := hVaff
+    have : AlgebraicGeometry.IsAffine U.scheme.left.obj := hUaff
+    have : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj U.scheme) := hUaff
+    have : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj V.scheme) := hVaff
     have := Z.isLocallyNoetherian_chart B S hS hX hN U
     have := W.isReduced_chart B S hS hY hintY V
     have := W.isLocallyNoetherian_chart B S hS hY hNY V
@@ -527,7 +529,7 @@ every `g ∈ R(Y)^*` and every presentation `a / b` by nonzerodivisors of the re
 `Q(𝒪^h_{X, ξ})`, `ord(a) = ord(b)`. -/
 theorem PrimeDivisor.natCast_ord_sub_eq_zero_of_pointsMap_eq_genericPoint
     (hZ : pointsMap B S hS X f (Z.genericPoint B S hS X) =
-      _root_.AlgebraicGeometry.Space.genericPoint B S hS hY hintY)
+      Space.genericPoint B S hS hY hintY)
     (g : (rationalFunctions B S hS hY)ˣ)
     (a b : (↥(Z.genericHenselianLocalRing B S hS hX hdec))⁰)
     (hab : IsLocalization.mk' (Z.genericTotalFractionRing B S hS hX hdec)
@@ -553,23 +555,23 @@ theorem PrimeDivisor.natCast_ord_sub_eq_zero_of_pointsMap_eq_genericPoint
   obtain ⟨V, U₀, j₀, hj₀, φ, hsq₀, hVaff, hφloc, hcompat₀, -⟩ := key
   obtain ⟨U, r, hUaff⟩ := ElementaryEtaleNeighborhood.exists_affine_refinement B S hS X hX
     (Z.genericPoint B S hS X) U₀
-  have : IsAffine V.scheme.left.obj := hVaff
-  have : IsAffine U.scheme.left.obj := hUaff
-  have : IsAffine ((BigFppfOver.toScheme B S hS).obj U.scheme) := hUaff
-  have : IsAffine ((BigFppfOver.toScheme B S hS).obj V.scheme) := hVaff
+  have : AlgebraicGeometry.IsAffine V.scheme.left.obj := hVaff
+  have : AlgebraicGeometry.IsAffine U.scheme.left.obj := hUaff
+  have : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj U.scheme) := hUaff
+  have : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj V.scheme) := hVaff
   have := Z.isLocallyNoetherian_chart B S hS hX hN U
-  have hVN : IsLocallyNoetherian V.scheme.left.obj :=
-    (exists_atlas_iff_forall_etale B S hS Y (fun T : Scheme.{u} => IsLocallyNoetherian T) hY).mp
+  have hVN : AlgebraicGeometry.IsLocallyNoetherian V.scheme.left.obj :=
+    (exists_atlas_iff_forall_etale B S hS Y (fun T : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsLocallyNoetherian T) hY).mp
       hNY V.scheme V.toSpace (ElementaryEtaleNeighborhood.presheaf_etale_toSpace B S hS hY V)
   have hsq : yoneda.map (r.hom ≫ j₀) ≫ V.toSpace = U.toSpace ≫ f := by
     rw [Functor.map_comp, Category.assoc, hsq₀, ← Category.assoc, r.over]
   have hj := nonZeroDivisors_le_comap_of_isFlat_square B S hS hX hY f hf U V (r.hom ≫ j₀) hsq
-  have hηgen : _root_.AlgebraicGeometry.Space.genericPoint B S hS hY hintY ∈
+  have hηgen : Space.genericPoint B S hS hY hintY ∈
       genericPoints (points B S hS Y) := by
     have : IrreducibleSpace (points B S hS Y) := hintY.2.2
-    change closure {_root_.AlgebraicGeometry.Space.genericPoint B S hS hY hintY} ∈
+    change closure {Space.genericPoint B S hS hY hintY} ∈
       irreducibleComponents (points B S hS Y)
-    rw [(_root_.AlgebraicGeometry.Space.isGenericPoint_genericPoint B S hS hY hintY).def]
+    rw [(Space.isGenericPoint_genericPoint B S hS hY hintY).def]
     exact ⟨IrreducibleSpace.isIrreducible_univ _, fun _ _ _ => Set.subset_univ _⟩
   have hdim0 := (mem_genericPoints_iff_localRingDimension_eq_zero B S hS hY hintY.isDecentSpace
     _).mp hηgen
@@ -583,7 +585,7 @@ theorem PrimeDivisor.natCast_ord_sub_eq_zero_of_pointsMap_eq_genericPoint
     intro x hx
     have hgx : IsUnit (V.scheme.left.obj.presheaf.germ ⊤ V.point trivial x) :=
       Stacks.AlgebraicGeometry.GenericPointSheaf.isUnit_of_mem_nonZeroDivisors_stalk hvgen
-        (V.scheme.left.obj.nonZeroDivisors_le_comap_germ_top V.point hx)
+        ((AlgebraicGeometry.Scheme.nonZeroDivisors_le_comap_germ_top V.scheme.left.obj V.point hx))
     rw [← map_stalkToHenselianLocalRing_germ_eq_neighborhoodSections B S hS hX hdec Z hY _ j₀ hj₀
       r φ hcompat₀ x]
     exact (hgx.map _).map φ
@@ -628,3 +630,4 @@ end Neighborhood
 end AlgebraicGeometry.Space
 
 end
+end Stacks

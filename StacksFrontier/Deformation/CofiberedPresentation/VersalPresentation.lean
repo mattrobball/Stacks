@@ -23,9 +23,10 @@ prorepresentability assumption on the functor of arrows.
   functors of arrows are prorepresented, the integers `2 dim A - dim B` agree.
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Functor
+open _root_.CategoryTheory _root_.CategoryTheory.Functor
 
 universe u w uF
 
@@ -104,3 +105,4 @@ public theorem twoMul_ringKrullDim_sub_eq_of_isVersal (p : F ⥤ ArtinianLocalAl
 end Deformation
 
 end
+end Stacks

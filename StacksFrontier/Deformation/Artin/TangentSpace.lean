@@ -48,7 +48,8 @@ that projection is cofibered in groupoids by
 
 @[expose] public section
 
-open AlgebraicGeometry CategoryTheory
+namespace Stacks
+open _root_.AlgebraicGeometry _root_.CategoryTheory
 
 universe u v w
 
@@ -102,11 +103,11 @@ private noncomputable def residueMapCommRingIso
 /-- The identification of infinitesimal automorphisms with the kernel of restriction, for any
 realization `D` of the predeformation category whose projection is cofibered in groupoids. -/
 private theorem infinitesimalAutomorphisms_equiv_restrictionKernel_of_construction
-    (B : BigFppfSite.{u})
+    (B : AlgebraicGeometry.BigFppfSite.{u})
     {Λ k : Type u} [CommRing Λ] [Field k] [Algebra Λ k]
     {S : Scheme.{u}} (hS : B.Contains S) (iΛ : Spec (.of Λ) ⟶ S)
     {X : Type v} [Category.{w} X]
-    (p : X ⥤ BigFppfOver B S hS)
+    (p : X ⥤ AlgebraicGeometry.BigFppfOver B S hS)
     (hpop : IsCofiberedInGroupoids p.op) (x₀ : X)
     (hx₀ : (p ⋙ Over.post B.inclusion).obj x₀ = Over.mk
       (Spec.map (CommRingCat.ofHom (algebraMap Λ k)) ≫ iΛ))
@@ -401,12 +402,12 @@ homomorphism from the automorphisms of the dual-number object `x₀'` of `𝓧` 
 automorphisms of `x₀`; the identification keeps the underlying arrow of `𝓧`. -/
 @[stacks 07X0]
 public theorem infinitesimalAutomorphisms_equiv_restrictionKernel
-    (B : BigFppfSite.{u})
+    (B : AlgebraicGeometry.BigFppfSite.{u})
     {Λ k : Type u} [CommRing Λ] [Field k] [Algebra Λ k]
     {S : Scheme.{u}} (contains : B.Contains S) (iΛ : Spec (.of Λ) ⟶ S)
     {X : Type v} [Category.{w} X]
-    (p : X ⥤ BigFppfOver B S contains)
-    (fibered : p.IsFiberedInGroupoids) (x₀ : X)
+    (p : X ⥤ AlgebraicGeometry.BigFppfOver B S contains)
+    (fibered : (CategoryTheory.Functor.IsFiberedInGroupoids p)) (x₀ : X)
     (hx₀ : (p ⋙ Over.post B.inclusion).obj x₀ = Over.mk
       (Spec.map (CommRingCat.ofHom (algebraMap Λ k)) ≫ iΛ)) :
     let D := predeformationCategory iΛ (p ⋙ Over.post B.inclusion) x₀ hx₀
@@ -439,3 +440,4 @@ public theorem infinitesimalAutomorphisms_equiv_restrictionKernel
     (isCofiberedInGroupoids_op_of_isFiberedInGroupoids fibered) x₀ hx₀ D hD
 
 end Deformation.Artin
+end Stacks

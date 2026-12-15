@@ -38,7 +38,7 @@ additive commutator quotient of `Λ`.
 
 open scoped MonoidAlgebra
 
-open CategoryTheory.FilteredDerived
+open _root_.Stacks.CategoryTheory.FilteredDerived
 
 open Stacks.Trace.Representation
 

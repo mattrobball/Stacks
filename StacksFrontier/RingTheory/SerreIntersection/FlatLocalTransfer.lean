@@ -122,7 +122,7 @@ theorem supportDim_baseChange (hm : Ideal.map (algebraMap A R) (maximalIdeal A) 
   have h0A := supportDim_quotient_maximalIdeal_smul (R := A) M
   have h0R := supportDim_quotient_maximalIdeal_smul (R := R) (R ⊗[A] M)
   obtain ⟨P, hP⟩ := Ideal.exists_computesGeneralizedHilbertPoly (maximalIdeal A) h0A
-  have hP' : (maximalIdeal R).ComputesGeneralizedHilbertPoly (R ⊗[A] M) P :=
+  have hP' : (Stacks.Ideal.ComputesGeneralizedHilbertPoly (maximalIdeal R) (R ⊗[A] M) P) :=
     hP.mono fun t ⟨p, hl, hv⟩ =>
       ⟨p, by rw [length_quotient_baseChange hm M t (isFiniteLength_quotient_pow_smul M t), hl], hv⟩
   rw [← Ideal.degree_eq_supportDim_of_computesGeneralizedHilbertPoly _ h0R hP',

@@ -60,15 +60,17 @@ the base-change result Stacks 0302 supplies, exactly as in Stacks 06TY.
 * [Stacks Project, Tag 0CPP](https://stacks.math.columbia.edu/tag/0CPP)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 universe u w
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 namespace AlgebraicStacks
 
@@ -115,10 +117,10 @@ cover of `𝒴`. -/
 noncomputable def isTwoFibreProduct_pasteFst_of_isTwoFibreProduct
     {𝒳 𝒴 𝒵 𝒲 : Stack.AlgebraicStacks.{u, w} B S hS}
     {f : 𝒳 ⟶ 𝒴} {g : 𝒵 ⟶ 𝒴} {c : 𝒲 ⟶ 𝒵}
-    (Q : Bicategory.TwoCommSq g f) (hQ : Bicategory.IsTwoFibreProduct Q)
-    (R : Bicategory.TwoCommSq c Q.fst) (hR : Bicategory.IsTwoFibreProduct R) :
-    Bicategory.IsTwoFibreProduct (Q.pasteFst R) :=
-  Bicategory.isTwoFibreProduct_pasteFst Q hQ R hR
+    (Q : CategoryTheory.Bicategory.TwoCommSq g f) (hQ : CategoryTheory.Bicategory.IsTwoFibreProduct Q)
+    (R : CategoryTheory.Bicategory.TwoCommSq c Q.fst) (hR : CategoryTheory.Bicategory.IsTwoFibreProduct R) :
+    CategoryTheory.Bicategory.IsTwoFibreProduct (Q.pasteFst R) :=
+  CategoryTheory.Bicategory.isTwoFibreProduct_pasteFst Q hQ R hR
 
 end AlgebraicStacks
 
@@ -141,8 +143,8 @@ theorem hasRelativeProperty_iff_of_fppfCoverStack
     (hSurj : IsSurjective B S hS g)
     (hFlat : AlgebraicStacks.IsFlat B S hS g)
     (hLfp : AlgebraicStacks.IsLocallyOfFinitePresentation B S hS g)
-    (Q : Bicategory.TwoCommSq g f)
-    (hQ : Bicategory.IsTwoFibreProduct Q) :
+    (Q : CategoryTheory.Bicategory.TwoCommSq g f)
+    (hQ : CategoryTheory.Bicategory.IsTwoFibreProduct Q) :
     HasRelativeProperty B S hS P f.hom hf ↔
       ∃ hfst : IsRepresentableByAlgebraicSpaces B S hS Q.fst.hom.hom,
         HasRelativeProperty B S hS P Q.fst.hom hfst := by
@@ -154,7 +156,7 @@ theorem hasRelativeProperty_iff_of_fppfCoverStack
       f.hom g.hom (AlgebraicStacks.toCatFiberedInGroupoids B S hS Q)
       (AlgebraicStacks.isTwoFibreProduct_toCatFiberedInGroupoids B S hS Q hQ) hf
   -- `𝒲 ×_𝒵 (𝒵 ×_𝒴 𝒳)`
-  have hR : Bicategory.IsTwoFibreProduct
+  have hR : CategoryTheory.Bicategory.IsTwoFibreProduct
       (AlgebraicStacks.twoFibreProductSquare B S hS c Q.fst) :=
     AlgebraicStacks.isTwoFibreProduct_twoFibreProductSquare B S hS c Q.fst
   -- the composite cover `𝒲 ⟶ 𝒵 ⟶ 𝒴` is representable because `𝒲` is an algebraic space
@@ -176,3 +178,4 @@ theorem hasRelativeProperty_iff_of_fppfCoverStack
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

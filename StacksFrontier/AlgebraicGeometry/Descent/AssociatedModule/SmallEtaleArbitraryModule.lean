@@ -64,15 +64,17 @@ ambient site.
 * [Stacks Project, Tag 03DS](https://stacks.math.columbia.edu/tag/03DS)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.SmallEtale
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigEtaleSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigEtaleSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- The unit followed by the pushforward of the transpose of `g` is `g`. -/
 private theorem unit_comp_map_homEquiv_symm {C D : Type*} [Category C] [Category D] {F : C ⥤ D}
@@ -155,7 +157,7 @@ public noncomputable def pullbackSectionsUnit (F : S.Modules) :
   naturality {U V} h := by
     ext a
     have hUV : V.unop ≤ U.unop := leOfHom h.unop
-    refine Eq.trans (pullbackSectionHom_map (Scheme.Opens.ι V.unop) F U.unop V.unop hUV ⊤
+    refine Eq.trans (pullbackSectionHom_map (AlgebraicGeometry.Scheme.Opens.ι V.unop) F U.unop V.unop hUV ⊤
       (Scheme.Opens.top_le_ι_preimage le_rfl) (Scheme.Opens.top_le_ι_preimage hUV) a) ?_
     exact (pullbackSectionsMap_pullbackSectionHom F
       ((toOver B S hS).map ((opensToSmallEtale B S hS).map h.unop))
@@ -228,7 +230,7 @@ public theorem pullbackSectionsComparison_app_map_unit (F : S.Modules)
               (structureMap B S hS).hom).unit.app
                 ((SheafOfModules.forget S.ringCatSheaf).obj F)).app (op U) a)) =
       (pullbackSectionHom T.obj.hom.hom F U ⊤ hX a :
-        Γ((Scheme.Modules.pullback T.obj.hom.hom).obj F, ⊤)) := by
+        Γ((AlgebraicGeometry.Scheme.Modules.pullback T.obj.hom.hom).obj F, ⊤)) := by
   refine Eq.trans
     (PresheafOfModules.naturality_apply (pullbackSectionsComparison B S hS F) j.op _) ?_
   refine Eq.trans (congrArg (fun z => (pullbackSectionsPresheaf B S hS F).map j.op z)
@@ -246,17 +248,17 @@ the global functions of `T` because the comparison is a morphism of presheaves *
 public theorem mem_range_app_pullbackSectionsComparison_of_mem_span (F : S.Modules)
     {T : SmallEtale B S hS} {U : S.Opens} (j : T ⟶ (opensToSmallEtale B S hS).obj U)
     (hX : (⊤ : ((toScheme B S hS).obj T).Opens) ≤ T.obj.hom.hom ⁻¹ᵁ U)
-    {y : Γ((Scheme.Modules.pullback T.obj.hom.hom).obj F, ⊤)}
+    {y : Γ((AlgebraicGeometry.Scheme.Modules.pullback T.obj.hom.hom).obj F, ⊤)}
     (hy : y ∈ Submodule.span Γ((toScheme B S hS).obj T, ⊤)
       (Set.range fun a : Γ(F, U) => pullbackSectionHom T.obj.hom.hom F U ⊤ hX a)) :
     ∃ x, ModuleCat.Hom.hom ((pullbackSectionsComparison B S hS F).app (op T)) x = y := by
   have hmem : ∀ a : Γ(F, U), ∃ x, ModuleCat.Hom.hom
       ((pullbackSectionsComparison B S hS F).app (op T)) x =
       (pullbackSectionHom T.obj.hom.hom F U ⊤ hX a :
-        Γ((Scheme.Modules.pullback T.obj.hom.hom).obj F, ⊤)) :=
+        Γ((AlgebraicGeometry.Scheme.Modules.pullback T.obj.hom.hom).obj F, ⊤)) :=
     fun a => ⟨_, pullbackSectionsComparison_app_map_unit B S hS F j hX a⟩
   let Q : Submodule Γ((toScheme B S hS).obj T, ⊤)
-      Γ((Scheme.Modules.pullback T.obj.hom.hom).obj F, ⊤) :=
+      Γ((AlgebraicGeometry.Scheme.Modules.pullback T.obj.hom.hom).obj F, ⊤) :=
     { carrier := {y | ∃ x, ModuleCat.Hom.hom
         ((pullbackSectionsComparison B S hS F).app (op T)) x = y}
       add_mem' := by
@@ -279,10 +281,10 @@ presheaf.**  It is `AlgebraicGeometry.openSubSections` of the restriction of the
 open, exactly as for the big sites. -/
 public theorem pullbackSectionsPresheaf_map_openSubHom (F : S.Modules)
     (T : SmallEtale B S hS) (V : T.obj.left.obj.Opens)
-    (s : Γ((Scheme.Modules.pullback T.obj.hom.hom).obj F, ⊤)) :
+    (s : Γ((AlgebraicGeometry.Scheme.Modules.pullback T.obj.hom.hom).obj F, ⊤)) :
     (pullbackSectionsPresheaf B S hS F).map (openSubHom B S hS T V).op s =
       openSubSections T.obj.hom.hom F V
-        (((Scheme.Modules.pullback T.obj.hom.hom).obj F).val.map
+        (((AlgebraicGeometry.Scheme.Modules.pullback T.obj.hom.hom).obj F).val.map
           (homOfLE (le_top (a := V))).op s) :=
   pullbackSectionsMap_eq_openSubSections T.obj.hom.hom F V
     ((toOver B S hS).map (openSubHom B S hS T V)) rfl s
@@ -293,10 +295,10 @@ pulled-back sections.**  Its index type is the pairs of an open `V` of the under
 span of the pullbacks of the sections of `F` over `U`; those opens cover by
 `AlgebraicGeometry.exists_span_pullbackSection`, which needs no hypothesis on `F`. -/
 public noncomputable def sectionSubordinateCover (F : S.Modules) (T : SmallEtale B S hS)
-    (s : Γ((Scheme.Modules.pullback T.obj.hom.hom).obj F, ⊤)) : PreZeroHypercover.{u + 1} T where
+    (s : Γ((AlgebraicGeometry.Scheme.Modules.pullback T.obj.hom.hom).obj F, ⊤)) : PreZeroHypercover.{u + 1} T where
   I₀ := ULift.{u + 1} (Σ V : T.obj.left.obj.Opens, {U : S.Opens //
     ∃ hVU : V ≤ T.obj.hom.hom ⁻¹ᵁ U,
-      ((Scheme.Modules.pullback T.obj.hom.hom).obj F).val.map
+      ((AlgebraicGeometry.Scheme.Modules.pullback T.obj.hom.hom).obj F).val.map
           (homOfLE (le_top (a := V))).op s ∈
         Submodule.span Γ(T.obj.left.obj, V)
           (Set.range fun a : Γ(F, U) => pullbackSectionHom T.obj.hom.hom F U V hVU a)})
@@ -309,11 +311,11 @@ public noncomputable def sectionSubordinateCover (F : S.Modules) (T : SmallEtale
 `AlgebraicGeometry.SmallEtale.presieve₀_mem_precoverage_of_isOpenImmersion` makes the family a
 covering family. -/
 public theorem mem_topology_sieve₀_sectionSubordinateCover (F : S.Modules)
-    (T : SmallEtale B S hS) (s : Γ((Scheme.Modules.pullback T.obj.hom.hom).obj F, ⊤)) :
+    (T : SmallEtale B S hS) (s : Γ((AlgebraicGeometry.Scheme.Modules.pullback T.obj.hom.hom).obj F, ⊤)) :
     (sectionSubordinateCover B S hS F T s).sieve₀ ∈ topology B S hS T := by
   refine Precoverage.generate_mem_toGrothendieck
     (presieve₀_mem_precoverage_of_isOpenImmersion B S hS _ (fun x => ?_)
-      (fun i => inferInstanceAs (IsOpenImmersion (i.down.1.ι))))
+      (fun i => inferInstanceAs (AlgebraicGeometry.IsOpenImmersion (i.down.1.ι))))
   obtain ⟨W, hWtop, U, hWU, hxW, hspan⟩ :=
     exists_span_pullbackSection T.obj.hom.hom F ⊤ s x trivial
   exact ⟨⟨⟨W, ⟨U, hWU, hspan⟩⟩⟩, ⟨⟨x, hxW⟩, rfl⟩⟩
@@ -417,7 +419,7 @@ public noncomputable def pullbackSectionsComparisonGamma (F : S.Modules)
     (T : SmallEtale B S hS) :
     ModuleCat.of Γ(T.obj.left.obj, ⊤) ((presheafPullback B S hS F).obj (op T)) ⟶
       ModuleCat.of Γ(T.obj.left.obj, ⊤)
-        Γ((Scheme.Modules.pullback T.obj.hom.hom).obj F, ⊤) :=
+        Γ((AlgebraicGeometry.Scheme.Modules.pullback T.obj.hom.hom).obj F, ⊤) :=
   ModuleCat.homEquiv.symm
     { toFun := fun x => (pullbackSectionsComparison B S hS F).app (op T) x
       map_add' := fun x y => map_add ((pullbackSectionsComparison B S hS F).app (op T)).hom x y
@@ -556,13 +558,13 @@ a larger one, as a morphism of that site. -/
 public noncomputable def openSubObjHom (T : SmallEtale B S hS) {V V' : T.obj.left.obj.Opens}
     (h : V ≤ V') : openSubObj B S hS T V ⟶ openSubObj B S hS T V' :=
   ObjectProperty.homMk (Over.homMk (ObjectProperty.homMk
-      (X := B.obj (V : Scheme.{u}) (BigEtaleOver.contains_opens B T.obj.left.property V))
-      (Y := B.obj (V' : Scheme.{u}) (BigEtaleOver.contains_opens B T.obj.left.property V'))
+      (X := B.obj (V : AlgebraicGeometry.Scheme.{u}) (BigEtaleOver.contains_opens B T.obj.left.property V))
+      (Y := B.obj (V' : AlgebraicGeometry.Scheme.{u}) (BigEtaleOver.contains_opens B T.obj.left.property V'))
       (T.obj.left.obj.homOfLE h))
     (by
       apply ObjectProperty.hom_ext
       rw [ObjectProperty.FullSubcategory.comp_hom, openSubObj_hom_hom, openSubObj_hom_hom]
-      exact congrArg (fun k : (V : Scheme.{u}) ⟶ T.obj.left.obj => k ≫ T.obj.hom.hom)
+      exact congrArg (fun k : (V : AlgebraicGeometry.Scheme.{u}) ⟶ T.obj.left.obj => k ≫ T.obj.hom.hom)
         (T.obj.left.obj.homOfLE_ι h)))
 
 /-- The underlying morphism of schemes of `AlgebraicGeometry.SmallEtale.openSubObjHom` is the
@@ -585,7 +587,7 @@ public noncomputable def openSubFunctor (T : SmallEtale B S hS) :
     apply Over.OverMorphism.ext
     apply ObjectProperty.hom_ext
     rw [openSubObjHom_hom_left_hom, ObjectProperty.FullSubcategory.id_hom, Over.id_left,
-      ObjectProperty.FullSubcategory.id_hom, Scheme.homOfLE_rfl]
+      ObjectProperty.FullSubcategory.id_hom, AlgebraicGeometry.Scheme.homOfLE_rfl]
     rfl
   map_comp f g := by
     apply ObjectProperty.hom_ext
@@ -593,7 +595,7 @@ public noncomputable def openSubFunctor (T : SmallEtale B S hS) :
     apply ObjectProperty.hom_ext
     rw [openSubObjHom_hom_left_hom, ObjectProperty.FullSubcategory.comp_hom, Over.comp_left,
       ObjectProperty.FullSubcategory.comp_hom, openSubObjHom_hom_left_hom,
-      openSubObjHom_hom_left_hom, Scheme.homOfLE_homOfLE]
+      openSubObjHom_hom_left_hom, AlgebraicGeometry.Scheme.homOfLE_homOfLE]
 
 /-- **The structure sheaf of the small étale site, read on the opens of an object.**  Over an
 open `V` it is `AlgebraicGeometry.Scheme.Opens.topIso`, the functions on `V` being the global
@@ -603,12 +605,12 @@ public noncomputable def openSubStructureMap (T : SmallEtale B S hS) :
     T.obj.left.obj.ringCatSheaf.obj ⟶
       (openSubFunctor B S hS T).op ⋙ (structureSheaf B S hS).obj where
   app V := (forget₂ CommRingCat.{u} RingCat.{u}).map
-    (Scheme.Opens.topIso (X := T.obj.left.obj) V.unop).inv
+    (AlgebraicGeometry.Scheme.Opens.topIso (X := T.obj.left.obj) V.unop).inv
   naturality {V V'} h := by
-    have key : T.obj.left.obj.presheaf.map h ≫ (Scheme.Opens.topIso V'.unop).inv =
-        (Scheme.Opens.topIso V.unop).inv ≫
+    have key : T.obj.left.obj.presheaf.map h ≫ (AlgebraicGeometry.Scheme.Opens.topIso V'.unop).inv =
+        (AlgebraicGeometry.Scheme.Opens.topIso V.unop).inv ≫
           (T.obj.left.obj.homOfLE (leOfHom h.unop)).appTop := by
-      simp only [Scheme.Opens.topIso_inv, Scheme.homOfLE_appTop]
+      simp only [AlgebraicGeometry.Scheme.Opens.topIso_inv, AlgebraicGeometry.Scheme.homOfLE_appTop]
       refine Eq.trans (T.obj.left.obj.presheaf.map_comp _ _).symm
         (Eq.trans ?_ (T.obj.left.obj.presheaf.map_comp _ _))
       exact congrArg T.obj.left.obj.presheaf.map (Subsingleton.elim _ _)
@@ -645,9 +647,9 @@ public theorem openSubObj_appLE_top (T : SmallEtale B S hS) {U : S.Opens}
     (hX : (⊤ : ((toScheme B S hS).obj (openSubObj B S hS T V)).Opens) ≤
       (openSubObj B S hS T V).obj.hom.hom ⁻¹ᵁ U) :
     (openSubObj B S hS T V).obj.hom.hom.appLE U ⊤ hX =
-      T.obj.hom.hom.appLE U V hVU ≫ (Scheme.Opens.topIso V).inv := by
+      T.obj.hom.hom.appLE U V hVU ≫ (AlgebraicGeometry.Scheme.Opens.topIso V).inv := by
   rw [← Scheme.Opens.ι_appLE_top V (Scheme.Opens.top_le_ι_preimage le_rfl)]
-  exact (Scheme.Hom.appLE_comp_appLE V.ι T.obj.hom.hom U V ⊤ hVU
+  exact (AlgebraicGeometry.Scheme.Hom.appLE_comp_appLE V.ι T.obj.hom.hom U V ⊤ hVU
     (Scheme.Opens.top_le_ι_preimage le_rfl)).symm
 
 /-- **The scalars along which the transpose datum is semilinear.** -/
@@ -658,14 +660,14 @@ public theorem structureSheaf_map_openSubPreimageHom (T : SmallEtale B S hS) (U 
     (r : Γ(S, U)) :
     (structureSheaf B S hS).obj.map (openSubPreimageHom B S hS T U).op
         ((structureMap B S hS).hom.app (op U) r) =
-      (Scheme.Opens.topIso (T.obj.hom.hom ⁻¹ᵁ U)).inv (T.obj.hom.hom.app U r) := by
+      (AlgebraicGeometry.Scheme.Opens.topIso (T.obj.hom.hom ⁻¹ᵁ U)).inv (T.obj.hom.hom.app U r) := by
   refine Eq.trans (structureSheaf_map_structureMap_app B S hS
     (openSubPreimageHom B S hS T U) hX r) ?_
   refine Eq.trans (ConcreteCategory.congr_hom
     (openSubObj_appLE_top B S hS T (le_refl (T.obj.hom.hom ⁻¹ᵁ U)) hX) r) ?_
   refine Eq.trans (CommRingCat.comp_apply _ _ r) ?_
-  exact congrArg (fun z => (Scheme.Opens.topIso (T.obj.hom.hom ⁻¹ᵁ U)).inv z)
-    (ConcreteCategory.congr_hom (Scheme.Hom.appLE_eq_app T.obj.hom.hom) r)
+  exact congrArg (fun z => (AlgebraicGeometry.Scheme.Opens.topIso (T.obj.hom.hom ⁻¹ᵁ U)).inv z)
+    (ConcreteCategory.congr_hom (AlgebraicGeometry.Scheme.Hom.appLE_eq_app T.obj.hom.hom) r)
 
 /-- **The transpose datum.**  Over an open `U` of `S`, the map carrying a section `a` of `F` to
 the generator `AlgebraicGeometry.SmallEtale.presheafPullbackGenerator` at the object
@@ -1047,7 +1049,7 @@ public theorem mem_topology_sieve₀_zariskiEqualizerCover (F : S.Modules)
   Precoverage.generate_mem_toGrothendieck
     (presieve₀_mem_precoverage_of_isOpenImmersion B S hS _
       (fun z => ⟨⟨z⟩, ⟨⟨z, mem_zariskiEqualizerOpen B S hS F T t t' heq z⟩, rfl⟩⟩)
-      (fun i => inferInstanceAs (IsOpenImmersion
+      (fun i => inferInstanceAs (AlgebraicGeometry.IsOpenImmersion
         (zariskiEqualizerOpen B S hS F T t t' heq i.down).ι)))
 
 /-- **The comparison of Stacks 070S (2) is locally injective for the small étale topology, for an
@@ -1155,3 +1157,4 @@ public theorem sectionsComparison_eq_pullbackSectionsComparison (F : S.Modules)
 end AlgebraicGeometry.SmallEtale
 
 end
+end Stacks

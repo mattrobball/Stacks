@@ -21,6 +21,7 @@ the completion `(⊕_{α ∈ A} R)^∧` is flat, and that `R^∧` is Noetherian 
 * `AdicCompletion.isNoetherianRing_and_flat_of_flat_quotient`
 -/
 
+namespace Stacks
 @[expose] public section
 
 universe u v
@@ -34,8 +35,8 @@ private theorem transitionMap_surjective {R : Type*} [CommRing R] (I : Ideal R)
 
 section FlatDirectSum
 
-open CategoryTheory CategoryTheory.Limits
-open scoped TensorProduct
+open _root_.CategoryTheory CategoryTheory.Limits
+open scoped _root_.TensorProduct
 
 /-- The tower of quotients `M ⧸ Iⁿ • ⊤` of a module `M`, with the canonical projections as
 transition maps. -/
@@ -209,7 +210,7 @@ end FlatDirectSum
 
 section CompletionFlat
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory CategoryTheory.Limits
 
 noncomputable section
 
@@ -502,3 +503,4 @@ end
 end CompletionFlat
 
 end
+end Stacks

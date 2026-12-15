@@ -123,6 +123,7 @@ is Noetherian, each `M_n` is a finite `S_0`-module, giving `φ : ℤ → K'_0(S_
   `zsmul`.
 -/
 
+namespace Stacks
 @[expose] public section
 set_option backward.isDefEq.respectTransparency false
 universe u
@@ -567,3 +568,5 @@ theorem numpoly_of_diff {A : Type*} [AddCommGroup A] (f : ℤ → A)
   refine ⟨s, c, ?_⟩
   filter_upwards [hev, hc] with n h1 h2
   rw [h1, h2]
+end
+end Stacks

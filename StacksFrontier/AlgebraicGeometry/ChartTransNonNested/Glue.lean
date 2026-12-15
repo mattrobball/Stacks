@@ -42,6 +42,7 @@ other.
 * [Stacks Project, Tag 04TN](https://stacks.math.columbia.edu/tag/04TN)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
 open CategoryTheory TopologicalSpace Opposite
@@ -49,6 +50,7 @@ open CategoryTheory TopologicalSpace Opposite
 universe u
 
 namespace TopCat.Sheaf
+open scoped _root_.TopCat _root_.TopCat.Sheaf
 
 variable {X : TopCat.{u}} {𝒪 : (Opens X)ᵒᵖ ⥤ RingCat.{u}}
 
@@ -81,7 +83,7 @@ public noncomputable def gluedValueLE {V : Opens X} (hV : V ≤ ⨆ i, U i) (s :
 
 /-- The defining property of `TopCat.Sheaf.LocalModuleHom.gluedValueLE`. -/
 public theorem resLE_gluedValueLE {V : Opens X} (hV : V ≤ ⨆ i, U i) (s : M.obj (op V)) (i : ι) :
-    N.resLE (inf_le_left : V ⊓ U i ≤ V) (gluedValueLE hN f hf hV s) = localValue f s i :=
+    (Stacks.PresheafOfModules.resLE N (inf_le_left : V ⊓ U i ≤ V) (gluedValueLE hN f hf hV s)) = localValue f s i :=
   (existsUnique_gluing_of_isSheafPresheaf hN (fun i => V ⊓ U i) (fun _ => inf_le_left)
     (le_iSup_inf_of_le hV) (localValue f s)
     (fun k l => resLE_localValue_eq f hf s k l inf_le_left inf_le_right)).choose_spec.1 i
@@ -89,7 +91,7 @@ public theorem resLE_gluedValueLE {V : Opens X} (hV : V ≤ ⨆ i, U i) (s : M.o
 /-- `TopCat.Sheaf.LocalModuleHom.gluedValueLE` is characterised by its defining property. -/
 public theorem eq_gluedValueLE {V : Opens X} (hV : V ≤ ⨆ i, U i) {s : M.obj (op V)}
     (y : N.obj (op V))
-    (hy : ∀ i, N.resLE (inf_le_left : V ⊓ U i ≤ V) y = localValue f s i) :
+    (hy : ∀ i, (Stacks.PresheafOfModules.resLE N (inf_le_left : V ⊓ U i ≤ V) y) = localValue f s i) :
     y = gluedValueLE hN f hf hV s :=
   eq_of_locally_eq_of_isSheafPresheaf hN (fun i => V ⊓ U i) (fun _ => inf_le_left)
     (le_iSup_inf_of_le hV) fun i => (hy i).trans (resLE_gluedValueLE hN f hf hV s i).symm
@@ -113,14 +115,14 @@ public theorem gluedValueLE_smul {V : Opens X} (hV : V ≤ ⨆ i, U i) (r : 𝒪
 /-- The glued section map commutes with the restriction maps. -/
 public theorem gluedValueLE_resLE {V W : Opens X} (hV : V ≤ ⨆ i, U i) (hW : W ≤ ⨆ i, U i)
     (hWV : W ≤ V) (s : M.obj (op V)) :
-    gluedValueLE hN f hf hW (M.resLE hWV s) = N.resLE hWV (gluedValueLE hN f hf hV s) := by
+    gluedValueLE hN f hf hW ((Stacks.PresheafOfModules.resLE M hWV s)) = (Stacks.PresheafOfModules.resLE N hWV (gluedValueLE hN f hf hV s)) := by
   refine (eq_gluedValueLE hN f hf hW _ fun i => ?_).symm
   have hk : W ⊓ U i ≤ V ⊓ U i := inf_le_inf_right (U i) hWV
-  have h1 : N.resLE (inf_le_left : W ⊓ U i ≤ W) (N.resLE hWV (gluedValueLE hN f hf hV s))
-      = N.resLE hk (N.resLE (inf_le_left : V ⊓ U i ≤ V) (gluedValueLE hN f hf hV s)) := by
-    rw [N.resLE_resLE, N.resLE_resLE]
+  have h1 : (Stacks.PresheafOfModules.resLE N (inf_le_left : W ⊓ U i ≤ W) ((Stacks.PresheafOfModules.resLE N hWV (gluedValueLE hN f hf hV s))))
+      = (Stacks.PresheafOfModules.resLE N hk ((Stacks.PresheafOfModules.resLE N (inf_le_left : V ⊓ U i ≤ V) (gluedValueLE hN f hf hV s)))) := by
+    rw [(Stacks.PresheafOfModules.resLE_resLE N), (Stacks.PresheafOfModules.resLE_resLE N)]
   rw [h1, resLE_gluedValueLE hN f hf hV s i, localValue, localValue,
-    ← (f i).naturality inf_le_right hk, M.resLE_resLE, M.resLE_resLE]
+    ← (f i).naturality inf_le_right hk, (Stacks.PresheafOfModules.resLE_resLE M), (Stacks.PresheafOfModules.resLE_resLE M)]
 
 /-- Over an open contained in a member of the family, the glued section map is that member's
 map. -/
@@ -232,7 +234,7 @@ public structure LocalModuleEquiv (M N : PresheafOfModules.{u} 𝒪) (U : Opens 
   app : ∀ (V : Opens X), V ≤ U → (M.obj (op V) ≃ₗ[𝒪.obj (op V)] N.obj (op V))
   /-- Compatibility with the restriction maps of `M` and `N`. -/
   naturality : ∀ {V W : Opens X} (hV : V ≤ U) (hWV : W ≤ V) (s : M.obj (op V)),
-    app W (hWV.trans hV) (M.resLE hWV s) = N.resLE hWV (app V hV s)
+    app W (hWV.trans hV) ((Stacks.PresheafOfModules.resLE M hWV s)) = (Stacks.PresheafOfModules.resLE N hWV (app V hV s))
 
 namespace LocalModuleEquiv
 
@@ -241,7 +243,7 @@ variable {M N : PresheafOfModules.{u} 𝒪} {ι : Type u} {U : ι → Opens X}
 /-- The inverse of a local isomorphism also commutes with the restriction maps. -/
 public theorem symm_naturality {W₀ : Opens X} (e : LocalModuleEquiv M N W₀) {V W : Opens X}
     (hV : V ≤ W₀) (hWV : W ≤ V) (t : N.obj (op V)) :
-    (e.app W (hWV.trans hV)).symm (N.resLE hWV t) = M.resLE hWV ((e.app V hV).symm t) := by
+    (e.app W (hWV.trans hV)).symm ((Stacks.PresheafOfModules.resLE N hWV t)) = (Stacks.PresheafOfModules.resLE M hWV ((e.app V hV).symm t)) := by
   refine (e.app W (hWV.trans hV)).injective ?_
   rw [LinearEquiv.apply_symm_apply, e.naturality hV hWV, LinearEquiv.apply_symm_apply]
 
@@ -398,3 +400,4 @@ end LocalModuleEquiv
 end TopCat.Sheaf
 
 end
+end Stacks

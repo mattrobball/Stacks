@@ -47,13 +47,15 @@ In the namespace `AlgebraicGeometry.Space.SimplicialSpacesEtaleSite`:
 * [Stacks Project, Tag 0DHF](https://stacks.math.columbia.edu/tag/0DHF)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite Stacks.CategoryTheory.Hypercovering
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite Stacks.CategoryTheory.Hypercovering
 
 universe u
 
 namespace CategoryTheory.Functor
+open scoped _root_.CategoryTheory.Functor
 
 variable {C D : Type*} [Category* C] [Category* D] [Abelian C] [Abelian D]
   {ι : Type*} {E : ι → Type*} [∀ i, Category* (E i)] [∀ i, Abelian (E i)]
@@ -98,8 +100,9 @@ private theorem preservesFiniteLimits_of_comp_jointlyConservative (F : C ⥤ D) 
 end CategoryTheory.Functor
 
 namespace AlgebraicGeometry.Space.SimplicialSpacesEtaleSite
+open scoped _root_.AlgebraicGeometry
 
-variable {S : Scheme.{u}} {T : BigFppfSpaceSite S}
+variable {S : AlgebraicGeometry.Scheme.{u}} {T : BigFppfSpaceSite S}
 
 /-- A morphism forming by itself a covering of the big fppf site of algebraic spaces is flat. -/
 theorem isFlat_of_singleton_mem_pretopology {X Z : T.Spaces} (g : Z ⟶ X)
@@ -126,11 +129,11 @@ theorem isFlat_app_of_isHypercoveringAugmentation
       comp_mem := fun {Z₁ Z₂ Z₃} f g hf hg =>
         isFlat_comp _ _ _ Z₁.property Z₂.property Z₃.property f.hom g.hom hf hg }
   let A : SimplicialObject.Augmented T.Spaces := { left := U, right := X, hom := a }
-  have hA : P.IsHypercovering A :=
+  have hA : (CategoryTheory.MorphismProperty.IsHypercovering P A) :=
     { map_zero := isFlat_of_singleton_mem_pretopology _ h.1
       map_one := isFlat_of_singleton_mem_pretopology _ h.2.1
       matching := fun n hn => isFlat_of_singleton_mem_pretopology _ (h.2.2 n hn) }
-  exact MorphismProperty.IsHypercovering.hom_app hA n
+  exact CategoryTheory.MorphismProperty.IsHypercovering.hom_app hA n
 
 variable (U) in
 /-- The structure map of the inclusion of degree `n` is invertible. -/
@@ -198,7 +201,7 @@ theorem preservesFiniteLimits_augmentationRingedToposHom_pullbackModules
   have hflat := fun n : SimplexCategory ↦
   preservesFiniteLimits_spacesEtaleRingedToposHom_pullbackModules_spacesEtaleModulePullbackFlatExact
     (a.app (op n)) (isFlat_app_of_isHypercoveringAugmentation h n.len)
-  refine Functor.preservesFiniteLimits_of_comp_jointlyConservative _
+  refine CategoryTheory.Functor.preservesFiniteLimits_of_comp_jointlyConservative _
     (fun n : SimplexCategory => (degreeRingedToposHom U n).toModulesHom.pullbackModules)
     (fun n => (hex n).1) (fun n => (hex n).2) ?_ ?_
   · intro M N φ hφ
@@ -222,12 +225,13 @@ theorem preservesFiniteLimits_augmentationRingedToposHom_pullbackModules
 `𝒪_U`-modules on `U_{spaces,étale}`. -/
 theorem isWeakSerreClass_isQuasicoherentOnSite_ringedSite
     (h : IsHypercoveringAugmentation T.pretopologyBigFppfPretopology U a) :
-    (SheafOfModules.isQuasicoherentOnSite.{u + 1, u + 1, u + 1, u + 1}
+    (CategoryTheory.ObjectProperty.IsWeakSerreClass (SheafOfModules.isQuasicoherentOnSite.{u + 1, u + 1, u + 1, u + 1}
       (Stacks.SheafOfModules.Tensor.ringSheaf.{u + 1, u + 1, u + 1} (J := (ringedSite U).J)
-        (ringedSite U).O)).IsWeakSerreClass :=
+        (ringedSite U).O))) :=
   have := preservesFiniteLimits_augmentationRingedToposHom_pullbackModules h
   isWeakSerreClass_isQuasicoherentOnSite_ringedSite_of_preservesFiniteLimits h
 
 end AlgebraicGeometry.Space.SimplicialSpacesEtaleSite
 
 end
+end Stacks

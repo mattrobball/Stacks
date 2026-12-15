@@ -51,7 +51,8 @@ stalk complex of a module pullback with this extension of scalars, which is
 * [Stacks Project, Tag 0C0V](https://stacks.math.columbia.edu/tag/0C0V)
 -/
 
-open CategoryTheory CategoryTheory.Limits AlgebraicGeometry
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.AlgebraicGeometry
 open StacksDraft.TorAmplitude
 open scoped TensorProduct
 
@@ -69,7 +70,7 @@ public theorem hasTorAmplitudeCanonical_stalk_of_cartesian
     (f : X ⟶ S) (g : S' ⟶ S) (hpb : IsPullback g' f' f g)
     (htor : AlgebraicGeometry.TorIndependent f g) (x' : X')
     (K : CochainComplex (ModuleCat.{u} (X.presheaf.stalk (g'.base x'))) ℤ)
-    (hK : K.KFlat) (a b : ℤ)
+    (hK : (CochainComplex.KFlat K)) (a b : ℤ)
     (hamp : HasTorAmplitudeCanonical (S.presheaf.stalk (f.base (g'.base x')))
       ((ModuleCat.restrictScalars (f.stalkMap (g'.base x')).hom).mapDerivedCategory.obj
         (DerivedCategory.Q.obj K)) a b) :
@@ -116,3 +117,4 @@ public theorem hasTorAmplitudeCanonical_stalk_of_cartesian
     K hK a b hamp
 
 end AlgebraicGeometry.BaseChangeTorAmplitude
+end Stacks

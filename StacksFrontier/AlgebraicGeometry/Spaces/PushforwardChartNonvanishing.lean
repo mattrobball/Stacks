@@ -35,15 +35,17 @@ sections of `f_*P` over `U` are the sections of `L^{⊗ n}` on `X`.
 * [Stacks Project, Tag 03DX](https://stacks.math.columbia.edu/tag/03DX)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite TensorProduct
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite _root_.TensorProduct
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-- The commutativity of the chart diagram obtained by composing with a morphism of charts of
 the target. -/
@@ -58,10 +60,10 @@ theorem chartDiagram_comm_comp {X U : AlgebraicSpaces B S hS} (f : X ⟶ U)
 /-- **On a cartesian chart, the images of the sections of a quasi-coherent direct image cover
 the nonvanishing loci.** See the module documentation. -/
 theorem nonvanishingLocus_subset_iUnion_modulePushforwardCounitApp {X U : AlgebraicSpaces B S hS}
-    (f : X ⟶ U) (P : Modules.{u, u} B S hS X.obj X.property) [P.IsQuasicoherentOnSite]
-    (hfP : ((modulePushforward B S hS f).obj P).IsQuasicoherentOnSite)
-    {V' V : SmallEtale B S hS U.obj} (j : V' ⟶ V) (hV' : IsAffine (chartScheme V'))
-    (hV : IsAffine (chartScheme V)) (W : SmallEtale B S hS X.obj)
+    (f : X ⟶ U) (P : Modules.{u, u} B S hS X.obj X.property) [(SheafOfModules.IsQuasicoherentOnSite P)]
+    (hfP : (SheafOfModules.IsQuasicoherentOnSite ((modulePushforward B S hS f).obj P)))
+    {V' V : SmallEtale B S hS U.obj} (j : V' ⟶ V) (hV' : AlgebraicGeometry.IsAffine (chartScheme V'))
+    (hV : AlgebraicGeometry.IsAffine (chartScheme V)) (W : SmallEtale B S hS X.obj)
     (b : (SmallEtale.toOver B S hS X.obj).obj W ⟶ (SmallEtale.toOver B S hS U.obj).obj V')
     (hb : W.obj.hom ≫ f.hom = yoneda.map b ≫ V'.obj.hom)
     (hcart : IsPullback W.obj.hom (yoneda.map b) f.hom V'.obj.hom) (p : P.val.obj (op W)) :
@@ -101,3 +103,4 @@ theorem nonvanishingLocus_subset_iUnion_modulePushforwardCounitApp {X U : Algebr
 end AlgebraicGeometry.Space
 
 end
+end Stacks

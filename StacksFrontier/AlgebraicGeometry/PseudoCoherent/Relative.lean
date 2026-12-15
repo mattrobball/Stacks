@@ -56,11 +56,13 @@ the same declaration.
 * [The Stacks Project, Lemma 36.61.2 (09VC)](https://stacks.math.columbia.edu/tag/09VC)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits TopologicalSpace
+open _root_.CategoryTheory CategoryTheory.Limits TopologicalSpace
 
 namespace AlgebraicGeometry.Scheme.Hom
+open scoped _root_.AlgebraicGeometry _root_.AlgebraicGeometry.Scheme _root_.AlgebraicGeometry.Scheme.Hom
 
 universe u
 
@@ -72,42 +74,43 @@ attribute [local instance] HasDerivedCategory.standard
 becomes `m`-pseudo-coherent after derived pushforward along some closed immersion
 `U j ⟶ 𝔸ⁿ_{V i}` over `V i` through which `f` restricted to `U j` factors. -/
 @[stacks 09UI "part (1)"]
-public abbrev IsPseudoCoherentFrom {X S : Scheme.{u}} (f : X ⟶ S)
-    [LocallyOfFiniteType f] (E : DerivedCategory X.Modules) (m : ℤ) : Prop :=
+public abbrev IsPseudoCoherentFrom {X S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S)
+    [AlgebraicGeometry.LocallyOfFiniteType f] (E : DerivedCategory X.Modules) (m : ℤ) : Prop :=
   ∃ (ι : Type u) (V : ι → S.affineOpens),
     (⨆ i, (V i : S.Opens)) = ⊤ ∧
       ∀ i, ∃ (κ : Type u) (U : κ → X.affineOpens),
         (⨆ j, (U j : X.Opens)) = f ⁻¹ᵁ (V i).val ∧
           ∀ j, ∃ (h : (U j).val ≤ f ⁻¹ᵁ (V i).val),
             ∃ (n : ℕ)
-              (e : (U j).val.toScheme ⟶ AffineSpace (ULift.{u} (Fin n)) (V i).val.toScheme),
-              IsClosedImmersion e ∧
-                e ≫ (AffineSpace.over (ULift.{u} (Fin n)) (V i).val.toScheme).hom =
+              (e : (U j).val.toScheme ⟶ AlgebraicGeometry.AffineSpace (ULift.{u} (Fin n)) (V i).val.toScheme),
+              AlgebraicGeometry.IsClosedImmersion e ∧
+                e ≫ (AlgebraicGeometry.AffineSpace.over (ULift.{u} (Fin n)) (V i).val.toScheme).hom =
                   f.resLE (V i).val (U j).val h ∧
                 Scheme.Modules.IsPseudoCoherentFromAfterPushforward e
-                  ((Scheme.Modules.restrictFunctor (U j).val.ι).mapDerivedCategory.obj E) m
+                  ((AlgebraicGeometry.Scheme.Modules.restrictFunctor (U j).val.ι).mapDerivedCategory.obj E) m
 
 /-- An object of the derived category of `𝒪_X`-modules is relatively pseudo-coherent for `f` if it
 is relatively `m`-pseudo-coherent for every integer `m`. -/
 @[stacks 09UI "part (2)"]
-public abbrev IsPseudoCoherent {X S : Scheme.{u}} (f : X ⟶ S)
-    [LocallyOfFiniteType f] (E : DerivedCategory X.Modules) : Prop :=
+public abbrev IsPseudoCoherent {X S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S)
+    [AlgebraicGeometry.LocallyOfFiniteType f] (E : DerivedCategory X.Modules) : Prop :=
   ∀ m : ℤ, IsPseudoCoherentFrom f E m
 
 /-- A sheaf of `𝒪_X`-modules is relatively `m`-pseudo-coherent for `f` if it is so as an object of
 the derived category concentrated in degree zero. -/
 @[stacks 09UI "part (3)"]
-public abbrev IsModulePseudoCoherentFrom {X S : Scheme.{u}} (f : X ⟶ S)
-    [LocallyOfFiniteType f] (F : X.Modules) (m : ℤ) : Prop :=
+public abbrev IsModulePseudoCoherentFrom {X S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S)
+    [AlgebraicGeometry.LocallyOfFiniteType f] (F : X.Modules) (m : ℤ) : Prop :=
   IsPseudoCoherentFrom f ((DerivedCategory.singleFunctor X.Modules 0).obj F) m
 
 /-- A sheaf of `𝒪_X`-modules is relatively pseudo-coherent for `f` if it is so as an object of the
 derived category concentrated in degree zero. -/
 @[stacks 09UI "part (4)"]
-public abbrev IsModulePseudoCoherent {X S : Scheme.{u}} (f : X ⟶ S)
-    [LocallyOfFiniteType f] (F : X.Modules) : Prop :=
+public abbrev IsModulePseudoCoherent {X S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S)
+    [AlgebraicGeometry.LocallyOfFiniteType f] (F : X.Modules) : Prop :=
   IsPseudoCoherent f ((DerivedCategory.singleFunctor X.Modules 0).obj F)
 
 end AlgebraicGeometry.Scheme.Hom
 
 end
+end Stacks

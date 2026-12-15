@@ -136,11 +136,13 @@ not, because the mismatch is in the type of a subterm and not in the goal's own 
 * [Stacks Project, Tag 003Q](https://stacks.math.columbia.edu/tag/003Q)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory CategoryTheory.Limits
 
 namespace CategoryTheory.Bicategory
+open scoped _root_.CategoryTheory.Bicategory
 
 universe w v u
 
@@ -161,8 +163,8 @@ def TwoCommSq.pasteFst (P : TwoCommSq g f) {k : T ⟶ Z} (Q : TwoCommSq k P.fst)
   pt := Q.pt
   fst := Q.fst
   snd := Q.snd ≫ P.snd
-  iso := (α_ Q.fst k g).symm ≪≫ whiskerRightIso Q.iso g ≪≫ α_ Q.snd P.fst g ≪≫
-    whiskerLeftIso Q.snd P.iso ≪≫ (α_ Q.snd P.snd f).symm
+  iso := (α_ Q.fst k g).symm ≪≫ Bicategory.whiskerRightIso Q.iso g ≪≫ α_ Q.snd P.fst g ≪≫
+    Bicategory.whiskerLeftIso Q.snd P.iso ≪≫ (α_ Q.snd P.snd f).symm
 
 /-- The first projection of a rectangle pasted along the first projection is the first projection
 of the inner square. -/
@@ -195,7 +197,7 @@ def pasteFstPreHom (P : TwoCommSq g f) {k : T ⟶ Z} (Q : TwoCommSq k P.fst)
     TwoCommSq.PreHom S (P.pasteFst Q) where
   hom := q.hom
   isoFst := q.isoFst
-  isoSnd := p.isoSnd ≪≫ whiskerRightIso q.isoSnd P.snd ≪≫ α_ q.hom Q.snd P.snd
+  isoSnd := p.isoSnd ≪≫ Bicategory.whiskerRightIso q.isoSnd P.snd ≪≫ α_ q.hom Q.snd P.snd
   compat := by
     have hp' : S.iso.hom ≫ p.isoSnd.hom ▷ f ≫ (α_ p.hom P.snd f).hom =
         (α_ S.fst k g).symm.hom ≫ (p.isoFst.hom ▷ g) ≫ (α_ p.hom P.fst g).hom ≫
@@ -216,7 +218,7 @@ def pasteFstPreHom (P : TwoCommSq g f) {k : T ⟶ Z} (Q : TwoCommSq k P.fst)
       bicategory
     have hswap : p.hom ◁ P.iso.hom ≫ q.isoSnd.hom ▷ (P.snd ≫ f) =
         q.isoSnd.hom ▷ (P.fst ≫ g) ≫ (q.hom ≫ Q.snd) ◁ P.iso.hom :=
-      whisker_exchange q.isoSnd.hom P.iso.hom
+      Bicategory.whisker_exchange q.isoSnd.hom P.iso.hom
     have hq_nat_fst : (q.isoSnd.hom ▷ P.fst ▷ g) ≫ ((α_ q.hom Q.snd P.fst).hom ▷ g) ≫
           (α_ q.hom (Q.snd ≫ P.fst) g).hom =
         (α_ p.hom P.fst g).hom ≫ q.isoSnd.hom ▷ (P.fst ≫ g) ≫
@@ -226,7 +228,7 @@ def pasteFstPreHom (P : TwoCommSq g f) {k : T ⟶ Z} (Q : TwoCommSq k P.fst)
     have hq'_g : p.isoFst.hom ▷ g ≫ q.isoSnd.hom ▷ P.fst ▷ g ≫
           (α_ q.hom Q.snd P.fst).hom ▷ g =
         q.isoFst.hom ▷ k ▷ g ≫ (α_ q.hom Q.fst k).hom ▷ g ≫ (q.hom ◁ Q.iso.hom) ▷ g := by
-      simpa only [comp_whiskerRight] using congrArg (fun e => e ▷ g) hq'
+      simpa only [Bicategory.comp_whiskerRight] using congrArg (fun e => e ▷ g) hq'
     have htail : (q.hom ≫ Q.snd) ◁ P.iso.hom ≫ (α_ q.hom Q.snd (P.snd ≫ f)).hom ≫
           q.hom ◁ (α_ Q.snd P.snd f).symm.hom =
         (α_ q.hom Q.snd (P.fst ≫ g)).hom ≫ q.hom ◁ (α_ Q.snd P.fst g).symm.hom ≫
@@ -234,8 +236,8 @@ def pasteFstPreHom (P : TwoCommSq g f) {k : T ⟶ Z} (Q : TwoCommSq k P.fst)
           q.hom ◁ (α_ Q.snd P.snd f).symm.hom := by
       dsimp
       bicategory
-    simp only [TwoCommSq.pasteFst, Iso.trans_hom, whiskerLeftIso_hom, whiskerRightIso_hom,
-      Iso.symm_hom, comp_whiskerRight, Category.assoc]
+    simp only [TwoCommSq.pasteFst, Iso.trans_hom, Bicategory.whiskerLeftIso_hom, Bicategory.whiskerRightIso_hom,
+      Iso.symm_hom, Bicategory.comp_whiskerRight, Category.assoc]
     rw [hq_nat, reassoc_of% hp', reassoc_of% hswap, htail, ← reassoc_of% hq_nat_fst,
       reassoc_of% hq'_g]
     dsimp [TwoCommSq.pasteFst]
@@ -263,8 +265,8 @@ noncomputable def isTwoFibreProduct_pasteFst (P : TwoCommSq g f) (hP : IsTwoFibr
   -- `m` seen as a pre-morphism to `P` over the reassociated test square
   let p' : TwoCommSq.PreHom (pasteOuterSq k S) P :=
     { hom := m.hom ≫ Q.snd
-      isoFst := whiskerRightIso m.isoFst k ≪≫ α_ m.hom Q.fst k ≪≫
-        whiskerLeftIso m.hom Q.iso ≪≫ (α_ m.hom Q.snd P.fst).symm
+      isoFst := Bicategory.whiskerRightIso m.isoFst k ≪≫ α_ m.hom Q.fst k ≪≫
+        Bicategory.whiskerLeftIso m.hom Q.iso ≪≫ (α_ m.hom Q.snd P.fst).symm
       isoSnd := m.isoSnd ≪≫ (α_ m.hom Q.snd P.snd).symm
       compat := by
         have hM : S.iso.hom ≫ (m.isoSnd.hom ▷ f) ≫ (α_ m.hom (Q.snd ≫ P.snd) f).hom =
@@ -302,7 +304,7 @@ noncomputable def isTwoFibreProduct_pasteFst (P : TwoCommSq g f) (hP : IsTwoFibr
           (m.isoFst.hom ▷ k) ≫ (α_ m.hom Q.fst k).hom ≫ (m.hom ◁ Q.iso.hom)
         rw [← hPF, hp'F]
         simp only [Category.assoc]
-        rw [reassoc_of% (hom_inv_whiskerRight θP P.fst)]
+        rw [reassoc_of% (Bicategory.hom_inv_whiskerRight θP P.fst)]
         simp }
   obtain ⟨θQ, hQF, hQS⟩ :=
     _root_.Quotient.exact (hQ.hom_ext (_root_.Quotient.mk _ q') (_root_.Quotient.mk _ q))
@@ -312,10 +314,10 @@ noncomputable def isTwoFibreProduct_pasteFst (P : TwoCommSq g f) (hP : IsTwoFibr
   have hqS : q.isoSnd.hom = θP.inv ≫ θQ.hom ▷ Q.snd := hQS.symm
   change m.isoSnd.hom ≫ θQ.hom ▷ (Q.snd ≫ P.snd) =
     p.isoSnd.hom ≫ q.isoSnd.hom ▷ P.snd ≫ (α_ q.hom Q.snd P.snd).hom
-  rw [hpS, hqS, comp_whiskerRight]
+  rw [hpS, hqS, Bicategory.comp_whiskerRight]
   simp only [Category.assoc]
-  rw [reassoc_of% (hom_inv_whiskerRight θP P.snd),
-    associator_naturality_left θQ.hom Q.snd P.snd, Iso.inv_hom_id_assoc]
+  rw [reassoc_of% (Bicategory.hom_inv_whiskerRight θP P.snd),
+    Bicategory.associator_naturality_left θQ.hom Q.snd P.snd, Iso.inv_hom_id_assoc]
 
 end Paste
 
@@ -335,8 +337,8 @@ def TwoCommSq.paste (S : TwoCommSq f g) (T : TwoCommSq S.snd k) : TwoCommSq f (k
   pt := T.pt
   fst := T.fst ≫ S.fst
   snd := T.snd
-  iso := α_ T.fst S.fst f ≪≫ whiskerLeftIso T.fst S.iso ≪≫ (α_ T.fst S.snd g).symm ≪≫
-    whiskerRightIso T.iso g ≪≫ α_ T.snd k g
+  iso := α_ T.fst S.fst f ≪≫ Bicategory.whiskerLeftIso T.fst S.iso ≪≫ (α_ T.fst S.snd g).symm ≪≫
+    Bicategory.whiskerRightIso T.iso g ≪≫ α_ T.snd k g
 
 /-- The first leg of a pasted rectangle. -/
 theorem TwoCommSq.paste_fst (S : TwoCommSq f g) (T : TwoCommSq S.snd k) :
@@ -392,7 +394,7 @@ private theorem paste_compat_aux {w₁ w₂ s tt xx yy zz : A}
     _ = (α_ a₁ sf ff).hom ≫ ((φ ▷ (sf ≫ ff)) ≫ ((p ≫ a₂) ◁ σ)) ≫
           (α_ (p ≫ a₂) ss gg).inv ≫ ((α_ p a₂ ss).hom ▷ gg) ≫ ((p ◁ τ₂) ▷ gg) ≫
             (α_ p (b₂ ≫ kk) gg).hom ≫ (p ◁ (α_ b₂ kk gg).hom) := by
-        rw [whisker_exchange]
+        rw [Bicategory.whisker_exchange]
     _ = (((φ ▷ sf) ≫ (α_ p a₂ sf).hom) ▷ ff) ≫ (α_ p (a₂ ≫ sf) ff).hom ≫
           (p ◁ ((α_ a₂ sf ff).hom ≫ (a₂ ◁ σ) ≫ (α_ a₂ ss gg).inv ≫ (τ₂ ▷ gg) ≫
             (α_ b₂ kk gg).hom)) := by bicategory
@@ -424,7 +426,7 @@ with its first comparison 2-cell whiskered by `S.fst` and its second unchanged. 
 def TwoCommSq.PreHom.paste (S : TwoCommSq f g) {T₁ T₂ : TwoCommSq S.snd k}
     (u : TwoCommSq.PreHom T₁ T₂) : TwoCommSq.PreHom (S.paste T₁) (S.paste T₂) where
   hom := u.hom
-  isoFst := whiskerRightIso u.isoFst S.fst ≪≫ α_ u.hom T₂.fst S.fst
+  isoFst := Bicategory.whiskerRightIso u.isoFst S.fst ≪≫ α_ u.hom T₂.fst S.fst
   isoSnd := u.isoSnd
   compat := by
     rw [TwoCommSq.paste_iso_hom, TwoCommSq.paste_iso_hom]
@@ -468,7 +470,7 @@ whiskering of the composite's own first comparison discharged. -/
 theorem lowerPreHom_isoFst_hom :
     (lowerPreHom Z F).isoFst.hom = F.isoFst.hom ≫ (α_ F.hom T.fst S.fst).inv := by
   change F.isoFst.hom ≫ (F.hom ◁ (𝟙 (T.fst ≫ S.fst))) ≫ (α_ F.hom T.fst S.fst).inv = _
-  rw [whiskerLeft_id, Category.id_comp]
+  rw [Bicategory.whiskerLeft_id, Category.id_comp]
 
 /-- The second comparison 2-cell of `CategoryTheory.Bicategory.lowerPreHom`, named because it is
 the 2-cell both terminality arguments are stated over. -/
@@ -537,7 +539,7 @@ theorem paste_prehom_rel (hS : IsTwoFibreProduct S) (hT : IsTwoFibreProduct T)
   rw [lowerPreHom_isoFst_hom, lowerPreHom_isoFst_hom] at ha
   -- `T` is terminal, so the two pre-morphisms out of `innerOf Z F` agree.
   have hrefl : (lowerIsoSnd Z F).hom ≫ ((Iso.refl (F.hom ≫ T.fst)).hom ▷ S.snd)
-      = (lowerIsoSnd Z F).hom := by simp [id_whiskerRight]
+      = (lowerIsoSnd Z F).hom := by simp [Bicategory.id_whiskerRight]
   have hrelT := twoFibreProductPreHom_rel hT (innerPreHom Z F F (Iso.refl (F.hom ≫ T.fst)) hrefl)
     (innerPreHom Z F G ν hb)
   obtain ⟨θ, hc, hd⟩ : ∃ θ : F.hom ≅ G.hom,
@@ -647,3 +649,4 @@ end PasteSnd
 end CategoryTheory.Bicategory
 
 end
+end Stacks

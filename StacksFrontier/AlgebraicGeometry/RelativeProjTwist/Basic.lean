@@ -137,7 +137,7 @@ theorem chartIso_naturality {W W' : Site L} (h : W ⟶ W') :
 /-- **The glued comparison morphism `Proj_S(ℬ) ⟶ Proj_S(𝒜)`.** The charts over the trivializing
 affine opens form a locally directed open cover of `Proj_S(ℬ)`, so the chart isomorphisms glue as
 soon as they are compatible with the transitions. -/
-def twistDesc : relativeProj (twist 𝒜 L).toGradedAlgebra ⟶ relativeProj 𝒜.toGradedAlgebra :=
+def twistDesc : RelativeProjGlue.relativeProj (twist 𝒜 L).toGradedAlgebra ⟶ RelativeProjGlue.relativeProj 𝒜.toGradedAlgebra :=
   RelativeProjDescent.desc L (chartIso 𝒜 L) (fun {_ _} h => chartIso_naturality 𝒜 L h)
 
 /-- On the chart over a trivializing affine open the glued morphism is the chart isomorphism. -/
@@ -174,7 +174,7 @@ instance isIso_twistDesc : IsIso (twistDesc 𝒜 L) :=
 [Stacks, Tag 02NC]; the whole tag is
 `Stacks.AlgebraicGeometry.RelativeInvertibleTwist.relativeTwist_tag`. -/
 def relativeProjTwistIso :
-    relativeProj (twist 𝒜 L).toGradedAlgebra ≅ relativeProj 𝒜.toGradedAlgebra :=
+    RelativeProjGlue.relativeProj (twist 𝒜 L).toGradedAlgebra ≅ RelativeProjGlue.relativeProj 𝒜.toGradedAlgebra :=
   asIso (twistDesc 𝒜 L)
 
 /-- **The isomorphism-over-`S` part of [Stacks, Tag 02NC].** For a scheme `S`, a quasi-coherent
@@ -189,7 +189,7 @@ chart of an affine open trivializing `ℒ` it is the chart comparison
 `Stacks.AlgebraicGeometry.RelativeProjTwist.chart_twistDesc`. The whole tag, with clauses (1)
 and (2), is `Stacks.AlgebraicGeometry.RelativeInvertibleTwist.relativeTwist_tag`. -/
 theorem exists_iso_relativeProjToBase_twist :
-    ∃ f : relativeProj (twist 𝒜 L).toGradedAlgebra ≅ relativeProj 𝒜.toGradedAlgebra,
+    ∃ f : RelativeProjGlue.relativeProj (twist 𝒜 L).toGradedAlgebra ≅ RelativeProjGlue.relativeProj 𝒜.toGradedAlgebra,
       f.hom ≫ relativeProjToBase 𝒜.toGradedAlgebra =
         relativeProjToBase (twist 𝒜 L).toGradedAlgebra :=
   ⟨relativeProjTwistIso 𝒜 L, twistDesc_relativeProjToBase 𝒜 L⟩

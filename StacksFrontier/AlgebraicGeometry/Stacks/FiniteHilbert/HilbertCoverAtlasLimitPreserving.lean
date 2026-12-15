@@ -96,17 +96,19 @@ the source states them inside the proof of Stacks 05YQ rather than as tagged res
 * [Stacks Project, Tag 081E](https://stacks.math.columbia.edu/tag/081E)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] IsCofiltered.isConnected
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **Stacks 01ZC at the big fppf site.** A morphism of the big fppf site of `S` out of a
 cofiltered limit of affine objects into an object whose structure morphism to `S` is locally of
@@ -116,15 +118,15 @@ theorem exists_stage_comp_eq_of_locallyOfFinitePresentation
     (D : I ⥤ BigAffineFppf B S hS) (cc : Cone D)
     (hcc : IsLimit ((BigAffineFppf.toScheme B S hS).mapCone cc))
     (U : BigFppfOver B S hS)
-    (hU : LocallyOfFinitePresentation (B.inclusion.map U.hom))
+    (hU : AlgebraicGeometry.LocallyOfFinitePresentation (B.inclusion.map U.hom))
     (x : (BigAffineFppf.inclusion B S hS).obj cc.pt ⟶ U) :
     ∃ (i : I) (xi : (BigAffineFppf.inclusion B S hS).obj (D.obj i) ⟶ U),
       (BigAffineFppf.inclusion B S hS).map (cc.π.app i) ≫ xi = x := by
   classical
-  have hUfp : LocallyOfFinitePresentation ((Over.post B.inclusion).obj U).hom := hU
+  have hUfp : AlgebraicGeometry.LocallyOfFinitePresentation ((Over.post B.inclusion).obj U).hom := hU
   have hpres : Scheme.IsLimitPreserving S (yoneda.obj ((Over.post B.inclusion).obj U)) :=
     Scheme.isLimitPreserving_yoneda_of_locallyOfFinitePresentation _
-  have hD : ∀ i, IsAffine
+  have hD : ∀ i, AlgebraicGeometry.IsAffine
       (((D ⋙ BigAffineFppf.inclusion B S hS ⋙ Over.post B.inclusion).obj i).left) :=
     fun i => (D.obj i).property
   have hc₀ : IsLimit ((Over.forget S).mapCone
@@ -137,7 +139,7 @@ theorem exists_stage_comp_eq_of_locallyOfFinitePresentation
     (Over.post B.inclusion).map_injective (by rwa [Functor.map_comp, Functor.map_preimage])⟩
 
 /-- A finite locally free morphism of fixed degree is of finite presentation. -/
-private theorem finitePresentation_of_isFiniteLocallyFreeOfRank {Xs Ys : Scheme.{u}}
+private theorem finitePresentation_of_isFiniteLocallyFreeOfRank {Xs Ys : AlgebraicGeometry.Scheme.{u}}
     (f : Xs ⟶ Ys) (d : ℕ) [Stacks.Morphisms.IsFiniteLocallyFreeOfRank f d] :
     FinitePresentation f := by
   obtain ⟨hfin, -, hlfp⟩ :=
@@ -150,7 +152,7 @@ private theorem finitePresentation_of_isFiniteLocallyFreeOfRank {Xs Ys : Scheme.
 exists and makes a cartesian square over `f`. -/
 private theorem exists_pullback_map_isPullback {C : Type*} [Category C] [HasPullbacks C]
     {W U X Y : C} (c : W ⟶ U) {x : X ⟶ U} {t : Y ⟶ U} (f : X ⟶ Y) (hf : f ≫ t = x) :
-    ∃ g : pullback c x ⟶ pullback c t,
+    ∃ g : Limits.pullback c x ⟶ Limits.pullback c t,
       g ≫ pullback.fst c t = pullback.fst c x ∧
         g ≫ pullback.snd c t = pullback.snd c x ≫ f ∧
         IsPullback g (pullback.snd c x) (pullback.snd c t) f := by
@@ -195,21 +197,21 @@ theorem exists_stage_finiteCoverPoint_comparison
     {d : ℕ} {W U : BigFppfOver B S hS} (cmap : W ⟶ U)
     (hcf : Stacks.Morphisms.IsFiniteLocallyFreeOfRank
       ((BigFppfOver.toScheme B S hS).map cmap) d)
-    (hU : LocallyOfFinitePresentation (B.inclusion.map U.hom))
+    (hU : AlgebraicGeometry.LocallyOfFinitePresentation (B.inclusion.map U.hom))
     (i : I) {Zy : BigFppfOver B S hS}
     (qy : Zy ⟶ (BigAffineFppf.inclusion B S hS).obj (D.obj i))
     (hqy : Stacks.Morphisms.IsFiniteLocallyFreeOfRank
       ((BigFppfOver.toScheme B S hS).map qy) d)
     (xh : (BigAffineFppf.inclusion B S hS).obj cc.pt ⟶ U)
-    (glim : pullback cmap xh ⟶ Zy)
+    (glim : Limits.pullback cmap xh ⟶ Zy)
     (hglim : IsPullback glim (pullback.snd cmap xh) qy
       ((BigAffineFppf.inclusion B S hS).map (cc.π.app i))) :
     ∃ (i' : I) (j : i' ⟶ i) (xh' : (BigAffineFppf.inclusion B S hS).obj (D.obj i') ⟶ U),
       (BigAffineFppf.inclusion B S hS).map (cc.π.app i') ≫ xh' = xh ∧
-        ∃ h : pullback cmap xh' ⟶ Zy,
+        ∃ h : Limits.pullback cmap xh' ⟶ Zy,
           IsPullback h (pullback.snd cmap xh') qy
               ((BigAffineFppf.inclusion B S hS).map (D.map j)) ∧
-            ∀ k : pullback cmap xh ⟶ pullback cmap xh',
+            ∀ k : Limits.pullback cmap xh ⟶ Limits.pullback cmap xh',
               k ≫ pullback.fst cmap xh' = pullback.fst cmap xh →
               k ≫ pullback.snd cmap xh'
                 = pullback.snd cmap xh ≫
@@ -219,14 +221,14 @@ theorem exists_stage_finiteCoverPoint_comparison
   have : EssentiallySmall.{u} I := inferInstance
   have := hcf
   have := hqy
-  have hDaff : ∀ a : I, IsAffine ((D ⋙ BigAffineFppf.toScheme B S hS).obj a) :=
+  have hDaff : ∀ a : I, AlgebraicGeometry.IsAffine ((D ⋙ BigAffineFppf.toScheme B S hS).obj a) :=
     fun a => (D.obj a).property
   have : ∀ a : I, CompactSpace ((D ⋙ BigAffineFppf.toScheme B S hS).obj a) :=
     fun _ => inferInstance
   have : ∀ a : I, QuasiSeparatedSpace ((D ⋙ BigAffineFppf.toScheme B S hS).obj a) :=
     fun _ => inferInstance
   have : ∀ {a b : I} (ee : a ⟶ b),
-      IsAffineHom ((D ⋙ BigAffineFppf.toScheme B S hS).map ee) := fun _ => inferInstance
+      AlgebraicGeometry.IsAffineHom ((D ⋙ BigAffineFppf.toScheme B S hS).map ee) := fun _ => inferInstance
   -- Stacks 01ZC: the point descends to a stage, which cofilteredness moves over `i`.
   obtain ⟨i₀, xh₀, hxh₀⟩ :=
     exists_stage_comp_eq_of_locallyOfFinitePresentation B S hS D cc hcc U hU xh
@@ -318,22 +320,22 @@ theorem exists_stage_finiteCoverPoint_comparison_of_eq
     {d : ℕ} {W U : BigFppfOver B S hS} (cmap : W ⟶ U)
     (hcf : Stacks.Morphisms.IsFiniteLocallyFreeOfRank
       ((BigFppfOver.toScheme B S hS).map cmap) d)
-    (hU : LocallyOfFinitePresentation (B.inclusion.map U.hom))
+    (hU : AlgebraicGeometry.LocallyOfFinitePresentation (B.inclusion.map U.hom))
     (i : I) {Xl Yu Zy : BigFppfOver B S hS}
     (ex : Xl = (BigAffineFppf.inclusion B S hS).obj cc.pt)
     (ey : Yu = (BigAffineFppf.inclusion B S hS).obj (D.obj i))
     (qy : Zy ⟶ Yu)
     (hqy : Stacks.Morphisms.IsFiniteLocallyFreeOfRank
       ((BigFppfOver.toScheme B S hS).map qy) d)
-    (xh : Xl ⟶ U) (glim : pullback cmap xh ⟶ Zy)
+    (xh : Xl ⟶ U) (glim : Limits.pullback cmap xh ⟶ Zy)
     (hglim : IsPullback glim (pullback.snd cmap xh) qy
       (eqToHom ex ≫ (BigAffineFppf.inclusion B S hS).map (cc.π.app i) ≫ eqToHom ey.symm)) :
     ∃ (i' : I) (j : i' ⟶ i) (xh' : (BigAffineFppf.inclusion B S hS).obj (D.obj i') ⟶ U),
       eqToHom ex ≫ (BigAffineFppf.inclusion B S hS).map (cc.π.app i') ≫ xh' = xh ∧
-        ∃ h : pullback cmap xh' ⟶ Zy,
+        ∃ h : Limits.pullback cmap xh' ⟶ Zy,
           IsPullback h (pullback.snd cmap xh') qy
               ((BigAffineFppf.inclusion B S hS).map (D.map j) ≫ eqToHom ey.symm) ∧
-            ∀ k : pullback cmap xh ⟶ pullback cmap xh',
+            ∀ k : Limits.pullback cmap xh ⟶ Limits.pullback cmap xh',
               k ≫ pullback.fst cmap xh' = pullback.fst cmap xh →
               k ≫ pullback.snd cmap xh' = pullback.snd cmap xh ≫
                 (eqToHom ex ≫ (BigAffineFppf.inclusion B S hS).map (cc.π.app i')) →
@@ -358,7 +360,7 @@ theorem isLimitPreservingOnObjects_finiteCoverPointHom
     {d : ℕ} {W U : BigFppfOver B S hS} (cmap : W ⟶ U)
     (hcf : Stacks.Morphisms.IsFiniteLocallyFreeOfRank
       ((BigFppfOver.toScheme B S hS).map cmap) d)
-    (hU : LocallyOfFinitePresentation (B.inclusion.map U.hom)) :
+    (hU : AlgebraicGeometry.LocallyOfFinitePresentation (B.inclusion.map U.hom)) :
     BigFppfOver.IsLimitPreservingOnObjects.{u, u, u} B S hS
       (schemeFibredCategory B S hS U) (finiteCoverFibered B S hS d)
       (finiteCoverPointHom cmap hcf) := by
@@ -442,3 +444,4 @@ theorem isLimitPreservingOnObjects_finiteCoverUniversalAtlas (d : ℕ) [NeZero d
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

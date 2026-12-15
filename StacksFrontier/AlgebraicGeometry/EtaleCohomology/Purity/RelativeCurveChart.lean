@@ -36,16 +36,16 @@ namespace AlgebraicGeometry
 /-- **The relative dimension of a smooth morphism is determined at each point**: if `f` is
 smooth of relative dimension `a` and of relative dimension `b`, and its source is nonempty, then
 `a = b`. -/
-theorem SmoothOfRelativeDimension.eq_of_mem {X S : Scheme.{u}} (f : X ⟶ S) (a b : ℕ)
+theorem _root_.Stacks.AlgebraicGeometry.SmoothOfRelativeDimension.eq_of_mem {X S : Scheme.{u}} (f : X ⟶ S) (a b : ℕ)
     [SmoothOfRelativeDimension a f] (hb : SmoothOfRelativeDimension b f) (x : X) : a = b := by
-  exact_mod_cast (fiberDimensionAt_eq_of_smoothOfRelativeDimension f a x).symm.trans
-    (fiberDimensionAt_eq_of_smoothOfRelativeDimension f b x)
+  exact_mod_cast (Stacks.AlgebraicGeometry.fiberDimensionAt_eq_of_smoothOfRelativeDimension f a x).symm.trans
+    (Stacks.AlgebraicGeometry.fiberDimensionAt_eq_of_smoothOfRelativeDimension f b x)
 
 end AlgebraicGeometry
 
 namespace Stacks.EtaleCohomology.Purity
 
-open AlgebraicGeometry.AffineSpace Stacks.AlgebraicGeometry
+open _root_.AlgebraicGeometry.AffineSpace Stacks.AlgebraicGeometry
 
 /-- If two étale maps `e`, `e'` out of a nonempty `X` have composites with smooth `f`, `f'` of
 relative dimensions `a`, `b` that agree, then `a = b`. -/

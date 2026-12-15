@@ -130,60 +130,60 @@ end Stacks.DeRham
 namespace AlgebraicGeometry.SheafOfModules
 
 variable {X : RingedSpace.{u, u}} {A : TopCat.Sheaf CommRingCat.{u} X.carrier} {φ : A ⟶ X.sheaf}
-  (B : _root_.SheafOfModules.TensorExteriorSymmetricAlgebras
-    (Opens.grothendieckTopology X.carrier) (moduleOfDifferentials.{u, u, u} φ))
+  (B : Stacks.SheafOfModules.TensorExteriorSymmetricAlgebras
+    (Opens.grothendieckTopology X.carrier) (Stacks.AlgebraicGeometry.SheafOfModules.moduleOfDifferentials.{u, u, u} φ))
 
 /-! ### The algebra of `d c ∧ ·` in the normalized degree -/
 
 /-- The wedge product with a form of degree `p` is additive in a one-form on the left. -/
-private theorem formProduct_one_add_left (p : ℕ) (U : (Opens X.carrier)ᵒᵖ)
+private theorem _root_.Stacks.AlgebraicGeometry.SheafOfModules.formProduct_one_add_left (p : ℕ) (U : (Opens X.carrier)ᵒᵖ)
     (η η' : (B.exteriorPower 1).val.obj U) (ω : (B.exteriorPower p).val.obj U) :
-    formProduct B 1 p U (η + η') ω = formProduct B 1 p U η ω + formProduct B 1 p U η' ω :=
+    Stacks.AlgebraicGeometry.SheafOfModules.formProduct B 1 p U (η + η') ω = Stacks.AlgebraicGeometry.SheafOfModules.formProduct B 1 p U η ω + Stacks.AlgebraicGeometry.SheafOfModules.formProduct B 1 p U η' ω :=
   congrFun (congrArg (fun k : (B.exteriorPower p).val.obj U →+ _ => ⇑k)
     (map_add ((B.exterior.mul ((1 : ℕ) : ℤ) (p : ℤ)).app U) η η')) ω
 
 /-- Wedging an exact one-form on the left is additive in the form. -/
-theorem exactWedge_add_right (p : ℕ) (U : (Opens X.carrier)ᵒᵖ) (c : X.sheaf.obj.obj U)
+theorem _root_.Stacks.AlgebraicGeometry.SheafOfModules.exactWedge_add_right (p : ℕ) (U : (Opens X.carrier)ᵒᵖ) (c : X.sheaf.obj.obj U)
     (ω ω' : (B.exteriorPower p).val.obj U) :
-    reindexForm B (Nat.add_comm 1 p) U (formProduct B 1 p U (exactOne B U c) (ω + ω')) =
-      reindexForm B (Nat.add_comm 1 p) U (formProduct B 1 p U (exactOne B U c) ω) +
-        reindexForm B (Nat.add_comm 1 p) U (formProduct B 1 p U (exactOne B U c) ω') := by
-  rw [show formProduct B 1 p U (exactOne B U c) (ω + ω') =
-      formProduct B 1 p U (exactOne B U c) ω + formProduct B 1 p U (exactOne B U c) ω' from
-    map_add _ _ _, reindexForm_add]
+    Stacks.AlgebraicGeometry.SheafOfModules.reindexForm B (Nat.add_comm 1 p) U (Stacks.AlgebraicGeometry.SheafOfModules.formProduct B 1 p U (Stacks.AlgebraicGeometry.SheafOfModules.exactOne B U c) (ω + ω')) =
+      Stacks.AlgebraicGeometry.SheafOfModules.reindexForm B (Nat.add_comm 1 p) U (Stacks.AlgebraicGeometry.SheafOfModules.formProduct B 1 p U (Stacks.AlgebraicGeometry.SheafOfModules.exactOne B U c) ω) +
+        Stacks.AlgebraicGeometry.SheafOfModules.reindexForm B (Nat.add_comm 1 p) U (Stacks.AlgebraicGeometry.SheafOfModules.formProduct B 1 p U (Stacks.AlgebraicGeometry.SheafOfModules.exactOne B U c) ω') := by
+  rw [show Stacks.AlgebraicGeometry.SheafOfModules.formProduct B 1 p U (Stacks.AlgebraicGeometry.SheafOfModules.exactOne B U c) (ω + ω') =
+      Stacks.AlgebraicGeometry.SheafOfModules.formProduct B 1 p U (Stacks.AlgebraicGeometry.SheafOfModules.exactOne B U c) ω + Stacks.AlgebraicGeometry.SheafOfModules.formProduct B 1 p U (Stacks.AlgebraicGeometry.SheafOfModules.exactOne B U c) ω' from
+    map_add _ _ _, Stacks.AlgebraicGeometry.SheafOfModules.reindexForm_add]
 
 /-- Wedging an exact one-form on the left commutes with scaling the form. -/
-theorem exactWedge_smul_right (p : ℕ) (U : (Opens X.carrier)ᵒᵖ) (r c : X.sheaf.obj.obj U)
+theorem _root_.Stacks.AlgebraicGeometry.SheafOfModules.exactWedge_smul_right (p : ℕ) (U : (Opens X.carrier)ᵒᵖ) (r c : X.sheaf.obj.obj U)
     (ω : (B.exteriorPower p).val.obj U) :
-    reindexForm B (Nat.add_comm 1 p) U (formProduct B 1 p U (exactOne B U c) (r • ω)) =
-      r • reindexForm B (Nat.add_comm 1 p) U (formProduct B 1 p U (exactOne B U c) ω) := by
-  rw [show formProduct B 1 p U (exactOne B U c) (r • ω) =
-      r • formProduct B 1 p U (exactOne B U c) ω from
-    (B.exterior.mul ((1 : ℕ) : ℤ) (p : ℤ)).map_smul_right U r _ ω, reindexForm_smul]
+    Stacks.AlgebraicGeometry.SheafOfModules.reindexForm B (Nat.add_comm 1 p) U (Stacks.AlgebraicGeometry.SheafOfModules.formProduct B 1 p U (Stacks.AlgebraicGeometry.SheafOfModules.exactOne B U c) (r • ω)) =
+      r • Stacks.AlgebraicGeometry.SheafOfModules.reindexForm B (Nat.add_comm 1 p) U (Stacks.AlgebraicGeometry.SheafOfModules.formProduct B 1 p U (Stacks.AlgebraicGeometry.SheafOfModules.exactOne B U c) ω) := by
+  rw [show Stacks.AlgebraicGeometry.SheafOfModules.formProduct B 1 p U (Stacks.AlgebraicGeometry.SheafOfModules.exactOne B U c) (r • ω) =
+      r • Stacks.AlgebraicGeometry.SheafOfModules.formProduct B 1 p U (Stacks.AlgebraicGeometry.SheafOfModules.exactOne B U c) ω from
+    (B.exterior.mul ((1 : ℕ) : ℤ) (p : ℤ)).map_smul_right U r _ ω, Stacks.AlgebraicGeometry.SheafOfModules.reindexForm_smul]
 
 /-- Wedging an exact one-form on the left is additive in the section being differentiated. -/
-theorem exactWedge_add_left (p : ℕ) (U : (Opens X.carrier)ᵒᵖ) (c c' : X.sheaf.obj.obj U)
+theorem _root_.Stacks.AlgebraicGeometry.SheafOfModules.exactWedge_add_left (p : ℕ) (U : (Opens X.carrier)ᵒᵖ) (c c' : X.sheaf.obj.obj U)
     (ω : (B.exteriorPower p).val.obj U) :
-    reindexForm B (Nat.add_comm 1 p) U (formProduct B 1 p U (exactOne B U (c + c')) ω) =
-      reindexForm B (Nat.add_comm 1 p) U (formProduct B 1 p U (exactOne B U c) ω) +
-        reindexForm B (Nat.add_comm 1 p) U (formProduct B 1 p U (exactOne B U c') ω) := by
-  rw [exactOne_add, formProduct_one_add_left, reindexForm_add]
+    Stacks.AlgebraicGeometry.SheafOfModules.reindexForm B (Nat.add_comm 1 p) U (Stacks.AlgebraicGeometry.SheafOfModules.formProduct B 1 p U (Stacks.AlgebraicGeometry.SheafOfModules.exactOne B U (c + c')) ω) =
+      Stacks.AlgebraicGeometry.SheafOfModules.reindexForm B (Nat.add_comm 1 p) U (Stacks.AlgebraicGeometry.SheafOfModules.formProduct B 1 p U (Stacks.AlgebraicGeometry.SheafOfModules.exactOne B U c) ω) +
+        Stacks.AlgebraicGeometry.SheafOfModules.reindexForm B (Nat.add_comm 1 p) U (Stacks.AlgebraicGeometry.SheafOfModules.formProduct B 1 p U (Stacks.AlgebraicGeometry.SheafOfModules.exactOne B U c') ω) := by
+  rw [Stacks.AlgebraicGeometry.SheafOfModules.exactOne_add, Stacks.AlgebraicGeometry.SheafOfModules.formProduct_one_add_left, Stacks.AlgebraicGeometry.SheafOfModules.reindexForm_add]
 
 /-- **The Leibniz rule inside the wedge:** `d (r c) ∧ ω = r · (d c ∧ ω) + c · (d r ∧ ω)`. This is
 `AlgebraicGeometry.SheafOfModules.exactOne_mul` read in the normalized degree. -/
-theorem exactWedge_mul_left (p : ℕ) (U : (Opens X.carrier)ᵒᵖ) (r c : X.sheaf.obj.obj U)
+theorem _root_.Stacks.AlgebraicGeometry.SheafOfModules.exactWedge_mul_left (p : ℕ) (U : (Opens X.carrier)ᵒᵖ) (r c : X.sheaf.obj.obj U)
     (ω : (B.exteriorPower p).val.obj U) :
-    reindexForm B (Nat.add_comm 1 p) U (formProduct B 1 p U (exactOne B U (r * c)) ω) =
-      r • reindexForm B (Nat.add_comm 1 p) U (formProduct B 1 p U (exactOne B U c) ω) +
-        c • reindexForm B (Nat.add_comm 1 p) U (formProduct B 1 p U (exactOne B U r) ω) := by
-  rw [exactOne_mul, show formProduct B 1 p U (r • exactOne B U c + c • exactOne B U r) ω =
-      r • formProduct B 1 p U (exactOne B U c) ω + c • formProduct B 1 p U (exactOne B U r) ω from
-    (formProduct_one_add_left B p U _ _ ω).trans
-      (congrArg₂ (· + ·) (formProduct_smul_left B 1 p U r _ ω)
-        (formProduct_smul_left B 1 p U c _ ω)),
-    reindexForm_add, reindexForm_smul, reindexForm_smul]
+    Stacks.AlgebraicGeometry.SheafOfModules.reindexForm B (Nat.add_comm 1 p) U (Stacks.AlgebraicGeometry.SheafOfModules.formProduct B 1 p U (Stacks.AlgebraicGeometry.SheafOfModules.exactOne B U (r * c)) ω) =
+      r • Stacks.AlgebraicGeometry.SheafOfModules.reindexForm B (Nat.add_comm 1 p) U (Stacks.AlgebraicGeometry.SheafOfModules.formProduct B 1 p U (Stacks.AlgebraicGeometry.SheafOfModules.exactOne B U c) ω) +
+        c • Stacks.AlgebraicGeometry.SheafOfModules.reindexForm B (Nat.add_comm 1 p) U (Stacks.AlgebraicGeometry.SheafOfModules.formProduct B 1 p U (Stacks.AlgebraicGeometry.SheafOfModules.exactOne B U r) ω) := by
+  rw [Stacks.AlgebraicGeometry.SheafOfModules.exactOne_mul, show Stacks.AlgebraicGeometry.SheafOfModules.formProduct B 1 p U (r • Stacks.AlgebraicGeometry.SheafOfModules.exactOne B U c + c • Stacks.AlgebraicGeometry.SheafOfModules.exactOne B U r) ω =
+      r • Stacks.AlgebraicGeometry.SheafOfModules.formProduct B 1 p U (Stacks.AlgebraicGeometry.SheafOfModules.exactOne B U c) ω + c • Stacks.AlgebraicGeometry.SheafOfModules.formProduct B 1 p U (Stacks.AlgebraicGeometry.SheafOfModules.exactOne B U r) ω from
+    (Stacks.AlgebraicGeometry.SheafOfModules.formProduct_one_add_left B p U _ _ ω).trans
+      (congrArg₂ (· + ·) (Stacks.AlgebraicGeometry.SheafOfModules.formProduct_smul_left B 1 p U r _ ω)
+        (Stacks.AlgebraicGeometry.SheafOfModules.formProduct_smul_left B 1 p U c _ ω)),
+    Stacks.AlgebraicGeometry.SheafOfModules.reindexForm_add, Stacks.AlgebraicGeometry.SheafOfModules.reindexForm_smul, Stacks.AlgebraicGeometry.SheafOfModules.reindexForm_smul]
 
-variable (D : DeRhamDifferential B)
+variable (D : Stacks.AlgebraicGeometry.SheafOfModules.DeRhamDifferential B)
 
 /-! ### The differential on sections, retyped -/
 
@@ -191,62 +191,62 @@ variable (D : DeRhamDifferential B)
 `Ω^{p+1}` rather than of the restriction of scalars of `Ω^{p+1}` along `φ`. The two types have
 the same carrier, but only the former carries the `𝒪_X(U)`-action, so this is the spelling in
 which `a • d ω` elaborates for a local section `a` of the structure sheaf. -/
-def dForm (p : ℕ) (U : (Opens X.carrier)ᵒᵖ) (ω : (B.exteriorPower p).val.obj U) :
+def _root_.Stacks.AlgebraicGeometry.SheafOfModules.dForm (p : ℕ) (U : (Opens X.carrier)ᵒᵖ) (ω : (B.exteriorPower p).val.obj U) :
     (B.exteriorPower (p + 1)).val.obj U :=
-  ((deRhamComplex B D).d p (p + 1)).val.app U ω
+  ((Stacks.AlgebraicGeometry.SheafOfModules.deRhamComplex B D).d p (p + 1)).val.app U ω
 
 /-- The differential on sections is additive. -/
-theorem dForm_add (p : ℕ) (U : (Opens X.carrier)ᵒᵖ)
+theorem _root_.Stacks.AlgebraicGeometry.SheafOfModules.dForm_add (p : ℕ) (U : (Opens X.carrier)ᵒᵖ)
     (ω ω' : (B.exteriorPower p).val.obj U) :
-    dForm B D p U (ω + ω') = dForm B D p U ω + dForm B D p U ω' :=
+    Stacks.AlgebraicGeometry.SheafOfModules.dForm B D p U (ω + ω') = Stacks.AlgebraicGeometry.SheafOfModules.dForm B D p U ω + Stacks.AlgebraicGeometry.SheafOfModules.dForm B D p U ω' :=
   map_add _ _ _
 
 /-- **The Leibniz rule against a scalar**, `d (a · ω) = d a ∧ ω + a · d ω`, in the `dForm`
 spelling: this is `AlgebraicGeometry.SheafOfModules.d_smul` with its auxiliary argument
 instantiated at `rfl`. -/
-theorem dForm_smul (p : ℕ) (U : (Opens X.carrier)ᵒᵖ) (a : X.sheaf.obj.obj U)
+theorem _root_.Stacks.AlgebraicGeometry.SheafOfModules.dForm_smul (p : ℕ) (U : (Opens X.carrier)ᵒᵖ) (a : X.sheaf.obj.obj U)
     (ω : (B.exteriorPower p).val.obj U) :
-    dForm B D p U (a • ω) =
-      reindexForm B (Nat.add_comm 1 p) U (formProduct B 1 p U (exactOne B U a) ω) +
-        a • dForm B D p U ω :=
-  d_smul B D p U a ω _ rfl
+    Stacks.AlgebraicGeometry.SheafOfModules.dForm B D p U (a • ω) =
+      Stacks.AlgebraicGeometry.SheafOfModules.reindexForm B (Nat.add_comm 1 p) U (Stacks.AlgebraicGeometry.SheafOfModules.formProduct B 1 p U (Stacks.AlgebraicGeometry.SheafOfModules.exactOne B U a) ω) +
+        a • Stacks.AlgebraicGeometry.SheafOfModules.dForm B D p U ω :=
+  Stacks.AlgebraicGeometry.SheafOfModules.d_smul B D p U a ω _ rfl
 
 /-- **The differential anticommutes with wedging an exact one-form on the left**, in the `dForm`
 spelling: this is `AlgebraicGeometry.SheafOfModules.d_formProduct_exactOne_left`. -/
-theorem dForm_exactWedge (p : ℕ) (U : (Opens X.carrier)ᵒᵖ) (c : X.sheaf.obj.obj U)
+theorem _root_.Stacks.AlgebraicGeometry.SheafOfModules.dForm_exactWedge (p : ℕ) (U : (Opens X.carrier)ᵒᵖ) (c : X.sheaf.obj.obj U)
     (ω : (B.exteriorPower p).val.obj U) :
-    dForm B D (p + 1) U
-        (reindexForm B (Nat.add_comm 1 p) U (formProduct B 1 p U (exactOne B U c) ω)) =
-      -reindexForm B (Nat.add_comm 1 (p + 1)) U
-        (formProduct B 1 (p + 1) U (exactOne B U c) (dForm B D p U ω)) :=
-  d_formProduct_exactOne_left B D p U c ω
+    Stacks.AlgebraicGeometry.SheafOfModules.dForm B D (p + 1) U
+        (Stacks.AlgebraicGeometry.SheafOfModules.reindexForm B (Nat.add_comm 1 p) U (Stacks.AlgebraicGeometry.SheafOfModules.formProduct B 1 p U (Stacks.AlgebraicGeometry.SheafOfModules.exactOne B U c) ω)) =
+      -Stacks.AlgebraicGeometry.SheafOfModules.reindexForm B (Nat.add_comm 1 (p + 1)) U
+        (Stacks.AlgebraicGeometry.SheafOfModules.formProduct B 1 (p + 1) U (Stacks.AlgebraicGeometry.SheafOfModules.exactOne B U c) (Stacks.AlgebraicGeometry.SheafOfModules.dForm B D p U ω)) :=
+  Stacks.AlgebraicGeometry.SheafOfModules.d_formProduct_exactOne_left B D p U c ω
 
 /-! ### Restriction -/
 
 /-- **The differential on sections commutes with restriction.** This is the naturality of
 `D.differential p`, read through the `dForm` spelling. -/
-theorem dForm_map {U V : (Opens X.carrier)ᵒᵖ} (i : U ⟶ V) (p : ℕ)
+theorem _root_.Stacks.AlgebraicGeometry.SheafOfModules.dForm_map {U V : (Opens X.carrier)ᵒᵖ} (i : U ⟶ V) (p : ℕ)
     (ω : (B.exteriorPower p).val.obj U) :
-    (B.exteriorPower (p + 1)).val.map i (dForm B D p U ω) =
-      dForm B D p V ((B.exteriorPower p).val.map i ω) := by
-  simp only [dForm, deRhamComplex_d]
+    (B.exteriorPower (p + 1)).val.map i (Stacks.AlgebraicGeometry.SheafOfModules.dForm B D p U ω) =
+      Stacks.AlgebraicGeometry.SheafOfModules.dForm B D p V ((B.exteriorPower p).val.map i ω) := by
+  simp only [Stacks.AlgebraicGeometry.SheafOfModules.dForm, Stacks.AlgebraicGeometry.SheafOfModules.deRhamComplex_d]
   exact (PresheafOfModules.naturality_apply (D.differential p).val i ω).symm
 
 /-- **Wedging an exact one-form on the left commutes with restriction.** The wedge product is
 natural and `AlgebraicGeometry.SheafOfModules.exactOne_map` carries `d c` to `d (c|_V)`. -/
-theorem exactWedge_map {U V : (Opens X.carrier)ᵒᵖ} (i : U ⟶ V) (p : ℕ)
+theorem _root_.Stacks.AlgebraicGeometry.SheafOfModules.exactWedge_map {U V : (Opens X.carrier)ᵒᵖ} (i : U ⟶ V) (p : ℕ)
     (c : X.sheaf.obj.obj U) (ω : (B.exteriorPower p).val.obj U) :
     (B.exteriorPower (p + 1)).val.map i
-        (reindexForm B (Nat.add_comm 1 p) U (formProduct B 1 p U (exactOne B U c) ω)) =
-      reindexForm B (Nat.add_comm 1 p) V
-        (formProduct B 1 p V (exactOne B V (X.sheaf.obj.map i c))
+        (Stacks.AlgebraicGeometry.SheafOfModules.reindexForm B (Nat.add_comm 1 p) U (Stacks.AlgebraicGeometry.SheafOfModules.formProduct B 1 p U (Stacks.AlgebraicGeometry.SheafOfModules.exactOne B U c) ω)) =
+      Stacks.AlgebraicGeometry.SheafOfModules.reindexForm B (Nat.add_comm 1 p) V
+        (Stacks.AlgebraicGeometry.SheafOfModules.formProduct B 1 p V (Stacks.AlgebraicGeometry.SheafOfModules.exactOne B V (X.sheaf.obj.map i c))
           ((B.exteriorPower p).val.map i ω)) := by
-  rw [reindexForm_map,
-    show (B.exteriorPower (1 + p)).val.map i (formProduct B 1 p U (exactOne B U c) ω) =
-        formProduct B 1 p V ((B.exteriorPower 1).val.map i (exactOne B U c))
+  rw [Stacks.AlgebraicGeometry.SheafOfModules.reindexForm_map,
+    show (B.exteriorPower (1 + p)).val.map i (Stacks.AlgebraicGeometry.SheafOfModules.formProduct B 1 p U (Stacks.AlgebraicGeometry.SheafOfModules.exactOne B U c) ω) =
+        Stacks.AlgebraicGeometry.SheafOfModules.formProduct B 1 p V ((B.exteriorPower 1).val.map i (Stacks.AlgebraicGeometry.SheafOfModules.exactOne B U c))
           ((B.exteriorPower p).val.map i ω) from
       (B.exterior.mul ((1 : ℕ) : ℤ) (p : ℤ)).naturality i _ ω,
-    exactOne_map]
+    Stacks.AlgebraicGeometry.SheafOfModules.exactOne_map]
 
 /-! ### The Leibniz form -/
 
@@ -265,44 +265,44 @@ sheaf of modules this is applied to is not presented as a subsheaf of the struct
 ideal sheaf of a closed subscheme is `Stacks.Divisors.negativeTwist`, a kernel, and a local
 section of it is pushed into `𝒪_X` by `Stacks.Divisors.idealInclusion`. For `N` an ideal take
 `ι := Submodule.subtype I`. -/
-def logLeibnizForm (ψ : N →ₗ[X.sheaf.obj.obj U] (B.exteriorPower p).val.obj U) (a b : N) :
+def _root_.Stacks.AlgebraicGeometry.SheafOfModules.logLeibnizForm (ψ : N →ₗ[X.sheaf.obj.obj U] (B.exteriorPower p).val.obj U) (a b : N) :
     (B.exteriorPower (p + 1)).val.obj U :=
-  ι a • dForm B D p U (ψ b) -
-    reindexForm B (Nat.add_comm 1 p) U (formProduct B 1 p U (exactOne B U (ι b)) (ψ a))
+  ι a • Stacks.AlgebraicGeometry.SheafOfModules.dForm B D p U (ψ b) -
+    Stacks.AlgebraicGeometry.SheafOfModules.reindexForm B (Nat.add_comm 1 p) U (Stacks.AlgebraicGeometry.SheafOfModules.formProduct B 1 p U (Stacks.AlgebraicGeometry.SheafOfModules.exactOne B U (ι b)) (ψ a))
 
 variable (ψ : N →ₗ[X.sheaf.obj.obj U] (B.exteriorPower p).val.obj U)
 
 /-- The Leibniz form is additive in its first argument. -/
-theorem logLeibnizForm_add_left (a a' b : N) :
-    logLeibnizForm B D p U ι ψ (a + a') b =
-      logLeibnizForm B D p U ι ψ a b + logLeibnizForm B D p U ι ψ a' b := by
-  rw [logLeibnizForm, logLeibnizForm, logLeibnizForm, map_add ι a a', map_add ψ a a', add_smul,
-    exactWedge_add_right]
+theorem _root_.Stacks.AlgebraicGeometry.SheafOfModules.logLeibnizForm_add_left (a a' b : N) :
+    Stacks.AlgebraicGeometry.SheafOfModules.logLeibnizForm B D p U ι ψ (a + a') b =
+      Stacks.AlgebraicGeometry.SheafOfModules.logLeibnizForm B D p U ι ψ a b + Stacks.AlgebraicGeometry.SheafOfModules.logLeibnizForm B D p U ι ψ a' b := by
+  rw [Stacks.AlgebraicGeometry.SheafOfModules.logLeibnizForm, Stacks.AlgebraicGeometry.SheafOfModules.logLeibnizForm, Stacks.AlgebraicGeometry.SheafOfModules.logLeibnizForm, map_add ι a a', map_add ψ a a', add_smul,
+    Stacks.AlgebraicGeometry.SheafOfModules.exactWedge_add_right]
   exact (sub_add_sub_comm _ _ _ _).symm
 
 /-- The Leibniz form commutes with scaling its first argument. -/
-theorem logLeibnizForm_smul_left (r : X.sheaf.obj.obj U) (a b : N) :
-    logLeibnizForm B D p U ι ψ (r • a) b = r • logLeibnizForm B D p U ι ψ a b := by
-  rw [logLeibnizForm, logLeibnizForm, map_smul ι r a, map_smul ψ r a, exactWedge_smul_right,
+theorem _root_.Stacks.AlgebraicGeometry.SheafOfModules.logLeibnizForm_smul_left (r : X.sheaf.obj.obj U) (a b : N) :
+    Stacks.AlgebraicGeometry.SheafOfModules.logLeibnizForm B D p U ι ψ (r • a) b = r • Stacks.AlgebraicGeometry.SheafOfModules.logLeibnizForm B D p U ι ψ a b := by
+  rw [Stacks.AlgebraicGeometry.SheafOfModules.logLeibnizForm, Stacks.AlgebraicGeometry.SheafOfModules.logLeibnizForm, map_smul ι r a, map_smul ψ r a, Stacks.AlgebraicGeometry.SheafOfModules.exactWedge_smul_right,
     smul_eq_mul, mul_smul, smul_sub]
 
 /-- The Leibniz form is additive in its second argument. -/
-theorem logLeibnizForm_add_right (a b b' : N) :
-    logLeibnizForm B D p U ι ψ a (b + b') =
-      logLeibnizForm B D p U ι ψ a b + logLeibnizForm B D p U ι ψ a b' := by
-  rw [logLeibnizForm, logLeibnizForm, logLeibnizForm, map_add ψ b b', dForm_add, smul_add,
-    map_add ι b b', exactWedge_add_left]
+theorem _root_.Stacks.AlgebraicGeometry.SheafOfModules.logLeibnizForm_add_right (a b b' : N) :
+    Stacks.AlgebraicGeometry.SheafOfModules.logLeibnizForm B D p U ι ψ a (b + b') =
+      Stacks.AlgebraicGeometry.SheafOfModules.logLeibnizForm B D p U ι ψ a b + Stacks.AlgebraicGeometry.SheafOfModules.logLeibnizForm B D p U ι ψ a b' := by
+  rw [Stacks.AlgebraicGeometry.SheafOfModules.logLeibnizForm, Stacks.AlgebraicGeometry.SheafOfModules.logLeibnizForm, Stacks.AlgebraicGeometry.SheafOfModules.logLeibnizForm, map_add ψ b b', Stacks.AlgebraicGeometry.SheafOfModules.dForm_add, smul_add,
+    map_add ι b b', Stacks.AlgebraicGeometry.SheafOfModules.exactWedge_add_left]
   exact (sub_add_sub_comm _ _ _ _).symm
 
 /-- `ι a · (d c ∧ ψ b) = ι b · (d c ∧ ψ a)` whenever `ι a · ψ b = ι b · ψ a`: the identity is
 carried through the wedge, whose right factor it is linear in. -/
-theorem smul_exactWedge_apply_comm
+theorem _root_.Stacks.AlgebraicGeometry.SheafOfModules.smul_exactWedge_apply_comm
     (hcomm : ∀ a b : N, ι a • ψ b = ι b • ψ a) (c : X.sheaf.obj.obj U) (a b : N) :
-    ι a • reindexForm B (Nat.add_comm 1 p) U
-        (formProduct B 1 p U (exactOne B U c) (ψ b)) =
-      ι b • reindexForm B (Nat.add_comm 1 p) U
-        (formProduct B 1 p U (exactOne B U c) (ψ a)) := by
-  rw [← exactWedge_smul_right, ← exactWedge_smul_right, hcomm a b]
+    ι a • Stacks.AlgebraicGeometry.SheafOfModules.reindexForm B (Nat.add_comm 1 p) U
+        (Stacks.AlgebraicGeometry.SheafOfModules.formProduct B 1 p U (Stacks.AlgebraicGeometry.SheafOfModules.exactOne B U c) (ψ b)) =
+      ι b • Stacks.AlgebraicGeometry.SheafOfModules.reindexForm B (Nat.add_comm 1 p) U
+        (Stacks.AlgebraicGeometry.SheafOfModules.formProduct B 1 p U (Stacks.AlgebraicGeometry.SheafOfModules.exactOne B U c) (ψ a)) := by
+  rw [← Stacks.AlgebraicGeometry.SheafOfModules.exactWedge_smul_right, ← Stacks.AlgebraicGeometry.SheafOfModules.exactWedge_smul_right, hcomm a b]
 
 /-- **The Leibniz form commutes with scaling its second argument.** This is the one of the four
 linearity laws with content: `d (r · ι b) = r · d(ι b) + ι b · d r` produces the error term
@@ -311,27 +311,27 @@ linearity laws with content: `d (r · ι b) = r · d(ι b) + ι b · d r` produc
 `ι b · (d r ∧ ψ a)`, the failure in the first, against which it cancels. The hypothesis
 `ι a · ψ b = ι b · ψ a` is what an ideal supplies for free
 (`AlgebraicGeometry.SheafOfModules.smul_apply_comm_of_ideal`). -/
-theorem logLeibnizForm_smul_right (hcomm : ∀ a b : N, ι a • ψ b = ι b • ψ a)
+theorem _root_.Stacks.AlgebraicGeometry.SheafOfModules.logLeibnizForm_smul_right (hcomm : ∀ a b : N, ι a • ψ b = ι b • ψ a)
     (r : X.sheaf.obj.obj U) (a b : N) :
-    logLeibnizForm B D p U ι ψ a (r • b) = r • logLeibnizForm B D p U ι ψ a b := by
-  rw [logLeibnizForm, logLeibnizForm, map_smul ψ r b, map_smul ι r b, smul_eq_mul, dForm_smul,
-    exactWedge_mul_left, smul_add]
+    Stacks.AlgebraicGeometry.SheafOfModules.logLeibnizForm B D p U ι ψ a (r • b) = r • Stacks.AlgebraicGeometry.SheafOfModules.logLeibnizForm B D p U ι ψ a b := by
+  rw [Stacks.AlgebraicGeometry.SheafOfModules.logLeibnizForm, Stacks.AlgebraicGeometry.SheafOfModules.logLeibnizForm, map_smul ψ r b, map_smul ι r b, smul_eq_mul, Stacks.AlgebraicGeometry.SheafOfModules.dForm_smul,
+    Stacks.AlgebraicGeometry.SheafOfModules.exactWedge_mul_left, smul_add]
   exact Stacks.DeRham.add_smul_smul_sub_add _ _ _ _ _ _
-    (smul_exactWedge_apply_comm B p U ι ψ hcomm r a b)
+    (Stacks.AlgebraicGeometry.SheafOfModules.smul_exactWedge_apply_comm B p U ι ψ hcomm r a b)
 
 /-- **The Leibniz form is `𝒪_X(U)`-bilinear.** It is linear in neither argument on its own: the
 failure of linearity in the second argument is `ι a · (d c ∧ ψ b)` and the failure in the first
 is `ι b · (d c ∧ ψ a)`, and the two cancel by the hypothesis. -/
-def logLeibnizFormBilin (hcomm : ∀ a b : N, ι a • ψ b = ι b • ψ a) :
+def _root_.Stacks.AlgebraicGeometry.SheafOfModules.logLeibnizFormBilin (hcomm : ∀ a b : N, ι a • ψ b = ι b • ψ a) :
     N →ₗ[X.sheaf.obj.obj U] N →ₗ[X.sheaf.obj.obj U] (B.exteriorPower (p + 1)).val.obj U :=
-  LinearMap.mk₂ (X.sheaf.obj.obj U) (logLeibnizForm B D p U ι ψ)
-    (logLeibnizForm_add_left B D p U ι ψ) (logLeibnizForm_smul_left B D p U ι ψ)
-    (logLeibnizForm_add_right B D p U ι ψ) (logLeibnizForm_smul_right B D p U ι ψ hcomm)
+  LinearMap.mk₂ (X.sheaf.obj.obj U) (Stacks.AlgebraicGeometry.SheafOfModules.logLeibnizForm B D p U ι ψ)
+    (Stacks.AlgebraicGeometry.SheafOfModules.logLeibnizForm_add_left B D p U ι ψ) (Stacks.AlgebraicGeometry.SheafOfModules.logLeibnizForm_smul_left B D p U ι ψ)
+    (Stacks.AlgebraicGeometry.SheafOfModules.logLeibnizForm_add_right B D p U ι ψ) (Stacks.AlgebraicGeometry.SheafOfModules.logLeibnizForm_smul_right B D p U ι ψ hcomm)
 
 /-- The bilinear map `logLeibnizFormBilin` evaluates to the Leibniz form. -/
 @[simp]
-theorem logLeibnizFormBilin_apply (hcomm : ∀ a b : N, ι a • ψ b = ι b • ψ a) (a b : N) :
-    logLeibnizFormBilin B D p U ι ψ hcomm a b = logLeibnizForm B D p U ι ψ a b := rfl
+theorem _root_.Stacks.AlgebraicGeometry.SheafOfModules.logLeibnizFormBilin_apply (hcomm : ∀ a b : N, ι a • ψ b = ι b • ψ a) (a b : N) :
+    Stacks.AlgebraicGeometry.SheafOfModules.logLeibnizFormBilin B D p U ι ψ hcomm a b = Stacks.AlgebraicGeometry.SheafOfModules.logLeibnizForm B D p U ι ψ a b := rfl
 
 end LeibnizForm
 
@@ -340,7 +340,7 @@ end LeibnizForm
 /-- A linear map out of an ideal satisfies `a · ψ b = b · ψ a`: both sides are `ψ (a b)`. This is
 the hypothesis of `AlgebraicGeometry.SheafOfModules.logLeibnizForm_smul_right` for
 `ι = Submodule.subtype I`, so for an ideal the Leibniz form is bilinear with no hypothesis. -/
-theorem smul_apply_comm_of_ideal {I : Ideal (X.sheaf.obj.obj U)}
+theorem _root_.Stacks.AlgebraicGeometry.SheafOfModules.smul_apply_comm_of_ideal {I : Ideal (X.sheaf.obj.obj U)}
     (ψ : ↥I →ₗ[X.sheaf.obj.obj U] (B.exteriorPower p).val.obj U) (a b : ↥I) :
     Submodule.subtype I a • ψ b = Submodule.subtype I b • ψ a := by
   have h : ((Submodule.subtype I a) • b : ↥I) = ((Submodule.subtype I b) • a : ↥I) :=
@@ -349,44 +349,44 @@ theorem smul_apply_comm_of_ideal {I : Ideal (X.sheaf.obj.obj U)}
 
 /-- **The Leibniz form of a linear map out of an ideal commutes with scaling its second
 argument**, with no hypothesis. -/
-theorem logLeibnizForm_smul_right_of_ideal {I : Ideal (X.sheaf.obj.obj U)}
+theorem _root_.Stacks.AlgebraicGeometry.SheafOfModules.logLeibnizForm_smul_right_of_ideal {I : Ideal (X.sheaf.obj.obj U)}
     (ψ : ↥I →ₗ[X.sheaf.obj.obj U] (B.exteriorPower p).val.obj U) (r : X.sheaf.obj.obj U)
     (a b : ↥I) :
-    logLeibnizForm B D p U (Submodule.subtype I) ψ a (r • b) =
-      r • logLeibnizForm B D p U (Submodule.subtype I) ψ a b :=
-  logLeibnizForm_smul_right B D p U (Submodule.subtype I) ψ
-    (smul_apply_comm_of_ideal B p U ψ) r a b
+    Stacks.AlgebraicGeometry.SheafOfModules.logLeibnizForm B D p U (Submodule.subtype I) ψ a (r • b) =
+      r • Stacks.AlgebraicGeometry.SheafOfModules.logLeibnizForm B D p U (Submodule.subtype I) ψ a b :=
+  Stacks.AlgebraicGeometry.SheafOfModules.logLeibnizForm_smul_right B D p U (Submodule.subtype I) ψ
+    (Stacks.AlgebraicGeometry.SheafOfModules.smul_apply_comm_of_ideal B p U ψ) r a b
 
 /-- **The Leibniz form of a linear map out of an ideal is bilinear**, with no hypothesis. -/
-def logLeibnizFormBilinOfIdeal {I : Ideal (X.sheaf.obj.obj U)}
+def _root_.Stacks.AlgebraicGeometry.SheafOfModules.logLeibnizFormBilinOfIdeal {I : Ideal (X.sheaf.obj.obj U)}
     (ψ : ↥I →ₗ[X.sheaf.obj.obj U] (B.exteriorPower p).val.obj U) :
     ↥I →ₗ[X.sheaf.obj.obj U] ↥I →ₗ[X.sheaf.obj.obj U] (B.exteriorPower (p + 1)).val.obj U :=
-  logLeibnizFormBilin B D p U (Submodule.subtype I) ψ (smul_apply_comm_of_ideal B p U ψ)
+  Stacks.AlgebraicGeometry.SheafOfModules.logLeibnizFormBilin B D p U (Submodule.subtype I) ψ (Stacks.AlgebraicGeometry.SheafOfModules.smul_apply_comm_of_ideal B p U ψ)
 
 /-! ### Restriction of the Leibniz form -/
 
 /-- **The restriction of the Leibniz form, computed.** Every ingredient is natural, so the
 restriction of `ι a · d(ψ b) − d(ι b) ∧ ψ a` is the same expression in the restrictions of
 `ι a`, `ι b` and of the two values of `ψ`. -/
-theorem map_logLeibnizForm {U V : (Opens X.carrier)ᵒᵖ} (i : U ⟶ V) (p : ℕ) {N : Type u}
+theorem _root_.Stacks.AlgebraicGeometry.SheafOfModules.map_logLeibnizForm {U V : (Opens X.carrier)ᵒᵖ} (i : U ⟶ V) (p : ℕ) {N : Type u}
     [AddCommGroup N] [Module (X.sheaf.obj.obj U) N]
     (ι : N →ₗ[X.sheaf.obj.obj U] X.sheaf.obj.obj U)
     (ψ : N →ₗ[X.sheaf.obj.obj U] (B.exteriorPower p).val.obj U) (a b : N) :
-    (B.exteriorPower (p + 1)).val.map i (logLeibnizForm B D p U ι ψ a b) =
-      X.sheaf.obj.map i (ι a) • dForm B D p V ((B.exteriorPower p).val.map i (ψ b)) -
-        reindexForm B (Nat.add_comm 1 p) V
-          (formProduct B 1 p V (exactOne B V (X.sheaf.obj.map i (ι b)))
+    (B.exteriorPower (p + 1)).val.map i (Stacks.AlgebraicGeometry.SheafOfModules.logLeibnizForm B D p U ι ψ a b) =
+      X.sheaf.obj.map i (ι a) • Stacks.AlgebraicGeometry.SheafOfModules.dForm B D p V ((B.exteriorPower p).val.map i (ψ b)) -
+        Stacks.AlgebraicGeometry.SheafOfModules.reindexForm B (Nat.add_comm 1 p) V
+          (Stacks.AlgebraicGeometry.SheafOfModules.formProduct B 1 p V (Stacks.AlgebraicGeometry.SheafOfModules.exactOne B V (X.sheaf.obj.map i (ι b)))
             ((B.exteriorPower p).val.map i (ψ a))) := by
-  refine Eq.trans (map_sub _ _ _) (congrArg₂ (· - ·) ?_ (exactWedge_map B i p _ (ψ a)))
+  refine Eq.trans (map_sub _ _ _) (congrArg₂ (· - ·) ?_ (Stacks.AlgebraicGeometry.SheafOfModules.exactWedge_map B i p _ (ψ a)))
   exact ((B.exteriorPower (p + 1)).val.map_smul i (ι a) _).trans
-    (congrArg (fun z => X.sheaf.obj.map i (ι a) • z) (dForm_map B D i p (ψ b)))
+    (congrArg (fun z => X.sheaf.obj.map i (ι a) • z) (Stacks.AlgebraicGeometry.SheafOfModules.dForm_map B D i p (ψ b)))
 
 /-- **The Leibniz form commutes with restriction.** The restricted data is taken as variables
 together with the equations naming it, so that a caller can supply its own spelling of the
 restriction of `N` and of the two linear maps: `a'`, `b'` restrict `a`, `b` compatibly with `ι`,
 and `ψ'` agrees with `ψ` after restriction. This is what makes the Leibniz form a *natural*
 family, and so a candidate for a section of a sheaf-hom. -/
-theorem logLeibnizForm_map {U V : (Opens X.carrier)ᵒᵖ} (i : U ⟶ V) (p : ℕ)
+theorem _root_.Stacks.AlgebraicGeometry.SheafOfModules.logLeibnizForm_map {U V : (Opens X.carrier)ᵒᵖ} (i : U ⟶ V) (p : ℕ)
     {N : Type u} [AddCommGroup N] [Module (X.sheaf.obj.obj U) N]
     {N' : Type u} [AddCommGroup N'] [Module (X.sheaf.obj.obj V) N']
     (ι : N →ₗ[X.sheaf.obj.obj U] X.sheaf.obj.obj U)
@@ -397,20 +397,20 @@ theorem logLeibnizForm_map {U V : (Opens X.carrier)ᵒᵖ} (i : U ⟶ V) (p : �
     (ha : ι' a' = X.sheaf.obj.map i (ι a)) (hb : ι' b' = X.sheaf.obj.map i (ι b))
     (hψa : ψ' a' = (B.exteriorPower p).val.map i (ψ a))
     (hψb : ψ' b' = (B.exteriorPower p).val.map i (ψ b)) :
-    (B.exteriorPower (p + 1)).val.map i (logLeibnizForm B D p U ι ψ a b) =
-      logLeibnizForm B D p V ι' ψ' a' b' := by
-  refine (map_logLeibnizForm B D i p ι ψ a b).trans ?_
+    (B.exteriorPower (p + 1)).val.map i (Stacks.AlgebraicGeometry.SheafOfModules.logLeibnizForm B D p U ι ψ a b) =
+      Stacks.AlgebraicGeometry.SheafOfModules.logLeibnizForm B D p V ι' ψ' a' b' := by
+  refine (Stacks.AlgebraicGeometry.SheafOfModules.map_logLeibnizForm B D i p ι ψ a b).trans ?_
   have h₁ : X.sheaf.obj.map i (ι a) •
-        dForm B D p V ((B.exteriorPower p).val.map i (ψ b)) =
-      ι' a' • dForm B D p V (ψ' b') :=
-    congrArg₂ (· • ·) ha.symm (congrArg (dForm B D p V) hψb.symm)
-  have h₂ : reindexForm B (Nat.add_comm 1 p) V
-        (formProduct B 1 p V (exactOne B V (X.sheaf.obj.map i (ι b)))
+        Stacks.AlgebraicGeometry.SheafOfModules.dForm B D p V ((B.exteriorPower p).val.map i (ψ b)) =
+      ι' a' • Stacks.AlgebraicGeometry.SheafOfModules.dForm B D p V (ψ' b') :=
+    congrArg₂ (· • ·) ha.symm (congrArg (Stacks.AlgebraicGeometry.SheafOfModules.dForm B D p V) hψb.symm)
+  have h₂ : Stacks.AlgebraicGeometry.SheafOfModules.reindexForm B (Nat.add_comm 1 p) V
+        (Stacks.AlgebraicGeometry.SheafOfModules.formProduct B 1 p V (Stacks.AlgebraicGeometry.SheafOfModules.exactOne B V (X.sheaf.obj.map i (ι b)))
           ((B.exteriorPower p).val.map i (ψ a))) =
-      reindexForm B (Nat.add_comm 1 p) V
-        (formProduct B 1 p V (exactOne B V (ι' b')) (ψ' a')) :=
-    congrArg₂ (fun c z => reindexForm B (Nat.add_comm 1 p) V
-      (formProduct B 1 p V (exactOne B V c) z)) hb.symm hψa.symm
+      Stacks.AlgebraicGeometry.SheafOfModules.reindexForm B (Nat.add_comm 1 p) V
+        (Stacks.AlgebraicGeometry.SheafOfModules.formProduct B 1 p V (Stacks.AlgebraicGeometry.SheafOfModules.exactOne B V (ι' b')) (ψ' a')) :=
+    congrArg₂ (fun c z => Stacks.AlgebraicGeometry.SheafOfModules.reindexForm B (Nat.add_comm 1 p) V
+      (Stacks.AlgebraicGeometry.SheafOfModules.formProduct B 1 p V (Stacks.AlgebraicGeometry.SheafOfModules.exactOne B V c) z)) hb.symm hψa.symm
   exact congrArg₂ (· - ·) h₁ h₂
 
 end AlgebraicGeometry.SheafOfModules

@@ -107,13 +107,15 @@ with no smallness side condition.
 * [Stacks Project, Tag 0A0T](https://stacks.math.columbia.edu/tag/0A0T)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Cardinal Filter Opposite Stacks.SeparationLocal
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.Cardinal Filter Opposite Stacks.SeparationLocal
 
 universe w v u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-! ### The limit of a diagram of schemes with closed immersions to a terminal stage -/
 
@@ -124,19 +126,19 @@ the terminal stage.
 The vertex is the closed subscheme of the terminal stage cut out by the supremum of the kernels
 of those closed immersions. -/
 noncomputable def closedDiagramLimit
-    {J : Type v} [Category.{w} J] (D : J ⥤ Scheme.{u})
+    {J : Type v} [Category.{w} J] (D : J ⥤ AlgebraicGeometry.Scheme.{u})
     (j₀ : J) (hj₀ : IsTerminal j₀)
-    (hclosed : ∀ j, IsClosedImmersion (D.map (hj₀.from j)))
-    (κ : Cardinal.{u}) (hsize : (D.obj j₀).size < κ) :
-    {c : Cone D // Nonempty (IsLimit c) ∧ c.pt.size < κ} := by
+    (hclosed : ∀ j, AlgebraicGeometry.IsClosedImmersion (D.map (hj₀.from j)))
+    (κ : Cardinal.{u}) (hsize : (AlgebraicGeometry.Scheme.size (D.obj j₀)) < κ) :
+    {c : Cone D // Nonempty (IsLimit c) ∧ (AlgebraicGeometry.Scheme.size c.pt) < κ} := by
   let p (j : J) := D.map (hj₀.from j)
   let K := ⨆ j, (p j).ker
-  have hp (j : J) : IsClosedImmersion (p j) := hclosed j
+  have hp (j : J) : AlgebraicGeometry.IsClosedImmersion (p j) := hclosed j
   let leg (j : J) : K.subscheme ⟶ D.obj j :=
-    IsClosedImmersion.lift (p j) K.subschemeι (by
-      rw [Scheme.IdealSheafData.ker_subschemeι]
+    AlgebraicGeometry.IsClosedImmersion.lift (p j) K.subschemeι (by
+      rw [AlgebraicGeometry.Scheme.IdealSheafData.ker_subschemeι]
       exact le_iSup (fun j => (p j).ker) j)
-  have hleg (j : J) : leg j ≫ p j = K.subschemeι := IsClosedImmersion.lift_fac _ _ _
+  have hleg (j : J) : leg j ≫ p j = K.subschemeι := AlgebraicGeometry.IsClosedImmersion.lift_fac _ _ _
   have hpcomp {i j : J} (g : i ⟶ j) : D.map g ≫ p j = p i := by
     rw [← D.map_comp]
     exact congrArg D.map (hj₀.hom_ext _ _)
@@ -158,22 +160,22 @@ noncomputable def closedDiagramLimit
                 ((Category.assoc (leg i) (D.map g) (p j)).trans
                   (congrArg (fun q => leg i ≫ q) (hpcomp g))).symm } }
   refine ⟨c, ⟨{
-    lift := fun s => IsClosedImmersion.lift K.subschemeι (s.π.app j₀) ?_
+    lift := fun s => AlgebraicGeometry.IsClosedImmersion.lift K.subschemeι (s.π.app j₀) ?_
     fac := ?_
     uniq := ?_ }⟩, ?_⟩
-  · rw [Scheme.IdealSheafData.ker_subschemeι]
+  · rw [AlgebraicGeometry.Scheme.IdealSheafData.ker_subschemeι]
     apply iSup_le
     intro j
     rw [← s.w (hj₀.from j)]
-    exact Scheme.Hom.le_ker_comp _ _
+    exact AlgebraicGeometry.Scheme.Hom.le_ker_comp _ _
   · intro s j
     apply (cancel_mono (p j)).1
-    change (IsClosedImmersion.lift _ _ _ ≫ leg j) ≫ p j = _
-    rw [Category.assoc, hleg, IsClosedImmersion.lift_fac]
+    change (AlgebraicGeometry.IsClosedImmersion.lift _ _ _ ≫ leg j) ≫ p j = _
+    rw [Category.assoc, hleg, AlgebraicGeometry.IsClosedImmersion.lift_fac]
     exact (s.w (hj₀.from j)).symm
   · intro s m hm
     apply (cancel_mono K.subschemeι).1
-    rw [IsClosedImmersion.lift_fac]
+    rw [AlgebraicGeometry.IsClosedImmersion.lift_fac]
     have h := hm j₀
     change m ≫ leg j₀ = s.π.app j₀ at h
     rwa [show leg j₀ = K.subschemeι by simpa [hpzero] using hleg j₀] at h
@@ -188,10 +190,10 @@ carries the given limiting cone to a limiting cone. -/
 noncomputable def isLimit_inclusion_mapCone_of_closed (B : BigFppfSite.{u})
     {J : Type v} [Category.{w} J] (D : J ⥤ B.Schemes)
     (j₀ : J) (hj₀ : IsTerminal j₀)
-    (hclosed : ∀ j, IsClosedImmersion (B.inclusion.map (D.map (hj₀.from j))))
+    (hclosed : ∀ j, AlgebraicGeometry.IsClosedImmersion (B.inclusion.map (D.map (hj₀.from j))))
     (c : Cone D) (hc : IsLimit c) : IsLimit (B.inclusion.mapCone c) := by
   let L := closedDiagramLimit (D ⋙ B.inclusion) j₀ hj₀ hclosed B.cutoff (D.obj j₀).property
-  have hsize : L.val.pt.size < B.cutoff := L.property.2
+  have hsize : (AlgebraicGeometry.Scheme.size L.val.pt) < B.cutoff := L.property.2
   let cSmall : Cone D :=
     { pt := ⟨L.val.pt, hsize⟩
       π :=
@@ -211,8 +213,8 @@ namespace Space
 
 section ZeroAZeroT
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
-  (hZ : B.Contains (⊤_ Scheme.{u}))
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
+  (hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u}))
 
 /-- **The reduction of Stacks 0A0T to Stacks 07SR.**
 
@@ -237,13 +239,13 @@ theorem eventually_isClosedImmersion_app_of_isRepresentable_stage
     (hClosed : ∀ {a b : Iᵒᵖ} (φ : a ⟶ b), IsClosedImmersion B S hS (D.map φ))
     (hFT : ∀ i, IsLocallyOfFiniteType B S hS (t.app (op i)))
     (hf : IsClosedImmersion B S hS f)
-    (U : BigFppfOver B S hS) (hU : IsAffine ((BigFppfOver.toScheme B S hS).obj U))
+    (U : BigFppfOver B S hS) (hU : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj U))
     (p : yoneda.obj U ⟶ Y)
     (hpSurj : (MorphismProperty.inverseImage
-      (@Surjective.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.Surjective.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf p)
     (hpEtale : IsEtale B S hS p)
-    (hstage : ∃ i : I, (pullback (t.app (op i)) p).IsRepresentable) :
+    (hstage : ∃ i : I, (Limits.pullback (t.app (op i)) p).IsRepresentable) :
     ∀ᶠ i in atTop, IsClosedImmersion B S hS (t.app (op i)) := by
   classical
   let T := BigFppfOver.toScheme B S hS
@@ -260,20 +262,20 @@ theorem eventually_isClosedImmersion_app_of_isRepresentable_stage
   have _ : Qc.IsStableUnderBaseChange := MorphismProperty.relative_isStableUnderBaseChange P
   -- The chart is étale as a morphism of presheaves.
   have hpEtaleChart : (MorphismProperty.inverseImage
-      (@Etale.{u} : MorphismProperty Scheme.{u}) T).presheaf p := by
+      (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}) T).presheaf p := by
     have hid : (MorphismProperty.inverseImage
-        (@Etale.{u} : MorphismProperty Scheme.{u}) T).presheaf (𝟙 (yoneda.obj U)) := by
+        (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}) T).presheaf (𝟙 (yoneda.obj U)) := by
       refine ⟨Functor.relativelyRepresentable.of_isIso yoneda _, ?_⟩
       intro A A' g fst snd hpb
       have _ : IsIso (yoneda.map snd) := hpb.isIso_snd_of_isIso
       have _ : IsIso snd := Yoneda.fullyFaithful.isIso_of_isIso_map snd
-      exact (inferInstance : Etale (T.map snd))
+      exact (inferInstance : AlgebraicGeometry.Etale (T.map snd))
     simpa using hpEtale U (𝟙 _) hid
   -- The affine chart, as an algebraic space.
   have hUalg : IsAlgebraicSpace B S hS (yoneda.obj U) := isAlgebraicSpace_yoneda B S hS U
-  have hUaff : IsAffine (T.obj U) := hU
-  have hUcompact : CompactSpace (T.obj U) := Scheme.compactSpace_of_isAffine _
-  have hUqsep : QuasiSeparatedSpace (T.obj U) := quasiSeparatedSpace_of_isAffine _
+  have hUaff : AlgebraicGeometry.IsAffine (T.obj U) := hU
+  have hUcompact : CompactSpace (T.obj U) := AlgebraicGeometry.Scheme.compactSpace_of_isAffine _
+  have hUqsep : QuasiSeparatedSpace (T.obj U) := AlgebraicGeometry.quasiSeparatedSpace_of_isAffine _
   have hUqs : IsAbsolutelyQuasiSeparated B S hS hZ (yoneda.obj U) :=
     isAbsolutelyQuasiSeparated_of_isAbsolutelySeparated B S hS hZ _
       (isAbsolutelySeparated_of_isSeparated_to_affine B S hS hZ U hU (𝟙 (yoneda.obj U))
@@ -344,13 +346,13 @@ theorem eventually_isClosedImmersion_app_of_isRepresentable_stage
   have hETailRep : ∀ j : Tailᵒᵖ, (ETail.obj j).IsRepresentable := by
     intro j
     have _ : (Esys.obj (op i₁)).IsRepresentable := hi₁rep
-    exact Functor.isRepresentable_of_relativelyRepresentable_of_target_isRepresentable
+    exact CategoryTheory.Functor.isRepresentable_of_relativelyRepresentable_of_target_isRepresentable
       (Esys.map (homOfLE j.unop.property).op) (hEclosed _).1
   have _ : eConeTail.pt.IsRepresentable :=
-    Functor.isRepresentable_of_relativelyRepresentable_of_target_isRepresentable
+    CategoryTheory.Functor.isRepresentable_of_relativelyRepresentable_of_target_isRepresentable
       (sndLim) hclosedSnd.1
-  let VTail := representedDiagram (C := BigFppfOver B S hS) (J := Tailᵒᵖ) ETail hETailRep
-  let repE := representedDiagramIso (C := BigFppfOver B S hS) (J := Tailᵒᵖ) ETail hETailRep
+  let VTail := CategoryTheory.representedDiagram (C := BigFppfOver B S hS) (J := Tailᵒᵖ) ETail hETailRep
+  let repE := CategoryTheory.representedDiagramIso (C := BigFppfOver B S hS) (J := Tailᵒᵖ) ETail hETailRep
   have hrep : ∀ {j k : Tailᵒᵖ} (g : j ⟶ k), yoneda.map (VTail.map g) ≫ (repE.app k).hom =
       (repE.app j).hom ≫ ETail.map g := fun {_ _} g => repE.hom.naturality g
   have hrepInv : ∀ {j k : Tailᵒᵖ} (g : j ⟶ k), ETail.map g ≫ (repE.app k).inv =
@@ -415,17 +417,17 @@ theorem eventually_isClosedImmersion_app_of_isRepresentable_stage
     rw [← T.map_comp]
     exact congrArg T.map (hkey j)
   -- Finite type, closedness, compactness and quasi-separatedness on the scheme side.
-  have hmapTailLft : ∀ j : Tailᵒᵖ, LocallyOfFiniteType (mapTail.app j) := by
+  have hmapTailLft : ∀ j : Tailᵒᵖ, AlgebraicGeometry.LocallyOfFiniteType (mapTail.app j) := by
     intro j
     have hfstEtale : (MorphismProperty.inverseImage
-        (@Etale.{u} : MorphismProperty Scheme.{u}) T).presheaf
+        (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}) T).presheaf
           (fstE (inclOp.obj j)) :=
       (MorphismProperty.relative_isStableUnderBaseChange
         (MorphismProperty.inverseImage
-          (@Etale.{u} : MorphismProperty Scheme.{u}) T)).of_isPullback
+          (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}) T)).of_isPullback
         (IsPullback.of_hasPullback (t.app (inclOp.obj j)) p).flip hpEtaleChart
     have ha : (MorphismProperty.inverseImage
-        (@Etale.{u} : MorphismProperty Scheme.{u}) T).presheaf
+        (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}) T).presheaf
           ((repE.app j).hom ≫ fstE (inclOp.obj j)) :=
       MorphismProperty.RespectsIso.precomp _ (repE.app j).hom _ hfstEtale
     have hsquare : yoneda.map (stageToU j) ≫ p =
@@ -466,7 +468,7 @@ theorem eventually_isClosedImmersion_app_of_isRepresentable_stage
         hqsIso hsnd
     have hsch : _root_.AlgebraicGeometry.QuasiSeparated (T.map (stageToU j)) :=
       (isQuasiSeparated_yoneda_map_iff B S hS (stageToU j)).mp hqs
-    exact quasiSeparatedSpace_of_quasiSeparated (T.map (stageToU j))
+    exact AlgebraicGeometry.quasiSeparatedSpace_of_quasiSeparated (T.map (stageToU j))
   have hLimitClosed : _root_.AlgebraicGeometry.IsClosedImmersion mapLimit := by
     have hrel : Qc (yoneda.map limitToU) := by
       rw [hlimitToU]
@@ -489,7 +491,7 @@ theorem eventually_isClosedImmersion_app_of_isRepresentable_stage
   have _ : ∀ {j k : Tailᵒᵖ} (g : j ⟶ k),
       _root_.AlgebraicGeometry.IsClosedImmersion (schemeTail.map g) :=
     fun {_ _} g => hTailClosed g
-  have _ : ∀ j : Tailᵒᵖ, LocallyOfFiniteType (mapTail.app j) := hmapTailLft
+  have _ : ∀ j : Tailᵒᵖ, AlgebraicGeometry.LocallyOfFiniteType (mapTail.app j) := hmapTailLft
   have _ : _root_.AlgebraicGeometry.IsClosedImmersion mapLimit := hLimitClosed
   obtain ⟨jt, hjt⟩ := AlgebraicGeometry.eventually_isClosedImmersion_app_of_isLimit
     schemeTail mapTail coneTail hconeTailLimit mapLimit hconeTailComm
@@ -583,10 +585,10 @@ theorem eventually_isClosedImmersion_app_of_h07SR
   let E : DescentSituation B S hS hZ I :=
     D₀.baseChangeOver B S hS hZ hY hYqs t f hcomm' U hU p
   have _ : HasPullbacks B.Schemes := schemeCutoff_hasPullbacks B
-  have _ := MorphismProperty.inverseImage_isStableUnderBaseChange
+  have _ := CategoryTheory.MorphismProperty.inverseImage_isStableUnderBaseChange
     (BigFppfOver.toScheme B S hS) @_root_.AlgebraicGeometry.IsClosedImmersion.{u}
   have hlimRep : E.limitCone.pt.IsRepresentable :=
-    Functor.isRepresentable_of_relativelyRepresentable_of_target_isRepresentable
+    CategoryTheory.Functor.isRepresentable_of_relativelyRepresentable_of_target_isRepresentable
       (pullback.snd f p) ((MorphismProperty.relative_isStableUnderBaseChange _).of_isPullback
         (IsPullback.of_hasPullback f p) hf).1
   have hHom : ∀ a b : Iᵒᵖ, #(a ⟶ b) < B.cutoff.ord.cof := fun a b =>
@@ -646,3 +648,4 @@ end Space
 end AlgebraicGeometry
 
 end
+end Stacks

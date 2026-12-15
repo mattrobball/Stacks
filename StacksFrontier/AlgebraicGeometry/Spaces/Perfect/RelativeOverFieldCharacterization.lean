@@ -67,6 +67,7 @@ presentation over `k` is locally Noetherian by Stacks 0464 and 04ZK. The stateme
 * [Stacks Project, Tag 04ZK](https://stacks.math.columbia.edu/tag/04ZK)
 -/
 
+namespace Stacks
 attribute [local instance 10000] AlgebraicGeometry.Space.modules_abelian
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasBinaryProducts
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
@@ -79,20 +80,21 @@ attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsL
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u d e
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-! ### Bounded pseudo-coherent objects on a locally Noetherian algebraic space -/
 
 section Coherent
 
 variable (F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u) (hF : IsAlgebraicSpace B S hS F)
-  (hN : HasEtaleLocalProperty B S hS F (fun V : Scheme.{u} ↦ IsLocallyNoetherian V))
+  (hN : HasEtaleLocalProperty B S hS F (fun V : AlgebraicGeometry.Scheme.{u} ↦ AlgebraicGeometry.IsLocallyNoetherian V))
 
 include hN
 
@@ -154,7 +156,7 @@ theorem isBounded_and_isPseudoCoherent_iff_derivedCategoryBBounded
     (E : DerivedCategory (Modules.{u, u} B S hS F hF)) :
     (DerivedCategoryB.IsBounded E ∧ (smallEtaleRingedSite B S hS F hF).IsPseudoCoherent E) ↔
       DerivedCategoryB.derivedCategoryBBounded
-        (fun M : Modules.{u, u} B S hS F hF => M.IsCoherentOnSite) E := by
+        (fun M : Modules.{u, u} B S hS F hF => (SheafOfModules.IsCoherentOnSite M)) E := by
   constructor
   · rintro ⟨hb, K, hK, ⟨e⟩⟩
     exact ⟨hb, fun i => Stacks.SheafOfModules.isCoherentOnSite_of_iso (homologyIsoOfIso e i)
@@ -173,7 +175,7 @@ end Coherent
 /-! ### Algebraic spaces over a field -/
 
 variable {X : AlgebraicSpaces B S hS} (k : Type u) [Field k]
-  (hk : B.Contains (Spec (.of k))) (b : Spec (.of k) ⟶ S) (f : X ⟶ fieldSpace B hS hk b)
+  (hk : B.Contains (AlgebraicGeometry.Spec (.of k))) (b : AlgebraicGeometry.Spec (.of k) ⟶ S) (f : X ⟶ fieldSpace B hS hk b)
 
 /-- **An algebraic space of finite presentation over a field is quasi-compact.** -/
 @[stacks 0DKP "in particular, an algebraic space of finite presentation over a field is \
@@ -181,18 +183,18 @@ quasi-compact"]
 theorem isQuasiCompactSpace_of_isFinitePresentation_fieldSpace
     (hfp : IsFinitePresentation B S hS f.hom) : IsQuasiCompactSpace B S hS X.obj :=
   isQuasiCompactSpace_of_isQuasiCompact_of_isAffineSpace B S hS f.hom
-    (isAffineSpace_yoneda B S hS _ (by change IsAffine (Spec (.of k)); infer_instance)) hfp.2.1
+    (isAffineSpace_yoneda B S hS _ (by change AlgebraicGeometry.IsAffine (AlgebraicGeometry.Spec (.of k)); infer_instance)) hfp.2.1
 
 /-- **An algebraic space locally of finite presentation over a field is locally Noetherian**, by
 Stacks 0464 and 04ZK, the spectrum of a field being Noetherian. -/
 theorem hasEtaleLocalProperty_isLocallyNoetherian_of_fieldSpace
     (hlfp : IsLocallyOfFinitePresentation B S hS f.hom) :
-    HasEtaleLocalProperty B S hS X.obj (fun V : Scheme.{u} ↦ IsLocallyNoetherian V) :=
+    HasEtaleLocalProperty B S hS X.obj (fun V : AlgebraicGeometry.Scheme.{u} ↦ AlgebraicGeometry.IsLocallyNoetherian V) :=
   isLocallyNoetherian_of_isLocallyOfFiniteType B S hS X.property (fieldSpace B hS hk
       b).property f.hom
     (isLocallyOfFiniteType_of_isLocallyOfFinitePresentation B S hS hlfp)
     (hasEtaleLocalProperty_of_representable B S hS _ _ _ (Iso.refl _)
-      (by change IsLocallyNoetherian (Spec (.of k)); infer_instance))
+      (by change AlgebraicGeometry.IsLocallyNoetherian (AlgebraicGeometry.Spec (.of k)); infer_instance))
 
 attribute [local instance] Stacks.hasSheafCompose_forget₂_commRingCat
   RingedSite.sliceHasSheafify RingedSite.sliceWEqualsLocallyBijective
@@ -301,7 +303,7 @@ theorem isPerfectRelativeTo_iff_derivedCategoryBBounded
     (E : DerivedCategory (Modules.{u, u} B S hS X.obj X.property)) :
     IsPerfectRelativeTo B S hS f (isFlat_toFieldSpace B S hS k hk b f) hfp.1 T E ↔
       DerivedCategoryB.derivedCategoryBBounded
-        (fun M : Modules.{u, u} B S hS X.obj X.property => M.IsCoherentOnSite) E :=
+        (fun M : Modules.{u, u} B S hS X.obj X.property => (SheafOfModules.IsCoherentOnSite M)) E :=
   (isPerfectRelativeTo_iff_isBounded_and_isPseudoCoherent B S hS k hk b f hfp T E).trans
     (isBounded_and_isPseudoCoherent_iff_derivedCategoryBBounded B S hS X.obj X.property
       (hasEtaleLocalProperty_isLocallyNoetherian_of_fieldSpace B S hS k hk b f hfp.1) E)
@@ -319,7 +321,7 @@ theorem isPerfectRelativeTo_canonical_iff_derivedCategoryBBounded
         (fun U => Stacks.SheafOfModules.canonicalDerivedTensorProduct
           ((inverseImageRingedSite B S hS f).over U)) E ↔
       DerivedCategoryB.derivedCategoryBBounded
-        (fun M : Modules.{u, u} B S hS X.obj X.property => M.IsCoherentOnSite) E :=
+        (fun M : Modules.{u, u} B S hS X.obj X.property => (SheafOfModules.IsCoherentOnSite M)) E :=
   isPerfectRelativeTo_iff_derivedCategoryBBounded B S hS k hk b f hfp _ E
 
 /-- **A bounded pseudo-coherent object is `k`-perfect**, on an algebraic space which is only
@@ -358,10 +360,11 @@ theorem isRelativelyPerfect_iff_derivedCategoryBBounded
     (E : DerivedCategory (Modules.{u, u} B S hS X.obj X.property)) :
     IsRelativelyPerfect B S hS f (isFlat_toFieldSpace B S hS k hk b f) hfp.1 E ↔
       DerivedCategoryB.derivedCategoryBBounded
-        (fun M : Modules.{u, u} B S hS X.obj X.property => M.IsCoherentOnSite) E :=
+        (fun M : Modules.{u, u} B S hS X.obj X.property => (SheafOfModules.IsCoherentOnSite M)) E :=
   (isRelativelyPerfect_iff_isPerfectRelativeTo B S hS f _ _ _ E).trans
     (isPerfectRelativeTo_canonical_iff_derivedCategoryBBounded B S hS k hk b f hfp E)
 
 end AlgebraicGeometry.Space
 
 end
+end Stacks

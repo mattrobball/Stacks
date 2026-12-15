@@ -67,7 +67,8 @@ formed for a `V` of any size. The special-fibre object is the pair with underlyi
 
 @[expose] public section
 
-open CategoryTheory
+namespace Stacks
+open _root_.CategoryTheory
 
 namespace Deformation.Examples
 
@@ -312,3 +313,4 @@ public abbrev deformationCategory (V : Type t) [AddCommGroup V] [Module k V]
 end FiniteProjectiveModule
 
 end Deformation.Examples
+end Stacks

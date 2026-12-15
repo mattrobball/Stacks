@@ -140,8 +140,8 @@ abelian, which is `AlgebraicGeometry.Scheme.Modules.hasRightDerivedFunctor`.
 -- global instances (see `StacksFrontier.Homology.DerivedCategory.LocallySmall`):
 -- `D(R)` for `R`-modules.
 -- `D(𝒪_X)` for a scheme.
-attribute [local instance] ModuleCat.hasDerivedCategory
-attribute [local instance] AlgebraicGeometry.Scheme.Modules.hasDerivedCategory
+attribute [local instance] Stacks.ModuleCat.hasDerivedCategory
+attribute [local instance] Stacks.AlgebraicGeometry.Scheme.Modules.hasDerivedCategory
 
 @[expose] public noncomputable section
 
@@ -171,7 +171,7 @@ Grothendieck abelian category, so every cochain complex of them has a K-injectiv
 instance homotopySectionsLocallySmall_hasRightDerivedFunctor (U : X.Opens) :
     (homotopySectionsLocallySmall X U).HasRightDerivedFunctor
       (HomotopyCategory.quasiIso X.Modules (ComplexShape.up ℤ)) :=
-  Scheme.Modules.hasRightDerivedFunctor X _
+  AlgebraicGeometry.Scheme.Modules.hasRightDerivedFunctor X _
 
 /-- **`RΓ(U, -)`, the unbounded derived sections over an open `U` of `X`**, as a functor
 `D(𝒪_X) ⥤ D(Γ(X, U))` at the locally small model of both derived categories. Its cohomology

@@ -61,12 +61,14 @@ The commutative algebra combining them is
 
 @[expose] public noncomputable section
 
-open CategoryTheory TopologicalSpace Opposite Polynomial
+namespace Stacks
+open _root_.CategoryTheory _root_.TopologicalSpace Opposite _root_.Polynomial
 open AlgebraicGeometry.SemistableReduction Stacks.Divisors
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- **A rational function integral over the global functions of an integral normal scheme is a
 global function**, when the global functions form a field. An element of the function field
@@ -74,7 +76,7 @@ annihilated by a nonzero polynomial over the field `Γ(Y, 𝒪_Y)` is integral o
 every local ring; the local rings are integrally closed, so it lies in each of them, and an
 element of every local ring is a global section. In particular `Γ(Y, 𝒪_Y)` is algebraically
 closed in the function field. -/
-public theorem exists_germToFunctionField_eq_of_eval₂_eq_zero (Y : Scheme.{u}) [IsIntegral Y]
+public theorem exists_germToFunctionField_eq_of_eval₂_eq_zero (Y : AlgebraicGeometry.Scheme.{u}) [AlgebraicGeometry.IsIntegral Y]
     [IsNormal Y] [Nonempty (⊤ : Y.Opens)] (hY : IsField Γ(Y, ⊤)) (u : Y.functionField)
     (p : Γ(Y, ⊤)[X]) (hp : p ≠ 0) (hpu : p.eval₂ (Y.germToFunctionField ⊤).hom u = 0) :
     ∃ g : Γ(Y, ⊤), Y.germToFunctionField ⊤ g = u := by
@@ -88,13 +90,14 @@ public theorem exists_germToFunctionField_eq_of_eval₂_eq_zero (Y : Scheme.{u})
   refine exists_germToFunctionField_eq_of_forall_mem_range Y ⊤ u fun x => ?_
   let : Algebra Γ(Y, ⊤) (Y.presheaf.stalk x.val) := (Y.presheaf.germ ⊤ x.val trivial).hom.toAlgebra
   have : IsScalarTower Γ(Y, ⊤) (Y.presheaf.stalk x.val) Y.functionField :=
-    functionField_isScalarTower Y ⊤ x
+    AlgebraicGeometry.functionField_isScalarTower Y ⊤ x
   exact (isIntegrallyClosed_iff Y.functionField).mp (id (IsNormal.stalk_normal x.val))
     hint.tower_top
 
 namespace Scheme.IdealSheafData
+open scoped _root_.AlgebraicGeometry.Scheme _root_.AlgebraicGeometry.Scheme.IdealSheafData
 
-variable {X : Scheme.{u}} (D : X.IdealSheafData) (V : X.affineOpens)
+variable {X : AlgebraicGeometry.Scheme.{u}} (D : X.IdealSheafData) (V : X.affineOpens)
 
 /-! ### The thickenings over an affine chart as quotients -/
 
@@ -157,9 +160,9 @@ public theorem coeff_mem_one_of_sum_genMonomial_mem {x y : formalNeighborhoodRin
     (h : (∑ j ∈ Finset.range (d + 1), c j * genMonomial x y d j) ∈
       formalNeighborhoodFiltration D (d + 1))
     (j : ℕ) (hj : j ≤ d) : c j ∈ formalNeighborhoodFiltration D 1 := by
-  have : IsIntegral (projectiveLineProj k) :=
+  have : AlgebraicGeometry.IsIntegral (projectiveLineProj k) :=
     Stacks.AlgebraicGeometry.ProjPolyChart.isIntegral_proj k 1
-  have : IsIntegral D.subscheme := IsIntegral.of_isIso e.hom
+  have : AlgebraicGeometry.IsIntegral D.subscheme := AlgebraicGeometry.IsIntegral.of_isIso e.hom
   have : IsNormal D.subscheme := Stacks.ResolutionOfSurfaces.isNormal_of_iso_projectiveLineProj k e
   have : Nonempty (⊤ : D.subscheme.Opens) := ⟨⟨genericPoint D.subscheme, trivial⟩⟩
   obtain ⟨V, hqV, t, ht, hVt⟩ := Stacks.CartierAffineLocal.exists_affineOpen_nonZeroDivisor D
@@ -195,7 +198,7 @@ public theorem coeff_mem_one_of_sum_genMonomial_mem {x y : formalNeighborhoodRin
     rw [formalNeighborhoodChart_eq_mk_iff] at hab
     have hb := subschemeι_app_eq_of_le V (le_of_eq (pow_one D)) _ b hab
     have hρ : formalNeighborhoodResidue D k e a =
-        S ((inclusion (le_of_eq (pow_one D))).appTop.hom (formalNeighborhoodProjection D 0 a)) := by
+        S ((AlgebraicGeometry.Scheme.IdealSheafData.inclusion (le_of_eq (pow_one D))).appTop.hom (formalNeighborhoodProjection D 0 a)) := by
       rw [formalNeighborhoodResidue_apply, sectionsSubschemeRingEquivOfIso_apply,
         appTop_hom_isoPowOne, sectionsSubschemeRingEquivOfIso_apply]
     simp only [π, f, RingHom.comp_apply, RingEquiv.toRingHom_eq_coe, RingEquiv.coe_toRingHom, hρ,
@@ -259,7 +262,7 @@ kind on a Noetherian scheme, the ring `lim H⁰(Eₙ, 𝒪ₙ)` of compatible fu
 infinitesimal thickenings is a Noetherian complete local ring. -/
 @[stacks 0C2K "the complete Noetherian local clause"]
 public theorem isNoetherianCompleteLocalRing_formalNeighborhoodRing_of_isExceptionalCurveOfFirstKind
-    [IsNoetherian X] (hE : D.IsExceptionalCurveOfFirstKind k e) :
+    [AlgebraicGeometry.IsNoetherian X] (hE : (IdealSheafData.IsExceptionalCurveOfFirstKind D k e)) :
     IsNoetherianCompleteLocalRing (formalNeighborhoodRing D) :=
   isNoetherianCompleteLocalRing_formalNeighborhoodRing D k hE hE.exceptionalMonomialData
 
@@ -267,7 +270,7 @@ public theorem isNoetherianCompleteLocalRing_formalNeighborhoodRing_of_isExcepti
 Noetherian scheme, the ring of compatible functions on the thickenings is a regular local ring. -/
 @[stacks 0C2K "the regularity clause"]
 public theorem isRegularLocalRing_formalNeighborhoodRing_of_isExceptionalCurveOfFirstKind
-    [IsNoetherian X] (hE : D.IsExceptionalCurveOfFirstKind k e) :
+    [AlgebraicGeometry.IsNoetherian X] (hE : (IdealSheafData.IsExceptionalCurveOfFirstKind D k e)) :
     IsRegularLocalRing (formalNeighborhoodRing D) :=
   isRegularLocalRing_formalNeighborhoodRing D k hE hE.exceptionalMonomialData
 
@@ -275,7 +278,7 @@ public theorem isRegularLocalRing_formalNeighborhoodRing_of_isExceptionalCurveOf
 Noetherian scheme, the ring of compatible functions on the thickenings has dimension `2`. -/
 @[stacks 0C2K "the dimension clause"]
 public theorem ringKrullDim_formalNeighborhoodRing_eq_two_of_isExceptionalCurveOfFirstKind
-    [IsNoetherian X] (hE : D.IsExceptionalCurveOfFirstKind k e) :
+    [AlgebraicGeometry.IsNoetherian X] (hE : (IdealSheafData.IsExceptionalCurveOfFirstKind D k e)) :
     ringKrullDim (formalNeighborhoodRing D) = 2 :=
   ringKrullDim_formalNeighborhoodRing_eq_two D k hE hE.exceptionalMonomialData
 
@@ -286,7 +289,7 @@ regularity clause. -/
 @[stacks 0C2K "the kernel clause: the kernel of the projection to E_{n+1} is the (n+1)-st power \
 of the maximal ideal"]
 public theorem IsExceptionalCurveOfFirstKind.ker_formalNeighborhoodProjection_eq_maximalIdeal_pow
-    [IsNoetherian X] (hE : D.IsExceptionalCurveOfFirstKind k e) (n : ℕ) :
+    [AlgebraicGeometry.IsNoetherian X] (hE : (IdealSheafData.IsExceptionalCurveOfFirstKind D k e)) (n : ℕ) :
     letI : IsLocalRing (formalNeighborhoodRing D) :=
       (isRegularLocalRing_formalNeighborhoodRing_of_isExceptionalCurveOfFirstKind hE).toIsLocalRing
     RingHom.ker (formalNeighborhoodProjection D n) =
@@ -297,3 +300,4 @@ public theorem IsExceptionalCurveOfFirstKind.ker_formalNeighborhoodProjection_eq
 end Scheme.IdealSheafData
 
 end AlgebraicGeometry
+end Stacks

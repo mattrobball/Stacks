@@ -37,19 +37,21 @@ Noetherian.
 
 @[expose] public noncomputable section
 
-open CategoryTheory MonoidalCategory
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.MonoidalCategory
 
 universe u w
 
 namespace AlgebraicGeometry.Stack.AlgebraicStacks
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] coherentAmbientMonoidal coherentAmbientBraided coherentAmbientSymmetric
   fppfModulesMonoidal fppfModulesBraided fppfModulesSymmetric
   coherentQuasicoherentInclusionBraided
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
   (𝒳 : AlgebraicStacks.{u, w} B S hS) (x : 𝒳.val.val.obj) {R : Type u} [CommRing R]
-  (e : (BigFppfOver.toScheme B S hS).obj (𝒳.val.val.p.obj x) ≅ Spec (CommRingCat.of R))
+  (e : (BigFppfOver.toScheme B S hS).obj (𝒳.val.val.p.obj x) ≅ AlgebraicGeometry.Spec (CommRingCat.of R))
 
 /-- **The pullback `f^* : Coh(𝒪_𝒳) ⥤ Mod^{fg}_R` along a point `f : Spec R ⟶ 𝒳`**: the restriction
 of `AlgebraicGeometry.Stack.AlgebraicStacks.pointPullback` to coherent modules, whose sections at
@@ -57,7 +59,7 @@ the point are finitely generated. -/
 def coherentPointPullback : Coh.{u, u, w} B S hS 𝒳 ⥤ FGModuleCat.{u} R :=
   (ModuleCat.isFG R).lift (coherentQuasicoherentInclusion B S hS 𝒳 ⋙ pointPullback B S hS 𝒳 x e)
     fun M =>
-      haveI : ((coherentQuasicoherentInclusion B S hS 𝒳).obj M).obj.IsFinitePresentationOnSite :=
+      haveI : (SheafOfModules.IsFinitePresentationOnSite ((coherentQuasicoherentInclusion B S hS 𝒳).obj M).obj) :=
         M.property.2
       finite_pointPullback_obj B S hS 𝒳 x e _
 
@@ -71,11 +73,11 @@ def coherentPointPullbackCompIso :
 
 /-- `AlgebraicGeometry.Stack.AlgebraicStacks.coherentPointPullback` is a monoidal functor. -/
 instance coherentPointPullbackMonoidal : (coherentPointPullback B S hS 𝒳 x e).Monoidal :=
-  ObjectProperty.liftMonoidal _ _ _
+  CategoryTheory.ObjectProperty.liftMonoidal _ _ _
 
 /-- `AlgebraicGeometry.Stack.AlgebraicStacks.coherentPointPullback` is a braided functor. -/
 instance coherentPointPullbackBraided : (coherentPointPullback B S hS 𝒳 x e).Braided :=
-  { coherentPointPullbackMonoidal B S hS 𝒳 x e, ObjectProperty.liftLaxBraided _ _ _ with }
+  { coherentPointPullbackMonoidal B S hS 𝒳 x e, CategoryTheory.ObjectProperty.liftLaxBraided _ _ _ with }
 
 /-- `AlgebraicGeometry.Stack.AlgebraicStacks.coherentPointPullback` is additive. -/
 instance coherentPointPullbackAdditive : (coherentPointPullback B S hS 𝒳 x e).Additive where
@@ -84,3 +86,4 @@ instance coherentPointPullbackAdditive : (coherentPointPullback B S hS 𝒳 x e)
       (g := (coherentQuasicoherentInclusion B S hS 𝒳).map g))
 
 end AlgebraicGeometry.Stack.AlgebraicStacks
+end Stacks

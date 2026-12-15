@@ -67,14 +67,14 @@ universe a w v u
 
 namespace Stacks.CechSite
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory CategoryTheory.Limits Opposite
 
 variable {C : Type u} [Category.{v} C]
 
 /-- The additive subgroup of families of sections satisfying the matching condition. -/
 public def matchingFamiliesAddSubgroup {X : C} (E : PreZeroHypercover.{w} X)
     (F : Cᵒᵖ ⥤ AddCommGrpCat.{a}) : AddSubgroup (∀ i, F.obj (op (E.X i))) where
-  carrier := {s | PreZeroHypercover.IsMatching (F ⋙ forget AddCommGrpCat.{a}) E s}
+  carrier := {s | CategoryTheory.PreZeroHypercover.IsMatching (F ⋙ forget AddCommGrpCat.{a}) E s}
   zero_mem' := by
     intro i j T p q hpq
     simp
@@ -282,7 +282,7 @@ omit [HasProducts.{w} AddCommGrpCat.{a}] in
 iterated fibre product agree; agreement on those chosen products already implies agreement
 over every cone, because such a cone factors through the product. -/
 public lemma isMatching_iff_product (s : ∀ i, F.obj (op (E.X i))) :
-    PreZeroHypercover.IsMatching (F ⋙ forget AddCommGrpCat.{a}) E s ↔
+    CategoryTheory.PreZeroHypercover.IsMatching (F ⋙ forget AddCommGrpCat.{a}) E s ↔
       ∀ k : Fin 2 → E.I₀,
         F.map (Pi.π (fun j : Fin 2 ↦ Over.mk (E.f (k j))) 1).left.op (s (k 1)) =
           F.map (Pi.π (fun j : Fin 2 ↦ Over.mk (E.f (k j))) 0).left.op (s (k 0)) := by
@@ -307,7 +307,7 @@ public lemma isMatching_iff_product (s : ∀ i, F.obj (op (E.X i))) :
 the family is matching. -/
 public lemma differential_eq_zero_iff (s : ∀ i, F.obj (op (E.X i))) :
     (cechComplex E F).d 0 1 (familyToCochain E F s) = 0 ↔
-      PreZeroHypercover.IsMatching (F ⋙ forget AddCommGrpCat.{a}) E s := by
+      CategoryTheory.PreZeroHypercover.IsMatching (F ⋙ forget AddCommGrpCat.{a}) E s := by
   rw [isMatching_iff_product E F]
   refine ⟨fun h k ↦ ?_, fun h ↦ ?_⟩
   · have hh := congrArg (fun x ↦ Pi.π (cochainFactor E F 1) k x) h
@@ -398,7 +398,7 @@ public def cechRestriction {X : C} (E : PreZeroHypercover.{w} X)
     (F : Cᵒᵖ ⥤ AddCommGrpCat.{a}) :
     F.obj (op X) →+ cechH0 E F where
   toFun s := ⟨fun i => F.map (E.f i).op s, by
-      change PreZeroHypercover.IsMatching (F ⋙ forget AddCommGrpCat.{a}) E _
+      change CategoryTheory.PreZeroHypercover.IsMatching (F ⋙ forget AddCommGrpCat.{a}) E _
       intro i j T p q hpq
       change F.map p.op (F.map (E.f i).op s) = F.map q.op (F.map (E.f j).op s)
       rw [← Functor.map_comp_apply, ← Functor.map_comp_apply, ← op_comp, ← op_comp, hpq]⟩

@@ -38,7 +38,7 @@ coefficient hypotheses are, in the namespace `Stacks.EtaleCohomology`,
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits CategoryTheory.Abelian MonoidalCategory Opposite
-open AlgebraicGeometry AlgebraicGeometry.Scheme AlgebraicGeometry.SmallEtale Stacks.Frobenius
+open AlgebraicGeometry AlgebraicGeometry.Scheme _root_.Stacks.AlgebraicGeometry.SmallEtale Stacks.Frobenius
 
 universe u
 
@@ -64,15 +64,15 @@ attribute [local instance] AlgebraicGeometry.moduleCat_preservesColimits_tensorL
   CategoryTheory.ObjectProperty.IsConservativeFamilyOfPoints.moduleCat_preservesColimits_tensorLeft
   CategoryTheory.ObjectProperty.IsConservativeFamilyOfPoints.moduleCat_preservesColimits_tensorRight
 
-variable (B : BigEtaleSite.{u}) (X : B.Scheme) [ConnectedSpace X.obj] (x : GeometricPoint X.obj)
+variable (B : AlgebraicGeometry.BigEtaleSite.{u}) (X : B.Scheme) [ConnectedSpace X.obj] (x : AlgebraicGeometry.GeometricPoint X.obj)
   {ℓ : ℕ} [Fact ℓ.Prime] {r : ℕ}
-  (ρ₀ : EtaleFundamentalGroup X.obj x →* GL (Fin r) ℤ_[ℓ]) (hρ₀ : Continuous ρ₀)
+  (ρ₀ : AlgebraicGeometry.EtaleFundamentalGroup X.obj x →* GL (Fin r) ℤ_[ℓ]) (hρ₀ : Continuous ρ₀)
   [∀ (n : ℕ) (S T : B.Scheme) (g : T ⟶ S),
     ((AlgebraicGeometry.smallEtaleBaseChange B g).sheafPushforwardContinuous
       (ModuleCat.{u + 1} (ZMod (ℓ ^ (n + 1))))
-      (SmallEtale.topology B S.obj S.property)
-      (SmallEtale.topology B T.obj T.property)).IsRightAdjoint]
-  [IsNoetherian X.obj] (n : ℕ)
+      (topology B S.obj S.property)
+      (topology B T.obj T.property)).IsRightAdjoint]
+  [AlgebraicGeometry.IsNoetherian X.obj] (n : ℕ)
 
 /-- A power `ℓ ^ n` of a prime `ℓ` is nonzero. -/
 local instance neZero_prime_pow_curveLevelPairingExtension (n : ℕ) : NeZero (ℓ ^ n) :=
@@ -103,7 +103,7 @@ def representationLevelOpenExactPairing :
         (continuous_contragredient hρ₀) n) _)
   · rintro ⟨_, ⟨y⟩⟩
     have h := Function.Bijective.comp (LinearEquiv.congrRight (Stacks.SheafDuality.unitEquiv
-      ((Scheme.pointSmallEtale (geometricPointAt X.obj y).hom).ulift.{u + 1}).sheafFiber)).bijective
+      ((CategoryTheory.GrothendieckTopology.Point.ulift.{u + 1} (Scheme.pointSmallEtale (geometricPointAt X.obj y).hom))).sheafFiber)).bijective
         (bijective_levelTensorHom_ulift B X x ρ₀ hρ₀ (n + 1) (geometricPointAt X.obj y))
     convert h using 1
     funext b
@@ -127,7 +127,7 @@ def representationLevelEtaleIso :
         (canonicalFiniteLocallyConstantAbelianSheafEquivalence B X x) ρ₀ hρ₀) n ≅
       (lisseEtaleSheaf B X x (ZMod (ℓ ^ (n + 1)))).obj
         (levelModule.{u + 1, u + 1} ρ₀ hρ₀ (n + 1)) :=
-  (SmallEtale.sheafEquiv B X.obj X.property (ModuleCat.{u + 1} (ZMod (ℓ ^ (n + 1))))).functor.mapIso
+  (sheafEquiv B X.obj X.property (ModuleCat.{u + 1} (ZMod (ℓ ^ (n + 1))))).functor.mapIso
     (eqToIso (lisseSheaf_obj_levelModule B X x ρ₀ hρ₀ (n + 1)).symm)
 
 /-- **The pairing of the levels of `ℱ_{ρ₀}` and `ℱ_{ρ₀^∨}`** `Fₙ ⊗ F'ₙ ⟶ ℤ/N` on `X`: the dot
@@ -172,7 +172,7 @@ theorem representationLevelEtaleExactPairing_evaluation :
   rfl
 
 variable {k : Type u} [Field k] (f : X.obj ⟶ Spec (.of k))
-  (j : CompactificationOf (Over.mk f))
+  (j : AlgebraicGeometry.CompactificationOf (Over.mk f))
   (kbar : Type u) [Field kbar] [Algebra k kbar]
 
 /-- **The coefficient pairing of Poincaré duality on `X ⊂ X̄` for `ℱ_{ρ₀}`**:
@@ -202,7 +202,7 @@ theorem LAdicSheaf.bijective_sheafFiber_representationCurveLevelPairing
     (Ω : Type u) [Field Ω] [IsSepClosed Ω]
     (s : Spec (.of Ω) ⟶ fieldBaseChange (Over.mk f) kbar) :
     Function.Bijective (TensorProduct.curry (Functor.LaxMonoidal.μ
-      (((Scheme.pointSmallEtale s).ulift.{u + 1}).sheafFiber
+      (((CategoryTheory.GrothendieckTopology.Point.ulift.{u + 1} (Scheme.pointSmallEtale s))).sheafFiber
         (A := ModuleCat.{u + 1} (ZMod (ℓ ^ (n + 1)))))
       ((etaleModuleInverseImage.{u, 0} (ZMod (ℓ ^ (n + 1)))
         (fieldBaseChangeMap j.obj.hom kbar)).obj
@@ -219,7 +219,7 @@ theorem LAdicSheaf.bijective_sheafFiber_representationCurveLevelPairing
             (LAdicSheaf.etaleLevel B X ℓ (representationLAdicSheaf B X x
               (canonicalFiniteLocallyConstantAbelianSheafEquivalence B X x) (contragredient ρ₀)
                 (continuous_contragredient hρ₀)) n)))) ≫
-      (((Scheme.pointSmallEtale s).ulift.{u + 1}).sheafFiber
+      (((CategoryTheory.GrothendieckTopology.Point.ulift.{u + 1} (Scheme.pointSmallEtale s))).sheafFiber
         (A := ModuleCat.{u + 1} (ZMod (ℓ ^ (n + 1))))).map
         (inverseImageConstantPairing (fieldBaseChangeMap j.obj.hom kbar) (ℓ ^ (n + 1))
           (inverseImageConstantPairing (fieldBaseChangeProj (Over.mk j.toBase) kbar)

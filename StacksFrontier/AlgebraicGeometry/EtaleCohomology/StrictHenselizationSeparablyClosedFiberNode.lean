@@ -45,7 +45,7 @@ variable (k : Type u) [Field k] [IsAlgClosed k]
 abbrev nodeScheme : Scheme.{u} := Spec (.of (StacksDraft.Node.ring k))
 
 /-- The geometric point at the node, given by evaluation at `t = 1` on the normalization. -/
-abbrev nodePoint : GeometricPoint (nodeScheme k) where
+abbrev nodePoint : AlgebraicGeometry.GeometricPoint (nodeScheme k) where
   residueField := k
   hom := Spec.map (CommRingCat.ofHom (StacksDraft.Node.eval k 1 : StacksDraft.Node.ring k →+* k))
 
@@ -83,8 +83,8 @@ instance : IsLocalization.AtPrime (nodeLocalRing k) (StacksDraft.Node.maximalIde
 
 section Henselization
 
-variable {k} (B : BigEtaleSite.{u}) (hS : B.Contains (nodeScheme k))
-  (s : GeometricPoint (nodeScheme k))
+variable {k} (B : AlgebraicGeometry.BigEtaleSite.{u}) (hS : B.Contains (nodeScheme k))
+  (s : AlgebraicGeometry.GeometricPoint (nodeScheme k))
   (hs : (s.hom (closedPoint s.residueField)).asIdeal = StacksDraft.Node.maximalIdeal k)
 
 /-- The local ring of the node at the image of a geometric point. -/
@@ -112,15 +112,15 @@ theorem isLocalization_localRingAt :
   exact key _ _ hs hloc
 
 /-- The étale local ring at `s`, the strict henselization of the node. -/
-abbrev shRing : Type u := ↥(etaleLocalRing B (nodeScheme k) hS s)
+abbrev shRing : Type u := ↥(AlgebraicGeometry.etaleLocalRing B (nodeScheme k) hS s)
 
 /-- The strict henselization of the node at `s` is flat over the local ring. -/
 instance : Module.Flat (localRingAt s) (shRing B hS s) := by
-  let T := geometricHenselizationTower (nodeScheme k) s
+  let T := AlgebraicGeometry.geometricHenselizationTower (nodeScheme k) s
   have : Module.Flat (localRingAt s) T.strictHenselization :=
     Module.Flat.trans _ T.henselization _
   exact Module.Flat.of_linearEquiv
-    (etaleLocalRingAlgEquivStrictHenselization B (nodeScheme k) hS s).symm.toLinearEquiv
+    (AlgebraicGeometry.etaleLocalRingAlgEquivStrictHenselization B (nodeScheme k) hS s).symm.toLinearEquiv
 
 /-- The strict henselization of the node at `s` is faithfully flat over the local ring. -/
 instance : Module.FaithfullyFlat (localRingAt s) (shRing B hS s) :=
@@ -129,22 +129,22 @@ instance : Module.FaithfullyFlat (localRingAt s) (shRing B hS s) :=
 omit [IsAlgClosed k] in
 /-- The strict henselization of the node at `s` is ind-étale over the local ring. -/
 theorem indEtale_shRing : StacksDraft.IndEtale (localRingAt s) (shRing B hS s) :=
-  indEtale_etaleLocalRing B (nodeScheme k) hS s
+  AlgebraicGeometry.indEtale_etaleLocalRing B (nodeScheme k) hS s
 
 /-- The strict henselizations of the node at `s̄` computed in two big étale sites are isomorphic
 as algebras over the local ring: both are the strict henselization of that local ring. -/
-def shRingEquiv (B' : BigEtaleSite.{u}) (hS' : B'.Contains (nodeScheme k)) :
+def shRingEquiv (B' : AlgebraicGeometry.BigEtaleSite.{u}) (hS' : B'.Contains (nodeScheme k)) :
     shRing B hS s ≃ₐ[localRingAt s] shRing B' hS' s :=
-  (etaleLocalRingAlgEquivStrictHenselization B _ hS s).symm.trans
-    (etaleLocalRingAlgEquivStrictHenselization B' _ hS' s)
+  (AlgebraicGeometry.etaleLocalRingAlgEquivStrictHenselization B _ hS s).symm.trans
+    (AlgebraicGeometry.etaleLocalRingAlgEquivStrictHenselization B' _ hS' s)
 
 omit [IsAlgClosed k] in
 /-- The isomorphism `shRingEquiv` commutes with the germ maps from the local ring. -/
-theorem shRingEquiv_comp_fromLocalRing (B' : BigEtaleSite.{u})
+theorem shRingEquiv_comp_fromLocalRing (B' : AlgebraicGeometry.BigEtaleSite.{u})
     (hS' : B'.Contains (nodeScheme k)) :
     ((shRingEquiv B hS s B' hS' : shRing B hS s ≃+* shRing B' hS' s) : shRing B hS s →+* _).comp
-        (structureSheafStalkFromLocalRing B _ hS s) =
-      structureSheafStalkFromLocalRing B' _ hS' s :=
+        (AlgebraicGeometry.structureSheafStalkFromLocalRing B _ hS s) =
+      AlgebraicGeometry.structureSheafStalkFromLocalRing B' _ hS' s :=
   RingHom.ext fun r => (shRingEquiv B hS s B' hS').commutes r
 
 variable {B hS s}
@@ -217,8 +217,8 @@ end Henselization
 
 section Branch
 
-variable {k} (B : BigEtaleSite.{u}) (hS : B.Contains (nodeScheme k))
-  {s : GeometricPoint (nodeScheme k)}
+variable {k} (B : AlgebraicGeometry.BigEtaleSite.{u}) (hS : B.Contains (nodeScheme k))
+  {s : AlgebraicGeometry.GeometricPoint (nodeScheme k)}
   (hs : (s.hom (closedPoint s.residueField)).asIdeal = StacksDraft.Node.maximalIdeal k)
   (h2 : (2 : k) ≠ 0)
 
@@ -285,15 +285,15 @@ end Branch
 
 section StrictlyHenselianStalk
 
-variable (B : BigEtaleSite.{u}) {X : Scheme.{u}} (hX : B.Contains X) (x : GeometricPoint X)
+variable (B : AlgebraicGeometry.BigEtaleSite.{u}) {X : Scheme.{u}} (hX : B.Contains X) (x : AlgebraicGeometry.GeometricPoint X)
 
 /-- The residue field map from the local ring to the étale local ring is surjective when the
 residue field of the local ring is separably closed. -/
 private theorem surjective_residueFieldMap_etaleLocalRing_aux
     [IsSepClosed (ResidueField (X.presheaf.stalk (x.hom (closedPoint x.residueField))))] :
     Function.Surjective (ResidueField.map (algebraMap
-      ↥(X.presheaf.stalk (x.hom (closedPoint x.residueField))) ↥(etaleLocalRing B X hX x))) := by
-  have := isSepClosure_residueField_etaleLocalRing B X hX x
+      ↥(X.presheaf.stalk (x.hom (closedPoint x.residueField))) ↥(AlgebraicGeometry.etaleLocalRing B X hX x))) := by
+  have := AlgebraicGeometry.isSepClosure_residueField_etaleLocalRing B X hX x
   exact IsSepClosed.algebraMap_surjective _ _
 
 /-- **At a point whose local ring is henselian with separably closed residue field, the étale
@@ -302,14 +302,14 @@ bijective. -/
 theorem bijective_structureSheafStalkFromLocalRing
     [HenselianLocalRing (X.presheaf.stalk (x.hom (closedPoint x.residueField)))]
     [IsSepClosed (ResidueField (X.presheaf.stalk (x.hom (closedPoint x.residueField))))] :
-    Function.Bijective (structureSheafStalkFromLocalRing B X hX x) := by
+    Function.Bijective (AlgebraicGeometry.structureSheafStalkFromLocalRing B X hX x) := by
   set O := ↥(X.presheaf.stalk (x.hom (closedPoint x.residueField)))
-  set A := ↥(etaleLocalRing B X hX x)
-  have hind := indEtale_etaleLocalRing B X hX x
+  set A := ↥(AlgebraicGeometry.etaleLocalRing B X hX x)
+  have hind := AlgebraicGeometry.indEtale_etaleLocalRing B X hX x
   have hres := surjective_residueFieldMap_etaleLocalRing_aux B hX x
   let χ : A →ₐ[O] O := HenselianLocalRing.indEtaleAlgHom hind hres
   have hχ : IsLocalHom χ := HenselianLocalRing.isLocalHom_indEtaleAlgHom hind hres
-  have : IsLocalHom (Algebra.ofId O A : O →+* A) := isLocalHom_algebraMap_etaleLocalRing B X hX x
+  have : IsLocalHom (Algebra.ofId O A : O →+* A) := AlgebraicGeometry.isLocalHom_algebraMap_etaleLocalRing B X hX x
   have hcomp : (Algebra.ofId O A).comp χ = AlgHom.id O A :=
     (HenselianLocalRing.indEtaleAlgHom_unique (Sh := A) hind hres _
       ⟨(RingHom.isLocalHom_comp (Algebra.ofId O A : O →+* A) (χ : A →+* O)).map_nonunit⟩).trans
@@ -322,7 +322,7 @@ same residue field. -/
 theorem surjective_residueFieldMap_etaleLocalRing
     [IsSepClosed (ResidueField (X.presheaf.stalk (x.hom (closedPoint x.residueField))))] :
     Function.Surjective (ResidueField.map (algebraMap
-      ↥(X.presheaf.stalk (x.hom (closedPoint x.residueField))) ↥(etaleLocalRing B X hX x))) :=
+      ↥(X.presheaf.stalk (x.hom (closedPoint x.residueField))) ↥(AlgebraicGeometry.etaleLocalRing B X hX x))) :=
   surjective_residueFieldMap_etaleLocalRing_aux B hX x
 
 end StrictlyHenselianStalk
@@ -331,8 +331,8 @@ end StrictlyHenselianStalk
 
 section BranchScheme
 
-variable {k} (B : BigEtaleSite.{u}) (hS : B.Contains (nodeScheme k))
-  (s : GeometricPoint (nodeScheme k))
+variable {k} (B : AlgebraicGeometry.BigEtaleSite.{u}) (hS : B.Contains (nodeScheme k))
+  (s : AlgebraicGeometry.GeometricPoint (nodeScheme k))
   (hs : (s.hom (closedPoint s.residueField)).asIdeal = StacksDraft.Node.maximalIdeal k)
   (h2 : (2 : k) ≠ 0)
 
@@ -356,25 +356,25 @@ abbrev branchScheme : Scheme.{u} := Spec (.of (branchRing B hS s hs h2))
 
 /-- The branch maps to the node through the strict henselization. -/
 def branchToNode : branchScheme B hS s hs h2 ⟶ nodeScheme k :=
-  Spec.map (CommRingCat.ofHom (Ideal.Quotient.mk _)) ≫ strictHenselizationToBase B _ hS s
+  Spec.map (CommRingCat.ofHom (Ideal.Quotient.mk _)) ≫ AlgebraicGeometry.strictHenselizationToBase B _ hS s
 
 omit [IsAlgClosed k] in
 /-- Evaluation of étale germs at `s̄` kills the branch. -/
 theorem toGeometricField_branch :
-    structureSheafStalkToGeometricField B _ hS s (branch B hS hs h2) = 0 := by
-  have := structureSheafStalkToGeometricField_isLocalHom B _ hS s
+    AlgebraicGeometry.structureSheafStalkToGeometricField B _ hS s (branch B hS hs h2) = 0 := by
+  have := AlgebraicGeometry.structureSheafStalkToGeometricField_isLocalHom B _ hS s
   by_contra h
   exact (mem_maximalIdeal _).mp (branch_mem_maximalIdeal B hS hs h2)
     (isUnit_of_map_unit _ _ (isUnit_iff_ne_zero.mpr h))
 
 /-- Evaluation of étale germs at `s̄`, on the branch. -/
 def branchToGeometricField : branchRing B hS s hs h2 →+* s.residueField :=
-  Ideal.Quotient.lift _ (structureSheafStalkToGeometricField B _ hS s) fun a ha => by
+  Ideal.Quotient.lift _ (AlgebraicGeometry.structureSheafStalkToGeometricField B _ hS s) fun a ha => by
     obtain ⟨c, rfl⟩ := Ideal.mem_span_singleton'.mp ha
     rw [map_mul, toGeometricField_branch, mul_zero]
 
 /-- The geometric point of the branch over `s̄`. -/
-abbrev branchPoint : GeometricPoint (branchScheme B hS s hs h2) where
+abbrev branchPoint : AlgebraicGeometry.GeometricPoint (branchScheme B hS s hs h2) where
   residueField := s.residueField
   hom := Spec.map (CommRingCat.ofHom (branchToGeometricField B hS s hs h2))
 
@@ -384,7 +384,7 @@ geometric point of the strict henselization. -/
 theorem branchPoint_hom_comp :
     (branchPoint B hS s hs h2).hom ≫
         Spec.map (CommRingCat.ofHom (Ideal.Quotient.mk (Ideal.span {branch B hS hs h2}))) =
-      geometricPointToStrictHenselization B _ hS s := by
+      AlgebraicGeometry.geometricPointToStrictHenselization B _ hS s := by
   change Spec.map _ ≫ Spec.map _ = Spec.map _
   rw [← Spec.map_comp]
   rfl
@@ -394,14 +394,14 @@ omit [IsAlgClosed k] in
 theorem branchPoint_hom_comp_branchToNode :
     (branchPoint B hS s hs h2).hom ≫ branchToNode B hS s hs h2 = s.hom := by
   rw [branchToNode, ← Category.assoc, branchPoint_hom_comp]
-  exact geometricPointToStrictHenselization_comp B _ hS s
+  exact AlgebraicGeometry.geometricPointToStrictHenselization_comp B _ hS s
 
 omit [IsAlgClosed k] in
 /-- The geometric point of the branch lies over `s̄`. -/
 theorem branchPoint_map : (branchPoint B hS s hs h2).map (branchToNode B hS s hs h2) = s := by
   have h := branchPoint_hom_comp_branchToNode B hS s hs h2
   cases s
-  simp only [GeometricPoint.map]
+  simp only [AlgebraicGeometry.GeometricPoint.map]
   congr
 
 end BranchScheme
@@ -410,39 +410,39 @@ end BranchScheme
 
 section Transport
 
-variable (B : BigEtaleSite.{u}) {S : Scheme.{u}} (hS : B.Contains S)
+variable (B : AlgebraicGeometry.BigEtaleSite.{u}) {S : Scheme.{u}} (hS : B.Contains S)
 
 /-- Transport along `e : s = t` of a homomorphism out of the étale local ring, composed with the
 germ map at `t`, is the original homomorphism composed with the germ map at `s`, after the
 identification of the local rings at `s` and `t`. -/
 theorem etaleLocalRingHomCongr_comp_fromLocalRing {T : Type u} [CommRing T]
-    {s t : GeometricPoint S} (e : s = t) (φ : ↥(etaleLocalRing B S hS s) →+* T) :
-    (etaleLocalRingHomCongr B hS e φ).comp (structureSheafStalkFromLocalRing B S hS t) =
-      (φ.comp (structureSheafStalkFromLocalRing B S hS s)).comp
+    {s t : AlgebraicGeometry.GeometricPoint S} (e : s = t) (φ : ↥(AlgebraicGeometry.etaleLocalRing B S hS s) →+* T) :
+    (AlgebraicGeometry.etaleLocalRingHomCongr B hS e φ).comp (AlgebraicGeometry.structureSheafStalkFromLocalRing B S hS t) =
+      (φ.comp (AlgebraicGeometry.structureSheafStalkFromLocalRing B S hS s)).comp
         (S.presheaf.stalkCongr (.of_eq (by rw [e]))).hom.hom := by
   subst e
-  simp [etaleLocalRingHomCongr]
+  simp [AlgebraicGeometry.etaleLocalRingHomCongr]
 
 /-- Transport along `e.symm` undoes transport along `e`. -/
 theorem etaleLocalRingHomCongr_symm {T : Type u} [CommRing T]
-    {s t : GeometricPoint S} (e : s = t) (φ : ↥(etaleLocalRing B S hS s) →+* T) :
-    etaleLocalRingHomCongr B hS e.symm (etaleLocalRingHomCongr B hS e φ) = φ := by
+    {s t : AlgebraicGeometry.GeometricPoint S} (e : s = t) (φ : ↥(AlgebraicGeometry.etaleLocalRing B S hS s) →+* T) :
+    AlgebraicGeometry.etaleLocalRingHomCongr B hS e.symm (AlgebraicGeometry.etaleLocalRingHomCongr B hS e φ) = φ := by
   subst e
   rfl
 
 /-- Transport along an equality of geometric points preserves surjectivity. -/
 theorem surjective_etaleLocalRingHomCongr {T : Type u} [CommRing T]
-    {s t : GeometricPoint S} (e : s = t) {φ : ↥(etaleLocalRing B S hS s) →+* T}
-    (hφ : Function.Surjective φ) : Function.Surjective (etaleLocalRingHomCongr B hS e φ) := by
+    {s t : AlgebraicGeometry.GeometricPoint S} (e : s = t) {φ : ↥(AlgebraicGeometry.etaleLocalRing B S hS s) →+* T}
+    (hφ : Function.Surjective φ) : Function.Surjective (AlgebraicGeometry.etaleLocalRingHomCongr B hS e φ) := by
   subst e
   exact hφ
 
 /-- An element killed by one homomorphism and not by another persists through transport along
 an equality of geometric points. -/
 theorem exists_etaleLocalRingHomCongr {T T' : Type u} [CommRing T] [CommRing T']
-    {s t : GeometricPoint S} (e : s = t) {φ : ↥(etaleLocalRing B S hS s) →+* T}
-    {φ' : ↥(etaleLocalRing B S hS s) →+* T'} (h : ∃ b, φ b = 0 ∧ φ' b ≠ 0) :
-    ∃ b, etaleLocalRingHomCongr B hS e φ b = 0 ∧ etaleLocalRingHomCongr B hS e φ' b ≠ 0 := by
+    {s t : AlgebraicGeometry.GeometricPoint S} (e : s = t) {φ : ↥(AlgebraicGeometry.etaleLocalRing B S hS s) →+* T}
+    {φ' : ↥(AlgebraicGeometry.etaleLocalRing B S hS s) →+* T'} (h : ∃ b, φ b = 0 ∧ φ' b ≠ 0) :
+    ∃ b, AlgebraicGeometry.etaleLocalRingHomCongr B hS e φ b = 0 ∧ AlgebraicGeometry.etaleLocalRingHomCongr B hS e φ' b ≠ 0 := by
   subst e
   exact h
 
@@ -452,17 +452,17 @@ end Transport
 
 section BranchLocalRing
 
-variable {k} (B₀ : BigEtaleSite.{u}) (hS₀ : B₀.Contains (nodeScheme k))
-  (s : GeometricPoint (nodeScheme k))
+variable {k} (B₀ : AlgebraicGeometry.BigEtaleSite.{u}) (hS₀ : B₀.Contains (nodeScheme k))
+  (s : AlgebraicGeometry.GeometricPoint (nodeScheme k))
   (hs : (s.hom (closedPoint s.residueField)).asIdeal = StacksDraft.Node.maximalIdeal k)
   (h2 : (2 : k) ≠ 0)
 
 /-- Evaluation of étale germs at `s̄` on the branch is a local homomorphism. -/
 instance : IsLocalHom (branchToGeometricField B₀ hS₀ s hs h2) := by
-  have := structureSheafStalkToGeometricField_isLocalHom B₀ _ hS₀ s
+  have := AlgebraicGeometry.structureSheafStalkToGeometricField_isLocalHom B₀ _ hS₀ s
   refine ⟨fun a ha => ?_⟩
   obtain ⟨r, rfl⟩ := Ideal.Quotient.mk_surjective a
-  exact (isUnit_of_map_unit (structureSheafStalkToGeometricField B₀ _ hS₀ s) r ha).map _
+  exact (isUnit_of_map_unit (AlgebraicGeometry.structureSheafStalkToGeometricField B₀ _ hS₀ s) r ha).map _
 
 /-- The coordinate ring of the branch is a henselian local ring. -/
 instance : HenselianLocalRing (branchRing B₀ hS₀ s hs h2) :=
@@ -470,7 +470,7 @@ instance : HenselianLocalRing (branchRing B₀ hS₀ s hs h2) :=
 
 /-- The residue field of the coordinate ring of the branch is separably closed. -/
 instance : IsSepClosed (ResidueField (branchRing B₀ hS₀ s hs h2)) := by
-  have := etaleLocalRing_strictHenselian B₀ _ hS₀ s
+  have := AlgebraicGeometry.etaleLocalRing_strictHenselian B₀ _ hS₀ s
   have : IsLocalHom (Ideal.Quotient.mk (Ideal.span {branch B₀ hS₀ hs h2})) :=
     .of_surjective _ Ideal.Quotient.mk_surjective
   let φ := ResidueField.map (Ideal.Quotient.mk (Ideal.span {branch B₀ hS₀ hs h2}))
@@ -508,13 +508,13 @@ instance : IsSepClosed (ResidueField ((branchScheme B₀ hS₀ s hs h2).presheaf
   IsSepClosed.of_ringEquiv (ResidueField.mapEquiv
     (branchStalkIso B₀ hS₀ s hs h2).commRingCatIsoToRingEquiv)
 
-variable (B : BigEtaleSite.{u}) (hS : B.Contains (nodeScheme k))
+variable (B : AlgebraicGeometry.BigEtaleSite.{u}) (hS : B.Contains (nodeScheme k))
   (hX : B.Contains (branchScheme B₀ hS₀ s hs h2))
 
 /-- The coordinate ring of the branch is the étale local ring of the branch at its geometric
 point. -/
 def branchEtaleLocalRingEquiv :
-    branchRing B₀ hS₀ s hs h2 ≃+* ↥(etaleLocalRing B _ hX (branchPoint B₀ hS₀ s hs h2)) :=
+    branchRing B₀ hS₀ s hs h2 ≃+* ↥(AlgebraicGeometry.etaleLocalRing B _ hX (branchPoint B₀ hS₀ s hs h2)) :=
   (branchStalkIso B₀ hS₀ s hs h2).commRingCatIsoToRingEquiv.symm.trans
     (RingEquiv.ofBijective _ (bijective_structureSheafStalkFromLocalRing B hX
       (branchPoint B₀ hS₀ s hs h2)))
@@ -525,14 +525,14 @@ end BranchLocalRing
 
 section TransportEquiv
 
-variable (B : BigEtaleSite.{u}) {S : Scheme.{u}} (hS : B.Contains S)
+variable (B : AlgebraicGeometry.BigEtaleSite.{u}) {S : Scheme.{u}} (hS : B.Contains S)
 
 /-- The étale local rings at equal geometric points are isomorphic, compatibly with the germ maps
 from the ordinary local rings. -/
-theorem exists_etaleLocalRingEquiv_of_eq {s t : GeometricPoint S} (e : s = t) :
-    ∃ τ : ↥(etaleLocalRing B S hS s) ≃+* ↥(etaleLocalRing B S hS t),
-      ∀ r, τ (structureSheafStalkFromLocalRing B S hS s r) =
-        structureSheafStalkFromLocalRing B S hS t
+theorem exists_etaleLocalRingEquiv_of_eq {s t : AlgebraicGeometry.GeometricPoint S} (e : s = t) :
+    ∃ τ : ↥(AlgebraicGeometry.etaleLocalRing B S hS s) ≃+* ↥(AlgebraicGeometry.etaleLocalRing B S hS t),
+      ∀ r, τ (AlgebraicGeometry.structureSheafStalkFromLocalRing B S hS s r) =
+        AlgebraicGeometry.structureSheafStalkFromLocalRing B S hS t
           ((S.presheaf.stalkCongr (.of_eq (by rw [e]))).hom r) := by
   subst e
   refine ⟨RingEquiv.refl _, fun r => ?_⟩
@@ -546,13 +546,13 @@ end TransportEquiv
 
 section BranchMap
 
-variable {k} (B₀ : BigEtaleSite.{u}) (hS₀ : B₀.Contains (nodeScheme k))
-  (s : GeometricPoint (nodeScheme k))
+variable {k} (B₀ : AlgebraicGeometry.BigEtaleSite.{u}) (hS₀ : B₀.Contains (nodeScheme k))
+  (s : AlgebraicGeometry.GeometricPoint (nodeScheme k))
   (hs : (s.hom (closedPoint s.residueField)).asIdeal = StacksDraft.Node.maximalIdeal k)
   (h2 : (2 : k) ≠ 0)
 
 /-- The image of the geometric point of the branch. -/
-abbrev branchImage : GeometricPoint (nodeScheme k) :=
+abbrev branchImage : AlgebraicGeometry.GeometricPoint (nodeScheme k) :=
   (branchPoint B₀ hS₀ s hs h2).map (branchToNode B₀ hS₀ s hs h2)
 
 omit [IsAlgClosed k] in
@@ -561,7 +561,7 @@ theorem branchImage_hs :
     ((branchImage B₀ hS₀ s hs h2).hom
         (closedPoint (branchImage B₀ hS₀ s hs h2).residueField)).asIdeal =
       StacksDraft.Node.maximalIdeal k := by
-  have key : ∀ t : GeometricPoint (nodeScheme k), t = s →
+  have key : ∀ t : AlgebraicGeometry.GeometricPoint (nodeScheme k), t = s →
       (t.hom (closedPoint t.residueField)).asIdeal = StacksDraft.Node.maximalIdeal k := by
     rintro t rfl
     exact hs
@@ -580,14 +580,14 @@ theorem branchToNode_branchPoint :
 abbrev branchRingHom : (nodeScheme k).presheaf.stalk (s.hom (closedPoint s.residueField)) ⟶
     CommRingCat.of (branchRing B₀ hS₀ s hs h2) :=
   CommRingCat.ofHom ((Ideal.Quotient.mk (Ideal.span {branch B₀ hS₀ hs h2})).comp
-    (structureSheafStalkFromLocalRing B₀ _ hS₀ s))
+    (AlgebraicGeometry.structureSheafStalkFromLocalRing B₀ _ hS₀ s))
 
 /-- The ring map underlying the branch is a local homomorphism. -/
 instance : IsLocalHom (branchRingHom B₀ hS₀ s hs h2).hom := by
   have : IsLocalHom (Ideal.Quotient.mk (Ideal.span {branch B₀ hS₀ hs h2})) :=
     IsLocalHom.of_surjective _ Ideal.Quotient.mk_surjective
-  have : IsLocalHom (structureSheafStalkFromLocalRing B₀ _ hS₀ s) :=
-    isLocalHom_algebraMap_etaleLocalRing B₀ _ hS₀ s
+  have : IsLocalHom (AlgebraicGeometry.structureSheafStalkFromLocalRing B₀ _ hS₀ s) :=
+    AlgebraicGeometry.isLocalHom_algebraMap_etaleLocalRing B₀ _ hS₀ s
   exact RingHom.isLocalHom_comp _ _
 
 omit [IsAlgClosed k] in
@@ -596,7 +596,7 @@ spectrum of the local ring at `s̄`. -/
 theorem branchToNode_eq :
     branchToNode B₀ hS₀ s hs h2 = Spec.map (branchRingHom B₀ hS₀ s hs h2) ≫
       (nodeScheme k).fromSpecStalk (s.hom (closedPoint s.residueField)) := by
-  rw [branchToNode, strictHenselizationToBase, ← Category.assoc, ← Spec.map_comp]
+  rw [branchToNode, AlgebraicGeometry.strictHenselizationToBase, ← Category.assoc, ← Spec.map_comp]
   rfl
 
 omit [IsAlgClosed k] in
@@ -614,8 +614,8 @@ theorem stalkMap_branchToNode_comp_branchStalkIso :
     rw [← hx₀]; exact branchToNode_branchPoint B₀ hS₀ s hs h2
   have G : ((nodeScheme k).presheaf.stalkCongr (.of_eq hfc.symm)).hom ≫
       Scheme.stalkClosedPointTo (branchToNode B₀ hS₀ s hs h2) = branchRingHom B₀ hS₀ s hs h2 :=
-    Scheme.stalkCongr_comp_stalkClosedPointTo_of_eq _ _ (branchToNode_eq B₀ hS₀ s hs h2) hfc
-  have hcomp := Scheme.stalkMap_congr_point (branchToNode B₀ hS₀ s hs h2) hx₀
+    AlgebraicGeometry.Scheme.stalkCongr_comp_stalkClosedPointTo_of_eq _ _ (branchToNode_eq B₀ hS₀ s hs h2) hfc
+  have hcomp := AlgebraicGeometry.Scheme.stalkMap_congr_point (branchToNode B₀ hS₀ s hs h2) hx₀
   simp only [branchStalkIso, Iso.trans_hom, ← Category.assoc]
   rw [hcomp, Category.assoc]
   change _ ≫ Scheme.stalkClosedPointTo (branchToNode B₀ hS₀ s hs h2) = _
@@ -628,10 +628,10 @@ end BranchMap
 
 section BranchMapIdentification
 
-variable {k} (B₀ : BigEtaleSite.{u}) (hS₀ : B₀.Contains (nodeScheme k))
-  (s : GeometricPoint (nodeScheme k))
+variable {k} (B₀ : AlgebraicGeometry.BigEtaleSite.{u}) (hS₀ : B₀.Contains (nodeScheme k))
+  (s : AlgebraicGeometry.GeometricPoint (nodeScheme k))
   (hs : (s.hom (closedPoint s.residueField)).asIdeal = StacksDraft.Node.maximalIdeal k)
-  (h2 : (2 : k) ≠ 0) (B : BigEtaleSite.{u}) (hS : B.Contains (nodeScheme k))
+  (h2 : (2 : k) ≠ 0) (B : AlgebraicGeometry.BigEtaleSite.{u}) (hS : B.Contains (nodeScheme k))
   (hX : B.Contains (branchScheme B₀ hS₀ s hs h2))
 
 include hs in
@@ -651,24 +651,24 @@ theorem isSepClosed_residueField_localRingAt :
 
 /-- The homomorphism of strict henselizations along the branch, read at `s̄`. -/
 def branchEtaleLocalRingHom :
-    shRing B hS s →+* ↥(etaleLocalRing B _ hX (branchPoint B₀ hS₀ s hs h2)) :=
-  etaleLocalRingHomCongr B hS (branchPoint_map B₀ hS₀ s hs h2)
-    (etaleLocalRingHom B hX hS (branchToNode B₀ hS₀ s hs h2) (branchPoint B₀ hS₀ s hs h2))
+    shRing B hS s →+* ↥(AlgebraicGeometry.etaleLocalRing B _ hX (branchPoint B₀ hS₀ s hs h2)) :=
+  AlgebraicGeometry.etaleLocalRingHomCongr B hS (branchPoint_map B₀ hS₀ s hs h2)
+    (AlgebraicGeometry.etaleLocalRingHom B hX hS (branchToNode B₀ hS₀ s hs h2) (branchPoint B₀ hS₀ s hs h2))
 
 /-- The homomorphism of strict henselizations along the branch is a local homomorphism. -/
 instance : IsLocalHom (branchEtaleLocalRingHom B₀ hS₀ s hs h2 B hS hX) :=
-  isLocalHom_etaleLocalRingHomCongr B hS _ _ inferInstance
+  AlgebraicGeometry.isLocalHom_etaleLocalRingHomCongr B hS _ _ inferInstance
 
 omit [IsAlgClosed k] in
 /-- The homomorphism of strict henselizations along the branch, composed with the germ map of
 the node, is the germ map followed by the quotient by the branch. -/
 theorem branchEtaleLocalRingHom_comp_fromLocalRing :
     (branchEtaleLocalRingHom B₀ hS₀ s hs h2 B hS hX).comp
-        (structureSheafStalkFromLocalRing B _ hS s) =
+        (AlgebraicGeometry.structureSheafStalkFromLocalRing B _ hS s) =
       (branchEtaleLocalRingEquiv B₀ hS₀ s hs h2 B hX).toRingHom.comp
         (branchRingHom B₀ hS₀ s hs h2).hom := by
   rw [branchEtaleLocalRingHom, etaleLocalRingHomCongr_comp_fromLocalRing,
-    etaleLocalRingHom_comp_fromLocalRing]
+    AlgebraicGeometry.etaleLocalRingHom_comp_fromLocalRing]
   have hst := congrArg (fun φ => φ ≫ (branchStalkIso B₀ hS₀ s hs h2).inv)
     (stalkMap_branchToNode_comp_branchStalkIso B₀ hS₀ s hs h2)
   simp only [Category.assoc, Iso.hom_inv_id, Category.comp_id] at hst
@@ -678,9 +678,9 @@ theorem branchEtaleLocalRingHom_comp_fromLocalRing :
         (((nodeScheme k).presheaf.stalkCongr h).hom.hom r) = r := by
     intro x y h h' r
     simp only [TopCat.Presheaf.stalkCongr_hom]
-    exact Scheme.stalkSpecializes_stalkSpecializes_apply _ _ r
+    exact AlgebraicGeometry.Scheme.stalkSpecializes_stalkSpecializes_apply _ _ r
   ext r
-  exact congrArg (fun z => structureSheafStalkFromLocalRing B _ hX (branchPoint B₀ hS₀ s hs h2)
+  exact congrArg (fun z => AlgebraicGeometry.structureSheafStalkFromLocalRing B _ hX (branchPoint B₀ hS₀ s hs h2)
     ((branchStalkIso B₀ hS₀ s hs h2).inv.hom ((branchRingHom B₀ hS₀ s hs h2).hom z))) (hsc _ _ r)
 
 /-- Two local homomorphisms out of an ind-étale local algebra with the same residue field into a
@@ -715,15 +715,15 @@ theorem branchEtaleLocalRingHom_eq :
     .of_surjective _ (((branchEtaleLocalRingEquiv B₀ hS₀ s hs h2 B hX).surjective.comp
       Ideal.Quotient.mk_surjective).comp (shRingEquiv B hS s B₀ hS₀).surjective)
   have : IsLocalHom (algebraMap (localRingAt s) (shRing B hS s)) :=
-    isLocalHom_algebraMap_etaleLocalRing B _ hS s
-  have : HenselianLocalRing ↥(etaleLocalRing B _ hX (branchPoint B₀ hS₀ s hs h2)) :=
-    henselianLocalRing_etaleLocalRing B _ hX _
+    AlgebraicGeometry.isLocalHom_algebraMap_etaleLocalRing B _ hS s
+  have : HenselianLocalRing ↥(AlgebraicGeometry.etaleLocalRing B _ hX (branchPoint B₀ hS₀ s hs h2)) :=
+    AlgebraicGeometry.henselianLocalRing_etaleLocalRing B _ hX _
   refine eq_of_comp_algebraMap_eq (R := localRingAt s) (Rh := shRing B hS s)
-    (Sh := ↥(etaleLocalRing B _ hX (branchPoint B₀ hS₀ s hs h2)))
-    (indEtale_etaleLocalRing B _ hS s)
+    (Sh := ↥(AlgebraicGeometry.etaleLocalRing B _ hX (branchPoint B₀ hS₀ s hs h2)))
+    (AlgebraicGeometry.indEtale_etaleLocalRing B _ hS s)
     (@surjective_residueFieldMap_etaleLocalRing B _ hS s
       (isSepClosed_residueField_localRingAt s hs)) _ _ inferInstance hcomp ?_
-  rw [algebraMap_etaleLocalRing, branchEtaleLocalRingHom_comp_fromLocalRing, RingHom.comp_assoc,
+  rw [AlgebraicGeometry.algebraMap_etaleLocalRing, branchEtaleLocalRingHom_comp_fromLocalRing, RingHom.comp_assoc,
     shRingEquiv_comp_fromLocalRing]
   rfl
 
@@ -758,18 +758,18 @@ theorem isEmpty_pullback_specMap {R A : CommRingCat.{u}} {K : Type u} [Field K] 
 
 section Points
 
-variable {k} (B₀ : BigEtaleSite.{u}) (hS₀ : B₀.Contains (nodeScheme k))
-  (s : GeometricPoint (nodeScheme k))
+variable {k} (B₀ : AlgebraicGeometry.BigEtaleSite.{u}) (hS₀ : B₀.Contains (nodeScheme k))
+  (s : AlgebraicGeometry.GeometricPoint (nodeScheme k))
   (hs : (s.hom (closedPoint s.residueField)).asIdeal = StacksDraft.Node.maximalIdeal k)
-  (h2 : (2 : k) ≠ 0) (B : BigEtaleSite.{u}) (hS : B.Contains (nodeScheme k))
+  (h2 : (2 : k) ≠ 0) (B : AlgebraicGeometry.BigEtaleSite.{u}) (hS : B.Contains (nodeScheme k))
   (hX : B.Contains (branchScheme B₀ hS₀ s hs h2))
   {K : Type u} [Field K] (κ τ : shRing B₀ hS₀ s →+* K)
 
 /-- A point of the strict henselization at `s̄`, given in the site of the branch, read in the
 site `B` at the image of the geometric point of the branch. -/
 abbrev pointAtImage (φ : shRing B₀ hS₀ s →+* K) :
-    Spec (.of K) ⟶ strictHenselization B _ hS (branchImage B₀ hS₀ s hs h2) :=
-  Spec.map (CommRingCat.ofHom (etaleLocalRingHomCongr B hS (branchPoint_map B₀ hS₀ s hs h2).symm
+    Spec (.of K) ⟶ AlgebraicGeometry.strictHenselization B _ hS (branchImage B₀ hS₀ s hs h2) :=
+  Spec.map (CommRingCat.ofHom (AlgebraicGeometry.etaleLocalRingHomCongr B hS (branchPoint_map B₀ hS₀ s hs h2).symm
     (φ.comp ((shRingEquiv B hS s B₀ hS₀ : shRing B hS s ≃+* shRing B₀ hS₀ s) :
       shRing B hS s →+* shRing B₀ hS₀ s))))
 
@@ -777,19 +777,19 @@ omit [IsAlgClosed k] in
 /-- The morphism of strict henselizations along the branch is `Spec` of
 `branchEtaleLocalRingHom`, transported to the image of the geometric point of the branch. -/
 theorem strictHenselizationSquareMap_branch :
-    strictHenselizationSquareMap B hX hS (branchToNode B₀ hS₀ s hs h2)
+    AlgebraicGeometry.strictHenselizationSquareMap B hX hS (branchToNode B₀ hS₀ s hs h2)
         (branchPoint B₀ hS₀ s hs h2) =
-      Spec.map (CommRingCat.ofHom (etaleLocalRingHomCongr B hS
+      Spec.map (CommRingCat.ofHom (AlgebraicGeometry.etaleLocalRingHomCongr B hS
         (branchPoint_map B₀ hS₀ s hs h2).symm
           (branchEtaleLocalRingHom B₀ hS₀ s hs h2 B hS hX))) := by
   rw [branchEtaleLocalRingHom, etaleLocalRingHomCongr_symm]
   rfl
 
 /-- The morphism of strict henselizations along the branch is a monomorphism. -/
-instance : Mono (strictHenselizationSquareMap B hX hS (branchToNode B₀ hS₀ s hs h2)
+instance : Mono (AlgebraicGeometry.strictHenselizationSquareMap B hX hS (branchToNode B₀ hS₀ s hs h2)
     (branchPoint B₀ hS₀ s hs h2)) := by
   rw [strictHenselizationSquareMap_branch]
-  have : IsClosedImmersion (Spec.map (CommRingCat.ofHom (etaleLocalRingHomCongr B hS
+  have : IsClosedImmersion (Spec.map (CommRingCat.ofHom (AlgebraicGeometry.etaleLocalRingHomCongr B hS
       (branchPoint_map B₀ hS₀ s hs h2).symm
         (branchEtaleLocalRingHom B₀ hS₀ s hs h2 B hS hX)))) :=
     .spec_of_surjective _ <| surjective_etaleLocalRingHomCongr B hS _ <| by
@@ -800,13 +800,13 @@ instance : Mono (strictHenselizationSquareMap B hX hS (branchToNode B₀ hS₀ s
 
 /-- **The fibre of the branch over a point on the branch is the point itself.** -/
 theorem isIso_pullback_snd_of_branch (hκ : κ (branch B₀ hS₀ hs h2) = 0) :
-    IsIso (pullback.snd (strictHenselizationSquareMap B hX hS (branchToNode B₀ hS₀ s hs h2)
+    IsIso (pullback.snd (AlgebraicGeometry.strictHenselizationSquareMap B hX hS (branchToNode B₀ hS₀ s hs h2)
       (branchPoint B₀ hS₀ s hs h2)) (pointAtImage B₀ hS₀ s hs h2 B hS κ)) := by
   let κ' : branchRing B₀ hS₀ s hs h2 →+* K := Ideal.Quotient.lift _ κ fun a ha =>
     (Ideal.span_singleton_le_iff_mem _).2 (RingHom.mem_ker.2 hκ) ha
   let κbar := κ'.comp (branchEtaleLocalRingEquiv B₀ hS₀ s hs h2 B hX).symm.toRingHom
   have hfac : pointAtImage B₀ hS₀ s hs h2 B hS κ = Spec.map (CommRingCat.ofHom κbar) ≫
-      strictHenselizationSquareMap B hX hS (branchToNode B₀ hS₀ s hs h2)
+      AlgebraicGeometry.strictHenselizationSquareMap B hX hS (branchToNode B₀ hS₀ s hs h2)
         (branchPoint B₀ hS₀ s hs h2) := by
     have hκ' : κ.comp ((shRingEquiv B hS s B₀ hS₀ : shRing B hS s ≃+* shRing B₀ hS₀ s) :
         shRing B hS s →+* shRing B₀ hS₀ s) =
@@ -820,13 +820,13 @@ theorem isIso_pullback_snd_of_branch (hκ : κ (branch B₀ hS₀ hs h2) = 0) :
       rw [RingEquiv.symm_apply_apply]
       rfl
     rw [strictHenselizationSquareMap_branch, ← Spec.map_comp, ← CommRingCat.ofHom_comp,
-      ← etaleLocalRingHomCongr_comp, branchEtaleLocalRingHom_eq, ← hκ']
+      ← AlgebraicGeometry.etaleLocalRingHomCongr_comp, branchEtaleLocalRingHom_eq, ← hκ']
   rw [hfac]
   exact pullback_snd_iso_of_right_factors_mono _ _
 
 /-- **The fibre of the branch over a point off the branch is empty.** -/
 theorem isEmpty_pullback_of_not_branch (hτ : τ (branch B₀ hS₀ hs h2) ≠ 0) :
-    IsEmpty ↥(pullback (strictHenselizationSquareMap B hX hS (branchToNode B₀ hS₀ s hs h2)
+    IsEmpty ↥(pullback (AlgebraicGeometry.strictHenselizationSquareMap B hX hS (branchToNode B₀ hS₀ s hs h2)
       (branchPoint B₀ hS₀ s hs h2)) (pointAtImage B₀ hS₀ s hs h2 B hS τ) : Scheme.{u}) := by
   set ψ := ((shRingEquiv B hS s B₀ hS₀ : shRing B hS s ≃+* shRing B₀ hS₀ s) :
     shRing B hS s →+* shRing B₀ hS₀ s)
@@ -843,18 +843,18 @@ omit [IsAlgClosed k] in
 /-- Two points of the strict henselization at `s̄` lying over the same point of the node still do
 so when read in the site `B` at the image of the geometric point of the branch. -/
 theorem pointAtImage_comp_toBase
-    (h : κ.comp (structureSheafStalkFromLocalRing B₀ _ hS₀ s) =
-      τ.comp (structureSheafStalkFromLocalRing B₀ _ hS₀ s)) :
+    (h : κ.comp (AlgebraicGeometry.structureSheafStalkFromLocalRing B₀ _ hS₀ s) =
+      τ.comp (AlgebraicGeometry.structureSheafStalkFromLocalRing B₀ _ hS₀ s)) :
     pointAtImage B₀ hS₀ s hs h2 B hS τ ≫
-        strictHenselizationToBase B _ hS (branchImage B₀ hS₀ s hs h2) =
+        AlgebraicGeometry.strictHenselizationToBase B _ hS (branchImage B₀ hS₀ s hs h2) =
       pointAtImage B₀ hS₀ s hs h2 B hS κ ≫
-        strictHenselizationToBase B _ hS (branchImage B₀ hS₀ s hs h2) := by
+        AlgebraicGeometry.strictHenselizationToBase B _ hS (branchImage B₀ hS₀ s hs h2) := by
   have h' : (τ.comp ((shRingEquiv B hS s B₀ hS₀ : shRing B hS s ≃+* shRing B₀ hS₀ s) :
-      shRing B hS s →+* shRing B₀ hS₀ s)).comp (structureSheafStalkFromLocalRing B _ hS s) =
+      shRing B hS s →+* shRing B₀ hS₀ s)).comp (AlgebraicGeometry.structureSheafStalkFromLocalRing B _ hS s) =
       (κ.comp ((shRingEquiv B hS s B₀ hS₀ : shRing B hS s ≃+* shRing B₀ hS₀ s) :
-      shRing B hS s →+* shRing B₀ hS₀ s)).comp (structureSheafStalkFromLocalRing B _ hS s) := by
+      shRing B hS s →+* shRing B₀ hS₀ s)).comp (AlgebraicGeometry.structureSheafStalkFromLocalRing B _ hS s) := by
     rw [RingHom.comp_assoc, RingHom.comp_assoc, shRingEquiv_comp_fromLocalRing, h]
-  simp only [pointAtImage, strictHenselizationToBase, ← Category.assoc, ← Spec.map_comp,
+  simp only [pointAtImage, AlgebraicGeometry.strictHenselizationToBase, ← Category.assoc, ← Spec.map_comp,
     ← CommRingCat.ofHom_comp, etaleLocalRingHomCongr_comp_fromLocalRing, h']
 
 end Points

@@ -73,8 +73,8 @@ universe u
 
 namespace AlgebraicGeometry.GroupoidInAlgebraicSpaces
 
-variable {C : BigFppfSite.{u}} {S : Scheme.{u}} {hS : C.Contains S}
-  {B : AlgebraicSpaces C S hS}
+variable {C : Stacks.AlgebraicGeometry.BigFppfSite.{u}} {S : Scheme.{u}} {hS : C.Contains S}
+  {B : Stacks.AlgebraicGeometry.AlgebraicSpaces C S hS}
 
 /-- The scheme-and-separatedness part of Stacks 04RY, for a groupoid in algebraic spaces whose
 object space is a scheme; the point `u'` over `u` with `κ(u) = κ(u')` is not part of this
@@ -86,49 +86,49 @@ separated, whose source is flat and locally of finite presentation, whose target
 finite type and whose object space `U` is a scheme.  Then there is an algebraic space `U'` which
 is a *scheme*, a *separated* étale morphism `g : U' ⟶ U`, and `R|_{U'}` is quasi-split at every
 point of `U'`. -/
-theorem exists_etale_separated_scheme_quasiSplitting
-    (G : GroupoidInAlgebraicSpaces C S hS B)
-    (hsep : Space.IsSeparated C S hS G.source.hom)
-    (htsep : Space.IsSeparated C S hS G.target.hom)
-    (hflat : Space.IsFlat C S hS G.source.hom)
-    (hfp : Space.IsLocallyOfFinitePresentation C S hS G.source.hom)
-    (htlft : Space.IsLocallyOfFiniteType C S hS G.target.hom)
+theorem _root_.Stacks.AlgebraicGeometry.GroupoidInAlgebraicSpaces.exists_etale_separated_scheme_quasiSplitting
+    (G : Stacks.AlgebraicGeometry.GroupoidInAlgebraicSpaces C S hS B)
+    (hsep : Stacks.AlgebraicGeometry.Space.IsSeparated C S hS G.source.hom)
+    (htsep : Stacks.AlgebraicGeometry.Space.IsSeparated C S hS G.target.hom)
+    (hflat : Stacks.AlgebraicGeometry.Space.IsFlat C S hS G.source.hom)
+    (hfp : Stacks.AlgebraicGeometry.Space.IsLocallyOfFinitePresentation C S hS G.source.hom)
+    (htlft : Stacks.AlgebraicGeometry.Space.IsLocallyOfFiniteType C S hS G.target.hom)
     (hU : G.objects.obj.IsRepresentable) :
-    ∃ (U' : AlgebraicSpaces C S hS) (g : U' ⟶ G.objects),
+    ∃ (U' : Stacks.AlgebraicGeometry.AlgebraicSpaces C S hS) (g : U' ⟶ G.objects),
       U'.obj.IsRepresentable ∧
-      Space.IsEtale C S hS g.hom ∧
-      Space.IsSeparated C S hS g.hom ∧
-      ∀ u' : Space.points C S hS (restrict G g).groupoid.objects.obj,
-        IsQuasiSplitAt (restrict G g).groupoid u' := by
-  have hslft : Space.IsLocallyOfFiniteType C S hS G.source.hom :=
-    Space.isLocallyOfFiniteType_of_isLocallyOfFinitePresentation C S hS hfp
-  obtain ⟨F⟩ := Space.nonempty_finitePartGroupoid G hsep htsep hslft htlft
-  have hsub : Nonempty (OpenFiniteSubgroupoid (restrict G F.objectProjection).groupoid) := by
-    have h := nonempty_openFiniteSubgroupoid_restrict G F.groupoid F.hom.toGroupoidHom
+      Stacks.AlgebraicGeometry.Space.IsEtale C S hS g.hom ∧
+      Stacks.AlgebraicGeometry.Space.IsSeparated C S hS g.hom ∧
+      ∀ u' : Stacks.AlgebraicGeometry.Space.points C S hS (Stacks.AlgebraicGeometry.GroupoidInAlgebraicSpaces.restrict G g).groupoid.objects.obj,
+        Stacks.AlgebraicGeometry.GroupoidInAlgebraicSpaces.IsQuasiSplitAt (Stacks.AlgebraicGeometry.GroupoidInAlgebraicSpaces.restrict G g).groupoid u' := by
+  have hslft : Stacks.AlgebraicGeometry.Space.IsLocallyOfFiniteType C S hS G.source.hom :=
+    Stacks.AlgebraicGeometry.Space.isLocallyOfFiniteType_of_isLocallyOfFinitePresentation C S hS hfp
+  obtain ⟨F⟩ := Stacks.AlgebraicGeometry.Space.nonempty_finitePartGroupoid G hsep htsep hslft htlft
+  have hsub : Nonempty (Stacks.AlgebraicGeometry.GroupoidInAlgebraicSpaces.OpenFiniteSubgroupoid (Stacks.AlgebraicGeometry.GroupoidInAlgebraicSpaces.restrict G F.objectProjection).groupoid) := by
+    have h := Stacks.AlgebraicGeometry.GroupoidInAlgebraicSpaces.nonempty_openFiniteSubgroupoid_restrict G F.groupoid F.hom.toGroupoidHom
       F.universalOpen (by rw [F.universalOpen_base]; exact F.objectProjection_eq)
       (by rw [F.universalOpen_base]; exact F.objectProjection_etale)
       F.arrows_eq F.source_eq F.arrowProjection_eq
     rwa [F.universalOpen_base] at h
   refine ⟨F.groupoid.objects, F.objectProjection, ?_, F.objectProjection_etale, ?_,
-    fun u' => isQuasiSplitAt_of_openFiniteSubgroupoid _ (Classical.choice hsub) u'⟩
-  · have hrep : (Space.finitePartWithSection C S hS G.source F.unit
+    fun u' => Stacks.AlgebraicGeometry.GroupoidInAlgebraicSpaces.isQuasiSplitAt_of_openFiniteSubgroupoid _ (Classical.choice hsub) u'⟩
+  · have hrep : (Stacks.AlgebraicGeometry.Space.finitePartWithSection C S hS G.source F.unit
         F.unit_source).toSubfunctor.toFunctor.IsRepresentable :=
-      Space.isRepresentable_finitePartWithSection C S hS G.source F.unit F.unit_source
+      Stacks.AlgebraicGeometry.Space.isRepresentable_finitePartWithSection C S hS G.source F.unit F.unit_source
         hsep hflat hfp hU
     exact Functor.IsRepresentable.mk'
-      ((Space.finitePartWithSection C S hS G.source F.unit
+      ((Stacks.AlgebraicGeometry.Space.finitePartWithSection C S hS G.source F.unit
         F.unit_source).toSubfunctor.toFunctor.reprW ≪≫ F.objectsEquiv.symm)
   · rw [F.objectProjection_spec]
-    exact Space.isSeparated_comp C S hS _ _
-      (Space.isSeparated_of_isIso C S hS F.objectsEquiv.hom)
-      (Space.isSeparated_ι_comp_baseMap_finitePartWithSection C S hS G.source F.unit
+    exact Stacks.AlgebraicGeometry.Space.isSeparated_comp C S hS _ _
+      (Stacks.AlgebraicGeometry.Space.isSeparated_of_isIso C S hS F.objectsEquiv.hom)
+      (Stacks.AlgebraicGeometry.Space.isSeparated_ι_comp_baseMap_finitePartWithSection C S hS G.source F.unit
         F.unit_source hsep hflat hfp)
 
 end AlgebraicGeometry.GroupoidInAlgebraicSpaces
 
 namespace Stacks.Groupoids.GroupoidScheme
 
-open AlgebraicGeometry.GroupoidInAlgebraicSpaces
+open _root_.AlgebraicGeometry.GroupoidInAlgebraicSpaces
 
 variable {S : Scheme.{u}}
 
@@ -159,7 +159,7 @@ theorem exists_etale_separated_scheme_quasiSplitting
     (C : AlgebraicGeometry.BigFppfSite.{u}) (hS : C.Contains D.S)
     (hU : C.Contains D.groupoid.objects.left)
     (hR : C.Contains D.groupoid.arrows.left)
-    (hP : C.Contains (pullback D.groupoid.source D.groupoid.target).left)
+    (hP : C.Contains (Limits.pullback D.groupoid.source D.groupoid.target).left)
     (hflat : AlgebraicGeometry.Flat D.groupoid.source.left)
     (hfp : AlgebraicGeometry.LocallyOfFinitePresentation D.groupoid.source.left) :
     ∃ (U' : AlgebraicGeometry.AlgebraicSpaces C D.S hS)
@@ -168,8 +168,8 @@ theorem exists_etale_separated_scheme_quasiSplitting
       AlgebraicGeometry.Space.IsEtale C D.S hS g.hom ∧
       AlgebraicGeometry.Space.IsSeparated C D.S hS g.hom ∧
       ∀ u' : AlgebraicGeometry.Space.points C D.S hS
-          (restrict (D.groupoid.realization C hS hU hR hP) g).groupoid.objects.obj,
-        IsQuasiSplitAt (restrict (D.groupoid.realization C hS hU hR hP) g).groupoid u' := by
+          (AlgebraicGeometry.GroupoidInAlgebraicSpaces.restrict (D.groupoid.realization C hS hU hR hP) g).groupoid.objects.obj,
+        AlgebraicGeometry.GroupoidInAlgebraicSpaces.IsQuasiSplitAt (AlgebraicGeometry.GroupoidInAlgebraicSpaces.restrict (D.groupoid.realization C hS hU hR hP) g).groupoid u' := by
   have hmap := toScheme_map_schemeSiteMap C hS hR hU D.groupoid.source
   have hmapt := toScheme_map_schemeSiteMap C hS hR hU D.groupoid.target
   have hs := D.groupoid.realization_source C hS hU hR hP

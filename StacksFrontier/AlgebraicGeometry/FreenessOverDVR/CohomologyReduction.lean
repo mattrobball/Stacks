@@ -54,7 +54,7 @@ open Stacks.BaseAdicFiltration Stacks.Algebraization
 
 universe u
 
-attribute [local instance] AlgebraicGeometry.Scheme.Modules.submoduleCompleteLattice
+attribute [local instance] Stacks.AlgebraicGeometry.Scheme.Modules.submoduleCompleteLattice
 
 namespace Stacks.AlgebraicGeometry.FreenessOverDVR
 
@@ -147,7 +147,7 @@ theorem cohomologyδ_naturality {S T : ShortComplex X.Modules} (hS : S.ShortExac
 /-- **[Stacks, Tag 02O6]** in the spelling `cohomologyOver`: for `f` proper over a Noetherian
 ring and `F` coherent, `Hⁱ(X, F)` is a finite `A`-module. -/
 theorem moduleFinite_cohomologyOver [IsNoetherianRing A] [IsProper f] (F : X.Modules)
-    [F.IsCoherent] (i : ℕ) : Module.Finite A (cohomologyOver A f i F) := by
+    [(Root.SheafOfModules.IsCoherent F)] (i : ℕ) : Module.Finite A (cohomologyOver A f i F) := by
   have hsurj : Function.Surjective (Scheme.ΓSpecIso (CommRingCat.of A)).inv.hom :=
     (ConcreteCategory.bijective_of_isIso (Scheme.ΓSpecIso (CommRingCat.of A)).inv).2
   have := AlgebraicGeometry.ProperCoherenceWitness.moduleFinite_cohomology f F i
@@ -228,11 +228,11 @@ def adicQuotientIsoOfLE {F G : X.Modules} [F.IsQuasicoherent] [G.IsQuasicoherent
     adicQuotient f (Ideal.span {π}) j F ≅ adicQuotient f (Ideal.span {π}) j G :=
   haveI := isIso_idealPowerQuotientMap_of_cokernel_π_comp (baseIdeal f (Ideal.span {π}))
     (baseIdeal f (Ideal.span {π})) j n (Scheme.IdealSheafData.pow_le_pow_of_le _ h) φ
-    (adicProj f (Ideal.span {π}) n F ≫ φ.hom) rfl
+    (BaseAdicFiltration.adicProj f (Ideal.span {π}) n F ≫ φ.hom) rfl
   haveI := isIso_idealPowerQuotientMap_cokernel_π (baseIdeal f (Ideal.span {π}))
     (baseIdeal f (Ideal.span {π})) j n (Scheme.IdealSheafData.pow_le_pow_of_le _ h) G
-  asIso (idealPowerQuotientMap _ _ j j le_rfl (adicProj f (Ideal.span {π}) n F ≫ φ.hom)) ≪≫
-    (asIso (idealPowerQuotientMap _ _ j j le_rfl (adicProj f (Ideal.span {π}) n G))).symm
+  asIso (idealPowerQuotientMap _ _ j j le_rfl (BaseAdicFiltration.adicProj f (Ideal.span {π}) n F ≫ φ.hom)) ≪≫
+    (asIso (idealPowerQuotientMap _ _ j j le_rfl (BaseAdicFiltration.adicProj f (Ideal.span {π}) n G))).symm
 
 variable {A f} in
 /-- An isomorphism of modules induces an `A`-linear equivalence on cohomology. -/
@@ -244,8 +244,8 @@ def cohomologyLinearEquiv (i : ℕ) {F G : X.Modules} (e : F ≅ G) :
 /-! ### The transfer of the torsion exponent -/
 
 /-- The sheaf `πᵏ F` of a coherent module on a locally Noetherian scheme is coherent. -/
-theorem isCoherent_adicFiltration [IsLocallyNoetherian X] (F : X.Modules) [F.IsCoherent]
-    (k : ℕ) : ((adicFiltration f (Ideal.span {π}) k F).toSheafOfModules : X.Modules).IsCoherent :=
+theorem isCoherent_adicFiltration [IsLocallyNoetherian X] (F : X.Modules) [(Root.SheafOfModules.IsCoherent F)]
+    (k : ℕ) : (Root.SheafOfModules.IsCoherent ((adicFiltration f (Ideal.span {π}) k F).toSheafOfModules : X.Modules)) :=
   have : F.IsQuasicoherent := isQuasicoherent_of_isCoherent F
   have := Stacks.AlgebraicGeometry.IdealPowerComparison.isQuasicoherent_idealPowerMultiple
     (baseIdeal f (Ideal.span {π})) k F
@@ -262,8 +262,8 @@ The two exponents `e` and `e + 1` of the reduction `0 → πᵏ F --πᵐ--> π�
 compare the lengths of the extensions `H⁰(X, πᵏ (F / πᵏ⁺ᵐ F))`, which depend only on
 `F / πⁿ F`, and `pow_smul_torsionBy_eq_bot_of_length_eq` turns that comparison into the bound. -/
 theorem torsionBy_cohomology_eq_bot_of_adicQuotientIso [IsDomain A] [IsDiscreteValuationRing A]
-    (hπ : Irreducible π) [IsProper f] [IsLocallyNoetherian X] {E G : X.Modules} [E.IsCoherent]
-    [G.IsCoherent] {k e n : ℕ} (hE : StalkTorsionBounded E (baseScalarMap f π) k)
+    (hπ : Irreducible π) [IsProper f] [IsLocallyNoetherian X] {E G : X.Modules} [(Root.SheafOfModules.IsCoherent E)]
+    [(Root.SheafOfModules.IsCoherent G)] {k e n : ℕ} (hE : StalkTorsionBounded E (baseScalarMap f π) k)
     (hG : StalkTorsionBounded G (baseScalarMap f π) k) (hn : k + (e + 1) ≤ n)
     (φ : adicQuotient f (Ideal.span {π}) n E ≅ adicQuotient f (Ideal.span {π}) n G)
     (hrank : Module.finrank A (cohomologyOver A f 0

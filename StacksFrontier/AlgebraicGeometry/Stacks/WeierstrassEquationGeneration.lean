@@ -24,9 +24,10 @@ whole neighbourhood `f⁻¹ D(r)` of it, because `f` is closed.
 * `AlgebraicGeometry.ModuliEllipticCurves.PointedFamily.exists_isOpenCover_nvCover`.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite TopologicalSpace
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.Opposite _root_.TopologicalSpace
 open Stacks.TensorPowers (natTensorPow)
 open Stacks.Divisors
 open Stacks.SectionProduct (globalSection)
@@ -52,10 +53,11 @@ attribute [local instance] Stacks.SheafOfModules.monoidalCategoryPresheafOfModul
 attribute [local implicit_reducible] Stacks.TensorPowers.natTensorPow
 
 namespace AlgebraicGeometry.GenusOne
+open scoped _root_.AlgebraicGeometry
 
 section Nonvanishing
 
-variable {X : Scheme.{u}} {M : X.Modules} [Stacks.Ample.IsInvertibleModule X M]
+variable {X : AlgebraicGeometry.Scheme.{u}} {M : X.Modules} [Stacks.Ample.IsInvertibleModule X M]
 
 /-- **A section of order zero at `x` does not vanish at `x`.** -/
 theorem mem_nonvanishingOpen_of_stalkOrd_eq_zero {x : X} [IsDomain (X.presheaf.stalk x)]
@@ -94,8 +96,8 @@ theorem nonvanishingOpen_mulSections {n m : ℕ} (a : Γ(natTensorPow M n, ⊤))
 
 /-- **The nonvanishing open of a transported section is the preimage of the nonvanishing
 open.** -/
-theorem nonvanishingOpen_transportSection {Y : Scheme.{u}} (j : Y ⟶ X) {M' : Y.Modules}
-    [Stacks.Ample.IsInvertibleModule Y M'] (e : (Scheme.Modules.pullback j).obj M ≅ M') (n : ℕ)
+theorem nonvanishingOpen_transportSection {Y : AlgebraicGeometry.Scheme.{u}} (j : Y ⟶ X) {M' : Y.Modules}
+    [Stacks.Ample.IsInvertibleModule Y M'] (e : (AlgebraicGeometry.Scheme.Modules.pullback j).obj M ≅ M') (n : ℕ)
     (t : Γ(natTensorPow M n, ⊤)) :
     nonvanishingOpen Y (natTensorPow M' n)
         (Stacks.AlgebraicGeometry.ProjChartRatioPullback.transportSection j e n t) =
@@ -105,22 +107,22 @@ theorem nonvanishingOpen_transportSection {Y : Scheme.{u}} (j : Y ⟶ X) {M' : Y
     (Stacks.AmplePullbackPart1.natTensorPowCongr e n) _)
 
 /-- A morphism into an open subscheme reads a function on the open through `appLE`. -/
-theorem appTop_topIso_inv {Y : Scheme.{u}} {U : X.Opens} (σ₁ : Y ⟶ U.toScheme) (f : Γ(X, U)) :
+theorem appTop_topIso_inv {Y : AlgebraicGeometry.Scheme.{u}} {U : X.Opens} (σ₁ : Y ⟶ U.toScheme) (f : Γ(X, U)) :
     σ₁.appTop (U.topIso.inv f) = (σ₁ ≫ U.ι).appLE U ⊤ (by simp) f := by
   have happ : U.ι.appLE U ⊤ U.ι_preimage_self.ge = U.topIso.inv := by
-    simp only [Scheme.Hom.appLE, Scheme.Opens.ι_app_self, Scheme.Opens.topIso_inv]
+    simp only [AlgebraicGeometry.Scheme.Hom.appLE, AlgebraicGeometry.Scheme.Opens.ι_app_self, AlgebraicGeometry.Scheme.Opens.topIso_inv]
     exact (X.presheaf.map_comp _ _).symm.trans
       (congrArg X.presheaf.map (Subsingleton.elim _ _))
   have h2 : U.ι.appLE U ⊤ U.ι_preimage_self.ge ≫ σ₁.appTop = (σ₁ ≫ U.ι).appLE U ⊤ (by simp) := by
     rw [← AlgebraicGeometry.appLE_top_top_eq_appTop σ₁ (by simp)]
-    exact Scheme.Hom.appLE_comp_appLE σ₁ U.ι _ _ _ _ _
+    exact AlgebraicGeometry.Scheme.Hom.appLE_comp_appLE σ₁ U.ι _ _ _ _ _
   rw [← happ]
   exact ConcreteCategory.congr_hom h2 f
 
 /-- **A ratio by a section nonvanishing along a morphism, of a section killed by that morphism,
 is killed by it.** If `z : Y ⟶ X` lands in `X_u` through `σ₁` and the pullback of `w` along `z`
 is zero, then `σ₁` kills the ratio `w / u` on `X_u`. -/
-theorem appTop_div_eq_zero {Y : Scheme.{u}} (u w : Γ(M, ⊤))
+theorem appTop_div_eq_zero {Y : AlgebraicGeometry.Scheme.{u}} (u w : Γ(M, ⊤))
     (σ₁ : Y ⟶ (nonvanishingOpen X M u).toScheme)
     (hw : pullbackSectionHom (σ₁ ≫ (nonvanishingOpen X M u).ι) M ⊤ ⊤ (by simp) w = 0) :
     σ₁.appTop ((nonvanishingOpen X M u).topIso.inv
@@ -132,7 +134,7 @@ theorem appTop_div_eq_zero {Y : Scheme.{u}} (u w : Γ(M, ⊤))
   have hU : (⊤ : Y.Opens) ≤ (σ₁ ≫ (nonvanishingOpen X M u).ι) ⁻¹ᵁ (nonvanishingOpen X M u) := by
     intro y _
     change (σ₁ ≫ (nonvanishingOpen X M u).ι) y ∈ (nonvanishingOpen X M u)
-    rw [Scheme.Hom.comp_apply]
+    rw [AlgebraicGeometry.Scheme.Hom.comp_apply]
     exact (σ₁ y).property
   have h1 := congrArg
     (pullbackSectionHom (σ₁ ≫ (nonvanishingOpen X M u).ι) M (nonvanishingOpen X M u) ⊤ hU) hf
@@ -146,25 +148,25 @@ theorem appTop_div_eq_zero {Y : Scheme.{u}} (u w : Γ(M, ⊤))
   rw [e1, e2, hw] at h1
   set Pu := pullbackSectionHom (σ₁ ≫ (nonvanishingOpen X M u).ι) M ⊤ ⊤ (by simp) u with hPu
   have hnv : (⊤ : Y.Opens) ≤ nonvanishingOpen Y
-      ((Scheme.Modules.pullback (σ₁ ≫ (nonvanishingOpen X M u).ι)).obj M) Pu := by
+      ((AlgebraicGeometry.Scheme.Modules.pullback (σ₁ ≫ (nonvanishingOpen X M u).ι)).obj M) Pu := by
     intro y _
     change y ∈ Stacks.Ample.nonvanishingLocus _ Pu
     rw [hPu, Stacks.AlgebraicGeometry.ProjChartRatioPullback.pullbackSectionHom_top]
     refine (Stacks.NonvanishingPullback.mem_nonvanishingLocus_pullback_iff
       (σ₁ ≫ (nonvanishingOpen X M u).ι) M u y).mpr (hU (show y ∈ (⊤ : Y.Opens) from trivial))
   have hres : resT (⊤ : Y.Opens) Pu = Pu := by
-    change ((Scheme.Modules.pullback (σ₁ ≫ (nonvanishingOpen X M u).ι)).obj M).presheaf.map
+    change ((AlgebraicGeometry.Scheme.Modules.pullback (σ₁ ≫ (nonvanishingOpen X M u).ι)).obj M).presheaf.map
       (homOfLE le_top).op Pu = Pu
     rw [show (homOfLE (le_top : (⊤ : Y.Opens) ≤ ⊤)).op = 𝟙 _ from rfl,
       CategoryTheory.Functor.map_id]
     rfl
-  have hc := eq_of_smul_eq_smul Pu hnv
+  have hc := ProjectiveFromSections.eq_of_smul_eq_smul Pu hnv
     (a := (σ₁ ≫ (nonvanishingOpen X M u).ι).appLE (nonvanishingOpen X M u) ⊤ hU f) (b := 0)
     (by rw [hres, h1, zero_smul])
   rwa [appTop_topIso_inv]
 
 /-- **The ratio `s_k / s_i` on the chart of `s_i` is killed by a morphism killing `s_k`.** -/
-theorem appTop_chartRatio_eq_zero {Y : Scheme.{u}} {n : ℕ} (s : Fin (n + 1) → Γ(M, ⊤))
+theorem appTop_chartRatio_eq_zero {Y : AlgebraicGeometry.Scheme.{u}} {n : ℕ} (s : Fin (n + 1) → Γ(M, ⊤))
     (i k : Fin (n + 1)) (σ₁ : Y ⟶ (nvCover s i).toScheme)
     (hw : pullbackSectionHom (σ₁ ≫ (nvCover s i).ι) M ⊤ ⊤ (by simp) (s k) = 0) :
     σ₁.appTop (Stacks.ProjectiveFromSections.chartRatio s i k) = 0 :=
@@ -174,12 +176,12 @@ end Nonvanishing
 
 section Fibre
 
-variable {k : Type u} [Field k] {X : Scheme.{u}} [X.Over (Spec (.of k))]
-  [IsProper (X ↘ Spec (.of k))] [SmoothOfRelativeDimension 1 (X ↘ Spec (.of k))]
-  (h0 : Module.finrank k (structureSheafCohomology (X ↘ Spec (.of k)) 0) = 1)
-  (hg : genus (X ↘ Spec (.of k)) = 1) (p : Spec (.of k) ⟶ X) (hp : p ≫ (X ↘ Spec (.of k)) = 𝟙 _)
-  [IsEffectiveCartierDivisor (Scheme.IdealSheafData.vanishingIdeal
-    (⟨{point p}, isClosed_point (X ↘ Spec (.of k)) p hp⟩ : Closeds X) ^ 1)]
+variable {k : Type u} [Field k] {X : AlgebraicGeometry.Scheme.{u}} [X.Over (AlgebraicGeometry.Spec (.of k))]
+  [AlgebraicGeometry.IsProper (X ↘ AlgebraicGeometry.Spec (.of k))] [AlgebraicGeometry.SmoothOfRelativeDimension 1 (X ↘ AlgebraicGeometry.Spec (.of k))]
+  (h0 : Module.finrank k (structureSheafCohomology (X ↘ AlgebraicGeometry.Spec (.of k)) 0) = 1)
+  (hg : genus (X ↘ AlgebraicGeometry.Spec (.of k)) = 1) (p : AlgebraicGeometry.Spec (.of k) ⟶ X) (hp : p ≫ (X ↘ AlgebraicGeometry.Spec (.of k)) = 𝟙 _)
+  [IsEffectiveCartierDivisor (AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal
+    (⟨{point p}, isClosed_point (X ↘ AlgebraicGeometry.Spec (.of k)) p hp⟩ : Closeds X) ^ 1)]
 
 include h0 hg in
 /-- **A section of `𝒪_X(3p)` not divisible by `s` does not vanish at `p`.** -/
@@ -187,8 +189,8 @@ theorem point_mem_nonvanishingOpen {y : Γ(natTensorPow (pointDivisorSheaf p hp 
     (hy : ∀ t : Γ(natTensorPow (pointDivisorSheaf p hp 1) 2, ⊤),
       mulSections _ (pointSectionOne p hp) t ≠ y) :
     point p ∈ nonvanishingOpen X (natTensorPow (pointDivisorSheaf p hp 1) 3) y := by
-  have := isIntegral (X ↘ Spec (.of k)) h0
-  have := isDiscreteValuationRing_stalk (X ↘ Spec (.of k)) h0 p hp
+  have := isIntegral (X ↘ AlgebraicGeometry.Spec (.of k)) h0
+  have := isDiscreteValuationRing_stalk (X ↘ AlgebraicGeometry.Spec (.of k)) h0 p hp
   have h := ord_ringElt_eq_zero h0 hg p hp (n := 2) y hy
   change ringOrd _ (point p) _ = _ at h
   rw [ringOrd_of] at h
@@ -201,21 +203,22 @@ end Fibre
 end AlgebraicGeometry.GenusOne
 
 namespace AlgebraicGeometry.ModuliEllipticCurves.PointedFamily
+open scoped _root_.AlgebraicGeometry
 
 section Field
 
-variable {k : Type u} [Field k] (F : PointedFamily (Spec (.of k))) [IsProper F.map]
-  [SmoothOfRelativeDimension 1 F.map]
+variable {k : Type u} [Field k] (F : PointedFamily (AlgebraicGeometry.Spec (.of k))) [AlgebraicGeometry.IsProper F.map]
+  [AlgebraicGeometry.SmoothOfRelativeDimension 1 F.map]
   (h0 : Module.finrank k (structureSheafCohomology F.map 0) = 1) (h1 : genus F.map = 1)
 
 include h0 h1 in
 /-- The fibre statement for an invertible module equal to `𝒪(0(Spec k))`. -/
 theorem zero_mem_nonvanishingOpen_of_eq
-    [IsEffectiveCartierDivisor (Scheme.IdealSheafData.vanishingIdeal
+    [IsEffectiveCartierDivisor (AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal
       (⟨{GenusOne.point F.zero}, GenusOne.isClosed_point F.map F.zero F.zero_map⟩ :
         Closeds F.total) ^ 1)]
     (L : F.total.Modules) [Stacks.Ample.IsInvertibleModule F.total L]
-    (hL : L = modulesInvertibleSheaf (Scheme.IdealSheafData.vanishingIdeal
+    (hL : L = modulesInvertibleSheaf (AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal
       (⟨{GenusOne.point F.zero}, GenusOne.isClosed_point F.map F.zero F.zero_map⟩ :
         Closeds F.total) ^ 1))
     (σ : Γ(natTensorPow L 1, ⊤)) (hσ : HEq σ (globalSection F.total _
@@ -226,9 +229,9 @@ theorem zero_mem_nonvanishingOpen_of_eq
         q ∈ nonvanishingOpen F.total (natTensorPow L 3) (cube L σ) := by
   subst hL
   obtain rfl := eq_of_heq hσ
-  let : F.total.Over (Spec (.of k)) := ⟨F.map⟩
-  have : IsProper (F.total ↘ Spec (.of k)) := ‹IsProper F.map›
-  have : SmoothOfRelativeDimension 1 (F.total ↘ Spec (.of k)) := ‹_›
+  let : F.total.Over (AlgebraicGeometry.Spec (.of k)) := ⟨F.map⟩
+  have : AlgebraicGeometry.IsProper (F.total ↘ AlgebraicGeometry.Spec (.of k)) := ‹AlgebraicGeometry.IsProper F.map›
+  have : AlgebraicGeometry.SmoothOfRelativeDimension 1 (F.total ↘ AlgebraicGeometry.Spec (.of k)) := ‹_›
   have h := GenusOne.point_mem_nonvanishingOpen h0 h1 F.zero F.zero_map
     (fun t ht => hy ⟨t, ht⟩)
   refine ⟨h, fun q => ?_⟩
@@ -246,9 +249,9 @@ theorem zero_mem_nonvanishingOpen {y : Γ(natTensorPow F.zeroSheaf 3, ⊤)}
       ∀ q : F.total, q ∈ nonvanishingOpen F.total (natTensorPow F.zeroSheaf 3) y ∨
         q ∈ nonvanishingOpen F.total (natTensorPow F.zeroSheaf 3)
           (cube F.zeroSheaf F.zeroSection) := by
-  let : F.total.Over (Spec (.of k)) := ⟨F.map⟩
-  have : IsProper (F.total ↘ Spec (.of k)) := ‹IsProper F.map›
-  have : SmoothOfRelativeDimension 1 (F.total ↘ Spec (.of k)) := ‹_›
+  let : F.total.Over (AlgebraicGeometry.Spec (.of k)) := ⟨F.map⟩
+  have : AlgebraicGeometry.IsProper (F.total ↘ AlgebraicGeometry.Spec (.of k)) := ‹AlgebraicGeometry.IsProper F.map›
+  have : AlgebraicGeometry.SmoothOfRelativeDimension 1 (F.total ↘ AlgebraicGeometry.Spec (.of k)) := ‹_›
   have := GenusOne.isEffectiveCartierDivisor_pow F.map h0 F.zero F.zero_map 1
   exact F.zero_mem_nonvanishingOpen_of_eq h0 h1 F.zeroSheaf
     (congrArg invertibleSheaf' F.zeroDivisor_eq_pointDivisor) F.zeroSection
@@ -265,8 +268,8 @@ end Field
 
 section Restriction
 
-variable {S T : Scheme.{u}} (E : PointedFamily S) [IsSeparated E.map]
-  [SmoothOfRelativeDimension 1 E.map]
+variable {S T : AlgebraicGeometry.Scheme.{u}} (E : PointedFamily S) [AlgebraicGeometry.IsSeparated E.map]
+  [AlgebraicGeometry.SmoothOfRelativeDimension 1 E.map]
 
 /-- `O(0)` of a pulled-back family is invertible, with the total space spelled as the pullback
 (instance search does not see through `PointedFamily.total` of `PointedFamily.pullback`). -/
@@ -358,7 +361,7 @@ section Affine
 /-- The point of `Spec A` under the closed point of `Spec κ(p)` is `p`. -/
 theorem SpecMap_algebraMap_residueField_closedPoint {A : Type u} [CommRing A] (p : Ideal A)
     [p.IsPrime] :
-    ((Spec.map (CommRingCat.ofHom (algebraMap A p.ResidueField)))
+    ((AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap A p.ResidueField)))
       (IsLocalRing.closedPoint p.ResidueField)).asIdeal = p := by
   change Ideal.comap (algebraMap A p.ResidueField)
     (IsLocalRing.maximalIdeal p.ResidueField) = p
@@ -368,37 +371,37 @@ theorem SpecMap_algebraMap_residueField_closedPoint {A : Type u} [CommRing A] (p
 /-- **`Spec B ⟶ Spec A` lands in `D(a)` when `a` becomes a unit in `B`.** -/
 theorem SpecMap_preimage_basicOpen_eq_top {A B : Type u} [CommRing A] [CommRing B] (φ : A →+* B)
     {a : A} (hu : IsUnit (φ a)) :
-    Spec.map (CommRingCat.ofHom φ) ⁻¹ᵁ
-      (Spec (CommRingCat.of A)).basicOpen ((Scheme.ΓSpecIso (CommRingCat.of A)).inv a) = ⊤ := by
-  rw [Scheme.preimage_basicOpen]
-  apply Scheme.basicOpen_of_isUnit
-  have h := congrArg (fun f => f.hom a) (Scheme.ΓSpecIso_inv_naturality (CommRingCat.ofHom φ))
+    AlgebraicGeometry.Spec.map (CommRingCat.ofHom φ) ⁻¹ᵁ
+      (AlgebraicGeometry.Spec (CommRingCat.of A)).basicOpen ((AlgebraicGeometry.Scheme.ΓSpecIso (CommRingCat.of A)).inv a) = ⊤ := by
+  rw [AlgebraicGeometry.Scheme.preimage_basicOpen]
+  apply AlgebraicGeometry.Scheme.basicOpen_of_isUnit
+  have h := congrArg (fun f => f.hom a) (AlgebraicGeometry.Scheme.ΓSpecIso_inv_naturality (CommRingCat.ofHom φ))
   simp only [CommRingCat.hom_comp, RingHom.comp_apply, CommRingCat.hom_ofHom] at h
-  have hu' : IsUnit ((Scheme.ΓSpecIso (CommRingCat.of B)).inv.hom (φ a)) := hu.map _
+  have hu' : IsUnit ((AlgebraicGeometry.Scheme.ΓSpecIso (CommRingCat.of B)).inv.hom (φ a)) := hu.map _
   rwa [h] at hu'
 
 /-- **A function nonvanishing at the closed point of `Spec κ(p)` does not lie in `p`.** -/
 private theorem ΓSpecIso_hom_notMem_of_mem_basicOpen {A : Type u} [CommRing A] (p : Ideal A)
-    [p.IsPrime] {r : Γ(Spec (CommRingCat.of A), ⊤)}
-    (h : Spec.map (CommRingCat.ofHom (algebraMap A p.ResidueField))
-      (IsLocalRing.closedPoint p.ResidueField) ∈ (Spec (CommRingCat.of A)).basicOpen r) :
-    (Scheme.ΓSpecIso (CommRingCat.of A)).hom r ∉ p := by
-  rw [← (Scheme.ΓSpecIso (CommRingCat.of A)).hom_inv_id_apply r, basicOpen_eq_of_affine] at h
+    [p.IsPrime] {r : Γ(AlgebraicGeometry.Spec (CommRingCat.of A), ⊤)}
+    (h : AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap A p.ResidueField))
+      (IsLocalRing.closedPoint p.ResidueField) ∈ (AlgebraicGeometry.Spec (CommRingCat.of A)).basicOpen r) :
+    (AlgebraicGeometry.Scheme.ΓSpecIso (CommRingCat.of A)).hom r ∉ p := by
+  rw [← (AlgebraicGeometry.Scheme.ΓSpecIso (CommRingCat.of A)).hom_inv_id_apply r, AlgebraicGeometry.basicOpen_eq_of_affine] at h
   have := (PrimeSpectrum.mem_basicOpen _ _).mp h
   rwa [SpecMap_algebraMap_residueField_closedPoint] at this
 
 /-- **`Spec B ⟶ Spec A` lands in `D(r)` when `r` becomes a unit in `B`.** -/
 private theorem SpecMap_preimage_basicOpen_eq_top_of_isUnit {A B : Type u} [CommRing A] [CommRing B]
-    (φ : A →+* B) {r : Γ(Spec (CommRingCat.of A), ⊤)}
-    (hu : IsUnit (φ ((Scheme.ΓSpecIso (CommRingCat.of A)).hom r))) :
-    Spec.map (CommRingCat.ofHom φ) ⁻¹ᵁ (Spec (CommRingCat.of A)).basicOpen r = ⊤ := by
-  rw [← (Scheme.ΓSpecIso (CommRingCat.of A)).hom_inv_id_apply r]
+    (φ : A →+* B) {r : Γ(AlgebraicGeometry.Spec (CommRingCat.of A), ⊤)}
+    (hu : IsUnit (φ ((AlgebraicGeometry.Scheme.ΓSpecIso (CommRingCat.of A)).hom r))) :
+    AlgebraicGeometry.Spec.map (CommRingCat.ofHom φ) ⁻¹ᵁ (AlgebraicGeometry.Spec (CommRingCat.of A)).basicOpen r = ⊤ := by
+  rw [← (AlgebraicGeometry.Scheme.ΓSpecIso (CommRingCat.of A)).hom_inv_id_apply r]
   exact SpecMap_preimage_basicOpen_eq_top φ hu
 
 /-- **Rescaling `y` by a unit of `B` does not change its nonvanishing open after base change.** -/
 private theorem nonvanishingOpen_smul_restrictSection {A B : Type u} [CommRing A] [CommRing B]
-    (E : PointedFamily (Spec (.of A))) [IsProper E.map] [SmoothOfRelativeDimension 1 E.map]
-    (g : Spec (.of B) ⟶ Spec (.of A)) (v : Bˣ) (y : Γ(natTensorPow E.zeroSheaf 3, ⊤)) :
+    (E : PointedFamily (AlgebraicGeometry.Spec (.of A))) [AlgebraicGeometry.IsProper E.map] [AlgebraicGeometry.SmoothOfRelativeDimension 1 E.map]
+    (g : AlgebraicGeometry.Spec (.of B) ⟶ AlgebraicGeometry.Spec (.of A)) (v : Bˣ) (y : Γ(natTensorPow E.zeroSheaf 3, ⊤)) :
     letI := Stacks.Cech.sectionsModule (E.pullback g).map
       (natTensorPow (E.pullback g).zeroSheaf 3) ⊤
     nonvanishingOpen (E.pullback g).total (natTensorPow (E.pullback g).zeroSheaf 3)
@@ -413,55 +416,55 @@ over `Spec A`, proper and smooth of relative dimension one, whose fibre at the p
 of genus one, and `y` a section of `O(0)^{⊗ 3}` whose restriction to the fibre is not a multiple
 of `s`. There is `r ∉ p` such that after any base change `A ⟶ B` inverting `r`, and rescaling by
 a unit of `B`, the nonvanishing opens of `s x, y, s³` cover the total space. -/
-theorem exists_isOpenCover_nvCover {A : Type u} [CommRing A] (E : PointedFamily (Spec (.of A)))
-    [IsProper E.map] [SmoothOfRelativeDimension 1 E.map] (p : Ideal A) [p.IsPrime]
+theorem exists_isOpenCover_nvCover {A : Type u} [CommRing A] (E : PointedFamily (AlgebraicGeometry.Spec (.of A)))
+    [AlgebraicGeometry.IsProper E.map] [AlgebraicGeometry.SmoothOfRelativeDimension 1 E.map] (p : Ideal A) [p.IsPrime]
     (h0 : Module.finrank p.ResidueField (structureSheafCohomology
-      (E.pullback (Spec.map (CommRingCat.ofHom (algebraMap A p.ResidueField)))).map 0) = 1)
-    (h1 : genus (E.pullback (Spec.map (CommRingCat.ofHom (algebraMap A p.ResidueField)))).map = 1)
+      (E.pullback (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap A p.ResidueField)))).map 0) = 1)
+    (h1 : genus (E.pullback (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap A p.ResidueField)))).map = 1)
     (x : Γ(natTensorPow E.zeroSheaf 2, ⊤)) {y : Γ(natTensorPow E.zeroSheaf 3, ⊤)}
-    (hy : E.restrictSection (Spec.map (CommRingCat.ofHom (algebraMap A p.ResidueField))) 3 y ∉
+    (hy : E.restrictSection (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap A p.ResidueField))) 3 y ∉
       Set.range (mulSections
-        (E.pullback (Spec.map (CommRingCat.ofHom (algebraMap A p.ResidueField)))).zeroSheaf
+        (E.pullback (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap A p.ResidueField)))).zeroSheaf
         (m := 2)
-        (E.pullback (Spec.map (CommRingCat.ofHom (algebraMap A p.ResidueField)))).zeroSection)) :
+        (E.pullback (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap A p.ResidueField)))).zeroSection)) :
     ∃ r : A, r ∉ p ∧ ∀ {B : Type u} [CommRing B] (φ : A →+* B), IsUnit (φ r) → ∀ v : Bˣ,
-      letI := Stacks.Cech.sectionsModule (E.pullback (Spec.map (CommRingCat.ofHom φ))).map
-        (natTensorPow (E.pullback (Spec.map (CommRingCat.ofHom φ))).zeroSheaf 2) ⊤
-      letI := Stacks.Cech.sectionsModule (E.pullback (Spec.map (CommRingCat.ofHom φ))).map
-        (natTensorPow (E.pullback (Spec.map (CommRingCat.ofHom φ))).zeroSheaf 3) ⊤
+      letI := Stacks.Cech.sectionsModule (E.pullback (AlgebraicGeometry.Spec.map (CommRingCat.ofHom φ))).map
+        (natTensorPow (E.pullback (AlgebraicGeometry.Spec.map (CommRingCat.ofHom φ))).zeroSheaf 2) ⊤
+      letI := Stacks.Cech.sectionsModule (E.pullback (AlgebraicGeometry.Spec.map (CommRingCat.ofHom φ))).map
+        (natTensorPow (E.pullback (AlgebraicGeometry.Spec.map (CommRingCat.ofHom φ))).zeroSheaf 3) ⊤
       IsOpenCover (nvCover (![mulSections _
-          (E.pullback (Spec.map (CommRingCat.ofHom φ))).zeroSection
-          ((v : B) • E.restrictSection (Spec.map (CommRingCat.ofHom φ)) 2 x),
-        (v : B) • E.restrictSection (Spec.map (CommRingCat.ofHom φ)) 3 y,
-        cube _ (E.pullback (Spec.map (CommRingCat.ofHom φ))).zeroSection] :
-          Fin 3 → Γ(natTensorPow (E.pullback (Spec.map (CommRingCat.ofHom φ))).zeroSheaf 3,
+          (E.pullback (AlgebraicGeometry.Spec.map (CommRingCat.ofHom φ))).zeroSection
+          ((v : B) • E.restrictSection (AlgebraicGeometry.Spec.map (CommRingCat.ofHom φ)) 2 x),
+        (v : B) • E.restrictSection (AlgebraicGeometry.Spec.map (CommRingCat.ofHom φ)) 3 y,
+        cube _ (E.pullback (AlgebraicGeometry.Spec.map (CommRingCat.ofHom φ))).zeroSection] :
+          Fin 3 → Γ(natTensorPow (E.pullback (AlgebraicGeometry.Spec.map (CommRingCat.ofHom φ))).zeroSheaf 3,
             ⊤))) := by
-  set gp := Spec.map (CommRingCat.ofHom (algebraMap A p.ResidueField))
+  set gp := AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap A p.ResidueField))
   set V := nonvanishingOpen E.total (natTensorPow E.zeroSheaf 3) y ⊔
     nonvanishingOpen E.total (natTensorPow E.zeroSheaf 3) (cube E.zeroSheaf E.zeroSection)
   obtain ⟨-, hcov⟩ := (E.pullback gp).zero_mem_nonvanishingOpen h0 h1 hy
   have hfib : ∀ e : E.total, E.map e = gp (IsLocalRing.closedPoint p.ResidueField) → e ∈ V := by
     intro e he
-    obtain ⟨z, hz, -⟩ := Scheme.Pullback.exists_preimage_pullback e _ he
+    obtain ⟨z, hz, -⟩ := AlgebraicGeometry.Scheme.Pullback.exists_preimage_pullback e _ he
     rcases hcov z with h | h
     · rw [nonvanishingOpen_restrictSection] at h
       exact Or.inl (hz ▸ h)
     · rw [nonvanishingOpen_cube_pullback] at h
       exact Or.inr (hz ▸ h)
   obtain ⟨r₁, hpt, hle⟩ := exists_mem_basicOpen_preimage_le E.map V _ hfib
-  refine ⟨(Scheme.ΓSpecIso (CommRingCat.of A)).hom r₁,
+  refine ⟨(AlgebraicGeometry.Scheme.ΓSpecIso (CommRingCat.of A)).hom r₁,
     ΓSpecIso_hom_notMem_of_mem_basicOpen p hpt, fun {B} _ φ hu v => ?_⟩
   have htop := SpecMap_preimage_basicOpen_eq_top_of_isUnit φ hu
-  set g := Spec.map (CommRingCat.ofHom φ)
+  set g := AlgebraicGeometry.Spec.map (CommRingCat.ofHom φ)
   unfold IsOpenCover
   rw [eq_top_iff]
   intro z _
   rw [Opens.mem_iSup]
-  have hz : E.map (Limits.pullback.fst E.map g z) ∈ (Spec (CommRingCat.of A)).basicOpen r₁ := by
+  have hz : E.map (Limits.pullback.fst E.map g z) ∈ (AlgebraicGeometry.Spec (CommRingCat.of A)).basicOpen r₁ := by
     have h := congrArg (fun f => f z) (Limits.pullback.condition (f := E.map) (g := g))
-    simp only [Scheme.Hom.comp_apply] at h
+    simp only [AlgebraicGeometry.Scheme.Hom.comp_apply] at h
     rw [h]
-    exact htop.ge (show Limits.pullback.snd E.map g z ∈ (⊤ : (Spec (CommRingCat.of B)).Opens)
+    exact htop.ge (show Limits.pullback.snd E.map g z ∈ (⊤ : (AlgebraicGeometry.Spec (CommRingCat.of B)).Opens)
       from trivial)
   rcases hle hz with h | h
   · exact ⟨1, (nonvanishingOpen_smul_restrictSection E g v y).ge h⟩
@@ -472,63 +475,63 @@ theorem exists_isOpenCover_nvCover {A : Type u} [CommRing A] (E : PointedFamily 
 such that after any base change `A ⟶ B` inverting `r`, and rescaling by a unit of `B`, the zero
 section factors through the nonvanishing open of `y`, and there the ratios `s x / y` and
 `s³ / y` pull back to zero. -/
-theorem exists_zero_lift_nvCover {A : Type u} [CommRing A] (E : PointedFamily (Spec (.of A)))
-    [IsProper E.map] [SmoothOfRelativeDimension 1 E.map] (p : Ideal A) [p.IsPrime]
+theorem exists_zero_lift_nvCover {A : Type u} [CommRing A] (E : PointedFamily (AlgebraicGeometry.Spec (.of A)))
+    [AlgebraicGeometry.IsProper E.map] [AlgebraicGeometry.SmoothOfRelativeDimension 1 E.map] (p : Ideal A) [p.IsPrime]
     (h0 : Module.finrank p.ResidueField (structureSheafCohomology
-      (E.pullback (Spec.map (CommRingCat.ofHom (algebraMap A p.ResidueField)))).map 0) = 1)
-    (h1 : genus (E.pullback (Spec.map (CommRingCat.ofHom (algebraMap A p.ResidueField)))).map = 1)
+      (E.pullback (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap A p.ResidueField)))).map 0) = 1)
+    (h1 : genus (E.pullback (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap A p.ResidueField)))).map = 1)
     (x : Γ(natTensorPow E.zeroSheaf 2, ⊤)) {y : Γ(natTensorPow E.zeroSheaf 3, ⊤)}
-    (hy : E.restrictSection (Spec.map (CommRingCat.ofHom (algebraMap A p.ResidueField))) 3 y ∉
+    (hy : E.restrictSection (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap A p.ResidueField))) 3 y ∉
       Set.range (mulSections
-        (E.pullback (Spec.map (CommRingCat.ofHom (algebraMap A p.ResidueField)))).zeroSheaf
+        (E.pullback (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap A p.ResidueField)))).zeroSheaf
         (m := 2)
-        (E.pullback (Spec.map (CommRingCat.ofHom (algebraMap A p.ResidueField)))).zeroSection)) :
+        (E.pullback (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap A p.ResidueField)))).zeroSection)) :
     ∃ r : A, r ∉ p ∧ ∀ {B : Type u} [CommRing B] (φ : A →+* B), IsUnit (φ r) → ∀ v : Bˣ,
-      letI := Stacks.Cech.sectionsModule (E.pullback (Spec.map (CommRingCat.ofHom φ))).map
-        (natTensorPow (E.pullback (Spec.map (CommRingCat.ofHom φ))).zeroSheaf 2) ⊤
-      letI := Stacks.Cech.sectionsModule (E.pullback (Spec.map (CommRingCat.ofHom φ))).map
-        (natTensorPow (E.pullback (Spec.map (CommRingCat.ofHom φ))).zeroSheaf 3) ⊤
-      let s : Fin 3 → Γ(natTensorPow (E.pullback (Spec.map (CommRingCat.ofHom φ))).zeroSheaf 3,
-          ⊤) := ![mulSections _ (E.pullback (Spec.map (CommRingCat.ofHom φ))).zeroSection
-          ((v : B) • E.restrictSection (Spec.map (CommRingCat.ofHom φ)) 2 x),
-        (v : B) • E.restrictSection (Spec.map (CommRingCat.ofHom φ)) 3 y,
-        cube _ (E.pullback (Spec.map (CommRingCat.ofHom φ))).zeroSection]
-      ∃ σ₁ : Spec (.of B) ⟶ (nvCover s 1).toScheme,
-        σ₁ ≫ (nvCover s 1).ι = (E.pullback (Spec.map (CommRingCat.ofHom φ))).zero ∧
+      letI := Stacks.Cech.sectionsModule (E.pullback (AlgebraicGeometry.Spec.map (CommRingCat.ofHom φ))).map
+        (natTensorPow (E.pullback (AlgebraicGeometry.Spec.map (CommRingCat.ofHom φ))).zeroSheaf 2) ⊤
+      letI := Stacks.Cech.sectionsModule (E.pullback (AlgebraicGeometry.Spec.map (CommRingCat.ofHom φ))).map
+        (natTensorPow (E.pullback (AlgebraicGeometry.Spec.map (CommRingCat.ofHom φ))).zeroSheaf 3) ⊤
+      let s : Fin 3 → Γ(natTensorPow (E.pullback (AlgebraicGeometry.Spec.map (CommRingCat.ofHom φ))).zeroSheaf 3,
+          ⊤) := ![mulSections _ (E.pullback (AlgebraicGeometry.Spec.map (CommRingCat.ofHom φ))).zeroSection
+          ((v : B) • E.restrictSection (AlgebraicGeometry.Spec.map (CommRingCat.ofHom φ)) 2 x),
+        (v : B) • E.restrictSection (AlgebraicGeometry.Spec.map (CommRingCat.ofHom φ)) 3 y,
+        cube _ (E.pullback (AlgebraicGeometry.Spec.map (CommRingCat.ofHom φ))).zeroSection]
+      ∃ σ₁ : AlgebraicGeometry.Spec (.of B) ⟶ (nvCover s 1).toScheme,
+        σ₁ ≫ (nvCover s 1).ι = (E.pullback (AlgebraicGeometry.Spec.map (CommRingCat.ofHom φ))).zero ∧
           σ₁.appTop (Stacks.ProjectiveFromSections.chartRatio s 1 0) = 0 ∧
           σ₁.appTop (Stacks.ProjectiveFromSections.chartRatio s 1 2) = 0 := by
-  set gp := Spec.map (CommRingCat.ofHom (algebraMap A p.ResidueField))
+  set gp := AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap A p.ResidueField))
   set N := nonvanishingOpen E.total (natTensorPow E.zeroSheaf 3) y
   obtain ⟨hz0, -⟩ := (E.pullback gp).zero_mem_nonvanishingOpen h0 h1 hy
   rw [nonvanishingOpen_restrictSection] at hz0
-  have hzero : ∀ {T : Scheme.{u}} (g : T ⟶ Spec (.of A)) (t : T),
+  have hzero : ∀ {T : AlgebraicGeometry.Scheme.{u}} (g : T ⟶ AlgebraicGeometry.Spec (.of A)) (t : T),
       Limits.pullback.fst E.map g ((E.pullback g).zero t) = E.zero (g t) := fun {T} g t => by
-    rw [← Scheme.Hom.comp_apply, ← Scheme.Hom.comp_apply]
+    rw [← AlgebraicGeometry.Scheme.Hom.comp_apply, ← AlgebraicGeometry.Scheme.Hom.comp_apply]
     exact congrArg (fun f : T ⟶ E.total => f t)
       (Limits.pullback.lift_fst (g ≫ E.zero) (𝟙 T) _)
   have hpt : gp (IsLocalRing.closedPoint p.ResidueField) ∈ E.zero ⁻¹ᵁ N := by
     change Limits.pullback.fst E.map gp ((E.pullback gp).zero _) ∈ N at hz0
     exact (congrArg (· ∈ N) (hzero gp _)).mp hz0
   obtain ⟨_, ⟨r₂, rfl⟩, hpt₂, hle₂⟩ := Opens.isBasis_iff_nbhd.mp
-    (isBasis_basicOpen (Spec (CommRingCat.of A))) hpt
-  refine ⟨(Scheme.ΓSpecIso (CommRingCat.of A)).hom r₂,
+    (AlgebraicGeometry.isBasis_basicOpen (AlgebraicGeometry.Spec (CommRingCat.of A))) hpt
+  refine ⟨(AlgebraicGeometry.Scheme.ΓSpecIso (CommRingCat.of A)).hom r₂,
     ΓSpecIso_hom_notMem_of_mem_basicOpen p hpt₂, fun {B} _ φ hu v => ?_⟩
   have htop := SpecMap_preimage_basicOpen_eq_top_of_isUnit φ hu
-  set g := Spec.map (CommRingCat.ofHom φ)
-  refine ⟨IsOpenImmersion.lift _ (E.pullback g).zero ?hr, IsOpenImmersion.lift_fac _ _ _, ?_, ?_⟩
+  set g := AlgebraicGeometry.Spec.map (CommRingCat.ofHom φ)
+  refine ⟨AlgebraicGeometry.IsOpenImmersion.lift _ (E.pullback g).zero ?hr, AlgebraicGeometry.IsOpenImmersion.lift_fac _ _ _, ?_, ?_⟩
   case hr =>
-    rw [Scheme.Opens.range_ι]
+    rw [AlgebraicGeometry.Scheme.Opens.range_ι]
     rintro _ ⟨t, rfl⟩
     refine (nonvanishingOpen_smul_restrictSection E g v y).ge ?_
     change Limits.pullback.fst E.map g ((E.pullback g).zero t) ∈ N
     rw [hzero]
-    exact hle₂ (htop.ge (show t ∈ (⊤ : (Spec (CommRingCat.of B)).Opens) from trivial))
+    exact hle₂ (htop.ge (show t ∈ (⊤ : (AlgebraicGeometry.Spec (CommRingCat.of B)).Opens) from trivial))
   · refine GenusOne.appTop_chartRatio_eq_zero _ 1 0 _ ?_
-    rw [IsOpenImmersion.lift_fac]
+    rw [AlgebraicGeometry.IsOpenImmersion.lift_fac]
     exact (E.pullback g).pullbackSectionHom_zero_mulSections_zeroSection (m := 2)
       ((Stacks.Cech.baseRingHom (E.pullback g).map ⊤).hom (v : B) • E.restrictSection g 2 x)
   · refine GenusOne.appTop_chartRatio_eq_zero _ 1 2 _ ?_
-    rw [IsOpenImmersion.lift_fac]
+    rw [AlgebraicGeometry.IsOpenImmersion.lift_fac]
     exact (E.pullback g).pullbackSectionHom_zero_cube
 
 end Affine
@@ -536,3 +539,4 @@ end Affine
 end AlgebraicGeometry.ModuliEllipticCurves.PointedFamily
 
 end
+end Stacks

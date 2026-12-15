@@ -57,8 +57,8 @@ every cohomology sheaf, and the comparison equivalence identifies the cohomology
 
 @[expose] public noncomputable section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits StrictlyPerfect
-open StacksDraft.DerivedModel
+open AlgebraicGeometry CategoryTheory CategoryTheory.Limits _root_.Stacks.StrictlyPerfect
+open _root_.Stacks.StacksDraft.DerivedModel
 
 universe u w z w' z'
 

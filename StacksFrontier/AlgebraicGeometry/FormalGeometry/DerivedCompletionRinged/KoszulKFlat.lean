@@ -100,17 +100,19 @@ The boundedness of the Koszul complex is `isZero_koszulPowerComplex_X_of_lt` of
 * [Stacks Project, Tag 0BLX](https://stacks.math.columbia.edu/tag/0BLX)
 -/
 
+namespace Stacks
 attribute [local instance high]
   CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
   CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u d
 
 namespace AlgebraicGeometry.RingedSite
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] Stacks.hasSheafCompose_forget₂_commRingCat
 
@@ -168,7 +170,7 @@ the iterated binary biproduct `𝒪^{⊕m}` is a retract of the finite free `�
 theorem isDirectSummandOfFiniteFree_of_isFiniteFreeSummand
     (M : SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf X.O))
     (hM : IsFiniteFreeSummand X M) :
-    _root_.IsDirectSummandOfFiniteFree (Stacks.SheafOfModules.Tensor.ringSheaf X.O) M := by
+    IsDirectSummandOfFiniteFree (Stacks.SheafOfModules.Tensor.ringSheaf X.O) M := by
   obtain ⟨m, ⟨ρ⟩⟩ := (isFiniteFreeSummand_iff_retract_biproduct X M).1 hM
   refine (isDirectSummandOfFiniteFree_iff_free (Stacks.SheafOfModules.Tensor.ringSheaf X.O) M).2
     ⟨m, ρ.i ≫ (freeIsoBiproductUnit X m).inv, (freeIsoBiproductUnit X m).hom ≫ ρ.r, ?_⟩
@@ -214,7 +216,7 @@ variable (X : RingedSite.{u, u, u})
   [HasWeakSheafify X.J AddCommGrpCat.{u}]
   [X.J.WEqualsLocallyBijective AddCommGrpCat.{u}]
   [HasWeakSheafify X.J CommRingCat.{u}] {r : ℕ}
-  (f : Fin r → Presheaf.globalSections (X.O.obj ⋙ forget CommRingCat.{u}))
+  (f : Fin r → CategoryTheory.Presheaf.globalSections (X.O.obj ⋙ forget CommRingCat.{u}))
 
 omit [HasSheafify X.J AddCommGrpCat.{u}] [HasWeakSheafify X.J AddCommGrpCat.{u}]
   [X.J.WEqualsLocallyBijective AddCommGrpCat.{u}] [HasWeakSheafify X.J CommRingCat.{u}] in
@@ -263,7 +265,7 @@ omit [HasWeakSheafify X.J CommRingCat.{u}] in
 complex is strictly perfect, and a strictly perfect complex is K-flat by [Stacks, Tag 06YQ]. -/
 theorem isKFlat_sheafHomComplex_structureSheaf
     (E : CochainComplex (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf X.O)) ℤ)
-    (hE : _root_.IsStrictlyPerfect (Stacks.SheafOfModules.Tensor.ringSheaf X.O) E) :
+    (hE : IsStrictlyPerfect (Stacks.SheafOfModules.Tensor.ringSheaf X.O) E) :
     Stacks.SheafOfModules.IsKFlat X.O (sheafHomComplex X E (structureSheafComplex X)).obj :=
   kFlat_of_isStrictlyPerfect X (sheafHomComplex X E (structureSheafComplex X)).obj
     (isStrictlyPerfect_sheafHomComplex_structureSheaf X E hE)
@@ -279,7 +281,7 @@ omit [HasWeakSheafify X.J CommRingCat.{u}]
 perfect, and the internal Hom complex of a strictly perfect complex into the structure sheaf in
 degree zero is again strictly perfect. -/
 theorem isStrictlyPerfect_sheafHomComplex_koszulPowerComplex (n : ℕ) :
-    _root_.IsStrictlyPerfect (Stacks.SheafOfModules.Tensor.ringSheaf X.O)
+    IsStrictlyPerfect (Stacks.SheafOfModules.Tensor.ringSheaf X.O)
       (sheafHomComplex X (koszulPowerComplex X f n) (structureSheafComplex X)).obj :=
   isStrictlyPerfect_sheafHomComplex_structureSheaf X (koszulPowerComplex X f n)
     (isStrictlyPerfect_koszulPowerComplex X f n)
@@ -311,7 +313,7 @@ variable (X : RingedSite.{u, u, u})
   [X.J.WEqualsLocallyBijective AddCommGrpCat.{u}]
   [HasDerivedCategory.{d} (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf X.O))]
   (D : DerivedInternalHom.{u, d} X) {r : ℕ}
-  (f : Fin r → Presheaf.globalSections (X.O.obj ⋙ forget CommRingCat.{u}))
+  (f : Fin r → CategoryTheory.Presheaf.globalSections (X.O.obj ⋙ forget CommRingCat.{u}))
 
 /-- **[Stacks, Tag 08JH] at a Koszul source.** The canonical comparison from the class of the
 internal Hom complex `SheafHom•_𝒪(K^n, L)` to the derived internal Hom `R𝑆heafHom_𝒪(K^n, L)` is
@@ -389,7 +391,7 @@ theorem isIso_moduleGlobalSectionsDerivedUnit_app
       ((HomotopyCategory.quotient
           (SheafOfModules.{u} ((Stacks.SheafOfModules.Tensor.ringSheaf X.O)))
         (ComplexShape.up ℤ)).obj I)) :=
-    (Functor.hasPointwiseRightDerivedFunctor_and_isIso_app_of_exists_quasiIso_isKInjective
+    (CategoryTheory.Functor.hasPointwiseRightDerivedFunctor_and_isIso_app_of_exists_quasiIso_isKInjective
       (homotopyGlobalSectionsOver X A ρ)
       (fun K ↦ ⟨(Stacks.Injectives.kInjectiveResolutionFunctor
           (SheafOfModules.{u} ((Stacks.SheafOfModules.Tensor.ringSheaf X.O)))).obj K,
@@ -405,7 +407,7 @@ variable [HasSheafify X.J AddCommGrpCat.{u}]
   [HasWeakSheafify X.J AddCommGrpCat.{u}]
   [X.J.WEqualsLocallyBijective AddCommGrpCat.{u}]
   [HasWeakSheafify X.J CommRingCat.{u}] {r : ℕ}
-  (f : Fin r → Presheaf.globalSections (X.O.obj ⋙ forget CommRingCat.{u}))
+  (f : Fin r → CategoryTheory.Presheaf.globalSections (X.O.obj ⋙ forget CommRingCat.{u}))
   [(Stacks.SheafOfModules.Tensor.sheafTensor.{u, u, u} X.O).Additive]
   [∀ B, ((Stacks.SheafOfModules.Tensor.sheafTensor.{u, u, u} X.O).obj B).Additive]
   [∀ (K₁ K₂ : HomologicalComplex (SheafOfModules.{u}
@@ -437,3 +439,4 @@ end GlobalSections
 end AlgebraicGeometry.RingedSite
 
 end
+end Stacks

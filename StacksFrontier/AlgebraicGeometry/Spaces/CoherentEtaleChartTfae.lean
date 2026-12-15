@@ -85,15 +85,17 @@ universe of the coefficient rings.
 * [Stacks Project, Tag 04M0](https://stacks.math.columbia.edu/tag/04M0)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory Opposite
+open _root_.CategoryTheory Opposite
 
 universe u m
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     (F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u) (hF : IsAlgebraicSpace B S hS F)
 
 /-- **Coherence on the small étale site is tested on one surjective étale chart.**  A module on
@@ -132,7 +134,7 @@ module universe is free. -/
 theorem isCoherentOnSite_iff_forall_affine_over (M : Modules.{u, m} B S hS F hF) :
     SheafOfModules.IsCoherentOnSite M ↔
       ∀ U : (smallEtaleRingedSite B S hS F hF).C,
-        IsAffine ((BigFppfOver.toScheme B S hS).obj ((SmallEtale.toOver B S hS F).obj U)) →
+        AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj ((SmallEtale.toOver B S hS F).obj U)) →
         SheafOfModules.IsCoherentOnSite
           (R := (Stacks.SheafOfModules.Tensor.ringSheaf
             ((smallEtaleRingedSite B S hS F hF).over U).O)) (M.over U) :=
@@ -203,3 +205,4 @@ theorem forall_over_iff_exists_surjective_over (M : Modules.{u, m} B S hS F hF) 
 end AlgebraicGeometry.Space
 
 end
+end Stacks

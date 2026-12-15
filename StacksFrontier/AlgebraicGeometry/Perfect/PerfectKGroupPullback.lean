@@ -40,7 +40,7 @@ section
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits CategoryTheory.Pretriangulated
-open AlgebraicGeometry StrictlyPerfect
+open AlgebraicGeometry _root_.Stacks.StrictlyPerfect
 open Stacks.Cohomology.PerfectComplexes (IsPerfect)
 open Stacks.Cohomology.DerivedAdjunctionOnRingedSpaces (derivedPullback)
 
@@ -58,23 +58,28 @@ variable {X Y : RingedSpace.{u, u}} (f : X ⟶ Y)
 spaces `f : X ⟶ Y`, the restriction of `Lf^*` to perfect objects induces
 
 `f^* : K₀(D_perf(𝒪_Y)) ⟶ K₀(D_perf(𝒪_X))`. -/
-def perfectPullbackKZero :
-    K0 (ObjectProperty.FullSubcategory (IsPerfect.{u, u, u + 1} (X := Y))) →+
-      K0 (ObjectProperty.FullSubcategory (IsPerfect.{u, u, u + 1} (X := X))) :=
-  K0.mapSubcategory (IsPerfect.{u, u, u + 1} (X := Y)) (IsPerfect.{u, u, u + 1} (X := X))
+def _root_.Stacks.AlgebraicGeometry.RingedSpace.perfectPullbackKZero :
+    Stacks.CategoryTheory.Pretriangulated.K0 (ObjectProperty.FullSubcategory
+      (Stacks.Cohomology.PerfectComplexes.IsPerfect.{u, u, u + 1} (X := Y))) →+
+      Stacks.CategoryTheory.Pretriangulated.K0 (ObjectProperty.FullSubcategory
+        (Stacks.Cohomology.PerfectComplexes.IsPerfect.{u, u, u + 1} (X := X))) :=
+  Stacks.CategoryTheory.Pretriangulated.K0.mapSubcategory
+    (Stacks.Cohomology.PerfectComplexes.IsPerfect.{u, u, u + 1} (X := Y))
+    (Stacks.Cohomology.PerfectComplexes.IsPerfect.{u, u, u + 1} (X := X))
     (derivedPullback f)
-    (fun E hE => KFlatDerivedPullback.isPerfect_derivedPullback f E hE)
+    (fun E hE => Stacks.AlgebraicGeometry.RingedSpace.KFlatDerivedPullback.isPerfect_derivedPullback f E hE)
     (Stacks.Cohomology.KFlatDerivedPullback.derivedPullback_commShift f)
     (Stacks.Cohomology.KFlatDerivedPullback.derivedPullback_isTriangulated f)
 
 /-- `f^*` sends the class of a perfect object to the class of its derived pullback. -/
-@[simp] theorem perfectPullbackKZero_cls
-    (E : ObjectProperty.FullSubcategory (IsPerfect.{u, u, u + 1} (X := Y))) :
-    perfectPullbackKZero f (K0.cls E) =
-      K0.cls ⟨(derivedPullback f).obj E.obj,
-        KFlatDerivedPullback.isPerfect_derivedPullback f E.obj E.property⟩ := by
-  simp only [perfectPullbackKZero]
-  exact K0.mapSubcategory_cls _ _ _ _ _ _ E
+@[simp] theorem _root_.Stacks.AlgebraicGeometry.RingedSpace.perfectPullbackKZero_cls
+    (E : ObjectProperty.FullSubcategory
+      (Stacks.Cohomology.PerfectComplexes.IsPerfect.{u, u, u + 1} (X := Y))) :
+    Stacks.AlgebraicGeometry.RingedSpace.perfectPullbackKZero f (Stacks.CategoryTheory.Pretriangulated.K0.cls E) =
+      Stacks.CategoryTheory.Pretriangulated.K0.cls ⟨(derivedPullback f).obj E.obj,
+        Stacks.AlgebraicGeometry.RingedSpace.KFlatDerivedPullback.isPerfect_derivedPullback f E.obj E.property⟩ := by
+  simp only [Stacks.AlgebraicGeometry.RingedSpace.perfectPullbackKZero]
+  exact Stacks.CategoryTheory.Pretriangulated.K0.mapSubcategory_cls _ _ _ _ _ _ E
 
 end
 

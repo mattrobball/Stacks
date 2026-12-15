@@ -34,9 +34,10 @@ The underlying `𝒪_X`-module of `internalHomObj G H` is the sheaf Hom
 * [Stacks Project, Tag 0EBH](https://stacks.math.columbia.edu/tag/0EBH)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 open Stacks.AlgebraicGeometry.ReflexiveModules (IsReflexive dualSheaf isReflexive_unit unitModule)
 open Stacks.AlgebraicGeometry.ReflexiveHull (CoherentModules CoherentReflexiveModules inclusion)
 open Stacks.SheafOfModules.InternalHom (isCoherent_sheafInternalHom' sheafInternalHom
@@ -45,8 +46,9 @@ open Stacks.SheafOfModules.InternalHom (isCoherent_sheafInternalHom' sheafIntern
 universe u
 
 namespace AlgebraicGeometry.CoherentReflexive
+open scoped _root_.AlgebraicGeometry
 
-variable {X : Scheme.{u}} [IsIntegral X] [IsLocallyNoetherian X]
+variable {X : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsIntegral X] [AlgebraicGeometry.IsLocallyNoetherian X]
 
 /-- A morphism of coherent reflexive modules is a morphism of the underlying `𝒪_X`-modules. -/
 noncomputable def homEquiv₂ (A B : CoherentReflexiveModules X) :
@@ -67,7 +69,7 @@ noncomputable def homEquivCoh (T : CoherentModules X) (B : CoherentReflexiveModu
 
 /-- The structure sheaf, as a coherent reflexive module.  It is coherent by [Stacks, Tag 01XZ]
 and reflexive because it is its own dual. -/
-noncomputable abbrev unitObj (X : Scheme.{u}) [IsLocallyNoetherian X] :
+noncomputable abbrev unitObj (X : AlgebraicGeometry.Scheme.{u}) [AlgebraicGeometry.IsLocallyNoetherian X] :
     CoherentReflexiveModules X :=
   ⟨⟨unitModule X, Stacks.AlgebraicGeometry.CoherentTFAE.structureSheaf_isCoherent X⟩,
     isReflexive_unit X⟩
@@ -78,8 +80,8 @@ coherent reflexive module: it is coherent by [Stacks, Tag 01Y2] and reflexive by
 @[stacks 0EBH "internal_hom"]
 noncomputable def internalHomObj (G H : CoherentReflexiveModules X) :
     CoherentReflexiveModules X :=
-  have : _root_.SheafOfModules.IsCoherent G.obj.obj := G.obj.property
-  have coherentTarget : _root_.SheafOfModules.IsCoherent H.obj.obj := H.obj.property
+  have : Root.SheafOfModules.IsCoherent G.obj.obj := G.obj.property
+  have coherentTarget : Root.SheafOfModules.IsCoherent H.obj.obj := H.obj.property
   have finitePresentation : G.obj.obj.IsFinitePresentation := isFinitePresentation_of_isCoherent _
   ⟨⟨sheafInternalHom (spaceRingedSite X.sheaf) G.obj.obj H.obj.obj,
       @isCoherent_sheafInternalHom' _ _ X.sheaf G.obj.obj H.obj.obj
@@ -106,3 +108,4 @@ theorem dualObj_obj_obj (F : CoherentReflexiveModules X) :
 end AlgebraicGeometry.CoherentReflexive
 
 end
+end Stacks

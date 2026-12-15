@@ -32,13 +32,15 @@ of global functions.
   and their agreement at the source and the target of an arrow.
 -/
 
+namespace Stacks
 @[expose] public section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits Stacks.Groupoids Stacks.Morphisms
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.CategoryTheory.Limits Stacks.Groupoids Stacks.Morphisms
 
 universe u
 
 namespace Module.Flat
+open scoped _root_.Module _root_.Module.Flat
 
 /-- A polynomial ring is flat over any ring over which its coefficient ring is flat. -/
 theorem polynomial {R D : Type u} [CommRing R] [CommRing D] [Algebra R D] [Module.Flat R D] :
@@ -49,6 +51,7 @@ theorem polynomial {R D : Type u} [CommRing R] [CommRing D] [Algebra R D] [Modul
 end Module.Flat
 
 namespace Algebra
+open scoped _root_.Algebra
 
 /-- Every algebra is a quotient of a flat algebra. -/
 theorem exists_flat_surjective_cover {R A : Type u} [CommRing R] [CommRing A] [Algebra R A] :
@@ -116,6 +119,7 @@ theorem idempotent_mul_det_lmul_algebraMap {R B : Type u} [CommRing R] [CommRing
 end ProjectiveDeterminant
 
 namespace RingHom
+open scoped _root_.RingHom
 
 /-- Powers which descend on finitely many idempotent pieces have a common positive power which
 descends globally. -/
@@ -198,3 +202,4 @@ theorem finrank_source_eq_finrank_target {S : Scheme.{u}} (G : GroupoidScheme S)
 end AlgebraicGeometry
 
 end
+end Stacks

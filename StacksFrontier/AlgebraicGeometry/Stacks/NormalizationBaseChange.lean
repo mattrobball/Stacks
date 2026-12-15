@@ -71,15 +71,17 @@ is the normalization of `V`, and the normalization descends
 * [Stacks Project, Tag 0GMK](https://stacks.math.columbia.edu/tag/0GMK)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u w
 
 namespace AlgebraicGeometry.Stack.AlgebraicStacks
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 section Presentation
 
@@ -104,7 +106,7 @@ end Presentation
 
 variable (𝒳 : AlgebraicStacks.{u, w} B S hS)
   (h𝒳 : HasPropertyOnSomeSchemeAtlas B S hS
-    (fun X : Scheme.{u} =>
+    (fun X : AlgebraicGeometry.Scheme.{u} =>
       ∀ V : X.Opens, IsCompact (V : Set X) → (irreducibleComponents V).Finite) 𝒳)
 
 /-- The normalization is the 1-morphism `AlgebraicGeometry.Stack.presentationQuotientMap` of its
@@ -117,7 +119,7 @@ theorem normalization_eq_presentationQuotientMap :
 /-- **The base change of the normalization along the presenting chart**: the square of Stacks 04ZN
 for the normalized groupoid, a 2-fibre product with apex `𝒮_{U^ν}`. -/
 noncomputable def normalizationChartSquare :
-    Bicategory.TwoCommSq (normalization 𝒳 h𝒳)
+    CategoryTheory.Bicategory.TwoCommSq (normalization 𝒳 h𝒳)
       (presentationObjectMorphismAlgebraicStacks B S hS (normalizationPresentation 𝒳)) :=
   presentationQuotientMapSquare B S hS (normalizationPresentation 𝒳)
     (normalizationGroupoidOf 𝒳 h𝒳).smooth (normalizationGroupoidOf 𝒳 h𝒳).hom
@@ -125,7 +127,7 @@ noncomputable def normalizationChartSquare :
 /-- **Stacks 04ZN for the normalized groupoid**: the base change of the normalization along the
 presenting chart `𝒮_U ⟶ 𝒳` is `𝒮_{U^ν} ⟶ 𝒮_U`. -/
 noncomputable def isTwoFibreProduct_normalizationChartSquare :
-    Bicategory.IsTwoFibreProduct (normalizationChartSquare 𝒳 h𝒳) :=
+    CategoryTheory.Bicategory.IsTwoFibreProduct (normalizationChartSquare 𝒳 h𝒳) :=
   isTwoFibreProduct_presentationQuotientMapSquare B S hS (normalizationPresentation 𝒳)
     (normalizationGroupoidOf 𝒳 h𝒳).smooth (normalizationGroupoidOf 𝒳 h𝒳).hom
     (normalizationGroupoidOf 𝒳 h𝒳).isPullback_source
@@ -144,7 +146,7 @@ theorem isIntegralHom_normalization :
     (normalizationChartSquare 𝒳 h𝒳).swap.iso
     (isSurjective_presentationObjectMorphismAlgebraicStacks _)
     (isSmooth_presentationObjectMorphismAlgebraicStacks _)
-    (Bicategory.isTwoFibreProduct_swap (isTwoFibreProduct_normalizationChartSquare 𝒳 h𝒳))
+    (CategoryTheory.Bicategory.isTwoFibreProduct_swap (isTwoFibreProduct_normalizationChartSquare 𝒳 h𝒳))
     ((normalizationGroupoidOf 𝒳 h𝒳).data.isIntegralHom_hom
       (normalizationPresentation 𝒳).groupoid.objects.property)
 
@@ -168,18 +170,18 @@ represented by an algebraic space `V'`. Then `V'` is the normalization of `T`: t
 theorem exists_iso_normalizationData_of_isTwoFibreProduct
     (hgS : IsSurjective B S hS g) (hgSm : AlgebraicStacks.IsSmooth B S hS g)
     (hWfin : Space.HasLocallyFiniteIrreducibleComponents B S hS W)
-    (hQ₀ : Bicategory.IsTwoFibreProduct
+    (hQ₀ : CategoryTheory.Bicategory.IsTwoFibreProduct
       (smoothChartSquare B S hS ν hW DW.isAlgebraicSpace g DW.hom a θ))
     {𝒯 : AlgebraicStacks.{u, w} B S hS} {T : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
     (hT : IsAlgebraicSpace B S hS T)
     (eT : StacksRepresentableCFG.EquivalenceOver 𝒯.val.val.p
-      (presheafOfCategories (T ⋙ typeToCat)).p)
+      (CategoryTheory.presheafOfCategories (T ⋙ typeToCat)).p)
     (D : Space.NormalizationData B S hS T)
     (f : 𝒯 ⟶ 𝒳) (hf : AlgebraicStacks.IsSmooth B S hS f)
-    (P : Bicategory.TwoCommSq f ν) (hP : Bicategory.IsTwoFibreProduct P)
+    (P : CategoryTheory.Bicategory.TwoCommSq f ν) (hP : CategoryTheory.Bicategory.IsTwoFibreProduct P)
     {V' : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (hV' : IsAlgebraicSpace B S hS V')
     (eV' : StacksRepresentableCFG.EquivalenceOver P.pt.val.val.p
-      (presheafOfCategories (V' ⋙ typeToCat)).p) :
+      (CategoryTheory.presheafOfCategories (V' ⋙ typeToCat)).p) :
     ∃ e : V' ≅ D.space,
       e.hom ≫ D.hom = representingMap B S hS P.pt.val 𝒯.val V' T eV' eT P.fst.hom := by
   have h𝒯 : IsRepresentableByAlgebraicSpace B S hS 𝒯.val := ⟨T, hT, ⟨eT⟩⟩
@@ -197,8 +199,8 @@ theorem exists_iso_normalizationData_of_isTwoFibreProduct
   have key : ∀ {𝒜 ℬ 𝒞 : AlgebraicStacks.{u, w} B S hS} (k : 𝒞 ⟶ ℬ) (l : 𝒜 ⟶ ℬ),
       IsRepresentableByAlgebraicSpace B S hS 𝒜.val →
         IsRepresentableByAlgebraicSpace B S hS 𝒞.val →
-        Bicategory.IsTwoFibreProduct (twoFibreProductSquareAlgebraicStacks B S hS k l) ×'
-          Bicategory.IsTwoFibreProduct
+        CategoryTheory.Bicategory.IsTwoFibreProduct (twoFibreProductSquareAlgebraicStacks B S hS k l) ×'
+          CategoryTheory.Bicategory.IsTwoFibreProduct
             (twoFibreProductSquareAlgebraicStacks B S hS k l).underlying ×'
           IsRepresentableByAlgebraicSpace B S hS
             (twoFibreProductSquareAlgebraicStacks B S hS k l).pt.val :=
@@ -220,7 +222,7 @@ theorem exists_iso_normalizationData_of_isTwoFibreProduct
   have hQfst : IsRelativelySmooth B S hS Q.fst.hom :=
     isRelativelySmooth_baseChange.{u, u, u} B S hS _ _ _ f.hom g.hom Q.underlying hQu hfrel
   have hQswap := isTwoFibreProduct_underlying_algebraicStacks B S hS Q.swap
-    (Bicategory.isTwoFibreProduct_swap hQ)
+    (CategoryTheory.Bicategory.isTwoFibreProduct_swap hQ)
   have hQsnd : IsRelativelySmooth B S hS Q.snd.hom :=
     isRelativelySmooth_baseChange.{u, u, u} B S hS _ _ _ g.hom f.hom Q.swap.underlying hQswap
       hgrel
@@ -271,34 +273,34 @@ theorem exists_iso_normalizationData_of_isTwoFibreProduct
     rwa [← hC₀]
   -- the two pastings, over the same cospan
   let CE := C₀.pasteFst E
-  have hCE : Bicategory.IsTwoFibreProduct CE := Bicategory.isTwoFibreProduct_pasteFst C₀ hQ₀ E hE
+  have hCE : CategoryTheory.Bicategory.IsTwoFibreProduct CE := CategoryTheory.Bicategory.isTwoFibreProduct_pasteFst C₀ hQ₀ E hE
   let PF := (P.pasteFst F).reindexFst Q.iso.symm
-  have hPF : Bicategory.IsTwoFibreProduct PF :=
-    Bicategory.isTwoFibreProduct_reindexFst _ (Bicategory.isTwoFibreProduct_pasteFst P hP F hF)
-  let m := Bicategory.twoFibreProductPreHom hPF CE
-  let n := Bicategory.twoFibreProductPreHom hCE PF
-  obtain ⟨θ₁, -, -⟩ := Bicategory.twoFibreProductPreHom_rel hCE (m.comp n)
-    (Bicategory.TwoCommSq.PreHom.id _)
-  obtain ⟨θ₂, -, -⟩ := Bicategory.twoFibreProductPreHom_rel hPF (n.comp m)
-    (Bicategory.TwoCommSq.PreHom.id _)
+  have hPF : CategoryTheory.Bicategory.IsTwoFibreProduct PF :=
+    CategoryTheory.Bicategory.isTwoFibreProduct_reindexFst _ (CategoryTheory.Bicategory.isTwoFibreProduct_pasteFst P hP F hF)
+  let m := CategoryTheory.Bicategory.twoFibreProductPreHom hPF CE
+  let n := CategoryTheory.Bicategory.twoFibreProductPreHom hCE PF
+  obtain ⟨θ₁, -, -⟩ := CategoryTheory.Bicategory.twoFibreProductPreHom_rel hCE (m.comp n)
+    (CategoryTheory.Bicategory.TwoCommSq.PreHom.id _)
+  obtain ⟨θ₂, -, -⟩ := CategoryTheory.Bicategory.twoFibreProductPreHom_rel hPF (n.comp m)
+    (CategoryTheory.Bicategory.TwoCommSq.PreHom.id _)
   let φ : RE ≅ RF :=
     { hom := representingMap B S hS E.pt.val F.pt.val RE RF eE eF m.hom.hom
       inv := representingMap B S hS F.pt.val E.pt.val RF RE eF eE n.hom.hom
       hom_inv_id :=
         (representingMap_comp B S hS RE RF RE eE eF eE m.hom.hom n.hom.hom).symm.trans
           ((representingMap_congr_twoIso B S hS RE RE eE eE
-            (Bicategory.InducedBicategory.isoHom (f := m.hom ≫ n.hom) (g := 𝟙 E.pt) θ₁)).trans
+            (CategoryTheory.Bicategory.InducedBicategory.isoHom (f := m.hom ≫ n.hom) (g := 𝟙 E.pt) θ₁)).trans
               (representingMap_id B S hS _ RE eE))
       inv_hom_id :=
         (representingMap_comp B S hS RF RE RF eF eE eF n.hom.hom m.hom.hom).symm.trans
           ((representingMap_congr_twoIso B S hS RF RF eF eF
-            (Bicategory.InducedBicategory.isoHom (f := n.hom ≫ m.hom) (g := 𝟙 F.pt) θ₂)).trans
+            (CategoryTheory.Bicategory.InducedBicategory.isoHom (f := n.hom ≫ m.hom) (g := 𝟙 F.pt) θ₂)).trans
               (representingMap_id B S hS _ RF eF)) }
   have hφ : φ.hom ≫ representingMap B S hS F.pt.val Q.pt.val RF W₂ eF eW₂ F.fst.hom =
       representingMap B S hS E.pt.val Q.pt.val RE W₂ eE eW₂ E.fst.hom :=
     (representingMap_comp B S hS RE RF W₂ eE eF eW₂ m.hom.hom F.fst.hom).symm.trans
       (representingMap_congr_twoIso B S hS RE W₂ eE eW₂
-        (Bicategory.InducedBicategory.isoHom m.isoFst)).symm
+        (CategoryTheory.Bicategory.InducedBicategory.isoHom m.isoFst)).symm
   let ψ : D'.space ≅ RE := hmm.flip.isoIsPullback _ _ hEpb'
   have hψ : ψ.hom ≫ representingMap B S hS E.pt.val Q.pt.val RE W₂ eE eW₂ E.fst.hom = D'.hom :=
     hmm.flip.isoIsPullback_hom_fst _ _ hEpb'
@@ -352,16 +354,16 @@ theorem isIntegralHom_normalization_and_isTwoFibreProduct_normSpace :
     AlgebraicStacks.IsIntegralHom B S hS (normalization 𝒳 h𝒳) ∧
       ∀ (U : BigFppfOver B S hS) (f : schemeStack.{u, w} B S hS U ⟶ 𝒳)
         (hf : AlgebraicStacks.IsSmooth B S hS f)
-        (P : Bicategory.TwoCommSq f (normalization 𝒳 h𝒳)) (_ : Bicategory.IsTwoFibreProduct P),
+        (P : CategoryTheory.Bicategory.TwoCommSq f (normalization 𝒳 h𝒳)) (_ : CategoryTheory.Bicategory.IsTwoFibreProduct P),
         ∃ (V : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u) (_ : IsAlgebraicSpace B S hS V)
           (eV : StacksRepresentableCFG.EquivalenceOver P.pt.val.val.p
-            (presheafOfCategories (V ⋙ typeToCat)).p)
+            (CategoryTheory.presheafOfCategories (V ⋙ typeToCat)).p)
           (e : V ≅ yoneda.obj (Space.normSpace B S hS U
             ((exists_smooth_atlas_iff_forall_smooth_chart B S hS 𝒳).1 h𝒳 U f hf))),
           e.hom ≫ yoneda.map (Space.normSpaceProj B S hS U
               ((exists_smooth_atlas_iff_forall_smooth_chart B S hS 𝒳).1 h𝒳 U f hf)) =
             representingMap B S hS P.pt.val (schemeStack.{u, w} B S hS U).val V (yoneda.obj U) eV
-              (PresheafOfCategories.sliceElementsEquivalenceOver U) P.fst.hom := by
+              (CategoryTheory.PresheafOfCategories.sliceElementsEquivalenceOver U) P.fst.hom := by
   refine ⟨isIntegralHom_normalization 𝒳 h𝒳, fun U f hf P hP => ?_⟩
   set hU := (exists_smooth_atlas_iff_forall_smooth_chart B S hS 𝒳).1 h𝒳 U f hf
   obtain ⟨V, hV, ⟨eV⟩⟩ := isRepresentableByAlgebraicSpace_of_isTwoFibreProduct.{u, u, u} B S hS
@@ -378,8 +380,8 @@ theorem isIntegralHom_normalization_and_isTwoFibreProduct_normSpace :
     (isSurjective_presentationObjectMorphismAlgebraicStacks _)
     (isSmooth_presentationObjectMorphismAlgebraicStacks _)
     (hasLocallyFiniteIrreducibleComponents_objects 𝒳 h𝒳 (normalizationPresentation 𝒳))
-    (Bicategory.isTwoFibreProduct_swap (isTwoFibreProduct_normalizationChartSquare 𝒳 h𝒳))
-    (isAlgebraicSpace_yoneda B S hS U) (PresheafOfCategories.sliceElementsEquivalenceOver U)
+    (CategoryTheory.Bicategory.isTwoFibreProduct_swap (isTwoFibreProduct_normalizationChartSquare 𝒳 h𝒳))
+    (isAlgebraicSpace_yoneda B S hS U) (CategoryTheory.PresheafOfCategories.sliceElementsEquivalenceOver U)
     (Space.NormalizationData.ofRepresentable B S hS U hU
       (Space.contains_normalizationScheme B S hS U hU))
     f hf P hP hV eV
@@ -396,19 +398,20 @@ theorem exists_isIntegralHom_and_isTwoFibreProduct_normSpace :
       AlgebraicStacks.IsIntegralHom B S hS ν ∧
       ∀ (U : BigFppfOver B S hS) (f : schemeStack.{u, w} B S hS U ⟶ 𝒳)
         (hf : AlgebraicStacks.IsSmooth B S hS f)
-        (P : Bicategory.TwoCommSq f ν) (_ : Bicategory.IsTwoFibreProduct P),
+        (P : CategoryTheory.Bicategory.TwoCommSq f ν) (_ : CategoryTheory.Bicategory.IsTwoFibreProduct P),
         ∃ (V : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u) (_ : IsAlgebraicSpace B S hS V)
           (eV : StacksRepresentableCFG.EquivalenceOver P.pt.val.val.p
-            (presheafOfCategories (V ⋙ typeToCat)).p)
+            (CategoryTheory.presheafOfCategories (V ⋙ typeToCat)).p)
           (e : V ≅ yoneda.obj (Space.normSpace B S hS U
             ((exists_smooth_atlas_iff_forall_smooth_chart B S hS 𝒳).1 h𝒳 U f hf))),
           e.hom ≫ yoneda.map (Space.normSpaceProj B S hS U
               ((exists_smooth_atlas_iff_forall_smooth_chart B S hS 𝒳).1 h𝒳 U f hf)) =
             representingMap B S hS P.pt.val (schemeStack.{u, w} B S hS U).val V (yoneda.obj U) eV
-              (PresheafOfCategories.sliceElementsEquivalenceOver U) P.fst.hom :=
+              (CategoryTheory.PresheafOfCategories.sliceElementsEquivalenceOver U) P.fst.hom :=
   ⟨normalizationStack 𝒳 h𝒳, normalization 𝒳 h𝒳,
     isIntegralHom_normalization_and_isTwoFibreProduct_normSpace 𝒳 h𝒳⟩
 
 end AlgebraicGeometry.Stack.AlgebraicStacks
 
 end
+end Stacks

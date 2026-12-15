@@ -79,7 +79,7 @@ A trivialization of `L_x` is chosen; see the implementation notes. -/
 def tensorInvertibleStalkEquiv (F L : X.Modules)
     [AlgebraicGeometry.SheafOfModules.IsInvertible X.sheaf.obj X.ringCatSheaf.property L]
     (x : X) :
-    TopCat.Presheaf.stalk (C := Ab.{u}) (Scheme.Modules.tensorObj F L).presheaf x
+    TopCat.Presheaf.stalk (C := Ab.{u}) (AlgebraicGeometry.Scheme.Modules.tensorObj F L).presheaf x
         ≃ₗ[X.presheaf.stalk x]
       TopCat.Presheaf.stalk (C := Ab.{u}) F.presheaf x :=
   (AlgebraicGeometry.tensorStalkEquiv F L x).trans
@@ -94,7 +94,7 @@ are `𝒪_{X,x}`-linearly isomorphic by `Stacks.Divisors.tensorInvertibleStalkEq
 theorem isAssociatedPoint_tensorObj_iff_of_isInvertible (F L : X.Modules)
     [AlgebraicGeometry.SheafOfModules.IsInvertible X.sheaf.obj X.ringCatSheaf.property L]
     (x : X) :
-    IsAssociatedPoint (Scheme.Modules.tensorObj F L) x ↔ IsAssociatedPoint F x :=
+    IsAssociatedPoint (AlgebraicGeometry.Scheme.Modules.tensorObj F L) x ↔ IsAssociatedPoint F x :=
   ⟨fun h => isAssociatedPrimeStacks_of_linearEquiv (tensorInvertibleStalkEquiv F L x) h,
     fun h => isAssociatedPrimeStacks_of_linearEquiv (tensorInvertibleStalkEquiv F L x).symm h⟩
 
@@ -105,7 +105,7 @@ Applied to `L = 𝒪_X(d)` this is twist-invariance of the associated points, in
 degree `d` at once. -/
 theorem associatedPoints_tensorObj_eq_of_isInvertible (F L : X.Modules)
     [AlgebraicGeometry.SheafOfModules.IsInvertible X.sheaf.obj X.ringCatSheaf.property L] :
-    associatedPoints (Scheme.Modules.tensorObj F L) = associatedPoints F :=
+    associatedPoints (AlgebraicGeometry.Scheme.Modules.tensorObj F L) = associatedPoints F :=
   Set.ext fun x => isAssociatedPoint_tensorObj_iff_of_isInvertible F L x
 
 /-- **`Ass(F ⊗_{𝒪_X} L) = Ass(F)`**, at the `Stacks.RelativeVeryAmple.tensorModules` spelling of

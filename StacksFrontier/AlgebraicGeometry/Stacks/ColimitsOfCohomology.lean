@@ -179,9 +179,10 @@ instance can clash with another.
 * [Stacks Project, Tag 075S](https://stacks.math.columbia.edu/tag/075S)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 open Stacks.Cohomology.ColimitsOfCohomology
 
 attribute [local instance] essentiallySmall_join hasSheafify_ab_join enoughInjectives_sheaf_join
@@ -190,11 +191,12 @@ attribute [local instance] essentiallySmall_join hasSheafify_ab_join enoughInjec
 universe v₀ u₀
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
-variable (𝒳 : CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS))
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
+variable (𝒳 : CategoryTheory.CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS))
 
 /-- The objects of the site of a category fibred in groupoids over the big fppf category of `S`
 which lie over affine schemes. This is the collection `B` of the proof of Stacks 0GQV, and the
@@ -250,7 +252,7 @@ theorem isIso_colimit_post_rightDerived_globalSections_associatedTopology
       (∀ i, U i ∈ affineObjects B S hS 𝒳) ∧
         Sheaf.IsLocallySurjective
           (Limits.Sigma.desc fun i => terminal.from
-            ((Sheaf.sheafifiedYoneda (associatedTopology B S hS 𝒳.val.p τ)).obj (U i))))
+            ((CategoryTheory.Sheaf.sheafifiedYoneda (associatedTopology B S hS 𝒳.val.p τ)).obj (U i))))
     (h_refine : ∀ x ∈ affineObjects B S hS 𝒳,
       HasFiniteCoverRefinementsFrom (associatedTopology B S hS 𝒳.val.p τ)
         (affineObjects B S hS 𝒳) x)
@@ -259,8 +261,8 @@ theorem isIso_colimit_post_rightDerived_globalSections_associatedTopology
         (∀ i, V i ∈ affineObjects B S hS 𝒳) ∧
           ∃ (p : ∀ i, V i ⟶ U) (q : ∀ i, V i ⟶ U'),
           Sheaf.IsLocallySurjective (Limits.Sigma.desc fun i =>
-            prod.lift ((Sheaf.sheafifiedYoneda (associatedTopology B S hS 𝒳.val.p τ)).map (p i))
-              ((Sheaf.sheafifiedYoneda (associatedTopology B S hS 𝒳.val.p τ)).map (q i))))
+            prod.lift ((CategoryTheory.Sheaf.sheafifiedYoneda (associatedTopology B S hS 𝒳.val.p τ)).map (p i))
+              ((CategoryTheory.Sheaf.sheafifiedYoneda (associatedTopology B S hS 𝒳.val.p τ)).map (q i))))
     (h_equalizer : ∀ {U U' : 𝒳.val.obj} (a b : U ⟶ U'),
       U ∈ affineObjects B S hS 𝒳 → U' ∈ affineObjects B S hS 𝒳 →
       ∃ (m : ℕ) (V : Fin m → 𝒳.val.obj),
@@ -268,11 +270,11 @@ theorem isIso_colimit_post_rightDerived_globalSections_associatedTopology
           ∃ (p : ∀ i, V i ⟶ U) (hp : ∀ i, p i ≫ a = p i ≫ b),
           Sheaf.IsLocallySurjective (Limits.Sigma.desc fun i =>
             equalizer.lift
-              (f := (Sheaf.sheafifiedYoneda (associatedTopology B S hS 𝒳.val.p τ)).map a)
-              (g := (Sheaf.sheafifiedYoneda (associatedTopology B S hS 𝒳.val.p τ)).map b)
-              ((Sheaf.sheafifiedYoneda (associatedTopology B S hS 𝒳.val.p τ)).map (p i)) (by
+              (f := (CategoryTheory.Sheaf.sheafifiedYoneda (associatedTopology B S hS 𝒳.val.p τ)).map a)
+              (g := (CategoryTheory.Sheaf.sheafifiedYoneda (associatedTopology B S hS 𝒳.val.p τ)).map b)
+              ((CategoryTheory.Sheaf.sheafifiedYoneda (associatedTopology B S hS 𝒳.val.p τ)).map (p i)) (by
                 simpa only [Functor.map_comp] using
-                  congrArg (Sheaf.sheafifiedYoneda (associatedTopology B S hS 𝒳.val.p τ)).map
+                  congrArg (CategoryTheory.Sheaf.sheafifiedYoneda (associatedTopology B S hS 𝒳.val.p τ)).map
                     (hp i))))
     (p : ℕ) {I : Type (u + 1)} [SmallCategory I] [IsFiltered I]
     (F : I ⥤ Sheaf (associatedTopology B S hS 𝒳.val.p τ) Ab.{u + 1}) :
@@ -314,14 +316,14 @@ theorem isIso_colimit_post_rightDerived_globalSections_fppf
       (∀ i, U i ∈ affineObjects B S hS 𝒳) ∧
         Sheaf.IsLocallySurjective
           (Limits.Sigma.desc fun i => terminal.from
-            ((Sheaf.sheafifiedYoneda (fppfTopology B S hS 𝒳)).obj (U i))))
+            ((CategoryTheory.Sheaf.sheafifiedYoneda (fppfTopology B S hS 𝒳)).obj (U i))))
     (h_product : ∀ U ∈ affineObjects B S hS 𝒳, ∀ U' ∈ affineObjects B S hS 𝒳,
       ∃ (m : ℕ) (V : Fin m → 𝒳.val.obj),
         (∀ i, V i ∈ affineObjects B S hS 𝒳) ∧
           ∃ (p : ∀ i, V i ⟶ U) (q : ∀ i, V i ⟶ U'),
           Sheaf.IsLocallySurjective (Limits.Sigma.desc fun i =>
-            prod.lift ((Sheaf.sheafifiedYoneda (fppfTopology B S hS 𝒳)).map (p i))
-              ((Sheaf.sheafifiedYoneda (fppfTopology B S hS 𝒳)).map (q i))))
+            prod.lift ((CategoryTheory.Sheaf.sheafifiedYoneda (fppfTopology B S hS 𝒳)).map (p i))
+              ((CategoryTheory.Sheaf.sheafifiedYoneda (fppfTopology B S hS 𝒳)).map (q i))))
     (h_equalizer : ∀ {U U' : 𝒳.val.obj} (a b : U ⟶ U'),
       U ∈ affineObjects B S hS 𝒳 → U' ∈ affineObjects B S hS 𝒳 →
       ∃ (m : ℕ) (V : Fin m → 𝒳.val.obj),
@@ -329,11 +331,11 @@ theorem isIso_colimit_post_rightDerived_globalSections_fppf
           ∃ (p : ∀ i, V i ⟶ U) (hp : ∀ i, p i ≫ a = p i ≫ b),
           Sheaf.IsLocallySurjective (Limits.Sigma.desc fun i =>
             equalizer.lift
-              (f := (Sheaf.sheafifiedYoneda (fppfTopology B S hS 𝒳)).map a)
-              (g := (Sheaf.sheafifiedYoneda (fppfTopology B S hS 𝒳)).map b)
-              ((Sheaf.sheafifiedYoneda (fppfTopology B S hS 𝒳)).map (p i)) (by
+              (f := (CategoryTheory.Sheaf.sheafifiedYoneda (fppfTopology B S hS 𝒳)).map a)
+              (g := (CategoryTheory.Sheaf.sheafifiedYoneda (fppfTopology B S hS 𝒳)).map b)
+              ((CategoryTheory.Sheaf.sheafifiedYoneda (fppfTopology B S hS 𝒳)).map (p i)) (by
                 simpa only [Functor.map_comp] using
-                  congrArg (Sheaf.sheafifiedYoneda (fppfTopology B S hS 𝒳)).map (hp i))))
+                  congrArg (CategoryTheory.Sheaf.sheafifiedYoneda (fppfTopology B S hS 𝒳)).map (hp i))))
     (p : ℕ) {I : Type (u + 1)} [SmallCategory I] [IsFiltered I]
     (F : I ⥤ Sheaf (fppfTopology B S hS 𝒳) Ab.{u + 1}) :
     IsIso (colimit.post F
@@ -375,16 +377,16 @@ theorem isIso_colimit_post_rightDerived_globalSections_etale
       (∀ i, U i ∈ affineObjects B S hS 𝒳) ∧
         Sheaf.IsLocallySurjective
           (Limits.Sigma.desc fun i => terminal.from
-            ((Sheaf.sheafifiedYoneda
+            ((CategoryTheory.Sheaf.sheafifiedYoneda
               (associatedTopology B S hS 𝒳.val.p (etaleTopology B))).obj (U i))))
     (h_product : ∀ U ∈ affineObjects B S hS 𝒳, ∀ U' ∈ affineObjects B S hS 𝒳,
       ∃ (m : ℕ) (V : Fin m → 𝒳.val.obj),
         (∀ i, V i ∈ affineObjects B S hS 𝒳) ∧
           ∃ (p : ∀ i, V i ⟶ U) (q : ∀ i, V i ⟶ U'),
           Sheaf.IsLocallySurjective (Limits.Sigma.desc fun i =>
-            prod.lift ((Sheaf.sheafifiedYoneda
+            prod.lift ((CategoryTheory.Sheaf.sheafifiedYoneda
                 (associatedTopology B S hS 𝒳.val.p (etaleTopology B))).map (p i))
-              ((Sheaf.sheafifiedYoneda
+              ((CategoryTheory.Sheaf.sheafifiedYoneda
                 (associatedTopology B S hS 𝒳.val.p (etaleTopology B))).map (q i))))
     (h_equalizer : ∀ {U U' : 𝒳.val.obj} (a b : U ⟶ U'),
       U ∈ affineObjects B S hS 𝒳 → U' ∈ affineObjects B S hS 𝒳 →
@@ -393,14 +395,14 @@ theorem isIso_colimit_post_rightDerived_globalSections_etale
           ∃ (p : ∀ i, V i ⟶ U) (hp : ∀ i, p i ≫ a = p i ≫ b),
           Sheaf.IsLocallySurjective (Limits.Sigma.desc fun i =>
             equalizer.lift
-              (f := (Sheaf.sheafifiedYoneda
+              (f := (CategoryTheory.Sheaf.sheafifiedYoneda
                 (associatedTopology B S hS 𝒳.val.p (etaleTopology B))).map a)
-              (g := (Sheaf.sheafifiedYoneda
+              (g := (CategoryTheory.Sheaf.sheafifiedYoneda
                 (associatedTopology B S hS 𝒳.val.p (etaleTopology B))).map b)
-              ((Sheaf.sheafifiedYoneda
+              ((CategoryTheory.Sheaf.sheafifiedYoneda
                 (associatedTopology B S hS 𝒳.val.p (etaleTopology B))).map (p i)) (by
                 simpa only [Functor.map_comp] using
-                  congrArg (Sheaf.sheafifiedYoneda
+                  congrArg (CategoryTheory.Sheaf.sheafifiedYoneda
                     (associatedTopology B S hS 𝒳.val.p (etaleTopology B))).map (hp i))))
     (p : ℕ) {I : Type (u + 1)} [SmallCategory I] [IsFiltered I]
     (F : I ⥤ Sheaf (associatedTopology B S hS 𝒳.val.p (etaleTopology B)) Ab.{u + 1}) :
@@ -424,12 +426,12 @@ private theorem exists_fin_affineObjects_isLocallySurjective_terminal_of_topolog
     (𝒴 : AlgebraicStacks.{u, w} B S hS) (τ : GrothendieckTopology B.Schemes)
     (h : ∃ x : 𝒴.val.val.obj, IsAffineObject B S hS 𝒴.val.val.p x ∧
       Sheaf.IsLocallySurjective (terminal.from
-        ((Sheaf.sheafifiedYoneda (associatedTopology B S hS 𝒴.val.val.p τ)).obj x))) :
+        ((CategoryTheory.Sheaf.sheafifiedYoneda (associatedTopology B S hS 𝒴.val.val.p τ)).obj x))) :
     ∃ (m : ℕ) (U : Fin m → 𝒴.val.val.obj),
       (∀ i, U i ∈ affineObjects B S hS 𝒴.val) ∧
         Sheaf.IsLocallySurjective
           (Limits.Sigma.desc fun i => terminal.from
-            ((Sheaf.sheafifiedYoneda (associatedTopology B S hS 𝒴.val.val.p τ)).obj (U i))) := by
+            ((CategoryTheory.Sheaf.sheafifiedYoneda (associatedTopology B S hS 𝒴.val.val.p τ)).obj (U i))) := by
   obtain ⟨x, hxaff, hx⟩ := h
   refine ⟨1, fun _ => x, fun _ => hxaff, (Sheaf.isLocallySurjective_iff_epi _).2 ?_⟩
   have := (Sheaf.isLocallySurjective_iff_epi _).1 hx
@@ -450,7 +452,7 @@ private theorem exists_fin_affineObjects_isLocallySurjective_terminal
       (∀ i, U i ∈ affineObjects B S hS 𝒴.val) ∧
         Sheaf.IsLocallySurjective
           (Limits.Sigma.desc fun i => terminal.from
-            ((Sheaf.sheafifiedYoneda (fppfTopology B S hS 𝒴.val)).obj (U i))) :=
+            ((CategoryTheory.Sheaf.sheafifiedYoneda (fppfTopology B S hS 𝒴.val)).obj (U i))) :=
   exists_fin_affineObjects_isLocallySurjective_terminal_of_topology B S hS 𝒴 B.topology
     (exists_isAffineObject_isLocallySurjective_terminal_from B S hS 𝒴 hqc)
 
@@ -494,8 +496,8 @@ theorem isIso_colimit_post_rightDerived_globalSections_fppf_of_isQuasiCompactSta
         (∀ i, V i ∈ affineObjects B S hS 𝒴.val) ∧
           ∃ (p : ∀ i, V i ⟶ U) (q : ∀ i, V i ⟶ U'),
           Sheaf.IsLocallySurjective (Limits.Sigma.desc fun i =>
-            prod.lift ((Sheaf.sheafifiedYoneda (fppfTopology B S hS 𝒴.val)).map (p i))
-              ((Sheaf.sheafifiedYoneda (fppfTopology B S hS 𝒴.val)).map (q i))))
+            prod.lift ((CategoryTheory.Sheaf.sheafifiedYoneda (fppfTopology B S hS 𝒴.val)).map (p i))
+              ((CategoryTheory.Sheaf.sheafifiedYoneda (fppfTopology B S hS 𝒴.val)).map (q i))))
     (h_equalizer : ∀ {U U' : 𝒴.val.val.obj} (a b : U ⟶ U'),
       U ∈ affineObjects B S hS 𝒴.val → U' ∈ affineObjects B S hS 𝒴.val →
       ∃ (m : ℕ) (V : Fin m → 𝒴.val.val.obj),
@@ -503,11 +505,11 @@ theorem isIso_colimit_post_rightDerived_globalSections_fppf_of_isQuasiCompactSta
           ∃ (p : ∀ i, V i ⟶ U) (hp : ∀ i, p i ≫ a = p i ≫ b),
           Sheaf.IsLocallySurjective (Limits.Sigma.desc fun i =>
             equalizer.lift
-              (f := (Sheaf.sheafifiedYoneda (fppfTopology B S hS 𝒴.val)).map a)
-              (g := (Sheaf.sheafifiedYoneda (fppfTopology B S hS 𝒴.val)).map b)
-              ((Sheaf.sheafifiedYoneda (fppfTopology B S hS 𝒴.val)).map (p i)) (by
+              (f := (CategoryTheory.Sheaf.sheafifiedYoneda (fppfTopology B S hS 𝒴.val)).map a)
+              (g := (CategoryTheory.Sheaf.sheafifiedYoneda (fppfTopology B S hS 𝒴.val)).map b)
+              ((CategoryTheory.Sheaf.sheafifiedYoneda (fppfTopology B S hS 𝒴.val)).map (p i)) (by
                 simpa only [Functor.map_comp] using
-                  congrArg (Sheaf.sheafifiedYoneda (fppfTopology B S hS 𝒴.val)).map (hp i))))
+                  congrArg (CategoryTheory.Sheaf.sheafifiedYoneda (fppfTopology B S hS 𝒴.val)).map (hp i))))
     (p : ℕ) {I : Type (u + 1)} [SmallCategory I] [IsFiltered I]
     (F : I ⥤ Sheaf (fppfTopology B S hS 𝒴.val) Ab.{u + 1}) :
     IsIso (colimit.post F
@@ -555,9 +557,9 @@ theorem isIso_colimit_post_rightDerived_globalSections_etale_of_isQuasiCompactSt
         (∀ i, V i ∈ affineObjects B S hS 𝒴.val) ∧
           ∃ (p : ∀ i, V i ⟶ U) (q : ∀ i, V i ⟶ U'),
           Sheaf.IsLocallySurjective (Limits.Sigma.desc fun i =>
-            prod.lift ((Sheaf.sheafifiedYoneda
+            prod.lift ((CategoryTheory.Sheaf.sheafifiedYoneda
                 (associatedTopology B S hS 𝒴.val.val.p (etaleTopology B))).map (p i))
-              ((Sheaf.sheafifiedYoneda
+              ((CategoryTheory.Sheaf.sheafifiedYoneda
                 (associatedTopology B S hS 𝒴.val.val.p (etaleTopology B))).map (q i))))
     (h_equalizer : ∀ {U U' : 𝒴.val.val.obj} (a b : U ⟶ U'),
       U ∈ affineObjects B S hS 𝒴.val → U' ∈ affineObjects B S hS 𝒴.val →
@@ -566,14 +568,14 @@ theorem isIso_colimit_post_rightDerived_globalSections_etale_of_isQuasiCompactSt
           ∃ (p : ∀ i, V i ⟶ U) (hp : ∀ i, p i ≫ a = p i ≫ b),
           Sheaf.IsLocallySurjective (Limits.Sigma.desc fun i =>
             equalizer.lift
-              (f := (Sheaf.sheafifiedYoneda
+              (f := (CategoryTheory.Sheaf.sheafifiedYoneda
                 (associatedTopology B S hS 𝒴.val.val.p (etaleTopology B))).map a)
-              (g := (Sheaf.sheafifiedYoneda
+              (g := (CategoryTheory.Sheaf.sheafifiedYoneda
                 (associatedTopology B S hS 𝒴.val.val.p (etaleTopology B))).map b)
-              ((Sheaf.sheafifiedYoneda
+              ((CategoryTheory.Sheaf.sheafifiedYoneda
                 (associatedTopology B S hS 𝒴.val.val.p (etaleTopology B))).map (p i)) (by
                 simpa only [Functor.map_comp] using
-                  congrArg (Sheaf.sheafifiedYoneda
+                  congrArg (CategoryTheory.Sheaf.sheafifiedYoneda
                     (associatedTopology B S hS 𝒴.val.val.p (etaleTopology B))).map (hp i))))
     (p : ℕ) {I : Type (u + 1)} [SmallCategory I] [IsFiltered I]
     (F : I ⥤ Sheaf (associatedTopology B S hS 𝒴.val.val.p (etaleTopology B)) Ab.{u + 1}) :
@@ -589,3 +591,4 @@ theorem isIso_colimit_post_rightDerived_globalSections_etale_of_isQuasiCompactSt
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

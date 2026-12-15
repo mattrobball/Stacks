@@ -43,9 +43,10 @@ open subset of `T`.
 * [Stacks Project, Tag 02LX](https://stacks.math.columbia.edu/tag/02LX)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory TopologicalSpace
+open _root_.CategoryTheory _root_.TopologicalSpace
 open scoped nonZeroDivisors
 
 universe u
@@ -74,61 +75,63 @@ theorem PrimeSpectrum.mem_genericPoints_of_disjoint_nonZeroDivisors {A : Type u}
     (by rw [p.isPrime.radical]; exact hmin)
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- The morphism from the spectrum of the total ring of fractions of the global sections of an
 affine scheme to that scheme. -/
-noncomputable def Scheme.fromSpecTotalFractionRing (T : Scheme.{u}) [IsAffine T] :
-    Spec (CommRingCat.of (FractionRing Γ(T, ⊤))) ⟶ T :=
-  Spec.map (CommRingCat.ofHom (algebraMap Γ(T, ⊤) (FractionRing Γ(T, ⊤)))) ≫ T.isoSpec.inv
+noncomputable def Scheme.fromSpecTotalFractionRing (T : AlgebraicGeometry.Scheme.{u}) [AlgebraicGeometry.IsAffine T] :
+    AlgebraicGeometry.Spec (CommRingCat.of (FractionRing Γ(T, ⊤))) ⟶ T :=
+  AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap Γ(T, ⊤) (FractionRing Γ(T, ⊤)))) ≫ T.isoSpec.inv
 
 /-- On an affine scheme the germ at a point carries nonzerodivisors of the global sections to
 nonzerodivisors of the local ring. -/
-theorem Scheme.nonZeroDivisors_le_comap_germ_top (T : Scheme.{u}) [IsAffine T] (t : T) :
+theorem Scheme.nonZeroDivisors_le_comap_germ_top (T : AlgebraicGeometry.Scheme.{u}) [AlgebraicGeometry.IsAffine T] (t : T) :
     (Γ(T, ⊤))⁰ ≤ ((↥(T.presheaf.stalk t))⁰).comap (T.presheaf.germ ⊤ t trivial).hom := by
   intro a ha
   let : Algebra Γ(T, ⊤) ↥(T.presheaf.stalk t) :=
     TopCat.Presheaf.algebra_section_stalk T.presheaf (⟨t, trivial⟩ : ((⊤ : T.Opens)))
   have : IsLocalization.AtPrime ↥(T.presheaf.stalk t)
-      ((isAffineOpen_top T).primeIdealOf (⟨t, trivial⟩ : ((⊤ : T.Opens)))).asIdeal :=
-    (isAffineOpen_top T).isLocalization_stalk _
+      ((AlgebraicGeometry.isAffineOpen_top T).primeIdealOf (⟨t, trivial⟩ : ((⊤ : T.Opens)))).asIdeal :=
+    (AlgebraicGeometry.isAffineOpen_top T).isLocalization_stalk _
   exact IsLocalization.nonZeroDivisors_le_comap
-    (M := ((isAffineOpen_top T).primeIdealOf
+    (M := ((AlgebraicGeometry.isAffineOpen_top T).primeIdealOf
       (⟨t, trivial⟩ : ((⊤ : T.Opens)))).asIdeal.primeCompl)
     (S := ↥(T.presheaf.stalk t)) ha
 
 /-- The image of the spectrum of the total ring of fractions of a reduced, locally Noetherian
 affine scheme consists of generic points of irreducible components. -/
-theorem Scheme.mem_genericPoints_fromSpecTotalFractionRing (T : Scheme.{u}) [IsAffine T]
-    [IsReduced T] [IsLocallyNoetherian T]
-    (z : Spec (CommRingCat.of (FractionRing Γ(T, ⊤)))) :
-    T.fromSpecTotalFractionRing.base z ∈ genericPoints T := by
+theorem Scheme.mem_genericPoints_fromSpecTotalFractionRing (T : AlgebraicGeometry.Scheme.{u}) [AlgebraicGeometry.IsAffine T]
+    [AlgebraicGeometry.IsReduced T] [AlgebraicGeometry.IsLocallyNoetherian T]
+    (z : AlgebraicGeometry.Spec (CommRingCat.of (FractionRing Γ(T, ⊤)))) :
+    (fromSpecTotalFractionRing T).base z ∈ genericPoints T := by
   have _ : IsNoetherianRing Γ(T, ⊤) :=
-    IsLocallyNoetherian.component_noetherian ⟨⊤, isAffineOpen_top T⟩
-  have hz : (Spec.map (CommRingCat.ofHom
+    AlgebraicGeometry.IsLocallyNoetherian.component_noetherian ⟨⊤, AlgebraicGeometry.isAffineOpen_top T⟩
+  have hz : (AlgebraicGeometry.Spec.map (CommRingCat.ofHom
       (algebraMap Γ(T, ⊤) (FractionRing Γ(T, ⊤))))).base z ∈
       genericPoints (PrimeSpectrum Γ(T, ⊤)) := by
     refine PrimeSpectrum.mem_genericPoints_of_disjoint_nonZeroDivisors ?_
     have hrange := PrimeSpectrum.localization_comap_range
       (S := FractionRing Γ(T, ⊤)) (R := Γ(T, ⊤)) (Γ(T, ⊤))⁰
-    have : (Spec.map (CommRingCat.ofHom
+    have : (AlgebraicGeometry.Spec.map (CommRingCat.ofHom
         (algebraMap Γ(T, ⊤) (FractionRing Γ(T, ⊤))))).base z ∈
         Set.range (PrimeSpectrum.comap (algebraMap Γ(T, ⊤) (FractionRing Γ(T, ⊤)))) :=
       ⟨z, rfl⟩
     rwa [hrange] at this
-  have := (Scheme.homeoOfIso T.isoSpec.symm).mem_genericPoints hz
-  rwa [show ((Scheme.homeoOfIso T.isoSpec.symm)
-    ((Spec.map (CommRingCat.ofHom
+  have := (Homeomorph.mem_genericPoints (AlgebraicGeometry.Scheme.homeoOfIso T.isoSpec.symm) hz)
+  rwa [show ((AlgebraicGeometry.Scheme.homeoOfIso T.isoSpec.symm)
+    ((AlgebraicGeometry.Spec.map (CommRingCat.ofHom
       (algebraMap Γ(T, ⊤) (FractionRing Γ(T, ⊤))))).base z) : T) =
-      T.fromSpecTotalFractionRing.base z from rfl] at this
+      (fromSpecTotalFractionRing T).base z from rfl] at this
 
 /-- The image of the spectrum of the total ring of fractions of a reduced, locally Noetherian
 affine scheme lies in every dense open subset. -/
-theorem Scheme.fromSpecTotalFractionRing_mem_of_dense (T : Scheme.{u}) [IsAffine T]
-    [IsReduced T] [IsLocallyNoetherian T] {D : Set T} (hD : IsOpen D) (hd : Dense D)
-    (z : Spec (CommRingCat.of (FractionRing Γ(T, ⊤)))) :
-    T.fromSpecTotalFractionRing.base z ∈ D :=
-  T.mem_of_mem_genericPoints_of_dense hD hd (T.mem_genericPoints_fromSpecTotalFractionRing z)
+theorem Scheme.fromSpecTotalFractionRing_mem_of_dense (T : AlgebraicGeometry.Scheme.{u}) [AlgebraicGeometry.IsAffine T]
+    [AlgebraicGeometry.IsReduced T] [AlgebraicGeometry.IsLocallyNoetherian T] {D : Set T} (hD : IsOpen D) (hd : Dense D)
+    (z : AlgebraicGeometry.Spec (CommRingCat.of (FractionRing Γ(T, ⊤)))) :
+    (fromSpecTotalFractionRing T).base z ∈ D :=
+  (mem_of_mem_genericPoints_of_dense T hD hd ((mem_genericPoints_fromSpecTotalFractionRing T z)))
 
 end AlgebraicGeometry
 
 end
+end Stacks

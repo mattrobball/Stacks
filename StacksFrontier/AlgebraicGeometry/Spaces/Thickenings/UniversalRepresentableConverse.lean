@@ -122,7 +122,7 @@ end Stacks.Thickenings
 
 namespace AlgebraicGeometry.Space
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : Stacks.AlgebraicGeometry.BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
 
 /-- **Space-level uniqueness of the universal first-order thickening**, the uniqueness clause of
 Stacks 0602.  Let `Y ⊂ Y'` over `X` along `p` and `Z ⊂ Z'` over `X` along `q` be universal
@@ -132,11 +132,11 @@ isomorphic, compatibly with the inclusions and with the structure morphisms to `
 
 Each universal property lifts the other thickening's ambient across it, and the two lifts are
 mutually inverse by the uniqueness of lifts along the identity. -/
-theorem IsUniversalFirstOrderThickening.exists_ambientIso
-    {X Y' Z' : AlgebraicSpaces B S hS} {Y : Subfunctor Y'.obj} {Z : Subfunctor Z'.obj}
+theorem _root_.Stacks.AlgebraicGeometry.Space.IsUniversalFirstOrderThickening.exists_ambientIso
+    {X Y' Z' : Stacks.AlgebraicGeometry.AlgebraicSpaces B S hS} {Y : Subfunctor Y'.obj} {Z : Subfunctor Z'.obj}
     {p : Y' ⟶ X} {q : Z' ⟶ X}
-    (hY : IsUniversalFirstOrderThickening B S hS Y p)
-    (hZ : IsUniversalFirstOrderThickening B S hS Z q)
+    (hY : Stacks.AlgebraicGeometry.Space.IsUniversalFirstOrderThickening B S hS Y p)
+    (hZ : Stacks.AlgebraicGeometry.Space.IsUniversalFirstOrderThickening B S hS Z q)
     (e : Z.toFunctor ≅ Y.toFunctor) (he : Z.ι ≫ q.hom = e.hom ≫ Y.ι ≫ p.hom) :
     ∃ e' : Z'.obj ≅ Y'.obj, Z.ι ≫ e'.hom = e.hom ≫ Y.ι ∧ e'.hom ≫ p.hom = q.hom := by
   obtain ⟨f, hf, _⟩ := hY.existsUnique_lift Z hZ.firstOrder e.hom q.hom he
@@ -172,50 +172,50 @@ This is the converse of
 direction to state: the scheme-level property tests every scheme, including those the size cutoff
 of the big site excludes.  The proof compares the given thickening with the one Stacks 04F3
 produces at the level of schemes, whose ambient the big site does contain. -/
-theorem isUniversalFirstOrderThickening_scheme_of_range_yoneda_map
-    {V V' U : BigFppfOver B S hS} (i : V ⟶ V') (p : V' ⟶ U)
+theorem _root_.Stacks.AlgebraicGeometry.Space.isUniversalFirstOrderThickening_scheme_of_range_yoneda_map
+    {V V' U : Stacks.AlgebraicGeometry.BigFppfOver B S hS} (i : V ⟶ V') (p : V' ⟶ U)
     (hi : Stacks.Thickenings.IsFirstOrderThickening
-      ((BigFppfOver.toScheme B S hS).map i))
-    (ht : IsUniversalFirstOrderThickening B S hS
-      (Subfunctor.range (yoneda.map i)) (schemeSpaceMap p)) :
+      ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).map i))
+    (ht : Stacks.AlgebraicGeometry.Space.IsUniversalFirstOrderThickening B S hS
+      (Subfunctor.range (yoneda.map i)) (Stacks.AlgebraicGeometry.schemeSpaceMap p)) :
     Stacks.Thickenings.IsUniversalFirstOrderThickening
-      ((BigFppfOver.toScheme B S hS).map (i ≫ p))
-      ((BigFppfOver.toScheme B S hS).map i)
-      ((BigFppfOver.toScheme B S hS).map p) := by
+      ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).map (i ≫ p))
+      ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).map i)
+      ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).map p) := by
   classical
   -- The structure morphism of the thickening is formally unramified, by Stacks 0609.
-  have hFUp : FormallyUnramified (schemeSpaceMap p).hom :=
-    formallyUnramified_of_isUniversalFirstOrderThickening B S hS
-      (Subfunctor.range (yoneda.map i)) (schemeSpaceMap p) ht
+  have hFUp : Stacks.AlgebraicGeometry.Space.FormallyUnramified (Stacks.AlgebraicGeometry.schemeSpaceMap p).hom :=
+    Stacks.AlgebraicGeometry.Space.formallyUnramified_of_isUniversalFirstOrderThickening B S hS
+      (Subfunctor.range (yoneda.map i)) (Stacks.AlgebraicGeometry.schemeSpaceMap p) ht
   have hFUpS : _root_.AlgebraicGeometry.FormallyUnramified
-      ((BigFppfOver.toScheme B S hS).map p) :=
-    (formallyUnramified_yoneda_map_iff_formallyUnramified_map B S hS p).1 hFUp
+      ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).map p) :=
+    (Stacks.AlgebraicGeometry.Space.formallyUnramified_yoneda_map_iff_formallyUnramified_map B S hS p).1 hFUp
   have hciS : _root_.AlgebraicGeometry.IsClosedImmersion
-      ((BigFppfOver.toScheme B S hS).map i) := hi.1
-  have hmapcomp : (BigFppfOver.toScheme B S hS).map (i ≫ p)
-      = (BigFppfOver.toScheme B S hS).map i ≫ (BigFppfOver.toScheme B S hS).map p :=
-    (BigFppfOver.toScheme B S hS).map_comp i p
-  have hmonoS : Mono ((BigFppfOver.toScheme B S hS).map i) := inferInstance
+      ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).map i) := hi.1
+  have hmapcomp : (Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).map (i ≫ p)
+      = (Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).map i ≫ (Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).map p :=
+    (Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).map_comp i p
+  have hmonoS : Mono ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).map i) := inferInstance
   have hdiagS : _root_.AlgebraicGeometry.IsOpenImmersion
-      (pullback.diagonal ((BigFppfOver.toScheme B S hS).map i)) := inferInstance
+      (pullback.diagonal ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).map i)) := inferInstance
   have hFUiS : _root_.AlgebraicGeometry.FormallyUnramified
-      ((BigFppfOver.toScheme B S hS).map i) := inferInstance
+      ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).map i) := inferInstance
   have hFUcomp : _root_.AlgebraicGeometry.FormallyUnramified
-      ((BigFppfOver.toScheme B S hS).map (i ≫ p)) := by
+      ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).map (i ≫ p)) := by
     rw [hmapcomp]
     exact MorphismProperty.comp_mem @_root_.AlgebraicGeometry.FormallyUnramified _ _ hFUiS hFUpS
   -- The scheme-level universal first-order thickening of the composite, and the big site
   -- contains its ambient.
   obtain ⟨t⟩ := Stacks.Thickenings.nonempty_universalFirstOrderThickening
-    ((BigFppfOver.toScheme B S hS).map (i ≫ p))
+    ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).map (i ≫ p))
   obtain ⟨W, i₁, p₁, hcomp, -, -, -, hfirst₁, huniv₁, huS₁⟩ :=
     Stacks.Spaces.UniversalThickening.exists_site_isUniversalFirstOrderThickening B S hS (i ≫ p) t
   -- Both thickenings are space-level universal, so their ambient presheaves are isomorphic.
-  have hmono : ∀ {A A' : BigFppfOver B S hS} (j : A ⟶ A'),
-      Stacks.Thickenings.IsFirstOrderThickening ((BigFppfOver.toScheme B S hS).map j) →
+  have hmono : ∀ {A A' : Stacks.AlgebraicGeometry.BigFppfOver B S hS} (j : A ⟶ A'),
+      Stacks.Thickenings.IsFirstOrderThickening ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).map j) →
         Mono (yoneda.map j) := fun j hj =>
-    mono_of_isClosedImmersion B S hS (yoneda.map j)
-      ((BigFppfOver.presheaf_inverseImage_yoneda_map_iff B S hS
+    Stacks.AlgebraicGeometry.Space.mono_of_isClosedImmersion B S hS (yoneda.map j)
+      ((Stacks.AlgebraicGeometry.BigFppfOver.presheaf_inverseImage_yoneda_map_iff B S hS
         (@_root_.AlgebraicGeometry.IsClosedImmersion.{u}) j).2 hj.1)
   have := hmono i hi
   have := hmono i₁ hfirst₁
@@ -244,10 +244,10 @@ theorem isUniversalFirstOrderThickening_scheme_of_range_yoneda_map
         Subfunctor.toRange_ι, ← yoneda.map_comp]
     exact (cancel_epi (Subfunctor.toRange (yoneda.map i₁))).1
       (hA.trans ((congrArg yoneda.map hcomp).trans hB.symm))
-  obtain ⟨e', he'i, he'b⟩ := IsUniversalFirstOrderThickening.exists_ambientIso B S hS
-    (X := schemeSpace U) (Y' := schemeSpace V') (Z' := schemeSpace W)
+  obtain ⟨e', he'i, he'b⟩ := Stacks.AlgebraicGeometry.Space.IsUniversalFirstOrderThickening.exists_ambientIso B S hS
+    (X := Stacks.AlgebraicGeometry.schemeSpace U) (Y' := Stacks.AlgebraicGeometry.schemeSpace V') (Z' := Stacks.AlgebraicGeometry.schemeSpace W)
     (Y := Subfunctor.range (yoneda.map i)) (Z := Subfunctor.range (yoneda.map i₁))
-    (p := schemeSpaceMap p) (q := schemeSpaceMap p₁) ht huniv₁ eIso he
+    (p := Stacks.AlgebraicGeometry.schemeSpaceMap p) (q := Stacks.AlgebraicGeometry.schemeSpaceMap p₁) ht huniv₁ eIso he
   -- Yoneda is fully faithful, so the isomorphism comes from one of the site.
   have hmapg : yoneda.map (yoneda.preimageIso e').hom = e'.hom :=
     yoneda.map_preimage e'.hom
@@ -266,12 +266,12 @@ theorem isUniversalFirstOrderThickening_scheme_of_range_yoneda_map
   have hpg : (yoneda.preimageIso e').hom ≫ p = p₁ :=
     yoneda.map_injective ((yoneda.map_comp _ _).trans he'b')
   -- Transport the scheme-level property along the isomorphism of ambients.
-  have hcompS : (BigFppfOver.toScheme B S hS).map (i₁ ≫ p₁)
-      = (BigFppfOver.toScheme B S hS).map (i ≫ p) := congrArg _ hcomp
+  have hcompS : (Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).map (i₁ ≫ p₁)
+      = (Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).map (i ≫ p) := congrArg _ hcomp
   refine Stacks.Thickenings.IsUniversalFirstOrderThickening.ofAmbientIso
-    (i := (BigFppfOver.toScheme B S hS).map i₁)
-    (p := (BigFppfOver.toScheme B S hS).map p₁)
-    ((BigFppfOver.toScheme B S hS).mapIso (yoneda.preimageIso e')) ?_ ?_ hi ?_
+    (i := (Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).map i₁)
+    (p := (Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).map p₁)
+    ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).mapIso (yoneda.preimageIso e')) ?_ ?_ hi ?_
   · rw [Functor.mapIso_hom, ← Functor.map_comp, hig]
   · rw [Functor.mapIso_hom, ← Functor.map_comp, hpg]
   · rw [← hcompS]
@@ -281,18 +281,18 @@ theorem isUniversalFirstOrderThickening_scheme_of_range_yoneda_map
 universal first-order thickening properties agree.**  The forward implication is
 `AlgebraicGeometry.Space.isUniversalFirstOrderThickening_range_yoneda_map` and the backward one is
 `AlgebraicGeometry.Space.isUniversalFirstOrderThickening_scheme_of_range_yoneda_map`. -/
-theorem isUniversalFirstOrderThickening_range_yoneda_map_iff
-    {V V' U : BigFppfOver B S hS} (i : V ⟶ V') (p : V' ⟶ U)
+theorem _root_.Stacks.AlgebraicGeometry.Space.isUniversalFirstOrderThickening_range_yoneda_map_iff
+    {V V' U : Stacks.AlgebraicGeometry.BigFppfOver B S hS} (i : V ⟶ V') (p : V' ⟶ U)
     (hi : Stacks.Thickenings.IsFirstOrderThickening
-      ((BigFppfOver.toScheme B S hS).map i)) :
-    IsUniversalFirstOrderThickening B S hS
-        (Subfunctor.range (yoneda.map i)) (schemeSpaceMap p) ↔
+      ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).map i)) :
+    Stacks.AlgebraicGeometry.Space.IsUniversalFirstOrderThickening B S hS
+        (Subfunctor.range (yoneda.map i)) (Stacks.AlgebraicGeometry.schemeSpaceMap p) ↔
       Stacks.Thickenings.IsUniversalFirstOrderThickening
-        ((BigFppfOver.toScheme B S hS).map (i ≫ p))
-        ((BigFppfOver.toScheme B S hS).map i)
-        ((BigFppfOver.toScheme B S hS).map p) :=
-  ⟨isUniversalFirstOrderThickening_scheme_of_range_yoneda_map B S hS i p hi,
-    isUniversalFirstOrderThickening_range_yoneda_map B S hS i p⟩
+        ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).map (i ≫ p))
+        ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).map i)
+        ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).map p) :=
+  ⟨Stacks.AlgebraicGeometry.Space.isUniversalFirstOrderThickening_scheme_of_range_yoneda_map B S hS i p hi,
+    Stacks.AlgebraicGeometry.Space.isUniversalFirstOrderThickening_range_yoneda_map B S hS i p⟩
 
 end AlgebraicGeometry.Space
 

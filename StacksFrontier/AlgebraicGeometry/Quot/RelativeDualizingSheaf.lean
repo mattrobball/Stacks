@@ -84,6 +84,7 @@ derived pullback is constructed.
 * [Stacks Project, Tag 0DKD](https://stacks.math.columbia.edu/tag/0DKD)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.additive_modulePullback
 attribute [local instance 10000] AlgebraicGeometry.Space.modules_abelian
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
@@ -96,11 +97,12 @@ attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsL
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 open Space
 
@@ -199,7 +201,7 @@ theorem CurveFamily.exists_iso_shift_relativeDualizingComplex (X : CurveFamily B
   · intro X' φ D'
     obtain ⟨e₁, -⟩ := (RelativeDualizingComplex.existsUnique_iso_of_relativeDualizingComplex D'
       (D.baseChange φ.cartesian)).exists
-    have : F.IsQuasicoherentOnSite := hEq (-1)
+    have : (SheafOfModules.IsQuasicoherentOnSite F) := hEq (-1)
     let pb :=
       (Space.smallEtaleRingedToposHom B integerBase hZ φ.totalMap).toModulesHom.pullbackModules
     have hadd : pb.Additive := RingedToposHom.pullbackModules_additive
@@ -269,7 +271,7 @@ theorem CurveFamily.nonempty_relativeDualizingSheaf_iso_modulePullback (X : Curv
 
 /-- The cohomology sheaves of an étale derived pullback are the module pullbacks of the cohomology
 sheaves. -/
-private def homologySmallEtaleDerivedModulePullbackIso {S : Scheme.{u}} {hS : B.Contains S}
+private def homologySmallEtaleDerivedModulePullbackIso {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
     {X Y : AlgebraicSpaces B S hS} (a : X ⟶ Y) (ha : IsEtale B S hS a.hom)
     (E : DerivedCategory (Space.Modules.{u, u} B S hS Y.obj Y.property)) (i : ℤ) :
     (DerivedCategory.homologyFunctor _ i).obj ((smallEtaleDerivedModulePullback B S hS a).obj E) ≅
@@ -279,7 +281,7 @@ private def homologySmallEtaleDerivedModulePullbackIso {S : Scheme.{u}} {hS : B.
   haveI := preservesFiniteColimits_etaleModulePullback B S hS a ha
   (DerivedCategory.homologyFunctor _ i).mapIso
       ((smallEtaleDerivedModulePullbackIsoEtale B S hS a ha).app E) ≪≫
-    ((etaleModulePullback.{u, u} B S hS a ha).mapDerivedCategoryHomologyIso i).app E ≪≫
+    ((CategoryTheory.Functor.mapDerivedCategoryHomologyIso (etaleModulePullback.{u, u} B S hS a ha) i)).app E ≪≫
     ((modulePullbackIsoEtaleModulePullback B S hS a ha).app _).symm
 
 /-- **A pseudo-coherent module has finitely presented sections over affine charts.** If `𝓕[0]` is
@@ -288,13 +290,13 @@ pseudo-coherent, then for an affine étale chart `U` of `X` over an affine open 
 cohomology only in degree `0` (Stacks 08E7), so its cohomology in degree `0` is finitely
 presented (Stacks 064S). -/
 theorem Space.OpenAffineChartSquare.finitePresentation_chartSections_of_isPseudoCoherent
-    {S : Scheme.{u}} {hS : B.Contains S} {T : BigFppfOver B S hS} {X : AlgebraicSpaces B S hS}
+    {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S} {T : BigFppfOver B S hS} {X : AlgebraicSpaces B S hS}
     {f : X ⟶ representedSpace T} (c : Space.OpenAffineChartSquare f)
     (F : Space.Modules.{u, u} B S hS X.obj X.property)
     (hpc : (Space.smallEtaleRingedSite B S hS X.obj X.property).IsPseudoCoherent
       ((DerivedCategory.singleFunctor _ 0).obj F)) :
     Module.FinitePresentation Γ(chartScheme c.toChartDiagram.U, ⊤) (c.chartSections F) := by
-  have : IsAffine ((BigFppfOver.toScheme B S hS).obj ((SmallEtale.toOver B S hS X.obj).obj c.U)) :=
+  have : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj ((SmallEtale.toOver B S hS X.obj).obj c.U)) :=
     c.isAffine_U
   let E := (DerivedCategory.singleFunctor (Space.Modules.{u, u} B S hS X.obj X.property) 0).obj F
   have hEq : QcohDerived B S hS X E :=
@@ -333,7 +335,7 @@ theorem Space.OpenAffineChartSquare.finitePresentation_chartSections_of_isPseudo
   exact Module.FinitePresentation.of_equiv e.toLinearEquiv
 
 /-- On an algebraic space with no points every module is invertible: all modules vanish. -/
-theorem Space.isInvertibleModule_of_isEmpty_points {S : Scheme.{u}} {hS : B.Contains S}
+theorem Space.isInvertibleModule_of_isEmpty_points {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
     (Z : AlgebraicSpaces B S hS) [IsEmpty (Space.points B S hS Z.obj)]
     (L : Space.Modules.{u, u} B S hS Z.obj Z.property) : Space.IsInvertibleModule Z L := by
   have h0 : ∀ M : Space.Modules.{u, u} B S hS Z.obj Z.property, IsZero M := fun M =>
@@ -348,17 +350,17 @@ relative dimension one. Then for every relative dualizing complex `ω^•` of `Y
 twisted inverse image `f^×(𝒪_{Spec k})` (Stacks 0E5X, 0E6E and 071Q), the dualizing complex of
 Stacks 0BS2, and `ω_X = H^{-1}` of it is invertible for a Gorenstein curve (Stacks 0BS6). -/
 theorem CurveFamily.isInvertibleModule_relativeDualizingSheaf_of_base_eq (Y : CurveFamily B hZ)
-    (k : Type u) [Field k] (hK : (BigFppfOver.toScheme B integerBase hZ).obj Y.base = Spec (.of k))
+    (k : Type u) [Field k] (hK : (BigFppfOver.toScheme B integerBase hZ).obj Y.base = AlgebraicGeometry.Spec (.of k))
     (hG : Space.HasEtaleLocalProperty B integerBase hZ Y.total.obj
-      (fun T : Scheme.{u} => _root_.AlgebraicGeometry.IsGorenstein T))
+      (fun T : AlgebraicGeometry.Scheme.{u} => IsGorenstein T))
     (hY : Space.HasRelativeDimension 1 B integerBase hZ Y.toBase.hom)
     (D : RelativeDualizingComplex B.contains_terminal Y.toBase Y.proper Y.flat
       Y.finitePresentation) :
     Space.IsInvertibleModule Y.total (Y.relativeDualizingSheaf D) := by
   obtain ⟨⟨⟨T₀, hT₀⟩, ⟨⟨⟩⟩, t⟩, total, toBase, hflat, hproper, hfp, hdim⟩ := Y
-  change T₀ = Spec (.of k) at hK
+  change T₀ = AlgebraicGeometry.Spec (.of k) at hK
   subst hK
-  let T : BigFppfOver B integerBase hZ := ⟨⟨Spec (.of k), hT₀⟩, ⟨⟨⟩⟩, t⟩
+  let T : BigFppfOver B integerBase hZ := ⟨⟨AlgebraicGeometry.Spec (.of k), hT₀⟩, ⟨⟨⟩⟩, t⟩
   have hrep : total.obj.IsRepresentable :=
     CurveFamily.isRepresentable_total_of_base_eq
       ⟨T, total, toBase, hflat, hproper, hfp, hdim⟩ rfl
@@ -374,24 +376,24 @@ theorem CurveFamily.isInvertibleModule_relativeDualizingSheaf_of_base_eq (Y : Cu
     exact (Category.comp_id _).symm
   have sq : IsPullback e'.hom (representedSpaceMap B integerBase hZ g₀) toBase (𝟙 _) :=
     @IsPullback.of_horiz_isIso _ _ _ _ _ _ _ _ _ _ inferInstance (IsIso.id _) ⟨hcomm⟩
-  have : IsAffine ((BigFppfOver.toScheme B integerBase hZ).obj T) :=
-    (inferInstance : IsAffine (Spec (.of k)))
+  have : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B integerBase hZ).obj T) :=
+    (inferInstance : AlgebraicGeometry.IsAffine (AlgebraicGeometry.Spec (.of k)))
   have hY' : IsAffineSpace B integerBase hZ (schemeSpace T).obj :=
     isAffineSpace_yoneda B integerBase hZ T inferInstance
   have hpr' : Space.IsProper B integerBase hZ (representedSpaceMap B integerBase hZ g₀).hom :=
     (isProper_isStableUnderBaseChange B integerBase hZ).of_isPullback sq hproper
   have hfl' : Space.IsFlat B integerBase hZ (representedSpaceMap B integerBase hZ g₀).hom :=
     (isFlat_isStableUnderBaseChange B integerBase hZ).of_isPullback sq hflat
-  have : IsProper ((BigFppfOver.toScheme B integerBase hZ).map g₀) :=
+  have : AlgebraicGeometry.IsProper ((BigFppfOver.toScheme B integerBase hZ).map g₀) :=
     (isProper_yoneda_map_iff B integerBase hZ g₀).1 hpr'
-  have : Flat ((BigFppfOver.toScheme B integerBase hZ).map g₀) :=
+  have : AlgebraicGeometry.Flat ((BigFppfOver.toScheme B integerBase hZ).map g₀) :=
     (AlgebraicGeometry.Stack.isFlat_yoneda_map_iff B integerBase hZ g₀).1 hfl'
   have hrdS : Space.HasRelativeDimension 1 B integerBase hZ (schemeSpaceMap g₀).hom := fun x =>
     (holdsOnEveryEtaleChartAtPoint_iso_iff B integerBase hZ (@HasFiberDimensionAt.{u} (1 : ℕ∞))
       e (Iso.refl _) (yoneda.map g₀) toBase.hom
       (by rw [hg₀]; exact (Category.comp_id _).symm) x).2 (hY _)
   have hGX₀ :
-      _root_.AlgebraicGeometry.IsGorenstein ((BigFppfOver.toScheme B integerBase hZ).obj X₀) :=
+      IsGorenstein ((BigFppfOver.toScheme B integerBase hZ).obj X₀) :=
     (Space.exists_atlas_iff_of_representable B integerBase hZ total.obj _ X₀ e.symm).1 hG
   obtain ⟨eω, -⟩ := D.isAffineBaseChangePair (representedSpaceMap B integerBase hZ g₀) (𝟙 _)
     e'.hom sq hY'
@@ -417,11 +419,11 @@ theorem CurveFamily.isInvertibleModule_relativeDualizingSheaf_of_base_eq (Y : Cu
             (Stacks.Duality.dualizingSheafOverField
               ((BigFppfOver.toScheme B integerBase hZ).map g₀))) := by
         have : Stacks.SheafOfModules.IsInvertible
-            (representedSchemeRepresentedZariskiRingedToposHom B integerBase hZ
-              X₀).zariskiRingedTopos.O.obj
+            (AlgebraicGeometry.Scheme.zariskiRingedTopos (representedSchemeRepresentedZariskiRingedToposHom B integerBase hZ
+              X₀)).O.obj
             (Stacks.SheafOfModules.Tensor.ringSheaf
-              (representedSchemeRepresentedZariskiRingedToposHom B integerBase hZ
-                X₀).zariskiRingedTopos.O).property
+              (AlgebraicGeometry.Scheme.zariskiRingedTopos (representedSchemeRepresentedZariskiRingedToposHom B integerBase hZ
+                X₀)).O).property
             (Stacks.Duality.dualizingSheafOverField
               ((BigFppfOver.toScheme B integerBase hZ).map g₀)) :=
           Stacks.SheafOfModules.IsInvertible.ofAlgebraicGeometry _ _ _ hω₀
@@ -457,39 +459,39 @@ theorem CurveFamily.hasEtaleLocalProperty_isGorenstein_residueFibre (X : CurveFa
     (hG : Space.IsGorenstein B integerBase hZ X.toBase.hom)
     (s : (BigFppfOver.toScheme B integerBase hZ).obj X.base) :
     Space.HasEtaleLocalProperty B integerBase hZ (residueFibre X.toBase s).obj
-      (fun T : Scheme.{u} => _root_.AlgebraicGeometry.IsGorenstein T) := by
+      (fun T : AlgebraicGeometry.Scheme.{u} => IsGorenstein T) := by
   let V := X.base
   let f : X.total.obj ⟶ yoneda.obj V := X.toBase.hom
   let g : yoneda.obj V ⟶ yoneda.obj V := 𝟙 (yoneda.obj V)
   have : IsIso g := IsIso.id _
-  have hv : B.Contains (Spec (.of (V.left.obj.residueField s))) :=
+  have hv : B.Contains (AlgebraicGeometry.Spec (.of (V.left.obj.residueField s))) :=
     B.residueField_spec_contains V.left.property s
   have hYV := isAlgebraicSpace_yoneda B integerBase hZ V
   obtain ⟨U, a, h, comm, haS, haE⟩ :=
     exists_surjective_etale_atlas_over_chart B integerBase hZ X.total.property hYV f V g
   let a' := a ≫ pullback.fst f g
   have ha' : (MorphismProperty.presheaf (MorphismProperty.inverseImage
-      (@Etale.{u} : MorphismProperty Scheme.{u}) (BigFppfOver.toScheme B integerBase hZ))) a' :=
+      (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}) (BigFppfOver.toScheme B integerBase hZ))) a' :=
     MorphismProperty.RespectsIso.postcomp _ (pullback.fst f g) a haE
   have hb : (MorphismProperty.presheaf (MorphismProperty.inverseImage
-      (@Etale.{u} : MorphismProperty Scheme.{u}) (BigFppfOver.toScheme B integerBase hZ))) g :=
+      (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}) (BigFppfOver.toScheme B integerBase hZ))) g :=
     (isEtale_iff_presheaf_of_yoneda B integerBase hZ g).1
       (isEtale_hom_of_isIso B integerBase hZ (𝟙 (schemeSpace V)))
   have hcomm : a' ≫ f = yoneda.map h := by
     change (a ≫ pullback.fst f g) ≫ f = _
     rw [Category.assoc, pullback.condition, ← Category.assoc, comm, Category.comp_id]
-  have hlfp : LocallyOfFinitePresentation ((BigFppfOver.toScheme B integerBase hZ).map h) :=
+  have hlfp : AlgebraicGeometry.LocallyOfFinitePresentation ((BigFppfOver.toScheme B integerBase hZ).map h) :=
     locallyOfFinitePresentation_chartDiagram_g X.toBase X.finitePresentation.1
       (etaleChartDiagramOfFactorization B integerBase hZ X.toBase a'
         ((isEtale_iff_presheaf_of_yoneda B integerBase hZ a').2 ha') h hcomm)
   have hc : ∀ y : (BigFppfOver.toScheme B integerBase hZ).obj V,
-      IsLocallyNoetherian (((BigFppfOver.toScheme B integerBase hZ).map h).fiber y) := fun y => by
-    have : LocallyOfFiniteType
+      AlgebraicGeometry.IsLocallyNoetherian (((BigFppfOver.toScheme B integerBase hZ).map h).fiber y) := fun y => by
+    have : AlgebraicGeometry.LocallyOfFiniteType
         (((BigFppfOver.toScheme B integerBase hZ).map h).fiberToSpecResidueField y) := by
-      change LocallyOfFiniteType (pullback.snd ((BigFppfOver.toScheme B integerBase hZ).map h)
+      change AlgebraicGeometry.LocallyOfFiniteType (pullback.snd ((BigFppfOver.toScheme B integerBase hZ).map h)
         (((BigFppfOver.toScheme B integerBase hZ).obj V).fromSpecResidueField y))
       infer_instance
-    exact LocallyOfFiniteType.isLocallyNoetherian
+    exact AlgebraicGeometry.LocallyOfFiniteType.isLocallyNoetherian
       (((BigFppfOver.toScheme B integerBase hZ).map h).fiberToSpecResidueField y)
   have hGh : Space.IsGorenstein B integerBase hZ (yoneda.map h) := fun z =>
     Quot.inductionOn z fun p =>
@@ -497,7 +499,7 @@ theorem CurveFamily.hasEtaleLocalProperty_isGorenstein_residueFibre (X : CurveFa
         (hcomm.trans (Category.comp_id _).symm) hc p (IsLocalRing.closedPoint _)).2 (hG _)
   have hfib := ((isGorenstein_yoneda_map_iff B integerBase hZ U V h hc).1 hGh).2 s
   have key := (hasEtaleLocalProperty_fiberAt_iff B integerBase hZ X.total.property hYV f V g U a h
-    comm haS haE (fun T : Scheme.{u} => _root_.AlgebraicGeometry.IsGorenstein T) s hv).2 hfib
+    comm haS haE (fun T : AlgebraicGeometry.Scheme.{u} => IsGorenstein T) s hv).2 hfib
   have hval : yonedaEquiv.symm (chartResidueFieldPoint B integerBase hZ V g s hv).value =
       yonedaEquiv.symm (residueFieldValuedPoint B integerBase hZ V s).value := by
     rw [yonedaEquiv_symm_value_chartResidueFieldPoint, Category.comp_id,
@@ -517,10 +519,10 @@ theorem CurveFamily.isInvertibleModule_modulePullback_pullbackFst_relativeDualiz
     (D : RelativeDualizingComplex B.contains_terminal X.toBase X.proper X.flat
       X.finitePresentation)
     {R : BigFppfOver B integerBase hZ} (r : R ⟶ X.base) (k : Type u) [Field k]
-    (hR : (BigFppfOver.toScheme B integerBase hZ).obj R = Spec (.of k))
-    (hP : IsAlgebraicSpace B integerBase hZ (pullback X.toBase.hom (yoneda.map r)))
-    (hGP : Space.HasEtaleLocalProperty B integerBase hZ (pullback X.toBase.hom (yoneda.map r))
-      (fun T : Scheme.{u} => _root_.AlgebraicGeometry.IsGorenstein T)) :
+    (hR : (BigFppfOver.toScheme B integerBase hZ).obj R = AlgebraicGeometry.Spec (.of k))
+    (hP : IsAlgebraicSpace B integerBase hZ (Limits.pullback X.toBase.hom (yoneda.map r)))
+    (hGP : Space.HasEtaleLocalProperty B integerBase hZ (Limits.pullback X.toBase.hom (yoneda.map r))
+      (fun T : AlgebraicGeometry.Scheme.{u} => IsGorenstein T)) :
     Space.IsInvertibleModule (⟨_, hP⟩ : AlgebraicSpaces B integerBase hZ)
       ((modulePullback B integerBase hZ
         (ObjectProperty.homMk (pullback.fst X.toBase.hom (yoneda.map r)) :
@@ -528,7 +530,7 @@ theorem CurveFamily.isInvertibleModule_modulePullback_pullbackFst_relativeDualiz
         (X.relativeDualizingSheaf D)) := by
   have hcm := Space.isCohenMacaulay_of_isGorenstein B integerBase hZ hX.1
   obtain ⟨Y, hYR, φ, hφ⟩ :=
-    Functor.IsFiberedInGroupoids.exists_lift_eqToHom (curvesFiberedCategory B hZ).property X r
+    CategoryTheory.Functor.IsFiberedInGroupoids.exists_lift_eqToHom (curvesFiberedCategory B hZ).property X r
   change Y.base = R at hYR
   subst hYR
   have hr : r = φ.baseMap := by
@@ -612,7 +614,7 @@ theorem CurveFamily.isInvertibleModule_relativeDualizingSheaf (X : CurveFamily B
   obtain ⟨F, ⟨eF⟩, hpc, hflat, -⟩ := X.exists_iso_shift_relativeDualizingComplex hcm hX.2 D
   let eF' : X.relativeDualizingSheaf D ≅ F :=
     (DerivedCategory.homologyFunctor _ (-1)).mapIso eF ≪≫ homologyNegOneSingleShiftIso F
-  have hFq : F.IsQuasicoherentOnSite :=
+  have hFq : (SheafOfModules.IsQuasicoherentOnSite F) :=
     SheafOfModules.IsQuasicoherentOnSite.of_iso eF' (qcohDerived_relativeDualizingComplex X D (-1))
   exact isInvertibleModule_of_iso eF'.symm
     (Space.isInvertibleModule_of_isInvertibleModule_residueFibre F hFq hflat
@@ -623,3 +625,4 @@ theorem CurveFamily.isInvertibleModule_relativeDualizingSheaf (X : CurveFamily B
 end AlgebraicGeometry
 
 end
+end Stacks

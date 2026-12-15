@@ -88,9 +88,10 @@ source is essentially small, hence to this one once all three conditions are ava
 * [Stacks Project, Tag 03ZZ](https://stacks.math.columbia.edu/tag/03ZZ)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory Opposite
+open _root_.CategoryTheory Opposite
 
 universe t w v u
 
@@ -186,7 +187,7 @@ recorded map of a morphism of `𝒢-Torsors` is a bijection on the sections over
 morphism. -/
 @[stacks 04UK "condition (1): p is fibred in groupoids", sga "4 XVIII 1.2.1" "partial"]
 theorem projection_isFiberedInGroupoids :
-    (projection : Torsors.{t} 𝒢 ⥤ C).IsFiberedInGroupoids where
+    (CategoryTheory.Functor.IsFiberedInGroupoids (projection : Torsors.{t} 𝒢 ⥤ C)) where
   exists_lift {V U} f T hT := by
     subst hT
     exact ⟨T.pullback f, T.pullbackHom f,
@@ -491,10 +492,10 @@ theorem base_eq_of_isHomLift {T T' : Torsors.{t} 𝒢}
 of `𝒢-Torsors` along composable morphisms of `C` is the first of those morphisms. -/
 theorem base_compTo {W V U : C} (g : W ⟶ V) (ff : V ⟶ U) {h : W ⟶ U} (hh : h = g ≫ ff)
     {T : Torsors.{t} 𝒢} {hT : projection.obj T = U}
-    (Tr : Functor.Restriction projection ff T hT)
-    (TrW : Functor.Restriction projection h T hT)
+    (Tr : CategoryTheory.Functor.Restriction projection ff T hT)
+    (TrW : CategoryTheory.Functor.Restriction projection h T hT)
     (hTr : Tr.pt.base = V) (hTrW : TrW.pt.base = W) :
-    Hom.base (Functor.Restriction.compTo projection g ff hh Tr TrW) =
+    Hom.base (CategoryTheory.Functor.Restriction.compTo projection g ff hh Tr TrW) =
       eqToHom hTrW ≫ g ≫ eqToHom hTr.symm := by
   refine base_eq_of_isHomLift _ ?_
   have hcart := Tr.isCart
@@ -527,3 +528,4 @@ theorem isHomLift_of_base {T T' : Torsors.{t} 𝒢} (m : T ⟶ T') {a : T.base �
 end SheafOfGroups.Torsors
 
 end
+end Stacks

@@ -75,13 +75,15 @@ and `AlgebraicGeometry.Space.fiberProductCotangentCorner` of
 * [Stacks Project, Tag 05R0](https://stacks.math.columbia.edu/tag/05R0)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Pretriangulated
+open _root_.CategoryTheory CategoryTheory.Limits _root_.CategoryTheory.Pretriangulated
 
 universe v u
 
 namespace CategoryTheory.Triangulated
+open scoped _root_.CategoryTheory.Triangulated
 
 variable {D : Type u} [Category.{v} D] [Preadditive D] [HasZeroObject D] [HasShift D ℤ]
   [∀ n : ℤ, (shiftFunctor D n).Additive] [Pretriangulated D]
@@ -165,9 +167,9 @@ noncomputable def UpperRightCorner.ofBiprodCone (h₁ : Triangle.mk α₁ β₁ 
     {ζ : E ⟶ (A₁ ⊞ A₂)⟦(1 : ℤ)⟧}
     (hE : Triangle.mk (biprod.desc α₁ α₂) ε ζ ∈ distTriang D) :
     UpperRightCorner α₁ β₁ α₂ β₂ :=
-  let top := someOctahedron (u₁₂ := (biprod.inr : A₂ ⟶ A₁ ⊞ A₂))
+  let top := Triangulated.someOctahedron (u₁₂ := (biprod.inr : A₂ ⟶ A₁ ⊞ A₂))
     (u₂₃ := biprod.desc α₁ α₂) (by simp) (biprod_inr_triangle_distinguished A₁ A₂) hE h₂
-  let right := someOctahedron (u₁₂ := (biprod.inl : A₁ ⟶ A₁ ⊞ A₂))
+  let right := Triangulated.someOctahedron (u₁₂ := (biprod.inl : A₁ ⟶ A₁ ⊞ A₂))
     (u₂₃ := biprod.desc α₁ α₂) (by simp) (binaryBiproductTriangle_distinguished A₁ A₂) hE h₁
   have htop : top.m₁ = α₁ ≫ β₂ := by
     simpa using (biprod.inl : A₁ ⟶ A₁ ⊞ A₂) ≫= top.comm₁
@@ -206,3 +208,4 @@ end
 end CategoryTheory.Triangulated
 
 end
+end Stacks

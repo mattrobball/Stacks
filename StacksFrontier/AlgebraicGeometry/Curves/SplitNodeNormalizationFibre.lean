@@ -215,17 +215,17 @@ public theorem surjective_algebraMap_residueField_integralClosure_of_nonempty_al
 factors through the local ring of `X` at `x`. -/
 private theorem fieldToResidue_normalization_apply
     (k : Type u) [Field k] {X : Scheme.{u}} (f : X ⟶ AlgebraicGeometry.Spec (.of k))
-    [LocallyOfFiniteType f] (x' : normalizationSchemeOverField k f) (c : k) :
-    (fieldToResidue (normalizationOverField k f ≫ f) x').hom c =
-      ((normalizationOverField k f).residueFieldMap x').hom
-        ((X.residue (normalizationOverField k f x')).hom
-          ((fieldToStalk f (normalizationOverField k f x')).hom c)) := by
-  change ((normalizationSchemeOverField k f).Γevaluation x').hom
-    ((Scheme.Hom.appTop (normalizationOverField k f ≫ f)).hom
+    [LocallyOfFiniteType f] (x' : AlgebraicGeometry.normalizationSchemeOverField k f) (c : k) :
+    (AlgebraicGeometry.fieldToResidue (AlgebraicGeometry.normalizationOverField k f ≫ f) x').hom c =
+      ((AlgebraicGeometry.normalizationOverField k f).residueFieldMap x').hom
+        ((X.residue (AlgebraicGeometry.normalizationOverField k f x')).hom
+          ((AlgebraicGeometry.fieldToStalk f (AlgebraicGeometry.normalizationOverField k f x')).hom c)) := by
+  change ((AlgebraicGeometry.normalizationSchemeOverField k f).Γevaluation x').hom
+    ((Scheme.Hom.appTop (AlgebraicGeometry.normalizationOverField k f ≫ f)).hom
       ((Scheme.ΓSpecIso (.of k)).inv.hom c)) = _
-  rw [show Scheme.Hom.appTop (normalizationOverField k f ≫ f) =
-    f.appTop ≫ (normalizationOverField k f).appTop by simp]
-  exact (Scheme.Γevaluation_naturality_apply (normalizationOverField k f) x'
+  rw [show Scheme.Hom.appTop (AlgebraicGeometry.normalizationOverField k f ≫ f) =
+    f.appTop ≫ (AlgebraicGeometry.normalizationOverField k f).appTop by simp]
+  exact (Scheme.Γevaluation_naturality_apply (AlgebraicGeometry.normalizationOverField k f) x'
     (f.appTop.hom ((Scheme.ΓSpecIso (.of k)).inv.hom c))).symm
 
 /-- **The residue field of the normalization above a split node is the base field.**
@@ -236,22 +236,22 @@ public theorem bijective_fieldToResidue_normalization_of_isNodalAlgebra
     (k : Type u) [Field k] {X : Scheme.{u}} (f : X ⟶ AlgebraicGeometry.Spec (.of k))
     [LocallyOfFiniteType f] (x : X)
     (hnodal :
-      letI : Algebra k (X.presheaf.stalk x) := (fieldToStalk f x).hom.toAlgebra
+      letI : Algebra k (X.presheaf.stalk x) := (AlgebraicGeometry.fieldToStalk f x).hom.toAlgebra
       IsNodalAlgebra k (X.presheaf.stalk x))
-    (hres : Function.Bijective (fieldToResidue f x).hom)
+    (hres : Function.Bijective (AlgebraicGeometry.fieldToResidue f x).hom)
     (hsplit : Nonempty (quadraticAlgebra (X.presheaf.stalk x) ≃ₐ[ResidueField (X.presheaf.stalk x)]
       (ResidueField (X.presheaf.stalk x) × ResidueField (X.presheaf.stalk x)))) :
-    ∀ x' : normalizationSchemeOverField k f, normalizationOverField k f x' = x →
-      Function.Bijective (fieldToResidue (normalizationOverField k f ≫ f) x').hom := by
+    ∀ x' : AlgebraicGeometry.normalizationSchemeOverField k f, AlgebraicGeometry.normalizationOverField k f x' = x →
+      Function.Bijective (AlgebraicGeometry.fieldToResidue (AlgebraicGeometry.normalizationOverField k f ≫ f) x').hom := by
   intro x' hx'
   subst hx'
-  set hX := finite_irreducibleComponents_of_locallyOfFiniteType k f
-  set ν := normalizationOverField k f
+  set hX := AlgebraicGeometry.finite_irreducibleComponents_of_locallyOfFiniteType k f
+  set ν := AlgebraicGeometry.normalizationOverField k f
   set x := ν x'
-  let : Algebra k (X.presheaf.stalk x) := (fieldToStalk f x).hom.toAlgebra
-  let : Algebra k (X.residueField x) := (fieldToResidue f x).hom.toAlgebra
-  have hred : IsReduced (X.presheaf.stalk x) := hnodal.2.1
-  let : IsReduced (X.presheaf.stalk x) := hred
+  let : Algebra k (X.presheaf.stalk x) := (AlgebraicGeometry.fieldToStalk f x).hom.toAlgebra
+  let : Algebra k (X.residueField x) := (AlgebraicGeometry.fieldToResidue f x).hom.toAlgebra
+  have hred : _root_.IsReduced (X.presheaf.stalk x) := hnodal.2.1
+  let : _root_.IsReduced (X.presheaf.stalk x) := hred
   -- `fractionRingReductionAlgEquiv` commutes with the algebra map of the local instance below,
   -- stated with that map so that `AlgEquiv.ofCommutes` rebuilds it over the local instance
   have hFrac (r : X.presheaf.stalk x) :
@@ -271,8 +271,8 @@ public theorem bijective_fieldToResidue_normalization_of_isNodalAlgebra
       (AlgEquiv.ofCommutes (fractionRingReductionAlgEquiv (X.presheaf.stalk x) hred :
         FractionRing (X.presheaf.stalk x ⧸ nilradical (X.presheaf.stalk x)) ≃+*
           FractionRing (X.presheaf.stalk x)) hFrac).mapIntegralClosure
-  obtain ⟨fiberEquiv, fiberResidue⟩ := normalizationFiberEquivMaximalSpectrum X hX x
-  let y : {z : Scheme.normalizationScheme X hX // Scheme.normalization X hX z = x} := ⟨x', rfl⟩
+  obtain ⟨fiberEquiv, fiberResidue⟩ := AlgebraicGeometry.normalizationFiberEquivMaximalSpectrum X hX x
+  let y : {z : AlgebraicGeometry.Scheme.normalizationScheme X hX // AlgebraicGeometry.Scheme.normalization X hX z = x} := ⟨x', rfl⟩
   obtain ⟨e, -, he2⟩ := fiberResidue y
   -- the matching maximal ideal of the integral closure
   let m : MaximalSpectrum
@@ -289,7 +289,7 @@ public theorem bijective_fieldToResidue_normalization_of_isNodalAlgebra
     bijective_algebraMap_residueField_integralClosure_of_nonempty_algEquiv_prod k
       (X.presheaf.stalk x) hres hsplit m
   -- the composite ring equivalence, and its compatibility with `k`
-  let ψ : (normalizationSchemeOverField k f).residueField x' ≃+* m.asIdeal.ResidueField :=
+  let ψ : (AlgebraicGeometry.normalizationSchemeOverField k f).residueField x' ≃+* m.asIdeal.ResidueField :=
     (e.trans eQuot.toRingEquiv).trans eRes.toRingEquiv
   have hcommA : ∀ a : X.presheaf.stalk x,
       ψ ((ν.residueFieldMap x').hom ((X.residue x).hom a)) =
@@ -311,17 +311,17 @@ public theorem bijective_fieldToResidue_normalization_of_isNodalAlgebra
     exact (IsScalarTower.algebraMap_apply (X.presheaf.stalk x)
       (↥(integralClosure (X.presheaf.stalk x) (FractionRing (X.presheaf.stalk x))) ⧸ m.asIdeal)
       m.asIdeal.ResidueField a).symm
-  have hcommk : ∀ c : k, ψ ((fieldToResidue (ν ≫ f) x').hom c) =
+  have hcommk : ∀ c : k, ψ ((AlgebraicGeometry.fieldToResidue (ν ≫ f) x').hom c) =
       algebraMap k m.asIdeal.ResidueField c := by
     intro c
-    rw [fieldToResidue_normalization_apply k f x' c, hcommA ((fieldToStalk f x).hom c)]
+    rw [fieldToResidue_normalization_apply k f x' c, hcommA ((AlgebraicGeometry.fieldToStalk f x).hom c)]
     rfl
   have hfun : ((ψ : _ →+* m.asIdeal.ResidueField).comp
-      (fieldToResidue (ν ≫ f) x').hom : k → _) = algebraMap k m.asIdeal.ResidueField :=
+      (AlgebraicGeometry.fieldToResidue (ν ≫ f) x').hom : k → _) = algebraMap k m.asIdeal.ResidueField :=
     funext hcommk
   refine (Function.Bijective.of_comp_iff' (EquivLike.bijective ψ) _).mp ?_
   change Function.Bijective (((ψ : _ →+* m.asIdeal.ResidueField).comp
-    (fieldToResidue (ν ≫ f) x').hom : k → _))
+    (AlgebraicGeometry.fieldToResidue (ν ≫ f) x').hom : k → _))
   rw [hfun]
   exact hmres
 
@@ -331,14 +331,14 @@ the normalization at a point above `x`, so a surjection of `k` onto the latter f
 former. -/
 public theorem bijective_fieldToResidue_of_bijective_fieldToResidue_normalization
     (k : Type u) [Field k] {X : Scheme.{u}} (f : X ⟶ AlgebraicGeometry.Spec (.of k))
-    [LocallyOfFiniteType f] (x : X) (x' : normalizationSchemeOverField k f)
-    (hx' : normalizationOverField k f x' = x)
-    (hres : Function.Bijective (fieldToResidue (normalizationOverField k f ≫ f) x').hom) :
-    Function.Bijective (fieldToResidue f x).hom := by
+    [LocallyOfFiniteType f] (x : X) (x' : AlgebraicGeometry.normalizationSchemeOverField k f)
+    (hx' : AlgebraicGeometry.normalizationOverField k f x' = x)
+    (hres : Function.Bijective (AlgebraicGeometry.fieldToResidue (AlgebraicGeometry.normalizationOverField k f ≫ f) x').hom) :
+    Function.Bijective (AlgebraicGeometry.fieldToResidue f x).hom := by
   subst hx'
-  refine ⟨(fieldToResidue f (normalizationOverField k f x')).hom.injective, fun α ↦ ?_⟩
-  obtain ⟨c, hc⟩ := hres.2 (((normalizationOverField k f).residueFieldMap x').hom α)
-  refine ⟨c, ((normalizationOverField k f).residueFieldMap x').hom.injective ?_⟩
+  refine ⟨(AlgebraicGeometry.fieldToResidue f (AlgebraicGeometry.normalizationOverField k f x')).hom.injective, fun α ↦ ?_⟩
+  obtain ⟨c, hc⟩ := hres.2 (((AlgebraicGeometry.normalizationOverField k f).residueFieldMap x').hom α)
+  refine ⟨c, ((AlgebraicGeometry.normalizationOverField k f).residueFieldMap x').hom.injective ?_⟩
   rw [← hc, fieldToResidue_normalization_apply k f x' c]
   rfl
 

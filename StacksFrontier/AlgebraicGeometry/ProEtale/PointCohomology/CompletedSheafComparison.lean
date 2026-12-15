@@ -21,7 +21,8 @@ equivariant functions on geometric points with values in `M`.
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits AlgebraicGeometry Opposite Topology
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.AlgebraicGeometry Opposite _root_.Topology
 
 universe t t' u r w
 
@@ -201,3 +202,4 @@ def completionIsoContSheaf [Small.{max (u + 1) r w} J] :
       (isLimitContCone ρ D hopen hbasis hsep hcomp))
 
 end AlgebraicGeometry.GaloisSheaf
+end Stacks

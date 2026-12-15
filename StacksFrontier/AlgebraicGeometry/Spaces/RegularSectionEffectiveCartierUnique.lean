@@ -75,17 +75,19 @@ zero scheme of Stacks 0845 and its comparison with the canonical section.
 * [Stacks Project, Tag 03MB](https://stacks.math.columbia.edu/tag/03MB)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory MonoidalCategory Opposite
+open _root_.CategoryTheory MonoidalCategory Opposite
 open Stacks.SheafOfModules.Invertible
 open Stacks.SheafOfModules.TensorSheafification
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S) (X : AlgebraicSpaces B S hS)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S) (X : AlgebraicSpaces B S hS)
 
 /-- **The closed subspace cut out by a regular section, with its defining ideal identified with
 `L^{⊗ -1}`.**  Contraction with a regular global section `s` of an invertible `𝒪_X`-module `L` is
@@ -110,11 +112,11 @@ private theorem exists_iso_idealSheaf_inverseSheaf
     inverseSheaf_isInvertible (structureCommRings B S hS X)
       (structureRingSheaf B S hS X).property L
   have := hinvinv
-  have hqcinv : (inverseSheaf (structureCommRings B S hS X)
-      (structureRingSheaf B S hS X).property L).IsQuasicoherentOnSite :=
+  have hqcinv : (Stacks.SheafOfModules.IsQuasicoherentOnSite (inverseSheaf (structureCommRings B S hS X)
+      (structureRingSheaf B S hS X).property L)) :=
     isQuasicoherentOnSite_of_isInvertible B S hS X _ hinvinv
-  have hqc : (sectionIdealSubmodule (structureCommRings B S hS X)
-      (structureRingSheaf B S hS X).property L s).toSheafOfModules.IsQuasicoherentOnSite :=
+  have hqc : (Stacks.SheafOfModules.IsQuasicoherentOnSite (sectionIdealSubmodule (structureCommRings B S hS X)
+      (structureRingSheaf B S hS X).property L s).toSheafOfModules) :=
     SheafOfModules.IsQuasicoherentOnSite.of_iso
       (inverseSheafIsoSectionIdeal (structureCommRings B S hS X)
         (structureRingSheaf B S hS X).property L s hmono) hqcinv
@@ -249,3 +251,4 @@ theorem effectiveCartierDivisor_regularSectionPair_mutuallyInverse :
 end AlgebraicGeometry.Space
 
 end
+end Stacks

@@ -46,9 +46,10 @@ the unit by a composite of whiskerings of the given unit and counit and so needs
 re-proved.
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 namespace StacksRepresentableCFG
 
@@ -95,7 +96,7 @@ The unit is reoriented: `CategoryTheory.Functor.IsEquivalenceOver` states it as
 `CategoryTheory.IsHomLift.lift_id_inv` with the base object transported along
 `a ⋙ inv ⋙ p = p`. -/
 def EquivalenceOver.ofFunctorIsEquivalenceOver {p : D₁ ⥤ C} {r : D₂ ⥤ C} {a : D₁ ⥤ D₂}
-    (ha : a ⋙ r = p) (E : Functor.IsEquivalenceOver p r a) : EquivalenceOver p r where
+    (ha : a ⋙ r = p) (E : CategoryTheory.Functor.IsEquivalenceOver p r a) : EquivalenceOver p r where
   hom := ⟨a, ha⟩
   inv := ⟨E.inv, E.inv_over⟩
   unitIso := E.unitIso.symm
@@ -114,12 +115,12 @@ def EquivalenceOver.ofFunctorIsEquivalenceOver {p : D₁ ⥤ C} {r : D₂ ⥤ C}
 
 /-- The forward functor of `EquivalenceOver.ofFunctorIsEquivalenceOver ha E` is `a`. -/
 @[simp] lemma EquivalenceOver.ofFunctorIsEquivalenceOver_hom {p : D₁ ⥤ C} {r : D₂ ⥤ C}
-    {a : D₁ ⥤ D₂} (ha : a ⋙ r = p) (E : Functor.IsEquivalenceOver p r a) :
+    {a : D₁ ⥤ D₂} (ha : a ⋙ r = p) (E : CategoryTheory.Functor.IsEquivalenceOver p r a) :
     (EquivalenceOver.ofFunctorIsEquivalenceOver ha E).hom.functor = a := rfl
 
 /-- The inverse functor of `EquivalenceOver.ofFunctorIsEquivalenceOver ha E` is `E.inv`. -/
 @[simp] lemma EquivalenceOver.ofFunctorIsEquivalenceOver_inv {p : D₁ ⥤ C} {r : D₂ ⥤ C}
-    {a : D₁ ⥤ D₂} (ha : a ⋙ r = p) (E : Functor.IsEquivalenceOver p r a) :
+    {a : D₁ ⥤ D₂} (ha : a ⋙ r = p) (E : CategoryTheory.Functor.IsEquivalenceOver p r a) :
     (EquivalenceOver.ofFunctorIsEquivalenceOver ha E).inv.functor = E.inv := rfl
 
 /-- The converse of `StacksRepresentableCFG.EquivalenceOver.ofFunctorIsEquivalenceOver`: an
@@ -128,7 +129,7 @@ sense of `CategoryTheory.Functor.IsEquivalenceOver`. Together the two show that 
 content `CategoryTheory.Functor.IsEquivalenceOver` omits is the strict commutation of the
 forward functor with the structure functors, which is `EquivalenceOver.hom.w`. -/
 def EquivalenceOver.toFunctorIsEquivalenceOver {p : D₁ ⥤ C} {q : D₂ ⥤ C}
-    (e : EquivalenceOver p q) : Functor.IsEquivalenceOver p q e.hom.functor where
+    (e : EquivalenceOver p q) : CategoryTheory.Functor.IsEquivalenceOver p q e.hom.functor where
   inv := e.inv.functor
   inv_over := e.inv.w
   unitIso := e.unitIso.symm
@@ -151,3 +152,4 @@ def EquivalenceOver.toFunctorIsEquivalenceOver {p : D₁ ⥤ C} {q : D₂ ⥤ C}
 end StacksRepresentableCFG
 
 end
+end Stacks

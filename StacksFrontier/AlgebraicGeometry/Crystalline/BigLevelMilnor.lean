@@ -21,6 +21,7 @@ Milnor triangle of the limit of the tower of complexes of global sections.
 * `GlobalCrystallineSituation.exists_distTriang_levelDerived` — **the Milnor triangle.**
 -/
 
+namespace Stacks
 attribute [local instance high]
   CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
   CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
@@ -33,7 +34,7 @@ attribute [local instance high]
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Pretriangulated AlgebraicGeometry Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.Pretriangulated _root_.AlgebraicGeometry Opposite
 
 universe wB wA u
 
@@ -66,13 +67,13 @@ theorem levelResolutionTransition_square (n : ℕ) :
     DerivedCategory.Plus.ι.map (DerivedCategory.Plus.Qh.map
         ((Functor.mapHomotopyCategoryPlus (ModuleCat.restrictScalars.{u + 1}
             (SmallSite.baseChangeRingHom (S.levelProj (hN.isLevel (n + 1)))))).map
-          ((Functor.mapHomotopyCategoryPlusNatTrans (changeBaseBigBaseGlobalSectionsTrans
+          ((CategoryTheory.Functor.mapHomotopyCategoryPlusNatTrans (changeBaseBigBaseGlobalSectionsTrans
             (S.levelTransition (hN.isLevel n) (hN.isLevel (n + 1)) (hN.le_succ n)) (𝟙 S.X)
             (S.levelTransition_condition (hN.isLevel n) (hN.isLevel (n + 1))
               (hN.le_succ n)))).app
             ((S.levelPullback (hN.isLevel (n + 1))).mapHomotopyCategoryPlus.obj
               ((HomotopyCategory.Plus.quotient _).obj ⟨R.cocomplex, R.boundedBelow⟩))) ≫
-          (Functor.mapHomotopyCategoryPlusNatTrans
+          (CategoryTheory.Functor.mapHomotopyCategoryPlusNatTrans
             (S.levelRestrictScalarsComp (hN.isLevel n) (hN.isLevel (n + 1)) (hN.le_succ n))).app
             ((SmallSite.bigBaseModuleGlobalSections
               (S.levelSituation (hN.isLevel n))).mapHomotopyCategoryPlus.obj
@@ -176,9 +177,11 @@ theorem exists_distTriang_levelDerived (N : SmallSite.BigModuleSheaf S) :
     ((CochainComplex.singleFunctor (SmallSite.BigModuleSheaf S) 0).obj N)
   have h1 := DerivedCategory.exists_distTriang_of_limitCone_of_epi
     (S.levelSectionsComplexTower hN R) _ (S.isLimitLevelSectionsComplexCone hN R)
-  exact Pretriangulated.exists_distTriang_milnor_of_iso _ _ _ _ (S.baseResolutionQIso hN R)
+  exact CategoryTheory.Pretriangulated.exists_distTriang_milnor_of_iso _ _ _ _ (S.baseResolutionQIso hN R)
     (S.levelResolutionQIso hN R) (S.levelDerivedProj_comp_levelResolutionQIso hN R)
     (S.levelDerivedTransition_comp_levelResolutionQIso hN R) h1
 
 
 end Crystalline.GlobalCrystallineSituation
+end
+end Stacks

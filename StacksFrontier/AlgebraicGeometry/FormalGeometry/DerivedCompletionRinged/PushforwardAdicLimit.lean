@@ -99,10 +99,11 @@ category `D_comp(𝒪, ℐ)`.
 * [Stacks Project, Tag 0CQH](https://stacks.math.columbia.edu/tag/0CQH)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Pretriangulated Opposite
-open AlgebraicGeometry
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.Pretriangulated Opposite
+open _root_.AlgebraicGeometry
 open Stacks.Cohomology.DerivedPullbackPushforwardAdjunction
 
 universe u
@@ -130,7 +131,7 @@ variable {X Y : RingedSite.{u, u, u}}
       (ComplexShape.up ℤ)]
   [HasWeakSheafify X.J CommRingCat.{u}]
   (f : RingedSite.Hom X Y)
-  {r : ℕ} (g : Fin r → Presheaf.globalSections (X.O.obj ⋙ forget CommRingCat.{u}))
+  {r : ℕ} (g : Fin r → CategoryTheory.Presheaf.globalSections (X.O.obj ⋙ forget CommRingCat.{u}))
 
 /-- Countable products exist in the derived category of sheaves of modules on a ringed site, as
 `AlgebraicGeometry.RingedSite.hasProductsOfShape_nat_derivedCategory_ringSheaf` at a single
@@ -170,7 +171,7 @@ theorem isDerivedLimit_derivedPushforward_adicReductionTower_of_proIso
     (hK : IsDerivedComplete.{u, u, u, u} X (idealOfGlobalSections X g) K)
     (a : InverseSequence.ProIso (koszulPowerDualSystem X g)
       (adicQuotientDerivedTower X (idealOfGlobalSections X g))) :
-    IsDerivedLimit (adicReductionTower X (idealOfGlobalSections X g) K ⋙
+    CategoryTheory.Pretriangulated.IsDerivedLimit (adicReductionTower X (idealOfGlobalSections X g) K ⋙
         derivedPushforward.{u} f.toRingedToposSiteHom)
       ((derivedPushforward.{u} f.toRingedToposSiteHom).obj K) := by
   have hlim := (isDerivedComplete_iff_isDerivedLimit_adicReductionTower_of_proIso
@@ -212,16 +213,17 @@ theorem isDerivedLimit_adicReductionTower_derivedCompletePullback_of_proIso
     (a : InverseSequence.ProIso (koszulPowerDualSystem X g)
       (adicQuotientDerivedTower X (idealOfGlobalSections X g))) :
     letI := isRightAdjoint_ι_isDerivedComplete_idealOfGlobalSections X g
-    IsDerivedLimit
+    CategoryTheory.Pretriangulated.IsDerivedLimit
       (adicReductionTower X (idealOfGlobalSections X g)
         ((derivedPullback.{u} f.toRingedToposSiteHom).obj M.obj))
       ((derivedCompletePullback f I (idealOfGlobalSections X g)).obj M).obj := by
   let := isRightAdjoint_ι_isDerivedComplete_idealOfGlobalSections X g
   obtain ⟨θ, -⟩ := exists_iso_derivedCompletion_completionFunctor X g
     ((derivedPullback.{u} f.toRingedToposSiteHom).obj M.obj)
-  exact IsDerivedLimit.of_objIso θ
+  exact CategoryTheory.Pretriangulated.IsDerivedLimit.of_objIso θ
     (isDerivedLimit_adicReductionTower_completionFunctor_of_proIso X g _ a)
 
 end AlgebraicGeometry.RingedSite
 
 end
+end Stacks

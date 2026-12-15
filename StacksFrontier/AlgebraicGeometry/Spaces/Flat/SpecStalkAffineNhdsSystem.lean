@@ -130,17 +130,19 @@ structure morphism to `S` hold by `rfl`; and their morphisms are built with
 * [Stacks Project, Tag 0BPA](https://stacks.math.columbia.edu/tag/0BPA)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits TopologicalSpace Cardinal
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.TopologicalSpace _root_.Cardinal
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 namespace Space
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-! ### Morphisms of the site from morphisms of schemes over `S` -/
 
@@ -172,15 +174,15 @@ end Space
 
 /-- The canonical morphism `Spec 𝒪_{X, x} ⟶ U` is compatible with the inclusions between open
 neighbourhoods of `x`. -/
-theorem Scheme.Opens.fromSpecStalkOfMem_homOfLE {X : Scheme.{u}} {U U' : X.Opens} (x : X)
+theorem Scheme.Opens.fromSpecStalkOfMem_homOfLE {X : AlgebraicGeometry.Scheme.{u}} {U U' : X.Opens} (x : X)
     (hxU : x ∈ U) (hxU' : x ∈ U') (h : U ≤ U') :
     U.fromSpecStalkOfMem x hxU ≫ X.homOfLE h = U'.fromSpecStalkOfMem x hxU' := by
-  rw [← cancel_mono (Scheme.Opens.ι (X := X) U'), Category.assoc, Scheme.homOfLE_ι,
-    Scheme.Opens.fromSpecStalkOfMem_ι, Scheme.Opens.fromSpecStalkOfMem_ι]
+  rw [← cancel_mono (AlgebraicGeometry.Scheme.Opens.ι (X := X) U'), Category.assoc, AlgebraicGeometry.Scheme.homOfLE_ι,
+    AlgebraicGeometry.Scheme.Opens.fromSpecStalkOfMem_ι, AlgebraicGeometry.Scheme.Opens.fromSpecStalkOfMem_ι]
 
 namespace Space
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 section OpenStages
 
@@ -192,30 +194,30 @@ morphism to `S` are transparent. -/
 noncomputable def openStage (U : ((BigFppfOver.toScheme B S hS).obj V).Opens) :
     BigFppfOver B S hS :=
   BigFppfOver.mk B S hS (contains_coe_opens B S hS V U)
-    (Scheme.Opens.ι (X := (BigFppfOver.toScheme B S hS).obj V) U ≫ B.inclusion.map V.hom)
+    (AlgebraicGeometry.Scheme.Opens.ι (X := (BigFppfOver.toScheme B S hS).obj V) U ≫ B.inclusion.map V.hom)
 
 /-- The scheme underlying a stage is the open subscheme itself. -/
 theorem toScheme_obj_openStage (U : ((BigFppfOver.toScheme B S hS).obj V).Opens) :
     (BigFppfOver.toScheme B S hS).obj (openStage B S hS V U) =
-      Scheme.Opens.toScheme (X := (BigFppfOver.toScheme B S hS).obj V) U := rfl
+      AlgebraicGeometry.Scheme.Opens.toScheme (X := (BigFppfOver.toScheme B S hS).obj V) U := rfl
 
 /-- The structure morphism of a stage to `S` is the open inclusion followed by that of `V`. -/
 theorem inclusion_map_hom_openStage (U : ((BigFppfOver.toScheme B S hS).obj V).Opens) :
     B.inclusion.map (openStage B S hS V U).hom =
-      Scheme.Opens.ι (X := (BigFppfOver.toScheme B S hS).obj V) U ≫ B.inclusion.map V.hom :=
+      AlgebraicGeometry.Scheme.Opens.ι (X := (BigFppfOver.toScheme B S hS).obj V) U ≫ B.inclusion.map V.hom :=
   rfl
 
 /-- The inclusion of an open subscheme of `V` into `V`, as a morphism of the big fppf category
 over `S`. -/
 noncomputable def openStageHom (U : ((BigFppfOver.toScheme B S hS).obj V).Opens) :
     openStage B S hS V U ⟶ V :=
-  siteHomMk B S hS (Scheme.Opens.ι (X := (BigFppfOver.toScheme B S hS).obj V) U) rfl
+  siteHomMk B S hS (AlgebraicGeometry.Scheme.Opens.ι (X := (BigFppfOver.toScheme B S hS).obj V) U) rfl
 
 /-- The morphism of schemes underlying the inclusion of a stage into `V` is the open
 inclusion. -/
 theorem toScheme_map_openStageHom (U : ((BigFppfOver.toScheme B S hS).obj V).Opens) :
     (BigFppfOver.toScheme B S hS).map (openStageHom B S hS V U) =
-      Scheme.Opens.ι (X := (BigFppfOver.toScheme B S hS).obj V) U := rfl
+      AlgebraicGeometry.Scheme.Opens.ι (X := (BigFppfOver.toScheme B S hS).obj V) U := rfl
 
 /-- The inclusion of a stage into `V` is an open immersion of algebraic spaces. -/
 theorem isOpenImmersion_yoneda_map_openStageHom
@@ -223,13 +225,13 @@ theorem isOpenImmersion_yoneda_map_openStageHom
     IsOpenImmersion B S hS (yoneda.map (openStageHom B S hS V U)) :=
   isOpenImmersion_yoneda_map B S hS (openStageHom B S hS V U)
     (inferInstanceAs (AlgebraicGeometry.IsOpenImmersion
-      (Scheme.Opens.ι (X := (BigFppfOver.toScheme B S hS).obj V) U)))
+      (AlgebraicGeometry.Scheme.Opens.ι (X := (BigFppfOver.toScheme B S hS).obj V) U)))
 
 /-- The inclusion of one open subscheme of `V` into a larger one, as a morphism of the site. -/
 noncomputable def openStageLE {U U' : ((BigFppfOver.toScheme B S hS).obj V).Opens}
     (h : U ≤ U') : openStage B S hS V U ⟶ openStage B S hS V U' :=
   siteHomMk B S hS (((BigFppfOver.toScheme B S hS).obj V).homOfLE h)
-    (Scheme.homOfLE_ι_assoc _ _ _)
+    (AlgebraicGeometry.Scheme.homOfLE_ι_assoc _ _ _)
 
 /-- The morphism of schemes underlying `AlgebraicGeometry.Space.openStageLE` is
 `AlgebraicGeometry.Scheme.homOfLE`. -/
@@ -241,21 +243,21 @@ theorem toScheme_map_openStageLE {U U' : ((BigFppfOver.toScheme B S hS).obj V).O
 /-- The inclusion of a stage into itself is the identity. -/
 theorem openStageLE_refl {U : ((BigFppfOver.toScheme B S hS).obj V).Opens} (h : U ≤ U) :
     openStageLE B S hS V h = 𝟙 (openStage B S hS V U) :=
-  hom_ext_toScheme B S hS (Scheme.homOfLE_rfl ((BigFppfOver.toScheme B S hS).obj V) U)
+  hom_ext_toScheme B S hS (AlgebraicGeometry.Scheme.homOfLE_rfl ((BigFppfOver.toScheme B S hS).obj V) U)
 
 /-- The inclusions between stages compose. -/
 theorem openStageLE_trans {U U' U'' : ((BigFppfOver.toScheme B S hS).obj V).Opens}
     (h₁ : U ≤ U') (h₂ : U' ≤ U'') (h₃ : U ≤ U'') :
     openStageLE B S hS V h₁ ≫ openStageLE B S hS V h₂ = openStageLE B S hS V h₃ :=
   hom_ext_toScheme B S hS
-    (Scheme.homOfLE_homOfLE ((BigFppfOver.toScheme B S hS).obj V) h₁ h₂)
+    (AlgebraicGeometry.Scheme.homOfLE_homOfLE ((BigFppfOver.toScheme B S hS).obj V) h₁ h₂)
 
 /-- An inclusion between stages, followed by the inclusion of the larger one into `V`, is the
 inclusion of the smaller one. -/
 theorem openStageLE_comp_openStageHom {U U' : ((BigFppfOver.toScheme B S hS).obj V).Opens}
     (h : U ≤ U') :
     openStageLE B S hS V h ≫ openStageHom B S hS V U' = openStageHom B S hS V U :=
-  hom_ext_toScheme B S hS (Scheme.homOfLE_ι ((BigFppfOver.toScheme B S hS).obj V) h)
+  hom_ext_toScheme B S hS (AlgebraicGeometry.Scheme.homOfLE_ι ((BigFppfOver.toScheme B S hS).obj V) h)
 
 variable (v₀ : (BigFppfOver.toScheme B S hS).obj V)
 
@@ -274,15 +276,15 @@ containing `v`; underlying it is
 noncomputable def openStageProj (U : ((BigFppfOver.toScheme B S hS).obj V).Opens)
     (hxU : v₀ ∈ U) : BigFppfOver.specStalk B S hS V v₀ ⟶ openStage B S hS V U :=
   siteHomMk B S hS
-    (Scheme.Opens.fromSpecStalkOfMem (X := (BigFppfOver.toScheme B S hS).obj V) U v₀ hxU)
-    ((Scheme.Opens.fromSpecStalkOfMem_ι_assoc _ _ _ _).trans
+    (AlgebraicGeometry.Scheme.Opens.fromSpecStalkOfMem (X := (BigFppfOver.toScheme B S hS).obj V) U v₀ hxU)
+    ((AlgebraicGeometry.Scheme.Opens.fromSpecStalkOfMem_ι_assoc _ _ _ _).trans
       (inclusion_map_hom_specStalk B S hS V v₀).symm)
 
 /-- The morphism of schemes underlying `AlgebraicGeometry.Space.openStageProj`. -/
 theorem toScheme_map_openStageProj (U : ((BigFppfOver.toScheme B S hS).obj V).Opens)
     (hxU : v₀ ∈ U) :
     (BigFppfOver.toScheme B S hS).map (openStageProj B S hS V v₀ U hxU) =
-      Scheme.Opens.fromSpecStalkOfMem (X := (BigFppfOver.toScheme B S hS).obj V) U v₀ hxU :=
+      AlgebraicGeometry.Scheme.Opens.fromSpecStalkOfMem (X := (BigFppfOver.toScheme B S hS).obj V) U v₀ hxU :=
   rfl
 
 /-- The canonical morphisms from `Spec 𝒪_{V, v}` to the stages are compatible with the inclusions
@@ -299,7 +301,7 @@ theorem openStageProj_comp_openStageHom (U : ((BigFppfOver.toScheme B S hS).obj 
     (hxU : v₀ ∈ U) :
     openStageProj B S hS V v₀ U hxU ≫ openStageHom B S hS V U =
       BigFppfOver.specStalkTo B S hS V v₀ :=
-  hom_ext_toScheme B S hS ((Scheme.Opens.fromSpecStalkOfMem_ι _ _ _).trans
+  hom_ext_toScheme B S hS ((AlgebraicGeometry.Scheme.Opens.fromSpecStalkOfMem_ι _ _ _).trans
     (BigFppfOver.toScheme_map_specStalkTo B S hS V v₀).symm)
 
 /-- The structure morphism of `Spec 𝒪_{V, v}` to `S` factors through any stage containing `v`.
@@ -311,7 +313,7 @@ theorem inclusion_map_hom_specStalk_eq_comp (U : ((BigFppfOver.toScheme B S hS).
       (BigFppfOver.toScheme B S hS).map (openStageProj B S hS V v₀ U hxU) ≫
         B.inclusion.map (openStage B S hS V U).hom :=
   (inclusion_map_hom_specStalk B S hS V v₀).trans
-    (Scheme.Opens.fromSpecStalkOfMem_ι_assoc _ _ _ _).symm
+    (AlgebraicGeometry.Scheme.Opens.fromSpecStalkOfMem_ι_assoc _ _ _ _).symm
 
 end OpenStages
 
@@ -476,13 +478,13 @@ end Space
 
 namespace Space
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-! ### Small bases of affine open neighbourhoods -/
 
 /-- A subsystem of the affine open neighbourhoods of `x` which refines every open neighbourhood
 maps into every affine open neighbourhood. -/
-private theorem exists_nonempty_hom_fullSubcategory_affineOpenNhds {X : Scheme.{u}} {x : X}
+private theorem exists_nonempty_hom_fullSubcategory_affineOpenNhds {X : AlgebraicGeometry.Scheme.{u}} {x : X}
     (Q : ObjectProperty (AffineOpenNhds X x))
     (hQ : ∀ U : OpenNhds x, ∃ W : Q.FullSubcategory, W.obj.obj ≤ U) (d : AffineOpenNhds X x) :
     ∃ W : Q.FullSubcategory, Nonempty (Q.ι.obj W ⟶ d) := by
@@ -492,7 +494,7 @@ private theorem exists_nonempty_hom_fullSubcategory_affineOpenNhds {X : Scheme.{
 /-- A subsystem of the affine open neighbourhoods of `x` which refines every open neighbourhood
 is cofiltered: two of its members both contain a third, because their intersection is an open
 neighbourhood. -/
-theorem isCofiltered_fullSubcategory_affineOpenNhds {X : Scheme.{u}} {x : X}
+theorem isCofiltered_fullSubcategory_affineOpenNhds {X : AlgebraicGeometry.Scheme.{u}} {x : X}
     (Q : ObjectProperty (AffineOpenNhds X x))
     (hQ : ∀ U : OpenNhds x, ∃ W : Q.FullSubcategory, W.obj.obj ≤ U) :
     IsCofiltered Q.FullSubcategory :=
@@ -501,7 +503,7 @@ theorem isCofiltered_fullSubcategory_affineOpenNhds {X : Scheme.{u}} {x : X}
 
 /-- A subsystem of the affine open neighbourhoods of `x` which refines every open neighbourhood
 is initial, so a limit over all affine open neighbourhoods restricts to a limit over it. -/
-theorem initial_ι_fullSubcategory_affineOpenNhds {X : Scheme.{u}} {x : X}
+theorem initial_ι_fullSubcategory_affineOpenNhds {X : AlgebraicGeometry.Scheme.{u}} {x : X}
     (Q : ObjectProperty (AffineOpenNhds X x))
     (hQ : ∀ U : OpenNhds x, ∃ W : Q.FullSubcategory, W.obj.obj ≤ U) :
     Q.ι.Initial :=
@@ -510,7 +512,7 @@ theorem initial_ι_fullSubcategory_affineOpenNhds {X : Scheme.{u}} {x : X}
 
 /-- A subsystem of the affine open neighbourhoods of `x` is a thin category: its Hom-sets have
 at most one element, since the ambient category of open neighbourhoods is a partial order. -/
-theorem mk_hom_fullSubcategory_affineOpenNhds_le_one {X : Scheme.{u}} {x : X}
+theorem mk_hom_fullSubcategory_affineOpenNhds_le_one {X : AlgebraicGeometry.Scheme.{u}} {x : X}
     (Q : ObjectProperty (AffineOpenNhds X x)) (i j : Q.FullSubcategory) :
     #(i ⟶ j) ≤ 1 :=
   Cardinal.le_one_iff_subsingleton.mpr
@@ -519,7 +521,7 @@ theorem mk_hom_fullSubcategory_affineOpenNhds_le_one {X : Scheme.{u}} {x : X}
 /-- A subsystem of the affine open neighbourhoods of `x` is a thin category, so its Hom-sets
 satisfy the cardinality bound of `AlgebraicGeometry.Space.AffineLimitPresentation` with no
 hypothesis at all. -/
-theorem mk_hom_fullSubcategory_affineOpenNhds_lt {X : Scheme.{u}} {x : X}
+theorem mk_hom_fullSubcategory_affineOpenNhds_lt {X : AlgebraicGeometry.Scheme.{u}} {x : X}
     (Q : ObjectProperty (AffineOpenNhds X x)) (i j : Q.FullSubcategory) :
     #(i ⟶ j) < B.cutoff.ord.cof :=
   (mk_hom_fullSubcategory_affineOpenNhds_le_one Q i j).trans_lt
@@ -528,7 +530,7 @@ theorem mk_hom_fullSubcategory_affineOpenNhds_lt {X : Scheme.{u}} {x : X}
 /-- The Hom-sets of a subsystem of the affine open neighbourhoods of `x` are bounded by the
 *single* cardinal `ℵ₀`, which is the form the cofinality-free cardinality package of
 `AlgebraicGeometry.Space.SiteLimitBound` asks for. -/
-theorem mk_hom_fullSubcategory_affineOpenNhds_le_aleph0 {X : Scheme.{u}} {x : X}
+theorem mk_hom_fullSubcategory_affineOpenNhds_le_aleph0 {X : AlgebraicGeometry.Scheme.{u}} {x : X}
     (Q : ObjectProperty (AffineOpenNhds X x)) (i j : Q.FullSubcategory) :
     #(i ⟶ j) ≤ ℵ₀ :=
   (mk_hom_fullSubcategory_affineOpenNhds_le_one Q i j).trans Cardinal.one_le_aleph0
@@ -540,11 +542,11 @@ site's cutoff.** They inject into the affine opens of the scheme, which
 This is the clause that the *cofinality* bound asks for and that no system of affine open
 neighbourhoods supplies: see the note at the head of this file. It is exactly what the
 cofinality-free package of `AlgebraicGeometry.Space.SiteLimitBound` asks for instead. -/
-theorem mk_affineOpenNhds_lt_cutoff {X : Scheme.{u}} (hX : B.Contains X) (x : X) :
+theorem mk_affineOpenNhds_lt_cutoff {X : AlgebraicGeometry.Scheme.{u}} (hX : B.Contains X) (x : X) :
     #(AffineOpenNhds X x) < B.cutoff := by
   refine lt_of_le_of_lt (le_trans (Cardinal.mk_le_of_injective
     (f := fun W : AffineOpenNhds X x ↦ (⟨W.obj.val, W.property⟩ : X.affineOpens)) ?_)
-    X.mk_affineOpens_le_size) hX
+    (AlgebraicGeometry.Scheme.mk_affineOpens_le_size X)) hX
   rintro ⟨⟨U, _⟩, _⟩ ⟨⟨U', _⟩, _⟩ ⟨⟩
   rfl
 
@@ -562,14 +564,14 @@ It is no longer needed for the presentation of `Spec 𝒪_{V, v}`, which
 `AlgebraicGeometry.Space.specStalkAffineLimitPresentation_of_isEtale` builds over all affine open
 neighbourhoods using the *other* package of that disjunction; it is kept for a caller who has a
 small basis from elsewhere, for instance a point with a finite one. -/
-def HasSmallAffineNhdsBasis (B : BigFppfSite.{u}) (X : Scheme.{u}) (x : X) : Prop :=
+def HasSmallAffineNhdsBasis (B : BigFppfSite.{u}) (X : AlgebraicGeometry.Scheme.{u}) (x : X) : Prop :=
   ∃ Q : ObjectProperty (AffineOpenNhds X x),
     #Q.FullSubcategory < B.cutoff.ord.cof ∧
       ∀ U : OpenNhds x, ∃ W : Q.FullSubcategory, W.obj.obj ≤ U
 
 /-- A set of affine open neighbourhoods of `x` which is small for the site and refines every open
 neighbourhood witnesses `AlgebraicGeometry.Space.HasSmallAffineNhdsBasis`. -/
-theorem hasSmallAffineNhdsBasis_of_set {X : Scheme.{u}} {x : X}
+theorem hasSmallAffineNhdsBasis_of_set {X : AlgebraicGeometry.Scheme.{u}} {x : X}
     (𝒰 : Set (AffineOpenNhds X x)) (hsize : #𝒰 < B.cutoff.ord.cof)
     (h𝒰 : ∀ U : OpenNhds x, ∃ W ∈ 𝒰, W.obj ≤ U) :
     HasSmallAffineNhdsBasis B X x := by
@@ -581,7 +583,7 @@ theorem hasSmallAffineNhdsBasis_of_set {X : Scheme.{u}} {x : X}
     exact ⟨⟨W, hW⟩, hle⟩
 
 /-- A point with a *finite* basis of affine open neighbourhoods has a small one, on any site. -/
-theorem hasSmallAffineNhdsBasis_of_finite {X : Scheme.{u}} {x : X}
+theorem hasSmallAffineNhdsBasis_of_finite {X : AlgebraicGeometry.Scheme.{u}} {x : X}
     (𝒰 : Set (AffineOpenNhds X x)) [Finite 𝒰]
     (h𝒰 : ∀ U : OpenNhds x, ∃ W ∈ 𝒰, W.obj ≤ U) :
     HasSmallAffineNhdsBasis B X x :=
@@ -630,8 +632,8 @@ noncomputable def specStalkAffineLimitPresentationOfBasis
     (v : points B S hS (yoneda.obj V)) (hv : pointsMap B S hS (yoneda.obj V) a v = P.y)
     (t' : points B S hS
       (yoneda.obj (BigFppfOver.specStalk B S hS V (pointsToScheme B S hS V v))))
-    (xi : points B S hS (pullback (P.specStalkPointedOver V a v hv).g P.f))
-    (hxi : pointsMap B S hS (pullback (P.specStalkPointedOver V a v hv).g P.f)
+    (xi : points B S hS (Limits.pullback (P.specStalkPointedOver V a v hv).g P.f))
+    (hxi : pointsMap B S hS (Limits.pullback (P.specStalkPointedOver V a v hv).g P.f)
       (pullback.fst (P.specStalkPointedOver V a v hv).g P.f) xi = t')
     (Q : ObjectProperty (AffineOpenNhds ((BigFppfOver.toScheme B S hS).obj V)
       (pointsToScheme B S hS V v)))
@@ -688,8 +690,8 @@ theorem exists_affineLimitPresentation_of_basis (P : PrePureSituation.{u, u} B S
     (hv : pointsMap B S hS (yoneda.obj V) a v = P.y) (hetale : IsEtale B S hS a)
     (t' : points B S hS
       (yoneda.obj (BigFppfOver.specStalk B S hS V (pointsToScheme B S hS V v))))
-    (xi : points B S hS (pullback (P.specStalkPointedOver V a v hv).g P.f))
-    (hxi : pointsMap B S hS (pullback (P.specStalkPointedOver V a v hv).g P.f)
+    (xi : points B S hS (Limits.pullback (P.specStalkPointedOver V a v hv).g P.f))
+    (hxi : pointsMap B S hS (Limits.pullback (P.specStalkPointedOver V a v hv).g P.f)
       (pullback.fst (P.specStalkPointedOver V a v hv).g P.f) xi = t')
     (Q : ObjectProperty (AffineOpenNhds ((BigFppfOver.toScheme B S hS).obj V)
       (pointsToScheme B S hS V v)))
@@ -846,3 +848,4 @@ end Space
 end AlgebraicGeometry
 
 end
+end Stacks

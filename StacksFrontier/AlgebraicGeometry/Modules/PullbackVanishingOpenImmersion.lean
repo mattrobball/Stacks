@@ -17,33 +17,35 @@ public import StacksFrontier.Algebra.Category.ModuleCat.Sheaf.SheafHomSlice
   under a homomorphism of modules vanishes as soon as it vanishes near every point.
 -/
 
+namespace Stacks
 @[expose] public section
 
 namespace AlgebraicGeometry.Scheme.Modules
+open scoped _root_.AlgebraicGeometry _root_.AlgebraicGeometry.Scheme _root_.AlgebraicGeometry.Scheme.Modules
 
-open CategoryTheory CategoryTheory.Limits TopologicalSpace Opposite
+open _root_.CategoryTheory CategoryTheory.Limits TopologicalSpace Opposite
 
 universe u
 
-variable {X Y : Scheme.{u}}
+variable {X Y : AlgebraicGeometry.Scheme.{u}}
 
 /-- A homomorphism of modules whose inverse image along an open immersion vanishes also has
 vanishing restriction along that open immersion. -/
 theorem restrictFunctor_map_eq_zero_of_pullback {M N : X.Modules} (j : Y ⟶ X)
-    [IsOpenImmersion j] (φ : M ⟶ N) (h : (Scheme.Modules.pullback j).map φ = 0) :
-    (Scheme.Modules.restrictFunctor j).map φ = 0 := by
-  set α := Scheme.Modules.restrictFunctorIsoPullback j with hα
+    [AlgebraicGeometry.IsOpenImmersion j] (φ : M ⟶ N) (h : (AlgebraicGeometry.Scheme.Modules.pullback j).map φ = 0) :
+    (AlgebraicGeometry.Scheme.Modules.restrictFunctor j).map φ = 0 := by
+  set α := AlgebraicGeometry.Scheme.Modules.restrictFunctorIsoPullback j with hα
   have hn := α.hom.naturality φ
   rw [h] at hn
   exact (cancel_mono (α.hom.app N)).1 (by simpa using hn)
 
 /-- A homomorphism of modules whose restriction along an open immersion vanishes kills every
 section over every open contained in the image of that open immersion. -/
-theorem app_eq_zero_of_le_opensRange {M N : X.Modules} (j : Y ⟶ X) [IsOpenImmersion j]
-    (φ : M ⟶ N) (h : (Scheme.Modules.restrictFunctor j).map φ = 0) {V : X.Opens}
+theorem app_eq_zero_of_le_opensRange {M N : X.Modules} (j : Y ⟶ X) [AlgebraicGeometry.IsOpenImmersion j]
+    (φ : M ⟶ N) (h : (AlgebraicGeometry.Scheme.Modules.restrictFunctor j).map φ = 0) {V : X.Opens}
     (hV : V ≤ j.opensRange) (x : Γ(M, V)) : φ.app V x = 0 := by
   have hV' : j ''ᵁ (j ⁻¹ᵁ V) = V := by
-    rw [Scheme.Hom.image_preimage_eq_opensRange_inf]
+    rw [AlgebraicGeometry.Scheme.Hom.image_preimage_eq_opensRange_inf]
     exact inf_eq_right.mpr hV
   have hcomp := congrArg (fun g => g.app (j ⁻¹ᵁ V)) h
   change φ.app (j ''ᵁ (j ⁻¹ᵁ V)) = 0 at hcomp
@@ -65,3 +67,4 @@ theorem app_eq_zero_of_forall_exists_le {M N : X.Modules} (φ : M ⟶ N) {V : X.
 end AlgebraicGeometry.Scheme.Modules
 
 end
+end Stacks

@@ -70,7 +70,7 @@ instance kFlatComparisonNatTrans_commShift
     (hA : IsKFlat X.O A) :
     NatTrans.CommShift (kFlatComparisonNatTrans X A hA) ℤ := ⟨fun n => by
   ext L
-  have h := Localization.objCommShift_commShiftIso_hom_app_app (kFlatComplexQ X)
+  have h := CategoryTheory.Localization.objCommShift_commShiftIso_hom_app_app (kFlatComplexQ X)
     DerivedCategory.Q (kFlatComplexQuasiIso X)
     (HomologicalComplex.quasiIso _ (ComplexShape.up ℤ)) (kFlatTensorToDerived X)
     (derivedTensorBifunctor X) (kFlatObj X A hA) L n

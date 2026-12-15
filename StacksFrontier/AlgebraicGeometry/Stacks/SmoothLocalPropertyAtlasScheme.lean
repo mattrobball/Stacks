@@ -72,15 +72,17 @@ two applications of Stacks 04SW, and two separate existentials would not be know
 * [Stacks Project, Tag 075W](https://stacks.math.columbia.edu/tag/075W)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 universe u w
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-! ### Reading a two-step chain of representable 1-morphisms on schemes -/
 
@@ -89,7 +91,7 @@ of the site, smooth, and surjective whenever `p` forces the presheaf morphism to
 private theorem exists_schemeMap_of_yonedaHom {W U : BigFppfOver B S hS} {p : Prop}
     {φ : yoneda.obj W ⟶ yoneda.obj U} (hφ : Space.IsSmooth B S hS φ)
     (hp : p → Space.IsSurjective B S hS φ) :
-    ∃ g : W ⟶ U, Smooth ((BigFppfOver.toScheme B S hS).map g) ∧
+    ∃ g : W ⟶ U, AlgebraicGeometry.Smooth ((BigFppfOver.toScheme B S hS).map g) ∧
       (p → Function.Surjective ((BigFppfOver.toScheme B S hS).map g).base) :=
   ⟨yoneda.preimage φ,
     Space.smooth_of_isSmooth_yonedaMap B S hS _ (by rwa [yoneda.map_preimage]),
@@ -111,16 +113,16 @@ theorem exists_schemeMap_of_representable
     (h𝒵 : IsRepresentableByAlgebraicSpace B S hS 𝒵.val)
     (c : schemeStack.{u, w} B S hS W ⟶ 𝒵) (q : 𝒵 ⟶ schemeStack.{u, w} B S hS U)
     (hc : AlgebraicStacks.IsSmooth B S hS c) (hq : AlgebraicStacks.IsSmooth B S hS q) :
-    ∃ g : W ⟶ U, Smooth ((BigFppfOver.toScheme B S hS).map g) ∧
+    ∃ g : W ⟶ U, AlgebraicGeometry.Smooth ((BigFppfOver.toScheme B S hS).map g) ∧
       (IsSurjective B S hS c → IsSurjective B S hS q →
         Function.Surjective ((BigFppfOver.toScheme B S hS).map g).base) := by
   obtain ⟨R, hR, ⟨eR⟩⟩ := h𝒵
   have hm := isSmooth_representingMap_of_isSmooth B S hS hsm (yoneda.obj W) R
     (isAlgebraicSpace_yoneda B S hS W) hR
-    (PresheafOfCategories.sliceElementsEquivalenceOver W) eR c hc
+    (CategoryTheory.PresheafOfCategories.sliceElementsEquivalenceOver W) eR c hc
   have hn := isSmooth_representingMap_of_isSmooth B S hS hsm R (yoneda.obj U) hR
     (isAlgebraicSpace_yoneda B S hS U) eR
-    (PresheafOfCategories.sliceElementsEquivalenceOver U) q hq
+    (CategoryTheory.PresheafOfCategories.sliceElementsEquivalenceOver U) q hq
   have hcomp := Space.isSmooth_comp B S hS (isAlgebraicSpace_yoneda B S hS W) hR
     (isAlgebraicSpace_yoneda B S hS U) _ _ hm hn
   exact (exists_schemeMap_of_yonedaHom B S hS
@@ -140,20 +142,20 @@ theorem exists_schemeMap_of_schemeStackHom
     {W U : BigFppfOver B S hS}
     (q : schemeStack.{u, w} B S hS W ⟶ schemeStack.{u, w} B S hS U)
     (hq : AlgebraicStacks.IsSmooth B S hS q) :
-    ∃ g : W ⟶ U, Smooth ((BigFppfOver.toScheme B S hS).map g) ∧
+    ∃ g : W ⟶ U, AlgebraicGeometry.Smooth ((BigFppfOver.toScheme B S hS).map g) ∧
       (IsSurjective B S hS q →
         Function.Surjective ((BigFppfOver.toScheme B S hS).map g).base) := by
   have hn := isSmooth_representingMap_of_isSmooth B S hS hsm (yoneda.obj W) (yoneda.obj U)
     (isAlgebraicSpace_yoneda B S hS W) (isAlgebraicSpace_yoneda B S hS U)
-    (PresheafOfCategories.sliceElementsEquivalenceOver W)
-    (PresheafOfCategories.sliceElementsEquivalenceOver U) q hq
+    (CategoryTheory.PresheafOfCategories.sliceElementsEquivalenceOver W)
+    (CategoryTheory.PresheafOfCategories.sliceElementsEquivalenceOver U) q hq
   exact exists_schemeMap_of_yonedaHom B S hS hn
     (isSurjective_representingMap_of_isSurjective B S hS _ _ _ _ q)
 
 /-! ### The two scheme criteria -/
 
-variable (P : ObjectProperty Scheme.{u})
-  [P.IsLocal (Scheme.precoverage (@Smooth : MorphismProperty Scheme.{u}))]
+variable (P : ObjectProperty AlgebraicGeometry.Scheme.{u})
+  [P.IsLocal (AlgebraicGeometry.Scheme.precoverage (@AlgebraicGeometry.Smooth : MorphismProperty AlgebraicGeometry.Scheme.{u}))]
 
 /-- **Stacks 04YF, the two scheme criteria.** For a property `P` of schemes local in the smooth
 topology, an algebraic stack over `S` admits some smooth surjective 1-morphism from the algebraic
@@ -166,7 +168,7 @@ theorem exists_scheme_atlas_iff_forall_scheme
       HasPropertyOnEverySchemeChart B S hS P 𝒳 := by
   have hsm := Space.isSmoothLocalOnSourceAndTarget_smooth B S hS
   refine ⟨fun ⟨U, a, haSurj, haSmooth, hU⟩ V b hb => ?_, fun h => ?_⟩
-  · have hQ : Bicategory.IsTwoFibreProduct (twoFibreProductSquareAlgebraicStacks B S hS a b) :=
+  · have hQ : CategoryTheory.Bicategory.IsTwoFibreProduct (twoFibreProductSquareAlgebraicStacks B S hS a b) :=
       isTwoFibreProduct_twoFibreProductSquareAlgebraicStacks B S hS a b
     have hbrep : IsRepresentableByAlgebraicSpaces B S hS b.hom.hom :=
       isRepresentableByAlgebraicSpaces_of_isAlgebraicStack.{u, w} B S hS 𝒳.property
@@ -187,7 +189,7 @@ theorem exists_scheme_atlas_iff_forall_scheme
       (twoFibreProductSquareAlgebraicStacks B S hS a b).snd hcSmooth
       (AlgebraicStacks.isSmooth_baseChange B S hS a b
         (twoFibreProductSquareAlgebraicStacks B S hS a b).swap
-        (Bicategory.isTwoFibreProduct_swap hQ) haSmooth)
+        (CategoryTheory.Bicategory.isTwoFibreProduct_swap hQ) haSmooth)
     exact prop_of_smooth_surjective P _ hg₂
       (hg₂Surj hcSurj
         (isSurjective_of_isTwoFibreProduct B S hS
@@ -219,7 +221,7 @@ smooth morphism of the site has smooth morphism of representable algebraic space
 so the induced 1-morphism has the relative property of Stacks 03YK at smoothness, and its target
 is an algebraic stack, so that relative property is smoothness in the sense of Stacks 075U. -/
 theorem isSmooth_schemeStackMap {U V : BigFppfOver B S hS} (g : U ⟶ V)
-    (hg : Smooth ((BigFppfOver.toScheme B S hS).map g)) :
+    (hg : AlgebraicGeometry.Smooth ((BigFppfOver.toScheme B S hS).map g)) :
     AlgebraicStacks.IsSmooth B S hS (schemeStackMap.{u, w} B S hS g) := by
   have hBC : (spaceProperty B S hS (fun _ _ k => Space.IsSmooth B S hS k)).IsStableUnderBaseChange
       := Space.isSmooth_isStableUnderBaseChange B S hS
@@ -240,3 +242,4 @@ theorem isSmooth_schemeStackMap {U V : BigFppfOver B S hS} (g : U ⟶ V)
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

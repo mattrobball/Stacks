@@ -40,7 +40,7 @@ variable (S : RegularModelSituation.{u})
 is `∏ I_{Cᵢ}^{mᵢ}` (Tag 0C5Z) and its radical is `∏ I_{Cᵢ}`, so with all `mᵢ = 1` the ideal is
 its own radical and `X_k` is reduced. -/
 theorem isReduced_specialFiber_of_multiplicity_eq_one
-    (h : ∀ Z, S.specialFiberMultiplicity Z = 1) : IsReduced S.specialFiber := by
+    (h : ∀ Z, S.specialFiberMultiplicity Z = 1) : AlgebraicGeometry.IsReduced S.specialFiber := by
   have hI : S.specialFiberIdeal.radical = S.specialFiberIdeal := by
     rw [S.radical_specialFiberIdeal_eq_prod, S.specialFiberIdeal_eq_prod]
     simp [h]

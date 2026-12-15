@@ -89,7 +89,7 @@ relation it induces on the `T`-valued points of `U` is an equivalence relation f
 scheme `T` over `S`. -/
 @[stacks 022P "part (3): pre-equivalence relation", sga "3 IV 3.1" "pre-equiv. relation def"]
 abbrev IsPreEquivalenceRelation {R U : Over S} (j : PreRelation R U) : Prop :=
-  ∀ T : Over S, Equivalence (j.Rel (T := T))
+  ∀ T : Over S, _root_.Equivalence (j.Rel (T := T))
 
 add_to_stacks 022P "part (2): relation" CategoryTheory.Mono
 add_to_stacks 022P "part (4): equivalence relation" CategoryTheory.IsEquivalenceRelation

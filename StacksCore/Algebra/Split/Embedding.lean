@@ -23,12 +23,14 @@ containing `L`.
 
 @[expose] public section
 
+namespace Stacks
 universe u
 
-open scoped TensorProduct
+open scoped _root_.TensorProduct
 open Matrix.Module
 
 namespace Algebra.IsSplit
+open scoped _root_.Algebra
 
 variable {K L E : Type u} [Field K] [Field L] [Algebra K L] [DivisionRing E] [Algebra K E]
   {d : ℕ} (e : L ⊗[K] E ≃ₐ[L] Matrix (Fin d) (Fin d) L)
@@ -121,7 +123,7 @@ private lemma exists_embedding_aux [FiniteDimensional K L] [FiniteDimensional K 
     rw [h, mul_zero] at hn
     exact (Module.finrank_pos (R := K) (M := L)).ne' hn
   have : Nonempty (Fin (Module.finrank E (Fin d → L))) := ⟨⟨0, Nat.pos_of_ne_zero hm⟩⟩
-  let φ := (Module.finBasis E (Fin d → L)).endAlgEquivMatrixOpposite K
+  let φ := (Module.Basis.endAlgEquivMatrixOpposite (b := (Module.finBasis E (Fin d → L))) K)
   have : IsSimpleRing (Module.End E (Fin d → L)) :=
     .of_ringEquiv φ.symm.toRingEquiv inferInstance
   have : Algebra.IsCentral K (Module.End E (Fin d → L)) :=
@@ -162,7 +164,7 @@ theorem exists_embedding {A : Type u} [Ring A] [Algebra K A] [FiniteDimensional 
       Module.finrank K B = Module.finrank K L ^ 2 := by
   have : IsArtinianRing A := IsArtinianRing.of_finite K A
   obtain ⟨n, hn, D, _, _, _, ⟨eD⟩⟩ := IsSimpleRing.exists_algEquiv_matrix_divisionRing_finite K A
-  have : Algebra.IsCentral K D := .of_matrix (h := .of_algEquiv K _ _ eD)
+  have : Algebra.IsCentral K D := IsCentral.of_matrix (h := .of_algEquiv K _ _ eD)
   have hAD : BrauerGroup.mk K A = BrauerGroup.mk K D :=
     (BrauerGroup.mk_congr eD).trans (mk_matrix_fin D n)
   have : Module.Finite K Dᵐᵒᵖ := Module.Finite.equiv (MulOpposite.opLinearEquiv K)
@@ -186,7 +188,7 @@ Forwards is `Algebra.IsSplit.exists_embedding`. Backwards combines
 similarity `B ∼ A`. Note the `pow_two` shuffle: the tag writes the dimension as a square,
 `split_of_finrank` as a product. -/
 @[stacks 074Z]
-theorem _root_.Algebra.isSplit_iff_exists_similar {A : Type u} [Ring A] [Algebra K A]
+theorem _root_.Stacks.Algebra.isSplit_iff_exists_similar {A : Type u} [Ring A] [Algebra K A]
     [FiniteDimensional K A] [IsSimpleRing A] [Algebra.IsCentral K A] [FiniteDimensional K L] :
     Algebra.IsSplit K A L ↔
       ∃ (B : Type u) (_ : Ring B) (_ : Algebra K B) (_ : FiniteDimensional K B)
@@ -199,3 +201,4 @@ theorem _root_.Algebra.isSplit_iff_exists_similar {A : Type u} [Ring A] [Algebra
     (Algebra.IsCentralSimple.split_of_finrank ιB (by rw [hB2, pow_two]))
 
 end Algebra.IsSplit
+end Stacks

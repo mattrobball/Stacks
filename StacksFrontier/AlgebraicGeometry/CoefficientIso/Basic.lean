@@ -122,7 +122,7 @@ variable (X : Scheme.{u}) (V : X.Opens)
 `Γ(V, U) ≅ Γ(X, V.ι ''ᵁ U)`. This is `AlgebraicGeometry.Scheme.Opens.restrictPresheafHom`. -/
 noncomputable def restrictNatTrans :
     V.toScheme.presheaf ⟶ V.ι.opensFunctor.op ⋙ X.presheaf :=
-  V.restrictPresheafHom
+  (AlgebraicGeometry.Scheme.Opens.restrictPresheafHom V)
 
 /-- **The morphism of sheaves of rings underlying
 `AlgebraicGeometry.Scheme.Modules.restrictFunctor V.ι`.**  On sections it is
@@ -133,7 +133,7 @@ noncomputable def restrictRingHom :
       (V.ι.opensFunctor.sheafPushforwardContinuous RingCat.{u}
         (Opens.grothendieckTopology V.toScheme.carrier)
         (Opens.grothendieckTopology X.carrier)).obj X.ringCatSheaf :=
-  ⟨Functor.whiskerRight V.restrictPresheafHom (forget₂ CommRingCat RingCat)⟩
+  ⟨Functor.whiskerRight (AlgebraicGeometry.Scheme.Opens.restrictPresheafHom V) (forget₂ CommRingCat RingCat)⟩
 
 /-- Restriction along the inclusion of an open subscheme **is** the pushforward of sheaves of
 modules along `V.ι.opensFunctor` and `restrictRingHom`. -/

@@ -64,7 +64,7 @@ rather than one declaration carrying everything.
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry TopologicalSpace Opposite
-open RingedSpaceModuleAdjunction
+open _root_.Stacks.RingedSpaceModuleAdjunction
 
 namespace Stacks.AlgebraicGeometry.TopDegreeBaseChange
 
@@ -252,7 +252,7 @@ file's measurement, which is a deterministic timeout. Written as the application
 the declaration checks in a fraction of a second. -/
 theorem rightDerivedPlusRestrictObjIso_hom_naturality_unit {X' Y' X'' : Scheme.{u}}
     (f' : X' ⟶ Y') (h' : X'' ⟶ X') (V : Y'.Opens) (p : ℕ) (F' : X'.Modules) :
-    ((Scheme.Modules.pushforward (f' ∣_ V)).rightDerivedPlus (p : ℤ)).map
+    ((CategoryTheory.Functor.rightDerivedPlus (Scheme.Modules.pushforward (f' ∣_ V)) (p : ℤ))).map
           ((Scheme.Modules.restrictFunctor (f' ⁻¹ᵁ V).ι).map
             ((modulePullbackPushforwardAdjunction h'.toLRSHom.toShHom).unit.app F')) ≫
         (SchemeHigherDirectImage.rightDerivedPlusRestrictObjIso f' V p
@@ -261,7 +261,7 @@ theorem rightDerivedPlusRestrictObjIso_hom_naturality_unit {X' Y' X'' : Scheme.{
       (SchemeHigherDirectImage.rightDerivedPlusRestrictObjIso f' V p
             ((𝟭 (SheafOfModules.{u} (structureSheafRing X'.toSheafedSpace))).obj F')).hom ≫
         (Scheme.Modules.restrictFunctor V.ι).map
-          (((Scheme.Modules.pushforward f').rightDerivedPlus (p : ℤ)).map
+          (((CategoryTheory.Functor.rightDerivedPlus (Scheme.Modules.pushforward f') (p : ℤ))).map
             ((modulePullbackPushforwardAdjunction h'.toLRSHom.toShHom).unit.app F')) :=
   SchemeHigherDirectImage.rightDerivedPlusRestrictObjIso_hom_naturality f' V p
     ((modulePullbackPushforwardAdjunction h'.toLRSHom.toShHom).unit.app F')
@@ -396,13 +396,13 @@ alone and has to be replaced.
 by `rfl` and makes the kernel unfold the comparison underneath `rightDerivedPlus`. -/
 theorem rightDerivedPlus_map_restrictFunctor_map_unit {X' Y' X'' : Scheme.{u}}
     (f' : X' ⟶ Y') (h' : X'' ⟶ X') (V : Y'.Opens) (p : ℕ) (F' : X'.Modules) :
-    ((Scheme.Modules.pushforward (f' ∣_ V)).rightDerivedPlus (p : ℤ)).map
+    ((CategoryTheory.Functor.rightDerivedPlus (Scheme.Modules.pushforward (f' ∣_ V)) (p : ℤ))).map
         ((Scheme.Modules.restrictFunctor (f' ⁻¹ᵁ V).ι).map
           ((modulePullbackPushforwardAdjunction h'.toLRSHom.toShHom).unit.app F')) =
       (SchemeHigherDirectImage.rightDerivedPlusRestrictObjIso f' V p
             ((𝟭 (SheafOfModules.{u} (structureSheafRing X'.toSheafedSpace))).obj F')).hom ≫
         (Scheme.Modules.restrictFunctor V.ι).map
-            (((Scheme.Modules.pushforward f').rightDerivedPlus (p : ℤ)).map
+            (((CategoryTheory.Functor.rightDerivedPlus (Scheme.Modules.pushforward f') (p : ℤ))).map
               ((modulePullbackPushforwardAdjunction h'.toLRSHom.toShHom).unit.app F')) ≫
           (SchemeHigherDirectImage.rightDerivedPlusRestrictObjIso f' V p
               ((modulePullback h'.toLRSHom.toShHom ⋙
@@ -435,18 +435,18 @@ that leading factor. -/
 theorem rightDerivedPlus_map_unit_resLE {X' Y' X'' : Scheme.{u}} (f' : X' ⟶ Y')
     (h' : X'' ⟶ X') (V : Y'.Opens) {W' : X''.Opens} (e : W' ≤ h' ⁻¹ᵁ (f' ⁻¹ᵁ V))
     (F' : X'.Modules) (p : ℕ) :
-    ((Scheme.Modules.pushforward (f' ∣_ V)).rightDerivedPlus (p : ℤ)).map
+    ((CategoryTheory.Functor.rightDerivedPlus (Scheme.Modules.pushforward (f' ∣_ V)) (p : ℤ))).map
         ((Scheme.Modules.pullbackPushforwardAdjunction (h'.resLE (f' ⁻¹ᵁ V) W' e)).unit.app
           ((Scheme.Modules.restrictFunctor (f' ⁻¹ᵁ V).ι).obj F')) =
       (SchemeHigherDirectImage.rightDerivedPlusRestrictObjIso f' V p
             ((𝟭 (SheafOfModules.{u} (structureSheafRing X'.toSheafedSpace))).obj F')).hom ≫
         (Scheme.Modules.restrictFunctor V.ι).map
-            (((Scheme.Modules.pushforward f').rightDerivedPlus (p : ℤ)).map
+            (((CategoryTheory.Functor.rightDerivedPlus (Scheme.Modules.pushforward f') (p : ℤ))).map
               ((modulePullbackPushforwardAdjunction h'.toLRSHom.toShHom).unit.app F')) ≫
           (SchemeHigherDirectImage.rightDerivedPlusRestrictObjIso f' V p
               ((modulePullback h'.toLRSHom.toShHom ⋙
                 modulePushforward h'.toLRSHom.toShHom).obj F')).inv ≫
-            ((Scheme.Modules.pushforward (f' ∣_ V)).rightDerivedPlus (p : ℤ)).map
+            ((CategoryTheory.Functor.rightDerivedPlus (Scheme.Modules.pushforward (f' ∣_ V)) (p : ℤ))).map
               ((AffinePushforward.restrictPushforwardIso h' (f' ⁻¹ᵁ V)).hom.app
                   ((Scheme.Modules.pullback h').obj F') ≫
                 (Scheme.Modules.pushforward (h' ∣_ (f' ⁻¹ᵁ V))).map
@@ -470,7 +470,7 @@ theorem rightDerivedPlus_map_unit_resLE {X' Y' X'' : Scheme.{u}} (f' : X' ⟶ Y'
   have h3 := (rightDerivedPlus_map_restrictFunctor_map_unit f' h' V p F').trans
     (Category.assoc _ _ _).symm
   exact (congrArg
-        (fun z => ((Scheme.Modules.pushforward (f' ∣_ V)).rightDerivedPlus (p : ℤ)).map z)
+        (fun z => ((CategoryTheory.Functor.rightDerivedPlus (Scheme.Modules.pushforward (f' ∣_ V)) (p : ℤ))).map z)
       (unit_resLE_eq_restrictFunctor_map_unit h' e F')).trans
     ((Functor.map_comp _ _ _).trans
       ((congrArg (fun z => z ≫ _) h3).trans

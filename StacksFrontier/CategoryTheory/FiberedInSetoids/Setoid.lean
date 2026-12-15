@@ -45,6 +45,7 @@ groupoid, so a setoid is the same thing as a set with an equivalence relation on
 
 @[expose] public section
 
+namespace Stacks
 open CategoryTheory
 
 /-- **Stacks 02XZ.** A category `C` is a *setoid* when every morphism of `C` is an
@@ -59,3 +60,4 @@ endomorphism is the identity. -/
 theorem isSetoid_iff (C : Type*) [Category C] :
     IsSetoidCategory C ↔ (∀ {X Y : C} (f : X ⟶ Y), IsIso f) ∧ (∀ (X : C) (f : X ⟶ X), f = 𝟙 X) :=
   Iff.rfl
+end Stacks

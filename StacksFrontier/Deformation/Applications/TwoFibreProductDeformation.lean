@@ -72,6 +72,7 @@ here.
 * [Stacks Project, Tag 06L6](https://stacks.math.columbia.edu/tag/06L6)
 -/
 
+namespace Stacks
 @[expose] public section
 
 namespace Deformation
@@ -79,7 +80,7 @@ namespace Deformation
 /-! ### The fibre of a 2-fibre product over a base object -/
 
 section Fibre
-open CategoryTheory CategoryTheory.Functor
+open _root_.CategoryTheory _root_.CategoryTheory.Functor
 universe vC uC vX uX vY uY vS uS
 
 variable {C : Type uC} [Category.{vC} C] {X : Type uX} [Category.{vX} X]
@@ -89,7 +90,7 @@ variable {C : Type uC} [Category.{vC} C] {X : Type uX} [Category.{vX} X]
 /-- The comparison isomorphism carried by an object of the fibre of the `2`-fibre product over
 `U` lies over `𝟙 U`, since it lies over the identity of that object's own base. -/
 private lemma isHomLift_fibreObj_iso_hom
-    (P : (TwoFibreProductOver.structureFunctor pX pY pS Φ Ψ).Fiber U) :
+    (P : (CategoryTheory.TwoFibreProductOver.structureFunctor pX pY pS Φ Ψ).Fiber U) :
     pS.IsHomLift (𝟙 U) P.val.iso.hom := by
   obtain ⟨P, rfl⟩ := P
   exact P.vertical
@@ -97,14 +98,14 @@ private lemma isHomLift_fibreObj_iso_hom
 /-- The `X`-component of an object of the fibre of the `2`-fibre product over `U`, as an object
 of the fibre of `pX` over `U`. -/
 @[implicit_reducible]
-private def fibreFst (P : (TwoFibreProductOver.structureFunctor pX pY pS Φ Ψ).Fiber U) :
+private def fibreFst (P : (CategoryTheory.TwoFibreProductOver.structureFunctor pX pY pS Φ Ψ).Fiber U) :
     pX.Fiber U :=
   ⟨P.val.x, P.val.hx.trans P.property⟩
 
 /-- The `Y`-component of an object of the fibre of the `2`-fibre product over `U`, as an object
 of the fibre of `pY` over `U`. -/
 @[implicit_reducible]
-private def fibreSnd (P : (TwoFibreProductOver.structureFunctor pX pY pS Φ Ψ).Fiber U) :
+private def fibreSnd (P : (CategoryTheory.TwoFibreProductOver.structureFunctor pX pY pS Φ Ψ).Fiber U) :
     pY.Fiber U :=
   ⟨P.val.y, P.val.hy.trans P.property⟩
 
@@ -112,29 +113,29 @@ private def fibreSnd (P : (TwoFibreProductOver.structureFunctor pX pY pS Φ Ψ).
 morphism of the fibre of `pX` over `U`. -/
 @[implicit_reducible]
 private def fibreFstHom
-    {P Q : (TwoFibreProductOver.structureFunctor pX pY pS Φ Ψ).Fiber U} (m : P ⟶ Q) :
+    {P Q : (CategoryTheory.TwoFibreProductOver.structureFunctor pX pY pS Φ Ψ).Fiber U} (m : P ⟶ Q) :
     fibreFst P ⟶ fibreFst Q :=
-  ⟨m.val.a, TwoFibreProductOver.isHomLift_a m.val (𝟙 U) m.property⟩
+  ⟨m.val.a, CategoryTheory.TwoFibreProductOver.isHomLift_a m.val (𝟙 U) m.property⟩
 
 /-- The `Y`-component of a morphism of the fibre of the `2`-fibre product over `U`, as a
 morphism of the fibre of `pY` over `U`. -/
 @[implicit_reducible]
 private def fibreSndHom
-    {P Q : (TwoFibreProductOver.structureFunctor pX pY pS Φ Ψ).Fiber U} (m : P ⟶ Q) :
+    {P Q : (CategoryTheory.TwoFibreProductOver.structureFunctor pX pY pS Φ Ψ).Fiber U} (m : P ⟶ Q) :
     fibreSnd P ⟶ fibreSnd Q :=
-  ⟨m.val.b, TwoFibreProductOver.isHomLift_b m.val (𝟙 U) m.property⟩
+  ⟨m.val.b, CategoryTheory.TwoFibreProductOver.isHomLift_b m.val (𝟙 U) m.property⟩
 
 section fibreHomMk
 
 -- The base morphism and the two `IsHomLift` fields below compare the base object of `P` read
 -- through the structure functor with the base object `U` of the fibre, so they are type-correct
 -- only once that functor unfolds.
-attribute [local implicit_reducible] TwoFibreProductOver.structureFunctor
+attribute [local implicit_reducible] CategoryTheory.TwoFibreProductOver.structureFunctor
 
 /-- A pair of morphisms of the fibres of `pX` and `pY` over `U` whose comparison square
 commutes, read as a morphism of the fibre of the `2`-fibre product over `U`. -/
 private def fibreHomMk
-    {P Q : (TwoFibreProductOver.structureFunctor pX pY pS Φ Ψ).Fiber U}
+    {P Q : (CategoryTheory.TwoFibreProductOver.structureFunctor pX pY pS Φ Ψ).Fiber U}
     (α : fibreFst P ⟶ fibreFst Q) (β : fibreSnd P ⟶ fibreSnd Q)
     (w : Φ.map α.val ≫ Q.val.iso.hom = P.val.iso.hom ≫ Ψ.map β.val) : P ⟶ Q :=
   ⟨{ hbase := eqToHom P.property ≫ eqToHom Q.property.symm
@@ -151,7 +152,7 @@ private def fibreHomMk
        rw [IsHomLift.fac' pY (𝟙 U) β.val]
        simp
      w := w },
-    IsHomLift.of_fac' (TwoFibreProductOver.structureFunctor pX pY pS Φ Ψ) (𝟙 U) _
+    IsHomLift.of_fac' (CategoryTheory.TwoFibreProductOver.structureFunctor pX pY pS Φ Ψ) (𝟙 U) _
       P.property Q.property (by simp)⟩
 
 end fibreHomMk
@@ -159,10 +160,10 @@ end fibreHomMk
 /-- A morphism of the fibre of the `2`-fibre product over `U` is determined by its two
 components, so there is at most one when each component has at most one choice. -/
 private lemma subsingleton_fibre_hom_twoFibreProductOver
-    (P Q : (TwoFibreProductOver.structureFunctor pX pY pS Φ Ψ).Fiber U)
+    (P Q : (CategoryTheory.TwoFibreProductOver.structureFunctor pX pY pS Φ Ψ).Fiber U)
     [Subsingleton (fibreFst P ⟶ fibreFst Q)] [Subsingleton (fibreSnd P ⟶ fibreSnd Q)] :
     Subsingleton (P ⟶ Q) := by
-  refine ⟨fun m n => Fiber.hom_ext (TwoFibreProductOver.Hom.ext' ?_ ?_)⟩
+  refine ⟨fun m n => Fiber.hom_ext (CategoryTheory.TwoFibreProductOver.Hom.ext' ?_ ?_)⟩
   · exact congrArg Subtype.val (Subsingleton.elim (fibreFstHom m) (fibreFstHom n))
   · exact congrArg Subtype.val (Subsingleton.elim (fibreSndHom m) (fibreSndHom n))
 
@@ -171,7 +172,7 @@ end Fibre
 /-! ### The special fibre of a 2-fibre product -/
 
 section SpecialFibre
-open CategoryTheory CategoryTheory.Functor
+open _root_.CategoryTheory _root_.CategoryTheory.Functor
 universe vC uC vX uX vY uY vS uS
 
 variable {C : Type uC} [Category.{vC} C] {X : Type uX} [Category.{vX} X]
@@ -186,7 +187,7 @@ private lemma nonempty_fibre_twoFibreProductOver
     (hΦ : Φ ⋙ pS = pX) (hΨ : Ψ ⋙ pS = pY)
     (hX : Nonempty (pX.Fiber U)) (hY : Nonempty (pY.Fiber U))
     (hS : ∀ A B : pS.Fiber U, Nonempty (Unique (A ⟶ B))) :
-    Nonempty ((TwoFibreProductOver.structureFunctor pX pY pS Φ Ψ).Fiber U) := by
+    Nonempty ((CategoryTheory.TwoFibreProductOver.structureFunctor pX pY pS Φ Ψ).Fiber U) := by
   obtain ⟨x₀⟩ := hX
   obtain ⟨y₀⟩ := hY
   let A : pS.Fiber U := ⟨Φ.obj x₀.val, (Functor.congr_obj hΦ x₀.val).trans x₀.property⟩
@@ -216,7 +217,7 @@ private lemma unique_fibre_hom_twoFibreProductOver
     (hX : ∀ A B : pX.Fiber U, Nonempty (Unique (A ⟶ B)))
     (hY : ∀ A B : pY.Fiber U, Nonempty (Unique (A ⟶ B)))
     (hS : ∀ A B : pS.Fiber U, Nonempty (Unique (A ⟶ B)))
-    (P Q : (TwoFibreProductOver.structureFunctor pX pY pS Φ Ψ).Fiber U) :
+    (P Q : (CategoryTheory.TwoFibreProductOver.structureFunctor pX pY pS Φ Ψ).Fiber U) :
     Nonempty (Unique (P ⟶ Q)) := by
   obtain ⟨_uX⟩ := hX (fibreFst P) (fibreFst Q)
   obtain ⟨_uY⟩ := hY (fibreSnd P) (fibreSnd Q)
@@ -227,10 +228,10 @@ private lemma unique_fibre_hom_twoFibreProductOver
   -- The two composites of the comparison square are morphisms of the fibre of `pS` over `U`.
   have hΦα : pS.IsHomLift (𝟙 U) (Φ.map α.val) := by
     have := α.property
-    exact Functor.isHomLift_map_of_comp_eq hΦ (𝟙 U) α.val
+    exact CategoryTheory.Functor.isHomLift_map_of_comp_eq hΦ (𝟙 U) α.val
   have hΨβ : pS.IsHomLift (𝟙 U) (Ψ.map β.val) := by
     have := β.property
-    exact Functor.isHomLift_map_of_comp_eq hΨ (𝟙 U) β.val
+    exact CategoryTheory.Functor.isHomLift_map_of_comp_eq hΨ (𝟙 U) β.val
   have hleft : pS.IsHomLift (𝟙 U) (Φ.map α.val ≫ Q.val.iso.hom) :=
     @IsHomLift.comp_of_lift_id _ _ _ _ pS U _ _ _ _ _ hΦα (isHomLift_fibreObj_iso_hom Q)
   have hright : pS.IsHomLift (𝟙 U) (P.val.iso.hom ≫ Ψ.map β.val) :=
@@ -248,7 +249,7 @@ end SpecialFibre
 /-! ### The 2-fibre product of deformation categories -/
 
 section
-open CategoryTheory
+open _root_.CategoryTheory
 universe u v w u₁ v₁ u₂ v₂ u₃ v₃
 
 /-- **Stacks Project, Tag 06L5, part (1).** The `2`-fibre product `𝒲 = ℋ ×_ℱ 𝒢` of two
@@ -270,7 +271,7 @@ theorem isDeformationCategory_twoFibreProductOver
     (hH : IsDeformationCategory pH)
     (hG : IsDeformationCategory pG)
     (hF : IsDeformationCategory pF) :
-    IsDeformationCategory (TwoFibreProductOver.structureFunctor pH pG pF f g) := by
+    IsDeformationCategory (CategoryTheory.TwoFibreProductOver.structureFunctor pH pG pF f g) := by
   have hRS := satisfiesRS_twoFibreProductOver pH pG pF f g hf hg
     hH.satisfiesRS hG.satisfiesRS hF.satisfiesRS
   obtain ⟨hHne, hHu⟩ :=
@@ -288,7 +289,7 @@ end
 /-! ### Thin fibres of a 2-fibre product -/
 
 section ThinFibre
-open CategoryTheory CategoryTheory.Functor
+open _root_.CategoryTheory _root_.CategoryTheory.Functor
 universe vC uC vX uX vY uY vS uS
 
 variable {C : Type uC} [Category.{vC} C] {X : Type uX} [Category.{vX} X]
@@ -306,7 +307,7 @@ is inherited from the two factors alone, because the comparison square a pair of
 has to make commute is a *condition* on them, not extra data. -/
 theorem isThin_fibre_twoFibreProductOver
     (hX : Quiver.IsThin (pX.Fiber U)) (hY : Quiver.IsThin (pY.Fiber U)) :
-    Quiver.IsThin ((TwoFibreProductOver.structureFunctor pX pY pS Φ Ψ).Fiber U) := by
+    Quiver.IsThin ((CategoryTheory.TwoFibreProductOver.structureFunctor pX pY pS Φ Ψ).Fiber U) := by
   intro P Q
   have := hX (fibreFst P) (fibreFst Q)
   have := hY (fibreSnd P) (fibreSnd Q)
@@ -317,7 +318,7 @@ end ThinFibre
 /-! ### Vanishing of infinitesimal automorphisms over a thin fibre -/
 
 section Vanishing
-open CategoryTheory
+open _root_.CategoryTheory
 universe u v w u₁ v₁
 
 /-- A category cofibered in groupoids whose fibre over `Aε` is thin has no nontrivial
@@ -347,7 +348,7 @@ end Vanishing
 /-! ### The 2-fibre product of a deformation functor with itself -/
 
 section SelfFibreProduct
-open CategoryTheory CategoryTheory.Functor
+open _root_.CategoryTheory _root_.CategoryTheory.Functor
 universe u v w t u₃ v₃
 
 /-- **Stacks Project, Tag 06L6, part (1).** Let `U : 𝒞_Λ → Sets` be a deformation functor,
@@ -379,7 +380,7 @@ theorem isDeformationFunctor_twoFibreProductOver_self
     (hf : f ⋙ pF = Functor.Elements.π U)
     (hU : IsDeformationFunctor U)
     (hF : IsDeformationCategory pF) :
-    let p𝒲 := TwoFibreProductOver.structureFunctor
+    let p𝒲 := CategoryTheory.TwoFibreProductOver.structureFunctor
       (Functor.Elements.π U) (Functor.Elements.π U) pF f f
     IsDeformationCategory p𝒲 ∧
       ∀ (hcof : IsCofiberedInGroupoids p𝒲)
@@ -401,3 +402,4 @@ end SelfFibreProduct
 end Deformation
 
 end
+end Stacks

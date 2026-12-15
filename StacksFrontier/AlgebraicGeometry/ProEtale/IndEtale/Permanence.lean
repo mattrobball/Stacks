@@ -48,6 +48,7 @@ define.
 
 @[expose] public section
 
+namespace Stacks
 add_to_stacks 097J CommAlgCat.ind_etale_of_isPushout
 add_to_stacks 097K CommAlgCat.ind_etale_comp
 add_to_stacks 097L CategoryTheory.ObjectProperty.ind_ind
@@ -59,6 +60,7 @@ open CategoryTheory
 universe u
 
 namespace CommRingCat
+open scoped _root_.CommRingCat
 
 /-- The composition of two ind-étale ring maps is ind-étale, in the bundled-ring spelling of
 ind-étaleness as `CategoryTheory.MorphismProperty.ind` of `CommRingCat.etale`.
@@ -79,3 +81,4 @@ theorem ind_etale_comp {A B C : CommRingCat.{u}} (f : A ⟶ B) (g : B ⟶ C)
       (CommAlgCat.ind_etale_iff_ind_algebraMap.mpr hg))
 
 end CommRingCat
+end Stacks

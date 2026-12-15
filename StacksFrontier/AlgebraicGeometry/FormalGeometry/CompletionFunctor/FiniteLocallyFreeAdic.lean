@@ -38,11 +38,11 @@ public theorem isFiniteLocallyFreeAdic_completion (X : Scheme.{u}) [IsLocallyNoe
     (hF : AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFree.{u, u, u} F.obj) :
     IsFiniteLocallyFreeAdic I ((completionFunctor X I).obj F) := by
   intro n
-  have : F.obj.IsCoherent := F.property
+  have : (Root.SheafOfModules.IsCoherent F.obj) := F.property
   have : F.obj.IsQuasicoherent :=
     (Stacks.AlgebraicGeometry.CoherentTFAE.isQuasicoherent_isFiniteType_of_isCoherent F.obj).1
   refine ⟨(Scheme.Modules.pullback (I ^ (n + 1)).subschemeι).obj F.obj,
-    (Scheme.Modules.isFiniteLocallyFree_iff _).2
+    (AlgebraicGeometry.Scheme.Modules.isFiniteLocallyFree_iff _).2
       (Stacks.Chow.isFiniteLocallyFree_pullback (I ^ (n + 1)).subschemeι F.obj hF), ⟨?_⟩⟩
   exact (idealQuotientPushforwardIso I (n + 1) F.obj (I ^ (n + 1)).subschemeι
     (Scheme.IdealSheafData.ker_subschemeι _)).symm ≪≫

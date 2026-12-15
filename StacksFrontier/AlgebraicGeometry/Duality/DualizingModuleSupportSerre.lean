@@ -49,10 +49,10 @@ namespace Stacks.Duality
 /-- **Stacks Project, Tag 0AWK**, the `(S₂)` clause. The dualizing module of a dualizing complex
 on a connected Noetherian scheme satisfies Serre's condition `(S₂)`. -/
 @[stacks 0AWK "the (S₂) clause"]
-public theorem IsDualizingModuleOf.sheafHasPropertySk_two {X : Scheme.{u}} [IsNoetherian X]
+public theorem IsDualizingModuleOf.sheafHasPropertySk_two {X : Scheme.{u}} [AlgebraicGeometry.IsNoetherian X]
     [ConnectedSpace X] [HasDerivedCategory.{w} X.Modules] {ω : X.Modules}
     {K : DerivedCategory X.Modules} {n : ℤ} (h : IsDualizingModuleOf ω K n) :
-    SheafHasPropertySk X ω 2 :=
+    AlgebraicGeometry.SheafHasPropertySk X ω 2 :=
   h.supp_eq_and_isCoherent_and_sheafHasPropertySk_two.2.2
 
 end Stacks.Duality

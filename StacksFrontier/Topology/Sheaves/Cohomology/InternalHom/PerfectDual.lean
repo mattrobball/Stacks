@@ -86,9 +86,9 @@ a retract of `Hom_{O_X}(O_X^{⊕n}, O_X) ≅ O_X^{⊕n}`. -/
 theorem isDirectSummandOfFiniteFree_dual (M : StructureSheafModules Rc)
     (hM : IsDirectSummandOfFiniteFree (Stacks.SheafOfModules.Tensor.ringSheaf Rc) M) :
     IsDirectSummandOfFiniteFree (Stacks.SheafOfModules.Tensor.ringSheaf Rc)
-      (RingedSite.internalHomSheaf (ringedSite Rc) M
+      (AlgebraicGeometry.RingedSite.internalHomSheaf (ringedSite Rc) M
         (SheafOfModules.unit (Stacks.SheafOfModules.Tensor.ringSheaf Rc))) :=
-  RingedSite.isDirectSummandOfFiniteFree_internalHomSheaf_unit (ringedSite Rc) M hM
+  AlgebraicGeometry.RingedSite.isDirectSummandOfFiniteFree_internalHomSheaf_unit (ringedSite Rc) M hM
 
 /-- **The dual of a strictly perfect complex is strictly perfect.** The internal Hom complex
 `SheafHom(E, O_X[0])` of a strictly perfect complex `E` of `O_X`-modules into the structure
@@ -98,9 +98,9 @@ theorem isStrictlyPerfect_sheafHomComplex_structureSheaf
     (E : CochainComplex (StructureSheafModules Rc) ℤ)
     (hE : IsStrictlyPerfect (Stacks.SheafOfModules.Tensor.ringSheaf Rc) E) :
     IsStrictlyPerfect (Stacks.SheafOfModules.Tensor.ringSheaf Rc)
-      (RingedSite.sheafHomComplex (ringedSite Rc) E
-        (RingedSite.structureSheafComplex (ringedSite Rc))).obj :=
-  RingedSite.isStrictlyPerfect_sheafHomComplex_structureSheaf (ringedSite Rc) E hE
+      (AlgebraicGeometry.RingedSite.sheafHomComplex (ringedSite Rc) E
+        (AlgebraicGeometry.RingedSite.structureSheafComplex (ringedSite Rc))).obj :=
+  AlgebraicGeometry.RingedSite.isStrictlyPerfect_sheafHomComplex_structureSheaf (ringedSite Rc) E hE
 
 section GlobalSections
 
@@ -145,7 +145,7 @@ module is again one. -/
 theorem isPerfect_derivedDual (K : DerivedCategory (StructureSheafModules Rc))
     (hK : (ringedSite Rc).IsPerfect K) :
     (ringedSite Rc).IsPerfect (derivedDual Rc K) :=
-  RingedSite.isPerfect_derivedDual (ringedSite Rc) K hK
+  AlgebraicGeometry.RingedSite.isPerfect_derivedDual (ringedSite Rc) K hK
 
 end Stacks.SheafOfModules
 

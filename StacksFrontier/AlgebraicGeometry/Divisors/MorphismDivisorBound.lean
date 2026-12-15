@@ -38,17 +38,19 @@ The length hypothesis is stated as `≤ (n : ℕ∞)` rather than as an inequali
 * [Stacks Project, Tag 02AR](https://stacks.math.columbia.edu/tag/02AR)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory TopologicalSpace
+open _root_.CategoryTheory _root_.TopologicalSpace
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 open Stacks.SheafOfModules
 
-variable {X : Scheme.{u}} [IsIntegral X] [IsLocallyNoetherian X] (L L' : X.Modules)
+variable {X : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsIntegral X] [AlgebraicGeometry.IsLocallyNoetherian X] (L L' : X.Modules)
   [SheafOfModules.IsInvertible X.sheaf.obj X.ringCatSheaf.property L]
   [SheafOfModules.IsInvertible X.sheaf.obj X.ringCatSheaf.property L']
 
@@ -56,7 +58,7 @@ variable {X : Scheme.{u}} [IsIntegral X] [IsLocallyNoetherian X] (L L' : X.Modul
 integral effective Cartier divisor `D` twists by `D ^ k` with `k` at most the colength of its
 stalk map at the generic point of `D`.** -/
 theorem exists_pow_le_tensorIso_of_surjective_stalk_off
-    (D : X.IdealSheafData) (hDint : IsIntegral D.subscheme)
+    (D : X.IdealSheafData) (hDint : AlgebraicGeometry.IsIntegral D.subscheme)
     (hD : Stacks.Divisors.IsEffectiveCartierDivisor D)
     (Z : PrimeDivisor X) (hZ : Z.genericPoint ∈ ((D.support : Closeds X) : Set X))
     {σ : L ⟶ L'} (hσ : σ ≠ 0) (n : ℕ)
@@ -84,3 +86,4 @@ theorem exists_pow_le_tensorIso_of_surjective_stalk_off
 end AlgebraicGeometry
 
 end
+end Stacks

@@ -48,15 +48,17 @@ of `E`.
 * [Stacks Project, Tag 01AH](https://stacks.math.columbia.edu/tag/01AH)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite TopologicalSpace
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite _root_.TopologicalSpace
 
 universe u
 
 namespace AlgebraicGeometry.Scheme.Modules
+open scoped _root_.AlgebraicGeometry _root_.AlgebraicGeometry.Scheme _root_.AlgebraicGeometry.Scheme.Modules
 
-variable {X E : Scheme.{u}}
+variable {X E : AlgebraicGeometry.Scheme.{u}}
 
 /-- An epimorphism of modules on a scheme read back from the category of sheaves of modules over
 the structure sheaf, the converse transport of
@@ -104,10 +106,10 @@ public theorem exists_sections_eq_of_surjective_app_top {M N : X.Modules} (φ : 
 pullback–pushforward adjunction carries a global section of `N` to a global section of `i_*i^*N`,
 whose value over the whole space of `X` is a section of `i^*N` over the whole space of `E`. -/
 public def restrictSections (i : E ⟶ X) (N : X.Modules) (s : SheafOfModules.sections N) :
-    SheafOfModules.sections ((Scheme.Modules.pullback i).obj N) :=
+    SheafOfModules.sections ((AlgebraicGeometry.Scheme.Modules.pullback i).obj N) :=
   Stacks.PresheafOfModules.sectionOfTop _
     ((SheafOfModules.sectionsMap
-      ((Scheme.Modules.pullbackPushforwardAdjunction i).unit.app N) s).val (op ⊤))
+      ((AlgebraicGeometry.Scheme.Modules.pullbackPushforwardAdjunction i).unit.app N) s).val (op ⊤))
 
 /-- The value of a restricted section over the whole space is the value of the image of the
 section under the adjunction unit. -/
@@ -115,7 +117,7 @@ public theorem restrictSections_val_top (i : E ⟶ X) (N : X.Modules)
     (s : SheafOfModules.sections N) :
     (restrictSections i N s).val (op ⊤) =
       (SheafOfModules.sectionsMap
-        ((Scheme.Modules.pullbackPushforwardAdjunction i).unit.app N) s).val (op ⊤) :=
+        ((AlgebraicGeometry.Scheme.Modules.pullbackPushforwardAdjunction i).unit.app N) s).val (op ⊤) :=
   Stacks.PresheafOfModules.sectionOfTop_val_top _ _
 
 /-- **Restriction of global sections commutes with a morphism of modules.** Both sides have, as
@@ -123,26 +125,26 @@ their value over the whole space, the value of the image of the section under th
 square of the adjunction unit. -/
 public theorem sectionsMap_restrictSections (i : E ⟶ X) {M N : X.Modules} (φ : M ⟶ N)
     (s : SheafOfModules.sections M) :
-    SheafOfModules.sectionsMap ((Scheme.Modules.pullback i).map φ) (restrictSections i M s) =
+    SheafOfModules.sectionsMap ((AlgebraicGeometry.Scheme.Modules.pullback i).map φ) (restrictSections i M s) =
       restrictSections i N (SheafOfModules.sectionsMap φ s) := by
-  have hnat : φ ≫ (Scheme.Modules.pullbackPushforwardAdjunction i).unit.app N =
-      (Scheme.Modules.pullbackPushforwardAdjunction i).unit.app M ≫
-        (Scheme.Modules.pushforward i).map ((Scheme.Modules.pullback i).map φ) :=
-    (Scheme.Modules.pullbackPushforwardAdjunction i).unit.naturality φ
+  have hnat : φ ≫ (AlgebraicGeometry.Scheme.Modules.pullbackPushforwardAdjunction i).unit.app N =
+      (AlgebraicGeometry.Scheme.Modules.pullbackPushforwardAdjunction i).unit.app M ≫
+        (AlgebraicGeometry.Scheme.Modules.pushforward i).map ((AlgebraicGeometry.Scheme.Modules.pullback i).map φ) :=
+    (AlgebraicGeometry.Scheme.Modules.pullbackPushforwardAdjunction i).unit.naturality φ
   have key : SheafOfModules.sectionsMap
-        ((Scheme.Modules.pullbackPushforwardAdjunction i).unit.app N)
+        ((AlgebraicGeometry.Scheme.Modules.pullbackPushforwardAdjunction i).unit.app N)
         (SheafOfModules.sectionsMap φ s) =
       SheafOfModules.sectionsMap
-        ((Scheme.Modules.pushforward i).map ((Scheme.Modules.pullback i).map φ))
+        ((AlgebraicGeometry.Scheme.Modules.pushforward i).map ((AlgebraicGeometry.Scheme.Modules.pullback i).map φ))
         (SheafOfModules.sectionsMap
-          ((Scheme.Modules.pullbackPushforwardAdjunction i).unit.app M) s) :=
+          ((AlgebraicGeometry.Scheme.Modules.pullbackPushforwardAdjunction i).unit.app M) s) :=
     (SheafOfModules.sectionsMap_comp φ _ s).symm.trans
-      ((congrArg (fun ψ : M ⟶ (Scheme.Modules.pushforward i).obj
-          ((Scheme.Modules.pullback i).obj N) => SheafOfModules.sectionsMap ψ s) hnat).trans
+      ((congrArg (fun ψ : M ⟶ (AlgebraicGeometry.Scheme.Modules.pushforward i).obj
+          ((AlgebraicGeometry.Scheme.Modules.pullback i).obj N) => SheafOfModules.sectionsMap ψ s) hnat).trans
         (SheafOfModules.sectionsMap_comp _ _ s))
   refine Stacks.PresheafOfModules.sections_ext_top ?_
   rw [restrictSections_val_top, key]
-  exact congrArg (fun x => ((Scheme.Modules.pullback i).map φ).val.app (op ⊤) x)
+  exact congrArg (fun x => ((AlgebraicGeometry.Scheme.Modules.pullback i).map φ).val.app (op ⊤) x)
     (restrictSections_val_top i M s)
 
 /-- **Global sections of `i^*N` lift to global sections of `N`** as soon as the adjunction unit
@@ -150,8 +152,8 @@ is surjective on sections over the whole space. The sections of `i_*i^*N` over t
 `X` are the sections of `i^*N` over the whole space of `E`. -/
 public theorem exists_restrictSections_eq (i : E ⟶ X) (N : X.Modules)
     (h : Function.Surjective
-      (((Scheme.Modules.pullbackPushforwardAdjunction i).unit.app N).val.app (op ⊤)))
-    (t : SheafOfModules.sections ((Scheme.Modules.pullback i).obj N)) :
+      (((AlgebraicGeometry.Scheme.Modules.pullbackPushforwardAdjunction i).unit.app N).val.app (op ⊤)))
+    (t : SheafOfModules.sections ((AlgebraicGeometry.Scheme.Modules.pullback i).obj N)) :
     ∃ s : SheafOfModules.sections N, restrictSections i N s = t := by
   obtain ⟨m, hm⟩ := h (t.val (op ⊤))
   refine ⟨Stacks.PresheafOfModules.sectionOfTop N.val m,
@@ -162,3 +164,4 @@ public theorem exists_restrictSections_eq (i : E ⟶ X) (N : X.Modules)
 end AlgebraicGeometry.Scheme.Modules
 
 end
+end Stacks

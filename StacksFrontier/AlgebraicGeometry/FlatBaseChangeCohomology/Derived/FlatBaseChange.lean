@@ -44,7 +44,7 @@ with `g` flat and `f` quasi-compact and quasi-separated, and let `ℱ` be a quas
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits TopologicalSpace AlgebraicGeometry
-  RingedSpaceModuleAdjunction
+  _root_.Stacks.RingedSpaceModuleAdjunction
 
 universe u
 
@@ -95,8 +95,8 @@ in degree zero with `(g')^* ℱ` placed in degree zero. -/
 def higherBaseChangeMap (H : IsPullback g' f' f g) [Flat g]
     (F : _root_.SheafOfModules.{u} (structureSheafRing X.toRingedSpace)) (i : ℤ) :
     (modulePullback g.toLRSHom.toShHom).obj
-        (((modulePushforward f.toLRSHom.toShHom).rightDerivedPlus i).obj F) ⟶
-      ((modulePushforward f'.toLRSHom.toShHom).rightDerivedPlus i).obj
+        (((CategoryTheory.Functor.rightDerivedPlus (modulePushforward f.toLRSHom.toShHom) i)).obj F) ⟶
+      ((CategoryTheory.Functor.rightDerivedPlus (modulePushforward f'.toLRSHom.toShHom) i)).obj
         ((modulePullback g'.toLRSHom.toShHom).obj F) :=
   have : Flat g' := MorphismProperty.of_isPullback H.flip inferInstance
   have := preservesFiniteLimits_pullback g
@@ -136,8 +136,8 @@ theorem isIso_higherBaseChangeMap (H : IsPullback g' f' f g) [Flat g] [QuasiComp
 def higherBaseChangeIso (H : IsPullback g' f' f g) [Flat g] [QuasiCompact f]
     [QuasiSeparated f] (F : X.Modules) [F.IsQuasicoherent] (i : ℤ) :
     (modulePullback g.toLRSHom.toShHom).obj
-        (((modulePushforward f.toLRSHom.toShHom).rightDerivedPlus i).obj F) ≅
-      ((modulePushforward f'.toLRSHom.toShHom).rightDerivedPlus i).obj
+        (((CategoryTheory.Functor.rightDerivedPlus (modulePushforward f.toLRSHom.toShHom) i)).obj F) ≅
+      ((CategoryTheory.Functor.rightDerivedPlus (modulePushforward f'.toLRSHom.toShHom) i)).obj
         ((modulePullback g'.toLRSHom.toShHom).obj F) :=
   have := isIso_higherBaseChangeMap H F i
   asIso (higherBaseChangeMap H F i)
@@ -151,7 +151,7 @@ attribute [local instance 2000] HomotopyCategory.Plus.instHasPointwiseRightDeriv
 /-- The cohomology `H^i(X, ℱ)` of a module on a scheme over `S`, as a module over `Γ(S, 𝒪_S)`. -/
 abbrev cohomologyOver (f : X ⟶ S) (F : X.Modules) (i : ℤ) : ModuleCat.{u} Γ(S, ⊤) :=
   (ModuleCat.restrictScalars f.appTop.hom).obj
-    (((Stacks.Cohomology.AffineBase.moduleGlobalSections X).rightDerivedPlus i).obj F)
+    (((CategoryTheory.Functor.rightDerivedPlus (Stacks.Cohomology.AffineBase.moduleGlobalSections X) i)).obj F)
 
 /-- **[Stacks, Tag 02KH], part (2).** For a cartesian square of schemes with `S` and `S'`
 affine, `g` flat and `f` quasi-compact and quasi-separated, and a quasi-coherent `𝒪_X`-module
@@ -178,7 +178,7 @@ def cohomologyBaseChangeIso (H : IsPullback g' f' f g) [IsAffine S] [IsAffine S'
       ((Stacks.Cohomology.AffineBase.cohomologyIsoGlobalSectionsRightDerivedPushforward f i).app
         ⟨F, inferInstance⟩) ≪≫
     Stacks.AlgebraicGeometry.ModuleLimits.bcTop g
-      (((Scheme.Modules.pushforward f).rightDerivedPlus i).obj F) ≪≫
+      (((CategoryTheory.Functor.rightDerivedPlus (Scheme.Modules.pushforward f) i)).obj F) ≪≫
     (Stacks.Cohomology.AffineBase.moduleGlobalSections S').mapIso (higherBaseChangeIso H F i) ≪≫
     ((Stacks.Cohomology.AffineBase.cohomologyIsoGlobalSectionsRightDerivedPushforward f' i).app
         ⟨(Scheme.Modules.pullback g').obj F, inferInstance⟩).symm

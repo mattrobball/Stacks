@@ -39,22 +39,24 @@ section of `Y`.
 * [Stacks Project, Tag 0CZY](https://stacks.math.columbia.edu/tag/0CZY)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
     {X Y : AlgebraicSpaces B S hS}
 
 /-- The subfunctors of a presheaf on the big fppf site of `S` form a small type, because the site
 is essentially small. -/
 instance small_subfunctor (F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u) : Small.{u} (Subfunctor F) :=
   have := essentiallySmall_bigFppfOver B S hS
-  Subfunctor.small F
+  CategoryTheory.Subfunctor.small F
 
 /-- The families classified by the Hilbert functor of `f` over a scheme `T` of the site form a
 small type: such a family is a morphism `T ⟶ Y`, which is a section of `Y`, together with a
@@ -80,3 +82,4 @@ def HilbertPresheafModel.canonical (f : X ⟶ Y) : HilbertPresheafModel f :=
 end AlgebraicGeometry.Space
 
 end
+end Stacks

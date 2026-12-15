@@ -38,15 +38,17 @@ then applies: étaleness of morphisms of schemes is étale local on the source a
 * [Stacks Project, Tag 02VN](https://stacks.math.columbia.edu/tag/02VN)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 universe u v
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **Stacks 042B.**  Étaleness of a morphism of algebraic spaces over `S` is local on the base
 for the fpqc topology of Stacks 03YH. -/
@@ -58,16 +60,17 @@ instance isEtale_isLocalAtTarget_fpqc :
   have hchart :
       (fun ⦃X Y : AlgebraicSpaces B S hS⦄ (f : X ⟶ Y) => IsEtale B S hS f.hom) =
       (fun ⦃X Y : AlgebraicSpaces B S hS⦄ (f : X ⟶ Y) =>
-        HoldsOnEveryEtaleChart B S hS (@Etale.{u} : MorphismProperty Scheme.{u}) f.hom) := by
+        HoldsOnEveryEtaleChart B S hS (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}) f.hom) := by
     funext X Y f
     exact propext (isEtale_iff_holdsOnEveryEtaleChart B S hS X.property Y.property f.hom)
   rw [hchart]
   have : MorphismProperty.IsStableUnderComposition
-      (@Etale.{u} : MorphismProperty Scheme.{u}) :=
+      (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}) :=
     MorphismProperty.IsMultiplicative.toIsStableUnderComposition
-  exact isLocalAtTarget_fpqc_of_schemes B S hS (@Etale.{u} : MorphismProperty Scheme.{u})
+  exact isLocalAtTarget_fpqc_of_schemes B S hS (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
     etale_isEtaleLocalOnSourceAndTarget fun _ hg => hg
 
 end AlgebraicGeometry.Space
 
 end
+end Stacks

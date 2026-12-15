@@ -63,9 +63,10 @@ Frobenius coordinates over `A` (for instance a polynomial algebra over a perfect
   Invent. Math. 89 (1987), §1.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory KaehlerDifferential
+open _root_.CategoryTheory _root_.KaehlerDifferential
 
 universe u
 
@@ -357,3 +358,4 @@ end Twist
 end KaehlerDifferential.Cartier
 
 end
+end Stacks

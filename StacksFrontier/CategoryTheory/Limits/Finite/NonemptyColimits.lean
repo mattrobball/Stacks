@@ -36,6 +36,7 @@ This file is the exact dual of `StacksFrontier.CategoryTheory.Limits.Finite.None
 
 @[expose] public section
 
+namespace Stacks
 open CategoryTheory CategoryTheory.Limits
 
 namespace CategoryTheory.Limits
@@ -148,3 +149,4 @@ theorem hasNonemptyFiniteColimits_tfae :
   tfae_finish
 
 end CategoryTheory.Limits
+end Stacks

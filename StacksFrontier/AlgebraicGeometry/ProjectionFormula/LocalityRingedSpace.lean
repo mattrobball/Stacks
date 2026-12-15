@@ -120,7 +120,7 @@ finite `I : Type u`.  That is the condition of [Stacks, Tag 01C6]; the passage t
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry TopologicalSpace
-open RingedSpaceModuleAdjunction
+open _root_.Stacks.RingedSpaceModuleAdjunction
 open Stacks.RingedSpace
 open Stacks.Cohomology
 open Stacks.Cohomology.HigherDirectImage

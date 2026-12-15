@@ -56,6 +56,7 @@ strict transform along the composite, on modules
 * [Stacks Project, Tag 05VU](https://stacks.math.columbia.edu/tag/05VU)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.hasCokernel_modules
 attribute [local instance] AlgebraicGeometry.Space.modulePullback_additive
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
@@ -63,15 +64,16 @@ attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsL
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] pointTopology
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 section Flat
 
@@ -136,7 +138,7 @@ assumed input discharged, and the tag is registered here. -/
 @[stacks 0865 "part (2), with no assumed inputs"]
 theorem isIso_strictTransformSheafQuotient_of_isFlatOverAtGeometricPoint_unconditional
     (Z : ClosedSubspaces B S hS A.obj) (F : Modules.{u, u} B S hS X.obj X.property)
-    (hF : F.IsQuasicoherentOnSite) (hb : IsBlowupAlong B S hS Z b)
+    (hF : (SheafOfModules.IsQuasicoherentOnSite F)) (hb : IsBlowupAlong B S hS Z b)
     (hflat : ∀ xbar : GeometricPoint B S hS X.obj,
       pointsMap B S hS X.obj f.hom xbar.image ∈
           Set.range (pointsMap B S hS Z.val.toFunctor Z.val.ι) →
@@ -382,7 +384,7 @@ theorem exists_strictTransformSheaf_comp_iso_unconditional (Z : ClosedSubspaces 
           (Y.val.preimage (c ≫ b).hom)) hTcl)).map
       ((modulePullback B S hS (iteratedStrictTransformPullbackIso B S hS f b c).hom).map
         (strictTransformSheafQuotient B S hS f (c ≫ b) (Y.val.preimage (c ≫ b).hom) F))) :=
-    mono_map_of_natIso (modulePullbackCompIso B S hS (openOffSubspaceι B S hS
+    CategoryTheory.mono_map_of_natIso (modulePullbackCompIso B S hS (openOffSubspaceι B S hS
         (strictTransformPullback B S hS (strictTransformPullbackToBlowUp B S hS f b) c)
         (exceptionalPreimageSet B S hS (strictTransformPullbackToBlowUp B S hS f b) c
           (Y.val.preimage (c ≫ b).hom)) hTcl)
@@ -504,3 +506,4 @@ end Composition
 end AlgebraicGeometry.Space
 
 end
+end Stacks

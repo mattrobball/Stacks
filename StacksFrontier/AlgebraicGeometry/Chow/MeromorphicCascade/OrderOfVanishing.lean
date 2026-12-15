@@ -72,17 +72,17 @@ of the stalk of `L` there.
 `Stacks.Divisors.orderOfVanishingMeromorphic_eq` is the characterization, and it is what should be
 used rather than this definition. -/
 @[stacks 02SF, ega "IV 21.6.7" "o_x(f) = mult_x(div f)"]
-def orderOfVanishingMeromorphic (X : Scheme.{u}) [IsLocallyNoetherian X] [IsIntegral X]
+def orderOfVanishingMeromorphic (X : Scheme.{u}) [IsLocallyNoetherian X] [AlgebraicGeometry.IsIntegral X]
     (L : X.Modules)
     [AlgebraicGeometry.SheafOfModules.IsInvertible X.sheaf.obj X.ringCatSheaf.property L]
     (s : AlgebraicGeometry.MeromorphicSection X.sheaf L)
     (_hs : AlgebraicGeometry.IsRegularMeromorphicSection X.sheaf L s)
-    (Z : PrimeDivisor X) : ℤ :=
+    (Z : AlgebraicGeometry.PrimeDivisor X) : ℤ :=
   orderOfVanishing L (genericValue L s) Z
 
 section
 
-variable (X : Scheme.{u}) [IsLocallyNoetherian X] [IsIntegral X] (L : X.Modules)
+variable (X : Scheme.{u}) [IsLocallyNoetherian X] [AlgebraicGeometry.IsIntegral X] (L : X.Modules)
   [AlgebraicGeometry.SheafOfModules.IsInvertible X.sheaf.obj X.ringCatSheaf.property L]
   (s : AlgebraicGeometry.MeromorphicSection X.sheaf L)
   (hs : AlgebraicGeometry.IsRegularMeromorphicSection X.sheaf L s)
@@ -90,7 +90,7 @@ variable (X : Scheme.{u}) [IsLocallyNoetherian X] [IsIntegral X] (L : X.Modules)
 /-- The order of vanishing of a meromorphic section is the order of vanishing of its generic
 value, which is the model of a meromorphic section used in
 `StacksFrontier.AlgebraicGeometry.Chow.MeromorphicOrder`. -/
-theorem orderOfVanishingMeromorphic_eq_orderOfVanishing (Z : PrimeDivisor X) :
+theorem orderOfVanishingMeromorphic_eq_orderOfVanishing (Z : AlgebraicGeometry.PrimeDivisor X) :
     orderOfVanishingMeromorphic X L s hs Z = orderOfVanishing L (genericValue L s) Z :=
   rfl
 
@@ -109,7 +109,7 @@ local ring at the generic point of `Z` of any coordinate of `s` there.
 
 Together with `Stacks.Divisors.exists_isCoordinateAt_genericValue` this is the specification of
 the source: a coordinate exists, and every coordinate computes the same integer. -/
-theorem orderOfVanishingMeromorphic_eq {Z : PrimeDivisor X} {a : X.functionField}
+theorem orderOfVanishingMeromorphic_eq {Z : AlgebraicGeometry.PrimeDivisor X} {a : X.functionField}
     (ha : IsCoordinateAt L Z.genericPoint (genericValue L s) a) :
     orderOfVanishingMeromorphic X L s hs Z = X.ord a Z.genericPoint :=
   have := isInvertible_presheaf L
@@ -124,7 +124,7 @@ every such `a` the order of vanishing of `s` along `Z` is the order of vanishing
 This is the subtype obligation the Stacks Project attaches to the construction, with the generators
 quantified over as in the source; `Stacks.Divisors.isStalkBasis_iff_span_eq_top` is what identifies
 a generator of `L_ξ` with a basis of it. -/
-theorem orderOfVanishingMeromorphic_spec (Z : PrimeDivisor X) :
+theorem orderOfVanishingMeromorphic_spec (Z : AlgebraicGeometry.PrimeDivisor X) :
     (∃ m : L.presheaf.stalk Z.genericPoint,
         Submodule.span ↑(X.presheaf.stalk Z.genericPoint) {m} = ⊤ ∧
         ∃ a : X.functionField,

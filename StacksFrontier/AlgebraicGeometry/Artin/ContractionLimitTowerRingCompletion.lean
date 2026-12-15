@@ -42,15 +42,17 @@ modules are equal to their completions") to `α`.
 * [Stacks Project, Tag 0GI5](https://stacks.math.columbia.edu/tag/0GI5)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.isCoherent_structureSheaf
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite Topology
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.Opposite _root_.Topology
 
 universe u
 
 namespace AlgebraicGeometry.Artin.FormalRing
+open scoped _root_.AlgebraicGeometry
 
 open Space FormalSpace FormalDictionary Stacks.Cohomology.SiteModules
 
@@ -58,14 +60,14 @@ attribute [local instance] Space.pointTopology
 
 attribute [local instance] hasInjectiveResolutions_modules
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 attribute [local instance]
   AlgebraicGeometry.Artin.FormalDictionary.instTopologicalSpaceAdicCompletion
 
 section Transitions
 
-variable (V : BigFppfOver B S hS) [IsAffine ((BigFppfOver.toScheme B S hS).obj V)]
+variable (V : BigFppfOver B S hS) [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj V)]
   (I : Ideal Γ((BigFppfOver.toScheme B S hS).obj V, ⊤)) {X : AlgebraicSpaces B S hS}
   (f : X ⟶ schemeSpace V)
 
@@ -89,7 +91,7 @@ theorem fibreTransition_trans {a b c : ℕ} (hab : a ≤ b) (hbc : b ≤ c) :
 
 end Transitions
 
-variable {V : BigFppfOver B S hS} [IsAffine ((BigFppfOver.toScheme B S hS).obj V)]
+variable {V : BigFppfOver B S hS} [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj V)]
   [IsNoetherianRing Γ((BigFppfOver.toScheme B S hS).obj V, ⊤)]
   {I : Ideal Γ((BigFppfOver.toScheme B S hS).obj V, ⊤)}
   {X : AlgebraicSpaces B S hS} (g : X.obj ⟶ yoneda.obj V)
@@ -153,7 +155,7 @@ theorem exists_fibreRestriction_bound :
         m ∈ I ^ n • (⊤ : Submodule Γ((BigFppfOver.toScheme B S hS).obj V, ⊤)
           (globalFunctionsOver V (spaceHom V g))) := by
   have : Fact (HasEtaleLocalProperty B S hS X.obj
-      (fun T : Scheme.{u} => _root_.AlgebraicGeometry.IsLocallyNoetherian T)) :=
+      (fun T : AlgebraicGeometry.Scheme.{u} => _root_.AlgebraicGeometry.IsLocallyNoetherian T)) :=
     ⟨hasEtaleLocalProperty_isLocallyNoetherian_of_isProper_of_isAffine V (spaceHom V g) hf⟩
   obtain ⟨c, hc, -⟩ := exists_sectionsTower_bounds V (spaceHom V g) hf
     (AlgebraicGeometry.Space.structureSheafModule B S hS X) I
@@ -282,7 +284,7 @@ def pullbackLinear :
     map_add' := map_add _
     map_smul' := fun a b => map_mul (pullbackRingHom B V (spaceHom V g)) a b }
 
-omit [IsAffine ((BigFppfOver.toScheme B S hS).obj V)]
+omit [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj V)]
   [IsNoetherianRing Γ((BigFppfOver.toScheme B S hS).obj V, ⊤)]
   [_root_.AlgebraicGeometry.IsLocallyNoetherian ((BigFppfOver.toScheme B S hS).obj V)] in
 /-- `pullbackLinear g a` is the image of `a` under `A ⟶ Γ(X, 𝒪)`. -/
@@ -294,9 +296,9 @@ variable {Z : Set (Space.points B S hS (yoneda.obj V))}
   (hZI : ∀ x, x ∈ Z ↔ Space.pointsToScheme B S hS V x ∈
     ((BigFppfOver.toScheme B S hS).obj V).zeroLocus
       (I : Set Γ((BigFppfOver.toScheme B S hS).obj V, ⊤)))
-  (hqc : ∀ n, IsQuasiCompactSpace B S hS (fibreSpace V I (spaceHom V g) n).obj)
+  (hqc : ∀ n, Space.IsQuasiCompactSpace B S hS (fibreSpace V I (spaceHom V g) n).obj)
 
-omit [IsAffine ((BigFppfOver.toScheme B S hS).obj V)]
+omit [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj V)]
   [_root_.AlgebraicGeometry.IsLocallyNoetherian ((BigFppfOver.toScheme B S hS).obj V)] in
 /-- If `x - a ∈ I^k A^∧` for `x ∈ A^∧` and `a ∈ A`, then the level-`k` component of `x` is the
 class of `a`. -/
@@ -339,7 +341,7 @@ variable [_root_.AlgebraicGeometry.IsLocallyNoetherian ((BigFppfOver.toScheme B 
   (hZI : ∀ x, x ∈ Z ↔ Space.pointsToScheme B S hS V x ∈
     ((BigFppfOver.toScheme B S hS).obj V).zeroLocus
       (I : Set Γ((BigFppfOver.toScheme B S hS).obj V, ⊤)))
-  (hqc : ∀ n, IsQuasiCompactSpace B S hS (fibreSpace V I (spaceHom V g) n).obj)
+  (hqc : ∀ n, Space.IsQuasiCompactSpace B S hS (fibreSpace V I (spaceHom V g) n).obj)
   {N : ℕ}
   (hK : ∀ a, pullbackRingHom B V (spaceHom V g) a = 0 → ∀ x ∈ I ^ N, x * a = 0)
   (hQ : ∀ s : ↥(GlobalSectionRing (Stacks.SheafOfModules.Tensor.ringSheaf
@@ -487,7 +489,7 @@ theorem exists_algebraMap_eq_of_alpha_eq_zero
       ((congrArg (smallFunctionsEquiv g hf) ha).trans (map_zero _))
   · rw [AdicCompletion.algebraMap_apply, Algebra.algebraMap_self, RingHom.id_apply]
 
-omit [IsAffine ((BigFppfOver.toScheme B S hS).obj V)]
+omit [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj V)]
   [_root_.AlgebraicGeometry.IsLocallyNoetherian ((BigFppfOver.toScheme B S hS).obj V)] in
 /-- An element of `(I A^∧)^n` has vanishing level-`n` component. -/
 theorem val_eq_zero_of_mem_map_pow {x : AdicCompletion I Γ((BigFppfOver.toScheme B S hS).obj V, ⊤)}
@@ -499,7 +501,7 @@ theorem val_eq_zero_of_mem_map_pow {x : AdicCompletion I Γ((BigFppfOver.toSchem
     rwa [Ideal.smul_top_eq_map, Submodule.restrictScalars_mem, Ideal.map_pow]
   rwa [AdicCompletion.pow_smul_top_eq_ker_eval I.fg_of_isNoetherianRing, LinearMap.mem_ker] at h
 
-omit [IsAffine ((BigFppfOver.toScheme B S hS).obj V)]
+omit [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj V)]
   [_root_.AlgebraicGeometry.IsLocallyNoetherian ((BigFppfOver.toScheme B S hS).obj V)] in
 /-- An element of `A^∧` with vanishing level-`n` component lies in `(I A^∧)^n`. -/
 theorem mem_map_pow_of_val_eq_zero {x : AdicCompletion I Γ((BigFppfOver.toScheme B S hS).obj V, ⊤)}
@@ -569,3 +571,4 @@ end Torsion
 end AlgebraicGeometry.Artin.FormalRing
 
 end
+end Stacks

@@ -52,15 +52,17 @@ It follows the source.
 * [Stacks Project, Tag 05L1](https://stacks.math.columbia.edu/tag/05L1)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- Pullbacks of presheaves on the big fppf site over `S` (instance search times out without
 this shortcut). -/
@@ -75,7 +77,7 @@ local instance (priority := high) hasPullback_presheaf_FreeSectionsAlongFibreDia
 /-- A morphism of the site étale on schemes, followed by an étale morphism of presheaves, is
 étale. -/
 private theorem isEtale_yoneda_map_comp {Y : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
-    {V C : BigFppfOver B S hS} (ν : V ⟶ C) (hν : Etale ((BigFppfOver.toScheme B S hS).map ν))
+    {V C : BigFppfOver B S hS} (ν : V ⟶ C) (hν : AlgebraicGeometry.Etale ((BigFppfOver.toScheme B S hS).map ν))
     (q : yoneda.obj C ⟶ Y) (hq : IsEtale B S hS q) : IsEtale B S hS (yoneda.map ν ≫ q) :=
   isEtale_comp B S hS
     ((isEtale_iff_presheaf_of_yoneda B S hS _).2 ((presheaf_yoneda_map_etale_iff B S hS ν).2 hν))
@@ -87,7 +89,7 @@ morphism of schemes `Zs ⟶ A ×_C SS` is étale, then `Zs ⟶ X ×_Y SS` is ét
 private theorem isEtale_pullbackLift_yoneda_of_etale {X Y : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
     (f : X ⟶ Y) {A C SS Zs : BigFppfOver B S hS} (q : yoneda.obj C ⟶ Y) (a : yoneda.obj A ⟶ X)
     (ĝ : A ⟶ C) (hsq : yoneda.map ĝ ≫ q = a ≫ f)
-    (hLet : (MorphismProperty.inverseImage (@Etale.{u} : MorphismProperty Scheme.{u})
+    (hLet : (MorphismProperty.inverseImage (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf (pullback.lift (yoneda.map ĝ) a hsq))
     (hs : SS ⟶ C) {cg : yoneda.obj SS ⟶ Y} (hcg : yoneda.map hs ≫ q = cg)
     (cs : Zs ⟶ A) (κ : Zs ⟶ SS) (hℓ : cs ≫ ĝ = κ ≫ hs)
@@ -96,29 +98,29 @@ private theorem isEtale_pullbackLift_yoneda_of_etale {X Y : (BigFppfOver B S hS)
     (hh' : (BigFppfOver.toScheme B S hS).map hs = h')
     (hc : (BigFppfOver.toScheme B S hS).map cs ≫ (BigFppfOver.toScheme B S hS).map ĝ =
       (BigFppfOver.toScheme B S hS).map κ ≫ h')
-    (het : Etale (pullback.lift _ _ hc)) :
+    (het : AlgebraicGeometry.Etale (pullback.lift _ _ hc)) :
     IsEtale B S hS (pullback.lift (yoneda.map κ) (yoneda.map cs ≫ a) hcomm) := by
   subst hh'
   have _ := preservesLimitsOfShape_walkingCospan_toScheme B S hS
-  let m0 : yoneda.obj (pullback ĝ hs) ⟶ pullback cg f :=
+  let m0 : yoneda.obj (Limits.pullback ĝ hs) ⟶ Limits.pullback cg f :=
     pullback.lift (yoneda.map (pullback.snd ĝ hs)) (yoneda.map (pullback.fst ĝ hs) ≫ a)
       ((congrArg (yoneda.map (pullback.snd ĝ hs) ≫ ·) hcg.symm).trans
         (by rw [← Category.assoc, ← Functor.map_comp, ← pullback.condition,
           Functor.map_comp, Category.assoc, hsq, Category.assoc]))
-  let n0 : pullback cg f ⟶ pullback q f :=
+  let n0 : Limits.pullback cg f ⟶ Limits.pullback q f :=
     pullback.lift (pullback.fst cg f ≫ yoneda.map hs) (pullback.snd cg f)
       ((Category.assoc _ _ _).trans ((congrArg (pullback.fst cg f ≫ ·) hcg).trans
         pullback.condition))
   have SQ : IsPullback (yoneda.map (pullback.fst ĝ hs)) m0 (pullback.lift (yoneda.map ĝ) a hsq)
       n0 :=
-    isPullback_pullbackLift_baseChange q f (yoneda.map ĝ) a hsq
+    CategoryTheory.Limits.isPullback_pullbackLift_baseChange q f (yoneda.map ĝ) a hsq
       (yoneda.map hs) cg hcg (yoneda.map (pullback.fst ĝ hs)) (yoneda.map (pullback.snd ĝ hs))
       ((IsPullback.of_hasPullback ĝ hs).map yoneda)
   have sqS : IsPullback ((BigFppfOver.toScheme B S hS).map (pullback.fst ĝ hs))
       ((BigFppfOver.toScheme B S hS).map (pullback.snd ĝ hs))
       ((BigFppfOver.toScheme B S hS).map ĝ) ((BigFppfOver.toScheme B S hS).map hs) :=
     (IsPullback.of_hasPullback ĝ hs).map (BigFppfOver.toScheme B S hS)
-  have hℓet : Etale ((BigFppfOver.toScheme B S hS).map (pullback.lift cs κ hℓ)) := by
+  have hℓet : AlgebraicGeometry.Etale ((BigFppfOver.toScheme B S hS).map (pullback.lift cs κ hℓ)) := by
     have hfac : (BigFppfOver.toScheme B S hS).map (pullback.lift cs κ hℓ) ≫
         sqS.isoPullback.hom = pullback.lift _ _ hc := by
       apply pullback.hom_ext
@@ -126,7 +128,7 @@ private theorem isEtale_pullbackLift_yoneda_of_etale {X Y : (BigFppfOver B S hS)
           pullback.lift_fst, pullback.lift_fst]
       · rw [Category.assoc, IsPullback.isoPullback_hom_snd, ← Functor.map_comp,
           pullback.lift_snd, pullback.lift_snd]
-    rwa [← MorphismProperty.cancel_right_of_respectsIso @Etale _ sqS.isoPullback.hom, hfac]
+    rwa [← MorphismProperty.cancel_right_of_respectsIso @AlgebraicGeometry.Etale _ sqS.isoPullback.hom, hfac]
   have hlift : pullback.lift (yoneda.map κ) (yoneda.map cs ≫ a) hcomm =
       yoneda.map (pullback.lift cs κ hℓ) ≫ m0 := by
     apply pullback.hom_ext
@@ -142,14 +144,14 @@ private theorem isEtale_pullbackLift_yoneda_of_etale {X Y : (BigFppfOver B S hS)
 its identity chart of the pullback of `𝓕` along `Zs ⟶ U ⟶ X` is the pullback along `cs` of the
 restriction of `𝓕` to `U`. -/
 private noncomputable def restrictToChartIdModulePullbackIso {X : AlgebraicSpaces B S hS}
-    (F : Modules.{u, u} B S hS X.obj X.property) [F.IsQuasicoherentOnSite] (U : SmallEtale B S
+    (F : Modules.{u, u} B S hS X.obj X.property) [(SheafOfModules.IsQuasicoherentOnSite F)] (U : SmallEtale B S
         hS X.obj)
     {Zs : BigFppfOver B S hS} (cs : Zs ⟶ U.obj.left) :
     restrictToChart B S hS (isAlgebraicSpace_yoneda B S hS Zs)
         ((modulePullback B S hS (X := ⟨yoneda.obj Zs, isAlgebraicSpace_yoneda B S hS Zs⟩)
           (Y := X) (ObjectProperty.homMk (yoneda.map cs ≫ U.obj.hom))).obj F)
         (idEtaleChart B S hS Zs) ≅
-      (Scheme.Modules.pullback ((BigFppfOver.toScheme B S hS).map cs)).obj
+      (AlgebraicGeometry.Scheme.Modules.pullback ((BigFppfOver.toScheme B S hS).map cs)).obj
         (chartModule B S hS X.property F U) :=
   let aU : schemeSpace U.obj.left ⟶ X := ObjectProperty.homMk U.obj.hom
   let N := (modulePullback B S hS aU).obj F
@@ -171,13 +173,13 @@ private noncomputable def restrictToChartIdModulePullbackIso {X : AlgebraicSpace
     (nonempty_restrictToChartScheme_baseChange_of_isQuasicoherent cs N
       (isQuasicoherentOnSite_modulePullback_of_isQuasicoherentOnSite B S hS aU F
         inferInstance)).some ≪≫
-    (Scheme.Modules.pullback _).mapIso (e₁ ≪≫ e₂).symm
+    (AlgebraicGeometry.Scheme.Modules.pullback _).mapIso (e₁ ≪≫ e₂).symm
 
 /-- Let `ĝ : A ⟶ C` and `ν : V ⟶ C` be morphisms of the site and `v` a point of `V`. A pair of
 morphisms of schemes `c : Z ⟶ A` and `a : Z ⟶ Spec 𝒪_{V, v}` lying over `ĝ` and `ν` is compatible
 with the structure morphisms to `S`. -/
 private theorem comp_inclusion_map_hom_eq_of_comp_eq {A C V : BigFppfOver B S hS} (ĝ : A ⟶ C)
-    (ν : V ⟶ C) (v : (BigFppfOver.toScheme B S hS).obj V) {Z : Scheme.{u}}
+    (ν : V ⟶ C) (v : (BigFppfOver.toScheme B S hS).obj V) {Z : AlgebraicGeometry.Scheme.{u}}
     (c : Z ⟶ (BigFppfOver.toScheme B S hS).obj A)
     (a : Z ⟶ (BigFppfOver.toScheme B S hS).obj (BigFppfOver.specStalk B S hS V v))
     (h : c ≫ (BigFppfOver.toScheme B S hS).map ĝ =
@@ -241,9 +243,9 @@ private theorem pointsMap_yoneda_map_pointsEquivScheme_symm {V T : BigFppfOver B
 
 /-- If `Z ⟶ A ×_C T` is étale and `A ⟶ C` is locally of finite type, then `Z ⟶ T` is locally of
 finite type. -/
-private theorem locallyOfFiniteType_of_etale_pullbackLift {Z A C T : Scheme.{u}} (g : A ⟶ C)
-    [LocallyOfFiniteType g] (h : T ⟶ C) (c : Z ⟶ A) (α : Z ⟶ T) (hc : c ≫ g = α ≫ h)
-    (het : Etale (pullback.lift c α hc)) : LocallyOfFiniteType α := by
+private theorem locallyOfFiniteType_of_etale_pullbackLift {Z A C T : AlgebraicGeometry.Scheme.{u}} (g : A ⟶ C)
+    [AlgebraicGeometry.LocallyOfFiniteType g] (h : T ⟶ C) (c : Z ⟶ A) (α : Z ⟶ T) (hc : c ≫ g = α ≫ h)
+    (het : AlgebraicGeometry.Etale (pullback.lift c α hc)) : AlgebraicGeometry.LocallyOfFiniteType α := by
   rw [← pullback.lift_snd c α hc]
   exact MorphismProperty.comp_mem _ _ _ inferInstance inferInstance
 
@@ -269,7 +271,7 @@ restriction of `g^*𝓕` to the scheme `X'`, its identity chart. -/
 @[stacks 0CVW]
 theorem exists_etale_affine_free_sections_along_fibre {X Y : AlgebraicSpaces B S hS}
     (f : X ⟶ Y) (hf : IsFiniteType B S hS f.hom) (F : Modules.{u, u} B S hS X.obj X.property)
-    [F.IsQuasicoherentOnSite] (hFt : SheafOfModules.IsFiniteTypeOnSite F)
+    [(SheafOfModules.IsQuasicoherentOnSite F)] (hFt : SheafOfModules.IsFiniteTypeOnSite F)
     (y : points B S hS Y.obj)
     (hflat : ∀ x : points B S hS X.obj, pointsMap B S hS X.obj f.hom x = y →
       x ∈ flatLocus B S hS X.property f.hom F) :
@@ -285,7 +287,7 @@ theorem exists_etale_affine_free_sections_along_fibre {X Y : AlgebraicSpaces B S
         pointsMap B S hS (yoneda.obj X') g ''
           (pointsMap B S hS (yoneda.obj X') (yoneda.map k) ⁻¹'
             {BigFppfOver.specStalkClosedPoint B S hS Y' y'}) ∧
-      IsAffine ((BigFppfOver.toScheme B S hS).obj X') ∧
+      AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj X') ∧
       (let M := restrictToChart B S hS (isAlgebraicSpace_yoneda B S hS X')
           ((modulePullback B S hS (X := ⟨yoneda.obj X', isAlgebraicSpace_yoneda B S hS X'⟩)
             (Y := X) (ObjectProperty.homMk g)).obj F)
@@ -299,8 +301,8 @@ theorem exists_etale_affine_free_sections_along_fibre {X Y : AlgebraicSpaces B S
   obtain ⟨Y₁, q, U, ĝ, hsq, w, hY₁aff, -, hqet, hw, -, hLet, hlft, -, hfibEq, hfree⟩ :=
     exists_affineChart_hasFreeSectionsAlongFibre_chartFibre B S hS f hf F
       (isFiniteTypeOnCharts_of_isFiniteTypeOnSite B S hS X F inferInstance hFt) y hflat
-  have : IsAffine ((BigFppfOver.toScheme B S hS).obj Y₁) := hY₁aff
-  have : LocallyOfFiniteType ((BigFppfOver.toScheme B S hS).map ĝ) := hlft
+  have : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj Y₁) := hY₁aff
+  have : AlgebraicGeometry.LocallyOfFiniteType ((BigFppfOver.toScheme B S hS).map ĝ) := hlft
   have : (chartModule B S hS X.property F U).IsQuasicoherent :=
     isQuasicoherent_restrictToChart B S hS X F inferInstance U
   -- Stacks 05L1 over an affine elementary étale neighbourhood `σ : W ⟶ Y₁`
@@ -310,7 +312,7 @@ theorem exists_etale_affine_free_sections_along_fibre {X Y : AlgebraicSpaces B S
   have hWc : B.Contains W := contains_of_locallyOfFiniteType_of_quasiCompact B S hS (Y₀ := Y₁) σ
   let V : BigFppfOver B S hS := BigFppfOver.mk B S hS hWc (σ ≫ B.inclusion.map Y₁.hom)
   let ν : V ⟶ Y₁ := siteHomMk B S hS (T₁ := V) (T₂ := Y₁) σ rfl
-  have : Etale ((BigFppfOver.toScheme B S hS).map ν) := hσet
+  have : AlgebraicGeometry.Etale ((BigFppfOver.toScheme B S hS).map ν) := hσet
   let x₀ : (BigFppfOver.toScheme B S hS).obj V := wpt
   let SS := BigFppfOver.specStalk B S hS V x₀
   let hs : SS ⟶ Y₁ := BigFppfOver.specStalkTo B S hS V x₀ ≫ ν
@@ -318,10 +320,10 @@ theorem exists_etale_affine_free_sections_along_fibre {X Y : AlgebraicSpaces B S
     rw [Functor.map_comp, BigFppfOver.toScheme_map_specStalkTo]
     rfl
   -- `Z'` is an object `Zs` of the site over `Spec 𝒪_{V, v}`
-  have : LocallyOfFiniteType αZ := locallyOfFiniteType_of_etale_pullbackLift _ _ cZ αZ hcommZ hetZ
+  have : AlgebraicGeometry.LocallyOfFiniteType αZ := locallyOfFiniteType_of_etale_pullbackLift _ _ cZ αZ hcommZ hetZ
   let αZ' : Z' ⟶ (BigFppfOver.toScheme B S hS).obj SS := αZ
-  have : LocallyOfFiniteType αZ' := ‹LocallyOfFiniteType αZ›
-  have : QuasiCompact αZ' := (inferInstance : QuasiCompact αZ)
+  have : AlgebraicGeometry.LocallyOfFiniteType αZ' := ‹AlgebraicGeometry.LocallyOfFiniteType αZ›
+  have : AlgebraicGeometry.QuasiCompact αZ' := (inferInstance : AlgebraicGeometry.QuasiCompact αZ)
   have hZc : B.Contains Z' :=
     contains_of_locallyOfFiniteType_of_quasiCompact B S hS (Y₀ := SS) αZ'
   let Zs : BigFppfOver B S hS := BigFppfOver.mk B S hS hZc (αZ ≫ B.inclusion.map SS.hom)
@@ -360,3 +362,4 @@ theorem exists_etale_affine_free_sections_along_fibre {X Y : AlgebraicSpaces B S
 end AlgebraicGeometry.Space
 
 end
+end Stacks

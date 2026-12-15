@@ -71,6 +71,7 @@ clause of either.
 * [Stacks Project, Tag 0CBA](https://stacks.math.columbia.edu/tag/0CBA)
 -/
 
+namespace Stacks
 @[expose] public section
 
 namespace TopologicalRing
@@ -232,3 +233,4 @@ end PropertyIsLocal'
 end TopologicalRing
 
 end
+end Stacks

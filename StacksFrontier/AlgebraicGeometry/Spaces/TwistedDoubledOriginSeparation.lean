@@ -78,15 +78,17 @@ so not closed.
 * [Stacks Project, Tag 02WV](https://stacks.math.columbia.edu/tag/02WV)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Stacks.Groupoids
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Stacks.Groupoids
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     [HasSheafify (BigFppfOver.topology B S hS) (Type u)]
 
 /-- **The diagonal of a quotient sheaf inherits the properties of its relation.** Let
@@ -102,8 +104,8 @@ theorem presheaf_diag_quotientSheaf {R U : BigFppfOver B S hS} (s t : R ⟶ U)
     (hQ : IsAlgebraicSpace B S hS
       (quotientSheaf (BigFppfOver.topology B S hS)
         (Over.post B.inclusion) (relation B S hS s t)).obj)
-    (P : MorphismProperty Scheme.{u}) [P.IsStableUnderBaseChange]
-    [P.IsLocalAtTarget Scheme.fppfPrecoverage]
+    (P : MorphismProperty AlgebraicGeometry.Scheme.{u}) [P.IsStableUnderBaseChange]
+    [P.IsLocalAtTarget AlgebraicGeometry.Scheme.fppfPrecoverage]
     (hj : P ((relation B S hS s t).left)) :
     (MorphismProperty.presheaf (P.inverseImage (BigFppfOver.toScheme B S hS)))
       (diag (quotientSheaf (BigFppfOver.topology B S hS)
@@ -155,7 +157,7 @@ locality hypothesis: the relation `j : R ⟶ U ×_S U` *is* a represented base c
 diagonal of the quotient, along the chart of `X ×_S X` attached to the chart of `X`. -/
 theorem prop_relation_left_of_presheaf_diag {R U : BigFppfOver B S hS} (s t : R ⟶ U)
     [IsEtaleEquivalenceRelation (relation B S hS s t)]
-    (P : MorphismProperty Scheme.{u}) [P.RespectsIso]
+    (P : MorphismProperty AlgebraicGeometry.Scheme.{u}) [P.RespectsIso]
     (h : (MorphismProperty.presheaf (P.inverseImage (BigFppfOver.toScheme B S hS)))
       (diag (quotientSheaf (BigFppfOver.topology B S hS)
         (Over.post B.inclusion) (relation B S hS s t)).obj)) :
@@ -194,7 +196,7 @@ theorem prop_relation_left_of_presheaf_diag {R U : BigFppfOver B S hS} (s t : R 
       (diag (quotientSheaf (BigFppfOver.topology B S hS)
         (Over.post B.inclusion) (relation B S hS s t)).obj)
       (prod.lift (yoneda.map (prod.fst : U ⨯ U ⟶ U) ≫ q) (yoneda.map prod.snd ≫ q)) :=
-    isPullback_diag_of_isPullback q hker hmono
+    CategoryTheory.Limits.isPullback_diag_of_isPullback q hker hmono
       (by rw [← Functor.map_comp, hrsite, prod.lift_fst])
       (by rw [← Functor.map_comp, hrsite, prod.lift_snd])
   have hrsiteP : P (Fsite.map rsite) := h.property _ (yoneda.map t ≫ q) rsite hjSq
@@ -204,6 +206,7 @@ theorem prop_relation_left_of_presheaf_diag {R U : BigFppfOver B S hS} (s t : R 
 end AlgebraicGeometry.Space
 
 namespace AlgebraicGeometry.TwistedDoubledOrigin
+open scoped _root_.AlgebraicGeometry
 
 variable (k K : Type u) [Field k] [Field K] [Algebra k K] [FiniteDimensional k K]
   [IsGalois k K]
@@ -211,20 +214,20 @@ variable (k K : Type u) [Field k] [Field K] [Algebra k K] [FiniteDimensional k K
 /-- The relation `R = U ⨿ (U ∖ {0})` is locally of finite type over the base: it is so on
 each of the two summands. -/
 theorem locallyOfFiniteType_relationOverBase_hom :
-    LocallyOfFiniteType (relationOverBase k K).hom := by
-  have hfp : LocallyOfFinitePresentation (coverMap k K) := (coverMap_fppf k K).2.1
-  have : IsZariskiLocalAtSource (@LocallyOfFiniteType.{u} : MorphismProperty Scheme.{u}) :=
-    HasRingHomProperty.instIsZariskiLocalAtSource
-  change LocallyOfFiniteType
+    AlgebraicGeometry.LocallyOfFiniteType (relationOverBase k K).hom := by
+  have hfp : AlgebraicGeometry.LocallyOfFinitePresentation (coverMap k K) := (coverMap_fppf k K).2.1
+  have : AlgebraicGeometry.IsZariskiLocalAtSource (@AlgebraicGeometry.LocallyOfFiniteType.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}) :=
+    AlgebraicGeometry.HasRingHomProperty.instIsZariskiLocalAtSource
+  change AlgebraicGeometry.LocallyOfFiniteType
     (coprod.desc (coverMap k K) ((puncturedCover K).ι ≫ coverMap k K))
-  rw [IsZariskiLocalAtSource.iff_of_openCover (P := @LocallyOfFiniteType)
-    (coprodOpenCover.{u, u} (cover K) (puncturedCover K).toScheme)]
+  rw [AlgebraicGeometry.IsZariskiLocalAtSource.iff_of_openCover (P := @AlgebraicGeometry.LocallyOfFiniteType)
+    (AlgebraicGeometry.coprodOpenCover.{u, u} (cover K) (puncturedCover K).toScheme)]
   rintro (⟨⟩ | ⟨⟩)
-  · change LocallyOfFiniteType
+  · change AlgebraicGeometry.LocallyOfFiniteType
       (coprod.inl ≫ coprod.desc (coverMap k K) ((puncturedCover K).ι ≫ coverMap k K))
     rw [coprod.inl_desc]
     infer_instance
-  · change LocallyOfFiniteType
+  · change AlgebraicGeometry.LocallyOfFiniteType
       (coprod.inr ≫ coprod.desc (coverMap k K) ((puncturedCover K).ι ≫ coverMap k K))
     rw [coprod.inr_desc]
     infer_instance
@@ -234,9 +237,9 @@ base: it is of finite type over the base, being affine and locally of finite typ
 theorem contains_relationScheme (B : BigFppfSite.{u}) (hS : B.Contains (base k)) :
     B.Contains (relationScheme K) := by
   have _hft := locallyOfFiniteType_relationOverBase_hom k K
-  have _haff : IsAffineHom (relationOverBase k K).hom :=
-    have : IsAffine (relationOverBase k K).left := inferInstanceAs (IsAffine (relationScheme K))
-    isAffineHom_of_isAffine _
+  have _haff : AlgebraicGeometry.IsAffineHom (relationOverBase k K).hom :=
+    have : AlgebraicGeometry.IsAffine (relationOverBase k K).left := inferInstanceAs (AlgebraicGeometry.IsAffine (relationScheme K))
+    AlgebraicGeometry.isAffineHom_of_isAffine _
   exact Scheme.size_lt_of_locallyOfFiniteType_of_quasiCompact (relationOverBase k K).hom hS
 
 /-- The relation of the twisted doubled origin, as an object of the big fppf site of the
@@ -317,11 +320,11 @@ theorem isQuasiSeparatedOver_quadraticGaloisTwistedDoubledOrigin
         (Space.relation B (base k) hS (relationSecondSite k K σ B hS)
           (relationFirstSite k K B hS))).obj :=
     isAlgebraicSpace_quadraticGaloisTwistedDoubledOrigin k K hdegree σ hσ B hS
-  have hj : QuasiCompact ((twistedRelation k K σ).left) :=
+  have hj : AlgebraicGeometry.QuasiCompact ((twistedRelation k K σ).left) :=
     have := isAffineHom_twistedRelation_left k K hdegree σ hσ
     inferInstance
   exact Space.presheaf_diag_quotientSheaf B (base k) hS _ _ hQ
-    (@QuasiCompact.{u}) hj
+    (@AlgebraicGeometry.QuasiCompact.{u}) hj
 
 /-- The relation of the twisted doubled origin is not closed in the self-product of the chart
 over the base: under the splitting `U ×_S U ≅ U ⨿ U` it is `U ⨿ (U ∖ {0}) ⟶ U ⨿ U`, whose
@@ -339,7 +342,7 @@ theorem not_isClosedImmersion_twistedRelation_left
   exact not_isClosedImmersion_puncturedCover_ι K
     (MorphismProperty.IsStableUnderBaseChange.of_isPullback
       (P := @_root_.AlgebraicGeometry.IsClosedImmersion)
-      (isPullback_inr_inr_coprodMap (𝟙 (cover K)) (puncturedCover K).ι).flip hiso)
+      (AlgebraicGeometry.isPullback_inr_inr_coprodMap (𝟙 (cover K)) (puncturedCover K).ι).flip hiso)
 
 /-- **Stacks 03FN, part (5).** The Galois twist of the affine line with zero doubled is *not*
 separated over the base: its diagonal is not a closed immersion.
@@ -361,7 +364,7 @@ theorem not_isSeparatedOver_quadraticGaloisTwistedDoubledOrigin
         (relationFirstSite k K B hS)) :=
     twistedRelation_isEtaleEquivalenceRelation k K hdegree σ hσ
   have h' : (MorphismProperty.presheaf (MorphismProperty.inverseImage
-      (@_root_.AlgebraicGeometry.IsClosedImmersion.{u} : MorphismProperty Scheme.{u})
+      (@_root_.AlgebraicGeometry.IsClosedImmersion.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
         (BigFppfOver.toScheme B (base k) hS)))
       (diag (quotientSheaf (BigFppfOver.topology B (base k) hS) (Over.post B.inclusion)
         (Space.relation B (base k) hS (relationSecondSite k K σ B hS)
@@ -374,3 +377,4 @@ theorem not_isSeparatedOver_quadraticGaloisTwistedDoubledOrigin
 end AlgebraicGeometry.TwistedDoubledOrigin
 
 end
+end Stacks

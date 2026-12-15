@@ -74,7 +74,7 @@ def adjoinedGen : SymmetricAlgebra R (M × R) := SymmetricAlgebra.ι R (M × R) 
 /-- The adjoined generator is homogeneous of degree one. -/
 theorem adjoinedGen_mem_one :
     adjoinedGen R M ∈ SymPow.symmetricPower 1 R (M × R) :=
-  ι_mem_symmetricPower_one (0, 1)
+  Stacks.SymmetricAlgebra.ι_mem_symmetricPower_one (0, 1)
 
 /-- The degree-zero part of the localization of `Sym_R(M ⊕ R)` at the adjoined generator. -/
 abbrev prodChartRing : Type (max u v) :=
@@ -169,7 +169,7 @@ theorem dehomogenize_adjoinedGen : dehomogenize R M (adjoinedGen R M) = 1 := by
 
 /-- The generator map of the chart: `(m, r) ↦ ι (m, r) / T`. -/
 def genToChart : M × R →ₗ[R] prodChartRing R M where
-  toFun mr := mkChart R M 1 (ι R (M × R) mr) (ι_mem_symmetricPower_one mr)
+  toFun mr := mkChart R M 1 (ι R (M × R) mr) (Stacks.SymmetricAlgebra.ι_mem_symmetricPower_one mr)
   map_add' x y := by
     apply HomogeneousLocalization.val_injective
     rw [HomogeneousLocalization.val_add, val_mkChart, val_mkChart, val_mkChart, map_add,
@@ -189,20 +189,20 @@ def toChartFull : SymmetricAlgebra R (M × R) →ₐ[R] prodChartRing R M :=
 @[simp]
 theorem toChartFull_ι (mr : M × R) :
     toChartFull R M (ι R (M × R) mr) =
-      mkChart R M 1 (ι R (M × R) mr) (ι_mem_symmetricPower_one mr) :=
+      mkChart R M 1 (ι R (M × R) mr) (Stacks.SymmetricAlgebra.ι_mem_symmetricPower_one mr) :=
   lift_ι_apply (genToChart R M) mr
 
 /-- **The comparison map `Sym_R(M) ⟶ (Sym_R(M ⊕ R)_T)_0`**: the generator `m` goes to the
 fraction `ι (m, 0) / T`. -/
 def toChart : SymmetricAlgebra R M →ₐ[R] prodChartRing R M :=
-  (toChartFull R M).comp (inlAlgHom R M)
+  (toChartFull R M).comp (Stacks.SymmetricAlgebra.inlAlgHom R M)
 
 /-- The comparison map sends the generator `m` to the fraction `ι (m, 0) / T`. -/
 @[simp]
 theorem toChart_ι (m : M) :
     toChart R M (ι R M m) =
-      mkChart R M 1 (ι R (M × R) (m, 0)) (ι_mem_symmetricPower_one (m, 0)) := by
-  rw [toChart, AlgHom.comp_apply, inlAlgHom_ι, toChartFull_ι]
+      mkChart R M 1 (ι R (M × R) (m, 0)) (Stacks.SymmetricAlgebra.ι_mem_symmetricPower_one (m, 0)) := by
+  rw [toChart, AlgHom.comp_apply, Stacks.SymmetricAlgebra.inlAlgHom_ι, toChartFull_ι]
 
 /-- **The comparison map sends a homogeneous element of degree `n` to the fraction `a / T ^ n`**,
 read in the ordinary localization. -/
@@ -242,7 +242,7 @@ theorem toChart_dehomogenize (a : SymmetricAlgebra R (M × R)) :
       toChartFull_ι]
     apply HomogeneousLocalization.val_injective
     rw [HomogeneousLocalization.val_add, val_mkChart, val_mkChart,
-      val_algebraMap_prodChartRing, ι_prod_eq R M m r, map_add, add_mul, Algebra.smul_def,
+      val_algebraMap_prodChartRing, Stacks.SymmetricAlgebra.ι_prod_eq R M m r, map_add, add_mul, Algebra.smul_def,
       map_mul, mul_assoc, ← adjoinedGen, pow_one, algebraMap_adjoinedGen_mul_invGen, mul_one]
   exact AlgHom.congr_fun key a
 

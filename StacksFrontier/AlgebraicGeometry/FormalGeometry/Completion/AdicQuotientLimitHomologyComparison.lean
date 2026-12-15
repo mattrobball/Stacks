@@ -70,7 +70,7 @@ attribute [local instance]
 @[expose] public noncomputable section
 
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits Opposite TopologicalSpace
-open RingedSpaceModuleAdjunction Stacks.Cohomology.HypercohomologyEdge
+open _root_.Stacks.RingedSpaceModuleAdjunction Stacks.Cohomology.HypercohomologyEdge
 open Stacks.SheafOfModules (opensRingedSite)
 
 universe u
@@ -86,7 +86,7 @@ variable {X : Scheme.{u}} [IsLocallyNoetherian X] (𝓘 : X.IdealSheafData)
 
 /-- The cohomology sheaf `H^q(K)` of a pseudo-coherent object `K` on a locally Noetherian scheme,
 as a coherent module. -/
-def homologyCoherentModule (hK : RingedSpace.IsPseudoCoherent (X := X.toRingedSpace) K) (q : ℤ) :
+def homologyCoherentModule (hK : AlgebraicGeometry.RingedSpace.IsPseudoCoherent (X := X.toRingedSpace) K) (q : ℤ) :
     AlgebraicGeometry.SheafOfModules.CoherentModules X.ringCatSheaf where
   obj := (DerivedCategory.homologyFunctor X.Modules q).obj K
   property := by
@@ -98,7 +98,7 @@ def homologyCoherentModule (hK : RingedSpace.IsPseudoCoherent (X := X.toRingedSp
 /-- The underlying module of `homologyCoherentModule K hK q` is the cohomology sheaf `H^q(K)`. -/
 @[simp]
 theorem homologyCoherentModule_obj
-    (hK : RingedSpace.IsPseudoCoherent (X := X.toRingedSpace) K) (q : ℤ) :
+    (hK : AlgebraicGeometry.RingedSpace.IsPseudoCoherent (X := X.toRingedSpace) K) (q : ℤ) :
     (homologyCoherentModule K hK q).obj = (DerivedCategory.homologyFunctor X.Modules q).obj K :=
   rfl
 
@@ -111,7 +111,7 @@ theorem homologyCoherentModule_obj
 between the adic completion of the hypercohomology module and the sections over `U` of the
 inverse limit of the adic quotient tower of the cohomology sheaf. -/
 def adicCompletionHomologyLimitSectionsEquiv
-    (hK : RingedSpace.IsPseudoCoherent (X := X.toRingedSpace) K) (q : ℤ) :
+    (hK : AlgebraicGeometry.RingedSpace.IsPseudoCoherent (X := X.toRingedSpace) K) (q : ℤ) :
     AdicCompletion (𝓘.ideal U)
         ((DerivedCategory.homologyFunctor (ModuleCat.{u} Γ(X, U.val)) q).obj
           ((derivedSections (structureSheafRing X.toRingedSpace) U.val).obj K)) ≃ₗ[Γ(X, U.val)]
@@ -136,7 +136,7 @@ def adicCompletionHomologyLimitSectionsEquiv
 whose composite with the canonical map `M ⟶ Γ(U, lim H^q(K)/ℐⁿH^q(K))` is `a`, and it is
 bijective. -/
 theorem existsUnique_bijective_adicQuotientLimitSections_homology_derivedCompletion
-    (hK : RingedSpace.IsPseudoCoherent (X := X.toRingedSpace) K) (q : ℤ) :
+    (hK : AlgebraicGeometry.RingedSpace.IsPseudoCoherent (X := X.toRingedSpace) K) (q : ℤ) :
     let Hq := fun (L : DerivedCategory X.Modules) ↦
       (DerivedCategory.homologyFunctor (ModuleCat.{u} Γ(X, U.val)) q).obj
         ((derivedSections (structureSheafRing X.toRingedSpace) U.val).obj L)
@@ -179,7 +179,7 @@ theorem existsUnique_bijective_adicQuotientLimitSections_homology_derivedComplet
 ordinary inverse limit of the adic quotient tower of `H^q(K)`, placed in degree zero, is a derived
 inverse limit of that tower. -/
 theorem isDerivedLimit_single_limit_powerQuotients_homology
-    (hK : RingedSpace.IsPseudoCoherent (X := X.toRingedSpace) K) (q : ℤ) :
+    (hK : AlgebraicGeometry.RingedSpace.IsPseudoCoherent (X := X.toRingedSpace) K) (q : ℤ) :
     let S := (powerQuotientSystem 𝓘 (homologyCoherentModule K hK q).obj
       (isQuasicoherent_of_isCoherent _)).system
     ∃ h : HasProduct (fun n : ℕ =>
@@ -187,18 +187,18 @@ theorem isDerivedLimit_single_limit_powerQuotients_homology
       @CategoryTheory.Pretriangulated.IsDerivedLimit (DerivedCategory X.Modules) _ _ _ _ _ _
         (S ⋙ DerivedCategory.singleFunctor X.Modules 0) h
         ((DerivedCategory.singleFunctor X.Modules 0).obj (limit S)) :=
-  have : (homologyCoherentModule K hK q).obj.IsCoherent :=
+  have : (Root.SheafOfModules.IsCoherent (homologyCoherentModule K hK q).obj) :=
     (homologyCoherentModule K hK q).property
   isDerivedLimit_single_limit_powerQuotients 𝓘 (homologyCoherentModule K hK q).obj
 
 /-- Part (5) of [Stacks, Tag 0A0K] at the cohomology sheaf of a pseudo-coherent object: over an
 affine open the inverse limit `lim H^q(K)/ℐⁿH^q(K)` has no cohomology in positive degree. -/
 theorem isZero_cohomology_limit_powerQuotients_homology_of_isAffineOpen
-    (hK : RingedSpace.IsPseudoCoherent (X := X.toRingedSpace) K) (q : ℤ) (p : ℕ) (hp : 0 < p) :
+    (hK : AlgebraicGeometry.RingedSpace.IsPseudoCoherent (X := X.toRingedSpace) K) (q : ℤ) (p : ℕ) (hp : 0 < p) :
     IsZero (Hgroup X.ringCatSheaf U.val p
       (show X.Modules from
         limit (adicQuotientSystem 𝓘 (homologyCoherentModule K hK q).obj))) :=
-  have : (homologyCoherentModule K hK q).obj.IsCoherent :=
+  have : (Root.SheafOfModules.IsCoherent (homologyCoherentModule K hK q).obj) :=
     (homologyCoherentModule K hK q).property
   isZero_cohomology_limit_powerQuotients_of_isAffineOpen 𝓘
     (homologyCoherentModule K hK q).obj U p hp

@@ -62,13 +62,15 @@ and only for a set is that the subtype the locality statement speaks about.
 * [Stacks Project, Tag 053R](https://stacks.math.columbia.edu/tag/053R)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory TopologicalSpace
+open CategoryTheory _root_.TopologicalSpace
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-! ### The shape in terms of generic points -/
 
@@ -186,8 +188,8 @@ public theorem eq_sUnion_irreducibleComponents_of_isOpen_locally {Y : Type*}
 /-- The fibre of `f : X ⟶ S` over `s` is homeomorphic to the fibre of `f ≫ i` over `i s`, for
 `i : S ⟶ T` a preimmersion: the two fibres have the same underlying set, because `i` is
 injective on points. -/
-public noncomputable def fiberCompHomeo {X S T : Scheme.{u}} (f : X ⟶ S) (i : S ⟶ T)
-    [IsPreimmersion i] (s : S) : f.fiber s ≃ₜ (f ≫ i).fiber (i s) :=
+public noncomputable def fiberCompHomeo {X S T : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S) (i : S ⟶ T)
+    [AlgebraicGeometry.IsPreimmersion i] (s : S) : f.fiber s ≃ₜ (f ≫ i).fiber (i s) :=
   (f.fiberHomeo s).trans ((Homeomorph.setCongr (show
       f.base ⁻¹' {s} = (f ≫ i).base ⁻¹' {i s} from by
     ext x
@@ -196,16 +198,16 @@ public noncomputable def fiberCompHomeo {X S T : Scheme.{u}} (f : X ⟶ S) (i : 
 
 /-- The homeomorphism `AlgebraicGeometry.fiberCompHomeo` is compatible with the embeddings of
 the two fibres into `X`. -/
-public theorem fiberι_fiberCompHomeo {X S T : Scheme.{u}} (f : X ⟶ S) (i : S ⟶ T)
-    [IsPreimmersion i] (s : S) (x : f.fiber s) :
+public theorem fiberι_fiberCompHomeo {X S T : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S) (i : S ⟶ T)
+    [AlgebraicGeometry.IsPreimmersion i] (s : S) (x : f.fiber s) :
     (f ≫ i).fiberι (i s) (fiberCompHomeo f i s x) = f.fiberι s x :=
   (f ≫ i).fiberι_fiberHomeo_symm _ _
 
 /-- **The shape of the conclusion of Stacks 053R passes to a composition with a preimmersion.**
 If the part of the fibre of `f : X ⟶ S` over `s` lying in a closed subset of `X` is a union of
 irreducible components of that fibre, the same holds for the fibre of `f ≫ i` over `i s`. -/
-public theorem eq_sUnion_irreducibleComponents_fiber_comp {X S T : Scheme.{u}} (f : X ⟶ S)
-    (i : S ⟶ T) [IsPreimmersion i] (s : S) (W : Set X) (hW : IsClosed W)
+public theorem eq_sUnion_irreducibleComponents_fiber_comp {X S T : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S)
+    (i : S ⟶ T) [AlgebraicGeometry.IsPreimmersion i] (s : S) (W : Set X) (hW : IsClosed W)
     (hcomponents : f.fiberι s ⁻¹' W =
       ⋃₀ {C : Set (f.fiber s) | C ∈ irreducibleComponents (f.fiber s) ∧
         C ⊆ f.fiberι s ⁻¹' W}) :
@@ -228,10 +230,10 @@ public theorem eq_sUnion_irreducibleComponents_fiber_comp {X S T : Scheme.{u}} (
 point of the fibre over `s` lying in the support of `I` is in the image of an open immersion
 `Y ⟶ X` for which the corresponding statement holds, then the part of the fibre lying in the
 support of `I` is a union of irreducible components of the fibre. -/
-public theorem fiber_preimage_eq_sUnion_irreducibleComponents_of_openCharts {X S : Scheme.{u}}
+public theorem fiber_preimage_eq_sUnion_irreducibleComponents_of_openCharts {X S : AlgebraicGeometry.Scheme.{u}}
     (f : X ⟶ S) (I : X.IdealSheafData) (s : S)
     (hcharts : ∀ x : f.fiber s, f.fiberι s x ∈ (I.support : Set X) →
-      ∃ (Y : Scheme.{u}) (i : Y ⟶ X) (_ : IsOpenImmersion i),
+      ∃ (Y : AlgebraicGeometry.Scheme.{u}) (i : Y ⟶ X) (_ : AlgebraicGeometry.IsOpenImmersion i),
         f.fiberι s x ∈ Set.range i.base ∧
         (i ≫ f).fiberι s ⁻¹' (i.base ⁻¹' (I.support : Set X)) =
           ⋃₀ {C : Set ((i ≫ f).fiber s) | C ∈ irreducibleComponents ((i ≫ f).fiber s) ∧
@@ -242,18 +244,18 @@ public theorem fiber_preimage_eq_sUnion_irreducibleComponents_of_openCharts {X S
   refine eq_sUnion_irreducibleComponents_of_isOpen_locally _
     (I.support.isClosed.preimage (f.fiberι s).continuous) fun x hx => ?_
   obtain ⟨Y, i, hi, hmem, hcomponents⟩ := hcharts x hx
-  set e := (f.fiberMap i s).isEmbedding.toHomeomorph with he
-  have : QuasiSober (Set.range (f.fiberMap i s).base) :=
-    (f.fiberMap i s).isOpenEmbedding.isOpen_range.isOpenEmbedding_subtypeVal.quasiSober
-  refine ⟨Set.range (f.fiberMap i s).base, (f.fiberMap i s).isOpenEmbedding.isOpen_range,
-    (f.range_fiberMap i s).symm ▸ hmem, ?_⟩
+  set e := ((AlgebraicGeometry.Scheme.Hom.fiberMap f i s)).isEmbedding.toHomeomorph with he
+  have : QuasiSober (Set.range ((AlgebraicGeometry.Scheme.Hom.fiberMap f i s)).base) :=
+    ((AlgebraicGeometry.Scheme.Hom.fiberMap f i s)).isOpenEmbedding.isOpen_range.isOpenEmbedding_subtypeVal.quasiSober
+  refine ⟨Set.range ((AlgebraicGeometry.Scheme.Hom.fiberMap f i s)).base, ((AlgebraicGeometry.Scheme.Hom.fiberMap f i s)).isOpenEmbedding.isOpen_range,
+    ((AlgebraicGeometry.Scheme.Hom.range_fiberMap f i s)).symm ▸ hmem, ?_⟩
   have hclosed : (Subtype.val ⁻¹' (f.fiberι s ⁻¹' (I.support : Set X)) :
-        Set (Set.range (f.fiberMap i s).base)) =
+        Set (Set.range ((AlgebraicGeometry.Scheme.Hom.fiberMap f i s)).base)) =
       e.symm ⁻¹' ((i ≫ f).fiberι s ⁻¹' (i.base ⁻¹' (I.support : Set X))) := by
     ext z
     change f.fiberι s z.val ∈ I.support ↔ i ((i ≫ f).fiberι s (e.symm z)) ∈ I.support
-    rw [← f.fiberι_fiberMap i s]
-    have hequal : (f.fiberMap i s) (e.symm z) = z.val :=
+    rw [← (AlgebraicGeometry.Scheme.Hom.fiberι_fiberMap f i s)]
+    have hequal : ((AlgebraicGeometry.Scheme.Hom.fiberMap f i s)) (e.symm z) = z.val :=
       congrArg Subtype.val (e.apply_symm_apply z)
     rw [hequal]
   rw [hclosed]
@@ -264,3 +266,4 @@ public theorem fiber_preimage_eq_sUnion_irreducibleComponents_of_openCharts {X S
 end AlgebraicGeometry
 
 end
+end Stacks

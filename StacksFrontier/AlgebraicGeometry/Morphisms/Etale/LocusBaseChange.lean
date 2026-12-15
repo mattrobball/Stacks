@@ -60,15 +60,17 @@ itself.
   unramified.
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
-variable {X S S' X' : Scheme.{u}}
+variable {X S S' X' : AlgebraicGeometry.Scheme.{u}}
 
 /-- The locus where a morphism of schemes is étale is open; it is the open subscheme `W` of the
 source referred to by Tag 0476. -/
@@ -81,7 +83,7 @@ theorem isOpen_setOf_etaleAt (f : X ⟶ S) : IsOpen {x : X | EtaleAt f x} := by
 smooth locus together with unramifiedness at that point. -/
 @[ega "IV 17.6.1", ega "IV 17.6.2" "more general", sga "3 XI 1.4" "more general"]
 theorem etaleAt_iff_mem_smoothLocus_and_unramifiedAt (f : X ⟶ S)
-    [LocallyOfFinitePresentation f] (x : X) :
+    [AlgebraicGeometry.LocallyOfFinitePresentation f] (x : X) :
     EtaleAt f x ↔ (x ∈ f.smoothLocus ∧ UnramifiedAt f x) := by
   have hsm : InfinitesimalLifting.SmoothAt f x ↔ x ∈ f.smoothLocus :=
     Stacks.SmoothAtJacobian.condition1_iff_mem_smoothLocus f x
@@ -99,11 +101,11 @@ be a cartesian diagram of schemes with `f : X ⟶ S` locally of finite presentat
 is flat. Then a point `x'` of `X'` is a point of étaleness of `f'` if and only if its image
 `g' x'` in `X` is a point of étaleness of `f`. -/
 theorem etaleAt_iff_of_isPullback {f : X ⟶ S} {g : S' ⟶ S} {f' : X' ⟶ S'} {g' : X' ⟶ X}
-    [LocallyOfFinitePresentation f] (sq : IsPullback g' f' f g) (hflat : Flat f ∨ Flat g)
+    [AlgebraicGeometry.LocallyOfFinitePresentation f] (sq : IsPullback g' f' f g) (hflat : AlgebraicGeometry.Flat f ∨ AlgebraicGeometry.Flat g)
     (x' : X') :
     EtaleAt f (g'.base x') ↔ EtaleAt f' x' := by
-  have _ : LocallyOfFinitePresentation f' :=
-    MorphismProperty.IsStableUnderBaseChange.of_isPullback sq ‹LocallyOfFinitePresentation f›
+  have _ : AlgebraicGeometry.LocallyOfFinitePresentation f' :=
+    MorphismProperty.IsStableUnderBaseChange.of_isPullback sq ‹AlgebraicGeometry.LocallyOfFinitePresentation f›
   have hsm : x' ∈ f'.smoothLocus ↔ g'.base x' ∈ f.smoothLocus := by
     rw [Scheme.Hom.smoothLocus_eq_preimage_of_isPullback sq hflat]
     exact Iff.rfl
@@ -123,8 +125,8 @@ subscheme of points where `f : X ⟶ S`, respectively the base-changed morphism 
 either `f` is flat — the source's case (1) — or `g : S' ⟶ S` is flat — the source's case (2). -/
 @[stacks 0476, ega "IV 17.7.4" "(vi)", ega "IV 17.7.1" "(ii) étale"]
 theorem setOf_etaleAt_eq_preimage_of_isPullback {f : X ⟶ S} {g : S' ⟶ S} {f' : X' ⟶ S'}
-    {g' : X' ⟶ X} [LocallyOfFinitePresentation f] (sq : IsPullback g' f' f g)
-    (hflat : Flat f ∨ Flat g) :
+    {g' : X' ⟶ X} [AlgebraicGeometry.LocallyOfFinitePresentation f] (sq : IsPullback g' f' f g)
+    (hflat : AlgebraicGeometry.Flat f ∨ AlgebraicGeometry.Flat g) :
     {x' : X' | EtaleAt f' x'} = g'.base ⁻¹' {x : X | EtaleAt f x} := by
   ext x'
   exact (etaleAt_iff_of_isPullback sq hflat x').symm
@@ -132,3 +134,4 @@ theorem setOf_etaleAt_eq_preimage_of_isPullback {f : X ⟶ S} {g : S' ⟶ S} {f'
 end AlgebraicGeometry
 
 end
+end Stacks

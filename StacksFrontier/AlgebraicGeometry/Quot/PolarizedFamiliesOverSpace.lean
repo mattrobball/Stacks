@@ -64,15 +64,17 @@ object it came from.
 * [Stacks Project, Tag 0D1N](https://stacks.math.columbia.edu/tag/0D1N)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Limits.CategoricalPullback
+open _root_.CategoryTheory CategoryTheory.Limits CategoryTheory.Limits.CategoricalPullback
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     (A : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u)
 
 /-- **Stacks 0D1N.** A *polarized family over the space* `A`: a polarized family together with a
@@ -301,3 +303,4 @@ end PolarizedFamilyOver
 end AlgebraicGeometry
 
 end
+end Stacks

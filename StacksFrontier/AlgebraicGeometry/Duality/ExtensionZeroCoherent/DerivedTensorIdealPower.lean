@@ -31,9 +31,10 @@ model of `AlgebraicGeometry.BoundedCoherentDerived` and of Deligne systems.
 * [Stacks Project, Tag 06YU](https://stacks.math.columbia.edu/tag/06YU)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 open Stacks.AlgebraicGeometry.IdealPower
 
 attribute [local instance 10000] HasDerivedCategory.standard
@@ -41,8 +42,9 @@ attribute [local instance 10000] HasDerivedCategory.standard
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
-variable {X : Scheme.{u}}
+variable {X : AlgebraicGeometry.Scheme.{u}}
 
 /-- The ideal power `𝓘^n` of a quasi-coherent sheaf of ideals, as an `𝒪_X`-module: the subsheaf
 `𝓘^n · 𝒪_X` of the structure sheaf, that is
@@ -69,3 +71,4 @@ public def derivedTensorIdealPowerSystem (I : X.IdealSheafData) (K : DerivedCate
 end AlgebraicGeometry
 
 end
+end Stacks

@@ -124,13 +124,15 @@ in the universe of `A`.
 * [Stacks Project, Tag 00EO](https://stacks.math.columbia.edu/tag/00EO)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace CommAlgCat
+open scoped _root_.CommAlgCat
 
 attribute [local instance] HasDerivedCategory.standard
 
@@ -387,3 +389,4 @@ end KoszulRegularIdeal
 end CommAlgCat
 
 end
+end Stacks

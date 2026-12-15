@@ -82,31 +82,33 @@ for the same reason.
 * [Stacks Project, Tag 042U](https://stacks.math.columbia.edu/tag/042U)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u v
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 /-- Pullbacks of presheaves on the big fppf site over `S` (instance search times out without
 this shortcut). -/
-private instance hasPullbacks_presheaf_immersionFppf (B : BigFppfSite.{u}) (S : Scheme.{u})
+private instance hasPullbacks_presheaf_immersionFppf (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u})
     (hS : B.Contains S) : HasPullbacks ((BigFppfOver B S hS)ᵒᵖ ⥤ Type u) := inferInstance
 
 private instance (priority := high) hasPullback_presheaf_immersionFppf (B : BigFppfSite.{u})
-    (S : Scheme.{u}) (hS : B.Contains S) {X Y Z : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
+    (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S) {X Y Z : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
     (f : X ⟶ Z) (g : Y ⟶ Z) :
     HasLimit (cospan f g) :=
   HasLimitsOfShape.has_limit _
 
 /-- Pullbacks in the big fppf site over `S` (instance search times out without this shortcut). -/
-private instance hasPullbacks_site_immersionFppf (B : BigFppfSite.{u}) (S : Scheme.{u})
+private instance hasPullbacks_site_immersionFppf (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u})
     (hS : B.Contains S) : HasPullbacks (BigFppfOver B S hS) := inferInstance
 
 private instance (priority := high) hasPullback_site_immersionFppf (B : BigFppfSite.{u})
-    (S : Scheme.{u}) (hS : B.Contains S) {X Y Z : BigFppfOver B S hS}
+    (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S) {X Y Z : BigFppfOver B S hS}
     (f : X ⟶ Z) (g : Y ⟶ Z) :
     HasLimit (cospan f g) :=
   HasLimitsOfShape.has_limit _
@@ -116,7 +118,7 @@ a morphism is an immersion exactly when its base change to every member of some 
 its target is an immersion. -/
 @[stacks 042U]
 theorem isImmersion_isLocalAtTarget_fppf
-    (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S) :
+    (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S) :
     (immersionProperty B S hS).IsLocalAtTarget
       (Topology.precoverage.{u, v} .fppf B S hS) where
   pullbackSnd _ _ hf := isImmersion_of_isPullback B S hS (IsPullback.of_hasPullback _ _) hf
@@ -124,7 +126,7 @@ theorem isImmersion_isLocalAtTarget_fppf
     intro T A f R hR hbc
     obtain ⟨I, Yi, gi, rfl, hcov⟩ := id hR
     set Q := (MorphismProperty.inverseImage
-      (@AlgebraicGeometry.IsImmersion.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.IsImmersion.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf
     have hQiso : Q.RespectsIso := MorphismProperty.relative_respectsIso _
     have hQbc : Q.IsStableUnderBaseChange := MorphismProperty.relative_isStableUnderBaseChange _
@@ -161,8 +163,8 @@ theorem isImmersion_isLocalAtTarget_fppf
         = (hT i ≫ pullback.snd k (gi i).hom) ≫ (gi i).hom := fun i => by
       rw [hn i, Category.assoc, pullback.condition, Category.assoc]
     refine MorphismProperty.IsLocalAtTarget.of_forall_pullbackSnd
-      (P := (@AlgebraicGeometry.IsImmersion.{u} : MorphismProperty Scheme.{u}))
-      (K := Scheme.fppfPrecoverage) hmem ?_
+      (P := (@AlgebraicGeometry.IsImmersion.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}))
+      (K := AlgebraicGeometry.Scheme.fppfPrecoverage) hmem ?_
     rintro W q _ ⟨i⟩
     have hsqSite : IsPullback (pullback.fst snd₀ (n i)) (pullback.snd snd₀ (n i)) snd₀ (n i) :=
       IsPullback.of_hasPullback _ _
@@ -174,7 +176,7 @@ theorem isImmersion_isLocalAtTarget_fppf
         (hQbc.of_isPullback
           (hsqPre.of_right' (IsPullback.of_hasPullback f.hom (gi i).hom)) (himm i))
     have _ : MorphismProperty.RespectsIso
-        (@AlgebraicGeometry.IsImmersion.{u} : MorphismProperty Scheme.{u}) :=
+        (@AlgebraicGeometry.IsImmersion.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}) :=
       MorphismProperty.IsStableUnderBaseChange.respectsIso
     have hsqSch := hsqSite.map (BigFppfOver.toScheme B S hS)
     have hsqCh := IsPullback.of_hasPullback ((BigFppfOver.toScheme B S hS).map snd₀)
@@ -186,7 +188,7 @@ theorem isImmersion_isLocalAtTarget_fppf
       hsqSch.isoIsPullback_hom_snd _ _ hsqCh
     rw [← he] at hImm
     exact (MorphismProperty.cancel_left_of_respectsIso
-      (@AlgebraicGeometry.IsImmersion.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.IsImmersion.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (hsqSch.isoIsPullback _ _ hsqCh).hom
       (pullback.snd ((BigFppfOver.toScheme B S hS).map snd₀)
         ((BigFppfOver.toScheme B S hS).map (n i)))).mp hImm
@@ -194,3 +196,4 @@ theorem isImmersion_isLocalAtTarget_fppf
 end AlgebraicGeometry.Space
 
 end
+end Stacks

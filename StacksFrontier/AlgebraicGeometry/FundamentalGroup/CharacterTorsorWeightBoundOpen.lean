@@ -35,7 +35,8 @@ statement has no further hypotheses.
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite AlgebraicGeometry
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.Opposite _root_.AlgebraicGeometry
   Stacks.Cohomology.Torsors Stacks.EtaleCohomology Stacks.Kummer
 
 universe u
@@ -120,7 +121,7 @@ theorem exists_forall_encard_invariant_zmod_le :
   have : NeZero (ℓ : K₀) := ⟨hℓ0⟩
   have : IsProper (Over.mk r).hom := iP
   have : Smooth (Over.mk r).hom := iS
-  have : GeometricallyIrreducible (Over.mk r).hom := iG
+  have : AlgebraicGeometry.GeometricallyIrreducible (Over.mk r).hom := iG
   have : IsCurve K₀ (Over.mk r).hom := iC
   obtain ⟨d, hd⟩ : ∃ d : ℕ, Fintype.card K₀ = p ^ d := by
     obtain ⟨d, hp, hd⟩ := FiniteField.card K₀ p
@@ -136,10 +137,10 @@ theorem exists_forall_encard_invariant_zmod_le :
   set r' := j ≫ r
   have hr' : r' ≫ Spec.map (CommRingCat.ofHom (algebraMap k K₀)) = Y.hom ≫ f := hr
   have : IsGrothendieckAbelian.{u + 1}
-      (Sheaf (pullback r' (spectrumMap K₀ K)).smallEtaleTopology AddCommGrpCat.{u + 1}) :=
+      (Sheaf (Limits.pullback r' (spectrumMap K₀ K)).smallEtaleTopology AddCommGrpCat.{u + 1}) :=
     isGrothendieckAbelian_sheaf_smallEtale_objectUniverse _
   let : HasExt.{u + 1}
-      (Sheaf (pullback r' (spectrumMap K₀ K)).smallEtaleTopology AddCommGrpCat.{u + 1}) :=
+      (Sheaf (Limits.pullback r' (spectrumMap K₀ K)).smallEtaleTopology AddCommGrpCat.{u + 1}) :=
     CategoryTheory.IsGrothendieckAbelian.hasExt _
   obtain ⟨C, hC⟩ := exists_forall_encard_eigen_h1RootsOfUnity_le r j hℓ hℓK₀ m hm hfixm
   choose ζ hζ using fun e : ℕ => HasEnoughRootsOfUnity.exists_isPrimitiveRoot K (ℓ ^ e)
@@ -150,7 +151,7 @@ theorem exists_forall_encard_invariant_zmod_le :
         χ b = χ a}
   -- their extensions to `V`, and the classes of the torsors of the extensions
   have hcls : ∀ (e : ℕ) (χ : ↥(H ⊓ U) → ZMod (ℓ ^ e)),
-      ∃ c : Sheaf.H.{u + 1} (rootsOfUnitySheaf.{u, 0} (pullback r' (spectrumMap K₀ K)) (ℓ ^ e)) 1,
+      ∃ c : Sheaf.H.{u + 1} (rootsOfUnitySheaf.{u, 0} (Limits.pullback r' (spectrumMap K₀ K)) (ℓ ^ e)) 1,
         χ ∈ S e → ∃ (χ' : ↥(H ⊓ U ⊔ (Subgroup.zpowers (φ ^ U.index)).topologicalClosure) →
             ZMod (ℓ ^ e)) (hadd : ∀ a b, χ' (a * b) = χ' a + χ' b)
           (D : CharacterTorsorData x χ' hadd Y eY),
@@ -207,3 +208,4 @@ theorem exists_forall_encard_invariant_zmod_le :
   exact heig e χ hχ
 
 end AlgebraicGeometry
+end Stacks

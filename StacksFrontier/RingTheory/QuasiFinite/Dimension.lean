@@ -239,7 +239,7 @@ quasi-finite ring map, height, Krull dimension, local ring
 `Algebra.QuasiFiniteAt R 𝔮`, which the source's finite type hypothesis identifies with the
 source's notion by `Algebra.quasiFiniteAt_iff_isOpen_singleton_fiber`, and which the conclusion
 needs without it. See the module docstring."]
-public theorem Ideal.height_le_height_of_liesOver_of_quasiFiniteAt {R S : Type*} [CommRing R]
+public theorem _root_.Stacks.Ideal.height_le_height_of_liesOver_of_quasiFiniteAt {R S : Type*} [CommRing R]
     [CommRing S] [Algebra R S] (𝔭 : Ideal R) (𝔮 : Ideal S) [𝔭.IsPrime] [𝔮.IsPrime]
     [𝔮.LiesOver 𝔭] [Algebra.QuasiFiniteAt R 𝔮] : 𝔮.height ≤ 𝔭.height :=
   Stacks.QuasiFinite.HeightBound.solution 𝔭 𝔮

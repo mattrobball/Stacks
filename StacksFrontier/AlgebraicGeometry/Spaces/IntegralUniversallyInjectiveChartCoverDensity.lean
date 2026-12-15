@@ -68,19 +68,21 @@ spaces-étale topology.
 * [Stacks Project, Tag 0AEH](https://stacks.math.columbia.edu/tag/0AEH)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 /-! ### Morphisms of the site from morphisms of schemes -/
 
 /-- The morphism of schemes underlying a morphism of the big fppf site of `S` commutes with the
 structure morphisms to `S`. -/
-private theorem toScheme_map_comp_structure (B : BigFppfSite.{u}) (S : Scheme.{u})
+private theorem toScheme_map_comp_structure (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u})
     (hS : B.Contains S) {T T' : BigFppfOver B S hS} (ψ : T ⟶ T') :
     (BigFppfOver.toScheme B S hS).map ψ ≫ B.inclusion.map T'.hom = B.inclusion.map T.hom :=
   (B.inclusion.map_comp ψ.left T'.hom).symm.trans
@@ -92,7 +94,7 @@ private theorem toScheme_map_comp_structure (B : BigFppfSite.{u}) (S : Scheme.{u
 `f : Y ⟶ X` admits a family of morphisms from base changes along `f` of étale charts of `X`
 which is jointly surjective on the points of the underlying schemes. -/
 private theorem exists_baseChange_chart_cover_of_integral (B : BigFppfSite.{u})
-    (S : Scheme.{u}) (hS : B.Contains S) {Y X : AlgebraicSpaces B S hS} (f : Y ⟶ X)
+    (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S) {Y X : AlgebraicSpaces B S hS} (f : Y ⟶ X)
     (hrep : yoneda.relativelyRepresentable f.hom) (hint : IsIntegralHom B S hS f.hom)
     (hui : UniversallyInjective B S hS f.hom) (V : SmallEtale B S hS Y.obj) :
     ∃ (κ : Type (u + 1)) (C : κ → SmallEtale B S hS X.obj)
@@ -113,24 +115,24 @@ private theorem exists_baseChange_chart_cover_of_integral (B : BigFppfSite.{u})
   -- The fibre product of `V` with the base-changed atlas.
   let pV : V.property.rep.pullback g ⟶ V.obj.left := V.property.rep.fst' g
   let qV : V.property.rep.pullback g ⟶ hrep.pullback Wc.obj.hom := V.property.rep.snd g
-  have hqVet : Etale ((BigFppfOver.toScheme B S hS).map qV) := V.property.property_snd g
+  have hqVet : AlgebraicGeometry.Etale ((BigFppfOver.toScheme B S hS).map qV) := V.property.property_snd g
   have hVpb : IsPullback (yoneda.map pV) (yoneda.map qV) V.obj.hom g :=
     V.property.rep.isPullback' g
   have hpVsurj : Function.Surjective ((BigFppfOver.toScheme B S hS).map pV) := by
     have hgsurj : (MorphismProperty.inverseImage
-        (@Surjective.{u} : MorphismProperty Scheme.{u})
+        (@AlgebraicGeometry.Surjective.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
         (BigFppfOver.toScheme B S hS)).presheaf g :=
       (MorphismProperty.relative_isStableUnderBaseChange _).of_isPullback
         (hrep.isPullback Wc.obj.hom).flip hatlSurj
     have hraw : (MorphismProperty.inverseImage
-        (@Surjective.{u} : MorphismProperty Scheme.{u})
+        (@AlgebraicGeometry.Surjective.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
         (BigFppfOver.toScheme B S hS)).presheaf (yoneda.map pV) :=
       (MorphismProperty.relative_isStableUnderBaseChange _).of_isPullback hVpb.flip hgsurj
     have hiv : (MorphismProperty.inverseImage
-        (@Surjective.{u} : MorphismProperty Scheme.{u})
+        (@AlgebraicGeometry.Surjective.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
         (BigFppfOver.toScheme B S hS)) pV := MorphismProperty.of_relative_map hraw
-    have : Surjective ((BigFppfOver.toScheme B S hS).map pV) := hiv
-    exact Scheme.Hom.surjective _
+    have : AlgebraicGeometry.Surjective ((BigFppfOver.toScheme B S hS).map pV) := hiv
+    exact AlgebraicGeometry.Scheme.Hom.surjective _
   -- Property (C), Étale Cohomology 04DW, for the base change of `f` over the atlas.
   let jWs := (BigFppfOver.toScheme B S hS).map jW
   have : _root_.AlgebraicGeometry.IsIntegralHom jWs :=
@@ -138,7 +140,7 @@ private theorem exists_baseChange_chart_cover_of_integral (B : BigFppfSite.{u})
   obtain ⟨Vc, vc, hvcet, dom, hdomsurj, hdomfac⟩ :=
     Stacks.EtaleCohomology.hasPropertyC_of_isIntegralHom_of_isClosedEmbedding jWs hjWemb
       ((BigFppfOver.toScheme B S hS).map qV) hqVet
-  have : Etale vc := hvcet
+  have : AlgebraicGeometry.Etale vc := hvcet
   let dom' : pullback vc jWs ⟶
       (BigFppfOver.toScheme B S hS).obj (V.property.rep.pullback g) :=
     (pullbackSymmetry vc jWs).hom ≫ dom
@@ -146,7 +148,7 @@ private theorem exists_baseChange_chart_cover_of_integral (B : BigFppfSite.{u})
     by simp only [dom', Category.assoc, hdomfac, pullbackSymmetry_hom_comp_fst]
   have hdom'surj : Function.Surjective dom' := by
     have := hdomsurj
-    exact (inferInstance : Surjective dom').surj
+    exact (inferInstance : AlgebraicGeometry.Surjective dom').surj
   -- Affine opens of the dominating étale scheme, and the induced cover of the base change.
   let AO : Vc.OpenCover := Vc.affineOpenCover.openCover
   let CovA : (pullback vc jWs).OpenCover := AO.pullback₁ (pullback.fst vc jWs)
@@ -165,7 +167,7 @@ private theorem exists_baseChange_chart_cover_of_integral (B : BigFppfSite.{u})
   let Amap : ∀ a : Vc.affineOpenCover.I₀, Aov a ⟶ W := fun a => Over.homMk (Av a) rfl
   have hAmap : ∀ a, (BigFppfOver.toScheme B S hS).map (Amap a) = AO.f a ≫ vc := fun a =>
     B.inclusion.map_preimage _
-  have hAet : ∀ a, Etale ((BigFppfOver.toScheme B S hS).map (Amap a)) := by
+  have hAet : ∀ a, AlgebraicGeometry.Etale ((BigFppfOver.toScheme B S hS).map (Amap a)) := by
     intro a
     rw [hAmap a]
     infer_instance
@@ -251,7 +253,7 @@ private theorem exists_baseChange_chart_cover_of_integral (B : BigFppfSite.{u})
   rw [hmapφ a]
   change (BigFppfOver.toScheme B S hS).map pV
     (dom' (CovA.f a ((cmp a).hom ((cmp a).inv y)))) = x
-  rw [Scheme.inv_hom_apply, hy, hp, hz]
+  rw [AlgebraicGeometry.Scheme.inv_hom_apply, hy, hp, hz]
 
 /-! ### Cover density -/
 
@@ -265,7 +267,7 @@ This is the cover-density input to Stacks 0AEH; the geometry is Étale Cohomolog
 (C) for the base change of `f` over an étale scheme atlas of `X`, which applies because that
 base change is integral and a homeomorphism onto a closed subset. -/
 theorem smallBaseChange_isCoverDense_of_isIntegralHom_of_universallyInjective
-    (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+    (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {Y X : AlgebraicSpaces B S hS} (f : Y ⟶ X)
     (hrep : yoneda.relativelyRepresentable f.hom) (hint : IsIntegralHom B S hS f.hom)
     (hui : UniversallyInjective B S hS f.hom) :
@@ -310,3 +312,4 @@ theorem smallBaseChange_isCoverDense_of_isIntegralHom_of_universallyInjective
 end AlgebraicGeometry.Space
 
 end
+end Stacks

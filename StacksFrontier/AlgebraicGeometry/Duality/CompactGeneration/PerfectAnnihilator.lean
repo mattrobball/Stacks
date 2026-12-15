@@ -32,8 +32,8 @@ below, there is a perfect `I ⟶ 𝒪_X`, invertible on `U`, with `I ⊗ᴸ P �
 -- global instances (see `StacksFrontier.Homology.DerivedCategory.LocallySmall`):
 -- `D(R)` for sheaves of modules on a small site.
 -- `D(𝒪_X)` for a scheme.
-attribute [local instance] SheafOfModules.hasDerivedCategory
-attribute [local instance] AlgebraicGeometry.Scheme.Modules.hasDerivedCategory
+attribute [local instance] Stacks.SheafOfModules.hasDerivedCategory
+attribute [local instance] Stacks.AlgebraicGeometry.Scheme.Modules.hasDerivedCategory
 
 @[expose] public noncomputable section
 
@@ -48,7 +48,7 @@ open OpenImmersion
 
 /-- Morphisms out of `Ψ I` into `E` correspond to morphisms out of `I` into `K` when, after a
 fully faithful `ι`, `Ψ` becomes a left adjoint `L` whose right adjoint carries `E` to `ι K`. -/
-def _root_.CategoryTheory.Adjunction.homEquivOfFullyFaithful {C Cq : Type*} [Category C]
+def _root_.Stacks.CategoryTheory.Adjunction.homEquivOfFullyFaithful {C Cq : Type*} [Category C]
     [Category Cq] {ι : Cq ⥤ C} (hι : ι.FullyFaithful) {Ψ : Cq ⥤ Cq}
     {L : C ⥤ C} {R : C ⥤ C} (adj : L ⊣ R) (ψ : Ψ ⋙ ι ≅ ι ⋙ L) {E K : Cq}
     (eK : ι.obj K ≅ R.obj (ι.obj E)) (I : Cq) : (Ψ.obj I ⟶ E) ≃ (I ⟶ K) :=
@@ -57,14 +57,14 @@ def _root_.CategoryTheory.Adjunction.homEquivOfFullyFaithful {C Cq : Type*} [Cat
 
 /-- The bijection `Adjunction.homEquivOfFullyFaithful` is natural in `I`: for `h : I ⟶ I'`,
 the image of `Ψ.map h ≫ y` is `h` composed with the image of `y`. -/
-theorem _root_.CategoryTheory.Adjunction.homEquivOfFullyFaithful_naturality {C Cq : Type*}
+theorem _root_.Stacks.CategoryTheory.Adjunction.homEquivOfFullyFaithful_naturality {C Cq : Type*}
     [Category C] [Category Cq] {ι : Cq ⥤ C} (hι : ι.FullyFaithful) {Ψ : Cq ⥤ Cq}
     {L : C ⥤ C} {R : C ⥤ C} (adj : L ⊣ R) (ψ : Ψ ⋙ ι ≅ ι ⋙ L) {E K : Cq}
     (eK : ι.obj K ≅ R.obj (ι.obj E)) {I I' : Cq} (h : I ⟶ I') (y : Ψ.obj I' ⟶ E) :
-    adj.homEquivOfFullyFaithful hι ψ eK I (Ψ.map h ≫ y) =
-      h ≫ adj.homEquivOfFullyFaithful hι ψ eK I' y := by
+    (CategoryTheory.Adjunction.homEquivOfFullyFaithful (adj := adj) hι ψ eK I (Ψ.map h ≫ y)) =
+      h ≫ (CategoryTheory.Adjunction.homEquivOfFullyFaithful (adj := adj) hι ψ eK I' y) := by
   apply hι.map_injective
-  simp only [Adjunction.homEquivOfFullyFaithful, Equiv.trans_apply,
+  simp only [CategoryTheory.Adjunction.homEquivOfFullyFaithful, Equiv.trans_apply,
     Functor.FullyFaithful.homEquiv_apply, Functor.FullyFaithful.homEquiv_symm_apply,
     Functor.FullyFaithful.map_preimage, Iso.homCongr_apply, Iso.refl_inv, Iso.refl_hom,
     Category.id_comp, Category.comp_id, Functor.map_comp, Iso.symm_hom]
@@ -76,15 +76,15 @@ theorem _root_.CategoryTheory.Adjunction.homEquivOfFullyFaithful_naturality {C C
 
 /-- For a fully faithful additive `ι` between preadditive categories, the inverse of
 `Adjunction.homEquivOfFullyFaithful` sends the zero morphism `I ⟶ K` to the zero morphism. -/
-theorem _root_.CategoryTheory.Adjunction.homEquivOfFullyFaithful_symm_zero {C Cq : Type*}
+theorem _root_.Stacks.CategoryTheory.Adjunction.homEquivOfFullyFaithful_symm_zero {C Cq : Type*}
     [Category C] [Category Cq] [Preadditive C] [Preadditive Cq]
     {ι : Cq ⥤ C} [ι.Additive] (hι : ι.FullyFaithful) {Ψ : Cq ⥤ Cq}
     {L : C ⥤ C} {R : C ⥤ C} (adj : L ⊣ R) (ψ : Ψ ⋙ ι ≅ ι ⋙ L) {E K : Cq}
     (eK : ι.obj K ≅ R.obj (ι.obj E)) (I : Cq) :
-    (adj.homEquivOfFullyFaithful hι ψ eK I).symm 0 = 0 := by
+    ((CategoryTheory.Adjunction.homEquivOfFullyFaithful (adj := adj) hι ψ eK I)).symm 0 = 0 := by
   have := adj.isLeftAdjoint
   apply hι.map_injective
-  simp [Adjunction.homEquivOfFullyFaithful, Adjunction.homEquiv_counit]
+  simp [CategoryTheory.Adjunction.homEquivOfFullyFaithful, Adjunction.homEquiv_counit]
 
 /-- **[Stacks, Tag 0A9C] from a representing object, for an arbitrary functor.** Let
 `Ψ : D_QCoh(𝒪_X) ⥤ D`, `x : Ψ(𝒪_X) ⟶ E` and let `K` represent `I ↦ Hom(Ψ I, E)` on
@@ -103,20 +103,20 @@ theorem exists_isPerfect_map_comp_eq_zero_of_represents {X U : Scheme.{u}}
     ∃ (I : quasiCoherentDerivedCategory X) (u : I ⟶ 𝟙_ (quasiCoherentDerivedCategory X)),
       Stacks.Cohomology.PerfectComplexes.IsPerfect (X := X.toRingedSpace) I.obj ∧
         IsIso ((derivedRestrict j).map ((ObjectProperty.ι _).map u)) ∧ Ψ.map u ≫ x = 0 := by
-  have : IsCompactObject.{u} (𝟙_ (quasiCoherentDerivedCategory X)) := by
+  have : CategoryTheory.IsCompactObject.{u} (𝟙_ (quasiCoherentDerivedCategory X)) := by
     rw [tensorUnit_quasiCoherentDerivedCategory]
     exact isCompactObject_of_isPerfect _
-      (isPerfect_singleFunctor_of_isFiniteLocallyFree X _ (isFiniteLocallyFree_unit X))
+      (AlgebraicGeometry.isPerfect_singleFunctor_of_isFiniteLocallyFree X _ (AlgebraicGeometry.isFiniteLocallyFree_unit X))
   have hK' : IsZero ((restrictedDerivedRestrict j).obj K) :=
     IsZero.of_full_of_faithful_of_isZero (ObjectProperty.ι _) _ hK
   obtain ⟨I, Z, u, v, w, hT, hZc, hZ0, hu⟩ :=
     SupportedGeneration.exists_distTriang_comp_eq_zero j hK' (e _ x)
-  have hIc : IsCompactObject.{u} I := by
-    have h1 : IsCompactObject.{u} (I⟦(1 : ℤ)⟧) :=
-      isCompactObject_obj₃ _ (rot_of_distTriang _ hT)
-        (inferInstance : IsCompactObject.{u} (𝟙_ (quasiCoherentDerivedCategory X))) hZc
-    exact isCompactObject_of_iso ((shiftFunctorCompIsoId _ (1 : ℤ) (-1) (by simp)).app I).symm
-      (isCompactObject_shift h1 (-1))
+  have hIc : CategoryTheory.IsCompactObject.{u} I := by
+    have h1 : CategoryTheory.IsCompactObject.{u} (I⟦(1 : ℤ)⟧) :=
+      CategoryTheory.isCompactObject_obj₃ _ (rot_of_distTriang _ hT)
+        (inferInstance : CategoryTheory.IsCompactObject.{u} (𝟙_ (quasiCoherentDerivedCategory X))) hZc
+    exact CategoryTheory.isCompactObject_of_iso ((shiftFunctorCompIsoId _ (1 : ℤ) (-1) (by simp)).app I).symm
+      (CategoryTheory.isCompactObject_shift h1 (-1))
   refine ⟨I, u, isPerfect_of_isCompactObject I hIc, ?_, ?_⟩
   · have : IsIso ((restrictedDerivedRestrict j).map u) :=
       (Triangle.isZero₃_iff_isIso₁ _ ((restrictedDerivedRestrict j).map_distinguished _ hT)).1 hZ0
@@ -176,8 +176,8 @@ theorem exists_isPerfect_whiskerRight_comp_eq_zero {X U : Scheme.{u}} [CompactSp
   exact exists_isPerfect_map_comp_eq_zero_of_represents j (MonoidalCategory.tensorRight P)
     ((λ_ P).hom ≫ α)
     (Stacks.Duality.InternalHom.isZero_derivedRestrict_derivedSheafHom j P.obj E.obj hE)
-    (adj.homEquivOfFullyFaithful hι ψ' (K := K) (Iso.refl _))
-    (adj.homEquivOfFullyFaithful_naturality hι ψ' _) (adj.homEquivOfFullyFaithful_symm_zero hι ψ' _)
+    ((CategoryTheory.Adjunction.homEquivOfFullyFaithful (adj := adj) hι ψ' (K := K) (Iso.refl _)))
+    ((CategoryTheory.Adjunction.homEquivOfFullyFaithful_naturality (adj := adj) hι ψ' _)) ((CategoryTheory.Adjunction.homEquivOfFullyFaithful_symm_zero (adj := adj) hι ψ' _))
 
 end Stacks.Duality
 

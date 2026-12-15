@@ -56,9 +56,10 @@ identify the localization of `A` at its maximal ideal with `A`.
 * [Stacks Project, Tag 0DZ3](https://stacks.math.columbia.edu/tag/0DZ3)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open scoped TensorProduct
+open scoped _root_.TensorProduct
 
 universe u
 
@@ -222,3 +223,4 @@ end SpecialFibre
 end Deformation
 
 end
+end Stacks

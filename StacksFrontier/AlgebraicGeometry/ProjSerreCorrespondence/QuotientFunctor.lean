@@ -65,7 +65,7 @@ theorem faithful_irrelevantQuotientFunctor_one
   have := isSerreClass_irrelevantModules.{u, u, w} 𝒮 Nat.one_pos
   have := preservesFiniteLimits_finiteAssociatedSheafFunctor.{u, w} 𝒮
   have := preservesFiniteColimits_finiteAssociatedSheafFunctor.{u, w} 𝒮
-  exact (ObjectProperty.SerreClassLocalization.faithful_liftOfLeKernel_iff
+  exact (CategoryTheory.ObjectProperty.SerreClassLocalization.faithful_liftOfLeKernel_iff
     (toIrrelevantQuotient 𝒮 Nat.one_pos) (irrelevantModules.{u, u, w} 𝒮 1)
     (finiteAssociatedSheafFunctor.{u, w} 𝒮)
     (le_of_eq (kernel_finiteAssociatedSheafFunctor 𝒮 hgen))).2

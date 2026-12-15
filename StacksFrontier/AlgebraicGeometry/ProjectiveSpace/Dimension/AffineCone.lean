@@ -292,7 +292,7 @@ private lemma topologicalKrullDim_zeroLocus_le {c : WithBot ℕ∞}
           Set (ProjectiveSpectrum (homogeneousSubmodule (Fin N) k)))) ≤ c) :
     topologicalKrullDim ↥(ProjectiveSpectrum.zeroLocus
       (homogeneousSubmodule (Fin N) k) (p : Set (MvPolynomial (Fin N) k))) ≤ c := by
-  rw [topologicalKrullDim_eq_iSup_localKrullDim]
+  rw [TopologicalSpace.topologicalKrullDim_eq_iSup_localKrullDim]
   refine iSup_le fun x => ?_
   obtain ⟨i, hi⟩ := Stacks.ProjectiveSpace.exists_mem_basicOpen_X (R := k) (σ := Fin N) x.val
   refine le_trans ?_ (hc i)

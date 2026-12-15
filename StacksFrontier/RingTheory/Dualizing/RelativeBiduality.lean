@@ -182,9 +182,10 @@ bijection gives that composition with `ev_K` is bijective on morphisms out of ev
 * [Stacks Project, Tag 0FNT](https://stacks.math.columbia.edu/tag/0FNT)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 namespace Dualizing
 
@@ -433,3 +434,4 @@ end
 end Dualizing
 
 end
+end Stacks

@@ -43,6 +43,7 @@ flat base change.
 
 @[expose] public section
 
+namespace Stacks
 /-- `c` works for `f : M → N` in the Artin-Rees lemma with respect to `I`:
 `f(M) ∩ I^n N ⊆ f(I^{n-c} M)` for all `n ≥ c`. Here `f(M)` is `LinearMap.range f`,
 `I^n N` is `(I^n) • ⊤`, and `f(I^{n-c} M)` is `Submodule.map f ((I^{n-c}) • ⊤)`. -/
@@ -290,3 +291,4 @@ theorem artinRees_baseChange {A : Type*} (B : Type*) [CommRing A] [CommRing B]
     ArtinReesBaseChange.ideal_smul_top, ← ArtinReesBaseChange.baseChange_inf,
     ← Ideal.map_pow, ArtinReesBaseChange.ideal_smul_top, ← Submodule.baseChange_map]
   exact Submodule.baseChange_mono _ (hf n hn)
+end Stacks

@@ -86,25 +86,27 @@ as a term, which elaborates at default transparency.
 * [Stacks Project, Tag 01EZ](https://stacks.math.columbia.edu/tag/01EZ)
 -/
 
+namespace Stacks
 attribute [local instance high]
   CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
   CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
 
 @[expose] public noncomputable section
 
-open CategoryTheory Category Limits Opposite TopologicalSpace
+open _root_.CategoryTheory Category Limits Opposite _root_.TopologicalSpace
 open Stacks.Cohomology.Leray Stacks.Cohomology.LerayLowDegree
 open Stacks.Cohomology.DerivedPushforwardSections
 
 universe u
 
 namespace AlgebraicGeometry.Scheme.Hom
+open scoped _root_.AlgebraicGeometry _root_.AlgebraicGeometry.Scheme _root_.AlgebraicGeometry.Scheme.Hom
 
 attribute [local instance] HasDerivedCategory.standard
 
 attribute [local instance 2000] HomotopyCategory.Plus.instHasPointwiseRightDerivedFunctorQuasiIso
 
-variable {X' X : Scheme.{u}} (f : X' ⟶ X)
+variable {X' X : AlgebraicGeometry.Scheme.{u}} (f : X' ⟶ X)
 
 /-- The direct image of a bounded-below complex of abelian sheaves, read in the homotopy
 category, is the homotopy class of the termwise direct image. -/
@@ -158,7 +160,7 @@ def derivedSectionsPullback
 morphism of complexes**, at the canonical map of de Rham complexes
 `Ω^•_{X/S} ⟶ f_*Ω^•_{X'/S'}` of [Stacks, Tag 07HX]. True by definition: the two are assembled
 from the same four factors. -/
-theorem deRhamDerivedSectionsPullback_eq {S' S : Scheme.{u}} (p : X ⟶ S) (p' : X' ⟶ S')
+theorem deRhamDerivedSectionsPullback_eq {S' S : AlgebraicGeometry.Scheme.{u}} (p : X ⟶ S) (p' : X' ⟶ S')
     (g : S' ⟶ S) (hcomm : f ≫ p = p' ≫ g) :
     deRhamDerivedSectionsPullback f p p' g hcomm =
       derivedSectionsPullback f (deRhamAbelianPushforwardMapPlus f p p' g hcomm) := rfl
@@ -168,7 +170,7 @@ component of the natural one**: `AlgebraicGeometry.Scheme.Hom.plusQIsoOn` is
 `DerivedCategory.Plus.quotientCompQhIso` evaluated at the complex. Both are preimages under the
 fully faithful inclusion of the bounded-below derived category of a morphism of the unbounded
 one, and the two extra factors the natural comparison carries are identities. -/
-theorem plusQIsoOn_eq (Y : Scheme.{u})
+theorem plusQIsoOn_eq (Y : AlgebraicGeometry.Scheme.{u})
     (L : CochainComplex.Plus (AbelianSheaf Y.toRingedSpace.carrier)) :
     plusQIsoOn Y L =
       (DerivedCategory.Plus.quotientCompQhIso
@@ -198,7 +200,7 @@ unit as written is pointwise, while
 theorem pushforwardToDerived_eq
     (K : CochainComplex.Plus (AbelianSheaf X'.toRingedSpace.carrier)) :
     pushforwardToDerived f K =
-      (Functor.mapCochainComplexPlusDerivedUnit
+      (CategoryTheory.Functor.mapCochainComplexPlusDerivedUnit
         (abelianPushforward.{u, u} f.base)).app K := by
   let w := (abelianPushforward.{u, u} f.base).rightDerivedFunctorPlusUnith.app
       ((HomotopyCategory.Plus.quotient (AbelianSheaf X'.toRingedSpace.carrier)).obj K) ≫
@@ -219,7 +221,7 @@ theorem pushforwardToDerived_eq
       (plusQIsoOn X ((abelianPushforward.{u, u} f.base).mapCochainComplexPlus.obj K)).inv ≫ z)
       hstep
   refine h1.trans ?_
-  simp only [w, plusQIsoOn_eq, Functor.mapCochainComplexPlusDerivedUnit_app]
+  simp only [w, plusQIsoOn_eq, CategoryTheory.Functor.mapCochainComplexPlusDerivedUnit_app]
   rfl
 
 /-- `AlgebraicGeometry.Scheme.Hom.derivedSectionsPullback` written with the generic
@@ -232,7 +234,7 @@ theorem derivedSectionsPullback_eq
       (sectionsFunctor X.toRingedSpace.carrier ⊤).rightDerivedFunctorPlus.map
           (DerivedCategory.Plus.Q.map φ) ≫
         (sectionsFunctor X.toRingedSpace.carrier ⊤).rightDerivedFunctorPlus.map
-          ((Functor.mapCochainComplexPlusDerivedUnit
+          ((CategoryTheory.Functor.mapCochainComplexPlusDerivedUnit
             (abelianPushforward.{u, u} f.base)).app K') ≫
         (derivedSectionsPushforwardIso f).inv.app (DerivedCategory.Plus.Q.obj K') := by
   change _ ≫ (sectionsFunctor X.toRingedSpace.carrier ⊤).rightDerivedFunctorPlus.map
@@ -258,7 +260,7 @@ theorem derivedSectionsPullback_naturality
       derivedSectionsPullback f φ ≫
         (sectionsFunctor X'.toRingedSpace.carrier ⊤).rightDerivedFunctorPlus.map
           (DerivedCategory.Plus.Q.map a') := by
-  have hu := (Functor.mapCochainComplexPlusDerivedUnit
+  have hu := (CategoryTheory.Functor.mapCochainComplexPlusDerivedUnit
     (abelianPushforward.{u, u} f.base)).naturality a'
   have hc := (derivedSectionsPushforwardIso f).inv.naturality (DerivedCategory.Plus.Q.map a')
   dsimp only [Functor.comp_map] at hu hc
@@ -272,10 +274,11 @@ theorem derivedSectionsPullback_naturality
     (sectionsFunctor X.toRingedSpace.carrier ⊤).rightDerivedFunctorPlus
       (DerivedCategory.Plus.Q.map
         ((abelianPushforward.{u, u} f.base).mapCochainComplexPlus.map a'))
-      ((Functor.mapCochainComplexPlusDerivedUnit
+      ((CategoryTheory.Functor.mapCochainComplexPlusDerivedUnit
         (abelianPushforward.{u, u} f.base)).app L'), hu]
   simp only [Functor.map_comp_assoc, hc]
 
 end AlgebraicGeometry.Scheme.Hom
 
 end
+end Stacks

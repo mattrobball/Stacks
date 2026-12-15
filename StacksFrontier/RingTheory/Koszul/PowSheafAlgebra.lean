@@ -33,9 +33,10 @@ on `f₁ ^ n, …, f_r ^ n`. This file builds both, by realizing the two inverse
 * [Stacks Project, Section 24.35 (Tag 0GZG)](https://stacks.math.columbia.edu/tag/0GZG)
 * [Stacks Project, Proposition 24.35.4 (Tag 0GZK)](https://stacks.math.columbia.edu/tag/0GZK)
 -/
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory Opposite
+open _root_.CategoryTheory Opposite
 
 universe u
 
@@ -117,3 +118,4 @@ def powQuotientSheafAlgebra (f : Fin r → R) :
 end Koszul
 
 end
+end Stacks

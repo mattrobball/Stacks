@@ -83,8 +83,8 @@ isomorphism.
 * [Stacks Project, Tag 07UA](https://stacks.math.columbia.edu/tag/07UA)
 -/
 
-attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
-attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsLocallyBijective
+attribute [local instance] Stacks.AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
+attribute [local instance] Stacks.AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsLocallyBijective
 
 @[expose] public section
 
@@ -124,8 +124,8 @@ end Stacks.SheafOfModules
 
 namespace AlgebraicGeometry.Space
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
-    (F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u) (hF : IsAlgebraicSpace B S hS F)
+variable (B : Stacks.AlgebraicGeometry.BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+    (F : (Stacks.AlgebraicGeometry.BigFppfOver B S hS)ᵒᵖ ⥤ Type u) (hF : Stacks.AlgebraicGeometry.IsAlgebraicSpace B S hS F)
 
 /-- **A finite product of coherent modules on an algebraic space is coherent**, for the
 predicate `AlgebraicGeometry.Space.IsCoherent` of Stacks 07UA.
@@ -133,12 +133,12 @@ predicate `AlgebraicGeometry.Space.IsCoherent` of Stacks 07UA.
 Coherence on the small étale ringed site is `Stacks.SheafOfModules.isCoherentOnSite_pi`, and
 the quasi-coherence clause of Stacks 07UA needs no separate argument: it follows from
 coherence on the site, by `AlgebraicGeometry.Space.isCoherent_of_isCoherentOnSite`. -/
-theorem isCoherent_pi {I : Type*} [Finite I] (M : I → Modules.{u, u} B S hS F hF)
-    [HasProduct M] (hM : ∀ i, IsCoherent B S hS F hF (M i)) :
-    IsCoherent B S hS F hF (∏ᶜ M) :=
-  have : SheafOfModules.IsCoherentOnSite (∏ᶜ M) :=
+theorem _root_.Stacks.AlgebraicGeometry.Space.isCoherent_pi {I : Type*} [Finite I] (M : I → Stacks.AlgebraicGeometry.Space.Modules.{u, u} B S hS F hF)
+    [HasProduct M] (hM : ∀ i, Stacks.AlgebraicGeometry.Space.IsCoherent B S hS F hF (M i)) :
+    Stacks.AlgebraicGeometry.Space.IsCoherent B S hS F hF (∏ᶜ M) :=
+  have : Stacks.SheafOfModules.IsCoherentOnSite (∏ᶜ M) :=
     Stacks.SheafOfModules.isCoherentOnSite_pi M fun i => (hM i).toIsCoherentOnSite
-  isCoherent_of_isCoherentOnSite B S hS F hF (∏ᶜ M)
+  Stacks.AlgebraicGeometry.Space.isCoherent_of_isCoherentOnSite B S hS F hF (∏ᶜ M)
 
 /-- **A finite biproduct of coherent modules on an algebraic space is coherent**, for the
 predicate `AlgebraicGeometry.Space.IsCoherent` of Stacks 07UA.
@@ -146,27 +146,27 @@ predicate `AlgebraicGeometry.Space.IsCoherent` of Stacks 07UA.
 This is `AlgebraicGeometry.Space.isCoherent_pi` transported along
 `CategoryTheory.Limits.biproduct.isoProduct`, the identification of the biproduct of a finite
 family with its product. -/
-theorem isCoherent_biproduct {I : Type*} [Finite I] (M : I → Modules.{u, u} B S hS F hF)
-    [HasBiproduct M] (hM : ∀ i, IsCoherent B S hS F hF (M i)) :
-    IsCoherent B S hS F hF (⨁ M) :=
-  have : SheafOfModules.IsCoherentOnSite (⨁ M) :=
+theorem _root_.Stacks.AlgebraicGeometry.Space.isCoherent_biproduct {I : Type*} [Finite I] (M : I → Stacks.AlgebraicGeometry.Space.Modules.{u, u} B S hS F hF)
+    [HasBiproduct M] (hM : ∀ i, Stacks.AlgebraicGeometry.Space.IsCoherent B S hS F hF (M i)) :
+    Stacks.AlgebraicGeometry.Space.IsCoherent B S hS F hF (⨁ M) :=
+  have : Stacks.SheafOfModules.IsCoherentOnSite (⨁ M) :=
     Stacks.SheafOfModules.isCoherentOnSite_biproduct M fun i => (hM i).toIsCoherentOnSite
-  isCoherent_of_isCoherentOnSite B S hS F hF (⨁ M)
+  Stacks.AlgebraicGeometry.Space.isCoherent_of_isCoherentOnSite B S hS F hF (⨁ M)
 
 /-- **A finite product of copies of a coherent module on an algebraic space is coherent.**
 This is the shape `ℐ^{⊕ r}` in which Stacks 07UQ writes the source of its injection. -/
-theorem isCoherent_piConst (M : Modules.{u, u} B S hS F hF) (hM : IsCoherent B S hS F hF M)
+theorem _root_.Stacks.AlgebraicGeometry.Space.isCoherent_piConst (M : Stacks.AlgebraicGeometry.Space.Modules.{u, u} B S hS F hF) (hM : Stacks.AlgebraicGeometry.Space.IsCoherent B S hS F hF M)
     (n : ℕ) :
-    IsCoherent B S hS F hF (∏ᶜ fun _ : Fin n => M) :=
-  isCoherent_pi B S hS F hF (fun _ : Fin n => M) fun _ => hM
+    Stacks.AlgebraicGeometry.Space.IsCoherent B S hS F hF (∏ᶜ fun _ : Fin n => M) :=
+  Stacks.AlgebraicGeometry.Space.isCoherent_pi B S hS F hF (fun _ : Fin n => M) fun _ => hM
 
 /-- **A finite biproduct of copies of a coherent module on an algebraic space is coherent.**
 This is the shape `(i_*ℐ)^{⊕ r}` in which the dévissage of Stacks 08AN consumes the injection
 of Stacks 07UQ. -/
-theorem isCoherent_biproductConst (M : Modules.{u, u} B S hS F hF)
-    (hM : IsCoherent B S hS F hF M) (n : ℕ) :
-    IsCoherent B S hS F hF (⨁ fun _ : Fin n => M) :=
-  isCoherent_biproduct B S hS F hF (fun _ : Fin n => M) fun _ => hM
+theorem _root_.Stacks.AlgebraicGeometry.Space.isCoherent_biproductConst (M : Stacks.AlgebraicGeometry.Space.Modules.{u, u} B S hS F hF)
+    (hM : Stacks.AlgebraicGeometry.Space.IsCoherent B S hS F hF M) (n : ℕ) :
+    Stacks.AlgebraicGeometry.Space.IsCoherent B S hS F hF (⨁ fun _ : Fin n => M) :=
+  Stacks.AlgebraicGeometry.Space.isCoherent_biproduct B S hS F hF (fun _ : Fin n => M) fun _ => hM
 
 end AlgebraicGeometry.Space
 

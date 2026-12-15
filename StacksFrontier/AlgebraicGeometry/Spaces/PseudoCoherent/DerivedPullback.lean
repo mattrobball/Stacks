@@ -37,6 +37,7 @@ complex degreewise and keeps the cone of the approximation bounded above.
 * [Stacks Project, Tag 08FT](https://stacks.math.columbia.edu/tag/08FT)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.modulePullback_additive
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasBinaryProducts
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
@@ -47,15 +48,16 @@ attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsL
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance 10000] HasDerivedCategory.standard
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S} {X Y : AlgebraicSpaces B S hS}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S} {X Y : AlgebraicSpaces B S hS}
 
 variable (B S hS) in
 /-- An object `K` of `D(𝒪_Y)` *has an approximation in degrees `> m`* by a strictly perfect
@@ -66,7 +68,7 @@ def HasStrictlyPerfectApproximation {Y : AlgebraicSpaces B S hS}
     (K : DerivedCategory (SheafOfModules.{u} (ringedToposStructureRingSheaf B S hS Y)))
     (m : ℤ) : Prop :=
   ∃ P : CochainComplex (SheafOfModules.{u} (ringedToposStructureRingSheaf B S hS Y)) ℤ,
-    (∀ j, IsRetractOfFiniteFree (SheafOfModules.unit (ringedToposStructureRingSheaf B S hS Y))
+    (∀ j, CategoryTheory.IsRetractOfFiniteFree (SheafOfModules.unit (ringedToposStructureRingSheaf B S hS Y))
       (P.X j)) ∧
     (∃ a b : ℤ, P.IsStrictlyGE a ∧ P.IsStrictlyLE b) ∧
     ∃ φ : (DerivedCategory.Q).obj P ⟶ K,
@@ -104,7 +106,7 @@ theorem HasStrictlyPerfectApproximation.smallEtaleDerivedModulePullback_obj (f :
   obtain ⟨hiso₂, hepi₂⟩ := Stacks.Cohomology.DerivedPullbackOnRingedTopoi.iso_comp_approximation
     e'.symm _ m hiso₁ hepi₁
   exact ⟨(G.mapHomologicalComplex (ComplexShape.up ℤ)).obj P,
-    fun j ↦ IsRetractOfFiniteFree.map (F := modulePullback B S hS f)
+    fun j ↦ CategoryTheory.IsRetractOfFiniteFree.map (F := modulePullback B S hS f)
       (modulePullbackUnitIso B S hS f) (hP j), ⟨a, b, inferInstance, inferInstance⟩,
     _, hiso₂, hepi₂⟩
 
@@ -127,7 +129,7 @@ biproduct of copies of the structure sheaf. -/
 private theorem isRetractOfFiniteFree_unit_over_of_isDirectSummandOfFiniteFree
     {V : SmallEtale B S hS X.obj} {M : SheafOfModules.{u} ((structureRingSheaf B S hS X).over V)}
     (hM : IsDirectSummandOfFiniteFree ((structureRingSheaf B S hS X).over V) M) :
-    IsRetractOfFiniteFree (SheafOfModules.unit ((structureRingSheaf B S hS X).over V)) M := by
+    CategoryTheory.IsRetractOfFiniteFree (SheafOfModules.unit ((structureRingSheaf B S hS X).over V)) M := by
   obtain ⟨n, i, r, hir⟩ := (isDirectSummandOfFiniteFree_iff_free _ _).1 hM
   let O₁ := SheafOfModules.unit ((structureRingSheaf B S hS X).over V)
   let eb : SheafOfModules.free (R := (structureRingSheaf B S hS X).over V)
@@ -183,7 +185,7 @@ theorem exists_hasStrictlyPerfectApproximation_chart_of_isPseudoCoherentFrom
   obtain ⟨hi₂, he₂⟩ := Stacks.Cohomology.DerivedPullbackOnRingedTopoi.approximation_comp_iso
     _ ((DerivedCategory.Q).mapIso e2.symm ≪≫ e1.symm) m hi₁ he₁
   refine ⟨P', fun j ↦ ?_, ?_, _, hi₂, he₂⟩
-  · exact IsRetractOfFiniteFree.map (F := Fr)
+  · exact CategoryTheory.IsRetractOfFiniteFree.map (F := Fr)
       ((chartModuleRestrictionSliceIso B S hS X V).symm.app
           (SheafOfModules.unit (structureRingSheaf B S hS X)) ≪≫
         modulePullbackUnitIso B S hS (chartToSpace B S hS X V))
@@ -223,7 +225,7 @@ theorem isPseudoCoherentFrom_smallEtaleDerivedModulePullback_general (f : X ⟶ 
       exists_chart_pullback B S hS f V₁ q₁ hq₁ (m' ≫ m'') z₁ w hw.symm
     refine ⟨T', π ≫ π₁, Sieve.le_generate R _ _ (show R (π ≫ π₁) from ⟨W', p', hp',
       (hR₀mod m'' hm'').chartRestriction m'⟩), w', ?_⟩
-    rw [Functor.map_comp, Functor.map_comp, Scheme.Hom.comp_apply, hw'₁, hz₁]
+    rw [Functor.map_comp, Functor.map_comp, AlgebraicGeometry.Scheme.Hom.comp_apply, hw'₁, hz₁]
   · exact (hW.smallEtaleDerivedModulePullback_obj (chartSpaceHom q)).of_iso
       ((smallEtaleDerivedModulePullbackCompIso B S hS (chartSpaceHom q)
           (chartToSpace B S hS Y W)).app E ≪≫
@@ -249,3 +251,4 @@ theorem isPseudoCoherent_smallEtaleDerivedModulePullback (f : X ⟶ Y)
 end AlgebraicGeometry.Space
 
 end
+end Stacks

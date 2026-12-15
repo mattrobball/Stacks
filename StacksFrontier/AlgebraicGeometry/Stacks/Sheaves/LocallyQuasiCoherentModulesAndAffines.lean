@@ -66,18 +66,20 @@ exactly when `𝓕` is isomorphic to the restriction of `𝓖`.
 * [Stacks Project, Tag 03DX](https://stacks.math.columbia.edu/tag/03DX)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Stacks.PresheafOfModules
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Stacks.PresheafOfModules
 
 universe u v w
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 variable (B : BigFppfSite.{u}) (E : BigEtaleSite.{u}) (h : E.cutoff = B.cutoff)
-  (S : Scheme.{u}) (hS : B.Contains S)
+  (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
   {𝒳 : Type v} [Category.{w} 𝒳] (p : 𝒳 ⥤ BigFppfOver B S hS)
-  (hp : p.IsFiberedInGroupoids)
+  (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p))
 
 /-! ### Condition (1) and the charts -/
 
@@ -87,7 +89,7 @@ isomorphism. -/
 abbrev IsEtaleCartesian
     (F : PresheafOfModules.{u} (affineStructurePresheaf B S hS p)) : Prop :=
   ∀ ⦃y y' : AffineCategory B S hS p⦄ (f : y ⟶ y'),
-    Etale ((p ⋙ BigFppfOver.toScheme B S hS).map f.hom) →
+    AlgebraicGeometry.Etale ((p ⋙ BigFppfOver.toScheme B S hS).map f.hom) →
       IsIso (restrictionBaseChange.{v, w, u, u} (R := affineStructureCommPresheaf B S hS p) F f.op)
 
 /-- Under condition (1), each chart `x^*𝓕|_{U_{affine, étale}}` is cartesian: the affine chart
@@ -113,9 +115,9 @@ theorem isIso_restrictionBaseChange_affineChartModule_of_isQuasicoherentOnSite
     (hM : Presheaf.IsSheaf
       (SmallAffineEtale.topology E (p.obj x.obj).left.obj (contains_base B E h S hS p x.obj))
       (affineChartModule B E h S hS p hp x F).presheaf)
-    (hqc : (⟨affineChartModule B E h S hS p hp x F, hM⟩ : SheafOfModules.{u}
+    (hqc : (SheafOfModules.IsQuasicoherentOnSite (⟨affineChartModule B E h S hS p hp x F, hM⟩ : SheafOfModules.{u}
       (Stacks.SheafOfModules.Tensor.ringSheaf (smallAffineEtaleRingedSite E (p.obj x.obj).left.obj
-        (contains_base B E h S hS p x.obj)).O)).IsQuasicoherentOnSite)
+        (contains_base B E h S hS p x.obj)).O))))
     {V V' : (SmallAffineEtale E (p.obj x.obj).left.obj (contains_base B E h S hS p x.obj))ᵒᵖ}
     (a : V ⟶ V') :
     IsIso (restrictionBaseChange.{u + 1, u, u, u}
@@ -127,7 +129,7 @@ theorem isIso_restrictionBaseChange_affineChartModule_of_isQuasicoherentOnSite
 /-- The chart of an arrow of the affine subcategory lying over an étale morphism, as an object of
 the small affine étale site of the scheme below its target. -/
 noncomputable abbrev affineEtaleChart {y y' : AffineCategory B S hS p} (f : y ⟶ y')
-    (hf : Etale ((p ⋙ BigFppfOver.toScheme B S hS).map f.hom)) :
+    (hf : AlgebraicGeometry.Etale ((p ⋙ BigFppfOver.toScheme B S hS).map f.hom)) :
     SmallAffineEtale E (p.obj y'.obj).left.obj (contains_base B E h S hS p y'.obj) :=
   ⟨etaleChart B E h S hS p f.hom hf, y.property⟩
 
@@ -182,17 +184,17 @@ theorem isSheaf_of_isEtaleCartesian
     (AffineCategory.toScheme B S hS p) (affineStructureCommPresheaf B S hS p) ?_ ?_ F
     (fun f hf => hF f hf) _ (fun T hT => AffineCategory.exists_etale_refinement B S hS p hp T hT)
   · intro U E _ hE
-    obtain ⟨hcov, het⟩ := (Scheme.presieve₀_mem_precoverage_iff
+    obtain ⟨hcov, het⟩ := (AlgebraicGeometry.Scheme.presieve₀_mem_precoverage_iff
       (E.map (AffineCategory.toScheme B S hS p))).mp hE
-    have : ∀ k, Flat ((AffineCategory.toScheme B S hS p).map (E.f k)) := fun k =>
-      (Etale.iff_flat_and_formallyUnramified.mp (het k)).1
+    have : ∀ k, AlgebraicGeometry.Flat ((AffineCategory.toScheme B S hS p).map (E.f k)) := fun k =>
+      (AlgebraicGeometry.Etale.iff_flat_and_formallyUnramified.mp (het k)).1
     exact Scheme.faithfullyFlat_pi_appTop _
       (fun k => (AffineCategory.toScheme B S hS p).map (E.f k)) hcov
   · intro X Y Z P fst snd a b hpb
-    have : IsAffine ((AffineCategory.toScheme B S hS p).obj X) := X.property
-    have : IsAffine ((AffineCategory.toScheme B S hS p).obj Y) := Y.property
-    have : IsAffine ((AffineCategory.toScheme B S hS p).obj Z) := Z.property
-    exact isPushout_appTop_of_isPullback (X := (AffineCategory.toScheme B S hS p).obj X)
+    have : AlgebraicGeometry.IsAffine ((AffineCategory.toScheme B S hS p).obj X) := X.property
+    have : AlgebraicGeometry.IsAffine ((AffineCategory.toScheme B S hS p).obj Y) := Y.property
+    have : AlgebraicGeometry.IsAffine ((AffineCategory.toScheme B S hS p).obj Z) := Z.property
+    exact AlgebraicGeometry.isPushout_appTop_of_isPullback (X := (AffineCategory.toScheme B S hS p).obj X)
       (Y := (AffineCategory.toScheme B S hS p).obj Y)
       (Z := (AffineCategory.toScheme B S hS p).obj Z)
       (hpb.map (AffineCategory.toScheme B S hS p))
@@ -235,15 +237,15 @@ theorem isIso_restrictionBaseChange_of_isLocallyQuasicoherent
       (ringStructureSheafCore B S hS p hp (etaleTopology B) (etaleTopology_le_topology B)).obj)
     (hG : IsLocallyQuasicoherent B E h S hS p hp G)
     {y y' : AffineCategory B S hS p} (f : y ⟶ y')
-    (hf : Etale ((p ⋙ BigFppfOver.toScheme B S hS).map f.hom)) :
+    (hf : AlgebraicGeometry.Etale ((p ⋙ BigFppfOver.toScheme B S hS).map f.hom)) :
     IsIso (restrictionBaseChange.{v, w, u, u}
       (R := affineStructureCommPresheaf B S hS p)
       ((PresheafOfModules.pushforward₀ (AffineCategory.inclusion B S hS p) _).obj G) f.op) := by
   obtain ⟨hM, hqc⟩ := hG.2 y'.obj
   obtain ⟨e₁, e₂, hsq⟩ := exists_arrowIso_etaleIndex B E h S hS p hp f.hom hf
-  have hT : IsAffine ((SmallEtale.toScheme E _ _).obj (etaleChart B E h S hS p f.hom hf)) :=
+  have hT : AlgebraicGeometry.IsAffine ((SmallEtale.toScheme E _ _).obj (etaleChart B E h S hS p f.hom hf)) :=
     y.property
-  have hT' : IsAffine ((SmallEtale.toScheme E _ _).obj (etaleTop B E h S hS p y'.obj)) :=
+  have hT' : AlgebraicGeometry.IsAffine ((SmallEtale.toScheme E _ _).obj (etaleTop B E h S hS p y'.obj)) :=
     y'.property
   have h1 := SmallEtale.bijective_restrictionBaseChange_of_isQuasicoherentOnSite E _ _ _ hqc
     hT hT' (etaleChartToTop B E h S hS p f.hom hf)
@@ -315,7 +317,7 @@ theorem tfae_locallyQuasicoherent_affine
     (F : PresheafOfModules.{u} (affineStructurePresheaf B S hS p)) :
     List.TFAE [
       ∀ ⦃x x' : AffineCategory B S hS p⦄ (f : x ⟶ x'),
-        Etale ((p ⋙ BigFppfOver.toScheme B S hS).map f.hom) →
+        AlgebraicGeometry.Etale ((p ⋙ BigFppfOver.toScheme B S hS).map f.hom) →
           IsIso (restrictionBaseChange.{v, w, u, u}
             (R := affineStructureCommPresheaf B S hS p) F f.op),
       Presheaf.IsSheaf
@@ -326,10 +328,10 @@ theorem tfae_locallyQuasicoherent_affine
               (SmallAffineEtale.topology E (p.obj x.obj).left.obj
                   (contains_base B E h S hS p x.obj))
               (affineChartModule B E h S hS p hp x F).presheaf,
-            (⟨affineChartModule B E h S hS p hp x F, hM⟩ : SheafOfModules.{u}
+            (SheafOfModules.IsQuasicoherentOnSite (⟨affineChartModule B E h S hS p hp x F, hM⟩ : SheafOfModules.{u}
               (Stacks.SheafOfModules.Tensor.ringSheaf
                 (smallAffineEtaleRingedSite E (p.obj x.obj).left.obj
-                  (contains_base B E h S hS p x.obj)).O)).IsQuasicoherentOnSite,
+                  (contains_base B E h S hS p x.obj)).O))),
       ∃ G : PresheafOfModules.{u}
           (ringStructureSheafCore B S hS p hp (etaleTopology B) (etaleTopology_le_topology B)).obj,
         IsLocallyQuasicoherent B E h S hS p hp G ∧
@@ -366,3 +368,4 @@ theorem tfae_locallyQuasicoherent_affine
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

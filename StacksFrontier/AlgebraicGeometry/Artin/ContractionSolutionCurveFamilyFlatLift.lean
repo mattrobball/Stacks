@@ -31,33 +31,35 @@ the truncation of the chart.
   restricted along `Spec θₙ` is the truncation of the chart.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite IsLocalRing
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite _root_.IsLocalRing
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 namespace Space
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S} [IsAffine S]
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S} [AlgebraicGeometry.IsAffine S]
 
 /-- The spectrum of the truncation `L ⧸ Iⁿ⁺¹` of a `Γ(S)`-algebra `L`, as an object of the big
 fppf site of `S`. -/
-abbrev truncSpec {L : Type u} [CommRing L] [Algebra Γ(S, ⊤) L] (hL : B.Contains (Spec (.of L)))
+abbrev truncSpec {L : Type u} [CommRing L] [Algebra Γ(S, ⊤) L] (hL : B.Contains (AlgebraicGeometry.Spec (.of L)))
     (I : Ideal L) (n : ℕ) : BigFppfOver B S hS :=
   specOver B S hS S.isoSpec.inv (L ⧸ I ^ (n + 1)) (contains_spec_quotient hL _)
 
-omit [IsAffine S] in
+omit [AlgebraicGeometry.IsAffine S] in
 /-- The spectrum of the local ring of an object of the site at a point lies in the site. -/
 theorem contains_spec_stalk_toScheme (V : BigFppfOver B S hS)
     (v : (BigFppfOver.toScheme B S hS).obj V) :
-    B.Contains (Spec (.of (((BigFppfOver.toScheme B S hS).obj V).presheaf.stalk v))) :=
+    B.Contains (AlgebraicGeometry.Spec (.of (((BigFppfOver.toScheme B S hS).obj V).presheaf.stalk v))) :=
   B.contains_spec_stalk_of_contains V.left.property v
 
 /-- The restriction `Spec (L ⧸ Iᵐ⁺¹) ⟶ Spec (L ⧸ Iⁿ⁺¹)` for `m ≤ n`. -/
-def truncRes {L : Type u} [CommRing L] [Algebra Γ(S, ⊤) L] (hL : B.Contains (Spec (.of L)))
+def truncRes {L : Type u} [CommRing L] [Algebra Γ(S, ⊤) L] (hL : B.Contains (AlgebraicGeometry.Spec (.of L)))
     (I : Ideal L) {m n : ℕ} (h : m ≤ n) :
     truncSpec (S := S) (hS := hS) hL I m ⟶ truncSpec hL I n :=
   specOverHom B S hS S.isoSpec.inv _ _
@@ -65,7 +67,7 @@ def truncRes {L : Type u} [CommRing L] [Algebra Γ(S, ⊤) L] (hL : B.Contains (
 
 /-- The restrictions between truncations compose. -/
 theorem truncRes_comp {L : Type u} [CommRing L] [Algebra Γ(S, ⊤) L]
-    (hL : B.Contains (Spec (.of L))) (I : Ideal L) {l m n : ℕ} (h₁ : l ≤ m) (h₂ : m ≤ n) :
+    (hL : B.Contains (AlgebraicGeometry.Spec (.of L))) (I : Ideal L) {l m n : ℕ} (h₁ : l ≤ m) (h₂ : m ≤ n) :
     truncRes (S := S) (hS := hS) hL I h₁ ≫ truncRes hL I h₂ = truncRes hL I (h₁.trans h₂) := by
   rw [truncRes, truncRes, specOverHom_comp]
   apply specOverHom_congr
@@ -76,7 +78,7 @@ theorem truncRes_comp {L : Type u} [CommRing L] [Algebra Γ(S, ⊤) L]
 /-- The restriction from a truncation to itself is the identity. -/
 @[simp]
 theorem truncRes_self {L : Type u} [CommRing L] [Algebra Γ(S, ⊤) L]
-    (hL : B.Contains (Spec (.of L))) (I : Ideal L) (n : ℕ) :
+    (hL : B.Contains (AlgebraicGeometry.Spec (.of L))) (I : Ideal L) (n : ℕ) :
     truncRes (S := S) (hS := hS) hL I (le_refl n) = 𝟙 _ := by
   rw [truncRes, ← specOverHom_id]
   apply specOverHom_congr
@@ -89,7 +91,7 @@ lift in every square over the restriction `Spec (L ⧸ I) ⟶ Spec (L ⧸ Iⁿ�
 `I / Iⁿ⁺¹` is nilpotent. -/
 theorem existsUnique_lift_truncSpec {F G : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (a : F ⟶ G)
     (ha : FormallyEtale a) {L : Type u} [CommRing L] [Algebra Γ(S, ⊤) L]
-    (hL : B.Contains (Spec (.of L))) (I : Ideal L) (n : ℕ)
+    (hL : B.Contains (AlgebraicGeometry.Spec (.of L))) (I : Ideal L) (n : ℕ)
     (x₀ : F.obj (op (truncSpec hL I 0))) (y : G.obj (op (truncSpec hL I n)))
     (hy : G.map (truncRes hL I (Nat.zero_le n)).op y = a.app _ x₀) :
     ∃! x : F.obj (op (truncSpec hL I n)),
@@ -117,10 +119,10 @@ namespace Artin.ContractionSituation.Solution
 
 attribute [local instance] Space.pointTopology
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S} [IsAffine S]
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S} [AlgebraicGeometry.IsAffine S]
     {c : ContractionSituation B S hS} {X : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
     (s : Solution c X) {A : Type u} [CommRing A] [IsLocalRing A] [Algebra Γ(S, ⊤) A]
-    {hA : B.Contains (Spec (.of A))}
+    {hA : B.Contains (AlgebraicGeometry.Spec (.of A))}
     (eW : c.W ≅ Space.completionSheaf B S hS
       (yoneda.obj (Space.specOver B S hS S.isoSpec.inv A hA))
       {(Space.schemePointsHomeomorph B S hS (Space.specOver B S hS S.isoSpec.inv A hA)).symm
@@ -129,13 +131,13 @@ variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S} [IsAffine S]
 /-! ### The sections `βₙ` over the truncations of `A` -/
 
 /-- The morphism `Spec (A ⧸ 𝔪_Aⁿ⁺¹) ⟶ Spec A` of the site. -/
-def truncToP (hA : B.Contains (Spec (.of A))) (n : ℕ) :
+def truncToP (hA : B.Contains (AlgebraicGeometry.Spec (.of A))) (n : ℕ) :
     Space.truncSpec (S := S) (hS := hS) hA (maximalIdeal A) n ⟶
       Space.specOver B S hS S.isoSpec.inv A hA :=
   Space.specOverHom B S hS S.isoSpec.inv hA _ (Ideal.Quotient.mkₐ Γ(S, ⊤) _)
 
 /-- `Spec (A ⧸ 𝔪_Aⁿ⁺¹) ⟶ Spec A` has point-set image the closed point. -/
-theorem hasImageIn_truncToP (hA : B.Contains (Spec (.of A))) (n : ℕ) :
+theorem hasImageIn_truncToP (hA : B.Contains (AlgebraicGeometry.Spec (.of A))) (n : ℕ) :
     Space.HasImageIn B S hS (yoneda.obj (Space.specOver B S hS S.isoSpec.inv A hA))
       {(Space.schemePointsHomeomorph B S hS (Space.specOver B S hS S.isoSpec.inv A hA)).symm
         (IsLocalRing.closedPoint A)} _
@@ -144,7 +146,7 @@ theorem hasImageIn_truncToP (hA : B.Contains (Spec (.of A))) (n : ℕ) :
 
 /-- The restrictions of `Spec (A ⧸ 𝔪_Aⁿ⁺¹) ⟶ Spec A` are the morphisms of the smaller
 truncations. -/
-theorem truncRes_comp_truncToP (hA : B.Contains (Spec (.of A))) {m n : ℕ} (h : m ≤ n) :
+theorem truncRes_comp_truncToP (hA : B.Contains (AlgebraicGeometry.Spec (.of A))) {m n : ℕ} (h : m ≤ n) :
     Space.truncRes hA (maximalIdeal A) h ≫ truncToP (S := S) (hS := hS) hA n =
       truncToP hA m := by
   rw [truncToP, truncToP, Space.truncRes, Space.specOverHom_comp]
@@ -187,10 +189,10 @@ def truncCan (n : ℕ) : truncY v n ⟶ V :=
     (L := ((BigFppfOver.toScheme B S hS).obj V).presheaf.stalk v ⧸
       maximalIdeal (((BigFppfOver.toScheme B S hS).obj V).presheaf.stalk v) ^ (n + 1)) V
     (Space.contains_spec_quotient (Space.contains_spec_stalk_toScheme V v) _)
-    (Spec.map (CommRingCat.ofHom (Ideal.Quotient.mk
+    (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (Ideal.Quotient.mk
       (maximalIdeal (((BigFppfOver.toScheme B S hS).obj V).presheaf.stalk v) ^ (n + 1)))) ≫
       ((BigFppfOver.toScheme B S hS).obj V).fromSpecStalk v) (by
-    rw [Category.assoc, Space.fromSpecStalk_comp_str, ← Category.assoc, ← Spec.map_comp]
+    rw [Category.assoc, Space.fromSpecStalk_comp_str, ← Category.assoc, ← AlgebraicGeometry.Spec.map_comp]
     congr 2
     ext x
     change _ = Ideal.Quotient.mk _ (algebraMap _ _ x)
@@ -201,8 +203,8 @@ def truncCan (n : ℕ) : truncY v n ⟶ V :=
 theorem toScheme_map_truncCan_apply (n : ℕ)
     (y : (BigFppfOver.toScheme B S hS).obj (truncY v n)) :
     (BigFppfOver.toScheme B S hS).map (truncCan v hR n) y = v := by
-  rw [truncCan, Space.toScheme_map_homOfSpec, Scheme.Hom.comp_apply, SpecMap_quotient_mk_apply,
-    Scheme.fromSpecStalk_closedPoint]
+  rw [truncCan, Space.toScheme_map_homOfSpec, AlgebraicGeometry.Scheme.Hom.comp_apply, SpecMap_quotient_mk_apply,
+    AlgebraicGeometry.Scheme.fromSpecStalk_closedPoint]
 
 variable {v}
 variable (hv : Space.pointsMap B S hS (yoneda.obj V) a
@@ -284,3 +286,4 @@ end Artin.ContractionSituation.Solution
 end AlgebraicGeometry
 
 end
+end Stacks

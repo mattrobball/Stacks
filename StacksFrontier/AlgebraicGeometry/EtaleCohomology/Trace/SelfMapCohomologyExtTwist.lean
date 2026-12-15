@@ -63,14 +63,14 @@ private lemma homMk_twist_comp_map_singlePlusIso {A B : Type*} [Category* A] [Ca
     ObjectProperty.homMk ((NatTrans.mapHomologicalComplex t (ComplexShape.up ℤ)).app
           ((Stacks.DerivedIndexing.singlePlusFunctor _ 0).obj M).obj) ≫
         P.mapCochainComplexPlus.map (mapCochainComplexPlusSinglePlusIso I M).hom =
-      (mapCochainComplexPlusSinglePlusIso I M).hom ≫ Functor.singleTwist P (t.app M) := by
+      (mapCochainComplexPlusSinglePlusIso I M).hom ≫ CategoryTheory.Functor.singleTwist P (t.app M) := by
   refine ObjectProperty.hom_ext _ ?_
   ext n
   by_cases hn : n = 0
   · subst hn
     have hnat := t.naturality (HomologicalComplex.singleObjXSelf (ComplexShape.up ℤ) 0 M).hom
     simp only [Functor.comp_map] at hnat
-    simp only [mapCochainComplexPlusSinglePlusIso, Functor.singleTwist,
+    simp only [mapCochainComplexPlusSinglePlusIso, CategoryTheory.Functor.singleTwist,
       ObjectProperty.FullSubcategory.comp_hom, HomologicalComplex.comp_f]
     dsimp [Stacks.DerivedIndexing.mapSinglePlus, Stacks.DerivedIndexing.singlePlusFunctor]
     dsimp only [Functor.mapCochainComplexPlus, ObjectProperty.lift_map, Functor.comp_map]
@@ -103,7 +103,7 @@ theorem selfMapComplexTwist_single (M : EtaleModules.{u, 0} Λ S) :
         (etaleModuleDirectImage.{u, 0} Λ φ).mapCochainComplexPlus.map
           (mapCochainComplexPlusSinglePlusIso (etaleModuleInverseImage.{u, 0} Λ f) M).hom =
       (mapCochainComplexPlusSinglePlusIso (etaleModuleInverseImage.{u, 0} Λ f) M).hom ≫
-        Functor.singleTwist (etaleModuleDirectImage.{u, 0} Λ φ)
+        CategoryTheory.Functor.singleTwist (etaleModuleDirectImage.{u, 0} Λ φ)
           ((selfMapTwist.{u, 0} Λ f φ w).app M) :=
   homMk_twist_comp_map_singlePlusIso _ _ _ M
 
@@ -118,23 +118,23 @@ theorem selfMapCohomologySingleIso_conj_selfMapCohomologyEndo (M : EtaleModules.
           (selfMapCohomologyEndo.{u, 0} Λ f φ w
             ((Stacks.DerivedIndexing.singlePlusFunctor _ 0).obj M)) ≫
         (selfMapCohomologySingleIso.{u, 0} Λ f M i).hom =
-      ((etaleModuleGlobalSections.{u, 0} Λ Y).rightDerivedPlus i).map
+      ((CategoryTheory.Functor.rightDerivedPlus (etaleModuleGlobalSections.{u, 0} Λ Y) i)).map
           ((selfMapTwist.{u, 0} Λ f φ w).app M) ≫
         (Stacks.DerivedIndexing.rightDerivedPlusEdge (etaleModuleDirectImage.{u, 0} Λ φ)
           (etaleModuleGlobalSections.{u, 0} Λ Y) i).app
           ((etaleModuleInverseImage.{u, 0} Λ f).obj M) ≫
         (Stacks.DerivedIndexing.rightDerivedPlusNatTrans
-          (Functor.twistEdgeIso (etaleModuleDirectImage.{u, 0} Λ φ)
+          (CategoryTheory.Functor.twistEdgeIso (etaleModuleDirectImage.{u, 0} Λ φ)
             (etaleModuleDirectImage.{u, 0} Λ f) (etaleModuleGlobalSections.{u, 0} Λ S)
             (etaleModuleGlobalSections.{u, 0} Λ Y) (selfMapDirectImageComp.{u, 0} Λ f φ w)
             (etaleModuleGlobalSectionsDirectImageIso f Λ)).hom i).app
           ((etaleModuleInverseImage.{u, 0} Λ f).obj M) := by
-  have hL1 := Functor.homologyMap_derivedTwistEndo_single (etaleModuleDirectImage.{u, 0} Λ φ)
+  have hL1 := CategoryTheory.Functor.homologyMap_derivedTwistEndo_single (etaleModuleDirectImage.{u, 0} Λ φ)
     (etaleModuleDirectImage.{u, 0} Λ f) (etaleModuleGlobalSections.{u, 0} Λ S)
     (etaleModuleGlobalSections.{u, 0} Λ Y) (selfMapDirectImageComp.{u, 0} Λ f φ w)
     (etaleModuleGlobalSectionsDirectImageIso f Λ) ((etaleModuleInverseImage.{u, 0} Λ f).obj M)
     ((selfMapTwist.{u, 0} Λ f φ w).app M) i
-  have hnat := Functor.derivedTwistEndo_naturality (etaleModuleDirectImage.{u, 0} Λ φ)
+  have hnat := CategoryTheory.Functor.derivedTwistEndo_naturality (etaleModuleDirectImage.{u, 0} Λ φ)
     (etaleModuleDirectImage.{u, 0} Λ f) (etaleModuleGlobalSections.{u, 0} Λ S)
     (selfMapDirectImageComp.{u, 0} Λ f φ w)
     (mapCochainComplexPlusSinglePlusIso (etaleModuleInverseImage.{u, 0} Λ f) M).hom _ _
@@ -166,7 +166,7 @@ variable (Λ : Type) [CommRing Λ] {Y S : Scheme.{u}} (f : Y ⟶ S) (φ : Y ⟶ 
 (`Stacks.ExtCup.adjunctionExtMap`) and `τ : f^{-1} M ⟶ φ_* f^{-1} M` the self-map twist. -/
 theorem selfMapCohomologySingleIsoExt_conj_selfMapCohomologyEndo
     (M : EtaleModules.{u, 0} Λ S) (i : ℕ)
-    (b : Ext.{u + 1} (Stacks.Cohomology.GlobalSections.constantModuleSheaf Λ Y.smallEtaleTopology)
+    (b : CategoryTheory.Abelian.Ext.{u + 1} (Stacks.Cohomology.GlobalSections.constantModuleSheaf Λ Y.smallEtaleTopology)
       ((etaleModuleInverseImage.{u, 0} Λ f).obj M) i) :
     ((selfMapCohomologySingleIsoExt Λ f M i).hom).hom
         (((forget₂ (ModuleCat.{u + 1} Λ) AddCommGrpCat.{u + 1}).map
@@ -194,7 +194,7 @@ omit [PreservesFiniteColimits (etaleModuleDirectImage.{u, 0} Λ φ)] in
 lax unit of the monoidal inverse image is the comparison of constant sheaves. -/
 theorem adjunctionExtMap_eq_etaleModuleExtRestriction
     (N : EtaleModules.{u, 0} Λ Y) {i : ℕ}
-    (b : Ext.{u + 1} (Stacks.Cohomology.GlobalSections.constantModuleSheaf Λ Y.smallEtaleTopology)
+    (b : CategoryTheory.Abelian.Ext.{u + 1} (Stacks.Cohomology.GlobalSections.constantModuleSheaf Λ Y.smallEtaleTopology)
       ((etaleModuleDirectImage.{u, 0} Λ φ).obj N) i) :
     Stacks.ExtCup.adjunctionExtMap (etaleModuleInverseImage.{u, 0} Λ φ)
         (etaleModuleDirectImage.{u, 0} Λ φ) (etaleModuleInverseImageAdj.{u, 0} Λ φ) N b =
@@ -213,7 +213,7 @@ variable [HasExt.{u + 1} (Sheaf Y.smallEtaleTopology AddCommGrpCat.{u + 1})]
 `φ^{-1}(τ) ≫ ε` of the self-map twist (the canonical `φ^{-1} f^{-1} M ≅ f^{-1} M`). -/
 theorem extForgetSheafH_selfMapCohomologyEndo
     (M : EtaleModules.{u, 0} Λ S) (i : ℕ)
-    (b : Ext.{u + 1} (Stacks.Cohomology.GlobalSections.constantModuleSheaf Λ Y.smallEtaleTopology)
+    (b : CategoryTheory.Abelian.Ext.{u + 1} (Stacks.Cohomology.GlobalSections.constantModuleSheaf Λ Y.smallEtaleTopology)
       ((etaleModuleInverseImage.{u, 0} Λ f).obj M) i) :
     extForgetSheafH Λ Y _ i (((selfMapCohomologySingleIsoExt Λ f M i).hom).hom
         (((forget₂ (ModuleCat.{u + 1} Λ) AddCommGrpCat.{u + 1}).map

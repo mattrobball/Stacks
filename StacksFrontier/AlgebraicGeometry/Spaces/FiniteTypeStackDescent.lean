@@ -44,15 +44,17 @@ base, and it forms fibre product squares with the chosen cartesian lifts.
 * [Stacks Project, Tag 0ADV](https://stacks.math.columbia.edu/tag/0ADV)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 attribute [local implicit_reducible] CategoryTheory.Functor.Fiber
   CategoryTheory.Functor.Fiber.fiberInclusion
 
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
@@ -60,10 +62,10 @@ namespace FiniteTypeSpacesDescent
 
 attribute [local instance] finiteTypeSpacesProjection_isFibered
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-- The underlying presheaf of a finite-type algebraic space over a varying scheme. -/
-def toPresheaf (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S) :
+def toPresheaf (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S) :
     FiniteTypeSpaces B S hS ⥤ (BigFppfOver B S hS)ᵒᵖ ⥤ Type u :=
   (isFiniteTypeSpace B S hS).ι ⋙ Comma.fst _ _ ⋙ ObjectProperty.ι _
 
@@ -113,7 +115,7 @@ theorem isPullback_of_isCartesian {a b : FiniteTypeSpaces B S hS} {V W : BigFppf
   obtain rfl := right_eq_of_isHomLift g φ
   simp only [eqToHom_refl]
   have hc : (spacesProjection B S hS).IsCartesian φ.hom.right φ.hom :=
-    Functor.isCartesian_map_ι (spacesProjection B S hS) (isFiniteTypeSpace B S hS)
+    CategoryTheory.Functor.isCartesian_map_ι (spacesProjection B S hS) (isFiniteTypeSpace B S hS)
       (closedUnderStronglyCartesian_isFiniteTypeSpace B S hS) _ φ hφ
   exact (isPullback_hom_of_isStronglyCartesian B S hS φ.hom inferInstance).flip
 
@@ -124,7 +126,7 @@ theorem isCartesian_of_isPullback {a b : FiniteTypeSpaces B S hS} (φ : a ⟶ b)
     (finiteTypeSpacesProjection B S hS).IsCartesian φ.hom.right φ := by
   have := spacesProjection_isFibered B S hS
   have hlift : IsIso (pullback.lift a.obj.hom φ.hom.left.hom φ.hom.w.symm :
-      a.obj.left.obj ⟶ pullback (yoneda.map φ.hom.right) b.obj.hom) := by
+      a.obj.left.obj ⟶ Limits.pullback (yoneda.map φ.hom.right) b.obj.hom) := by
     have he : h.flip.isoPullback.hom = pullback.lift a.obj.hom φ.hom.left.hom φ.hom.w.symm := by
       apply pullback.hom_ext
       · rw [IsPullback.isoPullback_hom_fst]
@@ -142,7 +144,7 @@ theorem isCartesian_of_isPullback {a b : FiniteTypeSpaces B S hS} (φ : a ⟶ b)
             (schemeSpaceMap φ.hom.right) (ObjectProperty.homMk b.obj.hom))) := hlift
     exact isIso_of_fully_faithful (ObjectProperty.ι _) _
   have hs := (spacesProjection_isStronglyCartesian_iff φ.hom).2 hiso
-  exact Functor.isCartesian_of_isCartesian_map_ι (spacesProjection B S hS)
+  exact CategoryTheory.Functor.isCartesian_of_isCartesian_map_ι (spacesProjection B S hS)
     (isFiniteTypeSpace B S hS) _ φ
     (inferInstance : (spacesProjection B S hS).IsCartesian φ.hom.right φ.hom)
 
@@ -171,7 +173,7 @@ theorem fiberInclusion_map_comp_fibreStructure {V : BigFppfOver B S hS}
 theorem isPullback_pullbackMap {V W : BigFppfOver B S hS}
     (x : (finiteTypeSpacesProjection B S hS).Fiber V) (g : W ⟶ V) :
     IsPullback ((toPresheaf B S hS).map (Functor.IsPreFibered.pullbackMap x.property g))
-      (fibreStructure (Functor.pullbackFiber _ x g)) (fibreStructure x) (yoneda.map g) := by
+      (fibreStructure (CategoryTheory.Functor.pullbackFiber _ x g)) (fibreStructure x) (yoneda.map g) := by
   have := Functor.IsPreFibered.pullbackMap.IsCartesian x.property g
   exact isPullback_of_isCartesian g _ _ _
 
@@ -180,7 +182,7 @@ theorem isPullback_pullbackMap {V W : BigFppfOver B S hS}
 theorem pullbackMap_comp_fibreStructure {V W : BigFppfOver B S hS}
     (x : (finiteTypeSpacesProjection B S hS).Fiber V) (g : W ⟶ V) :
     (toPresheaf B S hS).map (Functor.IsPreFibered.pullbackMap x.property g) ≫ fibreStructure x =
-      fibreStructure (Functor.pullbackFiber _ x g) ≫ yoneda.map g :=
+      fibreStructure (CategoryTheory.Functor.pullbackFiber _ x g) ≫ yoneda.map g :=
   (isPullback_pullbackMap x g).w
 
 /-- The fibre product square of representable presheaves over a fibre product of schemes. -/
@@ -199,7 +201,7 @@ theorem fibreStructure_mk (x : FiniteTypeSpaces B S hS) :
 
 end FiniteTypeSpacesDescent
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- Every descent datum of finite-type algebraic spaces relative to an fppf covering sieve of the
 big fppf site of `S` is effective. -/
@@ -207,9 +209,10 @@ big fppf site of `S` is effective. -/
 theorem finiteTypeSpacesProjection_hasEffectiveDescent :
     haveI : (finiteTypeSpacesProjection B S hS).IsFibered :=
       finiteTypeSpacesProjection_isFibered B S hS
-    (finiteTypeSpacesProjection B S hS).HasEffectiveDescent (BigFppfOver.topology B S hS) :=
+    (CategoryTheory.Functor.HasEffectiveDescent (finiteTypeSpacesProjection B S hS)) (BigFppfOver.topology B S hS) :=
   (finiteTypeSpacesProjection_isStack_of_bootstrap B S hS).hasEffectiveDescent
 
 end AlgebraicGeometry
 
 end
+end Stacks

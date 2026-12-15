@@ -34,7 +34,7 @@ namespace Stacks.Cube
 
 open Stacks.KunnethCech Stacks.TrivialGenerator
 
-variable {k : Type u} [Field k] {A : Over (Spec (.of k))} [GrpObj A] [IsAbelianVariety k A]
+variable {k : Type u} [Field k] {A : Over (Spec (.of k))} [GrpObj A] [AlgebraicGeometry.IsAbelianVariety k A]
 
 /-- An abelian variety is locally Noetherian. -/
 instance isLocallyNoetherian_A : IsLocallyNoetherian A.left :=
@@ -49,8 +49,8 @@ instance isProper_r : IsProper (r A) := by
   change IsProper (pullback.snd (A ⊗ A).hom A.hom); infer_instance
 
 /-- The product `A × A` is integral. -/
-instance isIntegral_B : IsIntegral (B A) := by
-  change IsIntegral (pullback A.hom A.hom); infer_instance
+instance isIntegral_B : AlgebraicGeometry.IsIntegral (B A) := by
+  change AlgebraicGeometry.IsIntegral (Limits.pullback A.hom A.hom); infer_instance
 
 /-- The product `A × A` is locally Noetherian. -/
 instance isLocallyNoetherian_B : IsLocallyNoetherian (B A) :=
@@ -61,12 +61,12 @@ instance flat_B : Flat (A ⊗ A).hom := by
   change Flat (pullback.fst A.hom A.hom ≫ A.hom); infer_instance
 
 /-- The projection `(A × A) × A ⟶ A × A` is geometrically integral. -/
-instance geometricallyIntegral_q : GeometricallyIntegral (pullback.fst (A ⊗ A).hom A.hom) :=
+instance geometricallyIntegral_q : AlgebraicGeometry.GeometricallyIntegral (pullback.fst (A ⊗ A).hom A.hom) :=
   inferInstance
 
 /-- The triple product `(A × A) × A` is integral. -/
-instance isIntegral_P : IsIntegral (P A) := by
-  change IsIntegral (pullback (A ⊗ A).hom A.hom)
+instance isIntegral_P : AlgebraicGeometry.IsIntegral (P A) := by
+  change AlgebraicGeometry.IsIntegral (Limits.pullback (A ⊗ A).hom A.hom)
   exact GeometricallyIntegral.isIntegral_of_isLocallyNoetherian (pullback.fst _ _)
 
 /-- The triple product `(A × A) × A` is proper over `k`. -/
@@ -80,7 +80,7 @@ instance isLocallyNoetherian_P : IsLocallyNoetherian (P A) :=
 /-- **Over an algebraically closed field, the global functions of an integral proper scheme are
 constants.** -/
 theorem surjective_globalSections [IsAlgClosed k] {X : Scheme.{u}} (f : X ⟶ Spec (.of k))
-    [IsIntegral X] [IsProper f] :
+    [AlgebraicGeometry.IsIntegral X] [IsProper f] :
     Function.Surjective ((Scheme.ΓSpecIso (.of k)).inv ≫ f.appTop) := by
   have : IsDomain Γ(X, ⊤) := (isField_of_universallyClosed k f).isDomain
   let : Algebra k Γ(X, ⊤) := ((Scheme.ΓSpecIso (.of k)).inv ≫ f.appTop).hom.toAlgebra
@@ -95,7 +95,7 @@ theorem surjective_globalSections [IsAlgClosed k] {X : Scheme.{u}} (f : X ⟶ Sp
 variable {ι : Type u} [Fintype ι] [DecidableEq ι] (U : ι → A.left.Opens)
   (hUaff : ∀ a, IsAffineOpen (U a)) (hUcov : (⊤ : A.left.Opens) = ⨆ a, U a)
 
-omit [GrpObj A] [IsAbelianVariety k A] [Fintype ι] [DecidableEq ι] in
+omit [GrpObj A] [AlgebraicGeometry.IsAbelianVariety k A] [Fintype ι] [DecidableEq ι] in
 include hUaff in
 /-- If every `U a` is affine, then every member `U a × U b` of the product cover of `A × A` is
 affine. -/
@@ -103,7 +103,7 @@ theorem isAffineOpen_coverB (ab : ι × ι) : IsAffineOpen (coverB U ab) :=
   Stacks.AffineProduct.isAffineOpen_prodOpen (bx A) (bz A) (isPullback_B A) (hUaff ab.1)
     (hUaff ab.2)
 
-omit [GrpObj A] [IsAbelianVariety k A] [Fintype ι] [DecidableEq ι] in
+omit [GrpObj A] [AlgebraicGeometry.IsAbelianVariety k A] [Fintype ι] [DecidableEq ι] in
 include hUaff in
 /-- If every `U a` and `V` are affine, then every member `U a × U b × V` of the induced cover of
 `P_V` is affine. -/
@@ -118,7 +118,7 @@ theorem isAffineOpen_chartCover {V : A.left.Opens} (hV : IsAffineOpen V) (ab : �
   change x ∈ PV V ∧ x ∈ q A ⁻¹ᵁ coverB U ab ↔ x ∈ q A ⁻¹ᵁ coverB U ab ∧ x ∈ r A ⁻¹ᵁ V
   exact and_comm
 
-omit [GrpObj A] [IsAbelianVariety k A] [Fintype ι] [DecidableEq ι] in
+omit [GrpObj A] [AlgebraicGeometry.IsAbelianVariety k A] [Fintype ι] [DecidableEq ι] in
 include hUcov in
 /-- If the `U a` cover `A`, then the opens `U a × U b × V` cover `P_V`. -/
 theorem chartCover_cov (V : A.left.Opens) :
@@ -133,7 +133,7 @@ theorem chartCover_cov (V : A.left.Opens) :
 variable (N : (P A).Modules)
   [hN : AlgebraicGeometry.SheafOfModules.IsInvertible (P A).presheaf (P A).ringCatSheaf.property N]
 
-omit [GrpObj A] [IsAbelianVariety k A] in
+omit [GrpObj A] [AlgebraicGeometry.IsAbelianVariety k A] in
 /-- The restriction of an invertible module `N` on `(A × A) × A` to `P_V` is invertible. -/
 theorem isInvertible_chartModule (V : A.left.Opens) :
     AlgebraicGeometry.SheafOfModules.IsInvertible (PV V).toScheme.presheaf
@@ -159,7 +159,7 @@ theorem chartHyp {V : A.left.Opens} (hV : IsAffineOpen V) : ChartHyp hV U N := b
       (isInvertible_chartModule N V)
   have : IsProper (chartMap hV) := by unfold chartMap; infer_instance
   have : Flat (chartMap hV) := by unfold chartMap; infer_instance
-  have hfl : Scheme.Modules.IsFiniteLocallyFree (chartModule N V) :=
+  have hfl : AlgebraicGeometry.Scheme.Modules.IsFiniteLocallyFree (chartModule N V) :=
     Stacks.Algebraization.isFiniteLocallyFree_of_isInvertible_scheme _ _
   exact
   { sep := inferInstance
@@ -167,7 +167,7 @@ theorem chartHyp {V : A.left.Opens} (hV : IsAffineOpen V) : ChartHyp hV U N := b
     qcoh := inferInstance
     coh := Stacks.AlgebraicGeometry.CoherentKernel.isCoherent_of_isInvertible _ _
     flat := by
-      have := (Scheme.Modules.isFiniteLocallyFree_iff (chartModule N V)).mp hfl
+      have := (AlgebraicGeometry.Scheme.Modules.isFiniteLocallyFree_iff (chartModule N V)).mp hfl
       exact AlgebraicGeometry.VectorBundleCodimensionOne.isFlatOver_of_isFiniteLocallyFree _ _
     aff := isAffineOpen_chartCover U hUaff hV
     cov := chartCover_cov U hUcov V }

@@ -670,7 +670,7 @@ end Twist
 
 section FdLevel
 
-open CategoryTheory.Limits
+open _root_.CategoryTheory.Limits
 
 variable (g : S' ⟶ S)
   (A : SheafOfModules.GradedAlgebra.{u, u} (structureRingSheaf S.toRingedSpace)) (d : ℤ)
@@ -704,18 +704,18 @@ def Fd.baseChangeUp {T : Scheme.{u}} (ξ : Fd (baseAlgebra g A) d T) : Fd A d T 
 /-- **The inverse map, on the classes of quadruples over a fixed factorization**: a class of
 quadruples for `(S, 𝒜)` over `g ∘ f'` gives a point of `F'_d(T)` over `f'`. -/
 def Fd.baseChangeDownQ {T : Scheme.{u}} (f' : T ⟶ S')
-    (q : Quotient (Quadruple.setoid (f' ≫ g) A d)) : Fd (baseAlgebra g A) d T :=
+    (q : _root_.Quotient (Quadruple.setoid (f' ≫ g) A d)) : Fd (baseAlgebra g A) d T :=
   ⟨f', Quotient.map (fun P : Quadruple (f' ≫ g) A d => P.baseChangeDown g f' A d)
       (fun _ _ h => Quadruple.strictlyEquivalent_baseChangeDown g f' A d h) q⟩
 
 /-- The morphism to `S'` recorded by the inverse map is the chosen factorization. -/
 @[simp] theorem Fd.baseChangeDownQ_fst {T : Scheme.{u}} (f' : T ⟶ S')
-    (q : Quotient (Quadruple.setoid (f' ≫ g) A d)) :
+    (q : _root_.Quotient (Quadruple.setoid (f' ≫ g) A d)) :
     (Fd.baseChangeDownQ g A d f' q).1 = f' := rfl
 
 /-- The two maps on classes are inverse, in one direction. -/
 theorem Fd.baseChangeUp_baseChangeDownQ {T : Scheme.{u}} (f' : T ⟶ S')
-    (q : Quotient (Quadruple.setoid (f' ≫ g) A d)) :
+    (q : _root_.Quotient (Quadruple.setoid (f' ≫ g) A d)) :
     Fd.baseChangeUp g A d (Fd.baseChangeDownQ g A d f' q) = ⟨f' ≫ g, q⟩ := by
   induction q using Quotient.ind with
   | _ P => exact congrArg (Fd.mk (f' ≫ g)) (Quadruple.baseChangeUp_baseChangeDown g f' A d P)
@@ -847,7 +847,7 @@ only transport the comparison needs. -/
 theorem Fd.baseChangeUp_baseChangeDownQ_cast {T : Scheme.{u}} (f' : T ⟶ S') (ξ : Fd A d T)
     (h : f' ≫ g = ξ.1) :
     Fd.baseChangeUp g A d (Fd.baseChangeDownQ g A d f'
-        (cast (congrArg (fun f => Quotient (Quadruple.setoid f A d)) h.symm) ξ.2)) = ξ := by
+        (cast (congrArg (fun f => _root_.Quotient (Quadruple.setoid f A d)) h.symm) ξ.2)) = ξ := by
   obtain ⟨f, q⟩ := ξ
   obtain rfl : f' ≫ g = f := h
   exact Fd.baseChangeUp_baseChangeDownQ g A d f' q
@@ -862,7 +862,7 @@ def Fd.baseFibreEquiv (T : Scheme.{u}) :
       {p : ULift.{u + 1, u} (T ⟶ S') × Fd A d T // p.1.down ≫ g = p.2.1} where
   toFun ξ := ⟨(ULift.up ξ.1, Fd.baseChangeUp g A d ξ), rfl⟩
   invFun p := Fd.baseChangeDownQ g A d p.val.1.down
-    (cast (congrArg (fun f => Quotient (Quadruple.setoid f A d)) p.property.symm) p.val.2.2)
+    (cast (congrArg (fun f => _root_.Quotient (Quadruple.setoid f A d)) p.property.symm) p.val.2.2)
   left_inv ξ := Fd.baseChangeDownQ_baseChangeUp g A d ξ
   right_inv p := Subtype.ext (Prod.ext rfl
     (Fd.baseChangeUp_baseChangeDownQ_cast g A d p.val.1.down p.val.2 p.property))

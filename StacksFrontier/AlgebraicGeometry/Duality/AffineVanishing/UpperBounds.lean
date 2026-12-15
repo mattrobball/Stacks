@@ -121,10 +121,10 @@ namespace CategoryTheory.Pretriangulated
 /-- **Being a derived limit is invariant under isomorphism of the limit object.** If `K` is a
 derived limit of the tower `F` and `K ≅ K'`, then `K'` is one too: transport the distinguished
 triangle presenting `K` along the isomorphism. -/
-theorem isDerivedLimit_of_iso {D : Type*} [Category D] [HasZeroObject D] [HasShift D ℤ]
+theorem _root_.Stacks.CategoryTheory.Pretriangulated.isDerivedLimit_of_iso {D : Type*} [Category D] [HasZeroObject D] [HasShift D ℤ]
     [Preadditive D] [∀ n : ℤ, (shiftFunctor D n).Additive] [Pretriangulated D]
     (F : ℕᵒᵖ ⥤ D) [HasProduct fun n : ℕ ↦ F.obj ⟨n⟩] {K K' : D}
-    (hK : IsDerivedLimit F K) (e : K ≅ K') : IsDerivedLimit F K' := by
+    (hK : Stacks.CategoryTheory.Pretriangulated.IsDerivedLimit F K) (e : K ≅ K') : Stacks.CategoryTheory.Pretriangulated.IsDerivedLimit F K' := by
   obtain ⟨p, δ, h⟩ := hK
   refine ⟨e.inv ≫ p, δ ≫ (shiftFunctor D (1 : ℤ)).map e.hom, ?_⟩
   let T := Triangle.mk p
@@ -270,7 +270,7 @@ the bounded below right derived functor of `F`, which
 `Stacks.Perfect.CechAugmentation.nonempty_obj_iso_rightDerivedFunctorPlus` does; the general
 degree follows because `R` commutes with the shift. -/
 theorem isLE_obj_singleFunctor_obj (M : A) (d : ℤ)
-    (hM : ∀ p : ℤ, d < p → IsZero ((F.rightDerivedPlus p).obj M)) (n : ℤ) :
+    (hM : ∀ p : ℤ, d < p → IsZero (((CategoryTheory.Functor.rightDerivedPlus F p)).obj M)) (n : ℤ) :
     (R.obj ((DerivedCategory.singleFunctor A n).obj M)).IsLE (n + d) := by
   obtain ⟨e⟩ := Stacks.Perfect.CechAugmentation.nonempty_obj_iso_rightDerivedFunctorPlus
     F R β hcomp ((DerivedCategory.Plus.singleFunctor A 0).obj M) 0 (by
@@ -401,7 +401,7 @@ theorem isLE_pi (E : ℕ → DerivedCategory B) (b : ℤ) (hE : ∀ n, (E n).IsL
 derived limit sits in a distinguished triangle whose other two vertices are the product of the
 tower and its shift by `-1`, so it inherits the bound of the product up to one degree. -/
 theorem isLE_of_isDerivedLimit (E : ℕᵒᵖ ⥤ DerivedCategory B) (L : DerivedCategory B)
-    (hL : IsDerivedLimit E L) (b : ℤ) (hE : ∀ n : ℕ, (E.obj ⟨n⟩).IsLE b) :
+    (hL : CategoryTheory.Pretriangulated.IsDerivedLimit E L) (b : ℤ) (hE : ∀ n : ℕ, (E.obj ⟨n⟩).IsLE b) :
     L.IsLE (b + 1) := by
   obtain ⟨p, δ, hT⟩ := hL
   have hp := isLE_pi (fun n : ℕ ↦ E.obj ⟨n⟩) b hE
@@ -435,7 +435,7 @@ A *uniform* bound on the tower is what makes this true: a derived limit of objec
 is bounded below need not be bounded below. -/
 theorem isGE_of_isDerivedLimit {B : Type*} [Category B] [Abelian B] [HasDerivedCategory B]
     (E : ℕᵒᵖ ⥤ DerivedCategory B) [HasProduct fun n : ℕ ↦ E.obj ⟨n⟩] (L : DerivedCategory B)
-    (hL : IsDerivedLimit E L) (b : ℤ) (hE : ∀ n : ℕ, (E.obj ⟨n⟩).IsGE b) :
+    (hL : CategoryTheory.Pretriangulated.IsDerivedLimit E L) (b : ℤ) (hE : ∀ n : ℕ, (E.obj ⟨n⟩).IsGE b) :
     L.IsGE b := by
   obtain ⟨p, δ, hT⟩ := hL
   have hp : (∏ᶜ fun n : ℕ ↦ E.obj ⟨n⟩).IsGE b :=
@@ -465,7 +465,7 @@ attribute [local instance] HasDerivedCategory.standard
 
 /-- Quasi-coherence holds of a zero module: the free module on the empty index set is zero and is
 quasi-coherent. -/
-theorem containsZero_isQuasicoherent (X : Scheme.{u}) :
+theorem _root_.Stacks.AlgebraicGeometry.containsZero_isQuasicoherent (X : Scheme.{u}) :
     (SheafOfModules.isQuasicoherent X.ringCatSheaf).ContainsZero := by
   refine ⟨SheafOfModules.free (R := X.ringCatSheaf) (PEmpty : Type u), ?_, inferInstance⟩
   rw [IsZero.iff_id_eq_zero]
@@ -481,13 +481,13 @@ exists because every `τ_{≥ -n}E` is bounded below ([Stacks, Tag 0BK7]), the c
 `Stacks.DerivedLimit.truncGETowerCone` lifts through the triangle presenting `L` by
 `Stacks.DerivedLimit.truncGETowerCone_comp_diff`, and that lift is invertible, so `E` is a
 derived limit too. -/
-theorem isDerivedLimit_truncGETower (X : Scheme.{u})
+theorem _root_.Stacks.AlgebraicGeometry.isDerivedLimit_truncGETower (X : Scheme.{u})
     (E : DerivedCategory (SheafOfModules.{u} X.ringCatSheaf))
     (hE : ∀ i : ℤ, ((DerivedCategory.homologyFunctor
       (SheafOfModules.{u} X.ringCatSheaf) i).obj E).IsQuasicoherent) :
-    IsDerivedLimit (truncGETower (SheafOfModules.{u} X.ringCatSheaf) E) E := by
+    Stacks.CategoryTheory.Pretriangulated.IsDerivedLimit (truncGETower (SheafOfModules.{u} X.ringCatSheaf) E) E := by
   obtain ⟨hprod, L, hL⟩ :=
-    DerivedCategory.exists_isDerivedLimit_of_forall_isGE
+    Stacks.DerivedCategory.exists_isDerivedLimit_of_forall_isGE
       (truncGETower (SheafOfModules.{u} X.ringCatSheaf) E)
       (fun n ↦ ⟨-(n : ℤ), by
         rw [truncGETower_obj]
@@ -496,9 +496,9 @@ theorem isDerivedLimit_truncGETower (X : Scheme.{u})
   obtain ⟨c, hc⟩ := (Triangle.mk p _ δ).coyoneda_exact₂ hT
     (truncGETowerCone E) (truncGETowerCone_comp_diff E)
   change truncGETowerCone E = c ≫ p at hc
-  have hciso : IsIso c := isIso_to_isDerivedLimit_truncGETower X E hE L c p δ hT
+  have hciso : IsIso c := Stacks.AlgebraicGeometry.isIso_to_isDerivedLimit_truncGETower X E hE L c p δ hT
     (fun n ↦ by rw [← Category.assoc, ← hc]; exact truncGETowerCone_comp_π E n)
-  exact isDerivedLimit_of_iso _ ⟨p, δ, hT⟩ (asIso c).symm
+  exact Stacks.CategoryTheory.Pretriangulated.isDerivedLimit_of_iso _ ⟨p, δ, hT⟩ (asIso c).symm
 
 section Bounds
 
@@ -528,14 +528,14 @@ below ([Stacks, Tag 08D3]), `RF` carries that derived limit to a derived limit
 ([Stacks, Tag 08U1]), each `RF(τ_{≥ -n}E)` lives in degrees `≤ b + N - 1` because `τ_{≥ -n}E` is
 bounded, and a derived limit of such a tower lives in degrees `≤ b + N`. -/
 @[stacks 08D4 "part (3), upper bound"]
-theorem isLE_rightDerivedFunctor_obj_of_isZero_rightDerivedPlus (N : ℕ)
+theorem _root_.Stacks.AlgebraicGeometry.isLE_rightDerivedFunctor_obj_of_isZero_rightDerivedPlus (N : ℕ)
     (hRF : ∀ M : SheafOfModules.{u} X.ringCatSheaf, M.IsQuasicoherent →
-      ∀ p : ℤ, (N : ℤ) ≤ p → IsZero ((F.rightDerivedPlus p).obj M))
+      ∀ p : ℤ, (N : ℤ) ≤ p → IsZero (((Stacks.CategoryTheory.Functor.rightDerivedPlus F p)).obj M))
     (E : DerivedCategory (SheafOfModules.{u} X.ringCatSheaf))
     (hcoh : ∀ i : ℤ, ((DerivedCategory.homologyFunctor
       (SheafOfModules.{u} X.ringCatSheaf) i).obj E).IsQuasicoherent)
     (b : ℤ) (hE : E.IsLE b) : (RF.obj E).IsLE (b + (N : ℤ) - 1) := by
-  have hP := containsZero_isQuasicoherent X
+  have hP := Stacks.AlgebraicGeometry.containsZero_isQuasicoherent X
   let _ := Functor.IsRightDerivedFunctor.commShift RF alpha
     (HomotopyCategory.quasiIso (SheafOfModules.{u} X.ringCatSheaf) (ComplexShape.up ℤ)) ℤ
   have := Stacks.Perfect.CechAugmentation.isTriangulated_of_isRightDerivedFunctor F RF alpha
@@ -554,10 +554,10 @@ theorem isLE_rightDerivedFunctor_obj_of_isZero_rightDerivedPlus (N : ℕ)
           ((DerivedCategory.homologyFunctor (SheafOfModules.{u} X.ringCatSheaf) i).obj K)) →
       ∀ c : ℤ, K.IsLE c → (RF.obj K).IsLE (c + (N : ℤ)) := by
     intro K hK c hc
-    obtain ⟨p, hp⟩ := isDerivedLimit_truncGETower X K hK
+    obtain ⟨p, hp⟩ := Stacks.AlgebraicGeometry.isDerivedLimit_truncGETower X K hK
     obtain ⟨hp', δ, hδ⟩ := Stacks.Injectives.isDerivedLimit_map_rightDerivedFunctor
       F RF alpha (truncGETower (SheafOfModules.{u} X.ringCatSheaf) K) K p hp
-    have hlim' : IsDerivedLimit
+    have hlim' : Stacks.CategoryTheory.Pretriangulated.IsDerivedLimit
         (truncGETower (SheafOfModules.{u} X.ringCatSheaf) K ⋙ RF) (RF.obj K) := ⟨_, δ, hδ⟩
     have hbound : ∀ n : ℕ,
         ((truncGETower (SheafOfModules.{u} X.ringCatSheaf) K ⋙ RF).obj ⟨n⟩).IsLE
@@ -603,17 +603,17 @@ first vertex has `RF`-image in degrees `≤ a - 1 + N - 1 = b - 1` by part (3), 
 `H^{i+1}` vanish there for `i ≥ b`, and the long exact homology sequence makes the second map
 invertible on `H^i`. -/
 @[stacks 08D4 "part (2)"]
-theorem isIso_homologyFunctor_map_rightDerivedFunctor_truncGEπ_of_isZero_rightDerivedPlus
+theorem _root_.Stacks.AlgebraicGeometry.isIso_homologyFunctor_map_rightDerivedFunctor_truncGEπ_of_isZero_rightDerivedPlus
     (N : ℕ)
     (hRF : ∀ M : SheafOfModules.{u} X.ringCatSheaf, M.IsQuasicoherent →
-      ∀ p : ℤ, (N : ℤ) ≤ p → IsZero ((F.rightDerivedPlus p).obj M))
+      ∀ p : ℤ, (N : ℤ) ≤ p → IsZero (((Stacks.CategoryTheory.Functor.rightDerivedPlus F p)).obj M))
     (E : DerivedCategory (SheafOfModules.{u} X.ringCatSheaf))
     (hE : ∀ i : ℤ, ((DerivedCategory.homologyFunctor
       (SheafOfModules.{u} X.ringCatSheaf) i).obj E).IsQuasicoherent)
     (b i : ℤ) (hi : b ≤ i) :
     IsIso ((DerivedCategory.homologyFunctor B i).map
       (RF.map ((DerivedCategory.TStructure.t.truncGEπ (b - (N : ℤ) + 1)).app E))) := by
-  have hP := containsZero_isQuasicoherent X
+  have hP := Stacks.AlgebraicGeometry.containsZero_isQuasicoherent X
   let _ := Functor.IsRightDerivedFunctor.commShift RF alpha
     (HomotopyCategory.quasiIso (SheafOfModules.{u} X.ringCatSheaf) (ComplexShape.up ℤ)) ℤ
   have := Stacks.Perfect.CechAugmentation.isTriangulated_of_isRightDerivedFunctor F RF alpha
@@ -625,7 +625,7 @@ theorem isIso_homologyFunctor_map_rightDerivedFunctor_truncGEπ_of_isZero_rightD
   have hl : T.obj₁.IsLE (a - 1 + (N : ℤ) - 1) := by
     have hLE : ((DerivedCategory.TStructure.t.truncLE (a - 1)).obj E).IsLE (a - 1) :=
       inferInstance
-    exact isLE_rightDerivedFunctor_obj_of_isZero_rightDerivedPlus X F RF alpha N hRF _
+    exact Stacks.AlgebraicGeometry.isLE_rightDerivedFunctor_obj_of_isZero_rightDerivedPlus X F RF alpha N hRF _
       (prop_homologyFunctor_truncLE_obj (SheafOfModules.isQuasicoherent X.ringCatSheaf)
         E hE (a - 1)) (a - 1) hLE
   have hz := T.obj₁.isZero_of_isLE (a - 1 + (N : ℤ) - 1) i (by omega)

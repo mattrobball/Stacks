@@ -57,8 +57,8 @@ containing the images of these, which is how it is stated in
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry
-open AlgebraicGeometry.ProperFlatFibreEulerCharacteristic
-open AlgebraicGeometry.TwoStepTower
+open _root_.Stacks.AlgebraicGeometry.ProperFlatFibreEulerCharacteristic
+open _root_.Stacks.AlgebraicGeometry.TwoStepTower
 open Stacks.AlgebraicGeometry.ProjPolyChart (polyGrading projToSpecCoeff)
 open Stacks.Examples.HironakaThreefold Stacks.Examples.HironakaConicChart
 open Stacks.Examples.HironakaLocalModel (centreIdeal curveIdeal)
@@ -125,22 +125,22 @@ theorem lineι_mem_supportSet (y : Spec (CommRingCat.of (Polynomial k))) :
 
 /-- The exceptional divisor `E₂` of the second blow-up lies over the second centre `V(J)`. -/
 theorem modelTower_exceptional_mem_supportSet
-    (x : exceptionalDivisor (strictCentre (centreIdeal k) (curveIdeal k))) :
-    modelTower k ((exceptionalIdeal (strictCentre (centreIdeal k) (curveIdeal k))).subschemeι x) ∈
+    (x : AlgebraicGeometry.exceptionalDivisor (strictCentre (centreIdeal k) (curveIdeal k))) :
+    modelTower k ((AlgebraicGeometry.exceptionalIdeal (strictCentre (centreIdeal k) (curveIdeal k))).subschemeι x) ∈
       (modelIdealSheafJ k).supportSet := by
-  have hw : blowUpToBase (strictCentre (centreIdeal k) (curveIdeal k))
-      ((exceptionalIdeal (strictCentre (centreIdeal k) (curveIdeal k))).subschemeι x) ∈
+  have hw : AlgebraicGeometry.blowUpToBase (strictCentre (centreIdeal k) (curveIdeal k))
+      ((AlgebraicGeometry.exceptionalIdeal (strictCentre (centreIdeal k) (curveIdeal k))).subschemeι x) ∈
         ((strictCentre (centreIdeal k) (curveIdeal k)).support :
-          Set (blowUp (centreIdeal k))) := by
+          Set (AlgebraicGeometry.blowUp (centreIdeal k))) := by
     rw [← Scheme.IdealSheafData.range_subschemeι]
     refine ⟨Stacks.AlgebraicGeometry.exceptionalSubschemeMap
       (strictCentre (centreIdeal k) (curveIdeal k)) x, ?_⟩
     have h := Scheme.IdealSheafData.subschemeMap_subschemeι
-      (exceptionalIdeal (strictCentre (centreIdeal k) (curveIdeal k)))
+      (AlgebraicGeometry.exceptionalIdeal (strictCentre (centreIdeal k) (curveIdeal k)))
       (strictCentre (centreIdeal k) (curveIdeal k))
-      (blowUpToBase (strictCentre (centreIdeal k) (curveIdeal k)))
+      (AlgebraicGeometry.blowUpToBase (strictCentre (centreIdeal k) (curveIdeal k)))
       ((strictCentre (centreIdeal k) (curveIdeal k)).le_map_comap
-        (blowUpToBase (strictCentre (centreIdeal k) (curveIdeal k))))
+        (AlgebraicGeometry.blowUpToBase (strictCentre (centreIdeal k) (curveIdeal k))))
     rw [← Scheme.Hom.comp_apply (Stacks.AlgebraicGeometry.exceptionalSubschemeMap
       (strictCentre (centreIdeal k) (curveIdeal k))), h, Scheme.Hom.comp_apply]
   obtain ⟨y, hy⟩ := HironakaLocalModel.support_strictCentre_subset_range_chartι_one k hw
@@ -151,8 +151,8 @@ theorem modelTower_exceptional_mem_supportSet
   rw [HironakaLocalModel.chartι_mem_support_strictCentre_iff,
     HironakaLocalModel.comap_chartι_one_strictCentre,
     HironakaLocalModel.mem_support_idealSheafOf_iff] at hy'
-  change blowUpToBase (centreIdeal k) (blowUpToBase (strictCentre (centreIdeal k) (curveIdeal k))
-      ((exceptionalIdeal (strictCentre (centreIdeal k) (curveIdeal k))).subschemeι x)) ∈
+  change AlgebraicGeometry.blowUpToBase (centreIdeal k) (AlgebraicGeometry.blowUpToBase (strictCentre (centreIdeal k) (curveIdeal k))
+      ((AlgebraicGeometry.exceptionalIdeal (strictCentre (centreIdeal k) (curveIdeal k))).subschemeι x)) ∈
     (curveIdeal k).supportSet
   rw [← hy, ← Scheme.Hom.comp_apply (HironakaLocalModel.chartι k 1),
     HironakaLocalModel.chartι_comp_blowUpToBase,
@@ -177,27 +177,27 @@ theorem modelTower_exceptional_mem_supportSet
 fibre of the exceptional family `E₂ ⟶ V(J')` of the second blow-up. -/
 theorem exists_isPullback_exceptionalSubschemeMap_of_modelKPoint (d : Fin 3 → k)
     (hd0 : d 0 = d 1 ^ 2) (hd2 : d 2 = 0) (hd1 : d 1 ≠ 0) {F : Scheme.{u}}
-    (q : F ⟶ blowUp (strictCentre (centreIdeal k) (curveIdeal k))) (g : F ⟶ Spec (.of k))
+    (q : F ⟶ AlgebraicGeometry.blowUp (strictCentre (centreIdeal k) (curveIdeal k))) (g : F ⟶ Spec (.of k))
     (hq : IsPullback q g (strictTower (centreIdeal k) (curveIdeal k)) (modelKPoint k d)) :
-    ∃ q₁ : F ⟶ exceptionalDivisor (strictCentre (centreIdeal k) (curveIdeal k)),
-      q₁ ≫ (exceptionalIdeal (strictCentre (centreIdeal k) (curveIdeal k))).subschemeι = q ∧
+    ∃ q₁ : F ⟶ AlgebraicGeometry.exceptionalDivisor (strictCentre (centreIdeal k) (curveIdeal k)),
+      q₁ ≫ (AlgebraicGeometry.exceptionalIdeal (strictCentre (centreIdeal k) (curveIdeal k))).subschemeι = q ∧
       IsPullback q₁ g (Stacks.AlgebraicGeometry.exceptionalSubschemeMap
         (strictCentre (centreIdeal k) (curveIdeal k)))
         (HironakaLocalModel.strictLinePoint k (d 1)) := by
   have hq' := hq
   have hbot := HironakaLocalModel.isPullback_strictLinePoint_blowUpToBase k d hd0 hd2 hd1
-  have hc : (q ≫ blowUpToBase (strictCentre (centreIdeal k) (curveIdeal k))) ≫
-      blowUpToBase (centreIdeal k) = g ≫ modelKPoint k d := by
+  have hc : (q ≫ AlgebraicGeometry.blowUpToBase (strictCentre (centreIdeal k) (curveIdeal k))) ≫
+      AlgebraicGeometry.blowUpToBase (centreIdeal k) = g ≫ modelKPoint k d := by
     rw [Category.assoc]
     exact hq'.w
-  have hw : q ≫ blowUpToBase (strictCentre (centreIdeal k) (curveIdeal k)) =
+  have hw : q ≫ AlgebraicGeometry.blowUpToBase (strictCentre (centreIdeal k) (curveIdeal k)) =
       g ≫ HironakaLocalModel.strictLinePoint k (d 1) ≫
         (strictCentre (centreIdeal k) (curveIdeal k)).subschemeι := by
     have hl := hbot.lift_snd _ g hc
     have hf := hbot.lift_fst _ g hc
     rw [Category.comp_id] at hl
     rw [← hf, hl]
-  have htop : IsPullback q g (blowUpToBase (strictCentre (centreIdeal k) (curveIdeal k)))
+  have htop : IsPullback q g (AlgebraicGeometry.blowUpToBase (strictCentre (centreIdeal k) (curveIdeal k)))
       (HironakaLocalModel.strictLinePoint k (d 1) ≫
         (strictCentre (centreIdeal k) (curveIdeal k)).subschemeι) :=
     IsPullback.of_bot (by rw [Category.comp_id]; exact hq') hw hbot
@@ -220,12 +220,12 @@ theorem eulerSum_add_eq_two_of_opens_of_nodal {ZO : Scheme.{u}} (qO : ZO ⟶ mod
     (IA IB : ZO.IdealSheafData) (hinf : IA ⊓ IB = ⊥) (hsup : IsIso ((IA ⊔ IB).subschemeι ≫ gO))
     (o' : Spec (.of k) ⟶ (strictCentre (modelIdealSheafI k) (modelIdealSheafJ k)).subscheme)
     (hB : ∀ {F' : Scheme.{u}}
-      (q' : F' ⟶ exceptionalDivisor (strictCentre (modelIdealSheafI k) (modelIdealSheafJ k)))
+      (q' : F' ⟶ AlgebraicGeometry.exceptionalDivisor (strictCentre (modelIdealSheafI k) (modelIdealSheafJ k)))
       (g' : F' ⟶ Spec (.of k)),
       IsPullback q' g' (Stacks.AlgebraicGeometry.exceptionalSubschemeMap
         (strictCentre (modelIdealSheafI k) (modelIdealSheafJ k))) o' →
       ∃ e : IB.subscheme ≅ F',
-        e.hom ≫ q' ≫ (exceptionalIdeal
+        e.hom ≫ q' ≫ (AlgebraicGeometry.exceptionalIdeal
           (strictCentre (modelIdealSheafI k) (modelIdealSheafJ k))).subschemeι =
             IB.subschemeι ≫ qO ∧
           e.hom ≫ g' = IB.subschemeι ≫ gO)
@@ -248,7 +248,7 @@ theorem eulerSum_add_eq_two_of_opens_of_nodal {ZO : Scheme.{u}} (qO : ZO ⟶ mod
   have : IsProper gO := MorphismProperty.IsStableUnderBaseChange.of_isPullback
     (P := @IsProper) sqO (HironakaLocalModel.isProper_strictTower k)
   -- the family over the line `V(I)` and the exceptional family over `V(J')`, mapped into `W`
-  have hL : ∀ x : (pullback (strictTower (centreIdeal k) (curveIdeal k))
+  have hL : ∀ x : (Limits.pullback (strictTower (centreIdeal k) (curveIdeal k))
       (HironakaLocalModel.lineι k) : Scheme.{u}),
       modelTower k (pullback.fst (strictTower (centreIdeal k) (curveIdeal k))
         (HironakaLocalModel.lineι k) x) ∈
@@ -259,8 +259,8 @@ theorem eulerSum_add_eq_two_of_opens_of_nodal {ZO : Scheme.{u}} (qO : ZO ⟶ mod
     rw [← Scheme.Hom.comp_apply (pullback.fst (strictTower (centreIdeal k) (curveIdeal k))
       (HironakaLocalModel.lineι k)), pullback.condition, Scheme.Hom.comp_apply]
     exact lineι_mem_supportSet k _
-  have hE : ∀ x : exceptionalDivisor (strictCentre (centreIdeal k) (curveIdeal k)),
-      modelTower k ((exceptionalIdeal (strictCentre (centreIdeal k)
+  have hE : ∀ x : AlgebraicGeometry.exceptionalDivisor (strictCentre (centreIdeal k) (curveIdeal k)),
+      modelTower k ((AlgebraicGeometry.exceptionalIdeal (strictCentre (centreIdeal k)
         (curveIdeal k))).subschemeι x) ∈
         (modelIdealSheafI k).supportSet ∪ (modelIdealSheafJ k).supportSet :=
     fun x => Or.inr (modelTower_exceptional_mem_supportSet k x)
@@ -273,34 +273,34 @@ theorem eulerSum_add_eq_two_of_opens_of_nodal {ZO : Scheme.{u}} (qO : ZO ⟶ mod
       (HironakaLocalModel.lineι k) ≫ tQ)
     (fun x => hWQ _ (hL x))
   obtain ⟨eP, heP⟩ := exists_comp_ι_eq_of_forall_mem W
-    ((exceptionalIdeal (strictCentre (centreIdeal k) (curveIdeal k))).subschemeι ≫ tP)
+    ((AlgebraicGeometry.exceptionalIdeal (strictCentre (centreIdeal k) (curveIdeal k))).subschemeι ≫ tP)
     (fun x => hWP _ (hE x))
   obtain ⟨eQ, heQ⟩ := exists_comp_ι_eq_of_forall_mem W
-    ((exceptionalIdeal (strictCentre (centreIdeal k) (curveIdeal k))).subschemeι ≫ tQ)
+    ((AlgebraicGeometry.exceptionalIdeal (strictCentre (centreIdeal k) (curveIdeal k))).subschemeι ≫ tQ)
     (fun x => hWQ _ (hE x))
   -- invertibility of the restrictions of `H`
   have iLP : SheafOfModules.IsInvertible
-      (pullback (strictTower (centreIdeal k) (curveIdeal k))
+      (Limits.pullback (strictTower (centreIdeal k) (curveIdeal k))
         (HironakaLocalModel.lineι k)).presheaf
-      (pullback (strictTower (centreIdeal k) (curveIdeal k))
+      (Limits.pullback (strictTower (centreIdeal k) (curveIdeal k))
         (HironakaLocalModel.lineι k)).ringCatSheaf.property
       ((Scheme.Modules.pullback lP).obj H) :=
     Stacks.AlgebraicGeometry.AmpleLimit.algebraicGeometryIsInvertible_pullback _ _
   have iLQ : SheafOfModules.IsInvertible
-      (pullback (strictTower (centreIdeal k) (curveIdeal k))
+      (Limits.pullback (strictTower (centreIdeal k) (curveIdeal k))
         (HironakaLocalModel.lineι k)).presheaf
-      (pullback (strictTower (centreIdeal k) (curveIdeal k))
+      (Limits.pullback (strictTower (centreIdeal k) (curveIdeal k))
         (HironakaLocalModel.lineι k)).ringCatSheaf.property
       ((Scheme.Modules.pullback lQ).obj H) :=
     Stacks.AlgebraicGeometry.AmpleLimit.algebraicGeometryIsInvertible_pullback _ _
   have iEP : SheafOfModules.IsInvertible
-      (exceptionalDivisor (strictCentre (centreIdeal k) (curveIdeal k))).presheaf
-      (exceptionalDivisor (strictCentre (centreIdeal k) (curveIdeal k))).ringCatSheaf.property
+      (AlgebraicGeometry.exceptionalDivisor (strictCentre (centreIdeal k) (curveIdeal k))).presheaf
+      (AlgebraicGeometry.exceptionalDivisor (strictCentre (centreIdeal k) (curveIdeal k))).ringCatSheaf.property
       ((Scheme.Modules.pullback eP).obj H) :=
     Stacks.AlgebraicGeometry.AmpleLimit.algebraicGeometryIsInvertible_pullback _ _
   have iEQ : SheafOfModules.IsInvertible
-      (exceptionalDivisor (strictCentre (centreIdeal k) (curveIdeal k))).presheaf
-      (exceptionalDivisor (strictCentre (centreIdeal k) (curveIdeal k))).ringCatSheaf.property
+      (AlgebraicGeometry.exceptionalDivisor (strictCentre (centreIdeal k) (curveIdeal k))).presheaf
+      (AlgebraicGeometry.exceptionalDivisor (strictCentre (centreIdeal k) (curveIdeal k))).ringCatSheaf.property
       ((Scheme.Modules.pullback eQ).obj H) :=
     Stacks.AlgebraicGeometry.AmpleLimit.algebraicGeometryIsInvertible_pullback _ _
   -- the family over the line is proper and flat over a connected base
@@ -321,7 +321,7 @@ theorem eulerSum_add_eq_two_of_opens_of_nodal {ZO : Scheme.{u}} (qO : ZO ⟶ mod
   obtain ⟨eB, heB₁', heB₂⟩ := hB _ _ sqB
   have heB₁ : eB.hom ≫ pullback.fst (Stacks.AlgebraicGeometry.exceptionalSubschemeMap
       (strictCentre (centreIdeal k) (curveIdeal k))) o' ≫
-        (exceptionalIdeal (strictCentre (centreIdeal k) (curveIdeal k))).subschemeι =
+        (AlgebraicGeometry.exceptionalIdeal (strictCentre (centreIdeal k) (curveIdeal k))).subschemeι =
       IB.subschemeι ≫ qO := heB₁'
   -- the maps `gP`, `gQ` factor through the origin fibre
   have egP : gP = IA.subschemeι ≫ qOL ≫ lP := by
@@ -340,9 +340,9 @@ theorem eulerSum_add_eq_two_of_opens_of_nodal {ZO : Scheme.{u}} (qO : ZO ⟶ mod
       ((Scheme.Modules.pullback (qOL ≫ lQ)).obj H) :=
     Stacks.AlgebraicGeometry.AmpleLimit.algebraicGeometryIsInvertible_pullback _ _
   -- the nodal decompositions of the two copies of `T_O`
-  have nP := EulerSumUnionTwist.eulerSum_add_one_of_inf_eq_bot_of_isIso_sup k gO
+  have nP := AlgebraicGeometry.EulerSumUnionTwist.eulerSum_add_one_of_inf_eq_bot_of_isIso_sup k gO
     ((Scheme.Modules.pullback (qOL ≫ lP)).obj H) IA IB hinf hsup
-  have nQ := EulerSumUnionTwist.eulerSum_add_one_of_inf_eq_bot_of_isIso_sup k gO
+  have nQ := AlgebraicGeometry.EulerSumUnionTwist.eulerSum_add_one_of_inf_eq_bot_of_isIso_sup k gO
     ((Scheme.Modules.pullback (qOL ≫ lQ)).obj H) IA IB hinf hsup
   -- constancy along the family over `V(I)`
   have c₁ : eulerSum k (pullback.snd (modelTower k) (modelKPoint k ![0, 0, 1]))
@@ -434,12 +434,12 @@ theorem eulerSum_add_eq_two_of_nodal {ZO : Scheme.{u}} (qO : ZO ⟶ modelSpace k
     (IA IB : ZO.IdealSheafData) (hinf : IA ⊓ IB = ⊥) (hsup : IsIso ((IA ⊔ IB).subschemeι ≫ gO))
     (o' : Spec (.of k) ⟶ (strictCentre (modelIdealSheafI k) (modelIdealSheafJ k)).subscheme)
     (hB : ∀ {F' : Scheme.{u}}
-      (q' : F' ⟶ exceptionalDivisor (strictCentre (modelIdealSheafI k) (modelIdealSheafJ k)))
+      (q' : F' ⟶ AlgebraicGeometry.exceptionalDivisor (strictCentre (modelIdealSheafI k) (modelIdealSheafJ k)))
       (g' : F' ⟶ Spec (.of k)),
       IsPullback q' g' (Stacks.AlgebraicGeometry.exceptionalSubschemeMap
         (strictCentre (modelIdealSheafI k) (modelIdealSheafJ k))) o' →
       ∃ e : IB.subscheme ≅ F',
-        e.hom ≫ q' ≫ (exceptionalIdeal
+        e.hom ≫ q' ≫ (AlgebraicGeometry.exceptionalIdeal
           (strictCentre (modelIdealSheafI k) (modelIdealSheafJ k))).subschemeι =
             IB.subschemeι ≫ qO ∧
           e.hom ≫ g' = IB.subschemeι ≫ gO)

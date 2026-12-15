@@ -63,20 +63,22 @@ is `CategoryTheory.Sheaf.nonempty_resolutionAtiyahTriangleFirstTermIso`.  Neithe
   [Tag 09CY](https://stacks.math.columbia.edu/tag/09CY), the two functors `Lπ_!`.
 -/
 
+namespace Stacks
 attribute [local instance high]
   CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
   CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Pretriangulated Opposite
-open AlgebraicGeometry.SheafOfModules (moduleSheaves)
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.Pretriangulated Opposite
+open _root_.Stacks.AlgebraicGeometry.SheafOfModules (moduleSheaves)
 open Stacks.SimplicialModules (projection projectionTopology projectionRing
   derivedProjectionLowerShriek augPushforwardC)
 
 universe u
 
 namespace CategoryTheory.Sheaf
+open scoped _root_.CategoryTheory.Sheaf
 
 attribute [local instance] HasDerivedCategory.standard
 attribute [local instance] Stacks.hasSheafCompose_forget₂_commRingCat
@@ -143,3 +145,4 @@ theorem nonempty_resolutionAtiyahTriangleThirdTermIso
 end CategoryTheory.Sheaf
 
 end
+end Stacks

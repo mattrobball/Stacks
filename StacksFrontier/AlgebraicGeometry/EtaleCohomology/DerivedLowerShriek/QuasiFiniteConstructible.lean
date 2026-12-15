@@ -30,14 +30,14 @@ universe u r
 namespace Stacks.EtaleCohomology
 
 attribute [local instance] moduleCat_hasLimitsOfSize
-  SmallEtale.hasWeakSheafify_over_moduleCat_ring
-  SmallEtale.isRightAdjoint_smallEtalePushforward_moduleCat_ring
+  AlgebraicGeometry.SmallEtale.hasWeakSheafify_over_moduleCat_ring
+  AlgebraicGeometry.SmallEtale.isRightAdjoint_smallEtalePushforward_moduleCat_ring
   etaleModuleInverseImage_preservesFiniteLimits
   etaleModuleInverseImage_preservesFiniteColimits
 
 section ExtensionByZero
 
-variable (B : BigEtaleSite.{u}) (Λ : Type r) [CommRing Λ] [IsNoetherianRing Λ]
+variable (B : AlgebraicGeometry.BigEtaleSite.{u}) (Λ : Type r) [CommRing Λ] [IsNoetherianRing Λ]
 
 /-- A zero sheaf is constructible, on Mathlib's small étale site. -/
 theorem isConstructibleEtaleModule_of_isZero (X : B.Scheme) {G : EtaleModules.{u, r} Λ X.obj}
@@ -58,7 +58,7 @@ theorem isConstructibleEtaleModule_extensionByZero {G : EtaleModules.{u, r} Λ U
     IsBigSiteConstructibleEtaleModule B X Λ
       ((etaleModuleExtensionByZero.{u, r} Λ (B.inclusion.map j)).obj G) := by
   have hjc := isConstructible_range_of_compactSpace B j
-  refine isConstructibleModuleSheaf_of_constructible_immersion_cover B X Λ _ (I := Bool)
+  refine AlgebraicGeometry.isConstructibleModuleSheaf_of_constructible_immersion_cover B X Λ _ (I := Bool)
     (fun b => match b with | true => U | false => Z)
     (fun b => match b with | true => j | false => i) ?_ ?_ ?_ ?_
   · intro b
@@ -78,11 +78,11 @@ theorem isConstructibleEtaleModule_extensionByZero {G : EtaleModules.{u, r} Λ U
       exact Set.mem_iUnion.2 ⟨false, hx⟩
   · intro b
     cases b
-    · refine isConstructibleModuleSheaf_congr B Λ _
+    · refine AlgebraicGeometry.isConstructibleModuleSheaf_congr B Λ _
         (etaleModulesToSmallEtalePullbackIso B Λ i _) ?_
       exact isConstructibleEtaleModule_of_isZero B Λ Z
         (isZero_etaleModuleInverseImage_extensionByZero Λ _ _ hij G)
-    · refine isConstructibleModuleSheaf_congr B Λ _
+    · refine AlgebraicGeometry.isConstructibleModuleSheaf_congr B Λ _
         (etaleModulesToSmallEtalePullbackIso B Λ j _) ?_
       refine IsBigSiteConstructibleEtaleModule.of_iso B Λ ?_ hG
       exact (asIso ((etaleModuleExtensionByZeroAdj.{u, r} Λ (B.inclusion.map j)).unit.app G)) ≪≫
@@ -92,7 +92,7 @@ end ExtensionByZero
 
 section FiniteCompactification
 
-variable (B : BigEtaleSite.{u}) (Λ : Type) [CommRing Λ] [IsNoetherianRing Λ]
+variable (B : AlgebraicGeometry.BigEtaleSite.{u}) (Λ : Type) [CommRing Λ] [IsNoetherianRing Λ]
 
 /-- **The sheaf-level core of Stacks 0GK3 through a finite compactification.** Let `j : U ⟶ X̄` be
 a quasi-compact open immersion with closed complement `i : Z ⟶ X̄` and `f̄ : X̄ ⟶ Y` finite and

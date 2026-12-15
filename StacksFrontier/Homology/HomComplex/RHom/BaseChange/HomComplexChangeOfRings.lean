@@ -47,7 +47,7 @@ an injective representative), and its quasi-isomorphism on K-flat and K-injectiv
 `Stacks.DerivedHom.BaseChange.quasiIso_homComplexChangeOfRingsMap_of_kFlat`.
 -/
 
-open StacksDraft.DerivedHom.Construction (KInjectiveObjects Q_map_surjective_of_isKInjective
+open _root_.Stacks.StacksDraft.DerivedHom.Construction (KInjectiveObjects Q_map_surjective_of_isKInjective
     postcomp_bijective postcomp_quasiIso_of_homotopyEquivalence precomp_bijective
     precomp_quasiIso_of_homotopyEquivalence)
 
@@ -128,7 +128,7 @@ end ScalarTransportedHom
 
 section DerivedHomChangeOfRings
 
-open CategoryTheory CategoryTheory.Limits StacksDraft.DerivedHom
+open CategoryTheory CategoryTheory.Limits _root_.Stacks.StacksDraft.DerivedHom
 
 namespace Stacks.DerivedHom.BaseChange
 
@@ -136,7 +136,7 @@ universe uR uA uM
 
 attribute [local instance] HasDerivedCategory.standard
 
-open CochainComplex HomComplex
+open _root_.CochainComplex HomComplex
 
 section Complexes
 
@@ -163,12 +163,12 @@ private noncomputable def restrictCochainLinearMap
 private noncomputable def homComplexRestrictScalarsMap
     (K L : CochainComplex (ModuleCat.{uM} A) ℤ) :
     ((ModuleCat.restrictScalars f).mapHomologicalComplex (.up ℤ)).obj
-        (HomComplexR A K L) ⟶
-      HomComplexR R
+        (Stacks.CochainComplex.HomComplexR A K L) ⟶
+      Stacks.CochainComplex.HomComplexR R
         (((ModuleCat.restrictScalars f).mapHomologicalComplex (.up ℤ)).obj K)
         (((ModuleCat.restrictScalars f).mapHomologicalComplex (.up ℤ)).obj L) where
   f n := ModuleCat.ofHom
-    (X := (ModuleCat.restrictScalars f).obj ((HomComplexR A K L).X n))
+    (X := (ModuleCat.restrictScalars f).obj ((Stacks.CochainComplex.HomComplexR A K L).X n))
     (restrictCochainLinearMap f K L n)
   comm' n m _ := ModuleCat.hom_ext (LinearMap.ext fun z ↦ δ_map n m z (ModuleCat.restrictScalars f))
 
@@ -216,8 +216,8 @@ private noncomputable def homComplexExtendRestrictScalarsMap
     (K : CochainComplex (ModuleCat.{max uR uA uM} R) ℤ)
     (J : CochainComplex (ModuleCat.{max uR uA uM} A) ℤ) :
     (CochainComplex.restrictScalarsLarge.{uM, uR, uA} f).obj
-        (HomComplexR A ((CochainComplex.extendScalarsLarge.{uM, uR, uA} f).obj K) J) ⟶
-      HomComplexR R K ((CochainComplex.restrictScalarsLarge.{uM, uR, uA} f).obj J) :=
+        (Stacks.CochainComplex.HomComplexR A ((CochainComplex.extendScalarsLarge.{uM, uR, uA} f).obj K) J) ⟶
+      Stacks.CochainComplex.HomComplexR R K ((CochainComplex.restrictScalarsLarge.{uM, uR, uA} f).obj J) :=
   homComplexRestrictScalarsMap f _ _ ≫
     Stacks.HomComplex.TensorHomMap.precomp R K _ _ (extendScalarsComplexUnit.{uR, uA, uM} f K)
 
@@ -315,8 +315,8 @@ public noncomputable def homComplexChangeOfRingsMap
     (I : CochainComplex (ModuleCat.{max uR uA uM} R) ℤ)
     (q : (CochainComplex.restrictScalarsLarge.{uM, uR, uA} f).obj J ⟶ I) :
     (CochainComplex.restrictScalarsLarge.{uM, uR, uA} f).obj
-        (HomComplexR A ((CochainComplex.extendScalarsLarge.{uM, uR, uA} f).obj K) J) ⟶
-      HomComplexR R K I :=
+        (Stacks.CochainComplex.HomComplexR A ((CochainComplex.extendScalarsLarge.{uM, uR, uA} f).obj K) J) ⟶
+      Stacks.CochainComplex.HomComplexR R K I :=
   homComplexExtendRestrictScalarsMap.{uR, uA, uM} f K J ≫
     Stacks.HomComplex.TensorHomMap.postcomp R K _ I q
 
@@ -698,7 +698,7 @@ private theorem quasiIso_homComplexChangeOfRingsMap
           (ModuleCat.extendRestrictScalarsAdj.{max uR uM, uR, uA} f)).unit.app X) ≫
         (ModuleCat.restrictScalars.{max uR uA uM, uR, uA} f).mapDerivedCategoryFactors.inv.app
           ((CochainComplex.extendScalarsLarge.{uM, uR, uA} f).obj X))
-    (hK : K.KFlat) :
+    (hK : (Stacks.CochainComplex.KFlat K)) :
     QuasiIso (homComplexChangeOfRingsMap.{uR, uA, uM} f K J I q) := by
   have : IsIso (α.app K) := isIso_extendScalarsCounit_app_of_kFlat f F α K hK
   apply (HomologicalComplex.quasiIso_map_iff_of_preservesHomology _
@@ -754,7 +754,7 @@ public theorem quasiIso_homComplexChangeOfRingsMap_of_kFlat
       CochainComplex.extendScalarsLarge.{uM, uR, uA} f ⋙ DerivedCategory.Q)
     [F.IsLeftDerivedFunctor α
       (HomologicalComplex.quasiIso (ModuleCat.{max uR uA uM} R) (.up ℤ))]
-    (hK : K.KFlat) :
+    (hK : (Stacks.CochainComplex.KFlat K)) :
     QuasiIso (homComplexChangeOfRingsMap.{uR, uA, uM} f K J I q) := by
   let : (ModuleCat.extendScalars.{uR, uA, max uR uA uM} f).IsLeftAdjoint :=
     (ModuleCat.extendRestrictScalarsAdj.{max uR uM, uR, uA} f).isLeftAdjoint

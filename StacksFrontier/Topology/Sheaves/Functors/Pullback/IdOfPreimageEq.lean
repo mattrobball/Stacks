@@ -56,9 +56,10 @@ the definition `TopCat.Sheaf.pullbackPushforwardAdjunction` unfolds to.
 * [Stacks Project, Tag 03SO](https://stacks.math.columbia.edu/tag/03SO)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory TopologicalSpace TopCat
+open _root_.CategoryTheory TopologicalSpace TopCat
 
 universe u w
 
@@ -75,7 +76,7 @@ the identity functor on abelian sheaves. -/
 noncomputable def sheafPushforwardIdOfPreimageEq :
     (Opens.map g).sheafPushforwardContinuous AddCommGrpCat.{u}
         (Opens.grothendieckTopology X) (Opens.grothendieckTopology X) ≅
-      𝟭 (Sheaf (Opens.grothendieckTopology X) AddCommGrpCat.{u}) :=
+      𝟭 (CategoryTheory.Sheaf (Opens.grothendieckTopology X) AddCommGrpCat.{u}) :=
   Functor.sheafPushforwardContinuousIso (opensMapIdOfPreimageEq g h) _ _ _ ≪≫
     Functor.sheafPushforwardContinuousId _ _
 
@@ -98,8 +99,8 @@ cohomology, for any coefficients.
 See [Stacks Project, Tag 03SO](https://stacks.math.columbia.edu/tag/03SO). -/
 @[stacks 03SO "g induces the identity on cohomology, for any coefficients"]
 theorem cohomologyPullbackMap_eq_id_of_preimageEq
-    [HasExt.{w} (Sheaf (Opens.grothendieckTopology X) AddCommGrpCat.{u})]
-    (F : Sheaf (Opens.grothendieckTopology X) AddCommGrpCat.{u}) (n : ℕ) :
+    [HasExt.{w} (CategoryTheory.Sheaf (Opens.grothendieckTopology X) AddCommGrpCat.{u})]
+    (F : CategoryTheory.Sheaf (Opens.grothendieckTopology X) AddCommGrpCat.{u}) (n : ℕ) :
     (Sheaf.H.map ((Adjunction.leftAdjointIdIso (sheafAdjunctionOpensMap g)
           (sheafPushforwardIdOfPreimageEq g h)).hom.app F) n).comp
         (Stacks.Cohomology.cohomologyPullbackMap.{w} (sheafAdjunctionOpensMap g)
@@ -109,3 +110,4 @@ theorem cohomologyPullbackMap_eq_id_of_preimageEq
     (sheafPushforwardIdOfPreimageEq g h) F n
 
 end
+end Stacks

@@ -39,9 +39,11 @@ checked by composing with the evaluation maps.
 
 @[expose] public section
 
+namespace Stacks
 universe u v
 
 namespace RingHom.FaithfullyFlat
+open scoped _root_.RingHom _root_.RingHom.FaithfullyFlat
 
 /-- A finite family of flat ring maps out of `R` whose spectra jointly cover `Spec R` has a
 faithfully flat product map. -/
@@ -65,6 +67,7 @@ theorem pi {I : Type v} {R : Type u} [CommRing R] [_root_.Finite I]
 end RingHom.FaithfullyFlat
 
 namespace RingHom.FinitePresentation
+open scoped _root_.RingHom _root_.RingHom.FinitePresentation
 
 /-- A finite family of ring maps of finite presentation out of `R` has a product map of
 finite presentation. -/
@@ -78,3 +81,4 @@ theorem pi {R : Type*} [CommRing R] {I : Type*} [_root_.Finite I]
   exact RingHom.finitePresentation_algebraMap.mpr (Algebra.FinitePresentation.pi _)
 
 end RingHom.FinitePresentation
+end Stacks

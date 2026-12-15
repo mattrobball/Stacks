@@ -725,7 +725,7 @@ theorem derivedPullbackTensorIso_hom_app_comp_comparisonPair_left
     (hL : AlgebraicGeometry.RingedSpace.KFlatDerivedPullback.KFlat Y L)
     (hM : AlgebraicGeometry.RingedSpace.KFlatDerivedPullback.KFlat Y M) :
     ModelIdentificationLeft f K L M hK hL hM :=
-  bifunctor_comparison_model_comp_left
+  CategoryTheory.bifunctor_comparison_model_comp_left
     (Functor.uncurry.obj (Stacks.DerivedTensor.RingedSite.derivedTensorProductFunctor Y.sheaf))
     (Functor.uncurry.obj (Stacks.DerivedTensor.RingedSite.derivedTensorProductFunctor X.sheaf))
     (derivedPullbackTensorIso f).hom
@@ -789,7 +789,7 @@ theorem derivedPullbackTensorIso_hom_app_comp_comparisonPair_right
     (hL : AlgebraicGeometry.RingedSpace.KFlatDerivedPullback.KFlat Y L)
     (hM : AlgebraicGeometry.RingedSpace.KFlatDerivedPullback.KFlat Y M) :
     ModelIdentificationRight f K L M hK hL hM :=
-  bifunctor_comparison_model_comp_right
+  CategoryTheory.bifunctor_comparison_model_comp_right
     (Functor.uncurry.obj (Stacks.DerivedTensor.RingedSite.derivedTensorProductFunctor Y.sheaf))
     (Functor.uncurry.obj (Stacks.DerivedTensor.RingedSite.derivedTensorProductFunctor X.sheaf))
     (derivedPullbackTensorIso f).hom
@@ -968,7 +968,7 @@ def AssocLaws
     (hK : AlgebraicGeometry.RingedSpace.KFlatDerivedPullback.KFlat Y K)
     (hL : AlgebraicGeometry.RingedSpace.KFlatDerivedPullback.KFlat Y L)
     (hM : AlgebraicGeometry.RingedSpace.KFlatDerivedPullback.KFlat Y M) : Prop :=
-  AssocModelLaws (derivedPullback f)
+  CategoryTheory.AssocModelLaws (derivedPullback f)
     (Functor.uncurry.obj (Stacks.DerivedTensor.RingedSite.derivedTensorProductFunctor Y.sheaf))
     (Functor.uncurry.obj (Stacks.DerivedTensor.RingedSite.derivedTensorProductFunctor X.sheaf))
     (canonicalAssociatorHom Y.sheaf (DerivedCategory.Q.obj K) (DerivedCategory.Q.obj L)
@@ -1036,7 +1036,7 @@ def AssocPairs
     (hK : AlgebraicGeometry.RingedSpace.KFlatDerivedPullback.KFlat Y K)
     (hL : AlgebraicGeometry.RingedSpace.KFlatDerivedPullback.KFlat Y L)
     (hM : AlgebraicGeometry.RingedSpace.KFlatDerivedPullback.KFlat Y M) : Prop :=
-  AssocModelPairs (derivedPullback f)
+  CategoryTheory.AssocModelPairs (derivedPullback f)
     (Functor.uncurry.obj (Stacks.DerivedTensor.RingedSite.derivedTensorProductFunctor Y.sheaf))
     (Functor.uncurry.obj (Stacks.DerivedTensor.RingedSite.derivedTensorProductFunctor X.sheaf))
     (derivedPullbackTensorIso f).hom
@@ -1067,7 +1067,7 @@ def AssocTripleLeft
     (hK : AlgebraicGeometry.RingedSpace.KFlatDerivedPullback.KFlat Y K)
     (hL : AlgebraicGeometry.RingedSpace.KFlatDerivedPullback.KFlat Y L)
     (hM : AlgebraicGeometry.RingedSpace.KFlatDerivedPullback.KFlat Y M) : Prop :=
-  AssocModelTripleLeft (derivedPullback f)
+  CategoryTheory.AssocModelTripleLeft (derivedPullback f)
     (Functor.uncurry.obj (Stacks.DerivedTensor.RingedSite.derivedTensorProductFunctor Y.sheaf))
     (Functor.uncurry.obj (Stacks.DerivedTensor.RingedSite.derivedTensorProductFunctor X.sheaf))
     (derivedPullbackTensorIso f).hom
@@ -1109,7 +1109,7 @@ def AssocTripleRight
     (hK : AlgebraicGeometry.RingedSpace.KFlatDerivedPullback.KFlat Y K)
     (hL : AlgebraicGeometry.RingedSpace.KFlatDerivedPullback.KFlat Y L)
     (hM : AlgebraicGeometry.RingedSpace.KFlatDerivedPullback.KFlat Y M) : Prop :=
-  AssocModelTripleRight (derivedPullback f)
+  CategoryTheory.AssocModelTripleRight (derivedPullback f)
     (Functor.uncurry.obj (Stacks.DerivedTensor.RingedSite.derivedTensorProductFunctor Y.sheaf))
     (Functor.uncurry.obj (Stacks.DerivedTensor.RingedSite.derivedTensorProductFunctor X.sheaf))
     (derivedPullbackTensorIso f).hom
@@ -1148,7 +1148,7 @@ theorem assocModelTripleRight
 def AssocLink
     (K L M : CochainComplex (AlgebraicGeometry.RingedSpace.KFlatDerivedPullback.Modules Y) ℤ) :
     Prop :=
-  AssocModelLink (derivedPullback f)
+  CategoryTheory.AssocModelLink (derivedPullback f)
     (DerivedCategory.Q.map (complexAssociatorPair Y K L M))
     (DerivedCategory.Q.map (complexAssociatorPair X ((pullbackComplex f).obj K)
       ((pullbackComplex f).obj L) ((pullbackComplex f).obj M)))
@@ -1186,7 +1186,7 @@ theorem derivedPullbackTensorIso_associator_app_of_kFlat
     (hL : AlgebraicGeometry.RingedSpace.KFlatDerivedPullback.KFlat Y L)
     (hM : AlgebraicGeometry.RingedSpace.KFlatDerivedPullback.KFlat Y M) :
     DerivedPullbackTensorIsoAssociatorApp f K L M :=
-  bifunctor_comparison_assoc_of_bundles (mono_modelCorner f K L M hK hL hM)
+  CategoryTheory.bifunctor_comparison_assoc_of_bundles (mono_modelCorner f K L M hK hL hM)
     (assocModelLaws f K L M hK hL hM) (assocModelPairs f K L M hK hL hM)
     (assocModelTripleLeft f K L M hK hL hM) (assocModelTripleRight f K L M hK hL hM)
     (assocModelLink f K L M)

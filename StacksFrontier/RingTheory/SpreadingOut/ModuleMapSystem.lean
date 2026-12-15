@@ -41,6 +41,7 @@ index of the systems is the tail `{x // l ≤ x}` of the given index, which is f
 
 @[expose] public section
 
+namespace Stacks
 universe u
 
 open CategoryTheory Limits Stacks.SpreadingOut.LocalModuleSystem
@@ -558,7 +559,7 @@ public theorem RingHom.EssentiallyOfFinitePresentation.exists_isColimit_essFinit
     [Algebra R S] [IsLocalHom (algebraMap R S)]
     [AddCommGroup M] [Module S M] [Module.FinitePresentation S M]
     [AddCommGroup N] [Module S N] [Module.FinitePresentation S N]
-    (hS : (algebraMap R S).EssentiallyOfFinitePresentation) (u : M →ₗ[S] N) :
+    (hS : (RingHom.EssentiallyOfFinitePresentation (algebraMap R S))) (u : M →ₗ[S] N) :
     ∃ (Λ : Type u) (_ : Preorder Λ) (_ : Nonempty Λ) (_ : IsDirected Λ (· ≤ ·))
       (A B : Λ ⥤ CommRingCat.{u}) (φ : A ⟶ B) (MF NF : Λ ⥤ AddCommGrpCat.{u})
       (_ : ∀ i, Module (B.obj i) (MF.obj i))
@@ -631,3 +632,4 @@ public theorem RingHom.EssentiallyOfFinitePresentation.exists_isColimit_essFinit
     fun i => hAloc i.val, fun i => hBloc i.val, fun i => hφloc i.val, fun i => hρloc i.val,
     fun i => hσloc i.val, fun i => hAess i.val, fun i => hφess i.val, hMfin, hNfin,
     fun {_ _} h => hcart₀ ((tailFunctor l).map h), hMbc, hNbc, husmul, huscolim⟩
+end Stacks

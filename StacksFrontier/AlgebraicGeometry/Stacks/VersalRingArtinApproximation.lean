@@ -61,9 +61,10 @@ are read off it.
 * [Stacks Project, Tag 07XH](https://stacks.math.columbia.edu/tag/07XH)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open AlgebraicGeometry CategoryTheory IsLocalRing
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.IsLocalRing
 
 namespace Deformation.Artin
 
@@ -115,8 +116,8 @@ end ResiduePoint
 
 section RealizationResiduePoint
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
-  {F : Type v} [Category.{w} F] (p : F ⥤ BigFppfOver B S hS)
+variable (B : AlgebraicGeometry.BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+  {F : Type v} [Category.{w} F] (p : F ⥤ AlgebraicGeometry.BigFppfOver B S hS)
 
 /-- **The residue point of a realization.** Let `y` realize the formal object over the site of a
 formal object `ξ` of the predeformation category of `x₀` over `𝒞_Λ`. The arrow
@@ -169,6 +170,7 @@ end RealizationResiduePoint
 end Deformation.Artin
 
 namespace AlgebraicGeometry.Scheme
+open scoped _root_.AlgebraicGeometry.Scheme
 
 universe u
 
@@ -179,9 +181,9 @@ universe u
 theorem exists_fromSpecCompletedLocalRing_eq_of_isIso_stalkMap {X Y : Scheme.{u}}
     [IsLocallyNoetherian X] [IsLocallyNoetherian Y] (f : X ⟶ Y) (x : X)
     [IsIso (f.stalkMap x)] :
-    ∃ c : X.completedLocalRing x ≃+* Y.completedLocalRing (f x),
-      Y.fromSpecCompletedLocalRing (f x) =
-        Spec.map (CommRingCat.ofHom c.toRingHom) ≫ X.fromSpecCompletedLocalRing x ≫ f := by
+    ∃ c : (completedLocalRing X x) ≃+* (completedLocalRing Y) (f x),
+      (fromSpecCompletedLocalRing Y (f x)) =
+        Spec.map (CommRingCat.ofHom c.toRingHom) ≫ (fromSpecCompletedLocalRing X x) ≫ f := by
   let A := Y.presheaf.stalk (f x)
   let B := X.presheaf.stalk x
   let φ : A ≃+* B := (asIso (f.stalkMap x)).commRingCatIsoToRingEquiv
@@ -206,12 +208,12 @@ theorem exists_fromSpecCompletedLocalRing_eq_of_isIso_stalkMap {X Y : Scheme.{u}
   refine ⟨c'.symm, ?_⟩
   have hring : CommRingCat.ofHom c'.toRingHom ≫ CommRingCat.ofHom c'.symm.toRingHom = 𝟙 _ :=
     CommRingCat.hom_ext (RingHom.ext fun a => c'.symm_apply_apply a)
-  have hcomp : Y.toCompletedLocalRing (f x) ≫ CommRingCat.ofHom c'.toRingHom =
-      f.stalkMap x ≫ X.toCompletedLocalRing x :=
+  have hcomp : (toCompletedLocalRing Y (f x)) ≫ CommRingCat.ofHom c'.toRingHom =
+      f.stalkMap x ≫ (toCompletedLocalRing X x) :=
     CommRingCat.hom_ext (RingHom.ext fun a => hc' a)
-  calc Y.fromSpecCompletedLocalRing (f x)
+  calc (fromSpecCompletedLocalRing Y) (f x)
       = Spec.map (CommRingCat.ofHom c'.symm.toRingHom) ≫
-          Spec.map (CommRingCat.ofHom c'.toRingHom) ≫ Y.fromSpecCompletedLocalRing (f x) := by
+          Spec.map (CommRingCat.ofHom c'.toRingHom) ≫ (fromSpecCompletedLocalRing Y (f x)) := by
         rw [← Category.assoc, ← Spec.map_comp, hring, Spec.map_id, Category.id_comp]
     _ = _ := by
         congr 1
@@ -276,7 +278,7 @@ theorem exists_smoothObject_hom_of_isVersalAt (D : VersalSituation.{u, w})
         u₀ ∈ Set.range ((D.𝒳.val.val.p ⋙ Over.post D.B.inclusion).map ρ).left := by
   obtain ⟨V, hu, hsm⟩ := (isVersalAt_iff_exists_isRelativelySmooth_restrict D x u₀ hu₀).mp hv
   let g := BigFppfOver.openSubHom D.B D.S D.hS (D.𝒳.val.val.p.obj x) V
-  let c := Functor.TwoYoneda.choiceOfPullbacks D.𝒳.val.val.p D.𝒳.val.isFiberedInGroupoids
+  let c := CategoryTheory.Functor.TwoYoneda.choiceOfPullbacks D.𝒳.val.val.p D.𝒳.val.isFiberedInGroupoids
   let xf : D.𝒳.val.val.p.Fiber (D.𝒳.val.val.p.obj x) := Functor.Fiber.mk (a := x) rfl
   have hρ : D.𝒳.val.val.p.IsHomLift g (c.map g xf) := (c.isStronglyCartesian g xf).toIsHomLift
   refine ⟨(c.obj g xf).val, c.map g xf,
@@ -295,7 +297,7 @@ morphism of schemes from the scheme under `z` to the one under `x'` with `t` fol
 morphism under `ρ` the morphism under `m₀`. Then `m₀` factors as `m ≫ ρ` with `m` over `t`. -/
 theorem exists_hom_comp_eq_of_schemeMap_factor {B : BigFppfSite.{u}} {S : Scheme.{u}}
     {hS : B.Contains S} {F : Type*} [Category F] {p : F ⥤ BigFppfOver B S hS}
-    (hp : p.IsFiberedInGroupoids) {z x x' : F} (ρ : x' ⟶ x) (m₀ : z ⟶ x)
+    (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p)) {z x x' : F} (ρ : x' ⟶ x) (m₀ : z ⟶ x)
     (t : ((p ⋙ Over.post B.inclusion).obj z).left ⟶ ((p ⋙ Over.post B.inclusion).obj x').left)
     (ht : t ≫ ((p ⋙ Over.post B.inclusion).map ρ).left =
       ((p ⋙ Over.post B.inclusion).map m₀).left) :
@@ -368,14 +370,14 @@ theorem schemeMap_post_eq_left_hom {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : 
 local `Λ`-algebra with residue field `k`, through its completion, is bijective. -/
 theorem bijective_lift_completedLocalRing {X : Scheme.{u}} [IsLocallyNoetherian X] (x : X)
     {Λ k : Type u} [CommRing Λ] [Field k] [Algebra Λ k]
-    (A : Deformation.CompleteLocalAlgCat.{u, u, u} Λ k) (eA : X.completedLocalRing x ≃+* A)
+    (A : Deformation.CompleteLocalAlgCat.{u, u, u} Λ k) (eA : (AlgebraicGeometry.Scheme.completedLocalRing X x) ≃+* A)
     [IsLocalHom ((Deformation.Artin.completeResidueMap A).comp
-      (eA.toRingHom.comp (algebraMap (X.presheaf.stalk x) (X.completedLocalRing x))))] :
+      (eA.toRingHom.comp (algebraMap (X.presheaf.stalk x) ((AlgebraicGeometry.Scheme.completedLocalRing X x)))))] :
     Function.Bijective (ResidueField.lift ((Deformation.Artin.completeResidueMap A).comp
-      (eA.toRingHom.comp (algebraMap (X.presheaf.stalk x) (X.completedLocalRing x))))) := by
-  have := X.completedLocalRing_isLocal x
+      (eA.toRingHom.comp (algebraMap (X.presheaf.stalk x) ((AlgebraicGeometry.Scheme.completedLocalRing X x)))))) := by
+  have := (AlgebraicGeometry.Scheme.completedLocalRing_isLocal X x)
   convert A.residueEquiv.bijective.comp ((ResidueField.mapEquiv eA).bijective.comp
-    (X.completedLocalRing_residueFieldMap_bijective x)) using 1
+    ((AlgebraicGeometry.Scheme.completedLocalRing_residueFieldMap_bijective X x))) using 1
   ext z
   obtain ⟨a, rfl⟩ := residue_surjective z
   rfl
@@ -402,24 +404,24 @@ complete local `Λ`-algebra with residue field `k`, the point
 induced by the residue map. -/
 theorem specMap_completeResidueMap_comp_fromSpecCompletedLocalRing {X : Scheme.{u}}
     [IsLocallyNoetherian X] (x : X) {Λ k : Type u} [CommRing Λ] [Field k] [Algebra Λ k]
-    (A : Deformation.CompleteLocalAlgCat.{u, u, u} Λ k) (eA : X.completedLocalRing x ≃+* A)
+    (A : Deformation.CompleteLocalAlgCat.{u, u, u} Λ k) (eA : (AlgebraicGeometry.Scheme.completedLocalRing X x) ≃+* A)
     [hloc : IsLocalHom ((Deformation.Artin.completeResidueMap A).comp
-      (eA.toRingHom.comp (algebraMap (X.presheaf.stalk x) (X.completedLocalRing x))))]
+      (eA.toRingHom.comp (algebraMap (X.presheaf.stalk x) ((AlgebraicGeometry.Scheme.completedLocalRing X x)))))]
     (e : X.residueField x ≃+* k)
     (he : ∀ t, e (X.residue x t) = Deformation.Artin.completeResidueMap A
-      (eA (algebraMap (X.presheaf.stalk x) (X.completedLocalRing x) t))) :
+      (eA (algebraMap (X.presheaf.stalk x) ((AlgebraicGeometry.Scheme.completedLocalRing X x)) t))) :
     Spec.map (CommRingCat.ofHom (Deformation.Artin.completeResidueMap A)) ≫
-        Spec.map (CommRingCat.ofHom eA.toRingHom) ≫ X.fromSpecCompletedLocalRing x =
+        Spec.map (CommRingCat.ofHom eA.toRingHom) ≫ (AlgebraicGeometry.Scheme.fromSpecCompletedLocalRing X x) =
       Spec.map (CommRingCat.ofHom e.toRingHom) ≫ X.fromSpecResidueField x := by
   let ψ : X.presheaf.stalk x ⟶ CommRingCat.of k := CommRingCat.ofHom
     ((Deformation.Artin.completeResidueMap A).comp
-      (eA.toRingHom.comp (algebraMap (X.presheaf.stalk x) (X.completedLocalRing x))))
+      (eA.toRingHom.comp (algebraMap (X.presheaf.stalk x) ((AlgebraicGeometry.Scheme.completedLocalRing X x)))))
   have : IsLocalHom ψ.hom := hloc
   have h1 : CommRingCat.ofHom e.toRingHom = X.descResidueField ψ := by
     ext t
     obtain ⟨t, rfl⟩ := residue_surjective t
     exact he t
-  have h2 : ψ = X.toCompletedLocalRing x ≫ CommRingCat.ofHom eA.toRingHom ≫
+  have h2 : ψ = (AlgebraicGeometry.Scheme.toCompletedLocalRing X x) ≫ CommRingCat.ofHom eA.toRingHom ≫
       CommRingCat.ofHom (Deformation.Artin.completeResidueMap A) := rfl
   rw [h1, Scheme.descResidueField_fromSpecResidueField, h2, Spec.map_comp, Spec.map_comp,
     Category.assoc, Category.assoc]
@@ -440,7 +442,7 @@ locally Noetherian schemes sending `u₀'` to `u₀`, and let `r : z ⟶ x` lie 
 `g ≫ Spec c ≫ (Spec 𝒪^∧_{U', u₀'} ⟶ U')` for an isomorphism `c : 𝒪^∧_{U', u₀'} ≅ 𝒪^∧_{U, u₀}`. -/
 theorem exists_hom_fromSpecCompletedLocalRing_of_isOpenImmersion {B : BigFppfSite.{u}}
     {S : Scheme.{u}} {hS : B.Contains S} {F : Type*} [Category F] {p : F ⥤ BigFppfOver B S hS}
-    (hp : p.IsFiberedInGroupoids) {z x x' : F} (ρ : x' ⟶ x)
+    (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p)) {z x x' : F} (ρ : x' ⟶ x)
     [IsLocallyNoetherian ((p ⋙ Over.post B.inclusion).obj x).left]
     [IsLocallyNoetherian ((p ⋙ Over.post B.inclusion).obj x').left]
     [_root_.AlgebraicGeometry.IsOpenImmersion ((p ⋙ Over.post B.inclusion).map ρ).left]
@@ -448,21 +450,21 @@ theorem exists_hom_fromSpecCompletedLocalRing_of_isOpenImmersion {B : BigFppfSit
     {u₀ : ((p ⋙ Over.post B.inclusion).obj x).left}
     (hu : ((p ⋙ Over.post B.inclusion).map ρ).left u₀' = u₀)
     {Z : Over S} (hz : (p ⋙ Over.post B.inclusion).obj z = Z) (r : z ⟶ x)
-    (g : Z.left ⟶ Spec (((p ⋙ Over.post B.inclusion).obj x).left.completedLocalRingCat u₀))
+    (g : Z.left ⟶ Spec ((AlgebraicGeometry.Scheme.completedLocalRingCat ((p ⋙ Over.post B.inclusion).obj x).left u₀)))
     (hr : Deformation.Artin.schemeMap (p ⋙ Over.post B.inclusion) hz rfl r =
-      g ≫ ((p ⋙ Over.post B.inclusion).obj x).left.fromSpecCompletedLocalRing u₀) :
-    ∃ (r' : z ⟶ x') (c : ((p ⋙ Over.post B.inclusion).obj x').left.completedLocalRing u₀' ≃+*
-        ((p ⋙ Over.post B.inclusion).obj x).left.completedLocalRing u₀),
+      g ≫ (AlgebraicGeometry.Scheme.fromSpecCompletedLocalRing ((p ⋙ Over.post B.inclusion).obj x).left u₀)) :
+    ∃ (r' : z ⟶ x') (c : (AlgebraicGeometry.Scheme.completedLocalRing ((p ⋙ Over.post B.inclusion).obj x').left u₀') ≃+*
+        (AlgebraicGeometry.Scheme.completedLocalRing ((p ⋙ Over.post B.inclusion).obj x).left) u₀),
       Deformation.Artin.schemeMap (p ⋙ Over.post B.inclusion) hz rfl r' =
         g ≫ Spec.map (CommRingCat.ofHom c.toRingHom) ≫
-          ((p ⋙ Over.post B.inclusion).obj x').left.fromSpecCompletedLocalRing u₀' := by
+          (AlgebraicGeometry.Scheme.fromSpecCompletedLocalRing ((p ⋙ Over.post B.inclusion).obj x').left u₀') := by
   subst hu hz
   obtain ⟨c, hc⟩ := Scheme.exists_fromSpecCompletedLocalRing_eq_of_isIso_stalkMap
     ((p ⋙ Over.post B.inclusion).map ρ).left u₀'
   simp only [schemeMap_rfl_rfl] at hr ⊢
   obtain ⟨r', -, hr'⟩ := exists_hom_comp_eq_of_schemeMap_factor hp ρ r
     (g ≫ Spec.map (CommRingCat.ofHom c.toRingHom) ≫
-      ((p ⋙ Over.post B.inclusion).obj x').left.fromSpecCompletedLocalRing u₀')
+      (AlgebraicGeometry.Scheme.fromSpecCompletedLocalRing ((p ⋙ Over.post B.inclusion).obj x').left u₀'))
     (by rw [hr, hc]; simp only [Category.assoc])
   exact ⟨r', c, hr'⟩
 
@@ -470,17 +472,17 @@ theorem exists_hom_fromSpecCompletedLocalRing_of_isOpenImmersion {B : BigFppfSit
 `Λ`-algebra through an isomorphism with the completion. -/
 private theorem isLocalHom_completeResidueMap_comp_toCompletedLocalRing {X : Scheme.{u}}
     [IsLocallyNoetherian X] (x : X) {Λ k : Type u} [CommRing Λ] [Field k] [Algebra Λ k]
-    (A : Deformation.CompleteLocalAlgCat.{u, u, u} Λ k) (eA : X.completedLocalRing x ≃+* A) :
+    (A : Deformation.CompleteLocalAlgCat.{u, u, u} Λ k) (eA : (AlgebraicGeometry.Scheme.completedLocalRing X x) ≃+* A) :
     IsLocalHom ((Deformation.Artin.completeResidueMap A).comp
-      (eA.toRingHom.comp (algebraMap (X.presheaf.stalk x) (X.completedLocalRing x)))) := by
-  have := X.completedLocalRing_isLocal x
-  have : IsLocalHom (algebraMap (X.presheaf.stalk x) (X.completedLocalRing x)) :=
+      (eA.toRingHom.comp (algebraMap (X.presheaf.stalk x) ((AlgebraicGeometry.Scheme.completedLocalRing X x))))) := by
+  have := (AlgebraicGeometry.Scheme.completedLocalRing_isLocal X x)
+  have : IsLocalHom (algebraMap (X.presheaf.stalk x) ((AlgebraicGeometry.Scheme.completedLocalRing X x))) :=
     Scheme.isLocalHom_toCompletedLocalRing (X := X) x
   have : IsLocalHom eA.toRingHom := IsLocalHom.of_surjective _ eA.surjective
   have : IsLocalHom (Deformation.Artin.completeResidueMap A) :=
     IsLocalHom.of_surjective _ (Deformation.Artin.completeResidueMap_surjective A)
   have : IsLocalHom (eA.toRingHom.comp
-      (algebraMap (X.presheaf.stalk x) (X.completedLocalRing x))) :=
+      (algebraMap (X.presheaf.stalk x) ((AlgebraicGeometry.Scheme.completedLocalRing X x)))) :=
     RingHom.isLocalHom_comp _ _
   exact RingHom.isLocalHom_comp _ _
 
@@ -519,10 +521,10 @@ private theorem exists_isVersalAt_hom_schemeMap_eq_of_realization (D : VersalSit
       ∃ (z : D.𝒳.val.val.obj) (R : Type u) (_ : CommRing R)
         (fZ : Spec (.of R) ⟶ D.B.inclusion.obj (D.B.obj D.hS))
         (hz : (D.𝒳.val.val.p ⋙ Over.post D.B.inclusion).obj z = Over.mk fZ) (m : y ⟶ z) (r : z ⟶ x)
-        (eR : ((D.𝒳.val.val.p ⋙ Over.post D.B.inclusion).obj x).left.completedLocalRing u₀ ≃+* R),
+        (eR : (AlgebraicGeometry.Scheme.completedLocalRing ((D.𝒳.val.val.p ⋙ Over.post D.B.inclusion).obj x).left u₀) ≃+* R),
         IsIso m ∧ Deformation.Artin.schemeMap (D.𝒳.val.val.p ⋙ Over.post D.B.inclusion) hz rfl r =
           Spec.map (CommRingCat.ofHom eR.toRingHom) ≫
-            ((D.𝒳.val.val.p ⋙ Over.post D.B.inclusion).obj x).left.fromSpecCompletedLocalRing
+            (AlgebraicGeometry.Scheme.fromSpecCompletedLocalRing ((D.𝒳.val.val.p ⋙ Over.post D.B.inclusion).obj x).left)
               u₀ := by
   classical
   have := hiΛ
@@ -557,7 +559,7 @@ private theorem exists_isVersalAt_hom_schemeMap_eq_of_realization (D : VersalSit
     (Deformation.Artin.chosenBase_eq D.B D.S D.hS D.𝒳.val.val.p xR.obj)
   have hr : Deformation.Artin.schemeMap (D.𝒳.val.val.p ⋙ Over.post D.B.inclusion) hxR rfl r =
       Spec.map (CommRingCat.ofHom eR.toRingHom) ≫
-        ((D.𝒳.val.val.p ⋙ Over.post D.B.inclusion).obj xU.val).left.fromSpecCompletedLocalRing
+        (AlgebraicGeometry.Scheme.fromSpecCompletedLocalRing ((D.𝒳.val.val.p ⋙ Over.post D.B.inclusion).obj xU.val).left)
           u₀ := by
     rw [schemeMap_post_eq_left_hom
       (Deformation.Artin.chosenBase_eq D.B D.S D.hS D.𝒳.val.val.p xR.obj) r]
@@ -597,18 +599,18 @@ private theorem exists_smoothObject_schemeMap_eq_of_isVersalAt (D : VersalSituat
     (hy : (D.𝒳.val.val.p ⋙ Over.post D.B.inclusion).obj y = Over.mk fY)
     (hz : (D.𝒳.val.val.p ⋙ Over.post D.B.inclusion).obj z = Over.mk fZ)
     (m : y ⟶ z) [IsIso m] (r : z ⟶ x)
-    (eR : ((D.𝒳.val.val.p ⋙ Over.post D.B.inclusion).obj x).left.completedLocalRing u₀ ≃+* R)
+    (eR : (AlgebraicGeometry.Scheme.completedLocalRing ((D.𝒳.val.val.p ⋙ Over.post D.B.inclusion).obj x).left u₀) ≃+* R)
     (hr : Deformation.Artin.schemeMap (D.𝒳.val.val.p ⋙ Over.post D.B.inclusion) hz rfl r =
       Spec.map (CommRingCat.ofHom eR.toRingHom) ≫
-        ((D.𝒳.val.val.p ⋙ Over.post D.B.inclusion).obj x).left.fromSpecCompletedLocalRing u₀) :
+        (AlgebraicGeometry.Scheme.fromSpecCompletedLocalRing ((D.𝒳.val.val.p ⋙ Over.post D.B.inclusion).obj x).left u₀)) :
     ∃ (x' : D.𝒳.val.val.obj) (u₀' : ((D.𝒳.val.val.p ⋙ Over.post D.B.inclusion).obj x').left)
       (_ : IsLocallyNoetherian ((D.𝒳.val.val.p ⋙ Over.post D.B.inclusion).obj x').left)
-      (eA : ((D.𝒳.val.val.p ⋙ Over.post D.B.inclusion).obj x').left.completedLocalRing u₀' ≃+* A),
+      (eA : (AlgebraicGeometry.Scheme.completedLocalRing ((D.𝒳.val.val.p ⋙ Over.post D.B.inclusion).obj x').left u₀') ≃+* A),
       LocallyOfFiniteType ((D.𝒳.val.val.p ⋙ Over.post D.B.inclusion).obj x').hom ∧
       smoothObject.{u, w} D.B D.S D.hS D.𝒳 x' ∧
       ∃ n : y ⟶ x', Deformation.Artin.schemeMap (D.𝒳.val.val.p ⋙ Over.post D.B.inclusion) hy rfl n =
         Spec.map (CommRingCat.ofHom eA.toRingHom) ≫
-          ((D.𝒳.val.val.p ⋙ Over.post D.B.inclusion).obj x').left.fromSpecCompletedLocalRing
+          (AlgebraicGeometry.Scheme.fromSpecCompletedLocalRing ((D.𝒳.val.val.p ⋙ Over.post D.B.inclusion).obj x').left)
             u₀' := by
   have : IsLocallyNoetherian (D.B.inclusion.obj (D.B.obj D.hS)) :=
     inferInstanceAs (IsLocallyNoetherian D.S)
@@ -630,7 +632,7 @@ private theorem exists_smoothObject_schemeMap_eq_of_isVersalAt (D : VersalSituat
       inv := Spec.preimage (inv gm)
       hom_inv_id := by rw [← Spec.preimage_comp, IsIso.inv_hom_id, Spec.preimage_id]
       inv_hom_id := by rw [← Spec.preimage_comp, IsIso.hom_inv_id, Spec.preimage_id] }
-  let eA : ((D.𝒳.val.val.p ⋙ Over.post D.B.inclusion).obj x').left.completedLocalRing u₀' ≃+* A :=
+  let eA : (AlgebraicGeometry.Scheme.completedLocalRing ((D.𝒳.val.val.p ⋙ Over.post D.B.inclusion).obj x').left u₀') ≃+* A :=
     c.trans (eR.trans ψ.commRingCatIsoToRingEquiv)
   refine ⟨x', u₀', inferInstance, eA, inferInstance, hsm, m ≫ r', ?_⟩
   rw [Deformation.Artin.schemeMap_comp (D.𝒳.val.val.p ⋙ Over.post D.B.inclusion) hy hz rfl m
@@ -663,7 +665,7 @@ private theorem exists_hom_schemeMap_eq_fromSpecResidueField_of_realization
     {x : D.𝒳.val.val.obj}
     [IsLocallyNoetherian ((D.𝒳.val.val.p ⋙ Over.post D.B.inclusion).obj x).left]
     (u₀ : ((D.𝒳.val.val.p ⋙ Over.post D.B.inclusion).obj x).left)
-    (eA : ((D.𝒳.val.val.p ⋙ Over.post D.B.inclusion).obj x).left.completedLocalRing u₀ ≃+*
+    (eA : (AlgebraicGeometry.Scheme.completedLocalRing ((D.𝒳.val.val.p ⋙ Over.post D.B.inclusion).obj x).left u₀) ≃+*
       ξ.base)
     {n : y ⟶ x}
     (hn : Deformation.Artin.schemeMap (D.𝒳.val.val.p ⋙ Over.post D.B.inclusion)
@@ -671,7 +673,7 @@ private theorem exists_hom_schemeMap_eq_fromSpecResidueField_of_realization
             Over.mk (Spec.map (CommRingCat.ofHom (algebraMap Λ ξ.base)) ≫ iΛ) from
           congrArg (Over.post D.B.inclusion).obj hy) rfl n =
       Spec.map (CommRingCat.ofHom eA.toRingHom) ≫
-        ((D.𝒳.val.val.p ⋙ Over.post D.B.inclusion).obj x).left.fromSpecCompletedLocalRing u₀) :
+        (AlgebraicGeometry.Scheme.fromSpecCompletedLocalRing ((D.𝒳.val.val.p ⋙ Over.post D.B.inclusion).obj x).left u₀)) :
     ∃ (e : k ≃+* ((D.𝒳.val.val.p ⋙ Over.post D.B.inclusion).obj x).left.residueField u₀)
       (a : x₀ ⟶ x),
       Deformation.Artin.schemeMap (D.𝒳.val.val.p ⋙ Over.post D.B.inclusion) hx₀ rfl a =
@@ -739,7 +741,7 @@ theorem exists_smoothObject_completedLocalRing_realization (D : VersalSituation.
     ∃ (x : D.𝒳.val.val.obj) (u₀ : ((D.𝒳.val.val.p ⋙ Over.post D.B.inclusion).obj x).left)
       (e : k ≃+* ((D.𝒳.val.val.p ⋙ Over.post D.B.inclusion).obj x).left.residueField u₀)
       (a : x₀ ⟶ x)
-      (eA : ((D.𝒳.val.val.p ⋙ Over.post D.B.inclusion).obj x).left.completedLocalRing u₀ ≃+*
+      (eA : (AlgebraicGeometry.Scheme.completedLocalRing ((D.𝒳.val.val.p ⋙ Over.post D.B.inclusion).obj x).left u₀) ≃+*
         ξ.base),
       LocallyOfFiniteType ((D.𝒳.val.val.p ⋙ Over.post D.B.inclusion).obj x).hom ∧
       smoothObject.{u, w} D.B D.S D.hS D.𝒳 x ∧
@@ -749,7 +751,7 @@ theorem exists_smoothObject_completedLocalRing_realization (D : VersalSituation.
       ∃ m : y ⟶ x, Deformation.Artin.schemeMap (D.𝒳.val.val.p ⋙ Over.post D.B.inclusion)
           (congrArg (Over.post D.B.inclusion).obj hy) rfl m =
         Spec.map (CommRingCat.ofHom eA.toRingHom) ≫
-          ((D.𝒳.val.val.p ⋙ Over.post D.B.inclusion).obj x).left.fromSpecCompletedLocalRing u₀ := by
+          (AlgebraicGeometry.Scheme.fromSpecCompletedLocalRing ((D.𝒳.val.val.p ⋙ Over.post D.B.inclusion).obj x).left u₀) := by
   obtain ⟨x, _, _, u₀, hu₀, hv, _, _, _, _, hz, m, r, eR, _, hr⟩ :=
     exists_isVersalAt_hom_schemeMap_eq_of_realization D iΛ hiΛ x₀ hx₀ hfinite ξ hξ s hs hG Ry
   have hyq : (D.𝒳.val.val.p ⋙ Over.post D.B.inclusion).obj y =
@@ -829,7 +831,7 @@ theorem exists_smoothObject_completedLocalRing_equiv_versalRing (D : VersalSitua
     ∃ (x : D.𝒳.val.val.obj) (u₀ : ((D.𝒳.val.val.p ⋙ Over.post D.B.inclusion).obj x).left)
       (e : k ≃+* ((D.𝒳.val.val.p ⋙ Over.post D.B.inclusion).obj x).left.residueField u₀)
       (a : x₀ ⟶ x)
-      (_ : ((D.𝒳.val.val.p ⋙ Over.post D.B.inclusion).obj x).left.completedLocalRing u₀ ≃+* A),
+      (_ : (AlgebraicGeometry.Scheme.completedLocalRing ((D.𝒳.val.val.p ⋙ Over.post D.B.inclusion).obj x).left u₀) ≃+* A),
       LocallyOfFiniteType ((D.𝒳.val.val.p ⋙ Over.post D.B.inclusion).obj x).hom ∧
       smoothObject.{u, w} D.B D.S D.hS D.𝒳 x ∧
       Deformation.Artin.schemeMap (D.𝒳.val.val.p ⋙ Over.post D.B.inclusion) hx₀ rfl a =
@@ -844,3 +846,4 @@ theorem exists_smoothObject_completedLocalRing_equiv_versalRing (D : VersalSitua
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

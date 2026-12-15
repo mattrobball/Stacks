@@ -157,8 +157,8 @@ public def scalarLiftExtendUnitChain (L : CochainComplex (ModuleCat.{max uR uA u
   ((ModuleCat.restrictScalars.{max uR uA uM}
       (ULift.ringEquiv : ULift.{max uR uA uM} R ≃+* R).toRingHom).mapHomologicalComplex
     (ComplexShape.up ℤ)).map
-      (((ModuleCat.extendRestrictScalarsAdj.{max uR uM, uR, uA} f).mapHomologicalComplex
-          (ComplexShape.up ℤ)).unit.app L ≫
+      (((CategoryTheory.Adjunction.mapHomologicalComplex (ModuleCat.extendRestrictScalarsAdj.{max uR uM, uR, uA} f)
+          (ComplexShape.up ℤ))).unit.app L ≫
         ((ModuleCat.restrictScalars.{max uR uA uM, uR, uA} f).mapHomologicalComplex
             (ComplexShape.up ℤ)).map
           (scalarLiftCounitInv.{uA, max uR uA uM} A
@@ -202,10 +202,10 @@ public theorem exists_scalarLiftExtendComparison
           (ComplexShape.up ℤ)).obj
           (((ModuleCat.extendScalars.{uR, uA, max uR uA uM} f).mapHomologicalComplex
             (ComplexShape.up ℤ)).obj L),
-      ((ModuleCat.extendRestrictScalarsAdj.{max uR uA uM}
+      ((CategoryTheory.Adjunction.mapHomologicalComplex (ModuleCat.extendRestrictScalarsAdj.{max uR uA uM}
               (((ULift.ringEquiv : ULift.{max uR uA uM} A ≃+* A).symm.toRingHom.comp f).comp
                 (ULift.ringEquiv : ULift.{max uR uA uM} R ≃+*
-                  R).toRingHom)).mapHomologicalComplex (ComplexShape.up ℤ)).unit.app
+                  R).toRingHom)) (ComplexShape.up ℤ))).unit.app
             (((ModuleCat.restrictScalars.{max uR uA uM}
                 (ULift.ringEquiv : ULift.{max uR uA uM} R ≃+* R).toRingHom).mapHomologicalComplex
               (ComplexShape.up ℤ)).obj L) ≫
@@ -214,10 +214,10 @@ public theorem exists_scalarLiftExtendComparison
                 (ULift.ringEquiv : ULift.{max uR uA uM} R ≃+*
                   R).toRingHom)).mapHomologicalComplex (ComplexShape.up ℤ)).map c₀ =
         scalarLiftExtendUnitChain.{uR, uA, uM} f L := by
-  refine ⟨(((ModuleCat.extendRestrictScalarsAdj.{max uR uA uM}
+  refine ⟨(((CategoryTheory.Adjunction.mapHomologicalComplex (ModuleCat.extendRestrictScalarsAdj.{max uR uA uM}
       (((ULift.ringEquiv : ULift.{max uR uA uM} A ≃+* A).symm.toRingHom.comp f).comp
-        (ULift.ringEquiv : ULift.{max uR uA uM} R ≃+* R).toRingHom)).mapHomologicalComplex
-    (ComplexShape.up ℤ)).homEquiv _ _).symm (scalarLiftExtendUnitChain.{uR, uA, uM} f L), ?_⟩
+        (ULift.ringEquiv : ULift.{max uR uA uM} R ≃+* R).toRingHom))
+    (ComplexShape.up ℤ))).homEquiv _ _).symm (scalarLiftExtendUnitChain.{uR, uA, uM} f L), ?_⟩
   exact (Adjunction.homEquiv_unit _ _ _ _).symm.trans (Equiv.apply_symm_apply _ _)
 
 end UnitChain

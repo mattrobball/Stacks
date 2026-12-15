@@ -74,15 +74,17 @@ statement with no content at all, so it is not written.
 * [Stacks Project, Tag 04W8](https://stacks.math.columbia.edu/tag/04W8)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 universe u w
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 variable {hc : ModulePushforwardCoherence B S hS} {D : CoherentSituation B S hS}
 
 /-- **Clause (2) of Stacks 02ZI for `Coh_{X/Y}`**, granted the conclusion of Stacks 08W6.  Each
@@ -102,7 +104,7 @@ theorem coherentIsomPresheaf_isSheaf (hst : ModulePullbackStability B S hS)
       (coherentCatFiberedInGroupoids hst cd).isFiberedInGroupoids.isFibered
     ∀ (U : BigFppfOver B S hS) (x y : (coherentBasedCategory cd).p.Fiber U),
       Presheaf.IsSheaf ((BigFppfOver.topology B S hS).over U)
-        ((coherentBasedCategory cd).p.isomPresheaf x y) :=
+        ((CategoryTheory.Functor.isomPresheaf (coherentBasedCategory cd).p x y)) :=
   Stack.isSheaf_isomPresheaf_of_isAlgebraicSpaceIsomPresheaf B S hS
     (coherentCatFiberedInGroupoids hst cd) h045G2
 
@@ -120,8 +122,8 @@ theorem coherentProjection_isStack (hst : ModulePullbackStability B S hS)
       (coherentCatFiberedInGroupoids hst cd))
     (hdesc : letI : (coherentBasedCategory cd).p.IsFibered :=
         (coherentCatFiberedInGroupoids hst cd).isFiberedInGroupoids.isFibered
-      (coherentBasedCategory cd).p.HasEffectiveDescent (BigFppfOver.topology B S hS)) :
-    (coherentBasedCategory cd).p.IsStack (BigFppfOver.topology B S hS) :=
+      (CategoryTheory.Functor.HasEffectiveDescent (coherentBasedCategory cd).p) (BigFppfOver.topology B S hS)) :
+    (CategoryTheory.Functor.IsStack (coherentBasedCategory cd).p (BigFppfOver.topology B S hS)) :=
   Stack.isStack_of_hasRepresentableDiagonal B S hS (coherentCatFiberedInGroupoids hst cd)
     (coherentHasRepresentableDiagonal hst cd h045G2) hdesc
 
@@ -137,8 +139,8 @@ theorem coherentProjection_isStackInGroupoids (hst : ModulePullbackStability B S
       (coherentCatFiberedInGroupoids hst cd))
     (hdesc : letI : (coherentBasedCategory cd).p.IsFibered :=
         (coherentCatFiberedInGroupoids hst cd).isFiberedInGroupoids.isFibered
-      (coherentBasedCategory cd).p.HasEffectiveDescent (BigFppfOver.topology B S hS)) :
-    (coherentBasedCategory cd).p.IsStackInGroupoids.{w} (BigFppfOver.topology B S hS) :=
+      (CategoryTheory.Functor.HasEffectiveDescent (coherentBasedCategory cd).p) (BigFppfOver.topology B S hS)) :
+    (CategoryTheory.Functor.IsStackInGroupoids.{w} (coherentBasedCategory cd).p (BigFppfOver.topology B S hS)) :=
   Stack.isStackInGroupoids_of_hasRepresentableDiagonal B S hS
     (coherentCatFiberedInGroupoids hst cd)
     (coherentHasRepresentableDiagonal hst cd h045G2) hdesc
@@ -146,3 +148,4 @@ theorem coherentProjection_isStackInGroupoids (hst : ModulePullbackStability B S
 end AlgebraicGeometry.Space
 
 end
+end Stacks

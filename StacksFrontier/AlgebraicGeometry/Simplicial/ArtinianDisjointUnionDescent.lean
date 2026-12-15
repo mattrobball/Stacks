@@ -62,6 +62,7 @@ effective because effectivity is local on `V`, which is Stacks 0AP4.
 * [Stacks Project, Tag 022Q](https://stacks.math.columbia.edu/tag/022Q)
 -/
 
+namespace Stacks
 @[expose] public section
 
 noncomputable section
@@ -69,30 +70,31 @@ noncomputable section
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
-open CategoryTheory CategoryTheory.Limits Stacks.Groupoids
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Stacks.Groupoids
 
 /-! ### Affine morphisms out of a finite locally Artinian scheme -/
 
 /-- A morphism out of a finite locally Artinian scheme is affine: the inverse image of an open
 is again finite and locally Artinian, hence affine. -/
-lemma isAffineHom_of_isLocallyArtinian {Y Z : Scheme.{u}} [IsLocallyArtinian Y] [Finite Y]
-    (g : Y ⟶ Z) : IsAffineHom g := by
+lemma isAffineHom_of_isLocallyArtinian {Y Z : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsLocallyArtinian Y] [Finite Y]
+    (g : Y ⟶ Z) : AlgebraicGeometry.IsAffineHom g := by
   refine ⟨fun U _ ↦ ?_⟩
   have : Finite (g ⁻¹ᵁ U) := .of_injective Subtype.val Subtype.val_injective
-  exact (inferInstance : IsAffine (g ⁻¹ᵁ U))
+  exact (inferInstance : AlgebraicGeometry.IsAffine (g ⁻¹ᵁ U))
 
 /-- A scheme isomorphic to a disjoint union of spectra of Artinian rings is locally
 Artinian. -/
-lemma isLocallyArtinian_of_iso_sigma_spec {Y : Scheme.{u}} {ι : Type u}
+lemma isLocallyArtinian_of_iso_sigma_spec {Y : AlgebraicGeometry.Scheme.{u}} {ι : Type u}
     (A : ι → CommRingCat.{u}) (hA : ∀ i, IsArtinianRing (A i))
-    (e : Y ≅ ∐ fun i ↦ Spec (A i)) : IsLocallyArtinian Y := by
-  rw [isLocallyArtinian_iff_openCover ((sigmaOpenCover fun i ↦ Spec (A i)).pushforwardIso e.inv)]
-  exact fun i ↦ Scheme.isLocallyArtinianScheme_Spec.2 (hA i)
+    (e : Y ≅ ∐ fun i ↦ AlgebraicGeometry.Spec (A i)) : AlgebraicGeometry.IsLocallyArtinian Y := by
+  rw [AlgebraicGeometry.isLocallyArtinian_iff_openCover ((AlgebraicGeometry.sigmaOpenCover fun i ↦ AlgebraicGeometry.Spec (A i)).pushforwardIso e.inv)]
+  exact fun i ↦ AlgebraicGeometry.Scheme.isLocallyArtinianScheme_Spec.2 (hA i)
 
 namespace DescentDatum
 
-variable {S X : Scheme.{u}} {f : X ⟶ S}
+variable {S X : AlgebraicGeometry.Scheme.{u}} {f : X ⟶ S}
 
 /-! ### The points reachable through the gluing isomorphism -/
 
@@ -113,7 +115,7 @@ private lemma mem_relatedPoints_iff (v v' : D.over.left) :
   · rintro ⟨z, hz₁, hz₂⟩
     have hez : (descentDatumGroupoidArrowsIso D).hom
         ((descentDatumGroupoidArrowsIso D).inv.base z) = z :=
-      (Scheme.homeoOfIso (descentDatumGroupoidArrowsIso D)).apply_symm_apply z
+      (AlgebraicGeometry.Scheme.homeoOfIso (descentDatumGroupoidArrowsIso D)).apply_symm_apply z
     refine ⟨(descentDatumGroupoidArrowsIso D).inv.base z, ?_, ?_⟩
     · exact (descentDatumGroupoid_target_left_apply D
         ((descentDatumGroupoidArrowsIso D).inv.base z)).trans
@@ -131,8 +133,8 @@ private lemma mem_relatedPoints_iff (v v' : D.over.left) :
 `V`.** The two projections of the groupoid scheme of the datum form a pre-equivalence relation,
 so Stacks 022Q applies. -/
 theorem equivalence_relatedPoints :
-    Equivalence (fun v v' : D.over.left ↦ v' ∈ D.relatedPoints v) := by
-  have hpre : Equivalence (Function.SourceTargetRel
+    _root_.Equivalence (fun v v' : D.over.left ↦ v' ∈ D.relatedPoints v) := by
+  have hpre : _root_.Equivalence (Function.SourceTargetRel
       (equivariantActionGroupoid (descentDatumToEquivariant D)).source.left.base
       (equivariantActionGroupoid (descentDatumToEquivariant D)).target.left.base) := by
     have h := AlgebraicGeometry.PreRelation.equivalence_sourceTargetRel
@@ -157,7 +159,7 @@ theorem equivalence_relatedPoints :
 
 /-- **Each reachability class is quasi-compact**, for `f` quasi-compact: it is the image of the
 fibre over `v` of the first projection of `V ×_S X`, which is a base change of `f`. -/
-theorem isCompact_relatedPoints [QuasiCompact f] (v : D.over.left) :
+theorem isCompact_relatedPoints [AlgebraicGeometry.QuasiCompact f] (v : D.over.left) :
     IsCompact (D.relatedPoints v) := by
   have hset : D.relatedPoints v = Set.range
       ((pullback.fst (D.over.hom ≫ f) f).fiberι v ≫ D.transitionPullbackIso.hom ≫
@@ -175,7 +177,7 @@ theorem isCompact_relatedPoints [QuasiCompact f] (v : D.over.left) :
         rwa [(pullback.fst (D.over.hom ≫ f) f).range_fiberι] at this
       · simp
   rw [hset]
-  exact isCompact_range (Scheme.Hom.continuous _)
+  exact isCompact_range (AlgebraicGeometry.Scheme.Hom.continuous _)
 
 /-- A reachability class, as an open subscheme of `V`, for `V` discrete. -/
 private def relatedOpens [DiscreteTopology D.over.left] (v : D.over.left) :
@@ -196,20 +198,20 @@ private lemma isTransitionInvariant_relatedOpens [DiscreteTopology D.over.left]
 descent datum relative to `X/S`. If `V` is a disjoint union of spectra of Artinian rings then
 `(V, φ)` is effective. -/
 @[stacks 024I "effectivity of a datum carried by a disjoint union of Artinian spectra"]
-theorem isEffective_of_iso_sigma_spec_isArtinianRing [QuasiCompact f] [Flat f] [Surjective f]
+theorem isEffective_of_iso_sigma_spec_isArtinianRing [AlgebraicGeometry.QuasiCompact f] [AlgebraicGeometry.Flat f] [AlgebraicGeometry.Surjective f]
     (D : DescentDatum f)
     (hV : ∃ (ι : Type u) (A : ι → CommRingCat.{u}), (∀ i, IsArtinianRing (A i)) ∧
-      Nonempty (D.over.left ≅ ∐ fun i ↦ Spec (A i))) :
+      Nonempty (D.over.left ≅ ∐ fun i ↦ AlgebraicGeometry.Spec (A i))) :
     DescentData.IsEffective D := by
   obtain ⟨ι, A, hA, ⟨e⟩⟩ := hV
-  have : IsLocallyArtinian D.over.left := isLocallyArtinian_of_iso_sigma_spec A hA e
+  have : AlgebraicGeometry.IsLocallyArtinian D.over.left := isLocallyArtinian_of_iso_sigma_spec A hA e
   refine isEffective_of_forall_exists_restrictOpen D fun v ↦
     ⟨D.relatedOpens v, D.isTransitionInvariant_relatedOpens v,
       D.equivalence_relatedPoints.refl v, ?_⟩
   have : CompactSpace (D.relatedOpens v) :=
     isCompact_iff_compactSpace.mp (D.isCompact_relatedPoints v)
   have : Finite (D.relatedOpens v) := finite_of_compact_of_discrete
-  have haff : IsAffineHom ((D.relatedOpens v).ι ≫ D.over.hom) :=
+  have haff : AlgebraicGeometry.IsAffineHom ((D.relatedOpens v).ι ≫ D.over.hom) :=
     isAffineHom_of_isLocallyArtinian _
   exact isEffective_of_isAffineHom _ haff
 
@@ -220,3 +222,4 @@ end AlgebraicGeometry
 end
 
 end
+end Stacks

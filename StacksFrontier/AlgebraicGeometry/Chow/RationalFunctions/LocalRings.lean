@@ -67,7 +67,7 @@ generic point of `Z₁` is not contained in the local ring at the generic point 
 subrings of the field of rational functions. -/
 @[stacks 02NF "noninclusion of local rings", ega "I 8.2.4", ega "I 8.2.3" "sufficiency direction"]
 theorem not_subset_range_genericStalk_of_not_le (X : Scheme.{u})
-    [IsIntegral X] [Scheme.IsSeparated X] (Z₁ Z₂ : IrreducibleCloseds X) (hZ : ¬ Z₁ ≤ Z₂) :
+    [AlgebraicGeometry.IsIntegral X] [Scheme.IsSeparated X] (Z₁ Z₂ : IrreducibleCloseds X) (hZ : ¬ Z₁ ≤ Z₂) :
     ¬ Set.range (algebraMap (X.presheaf.stalk Z₁.isIrreducible.genericPoint) X.functionField) ⊆
       Set.range (algebraMap (X.presheaf.stalk Z₂.isIrreducible.genericPoint)
         X.functionField) := by
@@ -141,7 +141,7 @@ in the field of rational functions does not lie in the local ring at the generic
   ega "I 8.2.4" "closed point case",
   ega "I 8.2.3" "closed point, separated"]
 theorem exists_section_notMem_range_genericStalk (X : Scheme.{u})
-    [IsIntegral X] [Scheme.IsSeparated X] (Z : IrreducibleCloseds X) (x : X)
+    [AlgebraicGeometry.IsIntegral X] [Scheme.IsSeparated X] (Z : IrreducibleCloseds X) (x : X)
     (hx : IsClosed ({x} : Set X)) (hxZ : x ∉ Z) :
     ∃ (U : X.Opens) (hxU : x ∈ U) (s : Γ(X, U)),
       algebraMap (X.presheaf.stalk x) X.functionField (X.presheaf.germ U x hxU s) ∉

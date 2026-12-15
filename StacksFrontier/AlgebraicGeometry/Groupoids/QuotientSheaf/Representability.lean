@@ -168,7 +168,7 @@ theorem isIso_quotientSheafToPoints (F : C ⥤ Over S) {R U M : Over S} (j : Pre
   have hηq : η ≫ q.hom = θ := by
     apply (cancel_epi π).1
     exact hq.trans hπθ.symm
-  obtain ⟨g, hg, -⟩ := Presheaf.existsUnique_hom_of_isLocallyBijective J θ η Q.property
+  obtain ⟨g, hg, -⟩ := CategoryTheory.Presheaf.existsUnique_hom_of_isLocallyBijective J θ η Q.property
   have hqgFac : toQuotientSheaf J F j ≫ (q ≫ (⟨g⟩ : A ⟶ Q)).hom = toQuotientSheaf J F j := by
     change toQuotientSheaf J F j ≫ q.hom ≫ g = π ≫ η
     rw [← Category.assoc, hq, ← hg, ← Category.assoc]
@@ -178,7 +178,7 @@ theorem isIso_quotientSheafToPoints (F : C ⥤ Over S) {R U M : Over S} (j : Pre
       (sourceMap_toQuotientSheaf J F j)
     exact congrArg (fun t : Q ⟶ Q => t.hom)
       ((hd _ hqgFac).trans (hd (𝟙 Q) (Category.comp_id _)).symm)
-  obtain ⟨k, -, hkunique⟩ := Presheaf.existsUnique_hom_of_isLocallyBijective J θ θ hM
+  obtain ⟨k, -, hkunique⟩ := CategoryTheory.Presheaf.existsUnique_hom_of_isLocallyBijective J θ θ hM
   have hkg : g ≫ q.hom = 𝟙 A.obj :=
     (hkunique (g ≫ q.hom) (by change θ ≫ g ≫ q.hom = θ; rw [← Category.assoc, hg, hηq])).trans
       (hkunique (𝟙 A.obj) (Category.comp_id θ)).symm

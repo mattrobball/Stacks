@@ -78,7 +78,7 @@ theorem pullbackAlong_V {Y : Scheme.{u}} (g : Y ⟶ D.X) : (D.pullbackAlong g).V
 
 /-- The section of a vector of the restricted system is the pullback of its section. -/
 theorem pullbackAlong_sectionOf {Y : Scheme.{u}} (g : Y ⟶ D.X) (v : D.V) :
-    (D.pullbackAlong g).sectionOf v = pullbackGlobalSections g D.L (D.sectionOf v) :=
+    (D.pullbackAlong g).sectionOf v = AlgebraicGeometry.pullbackGlobalSections g D.L (D.sectionOf v) :=
   rfl
 
 /-- **The restricted system has the parameter space of `D`**: same field, same vector space, same
@@ -90,12 +90,12 @@ theorem parameterBase_pullbackAlong {Y : Scheme.{u}} (g : Y ⟶ D.X) :
 /-- **Hypothesis (2) of [Stacks, Tag 0FD6] passes to the restriction along any morphism.** -/
 theorem generates_pullbackAlong {Y : Scheme.{u}} (g : Y ⟶ D.X) (h : D.Generates) :
     (D.pullbackAlong g).Generates :=
-  generatesStalks_pullbackGlobalSections' g D.L D.sectionOf h
+  AlgebraicGeometry.generatesStalks_pullbackGlobalSections' g D.L D.sectionOf h
 
 /-- **Hypothesis (2) at a family of vectors passes to the restriction.** -/
 theorem generatesBy_pullbackAlong {Y : Scheme.{u}} (g : Y ⟶ D.X) {ι : Type*} {v : ι → D.V}
     (h : D.GeneratesBy v) : (D.pullbackAlong g).GeneratesBy v :=
-  generatesStalks_pullbackGlobalSections' g D.L (fun i => D.sectionOf (v i)) h
+  AlgebraicGeometry.generatesStalks_pullbackGlobalSections' g D.L (fun i => D.sectionOf (v i)) h
 
 /-- **The morphism of the restricted system to `𝐏(V)` is `g` followed by the morphism of `D`.** -/
 theorem toProjectiveSpace_pullbackAlong {Y : Scheme.{u}} (g : Y ⟶ D.X) {n : ℕ}
@@ -103,9 +103,9 @@ theorem toProjectiveSpace_pullbackAlong {Y : Scheme.{u}} (g : Y ⟶ D.X) {n : �
     (D.pullbackAlong g).toProjectiveSpace b (generatesBy_pullbackAlong g hb) =
       g ≫ D.toProjectiveSpace b hb := by
   change toProjectiveSpaceOver (fun i => (D.pullbackAlong g).sectionOf (b i))
-      (generatesBy_pullbackAlong g hb) (g ≫ D.toBase) ≫ (basisProjectiveSpaceIso b).hom =
+      (generatesBy_pullbackAlong g hb) (g ≫ D.toBase) ≫ (AlgebraicGeometry.basisProjectiveSpaceIso b).hom =
     g ≫ (toProjectiveSpaceOver (fun i => D.sectionOf (b i)) hb D.toBase ≫
-      (basisProjectiveSpaceIso b).hom)
+      (AlgebraicGeometry.basisProjectiveSpaceIso b).hom)
   rw [← Category.assoc,
     Stacks.SectionsVanishingOnSubscheme.comp_toProjectiveSpaceOver_self g
       (fun i => D.sectionOf (b i)) hb D.toBase (generatesBy_pullbackAlong g hb)]

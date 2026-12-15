@@ -59,13 +59,15 @@ converse, in that it runs the comparison from the slices back to the site.
 * [Stacks Project, Tag 08HE](https://stacks.math.columbia.edu/tag/08HE)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe t u v w d
 
 namespace AlgebraicGeometry.RingedSite
+open scoped _root_.AlgebraicGeometry
 
 variable (X : RingedSite.{u, v, w})
   [HasSheafify X.J AddCommGrpCat.{w}]
@@ -145,3 +147,4 @@ public theorem exists_isLE_Q_obj_of_isPseudoCoherentComplexFrom
 end AlgebraicGeometry.RingedSite
 
 end
+end Stacks

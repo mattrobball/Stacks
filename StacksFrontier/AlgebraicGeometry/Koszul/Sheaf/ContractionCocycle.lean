@@ -129,12 +129,12 @@ section UnitFunctional
 variable {C : Type u} [Category.{v} C] {J : GrothendieckTopology C}
   [J.HasSheafCompose (forget₂ CommRingCat.{w} RingCat.{w})]
   {Osharp : Sheaf J CommRingCat.{w}}
-  {F : _root_.SheafOfModules.{w} (toRingCat J Osharp)}
+  {F : _root_.SheafOfModules.{w} (CategoryTheory.Sheaf.toRingCat J Osharp)}
 
 /-- **The functional on `F` attached to a morphism `φ : F ⟶ O♯`**: over each object it is `φ` read
 as a linear form on the sections, and it is compatible with restriction because `φ` is a morphism
 of sheaves of modules. -/
-def unitExteriorFunctional (φ : F ⟶ _root_.SheafOfModules.unit (toRingCat J Osharp)) :
+def unitExteriorFunctional (φ : F ⟶ _root_.SheafOfModules.unit (CategoryTheory.Sheaf.toRingCat J Osharp)) :
     PresheafOfModules.ExteriorFunctional.{v, u, w, w} F.val where
   dual U :=
     { toFun := Stacks.RegularSequence.unitScalar φ U
@@ -144,7 +144,7 @@ def unitExteriorFunctional (φ : F ⟶ _root_.SheafOfModules.unit (toRingCat J O
 
 /-- The functional attached to `φ` reads off the scalar `φ` assigns to a local section. -/
 theorem unitExteriorFunctional_dual_apply
-    (φ : F ⟶ _root_.SheafOfModules.unit (toRingCat J Osharp)) (U : Cᵒᵖ) (e : F.val.obj U) :
+    (φ : F ⟶ _root_.SheafOfModules.unit (CategoryTheory.Sheaf.toRingCat J Osharp)) (U : Cᵒᵖ) (e : F.val.obj U) :
     (unitExteriorFunctional φ).dual U e = Stacks.RegularSequence.unitScalar φ U e :=
   rfl
 
@@ -162,55 +162,55 @@ variable {C : Type u} [Category.{v} C] {J : GrothendieckTopology C}
   [J.HasSheafCompose (forget₂ CommRingCat.{w} RingCat.{w})]
   {Osharp : Sheaf J CommRingCat.{w}}
   [J.WEqualsLocallyBijective AddCommGrpCat.{w}] [HasWeakSheafify J AddCommGrpCat.{w}]
-  {F : SheafOfModules.{w} (toRingCat J Osharp)} (A : TensorExteriorSymmetricAlgebras J F)
+  {F : SheafOfModules.{w} (Stacks.CategoryTheory.Sheaf.toRingCat J Osharp)} (A : Stacks.SheafOfModules.TensorExteriorSymmetricAlgebras J F)
 
 /-- **The canonical degreewise comparison** of the realized exterior algebra `⋀(F)` with the
 exterior powers of a bundle of algebras of `F`. The bundle's exterior algebra has the universal
 property by its field `exterior_isExteriorAlgebra`, so this is the comparison that property
 produces. -/
-def sheafifiedExteriorPieceIso (n : ℤ) :
-    (sheafifiedExteriorAlgebra J F).piece n ≅ A.exterior.piece n :=
+def _root_.Stacks.SheafOfModules.TensorExteriorSymmetricAlgebras.sheafifiedExteriorPieceIso (n : ℤ) :
+    (Stacks.SheafOfModules.sheafifiedExteriorAlgebra J F).piece n ≅ A.exterior.piece n :=
   A.exterior_isExteriorAlgebra.sheafifiedPieceIso n
 
 /-- The comparison carries the degree-one generator of `⋀(F)` to the bundle's. -/
-theorem sheafifiedExteriorPieceIso_generator :
-    sheafifiedExteriorGenerator J F ≫ (A.sheafifiedExteriorPieceIso 1).hom =
+theorem _root_.Stacks.SheafOfModules.TensorExteriorSymmetricAlgebras.sheafifiedExteriorPieceIso_generator :
+    Stacks.SheafOfModules.sheafifiedExteriorGenerator J F ≫ (A.sheafifiedExteriorPieceIso 1).hom =
       A.exteriorGenerator :=
   A.exterior_isExteriorAlgebra.sheafifiedPieceIso_generator
 
 /-- The comparison is multiplicative on homogeneous local sections. -/
-theorem sheafifiedExteriorPieceIso_mul (i j : ℤ) (U : Cᵒᵖ)
-    (x : ((sheafifiedExteriorAlgebra J F).piece i).val.obj U)
-    (y : ((sheafifiedExteriorAlgebra J F).piece j).val.obj U) :
+theorem _root_.Stacks.SheafOfModules.TensorExteriorSymmetricAlgebras.sheafifiedExteriorPieceIso_mul (i j : ℤ) (U : Cᵒᵖ)
+    (x : ((Stacks.SheafOfModules.sheafifiedExteriorAlgebra J F).piece i).val.obj U)
+    (y : ((Stacks.SheafOfModules.sheafifiedExteriorAlgebra J F).piece j).val.obj U) :
     ((A.sheafifiedExteriorPieceIso (i + j)).hom).val.app U
-        (((sheafifiedExteriorAlgebra J F).mul i j).app U x y) =
+        (((Stacks.SheafOfModules.sheafifiedExteriorAlgebra J F).mul i j).app U x y) =
       (A.exterior.mul i j).app U (((A.sheafifiedExteriorPieceIso i).hom).val.app U x)
         (((A.sheafifiedExteriorPieceIso j).hom).val.app U y) :=
   A.exterior_isExteriorAlgebra.sheafifiedPieceIso_mul i j U x y
 
 /-- The comparison carries the unit of `⋀(F)` to the bundle's unit. -/
-theorem sheafifiedExteriorPieceIso_one (U : Cᵒᵖ) :
+theorem _root_.Stacks.SheafOfModules.TensorExteriorSymmetricAlgebras.sheafifiedExteriorPieceIso_one (U : Cᵒᵖ) :
     ((A.sheafifiedExteriorPieceIso 0).hom).val.app U
-        ((sheafifiedExteriorAlgebra J F).one.eval U) = A.exterior.one.eval U :=
+        ((Stacks.SheafOfModules.sheafifiedExteriorAlgebra J F).one.eval U) = A.exterior.one.eval U :=
   A.exterior_isExteriorAlgebra.sheafifiedPieceIso_one U
 
 /-- The comparison carries the bundle's unit back to the unit of `⋀(F)`. -/
-theorem sheafifiedExteriorPieceIso_inv_one (U : Cᵒᵖ) :
+theorem _root_.Stacks.SheafOfModules.TensorExteriorSymmetricAlgebras.sheafifiedExteriorPieceIso_inv_one (U : Cᵒᵖ) :
     ((A.sheafifiedExteriorPieceIso 0).inv).val.app U (A.exterior.one.eval U) =
-      (sheafifiedExteriorAlgebra J F).one.eval U :=
+      (Stacks.SheafOfModules.sheafifiedExteriorAlgebra J F).one.eval U :=
   Eq.trans
     (congrArg ((A.sheafifiedExteriorPieceIso 0).inv.val.app U)
       (A.sheafifiedExteriorPieceIso_one U).symm)
-    (SheafOfModules.iso_inv_hom_app_apply (A.sheafifiedExteriorPieceIso 0) U _)
+    (Stacks.SheafOfModules.iso_inv_hom_app_apply (A.sheafifiedExteriorPieceIso 0) U _)
 
 /-- The comparison is injective on local sections, being an isomorphism. -/
-theorem sheafifiedExteriorPieceIso_hom_app_injective (n : ℤ) (U : Cᵒᵖ)
-    {a b : ((sheafifiedExteriorAlgebra J F).piece n).val.obj U}
+theorem _root_.Stacks.SheafOfModules.TensorExteriorSymmetricAlgebras.sheafifiedExteriorPieceIso_hom_app_injective (n : ℤ) (U : Cᵒᵖ)
+    {a b : ((Stacks.SheafOfModules.sheafifiedExteriorAlgebra J F).piece n).val.obj U}
     (hab : (A.sheafifiedExteriorPieceIso n).hom.val.app U a =
       (A.sheafifiedExteriorPieceIso n).hom.val.app U b) : a = b :=
-  Eq.trans (SheafOfModules.iso_inv_hom_app_apply (A.sheafifiedExteriorPieceIso n) U a).symm
+  Eq.trans (Stacks.SheafOfModules.iso_inv_hom_app_apply (A.sheafifiedExteriorPieceIso n) U a).symm
     (Eq.trans (congrArg ((A.sheafifiedExteriorPieceIso n).inv.val.app U) hab)
-      (SheafOfModules.iso_inv_hom_app_apply (A.sheafifiedExteriorPieceIso n) U b))
+      (Stacks.SheafOfModules.iso_inv_hom_app_apply (A.sheafifiedExteriorPieceIso n) U b))
 
 end Comparison
 
@@ -226,9 +226,9 @@ variable {C : Type u} [Category.{v} C] {J : GrothendieckTopology C}
   [J.HasSheafCompose (forget₂ CommRingCat.{w} RingCat.{w})]
   {Osharp : Sheaf J CommRingCat.{w}}
   [J.WEqualsLocallyBijective AddCommGrpCat.{w}] [HasWeakSheafify J AddCommGrpCat.{w}]
-  {F : SheafOfModules.{w} (toRingCat J Osharp)}
+  {F : SheafOfModules.{w} (CategoryTheory.Sheaf.toRingCat J Osharp)}
   {A : SheafOfModules.TensorExteriorSymmetricAlgebras J F}
-  {φ : F ⟶ SheafOfModules.unit (toRingCat J Osharp)} (K : KoszulChainData A φ)
+  {φ : F ⟶ SheafOfModules.unit (CategoryTheory.Sheaf.toRingCat J Osharp)} (K : KoszulChainData A φ)
 
 /-- **The chain data's differential at independently named degrees**, from the exterior power of
 degree `p` to the one of degree `q`, for degrees with `q + 1 = p`. This is the indexing a graded
@@ -258,9 +258,9 @@ theorem hom_app_sheafifiedD {p q : ℤ} (h : q + 1 = p) (U : Cᵒᵖ)
     (z : ((SheafOfModules.sheafifiedExteriorAlgebra J F).piece p).val.obj U) :
     (A.sheafifiedExteriorPieceIso q).hom.val.app U ((K.sheafifiedD h).val.app U z) =
       (K.dOf h).val.app U ((A.sheafifiedExteriorPieceIso p).hom.val.app U z) :=
-  Eq.trans (SheafOfModules.comp_val_app_apply _ _ U z).symm
+  Eq.trans (Root.SheafOfModules.comp_val_app_apply _ _ U z).symm
     (Eq.trans (SheafOfModules.hom_congr_app_apply (K.sheafifiedD_comp_hom h) U z)
-      (SheafOfModules.comp_val_app_apply _ _ U z))
+      (Root.SheafOfModules.comp_val_app_apply _ _ U z))
 
 /-- The intertwining identity at the degrees the chain data itself uses, with its differential
 `K.d n` in place of `dOf`. -/
@@ -278,8 +278,8 @@ theorem sheafifiedD_app {p q : ℤ} (h : q + 1 = p) (U : Cᵒᵖ)
     (K.sheafifiedD h).val.app U z =
       (A.sheafifiedExteriorPieceIso q).inv.val.app U
         ((K.dOf h).val.app U ((A.sheafifiedExteriorPieceIso p).hom.val.app U z)) :=
-  Eq.trans (SheafOfModules.comp_val_app_apply _ _ U z)
-    (SheafOfModules.comp_val_app_apply _ _ U _)
+  Eq.trans (Root.SheafOfModules.comp_val_app_apply _ _ U z)
+    (Root.SheafOfModules.comp_val_app_apply _ _ U _)
 
 /-- **The transported differential is a graded derivation of `⋀(F)`.** The graded Leibniz rule of
 the chain data is carried across the comparison, which is multiplicative on homogeneous local
@@ -333,7 +333,7 @@ theorem sheafifiedD_generator (U : Cᵒᵖ) (e : F.val.obj U) :
   have hgen : (A.sheafifiedExteriorPieceIso 1).hom.val.app U
       ((SheafOfModules.sheafifiedExteriorGenerator J F).val.app U e) =
         A.exteriorGenerator.val.app U e :=
-    Eq.trans (SheafOfModules.comp_val_app_apply _ _ U e).symm
+    Eq.trans (Root.SheafOfModules.comp_val_app_apply _ _ U e).symm
       (SheafOfModules.hom_congr_app_apply A.sheafifiedExteriorPieceIso_generator U e)
   have hval : (K.sheafifiedD (show (0 : ℤ) + 1 = 1 by norm_num)).val.app U
       ((SheafOfModules.sheafifiedExteriorGenerator J F).val.app U e) =
@@ -404,9 +404,9 @@ variable {C : Type u} [Category.{v} C] {J : GrothendieckTopology C}
   [J.WEqualsLocallyBijective AddCommGrpCat.{w}] [HasWeakSheafify J AddCommGrpCat.{w}]
   {ι : Type w} [DecidableEq ι] [Finite ι]
   {A : SheafOfModules.TensorExteriorSymmetricAlgebras J
-    (SheafOfModules.free (R := toRingCat J Osharp) ι)}
-  {φ : SheafOfModules.free (R := toRingCat J Osharp) ι ⟶
-    SheafOfModules.unit (toRingCat J Osharp)} (K : KoszulChainData A φ)
+    (SheafOfModules.free (R := CategoryTheory.Sheaf.toRingCat J Osharp) ι)}
+  {φ : SheafOfModules.free (R := CategoryTheory.Sheaf.toRingCat J Osharp) ι ⟶
+    SheafOfModules.unit (CategoryTheory.Sheaf.toRingCat J Osharp)} (K : KoszulChainData A φ)
 
 /-- **The coordinate contraction `δⱼ` anticommutes with the differential of the Koszul complex**,
 the differential applied first, on the exterior powers. Together with

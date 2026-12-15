@@ -38,18 +38,20 @@ sheaves are all supported on `T`, form a triangulated subcategory of `D(𝒪_X)`
 * [Stacks Project, Tag 02MO](https://stacks.math.columbia.edu/tag/02MO)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsLocallyBijective
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite ZeroObject
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite ZeroObject
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S) (X : AlgebraicSpaces B S hS)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S) (X : AlgebraicSpaces B S hS)
 
 /-- The `𝒪_X`-modules supported on a subset `T` of `|X|`: those whose support, in the sense of
 Stacks 04KA, is contained in `T`. -/
@@ -102,3 +104,4 @@ theorem cohomologySupportedOn_eq_derivedCategoryB (T : Set (points B S hS X.obj)
 end AlgebraicGeometry.Space
 
 end
+end Stacks

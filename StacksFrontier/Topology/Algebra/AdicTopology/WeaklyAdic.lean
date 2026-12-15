@@ -34,6 +34,7 @@ stay in the class.
 * [Stacks Project, Tag 0GXJ](https://stacks.math.columbia.edu/tag/0GXJ)
 -/
 
+namespace Stacks
 @[expose] public section
 
 namespace TopologicalRing
@@ -665,7 +666,7 @@ public lemma exists_fg_isAdic_of_fg_closure_powers_basis
 every ideal `I`: that module is the image of `I` in `A ⧸ K`, a finitely generated ideal of a
 Noetherian ring, and `A ⧸ K` is a quotient of `A`, so a generating set over `A ⧸ K` generates
 over `A`. This is how the hypothesis of Stacks 0GXH below is met. -/
-public lemma _root_.Ideal.finite_quotient_comap_subtype {A : Type*} [CommRing A]
+public lemma _root_.Stacks.Ideal.finite_quotient_comap_subtype {A : Type*} [CommRing A]
     (I K : Ideal A) (hK : IsNoetherianRing (A ⧸ K)) :
     Module.Finite A (↥I ⧸ Submodule.comap I.subtype K) := by
   have _ : IsNoetherianRing (A ⧸ K) := hK
@@ -755,7 +756,7 @@ end
 section
 
 open Filter
-open scoped TensorProduct Topology
+open scoped _root_.TensorProduct Topology
 
 /-- A continuous ring map sends the closure of `L ^ n` into the closure of `K ^ n` once `L` is
 mapped into `K`. -/
@@ -911,3 +912,4 @@ end
 end TopologicalRing
 
 end
+end Stacks

@@ -50,11 +50,13 @@ and restricted to the big fppf site of `S`.
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe w v u
 
 namespace CategoryTheory.Presieve
+open scoped _root_.CategoryTheory.Presieve
 
 /-- **The sheaf condition for a family transported along a fully faithful essentially surjective
 functor.** If `G` satisfies the sheaf condition for the image under `T` of a family of morphisms,
@@ -62,9 +64,9 @@ then `T.op ⋙ G` satisfies it for the family itself. -/
 theorem isSheafFor_ofArrows_op_comp_of_fullyFaithful {C D : Type*} [Category C] [Category D]
     {T : C ⥤ D} (hT : T.FullyFaithful) [T.EssSurj] {G : Dᵒᵖ ⥤ Type*} {X : C} {ι : Type*}
     {Y : ι → C} (f : ∀ i, Y i ⟶ X)
-    (h : (ofArrows (fun i => T.obj (Y i)) (fun i => T.map (f i))).IsSheafFor G) :
-    (ofArrows Y f).IsSheafFor (T.op ⋙ G) := by
-  rw [isSheafFor_arrows_iff] at h ⊢
+    (h : (Presieve.ofArrows (fun i => T.obj (Y i)) (fun i => T.map (f i))).IsSheafFor G) :
+    (Presieve.ofArrows Y f).IsSheafFor (T.op ⋙ G) := by
+  rw [Presieve.isSheafFor_arrows_iff] at h ⊢
   intro x hx
   refine h x fun i j W' a' b' hab => ?_
   let φ : T.obj (T.objPreimage W') ≅ W' := T.objObjPreimageIso W'
@@ -80,10 +82,11 @@ theorem isSheafFor_ofArrows_op_comp_of_fullyFaithful {C D : Type*} [Category C] 
 end CategoryTheory.Presieve
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 namespace LocallyNoetherianOver
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- The functor from the locally Noetherian site over `S` to the underlying category of the
 big fppf site, forgetting the structure morphism. -/
@@ -92,7 +95,7 @@ abbrev toSchemes : LocallyNoetherianOver B S hS ⥤ B.Schemes :=
 
 /-- A pre-`0`-hypercover whose members and arrows agree, after the identifications `h`, with a
 reindexing of another one is that reindexing. -/
-lemma _root_.CategoryTheory.PreZeroHypercover.eq_restrictIndex {C : Type*} [Category C] {T : C}
+lemma _root_.Stacks.CategoryTheory.PreZeroHypercover.eq_restrictIndex {C : Type*} [Category C] {T : C}
     (E : PreZeroHypercover.{w} T) (F : PreZeroHypercover.{v} T) (β : F.I₀ → E.I₀)
     (h : ∀ j, F.X j = E.X (β j)) (hf : ∀ j, F.f j = eqToHom (h j) ≫ E.f (β j)) :
     F = E.restrictIndex β := by
@@ -131,16 +134,16 @@ family of the site in the sense of `AlgebraicGeometry.LocallyNoetherianOver.IsEt
 theorem exists_isEtaleCovering_generate_eq {X : LocallyNoetherianOver B S hS}
     (E : PreZeroHypercover.{u + 1} X)
     (hE : (E.map (toSchemes B S hS ⋙ B.inclusion)).presieve₀ ∈
-      Scheme.etalePrecoverage (B.inclusion.obj ((toSchemes B S hS).obj X))) :
+      AlgebraicGeometry.Scheme.etalePrecoverage (B.inclusion.obj ((toSchemes B S hS).obj X))) :
     ∃ E' : PreZeroHypercover.{u + 1} X, IsEtaleCovering B S hS ⟨X, E'⟩ ∧
       Sieve.generate E'.presieve₀ = Sieve.generate E.presieve₀ := by
-  have hEs := (Scheme.presieve₀_mem_precoverage_iff _).1 hE
+  have hEs := (AlgebraicGeometry.Scheme.presieve₀_mem_precoverage_iff _).1 hE
   have hfppf : IsFppfCovering (κ := B.cutoff) ⟨_, E.map (toSchemes B S hS)⟩ := by
     change Presieve.map B.inclusion (E.map (toSchemes B S hS)).presieve₀ ∈
-      Scheme.fppfPrecoverage.coverings _
+      AlgebraicGeometry.Scheme.fppfPrecoverage.coverings _
     rw [← PreZeroHypercover.presieve₀_map]
-    exact (Scheme.presieve₀_mem_precoverage_iff _).2 ⟨hEs.1, fun i =>
-      have : Etale (((E.map (toSchemes B S hS)).map B.inclusion).f i) := hEs.2 i
+    exact (AlgebraicGeometry.Scheme.presieve₀_mem_precoverage_iff _).2 ⟨hEs.1, fun i =>
+      have : AlgebraicGeometry.Etale (((E.map (toSchemes B S hS)).map B.inclusion).f i) := hEs.2 i
       ⟨inferInstance, inferInstance⟩⟩
   obtain ⟨E₀, hE₀, hcomb⟩ := B.fppf_has_representative ⟨_, E.map (toSchemes B S hS)⟩ hfppf
   obtain ⟨W, F⟩ := E₀
@@ -148,10 +151,10 @@ theorem exists_isEtaleCovering_generate_eq {X : LocallyNoetherianOver B S hS}
   cases hobj
   dsimp only at hce
   have hpre : F.presieve₀ = (E.map (toSchemes B S hS)).presieve₀ :=
-    (PreZeroHypercover.presieve₀_eq_of_combinatoriallyEquivalent hce).symm
+    (CategoryTheory.PreZeroHypercover.presieve₀_eq_of_combinatoriallyEquivalent hce).symm
   obtain ⟨⟨α, hα, hαf⟩, ⟨β, hβ, hβf⟩⟩ := hce
   have hFeq : F = (E.restrictIndex β).map (toSchemes B S hS) :=
-    PreZeroHypercover.eq_restrictIndex (E.map (toSchemes B S hS)) F β hβ hβf
+    CategoryTheory.PreZeroHypercover.eq_restrictIndex (E.map (toSchemes B S hS)) F β hβ hβf
   refine ⟨E.restrictIndex β, ⟨?_, ?_⟩, ?_⟩
   · rw [← hFeq]
     exact hE₀
@@ -177,7 +180,7 @@ locally Noetherian objects of `Sch/S` contained in `B`.** A functor on the local
 satisfying the sheaf condition for its étale covering families satisfies the sheaf condition of
 `AlgebraicGeometry.ExtendingFunctors.IsCoveringSheafOnSubcategory` for the étale topology, once
 transported along `AlgebraicGeometry.ExtendingFunctors.toLocallyNoetherianOver`. -/
-theorem _root_.AlgebraicGeometry.ExtendingFunctors.isCoveringSheafOnSubcategory_etale_of_isSheafFor
+theorem _root_.Stacks.AlgebraicGeometry.ExtendingFunctors.isCoveringSheafOnSubcategory_etale_of_isSheafFor
     {F : (LocallyNoetherianOver B S hS)ᵒᵖ ⥤ Type w}
     (hF : ∀ E : Covering (LocallyNoetherianOver B S hS), IsEtaleCovering B S hS E →
       E.2.presieve₀.IsSheafFor F) :
@@ -189,15 +192,15 @@ theorem _root_.AlgebraicGeometry.ExtendingFunctors.isCoveringSheafOnSubcategory_
   have hT : T.FullyFaithful :=
     (ExtendingFunctors.locallyNoetherianOverEquivalence B hS).symm.fullyFaithfulFunctor
   have : T.EssSurj := (ExtendingFunctors.locallyNoetherianOverEquivalence B hS).symm.essSurj_functor
-  apply Presieve.isSheafFor_ofArrows_op_comp_of_fullyFaithful hT
+  apply CategoryTheory.Presieve.isSheafFor_ofArrows_op_comp_of_fullyFaithful hT
   obtain ⟨E, hE⟩ := (Presieve.ofArrows (fun i => T.obj (Y i))
     (fun i => T.map (f i))).exists_eq_preZeroHypercover
   rw [ExtendingFunctors.ofArrows_mem_coveringPrecoverage_iff] at hcov
   have hE' : (E.map (toSchemes B S hS ⋙ B.inclusion)).presieve₀ ∈
-      Scheme.etalePrecoverage (B.inclusion.obj ((toSchemes B S hS).obj (T.obj X))) := by
+      AlgebraicGeometry.Scheme.etalePrecoverage (B.inclusion.obj ((toSchemes B S hS).obj (T.obj X))) := by
     rw [PreZeroHypercover.presieve₀_map, ← hE, Presieve.map_ofArrows]
-    exact (Scheme.ofArrows_mem_precoverage_iff
-      (P := (@Etale.{u} : MorphismProperty Scheme.{u}))).2 ⟨hcov.1, hcov.2⟩
+    exact (AlgebraicGeometry.Scheme.ofArrows_mem_precoverage_iff
+      (P := (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}))).2 ⟨hcov.1, hcov.2⟩
   obtain ⟨E', hE'', hgen⟩ := exists_isEtaleCovering_generate_eq B S hS E hE'
   rw [hE, Presieve.isSheafFor_iff_generate, ← hgen, ← Presieve.isSheafFor_iff_generate]
   exact hF ⟨_, E'⟩ hE''
@@ -206,7 +209,7 @@ end LocallyNoetherianOver
 
 namespace ExtendingFunctors
 
-variable (B : BigFppfSite.{u}) {S : Scheme.{u}} (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) {S : AlgebraicGeometry.Scheme.{u}} (hS : B.Contains S)
 
 /-- **A limit preserving functor on the locally Noetherian site of `S` satisfies condition (b) of
 Stacks 0EUW**: transported to the locally Noetherian objects of `Sch/S` contained in `B`, it
@@ -218,14 +221,14 @@ theorem preservesAffineLimitsOnSubcategory_of_limitPreserving_locallyNoetherian
     PreservesAffineLimitsOnSubcategory (IsContainedLocallyNoetherianOver B (S := S))
       ((toLocallyNoetherianOver B hS).op ⋙ F) := by
   intro Λ _ _ _ D haff c hc
-  have : ∀ i : Λᵒᵖ, IsAffine (((D ⋙ (IsContainedLocallyNoetherianOver B).ι) ⋙
+  have : ∀ i : Λᵒᵖ, AlgebraicGeometry.IsAffine (((D ⋙ (IsContainedLocallyNoetherianOver B).ι) ⋙
       Over.forget S).obj i) := haff
   have hlim : IsLimit ((LocallyNoetherianOver.toScheme B S hS).mapCone
       ((toLocallyNoetherianOver B hS).mapCone c)) :=
     isLimitOfPreserves (Over.forget S) hc
-  have hpt : IsAffine ((LocallyNoetherianOver.toScheme B S hS).obj
+  have hpt : AlgebraicGeometry.IsAffine ((LocallyNoetherianOver.toScheme B S hS).obj
       ((toLocallyNoetherianOver B hS).mapCone c).pt) :=
-    Scheme.isAffine_of_isLimit _ (isLimitOfPreserves (Over.forget S) hc)
+    AlgebraicGeometry.Scheme.isAffine_of_isLimit _ (isLimitOfPreserves (Over.forget S) hc)
   exact hF Λᵒᵖ (D ⋙ toLocallyNoetherianOver B hS) ((toLocallyNoetherianOver B hS).mapCone c) hlim
     haff hpt
 
@@ -242,7 +245,7 @@ theorem limitPreserving_restriction_of_preservesAffineLimits
   intro I _ _ D c hc haff _
   have hG' := Scheme.isLimitPreserving_of_preservesAffineLimits hG I
     (D ⋙ bigFppfOverToOver B hS) haff
-  have : IsConnected I := IsCofiltered.isConnected I
+  have : CategoryTheory.IsConnected I := IsCofiltered.isConnected I
   have hK : IsLimit ((bigFppfOverToOver B hS).mapCone c) :=
     isLimitOfReflects (Over.forget S) hc
   exact ⟨isColimitOfPreserves G hK.op⟩
@@ -258,7 +261,7 @@ private theorem isZariskiSheafOnSubcategory_of_isSheafFor
     (hasAffineOpens_isContainedLocallyNoetherianOver B)
     (isCoveringSheafOnSubcategory_etale_of_isSheafFor B S hS hF)
 
-variable [IsLocallyNoetherian S] (F : (LocallyNoetherianOver B S hS)ᵒᵖ ⥤ Type (max w (u + 1)))
+variable [AlgebraicGeometry.IsLocallyNoetherian S] (F : (LocallyNoetherianOver B S hS)ᵒᵖ ⥤ Type (max w (u + 1)))
 
 /-- **The extension to the big fppf site of a functor on the locally Noetherian site.** The functor
 on the locally Noetherian objects of `Sch/S` contained in `B` corresponding to `F` is extended to
@@ -307,7 +310,7 @@ theorem nonempty_restriction_extensionToBigFppfOver_iso :
     (preservesAffineLimitsOnSubcategory_of_limitPreserving_locallyNoetherian B hS hFl)
   exact ⟨Functor.isoWhiskerLeft (fromLocallyNoetherianOver B hS).op e⟩
 
-omit [IsLocallyNoetherian S] in
+omit [AlgebraicGeometry.IsLocallyNoetherian S] in
 /-- **The objects of `Sch/S` contained in `B` contain the fibre products along open
 immersions.** -/
 theorem hasCoveringPullbacks_zariski_isContainedOver :
@@ -315,11 +318,11 @@ theorem hasCoveringPullbacks_zariski_isContainedOver :
   intro X Y Z p q hY _hZ hq
   have hsq : IsPullback (pullback.fst p q).left (pullback.snd p q).left p.left q.left :=
     (IsPullback.of_hasPullback p q).map (Over.forget S)
-  have : IsOpenImmersion (pullback.fst p q).left :=
-    MorphismProperty.of_isPullback (P := @IsOpenImmersion) hsq.flip hq
+  have : AlgebraicGeometry.IsOpenImmersion (pullback.fst p q).left :=
+    MorphismProperty.of_isPullback (P := @AlgebraicGeometry.IsOpenImmersion) hsq.flip hq
   exact B.contains_of_mono (pullback.fst p q).left hY
 
-omit [IsLocallyNoetherian S] in
+omit [AlgebraicGeometry.IsLocallyNoetherian S] in
 /-- A sheaf for the étale coverings of `Sch/S` is a sheaf for its Zariski coverings. -/
 theorem isCoveringSheaf_zariski_of_etale {G : (Over S)ᵒᵖ ⥤ Type w}
     (hG : IsCoveringSheaf.{w, u, u} .etale G) : IsCoveringSheaf.{w, u, u} .zariski G := by
@@ -328,8 +331,8 @@ theorem isCoveringSheaf_zariski_of_etale {G : (Over S)ᵒᵖ ⥤ Type w}
   refine hG X Y f ?_
   rw [ofArrows_mem_coveringPrecoverage_iff]
   exact ⟨hf.1, fun i => by
-    have : IsOpenImmersion (f i).left := hf.2 i
-    exact (inferInstance : Etale (f i).left)⟩
+    have : AlgebraicGeometry.IsOpenImmersion (f i).left := hf.2 i
+    exact (inferInstance : AlgebraicGeometry.Etale (f i).left)⟩
 
 include hFs hFl in
 /-- **The extension is a sheaf for the Zariski coverings by objects of the site.** -/
@@ -341,14 +344,14 @@ theorem isCoveringSheafOnSubcategory_extensionToBigFppfOver :
     (isCoveringSheaf_zariski_of_etale
       (isLimitPreservingSheaf_extension_locallyNoetherian hFs hFl).1)
 
-omit [IsLocallyNoetherian S] in
+omit [AlgebraicGeometry.IsLocallyNoetherian S] in
 /-- **The objects of `Sch/S` contained in `B` contain the fibre products of two of them.** -/
 theorem hasCoveringPullbacks_etale_isContainedOver :
     HasCoveringPullbacks .etale (IsContainedOver B (S := S)) := by
   intro X Y Z p q hY hZ _hq
   have hsq : IsPullback (pullback.fst p q).left (pullback.snd p q).left p.left q.left :=
     (IsPullback.of_hasPullback p q).map (Over.forget S)
-  change (pullback p q).left.size < B.cutoff
+  change (AlgebraicGeometry.Scheme.size (Limits.pullback p q).left) < B.cutoff
   rw [Scheme.size_congr hsq.isoPullback]
   exact Scheme.size_pullback_lt p.left q.left hY hZ
 
@@ -391,14 +394,15 @@ theorem isSheaf_etaleTopology_extensionToBigFppfOver :
   change Presieve.IsSheafFor (Φ.op ⋙ ((IsContainedOver B (S := S)).ι.op ⋙
     extension (IsContainedLocallyNoetherianOver B (S := S))
       ((toLocallyNoetherianOver B hS).op ⋙ F))) (Presieve.ofArrows E.X E.f)
-  apply Presieve.isSheafFor_ofArrows_op_comp_of_fullyFaithful hΦ
+  apply CategoryTheory.Presieve.isSheafFor_ofArrows_op_comp_of_fullyFaithful hΦ
   refine hG (Φ.obj T) (fun i => Φ.obj (E.X i)) (fun i => Φ.map (E.f i)) ?_
   rw [Precoverage.mem_comap_iff, etalePrecoverage_eq_comap, Precoverage.mem_comap_iff,
     PreZeroHypercover.presieve₀, Presieve.map_ofArrows, Presieve.map_ofArrows] at hR
   rw [ofArrows_mem_coveringPrecoverage_iff]
-  exact (Scheme.ofArrows_mem_precoverage_iff
-    (P := (@Etale.{u} : MorphismProperty Scheme.{u}))).1 hR
+  exact (AlgebraicGeometry.Scheme.ofArrows_mem_precoverage_iff
+    (P := (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}))).1 hR
 
 end ExtendingFunctors
 
 end AlgebraicGeometry
+end Stacks

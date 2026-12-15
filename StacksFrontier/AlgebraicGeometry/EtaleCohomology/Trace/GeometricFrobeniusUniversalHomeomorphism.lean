@@ -36,13 +36,13 @@ namespace Stacks.Frobenius
 
 /-- **Powers of a universal homeomorphism are universal homeomorphisms**, the composition in the
 endomorphism monoid being composition of morphisms. -/
-theorem universalHomeomorphism_endPow {Y : Scheme.{u}} (g : Y ⟶ Y) [UniversalHomeomorphism g]
-    (n : ℕ) : UniversalHomeomorphism (End.asHom (End.of g ^ n)) := by
+theorem universalHomeomorphism_endPow {Y : Scheme.{u}} (g : Y ⟶ Y) [AlgebraicGeometry.UniversalHomeomorphism g]
+    (n : ℕ) : AlgebraicGeometry.UniversalHomeomorphism (End.asHom (End.of g ^ n)) := by
   induction n with
-  | zero => exact universalHomeomorphism_of_isIso (𝟙 Y)
+  | zero => exact AlgebraicGeometry.universalHomeomorphism_of_isIso (𝟙 Y)
   | succ n ih =>
     rw [pow_succ]
-    exact universalHomeomorphism_comp g _ inferInstance ih
+    exact AlgebraicGeometry.universalHomeomorphism_comp g _ inferInstance ih
 
 variable {k : Type u} [Field k] [Fintype k] (X : Over (Spec (.of k))) (K : Type u) [Field K]
   [Algebra k K] (p : ℕ) [CharP k p] (f : ℕ) [Fact p.Prime] (hcard : Fintype.card k = p ^ f)
@@ -50,7 +50,7 @@ variable {k : Type u} [Field k] [Fintype k] (X : Over (Spec (.of k))) (K : Type 
 /-- The geometric Frobenius `π_X = F_X^f` of a scheme over a finite field is a universal
 homeomorphism. -/
 instance universalHomeomorphism_geometricFrobenius_left :
-    UniversalHomeomorphism (geometricFrobenius X p f hcard).left :=
+    AlgebraicGeometry.UniversalHomeomorphism (geometricFrobenius X p f hcard).left :=
   universalHomeomorphism_endPow _ f
 
 /-- **`π̄ = π_X × id` is the base change of `π_X` along `X_K ⟶ X`**: since `π_X` lies over
@@ -69,7 +69,7 @@ theorem isPullback_geometricFrobeniusBaseChange :
 /-- **The base change `π̄ = π_X × id` of the geometric Frobenius is a universal
 homeomorphism.** -/
 instance universalHomeomorphism_geometricFrobeniusBaseChange :
-    UniversalHomeomorphism (geometricFrobeniusBaseChange X K p f hcard) :=
+    AlgebraicGeometry.UniversalHomeomorphism (geometricFrobeniusBaseChange X K p f hcard) :=
   Stacks.Etale.universalHomeomorphism_of_isPullback
     (isPullback_geometricFrobeniusBaseChange X K p f hcard)
 

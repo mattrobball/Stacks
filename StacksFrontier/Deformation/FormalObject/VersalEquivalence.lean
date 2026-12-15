@@ -31,9 +31,10 @@ of `G` is isomorphic over the identity to the image of an object of `F`.
   object over the same base.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u v w uF vF uG vG uC vC
 
@@ -54,7 +55,7 @@ theorem exists_iso_isHomLift_id_of_comp_eq {p : F ⥤ C} {q : G ⥤ C} (φ : F �
   let x₀ := φ.objPreimage y
   let e₀ : φ.obj x₀ ≅ y := φ.objObjPreimageIso y
   let c : (φ ⋙ q).obj x₀ ≅ q.obj y := q.mapIso e₀
-  obtain ⟨z, hz, β, hβ⟩ := Functor.IsFiberedInGroupoids.exists_iso_lift hp
+  obtain ⟨z, hz, β, hβ⟩ := CategoryTheory.Functor.IsFiberedInGroupoids.exists_iso_lift hp
     (z := Opposite.op x₀) c.symm.op
   let x := z.unop
   let b : x ≅ x₀ := β.unop
@@ -283,3 +284,4 @@ end Versal
 end Deformation
 
 end
+end Stacks

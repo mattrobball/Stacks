@@ -45,7 +45,7 @@ local instance [EssentiallySmall.{z} C] : J.WEqualsLocallyBijective AddCommGrpCa
 
 variable [HasWeakSheafify J CommRingCat.{w}] [J.WEqualsLocallyBijective CommRingCat.{w}]
   [J.HasSheafCompose (forget₂ CommRingCat.{w} RingCat.{w})]
-  (A B : Sheaf J CommRingCat.{w}) (E : Functor Cᵒᵖ (Type w)) (a : A ⟶ B)
+  (A B : Sheaf J CommRingCat.{w}) (E : CategoryTheory.Functor Cᵒᵖ (Type w)) (a : A ⟶ B)
   (e : E ⟶ underlyingPresheaf J B)
   [Presheaf.IsLocallySurjective J (freeAlgebraSheafDesc J A B E a e).hom]
 

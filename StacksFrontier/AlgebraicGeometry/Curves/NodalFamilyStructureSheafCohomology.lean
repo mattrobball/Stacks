@@ -84,7 +84,7 @@ theorem topologicalKrullDim_fiber_le_one (f : X ⟶ S) [GeometricallyConnected f
 Every fibre is a curve over its residue field with at-worst-nodal singularities, hence
 geometrically reduced ([Stacks, Tag 0E37]). -/
 theorem geometricallyReduced_of_isAtWorstNodal (f : X ⟶ S) [GeometricallyConnected f]
-    (hf : IsAtWorstNodalOfRelativeDimensionOne f) : GeometricallyReduced f := by
+    (hf : IsAtWorstNodalOfRelativeDimensionOne f) : AlgebraicGeometry.GeometricallyReduced f := by
   obtain ⟨-, hlfp, h⟩ := (Stacks.Curves.hasAtWorstNodalFibresOfDimensionOne_iff f).mpr hf
   have : LocallyOfFinitePresentation f := hlfp
   refine ⟨geometrically_iff_forall_fiberToSpecResidueField.mpr fun s => ?_⟩
@@ -98,7 +98,7 @@ theorem geometricallyReduced_of_isAtWorstNodal (f : X ⟶ S) [GeometricallyConne
 /-- An at-worst-nodal family is flat, locally of finite presentation and geometrically reduced. -/
 private theorem flat_and_lfp_and_geometricallyReduced_of_isAtWorstNodal (f : X ⟶ S)
     [GeometricallyConnected f] (hf : IsAtWorstNodalOfRelativeDimensionOne f) :
-    Flat f ∧ LocallyOfFinitePresentation f ∧ GeometricallyReduced f := by
+    Flat f ∧ LocallyOfFinitePresentation f ∧ AlgebraicGeometry.GeometricallyReduced f := by
   obtain ⟨hflat, hlfp, -⟩ := (Stacks.Curves.hasAtWorstNodalFibresOfDimensionOne_iff f).mpr hf
   exact ⟨hflat, hlfp, geometricallyReduced_of_isAtWorstNodal f hf⟩
 
@@ -134,7 +134,7 @@ theorem isFiniteLocallyFree_cohomology_one_of_specTarget {A : Type u} [CommRing 
         p.ResidueField _)
   have hvan : ∀ (p : Ideal A) [p.IsPrime] (j : ℕ), 2 ≤ j → Subsingleton
       (((moduleGlobalSections
-        (pullback f (Spec.map (CommRingCat.ofHom (algebraMap A p.ResidueField))))).rightDerived
+        (Limits.pullback f (Spec.map (CommRingCat.ofHom (algebraMap A p.ResidueField))))).rightDerived
           j).obj ((Scheme.Modules.pullback
             (pullback.fst f (Spec.map (CommRingCat.ofHom (algebraMap A p.ResidueField))))).obj
               O)) := by
@@ -145,8 +145,8 @@ theorem isFiniteLocallyFree_cohomology_one_of_specTarget {A : Type u} [CommRing 
     have hdim := topologicalKrullDim_fiber_le_one (pullback.snd f g) hnod
     have : ((Scheme.Modules.pullback (pullback.fst f g)).obj O).IsQuasicoherent :=
       Stacks.AlgebraicGeometry.AffineBaseChange.isQuasicoherent_pullback _ O
-    let := HasDerivedCategory.standard (pullback f g).Modules
-    let := HasDerivedCategory.standard (ModuleCat.{u} Γ(pullback f g, ⊤))
+    let := HasDerivedCategory.standard (Limits.pullback f g).Modules
+    let := HasDerivedCategory.standard (ModuleCat.{u} Γ(Limits.pullback f g, ⊤))
     have hz := Stacks.AlgebraicGeometry.TopDegreeBaseChange.isZero_cohomology_of_affine_base
       (d := 1) (pullback.snd f g) hdim ((Scheme.Modules.pullback (pullback.fst f g)).obj O)
       (j : ℤ) (by omega)

@@ -66,15 +66,17 @@ the unit along the composite.
 * [Stacks Project, Tag 0F6T](https://stacks.math.columbia.edu/tag/0F6T)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Functor Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.Functor Opposite
 
-open scoped DirectSum
+open scoped _root_.DirectSum
 
 universe u v
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 namespace SmallEtale
 
@@ -82,7 +84,7 @@ section Regrouping
 
 variable (B : BigEtaleSite.{u}) {X Y Z : B.Scheme} (f : X ⟶ Y) (g : Y ⟶ Z)
   (s : GeometricPoint Z.obj)
-  [LocallyOfFiniteType (B.inclusion.map f)] [LocallyQuasiFinite (B.inclusion.map f)]
+  [AlgebraicGeometry.LocallyOfFiniteType (B.inclusion.map f)] [AlgebraicGeometry.LocallyQuasiFinite (B.inclusion.map f)]
   (F : Sheaf (SmallEtale.topology B X.obj X.property) AddCommGrpCat.{max (u + 1) v})
 
 /-- The regrouping of the geometric fibre of `f ≫ g` over that of `g` carries the summand of the
@@ -115,7 +117,7 @@ end SmallEtale
 
 section Restriction
 
-variable (B : BigEtaleSite.{u}) (X : Scheme.{u}) (hX : B.Contains X)
+variable (B : BigEtaleSite.{u}) (X : AlgebraicGeometry.Scheme.{u}) (hX : B.Contains X)
   (U : SmallEtale B X hX) (V : SmallEtale B U.obj.left.obj U.obj.left.property)
 
 /-- **Inverse image of abelian étale sheaves composes.** Restricting from `X` to `U` and then from
@@ -346,7 +348,7 @@ namespace SmallEtale
 
 section Etale
 
-variable (B : BigEtaleSite.{u}) (X : Scheme.{u}) (hX : B.Contains X)
+variable (B : BigEtaleSite.{u}) (X : AlgebraicGeometry.Scheme.{u}) (hX : B.Contains X)
   (U : SmallEtale B X hX) (V : SmallEtale B U.obj.left.obj U.obj.left.property)
 
 /-- For étale morphisms, the composition isomorphism `(j ∘ j')_! ≅ j_! ∘ j'_!` of Stacks 0F6T
@@ -490,3 +492,4 @@ end SmallEtale
 end AlgebraicGeometry
 
 end
+end Stacks

@@ -22,11 +22,13 @@ the categories over `𝒞` whose structure functor is fibred in setoids, as 1-mo
 
 @[expose] public section
 
+namespace Stacks
 namespace CategoryTheory
+open scoped _root_.CategoryTheory
 
 universe v₁ v₂ u₁ u₂
 
-variable {𝒞 : Type u₁} [Category.{v₁} 𝒞]
+variable {𝒞 : Type u₁} [CategoryTheory.Category.{v₁} 𝒞]
 
 -- `checkUnivs` reads only the type: the value uses `v₂` and `u₂` separately (its objects
 -- are categories `BasedCategory.{v₂, u₂} 𝒞`), as for Mathlib's `Cat`.
@@ -40,25 +42,25 @@ Explicitly:
 3. its 2-morphisms `t : G ⟶ H` are the morphisms of functors with `p'(t_x) = 𝟙 (p x)` for every
    object `x` of `𝒮`. -/
 @[stacks 02Y1]
-abbrev CatFiberedInSetoids (𝒞 : Type u₁) [Category.{v₁} 𝒞] :=
-  Bicategory.InducedBicategory (BasedCategory.{v₂, u₂} 𝒞)
-    (Subtype.val (p := fun 𝒳 : BasedCategory.{v₂, u₂} 𝒞 ↦ 𝒳.p.IsFiberedInSetoids))
+abbrev CatFiberedInSetoids (𝒞 : Type u₁) [CategoryTheory.Category.{v₁} 𝒞] :=
+  CategoryTheory.Bicategory.InducedBicategory (CategoryTheory.BasedCategory.{v₂, u₂} 𝒞)
+    (Subtype.val (p := fun 𝒳 : CategoryTheory.BasedCategory.{v₂, u₂} 𝒞 ↦ (Functor.IsFiberedInSetoids 𝒳.p)))
 
 namespace CatFiberedInSetoids
 
-open CatFiberedInGroupoids
+open _root_.Stacks.CategoryTheory.CatFiberedInGroupoids
   (homEquivBasedFunctor homFunctor homFunctor_comp_p homEquivBasedNatTrans map_app)
 
 /-- A category over `𝒞` whose structure functor is fibred in setoids, viewed as an object of the
 2-category of categories fibred in setoids over `𝒞`. -/
-abbrev mk (𝒳 : BasedCategory.{v₂, u₂} 𝒞) (h : 𝒳.p.IsFiberedInSetoids) :
+abbrev mk (𝒳 : CategoryTheory.BasedCategory.{v₂, u₂} 𝒞) (h : (Functor.IsFiberedInSetoids 𝒳.p)) :
     CatFiberedInSetoids.{v₁, v₂, u₁, u₂} 𝒞 :=
   ⟨𝒳, h⟩
 
 /-- The structure functor of an object of the 2-category of categories fibred in setoids over `𝒞`
 is fibred in setoids. -/
 instance isFiberedInSetoids (𝒳 : CatFiberedInSetoids.{v₁, v₂, u₁, u₂} 𝒞) :
-    𝒳.val.p.IsFiberedInSetoids :=
+    (Functor.IsFiberedInSetoids 𝒳.val.p) :=
   𝒳.property
 
 
@@ -81,11 +83,12 @@ def inclusion : CatFiberedInSetoids.{v₁, v₂, u₁, u₂} 𝒞 ⥤
 categories fibred in groupoids is bijective on 2-morphisms. -/
 def inclusionTwoHomEquiv {𝒳 𝒴 : CatFiberedInSetoids.{v₁, v₂, u₁, u₂} 𝒞} (G H : 𝒳 ⟶ 𝒴) :
     (G ⟶ H) ≃ (inclusion.map G ⟶ inclusion.map H) where
-  toFun t := Bicategory.InducedBicategory.Hom₂.mk t.hom
-  invFun t := Bicategory.InducedBicategory.Hom₂.mk t.hom
+  toFun t := CategoryTheory.Bicategory.InducedBicategory.Hom₂.mk t.hom
+  invFun t := CategoryTheory.Bicategory.InducedBicategory.Hom₂.mk t.hom
   left_inv _ := rfl
   right_inv _ := rfl
 
 end CatFiberedInSetoids
 
 end CategoryTheory
+end Stacks

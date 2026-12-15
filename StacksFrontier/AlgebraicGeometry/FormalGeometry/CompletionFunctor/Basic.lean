@@ -65,7 +65,7 @@ local instance epi_cokernelπ_submodule {X : Scheme.{u}} {M : X.Modules}
     Epi (cokernel.π (C := X.Modules) N.ι) :=
   coequalizer.π_epi
 
-open Scheme.Modules TopologicalSpace
+open Scheme.Modules _root_.TopologicalSpace
 
 /-! ### An epimorphism of quasi-coherent modules is surjective on affine sections -/
 
@@ -151,9 +151,9 @@ private theorem epi_app_affineOpen_surjective {X : Scheme.{u}} {F G : X.Modules}
 /-- On a locally Noetherian scheme, a quasi-coherent quotient of a coherent module is coherent. -/
 private lemma coherent_of_quasicoherent_quotient
     {X : Scheme.{u}} [IsLocallyNoetherian X] {M N : X.Modules}
-    (hM : M.IsCoherent) (hN : N.IsQuasicoherent) (f : M ⟶ N) [Epi f] :
-    N.IsCoherent := by
-  have : M.IsCoherent := hM
+    (hM : (Root.SheafOfModules.IsCoherent M)) (hN : N.IsQuasicoherent) (f : M ⟶ N) [Epi f] :
+    (Root.SheafOfModules.IsCoherent N) := by
+  have : (Root.SheafOfModules.IsCoherent M) := hM
   have : N.IsQuasicoherent := hN
   have : M.IsFiniteType :=
     (Stacks.AlgebraicGeometry.CoherentTFAE.isQuasicoherent_isFiniteType_of_isCoherent M).2
@@ -174,8 +174,8 @@ private lemma idealPowerQuotient_isQuasicoherent
 /-- The quotient `M / I ^ n M` of a coherent module is coherent. -/
 private lemma idealPowerQuotient_isCoherent
     {X : Scheme.{u}} [IsLocallyNoetherian X] (I : X.IdealSheafData) (n : ℕ)
-    (M : X.Modules) [M.IsCoherent] [M.IsQuasicoherent] :
-    (idealPowerQuotient I n M).IsCoherent :=
+    (M : X.Modules) [(Root.SheafOfModules.IsCoherent M)] [M.IsQuasicoherent] :
+    (Root.SheafOfModules.IsCoherent (idealPowerQuotient I n M)) :=
   coherent_of_quasicoherent_quotient (M := M) inferInstance
     (idealPowerQuotient_isQuasicoherent I n M)
     (cokernel.π (C := X.Modules) (idealPowerMultiple I n M).ι)
@@ -191,7 +191,7 @@ private alias idealPowerMultiple_eq_bot_idealPowerQuotient :=
 private lemma idealPowerMultiple_le_comapLocal {X : Scheme.{u}}
     (I : X.IdealSheafData) (n : ℕ) {M N : X.Modules} (f : M ⟶ N) (Q : N.Submodule)
     (hq : idealPowerMultiple I n N ≤ Q) :
-    idealPowerMultiple I n M ≤ _root_.AlgebraicGeometry.sheafSubmoduleComap f Q := by
+    idealPowerMultiple I n M ≤ AlgebraicGeometry.sheafSubmoduleComap f Q := by
   refine (idealPowerMultiple_le_iff I n M _).2 fun U => ?_
   set J := I.ideal U ^ n with hJ
   set fU : Γ(M, U) →ₗ[Γ(X, U)] Γ(N, U) := ModuleCat.Hom.hom (f.val.app (op U.val)) with hfU
@@ -217,7 +217,7 @@ private lemma idealPowerMultiple_le_comap_of_pow_le
     {X : Scheme.{u}} (I J : X.IdealSheafData) (m n : ℕ)
     (hpow : J ^ n ≤ I ^ m) {M N : X.Modules} (f : M ⟶ N) :
     idealPowerMultiple J n M ≤
-      _root_.AlgebraicGeometry.sheafSubmoduleComap f (idealPowerMultiple I m N) := by
+      AlgebraicGeometry.sheafSubmoduleComap f (idealPowerMultiple I m N) := by
   refine (idealPowerMultiple_le_comapLocal J n f (idealPowerMultiple J n N) le_rfl).trans ?_
   have hpow'' : (idealPowerMultiple J n N).toSubmodule ≤ (idealPowerMultiple I m N).toSubmodule :=
     SheafOfModules.Submodule.le_iff.mp (idealPowerMultiple_le_of_ideal_pow_le m n hpow N)
@@ -227,20 +227,20 @@ private lemma idealPowerMultiple_le_comap_of_pow_le
 other. -/
 private def quotientMapOfHom
     {X : Scheme.{u}} {M N : X.Modules} {S : M.Submodule} {T : N.Submodule}
-    (f : M ⟶ N) (h : S ≤ _root_.AlgebraicGeometry.sheafSubmoduleComap f T) :
+    (f : M ⟶ N) (h : S ≤ AlgebraicGeometry.sheafSubmoduleComap f T) :
     cokernel (C := X.Modules) S.ι ⟶ cokernel (C := X.Modules) T.ι :=
   cokernel.desc (C := X.Modules) S.ι (f ≫ cokernel.π (C := X.Modules) T.ι)
     ((Category.assoc _ _ _).symm.trans
       ((congrArg (fun k => k ≫ cokernel.π (C := X.Modules) T.ι)
-            (_root_.AlgebraicGeometry.sheafSubmoduleMap_comp_ι f S T h)).symm.trans
+            (AlgebraicGeometry.sheafSubmoduleMap_comp_ι f S T h)).symm.trans
         ((Category.assoc _ _ _).trans
-          ((congrArg (fun k => _root_.AlgebraicGeometry.sheafSubmoduleMap f S T h ≫ k)
+          ((congrArg (fun k => AlgebraicGeometry.sheafSubmoduleMap f S T h ≫ k)
               (cokernel.condition (C := X.Modules) T.ι)).trans comp_zero))))
 
 /-- The induced map on quotients commutes with the quotient projections. -/
 private lemma quotientMapOfHom_π
     {X : Scheme.{u}} {M N : X.Modules} {S : M.Submodule} {T : N.Submodule}
-    (f : M ⟶ N) (h : S ≤ _root_.AlgebraicGeometry.sheafSubmoduleComap f T) :
+    (f : M ⟶ N) (h : S ≤ AlgebraicGeometry.sheafSubmoduleComap f T) :
     cokernel.π (C := X.Modules) S.ι ≫ quotientMapOfHom f h =
       f ≫ cokernel.π (C := X.Modules) T.ι :=
   cokernel.π_desc _ _ _
@@ -434,7 +434,7 @@ private theorem completionAdicSystem_property
     {X : Scheme.{u}} [AlgebraicGeometry.IsLocallyNoetherian X] (I : X.IdealSheafData)
     (F : AlgebraicGeometry.SheafOfModules.CoherentModules X.ringCatSheaf) :
     Stacks.Coherent.IsCoherentAdicSystem I (completionQuotientSystem I F.obj) := by
-  have : F.obj.IsCoherent := F.property
+  have : (Root.SheafOfModules.IsCoherent F.obj) := F.property
   have : F.obj.IsQuasicoherent :=
     (Stacks.AlgebraicGeometry.CoherentTFAE.isQuasicoherent_isFiniteType_of_isCoherent F.obj).1
   exact ⟨fun n => idealPowerQuotient_isCoherent I (n + 1) F.obj,

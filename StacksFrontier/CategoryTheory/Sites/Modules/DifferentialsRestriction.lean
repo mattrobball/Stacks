@@ -235,7 +235,7 @@ theorem restrictedDifferentialsIso_inv_universalDerivation :
 
 section OfSite
 
-open AlgebraicGeometry.SheafOfModules (derivationsFunctor moduleOfDifferentialsOfSite
+open _root_.Stacks.AlgebraicGeometry.SheafOfModules (derivationsFunctor moduleOfDifferentialsOfSite
   universalDerivationOfSite universalDerivationCorepresentableBy corepresentableByIso)
 
 /-- **The sheafification spelling of `Ω` corepresents relative derivations.** This is

@@ -209,15 +209,17 @@ presentation (Tag 0DII) is
 * [Stacks Project, Tag 0DIR](https://stacks.math.columbia.edu/tag/0DIR)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
-open AlgebraicGeometry.GrothendieckExistence (limitBase baseAt baseProjection baseTransition)
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
+open _root_.Stacks.AlgebraicGeometry.GrothendieckExistence (limitBase baseAt baseProjection baseTransition)
 open Stacks.Cohomology.DerivedPushforward (LeftDerivedPullback)
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] HasDerivedCategory.standard
 
@@ -251,7 +253,7 @@ def baseObjectTransition (n : ℕ) :
       B.obj (hSn n) ⟶ B.obj (hSn (n + 1)))
     (ObjectProperty.hom_ext _
       (show baseTransition F n ≫ baseProjection F (n + 1) = baseProjection F n by
-        rw [← Spec.map_comp, limit.w]))
+        rw [← AlgebraicGeometry.Spec.map_comp, limit.w]))
 
 /-- The transition morphisms between consecutive affine bases are morphisms over the
 inverse-limit base. -/
@@ -490,7 +492,7 @@ structure DerivedExistenceSituation where
     Function.Surjective (system.map (homOfLE (Nat.le_succ n)).op).hom
   /-- The kernels of those transition maps are locally nilpotent. -/
   transition_locallyNilpotent (n : ℕ) :
-    (RingHom.ker (system.map (homOfLE (Nat.le_succ n)).op).hom).LocallyNilpotent
+    (Ideal.LocallyNilpotent (RingHom.ker (system.map (homOfLE (Nat.le_succ n)).op).hom))
   /-- The big fppf site in which the algebraic spaces are taken. -/
   B : BigFppfSite.{u}
   /-- The inverse-limit base belongs to the site. -/
@@ -578,3 +580,4 @@ end DerivedExistenceSituation
 end AlgebraicGeometry.Space
 
 end
+end Stacks

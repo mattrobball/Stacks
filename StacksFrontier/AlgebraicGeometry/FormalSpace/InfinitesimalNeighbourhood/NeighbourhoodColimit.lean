@@ -31,13 +31,15 @@ factors through some stage `Spec(A/J)`, and `J ⊇ 𝔞^(k+1)` for some `k`. Thi
 * [Stacks Project, Tag 0GHM](https://stacks.math.columbia.edu/tag/0GHM)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite TopologicalRing
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite TopologicalRing
 
 universe w v u
 
 namespace AlgebraicGeometry.FormalSpace
+open scoped _root_.AlgebraicGeometry
 
 section General
 
@@ -139,7 +141,7 @@ end General
 
 attribute [local instance] sheaf_hasColimits
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 variable {W Wred : FppfSheaf B S hS} (i : Wred ⟶ W)
 
 /-- The infinitesimal neighbourhoods grow with their order. -/
@@ -167,13 +169,13 @@ variable {i}
 /-- Over a Noetherian adic chart every section over an affine object lies in some stage
 `Spec(A/𝔞^(k+1))`. -/
 theorem PresentedEtaleChart.exists_mem_range_powStage {c : PresentedEtaleChart B S hS W}
-    {T : BigFppfOver B S hS} [IsAffine ((BigFppfOver.toScheme B S hS).obj T)]
+    {T : BigFppfOver B S hS} [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj T)]
     (y : (formalSpectrum c.system).obj.obj (op T)) :
     ∃ k, y ∈ (Subfunctor.range (stageIncl c.system (c.powStage k)).hom).obj (op T) := by
   obtain ⟨J, g, hg₀⟩ := exists_stage_hom c.weaklyAdmissible c.system T
-    ((Sheaf.sectionEquiv (BigFppfOver.topology B S hS)).symm y)
-  have hg : (Sheaf.sectionEquiv (BigFppfOver.topology B S hS)).symm y =
-      (Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).map g ≫
+    ((CategoryTheory.Sheaf.sectionEquiv (BigFppfOver.topology B S hS)).symm y)
+  have hg : (CategoryTheory.Sheaf.sectionEquiv (BigFppfOver.topology B S hS)).symm y =
+      (CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).map g ≫
         stageIncl c.system J := hg₀
   obtain ⟨⟨I, -, hI⟩, -⟩ := c.isAdic
   obtain ⟨n, hn⟩ := (isAdic_iff.mp (isAdic_topologicalNilradical hI)).2 _
@@ -190,7 +192,7 @@ theorem exists_mem_reductionNeighbourhood_locally (hW : IsLocallyNoetherian B S 
     ∃ R ∈ BigFppfOver.topology B S hS T, ∀ ⦃V : BigFppfOver B S hS⦄ (g : V ⟶ T), R g →
       ∃ k, W.obj.map g.op t ∈ (reductionNeighbourhood i k).obj (op V) := by
   obtain ⟨I, c, hcover⟩ := exists_presentedEtaleCharts hW
-  obtain ⟨R, hR, h⟩ := (Sheaf.isLocallySurjective_sigmaDesc_iff _).1 hcover t
+  obtain ⟨R, hR, h⟩ := (CategoryTheory.Sheaf.isLocallySurjective_sigmaDesc_iff _).1 hcover t
   refine ⟨_, mem_topology_of_affine hR (P := Sieve.bind R.arrows fun V g _ =>
     { arrows := fun V' g' => ∃ k, W.obj.map (g' ≫ g).op t ∈ (reductionNeighbourhood i k).obj
         (op V')
@@ -223,3 +225,4 @@ def isColimit_reductionNeighbourhoodCocone (hW : IsLocallyNoetherian B S hS W)
 end AlgebraicGeometry.FormalSpace
 
 end
+end Stacks

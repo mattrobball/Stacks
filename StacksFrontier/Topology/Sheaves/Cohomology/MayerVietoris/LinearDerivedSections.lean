@@ -80,7 +80,7 @@ than an equality.
 
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits Opposite TopologicalSpace
 open CategoryTheory.Pretriangulated
-open RingedSpaceModuleAdjunction
+open _root_.Stacks.RingedSpaceModuleAdjunction
 open Stacks.Cohomology.DerivedSectionsLeray
 open Stacks.Cohomology.GlobalKunneth (baseRing baseSections)
 open Stacks.Cohomology.DerivedAdjunctionOnRingedSpaces
@@ -331,7 +331,7 @@ instance isRightDerivedFunctor_linearComparison (W : Opens X.carrier) :
   have hunit :
       IsIso ((derivedSectionsOverOpenUnit X W).app
         ((HomotopyCategory.quotient _ (ComplexShape.up ℤ)).obj I)) :=
-    (Functor.hasPointwiseRightDerivedFunctor_and_isIso_app_of_exists_quasiIso_isKInjective
+    (CategoryTheory.Functor.hasPointwiseRightDerivedFunctor_and_isIso_app_of_exists_quasiIso_isKInjective
       (homotopySectionsOverOpen X W) (exists_quasiIso_isKInjective X)).2 DerivedCategory.Qh
       (derivedSectionsOverOpen X W) (derivedSectionsOverOpenUnit X W) I hI
   dsimp only [linearComparison, NatTrans.comp_app, Functor.whiskerRight_app]

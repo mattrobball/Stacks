@@ -105,13 +105,15 @@ that is
 * [Stacks Project, Tag 0ER5](https://stacks.math.columbia.edu/tag/0ER5)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe v u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 variable (D : BaseSpaceDimensionSituation.{u})
 
@@ -122,7 +124,7 @@ through its projection to `X`. -/
 theorem isGood_pullback_fst {X Z Z' : D.Ambient} {sX : X ⟶ D.space} (hX : D.IsGood sX)
     {sZ : Z ⟶ D.space} (hZ : D.IsGood sZ) (f : X ⟶ Z) (q : Z' ⟶ Z) (hZ' : D.IsGood (q ≫ sZ)) :
     D.IsGood (pullback.fst f q ≫ sX) := by
-  have hP : IsAlgebraicSpace D.site D.base D.base_mem (pullback f q) :=
+  have hP : IsAlgebraicSpace D.site D.base D.base_mem (Limits.pullback f q) :=
     isAlgebraicSpace_pullback D.site D.base D.base_mem f q hX.1 hZ'.1 hZ.1
   have hqQS : IsQuasiSeparated D.site D.base D.base_mem q :=
     isQuasiSeparated_of_comp D.site D.base D.base_mem q sZ hZ'.2.1
@@ -168,13 +170,13 @@ variable {X Y Y' : D.Ambient} (sX : X ⟶ D.space) (sY : Y ⟶ D.space) (f : X �
 invertible `ℒ'` on `Y'` with a section `s'` vanishing along `D' ⊆ Y'`, the base change
 `D' ×_Y X` is the vanishing locus `E' ⊆ Y' ×_Y X` of the pulled-back section. -/
 def bivariantPullbackVanishingLocusIso :
-    pullback f ((vanishingLocus D (g ≫ sY) hY' L t).val.ι ≫ g) ≅
+    Limits.pullback f ((vanishingLocus D (g ≫ sY) hY' L t).val.ι ≫ g) ≅
       (bivariantPullbackVanishingLocus D sX sY f g hY' hX' L t).val.toFunctor :=
   (isPullback_bivariantBaseChangeMap D f g (vanishingLocus D (g ≫ sY) hY' L t).val.ι).isoIsPullback
       _ _ (pullbackDivisor_isPullback D (g ≫ sY) hY' (pullback.fst f g ≫ sX) hX'
         (bivariantTestProjection D sX sY f g hY' hX') L t) ≪≫
     eqToIso (congrArg
-      (fun E : ClosedSubspaces D.site D.base D.base_mem (pullback f g) => E.val.toFunctor)
+      (fun E : ClosedSubspaces D.site D.base D.base_mem (Limits.pullback f g) => E.val.toFunctor)
       (pullbackDivisor_eq_vanishingLocus D (g ≫ sY) hY' (pullback.fst f g ≫ sX) hX'
         (bivariantTestProjection D sX sY f g hY' hX') L t hL))
 
@@ -434,7 +436,7 @@ variable {X Y Z Z' Z'' : D.Ambient} (f : X ⟶ Y) (g : Y ⟶ Z) (z : Z' ⟶ Z) (
 /-- The square formed by the base changes of `f` along `Z'' ⟶ Z' ⟶ Z` and the two base-change
 maps of test spaces commutes. -/
 theorem bivariantBaseChangeMap_comp_bivariantPushforwardBaseChange
-    {h' : pullback g (h ≫ z) ⟶ pullback g z}
+    {h' : Limits.pullback g (h ≫ z) ⟶ Limits.pullback g z}
     (hfst : h' ≫ pullback.fst g z = pullback.fst g (h ≫ z))
     (hsnd : h' ≫ pullback.snd g z = pullback.snd g (h ≫ z) ≫ h) :
     bivariantBaseChangeMap D (f ≫ g) z h ≫ bivariantPushforwardBaseChange D f g z =
@@ -446,7 +448,7 @@ theorem bivariantBaseChangeMap_comp_bivariantPushforwardBaseChange
 /-- The square formed by the base changes of `f` along `Z'' ⟶ Z' ⟶ Z` and the two base-change
 maps of test spaces is cartesian. -/
 theorem isPullback_bivariantBaseChangeMap_bivariantPushforwardBaseChange
-    {h' : pullback g (h ≫ z) ⟶ pullback g z}
+    {h' : Limits.pullback g (h ≫ z) ⟶ Limits.pullback g z}
     (sq : IsPullback (pullback.snd g (h ≫ z)) h' h (pullback.snd g z))
     (hfst : h' ≫ pullback.fst g z = pullback.fst g (h ≫ z)) :
     IsPullback (bivariantBaseChangeMap D (f ≫ g) z h) (bivariantPushforwardBaseChange D f g (h ≫ z))
@@ -535,7 +537,7 @@ theorem BivariantClassCanonical.properPushforwardCap_proper_naturality {Z' Z'' :
     (z : Z' ⟶ Z) (hZ' : D.IsGood (z ≫ sZ)) (hY' : D.IsGood (pullback.fst g z ≫ sY))
     (h : Z'' ⟶ Z') (hZ'' : D.IsGood ((h ≫ z) ≫ sZ))
     (hY'' : D.IsGood (pullback.fst g (h ≫ z) ≫ sY)) (hh : IsProper D.site D.base D.base_mem h)
-    (h' : pullback g (h ≫ z) ⟶ pullback g z)
+    (h' : Limits.pullback g (h ≫ z) ⟶ Limits.pullback g z)
     (sq : IsPullback (pullback.snd g (h ≫ z)) h' h (pullback.snd g z))
     (hfst : h' ≫ pullback.fst g z = pullback.fst g (h ≫ z))
     (hh' : IsProper D.site D.base D.base_mem h') (k : ℤ) (α : CycleGroup D ((h ≫ z) ≫ sZ) k) :
@@ -581,7 +583,7 @@ theorem BivariantClassCanonical.properPushforwardCap_flat_naturality {Z' Z'' : D
     (h : Z'' ⟶ Z') (hZ'' : D.IsGood ((h ≫ z) ≫ sZ))
     (hY'' : D.IsGood (pullback.fst g (h ≫ z) ≫ sY)) (hh : IsFlat D.site D.base D.base_mem h)
     (r : ℕ) (hr : HasRelativeDimension r D.site D.base D.base_mem h)
-    (h' : pullback g (h ≫ z) ⟶ pullback g z)
+    (h' : Limits.pullback g (h ≫ z) ⟶ Limits.pullback g z)
     (sq : IsPullback (pullback.snd g (h ≫ z)) h' h (pullback.snd g z))
     (hfst : h' ≫ pullback.fst g z = pullback.fst g (h ≫ z))
     (hh' : IsFlat D.site D.base D.base_mem h')
@@ -633,7 +635,7 @@ theorem BivariantClassCanonical.properPushforwardCap_gysin_naturality {Z' : D.Am
     (L : Modules.{u, u} D.site D.base D.base_mem Z' hZ'.1) (t : L.sections)
     (hL : IsInvertibleSheaf D (z ≫ sZ) hZ' L)
     (hYd : D.IsGood (pullback.fst g ((vanishingLocus D (z ≫ sZ) hZ' L t).val.ι ≫ z) ≫ sY))
-    (isoY : pullback g ((vanishingLocus D (z ≫ sZ) hZ' L t).val.ι ≫ z) ≅
+    (isoY : Limits.pullback g ((vanishingLocus D (z ≫ sZ) hZ' L t).val.ι ≫ z) ≅
       (bivariantPullbackVanishingLocus D sY sZ g z hZ' hY' L t).val.toFunctor)
     (hisoY : isoY.hom ≫ (bivariantPullbackVanishingLocus D sY sZ g z hZ' hY' L t).val.ι =
       bivariantBaseChangeMap D g z (vanishingLocus D (z ≫ sZ) hZ' L t).val.ι)
@@ -715,11 +717,11 @@ theorem BivariantClassCanonical.properPushforwardCap_gysin_naturality {Z' : D.Am
       (bivariantPushforwardBaseChange_comp_structure D hf g z) hfz.2.1.2 (by omega) β
   · exact properPushforwardCap_eq_of_cap_eq D hY hf hg hfP c e2
   · exact chowClassCanonical_properCyclePushforward_eq_gysinCycleMap_properCyclePushforward D
-      (X := Z') (X' := pullback g z) (X'' := pullback (f ≫ g) z)
+      (X := Z') (X' := Limits.pullback g z) (X'' := Limits.pullback (f ≫ g) z)
       (z ≫ sZ) hZ' (pullback.fst g z ≫ sY) hY' (pullback.fst (f ≫ g) z ≫ sX) hXz
       (ObjectProperty.homMk (bivariantPushforwardBaseChange D f g z) :
-        (⟨pullback (f ≫ g) z, hXz.1⟩ : AlgebraicSpaces D.site D.base D.base_mem) ⟶
-          ⟨pullback g z, hY'.1⟩)
+        (⟨Limits.pullback (f ≫ g) z, hXz.1⟩ : AlgebraicSpaces D.site D.base D.base_mem) ⟶
+          ⟨Limits.pullback g z, hY'.1⟩)
       (bivariantTestProjection D sY sZ g z hZ' hY')
       (bivariantTestProjection D sX sZ (f ≫ g) z hZ' hXz) L hL t
       (ObjectProperty.hom_ext _ (bivariantPushforwardBaseChange_snd D f g z))
@@ -771,3 +773,4 @@ end ProperPushforward
 end AlgebraicGeometry.Space
 
 end
+end Stacks

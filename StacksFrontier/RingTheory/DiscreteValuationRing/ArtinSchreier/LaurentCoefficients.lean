@@ -13,7 +13,8 @@ perfect core.
 
 @[expose] public section
 
-open Polynomial
+namespace Stacks
+open _root_.Polynomial
 open nonZeroDivisors
 open WithZero
 
@@ -25,6 +26,7 @@ attribute [local instance] Ideal.Quotient.field
 universe uA uB uC uK uL uM uK₁
 
 namespace IsDiscreteValuationRing
+open scoped _root_.IsDiscreteValuationRing
 
 /-- **A uniformizer remains a uniformizer under a weakly unramified DVR extension.**
 
@@ -474,3 +476,4 @@ theorem exists_pow_eq_and_not_pow_of_not_range
   exists_pow_eq_and_not_pow_of_perfectCore_le p (fun y hy => (h y).mpr hy) x hx
 
 end IsDiscreteValuationRing
+end Stacks

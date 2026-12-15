@@ -136,7 +136,7 @@ namespace PresheafOfModules
 variable {D : Type u} [Category.{v} D] {S : Dᵒᵖ ⥤ RingCat.{w}} (M : PresheafOfModules.{t} S)
 
 /-- Restriction of a section along equal morphisms agrees. -/
-lemma restrictₛₗ_congr {X Y : Dᵒᵖ} {i j : X ⟶ Y} (h : i = j) (x : M.obj X) :
+lemma _root_.Stacks.PresheafOfModules.restrictₛₗ_congr {X Y : Dᵒᵖ} {i j : X ⟶ Y} (h : i = j) (x : M.obj X) :
     M.restrictₛₗ i x = M.restrictₛₗ j x := by rw [h]
 
 end PresheafOfModules
@@ -178,7 +178,7 @@ variable {D : Type u} [Category.{v} D] {K : GrothendieckTopology D} {R : Sheaf K
 maps on sections over the objects of the site, linear in each of the three variables and
 compatible with the restriction maps. This is the sectionwise form of a morphism out of a
 triple tensor product, which the library does not have. -/
-structure TrilinearMap (P F G H : SheafOfModules.{t} R) where
+structure _root_.Stacks.SheafOfModules.TrilinearMap (P F G H : SheafOfModules.{t} R) where
   /-- The triadditive map on sections over an object of the site. -/
   app (V : Dᵒᵖ) : P.val.obj V →+ F.val.obj V →+ G.val.obj V →+ H.val.obj V
   /-- Linearity in the first variable. -/
@@ -196,27 +196,27 @@ structure TrilinearMap (P F G H : SheafOfModules.{t} R) where
 
 namespace TrilinearMap
 
-variable (b : TrilinearMap P F G H)
+variable (b : Stacks.SheafOfModules.TrilinearMap P F G H)
 
 /-- A trilinear map applied to equal sections in its first variable gives equal values. -/
-lemma congr₁ (V : Dᵒᵖ) {x x' : P.val.obj V} (h : x = x') (y : F.val.obj V)
+lemma _root_.Stacks.SheafOfModules.TrilinearMap.congr₁ (V : Dᵒᵖ) {x x' : P.val.obj V} (h : x = x') (y : F.val.obj V)
     (z : G.val.obj V) : b.app V x y z = b.app V x' y z := by rw [h]
 
 /-- A trilinear map applied to equal sections in its second variable gives equal values. -/
-lemma congr₂ (V : Dᵒᵖ) (x : P.val.obj V) {y y' : F.val.obj V} (h : y = y')
+lemma _root_.Stacks.SheafOfModules.TrilinearMap.congr₂ (V : Dᵒᵖ) (x : P.val.obj V) {y y' : F.val.obj V} (h : y = y')
     (z : G.val.obj V) : b.app V x y z = b.app V x y' z := by rw [h]
 
 /-- Additivity in the first variable. -/
-lemma add₁ (V : Dᵒᵖ) (x x' : P.val.obj V) (y : F.val.obj V) (z : G.val.obj V) :
+lemma _root_.Stacks.SheafOfModules.TrilinearMap.add₁ (V : Dᵒᵖ) (x x' : P.val.obj V) (y : F.val.obj V) (z : G.val.obj V) :
     b.app V (x + x') y z = b.app V x y z + b.app V x' y z := by rw [map_add]; rfl
 
 /-- Additivity in the second variable. -/
-lemma add₂ (V : Dᵒᵖ) (x : P.val.obj V) (y y' : F.val.obj V) (z : G.val.obj V) :
+lemma _root_.Stacks.SheafOfModules.TrilinearMap.add₂ (V : Dᵒᵖ) (x : P.val.obj V) (y y' : F.val.obj V) (z : G.val.obj V) :
     b.app V x (y + y') z = b.app V x y z + b.app V x y' z := by rw [map_add]; rfl
 
 /-- Compatibility of a trilinear map with the restriction maps, in the `restrictₛₗ`
 spelling. -/
-lemma naturality_restrictₛₗ {V W : Dᵒᵖ} (f : V ⟶ W) (x : P.val.obj V) (y : F.val.obj V)
+lemma _root_.Stacks.SheafOfModules.TrilinearMap.naturality_restrictₛₗ {V W : Dᵒᵖ} (f : V ⟶ W) (x : P.val.obj V) (y : F.val.obj V)
     (z : G.val.obj V) :
     H.val.restrictₛₗ f (b.app V x y z) =
       b.app W (P.val.restrictₛₗ f x) (F.val.restrictₛₗ f y) (G.val.restrictₛₗ f z) :=
@@ -228,7 +228,7 @@ end TrilinearMap
 restrictions of a bilinear map along morphisms in its variables are
 `Stacks.BilinearMap.compLeft` and `Stacks.BilinearMap.compRight`; this is the remaining
 composition. -/
-noncomputable def bilinearPostcomp (b : BilinearMap P F G) (f : G ⟶ H) : BilinearMap P F H where
+noncomputable def _root_.Stacks.SheafOfModules.bilinearPostcomp (b : Stacks.SheafOfModules.BilinearMap P F G) (f : G ⟶ H) : Stacks.SheafOfModules.BilinearMap P F H where
   app V := AddMonoidHom.mk'
     (fun x => AddMonoidHom.mk' (fun y => (f.val.app V).hom (b.app V x y))
       (fun y y' => (congrArg (f.val.app V).hom (map_add (b.app V x) y y')).trans
@@ -243,12 +243,12 @@ noncomputable def bilinearPostcomp (b : BilinearMap P F G) (f : G ⟶ H) : Bilin
     (congrArg (f.val.app V).hom (b.map_smul_right V r x y)).trans
       ((f.val.app V).hom.map_smul r (b.app V x y))
   naturality {V W} g x y :=
-    (PresheafOfModules.restrictₛₗ_naturality_apply f.val g (b.app V x y)).symm.trans
+    (Stacks.PresheafOfModules.restrictₛₗ_naturality_apply f.val g (b.app V x y)).symm.trans
       (congrArg (f.val.app W).hom (b.naturality_restrictₛₗ g x y))
 
 /-- **Evaluating a bilinear map at a global section of its second variable.** The result is a
 morphism of sheaves of modules out of the first variable. -/
-noncomputable def bilinearApplySection (b : BilinearMap P F G) (s : F.sections) : P ⟶ G where
+noncomputable def _root_.Stacks.SheafOfModules.bilinearApplySection (b : Stacks.SheafOfModules.BilinearMap P F G) (s : F.sections) : P ⟶ G where
   val :=
     { app V := ModuleCat.ofHom
         { toFun x := b.app V x (s.eval V)
@@ -260,8 +260,8 @@ noncomputable def bilinearApplySection (b : BilinearMap P F G) (s : F.sections) 
 
 /-- **Composing two bilinear maps in the first variable of the second.** Pairing with the result
 of a bilinear map is trilinear. -/
-noncomputable def trilinearCompLeft (b : BilinearMap P F Q) (c : BilinearMap Q G H) :
-    TrilinearMap P F G H where
+noncomputable def _root_.Stacks.SheafOfModules.trilinearCompLeft (b : Stacks.SheafOfModules.BilinearMap P F Q) (c : Stacks.SheafOfModules.BilinearMap Q G H) :
+    Stacks.SheafOfModules.TrilinearMap P F G H where
   app V := AddMonoidHom.mk'
     (fun x => AddMonoidHom.mk'
       (fun y => AddMonoidHom.mk' (fun z => c.app V (b.app V x y) z)
@@ -281,8 +281,8 @@ noncomputable def trilinearCompLeft (b : BilinearMap P F Q) (c : BilinearMap Q G
 
 /-- **Composing two bilinear maps in the second variable of the first.** Pairing a section with
 the result of a bilinear map is trilinear. -/
-noncomputable def trilinearCompRight (b : BilinearMap P Q H) (c : BilinearMap F G Q) :
-    TrilinearMap P F G H where
+noncomputable def _root_.Stacks.SheafOfModules.trilinearCompRight (b : Stacks.SheafOfModules.BilinearMap P Q H) (c : Stacks.SheafOfModules.BilinearMap F G Q) :
+    Stacks.SheafOfModules.TrilinearMap P F G H where
   app V := AddMonoidHom.mk'
     (fun x => AddMonoidHom.mk'
       (fun y => AddMonoidHom.mk' (fun z => b.app V x (c.app V y z))
@@ -312,11 +312,11 @@ variable {C : Type u} [Category.{v} C] {J : GrothendieckTopology C}
 presheaf of Tag 03EM, and the sheaf condition is that tag's theorem, which needs only that `G`
 is a sheaf. -/
 @[sga "3 I 3.1.4" "special case", sga "4 IV 12.5"]
-noncomputable def moduleHomSheaf
+noncomputable def _root_.Stacks.SheafOfModules.moduleHomSheaf
     (F G : SheafOfModules.{max u v m} ((Stacks.SheafOfModules.Tensor.ringSheaf (J := J)) O)) :
     SheafOfModules.{max u v m} ((Stacks.SheafOfModules.Tensor.ringSheaf (J := J)) O) where
-  val := internalHom O.obj F.val G.val
-  isSheaf := internalHom_isSheaf O.obj F.val G.val G.isSheaf
+  val := Stacks.internalHom O.obj F.val G.val
+  isSheaf := Stacks.internalHom_isSheaf O.obj F.val G.val G.isSheaf
 
 /-! ### Sections of the internal Hom
 
@@ -334,91 +334,91 @@ variable (F G : SheafOfModules.{max u v m} ((Stacks.SheafOfModules.Tensor.ringSh
 /-- **The component of a section of `𝓗om_O(F, G)` at an object of a slice site.** A section `α`
 over `V` is a morphism `F|_V ⟶ G|_V` on `C/V`; this is its component at `W : C/V`, as a map
 from sections of `F` over `W.left` to sections of `G` over `W.left`. -/
-noncomputable def homSheafApp (V : Cᵒᵖ) (α : (moduleHomSheaf.{m, w, v, u} O F G).val.obj V)
+noncomputable def _root_.Stacks.SheafOfModules.homSheafApp (V : Cᵒᵖ) (α : (Stacks.SheafOfModules.moduleHomSheaf.{m, w, v, u} O F G).val.obj V)
     (W : (Over V.unop)ᵒᵖ) (y : F.val.obj (op W.unop.left)) : G.val.obj (op W.unop.left) :=
-  ((α : (restrFun O.obj V.unop).obj F.val ⟶ (restrFun O.obj V.unop).obj G.val).app W).hom y
+  ((α : (Stacks.restrFun O.obj V.unop).obj F.val ⟶ (Stacks.restrFun O.obj V.unop).obj G.val).app W).hom y
 
 omit [J.HasSheafCompose (forget₂ CommRingCat.{w} RingCat.{w})] in
 /-- **A section of `𝓗om_O(F, G)` is determined by its components.** This is extensionality for
 a morphism of presheaves of modules on the slice site, read through `homSheafApp`. -/
-lemma homSheafExt (V : Cᵒᵖ) {α β : (moduleHomSheaf.{m, w, v, u} O F G).val.obj V}
+lemma _root_.Stacks.SheafOfModules.homSheafExt (V : Cᵒᵖ) {α β : (Stacks.SheafOfModules.moduleHomSheaf.{m, w, v, u} O F G).val.obj V}
     (h : ∀ (W : (Over V.unop)ᵒᵖ) (y : F.val.obj (op W.unop.left)),
-      homSheafApp.{m, w, v, u} O F G V α W y = homSheafApp.{m, w, v, u} O F G V β W y) :
+      Stacks.SheafOfModules.homSheafApp.{m, w, v, u} O F G V α W y = Stacks.SheafOfModules.homSheafApp.{m, w, v, u} O F G V β W y) :
     α = β :=
   PresheafOfModules.hom_ext fun W => ModuleCat.hom_ext (LinearMap.ext fun y => h W y)
 
 omit [J.HasSheafCompose (forget₂ CommRingCat.{w} RingCat.{w})] in
 /-- The components of a sum of sections of `𝓗om_O(F, G)` are the sums of their components. -/
-lemma homSheafApp_add_left (V : Cᵒᵖ) (α β : (moduleHomSheaf.{m, w, v, u} O F G).val.obj V)
+lemma _root_.Stacks.SheafOfModules.homSheafApp_add_left (V : Cᵒᵖ) (α β : (Stacks.SheafOfModules.moduleHomSheaf.{m, w, v, u} O F G).val.obj V)
     (W : (Over V.unop)ᵒᵖ) (y : F.val.obj (op W.unop.left)) :
-    homSheafApp.{m, w, v, u} O F G V (α + β) W y =
-      homSheafApp.{m, w, v, u} O F G V α W y + homSheafApp.{m, w, v, u} O F G V β W y := rfl
+    Stacks.SheafOfModules.homSheafApp.{m, w, v, u} O F G V (α + β) W y =
+      Stacks.SheafOfModules.homSheafApp.{m, w, v, u} O F G V α W y + Stacks.SheafOfModules.homSheafApp.{m, w, v, u} O F G V β W y := rfl
 
 omit [J.HasSheafCompose (forget₂ CommRingCat.{w} RingCat.{w})] in
 /-- The components of a scalar multiple of a section of `𝓗om_O(F, G)` over `V`: the component
 at `W` is multiplied by the restriction of the scalar to `W.left`. -/
-lemma homSheafApp_smul_left (V : Cᵒᵖ)
+lemma _root_.Stacks.SheafOfModules.homSheafApp_smul_left (V : Cᵒᵖ)
     (r : ((Stacks.SheafOfModules.Tensor.ringSheaf (J := J)) O).obj.obj V)
-    (α : (moduleHomSheaf.{m, w, v, u} O F G).val.obj V) (W : (Over V.unop)ᵒᵖ)
+    (α : (Stacks.SheafOfModules.moduleHomSheaf.{m, w, v, u} O F G).val.obj V) (W : (Over V.unop)ᵒᵖ)
     (y : F.val.obj (op W.unop.left)) :
-    homSheafApp.{m, w, v, u} O F G V (r • α) W y =
+    Stacks.SheafOfModules.homSheafApp.{m, w, v, u} O F G V (r • α) W y =
       (((Stacks.SheafOfModules.Tensor.ringSheaf (J := J)) O).obj.map W.unop.hom.op).hom r •
-        homSheafApp.{m, w, v, u} O F G V α W y := rfl
+        Stacks.SheafOfModules.homSheafApp.{m, w, v, u} O F G V α W y := rfl
 
 /-- **Evaluating a section of `𝓗om_O(F, G)` over `V` on a section of `F` over `V`.** It is the
 component at the terminal object `𝟙_V` of the slice site `C/V`. -/
-noncomputable def homSheafEval (V : Cᵒᵖ) (α : (moduleHomSheaf.{m, w, v, u} O F G).val.obj V)
+noncomputable def _root_.Stacks.SheafOfModules.homSheafEval (V : Cᵒᵖ) (α : (Stacks.SheafOfModules.moduleHomSheaf.{m, w, v, u} O F G).val.obj V)
     (y : F.val.obj V) : G.val.obj V :=
-  homSheafApp.{m, w, v, u} O F G V α (op (Over.mk (𝟙 V.unop))) y
+  Stacks.SheafOfModules.homSheafApp.{m, w, v, u} O F G V α (op (Over.mk (𝟙 V.unop))) y
 
 omit [J.HasSheafCompose (forget₂ CommRingCat.{w} RingCat.{w})] in
 /-- Evaluation is additive in the section of the internal Hom. -/
-lemma homSheafEval_add_left (V : Cᵒᵖ) (α β : (moduleHomSheaf.{m, w, v, u} O F G).val.obj V)
+lemma _root_.Stacks.SheafOfModules.homSheafEval_add_left (V : Cᵒᵖ) (α β : (Stacks.SheafOfModules.moduleHomSheaf.{m, w, v, u} O F G).val.obj V)
     (y : F.val.obj V) :
-    homSheafEval.{m, w, v, u} O F G V (α + β) y =
-      homSheafEval.{m, w, v, u} O F G V α y + homSheafEval.{m, w, v, u} O F G V β y := rfl
+    Stacks.SheafOfModules.homSheafEval.{m, w, v, u} O F G V (α + β) y =
+      Stacks.SheafOfModules.homSheafEval.{m, w, v, u} O F G V α y + Stacks.SheafOfModules.homSheafEval.{m, w, v, u} O F G V β y := rfl
 
 omit [J.HasSheafCompose (forget₂ CommRingCat.{w} RingCat.{w})] in
 /-- Evaluation is additive in the section of `F`. -/
-lemma homSheafEval_add_right (V : Cᵒᵖ) (α : (moduleHomSheaf.{m, w, v, u} O F G).val.obj V)
+lemma _root_.Stacks.SheafOfModules.homSheafEval_add_right (V : Cᵒᵖ) (α : (Stacks.SheafOfModules.moduleHomSheaf.{m, w, v, u} O F G).val.obj V)
     (y y' : F.val.obj V) :
-    homSheafEval.{m, w, v, u} O F G V α (y + y') =
-      homSheafEval.{m, w, v, u} O F G V α y + homSheafEval.{m, w, v, u} O F G V α y' :=
+    Stacks.SheafOfModules.homSheafEval.{m, w, v, u} O F G V α (y + y') =
+      Stacks.SheafOfModules.homSheafEval.{m, w, v, u} O F G V α y + Stacks.SheafOfModules.homSheafEval.{m, w, v, u} O F G V α y' :=
   map_add _ _ _
 
 omit [J.HasSheafCompose (forget₂ CommRingCat.{w} RingCat.{w})] in
 /-- Evaluation is linear in the section of `F`. -/
-lemma homSheafEval_smul_right (V : Cᵒᵖ)
+lemma _root_.Stacks.SheafOfModules.homSheafEval_smul_right (V : Cᵒᵖ)
     (r : ((Stacks.SheafOfModules.Tensor.ringSheaf (J := J)) O).obj.obj V)
-    (α : (moduleHomSheaf.{m, w, v, u} O F G).val.obj V) (y : F.val.obj V) :
-    homSheafEval.{m, w, v, u} O F G V α (r • y) = r • homSheafEval.{m, w, v, u} O F G V α y :=
-  ((α : (restrFun O.obj V.unop).obj F.val ⟶ (restrFun O.obj V.unop).obj G.val).app
+    (α : (Stacks.SheafOfModules.moduleHomSheaf.{m, w, v, u} O F G).val.obj V) (y : F.val.obj V) :
+    Stacks.SheafOfModules.homSheafEval.{m, w, v, u} O F G V α (r • y) = r • Stacks.SheafOfModules.homSheafEval.{m, w, v, u} O F G V α y :=
+  ((α : (Stacks.restrFun O.obj V.unop).obj F.val ⟶ (Stacks.restrFun O.obj V.unop).obj G.val).app
     (op (Over.mk (𝟙 V.unop)))).hom.map_smul r y
 
 omit [J.HasSheafCompose (forget₂ CommRingCat.{w} RingCat.{w})] in
 /-- Evaluation is linear in the section of the internal Hom. The scalar is restricted along the
 identity of `V`, which is why this is not the `rfl` that `homSheafApp_smul_left` is. -/
-lemma homSheafEval_smul_left (V : Cᵒᵖ)
+lemma _root_.Stacks.SheafOfModules.homSheafEval_smul_left (V : Cᵒᵖ)
     (r : ((Stacks.SheafOfModules.Tensor.ringSheaf (J := J)) O).obj.obj V)
-    (α : (moduleHomSheaf.{m, w, v, u} O F G).val.obj V) (y : F.val.obj V) :
-    homSheafEval.{m, w, v, u} O F G V (r • α) y = r • homSheafEval.{m, w, v, u} O F G V α y := by
+    (α : (Stacks.SheafOfModules.moduleHomSheaf.{m, w, v, u} O F G).val.obj V) (y : F.val.obj V) :
+    Stacks.SheafOfModules.homSheafEval.{m, w, v, u} O F G V (r • α) y = r • Stacks.SheafOfModules.homSheafEval.{m, w, v, u} O F G V α y := by
   have h : (((Stacks.SheafOfModules.Tensor.ringSheaf (J := J)) O).obj.map (𝟙 V)).hom r = r := by
     rw [CategoryTheory.Functor.map_id]; rfl
   exact congrArg (fun s : ((Stacks.SheafOfModules.Tensor.ringSheaf (J := J)) O).obj.obj V =>
-    s • homSheafEval.{m, w, v, u} O F G V α y) h
+    s • Stacks.SheafOfModules.homSheafEval.{m, w, v, u} O F G V α y) h
 
 omit [J.HasSheafCompose (forget₂ CommRingCat.{w} RingCat.{w})] in
 /-- **Evaluation commutes with the restriction maps.** This is the one point where the slice
 sites interact: relocalization along `i` sends the terminal object of `C/W` to `𝟙_W ≫ i` rather
 than to `i`, so the identification is the naturality square of `α` along the morphism
 `Over.homMk i : Over.mk (𝟙_W ≫ i) ⟶ 𝟙_V` of `C/V`. -/
-lemma homSheafEval_naturality {V W : Cᵒᵖ} (i : V ⟶ W)
-    (α : (moduleHomSheaf.{m, w, v, u} O F G).val.obj V) (y : F.val.obj V) :
-    homSheafEval.{m, w, v, u} O F G W
-        ((moduleHomSheaf.{m, w, v, u} O F G).val.restrictₛₗ i α) (F.val.restrictₛₗ i y) =
-      G.val.restrictₛₗ i (homSheafEval.{m, w, v, u} O F G V α y) :=
+lemma _root_.Stacks.SheafOfModules.homSheafEval_naturality {V W : Cᵒᵖ} (i : V ⟶ W)
+    (α : (Stacks.SheafOfModules.moduleHomSheaf.{m, w, v, u} O F G).val.obj V) (y : F.val.obj V) :
+    Stacks.SheafOfModules.homSheafEval.{m, w, v, u} O F G W
+        ((Stacks.SheafOfModules.moduleHomSheaf.{m, w, v, u} O F G).val.restrictₛₗ i α) (F.val.restrictₛₗ i y) =
+      G.val.restrictₛₗ i (Stacks.SheafOfModules.homSheafEval.{m, w, v, u} O F G V α y) :=
   PresheafOfModules.naturality_apply
-    (α : (restrFun O.obj V.unop).obj F.val ⟶ (restrFun O.obj V.unop).obj G.val)
+    (α : (Stacks.restrFun O.obj V.unop).obj F.val ⟶ (Stacks.restrFun O.obj V.unop).obj G.val)
     (Over.homMk i.unop (by simp) :
       Over.mk (𝟙 W.unop ≫ i.unop) ⟶ Over.mk (𝟙 V.unop)).op y
 
@@ -434,9 +434,9 @@ variable
 /-- **The section of `𝓗om_O(F, G)` produced by currying a bilinear map.** For a section `x` of
 `P` over `V` it is the `O|_V`-linear map `F|_V ⟶ G|_V` whose component at `W : C/V` pairs the
 restriction of `x` to `W.left` with a section of `F` over `W.left`. -/
-noncomputable def bilinearCurryHom (b : BilinearMap P F G) (V : Cᵒᵖ) (x : P.val.obj V) :
-    (moduleHomSheaf.{m, w, v, u} O F G).val.obj V :=
-  show (restrFun O.obj V.unop).obj F.val ⟶ (restrFun O.obj V.unop).obj G.val from
+noncomputable def _root_.Stacks.SheafOfModules.bilinearCurryHom (b : Stacks.SheafOfModules.BilinearMap P F G) (V : Cᵒᵖ) (x : P.val.obj V) :
+    (Stacks.SheafOfModules.moduleHomSheaf.{m, w, v, u} O F G).val.obj V :=
+  show (Stacks.restrFun O.obj V.unop).obj F.val ⟶ (Stacks.restrFun O.obj V.unop).obj G.val from
     { app W := ConcreteCategory.ofHom
         { toFun y := b.app (op W.unop.left) (P.val.restrictₛₗ W.unop.hom.op x) y
           map_add' y y' :=
@@ -446,105 +446,105 @@ noncomputable def bilinearCurryHom (b : BilinearMap P F G) (V : Cᵒᵖ) (x : P.
         refine ModuleCat.hom_ext (LinearMap.ext fun y => ?_)
         have hcomp : P.val.restrictₛₗ f.unop.left.op (P.val.restrictₛₗ W.unop.hom.op x) =
             P.val.restrictₛₗ Z.unop.hom.op x :=
-          (P.val.restrictₛₗ_comp_apply W.unop.hom.op f.unop.left.op x).symm.trans
-            (P.val.restrictₛₗ_congr (congrArg Quiver.Hom.op (Over.w f.unop)) x)
+          ((Stacks.PresheafOfModules.restrictₛₗ_comp_apply P.val W.unop.hom.op f.unop.left.op x)).symm.trans
+            ((Stacks.PresheafOfModules.restrictₛₗ_congr P.val (congrArg Quiver.Hom.op (Over.w f.unop)) x))
         exact ((b.naturality_restrictₛₗ f.unop.left.op
             (P.val.restrictₛₗ W.unop.hom.op x) y).trans
           (b.congr_left (op Z.unop.left) hcomp (F.val.restrictₛₗ f.unop.left.op y))).symm }
 
 omit [J.HasSheafCompose (forget₂ CommRingCat.{w} RingCat.{w})] in
 /-- The components of `bilinearCurryHom`, by definition. -/
-lemma homSheafApp_bilinearCurryHom (b : BilinearMap P F G) (V : Cᵒᵖ) (x : P.val.obj V)
+lemma _root_.Stacks.SheafOfModules.homSheafApp_bilinearCurryHom (b : Stacks.SheafOfModules.BilinearMap P F G) (V : Cᵒᵖ) (x : P.val.obj V)
     (W : (Over V.unop)ᵒᵖ) (y : F.val.obj (op W.unop.left)) :
-    homSheafApp.{m, w, v, u} O F G V (bilinearCurryHom.{m, w, v, u} O b V x) W y =
+    Stacks.SheafOfModules.homSheafApp.{m, w, v, u} O F G V (Stacks.SheafOfModules.bilinearCurryHom.{m, w, v, u} O b V x) W y =
       b.app (op W.unop.left) (P.val.restrictₛₗ W.unop.hom.op x) y := rfl
 
 omit [J.HasSheafCompose (forget₂ CommRingCat.{w} RingCat.{w})] in
 /-- Currying is additive in the section of `P`. -/
-lemma bilinearCurryHom_add (b : BilinearMap P F G) (V : Cᵒᵖ) (x x' : P.val.obj V) :
-    bilinearCurryHom.{m, w, v, u} O b V (x + x') =
-      bilinearCurryHom.{m, w, v, u} O b V x + bilinearCurryHom.{m, w, v, u} O b V x' :=
-  homSheafExt.{m, w, v, u} O F G V fun W y =>
+lemma _root_.Stacks.SheafOfModules.bilinearCurryHom_add (b : Stacks.SheafOfModules.BilinearMap P F G) (V : Cᵒᵖ) (x x' : P.val.obj V) :
+    Stacks.SheafOfModules.bilinearCurryHom.{m, w, v, u} O b V (x + x') =
+      Stacks.SheafOfModules.bilinearCurryHom.{m, w, v, u} O b V x + Stacks.SheafOfModules.bilinearCurryHom.{m, w, v, u} O b V x' :=
+  Stacks.SheafOfModules.homSheafExt.{m, w, v, u} O F G V fun W y =>
     (b.congr_left (op W.unop.left) (map_add (P.val.restrictₛₗ W.unop.hom.op) x x') y).trans
       (b.map_add_left (op W.unop.left) _ _ y)
 
 omit [J.HasSheafCompose (forget₂ CommRingCat.{w} RingCat.{w})] in
 /-- Currying is linear in the section of `P`. -/
-lemma bilinearCurryHom_smul (b : BilinearMap P F G) (V : Cᵒᵖ)
+lemma _root_.Stacks.SheafOfModules.bilinearCurryHom_smul (b : Stacks.SheafOfModules.BilinearMap P F G) (V : Cᵒᵖ)
     (r : ((Stacks.SheafOfModules.Tensor.ringSheaf (J := J)) O).obj.obj V) (x : P.val.obj V) :
-    bilinearCurryHom.{m, w, v, u} O b V (r • x) =
-      r • bilinearCurryHom.{m, w, v, u} O b V x :=
-  homSheafExt.{m, w, v, u} O F G V fun W y =>
+    Stacks.SheafOfModules.bilinearCurryHom.{m, w, v, u} O b V (r • x) =
+      r • Stacks.SheafOfModules.bilinearCurryHom.{m, w, v, u} O b V x :=
+  Stacks.SheafOfModules.homSheafExt.{m, w, v, u} O F G V fun W y =>
     (b.congr_left (op W.unop.left) (map_smulₛₗ (P.val.restrictₛₗ W.unop.hom.op) r x) y).trans
       (b.map_smul_left (op W.unop.left) _ _ y)
 
 /-- **Currying a bilinear map.** A bilinear map `P × F ⟶ G` is a morphism of sheaves of modules
 `P ⟶ 𝓗om_O(F, G)`, sending a section `x` of `P` to `bilinearCurryHom O b V x`. -/
-noncomputable def bilinearCurry (b : BilinearMap P F G) :
-    P ⟶ moduleHomSheaf.{m, w, v, u} O F G where
+noncomputable def _root_.Stacks.SheafOfModules.bilinearCurry (b : Stacks.SheafOfModules.BilinearMap P F G) :
+    P ⟶ Stacks.SheafOfModules.moduleHomSheaf.{m, w, v, u} O F G where
   val :=
     { app V := ConcreteCategory.ofHom
-        { toFun := bilinearCurryHom.{m, w, v, u} O b V
-          map_add' := bilinearCurryHom_add.{m, w, v, u} O b V
-          map_smul' := bilinearCurryHom_smul.{m, w, v, u} O b V }
+        { toFun := Stacks.SheafOfModules.bilinearCurryHom.{m, w, v, u} O b V
+          map_add' := Stacks.SheafOfModules.bilinearCurryHom_add.{m, w, v, u} O b V
+          map_smul' := Stacks.SheafOfModules.bilinearCurryHom_smul.{m, w, v, u} O b V }
       naturality {V W} f := by
         refine ModuleCat.hom_ext (LinearMap.ext fun x => ?_)
-        refine homSheafExt.{m, w, v, u} O F G W fun Z y => ?_
+        refine Stacks.SheafOfModules.homSheafExt.{m, w, v, u} O F G W fun Z y => ?_
         have hcomp : P.val.restrictₛₗ Z.unop.hom.op (P.val.restrictₛₗ f x) =
             P.val.restrictₛₗ (Z.unop.hom ≫ f.unop).op x :=
-          (P.val.restrictₛₗ_comp_apply f Z.unop.hom.op x).symm
+          ((Stacks.PresheafOfModules.restrictₛₗ_comp_apply P.val f Z.unop.hom.op x)).symm
         exact b.congr_left (op Z.unop.left) hcomp y }
 
 omit [J.HasSheafCompose (forget₂ CommRingCat.{w} RingCat.{w})] in
 /-- The components of `bilinearCurry`, by definition. -/
-lemma bilinearCurry_val_app (b : BilinearMap P F G) (V : Cᵒᵖ) (x : P.val.obj V) :
-    ((bilinearCurry.{m, w, v, u} O b).val.app V).hom x =
-      bilinearCurryHom.{m, w, v, u} O b V x := rfl
+lemma _root_.Stacks.SheafOfModules.bilinearCurry_val_app (b : Stacks.SheafOfModules.BilinearMap P F G) (V : Cᵒᵖ) (x : P.val.obj V) :
+    ((Stacks.SheafOfModules.bilinearCurry.{m, w, v, u} O b).val.app V).hom x =
+      Stacks.SheafOfModules.bilinearCurryHom.{m, w, v, u} O b V x := rfl
 
 /-- **Uncurrying a morphism into the internal Hom.** The inverse construction to
 `SheafOfModules.bilinearCurry`: a morphism `P ⟶ 𝓗om_O(F, G)` is evaluated on sections by
 `homSheafEval`. -/
-noncomputable def bilinearUncurry (f : P ⟶ moduleHomSheaf.{m, w, v, u} O F G) :
-    BilinearMap P F G where
+noncomputable def _root_.Stacks.SheafOfModules.bilinearUncurry (f : P ⟶ Stacks.SheafOfModules.moduleHomSheaf.{m, w, v, u} O F G) :
+    Stacks.SheafOfModules.BilinearMap P F G where
   app V := AddMonoidHom.mk'
     (fun x => AddMonoidHom.mk'
-      (fun y => homSheafEval.{m, w, v, u} O F G V ((f.val.app V).hom x) y)
-      (fun y y' => homSheafEval_add_right.{m, w, v, u} O F G V _ y y'))
+      (fun y => Stacks.SheafOfModules.homSheafEval.{m, w, v, u} O F G V ((f.val.app V).hom x) y)
+      (fun y y' => Stacks.SheafOfModules.homSheafEval_add_right.{m, w, v, u} O F G V _ y y'))
     (fun x x' => AddMonoidHom.ext fun y =>
-      (congrArg (fun α => homSheafEval.{m, w, v, u} O F G V α y)
+      (congrArg (fun α => Stacks.SheafOfModules.homSheafEval.{m, w, v, u} O F G V α y)
           (map_add (f.val.app V).hom x x')).trans
-        (homSheafEval_add_left.{m, w, v, u} O F G V _ _ y))
+        (Stacks.SheafOfModules.homSheafEval_add_left.{m, w, v, u} O F G V _ _ y))
   map_smul_left V r x y :=
-    (congrArg (fun α => homSheafEval.{m, w, v, u} O F G V α y)
+    (congrArg (fun α => Stacks.SheafOfModules.homSheafEval.{m, w, v, u} O F G V α y)
         ((f.val.app V).hom.map_smul r x)).trans
-      (homSheafEval_smul_left.{m, w, v, u} O F G V r _ y)
+      (Stacks.SheafOfModules.homSheafEval_smul_left.{m, w, v, u} O F G V r _ y)
   map_smul_right V r x y :=
-    homSheafEval_smul_right.{m, w, v, u} O F G V r ((f.val.app V).hom x) y
+    Stacks.SheafOfModules.homSheafEval_smul_right.{m, w, v, u} O F G V r ((f.val.app V).hom x) y
   naturality {V W} g x y :=
-    (homSheafEval_naturality.{m, w, v, u} O F G g ((f.val.app V).hom x) y).symm.trans
-      (congrArg (fun α => homSheafEval.{m, w, v, u} O F G W α (F.val.restrictₛₗ g y))
-        (PresheafOfModules.restrictₛₗ_naturality_apply f.val g x).symm)
+    (Stacks.SheafOfModules.homSheafEval_naturality.{m, w, v, u} O F G g ((f.val.app V).hom x) y).symm.trans
+      (congrArg (fun α => Stacks.SheafOfModules.homSheafEval.{m, w, v, u} O F G W α (F.val.restrictₛₗ g y))
+        (Stacks.PresheafOfModules.restrictₛₗ_naturality_apply f.val g x).symm)
 
 omit [J.HasSheafCompose (forget₂ CommRingCat.{w} RingCat.{w})] in
 /-- The values of `bilinearUncurry`, by definition. -/
-lemma bilinearUncurry_app (f : P ⟶ moduleHomSheaf.{m, w, v, u} O F G) (V : Cᵒᵖ)
+lemma _root_.Stacks.SheafOfModules.bilinearUncurry_app (f : P ⟶ Stacks.SheafOfModules.moduleHomSheaf.{m, w, v, u} O F G) (V : Cᵒᵖ)
     (x : P.val.obj V) (y : F.val.obj V) :
-    (bilinearUncurry.{m, w, v, u} O f).app V x y =
-      homSheafEval.{m, w, v, u} O F G V ((f.val.app V).hom x) y := rfl
+    (Stacks.SheafOfModules.bilinearUncurry.{m, w, v, u} O f).app V x y =
+      Stacks.SheafOfModules.homSheafEval.{m, w, v, u} O F G V ((f.val.app V).hom x) y := rfl
 
 omit [J.HasSheafCompose (forget₂ CommRingCat.{w} RingCat.{w})] in
 /-- **Uncurrying undoes currying**, on sections. -/
-lemma bilinearUncurry_curry_app (b : BilinearMap P F G) (V : Cᵒᵖ) (x : P.val.obj V)
+lemma _root_.Stacks.SheafOfModules.bilinearUncurry_curry_app (b : Stacks.SheafOfModules.BilinearMap P F G) (V : Cᵒᵖ) (x : P.val.obj V)
     (y : F.val.obj V) :
-    (bilinearUncurry.{m, w, v, u} O (bilinearCurry.{m, w, v, u} O b)).app V x y = b.app V x y :=
-  b.congr_left V (P.val.restrictₛₗ_id_apply _ x) y
+    (Stacks.SheafOfModules.bilinearUncurry.{m, w, v, u} O (Stacks.SheafOfModules.bilinearCurry.{m, w, v, u} O b)).app V x y = b.app V x y :=
+  b.congr_left V ((Stacks.PresheafOfModules.restrictₛₗ_id_apply P.val _ x)) y
 
 /-- **The section of `𝓗om_O(G, H)` produced by currying the last variable of a trilinear
 map.** For sections `x` of `P` and `y` of `F` over `V` it is the `O|_V`-linear map
 `G|_V ⟶ H|_V` whose component at `W : C/V` pairs the restrictions of `x` and `y`. -/
-noncomputable def trilinearCurryHom (b : TrilinearMap P F G H) (V : Cᵒᵖ) (x : P.val.obj V)
-    (y : F.val.obj V) : (moduleHomSheaf.{m, w, v, u} O G H).val.obj V :=
-  show (restrFun O.obj V.unop).obj G.val ⟶ (restrFun O.obj V.unop).obj H.val from
+noncomputable def _root_.Stacks.SheafOfModules.trilinearCurryHom (b : Stacks.SheafOfModules.TrilinearMap P F G H) (V : Cᵒᵖ) (x : P.val.obj V)
+    (y : F.val.obj V) : (Stacks.SheafOfModules.moduleHomSheaf.{m, w, v, u} O G H).val.obj V :=
+  show (Stacks.restrFun O.obj V.unop).obj G.val ⟶ (Stacks.restrFun O.obj V.unop).obj H.val from
     { app W := ConcreteCategory.ofHom
         { toFun z := b.app (op W.unop.left) (P.val.restrictₛₗ W.unop.hom.op x)
             (F.val.restrictₛₗ W.unop.hom.op y) z
@@ -555,12 +555,12 @@ noncomputable def trilinearCurryHom (b : TrilinearMap P F G H) (V : Cᵒᵖ) (x 
         refine ModuleCat.hom_ext (LinearMap.ext fun z => ?_)
         have hP : P.val.restrictₛₗ f.unop.left.op (P.val.restrictₛₗ W.unop.hom.op x) =
             P.val.restrictₛₗ Z.unop.hom.op x :=
-          (P.val.restrictₛₗ_comp_apply W.unop.hom.op f.unop.left.op x).symm.trans
-            (P.val.restrictₛₗ_congr (congrArg Quiver.Hom.op (Over.w f.unop)) x)
+          ((Stacks.PresheafOfModules.restrictₛₗ_comp_apply P.val W.unop.hom.op f.unop.left.op x)).symm.trans
+            ((Stacks.PresheafOfModules.restrictₛₗ_congr P.val (congrArg Quiver.Hom.op (Over.w f.unop)) x))
         have hF : F.val.restrictₛₗ f.unop.left.op (F.val.restrictₛₗ W.unop.hom.op y) =
             F.val.restrictₛₗ Z.unop.hom.op y :=
-          (F.val.restrictₛₗ_comp_apply W.unop.hom.op f.unop.left.op y).symm.trans
-            (F.val.restrictₛₗ_congr (congrArg Quiver.Hom.op (Over.w f.unop)) y)
+          ((Stacks.PresheafOfModules.restrictₛₗ_comp_apply F.val W.unop.hom.op f.unop.left.op y)).symm.trans
+            ((Stacks.PresheafOfModules.restrictₛₗ_congr F.val (congrArg Quiver.Hom.op (Over.w f.unop)) y))
         exact ((b.naturality_restrictₛₗ f.unop.left.op (P.val.restrictₛₗ W.unop.hom.op x)
               (F.val.restrictₛₗ W.unop.hom.op y) z).trans
             ((b.congr₁ (op Z.unop.left) hP _ _).trans
@@ -568,43 +568,43 @@ noncomputable def trilinearCurryHom (b : TrilinearMap P F G H) (V : Cᵒᵖ) (x 
 
 omit [J.HasSheafCompose (forget₂ CommRingCat.{w} RingCat.{w})] in
 /-- The components of `trilinearCurryHom`, by definition. -/
-lemma homSheafApp_trilinearCurryHom (b : TrilinearMap P F G H) (V : Cᵒᵖ) (x : P.val.obj V)
+lemma _root_.Stacks.SheafOfModules.homSheafApp_trilinearCurryHom (b : Stacks.SheafOfModules.TrilinearMap P F G H) (V : Cᵒᵖ) (x : P.val.obj V)
     (y : F.val.obj V) (W : (Over V.unop)ᵒᵖ) (z : G.val.obj (op W.unop.left)) :
-    homSheafApp.{m, w, v, u} O G H V (trilinearCurryHom.{m, w, v, u} O b V x y) W z =
+    Stacks.SheafOfModules.homSheafApp.{m, w, v, u} O G H V (Stacks.SheafOfModules.trilinearCurryHom.{m, w, v, u} O b V x y) W z =
       b.app (op W.unop.left) (P.val.restrictₛₗ W.unop.hom.op x)
         (F.val.restrictₛₗ W.unop.hom.op y) z := rfl
 
 /-- **Currying the last variable of a trilinear map.** A trilinear map `P × F × G ⟶ H` is a
 bilinear map `P × F ⟶ 𝓗om_O(G, H)`. -/
-noncomputable def trilinearCurry (b : TrilinearMap P F G H) :
-    BilinearMap P F (moduleHomSheaf.{m, w, v, u} O G H) where
+noncomputable def _root_.Stacks.SheafOfModules.trilinearCurry (b : Stacks.SheafOfModules.TrilinearMap P F G H) :
+    Stacks.SheafOfModules.BilinearMap P F (Stacks.SheafOfModules.moduleHomSheaf.{m, w, v, u} O G H) where
   app V := AddMonoidHom.mk'
-    (fun x => AddMonoidHom.mk' (fun y => trilinearCurryHom.{m, w, v, u} O b V x y)
-      (fun y y' => homSheafExt.{m, w, v, u} O G H V fun W z =>
+    (fun x => AddMonoidHom.mk' (fun y => Stacks.SheafOfModules.trilinearCurryHom.{m, w, v, u} O b V x y)
+      (fun y y' => Stacks.SheafOfModules.homSheafExt.{m, w, v, u} O G H V fun W z =>
         (b.congr₂ (op W.unop.left) (P.val.restrictₛₗ W.unop.hom.op x)
             (map_add (F.val.restrictₛₗ W.unop.hom.op) y y') z).trans
           (b.add₂ (op W.unop.left) _ _ _ z)))
     (fun x x' => AddMonoidHom.ext fun y =>
-      homSheafExt.{m, w, v, u} O G H V fun W z =>
+      Stacks.SheafOfModules.homSheafExt.{m, w, v, u} O G H V fun W z =>
         (b.congr₁ (op W.unop.left) (map_add (P.val.restrictₛₗ W.unop.hom.op) x x')
             (F.val.restrictₛₗ W.unop.hom.op y) z).trans
           (b.add₁ (op W.unop.left) _ _ _ z))
   map_smul_left V r x y :=
-    homSheafExt.{m, w, v, u} O G H V fun W z =>
+    Stacks.SheafOfModules.homSheafExt.{m, w, v, u} O G H V fun W z =>
       (b.congr₁ (op W.unop.left) (map_smulₛₗ (P.val.restrictₛₗ W.unop.hom.op) r x)
           (F.val.restrictₛₗ W.unop.hom.op y) z).trans
         (b.smul₁ (op W.unop.left) _ _ _ z)
   map_smul_right V r x y :=
-    homSheafExt.{m, w, v, u} O G H V fun W z =>
+    Stacks.SheafOfModules.homSheafExt.{m, w, v, u} O G H V fun W z =>
       (b.congr₂ (op W.unop.left) (P.val.restrictₛₗ W.unop.hom.op x)
           (map_smulₛₗ (F.val.restrictₛₗ W.unop.hom.op) r y) z).trans
         (b.smul₂ (op W.unop.left) _ _ _ z)
   naturality {_V W} f x y :=
-    homSheafExt.{m, w, v, u} O G H W fun Z z =>
+    Stacks.SheafOfModules.homSheafExt.{m, w, v, u} O G H W fun Z z =>
       ((b.congr₁ (op Z.unop.left)
-          (P.val.restrictₛₗ_comp_apply f Z.unop.hom.op x).symm _ z).trans
+          ((Stacks.PresheafOfModules.restrictₛₗ_comp_apply P.val f Z.unop.hom.op x)).symm _ z).trans
         (b.congr₂ (op Z.unop.left) _
-          (F.val.restrictₛₗ_comp_apply f Z.unop.hom.op y).symm z)).symm
+          ((Stacks.PresheafOfModules.restrictₛₗ_comp_apply F.val f Z.unop.hom.op y)).symm z)).symm
 
 end Curry
 
@@ -623,7 +623,7 @@ omit [J.HasSheafCompose (forget₂ CommRingCat.{w} RingCat.{w})] in
 morphism of the object they are restricted to pair to the same value. This is the one place
 where the structure morphism of a composite object of the slice site has to be identified with
 the one obtained from `Over.w`. -/
-lemma overBilinear_map_congr (b : BilinearMap P (F.over U) (G.over U))
+lemma _root_.Stacks.SheafOfModules.overBilinear_map_congr (b : Stacks.SheafOfModules.BilinearMap P (F.over U) (G.over U))
     {V : Over U} {W : C} {φ ψ : W ⟶ U} (h : φ = ψ)
     (k : Over.mk φ ⟶ V) (l : Over.mk ψ ⟶ V) (hk : k.left = l.left)
     (x : P.val.obj (op V)) (y : F.val.obj (op W)) :
@@ -638,7 +638,7 @@ lemma overBilinear_map_congr (b : BilinearMap P (F.over U) (G.over U))
 over `V.left`, the object `W.hom ≫ V.hom` of `C/U` maps to `V` by `W.hom`. The slice site over
 an object `V` of `C/U` is the slice site over `V.left`, and this is the comparison that
 identification needs. -/
-def overSliceHom (V : (Over U)ᵒᵖ) (W : (Over V.unop.left)ᵒᵖ) :
+def _root_.Stacks.SheafOfModules.overSliceHom (V : (Over U)ᵒᵖ) (W : (Over V.unop.left)ᵒᵖ) :
     Over.mk (W.unop.hom ≫ V.unop.hom) ⟶ V.unop :=
   Over.homMk W.unop.hom
 
@@ -646,15 +646,15 @@ def overSliceHom (V : (Over U)ᵒᵖ) (W : (Over V.unop.left)ᵒᵖ) :
 a section `x` of `P` over `V : C/U` it is the `O|_{V.left}`-linear map `F|_{V.left} ⟶
 G|_{V.left}`, whose component at `W` over `V.left` pairs the restriction of `x` along
 `overSliceHom U V W` with a section of `F`. -/
-noncomputable def bilinearCurryOverHom (b : BilinearMap P (F.over U) (G.over U))
+noncomputable def _root_.Stacks.SheafOfModules.bilinearCurryOverHom (b : Stacks.SheafOfModules.BilinearMap P (F.over U) (G.over U))
     (V : (Over U)ᵒᵖ) (x : P.val.obj V) :
-    (moduleHomSheaf.{m, w, v, u} O F G).val.obj (op V.unop.left) :=
-  show (restrFun O.obj V.unop.left).obj F.val ⟶ (restrFun O.obj V.unop.left).obj G.val from
+    (Stacks.SheafOfModules.moduleHomSheaf.{m, w, v, u} O F G).val.obj (op V.unop.left) :=
+  show (Stacks.restrFun O.obj V.unop.left).obj F.val ⟶ (Stacks.restrFun O.obj V.unop.left).obj G.val from
     { app W := ConcreteCategory.ofHom
         { toFun y := b.app (op (Over.mk (W.unop.hom ≫ V.unop.hom)))
-            (P.val.restrictₛₗ (overSliceHom U V W).op x) y
+            (P.val.restrictₛₗ (Stacks.SheafOfModules.overSliceHom U V W).op x) y
           map_add' y y' := map_add (b.app (op (Over.mk (W.unop.hom ≫ V.unop.hom)))
-            (P.val.restrictₛₗ (overSliceHom U V W).op x)) y y'
+            (P.val.restrictₛₗ (Stacks.SheafOfModules.overSliceHom U V W).op x)) y y'
           map_smul' r y := b.map_smul_right (op (Over.mk (W.unop.hom ≫ V.unop.hom))) r _ y }
       naturality {W Z} f := by
         refine ModuleCat.hom_ext (LinearMap.ext fun y => ?_)
@@ -662,55 +662,55 @@ noncomputable def bilinearCurryOverHom (b : BilinearMap P (F.over U) (G.over U))
           rw [← Category.assoc, Over.w]
         have hcomp : P.val.restrictₛₗ (Over.homMk f.unop.left hw :
               Over.mk (Z.unop.hom ≫ V.unop.hom) ⟶ Over.mk (W.unop.hom ≫ V.unop.hom)).op
-              (P.val.restrictₛₗ (overSliceHom U V W).op x) =
-            P.val.restrictₛₗ (overSliceHom U V Z).op x :=
-          (P.val.restrictₛₗ_comp_apply (overSliceHom U V W).op _ x).symm.trans
-            (P.val.restrictₛₗ_congr (congrArg Quiver.Hom.op (by ext; exact Over.w f.unop)) x)
+              (P.val.restrictₛₗ (Stacks.SheafOfModules.overSliceHom U V W).op x) =
+            P.val.restrictₛₗ (Stacks.SheafOfModules.overSliceHom U V Z).op x :=
+          ((Stacks.PresheafOfModules.restrictₛₗ_comp_apply P.val (Stacks.SheafOfModules.overSliceHom U V W).op _ x)).symm.trans
+            ((Stacks.PresheafOfModules.restrictₛₗ_congr P.val (congrArg Quiver.Hom.op (by ext; exact Over.w f.unop)) x))
         exact ((b.naturality_restrictₛₗ (Over.homMk f.unop.left hw :
               Over.mk (Z.unop.hom ≫ V.unop.hom) ⟶ Over.mk (W.unop.hom ≫ V.unop.hom)).op
-              (P.val.restrictₛₗ (overSliceHom U V W).op x) y).trans
+              (P.val.restrictₛₗ (Stacks.SheafOfModules.overSliceHom U V W).op x) y).trans
           (b.congr_left (op (Over.mk (Z.unop.hom ≫ V.unop.hom))) hcomp
             (F.val.restrictₛₗ f.unop.left.op y))).symm }
 
 omit [J.HasSheafCompose (forget₂ CommRingCat.{w} RingCat.{w})] in
 /-- The components of `bilinearCurryOverHom`, by definition. -/
-lemma homSheafApp_bilinearCurryOverHom (b : BilinearMap P (F.over U) (G.over U))
+lemma _root_.Stacks.SheafOfModules.homSheafApp_bilinearCurryOverHom (b : Stacks.SheafOfModules.BilinearMap P (F.over U) (G.over U))
     (V : (Over U)ᵒᵖ) (x : P.val.obj V) (W : (Over V.unop.left)ᵒᵖ)
     (y : F.val.obj (op W.unop.left)) :
-    homSheafApp.{m, w, v, u} O F G (op V.unop.left)
-        (bilinearCurryOverHom.{m, w, v, u} O U b V x) W y =
+    Stacks.SheafOfModules.homSheafApp.{m, w, v, u} O F G (op V.unop.left)
+        (Stacks.SheafOfModules.bilinearCurryOverHom.{m, w, v, u} O U b V x) W y =
       b.app (op (Over.mk (W.unop.hom ≫ V.unop.hom)))
-        (P.val.restrictₛₗ (overSliceHom U V W).op x) y := rfl
+        (P.val.restrictₛₗ (Stacks.SheafOfModules.overSliceHom U V W).op x) y := rfl
 
 /-- **Currying a bilinear map of restricted sheaves of modules.** A bilinear map
 `P × F|_U ⟶ G|_U` on the slice site at `U` is a morphism `P ⟶ 𝓗om_O(F, G)|_U`. This is
 `SheafOfModules.bilinearCurry` for the slice site, written out: the slice site over an object
 `V` of `C/U` is the slice site over `V.left`, and the structure morphism has to be composed in
 by hand. -/
-noncomputable def bilinearCurryOver (b : BilinearMap P (F.over U) (G.over U)) :
-    P ⟶ (moduleHomSheaf.{m, w, v, u} O F G).over U where
+noncomputable def _root_.Stacks.SheafOfModules.bilinearCurryOver (b : Stacks.SheafOfModules.BilinearMap P (F.over U) (G.over U)) :
+    P ⟶ (Stacks.SheafOfModules.moduleHomSheaf.{m, w, v, u} O F G).over U where
   val :=
     { app V := ConcreteCategory.ofHom
-        { toFun := bilinearCurryOverHom.{m, w, v, u} O U b V
-          map_add' x x' := homSheafExt.{m, w, v, u} O F G (op V.unop.left) fun W y =>
+        { toFun := Stacks.SheafOfModules.bilinearCurryOverHom.{m, w, v, u} O U b V
+          map_add' x x' := Stacks.SheafOfModules.homSheafExt.{m, w, v, u} O F G (op V.unop.left) fun W y =>
             (b.congr_left (op (Over.mk (W.unop.hom ≫ V.unop.hom)))
-                (map_add (P.val.restrictₛₗ (overSliceHom U V W).op) x x') y).trans
+                (map_add (P.val.restrictₛₗ (Stacks.SheafOfModules.overSliceHom U V W).op) x x') y).trans
               (b.map_add_left (op (Over.mk (W.unop.hom ≫ V.unop.hom))) _ _ y)
-          map_smul' r x := homSheafExt.{m, w, v, u} O F G (op V.unop.left) fun W y =>
+          map_smul' r x := Stacks.SheafOfModules.homSheafExt.{m, w, v, u} O F G (op V.unop.left) fun W y =>
             (b.congr_left (op (Over.mk (W.unop.hom ≫ V.unop.hom)))
-                (map_smulₛₗ (P.val.restrictₛₗ (overSliceHom U V W).op) r x) y).trans
+                (map_smulₛₗ (P.val.restrictₛₗ (Stacks.SheafOfModules.overSliceHom U V W).op) r x) y).trans
               (b.map_smul_left (op (Over.mk (W.unop.hom ≫ V.unop.hom))) _ _ y) }
       naturality {V W} f := by
         refine ModuleCat.hom_ext (LinearMap.ext fun x => ?_)
-        refine homSheafExt.{m, w, v, u} O F G (op W.unop.left) fun Z y => ?_
-        refine Eq.trans ?_ (overBilinear_map_congr.{m, w, v, u} O U b
+        refine Stacks.SheafOfModules.homSheafExt.{m, w, v, u} O F G (op W.unop.left) fun Z y => ?_
+        refine Eq.trans ?_ (Stacks.SheafOfModules.overBilinear_map_congr.{m, w, v, u} O U b
           (φ := Z.unop.hom ≫ W.unop.hom)
           (ψ := (Z.unop.hom ≫ f.unop.left) ≫ V.unop.hom)
           (by rw [Category.assoc, Over.w])
-          ((overSliceHom U W Z) ≫ f.unop)
+          ((Stacks.SheafOfModules.overSliceHom U W Z) ≫ f.unop)
           (Over.homMk (Z.unop.hom ≫ f.unop.left)) rfl x y)
         exact b.congr_left (op (Over.mk (Z.unop.hom ≫ W.unop.hom)))
-          (P.val.restrictₛₗ_comp_apply f (overSliceHom U W Z).op x).symm y }
+          ((Stacks.PresheafOfModules.restrictₛₗ_comp_apply P.val f (Stacks.SheafOfModules.overSliceHom U W Z).op x)).symm y }
 
 /-! ### Bilinear and trilinear maps out of an extension by zero -/
 
@@ -723,90 +723,90 @@ variable [HasWeakSheafify J AddCommGrpCat.{max u v m}]
 slice site at `U` extends to a bilinear map `j_{U!}P × F ⟶ G`. The adjunction `j_{U!} ⊣ j_U^*`
 is about linear maps only; currying through the internal Hom is what makes it apply to a
 bilinear one. -/
-noncomputable def extendBilinear (b : BilinearMap P (F.over U) (G.over U)) :
-    BilinearMap ((extensionByZero.{m, w, v, u}
+noncomputable def _root_.Stacks.SheafOfModules.extendBilinear (b : Stacks.SheafOfModules.BilinearMap P (F.over U) (G.over U)) :
+    Stacks.SheafOfModules.BilinearMap ((Stacks.SheafOfModules.extensionByZero.{m, w, v, u}
       ((Stacks.SheafOfModules.Tensor.ringSheaf (J := J)) O) U).obj P) F G :=
-  bilinearUncurry.{m, w, v, u} O
-    (((extensionByZeroAdjunction.{m, w, v, u}
+  Stacks.SheafOfModules.bilinearUncurry.{m, w, v, u} O
+    (((Stacks.SheafOfModules.extensionByZeroAdjunction.{m, w, v, u}
       ((Stacks.SheafOfModules.Tensor.ringSheaf (J := J)) O) U).homEquiv P
-      (moduleHomSheaf.{m, w, v, u} O F G)).symm (bilinearCurryOver.{m, w, v, u} O U b))
+      (Stacks.SheafOfModules.moduleHomSheaf.{m, w, v, u} O F G)).symm (Stacks.SheafOfModules.bilinearCurryOver.{m, w, v, u} O U b))
 
 omit [J.HasSheafCompose (forget₂ CommRingCat.{w} RingCat.{w})] in
 /-- **The extended bilinear map on the sections supplied by the unit.** On the image of a section
 of `P` under the unit of the adjunction `j_{U!} ⊣ j_U^*`, the extension agrees with the bilinear
 map it was built from. -/
-lemma extendBilinear_unit (b : BilinearMap P (F.over U) (G.over U)) (V : (Over U)ᵒᵖ)
+lemma _root_.Stacks.SheafOfModules.extendBilinear_unit (b : Stacks.SheafOfModules.BilinearMap P (F.over U) (G.over U)) (V : (Over U)ᵒᵖ)
     (x : P.val.obj V) (y : F.val.obj (op V.unop.left)) :
-    (extendBilinear.{m, w, v, u} O U b).app (op V.unop.left)
-        ((((extensionByZeroAdjunction.{m, w, v, u}
+    (Stacks.SheafOfModules.extendBilinear.{m, w, v, u} O U b).app (op V.unop.left)
+        ((((Stacks.SheafOfModules.extensionByZeroAdjunction.{m, w, v, u}
           ((Stacks.SheafOfModules.Tensor.ringSheaf (J := J)) O) U).unit.app P).val.app V).hom x) y =
       b.app V x y := by
-  have h := ((extensionByZeroAdjunction.{m, w, v, u}
+  have h := ((Stacks.SheafOfModules.extensionByZeroAdjunction.{m, w, v, u}
     ((Stacks.SheafOfModules.Tensor.ringSheaf (J := J)) O) U).homEquiv P
-    (moduleHomSheaf.{m, w, v, u} O F G)).apply_symm_apply
-      (bilinearCurryOver.{m, w, v, u} O U b)
-  have h' := congrArg (fun s : P ⟶ (moduleHomSheaf.{m, w, v, u} O F G).over U =>
-    homSheafEval.{m, w, v, u} O F G (op V.unop.left) ((s.val.app V).hom x) y) h
+    (Stacks.SheafOfModules.moduleHomSheaf.{m, w, v, u} O F G)).apply_symm_apply
+      (Stacks.SheafOfModules.bilinearCurryOver.{m, w, v, u} O U b)
+  have h' := congrArg (fun s : P ⟶ (Stacks.SheafOfModules.moduleHomSheaf.{m, w, v, u} O F G).over U =>
+    Stacks.SheafOfModules.homSheafEval.{m, w, v, u} O F G (op V.unop.left) ((s.val.app V).hom x) y) h
   refine h'.trans ?_
-  refine (overBilinear_map_congr.{m, w, v, u} O U b (Category.id_comp V.unop.hom)
+  refine (Stacks.SheafOfModules.overBilinear_map_congr.{m, w, v, u} O U b (Category.id_comp V.unop.hom)
     (Over.homMk (𝟙 V.unop.left)) (𝟙 V.unop) rfl x y).trans ?_
-  exact b.congr_left V (P.val.restrictₛₗ_id_apply _ x) y
+  exact b.congr_left V ((Stacks.PresheafOfModules.restrictₛₗ_id_apply P.val _ x)) y
 
 omit [J.HasSheafCompose (forget₂ CommRingCat.{w} RingCat.{w})] in
 /-- **Recognition of a bilinear map out of an extension by zero.** Two bilinear maps out of
 `j_{U!}P` which agree on the local sections supplied by the unit of the adjunction are equal.
 This is what the adjunction alone does not give. -/
-lemma extendedBilinear_ext
-    (b c : BilinearMap ((extensionByZero.{m, w, v, u}
+lemma _root_.Stacks.SheafOfModules.extendedBilinear_ext
+    (b c : Stacks.SheafOfModules.BilinearMap ((Stacks.SheafOfModules.extensionByZero.{m, w, v, u}
       ((Stacks.SheafOfModules.Tensor.ringSheaf (J := J)) O) U).obj P) F G)
     (h : ∀ (V : (Over U)ᵒᵖ) (x : P.val.obj V) (y : F.val.obj (op V.unop.left)),
-      b.app (op V.unop.left) ((((extensionByZeroAdjunction.{m, w, v, u}
+      b.app (op V.unop.left) ((((Stacks.SheafOfModules.extensionByZeroAdjunction.{m, w, v, u}
           ((Stacks.SheafOfModules.Tensor.ringSheaf (J := J)) O) U).unit.app P).val.app V).hom x) y =
-        c.app (op V.unop.left) ((((extensionByZeroAdjunction.{m, w, v, u}
+        c.app (op V.unop.left) ((((Stacks.SheafOfModules.extensionByZeroAdjunction.{m, w, v, u}
           ((Stacks.SheafOfModules.Tensor.ringSheaf (J := J)) O) U).unit.app P).val.app V).hom x) y)
     (V : Cᵒᵖ)
-    (x : ((extensionByZero.{m, w, v, u}
+    (x : ((Stacks.SheafOfModules.extensionByZero.{m, w, v, u}
       ((Stacks.SheafOfModules.Tensor.ringSheaf (J := J)) O) U).obj P).val.obj V)
     (y : F.val.obj V) : b.app V x y = c.app V x y := by
-  have hc : bilinearCurry.{m, w, v, u} O b = bilinearCurry.{m, w, v, u} O c := by
-    refine ((extensionByZeroAdjunction.{m, w, v, u}
+  have hc : Stacks.SheafOfModules.bilinearCurry.{m, w, v, u} O b = Stacks.SheafOfModules.bilinearCurry.{m, w, v, u} O c := by
+    refine ((Stacks.SheafOfModules.extensionByZeroAdjunction.{m, w, v, u}
       ((Stacks.SheafOfModules.Tensor.ringSheaf (J := J)) O) U).homEquiv P
-      (moduleHomSheaf.{m, w, v, u} O F G)).injective ?_
+      (Stacks.SheafOfModules.moduleHomSheaf.{m, w, v, u} O F G)).injective ?_
     refine hom_ext (PresheafOfModules.hom_ext fun W =>
       ModuleCat.hom_ext (LinearMap.ext fun z => ?_))
-    refine homSheafExt.{m, w, v, u} O F G (op W.unop.left) fun Z a => ?_
-    have hn := PresheafOfModules.restrictₛₗ_naturality_apply
-      ((extensionByZeroAdjunction.{m, w, v, u}
+    refine Stacks.SheafOfModules.homSheafExt.{m, w, v, u} O F G (op W.unop.left) fun Z a => ?_
+    have hn := Stacks.PresheafOfModules.restrictₛₗ_naturality_apply
+      ((Stacks.SheafOfModules.extensionByZeroAdjunction.{m, w, v, u}
         ((Stacks.SheafOfModules.Tensor.ringSheaf (J := J)) O) U).unit.app P).val
-      (overSliceHom U W Z).op z
+      (Stacks.SheafOfModules.overSliceHom U W Z).op z
     exact (b.congr_left (op Z.unop.left) hn.symm a).trans
       ((h (op (Over.mk (Z.unop.hom ≫ W.unop.hom))) _ a).trans
         (c.congr_left (op Z.unop.left) hn a))
-  rw [← bilinearUncurry_curry_app.{m, w, v, u} O b V x y, hc,
-    bilinearUncurry_curry_app.{m, w, v, u}]
+  rw [← Stacks.SheafOfModules.bilinearUncurry_curry_app.{m, w, v, u} O b V x y, hc,
+    Stacks.SheafOfModules.bilinearUncurry_curry_app.{m, w, v, u}]
 
 omit [J.HasSheafCompose (forget₂ CommRingCat.{w} RingCat.{w})] in
 /-- **Recognition of a linear map out of an extension by zero, heterogeneously.** Two morphisms
 out of `j_{U!}P` whose targets are known only to be equal, and which agree on the local sections
 supplied by the unit, agree everywhere. The heterogeneous form is what a law whose two sides
 live in differently indexed homogeneous pieces needs. -/
-lemma extendedHom_hext (e : F = G)
-    (f : (extensionByZero.{m, w, v, u}
+lemma _root_.Stacks.SheafOfModules.extendedHom_hext (e : F = G)
+    (f : (Stacks.SheafOfModules.extensionByZero.{m, w, v, u}
       ((Stacks.SheafOfModules.Tensor.ringSheaf (J := J)) O) U).obj P ⟶ F)
-    (g : (extensionByZero.{m, w, v, u}
+    (g : (Stacks.SheafOfModules.extensionByZero.{m, w, v, u}
       ((Stacks.SheafOfModules.Tensor.ringSheaf (J := J)) O) U).obj P ⟶ G)
     (h : ∀ (V : (Over U)ᵒᵖ) (x : P.val.obj V),
-      HEq ((f.val.app (op V.unop.left)).hom ((((extensionByZeroAdjunction.{m, w, v, u}
+      HEq ((f.val.app (op V.unop.left)).hom ((((Stacks.SheafOfModules.extensionByZeroAdjunction.{m, w, v, u}
           ((Stacks.SheafOfModules.Tensor.ringSheaf (J := J)) O) U).unit.app P).val.app V).hom x))
-        ((g.val.app (op V.unop.left)).hom ((((extensionByZeroAdjunction.{m, w, v, u}
+        ((g.val.app (op V.unop.left)).hom ((((Stacks.SheafOfModules.extensionByZeroAdjunction.{m, w, v, u}
           ((Stacks.SheafOfModules.Tensor.ringSheaf (J := J)) O) U).unit.app P).val.app V).hom x)))
     (V : Cᵒᵖ)
-    (x : ((extensionByZero.{m, w, v, u}
+    (x : ((Stacks.SheafOfModules.extensionByZero.{m, w, v, u}
       ((Stacks.SheafOfModules.Tensor.ringSheaf (J := J)) O) U).obj P).val.obj V) :
     HEq ((f.val.app V).hom x) ((g.val.app V).hom x) := by
   subst e
   have he : f = g := by
-    refine ((extensionByZeroAdjunction.{m, w, v, u}
+    refine ((Stacks.SheafOfModules.extensionByZeroAdjunction.{m, w, v, u}
       ((Stacks.SheafOfModules.Tensor.ringSheaf (J := J)) O) U).homEquiv P
       F).injective ?_
     refine hom_ext (PresheafOfModules.hom_ext fun W =>
@@ -819,50 +819,50 @@ omit [J.HasSheafCompose (forget₂ CommRingCat.{w} RingCat.{w})] in
 trilinear counterpart of `SheafOfModules.extendedBilinear_ext`, with the target known only up to
 an equality of sheaves of modules. This is the shape in which an associativity law for a graded
 action over an extension by zero is stated. -/
-lemma extendedTrilinear_hext
+lemma _root_.Stacks.SheafOfModules.extendedTrilinear_hext
     {H' : SheafOfModules.{max u v m} ((Stacks.SheafOfModules.Tensor.ringSheaf (J := J)) O)}
     (e : H = H')
-    (b : TrilinearMap ((extensionByZero.{m, w, v, u}
+    (b : Stacks.SheafOfModules.TrilinearMap ((Stacks.SheafOfModules.extensionByZero.{m, w, v, u}
       ((Stacks.SheafOfModules.Tensor.ringSheaf (J := J)) O) U).obj P) F G H)
-    (c : TrilinearMap ((extensionByZero.{m, w, v, u}
+    (c : Stacks.SheafOfModules.TrilinearMap ((Stacks.SheafOfModules.extensionByZero.{m, w, v, u}
       ((Stacks.SheafOfModules.Tensor.ringSheaf (J := J)) O) U).obj P) F G H')
     (h : ∀ (V : (Over U)ᵒᵖ) (x : P.val.obj V)
       (y : F.val.obj (op V.unop.left)) (z : G.val.obj (op V.unop.left)),
-      HEq (b.app (op V.unop.left) ((((extensionByZeroAdjunction.{m, w, v, u}
+      HEq (b.app (op V.unop.left) ((((Stacks.SheafOfModules.extensionByZeroAdjunction.{m, w, v, u}
           ((Stacks.SheafOfModules.Tensor.ringSheaf (J := J)) O) U).unit.app P).val.app V).hom x)
           y z)
-        (c.app (op V.unop.left) ((((extensionByZeroAdjunction.{m, w, v, u}
+        (c.app (op V.unop.left) ((((Stacks.SheafOfModules.extensionByZeroAdjunction.{m, w, v, u}
           ((Stacks.SheafOfModules.Tensor.ringSheaf (J := J)) O) U).unit.app P).val.app V).hom x)
           y z))
     (V : Cᵒᵖ)
-    (x : ((extensionByZero.{m, w, v, u}
+    (x : ((Stacks.SheafOfModules.extensionByZero.{m, w, v, u}
       ((Stacks.SheafOfModules.Tensor.ringSheaf (J := J)) O) U).obj P).val.obj V)
     (y : F.val.obj V) (z : G.val.obj V) : HEq (b.app V x y z) (c.app V x y z) := by
   subst e
   have hn (W : (Over U)ᵒᵖ) (Z : (Over W.unop.left)ᵒᵖ) (a : P.val.obj W) :=
-    PresheafOfModules.restrictₛₗ_naturality_apply
-      ((extensionByZeroAdjunction.{m, w, v, u}
+    Stacks.PresheafOfModules.restrictₛₗ_naturality_apply
+      ((Stacks.SheafOfModules.extensionByZeroAdjunction.{m, w, v, u}
         ((Stacks.SheafOfModules.Tensor.ringSheaf (J := J)) O) U).unit.app P).val
-      (overSliceHom U W Z).op a
-  have hc := extendedBilinear_ext.{m, w, v, u} O U
-    (trilinearCurry.{m, w, v, u} O b) (trilinearCurry.{m, w, v, u} O c)
-    (fun W a d => homSheafExt.{m, w, v, u} O G H (op W.unop.left) fun Z t =>
+      (Stacks.SheafOfModules.overSliceHom U W Z).op a
+  have hc := Stacks.SheafOfModules.extendedBilinear_ext.{m, w, v, u} O U
+    (Stacks.SheafOfModules.trilinearCurry.{m, w, v, u} O b) (Stacks.SheafOfModules.trilinearCurry.{m, w, v, u} O c)
+    (fun W a d => Stacks.SheafOfModules.homSheafExt.{m, w, v, u} O G H (op W.unop.left) fun Z t =>
       (b.congr₁ (op Z.unop.left) (hn W Z a).symm
           (F.val.restrictₛₗ Z.unop.hom.op d) t).trans
         ((eq_of_heq (h (op (Over.mk (Z.unop.hom ≫ W.unop.hom))) _
             (F.val.restrictₛₗ Z.unop.hom.op d) t)).trans
           (c.congr₁ (op Z.unop.left) (hn W Z a) (F.val.restrictₛₗ Z.unop.hom.op d) t)))
     V x y
-  have key (t : TrilinearMap ((extensionByZero.{m, w, v, u}
+  have key (t : Stacks.SheafOfModules.TrilinearMap ((Stacks.SheafOfModules.extensionByZero.{m, w, v, u}
       ((Stacks.SheafOfModules.Tensor.ringSheaf (J := J)) O) U).obj P) F G H) :
       t.app V x y z =
-        homSheafEval.{m, w, v, u} O G H V ((trilinearCurry.{m, w, v, u} O t).app V x y) z :=
-    (t.congr₁ V (((extensionByZero.{m, w, v, u}
-        ((Stacks.SheafOfModules.Tensor.ringSheaf (J := J)) O) U).obj P).val.restrictₛₗ_id_apply _
+        Stacks.SheafOfModules.homSheafEval.{m, w, v, u} O G H V ((Stacks.SheafOfModules.trilinearCurry.{m, w, v, u} O t).app V x y) z :=
+    (t.congr₁ V ((Stacks.PresheafOfModules.restrictₛₗ_id_apply ((Stacks.SheafOfModules.extensionByZero.{m, w, v, u}
+        ((Stacks.SheafOfModules.Tensor.ringSheaf (J := J)) O) U).obj P).val _)
         x).symm y z).trans
-      (t.congr₂ V _ (F.val.restrictₛₗ_id_apply _ y).symm z)
+      (t.congr₂ V _ ((Stacks.PresheafOfModules.restrictₛₗ_id_apply F.val _ y)).symm z)
   exact heq_of_eq ((key b).trans ((congrArg
-    (fun s => homSheafEval.{m, w, v, u} O G H V s z) hc).trans (key c).symm))
+    (fun s => Stacks.SheafOfModules.homSheafEval.{m, w, v, u} O G H V s z) hc).trans (key c).symm))
 
 end Adjunction
 

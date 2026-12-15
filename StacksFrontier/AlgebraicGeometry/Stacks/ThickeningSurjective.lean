@@ -54,16 +54,18 @@ exactly what `StacksFrontier.AlgebraicGeometry.Stacks.MonomorphismFullyFaithful`
 * [Stacks Project, Tag 0CJ9](https://stacks.math.columbia.edu/tag/0CJ9)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 open Stacks.Thickenings
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 universe u w
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-- **A thickening of algebraic stacks is injective on points.** A thickening is a closed
 immersion, and a closed immersion of algebraic stacks is injective on points. -/
@@ -119,3 +121,4 @@ theorem isSurjective_inner_iff_outer {𝒳 𝒳' 𝒴 𝒴' : AlgebraicStacks.{u
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

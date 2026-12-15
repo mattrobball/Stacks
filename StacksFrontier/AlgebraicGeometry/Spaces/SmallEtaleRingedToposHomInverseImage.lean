@@ -88,9 +88,10 @@ transport by substituting the equation.
 * [Stacks Project, Tag 00YV](https://stacks.math.columbia.edu/tag/00YV)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 open Stacks.Sheaves.ToposPullback Stacks.Sheaves.ToposPushforward
 
 namespace CategoryTheory
@@ -105,6 +106,7 @@ private lemma natIso_comp_inv_app_eq {C : Type u₁} [Category.{v₁} C] {D : Ty
   rw [← h, Category.assoc, Iso.hom_inv_id_app, Category.comp_id]
 
 namespace Adjunction
+open scoped _root_.CategoryTheory.Adjunction
 
 /-- The canonical isomorphism of two left adjoints of one functor carries the adjunct of a
 morphism for the second adjunction to its adjunct for the first.
@@ -130,17 +132,18 @@ lemma leftAdjointUniq_ofNatIsoRight_hom_app_comp_homEquiv_symm {C : Type u₁} [
     ((adj1.ofNatIsoRight nu).leftAdjointUniq adj2).hom.app X ≫ (adj2.homEquiv X Y).symm t =
       (adj1.homEquiv X Y).symm (t ≫ nu.inv.app Y) :=
   (leftAdjointUniq_hom_app_comp_homEquiv_symm (adj1.ofNatIsoRight nu) adj2 t).trans
-    (homEquiv_ofNatIsoRight_symm_apply adj1 nu t)
+    (Adjunction.homEquiv_ofNatIsoRight_symm_apply adj1 nu t)
 
 end Adjunction
 
 end CategoryTheory
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
   {U V X Y : AlgebraicSpaces B S hS}
 
 /-- The inverse image of sheaves of commutative rings along the morphism of small étale ringed
@@ -190,12 +193,12 @@ theorem smallEtaleRingedToposHom_compInverseImageIso_fSharpInverseImageForget
     (smallEtaleRingedToposHom_comp_fSharp B S hS p f)
   rw [CategoryTheory.Functor.map_comp, hring] at hcomp
   refine Eq.trans
-    (Adjunction.leftAdjointUniq_ofNatIsoRight_hom_app_comp_homEquiv_symm
+    (CategoryTheory.Adjunction.leftAdjointUniq_ofNatIsoRight_hom_app_comp_homEquiv_symm
       ((smallEtaleRingedToposHom B S hS f).toToposHom.comp
         (smallEtaleRingedToposHom B S hS p).toToposHom).adj
       (smallEtaleRingedToposHom B S hS (p ≫ f)).toToposHom.adj
       (smallToposMorphismTypeU_comp B S hS p f) _) (congrArg _ ?_)
-  exact natIso_comp_inv_app_eq (smallToposMorphismTypeU_comp B S hS p f) hcomp
+  exact CategoryTheory.natIso_comp_inv_app_eq (smallToposMorphismTypeU_comp B S hS p f) hcomp
 
 /-- **Stacks 03G8, the composition law for inverse images of sheaves of commutative rings.**
 Taking the inverse image along `p` of the inverse image along `f` is taking the inverse image
@@ -316,3 +319,4 @@ theorem smallEtaleRingedToposHom_squareInverseImageRingIso_fSharpInverseImage {p
 end AlgebraicGeometry.Space
 
 end
+end Stacks

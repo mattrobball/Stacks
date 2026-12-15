@@ -51,13 +51,15 @@ of an affine morphism to the preimage of an open is affine, being a base change 
 * [Stacks Project, Tag 057T](https://stacks.math.columbia.edu/tag/057T)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory Limits TopologicalSpace
+open _root_.CategoryTheory Limits _root_.TopologicalSpace
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-! ### Direct image along a finite morphism, over an open -/
 
@@ -65,21 +67,21 @@ namespace AlgebraicGeometry
 morphism.** The restriction of the direct image to an open of the target is the direct image of
 the restriction, so this is [Stacks, Tag 01XZ] for the restricted morphism, which is of finite
 presentation by hypothesis. -/
-theorem isFinitePresentation_pullback_iff_finitePushforward {X Y : Scheme.{u}} (f : X ⟶ Y)
-    [IsFinite f] (V : Y.Opens) (hfV : FinitePresentation (f ∣_ V)) (F : X.Modules)
+theorem isFinitePresentation_pullback_iff_finitePushforward {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y)
+    [AlgebraicGeometry.IsFinite f] (V : Y.Opens) (hfV : FinitePresentation (f ∣_ V)) (F : X.Modules)
     [F.IsQuasicoherent] :
-    ((Scheme.Modules.pullback (f ⁻¹ᵁ V).ι).obj F).IsFinitePresentation ↔
-      ((Scheme.Modules.pullback V.ι).obj
-        ((Scheme.Modules.pushforward f).obj F)).IsFinitePresentation := by
+    ((AlgebraicGeometry.Scheme.Modules.pullback (f ⁻¹ᵁ V).ι).obj F).IsFinitePresentation ↔
+      ((AlgebraicGeometry.Scheme.Modules.pullback V.ι).obj
+        ((AlgebraicGeometry.Scheme.Modules.pushforward f).obj F)).IsFinitePresentation := by
   have : (F.restrict (f ⁻¹ᵁ V).ι).IsQuasicoherent :=
-    Scheme.Modules.isQuasicoherent_restrictFunctor (f ⁻¹ᵁ V).ι F
-  have eF : F.restrict (f ⁻¹ᵁ V).ι ≅ (Scheme.Modules.pullback (f ⁻¹ᵁ V).ι).obj F :=
-    (Scheme.Modules.restrictFunctorIsoPullback (f ⁻¹ᵁ V).ι).app F
-  have eG : (Scheme.Modules.pushforward (f ∣_ V)).obj (F.restrict (f ⁻¹ᵁ V).ι) ≅
-      (Scheme.Modules.pullback V.ι).obj ((Scheme.Modules.pushforward f).obj F) :=
+    AlgebraicGeometry.Scheme.Modules.isQuasicoherent_restrictFunctor (f ⁻¹ᵁ V).ι F
+  have eF : F.restrict (f ⁻¹ᵁ V).ι ≅ (AlgebraicGeometry.Scheme.Modules.pullback (f ⁻¹ᵁ V).ι).obj F :=
+    (AlgebraicGeometry.Scheme.Modules.restrictFunctorIsoPullback (f ⁻¹ᵁ V).ι).app F
+  have eG : (AlgebraicGeometry.Scheme.Modules.pushforward (f ∣_ V)).obj (F.restrict (f ⁻¹ᵁ V).ι) ≅
+      (AlgebraicGeometry.Scheme.Modules.pullback V.ι).obj ((AlgebraicGeometry.Scheme.Modules.pushforward f).obj F) :=
     (Stacks.LocalCohomology.schemePushforwardRestrictIso f V).app F ≪≫
-      (Scheme.Modules.restrictFunctorIsoPullback V.ι).app
-        ((Scheme.Modules.pushforward f).obj F)
+      (AlgebraicGeometry.Scheme.Modules.restrictFunctorIsoPullback V.ι).app
+        ((AlgebraicGeometry.Scheme.Modules.pushforward f).obj F)
   have hfin := isFinitePresentation_iff_pushforward_isFinitePresentation (f ∣_ V) hfV
     (F.restrict (f ⁻¹ᵁ V).ι)
   exact ((SheafOfModules.isFinitePresentation
@@ -92,33 +94,33 @@ theorem isFinitePresentation_pullback_iff_finitePushforward {X Y : Scheme.{u}} (
 /-- **Flatness over the base, on the preimage of an open, passes to and from the direct image
 along an affine morphism.** This is [Stacks, Tag 0FLM] applied to the restricted morphisms,
 whose composite is the restriction of the composite. -/
-theorem isFlatOver_restrict_iff_affinePushforward {X Y S : Scheme.{u}} (g : X ⟶ Y) (f : Y ⟶ S)
-    [IsAffineHom g] (F : X.Modules) [F.IsQuasicoherent] (U : S.Opens) :
+theorem isFlatOver_restrict_iff_affinePushforward {X Y S : AlgebraicGeometry.Scheme.{u}} (g : X ⟶ Y) (f : Y ⟶ S)
+    [AlgebraicGeometry.IsAffineHom g] (F : X.Modules) [F.IsQuasicoherent] (U : S.Opens) :
     IsFlatOver ((g ≫ f) ∣_ U).toLRSHom.toShHom
-        ((Scheme.Modules.pullback ((g ≫ f) ⁻¹ᵁ U).ι).obj F) ↔
+        ((AlgebraicGeometry.Scheme.Modules.pullback ((g ≫ f) ⁻¹ᵁ U).ι).obj F) ↔
       IsFlatOver (f ∣_ U).toLRSHom.toShHom
-        ((Scheme.Modules.pullback (f ⁻¹ᵁ U).ι).obj
-          ((Scheme.Modules.pushforward g).obj F)) := by
-  have : IsAffineHom (g ∣_ (f ⁻¹ᵁ U)) :=
-    isAffineHom_isStableUnderBaseChange.of_isPullback
-      (isPullback_morphismRestrict g (f ⁻¹ᵁ U)).flip inferInstance
+        ((AlgebraicGeometry.Scheme.Modules.pullback (f ⁻¹ᵁ U).ι).obj
+          ((AlgebraicGeometry.Scheme.Modules.pushforward g).obj F)) := by
+  have : AlgebraicGeometry.IsAffineHom (g ∣_ (f ⁻¹ᵁ U)) :=
+    AlgebraicGeometry.isAffineHom_isStableUnderBaseChange.of_isPullback
+      (AlgebraicGeometry.isPullback_morphismRestrict g (f ⁻¹ᵁ U)).flip inferInstance
   let : SheafOfModules.IsQuasicoherent (R := structureSheafRing X.toRingedSpace) F :=
     inferInstanceAs (SheafOfModules.IsQuasicoherent (R := X.ringCatSheaf) F)
-  have : ((Scheme.Modules.pullback (g ⁻¹ᵁ (f ⁻¹ᵁ U)).ι).obj F).IsQuasicoherent :=
+  have : ((AlgebraicGeometry.Scheme.Modules.pullback (g ⁻¹ᵁ (f ⁻¹ᵁ U)).ι).obj F).IsQuasicoherent :=
     @AlgebraicGeometry.SheafOfModules.modulePullback_isQuasicoherent _ _
       (g ⁻¹ᵁ (f ⁻¹ᵁ U)).ι.toLRSHom.toShHom F inferInstance
-  have e : (Scheme.Modules.pushforward (g ∣_ (f ⁻¹ᵁ U))).obj
-        ((Scheme.Modules.pullback (g ⁻¹ᵁ (f ⁻¹ᵁ U)).ι).obj F) ≅
-      (Scheme.Modules.pullback (f ⁻¹ᵁ U).ι).obj
-        ((Scheme.Modules.pushforward g).obj F) :=
-    (Scheme.Modules.pushforward (g ∣_ (f ⁻¹ᵁ U))).mapIso
-        ((Scheme.Modules.restrictFunctorIsoPullback (g ⁻¹ᵁ (f ⁻¹ᵁ U)).ι).app F).symm ≪≫
+  have e : (AlgebraicGeometry.Scheme.Modules.pushforward (g ∣_ (f ⁻¹ᵁ U))).obj
+        ((AlgebraicGeometry.Scheme.Modules.pullback (g ⁻¹ᵁ (f ⁻¹ᵁ U)).ι).obj F) ≅
+      (AlgebraicGeometry.Scheme.Modules.pullback (f ⁻¹ᵁ U).ι).obj
+        ((AlgebraicGeometry.Scheme.Modules.pushforward g).obj F) :=
+    (AlgebraicGeometry.Scheme.Modules.pushforward (g ∣_ (f ⁻¹ᵁ U))).mapIso
+        ((AlgebraicGeometry.Scheme.Modules.restrictFunctorIsoPullback (g ⁻¹ᵁ (f ⁻¹ᵁ U)).ι).app F).symm ≪≫
       (Stacks.LocalCohomology.schemePushforwardRestrictIso g (f ⁻¹ᵁ U)).app F ≪≫
-      (Scheme.Modules.restrictFunctorIsoPullback (f ⁻¹ᵁ U).ι).app
-        ((Scheme.Modules.pushforward g).obj F)
+      (AlgebraicGeometry.Scheme.Modules.restrictFunctorIsoPullback (f ⁻¹ᵁ U).ι).app
+        ((AlgebraicGeometry.Scheme.Modules.pushforward g).obj F)
   have h := isFlatOver_pushforward_iff (g ∣_ (f ⁻¹ᵁ U)) (f ∣_ U)
-    ((Scheme.Modules.pullback (g ⁻¹ᵁ (f ⁻¹ᵁ U)).ι).obj F)
-  have hcomp : (g ∣_ (f ⁻¹ᵁ U)) ≫ (f ∣_ U) = (g ≫ f) ∣_ U := (morphismRestrict_comp g f U).symm
+    ((AlgebraicGeometry.Scheme.Modules.pullback (g ⁻¹ᵁ (f ⁻¹ᵁ U)).ι).obj F)
+  have hcomp : (g ∣_ (f ⁻¹ᵁ U)) ≫ (f ∣_ U) = (g ≫ f) ∣_ U := (AlgebraicGeometry.morphismRestrict_comp g f U).symm
   rw [hcomp] at h
   exact h.trans (forall_congr' fun x ↦ isFlatOverAt_iff_of_moduleIso (f ∣_ U).toLRSHom.toShHom e x)
 
@@ -126,40 +128,40 @@ theorem isFlatOver_restrict_iff_affinePushforward {X Y S : Scheme.{u}} (g : X �
 
 namespace ElementaryDevissage
 
-variable {X S : Scheme.{u}} (f : X ⟶ S) (F : X.Modules) (x : X)
+variable {X S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S) (F : X.Modules) (x : X)
   (hx : f.asFiber x ∈
-    SheafOfModules.supp ((Scheme.Modules.pullback (f.fiberι (f x))).obj F))
+    SheafOfModules.supp ((AlgebraicGeometry.Scheme.Modules.pullback (f.fiberι (f x))).obj F))
 
 /-- **Finite presentation over the open survives the dévissage.** If the pullback of `F` to the
 source neighbourhood is of finite presentation over the preimage of an open `W` of the base
 neighbourhood, then so is the direct image `π_* G` over the preimage of `W` in the smooth
 scheme. -/
-theorem pushforward_isFinitePresentation_onOpen [LocallyOfFinitePresentation f]
+theorem pushforward_isFinitePresentation_onOpen [AlgebraicGeometry.LocallyOfFinitePresentation f]
     (D : ElementaryDevissage f F x hx) (W : D.V.scheme.Opens)
-    (hfp : ((Scheme.Modules.pullback (D.toBase ⁻¹ᵁ W).ι).obj
-      ((Scheme.Modules.pullback D.U.toBase).obj F)).IsFinitePresentation) :
-    ((Scheme.Modules.pullback (D.h ⁻¹ᵁ W).ι).obj
-      ((Scheme.Modules.pushforward D.π).obj D.G)).IsFinitePresentation := by
+    (hfp : ((AlgebraicGeometry.Scheme.Modules.pullback (D.toBase ⁻¹ᵁ W).ι).obj
+      ((AlgebraicGeometry.Scheme.Modules.pullback D.U.toBase).obj F)).IsFinitePresentation) :
+    ((AlgebraicGeometry.Scheme.Modules.pullback (D.h ⁻¹ᵁ W).ι).obj
+      ((AlgebraicGeometry.Scheme.Modules.pushforward D.π).obj D.G)).IsFinitePresentation := by
   have : D.G.IsQuasicoherent := D.quasicoherent_G
-  have : IsClosedImmersion D.i := D.closedImmersion
-  have : IsFinite D.i := inferInstance
-  have : IsFinite D.π := D.finite_π
-  have hfp_restrict : ∀ {A B : Scheme.{u}} (g : A ⟶ B) [LocallyOfFinitePresentation g]
-      [IsFinite g] (V : B.Opens), FinitePresentation (g ∣_ V) :=
+  have : AlgebraicGeometry.IsClosedImmersion D.i := D.closedImmersion
+  have : AlgebraicGeometry.IsFinite D.i := inferInstance
+  have : AlgebraicGeometry.IsFinite D.π := D.finite_π
+  have hfp_restrict : ∀ {A B : AlgebraicGeometry.Scheme.{u}} (g : A ⟶ B) [AlgebraicGeometry.LocallyOfFinitePresentation g]
+      [AlgebraicGeometry.IsFinite g] (V : B.Opens), FinitePresentation (g ∣_ V) :=
     by intros; exact ⟨inferInstance, inferInstance, inferInstance⟩
-  have : LocallyOfFinitePresentation D.i := D.finitePresentation.1
-  have : LocallyOfFinitePresentation D.π := D.finitePresentation_π.1
-  have hpushI : ((Scheme.Modules.pullback (D.toBase ⁻¹ᵁ W).ι).obj
-      ((Scheme.Modules.pushforward D.i).obj D.G)).IsFinitePresentation :=
+  have : AlgebraicGeometry.LocallyOfFinitePresentation D.i := D.finitePresentation.1
+  have : AlgebraicGeometry.LocallyOfFinitePresentation D.π := D.finitePresentation_π.1
+  have hpushI : ((AlgebraicGeometry.Scheme.Modules.pullback (D.toBase ⁻¹ᵁ W).ι).obj
+      ((AlgebraicGeometry.Scheme.Modules.pushforward D.i).obj D.G)).IsFinitePresentation :=
     (SheafOfModules.isFinitePresentation
       (D.toBase ⁻¹ᵁ W).toScheme.ringCatSheaf).prop_of_iso
-      ((Scheme.Modules.pullback (D.toBase ⁻¹ᵁ W).ι).mapIso D.sheafIso).symm hfp
-  have hG : ((Scheme.Modules.pullback (D.i ⁻¹ᵁ (D.toBase ⁻¹ᵁ W)).ι).obj
+      ((AlgebraicGeometry.Scheme.Modules.pullback (D.toBase ⁻¹ᵁ W).ι).mapIso D.sheafIso).symm hfp
+  have hG : ((AlgebraicGeometry.Scheme.Modules.pullback (D.i ⁻¹ᵁ (D.toBase ⁻¹ᵁ W)).ι).obj
       D.G).IsFinitePresentation :=
     (isFinitePresentation_pullback_iff_finitePushforward D.i (D.toBase ⁻¹ᵁ W) (hfp_restrict _ _)
       D.G).mpr hpushI
   have heq : D.i ⁻¹ᵁ (D.toBase ⁻¹ᵁ W) = D.π ⁻¹ᵁ (D.h ⁻¹ᵁ W) := by
-    rw [← Scheme.Hom.comp_preimage, ← Scheme.Hom.comp_preimage, D.commutes_closed]
+    rw [← AlgebraicGeometry.Scheme.Hom.comp_preimage, ← AlgebraicGeometry.Scheme.Hom.comp_preimage, D.commutes_closed]
   rw [heq] at hG
   exact (isFinitePresentation_pullback_iff_finitePushforward D.π (D.h ⁻¹ᵁ W)
     (hfp_restrict _ _) D.G).mp hG
@@ -170,21 +172,21 @@ neighbourhood is flat over an open `W` of the base neighbourhood, then so is the
 theorem pushforward_isFlatOver_onOpen (D : ElementaryDevissage f F x hx)
     (W : D.V.scheme.Opens)
     (hflat : IsFlatOver (D.toBase ∣_ W).toLRSHom.toShHom
-      ((Scheme.Modules.pullback (D.toBase ⁻¹ᵁ W).ι).obj
-        ((Scheme.Modules.pullback D.U.toBase).obj F))) :
+      ((AlgebraicGeometry.Scheme.Modules.pullback (D.toBase ⁻¹ᵁ W).ι).obj
+        ((AlgebraicGeometry.Scheme.Modules.pullback D.U.toBase).obj F))) :
     IsFlatOver (D.h ∣_ W).toLRSHom.toShHom
-      ((Scheme.Modules.pullback (D.h ⁻¹ᵁ W).ι).obj
-        ((Scheme.Modules.pushforward D.π).obj D.G)) := by
-  have : IsClosedImmersion D.i := D.closedImmersion
-  have : IsFinite D.π := D.finite_π
+      ((AlgebraicGeometry.Scheme.Modules.pullback (D.h ⁻¹ᵁ W).ι).obj
+        ((AlgebraicGeometry.Scheme.Modules.pushforward D.π).obj D.G)) := by
+  have : AlgebraicGeometry.IsClosedImmersion D.i := D.closedImmersion
+  have : AlgebraicGeometry.IsFinite D.π := D.finite_π
   have : D.G.IsQuasicoherent := D.quasicoherent_G
   have hpush : IsFlatOver (D.toBase ∣_ W).toLRSHom.toShHom
-      ((Scheme.Modules.pullback (D.toBase ⁻¹ᵁ W).ι).obj
-        ((Scheme.Modules.pushforward D.i).obj D.G)) := fun y ↦
+      ((AlgebraicGeometry.Scheme.Modules.pullback (D.toBase ⁻¹ᵁ W).ι).obj
+        ((AlgebraicGeometry.Scheme.Modules.pushforward D.i).obj D.G)) := fun y ↦
     isFlatOverAt_of_moduleIso (D.toBase ∣_ W).toLRSHom.toShHom
-      ((Scheme.Modules.pullback (D.toBase ⁻¹ᵁ W).ι).mapIso D.sheafIso).symm y (hflat y)
+      ((AlgebraicGeometry.Scheme.Modules.pullback (D.toBase ⁻¹ᵁ W).ι).mapIso D.sheafIso).symm y (hflat y)
   have hG : IsFlatOver ((D.i ≫ D.toBase) ∣_ W).toLRSHom.toShHom
-      ((Scheme.Modules.pullback ((D.i ≫ D.toBase) ⁻¹ᵁ W).ι).obj D.G) :=
+      ((AlgebraicGeometry.Scheme.Modules.pullback ((D.i ≫ D.toBase) ⁻¹ᵁ W).ι).obj D.G) :=
     (isFlatOver_restrict_iff_affinePushforward D.i D.toBase D.G W).mpr hpush
   rw [D.commutes_closed] at hG
   exact (isFlatOver_restrict_iff_affinePushforward D.π D.h D.G W).mp hG
@@ -194,3 +196,4 @@ end ElementaryDevissage
 end AlgebraicGeometry
 
 end
+end Stacks

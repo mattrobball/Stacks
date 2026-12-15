@@ -36,9 +36,10 @@ locally quasi-coherent, then so is `F`.
 * [Stacks Project, Tag 075Y](https://stacks.math.columbia.edu/tag/075Y)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open AlgebraicGeometry CategoryTheory
+open _root_.AlgebraicGeometry _root_.CategoryTheory
 
 universe u v w v' w' m
 
@@ -51,17 +52,17 @@ variable (B : BigFppfSite.{u}) (E : BigEtaleSite.{u}) (h : E.cutoff = B.cutoff)
 written as the morphism's functor followed by the structure functor of the target, is again
 fibred in groupoids. -/
 theorem isFiberedInGroupoids_homFunctor_comp
-    {𝒵 𝒳 : CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS)} (G : 𝒵 ⟶ 𝒳) :
-    (CatFiberedInGroupoids.homFunctor G ⋙ 𝒳.val.p).IsFiberedInGroupoids := by
-  rw [CatFiberedInGroupoids.homFunctor_comp_p]
+    {𝒵 𝒳 : CategoryTheory.CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS)} (G : 𝒵 ⟶ 𝒳) :
+    (CategoryTheory.Functor.IsFiberedInGroupoids (CategoryTheory.CatFiberedInGroupoids.homFunctor G ⋙ 𝒳.val.p)) := by
+  rw [CategoryTheory.CatFiberedInGroupoids.homFunctor_comp_p]
   exact 𝒵.isFiberedInGroupoids
 
 /-- The functor of a 1-morphism of categories fibred in groupoids is a fibred 1-morphism from
 that presentation of the source's structure functor to the target's. -/
 theorem isFibredOneMorphism_homFunctor_comp
-    {𝒵 𝒳 : CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS)} (G : 𝒵 ⟶ 𝒳) :
-    (CatFiberedInGroupoids.homFunctor G ⋙ 𝒳.val.p).IsFibredOneMorphism 𝒳.val.p
-      (CatFiberedInGroupoids.homFunctor G) :=
+    {𝒵 𝒳 : CategoryTheory.CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS)} (G : 𝒵 ⟶ 𝒳) :
+    (CategoryTheory.Functor.IsFibredOneMorphism (CategoryTheory.CatFiberedInGroupoids.homFunctor G ⋙ 𝒳.val.p) 𝒳.val.p
+      (CategoryTheory.CatFiberedInGroupoids.homFunctor G)) :=
   𝒳.isFiberedInGroupoids.isFibredOneMorphism rfl
 
 /-- The inverse image of a presheaf of modules on the étale site of an algebraic stack along a
@@ -72,11 +73,11 @@ noncomputable abbrev stackModulePresheafPullback
     PresheafOfModules.{m} (ringStructureSheafCore B S hS 𝒳.val.val.p
         𝒳.val.isFiberedInGroupoids (etaleTopology B) (etaleTopology_le_topology B)).obj ⥤
       PresheafOfModules.{m} (ringStructureSheafCore B S hS
-        (CatFiberedInGroupoids.homFunctor g.hom ⋙ 𝒳.val.val.p)
+        (CategoryTheory.CatFiberedInGroupoids.homFunctor g.hom ⋙ 𝒳.val.val.p)
         (isFiberedInGroupoids_homFunctor_comp B S hS g.hom)
         (etaleTopology B) (etaleTopology_le_topology B)).obj :=
   modulePresheafPullback.{u, u + 1, u, u + 1, u, m} B S hS 𝒳.val.val.p
-    𝒳.val.isFiberedInGroupoids (CatFiberedInGroupoids.homFunctor g.hom)
+    𝒳.val.isFiberedInGroupoids (CategoryTheory.CatFiberedInGroupoids.homFunctor g.hom)
     (isFiberedInGroupoids_homFunctor_comp B S hS g.hom)
 
 /-- The underlying scheme morphism of an `eqToHom` in the site is an isomorphism. -/
@@ -124,19 +125,19 @@ quasi-coherent, then the small étale restriction of `F` at the image of any obj
 is quasi-coherent. -/
 theorem isQuasicoherentOnSite_restrictModuleToSmallEtale_image
     {𝒳 : Type v} [Category.{w} 𝒳] {𝒴 : Type v'} [Category.{w'} 𝒴]
-    (q : 𝒴 ⥤ BigFppfOver B S hS) (hq : q.IsFiberedInGroupoids) (g : 𝒳 ⥤ 𝒴)
-    (hp : (g ⋙ q).IsFiberedInGroupoids) (hg : (g ⋙ q).IsFibredOneMorphism q g)
+    (q : 𝒴 ⥤ BigFppfOver B S hS) (hq : (CategoryTheory.Functor.IsFiberedInGroupoids q)) (g : 𝒳 ⥤ 𝒴)
+    (hp : (CategoryTheory.Functor.IsFiberedInGroupoids (g ⋙ q))) (hg : (CategoryTheory.Functor.IsFibredOneMorphism (g ⋙ q) q g))
     (F : PresheafOfModules.{m} (ringStructureSheafCore B S hS q hq (etaleTopology B)
       (etaleTopology_le_topology B)).obj)
     (hF : Presheaf.IsSheaf (associatedTopology B S hS q (etaleTopology B)) F.presheaf)
     (hlqc : IsLocallyQuasicoherent B E h S hS (g ⋙ q) hp
       ((modulePresheafPullback.{u, v, w, v', w', m} B S hS q hq g hp).obj F))
     (z : 𝒳) :
-    (⟨restrictModuleToSmallEtale B E h S hS q hq (g.obj z) (etaleTopology B)
+    (SheafOfModules.IsQuasicoherentOnSite (⟨restrictModuleToSmallEtale B E h S hS q hq (g.obj z) (etaleTopology B)
         (etaleTopology_le_topology B) F,
       restrictModuleToSmallEtale_isSheaf B E h S hS q hq (g.obj z) F hF⟩ :
       SheafOfModules (SmallEtale.structureSheaf E (q.obj (g.obj z)).left.obj
-        (contains_base B E h S hS q (g.obj z)))).IsQuasicoherentOnSite := by
+        (contains_base B E h S hS q (g.obj z))))) := by
   let Rsmall := SmallEtale.structureSheaf E (q.obj (g.obj z)).left.obj
     (contains_base B E h S hS q (g.obj z))
   let eModule := restrictModuleToSmallEtaleInverseImageIso.{u, v, w, v', w', m}
@@ -161,7 +162,7 @@ theorem isLocallyQuasicoherent_of_isSmooth_jointlySurjective
       𝒳.val.isFiberedInGroupoids (etaleTopology B) (etaleTopology_le_topology B)).obj)
     (hF : Presheaf.IsSheaf (associatedTopology B S hS 𝒳.val.val.p (etaleTopology B)) F.presheaf)
     (hlqc : ∀ j, IsLocallyQuasicoherent B E h S hS
-      (CatFiberedInGroupoids.homFunctor (f j).hom ⋙ 𝒳.val.val.p)
+      (CategoryTheory.CatFiberedInGroupoids.homFunctor (f j).hom ⋙ 𝒳.val.val.p)
       (isFiberedInGroupoids_homFunctor_comp B S hS (f j).hom)
       ((stackModulePresheafPullback.{u, w, u} B S hS (f j)).obj F)) :
     IsLocallyQuasicoherent B E h S hS 𝒳.val.val.p 𝒳.val.isFiberedInGroupoids F := by
@@ -173,16 +174,17 @@ theorem isLocallyQuasicoherent_of_isSmooth_jointlySurjective
   choose zz αα hαα using hlift
   exact isQuasicoherentOnSite_restrictModuleToSmallEtale_of_etaleCover
     B E h S hS 𝒳.val.val.p 𝒳.val.isFiberedInGroupoids x F hF
-    (fun i => (CatFiberedInGroupoids.homFunctor (f (a i)).hom).obj (zz i)) αα
+    (fun i => (CategoryTheory.CatFiberedInGroupoids.homFunctor (f (a i)).hom).obj (zz i)) αα
     (fun i => etale_map_left_of_isHomLift B S hS 𝒳.val.val.p _ (hetale i) (αα i) (hαα i))
     (fun t => (hcov t).imp fun i hi =>
       range_map_left_of_isHomLift B S hS 𝒳.val.val.p (αα i) (hαα i) hi)
     (fun i => isQuasicoherentOnSite_restrictModuleToSmallEtale_image.{u, u + 1, u, u + 1, u, u}
       B E h S hS 𝒳.val.val.p 𝒳.val.isFiberedInGroupoids
-      (CatFiberedInGroupoids.homFunctor (f (a i)).hom)
+      (CategoryTheory.CatFiberedInGroupoids.homFunctor (f (a i)).hom)
       (isFiberedInGroupoids_homFunctor_comp B S hS (f (a i)).hom)
       (isFibredOneMorphism_homFunctor_comp B S hS (f (a i)).hom) F hF (hlqc (a i)) (zz i))
 
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

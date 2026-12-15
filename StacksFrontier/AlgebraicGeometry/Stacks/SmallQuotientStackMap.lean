@@ -34,15 +34,17 @@ relative properties (Stacks 0457) of the 1-morphism of quotient stacks of Stacks
   models is étale in the sense of Stacks 04XB as soon as the 1-morphism of quotient stacks is.
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u w
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
-variable {C : BigFppfSite.{u}} {S : Scheme.{u}} {hS : C.Contains S} {A : AlgebraicSpaces C S hS}
+variable {C : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : C.Contains S} {A : AlgebraicSpaces C S hS}
 
 /-- **The small model of an algebraic quotient stack, as an algebraic stack.** It is equivalent
 over the site to `[U/R]` (`AlgebraicGeometry.Stack.smallQuotientStackEquivalence`), and an
@@ -104,7 +106,7 @@ noncomputable def smallQuotientStackMapSquare :
 
 /-- The 1-morphism between small models is faithful when the 1-morphism of quotient stacks is. -/
 theorem faithful_smallQuotientStackMap (hfaith : (quotientStackMap φ).toFunctor.Faithful) :
-    (CatFiberedInGroupoids.homFunctor (smallQuotientStackMap.{u, w} φ hG hH).hom).Faithful := by
+    (CategoryTheory.CatFiberedInGroupoids.homFunctor (smallQuotientStackMap.{u, w} φ hG hH).hom).Faithful := by
   change ((smallQuotientStackEquivalence G).functor.toFunctor ⋙
     (quotientStackMap φ).toFunctor ⋙ (smallQuotientStackEquivalence H).inverse.toFunctor).Faithful
   infer_instance
@@ -161,7 +163,7 @@ noncomputable def smallQuotientStackPoint (G : GroupoidInAlgebraicSpaces C S hS 
 /-- On points, the projection to the small model and the projection to the quotient stack agree,
 inside any further 1-morphism out of the quotient stack. -/
 theorem pointsMap_smallQuotientStackProjection_comp (G : GroupoidInAlgebraicSpaces C S hS A)
-    (𝒵 : BasedCategory.{u, u + 1} (BigFppfOver C S hS)) (h𝒵 : 𝒵.p.IsFiberedInGroupoids)
+    (𝒵 : BasedCategory.{u, u + 1} (BigFppfOver C S hS)) (h𝒵 : (CategoryTheory.Functor.IsFiberedInGroupoids 𝒵.p))
     (X : quotientStack G ⥤ᵇ 𝒵) :
     pointsMap C S hS (fibredCategory C S hS G.objects.obj).val
         (fibredCategory C S hS G.objects.obj).property h𝒵
@@ -215,14 +217,14 @@ given functor. -/
 theorem homFunctor_smallQuotientStackLift (G : GroupoidInAlgebraicSpaces C S hS A)
     (hG : IsAlgebraicStack.{u, w} C S hS (quotientStack G)) {𝒳 : AlgebraicStacks.{u, w} C S hS}
     (X : quotientStack G ⥤ᵇ 𝒳.val.val) :
-    CatFiberedInGroupoids.homFunctor (smallQuotientStackLift.{u, w} G hG X).hom =
+    CategoryTheory.CatFiberedInGroupoids.homFunctor (smallQuotientStackLift.{u, w} G hG X).hom =
       (smallQuotientStackEquivalence G).functor.toFunctor ⋙ X.toFunctor := rfl
 
 /-- The lift of an equivalence is an equivalence. -/
 theorem isEquivalence_smallQuotientStackLift (G : GroupoidInAlgebraicSpaces C S hS A)
     (hG : IsAlgebraicStack.{u, w} C S hS (quotientStack G)) {𝒳 : AlgebraicStacks.{u, w} C S hS}
     (X : quotientStack G ⥤ᵇ 𝒳.val.val) [X.toFunctor.IsEquivalence] :
-    (CatFiberedInGroupoids.homFunctor
+    (CategoryTheory.CatFiberedInGroupoids.homFunctor
       (smallQuotientStackLift.{u, w} G hG X).hom).IsEquivalence := by
   rw [homFunctor_smallQuotientStackLift]
   infer_instance
@@ -246,7 +248,7 @@ theorem pointsMap_smallQuotientStackLift_point (G : GroupoidInAlgebraicSpaces C 
 
 /-- The underlying functor of the 1-morphism between small models. -/
 theorem homFunctor_smallQuotientStackMap :
-    CatFiberedInGroupoids.homFunctor (smallQuotientStackMap.{u, w} φ hG hH).hom =
+    CategoryTheory.CatFiberedInGroupoids.homFunctor (smallQuotientStackMap.{u, w} φ hG hH).hom =
       (smallQuotientStackEquivalence G).functor.toFunctor ⋙ (quotientStackMap φ).toFunctor ⋙
         (smallQuotientStackEquivalence H).inverse.toFunctor := rfl
 
@@ -254,7 +256,7 @@ theorem homFunctor_smallQuotientStackMap :
 is. -/
 theorem nonempty_fullyFaithful_smallQuotientStackMap
     (hφ : Nonempty (quotientStackMap φ).toFunctor.FullyFaithful) :
-    Nonempty (CatFiberedInGroupoids.homFunctor
+    Nonempty (CategoryTheory.CatFiberedInGroupoids.homFunctor
       (smallQuotientStackMap.{u, w} φ hG hH).hom).FullyFaithful := by
   obtain ⟨hφ⟩ := hφ
   rw [homFunctor_smallQuotientStackMap]
@@ -265,3 +267,4 @@ theorem nonempty_fullyFaithful_smallQuotientStackMap
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

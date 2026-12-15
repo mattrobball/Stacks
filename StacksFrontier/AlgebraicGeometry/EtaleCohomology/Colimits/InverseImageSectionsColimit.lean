@@ -244,7 +244,7 @@ lemma StageDescent.of_le {i : I} {A : c.pt.Etale} {V₀ W : (D.obj i).Etale}
         θ ≫ φ.left ≫ pullback.fst V.hom (D.map e) := fun φ =>
     (congrArg (θ' ≫ ·) (smallEtaleBaseChangeHomMk_left_fst _ _ (hr φ))).trans
       (pullback.lift_fst_assoc _ _ _ _)
-  have hP : IsPullback θ' A.hom Z'.hom (c.π.app j') := isPullback_lift_of_isPullback D c hθ f
+  have hP : IsPullback θ' A.hom Z'.hom (c.π.app j') := AlgebraicGeometry.isPullback_lift_of_isPullback D c hθ f
   exact ⟨Z', θ', _, _, compactSpace_smallEtaleBaseChange_obj (D.map f) Z hZc,
     quasiSeparatedSpace_smallEtaleBaseChange_obj (D.map f) Z hZs, hP,
     (hfst ψ).trans hψ, (hfst χ).trans hχ⟩
@@ -267,13 +267,13 @@ lemma exists_stageDescent (hc : IsLimit c) {i : I} (A : c.pt.Etale) [IsAffine A.
   have : CompactSpace ((𝟭 Scheme.{u}).obj V₀.left) := inferInstanceAs (CompactSpace V₀.left)
   have : QuasiSeparatedSpace ((𝟭 Scheme.{u}).obj V₀.left) :=
     inferInstanceAs (QuasiSeparatedSpace V₀.left)
-  obtain ⟨l, -, Y, p, θ, hp, hYc, hYs, hθ⟩ := exists_isPullback_etale_of_isLimit_of_hom D c hc
+  obtain ⟨l, -, Y, p, θ, hp, hYc, hYs, hθ⟩ := AlgebraicGeometry.exists_isPullback_etale_of_isLimit_of_hom D c hc
     V₀.hom A.hom (gV.left ≫ pullback.fst V₀.hom (c.π.app i))
     (smallEtaleBaseChange_left_fst_hom _ gV)
   let l₁ := IsCofiltered.min l i
   let a : l₁ ⟶ l := IsCofiltered.minToLeft l i
   let b : l₁ ⟶ i := IsCofiltered.minToRight l i
-  have hθ₁ := isPullback_lift_of_isPullback D c hθ a
+  have hθ₁ := AlgebraicGeometry.isPullback_lift_of_isPullback D c hθ a
   have hP₁ : CompactSpace ↥(pullback p (D.map a)) :=
     compactSpace_smallEtaleBaseChange_obj (D.map a) (Scheme.Etale.mk p) hYc
   have hP₂ : QuasiSeparatedSpace ↥(pullback p (D.map a)) :=
@@ -282,7 +282,7 @@ lemma exists_stageDescent (hc : IsLimit c) {i : I} (A : c.pt.Etale) [IsAffine A.
     have : Etale V₀.hom := V₀.prop
     have : Etale W.hom := W.prop
     infer_instance
-  obtain ⟨l₂, b₂, g, hg₁, hg₂⟩ := exists_hom_of_isPullback_of_isLimit' D c hc b hθ₁
+  obtain ⟨l₂, b₂, g, hg₁, hg₂⟩ := AlgebraicGeometry.exists_hom_of_isPullback_of_isLimit' D c hc b hθ₁
     (pullback.fst V₀.hom W.hom ≫ V₀.hom)
     (pullback.lift (gV.left ≫ pullback.fst V₀.hom (c.π.app i))
       (gW.left ≫ pullback.fst W.hom (c.π.app i))
@@ -306,7 +306,7 @@ lemma exists_stageDescent (hc : IsLimit c) {i : I} (A : c.pt.Etale) [IsAffine A.
       hP₁,
     quasiSeparatedSpace_smallEtaleBaseChange_obj (D.map b₂)
       (Scheme.Etale.mk (pullback.snd p (D.map a))) hP₂,
-    isPullback_lift_of_isPullback D c hθ₁ b₂, ?_, ?_⟩
+    AlgebraicGeometry.isPullback_lift_of_isPullback D c hθ₁ b₂, ?_, ?_⟩
   · rw [smallEtaleBaseChangeHomMk_left_fst]
     exact ((reassoc_of% hg₁) _).trans (pullback.lift_fst _ _ _)
   · rw [smallEtaleBaseChangeHomMk_left_fst]
@@ -620,7 +620,7 @@ lemma iUnion_range_smallEtaleBaseChangeTransport_eq_univ {X' X Y : Scheme.{u}} (
       pullback.hom_ext (pullback.lift_fst _ _ _).symm
         ((smallEtaleBaseChange_w e (ψ x)).trans (pullback.lift_snd _ _ _).symm)
     rw [hψl]
-    exact isPullback_pullback_lift_of_comp (Z x).hom V₀.hom e φ e' he.symm _ _
+    exact AlgebraicGeometry.isPullback_pullback_lift_of_comp (Z x).hom V₀.hom e φ e' he.symm _ _
   obtain ⟨y', -, hy'⟩ := AlgebraicGeometry.IsPullback.exists_preimage_scheme hsq z y hz
   exact Set.mem_iUnion.2 ⟨x, y', hy'⟩
 
@@ -879,7 +879,7 @@ lemma StageDescent.map_pullbackSectionsMap_of_transport {i j k : I} (e : j ⟶ i
   let θk : A.left ⟶ ((smallEtaleBaseChange (D.map φ)).obj Z).left :=
     pullback.lift θ (A.hom ≫ c.π.app k) (by rw [hθ.w, Category.assoc, c.w])
   have hθk : IsPullback θk A.hom ((smallEtaleBaseChange (D.map φ)).obj Z).hom (c.π.app k) :=
-    isPullback_lift_of_isPullback D c hθ φ
+    AlgebraicGeometry.isPullback_lift_of_isPullback D c hθ φ
   have hk : ∀ {V : (D.obj i).Etale} {n : A ⟶ (smallEtaleBaseChange (c.π.app i)).obj V}
       {ξ : Z ⟶ (smallEtaleBaseChange (D.map e)).obj V},
       θ ≫ ξ.left ≫ pullback.fst V.hom (D.map e) = n.left ≫ pullback.fst V.hom (c.π.app i) →
@@ -928,7 +928,7 @@ theorem exists_pullbackSectionsMap_eq_of_isLimit {i : I}
     obtain ⟨x, hx, hy⟩ := Set.mem_iUnion₂.1 (ht (Set.mem_univ y))
     exact ⟨⟨x, hx⟩, hy⟩
   choose W' m h hm using fun x : T => hloc (g x.val) (hgS x.val)
-  obtain ⟨a₁, ha₁⟩ := common_stage_of_finite i
+  obtain ⟨a₁, ha₁⟩ := AlgebraicGeometry.common_stage_of_finite i
     (fun (a : Over i) (x : T) => StageDescent D c (A x.val) V₀ (W' x) (g x.val) (m x) a.hom)
     (fun {a b} φ x hb => hb.of_le φ.left a.hom (Over.w φ)) (fun x => by
       have := hA x.val
@@ -953,15 +953,15 @@ theorem exists_pullbackSectionsMap_eq_of_isLimit {i : I}
     | none => Set.range (pullback.snd (D.map a.hom) B.hom) ⊆ ⋃ x : T, Set.range (ψ x).left
     | some q => smallEtalePullbackAbUnitApp (D.map a.hom) FL (pullback (ψ q.1) (ψ q.2))
         (d q.1 q.2) = 0
-  obtain ⟨a₂, ha₂⟩ := common_stage_of_finite j P (by
+  obtain ⟨a₂, ha₂⟩ := AlgebraicGeometry.common_stage_of_finite j P (by
     rintro a b φ (_ | q) hb
-    · exact (range_pullback_snd_subset_of_fac (D.map b.hom) (D.map a.hom) (D.map φ.left)
+    · exact (AlgebraicGeometry.range_pullback_snd_subset_of_fac (D.map b.hom) (D.map a.hom) (D.map φ.left)
         (by rw [← D.map_comp, Over.w φ]) B.hom).trans hb
     · exact unitApp_eq_zero_of_comp (D.map b.hom) FL (D.map φ.left) (D.map a.hom)
         (by rw [← D.map_comp, Over.w φ]) _ hb) (by
     rintro (_ | q)
     · have : CompactSpace ((𝟭 Scheme.{u}).obj B.left) := hBc
-      obtain ⟨j', f, hf⟩ := exists_range_pullback_snd_subset_of_isLimit D c hc B.hom
+      obtain ⟨j', f, hf⟩ := AlgebraicGeometry.exists_range_pullback_snd_subset_of_isLimit D c hc B.hom
         ⟨⋃ x : T, Set.range (ψ x).left, isOpen_iUnion fun x => (ψ x).left.isOpenMap.isOpen_range⟩
         (range_pullback_snd_subset_iUnion_range_of_stageDescent e (fun x : T => g x.val) hT
           (fun x => (hθ x).w) ψ hψ)

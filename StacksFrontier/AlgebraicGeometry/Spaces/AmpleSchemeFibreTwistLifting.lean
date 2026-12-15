@@ -32,17 +32,19 @@ sections along `h_U ⟶ X_V` is.
   finitely many global functions on `Spec 𝒪_{Y,y}` come from one neighbourhood of `y`.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.Opposite
 open Stacks.Cohomology.SiteModules (globalSectionsFunctor)
 open Stacks.SheafOfModules.Tensor (ringSheaf)
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-- If the inverse image of global sections along `h_U ⟶ X_V` is surjective, so is the
 restriction `AlgebraicGeometry.Space.restrictSectionAlong` to the fibre. -/
@@ -81,7 +83,7 @@ def openSiteObjectHomOfLE {V W : ((BigFppfOver.toScheme B S hS).obj Y).Opens} (h
     change ((BigFppfOver.toScheme B S hS).obj Y).homOfLE h ≫ (W.ι ≫ (Over.hom Y).hom) =
       V.ι ≫ (Over.hom Y).hom
     exact (Category.assoc _ _ _).symm.trans
-      (congrArg (· ≫ (Over.hom Y).hom) (Scheme.homOfLE_ι _ h)))
+      (congrArg (· ≫ (Over.hom Y).hom) (AlgebraicGeometry.Scheme.homOfLE_ι _ h)))
 
 /-- The inclusion `V ⊆ W` followed by the inclusion of `W` is the inclusion of `V`. -/
 theorem openSiteObjectHomOfLE_comp {V W : ((BigFppfOver.toScheme B S hS).obj Y).Opens}
@@ -89,7 +91,7 @@ theorem openSiteObjectHomOfLE_comp {V W : ((BigFppfOver.toScheme B S hS).obj Y).
     openSiteObjectHomOfLE Y h ≫ openSiteObjectHom B S hS Y W = openSiteObjectHom B S hS Y V := by
   refine Over.OverMorphism.ext (ObjectProperty.hom_ext _ ?_)
   change ((BigFppfOver.toScheme B S hS).obj Y).homOfLE h ≫ W.ι = V.ι
-  exact Scheme.homOfLE_ι _ h
+  exact AlgebraicGeometry.Scheme.homOfLE_ι _ h
 
 /-- Morphisms into an open subscheme agree once composed with its inclusion. -/
 theorem openSiteObjectHom_cancel {W : ((BigFppfOver.toScheme B S hS).obj Y).Opens}
@@ -135,14 +137,14 @@ def stalkPointToOpen : stalkPointObject Y y ⟶ openSiteObject B S hS Y W :=
     refine ObjectProperty.hom_ext _ ?_
     change W.fromSpecStalkOfMem y hy ≫ (W.ι ≫ (Over.hom Y).hom) = _
     exact (Category.assoc _ _ _).symm.trans
-      (congrArg (· ≫ (Over.hom Y).hom) (Scheme.Opens.fromSpecStalkOfMem_ι W y hy)))
+      (congrArg (· ≫ (Over.hom Y).hom) (AlgebraicGeometry.Scheme.Opens.fromSpecStalkOfMem_ι W y hy)))
 
 /-- `Spec 𝒪_{Y,y} ⟶ W` followed by the inclusion of `W` is `Spec 𝒪_{Y,y} ⟶ Y`. -/
 theorem stalkPointToOpen_comp_openSiteObjectHom :
     stalkPointToOpen Y W hy ≫ openSiteObjectHom B S hS Y W = stalkPointHom Y y := by
   refine Over.OverMorphism.ext (ObjectProperty.hom_ext _ ?_)
   change W.fromSpecStalkOfMem y hy ≫ W.ι = _
-  exact Scheme.Opens.fromSpecStalkOfMem_ι W y hy
+  exact AlgebraicGeometry.Scheme.Opens.fromSpecStalkOfMem_ι W y hy
 
 /-- `Spec 𝒪_{Y,y} ⟶ V` followed by the inclusion `V ⊆ W` is `Spec 𝒪_{Y,y} ⟶ W`. -/
 theorem stalkPointToOpen_comp_openSiteObjectHomOfLE
@@ -185,7 +187,7 @@ theorem exists_le_forall_globalSectionsRingHomSite_stalkPointToOpen_eq {ι : Typ
   refine (globalSectionsChartEval_globalSectionsRingHomSite B S hS
     (representedSpaceMap B S hS (stalkPointToOpen Y V hyV))
     (stalkPointToOpenChartDiagram Y V hyV) (a i)).trans ?_
-  exact (congrArg (fun z ↦ (Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map
+  exact (congrArg (fun z ↦ (AlgebraicGeometry.Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map
     (stalkPointToOpen Y V hyV)).op).hom z) (ha i)).trans (ha' i hi)
 
 end StalkOpen
@@ -193,3 +195,4 @@ end StalkOpen
 end AlgebraicGeometry.Space
 
 end
+end Stacks

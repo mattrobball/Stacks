@@ -124,35 +124,35 @@ section Extended
 /-- A polynomial whose image in `A[s, 1/s]` lies in `K · A[s, 1/s]`, `K ⊆ A` an ideal, lies in
 `K · A[s]`. -/
 theorem mem_map_C_of_algebraMap_mem {K : Ideal A} {p : A[X]}
-    (h : algebraMap A[X] (Localization.Away (X : A[X])) p ∈
-      (K.map (C : A →+* A[X])).map (algebraMap A[X] (Localization.Away (X : A[X])))) :
+    (h : algebraMap A[X] (Localization.Away (Polynomial.X : A[X])) p ∈
+      (K.map (C : A →+* A[X])).map (algebraMap A[X] (Localization.Away (Polynomial.X : A[X])))) :
     p ∈ K.map (C : A →+* A[X]) := by
   obtain ⟨⟨⟨a, ha⟩, ⟨m, hm⟩⟩, hpm⟩ :=
-    (IsLocalization.mem_map_algebraMap_iff (Submonoid.powers (X : A[X])) _).mp h
+    (IsLocalization.mem_map_algebraMap_iff (Submonoid.powers (Polynomial.X : A[X])) _).mp h
   dsimp only at hpm
   rw [← map_mul] at hpm
-  obtain ⟨⟨c, hc⟩, hcm⟩ := (IsLocalization.eq_iff_exists (Submonoid.powers (X : A[X])) _).mp hpm
+  obtain ⟨⟨c, hc⟩, hcm⟩ := (IsLocalization.eq_iff_exists (Submonoid.powers (Polynomial.X : A[X])) _).mp hpm
   obtain ⟨k, rfl⟩ := hc
   obtain ⟨l, rfl⟩ := hm
   refine Crystalline.mem_map_C_of_mul_monic K (monic_X_pow (k + l)) ?_
   dsimp only at hcm
-  have hkl : p * (X : A[X]) ^ (k + l) = (X : A[X]) ^ k * a := by rw [← hcm]; ring
+  have hkl : p * (Polynomial.X : A[X]) ^ (k + l) = (Polynomial.X : A[X]) ^ k * a := by rw [← hcm]; ring
   rw [hkl]
   exact Ideal.mul_mem_left _ _ ha
 
 /-- An element `a` of `A` which is a nonzerodivisor modulo an ideal `K` of `A` stays one modulo
 `K · A[s, 1/s]`. -/
 theorem mem_map_of_algebraMap_C_mul_mem {K : Ideal A} {a : A}
-    (ha : ∀ x : A, a * x ∈ K → x ∈ K) {z : Localization.Away (X : A[X])}
+    (ha : ∀ x : A, a * x ∈ K → x ∈ K) {z : Localization.Away (Polynomial.X : A[X])}
     (hz : algebraMap A[X] _ (C a) * z ∈
-      (K.map (C : A →+* A[X])).map (algebraMap A[X] (Localization.Away (X : A[X])))) :
-    z ∈ (K.map (C : A →+* A[X])).map (algebraMap A[X] (Localization.Away (X : A[X]))) := by
-  obtain ⟨⟨q, m⟩, hzq⟩ := IsLocalization.surj (Submonoid.powers (X : A[X])) z
-  have hz' : z = IsLocalization.mk' (Localization.Away (X : A[X])) q m :=
+      (K.map (C : A →+* A[X])).map (algebraMap A[X] (Localization.Away (Polynomial.X : A[X])))) :
+    z ∈ (K.map (C : A →+* A[X])).map (algebraMap A[X] (Localization.Away (Polynomial.X : A[X]))) := by
+  obtain ⟨⟨q, m⟩, hzq⟩ := IsLocalization.surj (Submonoid.powers (Polynomial.X : A[X])) z
+  have hz' : z = IsLocalization.mk' (Localization.Away (Polynomial.X : A[X])) q m :=
     IsLocalization.eq_mk'_iff_mul_eq.mpr hzq
   have hq : C a * q ∈ K.map (C : A →+* A[X]) := by
     refine mem_map_C_of_algebraMap_mem ?_
-    have := Ideal.mul_mem_right (algebraMap A[X] (Localization.Away (X : A[X])) (m : A[X])) _ hz
+    have := Ideal.mul_mem_right (algebraMap A[X] (Localization.Away (Polynomial.X : A[X])) (m : A[X])) _ hz
     rwa [mul_assoc, hzq, ← map_mul] at this
   have hq' : q ∈ K.map (C : A →+* A[X]) := by
     rw [Ideal.mem_map_C_iff] at hq ⊢
@@ -172,7 +172,7 @@ variable {I I' : Ideal A}
 /-- Every element of the chart `A[s][J/s]` is a fraction `p/sⁿ` with `p ∈ Jⁿ`. -/
 theorem exists_eq_infinityChartMk (b : infinityChartAlgebra I) :
     ∃ (n : ℕ) (p : A[X]) (hp : p ∈ infinityChartIdeal I ^ n), b = infinityChartMk I n p hp := by
-  obtain ⟨n, p, hp, hb⟩ := (affineBlowup_mem_iff (infinityChartIdeal I) (X : A[X])
+  obtain ⟨n, p, hp, hb⟩ := (affineBlowup_mem_iff (infinityChartIdeal I) (Polynomial.X : A[X])
     (X_mem_infinityChartIdeal _) b.val).mp b.property
   exact ⟨n, p, hp, Subtype.ext hb⟩
 
@@ -239,7 +239,7 @@ theorem infinityChartMk_succ_mem_infinityChartResidualIdeal (h : I' ≤ I) {n : 
 `p s ∈ (I' · A[s]) · Jⁿ`. -/
 theorem mul_X_mem_map_C_mul_pow (hF : ∀ m, I ^ (m + 1) ⊓ I' ≤ I' * I ^ m) {n : ℕ} {p : A[X]}
     (hp : p ∈ infinityChartIdeal I ^ n) (hpI : p ∈ I'.map (C : A →+* A[X])) :
-    p * (X : A[X]) ∈ I'.map (C : A →+* A[X]) * infinityChartIdeal I ^ n := by
+    p * (Polynomial.X : A[X]) ∈ I'.map (C : A →+* A[X]) * infinityChartIdeal I ^ n := by
   rw [as_sum_support_C_mul_X_pow p, Finset.sum_mul]
   refine Ideal.sum_mem _ fun j _ => ?_
   have hc1 : p.coeff j ∈ I ^ (n - j) := mem_pow_infinityChartIdeal_iff.mp hp j
@@ -255,7 +255,7 @@ theorem mul_X_mem_map_C_mul_pow (hF : ∀ m, I ^ (m + 1) ⊓ I' ≤ I' * I ^ m) 
     have h1 := Ideal.mem_map_of_mem (C : A →+* A[X]) hc
     rw [Ideal.map_mul, Ideal.map_pow] at h1
     exact Ideal.mul_mono_right (Ideal.pow_right_mono le_sup_left _) h1
-  have hX : (X : A[X]) ^ j * (X : A[X]) ∈ infinityChartIdeal I ^ (j + 1) := by
+  have hX : (Polynomial.X : A[X]) ^ j * (Polynomial.X : A[X]) ∈ infinityChartIdeal I ^ (j + 1) := by
     rw [← pow_succ]; exact X_pow_mem_pow_infinityChartIdeal I (j + 1)
   have h2 := Ideal.mul_mem_mul hC hX
   rw [mul_assoc, ← pow_add] at h2
@@ -268,18 +268,18 @@ lies in `I' · A[s, 1/s]`. -/
 theorem mem_infinityChartResidualIdeal_iff (h : I' ≤ I)
     (hF : ∀ m, I ^ (m + 1) ⊓ I' ≤ I' * I ^ m) (b : infinityChartAlgebra I) :
     b ∈ infinityChartResidualIdeal I I' h ↔
-      (b : Localization.Away (X : A[X])) ∈
-        (I'.map (C : A →+* A[X])).map (algebraMap A[X] (Localization.Away (X : A[X]))) := by
+      (b : Localization.Away (Polynomial.X : A[X])) ∈
+        (I'.map (C : A →+* A[X])).map (algebraMap A[X] (Localization.Away (Polynomial.X : A[X]))) := by
   constructor
   · intro hb
     have hle : infinityChartResidualIdeal I I' h ≤
-        ((I'.map (C : A →+* A[X])).map (algebraMap A[X] (Localization.Away (X : A[X])))).comap
+        ((I'.map (C : A →+* A[X])).map (algebraMap A[X] (Localization.Away (Polynomial.X : A[X])))).comap
           (infinityChartAlgebra I).val.toRingHom := by
       rw [infinityChartResidualIdeal, Ideal.span_le]
       rintro _ ⟨⟨a, ha⟩, rfl⟩
       rw [SetLike.mem_coe, Ideal.mem_comap]
       change (infinityChartMk I 1 (C a) (C_mem_infinityChartIdeal_pow_one (h ha)) :
-        Localization.Away (X : A[X])) ∈ _
+        Localization.Away (Polynomial.X : A[X])) ∈ _
       rw [infinityChartMk_val, Localization.mk_eq_mk', IsLocalization.mk'_eq_mul_mk'_one]
       exact Ideal.mul_mem_right _ _ (Ideal.mem_map_of_mem _ (Ideal.mem_map_of_mem _ ha))
     exact hle hb
@@ -288,7 +288,7 @@ theorem mem_infinityChartResidualIdeal_iff (h : I' ≤ I)
     have hpI : p ∈ I'.map (C : A →+* A[X]) := by
       refine mem_map_C_of_algebraMap_mem ?_
       have := Ideal.mul_mem_right
-        (algebraMap A[X] (Localization.Away (X : A[X])) ((X : A[X]) ^ n)) _ hb
+        (algebraMap A[X] (Localization.Away (Polynomial.X : A[X])) ((Polynomial.X : A[X]) ^ n)) _ hb
       rwa [infinityChartMk_val, Localization.mk_eq_mk', IsLocalization.mk'_spec] at this
     have hq := mul_X_mem_map_C_mul_pow hF hp hpI
     rw [infinityChartMk_shift hp 1]
@@ -308,7 +308,7 @@ abbrev infinityChartRatio (i : Fin r) : infinityChartAlgebra I :=
 
 /-- `s · (fᵢ/s) = fᵢ` on the chart. -/
 theorem algebraMap_X_mul_infinityChartRatio (i : Fin r) :
-    algebraMap A[X] (infinityChartAlgebra I) (X : A[X]) * infinityChartRatio f hf i =
+    algebraMap A[X] (infinityChartAlgebra I) (Polynomial.X : A[X]) * infinityChartRatio f hf i =
       algebraMap A[X] (infinityChartAlgebra I) (C (f i)) :=
   (algebraMap_C_eq_X_mul_infinityChartMk (hf i)).symm
 
@@ -340,10 +340,10 @@ theorem ker_eq_infinityChartResidualIdeal {C' : Type*} [CommRing C'] (I : Ideal 
     (hker : RingHom.ker (φ.comp (algebraMap A[X] _)) = I.map (C : A →+* A[X])) :
     RingHom.ker φ = infinityChartResidualIdeal I I le_rfl := by
   have hF : ∀ m, I ^ (m + 1) ⊓ I ≤ I * I ^ m := fun m => by rw [pow_succ']; exact inf_le_left
-  have hreg : ∀ c : C', φ (algebraMap A[X] _ (X : A[X])) * c = 0 → c = 0 := by
+  have hreg : ∀ c : C', φ (algebraMap A[X] _ (Polynomial.X : A[X])) * c = 0 → c = 0 := by
     intro c hc
     obtain ⟨q, rfl⟩ := hsurj c
-    have hq : q * (X : A[X]) ∈ RingHom.ker (φ.comp (algebraMap A[X] _)) := by
+    have hq : q * (Polynomial.X : A[X]) ∈ RingHom.ker (φ.comp (algebraMap A[X] _)) := by
       rw [RingHom.mem_ker, RingHom.comp_apply, map_mul, map_mul, mul_comm]; exact hc
     rw [hker] at hq
     have := Crystalline.mem_map_C_of_mul_monic I monic_X hq
@@ -354,7 +354,7 @@ theorem ker_eq_infinityChartResidualIdeal {C' : Type*} [CommRing C'] (I : Ideal 
     have hpk : p ∈ RingHom.ker (φ.comp (algebraMap A[X] _)) := by
       rw [RingHom.mem_ker, RingHom.comp_apply]
       have h1 : algebraMap A[X] (infinityChartAlgebra I) p =
-          algebraMap A[X] _ ((X : A[X]) ^ n) * infinityChartMk I n p hp := by
+          algebraMap A[X] _ ((Polynomial.X : A[X]) ^ n) * infinityChartMk I n p hp := by
         rw [algebraMap_eq_infinityChartMk, algebraMap_eq_infinityChartMk, infinityChartMk_mul,
           infinityChartMk_eq_iff]
         ring
@@ -401,9 +401,9 @@ theorem isWeaklyRegular_infinityChartRatio (hI : I = Ideal.span (Set.range f))
   rw [mem_infinityChartResidualIdeal_iff _ hF] at hb ⊢
   refine mem_map_of_algebraMap_C_mul_mem (a := f ⟨k, hk⟩) (fun x hx => hfk x hx) ?_
   have := Ideal.mul_mem_left _
-    (algebraMap A[X] (Localization.Away (X : A[X])) (X : A[X])) hb
+    (algebraMap A[X] (Localization.Away (Polynomial.X : A[X])) (Polynomial.X : A[X])) hb
   convert this using 1
-  have h1 := congrArg (fun z : infinityChartAlgebra I => (z : Localization.Away (X : A[X])))
+  have h1 := congrArg (fun z : infinityChartAlgebra I => (z : Localization.Away (Polynomial.X : A[X])))
     (algebraMap_X_mul_infinityChartRatio f hf ⟨k, hk⟩)
   simp only [Subalgebra.coe_mul, Subalgebra.coe_algebraMap] at h1
   rw [Subalgebra.coe_mul, ← mul_assoc, h1]

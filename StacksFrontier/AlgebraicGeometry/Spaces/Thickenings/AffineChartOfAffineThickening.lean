@@ -44,17 +44,19 @@ consequences, none of which needs `X` to be separated or even quasi-separated.
 * [Stacks Project, Tag 03KG](https://stacks.math.columbia.edu/tag/03KG)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
 attribute [local instance] pointTopology preservesLimitsOfShape_walkingCospan_toScheme
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **A thickening of an affine algebraic space has an affine surjective étale chart.** The
 points of `X` are the image of the points of `G`, which form a quasi-compact space because `G`
@@ -64,11 +66,11 @@ theorem exists_affine_surjective_etale_chart_of_isThickening
     {X : AlgebraicSpaces B S hS} {G : Subfunctor X.obj} (hG : IsThickening B S hS X G)
     (hGaff : IsAffineSpace B S hS G.toFunctor) :
     ∃ (V : BigFppfOver B S hS) (φ : yoneda.obj V ⟶ X.obj),
-      IsAffine ((BigFppfOver.toScheme B S hS).obj V) ∧
+      AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj V) ∧
       (MorphismProperty.presheaf (MorphismProperty.inverseImage
-        (@Surjective.{u} : MorphismProperty Scheme.{u}) (BigFppfOver.toScheme B S hS))) φ ∧
+        (@AlgebraicGeometry.Surjective.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}) (BigFppfOver.toScheme B S hS))) φ ∧
       (MorphismProperty.presheaf (MorphismProperty.inverseImage
-        (@Etale.{u} : MorphismProperty Scheme.{u}) (BigFppfOver.toScheme B S hS))) φ := by
+        (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}) (BigFppfOver.toScheme B S hS))) φ := by
   obtain ⟨T, hT, ⟨e⟩⟩ := hGaff
   have : CompactSpace ((BigFppfOver.toScheme B S hS).obj T) := inferInstance
   have : CompactSpace (points B S hS G.toFunctor) :=
@@ -93,9 +95,9 @@ the affine scheme representing `G`.  Stacks 06AD for schemes then makes `R` affi
 theorem isAffine_of_isPullback_of_isThickening
     {X : AlgebraicSpaces B S hS} {G : Subfunctor X.obj} (hG : IsThickening B S hS X G)
     (hGaff : IsAffineSpace B S hS G.toFunctor) {V R : BigFppfOver B S hS}
-    (hV : IsAffine ((BigFppfOver.toScheme B S hS).obj V)) (φ : yoneda.obj V ⟶ X.obj)
+    (hV : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj V)) (φ : yoneda.obj V ⟶ X.obj)
     (t s : R ⟶ V) (hpb : IsPullback (yoneda.map t) (yoneda.map s) φ φ) :
-    IsAffine ((BigFppfOver.toScheme B S hS).obj R) := by
+    AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj R) := by
   obtain ⟨T, hT, ⟨e⟩⟩ := hGaff
   obtain ⟨U₀, j, p, hA, hj⟩ := exists_thickening_chart_pullback_subfunctor B S hS hG V φ
   obtain ⟨R₁, q, p₁, hP, hq⟩ :=
@@ -127,11 +129,11 @@ theorem isAffine_of_isPullback_of_isThickening
     refine hG₀.of_iso (Iso.refl _) (Iso.refl _) (Iso.refl _) e ?_ ?_ ?_ ?_ <;> simp [ha]
   have hsq := (IsPullback.of_map_of_faithful yoneda hT₀).map (BigFppfOver.toScheme B S hS)
   have := hj.1
-  have : IsAffine ((BigFppfOver.toScheme B S hS).obj U₀) :=
-    isAffine_of_isAffineHom ((BigFppfOver.toScheme B S hS).map j)
-  have : IsAffine (pullback ((BigFppfOver.toScheme B S hS).map a)
+  have : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj U₀) :=
+    AlgebraicGeometry.isAffine_of_isAffineHom ((BigFppfOver.toScheme B S hS).map j)
+  have : AlgebraicGeometry.IsAffine (Limits.pullback ((BigFppfOver.toScheme B S hS).map a)
       ((BigFppfOver.toScheme B S hS).map a)) := inferInstance
-  have : IsAffine ((BigFppfOver.toScheme B S hS).obj R₁) := .of_isIso hsq.isoPullback.hom
+  have : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj R₁) := .of_isIso hsq.isoPullback.hom
   exact Stacks.Thickenings.isAffine_of_isThickening hq
 
 /-- **A surjective étale chart with affine source and affine kernel pair is quasi-compact.**
@@ -139,19 +141,19 @@ Its base change along itself is, up to the identification of `V ×_X V` with `R`
 `s : R ⟶ V` of affine schemes, which is quasi-compact; quasi-compactness descends along the
 surjective étale chart (Stacks 03KG). -/
 theorem isQuasiCompact_of_isPullback_of_isAffine {X : AlgebraicSpaces B S hS}
-    {V R : BigFppfOver B S hS} (hV : IsAffine ((BigFppfOver.toScheme B S hS).obj V))
-    (hR : IsAffine ((BigFppfOver.toScheme B S hS).obj R)) (φ : yoneda.obj V ⟶ X.obj)
+    {V R : BigFppfOver B S hS} (hV : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj V))
+    (hR : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj R)) (φ : yoneda.obj V ⟶ X.obj)
     (hs : (MorphismProperty.presheaf (MorphismProperty.inverseImage
-      (@Surjective.{u} : MorphismProperty Scheme.{u}) (BigFppfOver.toScheme B S hS))) φ)
+      (@AlgebraicGeometry.Surjective.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}) (BigFppfOver.toScheme B S hS))) φ)
     (he : (MorphismProperty.presheaf (MorphismProperty.inverseImage
-      (@Etale.{u} : MorphismProperty Scheme.{u}) (BigFppfOver.toScheme B S hS))) φ)
+      (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}) (BigFppfOver.toScheme B S hS))) φ)
     (t s : R ⟶ V) (hpb : IsPullback (yoneda.map t) (yoneda.map s) φ φ) :
     IsQuasiCompact B S hS φ := by
   have : HasPullback φ φ := hpb.hasPullback
   have _ : (MorphismProperty.inverseImage
-      (@AlgebraicGeometry.QuasiCompact.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.QuasiCompact.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).IsStableUnderBaseChange :=
-    MorphismProperty.inverseImage_isStableUnderBaseChange _ _
+    CategoryTheory.MorphismProperty.inverseImage_isStableUnderBaseChange _ _
   refine isQuasiCompact_of_surjectiveEtale_atlas B S hS φ (isAlgebraicSpace_yoneda B S hS V)
     X.property V φ (isSurjective_of_presheafSurjective B S hS φ hs)
     (isEtale_of_presheaf_etale B S hS he) ?_
@@ -164,9 +166,10 @@ theorem isQuasiCompact_of_isPullback_of_isAffine {X : AlgebraicSpaces B S hS}
   exact MorphismProperty.RespectsIso.precomp _ hpb.isoPullback.inv _
     ((MorphismProperty.relative_map_iff
       (P := MorphismProperty.inverseImage
-        (@AlgebraicGeometry.QuasiCompact.{u} : MorphismProperty Scheme.{u})
+        (@AlgebraicGeometry.QuasiCompact.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
         (BigFppfOver.toScheme B S hS)) (F := yoneda)).2 hqc)
 
 end AlgebraicGeometry.Space
 
 end
+end Stacks

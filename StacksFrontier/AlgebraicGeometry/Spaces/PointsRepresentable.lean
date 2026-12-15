@@ -38,26 +38,28 @@ on points is closed, open or surjective exactly when the underlying morphism of 
 * [Stacks Project, Tag 03BX](https://stacks.math.columbia.edu/tag/03BX)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- A morphism from the spectrum of a field into a scheme whose set-theoretic image is the
 single point `x` factors through `Spec` of the residue field at `x`. -/
-theorem exists_residueFieldHom_comp_fromSpecResidueField {X : Scheme.{u}} {K : Type u}
-    [Field K] (g : Spec (CommRingCat.of K) ⟶ X) (x : X) (hx : ∀ y, g y = x) :
+theorem exists_residueFieldHom_comp_fromSpecResidueField {X : AlgebraicGeometry.Scheme.{u}} {K : Type u}
+    [Field K] (g : AlgebraicGeometry.Spec (CommRingCat.of K) ⟶ X) (x : X) (hx : ∀ y, g y = x) :
     ∃ φ : X.residueField x ⟶ CommRingCat.of K,
-      Spec.map φ ≫ X.fromSpecResidueField x = g := by
+      AlgebraicGeometry.Spec.map φ ≫ X.fromSpecResidueField x = g := by
   obtain rfl : x = g (IsLocalRing.closedPoint K) := (hx _).symm
-  exact ⟨_, Scheme.descResidueField_stalkClosedPointTo_fromSpecResidueField K X g⟩
+  exact ⟨_, AlgebraicGeometry.Scheme.descResidueField_stalkClosedPointTo_fromSpecResidueField K X g⟩
 
 namespace Space
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-! ### The comparison map -/
 
@@ -69,7 +71,7 @@ theorem schemePoint_eq_of_dominates (U : BigFppfOver B S hS)
     schemePoint B S hS U p = schemePoint B S hS U q := by
   obtain ⟨σ, hσ⟩ := h
   have hsubq : Subsingleton ((BigFppfOver.toScheme B S hS).obj q.siteObject) :=
-    inferInstanceAs (Subsingleton (Spec (CommRingCat.of q.carrier)))
+    inferInstanceAs (Subsingleton (AlgebraicGeometry.Spec (CommRingCat.of q.carrier)))
   have hvalue : (BigFppfOver.toScheme B S hS).map p.value =
       (BigFppfOver.toScheme B S hS).map σ ≫ (BigFppfOver.toScheme B S hS).map q.value := by
     rw [← Functor.map_comp]
@@ -78,7 +80,7 @@ theorem schemePoint_eq_of_dominates (U : BigFppfOver B S hS)
       (BigFppfOver.toScheme B S hS).obj U ↦ ⇑m) hvalue)
     (IsLocalRing.closedPoint p.carrier :
       (BigFppfOver.toScheme B S hS).obj p.siteObject)).trans ?_
-  exact (Scheme.Hom.comp_apply _ _ _).trans
+  exact (AlgebraicGeometry.Scheme.Hom.comp_apply _ _ _).trans
     (congrArg (fun y ↦ (BigFppfOver.toScheme B S hS).map q.value y)
       (@Subsingleton.elim _ hsubq _ (IsLocalRing.closedPoint q.carrier)))
 
@@ -123,9 +125,9 @@ theorem hasCommonExtension_of_schemePoint_eq (U : BigFppfOver B S hS)
     (h : schemePoint B S hS U p = schemePoint B S hS U q) :
     FieldValuedPoint.HasCommonExtension B S hS (yoneda.obj U) p q := by
   have hsubp : Subsingleton ((BigFppfOver.toScheme B S hS).obj p.siteObject) :=
-    inferInstanceAs (Subsingleton (Spec (CommRingCat.of p.carrier)))
+    inferInstanceAs (Subsingleton (AlgebraicGeometry.Spec (CommRingCat.of p.carrier)))
   have hsubq : Subsingleton ((BigFppfOver.toScheme B S hS).obj q.siteObject) :=
-    inferInstanceAs (Subsingleton (Spec (CommRingCat.of q.carrier)))
+    inferInstanceAs (Subsingleton (AlgebraicGeometry.Spec (CommRingCat.of q.carrier)))
   have hp : ∀ y, (BigFppfOver.toScheme B S hS).map p.value y = schemePoint B S hS U p :=
     fun y ↦ congrArg (fun z ↦ (BigFppfOver.toScheme B S hS).map p.value z)
       (@Subsingleton.elim _ hsubp y (IsLocalRing.closedPoint p.carrier))
@@ -139,7 +141,7 @@ theorem hasCommonExtension_of_schemePoint_eq (U : BigFppfOver B S hS)
   obtain ⟨Ω, instΩ, hΩ, ca, cb, key⟩ :=
     exists_fieldSpec_common B (K := p.carrier) (L := q.carrier)
       (M := ((BigFppfOver.toScheme B S hS).obj U).residueField (schemePoint B S hS U p))
-      p.contained q.contained (Spec.map φp) (Spec.map φq)
+      p.contained q.contained (AlgebraicGeometry.Spec.map φp) (AlgebraicGeometry.Spec.map φq)
   have hkey : ca ≫ (BigFppfOver.toScheme B S hS).map p.value =
       cb ≫ (BigFppfOver.toScheme B S hS).map q.value := by
     rw [← hφp, ← hφq, ← Category.assoc, ← Category.assoc, key]
@@ -299,3 +301,4 @@ end Space
 end AlgebraicGeometry
 
 end
+end Stacks

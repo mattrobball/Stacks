@@ -242,12 +242,12 @@ base, `AlgebraicGeometry.canonicalDescentFunctor` is faithful. -/
 theorem faithful_canonicalDescentFunctor_of_isAffine {T : Scheme.{u}} [IsAffine T] {K : Type v}
     [Finite K] {A : K → CommRingCat.{u}} (g : ∀ k, Spec (A k) ⟶ T) [∀ k, Flat (g k)]
     (hsurj : ∀ t : T, ∃ k, t ∈ Set.range (g k).base) :
-    (canonicalDescentFunctor g).Faithful where
+    (AlgebraicGeometry.canonicalDescentFunctor g).Faithful where
   map_injective {M N φ ψ} h := by
     apply ObjectProperty.hom_ext
     refine hom_ext_of_pullback_map_eq_of_isAffine' g hsurj fun k ↦ ?_
-    exact (canonicalDescentFunctor_map_hom_hom g φ k).symm.trans
-      ((congrArg (fun θ ↦ θ.hom.hom k) h).trans (canonicalDescentFunctor_map_hom_hom g ψ k))
+    exact (AlgebraicGeometry.canonicalDescentFunctor_map_hom_hom g φ k).symm.trans
+      ((congrArg (fun θ ↦ θ.hom.hom k) h).trans (AlgebraicGeometry.canonicalDescentFunctor_map_hom_hom g ψ k))
 
 /-- **The faithfulness half of Stacks 023S**, with the covering hypotheses packaged as
 membership of `AlgebraicGeometry.Scheme.fpqcPrecoverage`. -/

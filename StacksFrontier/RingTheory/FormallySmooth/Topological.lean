@@ -70,9 +70,11 @@ ideal `J` of a ring `A` has *square zero* if `J ^ 2 = ⊥`.
   Taking `u := 0` recovers the `Type`-valued reading.
 -/
 
+namespace Stacks
 universe u v w z
 
 namespace RingHom
+open scoped _root_.RingHom
 
 /-! ## Formal smoothness of a continuous ring homomorphism -/
 
@@ -163,3 +165,4 @@ theorem FormallySmoothNAdic.mono {R : Type v} {S : Type w} [CommRing R] [CommRin
   exact h A J hJ f ψ hcomm ⟨k, hk1, (pow_le_pow_left' hnn' k).trans hkle⟩
 
 end RingHom
+end Stacks

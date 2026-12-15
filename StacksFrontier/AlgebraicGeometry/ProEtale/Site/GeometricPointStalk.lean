@@ -68,9 +68,10 @@ the fibre product at the chosen point.
 * [Stacks Project, Tag 094Z](https://stacks.math.columbia.edu/tag/094Z)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite IsLocalRing
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite _root_.IsLocalRing
 
 universe u v
 
@@ -90,30 +91,31 @@ theorem Algebra.WeaklyEtale.of_isLocalization (R : Type u) (T : Type u) [CommRin
   (weaklyEtale_of_isLocalization_etale_filteredColimit.{u, u, u} R).1 T M
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-! ### Weak étaleness of the canonical morphism from a stalk -/
 
 /-- The spectrum of a weakly étale ring homomorphism is a weakly étale morphism of schemes. -/
 theorem weaklyEtale_specMap {R T : CommRingCat.{u}} (f : R ⟶ T)
-    (h : @Algebra.WeaklyEtale R T _ _ f.hom.toAlgebra) : WeaklyEtale (Spec.map f) := by
+    (h : @Algebra.WeaklyEtale R T _ _ f.hom.toAlgebra) : AlgebraicGeometry.WeaklyEtale (AlgebraicGeometry.Spec.map f) := by
   let : Algebra R T := f.hom.toAlgebra
-  refine (weaklyEtale_iff _).mpr ⟨Flat.SpecMap_iff.mpr ?_, ?_⟩
+  refine (AlgebraicGeometry.weaklyEtale_iff _).mpr ⟨AlgebraicGeometry.Flat.SpecMap_iff.mpr ?_, ?_⟩
   · exact RingHom.flat_algebraMap_iff.mpr h.flat
-  · rw [show f = CommRingCat.ofHom (algebraMap R T) from rfl, diagonal_SpecMap R T]
-    refine MorphismProperty.comp_mem @Flat _ _ ?_ inferInstance
-    rw [HasRingHomProperty.Spec_iff (P := @Flat)]
+  · rw [show f = CommRingCat.ofHom (algebraMap R T) from rfl, AlgebraicGeometry.diagonal_SpecMap R T]
+    refine MorphismProperty.comp_mem @AlgebraicGeometry.Flat _ _ ?_ inferInstance
+    rw [AlgebraicGeometry.HasRingHomProperty.Spec_iff (P := @AlgebraicGeometry.Flat)]
     exact h.flat_lmul'
 
 /-- The canonical morphism from the spectrum of a local ring of a scheme is weakly étale: on an
 affine open neighbourhood it is the spectrum of a localization of the sections there. -/
-theorem weaklyEtale_fromSpecStalk (X : Scheme.{u}) (x : X) :
-    WeaklyEtale (X.fromSpecStalk x) := by
+theorem weaklyEtale_fromSpecStalk (X : AlgebraicGeometry.Scheme.{u}) (x : X) :
+    AlgebraicGeometry.WeaklyEtale (X.fromSpecStalk x) := by
   let U := (X.affineCover.f (X.affineCover.idx x)).opensRange
-  have hU : IsAffineOpen U := isAffineOpen_opensRange _
+  have hU : AlgebraicGeometry.IsAffineOpen U := AlgebraicGeometry.isAffineOpen_opensRange _
   have hx : x ∈ U := X.affineCover.covers x
-  change WeaklyEtale (hU.fromSpecStalk hx)
-  dsimp only [IsAffineOpen.fromSpecStalk]
-  have hwe : WeaklyEtale (Spec.map (X.presheaf.germ U x hx)) := by
+  change AlgebraicGeometry.WeaklyEtale (hU.fromSpecStalk hx)
+  dsimp only [AlgebraicGeometry.IsAffineOpen.fromSpecStalk]
+  have hwe : AlgebraicGeometry.WeaklyEtale (AlgebraicGeometry.Spec.map (X.presheaf.germ U x hx)) := by
     refine weaklyEtale_specMap _ ?_
     let : Algebra Γ(X, U) ↥(X.presheaf.stalk x) := (X.presheaf.germ U x hx).hom.toAlgebra
     have : IsLocalization (hU.primeIdealOf ⟨x, hx⟩).asIdeal.primeCompl
@@ -126,34 +128,34 @@ theorem weaklyEtale_fromSpecStalk (X : Scheme.{u}) (x : X) :
 
 /-- A morphism out of the spectrum of a local ring hitting a given point factors through the
 canonical morphism from the local ring at that point. -/
-theorem exists_comp_fromSpecStalk_eq {T : CommRingCat.{u}} [IsLocalRing T] {X : Scheme.{u}}
-    (f : Spec T ⟶ X) (x : X) (hx : f (closedPoint T) = x) :
-    ∃ g : Spec T ⟶ Spec (X.presheaf.stalk x), g ≫ X.fromSpecStalk x = f := by
+theorem exists_comp_fromSpecStalk_eq {T : CommRingCat.{u}} [IsLocalRing T] {X : AlgebraicGeometry.Scheme.{u}}
+    (f : AlgebraicGeometry.Spec T ⟶ X) (x : X) (hx : f (closedPoint T) = x) :
+    ∃ g : AlgebraicGeometry.Spec T ⟶ AlgebraicGeometry.Spec (X.presheaf.stalk x), g ≫ X.fromSpecStalk x = f := by
   subst hx
-  exact ⟨Spec.map (Scheme.stalkClosedPointTo f), Scheme.Spec_stalkClosedPointTo_fromSpecStalk f⟩
+  exact ⟨AlgebraicGeometry.Spec.map (AlgebraicGeometry.Scheme.stalkClosedPointTo f), AlgebraicGeometry.Scheme.Spec_stalkClosedPointTo_fromSpecStalk f⟩
 
 /-- Over a strictly henselian local base, a weakly étale morphism induces an isomorphism from the
 spectrum of the local ring at any point over the closed point. -/
 private theorem isIso_fromSpecStalk_comp_of_weaklyEtale {R : Type u} [CommRing R]
-    [StrictlyHenselianLocalRing R] {Z : Scheme.{u}} (π : Z ⟶ Spec (.of R)) [WeaklyEtale π]
+    [StrictlyHenselianLocalRing R] {Z : AlgebraicGeometry.Scheme.{u}} (π : Z ⟶ AlgebraicGeometry.Spec (.of R)) [AlgebraicGeometry.WeaklyEtale π]
     (y : Z) (hy : π y = closedPoint (CommRingCat.of R)) :
     IsIso (Z.fromSpecStalk y ≫ π) := by
-  let R₀ := (Spec (.of R)).presheaf.stalk (π y)
+  let R₀ := (AlgebraicGeometry.Spec (.of R)).presheaf.stalk (π y)
   let T₀ := Z.presheaf.stalk y
   let e₀ : R₀ ≃+* R :=
-    ((Spec (.of R)).presheaf.stalkCongr (Inseparable.of_eq hy)).commRingCatIsoToRingEquiv.trans
-      (stalkClosedPointIso (CommRingCat.of R)).commRingCatIsoToRingEquiv
+    ((AlgebraicGeometry.Spec (.of R)).presheaf.stalkCongr (Inseparable.of_eq hy)).commRingCatIsoToRingEquiv.trans
+      (AlgebraicGeometry.stalkClosedPointIso (CommRingCat.of R)).commRingCatIsoToRingEquiv
   let : StrictlyHenselianLocalRing R₀ := StrictlyHenselianLocalRing.of_ringEquiv e₀.symm
   let : Algebra R₀ T₀ := (π.stalkMap y).hom.toAlgebra
   have : IsLocalHom (algebraMap R₀ T₀) := inferInstanceAs (IsLocalHom (π.stalkMap y).hom)
   have hk : Algebra.WeaklyEtale R₀ T₀ :=
-    (weaklyEtale_iff_stalkMap_weaklyEtale π).mp ‹WeaklyEtale π› y
+    (weaklyEtale_iff_stalkMap_weaklyEtale π).mp ‹AlgebraicGeometry.WeaklyEtale π› y
   have : IsIso (π.stalkMap y) := (ConcreteCategory.isIso_iff_bijective _).2
     (bijective_algebraMap_of_weaklyEtale_of_isLocalHom _ _ hk)
-  have : IsIso ((Spec (.of R)).fromSpecStalk (π y)) := by
-    rw [hy, ← Spec_stalkClosedPointIso]
+  have : IsIso ((AlgebraicGeometry.Spec (.of R)).fromSpecStalk (π y)) := by
+    rw [hy, ← AlgebraicGeometry.Spec_stalkClosedPointIso]
     infer_instance
-  rw [← Scheme.SpecMap_stalkMap_fromSpecStalk]
+  rw [← AlgebraicGeometry.Scheme.SpecMap_stalkMap_fromSpecStalk]
   infer_instance
 
 /-- **The unique lifting property of weakly étale morphisms over a strictly henselian local
@@ -170,22 +172,22 @@ of that projection from which the lift is read off. -/
   sga "3 XI 1.11" "special case"]
 theorem exists_lift_of_strictlyHenselian_of_weaklyEtale
     {R K : Type u} [CommRing R] [StrictlyHenselianLocalRing R] [CommRing K] [IsLocalRing K]
-    {X Y : Scheme.{u}} (f : Y ⟶ X) [WeaklyEtale f] (g : Spec (.of R) ⟶ X)
-    (p : Spec (.of K) ⟶ Spec (.of R)) (hp : p (closedPoint K) = closedPoint (CommRingCat.of R))
-    (t : Spec (.of K) ⟶ Y) (ht : t ≫ f = p ≫ g) :
-    ∃! q : Spec (.of R) ⟶ Y, q ≫ f = g ∧ p ≫ q = t := by
+    {X Y : AlgebraicGeometry.Scheme.{u}} (f : Y ⟶ X) [AlgebraicGeometry.WeaklyEtale f] (g : AlgebraicGeometry.Spec (.of R) ⟶ X)
+    (p : AlgebraicGeometry.Spec (.of K) ⟶ AlgebraicGeometry.Spec (.of R)) (hp : p (closedPoint K) = closedPoint (CommRingCat.of R))
+    (t : AlgebraicGeometry.Spec (.of K) ⟶ Y) (ht : t ≫ f = p ≫ g) :
+    ∃! q : AlgebraicGeometry.Spec (.of R) ⟶ Y, q ≫ f = g ∧ p ≫ q = t := by
   let Z := pullback f g
   let π₁ : Z ⟶ Y := pullback.fst f g
-  let π₂ : Z ⟶ Spec (.of R) := pullback.snd f g
-  let z : Spec (.of K) ⟶ Z := pullback.lift t p ht
+  let π₂ : Z ⟶ AlgebraicGeometry.Spec (.of R) := pullback.snd f g
+  let z : AlgebraicGeometry.Spec (.of K) ⟶ Z := pullback.lift t p ht
   let y : Z := z (closedPoint K)
   have hy : π₂ y = closedPoint (CommRingCat.of R) := by
     change (z ≫ π₂) (closedPoint K) = _
     rw [pullback.lift_snd, hp]
-  have : WeaklyEtale π₂ := inferInstanceAs (WeaklyEtale (pullback.snd f g))
-  let a : Spec (Z.presheaf.stalk y) ⟶ Spec (.of R) := Z.fromSpecStalk y ≫ π₂
+  have : AlgebraicGeometry.WeaklyEtale π₂ := inferInstanceAs (AlgebraicGeometry.WeaklyEtale (pullback.snd f g))
+  let a : AlgebraicGeometry.Spec (Z.presheaf.stalk y) ⟶ AlgebraicGeometry.Spec (.of R) := Z.fromSpecStalk y ≫ π₂
   have : IsIso a := isIso_fromSpecStalk_comp_of_weaklyEtale π₂ y hy
-  let qZ : Spec (.of R) ⟶ Z := inv a ≫ Z.fromSpecStalk y
+  let qZ : AlgebraicGeometry.Spec (.of R) ⟶ Z := inv a ≫ Z.fromSpecStalk y
   have hsection : qZ ≫ π₂ = 𝟙 _ := (Category.assoc _ _ _).trans (IsIso.inv_hom_id a)
   have hpoint : p ≫ qZ = z := by
     obtain ⟨b, hb⟩ := exists_comp_fromSpecStalk_eq z y rfl
@@ -200,7 +202,7 @@ theorem exists_lift_of_strictlyHenselian_of_weaklyEtale
   · rw [← Category.assoc, hpoint]
     exact pullback.lift_fst t p ht
   · intro q hq
-    let q' : Spec (.of R) ⟶ Z := pullback.lift q (𝟙 _) (by simpa using hq.1)
+    let q' : AlgebraicGeometry.Spec (.of R) ⟶ Z := pullback.lift q (𝟙 _) (by simpa using hq.1)
     have hq'section : q' ≫ π₂ = 𝟙 _ := pullback.lift_snd _ _ _
     have hq'point : p ≫ q' = z := by
       apply pullback.hom_ext <;>
@@ -208,7 +210,7 @@ theorem exists_lift_of_strictlyHenselian_of_weaklyEtale
           Category.comp_id, hq.2]
     have hq'y : q' (closedPoint (CommRingCat.of R)) = y := by
       rw [← hp]
-      exact congrArg (fun e : Spec (.of K) ⟶ Z => e (closedPoint K)) hq'point
+      exact congrArg (fun e : AlgebraicGeometry.Spec (.of K) ⟶ Z => e (closedPoint K)) hq'point
     obtain ⟨b, hb⟩ := exists_comp_fromSpecStalk_eq q' y hq'y
     have hba : b ≫ a = 𝟙 _ := by
       dsimp only [a]
@@ -219,7 +221,7 @@ theorem exists_lift_of_strictlyHenselian_of_weaklyEtale
 
 /-! ### The strict henselization as a classical point of the pro-étale site -/
 
-variable (B : BigEtaleSite.{u}) (S : Scheme.{u}) (hS : B.Contains S) (s : GeometricPoint S)
+variable (B : BigEtaleSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S) (s : GeometricPoint S)
 
 /-- The étale local ring at a geometric point is strictly henselian: it is isomorphic to the
 strict henselization of the ordinary local ring at the image point. -/
@@ -260,34 +262,34 @@ pro-étale site of `S`. It is the spectrum of an ind-étale ring map followed by
 morphism from the local ring at the image of `s`. -/
 @[stacks 0993 "the pro-étale object"]
 theorem weaklyEtale_strictHenselizationToBase :
-    WeaklyEtale (strictHenselizationToBase B S hS s) := by
+    AlgebraicGeometry.WeaklyEtale (strictHenselizationToBase B S hS s) := by
   have halg : Algebra.WeaklyEtale ↥(S.presheaf.stalk (s.hom (closedPoint s.residueField)))
       ↥(etaleLocalRing B S hS s) :=
     Algebra.weaklyEtale_of_ind_etale (indEtale_etaleLocalRing B S hS s)
-  have hspec : WeaklyEtale (Spec.map (CommRingCat.ofHom
+  have hspec : AlgebraicGeometry.WeaklyEtale (AlgebraicGeometry.Spec.map (CommRingCat.ofHom
       (structureSheafStalkFromLocalRing B S hS s))) := by
     refine weaklyEtale_specMap _ ?_
     rwa [show (CommRingCat.ofHom (structureSheafStalkFromLocalRing B S hS s)).hom.toAlgebra =
       etaleLocalRingAlgebra B S hS s from (algebraMap_etaleLocalRing B S hS s).symm ▸ rfl]
-  have : WeaklyEtale (S.fromSpecStalk (s.hom (closedPoint s.residueField))) :=
+  have : AlgebraicGeometry.WeaklyEtale (S.fromSpecStalk (s.hom (closedPoint s.residueField))) :=
     weaklyEtale_fromSpecStalk S _
-  change WeaklyEtale (Spec.map (CommRingCat.ofHom (structureSheafStalkFromLocalRing B S hS s)) ≫
+  change AlgebraicGeometry.WeaklyEtale (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (structureSheafStalkFromLocalRing B S hS s)) ≫
     S.fromSpecStalk (s.hom (closedPoint s.residueField)))
   infer_instance
 
 /-- The strict henselization of `S` at a geometric point, as an object of the small pro-étale
 site of `S`. -/
 def strictHenselizationProEt : S.ProEt :=
-  letI : WeaklyEtale (strictHenselizationToBase B S hS s) :=
+  letI : AlgebraicGeometry.WeaklyEtale (strictHenselizationToBase B S hS s) :=
     weaklyEtale_strictHenselizationToBase B S hS s
-  Scheme.ProEt.mk (strictHenselizationToBase B S hS s)
+  AlgebraicGeometry.Scheme.ProEt.mk (strictHenselizationToBase B S hS s)
 
 /-! ### Stalks on the small pro-étale site at a classical point -/
 
 /-- Lifts of a geometric point to the objects of the small pro-étale site: the pro-étale
 neighbourhoods of the point are the elements of this functor. -/
 abbrev proetalePointFiber : S.ProEt ⥤ Type u :=
-  Scheme.ProEt.forget S ⋙ coyoneda.obj (op (Over.mk s.hom))
+  AlgebraicGeometry.Scheme.ProEt.forget S ⋙ coyoneda.obj (op (Over.mk s.hom))
 
 /-- The stalk of a presheaf on the small pro-étale site of `S` at a geometric point: the colimit
 of its sections over the category of pro-étale neighbourhoods of the point. -/
@@ -313,7 +315,7 @@ def isInitial_strictHenselizationPoint :
     let : IsLocalHom
         (CommRingCat.ofHom (structureSheafStalkToGeometricField B S hS s)).hom :=
       isLocalHom_structureSheafStalkToGeometricField B S hS s
-    exact Spec_closedPoint
+    exact AlgebraicGeometry.Spec_closedPoint
   have h (U : (proetalePointFiber S s).Elements) :
       ∃! q : strictHenselization B S hS s ⟶ U.obj.left,
         q ≫ U.obj.hom = strictHenselizationToBase B S hS s ∧
@@ -376,3 +378,4 @@ theorem strictHenselizationSectionsEquivStalk_natural
 end AlgebraicGeometry
 
 end
+end Stacks

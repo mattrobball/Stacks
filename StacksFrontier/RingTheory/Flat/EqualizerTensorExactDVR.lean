@@ -36,9 +36,11 @@ because `D` is torsion free. So `Γ ⊆ V · 1 + π Γ`, and `Γ = V · 1` since
 
 @[expose] public section
 
+namespace Stacks
 open TensorProduct IsLocalRing
 
 namespace AlgHom
+open scoped _root_.AlgHom
 
 variable {V C D : Type*} [CommRing V] [IsDomain V] [IsDiscreteValuationRing V]
   [CommRing C] [CommRing D] [Algebra V C] [Algebra V D] [Module.Flat V C] [Module.Flat V D]
@@ -132,3 +134,4 @@ theorem EqualizerTensorExact.self_of_residueField_of_isDiscreteValuationRing
       ← TensorProduct.smul_tmul, smul_eq_mul, mul_one]
 
 end AlgHom
+end Stacks

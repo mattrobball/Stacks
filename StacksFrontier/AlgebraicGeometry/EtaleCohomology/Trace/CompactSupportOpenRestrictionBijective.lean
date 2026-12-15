@@ -74,8 +74,8 @@ theorem bijective_iso_comp_map_comp (Fb : 𝒞 ⥤ 𝒟) (Jr : 𝒟 ⥤ ℰ) {A 
 
 end Abstract
 
-variable {k : Type u} [Field k] {X : Scheme.{u}} (f : X ⟶ Spec (.of k)) [IsCurve k f] [Smooth f]
-  [GeometricallyConnected f] (j : CompactificationOf (Over.mk f)) (kbar : Type u) [Field kbar]
+variable {k : Type u} [Field k] {X : Scheme.{u}} (f : X ⟶ Spec (.of k)) [AlgebraicGeometry.IsCurve k f] [Smooth f]
+  [GeometricallyConnected f] (j : AlgebraicGeometry.CompactificationOf (Over.mk f)) (kbar : Type u) [Field kbar]
   [Algebra k kbar] [IsAlgClosed kbar] {R Λ : Type} [Ring R] [Ring Λ] (ψ : R →+* Λ)
 
 /-- **The restriction along `j_C` of the inverse image along `f̄` is the restriction along
@@ -102,9 +102,9 @@ theorem bijective_compactSupportOpenRestriction (F : EtaleModules.{u, 0} Λ X)
     (geometricSmoothModelInverseImageRestrictionCompIso f j kbar R)
     (bijective_map_of_iso_of_isIso_unit
       (etaleModuleExtensionByZeroAdj.{u, 0} R (compactificationFieldBaseChangeImmersion f j kbar))
-      ((etaleModuleRestrictScalars ψ (pullback f (specAlgebraMap k kbar))).obj
+      ((etaleModuleRestrictScalars ψ (Limits.pullback f (specAlgebraMap k kbar))).obj
         ((etaleModuleInverseImage.{u, 0} Λ (pullback.fst f (specAlgebraMap k kbar))).obj F))
-      ((etaleModuleRestrictScalars ψ (pullback j.toBase (specAlgebraMap k kbar))).mapIso
+      ((etaleModuleRestrictScalars ψ (Limits.pullback j.toBase (specAlgebraMap k kbar))).mapIso
           ((compactificationFieldBaseChangeExtensionByZeroIso Λ f j kbar).app F).symm ≪≫
         ((etaleModuleExtensionByZeroRestrictScalars ψ
           (compactificationFieldBaseChangeImmersion f j kbar)).app
@@ -113,7 +113,7 @@ theorem bijective_compactSupportOpenRestriction (F : EtaleModules.{u, 0} Λ X)
       ((etaleModuleInverseImage.{u, 0} R (pullback.fst j.toBase (specAlgebraMap k kbar))).obj
         ((etaleModuleExtensionByZero.{u, 0} R j.immersion).obj G)))
   exact bijective_iso_comp_map_comp _ _ hcore
-    ((etaleModuleRestrictScalars ψ (pullback f (specAlgebraMap k kbar))).mapIso
+    ((etaleModuleRestrictScalars ψ (Limits.pullback f (specAlgebraMap k kbar))).mapIso
       (geometricSmoothModelInverseImageRestrictionIso f j kbar Λ F).symm)
     (restrictionRestrictScalarsIso ψ (geometricSmoothModel f j kbar).j _)
     (geometricSmoothModelRestrictScalarsInverseImageIso f j kbar ψ F)

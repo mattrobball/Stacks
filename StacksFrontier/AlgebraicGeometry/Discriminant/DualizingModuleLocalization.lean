@@ -51,8 +51,8 @@ namespace Stacks.Discriminant
 
 universe u v w x y
 
-open Topology
-open scoped TensorProduct
+open _root_.Topology
+open scoped _root_.TensorProduct
 
 /-- The relative dualizing module is by definition a tensor product; this is the identification
 of the two, as a linear equivalence over the target. -/

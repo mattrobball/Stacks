@@ -64,13 +64,15 @@ functors formed from it, and the same choice is made for the pullback square in
 * [Stacks Project, Tag 070R](https://stacks.math.columbia.edu/tag/070R)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u
 
 namespace AlgebraicGeometry.SmallEtale
+open scoped _root_.AlgebraicGeometry
 
 variable (B : BigEtaleSite.{u}) {X Y : B.Scheme} (a : X ⟶ Y)
 
@@ -87,7 +89,7 @@ Both routes round the square are pushforwards of sheaves of modules, so this is
 noncomputable def restrictModulePushforwardSquareIso :
     SheafOfModules.pushforward.{u} (smallEtaleStructureMapRing B a) ⋙
         restrictModule B Y.obj Y.property ≅
-      restrictModule B X.obj X.property ⋙ Scheme.Modules.pushforward (schemeHom B a) :=
+      restrictModule B X.obj X.property ⋙ AlgebraicGeometry.Scheme.Modules.pushforward (schemeHom B a) :=
   SheafOfModules.pushforwardComp.{u} (structureMap B Y.obj Y.property)
       (smallEtaleStructureMapRing B a) ≪≫
     SheafOfModules.pushforwardCongr₂.{u}
@@ -103,7 +105,7 @@ noncomputable def restrictModulePushforwardObjIso
     (𝓖 : SheafOfModules.{u} (structureSheaf B X.obj X.property)) :
     (restrictModule B Y.obj Y.property).obj
         ((SheafOfModules.pushforward.{u} (smallEtaleStructureMapRing B a)).obj 𝓖) ≅
-      (Scheme.Modules.pushforward (schemeHom B a)).obj
+      (AlgebraicGeometry.Scheme.Modules.pushforward (schemeHom B a)).obj
         ((restrictModule B X.obj X.property).obj 𝓖) :=
   (restrictModulePushforwardSquareIso B a).app 𝓖
 
@@ -116,7 +118,7 @@ Stacks 02KG.  It is *not* quasi-coherence of the direct image itself: restrictio
 Zariski site does not reflect quasi-coherence. -/
 theorem isQuasicoherent_restrictModule_pushforward
     (𝓖 : SheafOfModules.{u} (structureSheaf B X.obj X.property))
-    (h𝓖 : SheafOfModules.IsQuasicoherentOnSite 𝓖) [IsAffineHom (schemeHom B a)] :
+    (h𝓖 : SheafOfModules.IsQuasicoherentOnSite 𝓖) [AlgebraicGeometry.IsAffineHom (schemeHom B a)] :
     SheafOfModules.IsQuasicoherent (R := Y.obj.ringCatSheaf)
       ((restrictModule B Y.obj Y.property).obj
         ((SheafOfModules.pushforward.{u} (smallEtaleStructureMapRing B a)).obj 𝓖)) := by
@@ -129,3 +131,4 @@ theorem isQuasicoherent_restrictModule_pushforward
 end AlgebraicGeometry.SmallEtale
 
 end
+end Stacks

@@ -44,7 +44,8 @@ internal family.
 
 @[expose] public section
 
-open CategoryTheory AlgebraicGeometry
+namespace Stacks
+open _root_.CategoryTheory _root_.AlgebraicGeometry
 
 universe u v w w'
 
@@ -68,7 +69,7 @@ respects isomorphisms. -/
 private lemma mem_precoverage_of_tautologicallyEquivalent
     {C : Type u} [Category.{v} C] (J : Precoverage C) [J.RespectsIso]
     {S : C} {E : PreZeroHypercover.{w} S} {F : PreZeroHypercover.{w'} S}
-    (h : PreZeroHypercover.TautologicallyEquivalent E F)
+    (h : CategoryTheory.PreZeroHypercover.TautologicallyEquivalent E F)
     (hE : E.presieve₀ ∈ J S) : F.presieve₀ ∈ J S :=
   Precoverage.RespectsIso.of_forall_exists_iso (J := J)
     (exists_iso_presieve₀_of_exists_iso h.1) (exists_iso_presieve₀_of_exists_iso h.2) hE
@@ -96,14 +97,14 @@ public theorem exists_isCovering_tautologicallyEquivalent_of_sources_iso
         e.hom ≫ B.inclusion.map g = U.f i) :
     ∃ V : PreZeroHypercover.{u + 1} T,
       B.IsCovering ⟨T, V⟩ ∧
-        PreZeroHypercover.TautologicallyEquivalent U (V.map B.inclusion) := by
+        CategoryTheory.PreZeroHypercover.TautologicallyEquivalent U (V.map B.inclusion) := by
   classical
   choose X g e he using hrep
   let W : PreZeroHypercover.{w} T :=
     { I₀ := U.I₀
       X := X
       f := g }
-  have hUW : PreZeroHypercover.TautologicallyEquivalent U (W.map B.inclusion) := by
+  have hUW : CategoryTheory.PreZeroHypercover.TautologicallyEquivalent U (W.map B.inclusion) := by
     constructor
     · refine ⟨id, fun i ↦ ⟨e i, ?_⟩⟩
       change (e i).hom ≫ B.inclusion.map (g i) = U.f i
@@ -113,7 +114,7 @@ public theorem exists_isCovering_tautologicallyEquivalent_of_sources_iso
       rw [← he i, Iso.inv_hom_id_assoc]
   have hW : (W.map B.inclusion).presieve₀ ∈ Scheme.fppfPrecoverage (B.inclusion.obj T) :=
     mem_precoverage_of_tautologicallyEquivalent _ hUW hU
-  have hWshrink : PreZeroHypercover.TautologicallyEquivalent
+  have hWshrink : CategoryTheory.PreZeroHypercover.TautologicallyEquivalent
       (W.map B.inclusion) (W.shrink.map B.inclusion) := by
     constructor
     · refine map_exists_iso_of_eqToHom _ W.toShrink.s₀ (fun i ↦ rfl) fun i ↦ ?_
@@ -134,9 +135,9 @@ public theorem exists_isCovering_tautologicallyEquivalent_of_sources_iso
   rcases hcombCov with ⟨htarget, hcomb⟩
   cases htarget
   refine ⟨V, hV, ?_⟩
-  apply PreZeroHypercover.tautologicallyEquivalent_trans U (W.map B.inclusion)
+  apply CategoryTheory.PreZeroHypercover.tautologicallyEquivalent_trans U (W.map B.inclusion)
     (V.map B.inclusion) hUW
-  apply PreZeroHypercover.tautologicallyEquivalent_trans (W.map B.inclusion)
+  apply CategoryTheory.PreZeroHypercover.tautologicallyEquivalent_trans (W.map B.inclusion)
     (W.shrink.map B.inclusion) (V.map B.inclusion) hWshrink
   rcases hcomb with ⟨⟨α, hα, hfα⟩, β, hβ, hfβ⟩
   exact ⟨map_exists_iso_of_eqToHom _ α hα fun i ↦ (hfα i).symm,
@@ -152,7 +153,7 @@ public theorem exists_isCovering_tautologicallyEquivalent_standardFppfCovering
     (hstandard : AlgebraicGeometry.IsStandardFppfCovering U.X U.f) :
     ∃ V : PreZeroHypercover.{u + 1} T,
       B.IsCovering ⟨T, V⟩ ∧
-        PreZeroHypercover.TautologicallyEquivalent U (V.map B.inclusion) := by
+        CategoryTheory.PreZeroHypercover.TautologicallyEquivalent U (V.map B.inclusion) := by
   apply exists_isCovering_tautologicallyEquivalent_of_sources_iso B T U hU
   intro i
   let : LocallyOfFinitePresentation (U.f i) := (hstandard.finite_presentation i).1
@@ -169,7 +170,7 @@ public theorem exists_isCovering_tautologicallyEquivalent_openCover
     (U : (B.inclusion.obj T).OpenCover.{w}) :
     ∃ V : PreZeroHypercover.{u + 1} T,
       B.IsCovering ⟨T, V⟩ ∧
-        PreZeroHypercover.TautologicallyEquivalent U.toPreZeroHypercover
+        CategoryTheory.PreZeroHypercover.TautologicallyEquivalent U.toPreZeroHypercover
           (V.map B.inclusion) :=
   exists_isCovering_tautologicallyEquivalent_of_sources_iso B T
     U.toPreZeroHypercover (Scheme.zariskiPrecoverage_le_fppfPrecoverage _ U.mem₀)
@@ -223,7 +224,7 @@ public theorem exists_isCovering_refining_fppfCovering
       let : LocallyOfFinitePresentation (E.f (i z.down)) :=
         hdata.2 (i z.down) |>.2
       exact ⟨inferInstance, inferInstance⟩
-  have hsize : ∀ z, (E'.X z).size < B.cutoff := by
+  have hsize : ∀ z, (AlgebraicGeometry.Scheme.size (E'.X z)) < B.cutoff := by
     intro z
     let f := E.f (i z.down)
     let q : (A z.down).toScheme ⟶ (W z.down).toScheme :=
@@ -246,3 +247,4 @@ public theorem exists_isCovering_refining_fppfCovering
   simpa [E', Category.assoc] using (hβ j).choose_spec
 
 end AlgebraicGeometry
+end Stacks

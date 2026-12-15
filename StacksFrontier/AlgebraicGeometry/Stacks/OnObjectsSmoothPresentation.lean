@@ -60,15 +60,17 @@ the implication of Stacks 04AM which this library carries as the unproved
 * [Stacks Project, Tag 06DC](https://stacks.math.columbia.edu/tag/06DC)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 universe u w
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **The closing step of the proof of Stacks 06DC.** A stack in groupoids over the big fppf
 site of `S` whose diagonal is representable by algebraic spaces and which has a scheme-valued
@@ -81,15 +83,15 @@ presentation, formal smoothness and surjectivity by **Stacks 06CX**, **Stacks 06
 is **Stacks 045G** from the diagonal — and the first two combine into relative smoothness by
 **Stacks 04AM**. -/
 theorem isAlgebraicStack_of_onObjects_schemePoint
-    {𝒴 : CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS)}
-    (h𝒴 : 𝒴.val.p.IsStack (BigFppfOver.topology B S hS))
+    {𝒴 : CategoryTheory.CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS)}
+    (h𝒴 : (CategoryTheory.Functor.IsStack 𝒴.val.p (BigFppfOver.topology B S hS)))
     (hdiag : HasRepresentableDiagonal B S hS 𝒴)
     (U : BigFppfOver B S hS) (v : schemeFibredCategory B S hS U ⟶ 𝒴)
     (hlim : BigFppfOver.IsLimitPreservingOnObjects.{u, u, u} B S hS
       (schemeFibredCategory B S hS U) 𝒴 v)
     (hsmooth : IsFormallySmoothOnObjects B S hS (schemeFibredCategory B S hS U) 𝒴 v)
     (hsurj : IsSurjectiveOnObjects B S hS (schemeFibredCategory B S hS U).val.p 𝒴.val.p
-      (CatFiberedInGroupoids.homFunctor v)) :
+      (CategoryTheory.CatFiberedInGroupoids.homFunctor v)) :
     IsAlgebraicStack.{u, w} B S hS 𝒴.val := by
   have hv : IsRepresentableByAlgebraicSpaces B S hS v.hom :=
     (isAlgebraicSpaceIsomPresheaf_iff_isRepresentableFromSchemes B S hS 𝒴).mp
@@ -110,3 +112,4 @@ theorem isAlgebraicStack_of_onObjects_schemePoint
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

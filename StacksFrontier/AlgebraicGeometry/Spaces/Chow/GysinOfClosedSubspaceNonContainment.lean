@@ -83,13 +83,15 @@ effective Cartier divisor drops the δ-dimension by one.
 * [Stacks Project, Tag 083S](https://stacks.math.columbia.edu/tag/083S)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory TopologicalSpace
+open _root_.CategoryTheory _root_.TopologicalSpace
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] pointTopology
 
@@ -144,7 +146,7 @@ private theorem notMem_of_dense_preimage_compl {α β : Type*} [TopologicalSpace
       Set.preimage_image_eq _ Subtype.val_injective]
   have hgp : closure ({(⟨x, hxR⟩ : ↥(Set.range g))} : Set ↥(Set.range g)) ∈
       irreducibleComponents ↥(Set.range g) := hCeq ▸ C.property
-  exact mem_of_mem_genericPoints_of_dense_of_locallyFinite hlf' hUopen hUdense hgp
+  exact Stacks.TopologicalSpace.mem_of_mem_genericPoints_of_dense_of_locallyFinite hlf' hUopen hUdense hgp
 
 variable (p : X ⟶ D.space) (hp : D.IsGood p)
     (L : Modules.{u, u} D.site D.base D.base_mem X hp.1) (s : L.sections) (k : ℤ)
@@ -286,3 +288,4 @@ end Main
 end AlgebraicGeometry.Space
 
 end
+end Stacks

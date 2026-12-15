@@ -45,7 +45,7 @@ subspaces stay independent.
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits AlgebraicGeometry TopologicalSpace StrictlyPerfect
+open CategoryTheory CategoryTheory.Limits AlgebraicGeometry TopologicalSpace _root_.Stacks.StrictlyPerfect
 
 namespace Stacks.PseudoCoherence.Summands
 

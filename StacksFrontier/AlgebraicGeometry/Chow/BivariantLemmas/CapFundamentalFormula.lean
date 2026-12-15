@@ -102,7 +102,7 @@ def BivariantClass.CapFundamentalFormula {p : ℤ} (c : BivariantClass C G sZ sX
       deltaDimension C (t ≫ sX)
         ⟨W, W.property.1, isClosed_of_mem_irreducibleComponents (W : Set T) W.property⟩ = n) →
     schemeDeltaDimension C (pullback.fst i t ≫ sZ) ≤ ((n - p : ℤ) : EInt) →
-    (∀ ξ : (pullback i t : Scheme.{u}),
+    (∀ ξ : (Limits.pullback i t : Scheme.{u}),
       relativeDimension C.dimensionFunction (pullback.fst i t ≫ sZ) ξ = n - p →
       letI : IsLocallyNoetherian T := LocallyOfFiniteType.isLocallyNoetherian (t ≫ sX)
       IsCohenMacaulayLocalRing (T.presheaf.stalk (pullback.snd i t ξ))) →
@@ -128,11 +128,11 @@ theorem BivariantClass.capFundamentalFormula_bivariantClassComponentCongr
     (C : ChowSituation.{u}) (G : GysinSystem C) {W Y : Scheme.{u}} (sW : W ⟶ C.S)
     [LocallyOfFiniteType sW] (sY : Y ⟶ C.S) [LocallyOfFiniteType sY] [LocallyConnectedSpace Y]
     {j₁ j₂ : _root_.ConnectedComponents Y} (hj : j₁ = j₂)
-    (u₁ : W ⟶ (Y.connectedComponentOpens j₁ : Scheme.{u})) [LocallyOfFiniteType u₁]
-    (u₂ : W ⟶ (Y.connectedComponentOpens j₂ : Scheme.{u})) [LocallyOfFiniteType u₂]
-    (hu : u₁ ≍ u₂) (h₁ : u₁ ≫ ((Y.connectedComponentOpens j₁).ι ≫ sY) = sW)
-    (h₂ : u₂ ≫ ((Y.connectedComponentOpens j₂).ι ≫ sY) = sW) (p : ℤ)
-    (x : BivariantClass C G sW ((Y.connectedComponentOpens j₁).ι ≫ sY) u₁ h₁ p) (n : ℤ) :
+    (u₁ : W ⟶ ((AlgebraicGeometry.Scheme.connectedComponentOpens Y j₁) : Scheme.{u})) [LocallyOfFiniteType u₁]
+    (u₂ : W ⟶ ((AlgebraicGeometry.Scheme.connectedComponentOpens Y j₂) : Scheme.{u})) [LocallyOfFiniteType u₂]
+    (hu : u₁ ≍ u₂) (h₁ : u₁ ≫ (((AlgebraicGeometry.Scheme.connectedComponentOpens Y j₁)).ι ≫ sY) = sW)
+    (h₂ : u₂ ≫ (((AlgebraicGeometry.Scheme.connectedComponentOpens Y j₂)).ι ≫ sY) = sW) (p : ℤ)
+    (x : BivariantClass C G sW (((AlgebraicGeometry.Scheme.connectedComponentOpens Y j₁)).ι ≫ sY) u₁ h₁ p) (n : ℤ) :
     (bivariantClassComponentCongr C G sW sY hj u₁ u₂ hu h₁ h₂ p x).CapFundamentalFormula C G sW
         _ u₂ h₂ n ↔
       x.CapFundamentalFormula C G sW _ u₁ h₁ n := by
@@ -149,17 +149,17 @@ theorem capFundamentalFormula_completedBivariantCompositeTransport (C : ChowSitu
     (f : X ⟶ Y) [LocallyOfFiniteType f] (g : Y ⟶ Z) [LocallyOfFiniteType g] (hf : f ≫ sY = sX)
     (hg : g ≫ sZ = sY) [IsLocallyNoetherian X] [IsLocallyNoetherian Y] [IsLocallyNoetherian Z]
     (i : _root_.ConnectedComponents X) (p : ℤ)
-    (x : BivariantClass C G ((X.connectedComponentOpens i).ι ≫ sX)
-      ((Z.connectedComponentOpens (g.continuous.connectedComponentsMap
-        (f.continuous.connectedComponentsMap i))).ι ≫ sZ)
-      (f.resConnectedComponent i ≫
-        g.resConnectedComponent (f.continuous.connectedComponentsMap i))
-      (comp_comp_structureMorphism_eq (f.resConnectedComponent_comp_ι_comp hf i)
-        (g.resConnectedComponent_comp_ι_comp hg (f.continuous.connectedComponentsMap i))) p)
+    (x : BivariantClass C G (((AlgebraicGeometry.Scheme.connectedComponentOpens X i)).ι ≫ sX)
+      (((AlgebraicGeometry.Scheme.connectedComponentOpens Z (g.continuous.connectedComponentsMap
+        (f.continuous.connectedComponentsMap i)))).ι ≫ sZ)
+      ((AlgebraicGeometry.Scheme.Hom.resConnectedComponent f i) ≫
+        (AlgebraicGeometry.Scheme.Hom.resConnectedComponent g (f.continuous.connectedComponentsMap i)))
+      (comp_comp_structureMorphism_eq ((_root_.Stacks.AlgebraicGeometry.Scheme.Hom.resConnectedComponent_comp_ι_comp f) hf i)
+        ((_root_.Stacks.AlgebraicGeometry.Scheme.Hom.resConnectedComponent_comp_ι_comp g) hg (f.continuous.connectedComponentsMap i))) p)
     (n : ℤ) :
     (completedBivariantCompositeTransport C G sX sY sZ f g hf hg i p x).CapFundamentalFormula C G
-        _ _ ((f ≫ g).resConnectedComponent i)
-        ((f ≫ g).resConnectedComponent_comp_ι_comp (comp_comp_structureMorphism_eq hf hg) i) n ↔
+        _ _ ((AlgebraicGeometry.Scheme.Hom.resConnectedComponent (f ≫ g) i))
+        ((_root_.Stacks.AlgebraicGeometry.Scheme.Hom.resConnectedComponent_comp_ι_comp (f ≫ g)) (comp_comp_structureMorphism_eq hf hg) i) n ↔
       x.CapFundamentalFormula C G _ _ _ _ n :=
   BivariantClass.capFundamentalFormula_bivariantClassComponentCongr C G _ sZ _ _ _ _ _ _ p x n
 
@@ -170,7 +170,7 @@ section VirtualNormal
 variable (C : ChowSituation.{u}) {Z X : Scheme.{u}} (sZ : Z ⟶ C.S) [LocallyOfFiniteType sZ]
   (sX : X ⟶ C.S) [LocallyOfFiniteType sX] (i : Z ⟶ X) [IsClosedImmersion i]
   (hi : i ≫ sX = sZ) (𝒩 : VirtualNormalBundle i) (r : ℕ)
-  [SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} 𝒩.bundle r]
+  [AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} 𝒩.bundle r]
 
 /-- **Stacks 0FEA, as the formula over Cohen–Macaulay test schemes.** The class `c(Z ⟶ X, 𝒩)` of
 a virtual normal sheaf of constant rank `r` for a closed immersion satisfies
@@ -234,7 +234,7 @@ theorem BivariantClass.capFundamentalFormula_bivariantCompositeOfInvertible {p :
       (i ≫ g) (comp_comp_structureMorphism_eq hi hg) n := by
   intro T s _ hT hZT hCM
   have : IsLocallyNoetherian T := LocallyOfFiniteType.isLocallyNoetherian (s ≫ sY)
-  have : IsLocallyNoetherian (pullback g s) :=
+  have : IsLocallyNoetherian (Limits.pullback g s) :=
     LocallyOfFiniteType.isLocallyNoetherian (pullback.fst g s ≫ sP)
   have hTdim := schemeDeltaDimension_le_of_forall_deltaDimension_eq C (s ≫ sY) hT
   -- `g^*[T]_n = [P ×_Y T]_{n + d}`
@@ -256,10 +256,10 @@ theorem BivariantClass.capFundamentalFormula_bivariantCompositeOfInvertible {p :
     rw [← hefst, relativeDimension_comp_isOpenImmersion]
   have hstr : pullback.snd g s ≫ (s ≫ sY) = pullback.fst g s ≫ sP :=
     pullbackSnd_comp_structureMorphism hg s
-  have hpure : ∀ W : irreducibleComponents (pullback g s : Scheme.{u}),
+  have hpure : ∀ W : irreducibleComponents (Limits.pullback g s : Scheme.{u}),
       deltaDimension C (pullback.fst g s ≫ sP)
         ⟨W, W.property.1,
-          isClosed_of_mem_irreducibleComponents (W : Set (pullback g s : Scheme.{u})) W.property⟩ =
+          isClosed_of_mem_irreducibleComponents (W : Set (Limits.pullback g s : Scheme.{u})) W.property⟩ =
           n - -(d : ℤ) := by
     intro W
     obtain ⟨V, hV⟩ := exists_irreducibleComponent_map_genericPoint (pullback.snd g s) W
@@ -287,7 +287,7 @@ theorem BivariantClass.capFundamentalFormula_bivariantCompositeOfInvertible {p :
       have hpt : pullback.snd (i ≫ g) s (e.hom ξ) =
           pullback.snd g s (pullback.snd i (pullback.fst g s) ξ) := by
         rw [← Scheme.Hom.comp_apply, hesnd, Scheme.Hom.comp_apply]
-      exact isCohenMacaulayLocalRing_stalk_of_smooth (pullback.snd g s) _ (hpt ▸ h))
+      exact AlgebraicGeometry.isCohenMacaulayLocalRing_stalk_of_smooth (pullback.snd g s) _ (hpt ▸ h))
   rw [bivariantCompositeOfInvertible, bivariantComposite_cap, bivariantCompositeCap_apply, hsmooth,
     hform, properChowPushforward_eq_chowPushforwardOfIso,
     chowPushforwardOfIso_fundamentalChowClass, chowGroupDegreeEquiv_fundamentalChowClass]
@@ -397,8 +397,8 @@ theorem capFundamentalFormula_completedVirtualNormalGysinClassOfOpen (U : X.Open
     (𝒩 : VirtualNormalBundle i) (a : _root_.ConnectedComponents Z) (n : ℤ) :
     (completedVirtualNormalGysinClassOfOpen C sZ sX i hi U i' hU 𝒩 a
       (componentRank (𝒩.toOpenFactor hU).bundle a : ℤ)).CapFundamentalFormula C _ _ _
-        (i.resConnectedComponent a)
-        (i.resConnectedComponent_comp_ι_comp hi a) n := by
+        ((AlgebraicGeometry.Scheme.Hom.resConnectedComponent i a))
+        ((_root_.Stacks.AlgebraicGeometry.Scheme.Hom.resConnectedComponent_comp_ι_comp i) hi a) n := by
   subst hU
   have : IsLocallyNoetherian U.toScheme := LocallyOfFiniteType.isLocallyNoetherian (U.ι ≫ sX)
   rw [completedVirtualNormalGysinClassOfOpen, completedBivariantGroup.copy_rfl,
@@ -435,8 +435,8 @@ def completedBivariantGroup.HasCapFundamentalFormula (C : ChowSituation.{u}) {X 
   letI : IsLocallyNoetherian X := LocallyOfFiniteType.isLocallyNoetherian sX
   letI : IsLocallyNoetherian Y := LocallyOfFiniteType.isLocallyNoetherian sY
   ∀ a : _root_.ConnectedComponents X, c a = DirectSum.of _ (d a) (c a (d a)) ∧
-    ∀ n : ℤ, (c a (d a)).CapFundamentalFormula C _ _ _ (f.resConnectedComponent a)
-      (f.resConnectedComponent_comp_ι_comp hf a) n
+    ∀ n : ℤ, (c a (d a)).CapFundamentalFormula C _ _ _ ((AlgebraicGeometry.Scheme.Hom.resConnectedComponent f a))
+      ((_root_.Stacks.AlgebraicGeometry.Scheme.Hom.resConnectedComponent_comp_ι_comp f) hf a) n
 
 /-- The property is unchanged by reading the completed class for an equal morphism. -/
 theorem completedBivariantGroup.HasCapFundamentalFormula.copy (C : ChowSituation.{u})
@@ -531,25 +531,25 @@ theorem chowGroupRestrict_cap_fundamentalChowClass_of_capFundamentalFormula {p :
     (i : _root_.ConnectedComponents X) {n : ℤ}
     (hc : (bivariantConnectedComponentRestriction C (gysinSystemOfInvertible C) sX sY f hf p
       (gysinSystemOfInvertible_isNaturalUnderOpenImmersion C) c i).CapFundamentalFormula C _ _ _
-        (f.resConnectedComponent i) (f.resConnectedComponent_comp_ι_comp hf i) n)
+        ((AlgebraicGeometry.Scheme.Hom.resConnectedComponent f i)) ((_root_.Stacks.AlgebraicGeometry.Scheme.Hom.resConnectedComponent_comp_ι_comp f) hf i) n)
     {T : Scheme.{u}} (t : T ⟶ Y) [LocallyOfFiniteType t]
     (hT : ∀ W : irreducibleComponents T,
       deltaDimension C (t ≫ sY)
         ⟨W, W.property.1, isClosed_of_mem_irreducibleComponents (W : Set T) W.property⟩ = n)
-    (hdim : ∀ ξ : (pullback f t : Scheme.{u}), pullback.fst f t ξ ∈ X.connectedComponentOpens i →
+    (hdim : ∀ ξ : (Limits.pullback f t : Scheme.{u}), pullback.fst f t ξ ∈ (AlgebraicGeometry.Scheme.connectedComponentOpens X i) →
       relativeDimension C.dimensionFunction (pullback.fst f t ≫ sX) ξ ≤ n - p)
-    (hCM : ∀ ξ : (pullback f t : Scheme.{u}), pullback.fst f t ξ ∈ X.connectedComponentOpens i →
+    (hCM : ∀ ξ : (Limits.pullback f t : Scheme.{u}), pullback.fst f t ξ ∈ (AlgebraicGeometry.Scheme.connectedComponentOpens X i) →
       relativeDimension C.dimensionFunction (pullback.fst f t ≫ sX) ξ = n - p →
       letI : IsLocallyNoetherian T := LocallyOfFiniteType.isLocallyNoetherian (t ≫ sY)
       IsCohenMacaulayLocalRing (T.presheaf.stalk (pullback.snd f t ξ)))
-    {W : Scheme.{u}} (sW : W ⟶ C.S) [LocallyOfFiniteType sW] (u : W ⟶ pullback f t)
+    {W : Scheme.{u}} (sW : W ⟶ C.S) [LocallyOfFiniteType sW] (u : W ⟶ Limits.pullback f t)
     [IsOpenImmersion u] (hu : u ≫ (pullback.fst f t ≫ sX) = sW)
-    (a : W ⟶ (X.connectedComponentOpens i : Scheme.{u}))
-    (ha : a ≫ (X.connectedComponentOpens i).ι = u ≫ pullback.fst f t) :
+    (a : W ⟶ ((AlgebraicGeometry.Scheme.connectedComponentOpens X i) : Scheme.{u}))
+    (ha : a ≫ ((AlgebraicGeometry.Scheme.connectedComponentOpens X i)).ι = u ≫ pullback.fst f t) :
     chowGroupRestrict C (pullback.fst f t ≫ sX) sW u hu (n - p)
         (c.cap t n (fundamentalChowClass C (t ≫ sY) n)) = fundamentalChowClass C sW (n - p) := by
   have : IsLocallyNoetherian T := LocallyOfFiniteType.isLocallyNoetherian (t ≫ sY)
-  set V := Y.connectedComponentOpens (f.continuous.connectedComponentsMap i)
+  set V := (AlgebraicGeometry.Scheme.connectedComponentOpens Y (f.continuous.connectedComponentsMap i))
   set v := pullback.fst t V.ι
   set g' := pullback.snd t V.ι
   have hg' : g' ≫ V.ι = v ≫ t := pullback.condition.symm
@@ -565,49 +565,49 @@ theorem chowGroupRestrict_cap_fundamentalChowClass_of_capFundamentalFormula {p :
   rw [chowGroupRestrict_fundamentalChowClass C _ _ v hvY n hTdim] at hcap
   -- the comparison `X_a ×_{Y_b} T_V ⟶ X ×_Y T_V ⟶ X ×_Y T`
   have hmY : g' ≫ (V.ι ≫ sY) = (v ≫ t) ≫ sY := by rw [← Category.assoc, hg']
-  set φ := pieceMap f X.connectedComponentOpens Y.connectedComponentOpens
-    f.continuous.connectedComponentsMap f.connectedComponentOpens_le_preimage i
+  set φ := pieceMap f (AlgebraicGeometry.Scheme.connectedComponentOpens X) (AlgebraicGeometry.Scheme.connectedComponentOpens Y)
+    f.continuous.connectedComponentsMap (AlgebraicGeometry.Scheme.Hom.connectedComponentOpens_le_preimage f) i
   have hc' : BivariantClass.CapFundamentalFormula C (gysinSystemOfInvertible C)
-      ((X.connectedComponentOpens i).ι ≫ sX) _ φ
+      (((AlgebraicGeometry.Scheme.connectedComponentOpens X i)).ι ≫ sX) _ φ
       (pieceMap_comp_structureMorphism C sX sY f hf _ _ _ _ i)
       (bivariantConnectedComponentRestriction C (gysinSystemOfInvertible C) sX sY f hf p
         (gysinSystemOfInvertible_isNaturalUnderOpenImmersion C) c i) n := hc
-  set w := pieceComparisonCongr f X.connectedComponentOpens Y.connectedComponentOpens
-    f.continuous.connectedComponentsMap f.connectedComponentOpens_le_preimage i g' (v ≫ t) hg'
+  set w := pieceComparisonCongr f (AlgebraicGeometry.Scheme.connectedComponentOpens X) (AlgebraicGeometry.Scheme.connectedComponentOpens Y)
+    f.continuous.connectedComponentsMap (AlgebraicGeometry.Scheme.Hom.connectedComponentOpens_le_preimage f) i g' (v ≫ t) hg'
   set M := w ≫ baseChangeMapOfEq f t v (v ≫ t) rfl
   have hMfst : M ≫ pullback.fst f t =
-      pullback.fst φ g' ≫ (X.connectedComponentOpens i).ι := by
+      pullback.fst φ g' ≫ ((AlgebraicGeometry.Scheme.connectedComponentOpens X i)).ι := by
     rw [Category.assoc, baseChangeMapOfEq_fst]
     exact pieceComparisonCongr_fst _ _ _ _ _ _ _ _ _
   have hMsnd : M ≫ pullback.snd f t = pullback.snd φ g' ≫ v := by
     rw [Category.assoc, baseChangeMapOfEq_snd, ← Category.assoc]
     exact congrArg (· ≫ v) (pieceComparisonCongr_snd _ _ _ _ _ _ _ _ _)
   have hMbase : M ≫ (pullback.fst f t ≫ sX) =
-      pullback.fst φ g' ≫ ((X.connectedComponentOpens i).ι ≫ sX) := by
+      pullback.fst φ g' ≫ (((AlgebraicGeometry.Scheme.connectedComponentOpens X i)).ι ≫ sX) := by
     rw [← Category.assoc, hMfst, Category.assoc]
   have : IsOpenImmersion M := IsOpenImmersion.comp _ _
   have hrel : ∀ ζ, relativeDimension C.dimensionFunction
-      (pullback.fst φ g' ≫ ((X.connectedComponentOpens i).ι ≫ sX)) ζ =
+      (pullback.fst φ g' ≫ (((AlgebraicGeometry.Scheme.connectedComponentOpens X i)).ι ≫ sX)) ζ =
         relativeDimension C.dimensionFunction (pullback.fst f t ≫ sX) (M ζ) := fun ζ ↦ by
     rw [← hMbase, relativeDimension_comp_isOpenImmersion C.dimensionFunction M
       (pullback.fst f t ≫ sX) ζ]
-  have hmem : ∀ ζ, pullback.fst f t (M ζ) ∈ X.connectedComponentOpens i := fun ζ ↦ by
+  have hmem : ∀ ζ, pullback.fst f t (M ζ) ∈ (AlgebraicGeometry.Scheme.connectedComponentOpens X i) := fun ζ ↦ by
     rw [← Scheme.Hom.comp_apply, hMfst, Scheme.Hom.comp_apply]
     exact (pullback.fst φ g' ζ).property
   -- the hypotheses of the formula over `T_V`
-  have hpure : ∀ W : irreducibleComponents (pullback t V.ι : Scheme.{u}),
+  have hpure : ∀ W : irreducibleComponents (Limits.pullback t V.ι : Scheme.{u}),
       deltaDimension C (g' ≫ (V.ι ≫ sY))
         ⟨W, W.property.1, isClosed_of_mem_irreducibleComponents
-          (W : Set (pullback t V.ι : Scheme.{u})) W.property⟩ = n := fun W ↦ by
+          (W : Set (Limits.pullback t V.ι : Scheme.{u})) W.property⟩ = n := fun W ↦ by
     simpa only [hmY, Category.assoc] using
       deltaDimension_irreducibleComponents_of_isOpenImmersion C (t ≫ sY) hT v W
   have hdimZ : ∀ ζ, relativeDimension C.dimensionFunction
-      (pullback.fst φ g' ≫ ((X.connectedComponentOpens i).ι ≫ sX)) ζ ≤
+      (pullback.fst φ g' ≫ (((AlgebraicGeometry.Scheme.connectedComponentOpens X i)).ι ≫ sX)) ζ ≤
         n - p := fun ζ ↦ by
     rw [hrel]
     exact hdim _ (hmem ζ)
   have hdimZ' : schemeDeltaDimension C
-      (pullback.fst φ g' ≫ ((X.connectedComponentOpens i).ι ≫ sX)) ≤
+      (pullback.fst φ g' ≫ (((AlgebraicGeometry.Scheme.connectedComponentOpens X i)).ι ≫ sX)) ≤
         ((n - p : ℤ) : EInt) :=
     schemeDeltaDimension_le_of_forall_relativeDimension_le' C _ hdimZ
   have hform := hc' g' hpure hdimZ' (fun ζ hζ ↦ by
@@ -618,19 +618,19 @@ theorem chowGroupRestrict_cap_fundamentalChowClass_of_capFundamentalFormula {p :
       (asIso (v.stalkMap (pullback.snd φ g' ζ))).commRingCatIsoToRingEquiv).mp
       (hpt ▸ h))
   -- the cap operation of the restriction to `X_a`, over `T_V`
-  have hpiece := bivariantPieceRestrictionCap_eq C _ sX sY f hf p X.connectedComponentOpens
-    Y.connectedComponentOpens f.continuous.connectedComponentsMap
-    f.connectedComponentOpens_le_preimage i c g' (v ≫ t) hg' hmY w
+  have hpiece := bivariantPieceRestrictionCap_eq C _ sX sY f hf p (AlgebraicGeometry.Scheme.connectedComponentOpens X)
+    (AlgebraicGeometry.Scheme.connectedComponentOpens Y) f.continuous.connectedComponentsMap
+    (AlgebraicGeometry.Scheme.Hom.connectedComponentOpens_le_preimage f) i c g' (v ≫ t) hg' hmY w
     (pieceComparisonCongr_fst _ _ _ _ _ _ _ _ _) (pieceComparisonCongr_snd _ _ _ _ _ _ _ _ _) n
     (pieceComparisonCongr_comp_structureMorphism _ _ _ _ _ _ _ _ _ sX)
     (fundamentalChowClass C (g' ≫ (V.ι ≫ sY)) n)
   rw [chowGroupCongr_fundamentalChowClass] at hpiece
-  have hform' : bivariantPieceRestrictionCap C _ sX sY f hf p X.connectedComponentOpens
-      Y.connectedComponentOpens f.continuous.connectedComponentsMap
-      f.connectedComponentOpens_le_preimage i c g' n
+  have hform' : bivariantPieceRestrictionCap C _ sX sY f hf p (AlgebraicGeometry.Scheme.connectedComponentOpens X)
+      (AlgebraicGeometry.Scheme.connectedComponentOpens Y) f.continuous.connectedComponentsMap
+      (AlgebraicGeometry.Scheme.Hom.connectedComponentOpens_le_preimage f) i c g' n
       (fundamentalChowClass C (g' ≫ (V.ι ≫ sY)) n) =
         fundamentalChowClass C
-          (pullback.fst φ g' ≫ ((X.connectedComponentOpens i).ι ≫ sX))
+          (pullback.fst φ g' ≫ (((AlgebraicGeometry.Scheme.connectedComponentOpens X i)).ι ≫ sX))
           (n - p) := hform
   rw [hform', ← hcap, chowGroupRestrict_comp] at hpiece
   -- `W ⟶ X ×_Y T` factors through `X_a ×_{Y_b} T_V`
@@ -649,7 +649,7 @@ theorem chowGroupRestrict_cap_fundamentalChowClass_of_capFundamentalFormula {p :
   have : IsOpenImmersion (pullback.lift a (pullback.lift _ _ hT') hW) :=
     IsOpenImmersion.of_comp _ M
   have hbase₁ : pullback.lift a (pullback.lift _ _ hT') hW ≫
-      (pullback.fst φ g' ≫ ((X.connectedComponentOpens i).ι ≫ sX)) = sW := by
+      (pullback.fst φ g' ≫ (((AlgebraicGeometry.Scheme.connectedComponentOpens X i)).ι ≫ sX)) = sW := by
     rw [← hMbase, ← Category.assoc, hfac, hu]
   calc chowGroupRestrict C (pullback.fst f t ≫ sX) sW u hu (n - p)
         (c.cap t n (fundamentalChowClass C (t ≫ sY) n))

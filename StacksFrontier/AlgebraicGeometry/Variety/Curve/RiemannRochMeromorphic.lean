@@ -44,21 +44,23 @@ and `Stacks.Chow.cycleDegree` of the zero cycle `Stacks.Chow.meromorphicDivisorC
 * [Stacks Project, Tag 02QO](https://stacks.math.columbia.edu/tag/02QO)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory Stacks.Chow Stacks.Divisors
+open _root_.CategoryTheory Stacks.Chow Stacks.Divisors
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
-variable (k : Type u) [Field k] {X : Scheme.{u}} (p : X ⟶ Spec (.of k)) [IsProper p]
+variable (k : Type u) [Field k] {X : AlgebraicGeometry.Scheme.{u}} (p : X ⟶ AlgebraicGeometry.Spec (.of k)) [AlgebraicGeometry.IsProper p]
 
 /-! ### Delta-dimension one -/
 
 /-- **An integral scheme of topological dimension one, proper over a field, has delta-dimension
 one.** -/
-theorem schemeDeltaDimension_eq_one_of_topologicalKrullDim_eq_one [IsIntegral X]
+theorem schemeDeltaDimension_eq_one_of_topologicalKrullDim_eq_one [AlgebraicGeometry.IsIntegral X]
     (hone : topologicalKrullDim X = 1) :
     schemeDeltaDimension (fieldChowSituation k) p = ((1 : ℤ) : EInt) :=
   Stacks.Chow.schemeDeltaDimension_fieldChowSituation_eq_of_topologicalKrullDim_eq (n := 1) p
@@ -71,8 +73,8 @@ section.** On an integral `X` of delta-dimension one, proper over `k`, and for `
 a nonzero section `s` of the stalk of `ℳ` at the generic point,
 
 `deg(c₁(ℳ) ∩ [X]_1) = deg(div(s))`. -/
-theorem curveChernDegree_eq_cycleDegree_meromorphicDivisorCycle [IsIntegral X]
-    [IsLocallyNoetherian X] (hdim : topologicalKrullDim X ≤ 1)
+theorem curveChernDegree_eq_cycleDegree_meromorphicDivisorCycle [AlgebraicGeometry.IsIntegral X]
+    [AlgebraicGeometry.IsLocallyNoetherian X] (hdim : topologicalKrullDim X ≤ 1)
     (hdelta : schemeDeltaDimension (fieldChowSituation k) p = ((1 : ℤ) : EInt)) (M : X.Modules)
     [SheafOfModules.IsInvertible X.sheaf.obj X.ringCatSheaf.property M]
     (s : M.presheaf.stalk (genericPoint X)) (hs : s ≠ 0) :
@@ -103,8 +105,8 @@ section.** For `X` integral and proper over `k` of delta-dimension one and `ℳ`
 one, and `s` a nonzero element of the stalk of `ℳ` at the generic point of `X`,
 
 `deg(ℳ) = deg(div(s))`, that is, `χ(X, ℳ) − χ(X, 𝒪_X) = ∑_x ord_x(s) · [κ(x) : k]`. -/
-theorem curveDegree_one_eq_cycleDegree_meromorphicDivisorCycle [IsIntegral X]
-    [IsLocallyNoetherian X] (hdim : topologicalKrullDim X ≤ 1)
+theorem curveDegree_one_eq_cycleDegree_meromorphicDivisorCycle [AlgebraicGeometry.IsIntegral X]
+    [AlgebraicGeometry.IsLocallyNoetherian X] (hdim : topologicalKrullDim X ≤ 1)
     (hdelta : schemeDeltaDimension (fieldChowSituation k) p = ((1 : ℤ) : EInt)) (M : X.Modules)
     [SheafOfModules.IsInvertible X.sheaf.obj X.ringCatSheaf.property M]
     [SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} M 1]
@@ -123,7 +125,7 @@ theorem curveDegree_one_eq_cycleDegree_meromorphicDivisorCycle [IsIntegral X]
 over `k`, `ℳ` invertible of rank one and `s` a nonzero element of the stalk of `ℳ` at the generic
 point of `X`, `deg(ℳ) = deg(div(s))`. -/
 theorem curveDegree_one_eq_cycleDegree_meromorphicDivisorCycle_of_isCurve [IsCurve k p]
-    [IsLocallyNoetherian X] (hdim : topologicalKrullDim X ≤ 1) (M : X.Modules)
+    [AlgebraicGeometry.IsLocallyNoetherian X] (hdim : topologicalKrullDim X ≤ 1) (M : X.Modules)
     [SheafOfModules.IsInvertible X.sheaf.obj X.ringCatSheaf.property M]
     [SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} M 1]
     (s : M.presheaf.stalk (genericPoint X)) (hs : s ≠ 0) :
@@ -145,12 +147,12 @@ one, `ℳ` invertible of rank one and `s` a nonzero meromorphic section of `ℳ`
 
 `χ(X, ℳ) = deg(div(s)) + χ(X, 𝒪_X)`. -/
 @[sga "7 X 1.4" "special case"]
-theorem eulerCharacteristic_eq_cycleDegree_meromorphicDivisorCycle_add [IsIntegral X]
-    [IsLocallyNoetherian X] (hdim : topologicalKrullDim X ≤ 1)
+theorem eulerCharacteristic_eq_cycleDegree_meromorphicDivisorCycle_add [AlgebraicGeometry.IsIntegral X]
+    [AlgebraicGeometry.IsLocallyNoetherian X] (hdim : topologicalKrullDim X ≤ 1)
     (hdelta : schemeDeltaDimension (fieldChowSituation k) p = ((1 : ℤ) : EInt)) (M : X.Modules)
     [SheafOfModules.IsInvertible X.sheaf.obj X.ringCatSheaf.property M]
-    [SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} M 1] [M.IsCoherent]
-    [(SheafOfModules.unit X.ringCatSheaf).IsCoherent]
+    [SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} M 1] [(Root.SheafOfModules.IsCoherent M)]
+    [(Root.SheafOfModules.IsCoherent (SheafOfModules.unit X.ringCatSheaf))]
     (s : M.presheaf.stalk (genericPoint X)) (hs : s ≠ 0) :
     eulerCharacteristic k p M =
       cycleDegree (fieldChowSituation k) p (IsLocalRing.closedPoint k)
@@ -167,3 +169,4 @@ theorem eulerCharacteristic_eq_cycleDegree_meromorphicDivisorCycle_add [IsIntegr
 end AlgebraicGeometry
 
 end
+end Stacks

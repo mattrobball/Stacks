@@ -60,20 +60,22 @@ hypotheses at all.
 * [Stacks Project, Tag 0EMY](https://stacks.math.columbia.edu/tag/0EMY)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory TopologicalSpace
+open _root_.CategoryTheory _root_.TopologicalSpace
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] pointTopology
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {X : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (hX : IsAlgebraicSpace B S hS X)
     (hdec : IsDecentSpace B S hS X) (hInt : IsIntegralSpace B S hS X)
-    (hN : HasEtaleLocalProperty B S hS X (fun Y : Scheme.{u} => IsLocallyNoetherian Y))
+    (hN : HasEtaleLocalProperty B S hS X (fun Y : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsLocallyNoetherian Y))
     (Z : PrimeDivisor B S hS X)
 
 /-! ### The Zariski local ring of the generic chart -/
@@ -84,9 +86,9 @@ reduced, the chart being an étale scheme over an integral, hence reduced, algeb
 theorem PrimeDivisor.isReduced_genericChartStalk :
     _root_.IsReduced ((Z.genericChart B S hS hX hdec).scheme.left.obj.presheaf.stalk
       (Z.genericChart B S hS hX hdec).point) :=
-  have : IsReduced (Z.genericChart B S hS hX hdec).scheme.left.obj :=
+  have : AlgebraicGeometry.IsReduced (Z.genericChart B S hS hX hdec).scheme.left.obj :=
     Z.isReduced_chart B S hS hX hInt (Z.genericChart B S hS hX hdec)
-  isReduced_stalk_of_isReduced (Z.genericChart B S hS hX hdec).scheme.left.obj
+  AlgebraicGeometry.isReduced_stalk_of_isReduced (Z.genericChart B S hS hX hdec).scheme.left.obj
     (Z.genericChart B S hS hX hdec).point
 
 include hN in
@@ -95,7 +97,7 @@ Noetherian, the chart being an étale scheme over a locally Noetherian algebraic
 theorem PrimeDivisor.isNoetherianRing_genericChartStalk :
     IsNoetherianRing ((Z.genericChart B S hS hX hdec).scheme.left.obj.presheaf.stalk
       (Z.genericChart B S hS hX hdec).point) :=
-  have : IsLocallyNoetherian (Z.genericChart B S hS hX hdec).scheme.left.obj :=
+  have : AlgebraicGeometry.IsLocallyNoetherian (Z.genericChart B S hS hX hdec).scheme.left.obj :=
     Z.isLocallyNoetherian_chart B S hS hX hN (Z.genericChart B S hS hX hdec)
   inferInstance
 
@@ -108,7 +110,7 @@ theorem PrimeDivisor.ringKrullDim_genericChartStalk_eq_one :
     ringKrullDim ((Z.genericChart B S hS hX hdec).scheme.left.obj.presheaf.stalk
       (Z.genericChart B S hS hX hdec).point) = 1 := by
   have hUetale : (MorphismProperty.inverseImage
-      (@AlgebraicGeometry.Etale.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf (Z.genericChart B S hS hX hdec).toSpace :=
     (isEtale_iff_presheaf_of_yoneda B S hS (Z.genericChart B S hS hX hdec).toSpace).1
       (Z.genericChart B S hS hX hdec).etale_toSpace
@@ -135,9 +137,9 @@ theorem PrimeDivisor.ringKrullDim_genericChartStalk_eq_one :
       (Z.genericPoint B S hS X) hChart
   have hdim1 : localRingDimension B S hS (Z.genericPoint B S hS X) = 1 :=
     (codimension_eq_localRingDimension B S hS hX hdec
-        (IrreducibleCloseds.closureSingleton (Z.genericPoint B S hS X))
+        (TopologicalSpace.IrreducibleCloseds.closureSingleton (Z.genericPoint B S hS X))
         (Z.genericPoint B S hS X)
-        (IrreducibleCloseds.coe_closureSingleton (Z.genericPoint B S hS X)).symm).symm.trans
+        (TopologicalSpace.IrreducibleCloseds.coe_closureSingleton (Z.genericPoint B S hS X)).symm).symm.trans
       (Z.codimension_genericPoint B S hS X)
   rw [← hdimChart, hdim1]
   norm_cast
@@ -149,7 +151,7 @@ section Generic
 variable (R : Type u) [CommRing R]
   [Algebra ((Z.genericChart B S hS hX hdec).scheme.left.obj.presheaf.stalk
     (Z.genericChart B S hS hX hdec).point) R]
-  (hR : B.Contains (Spec (.of R)))
+  (hR : B.Contains (AlgebraicGeometry.Spec (.of R)))
 
 section Henselization
 
@@ -211,11 +213,11 @@ reduced ring `𝒪^h_{X, ξ}`. -/
 theorem PrimeDivisor.hasEtaleLocalProperty_isReduced_genericHenselianSpace
     (hred : _root_.IsReduced R) :
     HasEtaleLocalProperty B S hS (Z.genericHenselianSpace B S hS hX hdec R hR).obj
-      (fun Y : Scheme.{u} => IsReduced Y) :=
+      (fun Y : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsReduced Y) :=
   have : _root_.IsReduced R := hred
   hasEtaleLocalProperty_of_representable B S hS _ _
     ((Z.genericChart B S hS hX hdec).henselianObj R hR) (Iso.refl _)
-    (inferInstanceAs (IsReduced (Spec (.of R))))
+    (inferInstanceAs (AlgebraicGeometry.IsReduced (AlgebraicGeometry.Spec (.of R))))
 
 include hX hdec Z in
 /-- **Hypothesis (a) of Stacks 0ENA for `Spec(𝒪^h_{X, ξ})`.**  Every weakly associated point of
@@ -234,11 +236,11 @@ spectrum of the Noetherian ring `𝒪^h_{X, ξ}`. -/
 theorem PrimeDivisor.hasEtaleLocalProperty_isLocallyNoetherian_genericHenselianSpace
     (hnoeth : IsNoetherianRing R) :
     HasEtaleLocalProperty B S hS (Z.genericHenselianSpace B S hS hX hdec R hR).obj
-      (fun Y : Scheme.{u} => IsLocallyNoetherian Y) :=
+      (fun Y : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsLocallyNoetherian Y) :=
   have : IsNoetherianRing R := hnoeth
   hasEtaleLocalProperty_of_representable B S hS _ _
     ((Z.genericChart B S hS hX hdec).henselianObj R hR) (Iso.refl _)
-    (inferInstanceAs (IsLocallyNoetherian (Spec (.of R))))
+    (inferInstanceAs (AlgebraicGeometry.IsLocallyNoetherian (AlgebraicGeometry.Spec (.of R))))
 
 include hX hdec Z in
 /-- **Hypothesis (b) of Stacks 0ENA for `Spec(𝒪^h_{X, ξ})`.**  The irreducible components of
@@ -284,3 +286,4 @@ end Generic
 end AlgebraicGeometry.Space
 
 end
+end Stacks

@@ -30,20 +30,22 @@ two are pseudo-coherent together.
   `RΓ(h_T, R(h_g)_* N) ≅ RΓ(h_{T'}, N)` over `Γ(T)` for `T`, `T'` affine.
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsLocallyBijective
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 attribute [local instance 10000] HasDerivedCategory.standard
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
-variable {A : Type u} [CommRing A] {Y : Scheme.{u}} (f : Y ⟶ Spec (CommRingCat.of A))
+variable {A : Type u} [CommRing A] {Y : AlgebraicGeometry.Scheme.{u}} (f : Y ⟶ AlgebraicGeometry.Spec (CommRingCat.of A))
 
 /-- **`A`-linear derived global sections are derived sections over `⊤`, with scalars restricted
 along `A ≅ Γ(Spec A, 𝒪) ⟶ Γ(Y, 𝒪_Y)`.** Both are computed on a K-injective representative by
@@ -51,18 +53,18 @@ the same functor. -/
 theorem nonempty_derivedGlobalSectionsOver_iso_restrictScalars (E : DerivedCategory Y.Modules) :
     Nonempty ((derivedGlobalSectionsOver f).obj E ≅
       (ModuleCat.restrictScalars.{u}
-        (Scheme.ΓSpecIso (CommRingCat.of A)).inv.hom).mapDerivedCategory.obj
+        (AlgebraicGeometry.Scheme.ΓSpecIso (CommRingCat.of A)).inv.hom).mapDerivedCategory.obj
         ((ModuleCat.restrictScalars.{u} (f.app ⊤).hom).mapDerivedCategory.obj
           ((derivedSectionsUnbounded Y (f ⁻¹ᵁ ⊤)).obj E))) := by
   have hres := Stacks.Cohomology.Localization.enoughKInjectives (C := Y.Modules)
-  obtain ⟨I, hI, ⟨e⟩⟩ := exists_isKInjective_representative hres E
+  obtain ⟨I, hI, ⟨e⟩⟩ := CategoryTheory.exists_isKInjective_representative hres E
   let F := Stacks.Cohomology.sectionsFunctor Y (f ⁻¹ᵁ ⊤)
   let R₁ := ModuleCat.restrictScalars.{u} (f.app ⊤).hom
-  let R₂ := ModuleCat.restrictScalars.{u} (Scheme.ΓSpecIso (CommRingCat.of A)).inv.hom
+  let R₂ := ModuleCat.restrictScalars.{u} (AlgebraicGeometry.Scheme.ΓSpecIso (CommRingCat.of A)).inv.hom
   let D := derivedSectionsUnbounded Y (f ⁻¹ᵁ ⊤)
-  let eD := rightDerivedObjIso hres F inferInstance D
+  let eD := CategoryTheory.rightDerivedObjIso hres F inferInstance D
     (derivedSectionsUnboundedUnit Y (f ⁻¹ᵁ ⊤)) inferInstance I hI
-  let eG := rightDerivedObjIso hres (globalSectionsOver f) inferInstance
+  let eG := CategoryTheory.rightDerivedObjIso hres (globalSectionsOver f) inferInstance
     (derivedGlobalSectionsOver f) (derivedGlobalSectionsOverUnit f) inferInstance I hI
   exact ⟨(derivedGlobalSectionsOver f).mapIso e.symm ≪≫ eG.symm ≪≫
     DerivedCategory.Q.mapIso (Iso.refl _ : _ ≅ (R₂.mapHomologicalComplex (.up ℤ)).obj
@@ -76,17 +78,18 @@ theorem nonempty_derivedGlobalSectionsOver_iso_restrictScalars (E : DerivedCateg
 end AlgebraicGeometry
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 section General
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S} {T' T : BigFppfOver B S hS}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S} {T' T : BigFppfOver B S hS}
   (g : T' ⟶ T)
 
 /-- **`RΓ(h_T, R(h_g)_* Lε^* Z) ≅ RΓ(T', Z)` over an affine `T`.** The direct image square of
 Stacks 08GH and the unit of Stacks 071Q identify `Rε_*` of the left side with `Rg_{0,*} Z`; the
 affine comparison of derived sections across `ε` and Stacks 0D5W on the scheme side finish. -/
 theorem nonempty_representedAffineDerivedSections_pushforward_iso
-    [IsAffine ((BigFppfOver.toScheme B S hS).obj T)]
+    [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj T)]
     (hfqc : IsQuasiCompact B S hS (schemeSpaceMap g).hom)
     (hfqs : IsQuasiSeparated B S hS (schemeSpaceMap g).hom)
     (Z : DerivedCategory (representedSchemeRepresentedZariskiRingedToposHom B S hS T').Modules)
@@ -114,9 +117,9 @@ theorem nonempty_representedAffineDerivedSections_pushforward_iso
       (RingedSpace.derivedPushforward (B.inclusion.map g.left).toLRSHom.toShHom).obj Z :=
     (representedDerivedPushforwardSquareIso g).app Z ≪≫
       (Stacks.Cohomology.DerivedPushforward.derivedPushforward
-          (X := (representedSchemeRepresentedZariskiRingedToposHom B S hS T').zariskiRingedTopos)
-          (Y := (representedSchemeRepresentedZariskiRingedToposHom B S hS T).zariskiRingedTopos)
-          (B.inclusion.map g.left).zariskiRingedToposHom).mapIso
+          (X := (AlgebraicGeometry.Scheme.zariskiRingedTopos (representedSchemeRepresentedZariskiRingedToposHom B S hS T')))
+          (Y := (AlgebraicGeometry.Scheme.zariskiRingedTopos (representedSchemeRepresentedZariskiRingedToposHom B S hS T)))
+          (AlgebraicGeometry.Scheme.Hom.zariskiRingedToposHom (B.inclusion.map g.left))).mapIso
         (asIso ((representedZariskiDerivedAdjunction B S hS T').unit.app Z)).symm ≪≫
       (Scheme.Hom.zariskiDerivedPushforwardIso (B.inclusion.map g.left)).app Z
   exact ⟨(representedAffineDerivedSections B S hS T).mapIso
@@ -130,8 +133,8 @@ attribute [local instance 5000] SmallEtale.instHasSheafify SmallEtale.instWEqual
 `g : T' ⟶ T` with `T` and `T'` affine and `N ∈ D_QCoh(𝒪_{h_{T'}})`: write `N = Lε^*Rε_*N`
 (Stacks 071Q) and compare both sides with the Zariski `RΓ(T', Rε_*N)`. -/
 theorem nonempty_representedAffineDerivedSections_representedSpaceMap_iso
-    [IsAffine ((BigFppfOver.toScheme B S hS).obj T)]
-    [IsAffine ((BigFppfOver.toScheme B S hS).obj T')]
+    [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj T)]
+    [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj T')]
     (hfqc : IsQuasiCompact B S hS (schemeSpaceMap g).hom)
     (hfqs : IsQuasiSeparated B S hS (schemeSpaceMap g).hom)
     (N : DerivedCategory (SheafOfModules.{u} (ringedToposStructureRingSheaf B S hS
@@ -157,14 +160,14 @@ end General
 
 section SpecBase
 
-variable {B : BigFppfSite.{u}} {A : Type u} [CommRing A] {hA : B.Contains (Spec (CommRingCat.of A))}
-  {T' : BigFppfOver B (Spec (CommRingCat.of A)) hA}
+variable {B : BigFppfSite.{u}} {A : Type u} [CommRing A] {hA : B.Contains (AlgebraicGeometry.Spec (CommRingCat.of A))}
+  {T' : BigFppfOver B (AlgebraicGeometry.Spec (CommRingCat.of A)) hA}
 
 /-- The base `Spec A`, as an object of its own big fppf site, is affine. -/
 instance isAffine_toScheme_baseSiteObj_spec :
-    IsAffine ((BigFppfOver.toScheme B (Spec (CommRingCat.of A)) hA).obj
-      (baseSiteObj B (Spec (CommRingCat.of A)) hA)) :=
-  inferInstanceAs (IsAffine (Spec (CommRingCat.of A)))
+    AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B (AlgebraicGeometry.Spec (CommRingCat.of A)) hA).obj
+      (baseSiteObj B (AlgebraicGeometry.Spec (CommRingCat.of A)) hA)) :=
+  inferInstanceAs (AlgebraicGeometry.IsAffine (AlgebraicGeometry.Spec (CommRingCat.of A)))
 
 /-- Pseudo-coherence is invariant under isomorphism in the derived category. -/
 private theorem isPseudoCoherent_iff_of_iso {R : Type*} [Ring R]
@@ -178,7 +181,7 @@ private theorem isPseudoCoherent_iff_of_iso {R : Type*} [Ring R]
 `Z ∈ D_QCoh(𝒪_{T'})`, the complex `RΓ(Spec A, R(h_g)_* Lε^* Z)` of the algebraic spaces is
 pseudo-coherent exactly when the `A`-linear `RΓ(T', Z)` is. -/
 theorem isPseudoCoherent_representedAffineDerivedSections_pushforward_iff
-    (g : T' ⟶ baseSiteObj B (Spec (CommRingCat.of A)) hA)
+    (g : T' ⟶ baseSiteObj B (AlgebraicGeometry.Spec (CommRingCat.of A)) hA)
     (hfqc : IsQuasiCompact B _ hA (schemeSpaceMap g).hom)
     (hfqs : IsQuasiSeparated B _ hA (schemeSpaceMap g).hom)
     (Z : DerivedCategory (representedSchemeRepresentedZariskiRingedToposHom B _ hA T').Modules)
@@ -192,8 +195,8 @@ theorem isPseudoCoherent_representedAffineDerivedSections_pushforward_iff
   obtain ⟨e₁⟩ := nonempty_representedAffineDerivedSections_pushforward_iso g hfqc hfqs Z hZ
   obtain ⟨e₂⟩ := nonempty_derivedGlobalSectionsOver_iso_restrictScalars
     (B.inclusion.map g.left) Z
-  let e : A ≃+* Γ(Spec (CommRingCat.of A), ⊤) :=
-    (Scheme.ΓSpecIso (CommRingCat.of A)).symm.commRingCatIsoToRingEquiv
+  let e : A ≃+* Γ(AlgebraicGeometry.Spec (CommRingCat.of A), ⊤) :=
+    (AlgebraicGeometry.Scheme.ΓSpecIso (CommRingCat.of A)).symm.commRingCatIsoToRingEquiv
   exact (isPseudoCoherent_iff_of_iso e₁).trans
     ((StacksDraft.PseudoCoherence.pseudoCoherent_iff_of_ringEquiv e _).2.trans
       (isPseudoCoherent_iff_of_iso e₂.symm))
@@ -202,8 +205,8 @@ theorem isPseudoCoherent_representedAffineDerivedSections_pushforward_iff
 with the morphism of schemes of `g` named, so that it can be instantiated where that morphism
 has another spelling. -/
 theorem isPseudoCoherent_representedAffineDerivedSections_pushforward_iff_of_eq
-    (g : T' ⟶ baseSiteObj B (Spec (CommRingCat.of A)) hA)
-    (f : representedSchemeRepresentedZariskiRingedToposHom B _ hA T' ⟶ Spec (CommRingCat.of A))
+    (g : T' ⟶ baseSiteObj B (AlgebraicGeometry.Spec (CommRingCat.of A)) hA)
+    (f : representedSchemeRepresentedZariskiRingedToposHom B _ hA T' ⟶ AlgebraicGeometry.Spec (CommRingCat.of A))
         (hf : B.inclusion.map g.left = f)
     (hfqc : IsQuasiCompact B _ hA (schemeSpaceMap g).hom)
     (hfqs : IsQuasiSeparated B _ hA (schemeSpaceMap g).hom)
@@ -222,3 +225,4 @@ end SpecBase
 end AlgebraicGeometry.Space
 
 end
+end Stacks

@@ -63,13 +63,13 @@ homogeneous of positive degree, given a generator of `𝒪(t)` over `D₊(f)`, t
 theorem exists_dvd_of_generatorSections {dF : ℕ} {f : MvPolynomial (Fin 2) k}
     (hf : f ∈ grading k dF) (hdF : 0 < dF) (t : ℤ)
     (s : GeneratorSections (AlgebraicGeometry.Proj (grading k)).toRingedSpace
-      (associatedModuleSheaf (grading k)
-        (twistGrading (S := MvPolynomial (Fin 2) k) (grading k) t))
+      (AlgebraicGeometry.ProjectiveSpectrum.Proj.associatedModuleSheaf (grading k)
+        (AlgebraicGeometry.ProjectiveSpectrum.Proj.twistGrading (S := MvPolynomial (Fin 2) k) (grading k) t))
       (ProjectiveSpectrum.basicOpen (grading k) f)) :
     ∃ (n : ℕ) (h : MvPolynomial (Fin 2) k),
-      h ∈ integerGrading (S := MvPolynomial (Fin 2) k) (grading k) (((n * dF : ℕ) : ℤ) + t) ∧
+      h ∈ AlgebraicGeometry.ProjectiveSpectrum.Proj.integerGrading (S := MvPolynomial (Fin 2) k) (grading k) (((n * dF : ℕ) : ℤ) + t) ∧
       ∀ (j : ℕ) (x : MvPolynomial (Fin 2) k),
-        x ∈ integerGrading (S := MvPolynomial (Fin 2) k) (grading k) (((j * dF : ℕ) : ℤ) + t) →
+        x ∈ AlgebraicGeometry.ProjectiveSpectrum.Proj.integerGrading (S := MvPolynomial (Fin 2) k) (grading k) (((j * dF : ℕ) : ℤ) + t) →
         ∃ N : ℕ, h ∣ x * f ^ N := by
   classical
   let inst := Module.compHom (R := Localization.Away f)
@@ -77,33 +77,33 @@ theorem exists_dvd_of_generatorSections {dF : ℕ} {f : MvPolynomial (Fin 2) k}
     (algebraMap (HomogeneousLocalization.Away (grading k) f) (Localization.Away f))
   have hself := Stacks.SheafOfModules.generator_restrict_self
     (X := (AlgebraicGeometry.Proj (grading k)).toRingedSpace)
-    (associatedModuleSheaf (grading k)
-      (twistGrading (S := MvPolynomial (Fin 2) k) (grading k) t))
+    (AlgebraicGeometry.ProjectiveSpectrum.Proj.associatedModuleSheaf (grading k)
+      (AlgebraicGeometry.ProjectiveSpectrum.Proj.twistGrading (S := MvPolynomial (Fin 2) k) (grading k) t))
     (ProjectiveSpectrum.basicOpen (grading k) f) s
   have hsurj := (s.property (ProjectiveSpectrum.basicOpen (grading k) f) le_rfl).surjective
   simp only [hself] at hsurj
-  have E : ↑((associatedModuleSheaf (grading k)
-        (twistGrading (S := MvPolynomial (Fin 2) k) (grading k) t)).val.obj
+  have E : ↑((AlgebraicGeometry.ProjectiveSpectrum.Proj.associatedModuleSheaf (grading k)
+        (AlgebraicGeometry.ProjectiveSpectrum.Proj.twistGrading (S := MvPolynomial (Fin 2) k) (grading k) t)).val.obj
         (op (ProjectiveSpectrum.basicOpen (grading k) f)))
       ≃ₗ[HomogeneousLocalization.Away (grading k) f]
       ↥(GradedModuleDegreeZeroLocalization (grading k)
-        (twistGrading (S := MvPolynomial (Fin 2) k) (grading k) t) f) :=
-    associatedModuleSheafStandardOpenEquiv (grading k)
-      (twistGrading (S := MvPolynomial (Fin 2) k) (grading k) t) hf hdF
+        (AlgebraicGeometry.ProjectiveSpectrum.Proj.twistGrading (S := MvPolynomial (Fin 2) k) (grading k) t) f) :=
+    AlgebraicGeometry.ProjectiveSpectrum.Proj.associatedModuleSheafStandardOpenEquiv (grading k)
+      (AlgebraicGeometry.ProjectiveSpectrum.Proj.twistGrading (S := MvPolynomial (Fin 2) k) (grading k) t) hf hdF
   obtain ⟨n, h, hh, hgen⟩ := (mem_awayGrading (grading k)).mp
     ((mem_degreeZeroLocalization_twistGrading_iff (grading k) hf t _).mp (E s.val).property)
   refine ⟨n, h, hh, fun j x hx => ?_⟩
   have hz : (LocalizedModule.mk x ⟨f ^ j, ⟨j, rfl⟩⟩ :
         LocalizedModule.Away f (MvPolynomial (Fin 2) k)) ∈
       GradedModuleDegreeZeroLocalization (grading k)
-        (twistGrading (S := MvPolynomial (Fin 2) k) (grading k) t) f :=
+        (AlgebraicGeometry.ProjectiveSpectrum.Proj.twistGrading (S := MvPolynomial (Fin 2) k) (grading k) t) f :=
     (mem_degreeZeroLocalization_twistGrading_iff (grading k) hf t _).mpr
       ((mem_awayGrading (grading k)).mpr ⟨j, x, hx, rfl⟩)
   obtain ⟨r, hr⟩ := hsurj (E.symm ⟨_, hz⟩)
   obtain ⟨a, rfl⟩ := surjective_awayToSection hf hdF r
   obtain ⟨i, p, hp, rfl⟩ := HomogeneousLocalization.Away.mk_surjective (grading k) hf a
   have hkey : (⟨_, hz⟩ : GradedModuleDegreeZeroLocalization (grading k)
-      (twistGrading (S := MvPolynomial (Fin 2) k) (grading k) t) f) =
+      (AlgebraicGeometry.ProjectiveSpectrum.Proj.twistGrading (S := MvPolynomial (Fin 2) k) (grading k) t) f) =
       HomogeneousLocalization.Away.mk (grading k) hf i p hp • E s.val := by
     refine E.symm.injective (hr.symm.trans ?_)
     exact ((map_smul E.symm (HomogeneousLocalization.Away.mk (grading k) hf i p hp)

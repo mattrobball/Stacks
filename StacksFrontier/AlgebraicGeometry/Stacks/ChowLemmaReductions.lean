@@ -39,15 +39,17 @@ conclusion and proves the reductions of the source's proof which only move the c
 * [Stacks Project, Tag 050C](https://stacks.math.columbia.edu/tag/050C)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u w
 
 namespace AlgebraicGeometry.Stack.AlgebraicStacks
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **The conclusion of Chow's lemma (Stacks 0CQ8)** for a 1-morphism `f : 𝒳 ⟶ Y` from an
 algebraic stack to an algebraic space: there are algebraic spaces `X` and `X̄`, a proper
@@ -153,3 +155,4 @@ theorem HasChowCover.of_forall_isReducedStack
 end AlgebraicGeometry.Stack.AlgebraicStacks
 
 end
+end Stacks

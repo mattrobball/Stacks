@@ -27,22 +27,24 @@ the two readings agree for every model.
 * [Stacks Project, Tag 0DM3](https://stacks.math.columbia.edu/tag/0DM3)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u
 
 namespace AlgebraicGeometry.Space.QuotSitePresheafModel
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S} {D : QuotSituation B S hS}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S} {D : QuotSituation B S hS}
 
 /-- **A chart condition on `Quot_{F/X/B} ⟶ B` does not see the choice of a model.** For every
 model `M` of the Quot presheaf in the universe of the site and every property `P` of scheme
 morphisms, `P` holds on every étale chart of the morphism to `B` of the Quot presheaf (charts
 read through `CategoryTheory.uliftYoneda`) exactly when it holds on every étale chart of the
 morphism `M ⟶ B`. -/
-theorem holdsOnEveryEtaleChartULift_quotSitePresheafToBase_iff (P : MorphismProperty Scheme.{u})
+theorem holdsOnEveryEtaleChartULift_quotSitePresheafToBase_iff (P : MorphismProperty AlgebraicGeometry.Scheme.{u})
     (M : QuotSitePresheafModel D) :
     HoldsOnEveryEtaleChartULift.{u + 1} B S hS P D.quotSitePresheafToBase ↔
       HoldsOnEveryEtaleChart B S hS P M.toBase := by
@@ -54,3 +56,4 @@ theorem holdsOnEveryEtaleChartULift_quotSitePresheafToBase_iff (P : MorphismProp
 end AlgebraicGeometry.Space.QuotSitePresheafModel
 
 end
+end Stacks

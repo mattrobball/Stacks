@@ -45,11 +45,13 @@ map.
 
 @[expose] public section
 
-open CategoryTheory
+namespace Stacks
+open _root_.CategoryTheory
 
 universe t a v₁ u₁
 
 namespace SheafOfModules.GradedAlgebra
+open scoped _root_.SheafOfModules
 
 variable {C : Type u₁} [Category.{v₁} C] {J : GrothendieckTopology C} {R : Sheaf J RingCat.{t}}
   {M N : SheafOfModules.{a} R} {A B : GradedAlgebra.{t, a} R}
@@ -77,3 +79,4 @@ theorem IsExteriorAlgebra.isIso_desc_app {ι : M ⟶ A.piece 1} {κ : N ⟶ B.pi
   (hA.pieceIsoOfIso hB c hc n).isIso_hom
 
 end SheafOfModules.GradedAlgebra
+end Stacks

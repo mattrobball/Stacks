@@ -69,8 +69,8 @@ registered under Tag 0F0G: the reduction takes Tags 095T, 095U and 0F12 as hypot
 -/
 
 attribute [local instance high]
-  AlgebraicGeometry.Scheme.hasSheafify_smallEtaleTopology
-  AlgebraicGeometry.Scheme.wEqualsLocallyBijective_smallEtaleTopology
+  Stacks.AlgebraicGeometry.Scheme.hasSheafify_smallEtaleTopology
+  Stacks.AlgebraicGeometry.Scheme.wEqualsLocallyBijective_smallEtaleTopology
 
 @[expose] public section
 
@@ -220,7 +220,7 @@ theorem isIso_etaleModuleProjectionFormulaMap_of_isProper (hΛ : IsAddTorsion Λ
     exact isIso_etaleModuleDerivedBaseChange_app_of_isIso.{u, r} Λ f y _ _ _ M
       (isIso_etaleAbelianDerivedBaseChange_forget_of_isProper.{u, r} Λ hn h095T h095U sq hn0 M)
   have : IsProper (pullback.snd f y) := inferInstance
-  obtain ⟨N, hN⟩ := exists_topologicalKrullDim_fiber_le (pullback.snd f y)
+  obtain ⟨N, hN⟩ := AlgebraicGeometry.exists_topologicalKrullDim_fiber_le (pullback.snd f y)
   exact isIso_map_etaleModuleProjectionFormulaMap_of_isIso.{u, r} Λ f y (pullback.fst f y)
     (pullback.snd f y) _ rfl pullback.condition E K (hbc E) (hbc _)
     (h0F12 (pullback.snd f y) ⟨2 * N, fun F hF q hq ↦ h095U _ N hN F hF q hq⟩ _ _)

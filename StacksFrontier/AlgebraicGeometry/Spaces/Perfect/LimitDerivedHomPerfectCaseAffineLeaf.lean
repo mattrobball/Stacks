@@ -53,15 +53,17 @@ the tag's two universe restrictions live; nothing in this file supplies it.
 * [Stacks Project, Situation 75.24.1 (Tag 09RH)](https://stacks.math.columbia.edu/tag/09RH)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.additive_shiftFunctor_spaceDerivedCategory
 attribute [local instance 10000] AlgebraicGeometry.Space.modules_abelian
 attribute [local instance] AlgebraicGeometry.Space.pretriangulated_spaceDerivedCategory
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 universe v u
 
@@ -74,8 +76,8 @@ attribute [local instance] etaleModulePullback_additive preservesFiniteLimits_et
 
 namespace DescentSituation
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
-  {hZ : B.Contains (⊤_ Scheme.{u})} {I : Type v} [Preorder I] [IsDirected I (· ≤ ·)]
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
+  {hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u})} {I : Type v} [Preorder I] [IsDirected I (· ≤ ·)]
   {D : DescentSituation B S hS hZ I} {U : AlgebraicSpaces B S hS}
 
 /-- **Stacks 09RI, reduced to the affine leaf, with the leaf hypothesis read as
@@ -90,7 +92,7 @@ theorem isColim_of_shiftedIsColim_affineBaseChange
     (E₀ K₀ : derivedModules B S hS (D.stage D.base))
     (hleaf : ∀ {V : AlgebraicSpaces B S hS} (u : V ⟶ D.stage D.base)
       (hu : IsEtale B S hS u.hom), IsAffineSpace B S hS V.obj →
-        PullbackData.LimitSystem.ShiftedIsColim (baseChangeSystem u)
+        CategoryTheory.PullbackData.LimitSystem.ShiftedIsColim (baseChangeSystem u)
           (smallEtaleDerivedPullbackData B S hS)
           ((etaleModulePullback.{u, u} B S hS u hu).mapDerivedCategory.obj E₀)
           ((smallEtaleDerivedModulePullback B S hS u).obj K₀)) :
@@ -107,9 +109,9 @@ closure of the class of first arguments under finite biproducts
 (`CategoryTheory.PullbackData.LimitSystem.ShiftedIsColim.biprod`) does not reach it. -/
 theorem shiftedIsColim_baseChangeSystem_of_retract (u : U ⟶ D.stage D.base)
     {A C K : derivedModules B S hS U} (h : Retract A C)
-    (hC : PullbackData.LimitSystem.ShiftedIsColim (baseChangeSystem u)
+    (hC : CategoryTheory.PullbackData.LimitSystem.ShiftedIsColim (baseChangeSystem u)
       (smallEtaleDerivedPullbackData B S hS) C K) :
-    PullbackData.LimitSystem.ShiftedIsColim (baseChangeSystem u)
+    CategoryTheory.PullbackData.LimitSystem.ShiftedIsColim (baseChangeSystem u)
       (smallEtaleDerivedPullbackData B S hS) A K :=
   hC.of_retract (smallEtaleDerivedPullbackData_isCoherent B S hS) h
 
@@ -117,11 +119,11 @@ theorem shiftedIsColim_baseChangeSystem_of_retract (u : U ⟶ D.stage D.base)
 `A ⊞ A' ≅ C`**, the form in which a dévissage over an affine base meets it. -/
 theorem shiftedIsColim_baseChangeSystem_of_biprod_iso (u : U ⟶ D.stage D.base)
     {A A' C K : derivedModules B S hS U} (e : A ⊞ A' ≅ C)
-    (hC : PullbackData.LimitSystem.ShiftedIsColim (baseChangeSystem u)
+    (hC : CategoryTheory.PullbackData.LimitSystem.ShiftedIsColim (baseChangeSystem u)
       (smallEtaleDerivedPullbackData B S hS) C K) :
-    PullbackData.LimitSystem.ShiftedIsColim (baseChangeSystem u)
+    CategoryTheory.PullbackData.LimitSystem.ShiftedIsColim (baseChangeSystem u)
       (smallEtaleDerivedPullbackData B S hS) A K :=
-  PullbackData.LimitSystem.ShiftedIsColim.of_biprod_iso
+  CategoryTheory.PullbackData.LimitSystem.ShiftedIsColim.of_biprod_iso
     (smallEtaleDerivedPullbackData_isCoherent B S hS) e hC
 
 end DescentSituation
@@ -129,3 +131,4 @@ end DescentSituation
 end AlgebraicGeometry.Space
 
 end
+end Stacks

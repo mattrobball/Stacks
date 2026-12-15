@@ -47,17 +47,19 @@ triangle, so only its existence is asserted.
 * [Stacks Project 0GM4](https://stacks.math.columbia.edu/tag/0GM4)
 -/
 
+namespace Stacks
 @[expose] public section
 
 universe w' w v u
 
 namespace DerivedCategory
+open scoped _root_.DerivedCategory
 
 /-! ### Splitting a bounded complex into its cohomologies -/
 
 section
 
-open CategoryTheory Limits Pretriangulated Triangulated
+open _root_.CategoryTheory Limits Pretriangulated _root_.CategoryTheory.Triangulated
 
 variable {D : Type u} [Category.{v} D] [HasZeroMorphisms D]
 
@@ -72,7 +74,7 @@ end
 
 section
 
-open CategoryTheory Limits
+open _root_.CategoryTheory Limits
 
 variable {D : Type u} [Category.{v} D] [Preadditive D] [HasFiniteBiproducts D]
   [HasBinaryBiproducts D]
@@ -135,7 +137,7 @@ end
 
 section
 
-open CategoryTheory Limits Pretriangulated Triangulated
+open _root_.CategoryTheory Limits Pretriangulated _root_.CategoryTheory.Triangulated
 
 variable {C : Type u} [Category.{v} C] [Abelian C] [HasDerivedCategory.{w} C]
 
@@ -144,16 +146,16 @@ isomorphism on `H^i` for `i < b`. -/
 private lemma isIso_homologyFunctor_map_of_isGE {L K M : DerivedCategory C} (u : L ⟶ K)
     (v : K ⟶ M) (w : M ⟶ L⟦(1 : ℤ)⟧)
     (hT : Triangle.mk u v w ∈ distTriang (DerivedCategory C)) (i b : ℤ) (hi : i < b)
-    [M.IsGE b] : IsIso ((homologyFunctor C i).map u) := by
-  have h₁ := HomologySequence.mono_homologyMap_mor₁_iff (Triangle.mk u v w) hT (i - 1) i (by omega)
-  have h₂ := HomologySequence.epi_homologyMap_mor₁_iff (Triangle.mk u v w) hT i
+    [M.IsGE b] : IsIso ((_root_.DerivedCategory.homologyFunctor C i).map u) := by
+  have h₁ := _root_.DerivedCategory.HomologySequence.mono_homologyMap_mor₁_iff (Triangle.mk u v w) hT (i - 1) i (by omega)
+  have h₂ := _root_.DerivedCategory.HomologySequence.epi_homologyMap_mor₁_iff (Triangle.mk u v w) hT i
   dsimp at h₁ h₂
-  have : Mono ((homologyFunctor C i).map u) := by
+  have : Mono ((_root_.DerivedCategory.homologyFunctor C i).map u) := by
     rw [h₁]
-    exact (isZero_of_isGE M b (i - 1) (by omega)).eq_of_src _ _
-  have : Epi ((homologyFunctor C i).map u) := by
+    exact (_root_.DerivedCategory.isZero_of_isGE M b (i - 1) (by omega)).eq_of_src _ _
+  have : Epi ((_root_.DerivedCategory.homologyFunctor C i).map u) := by
     rw [h₂]
-    exact (isZero_of_isGE M b i hi).eq_of_tgt _ _
+    exact (_root_.DerivedCategory.isZero_of_isGE M b i hi).eq_of_tgt _ _
   exact isIso_of_mono_of_epi _
 
 /-- If the first object of a distinguished triangle is `≤ a`, the second morphism is an
@@ -161,47 +163,47 @@ isomorphism on `H^i` for `a < i`. -/
 private lemma isIso_homologyFunctor_map_of_isLE {L K M : DerivedCategory C} (u : L ⟶ K)
     (v : K ⟶ M) (w : M ⟶ L⟦(1 : ℤ)⟧)
     (hT : Triangle.mk u v w ∈ distTriang (DerivedCategory C)) (i a : ℤ) (hi : a < i)
-    [L.IsLE a] : IsIso ((homologyFunctor C i).map v) := by
-  have h₁ := HomologySequence.mono_homologyMap_mor₂_iff (Triangle.mk u v w) hT i
-  have h₂ := HomologySequence.epi_homologyMap_mor₂_iff (Triangle.mk u v w) hT i (i + 1) (by omega)
+    [L.IsLE a] : IsIso ((_root_.DerivedCategory.homologyFunctor C i).map v) := by
+  have h₁ := _root_.DerivedCategory.HomologySequence.mono_homologyMap_mor₂_iff (Triangle.mk u v w) hT i
+  have h₂ := _root_.DerivedCategory.HomologySequence.epi_homologyMap_mor₂_iff (Triangle.mk u v w) hT i (i + 1) (by omega)
   dsimp at h₁ h₂
-  have : Mono ((homologyFunctor C i).map v) := by
+  have : Mono ((_root_.DerivedCategory.homologyFunctor C i).map v) := by
     rw [h₁]
-    exact (isZero_of_isLE L a i hi).eq_of_src _ _
-  have : Epi ((homologyFunctor C i).map v) := by
+    exact (_root_.DerivedCategory.isZero_of_isLE L a i hi).eq_of_src _ _
+  have : Epi ((_root_.DerivedCategory.homologyFunctor C i).map v) := by
     rw [h₂]
-    exact (isZero_of_isLE L a (i + 1) (by omega)).eq_of_tgt _ _
+    exact (_root_.DerivedCategory.isZero_of_isLE L a (i + 1) (by omega)).eq_of_tgt _ _
   exact isIso_of_mono_of_epi _
 
 /-- The truncation `τ_{< b}K ⟶ K` is an isomorphism on `H^i` for `i < b`. -/
 private noncomputable def homologyTruncLTIso (K : DerivedCategory C) (i b : ℤ) (hi : i < b) :
-    (homologyFunctor C i).obj ((TStructure.t.truncLT b).obj K) ≅ (homologyFunctor C i).obj K :=
-  have := isIso_homologyFunctor_map_of_isGE ((TStructure.t.truncLTι b).app K)
-    ((TStructure.t.truncGEπ b).app K) ((TStructure.t.truncGEδLT b).app K)
-    (TStructure.t.triangleLTGE_distinguished b K) i b hi
-  asIso ((homologyFunctor C i).map ((TStructure.t.truncLTι b).app K))
+    (_root_.DerivedCategory.homologyFunctor C i).obj ((_root_.DerivedCategory.TStructure.t.truncLT b).obj K) ≅ (_root_.DerivedCategory.homologyFunctor C i).obj K :=
+  have := isIso_homologyFunctor_map_of_isGE ((_root_.DerivedCategory.TStructure.t.truncLTι b).app K)
+    ((_root_.DerivedCategory.TStructure.t.truncGEπ b).app K) ((_root_.DerivedCategory.TStructure.t.truncGEδLT b).app K)
+    (_root_.DerivedCategory.TStructure.t.triangleLTGE_distinguished b K) i b hi
+  asIso ((_root_.DerivedCategory.homologyFunctor C i).map ((_root_.DerivedCategory.TStructure.t.truncLTι b).app K))
 
 /-- The truncation `K ⟶ τ_{≥ b}K` is an isomorphism on `H^b`. -/
 private noncomputable def homologyTruncGEIso (K : DerivedCategory C) (b : ℤ) :
-    (homologyFunctor C b).obj ((TStructure.t.truncGE b).obj K) ≅ (homologyFunctor C b).obj K :=
-  have := isIso_homologyFunctor_map_of_isLE ((TStructure.t.truncLTι b).app K)
-    ((TStructure.t.truncGEπ b).app K) ((TStructure.t.truncGEδLT b).app K)
-    (TStructure.t.triangleLTGE_distinguished b K) b (b - 1) (by omega)
-  (asIso ((homologyFunctor C b).map ((TStructure.t.truncGEπ b).app K))).symm
+    (_root_.DerivedCategory.homologyFunctor C b).obj ((_root_.DerivedCategory.TStructure.t.truncGE b).obj K) ≅ (_root_.DerivedCategory.homologyFunctor C b).obj K :=
+  have := isIso_homologyFunctor_map_of_isLE ((_root_.DerivedCategory.TStructure.t.truncLTι b).app K)
+    ((_root_.DerivedCategory.TStructure.t.truncGEπ b).app K) ((_root_.DerivedCategory.TStructure.t.truncGEδLT b).app K)
+    (_root_.DerivedCategory.TStructure.t.triangleLTGE_distinguished b K) b (b - 1) (by omega)
+  (asIso ((_root_.DerivedCategory.homologyFunctor C b).map ((_root_.DerivedCategory.TStructure.t.truncGEπ b).app K))).symm
 
 /-- The cohomology of `X[1]` in degree `j` is the cohomology of `X` in degree `1 + j`. -/
 private noncomputable def homologyShiftIso (X : DerivedCategory C) (j k : ℤ) (h : 1 + j = k) :
-    (homologyFunctor C j).obj (X⟦(1 : ℤ)⟧) ≅ (homologyFunctor C k).obj X :=
-  ((homologyFunctor C 0).shiftIso 1 j k h).app X
+    (_root_.DerivedCategory.homologyFunctor C j).obj (X⟦(1 : ℤ)⟧) ≅ (_root_.DerivedCategory.homologyFunctor C k).obj X :=
+  ((_root_.DerivedCategory.homologyFunctor C 0).shiftIso 1 j k h).app X
 
 /-- An object of the derived category which is cohomologically concentrated in degree `j` is
 its `j`-th cohomology placed in degree `j`. -/
 private lemma nonempty_iso_singleFunctor_obj_homology (Z : DerivedCategory C) (j : ℤ)
     [Z.IsGE j] [Z.IsLE j] :
-    Nonempty (Z ≅ (singleFunctor C j).obj ((homologyFunctor C j).obj Z)) := by
-  obtain ⟨W, ⟨e⟩⟩ := exists_iso_singleFunctor_obj_of_isGE_of_isLE Z j
-  exact ⟨e ≪≫ (singleFunctor C j).mapIso (((homologyFunctor C j).mapIso e ≪≫
-    (singleFunctorCompHomologyFunctorIso (C := C) j).app W).symm)⟩
+    Nonempty (Z ≅ (_root_.DerivedCategory.singleFunctor C j).obj ((_root_.DerivedCategory.homologyFunctor C j).obj Z)) := by
+  obtain ⟨W, ⟨e⟩⟩ := _root_.DerivedCategory.exists_iso_singleFunctor_obj_of_isGE_of_isLE Z j
+  exact ⟨e ≪≫ (_root_.DerivedCategory.singleFunctor C j).mapIso (((_root_.DerivedCategory.homologyFunctor C j).mapIso e ≪≫
+    (_root_.DerivedCategory.singleFunctorCompHomologyFunctorIso (C := C) j).app W).symm)⟩
 
 /-- A distinguished triangle with vanishing connecting morphism is split: this is
 [Stacks, Tag 05QT]. -/
@@ -210,18 +212,18 @@ private lemma nonempty_iso_biprod_of_mor₃_eq_zero (T : Triangle (DerivedCatego
     Nonempty (T.obj₂ ≅ T.obj₁ ⊞ T.obj₃) := by
   have := T.epi₂ hT h
   have := isSplitEpi_of_epi T.mor₂
-  have := isIso_biprod_desc_of_distTriang T hT (section_ T.mor₂) (IsSplitEpi.id T.mor₂)
+  have := CategoryTheory.Pretriangulated.isIso_biprod_desc_of_distTriang T hT (section_ T.mor₂) (IsSplitEpi.id T.mor₂)
   exact ⟨(asIso (biprod.desc T.mor₁ (section_ T.mor₂))).symm⟩
 
 /-- A morphism into an object concentrated in a single degree vanishes as soon as morphisms
 into that degree's cohomology, placed in that degree, vanish. -/
 private lemma hom_eq_zero_of_isGE_of_isLE (X Z Z' : DerivedCategory C) (j : ℤ)
     [Z.IsGE j] [Z.IsLE j]
-    (e : (homologyFunctor C j).obj Z ≅ (homologyFunctor C j).obj Z')
-    (hyp : ∀ g : X ⟶ (singleFunctor C j).obj ((homologyFunctor C j).obj Z'), g = 0)
+    (e : (_root_.DerivedCategory.homologyFunctor C j).obj Z ≅ (_root_.DerivedCategory.homologyFunctor C j).obj Z')
+    (hyp : ∀ g : X ⟶ (_root_.DerivedCategory.singleFunctor C j).obj ((_root_.DerivedCategory.homologyFunctor C j).obj Z'), g = 0)
     (f : X ⟶ Z) : f = 0 :=
   (nonempty_iso_singleFunctor_obj_homology Z j).elim fun e' =>
-    hom_eq_zero_of_iso (Iso.refl X) (e' ≪≫ (singleFunctor C j).mapIso e) hyp f
+    hom_eq_zero_of_iso (Iso.refl X) (e' ≪≫ (_root_.DerivedCategory.singleFunctor C j).mapIso e) hyp f
 
 /-- The induction on the amplitude of `Y` behind
 `hom_eq_zero_of_forall_hom_singleFunctor_obj_homology_eq_zero`: the case `b ≤ a + n`. -/
@@ -229,28 +231,28 @@ private lemma hom_eq_zero_of_forall_hom_singleFunctor_obj_homology_eq_zero_aux
     (X : DerivedCategory C) (n : ℕ) :
     ∀ (a b : ℤ) (Y : DerivedCategory C), b ≤ a + n → ∀ [Y.IsGE a] [Y.IsLE b],
       (∀ (j : ℤ), a ≤ j → j ≤ b →
-        ∀ (g : X ⟶ (singleFunctor C j).obj ((homologyFunctor C j).obj Y)), g = 0) →
+        ∀ (g : X ⟶ (_root_.DerivedCategory.singleFunctor C j).obj ((_root_.DerivedCategory.homologyFunctor C j).obj Y)), g = 0) →
       ∀ (f : X ⟶ Y), f = 0 := by
   induction n with
   | zero =>
       intro a b Y hb _ _ hyp f
       rcases lt_or_ge b a with hba | hba
-      · exact (TStructure.t.isZero Y b a hba).eq_of_tgt _ _
+      · exact (_root_.DerivedCategory.TStructure.t.isZero Y b a hba).eq_of_tgt _ _
       · have hab : a = b := by omega
         subst hab
         exact hom_eq_zero_of_isGE_of_isLE X Y Y a (Iso.refl _) (hyp a le_rfl le_rfl) f
   | succ n ih =>
       intro a b Y hb _ _ hyp f
       rcases lt_or_ge b a with hba | hba
-      · exact (TStructure.t.isZero Y b a hba).eq_of_tgt _ _
-      have hv : f ≫ (TStructure.t.truncGEπ b).app Y = 0 :=
+      · exact (_root_.DerivedCategory.TStructure.t.isZero Y b a hba).eq_of_tgt _ _
+      have hv : f ≫ (_root_.DerivedCategory.TStructure.t.truncGEπ b).app Y = 0 :=
         hom_eq_zero_of_isGE_of_isLE X _ Y b (homologyTruncGEIso Y b) (hyp b hba le_rfl) _
       obtain ⟨g, hg⟩ := (Triangle.mk _ _ _).coyoneda_exact₂
-        (TStructure.t.triangleLTGE_distinguished b Y) f hv
+        (_root_.DerivedCategory.TStructure.t.triangleLTGE_distinguished b Y) f hv
       have hg0 : g = 0 :=
-        ih a (b - 1) ((TStructure.t.truncLT b).obj Y) (by omega)
+        ih a (b - 1) ((_root_.DerivedCategory.TStructure.t.truncLT b).obj Y) (by omega)
           (fun j hj hj' g' => hom_eq_zero_of_iso (Iso.refl X)
-            ((singleFunctor C j).mapIso (homologyTruncLTIso Y j b (by omega)))
+            ((_root_.DerivedCategory.singleFunctor C j).mapIso (homologyTruncLTIso Y j b (by omega)))
             (hyp j hj (by omega)) g') g
       simpa [hg0] using hg
 
@@ -260,7 +262,7 @@ vanishes. -/
 private lemma hom_eq_zero_of_forall_hom_singleFunctor_obj_homology_eq_zero
     (X Y : DerivedCategory C) (a b : ℤ) [Y.IsGE a] [Y.IsLE b]
     (hyp : ∀ (j : ℤ), a ≤ j → j ≤ b →
-      ∀ (g : X ⟶ (singleFunctor C j).obj ((homologyFunctor C j).obj Y)), g = 0)
+      ∀ (g : X ⟶ (_root_.DerivedCategory.singleFunctor C j).obj ((_root_.DerivedCategory.homologyFunctor C j).obj Y)), g = 0)
     (f : X ⟶ Y) : f = 0 :=
   hom_eq_zero_of_forall_hom_singleFunctor_obj_homology_eq_zero_aux X (b - a).toNat a b Y
     (by omega) hyp f
@@ -273,19 +275,19 @@ cohomology only in `[a, b]` and suppose there is no nonzero morphism
 `H^b(K)[-b]`, so each group to be killed is one of those assumed to vanish. -/
 private lemma truncGEδLT_app_eq_zero (K : DerivedCategory C) (a b : ℤ) [K.IsGE a] [K.IsLE b]
     (hyp : ∀ (i j k : ℤ), j < i → k + 1 = j →
-      ∀ f : (singleFunctor C i).obj ((homologyFunctor C i).obj K) ⟶
-        (singleFunctor C k).obj ((homologyFunctor C j).obj K), f = 0) :
-    (TStructure.t.truncGEδLT b).app K = 0 := by
-  have : (((TStructure.t.truncLT b).obj K)⟦(1 : ℤ)⟧).IsGE (a - 1) :=
-    TStructure.t.isGE_shift _ a 1 (a - 1) (by omega)
-  have : (((TStructure.t.truncLT b).obj K)⟦(1 : ℤ)⟧).IsLE (b - 2) :=
-    TStructure.t.isLE_shift _ (b - 1) 1 (b - 2) (by omega)
-  obtain ⟨eM⟩ := nonempty_iso_singleFunctor_obj_homology ((TStructure.t.truncGE b).obj K) b
+      ∀ f : (_root_.DerivedCategory.singleFunctor C i).obj ((_root_.DerivedCategory.homologyFunctor C i).obj K) ⟶
+        (_root_.DerivedCategory.singleFunctor C k).obj ((_root_.DerivedCategory.homologyFunctor C j).obj K), f = 0) :
+    (_root_.DerivedCategory.TStructure.t.truncGEδLT b).app K = 0 := by
+  have : (((_root_.DerivedCategory.TStructure.t.truncLT b).obj K)⟦(1 : ℤ)⟧).IsGE (a - 1) :=
+    _root_.DerivedCategory.TStructure.t.isGE_shift _ a 1 (a - 1) (by omega)
+  have : (((_root_.DerivedCategory.TStructure.t.truncLT b).obj K)⟦(1 : ℤ)⟧).IsLE (b - 2) :=
+    _root_.DerivedCategory.TStructure.t.isLE_shift _ (b - 1) 1 (b - 2) (by omega)
+  obtain ⟨eM⟩ := nonempty_iso_singleFunctor_obj_homology ((_root_.DerivedCategory.TStructure.t.truncGE b).obj K) b
   refine hom_eq_zero_of_forall_hom_singleFunctor_obj_homology_eq_zero
-    ((TStructure.t.truncGE b).obj K) (((TStructure.t.truncLT b).obj K)⟦(1 : ℤ)⟧) (a - 1) (b - 2)
+    ((_root_.DerivedCategory.TStructure.t.truncGE b).obj K) (((_root_.DerivedCategory.TStructure.t.truncLT b).obj K)⟦(1 : ℤ)⟧) (a - 1) (b - 2)
     (fun j hj hj' g => ?_) _
-  exact hom_eq_zero_of_iso (eM ≪≫ (singleFunctor C b).mapIso (homologyTruncGEIso K b))
-    ((singleFunctor C j).mapIso (homologyShiftIso _ j (j + 1) (by omega) ≪≫
+  exact hom_eq_zero_of_iso (eM ≪≫ (_root_.DerivedCategory.singleFunctor C b).mapIso (homologyTruncGEIso K b))
+    ((_root_.DerivedCategory.singleFunctor C j).mapIso (homologyShiftIso _ j (j + 1) (by omega) ≪≫
       homologyTruncLTIso K (j + 1) b (by omega))) (hyp b (j + 1) j (by omega) rfl) g
 
 /-- **The induction.** `K` with cohomology in `[a, b]` and no morphisms between the shifts of
@@ -293,42 +295,42 @@ its cohomology objects is the biproduct of them: the case `b + 1 ≤ a + n`. -/
 private lemma nonempty_iso_biproduct_aux (n : ℕ) :
     ∀ (a b : ℤ) (K : DerivedCategory C), b + 1 ≤ a + n → ∀ [K.IsGE a] [K.IsLE b],
       (∀ (i j k : ℤ), j < i → k + 1 = j →
-        ∀ f : (singleFunctor C i).obj ((homologyFunctor C i).obj K) ⟶
-          (singleFunctor C k).obj ((homologyFunctor C j).obj K), f = 0) →
+        ∀ f : (_root_.DerivedCategory.singleFunctor C i).obj ((_root_.DerivedCategory.homologyFunctor C i).obj K) ⟶
+          (_root_.DerivedCategory.singleFunctor C k).obj ((_root_.DerivedCategory.homologyFunctor C j).obj K), f = 0) →
       Nonempty (K ≅ ⨁ fun i : (Finset.Icc a b : Finset ℤ) =>
-        (singleFunctor C i.val).obj ((homologyFunctor C i.val).obj K)) := by
+        (_root_.DerivedCategory.singleFunctor C i.val).obj ((_root_.DerivedCategory.homologyFunctor C i.val).obj K)) := by
   induction n with
   | zero =>
       intro a b K hab _ _ _
-      exact ⟨(TStructure.t.isZero K b a (by omega)).iso (isZero_biproductIcc
-        (fun i => (singleFunctor C i).obj ((homologyFunctor C i).obj K)) a b (by omega))⟩
+      exact ⟨(_root_.DerivedCategory.TStructure.t.isZero K b a (by omega)).iso (isZero_biproductIcc
+        (fun i => (_root_.DerivedCategory.singleFunctor C i).obj ((_root_.DerivedCategory.homologyFunctor C i).obj K)) a b (by omega))⟩
   | succ n ih =>
       intro a b K hab _ _ hyp
       rcases lt_or_ge b a with hba | hba
       · exact ih a b K (by omega) hyp
       obtain ⟨e₁⟩ := nonempty_iso_biprod_of_mor₃_eq_zero _
-        (TStructure.t.triangleLTGE_distinguished b K) (truncGEδLT_app_eq_zero K a b hyp)
-      obtain ⟨eM⟩ := nonempty_iso_singleFunctor_obj_homology ((TStructure.t.truncGE b).obj K) b
+        (_root_.DerivedCategory.TStructure.t.triangleLTGE_distinguished b K) (truncGEδLT_app_eq_zero K a b hyp)
+      obtain ⟨eM⟩ := nonempty_iso_singleFunctor_obj_homology ((_root_.DerivedCategory.TStructure.t.truncGE b).obj K) b
       have hypL : ∀ (i j k : ℤ), j < i → k + 1 = j →
-          ∀ f : (singleFunctor C i).obj
-                ((homologyFunctor C i).obj ((TStructure.t.truncLT b).obj K)) ⟶
-              (singleFunctor C k).obj
-                ((homologyFunctor C j).obj ((TStructure.t.truncLT b).obj K)), f = 0 := by
+          ∀ f : (_root_.DerivedCategory.singleFunctor C i).obj
+                ((_root_.DerivedCategory.homologyFunctor C i).obj ((_root_.DerivedCategory.TStructure.t.truncLT b).obj K)) ⟶
+              (_root_.DerivedCategory.singleFunctor C k).obj
+                ((_root_.DerivedCategory.homologyFunctor C j).obj ((_root_.DerivedCategory.TStructure.t.truncLT b).obj K)), f = 0 := by
         intro i j k hij hkj f
         by_cases hi : i < b
         · by_cases hj : j < b
-          · exact hom_eq_zero_of_iso ((singleFunctor C i).mapIso (homologyTruncLTIso K i b hi))
-              ((singleFunctor C k).mapIso (homologyTruncLTIso K j b hj)) (hyp i j k hij hkj) f
-          · exact ((singleFunctor C k).map_isZero
-              (isZero_of_isLE _ (b - 1) j (by omega))).eq_of_tgt _ _
-        · exact ((singleFunctor C i).map_isZero
-            (isZero_of_isLE _ (b - 1) i (by omega))).eq_of_src _ _
-      obtain ⟨e₂⟩ := ih a (b - 1) ((TStructure.t.truncLT b).obj K) (by omega) hypL
+          · exact hom_eq_zero_of_iso ((_root_.DerivedCategory.singleFunctor C i).mapIso (homologyTruncLTIso K i b hi))
+              ((_root_.DerivedCategory.singleFunctor C k).mapIso (homologyTruncLTIso K j b hj)) (hyp i j k hij hkj) f
+          · exact ((_root_.DerivedCategory.singleFunctor C k).map_isZero
+              (_root_.DerivedCategory.isZero_of_isLE _ (b - 1) j (by omega))).eq_of_tgt _ _
+        · exact ((_root_.DerivedCategory.singleFunctor C i).map_isZero
+            (_root_.DerivedCategory.isZero_of_isLE _ (b - 1) i (by omega))).eq_of_src _ _
+      obtain ⟨e₂⟩ := ih a (b - 1) ((_root_.DerivedCategory.TStructure.t.truncLT b).obj K) (by omega) hypL
       exact ⟨e₁ ≪≫ biprod.mapIso (e₂ ≪≫ biproduct.mapIso fun i =>
-          (singleFunctor C i.val).mapIso
+          (_root_.DerivedCategory.singleFunctor C i.val).mapIso
             (homologyTruncLTIso K i.val b (by have := Finset.mem_Icc.mp i.property; omega)))
-          (eM ≪≫ (singleFunctor C b).mapIso (homologyTruncGEIso K b)) ≪≫
-        (biproductIccIso (fun i => (singleFunctor C i).obj ((homologyFunctor C i).obj K)) a b
+          (eM ≪≫ (_root_.DerivedCategory.singleFunctor C b).mapIso (homologyTruncGEIso K b)) ≪≫
+        (biproductIccIso (fun i => (_root_.DerivedCategory.singleFunctor C i).obj ((_root_.DerivedCategory.homologyFunctor C i).obj K)) a b
           hba).symm⟩
 
 variable [HasExt.{w'} C]
@@ -337,7 +339,7 @@ variable [HasExt.{w'} C]
 category is zero. -/
 private lemma shiftedHom_eq_zero_of_forall_ext_eq_zero (A B : C) (p : ℕ)
     (h : ∀ e : Abelian.Ext.{w'} A B p, e = 0)
-    (g : (singleFunctor C 0).obj A ⟶ ((singleFunctor C 0).obj B)⟦(p : ℤ)⟧) : g = 0 := by
+    (g : (_root_.DerivedCategory.singleFunctor C 0).obj A ⟶ ((_root_.DerivedCategory.singleFunctor C 0).obj B)⟦(p : ℤ)⟧) : g = 0 := by
   have hg : (Abelian.Ext.homEquiv.symm g).hom = 0 := by
     rw [h (Abelian.Ext.homEquiv.symm g)]
     exact Abelian.Ext.zero_hom (X := A) (Y := B) (n := p)
@@ -347,12 +349,12 @@ private lemma shiftedHom_eq_zero_of_forall_ext_eq_zero (A B : C) (p : ℕ)
 morphisms from `A` placed in degree `m` to `B` placed in degree `k`, where `p + k = m`. -/
 private lemma hom_eq_zero_of_forall_ext_eq_zero (A B : C) (m k : ℤ) (p : ℕ)
     (hp : (p : ℤ) + k = m) (h : ∀ e : Abelian.Ext.{w'} A B p, e = 0)
-    (f : (singleFunctor C m).obj A ⟶ (singleFunctor C k).obj B) : f = 0 := by
+    (f : (_root_.DerivedCategory.singleFunctor C m).obj A ⟶ (_root_.DerivedCategory.singleFunctor C k).obj B) : f = 0 := by
   refine (shiftFunctor (DerivedCategory C) m).map_injective ?_
   rw [Functor.map_zero]
-  exact hom_eq_zero_of_iso (((singleFunctors C).shiftIso m 0 m (by omega)).app A)
-    (((singleFunctors C).shiftIso m (k - m) k (by omega)).app B ≪≫
-      (((singleFunctors C).shiftIso (p : ℤ) (k - m) 0 (by omega)).app B).symm)
+  exact hom_eq_zero_of_iso (((_root_.DerivedCategory.singleFunctors C).shiftIso m 0 m (by omega)).app A)
+    (((_root_.DerivedCategory.singleFunctors C).shiftIso m (k - m) k (by omega)).app B ≪≫
+      (((_root_.DerivedCategory.singleFunctors C).shiftIso (p : ℤ) (k - m) 0 (by omega)).app B).symm)
     (shiftedHom_eq_zero_of_forall_ext_eq_zero A B p h) _
 
 /-- **A bounded complex with no higher Ext between its cohomologies is the sum of them.**
@@ -365,10 +367,10 @@ depends on choices of splittings, so only its existence is asserted. For `a = b`
 public theorem nonempty_iso_biproduct_singleFunctor_obj_homology_of_forall_ext_eq_zero
     (K : DerivedCategory C) (a b : ℤ) [K.IsGE a] [K.IsLE b]
     (h : ∀ (i j : ℤ) (p : ℕ), j < i → 2 ≤ p →
-      ∀ e : Abelian.Ext.{w'} ((homologyFunctor C i).obj K) ((homologyFunctor C j).obj K) p,
+      ∀ e : Abelian.Ext.{w'} ((_root_.DerivedCategory.homologyFunctor C i).obj K) ((_root_.DerivedCategory.homologyFunctor C j).obj K) p,
         e = 0) :
     Nonempty (K ≅ ⨁ fun i : Finset.Icc a b =>
-      (singleFunctor C i.val).obj ((homologyFunctor C i.val).obj K)) :=
+      (_root_.DerivedCategory.singleFunctor C i.val).obj ((_root_.DerivedCategory.homologyFunctor C i.val).obj K)) :=
   nonempty_iso_biproduct_aux (b + 1 - a).toNat a b K (by omega) fun i j k hij hkj f =>
     hom_eq_zero_of_forall_ext_eq_zero _ _ i k (i - k).toNat (by omega)
       (h i j (i - k).toNat hij (by omega)) f
@@ -377,7 +379,7 @@ end
 
 section
 
-open CategoryTheory Limits
+open _root_.CategoryTheory Limits
 
 variable {C : Type u} [Category.{v} C] [Abelian C] [HasExt.{w'} C]
 
@@ -390,14 +392,14 @@ private lemma ext_eq_zero_of_forall_forall_ext_eq_zero {p q : ℕ}
     (h : ∀ (A B : C) (e : Abelian.Ext.{w'} B A p), e = 0) (hpq : p ≤ q) {A B : C}
     (e : Abelian.Ext.{w'} B A q) : e = 0 :=
   have : HasProjectiveDimensionLT B p :=
-    hasProjectiveDimensionLT_of_forall_ext_eq_zero B p fun Y e => h Y B e
+    CategoryTheory.hasProjectiveDimensionLT_of_forall_ext_eq_zero B p fun Y e => h Y B e
   e.eq_zero_of_hasProjectiveDimensionLT p hpq
 
 end
 
 section
 
-open CategoryTheory Limits
+open _root_.CategoryTheory Limits
 
 variable {C : Type u} [Category.{v} C] [Abelian C] [HasDerivedCategory.{w} C] [HasExt.{w'} C]
 
@@ -414,7 +416,7 @@ public theorem nonempty_iso_biproduct_singleFunctor_obj_homology_of_forall_ext_t
     (K : DerivedCategory C) (a b : ℤ) [K.IsGE a] [K.IsLE b]
     (h : ∀ (A B : C) (e : Abelian.Ext.{w'} B A 2), e = 0) :
     Nonempty (K ≅ ⨁ fun i : Finset.Icc a b =>
-      (singleFunctor C i.val).obj ((homologyFunctor C i.val).obj K)) :=
+      (_root_.DerivedCategory.singleFunctor C i.val).obj ((_root_.DerivedCategory.homologyFunctor C i.val).obj K)) :=
   DerivedCategory.nonempty_iso_biproduct_singleFunctor_obj_homology_of_forall_ext_eq_zero
     K a b fun _ _ _ _ hp e => ext_eq_zero_of_forall_forall_ext_eq_zero h hp e
 
@@ -510,7 +512,7 @@ We phrase `Ext^i` through the derived category directly (as in Definition
 `CategoryTheory.Abelian.Ext` which is defined only for objects of `A` itself.
 -/
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 namespace ExtByResolutions
 
@@ -806,3 +808,4 @@ end ExtByResolutions
 end
 
 end
+end Stacks

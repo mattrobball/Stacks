@@ -27,15 +27,17 @@ finite family. Nothing here is finite and nothing is assumed about `x`.
 * [Stacks Project, Tag 03ED](https://stacks.math.columbia.edu/tag/03ED)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory Opposite
+open _root_.CategoryTheory Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space.SmallEtale
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     (F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u)
 
 /-- **A covering sieve of an étale chart contains an affine member through every point of the
@@ -50,7 +52,7 @@ theorem exists_affine_mem_range_of_mem_topology {x : SmallEtale B S hS F} {T : S
     (hT : T ∈ SmallEtale.topology B S hS F x)
     (p : (BigFppfOver.toScheme B S hS).obj ((SmallEtale.toOver B S hS F).obj x)) :
     ∃ (Q : SmallEtale B S hS F) (φ : Q ⟶ x), T φ ∧
-      IsAffine ((BigFppfOver.toScheme B S hS).obj ((SmallEtale.toOver B S hS F).obj Q)) ∧
+      AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj ((SmallEtale.toOver B S hS F).obj Q)) ∧
       p ∈ Set.range ((BigFppfOver.toScheme B S hS).map
         ((SmallEtale.toOver B S hS F).map φ)) := by
   obtain ⟨R, hR, hRT⟩ := (mem_topology_iff B S hS F).1 hT
@@ -59,7 +61,7 @@ theorem exists_affine_mem_range_of_mem_topology {x : SmallEtale B S hS F} {T : S
       (fun i ↦ (BigFppfOver.toScheme B S hS).obj ((SmallEtale.toOver B S hS F).obj (E.X i)))
       (fun i ↦ (BigFppfOver.toScheme B S hS).map
         ((SmallEtale.toOver B S hS F).map (E.f i))) ∈
-      Scheme.etalePrecoverage
+      AlgebraicGeometry.Scheme.etalePrecoverage
         ((BigFppfOver.toScheme B S hS).obj ((SmallEtale.toOver B S hS F).obj x)) := by
     have h := hE.2
     rwa [IsEtaleCovering, PreZeroHypercover.presieve₀_map, PreZeroHypercover.presieve₀,
@@ -76,3 +78,4 @@ theorem exists_affine_mem_range_of_mem_topology {x : SmallEtale B S hS F} {T : S
 end AlgebraicGeometry.Space.SmallEtale
 
 end
+end Stacks

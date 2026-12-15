@@ -42,9 +42,11 @@ of the components of `ψ`.
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Pretriangulated
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.Pretriangulated
 
 namespace CochainComplex
+open scoped _root_.CochainComplex
 
 variable {C D : Type*} [Category* C] [Category* D] [Abelian C] [Abelian D]
 
@@ -75,17 +77,17 @@ sections and the retractions of the two splittings. -/
 theorem homOfDegreewiseSplit_map_naturality
     (hs : ∀ n, F.map (σ n).s ≫ ψ.τ₂.f n = ψ.τ₃.f n ≫ (σ' n).s)
     (hr : ∀ n, F.map (σ n).r ≫ ψ.τ₁.f n = ψ.τ₂.f n ≫ (σ' n).r) :
-    (F.mapHomologicalComplex _).map (homOfDegreewiseSplit S σ) ≫
+    (F.mapHomologicalComplex _).map (_root_.CochainComplex.homOfDegreewiseSplit S σ) ≫
         ((F.mapHomologicalComplex (ComplexShape.up ℤ)).commShiftIso (1 : ℤ)).hom.app S.X₁ ≫
           ψ.τ₁⟦(1 : ℤ)⟧' =
-      ψ.τ₃ ≫ homOfDegreewiseSplit S' σ' := by
+      ψ.τ₃ ≫ _root_.CochainComplex.homOfDegreewiseSplit S' σ' := by
   ext n
   have hd := ψ.τ₂.comm n (n + 1)
   simp only [ShortComplex.map_X₂, Functor.mapHomologicalComplex_obj_d] at hd
   simp only [HomologicalComplex.comp_f, Functor.mapHomologicalComplex_map_f,
-    homOfDegreewiseSplit_f, Functor.mapHomologicalComplex_commShiftIso_hom_app_f,
-    shiftFunctor_map_f']
-  simp only [cocycleOfDegreewiseSplit, HomComplex.Cocycle.mk_coe, HomComplex.Cochain.mk_v,
+    _root_.CochainComplex.homOfDegreewiseSplit_f, Functor.mapHomologicalComplex_commShiftIso_hom_app_f,
+    _root_.CochainComplex.shiftFunctor_map_f']
+  simp only [_root_.CochainComplex.cocycleOfDegreewiseSplit, _root_.CochainComplex.HomComplex.Cocycle.mk_coe, _root_.CochainComplex.HomComplex.Cochain.mk_v,
     Functor.map_comp, Category.assoc]
   refine (congrArg (fun z => F.map (σ n).s ≫ F.map (S.X₂.d n (n + 1)) ≫
     F.map (σ (n + 1)).r ≫ z) (Category.id_comp (ψ.τ₁.f (n + 1)))).trans ?_
@@ -97,8 +99,8 @@ sequences** compatible with the splittings, from `F` of the triangle of `S` to t
 def triangleOfDegreewiseSplitMapHom
     (hs : ∀ n, F.map (σ n).s ≫ ψ.τ₂.f n = ψ.τ₃.f n ≫ (σ' n).s)
     (hr : ∀ n, F.map (σ n).r ≫ ψ.τ₁.f n = ψ.τ₂.f n ≫ (σ' n).r) :
-    (F.mapHomologicalComplex _).mapTriangle.obj (triangleOfDegreewiseSplit S σ) ⟶
-      triangleOfDegreewiseSplit S' σ' where
+    (F.mapHomologicalComplex _).mapTriangle.obj (_root_.CochainComplex.triangleOfDegreewiseSplit S σ) ⟶
+      _root_.CochainComplex.triangleOfDegreewiseSplit S' σ' where
   hom₁ := ψ.τ₁
   hom₂ := ψ.τ₂
   hom₃ := ψ.τ₃
@@ -120,7 +122,7 @@ below complexes, in the bounded below homotopy category. -/
 def trianglehPlusOfDegreewiseSplitδ :
     plusHomotopyObj a S.X₃ ⟶ (plusHomotopyObj a S.X₁)⟦(1 : ℤ)⟧ :=
   (HomotopyCategory.Plus.ι C).preimage
-    (((HomotopyCategory.quotient _ _).map (homOfDegreewiseSplit S σ) ≫
+    (((HomotopyCategory.quotient _ _).map (_root_.CochainComplex.homOfDegreewiseSplit S σ) ≫
         ((HomotopyCategory.quotient C (ComplexShape.up ℤ)).commShiftIso (1 : ℤ)).hom.app S.X₁ :
           (HomotopyCategory.Plus.ι C).obj (plusHomotopyObj a S.X₃) ⟶
             ((HomotopyCategory.Plus.ι C).obj (plusHomotopyObj a S.X₁))⟦(1 : ℤ)⟧) ≫
@@ -134,7 +136,7 @@ the shift. -/
 theorem ι_map_trianglehPlusOfDegreewiseSplitδ :
     (HomotopyCategory.Plus.ι C).map (trianglehPlusOfDegreewiseSplitδ a S σ) ≫
         ((HomotopyCategory.Plus.ι C).commShiftIso (1 : ℤ)).hom.app (plusHomotopyObj a S.X₁) =
-      (HomotopyCategory.quotient _ _).map (homOfDegreewiseSplit S σ) ≫
+      (HomotopyCategory.quotient _ _).map (_root_.CochainComplex.homOfDegreewiseSplit S σ) ≫
         ((HomotopyCategory.quotient C (ComplexShape.up ℤ)).commShiftIso (1 : ℤ)).hom.app S.X₁ := by
   rw [trianglehPlusOfDegreewiseSplitδ, Functor.map_preimage, Category.assoc,
     Iso.inv_hom_id_app]
@@ -155,7 +157,7 @@ def trianglehPlusOfDegreewiseSplit : Triangle (HomotopyCategory.Plus C) :=
 the degreewise split sequence. -/
 def trianglehPlusOfDegreewiseSplitιIso :
     (HomotopyCategory.Plus.ι C).mapTriangle.obj (trianglehPlusOfDegreewiseSplit a S σ) ≅
-      trianglehOfDegreewiseSplit S σ :=
+      _root_.CochainComplex.trianglehOfDegreewiseSplit S σ :=
   Triangle.isoMk _ _ (Iso.refl _) (Iso.refl _) (Iso.refl _)
     ((Category.comp_id _).trans (Category.id_comp _).symm)
     ((Category.comp_id _).trans (Category.id_comp _).symm)
@@ -167,7 +169,7 @@ def trianglehPlusOfDegreewiseSplitιIso :
 distinguished** in the bounded below homotopy category. -/
 theorem trianglehPlusOfDegreewiseSplit_distinguished :
     trianglehPlusOfDegreewiseSplit a S σ ∈ distTriang _ :=
-  isomorphic_distinguished _ (trianglehOfDegreewiseSplit_distinguished S σ) _
+  isomorphic_distinguished _ (_root_.CochainComplex.trianglehOfDegreewiseSplit_distinguished S σ) _
     (trianglehPlusOfDegreewiseSplitιIso a S σ)
 
 end Triangle
@@ -273,7 +275,7 @@ section Derived
 
 variable [HasDerivedCategory C] [HasDerivedCategory D] [EnoughInjectives C]
 
-attribute [local instance] Functor.commShiftRightDerivedFunctorPlus
+attribute [local instance] CategoryTheory.Functor.commShiftRightDerivedFunctorPlus
 
 variable (F : C ⥤ D) [F.Additive] [IsIso F.rightDerivedFunctorPlusUnith] (a : ℤ)
   {S : ShortComplex (CochainComplex C ℤ)}
@@ -296,7 +298,7 @@ def rightDerivedFunctorPlusTriangleOfDegreewiseSplitHom :
         (DerivedCategory.Plus.Qh.mapTriangle.obj (trianglehPlusOfDegreewiseSplit a S σ)) ⟶
       DerivedCategory.Plus.Qh.mapTriangle.obj (trianglehPlusOfDegreewiseSplit a S' σ') :=
   letI : NatTrans.CommShift (asIso F.rightDerivedFunctorPlusUnith).hom ℤ :=
-    Functor.natTransCommShiftRightDerivedFunctorPlusUnit F
+    CategoryTheory.Functor.natTransCommShiftRightDerivedFunctorPlusUnit F
   (Functor.mapTriangleCompIso DerivedCategory.Plus.Qh F.rightDerivedFunctorPlus).inv.app _ ≫
     (Functor.mapTriangleIso (asIso F.rightDerivedFunctorPlusUnith)).inv.app _ ≫
       (Functor.mapTriangleCompIso F.mapHomotopyCategoryPlus DerivedCategory.Plus.Qh).hom.app _ ≫
@@ -338,3 +340,4 @@ theorem rightDerivedFunctorPlusTriangleOfDegreewiseSplitHom_hom₃ :
 end Derived
 
 end CochainComplex
+end Stacks

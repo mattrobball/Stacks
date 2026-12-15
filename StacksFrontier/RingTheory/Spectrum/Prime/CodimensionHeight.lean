@@ -61,9 +61,10 @@ immersion with no bookkeeping about which components meet the chart.
 * [Stacks Project, Tag 02I4](https://stacks.math.columbia.edu/tag/02I4)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open TopologicalSpace
+open _root_.TopologicalSpace
 
 /-- **Codimension is antitone.** If `Y ⊆ Y'` are irreducible closed subsets of `X` then
 `codim(Y', X) ≤ codim(Y, X)`: a strict chain of irreducible closed subsets ascending from `Y'`
@@ -73,6 +74,7 @@ theorem codimension_le_of_le {X : Type*} [TopologicalSpace X] {Y Y' : Irreducibl
   Order.coheight_anti h
 
 namespace PrimeSpectrum
+open scoped _root_.PrimeSpectrum
 
 variable {R : Type*} [CommRing R]
 
@@ -80,14 +82,14 @@ variable {R : Type*} [CommRing R]
 the point `p`, hence irreducible, and it is a zero locus, hence closed. -/
 @[ega "0 16.1.1" "partial", ega "I 1.1.14" "partial"]
 def irreducibleClosedsOfPrime (p : PrimeSpectrum R) : IrreducibleCloseds (PrimeSpectrum R) where
-  carrier := zeroLocus (p.asIdeal : Set R)
-  isIrreducible' := closure_singleton p ▸ isIrreducible_singleton.closure
-  isClosed' := isClosed_zeroLocus _
+  carrier := _root_.PrimeSpectrum.zeroLocus (p.asIdeal : Set R)
+  isIrreducible' := _root_.PrimeSpectrum.closure_singleton p ▸ isIrreducible_singleton.closure
+  isClosed' := _root_.PrimeSpectrum.isClosed_zeroLocus _
 
 /-- The underlying set of `irreducibleClosedsOfPrime p` is the zero locus of `p`. -/
 @[simp]
 theorem coe_irreducibleClosedsOfPrime (p : PrimeSpectrum R) :
-    (irreducibleClosedsOfPrime p : Set (PrimeSpectrum R)) = zeroLocus (p.asIdeal : Set R) :=
+    (irreducibleClosedsOfPrime p : Set (PrimeSpectrum R)) = _root_.PrimeSpectrum.zeroLocus (p.asIdeal : Set R) :=
   rfl
 
 /-- **Codimension in an affine scheme is the height of the prime.** The codimension of the
@@ -101,7 +103,7 @@ theorem codimension_irreducibleClosedsOfPrime (p : PrimeSpectrum R) :
     codimension (irreducibleClosedsOfPrime p) = p.asIdeal.height := by
   have hEq : OrderDual.ofDual (PrimeSpectrum.pointsEquivIrreducibleCloseds R p) =
       irreducibleClosedsOfPrime p :=
-    IrreducibleCloseds.ext (closure_singleton p)
+    IrreducibleCloseds.ext (_root_.PrimeSpectrum.closure_singleton p)
   rw [codimension_eq_coheight, ← hEq, Order.coheight_ofDual, Order.height_orderIso]
   exact (p.height_eq_orderHeight).symm
 
@@ -109,13 +111,13 @@ theorem codimension_irreducibleClosedsOfPrime (p : PrimeSpectrum R) :
 the prime ideal of functions vanishing on it, that is of the prime of its generic point. -/
 @[ega "0 16.1.3" "codim(V(p)", ega "IV 5.1.1" "special case"]
 theorem codimension_eq_height_vanishingIdeal (Y : IrreducibleCloseds (PrimeSpectrum R)) :
-    codimension Y = (vanishingIdeal (Y : Set (PrimeSpectrum R))).height := by
-  have hp : (vanishingIdeal (Y : Set (PrimeSpectrum R))).IsPrime :=
-    isIrreducible_iff_vanishingIdeal_isPrime.mp Y.isIrreducible
+    codimension Y = (_root_.PrimeSpectrum.vanishingIdeal (Y : Set (PrimeSpectrum R))).height := by
+  have hp : (_root_.PrimeSpectrum.vanishingIdeal (Y : Set (PrimeSpectrum R))).IsPrime :=
+    _root_.PrimeSpectrum.isIrreducible_iff_vanishingIdeal_isPrime.mp Y.isIrreducible
   have hY : Y = irreducibleClosedsOfPrime ⟨_, hp⟩ := by
     refine IrreducibleCloseds.ext ?_
-    change (Y : Set (PrimeSpectrum R)) = zeroLocus (vanishingIdeal (Y : Set (PrimeSpectrum R)))
-    rw [zeroLocus_vanishingIdeal_eq_closure, Y.isClosed.closure_eq]
+    change (Y : Set (PrimeSpectrum R)) = _root_.PrimeSpectrum.zeroLocus (_root_.PrimeSpectrum.vanishingIdeal (Y : Set (PrimeSpectrum R)))
+    rw [_root_.PrimeSpectrum.zeroLocus_vanishingIdeal_eq_closure, Y.isClosed.closure_eq]
   exact (congrArg codimension hY).trans (codimension_irreducibleClosedsOfPrime _)
 
 /-- **A codimension bound read on the minimal primes.** If every irreducible closed subset of
@@ -123,19 +125,19 @@ theorem codimension_eq_height_vanishingIdeal (Y : IrreducibleCloseds (PrimeSpect
 height at least `e`: the zero locus of such a prime is one of those subsets. -/
 theorem le_height_of_mem_minimalPrimes {I : Ideal R} {e : ℕ∞}
     (h : ∀ Y : IrreducibleCloseds (PrimeSpectrum R),
-      (Y : Set (PrimeSpectrum R)) ⊆ zeroLocus (I : Set R) → e ≤ codimension Y)
+      (Y : Set (PrimeSpectrum R)) ⊆ _root_.PrimeSpectrum.zeroLocus (I : Set R) → e ≤ codimension Y)
     {q : Ideal R} (hq : q ∈ I.minimalPrimes) : e ≤ q.height := by
-  have hmem := h (irreducibleClosedsOfPrime ⟨q, hq.isPrime⟩) (zeroLocus_anti_mono_ideal hq.1.2)
+  have hmem := h (irreducibleClosedsOfPrime ⟨q, hq.isPrime⟩) (_root_.PrimeSpectrum.zeroLocus_anti_mono_ideal hq.1.2)
   rwa [codimension_irreducibleClosedsOfPrime] at hmem
 
 /-- The image in `X` of `V(q)`, as an irreducible closed subset, lies in a closed set `C` that
 contains the image of `V(I)` whenever `I ≤ q`. -/
 private theorem map_irreducibleClosedsOfPrime_subset {X : Type*} [TopologicalSpace X]
     {f : PrimeSpectrum R → X} (hf : Continuous f) {C : Set X} (hC : IsClosed C) {I : Ideal R}
-    (hI : f '' zeroLocus (I : Set R) ⊆ C) {q : PrimeSpectrum R} (hIq : I ≤ q.asIdeal) :
+    (hI : f '' _root_.PrimeSpectrum.zeroLocus (I : Set R) ⊆ C) {q : PrimeSpectrum R} (hIq : I ≤ q.asIdeal) :
     (IrreducibleCloseds.map f hf (irreducibleClosedsOfPrime q) : Set X) ⊆ C := by
   rw [IrreducibleCloseds.coe_map]
-  exact hC.closure_subset_iff.mpr ((Set.image_mono (zeroLocus_anti_mono_ideal hIq)).trans hI)
+  exact hC.closure_subset_iff.mpr ((Set.image_mono (_root_.PrimeSpectrum.zeroLocus_anti_mono_ideal hIq)).trans hI)
 
 /-- **A codimension bound on a space, read on the minimal primes of an affine open.** Let `Z` be
 a closed subset of a space `X`, let `Spec R` be an open subspace of `X` through an open
@@ -150,7 +152,7 @@ theorem le_height_of_mem_minimalPrimes_of_isOpenEmbedding {X : Type*} [Topologic
     {f : PrimeSpectrum R → X} (hf : Topology.IsOpenEmbedding f) {Z : Set X} (hZ : IsClosed Z)
     {e : ℕ∞}
     (hcodim : ∀ Y : IrreducibleCloseds X, (Y : Set X) ⊆ Z → e ≤ codimension Y)
-    {I : Ideal R} (hI : f '' zeroLocus (I : Set R) ⊆ Z)
+    {I : Ideal R} (hI : f '' _root_.PrimeSpectrum.zeroLocus (I : Set R) ⊆ Z)
     {q : Ideal R} (hq : q ∈ I.minimalPrimes) : e ≤ q.height := by
   have hmem := hcodim (IrreducibleCloseds.map f hf.continuous
     (irreducibleClosedsOfPrime (⟨q, hq.isPrime⟩ : PrimeSpectrum R)))
@@ -168,16 +170,16 @@ variable {X : Type*} [TopologicalSpace X] {f : PrimeSpectrum R → X}
 the zero locus of the prime ideal of functions vanishing on it. -/
 theorem zeroLocus_vanishingIdeal_preimage (hf : Topology.IsOpenEmbedding f)
     (Y : IrreducibleCloseds X) :
-    zeroLocus (vanishingIdeal (f ⁻¹' (Y : Set X)) : Set R) = f ⁻¹' (Y : Set X) := by
-  rw [zeroLocus_vanishingIdeal_eq_closure]
+    _root_.PrimeSpectrum.zeroLocus (_root_.PrimeSpectrum.vanishingIdeal (f ⁻¹' (Y : Set X)) : Set R) = f ⁻¹' (Y : Set X) := by
+  rw [_root_.PrimeSpectrum.zeroLocus_vanishingIdeal_eq_closure]
   exact (Y.isClosed.preimage hf.continuous).closure_eq
 
 /-- The ideal of functions vanishing on the trace of an irreducible closed subset is prime. -/
 theorem isPrime_vanishingIdeal_preimage (hf : Topology.IsOpenEmbedding f)
     (Y : IrreducibleCloseds X) (hne : (f ⁻¹' (Y : Set X)).Nonempty) :
-    (vanishingIdeal (f ⁻¹' (Y : Set X))).IsPrime :=
-  isIrreducible_iff_vanishingIdeal_isPrime.mp
-    (Y.comapOpenEmbedding hf hne).isIrreducible
+    (_root_.PrimeSpectrum.vanishingIdeal (f ⁻¹' (Y : Set X))).IsPrime :=
+  _root_.PrimeSpectrum.isIrreducible_iff_vanishingIdeal_isPrime.mp
+    ((Stacks.TopologicalSpace.IrreducibleCloseds.comapOpenEmbedding Y hf hne)).isIrreducible
 
 /-- **The exact codimension of an irreducible closed subset, read as a height on an open affine
 piece.** Let `Spec R` be an open subspace of a space `X` through an open embedding `f` and let
@@ -195,11 +197,11 @@ closed subset of `Spec R` whose codimension there is the height of its prime
   ega "IV 5.1.1" "special case"]
 theorem height_vanishingIdeal_preimage (hf : Topology.IsOpenEmbedding f)
     (Y : IrreducibleCloseds X) (hne : (f ⁻¹' (Y : Set X)).Nonempty) :
-    (vanishingIdeal (f ⁻¹' (Y : Set X))).height = codimension Y := by
-  have h1 := codimension_eq_height_vanishingIdeal (Y.comapOpenEmbedding hf hne)
-  rw [IrreducibleCloseds.coe_comapOpenEmbedding] at h1
+    (_root_.PrimeSpectrum.vanishingIdeal (f ⁻¹' (Y : Set X))).height = codimension Y := by
+  have h1 := codimension_eq_height_vanishingIdeal ((Stacks.TopologicalSpace.IrreducibleCloseds.comapOpenEmbedding Y hf hne))
+  rw [Stacks.TopologicalSpace.IrreducibleCloseds.coe_comapOpenEmbedding] at h1
   rw [← h1, codimension_eq_coheight, codimension_eq_coheight]
-  exact (Y.coheight_comapOpenEmbedding hf hne).symm
+  exact ((Stacks.TopologicalSpace.IrreducibleCloseds.coheight_comapOpenEmbedding Y hf hne)).symm
 
 /-- **A maximal irreducible closed subset of a closed set cuts out a minimal prime.** Let `C` be
 a closed subset of `X`, let `Y` be maximal among the irreducible closed subsets of `X` contained
@@ -214,34 +216,35 @@ A prime `q` with `I ⊆ q ⊆ p` has `V(p) ⊆ V(q) ⊆ V(I)`, so the closure in
 theorem vanishingIdeal_preimage_mem_minimalPrimes (hf : Topology.IsOpenEmbedding f)
     (Y : IrreducibleCloseds X) (hne : (f ⁻¹' (Y : Set X)).Nonempty) {C : Set X} (hC : IsClosed C)
     (hmax : Maximal (fun W : IrreducibleCloseds X => (W : Set X) ⊆ C) Y) {I : Ideal R}
-    (hIC : f '' zeroLocus (I : Set R) ⊆ C)
-    (hIY : f ⁻¹' (Y : Set X) ⊆ zeroLocus (I : Set R)) :
-    vanishingIdeal (f ⁻¹' (Y : Set X)) ∈ I.minimalPrimes := by
+    (hIC : f '' _root_.PrimeSpectrum.zeroLocus (I : Set R) ⊆ C)
+    (hIY : f ⁻¹' (Y : Set X) ⊆ _root_.PrimeSpectrum.zeroLocus (I : Set R)) :
+    _root_.PrimeSpectrum.vanishingIdeal (f ⁻¹' (Y : Set X)) ∈ I.minimalPrimes := by
   refine ⟨⟨isPrime_vanishingIdeal_preimage hf Y hne,
-    (subset_zeroLocus_iff_le_vanishingIdeal _ _).mp hIY⟩, ?_⟩
+    (_root_.PrimeSpectrum.subset_zeroLocus_iff_le_vanishingIdeal _ _).mp hIY⟩, ?_⟩
   rintro q ⟨hqp, hIq⟩ hqle
   have hWC : (IrreducibleCloseds.map f hf.continuous
       (irreducibleClosedsOfPrime (⟨q, hqp⟩ : PrimeSpectrum R)) : Set X) ⊆ C := by
     exact map_irreducibleClosedsOfPrime_subset hf.continuous hC hIC hIq
-  have hlet : Y.comapOpenEmbedding hf hne ≤
+  have hlet : (Stacks.TopologicalSpace.IrreducibleCloseds.comapOpenEmbedding Y hf hne) ≤
       irreducibleClosedsOfPrime (⟨q, hqp⟩ : PrimeSpectrum R) := by
-    change f ⁻¹' (Y : Set X) ⊆ zeroLocus (q : Set R)
+    change f ⁻¹' (Y : Set X) ⊆ _root_.PrimeSpectrum.zeroLocus (q : Set R)
     rw [← zeroLocus_vanishingIdeal_preimage hf Y]
-    exact zeroLocus_anti_mono_ideal hqle
+    exact _root_.PrimeSpectrum.zeroLocus_anti_mono_ideal hqle
   have hYW : Y ≤ IrreducibleCloseds.map f hf.continuous
       (irreducibleClosedsOfPrime (⟨q, hqp⟩ : PrimeSpectrum R)) := by
-    rw [← Y.map_comapOpenEmbedding hf hne]
+    rw [← (Stacks.TopologicalSpace.IrreducibleCloseds.map_comapOpenEmbedding Y hf hne)]
     exact IrreducibleCloseds.map_mono hf.continuous hlet
   have hWY : (IrreducibleCloseds.map f hf.continuous
       (irreducibleClosedsOfPrime (⟨q, hqp⟩ : PrimeSpectrum R)) : Set X) ⊆ (Y : Set X) :=
     hmax.2 hWC hYW
-  have hsub : zeroLocus (q : Set R) ⊆ f ⁻¹' (Y : Set X) := fun x hx =>
+  have hsub : _root_.PrimeSpectrum.zeroLocus (q : Set R) ⊆ f ⁻¹' (Y : Set X) := fun x hx =>
     hWY (by rw [IrreducibleCloseds.coe_map]; exact subset_closure ⟨x, hx, rfl⟩)
-  exact (vanishingIdeal_anti_mono hsub).trans_eq
-    ((vanishingIdeal_zeroLocus_eq_radical q).trans hqp.radical)
+  exact (_root_.PrimeSpectrum.vanishingIdeal_anti_mono hsub).trans_eq
+    ((_root_.PrimeSpectrum.vanishingIdeal_zeroLocus_eq_radical q).trans hqp.radical)
 
 end Trace
 
 end PrimeSpectrum
 
 end
+end Stacks

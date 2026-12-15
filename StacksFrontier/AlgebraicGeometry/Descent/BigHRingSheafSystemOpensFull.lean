@@ -52,15 +52,17 @@ variable pseudofunctor and so never unfolds the pseudofunctor of modules.
 * [Stacks Project, Tag 0EXE](https://stacks.math.columbia.edu/tag/0EXE)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite TopologicalSpace
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite _root_.TopologicalSpace
 
 namespace AlgebraicGeometry.BigHOver.RingSheafSystem
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
-variable {B : BigHSite.{u}} {S : Scheme.{u}} {hS : B.Contains S} {𝓡 : RingSheafSystem B S hS}
+variable {B : BigHSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S} {𝓡 : RingSheafSystem B S hS}
 
 section Triangle
 
@@ -273,7 +275,7 @@ theorem full_toDescentData_opens (h𝓡 : 𝓡.UnitBijective) {ι : Type u}
     (𝓡.modulePseudofunctor.toDescentData (fun i => opensι B S hS (W i))).Full where
   map_surjective {M N} φ := by
     obtain ⟨χ, hχ⟩ := exists_pull_map_eq_opens_of_pullHom h𝓡 W hW (fun i => φ.hom i)
-      fun i j => Pseudofunctor.DescentData.pullHom_hom_eq_of_toDescentData φ
+      fun i j => CategoryTheory.Pseudofunctor.DescentData.pullHom_hom_eq_of_toDescentData φ
         (opensι B S hS (W i ⊓ W j)) (opensHom B S hS (inf_le_left : W i ⊓ W j ≤ W i))
         (opensHom B S hS (inf_le_right : W i ⊓ W j ≤ W j)) (opensHom_opensι B S hS _)
         (opensHom_opensι B S hS _)
@@ -284,3 +286,4 @@ theorem full_toDescentData_opens (h𝓡 : 𝓡.UnitBijective) {ι : Type u}
 end AlgebraicGeometry.BigHOver.RingSheafSystem
 
 end
+end Stacks

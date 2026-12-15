@@ -167,11 +167,13 @@ local dimension at a point is the largest dimension of an irreducible component 
 * [Stacks Project, Tag 0A21](https://stacks.math.columbia.edu/tag/0A21)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits TopologicalSpace
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.TopologicalSpace
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 universe u w
 
@@ -556,7 +558,7 @@ dimension of an irreducible component through that point, by Tag 0A21. Both side
 empty scheme, which has no point and no irreducible component. -/
 @[ega "IV 10.6.3" "special case"]
 theorem forall_topologicalKrullDimAt_eq_iff_forall_irreducibleComponents
-    (k : Type u) [Field k] (Z : Scheme.{u}) (q : Z ⟶ Spec (.of k)) [LocallyOfFiniteType q]
+    (k : Type u) [Field k] (Z : AlgebraicGeometry.Scheme.{u}) (q : Z ⟶ AlgebraicGeometry.Spec (.of k)) [AlgebraicGeometry.LocallyOfFiniteType q]
     {d : ℕ} :
     (∀ z : Z, topologicalKrullDimAt Z z = (d : WithBot ℕ∞)) ↔
       ∀ W ∈ irreducibleComponents Z, topologicalKrullDim W = (d : WithBot ℕ∞) := by
@@ -592,20 +594,20 @@ way no non-emptiness hypothesis on the source is needed: the empty scheme has re
 `d` and has no irreducible component, whereas its `topologicalKrullDim` is `⊥`. -/
 theorem hasRelativeDimension_schemeSpaceMap_iff_forall_irreducibleComponents (d : ℕ)
     {T U : BigFppfOver B integerBase hZ} (g : T ⟶ U) (k : Type u) [Field k]
-    (hU : (BigFppfOver.toScheme B integerBase hZ).obj U = Spec (.of k))
-    (hft : LocallyOfFiniteType ((BigFppfOver.toScheme B integerBase hZ).map g)) :
+    (hU : (BigFppfOver.toScheme B integerBase hZ).obj U = AlgebraicGeometry.Spec (.of k))
+    (hft : AlgebraicGeometry.LocallyOfFiniteType ((BigFppfOver.toScheme B integerBase hZ).map g)) :
     Space.HasRelativeDimension d B integerBase hZ (schemeSpaceMap g).hom ↔
       ∀ W ∈ irreducibleComponents ((BigFppfOver.toScheme B integerBase hZ).obj T),
         topologicalKrullDim W = (d : WithBot ℕ∞) := by
   set F := BigFppfOver.toScheme B integerBase hZ
   rw [hasRelativeDimension_schemeSpaceMap_iff_of_target_eq_spec B hZ d g k hU]
-  have hgen : ∀ (Y : Scheme.{u}) (_ : Y = Spec (.of k)) (h : F.obj T ⟶ Y),
-      LocallyOfFiniteType h →
+  have hgen : ∀ (Y : AlgebraicGeometry.Scheme.{u}) (_ : Y = AlgebraicGeometry.Spec (.of k)) (h : F.obj T ⟶ Y),
+      AlgebraicGeometry.LocallyOfFiniteType h →
       ((∀ t : F.obj T, topologicalKrullDimAt (F.obj T) t = (d : WithBot ℕ∞)) ↔
         ∀ W ∈ irreducibleComponents (F.obj T), topologicalKrullDim W = (d : WithBot ℕ∞)) := by
     intro Y hY h hh
     subst hY
-    have _ : LocallyOfFiniteType h := hh
+    have _ : AlgebraicGeometry.LocallyOfFiniteType h := hh
     exact forall_topologicalKrullDimAt_eq_iff_forall_irreducibleComponents k (F.obj T) h
   exact hgen _ hU (F.map g) hft
 
@@ -617,16 +619,16 @@ of schemes is smooth. -/
 @[stacks 0DZZ "part (2): smoothness of the proper scheme"]
 theorem isSmoothFamily_curveFamilyOfSchemeMorphism_iff
     {T U : BigFppfOver B integerBase hZ} (g : T ⟶ U)
-    (hflat : Flat ((BigFppfOver.toScheme B integerBase hZ).map g))
-    (hproper : IsProper ((BigFppfOver.toScheme B integerBase hZ).map g))
-    (hlfp : LocallyOfFinitePresentation ((BigFppfOver.toScheme B integerBase hZ).map g))
+    (hflat : AlgebraicGeometry.Flat ((BigFppfOver.toScheme B integerBase hZ).map g))
+    (hproper : AlgebraicGeometry.IsProper ((BigFppfOver.toScheme B integerBase hZ).map g))
+    (hlfp : AlgebraicGeometry.LocallyOfFinitePresentation ((BigFppfOver.toScheme B integerBase hZ).map g))
     (hqc : Space.IsQuasiCompact B integerBase hZ (schemeSpaceMap g).hom)
     (hsep : Space.IsSeparated B integerBase hZ (schemeSpaceMap g).hom)
     (hqsep : Space.IsQuasiSeparated B integerBase hZ (schemeSpaceMap g).hom)
     (hdim : topologicalKrullDim ((BigFppfOver.toScheme B integerBase hZ).obj T) ≤ 1) :
     IsSmoothFamily B hZ
         (curveFamilyOfSchemeMorphism B hZ g hflat hproper hlfp hqc hsep hqsep hdim) ↔
-      Smooth ((BigFppfOver.toScheme B integerBase hZ).map g) :=
+      AlgebraicGeometry.Smooth ((BigFppfOver.toScheme B integerBase hZ).map g) :=
   Space.isSmooth_yoneda_map_iff B integerBase hZ g
 
 /-- **Stacks 0DZZ, part (2).** For a proper flat morphism of schemes of finite presentation with
@@ -639,25 +641,25 @@ its dimension is `-∞`. -/
 @[stacks 0DZZ "part (2): the proper scheme is smooth and equidimensional of dimension one"]
 theorem isSmoothDimOneFamily_curveFamilyOfSchemeMorphism_iff
     {T U : BigFppfOver B integerBase hZ} (g : T ⟶ U)
-    (hflat : Flat ((BigFppfOver.toScheme B integerBase hZ).map g))
-    (hproper : IsProper ((BigFppfOver.toScheme B integerBase hZ).map g))
-    (hlfp : LocallyOfFinitePresentation ((BigFppfOver.toScheme B integerBase hZ).map g))
+    (hflat : AlgebraicGeometry.Flat ((BigFppfOver.toScheme B integerBase hZ).map g))
+    (hproper : AlgebraicGeometry.IsProper ((BigFppfOver.toScheme B integerBase hZ).map g))
+    (hlfp : AlgebraicGeometry.LocallyOfFinitePresentation ((BigFppfOver.toScheme B integerBase hZ).map g))
     (hqc : Space.IsQuasiCompact B integerBase hZ (schemeSpaceMap g).hom)
     (hsep : Space.IsSeparated B integerBase hZ (schemeSpaceMap g).hom)
     (hqsep : Space.IsQuasiSeparated B integerBase hZ (schemeSpaceMap g).hom)
     (hdim : topologicalKrullDim ((BigFppfOver.toScheme B integerBase hZ).obj T) ≤ 1)
     (k : Type u) [Field k]
-    (hU : (BigFppfOver.toScheme B integerBase hZ).obj U = Spec (.of k))
+    (hU : (BigFppfOver.toScheme B integerBase hZ).obj U = AlgebraicGeometry.Spec (.of k))
     (hne : Nonempty ((BigFppfOver.toScheme B integerBase hZ).obj T)) :
     IsSmoothDimOneFamily B hZ
         (curveFamilyOfSchemeMorphism B hZ g hflat hproper hlfp hqc hsep hqsep hdim) ↔
-      (Smooth ((BigFppfOver.toScheme B integerBase hZ).map g) ∧
-        Equidimensional ((BigFppfOver.toScheme B integerBase hZ).obj T) ∧
+      (AlgebraicGeometry.Smooth ((BigFppfOver.toScheme B integerBase hZ).map g) ∧
+        TopologicalSpace.Equidimensional ((BigFppfOver.toScheme B integerBase hZ).obj T) ∧
         topologicalKrullDim ((BigFppfOver.toScheme B integerBase hZ).obj T) =
           (1 : WithBot ℕ∞)) := by
   have hsm := Space.isSmooth_yoneda_map_iff B integerBase hZ g
-  have hft : LocallyOfFiniteType ((BigFppfOver.toScheme B integerBase hZ).map g) :=
-    have _ : LocallyOfFinitePresentation ((BigFppfOver.toScheme B integerBase hZ).map g) := hlfp
+  have hft : AlgebraicGeometry.LocallyOfFiniteType ((BigFppfOver.toScheme B integerBase hZ).map g) :=
+    have _ : AlgebraicGeometry.LocallyOfFinitePresentation ((BigFppfOver.toScheme B integerBase hZ).map g) := hlfp
     inferInstance
   have hdimOne := hasRelativeDimension_schemeSpaceMap_iff_equidimensional B hZ 1 g k hU hft hne
   rw [show ((1 : ℕ) : WithBot ℕ∞) = (1 : WithBot ℕ∞) by norm_num] at hdimOne
@@ -678,24 +680,24 @@ dimension one and has no irreducible component. -/
 dimension one"]
 theorem isSmoothDimOneFamily_curveFamilyOfSchemeMorphism_iff_irreducibleComponents
     {T U : BigFppfOver B integerBase hZ} (g : T ⟶ U)
-    (hflat : Flat ((BigFppfOver.toScheme B integerBase hZ).map g))
-    (hproper : IsProper ((BigFppfOver.toScheme B integerBase hZ).map g))
-    (hlfp : LocallyOfFinitePresentation ((BigFppfOver.toScheme B integerBase hZ).map g))
+    (hflat : AlgebraicGeometry.Flat ((BigFppfOver.toScheme B integerBase hZ).map g))
+    (hproper : AlgebraicGeometry.IsProper ((BigFppfOver.toScheme B integerBase hZ).map g))
+    (hlfp : AlgebraicGeometry.LocallyOfFinitePresentation ((BigFppfOver.toScheme B integerBase hZ).map g))
     (hqc : Space.IsQuasiCompact B integerBase hZ (schemeSpaceMap g).hom)
     (hsep : Space.IsSeparated B integerBase hZ (schemeSpaceMap g).hom)
     (hqsep : Space.IsQuasiSeparated B integerBase hZ (schemeSpaceMap g).hom)
     (hdim : topologicalKrullDim ((BigFppfOver.toScheme B integerBase hZ).obj T) ≤ 1)
     (k : Type u) [Field k]
-    (hU : (BigFppfOver.toScheme B integerBase hZ).obj U = Spec (.of k)) :
+    (hU : (BigFppfOver.toScheme B integerBase hZ).obj U = AlgebraicGeometry.Spec (.of k)) :
     IsSmoothDimOneFamily B hZ
         (curveFamilyOfSchemeMorphism B hZ g hflat hproper hlfp hqc hsep hqsep hdim) ↔
-      (Smooth ((BigFppfOver.toScheme B integerBase hZ).map g) ∧
+      (AlgebraicGeometry.Smooth ((BigFppfOver.toScheme B integerBase hZ).map g) ∧
         TopologicalSpace.Equidimensional ((BigFppfOver.toScheme B integerBase hZ).obj T) ∧
         ∀ W ∈ irreducibleComponents ((BigFppfOver.toScheme B integerBase hZ).obj T),
           topologicalKrullDim W = (1 : WithBot ℕ∞)) := by
   have hsm := Space.isSmooth_yoneda_map_iff B integerBase hZ g
-  have hft : LocallyOfFiniteType ((BigFppfOver.toScheme B integerBase hZ).map g) :=
-    have _ : LocallyOfFinitePresentation ((BigFppfOver.toScheme B integerBase hZ).map g) := hlfp
+  have hft : AlgebraicGeometry.LocallyOfFiniteType ((BigFppfOver.toScheme B integerBase hZ).map g) :=
+    have _ : AlgebraicGeometry.LocallyOfFinitePresentation ((BigFppfOver.toScheme B integerBase hZ).map g) := hlfp
     inferInstance
   have hdimOne :=
     hasRelativeDimension_schemeSpaceMap_iff_forall_irreducibleComponents B hZ 1 g k hU hft
@@ -780,3 +782,4 @@ theorem factorsThroughCurvesSmooth1_iff_hom
 end AlgebraicGeometry
 
 end
+end Stacks

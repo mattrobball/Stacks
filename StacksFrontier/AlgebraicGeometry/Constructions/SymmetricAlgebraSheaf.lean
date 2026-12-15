@@ -35,15 +35,17 @@ can be formed with quasi-coherence of `Sym(ℰ)` already in scope rather than hy
 * [Stacks Project, Tag 01CK](https://stacks.math.columbia.edu/tag/01CK)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite TopologicalSpace
+open _root_.CategoryTheory CategoryTheory.Limits Opposite TopologicalSpace
 
 universe u
 
 namespace AlgebraicGeometry.Scheme.Modules
+open scoped _root_.AlgebraicGeometry _root_.AlgebraicGeometry.Scheme _root_.AlgebraicGeometry.Scheme.Modules
 
-variable (S : Scheme.{u}) (E : SheafOfModules.{u} S.ringCatSheaf)
+variable (S : AlgebraicGeometry.Scheme.{u}) (E : SheafOfModules.{u} S.ringCatSheaf)
 
 /-- **`Sym(ℰ)` as a sheaf of commutative `𝒪_S`-algebras**: the ungraded realization of the sheaf
 of graded algebras `AlgebraicGeometry.Scheme.Modules.symmetricAlgebra`, which is commutative
@@ -62,3 +64,4 @@ theorem ringSheaf_symmetricAlgebraSheaf :
 end AlgebraicGeometry.Scheme.Modules
 
 end
+end Stacks

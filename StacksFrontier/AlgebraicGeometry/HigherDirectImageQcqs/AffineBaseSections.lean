@@ -78,7 +78,7 @@ degree-`n` value of the `ℕ`-indexed `CategoryTheory.Functor.rightDerived`. -/
 def derivedPlusIsoNat {C D : Type*} [Category* C] [Category* D] [Abelian C] [Abelian D]
     [HasDerivedCategory C] [HasDerivedCategory D] [EnoughInjectives C]
     (G : C ⥤ D) [G.Additive] (A : C) (n : ℕ) :
-    (G.rightDerivedPlus (n : ℤ)).obj A ≅ (G.rightDerived n).obj A :=
+    ((CategoryTheory.Functor.rightDerivedPlus G (n : ℤ))).obj A ≅ (G.rightDerived n).obj A :=
   ((Stacks.DerivedIndexing.rightDerivedIso G n).app A).symm
 
 /-- If `G` preserves homology then `G(R ⁿF(A)) ≅ R ⁿ(F ⋙ G)(A)`. -/
@@ -151,16 +151,16 @@ attribute [local instance] hasRightDerivedFunctor_mapHomotopyCategoryPlus
 exactly when all its positive-degree right derived functors vanish at `A`. -/
 private lemma rightAcyclic_iff_forall_pos_isZero (G : C ⥤ D) [G.Additive]
     [PreservesFiniteLimits G] (A : C) :
-    G.rightAcyclic A ↔ ∀ n : ℕ, 0 < n → IsZero ((G.rightDerived n).obj A) := by
-  rw [(G.rightAcyclic_iff_isIso_and_isZero_rightDerivedPlus A).2 inferInstance]
+    (CategoryTheory.Functor.rightAcyclic G A) ↔ ∀ n : ℕ, 0 < n → IsZero ((G.rightDerived n).obj A) := by
+  rw [((CategoryTheory.Functor.rightAcyclic_iff_isIso_and_isZero_rightDerivedPlus G A)).2 inferInstance]
   refine ⟨fun h n hn => (h n (by omega)).of_iso (derivedPlusIsoNat G A n).symm, fun h i hi => ?_⟩
   obtain ⟨n, rfl⟩ := Int.eq_ofNat_of_zero_le hi.le
   exact (h n (by omega)).of_iso (derivedPlusIsoNat G A n)
 
 /-- Right acyclicity is invariant under isomorphism. -/
 private lemma rightAcyclic_of_iso (G : C ⥤ D) [G.Additive] {A B : C} (e : A ≅ B)
-    (h : G.rightAcyclic A) : G.rightAcyclic B :=
-  (G.rightAcyclic).prop_of_iso e h
+    (h : (CategoryTheory.Functor.rightAcyclic G A)) : (CategoryTheory.Functor.rightAcyclic G B) :=
+  ((CategoryTheory.Functor.rightAcyclic G)).prop_of_iso e h
 
 end Acyclic
 
@@ -177,7 +177,7 @@ attribute [local instance] hasRightDerivedFunctor_mapHomotopyCategoryPlus
 
 /-- A quasi-coherent module on an affine scheme is right acyclic for global sections. -/
 private lemma rightAcyclic_moduleGlobalSections_of_isAffine (S : Scheme.{u}) [IsAffine S]
-    (F : S.Modules) [F.IsQuasicoherent] : (moduleGlobalSections S).rightAcyclic F := by
+    (F : S.Modules) [F.IsQuasicoherent] : (CategoryTheory.Functor.rightAcyclic (moduleGlobalSections S) F) := by
   refine (rightAcyclic_iff_forall_pos_isZero (moduleGlobalSections S) F).2 fun n hn => ?_
   have hcoh : IsZero (((moduleGlobalSections S ⋙
       forget₂ (ModuleCat.{u} Γ(S, ⊤)) AddCommGrpCat.{u}).rightDerived n).obj F) := by
@@ -226,9 +226,9 @@ private lemma preservesLeftHomologyOf_moduleGlobalSections {X S : Scheme.{u}} (f
   let I := injectiveResolution F
   let K : CochainComplex S.Modules ℕ :=
     ((Scheme.Modules.pushforward f).mapHomologicalComplex (ComplexShape.up ℕ)).obj I.cocomplex
-  have hX : ∀ i, (moduleGlobalSections S).rightAcyclic (K.X i) := fun i =>
+  have hX : ∀ i, (CategoryTheory.Functor.rightAcyclic (moduleGlobalSections S) (K.X i)) := fun i =>
     Stacks.SchemeCohomology.rightAcyclic_schemePushforward_obj f ⊤ (I.cocomplex.X i) (I.injective i)
-  have hH : ∀ i, (moduleGlobalSections S).rightAcyclic (K.homology i) := by
+  have hH : ∀ i, (CategoryTheory.Functor.rightAcyclic (moduleGlobalSections S) (K.homology i)) := by
     intro i
     let _ : (((Scheme.Modules.pushforward f).rightDerived i).obj F).IsQuasicoherent :=
       isQuasicoherent_rightDerived f F i
@@ -236,8 +236,8 @@ private lemma preservesLeftHomologyOf_moduleGlobalSections {X S : Scheme.{u}} (f
       (I.isoRightDerivedObj (Scheme.Modules.pushforward f) i)
       (rightAcyclic_moduleGlobalSections_of_isAffine S
         (((Scheme.Modules.pushforward f).rightDerived i).obj F))
-  exact ((moduleGlobalSections S).rightAcyclic_cycles_and_preservesLeftHomologyOf_sc
-    K hX hH n).2
+  exact ((CategoryTheory.Functor.rightAcyclic_cycles_and_preservesLeftHomologyOf_sc (moduleGlobalSections S)
+    K hX hH n)).2
 
 /-- For `f` quasi-compact and quasi-separated with `S` affine, on the quasi-coherent modules,
 cohomology in a natural-number degree `n`, with scalars restricted to `Γ(S, ⊤)`, is the global
@@ -260,10 +260,14 @@ image: `H ᵖ(X, F) = H ⁰(S, R ᵖ f_* F)`. -/
 def cohomologyIsoGlobalSectionsRightDerivedPushforward {X S : Scheme.{u}} (f : X ⟶ S)
     [QuasiCompact f] [QuasiSeparated f] [IsAffine S] (q : ℤ) :
     (SheafOfModules.isQuasicoherent X.ringCatSheaf).ι ⋙
-        (moduleGlobalSections X).rightDerivedPlus q ⋙
+        (@CategoryTheory.Functor.rightDerivedPlus _ _ inferInstance inferInstance inferInstance
+          inferInstance inferInstance inferInstance (moduleGlobalSections X)
+          (moduleGlobalSections_additive X) inferInstance q) ⋙
         ModuleCat.restrictScalars f.appTop.hom ≅
       (SheafOfModules.isQuasicoherent X.ringCatSheaf).ι ⋙
-      (Scheme.Modules.pushforward f).rightDerivedPlus q ⋙
+        (@CategoryTheory.Functor.rightDerivedPlus _ _ inferInstance inferInstance inferInstance
+          inferInstance inferInstance inferInstance (Scheme.Modules.pushforward f)
+          (inferInstanceAs (Scheme.Modules.pushforward f).Additive) inferInstance q) ⋙
         moduleGlobalSections S := by
   let Q := qcohInclusion X
   by_cases hq : 0 ≤ q

@@ -76,15 +76,17 @@ back to `E` on the nose and no transport along an isomorphism of schemes is need
 * [Stacks Project, Tag 04AI](https://stacks.math.columbia.edu/tag/04AI)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 open Stacks.Cohomology.DerivedAdjunctionOnRingedSpaces (derivedPullback)
 open Stacks.Cohomology.PerfectComplexes (IsPerfect)
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance 10000] HasDerivedCategory.standard
 
@@ -100,40 +102,40 @@ The proper model is `AlgebraicGeometry.exists_isProper_finitePresentation_model_
 stage by [Stacks, Tag 04AI], read at the structure morphism through
 `AlgebraicGeometry.overPullback_map_terminal_iff`. -/
 theorem exists_flat_isProper_finitePresentation_model_of_isAffine
-    (S : Scheme.{u}) [IsAffine S] (X : Over S) [IsProper X.hom] [Flat X.hom]
+    (S : AlgebraicGeometry.Scheme.{u}) [AlgebraicGeometry.IsAffine S] (X : Over S) [AlgebraicGeometry.IsProper X.hom] [AlgebraicGeometry.Flat X.hom]
     (hX : FinitePresentation X.hom) :
     ∃ (j : (Finset Γ(S, ⊤))ᵒᵖ) (Xⱼ : Over ((specAdjoinFinsetDiagram Γ(S, ⊤)).obj j)),
-      FinitePresentation Xⱼ.hom ∧ IsProper Xⱼ.hom ∧ Flat Xⱼ.hom ∧
+      FinitePresentation Xⱼ.hom ∧ AlgebraicGeometry.IsProper Xⱼ.hom ∧ AlgebraicGeometry.Flat Xⱼ.hom ∧
         Nonempty (X ≅ (Over.pullback ((affineStageCone S).π.app j)).obj Xⱼ) := by
   obtain ⟨i, Xᵢ, hfp, hprop, ⟨e⟩⟩ :=
     @exists_isProper_finitePresentation_model_of_isLimit _ _ _
       (specAdjoinFinsetDiagram Γ(S, ⊤)) _ _ _
-      (affineStageCone S) (isLimit_affineStageCone S) X ‹IsProper X.hom› hX
-  have : LocallyOfFinitePresentation Xᵢ.hom := hfp.1
-  have : QuasiCompact Xᵢ.hom := hfp.2.1
-  have : QuasiSeparated Xᵢ.hom := hfp.2.2
-  have : CompactSpace Xᵢ.left := QuasiCompact.compactSpace_of_compactSpace Xᵢ.hom
-  have : QuasiSeparatedSpace Xᵢ.left := quasiSeparatedSpace_of_quasiSeparated Xᵢ.hom
-  have : IsProper Xᵢ.hom := hprop
+      (affineStageCone S) (isLimit_affineStageCone S) X ‹AlgebraicGeometry.IsProper X.hom› hX
+  have : AlgebraicGeometry.LocallyOfFinitePresentation Xᵢ.hom := hfp.1
+  have : AlgebraicGeometry.QuasiCompact Xᵢ.hom := hfp.2.1
+  have : AlgebraicGeometry.QuasiSeparated Xᵢ.hom := hfp.2.2
+  have : CompactSpace Xᵢ.left := AlgebraicGeometry.QuasiCompact.compactSpace_of_compactSpace Xᵢ.hom
+  have : QuasiSeparatedSpace Xᵢ.left := AlgebraicGeometry.quasiSeparatedSpace_of_quasiSeparated Xᵢ.hom
+  have : AlgebraicGeometry.IsProper Xᵢ.hom := hprop
   let f₀ : Xᵢ ⟶ Over.mk (𝟙 ((specAdjoinFinsetDiagram Γ(S, ⊤)).obj i)) := Over.homMk Xᵢ.hom
-  have : LocallyOfFinitePresentation f₀.left := ‹LocallyOfFinitePresentation Xᵢ.hom›
+  have : AlgebraicGeometry.LocallyOfFinitePresentation f₀.left := ‹AlgebraicGeometry.LocallyOfFinitePresentation Xᵢ.hom›
   have : CompactSpace (Over.mk (𝟙 ((specAdjoinFinsetDiagram Γ(S, ⊤)).obj i))).left :=
     inferInstanceAs (CompactSpace ((specAdjoinFinsetDiagram Γ(S, ⊤)).obj i))
   have : QuasiSeparatedSpace (Over.mk (𝟙 ((specAdjoinFinsetDiagram Γ(S, ⊤)).obj i))).left :=
     inferInstanceAs (QuasiSeparatedSpace ((specAdjoinFinsetDiagram Γ(S, ⊤)).obj i))
-  have : MorphismProperty.RespectsIso (@Flat : MorphismProperty Scheme.{u}) :=
+  have : MorphismProperty.RespectsIso (@AlgebraicGeometry.Flat : MorphismProperty AlgebraicGeometry.Scheme.{u}) :=
     MorphismProperty.IsStableUnderBaseChange.respectsIso
-  have : Flat ((Over.pullback ((affineStageCone S).π.app i)).map f₀).left :=
-    (overPullback_map_terminal_iff @Flat ((affineStageCone S).π.app i) Xᵢ).2
-      (prop_of_overIso @Flat e ‹Flat X.hom›)
+  have : AlgebraicGeometry.Flat ((Over.pullback ((affineStageCone S).π.app i)).map f₀).left :=
+    (overPullback_map_terminal_iff @AlgebraicGeometry.Flat ((affineStageCone S).π.app i) Xᵢ).2
+      (prop_of_overIso @AlgebraicGeometry.Flat e ‹AlgebraicGeometry.Flat X.hom›)
   obtain ⟨k, a, hk⟩ := exists_flat_baseChange_of_limitBaseChange
     (specAdjoinFinsetDiagram Γ(S, ⊤)) (affineStageCone S) i Xᵢ _ f₀
     (isLimit_affineStageCone S)
   refine ⟨k, (Over.pullback ((specAdjoinFinsetDiagram Γ(S, ⊤)).map a)).obj Xᵢ,
     finitePresentation_overPullbackObj _ Xᵢ hfp, ?_,
-    (overPullback_map_terminal_iff @Flat _ Xᵢ).1 hk,
+    (overPullback_map_terminal_iff @AlgebraicGeometry.Flat _ Xᵢ).1 hk,
     ⟨e ≪≫ overPullbackObj_shiftIso _ (affineStageCone S) a Xᵢ⟩⟩
-  change IsProper (pullback.snd Xᵢ.hom ((specAdjoinFinsetDiagram Γ(S, ⊤)).map a))
+  change AlgebraicGeometry.IsProper (pullback.snd Xᵢ.hom ((specAdjoinFinsetDiagram Γ(S, ⊤)).map a))
   infer_instance
 
 /-! ### The affine case -/
@@ -152,20 +154,20 @@ descends to a perfect `E_k` at some stage ([Stacks, Tag 09RF], essential surject
 identifies its derived pullback to `c.pt` with `Rf_*E`, and [Stacks, Tag 09UA] makes that perfect.
 -/
 theorem isPerfect_derivedPushforward_of_model
-    {I : Type u} [Preorder I] [IsDirected I (· ≤ ·)] [Nonempty I] (D : Iᵒᵖ ⥤ Scheme.{u})
-    [∀ {a b : Iᵒᵖ} (e : a ⟶ b), IsAffineHom (D.map e)] [∀ a : Iᵒᵖ, IsNoetherian (D.obj a)]
-    (c : Cone D) (hc : IsLimit c) (i : I) {P : Scheme.{u}} (w : P ⟶ D.obj (op i))
-    [Flat w] [IsProper w] [LocallyOfFinitePresentation w]
-    {X : Scheme.{u}} (f : X ⟶ c.pt) (φ : X ≅ pullback (c.π.app (op i)) w)
+    {I : Type u} [Preorder I] [IsDirected I (· ≤ ·)] [Nonempty I] (D : Iᵒᵖ ⥤ AlgebraicGeometry.Scheme.{u})
+    [∀ {a b : Iᵒᵖ} (e : a ⟶ b), AlgebraicGeometry.IsAffineHom (D.map e)] [∀ a : Iᵒᵖ, AlgebraicGeometry.IsNoetherian (D.obj a)]
+    (c : Cone D) (hc : IsLimit c) (i : I) {P : AlgebraicGeometry.Scheme.{u}} (w : P ⟶ D.obj (op i))
+    [AlgebraicGeometry.Flat w] [AlgebraicGeometry.IsProper w] [AlgebraicGeometry.LocallyOfFinitePresentation w]
+    {X : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ c.pt) (φ : X ≅ Limits.pullback (c.π.app (op i)) w)
     (hφ : φ.hom ≫ pullback.fst (c.π.app (op i)) w = f)
     (E : DerivedCategory X.Modules) (hE : IsPerfect (X := X.toRingedSpace) E) :
     IsPerfect (X := c.pt.toRingedSpace) ((derivedPushforwardModules f).obj E) := by
   have hcpt : ∀ k : {k : I // i ≤ k},
-      CompactSpace (pullback (D.map (homOfLE k.property).op) w : Scheme.{u}) := fun k =>
-    QuasiCompact.compactSpace_of_compactSpace (pullback.fst (D.map (homOfLE k.property).op) w)
+      CompactSpace (Limits.pullback (D.map (homOfLE k.property).op) w : AlgebraicGeometry.Scheme.{u}) := fun k =>
+    AlgebraicGeometry.QuasiCompact.compactSpace_of_compactSpace (pullback.fst (D.map (homOfLE k.property).op) w)
   have hqs : ∀ k : {k : I // i ≤ k},
-      QuasiSeparatedSpace (pullback (D.map (homOfLE k.property).op) w : Scheme.{u}) := fun k =>
-    quasiSeparatedSpace_of_quasiSeparated (pullback.fst (D.map (homOfLE k.property).op) w)
+      QuasiSeparatedSpace (Limits.pullback (D.map (homOfLE k.property).op) w : AlgebraicGeometry.Scheme.{u}) := fun k =>
+    AlgebraicGeometry.quasiSeparatedSpace_of_quasiSeparated (pullback.fst (D.map (homOfLE k.property).op) w)
   let D₀ := directedBaseChangeDescentSituation D i w c hc hcpt hqs ⟨i, le_rfl⟩
   -- the tower, with its limit re-pointed at `X`
   let D₁ : DescentSituation.{u, u} {k : I // i ≤ k} :=
@@ -207,12 +209,12 @@ theorem isPerfect_derivedPushforward_of_model
     torIndependent_of_flat_left _ _
   have hqc := PerfectApproximation.isQuasicoherent_homology_of_isPerfect (D₁.stage k) Ek hEk
   have hiso := isIso_derivedBaseChangeMap_of_torIndependent
-    (X := pullback (D.map (homOfLE k.property).op) w) hsq hTor Ek hqc
+    (X := Limits.pullback (D.map (homOfLE k.property).op) w) hsq hTor Ek hqc
   -- perfectness at the Noetherian stage, Tag 0B6G, and Tag 09UA
   have hk : IsPerfect (X := (D.obj (op k.val)).toRingedSpace)
       ((derivedPushforwardModules (pullback.fst (D.map (homOfLE k.property).op) w)).obj Ek) :=
     Stacks.AlgebraicGeometry.PerfectProperDirectImage.isPerfect_derivedPushforward_of_isPerfect
-      (X := pullback (D.map (homOfLE k.property).op) w) (pullback.fst
+      (X := Limits.pullback (D.map (homOfLE k.property).op) w) (pullback.fst
           (D.map (homOfLE k.property).op) w) Ek hEk
   have hpull := RingedSpace.KFlatDerivedPullback.isPerfect_derivedPullback
     (c.π.app (op k.val)).toLRSHom.toShHom _ hk
@@ -226,19 +228,19 @@ theorem isPerfect_derivedPushforward_of_model
 `AlgebraicGeometry.exists_flat_isProper_finitePresentation_model_of_isAffine`, at which
 `AlgebraicGeometry.isPerfect_derivedPushforward_of_model` applies. -/
 theorem isPerfect_derivedPushforward_of_isAffine_of_flat_of_isProper
-    {X S : Scheme.{u}} [IsAffine S] (f : X ⟶ S) [Flat f] [IsProper f]
-    [LocallyOfFinitePresentation f]
+    {X S : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsAffine S] (f : X ⟶ S) [AlgebraicGeometry.Flat f] [AlgebraicGeometry.IsProper f]
+    [AlgebraicGeometry.LocallyOfFinitePresentation f]
     (E : DerivedCategory X.Modules) (hE : IsPerfect (X := X.toRingedSpace) E) :
     IsPerfect (X := S.toRingedSpace) ((derivedPushforwardModules f).obj E) := by
-  have : IsProper (Over.mk f).hom := ‹IsProper f›
-  have : Flat (Over.mk f).hom := ‹Flat f›
+  have : AlgebraicGeometry.IsProper (Over.mk f).hom := ‹AlgebraicGeometry.IsProper f›
+  have : AlgebraicGeometry.Flat (Over.mk f).hom := ‹AlgebraicGeometry.Flat f›
   obtain ⟨⟨i⟩, Xj, hfpj, hpj, hflj, ⟨e⟩⟩ :=
     exists_flat_isProper_finitePresentation_model_of_isAffine S (Over.mk f)
-      ⟨inferInstanceAs (LocallyOfFinitePresentation f), inferInstanceAs (QuasiCompact f),
-        inferInstanceAs (QuasiSeparated f)⟩
-  have : IsProper Xj.hom := hpj
-  have : Flat Xj.hom := hflj
-  have : LocallyOfFinitePresentation Xj.hom := hfpj.1
+      ⟨inferInstanceAs (AlgebraicGeometry.LocallyOfFinitePresentation f), inferInstanceAs (AlgebraicGeometry.QuasiCompact f),
+        inferInstanceAs (AlgebraicGeometry.QuasiSeparated f)⟩
+  have : AlgebraicGeometry.IsProper Xj.hom := hpj
+  have : AlgebraicGeometry.Flat Xj.hom := hflj
+  have : AlgebraicGeometry.LocallyOfFinitePresentation Xj.hom := hfpj.1
   exact isPerfect_derivedPushforward_of_model
     (specAdjoinFinsetDiagram Γ(S, ⊤)) (affineStageCone S) (isLimit_affineStageCone S) i Xj.hom
     (X := X) f
@@ -254,16 +256,16 @@ object of `D(𝒪_S)`.
 Perfectness is local on `S`, and over an affine open `V ⊆ S` the restriction of `Rf_*E` is
 `R(f|_V)_*(E|_{f⁻¹V})` ([Stacks, Tag 08FE]), which is perfect by the affine case. -/
 theorem isPerfect_derivedPushforward_of_flat_of_isProper
-    {X S : Scheme.{u}} (f : X ⟶ S) [Flat f] [IsProper f] [LocallyOfFinitePresentation f]
+    {X S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S) [AlgebraicGeometry.Flat f] [AlgebraicGeometry.IsProper f] [AlgebraicGeometry.LocallyOfFinitePresentation f]
     (E : DerivedCategory X.Modules) (hE : IsPerfect (X := X.toRingedSpace) E) :
     IsPerfect (X := S.toRingedSpace) ((derivedPushforwardModules f).obj E) := by
   refine Stacks.Cohomology.PerfectComplexTriangles.isPerfect_of_local_isPerfect
     (X := S.toRingedSpace) _ fun x => ?_
-  obtain ⟨V, hV, hxV, -⟩ := exists_isAffineOpen_mem_and_subset (x := x) (U := ⊤) trivial
+  obtain ⟨V, hV, hxV, -⟩ := AlgebraicGeometry.exists_isAffineOpen_mem_and_subset (x := x) (U := ⊤) trivial
   refine ⟨V, hxV, ?_⟩
-  have : IsAffine (V : S.Opens).toScheme := hV
+  have : AlgebraicGeometry.IsAffine (V : S.Opens).toScheme := hV
   have hE' : IsPerfect (X := (f ⁻¹ᵁ V).toScheme.toRingedSpace)
-      ((Scheme.Modules.restrictFunctor (f ⁻¹ᵁ V).ι).mapDerivedCategory.obj E) :=
+      ((AlgebraicGeometry.Scheme.Modules.restrictFunctor (f ⁻¹ᵁ V).ι).mapDerivedCategory.obj E) :=
     Stacks.Cohomology.PerfectComplexTriangles.isPerfect_of_iso
       (X := (f ⁻¹ᵁ V).toScheme.toRingedSpace)
       ((Scheme.Modules.derivedRestrictIsoDerivedPullback (f ⁻¹ᵁ V).ι).app E).symm
@@ -294,10 +296,10 @@ Perfectness is `isPerfect_derivedPushforward_of_flat_of_isProper`. For base chan
 map is invertible by [Stacks, Tag 08IB]. -/
 @[sga "6 IV 3.1.1" "special case"]
 theorem isPerfect_derivedPushforward_and_isIso_derivedBaseChangeMap_of_flat_of_isProper
-    {X S : Scheme.{u}} (f : X ⟶ S) [Flat f] [IsProper f] [LocallyOfFinitePresentation f]
+    {X S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S) [AlgebraicGeometry.Flat f] [AlgebraicGeometry.IsProper f] [AlgebraicGeometry.LocallyOfFinitePresentation f]
     (E : DerivedCategory X.Modules) (hE : IsPerfect (X := X.toRingedSpace) E) :
     IsPerfect (X := S.toRingedSpace) ((derivedPushforwardModules f).obj E) ∧
-      ∀ {S' X' : Scheme.{u}} (g : S' ⟶ S) (f' : X' ⟶ S') (g' : X' ⟶ X)
+      ∀ {S' X' : AlgebraicGeometry.Scheme.{u}} (g : S' ⟶ S) (f' : X' ⟶ S') (g' : X' ⟶ X)
         (sq : IsPullback g' f' f g),
         IsIso (Stacks.Cohomology.DerivedBaseChange.derivedBaseChangeMap g'.toLRSHom.toShHom
           f'.toLRSHom.toShHom f.toLRSHom.toShHom g.toLRSHom.toShHom
@@ -311,3 +313,4 @@ end Perfectness
 end AlgebraicGeometry
 
 end
+end Stacks

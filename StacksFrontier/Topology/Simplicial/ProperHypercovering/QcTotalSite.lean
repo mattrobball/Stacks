@@ -49,7 +49,7 @@ the universe of the sheaves of sets on the spaces themselves.
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits Opposite
-open CategoryTheory.SemiRepresentable.Simplicial
+open _root_.Stacks.CategoryTheory.SemiRepresentable.Simplicial
 open Stacks.CategoryTheory.Hypercovering
 
 universe x u w

@@ -76,6 +76,7 @@ an abstract category and is applied by `exact`.
 * [Stacks Project, Tag 0D9P](https://stacks.math.columbia.edu/tag/0D9P)
 -/
 
+namespace Stacks
 attribute [local instance]
   CategoryTheory.SimplicialSiteSituation.componentModulesRestriction_additive
 attribute [local instance]
@@ -87,7 +88,7 @@ attribute [local instance]
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Functor AlgebraicGeometry
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.Functor _root_.AlgebraicGeometry
 open Stacks.Cohomology.DerivedPushforward
 open Stacks.Sheaves.RingedToposModules
 open scoped Simplicial
@@ -234,3 +235,4 @@ theorem isCartesianDerivedModule_iff_isIso_moduleProjection_of_coherence
 end CategoryTheory.SimplicialSiteSituation
 
 end
+end Stacks

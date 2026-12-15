@@ -153,15 +153,17 @@ map, not the ambient open subspace.
 * [Stacks Project, Tag 04JB](https://stacks.math.columbia.edu/tag/04JB)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {X X' : AlgebraicSpaces B S hS}
 
 /-! ### A cartesian square presents its upper subspace as an inverse image -/
@@ -181,7 +183,7 @@ theorem closedSubspaces_eq_preimageSubspace_of_isPullback
     (hcart : IsPullback Z.val.ι f.hom g.hom Z'.val.ι) :
     Z = preimageSubspace B S hS g Z' := by
   refine Subtype.ext ?_
-  have h := Subfunctor.range_eq_preimage_of_isPullback hcart
+  have h := CategoryTheory.Subfunctor.range_eq_preimage_of_isPullback hcart
   rwa [Subfunctor.range_ι, Subfunctor.range_ι] at h
 
 /-- **The vertical morphism of a fibre product square is the projection of the inverse image.**
@@ -209,7 +211,7 @@ canonical square as the instance of them at this square. -/
 theorem isPullback_preimageSubspace (g : X ⟶ X') (Z' : ClosedSubspaces B S hS X'.obj) :
     IsPullback (preimageSubspace B S hS g Z').val.ι
       (preimageProjection B S hS g Z').hom g.hom Z'.val.ι :=
-  (Subfunctor.isPullback_preimage g.hom Z'.val).flip
+  (CategoryTheory.Subfunctor.isPullback_preimage g.hom Z'.val).flip
 
 /-- **The kernel ideal sheaf of the upper inclusion of a fibre product square is the defining
 ideal sheaf of the inverse image.**  For a cartesian square of closed subspaces, the kernel ideal
@@ -305,3 +307,4 @@ theorem isIso_conormalMap_of_isPullback_of_isFlat
 end AlgebraicGeometry.Space
 
 end
+end Stacks

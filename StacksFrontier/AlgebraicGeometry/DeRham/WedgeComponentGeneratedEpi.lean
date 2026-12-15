@@ -87,11 +87,12 @@ module instances supplied by unification against an expected type, and none of
 * [Stacks Project, Tag 0FMK](https://stacks.math.columbia.edu/tag/0FMK)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite TopologicalSpace
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite _root_.TopologicalSpace
 open RingedSpaceModuleAdjunction
-open scoped TensorProduct
+open scoped _root_.TensorProduct
 open Stacks.SheafOfModules.TensorRestrictScalars (laxComparison epi_laxComparison
   restrictScalarsSheaf)
 open Stacks.SheafOfModules.TensorStalkRingedSpace (toTensorSheafSection)
@@ -99,8 +100,9 @@ open Stacks.SheafOfModules.TensorStalkRingedSpace (toTensorSheafSection)
 universe u
 
 namespace AlgebraicGeometry.SheafOfModules
+open scoped _root_.AlgebraicGeometry _root_.AlgebraicGeometry.SheafOfModules
 
-variable {X : RingedSpace.{u, u}} {A : TopCat.Sheaf CommRingCat.{u} X.carrier} {φ : A ⟶ X.sheaf}
+variable {X : AlgebraicGeometry.RingedSpace.{u, u}} {A : TopCat.Sheaf CommRingCat.{u} X.carrier} {φ : A ⟶ X.sheaf}
   {Q : _root_.SheafOfModules.{u} (underlyingRingSheaf A)}
   {M N : _root_.SheafOfModules.{u} (structureSheafRing X)}
 
@@ -326,3 +328,4 @@ theorem epi_tensorFunctor_map_comp_laxComparison
 end AlgebraicGeometry.SheafOfModules
 
 end
+end Stacks

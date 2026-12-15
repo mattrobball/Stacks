@@ -36,13 +36,15 @@ Standard model: uses `AlgebraicGeometry.ProEtale.proetaleCompletedBaseChangeMap`
 only there.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.ProEtale
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] HasDerivedCategory.standard
 
@@ -53,14 +55,14 @@ variable (Λ : Type (u + 1)) [CommRing Λ]
 
 /-- The multiplication by a positive integer `m` killing `Λ/I` kills `K ⊗_Λ P` in the derived
 category, for `P` a K-projective complex representing `Λ/I`. -/
-theorem nsmul_id_Qh_totRight_eq_zero (I : Ideal Λ) (X : Scheme.{u}) (m : ℕ)
+theorem nsmul_id_Qh_totRight_eq_zero (I : Ideal Λ) (X : AlgebraicGeometry.Scheme.{u}) (m : ℕ)
     (hm : m • (1 : Λ ⧸ I) = 0) (P : CochainComplex (ModuleCat.{u + 1} Λ) ℤ) [P.IsKProjective]
     (eP : (DerivedCategory.singleFunctor (ModuleCat.{u + 1} Λ) 0).obj (ModuleCat.of Λ (Λ ⧸ I)) ≅
       DerivedCategory.Q.obj P)
-    (K : CochainComplex (Sheaf (Scheme.ProEt.topology X) (ModuleCat.{u + 1} Λ)) ℤ) :
+    (K : CochainComplex (Sheaf (AlgebraicGeometry.Scheme.ProEt.topology X) (ModuleCat.{u + 1} Λ)) ℤ) :
     m • 𝟙 (DerivedCategory.Qh.obj ((HomotopyCategory.quotient _ _).obj
       ((Stacks.DerivedTensor.totRight (Stacks.ConstantModuleTensor.sheafTensor
-        (Scheme.ProEt.topology X) Λ) P).obj K))) = 0 := by
+        (AlgebraicGeometry.Scheme.ProEt.topology X) Λ) P).obj K))) = 0 := by
   have hM : m • 𝟙 (ModuleCat.of Λ (Λ ⧸ I)) = 0 := by
     refine ModuleCat.hom_ext (LinearMap.ext fun x => ?_)
     simpa using (show m • x = 0 by rw [nsmul_eq_mul, ← nsmul_one, hm, zero_mul])
@@ -72,17 +74,17 @@ theorem nsmul_id_Qh_totRight_eq_zero (I : Ideal Λ) (X : Scheme.{u}) (m : ℕ)
       simp
     rw [this, hM]
     simp
-  have hz := Stacks.ConstantModuleTensor.Q_map_totRight_smul_eq_zero (Scheme.ProEt.topology X) Λ
+  have hz := Stacks.ConstantModuleTensor.Q_map_totRight_smul_eq_zero (AlgebraicGeometry.Scheme.ProEt.topology X) Λ
     P ((m : ℕ) : Λ) hP K
   rw [Stacks.ConstantModuleTensor.totRight_map_smul_id, Functor.map_smul,
     CategoryTheory.Functor.map_id, Nat.cast_smul_eq_nsmul] at hz
   have e := (DerivedCategory.quotientCompQhIso
-    (Sheaf (Scheme.ProEt.topology X) (ModuleCat.{u + 1} Λ))).app
+    (Sheaf (AlgebraicGeometry.Scheme.ProEt.topology X) (ModuleCat.{u + 1} Λ))).app
       ((Stacks.DerivedTensor.totRight (Stacks.ConstantModuleTensor.sheafTensor
-        (Scheme.ProEt.topology X) Λ) P).obj K)
+        (AlgebraicGeometry.Scheme.ProEt.topology X) Λ) P).obj K)
   have : m • 𝟙 (DerivedCategory.Qh.obj ((HomotopyCategory.quotient _ _).obj
       ((Stacks.DerivedTensor.totRight (Stacks.ConstantModuleTensor.sheafTensor
-        (Scheme.ProEt.topology X) Λ) P).obj K))) = e.hom ≫ (m • 𝟙 _) ≫ e.inv := by
+        (AlgebraicGeometry.Scheme.ProEt.topology X) Λ) P).obj K))) = e.hom ≫ (m • 𝟙 _) ≫ e.inv := by
     simp
   rw [this, hz]
   simp
@@ -99,7 +101,7 @@ isomorphism. -/
 @[stacks 09C9]
 theorem isIso_proetaleCompletedBaseChangeMap_of_isProper [IsNoetherianRing Λ] (I : Ideal Λ)
     (hI : IsAddTorsion (Λ ⧸ I))
-    {X Y X' Y' : Scheme.{u}} (f : X ⟶ Y) [IsProper f] (g : Y' ⟶ Y) (g' : X' ⟶ X) (f' : X' ⟶ Y')
+    {X Y X' Y' : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y) [AlgebraicGeometry.IsProper f] (g : Y' ⟶ Y) (g' : X' ⟶ X) (f' : X' ⟶ Y')
     (sq : IsPullback g' f' f g)
     (K : ProetaleDerivedCategory Λ X)
     (hbdd : ∀ n : ℕ, 1 ≤ n → ∃ a : ℤ, ((proetaleDerivedReduction Λ I X n).obj K).IsGE a)
@@ -126,12 +128,12 @@ theorem isIso_proetaleCompletedBaseChangeMap_of_isProper [IsNoetherianRing Λ] (
       (asIso (DerivedCategory.Q.map
         (CategoryTheory.projectiveResolution (ModuleCat.of Λ (Λ ⧸ I ^ 1))).π')).symm
   obtain ⟨e₃⟩ := Stacks.ConstantModuleTensor.nonempty_derivedTensor_obj_iso
-    (Scheme.ProEt.topology X) P R eQPR K
+    (AlgebraicGeometry.Scheme.ProEt.topology X) P R eQPR K
   let T := Stacks.DerivedTensor.derivedTensor
-    (Stacks.ConstantModuleTensor.sheafTensor (Scheme.ProEt.topology X) Λ) P
+    (Stacks.ConstantModuleTensor.sheafTensor (AlgebraicGeometry.Scheme.ProEt.topology X) Λ) P
   let eE : DerivedCategory.Qh.obj ((HomotopyCategory.quotient _ _).obj
         ((Stacks.DerivedTensor.totRight (Stacks.ConstantModuleTensor.sheafTensor
-          (Scheme.ProEt.topology X) Λ) P).obj K')) ≅
+          (AlgebraicGeometry.Scheme.ProEt.topology X) Λ) P).obj K')) ≅
       (proetaleDerivedReduction Λ I X 1).obj K :=
     ((Stacks.DerivedTensor.derivedTensorIso _ P).app ((HomotopyCategory.quotient _ _).obj K') ≪≫
       DerivedCategory.Qh.mapIso
@@ -150,3 +152,4 @@ theorem isIso_proetaleCompletedBaseChangeMap_of_isProper [IsNoetherianRing Λ] (
 end AlgebraicGeometry.ProEtale
 
 end
+end Stacks

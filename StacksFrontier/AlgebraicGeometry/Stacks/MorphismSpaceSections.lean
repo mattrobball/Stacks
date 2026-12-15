@@ -45,21 +45,23 @@ that declaration.
 * [Stacks Project, Tag 04SW](https://stacks.math.columbia.edu/tag/04SW)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory Opposite
+open _root_.CategoryTheory Opposite
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 universe u w
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
-variable (𝒳 𝒴 : CatFiberedInGroupoids.{u, u, u + 1, w} (BigFppfOver B S hS))
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
+variable (𝒳 𝒴 : CategoryTheory.CatFiberedInGroupoids.{u, u, u + 1, w} (BigFppfOver B S hS))
 variable (F G : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u)
 variable (eX : StacksRepresentableCFG.EquivalenceOver
-    𝒳.val.p (presheafOfCategories (F ⋙ typeToCat)).p)
+    𝒳.val.p (CategoryTheory.presheafOfCategories (F ⋙ typeToCat)).p)
   (eY : StacksRepresentableCFG.EquivalenceOver
-    𝒴.val.p (presheafOfCategories (G ⋙ typeToCat)).p)
+    𝒴.val.p (CategoryTheory.presheafOfCategories (G ⋙ typeToCat)).p)
 
 /-- **Stacks 04SW.** The morphism `F ⟶ G` of representing presheaves induced by a 1-morphism `Φ`
 over the site carries the section of `F` named by an object `z` of `𝒳` to the section of `G`
@@ -69,12 +71,12 @@ theorem morphismSpaceEquiv_app_sectionOfObj
     (Φ : {H : 𝒳.val.obj ⥤ 𝒴.val.obj // H ⋙ 𝒴.val.p = 𝒳.val.p})
     (z : 𝒳.val.obj) {W : BigFppfOver B S hS} (h : 𝒳.val.p.obj z = W) :
     (morphismSpaceEquiv B S hS 𝒳 𝒴 F G eX eY (Quotient.mk _ Φ)).app (op W)
-        (PresheafOfCategories.sectionOfObj eX z h) =
-      PresheafOfCategories.sectionOfObj eY (Φ.val.obj
+        (CategoryTheory.PresheafOfCategories.sectionOfObj eX z h) =
+      CategoryTheory.PresheafOfCategories.sectionOfObj eY (Φ.val.obj
           z) ((Functor.congr_obj Φ.property z).trans h) := by
   have : 𝒳.val.p.IsFibered := 𝒳.property.isFibered
   have : 𝒴.val.p.IsFibered := 𝒴.property.isFibered
-  set a := PresheafOfCategories.sectionOfObj eX z h
+  set a := CategoryTheory.PresheafOfCategories.sectionOfObj eX z h
   set m := morphismSpaceEquiv B S hS 𝒳 𝒴 F G eX eY (Quotient.mk _ Φ)
   -- the canonical object of `𝒳` over `W` attached to `a`, and the one of `𝒴` attached to `m a`
   set xa : 𝒳.val.obj := eX.inv.functor.obj ⟨W, Discrete.mk a⟩
@@ -82,38 +84,39 @@ theorem morphismSpaceEquiv_app_sectionOfObj
   have hxaW : 𝒳.val.p.obj xa = W := Functor.congr_obj eX.inv.w _
   have hymW : 𝒴.val.p.obj ym = W := Functor.congr_obj eY.inv.w _
   -- `z` and `xa` name the same section of `F`, hence are isomorphic in the fibre over `W`
-  have hname : PresheafOfCategories.sectionOfObj eX z h =
-      PresheafOfCategories.sectionOfObj eX xa hxaW :=
-    (PresheafOfCategories.sectionOfObj_inv_obj eX ⟨W, Discrete.mk a⟩).symm
+  have hname : CategoryTheory.PresheafOfCategories.sectionOfObj eX z h =
+      CategoryTheory.PresheafOfCategories.sectionOfObj eX xa hxaW :=
+    (CategoryTheory.PresheafOfCategories.sectionOfObj_inv_obj eX ⟨W, Discrete.mk a⟩).symm
   have izx : (Functor.Fiber.mk h : 𝒳.val.p.Fiber W) ≅ Functor.Fiber.mk hxaW :=
-    PresheafOfCategories.fiberIsoOfSectionOfObj_eq eX h hxaW hname
+    CategoryTheory.PresheafOfCategories.fiberIsoOfSectionOfObj_eq eX h hxaW hname
   -- push that isomorphism through `Φ`
   have iyz : (Functor.Fiber.mk ((Functor.congr_obj Φ.property z).trans h) : 𝒴.val.p.Fiber W) ≅
       Functor.Fiber.mk ((Functor.congr_obj Φ.property xa).trans hxaW) :=
-    (Functor.fiberFunctorOfCompEq Φ.property W).mapIso izx
+    (CategoryTheory.Functor.fiberFunctorOfCompEq Φ.property W).mapIso izx
   -- the computation of Stacks 04SW, read as an equality of isomorphism classes
   have key := morphismSpaceEquiv_map B S hS 𝒳 𝒴 F G eX eY Φ W a
-  rw [Functor.isoClassMap_app_isoClassMk] at key
-  obtain ⟨ikey⟩ := Functor.exists_iso_of_isoClassMk_eq key
+  rw [CategoryTheory.Functor.isoClassMap_app_isoClassMk] at key
+  obtain ⟨ikey⟩ := CategoryTheory.Functor.exists_iso_of_isoClassMk_eq key
   refine Eq.symm ?_
-  calc PresheafOfCategories.sectionOfObj eY (Φ.val.obj z) ((Functor.congr_obj Φ.property z).trans h)
-      = PresheafOfCategories.sectionOfObj eY ym hymW :=
-        PresheafOfCategories.sectionOfObj_eq_of_fiberIso eY _ hymW (iyz ≪≫ ikey)
+  calc CategoryTheory.PresheafOfCategories.sectionOfObj eY (Φ.val.obj z) ((Functor.congr_obj Φ.property z).trans h)
+      = CategoryTheory.PresheafOfCategories.sectionOfObj eY ym hymW :=
+        CategoryTheory.PresheafOfCategories.sectionOfObj_eq_of_fiberIso eY _ hymW (iyz ≪≫ ikey)
     _ = m.app (op W) a :=
-        PresheafOfCategories.sectionOfObj_inv_obj eY _
+        CategoryTheory.PresheafOfCategories.sectionOfObj_inv_obj eY _
 
 /-- Two morphisms of the representing presheaves which agree on every section named by an object
 are equal: every section is named by some object. -/
 theorem natTrans_eq_of_forall_sectionOfObj (α β : F ⟶ G)
     (hαβ : ∀ (z : 𝒳.val.obj) (W : BigFppfOver B S hS) (h : 𝒳.val.p.obj z = W),
-      α.app (op W) (PresheafOfCategories.sectionOfObj eX z h) =
-        β.app (op W) (PresheafOfCategories.sectionOfObj eX z h)) :
+      α.app (op W) (CategoryTheory.PresheafOfCategories.sectionOfObj eX z h) =
+        β.app (op W) (CategoryTheory.PresheafOfCategories.sectionOfObj eX z h)) :
     α = β := by
   ext W s
-  obtain ⟨z, h, hz⟩ := PresheafOfCategories.exists_sectionOfObj eX (W := W.unop) s
+  obtain ⟨z, h, hz⟩ := CategoryTheory.PresheafOfCategories.exists_sectionOfObj eX (W := W.unop) s
   rw [← hz]
   exact hαβ z W.unop h
 
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

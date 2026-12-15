@@ -45,9 +45,10 @@ out of canonical projections can use it.
 * [Stacks Project, Tag 0DXJ](https://stacks.math.columbia.edu/tag/0DXJ)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Pretriangulated Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.Pretriangulated Opposite
 
 universe w v u
 
@@ -72,7 +73,7 @@ structural map, and its components are the projections. -/
 theorem exists_isDerivedLimitWithProjections_of_hasProduct (F : ℕᵒᵖ ⥤ D)
     [HasProduct fun n : ℕ ↦ F.obj ⟨n⟩] :
     ∃ (K : D) (π : ∀ n : ℕ, K ⟶ F.obj ⟨n⟩), IsDerivedLimitWithProjections F K π := by
-  obtain ⟨K, hK⟩ := exists_isDerivedLimit F
+  obtain ⟨K, hK⟩ := CategoryTheory.Pretriangulated.exists_isDerivedLimit F
   exact ⟨K, exists_isDerivedLimitWithProjections hK⟩
 
 variable {K : D} {π : ∀ n : ℕ, K ⟶ F.obj ⟨n⟩}
@@ -176,3 +177,4 @@ end ModuleCat
 end NoetherianAdicCompletion
 
 end
+end Stacks

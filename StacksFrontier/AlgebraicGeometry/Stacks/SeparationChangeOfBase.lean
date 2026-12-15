@@ -84,9 +84,10 @@ of all three keys of Stacks 050G.
 * [Stacks Project, Tag 050G](https://stacks.math.columbia.edu/tag/050G)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory AlgebraicGeometry AlgebraicGeometry.Stack
+open _root_.CategoryTheory _root_.AlgebraicGeometry AlgebraicGeometry.Stack
 
 namespace AlgebraicGeometry.Stack.AlgebraicStacks
 
@@ -104,7 +105,7 @@ theorem witness_f_eq_structure (𝒳' : AlgebraicStacks.{u, w} B S' hS')
     W.f = Stack.structureMorphism B S' hS' 𝒳' := by
   apply Bicategory.InducedBicategory.hom_ext
   apply Bicategory.InducedBicategory.hom_ext
-  apply BasedCategory.BasedFunctor.ext'
+  apply CategoryTheory.BasedCategory.BasedFunctor.ext'
   rw [W.f_underlying]
   rfl
 
@@ -149,12 +150,12 @@ theorem isQuasiDMOver_changeOfBase (𝒳' : AlgebraicStacks.{u, w} B S' hS')
       (witness_f_eq_structure B S S' hS hS' g 𝒳' W ▸ h𝒳'))
   intro U y hy F hF he
   obtain ⟨e⟩ := he
-  obtain ⟨y', hy', he'⟩ := TwoFibreProductOver.representedFibre_structure_changeBase
+  obtain ⟨y', hy', he'⟩ := CategoryTheory.TwoFibreProductOver.representedFibre_structure_changeBase
     (Stack.changeOfBase B S S' hS hS' g 𝒳').val.val.p g U
     (Stack.structureMorphism B S hS (Stack.changeOfBase B S S' hS hS' g 𝒳')).hom.hom.w
     (Stack.changeBaseStructureHom B S S' hS hS' g
       (Stack.changeOfBase B S S' hS hS' g 𝒳')).hom.w
-    y hy (presheafOfCategories (F ⋙ typeToCat)).p e
+    y hy (CategoryTheory.presheafOfCategories (F ⋙ typeToCat)).p e
   have hprop := hview (Over.mk (U.hom ≫ g)) y' hy' F hF he'
   exact (Space.holdsOnEveryEtaleChart_spacesOverSmallerBaseFunctor_iff B U.left.obj S
       U.left.property hS
@@ -174,12 +175,12 @@ theorem isQuasiSeparatedOver_changeOfBase (𝒳' : AlgebraicStacks.{u, w} B S' h
   refine (isQuasiSeparated_iff_forall B S hS _).2 ?_
   intro U y hy F hF he
   obtain ⟨e⟩ := he
-  obtain ⟨y', hy', he'⟩ := TwoFibreProductOver.representedFibre_structure_changeBase
+  obtain ⟨y', hy', he'⟩ := CategoryTheory.TwoFibreProductOver.representedFibre_structure_changeBase
     (Stack.changeOfBase B S S' hS hS' g 𝒳').val.val.p g U
     (Stack.structureMorphism B S hS (Stack.changeOfBase B S S' hS hS' g 𝒳')).hom.hom.w
     (Stack.changeBaseStructureHom B S S' hS hS' g
       (Stack.changeOfBase B S S' hS hS' g 𝒳')).hom.w
-    y hy (presheafOfCategories (F ⋙ typeToCat)).p e
+    y hy (CategoryTheory.presheafOfCategories (F ⋙ typeToCat)).p e
   have hprop := (isQuasiSeparated_iff_forall B S' hS' _).1 hview
     (Over.mk (U.hom ≫ g)) y' hy' F hF he'
   exact ⟨Space.isQuasiCompact_spacesOverSmallerBaseFunctor_of B U.left.obj S U.left.property hS
@@ -200,12 +201,12 @@ theorem isSeparatedOver_changeOfBase (𝒳' : AlgebraicStacks.{u, w} B S' hS')
       (witness_f_eq_structure B S S' hS hS' g 𝒳' W ▸ h𝒳'))
   intro U y hy F hF he
   obtain ⟨e⟩ := he
-  obtain ⟨y', hy', he'⟩ := TwoFibreProductOver.representedFibre_structure_changeBase
+  obtain ⟨y', hy', he'⟩ := CategoryTheory.TwoFibreProductOver.representedFibre_structure_changeBase
     (Stack.changeOfBase B S S' hS hS' g 𝒳').val.val.p g U
     (Stack.structureMorphism B S hS (Stack.changeOfBase B S S' hS hS' g 𝒳')).hom.hom.w
     (Stack.changeBaseStructureHom B S S' hS hS' g
       (Stack.changeOfBase B S S' hS hS' g 𝒳')).hom.w
-    y hy (presheafOfCategories (F ⋙ typeToCat)).p e
+    y hy (CategoryTheory.presheafOfCategories (F ⋙ typeToCat)).p e
   have hprop := hview (Over.mk (U.hom ≫ g)) y' hy' F hF he'
   exact Space.isProper_spacesOverSmallerBaseFunctor_of B U.left.obj S U.left.property hS
     U.hom S' hS' g (U.hom ≫ g) rfl F hF hprop
@@ -318,18 +319,19 @@ Stacks 050N rather than a lemma of its own.
 
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 universe u v w
 
-variable (B : BigFppfSite.{u}) (S S' : Scheme.{u}) (hS : B.Contains S) (hS' : B.Contains S')
+variable (B : BigFppfSite.{u}) (S S' : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S) (hS' : B.Contains S')
   (g : B.obj hS ⟶ B.obj hS')
 
 section ChartProperty
 
-variable (B' : BigFppfSite.{u}) (T : Scheme.{u}) (hT : B'.Contains T)
+variable (B' : BigFppfSite.{u}) (T : AlgebraicGeometry.Scheme.{u}) (hT : B'.Contains T)
 
 /-- **The condition of Stacks 04XB at an étale-chart property.** A 1-morphism of categories fibred
 in groupoids over the big fppf site of `T` which is representable by algebraic spaces *has the
@@ -342,17 +344,17 @@ This is the quantifier of `AlgebraicGeometry.Stack.HasRelativeProperty` (**Stack
 longhand form is the same proposition with no hypothesis on `P` at all, which is what is wanted:
 `HasRelativeProperty` asks for stability under base change and locality at the target for the
 fppf precoverage, and neither is proved at unramifiedness. -/
-abbrev HasEtaleChartProperty (P : MorphismProperty Scheme.{u})
-    {𝒳 𝒴 : CatFiberedInGroupoids.{u, v, u + 1, w} (BigFppfOver B' T hT)} (f : 𝒳 ⟶ 𝒴) : Prop :=
+abbrev HasEtaleChartProperty (P : MorphismProperty AlgebraicGeometry.Scheme.{u})
+    {𝒳 𝒴 : CategoryTheory.CatFiberedInGroupoids.{u, v, u + 1, w} (BigFppfOver B' T hT)} (f : 𝒳 ⟶ 𝒴) : Prop :=
   ∀ (U : BigFppfOver B' T hT)
     (y : BigFppfOver B' U.left.obj U.left.property ⥤ 𝒴.val.obj)
     (_hy : y ⋙ 𝒴.val.p = Over.map U.hom)
     (F : (BigFppfOver B' U.left.obj U.left.property)ᵒᵖ ⥤ Type u)
     (hF : IsAlgebraicSpace B' U.left.obj U.left.property F),
       Nonempty (StacksRepresentableCFG.EquivalenceOver
-        (TwoFibreProductOver.fst (Over.map U.hom) 𝒳.val.p 𝒴.val.p y
-          (CatFiberedInGroupoids.homFunctor f))
-        (presheafOfCategories (F ⋙ typeToCat)).p) →
+        (CategoryTheory.TwoFibreProductOver.fst (Over.map U.hom) 𝒳.val.p 𝒴.val.p y
+          (CategoryTheory.CatFiberedInGroupoids.homFunctor f))
+        (CategoryTheory.presheafOfCategories (F ⋙ typeToCat)).p) →
       Space.HoldsOnEveryEtaleChart B' T hT P
         (algebraicSpaceMap B' T hT U
           ((spacesOverSmallerBaseFunctor B' U.left.obj T U.left.property hT U.hom).obj ⟨F, hF⟩)).hom
@@ -373,8 +375,8 @@ converse, so the morphism being tested is the same object on both sides, living 
 scheme over `S`; what is left is that its étale-chart condition does not depend on whether that
 scheme is read over `S` or over `S'`, which is
 `AlgebraicGeometry.Space.holdsOnEveryEtaleChart_spacesOverSmallerBaseFunctor_iff`. -/
-theorem holdsOnEveryEtaleChart_changeBaseHom_iff (P : MorphismProperty Scheme.{u})
-    {𝒳 𝒴 : CatFiberedInGroupoids.{u, v, u + 1, w} (BigFppfOver B S hS)} (f : 𝒳 ⟶ 𝒴) :
+theorem holdsOnEveryEtaleChart_changeBaseHom_iff (P : MorphismProperty AlgebraicGeometry.Scheme.{u})
+    {𝒳 𝒴 : CategoryTheory.CatFiberedInGroupoids.{u, v, u + 1, w} (BigFppfOver B S hS)} (f : 𝒳 ⟶ 𝒴) :
     HasEtaleChartProperty B S' hS' P (changeBaseHom B S S' hS hS' g f) ↔
       HasEtaleChartProperty B S hS P f := by
   constructor
@@ -382,7 +384,7 @@ theorem holdsOnEveryEtaleChart_changeBaseHom_iff (P : MorphismProperty Scheme.{u
     obtain ⟨E⟩ := hE
     have key := hbig ((Over.map g).obj U) y
       (comp_changeBase_p_eq_map B S S' hS hS' g 𝒴.val U y hy) F hF
-      ⟨TwoFibreProductOver.unrelocalizeFstEquivalenceOver_trans g hy f.hom.w E⟩
+      ⟨CategoryTheory.TwoFibreProductOver.unrelocalizeFstEquivalenceOver_trans g hy f.hom.w E⟩
     exact (Space.holdsOnEveryEtaleChart_spacesOverSmallerBaseFunctor_iff B U.left.obj S
         U.left.property hS
       U.hom S' hS' g (U.hom ≫ g) rfl P F hF).1 key
@@ -391,7 +393,7 @@ theorem holdsOnEveryEtaleChart_changeBaseHom_iff (P : MorphismProperty Scheme.{u
     obtain ⟨h₀, hy, hg⟩ := exists_comp_p_eq_map_of_changeBase B S S' hS hS' g 𝒴.val U' y hy'
     rw [← hg, Over.mapComp_eq] at E'
     have key := hsmall (Over.mk h₀) y hy F hF
-      ⟨TwoFibreProductOver.fstEquivalenceOver_trans g hy f.hom.w E'⟩
+      ⟨CategoryTheory.TwoFibreProductOver.fstEquivalenceOver_trans g hy f.hom.w E'⟩
     exact (Space.holdsOnEveryEtaleChart_spacesOverSmallerBaseFunctor_iff B U'.left.obj S
         U'.left.property
       hS h₀ S' hS' g U'.hom hg P F hF).2 key
@@ -405,14 +407,14 @@ It holds on the nose: both functors send an object `x` to the triple `(x, x)` ov
 of `x` composed with `g`, together with the identity identification, and the three remaining
 fields of an object of a 2-fibre product are propositions. -/
 theorem relativeDiagonalBasedFunctor_changeBase
-    (𝒳 𝒴 : CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS))
+    (𝒳 𝒴 : CategoryTheory.CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS))
     (f : 𝒳.val ⥤ᵇ 𝒴.val) :
     (relativeDiagonalBasedFunctor B S' hS'
         (changeBaseFiberedInGroupoids B S S' hS hS' g 𝒳)
         (changeBaseFiberedInGroupoids B S S' hS hS' g 𝒴)
         (changeBaseFunctor B S S' hS hS' g f)).toFunctor =
       (relativeDiagonalBasedFunctor B S hS 𝒳 𝒴 f).toFunctor ⋙
-        TwoFibreProductOver.relocalizeBase g :=
+        CategoryTheory.TwoFibreProductOver.relocalizeBase g :=
   rfl
 
 /-- **The 2-fibre product `𝒳 ×_𝒴 𝒳` viewed over `S'` is the 2-fibre product formed over `S'`.**
@@ -420,7 +422,7 @@ theorem relativeDiagonalBasedFunctor_changeBase
 big fppf site of `S'`; it is strictly over that site on the nose, because both structure functors
 send an object to its base object composed with `g`. -/
 def relocalizeBaseFunctor
-    (𝒳 𝒴 : CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS))
+    (𝒳 𝒴 : CategoryTheory.CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS))
     (f : 𝒳 ⟶ 𝒴) :
     (changeBaseFiberedInGroupoids B S S' hS hS' g
         (twoFibreProduct B S hS 𝒴 𝒳 𝒳 f.hom f.hom)).val ⥤ᵇ
@@ -429,7 +431,7 @@ def relocalizeBaseFunctor
         (changeBaseFiberedInGroupoids B S S' hS hS' g 𝒳)
         (changeBaseHom B S S' hS hS' g f).hom
         (changeBaseHom B S S' hS hS' g f).hom).val where
-  toFunctor := TwoFibreProductOver.relocalizeBase g
+  toFunctor := CategoryTheory.TwoFibreProductOver.relocalizeBase g
   w := rfl
 
 /-- `AlgebraicGeometry.Stack.relocalizeBaseFunctor` is an equivalence: it is the forward functor
@@ -437,10 +439,10 @@ of `CategoryTheory.TwoFibreProductOver.relocalizeBaseEquivalence`, whose two hyp
 the two legs of the 2-fibre product are strictly over the site, which here are both the
 compatibility of `f`. -/
 theorem isEquivalence_relocalizeBaseFunctor
-    (𝒳 𝒴 : CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS))
+    (𝒳 𝒴 : CategoryTheory.CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS))
     (f : 𝒳 ⟶ 𝒴) :
     Functor.IsEquivalence (relocalizeBaseFunctor B S S' hS hS' g 𝒳 𝒴 f).toFunctor :=
-  (TwoFibreProductOver.relocalizeBaseEquivalence g f.hom.w f.hom.w).isEquivalence_functor
+  (CategoryTheory.TwoFibreProductOver.relocalizeBaseEquivalence g f.hom.w f.hom.w).isEquivalence_functor
 
 /-- **A condition of Stacks 04XB at an étale-chart property passes from the relative diagonal of
 the view of `f` over `S'` to the relative diagonal of `f`.**
@@ -451,8 +453,8 @@ condition (`AlgebraicGeometry.Stack.relativeProperty_of_equivalences`) along the
 `AlgebraicGeometry.Stack.relocalizeBaseFunctor` of the two targets, whose 2-commutativity
 isomorphism is the identity by
 `AlgebraicGeometry.Stack.relativeDiagonalBasedFunctor_changeBase`. -/
-theorem hasEtaleChartProperty_relativeDiagonal_of_changeBase (P : MorphismProperty Scheme.{u})
-    (𝒳 𝒴 : CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS)) (f : 𝒳 ⟶ 𝒴)
+theorem hasEtaleChartProperty_relativeDiagonal_of_changeBase (P : MorphismProperty AlgebraicGeometry.Scheme.{u})
+    (𝒳 𝒴 : CategoryTheory.CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS)) (f : 𝒳 ⟶ 𝒴)
     (h : HasEtaleChartProperty B S' hS' P
       (relativeDiagonal.{u, u, u + 1} B S' hS'
         (changeBaseFiberedInGroupoids B S S' hS hS' g 𝒳)
@@ -480,3 +482,4 @@ theorem hasEtaleChartProperty_relativeDiagonal_of_changeBase (P : MorphismProper
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

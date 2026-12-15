@@ -89,13 +89,15 @@ for an arbitrary datum the hypothesis `hdual` stays.
 * [Stacks Project, Tag 06YU](https://stacks.math.columbia.edu/tag/06YU)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Pretriangulated Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.Pretriangulated Opposite
 
 universe u
 
 namespace AlgebraicGeometry.RingedSite
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] HasDerivedCategory.standard
 
@@ -110,7 +112,7 @@ instance hasExactColimitsOfShape_nat_ringSheaf (X : RingedSite.{u, u, u}) :
 section Colimit
 
 variable (X : RingedSite.{u, u, u}) [HasWeakSheafify X.J CommRingCat.{u}] {r : ℕ}
-  (f : Fin r → Presheaf.globalSections (X.O.obj ⋙ forget CommRingCat.{u}))
+  (f : Fin r → CategoryTheory.Presheaf.globalSections (X.O.obj ⋙ forget CommRingCat.{u}))
 
 /-- **The extended alternating Čech complex of `f_1, …, f_r` is the homotopy colimit in `D(𝒪)`
 of the Koszul complexes on the positive powers of `f_1, …, f_r`.**
@@ -124,7 +126,7 @@ It is exactly the hypothesis `hcolim` of
 `AlgebraicGeometry.RingedSite.isDerivedLimit_tensorDerivedDualSystem_completionFunctor`, taken
 at the Koszul system. -/
 theorem isHomotopyColimit_koszulPowerSystem :
-    IsHomotopyColimit (koszulPowerSystem X f ⋙ DerivedCategory.Q)
+    CategoryTheory.Pretriangulated.IsHomotopyColimit (koszulPowerSystem X f ⋙ DerivedCategory.Q)
       (DerivedCategory.Q.obj (extendedAlternatingCech X f)) :=
   StacksDraft.BrutalPostnikov.isHomotopyColimit_of_iso
     (DerivedCategory.isHomotopyColimit_Q_obj_colimit (koszulPowerSystem X f))
@@ -148,7 +150,7 @@ variable (X : RingedSite.{u, u, u})
       (ComplexShape.up ℤ)]
   (T : Stacks.SheafOfModules.DerivedTensorProduct X)
   {r : ℕ} [HasWeakSheafify X.J CommRingCat.{u}]
-  (f : Fin r → Presheaf.globalSections (X.O.obj ⋙ forget CommRingCat.{u}))
+  (f : Fin r → CategoryTheory.Presheaf.globalSections (X.O.obj ⋙ forget CommRingCat.{u}))
 
 /-- The formula of [Stacks, Tag 0A0E] for the Koszul system, with every input of
 `AlgebraicGeometry.RingedSite.isDerivedLimit_tensorDerivedDualSystem_completionFunctor`
@@ -168,7 +170,7 @@ theorem isDerivedLimit_tensorDerivedDualSystem_koszulPowerSystem
     (K : DerivedCategory (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf X.O)))
     (hdual : ∀ n : ℕ, IsIso (derivedTensorDualToSheafHom X T
       ((koszulPowerSystem X f ⋙ DerivedCategory.Q).obj n) K)) :
-    IsDerivedLimit (tensorDerivedDualSystem X T
+    CategoryTheory.Pretriangulated.IsDerivedLimit (tensorDerivedDualSystem X T
         (koszulPowerSystem X f ⋙ DerivedCategory.Q) K)
       ((completionFunctor X f).obj K) :=
   isDerivedLimit_tensorDerivedDualSystem_completionFunctor X T f
@@ -193,7 +195,7 @@ variable (X : RingedSite.{u, u, u})
     HomologicalComplex.HasMapBifunctor K₁ K₂ (Stacks.SheafOfModules.Tensor.sheafTensor X.O)
       (ComplexShape.up ℤ)]
   {r : ℕ} [HasWeakSheafify X.J CommRingCat.{u}]
-  (f : Fin r → Presheaf.globalSections (X.O.obj ⋙ forget CommRingCat.{u}))
+  (f : Fin r → CategoryTheory.Presheaf.globalSections (X.O.obj ⋙ forget CommRingCat.{u}))
 
 /-- **[Stacks, Tag 0A0E].** Let `(𝒞, 𝒪)` be a ringed site, let `f_1, …, f_r` be global sections
 of `𝒪` and let `K` be an object of `D(𝒪)`. Then the derived completion
@@ -236,7 +238,7 @@ theorem isDerivedLimit_tensorDerivedDualSystem_koszulPowerSystem_canonical
     [HasProduct fun n : ℕ ↦
       (tensorDerivedDualSystem X (Stacks.SheafOfModules.canonicalDerivedTensorProduct.{u} X)
         (koszulPowerSystem X f ⋙ DerivedCategory.Q) K).obj (op n)] :
-    IsDerivedLimit (tensorDerivedDualSystem X
+    CategoryTheory.Pretriangulated.IsDerivedLimit (tensorDerivedDualSystem X
         (Stacks.SheafOfModules.canonicalDerivedTensorProduct.{u} X)
         (koszulPowerSystem X f ⋙ DerivedCategory.Q) K)
       ((completionFunctor X f).obj K) :=
@@ -250,3 +252,4 @@ end Canonical
 end AlgebraicGeometry.RingedSite
 
 end
+end Stacks

@@ -91,21 +91,21 @@ theorem isFinite_iff_isFiniteType_underlyingModule (A : AlgebraSheaf X)
 /-- **An algebra sheaf whose underlying module is coherent is finite.** No Noetherian hypothesis
 on `X` is needed. -/
 theorem isFinite_of_isCoherent_underlyingModule (A : AlgebraSheaf X)
-    (hcoh : (underlyingModule A).IsCoherent) : A.IsFinite :=
+    (hcoh : (Root.SheafOfModules.IsCoherent (underlyingModule A))) : A.IsFinite :=
   (@isQuasicoherent_isFiniteType_of_isCoherent X (underlyingModule A) hcoh).elim
     (isFinite_of_isFiniteType_underlyingModule A)
 
 /-- **Over a locally Noetherian scheme, the underlying module of a finite quasi-coherent algebra
 sheaf is coherent.** -/
 theorem isCoherent_underlyingModule_of_isFinite [IsLocallyNoetherian X] (A : AlgebraSheaf X)
-    (hqc : A.IsQuasicoherent) (hA : A.IsFinite) : (underlyingModule A).IsCoherent :=
+    (hqc : A.IsQuasicoherent) (hA : A.IsFinite) : (Root.SheafOfModules.IsCoherent (underlyingModule A)) :=
   @Stacks.AlgebraicGeometry.CoherenceCriteria.isCoherent_of_isQuasicoherent_of_isFiniteType X _
     (underlyingModule A) hqc (isFiniteType_underlyingModule_of_isFinite A hqc hA)
 
 /-- **Over a locally Noetherian scheme, a quasi-coherent algebra sheaf is finite if and only if
 its underlying module is coherent.** -/
 theorem isFinite_iff_isCoherent_underlyingModule [IsLocallyNoetherian X] (A : AlgebraSheaf X)
-    (hqc : A.IsQuasicoherent) : A.IsFinite ↔ (underlyingModule A).IsCoherent :=
+    (hqc : A.IsQuasicoherent) : A.IsFinite ↔ (Root.SheafOfModules.IsCoherent (underlyingModule A)) :=
   ⟨isCoherent_underlyingModule_of_isFinite A hqc, isFinite_of_isCoherent_underlyingModule A⟩
 
 end Stacks.RelativeSpec.AlgebraSheaf

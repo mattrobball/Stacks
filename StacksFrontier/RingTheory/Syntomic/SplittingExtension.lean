@@ -93,7 +93,7 @@ of Krull dimension `0 = #ι - #σ`. -/
 private lemma isRelativeGlobalCompleteIntersection_of_card_eq {A A' : Type*} [CommRing A]
     [CommRing A'] [Algebra A A'] [Module.Finite A A'] {ι σ : Type*} [Finite ι] [Finite σ]
     (P : Algebra.Presentation A A' ι σ) (h : Nat.card σ = Nat.card ι) :
-    P.IsRelativeGlobalCompleteIntersection :=
+    (Stacks.Algebra.Presentation.IsRelativeGlobalCompleteIntersection P) :=
   ⟨fun p _ _ => by
     have : IsArtinianRing (p.Fiber A') := IsArtinianRing.of_finite p.ResidueField _
     rw [ringKrullDimZero_iff_ringKrullDim_eq_zero.mp inferInstance]
@@ -284,11 +284,11 @@ faithfully flat, syntomic extension `A ⊂ A'` and elements `β_1, …, β_n ∈
 names the roots the consumers use and is stronger than `Polynomial.Splits`. Unlike the Mathlib
 sibling `Polynomial.Monic.exists_splits_map`, no `Nontrivial A` is assumed and the extension is
 also faithfully flat and syntomic (Definition 00SL). See the module docstring."]
-public theorem Polynomial.Monic.exists_finite_free_faithfullyFlat_syntomic_map_eq_prod_X_sub_C
+public theorem _root_.Stacks.Polynomial.Monic.exists_finite_free_faithfullyFlat_syntomic_map_eq_prod_X_sub_C
     {A : Type u} [CommRing A] {P : A[X]} (hP : P.Monic) :
     ∃ (A' : Type u) (_ : CommRing A') (_ : Algebra A A') (_ : Module.Finite A A')
-      (_ : Module.Free A A') (_ : Module.FaithfullyFlat A A') (_ : Algebra.Syntomic A A')
-      (β : Fin P.natDegree → A'), P.map (algebraMap A A') = ∏ i, (X - C (β i)) :=
+      (_ : Module.Free A A') (_ : Module.FaithfullyFlat A A') (_ : Stacks.Algebra.Syntomic A A')
+      (β : Fin P.natDegree → A'), P.map (algebraMap A A') = ∏ i, (Polynomial.X - Polynomial.C (β i)) :=
     by apply Stacks.Syntomic.SplittingAlgebra.solution ; assumption
 
 end

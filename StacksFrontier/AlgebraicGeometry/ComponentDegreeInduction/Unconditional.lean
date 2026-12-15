@@ -69,15 +69,17 @@ Two steps, both above this one and unchanged by it:
 * [Stacks Project, Tag 02O6](https://stacks.math.columbia.edu/tag/02O6)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory TopologicalSpace
+open _root_.CategoryTheory _root_.TopologicalSpace
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
-variable (k : Type u) [Field k] {X C W : Scheme.{u}} (f : X ⟶ Spec (.of k))
+variable (k : Type u) [Field k] {X C W : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ AlgebraicGeometry.Spec (.of k))
 
 /-- **The inductive step of [Stacks, Tag 0AYW], with [Stacks, Tag 02O6] and [Stacks, Tag 0AYV]
 discharged.** For `j : C ⟶ X` and `i : W ⟶ X` closed immersions with `C` a proper curve over
@@ -90,34 +92,34 @@ point of `C`.
 This is `curveDegree_eq_add_of_shortExact_pushforward` with `h02O6` supplied by
 `forall_finiteDimensional_cohomologyOverField_of_isProper` and `h0AYV` by
 `exists_eulerCharacteristic_tensorSheaf_eq_fiberRank_mul_curveDegree_add_of_isCurve`. -/
-theorem curveDegree_eq_add_of_shortExact_pushforward_of_isCurve [IsProper f]
-    [IsLocallyNoetherian X]
-    (j : C ⟶ X) [IsClosedImmersion j] (i : W ⟶ X) [IsClosedImmersion i]
+theorem curveDegree_eq_add_of_shortExact_pushforward_of_isCurve [AlgebraicGeometry.IsProper f]
+    [AlgebraicGeometry.IsLocallyNoetherian X]
+    (j : C ⟶ X) [AlgebraicGeometry.IsClosedImmersion j] (i : W ⟶ X) [AlgebraicGeometry.IsClosedImmersion i]
     [IsCurve k (j ≫ f)]
     (hX : topologicalKrullDim X ≤ 1) (hC : topologicalKrullDim C ≤ 1)
     (hW : topologicalKrullDim W ≤ 1)
     (E : X.Modules) (n : ℕ) [SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} E n]
-    (F : C.Modules) (hF : SheafOfModules.IsCoherent F)
-    (hE : SheafOfModules.IsCoherent E)
-    (hOX : SheafOfModules.IsCoherent (SheafOfModules.unit X.ringCatSheaf))
-    (hOW : SheafOfModules.IsCoherent (SheafOfModules.unit W.ringCatSheaf))
-    (hEC : SheafOfModules.IsCoherent ((Scheme.Modules.pullback j).obj E))
-    (hEW : SheafOfModules.IsCoherent ((Scheme.Modules.pullback i).obj E))
-    (α : (Scheme.Modules.pushforward j).obj F ⟶ SheafOfModules.unit X.ringCatSheaf)
+    (F : C.Modules) (hF : Root.SheafOfModules.IsCoherent F)
+    (hE : Root.SheafOfModules.IsCoherent E)
+    (hOX : Root.SheafOfModules.IsCoherent (SheafOfModules.unit X.ringCatSheaf))
+    (hOW : Root.SheafOfModules.IsCoherent (SheafOfModules.unit W.ringCatSheaf))
+    (hEC : Root.SheafOfModules.IsCoherent ((AlgebraicGeometry.Scheme.Modules.pullback j).obj E))
+    (hEW : Root.SheafOfModules.IsCoherent ((AlgebraicGeometry.Scheme.Modules.pullback i).obj E))
+    (α : (AlgebraicGeometry.Scheme.Modules.pushforward j).obj F ⟶ SheafOfModules.unit X.ringCatSheaf)
     (β : SheafOfModules.unit X.ringCatSheaf ⟶
-      (Scheme.Modules.pushforward i).obj (SheafOfModules.unit W.ringCatSheaf))
+      (AlgebraicGeometry.Scheme.Modules.pushforward i).obj (SheafOfModules.unit W.ringCatSheaf))
     (w : α ≫ β = 0) (hS : (ShortComplex.mk α β w).ShortExact) :
     curveDegree k f hX E n =
       (Scheme.Modules.fiberRank F (genericPoint C) : ℤ) *
-          @curveDegree k _ C (j ≫ f) _ hC ((Scheme.Modules.pullback j).obj E) n
+          @curveDegree k _ C (j ≫ f) _ hC ((AlgebraicGeometry.Scheme.Modules.pullback j).obj E) n
             (isFiniteLocallyFreeOfRank_pullback j E n) +
-        @curveDegree k _ W (i ≫ f) _ hW ((Scheme.Modules.pullback i).obj E) n
+        @curveDegree k _ W (i ≫ f) _ hW ((AlgebraicGeometry.Scheme.Modules.pullback i).obj E) n
           (isFiniteLocallyFreeOfRank_pullback i E n) := by
   have hEC' := hEC
   have hF' := hF
   obtain ⟨_, h0AYV⟩ :=
     @exists_eulerCharacteristic_tensorSheaf_eq_fiberRank_mul_curveDegree_add_of_isCurve
-      k _ C (j ≫ f) _ _ ((Scheme.Modules.pullback j).obj E) n
+      k _ C (j ≫ f) _ _ ((AlgebraicGeometry.Scheme.Modules.pullback j).obj E) n
       (isFiniteLocallyFreeOfRank_pullback j E n) F hF'
   exact curveDegree_eq_add_of_shortExact_pushforward k f j i hX hC hW E n F hF hE hOX hOW hEC hEW
     α β w hS (forall_finiteDimensional_cohomologyOverField_of_isProper k f)
@@ -132,30 +134,30 @@ identity `m = r + m'` and the inductive hypothesis `deg(ℰ|_W) = m'·deg(ℰ|_C
 
 This is the conclusion of [Stacks, Tag 0AYW] for an irreducible `X` with reduction `C` of
 multiplicity `m`, modulo the two steps the module docstring lists as still open. -/
-theorem curveDegree_eq_mul_of_shortExact_pushforward_of_isCurve [IsProper f]
-    [IsLocallyNoetherian X]
-    (j : C ⟶ X) [IsClosedImmersion j] (i : W ⟶ X) [IsClosedImmersion i]
+theorem curveDegree_eq_mul_of_shortExact_pushforward_of_isCurve [AlgebraicGeometry.IsProper f]
+    [AlgebraicGeometry.IsLocallyNoetherian X]
+    (j : C ⟶ X) [AlgebraicGeometry.IsClosedImmersion j] (i : W ⟶ X) [AlgebraicGeometry.IsClosedImmersion i]
     [IsCurve k (j ≫ f)]
     (hX : topologicalKrullDim X ≤ 1) (hC : topologicalKrullDim C ≤ 1)
     (hW : topologicalKrullDim W ≤ 1)
     (E : X.Modules) (n : ℕ) [SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} E n]
-    (F : C.Modules) (hF : SheafOfModules.IsCoherent F)
-    (hE : SheafOfModules.IsCoherent E)
-    (hOX : SheafOfModules.IsCoherent (SheafOfModules.unit X.ringCatSheaf))
-    (hOW : SheafOfModules.IsCoherent (SheafOfModules.unit W.ringCatSheaf))
-    (hEC : SheafOfModules.IsCoherent ((Scheme.Modules.pullback j).obj E))
-    (hEW : SheafOfModules.IsCoherent ((Scheme.Modules.pullback i).obj E))
-    (α : (Scheme.Modules.pushforward j).obj F ⟶ SheafOfModules.unit X.ringCatSheaf)
+    (F : C.Modules) (hF : Root.SheafOfModules.IsCoherent F)
+    (hE : Root.SheafOfModules.IsCoherent E)
+    (hOX : Root.SheafOfModules.IsCoherent (SheafOfModules.unit X.ringCatSheaf))
+    (hOW : Root.SheafOfModules.IsCoherent (SheafOfModules.unit W.ringCatSheaf))
+    (hEC : Root.SheafOfModules.IsCoherent ((AlgebraicGeometry.Scheme.Modules.pullback j).obj E))
+    (hEW : Root.SheafOfModules.IsCoherent ((AlgebraicGeometry.Scheme.Modules.pullback i).obj E))
+    (α : (AlgebraicGeometry.Scheme.Modules.pushforward j).obj F ⟶ SheafOfModules.unit X.ringCatSheaf)
     (β : SheafOfModules.unit X.ringCatSheaf ⟶
-      (Scheme.Modules.pushforward i).obj (SheafOfModules.unit W.ringCatSheaf))
+      (AlgebraicGeometry.Scheme.Modules.pushforward i).obj (SheafOfModules.unit W.ringCatSheaf))
     (w : α ≫ β = 0) (hS : (ShortComplex.mk α β w).ShortExact)
     (m m' : ℕ) (hm : m = Scheme.Modules.fiberRank F (genericPoint C) + m')
-    (hind : @curveDegree k _ W (i ≫ f) _ hW ((Scheme.Modules.pullback i).obj E) n
+    (hind : @curveDegree k _ W (i ≫ f) _ hW ((AlgebraicGeometry.Scheme.Modules.pullback i).obj E) n
         (isFiniteLocallyFreeOfRank_pullback i E n) =
-      (m' : ℤ) * @curveDegree k _ C (j ≫ f) _ hC ((Scheme.Modules.pullback j).obj E) n
+      (m' : ℤ) * @curveDegree k _ C (j ≫ f) _ hC ((AlgebraicGeometry.Scheme.Modules.pullback j).obj E) n
         (isFiniteLocallyFreeOfRank_pullback j E n)) :
     curveDegree k f hX E n =
-      (m : ℤ) * @curveDegree k _ C (j ≫ f) _ hC ((Scheme.Modules.pullback j).obj E) n
+      (m : ℤ) * @curveDegree k _ C (j ≫ f) _ hC ((AlgebraicGeometry.Scheme.Modules.pullback j).obj E) n
         (isFiniteLocallyFreeOfRank_pullback j E n) := by
   rw [curveDegree_eq_add_of_shortExact_pushforward_of_isCurve k f j i hX hC hW E n F hF hE hOX
       hOW hEC hEW α β w hS, hind, hm]
@@ -165,3 +167,4 @@ theorem curveDegree_eq_mul_of_shortExact_pushforward_of_isCurve [IsProper f]
 end AlgebraicGeometry
 
 end
+end Stacks

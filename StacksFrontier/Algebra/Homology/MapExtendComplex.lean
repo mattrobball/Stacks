@@ -17,11 +17,13 @@ the two `extendXIso`.
   components of the comparison in a degree of the form `e.f n`.
 -/
 
+namespace Stacks
 @[expose] public section
 
 open CategoryTheory Limits
 
 namespace HomologicalComplex
+open scoped _root_.HomologicalComplex
 
 variable {ι ι' : Type*} {c : ComplexShape ι} {c' : ComplexShape ι'}
   {C D : Type*} [Category* C] [Category* D] [HasZeroMorphisms C] [HasZeroMorphisms D]
@@ -36,11 +38,11 @@ lemma mapExtendIso_hom_f (n : ι) (n' : ι') (h : e.f n = n') :
         (((F.mapHomologicalComplex c).obj K).extendXIso e h).inv := by
   have hr := e.r_eq_some h
   change (MapExtend.isoX F K (e.r n')).hom =
-    F.map (extend.XIso K hr).hom ≫
-      (extend.XIso ((F.mapHomologicalComplex c).obj K) hr).inv
+    F.map (HomologicalComplex.extend.XIso K hr).hom ≫
+      (HomologicalComplex.extend.XIso ((F.mapHomologicalComplex c).obj K) hr).inv
   generalize e.r n' = r at hr ⊢
   subst r
-  simp only [MapExtend.isoX, extend.XIso, eqToIso.hom, eqToIso.inv, eqToHom_map, eqToHom_trans,
+  simp only [MapExtend.isoX, HomologicalComplex.extend.XIso, eqToIso.hom, eqToIso.inv, eqToHom_map, eqToHom_trans,
     Iso.refl_hom]
   rfl
 
@@ -50,10 +52,11 @@ lemma mapExtendIso_inv_f (n : ι) (n' : ι') (h : e.f n = n') :
     (mapExtendIso F e K).inv.f n' =
       (((F.mapHomologicalComplex c).obj K).extendXIso e h).hom ≫
         F.map ((K.extendXIso e h).inv) := by
-  rw [← cancel_epi ((mapExtendIso F e K).hom.f n'), ← comp_f, Iso.hom_inv_id, id_f,
+  rw [← cancel_epi ((mapExtendIso F e K).hom.f n'), ← HomologicalComplex.comp_f, Iso.hom_inv_id, HomologicalComplex.id_f,
     mapExtendIso_hom_f F e K n n' h]
   simp [← Functor.map_comp]
 
 end HomologicalComplex
 
 end
+end Stacks

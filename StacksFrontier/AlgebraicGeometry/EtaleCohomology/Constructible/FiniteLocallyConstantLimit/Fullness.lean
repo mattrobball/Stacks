@@ -51,13 +51,15 @@ system `j ↦ W_k ×_{X_i} X_j`, whose limit is `W_k ×_{X_i} X`, the case of co
 * [Stacks Project, Tag 0EYL](https://stacks.math.columbia.edu/tag/0EYL)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe t v u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 section Restriction
 
@@ -298,7 +300,7 @@ open SmallEtaleGluing
 omit [∀ (S : B.Scheme), HasWeakSheafify (SmallEtale.topology B S.obj S.property) A] in
 /-- **Restrictions to the members of an étale covering are jointly faithful.** -/
 public theorem smallEtaleHomRestrict_jointly_faithful {R S : B.Scheme} (s : S ⟶ R) {ι : Type*}
-    {X : ι → B.Scheme} (f : ∀ k, X k ⟶ S) [∀ k, Etale (B.inclusion.map (f k))]
+    {X : ι → B.Scheme} (f : ∀ k, X k ⟶ S) [∀ k, AlgebraicGeometry.Etale (B.inclusion.map (f k))]
     (hf : Sieve.ofArrows (fun k => SmallEtale.ofEtaleHom B (f k))
       (fun _ => (SmallEtale.finalIsTerminal B S.obj S.property).from _) ∈
         SmallEtale.topology B S.obj S.property (SmallEtale.final B S.obj S.property))
@@ -316,7 +318,7 @@ covering of `S`, between the inverse images of two sheaves on `R` along the comp
 `s : S ⟶ R`, whose restrictions to the overlaps agree, are the restrictions of a morphism over
 `S`. -/
 public theorem smallEtaleHomRestrict_glue {R S : B.Scheme} (s : S ⟶ R) {ι : Type*}
-    {X : ι → B.Scheme} (f : ∀ k, X k ⟶ S) [∀ k, Etale (B.inclusion.map (f k))]
+    {X : ι → B.Scheme} (f : ∀ k, X k ⟶ S) [∀ k, AlgebraicGeometry.Etale (B.inclusion.map (f k))]
     (hf : Sieve.ofArrows (fun k => SmallEtale.ofEtaleHom B (f k))
       (fun _ => (SmallEtale.finalIsTerminal B S.obj S.property).from _) ∈
         SmallEtale.topology B S.obj S.property (SmallEtale.final B S.obj S.property))
@@ -412,7 +414,7 @@ public theorem exists_finite_affine_trivializing (P : A → Prop) (S : B.Scheme)
     ∃ (K : Type (u + 1)) (_ : Finite K) (W : K → SmallEtale B S.obj S.property),
       Sieve.ofArrows W (fun k => (SmallEtale.finalIsTerminal B S.obj S.property).from (W k)) ∈
         SmallEtale.topology B S.obj S.property (SmallEtale.final B S.obj S.property) ∧
-      (∀ k, IsAffine (W k).obj.left.obj) ∧
+      (∀ k, AlgebraicGeometry.IsAffine (W k).obj.left.obj) ∧
       ∀ k, (∃ E : A, P E ∧ Nonempty ((smallEtaleSheafPullback B A (W k).obj.hom).obj F ≅
           (constantSheaf (SmallEtale.topology B (W k).obj.left.obj
             (W k).obj.left.property) A).obj E)) ∧
@@ -440,14 +442,14 @@ public theorem compactSpace_quasiSeparatedSpace_bigEtalePullback {S Y₁ Y₂ : 
   have : CompactSpace (B.inclusion.obj Y₁) := ‹CompactSpace Y₁.obj›
   have : QuasiSeparatedSpace (B.inclusion.obj Y₁) := ‹QuasiSeparatedSpace Y₁.obj›
   have : QuasiSeparatedSpace (B.inclusion.obj S) := ‹QuasiSeparatedSpace S.obj›
-  have : QuasiCompact (B.inclusion.map (pullback.fst f₁ f₂)) :=
+  have : AlgebraicGeometry.QuasiCompact (B.inclusion.map (pullback.fst f₁ f₂)) :=
     MorphismProperty.of_isPullback ((IsPullback.of_hasPullback f₁ f₂).map B.inclusion).flip
-      (inferInstance : QuasiCompact (B.inclusion.map f₂))
-  have : QuasiSeparated (B.inclusion.map (pullback.fst f₁ f₂)) :=
+      (inferInstance : AlgebraicGeometry.QuasiCompact (B.inclusion.map f₂))
+  have : AlgebraicGeometry.QuasiSeparated (B.inclusion.map (pullback.fst f₁ f₂)) :=
     MorphismProperty.of_isPullback ((IsPullback.of_hasPullback f₁ f₂).map B.inclusion).flip
-      (inferInstance : QuasiSeparated (B.inclusion.map f₂))
-  exact ⟨QuasiCompact.compactSpace_of_compactSpace (B.inclusion.map (pullback.fst f₁ f₂)),
-    quasiSeparatedSpace_of_quasiSeparated (B.inclusion.map (pullback.fst f₁ f₂))⟩
+      (inferInstance : AlgebraicGeometry.QuasiSeparated (B.inclusion.map f₂))
+  exact ⟨AlgebraicGeometry.QuasiCompact.compactSpace_of_compactSpace (B.inclusion.map (pullback.fst f₁ f₂)),
+    AlgebraicGeometry.quasiSeparatedSpace_of_quasiSeparated (B.inclusion.map (pullback.fst f₁ f₂))⟩
 
 end Pullback
 
@@ -460,11 +462,11 @@ site through the first projection. -/
 public abbrev smallEtaleMemberOverlap {S : B.Scheme} (W₁ W₂ : SmallEtale B S.obj S.property) :
     SmallEtale B S.obj S.property :=
   ⟨Over.mk (pullback.fst W₁.obj.hom W₂.obj.hom ≫ W₁.obj.hom), by
-    have : Etale (B.inclusion.map (pullback.fst W₁.obj.hom W₂.obj.hom)) :=
+    have : AlgebraicGeometry.Etale (B.inclusion.map (pullback.fst W₁.obj.hom W₂.obj.hom)) :=
       MorphismProperty.of_isPullback ((IsPullback.of_hasPullback W₁.obj.hom W₂.obj.hom).map
         B.inclusion).flip W₂.property
-    have : Etale (B.inclusion.map W₁.obj.hom) := W₁.property
-    change Etale (B.inclusion.map (pullback.fst W₁.obj.hom W₂.obj.hom ≫ W₁.obj.hom))
+    have : AlgebraicGeometry.Etale (B.inclusion.map W₁.obj.hom) := W₁.property
+    change AlgebraicGeometry.Etale (B.inclusion.map (pullback.fst W₁.obj.hom W₂.obj.hom ≫ W₁.obj.hom))
     rw [B.inclusion.map_comp]
     infer_instance⟩
 
@@ -486,7 +488,7 @@ trivialized over a quasi-compact, quasi-separated `W` with value satisfying `P`,
 inverse image to the vertex, then they agree after inverse image to `W ×_{X_i} X_J` for all late
 `J`. -/
 public theorem exists_stage_map_eq_member (hc : IsLimit c)
-    (haff : ∀ {p q : Iᵒᵖ} (e : p ⟶ q), IsAffineHom (B.inclusion.map (Dg.map e)))
+    (haff : ∀ {p q : Iᵒᵖ} (e : p ⟶ q), AlgebraicGeometry.IsAffineHom (B.inclusion.map (Dg.map e)))
     (P : A → Prop) (hloc : SmallEtaleConstantMapsLocallyConstant B A P)
     (hinj : SmallEtaleConstantFaithful B A) (i : I)
     (W : SmallEtale B (Dg.obj (op i)).obj (Dg.obj (op i)).property)
@@ -551,7 +553,7 @@ sheaves at the stage `i`, trivialized over a quasi-compact, quasi-separated `W` 
 satisfying `P`, agrees over `W ×_{X_i} X` with the restriction of a morphism over
 `W ×_{X_i} X_j` for some stage `j`. -/
 public theorem exists_stage_restrict_eq_member (hc : IsLimit c)
-    (haff : ∀ {p q : Iᵒᵖ} (e : p ⟶ q), IsAffineHom (B.inclusion.map (Dg.map e)))
+    (haff : ∀ {p q : Iᵒᵖ} (e : p ⟶ q), AlgebraicGeometry.IsAffineHom (B.inclusion.map (Dg.map e)))
     (P : A → Prop) (hloc : SmallEtaleConstantMapsLocallyConstant B A P)
     (hinj : SmallEtaleConstantFaithful B A) (i : I)
     (W : SmallEtale B (Dg.obj (op i)).obj (Dg.obj (op i)).property)
@@ -617,7 +619,7 @@ trivialized over `W₁` and `G` over `W₂`, with value of `F` satisfying `P`, a
 `W₁₂ = W₁ ×_{X_i} W₂` is quasi-compact and quasi-separated, then `y₁` and `y₂` agree on every
 scheme mapping compatibly to both over a sufficiently late stage. -/
 public theorem exists_stage_restrict_eq_overlap (hc : IsLimit c)
-    (haff : ∀ {p q : Iᵒᵖ} (e : p ⟶ q), IsAffineHom (B.inclusion.map (Dg.map e)))
+    (haff : ∀ {p q : Iᵒᵖ} (e : p ⟶ q), AlgebraicGeometry.IsAffineHom (B.inclusion.map (Dg.map e)))
     (P : A → Prop) (hloc : SmallEtaleConstantMapsLocallyConstant B A P)
     (hinj : SmallEtaleConstantFaithful B A) (i : I)
     (W₁ W₂ W₁₂ : SmallEtale B (Dg.obj (op i)).obj (Dg.obj (op i)).property)
@@ -874,7 +876,7 @@ public theorem isPullback_smallEtaleFullnessOverlap {S : B.Scheme} {K : Type*}
 
 /-- **Faithfulness for sheaves trivialized on a finite affine covering.** -/
 public theorem exists_stage_map_eq_of_trivializations (hc : IsLimit c)
-    (haff : ∀ {p q : Iᵒᵖ} (e : p ⟶ q), IsAffineHom (B.inclusion.map (Dg.map e)))
+    (haff : ∀ {p q : Iᵒᵖ} (e : p ⟶ q), AlgebraicGeometry.IsAffineHom (B.inclusion.map (Dg.map e)))
     (P : A → Prop) (hloc : SmallEtaleConstantMapsLocallyConstant B A P)
     (hinj : SmallEtaleConstantFaithful B A) (i : I) {K : Type (u + 1)} [Finite K]
     (W : K → SmallEtale B (Dg.obj (op i)).obj (Dg.obj (op i)).property)
@@ -882,7 +884,7 @@ public theorem exists_stage_map_eq_of_trivializations (hc : IsLimit c)
         (Dg.obj (op i)).property).from (W k)) ∈ SmallEtale.topology B (Dg.obj (op i)).obj
         (Dg.obj (op i)).property (SmallEtale.final B (Dg.obj (op i)).obj
           (Dg.obj (op i)).property))
-    (hWaff : ∀ k, IsAffine (W k).obj.left.obj)
+    (hWaff : ∀ k, AlgebraicGeometry.IsAffine (W k).obj.left.obj)
     {F G : Sheaf (SmallEtale.topology B (Dg.obj (op i)).obj (Dg.obj (op i)).property) A}
     (E E' : K → A) (hE : ∀ k, P (E k))
     (φ : ∀ k, (smallEtaleSheafPullback B A (W k).obj.hom).obj F ≅
@@ -1023,7 +1025,7 @@ public theorem smallEtaleHomRestrict_coneStageHom_member {i J : I} (hiJ : i ≤ 
 
 /-- **Fullness for sheaves trivialized on a finite affine covering.** -/
 public theorem exists_stage_restrict_eq_of_trivializations (hc : IsLimit c)
-    (haff : ∀ {p q : Iᵒᵖ} (e : p ⟶ q), IsAffineHom (B.inclusion.map (Dg.map e)))
+    (haff : ∀ {p q : Iᵒᵖ} (e : p ⟶ q), AlgebraicGeometry.IsAffineHom (B.inclusion.map (Dg.map e)))
     (hqs : ∀ p : I, QuasiSeparatedSpace (Dg.obj (op p)).obj)
     (P : A → Prop) (hloc : SmallEtaleConstantMapsLocallyConstant B A P)
     (hinj : SmallEtaleConstantFaithful B A) (i : I) {K : Type (u + 1)} [Finite K]
@@ -1032,7 +1034,7 @@ public theorem exists_stage_restrict_eq_of_trivializations (hc : IsLimit c)
         (Dg.obj (op i)).property).from (W k)) ∈ SmallEtale.topology B (Dg.obj (op i)).obj
         (Dg.obj (op i)).property (SmallEtale.final B (Dg.obj (op i)).obj
           (Dg.obj (op i)).property))
-    (hWaff : ∀ k, IsAffine (W k).obj.left.obj)
+    (hWaff : ∀ k, AlgebraicGeometry.IsAffine (W k).obj.left.obj)
     {F G : Sheaf (SmallEtale.topology B (Dg.obj (op i)).obj (Dg.obj (op i)).property) A}
     (E E' : K → A) (hE : ∀ k, P (E k))
     (φ : ∀ k, (smallEtaleSheafPullback B A (W k).obj.hom).obj F ≅
@@ -1116,7 +1118,7 @@ coefficient category in which morphisms of constant sheaves with source satisfyi
 constant and the constant sheaf functor is faithful over nonempty schemes, the comparison is
 faithful on every class `Q` of sheaves trivialized with values satisfying `P`. -/
 public theorem smallEtaleStagesFaithful_of_isTrivialized (hc : IsLimit c)
-    (haff : ∀ {p q : Iᵒᵖ} (e : p ⟶ q), IsAffineHom (B.inclusion.map (Dg.map e)))
+    (haff : ∀ {p q : Iᵒᵖ} (e : p ⟶ q), AlgebraicGeometry.IsAffineHom (B.inclusion.map (Dg.map e)))
     (hqc : ∀ p : I, CompactSpace (Dg.obj (op p)).obj)
     (hqs : ∀ p : I, QuasiSeparatedSpace (Dg.obj (op p)).obj)
     (P : A → Prop) (hloc : SmallEtaleConstantMapsLocallyConstant B A P)
@@ -1137,7 +1139,7 @@ public theorem smallEtaleStagesFaithful_of_isTrivialized (hc : IsLimit c)
 /-- **Fullness of the comparison for trivialized sheaves**, under the hypotheses of
 `AlgebraicGeometry.smallEtaleStagesFaithful_of_isTrivialized`. -/
 public theorem smallEtaleStagesFull_of_isTrivialized (hc : IsLimit c)
-    (haff : ∀ {p q : Iᵒᵖ} (e : p ⟶ q), IsAffineHom (B.inclusion.map (Dg.map e)))
+    (haff : ∀ {p q : Iᵒᵖ} (e : p ⟶ q), AlgebraicGeometry.IsAffineHom (B.inclusion.map (Dg.map e)))
     (hqc : ∀ p : I, CompactSpace (Dg.obj (op p)).obj)
     (hqs : ∀ p : I, QuasiSeparatedSpace (Dg.obj (op p)).obj)
     (P : A → Prop) (hloc : SmallEtaleConstantMapsLocallyConstant B A P)
@@ -1184,7 +1186,7 @@ variable (B : BigEtaleSite.{u}) {I : Type u} [Preorder I] [IsDirected I (· ≤ 
 /-- **Tag 0GL2 (1), faithfulness.** Two maps between finite locally constant sheaves of sets at
 a stage which agree after inverse image to the limit agree at a later stage. -/
 public theorem smallEtaleStagesFaithful_isFiniteLocallyConstant_type (hc : IsLimit c)
-    (haff : ∀ {p q : Iᵒᵖ} (e : p ⟶ q), IsAffineHom (B.inclusion.map (Dg.map e)))
+    (haff : ∀ {p q : Iᵒᵖ} (e : p ⟶ q), AlgebraicGeometry.IsAffineHom (B.inclusion.map (Dg.map e)))
     (hqc : ∀ p : I, CompactSpace (Dg.obj (op p)).obj)
     (hqs : ∀ p : I, QuasiSeparatedSpace (Dg.obj (op p)).obj) :
     SmallEtaleStagesFaithful B (Type (u + 1)) Dg c hX
@@ -1196,7 +1198,7 @@ public theorem smallEtaleStagesFaithful_isFiniteLocallyConstant_type (hc : IsLim
 /-- **Tag 0GL2 (1), fullness.** Every map between the inverse images to the limit of two finite
 locally constant sheaves of sets at a stage comes from a map at a later stage. -/
 public theorem smallEtaleStagesFull_isFiniteLocallyConstant_type (hc : IsLimit c)
-    (haff : ∀ {p q : Iᵒᵖ} (e : p ⟶ q), IsAffineHom (B.inclusion.map (Dg.map e)))
+    (haff : ∀ {p q : Iᵒᵖ} (e : p ⟶ q), AlgebraicGeometry.IsAffineHom (B.inclusion.map (Dg.map e)))
     (hqc : ∀ p : I, CompactSpace (Dg.obj (op p)).obj)
     (hqs : ∀ p : I, QuasiSeparatedSpace (Dg.obj (op p)).obj) :
     SmallEtaleStagesFull B (Type (u + 1)) Dg c hX
@@ -1208,7 +1210,7 @@ public theorem smallEtaleStagesFull_isFiniteLocallyConstant_type (hc : IsLimit c
 /-- **Tag 0GL2 (2), faithfulness.** Two maps between finite locally constant abelian sheaves at
 a stage which agree after inverse image to the limit agree at a later stage. -/
 public theorem smallEtaleStagesFaithful_isFiniteLocallyConstant_addCommGrpCat (hc : IsLimit c)
-    (haff : ∀ {p q : Iᵒᵖ} (e : p ⟶ q), IsAffineHom (B.inclusion.map (Dg.map e)))
+    (haff : ∀ {p q : Iᵒᵖ} (e : p ⟶ q), AlgebraicGeometry.IsAffineHom (B.inclusion.map (Dg.map e)))
     (hqc : ∀ p : I, CompactSpace (Dg.obj (op p)).obj)
     (hqs : ∀ p : I, QuasiSeparatedSpace (Dg.obj (op p)).obj) :
     SmallEtaleStagesFaithful B AddCommGrpCat.{u + 1} Dg c hX
@@ -1221,7 +1223,7 @@ public theorem smallEtaleStagesFaithful_isFiniteLocallyConstant_addCommGrpCat (h
 /-- **Tag 0GL2 (2), fullness.** Every map between the inverse images to the limit of two finite
 locally constant abelian sheaves at a stage comes from a map at a later stage. -/
 public theorem smallEtaleStagesFull_isFiniteLocallyConstant_addCommGrpCat (hc : IsLimit c)
-    (haff : ∀ {p q : Iᵒᵖ} (e : p ⟶ q), IsAffineHom (B.inclusion.map (Dg.map e)))
+    (haff : ∀ {p q : Iᵒᵖ} (e : p ⟶ q), AlgebraicGeometry.IsAffineHom (B.inclusion.map (Dg.map e)))
     (hqc : ∀ p : I, CompactSpace (Dg.obj (op p)).obj)
     (hqs : ∀ p : I, QuasiSeparatedSpace (Dg.obj (op p)).obj) :
     SmallEtaleStagesFull B AddCommGrpCat.{u + 1} Dg c hX
@@ -1235,7 +1237,7 @@ public theorem smallEtaleStagesFull_isFiniteLocallyConstant_addCommGrpCat (hc : 
 `Λ`-modules at a stage which agree after inverse image to the limit agree at a later stage. -/
 public theorem smallEtaleStagesFaithful_isFiniteTypeLocallyConstant (Λ : Type (u + 1))
     [CommRing Λ] (hc : IsLimit c)
-    (haff : ∀ {p q : Iᵒᵖ} (e : p ⟶ q), IsAffineHom (B.inclusion.map (Dg.map e)))
+    (haff : ∀ {p q : Iᵒᵖ} (e : p ⟶ q), AlgebraicGeometry.IsAffineHom (B.inclusion.map (Dg.map e)))
     (hqc : ∀ p : I, CompactSpace (Dg.obj (op p)).obj)
     (hqs : ∀ p : I, QuasiSeparatedSpace (Dg.obj (op p)).obj) :
     SmallEtaleStagesFaithful B (ModuleCat.{u + 1} Λ) Dg c hX
@@ -1248,7 +1250,7 @@ public theorem smallEtaleStagesFaithful_isFiniteTypeLocallyConstant (Λ : Type (
 type locally constant sheaves of `Λ`-modules at a stage comes from a map at a later stage. -/
 public theorem smallEtaleStagesFull_isFiniteTypeLocallyConstant (Λ : Type (u + 1))
     [CommRing Λ] (hc : IsLimit c)
-    (haff : ∀ {p q : Iᵒᵖ} (e : p ⟶ q), IsAffineHom (B.inclusion.map (Dg.map e)))
+    (haff : ∀ {p q : Iᵒᵖ} (e : p ⟶ q), AlgebraicGeometry.IsAffineHom (B.inclusion.map (Dg.map e)))
     (hqc : ∀ p : I, CompactSpace (Dg.obj (op p)).obj)
     (hqs : ∀ p : I, QuasiSeparatedSpace (Dg.obj (op p)).obj) :
     SmallEtaleStagesFull B (ModuleCat.{u + 1} Λ) Dg c hX
@@ -1262,3 +1264,4 @@ end Concrete
 end AlgebraicGeometry
 
 end
+end Stacks

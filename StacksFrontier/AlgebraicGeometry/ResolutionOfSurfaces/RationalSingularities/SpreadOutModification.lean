@@ -36,13 +36,15 @@ generic point of `X`, which holds for a closed point of a scheme of positive dim
 * [Stacks Project, Tag 0BG0](https://stacks.math.columbia.edu/tag/0BG0)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits TopologicalSpace
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.TopologicalSpace
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 open GlueingNearPoint
 
@@ -59,37 +61,37 @@ an isomorphism over `X ∖ {x}`. If the base change `p : Y ⟶ Spec 𝒪_{X, x}`
 `Spec 𝒪_{X, x} ⟶ X` is a modification with `Y` normal, then `X'` is normal and `g ≫ f` is a
 modification of `Spec(A)`. -/
 theorem isNormal_and_isModification_of_isPullback_fromSpecStalk
-    {A : Type u} [CommRing A] [IsDomain A] {X : Scheme.{u}} [IsNormal X]
-    (f : X ⟶ Spec (.of A)) (hf : IsModification f) (x : X) (hx : IsClosed ({x} : Set X))
+    {A : Type u} [CommRing A] [IsDomain A] {X : AlgebraicGeometry.Scheme.{u}} [IsNormal X]
+    (f : X ⟶ AlgebraicGeometry.Spec (.of A)) (hf : IsModification f) (x : X) (hx : IsClosed ({x} : Set X))
     (hxη : letI := hf.source_isIntegral; x ≠ genericPoint X)
-    {X' Y : Scheme.{u}} (g : X' ⟶ X) (p : Y ⟶ Spec (X.presheaf.stalk x)) (q : Y ⟶ X')
-    (hsq : IsPullback q p g (X.fromSpecStalk x)) (hg : IsProper g)
+    {X' Y : AlgebraicGeometry.Scheme.{u}} (g : X' ⟶ X) (p : Y ⟶ AlgebraicGeometry.Spec (X.presheaf.stalk x)) (q : Y ⟶ X')
+    (hsq : IsPullback q p g (X.fromSpecStalk x)) (hg : AlgebraicGeometry.IsProper g)
     (hiso : IsIso ((Over.pullback (puncturedOpen hx).ι).obj (Over.mk g)).hom)
     (hY : IsNormal Y) (hp : IsModification p) :
     IsNormal X' ∧ IsModification (g ≫ f) := by
-  have : IsIntegral X := hf.source_isIntegral
-  have : IsIntegral Y := hp.source_isIntegral
+  have : AlgebraicGeometry.IsIntegral X := hf.source_isIntegral
+  have : AlgebraicGeometry.IsIntegral Y := hp.source_isIntegral
   set U := puncturedOpen hx
   have hU : IsIso (g ∣_ U) := by
     have : IsIso (pullback.snd g U.ι) := hiso
-    rw [morphismRestrict]
+    rw [AlgebraicGeometry.morphismRestrict]
     infer_instance
-  have : Flat (X.fromSpecStalk x) := flat_fromSpecStalk X x
-  have : Flat q := MorphismProperty.IsStableUnderBaseChange.of_isPullback hsq.flip inferInstance
-  have : IsPreimmersion q :=
+  have : AlgebraicGeometry.Flat (X.fromSpecStalk x) := flat_fromSpecStalk X x
+  have : AlgebraicGeometry.Flat q := MorphismProperty.IsStableUnderBaseChange.of_isPullback hsq.flip inferInstance
+  have : AlgebraicGeometry.IsPreimmersion q :=
     MorphismProperty.IsStableUnderBaseChange.of_isPullback hsq.flip inferInstance
   have hover : ∀ x' : X', g x' = x → ∃ w : Y, q w = x' ∧ IsIso (q.stalkMap w) := by
     intro x' hx'
     obtain ⟨w₀, hw₀, -⟩ := exists_point_pullback_fromSpecStalk_isIso_stalkMap g x x' hx'
     refine ⟨hsq.isoPullback.inv w₀, ?_, isIso_stalkMap_of_flat_isPreimmersion q _⟩
-    rw [← Scheme.Hom.comp_apply, hsq.isoPullback_inv_fst]
+    rw [← AlgebraicGeometry.Scheme.Hom.comp_apply, hsq.isoPullback_inv_fst]
     exact hw₀
   have haway : ∀ x' : X', g x' ≠ x → IsIso (g.stalkMap x') := by
     intro x' hx'
     have hmem : x' ∈ g ⁻¹ᵁ U := hx'
     have : IsIso ((g ∣_ U).stalkMap ⟨x', hmem⟩) :=
-      ((isIso_iff_isIso_stalkMap (g ∣_ U)).mp hU).2 _
-    exact (Arrow.isIso_iff_isIso_of_isIso (morphismRestrictStalkMap g U ⟨x', hmem⟩).hom).mp this
+      ((AlgebraicGeometry.isIso_iff_isIso_stalkMap (g ∣_ U)).mp hU).2 _
+    exact (Arrow.isIso_iff_isIso_of_isIso (AlgebraicGeometry.morphismRestrictStalkMap g U ⟨x', hmem⟩).hom).mp this
   have hX' : IsNormal X' := by
     rw [isNormal_iff_stalk_normal]
     intro x'
@@ -104,7 +106,7 @@ theorem isNormal_and_isModification_of_isPullback_fromSpecStalk
   set ξ := q (genericPoint Y)
   have hgξ : g ξ = genericPoint X := by
     have h1 : g ξ = X.fromSpecStalk x (p (genericPoint Y)) := by
-      simp only [ξ, ← Scheme.Hom.comp_apply, hsq.w]
+      simp only [ξ, ← AlgebraicGeometry.Scheme.Hom.comp_apply, hsq.w]
     rw [h1, IsBirational.genericPoint_eq p hp.isBirational, fromSpecStalk_genericPoint]
   have hξU : ξ ∈ g ⁻¹ᵁ U := by
     change g ξ ∈ ({x} : Set X)ᶜ
@@ -118,8 +120,8 @@ theorem isNormal_and_isModification_of_isPullback_fromSpecStalk
     · have hmem : x' ∈ g ⁻¹ᵁ U := hx'
       let e := (g ∣_ U).homeomorph
       have h1 : ((g ∣_ U) ⟨ξ, hξU⟩).val = genericPoint X :=
-        (morphismRestrict_base_coe g U _).trans hgξ
-      have h2 : ((g ∣_ U) ⟨x', hmem⟩).val = g x' := morphismRestrict_base_coe g U _
+        (AlgebraicGeometry.morphismRestrict_base_coe g U _).trans hgξ
+      have h2 : ((g ∣_ U) ⟨x', hmem⟩).val = g x' := AlgebraicGeometry.morphismRestrict_base_coe g U _
       have hs : e ⟨ξ, hξU⟩ ⤳ e ⟨x', hmem⟩ := by
         refine (subtype_specializes_iff _ _).mpr ?_
         change ((g ∣_ U) ⟨ξ, hξU⟩).val ⤳ ((g ∣_ U) ⟨x', hmem⟩).val
@@ -132,7 +134,7 @@ theorem isNormal_and_isModification_of_isPullback_fromSpecStalk
     have h := (isIrreducible_singleton (x := ξ)).closure
     rw [hcl] at h
     exact (irreducibleSpace_def X').mpr h
-  have hint : IsIntegral X' := isIntegral_of_irreducibleSpace_of_isReduced X'
+  have hint : AlgebraicGeometry.IsIntegral X' := AlgebraicGeometry.isIntegral_of_irreducibleSpace_of_isReduced X'
   have hgen : genericPoint X' = ξ :=
     (((genericPoint_spec X').specializes (Set.mem_univ ξ)).antisymm (hspec _)).eq
   have hgbir : IsBirational g := by
@@ -150,3 +152,4 @@ theorem isNormal_and_isModification_of_isPullback_fromSpecStalk
 end AlgebraicGeometry
 
 end
+end Stacks

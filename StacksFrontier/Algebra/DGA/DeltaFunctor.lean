@@ -58,7 +58,7 @@ triangle it produces would not be the distinguished one.
 
 @[expose] public section
 
-open CategoryTheory DifferentialGradedModule
+open CategoryTheory _root_.Stacks.DifferentialGradedModule
 
 universe u v w
 
@@ -70,8 +70,8 @@ cone maps with the cone triangle is "not type-correct under the `implicit` trans
 and no `rw` or `simp only` fires inside it.  This is an attribute rather than a `set_option`, and
 only the two declarations that need it are affected; the same device is used in
 `StacksFrontier/Algebra/Category/ModuleCat/Sheaf/FlatSheafification.lean`. -/
-attribute [local implicit_reducible] DifferentialGradedModule.cone
-  DifferentialGradedModule.coneTriangle
+attribute [local implicit_reducible] cone
+  Stacks.DifferentialGradedModule.coneTriangle
 
 namespace Stacks.DifferentialGradedModule.DeltaFunctor
 
@@ -454,8 +454,8 @@ private theorem canonicalFunctor_coneToQuotient_comp_connectingMap
 
 /-- The `δ`-functor structure on the canonical functor. -/
 private noncomputable def canonicalDeltaFunctor :
-    (canonicalFunctor.{u, v, w} A).DeltaFunctorStructure
-      (DifferentialGradedModule.{u, v, w} A) (derivedCategory.{u, v, w} A) := by
+    (CategoryTheory.Functor.DeltaFunctorStructure (G := (canonicalFunctor.{u, v, w} A))
+      (DifferentialGradedModule.{u, v, w} A) (derivedCategory.{u, v, w} A)) := by
   refine
     { δ := fun {S} hS => connectingMap A hS
       distinguished := ?_
@@ -513,8 +513,8 @@ Stacks project declares `(K, L, C(f), f, i, -p)` distinguished (Tag 09KF) and ob
 `δ = -p ∘ q⁻¹`; that statement, against the triangulation of Tag 09KH, is
 `DifferentialGradedModule.exists_deltaFunctorStructure_δ_eq_neg`, which carries the tag. -/
 theorem exists_deltaFunctorStructure_δ_eq :
-    ∃ h : (canonicalFunctor.{u, v, w} A).DeltaFunctorStructure
-        (DifferentialGradedModule.{u, v, w} A) (derivedCategory.{u, v, w} A),
+    ∃ h : (CategoryTheory.Functor.DeltaFunctorStructure (G := (canonicalFunctor.{u, v, w} A))
+        (DifferentialGradedModule.{u, v, w} A) (derivedCategory.{u, v, w} A)),
       ∀ (S : ShortComplex (DifferentialGradedModule.{u, v, w} A)) (hS : S.ShortExact),
         ∃ q : coneModule S.f ⟶ S.X₃,
           (∀ x : (coneModule S.f).M,

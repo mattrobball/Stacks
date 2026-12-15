@@ -17,6 +17,7 @@ Tags covered: 00Y9.
 
 @[expose] public section
 
+namespace Stacks
 open CategoryTheory Opposite
 
 universe u v
@@ -45,3 +46,4 @@ theorem pushforwardPoint_obj
     (p : J.Point) {A : Type*} [Category A] [Limits.HasProducts A] (E : A) :
     (pushforwardPoint p E).obj = p.skyscraperPresheaf E :=
   rfl
+end Stacks

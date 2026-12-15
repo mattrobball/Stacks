@@ -71,6 +71,7 @@ the same and `a • m` does not elaborate at all — instance search does not un
   to a section of a surjection, whose sheaf form this completes.
 -/
 
+namespace Stacks
 @[expose] public section
 
 open CategoryTheory
@@ -78,6 +79,7 @@ open CategoryTheory
 universe w v u
 
 namespace PresheafOfModules
+open scoped _root_.PresheafOfModules
 
 variable {C : Type u} [Category.{v} C] {R₀ A Q : Cᵒᵖ ⥤ CommRingCat.{w}}
   (π : A ⟶ Q) (sec : Q ⟶ A)
@@ -88,7 +90,7 @@ variable {C : Type u} [Category.{v} C] {R₀ A Q : Cᵒᵖ ⥤ CommRingCat.{w}}
 square-zero hypothesis of the affine statement. -/
 noncomputable abbrev splitCoefficients :
     PresheafOfModules.{w} (A ⋙ forget₂ CommRingCat.{w} RingCat.{w}) :=
-  (restrictScalars (Functor.whiskerRight π (forget₂ CommRingCat.{w} RingCat.{w}))).obj W
+  (PresheafOfModules.restrictScalars (Functor.whiskerRight π (forget₂ CommRingCat.{w} RingCat.{w}))).obj W
 
 /-- The difference is additive. -/
 theorem splitSurjectionDiff_add (U : Cᵒᵖ) (x y : A.obj U) :
@@ -284,3 +286,4 @@ theorem splitIdealDerivation_d_iota (U : Cᵒᵖ) (y : Nty U) :
 end PresheafOfModules
 
 end
+end Stacks

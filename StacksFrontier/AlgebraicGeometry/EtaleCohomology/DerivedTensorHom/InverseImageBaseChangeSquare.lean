@@ -48,8 +48,8 @@ the étale derived categories only.
 -/
 
 attribute [local instance high]
-  CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
-  CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
+  Stacks.CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
+  Stacks.CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
 
 @[expose] public noncomputable section
 
@@ -61,7 +61,7 @@ attribute [local instance high]
   Stacks.EtaleCohomology.instHasSheafifyCRingedToposEtaleRingedSiteJType
 attribute [local instance]
   Stacks.EtaleCohomology.etaleRingedPullbackOnHomotopy_hasLeftDerivedFunctor
-attribute [local instance] AlgebraicGeometry.RingedSite.hasSheafCompose_forget₂_ringCat
+attribute [local instance] Stacks.AlgebraicGeometry.RingedSite.hasSheafCompose_forget₂_ringCat
 
 universe u
 
@@ -80,7 +80,7 @@ def etaleModuleDerivedInverseImageSquareIso :
     etaleModuleDerivedInverseImage.{u, 0} Λ g ⋙ etaleModuleDerivedInverseImage.{u, 0} Λ f' ≅
       etaleModuleDerivedInverseImage.{u, 0} Λ f ⋙ etaleModuleDerivedInverseImage.{u, 0} Λ g' :=
   let s := etaleRingedToposHomSquareTwoIso.{u, 0} Λ f g f' g' w
-  let sq₀ := RingedToposHom.TwoIso.derivedPullbackSquareIso.{u + 1} s
+  let sq₀ := AlgebraicGeometry.RingedToposHom.TwoIso.derivedPullbackSquareIso.{u + 1} s
   let θ : etaleRingedDerivedPullback.{u, 0} Λ g ⋙ etaleRingedDerivedPullback.{u, 0} Λ f' ≅
       etaleRingedDerivedPullback.{u, 0} Λ f ⋙ etaleRingedDerivedPullback.{u, 0} Λ g' :=
     Stacks.AffineProjectionFormula.squareCompositeIso sq₀ (Iso.refl _)
@@ -121,7 +121,7 @@ theorem isIso_etaleModuleDerivedSquareBaseChange_of_isProper (hΛ : IsAddTorsion
     (Stacks.Cohomology.DerivedPullbackOfToposHom.derivedAdjunction.{u + 1}
       (etaleRingedToposHom.{u, 0} Λ f'))
     (etaleDerivedPushforwardIsoConj.{u, 0} Λ f) (etaleDerivedPushforwardIsoConj.{u, 0} Λ f')
-    (RingedToposHom.TwoIso.derivedPullbackSquareIso.{u + 1}
+    (AlgebraicGeometry.RingedToposHom.TwoIso.derivedPullbackSquareIso.{u + 1}
       (etaleRingedToposHomSquareTwoIso.{u, 0} Λ f g f' g' sq.w)) (Iso.refl _) M).2
     (isIso_squareBaseChangeMap_etaleRingedToposHomSquareTwoIso_of_isProper Λ hΛ f sq _)
 
@@ -181,9 +181,9 @@ theorem etaleModuleDerivedSquareBaseChange_adjunctionCupProduct
         (etaleRingedToposHom.{u, 0} Λ g))
       (Stacks.Sheaves.DerivedPullback.OfToposHom.derivedPullbackTensorIso
         (etaleRingedToposHom.{u, 0} Λ g'))
-      (RingedToposHom.TwoIso.derivedPullbackSquareIso.{u + 1}
+      (AlgebraicGeometry.RingedToposHom.TwoIso.derivedPullbackSquareIso.{u + 1}
         (etaleRingedToposHomSquareTwoIso.{u, 0} Λ f g f' g' w)) (Iso.refl _) _ _
-      (RingedToposHom.TwoIso.tensorComparisonCompatible.{u + 1}
+      (AlgebraicGeometry.RingedToposHom.TwoIso.tensorComparisonCompatible.{u + 1}
         (etaleRingedToposHomSquareTwoIso.{u, 0} Λ f g f' g' w) _ _))
 
 end Square

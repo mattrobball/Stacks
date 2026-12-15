@@ -54,13 +54,15 @@ change on the nose, and Stacks 003Z (2) turns the composite into an equivalence 
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 universe u w
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-- The structure morphism `U ⟶ Y` of the object space of a groupoid over `Y` is invariant
 (Stacks 048E): the source and the target maps are both morphisms over `Y`. -/
@@ -113,10 +115,10 @@ over `X'`, the 2-fibre product `M ×_Y X'` of the 2-category of algebraic stacks
 documentation for the chain of equivalences. -/
 theorem nonempty_equivalenceOver_invariantBaseChangeGroupoid (M : AlgebraicStacks.{u, w} B S hS)
     (m : M ⟶ algebraicSpaceStack.{u, w} B S hS Y.obj Y.property)
-    (E : BasedCategory.EquivalenceOver
+    (E : CategoryTheory.BasedCategory.EquivalenceOver
       (quotientStackToBase (invariantTargetGroupoid G (𝟙 Y) G.objectsToBase
         (Category.comp_id _) (isInvariant_objectsToBase G))) m.hom.hom) :
-    Nonempty (BasedCategory.EquivalenceOver
+    Nonempty (CategoryTheory.BasedCategory.EquivalenceOver
       (quotientStackToBase (invariantBaseChangeGroupoid G (𝟙 Y) g G.objectsToBase
         (Category.comp_id _) (isInvariant_objectsToBase G)))
       (twoFibreProductSquareAlgebraicStacks.{u, w} B S hS m
@@ -128,21 +130,21 @@ theorem nonempty_equivalenceOver_invariantBaseChangeGroupoid (M : AlgebraicStack
   let G' := invariantBaseChangeGroupoid G (𝟙 Y) g G.objectsToBase (Category.comp_id _) hinv
   let c := baseChangeQuotientStackComparison.{u, u} G (𝟙 Y) g g (Category.comp_id g)
       G.objectsToBase (Category.comp_id _) hinv
-  let F₁ := TwoFibreProductOver.mapBase (pT := (quotientStack H).p)
+  let F₁ := CategoryTheory.TwoFibreProductOver.mapBase (pT := (quotientStack H).p)
     (p𝒜 := (liftedFibredCategory X').p)
     (liftedQuotientStackToBase H).toFunctor (liftedAssociatedMap g).toFunctor
     (liftedFibredCategoryDown Y).toFunctor (liftedFibredCategoryDown Y).w
   let α : (liftedQuotientStackToBase H).toFunctor ⋙ (liftedFibredCategoryDown Y).toFunctor ≅
       E.equiv.functor.toFunctor ⋙ m.hom.hom.toFunctor :=
     (BasedNatTrans.forgetful _ _).mapIso E.compIso.symm
-  let F₂ := TwoFibreProductOver.reindex (p𝒴 := (liftedFibredCategory X').p)
+  let F₂ := CategoryTheory.TwoFibreProductOver.reindex (p𝒴 := (liftedFibredCategory X').p)
     (G := (liftedAssociatedMap g).toFunctor ⋙ (liftedFibredCategoryDown Y).toFunctor) α
     (fun x => E.compIso.inv.isHomLift' x)
-  let F₃ := TwoFibreProductOver.precomposeFst (quotientStack H).p M.val.val.p
+  let F₃ := CategoryTheory.TwoFibreProductOver.precomposeFst (quotientStack H).p M.val.val.p
     (liftedFibredCategory X').p (fibredCategory B S hS Y.obj).val.p m.hom.hom.toFunctor
     ((liftedAssociatedMap g).toFunctor ⋙ (liftedFibredCategoryDown Y).toFunctor)
     E.equiv.functor.toFunctor E.equiv.functor.w
-  let F₄ := TwoFibreProductOver.precomposeSnd (pT := M.val.val.p)
+  let F₄ := CategoryTheory.TwoFibreProductOver.precomposeSnd (pT := M.val.val.p)
     (pℬ := (fibredCategory B S hS Y.obj).val.p)
     m.hom.hom.toFunctor (associatedMap B S hS g.hom).val.hom.toFunctor
     (liftedFibredCategoryDown X').toFunctor (liftedFibredCategoryDown X').w
@@ -155,27 +157,27 @@ theorem nonempty_equivalenceOver_invariantBaseChangeGroupoid (M : AlgebraicStack
     baseChangeQuotientStackComparison_comp.{u, u} G (𝟙 Y) g g (Category.comp_id g)
       G.objectsToBase (Category.comp_id _) hinv
   -- the five factors are equivalences
-  have hgH : (quotientStack H).p.IsFiberedInGroupoids := isFiberedInGroupoids_quotientStack H
-  have hgM : M.val.val.p.IsFiberedInGroupoids := M.val.property
-  have hgL : (liftedFibredCategory X').p.IsFiberedInGroupoids :=
+  have hgH : (CategoryTheory.Functor.IsFiberedInGroupoids (quotientStack H).p) := isFiberedInGroupoids_quotientStack H
+  have hgM : (CategoryTheory.Functor.IsFiberedInGroupoids M.val.val.p) := M.val.property
+  have hgL : (CategoryTheory.Functor.IsFiberedInGroupoids (liftedFibredCategory X').p) :=
     isFiberedInGroupoids_liftedFibredCategory X'
-  have hgX : (fibredCategory B S hS X'.obj).val.p.IsFiberedInGroupoids :=
+  have hgX : (CategoryTheory.Functor.IsFiberedInGroupoids (fibredCategory B S hS X'.obj).val.p) :=
     (fibredCategory B S hS X'.obj).property
   have h0 : c.IsEquivalence := isEquivalence_baseChangeQuotientStackComparison_id G g
-  have h1 : F₁.IsEquivalence := TwoFibreProductOver.isEquivalence_mapBase _
-  have h2 : F₂.IsEquivalence := TwoFibreProductOver.isEquivalence_reindex _ _
-  have h3 : F₃.IsEquivalence := TwoFibreProductOver.isEquivalence_precomposeFst _ _ _ _ _ _ _ _
+  have h1 : F₁.IsEquivalence := CategoryTheory.TwoFibreProductOver.isEquivalence_mapBase _
+  have h2 : F₂.IsEquivalence := CategoryTheory.TwoFibreProductOver.isEquivalence_reindex _ _
+  have h3 : F₃.IsEquivalence := CategoryTheory.TwoFibreProductOver.isEquivalence_precomposeFst _ _ _ _ _ _ _ _
     hgL hgH hgM E.equiv.equiv.isEquivalence_functor m.hom.hom.w
   have : (liftedFibredCategoryDown X').toFunctor.IsEquivalence :=
     isEquivalence_liftedFibredCategoryDown X'
-  have h4 : F₄.IsEquivalence := TwoFibreProductOver.isEquivalence_precomposeSnd hgM hgL hgX _
+  have h4 : F₄.IsEquivalence := CategoryTheory.TwoFibreProductOver.isEquivalence_precomposeSnd hgM hgL hgX _
     (associatedMap B S hS g.hom).val.hom.w
   have hKe : K.IsEquivalence := by
     refine @Functor.isEquivalence_trans _ _ _ _ _ _ c _ h0 ?_
     refine @Functor.isEquivalence_trans _ _ _ _ _ _ F₁ _ h1 ?_
     exact @Functor.isEquivalence_trans _ _ _ _ _ _ F₂ _ h2
       (@Functor.isEquivalence_trans _ _ _ _ _ _ F₃ F₄ h3 h4)
-  obtain ⟨Finv, hF, η, ε, hη, hε⟩ := Functor.IsFiberedInGroupoids.isEquivalence_over
+  obtain ⟨Finv, hF, η, ε, hη, hε⟩ := CategoryTheory.Functor.IsFiberedInGroupoids.isEquivalence_over
     (quotientStack G').p sq.pt.val.val.p (isFiberedInGroupoids_quotientStack G')
     sq.pt.val.property K hK hKe
   let EO := StacksRepresentableCFG.EquivalenceOver.ofFunctorIsEquivalenceOver hK
@@ -192,7 +194,7 @@ theorem nonempty_equivalenceOver_invariantBaseChangeGroupoid (M : AlgebraicStack
             ((congrArg (Finv ⋙ ·) hK).trans hF)) y
         rw [hy]
         exact hε y }
-  exact ⟨{ equiv := EO.toBasedEquivalence, compIso := Iso.refl _ }⟩
+  exact ⟨{ equiv := (CategoryTheory.StacksRepresentableCFG.EquivalenceOver.toBasedEquivalence EO), compIso := Iso.refl _ }⟩
 
 /-- **The base-change comparison of quotient stacks in the 2-category of algebraic stacks.** Let
 `G` be a groupoid in algebraic spaces over `Y`, `g : X' ⟶ Y` a morphism of algebraic spaces and
@@ -201,8 +203,8 @@ theorem nonempty_equivalenceOver_invariantBaseChangeGroupoid (M : AlgebraicStack
 `X'`, the 2-fibre product `M ×_{m, Y, g} X'` of the 2-category of algebraic stacks. -/
 theorem nonempty_equivalenceOver_baseChange_twoFibreProduct (M : AlgebraicStacks.{u, w} B S hS)
     (m : M ⟶ algebraicSpaceStack.{u, w} B S hS Y.obj Y.property)
-    (E : BasedCategory.EquivalenceOver (quotientStackToBase G) m.hom.hom) :
-    Nonempty (BasedCategory.EquivalenceOver
+    (E : CategoryTheory.BasedCategory.EquivalenceOver (quotientStackToBase G) m.hom.hom) :
+    Nonempty (CategoryTheory.BasedCategory.EquivalenceOver
       (quotientStackToBase (Space.baseChange G g).groupoid)
       (twoFibreProductSquareAlgebraicStacks.{u, w} B S hS m
         (Bicategory.InducedBicategory.mkHom (associatedMap B S hS g.hom).val :
@@ -214,7 +216,7 @@ theorem nonempty_equivalenceOver_baseChange_twoFibreProduct (M : AlgebraicStacks
 
 namespace StackDescentSystem
 
-variable {hZ : B.Contains (⊤_ Scheme.{u})} {I : Type u} [Preorder I] [IsDirected I (· ≤ ·)]
+variable {hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u})} {I : Type u} [Preorder I] [IsDirected I (· ≤ ·)]
   [Nonempty I]
 
 /-- **The Stacks 044P, 044R, 046Q and 04Y1 input of Stacks 0CN4, discharged.** At a stage `X_i`
@@ -228,3 +230,4 @@ theorem modelBaseChangeComparison (C : StackDescentSystem B S hS hZ I) :
 end StackDescentSystem
 
 end AlgebraicGeometry.Stack
+end Stacks

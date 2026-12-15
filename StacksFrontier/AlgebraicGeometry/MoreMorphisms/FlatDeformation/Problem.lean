@@ -25,7 +25,7 @@ along the identity topos), with bottom row `(t ∘ f)⁻¹𝒪_{S'} ⟶ f⁻¹�
 -- This file uses the locally small derived-category models below, which are not
 -- global instances (see `StacksFrontier.Homology.DerivedCategory.LocallySmall`):
 -- `D(R)` for sheaves of modules on a small site.
-attribute [local instance] SheafOfModules.hasDerivedCategory
+attribute [local instance] Stacks.SheafOfModules.hasDerivedCategory
 
 @[expose] public noncomputable section
 
@@ -40,17 +40,17 @@ namespace Stacks.Thickenings.FlatDeformation
 variable {X S S' : Scheme.{u}}
 
 /-- The ringed topos `(X_Zar, 𝒪_X)`. -/
-abbrev sourceTopos (X : Scheme.{u}) : RingedSite.{u, u, u} :=
+abbrev sourceTopos (X : Scheme.{u}) : AlgebraicGeometry.RingedSite.{u, u, u} :=
   ⟨X.Opens, Opens.grothendieckTopology X, X.sheaf⟩
 
 /-- The reduced base `(X_Zar, f⁻¹𝒪_S)`. -/
-abbrev reducedBase (f : X ⟶ S) : RingedSite.{u, u, u} :=
+abbrev reducedBase (f : X ⟶ S) : AlgebraicGeometry.RingedSite.{u, u, u} :=
   ⟨X.Opens, Opens.grothendieckTopology X,
     Stacks.Sheaves.RingedSpaceDifferentials.inverseImageSheaf f.toLRSHom.toShHom⟩
 
 /-- `f` read as a change of coefficients `(X_Zar, 𝒪_X) ⟶ (X_Zar, f⁻¹𝒪_S)`. -/
-abbrev structureHom (f : X ⟶ S) : RingedToposHom (sourceTopos X) (reducedBase f) :=
-  RingedToposHom.coefficientMorphism (Opens.grothendieckTopology X)
+abbrev structureHom (f : X ⟶ S) : AlgebraicGeometry.RingedToposHom (sourceTopos X) (reducedBase f) :=
+  AlgebraicGeometry.RingedToposHom.coefficientMorphism (Opens.grothendieckTopology X)
     (Stacks.Sheaves.RingedSpaceDifferentials.inverseImageStructureMap f.toLRSHom.toShHom)
 
 /-- The comorphism of `structureHom f` is the structure map `f⁻¹𝒪_S ⟶ 𝒪_X`, read through the
@@ -60,7 +60,7 @@ theorem structureHom_fSharpInverseImage (f : X ⟶ S) : (structureHom f).fSharpI
       (Opens.grothendieckTopology X)).hom.app
         (Stacks.Sheaves.RingedSpaceDifferentials.inverseImageSheaf f.toLRSHom.toShHom) ≫
       Stacks.Sheaves.RingedSpaceDifferentials.inverseImageStructureMap f.toLRSHom.toShHom :=
-  RingedToposHom.coefficientMorphism_fSharpInverseImage.{u, u, u} _ _
+  AlgebraicGeometry.RingedToposHom.coefficientMorphism_fSharpInverseImage.{u, u, u} _ _
 
 /-- The commutative square comparing the comorphism of `structureHom f` with the structure map
 `f⁻¹𝒪_S ⟶ 𝒪_X`. -/
@@ -93,7 +93,7 @@ def restrictScalarsIdIso {C : Type*} [Category C] {J : GrothendieckTopology C}
 def naiveCotangentComplexIso (f : X ⟶ S) :
     Stacks.SheafOfModules.naiveCotangentComplex.{u, u, u, u} (Opens.grothendieckTopology X)
         _ X.sheaf (structureHom f).fSharpInverseImage ≅
-      Scheme.naiveCotangentComplex f :=
+      AlgebraicGeometry.Scheme.naiveCotangentComplex f :=
   naiveCotangentComplexIso' f ≪≫
     HomologicalComplex.Hom.isoOfComponents (fun n => restrictScalarsIdIso _)
       (fun _ _ _ => by ext; rfl)
@@ -110,7 +110,7 @@ def precompAddEquiv {D : Type*} [Category D] [Preadditive D] {A B : D} (e : A �
 /-- **The two readings of `Ext^n_{𝒪_X}(NL_{X/S}, 𝒢)` agree**: the one of the morphism of schemes
 `f` and the one of the topos-level structure map `f⁻¹𝒪_S ⟶ 𝒪_X` on the Zariski site of `X`. -/
 def extIso (f : X ⟶ S) (G : X.Modules) (n : ℤ) :
-    Scheme.naiveCotangentExt f G n ≃+
+    AlgebraicGeometry.Scheme.naiveCotangentExt f G n ≃+
       Stacks.SheafOfModules.naiveCotangentExt.{u, u, u, u, u} (Opens.grothendieckTopology X)
         ((inverseImageCommRingFunctor (structureHom f).toToposHom).obj (reducedBase f).O)
         X.sheaf (structureHom f).fSharpInverseImage G n :=

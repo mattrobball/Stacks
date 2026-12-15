@@ -154,28 +154,30 @@ an affine étale chart, not an assertion of any tag, and the clauses of Stacks 0
 * [Stacks Project, Tag 04M0](https://stacks.math.columbia.edu/tag/04M0)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     (U : BigFppfOver B S hS)
 
 /-- The small étale topology of the scheme underlying an object `U` of the big fppf site over
 `S`, taken in the big étale site carried by the same category of schemes. -/
 abbrev representedSchemeSmallEtaleTopology :=
-  _root_.AlgebraicGeometry.SmallEtale.topology (associatedBigEtaleSite B)
+  AlgebraicGeometry.SmallEtale.topology (associatedBigEtaleSite B)
     ((BigFppfOver.toScheme B S hS).obj U) U.left.property
 
 /-- The structure sheaf of the small étale site of the scheme underlying an object `U` of the
 big fppf site over `S`: a sheaf of rings on that site, sending an étale `T` to `Γ(T, 𝒪_T)`. -/
 noncomputable abbrev representedSchemeStructureSheaf :
     Sheaf (representedSchemeSmallEtaleTopology B S hS U) RingCat.{u} :=
-  _root_.AlgebraicGeometry.SmallEtale.structureSheaf (associatedBigEtaleSite B)
+  AlgebraicGeometry.SmallEtale.structureSheaf (associatedBigEtaleSite B)
     ((BigFppfOver.toScheme B S hS).obj U) U.left.property
 
 /-- The structure sheaf of the small étale site of the algebraic space `yoneda.obj U`, with
@@ -266,8 +268,8 @@ This is `Stacks.SheafOfModules.isQuasicoherentOnSite_reindex_iff` — Stacks 03D
 of Stacks 03DL — at the equivalence of ringed sites established above. -/
 theorem isQuasicoherentOnSite_representedSmallEtaleModule_iff
     (M : SheafOfModules.{u} (representedSchemeStructureSheaf B S hS U)) :
-    (representedSmallEtaleModule B S hS U M).IsQuasicoherentOnSite ↔
-      M.IsQuasicoherentOnSite :=
+    (Stacks.SheafOfModules.IsQuasicoherentOnSite (representedSmallEtaleModule B S hS U M)) ↔
+      (Stacks.SheafOfModules.IsQuasicoherentOnSite M) :=
   Stacks.SheafOfModules.isQuasicoherentOnSite_reindex_iff
     (representedSmallEtaleEquivalence B S hS U) (representedSchemeStructureSheaf B S hS U) M
 
@@ -318,7 +320,7 @@ noncomputable def representedQuasicoherentSchemeEquivalence :
         ((BigFppfOver.toScheme B S hS).obj U).ringCatSheaf).FullSubcategory ≌
       (SheafOfModules.isQuasicoherentOnSite.{u + 1, u, u, u}
         (representedStructureRingSheaf B S hS U)).FullSubcategory :=
-  (_root_.AlgebraicGeometry.SmallEtale.associatedModuleEquivalence' (associatedBigEtaleSite B)
+  (AlgebraicGeometry.SmallEtale.associatedModuleEquivalence' (associatedBigEtaleSite B)
       ((BigFppfOver.toScheme B S hS).obj U) U.left.property).trans
     (representedQuasicoherentEquivalence B S hS U)
 
@@ -375,15 +377,16 @@ end AlgebraicGeometry.Space
 /-! ### Restricting a quasi-coherent module to the Zariski site of a chart -/
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     (X : AlgebraicSpaces B S hS)
 
 /-- The restriction of a quasi-coherent `𝒪_X`-module to an étale chart, read on the small étale
 site of that chart as an object of the category of quasi-coherent modules there. -/
 noncomputable def chartSmallEtaleQcoh
     (M : SheafOfModules.{u} (structureRingSheaf B S hS X))
-    (hM : M.IsQuasicoherentOnSite) (V : SmallEtale B S hS X.obj) :
+    (hM : (Stacks.SheafOfModules.IsQuasicoherentOnSite M)) (V : SmallEtale B S hS X.obj) :
     (SheafOfModules.isQuasicoherentOnSite.{u + 1, u, u, u}
       (chartStructureRingSheaf B S hS X V)).FullSubcategory :=
   ⟨chartSmallEtaleRestriction B S hS X M V,
@@ -399,7 +402,7 @@ statement about `AlgebraicGeometry.Scheme.Modules` — such as the scheme case o
 applied to the restriction of a module on an algebraic space. -/
 noncomputable def chartSchemeQcoh
     (M : SheafOfModules.{u} (structureRingSheaf B S hS X))
-    (hM : M.IsQuasicoherentOnSite) (V : SmallEtale B S hS X.obj) :
+    (hM : (Stacks.SheafOfModules.IsQuasicoherentOnSite M)) (V : SmallEtale B S hS X.obj) :
     (SheafOfModules.isQuasicoherent (chartScheme V).ringCatSheaf).FullSubcategory :=
   (representedQuasicoherentSchemeEquivalence B S hS
       ((SmallEtale.toOver B S hS X.obj).obj V)).inverse.obj
@@ -409,7 +412,7 @@ noncomputable def chartSchemeQcoh
 `AlgebraicGeometry.Scheme.Modules` on the chart's scheme. -/
 noncomputable def chartSchemeModule
     (M : SheafOfModules.{u} (structureRingSheaf B S hS X))
-    (hM : M.IsQuasicoherentOnSite) (V : SmallEtale B S hS X.obj) :
+    (hM : (Stacks.SheafOfModules.IsQuasicoherentOnSite M)) (V : SmallEtale B S hS X.obj) :
     AlgebraicGeometry.Scheme.Modules (chartScheme V) :=
   (chartSchemeQcoh B S hS X M hM V).obj
 
@@ -417,10 +420,11 @@ noncomputable def chartSchemeModule
 of the chart's scheme. -/
 theorem isQuasicoherent_chartSchemeModule
     (M : SheafOfModules.{u} (structureRingSheaf B S hS X))
-    (hM : M.IsQuasicoherentOnSite) (V : SmallEtale B S hS X.obj) :
+    (hM : (Stacks.SheafOfModules.IsQuasicoherentOnSite M)) (V : SmallEtale B S hS X.obj) :
     SheafOfModules.IsQuasicoherent (chartSchemeModule B S hS X M hM V) :=
   (chartSchemeQcoh B S hS X M hM V).property
 
 end AlgebraicGeometry.Space
 
 end
+end Stacks

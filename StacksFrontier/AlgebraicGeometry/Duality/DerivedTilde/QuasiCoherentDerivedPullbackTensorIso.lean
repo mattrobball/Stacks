@@ -32,8 +32,8 @@ is strong monoidal for the derived tensor products, with tensor comparison
 -- global instances (see `StacksFrontier.Homology.DerivedCategory.LocallySmall`):
 -- `D(R)` for sheaves of modules on a small site.
 -- `D(𝒪_X)` for a scheme.
-attribute [local instance] SheafOfModules.hasDerivedCategory
-attribute [local instance] AlgebraicGeometry.Scheme.Modules.hasDerivedCategory
+attribute [local instance] Stacks.SheafOfModules.hasDerivedCategory
+attribute [local instance] Stacks.AlgebraicGeometry.Scheme.Modules.hasDerivedCategory
 
 @[expose] public noncomputable section
 
@@ -52,11 +52,11 @@ by [Stacks, Tag 08DW] part (1), of the monoidal structure
 `Stacks.Cohomology.DerivedPullbackTensor.derivedPullbackCanonicalMonoidal` of
 `Lf^* : D(𝒪_Y) ⥤ D(𝒪_X)` to the full monoidal subcategories `D_QCoh`. -/
 instance monoidal_quasiCoherentDerivedPullback : (quasiCoherentDerivedPullback' f).Monoidal :=
-  letI := Scheme.Modules.canonicalDerivedMonoidal X
-  letI := Scheme.Modules.canonicalDerivedMonoidal Y
+  letI := AlgebraicGeometry.Scheme.Modules.canonicalDerivedMonoidal X
+  letI := AlgebraicGeometry.Scheme.Modules.canonicalDerivedMonoidal Y
   letI : (derivedPullback f).Monoidal :=
     Stacks.Cohomology.DerivedPullbackTensor.derivedPullbackCanonicalMonoidal f.toLRSHom.toShHom
-  ObjectProperty.liftMonoidal _ _ _
+  CategoryTheory.ObjectProperty.liftMonoidal _ _ _
 
 /-- **The tensor comparison of derived pullback on `D_QCoh`** ([Stacks, Tag 079U]),
 `Lf^*(K₂ ⊗ᴸ_{𝒪_Y} K₁) ≅ Lf^*K₂ ⊗ᴸ_{𝒪_X} Lf^*K₁`, natural in `(K₁, K₂)`: the oplax tensorator of
@@ -67,7 +67,7 @@ def quasiCoherentDerivedPullbackTensorIso :
     quasiCoherentDerivedTensorSwap Y ⋙ quasiCoherentDerivedPullback' f ≅
       (quasiCoherentDerivedPullback' f).prod (quasiCoherentDerivedPullback' f) ⋙
         quasiCoherentDerivedTensorSwap X :=
-  Functor.Monoidal.swapTensorIso (quasiCoherentDerivedPullback' f)
+  CategoryTheory.Functor.Monoidal.swapTensorIso (quasiCoherentDerivedPullback' f)
     (quasiCoherentDerivedTensorIsoCurriedTensor Y) (quasiCoherentDerivedTensorIsoCurriedTensor X)
 
 /-- The components of `Stacks.Duality.quasiCoherentDerivedPullbackTensorIso` are the oplax

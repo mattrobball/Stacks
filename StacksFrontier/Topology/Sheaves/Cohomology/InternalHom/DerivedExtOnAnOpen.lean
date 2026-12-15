@@ -144,9 +144,9 @@ def sheafHomComplexSectionHomologyEquivShiftedHom
       (Tensor.ringSheaf.{u, u, u} Rc) U I
   letI : ((restrictComplex Rc I U)⟦n⟧).IsKInjective :=
     (CochainComplex.isKInjective_shift_iff _ _).2 inferInstance
-  exact (RingedSite.sheafHomComplexSectionHomologyEquivHomotopyCategory
+  exact (AlgebraicGeometry.RingedSite.sheafHomComplexSectionHomologyEquivHomotopyCategory
       (ringedSite Rc) L I U n).trans
-    ((RingedSite.homotopyHomDerivedCategoryEquiv (restrictComplex Rc L U)
+    ((AlgebraicGeometry.RingedSite.homotopyHomDerivedCategoryEquiv (restrictComplex Rc L U)
         ((restrictComplex Rc I U)⟦n⟧)).trans
       (CategoryTheory.Linear.homCongr ℤ (Iso.refl _)
         ((DerivedCategory.Q.commShiftIso n).app (restrictComplex Rc I U))).toAddEquiv)
@@ -167,17 +167,17 @@ variable (K L : DerivedCategory (_root_.SheafOfModules.{u} (Tensor.ringSheaf.{u,
 /-- The chosen K-flat complex representing an object of `D(O_X)` ([Stacks, Tag 06YS]). -/
 abbrev kFlatRepresentative :
     CochainComplex (_root_.SheafOfModules.{u} (Tensor.ringSheaf.{u, u, u} Rc)) ℤ :=
-  RingedSite.kFlatModel (ringedSite Rc) K
+  AlgebraicGeometry.RingedSite.kFlatModel (ringedSite Rc) K
 
 /-- The chosen K-injective complex representing an object of `D(O_X)`. -/
 abbrev kInjectiveRepresentative :
     CochainComplex (_root_.SheafOfModules.{u} (Tensor.ringSheaf.{u, u, u} Rc)) ℤ :=
-  RingedSite.kInjectiveModel (ringedSite Rc) L
+  AlgebraicGeometry.RingedSite.kInjectiveModel (ringedSite Rc) L
 
 /-- The chosen K-injective representative is K-injective. -/
 instance isKInjective_kInjectiveRepresentative :
     (kInjectiveRepresentative Rc L).IsKInjective :=
-  RingedSite.isKInjective_kInjectiveModel (ringedSite Rc) L
+  AlgebraicGeometry.RingedSite.isKInjective_kInjectiveModel (ringedSite Rc) L
 
 /-- **The internal Hom complex of `K` and `L`.** The internal Hom complex from the chosen K-flat
 representative of `K` into the chosen K-injective representative of `L`: a single complex of
@@ -191,8 +191,8 @@ abbrev homSheafComplex :
 its target K-injective. Hence its naive sections over an open already compute its
 hypercohomology there. -/
 instance isKInjective_homSheafComplex : (homSheafComplex Rc K L).IsKInjective :=
-  RingedSite.isKInjective_sheafHomComplex_of_isKFlat (ringedSite Rc) _ _
-    (RingedSite.isKFlat_kFlatModel (ringedSite Rc) K)
+  AlgebraicGeometry.RingedSite.isKInjective_sheafHomComplex_of_isKFlat (ringedSite Rc) _ _
+    (AlgebraicGeometry.RingedSite.isKFlat_kFlatModel (ringedSite Rc) K)
 
 /-- **The derived internal Hom of `K` and `L` as an object of `D(O_X)`.** The class of
 `Stacks.SheafOfModules.homSheafComplex`; it is isomorphic to `RSheafHom(K, L)` by
@@ -204,11 +204,11 @@ abbrev homSheafObject :
 /-- The chosen internal Hom complex does represent the derived internal Hom `RSheafHom(K, L)`. -/
 def homSheafObjectIso :
     ((derivedSheafHom Rc).obj (op K)).obj L ≅ homSheafObject Rc K L :=
-  RingedSite.derivedSheafHomObjectsModelIso (ringedSite Rc)
-      (RingedSite.kFlatModelIso (ringedSite Rc) K)
-      (RingedSite.kInjectiveModelIso (ringedSite Rc) L) ≪≫
-    @RingedSite.derivedSheafHomComparison (ringedSite Rc) _ _ _
-      (RingedSite.isKInjective_kInjectiveModel (ringedSite Rc) L)
+  AlgebraicGeometry.RingedSite.derivedSheafHomObjectsModelIso (ringedSite Rc)
+      (AlgebraicGeometry.RingedSite.kFlatModelIso (ringedSite Rc) K)
+      (AlgebraicGeometry.RingedSite.kInjectiveModelIso (ringedSite Rc) L) ≪≫
+    @AlgebraicGeometry.RingedSite.derivedSheafHomComparison (ringedSite Rc) _ _ _
+      (AlgebraicGeometry.RingedSite.isKInjective_kInjectiveModel (ringedSite Rc) L)
 
 section Open
 
@@ -233,11 +233,11 @@ def homSheafComplexSectionHomologyEquiv (n : ℤ) :
         n :=
   (sheafHomComplexSectionHomologyEquivShiftedHom Rc _ _ U n).trans
     (CategoryTheory.Linear.homCongr ℤ
-      (RingedSite.restrictModelIso (ringedSite Rc) U
-        (RingedSite.kFlatModelIso (ringedSite Rc) K))
+      (AlgebraicGeometry.RingedSite.restrictModelIso (ringedSite Rc) U
+        (AlgebraicGeometry.RingedSite.kFlatModelIso (ringedSite Rc) K))
       ((shiftFunctor _ n).mapIso
-        (RingedSite.restrictModelIso (ringedSite Rc) U
-          (RingedSite.kInjectiveModelIso (ringedSite Rc) L)))).toAddEquiv
+        (AlgebraicGeometry.RingedSite.restrictModelIso (ringedSite Rc) U
+          (AlgebraicGeometry.RingedSite.kInjectiveModelIso (ringedSite Rc) L)))).toAddEquiv
 
 end Open
 

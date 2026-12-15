@@ -41,6 +41,7 @@ dominate it.
 
 @[expose] public section
 
+namespace Stacks
 open CategoryTheory AlgebraicGeometry
 
 universe u
@@ -195,3 +196,4 @@ public theorem exists_fpqcCover_not_refined_by_family
   exact (not_le_of_gt hlarge ((Cardinal.mk_le_of_injective hinj).trans hκP))
 
 end AlgebraicGeometry
+end Stacks

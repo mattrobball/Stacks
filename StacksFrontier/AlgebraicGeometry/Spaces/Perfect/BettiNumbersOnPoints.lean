@@ -81,18 +81,20 @@ surjective, and the level sets descend along it.
 * [Stacks Project, Tag 08JL](https://stacks.math.columbia.edu/tag/08JL)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory Topology
+open _root_.CategoryTheory _root_.Topology
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] HasDerivedCategory.standard
 attribute [local instance] pointTopology
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- A function on the points of a presheaf on the big fppf site of `S` is an `i`-th
 *Betti-number function* when on every étale chart from an object of the site it agrees, under
@@ -119,15 +121,15 @@ scheme, which holds for every scheme and is supplied in
 @[stacks 0D1Y "constructible levels, for a Betti-number function given as data"]
 theorem isEtaleLocallyConstructible_setOf_eq
     (hβ : IsEtaleLocallyDerivedFibreBetti B S hS X β i)
-    (constructibleLevels : ∀ (Z : Scheme.{u}) (F : DerivedCategory Z.Modules)
+    (constructibleLevels : ∀ (Z : AlgebraicGeometry.Scheme.{u}) (F : DerivedCategory Z.Modules)
       (hF : RingedSpace.IsPseudoCoherent (X := Z.toRingedSpace) F) (m : ℕ),
       IsLocallyConstructible {z : Z | DerivedFibreBetti.derivedFiberBetti Z F hF i z = m})
     (n : ℕ) :
     IsEtaleLocallyConstructible B S hS X {x | β x = n} := by
   intro U φ hφ
   obtain ⟨F, hF, hval⟩ := hβ U φ hφ
-  refine ((schemePointsHomeomorph B S hS U).symm.isLocallyConstructible_preimage_iff
-    (pointsMap B S hS (yoneda.obj U) φ ⁻¹' {x | β x = n})).mp ?_
+  refine ((Homeomorph.isLocallyConstructible_preimage_iff (schemePointsHomeomorph B S hS U).symm
+    (pointsMap B S hS (yoneda.obj U) φ ⁻¹' {x | β x = n}))).mp ?_
   have hset : {z : (BigFppfOver.toScheme B S hS).obj U |
         DerivedFibreBetti.derivedFiberBetti ((BigFppfOver.toScheme B S hS).obj U) F hF i z
           = n} =
@@ -148,7 +150,7 @@ holds for every scheme and is supplied in
 theorem upperSemicontinuous_of_isEtaleLocallyDerivedFibreBetti
     (hX : IsAlgebraicSpace B S hS X)
     (hβ : IsEtaleLocallyDerivedFibreBetti B S hS X β i)
-    (upperSemicontinuousBetti : ∀ (Z : Scheme.{u}) (F : DerivedCategory Z.Modules)
+    (upperSemicontinuousBetti : ∀ (Z : AlgebraicGeometry.Scheme.{u}) (F : DerivedCategory Z.Modules)
       (hF : RingedSpace.IsPseudoCoherent (X := Z.toRingedSpace) F),
       UpperSemicontinuous (DerivedFibreBetti.derivedFiberBetti Z F hF i)) :
     UpperSemicontinuous β := by
@@ -172,3 +174,4 @@ theorem upperSemicontinuous_of_isEtaleLocallyDerivedFibreBetti
 end AlgebraicGeometry.Space
 
 end
+end Stacks

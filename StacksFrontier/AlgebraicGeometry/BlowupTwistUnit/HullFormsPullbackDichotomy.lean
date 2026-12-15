@@ -66,7 +66,7 @@ universe u
 
 namespace Stacks.BlowupTwistUnit
 
-variable {S₀ S W : Scheme.{u}} [IsNoetherian W] [AlgebraicGeometry.IsIntegral W]
+variable {S₀ S W : Scheme.{u}} [AlgebraicGeometry.IsNoetherian W] [AlgebraicGeometry.IsIntegral W]
 
 /-- **The twist dichotomy at a blowup in a closed point of a regular surface, with the top forms
 upstairs compared to the pullback of the determinant line bundle downstairs.**
@@ -84,24 +84,24 @@ theorem nonempty_tensorIso_or_nonempty_iso_pullbackHullForms_vanishingIdeal_sing
     (hreg : AlgebraicGeometry.IsRegular W) (hdim : topologicalKrullDim W = 2)
     (w : W) (hw : IsClosed ({w} : Set W))
     (hstalkdim : ringKrullDim (W.presheaf.stalk w) = 2) (p : S ⟶ S₀) (h : W ⟶ S) (r : ℕ)
-    [(Scheme.Hom.relativeDifferentials (h ≫ p)).IsCoherent]
-    [((Scheme.Modules.pullback (AlgebraicGeometry.blowUpToBase (pointIdeal w hw))).obj
-        (Scheme.Hom.relativeDifferentials (h ≫ p))).IsCoherent]
-    [(Scheme.Hom.relativeDifferentials
-        (AlgebraicGeometry.blowUpToBase (pointIdeal w hw) ≫ (h ≫ p))).IsCoherent]
+    [(Root.SheafOfModules.IsCoherent (AlgebraicGeometry.Scheme.Hom.relativeDifferentials (h ≫ p)))]
+    [(Root.SheafOfModules.IsCoherent ((Scheme.Modules.pullback (AlgebraicGeometry.blowUpToBase (pointIdeal w hw))).obj
+        (AlgebraicGeometry.Scheme.Hom.relativeDifferentials (h ≫ p))))]
+    [(Root.SheafOfModules.IsCoherent (AlgebraicGeometry.Scheme.Hom.relativeDifferentials
+        (AlgebraicGeometry.blowUpToBase (pointIdeal w hw) ≫ (h ≫ p))))]
     (U : (AlgebraicGeometry.blowUp (pointIdeal w hw)).Opens)
     (hU : ∃ x : AlgebraicGeometry.blowUp (pointIdeal w hw), x ∈ U)
-    [SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u}
+    [AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u}
       (((Scheme.Modules.pullback (AlgebraicGeometry.blowUpToBase (pointIdeal w hw))).obj
-        (Scheme.Hom.relativeDifferentials (h ≫ p))).over U) r]
-    [SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u}
-      ((Scheme.Hom.relativeDifferentials
+        (AlgebraicGeometry.Scheme.Hom.relativeDifferentials (h ≫ p))).over U) r]
+    [AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u}
+      ((AlgebraicGeometry.Scheme.Hom.relativeDifferentials
         (AlgebraicGeometry.blowUpToBase (pointIdeal w hw) ≫ (h ≫ p))).over U) r]
     (V : W.Opens) (hV : ∃ x : W, x ∈ V)
-    [SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u}
-      ((Scheme.Hom.relativeDifferentials (h ≫ p)).over V) r]
-    (hrefl : IsReflexive (Scheme.Modules.exteriorPower
-      (Scheme.Hom.relativeDifferentials (h ≫ p)) (r : ℤ))) :
+    [AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u}
+      ((AlgebraicGeometry.Scheme.Hom.relativeDifferentials (h ≫ p)).over V) r]
+    (hrefl : IsReflexive (AlgebraicGeometry.Scheme.Modules.exteriorPower
+      (AlgebraicGeometry.Scheme.Hom.relativeDifferentials (h ≫ p)) (r : ℤ))) :
     Nonempty
       (((Stacks.SheafOfModules.Tensor.sheafTensor
             ⟨(AlgebraicGeometry.blowUp (pointIdeal w hw)).sheaf.obj,
@@ -139,24 +139,24 @@ theorem nonempty_tensorIso_or_nonempty_iso_pullbackHullForms_of_isFiniteLocallyF
     (hreg : AlgebraicGeometry.IsRegular W) (hdim : topologicalKrullDim W = 2)
     (w : W) (hw : IsClosed ({w} : Set W))
     (hstalkdim : ringKrullDim (W.presheaf.stalk w) = 2) (p : S ⟶ S₀) (h : W ⟶ S) (r : ℕ)
-    [(Scheme.Hom.relativeDifferentials (h ≫ p)).IsCoherent]
-    [((Scheme.Modules.pullback (AlgebraicGeometry.blowUpToBase (pointIdeal w hw))).obj
-        (Scheme.Hom.relativeDifferentials (h ≫ p))).IsCoherent]
-    [(Scheme.Hom.relativeDifferentials
-        (AlgebraicGeometry.blowUpToBase (pointIdeal w hw) ≫ (h ≫ p))).IsCoherent]
+    [(Root.SheafOfModules.IsCoherent (AlgebraicGeometry.Scheme.Hom.relativeDifferentials (h ≫ p)))]
+    [(Root.SheafOfModules.IsCoherent ((Scheme.Modules.pullback (AlgebraicGeometry.blowUpToBase (pointIdeal w hw))).obj
+        (AlgebraicGeometry.Scheme.Hom.relativeDifferentials (h ≫ p))))]
+    [(Root.SheafOfModules.IsCoherent (AlgebraicGeometry.Scheme.Hom.relativeDifferentials
+        (AlgebraicGeometry.blowUpToBase (pointIdeal w hw) ≫ (h ≫ p))))]
     (U : (AlgebraicGeometry.blowUp (pointIdeal w hw)).Opens)
     (hU : ∃ x : AlgebraicGeometry.blowUp (pointIdeal w hw), x ∈ U)
-    [SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u}
+    [AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u}
       (((Scheme.Modules.pullback (AlgebraicGeometry.blowUpToBase (pointIdeal w hw))).obj
-        (Scheme.Hom.relativeDifferentials (h ≫ p))).over U) r]
-    [SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u}
-      ((Scheme.Hom.relativeDifferentials
+        (AlgebraicGeometry.Scheme.Hom.relativeDifferentials (h ≫ p))).over U) r]
+    [AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u}
+      ((AlgebraicGeometry.Scheme.Hom.relativeDifferentials
         (AlgebraicGeometry.blowUpToBase (pointIdeal w hw) ≫ (h ≫ p))).over U) r]
     (V : W.Opens) (hV : ∃ x : W, x ∈ V)
-    [SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u}
-      ((Scheme.Hom.relativeDifferentials (h ≫ p)).over V) r]
-    (hfree : Scheme.Modules.IsFiniteLocallyFree
-      (Scheme.Modules.exteriorPower (Scheme.Hom.relativeDifferentials (h ≫ p)) (r : ℤ))) :
+    [AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u}
+      ((AlgebraicGeometry.Scheme.Hom.relativeDifferentials (h ≫ p)).over V) r]
+    (hfree : AlgebraicGeometry.Scheme.Modules.IsFiniteLocallyFree
+      (AlgebraicGeometry.Scheme.Modules.exteriorPower (AlgebraicGeometry.Scheme.Hom.relativeDifferentials (h ≫ p)) (r : ℤ))) :
     Nonempty
       (((Stacks.SheafOfModules.Tensor.sheafTensor
             ⟨(AlgebraicGeometry.blowUp (pointIdeal w hw)).sheaf.obj,

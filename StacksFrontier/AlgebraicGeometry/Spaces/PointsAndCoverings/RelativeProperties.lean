@@ -32,13 +32,15 @@ preserving fibre products, preservation of fibre products by
 * [Stacks Project, Tag 021S](https://stacks.math.columbia.edu/tag/021S)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory CategoryTheory.Limits
 
 universe u v w
 
 namespace CategoryTheory.MorphismProperty
+open scoped _root_.CategoryTheory.MorphismProperty
 
 /-- The inverse image of a base-change-stable morphism property along a functor which preserves
 fibre products is stable under base change. -/
@@ -46,23 +48,24 @@ theorem inverseImage_isStableUnderBaseChange {C : Type v} {D : Type w}
     [Category C] [Category D] (F : C ⥤ D) [PreservesLimitsOfShape WalkingCospan F]
     (P : MorphismProperty D) [P.IsStableUnderBaseChange] :
     (P.inverseImage F).IsStableUnderBaseChange where
-  of_isPullback sq hg := IsStableUnderBaseChange.of_isPullback (P := P) (sq.map F) hg
+  of_isPullback sq hg := CategoryTheory.MorphismProperty.IsStableUnderBaseChange.of_isPullback (P := P) (sq.map F) hg
 
 end CategoryTheory.MorphismProperty
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- Surjectivity of scheme morphisms is stable under composition. -/
 @[ega "I 2.2.7"]
 theorem surjective_isStableUnderComposition :
     MorphismProperty.IsStableUnderComposition
-      (@Surjective.{u} : MorphismProperty Scheme.{u}) :=
+      (@AlgebraicGeometry.Surjective.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}) :=
   MorphismProperty.IsMultiplicative.toIsStableUnderComposition
 
 namespace Space
 
 /-- The canonical functor from the big fppf site over `S` to schemes preserves fibre products. -/
-theorem preservesLimitsOfShape_walkingCospan_toScheme (B : BigFppfSite.{u}) (S : Scheme.{u})
+theorem preservesLimitsOfShape_walkingCospan_toScheme (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u})
     (hS : B.Contains S) :
     PreservesLimitsOfShape WalkingCospan (BigFppfOver.toScheme B S hS) :=
   comp_preservesLimitsOfShape _ _
@@ -72,3 +75,4 @@ end Space
 end AlgebraicGeometry
 
 end
+end Stacks

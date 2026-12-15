@@ -109,13 +109,15 @@ here.
 * [Stacks Project, Tag 0ASY](https://stacks.math.columbia.edu/tag/0ASY)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u v
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-! ### The flattening input of the sufficiency direction -/
 
@@ -134,8 +136,8 @@ quasi-compact quasi-separated base.
 It carries no `@[stacks 0EVC]` attribute, that tag being registered where the statement it names
 is proved. -/
 public def FinitePresentationHasAlmostBlowUpFlattening : Prop :=
-  ∀ {X Y : Scheme.{u}} [IsAffine Y] (f : X ⟶ Y), FinitePresentation f →
-    ∀ V : Y.Opens, IsCompact (V : Set Y) → Flat (pullback.snd f V.ι) →
+  ∀ {X Y : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsAffine Y] (f : X ⟶ Y), FinitePresentation f →
+    ∀ V : Y.Opens, IsCompact (V : Set Y) → AlgebraicGeometry.Flat (pullback.snd f V.ι) →
       HasFlatAlmostBlowUpSquarePair f V
 
 /-- **The affine-base case of Stacks 0EVC.** An affine scheme is quasi-compact and
@@ -146,7 +148,7 @@ public theorem finitePresentationHasAlmostBlowUpFlattening :
 
 namespace BigHOver
 
-variable (B : BigHSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigHSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 variable (F : (BigHOver B S hS)ᵒᵖ ⥤ Type v)
 
 /-! ### The two conditions of Stacks 0EVF beyond the Zariski one -/
@@ -166,10 +168,10 @@ from the sections over the source to the sections over `X ×_Y X`; that reading 
 below. -/
 public def IsAffineFlatProperFinitePresentationSheaf : Prop :=
   ∀ (X Y : BigHOver B S hS) (f : Y ⟶ X),
-    IsAffine ((BigHOver.toScheme B S hS).obj X) →
-    Flat ((BigHOver.toScheme B S hS).map f) →
-    IsProper ((BigHOver.toScheme B S hS).map f) →
-    Surjective ((BigHOver.toScheme B S hS).map f) →
+    AlgebraicGeometry.IsAffine ((BigHOver.toScheme B S hS).obj X) →
+    AlgebraicGeometry.Flat ((BigHOver.toScheme B S hS).map f) →
+    AlgebraicGeometry.IsProper ((BigHOver.toScheme B S hS).map f) →
+    AlgebraicGeometry.Surjective ((BigHOver.toScheme B S hS).map f) →
     FinitePresentation ((BigHOver.toScheme B S hS).map f) →
     Presieve.IsSheafFor F (Presieve.singleton f)
 
@@ -187,7 +189,7 @@ underlying scheme of `X`. -/
 public def IsAffineAlmostBlowUpSheaf : Prop :=
   ∀ (X X' Z E : BigHOver B S hS) (b : X' ⟶ X) (z : Z ⟶ X) (p : E ⟶ X') (e : E ⟶ Z)
       (I : ((BigHOver.toScheme B S hS).obj X).IdealSheafData),
-    IsAffine ((BigHOver.toScheme B S hS).obj X) →
+    AlgebraicGeometry.IsAffine ((BigHOver.toScheme B S hS).obj X) →
     IsAlmostBlowUpSquare I ((BigHOver.toScheme B S hS).map b) →
     Nonempty (Over.mk ((BigHOver.toScheme B S hS).map z) ≅ Over.mk I.subschemeι) →
     IsPullback
@@ -225,10 +227,10 @@ This is the form in which the source states the condition; the two are identifie
 public theorem IsAffineFlatProperFinitePresentationSheaf.bijective_mapToEqualizer
     (hF : BigHOver.IsAffineFlatProperFinitePresentationSheaf B S hS F)
     {V U W : BigHOver B S hS} (f : V ⟶ U) (p₁ p₂ : W ⟶ V) (hW : IsPullback p₁ p₂ f f)
-    (haffine : IsAffine ((BigHOver.toScheme B S hS).obj U))
-    (hflat : Flat ((BigHOver.toScheme B S hS).map f))
-    (hproper : IsProper ((BigHOver.toScheme B S hS).map f))
-    (hsurj : Surjective ((BigHOver.toScheme B S hS).map f))
+    (haffine : AlgebraicGeometry.IsAffine ((BigHOver.toScheme B S hS).obj U))
+    (hflat : AlgebraicGeometry.Flat ((BigHOver.toScheme B S hS).map f))
+    (hproper : AlgebraicGeometry.IsProper ((BigHOver.toScheme B S hS).map f))
+    (hsurj : AlgebraicGeometry.Surjective ((BigHOver.toScheme B S hS).map f))
     (hfp : FinitePresentation ((BigHOver.toScheme B S hS).map f)) :
     Function.Bijective (regularTopology.mapToEqualizer F f p₁ p₂ hW.w) :=
   (isSheafFor_singleton_iff_bijective_mapToEqualizer f p₁ p₂ hW).1
@@ -272,3 +274,4 @@ end BigHOver
 end AlgebraicGeometry
 
 end
+end Stacks

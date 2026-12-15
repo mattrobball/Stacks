@@ -53,11 +53,12 @@ resolution ([Stacks, Tag 0646] (2)).
 * [Stacks, Tag 0646](https://stacks.math.columbia.edu/tag/0646)
 -/
 
+namespace Stacks
 section
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Abelian
+open _root_.CategoryTheory _root_.CategoryTheory.Limits CategoryTheory.Abelian
 
 namespace ProjectiveResolutionLemma
 
@@ -366,3 +367,4 @@ end ProjectiveResolutionLemma
 end
 
 end
+end Stacks

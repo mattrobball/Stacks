@@ -81,7 +81,7 @@ hypotheses of the results below are exactly what is missing.
 -- This file uses the locally small derived-category models below, which are not
 -- global instances (see `StacksFrontier.Homology.DerivedCategory.LocallySmall`):
 -- `D(𝒪_X)` for a scheme.
-attribute [local instance] AlgebraicGeometry.Scheme.Modules.hasDerivedCategory
+attribute [local instance] Stacks.AlgebraicGeometry.Scheme.Modules.hasDerivedCategory
 
 @[expose] public noncomputable section
 
@@ -107,13 +107,13 @@ In the source `L` is derived pullback `Lf^*`, `E` is the compact generator of [S
 and compactness of `L E` is [Stacks, Tag 09UA]. -/
 theorem preservesCoproducts_quasiCoherentDerivedPushforward_of_compactPullback
     (adj : L ⊣ Stacks.Duality.quasiCoherentDerivedPushforward f hpush)
-    (E : Stacks.Duality.quasiCoherentDerivedCategory Y) [IsCompactObject.{u} E]
-    (hE : (ObjectProperty.singleton E).IsWeakTriangulatedGenerator)
-    (hLE : IsCompactObject.{u} (L.obj E)) :
+    (E : Stacks.Duality.quasiCoherentDerivedCategory Y) [CategoryTheory.IsCompactObject.{u} E]
+    (hE : (CategoryTheory.ObjectProperty.IsWeakTriangulatedGenerator (ObjectProperty.singleton E)))
+    (hLE : CategoryTheory.IsCompactObject.{u} (L.obj E)) :
     ∀ I : Type u, PreservesColimitsOfShape (Discrete I)
       (Stacks.Duality.quasiCoherentDerivedPushforward f hpush) := by
   have : L.Additive := adj.left_adjoint_additive
-  exact Pretriangulated.preservesCoproducts_of_isCompactObject_map adj E hE inferInstance hLE
+  exact CategoryTheory.Pretriangulated.preservesCoproducts_of_isCompactObject_map adj E hE inferInstance hLE
 
 /-- **The Stacks proof of [Stacks, Tag 0A9E], with [Stacks, Tag 08DZ] discharged.** Let
 `f : X ⟶ Y` be a morphism of schemes. Suppose
@@ -133,12 +133,12 @@ adjunction and the compactness of the pullback from which the source derives it.
 theorem isLeftAdjoint_quasiCoherentDerivedPushforward_of_compactPullback
     (adj : L ⊣ Stacks.Duality.quasiCoherentDerivedPushforward f hpush)
     (sourceGenerator : Stacks.Duality.quasiCoherentDerivedCategory X)
-    [IsCompactObject.{u} sourceGenerator]
-    (hsourceGenerator : (ObjectProperty.singleton sourceGenerator).IsWeakTriangulatedGenerator)
+    [CategoryTheory.IsCompactObject.{u} sourceGenerator]
+    (hsourceGenerator : (CategoryTheory.ObjectProperty.IsWeakTriangulatedGenerator (ObjectProperty.singleton sourceGenerator)))
     (targetGenerator : Stacks.Duality.quasiCoherentDerivedCategory Y)
-    [IsCompactObject.{u} targetGenerator]
-    (htargetGenerator : (ObjectProperty.singleton targetGenerator).IsWeakTriangulatedGenerator)
-    (hpullback : IsCompactObject.{u} (L.obj targetGenerator)) :
+    [CategoryTheory.IsCompactObject.{u} targetGenerator]
+    (htargetGenerator : (CategoryTheory.ObjectProperty.IsWeakTriangulatedGenerator (ObjectProperty.singleton targetGenerator)))
+    (hpullback : CategoryTheory.IsCompactObject.{u} (L.obj targetGenerator)) :
     (Stacks.Duality.quasiCoherentDerivedPushforward f hpush).IsLeftAdjoint :=
   have := preservesCoproducts_quasiCoherentDerivedPushforward_of_compactPullback f hpush adj
     targetGenerator htargetGenerator hpullback

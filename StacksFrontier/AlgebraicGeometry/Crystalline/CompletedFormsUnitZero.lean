@@ -66,6 +66,7 @@ statement of a tag.
 * [Stacks Project, Proposition 60.21.3, Tag 07LG](https://stacks.math.columbia.edu/tag/07LG)
 -/
 
+namespace Stacks
 attribute [local instance high]
   CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
   CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
@@ -75,7 +76,7 @@ attribute [local instance high]
 
 @[expose] public noncomputable section
 
-open DividedPowers
+open _root_.DividedPowers
 
 universe u v
 
@@ -154,7 +155,7 @@ variable {J : Ideal B} (hJ : DividedPowers J)
 /-- **The unit zero-form `1 ∈ Ω^0_D` of the completed forms**, the image of
 `Crystalline.unitZeroForm`. -/
 def completedUnitZeroForm : completedDividedPowerForms p A hJ 0 :=
-  AdicCompletion.of (pAdicIdeal (A := B) p) _ (unitZeroForm (A := A) hJ)
+  AdicCompletion.of (Stacks.DividedPowers.pAdicIdeal (A := B) p) _ (unitZeroForm (A := A) hJ)
 
 /-- The level-`pⁿ` value of the unit zero-form of the completion. -/
 theorem completedUnitZeroForm_val (n : ℕ) :
@@ -169,7 +170,7 @@ theorem completedDividedPowerWedge_completedUnitZeroForm
     completedDividedPowerWedge p A hJ 0 (completedUnitZeroForm p A hJ) eta = eta := by
   refine AdicCompletion.ext fun n => ?_
   obtain ⟨w, hw⟩ := Submodule.Quotient.mk_surjective
-    (pAdicIdeal (A := B) p ^ n • ⊤ :
+    (Stacks.DividedPowers.pAdicIdeal (A := B) p ^ n • ⊤ :
       Submodule B (dividedPowerDifferentialForms (A := A) hJ 1)) (eta.val n)
   rw [completedDividedPowerWedge_val p A hJ 0 n _ eta (unitZeroForm (A := A) hJ) w
     (completedUnitZeroForm_val p A hJ n) hw.symm, dividedPowerWedge_unitZeroForm, hw]
@@ -264,3 +265,4 @@ end Completed
 end Crystalline
 
 end
+end Stacks

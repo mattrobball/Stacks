@@ -55,16 +55,18 @@ cover is the conjugate of an *inverse* associator, which is derived inline from 
 one by cancelling the forward associator.
 -/
 
+namespace Stacks
 @[expose] public section
 
 universe v₁ v₂ v₃ v₄ u₁ u₂ u₃ u₄
 
 namespace CategoryTheory
+open scoped _root_.CategoryTheory
 
 open _root_.CategoryTheory.Functor
 
 variable {A : Type u₁} {B : Type u₂} {Cc : Type u₃} {D : Type u₄}
-  [Category.{v₁} A] [Category.{v₂} B] [Category.{v₃} Cc] [Category.{v₄} D]
+  [CategoryTheory.Category.{v₁} A] [CategoryTheory.Category.{v₂} B] [CategoryTheory.Category.{v₃} Cc] [CategoryTheory.Category.{v₄} D]
 
 /-- **A square of comparisons of left adjoints commutes as soon as the mirrored square of
 their mates does.**
@@ -84,37 +86,38 @@ lemma natTrans_square_of_conjugate
     (α : P ⋙ S1 ⟶ S0) (α' : Q ⋙ U1 ⟶ U0)
     (β1 : S1 ⋙ T ⟶ Fs ⋙ U1) (β0 : S0 ⋙ T ⟶ Fs ⋙ U0)
     (κ : P ⋙ Fs ⟶ Fs ⋙ Q)
-    (h : conjugateEquiv (aFs.comp aU0) (aS0.comp aT) β0 ≫
-            whiskerLeft T' (conjugateEquiv aS0 (aP.comp aS1) α) =
-          whiskerRight (conjugateEquiv aU0 (aQ.comp aU1) α') Fs' ≫
+    (h : CategoryTheory.conjugateEquiv (aFs.comp aU0) (aS0.comp aT) β0 ≫
+            whiskerLeft T' (CategoryTheory.conjugateEquiv aS0 (aP.comp aS1) α) =
+          whiskerRight (CategoryTheory.conjugateEquiv aU0 (aQ.comp aU1) α') Fs' ≫
             (associator U1' Q' Fs').hom ≫
-              whiskerLeft U1' (conjugateEquiv (aFs.comp aQ) (aP.comp aFs) κ) ≫
+              whiskerLeft U1' (CategoryTheory.conjugateEquiv (aFs.comp aQ) (aP.comp aFs) κ) ≫
                 (associator U1' Fs' P').inv ≫
-                  whiskerRight (conjugateEquiv (aFs.comp aU1) (aS1.comp aT) β1) P' ≫
+                  whiskerRight (CategoryTheory.conjugateEquiv (aFs.comp aU1) (aS1.comp aT) β1) P' ≫
                     (associator T' S1' P').hom) :
     whiskerRight α T ≫ β0 =
       (associator P S1 T).hom ≫ whiskerLeft P β1 ≫ (associator P Fs U1).inv ≫
         whiskerRight κ U1 ≫ (associator Fs Q U1).hom ≫ whiskerLeft Fs α' := by
-  have hassoc : conjugateEquiv ((aP.comp aFs).comp aU1) (aP.comp (aFs.comp aU1))
+  have hassoc : CategoryTheory.conjugateEquiv ((aP.comp aFs).comp aU1) (aP.comp (aFs.comp aU1))
       (associator P Fs U1).inv = (associator U1' Fs' P').inv := by
-    apply (cancel_epi (associator U1' Fs' P').hom).1
-    rw [← conjugateEquiv_associator_hom aP aFs aU1, conjugateEquiv_comp,
-      Iso.inv_hom_id, conjugateEquiv_id, conjugateEquiv_associator_hom, Iso.hom_inv_id]
-  apply (conjugateEquiv (aFs.comp aU0) ((aP.comp aS1).comp aT)).injective
-  rw [← conjugateEquiv_comp _ (aS0.comp aT) _,
-    conjugateEquiv_whiskerRight aS0 (aP.comp aS1) aT,
-    ← conjugateEquiv_comp _ (aP.comp (aS1.comp aT)) _,
-    ← conjugateEquiv_comp _ (aP.comp (aFs.comp aU1)) _,
-    ← conjugateEquiv_comp _ ((aP.comp aFs).comp aU1) _,
-    ← conjugateEquiv_comp _ ((aFs.comp aQ).comp aU1) _,
-    ← conjugateEquiv_comp _ (aFs.comp (aQ.comp aU1)) _,
-    conjugateEquiv_whiskerLeft aU0 (aQ.comp aU1) aFs,
-    conjugateEquiv_associator_hom aFs aQ aU1,
-    conjugateEquiv_whiskerRight (aFs.comp aQ) (aP.comp aFs) aU1, hassoc,
-    conjugateEquiv_whiskerLeft (aFs.comp aU1) (aS1.comp aT) aP,
-    conjugateEquiv_associator_hom aP aS1 aT, h]
-  simp only [Category.assoc]
+    apply (CategoryTheory.cancel_epi (associator U1' Fs' P').hom).1
+    rw [← CategoryTheory.conjugateEquiv_associator_hom aP aFs aU1, CategoryTheory.conjugateEquiv_comp,
+      CategoryTheory.Iso.inv_hom_id, CategoryTheory.conjugateEquiv_id, CategoryTheory.conjugateEquiv_associator_hom, CategoryTheory.Iso.hom_inv_id]
+  apply (CategoryTheory.conjugateEquiv (aFs.comp aU0) ((aP.comp aS1).comp aT)).injective
+  rw [← CategoryTheory.conjugateEquiv_comp _ (aS0.comp aT) _,
+    CategoryTheory.conjugateEquiv_whiskerRight aS0 (aP.comp aS1) aT,
+    ← CategoryTheory.conjugateEquiv_comp _ (aP.comp (aS1.comp aT)) _,
+    ← CategoryTheory.conjugateEquiv_comp _ (aP.comp (aFs.comp aU1)) _,
+    ← CategoryTheory.conjugateEquiv_comp _ ((aP.comp aFs).comp aU1) _,
+    ← CategoryTheory.conjugateEquiv_comp _ ((aFs.comp aQ).comp aU1) _,
+    ← CategoryTheory.conjugateEquiv_comp _ (aFs.comp (aQ.comp aU1)) _,
+    CategoryTheory.conjugateEquiv_whiskerLeft aU0 (aQ.comp aU1) aFs,
+    CategoryTheory.conjugateEquiv_associator_hom aFs aQ aU1,
+    CategoryTheory.conjugateEquiv_whiskerRight (aFs.comp aQ) (aP.comp aFs) aU1, hassoc,
+    CategoryTheory.conjugateEquiv_whiskerLeft (aFs.comp aU1) (aS1.comp aT) aP,
+    CategoryTheory.conjugateEquiv_associator_hom aP aS1 aT, h]
+  simp only [CategoryTheory.Category.assoc]
 
 end CategoryTheory
 
 end
+end Stacks

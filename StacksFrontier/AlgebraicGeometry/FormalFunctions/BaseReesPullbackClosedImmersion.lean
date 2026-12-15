@@ -109,7 +109,7 @@ theorem isLocallySurjective_specReesPullbackAlgebraSheafMap :
 /-- The morphism `Spec_X(⨁_{n ≥ 0} ℐⁿ) ⟶ Spec_X(f^* B̃)` induced by `Φ` is a closed immersion, for
 an arbitrary `f : X ⟶ Spec A`. -/
 theorem isClosedImmersion_reesRelativeSpecToSpecReesPullback :
-    IsClosedImmersion (relativeSpecMapOfAlgebraHom (specReesPullbackAlgebraSheaf I X)
+    IsClosedImmersion (AlgebraicGeometry.relativeSpecMapOfAlgebraHom (specReesPullbackAlgebraSheaf I X)
       (reesAlgebraSheaf (baseIdealSheaf A I X.hom))
       (specReesPullbackAlgebraSheafMap I X)).left :=
   Stacks.RelativeSpecClosedImmersion.isClosedImmersion_relativeSpecMapOfAlgebraHom _ _ _

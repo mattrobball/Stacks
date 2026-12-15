@@ -38,6 +38,7 @@ subschemes.
 * [Stacks Project, Tag 02HL](https://stacks.math.columbia.edu/tag/02HL)
 -/
 
+namespace Stacks
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits
@@ -45,10 +46,11 @@ open CategoryTheory CategoryTheory.Limits
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- A composition of formally étale morphisms is formally étale. -/
 @[stacks 02HI]
-theorem FormallyEtale.comp {X Y S : Scheme.{u}} (f : X ⟶ Y) (g : Y ⟶ S)
+theorem FormallyEtale.comp {X Y S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y) (g : Y ⟶ S)
     (hf : FormallyEtale f) (hg : FormallyEtale g) :
     FormallyEtale (f ≫ g) := by
   intro T T' hT hT' i hi p k hk
@@ -60,7 +62,7 @@ theorem FormallyEtale.comp {X Y S : Scheme.{u}} (f : X ⟶ Y) (g : Y ⟶ S)
 
 /-- A base change of a formally étale morphism is formally étale. -/
 @[stacks 02HJ]
-theorem FormallyEtale.pullback_snd {X S S' : Scheme.{u}}
+theorem FormallyEtale.pullback_snd {X S S' : AlgebraicGeometry.Scheme.{u}}
     (f : X ⟶ S) (g : S' ⟶ S) (hf : FormallyEtale f) :
     FormallyEtale (pullback.snd f g) := by
   intro T T' _ _ i hi p q hh
@@ -82,7 +84,7 @@ theorem FormallyEtale.pullback_snd {X S S' : Scheme.{u}}
 /-- Formal étaleness is preserved when a morphism is restricted to compatible open subschemes of
 its source and target. -/
 @[stacks 02HK]
-lemma FormallyEtale.resLE {X S : Scheme.{u}} (f : X ⟶ S)
+lemma FormallyEtale.resLE {X S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S)
     (U : X.Opens) (V : S.Opens) (hUV : U ≤ f ⁻¹ᵁ V)
     (hf : FormallyEtale f) :
     FormallyEtale (f.resLE V U hUV) := by
@@ -90,26 +92,26 @@ lemma FormallyEtale.resLE {X S : Scheme.{u}} (f : X ⟶ S)
   let gX : T ⟶ X := g ≫ (U.ι : U.toScheme ⟶ X)
   let pS : T' ⟶ S := p ≫ (V.ι : V.toScheme ⟶ S)
   have hcomm : gX ≫ f = i ≫ pS := by
-    simpa [gX, pS, Category.assoc, Scheme.Hom.resLE_comp_ι] using eq_whisker hg V.ι
+    simpa [gX, pS, Category.assoc, AlgebraicGeometry.Scheme.Hom.resLE_comp_ι] using eq_whisker hg V.ι
   obtain ⟨h, hh, huniq⟩ := hf i hi pS gX hcomm
   have hrange : Set.range h ⊆ Set.range U.ι := by
     rintro y ⟨y', rfl⟩
     obtain ⟨x, hx⟩ := hi.isThickening.2 y'
     refine ⟨g x, ?_⟩
     have heval := congrArg (fun k : T ⟶ X => k x) hh.1
-    rw [← hx]; simpa [gX, Scheme.Hom.comp_apply] using heval.symm
-  let hU : T' ⟶ U.toScheme := IsOpenImmersion.lift U.ι h hrange
+    rw [← hx]; simpa [gX, AlgebraicGeometry.Scheme.Hom.comp_apply] using heval.symm
+  let hU : T' ⟶ U.toScheme := AlgebraicGeometry.IsOpenImmersion.lift U.ι h hrange
   refine ⟨hU, ⟨?_, ?_⟩, ?_⟩
   · apply (cancel_mono U.ι).1
-    simpa [hU, gX, Category.assoc, IsOpenImmersion.lift_fac] using hh.1
+    simpa [hU, gX, Category.assoc, AlgebraicGeometry.IsOpenImmersion.lift_fac] using hh.1
   · apply (cancel_mono V.ι).1
-    simpa [hU, pS, Category.assoc, Scheme.Hom.resLE_comp_ι, IsOpenImmersion.lift_fac] using hh.2
+    simpa [hU, pS, Category.assoc, AlgebraicGeometry.Scheme.Hom.resLE_comp_ι, AlgebraicGeometry.IsOpenImmersion.lift_fac] using hh.2
   · intro k hk
     apply (cancel_mono U.ι).1
     exact (huniq (k ≫ U.ι) ⟨by
       simpa [gX, Category.assoc] using eq_whisker hk.1 U.ι, by
-      simpa [pS, Category.assoc, Scheme.Hom.resLE_comp_ι] using
-        eq_whisker hk.2 V.ι⟩).trans (IsOpenImmersion.lift_fac U.ι h hrange).symm
+      simpa [pS, Category.assoc, AlgebraicGeometry.Scheme.Hom.resLE_comp_ι] using
+        eq_whisker hk.2 V.ι⟩).trans (AlgebraicGeometry.IsOpenImmersion.lift_fac U.ι h hrange).symm
 
 
 
@@ -124,3 +126,4 @@ add_to_stacks 061G "the same equivalence for a morphism of schemes"
 end AlgebraicGeometry
 
 end
+end Stacks

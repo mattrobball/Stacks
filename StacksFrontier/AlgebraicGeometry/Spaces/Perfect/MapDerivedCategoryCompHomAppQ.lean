@@ -23,9 +23,10 @@ the one for the forward direction.
   of `DerivedCategory.Q`.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe w₁ w₂ w₃ v₁ v₂ v₃ u₁ u₂ u₃
 
@@ -58,3 +59,4 @@ theorem Functor.mapDerivedCategoryComp_hom_app_Q (F : C₁ ⥤ C₂) (G : C₂ �
 end CategoryTheory
 
 end
+end Stacks

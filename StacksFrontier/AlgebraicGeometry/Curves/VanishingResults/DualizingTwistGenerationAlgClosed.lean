@@ -60,9 +60,10 @@ submodules and quotients and are not needed.
 * [Stacks Project, Tag 0AYT](https://stacks.math.columbia.edu/tag/0AYT)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits TopologicalSpace
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.TopologicalSpace
 open Stacks.Ample (nonvanishingLocus)
 open Stacks.SheafOfModules.Invertible (tensorPowerModule)
 open Stacks.SheafOfModules.TensorSheafification
@@ -70,6 +71,7 @@ open Stacks.SheafOfModules.TensorSheafification
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 namespace CohenMacaulayCurveSituation
 
@@ -77,9 +79,9 @@ variable (S : CohenMacaulayCurveSituation.{u})
 
 /-- **The curve of Situation [Stacks, Tag 0B5D] is a Noetherian scheme.** It is proper over a
 field, hence locally of finite type over a field and quasi-compact. -/
-public theorem isNoetherian : IsNoetherian S.X :=
-  have : IsLocallyNoetherian S.X := LocallyOfFiniteType.isLocallyNoetherian S.f
-  have : CompactSpace S.X := QuasiCompact.compactSpace_of_compactSpace S.f
+public theorem isNoetherian : AlgebraicGeometry.IsNoetherian S.X :=
+  have : AlgebraicGeometry.IsLocallyNoetherian S.X := AlgebraicGeometry.LocallyOfFiniteType.isLocallyNoetherian S.f
+  have : CompactSpace S.X := AlgebraicGeometry.QuasiCompact.compactSpace_of_compactSpace S.f
   ⟨⟩
 
 /-- **The section of `ℒ` that the proof of [Stacks, Tag 0B5H] chooses at a closed point.** Over
@@ -103,7 +105,7 @@ public theorem exists_globalSection_vanishing_genericPoint [IsAlgClosed S.k] (L 
 Cohen--Macaulay assertion of clause (2) of [Stacks, Tag 0BS2], in the shape that
 `AlgebraicGeometry.CohenMacaulayCurveSituation.exists_shortExact_sectionMul` consumes. -/
 public theorem isZero_of_mono_dualizingSheafOverField (M : S.X.Modules)
-    (u : M ⟶ Stacks.Duality.dualizingSheafOverField S.f) (hu : Mono u) (hM : M.IsCoherent)
+    (u : M ⟶ Stacks.Duality.dualizingSheafOverField S.f) (hu : Mono u) (hM : (Root.SheafOfModules.IsCoherent M))
     (hsupp : topologicalKrullDim (SheafOfModules.supp M) ≤ 0) : IsZero M :=
   Stacks.Duality.isZero_of_mono_dualizingSheafOverField_of_supp_dim_le_zero S.f
     (le_of_eq S.dimension_one) M u hu hM hsupp
@@ -119,9 +121,9 @@ public theorem isZero_of_mono_tensorSheaf_dualizingSheafOverField (L : S.X.Modul
         Presheaf.isSheaf_of_isSheaf_comp _ (S.X.presheaf) (forget₂ CommRingCat RingCat)
           (S.X.ringCatSheaf.property)⟩).obj
         ((Stacks.Duality.dualizingSheafOverField S.f))).obj (L))))
-    (hu : Mono u) (hM : M.IsCoherent)
+    (hu : Mono u) (hM : (Root.SheafOfModules.IsCoherent M))
     (hsupp : topologicalKrullDim (SheafOfModules.supp M) ≤ 0) : IsZero M := by
-  have : IsLocallyNoetherian S.X := LocallyOfFiniteType.isLocallyNoetherian S.f
+  have : AlgebraicGeometry.IsLocallyNoetherian S.X := AlgebraicGeometry.LocallyOfFiniteType.isLocallyNoetherian S.f
   have := hM
   have hinv : SheafOfModules.IsInvertible S.X.presheaf S.X.ringCatSheaf.property
       (tensorPowerModule L (-1)) :=
@@ -155,7 +157,7 @@ public theorem isZero_of_mono_tensorSheaf_dualizingSheafOverField (L : S.X.Modul
   exact (IsZero.iff_id_eq_zero M).mpr (hu.right_cancellation (𝟙 M) 0 (Subsingleton.elim _ _))
 
 /-- The cokernel of the map from the free module on all global sections is of finite type. -/
-private theorem isFiniteType_cokernel_globalSectionsHom {X : Scheme.{u}} {F : X.Modules}
+private theorem isFiniteType_cokernel_globalSectionsHom {X : AlgebraicGeometry.Scheme.{u}} {F : X.Modules}
     (hF : F.IsFiniteType) :
     (cokernel (globalSectionsHom F)).IsFiniteType :=
   @Scheme.Modules.isFiniteType_of_epi _ _ _ (cokernel.π (globalSectionsHom _))
@@ -170,7 +172,7 @@ of the map from the free module on all global sections. -/
 public theorem subsingleton_modulesStalk_cokernel_globalSectionsHom [IsAlgClosed S.k]
     (L : S.X.Modules) [SheafOfModules.IsInvertible S.X.presheaf S.X.ringCatSheaf.property L]
     (hL : Stacks.Tag01VMVeryAmple.IsRelativelyVeryAmple S.f L)
-    (hω : (Stacks.Duality.dualizingSheafOverField S.f).IsCoherent)
+    (hω : (Root.SheafOfModules.IsCoherent (Stacks.Duality.dualizingSheafOverField S.f)))
     (hd : 2 ≤ invertibleCurveDegree S.k S.f (le_of_eq S.dimension_one) L)
     (x : S.X) (hx : IsClosed ({x} : Set S.X)) :
     Subsingleton ((Stacks.ModuleSkyscraper.modulesStalkFunctor S.X x).obj
@@ -236,14 +238,14 @@ public theorem nonempty_generatingSections_dualizing_tensorSheaf_of_isAlgClosed_
     [IsAlgClosed S.k] (L : S.X.Modules)
     [SheafOfModules.IsInvertible S.X.presheaf S.X.ringCatSheaf.property L]
     (hL : Stacks.Tag01VMVeryAmple.IsRelativelyVeryAmple S.f L)
-    (hω : (Stacks.Duality.dualizingSheafOverField S.f).IsCoherent)
+    (hω : (Root.SheafOfModules.IsCoherent (Stacks.Duality.dualizingSheafOverField S.f)))
     (hd : 2 ≤ invertibleCurveDegree S.k S.f (le_of_eq S.dimension_one) L) :
     Nonempty ((((Stacks.SheafOfModules.Tensor.sheafTensor ⟨S.X.presheaf,
           Presheaf.isSheaf_of_isSheaf_comp _ (S.X.presheaf) (forget₂ CommRingCat RingCat)
             (S.X.ringCatSheaf.property)⟩).obj
           ((Stacks.Duality.dualizingSheafOverField S.f))).obj (L))).GeneratingSections := by
   have hFft := S.isFiniteType_tensorSheaf_dualizingSheafOverField_of_isCoherent L hω
-  have : CompactSpace S.X := QuasiCompact.compactSpace_of_compactSpace S.f
+  have : CompactSpace S.X := AlgebraicGeometry.QuasiCompact.compactSpace_of_compactSpace S.f
   refine nonempty_generatingSections_of_epi_globalSectionsHom _ (epi_of_isZero_cokernel _ ?_)
   refine Stacks.AlgebraicGeometry.DevissageNoetherian.isZero_of_supp_eq_empty _ ?_
   have hCft := isFiniteType_cokernel_globalSectionsHom hFft
@@ -292,22 +294,22 @@ coherent, and the statement is
 `nonempty_generatingSections_dualizing_tensorSheaf_of_isAlgClosed_of_isCoherent`. -/
 public theorem nonempty_generatingSections_tensorSheaf_of_isAlgClosed [IsAlgClosed S.k]
     (ω L : S.X.Modules) [SheafOfModules.IsInvertible S.X.presheaf S.X.ringCatSheaf.property L]
-    (hωc : ω.IsCoherent) (hdual : S.FirstCohomologyDuality ω)
+    (hωc : (Root.SheafOfModules.IsCoherent ω)) (hdual : S.FirstCohomologyDuality ω)
     (hL : Stacks.Tag01VMVeryAmple.IsRelativelyVeryAmple S.f L)
     (hd : 2 ≤ invertibleCurveDegree S.k S.f (le_of_eq S.dimension_one) L) :
     Nonempty ((((Stacks.SheafOfModules.Tensor.sheafTensor ⟨S.X.presheaf,
         Presheaf.isSheaf_of_isSheaf_comp _ (S.X.presheaf) (forget₂ CommRingCat RingCat)
           (S.X.ringCatSheaf.property)⟩).obj (ω)).obj (L))).GeneratingSections := by
-  have : IsLocallyNoetherian S.X := LocallyOfFiniteType.isLocallyNoetherian S.f
+  have : AlgebraicGeometry.IsLocallyNoetherian S.X := AlgebraicGeometry.LocallyOfFiniteType.isLocallyNoetherian S.f
   have hωq : ω.IsQuasicoherent :=
     (Stacks.AlgebraicGeometry.CoherentTFAE.isQuasicoherent_isFiniteType_of_isCoherent ω).1
   let e := FirstCohomologyDuality.iso hωq
     (Stacks.Duality.isQuasicoherent_dualizingSheafOverField S.f) hdual
     S.firstCohomologyDuality_dualizingSheafOverField
-  have hD : (Stacks.Duality.dualizingSheafOverField S.f).IsCoherent := by
+  have hD : (Root.SheafOfModules.IsCoherent (Stacks.Duality.dualizingSheafOverField S.f)) := by
     have := Stacks.Duality.isQuasicoherent_dualizingSheafOverField S.f
     have := hωc
-    have := Stacks.Coherent.isFiniteType_of_iso_local e SheafOfModules.IsCoherent.isFiniteType
+    have := Stacks.Coherent.isFiniteType_of_iso_local e Root.SheafOfModules.IsCoherent.isFiniteType
     exact
       Stacks.AlgebraicGeometry.CoherentOfFiniteType.isCoherent_of_isQuasicoherent_of_isFiniteType _
   obtain ⟨G⟩ :=
@@ -320,3 +322,4 @@ end CohenMacaulayCurveSituation
 end AlgebraicGeometry
 
 end
+end Stacks

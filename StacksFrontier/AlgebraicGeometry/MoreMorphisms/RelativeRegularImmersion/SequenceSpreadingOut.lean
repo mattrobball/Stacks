@@ -60,7 +60,7 @@ modulo an ideal in a localization, `isSMulRegular_quotientMap_iff`.
 
 namespace Stacks.RingTheory.SpreadingOut
 
-open RingTheory.Sequence
+open _root_.RingTheory.Sequence
 
 section Elementary
 
@@ -134,11 +134,11 @@ presentation, so no Noetherian hypothesis is needed. -/
 theorem isRegular_atPrime_and_flat_quotients_of_isRegular_fibre
     [Module.Flat A B] [Algebra.FinitePresentation A B]
     (q : Ideal B) [q.IsPrime] {r : ℕ} (f : Fin r → B)
-    (hfib : IsRegular
+    (hfib : RingTheory.Sequence.IsRegular
       (Localization.AtPrime q ⧸
         (q.comap (algebraMap A B)).map (algebraMap A (Localization.AtPrime q)))
       (List.ofFn fun i => algebraMap B (Localization.AtPrime q) (f i))) :
-    IsRegular (Localization.AtPrime q)
+    RingTheory.Sequence.IsRegular (Localization.AtPrime q)
         (List.ofFn fun i => algebraMap B (Localization.AtPrime q) (f i)) ∧
       ∀ k : ℕ, Module.Flat A (Localization.AtPrime q ⧸
         Ideal.ofList
@@ -154,12 +154,12 @@ theorem isRegular_atPrime_and_flat_quotients_of_isRegular_fibre
     Localization.isLocalHom_localRingHom p q (algebraMap A B) rfl
   have : Module.Flat P T :=
     (Module.flat_iff_of_isLocalization P p.primeCompl T).mpr inferInstance
-  have hess : (algebraMap P T).EssentiallyOfFinitePresentation :=
+  have hess : (RingHom.EssentiallyOfFinitePresentation (algebraMap P T)) :=
     Koszul.essentiallyOfFinitePresentation_localization (S := B) p.primeCompl q.primeCompl
       (by rintro _ ⟨x, hx, rfl⟩; exact hx)
   have hmax : (IsLocalRing.maximalIdeal P).map (algebraMap P T) = p.map (algebraMap A T) :=
     map_maximalIdeal_eq_map_of_isLocalization p
-  have hfib' : IsRegular
+  have hfib' : RingTheory.Sequence.IsRegular
       (T ⧸ ((IsLocalRing.maximalIdeal P).map (algebraMap P T) • (⊤ : Submodule T T)))
       (List.ofFn fun i => algebraMap B T (f i)) := by
     rwa [ideal_smul_top_self, hmax]
@@ -183,7 +183,7 @@ fibrewise criterion of Stacks 063W. -/
 theorem exists_notMem_isWeaklyRegular_and_flat_quotient_away
     [Module.Flat A B] [Algebra.FinitePresentation A B]
     (q : Ideal B) [q.IsPrime] {r : ℕ} (f : Fin r → B) (hq : ∀ i, f i ∈ q)
-    (hfib : IsRegular
+    (hfib : RingTheory.Sequence.IsRegular
       (Localization.AtPrime q ⧸
         (q.comap (algebraMap A B)).map (algebraMap A (Localization.AtPrime q)))
       (List.ofFn fun i => algebraMap B (Localization.AtPrime q) (f i))) :

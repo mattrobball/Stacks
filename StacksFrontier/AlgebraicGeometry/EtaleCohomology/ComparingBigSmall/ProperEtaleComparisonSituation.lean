@@ -58,15 +58,17 @@ substitution they are literally the functors of the étale API.
 * [Stacks Project, Tag 0DDI](https://stacks.math.columbia.edu/tag/0DDI)
 -/
 
+namespace Stacks
 attribute [local instance] CategoryTheory.sheafPullback_additive
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] preservesBinaryBiproducts_of_preservesBinaryProducts
 
@@ -147,7 +149,7 @@ public theorem isIso_smallEtaleInclusion_sheafAdjunction_unit :
     ev ▸ smallEtaleToBigEtaleFunctor_isCocontinuous B X X (𝟙 X)
   have : ∀ F : (SmallEtale B X.obj X.property)ᵒᵖ ⥤ AddCommGrpCat.{u + 1},
       i.op.HasPointwiseRightKanExtension F := fun _ => inferInstance
-  exact Functor.isIso_unit_of_sheafPushforwardContinuous i AddCommGrpCat.{u + 1} _ _ _
+  exact CategoryTheory.Functor.isIso_unit_of_sheafPushforwardContinuous i AddCommGrpCat.{u + 1} _ _ _
 
 end Projection
 
@@ -176,7 +178,7 @@ variable {B X J}
 sheaves form a Serre subcategory of the small étale site (Stacks 0DD7). -/
 public theorem smallEtaleTorsionPullbackClass_isWeakSerreClass
     (hJ : BigEtaleOver.topology B X.obj X.property = J) :
-    (smallEtaleTorsionPullbackClass B X J).IsWeakSerreClass := by
+    (CategoryTheory.ObjectProperty.IsWeakSerreClass (smallEtaleTorsionPullbackClass B X J)) := by
   let adj := (SmallEtale.inclusion B X.obj X.property).sheafAdjunctionContinuous
     AddCommGrpCat.{u + 1} (SmallEtale.topology B X.obj X.property) J
   obtain ⟨hL₁, hL₂⟩ := smallEtaleInclusion_sheafPullback_exact B X hJ
@@ -191,7 +193,7 @@ public theorem smallEtaleTorsionPullbackClass_isWeakSerreClass
   have : ((SmallEtale.inclusion B X.obj X.property).sheafPushforwardContinuous
       AddCommGrpCat.{u + 1} (SmallEtale.topology B X.obj X.property) J).Additive :=
     Functor.additive_of_preserves_binary_products _
-  exact ObjectProperty.isWeakSerreClass_map adj _
+  exact CategoryTheory.ObjectProperty.isWeakSerreClass_map adj _
 
 end WeakSerre
 
@@ -293,7 +295,7 @@ public def smallEtaleInclusionSheafPullbackForgetIso
     have : HasFiniteLimits (SmallEtale B X.obj X.property) :=
       hasFiniteLimits_of_hasTerminal_and_pullbacks
     have : PreservesLimitsOfShape (Discrete PEmpty.{1}) i :=
-      Functor.preservesLimitsOfShape_pempty_of_isTerminal i
+      CategoryTheory.Functor.preservesLimitsOfShape_pempty_of_isTerminal i
         (SmallEtale.finalIsTerminal B X.obj X.property) hterm
     have : PreservesFiniteLimits i := preservesFiniteLimits_of_preservesTerminal_and_pullbacks i
     exact flat_of_preservesFiniteLimits i
@@ -303,7 +305,7 @@ public def smallEtaleInclusionSheafPullbackForgetIso
       have : IsFiltered (CostructuredArrow i.op Y) :=
         IsFiltered.of_equivalence (structuredArrowOpEquivalence i Y.unop)
       exact PreservesFilteredColimitsOfSize.preserves_filtered_colimits _
-  exact (i.sheafPullbackSheafComposeIso AddCommGrpCat.{u + 1}
+  exact ((CategoryTheory.Functor.sheafPullbackSheafComposeIso i AddCommGrpCat.{u + 1})
       (SmallEtale.topology B X.obj X.property) (BigEtaleOver.topology B X.obj X.property)
       (forget AddCommGrpCat.{u + 1}) G).symm ≪≫
     ((i.sheafAdjunctionContinuous (Type (u + 1)) (SmallEtale.topology B X.obj X.property)
@@ -365,7 +367,7 @@ It follows from the proper base change theorem: it is `H^i` at `F[0]` of the der
 `AlgebraicGeometry.isIso_bigSmallEtaleDerivedBaseChange_app_of_cohomologyCommutesWithBaseChange`
 of Stacks 0DDJ (2), granted Stacks 095T for `f`. -/
 public abbrev ProperDirectImageComparison : Prop :=
-  ∀ ⦃X Y : B.Scheme⦄ (f : X ⟶ Y), IsProper (B.inclusion.map f) →
+  ∀ ⦃X Y : B.Scheme⦄ (f : X ⟶ Y), AlgebraicGeometry.IsProper (B.inclusion.map f) →
     ∀ F : Sheaf (SmallEtale.topology B X.obj X.property) Ab.{u + 1},
       Stacks.Torsion.torsionSheafProperty.{u + 1} (SmallEtale.topology B X.obj X.property) F →
       ∀ i : ℕ,
@@ -388,7 +390,7 @@ topologies, `R^i f_{big,*}(π_X⁻¹F) ≅ π_Y⁻¹(R^i f_{small,*}F)` for `f` 
 direct image along `Over.map f` is restriction along `Over.pullback f`. -/
 public theorem nonempty_rightDerived_overMap_sheafPullback_iso
     (hR : ProperDirectImageComparison B)
-    {X Y : B.Scheme} (f : X ⟶ Y) (hf : IsProper (B.inclusion.map f))
+    {X Y : B.Scheme} (f : X ⟶ Y) (hf : AlgebraicGeometry.IsProper (B.inclusion.map f))
     {JX : GrothendieckTopology (BigEtaleOver B X.obj X.property)}
     {JY : GrothendieckTopology (BigEtaleOver B Y.obj Y.property)}
     (hX : BigEtaleOver.topology B X.obj X.property = JX)
@@ -411,8 +413,8 @@ public theorem nonempty_rightDerived_overMap_sheafPullback_iso
         (((B.smallPushforward f Ab.{u + 1}).rightDerived i).obj F)) := by
   subst hX hY
   obtain ⟨e'⟩ := hR f hf F hF i
-  exact ⟨(Functor.rightDerivedIsoOfNatIso
-    ((Over.mapPullbackAdj f).sheafPushforwardCocontinuousIso Ab.{u + 1}) i).app _ ≪≫ e'⟩
+  exact ⟨(CategoryTheory.Functor.rightDerivedIsoOfNatIso
+    ((CategoryTheory.Adjunction.sheafPushforwardCocontinuousIso (adj := (Over.mapPullbackAdj f)) Ab.{u + 1})) i).app _ ≪≫ e'⟩
 
 /-- **Stacks 0F0I, property (0EZ7)**, granted `ProperDirectImageComparison` (Stacks 0DDJ (2)).
 The higher direct images along a proper morphism of an abelian sheaf of the class `𝒜'_X` lie in
@@ -421,7 +423,7 @@ The higher direct images along a proper morphism of an abelian sheaf of the clas
 `R^i f_{small,*}F` (Stacks 0DDD (1),
 `AlgebraicGeometry.SmallEtale.torsionSheafProperty_rightDerived_smallPushforward`). -/
 public theorem smallEtaleTorsionPullbackClass_rightDerived (hR : ProperDirectImageComparison B)
-    {X Y : B.Scheme} (f : X ⟶ Y) (hf : IsProper (B.inclusion.map f))
+    {X Y : B.Scheme} (f : X ⟶ Y) (hf : AlgebraicGeometry.IsProper (B.inclusion.map f))
     {JX : GrothendieckTopology (BigEtaleOver B X.obj X.property)}
     {JY : GrothendieckTopology (BigEtaleOver B Y.obj Y.property)}
     (hX : BigEtaleOver.topology B X.obj X.property = JX)
@@ -440,7 +442,7 @@ public theorem smallEtaleTorsionPullbackClass_rightDerived (hR : ProperDirectIma
   obtain ⟨e'⟩ := nonempty_rightDerived_overMap_sheafPullback_iso hR f hf hX hY F hF i
   have htors : Stacks.Torsion.torsionSheafProperty.{u + 1} (SmallEtale.topology B Y.obj Y.property)
       (((B.smallPushforward f Ab.{u + 1}).rightDerived i).obj F) := by
-    have : IsProper (B.inclusion.map f) := hf
+    have : AlgebraicGeometry.IsProper (B.inclusion.map f) := hf
     exact SmallEtale.torsionSheafProperty_rightDerived_smallPushforward f i F hF
   exact ⟨_, htors, ⟨e'.symm ≪≫
     (((Over.map f).sheafPushforwardCocontinuous Ab.{u + 1} _ _).rightDerived i).mapIso e⟩⟩
@@ -530,7 +532,7 @@ public def properEtaleCohomologyComparison (E : BigEtaleSite.{u}) (K : Precovera
     (hrefine : ∀ (U : E.Scheme) (R : Presieve U), R ∈ K U →
       ∃ S : Presieve U, S ∈ E.precoverage U ∧
         ∀ ⦃V : E.Scheme⦄ (v : V ⟶ U), S v →
-          ∃ (W : E.Scheme) (f : W ⟶ V), IsProper (E.inclusion.map f) ∧
+          ∃ (W : E.Scheme) (f : W ⟶ V), AlgebraicGeometry.IsProper (E.inclusion.map f) ∧
             Presieve.singleton f ∈ K V ∧
             ∃ T : Presieve W, T ∈ E.precoverage W ∧ T.FactorsThruAlong R (f ≫ v)) :
     Stacks.ComparingTopologies.CohomologyComparison E.Scheme where
@@ -545,12 +547,12 @@ public def properEtaleCohomologyComparison (E : BigEtaleSite.{u}) (K : Precovera
   coarse_hasPullbacks := inferInstance
   coarse_stableUnderBaseChange := inferInstance
   coarse_le_fine := hle
-  morphismProperty := fun _ _ f => IsProper (E.inclusion.map f)
+  morphismProperty := fun _ _ f => AlgebraicGeometry.IsProper (E.inclusion.map f)
   weakSerre X := smallEtaleTorsionPullbackClass E X (E.topology.over X)
   weakSerreClass X :=
     smallEtaleTorsionPullbackClass_isWeakSerreClass (bigEtaleOver_topology_eq_of_obj E X)
   morphismProperty_baseChange := fun _ _ _ f hf g =>
-    ⟨pullback f g, pullback.fst f g, pullback.snd f g, IsPullback.of_hasPullback f g,
+    ⟨Limits.pullback f g, pullback.fst f g, pullback.snd f g, IsPullback.of_hasPullback f g,
       MorphismProperty.of_isPullback ((IsPullback.of_hasPullback f g).map E.inclusion) hf⟩
   weakSerre_relocalizationInverseImage := fun X Y _ G hG =>
     smallEtaleTorsionPullbackClass_restriction (bigEtaleOver_topology_eq_of_obj E X)
@@ -568,3 +570,4 @@ end Situation
 end AlgebraicGeometry
 
 end
+end Stacks

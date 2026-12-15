@@ -57,6 +57,7 @@ of the base-change, Leray and Čech results this file uses; the scope
 * [Stacks Project, Tag 08E9](https://stacks.math.columbia.edu/tag/08E9)
 -/
 
+namespace Stacks
 attribute [local instance high]
   CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
   CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
@@ -65,7 +66,7 @@ attribute [local instance high]
 
 open scoped Stacks.StandardDerivedModel
 
-open CategoryTheory CategoryTheory.Limits TopologicalSpace Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.TopologicalSpace Opposite
 open Stacks.Modules (toShHom_comm)
 open RingedSpaceModuleAdjunction
 open Stacks.Cohomology.DerivedAdjunctionOnRingedSpaces Stacks.Cohomology.DerivedBaseChange
@@ -74,6 +75,7 @@ open Stacks.AlgebraicGeometry.FlatSourceBaseChange StrictlyPerfect
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- A biproduct whose second summand is a zero object is its first summand, via the
 projection. -/
@@ -92,7 +94,7 @@ theorem DerivedCategory.nonempty_iso_singleFunctor_homologyFunctor_zero_biprod {
     [N.IsGE 0] [N.IsLE 0] (hP : P.IsGE 1) :
     Nonempty (E ≅ (DerivedCategory.singleFunctor C 0).obj
       ((DerivedCategory.homologyFunctor C 0).obj E) ⊞ P) := by
-  obtain ⟨eN⟩ := N.nonempty_iso_singleFunctor_homologyFunctor 0
+  obtain ⟨eN⟩ := (Stacks.DerivedCategory.nonempty_iso_singleFunctor_homologyFunctor N 0)
   have : PreservesBinaryBiproducts (DerivedCategory.homologyFunctor C 0) :=
     preservesBinaryBiproducts_of_preservesBiproducts _
   let eH : (DerivedCategory.homologyFunctor C 0).obj E ≅
@@ -105,7 +107,7 @@ theorem DerivedCategory.nonempty_iso_singleFunctor_homologyFunctor_zero_biprod {
 
 /-- **Derived pullback preserves binary biproducts.** An isomorphism `E ≅ A ⊕ B` in `D(𝒪_Y)`
 gives `Lh^*E ≅ Lh^*A ⊕ Lh^*B` in `D(𝒪_X)`. -/
-theorem nonempty_derivedPullback_iso_biprod {X Y : RingedSpace.{u, u}} (h : X ⟶ Y)
+theorem nonempty_derivedPullback_iso_biprod {X Y : AlgebraicGeometry.RingedSpace.{u, u}} (h : X ⟶ Y)
     {E A B : DerivedCategory (OXMod.{u, u} Y)} (e : E ≅ A ⊞ B) :
     Nonempty (((derivedPullback h).obj E : DerivedCategory (OXMod.{u, u} X)) ≅
       ((derivedPullback h).obj A : DerivedCategory (OXMod.{u, u} X)) ⊞
@@ -116,7 +118,7 @@ theorem nonempty_derivedPullback_iso_biprod {X Y : RingedSpace.{u, u}} (h : X �
   exact ⟨F.mapIso e ≪≫ F.mapBiprod A B⟩
 
 /-- The structure sheaf `𝒪_Y` placed in degree zero, as an object of `D(𝒪_Y)`. -/
-abbrev structureSheafDegreeZeroObj (Y : Scheme.{u}) :
+abbrev structureSheafDegreeZeroObj (Y : AlgebraicGeometry.Scheme.{u}) :
     DerivedCategory (SheafOfModules.{u} (structureSheafRing Y.toRingedSpace)) :=
   DerivedCategory.Qh.obj ((HomotopyCategory.quotient _ (ComplexShape.up ℤ)).obj
     ((HomologicalComplex.single (SheafOfModules.{u} (structureSheafRing Y.toRingedSpace))
@@ -125,9 +127,9 @@ abbrev structureSheafDegreeZeroObj (Y : Scheme.{u}) :
 /-- **Base change for `Rf_*𝒪_X`.** For a cartesian square with `f` flat, quasi-compact and
 separated, `Lg^* Rf_*𝒪_X ≅ Rf'_*𝒪_{X'}`: the derived base change map of Stacks 08HY at `𝒪_X`,
 followed by `Rf'_*` of the identification `L(g')^*𝒪_X ≅ 𝒪_{X'}`. -/
-theorem nonempty_derivedPullback_derivedPushforward_unit_iso {X S X' S' : Scheme.{u}}
+theorem nonempty_derivedPullback_derivedPushforward_unit_iso {X S X' S' : AlgebraicGeometry.Scheme.{u}}
     {g' : X' ⟶ X} {f' : X' ⟶ S'} {f : X ⟶ S} {g : S' ⟶ S} (hsq : IsPullback g' f' f g)
-    [QuasiCompact f] [IsSeparated f] [Flat f] :
+    [AlgebraicGeometry.QuasiCompact f] [AlgebraicGeometry.IsSeparated f] [AlgebraicGeometry.Flat f] :
     Nonempty ((derivedPullback g.toLRSHom.toShHom).obj
         ((derivedPushforward f.toLRSHom.toShHom).obj (structureSheafDegreeZeroObj X)) ≅
       (derivedPushforward f'.toLRSHom.toShHom).obj (structureSheafDegreeZeroObj X')) := by
@@ -150,9 +152,9 @@ theorem nonempty_derivedPullback_derivedPushforward_unit_iso {X S X' S' : Scheme
               (modulePullbackObjUnitIso g'.toLRSHom.toShHom))))⟩
 
 /-- **Base change for `Rf_*𝒪_X`, in the spelling of `Scheme.Modules`.** -/
-theorem nonempty_derivedPullback_derivedPushforwardModules_unit_iso {X S X' S' : Scheme.{u}}
+theorem nonempty_derivedPullback_derivedPushforwardModules_unit_iso {X S X' S' : AlgebraicGeometry.Scheme.{u}}
     {g' : X' ⟶ X} {f' : X' ⟶ S'} {f : X ⟶ S} {g : S' ⟶ S} (hsq : IsPullback g' f' f g)
-    [QuasiCompact f] [IsSeparated f] [Flat f] :
+    [AlgebraicGeometry.QuasiCompact f] [AlgebraicGeometry.IsSeparated f] [AlgebraicGeometry.Flat f] :
     Nonempty ((derivedPullback g.toLRSHom.toShHom).obj
         ((derivedPushforwardModules f).obj
           ((DerivedCategory.singleFunctor X.Modules 0).obj (Scheme.unitModule X))) ≅
@@ -173,33 +175,33 @@ quasi-coherent `𝒪_{X'}`-module, `Rf'_*𝒢 ≅ RΓ(X', 𝒢)^~` in `D(𝒪_{S
 quasi-coherent cohomology ([Stacks, Tag 01XJ]), hence is `M̃` for some `M` in `D(B)`
 ([Stacks, Tag 06Z0]), and `M ≅ RΓ(Spec B, M̃) ≅ RΓ(X', 𝒢)` by the unit of the derived Spec–Γ
 adjunction and Leray ([Stacks, Tag 0D5W]). -/
-theorem nonempty_derivedPushforward_iso_tilde {B : Type u} [CommRing B] {X' : Scheme.{u}}
-    (f' : X' ⟶ Spec (.of B)) [QuasiCompact f'] [QuasiSeparated f'] (G : X'.Modules)
+theorem nonempty_derivedPushforward_iso_tilde {B : Type u} [CommRing B] {X' : AlgebraicGeometry.Scheme.{u}}
+    (f' : X' ⟶ AlgebraicGeometry.Spec (.of B)) [AlgebraicGeometry.QuasiCompact f'] [AlgebraicGeometry.QuasiSeparated f'] (G : X'.Modules)
     [G.IsQuasicoherent] :
     Nonempty ((derivedPushforwardModules f').obj
         ((DerivedCategory.singleFunctor X'.Modules 0).obj G) ≅
-      (tilde.functor (.of B)).mapDerivedCategory.obj
+      (AlgebraicGeometry.tilde.functor (.of B)).mapDerivedCategory.obj
         ((derivedGlobalSectionsOver f').obj
           ((DerivedCategory.singleFunctor X'.Modules 0).obj G))) := by
   let E := (derivedPushforwardModules f').obj ((DerivedCategory.singleFunctor X'.Modules 0).obj G)
   obtain ⟨M, ⟨eM⟩⟩ := StandardModel.exists_iso_mapDerivedCategory (.of B) E
     (isQuasicoherent_homology_derivedPushforward_single_zero f' G ‹_›)
   have := StandardModel.isIso_derivedTildeGlobalSectionsAdjunction_unit (.of B)
-  let eu : M ≅ (derivedGlobalSectionsOver (𝟙 (Spec (.of B)))).obj
-      ((derivedTilde (.of B) ⋙ (DerivedCategoryB.derivedCategoryB (A := (Spec (.of B)).Modules)
-        (SheafOfModules.isQuasicoherent (Spec (.of B)).ringCatSheaf)).ι).obj M) :=
+  let eu : M ≅ (derivedGlobalSectionsOver (𝟙 (AlgebraicGeometry.Spec (.of B)))).obj
+      ((derivedTilde (.of B) ⋙ (DerivedCategoryB.derivedCategoryB (A := (AlgebraicGeometry.Spec (.of B)).Modules)
+        (SheafOfModules.isQuasicoherent (AlgebraicGeometry.Spec (.of B)).ringCatSheaf)).ι).obj M) :=
     asIso ((derivedTildeGlobalSectionsAdjunction (.of B)).val.unit.app M)
   let e' : M ≅ (derivedGlobalSectionsOver f').obj
       ((DerivedCategory.singleFunctor X'.Modules 0).obj G) :=
-    eu ≪≫ (derivedGlobalSectionsOver (𝟙 (Spec (.of B)))).mapIso
+    eu ≪≫ (derivedGlobalSectionsOver (𝟙 (AlgebraicGeometry.Spec (.of B)))).mapIso
       ((derivedTildeCompι (.of B)).app M ≪≫ eM) ≪≫
       ((derivedGlobalSectionsOverPushforwardIso f').app _).symm
-  exact ⟨eM.symm ≪≫ (tilde.functor (.of B)).mapDerivedCategory.mapIso e'⟩
+  exact ⟨eM.symm ≪≫ (AlgebraicGeometry.tilde.functor (.of B)).mapDerivedCategory.mapIso e'⟩
 
 /-- **A sum of a degree-zero piece and a perfect piece in degrees `≥ 1`.** If `F ≅ N ⊕ P` in
 `D(𝒪_Z)` with `N` of Tor amplitude in `[0, 0]` and `P` of Tor amplitude in `[1, b]`, and
 `H⁰(F) ≅ M₀`, then `F ≅ M₀[0] ⊕ P`. -/
-theorem nonempty_iso_singleFunctor_biprod_of_hasTorAmplitude {Z : RingedSpace.{u, u}}
+theorem nonempty_iso_singleFunctor_biprod_of_hasTorAmplitude {Z : AlgebraicGeometry.RingedSpace.{u, u}}
     {F' F N P : DerivedCategory (OXMod.{u, u} Z)} {M₀ : OXMod.{u, u} Z} {b : ℤ}
     (hN : Stacks.Cohomology.TorAmplitude.HasTorAmplitude Z N 0 0)
     (hP : Stacks.Cohomology.TorAmplitude.HasTorAmplitude Z P 1 b) (e₀ : F' ≅ F) (e : F ≅ N ⊞ P)
@@ -217,26 +219,26 @@ theorem nonempty_iso_singleFunctor_biprod_of_hasTorAmplitude {Z : RingedSpace.{u
   exact ⟨e₀ ≪≫ e' ≪≫ biprod.mapIso ((DerivedCategory.singleFunctor _ 0).mapIso eH) (Iso.refl P)⟩
 
 /-- **The pullback of a perfect `M̃` along an isomorphism onto `Spec R` is perfect.** -/
-theorem isPerfect_derivedPullback_tilde {Z : RingedSpace.{u, u}} {R : CommRingCat.{u}}
-    (φ : Z ≅ (Spec R).toRingedSpace) (M : DerivedCategory (ModuleCat.{u} R))
+theorem isPerfect_derivedPullback_tilde {Z : AlgebraicGeometry.RingedSpace.{u, u}} {R : CommRingCat.{u}}
+    (φ : Z ≅ (AlgebraicGeometry.Spec R).toRingedSpace) (M : DerivedCategory (ModuleCat.{u} R))
     (hM : StacksDraft.Perfect.IsPerfect M) :
     Stacks.Cohomology.PerfectComplexes.IsPerfect (X := Z)
-      ((derivedPullback φ.hom).obj ((tilde.functor R).mapDerivedCategory.obj M)) :=
+      ((derivedPullback φ.hom).obj ((AlgebraicGeometry.tilde.functor R).mapDerivedCategory.obj M)) :=
   (Stacks.Cohomology.TransportAlongIso.isPerfect_derivedPullback_iff φ _).2
     ((isPerfect_tilde_iff M).2 hM)
 
 /-- **The pullback of `M̃` along an isomorphism onto `Spec R` has the Tor amplitude of `M`.** -/
-theorem hasTorAmplitude_derivedPullback_tilde {Z : RingedSpace.{u, u}} {R : CommRingCat.{u}}
-    (φ : Z ≅ (Spec R).toRingedSpace) (M : DerivedCategory (ModuleCat.{u} R)) (a b : ℤ)
+theorem hasTorAmplitude_derivedPullback_tilde {Z : AlgebraicGeometry.RingedSpace.{u, u}} {R : CommRingCat.{u}}
+    (φ : Z ≅ (AlgebraicGeometry.Spec R).toRingedSpace) (M : DerivedCategory (ModuleCat.{u} R)) (a b : ℤ)
     (hM : StacksDraft.TorAmplitude.HasTorAmplitudeCanonical R M a b) :
     Stacks.Cohomology.TorAmplitude.HasTorAmplitude Z
-      ((derivedPullback φ.hom).obj ((tilde.functor R).mapDerivedCategory.obj M)) a b :=
+      ((derivedPullback φ.hom).obj ((AlgebraicGeometry.tilde.functor R).mapDerivedCategory.obj M)) a b :=
   (Stacks.Cohomology.TransportAlongIso.hasTorAmplitude_derivedPullback_iff φ _ a b).2
     ((hasTorAmplitude_tilde_iff M a b).2 hM)
 
 /-- The isomorphism `V ≅ Spec Γ(S, V)` of an affine open, read on the underlying ringed spaces. -/
-def isoSpecRingedSpaceIso {S : Scheme.{u}} {V : S.Opens} (hV : IsAffineOpen V) :
-    S.toRingedSpace.restrict V.isOpenEmbedding ≅ (Spec (CommRingCat.of Γ(S, V))).toRingedSpace where
+def isoSpecRingedSpaceIso {S : AlgebraicGeometry.Scheme.{u}} {V : S.Opens} (hV : AlgebraicGeometry.IsAffineOpen V) :
+    S.toRingedSpace.restrict V.isOpenEmbedding ≅ (AlgebraicGeometry.Spec (CommRingCat.of Γ(S, V))).toRingedSpace where
   hom := hV.isoSpec.hom.toLRSHom.toShHom
   inv := hV.isoSpec.inv.toLRSHom.toShHom
   hom_inv_id := by
@@ -270,9 +272,9 @@ theorem hasTorAmplitudeCanonical_singleFunctor_of_flat {R : Type u} [CommRing R]
 base change.** Let `V` be an affine open of `S` and let `X'` be the base change of `X` along
 `Spec Γ(S, V) ⟶ S`, with `RΓ(X', 𝒪_{X'}) ≅ A ⊕ B` in `D(Γ(S, V))`. Then
 `(Rf_*𝒪_X)|_V ≅ Lφ^*Ã ⊕ Lφ^*B̃`, where `φ : V ≅ Spec Γ(S, V)`. -/
-theorem nonempty_derivedRestrictModules_derivedPushforward_iso_biprod {X S X' : Scheme.{u}}
-    (f : X ⟶ S) [IsProper f] [Smooth f] {V : S.Opens} (hV : IsAffineOpen V)
-    {f' : X' ⟶ Spec (.of Γ(S, V))} {j : X' ⟶ X} (hsq : IsPullback j f' f hV.fromSpec)
+theorem nonempty_derivedRestrictModules_derivedPushforward_iso_biprod {X S X' : AlgebraicGeometry.Scheme.{u}}
+    (f : X ⟶ S) [AlgebraicGeometry.IsProper f] [AlgebraicGeometry.Smooth f] {V : S.Opens} (hV : AlgebraicGeometry.IsAffineOpen V)
+    {f' : X' ⟶ AlgebraicGeometry.Spec (.of Γ(S, V))} {j : X' ⟶ X} (hsq : IsPullback j f' f hV.fromSpec)
     {A B : DerivedCategory (ModuleCat.{u} Γ(S, V))}
     (eR : (derivedGlobalSectionsOver f').obj
         ((DerivedCategory.singleFunctor X'.Modules 0).obj (Scheme.unitModule X')) ≅ A ⊞ B) :
@@ -280,12 +282,12 @@ theorem nonempty_derivedRestrictModules_derivedPushforward_iso_biprod {X S X' : 
         ((derivedPushforwardModules f).obj
           ((DerivedCategory.singleFunctor X.Modules 0).obj (Scheme.unitModule X))) ≅
       (derivedPullback (isoSpecRingedSpaceIso hV).hom).obj
-        ((tilde.functor (CommRingCat.of Γ(S, V))).mapDerivedCategory.obj (A ⊞ B))) := by
-  have : IsProper f' := MorphismProperty.IsStableUnderBaseChange.of_isPullback hsq inferInstance
+        ((AlgebraicGeometry.tilde.functor (CommRingCat.of Γ(S, V))).mapDerivedCategory.obj (A ⊞ B))) := by
+  have : AlgebraicGeometry.IsProper f' := MorphismProperty.IsStableUnderBaseChange.of_isPullback hsq inferInstance
   let eV := isoSpecRingedSpaceIso hV
   -- on `Spec Γ(S, V)`: `Rf'_*𝒪_{X'} ≅ (A ⊕ B)~`
   let e₁ := (nonempty_derivedPushforward_iso_tilde f' (Scheme.unitModule X')).some ≪≫
-    (tilde.functor (CommRingCat.of Γ(S, V))).mapDerivedCategory.mapIso eR
+    (AlgebraicGeometry.tilde.functor (CommRingCat.of Γ(S, V))).mapDerivedCategory.mapIso eR
   -- base change along `Spec Γ(S, V) ⟶ S`
   let e₂ := (nonempty_derivedPullback_derivedPushforwardModules_unit_iso
     (hsq : IsPullback j f' f (hV.isoSpec.inv ≫ V.ι))).some ≪≫ e₁
@@ -300,28 +302,28 @@ theorem nonempty_derivedRestrictModules_derivedPushforward_iso_biprod {X S X' : 
         V.ι.toLRSHom.toShHom).app E ≪≫ e₂)⟩
 
 /-- **The degree-zero cohomology of `(Rf_*𝒪_X)|_V` is `(f_*𝒪_X)|_V`.** -/
-def derivedRestrictModulesHomologyZeroIso {X S : Scheme.{u}} (f : X ⟶ S) [QuasiCompact f]
-    [QuasiSeparated f] (V : S.Opens) :
+def derivedRestrictModulesHomologyZeroIso {X S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S) [AlgebraicGeometry.QuasiCompact f]
+    [AlgebraicGeometry.QuasiSeparated f] (V : S.Opens) :
     (DerivedCategory.homologyFunctor
         (OXMod.{u, u} (S.toRingedSpace.restrict V.isOpenEmbedding)) 0).obj
         ((RingedSpace.derivedRestrictModules S.toRingedSpace V).obj
           ((derivedPushforwardModules f).obj
             ((DerivedCategory.singleFunctor X.Modules 0).obj (Scheme.unitModule X)))) ≅
       (RingedSpace.restrictModules S.toRingedSpace V).obj
-        ((Scheme.Modules.pushforward f).obj (Scheme.unitModule X)) :=
+        ((AlgebraicGeometry.Scheme.Modules.pushforward f).obj (Scheme.unitModule X)) :=
   RingedSpace.derivedRestrictModulesHomologyIso V 0 _ ≪≫
     (RingedSpace.restrictModules S.toRingedSpace V).mapIso
       ((ProperFlatFibreEulerCharacteristic.hdiIsoHomologyDerivedPushforwardModule
         f (Scheme.unitModule X) 0).symm ≪≫
-        (Scheme.Modules.pushforward f).rightDerivedZeroIsoSelf.app _)
+        (AlgebraicGeometry.Scheme.Modules.pushforward f).rightDerivedZeroIsoSelf.app _)
 
 /-- **The decomposition over one affine open.** Let `V` be an affine open of `S` over which the
 base change `X'` of `X` to `Spec Γ(S, V)` has `RΓ(X', 𝒪_{X'}) ≅ Γ(S, V)^r[0] ⊕ K` with `K` a
 complex of finite free modules in degrees `[1, b]`. Then `(Rf_*𝒪_X)|_V ≅ (f_*𝒪_X)|_V ⊕ P` with `P`
 perfect of Tor amplitude in `[1, ∞)`. -/
 theorem exists_derivedRestrictModules_derivedPushforward_unit_iso_biprod_of_isAffineOpen
-    {X S X' : Scheme.{u}} (f : X ⟶ S) [IsProper f] [Smooth f] {V : S.Opens} (hV : IsAffineOpen V)
-    {f' : X' ⟶ Spec (.of Γ(S, V))} {j : X' ⟶ X} (hsq : IsPullback j f' f hV.fromSpec) (r : ℕ)
+    {X S X' : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S) [AlgebraicGeometry.IsProper f] [AlgebraicGeometry.Smooth f] {V : S.Opens} (hV : AlgebraicGeometry.IsAffineOpen V)
+    {f' : X' ⟶ AlgebraicGeometry.Spec (.of Γ(S, V))} {j : X' ⟶ X} (hsq : IsPullback j f' f hV.fromSpec) (r : ℕ)
     {b : ℤ} (K : CochainComplex (ModuleCat.{u} Γ(S, V)) ℤ) [K.IsStrictlyGE 1] [K.IsStrictlyLE b]
     (hKfree : ∀ i, Module.Free Γ(S, V) (K.X i) ∧ Module.Finite Γ(S, V) (K.X i))
     (eR : (derivedGlobalSectionsOver f').obj
@@ -336,7 +338,7 @@ theorem exists_derivedRestrictModules_derivedPushforward_unit_iso_biprod_of_isAf
           ((derivedPushforward f.toLRSHom.toShHom).obj (structureSheafDegreeZeroObj X)) ≅
         (DerivedCategory.singleFunctor _ 0).obj
           ((RingedSpace.restrictModules S.toRingedSpace V).obj
-            ((Scheme.Modules.pushforward f).obj (Scheme.unitModule X))) ⊞ P) := by
+            ((AlgebraicGeometry.Scheme.Modules.pushforward f).obj (Scheme.unitModule X))) ⊞ P) := by
   obtain ⟨hfree, hfin⟩ := forall_and.1 hKfree
   have hKperf : StacksDraft.Perfect.IsPerfect (DerivedCategory.Q.obj K) :=
     ⟨K, 1, b, inferInstance, inferInstance, hfin, fun i => inferInstance, ⟨Iso.refl _⟩⟩
@@ -345,7 +347,7 @@ theorem exists_derivedRestrictModules_derivedPushforward_unit_iso_biprod_of_isAf
     (StacksDraft.TorAmplitude.hasTorAmplitudeCanonical_iff_hasFlatRepresentative _ _ 1 b).2
       ⟨K, fun i => inferInstance, inferInstance, inferInstance, ⟨Iso.refl _⟩⟩
   obtain ⟨e₃⟩ := nonempty_derivedRestrictModules_derivedPushforward_iso_biprod f hV hsq eR
-  let T := (tilde.functor (CommRingCat.of Γ(S, V))).mapDerivedCategory
+  let T := (AlgebraicGeometry.tilde.functor (CommRingCat.of Γ(S, V))).mapDerivedCategory
   have : PreservesBinaryBiproducts T := preservesBinaryBiproducts_of_preservesBiproducts _
   let eV := isoSpecRingedSpaceIso hV
   let e₄ := e₃ ≪≫ (nonempty_derivedPullback_iso_biprod eV.hom
@@ -371,8 +373,8 @@ object `P` of `D(𝒪_U)` of Tor amplitude in `[1, ∞)` with
 `(Rf_*𝒪_X)|_U ≅ (f_*𝒪_X)|_U ⊕ P`
 
 in `D(𝒪_U)`. -/
-theorem exists_nhds_derivedPushforward_unit_iso_biprod {X S : Scheme.{u}} (f : X ⟶ S)
-    [IsProper f] [Smooth f] (s : S) :
+theorem exists_nhds_derivedPushforward_unit_iso_biprod {X S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S)
+    [AlgebraicGeometry.IsProper f] [AlgebraicGeometry.Smooth f] (s : S) :
     ∃ (U : S.Opens) (_ : s ∈ U)
       (P : DerivedCategory (OXMod.{u, u} (S.toRingedSpace.restrict U.isOpenEmbedding))),
       Stacks.Cohomology.PerfectComplexes.IsPerfect P ∧
@@ -382,10 +384,10 @@ theorem exists_nhds_derivedPushforward_unit_iso_biprod {X S : Scheme.{u}} (f : X
           ((derivedPushforward f.toLRSHom.toShHom).obj (structureSheafDegreeZeroObj X)) ≅
         (DerivedCategory.singleFunctor _ 0).obj
           ((RingedSpace.restrictModules S.toRingedSpace U).obj
-            ((Scheme.Modules.pushforward f).obj (Scheme.unitModule X))) ⊞ P) := by
+            ((AlgebraicGeometry.Scheme.Modules.pushforward f).obj (Scheme.unitModule X))) ⊞ P) := by
   obtain ⟨G, hsG, r, b, H⟩ := open Stacks.AlgebraicGeometry.ProperFlatGlobalSections in
     exists_nhds_globalFunctions_finiteEtale_and_split f s
-  obtain ⟨V, hV, hsV, hVG⟩ := exists_isAffineOpen_mem_and_subset (x := s) (U := G) hsG
+  obtain ⟨V, hV, hsV, hVG⟩ := AlgebraicGeometry.exists_isAffineOpen_mem_and_subset (x := s) (U := G) hsG
   obtain ⟨X', f', j, hsq, -, K, hK1, hKb, hKfree, ⟨eR⟩⟩ := H V hV hVG
   exact ⟨V, hsV,
     exists_derivedRestrictModules_derivedPushforward_unit_iso_biprod_of_isAffineOpen f hV hsq r
@@ -394,3 +396,4 @@ theorem exists_nhds_derivedPushforward_unit_iso_biprod {X S : Scheme.{u}} (f : X
 end AlgebraicGeometry
 
 end
+end Stacks

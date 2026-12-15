@@ -59,12 +59,13 @@ pullbacks for the target fibred category.
 
 @[expose] public section
 
+namespace Stacks
 namespace Deformation.Artin
 
 /-! ### Functoriality of categories of lifts along an arrow out of the base -/
 
 section
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe v₁ v₂ v₃ u₁ u₂ u₃
 
@@ -256,10 +257,10 @@ attribute [local implicit_reducible] imageFiber liftImageFunctor liftImageFiber
 /-- The structure arrow of the lift of `y` along `d` induced by a lift `t` of `x` along `a`:
 the factorization of `y ⟶ F x ⟶ F x'` through the chosen cartesian arrow over `c`. -/
 public noncomputable def bridgeOutComparison (p : X ⥤ C) (q : Y ⥤ C)
-    (hq : q.IsFiberedInGroupoids) (F : X ⥤ Y) (hF : F ⋙ q = p)
+    (hq : (CategoryTheory.Functor.IsFiberedInGroupoids q)) (F : X ⥤ Y) (hF : F ⋙ q = p)
     {U U' V V' : C} (a : U ⟶ U') (b : V ⟶ U) (c : V' ⟶ U') (d : V ⟶ V')
     (hsq : b ≫ a = d ≫ c) (x : X) (hx : p.obj x = U)
-    (y : Y) (hy : q.obj y = V) (e : q.ChoiceOfPullbacks)
+    (y : Y) (hy : q.obj y = V) (e : (CategoryTheory.Functor.ChoiceOfPullbacks q))
     (φ : (e.pullbackFunctor b).obj (imageFiber p q F hF x hx) ⟶ ⟨y, hy⟩)
     (t : LiftOut p a x hx) :
     y ⟶ (e.obj c (liftImageFiber p q F hF a x hx t)).val := by
@@ -277,10 +278,10 @@ public noncomputable def bridgeOutComparison (p : X ⥤ C) (q : Y ⥤ C)
 /-- The defining factorization of `Deformation.Artin.bridgeOutComparison`, and the fact that it
 lies over `d`. -/
 private lemma bridgeOutComparison_fac_and_isHomLift (p : X ⥤ C) (q : Y ⥤ C)
-    (hq : q.IsFiberedInGroupoids) (F : X ⥤ Y) (hF : F ⋙ q = p)
+    (hq : (CategoryTheory.Functor.IsFiberedInGroupoids q)) (F : X ⥤ Y) (hF : F ⋙ q = p)
     {U U' V V' : C} (a : U ⟶ U') (b : V ⟶ U) (c : V' ⟶ U') (d : V ⟶ V')
     (hsq : b ≫ a = d ≫ c) (x : X) (hx : p.obj x = U)
-    (y : Y) (hy : q.obj y = V) (e : q.ChoiceOfPullbacks)
+    (y : Y) (hy : q.obj y = V) (e : (CategoryTheory.Functor.ChoiceOfPullbacks q))
     (φ : (e.pullbackFunctor b).obj (imageFiber p q F hF x hx) ⟶ ⟨y, hy⟩)
     (t : LiftOut p a x hx) :
     bridgeOutComparison p q hq F hF a b c d hsq x hx y hy e φ t ≫
@@ -303,10 +304,10 @@ private lemma bridgeOutComparison_fac_and_isHomLift (p : X ⥤ C) (q : Y ⥤ C)
 
 /-- The defining factorization of `Deformation.Artin.bridgeOutComparison`. -/
 public lemma bridgeOutComparison_fac (p : X ⥤ C) (q : Y ⥤ C)
-    (hq : q.IsFiberedInGroupoids) (F : X ⥤ Y) (hF : F ⋙ q = p)
+    (hq : (CategoryTheory.Functor.IsFiberedInGroupoids q)) (F : X ⥤ Y) (hF : F ⋙ q = p)
     {U U' V V' : C} (a : U ⟶ U') (b : V ⟶ U) (c : V' ⟶ U') (d : V ⟶ V')
     (hsq : b ≫ a = d ≫ c) (x : X) (hx : p.obj x = U)
-    (y : Y) (hy : q.obj y = V) (e : q.ChoiceOfPullbacks)
+    (y : Y) (hy : q.obj y = V) (e : (CategoryTheory.Functor.ChoiceOfPullbacks q))
     (φ : (e.pullbackFunctor b).obj (imageFiber p q F hF x hx) ⟶ ⟨y, hy⟩)
     (t : LiftOut p a x hx) :
     bridgeOutComparison p q hq F hF a b c d hsq x hx y hy e φ t ≫
@@ -316,10 +317,10 @@ public lemma bridgeOutComparison_fac (p : X ⥤ C) (q : Y ⥤ C)
 
 /-- `Deformation.Artin.bridgeOutComparison` lies over the arrow `d` of the commutative square. -/
 public lemma bridgeOutComparison_isHomLift (p : X ⥤ C) (q : Y ⥤ C)
-    (hq : q.IsFiberedInGroupoids) (F : X ⥤ Y) (hF : F ⋙ q = p)
+    (hq : (CategoryTheory.Functor.IsFiberedInGroupoids q)) (F : X ⥤ Y) (hF : F ⋙ q = p)
     {U U' V V' : C} (a : U ⟶ U') (b : V ⟶ U) (c : V' ⟶ U') (d : V ⟶ V')
     (hsq : b ≫ a = d ≫ c) (x : X) (hx : p.obj x = U)
-    (y : Y) (hy : q.obj y = V) (e : q.ChoiceOfPullbacks)
+    (y : Y) (hy : q.obj y = V) (e : (CategoryTheory.Functor.ChoiceOfPullbacks q))
     (φ : (e.pullbackFunctor b).obj (imageFiber p q F hF x hx) ⟶ ⟨y, hy⟩)
     (t : LiftOut p a x hx) :
     q.IsHomLift d (bridgeOutComparison p q hq F hF a b c d hsq x hx y hy e φ t) :=
@@ -328,10 +329,10 @@ public lemma bridgeOutComparison_isHomLift (p : X ⥤ C) (q : Y ⥤ C)
 /-- The triangle making the chosen pullback of the image of a morphism of lifts a morphism of
 the induced lifts of `y`. -/
 public lemma bridgeOutComparison_naturality (p : X ⥤ C) (q : Y ⥤ C)
-    (hq : q.IsFiberedInGroupoids) (F : X ⥤ Y) (hF : F ⋙ q = p)
+    (hq : (CategoryTheory.Functor.IsFiberedInGroupoids q)) (F : X ⥤ Y) (hF : F ⋙ q = p)
     {U U' V V' : C} (a : U ⟶ U') (b : V ⟶ U) (c : V' ⟶ U') (d : V ⟶ V')
     (hsq : b ≫ a = d ≫ c) (x : X) (hx : p.obj x = U)
-    (y : Y) (hy : q.obj y = V) (e : q.ChoiceOfPullbacks)
+    (y : Y) (hy : q.obj y = V) (e : (CategoryTheory.Functor.ChoiceOfPullbacks q))
     (φ : (e.pullbackFunctor b).obj (imageFiber p q F hF x hx) ⟶ ⟨y, hy⟩)
     {s t : LiftOut p a x hx} (m : s ⟶ t) :
     bridgeOutComparison p q hq F hF a b c d hsq x hx y hy e φ s ≫
@@ -368,20 +369,20 @@ public lemma bridgeOutComparison_naturality (p : X ⥤ C) (q : Y ⥤ C)
 
 /-- The induced lift of `y`, as an object of `Under y`. -/
 public noncomputable def bridgeUnder (p : X ⥤ C) (q : Y ⥤ C)
-    (hq : q.IsFiberedInGroupoids) (F : X ⥤ Y) (hF : F ⋙ q = p)
+    (hq : (CategoryTheory.Functor.IsFiberedInGroupoids q)) (F : X ⥤ Y) (hF : F ⋙ q = p)
     {U U' V V' : C} (a : U ⟶ U') (b : V ⟶ U) (c : V' ⟶ U') (d : V ⟶ V')
     (hsq : b ≫ a = d ≫ c) (x : X) (hx : p.obj x = U)
-    (y : Y) (hy : q.obj y = V) (e : q.ChoiceOfPullbacks)
+    (y : Y) (hy : q.obj y = V) (e : (CategoryTheory.Functor.ChoiceOfPullbacks q))
     (φ : (e.pullbackFunctor b).obj (imageFiber p q F hF x hx) ⟶ ⟨y, hy⟩)
     (t : LiftOut p a x hx) : Under y :=
   Under.mk (bridgeOutComparison p q hq F hF a b c d hsq x hx y hy e φ t)
 
 /-- The induced arrow of induced lifts, as a morphism of `Under y`. -/
 public noncomputable def bridgeUnderMap (p : X ⥤ C) (q : Y ⥤ C)
-    (hq : q.IsFiberedInGroupoids) (F : X ⥤ Y) (hF : F ⋙ q = p)
+    (hq : (CategoryTheory.Functor.IsFiberedInGroupoids q)) (F : X ⥤ Y) (hF : F ⋙ q = p)
     {U U' V V' : C} (a : U ⟶ U') (b : V ⟶ U) (c : V' ⟶ U') (d : V ⟶ V')
     (hsq : b ≫ a = d ≫ c) (x : X) (hx : p.obj x = U)
-    (y : Y) (hy : q.obj y = V) (e : q.ChoiceOfPullbacks)
+    (y : Y) (hy : q.obj y = V) (e : (CategoryTheory.Functor.ChoiceOfPullbacks q))
     (φ : (e.pullbackFunctor b).obj (imageFiber p q F hF x hx) ⟶ ⟨y, hy⟩)
     {s t : LiftOut p a x hx} (m : s ⟶ t) :
     bridgeUnder p q hq F hF a b c d hsq x hx y hy e φ s ⟶
@@ -392,10 +393,10 @@ public noncomputable def bridgeUnderMap (p : X ⥤ C) (q : Y ⥤ C)
 
 /-- The induced functor on lifts, read in `Under y`. -/
 public noncomputable def bridgeUnderFunctor (p : X ⥤ C) (q : Y ⥤ C)
-    (hq : q.IsFiberedInGroupoids) (F : X ⥤ Y) (hF : F ⋙ q = p)
+    (hq : (CategoryTheory.Functor.IsFiberedInGroupoids q)) (F : X ⥤ Y) (hF : F ⋙ q = p)
     {U U' V V' : C} (a : U ⟶ U') (b : V ⟶ U) (c : V' ⟶ U') (d : V ⟶ V')
     (hsq : b ≫ a = d ≫ c) (x : X) (hx : p.obj x = U)
-    (y : Y) (hy : q.obj y = V) (e : q.ChoiceOfPullbacks)
+    (y : Y) (hy : q.obj y = V) (e : (CategoryTheory.Functor.ChoiceOfPullbacks q))
     (φ : (e.pullbackFunctor b).obj (imageFiber p q F hF x hx) ⟶ ⟨y, hy⟩) :
     LiftOut p a x hx ⥤ Under y where
   obj t := bridgeUnder p q hq F hF a b c d hsq x hx y hy e φ t
@@ -424,10 +425,10 @@ Over the big fppf site this is the source's `Lift(x, A') ⟶ Lift(y, B')` for th
 diagram of `S`-algebras with rows `A' ⟶ A`, `B' ⟶ B` and columns `A' ⟶ B'`, `A ⟶ B`. -/
 @[stacks 07Y7 "the functor, on the source's Lift(x, A'), lifts out of the base"]
 public noncomputable def liftOutFunctorOfPullback (p : X ⥤ C) (q : Y ⥤ C)
-    (hq : q.IsFiberedInGroupoids) (F : X ⥤ Y) (hF : F ⋙ q = p)
+    (hq : (CategoryTheory.Functor.IsFiberedInGroupoids q)) (F : X ⥤ Y) (hF : F ⋙ q = p)
     {U U' V V' : C} (a : U ⟶ U') (b : V ⟶ U) (c : V' ⟶ U') (d : V ⟶ V')
     (hsq : b ≫ a = d ≫ c) (x : X) (hx : p.obj x = U)
-    (y : Y) (hy : q.obj y = V) (e : q.ChoiceOfPullbacks)
+    (y : Y) (hy : q.obj y = V) (e : (CategoryTheory.Functor.ChoiceOfPullbacks q))
     (φ : (e.pullbackFunctor b).obj (imageFiber p q F hF x hx) ⟶ ⟨y, hy⟩) :
     LiftOutFunctor p q F a b c d x hx y hy
       (pullbackComparison p q hq F hF b x hx y hy e φ) where
@@ -464,7 +465,7 @@ public def LiftOutFunctor.ofEq {p : X ⥤ C} {q : Y ⥤ C} {F : X ⥤ Y}
 
 /-- In a category fibred in groupoids every arrow lying over an arrow of the base is cartesian
 over it. -/
-public lemma isCartesian_of_isHomLift (q : Y ⥤ C) (hq : q.IsFiberedInGroupoids)
+public lemma isCartesian_of_isHomLift (q : Y ⥤ C) (hq : (CategoryTheory.Functor.IsFiberedInGroupoids q))
     {V U : C} (b : V ⟶ U) {u v : Y} (χ : u ⟶ v) (hχ : q.IsHomLift b χ) :
     q.IsCartesian b χ := by
   have : q.IsHomLift b χ := hχ
@@ -473,7 +474,7 @@ public lemma isCartesian_of_isHomLift (q : Y ⥤ C) (hq : q.IsFiberedInGroupoids
 
 /-- A chosen pullback arrow is cartesian over the arrow it lies above. -/
 public lemma isCartesian_of_chosenPullback (q : Y ⥤ C) {V U : C} (b : V ⟶ U)
-    (e : q.ChoiceOfPullbacks) (w : q.Fiber U) : q.IsCartesian b (e.map b w) := by
+    (e : (CategoryTheory.Functor.ChoiceOfPullbacks q)) (w : q.Fiber U) : q.IsCartesian b (e.map b w) := by
   have : q.IsStronglyCartesian b (e.map b w) := e.isStronglyCartesian b w
   infer_instance
 
@@ -481,12 +482,12 @@ public lemma isCartesian_of_chosenPullback (q : Y ⥤ C) {V U : C} (b : V ⟶ U)
 chosen cartesian arrow over `b` identify `y` with the chosen pullback of `F x`, in the fibre
 over `V`. -/
 public noncomputable def pullbackDatumIso (p : X ⥤ C) (q : Y ⥤ C)
-    (hq : q.IsFiberedInGroupoids) (F : X ⥤ Y) (hF : F ⋙ q = p)
+    (hq : (CategoryTheory.Functor.IsFiberedInGroupoids q)) (F : X ⥤ Y) (hF : F ⋙ q = p)
     {V U : C} (b : V ⟶ U) (x : X) (hx : p.obj x = U)
-    (y : Y) (hy : q.obj y = V) (e : q.ChoiceOfPullbacks)
+    (y : Y) (hy : q.obj y = V) (e : (CategoryTheory.Functor.ChoiceOfPullbacks q))
     (χ : y ⟶ F.obj x) (hχ : q.IsHomLift b χ) :
     (e.pullbackFunctor b).obj (imageFiber p q F hF x hx) ≅ ⟨y, hy⟩ :=
-  Functor.fiberIsoOfCartesian
+  CategoryTheory.Functor.fiberIsoOfCartesian
     (z := (e.pullbackFunctor b).obj (imageFiber p q F hF x hx))
     (z' := ⟨y, hy⟩)
     b (e.map b (imageFiber p q F hF x hx)) χ
@@ -495,13 +496,13 @@ public noncomputable def pullbackDatumIso (p : X ⥤ C) (q : Y ⥤ C)
 
 /-- The defining factorization of `Deformation.Artin.pullbackDatumIso`. -/
 public lemma pullbackDatumIso_inv_fac (p : X ⥤ C) (q : Y ⥤ C)
-    (hq : q.IsFiberedInGroupoids) (F : X ⥤ Y) (hF : F ⋙ q = p)
+    (hq : (CategoryTheory.Functor.IsFiberedInGroupoids q)) (F : X ⥤ Y) (hF : F ⋙ q = p)
     {V U : C} (b : V ⟶ U) (x : X) (hx : p.obj x = U)
-    (y : Y) (hy : q.obj y = V) (e : q.ChoiceOfPullbacks)
+    (y : Y) (hy : q.obj y = V) (e : (CategoryTheory.Functor.ChoiceOfPullbacks q))
     (χ : y ⟶ F.obj x) (hχ : q.IsHomLift b χ) :
     Functor.Fiber.fiberInclusion.map (pullbackDatumIso p q hq F hF b x hx y hy e χ hχ).inv ≫
       e.map b (imageFiber p q F hF x hx) = χ :=
-  Functor.fiberIsoOfCartesian_inv_fac
+  CategoryTheory.Functor.fiberIsoOfCartesian_inv_fac
     (z := (e.pullbackFunctor b).obj (imageFiber p q F hF x hx))
     (z' := ⟨y, hy⟩)
     b (e.map b (imageFiber p q F hF x hx)) χ
@@ -511,9 +512,9 @@ public lemma pullbackDatumIso_inv_fac (p : X ⥤ C) (q : Y ⥤ C)
 /-- The morphism out of the chosen pullback attached to an arrow `y ⟶ F x` lying over `b`: the
 identification, in the groupoid fibre over `V`, of the chosen pullback of `F x` with `y`. -/
 public noncomputable def pullbackDatum (p : X ⥤ C) (q : Y ⥤ C)
-    (hq : q.IsFiberedInGroupoids) (F : X ⥤ Y) (hF : F ⋙ q = p)
+    (hq : (CategoryTheory.Functor.IsFiberedInGroupoids q)) (F : X ⥤ Y) (hF : F ⋙ q = p)
     {V U : C} (b : V ⟶ U) (x : X) (hx : p.obj x = U)
-    (y : Y) (hy : q.obj y = V) (e : q.ChoiceOfPullbacks)
+    (y : Y) (hy : q.obj y = V) (e : (CategoryTheory.Functor.ChoiceOfPullbacks q))
     (χ : y ⟶ F.obj x) (hχ : q.IsHomLift b χ) :
     (e.pullbackFunctor b).obj (imageFiber p q F hF x hx) ⟶ ⟨y, hy⟩ :=
   (pullbackDatumIso p q hq F hF b x hx y hy e χ hχ).hom
@@ -521,9 +522,9 @@ public noncomputable def pullbackDatum (p : X ⥤ C) (q : Y ⥤ C)
 /-- `Deformation.Artin.pullbackDatum` is a section of `Deformation.Artin.pullbackComparison`:
 the source's datum `φ` and an arrow `y ⟶ F x` over `b` carry the same information. -/
 public lemma pullbackComparison_pullbackDatum (p : X ⥤ C) (q : Y ⥤ C)
-    (hq : q.IsFiberedInGroupoids) (F : X ⥤ Y) (hF : F ⋙ q = p)
+    (hq : (CategoryTheory.Functor.IsFiberedInGroupoids q)) (F : X ⥤ Y) (hF : F ⋙ q = p)
     {V U : C} (b : V ⟶ U) (x : X) (hx : p.obj x = U)
-    (y : Y) (hy : q.obj y = V) (e : q.ChoiceOfPullbacks)
+    (y : Y) (hy : q.obj y = V) (e : (CategoryTheory.Functor.ChoiceOfPullbacks q))
     (χ : y ⟶ F.obj x) (hχ : q.IsHomLift b χ) :
     pullbackComparison p q hq F hF b x hx y hy e
         (pullbackDatum p q hq F hF b x hx y hy e χ hχ) = χ := by
@@ -538,10 +539,10 @@ pullback.  The two data correspond by `Deformation.Artin.pullbackComparison` and
 `Deformation.Artin.liftOutFunctorOfPullback` builds; stating the construction this way fixes its
 comparison arrow to be the given arrow, which is what the composition clause below needs. -/
 public noncomputable def liftFunctorOfHom (p : X ⥤ C) (q : Y ⥤ C)
-    (hq : q.IsFiberedInGroupoids) (F : X ⥤ Y) (hF : F ⋙ q = p)
+    (hq : (CategoryTheory.Functor.IsFiberedInGroupoids q)) (F : X ⥤ Y) (hF : F ⋙ q = p)
     {U U' V V' : C} (a : U ⟶ U') (b : V ⟶ U) (c : V' ⟶ U') (d : V ⟶ V')
     (hsq : b ≫ a = d ≫ c) (x : X) (hx : p.obj x = U)
-    (y : Y) (hy : q.obj y = V) (e : q.ChoiceOfPullbacks)
+    (y : Y) (hy : q.obj y = V) (e : (CategoryTheory.Functor.ChoiceOfPullbacks q))
     (χ : y ⟶ F.obj x) (hχ : q.IsHomLift b χ) :
     LiftOutFunctor p q F a b c d x hx y hy χ :=
   (liftOutFunctorOfPullback p q hq F hF a b c d hsq x hx y hy e
@@ -570,13 +571,13 @@ public theorem liftOutFunctor_unique (p : X ⥤ C) (q : Y ⥤ C) (F : X ⥤ Y)
   let MF : LiftOut p a x hx → q.Fiber V' := fun t =>
     ⟨(M.toFunctor.obj t).val.right, liftOut_base_obj q d y hy (M.toFunctor.obj t)⟩
   let fiso : ∀ t : LiftOut p a x hx, LF t ≅ MF t := fun t =>
-    Functor.fiberIsoOfCartesian (z := LF t) (z' := MF t) c
+    CategoryTheory.Functor.fiberIsoOfCartesian (z := LF t) (z' := MF t) c
       (L.comparison t) (M.comparison t) (hcart L t) (hcart M t)
   let E : ∀ t : LiftOut p a x hx,
       (L.toFunctor.obj t).val.right ≅ (M.toFunctor.obj t).val.right := fun t =>
     Functor.Fiber.fiberInclusion.mapIso (fiso t)
   have hEfac (t : LiftOut p a x hx) : (E t).hom ≫ M.comparison t = L.comparison t :=
-    Functor.fiberIsoOfCartesian_hom_fac (z := LF t) (z' := MF t) c
+    CategoryTheory.Functor.fiberIsoOfCartesian_hom_fac (z := LF t) (z' := MF t) c
       (L.comparison t) (M.comparison t) (hcart L t) (hcart M t)
   have hEhom (t : LiftOut p a x hx) : q.IsHomLift (𝟙 V') (E t).hom := (fiso t).hom.property
   have hEtri (t : LiftOut p a x hx) :
@@ -639,7 +640,7 @@ general comparison; the source's clause for the construction itself is
 public noncomputable def liftOutFunctor_comp
     {Z : Type*} [Category Z]
     (p : X ⥤ C) (q : Y ⥤ C) (r : Z ⥤ C)
-    (_hq : q.IsFiberedInGroupoids) (hr : r.IsFiberedInGroupoids)
+    (_hq : (CategoryTheory.Functor.IsFiberedInGroupoids q)) (hr : (CategoryTheory.Functor.IsFiberedInGroupoids r))
     (F : X ⥤ Y) (G : Y ⥤ Z)
     (_hF : F ⋙ q = p) (hG : G ⋙ r = q)
     {U U' V V' : C} (a : U ⟶ U') (b : V ⟶ U)
@@ -768,12 +769,12 @@ because a morphism out of the chosen pullback gives such an arrow, by
 @[stacks 07Y7 "compatibility with composition, on the source's Lift(x, A'), lifts out of the base"]
 public noncomputable def liftFunctorOfHom_comp {Z : Type*} [Category Z]
     (p : X ⥤ C) (q : Y ⥤ C) (r : Z ⥤ C)
-    (hq : q.IsFiberedInGroupoids) (hr : r.IsFiberedInGroupoids)
+    (hq : (CategoryTheory.Functor.IsFiberedInGroupoids q)) (hr : (CategoryTheory.Functor.IsFiberedInGroupoids r))
     (F : X ⥤ Y) (G : Y ⥤ Z) (hF : F ⋙ q = p) (hG : G ⋙ r = q)
     {U U' V V' : C} (a : U ⟶ U') (b : V ⟶ U) (c : V' ⟶ U') (d : V ⟶ V')
     (hsq : b ≫ a = d ≫ c) (x : X) (hx : p.obj x = U)
     (y : Y) (hy : q.obj y = V) (z : Z) (hz : r.obj z = V)
-    (eY : q.ChoiceOfPullbacks) (eZ : r.ChoiceOfPullbacks)
+    (eY : (CategoryTheory.Functor.ChoiceOfPullbacks q)) (eZ : (CategoryTheory.Functor.ChoiceOfPullbacks r))
     (φ : y ⟶ F.obj x) (hφ : q.IsHomLift b φ)
     (ψ : z ⟶ G.obj y) (hψ : r.IsHomLift (𝟙 V) ψ) :
     {η : (liftFunctorOfHom p q hq F hF a b c d hsq x hx y hy eY φ hφ).toFunctor ⋙
@@ -805,3 +806,4 @@ add_to_stacks 07YA "pullback_of_lifts" Deformation.Artin.liftOutFunctorOfPullbac
 add_to_stacks 07YA "pullback_of_lifts" Deformation.Artin.liftOutFunctor_unique
 
 end Deformation.Artin
+end Stacks

@@ -49,7 +49,7 @@ namespace Stacks.SheafOfModules.DerivedTensorProduct
 
 attribute [local instance] Stacks.hasSheafCompose_forget₂_commRingCat
 
-variable {Z : RingedSite.{0, 0, 0}}
+variable {Z : AlgebraicGeometry.RingedSite.{0, 0, 0}}
   [HasSheafify Z.J AddCommGrpCat.{0}]
   [Z.J.WEqualsLocallyBijective AddCommGrpCat.{0}]
   [∀ U : Z.C, HasSheafify (Z.J.over U) AddCommGrpCat.{0}]
@@ -60,9 +60,9 @@ variable {Z : RingedSite.{0, 0, 0}}
 
 /-! ### The sheafification data of the slices -/
 
-attribute [local instance] RingedSite.sliceHasSheafify RingedSite.sliceWEqualsLocallyBijective
-  RingedSite.sliceRestrictionPreservesFiniteLimits
-  RingedSite.sliceRestrictionPreservesFiniteColimits
+attribute [local instance] AlgebraicGeometry.RingedSite.sliceHasSheafify AlgebraicGeometry.RingedSite.sliceWEqualsLocallyBijective
+  AlgebraicGeometry.RingedSite.sliceRestrictionPreservesFiniteLimits
+  AlgebraicGeometry.RingedSite.sliceRestrictionPreservesFiniteColimits
 
 /-- Sheafification on a slice of a slice. -/
 local instance critIterHasSheafify (V : Z.C) (U : (Z.over V).C) :
@@ -89,17 +89,17 @@ local instance critTripleWEq (V : Z.C) (U : (Z.over V).C) (W : Over U) :
 
 /-! ### The derived categories and the tensor data -/
 
-variable [HasDerivedCategory.{d} (RingedSite.Modules.{0, 0, 0} Z)]
+variable [HasDerivedCategory.{d} (AlgebraicGeometry.RingedSite.Modules.{0, 0, 0} Z)]
   [hCritSliceDerived : ∀ U : Z.C,
-    HasDerivedCategory.{d} (RingedSite.Modules.{0, 0, 0} (Z.over U))]
+    HasDerivedCategory.{d} (AlgebraicGeometry.RingedSite.Modules.{0, 0, 0} (Z.over U))]
   [hCritIterDerived : ∀ (U : Z.C) (W : (Z.over U).C),
-    HasDerivedCategory.{d} (RingedSite.Modules.{0, 0, 0} ((Z.over U).over W))]
+    HasDerivedCategory.{d} (AlgebraicGeometry.RingedSite.Modules.{0, 0, 0} ((Z.over U).over W))]
 
-attribute [local instance] RingedSite.sliceHasDerivedCategory sliceDerived
+attribute [local instance] AlgebraicGeometry.RingedSite.sliceHasDerivedCategory sliceDerived
 
 /-- The derived category of the modules on a slice of a slice. -/
 local instance critIterDerived (V : Z.C) (U : (Z.over V).C) :
-    HasDerivedCategory.{d} (RingedSite.Modules.{0, 0, 0} ((Z.over V).over U)) :=
+    HasDerivedCategory.{d} (AlgebraicGeometry.RingedSite.Modules.{0, 0, 0} ((Z.over V).over U)) :=
   hCritIterDerived V U
 
 /-- The derived category of the modules over the restriction of the structure sheaf of a slice
@@ -113,7 +113,7 @@ variable
   [∀ U : Z.C, (Stacks.SheafOfModules.Tensor.sheafTensor.{0, 0, 0, 0, 0} (Z.over U).O).Additive]
   [∀ (U : Z.C) M,
     ((Stacks.SheafOfModules.Tensor.sheafTensor.{0, 0, 0, 0, 0} (Z.over U).O).obj M).Additive]
-  [∀ (U : Z.C) (K L : CochainComplex (RingedSite.Modules.{0, 0, 0} (Z.over U)) ℤ),
+  [∀ (U : Z.C) (K L : CochainComplex (AlgebraicGeometry.RingedSite.Modules.{0, 0, 0} (Z.over U)) ℤ),
     HomologicalComplex.HasMapBifunctor K L
       (Stacks.SheafOfModules.Tensor.sheafTensor (Z.over U).O) (ComplexShape.up ℤ)]
   [hCritIterTensor : ∀ (U : Z.C) (W : (Z.over U).C),
@@ -122,7 +122,7 @@ variable
     ((Stacks.SheafOfModules.Tensor.sheafTensor.{0, 0, 0, 0, 0}
       ((Z.over U).over W).O).obj M).Additive]
   [hCritIterBifunctor : ∀ (U : Z.C) (W : (Z.over U).C)
-    (K L : CochainComplex (RingedSite.Modules.{0, 0, 0} ((Z.over U).over W)) ℤ),
+    (K L : CochainComplex (AlgebraicGeometry.RingedSite.Modules.{0, 0, 0} ((Z.over U).over W)) ℤ),
     HomologicalComplex.HasMapBifunctor K L
       (Stacks.SheafOfModules.Tensor.sheafTensor ((Z.over U).over W).O) (ComplexShape.up ℤ)]
 
@@ -135,14 +135,14 @@ local instance critIterTensorAdditive (V : Z.C) (U : (Z.over V).C) :
 
 /-- The tensor bifunctor of a slice of a slice is additive in its second variable. -/
 local instance critIterTensorObjAdditive (V : Z.C) (U : (Z.over V).C)
-    (M : RingedSite.Modules.{0, 0, 0} ((Z.over V).over U)) :
+    (M : AlgebraicGeometry.RingedSite.Modules.{0, 0, 0} ((Z.over V).over U)) :
     ((Stacks.SheafOfModules.Tensor.sheafTensor.{0, 0, 0, 0, 0}
       ((Z.over V).over U).O).obj M).Additive :=
   hCritIterTensorObj V U M
 
 /-- Total complexes of the tensor bifunctor of a slice of a slice exist. -/
 local instance critIterHasMapBifunctor (V : Z.C) (U : (Z.over V).C)
-    (K L : CochainComplex (RingedSite.Modules.{0, 0, 0} ((Z.over V).over U)) ℤ) :
+    (K L : CochainComplex (AlgebraicGeometry.RingedSite.Modules.{0, 0, 0} ((Z.over V).over U)) ℤ) :
     HomologicalComplex.HasMapBifunctor K L
       (Stacks.SheafOfModules.Tensor.sheafTensor ((Z.over V).over U).O) (ComplexShape.up ℤ) :=
   hCritIterBifunctor V U K L
@@ -150,12 +150,12 @@ local instance critIterHasMapBifunctor (V : Z.C) (U : (Z.over V).C)
 /-! ### Perfect objects are the pseudo-coherent ones of locally finite Tor dimension -/
 
 omit [HasSheafify Z.J AddCommGrpCat.{0}] [Z.J.WEqualsLocallyBijective AddCommGrpCat.{0}]
-  [HasDerivedCategory.{d} (RingedSite.Modules.{0, 0, 0} Z)] in
+  [HasDerivedCategory.{d} (AlgebraicGeometry.RingedSite.Modules.{0, 0, 0} Z)] in
 /-- On the localized ringed site `(C/V, O|_V)`, an object of `D(O|_V)` with Tor amplitude in
 `[a, b]` for the datum `T`, with `a ≤ b`, which is `(a - 1)`-pseudo-coherent, is perfect. -/
 theorem isPerfect_slice_of_hasTorAmplitude (V : Z.C)
     (T : DerivedTensorProduct.{0, 0, 0, d} (Z.over V))
-    (F : RingedSite.DerivedModules.{0, 0, 0, d} (Z.over V)) (a b : ℤ) (hab : a ≤ b)
+    (F : AlgebraicGeometry.RingedSite.DerivedModules.{0, 0, 0, d} (Z.over V)) (a b : ℤ) (hab : a ≤ b)
     (hamp : HasTorAmplitude T F a b)
     (hpc : (Z.over V).IsPseudoCoherentFrom F (a - 1)) :
     (Z.over V).IsPerfect F :=
@@ -165,25 +165,25 @@ theorem isPerfect_slice_of_hasTorAmplitude (V : Z.C)
 against the family `T` of derived tensor products on the slices, is perfect. -/
 theorem isPerfect_of_isPseudoCoherent_of_locallyHasFiniteTorDimension
     (T : ∀ U : Z.C, DerivedTensorProduct.{0, 0, 0, d} (Z.over U))
-    (E : RingedSite.DerivedModules.{0, 0, 0, d} Z) (hpc : Z.IsPseudoCoherent E)
+    (E : AlgebraicGeometry.RingedSite.DerivedModules.{0, 0, 0, d} Z) (hpc : Z.IsPseudoCoherent E)
     (htor : LocallyHasFiniteTorDimension T E) :
     Z.IsPerfect E := by
-  refine RingedSite.isPerfect_of_locally Z E fun U => ?_
+  refine AlgebraicGeometry.RingedSite.isPerfect_of_locally Z E fun U => ?_
   obtain ⟨S, hS, hdata⟩ := htor U
   refine ⟨S, hS, fun {V} f hf => ?_⟩
   obtain ⟨a, b, hab, hamp⟩ := (hasFiniteTorDimension_iff (T V) _).1 (hdata f hf)
   obtain ⟨K, hK, eK⟩ := hpc
   exact isPerfect_slice_of_hasTorAmplitude V (T V) _ a b hab hamp
-    (RingedSite.isPseudoCoherentFrom_derivedRestriction Z E (a - 1) ⟨K, hK (a - 1), eK⟩ V)
+    (AlgebraicGeometry.RingedSite.isPseudoCoherentFrom_derivedRestriction Z E (a - 1) ⟨K, hK (a - 1), eK⟩ V)
 
 /-- Let `(C, O)` be a ringed site and let `T` assign a derived tensor product to each slice
 `(C/U, O|_U)`. An object of `D(O)` is perfect if and only if it is pseudo-coherent and locally has
 finite Tor dimension measured against `T`. -/
 theorem isPerfect_iff_isPseudoCoherent_and_locallyHasFiniteTorDimension'
     (T : ∀ U : Z.C, DerivedTensorProduct.{0, 0, 0, d} (Z.over U))
-    (E : RingedSite.DerivedModules.{0, 0, 0, d} Z) :
+    (E : AlgebraicGeometry.RingedSite.DerivedModules.{0, 0, 0, d} Z) :
     Z.IsPerfect E ↔ Z.IsPseudoCoherent E ∧ LocallyHasFiniteTorDimension T E :=
-  ⟨fun hE => ⟨RingedSite.isPseudoCoherent_of_isPerfect Z hE,
+  ⟨fun hE => ⟨AlgebraicGeometry.RingedSite.isPseudoCoherent_of_isPerfect Z hE,
       locallyHasFiniteTorDimension_of_isPerfect T E hE⟩,
     fun ⟨hpc, htor⟩ =>
       isPerfect_of_isPseudoCoherent_of_locallyHasFiniteTorDimension T E hpc htor⟩
@@ -193,7 +193,7 @@ pseudo-coherent and locally has finite Tor dimension, measured on each slice `(C
 the derived tensor product `Stacks.SheafOfModules.canonicalDerivedTensorProduct`. -/
 @[stacks 08G8, sga "6 I 5.8.1"]
 theorem isPerfect_iff_isPseudoCoherent_and_locallyHasFiniteTorDimension
-    (E : RingedSite.DerivedModules.{0, 0, 0, d} Z) :
+    (E : AlgebraicGeometry.RingedSite.DerivedModules.{0, 0, 0, d} Z) :
     Z.IsPerfect E ↔ Z.IsPseudoCoherent E ∧
       LocallyHasFiniteTorDimension
         (fun U : Z.C => canonicalDerivedTensorProduct.{0, 0, d} (Z.over U)) E :=

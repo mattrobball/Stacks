@@ -129,7 +129,7 @@ condition (6), not the lifting property of Stacks 00TI. The complete Stacks stat
 lifting property as a separate condition, is `Algebra.FormallySmooth.tfae_lifting_of_surjective`. -/
 @[ega "0 20.4.9" "discrete case",
   ega "IV 17.2.3" "(i), affine case"]
-public theorem Algebra.FormallySmooth.tfae_of_surjective
+public theorem _root_.Stacks.Algebra.FormallySmooth.tfae_of_surjective
     {R : Type*} {S : Type*} {P : Type*} [CommRing R] [CommRing S] [CommRing P]
     [Algebra R S] [Algebra R P] [Algebra P S] [IsScalarTower R P S]
     [Algebra.FormallySmooth R P] (hf : Function.Surjective (algebraMap P S)) :
@@ -159,7 +159,7 @@ and `S : Type v`, the universe in which Mathlib proves the lifting criterion. -/
 hold for every `P` (each is equivalent to condition 1); Stacks' conditions (2)/(3) are item 2,
 (4)/(5) are item 3 and (6) is item 4. Item 5 is Mathlib's `Algebra.FormallySmooth`, which is (6)
 by definition."]
-public theorem Algebra.FormallySmooth.tfae_lifting_of_surjective.{u, v, w}
+public theorem _root_.Stacks.Algebra.FormallySmooth.tfae_lifting_of_surjective.{u, v, w}
     {R : Type u} {S : Type v} {P : Type w} [CommRing R] [CommRing S] [CommRing P]
     [Algebra R S] [Algebra R P] [Algebra P S] [IsScalarTower R P S]
     [Algebra.FormallySmooth R P] (hf : Function.Surjective (algebraMap P S)) :
@@ -171,7 +171,7 @@ public theorem Algebra.FormallySmooth.tfae_lifting_of_surjective.{u, v, w}
           ∃ σ : Ω[S⁄R] →ₗ[S] S ⊗[P] Ω[P⁄R], mapBaseChange R P S ∘ₗ σ = LinearMap.id,
         Module.Projective S Ω[S⁄R] ∧ Subsingleton (Algebra.H1Cotangent R S),
         Algebra.FormallySmooth R S ] := by
-  have h := Algebra.FormallySmooth.tfae_of_surjective (R := R) hf
+  have h := Stacks.Algebra.FormallySmooth.tfae_of_surjective (R := R) hf
   tfae_have 1 ↔ 5 := (Algebra.FormallySmooth.iff_comp_surjective (R := R) (A := S)).symm
   tfae_have 5 ↔ 2 := h.out 1 2
   tfae_have 5 ↔ 3 := h.out 1 3

@@ -86,11 +86,13 @@ which is stronger than the bare existence of an isomorphism since it identifies 
 * [Stacks Project, Tag 096L](https://stacks.math.columbia.edu/tag/096L)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
 namespace AlgebraicGeometry.ProEtale
+open scoped _root_.AlgebraicGeometry
 
-open CategoryTheory TopologicalSpace
+open _root_.CategoryTheory TopologicalSpace
 
 universe u
 
@@ -332,7 +334,7 @@ private theorem comap_closedPoints_stratificationColimit_bijective (A : Type u) 
   have L := stratificationLimit (A := A)
   let H : L.closedScheme → PrimeSpectrum A :=
     (L.inclusion ≫
-      Spec.map (CommRingCat.ofHom (stratificationColimitAlgebraMap (A := A)))).base
+      AlgebraicGeometry.Spec.map (CommRingCat.ofHom (stratificationColimitAlgebraMap (A := A)))).base
   have hH : Function.Bijective H := stratificationLimit_closedScheme_bijective L
   have hRange : Set.range L.inclusion.base =
       closedPoints (stratificationLimitScheme (A := A)) :=
@@ -424,10 +426,10 @@ theorem bijective_of_identifiesLocalRings_of_comap_bijective
   let e : PrimeSpectrum T ≃ₜ PrimeSpectrum Q :=
     IsHomeomorph.homeomorph _ (isHomeomorph_iff_continuous_bijective.mpr
       ⟨PrimeSpectrum.continuous_comap _, hSpec⟩)
-  let gQ : Spec.topObj (CommRingCat.of Q) ⟶ Spec.topObj (CommRingCat.of T) :=
+  let gQ : AlgebraicGeometry.Spec.topObj (CommRingCat.of Q) ⟶ AlgebraicGeometry.Spec.topObj (CommRingCat.of T) :=
     TopCat.ofHom ⟨e.symm, e.symm.continuous⟩
-  have hgQ : gQ ≫ Spec.topMap (CommRingCat.ofHom (algebraMap Q T)) =
-      Spec.topMap (CommRingCat.ofHom (algebraMap Q Q)) := by
+  have hgQ : gQ ≫ AlgebraicGeometry.Spec.topMap (CommRingCat.ofHom (algebraMap Q T)) =
+      AlgebraicGeometry.Spec.topMap (CommRingCat.ofHom (algebraMap Q Q)) := by
     ext x
     rw [ConcreteCategory.comp_apply]
     exact e.apply_symm_apply x
@@ -436,9 +438,9 @@ theorem bijective_of_identifiesLocalRings_of_comap_bijective
     ext x
     simp
   have hψApply (x : PrimeSpectrum Q) : PrimeSpectrum.comap ψ.toRingHom x = e.symm x :=
-    congrArg (fun m : Spec.topObj (CommRingCat.of Q) ⟶ Spec.topObj (CommRingCat.of T) => m x) hψ
+    congrArg (fun m : AlgebraicGeometry.Spec.topObj (CommRingCat.of Q) ⟶ AlgebraicGeometry.Spec.topObj (CommRingCat.of T) => m x) hψ
   obtain ⟨_u, _hu, huniq⟩ := existsUnique_algHom_of_specTopMap_over Q T T hlocal
-    (𝟙 (Spec.topObj (CommRingCat.of T))) (by simp)
+    (𝟙 (AlgebraicGeometry.Spec.topObj (CommRingCat.of T))) (by simp)
   have hφψ : (algebraMap Q T).comp ψ.toRingHom = RingHom.id T := by
     refine congrArg AlgHom.toRingHom
       ((huniq ((Algebra.ofId Q T).comp ψ) ?_).trans
@@ -585,3 +587,4 @@ end Construction
 end AlgebraicGeometry.ProEtale
 
 end
+end Stacks

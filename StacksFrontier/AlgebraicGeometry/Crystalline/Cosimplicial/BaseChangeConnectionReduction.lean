@@ -36,6 +36,7 @@ The rings `R'_b`, the modules `N'_b`, `Ω'_b`, the maps `θ_b`, `λ_b`, `Θ_b`, 
 compatibility maps are data and hypotheses: nothing here constructs them.
 -/
 
+namespace Stacks
 attribute [local instance high]
   CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
   CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
@@ -45,8 +46,8 @@ attribute [local instance high]
 
 @[expose] public noncomputable section
 
-open CategoryTheory DividedPowers Simplicial
-open scoped TensorProduct
+open _root_.CategoryTheory _root_.DividedPowers Simplicial
+open scoped _root_.TensorProduct
 
 universe u v
 
@@ -112,7 +113,7 @@ variable (V : CosimplicialCompletedModule.{u, v, v} E p)
       (V.carrier 0) ≃ₗ[E.completedRing p b] V.carrier b)
   (hbeta : ∀ (b : ℕ) (x : E.completedRing p b) (m : V.carrier 0),
     letI := E.coprojectionAlgebra p b
-    beta b (AdicCompletion.of (pAdicIdeal (A := E.completedRing p b) p)
+    beta b (AdicCompletion.of (DividedPowers.pAdicIdeal (A := E.completedRing p b) p)
         (E.completedRing p b ⊗[E.completedRing p 0] V.carrier 0) (x ⊗ₜ[E.completedRing p 0] m)) =
       x • V.map (CosimplicialDPAlgebra.coprojection b) m)
 
@@ -176,7 +177,7 @@ variable (V : CosimplicialCompletedModule.{u, v, v} E p)
       (V.carrier 0) ≃ₗ[E.completedRing p b] V.carrier b)
   (hbeta : ∀ (b : ℕ) (x : E.completedRing p b) (m : V.carrier 0),
     letI := E.coprojectionAlgebra p b
-    beta b (AdicCompletion.of (pAdicIdeal (A := E.completedRing p b) p)
+    beta b (AdicCompletion.of (DividedPowers.pAdicIdeal (A := E.completedRing p b) p)
         (E.completedRing p b ⊗[E.completedRing p 0] V.carrier 0) (x ⊗ₜ[E.completedRing p 0] m)) =
       x • V.map (CosimplicialDPAlgebra.coprojection b) m)
 
@@ -225,7 +226,7 @@ variable {E' : CosimplicialDPAlgebra.{u, u} A} (V : CosimplicialCompletedModule.
       (V.carrier 0) ≃ₗ[E'.completedRing p b] V.carrier b)
   (hbeta : ∀ (b : ℕ) (x : E'.completedRing p b) (m : V.carrier 0),
     letI := E'.coprojectionAlgebra p b
-    beta b (AdicCompletion.of (pAdicIdeal (A := E'.completedRing p b) p)
+    beta b (AdicCompletion.of (DividedPowers.pAdicIdeal (A := E'.completedRing p b) p)
         (E'.completedRing p b ⊗[E'.completedRing p 0] V.carrier 0)
         (x ⊗ₜ[E'.completedRing p 0] m)) =
       x • V.map (CosimplicialDPAlgebra.coprojection b) m)
@@ -267,3 +268,5 @@ end Pair
 end CosimplicialCompletedModule
 
 end Crystalline
+end
+end Stacks

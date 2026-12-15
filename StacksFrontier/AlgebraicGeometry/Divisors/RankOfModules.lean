@@ -58,14 +58,16 @@ written `Module.rank (FractionRing R) (FractionRing R ⊗[R] M)` below and agree
 
 @[expose] public section
 
-open CategoryTheory Opposite TopologicalSpace
-open scoped TensorProduct
+namespace Stacks
+open _root_.CategoryTheory Opposite _root_.TopologicalSpace
+open scoped _root_.TensorProduct
 
 universe u
 
 namespace AlgebraicGeometry.Scheme.Modules
+open scoped _root_.AlgebraicGeometry _root_.AlgebraicGeometry.Scheme _root_.AlgebraicGeometry.Scheme.Modules
 
-variable {X : Scheme.{u}}
+variable {X : AlgebraicGeometry.Scheme.{u}}
 
 /-- **Stacks 0HAF.** The *rank* of an `𝒪_X`-module `ℱ` on an integral scheme `X` with generic
 point `η` is `dim_{κ(η)} ℱ_η`, the dimension of the stalk at the generic point over the local
@@ -73,7 +75,7 @@ ring there, which is the residue field `κ(η)` (the function field `X.functionF
 makes the definition for quasi-coherent `ℱ`; the formula makes sense for every `𝒪_X`-module and
 the results below assume quasi-coherence where Stacks does. -/
 @[stacks 0HAF]
-noncomputable def rank [IsIntegral X] (F : X.Modules) : Cardinal.{u} :=
+noncomputable def rank [AlgebraicGeometry.IsIntegral X] (F : X.Modules) : Cardinal.{u} :=
   Module.rank X.functionField (F.presheaf.stalk (genericPoint X))
 
 /-- For a domain `R` with fraction field `K`, the rank `dim_K (M ⊗_R K)` of an `R`-module `M`
@@ -84,28 +86,28 @@ theorem rank_fractionRing_tensorProduct (R : Type u) [CommRing R] [IsDomain R] (
   (TensorProduct.isBaseChange R M (FractionRing R)).rank_eq
 
 /-- The generic point lies in every nonempty open of an irreducible scheme. -/
-theorem genericPoint_mem_of_nonempty [IsIntegral X] {U : X.Opens} (hU : Nonempty U) :
+theorem genericPoint_mem_of_nonempty [AlgebraicGeometry.IsIntegral X] {U : X.Opens} (hU : Nonempty U) :
     genericPoint X ∈ U :=
   ((genericPoint_spec X).mem_open_set_iff U.isOpen).mpr (by simpa using hU)
 
 /-- On a nonempty affine open `U` of an integral scheme, the rank of a quasi-coherent module `ℱ`
 is the rank of the `𝒪_X(U)`-module `ℱ(U)`: the germ map `ℱ(U) → ℱ_η` is the localization at
 all nonzero elements of the domain `𝒪_X(U)`, whose fraction field is `κ(η)`. -/
-theorem rank_eq_rank_sections [IsIntegral X] (F : X.Modules) [F.IsQuasicoherent] {U : X.Opens}
-    (hU : IsAffineOpen U) [hne : Nonempty U] :
-    F.rank = Module.rank Γ(X, U) Γ(F, U) := by
+theorem rank_eq_rank_sections [AlgebraicGeometry.IsIntegral X] (F : X.Modules) [F.IsQuasicoherent] {U : X.Opens}
+    (hU : AlgebraicGeometry.IsAffineOpen U) [hne : Nonempty U] :
+    (Modules.rank F) = Module.rank Γ(X, U) Γ(F, U) := by
   have hη : genericPoint X ∈ U := genericPoint_mem_of_nonempty hne
   let := Stacks.ModuleStalkSpecialization.sectionsStalkModule F hη
   have hloc := Stacks.ModuleStalkSpecialization.isLocalizedModule_germₗ F hU hη
   have hp : (hU.primeIdealOf ⟨genericPoint X, hη⟩).asIdeal = ⊥ := by
-    rw [hU.primeIdealOf_genericPoint, genericPoint_eq_bot_of_affine]
+    rw [hU.primeIdealOf_genericPoint, AlgebraicGeometry.genericPoint_eq_bot_of_affine]
     rfl
   have h2 := Stacks.ModuleStalkSpecialization.isLocalizedModule_atPrime_of_eq hp hloc
   have h3 : IsLocalizedModule ((⊥ : Ideal Γ(X, U)).primeCompl)
       (Stacks.ModuleStalkSpecialization.germₗ F hη) := h2
   rw [Ideal.primeCompl_bot] at h3
   have : IsFractionRing Γ(X, U) X.functionField :=
-    functionField_isFractionRing_of_isAffineOpen X U hU
+    AlgebraicGeometry.functionField_isFractionRing_of_isAffineOpen X U hU
   have : IsScalarTower Γ(X, U) X.functionField (F.presheaf.stalk (genericPoint X)) :=
     IsScalarTower.of_algebraMap_smul fun _ _ ↦ rfl
   have bc : IsBaseChange X.functionField (Stacks.ModuleStalkSpecialization.germₗ F hη) :=
@@ -118,47 +120,47 @@ cardinal. The following are equivalent: `ℱ` has rank `r`; for every nonempty a
 `𝒪_X(U)`-module `ℱ(U)` has rank `r`. The rank of a module `M` over a domain `R` is
 `dim_K (M ⊗_R K)` for `K` the fraction field of `R`. -/
 @[stacks 0HAG]
-theorem rank_tfae [IsIntegral X] (F : X.Modules) [F.IsQuasicoherent] (r : Cardinal.{u}) :
-    List.TFAE [F.rank = r,
-      ∀ U : X.Opens, IsAffineOpen U → Nonempty U →
+theorem rank_tfae [AlgebraicGeometry.IsIntegral X] (F : X.Modules) [F.IsQuasicoherent] (r : Cardinal.{u}) :
+    List.TFAE [(Modules.rank F) = r,
+      ∀ U : X.Opens, AlgebraicGeometry.IsAffineOpen U → Nonempty U →
         Module.rank (FractionRing Γ(X, U)) (FractionRing Γ(X, U) ⊗[Γ(X, U)] Γ(F, U)) = r,
-      ∃ U : X.Opens, IsAffineOpen U ∧ Nonempty U ∧
+      ∃ U : X.Opens, AlgebraicGeometry.IsAffineOpen U ∧ Nonempty U ∧
         Module.rank (FractionRing Γ(X, U)) (FractionRing Γ(X, U) ⊗[Γ(X, U)] Γ(F, U)) = r] := by
-  have key : ∀ U : X.Opens, IsAffineOpen U → Nonempty U →
+  have key : ∀ U : X.Opens, AlgebraicGeometry.IsAffineOpen U → Nonempty U →
       Module.rank (FractionRing Γ(X, U)) (FractionRing Γ(X, U) ⊗[Γ(X, U)] Γ(F, U)) =
-        F.rank := by
+        (Modules.rank F) := by
     intro U hU hne
-    have : IsDomain Γ(X, U) := IsIntegral.component_integral U
+    have : IsDomain Γ(X, U) := AlgebraicGeometry.IsIntegral.component_integral U
     rw [rank_fractionRing_tensorProduct, rank_eq_rank_sections F hU]
   tfae_have 1 → 2 := fun h U hU hne ↦ (key U hU hne).trans h
   tfae_have 2 → 3 := fun h ↦ by
     obtain ⟨V, hV, hxV, -⟩ :=
-      exists_isAffineOpen_mem_and_subset (show genericPoint X ∈ (⊤ : X.Opens) from trivial)
+      AlgebraicGeometry.exists_isAffineOpen_mem_and_subset (show genericPoint X ∈ (⊤ : X.Opens) from trivial)
     exact ⟨V, hV, ⟨⟨_, hxV⟩⟩, h V hV ⟨⟨_, hxV⟩⟩⟩
   tfae_have 3 → 1 := fun ⟨U, hU, hne, h⟩ ↦ (key U hU hne).symm.trans h
   tfae_finish
 
 /-- The rank of `ℱ` is the dimension of the stalk `ℱ_y` over `𝒪_{X,y}` at any point `y` which
 is the generic point. -/
-theorem rank_eq_of_eq_genericPoint [IsIntegral X] (F : X.Modules) {y : X}
+theorem rank_eq_of_eq_genericPoint [AlgebraicGeometry.IsIntegral X] (F : X.Modules) {y : X}
     (hy : y = genericPoint X) :
-    Module.rank (X.presheaf.stalk y) (F.presheaf.stalk y) = F.rank := by
+    Module.rank (X.presheaf.stalk y) (F.presheaf.stalk y) = (Modules.rank F) := by
   subst hy
   rfl
 
 /-- **Stacks 0HAH.** Let `f : X ⟶ Y` be a dominant morphism of integral schemes and `𝒢` a
 quasi-coherent `𝒪_Y`-module. Then the rank of `𝒢` on `Y` is the rank of `f^*𝒢` on `X`. -/
 @[stacks 0HAH]
-theorem rank_pullback_of_isDominant {X Y : Scheme.{u}} [IsIntegral X] [IsIntegral Y]
-    (f : X ⟶ Y) [IsDominant f] (G : Y.Modules) [G.IsQuasicoherent] :
-    G.rank = ((Scheme.Modules.pullback f).obj G).rank := by
+theorem rank_pullback_of_isDominant {X Y : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsIntegral X] [AlgebraicGeometry.IsIntegral Y]
+    (f : X ⟶ Y) [AlgebraicGeometry.IsDominant f] (G : Y.Modules) [G.IsQuasicoherent] :
+    (Modules.rank G) = (Modules.rank ((AlgebraicGeometry.Scheme.Modules.pullback f).obj G)) := by
   have hfη : f (genericPoint X) = genericPoint Y :=
-    ((tfae_isDominant_of_isIntegral f).out 1 2).mp (inferInstance : IsDominant f)
+    ((tfae_isDominant_of_isIntegral f).out 1 2).mp (inferInstance : AlgebraicGeometry.IsDominant f)
   let A := ToType (Y.presheaf.stalk (f (genericPoint X)))
   let B := ToType (X.presheaf.stalk (genericPoint X))
   let : Algebra A B := (f.stalkMap (genericPoint X)).hom.toAlgebra
   let e : TensorProduct A B (ToType (TopCat.Presheaf.stalk G.val.presheaf (f (genericPoint X))))
-      ≃ₗ[B] ToType (TopCat.Presheaf.stalk ((Scheme.Modules.pullback f).obj G).val.presheaf
+      ≃ₗ[B] ToType (TopCat.Presheaf.stalk ((AlgebraicGeometry.Scheme.Modules.pullback f).obj G).val.presheaf
         (genericPoint X)) :=
     Stacks.ModuleSkyscraper.pullbackStalkLinearEquiv f (genericPoint X) G
   have hA : IsField A := by
@@ -169,7 +171,7 @@ theorem rank_pullback_of_isDominant {X Y : Scheme.{u}} [IsIntegral X] [IsIntegra
   let : Field A := hA.toField
   have hinj : Function.Injective (algebraMap A B) := (algebraMap A B).injective
   have : FaithfulSMul A B := (faithfulSMul_iff_algebraMap_injective A B).mpr hinj
-  calc G.rank = Module.rank A (ToType (TopCat.Presheaf.stalk G.val.presheaf
+  calc (Modules.rank G) = Module.rank A (ToType (TopCat.Presheaf.stalk G.val.presheaf
         (f (genericPoint X)))) := (rank_eq_of_eq_genericPoint G hfη).symm
     _ = Module.rank B (TensorProduct A B (ToType (TopCat.Presheaf.stalk G.val.presheaf
         (f (genericPoint X))))) := (TensorProduct.isBaseChange A _ B).rank_eq.symm
@@ -179,9 +181,9 @@ theorem rank_pullback_of_isDominant {X Y : Scheme.{u}} [IsIntegral X] [IsIntegra
 `0 → ℱ → ℱ' → ℱ'' → 0` of quasi-coherent `𝒪_X`-modules the rank of `ℱ'` is the sum of the ranks
 of `ℱ` and `ℱ''`. -/
 @[stacks 0HAI]
-theorem rank_of_shortExact [IsIntegral X] (S : ShortComplex X.Modules) (hS : S.ShortExact)
+theorem rank_of_shortExact [AlgebraicGeometry.IsIntegral X] (S : ShortComplex X.Modules) (hS : S.ShortExact)
     [S.X₁.IsQuasicoherent] [S.X₂.IsQuasicoherent] [S.X₃.IsQuasicoherent] :
-    S.X₂.rank = S.X₁.rank + S.X₃.rank := by
+    (Modules.rank S.X₂) = (Modules.rank S.X₁) + (Modules.rank S.X₃) := by
   obtain ⟨f, g, hf, hfg, hg⟩ :=
     Stacks.SheafOfModules.FlatShortExact.stalkShortExact (X := X.toRingedSpace) S hS
       (genericPoint X)
@@ -198,10 +200,10 @@ theorem rank_of_shortExact [IsIntegral X] (S : ShortComplex X.Modules) (hS : S.S
 
 /-- The rank of the tensor product `ℱ ⊗_{𝒪_X} 𝒢` is the product of the ranks: the stalk of a
 tensor product is the tensor product of the stalks ([Stacks, Tag 01CB]). -/
-theorem rank_tensor [IsIntegral X] (F G : X.Modules) :
+theorem rank_tensor [AlgebraicGeometry.IsIntegral X] (F G : X.Modules) :
     rank (((Stacks.SheafOfModules.Tensor.sheafTensor
       ⟨X.toRingedSpace.presheaf, X.toRingedSpace.IsSheaf⟩).obj F).obj G) =
-      F.rank * G.rank := by
+      (Modules.rank F) * (Modules.rank G) := by
   let : Field (Stacks.SheafOfModules.TensorStalkRingedSpace.ringStalk X.toRingedSpace
       (genericPoint X)) := inferInstanceAs (Field X.functionField)
   let := Stacks.SheafOfModules.TensorStalkRingedSpace.stalkModule X.toRingedSpace F.val
@@ -217,9 +219,9 @@ theorem rank_tensor [IsIntegral X] (F G : X.Modules) :
 /-- The rank of the sheaf of homomorphisms `ℋom_{𝒪_X}(ℱ, 𝒢)` out of a module of finite
 presentation is the product of the ranks: its stalk is `Hom(ℱ_η, 𝒢_η)` ([Stacks, Tag 01CP]),
 and `ℱ_η` is finite dimensional. -/
-theorem rank_sheafHom [IsIntegral X] (F G : X.Modules) [F.IsFinitePresentation] :
+theorem rank_sheafHom [AlgebraicGeometry.IsIntegral X] (F G : X.Modules) [F.IsFinitePresentation] :
     rank (Stacks.SheafOfModules.SheafHomStalk.internalSheafHom X.toTopCat X.sheaf F G).obj =
-      F.rank * G.rank := by
+      (Modules.rank F) * (Modules.rank G) := by
   let K := ToType (X.presheaf.stalk (genericPoint X))
   let : Field K := inferInstanceAs (Field X.functionField)
   let V := ToType (F.presheaf.stalk (genericPoint X))
@@ -243,23 +245,23 @@ theorem rank_sheafHom [IsIntegral X] (F G : X.Modules) [F.IsFinitePresentation] 
 finite presentation, the rank of `ℋom_{𝒪_X}(ℱ, 𝒢)` is the product of the ranks of `ℱ` and
 `𝒢`. -/
 @[stacks 0HAJ]
-theorem rank_tensor_and_rank_sheafHom [IsIntegral X] (F G : X.Modules) [F.IsQuasicoherent]
+theorem rank_tensor_and_rank_sheafHom [AlgebraicGeometry.IsIntegral X] (F G : X.Modules) [F.IsQuasicoherent]
     [G.IsQuasicoherent] :
     rank (((Stacks.SheafOfModules.Tensor.sheafTensor
         ⟨X.toRingedSpace.presheaf, X.toRingedSpace.IsSheaf⟩).obj F).obj G) =
-        F.rank * G.rank ∧
+        (Modules.rank F) * (Modules.rank G) ∧
       (F.IsFinitePresentation →
         rank (Stacks.SheafOfModules.SheafHomStalk.internalSheafHom X.toTopCat X.sheaf F G).obj =
-          F.rank * G.rank) :=
+          (Modules.rank F) * (Modules.rank G)) :=
   ⟨rank_tensor F G, fun _ ↦ rank_sheafHom F G⟩
 
 /-- **Stacks 0HAK.** Let `X` be an integral scheme and `ℱ` a quasi-coherent `𝒪_X`-module of
 finite type. Then `ℱ` has finite rank `r ≥ 0`, and there is a nonempty open `U ⊆ X` such that
 `ℱ|_U` is free of rank `r`. -/
 @[stacks 0HAK]
-theorem exists_rank_eq_and_over_iso_free [IsIntegral X] (F : X.Modules) [F.IsQuasicoherent]
+theorem exists_rank_eq_and_over_iso_free [AlgebraicGeometry.IsIntegral X] (F : X.Modules) [F.IsQuasicoherent]
     [F.IsFiniteType] :
-    ∃ r : ℕ, F.rank = r ∧ ∃ U : X.Opens, Nonempty U ∧
+    ∃ r : ℕ, (Modules.rank F) = r ∧ ∃ U : X.Opens, Nonempty U ∧
       Nonempty (F.over U ≅
         _root_.SheafOfModules.free (R := X.ringCatSheaf.over U) (ULift.{u} (Fin r))) := by
   classical
@@ -270,7 +272,7 @@ theorem exists_rank_eq_and_over_iso_free [IsIntegral X] (F : X.Modules) [F.IsQua
     PresheafOfModules.instModuleCarrierStalkCommRingCatCarrierAbPresheafOpensCarrier
       (R := X.presheaf) F.val η
   let : Field K := inferInstanceAs (Field X.functionField)
-  have : Module.Finite K M := _root_.SheafOfModules.finite_stalk X.sheaf F η
+  have : Module.Finite K M := SheafOfModules.finite_stalk X.sheaf F η
   refine ⟨Module.finrank K M, (Module.finrank_eq_rank K M).symm, ?_⟩
   let r := Module.finrank K M
   let b : Module.Basis (ULift.{u} (Fin r)) K M := (Module.finBasis K M).reindex Equiv.ulift.symm
@@ -307,7 +309,7 @@ theorem exists_rank_eq_and_over_iso_free [IsIntegral X] (F : X.Modules) [F.IsQua
             (TopCat.Presheaf.germ F.val.presheaf V η hηV)) ha).trans (map_zero _)))
     have hai : X.presheaf.germ V η hηV (a i) = 0 :=
       Fintype.linearIndependent_iff.mp b.linearIndependent _ hsum i
-    have : a i = 0 := germ_injective_of_isIntegral X η hηV (hai.trans (map_zero _).symm)
+    have : a i = 0 := AlgebraicGeometry.germ_injective_of_isIntegral X η hηV (hai.trans (map_zero _).symm)
     rw [this]
   refine Stacks.SheafOfModules.nonempty_over_iso_free_of_inj_of_surj F t
     (fun V f a a' haa ↦ ?_) (fun V f t' y hy ↦ ?_)
@@ -328,3 +330,4 @@ theorem exists_rank_eq_and_over_iso_free [IsIntegral X] (F : X.Modules) [F.IsQua
     rwa [show homOfLE hWV ≫ f = homOfLE hWU' from Subsingleton.elim _ _]
 
 end AlgebraicGeometry.Scheme.Modules
+end Stacks

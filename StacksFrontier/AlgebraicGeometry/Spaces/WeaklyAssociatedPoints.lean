@@ -54,15 +54,17 @@ carried by the object of `ModuleCat`.
 * [Stacks Project, Tag 056L](https://stacks.math.columbia.edu/tag/056L)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u m
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
   (X : AlgebraicSpaces B S hS)
 
 /-- **Stacks 0CTX, part (1).** A point `x` of an algebraic space `X` is *weakly associated* to
@@ -117,3 +119,4 @@ theorem mem_weaklyAssociatedPointsOfSpace_iff (x : points B S hS X.obj) :
 end AlgebraicGeometry.Space
 
 end
+end Stacks

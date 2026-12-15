@@ -87,10 +87,10 @@ theorem etaleAt_zpow_id_identity_of_isUnit (k : Type u) [Field k] (A : Over (Spe
   have : LocallyOfFiniteType (((𝟙 A : A ⟶ A) ^ d).left) :=
     locallyOfFiniteType_of_comp (((𝟙 A : A ⟶ A) ^ d).left) A.hom
   have : IsRegularLocalRing (A.left.presheaf.stalk ((η[A]).left s)) :=
-    isRegularLocalRing_stalk_of_smooth_over_field A.hom ((η[A]).left s)
+    Root.AlgebraicGeometry.isRegularLocalRing_stalk_of_smooth_over_field A.hom ((η[A]).left s)
   have : IsRegularLocalRing
       (A.left.presheaf.stalk ((((𝟙 A : A ⟶ A) ^ d).left).base ((η[A]).left s))) :=
-    isRegularLocalRing_stalk_of_smooth_over_field A.hom _
+    Root.AlgebraicGeometry.isRegularLocalRing_stalk_of_smooth_over_field A.hom _
   exact AlgebraicGeometry.etaleAt_of_unramifiedAt_of_ringKrullDim_eq
     (((𝟙 A : A ⟶ A) ^ d).left) ((η[A]).left s)
     (unramifiedAt_zpow_id_identity_of_isUnit k A s d hd)

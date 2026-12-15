@@ -86,11 +86,13 @@ arbitrary `Ext` universe, `HasExt.{u}` itself being supplied by
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite TopologicalSpace
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite _root_.TopologicalSpace
 
 universe w' u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 noncomputable section
 
@@ -104,7 +106,7 @@ that colimit ([Stacks, Tag 01FF]); a colimit of zero objects is zero. This is th
 form of `Stacks.AlgebraicGeometry.TopDegreeBaseChange`'s
 `isZero_rightDerivedPlus_moduleGlobalSections_of_forall_isFinitePresentation`. -/
 theorem isZero_rightDerived_moduleGlobalSections_of_forall_isFinitePresentation
-    {X : Scheme.{u}} [CompactSpace X] [QuasiSeparatedSpace X] (d : ℕ)
+    {X : AlgebraicGeometry.Scheme.{u}} [CompactSpace X] [QuasiSeparatedSpace X] (d : ℕ)
     (h : ∀ G : X.Modules, G.IsFinitePresentation →
       IsZero (((moduleGlobalSections X).rightDerived d).obj G))
     (F : X.Modules) [F.IsQuasicoherent] :
@@ -128,8 +130,8 @@ direction is `isZero_rightDerived_moduleGlobalSections_of_forall_isFinitePresent
 of finite presentation on a locally Noetherian scheme being coherent ([Stacks, Tag 01XZ]); the
 backward direction holds because a coherent module is quasi-coherent. -/
 theorem forall_isZero_rightDerived_moduleGlobalSections_isCoherent_iff_isQuasicoherent
-    (X : Scheme.{u}) [IsNoetherian X] (d : ℕ) :
-    (∀ (F : X.Modules) [F.IsCoherent],
+    (X : AlgebraicGeometry.Scheme.{u}) [AlgebraicGeometry.IsNoetherian X] (d : ℕ) :
+    (∀ (F : X.Modules) [(Root.SheafOfModules.IsCoherent F)],
       IsZero (((moduleGlobalSections X).rightDerived d).obj F)) ↔
     (∀ (F : X.Modules) [F.IsQuasicoherent],
       IsZero (((moduleGlobalSections X).rightDerived d).obj F)) := by
@@ -142,10 +144,10 @@ theorem forall_isZero_rightDerived_moduleGlobalSections_isCoherent_iff_isQuasico
 
 /-- A coherent-versus-quasi-coherent vanishing equivalence transfers along a pointwise
 equivalence of the vanishing predicates. -/
-private theorem forall_isCoherent_iff_isQuasicoherent_of_iff {X : Scheme.{u}}
+private theorem forall_isCoherent_iff_isQuasicoherent_of_iff {X : AlgebraicGeometry.Scheme.{u}}
     {P Q : X.Modules → Prop} (e : ∀ F, P F ↔ Q F)
-    (h : (∀ (F : X.Modules) [F.IsCoherent], P F) ↔ (∀ (F : X.Modules) [F.IsQuasicoherent], P F)) :
-    (∀ (F : X.Modules) [F.IsCoherent], Q F) ↔ (∀ (F : X.Modules) [F.IsQuasicoherent], Q F) := by
+    (h : (∀ (F : X.Modules) [(Root.SheafOfModules.IsCoherent F)], P F) ↔ (∀ (F : X.Modules) [F.IsQuasicoherent], P F)) :
+    (∀ (F : X.Modules) [(Root.SheafOfModules.IsCoherent F)], Q F) ↔ (∀ (F : X.Modules) [F.IsQuasicoherent], Q F) := by
   simp only [← e]
   exact h
 
@@ -155,8 +157,8 @@ when it vanishes for every quasi-coherent module. This is
 `forall_isZero_rightDerived_moduleGlobalSections_isCoherent_iff_isQuasicoherent` read through
 `Stacks.Cohomology.ModuleComparison.isZero_rightDerived_evaluation_iff_isZero_hgroup`. -/
 theorem forall_isZero_hgroup_top_isCoherent_iff_isQuasicoherent
-    (X : Scheme.{u}) [IsNoetherian X] (d : ℕ) :
-    (∀ (F : X.Modules) [F.IsCoherent], IsZero (Hgroup X.ringCatSheaf ⊤ d F)) ↔
+    (X : AlgebraicGeometry.Scheme.{u}) [AlgebraicGeometry.IsNoetherian X] (d : ℕ) :
+    (∀ (F : X.Modules) [(Root.SheafOfModules.IsCoherent F)], IsZero (Hgroup X.ringCatSheaf ⊤ d F)) ↔
     (∀ (F : X.Modules) [F.IsQuasicoherent], IsZero (Hgroup X.ringCatSheaf ⊤ d F)) := by
   exact forall_isCoherent_iff_isQuasicoherent_of_iff
     (Stacks.Cohomology.ModuleComparison.isZero_rightDerived_evaluation_iff_isZero_hgroup
@@ -169,8 +171,8 @@ scheme `X` with a morphism `f : X ⟶ Spec k` to the spectrum of a field and any
 coherent module exactly when it vanishes for every quasi-coherent module. This is the spelling
 of cohomology in which [Stacks, Tag 0FVV] part (6) is stated. -/
 theorem forall_isZero_cohomologyOverField_isCoherent_iff_isQuasicoherent
-    (k : Type u) [Field k] {X : Scheme.{u}} [IsNoetherian X] (f : X ⟶ Spec (.of k)) (d : ℕ) :
-    (∀ (F : X.Modules) [F.IsCoherent], IsZero (cohomologyOverField k f F d)) ↔
+    (k : Type u) [Field k] {X : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsNoetherian X] (f : X ⟶ AlgebraicGeometry.Spec (.of k)) (d : ℕ) :
+    (∀ (F : X.Modules) [(Root.SheafOfModules.IsCoherent F)], IsZero (cohomologyOverField k f F d)) ↔
     (∀ (F : X.Modules) [F.IsQuasicoherent], IsZero (cohomologyOverField k f F d)) := by
   exact forall_isCoherent_iff_isQuasicoherent_of_iff
     (fun F => (isZero_cohomologyOverField_iff_isZero_hgroup k f (i := d) F).symm)
@@ -181,7 +183,7 @@ any `Ext` universe, vanishes exactly when `Hgroup X.ringCatSheaf ⊤ d F` does. 
 `Stacks.Cohomology.ModuleComparison.isZero_schemeHgroupTop_iff_subsingleton_sheafH` is at the
 `Ext` universe `u`, which exists by `hasExt_of_enoughInjectives`, and `Abelian.Ext.chgUniv`
 moves the vanishing to the universe `w'`. -/
-private theorem subsingleton_sheafH_iff_isZero_hgroup_top (X : Scheme.{u})
+private theorem subsingleton_sheafH_iff_isZero_hgroup_top (X : AlgebraicGeometry.Scheme.{u})
     [HasSheafify (Opens.grothendieckTopology X) AddCommGrpCat.{u}]
     [HasExt.{w'} (Sheaf (Opens.grothendieckTopology X) AddCommGrpCat.{u})]
     (d : ℕ) (F : X.Modules) :
@@ -199,11 +201,11 @@ quasi-coherent `𝒪_X`-module `F`. The `Ext` universe `w'` is arbitrary.
 The source states this for `X` separated of finite type over a field and `d = dim X`; its proof
 uses neither. -/
 theorem forall_subsingleton_sheafH_isCoherent_iff_isQuasicoherent
-    (X : Scheme.{u}) [IsNoetherian X]
+    (X : AlgebraicGeometry.Scheme.{u}) [AlgebraicGeometry.IsNoetherian X]
     [HasSheafify (Opens.grothendieckTopology X) AddCommGrpCat.{u}]
     [HasExt.{w'} (Sheaf (Opens.grothendieckTopology X) AddCommGrpCat.{u})]
     (d : ℕ) :
-    (∀ (F : X.Modules) [F.IsCoherent],
+    (∀ (F : X.Modules) [(Root.SheafOfModules.IsCoherent F)],
       Subsingleton (Sheaf.H.{w', u} ((SheafOfModules.toSheaf X.ringCatSheaf).obj F) d)) ↔
     (∀ (F : X.Modules) [F.IsQuasicoherent],
       Subsingleton (Sheaf.H.{w', u} ((SheafOfModules.toSheaf X.ringCatSheaf).obj F) d)) := by
@@ -214,3 +216,4 @@ theorem forall_subsingleton_sheafH_isCoherent_iff_isQuasicoherent
 end
 
 end AlgebraicGeometry
+end Stacks

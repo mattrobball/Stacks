@@ -56,16 +56,18 @@ inside `(⋀ⁿ F)_y` is the image of `⋀ⁿ_{𝒪_{X,x}} F_x` inside `⋀ⁿ_{
 * [Stacks Project, Tag 01CG](https://stacks.math.columbia.edu/tag/01CG)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory Opposite TopologicalSpace
+open _root_.CategoryTheory Opposite _root_.TopologicalSpace
 open Stacks.ModuleStalkSpecialization
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
-variable {X : Scheme.{u}}
+variable {X : AlgebraicGeometry.Scheme.{u}}
 
 /-- The scalar tower `𝒪_{X,x} → 𝒪_{X,y} → F_y` for a specialization `y ⤳ x`: the action of
 `𝒪_{X,x}` on `F_y` is by definition the action through the comparison of local rings. -/
@@ -94,6 +96,7 @@ theorem exists_germ_eq_of_fin (F : X.Modules) (x : X) {n : ℕ} (v : Fin n → F
   exact hs i
 
 namespace Scheme.Modules
+open scoped _root_.AlgebraicGeometry.Scheme _root_.AlgebraicGeometry.Scheme.Modules
 
 /-- The stalk of the `n`-th exterior power of an `𝒪_X`-module is the `n`-th exterior power of
 its stalk: `SheafOfModules.exteriorPowerStalkEquiv` at the exterior algebra
@@ -234,3 +237,4 @@ end Scheme.Modules
 end AlgebraicGeometry
 
 end
+end Stacks

@@ -67,7 +67,9 @@ clause can rule out.
 
 @[expose] public section
 
+namespace Stacks
 namespace CategoryTheory.SplittingCounterexample
+open scoped _root_.CategoryTheory
 
 /-- The base: one object and one morphism. Being a structure with no fields it has definitional
 eta, which is what makes every object and every morphism of the base literally the same one. -/
@@ -80,19 +82,19 @@ structure Ob : Type where
 
 /-- One object, one morphism. So the only composable pair of morphisms of the base is `(𝟙, 𝟙)`, and
 the condition of Stacks 02XX has `(𝟙 ∘ 𝟙)^* = 𝟙^* ∘ 𝟙^*` as its only instance. -/
-instance categoryPt : Category.{0} Pt where
+instance categoryPt : CategoryTheory.Category.{0} Pt where
   Hom _ _ := PUnit
   id _ := ⟨⟩
   comp _ _ := ⟨⟩
 
 /-- Two objects, exactly one morphism between any two of them. -/
-instance categoryOb : Category.{0} Ob where
+instance categoryOb : CategoryTheory.Category.{0} Ob where
   Hom _ _ := PUnit
   id _ := ⟨⟩
   comp _ _ := ⟨⟩
 
 /-- Every morphism of `Ob` is an isomorphism, there being only one in each direction. -/
-instance obIsIso {x y : Ob} (φ : x ⟶ y) : IsIso φ := ⟨⟨⟩, rfl, rfl⟩
+instance obIsIso {x y : Ob} (φ : x ⟶ y) : CategoryTheory.IsIso φ := ⟨⟨⟩, rfl, rfl⟩
 
 /-- The projection collapsing the two objects of `Ob`. -/
 def proj : Ob ⥤ Pt where
@@ -101,23 +103,23 @@ def proj : Ob ⥤ Pt where
 
 /-- Since the base has a single morphism, every morphism of `Ob` lies over it. -/
 instance isHomLift {R S : Pt} (f : R ⟶ S) {x y : Ob} (φ : x ⟶ y) : proj.IsHomLift f φ :=
-  IsHomLift.map proj φ
+  CategoryTheory.IsHomLift.map proj φ
 
 /-- Every morphism of `Ob` is strongly cartesian over the unique morphism of the base, being an
 isomorphism lying over it. -/
 instance isStronglyCartesian {R S : Pt} (f : R ⟶ S) {x y : Ob} (φ : x ⟶ y) :
     proj.IsStronglyCartesian f φ :=
-  Functor.IsStronglyCartesian.of_isIso proj f φ
+  CategoryTheory.Functor.IsStronglyCartesian.of_isIso proj f φ
 
 /-- The fibres of `proj` have at most one morphism between any two objects, so every equation
 between morphisms of a fibre holds. -/
 instance fiberHomSubsingleton {U : Pt} (x y : proj.Fiber U) : Subsingleton (x ⟶ y) :=
-  ⟨fun _ _ => Functor.Fiber.hom_ext rfl⟩
+  ⟨fun _ _ => CategoryTheory.Functor.Fiber.hom_ext rfl⟩
 
 /-- The choice of pullbacks that always chooses the object with tag `true`, together with the
 unique morphism from it. Any assignment at all is a choice of pullbacks here, every morphism of
 `Ob` being strongly cartesian. -/
-def choice : proj.ChoiceOfPullbacks where
+def choice : (Functor.ChoiceOfPullbacks proj) where
   obj _ _ := ⟨⟨true⟩, rfl⟩
   map _ _ := ⟨⟩
   isStronglyCartesian f _ := isStronglyCartesian f _
@@ -135,14 +137,14 @@ lemma choice_obj {V U : Pt} (f : V ⟶ U) (x : proj.Fiber U) :
 `(𝟙 ∘ 𝟙)^* = 𝟙^* ∘ 𝟙^*`, and both sides send every object to the object with tag `true` and every
 morphism to the unique morphism. -/
 lemma choice_compatibleWithComp : choice.CompatibleWithComp := fun _ _ =>
-  Functor.ext (fun _ => rfl) fun _ _ _ => Subsingleton.elim _ _
+  CategoryTheory.Functor.ext (fun _ => rfl) fun _ _ _ => Subsingleton.elim _ _
 
 /-- `choice` is not a splitting: `𝟙^*` sends the object with tag `false` to the object with tag
 `true`, so it is not the identity functor. -/
 lemma choice_not_isSplitting : ¬ choice.IsSplitting := by
   intro h
   have key : (⟨⟨true⟩, rfl⟩ : proj.Fiber ⟨⟩) = ⟨⟨false⟩, rfl⟩ :=
-    Functor.congr_obj (h.pullbackFunctor_id ⟨⟩) _
+    CategoryTheory.Functor.congr_obj (h.pullbackFunctor_id ⟨⟩) _
   exact absurd (congrArg (fun z : proj.Fiber ⟨⟩ => z.val.tag) key) (by decide)
 
 /-- **The literal condition of Stacks 02XX does not imply the unit law `𝟙^* = 𝟭`.** `choice` is a
@@ -179,8 +181,9 @@ The correct repair therefore has to constrain the lifts, not the functors; see
 -/
 
 namespace CategoryTheory.SplitCleavageCounterexample
+open scoped _root_.CategoryTheory
 
-open Opposite Pseudofunctor Pseudofunctor.CoGrothendieck
+open Opposite _root_.CategoryTheory.Pseudofunctor _root_.CategoryTheory.Pseudofunctor.CoGrothendieck
 
 /-- `ℤ/4` written multiplicatively: the automorphism group of the total category. -/
 abbrev Cyc4 := Multiplicative (ZMod 4)
@@ -195,13 +198,13 @@ abbrev red : ZMod 4 →+ ZMod 2 := (ZMod.castHom (by decide) (ZMod 2)).toAddMono
 abbrev redMul : Cyc4 →* Cyc2 := AddMonoidHom.toMultiplicative red
 
 /-- The total category: one object, automorphism group `ℤ/4`. -/
-abbrev Tot := SingleObj Cyc4
+abbrev Tot := CategoryTheory.SingleObj Cyc4
 
 /-- The base: one object, automorphism group `ℤ/2`. -/
-abbrev Bse := SingleObj Cyc2
+abbrev Bse := CategoryTheory.SingleObj Cyc2
 
 /-- The projection, i.e. the non-split central extension `ℤ/4 ↠ ℤ/2` read as a functor. -/
-def proj : Tot ⥤ Bse := SingleObj.mapHom _ _ redMul
+def proj : Tot ⥤ Bse := CategoryTheory.SingleObj.mapHom _ _ redMul
 
 /-- `proj` acts on morphisms as the reduction `redMul`. -/
 @[simp] lemma proj_map {x y : Tot} (φ : x ⟶ y) : proj.map φ = redMul φ := rfl
@@ -236,7 +239,7 @@ instance isHomLiftSecHom {V U : Bse} (f : V ⟶ U) (x y : Tot) :
 of the base that it lifts. -/
 instance isStronglyCartesianSecHom {V U : Bse} (f : V ⟶ U) (x y : Tot) :
     proj.IsStronglyCartesian f (secHom f x y) :=
-  Functor.IsStronglyCartesian.of_isIso proj f _
+  CategoryTheory.Functor.IsStronglyCartesian.of_isIso proj f _
 
 /-- Each fibre of `proj` has at most one object, the total category having only one. -/
 instance fiberSubsingleton (U : Bse) : Subsingleton (proj.Fiber U) :=
@@ -244,12 +247,12 @@ instance fiberSubsingleton (U : Bse) : Subsingleton (proj.Fiber U) :=
 
 /-- The choice of pullbacks given by the section `sec`: since every morphism of the total category
 is strongly cartesian, any section at all will do. -/
-def cleaving : proj.ChoiceOfPullbacks where
-  obj _ _ := ⟨SingleObj.star Cyc4, Subsingleton.elim _ _⟩
+def cleaving : (Functor.ChoiceOfPullbacks proj) where
+  obj _ _ := ⟨CategoryTheory.SingleObj.star Cyc4, Subsingleton.elim _ _⟩
   map f _ := secHom f _ _
   isStronglyCartesian f _ := isStronglyCartesianSecHom f _ _
 
-attribute [local implicit_reducible] Functor.Fiber Functor.Fiber.fiberInclusion
+attribute [local implicit_reducible] CategoryTheory.Functor.Fiber CategoryTheory.Functor.Fiber.fiberInclusion
   Functor.ChoiceOfPullbacks.pullbackFunctor cleaving proj
 
 /-- The chosen pullback morphism of `cleaving` over `f` is `secHom f`. -/
@@ -259,17 +262,17 @@ attribute [local implicit_reducible] Functor.Fiber Functor.Fiber.fiberInclusion
 /-- Every pullback functor of `cleaving` is the identity on morphisms: the extension is central, so
 conjugation by the chosen lift is trivial. -/
 lemma cleaving_homMap_val {V U : Bse} (f : V ⟶ U) {x x' : proj.Fiber U} (α : x ⟶ x') :
-    Functor.Fiber.fiberInclusion.map (cleaving.homMap f α) =
-      Functor.Fiber.fiberInclusion.map α := by
+    CategoryTheory.Functor.Fiber.fiberInclusion.map (cleaving.homMap f α) =
+      CategoryTheory.Functor.Fiber.fiberInclusion.map α := by
   have h := cleaving.homMap_fac f α
-  simp only [cleaving_map, SingleObj.comp_as_mul, secHom] at h
+  simp only [cleaving_map, CategoryTheory.SingleObj.comp_as_mul, secHom] at h
   exact mul_left_cancel (a := sec f) (by rw [h, mul_comm])
 
 /-- Every object of the total category is `star`, so every `eqToHom` in it is an identity. -/
-lemma eqToHom_tot {x y : Tot} (h : x = y) : eqToHom h = 𝟙 x := by subst h; rfl
+lemma eqToHom_tot {x y : Tot} (h : x = y) : CategoryTheory.eqToHom h = 𝟙 x := by subst h; rfl
 
 /-- Likewise in the base. -/
-lemma eqToHom_bse {x y : Bse} (h : x = y) : eqToHom h = 𝟙 x := by subst h; rfl
+lemma eqToHom_bse {x y : Bse} (h : x = y) : CategoryTheory.eqToHom h = 𝟙 x := by subst h; rfl
 
 /-- `ℤ/4` has no element of order dividing two above the generator of `ℤ/2`: this is exactly the
 non-splitness of the extension. -/
@@ -278,13 +281,13 @@ lemma no_order_two_lift : ∀ n : ZMod 4, n + n = 0 → red n ≠ 1 := by decide
 /-- The pullback functors of `cleaving` satisfy the unit law `𝟙^* = 𝟭` on the nose. -/
 lemma cleaving_pullbackFunctor_id (U : Bse) :
     cleaving.pullbackFunctor (𝟙 U) = 𝟭 (proj.Fiber U) :=
-  Functor.ext (fun _ => rfl) fun _ _ _ =>
-    Functor.Fiber.hom_ext (by simp [cleaving_homMap_val])
+  CategoryTheory.Functor.ext (fun _ => rfl) fun _ _ _ =>
+    CategoryTheory.Functor.Fiber.hom_ext (by simp [cleaving_homMap_val])
 
 /-- The pullback functors of `cleaving` satisfy `(f ∘ g)^* = g^* ∘ f^*` on the nose. -/
 lemma cleaving_compatibleWithComp : cleaving.CompatibleWithComp := fun _ _ =>
-  Functor.ext (fun _ => rfl) fun _ _ _ =>
-    Functor.Fiber.hom_ext (by simp [cleaving_homMap_val])
+  CategoryTheory.Functor.ext (fun _ => rfl) fun _ _ _ =>
+    CategoryTheory.Functor.Fiber.hom_ext (by simp [cleaving_homMap_val])
 
 /-- `cleaving` satisfies the unit law and the composition law for pullback functors, i.e. it is a
 splitting in the sense of `CategoryTheory.Functor.ChoiceOfPullbacks.IsSplitting`. -/
@@ -305,31 +308,31 @@ lemma gen_mul_gen : gen * gen = 1 :=
 /-- `CategoryTheory.SplitCleavageCounterexample.baseGenHom` composed with itself is the
 identity. -/
 lemma baseGenHom_comp (x : Bse) : baseGenHom x x ≫ baseGenHom x x = 𝟙 x := by
-  rw [SingleObj.comp_as_mul, SingleObj.id_as_one]; exact gen_mul_gen
+  rw [CategoryTheory.SingleObj.comp_as_mul, CategoryTheory.SingleObj.id_as_one]; exact gen_mul_gen
 
 set_option backward.isDefEq.respectTransparency false in
 /-- `proj` is not split: an isomorphism over the base with `𝒮_F` would produce an endomorphism of
 order dividing two over the generator of `ℤ/2`, and `ℤ/4` has none. -/
-theorem not_isSplitFibered : ¬ proj.IsSplitFibered := by
+theorem not_isSplitFibered : ¬ (Functor.IsSplitFibered proj) := by
   rintro ⟨-, F, Gf, Hf, hGH, hHG⟩
-  have hTot : Subsingleton (BasedCategory.ofFunctor proj).obj := inferInstanceAs (Subsingleton Tot)
+  have hTot : Subsingleton (CategoryTheory.BasedCategory.ofFunctor proj).obj := inferInstanceAs (Subsingleton Tot)
   have hsub : Subsingleton (∫ᶜ F.toPseudofunctor') := ⟨fun X Y =>
-    (Functor.congr_obj hHG X).symm.trans <|
-      (congrArg Gf.toFunctor.obj (Subsingleton.elim _ _)).trans (Functor.congr_obj hHG Y)⟩
-  set X₀ : ∫ᶜ F.toPseudofunctor' := Gf.toFunctor.obj (SingleObj.star Cyc4)
+    (CategoryTheory.Functor.congr_obj hHG X).symm.trans <|
+      (congrArg Gf.toFunctor.obj (Subsingleton.elim _ _)).trans (CategoryTheory.Functor.congr_obj hHG Y)⟩
+  set X₀ : ∫ᶜ F.toPseudofunctor' := Gf.toFunctor.obj (CategoryTheory.SingleObj.star Cyc4)
   have hfib (y y' : F.toPseudofunctor'.obj ⟨op X₀.base⟩) : y = y' := by
     simpa using (hsub.elim _ _ : (⟨X₀.base, y⟩ : ∫ᶜ F.toPseudofunctor') = ⟨X₀.base, y'⟩)
-  let w : X₀ ⟶ X₀ := { base := baseGenHom X₀.base X₀.base, fiber := eqToHom (hfib _ _) }
+  let w : X₀ ⟶ X₀ := { base := baseGenHom X₀.base X₀.base, fiber := CategoryTheory.eqToHom (hfib _ _) }
   have hw : w ≫ w = 𝟙 X₀ := by
     refine CoGrothendieck.Hom.ext _ _ (baseGenHom_comp X₀.base) ?_
-    simp [w, Cat.Hom₂.eqToHom_toNatTrans, eqToHom_map]
+    simp [w, CategoryTheory.Cat.Hom₂.eqToHom_toNatTrans, CategoryTheory.eqToHom_map]
   refine no_order_two_lift (Multiplicative.toAdd (Hf.toFunctor.map w)) ?_ ?_
   · have h2 : Hf.toFunctor.map w ≫ Hf.toFunctor.map w = 𝟙 _ := by
       rw [← Hf.toFunctor.map_comp, hw, Hf.toFunctor.map_id]
-    rw [SingleObj.comp_as_mul, SingleObj.id_as_one] at h2
+    rw [CategoryTheory.SingleObj.comp_as_mul, CategoryTheory.SingleObj.id_as_one] at h2
     exact congrArg Multiplicative.toAdd h2
-  · have hb := Functor.congr_hom Hf.w w
-    simp only [Functor.comp_map, eqToHom_bse, Category.id_comp, Category.comp_id] at hb
+  · have hb := CategoryTheory.Functor.congr_hom Hf.w w
+    simp only [CategoryTheory.Functor.comp_map, eqToHom_bse, CategoryTheory.Category.id_comp, CategoryTheory.Category.comp_id] at hb
     exact congrArg Multiplicative.toAdd hb
 
 /-- **The unit law does not repair Stacks 02XX.** `cleaving` is a choice of pullbacks for the
@@ -339,7 +342,8 @@ composition law `(f ∘ g)^* = g^* ∘ f^*` on the nose, and `proj` is neverthel
 the repair has to constrain the chosen cartesian lifts; see
 `CategoryTheory.Functor.ChoiceOfPullbacks.IsSplitCleavage`. -/
 theorem isSplitting_not_isSplitFibered :
-    cleaving.IsSplitting ∧ ¬ proj.IsSplitFibered :=
+    cleaving.IsSplitting ∧ ¬ (Functor.IsSplitFibered proj) :=
   ⟨cleaving_isSplitting, not_isSplitFibered⟩
 
 end CategoryTheory.SplitCleavageCounterexample
+end Stacks

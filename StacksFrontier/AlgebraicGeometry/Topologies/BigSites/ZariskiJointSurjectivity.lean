@@ -59,31 +59,33 @@ The transport to the slice `BigZariskiOver B S hS` is through
 * [Stacks Project, Tag 09XN](https://stacks.math.columbia.edu/tag/09XN)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- Open immersions of schemes, packaged as a morphism property. This is the property whose
 covering families are the Zariski covering families selected by a big Zariski site, named so
 that `AlgebraicGeometry.Scheme.ofArrows_mem_precoverage_iff` can be instantiated at it without
 repeating the ascription that disambiguates `Scheme` from
 `AlgebraicGeometry.BigZariskiSite.Schemes`. -/
-private abbrev openImmersions : MorphismProperty Scheme.{u} := @IsOpenImmersion
+private abbrev openImmersions : MorphismProperty AlgebraicGeometry.Scheme.{u} := @AlgebraicGeometry.IsOpenImmersion
 
 /-- A family of morphisms of schemes belongs to Mathlib's Zariski pretopology exactly when it
 is jointly surjective on points and consists of open immersions. The Zariski pretopology has
 the same covering families as the Zariski precoverage, so this is
 `AlgebraicGeometry.Scheme.ofArrows_mem_precoverage_iff` at `@IsOpenImmersion`. -/
 @[sga "3 IV 6.1" "partial", sga "4 VII 4.2" "partial"]
-private lemma ofArrows_mem_zariskiPretopology_iff {S : Scheme.{u}} {ι : Type*}
-    {X : ι → Scheme.{u}} {f : ∀ i, X i ⟶ S} :
-    Presieve.ofArrows X f ∈ Scheme.zariskiPretopology S ↔
-      (∀ x, ∃ i, x ∈ Set.range (f i)) ∧ ∀ i, IsOpenImmersion (f i) :=
-  Scheme.ofArrows_mem_precoverage_iff (P := openImmersions.{u})
+private lemma ofArrows_mem_zariskiPretopology_iff {S : AlgebraicGeometry.Scheme.{u}} {ι : Type*}
+    {X : ι → AlgebraicGeometry.Scheme.{u}} {f : ∀ i, X i ⟶ S} :
+    Presieve.ofArrows X f ∈ AlgebraicGeometry.Scheme.zariskiPretopology S ↔
+      (∀ x, ∃ i, x ∈ Set.range (f i)) ∧ ∀ i, AlgebraicGeometry.IsOpenImmersion (f i) :=
+  AlgebraicGeometry.Scheme.ofArrows_mem_precoverage_iff (P := openImmersions.{u})
 
 /-! ### Covering sieves of a big Zariski site are jointly surjective -/
 
@@ -119,7 +121,7 @@ public theorem BigZariskiSite.exists_mem_arrows_mem_range (B : BigZariskiSite.{u
   | pullback X T _ Y f ih =>
       intro y
       obtain ⟨Z, g, hg, z, hz⟩ := ih (B.inclusion.map f y)
-      obtain ⟨p, hp₁, -⟩ := Scheme.exists_preimage_of_isPullback
+      obtain ⟨p, hp₁, -⟩ := AlgebraicGeometry.Scheme.exists_preimage_of_isPullback
         ((IsPullback.of_hasPullback f g).map B.inclusion) y z hz.symm
       exact ⟨Limits.pullback f g, Limits.pullback.fst f g,
         by simpa [Limits.pullback.condition] using T.downward_closed hg (pullback.snd f g),
@@ -129,14 +131,14 @@ public theorem BigZariskiSite.exists_mem_arrows_mem_range (B : BigZariskiSite.{u
       obtain ⟨Z, g, hg, z, hz⟩ := ih₁ x
       obtain ⟨W, h, hh, w, hw⟩ := ih₂ hg z
       refine ⟨W, h ≫ g, hh, w, ?_⟩
-      rw [B.inclusion.map_comp, Scheme.Hom.comp_apply, hw, hz]
+      rw [B.inclusion.map_comp, AlgebraicGeometry.Scheme.Hom.comp_apply, hw, hz]
 
 /-- **Every covering sieve of the big Zariski site over `S` is jointly surjective on points.**
 This is `AlgebraicGeometry.BigZariskiSite.exists_mem_arrows_mem_range` read in the slice,
 through the identification `AlgebraicGeometry.BigZariskiOver.topology_eq_over` of the topology
 of the slice with the induced topology of `CategoryTheory.GrothendieckTopology.over`. -/
 public theorem BigZariskiOver.exists_mem_arrows_mem_range (B : BigZariskiSite.{u})
-    (S : Scheme.{u}) (hS : B.Contains S) {X : BigZariskiOver B S hS} {R : Sieve X}
+    (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S) {X : BigZariskiOver B S hS} {R : Sieve X}
     (hR : R ∈ BigZariskiOver.topology B S hS X) (x : B.inclusion.obj X.left) :
     ∃ (Y : BigZariskiOver B S hS) (f : Y ⟶ X), R.arrows f ∧
       x ∈ Set.range (B.inclusion.map f.left) := by
@@ -159,14 +161,14 @@ equal to arrows of the given family, which is what makes the presieve comparison
 nose. -/
 private theorem BigZariskiSite.exists_isCovering_le (B : BigZariskiSite.{u}) {X : B.Schemes}
     (E : PreZeroHypercover.{u + 1} X)
-    (hopen : ∀ i, IsOpenImmersion (B.inclusion.map (E.f i)))
+    (hopen : ∀ i, AlgebraicGeometry.IsOpenImmersion (B.inclusion.map (E.f i)))
     (hE : ∀ x : B.inclusion.obj X, ∃ i, x ∈ Set.range (B.inclusion.map (E.f i))) :
     ∃ E' : PreZeroHypercover.{u + 1} X, B.IsCovering ⟨X, E'⟩ ∧ E'.presieve₀ ≤ E.presieve₀ := by
   obtain ⟨⟨V, F⟩, hF, hV, hce⟩ := B.covering_representative ⟨X, E⟩
     (ofArrows_mem_zariskiPretopology_iff.2 ⟨hE, hopen⟩)
   dsimp only at hV hce
   subst hV
-  replace hce : PreZeroHypercover.CombinatoriallyEquivalent E F := hce
+  replace hce : CategoryTheory.PreZeroHypercover.CombinatoriallyEquivalent E F := hce
   obtain ⟨β, hX, hf⟩ := hce.2
   refine ⟨⟨F.I₀, fun j ↦ E.X (β j), fun j ↦ E.f (β j)⟩, ⟨?_, hF.2⟩, ?_⟩
   · refine ofArrows_mem_zariskiPretopology_iff.2 ⟨fun x ↦ ?_, fun j ↦ hopen (β j)⟩
@@ -188,7 +190,7 @@ arrows. -/
 public theorem BigZariskiSite.mem_topology_of_jointlySurjective (B : BigZariskiSite.{u})
     {X : B.Schemes} {R : Sieve X}
     (hR : ∀ x : B.inclusion.obj X, ∃ (Y : B.Schemes) (g : Y ⟶ X), R g ∧
-      IsOpenImmersion (B.inclusion.map g) ∧ x ∈ Set.range (B.inclusion.map g)) :
+      AlgebraicGeometry.IsOpenImmersion (B.inclusion.map g) ∧ x ∈ Set.range (B.inclusion.map g)) :
     R ∈ B.grothendieckTopology X := by
   choose Y g hg hgo hx using hR
   obtain ⟨E', hE', hle⟩ := B.exists_isCovering_le
@@ -207,9 +209,9 @@ covering sieve of the big Zariski site over `S`.** This is
 `CategoryTheory.Sieve.overEquiv` image of the generated sieve is the sieve generated by the
 underlying family of morphisms of `B`. -/
 public theorem BigZariskiOver.generate_ofArrows_mem_topology (B : BigZariskiSite.{u})
-    (S : Scheme.{u}) (hS : B.Contains S) {X : BigZariskiOver B S hS} {K : Type*}
+    (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S) {X : BigZariskiOver B S hS} {K : Type*}
     (V : K → BigZariskiOver B S hS) (v : ∀ k, V k ⟶ X)
-    (hopen : ∀ k, IsOpenImmersion (B.inclusion.map (v k).left))
+    (hopen : ∀ k, AlgebraicGeometry.IsOpenImmersion (B.inclusion.map (v k).left))
     (hsurj : ∀ y : B.inclusion.obj X.left, ∃ k, y ∈ Set.range (B.inclusion.map (v k).left)) :
     Sieve.generate (Presieve.ofArrows V v) ∈ BigZariskiOver.topology B S hS X := by
   rw [BigZariskiOver.topology_eq_over B ⟨S, hS⟩, GrothendieckTopology.mem_over_iff,
@@ -223,3 +225,4 @@ public theorem BigZariskiOver.generate_ofArrows_mem_topology (B : BigZariskiSite
 end AlgebraicGeometry
 
 end
+end Stacks

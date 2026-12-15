@@ -31,17 +31,19 @@ Provisional.
 * [Stacks Project, Tag 03DX](https://stacks.math.columbia.edu/tag/03DX)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
   CategoryTheory.Pseudofunctor.LocallyDiscreteOpToCat
   CategoryTheory.Pseudofunctor.DescentData'
 
 universe u w
 
 namespace AlgebraicGeometry.BigFppfOver
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 variable {I : Type w} (G : SheafOfModules.{u} (structureSheaf B S hS))
   (X : I → BigFppfOver B S hS) (F : ∀ i, (objScheme B S hS (X i)).Modules)
@@ -96,3 +98,4 @@ public theorem memberDatumCompCondition (i₁ i₂ i₃ : I) :
 end AlgebraicGeometry.BigFppfOver
 
 end
+end Stacks

@@ -51,15 +51,17 @@ schemes is a closed immersion.
 * [Stacks Project, Tag 0ARJ](https://stacks.math.columbia.edu/tag/0ARJ)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- Pullbacks of presheaves on the big fppf site over `S` (instance search times out without
 this shortcut; a local instance below). -/
@@ -101,13 +103,13 @@ theorem chart_comp_fst_eq_snd_of_discreteValuativeUniqueness
     (hsq : IsPullback p (yoneda.map π) (pullback.diagonal f) chart)
     (hu : ∀ q : ValuativeSquare f, IsDiscreteValuationRing q.R → Subsingleton q.Lift)
     {R K : Type u} [CommRing R] [IsDomain R] [ValuationRing R] [Field K] [Algebra R K]
-    [IsFractionRing R K] (hDVR : IsDiscreteValuationRing R) (hR : B.Contains (Spec (.of R)))
-    (hK : B.Contains (Spec (.of K))) (base : Spec (.of R) ⟶ S)
+    [IsFractionRing R K] (hDVR : IsDiscreteValuationRing R) (hR : B.Contains (AlgebraicGeometry.Spec (.of R)))
+    (hK : B.Contains (AlgebraicGeometry.Spec (.of K))) (base : AlgebraicGeometry.Spec (.of R) ⟶ S)
     (aV : siteObject B S hS hR base ⟶ V)
-    (kW : siteObject B S hS hK (Spec.map (CommRingCat.ofHom (algebraMap R K)) ≫ base) ⟶ W)
-    (hw : (Over.homMk (ObjectProperty.homMk (Spec.map (CommRingCat.ofHom (algebraMap R K))) :
+    (kW : siteObject B S hS hK (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap R K)) ≫ base) ⟶ W)
+    (hw : (Over.homMk (ObjectProperty.homMk (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap R K))) :
         B.obj hK ⟶ B.obj hR) :
-      siteObject B S hS hK (Spec.map (CommRingCat.ofHom (algebraMap R K)) ≫ base) ⟶
+      siteObject B S hS hK (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap R K)) ≫ base) ⟶
         siteObject B S hS hR base) ≫ aV = kW ≫ π) :
     yoneda.map aV ≫ chart ≫ pullback.fst f f = yoneda.map aV ≫ chart ≫ pullback.snd f f := by
   have hproj (k : Limits.pullback f f ⟶ X) (hk : pullback.diagonal f ≫ k = 𝟙 X) :
@@ -141,29 +143,29 @@ theorem hasLift_of_isPullback_diagonal_of_discreteValuativeUniqueness
     (hsq : IsPullback p (yoneda.map π) (pullback.diagonal f) chart)
     [hπ : Mono ((BigFppfOver.toScheme B S hS).map π)]
     (hu : ∀ q : ValuativeSquare f, IsDiscreteValuationRing q.R → Subsingleton q.Lift)
-    (D : ValuativeCommSq ((BigFppfOver.toScheme B S hS).map π))
-    (hDVR : IsDiscreteValuationRing D.R) (hR : B.Contains (Spec (.of D.R)))
-    (hK : B.Contains (Spec (.of D.K))) : D.commSq.HasLift := by
+    (D : AlgebraicGeometry.ValuativeCommSq ((BigFppfOver.toScheme B S hS).map π))
+    (hDVR : IsDiscreteValuationRing D.R) (hR : B.Contains (AlgebraicGeometry.Spec (.of D.R)))
+    (hK : B.Contains (AlgebraicGeometry.Spec (.of D.K))) : D.commSq.HasLift := by
   have hWhom : (B.inclusion).map W.hom =
       (BigFppfOver.toScheme B S hS).map π ≫ (B.inclusion).map V.hom := by
     conv_lhs => rw [← Over.w π]
     exact (B.inclusion).map_comp _ _
-  let baseR : Spec (.of D.R) ⟶ S := D.i₂ ≫ (B.inclusion).map V.hom
+  let baseR : AlgebraicGeometry.Spec (.of D.R) ⟶ S := D.i₂ ≫ (B.inclusion).map V.hom
   let aV : siteObject B S hS hR baseR ⟶ V :=
     Over.homMk (ObjectProperty.homMk D.i₂ : B.obj hR ⟶ V.left) rfl
-  let kW : siteObject B S hS hK (Spec.map (CommRingCat.ofHom (algebraMap D.R D.K)) ≫ baseR) ⟶
+  let kW : siteObject B S hS hK (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap D.R D.K)) ≫ baseR) ⟶
       W :=
     Over.homMk (ObjectProperty.homMk D.i₁ : B.obj hK ⟶ W.left) (by
       apply ObjectProperty.hom_ext
       change D.i₁ ≫ (B.inclusion).map W.hom =
-        Spec.map (CommRingCat.ofHom (algebraMap D.R D.K)) ≫ baseR
+        AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap D.R D.K)) ≫ baseR
       rw [hWhom, ← Category.assoc, D.commSq.w, Category.assoc])
   obtain ⟨m, hmπ⟩ := exists_comp_eq_of_isPullback_diagonal B S hS hsq aV
     (chart_comp_fst_eq_snd_of_discreteValuativeUniqueness B S hS hsq hu hDVR hR hK baseR aV kW
       (by
         apply Over.OverMorphism.ext
         apply ObjectProperty.hom_ext
-        change Spec.map (CommRingCat.ofHom (algebraMap D.R D.K)) ≫ D.i₂ =
+        change AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap D.R D.K)) ≫ D.i₂ =
           D.i₁ ≫ (BigFppfOver.toScheme B S hS).map π
         exact D.commSq.w.symm))
   have hlφ : (BigFppfOver.toScheme B S hS).map m ≫ (BigFppfOver.toScheme B S hS).map π =
@@ -182,7 +184,7 @@ is separated. -/
 theorem isSeparated_of_isQuasiSeparated_of_discreteValuativeUniqueness
     {X Y : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (hX : IsAlgebraicSpace B S hS X)
     (hY : IsAlgebraicSpace B S hS Y) (f : X ⟶ Y)
-    (hNoeth : HasEtaleLocalProperty B S hS Y (fun T : Scheme.{u} ↦ IsLocallyNoetherian T))
+    (hNoeth : HasEtaleLocalProperty B S hS Y (fun T : AlgebraicGeometry.Scheme.{u} ↦ AlgebraicGeometry.IsLocallyNoetherian T))
     (hft : IsLocallyOfFiniteType B S hS f) (hqs : IsQuasiSeparated B S hS f)
     (hu : ∀ q : ValuativeSquare f, IsDiscreteValuationRing q.R → Subsingleton q.Lift) :
     IsSeparated B S hS f := by
@@ -195,9 +197,9 @@ theorem isSeparated_of_isQuasiSeparated_of_discreteValuativeUniqueness
     (pullback.fst f f ≫ f)
     (isLocallyOfFiniteType_comp B S hS hdAlg hX hY _ f hlftFst hft) hNoeth
   obtain ⟨V, chart, hchartSurj, hchartEtale⟩ := hdAlg.exists_atlas
-  have : IsLocallyNoetherian ((BigFppfOver.toScheme B S hS).obj V) :=
+  have : AlgebraicGeometry.IsLocallyNoetherian ((BigFppfOver.toScheme B S hS).obj V) :=
     (exists_atlas_iff_forall_etale B S hS (Limits.pullback f f)
-      (fun T : Scheme.{u} ↦ IsLocallyNoetherian T) hdAlg).mp hNoethSq V chart hchartEtale
+      (fun T : AlgebraicGeometry.Scheme.{u} ↦ AlgebraicGeometry.IsLocallyNoetherian T) hdAlg).mp hNoethSq V chart hchartEtale
   set W := hRep.pullback chart
   set p : yoneda.obj W ⟶ X := hRep.fst chart
   set π : W ⟶ V := hRep.snd chart
@@ -208,11 +210,11 @@ theorem isSeparated_of_isQuasiSeparated_of_discreteValuativeUniqueness
     (presheaf_monomorphisms_pullbackDiagonal B S hS f hX).property chart p π hsq
   have : _root_.AlgebraicGeometry.IsSeparated φ :=
     (presheaf_isSeparated_pullbackDiagonal B S hS f hX).property chart p π hsq
-  have : LocallyOfFiniteType φ :=
+  have : AlgebraicGeometry.LocallyOfFiniteType φ :=
     (presheaf_locallyOfFiniteType_pullbackDiagonal B S hS f hX).property chart p π hsq
-  have hlqf : LocallyQuasiFinite φ :=
+  have hlqf : AlgebraicGeometry.LocallyQuasiFinite φ :=
     ((presheaf_locallyQuasiFinite_pullbackDiagonal B S hS f hX).property chart p π hsq).2
-  have : QuasiCompact φ :=
+  have : AlgebraicGeometry.QuasiCompact φ :=
     (presheaf_quasiCompact_of_isQuasiCompact B S hS hRep hqs).property chart p π hsq
   have : _root_.AlgebraicGeometry.UniversallyClosed φ :=
     universallyClosed_of_contained_discreteValuativeCriterion B φ W.left.property
@@ -233,3 +235,4 @@ theorem isSeparated_of_isQuasiSeparated_of_discreteValuativeUniqueness
 end AlgebraicGeometry.Space
 
 end
+end Stacks

@@ -36,15 +36,17 @@ algebraic spaces, `AlgebraicGeometry.Space.formallySmooth_of_isSmooth_unconditio
 * `AlgebraicGeometry.Stack.isFormallySmoothOnObjects_of_isSmooth_unconditional`.
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Bicategory
+open _root_.CategoryTheory _root_.CategoryTheory.Bicategory
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 universe u w
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- A 1-morphism of algebraic stacks over `S` which is representable by algebraic spaces and
 passes the existential smooth-diagram test of Stacks 06FM at smoothness of morphisms of
@@ -54,7 +56,7 @@ By Stacks 06FM the existential test is the relative property of Stacks 03YK, so 
 change of the 1-morphism to an algebraic space over an object of the site is smooth, hence
 formally smooth by Stacks 04AM; that is formal smoothness on objects by Stacks 06D3. -/
 theorem isFormallySmoothOnObjects_of_isSmooth_unconditional
-    {𝒜 ℬ : CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS)}
+    {𝒜 ℬ : CategoryTheory.CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS)}
     (h𝒜 : IsAlgebraicStack.{u, w} B S hS 𝒜.val)
     (hℬ : IsAlgebraicStack.{u, w} B S hS ℬ.val)
     (g : 𝒜 ⟶ ℬ) (hrep : IsRepresentableByAlgebraicSpaces B S hS g.hom)
@@ -85,3 +87,4 @@ theorem isFormallySmoothOnObjects_of_isSmooth_unconditional
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

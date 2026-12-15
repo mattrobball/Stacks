@@ -90,15 +90,17 @@ anywhere, because that form of Stacks 0457 needs none.
 * [Stacks Project, Tag 06PJ](https://stacks.math.columbia.edu/tag/06PJ)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory Opposite
+open _root_.CategoryTheory Opposite
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 universe u t
 
-variable {C : BigFppfSite.{u}} {S : Scheme.{u}} {hS : C.Contains S}
+variable {C : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : C.Contains S}
   {A : AlgebraicSpaces C S hS}
 
 /-! ### Functoriality of the 1-morphism attached to a map of presheaves -/
@@ -202,8 +204,8 @@ theorem chartRelativeProperty_congr_twoIso
     ChartRelativeProperty C S hS P f' := by
   exact @relativeProperty_of_equivalences C S hS
     (schemeFibredCategory C S hS V) (schemeFibredCategory C S hS V)
-    (CatFiberedInGroupoids.mk (quotientStack G) (isFiberedInGroupoids_quotientStack G))
-    (CatFiberedInGroupoids.mk (quotientStack G) (isFiberedInGroupoids_quotientStack G))
+    (CategoryTheory.CatFiberedInGroupoids.mk (quotientStack G) (isFiberedInGroupoids_quotientStack G))
+    (CategoryTheory.CatFiberedInGroupoids.mk (quotientStack G) (isFiberedInGroupoids_quotientStack G))
     P f' f (BasedFunctor.id (schemeFibredCategory C S hS V).val)
     (BasedFunctor.id (quotientStack G)) e inferInstance inferInstance h
 
@@ -220,8 +222,8 @@ theorem chartRelativeProperty_of_comp_equivalence
     ChartRelativeProperty C S hS P f := by
   exact @relativeProperty_of_equivalences C S hS
     (schemeFibredCategory C S hS V) (schemeFibredCategory C S hS V)
-    (CatFiberedInGroupoids.mk (quotientStack H) (isFiberedInGroupoids_quotientStack H))
-    (CatFiberedInGroupoids.mk (quotientStack G) (isFiberedInGroupoids_quotientStack G))
+    (CategoryTheory.CatFiberedInGroupoids.mk (quotientStack H) (isFiberedInGroupoids_quotientStack H))
+    (CategoryTheory.CatFiberedInGroupoids.mk (quotientStack G) (isFiberedInGroupoids_quotientStack G))
     P f (BasedFunctor.comp f k) (BasedFunctor.id (schemeFibredCategory C S hS V).val) k
     (Iso.refl _) inferInstance hk h
 
@@ -260,9 +262,9 @@ theorem chartRelativeProperty_schemePresentationHom
   relativeProperty_of_equivalences C S hS P
     (𝒳' := schemeFibredCategory C S hS V)
     (𝒳 := liftedSpaceStack (Space.representedAlgebraicSpace C S hS V))
-    (𝒴' := CatFiberedInGroupoids.mk (quotientStack G)
+    (𝒴' := CategoryTheory.CatFiberedInGroupoids.mk (quotientStack G)
       (isFiberedInGroupoids_quotientStack G))
-    (𝒴 := CatFiberedInGroupoids.mk (quotientStack G)
+    (𝒴 := CategoryTheory.CatFiberedInGroupoids.mk (quotientStack G)
       (isFiberedInGroupoids_quotientStack G))
     (schemePresentationHom α)
     (liftedSpaceStackMap
@@ -323,15 +325,15 @@ theorem relativeProperty_quotientStackProjectionHom_of_schemePresentationHom
         (Category.id_comp (quotientStackProjectionHom H)))
   exact @relativeProperty_of_equivalences C S hS
     (liftedObjectSpace H) (liftedSpaceStack (Space.representedAlgebraicSpace C S hS V))
-    (CatFiberedInGroupoids.mk (quotientStack H) (isFiberedInGroupoids_quotientStack H))
-    (CatFiberedInGroupoids.mk (quotientStack H) (isFiberedInGroupoids_quotientStack H))
+    (CategoryTheory.CatFiberedInGroupoids.mk (quotientStack H) (isFiberedInGroupoids_quotientStack H))
+    (CategoryTheory.CatFiberedInGroupoids.mk (quotientStack H) (isFiberedInGroupoids_quotientStack H))
     P (quotientStackProjectionHom H).hom
     (liftedSpaceStackMap (X := Space.representedAlgebraicSpace C S hS V) (Y := H.objects)
       (eqToHom e.symm).hom ≫ quotientStackProjectionHom H).hom
     (liftedSpaceStackMap (X := H.objects)
       (Y := Space.representedAlgebraicSpace C S hS V) (eqToHom e).hom).hom
     (BasedFunctor.id (quotientStack H))
-    (eqToIso (congrArg (fun k : liftedObjectSpace H ⟶ CatFiberedInGroupoids.mk
+    (eqToIso (congrArg (fun k : liftedObjectSpace H ⟶ CategoryTheory.CatFiberedInGroupoids.mk
         (quotientStack H) (isFiberedInGroupoids_quotientStack H) => k.hom) hsq))
     hA inferInstance h1
 
@@ -451,3 +453,4 @@ noncomputable def schemePresentationHomQuotientStackMapIso
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

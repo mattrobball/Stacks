@@ -51,15 +51,17 @@ normalization (Stacks 0823), which is the form in which the library knows `Y'`:
 * [Stacks Project, Tag 05Z1](https://stacks.math.columbia.edu/tag/05Z1)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-! ### Factoring through the spectrum of a finite type algebra -/
 
@@ -71,7 +73,7 @@ is the scheme of an object `Z` of the site over `V`, compatibly with `Spec ρ`, 
 through `Z`. -/
 theorem exists_specFactorization_of_globalHom
     {W : AlgebraicSpaces B S hS} {V : BigFppfOver B S hS}
-    (hV : IsAffine ((BigFppfOver.toScheme B S hS).obj V))
+    (hV : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj V))
     (p : W.obj ⟶ yoneda.obj V) (C : Type u) [CommRing C]
     (ρ : Γ((BigFppfOver.toScheme B S hS).obj V, ⊤) →+* C) (hρ : RingHom.FiniteType ρ)
     (κ : C →+* globalFunctions B S hS W.obj)
@@ -79,19 +81,19 @@ theorem exists_specFactorization_of_globalHom
       (globalFunctionsChartRestriction B S hS W c).comp (κ.comp ρ) =
         ((BigFppfOver.toScheme B S hS).map (smallEtaleChartMapToBase B S hS p c)).appTop.hom) :
     ∃ (Z : BigFppfOver B S hS) (z : Z ⟶ V)
-      (e : Spec (CommRingCat.of C) ≅ (BigFppfOver.toScheme B S hS).obj Z)
+      (e : AlgebraicGeometry.Spec (CommRingCat.of C) ≅ (BigFppfOver.toScheme B S hS).obj Z)
       (π : W.obj ⟶ yoneda.obj Z),
       e.hom ≫ (BigFppfOver.toScheme B S hS).map z =
-          Spec.map (CommRingCat.ofHom ρ) ≫ ((BigFppfOver.toScheme B S hS).obj V).isoSpec.inv ∧
+          AlgebraicGeometry.Spec.map (CommRingCat.ofHom ρ) ≫ ((BigFppfOver.toScheme B S hS).obj V).isoSpec.inv ∧
         π ≫ yoneda.map z = p := by
   have := hV
-  have : LocallyOfFiniteType (Spec.map (CommRingCat.ofHom ρ)) :=
-    (HasRingHomProperty.Spec_iff (P := @LocallyOfFiniteType)).2 hρ
-  set zv : Spec (CommRingCat.of C) ⟶ (BigFppfOver.toScheme B S hS).obj V :=
-    Spec.map (CommRingCat.ofHom ρ) ≫ ((BigFppfOver.toScheme B S hS).obj V).isoSpec.inv
+  have : AlgebraicGeometry.LocallyOfFiniteType (AlgebraicGeometry.Spec.map (CommRingCat.ofHom ρ)) :=
+    (AlgebraicGeometry.HasRingHomProperty.Spec_iff (P := @AlgebraicGeometry.LocallyOfFiniteType)).2 hρ
+  set zv : AlgebraicGeometry.Spec (CommRingCat.of C) ⟶ (BigFppfOver.toScheme B S hS).obj V :=
+    AlgebraicGeometry.Spec.map (CommRingCat.ofHom ρ) ≫ ((BigFppfOver.toScheme B S hS).obj V).isoSpec.inv
     with hzvdef
-  have : LocallyOfFiniteType zv := by rw [hzvdef]; infer_instance
-  have : QuasiCompact zv := by rw [hzvdef]; infer_instance
+  have : AlgebraicGeometry.LocallyOfFiniteType zv := by rw [hzvdef]; infer_instance
+  have : AlgebraicGeometry.QuasiCompact zv := by rw [hzvdef]; infer_instance
   obtain ⟨Z, z, e, he⟩ := exists_siteObject_of_locallyOfFiniteType B S hS zv
   obtain ⟨π₀, hπ₀⟩ := exists_specMap_of_globalHom B S hS W C κ
   set c₀ := chosenAtlasPairTarget B S hS W
@@ -153,7 +155,7 @@ a left inverse. -/
 theorem injective_pullbackToGlobalFunctions_of_isRelativeNormalization
     (eY : yoneda.obj T ⟶ Y) [IsIso eY] (e : yoneda.obj T' ⟶ Y') [IsIso e] (p : T' ⟶ T)
     (hrel : IsRelativeNormalization B S hS F ν f')
-    (hT' : IsAffine ((BigFppfOver.toScheme B S hS).obj T'))
+    (hT' : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj T'))
     (hp : _root_.AlgebraicGeometry.IsIntegralHom ((BigFppfOver.toScheme B S hS).map p))
     (hsq : yoneda.map p ≫ eY = e ≫ ν) :
     Function.Injective (pullbackToGlobalFunctions B S hS X T'
@@ -182,10 +184,10 @@ theorem injective_pullbackToGlobalFunctions_of_isRelativeNormalization
     (RingHom.kerLift k) hcompat
   -- `Z ⟶ T` is integral
   have hzmap : (BigFppfOver.toScheme B S hS).map z = eZ.inv ≫
-      Spec.map (CommRingCat.ofHom ρ) ≫ ((BigFppfOver.toScheme B S hS).obj T').isoSpec.inv := by
+      AlgebraicGeometry.Spec.map (CommRingCat.ofHom ρ) ≫ ((BigFppfOver.toScheme B S hS).obj T').isoSpec.inv := by
     rw [← heZ, Iso.inv_hom_id_assoc]
-  have : _root_.AlgebraicGeometry.IsClosedImmersion (Spec.map (CommRingCat.ofHom ρ)) :=
-    IsClosedImmersion.spec_of_surjective _ hρsurj
+  have : _root_.AlgebraicGeometry.IsClosedImmersion (AlgebraicGeometry.Spec.map (CommRingCat.ofHom ρ)) :=
+    AlgebraicGeometry.IsClosedImmersion.spec_of_surjective _ hρsurj
   have := hp
   have hzp :
       _root_.AlgebraicGeometry.IsIntegralHom ((BigFppfOver.toScheme B S hS).map (z ≫ p)) := by
@@ -218,23 +220,23 @@ theorem injective_pullbackToGlobalFunctions_of_isRelativeNormalization
   have hs₀' : (BigFppfOver.toScheme B S hS).map s₀ ≫ (BigFppfOver.toScheme B S hS).map z =
       𝟙 _ := by
     rw [← Functor.map_comp, hs₀, (BigFppfOver.toScheme B S hS).map_id]
-  set r : Spec Γ((BigFppfOver.toScheme B S hS).obj T', ⊤) ⟶ Spec (CommRingCat.of
+  set r : AlgebraicGeometry.Spec Γ((BigFppfOver.toScheme B S hS).obj T', ⊤) ⟶ AlgebraicGeometry.Spec (CommRingCat.of
       (Γ((BigFppfOver.toScheme B S hS).obj T', ⊤) ⧸ J)) :=
     ((BigFppfOver.toScheme B S hS).obj T').isoSpec.inv ≫
       (BigFppfOver.toScheme B S hS).map s₀ ≫ eZ.inv
-  have h3 : (BigFppfOver.toScheme B S hS).map s₀ ≫ eZ.inv ≫ Spec.map (CommRingCat.ofHom ρ) =
+  have h3 : (BigFppfOver.toScheme B S hS).map s₀ ≫ eZ.inv ≫ AlgebraicGeometry.Spec.map (CommRingCat.ofHom ρ) =
       ((BigFppfOver.toScheme B S hS).obj T').isoSpec.hom := by
-    have h2 : ((BigFppfOver.toScheme B S hS).map s₀ ≫ eZ.inv ≫ Spec.map (CommRingCat.ofHom ρ)) ≫
+    have h2 : ((BigFppfOver.toScheme B S hS).map s₀ ≫ eZ.inv ≫ AlgebraicGeometry.Spec.map (CommRingCat.ofHom ρ)) ≫
         ((BigFppfOver.toScheme B S hS).obj T').isoSpec.inv = 𝟙 _ := by
       simpa only [Category.assoc, hzmap] using hs₀'
     rw [Iso.comp_inv_eq, Category.id_comp] at h2
     exact h2
-  have hr : r ≫ Spec.map (CommRingCat.ofHom ρ) = 𝟙 _ := by
+  have hr : r ≫ AlgebraicGeometry.Spec.map (CommRingCat.ofHom ρ) = 𝟙 _ := by
     simp only [r, Category.assoc, h3, Iso.inv_hom_id]
-  set σ := Spec.preimage r
+  set σ := AlgebraicGeometry.Spec.preimage r
   have hσ : CommRingCat.ofHom ρ ≫ σ = 𝟙 _ := by
-    apply Spec.map_injective
-    rw [Spec.map_comp, Spec.map_preimage, hr, Spec.map_id]
+    apply AlgebraicGeometry.Spec.map_injective
+    rw [AlgebraicGeometry.Spec.map_comp, AlgebraicGeometry.Spec.map_preimage, hr, AlgebraicGeometry.Spec.map_id]
     rfl
   intro a b hab
   have hρab : ρ a = ρ b := by
@@ -259,8 +261,8 @@ and these into the functions on the chart. -/
 theorem isSurjective_of_isRelativeNormalization_of_isAffine (hY : IsAlgebraicSpace B S hS Y)
     (eY : yoneda.obj T ⟶ Y) [IsIso eY] (e : yoneda.obj T' ⟶ Y') [IsIso e] (p : T' ⟶ T)
     (hrel : IsRelativeNormalization B S hS F ν f') (huc : UniversallyClosed B S hS F)
-    (hT : IsAffine ((BigFppfOver.toScheme B S hS).obj T))
-    (hT' : IsAffine ((BigFppfOver.toScheme B S hS).obj T'))
+    (hT : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj T))
+    (hT' : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj T'))
     (hp : _root_.AlgebraicGeometry.IsIntegralHom ((BigFppfOver.toScheme B S hS).map p))
     (hsq : yoneda.map p ≫ eY = e ≫ ν) :
     IsSurjective B S hS f' := by
@@ -285,7 +287,7 @@ theorem isSurjective_of_isRelativeNormalization_of_isAffine (hY : IsAlgebraicSpa
       (isAlgebraicSpace_yoneda B S hS T) (F ≫ inv eY) huc'
   obtain ⟨c₀, hc₀aff, hc₀surj⟩ :
       ∃ c : SmallEtale B S hS X.obj,
-        IsAffine ((BigFppfOver.toScheme B S hS).obj ((SmallEtale.toOver B S hS X.obj).obj c)) ∧
+        AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj ((SmallEtale.toOver B S hS X.obj).obj c)) ∧
           (MorphismProperty.inverseImage (@AlgebraicGeometry.Surjective.{u})
             (BigFppfOver.toScheme B S hS)).presheaf c.obj.hom := by
     obtain ⟨P, a, hPaff, haSurj, haEtale⟩ :=
@@ -309,16 +311,16 @@ theorem isSurjective_of_isRelativeNormalization_of_isAffine (hY : IsAlgebraicSpa
         c₀.obj.hom).1 hc₀surj)).comp
       (injective_pullbackToGlobalFunctions_of_isRelativeNormalization eY e p hrel hT' hp hsq)
   have hdense : DenseRange ((BigFppfOver.toScheme B S hS).map g₀).base := by
-    have key : ∀ {P Q : Scheme.{u}} [IsAffine P] [IsAffine Q] (m : P ⟶ Q),
+    have key : ∀ {P Q : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsAffine P] [AlgebraicGeometry.IsAffine Q] (m : P ⟶ Q),
         Function.Injective m.appTop.hom → DenseRange m.base := by
       intro P Q _ _ m hm
       have h1 : specMapOfGlobalHom Γ(Q, ⊤) m.appTop.hom = m ≫ Q.isoSpec.hom := by
-        rw [specMapOfGlobalHom, Scheme.isoSpec_hom, Scheme.toSpecΓ_naturality]
+        rw [specMapOfGlobalHom, AlgebraicGeometry.Scheme.isoSpec_hom, AlgebraicGeometry.Scheme.toSpecΓ_naturality]
         rfl
       have hd := denseRange_base_specMapOfGlobalHom m.appTop.hom hm
       rw [h1] at hd
       have hd2 : DenseRange (Q.isoSpec.inv.base ∘ (m ≫ Q.isoSpec.hom).base) :=
-        (Scheme.Hom.surjective Q.isoSpec.inv).denseRange.comp hd
+        (AlgebraicGeometry.Scheme.Hom.surjective Q.isoSpec.inv).denseRange.comp hd
           Q.isoSpec.inv.base.hom.continuous
       have hfun : (Q.isoSpec.inv.base ∘ (m ≫ Q.isoSpec.hom).base) = m.base := by
         funext x
@@ -345,7 +347,7 @@ object `T` of the site, and let `X ⟶ Y' ⟶ Y` be the normalization of `Y` in 
 theorem isSurjective_toNormalizationInQcqs_of_isAffine {X Y : AlgebraicSpaces B S hS}
     (f : X ⟶ Y) (hfqc : IsQuasiCompact B S hS f.hom) (hfqs : IsQuasiSeparated B S hS f.hom)
     (huc : UniversallyClosed B S hS f.hom) (T : BigFppfOver B S hS)
-    (hT : IsAffine ((BigFppfOver.toScheme B S hS).obj T)) (eY : yoneda.obj T ⟶ Y.obj)
+    (hT : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj T)) (eY : yoneda.obj T ⟶ Y.obj)
     [IsIso eY] :
     IsSurjective B S hS (toNormalizationInQcqs f hfqc hfqs).hom := by
   obtain ⟨T', p, e, hpb, hT', hp⟩ := isIntegralHom_normalizationInQcqsHom f hfqc hfqs T hT eY
@@ -356,3 +358,4 @@ theorem isSurjective_toNormalizationInQcqs_of_isAffine {X Y : AlgebraicSpaces B 
 end AlgebraicGeometry.Space
 
 end
+end Stacks

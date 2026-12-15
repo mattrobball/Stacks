@@ -35,8 +35,8 @@ variable {k : Type u} [Field k] [Fintype k] {X : Scheme.{u}} (g : X ⟶ Spec (.o
   [IsProper g]
   (kbar : Type u) [Field kbar] [Algebra k kbar] (m : ℕ) [NeZero m] (p q : ℕ) [Fact p.Prime]
   [CharP k p] (hcard : Fintype.card k = p ^ q)
-  [IsAlgClosed kbar] [IsCurve k g]
-  [IsCurve kbar (pullback.snd (Over.mk g).hom (specAlgebraMap k kbar))]
+  [IsAlgClosed kbar] [AlgebraicGeometry.IsCurve k g]
+  [AlgebraicGeometry.IsCurve kbar (pullback.snd (Over.mk g).hom (specAlgebraMap k kbar))]
   [Smooth (pullback.snd (Over.mk g).hom (specAlgebraMap k kbar))]
   [IsProper (pullback.snd (Over.mk g).hom (specAlgebraMap k kbar))]
 
@@ -65,9 +65,9 @@ theorem exists_addEquiv_compactSupportSheafCohomology_two_inverseImage_of_twist_
               (ModuleCat.{u + 1} (ZMod m))).map B)) ≫
         (etaleModuleDirectImage.{u, 0} (ZMod m)
           (geometricFrobeniusBaseChange (Over.mk (𝟙 (Spec (.of k)))) kbar p q hcard)).map u₀) :
-    ∃ e : (compactSupportSheafCohomology (ZMod m) g (CompactificationOf.ofProper g) kbar 2).obj
+    ∃ e : (compactSupportSheafCohomology (ZMod m) g (AlgebraicGeometry.CompactificationOf.ofProper g) kbar 2).obj
         ((etaleModuleInverseImage.{u, 0} (ZMod m) g).obj F₀) ≃+ Q,
-      (∀ t, e (((compactSupportSheafFrobenius (ZMod m) g (CompactificationOf.ofProper g) kbar p q
+      (∀ t, e (((compactSupportSheafFrobenius (ZMod m) g (AlgebraicGeometry.CompactificationOf.ofProper g) kbar p q
           hcard 2).app ((etaleModuleInverseImage.{u, 0} (ZMod m) g).obj F₀)).hom t) =
         (p ^ q : ℕ) • B.hom (e t)) ∧
       ∀ (s : Q ⟶ Q) (s₀ : F₀ ⟶ F₀),
@@ -77,7 +77,7 @@ theorem exists_addEquiv_compactSupportSheafCohomology_two_inverseImage_of_twist_
             u₀ =
           u₀ ≫ (etaleModuleInverseImage.{u, 0} (ZMod m)
             (fieldBaseChangeProj (Over.mk (𝟙 (Spec (.of k)))) kbar)).map s₀ →
-        ∀ t, e (((compactSupportSheafCohomology (ZMod m) g (CompactificationOf.ofProper g) kbar
+        ∀ t, e (((compactSupportSheafCohomology (ZMod m) g (AlgebraicGeometry.CompactificationOf.ofProper g) kbar
             2).map ((etaleModuleInverseImage.{u, 0} (ZMod m) g).map s₀)).hom t) = s.hom (e t) := by
   let Y₀ : Over (Spec (.of k)) := Over.mk (𝟙 (Spec (.of k)))
   let Z : Over (Spec (.of k)) := Over.mk g
@@ -99,7 +99,7 @@ theorem exists_addEquiv_compactSupportSheafCohomology_two_inverseImage_of_twist_
         (geometricFrobeniusBaseChange Z kbar p q hcard ≫ fieldBaseChangeMap i kbar)
         (geometricFrobeniusBaseChange_comp_fieldBaseChangeMap i p q hcard kbar)).symm
   let Bs := (constantSheaf (Spec (.of k)).smallEtaleTopology (ModuleCat.{u + 1} (ZMod m))).map B
-  have hu := Adjunction.twist_relation_of_baseChange
+  have hu := CategoryTheory.Adjunction.twist_relation_of_baseChange
     (etaleModuleInverseImage.{u, 0} (ZMod m) (fieldBaseChangeProj Y₀ kbar)) IZ G
     (etaleModuleInverseImageAdj.{u, 0} (ZMod m) (fieldBaseChangeMap i kbar)) c
     (etaleModuleDirectImage.{u, 0} (ZMod m) (geometricFrobeniusBaseChange Y₀ kbar p q hcard))
@@ -110,22 +110,22 @@ theorem exists_addEquiv_compactSupportSheafCohomology_two_inverseImage_of_twist_
       rw [etaleModuleBaseChangeMap_app] at h
       exact h) u₀ Bs h₀
   let ε := etaleModuleExtensionByZeroIdIso (ZMod m) X
-  have hγ := Adjunction.twist_relation_conj IZ
+  have hγ := CategoryTheory.Adjunction.twist_relation_conj IZ
     (etaleModuleDirectImage.{u, 0} (ZMod m) (geometricFrobeniusBaseChange Z kbar p q hcard))
     (frobeniusBaseChangeTwist.{u, 0} (ZMod m) Z kbar p q hcard) (ε.app (G.obj F₀))
     (ε.app (G.obj (etaleModuleConstantSheaf (ZMod m) Q (Spec (.of k)))))
     (c.inv.app _ ≫ (etaleModuleInverseImage.{u, 0} (ZMod m) (fieldBaseChangeMap i kbar)).map u₀ ≫
       c.hom.app F₀) (G.map Bs)
-    ((etaleModuleExtensionByZero.{u, 0} (ZMod m) (CompactificationOf.ofProper g).immersion).map
+    ((etaleModuleExtensionByZero.{u, 0} (ZMod m) (AlgebraicGeometry.CompactificationOf.ofProper g).immersion).map
       (G.map Bs)) (ε.hom.naturality (G.map Bs)) hu
   obtain ⟨e₁, he₁, hn₁⟩ := exists_addEquiv_compactSupportSheafCohomology_of_twist_natural (ZMod m) g
-    (CompactificationOf.ofProper g) kbar p q hcard
+    (AlgebraicGeometry.CompactificationOf.ofProper g) kbar p q hcard
     (IZ.mapIso (ε.app (G.obj F₀)) ≪≫ (asIso (c.inv.app _ ≫ (etaleModuleInverseImage.{u, 0} (ZMod m)
       (fieldBaseChangeMap i kbar)).map u₀ ≫ c.hom.app F₀)).symm ≪≫
       IZ.mapIso (ε.app (G.obj (etaleModuleConstantSheaf (ZMod m) Q (Spec (.of k))))).symm)
     (G.map Bs) hγ 2
-  let T := compactSupportSheafCohomology (ZMod m) g (CompactificationOf.ofProper g) kbar 2
-  let π := compactSupportSheafFrobenius (ZMod m) g (CompactificationOf.ofProper g) kbar p q hcard 2
+  let T := compactSupportSheafCohomology (ZMod m) g (AlgebraicGeometry.CompactificationOf.ofProper g) kbar 2
+  let π := compactSupportSheafFrobenius (ZMod m) g (AlgebraicGeometry.CompactificationOf.ofProper g) kbar p q hcard 2
   let ι := inverseImageEtaleModuleConstantSheafIso.{u, 0} (ZMod m) Q g
   let Gg := etaleModuleInverseImage.{u, 0} (ZMod m) g
   let e₁' : T.obj (Gg.obj F₀) ≃+

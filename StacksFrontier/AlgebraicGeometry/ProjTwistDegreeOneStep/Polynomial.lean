@@ -55,7 +55,7 @@ variable (R : Type u) [CommRing R] (n : ℕ)
 twist on `ℙⁿ_R` is `a / 1` for a homogeneous polynomial `a`. -/
 theorem surjective_degreeZeroToGlobalSections_twistGrading (b : ℤ) (hb : 0 ≤ b) :
     Function.Surjective (degreeZeroToGlobalSections (polyGrading R n)
-      (twistGrading (S := MvPolynomial (Fin (n + 1)) R) (polyGrading R n) b)) :=
+      (AlgebraicGeometry.ProjectiveSpectrum.Proj.twistGrading (S := MvPolynomial (Fin (n + 1)) R) (polyGrading R n) b)) :=
   surjective_degreeZeroToGlobalSections_of_degreeSection (polyGrading R n)
     (fun k => (bijective_degreeSection_mvPolynomial R n k).2) b hb
 
@@ -64,12 +64,12 @@ degreewise.** For `e + d ≥ 0` every global section of `𝒪(e)(1 + d)` is a fi
 with `aⱼ` a linear form and `tⱼ` a global section of `𝒪(e)(d)`. -/
 theorem exists_sum_homogeneousScalar_twistingSheaf (e d : ℤ) (hed : 0 ≤ e + d)
     (s : twistedSectionsComponent (polyGrading R n)
-      (twistingSheaf (polyGrading R n) e) ((1 : ℤ) + d)) :
+      (AlgebraicGeometry.ProjectiveSpectrum.Proj.twistingSheaf (polyGrading R n) e) ((1 : ℤ) + d)) :
     ∃ (r : ℕ) (a : Fin r → polyGrading R n 1)
       (t : Fin r → twistedSectionsComponent (polyGrading R n)
-        (twistingSheaf (polyGrading R n) e) d),
+        (AlgebraicGeometry.ProjectiveSpectrum.Proj.twistingSheaf (polyGrading R n) e) d),
       s = ∑ j, homogeneousScalarTwistedSections (polyGrading R n)
-        (twistingSheaf (polyGrading R n) e) 1 d (a j) (t j) :=
+        (AlgebraicGeometry.ProjectiveSpectrum.Proj.twistingSheaf (polyGrading R n) e) 1 d (a j) (t j) :=
   Stacks.AlgebraicGeometry.ProjTwistDegreeOneStep.exists_sum_homogeneousScalar_twistingSheaf
     (polyGrading R n) (MvPolynomial.adjoin_homogeneousSubmodule_one_eq_top (Fin (n + 1)) R)
     (surjective_degreeZeroToGlobalSections_twistGrading R n) e d hed s

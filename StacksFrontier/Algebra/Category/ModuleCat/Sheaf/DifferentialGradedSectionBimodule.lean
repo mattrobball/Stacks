@@ -40,11 +40,13 @@ module; this file constructs the left `A(U)`-action, `a x` on summands being the
 
 @[expose] public noncomputable section
 
-open CategoryTheory DirectSum CochainComplex.HomComplex
+namespace Stacks
+open _root_.CategoryTheory _root_.DirectSum CochainComplex.HomComplex
 
 universe t a v u
 
 namespace SheafOfModules.DifferentialGradedBimodule
+open scoped _root_.SheafOfModules
 
 attribute [local instance] GradedAlgebra.sectionsGOne GradedAlgebra.sectionsGMul
   GradedAlgebra.sectionsGRing Stacks.uliftIntAlgebra
@@ -171,7 +173,7 @@ theorem sectionLeftAct_d {n : ℤ} (b : A.toGradedAlgebra.sectionsPiece U n)
 /-- Left multiplication by an element of the degree-`n` summand of `A(U)`, as a homogeneous right
 `B(U)`-linear map of degree `n` of `N(U)`. -/
 def sectionLeftMulHom {n : ℤ} (b : (A.sectionAlgebra U).grading n) :
-    _root_.DifferentialGradedModule.HomogeneousMap (B.sectionAlgebra U)
+    DifferentialGradedModule.HomogeneousMap (B.sectionAlgebra U)
       (N.toRightModule.sectionModule U) (N.toRightModule.sectionModule U) n :=
   ⟨DifferentialGradedModule.uliftIntLinear (N.sectionLeftAct U b.val), by
     obtain ⟨_, b', rfl⟩ := b
@@ -204,7 +206,7 @@ theorem sectionLeftMulHom_one :
     N.sectionLeftMulHom U
         (⟨1, SetLike.one_mem_graded (A.sectionAlgebra U).grading⟩ :
           (A.sectionAlgebra U).grading 0) =
-      (_root_.DifferentialGradedModule.dgCategory (B.sectionAlgebra U)).id
+      (DifferentialGradedModule.dgCategory (B.sectionAlgebra U)).id
         (N.toRightModule.sectionModule U) := by
   have h1 : (1 : A.toGradedAlgebra.totalSections U) =
       DirectSum.of (A.toGradedAlgebra.sectionsPiece U) 0 (A.one.eval U) :=
@@ -219,7 +221,7 @@ theorem sectionLeftMulHom_mul {n m : ℤ} (b : (A.sectionAlgebra U).grading n)
     N.sectionLeftMulHom U
         (⟨b.val * c.val, SetLike.mul_mem_graded b.property c.property⟩ :
           (A.sectionAlgebra U).grading (n + m)) =
-      (_root_.DifferentialGradedModule.dgCategory (B.sectionAlgebra U)).comp
+      (DifferentialGradedModule.dgCategory (B.sectionAlgebra U)).comp
         (rfl : n + m = n + m) (N.sectionLeftMulHom U b) (N.sectionLeftMulHom U c) := by
   obtain ⟨_, b', rfl⟩ := b
   obtain ⟨_, c', rfl⟩ := c
@@ -234,7 +236,7 @@ theorem sectionLeftMulHom_d {n : ℤ} (b : (A.sectionAlgebra U).grading n) :
     N.sectionLeftMulHom U
         (⟨(A.sectionAlgebra U).d b, (A.sectionAlgebra U).d_mem n b b.property⟩ :
           (A.sectionAlgebra U).grading (n + 1)) =
-      (_root_.DifferentialGradedModule.dgCategory (B.sectionAlgebra U)).d
+      (DifferentialGradedModule.dgCategory (B.sectionAlgebra U)).d
         (N.sectionLeftMulHom U b) := by
   obtain ⟨_, b', rfl⟩ := b
   refine Subtype.ext (LinearMap.ext fun x => ?_)
@@ -253,28 +255,28 @@ homogeneous element acting by left multiplication. -/
 def sectionLeftAction :
     (A.sectionAlgebra U).LeftAction (N.toRightModule.sectionModule U).toCochainComplex where
   action n :=
-    { toFun := fun b => _root_.DifferentialGradedModule.homogeneousMapCochain (B.sectionAlgebra U)
+    { toFun := fun b => DifferentialGradedModule.homogeneousMapCochain (B.sectionAlgebra U)
         (N.toRightModule.sectionModule U) n (N.sectionLeftMulHom U b)
       map_add' := fun b b' =>
-        (congrArg (_root_.DifferentialGradedModule.homogeneousMapCochain (B.sectionAlgebra U)
+        (congrArg (DifferentialGradedModule.homogeneousMapCochain (B.sectionAlgebra U)
           (N.toRightModule.sectionModule U) n) (N.sectionLeftMulHom_add U b b')).trans
-          (_root_.DifferentialGradedModule.homogeneousMapCochain_add _ _ n _ _)
+          (DifferentialGradedModule.homogeneousMapCochain_add _ _ n _ _)
       map_smul' := fun r b =>
-        (congrArg (_root_.DifferentialGradedModule.homogeneousMapCochain (B.sectionAlgebra U)
+        (congrArg (DifferentialGradedModule.homogeneousMapCochain (B.sectionAlgebra U)
           (N.toRightModule.sectionModule U) n) (N.sectionLeftMulHom_smul U r b)).trans
-          (_root_.DifferentialGradedModule.homogeneousMapCochain_smul _ _ n r _) }
+          (DifferentialGradedModule.homogeneousMapCochain_smul _ _ n r _) }
   map_one :=
-    (congrArg (_root_.DifferentialGradedModule.homogeneousMapCochain (B.sectionAlgebra U)
+    (congrArg (DifferentialGradedModule.homogeneousMapCochain (B.sectionAlgebra U)
       (N.toRightModule.sectionModule U) 0) (N.sectionLeftMulHom_one U)).trans
-      (_root_.DifferentialGradedModule.homogeneousMapCochain_id _ _)
+      (DifferentialGradedModule.homogeneousMapCochain_id _ _)
   map_mul n m b c :=
-    (congrArg (_root_.DifferentialGradedModule.homogeneousMapCochain (B.sectionAlgebra U)
+    (congrArg (DifferentialGradedModule.homogeneousMapCochain (B.sectionAlgebra U)
       (N.toRightModule.sectionModule U) (n + m)) (N.sectionLeftMulHom_mul U b c)).trans
-      (_root_.DifferentialGradedModule.homogeneousMapCochain_comp _ _ rfl _ _)
+      (DifferentialGradedModule.homogeneousMapCochain_comp _ _ rfl _ _)
   map_d n b :=
-    (congrArg (_root_.DifferentialGradedModule.homogeneousMapCochain (B.sectionAlgebra U)
+    (congrArg (DifferentialGradedModule.homogeneousMapCochain (B.sectionAlgebra U)
       (N.toRightModule.sectionModule U) (n + 1)) (N.sectionLeftMulHom_d U b)).trans
-      (_root_.DifferentialGradedModule.homogeneousMapCochain_differential _ _ n _)
+      (DifferentialGradedModule.homogeneousMapCochain_differential _ _ n _)
 
 /-- **The sections `N(U) = ⨁ n, N^n(U)` of a differential graded `(A, B)`-bimodule `N` over `U`
 form a differential graded `(A(U), B(U))`-bimodule**: the right `B(U)`-module of sections of the
@@ -285,7 +287,8 @@ def sectionBimodule : DifferentialGraded.Bimodule (A.sectionAlgebra U) (B.sectio
   rightModule := N.toRightModule.sectionModule U
   leftAction := ⟨N.sectionLeftAction U, fun n b =>
     ⟨N.sectionLeftMulHom U b, fun p x =>
-      _root_.DifferentialGradedModule.homogeneousMapCochain_v' (B.sectionAlgebra U)
+      DifferentialGradedModule.homogeneousMapCochain_v' (B.sectionAlgebra U)
         (N.toRightModule.sectionModule U) n (N.sectionLeftMulHom U b) p (p + n) rfl x⟩⟩
 
 end SheafOfModules.DifferentialGradedBimodule
+end Stacks

@@ -77,13 +77,15 @@ false, already for `X = Spec k`, `T = |X|`, `U = 𝔸¹`, `R = U ×_X U` and `(t
 * [Stacks Project, Tag 03HK](https://stacks.math.columbia.edu/tag/03HK)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.FormalSpace
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] Space.pointTopology
 
@@ -91,7 +93,7 @@ attribute [local instance] Space.pointTopology
 
 /-- A morphism whose relative diagonal admits a section is a monomorphism. -/
 theorem mono_of_section_diagonal {C : Type*} [Category C] {A P : C} (j : A ⟶ P)
-    [HasPullback j j] (v : pullback j j ⟶ A) (hv : v ≫ pullback.diagonal j = 𝟙 _) :
+    [HasPullback j j] (v : Limits.pullback j j ⟶ A) (hv : v ≫ pullback.diagonal j = 𝟙 _) :
     Mono j := by
   have : IsSplitEpi (pullback.diagonal j) := IsSplitEpi.mk' ⟨v, hv⟩
   exact (pullback.isIso_diagonal_iff j).mp (isIso_of_mono_of_isSplitEpi _)
@@ -110,13 +112,13 @@ theorem exists_factorization_of_isPullback_diagonal {C : Type*} [Category C] {A 
 /-- A morphism into `A ×_P A` whose two projections agree factors through the relative
 diagonal of `j : A ⟶ P`. -/
 theorem exists_factorization_diagonal {C : Type*} [Category C] {A P W : C} (j : A ⟶ P)
-    [HasPullback j j] (w : W ⟶ pullback j j)
+    [HasPullback j j] (w : W ⟶ Limits.pullback j j)
     (hw : w ≫ pullback.fst j j = w ≫ pullback.snd j j) :
     ∃ v : W ⟶ A, v ≫ pullback.diagonal j = w :=
   exists_factorization_of_isPullback_diagonal (IsPullback.of_hasPullback j j)
     (pullback.diagonal j) (pullback.diagonal_fst j) (pullback.diagonal_snd j) w hw
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- Discrete limits of presheaves on the big fppf site over `S` (instance search times out
 without this shortcut). -/
@@ -147,7 +149,7 @@ private theorem isPullback_ι_of_eq_preimage {C : Type*} [Category C] {X Y : C �
   have hr' : r = Z.fromPreimage f :=
     (cancel_mono Z.ι).mp (hr.trans (Subfunctor.fromPreimage_ι Z f).symm)
   subst hr'
-  exact (Subfunctor.isPullback_preimage f Z).flip
+  exact (CategoryTheory.Subfunctor.isPullback_preimage f Z).flip
 
 /-- For a morphism `g : F' ⟶ F` and a set `T` of points of `F`, the subspace of `F'` cut out by
 the complement of the inverse image of `T` is the fibre product `F' ×_F (F ∖ T)`. -/
@@ -238,7 +240,7 @@ theorem exists_factorization_of_openComplement_and_completionSheaf
     (hTX : TX ⊆ Space.pointsMap B S hS X f ⁻¹' T)
     (hTZ : TZ ⊆ Space.pointsMap B S hS Z g ⁻¹' T) (hTXclosed : IsClosed TX)
     (hXnoeth : Space.HasEtaleLocalProperty B S hS X
-      (fun V : Scheme.{u} => _root_.AlgebraicGeometry.IsLocallyNoetherian V))
+      (fun V : AlgebraicGeometry.Scheme.{u} => _root_.AlgebraicGeometry.IsLocallyNoetherian V))
     (hgmono : Mono g) (hgft : Space.IsLocallyOfFiniteType B S hS g)
     (hopen : ∃ v : (Space.openSubspaceOfPoints B S hS X TXᶜ).toFunctor ⟶ Z,
       v ≫ g = (Space.openSubspaceOfPoints B S hS X TXᶜ).ι ≫ f)
@@ -264,7 +266,7 @@ theorem exists_section_of_openComplement_and_completion
     (hY : IsAlgebraicSpace B S hS Y) (hZ : IsAlgebraicSpace B S hS Z) (g : Z ⟶ Y)
     (T : Set (Space.points B S hS Y)) (hT : IsClosed T)
     (hYnoeth : Space.HasEtaleLocalProperty B S hS Y
-      (fun V : Scheme.{u} => _root_.AlgebraicGeometry.IsLocallyNoetherian V))
+      (fun V : AlgebraicGeometry.Scheme.{u} => _root_.AlgebraicGeometry.IsLocallyNoetherian V))
     (hgmono : Mono g) (hgft : Space.IsLocallyOfFiniteType B S hS g)
     (hopen : ∃ v : (Space.openSubspaceOfPoints B S hS Y Tᶜ).toFunctor ⟶ Z,
       v ≫ g = (Space.openSubspaceOfPoints B S hS Y Tᶜ).ι)
@@ -287,7 +289,7 @@ theorem isIso_of_openComplement_and_completion
     (hY : IsAlgebraicSpace B S hS Y) (hZ : IsAlgebraicSpace B S hS Z) (g : Z ⟶ Y)
     (T : Set (Space.points B S hS Y)) (hT : IsClosed T)
     (hYnoeth : Space.HasEtaleLocalProperty B S hS Y
-      (fun V : Scheme.{u} => _root_.AlgebraicGeometry.IsLocallyNoetherian V))
+      (fun V : AlgebraicGeometry.Scheme.{u} => _root_.AlgebraicGeometry.IsLocallyNoetherian V))
     (hgmono : Mono g) (hgft : Space.IsLocallyOfFiniteType B S hS g)
     (hopen : ∃ v : (Space.openSubspaceOfPoints B S hS Y Tᶜ).toFunctor ⟶ Z,
       v ≫ g = (Space.openSubspaceOfPoints B S hS Y Tᶜ).ι)
@@ -306,7 +308,7 @@ theorem isIso_of_openComplement_and_completion
 algebraic space. -/
 theorem isAlgebraicSpace_diagonalObj {R P : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
     (hR : IsAlgebraicSpace B S hS R) (hP : IsAlgebraicSpace B S hS P) (j : R ⟶ P) :
-    IsAlgebraicSpace B S hS (pullback j j) :=
+    IsAlgebraicSpace B S hS (Limits.pullback j j) :=
   isAlgebraicSpace_pullback B S hS j j hR hR hP
 
 /-- Let `j : R ⟶ P` be a morphism of algebraic
@@ -317,12 +319,12 @@ monomorphism. -/
 theorem mono_of_openComplement_and_completion
     {R P : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
     (hR : IsAlgebraicSpace B S hS R) (hP : IsAlgebraicSpace B S hS P) (j : R ⟶ P)
-    (T : Set (Space.points B S hS (pullback j j))) (hT : IsClosed T)
-    (hnoeth : Space.HasEtaleLocalProperty B S hS (pullback j j)
-      (fun V : Scheme.{u} => _root_.AlgebraicGeometry.IsLocallyNoetherian V))
-    (hopen : ∃ v : (Space.openSubspaceOfPoints B S hS (pullback j j) Tᶜ).toFunctor ⟶ R,
+    (T : Set (Space.points B S hS (Limits.pullback j j))) (hT : IsClosed T)
+    (hnoeth : Space.HasEtaleLocalProperty B S hS (Limits.pullback j j)
+      (fun V : AlgebraicGeometry.Scheme.{u} => _root_.AlgebraicGeometry.IsLocallyNoetherian V))
+    (hopen : ∃ v : (Space.openSubspaceOfPoints B S hS (Limits.pullback j j) Tᶜ).toFunctor ⟶ R,
       v ≫ pullback.diagonal j =
-        (Space.openSubspaceOfPoints B S hS (pullback j j) Tᶜ).ι)
+        (Space.openSubspaceOfPoints B S hS (Limits.pullback j j) Tᶜ).ι)
     (hcompletion : ∃ v : completionOfAlgebraicSpace B S hS
         (isAlgebraicSpace_diagonalObj B S hS hR hP j) T ⟶ upliftedSheaf R hR,
       v ≫ upliftedMap B S hS hR (isAlgebraicSpace_diagonalObj B S hS hR hP j)
@@ -344,7 +346,7 @@ theorem exists_factorization_upliftedDiagonal
     {R P : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (hR : IsAlgebraicSpace B S hS R)
     (hP : IsAlgebraicSpace B S hS P) (j : R ⟶ P)
     {F : Sheaf (BigFppfOver.topology B S hS) (Type (u + 1))}
-    (w : F ⟶ upliftedSheaf (pullback j j) (isAlgebraicSpace_diagonalObj B S hS hR hP j))
+    (w : F ⟶ upliftedSheaf (Limits.pullback j j) (isAlgebraicSpace_diagonalObj B S hS hR hP j))
     (hw : w ≫ upliftedMap B S hS (isAlgebraicSpace_diagonalObj B S hS hR hP j) hR
           (pullback.fst j j) =
         w ≫ upliftedMap B S hS (isAlgebraicSpace_diagonalObj B S hS hR hP j) hR
@@ -367,11 +369,11 @@ theorem exists_factorization_upliftedDiagonal
 theorem mono_of_proj_eq_on_openComplement_and_completion
     {R P : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
     (hR : IsAlgebraicSpace B S hS R) (hP : IsAlgebraicSpace B S hS P) (j : R ⟶ P)
-    (T : Set (Space.points B S hS (pullback j j))) (hT : IsClosed T)
-    (hnoeth : Space.HasEtaleLocalProperty B S hS (pullback j j)
-      (fun V : Scheme.{u} => _root_.AlgebraicGeometry.IsLocallyNoetherian V))
-    (hopen : (Space.openSubspaceOfPoints B S hS (pullback j j) Tᶜ).ι ≫ pullback.fst j j =
-      (Space.openSubspaceOfPoints B S hS (pullback j j) Tᶜ).ι ≫ pullback.snd j j)
+    (T : Set (Space.points B S hS (Limits.pullback j j))) (hT : IsClosed T)
+    (hnoeth : Space.HasEtaleLocalProperty B S hS (Limits.pullback j j)
+      (fun V : AlgebraicGeometry.Scheme.{u} => _root_.AlgebraicGeometry.IsLocallyNoetherian V))
+    (hopen : (Space.openSubspaceOfPoints B S hS (Limits.pullback j j) Tᶜ).ι ≫ pullback.fst j j =
+      (Space.openSubspaceOfPoints B S hS (Limits.pullback j j) Tᶜ).ι ≫ pullback.snd j j)
     (hcompletion :
       completionOfAlgebraicSpaceInclusion B S hS
             (isAlgebraicSpace_diagonalObj B S hS hR hP j) T ≫
@@ -395,14 +397,14 @@ variable {X R U : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
 /-- The morphism `(t, s) : R ⟶ U ×_X U` attached to a pair of morphisms `s, t : R ⟶ U` of
 algebraic spaces over `X`. Its source is the first component, as in Stacks 0AR8. -/
 abbrev relationMap (qU : U ⟶ X) (s t : R ⟶ U) (hcomm : t ≫ qU = s ≫ qU) :
-    R ⟶ pullback qU qU :=
+    R ⟶ Limits.pullback qU qU :=
   pullback.lift t s hcomm
 
 /-- The morphism `(t ∘ pr₀, s ∘ pr₁) : R ×_{s, U, t} R ⟶ U ×_X U`. A factorization of it
 through `AlgebraicGeometry.FormalSpace.relationMap` is the transitivity axiom for the relation
 cut out by `s` and `t`. -/
 abbrev compositionMap (qU : U ⟶ X) (s t : R ⟶ U) (hcomm : t ≫ qU = s ≫ qU) :
-    pullback s t ⟶ pullback qU qU :=
+    Limits.pullback s t ⟶ Limits.pullback qU qU :=
   pullback.lift (pullback.fst s t ≫ t) (pullback.snd s t ≫ s)
     (by rw [Category.assoc, hcomm, ← Category.assoc, pullback.condition, Category.assoc,
       Category.assoc, hcomm])
@@ -453,10 +455,10 @@ theorem isLocallyNoetherian_pullback_self
     (hb : Space.IsLocallyOfFiniteType B S hS b)
     (hqR : Space.IsLocallyOfFiniteType B S hS qR)
     (hXnoeth : Space.HasEtaleLocalProperty B S hS X
-      (fun V : Scheme.{u} => _root_.AlgebraicGeometry.IsLocallyNoetherian V)) :
-    Space.HasEtaleLocalProperty B S hS (pullback a b)
-      (fun V : Scheme.{u} => _root_.AlgebraicGeometry.IsLocallyNoetherian V) := by
-  have hpb : IsAlgebraicSpace B S hS (pullback a b) :=
+      (fun V : AlgebraicGeometry.Scheme.{u} => _root_.AlgebraicGeometry.IsLocallyNoetherian V)) :
+    Space.HasEtaleLocalProperty B S hS (Limits.pullback a b)
+      (fun V : AlgebraicGeometry.Scheme.{u} => _root_.AlgebraicGeometry.IsLocallyNoetherian V) := by
+  have hpb : IsAlgebraicSpace B S hS (Limits.pullback a b) :=
     isAlgebraicSpace_pullback B S hS a b hR hR hP
   have hfst : Space.IsLocallyOfFiniteType B S hS (pullback.fst a b) :=
     Space.IsLocallyOfFiniteType.of_isPullback B S hS (IsPullback.of_hasPullback a b) hR hP hb
@@ -486,14 +488,14 @@ theorem isEquivalenceRelation_of_exists_factorizations
       v ≫ relationMap B S hS qU s t hcomm = pullback.diagonal qU)
     (hsymm : ∃ v : R ⟶ R,
       v ≫ relationMap B S hS qU s t hcomm = relationMap B S hS qU t s hcomm.symm)
-    (htrans : ∃ v : pullback s t ⟶ R,
+    (htrans : ∃ v : Limits.pullback s t ⟶ R,
       v ≫ relationMap B S hS qU s t hcomm = compositionMap B S hS qU s t hcomm) :
     IsEquivalenceRelation t s := by
   obtain ⟨refl, hrefl⟩ := hrefl
   obtain ⟨inv, hinv⟩ := hsymm
   obtain ⟨ctr, hctr⟩ := htrans
   have hcomponents : ∀ {Y : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (v : Y ⟶ R)
-      (f : Y ⟶ pullback qU qU), v ≫ relationMap B S hS qU s t hcomm = f →
+      (f : Y ⟶ Limits.pullback qU qU), v ≫ relationMap B S hS qU s t hcomm = f →
       v ≫ t = f ≫ pullback.fst qU qU ∧ v ≫ s = f ≫ pullback.snd qU qU := by
     intro Y v f hv
     exact ⟨by rw [← hv, Category.assoc, relationMap_fst],
@@ -532,18 +534,18 @@ theorem mono_relationMap_of_openComplement_and_completion
     (qU : U ⟶ X) (s t : R ⟶ U) (hcomm : t ≫ qU = s ≫ qU)
     (hR : IsAlgebraicSpace B S hS R) (hU : IsAlgebraicSpace B S hS U)
     (hX : IsAlgebraicSpace B S hS X)
-    (T : Set (Space.points B S hS (pullback (relationMap B S hS qU s t hcomm)
+    (T : Set (Space.points B S hS (Limits.pullback (relationMap B S hS qU s t hcomm)
       (relationMap B S hS qU s t hcomm))))
     (hT : IsClosed T)
     (hnoeth : Space.HasEtaleLocalProperty B S hS
-      (pullback (relationMap B S hS qU s t hcomm) (relationMap B S hS qU s t hcomm))
-      (fun V : Scheme.{u} => _root_.AlgebraicGeometry.IsLocallyNoetherian V))
+      (Limits.pullback (relationMap B S hS qU s t hcomm) (relationMap B S hS qU s t hcomm))
+      (fun V : AlgebraicGeometry.Scheme.{u} => _root_.AlgebraicGeometry.IsLocallyNoetherian V))
     (hopen : (Space.openSubspaceOfPoints B S hS
-          (pullback (relationMap B S hS qU s t hcomm)
+          (Limits.pullback (relationMap B S hS qU s t hcomm)
             (relationMap B S hS qU s t hcomm)) Tᶜ).ι ≫
         pullback.fst (relationMap B S hS qU s t hcomm) (relationMap B S hS qU s t hcomm) =
       (Space.openSubspaceOfPoints B S hS
-          (pullback (relationMap B S hS qU s t hcomm)
+          (Limits.pullback (relationMap B S hS qU s t hcomm)
             (relationMap B S hS qU s t hcomm)) Tᶜ).ι ≫
         pullback.snd (relationMap B S hS qU s t hcomm) (relationMap B S hS qU s t hcomm))
     (hcompletion :
@@ -585,12 +587,12 @@ theorem exists_composition_of_openComplement_and_completion
     (hX : IsAlgebraicSpace B S hS X)
     (hjmono : Mono (relationMap B S hS qU s t hcomm))
     (hjft : Space.IsLocallyOfFiniteType B S hS (relationMap B S hS qU s t hcomm))
-    (T : Set (Space.points B S hS (pullback s t))) (hT : IsClosed T)
-    (hnoeth : Space.HasEtaleLocalProperty B S hS (pullback s t)
-      (fun V : Scheme.{u} => _root_.AlgebraicGeometry.IsLocallyNoetherian V))
-    (hopen : ∃ v : (Space.openSubspaceOfPoints B S hS (pullback s t) Tᶜ).toFunctor ⟶ R,
+    (T : Set (Space.points B S hS (Limits.pullback s t))) (hT : IsClosed T)
+    (hnoeth : Space.HasEtaleLocalProperty B S hS (Limits.pullback s t)
+      (fun V : AlgebraicGeometry.Scheme.{u} => _root_.AlgebraicGeometry.IsLocallyNoetherian V))
+    (hopen : ∃ v : (Space.openSubspaceOfPoints B S hS (Limits.pullback s t) Tᶜ).toFunctor ⟶ R,
       v ≫ relationMap B S hS qU s t hcomm =
-        (Space.openSubspaceOfPoints B S hS (pullback s t) Tᶜ).ι ≫
+        (Space.openSubspaceOfPoints B S hS (Limits.pullback s t) Tᶜ).ι ≫
           compositionMap B S hS qU s t hcomm)
     (hcompletion : ∃ v : completionOfAlgebraicSpace B S hS
         (isAlgebraicSpace_pullback B S hS s t hR hR hU) T ⟶ upliftedSheaf R hR,
@@ -601,7 +603,7 @@ theorem exists_composition_of_openComplement_and_completion
           upliftedMap B S hS (isAlgebraicSpace_pullback B S hS s t hR hR hU)
             (isAlgebraicSpace_pullback B S hS qU qU hU hU hX)
             (compositionMap B S hS qU s t hcomm)) :
-    ∃ c : pullback s t ⟶ R, c ≫ relationMap B S hS qU s t hcomm =
+    ∃ c : Limits.pullback s t ⟶ R, c ≫ relationMap B S hS qU s t hcomm =
       compositionMap B S hS qU s t hcomm := by
   refine exists_factorization_of_openComplement_and_completion B S hS
     (isAlgebraicSpace_pullback B S hS s t hR hR hU)
@@ -789,7 +791,7 @@ theorem isEquivalenceRelation_of_openComplement_and_completionSheaf
     (hs : s ≫ qU = qR) (ht : t ≫ qU = qR)
     (T : Set (Space.points B S hS X)) (hT : IsClosed T)
     (hXnoeth : Space.HasEtaleLocalProperty B S hS X
-      (fun V : Scheme.{u} => _root_.AlgebraicGeometry.IsLocallyNoetherian V))
+      (fun V : AlgebraicGeometry.Scheme.{u} => _root_.AlgebraicGeometry.IsLocallyNoetherian V))
     (hqR : Space.IsLocallyOfFiniteType B S hS qR)
     (hqU : Space.IsLocallyOfFiniteType B S hS qU)
     (hopen : IsEquivalenceRelation
@@ -804,7 +806,7 @@ theorem isEquivalenceRelation_of_openComplement_and_completionSheaf
         (preimage_subset_preimage_of_comp B S hS s qU qR hs T))) :
     Mono (relationMap B S hS qU s t (ht.trans hs.symm)) ∧ IsEquivalenceRelation t s := by
   have hcomm : t ≫ qU = s ≫ qU := ht.trans hs.symm
-  have hY : IsAlgebraicSpace B S hS (pullback qU qU) :=
+  have hY : IsAlgebraicSpace B S hS (Limits.pullback qU qU) :=
     isAlgebraicSpace_pullback B S hS qU qU hU hU hX
   obtain ⟨eo⟩ := hopen.nonempty_equivalenceRelation
   obtain ⟨ec⟩ := hcompletion.nonempty_equivalenceRelation
@@ -861,20 +863,20 @@ theorem isEquivalenceRelation_of_openComplement_and_completionSheaf
     isLocallyOfFiniteType_of_comp_structure B S hS qR qU t ht hR hU hX hqR
   have hjTY : Space.pointsMap B S hS R qR ⁻¹' T =
       Space.pointsMap B S hS R j ⁻¹'
-        (Space.pointsMap B S hS (pullback qU qU) (pullback.fst qU qU ≫ qU) ⁻¹' T) :=
+        (Space.pointsMap B S hS (Limits.pullback qU qU) (pullback.fst qU qU ≫ qU) ⁻¹' T) :=
     (preimage_pointsMap_preimage_of_comp B S hS j (pullback.fst qU qU ≫ qU) qR hjqY T).symm
-  have hfstU : Space.pointsMap B S hS (pullback qU qU) (pullback.fst qU qU ≫ qU) ⁻¹' T =
-      Space.pointsMap B S hS (pullback qU qU) (pullback.fst qU qU) ⁻¹'
+  have hfstU : Space.pointsMap B S hS (Limits.pullback qU qU) (pullback.fst qU qU ≫ qU) ⁻¹' T =
+      Space.pointsMap B S hS (Limits.pullback qU qU) (pullback.fst qU qU) ⁻¹'
         (Space.pointsMap B S hS U qU ⁻¹' T) :=
     (preimage_pointsMap_preimage_of_comp B S hS (pullback.fst qU qU) qU _ rfl T).symm
-  have hsndU : Space.pointsMap B S hS (pullback qU qU) (pullback.fst qU qU ≫ qU) ⁻¹' T =
-      Space.pointsMap B S hS (pullback qU qU) (pullback.snd qU qU) ⁻¹'
+  have hsndU : Space.pointsMap B S hS (Limits.pullback qU qU) (pullback.fst qU qU ≫ qU) ⁻¹' T =
+      Space.pointsMap B S hS (Limits.pullback qU qU) (pullback.snd qU qU) ⁻¹'
         (Space.pointsMap B S hS U qU ⁻¹' T) :=
     (preimage_pointsMap_preimage_of_comp B S hS (pullback.snd qU qU) qU _
       pullback.condition.symm T).symm
   have hsqU := isPullback_completionSheafRestrict_of_isPullback B S hS
     (IsPullback.of_hasPullback qU qU) T
-    (Space.pointsMap B S hS (pullback qU qU) (pullback.fst qU qU ≫ qU) ⁻¹' T)
+    (Space.pointsMap B S hS (Limits.pullback qU qU) (pullback.fst qU qU ≫ qU) ⁻¹' T)
     (Space.pointsMap B S hS U qU ⁻¹' T) (Space.pointsMap B S hS U qU ⁻¹' T) rfl rfl
     hfstU hsndU hfstU.subset hsndU.subset Set.Subset.rfl Set.Subset.rfl
   have hjfstc : Space.completionSheafRestrict B S hS j _ _ hjTY.subset ≫
@@ -888,8 +890,8 @@ theorem isEquivalenceRelation_of_openComplement_and_completionSheaf
       (preimage_subset_preimage_of_comp B S hS s qU qR hs T) :=
     completionSheafRestrict_comp_eq B S hS _ _ s hjs _ _ _ _ _ _
   have hjointc : ∀ {W : Sheaf (BigFppfOver.topology B S hS) (Type (u + 1))}
-      (a b : W ⟶ Space.completionSheaf B S hS (pullback qU qU)
-        (Space.pointsMap B S hS (pullback qU qU) (pullback.fst qU qU ≫ qU) ⁻¹' T)),
+      (a b : W ⟶ Space.completionSheaf B S hS (Limits.pullback qU qU)
+        (Space.pointsMap B S hS (Limits.pullback qU qU) (pullback.fst qU qU ≫ qU) ⁻¹' T)),
       a ≫ Space.completionSheafRestrict B S hS (pullback.fst qU qU) _ _ hfstU.subset =
         b ≫ Space.completionSheafRestrict B S hS (pullback.fst qU qU) _ _ hfstU.subset →
       a ≫ Space.completionSheafRestrict B S hS (pullback.snd qU qU) _ _ hsndU.subset =
@@ -901,38 +903,38 @@ theorem isEquivalenceRelation_of_openComplement_and_completionSheaf
     rw [← hjs, ← Category.assoc, ← Category.assoc, pullback.condition]
   have hAcond : pullback.snd j j ≫ qR = pullback.fst j j ≫ qR := by
     rw [← ht, ← Category.assoc, ← hfstt, Category.assoc]
-  have hTAp : Space.pointsMap B S hS (pullback j j) (pullback.fst j j ≫ qR) ⁻¹' T =
-      Space.pointsMap B S hS (pullback j j) (pullback.fst j j) ⁻¹'
+  have hTAp : Space.pointsMap B S hS (Limits.pullback j j) (pullback.fst j j ≫ qR) ⁻¹' T =
+      Space.pointsMap B S hS (Limits.pullback j j) (pullback.fst j j) ⁻¹'
         (Space.pointsMap B S hS R qR ⁻¹' T) :=
     (preimage_pointsMap_preimage_of_comp B S hS (pullback.fst j j) qR _ rfl T).symm
-  have hTAq : Space.pointsMap B S hS (pullback j j) (pullback.fst j j ≫ qR) ⁻¹' T =
-      Space.pointsMap B S hS (pullback j j) (pullback.snd j j) ⁻¹'
+  have hTAq : Space.pointsMap B S hS (Limits.pullback j j) (pullback.fst j j ≫ qR) ⁻¹' T =
+      Space.pointsMap B S hS (Limits.pullback j j) (pullback.snd j j) ⁻¹'
         (Space.pointsMap B S hS R qR ⁻¹' T) :=
     (preimage_pointsMap_preimage_of_comp B S hS (pullback.snd j j) qR _ hAcond T).symm
   have hmono : Mono j := by
-    have hTAclosed : IsClosed (Space.pointsMap B S hS (pullback j j)
+    have hTAclosed : IsClosed (Space.pointsMap B S hS (Limits.pullback j j)
         (pullback.fst j j ≫ qR) ⁻¹' T) :=
       hT.preimage (Space.continuous_pointsMap B S hS _)
     have hTZ : Space.pointsMap B S hS R qR ⁻¹' T ⊆
         Space.pointsMap B S hS R (pullback.diagonal j) ⁻¹'
-          (Space.pointsMap B S hS (pullback j j) (pullback.fst j j ≫ qR) ⁻¹' T) :=
+          (Space.pointsMap B S hS (Limits.pullback j j) (pullback.fst j j ≫ qR) ⁻¹' T) :=
       preimage_subset_preimage_of_comp B S hS (pullback.diagonal j)
         (pullback.fst j j ≫ qR) qR
         (by rw [← Category.assoc, pullback.diagonal_fst, Category.id_comp]) T
-    have hopenA : ∃ v : (Space.openSubspaceOfPoints B S hS (pullback j j)
-        (Space.pointsMap B S hS (pullback j j) (pullback.fst j j ≫ qR) ⁻¹' T)ᶜ).toFunctor ⟶ R,
-        v ≫ pullback.diagonal j = (Space.openSubspaceOfPoints B S hS (pullback j j)
-          (Space.pointsMap B S hS (pullback j j) (pullback.fst j j ≫ qR) ⁻¹' T)ᶜ).ι ≫
-            𝟙 (pullback j j) := by
+    have hopenA : ∃ v : (Space.openSubspaceOfPoints B S hS (Limits.pullback j j)
+        (Space.pointsMap B S hS (Limits.pullback j j) (pullback.fst j j ≫ qR) ⁻¹' T)ᶜ).toFunctor ⟶ R,
+        v ≫ pullback.diagonal j = (Space.openSubspaceOfPoints B S hS (Limits.pullback j j)
+          (Space.pointsMap B S hS (Limits.pullback j j) (pullback.fst j j ≫ qR) ⁻¹' T)ᶜ).ι ≫
+            𝟙 (Limits.pullback j j) := by
       obtain ⟨a, ha⟩ := exists_factorization_openComplement B S hS
         (pullback.fst j j ≫ qR) qR T
-        ((Space.openSubspaceOfPoints B S hS (pullback j j)
-          (Space.pointsMap B S hS (pullback j j) (pullback.fst j j ≫ qR) ⁻¹' T)ᶜ).ι ≫
+        ((Space.openSubspaceOfPoints B S hS (Limits.pullback j j)
+          (Space.pointsMap B S hS (Limits.pullback j j) (pullback.fst j j ≫ qR) ⁻¹' T)ᶜ).ι ≫
             pullback.fst j j) (Category.assoc _ _ _)
       obtain ⟨b, hb⟩ := exists_factorization_openComplement B S hS
         (pullback.fst j j ≫ qR) qR T
-        ((Space.openSubspaceOfPoints B S hS (pullback j j)
-          (Space.pointsMap B S hS (pullback j j) (pullback.fst j j ≫ qR) ⁻¹' T)ᶜ).ι ≫
+        ((Space.openSubspaceOfPoints B S hS (Limits.pullback j j)
+          (Space.pointsMap B S hS (Limits.pullback j j) (pullback.fst j j ≫ qR) ⁻¹' T)ᶜ).ι ≫
             pullback.snd j j) (by rw [Category.assoc, hAcond])
       have hab : a = b := by
         refine eo.right_cancellation a b ?_ ?_
@@ -946,22 +948,22 @@ theorem isEquivalenceRelation_of_openComplement_and_completionSheaf
             Category.assoc, Category.assoc, hfsts]
       obtain ⟨v, hv⟩ := exists_factorization_diagonal j _
         (by rw [← ha, ← hb, hab] :
-          (Space.openSubspaceOfPoints B S hS (pullback j j)
-              (Space.pointsMap B S hS (pullback j j) (pullback.fst j j ≫ qR) ⁻¹' T)ᶜ).ι ≫
+          (Space.openSubspaceOfPoints B S hS (Limits.pullback j j)
+              (Space.pointsMap B S hS (Limits.pullback j j) (pullback.fst j j ≫ qR) ⁻¹' T)ᶜ).ι ≫
             pullback.fst j j =
-          (Space.openSubspaceOfPoints B S hS (pullback j j)
-              (Space.pointsMap B S hS (pullback j j) (pullback.fst j j ≫ qR) ⁻¹' T)ᶜ).ι ≫
+          (Space.openSubspaceOfPoints B S hS (Limits.pullback j j)
+              (Space.pointsMap B S hS (Limits.pullback j j) (pullback.fst j j ≫ qR) ⁻¹' T)ᶜ).ι ≫
             pullback.snd j j)
       exact ⟨v, by rw [hv, Category.comp_id]⟩
-    have hcomplA : ∃ w : Space.completionSheaf B S hS (pullback j j)
-        (Space.pointsMap B S hS (pullback j j) (pullback.fst j j ≫ qR) ⁻¹' T) ⟶
+    have hcomplA : ∃ w : Space.completionSheaf B S hS (Limits.pullback j j)
+        (Space.pointsMap B S hS (Limits.pullback j j) (pullback.fst j j ≫ qR) ⁻¹' T) ⟶
         Space.completionSheaf B S hS R (Space.pointsMap B S hS R qR ⁻¹' T),
         w ≫ Space.completionSheafRestrict B S hS (pullback.diagonal j) _ _ hTZ =
-          Space.completionSheafRestrict B S hS (𝟙 (pullback j j)) _ _ (by simp) := by
+          Space.completionSheafRestrict B S hS (𝟙 (Limits.pullback j j)) _ _ (by simp) := by
       have hsqA := isPullback_completionSheafRestrict_of_isPullback B S hS
         (IsPullback.of_hasPullback j j)
-        (Space.pointsMap B S hS (pullback qU qU) (pullback.fst qU qU ≫ qU) ⁻¹' T)
-        (Space.pointsMap B S hS (pullback j j) (pullback.fst j j ≫ qR) ⁻¹' T)
+        (Space.pointsMap B S hS (Limits.pullback qU qU) (pullback.fst qU qU ≫ qU) ⁻¹' T)
+        (Space.pointsMap B S hS (Limits.pullback j j) (pullback.fst j j ≫ qR) ⁻¹' T)
         (Space.pointsMap B S hS R qR ⁻¹' T) (Space.pointsMap B S hS R qR ⁻¹' T)
         hjTY hjTY hTAp hTAq hTAp.subset hTAq.subset hjTY.subset hjTY.subset
       have hdp : Space.completionSheafRestrict B S hS (pullback.diagonal j) _ _ hTZ ≫
@@ -1001,7 +1003,7 @@ theorem isEquivalenceRelation_of_openComplement_and_completionSheaf
       exact ⟨w, by rw [hw, Space.completionSheafRestrict_id]⟩
     obtain ⟨v, hv⟩ := exists_factorization_of_openComplement_and_completionSheaf B S hS
       (isAlgebraicSpace_diagonalObj B S hS hR hY j) (isAlgebraicSpace_diagonalObj B S hS hR hY j)
-      hR (𝟙 (pullback j j)) (pullback.diagonal j) _ _ _ (by simp) hTZ hTAclosed
+      hR (𝟙 (Limits.pullback j j)) (pullback.diagonal j) _ _ _ (by simp) hTZ hTAclosed
       (isLocallyNoetherian_pullback_self B S hS qR j j hR hY hX hjft hqR hXnoeth) inferInstance
       (Space.presheafImpliesHoldsOnEveryEtaleChart_locallyOfFiniteType B S hS _
         (presheaf_locallyOfFiniteType_pullbackDiagonal B S hS j hR))
@@ -1049,15 +1051,15 @@ theorem isEquivalenceRelation_of_openComplement_and_completionSheaf
     pullback.lift_snd _ _ _
   have hDcond : pullback.snd s t ≫ qR = pullback.fst s t ≫ qR := by
     rw [← ht, ← Category.assoc, ← pullback.condition, Category.assoc, hs, ht]
-  have hTDp : Space.pointsMap B S hS (pullback s t) (pullback.fst s t ≫ qR) ⁻¹' T =
-      Space.pointsMap B S hS (pullback s t) (pullback.fst s t) ⁻¹'
+  have hTDp : Space.pointsMap B S hS (Limits.pullback s t) (pullback.fst s t ≫ qR) ⁻¹' T =
+      Space.pointsMap B S hS (Limits.pullback s t) (pullback.fst s t) ⁻¹'
         (Space.pointsMap B S hS R qR ⁻¹' T) :=
     (preimage_pointsMap_preimage_of_comp B S hS (pullback.fst s t) qR _ rfl T).symm
-  have hTDq : Space.pointsMap B S hS (pullback s t) (pullback.fst s t ≫ qR) ⁻¹' T =
-      Space.pointsMap B S hS (pullback s t) (pullback.snd s t) ⁻¹'
+  have hTDq : Space.pointsMap B S hS (Limits.pullback s t) (pullback.fst s t ≫ qR) ⁻¹' T =
+      Space.pointsMap B S hS (Limits.pullback s t) (pullback.snd s t) ⁻¹'
         (Space.pointsMap B S hS R qR ⁻¹' T) :=
     (preimage_pointsMap_preimage_of_comp B S hS (pullback.snd s t) qR _ hDcond T).symm
-  have htrans : ∃ v : pullback s t ⟶ R, v ≫ j = compositionMap B S hS qU s t hcomm := by
+  have htrans : ∃ v : Limits.pullback s t ⟶ R, v ≫ j = compositionMap B S hS qU s t hcomm := by
     refine exists_factorization_of_openComplement_and_completionSheaf B S hS
       (isAlgebraicSpace_pullback B S hS s t hR hR hU) hY hR
       (compositionMap B S hS qU s t hcomm) j _ _ _
@@ -1068,13 +1070,13 @@ theorem isEquivalenceRelation_of_openComplement_and_completionSheaf
       (isLocallyNoetherian_pullback_self B S hS qR s t hR hU hX htft hqR hXnoeth) hmono hjft ?_ ?_
     · obtain ⟨a, ha⟩ := exists_factorization_openComplement B S hS
         (pullback.fst s t ≫ qR) qR T
-        ((Space.openSubspaceOfPoints B S hS (pullback s t)
-          (Space.pointsMap B S hS (pullback s t) (pullback.fst s t ≫ qR) ⁻¹' T)ᶜ).ι ≫
+        ((Space.openSubspaceOfPoints B S hS (Limits.pullback s t)
+          (Space.pointsMap B S hS (Limits.pullback s t) (pullback.fst s t ≫ qR) ⁻¹' T)ᶜ).ι ≫
             pullback.fst s t) (Category.assoc _ _ _)
       obtain ⟨b, hb⟩ := exists_factorization_openComplement B S hS
         (pullback.fst s t ≫ qR) qR T
-        ((Space.openSubspaceOfPoints B S hS (pullback s t)
-          (Space.pointsMap B S hS (pullback s t) (pullback.fst s t ≫ qR) ⁻¹' T)ᶜ).ι ≫
+        ((Space.openSubspaceOfPoints B S hS (Limits.pullback s t)
+          (Space.pointsMap B S hS (Limits.pullback s t) (pullback.fst s t ≫ qR) ⁻¹' T)ᶜ).ι ≫
             pullback.snd s t) (by rw [Category.assoc, hDcond])
       have hcond : a ≫ Space.openSubspaceOfPointsRestrict B S hS s _ _
             (compl_subset_preimage_compl B S hS s qU qR hs T) =
@@ -1160,7 +1162,7 @@ theorem isEtaleEquivalenceRelation_of_openComplement_and_completion
     (hs : s ≫ qU = qR) (ht : t ≫ qU = qR)
     (T : Set (Space.points B S hS X)) (hT : IsClosed T)
     (hXnoeth : Space.HasEtaleLocalProperty B S hS X
-      (fun V : Scheme.{u} => _root_.AlgebraicGeometry.IsLocallyNoetherian V))
+      (fun V : AlgebraicGeometry.Scheme.{u} => _root_.AlgebraicGeometry.IsLocallyNoetherian V))
     (hqR : Space.IsLocallyOfFiniteType B S hS qR)
     (hqU : Space.IsLocallyOfFiniteType B S hS qU)
     (hopen : IsEquivalenceRelation
@@ -1211,3 +1213,4 @@ end Relation
 end AlgebraicGeometry.FormalSpace
 
 end
+end Stacks

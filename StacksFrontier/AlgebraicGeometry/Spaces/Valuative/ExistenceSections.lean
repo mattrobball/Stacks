@@ -38,9 +38,10 @@ that bijection; nothing is checked by hand.
 * [Stacks Project, Tag 0H1V](https://stacks.math.columbia.edu/tag/0H1V)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open AlgebraicGeometry CategoryTheory Opposite
+open _root_.AlgebraicGeometry _root_.CategoryTheory Opposite
 
 universe u
 
@@ -79,3 +80,4 @@ noncomputable def ValuativeSquare.liftOfSection (q : ValuativeSquare f)
 end AlgebraicGeometry.Space
 
 end
+end Stacks

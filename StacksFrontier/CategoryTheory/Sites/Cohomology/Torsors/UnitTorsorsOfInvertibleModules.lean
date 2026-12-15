@@ -94,7 +94,7 @@ presheaf `presheafHom`, which is a sheaf by `CategoryTheory.Presheaf.IsSheaf.hom
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits AlgebraicGeometry Opposite
+open CategoryTheory CategoryTheory.Limits _root_.Stacks.AlgebraicGeometry Opposite
 
 universe u v w
 

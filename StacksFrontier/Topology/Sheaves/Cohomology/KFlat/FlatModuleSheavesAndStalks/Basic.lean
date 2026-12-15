@@ -173,7 +173,8 @@ topology of the underlying space.  This is the actual category of
   assumptions are made on `X`, `O_X`, `F`, or `G`.
 -/
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.MonoidalCategory TopCat
+namespace Stacks
+open _root_.CategoryTheory CategoryTheory.Limits CategoryTheory.MonoidalCategory TopCat
 
 universe u
 
@@ -186,9 +187,9 @@ the open-cover (Grothendieck) topology of the underlying space.  Forgetting
 commutativity preserves the sheaf condition (`Presheaf.isSheaf_iff_isSheaf_comp`),
 so this is a genuine `Sheaf _ RingCat`. -/
 @[ega "0 4.1.1"]
-noncomputable def ringSheaf : Sheaf (Opens.grothendieckTopology X.carrier) RingCat.{u} :=
+noncomputable def ringSheaf : CategoryTheory.Sheaf (Opens.grothendieckTopology X.carrier) RingCat.{u} :=
   ⟨X.presheaf ⋙ forget₂ CommRingCat RingCat,
-    (Presheaf.isSheaf_iff_isSheaf_comp (Opens.grothendieckTopology X.carrier) X.presheaf
+    (CategoryTheory.Presheaf.isSheaf_iff_isSheaf_comp (Opens.grothendieckTopology X.carrier) X.presheaf
       (forget₂ CommRingCat RingCat)).mp X.IsSheaf⟩
 
 /-- The category `Mod(O_X)` of `O_X`-modules, modelled by Mathlib's genuine
@@ -204,7 +205,7 @@ the abelian category of modules over the *ringed space* `(X, O_X)`. -/
   sga "6 II 2.3.2" "Mod(S), special case",
   sga "6 III 5.1" "special case",
   sga "6 IV 2.1" "partial"]
-abbrev _root_.OXModule := SheafOfModules (ringSheaf X)
+abbrev _root_.Stacks.OXModule := SheafOfModules (ringSheaf X)
 
 /-- The presheaf-of-modules tensor product (monoidal structure) on modules over
 the structure presheaf of rings; this exists because the base ring presheaf is
@@ -656,3 +657,4 @@ noncomputable def presheafTensorStalkFwd (M N : OXModule X) (x : X.carrier) :
             (ptsFwd_fwdAdd_germ M N x (U ⊓ V) hxW restrictedTensor)).symm))
 
 end OXModule
+end Stacks

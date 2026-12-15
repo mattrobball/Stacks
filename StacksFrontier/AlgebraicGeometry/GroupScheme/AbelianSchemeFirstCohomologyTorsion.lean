@@ -50,14 +50,16 @@ torsion by Stacks 0AFA, since `G_K` is a smooth commutative group scheme over `K
 * [Stacks Project, Tag 0AFB](https://stacks.math.columbia.edu/tag/0AFB)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.Opposite
 open scoped CategoryTheory.MonObj
 
 universe w u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 open Stacks.Cohomology.ContinuousRestriction
 
@@ -72,7 +74,7 @@ private theorem isAddTorsion_of_injective {A A' : Type*} [AddCommGroup A] [AddCo
 
 section Sites
 
-variable (B : BigFppfSite.{u}) {T S : Scheme.{u}} (hT : B.Contains T) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) {T S : AlgebraicGeometry.Scheme.{u}} (hT : B.Contains T) (hS : B.Contains S)
   (φ : B.obj hT ⟶ B.obj hS)
 
 /-- Postcomposition with a morphism of the big fppf site is continuous for the big fppf
@@ -128,14 +130,14 @@ section PointsSheaf
 /-- For a group scheme `G` over `W` and `f : X ⟶ W`, the adjunction bijection
 `(T → W ⟶ G) ≃ (T ⟶ G ×_W X)` between points of `G` and points of its base change is a group
 isomorphism. -/
-def overPullbackHomMulEquiv {X W : Scheme.{u}} (f : X ⟶ W) (G : Over W) [GrpObj G]
+def overPullbackHomMulEquiv {X W : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ W) (G : Over W) [GrpObj G]
     (T : Over X) : ((Over.map f).obj T ⟶ G) ≃* (T ⟶ (Over.pullback f).obj G) where
   __ := (Over.mapPullbackAdj f).homEquiv T G
   map_mul' a b :=
     (congrArg (fun c => (Over.mapPullbackAdj f).unit.app T ≫ c)
       ((Over.pullback f).map_mul a b)).trans (MonObj.comp_mul _ _ _)
 
-variable (B : BigFppfSite.{u}) {X S : Scheme.{u}}
+variable (B : BigFppfSite.{u}) {X S : AlgebraicGeometry.Scheme.{u}}
 
 /-- The base change of a group scheme in the big fppf site lies in the big fppf site. -/
 theorem contains_overPullbackObj_left (hX : B.Contains X) (f : X ⟶ S) (G : Over S)
@@ -173,7 +175,7 @@ variable (B : BigFppfSite.{u})
 
 /-- The presheaf of sets underlying the points sheaf of a commutative group scheme is
 represented by the group scheme. -/
-def pointsSheafForgetIso (W : Scheme.{u}) (hW : B.Contains W) (G : Over W) [GrpObj G]
+def pointsSheafForgetIso (W : AlgebraicGeometry.Scheme.{u}) (hW : B.Contains W) (G : Over W) [GrpObj G]
     [IsCommMonObj G] (hG : B.Contains G.left) :
     yoneda.obj (groupSchemeObj B W hW G hG) ≅
       (pointsSheaf B W hW G hG).obj ⋙ forget AddCommGrpCat.{u} :=
@@ -194,40 +196,40 @@ def pointsSheafForgetIso (W : Scheme.{u}) (hW : B.Contains W) (G : Over W) [GrpO
 sheaf of a smooth commutative group scheme over a field `K`, at the final object of the big
 fppf site over `Spec K`, is torsion. -/
 theorem isAddTorsion_H1_pointsSheaf_of_field (K : Type u) [Field K]
-    (hK : B.Contains (Spec (.of K))) (G : Over (Spec (.of K))) [GrpObj G] [IsCommMonObj G]
-    [Smooth G.hom] (hG : B.Contains G.left)
-    [HasSheafify (BigFppfOver.topology B (Spec (.of K)) hK) AddCommGrpCat.{u}]
-    [HasExt.{w} (Sheaf (BigFppfOver.topology B (Spec (.of K)) hK) AddCommGrpCat.{u})] :
-    IsAddTorsion (Sheaf.H' (pointsSheaf B (Spec (.of K)) hK G hG) 1
+    (hK : B.Contains (AlgebraicGeometry.Spec (.of K))) (G : Over (AlgebraicGeometry.Spec (.of K))) [GrpObj G] [IsCommMonObj G]
+    [AlgebraicGeometry.Smooth G.hom] (hG : B.Contains G.left)
+    [HasSheafify (BigFppfOver.topology B (AlgebraicGeometry.Spec (.of K)) hK) AddCommGrpCat.{u}]
+    [HasExt.{w} (Sheaf (BigFppfOver.topology B (AlgebraicGeometry.Spec (.of K)) hK) AddCommGrpCat.{u})] :
+    IsAddTorsion (Sheaf.H' (pointsSheaf B (AlgebraicGeometry.Spec (.of K)) hK G hG) 1
       (Over.mk (𝟙 (B.obj hK)))) := by
-  let U := groupSchemeObj B (Spec (.of K)) hK G hG
-  let e := pointsSheafForgetIso B (Spec (.of K)) hK G hG
-  have hU := isAlgebraicSpace_yoneda B (Spec (.of K)) hK U
+  let U := groupSchemeObj B (AlgebraicGeometry.Spec (.of K)) hK G hG
+  let e := pointsSheafForgetIso B (AlgebraicGeometry.Spec (.of K)) hK G hG
+  have hU := isAlgebraicSpace_yoneda B (AlgebraicGeometry.Spec (.of K)) hK U
   have hA := hU.of_iso e
   have hT : IsTerminal (yoneda.obj (Over.mk (𝟙 (B.obj hK)) : BigFppfOver B _ hK)) :=
     Over.mkIdTerminal.isTerminalObj yoneda
-  have hT' := isAlgebraicSpace_yoneda B (Spec (.of K)) hK (Over.mk (𝟙 (B.obj hK)))
+  have hT' := isAlgebraicSpace_yoneda B (AlgebraicGeometry.Spec (.of K)) hK (Over.mk (𝟙 (B.obj hK)))
   have hAT := hT'.of_iso (hT.uniqueUpToIso terminalIsTerminal)
-  have hfac : terminal.from ((pointsSheaf B (Spec (.of K)) hK G hG).obj ⋙ forget _) =
+  have hfac : terminal.from ((pointsSheaf B (AlgebraicGeometry.Spec (.of K)) hK G hG).obj ⋙ forget _) =
       e.inv ≫ yoneda.map (Over.mkIdTerminal.from U) ≫
         (hT.uniqueUpToIso terminalIsTerminal).hom :=
     terminal.hom_ext _ _
-  have hSm : Space.IsSmooth B (Spec (.of K)) hK
-      (terminal.from ((pointsSheaf B (Spec (.of K)) hK G hG).obj ⋙ forget _)) := by
+  have hSm : Space.IsSmooth B (AlgebraicGeometry.Spec (.of K)) hK
+      (terminal.from ((pointsSheaf B (AlgebraicGeometry.Spec (.of K)) hK G hG).obj ⋙ forget _)) := by
     rw [hfac]
     refine Space.isSmooth_comp B _ hK hA hU hAT _ _
       (Space.isSmooth_of_isIso B _ hK hA hU _) ?_
     refine Space.isSmooth_comp B _ hK hU hT' hAT _ _ ?_
       (Space.isSmooth_of_isIso B _ hK hT' hAT _)
     exact Space.isSmooth_yoneda_map_mkIdTerminal_from B _ hK U (by
-      have hmap : (BigFppfOver.toScheme B (Spec (.of K)) hK).map (Over.mkIdTerminal.from U) =
+      have hmap : (BigFppfOver.toScheme B (AlgebraicGeometry.Spec (.of K)) hK).map (Over.mkIdTerminal.from U) =
           G.hom :=
         Space.toScheme_map_mkIdTerminal_from_siteObject B _ hK hG G.hom
       rwa [hmap])
   exact isAddTorsion_of_injective
     (Stacks.Cohomology.TerminalCohomology.h'AddEquivH _ _ 1 _ Over.mkIdTerminal).toAddMonoidHom
     (AddEquiv.injective _)
-    (Space.fppfH1_isAddTorsion K B hK (pointsSheaf B (Spec (.of K)) hK G hG) hA hSm)
+    (Space.fppfH1_isAddTorsion K B hK (pointsSheaf B (AlgebraicGeometry.Spec (.of K)) hK G hG) hA hSm)
 
 end Field
 
@@ -235,9 +237,9 @@ end Field
 
 /-- The spectrum of the function field of an integral scheme of the big fppf site lies in the
 site: the morphism from it is a monomorphism, which does not increase size. -/
-theorem contains_spec_functionField (B : BigFppfSite.{u}) {X : Scheme.{u}} [IsIntegral X]
-    [IsNoetherian X] (hX : B.Contains X) : B.Contains (Spec X.functionField) :=
-  have : QuasiCompact (X.fromSpecStalk (genericPoint X)) := inferInstance
+theorem contains_spec_functionField (B : BigFppfSite.{u}) {X : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsIntegral X]
+    [AlgebraicGeometry.IsNoetherian X] (hX : B.Contains X) : B.Contains (AlgebraicGeometry.Spec X.functionField) :=
+  have : AlgebraicGeometry.QuasiCompact (X.fromSpecStalk (genericPoint X)) := inferInstance
   lt_of_le_of_lt (Scheme.size_le_of_mono_quasiCompact (X.fromSpecStalk (genericPoint X))) hX
 
 attribute [local instance] essentiallySmall_bigFppfOver
@@ -251,16 +253,16 @@ big fppf site over `X` along `Over.map f`, where the points sheaf of `G` becomes
 of the abelian scheme `G ×_S X`, it is the injective map of Stacks 0AF9. And the target injects,
 comparing now with the big fppf site over `Spec K`, into the first cohomology of the smooth
 commutative group scheme `G ×_S Spec K` over `K`, which is torsion by Stacks 0AFA. -/
-theorem isAddTorsion_H1_pointsSheaf_of_isRegular (B : BigFppfSite.{u}) (S : Scheme.{u})
+theorem isAddTorsion_H1_pointsSheaf_of_isRegular (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u})
     (hS : B.Contains S) (G : Over S) [GrpObj G] [IsAbelianScheme G] (hG : B.Contains G.left)
-    {X : Scheme.{u}} (hX : B.Contains X) (f : X ⟶ S) [IsIntegral X] [IsNoetherian X]
+    {X : AlgebraicGeometry.Scheme.{u}} (hX : B.Contains X) (f : X ⟶ S) [AlgebraicGeometry.IsIntegral X] [AlgebraicGeometry.IsNoetherian X]
     (hreg : IsRegular X) (hdim : topologicalKrullDim X = (2 : WithBot ℕ∞))
     [HasSheafify (BigFppfOver.topology B S hS) AddCommGrpCat.{u}]
     [HasExt.{w} (Sheaf (BigFppfOver.topology B S hS) AddCommGrpCat.{u})] :
     IsAddTorsion (Sheaf.H' (pointsSheaf B S hS G hG) 1
       (Over.mk (ObjectProperty.homMk f : B.obj hX ⟶ B.obj hS))) := by
   classical
-  have hK : B.Contains (Spec X.functionField) := contains_spec_functionField B hX
+  have hK : B.Contains (AlgebraicGeometry.Spec X.functionField) := contains_spec_functionField B hX
   let F := pointsSheaf B S hS G hG
   let f' : B.obj hX ⟶ B.obj hS := ObjectProperty.homMk f
   let ξ := genericPointObj B X hX hK
@@ -308,17 +310,17 @@ theorem isAddTorsion_H1_pointsSheaf_of_isRegular (B : BigFppfSite.{u}) (S : Sche
     rw [op_comp, Functor.map_comp]
     exact hu.comp ((F.cohomologyPresheaf 1).mapIso e₀.op).addCommGroupIsoToAddEquiv.injective
   -- the site over `Spec K`
-  let g : Spec X.functionField ⟶ S := X.fromSpecStalk (genericPoint X) ≫ f
+  let g : AlgebraicGeometry.Spec X.functionField ⟶ S := X.fromSpecStalk (genericPoint X) ≫ f
   let φ : B.obj hK ⟶ B.obj hS := ObjectProperty.homMk g
-  let tK : BigFppfOver B (Spec X.functionField) hK := Over.mk (𝟙 (B.obj hK))
+  let tK : BigFppfOver B (AlgebraicGeometry.Spec X.functionField) hK := Over.mk (𝟙 (B.obj hK))
   have := hasSheafify_addCommGrp_bigFppfOver B hK
   have := Stacks.Cohomology.BiggerSite.hasExt_sheaf (BigFppfOver.topology B _ hK)
   have := preservesFiniteLimits_restriction_overMap B hK hS φ
   have := preservesFiniteColimits_restriction_overMap B hK hS φ
   have := additive_restriction_overMap B hK hS φ
-  let JK := BigFppfOver.topology B (Spec X.functionField) hK
+  let JK := BigFppfOver.topology B (AlgebraicGeometry.Spec X.functionField) hK
   have : IsAbelianScheme ((Over.pullback g).obj G) := isAbelianScheme_overPullbackObj g G
-  have : Smooth ((Over.pullback g).obj G).hom := smooth_of_isAbelianScheme _
+  have : AlgebraicGeometry.Smooth ((Over.pullback g).obj G).hom := smooth_of_isAbelianScheme _
   have h0AFA := isAddTorsion_H1_pointsSheaf_of_field B X.functionField hK
     ((Over.pullback g).obj G) (contains_overPullbackObj_left B hK g G hG)
   let AK := (Sheaf.cohomologyPresheafFunctor JK 1).mapIso
@@ -339,3 +341,4 @@ theorem isAddTorsion_H1_pointsSheaf_of_isRegular (B : BigFppfSite.{u}) (S : Sche
 end AlgebraicGeometry
 
 end
+end Stacks

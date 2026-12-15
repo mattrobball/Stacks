@@ -190,13 +190,13 @@ variable {X : Scheme.{u}} {ι : Type*} (s : Finset ι) (C : ι → X.IdealSheafD
 /-- **`Σ aᵢ Cᵢ ⊆ Σ bᵢ Cᵢ` for `a ≤ b`.** Sums of the same components are ordered oppositely to
 their coefficient families, since containment of closed subschemes reverses the inequality of
 their sheaves of ideals. -/
-theorem prod_pow_le_prod_pow_of_le {a b : ι → ℕ} (h : ∀ i ∈ s, a i ≤ b i) :
+theorem _root_.Stacks.AlgebraicGeometry.Scheme.IdealSheafData.prod_pow_le_prod_pow_of_le {a b : ι → ℕ} (h : ∀ i ∈ s, a i ≤ b i) :
     ∏ i ∈ s, C i ^ b i ≤ ∏ i ∈ s, C i ^ a i :=
-  Finset.prod_le_prod₀ (fun _ _ => bot_le) (fun i hi => pow_le_pow_right_of_le (C i) (h i hi))
+  Finset.prod_le_prod₀ (fun _ _ => bot_le) (fun i hi => Stacks.AlgebraicGeometry.Scheme.IdealSheafData.pow_le_pow_right_of_le (C i) (h i hi))
 
 /-- Increasing one coefficient by one adds the corresponding component:
 `Σ a'ⱼ Cⱼ = Σ aⱼ Cⱼ + Cᵢ` when `a'ᵢ = aᵢ + 1` and `a'` agrees with `a` elsewhere. -/
-theorem prod_pow_succ_at {a a' : ι → ℕ} {i : ι} (hi : i ∈ s) (hai : a' i = a i + 1)
+theorem _root_.Stacks.AlgebraicGeometry.Scheme.IdealSheafData.prod_pow_succ_at {a a' : ι → ℕ} {i : ι} (hi : i ∈ s) (hai : a' i = a i + 1)
     (hane : ∀ j ∈ s, j ≠ i → a' j = a j) :
     ∏ j ∈ s, C j ^ a' j = (∏ j ∈ s, C j ^ a j) * C i := by
   classical
@@ -212,7 +212,7 @@ end AlgebraicGeometry.Scheme.IdealSheafData
 namespace Stacks.Models
 
 open Stacks.Divisors
-open AlgebraicGeometry.Scheme.IdealSheafData (mul_le_left prod_pow_le_prod_pow_of_le
+open _root_.Stacks.AlgebraicGeometry.Scheme.IdealSheafData (mul_le_left prod_pow_le_prod_pow_of_le
   prod_pow_succ_at)
 
 /-! ### Global functions on a connected reduced proper scheme over a field -/
@@ -223,7 +223,7 @@ base field because the structure morphism is universally closed, and have irredu
 because that spectrum is connected and the ring is integral over a field; reduced with
 irreducible spectrum makes the ring a domain, and a domain integral over a field is a field. -/
 theorem isField_globalSections_of_connectedSpace (k : Type u) [Field k] {Y : Scheme.{u}}
-    (g : Y ⟶ Spec (.of k)) [IsProper g] [IsReduced Y] [ConnectedSpace Y] : IsField Γ(Y, ⊤) := by
+    (g : Y ⟶ Spec (.of k)) [IsProper g] [AlgebraicGeometry.IsReduced Y] [ConnectedSpace Y] : IsField Γ(Y, ⊤) := by
   let alg : Algebra k Γ(Y, ⊤) := ((Scheme.ΓSpecIso (.of k)).inv ≫ g.appTop).hom.toAlgebra
   have hint : Algebra.IsIntegral k Γ(Y, ⊤) := ⟨fun x => by
     rw [_root_.IsIntegral, RingHom.algebraMap_toAlgebra]
@@ -235,7 +235,7 @@ theorem isField_globalSections_of_connectedSpace (k : Type u) [Field k] {Y : Sch
   have hconnPrime : ConnectedSpace (PrimeSpectrum Γ(Y, ⊤)) := hconnSpec
   have hirrSpec : IrreducibleSpace (Spec Γ(Y, ⊤)) :=
     irreducibleSpace_primeSpectrum_of_isIntegral k Γ(Y, ⊤)
-  have hredSpec : IsReduced (Spec Γ(Y, ⊤)) := (affine_isReduced_iff _).mpr hred
+  have hredSpec : AlgebraicGeometry.IsReduced (Spec Γ(Y, ⊤)) := (affine_isReduced_iff _).mpr hred
   have hdom : IsDomain Γ(Y, ⊤) :=
     (affine_isIntegral_iff _).mp (isIntegral_of_irreducibleSpace_of_isReduced _)
   exact isField_of_isIntegral_of_isField' (R := k) (Field.toIsField k)
@@ -253,7 +253,7 @@ private theorem isField_and_finite_of_injective {A B : Type u} [CommRing A] [Com
   let algB : Algebra k B := ψ.toAlgebra
   let fieldB : Field B := hB.toField
   have hfinB : Module.Finite k B := hψ
-  have hnoeth : IsNoetherian k B := isNoetherian_of_isNoetherianRing_of_finite k B
+  have hnoeth : _root_.IsNoetherian k B := isNoetherian_of_isNoetherianRing_of_finite k B
   let f : A →ₐ[k] B := { res with commutes' := fun c => RingHom.congr_fun hres c }
   have hfinA : Module.Finite k A := Module.Finite.of_injective f.toLinearMap hinj
   have hdomA : IsDomain A := hinj.isDomain res
@@ -367,9 +367,9 @@ variable {X : Scheme.{u}}
 /-- **A reduced closed subscheme is cut out by a radical sheaf of ideals.**  A reduced closed
 subscheme is the reduced induced structure on its own support, [Stacks, Tag 01J3], and that
 structure is the radical. -/
-theorem radical_eq_self_of_isReduced_subscheme (D : X.IdealSheafData) [IsReduced D.subscheme] :
+theorem radical_eq_self_of_isReduced_subscheme (D : X.IdealSheafData) [AlgebraicGeometry.IsReduced D.subscheme] :
     D.radical = D :=
-  ((Scheme.IdealSheafData.eq_vanishingIdeal_of_isReduced_subscheme D D.support rfl).trans
+  ((AlgebraicGeometry.Scheme.IdealSheafData.eq_vanishingIdeal_of_isReduced_subscheme D D.support rfl).trans
     Scheme.IdealSheafData.vanishingIdeal_support).symm
 
 /-- **Containment of supports reverses containment of radicals.**  The support and the vanishing
@@ -401,15 +401,15 @@ theorem prod_le_inf {ι : Type*} (s : Finset ι) (C : ι → X.IdealSheafData) :
   classical
   refine Finset.le_inf fun i hi => ?_
   rw [← Finset.mul_prod_erase s C hi]
-  exact Scheme.IdealSheafData.mul_le_left _ _
+  exact mul_le_left _ _
 
 /-- **The sheaf of ideals of an effective Cartier divisor has a nonzero stalk at every point**:
 it is generated there by a nonzerodivisor, which is nonzero because the local ring is not the
 zero ring. -/
-theorem stalk_ne_bot_of_isEffectiveCartierDivisor [IsIntegral X] {D : X.IdealSheafData}
+theorem stalk_ne_bot_of_isEffectiveCartierDivisor [AlgebraicGeometry.IsIntegral X] {D : X.IdealSheafData}
     (hD : IsEffectiveCartierDivisor D) (x : X) :
-    IdealSheafData.stalk D x ≠ ⊥ := by
-  obtain ⟨f, hspan, hreg⟩ := exists_stalk_eq_span_of_isEffectiveCartierDivisor hD x
+    AlgebraicGeometry.IdealSheafData.stalk D x ≠ ⊥ := by
+  obtain ⟨f, hspan, hreg⟩ := AlgebraicGeometry.exists_stalk_eq_span_of_isEffectiveCartierDivisor hD x
   rw [hspan, Ne, Ideal.span_singleton_eq_bot]
   intro hf
   exact zero_notMem_nonZeroDivisors (hf ▸ hreg)
@@ -422,22 +422,22 @@ private theorem subschemeι_mem_support (D : X.IdealSheafData) (z : D.subscheme)
 
 /-- **An effective Cartier divisor is not absorbed by a sheaf of ideals vanishing at a point**:
 if `x ∈ V(D)` then `D · Q ≠ Q`, by Nakayama's lemma in the local ring at `x`. -/
-private theorem mul_ne_self_of_isEffectiveCartierDivisor [IsIntegral X] {D Q : X.IdealSheafData}
+private theorem mul_ne_self_of_isEffectiveCartierDivisor [AlgebraicGeometry.IsIntegral X] {D Q : X.IdealSheafData}
     (hQ : IsEffectiveCartierDivisor Q) {x : X} (hx : x ∈ D.support) : D * Q ≠ Q := by
   intro hQeq
-  obtain ⟨f, hspan, -⟩ := exists_stalk_eq_span_of_isEffectiveCartierDivisor hQ x
-  have hstalk : IdealSheafData.stalk Q x =
-      IdealSheafData.stalk D x * IdealSheafData.stalk Q x := by
-    rw [← IdealSheafData.stalk_mul, hQeq]
-  have hmax : IdealSheafData.stalk D x ≤ IsLocalRing.maximalIdeal (X.presheaf.stalk x) :=
-    (IdealSheafData.stalk_le_maximalIdeal_iff_mem_support D x).2 hx
+  obtain ⟨f, hspan, -⟩ := AlgebraicGeometry.exists_stalk_eq_span_of_isEffectiveCartierDivisor hQ x
+  have hstalk : AlgebraicGeometry.IdealSheafData.stalk Q x =
+      AlgebraicGeometry.IdealSheafData.stalk D x * AlgebraicGeometry.IdealSheafData.stalk Q x := by
+    rw [← AlgebraicGeometry.IdealSheafData.stalk_mul, hQeq]
+  have hmax : AlgebraicGeometry.IdealSheafData.stalk D x ≤ IsLocalRing.maximalIdeal (X.presheaf.stalk x) :=
+    (AlgebraicGeometry.IdealSheafData.stalk_le_maximalIdeal_iff_mem_support D x).2 hx
   have hjac : IsLocalRing.maximalIdeal (X.presheaf.stalk x) ≤ Ring.jacobson (X.presheaf.stalk x) :=
     (IsLocalRing.ringJacobson_eq_maximalIdeal _).ge
-  have hsmul : IdealSheafData.stalk Q x ≤
-      IsLocalRing.maximalIdeal (X.presheaf.stalk x) • IdealSheafData.stalk Q x := by
+  have hsmul : AlgebraicGeometry.IdealSheafData.stalk Q x ≤
+      IsLocalRing.maximalIdeal (X.presheaf.stalk x) • AlgebraicGeometry.IdealSheafData.stalk Q x := by
     rw [Ideal.smul_eq_mul]
     exact hstalk.le.trans (Ideal.mul_mono_left hmax)
-  have hfg : (IdealSheafData.stalk Q x).FG := by
+  have hfg : (AlgebraicGeometry.IdealSheafData.stalk Q x).FG := by
     rw [hspan]
     exact ⟨{f}, by simp⟩
   exact stalk_ne_bot_of_isEffectiveCartierDivisor hQ x
@@ -451,7 +451,7 @@ A containment `Cᵢ ⊆ Cⱼ` would make the index `i` redundant in the intersec
 radicality of `Σ Cₗ` identifies with the product `∏ Cₗ`; the product over the remaining indices
 would then satisfy `Q = Cᵢ · Q`, and Nakayama's lemma at a point of `Cᵢ` forces the stalk of `Q`
 there to vanish, which the local equation of the effective Cartier divisor `Q` forbids. -/
-theorem not_supportSet_subset_of_radical_eq_prod [IsIntegral X] {ι : Type*} (s : Finset ι)
+theorem not_supportSet_subset_of_radical_eq_prod [AlgebraicGeometry.IsIntegral X] {ι : Type*} (s : Finset ι)
     (C : ι → X.IdealSheafData) (I : X.IdealSheafData)
     (hC : ∀ i ∈ s, IsEffectiveCartierDivisor (C i))
     (hint : ∀ i ∈ s, AlgebraicGeometry.IsIntegral (C i).subscheme)
@@ -462,7 +462,7 @@ theorem not_supportSet_subset_of_radical_eq_prod [IsIntegral X] {ι : Type*} (s 
   -- every component is cut out by a radical sheaf of ideals
   have hrad : ∀ l ∈ s, (C l).radical = C l := fun l hl =>
     have := hint l hl
-    have : IsReduced (C l).subscheme := inferInstance
+    have : AlgebraicGeometry.IsReduced (C l).subscheme := inferInstance
     radical_eq_self_of_isReduced_subscheme (C l)
   -- the product of the components is radical, hence equal to their intersection
   have hprodrad : (∏ l ∈ s, C l).radical = ∏ l ∈ s, C l := by
@@ -489,7 +489,7 @@ theorem not_supportSet_subset_of_radical_eq_prod [IsIntegral X] {ι : Type*} (s 
     rw [← hsplit, hinf, herase, hQ]
     exact prod_le_inf (s.erase i) C
   have hQeq : C i * Q = Q :=
-    le_antisymm (Scheme.IdealSheafData.mul_le_right _ _) hQle
+    le_antisymm (AlgebraicGeometry.Scheme.IdealSheafData.mul_le_right _ _) hQle
   -- Nakayama's lemma at a point of the `i`-th component
   obtain ⟨z⟩ : Nonempty (C i).subscheme := have := hint i hi; inferInstance
   have hQcart : IsEffectiveCartierDivisor Q := by
@@ -576,16 +576,16 @@ closed subschemes containing the special fibre**: both factor through the closed
 special fibre, which is a monomorphism. -/
 theorem fibreSubschemeToSpec_comapCommIso (Z Z' : S.X.IdealSheafData)
     (h : S.specialFiberIdeal ≤ Z) (h' : S.specialFiberIdeal ≤ Z') :
-    ((comapCommIso Z Z').hom ≫ (Z.comap Z'.subschemeι).subschemeι) ≫
+    ((AlgebraicGeometry.comapCommIso Z Z').hom ≫ (Z.comap Z'.subschemeι).subschemeι) ≫
         fibreSubschemeToSpec S Z' h' =
       (Z'.comap Z.subschemeι).subschemeι ≫ fibreSubschemeToSpec S Z h := by
   set p := (Z'.comap Z.subschemeι).subschemeι
-  set q := (comapCommIso Z Z').hom ≫ (Z.comap Z'.subschemeι).subschemeι
+  set q := (AlgebraicGeometry.comapCommIso Z Z').hom ≫ (Z.comap Z'.subschemeι).subschemeι
   have h3 : (p ≫ fibreSubschemeι S Z h) ≫ S.specialFiberι =
       (q ≫ fibreSubschemeι S Z' h') ≫ S.specialFiberι := by
     rw [Category.assoc, Category.assoc, fibreSubschemeι_comp S Z h,
       fibreSubschemeι_comp S Z' h']
-    exact comapCommIso_compat Z Z'
+    exact AlgebraicGeometry.comapCommIso_compat Z Z'
   have h4 : p ≫ fibreSubschemeι S Z h = q ≫ fibreSubschemeι S Z' h' :=
     (cancel_mono S.specialFiberι).mp h3
   change q ≫ (fibreSubschemeι S Z' h' ≫ S.specialFiberToSpec) =
@@ -611,7 +611,7 @@ theorem decompositionMatrix_comm (hint : ∀ i, AlgebraicGeometry.IsIntegral (C 
         (isProper_fibreSubschemeToSpec S (C i) (hsfi i)) (hdim i) (hint i)
         fun hle => hdist i j hne (Scheme.IdealSheafData.support_antitone hle)
     rw [key hne, key hne.symm]
-    exact congrArg _ (finrank_cohomologyOverField_comap_comm (C i) (C j) S.k
+    exact congrArg _ (AlgebraicGeometry.finrank_cohomologyOverField_comap_comm (C i) (C j) S.k
       (fibreSubschemeToSpec S (C i) (hsfi i)) (fibreSubschemeToSpec S (C j) (hsfi j))
       (fibreSubschemeToSpec_comapCommIso S (C i) (C j) (hsfi i) (hsfi j)))
 
@@ -961,7 +961,7 @@ theorem forall_eq_zero_of_componentDegree_neg (k : Type u) [Field k] {X : Scheme
     isInvertible_restrict C (negativeTwist D) (@stacksIsInvertible_negativeTwist _ D hD)
   have heval := Stacks.SheafOfModules.sectionsOfTopOfRingSheaf_eval_top
     ((Scheme.Modules.pullback C.subschemeι).obj (negativeTwist D)) y
-  have hnonneg := invertibleCurveDegree_nonneg_of_eval_top_ne_zero k gC hdimC
+  have hnonneg := AlgebraicGeometry.invertibleCurveDegree_nonneg_of_eval_top_ne_zero k gC hdimC
     ((Scheme.Modules.pullback C.subschemeι).obj (negativeTwist D))
     (Stacks.SheafOfModules.sectionsOfTopOfRingSheaf _ y)
     (fun hcon => hy (heval.symm.trans hcon))
@@ -981,16 +981,16 @@ theorem injective_inclusion_appTop_of_forall_eq_zero {X : Scheme.{u}}
     Function.Injective (Scheme.IdealSheafData.inclusion hle).appTop.hom := by
   obtain ⟨f, hzero, hSE⟩ := addEffectiveCartierDivisor_shortExact D (D * C) C hD hle rfl
   have hinj : Function.Injective
-      ((Scheme.IdealSheafData.closedSubschemeRestriction hle).app ⊤) := by
+      ((AlgebraicGeometry.Scheme.IdealSheafData.closedSubschemeRestriction hle).app ⊤) := by
     intro u v huv
-    have h0 : (Scheme.IdealSheafData.closedSubschemeRestriction hle).app ⊤ (u - v) = 0 := by
+    have h0 : (AlgebraicGeometry.Scheme.IdealSheafData.closedSubschemeRestriction hle).app ⊤ (u - v) = 0 := by
       rw [map_sub, huv, sub_self]
     obtain ⟨y, hy⟩ := Stacks.Algebraization.exists_app_eq_of_shortExact _ hSE ⊤ (u - v) h0
     rw [hvanish y, map_zero] at hy
     exact sub_eq_zero.mp hy.symm
   intro a b hab
-  exact hinj ((Scheme.IdealSheafData.closedSubschemeRestriction_app_top hle a).trans
-    (hab.trans (Scheme.IdealSheafData.closedSubschemeRestriction_app_top hle b).symm))
+  exact hinj ((AlgebraicGeometry.Scheme.IdealSheafData.closedSubschemeRestriction_app_top hle a).trans
+    (hab.trans (AlgebraicGeometry.Scheme.IdealSheafData.closedSubschemeRestriction_app_top hle b).symm))
 
 /-! ### Tag 0C68 -/
 
@@ -1144,7 +1144,7 @@ private theorem exists_lt_forall_eq_zero_of_radical_eq_prod
   classical
   have hsfi : ∀ i ∈ s, S.specialFiberIdeal ≤ C i := fun i hi =>
     specialFiberIdeal_le_of_mem S s C m hm hdec hi
-  have hXint : IsIntegral S.X := S.toRegularModelSituation.isIntegral_X
+  have hXint : AlgebraicGeometry.IsIntegral S.X := S.toRegularModelSituation.isIntegral_X
   have hdist : ∀ i ∈ s, ∀ j ∈ s, i ≠ j → ¬ (C i).supportSet ⊆ (C j).supportSet :=
     fun _ hi _ hj hij => not_supportSet_subset_of_radical_eq_prod s C S.specialFiberIdeal hC
       (fun l _ => hint l) hred hi hj hij
@@ -1221,9 +1221,9 @@ theorem exists_chain_reducedSpecialFibre
     simpa only [pow_one] using hred.symm
   have hsfi0 : S.specialFiberIdeal ≤ S.specialFiberIdeal.radical :=
     Scheme.IdealSheafData.le_radical _
-  have hreduced : IsReduced S.specialFiberIdeal.radical.subscheme :=
+  have hreduced : AlgebraicGeometry.IsReduced S.specialFiberIdeal.radical.subscheme :=
     Scheme.IdealSheafData.vanishingIdeal_support (I := S.specialFiberIdeal) ▸
-      Scheme.IdealSheafData.isReduced_subscheme_vanishingIdeal S.specialFiberIdeal.support
+      AlgebraicGeometry.Scheme.IdealSheafData.isReduced_subscheme_vanishingIdeal S.specialFiberIdeal.support
   -- the base case: Tag 0C62 and clause (1) of Tag 0BUG
   have hconnected : ConnectedSpace S.specialFiberIdeal.radical.subscheme :=
     S.connectedSpace_subscheme_radical_specialFiberIdeal

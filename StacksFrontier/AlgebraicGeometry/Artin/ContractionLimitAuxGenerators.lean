@@ -43,13 +43,15 @@ by `AlgebraicGeometry.Artin.StageLift.exists_stage_continuous_ringHom`: a ring m
 * [Stacks Project, Tag 0GC6](https://stacks.math.columbia.edu/tag/0GC6)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Artin.FormalDictionary
+open scoped _root_.AlgebraicGeometry
 
 section Algebra
 
@@ -133,7 +135,7 @@ section Geometry
 
 attribute [local instance] Space.pointTopology
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
   {Bt : Type u} [CommRing Bt] [TopologicalSpace Bt] [IsTopologicalRing Bt]
   [IsLinearTopology Bt Bt]
 
@@ -143,7 +145,7 @@ is an isomorphism of the site. -/
 theorem relative_etale_of_isIso {X Y : (BigFppfOver B S hS)ᵒᵖ ⥤ Type (u + 1)} (f : X ⟶ Y)
     [IsIso f] :
     (MorphismProperty.inverseImage
-      (@AlgebraicGeometry.Etale.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).relative (uliftYoneda.{u + 1}) f := by
   refine ⟨Functor.relativelyRepresentable.of_isIso (uliftYoneda.{u + 1}) _, ?_⟩
   intro X Y g fst snd hpb
@@ -179,7 +181,7 @@ theorem locallyOfFiniteType_overS_nilIdx (c : ContractionSituation B S hS)
     (hω : FormalSpace.IsRepresentableEtale B S hS ω)
     (hB : TopologicalRing.IsWeaklyAdmissible Bt) (hBadic : TopologicalRing.IsAdic Bt)
     {DB : FormalSpace.QuotientSystem B S hS Bt} (e : W₀ ≅ FormalSpace.formalSpectrum DB) :
-    LocallyOfFiniteType (DB.overS (TopologicalRing.nilIdx hB.1)) := by
+    AlgebraicGeometry.LocallyOfFiniteType (DB.overS (TopologicalRing.nilIdx hB.1)) := by
   classical
   have hLS : DB.HasLargeSite := FormalSpace.hasLargeSite_of_mk_lt_cutoff _
     (FormalSpace.mk_lt_cutoff_of_quotientSystem_of_isAdic (B := B) (S := S) (hS := hS) hBadic DB)
@@ -204,32 +206,32 @@ omit [IsLinearTopology Bt Bt] in
 `ρ : R → B` such that each quotient stage `Spec (B ⧸ J) ⟶ S` is
 `Spec (B ⧸ J) ⟶ Spec R ≅ O ⟶ S`: the stages give compatible ring maps `R → B ⧸ J`, which lift to
 the complete ring `B`. -/
-theorem exists_ringHom_overS_eq (O : S.Opens) [IsAffine (O : Scheme.{u})]
-    (hOC : B.Contains (O : Scheme.{u})) (hBadic : TopologicalRing.IsAdic Bt)
+theorem exists_ringHom_overS_eq (O : S.Opens) [AlgebraicGeometry.IsAffine (O : AlgebraicGeometry.Scheme.{u})]
+    (hOC : B.Contains (O : AlgebraicGeometry.Scheme.{u})) (hBadic : TopologicalRing.IsAdic Bt)
     {DB : FormalSpace.QuotientSystem B S hS Bt}
     (π : FormalSpace.formalSpectrum DB ⟶
-      (Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).obj (openObj hS O hOC)) :
-    ∃ ρ : Γ((O : Scheme.{u}), ⊤) →+* Bt,
+      (CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).obj (openObj hS O hOC)) :
+    ∃ ρ : Γ((O : AlgebraicGeometry.Scheme.{u}), ⊤) →+* Bt,
       ∀ J : { J : Ideal Bt // TopologicalRing.IsWeakIdealOfDefinition J },
-        DB.overS J = Spec.map (CommRingCat.ofHom ((Ideal.Quotient.mk J.val).comp ρ)) ≫
-          (O : Scheme.{u}).isoSpec.inv ≫ O.ι := by
+        DB.overS J = AlgebraicGeometry.Spec.map (CommRingCat.ofHom ((Ideal.Quotient.mk J.val).comp ρ)) ≫
+          (O : AlgebraicGeometry.Scheme.{u}).isoSpec.inv ≫ O.ι := by
   classical
   let JT := BigFppfOver.topology B S hS
   let : JT.Subcanonical := bigFppfOver_subcanonical B S hS
-  let F := Sheaf.sheafifiedYoneda JT
+  let F := CategoryTheory.Sheaf.sheafifiedYoneda JT
   let t : ∀ J : { J : Ideal Bt // TopologicalRing.IsWeakIdealOfDefinition J },
       (BigAffineFppf.inclusion B S hS).obj (DB.stage J) ⟶ openObj hS O hOC := fun J =>
     F.preimage (FormalSpace.formalSpectrumInclusion DB (OrderDual.toDual J) ≫ π)
   have ht : ∀ J, F.map (t J) = FormalSpace.formalSpectrumInclusion DB (OrderDual.toDual J) ≫ π :=
     fun J => F.map_preimage _
   let tS : ∀ J : { J : Ideal Bt // TopologicalRing.IsWeakIdealOfDefinition J },
-      Spec (CommRingCat.of (Bt ⧸ J.val)) ⟶ (O : Scheme.{u}) := fun J =>
+      AlgebraicGeometry.Spec (CommRingCat.of (Bt ⧸ J.val)) ⟶ (O : AlgebraicGeometry.Scheme.{u}) := fun J =>
     (BigFppfOver.toScheme B S hS).map (t J)
   have htS : ∀ J, tS J ≫ O.ι = DB.overS J := fun J =>
     congrArg (fun m => B.inclusion.map m) (Over.w (t J))
   have htr : ∀ (J L : { J : Ideal Bt // TopologicalRing.IsWeakIdealOfDefinition J })
       (h : J.val ≤
-          L.val), Spec.map (CommRingCat.ofHom (Ideal.Quotient.factor h)) ≫ tS J = tS L := by
+          L.val), AlgebraicGeometry.Spec.map (CommRingCat.ofHom (Ideal.Quotient.factor h)) ≫ tS J = tS L := by
     intro J L h
     have h₀ : (BigAffineFppf.inclusion B S hS).map (DB.transition h) ≫ t J = t L := by
       apply F.map_injective
@@ -239,17 +241,17 @@ theorem exists_ringHom_overS_eq (O : S.Opens) [IsAffine (O : Scheme.{u})]
     exact ((BigFppfOver.toScheme B S hS).map_comp _ _).symm.trans
       (congrArg (BigFppfOver.toScheme B S hS).map h₀)
   let g : ∀ J : { J : Ideal Bt // TopologicalRing.IsWeakIdealOfDefinition J },
-      Γ((O : Scheme.{u}), ⊤) →+* Bt ⧸ J.val := fun J =>
-    (Spec.preimage (tS J ≫ (O : Scheme.{u}).isoSpec.hom)).hom
-  have hg : ∀ J, Spec.map (CommRingCat.ofHom (g J)) = tS J ≫ (O : Scheme.{u}).isoSpec.hom :=
-    fun J => Spec.map_preimage _
+      Γ((O : AlgebraicGeometry.Scheme.{u}), ⊤) →+* Bt ⧸ J.val := fun J =>
+    (AlgebraicGeometry.Spec.preimage (tS J ≫ (O : AlgebraicGeometry.Scheme.{u}).isoSpec.hom)).hom
+  have hg : ∀ J, AlgebraicGeometry.Spec.map (CommRingCat.ofHom (g J)) = tS J ≫ (O : AlgebraicGeometry.Scheme.{u}).isoSpec.hom :=
+    fun J => AlgebraicGeometry.Spec.map_preimage _
   have hcomp : ∀ (J L : { J : Ideal Bt // TopologicalRing.IsWeakIdealOfDefinition J })
       (h : J.val ≤ L.val), (Ideal.Quotient.factor h).comp (g J) = g L := by
     intro J L h
-    have h1 : Spec.map (CommRingCat.ofHom ((Ideal.Quotient.factor h).comp (g J))) =
-        Spec.map (CommRingCat.ofHom (g L)) := by
-      rw [CommRingCat.ofHom_comp, Spec.map_comp, hg, hg, ← htr J L h, Category.assoc]
-    exact congrArg CommRingCat.Hom.hom (Spec.map_injective h1)
+    have h1 : AlgebraicGeometry.Spec.map (CommRingCat.ofHom ((Ideal.Quotient.factor h).comp (g J))) =
+        AlgebraicGeometry.Spec.map (CommRingCat.ofHom (g L)) := by
+      rw [CommRingCat.ofHom_comp, AlgebraicGeometry.Spec.map_comp, hg, hg, ← htr J L h, Category.assoc]
+    exact congrArg CommRingCat.Hom.hom (AlgebraicGeometry.Spec.map_injective h1)
   obtain ⟨I₀, -, hI₀, hcompl⟩ := FormalSpace.exists_idealOfDefinition_isAdicComplete hBadic
   obtain ⟨ρ, hρ⟩ := exists_ringHom_mk_comp_eq hI₀ g hcomp
   refine ⟨ρ, fun J => ?_⟩
@@ -263,29 +265,30 @@ finite set `s ⊆ B` such that the subring generated by `ρ(R)` and `s` is dense
 topologically of finite type over `R`. The finiteness comes from `W_red` being locally of finite
 type over `S`, through the reduction `Spec (B ⧸ 𝔟)` of `W₀` (Stacks 0GB6, 0GB7, 0GC6). -/
 theorem exists_ringHom_overS_dense_subring_closure (c : ContractionSituation B S hS)
-    (O : S.Opens) [IsAffine (O : Scheme.{u})] (hOC : B.Contains (O : Scheme.{u}))
+    (O : S.Opens) [AlgebraicGeometry.IsAffine (O : AlgebraicGeometry.Scheme.{u})] (hOC : B.Contains (O : AlgebraicGeometry.Scheme.{u}))
     {W₀ : FormalSpace.FppfSheaf B S hS} (ω : W₀ ⟶ c.W)
     (hω : FormalSpace.IsRepresentableEtale B S hS ω)
-    (π : W₀ ⟶ (Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).obj (openObj hS O hOC))
+    (π : W₀ ⟶ (CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).obj (openObj hS O hOC))
     [IsNoetherianRing Bt] (hB : TopologicalRing.IsWeaklyAdmissible Bt)
     (hBadic : TopologicalRing.IsAdic Bt)
     {DB : FormalSpace.QuotientSystem B S hS Bt} (e : W₀ ≅ FormalSpace.formalSpectrum DB) :
-    ∃ ρ : Γ((O : Scheme.{u}), ⊤) →+* Bt,
+    ∃ ρ : Γ((O : AlgebraicGeometry.Scheme.{u}), ⊤) →+* Bt,
       (∀ J : { J : Ideal Bt // TopologicalRing.IsWeakIdealOfDefinition J },
-        DB.overS J = Spec.map (CommRingCat.ofHom ((Ideal.Quotient.mk J.val).comp ρ)) ≫
-          (O : Scheme.{u}).isoSpec.inv ≫ O.ι) ∧
+        DB.overS J = AlgebraicGeometry.Spec.map (CommRingCat.ofHom ((Ideal.Quotient.mk J.val).comp ρ)) ≫
+          (O : AlgebraicGeometry.Scheme.{u}).isoSpec.inv ≫ O.ι) ∧
       ∃ s : Finset Bt, Dense (Subring.closure ((ρ.range : Set Bt) ∪ (s : Set Bt)) : Set Bt) := by
   obtain ⟨ρ, hρ⟩ := exists_ringHom_overS_eq O hOC hBadic (e.inv ≫ π)
   refine ⟨ρ, hρ, exists_finset_dense_subring_closure hB ρ ?_⟩
   have hlft := locallyOfFiniteType_overS_nilIdx c ω hω hB hBadic e
   rw [hρ] at hlft
-  have := locallyOfFiniteType_of_comp (Spec.map (CommRingCat.ofHom
+  have := AlgebraicGeometry.locallyOfFiniteType_of_comp (AlgebraicGeometry.Spec.map (CommRingCat.ofHom
     ((Ideal.Quotient.mk (TopologicalRing.nilIdx hB.1).val).comp ρ)))
-    ((O : Scheme.{u}).isoSpec.inv ≫ O.ι)
-  exact (HasRingHomProperty.Spec_iff (P := @LocallyOfFiniteType)).mp this
+    ((O : AlgebraicGeometry.Scheme.{u}).isoSpec.inv ≫ O.ι)
+  exact (AlgebraicGeometry.HasRingHomProperty.Spec_iff (P := @AlgebraicGeometry.LocallyOfFiniteType)).mp this
 
 end Geometry
 
 end AlgebraicGeometry.Artin.FormalDictionary
 
 end
+end Stacks

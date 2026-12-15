@@ -158,13 +158,13 @@ other side of `e` by the two implications `hPQ` and `hQP`; for the tensor algebr
 `fun _ _ => True` and both are trivial, and for the exterior and symmetric algebras it is
 `SquareZero` and `PairwiseCommutes`, for which both are `squareZero_comp` and
 `pairwiseCommutes_comp`. -/
-theorem isUniversal_iso_comp (e : M ≅ N)
-    {P : ∀ B : GradedAlgebra.{w, w} R, (M ⟶ B.piece 1) → Prop}
-    {Q : ∀ B : GradedAlgebra.{w, w} R, (N ⟶ B.piece 1) → Prop}
-    (hPQ : ∀ (B : GradedAlgebra.{w, w} R) (κ : N ⟶ B.piece 1), Q B κ → P B (e.hom ≫ κ))
-    (hQP : ∀ (B : GradedAlgebra.{w, w} R) (κ : M ⟶ B.piece 1), P B κ → Q B (e.inv ≫ κ))
-    {A : GradedAlgebra.{w, w} R} {ι : M ⟶ A.piece 1} (hA : IsUniversal P A ι) :
-    IsUniversal Q A (e.inv ≫ ι) := by
+theorem _root_.Stacks.SheafOfModules.GradedAlgebra.isUniversal_iso_comp (e : M ≅ N)
+    {P : ∀ B : Stacks.SheafOfModules.GradedAlgebra.{w, w} R, (M ⟶ B.piece 1) → Prop}
+    {Q : ∀ B : Stacks.SheafOfModules.GradedAlgebra.{w, w} R, (N ⟶ B.piece 1) → Prop}
+    (hPQ : ∀ (B : Stacks.SheafOfModules.GradedAlgebra.{w, w} R) (κ : N ⟶ B.piece 1), Q B κ → P B (e.hom ≫ κ))
+    (hQP : ∀ (B : Stacks.SheafOfModules.GradedAlgebra.{w, w} R) (κ : M ⟶ B.piece 1), P B κ → Q B (e.inv ≫ κ))
+    {A : Stacks.SheafOfModules.GradedAlgebra.{w, w} R} {ι : M ⟶ A.piece 1} (hA : Stacks.SheafOfModules.GradedAlgebra.IsUniversal P A ι) :
+    Stacks.SheafOfModules.GradedAlgebra.IsUniversal Q A (e.inv ≫ ι) := by
   refine ⟨hQP A ι hA.1, fun B κ hκ => ?_⟩
   obtain ⟨g, hg, hu⟩ := hA.2 B (e.hom ≫ κ) (hPQ B κ hκ)
   refine ⟨g, ?_, fun h hh => hu h ?_⟩
@@ -191,49 +191,49 @@ variable {F G : SheafOfModules.{w} (Stacks.SheafOfModules.Tensor.ringSheaf Oshar
 
 /-- An isomorphism of sheaves of modules induces an isomorphism of their `n`-fold tensor
 powers, by the same recursion that defines the tensor powers. -/
-noncomputable def tensorPowerMapIso (e : F ≅ G) :
-    ∀ n : ℕ, tensorPower J F n ≅ tensorPower J G n
+noncomputable def _root_.Stacks.SheafOfModules.tensorPowerMapIso (e : F ≅ G) :
+    ∀ n : ℕ, Stacks.SheafOfModules.tensorPower J F n ≅ Stacks.SheafOfModules.tensorPower J G n
   | 0 => Iso.refl _
   | 1 => e
   | n + 2 => (((Stacks.SheafOfModules.Tensor.sheafTensor Osharp).mapIso e).app _ ≪≫
-      ((Stacks.SheafOfModules.Tensor.sheafTensor Osharp).obj _).mapIso (tensorPowerMapIso e (n +
+      ((Stacks.SheafOfModules.Tensor.sheafTensor Osharp).obj _).mapIso (Stacks.SheafOfModules.tensorPowerMapIso e (n +
           1)))
 
-@[simp] theorem tensorPowerMapIso_zero (e : F ≅ G) :
-    tensorPowerMapIso J e 0 = Iso.refl (tensorPower J F 0) := rfl
+@[simp] theorem _root_.Stacks.SheafOfModules.tensorPowerMapIso_zero (e : F ≅ G) :
+    Stacks.SheafOfModules.tensorPowerMapIso J e 0 = Iso.refl (Stacks.SheafOfModules.tensorPower J F 0) := rfl
 
-@[simp] theorem tensorPowerMapIso_one (e : F ≅ G) : tensorPowerMapIso J e 1 = e := rfl
+@[simp] theorem _root_.Stacks.SheafOfModules.tensorPowerMapIso_one (e : F ≅ G) : Stacks.SheafOfModules.tensorPowerMapIso J e 1 = e := rfl
 
-theorem tensorPowerMapIso_add_two (e : F ≅ G) (n : ℕ) :
-    tensorPowerMapIso J e (n + 2) = (((Stacks.SheafOfModules.Tensor.sheafTensor Osharp).mapIso
+theorem _root_.Stacks.SheafOfModules.tensorPowerMapIso_add_two (e : F ≅ G) (n : ℕ) :
+    Stacks.SheafOfModules.tensorPowerMapIso J e (n + 2) = (((Stacks.SheafOfModules.Tensor.sheafTensor Osharp).mapIso
         e).app _ ≪≫
-      ((Stacks.SheafOfModules.Tensor.sheafTensor Osharp).obj _).mapIso (tensorPowerMapIso J e (n +
+      ((Stacks.SheafOfModules.Tensor.sheafTensor Osharp).obj _).mapIso (Stacks.SheafOfModules.tensorPowerMapIso J e (n +
           1))) := rfl
 
 /-- **The induced isomorphism of tensor powers, on the image of a pure tensor under the
 sheafification unit.** This is the computation the `tensorPieceIso_mul_left` field of the
 transported package needs; the degree is a variable throughout. -/
-theorem tensorPowerMapIso_unit_tmul (e : F ≅ G) (n : ℕ) (U : Cᵒᵖ) (s : F.val.obj U)
-    (x : (tensorPower J F (n + 1)).val.obj U) :
-    (tensorPowerMapIso J e (n + 2)).hom.val.app U
+theorem _root_.Stacks.SheafOfModules.tensorPowerMapIso_unit_tmul (e : F ≅ G) (n : ℕ) (U : Cᵒᵖ) (s : F.val.obj U)
+    (x : (Stacks.SheafOfModules.tensorPower J F (n + 1)).val.obj U) :
+    (Stacks.SheafOfModules.tensorPowerMapIso J e (n + 2)).hom.val.app U
         (((Stacks.SheafOfModules.Tensor.sheafificationAdjunction Osharp).unit.app
-          (PresheafOfModules.tensorObj F.val (tensorPower J F (n + 1)).val)).app U
+          (Stacks.PresheafOfModules.tensorObj F.val (Stacks.SheafOfModules.tensorPower J F (n + 1)).val)).app U
           (s ⊗ₜ[Osharp.obj.obj U] x)) =
       ((Stacks.SheafOfModules.Tensor.sheafificationAdjunction Osharp).unit.app
-          (PresheafOfModules.tensorObj G.val (tensorPower J G (n + 1)).val)).app U
+          (Stacks.PresheafOfModules.tensorObj G.val (Stacks.SheafOfModules.tensorPower J G (n + 1)).val)).app U
         (e.hom.val.app U s ⊗ₜ[Osharp.obj.obj U]
-          (tensorPowerMapIso J e (n + 1)).hom.val.app U x) :=
-  PresheafOfModules.tensorSheafBifunctor_map_unit_tmul J
-    (Iso.prod e (tensorPowerMapIso J e (n + 1))).hom U s x
+          (Stacks.SheafOfModules.tensorPowerMapIso J e (n + 1)).hom.val.app U x) :=
+  Stacks.PresheafOfModules.tensorSheafBifunctor_map_unit_tmul J
+    (Iso.prod e (Stacks.SheafOfModules.tensorPowerMapIso J e (n + 1))).hom U s x
 
 end TensorPowers
 
 /-- Countable coproducts of sheaves of modules, stated directly: instance search for
 `HasColimit (Discrete.functor _)` in `SheafOfModules` times out under Lean v4.35.0. -/
-local instance : HasColimitsOfShape (Discrete ℕ) (SheafOfModules.{w} (toRingCat J Osharp)) :=
-  haveI := PresheafOfModules.hasColimitsOfShape (toRingCat J Osharp).obj (Discrete ℕ)
+local instance _root_.Stacks.SheafOfModules.instHasColimitsOfShapeDiscreteNatToRingCat_2 : HasColimitsOfShape (Discrete ℕ) (SheafOfModules.{w} (Stacks.CategoryTheory.Sheaf.toRingCat J Osharp)) :=
+  haveI := PresheafOfModules.hasColimitsOfShape (Stacks.CategoryTheory.Sheaf.toRingCat J Osharp).obj (Discrete ℕ)
   SheafOfModules.instHasColimitsOfShapeOfPresheafOfModulesObjFunctorOppositeRingCatIsSheaf
-    (toRingCat J Osharp) (Discrete ℕ)
+    (Stacks.CategoryTheory.Sheaf.toRingCat J Osharp) (Discrete ℕ)
 
 /-! ### Transporting the package along an isomorphism -/
 
@@ -245,49 +245,49 @@ variable {F G : SheafOfModules.{w} (Stacks.SheafOfModules.Tensor.ringSheaf Oshar
 isomorphism of that sheaf.** The three graded algebras, the two quotient maps and the vanishing
 in negative degrees are unchanged; the generators are precomposed with `e.inv` and the
 homogeneous identifications are composed with `tensorPowerMapIso`. -/
-noncomputable def ofIso (e : F ≅ G) (A : TensorExteriorSymmetricAlgebras J F) :
-    TensorExteriorSymmetricAlgebras J G where
+noncomputable def _root_.Stacks.SheafOfModules.TensorExteriorSymmetricAlgebras.ofIso (e : F ≅ G) (A : Stacks.SheafOfModules.TensorExteriorSymmetricAlgebras J F) :
+    Stacks.SheafOfModules.TensorExteriorSymmetricAlgebras J G where
   tensor := A.tensor
   tensorGenerator := e.inv ≫ A.tensorGenerator
   tensor_isTensorAlgebra :=
-    GradedAlgebra.isUniversal_iso_comp e (fun _ _ _ => trivial) (fun _ _ _ => trivial)
+    Stacks.SheafOfModules.GradedAlgebra.isUniversal_iso_comp e (fun _ _ _ => trivial) (fun _ _ _ => trivial)
       A.tensor_isTensorAlgebra
-  tensorPieceIso n := A.tensorPieceIso n ≪≫ tensorPowerMapIso J e n
+  tensorPieceIso n := A.tensorPieceIso n ≪≫ Stacks.SheafOfModules.tensorPowerMapIso J e n
   tensorPieceIso_one := by
-    have h : A.tensorGenerator ≫ (A.tensorPieceIso 1 ≪≫ tensorPowerMapIso J e 1).hom =
-        (tensorPowerMapIso J e 1).hom := by
+    have h : A.tensorGenerator ≫ (A.tensorPieceIso 1 ≪≫ Stacks.SheafOfModules.tensorPowerMapIso J e 1).hom =
+        (Stacks.SheafOfModules.tensorPowerMapIso J e 1).hom := by
       rw [Iso.trans_hom, ← Category.assoc, A.tensorPieceIso_one']
       exact Category.id_comp _
     rw [Category.assoc, h]
     exact e.inv_hom_id
   tensorPieceIso_zero U := A.tensorPieceIso_zero U
   tensorPieceIso_mul_left n U s x := by
-    refine Eq.trans (congrArg (fun z => (tensorPowerMapIso J e (n + 2)).hom.val.app U z)
+    refine Eq.trans (congrArg (fun z => (Stacks.SheafOfModules.tensorPowerMapIso J e (n + 2)).hom.val.app U z)
       (A.tensorPieceIso_mul_left n U (e.inv.val.app U s)
-        ((tensorPowerMapIso J e (n + 1)).inv.val.app U x))) ?_
-    refine Eq.trans (tensorPowerMapIso_unit_tmul J e n U (e.inv.val.app U s)
-      ((tensorPowerMapIso J e (n + 1)).inv.val.app U x)) ?_
+        ((Stacks.SheafOfModules.tensorPowerMapIso J e (n + 1)).inv.val.app U x))) ?_
+    refine Eq.trans (Stacks.SheafOfModules.tensorPowerMapIso_unit_tmul J e n U (e.inv.val.app U s)
+      ((Stacks.SheafOfModules.tensorPowerMapIso J e (n + 1)).inv.val.app U x)) ?_
     refine congrArg (fun z => PresheafOfModules.Hom.app
-      (PresheafOfModules.tensorSheafUnit G (tensorPower J G (n + 1))) U z) ?_
+      (Stacks.PresheafOfModules.tensorSheafUnit G (Stacks.SheafOfModules.tensorPower J G (n + 1))) U z) ?_
     have h1 : e.hom.val.app U (e.inv.val.app U s) = s :=
-      hom_congr_app_apply e.inv_hom_id U s
-    have h2 : (tensorPowerMapIso J e (n + 1)).hom.val.app U
-        ((tensorPowerMapIso J e (n + 1)).inv.val.app U x) = x :=
-      hom_congr_app_apply (tensorPowerMapIso J e (n + 1)).inv_hom_id U x
+      Stacks.SheafOfModules.hom_congr_app_apply e.inv_hom_id U s
+    have h2 : (Stacks.SheafOfModules.tensorPowerMapIso J e (n + 1)).hom.val.app U
+        ((Stacks.SheafOfModules.tensorPowerMapIso J e (n + 1)).inv.val.app U x) = x :=
+      Stacks.SheafOfModules.hom_congr_app_apply (Stacks.SheafOfModules.tensorPowerMapIso J e (n + 1)).inv_hom_id U x
     rw [h1, h2]
   tensorDirectSumIso :=
-    (Sigma.mapIso fun n : ℕ => (tensorPowerMapIso J e n).symm) ≪≫ A.tensorDirectSumIso
+    (Sigma.mapIso fun n : ℕ => (Stacks.SheafOfModules.tensorPowerMapIso J e n).symm) ≪≫ A.tensorDirectSumIso
   tensorDirectSumIso_ι n := by
     rw [Iso.trans_hom, ← Category.assoc,
-      Sigma.ι_mapIso_hom (fun m : ℕ => (tensorPowerMapIso J e m).symm) n, Category.assoc,
+      Sigma.ι_mapIso_hom (fun m : ℕ => (Stacks.SheafOfModules.tensorPowerMapIso J e m).symm) n, Category.assoc,
       A.tensorDirectSumIso_ι n, Iso.symm_hom, Iso.trans_inv, Category.assoc]
   tensorPiece_eq_zero_of_neg := A.tensorPiece_eq_zero_of_neg
   exterior := A.exterior
   exteriorGenerator := e.inv ≫ A.exteriorGenerator
   exterior_isExteriorAlgebra :=
-    GradedAlgebra.isUniversal_iso_comp e
-      (fun _ _ hκ => GradedAlgebra.squareZero_comp e.hom hκ)
-      (fun _ _ hκ => GradedAlgebra.squareZero_comp e.inv hκ)
+    Stacks.SheafOfModules.GradedAlgebra.isUniversal_iso_comp e
+      (fun _ _ hκ => Stacks.SheafOfModules.GradedAlgebra.squareZero_comp e.hom hκ)
+      (fun _ _ hκ => Stacks.SheafOfModules.GradedAlgebra.squareZero_comp e.inv hκ)
       A.exterior_isExteriorAlgebra
   exteriorPieceIso_zero := A.exteriorPieceIso_zero
   exteriorPieceIso_zero_one := A.exteriorPieceIso_zero_one
@@ -295,9 +295,9 @@ noncomputable def ofIso (e : F ≅ G) (A : TensorExteriorSymmetricAlgebras J F) 
   symmetric := A.symmetric
   symmetricGenerator := e.inv ≫ A.symmetricGenerator
   symmetric_isSymmetricAlgebra :=
-    GradedAlgebra.isUniversal_iso_comp e
-      (fun _ _ hκ => GradedAlgebra.pairwiseCommutes_comp e.hom hκ)
-      (fun _ _ hκ => GradedAlgebra.pairwiseCommutes_comp e.inv hκ)
+    Stacks.SheafOfModules.GradedAlgebra.isUniversal_iso_comp e
+      (fun _ _ hκ => Stacks.SheafOfModules.GradedAlgebra.pairwiseCommutes_comp e.hom hκ)
+      (fun _ _ hκ => Stacks.SheafOfModules.GradedAlgebra.pairwiseCommutes_comp e.inv hκ)
       A.symmetric_isSymmetricAlgebra
   symmetricPiece_eq_zero_of_neg := A.symmetricPiece_eq_zero_of_neg
   tensorToExterior := A.tensorToExterior
@@ -316,39 +316,39 @@ variable (G : SheafOfModules.{w} (Stacks.SheafOfModules.Tensor.ringSheaf Osharp)
 /-- The presheaf of modules underlying a sheaf of modules, regarded over the presheaf of rings
 `Osharp.obj` rather than over the sheaf of rings. This is the presheaf whose sheafification the
 counit of the sheafification adjunction identifies with the sheaf itself. -/
-noncomputable abbrev valPresheaf :
+noncomputable abbrev _root_.Stacks.SheafOfModules.valPresheaf :
     PresheafOfModules.{w} (Osharp.obj ⋙ forget₂ CommRingCat.{w} RingCat.{w}) :=
-  (PresheafOfModules.restrictScalars (toRingCatMap J (𝟙 Osharp.obj))).obj G.val
+  (PresheafOfModules.restrictScalars (Stacks.CategoryTheory.Sheaf.toRingCatMap J (𝟙 Osharp.obj))).obj G.val
 
 /-- The sheafification of the presheaf of modules underlying a sheaf of modules is that sheaf of
 modules: the counit of the sheafification adjunction is an isomorphism. -/
-noncomputable def sheafifyValIso :
-    (PresheafOfModules.moduleSheafification J (𝟙 Osharp.obj)).obj (valPresheaf J G) ≅ G :=
+noncomputable def _root_.Stacks.Root.SheafOfModules.sheafifyValIso :
+    (Stacks.PresheafOfModules.moduleSheafification J (𝟙 Osharp.obj)).obj (Stacks.SheafOfModules.valPresheaf J G) ≅ G :=
   (asIso ((PresheafOfModules.sheafificationAdjunction
-    (toRingCatMap J (𝟙 Osharp.obj))).counit)).app G
+    (Stacks.CategoryTheory.Sheaf.toRingCatMap J (𝟙 Osharp.obj))).counit)).app G
 
 /-- **The tensor, exterior and symmetric algebras of a sheaf of modules**, each realized as the
 degreewise sheafification of its sectionwise counterpart: the inhabitant of
 `StacksFrontier.Algebra.Category.ModuleCat.Sheaf.TensorAlgebraInhabitant`, transported along the
 counit isomorphism `sheafifyValIso`. -/
-noncomputable def sheafifiedAlgebras : TensorExteriorSymmetricAlgebras J G :=
-  TensorExteriorSymmetricAlgebras.ofIso J (sheafifyValIso J G)
-    (tensorExteriorSymmetricAlgebras J (𝟙 Osharp.obj) (valPresheaf J G))
+noncomputable def _root_.Stacks.SheafOfModules.sheafifiedAlgebras : Stacks.SheafOfModules.TensorExteriorSymmetricAlgebras J G :=
+  Stacks.SheafOfModules.TensorExteriorSymmetricAlgebras.ofIso J (Stacks.Root.SheafOfModules.sheafifyValIso J G)
+    (Stacks.SheafOfModules.tensorExteriorSymmetricAlgebras J (𝟙 Osharp.obj) (Stacks.SheafOfModules.valPresheaf J G))
 
 /-- **Every sheaf of modules has a tensor algebra with its exterior and symmetric quotients.**
 The inhabitant of `TensorExteriorSymmetricAlgebras` built in
 `StacksFrontier.Algebra.Category.ModuleCat.Sheaf.TensorAlgebraInhabitant` is for the sheafification
 of a presheaf of modules; this transports it along the counit isomorphism to the given sheaf. -/
-theorem nonempty_tensorExteriorSymmetricAlgebras' :
-    Nonempty (TensorExteriorSymmetricAlgebras J G) :=
-  ⟨sheafifiedAlgebras J G⟩
+theorem _root_.Stacks.SheafOfModules.nonempty_tensorExteriorSymmetricAlgebras' :
+    Nonempty (Stacks.SheafOfModules.TensorExteriorSymmetricAlgebras J G) :=
+  ⟨Stacks.SheafOfModules.sheafifiedAlgebras J G⟩
 
 /-- The tensor, exterior and symmetric algebras of a sheaf of modules, as a chosen package.
 This is the term a statement about *the* tensor, exterior or symmetric power of a given sheaf of
 modules is made with; `TensorExteriorSymmetricAlgebras.tensorAlgebraIso`,
 `exteriorAlgebraIso` and `symmetricAlgebraIso` identify it with any other choice. -/
-noncomputable def algebras : TensorExteriorSymmetricAlgebras J G :=
-  sheafifiedAlgebras J G
+noncomputable def _root_.Stacks.SheafOfModules.algebras : Stacks.SheafOfModules.TensorExteriorSymmetricAlgebras J G :=
+  Stacks.SheafOfModules.sheafifiedAlgebras J G
 
 end Existence
 
@@ -357,7 +357,7 @@ end Existence
 section Pieces
 
 variable {G : SheafOfModules.{w} (Stacks.SheafOfModules.Tensor.ringSheaf Osharp)}
-  (A : TensorExteriorSymmetricAlgebras J G) (n : ℕ)
+  (A : Stacks.SheafOfModules.TensorExteriorSymmetricAlgebras J G) (n : ℕ)
 
 /-- **The degree-`n` symmetric power of a sheaf of modules is the sheafification of the presheaf
 of sectionwise symmetric powers** `U ↦ Symⁿ_{O(U)}(G(U))`. The right-hand side is
@@ -365,26 +365,26 @@ of sectionwise symmetric powers** `U ↦ Symⁿ_{O(U)}(G(U))`. The right-hand si
 symmetric algebra is graded by `PresheafOfModules.symPow`, and `extendFamily` at a nonnegative
 degree is that family — and the comparison is `symmetricAlgebraIso`, so the statement holds for
 an arbitrary package `A` and not only for the constructed one. -/
-noncomputable def symmetricPowerSheafifyIso :
-    A.symmetricPower n ≅ (PresheafOfModules.moduleSheafification J (𝟙 Osharp.obj)).obj
-      (PresheafOfModules.symPow n (valPresheaf J G)) :=
-  TensorExteriorSymmetricAlgebras.symmetricAlgebraIso A (sheafifiedAlgebras J G) (n : ℤ)
+noncomputable def _root_.Stacks.SheafOfModules.symmetricPowerSheafifyIso :
+    A.symmetricPower n ≅ (Stacks.PresheafOfModules.moduleSheafification J (𝟙 Osharp.obj)).obj
+      (Stacks.PresheafOfModules.symPow n (Stacks.SheafOfModules.valPresheaf J G)) :=
+  Stacks.SheafOfModules.TensorExteriorSymmetricAlgebras.symmetricAlgebraIso A (Stacks.SheafOfModules.sheafifiedAlgebras J G) (n : ℤ)
 
 /-- **The degree-`n` exterior power of a sheaf of modules is the sheafification of the presheaf
 of sectionwise exterior powers** `U ↦ ⋀ⁿ_{O(U)}(G(U))`, for an arbitrary package `A`. -/
-noncomputable def exteriorPowerSheafifyIso :
-    A.exteriorPower n ≅ (PresheafOfModules.moduleSheafification J (𝟙 Osharp.obj)).obj
-      (PresheafOfModules.extPow n (valPresheaf J G)) :=
-  TensorExteriorSymmetricAlgebras.exteriorAlgebraIso A (sheafifiedAlgebras J G) (n : ℤ)
+noncomputable def _root_.Stacks.SheafOfModules.exteriorPowerSheafifyIso :
+    A.exteriorPower n ≅ (Stacks.PresheafOfModules.moduleSheafification J (𝟙 Osharp.obj)).obj
+      (Stacks.PresheafOfModules.extPow n (Stacks.SheafOfModules.valPresheaf J G)) :=
+  Stacks.SheafOfModules.TensorExteriorSymmetricAlgebras.exteriorAlgebraIso A (Stacks.SheafOfModules.sheafifiedAlgebras J G) (n : ℤ)
 
 /-- **The degree-`n` piece of the tensor algebra of a sheaf of modules is the sheafification of
 the presheaf of sectionwise tensor powers** `U ↦ T^n_{O(U)}(G(U))`, for an arbitrary package `A`.
 This is a second description of that piece: `A.tensorPieceIso` identifies it with the `n`-fold
 sheafified tensor product `SheafOfModules.tensorPower`. -/
-noncomputable def tensorPieceSheafifyIso :
-    A.tensor.piece (n : ℤ) ≅ (PresheafOfModules.moduleSheafification J (𝟙 Osharp.obj)).obj
-      (PresheafOfModules.tensorPow n (valPresheaf J G)) :=
-  TensorExteriorSymmetricAlgebras.tensorAlgebraIso A (sheafifiedAlgebras J G) (n : ℤ)
+noncomputable def _root_.Stacks.SheafOfModules.tensorPieceSheafifyIso :
+    A.tensor.piece (n : ℤ) ≅ (Stacks.PresheafOfModules.moduleSheafification J (𝟙 Osharp.obj)).obj
+      (Stacks.PresheafOfModules.tensorPow n (Stacks.SheafOfModules.valPresheaf J G)) :=
+  Stacks.SheafOfModules.TensorExteriorSymmetricAlgebras.tensorAlgebraIso A (Stacks.SheafOfModules.sheafifiedAlgebras J G) (n : ℤ)
 
 end Pieces
 
@@ -394,7 +394,7 @@ end SheafOfModules
 
 namespace SheafOfModules
 
-open AlgebraicGeometry TopologicalSpace RingedSpaceModuleAdjunction
+open AlgebraicGeometry TopologicalSpace _root_.Stacks.RingedSpaceModuleAdjunction
 
 variable (X : RingedSpace.{w, w})
 
@@ -402,9 +402,9 @@ variable (X : RingedSpace.{w, w})
 symmetric quotients.** This is `nonempty_tensorExteriorSymmetricAlgebras'` at the site of open
 subsets of `X`, where `structureSheafRing X` is `Stacks.SheafOfModules.Tensor.ringSheaf X.sheaf`
 on the nose (`SheafOfModules.ringSheaf_eq`). -/
-theorem nonempty_ringedSpaceAlgebras (F : SheafOfModules.{w} (structureSheafRing X)) :
-    Nonempty (TensorExteriorSymmetricAlgebras (Opens.grothendieckTopology X.carrier) F) :=
-  nonempty_tensorExteriorSymmetricAlgebras' _ F
+theorem _root_.Stacks.SheafOfModules.nonempty_ringedSpaceAlgebras (F : SheafOfModules.{w} (Stacks.structureSheafRing X)) :
+    Nonempty (Stacks.SheafOfModules.TensorExteriorSymmetricAlgebras (Opens.grothendieckTopology X.carrier) F) :=
+  Stacks.SheafOfModules.nonempty_tensorExteriorSymmetricAlgebras' _ F
 
 /-- **The tensor, exterior and symmetric algebras of a sheaf of modules on a ringed space**, as
 the package Section 17.21 attaches to `F`: the three graded algebras, their three universal
@@ -417,9 +417,9 @@ construction. -/
 @[stacks 01CF "the construction of the three algebras themselves, for a sheaf of modules on a \
 ringed space, which is the object the lemmas 01CG, 01CH, 01CJ, 01CK and 01CL of the section are \
 statements about; the section has no finer tag for it"]
-noncomputable def ringedSpaceAlgebras (F : SheafOfModules.{w} (structureSheafRing X)) :
-    TensorExteriorSymmetricAlgebras (Opens.grothendieckTopology X.carrier) F :=
-  algebras _ F
+noncomputable def _root_.Stacks.SheafOfModules.ringedSpaceAlgebras (F : SheafOfModules.{w} (Stacks.structureSheafRing X)) :
+    Stacks.SheafOfModules.TensorExteriorSymmetricAlgebras (Opens.grothendieckTopology X.carrier) F :=
+  Stacks.SheafOfModules.algebras _ F
 
 end SheafOfModules
 

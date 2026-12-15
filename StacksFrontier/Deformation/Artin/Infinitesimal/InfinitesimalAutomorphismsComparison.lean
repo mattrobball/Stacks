@@ -59,9 +59,10 @@ library's own structures on both sides: `naturalLocalizedTangentAddCommGroup` an
 * [Stacks Project, Tag 07Y9](https://stacks.math.columbia.edu/tag/07Y9)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open AlgebraicGeometry CategoryTheory Functor
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.Functor _root_.CategoryTheory.Functor
 
 attribute [local implicit_reducible] CategoryTheory.Functor.Fiber
   CategoryTheory.Functor.Fiber.fiberInclusion
@@ -74,10 +75,10 @@ attribute [local instance] PredeformationConstruction.category
 
 section Commutative
 
-variable (A : Type u) [CommRing A] (B : BigFppfSite.{u}) (S : Scheme.{u})
+variable (A : Type u) [CommRing A] (B : AlgebraicGeometry.BigFppfSite.{u}) (S : Scheme.{u})
   (hS : B.Contains S) (toS : Spec (.of A) ⟶ S) (hA : B.Contains (Spec (.of A)))
-variable {X : Type v} [Category.{w} X] (p : X ⥤ BigFppfOver B S hS) (x : X)
-  (hx : p.obj x = algebraOver A B S hS toS hA) (hp : p.IsFiberedInGroupoids)
+variable {X : Type v} [Category.{w} X] (p : X ⥤ AlgebraicGeometry.BigFppfOver B S hS) (x : X)
+  (hx : p.obj x = algebraOver A B S hS toS hA) (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p))
 
 /-- The infinitesimal automorphisms of a trivial deformation commute with each other. -/
 private theorem trivialDeformation_hom_comm (hRS : SatisfiesRSStar B S hS p hp)
@@ -118,14 +119,14 @@ trivial deformation of `x₀` that is compatible with the arrows out of `x₀` a
 comparison of the two presentations of the dual numbers; such an `η` exists. -/
 @[stacks 0D18 "infinitesimal automorphisms"]
 public theorem localizedAutomorphismTangent_deformationCategory_linearEquiv
-    (B : BigFppfSite.{u}) (S : Scheme.{u}) [IsLocallyNoetherian S] (hS : B.Contains S)
+    (B : AlgebraicGeometry.BigFppfSite.{u}) (S : Scheme.{u}) [IsLocallyNoetherian S] (hS : B.Contains S)
     {Λ k : Type u} [CommRing Λ] [Field k] [Algebra Λ k]
     (iΛ : Spec (.of Λ) ⟶ S) (toS : Spec (.of k) ⟶ S)
     (hk : B.Contains (Spec (.of k)))
     (hfin : LocallyOfFiniteType (Spec.map (CommRingCat.ofHom (algebraMap Λ k)) ≫ iΛ))
     (hqc : QuasiCompact (Spec.map (CommRingCat.ofHom (algebraMap Λ k)) ≫ iΛ))
-    {X : Type v} [Category.{w} X] (p : X ⥤ BigFppfOver B S hS)
-    (hp : p.IsFiberedInGroupoids) (hRS : SatisfiesRSStar B S hS p hp) (x₀ : X)
+    {X : Type v} [Category.{w} X] (p : X ⥤ AlgebraicGeometry.BigFppfOver B S hS)
+    (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p)) (hRS : SatisfiesRSStar B S hS p hp) (x₀ : X)
     (hx₀ : (p ⋙ Over.post B.inclusion).obj x₀ =
       Over.mk (Spec.map (CommRingCat.ofHom (algebraMap Λ k)) ≫ iΛ))
     (hx : p.obj x₀ = algebraOver k B S hS toS hk)
@@ -248,7 +249,7 @@ public theorem localizedAutomorphismTangent_deformationCategory_linearEquiv
       ← cancel_mono (eqToHom (congrArg Over.left hb))]
     simpa only [Category.assoc] using hηb'.trans (hηb hb).symm
   have hmap : p.map η'.hom = p.map η.hom :=
-    BigFppfOver.map_injective_post_inclusion B S hS (Over.OverMorphism.ext hleft)
+    AlgebraicGeometry.BigFppfOver.map_injective_post_inclusion B S hS (Over.OverMorphism.ext hleft)
   have hζ₂ : p.map ζ = 𝟙 _ := by
     rw [p.map_comp, hmap, ← p.map_comp, η.inv_hom_id, p.map_id]
   let ζ' : t ⟶ t := ⟨Under.homMk ζ hζ₁,
@@ -267,3 +268,4 @@ end Statement
 end Deformation.Artin
 
 end
+end Stacks

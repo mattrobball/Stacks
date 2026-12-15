@@ -127,14 +127,16 @@ unconditionally.
 * [Stacks Project, Tag 0DWY](https://stacks.math.columbia.edu/tag/0DWY)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory TopologicalSpace
-open scoped TensorProduct
+open _root_.CategoryTheory _root_.TopologicalSpace
+open scoped _root_.TensorProduct
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- **Stacks Project, Tag 0DX5, existence.** The depth-one quotient of `F` along `Z` followed by
 the canonical map of that quotient to the extension of its restriction to `U` is an improvement of
@@ -153,8 +155,8 @@ source's hypotheses with no choice granted, is
 `AlgebraicGeometry.exists_isImprovement_iff_two_le_depth_depthOneQuotient` and
 `AlgebraicGeometry.existsUnique_isCorrectedImprovement`. -/
 public theorem isImprovement_toDepthOneQuotient_comp_unit
-    (X : Scheme.{u}) [IsNoetherian X] (Z : Set X) (hZ : StableUnderSpecialization Z)
-    (F : X.Modules) [F.IsCoherent] (U : X.Opens) (hUZ : ((U : Set X))ᶜ ⊆ Z)
+    (X : AlgebraicGeometry.Scheme.{u}) [AlgebraicGeometry.IsNoetherian X] (Z : Set X) (hZ : StableUnderSpecialization Z)
+    (F : X.Modules) [(Root.SheafOfModules.IsCoherent F)] (U : X.Opens) (hUZ : ((U : Set X))ᶜ ⊆ Z)
     (hreached : ∀ x : X, x ∈ Z → ReachedFromOutside Z F x → x ∈ (U : Set X))
     (hdepth : ∀ x : X, x ∈ (U : Set X) → x ∈ Z → ¬ ReachedFromOutside Z F x →
       letI : Module (X.presheaf.stalk x)
@@ -164,11 +166,11 @@ public theorem isImprovement_toDepthOneQuotient_comp_unit
       (2 : ℕ∞) ≤ Module.depth (X.presheaf.stalk x)
         (IsLocalRing.maximalIdeal (X.presheaf.stalk x))
         (TopCat.Presheaf.stalk (C := Ab.{u}) (depthOneQuotient X Z hZ F).val.presheaf x))
-    [((Scheme.Modules.pushforward U.ι).obj
-        ((Scheme.Modules.pullback U.ι).obj (depthOneQuotient X Z hZ F))).IsCoherent] :
+    [(Root.SheafOfModules.IsCoherent ((AlgebraicGeometry.Scheme.Modules.pushforward U.ι).obj
+        ((AlgebraicGeometry.Scheme.Modules.pullback U.ι).obj (depthOneQuotient X Z hZ F))))] :
     IsImprovement Z
       (toDepthOneQuotient X Z hZ F ≫
-        (Scheme.Modules.pullbackPushforwardAdjunction U.ι).unit.app
+        (AlgebraicGeometry.Scheme.Modules.pullbackPushforwardAdjunction U.ι).unit.app
           (depthOneQuotient X Z hZ F)) := by
   have hn := isNestedImprovement_toDepthOneQuotient_comp_unit X Z hZ F U hUZ
   refine isImprovement_of_isNestedImprovement ⟨hn.1, hn.2.1, ?_, ?_⟩
@@ -203,21 +205,21 @@ source's hypotheses with no choice granted, is
 `AlgebraicGeometry.exists_isImprovement_iff_two_le_depth_depthOneQuotient` and
 `AlgebraicGeometry.existsUnique_isCorrectedImprovement`. -/
 public theorem isImprovement_pushforward_restrict_depthOneQuotient
-    (X : Scheme.{u}) [IsNoetherian X] (Z : Set X) (hZ : StableUnderSpecialization Z)
-    (F : X.Modules) [F.IsCoherent] (U : X.Opens) (hUZ : ((U : Set X))ᶜ ⊆ Z)
+    (X : AlgebraicGeometry.Scheme.{u}) [AlgebraicGeometry.IsNoetherian X] (Z : Set X) (hZ : StableUnderSpecialization Z)
+    (F : X.Modules) [(Root.SheafOfModules.IsCoherent F)] (U : X.Opens) (hUZ : ((U : Set X))ᶜ ⊆ Z)
     (hX : Scheme.IsUniversallyCatenary X)
     (hFibres : ∀ z : X, z ∉ U.ι.opensRange →
       ∀ q : PrimeSpectrum (X.presheaf.stalk z),
         HasSerreCondition
-          (X.completedLocalRing z ⊗[X.presheaf.stalk z] q.asIdeal.ResidueField) 1)
+          ((AlgebraicGeometry.Scheme.completedLocalRing X z) ⊗[X.presheaf.stalk z] q.asIdeal.ResidueField) 1)
     (hdim : ∀ x : U.toScheme,
       x ∈ Stacks.Divisors.associatedPoints
-          ((Scheme.Modules.pullback U.ι).obj (depthOneQuotient X Z hZ F)) →
-        ∀ y : (Scheme.IdealSheafData.vanishingIdeal
+          ((AlgebraicGeometry.Scheme.Modules.pullback U.ι).obj (depthOneQuotient X Z hZ F)) →
+        ∀ y : (AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal
             (Closeds.closure ({U.ι x} : Set X))).subscheme,
-          (Scheme.IdealSheafData.vanishingIdeal
+          (AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal
             (Closeds.closure ({U.ι x} : Set X))).subschemeι y ∉ U.ι.opensRange →
-          2 ≤ ringKrullDim ((Scheme.IdealSheafData.vanishingIdeal
+          2 ≤ ringKrullDim ((AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal
             (Closeds.closure ({U.ι x} : Set X))).subscheme.presheaf.stalk y))
     (hreached : ∀ x : X, x ∈ Z → ReachedFromOutside Z F x → x ∈ (U : Set X))
     (hdepth : ∀ x : X, x ∈ (U : Set X) → x ∈ Z → ¬ ReachedFromOutside Z F x →
@@ -230,7 +232,7 @@ public theorem isImprovement_pushforward_restrict_depthOneQuotient
         (TopCat.Presheaf.stalk (C := Ab.{u}) (depthOneQuotient X Z hZ F).val.presheaf x)) :
     IsImprovement Z
       (toDepthOneQuotient X Z hZ F ≫
-        (Scheme.Modules.pullbackPushforwardAdjunction U.ι).unit.app
+        (AlgebraicGeometry.Scheme.Modules.pullbackPushforwardAdjunction U.ι).unit.app
           (depthOneQuotient X Z hZ F)) :=
   letI := isCoherent_pushforward_restrict_depthOneQuotient_of_universallyCatenary
     X Z hZ F U hX hFibres hdim
@@ -252,22 +254,22 @@ source's hypotheses with no choice granted, is
 `AlgebraicGeometry.exists_isImprovement_iff_two_le_depth_depthOneQuotient` and
 `AlgebraicGeometry.existsUnique_isCorrectedImprovement`. -/
 public theorem existsUnique_improvement_of_open
-    (X : Scheme.{u}) [IsNoetherian X] (Z : Set X) (hZ : IsClosed Z)
-    (F : X.Modules) [F.IsCoherent] (U : X.Opens) (hUZ : ((U : Set X))ᶜ ⊆ Z)
+    (X : AlgebraicGeometry.Scheme.{u}) [AlgebraicGeometry.IsNoetherian X] (Z : Set X) (hZ : IsClosed Z)
+    (F : X.Modules) [(Root.SheafOfModules.IsCoherent F)] (U : X.Opens) (hUZ : ((U : Set X))ᶜ ⊆ Z)
     (hX : Scheme.IsUniversallyCatenary X)
     (hFibres : ∀ z : X, z ∉ U.ι.opensRange →
       ∀ q : PrimeSpectrum (X.presheaf.stalk z),
         HasSerreCondition
-          (X.completedLocalRing z ⊗[X.presheaf.stalk z] q.asIdeal.ResidueField) 1)
+          ((AlgebraicGeometry.Scheme.completedLocalRing X z) ⊗[X.presheaf.stalk z] q.asIdeal.ResidueField) 1)
     (hdim : ∀ x : U.toScheme,
       x ∈ Stacks.Divisors.associatedPoints
-          ((Scheme.Modules.pullback U.ι).obj
+          ((AlgebraicGeometry.Scheme.Modules.pullback U.ι).obj
             (depthOneQuotient X Z hZ.stableUnderSpecialization F)) →
-        ∀ y : (Scheme.IdealSheafData.vanishingIdeal
+        ∀ y : (AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal
             (Closeds.closure ({U.ι x} : Set X))).subscheme,
-          (Scheme.IdealSheafData.vanishingIdeal
+          (AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal
             (Closeds.closure ({U.ι x} : Set X))).subschemeι y ∉ U.ι.opensRange →
-          2 ≤ ringKrullDim ((Scheme.IdealSheafData.vanishingIdeal
+          2 ≤ ringKrullDim ((AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal
             (Closeds.closure ({U.ι x} : Set X))).subscheme.presheaf.stalk y))
     (hreached : ∀ x : X, x ∈ Z → ReachedFromOutside Z F x → x ∈ (U : Set X))
     (hdepth : ∀ x : X, x ∈ (U : Set X) → x ∈ Z → ¬ ReachedFromOutside Z F x →
@@ -289,3 +291,4 @@ public theorem existsUnique_improvement_of_open
 end AlgebraicGeometry
 
 end
+end Stacks

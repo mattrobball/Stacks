@@ -76,9 +76,10 @@ the results here are two steps of its proof, stated without quotient stacks.
 * [Stacks Project, Tag 04ZN](https://stacks.math.columbia.edu/tag/04ZN)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
@@ -122,15 +123,16 @@ theorem IsPullback.existsUnique_point {P X Y Z : Dᵒᵖ ⥤ Type v}
   obtain ⟨hx, hy⟩ : fst.app (Opposite.op T) (yonedaEquiv (h.lift _ _ w)) = x ∧
       snd.app (Opposite.op T) (yonedaEquiv (h.lift _ _ w)) = y := by
     constructor <;> simp only [← yonedaEquiv_comp, h.lift_fst, h.lift_snd, Equiv.apply_symm_apply]
-  exact ⟨_, ⟨hx, hy⟩, fun p hp => h.eq_of_points_eq (hp.1.trans hx.symm) (hp.2.trans hy.symm)⟩
+  exact ⟨_, ⟨hx, hy⟩, fun p hp => (eq_of_points_eq h (hp.1.trans hx.symm) (hp.2.trans hy.symm))⟩
 
 end Presheaves
 
 end CategoryTheory
 
 namespace AlgebraicGeometry.GroupoidInAlgebraicSpaces
+open scoped _root_.AlgebraicGeometry
 
-variable {C : BigFppfSite.{u}} {S : Scheme.{u}} {hS : C.Contains S}
+variable {C : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : C.Contains S}
   {B : AlgebraicSpaces C S hS} {G G' : GroupoidInAlgebraicSpaces C S hS B}
 
 /-! ### The unit on points -/
@@ -178,7 +180,7 @@ theorem Hom.eq_of_isPullback_source (φ : Hom G G')
       φ.toGroupoidHom.mapArrows.app (op T) r₂)
     (hs : G.source.hom.app (op T) r₁ = G.source.hom.app (op T) r₂) :
     r₁ = r₂ :=
-  hφ.eq_of_points_eq ha hs
+  (CategoryTheory.IsPullback.eq_of_points_eq hφ ha hs)
 
 /-- **An arrow of `R'` over a test object together with a point of `U` lifting its source come
 from a unique arrow of `R`**, when the source square of `φ` is cartesian.
@@ -197,7 +199,7 @@ theorem Hom.existsUnique_arrow_of_isPullback_source (φ : Hom G G')
     ∃! r : G.arrows.obj.obj (op T),
       φ.toGroupoidHom.mapArrows.app (op T) r = r' ∧
         G.source.hom.app (op T) r = u :=
-  hφ.existsUnique_point r' u h
+  (CategoryTheory.IsPullback.existsUnique_point hφ r' u h)
 
 /-- **An arrow of `R` whose image in `R'` is an identity arrow is itself an identity arrow**, when
 the source square of `φ` is cartesian.
@@ -240,3 +242,4 @@ theorem Hom.target_eq_source_of_isPullback_source (φ : Hom G G')
 end AlgebraicGeometry.GroupoidInAlgebraicSpaces
 
 end
+end Stacks

@@ -48,11 +48,13 @@ need a shift on the models category.
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Pretriangulated
+namespace Stacks
+open _root_.CategoryTheory CategoryTheory.Limits Pretriangulated
 
 noncomputable section
 
 namespace CochainComplex.KFlatBifunctor
+open scoped _root_.CochainComplex
 
 variable {A B D : Type*} [Category A] [Category B] [Category D]
   [Abelian A] [Abelian B] [Abelian D]
@@ -96,3 +98,4 @@ example [HasDerivedCategory A] : (kFlatQLeft F).CommShift ℤ := inferInstance
 end CochainComplex.KFlatBifunctor
 
 end
+end Stacks

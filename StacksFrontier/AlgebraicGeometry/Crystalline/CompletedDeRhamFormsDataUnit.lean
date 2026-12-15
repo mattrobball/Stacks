@@ -33,6 +33,7 @@ forms, the base change `D ⊗̂_D D'` of the structure module of `R` is the stru
 * [Stacks Project, Proposition 60.21.3, Tag 07LG](https://stacks.math.columbia.edu/tag/07LG)
 -/
 
+namespace Stacks
 attribute [local instance high]
   CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
   CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
@@ -42,8 +43,8 @@ attribute [local instance high]
 
 @[expose] public noncomputable section
 
-open DividedPowers
-open scoped TensorProduct
+open _root_.DividedPowers
+open scoped _root_.TensorProduct
 
 universe u
 
@@ -104,10 +105,10 @@ def baseChangeUnitEquiv :
     letI : Algebra R.ring R'.ring := g.toRingHom.toAlgebra
     CompletedConnection.baseChangeCarrier p R.ring R'.ring R.ring ≃ₗ[R'.ring] R'.ring :=
   letI : Algebra R.ring R'.ring := g.toRingHom.toAlgebra
-  haveI : IsAdicComplete (pAdicIdeal (A := R'.ring) p) R'.ring := hR'
-  ((AdicCompletion.congr (pAdicIdeal (A := R'.ring) p)
+  haveI : IsAdicComplete (DividedPowers.pAdicIdeal (A := R'.ring) p) R'.ring := hR'
+  ((AdicCompletion.congr (DividedPowers.pAdicIdeal (A := R'.ring) p)
       (TensorProduct.AlgebraTensorModule.rid R.ring R'.ring R'.ring)).restrictScalars
-      R'.ring).trans (AdicCompletion.ofLinearEquiv (pAdicIdeal (A := R'.ring) p) R'.ring).symm
+      R'.ring).trans (AdicCompletion.ofLinearEquiv (DividedPowers.pAdicIdeal (A := R'.ring) p) R'.ring).symm
 
 /-- Completing a linear equivalence and then identifying with the complete target is `e`. -/
 private theorem ofLinearEquiv_symm_congr_of {A M N : Type*} [CommRing A] [AddCommGroup M]
@@ -125,7 +126,7 @@ theorem baseChangeUnitEquiv_of_tmul (b : R'.ring) (r : R.ring) :
     letI : Algebra R.ring R'.ring := g.toRingHom.toAlgebra
     baseChangeUnitEquiv g hR' (AdicCompletion.of _ _ (b ⊗ₜ[R.ring] r)) = b * g.toRingHom r := by
   let : Algebra R.ring R'.ring := g.toRingHom.toAlgebra
-  have : IsAdicComplete (pAdicIdeal (A := R'.ring) p) R'.ring := hR'
+  have : IsAdicComplete (DividedPowers.pAdicIdeal (A := R'.ring) p) R'.ring := hR'
   refine (ofLinearEquiv_symm_congr_of _ (TensorProduct.AlgebraTensorModule.rid R.ring R'.ring
     R'.ring) _).trans ?_
   change r • b = _
@@ -189,7 +190,7 @@ theorem isPAdicallyComplete_ofDividedPowers : IsPAdicallyComplete p (R₀).ring 
 
 /-- The completed forms `Ω̂^i_B` are `p`-adically complete over `B̂`. -/
 theorem isAdicComplete_ofDividedPowers_Om (i : ℕ) :
-    IsAdicComplete (pAdicIdeal (A := (R₀).ring) p) ((R₀).Om i) :=
+    IsAdicComplete (DividedPowers.pAdicIdeal (A := (R₀).ring) p) ((R₀).Om i) :=
   isAdicComplete_adicCompletion_completion p (dividedPowerDifferentialForms (A := A) hJ i)
 
 /-- **The completed divided power de Rham complex `B̂ → Ω̂¹_B → Ω̂²_B → ⋯`** of a divided power
@@ -218,7 +219,7 @@ def unitTermEquiv (i : ℕ) :
     CompletedTensor p (R₀).ring ((R₀).Om i) (R₀).ring ≃+ (R₀).Om i :=
   haveI := isAdicComplete_ofDividedPowers_Om p A hJ i
   (AdicCompletion.congr _ (TensorProduct.lid (R₀).ring ((R₀).Om i))).toAddEquiv.trans
-    (AdicCompletion.ofLinearEquiv (pAdicIdeal (A := (R₀).ring) p) ((R₀).Om i)).symm.toAddEquiv
+    (AdicCompletion.ofLinearEquiv (DividedPowers.pAdicIdeal (A := (R₀).ring) p) ((R₀).Om i)).symm.toAddEquiv
 
 /-- The identification `D ⊗̂_D Ω̂^i ≅ Ω̂^i` sends `r ⊗ ω` to `r ω`. -/
 theorem unitTermEquiv_tmul (i : ℕ) (r : (R₀).ring) (ω : (R₀).Om i) :
@@ -277,3 +278,4 @@ end FormsData
 end Crystalline
 
 end
+end Stacks

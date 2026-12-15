@@ -52,15 +52,17 @@ of [stacks 0BDK], whose statement is
 * [The Stacks Project, Lemma 15.77.7 (0BCD)](https://stacks.math.columbia.edu/tag/0BCD)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits AlgebraicGeometry
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.AlgebraicGeometry
 
 universe u
 
 attribute [local instance] HasDerivedCategory.standard
 
 namespace AlgebraicGeometry.Scheme.Modules
+open scoped _root_.AlgebraicGeometry.Scheme _root_.AlgebraicGeometry.Scheme.Modules
 
 variable {X : Scheme.{u}} (E : DerivedCategory X.Modules) (i : ℤ) (r : ℕ)
 
@@ -76,7 +78,7 @@ theorem mem_singleDegreeRankOpen_of_isOpenImmersion {W : Scheme.{u}} (h : W ⟶ 
     [IsOpenImmersion h]
     (hW : ∃ M : W.Modules,
       AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} M r ∧
-        Nonempty ((restrictFunctor h).mapDerivedCategory.obj E ≅
+        Nonempty ((AlgebraicGeometry.Scheme.Modules.restrictFunctor h).mapDerivedCategory.obj E ≅
           (DerivedCategory.singleFunctor W.Modules i).obj M))
     {x : X} (hx : x ∈ Set.range h.base) :
     x ∈ singleDegreeRankOpen E i r := by
@@ -108,3 +110,4 @@ theorem mem_singleDegreeRankOpen_iff_exists_isAffineOpen {x : X} :
 end AlgebraicGeometry.Scheme.Modules
 
 end
+end Stacks

@@ -23,17 +23,19 @@ suppose the hom-set bijections of `- ⊗ P ⊣ H(P, -)` are dinatural in `P`: th
 * [Stacks Project, Tag 0E57](https://stacks.math.columbia.edu/tag/0E57)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
 namespace CategoryTheory.InternalHomTrace
+open scoped _root_.CategoryTheory
 
 open Opposite Stacks.Cohomology.RelativeCupProductOnRingedTopoi
 open scoped CategoryTheory.Prod
 
-variable {C D : Type*} [Category C] [Category D]
+variable {C D : Type*} [CategoryTheory.Category C] [CategoryTheory.Category D]
   {F : D ⥤ C} {G : C ⥤ D} (adj : F ⊣ G)
   (TC : C ⥤ C ⥤ C) (TD : D ⥤ D ⥤ D)
-  (α : Functor.uncurry.obj TD ⋙ F ⟶ F.prod F ⋙ Functor.uncurry.obj TC)
+  (α : CategoryTheory.Functor.uncurry.obj TD ⋙ F ⟶ F.prod F ⋙ CategoryTheory.Functor.uncurry.obj TC)
   (HC : Cᵒᵖ ⥤ C ⥤ C) (HD : Dᵒᵖ ⥤ D ⥤ D)
   (adjC : ∀ P : C, TC.flip.obj P ⊣ HC.obj (op P))
   (adjD : ∀ P : D, TD.flip.obj P ⊣ HD.obj (op P))
@@ -50,25 +52,25 @@ theorem counit_dinaturality
     (TC.map ((HC.map u.op).app M)).app P' ≫ (adjC P').counit.app M =
       (TC.obj ((HC.obj (op P)).obj M)).map u ≫ (adjC P).counit.app M := by
   have h := hdin u (𝟙 ((HC.obj (op P)).obj M))
-  rw [Category.id_comp, Adjunction.homEquiv_counit, Adjunction.homEquiv_counit] at h
+  rw [CategoryTheory.Category.id_comp, CategoryTheory.Adjunction.homEquiv_counit, CategoryTheory.Adjunction.homEquiv_counit] at h
   simpa using h
 
 /-- The relative cup product is natural in its first object. -/
 theorem adjunctionCupProduct_naturality_left {N N' : C} (x : N ⟶ N') (L : C) :
     (TD.map (G.map x)).app (G.obj L) ≫
-        adjunctionCupProduct adj (Functor.uncurry.obj TD) (Functor.uncurry.obj TC) α N' L =
-      adjunctionCupProduct adj (Functor.uncurry.obj TD) (Functor.uncurry.obj TC) α N L ≫
+        adjunctionCupProduct adj (CategoryTheory.Functor.uncurry.obj TD) (CategoryTheory.Functor.uncurry.obj TC) α N' L =
+      adjunctionCupProduct adj (CategoryTheory.Functor.uncurry.obj TD) (CategoryTheory.Functor.uncurry.obj TC) α N L ≫
         G.map ((TC.map x).app L) := by
-  simpa using adjunctionCupProduct_natural adj (Functor.uncurry.obj TD) (Functor.uncurry.obj TC) α
+  simpa using adjunctionCupProduct_natural adj (CategoryTheory.Functor.uncurry.obj TD) (CategoryTheory.Functor.uncurry.obj TC) α
     x (𝟙 L)
 
 /-- The relative cup product is natural in its second object. -/
 theorem adjunctionCupProduct_naturality_right (N : C) {L L' : C} (y : L ⟶ L') :
     (TD.obj (G.obj N)).map (G.map y) ≫
-        adjunctionCupProduct adj (Functor.uncurry.obj TD) (Functor.uncurry.obj TC) α N L' =
-      adjunctionCupProduct adj (Functor.uncurry.obj TD) (Functor.uncurry.obj TC) α N L ≫
+        adjunctionCupProduct adj (CategoryTheory.Functor.uncurry.obj TD) (CategoryTheory.Functor.uncurry.obj TC) α N L' =
+      adjunctionCupProduct adj (CategoryTheory.Functor.uncurry.obj TD) (CategoryTheory.Functor.uncurry.obj TC) α N L ≫
         G.map ((TC.obj N).map y) := by
-  simpa using adjunctionCupProduct_natural adj (Functor.uncurry.obj TD) (Functor.uncurry.obj TC) α
+  simpa using adjunctionCupProduct_natural adj (CategoryTheory.Functor.uncurry.obj TD) (CategoryTheory.Functor.uncurry.obj TC) α
     (𝟙 N) y
 
 /-- **The trace map is natural in its source.** If the hom-set bijections of both families
@@ -87,9 +89,9 @@ theorem pushforwardTrace_naturality_source
       pushforwardTrace adj TC TD α HC HD adjC adjD L ε ≫ (HD.map (G.map u).op).app K := by
   apply ((adjD (G.obj L')).homEquiv _ _).symm.injective
   rw [homEquiv_symm_comp_pushforwardTrace, hdinD,
-    ← Category.id_comp (pushforwardTrace adj TC TD α HC HD adjC adjD L ε),
-    homEquiv_symm_comp_pushforwardTrace, CategoryTheory.Functor.map_id, NatTrans.id_app,
-    Category.id_comp,
+    ← CategoryTheory.Category.id_comp (pushforwardTrace adj TC TD α HC HD adjC adjD L ε),
+    homEquiv_symm_comp_pushforwardTrace, CategoryTheory.Functor.map_id, CategoryTheory.NatTrans.id_app,
+    CategoryTheory.Category.id_comp,
     reassoc_of% (adjunctionCupProduct_naturality_left adj TC TD α ((HC.map u.op).app A) L'),
     reassoc_of% (adjunctionCupProduct_naturality_right adj TC TD α ((HC.obj (op L)).obj A) u),
     ← G.map_comp_assoc, ← G.map_comp_assoc, counit_dinaturality TC HC adjC hdinC u A]
@@ -97,3 +99,4 @@ theorem pushforwardTrace_naturality_source
 end CategoryTheory.InternalHomTrace
 
 end
+end Stacks

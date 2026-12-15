@@ -46,9 +46,10 @@ explicit wherever a ring of sections of an integral scheme is regarded as a doma
 * [Stacks Project, Tag 033Z](https://stacks.math.columbia.edu/tag/033Z)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open AlgebraicGeometry TopologicalSpace
+open _root_.AlgebraicGeometry _root_.TopologicalSpace
 
 universe u
 
@@ -62,10 +63,10 @@ public def IsUniversallyJapaneseScheme
   ∀ x : X, ∃ U : X.affineOpens, x ∈ U.val ∧ IsUniversallyJapaneseRing Γ(X, U.val)
 
 /-- A nonempty open subscheme of a Japanese integral scheme is integral and Japanese. -/
-private theorem isJapaneseScheme_open_aux (X : Scheme.{u}) [IsIntegral X]
+private theorem isJapaneseScheme_open_aux (X : Scheme.{u}) [AlgebraicGeometry.IsIntegral X]
     (hX : IsJapaneseScheme X) (U : X.Opens) [Nonempty U] :
-    ∃ hU : IsIntegral U.toScheme, @IsJapaneseScheme U.toScheme hU := by
-  let : IsIntegral U.toScheme := isIntegral_of_isOpenImmersion U.ι
+    ∃ hU : AlgebraicGeometry.IsIntegral U.toScheme, @IsJapaneseScheme U.toScheme hU := by
+  let : AlgebraicGeometry.IsIntegral U.toScheme := isIntegral_of_isOpenImmersion U.ι
   refine ⟨inferInstance, fun x ↦ ?_⟩
   obtain ⟨_, ⟨V₀, hV₀, rfl⟩, hxV, -⟩ :=
     U.toScheme.isBasis_affineOpens.exists_subset_of_mem_open (Set.mem_univ x) isOpen_univ
@@ -84,7 +85,7 @@ Japanese-ness of the section ring of every nonempty affine open, to the existenc
 open cover with Japanese section rings, and to the existence of an open cover by Japanese
 schemes. -/
 @[stacks 033V "equivalent conditions"]
-public theorem isJapaneseScheme_tfae (X : Scheme.{u}) [IsIntegral X] :
+public theorem isJapaneseScheme_tfae (X : Scheme.{u}) [AlgebraicGeometry.IsIntegral X] :
     List.TFAE [
       IsJapaneseScheme X,
       ∀ U : X.affineOpens, ∀ _hU : Nonempty U.val,
@@ -97,7 +98,7 @@ public theorem isJapaneseScheme_tfae (X : Scheme.{u}) [IsIntegral X] :
             IsJapaneseRing Γ(X, (U i).val),
       ∃ (I : Type u) (U : I → X.Opens),
         TopologicalSpace.IsOpenCover U ∧
-        ∀ i, ∃ hU : IsIntegral (U i).toScheme,
+        ∀ i, ∃ hU : AlgebraicGeometry.IsIntegral (U i).toScheme,
             @IsJapaneseScheme (U i).toScheme hU] := by
   classical
   tfae_have 1 → 2 := fun h U _ ↦ isJapaneseScheme_forall_affineOpens X h U
@@ -136,7 +137,7 @@ public theorem isJapaneseScheme_tfae (X : Scheme.{u}) [IsIntegral X] :
     obtain ⟨i, hxi⟩ := TopologicalSpace.Opens.mem_iSup.mp
       (show x ∈ ⨆ i, U i from by rw [hcover]; trivial)
     obtain ⟨hInt, hj⟩ := hprop i
-    let : IsIntegral (U i).toScheme := hInt
+    let : AlgebraicGeometry.IsIntegral (U i).toScheme := hInt
     let xU : (U i).toScheme := ⟨x, hxi⟩
     obtain ⟨V, hxV, hjV⟩ := hj xU
     let W : X.affineOpens :=
@@ -152,9 +153,9 @@ public theorem isJapaneseScheme_tfae (X : Scheme.{u}) [IsIntegral X] :
 /-- **Stacks Project, Tag 033V.** Every nonempty open subscheme of a Japanese integral scheme is
 Japanese. -/
 @[stacks 033V "open subschemes"]
-public theorem isJapaneseScheme_open (X : Scheme.{u}) [IsIntegral X] (hX : IsJapaneseScheme X)
+public theorem isJapaneseScheme_open (X : Scheme.{u}) [AlgebraicGeometry.IsIntegral X] (hX : IsJapaneseScheme X)
     (U : X.Opens) [Nonempty U] :
-    ∃ hU : IsIntegral U.toScheme, @IsJapaneseScheme U.toScheme hU :=
+    ∃ hU : AlgebraicGeometry.IsIntegral U.toScheme, @IsJapaneseScheme U.toScheme hU :=
   isJapaneseScheme_open_aux X hX U
 
 /-- A ring is Nagata exactly when it is universally Japanese and Noetherian. -/
@@ -188,3 +189,4 @@ add_to_stacks 033S "nagata_scheme" IsNagataScheme
 add_to_stacks 033Y nagata_iff_integral_closed_subschemes_japanese
 
 end
+end Stacks

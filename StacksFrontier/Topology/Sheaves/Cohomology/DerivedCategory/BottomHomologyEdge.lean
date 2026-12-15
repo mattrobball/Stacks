@@ -72,7 +72,7 @@ open CategoryTheory CategoryTheory.Limits Category
 
 namespace Stacks.BottomHomologyEdge
 
-open DerivedCategory
+open _root_.DerivedCategory _root_.Stacks.CategoryTheory.DerivedCategory
 
 variable {C : Type*} [Category C] [Abelian C] [HasDerivedCategory C]
 
@@ -84,7 +84,7 @@ naturality of the truncation projection at the truncation inclusion, by which `H
 the comparison `τ^{≥c}τ^{<c+1} ⋙ H ᶜ ≅ H ᶜ` that the first factor cancels. -/
 theorem homologyMap_eq (c : ℤ) (K : DerivedCategory C) [K.IsGE c] :
     (homologyFunctor C c).map
-        ((truncGELTIsoHomologyFunctorCompSingleFunctor c).inv.app K ≫
+        ((Stacks.DerivedCategory.truncGELTIsoHomologyFunctorCompSingleFunctor c).inv.app K ≫
           (TStructure.t.truncGE c).map ((TStructure.t.truncLTι (c + 1)).app K) ≫
             inv ((TStructure.t.truncGEπ c).app K)) =
       (singleFunctorCompHomologyFunctorIso C c).hom.app ((homologyFunctor C c).obj K) := by
@@ -101,7 +101,7 @@ theorem homologyMap_eq (c : ℤ) (K : DerivedCategory C) [K.IsGE c] :
   have hcore : (homologyFunctor C c).map
           ((TStructure.t.truncGE c).map ((TStructure.t.truncLTι (c + 1)).app K)) ≫
         (homologyFunctor C c).map (inv ((TStructure.t.truncGEπ c).app K)) =
-      (truncGELTCompHomologyFunctorIso c).hom.app K := by
+      (Stacks.DerivedCategory.truncGELTCompHomologyFunctorIso c).hom.app K := by
     rw [Stacks.TruncGESingleHomology.truncGELTCompHomologyFunctorIso_hom_app, ← hA,
       ← Stacks.TruncGESingleHomology.truncGECompHomologyFunctorIso_hom_app c c le_rfl,
       Iso.inv_hom_id_app_assoc]
@@ -115,8 +115,8 @@ theorem homologyMap_eq (c : ℤ) (K : DerivedCategory C) [K.IsGE c] :
 theorem hom_ext {c : ℤ} {A : C} {K : DerivedCategory C} [K.IsGE c]
     {f g : (singleFunctor C c).obj A ⟶ K}
     (h : (homologyFunctor C c).map f = (homologyFunctor C c).map g) : f = g :=
-  (bijective_homologyFromSingle_of_isGE A K c).injective (by
-    simp only [homologyFromSingle_apply, h])
+  (Stacks.DerivedCategory.bijective_homologyFromSingle_of_isGE A K c).injective (by
+    simp only [Stacks.DerivedCategory.homologyFromSingle_apply, h])
 
 /-- **The edge morphism is the only morphism `H ᶜ(K)[-c] ⟶ K` inducing the canonical
 identification on `H ᶜ`.**  This is `homologyMap_eq` and `hom_ext`, and it is the form in which a
@@ -127,7 +127,7 @@ theorem eq_of_homologyMap_eq (c : ℤ) (K : DerivedCategory C) [K.IsGE c]
     (hφ : (homologyFunctor C c).map φ =
       (singleFunctorCompHomologyFunctorIso C c).hom.app ((homologyFunctor C c).obj K)) :
     φ =
-      (truncGELTIsoHomologyFunctorCompSingleFunctor c).inv.app K ≫
+      (Stacks.DerivedCategory.truncGELTIsoHomologyFunctorCompSingleFunctor c).inv.app K ≫
         (TStructure.t.truncGE c).map ((TStructure.t.truncLTι (c + 1)).app K) ≫
           inv ((TStructure.t.truncGEπ c).app K) :=
   hom_ext (by rw [hφ, homologyMap_eq])
@@ -141,10 +141,10 @@ morphism rather than a component of a natural transformation and has no naturali
 this supplies it, by `hom_ext` and `homologyMap_eq` at `K` and at `K'`. -/
 theorem naturality (c : ℤ) {K K' : DerivedCategory C} [K.IsGE c] [K'.IsGE c] (g : K ⟶ K') :
     (singleFunctor C c).map ((homologyFunctor C c).map g) ≫
-        ((truncGELTIsoHomologyFunctorCompSingleFunctor c).inv.app K' ≫
+        ((Stacks.DerivedCategory.truncGELTIsoHomologyFunctorCompSingleFunctor c).inv.app K' ≫
           (TStructure.t.truncGE c).map ((TStructure.t.truncLTι (c + 1)).app K') ≫
             inv ((TStructure.t.truncGEπ c).app K')) =
-      ((truncGELTIsoHomologyFunctorCompSingleFunctor c).inv.app K ≫
+      ((Stacks.DerivedCategory.truncGELTIsoHomologyFunctorCompSingleFunctor c).inv.app K ≫
           (TStructure.t.truncGE c).map ((TStructure.t.truncLTι (c + 1)).app K) ≫
             inv ((TStructure.t.truncGEπ c).app K)) ≫ g := by
   have : ((𝟭 (DerivedCategory C)).obj K').IsGE c := inferInstanceAs (K'.IsGE c)

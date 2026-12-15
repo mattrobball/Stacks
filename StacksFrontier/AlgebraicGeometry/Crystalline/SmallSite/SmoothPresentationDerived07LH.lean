@@ -48,6 +48,7 @@ category (`...SmallSite.crystalPairDeRhamDerivedIso`).
 * [Stacks Project, Lemma 60.17.5, Tag 07L5](https://stacks.math.columbia.edu/tag/07L5)
 -/
 
+namespace Stacks
 attribute [local instance high]
   CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
   CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
@@ -60,11 +61,12 @@ attribute [local instance high]
 
 @[expose] public noncomputable section
 
-open CategoryTheory DividedPowers Simplicial AlgebraicGeometry
+open _root_.CategoryTheory _root_.DividedPowers Simplicial _root_.AlgebraicGeometry
 
 universe w w' u
 
 namespace Crystalline.GlobalCrystallineSituation.SmallSite
+open scoped _root_.Crystalline
 
 variable {S : GlobalCrystallineSituation.{u}} [IsAffine S.X] [IsAffine S.S.scheme]
   (hp : IsNilpotent (S.p : Γ(S.X, ⊤))) [WholeSpacePresentation S hp] (Fc : QuasiCoherentCrystal S)
@@ -73,11 +75,11 @@ attribute [local instance] tensorPowerEnvelopeAlgebraInstance presentationEnvelo
 
 variable {P' : Type u} [CommRing P'] [Algebra (affineSituation S hp).A P']
   (f' : P' →ₐ[(affineSituation S hp).A] (affineSituation S hp).C) (hf' : Function.Surjective f')
-  (a : AdicCompletion (pAdicIdeal (A := (tensorPowerEnvelope (affineSituation S hp)
+  (a : AdicCompletion (DividedPowers.pAdicIdeal (A := (tensorPowerEnvelope (affineSituation S hp)
         (wholeSpacePresentation S hp) 0).object) (affineSituation S hp).p)
       (tensorPowerEnvelope (affineSituation S hp)
         (wholeSpacePresentation S hp) 0).object →ₐ[(affineSituation S hp).A]
-    AdicCompletion (pAdicIdeal (A := (presentationEnvelope (affineSituation S hp) f').object)
+    AdicCompletion (DividedPowers.pAdicIdeal (A := (presentationEnvelope (affineSituation S hp) f').object)
         (affineSituation S hp).p) (presentationEnvelope (affineSituation S hp) f').object)
   (ha : IsDPMorphism (completionDividedPowers (affineSituation S hp).p
       (tensorPowerEnvelope (affineSituation S hp)
@@ -225,3 +227,4 @@ theorem smoothPresentationPair_computesCohomology_of_derived :
 end Crystalline.GlobalCrystallineSituation.SmallSite
 
 end
+end Stacks

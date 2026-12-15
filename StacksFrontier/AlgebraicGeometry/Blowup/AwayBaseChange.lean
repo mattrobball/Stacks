@@ -87,25 +87,25 @@ variable {ι R A : Type*} [CommRing R] [CommRing A] [Algebra R A] [AddCommMonoid
   [DecidableEq ι] {𝒜 : ι → Submodule R A} [GradedRing 𝒜] {x : Submonoid A}
 
 /-- The image of the base ring of a graded algebra lies in the degree-zero part. -/
-theorem algebraMap_mem_graded_zero (r : R) : algebraMap R A r ∈ 𝒜 0 := by
+theorem _root_.Stacks.HomogeneousLocalization.algebraMap_mem_graded_zero (r : R) : algebraMap R A r ∈ 𝒜 0 := by
   rw [Algebra.algebraMap_eq_smul_one]
   exact Submodule.smul_mem _ r (SetLike.one_mem_graded 𝒜)
 
 /-- Acting by a scalar of the base ring on a homogeneous fraction is multiplication by the
 degree-zero fraction `r / 1`. This is the compatibility that turns the scalar multiplication
 Mathlib already has on `HomogeneousLocalization 𝒜 x` into an algebra structure. -/
-theorem smul_eq_fromZeroRingHom_mul (r : R) (y : HomogeneousLocalization 𝒜 x) :
+theorem _root_.Stacks.HomogeneousLocalization.smul_eq_fromZeroRingHom_mul (r : R) (y : HomogeneousLocalization 𝒜 x) :
     r • y = fromZeroRingHom 𝒜 x (algebraMap R ↥(𝒜 0) r) * y :=
   Algebra.smul_def r y
 
 /-- The structure map of `HomogeneousLocalization.instAlgebra`: a scalar `r` of the base ring
 becomes the degree-zero fraction `r / 1`. -/
-theorem algebraMap_base_apply (r : R) :
+theorem _root_.Stacks.HomogeneousLocalization.algebraMap_base_apply (r : R) :
     algebraMap R (HomogeneousLocalization 𝒜 x) r =
       fromZeroRingHom 𝒜 x (algebraMap R ↥(𝒜 0) r) := rfl
 
 /-- The scalar tower relating the base ring, the degree-zero part and the fractions. -/
-instance : IsScalarTower R ↥(𝒜 0) (HomogeneousLocalization 𝒜 x) :=
+instance _root_.Stacks.HomogeneousLocalization.instIsScalarTowerSubtypeMemSubmoduleOfNat_stacksFrontier : IsScalarTower R ↥(𝒜 0) (HomogeneousLocalization 𝒜 x) :=
   .of_algebraMap_eq fun _ ↦ rfl
 
 end AlgebraBase
@@ -327,7 +327,7 @@ theorem awayBaseChange_tensorDivPow (n : ℕ) (u : S ⊗[R] ↥(𝒜 (n • d)))
       rw [tensorDivPow_tmul, awayBaseChange_tmul, awayMap_mk 𝒜 S ha n (y : A) y.property]
       apply HomogeneousLocalization.val_injective
       rw [HomogeneousLocalization.val_mul, Away.val_mk, Away.val_mk,
-        val_fromZeroRingHom, Localization.mk_mul, one_mul]
+        Stacks.HomogeneousLocalization.val_fromZeroRingHom, Localization.mk_mul, one_mul]
       exact congrArg (Localization.mk · _) hnum
   | add u v hu hv =>
       rw [map_add, map_add, hu, hv,

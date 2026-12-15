@@ -39,15 +39,17 @@ directly.
 * [Stacks Project, Tag 0487](https://stacks.math.columbia.edu/tag/0487)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **A section over an object of the site with a nonempty underlying scheme gives a point.** The
 field-valued point is the residue field at any point of that scheme, with the restriction of the
@@ -74,7 +76,7 @@ This is the case of a structural morphism of Stacks 0487: the morphism to the re
 terminal presheaf is surjective, because the target has a single point, so it is surjective on
 `k`-valued points. -/
 theorem nonempty_obj_base_of_nonempty_points
-    (k : Type u) [Field k] [IsAlgClosed k] (e : S ≅ Spec (.of k))
+    (k : Type u) [Field k] [IsAlgClosed k] (e : S ≅ AlgebraicGeometry.Spec (.of k))
     (X : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u) (hX : IsAlgebraicSpace B S hS X)
     (hlft : IsLocallyOfFiniteType B S hS (terminal.from X))
     (hne : Nonempty (points B S hS X)) :
@@ -94,7 +96,7 @@ theorem nonempty_obj_base_of_nonempty_points
     rw [hfeq]
     exact MorphismProperty.RespectsIso.postcomp _ hι.hom _ hlft
   -- The target has at most one point, so `f` is surjective on points.
-  have hone : Subsingleton (Spec (CommRingCat.of k)) := by
+  have hone : Subsingleton (AlgebraicGeometry.Spec (CommRingCat.of k)) := by
     change Subsingleton (PrimeSpectrum k); infer_instance
   have _ : Subsingleton ((BigFppfOver.toScheme B S hS).obj T₀) :=
     ⟨fun x y ↦ e.hom.injective (hone.elim _ _)⟩
@@ -105,8 +107,8 @@ theorem nonempty_obj_base_of_nonempty_points
     obtain ⟨x⟩ := hne
     exact ⟨x, hsub.elim _ _⟩
   -- Stacks 0487 at `k` itself, with the structure morphism the inverse identification.
-  have hk : B.Contains (Spec (.of k)) := by
-    change (Spec (CommRingCat.of k)).size < B.cutoff
+  have hk : B.Contains (AlgebraicGeometry.Spec (.of k)) := by
+    change (AlgebraicGeometry.Scheme.size (AlgebraicGeometry.Spec (CommRingCat.of k))) < B.cutoff
     rw [← Scheme.size_congr e]
     exact hS
   have happ := (isSurjective_iff_surjective_app_isAlgClosed B S hS hX hY f hflft).mp hsurj
@@ -123,3 +125,4 @@ theorem nonempty_obj_base_of_nonempty_points
 end AlgebraicGeometry.Space
 
 end
+end Stacks

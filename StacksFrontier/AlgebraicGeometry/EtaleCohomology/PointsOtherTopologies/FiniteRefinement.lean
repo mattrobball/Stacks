@@ -41,7 +41,8 @@ Both statements are about an arbitrary site, so they live in `CategoryTheory` ra
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+namespace Stacks
+open _root_.CategoryTheory CategoryTheory.Limits
 
 universe u u₂ u₁ v₁ w₁ w
 
@@ -103,7 +104,7 @@ theorem Precoverage.hasConservativeFamily_toGrothendieck_of_finite
     [LocallySmall.{w} C] (K : Precoverage C) [HasSheafify K.toGrothendieck (Type w)]
     (hbase : ∀ ⦃X : C⦄ ⦃R : Presieve X⦄, R ∈ K X →
       ∃ E : PreZeroHypercover.{w} X, Finite E.I₀ ∧ R = E.presieve₀) :
-    K.toGrothendieck.HasConservativeFamily.{w} := by
+    (CategoryTheory.GrothendieckTopology.HasConservativeFamily.{w} K.toGrothendieck) := by
   have hEnough : GrothendieckTopology.HasEnoughPoints.{w} K.toGrothendieck := by
     apply GrothendieckTopology.hasEnoughPoints_of_exists_finite_refinement
     intro X R hR
@@ -131,7 +132,7 @@ theorem hasConservativeFamily_of_denseSubsite
     (J : GrothendieckTopology C) (K : GrothendieckTopology D)
     (G : C ⥤ D) [G.IsCocontinuous J K] [G.IsContinuous J K]
     [G.IsDenseSubsite J K]
-    (hJ : J.HasConservativeFamily.{w}) : K.HasConservativeFamily.{w} := by
+    (hJ : (CategoryTheory.GrothendieckTopology.HasConservativeFamily.{w} J)) : (CategoryTheory.GrothendieckTopology.HasConservativeFamily.{w} K) := by
   obtain ⟨P, hP⟩ := (GrothendieckTopology.hasConservativeFamily_iff_exists J).1 hJ
   let Q : ObjectProperty (GrothendieckTopology.Point.{w} K) :=
     fun Ψ ↦ ∃ Φ : ObjectProperty.FullSubcategory P, Φ.obj.map G K = Ψ
@@ -156,11 +157,12 @@ theorem GrothendieckTopology.HasConservativeFamily.of_inducedTopology
     {C : Type u} [Category C] [LocallySmall.{w} C]
     {D : Type u₂} [Category D] [LocallySmall.{w} D]
     (F : C ⥤ D) [F.IsEquivalence] (K : GrothendieckTopology D)
-    (hK : K.HasConservativeFamily.{w}) :
-    (F.inducedTopology K).HasConservativeFamily.{w} :=
+    (hK : (HasConservativeFamily.{w} K)) :
+    (HasConservativeFamily.{w} (F.inducedTopology K)) :=
   have _ : F.asEquivalence.symm.functor.IsDenseSubsite K (F.inducedTopology K) :=
     Equivalence.instIsDenseSubsiteInducedTopologyInverseFunctor K F.asEquivalence.symm
   hasConservativeFamily_of_denseSubsite K (F.inducedTopology K)
     F.asEquivalence.symm.functor hK
 
 end CategoryTheory
+end Stacks

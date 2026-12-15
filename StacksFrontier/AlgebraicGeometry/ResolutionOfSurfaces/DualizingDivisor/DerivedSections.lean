@@ -33,20 +33,22 @@ which is [Stacks, Tag 02V7] for fibres of dimension at most one).
 -- global instances (see `StacksFrontier.Homology.DerivedCategory.LocallySmall`):
 -- `D(R)` for `R`-modules.
 -- `D(𝒪_X)` for a scheme.
+namespace Stacks
 attribute [local instance] ModuleCat.hasDerivedCategory
 attribute [local instance] AlgebraicGeometry.Scheme.Modules.hasDerivedCategory
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite TopologicalSpace
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite _root_.TopologicalSpace
 
 universe u
 
 namespace AlgebraicGeometry.DualizingDivisor
+open scoped _root_.AlgebraicGeometry
 
 section General
 
-variable {A : Type u} [CommRing A] {X : Scheme.{u}} (f : X ⟶ Spec (.of A))
+variable {A : Type u} [CommRing A] {X : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ AlgebraicGeometry.Spec (.of A))
 
 /-- `RΓ(X, 𝒢)` as an object of `D(A)`: the `A`-linear derived global sections of `𝒢` placed in
 degree zero. -/
@@ -76,7 +78,7 @@ variable {A : Type u} [CommRing A] [IsLocalRing A] [IsNoetherianRing A] [IsNorma
 /-- **`Hⁿ(X, 𝒢) = 0` for `n ≥ 2`** on a normal modification of a two-dimensional Noetherian normal
 local domain, `𝒢` quasi-coherent ([Stacks, Tag 0B4X], clause (1)). -/
 theorem isZero_rightDerived_globalSectionsOver_of_one_lt (hdim : ringKrullDim A = 2)
-    {X : Scheme.{u}} [IsNormal X] (f : X ⟶ Spec (.of A)) (hf : IsModification f)
+    {X : AlgebraicGeometry.Scheme.{u}} [IsNormal X] (f : X ⟶ AlgebraicGeometry.Spec (.of A)) (hf : IsModification f)
     (G : X.Modules) [G.IsQuasicoherent] (n : ℕ) (hn : 1 < n) :
     IsZero (((globalSectionsOver f).rightDerived n).obj G) := by
   let S : SemistableReduction.TwoModifications.{u} :=
@@ -92,16 +94,16 @@ theorem isZero_rightDerived_globalSectionsOver_of_one_lt (hdim : ringKrullDim A 
     rightDerived_of_rightDerivedPlus (moduleGlobalSections X) n G IsZero
       (fun e h => h.of_iso e.symm)
       (@SemistableReduction.TwoModifications.isZero_cohomology_one_lt S G ‹_› n (by omega))
-  exact ((ModuleCat.restrictScalars ((Scheme.ΓSpecIso (.of A)).inv ≫ f.appTop).hom).map_isZero
+  exact ((ModuleCat.restrictScalars ((AlgebraicGeometry.Scheme.ΓSpecIso (.of A)).inv ≫ f.appTop).hom).map_isZero
     h₀).of_iso ((Stacks.Cohomology.ModuleComparison.rightDerivedCompIso
       (moduleGlobalSections X)
-      (ModuleCat.restrictScalars ((Scheme.ΓSpecIso (.of A)).inv ≫ f.appTop).hom)
+      (ModuleCat.restrictScalars ((AlgebraicGeometry.Scheme.ΓSpecIso (.of A)).inv ≫ f.appTop).hom)
       (globalSectionsOver f) (Iso.refl _) n).app G).symm
 
 /-- `RΓ(X, 𝒢)` has no cohomology above degree one, for `𝒢` quasi-coherent on a normal modification
 of a two-dimensional Noetherian normal local domain. -/
-theorem isLE_derivedSections (hdim : ringKrullDim A = 2) {X : Scheme.{u}} [IsNormal X]
-    (f : X ⟶ Spec (.of A)) (hf : IsModification f) (G : X.Modules) [G.IsQuasicoherent] :
+theorem isLE_derivedSections (hdim : ringKrullDim A = 2) {X : AlgebraicGeometry.Scheme.{u}} [IsNormal X]
+    (f : X ⟶ AlgebraicGeometry.Spec (.of A)) (hf : IsModification f) (G : X.Modules) [G.IsQuasicoherent] :
     (derivedSections f G).IsLE 1 := by
   rw [DerivedCategory.isLE_iff]
   intro n hn
@@ -112,3 +114,4 @@ theorem isLE_derivedSections (hdim : ringKrullDim A = 2) {X : Scheme.{u}} [IsNor
 end AlgebraicGeometry.DualizingDivisor
 
 end
+end Stacks

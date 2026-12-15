@@ -242,10 +242,10 @@ theorem isFiniteFree_map (G : SheafOfModules.{w} R₁ ⥤ SheafOfModules.{w} R�
     [PreservesColimitsOfSize.{0, 0} G]
     (η : G.obj (SheafOfModules.unit R₁) ≅ SheafOfModules.unit R₂)
     {M : SheafOfModules.{w} R₁} {N : SheafOfModules.{w} R₂}
-    (ρ : G.obj M ≅ N) (h : _root_.SheafOfModules.IsFiniteFree R₁ M) :
-    _root_.SheafOfModules.IsFiniteFree R₂ N := by
-  obtain ⟨n, ι, ⟨hc⟩⟩ := (_root_.SheafOfModules.isFiniteFree_iff_exists_isColimit R₁ M).1 h
-  refine (_root_.SheafOfModules.isFiniteFree_iff_exists_isColimit R₂ N).2
+    (ρ : G.obj M ≅ N) (h : Stacks.SheafOfModules.IsFiniteFree R₁ M) :
+    Stacks.SheafOfModules.IsFiniteFree R₂ N := by
+  obtain ⟨n, ι, ⟨hc⟩⟩ := (Stacks.SheafOfModules.isFiniteFree_iff_exists_isColimit R₁ M).1 h
+  refine (Stacks.SheafOfModules.isFiniteFree_iff_exists_isColimit R₂ N).2
     ⟨n, fun b ↦ η.inv ≫ G.map (ι b) ≫ ρ.hom, ⟨?_⟩⟩
   exact isColimit_cofan_map_comp_iso G η ρ ι hc
 
@@ -261,7 +261,7 @@ theorem isFree_map (G : SheafOfModules.{w} R₁ ⥤ SheafOfModules.{w} R₂)
     [PreservesColimitsOfSize.{w, w} G]
     (η : G.obj (SheafOfModules.unit R₁) ≅ SheafOfModules.unit R₂)
     {M : SheafOfModules.{w} R₁} {N : SheafOfModules.{w} R₂}
-    (ρ : G.obj M ≅ N) (h : M.IsFree) : N.IsFree := by
+    (ρ : G.obj M ≅ N) (h : (Stacks.SheafOfModules.IsFree M)) : (Stacks.SheafOfModules.IsFree N) := by
   obtain ⟨B, ι, ⟨hc⟩⟩ := h
   refine ⟨B, fun b ↦ η.inv ≫ G.map (ι b) ≫ ρ.hom, ⟨?_⟩⟩
   exact isColimit_cofan_map_comp_iso G η ρ ι hc
@@ -282,8 +282,8 @@ theorem isPresentedByGlobalSections_map (G : SheafOfModules.{w} R₁ ⥤ SheafOf
     [PreservesColimitsOfSize.{w, w} G] [G.PreservesZeroMorphisms]
     (η : G.obj (SheafOfModules.unit R₁) ≅ SheafOfModules.unit R₂)
     {M : SheafOfModules.{w} R₁} {N : SheafOfModules.{w} R₂}
-    (ρ : G.obj M ≅ N) (h : M.IsPresentedByGlobalSections) :
-    N.IsPresentedByGlobalSections := by
+    (ρ : G.obj M ≅ N) (h : (Stacks.SheafOfModules.IsPresentedByGlobalSections M)) :
+    (Stacks.SheafOfModules.IsPresentedByGlobalSections N) := by
   obtain ⟨I, K, P, Q, ι, κ, ⟨hP⟩, ⟨hQ⟩, a, b, hab, ⟨hc⟩⟩ := h
   have : PreservesColimitsOfSize.{0, 0} G := preservesColimitsOfSize_shrink G
   refine ⟨I, K, G.obj P, G.obj Q, fun i ↦ η.inv ≫ G.map (ι i), fun i ↦ η.inv ≫ G.map (κ i),
@@ -325,7 +325,7 @@ section Unit
 
 universe u
 
-variable {X Y : RingedSite.{u, u, u}} (f : RingedSite.Hom X Y)
+variable {X Y : AlgebraicGeometry.RingedSite.{u, u, u}} (f : AlgebraicGeometry.RingedSite.Hom X Y)
   [HasWeakSheafify X.J AddCommGrpCat.{u}] [X.J.WEqualsLocallyBijective AddCommGrpCat.{u}]
 
 /-- **The structure sheaf is its own pullback along a morphism of ringed sites.** The pullback of
@@ -342,7 +342,7 @@ def pullbackToposUnitIso :
         (SheafOfModules.unit (Stacks.SheafOfModules.Tensor.ringSheaf Y.O)) :=
   Stacks.Sheaves.FinitePresentation.pullbackModulesUnitIso
       f.ringedToposHom.toRingedToposModulesHom ≪≫
-    ((RingedToposHom.pullbackModulesViaComparisonIso f.ringedToposHom).app
+    ((AlgebraicGeometry.RingedToposHom.pullbackModulesViaComparisonIso f.ringedToposHom).app
       (SheafOfModules.unit (Stacks.SheafOfModules.Tensor.ringSheaf Y.O))).symm ≪≫
     f.pullbackToposIso.app (SheafOfModules.unit (Stacks.SheafOfModules.Tensor.ringSheaf Y.O))
 
@@ -354,7 +354,7 @@ section Localized
 
 universe u ww w₁ w₂
 
-variable {X Y : RingedSite.{u, u, u}} (f : RingedSite.Hom X Y)
+variable {X Y : AlgebraicGeometry.RingedSite.{u, u, u}} (f : AlgebraicGeometry.RingedSite.Hom X Y)
   [HasWeakSheafify X.J AddCommGrpCat.{u}] [X.J.WEqualsLocallyBijective AddCommGrpCat.{u}]
   [HasFiniteLimits Y.C] [PreservesFiniteLimits f.u]
   [∀ U : X.C, HasWeakSheafify (X.J.over U) AddCommGrpCat.{u}]
@@ -468,7 +468,7 @@ one along the two equivalences of ringed topoi that Stacks 03CR produces. -/
   one along the two equivalences of ringed topoi 03CR produces"]
 theorem isQuasicoherentOnSite_pullbackTopos_of_quasicoherentData
     (q : M.QuasicoherentData.{ww}) :
-    (f.toRingedToposSiteHom.pullbackTopos.obj M).IsQuasicoherentOnSite :=
+    (Stacks.SheafOfModules.IsQuasicoherentOnSite (f.toRingedToposSiteHom.pullbackTopos.obj M)) :=
   Stacks.SheafOfModules.isQuasicoherentOnSite_of_mapData (localizedPullbackMapData f q)
 
 omit [HasFiniteLimits Y.C] [PreservesFiniteLimits f.u] in
@@ -484,8 +484,8 @@ pullback, the two readings of a global presentation being identified by
 `SheafOfModules.Presentation` from the existence statement, so no essential smallness of the
 slices is needed. -/
 theorem hasGlobalPresentation_over_pullbackTopos (W : Y.C)
-    (h : (M.over W).HasGlobalPresentation) :
-    ((f.toRingedToposSiteHom.pullbackTopos.obj M).over (f.u.obj W)).HasGlobalPresentation :=
+    (h : (Stacks.SheafOfModules.HasGlobalPresentation (M.over W))) :
+    (Stacks.SheafOfModules.HasGlobalPresentation ((f.toRingedToposSiteHom.pullbackTopos.obj M).over (f.u.obj W))) :=
   have : PreservesColimitsOfSize.{u, u}
       (f.localized W).toRingedToposSiteHom.pullbackTopos :=
     preservesColimitsOfSize_localizedPullbackTopos f W
@@ -518,8 +518,8 @@ one along the two equivalences of ringed topoi that Stacks 03CR produces. -/
   Section 03DG. The clause for an arbitrary morphism of ringed topoi is
   `AlgebraicGeometry.RingedToposHom.isQuasicoherentOnSite_pullbackModules`, which transports this
   one along the two equivalences of ringed topoi 03CR produces"]
-theorem isQuasicoherentOnSite_pullbackTopos (hM : M.IsQuasicoherentOnSite) :
-    (f.toRingedToposSiteHom.pullbackTopos.obj M).IsQuasicoherentOnSite := by
+theorem isQuasicoherentOnSite_pullbackTopos (hM : (Stacks.SheafOfModules.IsQuasicoherentOnSite M)) :
+    (Stacks.SheafOfModules.IsQuasicoherentOnSite (f.toRingedToposSiteHom.pullbackTopos.obj M)) := by
   obtain ⟨I, W, hW, hpres⟩ :=
     (Stacks.SheafOfModules.isQuasicoherentOnSite_iff_exists_cover_hasGlobalPresentation M).1 hM
   exact (Stacks.SheafOfModules.isQuasicoherentOnSite_iff_exists_cover_hasGlobalPresentation
@@ -544,9 +544,9 @@ modules; the property enters only through
 is expressed by a colimit. -/
 @[ega "0 5.4.5" "partial"]
 theorem isFiniteFree_over_pullbackTopos (W : Y.C)
-    (h : _root_.SheafOfModules.IsFiniteFree ((Stacks.SheafOfModules.Tensor.ringSheaf Y.O).over W)
+    (h : Stacks.SheafOfModules.IsFiniteFree ((Stacks.SheafOfModules.Tensor.ringSheaf Y.O).over W)
       (M.over W)) :
-    _root_.SheafOfModules.IsFiniteFree
+    Stacks.SheafOfModules.IsFiniteFree
       ((Stacks.SheafOfModules.Tensor.ringSheaf X.O).over (f.u.obj W))
       ((f.toRingedToposSiteHom.pullbackTopos.obj M).over (f.u.obj W)) :=
   have : PreservesColimitsOfSize.{0, 0}
@@ -585,9 +585,9 @@ theorem isFiniteLocallyFreeOnSite_pullbackTopos
   refine (Stacks.SheafOfModules.isFiniteLocallyFreeOnSite_iff_exists_cover_isFiniteFree X
     (f.toRingedToposSiteHom.pullbackTopos.obj M)).2
       ⟨I, fun i ↦ f.u.obj (W i), coversTop_mapObj f hW, fun i ↦ ?_⟩
-  exact (_root_.SheafOfModules.isFiniteFree_iff_exists_isColimit _ _).1
+  exact (Stacks.SheafOfModules.isFiniteFree_iff_exists_isColimit _ _).1
     (isFiniteFree_over_pullbackTopos f (W i)
-      ((_root_.SheafOfModules.isFiniteFree_iff_exists_isColimit _ _).2 (hfree i)))
+      ((Stacks.SheafOfModules.isFiniteFree_iff_exists_isColimit _ _).2 (hfree i)))
 
 /-! ### Section 03DG for local freeness -/
 
@@ -602,8 +602,8 @@ As for finite freeness, the three pieces of the localized pullback datum are wha
 consumes, and the property enters only through
 `Stacks.Sheaves.LocalizedPullback.isFree_map`. -/
 theorem isFree_over_pullbackTopos (W : Y.C)
-    (h : (M.over W).IsFree) :
-    ((f.toRingedToposSiteHom.pullbackTopos.obj M).over (f.u.obj W)).IsFree :=
+    (h : (Stacks.SheafOfModules.IsFree (M.over W))) :
+    (Stacks.SheafOfModules.IsFree ((f.toRingedToposSiteHom.pullbackTopos.obj M).over (f.u.obj W))) :=
   have : PreservesColimitsOfSize.{u, u}
       (f.localized W).toRingedToposSiteHom.pullbackTopos :=
     preservesColimitsOfSize_localizedPullbackTopos f W

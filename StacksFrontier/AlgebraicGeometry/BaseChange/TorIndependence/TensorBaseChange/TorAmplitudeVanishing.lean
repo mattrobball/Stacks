@@ -58,7 +58,8 @@ and in every degree for `(K, K', φ)` with `K ∈ D^{≥ a}(𝒪_X)`, then `K' �
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.MonoidalCategory
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.MonoidalCategory
 
 universe u
 
@@ -72,16 +73,16 @@ variable {R : Type u} [CommRing R]
 the total tensor product `P ⊗ F` has cohomology in degrees `≥ c + a`: tensoring the
 quasi-isomorphism `P ⟶ τ_{≥ c} P` with the K-flat `F` is a quasi-isomorphism, and
 `τ_{≥ c} P ⊗ F` vanishes below `c + a`. -/
-theorem isGE_tensorObj_of_kFlat (P F : CochainComplex (ModuleCat.{u} R) ℤ) (hF : F.KFlat)
+theorem isGE_tensorObj_of_kFlat (P F : CochainComplex (ModuleCat.{u} R) ℤ) (hF : (Stacks.CochainComplex.KFlat F))
     (c a : ℤ) [P.IsGE c] [F.IsStrictlyGE a] : (P ⊗ F).IsGE (c + a) := by
-  have : QuasiIso ((tensorRight F).map (P.πTruncGE c)) := quasiIso_tensorRight_map hF _
+  have : QuasiIso ((MonoidalCategory.tensorRight F).map (P.πTruncGE c)) := quasiIso_tensorRight_map hF _
   have h : (P.truncGE c ⊗ F).IsStrictlyGE (c + a) :=
     CochainComplex.KFlatMonoidal.isStrictlyGE_tensorObj _ _ _ c a
   have h' : (P.truncGE c ⊗ F).IsGE (c + a) := inferInstance
   rw [← DerivedCategory.isGE_Q_obj_iff] at h' ⊢
-  have : (DerivedCategory.Q.obj ((tensorRight F).obj (P.truncGE c))).IsGE (c + a) := h'
+  have : (DerivedCategory.Q.obj ((MonoidalCategory.tensorRight F).obj (P.truncGE c))).IsGE (c + a) := h'
   exact DerivedCategory.TStructure.t.isGE_of_iso
-    (asIso (DerivedCategory.Q.map ((tensorRight F).map (P.πTruncGE c)))).symm _
+    (asIso (DerivedCategory.Q.map ((MonoidalCategory.tensorRight F).map (P.πTruncGE c)))).symm _
 
 /-- If the `R`-module `N` has Tor amplitude in `[a, b]` and `P` is a K-flat complex with
 cohomology in degrees `≥ c`, then termwise tensoring `P` by `N` has cohomology in degrees
@@ -89,12 +90,12 @@ cohomology in degrees `≥ c`, then termwise tensoring `P` by `N` has cohomology
 theorem isGE_tensorModuleRight_of_hasTorAmplitudeCanonical (N : ModuleCat.{u} R) (a b : ℤ)
     (hN : HasTorAmplitudeCanonical R
       (DerivedCategory.Q.obj ((CochainComplex.singleFunctor (ModuleCat.{u} R) 0).obj N)) a b)
-    (P : CochainComplex (ModuleCat.{u} R) ℤ) (hP : P.KFlat) (c : ℤ) [P.IsGE c] :
+    (P : CochainComplex (ModuleCat.{u} R) ℤ) (hP : (Stacks.CochainComplex.KFlat P)) (c : ℤ) [P.IsGE c] :
     CochainComplex.IsGE
       (((tensorModuleRight N).mapHomologicalComplex (ComplexShape.up ℤ)).obj P) (c + a) := by
   obtain ⟨F, hflat, hGE, hLE, ⟨e⟩⟩ :=
     (hasTorAmplitudeCanonical_iff_hasFlatRepresentative R _ a b).1 hN
-  have hF : F.KFlat := CochainComplex.KFlat.kFlat_of_flat F b
+  have hF : (Stacks.CochainComplex.KFlat F) := CochainComplex.KFlat.kFlat_of_flat F b
   have hinv : (HomologicalComplex.quasiIso (ModuleCat.{u} R) (ComplexShape.up ℤ)).IsInvertedBy
       (tensorLeft P ⋙ DerivedCategory.Q) := by
     intro X Y f hf
@@ -114,6 +115,7 @@ theorem isGE_tensorModuleRight_of_hasTorAmplitudeCanonical (N : ModuleCat.{u} R)
 end StacksDraft.TorAmplitude
 
 namespace CochainComplex.DerivedExtensionScalars
+open scoped _root_.CochainComplex
 
 open StacksDraft.TorAmplitude
 
@@ -178,6 +180,7 @@ theorem isGE_totalDerivedExtensionScalars_restrictScalars_of_hasTorAmplitudeCano
 end CochainComplex.DerivedExtensionScalars
 
 namespace RingTheory.TorIndependence
+open scoped _root_.RingTheory
 
 open StacksDraft.TorAmplitude CochainComplex.DerivedExtensionScalars
 
@@ -197,10 +200,11 @@ theorem isZero_baseChangeCohomologyOverBase_of_hasTorAmplitudeCanonical
 end RingTheory.TorIndependence
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 open StacksDraft.TorAmplitude RingTheory.TorIndependence
 
-variable {X X' S S' : Scheme.{u}} (f : X ⟶ S) (g : S' ⟶ S) (f' : X' ⟶ S') (g' : X' ⟶ X)
+variable {X X' S S' : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S) (g : S' ⟶ S) (f' : X' ⟶ S') (g' : X' ⟶ X)
   (w : g' ≫ f = f' ≫ g)
 
 /-- Tor amplitude of `𝒪_{S', s'}` over `𝒪_{S, g s'}` transports to the stalk at any point equal
@@ -296,3 +300,4 @@ theorem isGE_of_isIso_baseChangeCohomologyMap (a₀ b₀ : ℤ)
   exact h0
 
 end AlgebraicGeometry
+end Stacks

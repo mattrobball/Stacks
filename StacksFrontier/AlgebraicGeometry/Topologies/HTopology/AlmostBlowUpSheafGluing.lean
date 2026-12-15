@@ -44,13 +44,15 @@ morphisms need only be stable under precomposition with open immersions.
 * [Stacks Project, Tag 0EVF](https://stacks.math.columbia.edu/tag/0EVF)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u v
 
 namespace CategoryTheory.IsPullback
+open scoped _root_.CategoryTheory.IsPullback
 
 /-- Let `(e, p, z, b)` be a cartesian square in a category and let `F` be a presheaf of sets. A
 section over `Z` and a section over `X'` with the same restriction to `E` have the same
@@ -71,10 +73,11 @@ theorem map_op_eq_map_op {C : Type*} [Category C] (F : Cᵒᵖ ⥤ Type v)
 end CategoryTheory.IsPullback
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 namespace BigHOver
 
-variable {B : BigHSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigHSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-! ### Squares of the site and their underlying squares of schemes -/
 
@@ -88,8 +91,8 @@ theorem isPullback_toScheme_map {X₁ X₂ X₃ X₄ : BigHOver B S hS} {t : X�
 /-- The underlying morphism of schemes of the first projection of a fibre product of the site
 along an open immersion is an open immersion. -/
 theorem isOpenImmersion_toScheme_map_pullback_fst {X Y Z : BigHOver B S hS} (f : Y ⟶ X)
-    (g : Z ⟶ X) [IsOpenImmersion ((BigHOver.toScheme B S hS).map g)] :
-    IsOpenImmersion ((BigHOver.toScheme B S hS).map (pullback.fst f g)) := by
+    (g : Z ⟶ X) [AlgebraicGeometry.IsOpenImmersion ((BigHOver.toScheme B S hS).map g)] :
+    AlgebraicGeometry.IsOpenImmersion ((BigHOver.toScheme B S hS).map (pullback.fst f g)) := by
   have hiso : IsIso (pullbackComparison (BigHOver.toScheme B S hS) f g) := inferInstance
   rw [← pullbackComparison_comp_fst (BigHOver.toScheme B S hS) f g]
   infer_instance
@@ -107,7 +110,7 @@ theorem map_op_eq_of_map_fst_eq {X Y V T : BigHOver B S hS} {y : Y ⟶ X}
     (hw : F.map (pullback.fst g y).op w = F.map (pullback.snd g y).op t)
     (m : T ⟶ V) (a : T ⟶ Y) (hm : m ≫ g = a ≫ y) :
     F.map m.op w = F.map a.op t :=
-  (IsPullback.of_hasPullback g y).map_op_eq_map_op F hw hm
+  (CategoryTheory.IsPullback.map_op_eq_map_op (hsq := (IsPullback.of_hasPullback g y)) F hw hm)
 
 /-- **Injectivity, locally.** Let `h : W ⟶ X` be a morphism of the site and let `W` be covered by
 affine opens along each of which, composed with `h`, the image under `F` of the base change of
@@ -140,20 +143,20 @@ theorem eq_of_isPullback_map_pullback (hZ : IsZariskiSheaf B S hS F)
 universe of the families of the site. -/
 noncomputable abbrev affineCover (W : BigHOver B S hS) :
     ((BigHOver.toScheme B S hS).obj W).OpenCover.{u + 1} :=
-  (Scheme.affineOpenCover.{u} ((BigHOver.toScheme B S hS).obj W)).openCover.reindex
+  (AlgebraicGeometry.Scheme.affineOpenCover.{u} ((BigHOver.toScheme B S hS).obj W)).openCover.reindex
     (Equiv.ulift.{u + 1, u})
 
 /-- The members of `AlgebraicGeometry.BigHOver.affineCover` are affine. -/
 theorem isAffine_affineCover (W : BigHOver B S hS) (i : (affineCover W).I₀) :
-    IsAffine ((BigHOver.toScheme B S hS).obj
+    AlgebraicGeometry.IsAffine ((BigHOver.toScheme B S hS).obj
       ((preZeroHypercoverOfOpenCover (affineCover W)).X i)) :=
-  Scheme.isAffine_affineOpenCover _ _ (Equiv.ulift.{u + 1, u} i)
+  AlgebraicGeometry.Scheme.isAffine_affineOpenCover _ _ (Equiv.ulift.{u + 1, u} i)
 
 /-- The members of the family of the site attached to an open cover are open immersions. -/
 theorem isOpenImmersion_preZeroHypercoverOfOpenCover {W : BigHOver B S hS}
     (U : ((BigHOver.toScheme B S hS).obj W).OpenCover.{u + 1}) (i : U.I₀) :
-    IsOpenImmersion ((BigHOver.toScheme B S hS).map ((preZeroHypercoverOfOpenCover U).f i)) :=
-  inferInstanceAs (IsOpenImmersion (U.f i))
+    AlgebraicGeometry.IsOpenImmersion ((BigHOver.toScheme B S hS).map ((preZeroHypercoverOfOpenCover U).f i)) :=
+  inferInstanceAs (AlgebraicGeometry.IsOpenImmersion (U.f i))
 
 /-- **Cartesianness of the image of a square is local on the base.** Let `F` be a presheaf of
 sets on the big h category over `S` which is a sheaf for the Zariski topology, and let
@@ -167,11 +170,11 @@ theorem isPullback_map_of_isPullback_map_pullback (hZ : IsZariskiSheaf B S hS F)
     (hsq : IsPullback e p z b)
     (P : ∀ {V : BigHOver B S hS}, (V ⟶ X) → Prop)
     (hPcomp : ∀ {V V' : BigHOver B S hS} (k : V' ⟶ V) (g : V ⟶ X),
-      IsAffine ((BigHOver.toScheme B S hS).obj V') →
-      IsOpenImmersion ((BigHOver.toScheme B S hS).map k) → P g → P (k ≫ g))
+      AlgebraicGeometry.IsAffine ((BigHOver.toScheme B S hS).obj V') →
+      AlgebraicGeometry.IsOpenImmersion ((BigHOver.toScheme B S hS).map k) → P g → P (k ≫ g))
     (U : ((BigHOver.toScheme B S hS).obj X).OpenCover.{u + 1})
-    (hU : ∀ i, IsAffine (U.X i) ∧ P ((preZeroHypercoverOfOpenCover U).f i))
-    (hH : ∀ {V : BigHOver B S hS} (g : V ⟶ X), IsAffine ((BigHOver.toScheme B S hS).obj V) →
+    (hU : ∀ i, AlgebraicGeometry.IsAffine (U.X i) ∧ P ((preZeroHypercoverOfOpenCover U).f i))
+    (hH : ∀ {V : BigHOver B S hS} (g : V ⟶ X), AlgebraicGeometry.IsAffine ((BigHOver.toScheme B S hS).obj V) →
       P g →
       IsPullback (F.map (pullback.fst g z).op) (F.map (pullback.fst g b).op)
         (F.map (pullback.fst (pullback.fst g z) (pullback.fst g b)).op)
@@ -181,7 +184,7 @@ theorem isPullback_map_of_isPullback_map_pullback (hZ : IsZariskiSheaf B S hS F)
   have hEX : Presieve.IsSheafFor F (Presieve.ofArrows EX.X EX.f) :=
     preZeroHypercoverOfOpenCover_isSheafFor hZ X U
   have hUmem : (EX.map (BigHOver.toScheme B S hS)).presieve₀ ∈
-      Scheme.zariskiPrecoverage ((BigHOver.toScheme B S hS).obj X) := by
+      AlgebraicGeometry.Scheme.zariskiPrecoverage ((BigHOver.toScheme B S hS).obj X) := by
     simpa [EX, preZeroHypercoverOfOpenCover, PreZeroHypercover.presieve₀,
       PreZeroHypercover.map] using U.mem₀
   -- the local cartesian squares
@@ -222,17 +225,17 @@ theorem isPullback_map_of_isPullback_map_pullback (hZ : IsZariskiSheaf B S hS F)
               pullback.fst (EX.f i) b := pullback.condition
         rw [Category.assoc, ← c₁, ← Category.assoc, c₃, Category.assoc, c₂, ← Category.assoc]
       simpa only [op_comp, Functor.map_comp_apply] using
-        hsq.map_op_eq_map_op F hc hcomm
+        (CategoryTheory.IsPullback.map_op_eq_map_op (hsq := hsq) F hc hcomm)
     choose w hw₁ hw₂ using key
     have hcompat : Presieve.Arrows.PullbackCompatible F EX.f w := by
       intro i j
-      let W := pullback (EX.f i) (EX.f j)
+      let W := Limits.pullback (EX.f i) (EX.f j)
       refine eq_of_isPullback_map_pullback hZ b z (pullback.fst (EX.f i) (EX.f j) ≫ EX.f i)
         (affineCover W)
         (fun k ↦ ((preZeroHypercoverOfOpenCover (affineCover W)).f k ≫
           pullback.fst (EX.f i) (EX.f j)) ≫ EX.f i)
         (fun k ↦ (Category.assoc _ _ _).symm) (fun k ↦ ?_) ?_ ?_
-      · have hopen : IsOpenImmersion ((BigHOver.toScheme B S hS).map
+      · have hopen : AlgebraicGeometry.IsOpenImmersion ((BigHOver.toScheme B S hS).map
             ((preZeroHypercoverOfOpenCover (affineCover W)).f k ≫
               pullback.fst (EX.f i) (EX.f j))) := by
           have := isOpenImmersion_preZeroHypercoverOfOpenCover (affineCover W) k
@@ -272,3 +275,4 @@ end BigHOver
 end AlgebraicGeometry
 
 end
+end Stacks

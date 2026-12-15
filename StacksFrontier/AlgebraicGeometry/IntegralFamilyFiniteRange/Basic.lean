@@ -161,7 +161,7 @@ public theorem locallyOfFinitePresentation_of_finiteType (T : Scheme.{u})
     (specULiftZIsTerminal.uniqueUpToIso terminalIsTerminal).symm
   have : IsNoetherianRing (ULift.{u} ℤ) := isNoetherianRing_of_ringEquiv ℤ ULift.ringEquiv.symm
   have : IsLocallyNoetherian (⊤_ Scheme.{u}) := LocallyOfFiniteType.isLocallyNoetherian e.hom
-  exact (finitePresentation_of_finiteType (terminal.from T)).locallyOfFinitePresentation
+  exact (AlgebraicGeometry.finitePresentation_of_finiteType (terminal.from T)).locallyOfFinitePresentation
 
 /-- The range of an integral family of points of a scheme of finite type over the terminal scheme
 is finite. -/

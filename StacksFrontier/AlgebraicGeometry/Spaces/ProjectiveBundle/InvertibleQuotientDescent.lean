@@ -41,15 +41,17 @@ locality of invertibility.
 * [Stacks Project, Tag 0B4I](https://stacks.math.columbia.edu/tag/0B4I)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
   (X : AlgebraicSpaces B S hS) (E : Modules.{u, u} B S hS X.obj X.property)
 
 /-- **The restriction of a class of invertible quotients of `ℰ` to an étale chart `U`**, a class
@@ -231,3 +233,4 @@ theorem exists_chartRestrictClass_eq
 end AlgebraicGeometry.Space
 
 end
+end Stacks

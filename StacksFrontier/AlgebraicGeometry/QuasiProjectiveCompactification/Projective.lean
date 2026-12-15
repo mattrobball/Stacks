@@ -115,7 +115,7 @@ namespace Stacks.QuasiProjectiveCompactification
 /-- **H-projectivity of `Stacks.HProjective` is `AlgebraicGeometry.IsProjectiveMorphism`.**
 The two definitions have the same body: a closed immersion into `ℙⁿ_S` over `S`. -/
 theorem isProjectiveMorphism_of_isHProjective {X S : Scheme.{u}} {g : X ⟶ S}
-    (hg : Stacks.HProjective.IsHProjective g) : IsProjectiveMorphism g := hg
+    (hg : Stacks.HProjective.IsHProjective g) : AlgebraicGeometry.IsProjectiveMorphism g := hg
 
 /-- **The two spellings of quasi-projectivity agree.** `AlgebraicGeometry.IsQuasiProjective` and
 `Stacks.HProjective.IsQuasiProjective` are both "locally of finite type and quasi-compact,
@@ -135,7 +135,7 @@ sentence of the proof of [Stacks, Tag 07RM], at clause (1) of Definition 01W8: c
 closed immersion with the closed immersion of the target into the projective bundle. -/
 @[ega "II 5.5.5" "(ii)"]
 theorem isProjective_comp_of_isClosedImmersion {X' Y S : Scheme.{u}} (c : X' ⟶ Y) (q : Y ⟶ S)
-    (hc : IsClosedImmersion c) (hq : IsProjective q) : IsProjective (c ≫ q) := by
+    (hc : IsClosedImmersion c) (hq : AlgebraicGeometry.IsProjective q) : AlgebraicGeometry.IsProjective (c ≫ q) := by
   obtain ⟨E, hE, hEft, hqc, i, hi, hiq⟩ := hq
   have := hc
   have := hi
@@ -155,15 +155,15 @@ The quasi-compact immersion `X ⟶ ℙⁿ_S` supplied by H-quasi-projectivity is
 theorem exists_isOpenImmersion_isProjective_of_isHQuasiProjective {X S : Scheme.{u}}
     {f : X ⟶ S} (hf : AlgebraicGeometry.IsHQuasiProjective f) :
     ∃ (X' : Scheme.{u}) (j : X ⟶ X') (p : X' ⟶ S),
-      IsOpenImmersion j ∧ IsProjective p ∧ j ≫ p = f := by
+      IsOpenImmersion j ∧ AlgebraicGeometry.IsProjective p ∧ j ≫ p = f := by
   obtain ⟨X', j, p, hj, hp, hjp⟩ :=
-    exists_isOpenImmersion_isProjectiveMorphism_of_isHQuasiProjective hf
+    AlgebraicGeometry.exists_isOpenImmersion_isProjectiveMorphism_of_isHQuasiProjective hf
   exact ⟨X', j, p, hj, hp.isProjective, hjp⟩
 
 /-- **A projective morphism is separated**, in the shape the parametric Tag 07RM of
 `Stacks.QuasiProjectiveCompactification.exists_isOpenImmersion_isProjective` asks for. This is
 the use the source makes of [Stacks, Tag 03GI]. -/
-theorem isSeparated_of_isProjective {Y S : Scheme.{u}} (q : Y ⟶ S) (hq : IsProjective q) :
+theorem isSeparated_of_isProjective {Y S : Scheme.{u}} (q : Y ⟶ S) (hq : AlgebraicGeometry.IsProjective q) :
     IsSeparated q := hq.isSeparated
 
 /-! ### Half 1: an immersion into the projective bundle of a finite-type module -/
@@ -178,7 +178,7 @@ work, for the graded map `f_*(⨁_n L^{⊗ dn})` of the power `L^{⊗ d}` of ste
 @[ega "II 5.3.2" "(a) ⇒ (b)"]
 theorem exists_isImmersion_isProjective_of_qcqs {X S : Scheme.{u}} (f : X ⟶ S)
     [CompactSpace S] [QuasiSeparatedSpace S] (hf : Stacks.HProjective.IsQuasiProjective f) :
-    ∃ (Y : Scheme.{u}) (g : X ⟶ Y) (q : Y ⟶ S), IsImmersion g ∧ IsProjective q ∧ g ≫ q = f := by
+    ∃ (Y : Scheme.{u}) (g : X ⟶ Y) (q : Y ⟶ S), IsImmersion g ∧ AlgebraicGeometry.IsProjective q ∧ g ≫ q = f := by
   obtain ⟨⟨hft, hqc⟩, L, hL, hample⟩ := hf
   have := hL
   have := hft
@@ -221,7 +221,7 @@ theorem exists_isImmersion_isProjective_of_qcqs {X S : Scheme.{u}} (f : X ⟶ S)
     (fun j => Stacks.Ample.tensorPowModule (f ⁻¹ᵁ V j).toScheme
       ((RingedSpaceModuleAdjunction.modulePullback (f ⁻¹ᵁ V j).ι.toLRSHom.toShHom).obj L) d)
     t ht himm Φ hsurj
-  exact ⟨_, i, _, hi, isProjective_schemeProjectiveBundleToBase E, hif⟩
+  exact ⟨_, i, _, hi, AlgebraicGeometry.isProjective_schemeProjectiveBundleToBase E, hif⟩
 
 /-- **The immersion input of
 `Stacks.QuasiProjectiveCompactification.exists_isOpenImmersion_isProjective` holds for
@@ -248,7 +248,7 @@ on the projectivity predicate are discharged by `AlgebraicGeometry.IsProjective.
 theorem exists_isOpenImmersion_isProjective_of_qcqs {X S : Scheme.{u}} (f : X ⟶ S)
     [CompactSpace S] [QuasiSeparatedSpace S] (hf : AlgebraicGeometry.IsQuasiProjective f) :
     ∃ (X' : Scheme.{u}) (j : X ⟶ X') (p : X' ⟶ S),
-      IsOpenImmersion j ∧ IsProjective p ∧ j ≫ p = f :=
+      IsOpenImmersion j ∧ AlgebraicGeometry.IsProjective p ∧ j ≫ p = f :=
   exists_isOpenImmersion_isProjective (P := @AlgebraicGeometry.IsProjective.{u})
     isSeparated_of_isProjective
     (fun c q hc hq => isProjective_comp_of_isClosedImmersion c q hc hq)
@@ -261,7 +261,7 @@ scheme is quasi-compact and quasi-separated. -/
 theorem exists_isOpenImmersion_isProjective_of_isAffine {X S : Scheme.{u}} [IsAffine S]
     (f : X ⟶ S) (hf : AlgebraicGeometry.IsQuasiProjective f) :
     ∃ (X' : Scheme.{u}) (j : X ⟶ X') (p : X' ⟶ S),
-      IsOpenImmersion j ∧ IsProjective p ∧ j ≫ p = f :=
+      IsOpenImmersion j ∧ AlgebraicGeometry.IsProjective p ∧ j ≫ p = f :=
   exists_isOpenImmersion_isProjective_of_qcqs f hf
 
 end Stacks.QuasiProjectiveCompactification

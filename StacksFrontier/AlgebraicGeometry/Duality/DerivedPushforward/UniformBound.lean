@@ -102,7 +102,7 @@ variable {X Y : Scheme.{u}} (f : X ⟶ Y)
 scheme form `Stacks.Duality.derivedPushforward` and the ringed-space form
 `AlgebraicGeometry.RingedSpace.derivedPushforward` — are the same functor. -/
 theorem derivedPushforward_eq_ringedSpace :
-    derivedPushforward f = RingedSpace.derivedPushforward f.toLRSHom.toShHom :=
+    derivedPushforward f = AlgebraicGeometry.RingedSpace.derivedPushforward f.toLRSHom.toShHom :=
   rfl
 
 /-- **[Stacks, Tag 08D5] part (2), in the duality spelling.** Let `f : X ⟶ Y` be a quasi-compact

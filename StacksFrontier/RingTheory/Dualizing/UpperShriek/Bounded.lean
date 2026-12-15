@@ -48,9 +48,10 @@ of the presentation, which is [stacks 068Y]; the two formulations are related by
 * [Stacks Project, Tag 0BZK](https://stacks.math.columbia.edu/tag/0BZK)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 attribute [local instance] HasDerivedCategory.standard
 
@@ -268,7 +269,7 @@ end PolynomialPresentation
 presentations, has a finite resolution by finite projective modules ([stacks 068Y]); by
 [stacks 066Q] it is a perfect module there. -/
 private theorem exists_finite_projective_resolution_poly_of_perfect
-    (p : PolynomialPresentation f) (hf : f.Perfect) :
+    (p : PolynomialPresentation f) (hf : (RingHom.Perfect f)) :
     letI : Module p.Poly A := Module.compHom A p.toRingHom
     ∃ (d : ℕ) (F : ModuleResolution p.Poly A),
       (∀ i, Module.Finite p.Poly (F.complex.X i) ∧ Module.Projective p.Poly (F.complex.X i)) ∧
@@ -281,7 +282,7 @@ private theorem exists_finite_projective_resolution_poly_of_perfect
 bounded-above complexes to cohomologically bounded-above complexes. -/
 @[stacks 0BZK "(2), the statement that φ^! maps D⁻(R) into D⁻(A)"]
 theorem upperShriekFunctor_isBoundedAbove_of_perfect
-    [IsNoetherianRing R] [IsNoetherianRing A] (p : PolynomialPresentation f) (hf : f.Perfect)
+    [IsNoetherianRing R] [IsNoetherianRing A] (p : PolynomialPresentation f) (hf : (RingHom.Perfect f))
     {K : DerivedCategory (ModuleCat.{max v u} R)} (hK : DerivedCategoryB.IsBoundedAbove K) :
     DerivedCategoryB.IsBoundedAbove (p.upperShriekFunctor.{u, v}.obj K) :=
   letI : Module p.Poly A := Module.compHom A p.toRingHom
@@ -293,7 +294,7 @@ theorem upperShriekFunctor_isBoundedAbove_of_perfect
 complexes with coherent cohomology to bounded-above complexes with coherent cohomology. -/
 @[stacks 0BZK "(2), the statement that φ^! maps D⁻_Coh(R) into D⁻_Coh(A)"]
 theorem upperShriekFunctor_derivedCategoryBMinus_of_perfect
-    [IsNoetherianRing R] [IsNoetherianRing A] (p : PolynomialPresentation f) (hf : f.Perfect)
+    [IsNoetherianRing R] [IsNoetherianRing A] (p : PolynomialPresentation f) (hf : (RingHom.Perfect f))
     {K : DerivedCategory (ModuleCat.{max v u} R)}
     (hK : DerivedCategoryB.derivedCategoryBMinus
       (fun M : ModuleCat.{max v u} R ↦ Module.Finite R M) K) :
@@ -309,7 +310,7 @@ theorem upperShriekFunctor_derivedCategoryBMinus_of_perfect
 complexes with coherent cohomology to bounded complexes with coherent cohomology. -/
 @[stacks 0BZK "(2), the statement that φ^! maps Dᵇ_Coh(R) into Dᵇ_Coh(A)"]
 theorem upperShriekFunctor_derivedCategoryBBounded_of_perfect
-    [IsNoetherianRing R] [IsNoetherianRing A] (p : PolynomialPresentation f) (hf : f.Perfect)
+    [IsNoetherianRing R] [IsNoetherianRing A] (p : PolynomialPresentation f) (hf : (RingHom.Perfect f))
     {K : DerivedCategory (ModuleCat.{max v u} R)}
     (hK : DerivedCategoryB.derivedCategoryBBounded
       (fun M : ModuleCat.{max v u} R ↦ Module.Finite R M) K) :
@@ -326,3 +327,4 @@ end Perfect
 end Dualizing
 
 end
+end Stacks

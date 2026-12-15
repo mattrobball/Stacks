@@ -30,26 +30,28 @@ compared with étale cohomology.
   `AlgebraicGeometry.preservesFiniteColimits_discreteRepresentationSheaf` — `N ↦ ℱ_N` is exact.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Stacks.GroupCohomology Stacks.ContinuousCohomology
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Stacks.GroupCohomology Stacks.ContinuousCohomology
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 variable (B : BigEtaleSite.{u}) (X : B.Scheme) [ConnectedSpace X.obj]
   (x : GeometricPoint X.obj) (Λ : Type) [Ring Λ] [Finite Λ]
 
 /-- Étale module sheaves have colimits of the size of their sections, being a Grothendieck abelian
 category. Stated on its own: instance search does not find it within its budget. -/
-instance (priority := 3000) hasColimitsOfSize_etaleModules (Y : Scheme.{u}) :
+instance (priority := 3000) hasColimitsOfSize_etaleModules (Y : AlgebraicGeometry.Scheme.{u}) :
     HasColimitsOfSize.{u + 1, u + 1} (Stacks.EtaleCohomology.EtaleModules.{u, 0} Λ Y) :=
   IsGrothendieckAbelian.hasColimits (C := Stacks.EtaleCohomology.EtaleModules.{u, 0} Λ Y)
 
 /-- Filtered colimits of étale module sheaves are exact, the category being Grothendieck
 abelian. -/
-instance (priority := 3000) ab5OfSize_etaleModules (Y : Scheme.{u}) :
+instance (priority := 3000) ab5OfSize_etaleModules (Y : AlgebraicGeometry.Scheme.{u}) :
     AB5OfSize.{u + 1, u + 1} (Stacks.EtaleCohomology.EtaleModules.{u, 0} Λ Y) :=
   IsGrothendieckAbelian.ab5OfSize (C := Stacks.EtaleCohomology.EtaleModules.{u, 0} Λ Y)
 
@@ -94,3 +96,4 @@ theorem preservesFiniteColimits_discreteRepresentationSheaf :
 end AlgebraicGeometry
 
 end
+end Stacks

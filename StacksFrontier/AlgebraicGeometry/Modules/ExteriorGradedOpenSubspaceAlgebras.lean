@@ -108,10 +108,11 @@ rings the statements here are written over.
 * [Stacks Project, Section 0FMK](https://stacks.math.columbia.edu/tag/0FMK)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Sheaf CategoryTheory.Limits AlgebraicGeometry Opposite
-  PresheafOfModules TopologicalSpace
+open _root_.CategoryTheory _root_.CategoryTheory.Sheaf _root_.CategoryTheory.Limits _root_.AlgebraicGeometry Opposite
+  _root_.PresheafOfModules _root_.TopologicalSpace
 open Stacks.Cohomology.HigherDirectImage (restrictToOpen)
 open Stacks.SheafOfModules.PushforwardSheafification
 
@@ -139,6 +140,7 @@ theorem map_cokernelπ_comp_preservesCokernelIso_trans_cokernelMapIso
 end CategoryTheory.Limits
 
 namespace SheafOfModules
+open scoped _root_.SheafOfModules
 
 /-! ### The generic shapes the squares are composed in -/
 
@@ -223,7 +225,7 @@ private theorem id_comp_eq_comp_id {C : Type*} [Category C] {A B : C} (f : A ⟶
 section GenericUnfold
 
 variable {X : TopCat.{u}} {Osharp : Sheaf (Opens.grothendieckTopology ↥X) CommRingCat.{u}}
-  {E : SheafOfModules.{u} (Sheaf.toRingCat (Opens.grothendieckTopology ↥X) Osharp)}
+  {E : SheafOfModules.{u} (CategoryTheory.Sheaf.toRingCat (Opens.grothendieckTopology ↥X) Osharp)}
   (AE : TensorExteriorSymmetricAlgebras (Opens.grothendieckTopology ↥X) E)
 
 /-- **Tensoring on the left with `⋀^kE`, as it acts on a morphism**: the tensor product of the
@@ -233,7 +235,7 @@ identity of `⋀^kE` with that morphism, in the bifunctor spelling that
 Named rather than left to the unifier: delta-unfolding the definition against metavariable
 factors is a different problem from checking a stated equation. -/
 theorem tensorLeftFunctor_map_eq_tensorSheafBifunctor_map (k : ℕ)
-    {Q R : SheafOfModules.{u} (Sheaf.toRingCat (Opens.grothendieckTopology ↑X) Osharp)}
+    {Q R : SheafOfModules.{u} (CategoryTheory.Sheaf.toRingCat (Opens.grothendieckTopology ↑X) Osharp)}
     (h : Q ⟶ R) :
     ((Stacks.SheafOfModules.Tensor.sheafTensor Osharp).obj (AE.exteriorPower k)).map h =
       (Functor.uncurry.obj (Stacks.SheafOfModules.Tensor.sheafTensor Osharp)).map
@@ -247,7 +249,7 @@ quotient by the `(k+1)`-st step of the wedge filtration.
 Named rather than left to the unifier, for the same reason, and stated at the generic binders so
 that it serves the morphism on `X` and the morphism on the open subspace alike. -/
 theorem exteriorGradedHom_eq_prodWedgeHom_comp
-    {H : SheafOfModules.{u} (Sheaf.toRingCat (Opens.grothendieckTopology ↑X) Osharp)}
+    {H : SheafOfModules.{u} (CategoryTheory.Sheaf.toRingCat (Opens.grothendieckTopology ↑X) Osharp)}
     (AH : TensorExteriorSymmetricAlgebras (Opens.grothendieckTopology ↑X) H)
     (iE : E ⟶ H) (k m : ℕ) :
     exteriorGradedHom AE AH iE k m =
@@ -585,7 +587,7 @@ theorem map_cokernelπ_comp_exteriorGradedCokernelOpenSubspaceIso (iF : F ⟶ H)
           B.exterior_isExteriorAlgebra ((p : ℤ) + (q : ℤ))).hom ≫
         cokernel.π (prodWedgeHom BF B B ((openSubspaceRestriction U).map iF)
           (𝟙 ((openSubspaceRestriction U).obj H)) p q) :=
-  map_cokernelπ_comp_preservesCokernelIso_trans_cokernelMapIso (openSubspaceRestriction U)
+  CategoryTheory.Limits.map_cokernelπ_comp_preservesCokernelIso_trans_cokernelMapIso (openSubspaceRestriction U)
     (prodWedgeHom AF A A iF (𝟙 H) p q)
     (prodWedgeHom BF B B ((openSubspaceRestriction U).map iF)
       (𝟙 ((openSubspaceRestriction U).obj H)) p q)
@@ -725,7 +727,7 @@ subspace's sheaf of rings, which is the one `SheafOfModules.exteriorGradedQuotie
 over and the one the bundles of algebras chosen on `U` are stated over, whereas the target
 category of `SheafOfModules.openSubspaceRestriction` is spelled with
 `Stacks.SheafOfModules.PushforwardSheafification.pushforwardRingSheaf`. -/
-def openSubspaceShortComplex : ShortComplex (SheafOfModules.{u} (Sheaf.toRingCat
+def openSubspaceShortComplex : ShortComplex (SheafOfModules.{u} (CategoryTheory.Sheaf.toRingCat
     (Opens.grothendieckTopology ↥(restrictToOpen X U).carrier) (restrictToOpen X U).sheaf)) :=
   ShortComplex.mk ((openSubspaceRestriction U).map T.f)
     ((openSubspaceRestriction U).map T.g) (T.map (openSubspaceRestriction U)).zero
@@ -907,3 +909,4 @@ end Locality
 end SheafOfModules
 
 end
+end Stacks

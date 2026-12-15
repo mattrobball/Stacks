@@ -92,17 +92,19 @@ between the two pairs.
 * [Stacks Project, Tag 0GQD](https://stacks.math.columbia.edu/tag/0GQD)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u v w
 
 namespace AlgebraicGeometry.FibredSite
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
   {𝒳 : Type v} [Category.{w} 𝒳]
-  (p : 𝒳 ⥤ BigFppfOver B S hS) (hp : p.IsFiberedInGroupoids)
+  (p : 𝒳 ⥤ BigFppfOver B S hS) (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p))
 
 /-- **The functor `𝓕 ↦ 𝓕^a` read on the slice `𝒳_τ/x`.**  A quasi-coherent module on the scheme
 `U = p(x)` has its associated module on the big `τ`-site of `U` (Definition 03DU), and
@@ -125,7 +127,7 @@ across the identification of ringed sites by `AlgebraicGeometry.FibredSite`
 public theorem isQuasicoherentOnSite_localizationAssociatedModuleKind (τ : SiteKind) (x : 𝒳)
     (𝓕 : (SheafOfModules.isQuasicoherent
       (baseScheme' B S hS p x).ringCatSheaf).FullSubcategory) :
-    ((localizationAssociatedModuleKind B S hS p hp τ x).obj 𝓕).IsQuasicoherentOnSite := by
+    (SheafOfModules.IsQuasicoherentOnSite ((localizationAssociatedModuleKind B S hS p hp τ x).obj 𝓕)) := by
   refine (isQuasicoherentOnSite_localization_iff_kind' B S hS p hp τ x _).2 ?_
   refine (SheafOfModules.isQuasicoherentOnSite _).prop_of_iso
     ((localizationModulesEquivalenceKind' B S hS p hp τ x).unitIso.app _) ?_
@@ -222,3 +224,4 @@ public noncomputable def localizationAssociatedModuleEquivalenceKind (τ : SiteK
 end AlgebraicGeometry.FibredSite
 
 end
+end Stacks

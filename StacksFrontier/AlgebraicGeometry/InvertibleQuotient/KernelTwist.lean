@@ -97,7 +97,7 @@ every integer tensor power.
 @[expose] public section
 
 open CategoryTheory MonoidalCategory Limits AlgebraicGeometry
-open RingedSpaceModuleAdjunction
+open _root_.Stacks.RingedSpaceModuleAdjunction
 open Stacks.SheafOfModules.Invertible
 
 universe u

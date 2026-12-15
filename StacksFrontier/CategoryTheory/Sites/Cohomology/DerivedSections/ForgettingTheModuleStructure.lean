@@ -163,7 +163,7 @@ section Statements
 
 open ModuleSheafCohomology
 
-variable (X : RingedSite.{u, u, u})
+variable (X : AlgebraicGeometry.RingedSite.{u, u, u})
 
 /-- Forgetting the module structure on an object of the unbounded derived category. -/
 abbrev underlyingDerivedSheaf :

@@ -128,11 +128,11 @@ namespace AlgebraicGeometry.RingedSite
 
 section Local
 
-variable (X : RingedSite.{u, u, u})
+variable (X : Stacks.AlgebraicGeometry.RingedSite.{u, u, u})
   [HasWeakSheafify X.J AddCommGrpCat.{u}] [X.J.WEqualsLocallyBijective AddCommGrpCat.{u}]
   [HasSheafify X.J AddCommGrpCat.{u}] {r s : ℕ}
-  (f : Fin r → Presheaf.globalSections (X.O.obj ⋙ forget CommRingCat.{u}))
-  (g : Fin s → Presheaf.globalSections (X.O.obj ⋙ forget CommRingCat.{u}))
+  (f : Fin r → Stacks.CategoryTheory.Presheaf.globalSections (X.O.obj ⋙ forget CommRingCat.{u}))
+  (g : Fin s → Stacks.CategoryTheory.Presheaf.globalSections (X.O.obj ⋙ forget CommRingCat.{u}))
 
 /-- **The comparison of the objects of a family and of a subfamily is a quasi-isomorphism as soon
 as the two families span the same ideal of sections along every arrow of a covering sieve of
@@ -141,32 +141,32 @@ every object.**
 Being a quasi-isomorphism is, for a sheafified map, a local condition: the comparison of the
 presheaves of Čech complexes exists with no spanning hypothesis at all, and what the hypothesis
 supplies is that its homology presheaves become isomorphic after sheafification. -/
-theorem quasiIso_sheafifiedCechRestrict_of_exists_mem_sieve (e : Fin r ↪o Fin s)
+theorem _root_.Stacks.AlgebraicGeometry.RingedSite.quasiIso_sheafifiedCechRestrict_of_exists_mem_sieve (e : Fin r ↪o Fin s)
     (he : ∀ i, g (e i) = f i)
     (hspan : ∀ V : X.C, ∃ S : Sieve V, S ∈ X.J V ∧ ∀ ⦃Y : X.C⦄ (a : Y ⟶ V), S a →
-      Ideal.span (Set.range (restrictGlobalSections X g (op Y))) =
-        Ideal.span (Set.range (restrictGlobalSections X f (op Y)))) :
-    QuasiIso (sheafifiedCechRestrict X f g e he) :=
-  PresheafOfModules.quasiIso_sheafification_map_of_exists_mem_sieve
-    (𝟙 ((Stacks.SheafOfModules.Tensor.ringSheaf X.O)).obj) (cechPresheafRestrict X f g e he)
+      Ideal.span (Set.range (Stacks.AlgebraicGeometry.RingedSite.restrictGlobalSections X g (op Y))) =
+        Ideal.span (Set.range (Stacks.AlgebraicGeometry.RingedSite.restrictGlobalSections X f (op Y)))) :
+    QuasiIso (Stacks.AlgebraicGeometry.RingedSite.sheafifiedCechRestrict X f g e he) :=
+  Stacks.PresheafOfModules.quasiIso_sheafification_map_of_exists_mem_sieve
+    (𝟙 ((Stacks.SheafOfModules.Tensor.ringSheaf X.O)).obj) (Stacks.AlgebraicGeometry.RingedSite.cechPresheafRestrict X f g e he)
     fun n V => by
       obtain ⟨S, hS, hsp⟩ := hspan V
       exact ⟨S, hS, fun {Y} a ha =>
         Stacks.CechPresheaf.isIso_homologyMap_app_cechPresheafRestrict X.O.obj
-          (cechFamily X f) (cechFamily_map X f) (cechFamily X g) (cechFamily_map X g) e
-          (cechFamily_order_embedding X f g e he) (op Y) (hsp a ha) n⟩
+          (Stacks.AlgebraicGeometry.RingedSite.cechFamily X f) (Stacks.AlgebraicGeometry.RingedSite.cechFamily_map X f) (Stacks.AlgebraicGeometry.RingedSite.cechFamily X g) (Stacks.AlgebraicGeometry.RingedSite.cechFamily_map X g) e
+          (Stacks.AlgebraicGeometry.RingedSite.cechFamily_order_embedding X f g e he) (op Y) (hsp a ha) n⟩
 
 /-- A family and a larger family spanning the same ideal of sections locally have their objects
 in `D(𝒪)` identified by the comparison map. -/
-private theorem isIso_Q_map_sheafifiedCechRestrict_of_exists_mem_sieve {t u : ℕ}
-    (a : Fin t → Presheaf.globalSections (X.O.obj ⋙ forget CommRingCat.{u}))
-    (b : Fin u → Presheaf.globalSections (X.O.obj ⋙ forget CommRingCat.{u}))
+private theorem _root_.Stacks.AlgebraicGeometry.RingedSite.isIso_Q_map_sheafifiedCechRestrict_of_exists_mem_sieve {t u : ℕ}
+    (a : Fin t → Stacks.CategoryTheory.Presheaf.globalSections (X.O.obj ⋙ forget CommRingCat.{u}))
+    (b : Fin u → Stacks.CategoryTheory.Presheaf.globalSections (X.O.obj ⋙ forget CommRingCat.{u}))
     (e : Fin t ↪o Fin u) (he : ∀ i, b (e i) = a i)
     (hspan : ∀ V : X.C, ∃ S : Sieve V, S ∈ X.J V ∧ ∀ ⦃Y : X.C⦄ (c : Y ⟶ V), S c →
-      Ideal.span (Set.range (restrictGlobalSections X b (op Y))) =
-        Ideal.span (Set.range (restrictGlobalSections X a (op Y)))) :
-    IsIso (DerivedCategory.Q.map (sheafifiedCechRestrict X a b e he)) := by
-  have := quasiIso_sheafifiedCechRestrict_of_exists_mem_sieve X a b e he hspan
+      Ideal.span (Set.range (Stacks.AlgebraicGeometry.RingedSite.restrictGlobalSections X b (op Y))) =
+        Ideal.span (Set.range (Stacks.AlgebraicGeometry.RingedSite.restrictGlobalSections X a (op Y)))) :
+    IsIso (DerivedCategory.Q.map (Stacks.AlgebraicGeometry.RingedSite.sheafifiedCechRestrict X a b e he)) := by
+  have := Stacks.AlgebraicGeometry.RingedSite.quasiIso_sheafifiedCechRestrict_of_exists_mem_sieve X a b e he hspan
   rw [DerivedCategory.isIso_Q_map_iff_quasiIso]
   infer_instance
 
@@ -175,39 +175,39 @@ sections along every arrow of a covering sieve of every object are isomorphic in
 `𝒪`.** This is
 `AlgebraicGeometry.RingedSite.exists_iso_sheafifiedCech_of_forall_span_eq` with its hypothesis
 weakened to a local one, by the same zig-zag through the concatenated family. -/
-theorem exists_iso_sheafifiedCech_of_exists_mem_sieve_span_eq
+theorem _root_.Stacks.AlgebraicGeometry.RingedSite.exists_iso_sheafifiedCech_of_exists_mem_sieve_span_eq
     (hspan : ∀ V : X.C, ∃ S : Sieve V, S ∈ X.J V ∧ ∀ ⦃Y : X.C⦄ (a : Y ⟶ V), S a →
-      Ideal.span (Set.range (restrictGlobalSections X f (op Y))) =
-        Ideal.span (Set.range (restrictGlobalSections X g (op Y)))) :
-    ∃ e : DerivedCategory.Q.obj (sheafifiedCech X f) ≅
-        DerivedCategory.Q.obj (sheafifiedCech X g),
-      e.hom ≫ DerivedCategory.Q.map (sheafifiedCechAugmentation X g) =
-        DerivedCategory.Q.map (sheafifiedCechAugmentation X f) := by
+      Ideal.span (Set.range (Stacks.AlgebraicGeometry.RingedSite.restrictGlobalSections X f (op Y))) =
+        Ideal.span (Set.range (Stacks.AlgebraicGeometry.RingedSite.restrictGlobalSections X g (op Y)))) :
+    ∃ e : DerivedCategory.Q.obj (Stacks.AlgebraicGeometry.RingedSite.sheafifiedCech X f) ≅
+        DerivedCategory.Q.obj (Stacks.AlgebraicGeometry.RingedSite.sheafifiedCech X g),
+      e.hom ≫ DerivedCategory.Q.map (Stacks.AlgebraicGeometry.RingedSite.sheafifiedCechAugmentation X g) =
+        DerivedCategory.Q.map (Stacks.AlgebraicGeometry.RingedSite.sheafifiedCechAugmentation X f) := by
   have hfh : ∀ i, Fin.append f g (Fin.castAddOrderEmb s i) = f i := fun i => Fin.append_left f g i
   have hgh : ∀ j, Fin.append f g (Fin.natAddOrderEmb r j) = g j := fun j => Fin.append_right f g j
   have hsf : ∀ V : X.C, ∃ S : Sieve V, S ∈ X.J V ∧ ∀ ⦃Y : X.C⦄ (a : Y ⟶ V), S a →
-      Ideal.span (Set.range (restrictGlobalSections X (Fin.append f g) (op Y))) =
-        Ideal.span (Set.range (restrictGlobalSections X f (op Y))) := fun V => by
+      Ideal.span (Set.range (Stacks.AlgebraicGeometry.RingedSite.restrictGlobalSections X (Fin.append f g) (op Y))) =
+        Ideal.span (Set.range (Stacks.AlgebraicGeometry.RingedSite.restrictGlobalSections X f (op Y))) := fun V => by
     obtain ⟨S, hS, hsp⟩ := hspan V
     exact ⟨S, hS, fun {Y} a ha =>
-      span_range_restrictGlobalSections_append X f g (op Y) (hsp a ha)⟩
+      Stacks.AlgebraicGeometry.RingedSite.span_range_restrictGlobalSections_append X f g (op Y) (hsp a ha)⟩
   have hsg : ∀ V : X.C, ∃ S : Sieve V, S ∈ X.J V ∧ ∀ ⦃Y : X.C⦄ (a : Y ⟶ V), S a →
-      Ideal.span (Set.range (restrictGlobalSections X (Fin.append f g) (op Y))) =
-        Ideal.span (Set.range (restrictGlobalSections X g (op Y))) := fun V => by
+      Ideal.span (Set.range (Stacks.AlgebraicGeometry.RingedSite.restrictGlobalSections X (Fin.append f g) (op Y))) =
+        Ideal.span (Set.range (Stacks.AlgebraicGeometry.RingedSite.restrictGlobalSections X g (op Y))) := fun V => by
     obtain ⟨S, hS, hsp⟩ := hspan V
     exact ⟨S, hS, fun {Y} a ha =>
-      (span_range_restrictGlobalSections_append X f g (op Y) (hsp a ha)).trans (hsp a ha)⟩
-  have hif := isIso_Q_map_sheafifiedCechRestrict_of_exists_mem_sieve X f (Fin.append f g)
+      (Stacks.AlgebraicGeometry.RingedSite.span_range_restrictGlobalSections_append X f g (op Y) (hsp a ha)).trans (hsp a ha)⟩
+  have hif := Stacks.AlgebraicGeometry.RingedSite.isIso_Q_map_sheafifiedCechRestrict_of_exists_mem_sieve X f (Fin.append f g)
     (Fin.castAddOrderEmb s) hfh hsf
-  have hig := isIso_Q_map_sheafifiedCechRestrict_of_exists_mem_sieve X g (Fin.append f g)
+  have hig := Stacks.AlgebraicGeometry.RingedSite.isIso_Q_map_sheafifiedCechRestrict_of_exists_mem_sieve X g (Fin.append f g)
     (Fin.natAddOrderEmb r) hgh hsg
   refine ⟨(asIso (DerivedCategory.Q.map
-      (sheafifiedCechRestrict X f (Fin.append f g) (Fin.castAddOrderEmb s) hfh))).symm ≪≫
+      (Stacks.AlgebraicGeometry.RingedSite.sheafifiedCechRestrict X f (Fin.append f g) (Fin.castAddOrderEmb s) hfh))).symm ≪≫
     asIso (DerivedCategory.Q.map
-      (sheafifiedCechRestrict X g (Fin.append f g) (Fin.natAddOrderEmb r) hgh)), ?_⟩
+      (Stacks.AlgebraicGeometry.RingedSite.sheafifiedCechRestrict X g (Fin.append f g) (Fin.natAddOrderEmb r) hgh)), ?_⟩
   rw [Iso.trans_hom, Iso.symm_hom, asIso_inv, asIso_hom, Category.assoc, ← Functor.map_comp,
-    sheafifiedCechRestrict_comp_augmentation,
-    ← sheafifiedCechRestrict_comp_augmentation X f (Fin.append f g) (Fin.castAddOrderEmb s) hfh,
+    Stacks.AlgebraicGeometry.RingedSite.sheafifiedCechRestrict_comp_augmentation,
+    ← Stacks.AlgebraicGeometry.RingedSite.sheafifiedCechRestrict_comp_augmentation X f (Fin.append f g) (Fin.castAddOrderEmb s) hfh,
     Functor.map_comp, IsIso.inv_hom_id_assoc]
 
 /-- **[Stacks, Tag 099E]'s independence of the chosen finite generating family.** Two finite
@@ -218,14 +218,14 @@ No covering survives in the conclusion, and no gluing is performed: the covering
 hint — `AlgebraicGeometry.RingedSite.exists_mem_sieve_span_eq` — enters only to see that the
 comparison maps of the presheaves of Čech complexes become quasi-isomorphisms after
 sheafification, which is a local condition on a map that is already globally defined. -/
-theorem exists_iso_sheafifiedCech_of_idealOfGlobalSections_eq
-    (h : idealOfGlobalSections X f = idealOfGlobalSections X g) :
-    ∃ e : DerivedCategory.Q.obj (sheafifiedCech X f) ≅
-        DerivedCategory.Q.obj (sheafifiedCech X g),
-      e.hom ≫ DerivedCategory.Q.map (sheafifiedCechAugmentation X g) =
-        DerivedCategory.Q.map (sheafifiedCechAugmentation X f) :=
-  exists_iso_sheafifiedCech_of_exists_mem_sieve_span_eq X f g
-    (exists_mem_sieve_span_eq X f g h)
+theorem _root_.Stacks.AlgebraicGeometry.RingedSite.exists_iso_sheafifiedCech_of_idealOfGlobalSections_eq
+    (h : Stacks.AlgebraicGeometry.RingedSite.idealOfGlobalSections X f = Stacks.AlgebraicGeometry.RingedSite.idealOfGlobalSections X g) :
+    ∃ e : DerivedCategory.Q.obj (Stacks.AlgebraicGeometry.RingedSite.sheafifiedCech X f) ≅
+        DerivedCategory.Q.obj (Stacks.AlgebraicGeometry.RingedSite.sheafifiedCech X g),
+      e.hom ≫ DerivedCategory.Q.map (Stacks.AlgebraicGeometry.RingedSite.sheafifiedCechAugmentation X g) =
+        DerivedCategory.Q.map (Stacks.AlgebraicGeometry.RingedSite.sheafifiedCechAugmentation X f) :=
+  Stacks.AlgebraicGeometry.RingedSite.exists_iso_sheafifiedCech_of_exists_mem_sieve_span_eq X f g
+    (Stacks.AlgebraicGeometry.RingedSite.exists_mem_sieve_span_eq X f g h)
 
 end Local
 

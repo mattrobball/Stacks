@@ -26,6 +26,7 @@ import StacksFrontier.Homology.TensorComplex.Monoidal
 import Mathlib.CategoryTheory.Abelian.Projective.Extend
 import Mathlib.Algebra.Homology.Embedding.ExtendHomology
 
+namespace Stacks
 section
 
 
@@ -67,7 +68,7 @@ stated for every object of `D(A)`, which strengthens the source's bounded-above 
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Pretriangulated
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.Pretriangulated
 
 attribute [local instance] HasDerivedCategory.standard
 
@@ -216,7 +217,7 @@ section
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Pretriangulated MonoidalCategory
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.Pretriangulated MonoidalCategory
 
 attribute [local instance] HasDerivedCategory.standard
 
@@ -228,13 +229,13 @@ variable {R : Type u} [CommRing R]
 
 /-- The cochain complex of the chosen projective resolution of a module is K-flat. -/
 public lemma cochainComplex_kFlat (M : ModuleCat.{u} R) :
-    (ProjectiveResolution.of M).cochainComplex.KFlat := by
+    (Stacks.CochainComplex.KFlat (ProjectiveResolution.of M).cochainComplex) := by
   let P := (ProjectiveResolution.of M).cochainComplex
   let : ∀ n : ℤ, Module.Flat R (P.X n) := fun n => inferInstance
   exact (CochainComplex.KFlat.kFlat_of_flat P 0)
 
 /-- Tensoring on the left with a K-flat complex preserves quasi-isomorphisms. -/
-public lemma quasiIso_tensorLeft_map (K : CochainComplex (ModuleCat.{u} R) ℤ) (hK : K.KFlat)
+public lemma quasiIso_tensorLeft_map (K : CochainComplex (ModuleCat.{u} R) ℤ) (hK : (Stacks.CochainComplex.KFlat K))
     {P S : CochainComplex (ModuleCat.{u} R) ℤ} (q : P ⟶ S) [QuasiIso q] :
     QuasiIso (K ◁ q) := by
   let := Classical.choose (TotalTensorComplex.cochainComplex_symmetricMonoidalCategory R)
@@ -261,7 +262,7 @@ public lemma quasiIso_tensorLeft_map (K : CochainComplex (ModuleCat.{u} R) ℤ) 
 
 /-- Tensoring on the left with a K-flat complex, followed by the localization functor to the
 derived category, inverts quasi-isomorphisms. -/
-public lemma tensorLeft_inverts (K : CochainComplex (ModuleCat.{u} R) ℤ) (hK : K.KFlat) :
+public lemma tensorLeft_inverts (K : CochainComplex (ModuleCat.{u} R) ℤ) (hK : (Stacks.CochainComplex.KFlat K)) :
     (HomologicalComplex.quasiIso (ModuleCat.{u} R) (ComplexShape.up ℤ)).IsInvertedBy
       (TleftCochain K ⋙ DerivedCategory.Q) := by
   intro X Y f hf
@@ -271,7 +272,7 @@ public lemma tensorLeft_inverts (K : CochainComplex (ModuleCat.{u} R) ℤ) (hK :
     (HomologicalComplex.quasiIso _ _) _ (show QuasiIso (K ◁ f) from this)
 
 /-- Tensoring on the left with a K-flat complex, descended to the derived category. -/
-public abbrev liftedTensorLeft (K : CochainComplex (ModuleCat.{u} R) ℤ) (hK : K.KFlat) :
+public abbrev liftedTensorLeft (K : CochainComplex (ModuleCat.{u} R) ℤ) (hK : (Stacks.CochainComplex.KFlat K)) :
     DerivedCategory (ModuleCat.{u} R) ⥤ DerivedCategory (ModuleCat.{u} R) :=
   Localization.lift (TleftCochain K ⋙ DerivedCategory.Q) (tensorLeft_inverts K hK)
     DerivedCategory.Q
@@ -283,7 +284,7 @@ set_option backward.isDefEq.respectTransparency false in
 `AdicCompletionTor.liftedTensorLeft`, tensoring on the left with `K` descended to the derived
 category. -/
 public def tensorKFlatComparison (T : CochainComplex.DerivedTensor.DerivedTensorProduct R)
-    (K : CochainComplex (ModuleCat.{u} R) ℤ) (hK : K.KFlat) :
+    (K : CochainComplex (ModuleCat.{u} R) ℤ) (hK : (Stacks.CochainComplex.KFlat K)) :
     CochainComplex.DerivedTensor.kFlatHomotopyQ R ⋙ T.tensor.obj (DerivedCategory.Q.obj K) ≅
       CochainComplex.DerivedTensor.kFlatHomotopyQ R ⋙ liftedTensorLeft K hK := by
   let qc := DerivedCategory.quotientCompQhIso (ModuleCat.{u} R)
@@ -323,7 +324,7 @@ public def tensorKFlatComparison (T : CochainComplex.DerivedTensor.DerivedTensor
 `AdicCompletionTor.liftedTensorLeft`, tensoring on the left with `K` descended to the derived
 category. -/
 public def tensorKFlatIso (T : CochainComplex.DerivedTensor.DerivedTensorProduct R)
-    (K : CochainComplex (ModuleCat.{u} R) ℤ) (hK : K.KFlat) :
+    (K : CochainComplex (ModuleCat.{u} R) ℤ) (hK : (Stacks.CochainComplex.KFlat K)) :
     T.tensor.obj (DerivedCategory.Q.obj K) ≅ liftedTensorLeft K hK :=
   (Localization.fullyFaithfulWhiskeringLeft (CochainComplex.DerivedTensor.kFlatHomotopyQ R)
     (CochainComplex.DerivedTensor.kFlatHomotopyQuasiIso R) _).preimageIso
@@ -485,7 +486,7 @@ public def derivedTensorTorIso (T : CochainComplex.DerivedTensor.DerivedTensorPr
       (Tor' (ModuleCat.{u} R) j).obj M := by
   let P := ProjectiveResolution.of M
   let Pc := P.cochainComplex
-  have hPc : Pc.KFlat := cochainComplex_kFlat M
+  have hPc : (Stacks.CochainComplex.KFlat Pc) := cochainComplex_kFlat M
   let H := DerivedCategory.homologyFunctor (ModuleCat.{u} R) q
   let eS : (DerivedCategory.singleFunctor (ModuleCat.{u} R) 0).obj M ≅ DerivedCategory.Q.obj Pc :=
     (DerivedCategory.singleFunctorIsoCompQ (ModuleCat.{u} R) 0).app M ≪≫
@@ -593,7 +594,7 @@ private theorem homology_shortExact_of_isDerivedLimit
     (A : Type u) [CommRing A]
     (F : CategoryTheory.Functor ℕᵒᵖ (DerivedCategory (ModuleCat.{u} A)))
     [HasProduct fun n : ℕ ↦ F.obj (Opposite.op n)]
-    (K : DerivedCategory (ModuleCat.{u} A)) (hK : IsDerivedLimit F K) (p : ℤ) :
+    (K : DerivedCategory (ModuleCat.{u} A)) (hK : CategoryTheory.Pretriangulated.IsDerivedLimit F K) (p : ℤ) :
     let H := fun q ↦ F ⋙ DerivedCategory.homologyFunctor (ModuleCat.{u} A) q
     ∃ (a : firstDerivedInverseLimit (H (p - 1)) ⟶
         (DerivedCategory.homologyFunctor (ModuleCat.{u} A) p).obj K)
@@ -611,7 +612,7 @@ private theorem module_homology_shortExact
     [HasProductsOfShape ℕ (DerivedCategory (ModuleCat.{u} A))]
     (M : ModuleCat.{u} A) (i : ℕ)
     (K : DerivedCategory (ModuleCat.{u} A))
-    (hK : IsDerivedLimit
+    (hK : CategoryTheory.Pretriangulated.IsDerivedLimit
       (NoetherianAdicCompletion.idealPowerQuotientSystem I ⋙
         T.tensor.obj ((DerivedCategory.singleFunctor (ModuleCat.{u} A) 0).obj M)) K) :
     ∃ (a : firstDerivedInverseLimit (torIdealPowerSystem I M (i + 1)) ⟶
@@ -768,7 +769,7 @@ public noncomputable def tensorFunctorIso
     CochainComplex.KFlat.exists_kFlat_resolution.{u, u} (DerivedCategory.Q.objPreimage K)
   let P := Classical.choose resolution
   let f := Classical.choose (Classical.choose_spec resolution)
-  let hP : P.KFlat := (Classical.choose_spec (Classical.choose_spec resolution)).1
+  let hP : (Stacks.CochainComplex.KFlat P) := (Classical.choose_spec (Classical.choose_spec resolution)).1
   let hf : QuasiIso f := (Classical.choose_spec (Classical.choose_spec resolution)).2.2.1
   letI : QuasiIso f := hf
   let e : DerivedCategory.Q.obj P ≅ K :=
@@ -796,7 +797,7 @@ private theorem liftedReflector
       fun K ↦ IsDerivedComplete I K
     ∃ L : DerivedCategory (ModuleCat.{u} A) ⥤ P.FullSubcategory,
       Nonempty (L ⊣ P.ι) ∧ ∀ K,
-        IsDerivedLimit
+        CategoryTheory.Pretriangulated.IsDerivedLimit
             (NoetherianAdicCompletion.idealPowerQuotientSystem J ⋙ T.tensor.obj (U.obj K))
           (U.obj ((L ⋙ P.ι).obj K)) := by
   dsimp
@@ -965,8 +966,8 @@ private theorem isDerivedLimit_reflect_of_equivalence
     [PreservesLimitsOfShape (Discrete ℕ) U]
     (F : ℕᵒᵖ ⥤ C) [HasProduct fun n : ℕ => F.obj ⟨n⟩]
     [HasProduct fun n : ℕ => (F ⋙ U).obj ⟨n⟩]
-    (X : C) (h : IsDerivedLimit (F ⋙ U) (U.obj X)) :
-    IsDerivedLimit F X := by
+    (X : C) (h : CategoryTheory.Pretriangulated.IsDerivedLimit (F ⋙ U) (U.obj X)) :
+    CategoryTheory.Pretriangulated.IsDerivedLimit F X := by
   let P := ∏ᶜ fun n : ℕ => F.obj ⟨n⟩
   let Q := ∏ᶜ fun n : ℕ => (F ⋙ U).obj ⟨n⟩
   let p (n : ℕ) : U.obj P ⟶ U.obj (F.obj ⟨n⟩) :=
@@ -1045,7 +1046,7 @@ private theorem completion_reflector
       fun K ↦ IsDerivedComplete I K
     ∃ L : CategoryTheory.Functor (DerivedCategory (ModuleCat.{u} A)) P.FullSubcategory,
       Nonempty (L ⊣ P.ι) ∧
-        ∀ K, IsDerivedLimit
+        ∀ K, CategoryTheory.Pretriangulated.IsDerivedLimit
           (NoetherianAdicCompletion.idealPowerQuotientSystem I ⋙ T.tensor.obj K)
           ((L ⋙ P.ι).obj K) := by
   dsimp
@@ -1082,7 +1083,7 @@ section
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Pretriangulated
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.Pretriangulated
 
 attribute [local instance] HasDerivedCategory.standard
 
@@ -1105,7 +1106,7 @@ public theorem derivedCompletion_homology_shortExact
       fun K ↦ IsDerivedComplete I K
     ∃ L : DerivedCategory (ModuleCat.{u} A) ⥤ P.FullSubcategory,
       Nonempty (L ⊣ P.ι) ∧
-        (∀ K, IsDerivedLimit
+        (∀ K, CategoryTheory.Pretriangulated.IsDerivedLimit
           (NoetherianAdicCompletion.idealPowerQuotientSystem I ⋙ T.tensor.obj K)
           ((L ⋙ P.ι).obj K)) ∧
         (∀ (M : ModuleCat.{u} A) (i : ℕ),
@@ -1139,3 +1140,4 @@ end
 
 
 end
+end Stacks

@@ -74,6 +74,7 @@ The homotopy is the sector map of the Koszul contraction `ι_φ` against a coord
 * [Stacks Project, Lemma 60.19.2, Tag 07LD](https://stacks.math.columbia.edu/tag/07LD)
 -/
 
+namespace Stacks
 attribute [local instance high]
   CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
   CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
@@ -83,8 +84,8 @@ attribute [local instance high]
 
 @[expose] public noncomputable section
 
-open DividedPowers
-open scoped TensorProduct
+open _root_.DividedPowers
+open scoped _root_.TensorProduct
 
 universe uA uB uW
 
@@ -105,8 +106,8 @@ three modules living over three different base rings: `g ∘ f = 0` becomes `G �
 `Crystalline.PAdicCompletion.mapAddHom_contraction_zero`, the completed maps are variables with
 equations so that nothing has to unfold at the application site. -/
 theorem mapAddHom_comp_eq_zero (f : X →+ Y) (g : Y →+ Z)
-    (F : AdicCompletion (pAdicIdeal (A := R) p) X →+ AdicCompletion (pAdicIdeal (A := S) p) Y)
-    (G : AdicCompletion (pAdicIdeal (A := S) p) Y →+ AdicCompletion (pAdicIdeal (A := T) p) Z)
+    (F : AdicCompletion (DividedPowers.pAdicIdeal (A := R) p) X →+ AdicCompletion (DividedPowers.pAdicIdeal (A := S) p) Y)
+    (G : AdicCompletion (DividedPowers.pAdicIdeal (A := S) p) Y →+ AdicCompletion (DividedPowers.pAdicIdeal (A := T) p) Z)
     (hF : F = mapAddHom p R S f) (hG : G = mapAddHom p S T g) (hzero : g.comp f = 0) :
     G.comp F = 0 := by
   subst hF hG
@@ -367,9 +368,9 @@ variable (p : ℕ)
 theorem completedRelativeFormsHomotopy_comp_completedRelativeFormsHomotopy (n : ℕ) :
     (completedRelativeFormsHomotopy A B W p n).comp
         (completedRelativeFormsHomotopy A B W p (n + 1)) = 0 :=
-  PAdicCompletion.mapAddHom_comp_eq_zero p (setIndexedDividedPowerPolynomialAlgebra B W)
-    (setIndexedDividedPowerPolynomialAlgebra B W)
-    (setIndexedDividedPowerPolynomialAlgebra B W)
+  PAdicCompletion.mapAddHom_comp_eq_zero p (DividedPowers.setIndexedDividedPowerPolynomialAlgebra B W)
+    (DividedPowers.setIndexedDividedPowerPolynomialAlgebra B W)
+    (DividedPowers.setIndexedDividedPowerPolynomialAlgebra B W)
     (relativeFormsHomotopy A B W (n + 1)).toAddMonoidHom
     (relativeFormsHomotopy A B W n).toAddMonoidHom
     (completedRelativeFormsHomotopy A B W p (n + 1))
@@ -391,8 +392,8 @@ theorem completedRelativeFormsHomotopy_comp_completedCoefficient (n : ℕ) :
     (completedRelativeFormsHomotopy A B W p n).comp
         (completedCoefficientFormsMap A B W p (n + 1)).toAddMonoidHom = 0 :=
   PAdicCompletion.mapAddHom_comp_eq_zero p (B : Type uB)
-    (setIndexedDividedPowerPolynomialAlgebra B W)
-    (setIndexedDividedPowerPolynomialAlgebra B W)
+    (DividedPowers.setIndexedDividedPowerPolynomialAlgebra B W)
+    (DividedPowers.setIndexedDividedPowerPolynomialAlgebra B W)
     (coefficientFormsMap A B W (n + 1)).toAddMonoidHom
     (relativeFormsHomotopy A B W n).toAddMonoidHom
     (completedCoefficientFormsMap A B W p (n + 1)).toAddMonoidHom
@@ -412,8 +413,8 @@ theorem completedRelativeFormsHomotopy_completedCoefficient (n : ℕ)
 theorem completedRelativeFormsRetraction_comp_completedRelativeFormsHomotopy (n : ℕ) :
     (completedRelativeFormsRetraction A B W p n).comp
         (completedRelativeFormsHomotopy A B W p n) = 0 :=
-  PAdicCompletion.mapAddHom_comp_eq_zero p (setIndexedDividedPowerPolynomialAlgebra B W)
-    (setIndexedDividedPowerPolynomialAlgebra B W) (B : Type uB)
+  PAdicCompletion.mapAddHom_comp_eq_zero p (DividedPowers.setIndexedDividedPowerPolynomialAlgebra B W)
+    (DividedPowers.setIndexedDividedPowerPolynomialAlgebra B W) (B : Type uB)
     (relativeFormsHomotopy A B W n).toAddMonoidHom
     (relativeFormsRetraction A B W n).toAddMonoidHom
     (completedRelativeFormsHomotopy A B W p n)
@@ -437,3 +438,4 @@ end DividedPowerPolynomial
 end Crystalline
 
 end
+end Stacks

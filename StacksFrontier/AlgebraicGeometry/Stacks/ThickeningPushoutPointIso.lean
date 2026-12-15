@@ -39,14 +39,15 @@ both pullbacks of the common object `f^* y ≅ i^* x'` along `h`.
 * [Stacks Project, Tag 07WN](https://stacks.math.columbia.edu/tag/07WN)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Functor
+open _root_.CategoryTheory _root_.CategoryTheory.Functor
 
 namespace AlgebraicGeometry.Stack.ThickeningPushout
 
 variable {𝒞 : Type*} [Category 𝒞] {𝒳 : Type*} [Category 𝒳] (p : 𝒳 ⥤ 𝒞)
-  (hp : p.IsFiberedInGroupoids) (c : p.ChoiceOfPullbacks)
+  (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p)) (c : (CategoryTheory.Functor.ChoiceOfPullbacks p))
 
 /-- The structure morphism of an object of a slice, typed with its source written as the
 underlying object. Phrasing lifts with this morphism keeps the implicit objects of
@@ -58,27 +59,27 @@ def ovHom {X : 𝒞} (h : Over X) : h.left ⟶ X := h.hom
 
 /-- The chosen cartesian morphism from the value of the 2-Yoneda point of `y` at `a` to `y`. -/
 noncomputable def liftπ {Y : 𝒞} (y : p.Fiber Y) (a : Over Y) :
-    (TwoYoneda.liftFunctor p hp Y y).obj a ⟶ y.val :=
-  (TwoYoneda.chosenLift p hp Y y a).φ
+    (CategoryTheory.Functor.TwoYoneda.liftFunctor p hp Y y).obj a ⟶ y.val :=
+  (CategoryTheory.Functor.TwoYoneda.chosenLift p hp Y y a).φ
 
 /-- The chosen lift of `y` at an object of the slice lies over its structure morphism. -/
 lemma isStronglyCartesian_liftπ {Y : 𝒞} (y : p.Fiber Y) (a : Over Y) :
     p.IsStronglyCartesian (ovHom a) (liftπ p hp y a) :=
-  (TwoYoneda.chosenLift p hp Y y a).isStronglyCartesian
+  (CategoryTheory.Functor.TwoYoneda.chosenLift p hp Y y a).isStronglyCartesian
 
 /-- The chosen lift of `y` at `(Over.map f).obj h` lies over `h ≫ f`. -/
 lemma isStronglyCartesian_liftπ_map {X Y : 𝒞} (f : X ⟶ Y) (y : p.Fiber Y) (h : Over X) :
     p.IsStronglyCartesian (ovHom h ≫ f) ((liftπ p hp y ((Over.map f).obj h))) :=
-  (TwoYoneda.chosenLift p hp Y y ((Over.map f).obj h)).isStronglyCartesian
+  (CategoryTheory.Functor.TwoYoneda.chosenLift p hp Y y ((Over.map f).obj h)).isStronglyCartesian
 
 /-- The 2-Yoneda point carries a morphism of the slice to the factorisation of the chosen lifts. -/
 @[reassoc (attr := simp)]
 lemma liftFunctor_map_liftπ {U : 𝒞} (x : p.Fiber U) {a a' : Over U} (m : a ⟶ a') :
-    (TwoYoneda.liftFunctor p hp U x).map m ≫ liftπ p hp x a' = liftπ p hp x a := by
-  rw [TwoYoneda.liftFunctor_map]
-  exact @IsStronglyCartesian.fac _ _ _ _ p _ _ _ _ a'.hom (TwoYoneda.chosenLift p hp U x a').φ
-    (TwoYoneda.chosenLift p hp U x a').isStronglyCartesian _ _ _ _ (Over.w m).symm _
-    (TwoYoneda.chosenLift p hp U x a).isStronglyCartesian.toIsHomLift
+    (CategoryTheory.Functor.TwoYoneda.liftFunctor p hp U x).map m ≫ liftπ p hp x a' = liftπ p hp x a := by
+  rw [CategoryTheory.Functor.TwoYoneda.liftFunctor_map]
+  exact @IsStronglyCartesian.fac _ _ _ _ p _ _ _ _ a'.hom (CategoryTheory.Functor.TwoYoneda.chosenLift p hp U x a').φ
+    (CategoryTheory.Functor.TwoYoneda.chosenLift p hp U x a').isStronglyCartesian _ _ _ _ (Over.w m).symm _
+    (CategoryTheory.Functor.TwoYoneda.chosenLift p hp U x a).isStronglyCartesian.toIsHomLift
 
 variable {X X' Y : 𝒞} (f : X ⟶ Y) (i : X ⟶ X') (y : p.Fiber Y) (x' : p.Fiber X')
   (α : c.obj f y ≅ c.obj i x')
@@ -86,7 +87,7 @@ variable {X X' Y : 𝒞} (f : X ⟶ Y) (i : X ⟶ X') (y : p.Fiber Y) (x' : p.Fi
 /-- The factorisation through `f^* y ⟶ y` of the chosen lift of `y` along `h ≫ f`; it lies over
 `h`. -/
 noncomputable def pointFactor (h : Over X) :
-    (TwoYoneda.liftFunctor p hp Y y).obj ((Over.map f).obj h) ⟶ (c.obj f y).val :=
+    (CategoryTheory.Functor.TwoYoneda.liftFunctor p hp Y y).obj ((Over.map f).obj h) ⟶ (c.obj f y).val :=
   have := isStronglyCartesian_liftπ_map p hp f y h
   IsStronglyCartesian.map p f (c.map f y) (f' := ovHom h ≫ f) (g := ovHom h) rfl
     (liftπ p hp y ((Over.map f).obj h))
@@ -107,7 +108,7 @@ lemma pointFactor_fac (h : Over X) :
 
 /-- The morphism from the lift of `y` along `h ≫ f` to `x'` through `α`; it lies over `h ≫ i`. -/
 noncomputable def pointTransfer (h : Over X) :
-    (TwoYoneda.liftFunctor p hp Y y).obj ((Over.map f).obj h) ⟶ x'.val :=
+    (CategoryTheory.Functor.TwoYoneda.liftFunctor p hp Y y).obj ((Over.map f).obj h) ⟶ x'.val :=
   pointFactor p hp c f y h ≫ α.hom.val ≫ c.map i x'
 
 /-- `pointTransfer` lies over `h ≫ i`. -/
@@ -123,8 +124,8 @@ lemma isHomLift_pointTransfer (h : Over X) :
 /-- The component at `h : T ⟶ X` of the comparison: the unique morphism over `𝟙 T` from the lift
 of `y` along `h ≫ f` to the lift of `x'` along `h ≫ i` compatible with `α`. -/
 noncomputable def pointCompHom (h : Over X) :
-    (TwoYoneda.liftFunctor p hp Y y).obj ((Over.map f).obj h) ⟶
-      (TwoYoneda.liftFunctor p hp X' x').obj ((Over.map i).obj h) :=
+    (CategoryTheory.Functor.TwoYoneda.liftFunctor p hp Y y).obj ((Over.map f).obj h) ⟶
+      (CategoryTheory.Functor.TwoYoneda.liftFunctor p hp X' x').obj ((Over.map i).obj h) :=
   have := isStronglyCartesian_liftπ_map p hp i x' h
   have := isHomLift_pointTransfer p hp c f i y x' α h
   IsStronglyCartesian.map p (ovHom h ≫ i)
@@ -157,23 +158,23 @@ omit c in
 /-- The 2-Yoneda point, precomposed with `Over.map f`, carries `m` to a morphism lying over
 `m.left`. -/
 lemma isHomLift_liftFunctor_map_overMap {h h' : Over X} (m : h' ⟶ h) :
-    p.IsHomLift m.left ((TwoYoneda.liftFunctor p hp Y y).map ((Over.map f).map m)) := by
+    p.IsHomLift m.left ((CategoryTheory.Functor.TwoYoneda.liftFunctor p hp Y y).map ((Over.map f).map m)) := by
   have : (Over.forget Y).IsHomLift m.left ((Over.map f).map m) :=
     IsHomLift.of_fac' _ m.left _ rfl rfl (by simp)
-  exact isHomLift_map_of_comp_eq (TwoYoneda.liftFunctor_w p hp Y y) m.left _
+  exact CategoryTheory.Functor.isHomLift_map_of_comp_eq (CategoryTheory.Functor.TwoYoneda.liftFunctor_w p hp Y y) m.left _
 
 /-- The factorisation through `f^* y` is natural in the object of the slice. -/
 @[reassoc]
 lemma liftFunctor_map_pointFactor {h h' : Over X} (m : h' ⟶ h) :
-    (TwoYoneda.liftFunctor p hp Y y).map ((Over.map f).map m) ≫ pointFactor p hp c f y h =
+    (CategoryTheory.Functor.TwoYoneda.liftFunctor p hp Y y).map ((Over.map f).map m) ≫ pointFactor p hp c f y h =
       pointFactor p hp c f y h' := by
   have := isHomLift_liftFunctor_map_overMap p hp f y m
   have := isHomLift_pointFactor p hp c f y h
   have := isHomLift_pointFactor p hp c f y h'
-  have : p.IsHomLift (m.left ≫ ovHom h) ((TwoYoneda.liftFunctor p hp Y y).map
+  have : p.IsHomLift (m.left ≫ ovHom h) ((CategoryTheory.Functor.TwoYoneda.liftFunctor p hp Y y).map
       ((Over.map f).map m) ≫ pointFactor p hp c f y h) := inferInstance
   have hm : m.left ≫ ovHom h = ovHom h' := Over.w m
-  have : p.IsHomLift (ovHom h') ((TwoYoneda.liftFunctor p hp Y y).map
+  have : p.IsHomLift (ovHom h') ((CategoryTheory.Functor.TwoYoneda.liftFunctor p hp Y y).map
       ((Over.map f).map m) ≫ pointFactor p hp c f y h) := hm ▸ this
   exact IsStronglyCartesian.ext p f (c.map f y) (ovHom h') (by
     rw [Category.assoc, pointFactor_fac, liftFunctor_map_liftπ, pointFactor_fac])
@@ -182,8 +183,8 @@ lemma liftFunctor_map_pointFactor {h h' : Over X} (m : h' ⟶ h) :
 @[reassoc]
 lemma pointCompHom_naturality {h h' : Over X} (m : h' ⟶ h) :
     pointCompHom p hp c f i y x' α h' ≫
-        (TwoYoneda.liftFunctor p hp X' x').map ((Over.map i).map m) =
-      (TwoYoneda.liftFunctor p hp Y y).map ((Over.map f).map m) ≫
+        (CategoryTheory.Functor.TwoYoneda.liftFunctor p hp X' x').map ((Over.map i).map m) =
+      (CategoryTheory.Functor.TwoYoneda.liftFunctor p hp Y y).map ((Over.map f).map m) ≫
         pointCompHom p hp c f i y x' α h := by
   have := isStronglyCartesian_liftπ_map p hp i x' h
   have := isHomLift_pointCompHom p hp c f i y x' α h
@@ -204,7 +205,7 @@ instance isIso_pointCompHom (h : Over X) : IsIso (pointCompHom p hp c f i y x' �
 
 /-- **The isomorphism of 2-Yoneda points over `X` induced by `α`.** -/
 noncomputable def pointCompIso :
-    Over.map f ⋙ TwoYoneda.liftFunctor p hp Y y ≅ Over.map i ⋙ TwoYoneda.liftFunctor p hp X' x' :=
+    Over.map f ⋙ CategoryTheory.Functor.TwoYoneda.liftFunctor p hp Y y ≅ Over.map i ⋙ CategoryTheory.Functor.TwoYoneda.liftFunctor p hp X' x' :=
   NatIso.ofComponents (fun h => asIso (pointCompHom p hp c f i y x' α h))
     (fun m => (pointCompHom_naturality p hp c f i y x' α m).symm)
 
@@ -215,3 +216,4 @@ noncomputable def pointCompIso :
 end AlgebraicGeometry.Stack.ThickeningPushout
 
 end
+end Stacks

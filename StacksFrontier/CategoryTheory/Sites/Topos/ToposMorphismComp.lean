@@ -20,6 +20,7 @@ subsite of its target.
 
 @[expose] public section
 
+namespace Stacks
 open CategoryTheory
 
 /-- A functor `u : C ⥤ D` from a site `(C, J)` to a site `(D, K)` is a *special cocontinuous
@@ -29,3 +30,4 @@ def IsSpecialCocontinuous {C : Type*} [Category C] {D : Type*} [Category D]
     (J : GrothendieckTopology C) (K : GrothendieckTopology D)
     (u : C ⥤ D) : Prop :=
   Functor.IsCocontinuous u J K ∧ u.IsDenseSubsite J K
+end Stacks

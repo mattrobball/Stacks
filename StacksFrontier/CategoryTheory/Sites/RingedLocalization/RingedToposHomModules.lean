@@ -53,9 +53,10 @@ morphism of topoi and on the inverse-image form of the structure map.
 * [Stacks Project, Tag 03D6](https://stacks.math.columbia.edu/tag/03D6)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory CategoryTheory.Limits
 open Stacks.Sheaves.ToposPullback Stacks.Sheaves.ToposPushforward
 open Stacks.Sheaves.RingedToposModules
 
@@ -92,7 +93,7 @@ theorem ringSheafMap_ringFsharp :
     (sheafCompose Y.J (forget RingCat.{w'})).map f.ringFsharp =
       f.toToposHom.adj.homEquiv _ _
         ((sheafCompose X.J (forget RingCat.{w})).map f.ringFsharpInverseImage) :=
-  Sheaf.hom_ext_sections fun _ _ ↦ rfl
+  CategoryTheory.Sheaf.hom_ext_sections fun _ _ ↦ rfl
 
 /-- A morphism of ringed topoi in the sense of Stacks 01D3, read as the four-field datum that
 pullback and pushforward of sheaves of modules are constructed over. -/
@@ -119,3 +120,4 @@ theorem toRingedToposModulesHom_fSharpInverseImage :
 end AlgebraicGeometry.RingedToposHom
 
 end
+end Stacks

@@ -102,15 +102,17 @@ fed with the bootstrap theorem Stacks 04S6 part (3),
 * [Stacks Project, Tag 0DTI](https://stacks.math.columbia.edu/tag/0DTI)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 universe u w
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 section ResidualGerbe
 
@@ -131,14 +133,14 @@ The name is *not* `selfProductComparison`: that name is already taken, in namesp
 `CategoryTheory.Bicategory.TwoCommSq.PreHom` comparing the canonical 2-fibre product of
 `(f ≫ j, f ≫ j)` with a reindexed twice-pasted model of it. -/
 def selfProductTargetComparison {𝒰 𝒵 𝒲 : AlgebraicStacks.{u, w} B S hS} (q : 𝒰 ⟶ 𝒵) (h : 𝒵 ⟶ 𝒲) :
-    TwoFibreProductOver 𝒰.val.val.p 𝒰.val.val.p 𝒵.val.val.p
-        (CatFiberedInGroupoids.homFunctor q.hom) (CatFiberedInGroupoids.homFunctor q.hom) ⥤
-      TwoFibreProductOver 𝒰.val.val.p 𝒰.val.val.p 𝒲.val.val.p
-        (CatFiberedInGroupoids.homFunctor q.hom ⋙ CatFiberedInGroupoids.homFunctor h.hom)
-        (CatFiberedInGroupoids.homFunctor q.hom ⋙ CatFiberedInGroupoids.homFunctor h.hom) :=
-  TwoFibreProductOver.mapBase (CatFiberedInGroupoids.homFunctor q.hom)
-    (CatFiberedInGroupoids.homFunctor q.hom) (CatFiberedInGroupoids.homFunctor h.hom)
-    (CatFiberedInGroupoids.homFunctor_comp_p h.hom)
+    CategoryTheory.TwoFibreProductOver 𝒰.val.val.p 𝒰.val.val.p 𝒵.val.val.p
+        (CategoryTheory.CatFiberedInGroupoids.homFunctor q.hom) (CategoryTheory.CatFiberedInGroupoids.homFunctor q.hom) ⥤
+      CategoryTheory.TwoFibreProductOver 𝒰.val.val.p 𝒰.val.val.p 𝒲.val.val.p
+        (CategoryTheory.CatFiberedInGroupoids.homFunctor q.hom ⋙ CategoryTheory.CatFiberedInGroupoids.homFunctor h.hom)
+        (CategoryTheory.CatFiberedInGroupoids.homFunctor q.hom ⋙ CategoryTheory.CatFiberedInGroupoids.homFunctor h.hom) :=
+  CategoryTheory.TwoFibreProductOver.mapBase (CategoryTheory.CatFiberedInGroupoids.homFunctor q.hom)
+    (CategoryTheory.CatFiberedInGroupoids.homFunctor q.hom) (CategoryTheory.CatFiberedInGroupoids.homFunctor h.hom)
+    (CategoryTheory.CatFiberedInGroupoids.homFunctor_comp_p h.hom)
 
 /-- **The hypothesis of Stacks 0DTI.** There is a 1-morphism `q : Spec k ⟶ 𝒳` out of the algebraic
 stack of the spectrum of a field, some point of which maps to `x` --- that is, `q` is in the
@@ -180,8 +182,8 @@ theorem full_and_faithful_comp_of_hasSelfProductEquivalenceAt
     (P : ObjectProperty 𝒳.val.val.obj)
     (hP : IsAlgebraicStack.{u, w} B S hS (fullSubcategoryBased 𝒳 P))
     (hx : IsResidualGerbeAt B S hS 𝒳 x P) (hself : HasSelfProductEquivalenceAt B S hS f x) :
-    (CatFiberedInGroupoids.homFunctor (fullSubcategoryInclusion 𝒳 P hP ≫ f).hom).Full ∧
-      (CatFiberedInGroupoids.homFunctor (fullSubcategoryInclusion 𝒳 P hP ≫ f).hom).Faithful := by
+    (CategoryTheory.CatFiberedInGroupoids.homFunctor (fullSubcategoryInclusion 𝒳 P hP ≫ f).hom).Full ∧
+      (CategoryTheory.CatFiberedInGroupoids.homFunctor (fullSubcategoryInclusion 𝒳 P hP ≫ f).hom).Faithful := by
   classical
   set 𝒵 := fullSubcategoryAlgebraicStack 𝒳 P hP with h𝒵
   set ι := fullSubcategoryInclusion 𝒳 P hP with hι
@@ -202,7 +204,7 @@ theorem full_and_faithful_comp_of_hasSelfProductEquivalenceAt
     intro W a b ⟨φa⟩ ⟨φb⟩
     obtain ⟨a', ⟨ia⟩⟩ := essImage_fiberFunctor_of_hom B S hS 𝒳.val q.hom.hom a a₀ φa
     obtain ⟨b', ⟨ib⟩⟩ := essImage_fiberFunctor_of_hom B S hS 𝒳.val q.hom.hom b a₀ φb
-    exact Functor.bijective_map_of_isos _ ia ib
+    exact CategoryTheory.Functor.bijective_map_of_isos _ ia ib
       (bijective_fibreFunctor_map_of_isEquivalence_mapBase B S hS q.hom.hom f.hom.hom hC a' b')
   -- a representative of `x` through `q`
   obtain ⟨t₀, rfl⟩ := Quotient.exists_rep t
@@ -244,8 +246,8 @@ theorem full_and_faithful_comp_of_hasSelfProductEquivalenceAt
     rw [Set.iUnion_const, hcsurj.range_eq]
   have hGobj : ∀ (U : BigFppfOver B S hS) (y : 𝒵.val.val.p.Fiber U),
       ∃ R ∈ BigFppfOver.topology B S hS U, ∀ ⦃V : BigFppfOver B S hS⦄ ⦃k : V ⟶ U⦄,
-        R.arrows k → (Functor.fiberFunctorOfCompEq hG.comp_eq V).essImage
-          (Functor.pullbackFiber 𝒵.val.val.p y k) := by
+        R.arrows k → (CategoryTheory.Functor.fiberFunctorOfCompEq hG.comp_eq V).essImage
+          (CategoryTheory.Functor.pullbackFiber 𝒵.val.val.p y k) := by
     intro U y
     obtain ⟨R, hR, hRlift⟩ := exists_fppfCovering_fibre_lift_of_family B S hS
       (𝒳 := fun _ : Unit => schemeStack.{u, w} B S hS Fk.base) (𝒴 := 𝒵)
@@ -260,12 +262,12 @@ theorem full_and_faithful_comp_of_hasSelfProductEquivalenceAt
         (Functor.IsPreFibered.pullbackMap y.property k))
   -- on base changes of the cover, `ι ≫ f` is bijective on fibre morphisms
   have hbij : ∀ {V : BigFppfOver B S hS} {z y : 𝒵.val.val.p.Fiber V},
-      (Functor.fiberFunctorOfCompEq hG.comp_eq V).essImage z →
-      (Functor.fiberFunctorOfCompEq hG.comp_eq V).essImage y →
-      Function.Bijective (fun m : z ⟶ y => (Functor.fiberFunctorOfCompEq hH.comp_eq V).map m) := by
+      (CategoryTheory.Functor.fiberFunctorOfCompEq hG.comp_eq V).essImage z →
+      (CategoryTheory.Functor.fiberFunctorOfCompEq hG.comp_eq V).essImage y →
+      Function.Bijective (fun m : z ⟶ y => (CategoryTheory.Functor.fiberFunctorOfCompEq hH.comp_eq V).map m) := by
     intro V z y hz hy
     have hto : ∀ {w : 𝒵.val.val.p.Fiber V},
-        (Functor.fiberFunctorOfCompEq hG.comp_eq V).essImage w →
+        (CategoryTheory.Functor.fiberFunctorOfCompEq hG.comp_eq V).essImage w →
           Nonempty (((fibreFunctor B S hS 𝒵.val 𝒳.val ι.hom.hom V).obj w).val ⟶ pk.obj) := by
       rintro w ⟨a, ⟨i⟩⟩
       exact ⟨ι.hom.hom.map (i.inv.val ≫ c.hom.hom.map
@@ -279,25 +281,25 @@ theorem full_and_faithful_comp_of_hasSelfProductEquivalenceAt
         rw [Functor.map_preimage]
         exact n.property
       exact ⟨⟨ι.hom.hom.toFunctor.preimage n.val,
-        Functor.isHomLift_of_isHomLift_map_of_comp_eq ι.hom.hom.w _ _ hn⟩,
+        CategoryTheory.Functor.isHomLift_of_isHomLift_map_of_comp_eq ι.hom.hom.w _ _ hn⟩,
         Functor.Fiber.hom_ext (ι.hom.hom.toFunctor.map_preimage n.val)⟩
     exact (goodk V _ _ (hto hz) (hto hy)).comp hι
   have hfib : ∀ (U : BigFppfOver B S hS) (z z' : 𝒵.val.val.p.Fiber U),
-      Function.Bijective (fun m : z ⟶ z' => (Functor.fiberFunctorOfCompEq hH.comp_eq U).map m) := by
+      Function.Bijective (fun m : z ⟶ z' => (CategoryTheory.Functor.fiberFunctorOfCompEq hH.comp_eq U).map m) := by
     intro U z z'
-    have h1 := Functor.Stackification.isLocallyInjective_morPresheafMap_of_essImage hG hH
+    have h1 := CategoryTheory.Functor.Stackification.isLocallyInjective_morPresheafMap_of_essImage hG hH
       (BigFppfOver.topology B S hS) hbij hGobj U z z'
-    have h2 := Functor.Stackification.isLocallySurjective_morPresheafMap_of_essImage hG hH
+    have h2 := CategoryTheory.Functor.Stackification.isLocallySurjective_morPresheafMap_of_essImage hG hH
       (BigFppfOver.topology B S hS) hbij hGobj U z z'
-    have hiso := Presheaf.isIso_of_isLocallyBijective ((BigFppfOver.topology B S hS).over U)
+    have hiso := CategoryTheory.Presheaf.isIso_of_isLocallyBijective ((BigFppfOver.topology B S hS).over U)
       (hH.morPresheafMap z z')
       ((isStack_of_isAlgebraicStack.{u, w} B S hS 𝒵.property).isMorSheaf U z z')
       ((isStack_of_isAlgebraicStack.{u, w} B S hS 𝒴.property).isMorSheaf U _ _)
-    refine Comma.bijective_fiberFunctor_map_of_bijective_app hH _ _ ?_
+    refine CategoryTheory.Comma.bijective_fiberFunctor_map_of_bijective_app hH _ _ ?_
     rw [← isIso_iff_bijective]
     infer_instance
-  exact ⟨Comma.full_of_fiber_full hH fun U => ⟨fun {z z'} ψ => (hfib U z z').2 ψ⟩,
-    Comma.faithful_of_fiber_faithful hH fun U => ⟨fun {z z'} m n hmn => (hfib U z z').1 hmn⟩⟩
+  exact ⟨CategoryTheory.Comma.full_of_fiber_full hH fun U => ⟨fun {z z'} ψ => (hfib U z z').2 ψ⟩,
+    CategoryTheory.Comma.faithful_of_fiber_faithful hH fun U => ⟨fun {z z'} m n hmn => (hfib U z z').1 hmn⟩⟩
 
 end ResidualGerbe
 
@@ -311,21 +313,21 @@ theorem full_and_faithful_of_comp_fullSubcategoryInclusion
     (hQ : IsAlgebraicStack.{u, w} B S hS (fullSubcategoryBased 𝒴 Q))
     (g : 𝒵 ⟶ fullSubcategoryAlgebraicStack 𝒴 Q hQ) (j : 𝒵 ⟶ 𝒴)
     (hj : g ≫ fullSubcategoryInclusion 𝒴 Q hQ = j)
-    (hfull : (CatFiberedInGroupoids.homFunctor j.hom).Full)
-    (hfaithful : (CatFiberedInGroupoids.homFunctor j.hom).Faithful) :
-    (CatFiberedInGroupoids.homFunctor g.hom).Full ∧
-      (CatFiberedInGroupoids.homFunctor g.hom).Faithful := by
+    (hfull : (CategoryTheory.CatFiberedInGroupoids.homFunctor j.hom).Full)
+    (hfaithful : (CategoryTheory.CatFiberedInGroupoids.homFunctor j.hom).Faithful) :
+    (CategoryTheory.CatFiberedInGroupoids.homFunctor g.hom).Full ∧
+      (CategoryTheory.CatFiberedInGroupoids.homFunctor g.hom).Faithful := by
   subst hj
-  have : (CatFiberedInGroupoids.homFunctor g.hom ⋙
-    CatFiberedInGroupoids.homFunctor (fullSubcategoryInclusion 𝒴 Q hQ).hom).Full := hfull
-  have : (CatFiberedInGroupoids.homFunctor g.hom ⋙
-    CatFiberedInGroupoids.homFunctor (fullSubcategoryInclusion 𝒴 Q hQ).hom).Faithful := hfaithful
-  have : (CatFiberedInGroupoids.homFunctor (fullSubcategoryInclusion 𝒴 Q hQ).hom).Faithful :=
+  have : (CategoryTheory.CatFiberedInGroupoids.homFunctor g.hom ⋙
+    CategoryTheory.CatFiberedInGroupoids.homFunctor (fullSubcategoryInclusion 𝒴 Q hQ).hom).Full := hfull
+  have : (CategoryTheory.CatFiberedInGroupoids.homFunctor g.hom ⋙
+    CategoryTheory.CatFiberedInGroupoids.homFunctor (fullSubcategoryInclusion 𝒴 Q hQ).hom).Faithful := hfaithful
+  have : (CategoryTheory.CatFiberedInGroupoids.homFunctor (fullSubcategoryInclusion 𝒴 Q hQ).hom).Faithful :=
     faithful_fullSubcategoryInclusion 𝒴 Q hQ
-  exact ⟨Functor.Full.of_comp_faithful (CatFiberedInGroupoids.homFunctor g.hom)
-      (CatFiberedInGroupoids.homFunctor (fullSubcategoryInclusion 𝒴 Q hQ).hom),
-    Functor.Faithful.of_comp (CatFiberedInGroupoids.homFunctor g.hom)
-      (CatFiberedInGroupoids.homFunctor (fullSubcategoryInclusion 𝒴 Q hQ).hom)⟩
+  exact ⟨Functor.Full.of_comp_faithful (CategoryTheory.CatFiberedInGroupoids.homFunctor g.hom)
+      (CategoryTheory.CatFiberedInGroupoids.homFunctor (fullSubcategoryInclusion 𝒴 Q hQ).hom),
+    Functor.Faithful.of_comp (CategoryTheory.CatFiberedInGroupoids.homFunctor g.hom)
+      (CategoryTheory.CatFiberedInGroupoids.homFunctor (fullSubcategoryInclusion 𝒴 Q hQ).hom)⟩
 
 /-- **Stacks 0DTI.** Let `f : 𝒳 ⟶ 𝒴` be a 1-morphism of algebraic stacks over `S`, let `x` be a
 point of `|𝒳|` and let the object properties `P` of `𝒳` and `Q` of `𝒴` be residual gerbes of `𝒳`
@@ -358,10 +360,10 @@ theorem isEquivalenceOver_residualGerbeMap_of_hasSelfProductEquivalenceAt
     (hx : IsResidualGerbeAt B S hS 𝒳 x P)
     (hy : IsResidualGerbeAt B S hS 𝒴 (AlgebraicStacks.pointsMap B S hS f x) Q)
     (hself : HasSelfProductEquivalenceAt B S hS f x) :
-    Nonempty (Functor.IsEquivalenceOver
+    Nonempty (CategoryTheory.Functor.IsEquivalenceOver
       (fullSubcategoryAlgebraicStack 𝒳 P hx.2.choose).val.val.p
       (fullSubcategoryAlgebraicStack 𝒴 Q hy.2.choose).val.val.p
-      (CatFiberedInGroupoids.homFunctor
+      (CategoryTheory.CatFiberedInGroupoids.homFunctor
         (residualGerbeMap B S hS f hx.2.choose hy.2.choose
           (map_mem_of_isResidualGerbeAt B S hS f x _ rfl hx hy)).hom)) := by
   classical
@@ -386,3 +388,4 @@ theorem isEquivalenceOver_residualGerbeMap_of_hasSelfProductEquivalenceAt
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

@@ -52,14 +52,14 @@ def toConormalAdd (n : ℕ) (W : (Opens i.coborderRange.toScheme)ᵒᵖ) :
   AddMonoidHom.mk'
     (fun x => ungradedAlgebraSheafIncl Z (conormalAlgebra i).algebra
       (conormalAlgebra i).mul_comm_int n (i.liftCoborder ⁻¹ᵁ W.unop)
-      (Scheme.Modules.pullbackSection i.liftCoborder (reesPiece (coborderIdeal i) (n : ℤ))
+      (AlgebraicGeometry.Scheme.Modules.pullbackSection i.liftCoborder (reesPiece (coborderIdeal i) (n : ℤ))
         W.unop (i.liftCoborder ⁻¹ᵁ W.unop) le_rfl x))
     (fun x y => by
       refine Eq.trans (congrArg (ungradedAlgebraSheafIncl Z (conormalAlgebra i).algebra
         (conormalAlgebra i).mul_comm_int n (i.liftCoborder ⁻¹ᵁ W.unop)) ?_)
         (ungradedAlgebraSheafIncl_add Z (conormalAlgebra i).algebra
           (conormalAlgebra i).mul_comm_int n (i.liftCoborder ⁻¹ᵁ W.unop) _ _)
-      unfold Scheme.Modules.pullbackSection
+      unfold AlgebraicGeometry.Scheme.Modules.pullbackSection
       rw [map_add]
       exact map_add _ _ _)
 
@@ -69,7 +69,7 @@ theorem toConormalAdd_apply (n : ℕ) (W : (Opens i.coborderRange.toScheme)ᵒ�
     (x : (reesPiece (coborderIdeal i) (n : ℤ)).val.obj W) :
     toConormalAdd i n W x = ungradedAlgebraSheafIncl Z (conormalAlgebra i).algebra
       (conormalAlgebra i).mul_comm_int n (i.liftCoborder ⁻¹ᵁ W.unop)
-      (Scheme.Modules.pullbackSection i.liftCoborder (reesPiece (coborderIdeal i) (n : ℤ))
+      (AlgebraicGeometry.Scheme.Modules.pullbackSection i.liftCoborder (reesPiece (coborderIdeal i) (n : ℤ))
         W.unop (i.liftCoborder ⁻¹ᵁ W.unop) le_rfl x) := rfl
 
 /-- `toConormalAdd` commutes with restriction of sections. -/
@@ -102,7 +102,7 @@ theorem toConormalAdd_smul (n : ℕ) (W : (Opens i.coborderRange.toScheme)ᵒᵖ
     (conormalAlgebra i).mul_comm_int (i.liftCoborder ⁻¹ᵁ W.unop)).hom
     (Stacks.RelativeSpec.structureMap_mul_incl (conormalAlgebra i).algebra (n : ℤ)
       (op (i.liftCoborder ⁻¹ᵁ W.unop)) ((i.liftCoborder.app W.unop).hom r)
-      (Scheme.Modules.pullbackSection i.liftCoborder (reesPiece (coborderIdeal i) (n : ℤ))
+      (AlgebraicGeometry.Scheme.Modules.pullbackSection i.liftCoborder (reesPiece (coborderIdeal i) (n : ℤ))
         W.unop (i.liftCoborder ⁻¹ᵁ W.unop) le_rfl x)).symm).trans ?_
   exact map_mul (ungradedCommUnit Z (conormalAlgebra i).algebra
     (conormalAlgebra i).mul_comm_int (i.liftCoborder ⁻¹ᵁ W.unop)).hom _ _
@@ -156,11 +156,11 @@ theorem inclPullbackSection_congr {d d' : ℤ} (h : d = d') (W : (Opens i.cobord
     (hz : HEq z z') :
     ungradedAlgebraSheafIncl Z (conormalAlgebra i).algebra (conormalAlgebra i).mul_comm_int d
         (i.liftCoborder ⁻¹ᵁ W.unop)
-        (Scheme.Modules.pullbackSection i.liftCoborder (reesPiece (coborderIdeal i) d)
+        (AlgebraicGeometry.Scheme.Modules.pullbackSection i.liftCoborder (reesPiece (coborderIdeal i) d)
           W.unop (i.liftCoborder ⁻¹ᵁ W.unop) le_rfl z) =
       ungradedAlgebraSheafIncl Z (conormalAlgebra i).algebra (conormalAlgebra i).mul_comm_int d'
         (i.liftCoborder ⁻¹ᵁ W.unop)
-        (Scheme.Modules.pullbackSection i.liftCoborder (reesPiece (coborderIdeal i) d')
+        (AlgebraicGeometry.Scheme.Modules.pullbackSection i.liftCoborder (reesPiece (coborderIdeal i) d')
           W.unop (i.liftCoborder ⁻¹ᵁ W.unop) le_rfl z') := by
   subst h
   rw [eq_of_heq hz]
@@ -278,9 +278,9 @@ theorem toConormalExtAdd_mul_nonneg (p q : ℤ) (hp : 0 ≤ p) (hq : 0 ≤ q)
       (p.toNat : ℤ) (q.toNat : ℤ) W.unop x y)
   have hD := ungradedAlgebraSheafIncl_mul Z (conormalAlgebra i).algebra
     (conormalAlgebra i).mul_comm_int (p.toNat : ℤ) (q.toNat : ℤ) (i.liftCoborder ⁻¹ᵁ W.unop)
-    (Scheme.Modules.pullbackSection i.liftCoborder (reesPiece (coborderIdeal i) (p.toNat : ℤ))
+    (AlgebraicGeometry.Scheme.Modules.pullbackSection i.liftCoborder (reesPiece (coborderIdeal i) (p.toNat : ℤ))
       W.unop (i.liftCoborder ⁻¹ᵁ W.unop) le_rfl x)
-    (Scheme.Modules.pullbackSection i.liftCoborder (reesPiece (coborderIdeal i) (q.toNat : ℤ))
+    (AlgebraicGeometry.Scheme.Modules.pullbackSection i.liftCoborder (reesPiece (coborderIdeal i) (q.toNat : ℤ))
       W.unop (i.liftCoborder ⁻¹ᵁ W.unop) le_rfl y)
   exact hA.trans (hC.symm.trans hD.symm)
 

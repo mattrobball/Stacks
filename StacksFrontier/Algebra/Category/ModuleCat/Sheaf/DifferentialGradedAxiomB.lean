@@ -60,10 +60,12 @@ about their underlying complexes and actions.
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+namespace Stacks
+open _root_.CategoryTheory CategoryTheory.Limits
 open CochainComplex.HomComplex
 
 namespace SheafOfModules.DifferentialGradedModule
+open scoped _root_.SheafOfModules
 
 universe u v w t
 
@@ -1438,3 +1440,4 @@ theorem isStrictKShift_shiftAxiomB :
       ShiftMkCore.shiftFunctorAdd_eq _ a b⟩⟩
 
 end SheafOfModules.DifferentialGradedModule
+end Stacks

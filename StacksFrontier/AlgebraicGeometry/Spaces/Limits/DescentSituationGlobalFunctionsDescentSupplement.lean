@@ -30,28 +30,30 @@ in the proof of Stacks 07SQ.
   its specialisation to the structure homomorphism of a presentation.
 -/
 
+namespace Stacks
 universe u
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Cardinal Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.Cardinal Opposite
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- Pullbacks of presheaves on the big fppf site over `S`, given directly: instance search for
 them times out under Lean v4.35.0. -/
 local instance (priority := high)
     hasPullbacks_presheaf_DescentSituationGlobalFunctionsDescentSupplement
-    (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S) :
+    (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S) :
     HasPullbacks ((BigFppfOver B S hS)ᵒᵖ ⥤ Type u) :=
   CategoryTheory.Limits.functorCategoryHasLimitsOfShape
 
 /-- The pullback of two morphisms of presheaves on the big fppf site over `S`. -/
 local instance (priority := high)
     hasPullback_presheaf_DescentSituationGlobalFunctionsDescentSupplement
-    (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+    (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {X Y Z : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (f : X ⟶ Z) (g : Y ⟶ Z) :
     HasLimit (cospan f g) :=
   HasLimitsOfShape.has_limit _
@@ -60,7 +62,7 @@ local instance (priority := high)
 
 namespace DescentSituation
 
-variable {B S hS} {hZ : B.Contains (⊤_ Scheme.{u})} {I : Type u} [Preorder I]
+variable {B S hS} {hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u})} {I : Type u} [Preorder I]
   [IsDirected I (· ≤ ·)] (D : DescentSituation B S hS hZ I)
 
 /-- **The morphism descent system of the proof of Stacks 07SQ.** Let `D` be a descent situation,
@@ -79,15 +81,15 @@ With `R` a `u`-model of the ring of global functions of the stage, `R'` the pres
 70.5.10.1 in the proof of Stacks 07SQ, read at the chosen stage. -/
 noncomputable def morphismDescentSystemOfSpecMapOfChartsBounded (hI : ChartsBounded B S hS D.system)
     {R R' : CommRingCat.{u}} (φ : R ⟶ R') (hφ : RingHom.FinitePresentation φ.hom)
-    (p : D.system.obj (op D.base) ⟶ schemePoints B S hS (Spec R))
+    (p : D.system.obj (op D.base) ⟶ schemePoints B S hS (AlgebraicGeometry.Spec R))
     {U : BigFppfOver B S hS}
     (hUqc : CompactSpace ((BigFppfOver.toScheme B S hS).obj U))
     (hUqs : QuasiSeparatedSpace ((BigFppfOver.toScheme B S hS).obj U))
     {a : yoneda.obj U ⟶ D.system.obj (op D.base)} (ha : IsEtale B S hS a)
-    (f₀ : Over.mk a ⟶ Over.mk (pullback.fst p (schemePointsMap B S hS (Spec.map φ)))) :
+    (f₀ : Over.mk a ⟶ Over.mk (pullback.fst p (schemePointsMap B S hS (AlgebraicGeometry.Spec.map φ)))) :
     MorphismDescentSystemOfChartsBounded B S hS hZ I :=
   D.morphismDescentSystemOfChartsBounded hI (Over.mk a)
-    (Over.mk (pullback.fst p (schemePointsMap B S hS (Spec.map φ))))
+    (Over.mk (pullback.fst p (schemePointsMap B S hS (AlgebraicGeometry.Spec.map φ))))
     (isAlgebraicSpace_yoneda B S hS U)
     (isAlgebraicSpace_pullback_schemePointsMap_Spec_map B S hS φ
       (RingHom.FiniteType.of_finitePresentation hφ) (D.algebraicSpace D.base) p)
@@ -108,13 +110,13 @@ are the left vertical and the bottom edge of the square of Stacks 084U. -/
 noncomputable def morphismDescentSystemOfPresentationOfChartsBounded
     (hI : ChartsBounded B S hS D.system)
     {A : Type u} [CommRing A] {n : ℕ} (g : Fin n → MvPolynomial (Fin n) A)
-    (p : D.system.obj (op D.base) ⟶ schemePoints B S hS (Spec (CommRingCat.of A)))
+    (p : D.system.obj (op D.base) ⟶ schemePoints B S hS (AlgebraicGeometry.Spec (CommRingCat.of A)))
     {U : BigFppfOver B S hS}
     (hUqc : CompactSpace ((BigFppfOver.toScheme B S hS).obj U))
     (hUqs : QuasiSeparatedSpace ((BigFppfOver.toScheme B S hS).obj U))
     {a : yoneda.obj U ⟶ D.system.obj (op D.base)} (ha : IsEtale B S hS a)
     (f₀ : Over.mk a ⟶ Over.mk (pullback.fst p (schemePointsMap B S hS
-      (Spec.map (CommRingCat.ofHom (presentationStructureHom g)))))) :
+      (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (presentationStructureHom g)))))) :
     MorphismDescentSystemOfChartsBounded B S hS hZ I :=
   D.morphismDescentSystemOfSpecMapOfChartsBounded hI
     (CommRingCat.ofHom (presentationStructureHom g))
@@ -125,3 +127,4 @@ end DescentSituation
 end AlgebraicGeometry.Space
 
 end
+end Stacks

@@ -85,7 +85,7 @@ variable {C : Type u} [Category.{v} C] {J : GrothendieckTopology C}
   (h𝒪 : Presheaf.IsSheaf J (TensorSheafification.structureRingPresheaf 𝒪))
   [J.WEqualsLocallyBijective AddCommGrpCat.{max u v}]
   [HasWeakSheafify J AddCommGrpCat.{max u v}]
-  (L : SheafOfModules.{max u v} (structureSheaf 𝒪 h𝒪))
+  (L : SheafOfModules.{max u v} (TensorSheafification.structureSheaf 𝒪 h𝒪))
 
 /-- **Evaluating a global section of the dual through the evaluation pairing recovers the
 section.** For `s` a global section of `L^∨`, write `ŝ : 𝒪 ⟶ L^∨` for the morphism it
@@ -101,17 +101,17 @@ theorem evaluation_unitHom_whiskerRight_val_app
     (s : (dualSheaf 𝒪 h𝒪 L).sections) (V : Cᵒᵖ) (x : L.val.obj V) :
     ((λ_ L).inv ≫ ((dualSheaf 𝒪 h𝒪 L).unitHomEquiv.symm s ▷ L) ≫
         Stacks.SheafOfModules.evaluation 𝒪 h𝒪 L).val.app V x
-      = evalSection 𝒪 L.val (SheafOfModules.unit (structureSheaf 𝒪 h𝒪)).val V (s.val V) x := by
+      = evalSection 𝒪 L.val (SheafOfModules.unit (TensorSheafification.structureSheaf 𝒪 h𝒪)).val V (s.val V) x := by
   have hone : (((dualSheaf 𝒪 h𝒪 L).unitHomEquiv.symm s).val.app V).hom
-      (1 : (structureSheaf 𝒪 h𝒪).obj.obj V) = s.val V :=
+      (1 : (TensorSheafification.structureSheaf 𝒪 h𝒪).obj.obj V) = s.val V :=
     (SheafOfModules.unitHomEquiv_apply_coe _ _ V).symm.trans
       (congrArg (fun t : (dualSheaf 𝒪 h𝒪 L).sections => t.val V)
         ((dualSheaf 𝒪 h𝒪 L).unitHomEquiv.apply_symm_apply s))
-  have key : ∀ a : (structureSheaf 𝒪 h𝒪).obj.obj V,
+  have key : ∀ a : (TensorSheafification.structureSheaf 𝒪 h𝒪).obj.obj V,
       ((Stacks.SheafOfModules.evaluation 𝒪 h𝒪 L).val.app V).hom
           ((((dualSheaf 𝒪 h𝒪 L).unitHomEquiv.symm s ▷ L).val.app V).hom
-            (tensorPt 𝒪 h𝒪 (𝟙_ (SheafOfModules.{max u v} (structureSheaf 𝒪 h𝒪))) L V a x))
-        = evalSection 𝒪 L.val (SheafOfModules.unit (structureSheaf 𝒪 h𝒪)).val V
+            (tensorPt 𝒪 h𝒪 (𝟙_ (SheafOfModules.{max u v} (TensorSheafification.structureSheaf 𝒪 h𝒪))) L V a x))
+        = evalSection 𝒪 L.val (SheafOfModules.unit (TensorSheafification.structureSheaf 𝒪 h𝒪)).val V
             ((((dualSheaf 𝒪 h𝒪 L).unitHomEquiv.symm s).val.app V).hom a) x := fun a =>
     (congrArg (fun z => ((Stacks.SheafOfModules.evaluation 𝒪 h𝒪 L).val.app V).hom z)
         (tensorPt_whiskerRight 𝒪 h𝒪 ((dualSheaf 𝒪 h𝒪 L).unitHomEquiv.symm s) V a x)).trans
@@ -120,7 +120,7 @@ theorem evaluation_unitHom_whiskerRight_val_app
       ((((dualSheaf 𝒪 h𝒪 L).unitHomEquiv.symm s ▷ L).val.app V).hom tensorSection))
     (leftUnitor_inv_eq_tensorPt 𝒪 h𝒪 (A := L) V x)).trans
       ((key 1).trans (congrArg (fun t => evalSection 𝒪 L.val
-        (SheafOfModules.unit (structureSheaf 𝒪 h𝒪)).val V t x) hone))
+        (SheafOfModules.unit (TensorSheafification.structureSheaf 𝒪 h𝒪)).val V t x) hone))
 
 end General
 
@@ -140,12 +140,12 @@ abbrev schemeIsSheaf (X : Scheme.{u}) := (structureSheafRing X.toRingedSpace).pr
 structure on sheaves of modules is stated at. This is `Stacks.Divisors.negativeTwist'`; only the
 spelling of its index differs. -/
 noncomputable abbrev idealModule :
-    SheafOfModules.{u} (structureSheaf X.presheaf (schemeIsSheaf X)) :=
+    SheafOfModules.{u} (SheafOfModules.TensorSheafification.structureSheaf X.presheaf (schemeIsSheaf X)) :=
   negativeTwist' D
 
 /-- The morphism `𝒪_X ⟶ 𝒪_X(D)` determined by the canonical section `1_D`. -/
 noncomputable abbrev canonicalHom :
-    𝟙_ (SheafOfModules.{u} (structureSheaf X.presheaf (schemeIsSheaf X))) ⟶
+    𝟙_ (SheafOfModules.{u} (SheafOfModules.TensorSheafification.structureSheaf X.presheaf (schemeIsSheaf X))) ⟶
       Stacks.SheafOfModules.dualSheaf X.presheaf (schemeIsSheaf X) (idealModule D) :=
   (Stacks.SheafOfModules.dualSheaf X.presheaf (schemeIsSheaf X)
     (idealModule D)).unitHomEquiv.symm (canonicalSection' D)

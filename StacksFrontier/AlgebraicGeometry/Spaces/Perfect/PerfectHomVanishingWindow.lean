@@ -69,6 +69,7 @@ Stacks 071Q and the perfectness comparison of Stacks 08HG
 * [Stacks Project, Tag 08G5](https://stacks.math.columbia.edu/tag/08G5)
 -/
 
+namespace Stacks
 attribute [local instance 10000] AlgebraicGeometry.Space.modules_abelian
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify_over
@@ -78,14 +79,15 @@ attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsL
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Stacks.HomWindow StacksDraft.DerivedModel
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Stacks.HomWindow StacksDraft.DerivedModel
 
 universe w u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
-  (hZ : B.Contains (⊤_ Scheme.{u}))
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
+  (hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u}))
 
 variable (X : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u) (hX : IsAlgebraicSpace B S hS X)
 
@@ -105,8 +107,8 @@ theorem exists_window_subsingleton_hom_of_isPerfect
     (K : DerivedCategory (Modules.{u, u} B S hS X hX))
     (hK : (smallEtaleRingedSite B S hS X hX).IsPerfect K) :
     ∃ a b : ℤ, a ≤ b ∧ ∀ L : DerivedCategory (Modules.{u, u} B S hS X hX),
-      (∀ i : ℤ, ((DerivedCategory.homologyFunctor (Modules.{u, u} B S hS X hX) i).obj
-        L).IsQuasicoherentOnSite) →
+      (∀ i : ℤ, (SheafOfModules.IsQuasicoherentOnSite ((DerivedCategory.homologyFunctor (Modules.{u, u} B S hS X hX) i).obj
+        L))) →
       (∀ i : ℤ, a ≤ i → i ≤ b →
         IsZero ((DerivedCategory.homologyFunctor (Modules.{u, u} B S hS X hX) i).obj L)) →
       Subsingleton (K ⟶ L) := by
@@ -145,8 +147,8 @@ theorem finite_setOf_not_subsingleton_hom_shift_of_isPerfect
     (K : DerivedCategory (Modules.{u, u} B S hS X hX))
     (hK : (smallEtaleRingedSite B S hS X hX).IsPerfect K)
     (L : DerivedCategory (Modules.{u, u} B S hS X hX))
-    (hLqc : ∀ i : ℤ, ((DerivedCategory.homologyFunctor (Modules.{u, u} B S hS X hX) i).obj
-      L).IsQuasicoherentOnSite)
+    (hLqc : ∀ i : ℤ, (SheafOfModules.IsQuasicoherentOnSite ((DerivedCategory.homologyFunctor (Modules.{u, u} B S hS X hX) i).obj
+      L)))
     (c d : ℤ) (hLGE : L.IsGE c) (hLLE : L.IsLE d) :
     {n : ℤ | ¬ Subsingleton (K ⟶ L⟦n⟧)}.Finite := by
   have := hLGE
@@ -158,8 +160,8 @@ theorem finite_setOf_not_subsingleton_hom_shift_of_isPerfect
   replace hn : ¬ Subsingleton (K ⟶ L⟦n⟧) := hn
   by_contra hmem
   simp only [Set.mem_Icc, not_and_or, not_le] at hmem
-  have hqc' : ∀ i : ℤ, ((DerivedCategory.homologyFunctor (Modules.{u, u} B S hS X hX) i).obj
-      (L⟦n⟧)).IsQuasicoherentOnSite := fun i =>
+  have hqc' : ∀ i : ℤ, (SheafOfModules.IsQuasicoherentOnSite ((DerivedCategory.homologyFunctor (Modules.{u, u} B S hS X hX) i).obj
+      (L⟦n⟧))) := fun i =>
     (qcohModules B S hS ⟨X, hX⟩).prop_of_iso
       (((DerivedCategory.homologyFunctor (Modules.{u, u} B S hS X hX) 0).shiftIso n i (n + i)
         rfl).app L).symm (hLqc (n + i))
@@ -175,3 +177,4 @@ theorem finite_setOf_not_subsingleton_hom_shift_of_isPerfect
 end AlgebraicGeometry.Space
 
 end
+end Stacks

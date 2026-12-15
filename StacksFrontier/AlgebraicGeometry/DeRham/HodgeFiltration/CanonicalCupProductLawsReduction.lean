@@ -41,22 +41,24 @@ corresponding identities of the multiplications on homogeneous local pure tensor
 * [Stacks Project, Tag 0FM2](https://stacks.math.columbia.edu/tag/0FM2)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.MonoidalCategory ComplexShape Opposite
-open TopologicalSpace
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.MonoidalCategory _root_.ComplexShape _root_.Stacks.CategoryTheory.ComplexShape Opposite
+open _root_.TopologicalSpace
 open Stacks.SheafOfModules.Tensor (sheafTensor)
-open scoped TensorProduct Stacks.Topology.SheafTensorAdditiveOnOpens
+open scoped _root_.TensorProduct Stacks.Topology.SheafTensorAdditiveOnOpens
 
 universe u
 
 attribute [local implicit_reducible] Stacks.SheafOfModules.Tensor.ringSheaf
 
 namespace AlgebraicGeometry.SheafOfModules
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] abelianModules hasSheafifyOpens wEqualsLocallyBijectiveOpens
 
-variable {X : RingedSpace.{u, u}} {A : TopCat.Sheaf CommRingCat.{u} X.carrier}
+variable {X : AlgebraicGeometry.RingedSpace.{u, u}} {A : TopCat.Sheaf CommRingCat.{u} X.carrier}
 
 variable {K L N P Q M : CochainComplex
   (_root_.SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf.{u, u, u} A)) ℕ}
@@ -174,9 +176,9 @@ private theorem isZero_extend_X_of_neg {i : ℤ} (hi : i < 0) :
 
 section Monoidal
 
-attribute [local instance] _root_.SheafOfModules.monoidalCategorySheafTensor
-  _root_.SheafOfModules.symmetricCategorySheafTensor
-  _root_.SheafOfModules.monoidalPreadditiveSheafTensor
+attribute [local instance] SheafOfModules.monoidalCategorySheafTensor
+  SheafOfModules.symmetricCategorySheafTensor
+  SheafOfModules.monoidalPreadditiveSheafTensor
   Stacks.Cohomology.MonoidalComplexesOfModules.cochainComplexMonoidalCategory
 
 /-- The ringed site of the opens of `X` with the sheaf of rings `A`. -/
@@ -387,11 +389,11 @@ end Monoidal
 
 section Symmetric
 
-attribute [local instance] _root_.SheafOfModules.monoidalCategorySheafTensor
-  _root_.SheafOfModules.symmetricCategorySheafTensor
-  _root_.SheafOfModules.monoidalPreadditiveSheafTensor
-  _root_.SheafOfModules.monoidalClosedSheafTensor
-  _root_.SheafOfModules.preservesColimit_tensorRight_sheafTensor
+attribute [local instance] SheafOfModules.monoidalCategorySheafTensor
+  SheafOfModules.symmetricCategorySheafTensor
+  SheafOfModules.monoidalPreadditiveSheafTensor
+  SheafOfModules.monoidalClosedSheafTensor
+  SheafOfModules.preservesColimit_tensorRight_sheafTensor
   Stacks.Cohomology.MonoidalComplexesOfModules.cochainComplexMonoidalCategory
   Stacks.Cohomology.MonoidalComplexesOfModules.cochainComplexSymmetricCategory
 
@@ -485,7 +487,7 @@ theorem multiplicationInt_braiding
         (by push_cast; ring)), Linear.units_smul_comp, Category.assoc]
       refine Stacks.SheafOfModules.FlatSquareZero.tensorSheaf_hom_ext A _ _ _ fun U x y => ?_
       rw [Units.smul_def]
-      refine (_root_.SheafOfModules.zsmul_val_app _ _ U _).trans (Eq.trans ?_
+      refine (SheafOfModules.zsmul_val_app _ _ U _).trans (Eq.trans ?_
         (braiding_tmul_value m m' h a b hi (by push_cast; ring) U x y))
       exact congrArg (fun t => (((a : ℤ) * (b : ℤ)).negOnePow : ℤ) •
         (HomologicalComplex.ιMapBifunctor (L.extend embeddingUpNat) (K.extend embeddingUpNat)
@@ -501,3 +503,4 @@ end Symmetric
 end AlgebraicGeometry.SheafOfModules
 
 end
+end Stacks

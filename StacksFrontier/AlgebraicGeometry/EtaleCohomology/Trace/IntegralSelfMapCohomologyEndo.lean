@@ -69,13 +69,13 @@ inverse of the comparison `RF ⋙ RG ≅ RH` of
 derived-functor units. -/
 theorem rightDerivedFunctorPlusCompIsoOfIso_inv_eq :
     (rightDerivedFunctorPlusCompIsoOfIso F G H e).inv =
-      (Functor.rightDerivedFunctorPlusCompIsoOfExact F G H e).hom := by
+      (CategoryTheory.Functor.rightDerivedFunctorPlusCompIsoOfExact F G H e).hom := by
   refine Iso.inv_ext ?_
   refine Functor.rightDerived_ext H.rightDerivedFunctorPlus H.rightDerivedFunctorPlusUnith
     (HomotopyCategory.Plus.quasiIso A) _ _ _ (NatTrans.ext (funext fun K => ?_))
   simp only [NatTrans.comp_app, Functor.whiskerLeft_app, NatTrans.id_app]
   rw [← Category.assoc, unit_comp_rightDerivedFunctorPlusCompIsoOfIso_hom, Category.assoc,
-    Category.assoc, Functor.rightDerivedFunctorPlusCompIsoOfExact_fac, ← Category.assoc,
+    Category.assoc, CategoryTheory.Functor.rightDerivedFunctorPlusCompIsoOfExact_fac, ← Category.assoc,
     ← Functor.map_comp, Iso.inv_hom_id_app, CategoryTheory.Functor.map_id]
   exact (Category.id_comp _).trans (Category.comp_id _).symm
 
@@ -107,7 +107,7 @@ theorem etaleModuleDirectImageCompGlobalSections_comp_triangle {X Y Z : Scheme.{
       (etaleModuleDirectImageCompGlobalSections.{u, r} Λ f).inv.app N ≫
         (etaleModuleDirectImageCompGlobalSections.{u, r} Λ g).inv.app
           ((etaleModuleDirectImage.{u, r} Λ f).obj N) := by
-  refine Sheaf.hom_ext_of_ΓRes fun U => ?_
+  refine CategoryTheory.Sheaf.hom_ext_of_ΓRes fun U => ?_
   have h4 := etaleModuleDirectImageCompGlobalSections_inv_app_comp_ΓRes Λ g
     ((etaleModuleDirectImage.{u, r} Λ f).obj N) U
   have h5 := etaleModuleDirectImageCompGlobalSections_inv_app_comp_ΓRes Λ f N
@@ -164,7 +164,7 @@ theorem integralDirectImageCohomologyIso_hom_comp {X Y Z : Scheme.{u}} (a : X �
     (M : EtaleModules.{u, r} Λ X) (i : ℤ) :
     (integralDirectImageCohomologyIso Λ b ((etaleModuleDirectImage.{u, r} Λ a).obj M) i).hom ≫
         (integralDirectImageCohomologyIso Λ a M i).hom =
-      ((etaleModuleGlobalSections.{u, r} Λ Z).rightDerivedPlus i).map
+      ((CategoryTheory.Functor.rightDerivedPlus (etaleModuleGlobalSections.{u, r} Λ Z) i)).map
           ((etaleModuleDirectImageComp.{u, r} Λ a b m hm).hom.app M) ≫
         (integralDirectImageCohomologyIso Λ m M i).hom := by
   obtain ⟨_, _⟩ := etaleModuleDirectImage_exact_of_isIntegralHom Λ a
@@ -195,7 +195,7 @@ theorem integralDirectImageCohomologyIso_hom_comp {X Y Z : Scheme.{u}} (a : X �
       T
     exact this.symm
   have hD : (etaleModuleDerivedDirectImageComp.{u, r} Λ a b m hm).inv.app (sX.obj M) =
-      (Functor.rightDerivedFunctorPlusCompIsoOfExact (etaleModuleDirectImage.{u, r} Λ a)
+      (CategoryTheory.Functor.rightDerivedFunctorPlusCompIsoOfExact (etaleModuleDirectImage.{u, r} Λ a)
         (etaleModuleDirectImage.{u, r} Λ b) (etaleModuleDirectImage.{u, r} Λ m)
         (etaleModuleDirectImageComp.{u, r} Λ a b m hm)).hom.app (sX.obj M) :=
     congrArg (fun t => NatTrans.app t (sX.obj M))
@@ -247,9 +247,9 @@ variable {Y : Scheme.{u}} (φ : Y ⟶ Y) [IsIntegralHom φ]
 with a linearization `α : N ⟶ φ_* N`: `H^i(Y, α)` followed by `H^i(Y, φ_* N) ≅ H^i(Y, N)`. -/
 def integralSelfMapCohomologyEndo (N : EtaleModules.{u, r} Λ Y)
     (α : N ⟶ (etaleModuleDirectImage.{u, r} Λ φ).obj N) (i : ℤ) :
-    ((etaleModuleGlobalSections.{u, r} Λ Y).rightDerivedPlus i).obj N ⟶
-      ((etaleModuleGlobalSections.{u, r} Λ Y).rightDerivedPlus i).obj N :=
-  ((etaleModuleGlobalSections.{u, r} Λ Y).rightDerivedPlus i).map α ≫
+    ((CategoryTheory.Functor.rightDerivedPlus (etaleModuleGlobalSections.{u, r} Λ Y) i)).obj N ⟶
+      ((CategoryTheory.Functor.rightDerivedPlus (etaleModuleGlobalSections.{u, r} Λ Y) i)).obj N :=
+  ((CategoryTheory.Functor.rightDerivedPlus (etaleModuleGlobalSections.{u, r} Λ Y) i)).map α ≫
     (integralDirectImageCohomologyIso Λ φ N i).hom
 
 /-- **The pullback action is natural in the linearized sheaf.** -/
@@ -258,8 +258,8 @@ theorem integralSelfMapCohomologyEndo_naturality {N N' : EtaleModules.{u, r} Λ 
     (α' : N' ⟶ (etaleModuleDirectImage.{u, r} Λ φ).obj N') (ψ : N ⟶ N')
     (h : α ≫ (etaleModuleDirectImage.{u, r} Λ φ).map ψ = ψ ≫ α') (i : ℤ) :
     integralSelfMapCohomologyEndo Λ φ N α i ≫
-        ((etaleModuleGlobalSections.{u, r} Λ Y).rightDerivedPlus i).map ψ =
-      ((etaleModuleGlobalSections.{u, r} Λ Y).rightDerivedPlus i).map ψ ≫
+        ((CategoryTheory.Functor.rightDerivedPlus (etaleModuleGlobalSections.{u, r} Λ Y) i)).map ψ =
+      ((CategoryTheory.Functor.rightDerivedPlus (etaleModuleGlobalSections.{u, r} Λ Y) i)).map ψ ≫
         integralSelfMapCohomologyEndo Λ φ N' α' i := by
   have hn := integralDirectImageCohomologyIso_hom_naturality.{u, r} Λ φ ψ i
   rw [integralSelfMapCohomologyEndo, integralSelfMapCohomologyEndo, Category.assoc, ← hn,
@@ -280,7 +280,7 @@ theorem integralSelfMapCohomologyEndo_directImage {Z : Scheme.{u}} (g : Y ⟶ Z)
   have G1 := integralDirectImageCohomologyIso_hom_comp Λ φ g (φ ≫ g) rfl N i
   have G2 := integralDirectImageCohomologyIso_hom_comp Λ g φZ (φ ≫ g) e₁ N i
   have hn := integralDirectImageCohomologyIso_hom_naturality.{u, r} Λ g α i
-  let R := (etaleModuleGlobalSections.{u, r} Λ Z).rightDerivedPlus i
+  let R := (CategoryTheory.Functor.rightDerivedPlus (etaleModuleGlobalSections.{u, r} Λ Z) i)
   have hc : R.map ((etaleModuleDirectImageComp.{u, r} Λ g φZ (φ ≫ g) e₁).inv.app N) ≫
       R.map ((etaleModuleDirectImageComp.{u, r} Λ g φZ (φ ≫ g) e₁).hom.app N) = 𝟙 _ := by
     rw [← Functor.map_comp, Iso.inv_hom_id_app, CategoryTheory.Functor.map_id]

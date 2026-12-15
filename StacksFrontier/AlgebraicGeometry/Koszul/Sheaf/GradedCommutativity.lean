@@ -49,11 +49,12 @@ and past the sheafification unit by `SheafOfModules.restriction_zsmul_gradedCast
 * [Stacks Project, Section 17.21](https://stacks.math.columbia.edu/tag/01CF)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Sheaf Opposite PresheafOfModules
+open _root_.CategoryTheory _root_.CategoryTheory.Sheaf Opposite _root_.PresheafOfModules
 
-open scoped ExteriorAlgebra
+open scoped _root_.ExteriorAlgebra
 
 universe v u w
 
@@ -148,12 +149,13 @@ end PresheafOfModules
 /-! ## The exterior algebra of a sheaf of modules -/
 
 namespace SheafOfModules
+open scoped _root_.SheafOfModules
 
 variable {C : Type u} [Category.{v} C] (J : GrothendieckTopology C)
   [J.HasSheafCompose (forget₂ CommRingCat.{w} RingCat.{w})]
   {Osharp : Sheaf J CommRingCat.{w}}
   [J.WEqualsLocallyBijective AddCommGrpCat.{w}] [HasWeakSheafify J AddCommGrpCat.{w}]
-  (F : SheafOfModules.{w} (toRingCat J Osharp))
+  (F : SheafOfModules.{w} (CategoryTheory.Sheaf.toRingCat J Osharp))
 
 /-- **The exterior algebra `⋀(F)` of a sheaf of modules is graded-commutative**: on local sections
 `x` of degree `p` and `y` of degree `q`, `x · y = (-1)^(p q) · y · x`. This is the property Stacks
@@ -168,26 +170,26 @@ theorem sheafifiedExteriorMul_comm (p q : ℤ) (U : Cᵒᵖ)
         gradedCast (fun t => ((sheafifiedExteriorAlgebra J F).piece t).val.obj U) (add_comm q p)
           (((sheafifiedExteriorAlgebra J F).mul q p).app U y x) := by
   refine Stacks.eq_of_isSeparated ((sheafifiedExteriorAlgebra J F).piece (p + q))
-    (J.intersection_covering (Stacks.liftSieve_mem _ (exteriorAlgebraPiece p F.val) x)
-      (Stacks.liftSieve_mem _ (exteriorAlgebraPiece q F.val) y)) ?_
+    (J.intersection_covering (Stacks.liftSieve_mem _ (PresheafOfModules.exteriorAlgebraPiece p F.val) x)
+      (Stacks.liftSieve_mem _ (PresheafOfModules.exteriorAlgebraPiece q F.val) y)) ?_
   rintro Y f ⟨⟨x₀, hx₀⟩, ⟨y₀, hy₀⟩⟩
   have hmul : ∀ (a b : ℤ) x' y' x₀' y₀',
       exteriorUnit J F a (op Y) x₀' = ((sheafifiedExteriorAlgebra J F).piece a).val.map f.op x' →
       exteriorUnit J F b (op Y) y₀' = ((sheafifiedExteriorAlgebra J F).piece b).val.map f.op y' →
       ((sheafifiedExteriorAlgebra J F).piece (a + b)).val.map f.op
           (((sheafifiedExteriorAlgebra J F).mul a b).app U x' y') =
-        exteriorUnit J F (a + b) (op Y) ((exteriorAlgebraMul F.val a b).app (op Y) x₀' y₀') :=
-    fun a b _ _ _ _ => (exteriorAlgebraGradedAlgebra F.val).sheafify_mul_restrict
-      (𝟙 (toRingCat J Osharp).obj) a b f.op _ _ _ _
+        exteriorUnit J F (a + b) (op Y) ((PresheafOfModules.exteriorAlgebraMul F.val a b).app (op Y) x₀' y₀') :=
+    fun a b _ _ _ _ => (PresheafOfModules.exteriorAlgebraGradedAlgebra F.val).sheafify_mul_restrict
+      (𝟙 (CategoryTheory.Sheaf.toRingCat J Osharp).obj) a b f.op _ _ _ _
   have hL := hmul p q x y x₀ y₀ hx₀ hy₀
   have hR := hmul q p y x y₀ x₀ hy₀ hx₀
   have hcast := restriction_zsmul_gradedCast
     (fun t => (sheafifiedExteriorAlgebra J F).piece t) (add_comm q p) f.op
     (Int.negOnePow (p * q) : ℤ) (((sheafifiedExteriorAlgebra J F).mul q p).app U y x)
-  have hkey := exteriorAlgebraMul_comm F.val p q (op Y) x₀ y₀
+  have hkey := PresheafOfModules.exteriorAlgebraMul_comm F.val p q (op Y) x₀ y₀
   refine hL.trans (Eq.trans ?_ hcast.symm)
   rw [hkey, exteriorUnit_zsmul, gradedCast_dependent
-      (Y := fun t => (exteriorAlgebraPiece t F.val).obj (op Y))
+      (Y := fun t => (PresheafOfModules.exteriorAlgebraPiece t F.val).obj (op Y))
       (Z := fun t => ((sheafifiedExteriorAlgebra J F).piece t).val.obj (op Y))
       (fun t s => exteriorUnit J F t (op Y) s) (add_comm q p),
     ← hR]
@@ -195,3 +197,4 @@ theorem sheafifiedExteriorMul_comm (p q : ℤ) (U : Cᵒᵖ)
 end SheafOfModules
 
 end
+end Stacks

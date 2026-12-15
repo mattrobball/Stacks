@@ -42,9 +42,10 @@ statement below is the form a consumer needs and no second construction is requi
 * [Stacks Project, Tag 03RV](https://stacks.math.columbia.edu/tag/03RV)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory AlgebraicGeometry
+open _root_.CategoryTheory _root_.AlgebraicGeometry
 
 universe u
 
@@ -83,3 +84,4 @@ theorem exists_finite_affine_refinement (B : AlgebraicGeometry.BigEtaleSite.{u})
 end AlgebraicGeometry.BigEtaleSite
 
 end
+end Stacks

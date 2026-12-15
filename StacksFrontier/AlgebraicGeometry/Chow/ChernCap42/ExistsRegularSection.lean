@@ -80,7 +80,7 @@ meromorphic section is its germ at `η`, read through the canonical bijection
 `L_η → 𝒦_X(L)_η`; that bijection is injective, so a nonzero generic value gives a nonzero germ
 at `η`, which is nonzero at every point by
 `Stacks.ChernCap42.germ_ne_zero_of_germ_genericPoint_ne_zero`. -/
-theorem isRegularMeromorphicSection_of_genericValue_ne_zero (X : Scheme.{u}) [IsIntegral X]
+theorem isRegularMeromorphicSection_of_genericValue_ne_zero (X : Scheme.{u}) [AlgebraicGeometry.IsIntegral X]
     (L : X.Modules)
     [AlgebraicGeometry.SheafOfModules.IsInvertible X.sheaf.obj X.ringCatSheaf.property L]
     (σ : AlgebraicGeometry.MeromorphicSection X.sheaf L)
@@ -103,7 +103,7 @@ section of `𝒦_X(L)` over `X`, which extends to a compatible family by restric
 meromorphic section with nonzero generic value is regular.
 
 No `@[stacks]` attribute is attached; see the module documentation. -/
-theorem exists_isRegularMeromorphicSection_of_isIntegral (X : Scheme.{u}) [IsIntegral X]
+theorem exists_isRegularMeromorphicSection_of_isIntegral (X : Scheme.{u}) [AlgebraicGeometry.IsIntegral X]
     (L : X.Modules)
     [AlgebraicGeometry.SheafOfModules.IsInvertible X.sheaf.obj X.ringCatSheaf.property L] :
     ∃ σ : AlgebraicGeometry.MeromorphicSection X.sheaf L,

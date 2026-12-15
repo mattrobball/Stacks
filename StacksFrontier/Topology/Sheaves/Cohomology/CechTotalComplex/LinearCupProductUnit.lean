@@ -118,10 +118,10 @@ variable {C : Type uC} [Category.{vC} C] [HasFiniteProducts C]
 
 /-- Restricting along the identity reindexing is the projection. -/
 theorem cechFaceRestriction_id (P : PresheafModules.{u} C R) {p : ℕ} (t : Fin (p + 1) → ι) :
-    cechFaceRestriction W R P (id : Fin (p + 1) → Fin (p + 1)) t = π W P p t := by
+    cechFaceRestriction W R P (id : Fin (p + 1) → Fin (p + 1)) t = CategoryTheory.CechComplex.π W P p t := by
   dsimp only [cechFaceRestriction]
   rw [interMap_id, op_id]
-  exact (congrArg (fun g => π W P p (t ∘ id) ≫ g) (P.map_id _)).trans (Category.comp_id _)
+  exact (congrArg (fun g => CategoryTheory.CechComplex.π W P p (t ∘ id) ≫ g) (P.map_id _)).trans (Category.comp_id _)
 
 /-- **The Alexander--Whitney product with the augmentation of a unit.** If a section `σ` of `Q`
 over the terminal object acts as the identity under `μ`, then pairing a Čech cochain of `P` with
@@ -140,7 +140,7 @@ theorem cechAlexanderWhitney_augmentation_right {P Q : PresheafModules.{u} C R}
   have hfront : frontIdx r (r + 0) (by omega) = (id : Fin (r + 1) → Fin (r + 1)) := rfl
   rw [hfront, cechFaceRestriction_id]
   have := hμ (inter W t)
-  rw [← Category.comp_id (π W P r t), ← Category.id_comp (σ ≫ _), ← tensorModulesMap_comp,
+  rw [← Category.comp_id (CategoryTheory.CechComplex.π W P r t), ← Category.id_comp (σ ≫ _), ← tensorModulesMap_comp,
     Category.assoc, this, tensorModulesMap_rightUnitMap]
   rfl
 

@@ -59,15 +59,17 @@ algebra and of one map, and the composite functor that restriction defines.
 * [Stacks Project, Tag 081V](https://stacks.math.columbia.edu/tag/081V)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory TopologicalSpace Opposite
+open _root_.CategoryTheory _root_.TopologicalSpace Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     (X : AlgebraicSpaces B S hS)
 
 /-- **The direct-image algebra `f_* 𝒪_Y` of an algebraic space `Y` over `X`, restricted to the
@@ -90,7 +92,7 @@ map `f^♯` of Stacks 03G8 there. -/
 theorem chartSchemeDirectImageAlgebra_hom_app (Y : Over X) (V : SmallEtale B S hS X.obj)
     (O : (chartScheme V).Opens) :
     (chartSchemeDirectImageAlgebra B S hS X Y V).hom.hom.app (op O) =
-      (Scheme.restrictFunctorΓ (X := chartScheme V)).inv.app (op O) ≫
+      (AlgebraicGeometry.Scheme.restrictFunctorΓ (X := chartScheme V)).inv.app (op O) ≫
         (pushforwardAlgebra B S hS Y).hom.hom.app (op (openChart B S hS X.obj V O)) :=
   rfl
 
@@ -143,3 +145,4 @@ theorem chartSchemeAffineDirectImageAlgebraFunctor_obj (V : SmallEtale B S hS X.
 end AlgebraicGeometry.Space
 
 end
+end Stacks

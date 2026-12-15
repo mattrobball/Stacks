@@ -51,15 +51,17 @@ at every point of the relative assassin, which is what that criterion tests.
 * [Stacks Project, Tag 05UB](https://stacks.math.columbia.edu/tag/05UB)
 -/
 
+namespace Stacks
 @[expose] public section
 
 noncomputable section
 
-open CategoryTheory TopologicalSpace
+open _root_.CategoryTheory _root_.TopologicalSpace
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- **Flatness along the closed fibre reaches the whole relative assassin.** If every point of
 `Ass_{X/S}(F)` specializes to a point of the fibre over `s` and `F` is flat over `S` at every
@@ -67,7 +69,7 @@ point of that fibre, then `F` is flat over `S` at every point of `Ass_{X/S}(F)`.
 
 Each point of the relative assassin generalizes a point of the fibre over `s`, and relative
 flatness passes to generalizations by `isFlatOverAt_of_specializes_acrossFibres`. -/
-theorem isFlatOverAt_of_mem_relativeAssassin {X S : Scheme.{u}} (s : S) (f : X ⟶ S)
+theorem isFlatOverAt_of_mem_relativeAssassin {X S : AlgebraicGeometry.Scheme.{u}} (s : S) (f : X ⟶ S)
     (F : X.Modules) [F.IsQuasicoherent]
     (hass : ∀ x ∈ Stacks.Divisors.relativeAssassin f F,
       ∃ y : f.fiber s, Specializes x (f.fiberι s y))
@@ -90,9 +92,9 @@ flatness at every point of the relative assassin, which is what that criterion t
 `f.fiber s` placed in `X` by `f.fiberι s`, and flatness over the base at a point is
 `IsFlatOverAt`. A local scheme is an affine scheme whose ring of global sections is local."]
 theorem isFlatOver_of_isFlatOverAt_closedFiber
-    {X S : Scheme.{u}} [IsAffine S] [IsLocalRing Γ(S, ⊤)]
+    {X S : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsAffine S] [IsLocalRing Γ(S, ⊤)]
     (s : S) (_hs : s ∈ closedPoints S)
-    (f : X ⟶ S) [LocallyOfFiniteType f]
+    (f : X ⟶ S) [AlgebraicGeometry.LocallyOfFiniteType f]
     (F : X.Modules) [F.IsQuasicoherent] [F.IsFiniteType]
     (hass : ∀ x ∈ Stacks.Divisors.relativeAssassin f F,
       ∃ y : f.fiber s, Specializes x (f.fiberι s y))
@@ -109,3 +111,4 @@ end AlgebraicGeometry
 end
 
 end
+end Stacks

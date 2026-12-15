@@ -60,15 +60,17 @@ complement of `T`.
 * [Stacks Project, Tag 0BGY](https://stacks.math.columbia.edu/tag/0BGY)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
   {V W : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
 
 /-- A morphism to `V` lands in the preimage of `T` exactly when its composite with `f` lands
@@ -213,3 +215,4 @@ theorem le_preimage_openComplement_of_disjoint_diagonal (f : V ⟶ W) (T : Subfu
 end AlgebraicGeometry.Space
 
 end
+end Stacks

@@ -23,6 +23,7 @@ arrows agreeing in the glued object; here the whole maximal sieve works, since t
 intersection is the fibre product of the two charts.
 -/
 
+namespace Stacks
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits
@@ -57,3 +58,4 @@ noncomputable def glueDataHypercover
 end AlgebraicGeometry.Space
 
 end
+end Stacks

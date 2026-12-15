@@ -86,11 +86,13 @@ second basis in the first is `SymPow.gradedMvPolynomialHom b` after
 * [Stacks Project, Tag 0FD6](https://stacks.math.columbia.edu/tag/0FD6)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
@@ -163,7 +165,7 @@ theorem irrelevant_le_map_basisChangeGradedHom :
 automorphism of projective `n`-space attached to the invertible matrix of the change of
 basis. -/
 theorem isIso_map_basisChangeGradedHom :
-    IsIso (Proj.map (basisChangeGradedHom b b')
+    IsIso (AlgebraicGeometry.Proj.map (basisChangeGradedHom b b')
       (irrelevant_le_map_basisChangeGradedHom b b')) :=
   Proj.isIso_map (irrelevant_le_map_basisChangeGradedHom b b')
     (irrelevant_le_map_basisChangeGradedHom b' b) (basisChangeGradedHom_comp b' b)
@@ -173,12 +175,12 @@ theorem isIso_map_basisChangeGradedHom :
 the coordinate isomorphism taken in the other direction. -/
 theorem projectiveSpaceOfModuleIsoProjMvPolynomial_inv :
     (projectiveSpaceOfModuleIsoProjMvPolynomial b).inv =
-      Proj.map (SymPow.gradedMvPolynomialHom b) (irrelevant_le_map_gradedMvPolynomialHom b) := by
+      AlgebraicGeometry.Proj.map (SymPow.gradedMvPolynomialHom b) (irrelevant_le_map_gradedMvPolynomialHom b) := by
   refine ((projectiveSpaceOfModuleIsoProjMvPolynomial b).hom_comp_eq_id).1 ?_ |>.symm
   rw [projectiveSpaceOfModuleIsoProjMvPolynomial_hom,
-    ← Proj.map_comp (SymPow.gradedMvPolynomialHom b) (SymPow.gradedMvPolynomialInv b)
+    ← AlgebraicGeometry.Proj.map_comp (SymPow.gradedMvPolynomialHom b) (SymPow.gradedMvPolynomialInv b)
       (irrelevant_le_map_gradedMvPolynomialHom b) (irrelevant_le_map_gradedMvPolynomialInv b)]
-  exact (Proj.map_congr (SymPow.gradedMvPolynomialInv_comp_hom b) _ (by simp)).trans Proj.map_id
+  exact (Proj.map_congr (SymPow.gradedMvPolynomialInv_comp_hom b) _ (by simp)).trans AlgebraicGeometry.Proj.map_id
 
 /-- **The automorphism of `Proj k[T₀, …, Tₙ]` given by the substitution is the change-of-basis
 automorphism of `𝐏(V)` read in coordinates.** The automorphism
@@ -186,18 +188,18 @@ automorphism of `𝐏(V)` read in coordinates.** The automorphism
 `Proj` of a graded automorphism of the polynomial ring, which is what makes it computable on the
 morphism of a linear system. -/
 theorem map_basisChangeGradedHom_eq :
-    Proj.map (basisChangeGradedHom b b') (irrelevant_le_map_basisChangeGradedHom b b') =
+    AlgebraicGeometry.Proj.map (basisChangeGradedHom b b') (irrelevant_le_map_basisChangeGradedHom b b') =
       (projectiveSpaceOfModuleIsoProjMvPolynomial b).inv ≫
         (projectiveSpaceOfModuleIsoProjMvPolynomial b').hom := by
   rw [projectiveSpaceOfModuleIsoProjMvPolynomial_inv,
     projectiveSpaceOfModuleIsoProjMvPolynomial_hom,
-    ← Proj.map_comp (SymPow.gradedMvPolynomialInv b') (SymPow.gradedMvPolynomialHom b)
+    ← AlgebraicGeometry.Proj.map_comp (SymPow.gradedMvPolynomialInv b') (SymPow.gradedMvPolynomialHom b)
       (irrelevant_le_map_gradedMvPolynomialInv b') (irrelevant_le_map_gradedMvPolynomialHom b)]
   rfl
 
 /-! ### The identity -/
 
-variable {X : Scheme.{u}}
+variable {X : AlgebraicGeometry.Scheme.{u}}
 
 /-- Substituting in the variables and then evaluating is evaluating at the substituted family. -/
 theorem eval₂Hom_comp_basisChangeGradedHom (κ : k →+* Γ(X, ⊤))
@@ -229,11 +231,11 @@ theorem fromOfGlobalSections_substitution (κ : k →+* Γ(X, ⊤))
     (hs' : (HomogeneousIdeal.irrelevant
         (MvPolynomial.homogeneousSubmodule (Fin (n + 1)) k)).toIdeal.map
       (MvPolynomial.eval₂Hom κ s') = ⊤) :
-    Proj.fromOfGlobalSections (MvPolynomial.homogeneousSubmodule (Fin (n + 1)) k)
+    AlgebraicGeometry.Proj.fromOfGlobalSections (MvPolynomial.homogeneousSubmodule (Fin (n + 1)) k)
         (MvPolynomial.eval₂Hom κ s') hs' =
-      Proj.fromOfGlobalSections (MvPolynomial.homogeneousSubmodule (Fin (n + 1)) k)
+      AlgebraicGeometry.Proj.fromOfGlobalSections (MvPolynomial.homogeneousSubmodule (Fin (n + 1)) k)
           (MvPolynomial.eval₂Hom κ s) hs ≫
-        Proj.map (basisChangeGradedHom b b') (irrelevant_le_map_basisChangeGradedHom b b') := by
+        AlgebraicGeometry.Proj.map (basisChangeGradedHom b b') (irrelevant_le_map_basisChangeGradedHom b b') := by
   have he := eval₂Hom_comp_basisChangeGradedHom b b' κ s s' hss'
   have h2 : (HomogeneousIdeal.irrelevant
       (MvPolynomial.homogeneousSubmodule (Fin (n + 1)) k)).toIdeal.map
@@ -246,3 +248,4 @@ theorem fromOfGlobalSections_substitution (κ : k →+* Γ(X, ⊤))
 end AlgebraicGeometry
 
 end
+end Stacks

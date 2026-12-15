@@ -20,6 +20,7 @@ identity, the two notions agree.
 
 @[expose] public section
 
+namespace Stacks
 open CategoryTheory
 
 namespace CategoryTheory
@@ -42,9 +43,9 @@ variable (S : Type*) [AddMonoidWithOne S] (C : Type*) [Category C] [Limits.HasZe
 /-- Stacks differential objects `(A, d)`, `d : A ⟶ A`, `d ≫ d = 0`, are the same as Mathlib's
 differential objects for the trivial shift on `C`. -/
 def equivDifferentialObjectTrivialShift :
-    letI := trivialShift C S
+    letI := CategoryTheory.trivialShift C S
     StacksDifferentialObject C ≌ DifferentialObject S C :=
-  letI := trivialShift C S
+  letI := CategoryTheory.trivialShift C S
   { functor :=
       { obj := fun M ↦ { obj := M.X, d := M.d, d_squared := M.d_sq }
         map := fun φ ↦ { f := φ.f, comm := φ.comm.symm } }
@@ -55,3 +56,4 @@ def equivDifferentialObjectTrivialShift :
     counitIso := Iso.refl _ }
 
 end StacksDifferentialObject
+end Stacks

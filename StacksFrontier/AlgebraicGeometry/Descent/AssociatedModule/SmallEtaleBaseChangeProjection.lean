@@ -20,34 +20,37 @@ quasi-compactness and quasi-separatedness from `a`.
   `X ×_Y T ⟶ T` is quasi-separated as soon as the underlying morphism of schemes of `a` is.
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.SmallEtale
+open scoped _root_.AlgebraicGeometry
 
 variable (B : BigEtaleSite.{u}) {X Y : B.Scheme} (a : X ⟶ Y)
 
 /-- **The projection `X ×_Y T ⟶ T` of a base change on small étale sites is quasi-compact** as
 soon as the underlying morphism of schemes of `a` is, being its base change along the structure
 morphism of `T`. -/
-theorem quasiCompact_smallEtaleBaseChange_proj [QuasiCompact (schemeHom B a)]
+theorem quasiCompact_smallEtaleBaseChange_proj [AlgebraicGeometry.QuasiCompact (schemeHom B a)]
     (T : SmallEtale B Y.obj Y.property) :
-    QuasiCompact (B.inclusion.map (pullback.fst T.obj.hom a)) :=
+    AlgebraicGeometry.QuasiCompact (B.inclusion.map (pullback.fst T.obj.hom a)) :=
   MorphismProperty.IsStableUnderBaseChange.of_isPullback
     (((IsPullback.of_hasPullback T.obj.hom a).map B.inclusion).flip) inferInstance
 
 /-- **The projection `X ×_Y T ⟶ T` of a base change on small étale sites is quasi-separated** as
 soon as the underlying morphism of schemes of `a` is, being its base change along the structure
 morphism of `T`. -/
-theorem quasiSeparated_smallEtaleBaseChange_proj [QuasiSeparated (schemeHom B a)]
+theorem quasiSeparated_smallEtaleBaseChange_proj [AlgebraicGeometry.QuasiSeparated (schemeHom B a)]
     (T : SmallEtale B Y.obj Y.property) :
-    QuasiSeparated (B.inclusion.map (pullback.fst T.obj.hom a)) :=
+    AlgebraicGeometry.QuasiSeparated (B.inclusion.map (pullback.fst T.obj.hom a)) :=
   MorphismProperty.IsStableUnderBaseChange.of_isPullback
     (((IsPullback.of_hasPullback T.obj.hom a).map B.inclusion).flip) inferInstance
 
 end AlgebraicGeometry.SmallEtale
 
 end
+end Stacks

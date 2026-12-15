@@ -79,6 +79,7 @@ this module to 88 s but breaks `PthRootCompletedSituation`, whose statement name
 * [Stacks Project, Tag 07I0](https://stacks.math.columbia.edu/tag/07I0)
 -/
 
+namespace Stacks
 attribute [local instance high]
   CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
   CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
@@ -88,9 +89,9 @@ attribute [local instance high]
 
 @[expose] public noncomputable section
 
-open DividedPowers Stacks.DeRham.DifferentialDescent
+open _root_.DividedPowers Stacks.DeRham.DifferentialDescent
 
-open scoped TensorProduct
+open scoped _root_.TensorProduct
 
 universe u
 
@@ -434,7 +435,7 @@ theorem genuineTransfer_differential (q : ℕ) (y : primeCompletedTerm A B p lam
       genuineCompletedConnection A B p lam hp hpnil M nabla
           (CompletedConnection.baseChangeComposite p (B : Type u) (primeRing B p lam)
             (completedPrimeRingSelf B p lam) M m) =
-        AdicCompletion.map (pAdicIdeal (A := completedPrimeRingSelf B p lam) p)
+        AdicCompletion.map (DividedPowers.pAdicIdeal (A := completedPrimeRingSelf B p lam) p)
           (TensorProduct.map (CompletedConnection.baseChangeComposite p (B : Type u)
             (primeRing B p lam) (completedPrimeRingSelf B p lam) M) LinearMap.id)
           (twiceConnection A B p lam hp hpnil M nabla m) := fun m ↦
@@ -470,7 +471,7 @@ theorem genuineTransfer_differential (q : ℕ) (y : primeCompletedTerm A B p lam
   exact h2.trans (congrArg (genuineTransfer₂ A B p lam hp hpnil M (q + 1)) h1)
 
 /-- **The transfer is bijective in every degree.** -/
-theorem bijective_genuineTransfer [Fact p.Prime] [Algebra (IntegersAtPrime p) A] (q : ℕ) :
+theorem bijective_genuineTransfer [Fact p.Prime] [Algebra (DividedPowers.IntegersAtPrime p) A] (q : ℕ) :
     Function.Bijective (genuineTransfer A B p lam hp hpnil M q) :=
   (CompletedDeRham.horizontalTerm_bijective p (completedPrimeRingSelf B p lam)
       (twiceCarrier B p lam M) (genuineCarrier B p lam M)
@@ -480,7 +481,7 @@ theorem bijective_genuineTransfer [Fact p.Prime] [Algebra (IntegersAtPrime p) A]
     (bijective_genuineBaseChangeValues_completed A B p lam hp hpnil q (primeCarrier B p lam M))
 
 /-- The transfer as an additive equivalence. -/
-abbrev genuineTransferEquiv [Fact p.Prime] [Algebra (IntegersAtPrime p) A] (q : ℕ) :
+abbrev genuineTransferEquiv [Fact p.Prime] [Algebra (DividedPowers.IntegersAtPrime p) A] (q : ℕ) :
     primeCompletedTerm A B p lam hp M q ≃+ genuineCompletedTerm A B p lam hp hpnil M q :=
   AddEquiv.ofBijective (genuineTransfer A B p lam hp hpnil M q)
     (bijective_genuineTransfer A B p lam hp hpnil M q)
@@ -503,7 +504,7 @@ theorem isSquareZero_baseCompleted :
       (completedDividedPowerWedgeOnRing p A B.dividedPowers)
       (completedDividedPowerDeRham p A B.dividedPowers) M nabla
       (isGradedLeibniz_completedDividedPowerOnRing p A B.dividedPowers) :=
-  comp_eq_zero_of_levels (pAdicIdeal (A := (B : Type u)) p)
+  comp_eq_zero_of_levels (DividedPowers.pAdicIdeal (A := (B : Type u)) p)
     (baseCompletedDifferential A B p M nabla)
     (fun q n ↦ (baseLevelEquiv A B p M q n).toAddEquiv)
     (fun n q ↦ dXn A B p M nabla (sourceDeRham A (B : Type u)) n q)
@@ -523,7 +524,7 @@ theorem isSquareZero_primeCompleted :
       (completedDividedPowerDeRham p A (primeDividedPowers B p lam hp)) (primeCarrier B p lam M)
       (primeCompletedConnection A B p lam hp M nabla)
       (isGradedLeibniz_completedDividedPowerOnRing p A (primeDividedPowers B p lam hp)) :=
-  comp_eq_zero_of_levels (pAdicIdeal (A := primeRing B p lam) p)
+  comp_eq_zero_of_levels (DividedPowers.pAdicIdeal (A := primeRing B p lam) p)
     (primeCompletedDifferential A B p lam hp M nabla)
     (fun q n ↦ (primeLevelEquiv A B p lam hp M q n).toAddEquiv)
     (fun n q ↦ dYn A B p lam hp M nabla (sourceDeRham A (primeRing B p lam)) n q)
@@ -579,11 +580,11 @@ theorem genuineCompletedComparison_comm (q : ℕ) :
     (completedPrimeFormsMap_wedge A B p lam hp hpnil)
     (completedPrimeFormsMap_deRham A B p lam hp hpnil) q
 
-variable [Fact p.Prime] [Algebra (IntegersAtPrime p) A] [Nontrivial (XiAlg B)]
-  [Algebra (IntegersAtPrime p) (B : Type u)]
+variable [Fact p.Prime] [Algebra (DividedPowers.IntegersAtPrime p) A] [Nontrivial (XiAlg B)]
+  [Algebra (DividedPowers.IntegersAtPrime p) (B : Type u)]
   (hint : IsCompletedIntegrable p A (B : Type u) B.dividedPowers M nabla)
 
-omit [Nontrivial (XiAlg B)] [Algebra (IntegersAtPrime p) (B : Type u)] in
+omit [Nontrivial (XiAlg B)] [Algebra (DividedPowers.IntegersAtPrime p) (B : Type u)] in
 /-- The transfer `M ⊗̂_{B'} Ω^•_{B'} ≅ M ⊗̂_B Ω^•_{D'}` commutes with the differentials. -/
 theorem genuineTransferEquiv_differential (q : ℕ) (y : primeCompletedTerm A B p lam hp M q) :
     genuineCompletedDifferential A B p lam hp hpnil M nabla q
@@ -592,7 +593,7 @@ theorem genuineTransferEquiv_differential (q : ℕ) (y : primeCompletedTerm A B 
         (primeCompletedDifferential A B p lam hp M nabla q y) :=
   genuineTransfer_differential A B p lam hp hpnil M nabla q y
 
-omit [Nontrivial (XiAlg B)] [Algebra (IntegersAtPrime p) (B : Type u)] in
+omit [Nontrivial (XiAlg B)] [Algebra (DividedPowers.IntegersAtPrime p) (B : Type u)] in
 include hint in
 /-- **The target complex `M ⊗̂_B Ω^•_{D'}` is a complex.** -/
 theorem isSquareZero_genuineCompleted :
@@ -608,7 +609,7 @@ theorem isSquareZero_genuineCompleted :
     (genuineTransferEquiv_differential A B p lam hp hpnil M nabla)
     (isSquareZero_primeCompleted A B p lam hp M nabla hint)
 
-omit [Nontrivial (XiAlg B)] [Algebra (IntegersAtPrime p) (B : Type u)] in
+omit [Nontrivial (XiAlg B)] [Algebra (DividedPowers.IntegersAtPrime p) (B : Type u)] in
 /-- The transfer carries the comparison map along `B → B'` to the one along `B → D'`. -/
 theorem genuineTransferEquiv_symm_comparison (q : ℕ) (x : baseCompletedTerm A B p M q) :
     (genuineTransferEquiv A B p lam hp hpnil M q).symm
@@ -687,7 +688,7 @@ theorem genuineHomotopy_succ (q : ℕ) (y : genuineCompletedTerm A B p lam hp hp
     (completedHomotopy_succ A B p lam hp M nabla hint S S') q y).trans
     (congrArg (p • y - ·) (genuineTransfer_comparison A B p lam hp hpnil M (q + 1) _))
 
-omit [Algebra (IntegersAtPrime p) (B : Type u)] in
+omit [Algebra (DividedPowers.IntegersAtPrime p) (B : Type u)] in
 /-- The homotopy vanishes on the image of `c_M^•`. -/
 theorem genuineHomotopy_comparison (q : ℕ) (x : baseCompletedTerm A B p M (q + 1)) :
     genuineHomotopy A B p lam hp hpnil M q
@@ -731,7 +732,7 @@ end Pieces
 
 section Main
 
-variable (A : Type u) [CommRing A] (p : ℕ) [Fact p.Prime] [Algebra (IntegersAtPrime p) A]
+variable (A : Type u) [CommRing A] (p : ℕ) [Fact p.Prime] [Algebra (DividedPowers.IntegersAtPrime p) A]
   (B : DividedPowerRing.{u}) [Algebra A (B : Type u)]
   (hpnil : IsNilpotent (Ideal.Quotient.mk B.ideal ((p : ℕ) : (B : Type u))))
   (lam : (B : Type u)) (M : Type u) [AddCommGroup M] [Module (B : Type u) M]
@@ -811,8 +812,8 @@ theorem exists_homotopyInverse_completedPthRootExtension
   have hp : p ≠ 0 := (Fact.out : p.Prime).ne_zero
   by_cases hB : Nontrivial (B : Type u)
   · have := nontrivial_xiAlg B
-    let : Algebra (IntegersAtPrime p) (B : Type u) :=
-      ((algebraMap A (B : Type u)).comp (algebraMap (IntegersAtPrime p) A)).toAlgebra
+    let : Algebra (DividedPowers.IntegersAtPrime p) (B : Type u) :=
+      ((algebraMap A (B : Type u)).comp (algebraMap (DividedPowers.IntegersAtPrime p) A)).toAlgebra
     exact ⟨isSquareZero_baseCompleted A B p M nabla hint,
       isSquareZero_genuineCompleted A B p lam hp hpnil M nabla hint,
       genuineCompletedComparison_comm A B p lam hp hpnil M nabla,
@@ -841,3 +842,5 @@ end Main
 end PthRootExtension
 
 end Crystalline
+end
+end Stacks

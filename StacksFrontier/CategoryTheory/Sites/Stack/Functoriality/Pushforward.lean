@@ -25,12 +25,14 @@ inequivalent, and it is the strict one whose strongly cartesian morphisms are de
 
 @[expose] public section
 
+namespace Stacks
 namespace CategoryTheory
+open scoped _root_.CategoryTheory
 
 universe v₁ v₂ v₃ u₁ u₂ u₃
 
-variable {𝒞 : Type u₁} [Category.{v₁} 𝒞] {𝒟 : Type u₂} [Category.{v₂} 𝒟]
-  {𝒮 : Type u₃} [Category.{v₃} 𝒮]
+variable {𝒞 : Type u₁} [CategoryTheory.Category.{v₁} 𝒞] {𝒟 : Type u₂} [CategoryTheory.Category.{v₂} 𝒟]
+  {𝒮 : Type u₃} [CategoryTheory.Category.{v₃} 𝒮]
 
 /-- An object of the strict pullback `u^p𝒮` of `u : 𝒞 ⥤ 𝒟` and `p : 𝒮 ⥤ 𝒟`: a pair
 `(U, y)` of an object `U` of `𝒞` and an object `y` of `𝒮` with `p y = u U`. -/
@@ -55,7 +57,7 @@ structure Hom (X Y : StrictPullback u p) where
   /-- The `𝒮`-component `β : y ⟶ y'`. -/
   fib : X.fib ⟶ Y.fib
   /-- `β` lies over `a`, on the nose. -/
-  over : p.map fib = eqToHom X.over ≫ u.map base ≫ eqToHom Y.over.symm
+  over : p.map fib = CategoryTheory.eqToHom X.over ≫ u.map base ≫ CategoryTheory.eqToHom Y.over.symm
 
 /-- The identity morphism of `u^p𝒮`, the pair of identities. -/
 @[simps]
@@ -69,10 +71,10 @@ def Hom.id (X : StrictPullback u p) : Hom X X where
 def Hom.comp {X Y Z : StrictPullback u p} (f : Hom X Y) (g : Hom Y Z) : Hom X Z where
   base := f.base ≫ g.base
   fib := f.fib ≫ g.fib
-  over := by rw [Functor.map_comp, f.over, g.over, Functor.map_comp]; simp
+  over := by rw [CategoryTheory.Functor.map_comp, f.over, g.over, CategoryTheory.Functor.map_comp]; simp
 
 /-- `u^p𝒮` is a category, with componentwise identities and composition. -/
-instance instCategory : Category (StrictPullback u p) where
+instance instCategory : CategoryTheory.Category (StrictPullback u p) where
   Hom := Hom
   id := Hom.id
   comp := Hom.comp
@@ -104,7 +106,7 @@ def structureFunctor (u : 𝒞 ⥤ 𝒟) (p : 𝒮 ⥤ 𝒟) : StrictPullback u 
 /-- Every morphism of `u^p𝒮` lies over its own `𝒞`-component. -/
 lemma isHomLift_hom {X Y : StrictPullback u p} (f : X ⟶ Y) :
     (structureFunctor u p).IsHomLift f.base f :=
-  IsHomLift.map (p := structureFunctor u p) f
+  CategoryTheory.IsHomLift.map (p := structureFunctor u p) f
 
 /-- The `𝒞`-component of a morphism of `u^p𝒮` is the only morphism of `𝒞` it lies over. -/
 lemma base_eq {X Y : StrictPullback u p} (a : X.base ⟶ Y.base) (f : X ⟶ Y)
@@ -112,35 +114,35 @@ lemma base_eq {X Y : StrictPullback u p} (a : X.base ⟶ Y.base) (f : X ⟶ Y)
   -- `IsHomLift.fac'` states this with `eqToHom`s on both sides whose proofs are of
   -- `(structureFunctor u p).obj X = X.base`, i.e. of `X.base = X.base`; spelling them as `rfl`
   -- lets `simp` erase them.
-  have h : f.base = eqToHom (rfl : X.base = X.base) ≫ a ≫ eqToHom (rfl : Y.base = Y.base) :=
-    IsHomLift.fac' (structureFunctor u p) a f
+  have h : f.base = CategoryTheory.eqToHom (rfl : X.base = X.base) ≫ a ≫ CategoryTheory.eqToHom (rfl : Y.base = Y.base) :=
+    CategoryTheory.IsHomLift.fac' (structureFunctor u p) a f
   simpa using h
 
 /-- A morphism of `u^p𝒮` lying over `a` has `𝒮`-component lying over the corresponding
 morphism `p y ⟶ p y'`. -/
 private lemma isHomLift_fib {X Y : StrictPullback u p} (a : X.base ⟶ Y.base) (f : X ⟶ Y)
     [(structureFunctor u p).IsHomLift a f] :
-    p.IsHomLift (eqToHom X.over ≫ u.map a ≫ eqToHom Y.over.symm) f.fib :=
-  IsHomLift.of_fac' p _ _ rfl rfl (by simp [f.over, base_eq a f])
+    p.IsHomLift (CategoryTheory.eqToHom X.over ≫ u.map a ≫ CategoryTheory.eqToHom Y.over.symm) f.fib :=
+  CategoryTheory.IsHomLift.of_fac' p _ _ rfl rfl (by simp [f.over, base_eq a f])
 
 /-- The universal property of a morphism of `u^p𝒮` whose `𝒮`-component is strongly
 cartesian: a morphism into its codomain factors uniquely through it once a factorization of
 the `𝒞`-components is given. -/
 private lemma existsUnique_of_fib {X Y : StrictPullback u p} (f : X ⟶ Y)
-    (hβ : p.IsStronglyCartesian (eqToHom X.over ≫ u.map f.base ≫ eqToHom Y.over.symm) f.fib)
+    (hβ : p.IsStronglyCartesian (CategoryTheory.eqToHom X.over ≫ u.map f.base ≫ CategoryTheory.eqToHom Y.over.symm) f.fib)
     {Z : StrictPullback u p} (a : Z.base ⟶ X.base) (g : Z ⟶ Y)
     [hg : (structureFunctor u p).IsHomLift (a ≫ f.base) g] :
     ∃! h : Z ⟶ X, (structureFunctor u p).IsHomLift a h ∧ h ≫ f = g := by
   have hgbase : g.base = a ≫ f.base := base_eq _ g
-  have : p.IsHomLift ((eqToHom Z.over ≫ u.map a ≫ eqToHom X.over.symm) ≫
-      eqToHom X.over ≫ u.map f.base ≫ eqToHom Y.over.symm) g.fib := by
+  have : p.IsHomLift ((CategoryTheory.eqToHom Z.over ≫ u.map a ≫ CategoryTheory.eqToHom X.over.symm) ≫
+      CategoryTheory.eqToHom X.over ≫ u.map f.base ≫ CategoryTheory.eqToHom Y.over.symm) g.fib := by
     convert isHomLift_fib (a ≫ f.base) g using 1
     simp
   obtain ⟨δ, ⟨hδ, hδ_comp⟩, hδ_uniq⟩ :=
-    hβ.universal_property' (eqToHom Z.over ≫ u.map a ≫ eqToHom X.over.symm) g.fib
-  have hδ_map : p.map δ = eqToHom Z.over ≫ u.map a ≫ eqToHom X.over.symm := by
+    hβ.universal_property' (CategoryTheory.eqToHom Z.over ≫ u.map a ≫ CategoryTheory.eqToHom X.over.symm) g.fib
+  have hδ_map : p.map δ = CategoryTheory.eqToHom Z.over ≫ u.map a ≫ CategoryTheory.eqToHom X.over.symm := by
     have := hδ
-    simpa using IsHomLift.fac' p (eqToHom Z.over ≫ u.map a ≫ eqToHom X.over.symm) δ
+    simpa using CategoryTheory.IsHomLift.fac' p (CategoryTheory.eqToHom Z.over ≫ u.map a ≫ CategoryTheory.eqToHom X.over.symm) δ
   refine ⟨⟨a, δ, hδ_map⟩, ⟨isHomLift_hom ⟨a, δ, hδ_map⟩, Hom.ext hgbase.symm hδ_comp⟩, ?_⟩
   rintro h ⟨_, hh⟩
   have hh_base : h.base = a := base_eq a h
@@ -151,10 +153,10 @@ private lemma existsUnique_of_fib {X Y : StrictPullback u p} (f : X ⟶ Y)
 /-- A morphism of `u^p𝒮` is strongly cartesian over `𝒞` as soon as its `𝒮`-component is
 strongly cartesian over `𝒟`. -/
 lemma isStronglyCartesian_of_fib {X Y : StrictPullback u p} (f : X ⟶ Y)
-    (hβ : p.IsStronglyCartesian (eqToHom X.over ≫ u.map f.base ≫ eqToHom Y.over.symm) f.fib) :
+    (hβ : p.IsStronglyCartesian (CategoryTheory.eqToHom X.over ≫ u.map f.base ≫ CategoryTheory.eqToHom Y.over.symm) f.fib) :
     (structureFunctor u p).IsStronglyCartesian f.base f :=
   have := isHomLift_hom f
-  Functor.IsStronglyCartesian.mk fun a g hg ↦ existsUnique_of_fib (hg := hg) f hβ a g
+  CategoryTheory.Functor.IsStronglyCartesian.mk fun a g hg ↦ existsUnique_of_fib (hg := hg) f hβ a g
 
 /-- **Stacks 04WB**.
 If `p : 𝒮 ⥤ 𝒟` is a fibred category, then so is the pushforward `u^p𝒮 ⥤ 𝒞` along any
@@ -162,13 +164,13 @@ functor `u : 𝒞 ⥤ 𝒟`. -/
 @[stacks 04WB]
 theorem isFibered_structureFunctor (u : 𝒞 ⥤ 𝒟) (p : 𝒮 ⥤ 𝒟) [p.IsFibered] :
     (structureFunctor u p).IsFibered := by
-  refine Functor.IsFibered.of_exists_isStronglyCartesian fun Y U a ↦ ?_
-  obtain ⟨y, β, _⟩ := Functor.IsPreFibered.exists_isCartesian' (p := p) (a := Y.fib)
-    (u.map a ≫ eqToHom Y.over.symm)
-  have hβs : p.IsStronglyCartesian (u.map a ≫ eqToHom Y.over.symm) β := inferInstance
-  have hy : p.obj y = u.obj U := IsHomLift.domain_eq p (u.map a ≫ eqToHom Y.over.symm) β
-  have hover : p.map β = eqToHom hy ≫ u.map a ≫ eqToHom Y.over.symm := by
-    rw [IsHomLift.fac' p (u.map a ≫ eqToHom Y.over.symm) β]; simp
+  refine CategoryTheory.Functor.IsFibered.of_exists_isStronglyCartesian fun Y U a ↦ ?_
+  obtain ⟨y, β, _⟩ := CategoryTheory.Functor.IsPreFibered.exists_isCartesian' (p := p) (a := Y.fib)
+    (u.map a ≫ CategoryTheory.eqToHom Y.over.symm)
+  have hβs : p.IsStronglyCartesian (u.map a ≫ CategoryTheory.eqToHom Y.over.symm) β := inferInstance
+  have hy : p.obj y = u.obj U := CategoryTheory.IsHomLift.domain_eq p (u.map a ≫ CategoryTheory.eqToHom Y.over.symm) β
+  have hover : p.map β = CategoryTheory.eqToHom hy ≫ u.map a ≫ CategoryTheory.eqToHom Y.over.symm := by
+    rw [CategoryTheory.IsHomLift.fac' p (u.map a ≫ CategoryTheory.eqToHom Y.over.symm) β]; simp
   let X : StrictPullback u p := ⟨U, y, hy⟩
   let f : X ⟶ Y := ⟨a, β, hover⟩
   exact ⟨X, f, isStronglyCartesian_of_fib f
@@ -185,15 +187,16 @@ Notation: for a morphism of sites `f : 𝒟 → 𝒞` given by a continuous func
 and the continuity of `u` play no role in the construction; they are the data of `f`, which
 is what this notation names. -/
 @[stacks 04WE]
-def pushforwardFibredCategory (J : GrothendieckTopology 𝒞) (K : GrothendieckTopology 𝒟)
+def pushforwardFibredCategory (J : CategoryTheory.GrothendieckTopology 𝒞) (K : CategoryTheory.GrothendieckTopology 𝒟)
     (u : 𝒞 ⥤ 𝒟) [u.IsContinuous J K] (p : 𝒮 ⥤ 𝒟) [p.IsFibered] :
     StrictPullback u p ⥤ 𝒞 :=
   StrictPullback.structureFunctor u p
 
 /-- The pushforward `f_*𝒮` is a fibred category over `𝒞`. -/
-theorem isFibered_pushforwardFibredCategory (J : GrothendieckTopology 𝒞)
-    (K : GrothendieckTopology 𝒟) (u : 𝒞 ⥤ 𝒟) [u.IsContinuous J K] (p : 𝒮 ⥤ 𝒟) [p.IsFibered] :
+theorem isFibered_pushforwardFibredCategory (J : CategoryTheory.GrothendieckTopology 𝒞)
+    (K : CategoryTheory.GrothendieckTopology 𝒟) (u : 𝒞 ⥤ 𝒟) [u.IsContinuous J K] (p : 𝒮 ⥤ 𝒟) [p.IsFibered] :
     (pushforwardFibredCategory J K u p).IsFibered :=
   StrictPullback.isFibered_structureFunctor u p
 
 end CategoryTheory
+end Stacks

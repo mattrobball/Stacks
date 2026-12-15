@@ -49,13 +49,15 @@ the levels and the limit, a size device which
 * [Stacks Project, Tag 09YQ](https://stacks.math.columbia.edu/tag/09YQ)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits AlgebraicGeometry
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.AlgebraicGeometry
 
 universe u
 
 namespace AlgebraicGeometry.Scheme
+open scoped _root_.AlgebraicGeometry.Scheme
 
 open Stacks.EtaleCohomology Stacks.EtaleCohomology.SmallEtaleLimitCohomology
 
@@ -122,3 +124,4 @@ theorem etaleCohomologicalDimension_le_iSup_of_isLimit_of_isDirected
 end AlgebraicGeometry.Scheme
 
 end
+end Stacks

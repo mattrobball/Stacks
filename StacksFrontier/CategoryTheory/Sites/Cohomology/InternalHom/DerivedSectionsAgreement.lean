@@ -69,9 +69,10 @@ carry; that two constructions of it agree is a claim the source text does not ma
 * [Stacks Project, Tag 0A96](https://stacks.math.columbia.edu/tag/0A96)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits AlgebraicGeometry Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.AlgebraicGeometry Opposite
 open Stacks.Cohomology.ModuleSections
 
 universe u
@@ -233,3 +234,4 @@ theorem derivedSheafHomGlobalSectionsEquiv_eq_of_isKFlat
 end AlgebraicGeometry.RingedSite
 
 end
+end Stacks

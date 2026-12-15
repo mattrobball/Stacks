@@ -72,9 +72,10 @@ unfolded.
 * [Stacks Project, Tag 0GMT](https://stacks.math.columbia.edu/tag/0GMT)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Functor CategoryTheory.MonoidalCategory StacksDraft.DerivedHom
+open _root_.CategoryTheory _root_.CategoryTheory.Functor _root_.CategoryTheory.MonoidalCategory StacksDraft.DerivedHom
 open CochainComplex.DerivedTensor
 open CochainComplex.DerivedExtensionScalars
 open CochainComplex.ExtendScalars
@@ -216,8 +217,8 @@ theorem tensorBaseChangeMor_eq_of_valued_prefix
       (_he : IsTensorBaseChangeIso.{uR, uA, max uR uA uM} f K L e)
       (c₀ : ((ModuleCat.extendScalars.{max uR uA uM, max uR uA uM,
           max uR uA uM} f').mapHomologicalComplex (ComplexShape.up ℤ)).obj K₀ ⟶ ZZ)
-      (_hc₀ : ((ModuleCat.extendRestrictScalarsAdj.{max uR uA uM} f').mapHomologicalComplex
-              (ComplexShape.up ℤ)).unit.app K₀ ≫
+      (_hc₀ : ((CategoryTheory.Adjunction.mapHomologicalComplex (ModuleCat.extendRestrictScalarsAdj.{max uR uA uM} f')
+              (ComplexShape.up ℤ))).unit.app K₀ ≫
           ((ModuleCat.restrictScalars.{max uR uA uM} f').mapHomologicalComplex
             (ComplexShape.up ℤ)).map c₀ =
         (_root_.Stacks.DerivedHom.BaseChange.scalarLiftExtendUnitChain.{uR, uA, uM} f L :
@@ -250,7 +251,7 @@ theorem tensorBaseChangeMor_eq_of_valued_prefix
             (T.alphaB.app K₀ ≫ DerivedCategory.Q.map c₀)) ≫
           (_root_.Stacks.DerivedHom.BaseChange.scalarLiftQObjIso.{uA,
             max uR uA uM} A YP).inv) ≫
-        S.functor.map (inv (comparison.app L))
+        S.functor.map (CategoryTheory.inv (comparison.app L))
       ∀ (w : ((ModuleCat.restrictScalars.{max uR uA uM}
             (ULift.ringEquiv : ULift.{max uR uA uM} R ≃+* R).toRingHom).mapHomologicalComplex
           (ComplexShape.up ℤ)).obj K ⟶
@@ -265,8 +266,8 @@ theorem tensorBaseChangeMor_eq_of_valued_prefix
         CochainComplex.HomComplexR (ULift.{max uR uA uM} A)
           ((CochainComplex.extendScalarsLarge.{max uR uA uM, max uR uA uM,
             max uR uA uM} f').obj K₀) J)
-      (_hw : w = ((ModuleCat.extendRestrictScalarsAdj.{max uR uA uM} f').mapHomologicalComplex
-            (ComplexShape.up ℤ)).unit.app (((ModuleCat.restrictScalars.{max uR uA uM}
+      (_hw : w = ((CategoryTheory.Adjunction.mapHomologicalComplex (ModuleCat.extendRestrictScalarsAdj.{max uR uA uM} f')
+            (ComplexShape.up ℤ))).unit.app (((ModuleCat.restrictScalars.{max uR uA uM}
             (ULift.ringEquiv : ULift.{max uR uA uM} R ≃+* R).toRingHom).mapHomologicalComplex
           (ComplexShape.up ℤ)).obj K) ≫
           (CochainComplex.restrictScalarsLarge.{max uR uA uM, max uR uA uM,
@@ -312,8 +313,8 @@ theorem tensorBaseChangeMor_eq_of_valued_prefix
                   (_root_.Stacks.DerivedHom.BaseChange.kFlat_scalarLift.{uR,
                     max uR uA uM} R L hL)).hom ≫
                 DerivedCategory.Q.map
-                    (((ModuleCat.extendRestrictScalarsAdj.{max uR uA uM}
-                            f').mapHomologicalComplex (ComplexShape.up ℤ)).unit.app
+                    (((CategoryTheory.Adjunction.mapHomologicalComplex (ModuleCat.extendRestrictScalarsAdj.{max uR uA uM}
+                            f') (ComplexShape.up ℤ))).unit.app
                         ((((ModuleCat.restrictScalars.{max uR uA uM}
             (ULift.ringEquiv : ULift.{max uR uA uM} R ≃+* R).toRingHom).mapHomologicalComplex
           (ComplexShape.up ℤ)).obj K) ⊗ K₀) ≫
@@ -335,8 +336,8 @@ theorem tensorBaseChangeMor_eq_of_valued_prefix
             U.map (F.map (derivedTensor_comparison.{uR, max uR uA uM} R K L hL).hom)) ≫
           U.map (comparison.app (tensorComplex.{uR, max uR uA uM} K L)) =
         DerivedCategory.Q.map
-            (((ModuleCat.extendRestrictScalarsAdj.{max uR uM, uR, uA} f).mapHomologicalComplex
-              (ComplexShape.up ℤ)).unit.app (tensorComplex.{uR, max uR uA uM} K L)) ≫
+            (((CategoryTheory.Adjunction.mapHomologicalComplex (ModuleCat.extendRestrictScalarsAdj.{max uR uM, uR, uA} f)
+              (ComplexShape.up ℤ))).unit.app (tensorComplex.{uR, max uR uA uM} K L)) ≫
           (ModuleCat.restrictScalars.{max uR uA uM, uR,
               uA} f).mapDerivedCategoryFactors.inv.app
             (((ModuleCat.extendScalars.{uR, uA, max uR uA uM} f).mapHomologicalComplex
@@ -370,3 +371,4 @@ theorem tensorBaseChangeMor_eq_of_valued_prefix
 end Dualizing
 
 end
+end Stacks

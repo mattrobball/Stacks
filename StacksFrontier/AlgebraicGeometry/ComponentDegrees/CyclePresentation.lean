@@ -68,7 +68,7 @@ theorem mem_genericPointsOne_iff_relativeDimension_eq_one {X : Scheme.{u}}
     (hx : x ∈ genericPoints X) :
     x ∈ genericPointsOne X ↔
       relativeDimension (fieldChowSituation k).dimensionFunction p x = 1 := by
-  have hZint : IsIntegral
+  have hZint : AlgebraicGeometry.IsIntegral
       (Scheme.IdealSheafData.vanishingIdeal (Closeds.closure ({x} : Set X))).subscheme :=
     Scheme.IdealSheafData.isIntegral_subscheme_vanishingIdeal_closure x
   have htop := Stacks.Chow.topologicalKrullDim_eq_relativeDimension_toNat (fieldChowSituation k)

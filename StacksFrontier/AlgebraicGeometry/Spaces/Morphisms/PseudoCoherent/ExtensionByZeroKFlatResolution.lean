@@ -29,6 +29,7 @@ and 06YR.
 * `AlgebraicGeometry.Space.exists_quasiIso_isKFlat_extensionByZero`.
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasWeakSheafify
 attribute [local instance]
   AlgebraicGeometry.Space.smallEtaleRingedSite_isContinuous_smallEtalePostcomp
@@ -36,13 +37,14 @@ attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsL
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 attribute [local instance] Stacks.hasSheafCompose_forget₂_commRingCat
 attribute [local instance] Stacks.SheafOfModules.KFlatResolution.hasTotal_ofSize
@@ -164,3 +166,5 @@ theorem exists_quasiIso_isKFlat_extensionByZero
 end
 
 end AlgebraicGeometry.Space
+end
+end Stacks

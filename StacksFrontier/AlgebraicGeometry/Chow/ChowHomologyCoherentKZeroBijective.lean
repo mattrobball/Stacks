@@ -103,7 +103,7 @@ theorem exists_zsmul_eq_zero_of_one_tmul_eq_zero {A : Type*} [AddCommGroup A] {a
 is bounded above: every point specializes from the generic point of one of the finitely many
 irreducible components, and `δ_{X/S}` only drops along a specialization. -/
 theorem exists_relativeDimension_le (C : ChowSituation.{u}) {X : Scheme.{u}} (f : X ⟶ C.S)
-    [LocallyOfFiniteType f] [IsNoetherian X] :
+    [LocallyOfFiniteType f] [AlgebraicGeometry.IsNoetherian X] :
     ∃ hi : ℤ, ∀ x : X, relativeDimension C.dimensionFunction f x ≤ hi := by
   classical
   let g : Set X → ℤ := fun W =>
@@ -123,7 +123,7 @@ theorem exists_relativeDimension_le (C : ChowSituation.{u}) {X : Scheme.{u}} (f 
     _ ≤ hi := hhi ⟨W, hW, rfl⟩
 
 variable (C : ChowSituation.{u}) {X : Scheme.{u}} (f : X ⟶ C.S) [LocallyOfFiniteType f]
-  [IsNoetherian X]
+  [AlgebraicGeometry.IsNoetherian X]
 
 /-! ### The two conditions of the proof of Proposition 42.57.1 -/
 
@@ -131,7 +131,7 @@ variable (C : ChowSituation.{u}) {X : Scheme.{u}} (f : X ⟶ C.S) [LocallyOfFini
 `ch : K'₀(X) ⟶ CH_*(X) ⊗ 𝐐`: the class of a coherent module whose support has delta-dimension
 at most `j` is sent into `⨁_{j' ≤ j} CH_{j'}(X) ⊗ 𝐐`. -/
 def IsDimensionTriangular
-    (ch : CoherentKZero X →+ DirectSum ℤ fun j => TensorProduct ℤ ℚ (chowGroup C f j)) : Prop :=
+    (ch : AlgebraicGeometry.CoherentKZero X →+ DirectSum ℤ fun j => TensorProduct ℤ ℚ (chowGroup C f j)) : Prop :=
   ∀ (j j' : ℤ) (F : CoherentModulesDimLE C f j), j < j' → ch (KZero.mk _ F.obj) j' = 0
 
 /-- **Condition (2) of the proof of Stacks 0FEW** for a homomorphism
@@ -140,22 +140,22 @@ the degree `k` part of the image of `[𝒪_Z]` is the class of `[Z]`. The integr
 subschemes of `X` are those attached to the points of `X`, `Z` being the reduced induced
 structure on the closure of its generic point. -/
 def IsDiagonalOnIntegral
-    (ch : CoherentKZero X →+ DirectSum ℤ fun j => TensorProduct ℤ ℚ (chowGroup C f j)) : Prop :=
+    (ch : AlgebraicGeometry.CoherentKZero X →+ DirectSum ℤ fun j => TensorProduct ℤ ℚ (chowGroup C f j)) : Prop :=
   ∀ (k : ℤ) (x : X) (hx : relativeDimension C.dimensionFunction f x = k),
     ch (KZero.mk _ (integralComponentDimLE C f k x hx).obj) k =
       (1 : ℚ) ⊗ₜ[ℤ] QuotientAddGroup.mk' (rationalEquivalences C f k)
         (cycleAssociatedToClosedSubscheme C f (integralComponentAt x).subschemeι k)
 
 variable {C f}
-variable (ch : CoherentKZero X →+ DirectSum ℤ fun j => TensorProduct ℤ ℚ (chowGroup C f j))
+variable (ch : AlgebraicGeometry.CoherentKZero X →+ DirectSum ℤ fun j => TensorProduct ℤ ℚ (chowGroup C f j))
 
 omit [AlgebraicGeometry.IsNoetherian X] in
 /-- Condition (1) extends from the generators of `F_k K'₀(X)` to all of it. -/
 theorem IsDimensionTriangular.apply_eq_zero (h1 : IsDimensionTriangular C f ch) {k j : ℤ}
-    (hkj : k < j) {z : CoherentKZero X} (hz : z ∈ coherentKZeroFiltration C f k) : ch z j = 0 := by
+    (hkj : k < j) {z : AlgebraicGeometry.CoherentKZero X} (hz : z ∈ coherentKZeroFiltration C f k) : ch z j = 0 := by
   have hker := coherentKZeroFiltration_le_ker C f
     ({ toFun := fun w => ch w j, map_zero' := by simp, map_add' := fun a b => by simp } :
-      CoherentKZero X →+ TensorProduct ℤ ℚ (chowGroup C f j)) k
+      AlgebraicGeometry.CoherentKZero X →+ TensorProduct ℤ ℚ (chowGroup C f j)) k
     (fun F => h1 k j F hkj) hz
   simpa using hker
 
@@ -245,13 +245,13 @@ theorem surjective_liftBaseChange (h1 : IsDimensionTriangular C f ch)
     induction m with
     | tmul q α =>
       obtain ⟨x, hx⟩ := toGradedCoherentKZero_surjective C f k (chowToGradedCoherentKZero C f k α)
-      refine ⟨q ⊗ₜ[ℤ] (x : CoherentKZero X), ?_, fun j hj => ?_⟩
+      refine ⟨q ⊗ₜ[ℤ] (x : AlgebraicGeometry.CoherentKZero X), ?_, fun j hj => ?_⟩
       · rw [LinearMap.liftBaseChange_tmul]
-        change q • (ch (x : CoherentKZero X)) k = _
+        change q • (ch (x : AlgebraicGeometry.CoherentKZero X)) k = _
         rw [apply_self_eq_of_toGradedCoherentKZero_eq ch h1 h2 k α x hx, TensorProduct.smul_tmul',
           smul_eq_mul, mul_one]
       · rw [LinearMap.liftBaseChange_tmul]
-        change q • (ch (x : CoherentKZero X)) j = 0
+        change q • (ch (x : AlgebraicGeometry.CoherentKZero X)) j = 0
         rw [h1.apply_eq_zero ch hj x.property, smul_zero]
     | add a b ha hb =>
       obtain ⟨v, hv1, hv2⟩ := ha
@@ -279,13 +279,13 @@ theorem coherentKZeroFiltration_eq_bot (lo : ℤ)
 `ch` has a nonzero multiple in `F_{k-1} K'₀(X)`. Its class in `gr_k K'₀(X)` is the image of a
 cycle class `β` with `1 ⊗ β = 0`, so a nonzero multiple of `β`, hence of the class, vanishes. -/
 theorem exists_zsmul_mem_pred_of_apply_eq_zero (h1 : IsDimensionTriangular C f ch)
-    (h2 : IsDiagonalOnIntegral C f ch) {k : ℤ} {a : CoherentKZero X}
+    (h2 : IsDiagonalOnIntegral C f ch) {k : ℤ} {a : AlgebraicGeometry.CoherentKZero X}
     (ha : a ∈ coherentKZeroFiltration C f k) (hch : ch a = 0) :
     ∃ m : ℤ, m ≠ 0 ∧ m • a ∈ coherentKZeroFiltration C f (k - 1) := by
   obtain ⟨β, hβ⟩ :=
     chowToGradedCoherentKZero_surjective C f k (toGradedCoherentKZero C f k ⟨a, ha⟩)
   have hdiag := apply_self_eq_of_toGradedCoherentKZero_eq ch h1 h2 k β ⟨a, ha⟩ hβ.symm
-  rw [show ((⟨a, ha⟩ : coherentKZeroFiltration C f k) : CoherentKZero X) = a from rfl, hch,
+  rw [show ((⟨a, ha⟩ : coherentKZeroFiltration C f k) : AlgebraicGeometry.CoherentKZero X) = a from rfl, hch,
     DirectSum.zero_apply] at hdiag
   obtain ⟨m, hm, hmβ⟩ := exists_zsmul_eq_zero_of_one_tmul_eq_zero hdiag.symm
   refine ⟨m, hm, ?_⟩
@@ -300,7 +300,7 @@ down is `Stacks.Chow.exists_zsmul_mem_pred_of_apply_eq_zero`. No lower bound on 
 used. -/
 theorem exists_zsmul_mem_coherentKZeroFiltration_of_apply_eq_zero
     (h1 : IsDimensionTriangular C f ch) (h2 : IsDiagonalOnIntegral C f ch)
-    {a : CoherentKZero X} (ha : ch a = 0) (k : ℤ) :
+    {a : AlgebraicGeometry.CoherentKZero X} (ha : ch a = 0) (k : ℤ) :
     ∃ m : ℤ, m ≠ 0 ∧ m • a ∈ coherentKZeroFiltration C f k := by
   obtain ⟨hi, hhi⟩ := exists_relativeDimension_le C f
   have key : ∀ n : ℕ, ∃ m : ℤ, m ≠ 0 ∧ m • a ∈ coherentKZeroFiltration C f (hi - n) := by
@@ -328,7 +328,7 @@ theorem exists_zsmul_mem_coherentKZeroFiltration_of_apply_eq_zero
 theorem exists_zsmul_eq_zero_of_apply_eq_zero (h1 : IsDimensionTriangular C f ch)
     (h2 : IsDiagonalOnIntegral C f ch)
     (lo : ℤ) (hlo : ∀ x : X, lo ≤ relativeDimension C.dimensionFunction f x)
-    (a : CoherentKZero X) (ha : ch a = 0) : ∃ m : ℤ, m ≠ 0 ∧ m • a = 0 := by
+    (a : AlgebraicGeometry.CoherentKZero X) (ha : ch a = 0) : ∃ m : ℤ, m ≠ 0 ∧ m • a = 0 := by
   obtain ⟨m, hm, hma⟩ :=
     exists_zsmul_mem_coherentKZeroFiltration_of_apply_eq_zero ch h1 h2 ha (lo - 1)
   rw [coherentKZeroFiltration_eq_bot lo hlo] at hma
@@ -338,10 +338,10 @@ omit [AlgebraicGeometry.IsNoetherian X] in
 /-- `ch` becomes injective after tensoring the source with `𝐐` as soon as every element killed
 by `ch` is torsion: an element of `𝐐 ⊗ K'₀(X)` is `s⁻¹ ⊗ a` for an integer `s ≠ 0`. -/
 theorem injective_liftBaseChange_of_torsion
-    (htors : ∀ a : CoherentKZero X, ch a = 0 → ∃ m : ℤ, m ≠ 0 ∧ m • a = 0) :
+    (htors : ∀ a : AlgebraicGeometry.CoherentKZero X, ch a = 0 → ∃ m : ℤ, m ≠ 0 ∧ m • a = 0) :
     Function.Injective (ch.toIntLinearMap.liftBaseChange ℚ) := by
   refine (injective_iff_map_eq_zero _).2 fun z hz => ?_
-  let g := TensorProduct.mk ℤ ℚ (CoherentKZero X) 1
+  let g := TensorProduct.mk ℤ ℚ (AlgebraicGeometry.CoherentKZero X) 1
   obtain ⟨⟨a, s⟩, rfl⟩ := IsLocalizedModule.mk'_surjective (nonZeroDivisors ℤ) g z
   rw [Function.uncurry_apply_pair] at hz ⊢
   have hs : (s : ℤ) • IsLocalizedModule.mk' g a s = g a := IsLocalizedModule.mk'_cancel' _ _ _
@@ -366,7 +366,7 @@ with a nonzero multiple in every `F_k K'₀(X)` is torsion. By
 well, so this is the whole content of injectivity in Stacks 0FEW. -/
 theorem injective_liftBaseChange_of_separated (h1 : IsDimensionTriangular C f ch)
     (h2 : IsDiagonalOnIntegral C f ch)
-    (hsep : ∀ a : CoherentKZero X,
+    (hsep : ∀ a : AlgebraicGeometry.CoherentKZero X,
       (∀ k : ℤ, ∃ m : ℤ, m ≠ 0 ∧ m • a ∈ coherentKZeroFiltration C f k) →
         ∃ m : ℤ, m ≠ 0 ∧ m • a = 0) :
     Function.Injective (ch.toIntLinearMap.liftBaseChange ℚ) :=
@@ -410,7 +410,7 @@ rational combination of the classes of integral closed subschemes of `Z` other t
 source obtains this from Lemma 42.50.8 (Stacks 0FB7), which puts the image of `[𝒪_Z]` in the image
 of `CH_*(Z) ⟶ CH_*(X)`, and from the computation of its degree `k` part. -/
 def HasLeadingTermOnIntegral
-    (ch : CoherentKZero X →+ DirectSum ℤ fun j => TensorProduct ℤ ℚ (chowGroup C f j)) : Prop :=
+    (ch : AlgebraicGeometry.CoherentKZero X →+ DirectSum ℤ fun j => TensorProduct ℤ ℚ (chowGroup C f j)) : Prop :=
   ∀ x : X, ch (KZero.mk _ (integralComponentDimLE C f _ x rfl).obj) -
       integralComponentRationalClass C f x ∈
     Submodule.span ℚ (integralComponentRationalClass C f '' (closure {x} \ {x}))

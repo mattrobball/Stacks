@@ -100,13 +100,15 @@ the source calls `D` in the first assertion is called `E`.
 * [Stacks Project, Tag 0847](https://stacks.math.columbia.edu/tag/0847)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory TopologicalSpace
+open _root_.CategoryTheory _root_.TopologicalSpace
 
 universe w w' v u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] pointTopology
 
@@ -141,7 +143,7 @@ theorem integralClosedSubspaceRestrictSection_ne_zero_of_not_le
   obtain ⟨g, hg⟩ := (modulePullbackSections_eq_zero_iff_exists_comp_eq_zeroScheme D.site D.base
     D.base_mem ⟨X, hp.1⟩ ⟨W.subspace.toFunctor, W.isClosedSubspace.1⟩ L hL s
     (closedSubspaceHom D.site D.base D.base_mem hp.1 W.subspace W.isClosedSubspace)).1 h0
-  exact hWE (Subfunctor.le_of_comp_eq_ι g.hom (congrArg (fun f => f.hom) hg))
+  exact hWE (CategoryTheory.Subfunctor.le_of_comp_eq_ι g.hom (congrArg (fun f => f.hom) hg))
 
 include hL in
 /-- **`[W ×_X Z(s)]_k` is the Weil divisor of `s|_W`.** Let `W ⊆ X` be an integral closed
@@ -516,3 +518,4 @@ theorem sectionCartierIntersection_canonicalSection_eq_canonicalFirstChernCap
 end AlgebraicGeometry.Space
 
 end
+end Stacks

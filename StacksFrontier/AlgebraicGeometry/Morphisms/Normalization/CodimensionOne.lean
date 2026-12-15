@@ -73,9 +73,10 @@ of `isDiscreteValuationRing_tfae` (Tag 00PD).
 * [Stacks Project, Tag 0BXB](https://stacks.math.columbia.edu/tag/0BXB)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits TopologicalSpace Topology
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.TopologicalSpace _root_.Topology
 
 universe u
 
@@ -206,18 +207,19 @@ private theorem Ideal.exists_mem_forall_notMem_minimalPrimes {A : Type u} [CommR
   exact ⟨a, ha, fun t ht hat => ha' (Set.mem_biUnion ht hat)⟩
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-! ### Generalizations of a point of codimension one -/
 
 /-- On a locally Noetherian scheme a proper generalization of a point whose local ring has Krull
 dimension one is the generic point of an irreducible component: coheight drops strictly along a
 nontrivial specialization, and coheight is the Krull dimension of the local ring. -/
-private lemma mem_genericPoints_of_specializes_of_ringKrullDim_stalk_eq_one {T : Scheme.{u}}
-    [IsLocallyNoetherian T] {x y : T} (hdim : ringKrullDim (T.presheaf.stalk x) = 1)
+private lemma mem_genericPoints_of_specializes_of_ringKrullDim_stalk_eq_one {T : AlgebraicGeometry.Scheme.{u}}
+    [AlgebraicGeometry.IsLocallyNoetherian T] {x y : T} (hdim : ringKrullDim (T.presheaf.stalk x) = 1)
     (hyx : y ⤳ x) (hne : y ≠ x) : y ∈ genericPoints T := by
   have hx : Order.coheight x = 1 := by
     have h : ((Order.coheight x : ℕ∞) : WithBot ℕ∞) = 1 := by
-      rw [← ringKrullDim_stalk_eq_coheight x]
+      rw [← AlgebraicGeometry.ringKrullDim_stalk_eq_coheight x]
       exact hdim
     exact_mod_cast h
   have hy : Order.coheight y = 0 :=
@@ -231,31 +233,31 @@ Nagata, and let `X'` be the normalization of `X` in `Y`. If the local ring of `X
 has Krull dimension one and the fibre of `Y ⟶ X'` over `x'` is empty, then that local ring is a
 discrete valuation ring. -/
 @[stacks 0BXB]
-theorem isDiscreteValuationRing_stalk_normalization_of_isEmpty_fiber {X Y : Scheme.{u}}
-    (f : Y ⟶ X) [LocallyOfFiniteType f] [QuasiCompact f] [IsReduced Y] (hX : IsNagataScheme X) :
-    haveI : IsLocallyNoetherian X :=
+theorem isDiscreteValuationRing_stalk_normalization_of_isEmpty_fiber {X Y : AlgebraicGeometry.Scheme.{u}}
+    (f : Y ⟶ X) [AlgebraicGeometry.LocallyOfFiniteType f] [AlgebraicGeometry.QuasiCompact f] [AlgebraicGeometry.IsReduced Y] (hX : IsNagataScheme X) :
+    haveI : AlgebraicGeometry.IsLocallyNoetherian X :=
       ((isNagataScheme_iff_isLocallyNoetherian_and_isUniversallyJapaneseScheme X).mp hX).1
     ∀ x' : f.normalization,
       ringKrullDim (f.normalization.presheaf.stalk x') = 1 →
       IsEmpty (f.toNormalization.fiber x') →
       ∃ _ : IsDomain (f.normalization.presheaf.stalk x'),
         IsDiscreteValuationRing (f.normalization.presheaf.stalk x') := by
-  have : IsLocallyNoetherian X :=
+  have : AlgebraicGeometry.IsLocallyNoetherian X :=
     ((isNagataScheme_iff_isLocallyNoetherian_and_isUniversallyJapaneseScheme X).mp hX).1
-  have : IsFinite f.fromNormalization := isFinite_fromNormalization_of_locallyOfFiniteType f hX
-  have : IsLocallyNoetherian f.normalization :=
-    LocallyOfFiniteType.isLocallyNoetherian f.fromNormalization
+  have : AlgebraicGeometry.IsFinite f.fromNormalization := isFinite_fromNormalization_of_locallyOfFiniteType f hX
+  have : AlgebraicGeometry.IsLocallyNoetherian f.normalization :=
+    AlgebraicGeometry.LocallyOfFiniteType.isLocallyNoetherian f.fromNormalization
   intro x' hdim hempty
   -- An affine chart `U` around `x'`, its sections `A`, the prime `p` of `x'` and the stalk `R`.
   let U : f.normalization.affineOpens :=
     ⟨(f.normalization.affineCover.f (f.normalization.affineCover.idx x')).opensRange,
-      isAffineOpen_opensRange (f.normalization.affineCover.f
+      AlgebraicGeometry.isAffineOpen_opensRange (f.normalization.affineCover.f
         (f.normalization.affineCover.idx x'))⟩
   let xU : U.val := ⟨x', f.normalization.affineCover.covers x'⟩
-  have : IsOpenImmersion U.property.fromSpec := U.property.isOpenImmersion_fromSpec
+  have : AlgebraicGeometry.IsOpenImmersion U.property.fromSpec := U.property.isOpenImmersion_fromSpec
   let R := f.normalization.presheaf.stalk x'
   let A := Γ(f.normalization, U.val)
-  have : IsNoetherianRing A := IsLocallyNoetherian.component_noetherian U
+  have : IsNoetherianRing A := AlgebraicGeometry.IsLocallyNoetherian.component_noetherian U
   let p := (U.property.primeIdealOf xU).asIdeal
   have : (U.property.primeIdealOf xU).asIdeal.IsPrime := (U.property.primeIdealOf xU).isPrime
   let _ : Algebra A R := TopCat.Presheaf.algebra_section_stalk f.normalization.presheaf xU
@@ -270,18 +272,18 @@ theorem isDiscreteValuationRing_stalk_normalization_of_isEmpty_fiber {X Y : Sche
   obtain ⟨a, ha, hav⟩ := Ideal.exists_mem_forall_notMem_minimalPrimes p hpnot
   -- The closed subscheme `V(a)` of the chart and the part of `Y` lying over it.
   let I : Ideal A := Ideal.span {a}
-  let jA : Spec (.of (A ⧸ I)) ⟶ Spec (.of A) :=
-    Spec.map (CommRingCat.ofHom (Ideal.Quotient.mk I))
-  let j : Spec (.of (A ⧸ I)) ⟶ f.normalization := jA ≫ U.property.fromSpec
+  let jA : AlgebraicGeometry.Spec (.of (A ⧸ I)) ⟶ AlgebraicGeometry.Spec (.of A) :=
+    AlgebraicGeometry.Spec.map (CommRingCat.ofHom (Ideal.Quotient.mk I))
+  let j : AlgebraicGeometry.Spec (.of (A ⧸ I)) ⟶ f.normalization := jA ≫ U.property.fromSpec
   let g : Y ⟶ f.normalization := f.toNormalization
   let q : pullback g j ⟶ f.normalization := pullback.snd g j ≫ j
-  have : QuasiCompact q := by infer_instance
+  have : AlgebraicGeometry.QuasiCompact q := by infer_instance
   -- `x'` is not in the closure of the image of that part.
   have hxnotcl : x' ∉ closure (Set.range q) := by
     intro hxcl
     have hxrange : x' ∈ Set.range q.imageι := by
       change x' ∈ Set.range q.ker.subschemeι
-      rw [Scheme.IdealSheafData.range_subschemeι]
+      rw [AlgebraicGeometry.Scheme.IdealSheafData.range_subschemeι]
       simpa [q.support_ker] using hxcl
     obtain ⟨z, hz⟩ := hxrange
     obtain ⟨w, hw⟩ := exists_specializes_of_image_point q z
@@ -340,11 +342,11 @@ theorem isDiscreteValuationRing_stalk_normalization_of_isEmpty_fiber {X Y : Sche
     have hzSpec0 : U.property.primeIdealOf zU ∈ PrimeSpectrum.zeroLocus {a} := by
       rw [← U.property.fromSpec_preimage_zeroLocus {a}]
       change U.property.fromSpec (U.property.primeIdealOf zU) ∈ f.normalization.zeroLocus {a}
-      rw [U.property.fromSpec_primeIdealOf, Scheme.zeroLocus_singleton]
+      rw [U.property.fromSpec_primeIdealOf, AlgebraicGeometry.Scheme.zeroLocus_singleton]
       exact hnot
     obtain ⟨wSpec, hwSpec⟩ := Set.mem_range.mp (hrangeJA.symm ▸ hzSpec0)
     have hzRange : z ∈ Set.range (pullback.fst g j) := by
-      rw [Scheme.Pullback.range_fst]
+      rw [AlgebraicGeometry.Scheme.Pullback.range_fst]
       refine Set.mem_preimage.mpr ⟨wSpec, ?_⟩
       change U.property.fromSpec (jA wSpec) = g z
       rw [hwSpec]
@@ -357,10 +359,10 @@ theorem isDiscreteValuationRing_stalk_normalization_of_isEmpty_fiber {X Y : Sche
     exact (by simpa [W] using hU'W (hqw ▸ hgzU' : q w ∈ U'.val) :
       q w ∉ closure (Set.range q)) (subset_closure ⟨w, rfl⟩)
   have hbunit : IsUnit b := by
-    apply RingedSpace.isUnit_of_isUnit_germ Y.toRingedSpace V' b
+    apply AlgebraicGeometry.RingedSpace.isUnit_of_isUnit_germ Y.toRingedSpace V' b
     intro z hz
-    refine (Scheme.mem_basicOpen Y b z hz).mp ?_
-    rw [Scheme.basicOpen_appLE g V' U.val hV'U a]
+    refine (AlgebraicGeometry.Scheme.mem_basicOpen Y b z hz).mp ?_
+    rw [AlgebraicGeometry.Scheme.basicOpen_appLE g V' U.val hV'U a]
     exact ⟨hz, hbasic hz⟩
   -- `A'` is integrally closed in `B` by Tag 0BXA.
   let A' := Γ(f.normalization, U'.val)
@@ -369,14 +371,14 @@ theorem isDiscreteValuationRing_stalk_normalization_of_isEmpty_fiber {X Y : Sche
   let C := integralClosure A' B
   have : IsIso g.fromNormalization := Scheme.Hom.normalization_fromNormalization_isIso f
   have : IsIso (g.fromNormalization.app U'.val) :=
-    Scheme.Hom.isIso_app g.fromNormalization U'.val (by
-      rw [Scheme.Hom.opensRange_of_isIso]; exact le_top)
+    AlgebraicGeometry.Scheme.Hom.isIso_app g.fromNormalization U'.val (by
+      rw [AlgebraicGeometry.Scheme.Hom.opensRange_of_isIso]; exact le_top)
   have hnormComp : IsIso
       (g.fromNormalization.app U'.val ≫ (g.normalizationObjIso U'.property).hom) := inferInstance
   have hnormMap : IsIso (CommRingCat.ofHom (algebraMap A' C)) := by
     have heq : g.fromNormalization.app U'.val ≫ (g.normalizationObjIso U'.property).hom =
         CommRingCat.ofHom (algebraMap A' C) := by
-      rw [Scheme.Hom.fromNormalization_app g U'.property]
+      rw [AlgebraicGeometry.Scheme.Hom.fromNormalization_app g U'.property]
       simp [A', B, C]
     rw [← heq]
     exact hnormComp
@@ -401,7 +403,7 @@ theorem isDiscreteValuationRing_stalk_normalization_of_isEmpty_fiber {X Y : Sche
   let a' : A' := ρ a
   have hpcomap : p'.comap ρ = p := by
     have hp := congrArg PrimeSpectrum.asIdeal
-      (IsAffineOpen.comap_primeIdealOf_appLE (f := idN) U.val U.property U'.val U'.property
+      (AlgebraicGeometry.IsAffineOpen.comap_primeIdealOf_appLE (f := idN) U.val U.property U'.val U'.property
         (fun z hz => by simpa [idN] using hU'U hz) hxV)
     have hidpoint : idN x' = x' := rfl
     simpa [p', p, ρ, xU, xU', A, hidpoint] using hp
@@ -410,8 +412,8 @@ theorem isDiscreteValuationRing_stalk_normalization_of_isEmpty_fiber {X Y : Sche
     rw [← Ideal.mem_comap, hpcomap]
     exact ha
   have hba' : (g.app U'.val).hom a' = b := by
-    rw [Scheme.Hom.app_eq_appLE]
-    have hcomp := Scheme.Hom.appLE_comp_appLE g idN U.val U'.val V'
+    rw [AlgebraicGeometry.Scheme.Hom.app_eq_appLE]
+    have hcomp := AlgebraicGeometry.Scheme.Hom.appLE_comp_appLE g idN U.val U'.val V'
       (fun z hz => by simpa [idN] using hU'U hz) le_rfl
     simpa [idN, ρ, b] using congrArg (fun k : A →+* B => k a)
       (congrArg CommRingCat.Hom.hom hcomp)
@@ -503,3 +505,4 @@ theorem isDiscreteValuationRing_stalk_normalization_of_isEmpty_fiber {X Y : Sche
 end AlgebraicGeometry
 
 end
+end Stacks

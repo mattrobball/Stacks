@@ -64,9 +64,10 @@ it is the shape every "compute the morphism groups in a model" argument meets.
 * [Stacks Project, Tag 03G1](https://stacks.math.columbia.edu/tag/03G1)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe w v₁ u₁ v₂ u₂ v₃ u₃
 
@@ -255,3 +256,4 @@ end Crossing
 end CategoryTheory.PullbackData
 
 end
+end Stacks

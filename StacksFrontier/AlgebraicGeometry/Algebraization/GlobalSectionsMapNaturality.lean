@@ -196,7 +196,7 @@ public theorem globalSectionsMap_naturality_apply (A : Type u) [CommRing A] [IsL
         ((Scheme.Modules.pullback (puncturedClosedFibre A f).ι).map φ.onClosedFibre)
         (globalSectionsMap A f T s) := by
   have h := congrArg (fun a => Scheme.Modules.Hom.app a ⊤
-    (pullbackGlobalSections (puncturedClosedFibreRestriction A f) T.F s)) φ.compatible
+    (AlgebraicGeometry.pullbackGlobalSections (puncturedClosedFibreRestriction A f) T.F s)) φ.compatible
   simp only [Scheme.Modules.Hom.comp_app, AddCommGrpCat.comp_apply] at h
   rw [puncturedSectionsMap_apply, globalSectionsMap_apply, globalSectionsMap_apply,
     puncturedClosedFibreSectionsMap_apply,

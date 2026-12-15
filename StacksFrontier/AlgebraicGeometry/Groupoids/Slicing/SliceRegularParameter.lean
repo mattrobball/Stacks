@@ -215,7 +215,7 @@ section FibreRegular
 open scoped Pointwise
 
 /-- A ring element is a nonzerodivisor as soon as its image under a ring isomorphism is. -/
-private lemma isSMulRegular_of_ringEquiv {M N : Type*} [CommRing M] [CommRing N] (e : M ≃+* N)
+private lemma _root_.Stacks.isSMulRegular_of_ringEquiv {M N : Type*} [CommRing M] [CommRing N] (e : M ≃+* N)
     {c : M} (h : IsSMulRegular N (e c)) : IsSMulRegular M c := by
   intro p q hpq
   refine e.injective (h ?_)
@@ -235,20 +235,20 @@ and the conclusion are transported along `Submodule.quotEquivOfEq` rather than c
 types. -/
 @[stacks 046Z "the case M := S, spelled with ring quotients by ideals",
   ega "IV 11.3.8" "(c) ⇒ (a), special case"]
-public theorem Module.Flat.isSMulRegular_and_flat_quotient_span_of_isSMulRegular_quotient
+public theorem _root_.Stacks.Module.Flat.isSMulRegular_and_flat_quotient_span_of_isSMulRegular_quotient
     {R S : Type*} [CommRing R] [CommRing S] [IsLocalRing R] [IsLocalRing S] [Algebra R S]
     [IsLocalHom (algebraMap R S)] [Module.Flat R S]
-    (hS : (algebraMap R S).EssentiallyOfFinitePresentation) {a : S}
+    (hS : (Stacks.RingHom.EssentiallyOfFinitePresentation (algebraMap R S))) {a : S}
     (ha : IsSMulRegular (S ⧸ Ideal.map (algebraMap R S) (maximalIdeal R)) a) :
     IsSMulRegular S a ∧ Module.Flat R (S ⧸ Ideal.span {a}) := by
   obtain ⟨h1, h2⟩ :=
-    Module.Flat.isSMulRegular_and_flat_quotient_smul_of_isSMulRegular_maximalIdeal
+    Stacks.Module.Flat.isSMulRegular_and_flat_quotient_smul_of_isSMulRegular_maximalIdeal
       (M := S) hS (f := a)
-      (isSMulRegular_of_linearEquiv
+      (Stacks.isSMulRegular_of_linearEquiv
         (Submodule.quotEquivOfEq (Ideal.map (algebraMap R S) (maximalIdeal R))
           (Ideal.map (algebraMap R S) (maximalIdeal R) • (⊤ : Submodule S S))
-          (Ideal.smul_top_eq_self (Ideal.map (algebraMap R S) (maximalIdeal R))).symm) ha)
-  exact ⟨h1, Ideal.smul_top_eq_self (Ideal.span {a}) ▸ h2⟩
+          (Stacks.Ideal.smul_top_eq_self (Ideal.map (algebraMap R S) (maximalIdeal R))).symm) ha)
+  exact ⟨h1, Stacks.Ideal.smul_top_eq_self (Ideal.span {a}) ▸ h2⟩
 
 namespace AlgebraicGeometry
 
@@ -265,15 +265,15 @@ appearing in the fibre hypothesis of 046Z, so the hypothesis here is the fibre h
 046Z: there `f` is the source map of the groupoid, `x` the identity arrow at `u`, and `a` the
 image under the target map of the parameter chosen by
 `Stacks.CohenMacaulay.ParameterChoice.exists_mem_isSMulRegular_cohenMacaulay_quotient`. -/
-public theorem isSMulRegular_stalk_and_flat_quotient_of_isSMulRegular_fiberStalk
+public theorem _root_.Stacks.AlgebraicGeometry.isSMulRegular_stalk_and_flat_quotient_of_isSMulRegular_fiberStalk
     {X Y : Scheme.{u}} (f : X ⟶ Y) (x : X) :
     letI : Algebra (Y.presheaf.stalk (f x)) (X.presheaf.stalk x) :=
       (f.stalkMap x).hom.toAlgebra
     ∀ (_ : Module.Flat (Y.presheaf.stalk (f x)) (X.presheaf.stalk x))
-      (_ : (f.stalkMap x).hom.EssentiallyOfFinitePresentation)
+      (_ : (Stacks.RingHom.EssentiallyOfFinitePresentation (f.stalkMap x).hom))
       (a : X.presheaf.stalk x)
       (_ : IsSMulRegular ((f.fiber (f x)).presheaf.stalk (f.asFiber x))
-        (quotientStalkEquivFiberStalk f x (Ideal.Quotient.mk _ a))),
+        (Stacks.AlgebraicGeometry.quotientStalkEquivFiberStalk f x (Ideal.Quotient.mk _ a))),
       IsSMulRegular (X.presheaf.stalk x) a ∧
         Module.Flat (Y.presheaf.stalk (f x)) (X.presheaf.stalk x ⧸ Ideal.span {a}) := by
   intro hflat hfp a ha
@@ -282,8 +282,8 @@ public theorem isSMulRegular_stalk_and_flat_quotient_of_isSMulRegular_fiberStalk
   have : Module.Flat (Y.presheaf.stalk (f x)) (X.presheaf.stalk x) := hflat
   have : IsLocalHom (algebraMap (Y.presheaf.stalk (f x)) (X.presheaf.stalk x)) :=
     inferInstanceAs (IsLocalHom (f.stalkMap x).hom)
-  exact Module.Flat.isSMulRegular_and_flat_quotient_span_of_isSMulRegular_quotient hfp
-    (isSMulRegular_of_ringEquiv (quotientStalkEquivFiberStalk f x) ha)
+  exact Stacks.Module.Flat.isSMulRegular_and_flat_quotient_span_of_isSMulRegular_quotient hfp
+    (Stacks.isSMulRegular_of_ringEquiv (Stacks.AlgebraicGeometry.quotientStalkEquivFiberStalk f x) ha)
 
 end AlgebraicGeometry
 
@@ -299,13 +299,13 @@ These three clauses of the slicing lemma hold for any cut of an affine chart aro
 section vanishing there, so they need none of the lemma's Cohen-Macaulayness or dimension
 hypotheses; the content of the lemma is the choice of the section, which enters only in its
 clauses (4) and (5). See the module docstring. -/
-public theorem exists_affine_slice_of_isFiniteTypePoint {S : Scheme.{u}} (G : GroupoidScheme S)
-    {u : G.objects.left} (hu : IsFiniteTypePoint u) :
+public theorem _root_.Stacks.AlgebraicGeometry.GroupoidScheme.exists_affine_slice_of_isFiniteTypePoint {S : Scheme.{u}} (G : GroupoidScheme S)
+    {u : G.objects.left} (hu : Stacks.AlgebraicGeometry.IsFiniteTypePoint u) :
     ∃ (U' : Over S) (g : U' ⟶ G.objects) (u' : U'.left),
       IsAffine U'.left ∧ IsImmersion g.left ∧ LocallyOfFinitePresentation g.left ∧
         g.left u' = u := by
-  obtain ⟨A, B, huA, -, -, -, -⟩ := exists_affineOpens_of_isFiniteTypePoint G hu
-  exact exists_slice_of_mem_primeIdealOf G A huA 0 (Submodule.zero_mem _)
+  obtain ⟨A, B, huA, -, -, -, -⟩ := Stacks.AlgebraicGeometry.GroupoidScheme.exists_affineOpens_of_isFiniteTypePoint G hu
+  exact Stacks.AlgebraicGeometry.GroupoidScheme.exists_slice_of_mem_primeIdealOf G A huA 0 (Submodule.zero_mem _)
 
 /-- **The parameter choice of Stacks 0461, with its dimension hypothesis supplied
 geometrically.** Let `u` be a finite type point of the object scheme of a groupoid scheme whose
@@ -323,32 +323,32 @@ whose dimension is the dimension of the stabilizer fibre; that identification is
 `ringKrullDim_quotient_stalk_sourceFiber_eq_stabilizerFiber` and it is what makes the engine
 applicable at all. The hypothesis on `t` carrying the maximal ideal into the maximal ideal holds
 because the map of local rings induced by a morphism of schemes is local. -/
-public theorem exists_mem_maximalIdeal_isSMulRegular_cohenMacaulay_quotient
+public theorem _root_.Stacks.AlgebraicGeometry.GroupoidScheme.exists_mem_maximalIdeal_isSMulRegular_cohenMacaulay_quotient
     {S : Scheme.{u}} (G : GroupoidScheme S) [LocallyOfFiniteType G.source.left]
-    [LocallyOfFiniteType G.target.left] (u : G.objects.left) (hu : IsFiniteTypePoint u)
-    [IsNoetherianRing ((G.source.left.fiber u).presheaf.stalk (sourceFiberIdentity G u))]
-    (hCM : Module.IsMaximalCohenMacaulay
-      ((G.source.left.fiber u).presheaf.stalk (sourceFiberIdentity G u))
-      ((G.source.left.fiber u).presheaf.stalk (sourceFiberIdentity G u)))
-    (hlt : topologicalKrullDim ((stabilizer G).hom.fiber u) <
-      ringKrullDim ((G.source.left.fiber u).presheaf.stalk (sourceFiberIdentity G u))) :
+    [LocallyOfFiniteType G.target.left] (u : G.objects.left) (hu : Stacks.AlgebraicGeometry.IsFiniteTypePoint u)
+    [IsNoetherianRing ((G.source.left.fiber u).presheaf.stalk (Stacks.AlgebraicGeometry.sourceFiberIdentity G u))]
+    (hCM : Stacks.Module.IsMaximalCohenMacaulay
+      ((G.source.left.fiber u).presheaf.stalk (Stacks.AlgebraicGeometry.sourceFiberIdentity G u))
+      ((G.source.left.fiber u).presheaf.stalk (Stacks.AlgebraicGeometry.sourceFiberIdentity G u)))
+    (hlt : topologicalKrullDim ((Stacks.AlgebraicGeometry.stabilizer G).hom.fiber u) <
+      ringKrullDim ((G.source.left.fiber u).presheaf.stalk (Stacks.AlgebraicGeometry.sourceFiberIdentity G u))) :
     ∃ f ∈ maximalIdeal (G.objects.left.presheaf.stalk u),
-      IsSMulRegular ((G.source.left.fiber u).presheaf.stalk (sourceFiberIdentity G u))
-          ((targetSourceFiberStalkMap G u).hom f) ∧
-        ∃ _ : IsLocalRing ((G.source.left.fiber u).presheaf.stalk (sourceFiberIdentity G u) ⧸
-            Ideal.span {(targetSourceFiberStalkMap G u).hom f}),
-          IsCohenMacaulayLocalRing
-              ((G.source.left.fiber u).presheaf.stalk (sourceFiberIdentity G u) ⧸
-                Ideal.span {(targetSourceFiberStalkMap G u).hom f}) ∧
-            ringKrullDim ((G.source.left.fiber u).presheaf.stalk (sourceFiberIdentity G u) ⧸
-                Ideal.span {(targetSourceFiberStalkMap G u).hom f}) + 1 =
+      IsSMulRegular ((G.source.left.fiber u).presheaf.stalk (Stacks.AlgebraicGeometry.sourceFiberIdentity G u))
+          ((Stacks.AlgebraicGeometry.GroupoidScheme.targetSourceFiberStalkMap G u).hom f) ∧
+        ∃ _ : IsLocalRing ((G.source.left.fiber u).presheaf.stalk (Stacks.AlgebraicGeometry.sourceFiberIdentity G u) ⧸
+            Ideal.span {(Stacks.AlgebraicGeometry.GroupoidScheme.targetSourceFiberStalkMap G u).hom f}),
+          Stacks.IsCohenMacaulayLocalRing
+              ((G.source.left.fiber u).presheaf.stalk (Stacks.AlgebraicGeometry.sourceFiberIdentity G u) ⧸
+                Ideal.span {(Stacks.AlgebraicGeometry.GroupoidScheme.targetSourceFiberStalkMap G u).hom f}) ∧
+            ringKrullDim ((G.source.left.fiber u).presheaf.stalk (Stacks.AlgebraicGeometry.sourceFiberIdentity G u) ⧸
+                Ideal.span {(Stacks.AlgebraicGeometry.GroupoidScheme.targetSourceFiberStalkMap G u).hom f}) + 1 =
               ringKrullDim
-                ((G.source.left.fiber u).presheaf.stalk (sourceFiberIdentity G u)) := by
+                ((G.source.left.fiber u).presheaf.stalk (Stacks.AlgebraicGeometry.sourceFiberIdentity G u)) := by
   refine Stacks.CohenMacaulay.ParameterChoice.exists_mem_isSMulRegular_cohenMacaulay_quotient
-    hCM (targetSourceFiberStalkMap G u).hom
+    hCM (Stacks.AlgebraicGeometry.GroupoidScheme.targetSourceFiberStalkMap G u).hom
     (maximalIdeal (G.objects.left.presheaf.stalk u)) (fun a ha => ?_) ?_
   · exact map_nonunit _ a ha
-  · rw [ringKrullDim_quotient_stalk_sourceFiber_eq_stabilizerFiber G u hu]
+  · rw [Stacks.AlgebraicGeometry.GroupoidScheme.ringKrullDim_quotient_stalk_sourceFiber_eq_stabilizerFiber G u hu]
     exact hlt
 
 end AlgebraicGeometry.GroupoidScheme
@@ -356,7 +356,7 @@ end AlgebraicGeometry.GroupoidScheme
 namespace AlgebraicGeometry.SliceSituation
 
 /-- The target of the identity arrow at a point of the object scheme is that point. -/
-private theorem target_identity_apply {S : Scheme.{u}} (G : GroupoidScheme S)
+private theorem _root_.Stacks.AlgebraicGeometry.SliceSituation.target_identity_apply {S : Scheme.{u}} (G : GroupoidScheme S)
     (u : G.objects.left) : G.target.left (G.identity.left u) = u := by
   simpa using congrArg (fun f : G.objects.left ⟶ G.objects.left => f u)
     (identity_left_comp_target_left G)
@@ -366,7 +366,7 @@ private theorem target_identity_apply {S : Scheme.{u}} (G : GroupoidScheme S)
 The scheme is a fibre product, so the point is not available as a pair; it is produced from the
 surjectivity of the comparison of a fibre product of schemes with the fibre product of the
 underlying spaces, and the two projection equations are all that is known about it. -/
-public structure IdentityArrowPoint (D : SliceSituation) where
+public structure _root_.Stacks.AlgebraicGeometry.SliceSituation.IdentityArrowPoint (D : Stacks.AlgebraicGeometry.SliceSituation) where
   /-- The point of `U' ×_{g,U,t} R` itself. -/
   point : D.arrowSource.left
   /-- Its projection to `U'` is `u'`. -/
@@ -381,46 +381,46 @@ over the object scheme and the fibre product has a point above them.
 
 It is produced from the surjectivity of the comparison map of a fibre square of schemes onto the
 fibre product of the underlying spaces. -/
-public noncomputable def identityArrowPoint (D : SliceSituation) : IdentityArrowPoint D :=
+public noncomputable def _root_.Stacks.AlgebraicGeometry.SliceSituation.identityArrowPoint (D : Stacks.AlgebraicGeometry.SliceSituation) : Stacks.AlgebraicGeometry.SliceSituation.IdentityArrowPoint D :=
   Classical.choice (by
     have hsq : IsPullback (pullback.fst D.g D.groupoid.target).left
         (pullback.snd D.g D.groupoid.target).left D.g.left D.groupoid.target.left :=
       (IsPullback.of_hasPullback _ _).map (Over.forget D.S)
     obtain ⟨p, hp₁, hp₂⟩ := Scheme.exists_preimage_of_isPullback hsq D.u'
       (D.groupoid.identity.left D.u)
-      (by rw [D.mapsTo, target_identity_apply])
+      (by rw [D.mapsTo, Stacks.AlgebraicGeometry.SliceSituation.target_identity_apply])
     exact ⟨p, hp₁, hp₂⟩)
 
 /-- The morphism `h = s ∘ pr₂ : U' ×_{g,U,t} R ⟶ U` carries `(u', e(u))` to `u`, because the
 source of the identity arrow at `u` is `u`. -/
-public theorem sourceMap_point (D : SliceSituation) (P : IdentityArrowPoint D) :
+public theorem _root_.Stacks.AlgebraicGeometry.SliceSituation.sourceMap_point (D : Stacks.AlgebraicGeometry.SliceSituation) (P : Stacks.AlgebraicGeometry.SliceSituation.IdentityArrowPoint D) :
     D.sourceMap.left P.point = D.u :=
-  (congrArg D.groupoid.source.left P.point_snd).trans (source_identity_apply D.groupoid D.u)
+  (congrArg D.groupoid.source.left P.point_snd).trans (Stacks.AlgebraicGeometry.source_identity_apply D.groupoid D.u)
 
 /-- The point `(u', e(u))` viewed as a point of the scheme-theoretic fibre `h⁻¹(u)`.
 
 This is `Scheme.Hom.asFiber` transported along `sourceMap_point`; the transport is needed
 because `asFiber` lands in the fibre over the image of the point rather than over `u` itself. -/
-public noncomputable def identityArrowFiberPoint (D : SliceSituation)
-    (P : IdentityArrowPoint D) : D.sourceMap.left.fiber D.u :=
-  sourceMap_point D P ▸ D.sourceMap.left.asFiber P.point
+public noncomputable def _root_.Stacks.AlgebraicGeometry.SliceSituation.identityArrowFiberPoint (D : Stacks.AlgebraicGeometry.SliceSituation)
+    (P : Stacks.AlgebraicGeometry.SliceSituation.IdentityArrowPoint D) : D.sourceMap.left.fiber D.u :=
+  Stacks.AlgebraicGeometry.SliceSituation.sourceMap_point D P ▸ D.sourceMap.left.asFiber P.point
 
 /-- The fibre point determined by `(u', e(u))` lies over `(u', e(u))`. This equation is what
 pins it: it is the shape in which `quotientStalkEquivFiberStalkAtPoint` takes a point of a
 fibre. -/
 @[simp]
-public theorem fiberι_identityArrowFiberPoint (D : SliceSituation)
-    (P : IdentityArrowPoint D) :
-    D.sourceMap.left.fiberι D.u (identityArrowFiberPoint D P) = P.point :=
-  fiberι_cast_asFiber _ _ (sourceMap_point D P)
+public theorem _root_.Stacks.AlgebraicGeometry.SliceSituation.fiberι_identityArrowFiberPoint (D : Stacks.AlgebraicGeometry.SliceSituation)
+    (P : Stacks.AlgebraicGeometry.SliceSituation.IdentityArrowPoint D) :
+    D.sourceMap.left.fiberι D.u (Stacks.AlgebraicGeometry.SliceSituation.identityArrowFiberPoint D P) = P.point :=
+  Stacks.AlgebraicGeometry.fiberι_cast_asFiber _ _ (Stacks.AlgebraicGeometry.SliceSituation.sourceMap_point D P)
 
 /-- A point of `h⁻¹(u)` lying over `(u', e(u))` is the fibre point determined by it. -/
-public theorem identityArrowFiberPoint_injective_eq (D : SliceSituation)
-    (P : IdentityArrowPoint D) (z : D.sourceMap.left.fiber D.u)
+public theorem _root_.Stacks.AlgebraicGeometry.SliceSituation.identityArrowFiberPoint_injective_eq (D : Stacks.AlgebraicGeometry.SliceSituation)
+    (P : Stacks.AlgebraicGeometry.SliceSituation.IdentityArrowPoint D) (z : D.sourceMap.left.fiber D.u)
     (hz : D.sourceMap.left.fiberι D.u z = P.point) :
-    z = identityArrowFiberPoint D P :=
+    z = Stacks.AlgebraicGeometry.SliceSituation.identityArrowFiberPoint D P :=
   (D.sourceMap.left.fiberι D.u).isEmbedding.injective
-    (hz.trans (fiberι_identityArrowFiberPoint D P).symm)
+    (hz.trans (Stacks.AlgebraicGeometry.SliceSituation.fiberι_identityArrowFiberPoint D P).symm)
 
 end AlgebraicGeometry.SliceSituation
 

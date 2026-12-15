@@ -165,10 +165,11 @@ retained.
   degree-`n` cohomology class of a Hom complex with a morphism of the homotopy category.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Category CategoryTheory.Limits
-open CategoryTheory.Pretriangulated CategoryTheory.ObjectProperty
+open _root_.CategoryTheory CategoryTheory.Category _root_.CategoryTheory.Limits
+open _root_.CategoryTheory.Pretriangulated _root_.CategoryTheory.ObjectProperty
 
 /-- A two-sided conjugation by isomorphisms can be moved to the other side of an equation.
 Every object is a variable, so this applies at composites whose objects are large semireducible
@@ -434,3 +435,4 @@ end Transport
 end DGCategory
 
 end
+end Stacks

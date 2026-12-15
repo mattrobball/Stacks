@@ -91,15 +91,17 @@ stack by **Stacks 05UM**. Its points are exactly `W`.
 * [Stacks Project, Tag 0H20](https://stacks.math.columbia.edu/tag/0H20)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 universe u w
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
   {𝒳 : AlgebraicStacks.{u, w} B S hS}
 
 namespace OpenSubstack
@@ -185,14 +187,14 @@ theorem exists_iso_of_range_pointsMap_subset {𝒵 𝒳 : AlgebraicStacks.{u, w}
     (f : 𝒵 ⟶ 𝒳) (hf : IsOpenImmersion B S hS f) {T : BigFppfOver B S hS}
     (b : schemeStack.{u, w} B S hS T ⟶ 𝒳)
     (hb : Set.range (pointsMap B S hS b) ⊆ Set.range (pointsMap B S hS f)) :
-    ∃ z : 𝒵.val.val.obj, Nonempty ((CatFiberedInGroupoids.homFunctor f.hom).obj z ≅
-      (CatFiberedInGroupoids.homFunctor b.hom).obj (Over.mk (𝟙 T))) := by
+    ∃ z : 𝒵.val.val.obj, Nonempty ((CategoryTheory.CatFiberedInGroupoids.homFunctor f.hom).obj z ≅
+      (CategoryTheory.CatFiberedInGroupoids.homFunctor b.hom).obj (Over.mk (𝟙 T))) := by
   set P := twoFibreProductSquareAlgebraicStacks B S hS b f
-  have hP : Bicategory.IsTwoFibreProduct P :=
+  have hP : CategoryTheory.Bicategory.IsTwoFibreProduct P :=
     isTwoFibreProduct_twoFibreProductSquareAlgebraicStacks B S hS b f
-  have hu : Bicategory.IsTwoFibreProduct
-      (CatFiberedInGroupoids.twoFibreProductSquare.{u, u, u + 1, u + 1} b.hom f.hom) :=
-    CatFiberedInGroupoids.isTwoFibreProduct_twoFibreProductSquare.{u, u, u + 1, u + 1}
+  have hu : CategoryTheory.Bicategory.IsTwoFibreProduct
+      (CategoryTheory.CatFiberedInGroupoids.twoFibreProductSquare.{u, u, u + 1, u + 1} b.hom f.hom) :=
+    CategoryTheory.CatFiberedInGroupoids.isTwoFibreProduct_twoFibreProductSquare.{u, u, u + 1, u + 1}
       b.hom f.hom
   have hrep : IsRepresentableByAlgebraicSpaces B S hS P.fst.hom.hom :=
     isRepresentableByAlgebraicSpaces_baseChange.{u, u, u + 1} B S hS _ _ _ f.hom b.hom _ hu hf.1
@@ -230,25 +232,25 @@ theorem exists_iso_of_range_pointsMap_subset {𝒵 𝒳 : AlgebraicStacks.{u, w}
   obtain ⟨⟨⟨η⟩, -⟩⟩ := nonempty_unique_twoIso_of_representingMap_eq B S hS _ _ (yoneda.obj T)
     (yoneda.obj T) (representedChart B S hS T) (representedChart B S hS T) hcomp
   let t : (schemeFibredCategory B S hS T).val.obj := Over.mk (𝟙 T)
-  let w := (CatFiberedInGroupoids.homFunctor s.hom).obj t
-  exact ⟨(CatFiberedInGroupoids.homFunctor P.snd.hom).obj w,
-    ⟨((CatFiberedInGroupoids.underlyingIso (toCatFiberedInGroupoids B S hS P).iso).app w).symm ≪≫
-      (CatFiberedInGroupoids.homFunctor b.hom).mapIso
-        ((CatFiberedInGroupoids.underlyingIso η).app t)⟩⟩
+  let w := (CategoryTheory.CatFiberedInGroupoids.homFunctor s.hom).obj t
+  exact ⟨(CategoryTheory.CatFiberedInGroupoids.homFunctor P.snd.hom).obj w,
+    ⟨((CategoryTheory.CatFiberedInGroupoids.underlyingIso (toCatFiberedInGroupoids B S hS P).iso).app w).symm ≪≫
+      (CategoryTheory.CatFiberedInGroupoids.homFunctor b.hom).mapIso
+        ((CategoryTheory.CatFiberedInGroupoids.underlyingIso η).app t)⟩⟩
 
 /-- **Every object of an algebraic stack is named by a scheme-valued point** (the 2-Yoneda lemma,
 **Stacks 004B**): an object `x` lying over `T` is isomorphic to the value at the terminal object
 of the slice of a 1-morphism from the algebraic stack of `T`. -/
 theorem exists_schemeStack_hom_iso (𝒳 : AlgebraicStacks.{u, w} B S hS) (x : 𝒳.val.val.obj) :
     ∃ b : schemeStack.{u, w} B S hS (𝒳.val.val.p.obj x) ⟶ 𝒳,
-      Nonempty ((CatFiberedInGroupoids.homFunctor b.hom).obj (Over.mk (𝟙 _)) ≅ x) := by
-  let c := Functor.TwoYoneda.chosenLift 𝒳.val.val.p 𝒳.val.isFiberedInGroupoids
+      Nonempty ((CategoryTheory.CatFiberedInGroupoids.homFunctor b.hom).obj (Over.mk (𝟙 _)) ≅ x) := by
+  let c := CategoryTheory.Functor.TwoYoneda.chosenLift 𝒳.val.val.p 𝒳.val.isFiberedInGroupoids
     (𝒳.val.val.p.obj x) ⟨x, rfl⟩ (Over.mk (𝟙 _))
   have : 𝒳.val.val.p.IsStronglyCartesian (𝟙 (𝒳.val.val.p.obj x)) c.φ := c.isStronglyCartesian
   have : IsIso c.φ :=
     Functor.IsStronglyCartesian.isIso_of_base_isIso 𝒳.val.val.p (𝟙 (𝒳.val.val.p.obj x)) c.φ
   exact ⟨Bicategory.InducedBicategory.mkHom (Bicategory.InducedBicategory.mkHom
-    (Functor.TwoYoneda.liftBased 𝒳.val.val.p 𝒳.val.isFiberedInGroupoids
+    (CategoryTheory.Functor.TwoYoneda.liftBased 𝒳.val.val.p 𝒳.val.isFiberedInGroupoids
       (𝒳.val.val.p.obj x) ⟨x, rfl⟩)), ⟨@asIso _ _ _ _ c.φ this⟩⟩
 
 /-- **An open immersion of algebraic stacks which is surjective on points is essentially
@@ -256,7 +258,7 @@ surjective on objects.** Every object of the target is named by a scheme-valued 
 on points lies in that of the open immersion, which therefore lifts it. -/
 theorem essSurj_of_isOpenImmersion_of_isSurjective {𝒵 𝒳 : AlgebraicStacks.{u, w} B S hS}
     (f : 𝒵 ⟶ 𝒳) (hf : IsOpenImmersion B S hS f) (hs : IsSurjective B S hS f) :
-    (CatFiberedInGroupoids.homFunctor f.hom).EssSurj := by
+    (CategoryTheory.CatFiberedInGroupoids.homFunctor f.hom).EssSurj := by
   refine ⟨fun x => ?_⟩
   obtain ⟨b, ⟨e⟩⟩ := exists_schemeStack_hom_iso B S hS 𝒳 x
   obtain ⟨z, ⟨e'⟩⟩ := exists_iso_of_range_pointsMap_subset B S hS f hf b
@@ -318,25 +320,25 @@ theorem pointsInProperty_of_hom {W : Set (AlgebraicStacks.points B S hS 𝒳)}
 it is closed under every morphism into it, so in particular under strongly cartesian pullbacks,
 and its fibres embed fully faithfully into those of `𝒳`, which are groupoids. -/
 theorem isFiberedInGroupoids_pointsInProperty (W : Set (AlgebraicStacks.points B S hS 𝒳)) :
-    ((pointsInProperty W).ι ⋙ 𝒳.val.val.p).IsFiberedInGroupoids := by
+    (CategoryTheory.Functor.IsFiberedInGroupoids ((pointsInProperty W).ι ⋙ 𝒳.val.val.p)) := by
   set p := 𝒳.val.val.p
   set P := pointsInProperty W
   have : p.IsFibered := 𝒳.val.property.isFibered
   have hFib : (P.ι ⋙ p).IsFibered :=
-    Functor.isFibered_restrict_of_closed p P
-      (fun _ φ _ hx => Functor.isoOverId_of_prop (pointsInProperty_of_hom hx φ))
+    CategoryTheory.Functor.isFibered_restrict_of_closed p P
+      (fun _ φ _ hx => CategoryTheory.Functor.isoOverId_of_prop (pointsInProperty_of_hom hx φ))
   have hGroups : ∀ U : BigFppfOver B S hS, IsGroupoid ((P.ι ⋙ p).Fiber U) := by
     intro U
     have hrfl : P.ι ⋙ p = P.ι ⋙ p := rfl
-    set L := Functor.Fiber.mapOfComp (P.ι ⋙ p) p P.ι hrfl U
+    set L := CategoryTheory.Functor.Fiber.mapOfComp (P.ι ⋙ p) p P.ι hrfl U
     have : P.ι.Full := ObjectProperty.full_ι P
     have : P.ι.Faithful := ObjectProperty.faithful_ι P
-    have : L.Full := Functor.Fiber.full_mapOfComp hrfl U
-    have : L.Faithful := Functor.Fiber.faithful_mapOfComp hrfl U
+    have : L.Full := CategoryTheory.Functor.Fiber.full_mapOfComp hrfl U
+    have : L.Faithful := CategoryTheory.Functor.Fiber.faithful_mapOfComp hrfl U
     refine ⟨fun f => ?_⟩
     have : IsIso (L.map f) := (𝒳.val.property.fiber_isGroupoid U).all_isIso (L.map f)
     exact isIso_of_fully_faithful L f
-  exact Functor.IsFiberedInGroupoids.iff_isFibered_and_fiber_isGroupoid.mpr ⟨hFib, hGroups⟩
+  exact CategoryTheory.Functor.IsFiberedInGroupoids.iff_isFibered_and_fiber_isGroupoid.mpr ⟨hFib, hGroups⟩
 
 variable (B S hS) in
 /-- The 1-morphism from the slice over a scheme `U` into `𝒳` attached to a scheme-valued point
@@ -346,12 +348,12 @@ def slicePointBased (U : BigFppfOver B S hS) (y : BigFppfOver B U.left.obj U.lef
     𝒳.val.val.obj)
     (hy : y ⋙ 𝒳.val.val.p = Over.map U.hom) :
     (schemeFibredCategory B S hS U).val ⥤ᵇ 𝒳.val.val where
-  toFunctor := PresheafOfCategories.sliceToElements U ⋙
-    PresheafOfCategories.elementsToOverMap U.hom ⋙ y
+  toFunctor := CategoryTheory.PresheafOfCategories.sliceToElements U ⋙
+    CategoryTheory.PresheafOfCategories.elementsToOverMap U.hom ⋙ y
   w := by
-    change (PresheafOfCategories.sliceToElements U ⋙
-      PresheafOfCategories.elementsToOverMap U.hom ⋙ y) ⋙ 𝒳.val.val.p = Over.forget U
-    rw [Functor.assoc, Functor.assoc, hy, PresheafOfCategories.elementsToOverMap_map_eq]
+    change (CategoryTheory.PresheafOfCategories.sliceToElements U ⋙
+      CategoryTheory.PresheafOfCategories.elementsToOverMap U.hom ⋙ y) ⋙ 𝒳.val.val.p = Over.forget U
+    rw [Functor.assoc, Functor.assoc, hy, CategoryTheory.PresheafOfCategories.elementsToOverMap_map_eq]
     rfl
 
 /-- **An open set of points cuts out an open subscheme of every scheme-valued point.** Let `W` be
@@ -454,7 +456,7 @@ theorem isAlgebraicStack_pointsInProperty {W : Set (AlgebraicStacks.points B S h
     (hW : @IsOpen _ (pointTopology B S hS 𝒳.val) W) :
     IsAlgebraicStack.{u, w} B S hS (fullSubcategoryBased 𝒳 (pointsInProperty W)) :=
   isAlgebraicStack_source_of_isRepresentableByAlgebraicSpaces B S hS
-    (𝒳 := CatFiberedInGroupoids.mk (fullSubcategoryBased 𝒳 (pointsInProperty W))
+    (𝒳 := CategoryTheory.CatFiberedInGroupoids.mk (fullSubcategoryBased 𝒳 (pointsInProperty W))
       (isFiberedInGroupoids_pointsInProperty W)) (𝒴 := 𝒳.val)
     (Bicategory.InducedBicategory.mkHom (fullSubcategoryBasedInclusion 𝒳 (pointsInProperty W)))
     (isRepresentableByAlgebraicSpaces_of_openLocus B S hS (pointsInProperty W)
@@ -562,3 +564,4 @@ end OpenSubstack
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

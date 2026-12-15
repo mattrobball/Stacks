@@ -22,7 +22,7 @@ namespace Stacks.CategoryTheory.Hypercovering
 
 section AbutmentIsCohomology
 
-open CochainComplex StacksDraft.DerivedSectionsComparison Stacks.Cohomology.Leray
+open _root_.CochainComplex StacksDraft.DerivedSectionsComparison Stacks.Cohomology.Leray
 
 variable {C : Type u} [Category.{v} C] [HasEqualizers C] [HasPullbacks C]
 variable (J : Pretopology C) (G : Cᵒᵖ ⥤ Type q) (K : HypercoveringOf.{q, w} J G)

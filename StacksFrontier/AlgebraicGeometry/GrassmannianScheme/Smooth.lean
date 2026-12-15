@@ -32,13 +32,15 @@ every scheme `S`.
 * [Stacks Project, Tag 089U](https://stacks.math.columbia.edu/tag/089U)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Grassmannian
+open scoped _root_.AlgebraicGeometry
 
 variable (k n : ℕ)
 
@@ -67,12 +69,12 @@ def chartIndexEquiv {k n : ℕ} (ι : Fin (n - k) ↪ Fin n) :
 /-- A coordinate chart of `G(k, n)` is smooth of relative dimension `k(n - k)` over `Spec ℤ`. -/
 theorem smoothOfRelativeDimension_terminalFrom_chartDomain {k n : ℕ}
     (ι : Fin (n - k) ↪ Fin n) :
-    SmoothOfRelativeDimension (k * (n - k))
-      (terminal.from (Spec (.of (MvPolynomial (ChartIndex.{u} ι) (ULift.{u} ℤ))))) := by
-  have hC : SmoothOfRelativeDimension (k * (n - k))
-      (Spec.map (CommRingCat.ofHom (MvPolynomial.C (σ := ChartIndex.{u} ι)
+    AlgebraicGeometry.SmoothOfRelativeDimension (k * (n - k))
+      (terminal.from (AlgebraicGeometry.Spec (.of (MvPolynomial (ChartIndex.{u} ι) (ULift.{u} ℤ))))) := by
+  have hC : AlgebraicGeometry.SmoothOfRelativeDimension (k * (n - k))
+      (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (MvPolynomial.C (σ := ChartIndex.{u} ι)
         (R := ULift.{u} ℤ)))) := by
-    rw [HasRingHomProperty.Spec_iff (P := @SmoothOfRelativeDimension (k * (n - k)))]
+    rw [AlgebraicGeometry.HasRingHomProperty.Spec_iff (P := @AlgebraicGeometry.SmoothOfRelativeDimension (k * (n - k)))]
     refine RingHom.locally_of RingHom.isStandardSmoothOfRelativeDimension_respectsIso _ ?_
     change (algebraMap (ULift.{u} ℤ)
       (MvPolynomial (ChartIndex.{u} ι) (ULift.{u} ℤ))).IsStandardSmoothOfRelativeDimension
@@ -81,16 +83,16 @@ theorem smoothOfRelativeDimension_terminalFrom_chartDomain {k n : ℕ}
     exact Algebra.IsStandardSmoothOfRelativeDimension.of_algEquiv (k * (n - k))
       (MvPolynomial.renameEquiv (ULift.{u} ℤ)
         ((chartIndexEquiv ι).trans (Equiv.ulift.{u, 0} (α := Fin (k * (n - k))))).symm)
-  have _ := isIso_of_isTerminal specULiftZIsTerminal.{u} terminalIsTerminal
-    (terminal.from (Spec (CommRingCat.of (ULift.{u} ℤ))))
-  rw [← terminal.comp_from (Spec.map (CommRingCat.ofHom MvPolynomial.C))]
+  have _ := isIso_of_isTerminal AlgebraicGeometry.specULiftZIsTerminal.{u} terminalIsTerminal
+    (terminal.from (AlgebraicGeometry.Spec (CommRingCat.of (ULift.{u} ℤ))))
+  rw [← terminal.comp_from (AlgebraicGeometry.Spec.map (CommRingCat.ofHom MvPolynomial.C))]
   exact SmoothOfRelativeDimension.comp_relativeDimension_zero _ _
-    (terminal.from (Spec (.of (ULift.{u} ℤ))))
+    (terminal.from (AlgebraicGeometry.Spec (.of (ULift.{u} ℤ))))
 
 /-- **The open cover of `G(k, n)` by its coordinate charts.** -/
 def chartCover : (scheme.{u} k n).OpenCover :=
-  Scheme.Cover.mkOfCovers (Fin (n - k) ↪ Fin n)
-    (fun ι => Spec (.of (MvPolynomial (ChartIndex.{u} ι) (ULift.{u} ℤ))))
+  AlgebraicGeometry.Scheme.Cover.mkOfCovers (Fin (n - k) ↪ Fin n)
+    (fun ι => AlgebraicGeometry.Spec (.of (MvPolynomial (ChartIndex.{u} ι) (ULift.{u} ℤ))))
     (fun ι => chart k n ι)
     (fun x => by
       obtain ⟨ι, y, hy⟩ := exists_mem_range_chart k n x
@@ -98,32 +100,33 @@ def chartCover : (scheme.{u} k n).OpenCover :=
 
 /-- **`G(k, n)` is smooth of relative dimension `k(n - k)` over `Spec ℤ`.** -/
 instance smoothOfRelativeDimension_terminalFrom :
-    SmoothOfRelativeDimension (k * (n - k)) (terminal.from (scheme.{u} k n)) := by
-  have _ : IsZariskiLocalAtSource
-      (@SmoothOfRelativeDimension (k * (n - k)) : MorphismProperty Scheme.{u}) :=
-    HasRingHomProperty.instIsZariskiLocalAtSource
-  refine IsZariskiLocalAtSource.of_openCover (P := @SmoothOfRelativeDimension (k * (n - k)))
+    AlgebraicGeometry.SmoothOfRelativeDimension (k * (n - k)) (terminal.from (scheme.{u} k n)) := by
+  have _ : AlgebraicGeometry.IsZariskiLocalAtSource
+      (@AlgebraicGeometry.SmoothOfRelativeDimension (k * (n - k)) : MorphismProperty AlgebraicGeometry.Scheme.{u}) :=
+    AlgebraicGeometry.HasRingHomProperty.instIsZariskiLocalAtSource
+  refine AlgebraicGeometry.IsZariskiLocalAtSource.of_openCover (P := @AlgebraicGeometry.SmoothOfRelativeDimension (k * (n - k)))
     (chartCover k n) fun ι => ?_
   rw [terminal.comp_from]
   exact smoothOfRelativeDimension_terminalFrom_chartDomain ι
 
 /-- **`G(k, n)_S` is smooth of relative dimension `k(n - k)` over `S`**, as a base change of
 `G(k, n) ⟶ Spec ℤ`. -/
-instance smoothOfRelativeDimension_schemeOver (S : Scheme.{u}) :
-    SmoothOfRelativeDimension (k * (n - k)) (schemeOver.over k n S).hom := by
-  change SmoothOfRelativeDimension (k * (n - k))
+instance smoothOfRelativeDimension_schemeOver (S : AlgebraicGeometry.Scheme.{u}) :
+    AlgebraicGeometry.SmoothOfRelativeDimension (k * (n - k)) (schemeOver.over k n S).hom := by
+  change AlgebraicGeometry.SmoothOfRelativeDimension (k * (n - k))
     (pullback.fst (terminal.from S) (terminal.from (scheme.{u} k n)))
   have _ : MorphismProperty.IsStableUnderBaseChangeAlong
-      (@SmoothOfRelativeDimension (k * (n - k)) : MorphismProperty Scheme.{u}) (terminal.from S) :=
-    ⟨fun pb hpb ↦ (smoothOfRelativeDimension_isStableUnderBaseChange _).of_isPullback pb hpb⟩
+      (@AlgebraicGeometry.SmoothOfRelativeDimension (k * (n - k)) : MorphismProperty AlgebraicGeometry.Scheme.{u}) (terminal.from S) :=
+    ⟨fun pb hpb ↦ (AlgebraicGeometry.smoothOfRelativeDimension_isStableUnderBaseChange _).of_isPullback pb hpb⟩
   exact MorphismProperty.pullback_fst
-    (P := (@SmoothOfRelativeDimension (k * (n - k)) : MorphismProperty Scheme.{u})) _ _
+    (P := (@AlgebraicGeometry.SmoothOfRelativeDimension (k * (n - k)) : MorphismProperty AlgebraicGeometry.Scheme.{u})) _ _
     (smoothOfRelativeDimension_terminalFrom k n)
 
 /-- `G(k, n)_S` is smooth over `S`. -/
-instance smooth_schemeOver (S : Scheme.{u}) : Smooth (schemeOver.over k n S).hom :=
-  SmoothOfRelativeDimension.smooth (k * (n - k)) _
+instance smooth_schemeOver (S : AlgebraicGeometry.Scheme.{u}) : AlgebraicGeometry.Smooth (schemeOver.over k n S).hom :=
+  AlgebraicGeometry.SmoothOfRelativeDimension.smooth (k * (n - k)) _
 
 end AlgebraicGeometry.Grassmannian
 
 end
+end Stacks

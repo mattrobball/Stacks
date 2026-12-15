@@ -50,11 +50,11 @@ variable {X : TopCat.{u}} (Rc : TopCat.Sheaf CommRingCat.{u} X)
   {A : SheafOfModules.TensorExteriorSymmetricAlgebras (Opens.grothendieckTopology ↥X)
     (koszulFreeSheaf Rc r)}
   {φ : koszulFreeSheaf Rc r ⟶
-    SheafOfModules.unit (toRingCat (Opens.grothendieckTopology ↥X) Rc)}
+    SheafOfModules.unit (CategoryTheory.Sheaf.toRingCat (Opens.grothendieckTopology ↥X) Rc)}
   (K : KoszulChainData.{u, u, u} A φ)
   (f : Fin r → ↑(Rc.obj.obj (op (⊤ : Opens ↥X))))
   (hφ : ∀ k : Fin r,
-    ((SheafOfModules.unit (toRingCat (Opens.grothendieckTopology ↥X) Rc)).freeHomEquiv φ
+    ((SheafOfModules.unit (CategoryTheory.Sheaf.toRingCat (Opens.grothendieckTopology ↥X) Rc)).freeHomEquiv φ
       (ULift.up k)).val (op (⊤ : Opens ↥X)) = f k)
 
 /-- The quotient `O♯/I`, placed in degree zero, as an object of `D(O♯)`. -/
@@ -90,7 +90,7 @@ theorem isZero_derivedSheafExt_unit_of_ne_of_quasiIso [QuasiIso K.augmentation] 
 of a zero object. -/
 theorem isIso_koszulQuotientπ_of_eq_zero (hr : r = 0) : IsIso (koszulQuotientπ φ) := by
   subst hr
-  have hz : IsZero (koszulFreeSheaf Rc 0) := SheafOfModules.isZero_free_of_isEmpty _
+  have hz : IsZero (koszulFreeSheaf Rc 0) := Root.SheafOfModules.isZero_free_of_isEmpty _
   obtain rfl : φ = 0 := hz.eq_of_src _ _
   infer_instance
 
@@ -143,7 +143,7 @@ variable {Am J Q : CochainComplex (StructureSheafModules Rc) ℤ} [J.IsKInjectiv
 
 /-- The cohomology sheaves of `𝓗om^•(A, J)` for `J` K-injective are the Ext sheaves. -/
 def homologySheafHomComplexIsoDerivedSheafExt (n : ℤ) :
-    (RingedSite.sheafHomComplex (ringedSite Rc) Am J).obj.homology n ≅
+    (AlgebraicGeometry.RingedSite.sheafHomComplex (ringedSite Rc) Am J).obj.homology n ≅
       derivedSheafExt Rc (DerivedCategory.Q.obj Am) (DerivedCategory.Q.obj J) n :=
   ((DerivedCategory.homologyFunctor _ n).mapIso (derivedSheafHomComparison Rc Am J) ≪≫
     (DerivedCategory.homologyFunctorFactors _ n).app _).symm
@@ -152,7 +152,7 @@ include hφ eA eJ in
 /-- **The cohomology sheaves of `𝓗om^•(A, J)` vanish off degree `r`**, for `A` presenting the
 quotient and `J` a K-injective complex presenting the structure sheaf. -/
 theorem isZero_homology_sheafHomComplex_of_ne [QuasiIso K.augmentation] {n : ℤ} (hn : n ≠ r) :
-    IsZero ((RingedSite.sheafHomComplex (ringedSite Rc) Am J).obj.homology n) :=
+    IsZero ((AlgebraicGeometry.RingedSite.sheafHomComplex (ringedSite Rc) Am J).obj.homology n) :=
   ((isZero_derivedSheafExt_unit_of_ne_of_quasiIso Rc K f hφ hn).of_iso
     (derivedSheafExtMapIso Rc n eA.symm eJ)).of_iso
     (homologySheafHomComplexIsoDerivedSheafExt Rc n)
@@ -162,11 +162,11 @@ include hφ eA in
 degree-`r` cohomology sheaves of `𝓗om^•(A, -)`.** -/
 theorem isIso_homologyMap_homMap_of_comp [QuasiIso K.augmentation] (g : J ⟶ Q)
     (hg : eJ.inv ≫ DerivedCategory.Q.map g ≫ eQ.hom = quotientDerivedπ Rc (φ := φ)) :
-    IsIso (homologyMap (RingedSite.homMap (ringedSite Rc) (𝟙 Am) g) (r : ℤ)) := by
-  have hnat := RingedSite.derivedSheafHomComparison_naturality (ringedSite Rc) (𝟙 Am) g
+    IsIso (homologyMap (AlgebraicGeometry.RingedSite.homMap (ringedSite Rc) (𝟙 Am) g) (r : ℤ)) := by
+  have hnat := AlgebraicGeometry.RingedSite.derivedSheafHomComparison_naturality (ringedSite Rc) (𝟙 Am) g
   rw [DerivedCategory.Q.map_id, ← Category.assoc] at hnat
   have hfac := DerivedCategory.homologyFunctorFactors_hom_naturality
-    (C := StructureSheafModules Rc) (RingedSite.homMap (ringedSite Rc) (𝟙 Am) g) (r : ℤ)
+    (C := StructureSheafModules Rc) (AlgebraicGeometry.RingedSite.homMap (ringedSite Rc) (𝟙 Am) g) (r : ℤ)
   have hQg : DerivedCategory.Q.map g = eJ.hom ≫ quotientDerivedπ Rc (φ := φ) ≫ eQ.inv := by
     rw [← hg]; simp
   have hE : IsIso (derivedSheafExtMap Rc (r : ℤ) (𝟙 (DerivedCategory.Q.obj Am))
@@ -191,22 +191,22 @@ theorem isIso_homologyMap_homMap_of_comp [QuasiIso K.augmentation] (g : J ⟶ Q)
         ((derivedSheafHom Rc).obj (op (DerivedCategory.Q.obj Am))).map
           (DerivedCategory.Q.map g))) := hE
   have h1 : IsIso ((DerivedCategory.homologyFunctor _ (r : ℤ)).map
-      (DerivedCategory.Q.map (RingedSite.homMap (ringedSite Rc) (𝟙 Am) g))) := by
+      (DerivedCategory.Q.map (AlgebraicGeometry.RingedSite.homMap (ringedSite Rc) (𝟙 Am) g))) := by
     have h2 : IsIso ((DerivedCategory.homologyFunctor _ (r : ℤ)).map
-        ((RingedSite.derivedSheafHomComparison (ringedSite Rc) Am J).hom ≫
-          DerivedCategory.Q.map (RingedSite.homMap (ringedSite Rc) (𝟙 Am) g))) := by
+        ((AlgebraicGeometry.RingedSite.derivedSheafHomComparison (ringedSite Rc) Am J).hom ≫
+          DerivedCategory.Q.map (AlgebraicGeometry.RingedSite.homMap (ringedSite Rc) (𝟙 Am) g))) := by
       have e := congrArg (fun φ => (DerivedCategory.homologyFunctor _ (r : ℤ)).map φ) hnat
       dsimp only at e
       rw [← e, Functor.map_comp]
       exact IsIso.comp_isIso' hE' inferInstance
     rw [Functor.map_comp] at h2
     exact IsIso.of_isIso_comp_left ((DerivedCategory.homologyFunctor _ (r : ℤ)).map
-      (RingedSite.derivedSheafHomComparison (ringedSite Rc) Am J).hom) _
+      (AlgebraicGeometry.RingedSite.derivedSheafHomComparison (ringedSite Rc) Am J).hom) _
   have h3 : IsIso ((DerivedCategory.homologyFunctorFactors (StructureSheafModules Rc)
-      (r : ℤ)).hom.app ((RingedSite.sheafHomComplex (ringedSite Rc) Am J).obj)) :=
+      (r : ℤ)).hom.app ((AlgebraicGeometry.RingedSite.sheafHomComplex (ringedSite Rc) Am J).obj)) :=
     ((DerivedCategory.homologyFunctorFactors (StructureSheafModules Rc) (r : ℤ)).app _).isIso_hom
   have h4 : IsIso ((DerivedCategory.homologyFunctorFactors (StructureSheafModules Rc)
-      (r : ℤ)).hom.app ((RingedSite.sheafHomComplex (ringedSite Rc) Am Q).obj)) :=
+      (r : ℤ)).hom.app ((AlgebraicGeometry.RingedSite.sheafHomComplex (ringedSite Rc) Am Q).obj)) :=
     ((DerivedCategory.homologyFunctorFactors (StructureSheafModules Rc) (r : ℤ)).app _).isIso_hom
   exact @IsIso.of_isIso_fac_left _ _ _ _ _ _ _ _ h3 (IsIso.comp_isIso' h1 h4) hfac.symm
 

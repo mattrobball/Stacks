@@ -53,11 +53,13 @@ arbitrary category `A` with the right Kan extensions needed, such as abelian gro
 * [Stacks Project, Tag 0D96](https://stacks.math.columbia.edu/tag/0D96)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits
 
 namespace CategoryTheory.TwoSquare
+open scoped _root_.CategoryTheory.TwoSquare
 
 variable {C₁ C₂ C₃ C₄ : Type*} [Category* C₁] [Category* C₂] [Category* C₃] [Category* C₄]
   (J₁ : GrothendieckTopology C₁) (J₂ : GrothendieckTopology C₂)
@@ -231,3 +233,4 @@ instance isIso_mateEquiv_sheafBeckChevalleyIso [q.GuitartExact] [IsIso q] :
 end CategoryTheory.TwoSquare
 
 end
+end Stacks

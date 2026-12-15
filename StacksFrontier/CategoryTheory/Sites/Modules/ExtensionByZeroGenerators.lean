@@ -80,7 +80,7 @@ variable {D : Type u} [SmallCategory.{u} D] {K : GrothendieckTopology D}
   {R : Sheaf K RingCat.{u}}
 
 /-- A morphism out of `unit R` is recovered from the image of `1` in each degree. -/
-lemma unitHomEquiv_symm_val_app_one (N : SheafOfModules.{u} R) (t : N.sections) (X : Dᵒᵖ) :
+lemma _root_.Stacks.SheafOfModules.unitHomEquiv_symm_val_app_one (N : SheafOfModules.{u} R) (t : N.sections) (X : Dᵒᵖ) :
     ((unitHomEquiv N).symm t).val.app X (1 : R.obj.obj X) = t.val X :=
   (unitHomEquiv_apply_coe N ((unitHomEquiv N).symm t) X).symm.trans
     (congrArg (fun (r : N.sections) ↦ r.val X) ((unitHomEquiv N).apply_symm_apply t))
@@ -94,7 +94,7 @@ variable {C : Type u} [SmallCategory.{u} C] {J : GrothendieckTopology C}
 
 /-- **The section of `M` over the slice site over `U` determined by a section of `M` over
 `U`**: restrict along the structure map of each object of `Over U`. -/
-noncomputable def overSections (M : SheafOfModules.{u} O) (U : C) (s : M.val.obj (op U)) :
+noncomputable def _root_.Stacks.SheafOfModules.overSections (M : SheafOfModules.{u} O) (U : C) (s : M.val.obj (op U)) :
     (M.over U).sections :=
   PresheafOfModules.sectionsMk (fun V ↦ M.val.map V.unop.hom.op s) (fun V W f ↦ by
     change M.val.map f.unop.left.op (M.val.map V.unop.hom.op s) = M.val.map W.unop.hom.op s
@@ -104,8 +104,8 @@ noncomputable def overSections (M : SheafOfModules.{u} O) (U : C) (s : M.val.obj
 
 /-- At the terminal object of the slice, `overSections` gives back the section it came
 from. -/
-lemma overSections_eval_id (M : SheafOfModules.{u} O) (U : C) (s : M.val.obj (op U)) :
-    (overSections O M U s).val (op (Over.mk (𝟙 U))) = s := by
+lemma _root_.Stacks.SheafOfModules.overSections_eval_id (M : SheafOfModules.{u} O) (U : C) (s : M.val.obj (op U)) :
+    (Stacks.SheafOfModules.overSections O M U s).val (op (Over.mk (𝟙 U))) = s := by
   change M.val.map (𝟙 U).op s = s
   exact (M.val.congr_map_apply op_id s).trans
     (CategoryTheory.congr_fun (M.val.map_id (op U)) s)
@@ -113,11 +113,11 @@ lemma overSections_eval_id (M : SheafOfModules.{u} O) (U : C) (s : M.val.obj (op
 /-- **A section of `M` over the slice site over `U` is the same thing as a section of `M`
 over `U`**: the slice has a terminal object `Over.mk (𝟙 U)`, and a compatible family is
 determined by its value there. -/
-noncomputable def overSectionsEquiv (M : SheafOfModules.{u} O) (U : C) :
+noncomputable def _root_.Stacks.Root.SheafOfModules.overSectionsEquiv (M : SheafOfModules.{u} O) (U : C) :
     M.val.obj (op U) ≃ (M.over U).sections where
-  toFun := overSections O M U
+  toFun := Stacks.SheafOfModules.overSections O M U
   invFun t := t.val (op (Over.mk (𝟙 U)))
-  left_inv := overSections_eval_id O M U
+  left_inv := Stacks.SheafOfModules.overSections_eval_id O M U
   right_inv t := by
     apply Subtype.ext
     funext V
@@ -129,7 +129,7 @@ noncomputable def overSectionsEquiv (M : SheafOfModules.{u} O) (U : C) :
 /-- A morphism of sheaves of modules whose underlying morphism of presheaves of modules is
 an epimorphism is itself an epimorphism: `forget` is faithful, which suffices because the
 cancellation is on the target side. -/
-lemma epi_of_epi_val {M N : SheafOfModules.{u} O} (p : M ⟶ N) [Epi p.val] : Epi p where
+lemma _root_.Stacks.SheafOfModules.epi_of_epi_val {M N : SheafOfModules.{u} O} (p : M ⟶ N) [Epi p.val] : Epi p where
   left_cancellation {_} _ _ hfg := (forget O).map_injective
     ((cancel_epi p.val).1 (congrArg Hom.val hfg))
 
@@ -141,76 +141,76 @@ variable {C : Type u} [SmallCategory.{u} C] {J : GrothendieckTopology C}
 
 /-- **The tautological generating section of `j_{U!}O_U` over `U`**: the image of `1` under
 the unit of the adjunction `j_{U!} ⊣ j_U^*`, read at the terminal object of the slice. -/
-noncomputable def extensionByZeroGen (U : C) :
-    ((extensionByZero.{u, u, u, u} O U).obj (unit (O.over U))).val.obj (op U) :=
-  (((extensionByZeroAdjunction.{u, u, u, u} O U).unit.app (unit (O.over U))).val.app
+noncomputable def _root_.Stacks.SheafOfModules.extensionByZeroGen (U : C) :
+    ((Stacks.SheafOfModules.extensionByZero.{u, u, u, u} O U).obj (unit (O.over U))).val.obj (op U) :=
+  (((Stacks.SheafOfModules.extensionByZeroAdjunction.{u, u, u, u} O U).unit.app (unit (O.over U))).val.app
     (op (Over.mk (𝟙 U)))) (1 : (O.over U).obj.obj (op (Over.mk (𝟙 U))))
 
 /-- **The map `j_{U!}O_U ⟶ M` attached to a section of `M` over `U`.** -/
-noncomputable def fromExtensionByZero (M : SheafOfModules.{u} O) (U : C)
-    (s : M.val.obj (op U)) : (extensionByZero.{u, u, u, u} O U).obj (unit (O.over U)) ⟶ M :=
-  ((extensionByZeroAdjunction.{u, u, u, u} O U).homEquiv _ _).symm
-    ((unitHomEquiv _).symm (overSections O M U s))
+noncomputable def _root_.Stacks.SheafOfModules.fromExtensionByZero (M : SheafOfModules.{u} O) (U : C)
+    (s : M.val.obj (op U)) : (Stacks.SheafOfModules.extensionByZero.{u, u, u, u} O U).obj (unit (O.over U)) ⟶ M :=
+  ((Stacks.SheafOfModules.extensionByZeroAdjunction.{u, u, u, u} O U).homEquiv _ _).symm
+    ((unitHomEquiv _).symm (Stacks.SheafOfModules.overSections O M U s))
 
 /-- **`fromExtensionByZero` sends the tautological generating section to the prescribed
 one.** -/
-lemma fromExtensionByZero_val_app_gen (M : SheafOfModules.{u} O) (U : C)
+lemma _root_.Stacks.SheafOfModules.fromExtensionByZero_val_app_gen (M : SheafOfModules.{u} O) (U : C)
     (s : M.val.obj (op U)) :
-    (fromExtensionByZero O M U s).val.app (op U) (extensionByZeroGen O U) = s := by
-  have h0 : (extensionByZeroAdjunction.{u, u, u, u} O U).homEquiv _ _
-      (fromExtensionByZero O M U s) =
-      (unitHomEquiv (M.over U)).symm (overSections O M U s) :=
-    ((extensionByZeroAdjunction.{u, u, u, u} O U).homEquiv _ _).apply_symm_apply _
+    (Stacks.SheafOfModules.fromExtensionByZero O M U s).val.app (op U) (Stacks.SheafOfModules.extensionByZeroGen O U) = s := by
+  have h0 : (Stacks.SheafOfModules.extensionByZeroAdjunction.{u, u, u, u} O U).homEquiv _ _
+      (Stacks.SheafOfModules.fromExtensionByZero O M U s) =
+      (unitHomEquiv (M.over U)).symm (Stacks.SheafOfModules.overSections O M U s) :=
+    ((Stacks.SheafOfModules.extensionByZeroAdjunction.{u, u, u, u} O U).homEquiv _ _).apply_symm_apply _
   rw [Adjunction.homEquiv_unit] at h0
   have h' := congrArg
     (fun (φ : unit (O.over U) ⟶ (overFunctor O U).obj M) ↦
       φ.val.app (op (Over.mk (𝟙 U)))
         (1 : (O.over U).obj.obj (op (Over.mk (𝟙 U))))) h0
   dsimp only at h'
-  rw [unitHomEquiv_symm_val_app_one, overSections_eval_id] at h'
+  rw [Stacks.SheafOfModules.unitHomEquiv_symm_val_app_one, Stacks.SheafOfModules.overSections_eval_id] at h'
   exact h'
 
 /-- **`j_{U!}O_U` corepresents `M ↦ M(U)`.** Composing the adjunction `j_{U!} ⊣ j_U^*`,
 `unitHomEquiv` and `overSectionsEquiv`, a map `j_{U!}O_U ⟶ M` is the same thing as a section
 of `M` over `U`; `fromExtensionByZero` is this bijection read in one direction. -/
-noncomputable def fromExtensionByZeroEquiv (M : SheafOfModules.{u} O) (U : C) :
-    M.val.obj (op U) ≃ ((extensionByZero.{u, u, u, u} O U).obj (unit (O.over U)) ⟶ M) :=
-  (overSectionsEquiv O M U).trans ((unitHomEquiv (M.over U)).symm.trans
-    (((extensionByZeroAdjunction.{u, u, u, u} O U).homEquiv _ _).symm))
+noncomputable def _root_.Stacks.SheafOfModules.fromExtensionByZeroEquiv (M : SheafOfModules.{u} O) (U : C) :
+    M.val.obj (op U) ≃ ((Stacks.SheafOfModules.extensionByZero.{u, u, u, u} O U).obj (unit (O.over U)) ⟶ M) :=
+  (Stacks.Root.SheafOfModules.overSectionsEquiv O M U).trans ((unitHomEquiv (M.over U)).symm.trans
+    (((Stacks.SheafOfModules.extensionByZeroAdjunction.{u, u, u, u} O U).homEquiv _ _).symm))
 
 /-- The bijection `fromExtensionByZeroEquiv` sends a section `s` to `fromExtensionByZero O M U s`.
 -/
-lemma fromExtensionByZeroEquiv_apply (M : SheafOfModules.{u} O) (U : C)
+lemma _root_.Stacks.SheafOfModules.fromExtensionByZeroEquiv_apply (M : SheafOfModules.{u} O) (U : C)
     (s : M.val.obj (op U)) :
-    fromExtensionByZeroEquiv O M U s = fromExtensionByZero O M U s := rfl
+    Stacks.SheafOfModules.fromExtensionByZeroEquiv O M U s = Stacks.SheafOfModules.fromExtensionByZero O M U s := rfl
 
 /-- **Evaluating at the tautological generating section is a bijection
 `(j_{U!}O_U ⟶ M) ≃ M(U)`.** It is the inverse of `fromExtensionByZeroEquiv`, by
 `fromExtensionByZero_val_app_gen`. -/
-lemma bijective_val_app_gen (M : SheafOfModules.{u} O) (U : C) :
-    Function.Bijective (fun φ : (extensionByZero.{u, u, u, u} O U).obj (unit (O.over U)) ⟶ M ↦
-      φ.val.app (op U) (extensionByZeroGen O U)) := by
-  have h : (fun φ : (extensionByZero.{u, u, u, u} O U).obj (unit (O.over U)) ⟶ M ↦
-      φ.val.app (op U) (extensionByZeroGen O U))
-      = (fromExtensionByZeroEquiv O M U).symm := by
+lemma _root_.Stacks.SheafOfModules.bijective_val_app_gen (M : SheafOfModules.{u} O) (U : C) :
+    Function.Bijective (fun φ : (Stacks.SheafOfModules.extensionByZero.{u, u, u, u} O U).obj (unit (O.over U)) ⟶ M ↦
+      φ.val.app (op U) (Stacks.SheafOfModules.extensionByZeroGen O U)) := by
+  have h : (fun φ : (Stacks.SheafOfModules.extensionByZero.{u, u, u, u} O U).obj (unit (O.over U)) ⟶ M ↦
+      φ.val.app (op U) (Stacks.SheafOfModules.extensionByZeroGen O U))
+      = (Stacks.SheafOfModules.fromExtensionByZeroEquiv O M U).symm := by
     funext φ
-    conv_lhs => rw [← (fromExtensionByZeroEquiv O M U).apply_symm_apply φ]
-    exact fromExtensionByZero_val_app_gen O M U _
-  exact h ▸ (fromExtensionByZeroEquiv O M U).symm.bijective
+    conv_lhs => rw [← (Stacks.SheafOfModules.fromExtensionByZeroEquiv O M U).apply_symm_apply φ]
+    exact Stacks.SheafOfModules.fromExtensionByZero_val_app_gen O M U _
+  exact h ▸ (Stacks.SheafOfModules.fromExtensionByZeroEquiv O M U).symm.bijective
 
 section SheafifiedFree
 
 /-- The identity morphism of the underlying presheaf of rings of `O` is locally injective. -/
-instance isLocallyInjective_id : Presheaf.IsLocallyInjective J (𝟙 O.obj) :=
+instance _root_.Stacks.SheafOfModules.isLocallyInjective_id : Presheaf.IsLocallyInjective J (𝟙 O.obj) :=
   Presheaf.isLocallyInjective_of_injective J _ (fun _ _ _ h ↦ h)
 
 /-- The identity morphism of the underlying presheaf of rings of `O` is locally surjective. -/
-instance isLocallySurjective_id : Presheaf.IsLocallySurjective J (𝟙 O.obj) :=
+instance _root_.Stacks.SheafOfModules.isLocallySurjective_id : Presheaf.IsLocallySurjective J (𝟙 O.obj) :=
   Presheaf.isLocallySurjective_of_surjective J _ (fun _ x ↦ ⟨x, rfl⟩)
 
 /-- The sheafification of the free presheaf of modules on the representable at `U`. -/
 @[sga "4 II 6.8"]
-noncomputable def sheafifiedFreeYoneda (U : C) : SheafOfModules.{u} O :=
+noncomputable def _root_.Stacks.SheafOfModules.sheafifiedFreeYoneda (U : C) : SheafOfModules.{u} O :=
   (PresheafOfModules.sheafification (𝟙 O.obj)).obj
     ((PresheafOfModules.free O.obj).obj (yoneda.obj U))
 
@@ -218,98 +218,98 @@ noncomputable def sheafifiedFreeYoneda (U : C) : SheafOfModules.{u} O :=
 sheafification is a left adjoint and the free presheaf on a representable corepresents
 evaluation. -/
 @[sga "3 I 3.1.2.1" "more general"]
-noncomputable def sheafifiedFreeYonedaEquiv (M : SheafOfModules.{u} O) (U : C) :
-    (sheafifiedFreeYoneda O U ⟶ M) ≃ M.val.obj (op U) :=
+noncomputable def _root_.Stacks.SheafOfModules.sheafifiedFreeYonedaEquiv (M : SheafOfModules.{u} O) (U : C) :
+    (Stacks.SheafOfModules.sheafifiedFreeYoneda O U ⟶ M) ≃ M.val.obj (op U) :=
   (PresheafOfModules.sheafificationHomEquiv (𝟙 O.obj)).trans
     PresheafOfModules.freeYonedaEquiv
 
 /-- Reading off the generating section is natural in the target. Both bijections in play are
 exactly that, so this is `rfl`. -/
-lemma sheafifiedFreeYonedaEquiv_comp {M N : SheafOfModules.{u} O} {U : C}
-    (ψ : sheafifiedFreeYoneda O U ⟶ M) (φ : M ⟶ N) :
-    sheafifiedFreeYonedaEquiv O N U (ψ ≫ φ)
-      = φ.val.app (op U) (sheafifiedFreeYonedaEquiv O M U ψ) := rfl
+lemma _root_.Stacks.SheafOfModules.sheafifiedFreeYonedaEquiv_comp {M N : SheafOfModules.{u} O} {U : C}
+    (ψ : Stacks.SheafOfModules.sheafifiedFreeYoneda O U ⟶ M) (φ : M ⟶ N) :
+    Stacks.SheafOfModules.sheafifiedFreeYonedaEquiv O N U (ψ ≫ φ)
+      = φ.val.app (op U) (Stacks.SheafOfModules.sheafifiedFreeYonedaEquiv O M U ψ) := rfl
 
 /-- The comparison map from the sheafified free presheaf on the representable at `U` to
 `j_{U!}O_U`: the one carrying the canonical generator to the tautological one. -/
-noncomputable def freeYonedaToExtensionByZero (U : C) :
-    sheafifiedFreeYoneda O U ⟶ (extensionByZero.{u, u, u, u} O U).obj (unit (O.over U)) :=
-  (sheafifiedFreeYonedaEquiv O _ U).symm (extensionByZeroGen O U)
+noncomputable def _root_.Stacks.SheafOfModules.freeYonedaToExtensionByZero (U : C) :
+    Stacks.SheafOfModules.sheafifiedFreeYoneda O U ⟶ (Stacks.SheafOfModules.extensionByZero.{u, u, u, u} O U).obj (unit (O.over U)) :=
+  (Stacks.SheafOfModules.sheafifiedFreeYonedaEquiv O _ U).symm (Stacks.SheafOfModules.extensionByZeroGen O U)
 
 /-- **`j_{U!}O_U` is the sheafification of the free presheaf of modules on the representable
 at `U`.** Both corepresent `M ↦ M(U)` and the comparison matches the two generators, so it
 is an isomorphism by Yoneda. -/
 @[sga "4 IV 11.3.3" "special case"]
-instance isIso_freeYonedaToExtensionByZero (U : C) :
-    IsIso (freeYonedaToExtensionByZero O U) := by
+instance _root_.Stacks.SheafOfModules.isIso_freeYonedaToExtensionByZero (U : C) :
+    IsIso (Stacks.SheafOfModules.freeYonedaToExtensionByZero O U) := by
   rw [isIso_iff_coyoneda_map_bijective]
   intro M
-  have key : ∀ φ : (extensionByZero.{u, u, u, u} O U).obj (unit (O.over U)) ⟶ M,
-      sheafifiedFreeYonedaEquiv O M U (freeYonedaToExtensionByZero O U ≫ φ)
-        = φ.val.app (op U) (extensionByZeroGen O U) := by
+  have key : ∀ φ : (Stacks.SheafOfModules.extensionByZero.{u, u, u, u} O U).obj (unit (O.over U)) ⟶ M,
+      Stacks.SheafOfModules.sheafifiedFreeYonedaEquiv O M U (Stacks.SheafOfModules.freeYonedaToExtensionByZero O U ≫ φ)
+        = φ.val.app (op U) (Stacks.SheafOfModules.extensionByZeroGen O U) := by
     intro φ
-    rw [sheafifiedFreeYonedaEquiv_comp,
-      show sheafifiedFreeYonedaEquiv O _ U (freeYonedaToExtensionByZero O U)
-        = extensionByZeroGen O U from
-          (sheafifiedFreeYonedaEquiv O _ U).apply_symm_apply _]
-  have h : (fun φ : (extensionByZero.{u, u, u, u} O U).obj (unit (O.over U)) ⟶ M ↦
-        freeYonedaToExtensionByZero O U ≫ φ)
-      = (sheafifiedFreeYonedaEquiv O M U).symm ∘
-        fun φ ↦ φ.val.app (op U) (extensionByZeroGen O U) :=
-    funext fun φ ↦ (sheafifiedFreeYonedaEquiv O M U).eq_symm_apply.2 (key φ)
+    rw [Stacks.SheafOfModules.sheafifiedFreeYonedaEquiv_comp,
+      show Stacks.SheafOfModules.sheafifiedFreeYonedaEquiv O _ U (Stacks.SheafOfModules.freeYonedaToExtensionByZero O U)
+        = Stacks.SheafOfModules.extensionByZeroGen O U from
+          (Stacks.SheafOfModules.sheafifiedFreeYonedaEquiv O _ U).apply_symm_apply _]
+  have h : (fun φ : (Stacks.SheafOfModules.extensionByZero.{u, u, u, u} O U).obj (unit (O.over U)) ⟶ M ↦
+        Stacks.SheafOfModules.freeYonedaToExtensionByZero O U ≫ φ)
+      = (Stacks.SheafOfModules.sheafifiedFreeYonedaEquiv O M U).symm ∘
+        fun φ ↦ φ.val.app (op U) (Stacks.SheafOfModules.extensionByZeroGen O U) :=
+    funext fun φ ↦ (Stacks.SheafOfModules.sheafifiedFreeYonedaEquiv O M U).eq_symm_apply.2 (key φ)
   rw [h]
-  exact (sheafifiedFreeYonedaEquiv O M U).symm.bijective.comp (bijective_val_app_gen O M U)
+  exact (Stacks.SheafOfModules.sheafifiedFreeYonedaEquiv O M U).symm.bijective.comp (Stacks.SheafOfModules.bijective_val_app_gen O M U)
 
 /-- **`j_{U!}O_U` is the sheafification of the free presheaf of modules on the representable
 at `U`.** -/
 @[sga "4 IV 11.3.3" "special case"]
-noncomputable def extensionByZeroIsoSheafifiedFreeYoneda (U : C) :
-    (extensionByZero.{u, u, u, u} O U).obj (unit (O.over U)) ≅ sheafifiedFreeYoneda O U :=
-  (asIso (freeYonedaToExtensionByZero O U)).symm
+noncomputable def _root_.Stacks.SheafOfModules.extensionByZeroIsoSheafifiedFreeYoneda (U : C) :
+    (Stacks.SheafOfModules.extensionByZero.{u, u, u, u} O U).obj (unit (O.over U)) ≅ Stacks.SheafOfModules.sheafifiedFreeYoneda O U :=
+  (asIso (Stacks.SheafOfModules.freeYonedaToExtensionByZero O U)).symm
 
 end SheafifiedFree
 
 /-- The sections of `M`, indexing one copy of `j_{U!}O_U` for each section over each `U`. -/
-abbrev Elements (M : SheafOfModules.{u} O) : Type u := Σ X : C, M.val.obj (op X)
+abbrev _root_.Stacks.SheafOfModules.Elements (M : SheafOfModules.{u} O) : Type u := Σ X : C, M.val.obj (op X)
 
 /-- The family of generators `j_{U!}O_U`, one for each section of `M`. -/
-noncomputable def generatorFamily (M : SheafOfModules.{u} O) :
-    Elements O M → SheafOfModules.{u} O :=
-  fun i ↦ (extensionByZero.{u, u, u, u} O i.1).obj (unit (O.over i.1))
+noncomputable def _root_.Stacks.SheafOfModules.generatorFamily (M : SheafOfModules.{u} O) :
+    Stacks.SheafOfModules.Elements O M → SheafOfModules.{u} O :=
+  fun i ↦ (Stacks.SheafOfModules.extensionByZero.{u, u, u, u} O i.1).obj (unit (O.over i.1))
 
 /-- The canonical map onto `M` from the direct sum of its generators. -/
-noncomputable def fromGenerators (M : SheafOfModules.{u} O) :
-    (∐ generatorFamily O M) ⟶ M :=
-  Sigma.desc (fun i ↦ fromExtensionByZero O M i.1 i.2)
+noncomputable def _root_.Stacks.SheafOfModules.fromGenerators (M : SheafOfModules.{u} O) :
+    (∐ Stacks.SheafOfModules.generatorFamily O M) ⟶ M :=
+  Sigma.desc (fun i ↦ Stacks.SheafOfModules.fromExtensionByZero O M i.1 i.2)
 
 /-- `fromGenerators` is surjective on sections: the summand at a section hits it. -/
-lemma epi_fromGenerators_val (M : SheafOfModules.{u} O) : Epi (fromGenerators O M).val := by
+lemma _root_.Stacks.SheafOfModules.epi_fromGenerators_val (M : SheafOfModules.{u} O) : Epi (Stacks.SheafOfModules.fromGenerators O M).val := by
   refine PresheafOfModules.epi_of_surjective ?_
   rintro ⟨V⟩ x
-  refine ⟨(Sigma.ι (generatorFamily O M) ⟨V, x⟩).val.app (op V)
-    (extensionByZeroGen O V), ?_⟩
-  change ((Sigma.ι (generatorFamily O M) ⟨V, x⟩ ≫ fromGenerators O M).val.app (op V))
-    (extensionByZeroGen O V) = x
-  rw [show Sigma.ι (generatorFamily O M) ⟨V, x⟩ ≫ fromGenerators O M =
-    fromExtensionByZero O M V x from Sigma.ι_comp_desc _ _]
-  exact fromExtensionByZero_val_app_gen O M V x
+  refine ⟨(Sigma.ι (Stacks.SheafOfModules.generatorFamily O M) ⟨V, x⟩).val.app (op V)
+    (Stacks.SheafOfModules.extensionByZeroGen O V), ?_⟩
+  change ((Sigma.ι (Stacks.SheafOfModules.generatorFamily O M) ⟨V, x⟩ ≫ Stacks.SheafOfModules.fromGenerators O M).val.app (op V))
+    (Stacks.SheafOfModules.extensionByZeroGen O V) = x
+  rw [show Sigma.ι (Stacks.SheafOfModules.generatorFamily O M) ⟨V, x⟩ ≫ Stacks.SheafOfModules.fromGenerators O M =
+    Stacks.SheafOfModules.fromExtensionByZero O M V x from Sigma.ι_comp_desc _ _]
+  exact Stacks.SheafOfModules.fromExtensionByZero_val_app_gen O M V x
 
 /-- The canonical map `fromGenerators O M` onto `M` from the direct sum of its generators is an
 epimorphism. -/
-instance epi_fromGenerators (M : SheafOfModules.{u} O) : Epi (fromGenerators O M) :=
-  have := epi_fromGenerators_val O M
-  epi_of_epi_val O _
+instance _root_.Stacks.SheafOfModules.epi_fromGenerators (M : SheafOfModules.{u} O) : Epi (Stacks.SheafOfModules.fromGenerators O M) :=
+  have := Stacks.SheafOfModules.epi_fromGenerators_val O M
+  Stacks.SheafOfModules.epi_of_epi_val O _
 
 /-- **Every sheaf of `O`-modules is a quotient of a direct sum of extensions by zero
 `j_{U!}O_U` of the structure sheaves of slices.** The sum is indexed by the sections of `M`,
 the summand attached to a section over `U` being `j_{U!}O_U`, and the map sends the
 tautological generating section of that summand to the section. -/
 @[stacks 03EW "part (3)"]
-theorem exists_epi_from_coproduct_extensionByZero (M : SheafOfModules.{u} O) :
+theorem _root_.Stacks.SheafOfModules.exists_epi_from_coproduct_extensionByZero (M : SheafOfModules.{u} O) :
     ∃ (ι : Type u) (U : ι → C)
-      (π : (∐ fun i ↦ (extensionByZero.{u, u, u, u} O (U i)).obj (unit (O.over (U i)))) ⟶ M),
+      (π : (∐ fun i ↦ (Stacks.SheafOfModules.extensionByZero.{u, u, u, u} O (U i)).obj (unit (O.over (U i)))) ⟶ M),
         Epi π :=
-  ⟨Elements O M, fun i ↦ i.1, fromGenerators O M, epi_fromGenerators O M⟩
+  ⟨Stacks.SheafOfModules.Elements O M, fun i ↦ i.1, Stacks.SheafOfModules.fromGenerators O M, Stacks.SheafOfModules.epi_fromGenerators O M⟩
 
 end SheafOfModules
 

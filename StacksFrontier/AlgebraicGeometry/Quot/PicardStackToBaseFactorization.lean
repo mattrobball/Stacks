@@ -33,15 +33,17 @@ diagonal of the composite, and the natural map is fully faithful.
 * [Stacks Project, Tag 08LP](https://stacks.math.columbia.edu/tag/08LP)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-- **The projection `Cohstack_{X/B} ⟶ 𝒮_B` of Stacks 08LP**, `(T, g, ℱ) ↦ (T, g)`, as a
 1-morphism of categories fibred in groupoids over the big fppf site of `S`. -/
@@ -69,3 +71,4 @@ theorem picardToCoherent_comp_coherentToBaseCFG (D : CoherentSituation B S hS)
 end AlgebraicGeometry.Space
 
 end
+end Stacks

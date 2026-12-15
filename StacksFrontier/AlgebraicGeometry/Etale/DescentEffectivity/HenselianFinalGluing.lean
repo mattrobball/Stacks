@@ -78,7 +78,7 @@ variable {W V V₁ V₂ : Scheme.{u}} (k₁ : W ⟶ V₁) (k₂ : W ⟶ V₂)
 /-- If a scheme `G` over `V` is covered by the images of `ia` and `ib`, which agree on `W`, and the
 part of `B` over the image of `ma` is the image of `kb`, then the part of `G` over the image of `ma`
 is the image of `ia`. -/
-private theorem preimage_opensRange_eq_opensRange_of_cover {W A B G V : Scheme.{u}}
+private theorem _root_.Stacks.AlgebraicGeometry.SpanGlue.preimage_opensRange_eq_opensRange_of_cover {W A B G V : Scheme.{u}}
     (ka : W ⟶ A) (kb : W ⟶ B) (ma : A ⟶ V) (mb : B ⟶ V) (ia : A ⟶ G) (ib : B ⟶ G) (d : G ⟶ V)
     [IsOpenImmersion kb] [IsOpenImmersion ia] [IsOpenImmersion ma]
     (hda : ia ≫ d = ma) (hdb : ib ≫ d = mb)
@@ -106,25 +106,25 @@ private theorem preimage_opensRange_eq_opensRange_of_cover {W A B G V : Scheme.{
 omit [IsOpenImmersion m₂] in
 /-- **The first chart of the glueing of two opens of a scheme is exactly the part of the glueing
 lying over the first open.** -/
-theorem preimage_opensRange_desc_eq_opensRange_ι₁
+theorem _root_.Stacks.AlgebraicGeometry.SpanGlue.preimage_opensRange_desc_eq_opensRange_ι₁
     (h₂ : m₂ ⁻¹ᵁ m₁.opensRange = k₂.opensRange) :
-    desc k₁ k₂ m₁ m₂ hm ⁻¹ᵁ m₁.opensRange = (ι₁ k₁ k₂).opensRange :=
-  preimage_opensRange_eq_opensRange_of_cover k₁ k₂ m₁ m₂ _ _ _ (ι₁_desc k₁ k₂ m₁ m₂ hm)
-    (ι₂_desc k₁ k₂ m₁ m₂ hm) (glue_condition k₁ k₂) (ι_jointly_surjective k₁ k₂) h₂
+    Stacks.AlgebraicGeometry.SpanGlue.desc k₁ k₂ m₁ m₂ hm ⁻¹ᵁ m₁.opensRange = (Stacks.AlgebraicGeometry.SpanGlue.ι₁ k₁ k₂).opensRange :=
+  Stacks.AlgebraicGeometry.SpanGlue.preimage_opensRange_eq_opensRange_of_cover k₁ k₂ m₁ m₂ _ _ _ (Stacks.AlgebraicGeometry.SpanGlue.ι₁_desc k₁ k₂ m₁ m₂ hm)
+    (Stacks.AlgebraicGeometry.SpanGlue.ι₂_desc k₁ k₂ m₁ m₂ hm) (Stacks.AlgebraicGeometry.SpanGlue.glue_condition k₁ k₂) (Stacks.AlgebraicGeometry.SpanGlue.ι_jointly_surjective k₁ k₂) h₂
 
 omit [IsOpenImmersion m₁] in
 /-- **The second chart of the glueing of two opens of a scheme is exactly the part of the
 glueing lying over the second open.** -/
-theorem preimage_opensRange_desc_eq_opensRange_ι₂
+theorem _root_.Stacks.AlgebraicGeometry.SpanGlue.preimage_opensRange_desc_eq_opensRange_ι₂
     (h₁ : m₁ ⁻¹ᵁ m₂.opensRange = k₁.opensRange) :
-    desc k₁ k₂ m₁ m₂ hm ⁻¹ᵁ m₂.opensRange = (ι₂ k₁ k₂).opensRange :=
-  preimage_opensRange_eq_opensRange_of_cover k₂ k₁ m₂ m₁ _ _ _ (ι₂_desc k₁ k₂ m₁ m₂ hm)
-    (ι₁_desc k₁ k₂ m₁ m₂ hm) (glue_condition k₁ k₂).symm
-    (fun x => (ι_jointly_surjective k₁ k₂ x).symm) h₁
+    Stacks.AlgebraicGeometry.SpanGlue.desc k₁ k₂ m₁ m₂ hm ⁻¹ᵁ m₂.opensRange = (Stacks.AlgebraicGeometry.SpanGlue.ι₂ k₁ k₂).opensRange :=
+  Stacks.AlgebraicGeometry.SpanGlue.preimage_opensRange_eq_opensRange_of_cover k₂ k₁ m₂ m₁ _ _ _ (Stacks.AlgebraicGeometry.SpanGlue.ι₂_desc k₁ k₂ m₁ m₂ hm)
+    (Stacks.AlgebraicGeometry.SpanGlue.ι₁_desc k₁ k₂ m₁ m₂ hm) (Stacks.AlgebraicGeometry.SpanGlue.glue_condition k₁ k₂).symm
+    (fun x => (Stacks.AlgebraicGeometry.SpanGlue.ι_jointly_surjective k₁ k₂ x).symm) h₁
 
 /-- The restriction of a morphism to the image of an open immersion is an isomorphism as soon as
 that open immersion is the projection of a pullback square whose other leg is an identity. -/
-private theorem isIso_morphismRestrict_of_isPullback {G A B : Scheme.{u}} (d : G ⟶ B)
+private theorem _root_.Stacks.AlgebraicGeometry.SpanGlue.isIso_morphismRestrict_of_isPullback {G A B : Scheme.{u}} (d : G ⟶ B)
     (g : A ⟶ B) [IsOpenImmersion g] (p : A ⟶ G) (hp : IsPullback p (𝟙 A) d g) :
     IsIso (d ∣_ g.opensRange) := by
   rw [← MorphismProperty.isomorphisms.iff,
@@ -136,18 +136,18 @@ private theorem isIso_morphismRestrict_of_isPullback {G A B : Scheme.{u}} (d : G
 
 /-- **A scheme covered by two opens which meet exactly in the glueing datum is the glueing of
 those two opens.** -/
-theorem isIso_desc (hcov : m₁.opensRange ⊔ m₂.opensRange = ⊤)
+theorem _root_.Stacks.AlgebraicGeometry.SpanGlue.isIso_desc (hcov : m₁.opensRange ⊔ m₂.opensRange = ⊤)
     (h₁ : m₁ ⁻¹ᵁ m₂.opensRange = k₁.opensRange)
     (h₂ : m₂ ⁻¹ᵁ m₁.opensRange = k₂.opensRange) :
-    IsIso (desc k₁ k₂ m₁ m₂ hm) := by
-  have hp₁ : IsPullback (ι₁ k₁ k₂) (𝟙 V₁) (desc k₁ k₂ m₁ m₂ hm) m₁ :=
-    (IsOpenImmersion.isPullback (𝟙 V₁) (ι₁ k₁ k₂) m₁ (desc k₁ k₂ m₁ m₂ hm)
-      (by rw [Category.id_comp, ι₁_desc])
-      (preimage_opensRange_desc_eq_opensRange_ι₁ k₁ k₂ m₁ m₂ hm h₂)).flip
-  have hp₂ : IsPullback (ι₂ k₁ k₂) (𝟙 V₂) (desc k₁ k₂ m₁ m₂ hm) m₂ :=
-    (IsOpenImmersion.isPullback (𝟙 V₂) (ι₂ k₁ k₂) m₂ (desc k₁ k₂ m₁ m₂ hm)
-      (by rw [Category.id_comp, ι₂_desc])
-      (preimage_opensRange_desc_eq_opensRange_ι₂ k₁ k₂ m₁ m₂ hm h₁)).flip
+    IsIso (Stacks.AlgebraicGeometry.SpanGlue.desc k₁ k₂ m₁ m₂ hm) := by
+  have hp₁ : IsPullback (Stacks.AlgebraicGeometry.SpanGlue.ι₁ k₁ k₂) (𝟙 V₁) (Stacks.AlgebraicGeometry.SpanGlue.desc k₁ k₂ m₁ m₂ hm) m₁ :=
+    (IsOpenImmersion.isPullback (𝟙 V₁) (Stacks.AlgebraicGeometry.SpanGlue.ι₁ k₁ k₂) m₁ (Stacks.AlgebraicGeometry.SpanGlue.desc k₁ k₂ m₁ m₂ hm)
+      (by rw [Category.id_comp, Stacks.AlgebraicGeometry.SpanGlue.ι₁_desc])
+      (Stacks.AlgebraicGeometry.SpanGlue.preimage_opensRange_desc_eq_opensRange_ι₁ k₁ k₂ m₁ m₂ hm h₂)).flip
+  have hp₂ : IsPullback (Stacks.AlgebraicGeometry.SpanGlue.ι₂ k₁ k₂) (𝟙 V₂) (Stacks.AlgebraicGeometry.SpanGlue.desc k₁ k₂ m₁ m₂ hm) m₂ :=
+    (IsOpenImmersion.isPullback (𝟙 V₂) (Stacks.AlgebraicGeometry.SpanGlue.ι₂ k₁ k₂) m₂ (Stacks.AlgebraicGeometry.SpanGlue.desc k₁ k₂ m₁ m₂ hm)
+      (by rw [Category.id_comp, Stacks.AlgebraicGeometry.SpanGlue.ι₂_desc])
+      (Stacks.AlgebraicGeometry.SpanGlue.preimage_opensRange_desc_eq_opensRange_ι₂ k₁ k₂ m₁ m₂ hm h₁)).flip
   refine IsZariskiLocalAtTarget.of_iSup_eq_top (P := MorphismProperty.isomorphisms Scheme.{u})
     (fun b : Bool => cond b m₂.opensRange m₁.opensRange) ?_ fun b => ?_
   · rw [iSup_bool_eq]
@@ -155,8 +155,8 @@ theorem isIso_desc (hcov : m₁.opensRange ⊔ m₂.opensRange = ⊤)
     rw [sup_comm]
     exact hcov
   · match b with
-    | false => exact isIso_morphismRestrict_of_isPullback _ m₁ _ hp₁
-    | true => exact isIso_morphismRestrict_of_isPullback _ m₂ _ hp₂
+    | false => exact Stacks.AlgebraicGeometry.SpanGlue.isIso_morphismRestrict_of_isPullback _ m₁ _ hp₁
+    | true => exact Stacks.AlgebraicGeometry.SpanGlue.isIso_morphismRestrict_of_isPullback _ m₂ _ hp₂
 
 end Recognition
 
@@ -166,7 +166,7 @@ end AlgebraicGeometry
 
 namespace Stacks.Etale
 
-open AlgebraicGeometry AlgebraicGeometry.SpanGlue CategoryTheory CategoryTheory.Limits
+open _root_.AlgebraicGeometry _root_.AlgebraicGeometry.SpanGlue CategoryTheory CategoryTheory.Limits
 
 /-- **The final glueing of Tag 0BTP.** Let `U` be glued from `U₁` and `U₂` along `Wb`, with
 structure morphism to `S`, and let `t : X ⟶ S`. Let `V` be covered by two opens `V₁` and `V₂`
@@ -184,29 +184,29 @@ theorem exists_isPullback_desc_of_charts {S X : Scheme.{u}} (t : X ⟶ S)
     [IsOpenImmersion k₁] [IsOpenImmersion k₂]
     (m₁ : V₁ ⟶ V) (m₂ : V₂ ⟶ V) [IsOpenImmersion m₁] [IsOpenImmersion m₂]
     (c₁ : V₁ ⟶ U₁) (c₂ : V₂ ⟶ U₂) (n : V ⟶ X) (hm : k₁ ≫ m₁ = k₂ ≫ m₂)
-    (hc : k₁ ≫ (c₁ ≫ ι₁ j₁ j₂) = k₂ ≫ (c₂ ≫ ι₂ j₁ j₂))
+    (hc : k₁ ≫ (c₁ ≫ AlgebraicGeometry.SpanGlue.ι₁ j₁ j₂) = k₂ ≫ (c₂ ≫ AlgebraicGeometry.SpanGlue.ι₂ j₁ j₂))
     (sq₁ : IsPullback c₁ (m₁ ≫ n) g₁ t) (sq₂ : IsPullback c₂ (m₂ ≫ n) g₂ t)
     (hW₁ : c₁ ⁻¹ᵁ j₁.opensRange = k₁.opensRange)
     (hW₂ : c₂ ⁻¹ᵁ j₂.opensRange = k₂.opensRange)
     (hcov : m₁.opensRange ⊔ m₂.opensRange = ⊤)
     (hV₁ : m₁ ⁻¹ᵁ m₂.opensRange = k₁.opensRange)
     (hV₂ : m₂ ⁻¹ᵁ m₁.opensRange = k₂.opensRange) :
-    ∃ ρ : V ⟶ glued j₁ j₂, m₁ ≫ ρ = c₁ ≫ ι₁ j₁ j₂ ∧ m₂ ≫ ρ = c₂ ≫ ι₂ j₁ j₂ ∧
-      IsPullback ρ n (desc j₁ j₂ g₁ g₂ hg) t := by
+    ∃ ρ : V ⟶ AlgebraicGeometry.SpanGlue.glued j₁ j₂, m₁ ≫ ρ = c₁ ≫ AlgebraicGeometry.SpanGlue.ι₁ j₁ j₂ ∧ m₂ ≫ ρ = c₂ ≫ AlgebraicGeometry.SpanGlue.ι₂ j₁ j₂ ∧
+      IsPullback ρ n (AlgebraicGeometry.SpanGlue.desc j₁ j₂ g₁ g₂ hg) t := by
   have hn : k₁ ≫ (m₁ ≫ n) = k₂ ≫ (m₂ ≫ n) := by
     rw [← Category.assoc, ← Category.assoc, hm]
-  have hd : IsIso (desc k₁ k₂ m₁ m₂ hm) := isIso_desc k₁ k₂ m₁ m₂ hm hcov hV₁ hV₂
-  have hdn : desc k₁ k₂ (m₁ ≫ n) (m₂ ≫ n) hn = desc k₁ k₂ m₁ m₂ hm ≫ n :=
-    (eq_desc k₁ k₂ (m₁ ≫ n) (m₂ ≫ n) hn
-      (by rw [← Category.assoc, ι₁_desc]) (by rw [← Category.assoc, ι₂_desc])).symm
-  have hsq := isPullback_desc j₁ j₂ k₁ k₂ c₁ c₂ (m₁ ≫ n) (m₂ ≫ n) hc g₁ g₂ hg t hn sq₁ sq₂
+  have hd : IsIso (AlgebraicGeometry.SpanGlue.desc k₁ k₂ m₁ m₂ hm) := AlgebraicGeometry.SpanGlue.isIso_desc k₁ k₂ m₁ m₂ hm hcov hV₁ hV₂
+  have hdn : AlgebraicGeometry.SpanGlue.desc k₁ k₂ (m₁ ≫ n) (m₂ ≫ n) hn = AlgebraicGeometry.SpanGlue.desc k₁ k₂ m₁ m₂ hm ≫ n :=
+    (AlgebraicGeometry.SpanGlue.eq_desc k₁ k₂ (m₁ ≫ n) (m₂ ≫ n) hn
+      (by rw [← Category.assoc, AlgebraicGeometry.SpanGlue.ι₁_desc]) (by rw [← Category.assoc, AlgebraicGeometry.SpanGlue.ι₂_desc])).symm
+  have hsq := AlgebraicGeometry.SpanGlue.isPullback_desc j₁ j₂ k₁ k₂ c₁ c₂ (m₁ ≫ n) (m₂ ≫ n) hc g₁ g₂ hg t hn sq₁ sq₂
     hW₁ hW₂
   rw [hdn] at hsq
-  refine ⟨CategoryTheory.inv (desc k₁ k₂ m₁ m₂ hm) ≫
-    desc k₁ k₂ (c₁ ≫ ι₁ j₁ j₂) (c₂ ≫ ι₂ j₁ j₂) hc, ?_, ?_, ?_⟩
-  · rw [← Category.assoc, ← (IsIso.eq_comp_inv _).2 (ι₁_desc k₁ k₂ m₁ m₂ hm), ι₁_desc]
-  · rw [← Category.assoc, ← (IsIso.eq_comp_inv _).2 (ι₂_desc k₁ k₂ m₁ m₂ hm), ι₂_desc]
-  · refine hsq.of_iso (asIso (desc k₁ k₂ m₁ m₂ hm)) (Iso.refl _) (Iso.refl _) (Iso.refl _)
+  refine ⟨CategoryTheory.inv (AlgebraicGeometry.SpanGlue.desc k₁ k₂ m₁ m₂ hm) ≫
+    AlgebraicGeometry.SpanGlue.desc k₁ k₂ (c₁ ≫ AlgebraicGeometry.SpanGlue.ι₁ j₁ j₂) (c₂ ≫ AlgebraicGeometry.SpanGlue.ι₂ j₁ j₂) hc, ?_, ?_, ?_⟩
+  · rw [← Category.assoc, ← (IsIso.eq_comp_inv _).2 (AlgebraicGeometry.SpanGlue.ι₁_desc k₁ k₂ m₁ m₂ hm), AlgebraicGeometry.SpanGlue.ι₁_desc]
+  · rw [← Category.assoc, ← (IsIso.eq_comp_inv _).2 (AlgebraicGeometry.SpanGlue.ι₂_desc k₁ k₂ m₁ m₂ hm), AlgebraicGeometry.SpanGlue.ι₂_desc]
+  · refine hsq.of_iso (asIso (AlgebraicGeometry.SpanGlue.desc k₁ k₂ m₁ m₂ hm)) (Iso.refl _) (Iso.refl _) (Iso.refl _)
       ?_ ?_ ?_ ?_ <;> simp
 
 end Stacks.Etale

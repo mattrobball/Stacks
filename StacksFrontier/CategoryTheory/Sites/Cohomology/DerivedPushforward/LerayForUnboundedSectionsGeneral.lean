@@ -90,7 +90,7 @@ attribute [local instance] HasDerivedCategory.standard
 attribute [local instance] AlgebraicGeometry.RingedSite.hasSheafCompose_forget₂_ringCat
 attribute [local instance] AlgebraicGeometry.RingedSite.Hom.pushforwardTopos_additive
 
-variable {X Y : RingedSite.{u, u, u}} (f : RingedSite.Hom X Y) (V : Y.C)
+variable {X Y : AlgebraicGeometry.RingedSite.{u, u, u}} (f : AlgebraicGeometry.RingedSite.Hom X Y) (V : Y.C)
   [HasSheafify X.J AddCommGrpCat.{u}] [X.J.WEqualsLocallyBijective AddCommGrpCat.{u}]
   [HasSheafify Y.J AddCommGrpCat.{u}] [Y.J.WEqualsLocallyBijective AddCommGrpCat.{u}]
 
@@ -104,10 +104,10 @@ theorem isFlat_single_extensionByZeroUnit_X (i : ℤ) :
           (Stacks.SheafOfModules.Tensor.ringSheaf Y.O) V)).X i) := by
   by_cases h : i = 0
   · subst h
-    exact SheafOfModules.IsFlat.of_iso Y.O
+    exact AlgebraicGeometry.SheafOfModules.IsFlat.of_iso Y.O
       (HomologicalComplex.singleObjXSelf (ComplexShape.up ℤ) 0 _).symm
       (Stacks.Sites.OverModules.sheafExtensionUnit_isFlat Y.J Y.O V)
-  · exact SheafOfModules.IsFlat.of_isZero Y.O
+  · exact AlgebraicGeometry.SheafOfModules.IsFlat.of_isZero Y.O
       (HomologicalComplex.isZero_single_obj_X (ComplexShape.up ℤ) 0 _ i h)
 
 variable [(pullbackOnHomotopy f.toRingedToposSiteHom).HasLeftDerivedFunctor
@@ -170,7 +170,7 @@ theorem isIso_homologyMap_sectionsOverObject_map
     Stacks.Injectives.isIso_homologyMap_homComplexPostcomp _ s n
       (bijective_postcomp_quotient_shift_of_isKInjective f.toRingedToposSiteHom
         f.isMorphismOfSites_toRingedToposSiteHom _ I hI s hJ hs n)
-  have h2 := isIso_homologyMap_coyonedaComplexMap
+  have h2 := Stacks.CochainComplex.HomComplex.isIso_homologyMap_coyonedaComplexMap
     (Stacks.Sites.ExtensionByZero.extensionByZeroUnitObj Y.J
       (Stacks.SheafOfModules.Tensor.ringSheaf Y.O) V) s n
   exact (NatIso.isIso_map_iff (Functor.isoWhiskerRight

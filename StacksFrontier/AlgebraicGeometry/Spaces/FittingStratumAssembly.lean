@@ -84,13 +84,15 @@ rank and the flatness are transported along it
 * [Stacks Project, Tag 03LU](https://stacks.math.columbia.edu/tag/03LU)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.Opposite
 
 universe v u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 /-! ### Sections and morphisms out of a representable presheaf -/
 
@@ -105,7 +107,7 @@ theorem existsUnique_hom_comp_iff_existsUnique_section {C : Type u} [Category.{v
     rw [← yonedaEquiv_comp]
     exact (Equiv.apply_eq_iff_eq yonedaEquiv).symm
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     (X : AlgebraicSpaces B S hS) (G : Modules.{u, u} B S hS X.obj X.property)
 
 /-! ### Lifting a test object of constant rank -/
@@ -115,7 +117,7 @@ to the disjoint union of the strata.**  Clause (3) of Stacks 0CZ9 factors the te
 through the rank-`r` stratum, and composing with the `r`-th leg of the coproduct lands it in
 `X' = ∐_{k ≥ 0} X_k`. -/
 theorem exists_hom_lift_fittingRankStratification_of_isFiniteLocallyFreeOfRank
-    (hGqc : G.IsQuasicoherentOnSite) (hGft : SheafOfModules.IsFiniteTypeOnSite G)
+    (hGqc : (SheafOfModules.IsQuasicoherentOnSite G)) (hGft : SheafOfModules.IsFiniteTypeOnSite G)
     (Z : ℕ → ClosedSubspaces B S hS X.obj)
     (hZ : ∀ r, definingIdealSheaf B S hS X (Z r) = fittingIdeal B S hS X.obj X.property G r)
     {V : AlgebraicSpaces B S hS} (f : V ⟶ X) (r : ℕ)
@@ -154,7 +156,7 @@ theorem isPullback_id_id {V W : AlgebraicSpaces B S hS} (m : V ⟶ W) :
 algebraic space.**  This is Stacks 05VW read at the cartesian square of
 `AlgebraicGeometry.Space.isPullback_id_id`. -/
 theorem isFlatOver_id_modulePullback {V W : AlgebraicSpaces B S hS} (m : V ⟶ W)
-    (H : Modules.{u, u} B S hS W.obj W.property) [H.IsQuasicoherentOnSite]
+    (H : Modules.{u, u} B S hS W.obj W.property) [(SheafOfModules.IsQuasicoherentOnSite H)]
     (hH : IsFlatOver B S hS W.property (𝟙 W : W ⟶ W).hom H) :
     IsFlatOver B S hS V.property (𝟙 V : V ⟶ V).hom ((modulePullback B S hS m).obj H) :=
   have := isQuasicoherentOnSite_modulePullback_of_isQuasicoherentOnSite B S hS m H ‹_›
@@ -164,11 +166,11 @@ theorem isFlatOver_id_modulePullback {V W : AlgebraicSpaces B S hS} (m : V ⟶ W
 soon as the inverse image along `g` is: pull back along `m` by
 `AlgebraicGeometry.Space.isFlatOver_id_modulePullback` and transport along the comparison of
 Stacks 03LU. -/
-theorem isFlatOver_id_modulePullback_comp (hGqc : G.IsQuasicoherentOnSite)
+theorem isFlatOver_id_modulePullback_comp (hGqc : (SheafOfModules.IsQuasicoherentOnSite G))
     {V W : AlgebraicSpaces B S hS} (m : V ⟶ W) (g : W ⟶ X)
     (hflat : IsFlatOver B S hS W.property (𝟙 W : W ⟶ W).hom ((modulePullback B S hS g).obj G)) :
     IsFlatOver B S hS V.property (𝟙 V : V ⟶ V).hom ((modulePullback B S hS (m ≫ g)).obj G) := by
-  have : ((modulePullback B S hS g).obj G).IsQuasicoherentOnSite :=
+  have : (SheafOfModules.IsQuasicoherentOnSite ((modulePullback B S hS g).obj G)) :=
     isQuasicoherentOnSite_modulePullback_of_isQuasicoherentOnSite B S hS g G hGqc
   exact (isFlatOver_iff_of_iso B S hS V.property (𝟙 V : V ⟶ V).hom
     (modulePullbackCompIsoApp B S hS X G m g)).1
@@ -198,7 +200,7 @@ private theorem existsUnique_hom_lift_fittingRankStratification_of_openCover
   have hrange : ∀ k, Set.range ((BigFppfOver.toScheme B S hS).map (openSubHom T (O k))) =
       (O k : Set ((BigFppfOver.toScheme B S hS).obj T)) := fun k ↦ by
     rw [toScheme_map_openSubHom B S hS T (O k)]
-    exact Scheme.Opens.range_ι (O k)
+    exact AlgebraicGeometry.Scheme.Opens.range_ι (O k)
   refine (existsUnique_hom_comp_iff_existsUnique_section (T := T)
     (fittingRankStratificationHom B S hS X Z).hom a).2 ?_
   refine existsUnique_lift_fittingRankStratification_of_openCover B S hS X Z hanti
@@ -224,10 +226,10 @@ on which the test morphism factors through one stratum and so through `X'`.  Tho
 are not disjoint and the local factorisations are not compatible by construction; they do not
 have to be, because `π` is a monomorphism. -/
 theorem existsUnique_hom_lift_fittingRankStratification_of_isAffine
-    (hGqc : G.IsQuasicoherentOnSite) (hGfp : SheafOfModules.IsFinitePresentationOnSite G)
+    (hGqc : (SheafOfModules.IsQuasicoherentOnSite G)) (hGfp : SheafOfModules.IsFinitePresentationOnSite G)
     (Z : ℕ → ClosedSubspaces B S hS X.obj)
     (hZ : ∀ r, definingIdealSheaf B S hS X (Z r) = fittingIdeal B S hS X.obj X.property G r)
-    (W : BigFppfOver B S hS) (hW : IsAffine ((BigFppfOver.toScheme B S hS).obj W))
+    (W : BigFppfOver B S hS) (hW : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj W))
     (f : schemeSpace W ⟶ X)
     (hflat : IsFlatOver B S hS (schemeSpace W).property
       (𝟙 (schemeSpace W) : schemeSpace W ⟶ schemeSpace W).hom
@@ -239,7 +241,7 @@ theorem existsUnique_hom_lift_fittingRankStratification_of_isAffine
     infer_instance
   have hanti : Antitone fun r ↦ (Z r).val :=
     antitone_of_definingIdealSheaf_eq_fittingIdeal B S hS X G Z hZ
-  have hHqc : ((modulePullback B S hS f).obj G).IsQuasicoherentOnSite :=
+  have hHqc : (SheafOfModules.IsQuasicoherentOnSite ((modulePullback B S hS f).obj G)) :=
     isQuasicoherentOnSite_modulePullback_of_isQuasicoherentOnSite B S hS f G hGqc
   have hHfp : SheafOfModules.IsFinitePresentationOnSite ((modulePullback B S hS f).obj G) :=
     isFinitePresentationOnSite_modulePullback B S hS f G hGfp
@@ -266,7 +268,7 @@ restriction of `G_T` stays flat over the piece by Stacks 05VW — and the local 
 glue by `AlgebraicGeometry.Space.existsUnique_lift_fittingRankStratification_of_openCover`,
 which needs no compatibility because `π` is a monomorphism. -/
 theorem existsUnique_hom_lift_fittingRankStratification_of_isFlatOver
-    (hGqc : G.IsQuasicoherentOnSite) (hGfp : SheafOfModules.IsFinitePresentationOnSite G)
+    (hGqc : (SheafOfModules.IsQuasicoherentOnSite G)) (hGfp : SheafOfModules.IsFinitePresentationOnSite G)
     (Z : ℕ → ClosedSubspaces B S hS X.obj)
     (hZ : ∀ r, definingIdealSheaf B S hS X (Z r) = fittingIdeal B S hS X.obj X.property G r)
     (T : BigFppfOver B S hS) (f : schemeSpace T ⟶ X)
@@ -284,8 +286,8 @@ theorem existsUnique_hom_lift_fittingRankStratification_of_isFlatOver
       AlgebraicGeometry.exists_isAffineOpen_mem_and_subset
         (X := (BigFppfOver.toScheme B S hS).obj T) (x := t) (U := ⊤) trivial
     exact ⟨⟨V, hV⟩, htV⟩
-  · have haff : IsAffine ((BigFppfOver.toScheme B S hS).obj (openSub T V.val)) := by
-      have : IsAffine (V.val : Scheme.{u}) := V.property
+  · have haff : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj (openSub T V.val)) := by
+      have : AlgebraicGeometry.IsAffine (V.val : AlgebraicGeometry.Scheme.{u}) := V.property
       exact this
     obtain ⟨h₀, hh₀, -⟩ := existsUnique_hom_lift_fittingRankStratification_of_isAffine B S hS X G
       hGqc hGfp Z hZ (openSub T V.val) haff (schemeSpaceMap (openSubHom T V.val) ≫ f)
@@ -304,7 +306,7 @@ pieces on the `r`-th of which the test morphism factors through the stratum `X_r
 Stacks 0CZ9 makes `G` finite locally free of rank `r` there, hence flat over the piece, and
 flatness over the own space is étale local on the source. -/
 theorem isFlatOver_of_hom_lift_fittingRankStratification
-    (hGqc : G.IsQuasicoherentOnSite) (hGft : SheafOfModules.IsFiniteTypeOnSite G)
+    (hGqc : (SheafOfModules.IsQuasicoherentOnSite G)) (hGft : SheafOfModules.IsFiniteTypeOnSite G)
     (Z : ℕ → ClosedSubspaces B S hS X.obj)
     (hZ : ∀ r, definingIdealSheaf B S hS X (Z r) = fittingIdeal B S hS X.obj X.property G r)
     (T : BigFppfOver B S hS) (f : schemeSpace T ⟶ X)
@@ -313,7 +315,7 @@ theorem isFlatOver_of_hom_lift_fittingRankStratification
     IsFlatOver B S hS (schemeSpace T).property
       (𝟙 (schemeSpace T) : schemeSpace T ⟶ schemeSpace T).hom
       ((modulePullback B S hS f).obj G) := by
-  have : ((modulePullback B S hS f).obj G).IsQuasicoherentOnSite :=
+  have : (SheafOfModules.IsQuasicoherentOnSite ((modulePullback B S hS f).obj G)) :=
     isQuasicoherentOnSite_modulePullback_of_isQuasicoherentOnSite B S hS f G hGqc
   -- the disjoint union of the strata, read as a coproduct of sheaves
   have hsheaf : IsColimit (Cofan.mk ((algebraicSpacesToSheaf B S hS).obj
@@ -385,7 +387,7 @@ So `X'` represents the functor of Stacks 0CZA: the set of factorisations is a on
 when `G_T` is flat over `T`, and — since a factorisation is automatically unique, `π` being a
 monomorphism — empty otherwise. -/
 theorem isFlatOver_modulePullback_iff_existsUnique_hom_lift
-    (hGqc : G.IsQuasicoherentOnSite) (hGfp : SheafOfModules.IsFinitePresentationOnSite G)
+    (hGqc : (SheafOfModules.IsQuasicoherentOnSite G)) (hGfp : SheafOfModules.IsFinitePresentationOnSite G)
     (Z : ℕ → ClosedSubspaces B S hS X.obj)
     (hZ : ∀ r, definingIdealSheaf B S hS X (Z r) = fittingIdeal B S hS X.obj X.property G r)
     (T : BigFppfOver B S hS) (f : schemeSpace T ⟶ X) :
@@ -406,7 +408,7 @@ theorem isFlatOver_modulePullback_iff_existsUnique_hom_lift
 `π` is a monomorphism a factorisation through `X'` is automatically unique, so the value of the
 functor of Stacks 0CZA at a test object really is empty when `G_T` is not flat over `T`. -/
 theorem isFlatOver_modulePullback_iff_exists_hom_lift
-    (hGqc : G.IsQuasicoherentOnSite) (hGfp : SheafOfModules.IsFinitePresentationOnSite G)
+    (hGqc : (SheafOfModules.IsQuasicoherentOnSite G)) (hGfp : SheafOfModules.IsFinitePresentationOnSite G)
     (Z : ℕ → ClosedSubspaces B S hS X.obj)
     (hZ : ∀ r, definingIdealSheaf B S hS X (Z r) = fittingIdeal B S hS X.obj X.property G r)
     (T : BigFppfOver B S hS) (f : schemeSpace T ⟶ X) :
@@ -440,7 +442,7 @@ morphism restricts on the `r`-th summand to the inclusion of `X_r`, and
 
 The hypotheses are exactly the ones Stacks 0CZA makes. -/
 @[stacks 0CZA]
-theorem exists_fittingRankStratification_flat_spec (hGqc : G.IsQuasicoherentOnSite)
+theorem exists_fittingRankStratification_flat_spec (hGqc : (SheafOfModules.IsQuasicoherentOnSite G))
     (hGfp : SheafOfModules.IsFinitePresentationOnSite G) :
     ∃ Z : ℕ → ClosedSubspaces B S hS X.obj,
       (∀ r, definingIdealSheaf B S hS X (Z r) = fittingIdeal B S hS X.obj X.property G r) ∧
@@ -477,3 +479,4 @@ theorem exists_fittingRankStratification_flat_spec (hGqc : G.IsQuasicoherentOnSi
 end AlgebraicGeometry.Space
 
 end
+end Stacks

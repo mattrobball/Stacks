@@ -58,28 +58,30 @@ same list.
 * [Stacks Project, Tag 03RZ](https://stacks.math.columbia.edu/tag/03RZ)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
 /-- The image of a fibre product of schemes, along either projection followed by the
 corresponding morphism, is the intersection of the two images. -/
-public theorem range_comp_eq_inter_of_isPullback {P X Y Z : Scheme.{u}} {fst : P ⟶ X}
+public theorem range_comp_eq_inter_of_isPullback {P X Y Z : AlgebraicGeometry.Scheme.{u}} {fst : P ⟶ X}
     {snd : P ⟶ Y} {f : X ⟶ Z} {g : Y ⟶ Z} (h : IsPullback fst snd f g) :
     Set.range (fst ≫ f).base = Set.range f.base ∩ Set.range g.base := by
   ext z
   constructor
   · rintro ⟨p, rfl⟩
     refine ⟨⟨fst.base p, rfl⟩, ⟨snd.base p, ?_⟩⟩
-    simpa only [Scheme.Hom.comp_base, TopCat.comp_app] using
+    simpa only [AlgebraicGeometry.Scheme.Hom.comp_base, TopCat.comp_app] using
       (congrArg (fun q : P ⟶ Z => q.base p) h.w).symm
   · rintro ⟨⟨x, rfl⟩, ⟨y, hxy⟩⟩
-    obtain ⟨p, hp, -⟩ := Scheme.exists_preimage_of_isPullback h x y hxy.symm
-    exact ⟨p, by simp [Scheme.Hom.comp_base, hp]⟩
+    obtain ⟨p, hp, -⟩ := AlgebraicGeometry.Scheme.exists_preimage_of_isPullback h x y hxy.symm
+    exact ⟨p, by simp [AlgebraicGeometry.Scheme.Hom.comp_base, hp]⟩
 
 namespace ConstructibleStratification
 
@@ -180,7 +182,7 @@ public def single (B : BigEtaleSite.{u}) (X : B.Scheme) (U : X.obj.Opens) :
     piece := fun _ => Z
     inclusion := fun _ => j
     isImmersion := fun _ => by rw [hj]; infer_instance
-    contained := fun _ => by rw [hj, Scheme.Opens.range_ι]
+    contained := fun _ => by rw [hj, AlgebraicGeometry.Scheme.Opens.range_ι]
     constructible := fun _ => by
       rw [hj, Set.preimage_range]
       exact Topology.IsConstructible.univ
@@ -188,7 +190,7 @@ public def single (B : BigEtaleSite.{u}) (X : B.Scheme) (U : X.obj.Opens) :
     covers := by
       ext x
       simp only [Set.mem_iUnion]
-      rw [hj, Scheme.Opens.range_ι]
+      rw [hj, AlgebraicGeometry.Scheme.Opens.range_ι]
       simp }
 
 end ConstructibleStratification
@@ -196,3 +198,4 @@ end ConstructibleStratification
 end AlgebraicGeometry
 
 end
+end Stacks

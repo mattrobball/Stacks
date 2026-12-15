@@ -75,6 +75,7 @@ the pair of unrelated hypotheses `AlgebraicGeometry.IsImmersion` and
 * [Stacks Project, Tag 02NG](https://stacks.math.columbia.edu/tag/02NG)
 -/
 
+namespace Stacks
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits
@@ -82,27 +83,28 @@ open CategoryTheory CategoryTheory.Limits
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
-variable {X S : Scheme.{u}} (f : X ⟶ S)
+variable {X S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S)
 
 /-- An affine morphism of schemes is quasi-affine: the inverse image of an affine open of the
 target is affine, hence quasi-affine. -/
-lemma isQuasiAffineHom_of_isAffineHom [IsAffineHom f] : IsQuasiAffineHom f := by
+lemma isQuasiAffineHom_of_isAffineHom [AlgebraicGeometry.IsAffineHom f] : IsQuasiAffineHom f := by
   refine ⟨fun U hU ↦ ?_⟩
-  have : IsAffine (f ⁻¹ᵁ U).toScheme := hU.preimage f
+  have : AlgebraicGeometry.IsAffine (f ⁻¹ᵁ U).toScheme := hU.preimage f
   infer_instance
 
 /-- **Stacks Project, Tag 0BCK, relative form.** A quasi-compact immersion of schemes is
 quasi-affine: the inverse image of an affine open `U` of the target is a quasi-compact locally
 closed subscheme of the affine scheme `U`. -/
 @[ega "II 5.1.10" "(i), special case"]
-lemma isQuasiAffineHom_of_isImmersion [IsImmersion f] [QuasiCompact f] :
+lemma isQuasiAffineHom_of_isImmersion [AlgebraicGeometry.IsImmersion f] [AlgebraicGeometry.QuasiCompact f] :
     IsQuasiAffineHom f := by
   refine ⟨fun U hU ↦ ?_⟩
   have : CompactSpace (f ⁻¹ᵁ U).toScheme :=
-    isCompact_iff_compactSpace.mp ((quasiCompact_iff_forall_isAffineOpen.mp ‹_›) U hU)
-  have : IsAffine U.toScheme := hU
-  exact Scheme.IsQuasiAffine.of_isImmersion (f ∣_ U)
+    isCompact_iff_compactSpace.mp ((AlgebraicGeometry.quasiCompact_iff_forall_isAffineOpen.mp ‹_›) U hU)
+  have : AlgebraicGeometry.IsAffine U.toScheme := hU
+  exact AlgebraicGeometry.Scheme.IsQuasiAffine.of_isImmersion (f ∣_ U)
 
 /-- **Stacks Project, Tag 02LR, the factorization.** Let `f : X ⟶ S` be a separated quasi-finite
 morphism of schemes. Then the morphism from `X` to the normalization of `S` in `X` is a
@@ -110,10 +112,10 @@ quasi-compact open immersion, and the normalization is integral over `S`.
 
 Both clauses are Mathlib instances; the open immersion is Mathlib's form of Stacks 03GW. -/
 @[stacks 02LR "the factorization", ega "IV 8.12.11" "sufficiency"]
-theorem isOpenImmersion_toNormalization_and_isIntegralHom_fromNormalization [IsSeparated f]
-    [LocallyQuasiFinite f] [LocallyOfFiniteType f] [QuasiCompact f] :
-    IsOpenImmersion f.toNormalization ∧ QuasiCompact f.toNormalization ∧
-      IsIntegralHom f.fromNormalization :=
+theorem isOpenImmersion_toNormalization_and_isIntegralHom_fromNormalization [AlgebraicGeometry.IsSeparated f]
+    [AlgebraicGeometry.LocallyQuasiFinite f] [AlgebraicGeometry.LocallyOfFiniteType f] [AlgebraicGeometry.QuasiCompact f] :
+    AlgebraicGeometry.IsOpenImmersion f.toNormalization ∧ AlgebraicGeometry.QuasiCompact f.toNormalization ∧
+      AlgebraicGeometry.IsIntegralHom f.fromNormalization :=
   ⟨inferInstance, inferInstance, inferInstance⟩
 
 /-- **Stacks Project, Tag 02LR, quasi-affineness.** A separated quasi-finite morphism of schemes
@@ -129,8 +131,8 @@ composition by Stacks 01SN. -/
   ega "III 4.4.12" "(i) quasi-affine",
   ega "IV 8.11.2" "more general",
   sga "1 VIII 6.2" "more general"]
-theorem isQuasiAffineHom_of_locallyQuasiFinite [IsSeparated f] [LocallyQuasiFinite f]
-    [LocallyOfFiniteType f] [QuasiCompact f] : IsQuasiAffineHom f := by
+theorem isQuasiAffineHom_of_locallyQuasiFinite [AlgebraicGeometry.IsSeparated f] [AlgebraicGeometry.LocallyQuasiFinite f]
+    [AlgebraicGeometry.LocallyOfFiniteType f] [AlgebraicGeometry.QuasiCompact f] : IsQuasiAffineHom f := by
   rw [← f.toNormalization_fromNormalization]
   exact MorphismProperty.comp_mem _ _ _
     (isQuasiAffineHom_of_isImmersion f.toNormalization)
@@ -151,8 +153,8 @@ takes Stacks 02LR as a hypothesis. -/
   sga "1 VIII 6.2" "more general",
   sga "3 X 5.4" "more general"]
 theorem isSeparated_inf_quasiFinite_le_isQuasiAffineHom :
-    (@IsSeparated.{u} ⊓ @LocallyQuasiFinite ⊓ @LocallyOfFiniteType ⊓ @QuasiCompact :
-        MorphismProperty Scheme.{u}) ≤ @IsQuasiAffineHom := by
+    (@AlgebraicGeometry.IsSeparated.{u} ⊓ @AlgebraicGeometry.LocallyQuasiFinite ⊓ @AlgebraicGeometry.LocallyOfFiniteType ⊓ @AlgebraicGeometry.QuasiCompact :
+        MorphismProperty AlgebraicGeometry.Scheme.{u}) ≤ @IsQuasiAffineHom := by
   rintro X S g ⟨⟨⟨hsep, hqf⟩, hft⟩, hqc⟩
   exact @isQuasiAffineHom_of_locallyQuasiFinite _ _ g hsep hqf hft hqc
 
@@ -165,27 +167,28 @@ quasi-compact, so `U.ι ≫ f` is quasi-compact, and it is still separated and q
 it is quasi-affine by Stacks 02LR. Taking the affine open `⊤` of `S` shows that `U` itself is a
 quasi-affine scheme, and Stacks 01ZY part (1) puts the finite set into an affine open of `U`. -/
 @[stacks 07S0]
-theorem exists_isAffineOpen_containing_finite_of_locallyQuasiFinite [IsSeparated f]
-    [LocallyQuasiFinite f] [LocallyOfFiniteType f] [IsAffine S] {E : Set X} (hE : E.Finite) :
-    ∃ U : X.Opens, IsAffineOpen U ∧ E ⊆ U := by
+theorem exists_isAffineOpen_containing_finite_of_locallyQuasiFinite [AlgebraicGeometry.IsSeparated f]
+    [AlgebraicGeometry.LocallyQuasiFinite f] [AlgebraicGeometry.LocallyOfFiniteType f] [AlgebraicGeometry.IsAffine S] {E : Set X} (hE : E.Finite) :
+    ∃ U : X.Opens, AlgebraicGeometry.IsAffineOpen U ∧ E ⊆ U := by
   have : Finite E := hE.to_subtype
   choose V hV hxV _ using fun x : E ↦
-    exists_isAffineOpen_mem_and_subset (U := ⊤) (Set.mem_univ (x : X))
+    AlgebraicGeometry.exists_isAffineOpen_mem_and_subset (U := ⊤) (Set.mem_univ (x : X))
   let U : X.Opens := ⨆ x : E, V x
   have hEU : E ⊆ (U : Set X) := fun x hx ↦ (le_iSup V ⟨x, hx⟩) (hxV ⟨x, hx⟩)
   have : CompactSpace U.toScheme := isCompact_iff_compactSpace.mp (by
     simpa [U] using isCompact_iUnion fun x : E ↦ (hV x).isCompact)
-  have : Scheme.IsQuasiAffine ((⊤ : U.toScheme.Opens) : Scheme) := by
+  have : AlgebraicGeometry.Scheme.IsQuasiAffine ((⊤ : U.toScheme.Opens) : AlgebraicGeometry.Scheme) := by
     simpa using (isQuasiAffineHom_iff (U.ι ≫ f)).mp
-      (isQuasiAffineHom_of_locallyQuasiFinite (U.ι ≫ f)) ⊤ (isAffineOpen_top S)
-  have : U.toScheme.IsQuasiAffine := Scheme.IsQuasiAffine.of_isImmersion U.toScheme.topIso.inv
+      (isQuasiAffineHom_of_locallyQuasiFinite (U.ι ≫ f)) ⊤ (AlgebraicGeometry.isAffineOpen_top S)
+  have : U.toScheme.IsQuasiAffine := AlgebraicGeometry.Scheme.IsQuasiAffine.of_isImmersion U.toScheme.topIso.inv
   obtain ⟨W, hW, hEW⟩ := Stacks.AmpleCluster.exists_affineOpen_containing_finite_of_isQuasiAffine
     (X := U.toScheme) (hE.preimage fun _ _ _ _ hab ↦ U.ι.isOpenEmbedding.injective hab)
-  have : IsAffine W.toScheme := hW
-  exact ⟨(W.ι ≫ U.ι).opensRange, isAffineOpen_opensRange _, fun x hx ↦
-    Scheme.Hom.mem_opensRange.mpr ⟨⟨⟨x, hEU hx⟩,
+  have : AlgebraicGeometry.IsAffine W.toScheme := hW
+  exact ⟨(W.ι ≫ U.ι).opensRange, AlgebraicGeometry.isAffineOpen_opensRange _, fun x hx ↦
+    AlgebraicGeometry.Scheme.Hom.mem_opensRange.mpr ⟨⟨⟨x, hEU hx⟩,
       hEW (show U.ι (⟨x, hEU hx⟩ : U.toScheme) ∈ E by simpa using hx)⟩, rfl⟩⟩
 
 end AlgebraicGeometry
 
 end
+end Stacks

@@ -37,17 +37,19 @@ identification of the cokernel of the stalk map at the generic point of the divi
 * [Stacks Project, Tag 0B3T](https://stacks.math.columbia.edu/tag/0B3T)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory TopologicalSpace
+open _root_.CategoryTheory _root_.TopologicalSpace
 open Stacks.AlgebraicGeometry.ReflexiveModules
 open Stacks.SheafOfModules.SheafHomStalk
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
-open Scheme.Modules Stacks.SheafOfModules
+open _root_.AlgebraicGeometry.Scheme.Modules Stacks.SheafOfModules
 
 /-- **Stacks Project, Tag 0B3T.**  In a right-exact sequence of coherent modules of generic
 rank `r` on an integral regular scheme of dimension at most two, whose quotient is the direct
@@ -60,24 +62,24 @@ The cokernel of the stalk map at the generic point of `D` is `κ ^ s` by
 `AlgebraicGeometry.exists_pow_le_min_tensorIso_detMap_of_isEffectiveCartierDivisor` still
 open.  Local Noetherianness, all the proof needs, comes from regularity. -/
 @[stacks 0B3T "bounded Cartier twist"]
-theorem exists_reflexiveHull_exteriorPower_iso_tensor_cartier (X : Scheme.{u})
-    [IsIntegral X] (hX : AlgebraicGeometry.IsRegular X)
+theorem exists_reflexiveHull_exteriorPower_iso_tensor_cartier (X : AlgebraicGeometry.Scheme.{u})
+    [AlgebraicGeometry.IsIntegral X] (hX : AlgebraicGeometry.IsRegular X)
     (hXdim : topologicalKrullDim X ≤ 2)
     (D : X.IdealSheafData) (hD : Stacks.Divisors.IsEffectiveCartierDivisor D)
-    [IsIntegral D.subscheme]
+    [AlgebraicGeometry.IsIntegral D.subscheme]
     (G : D.subscheme.Modules) (s : ℕ)
     [SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} G s]
-    (S : ShortComplex X.Modules) [S.X₁.IsCoherent] [S.X₂.IsCoherent]
+    (S : ShortComplex X.Modules) [(Root.SheafOfModules.IsCoherent S.X₁)] [(Root.SheafOfModules.IsCoherent S.X₂)]
     (hS : S.Exact) [Epi S.g]
-    (hquot : S.X₃ ≅ (Scheme.Modules.pushforward D.subschemeι).obj G)
+    (hquot : S.X₃ ≅ (AlgebraicGeometry.Scheme.Modules.pushforward D.subschemeι).obj G)
     (r : ℕ) (U : X.Opens) (hU : ∃ x : X, x ∈ U)
     [SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} (S.X₁.over U) r]
     [SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} (S.X₂.over U) r] :
     ∃ k : ℕ, k ≤ min s r ∧ Nonempty ((((Stacks.SheafOfModules.Tensor.sheafTensor
       ⟨X.sheaf.obj, Presheaf.isSheaf_of_isSheaf_comp _ (X.sheaf.obj) (forget₂ CommRingCat RingCat)
         (X.ringCatSheaf.property)⟩).obj ((Stacks.Divisors.invertibleSheaf' (D ^ k)))).obj
-          ((reflexiveHull (exteriorPower S.X₁ (r : ℤ))))) ≅
-      reflexiveHull (exteriorPower S.X₂ (r : ℤ))) := by
+          ((reflexiveHull (Scheme.Modules.exteriorPower S.X₁ (r : ℤ))))) ≅
+      reflexiveHull (Scheme.Modules.exteriorPower S.X₂ (r : ℤ))) := by
   obtain ⟨e⟩ := linearEquiv_quotient_range_stalkHom_fin hS s hquot
   exact exists_pow_le_min_tensorIso_detMap_of_isEffectiveCartierDivisor X hX hXdim D hD S hS
     hquot r s U hU e
@@ -85,3 +87,4 @@ theorem exists_reflexiveHull_exteriorPower_iso_tensor_cartier (X : Scheme.{u})
 end AlgebraicGeometry
 
 end
+end Stacks

@@ -33,15 +33,17 @@ Cohen–Macaulay and has relative dimension `d` is open in the point space `|X|`
 * [Stacks Project, Tag 04NC](https://stacks.math.columbia.edu/tag/04NC)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 attribute [local instance] pointTopology
 
@@ -51,7 +53,7 @@ representable base change. -/
 theorem holdsOnEveryEtaleChartAtPoint_comp
     (Q : ∀ {X Y : GermOfScheme.{u}}, MorphismOfGerms X Y → Prop)
     {E F G : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (g : E ⟶ F) (f : F ⟶ G)
-    (hg : (MorphismProperty.inverseImage (@Etale.{u} : MorphismProperty Scheme.{u})
+    (hg : (MorphismProperty.inverseImage (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf g)
     (x : points B S hS E)
     (h : HoldsOnEveryEtaleChartAtPoint B S hS Q f (pointsMap B S hS E g x)) :
@@ -74,7 +76,7 @@ theorem holdsOnEveryEtaleChartAtPoint_comp
 which is étale after every representable base change. -/
 theorem isCohenMacaulayAt_comp_of_presheaf_etale
     {E F G : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (g : E ⟶ F) (f : F ⟶ G)
-    (hg : (MorphismProperty.inverseImage (@Etale.{u} : MorphismProperty Scheme.{u})
+    (hg : (MorphismProperty.inverseImage (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf g)
     (x : points B S hS E) (h : IsCohenMacaulayAt B S hS f (pointsMap B S hS E g x)) :
     IsCohenMacaulayAt B S hS (g ≫ f) x :=
@@ -143,3 +145,4 @@ theorem isOpen_setOf_isCohenMacaulayAt_and_hasRelativeDimensionAt
 end AlgebraicGeometry.Space
 
 end
+end Stacks

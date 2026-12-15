@@ -312,7 +312,7 @@ theorem cyclotomic_properties_map
     refine ⟨fun i => q (a i), ?_, ?_⟩
     · intro i hi hip
       rw [wElt_comp, Ideal.mem_span_singleton]
-      exact map_dvd q (Ideal.mem_span_singleton.mp (ha i hi hip))
+      exact _root_.map_dvd q (Ideal.mem_span_singleton.mp (ha i hi hip))
     · rw [heq]
       simp only [Polynomial.map_add, Polynomial.map_sub, Polynomial.map_pow, Polynomial.map_X,
         Polynomial.map_sum, Polynomial.map_mul, Polynomial.map_C]

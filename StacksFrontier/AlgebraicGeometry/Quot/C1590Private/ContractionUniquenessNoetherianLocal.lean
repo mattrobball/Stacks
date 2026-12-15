@@ -38,13 +38,15 @@ flat base change; the dominance of `c₁` is the same input.
 * [Stacks Project, Tag 0A42](https://stacks.math.columbia.edu/tag/0A42)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits IsLocalRing
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.IsLocalRing
 
 universe u
 
 namespace AlgebraicGeometry.C1590Private
+open scoped _root_.AlgebraicGeometry
 
 open ContractionUniquenessComplete Stacks.AlgebraicGeometry.TopDegreeBaseChange
 
@@ -52,7 +54,7 @@ open ContractionUniquenessComplete Stacks.AlgebraicGeometry.TopDegreeBaseChange
 
 /-- An isomorphism `A₁ ≅ A₂` over `T` induces one of their base changes along `τ : T' ⟶ T`,
 presented by any two cartesian squares. -/
-def isoOfIsPullback {A₁ A₂ A₁' A₂' T T' : Scheme.{u}} {u₁ : A₁ ⟶ T} {u₂ : A₂ ⟶ T}
+def isoOfIsPullback {A₁ A₂ A₁' A₂' T T' : AlgebraicGeometry.Scheme.{u}} {u₁ : A₁ ⟶ T} {u₂ : A₂ ⟶ T}
     {τ : T' ⟶ T} {a₁ : A₁' ⟶ A₁} {b₁ : A₁' ⟶ T'} {a₂ : A₂' ⟶ A₂} {b₂ : A₂' ⟶ T'}
     (P₁ : IsPullback a₁ b₁ u₁ τ) (P₂ : IsPullback a₂ b₂ u₂ τ) (φ : A₁ ≅ A₂)
     (hφ : φ.hom ≫ u₂ = u₁) : A₁' ≅ A₂' where
@@ -63,7 +65,7 @@ def isoOfIsPullback {A₁ A₂ A₁' A₂' T T' : Scheme.{u}} {u₁ : A₁ ⟶ T
 
 /-- The isomorphism `isoOfIsPullback P₁ P₂ φ hφ` of base changes lies over `φ`. -/
 @[reassoc (attr := simp)]
-theorem isoOfIsPullback_hom_fst {A₁ A₂ A₁' A₂' T T' : Scheme.{u}} {u₁ : A₁ ⟶ T} {u₂ : A₂ ⟶ T}
+theorem isoOfIsPullback_hom_fst {A₁ A₂ A₁' A₂' T T' : AlgebraicGeometry.Scheme.{u}} {u₁ : A₁ ⟶ T} {u₂ : A₂ ⟶ T}
     {τ : T' ⟶ T} {a₁ : A₁' ⟶ A₁} {b₁ : A₁' ⟶ T'} {a₂ : A₂' ⟶ A₂} {b₂ : A₂' ⟶ T'}
     (P₁ : IsPullback a₁ b₁ u₁ τ) (P₂ : IsPullback a₂ b₂ u₂ τ) (φ : A₁ ≅ A₂)
     (hφ : φ.hom ≫ u₂ = u₁) : (isoOfIsPullback P₁ P₂ φ hφ).hom ≫ a₂ = a₁ ≫ φ.hom :=
@@ -71,7 +73,7 @@ theorem isoOfIsPullback_hom_fst {A₁ A₂ A₁' A₂' T T' : Scheme.{u}} {u₁ 
 
 /-- The isomorphism `isoOfIsPullback P₁ P₂ φ hφ` of base changes lies over `T'`. -/
 @[reassoc (attr := simp)]
-theorem isoOfIsPullback_hom_snd {A₁ A₂ A₁' A₂' T T' : Scheme.{u}} {u₁ : A₁ ⟶ T} {u₂ : A₂ ⟶ T}
+theorem isoOfIsPullback_hom_snd {A₁ A₂ A₁' A₂' T T' : AlgebraicGeometry.Scheme.{u}} {u₁ : A₁ ⟶ T} {u₂ : A₂ ⟶ T}
     {τ : T' ⟶ T} {a₁ : A₁' ⟶ A₁} {b₁ : A₁' ⟶ T'} {a₂ : A₂' ⟶ A₂} {b₂ : A₂' ⟶ T'}
     (P₁ : IsPullback a₁ b₁ u₁ τ) (P₂ : IsPullback a₂ b₂ u₂ τ) (φ : A₁ ≅ A₂)
     (hφ : φ.hom ≫ u₂ = u₁) : (isoOfIsPullback P₁ P₂ φ hφ).hom ≫ b₂ = b₁ :=
@@ -81,12 +83,12 @@ theorem isoOfIsPullback_hom_snd {A₁ A₂ A₁' A₂' T T' : Scheme.{u}} {u₁ 
 
 /-- A morphism from the spectrum of a field to `S` hitting `x` factors through the residue field
 of `x`, by a morphism which is the spectrum of a field extension. -/
-theorem exists_comp_fromSpecResidueField {K : Type u} [Field K] {S : Scheme.{u}}
-    (t : Spec (.of K) ⟶ S) (x : S) (hx : t (IsLocalRing.closedPoint K) = x) :
+theorem exists_comp_fromSpecResidueField {K : Type u} [Field K] {S : AlgebraicGeometry.Scheme.{u}}
+    (t : AlgebraicGeometry.Spec (.of K) ⟶ S) (x : S) (hx : t (IsLocalRing.closedPoint K) = x) :
     ∃ φ : CommRingCat.of (S.residueField x) ⟶ CommRingCat.of K,
-      Spec.map φ ≫ S.fromSpecResidueField x = t := by
+      AlgebraicGeometry.Spec.map φ ≫ S.fromSpecResidueField x = t := by
   subst hx
-  exact ⟨_, Scheme.descResidueField_stalkClosedPointTo_fromSpecResidueField K S t⟩
+  exact ⟨_, AlgebraicGeometry.Scheme.descResidueField_stalkClosedPointTo_fromSpecResidueField K S t⟩
 
 /-! ### Dominance of `c₁` from its fibre at the closed point -/
 
@@ -102,43 +104,43 @@ separated. If the fibres of `c` over the closed point `Spec κ ⟶ Spec Λ` have
 This is `AlgebraicGeometry.isSchemeTheoreticallyDominant_of_specialFibre_of_isLocalRing`, whose
 hypotheses are stated at the residue field of the closed point of the scheme `Spec Λ` and for the
 base change of `c` along `Yₛ ⟶ Y`; they are moved there from `Spec κ`. -/
-theorem isSchemeTheoreticallyDominant_of_fibre_closedPoint {X Y : Scheme.{u}}
-    (fX : X ⟶ Spec (.of Λ)) (fY : Y ⟶ Spec (.of Λ)) [IsProper fX] [Flat fX]
-    [LocallyOfFinitePresentation fX] [IsProper fY] [LocallyOfFinitePresentation fY]
+theorem isSchemeTheoreticallyDominant_of_fibre_closedPoint {X Y : AlgebraicGeometry.Scheme.{u}}
+    (fX : X ⟶ AlgebraicGeometry.Spec (.of Λ)) (fY : Y ⟶ AlgebraicGeometry.Spec (.of Λ)) [AlgebraicGeometry.IsProper fX] [AlgebraicGeometry.Flat fX]
+    [AlgebraicGeometry.LocallyOfFinitePresentation fX] [AlgebraicGeometry.IsProper fY] [AlgebraicGeometry.LocallyOfFinitePresentation fY]
     (c : X ⟶ Y) (hc : c ≫ fY = fX)
     (hdim : ∀ y, topologicalKrullDim
         ((fibreHom (ContractionUniquenessComplete.closedPoint Λ) fX fY c hc).fiber y) ≤
       ((1 : ℕ) : WithBot ℕ∞))
     (h0 : IsIso (Scheme.Modules.unitToPushforwardUnit
       (fibreHom (ContractionUniquenessComplete.closedPoint Λ) fX fY c hc)))
-    (hR : IsZero (((Scheme.Modules.pushforward
+    (hR : IsZero (((AlgebraicGeometry.Scheme.Modules.pushforward
         (fibreHom (ContractionUniquenessComplete.closedPoint Λ) fX fY c hc)).rightDerived 1).obj
       (SheafOfModules.unit
-        (pullback fX (ContractionUniquenessComplete.closedPoint Λ)).ringCatSheaf))) :
-    IsSchemeTheoreticallyDominant c := by
+        (Limits.pullback fX (ContractionUniquenessComplete.closedPoint Λ)).ringCatSheaf))) :
+    AlgebraicGeometry.IsSchemeTheoreticallyDominant c := by
   subst hc
-  have : IsProper c := IsProper.of_comp c fY
-  set s : Spec (.of Λ) := IsLocalRing.closedPoint Λ
+  have : AlgebraicGeometry.IsProper c := AlgebraicGeometry.IsProper.of_comp c fY
+  set s : AlgebraicGeometry.Spec (.of Λ) := IsLocalRing.closedPoint Λ
   have : IsLocalHom (CommRingCat.ofHom (residue Λ)).hom :=
     inferInstanceAs (IsLocalHom (residue Λ))
   obtain ⟨φ, hφ⟩ := exists_comp_fromSpecResidueField (ContractionUniquenessComplete.closedPoint Λ)
-    s Spec_closedPoint
-  set t'' := (Spec (.of Λ)).fromSpecResidueField s
-  have hst : ContractionUniquenessComplete.closedPoint Λ ≫ 𝟙 _ = Spec.map φ ≫ t'' := by
+    s AlgebraicGeometry.Spec_closedPoint
+  set t'' := (AlgebraicGeometry.Spec (.of Λ)).fromSpecResidueField s
+  have hst : ContractionUniquenessComplete.closedPoint Λ ≫ 𝟙 _ = AlgebraicGeometry.Spec.map φ ≫ t'' := by
     rw [Category.comp_id, hφ]
   -- the fibre at `Spec κ` is the base change of the fibre at `Spec κ(s)`
   have H := isPullback_fibreHom hst (c ≫ fY) fY (c ≫ fY) fY (𝟙 X) (𝟙 Y) (by simp) (by simp)
     c rfl c rfl (by simp) (IsPullback.of_horiz_isIso ⟨rfl⟩)
   have hτ := flat_and_surjective_specMap_of_field φ
-  have : Flat (Spec.map φ) := hτ.1
-  have : Surjective (Spec.map φ) := hτ.2
+  have : AlgebraicGeometry.Flat (AlgebraicGeometry.Spec.map φ) := hτ.1
+  have : AlgebraicGeometry.Surjective (AlgebraicGeometry.Spec.map φ) := hτ.2
   have hpY : fY ≫ 𝟙 _ = 𝟙 Y ≫ fY := by simp
   have hYsq := isPullback_fibreMap hst fY fY (𝟙 Y) hpY (IsPullback.of_horiz_isIso ⟨rfl⟩)
-  have : Flat (fibreMap hst fY fY (𝟙 Y) hpY) :=
+  have : AlgebraicGeometry.Flat (fibreMap hst fY fY (𝟙 Y) hpY) :=
     MorphismProperty.of_isPullback hYsq.flip inferInstance
-  have : Surjective (fibreMap hst fY fY (𝟙 Y) hpY) :=
+  have : AlgebraicGeometry.Surjective (fibreMap hst fY fY (𝟙 Y) hpY) :=
     MorphismProperty.of_isPullback hYsq.flip inferInstance
-  have : IsProper (fibreHom t'' (c ≫ fY) fY c rfl) :=
+  have : AlgebraicGeometry.IsProper (fibreHom t'' (c ≫ fY) fY c rfl) :=
     MorphismProperty.of_isPullback (isPullback_fibreHom_fst t'' (c ≫ fY) fY c rfl)
       inferInstance
   have hdim'' : ∀ y, topologicalKrullDim ((fibreHom t'' (c ≫ fY) fY c rfl).fiber y) ≤
@@ -149,7 +151,7 @@ theorem isSchemeTheoreticallyDominant_of_fibre_closedPoint {X Y : Scheme.{u}}
   obtain ⟨h0'', hR''⟩ := fibreConditions_of_isPullback_of_surjective H hdim'' h0 hR
   -- the fibre at `Spec κ(s)` is `X ×_Y Yₛ`
   have P₁ := isPullback_fibreHom_fst t'' (c ≫ fY) fY c rfl
-  let k : pullback c (fY.fiberι s) ⟶ pullback fY t'' := pullback.snd c (fY.fiberι s)
+  let k : Limits.pullback c (fY.fiberι s) ⟶ Limits.pullback fY t'' := pullback.snd c (fY.fiberι s)
   have w : pullback.fst c (fY.fiberι s) ≫ c = k ≫ pullback.fst fY t'' := pullback.condition
   have hsq : IsPullback (P₁.lift (pullback.fst c (fY.fiberι s)) k w) k
       (fibreHom t'' (c ≫ fY) fY c rfl) (𝟙 _) := by
@@ -164,7 +166,7 @@ theorem isSchemeTheoreticallyDominant_of_fibre_closedPoint {X Y : Scheme.{u}}
       ((Stacks.Flatness.fiberHom_fiberToSpecResidueField c fY s).trans
         (fibreHom_snd t'' _ fY c rfl).symm)
   refine isSchemeTheoreticallyDominant_of_specialFibre_of_isLocalRing c fY
-    (fun x _ => Flat.stalkMap (c ≫ fY) x) (fun y => ?_) ((isZero_rightDerived_one_iff _).1 hR') h0'
+    (fun x _ => AlgebraicGeometry.Flat.stalkMap (c ≫ fY) x) (fun y => ?_) ((isZero_rightDerived_one_iff _).1 hR') h0'
   rw [hfib]
   exact hdim'' y
 
@@ -174,7 +176,7 @@ end Dominance
 
 /-- The base change `X ×_S T ⟶ Y ×_S T` of a morphism `c : X ⟶ Y` over `S` is cartesian over
 `c`. -/
-theorem isPullback_pullbackMap_fst {S T X Y : Scheme.{u}} (π : T ⟶ S) {fX : X ⟶ S} {fY : Y ⟶ S}
+theorem isPullback_pullbackMap_fst {S T X Y : AlgebraicGeometry.Scheme.{u}} (π : T ⟶ S) {fX : X ⟶ S} {fY : Y ⟶ S}
     (c : X ⟶ Y) (hc : c ≫ fY = fX) :
     IsPullback (pullback.fst fX π)
       (pullback.map fX π fY π c (𝟙 T) (𝟙 S) (by simp [hc]) (by simp)) c (pullback.fst fY π) := by
@@ -190,13 +192,13 @@ variable (Λ : Type u) [CommRing Λ] [IsLocalRing Λ] [IsNoetherianRing Λ]
 
 /-- The morphism `Spec Λ^∧ ⟶ Spec Λ` to the spectrum of a Noetherian local ring from that of its
 completion. -/
-abbrev completionMap : Spec (.of (AdicCompletion (maximalIdeal Λ) Λ)) ⟶ Spec (.of Λ) :=
-  Spec.map (CommRingCat.ofHom (algebraMap Λ (AdicCompletion (maximalIdeal Λ) Λ)))
+abbrev completionMap : AlgebraicGeometry.Spec (.of (AdicCompletion (maximalIdeal Λ) Λ)) ⟶ AlgebraicGeometry.Spec (.of Λ) :=
+  AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap Λ (AdicCompletion (maximalIdeal Λ) Λ)))
 
 /-- `Spec Λ^∧ ⟶ Spec Λ` is flat and surjective: `Λ^∧` is faithfully flat over `Λ`. -/
 theorem flat_and_surjective_completionMap :
-    Flat (completionMap Λ) ∧ Surjective (completionMap Λ) := by
-  rw [flat_and_surjective_SpecMap_iff]
+    AlgebraicGeometry.Flat (completionMap Λ) ∧ AlgebraicGeometry.Surjective (completionMap Λ) := by
+  rw [AlgebraicGeometry.flat_and_surjective_SpecMap_iff]
   change (algebraMap Λ (AdicCompletion (maximalIdeal Λ) Λ)).FaithfullyFlat
   rw [RingHom.faithfullyFlat_algebraMap_iff]
   exact AdicCompletion.faithfullyFlat_of_le_ringJacobson (maximalIdeal Λ) (by
@@ -208,10 +210,10 @@ residue fields. -/
 theorem closedPoint_comp_completionMap :
     ContractionUniquenessComplete.closedPoint (AdicCompletion (maximalIdeal Λ) Λ) ≫
         completionMap Λ =
-      Spec.map (CommRingCat.ofHom (ResidueField.map
+      AlgebraicGeometry.Spec.map (CommRingCat.ofHom (ResidueField.map
         (algebraMap Λ (AdicCompletion (maximalIdeal Λ) Λ)))) ≫
           ContractionUniquenessComplete.closedPoint Λ := by
-  simp only [ContractionUniquenessComplete.closedPoint, completionMap, ← Spec.map_comp,
+  simp only [ContractionUniquenessComplete.closedPoint, completionMap, ← AlgebraicGeometry.Spec.map_comp,
     ← CommRingCat.ofHom_comp]
   congr 2
 
@@ -234,13 +236,13 @@ fibres over `κ` with `c₁,ₛ ≫ φ = c₂,ₛ`. If the fibres of `c₁,ₛ` 
 Over the completion `Λ^∧` the complete case gives such an isomorphism of the base changes; it
 descends along the faithfully flat `Spec Λ^∧ ⟶ Spec Λ` because `c₁` is scheme-theoretically
 dominant. -/
-theorem exists_iso_comp_eq_of_specialFibre_of_isNoetherianLocal {X Y₁ Y₂ : Scheme.{u}}
-    (fX : X ⟶ Spec (.of Λ)) (fY₁ : Y₁ ⟶ Spec (.of Λ)) (fY₂ : Y₂ ⟶ Spec (.of Λ))
-    [IsProper fX] [Flat fX] [LocallyOfFinitePresentation fX] [IsProper fY₁] [Flat fY₁]
-    [LocallyOfFinitePresentation fY₁] [IsProper fY₂] [Flat fY₂]
+theorem exists_iso_comp_eq_of_specialFibre_of_isNoetherianLocal {X Y₁ Y₂ : AlgebraicGeometry.Scheme.{u}}
+    (fX : X ⟶ AlgebraicGeometry.Spec (.of Λ)) (fY₁ : Y₁ ⟶ AlgebraicGeometry.Spec (.of Λ)) (fY₂ : Y₂ ⟶ AlgebraicGeometry.Spec (.of Λ))
+    [AlgebraicGeometry.IsProper fX] [AlgebraicGeometry.Flat fX] [AlgebraicGeometry.LocallyOfFinitePresentation fX] [AlgebraicGeometry.IsProper fY₁] [AlgebraicGeometry.Flat fY₁]
+    [AlgebraicGeometry.LocallyOfFinitePresentation fY₁] [AlgebraicGeometry.IsProper fY₂] [AlgebraicGeometry.Flat fY₂]
     (c₁ : X ⟶ Y₁) (hc₁ : c₁ ≫ fY₁ = fX) (c₂ : X ⟶ Y₂) (hc₂ : c₂ ≫ fY₂ = fX)
-    (φ : pullback fY₁ (ContractionUniquenessComplete.closedPoint Λ) ≅
-      pullback fY₂ (ContractionUniquenessComplete.closedPoint Λ))
+    (φ : Limits.pullback fY₁ (ContractionUniquenessComplete.closedPoint Λ) ≅
+      Limits.pullback fY₂ (ContractionUniquenessComplete.closedPoint Λ))
     (hφ : φ.hom ≫ pullback.snd _ _ = pullback.snd _ _)
     (hφc : fibreHom (ContractionUniquenessComplete.closedPoint Λ) fX fY₁ c₁ hc₁ ≫ φ.hom =
       fibreHom (ContractionUniquenessComplete.closedPoint Λ) fX fY₂ c₂ hc₂)
@@ -249,19 +251,19 @@ theorem exists_iso_comp_eq_of_specialFibre_of_isNoetherianLocal {X Y₁ Y₂ : S
       ((1 : ℕ) : WithBot ℕ∞))
     (h0 : IsIso (Scheme.Modules.unitToPushforwardUnit
       (fibreHom (ContractionUniquenessComplete.closedPoint Λ) fX fY₁ c₁ hc₁)))
-    (hR : IsZero (((Scheme.Modules.pushforward
+    (hR : IsZero (((AlgebraicGeometry.Scheme.Modules.pushforward
         (fibreHom (ContractionUniquenessComplete.closedPoint Λ) fX fY₁ c₁ hc₁)).rightDerived 1).obj
       (SheafOfModules.unit
-        (pullback fX (ContractionUniquenessComplete.closedPoint Λ)).ringCatSheaf))) :
+        (Limits.pullback fX (ContractionUniquenessComplete.closedPoint Λ)).ringCatSheaf))) :
     ∃ ψ : Y₁ ≅ Y₂, ψ.hom ≫ fY₂ = fY₁ ∧ c₁ ≫ ψ.hom = c₂ := by
   have := Stacks.AdicCompletion.NoetherianRing.solution (maximalIdeal Λ)
   set π := completionMap Λ
   obtain ⟨hfl, hsu⟩ := flat_and_surjective_completionMap Λ
-  have : Flat π := hfl
-  have : Surjective π := hsu
-  have : IsProper c₁ := by
+  have : AlgebraicGeometry.Flat π := hfl
+  have : AlgebraicGeometry.Surjective π := hsu
+  have : AlgebraicGeometry.IsProper c₁ := by
     subst hc₁
-    exact IsProper.of_comp c₁ fY₁
+    exact AlgebraicGeometry.IsProper.of_comp c₁ fY₁
   -- the base change to the completion
   set fX' := pullback.snd fX π
   set fY₁' := pullback.snd fY₁ π
@@ -272,7 +274,7 @@ theorem exists_iso_comp_eq_of_specialFibre_of_isNoetherianLocal {X Y₁ Y₂ : S
   have hc₂' : c₂' ≫ fY₂' = fX' := (pullback.lift_snd _ _ _).trans (Category.comp_id _)
   -- the closed points
   have hst := closedPoint_comp_completionMap Λ
-  have : Flat (Spec.map (CommRingCat.ofHom (ResidueField.map
+  have : AlgebraicGeometry.Flat (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (ResidueField.map
       (algebraMap Λ (AdicCompletion (maximalIdeal Λ) Λ))))) :=
     (flat_and_surjective_specMap_of_field _).1
   -- the special fibres of the base change are base changes of the special fibres
@@ -297,9 +299,9 @@ theorem exists_iso_comp_eq_of_specialFibre_of_isNoetherianLocal {X Y₁ Y₂ : S
     · rw [Category.assoc, isoOfIsPullback_hom_fst, ← reassoc_of% H₁.w, hφc, H₂.w]
     · rw [Category.assoc, hφ', fibreHom_snd, fibreHom_snd]
   -- the two conditions over the completion
-  have : Flat (fibreMap hst fY₁ fY₁' (pullback.fst fY₁ π) pullback.condition.symm) :=
+  have : AlgebraicGeometry.Flat (fibreMap hst fY₁ fY₁' (pullback.fst fY₁ π) pullback.condition.symm) :=
     MorphismProperty.of_isPullback PY₁.flip inferInstance
-  have : IsProper (fibreHom (ContractionUniquenessComplete.closedPoint Λ) fX fY₁ c₁ hc₁) :=
+  have : AlgebraicGeometry.IsProper (fibreHom (ContractionUniquenessComplete.closedPoint Λ) fX fY₁ c₁ hc₁) :=
     MorphismProperty.of_isPullback (isPullback_fibreHom_fst _ fX fY₁ c₁ hc₁) inferInstance
   obtain ⟨h0', hR'⟩ := fibreConditions_of_isPullback H₁ hdim h0 hR
   -- the complete case, and descent along the completion
@@ -314,3 +316,4 @@ end NoetherianLocal
 end AlgebraicGeometry.C1590Private
 
 end
+end Stacks

@@ -67,7 +67,7 @@ theorem isZero_Hgroup_twistOver_specOf (S : Type u) [CommRing S] (n : ℕ) (d : 
   have hz0 :=
     Stacks.ProjectiveSpace.SerreVanishing.isZero_Hgroup_twistingSheaf_of_pos S n d hd p hp
   have hz := (Stacks.Cohomology.SchemeIso.isZero_Hgroup_pullback_iff (projModelIso S n).symm
-    (twistingSheaf (polyGrading S n) d) p).2 hz0
+    (ProjectiveSpectrum.Proj.twistingSheaf (polyGrading S n) d) p).2 hz0
   obtain ⟨e⟩ := nonempty_projectiveTwistingSheaf_iso_pullback_projModelIso_inv S n d
     (Stacks.AlgebraicGeometry.TwistChartLocality.hasPolyTwistTransport S n d)
   exact hz.of_iso

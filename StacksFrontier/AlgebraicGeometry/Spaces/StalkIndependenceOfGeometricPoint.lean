@@ -71,15 +71,17 @@ their étale charts.
 * [Stacks Project, Tag 04K4](https://stacks.math.columbia.edu/tag/04K4)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Cardinal
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.Cardinal
 
 universe u v w
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
   {F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
 
 /-- Domination of field-valued points is transitive: restricting along two morphisms of field
@@ -113,14 +115,14 @@ theorem GeometricPoint.exists_common_extension {x : points B S hS F}
   have hLCard : Cardinal.mk L ≤ max (Cardinal.mk a.carrier) ℵ₀ := by
     dsimp [L]
     exact Algebra.IsAlgebraic.cardinalMk_le_max _ _
-  have hLSize : (Spec (CommRingCat.of L)).size < B.cutoff :=
+  have hLSize : (AlgebraicGeometry.Scheme.size (AlgebraicGeometry.Spec (CommRingCat.of L))) < B.cutoff :=
     Scheme.size_Spec_lt_of_mk_le_max B.aleph0_lt_cutoff B.cutoff_isStrongPrelimit
       a.contained (by simpa [max_comm] using hLCard)
-  let φ : Spec (CommRingCat.of L) ⟶ Spec (CommRingCat.of a.carrier) :=
-    Spec.map (CommRingCat.ofHom (algebraMap a.carrier L))
+  let φ : AlgebraicGeometry.Spec (CommRingCat.of L) ⟶ AlgebraicGeometry.Spec (CommRingCat.of a.carrier) :=
+    AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap a.carrier L))
   let φBelow : B.inclusion.obj (B.obj hLSize) ⟶ B.inclusion.obj (B.obj a.contained) := φ
   let e₀ : B.obj hLSize ⟶ B.obj a.contained := B.inclusion.preimage φBelow
-  let zToBase : Spec (CommRingCat.of L) ⟶ S := B.inclusion.map (e₀ ≫ a.siteObject.hom)
+  let zToBase : AlgebraicGeometry.Spec (CommRingCat.of L) ⟶ S := B.inclusion.map (e₀ ≫ a.siteObject.hom)
   let siteL : BigFppfOver B S hS := Over.mk (⟨zToBase⟩ : B.obj hLSize ⟶ B.obj hS)
   let f : siteL ⟶ a.siteObject := Over.homMk e₀ rfl
   let r : FieldValuedPoint B S hS F :=
@@ -208,7 +210,7 @@ theorem exists_neighborhood_map_of_dominates {x y : GeometricPoint B S hS F}
   have hkfirst : k ≫ b' = U.point := by
     apply yoneda.map_injective
     simp [k, b']
-  have hEtale : Etale (G.map (hRep.snd α)) :=
+  have hEtale : AlgebraicGeometry.Etale (G.map (hRep.snd α)) :=
     U.chart.property.2 α (hRep.fst α) (hRep.snd α) (hRep.isPullback α)
   let : IsAlgClosed x.val.carrier := x.property
   obtain ⟨l, hl, hq⟩ := etale_field_map_factors x.val.carrier
@@ -311,9 +313,9 @@ theorem chartLift_unique_of_comp_eq {x y : GeometricPoint B S hS F}
     · calc
         (f ≫ l) ≫ hRep.snd α = f := by rw [Category.assoc, hl_snd]; simp
         _ = (f ≫ l') ≫ hRep.snd α := by rw [Category.assoc, hl'_snd]; simp
-  let : Etale (G.map (hRep.snd α)) :=
+  let : AlgebraicGeometry.Etale (G.map (hRep.snd α)) :=
     V.chart.property.2 α (hRep.fst α) (hRep.snd α) (hRep.isPullback α)
-  let : LocallyOfFiniteType (G.map (hRep.snd α)) := inferInstance
+  let : AlgebraicGeometry.LocallyOfFiniteType (G.map (hRep.snd α)) := inferInstance
   have hScheme : ∀ m, m ≫ hRep.snd α = 𝟙 x.val.siteObject →
       G.map m ≫ G.map (hRep.snd α) = 𝟙 (G.obj x.val.siteObject) := fun m hm => by
     rw [← Functor.map_comp, hm]
@@ -509,3 +511,4 @@ theorem stalkSetFunctor_iso_of_liesOver (hF : IsAlgebraicSpace B S hS F)
 end AlgebraicGeometry.Space
 
 end
+end Stacks

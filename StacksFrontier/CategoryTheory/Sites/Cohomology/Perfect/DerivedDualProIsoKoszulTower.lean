@@ -72,20 +72,22 @@ below — [Stacks, Tag 099M] needs the comparison with the adic quotients, which
 * [Stacks Project, Tag 0FPV](https://stacks.math.columbia.edu/tag/0FPV)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.MonoidalCategory Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.MonoidalCategory Opposite
 
 universe u
 
 namespace AlgebraicGeometry.RingedSite
+open scoped _root_.AlgebraicGeometry
 
 section ComplexLevel
 
 variable (X : RingedSite.{u, u, u}) {r : ℕ}
   [HasSheafify X.J AddCommGrpCat.{u}]
   [X.J.WEqualsLocallyBijective AddCommGrpCat.{u}]
-  (f : Fin r → Presheaf.globalSections (X.O.obj ⋙ forget CommRingCat.{u}))
+  (f : Fin r → CategoryTheory.Presheaf.globalSections (X.O.obj ⋙ forget CommRingCat.{u}))
   [∀ V : X.C, HasSheafify (X.J.over V) AddCommGrpCat.{u}]
   [∀ V : X.C, (X.J.over V).WEqualsLocallyBijective AddCommGrpCat.{u}]
 
@@ -223,7 +225,7 @@ complexes, its derived dual, and the induced map of the Koszul complexes in degr
 form a commuting square with the two identifications
 `AlgebraicGeometry.RingedSite.derivedDualKoszulPowerComplexIso`. -/
 theorem derivedDualMap_comp_derivedDualKoszulPowerComplexIso {r : ℕ}
-    (f : Fin r → Presheaf.globalSections (X.O.obj ⋙ forget CommRingCat.{u})) (m n : ℕ)
+    (f : Fin r → CategoryTheory.Presheaf.globalSections (X.O.obj ⋙ forget CommRingCat.{u})) (m n : ℕ)
     (φ : koszulPowerComplex X f m ⟶ koszulPowerComplex X f n) :
     derivedDualMap X (DerivedCategory.Q.map φ) ≫
         (derivedDualKoszulPowerComplexIso X f m).hom =
@@ -254,7 +256,7 @@ isomorphism of `ℕᵒᵖ`-diagrams whose component at `n` is
 `K_n^∨ = R𝑆heafHom_𝒪(K(𝒪, f^{n+1}), 𝒪)` is the image in `D(𝒪)` of the explicit complex
 `AlgebraicGeometry.RingedSite.koszulPowerDualComplex`, naturally in `n`. -/
 def derivedDualKoszulPowerSystemIso {r : ℕ} [HasWeakSheafify X.J CommRingCat.{u}]
-    (f : Fin r → Presheaf.globalSections (X.O.obj ⋙ forget CommRingCat.{u})) :
+    (f : Fin r → CategoryTheory.Presheaf.globalSections (X.O.obj ⋙ forget CommRingCat.{u})) :
     koszulPowerDualSystem X f ≅ koszulPowerDualComplexSystem X f ⋙ DerivedCategory.Q :=
   NatIso.ofComponents (fun n => derivedDualKoszulPowerComplexIso X f n.unop)
     (fun {a b} g => derivedDualMap_comp_derivedDualKoszulPowerComplexIso X f b.unop a.unop
@@ -264,7 +266,7 @@ def derivedDualKoszulPowerSystemIso {r : ℕ} [HasWeakSheafify X.J CommRingCat.{
 `-r, …, 0`.** An isomorphism of `ℕᵒᵖ`-diagrams is a pro-isomorphism, by
 `InverseSequence.ProIso.ofNatIso`. -/
 def koszulPowerDualProIso {r : ℕ} [HasWeakSheafify X.J CommRingCat.{u}]
-    (f : Fin r → Presheaf.globalSections (X.O.obj ⋙ forget CommRingCat.{u})) :
+    (f : Fin r → CategoryTheory.Presheaf.globalSections (X.O.obj ⋙ forget CommRingCat.{u})) :
     InverseSequence.ProIso (koszulPowerDualSystem X f)
       (koszulPowerDualComplexSystem X f ⋙ DerivedCategory.Q) :=
   InverseSequence.ProIso.ofNatIso (derivedDualKoszulPowerSystemIso X f)
@@ -274,3 +276,4 @@ end Derived
 end AlgebraicGeometry.RingedSite
 
 end
+end Stacks

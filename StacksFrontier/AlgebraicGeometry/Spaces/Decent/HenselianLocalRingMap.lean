@@ -80,15 +80,17 @@ over `V`.
 * [Stacks Project, Tag 0EMY](https://stacks.math.columbia.edu/tag/0EMY)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory IsLocalRing
+open _root_.CategoryTheory _root_.IsLocalRing
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- The chart `U ⟶ X` of an elementary étale neighborhood is an étale chart in the sense of
 `AlgebraicGeometry.Space.HoldsOnEveryEtaleChart`. -/
@@ -96,7 +98,7 @@ private theorem presheaf_etale_neighborhood_toSpace
     {X : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (hX : IsAlgebraicSpace B S hS X)
     (x : points B S hS X) (U : ElementaryEtaleNeighborhood B S hS X hX x) :
     (MorphismProperty.inverseImage
-      (@AlgebraicGeometry.Etale.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf U.toSpace := by
   simpa using U.etale_toSpace U.scheme (𝟙 _) (presheaf_etale_id B S hS U.scheme)
 
@@ -151,11 +153,11 @@ theorem exists_henselianLocalRingHom_chartSquare
   let : Algebra (U.scheme.left.obj.presheaf.stalk U.point)
       (henselianLocalRing B S hS X hX x hXd : Type (u + 1)) :=
     stalkAlgebra B S hS X hX x hXd U
-  let : IsHenselization (V.scheme.left.obj.presheaf.stalk V.point)
+  let : Stacks.IsLocalRing.IsHenselization (V.scheme.left.obj.presheaf.stalk V.point)
       (ResidueField (V.scheme.left.obj.presheaf.stalk V.point))
       (henselianLocalRing B S hS Y hY (pointsMap B S hS X f x) hYd : Type (u + 1)) :=
     henselianLocalRing_isHenselization B S hS Y hY (pointsMap B S hS X f x) hYd V
-  let : IsHenselization (U.scheme.left.obj.presheaf.stalk U.point)
+  let : Stacks.IsLocalRing.IsHenselization (U.scheme.left.obj.presheaf.stalk U.point)
       (ResidueField (U.scheme.left.obj.presheaf.stalk U.point))
       (henselianLocalRing B S hS X hX x hXd : Type (u + 1)) :=
     henselianLocalRing_isHenselization B S hS X hX x hXd U
@@ -178,16 +180,16 @@ theorem exists_henselianLocalRingHom_chartSquare
       (henselianLocalRing B S hS X hX x hXd : Type (u + 1))) :=
     RingHom.isLocalHom_comp _ _
   have : HenselianLocalRing (henselianLocalRing B S hS X hX x hXd : Type (u + 1)) :=
-    IsHenselization.henselian (U.scheme.left.obj.presheaf.stalk U.point)
+    Stacks.IsLocalRing.IsHenselization.henselian (U.scheme.left.obj.presheaf.stalk U.point)
       (ResidueField (U.scheme.left.obj.presheaf.stalk U.point))
   obtain ⟨g, hg, -⟩ := HenselianLocalRing.existsUnique_isLocalHom_of_ind_etale
     (R := V.scheme.left.obj.presheaf.stalk V.point)
     (Rh := (henselianLocalRing B S hS Y hY (pointsMap B S hS X f x) hYd : Type (u + 1)))
     (Sh := (henselianLocalRing B S hS X hX x hXd : Type (u + 1)))
-    (IsHenselization.ind_etale
+    (Stacks.IsLocalRing.IsHenselization.ind_etale
       (R := V.scheme.left.obj.presheaf.stalk V.point)
       (L := ResidueField (V.scheme.left.obj.presheaf.stalk V.point)))
-    (IsHenselization.residueField_map_bijective
+    (Stacks.IsLocalRing.IsHenselization.residueField_map_bijective
       (R := V.scheme.left.obj.presheaf.stalk V.point)).surjective
   refine ⟨V, U, j, hj, (g : _ →+* _), hsq, ⟨fun a ha ↦ hg.map_nonunit a ha⟩,
     fun a ↦ g.commutes a, fun hf ↦ ?_⟩
@@ -205,7 +207,7 @@ theorem exists_henselianLocalRingHom_chartSquare
     exact hαflat
   have : Module.Flat (U.scheme.left.obj.presheaf.stalk U.point)
       (henselianLocalRing B S hS X hX x hXd : Type (u + 1)) :=
-    IsHenselization.flat (L := ResidueField (U.scheme.left.obj.presheaf.stalk U.point))
+    Stacks.IsLocalRing.IsHenselization.flat (L := ResidueField (U.scheme.left.obj.presheaf.stalk U.point))
   have : Module.Flat (V.scheme.left.obj.presheaf.stalk V.point)
       (henselianLocalRing B S hS X hX x hXd : Type (u + 1)) :=
     Module.Flat.trans (V.scheme.left.obj.presheaf.stalk V.point)
@@ -268,3 +270,4 @@ theorem PrimeDivisor.exists_genericHenselianLocalRingHom
 end AlgebraicGeometry.Space
 
 end
+end Stacks

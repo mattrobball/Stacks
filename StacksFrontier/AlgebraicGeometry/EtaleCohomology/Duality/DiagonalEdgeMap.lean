@@ -49,8 +49,8 @@ base change map of Tag 0A2A and its mate description are stated.
 -/
 
 attribute [local instance high]
-  CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
-  CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
+  Stacks.CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
+  Stacks.CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
 
 @[expose] public noncomputable section
 
@@ -99,7 +99,7 @@ def inverseImageSingleIntSheafIso {X Y : Scheme.{u}} (g : Y ⟶ X) :
 section Edge
 
 variable {S X : Scheme.{u}} (f : X ⟶ S) [IsSeparated f] [SmoothOfRelativeDimension 1 f]
-  {n : ℕ} (hn0 : n ≠ 0) (hY : IsUnit ((n : ℕ) : Γ(pullback f f, ⊤)))
+  {n : ℕ} (hn0 : n ≠ 0) (hY : IsUnit ((n : ℕ) : Γ(Limits.pullback f f, ⊤)))
 
 /-- **The Kummer class of the diagonal as a morphism of the derived category**,
 `pr₂⁻¹(ℤ_X[0]) ≅ ℤ[0] ⟶ μ_n[2]` on `X ×_S X`. -/
@@ -107,7 +107,7 @@ def diagonalKummerShiftedHom :
     (etaleAbelianDerivedInverseImage.{u, 0} (pullback.snd f f)).obj
         ((DerivedCategory.singleFunctor _ 0).obj (intSheaf X)) ⟶
       ((DerivedCategory.singleFunctor _ 0).obj
-        (Stacks.Kummer.rootsOfUnitySheaf.{u, u + 1} (pullback f f) n))⟦(2 : ℤ)⟧ :=
+        (Stacks.Kummer.rootsOfUnitySheaf.{u, u + 1} (Limits.pullback f f) n))⟦(2 : ℤ)⟧ :=
   (inverseImageSingleIntSheafIso (pullback.snd f f)).hom ≫
     (Stacks.Kummer.diagonalKummerClass f hn0 hY).hom
 
@@ -117,7 +117,7 @@ def diagonalEdge :
     (DerivedCategory.singleFunctor _ 0).obj (intSheaf X) ⟶
       (etaleAbelianDerivedDirectImage.{u, 0} (pullback.snd f f)).obj
         (((DerivedCategory.singleFunctor _ 0).obj
-          (Stacks.Kummer.rootsOfUnitySheaf.{u, u + 1} (pullback f f) n))⟦(2 : ℤ)⟧) :=
+          (Stacks.Kummer.rootsOfUnitySheaf.{u, u + 1} (Limits.pullback f f) n))⟦(2 : ℤ)⟧) :=
   (etaleAbelianDerivedAdjunction.{u, 0} (pullback.snd f f)).homEquiv _ _
     (diagonalKummerShiftedHom f hn0 hY)
 
@@ -148,7 +148,7 @@ theorem diagonalEdge_comp_baseChange :
   rw [etaleAbelianDerivedBaseChange_eq_mateEquiv.{u, 0} (pullback.snd f f) x
     (pullback.snd x (pullback.snd f f)) (pullback.fst x (pullback.snd f f))
     (pullback.snd x (pullback.snd f f) ≫ pullback.snd f f) rfl (isPullback_fibre f x).w]
-  exact map_homEquiv_comp_mateEquiv_app _ _ _ _
+  exact CategoryTheory.map_homEquiv_comp_mateEquiv_app _ _ _ _
 
 /-- Precomposition with an isomorphism is bijective. -/
 theorem bijective_comp_left_of_isIso {C : Type*} [Category* C] {P P' : C} (i : P' ⟶ P) [IsIso i]
@@ -192,17 +192,17 @@ comparison of inverse images around the fibre square is the derived-category mor
 pulled back class `q^* c_Δ ∈ H²(C, μ_n)`. -/
 theorem exists_square_comp_map_diagonalKummerShiftedHom_eq {S X : Scheme.{u}} (f : X ⟶ S)
     [IsSeparated f] [SmoothOfRelativeDimension 1 f] {n : ℕ} (hn0 : n ≠ 0)
-    (hY : IsUnit ((n : ℕ) : Γ(pullback f f, ⊤))) {Ω : Type u} [Field Ω]
+    (hY : IsUnit ((n : ℕ) : Γ(Limits.pullback f f, ⊤))) {Ω : Type u} [Field Ω]
     (x : Spec (.of Ω) ⟶ X) :
     ∃ (I₁ : (etaleAbelianDerivedInverseImage.{u, 0} (pullback.fst x (pullback.snd f f))).obj
           ((etaleAbelianDerivedInverseImage.{u, 0} x).obj
             ((DerivedCategory.singleFunctor _ 0).obj (intSheaf X))) ≅
-        (DerivedCategory.singleFunctor _ 0).obj (intSheaf (pullback x (pullback.snd f f))))
+        (DerivedCategory.singleFunctor _ 0).obj (intSheaf (Limits.pullback x (pullback.snd f f))))
       (I₂ : ((DerivedCategory.singleFunctor _ 0).obj (Stacks.Kummer.rootsOfUnitySheaf.{u, u + 1}
-          (pullback x (pullback.snd f f)) n))⟦((2 : ℕ) : ℤ)⟧ ≅
+          (Limits.pullback x (pullback.snd f f)) n))⟦((2 : ℕ) : ℤ)⟧ ≅
         (etaleAbelianDerivedInverseImage.{u, 0} (pullback.snd x (pullback.snd f f))).obj
           (((DerivedCategory.singleFunctor _ 0).obj
-            (Stacks.Kummer.rootsOfUnitySheaf.{u, u + 1} (pullback f f) n))⟦(2 : ℤ)⟧)),
+            (Stacks.Kummer.rootsOfUnitySheaf.{u, u + 1} (Limits.pullback f f) n))⟦(2 : ℤ)⟧)),
       (etaleAbelianDerivedSquare.{u, 0} (pullback.snd f f) x
             (pullback.snd x (pullback.snd f f)) (pullback.fst x (pullback.snd f f))
             (pullback.snd x (pullback.snd f f) ≫ pullback.snd f f) rfl
@@ -255,7 +255,7 @@ theorem exists_square_comp_map_diagonalKummerShiftedHom_eq {S X : Scheme.{u}} (f
   congr 2
   rw [hr, hM]
   simp only [Category.assoc, ← Functor.map_comp_assoc, ← Functor.map_comp, Iso.hom_inv_id]
-  have h1 : ∀ (Z : Sheaf (pullback x (pullback.snd f f)).smallEtaleTopology AddCommGrpCat.{u + 1}),
+  have h1 : ∀ (Z : Sheaf (Limits.pullback x (pullback.snd f f)).smallEtaleTopology AddCommGrpCat.{u + 1}),
       (DerivedCategory.singleFunctor _ 0).map (𝟙 Z) = 𝟙 _ :=
     fun Z => CategoryTheory.Functor.map_id _ _
   simp only [h1, Category.id_comp, Iso.app_inv, Iso.hom_inv_id_app_assoc, Iso.hom_inv_id_app]
@@ -266,8 +266,8 @@ end Edge
 section Generator
 
 variable {S X : Scheme.{u}} (f : X ⟶ S) [IsProper f] [SmoothOfRelativeDimension 1 f]
-  [GeometricallyIrreducible f]
-  {n : ℕ} (hn0 : n ≠ 0) (hY : IsUnit ((n : ℕ) : Γ(pullback f f, ⊤)))
+  [AlgebraicGeometry.GeometricallyIrreducible f]
+  {n : ℕ} (hn0 : n ≠ 0) (hY : IsUnit ((n : ℕ) : Γ(Limits.pullback f f, ⊤)))
   {Ω : Type u} [Field Ω] [IsAlgClosed Ω] (x : Spec (.of Ω) ⟶ X) (hn : IsUnit (n : Ω))
 
 include hn in
@@ -285,10 +285,10 @@ theorem isZModGenerator_homologyMap_diagonalEdge :
     (smoothOfRelativeDimension_isStableUnderBaseChange 1).of_isPullback
       (isPullback_fibre f x) inferInstance
   have : IsProper (pullback.fst x (pullback.snd f f)) := inferInstance
-  have : GeometricallyIrreducible (pullback.fst x (pullback.snd f f)) := inferInstance
+  have : AlgebraicGeometry.GeometricallyIrreducible (pullback.fst x (pullback.snd f f)) := inferInstance
   have : Smooth (pullback.fst x (pullback.snd f f)) :=
     SmoothOfRelativeDimension.smooth 1 _
-  have : IsCurve Ω (pullback.fst x (pullback.snd f f)) :=
+  have : AlgebraicGeometry.IsCurve Ω (pullback.fst x (pullback.snd f f)) :=
     Stacks.Chow.isCurve_of_smoothOfRelativeDimension_one _
   let c := Stacks.EtaleCohomology.rootsOfUnityPullbackMap.{u, u + 1, u + 1}
     (pullback.snd x (pullback.snd f f)) n 2 (Stacks.Kummer.diagonalKummerClass f hn0 hY)
@@ -296,7 +296,7 @@ theorem isZModGenerator_homologyMap_diagonalEdge :
     ⟨Stacks.Kummer.smoothProperCurveTrace _ hn,
       Stacks.Kummer.smoothProperCurveTrace_diagonalKummerClass f x hn hn0 hY⟩
   obtain ⟨I₁, I₂, hI⟩ := exists_square_comp_map_diagonalKummerShiftedHom_eq f hn0 hY x
-  let φ₁ := (Abelian.Ext.homAddEquiv (C := Sheaf (pullback x (pullback.snd f f)).smallEtaleTopology
+  let φ₁ := (Abelian.Ext.homAddEquiv (C := Sheaf (Limits.pullback x (pullback.snd f f)).smallEtaleTopology
     AddCommGrpCat.{u + 1})).trans (isoHomAddEquiv I₁ I₂)
   have : (etaleAbelianDerivedDirectImage.{u, 0} (pullback.fst x (pullback.snd f f))).Additive :=
     (etaleAbelianDerivedAdjunction.{u, 0}
@@ -308,7 +308,7 @@ theorem isZModGenerator_homologyMap_diagonalEdge :
             ((DerivedCategory.singleFunctor _ 0).obj (intSheaf X))) ⟶
         (etaleAbelianDerivedInverseImage.{u, 0} (pullback.snd x (pullback.snd f f))).obj
           (((DerivedCategory.singleFunctor _ 0).obj
-            (Stacks.Kummer.rootsOfUnitySheaf.{u, u + 1} (pullback f f) n))⟦(2 : ℤ)⟧)) →+ _ :=
+            (Stacks.Kummer.rootsOfUnitySheaf.{u, u + 1} (Limits.pullback f f) n))⟦(2 : ℤ)⟧)) →+ _ :=
     AddMonoidHom.mk' (fun d => (DerivedCategory.homologyFunctor _ 0).map (adjC.homEquiv _ _ d))
       (fun d d' => by simp [Adjunction.homEquiv_unit, Functor.map_add])
   let Θ := AddEquiv.ofBijective Θ₀ ((bijective_homologyFunctor_map_of_iso_singleFunctor
@@ -316,7 +316,7 @@ theorem isZModGenerator_homologyMap_diagonalEdge :
   let bc := (etaleAbelianDerivedBaseChange.{u, 0} (pullback.snd f f) x
       (pullback.snd x (pullback.snd f f)) (pullback.fst x (pullback.snd f f))
       (isPullback_fibre f x).w).app (((DerivedCategory.singleFunctor _ 0).obj
-        (Stacks.Kummer.rootsOfUnitySheaf.{u, u + 1} (pullback f f) n))⟦(2 : ℤ)⟧)
+        (Stacks.Kummer.rootsOfUnitySheaf.{u, u + 1} (Limits.pullback f f) n))⟦(2 : ℤ)⟧)
   have : IsIso bc :=
     isIso_etaleAbelianDerivedBaseChange_of_isProper (pullback.snd f f) (isPullback_fibre f x) _
       (-2) (DerivedCategory.TStructure.t.isGE_shift _ 0 2 (-2) (by omega))

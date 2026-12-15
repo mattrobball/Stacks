@@ -39,6 +39,7 @@ between the groupoids of generalized points and using that a functor preserves i
 * [Stacks Project, Tag 0DT8](https://stacks.math.columbia.edu/tag/0DT8)
 -/
 
+namespace Stacks
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits Stacks.Groupoids
@@ -46,10 +47,11 @@ open CategoryTheory CategoryTheory.Limits Stacks.Groupoids
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- The underlying morphism of schemes of a lift into a fibre product of `Over S` is the lift
 into the underlying cartesian square. -/
-theorem overFibreProduct_lift_left {S : Scheme.{u}} {X Y Z : Over S} (a b : Y ⟶ Z)
+theorem overFibreProduct_lift_left {S : AlgebraicGeometry.Scheme.{u}} {X Y Z : Over S} (a b : Y ⟶ Z)
     (f g : X ⟶ Y) (w : f ≫ a = g ≫ b) :
     (pullback.lift f g w).left =
       (overFibreProduct_isPullback a b).lift f.left g.left (congrArg Over.Hom.left w) := by
@@ -67,7 +69,7 @@ namespace GroupoidScheme
 
 namespace HomOver
 
-variable {S S' : Scheme.{u}} {f : S' ⟶ S} {G' : GroupoidScheme S'} {G : GroupoidScheme S}
+variable {S S' : AlgebraicGeometry.Scheme.{u}} {f : S' ⟶ S} {G' : GroupoidScheme S'} {G : GroupoidScheme S}
 
 /-- A morphism of groupoid schemes over a morphism of bases, read as a functor between the
 groupoids of generalized points on a test scheme. -/
@@ -242,7 +244,7 @@ theorem target_isPullback (P : HomOver f G' G)
 
 end HomOver
 
-variable {S S' : Scheme.{u}} {f : S' ⟶ S} {G : GroupoidScheme S}
+variable {S S' : AlgebraicGeometry.Scheme.{u}} {f : S' ⟶ S} {G : GroupoidScheme S}
 
 /-- The source map of a base-changed groupoid scheme is the base change of the source map. -/
 theorem BaseChange.source_isPullback (bc : BaseChange f G) :
@@ -261,3 +263,4 @@ end GroupoidScheme
 end AlgebraicGeometry
 
 end
+end Stacks

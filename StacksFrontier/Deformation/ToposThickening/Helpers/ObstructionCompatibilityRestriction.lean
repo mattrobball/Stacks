@@ -52,10 +52,11 @@ This module is a helper and carries no `@[stacks]` attribute.
 * [Stacks Project, Tag 08MF](https://stacks.math.columbia.edu/tag/08MF)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
-open AlgebraicGeometry (RingedSite RingedToposHom)
+open _root_.CategoryTheory CategoryTheory.Limits
+open _root_.Stacks.AlgebraicGeometry (RingedSite RingedToposHom)
 open Stacks.Sheaves.ToposPushforward (pushforwardCommRingFunctor)
 
 universe v u w v' u' w' e
@@ -87,9 +88,9 @@ theorem universalClass_first_eq_comp_of_hom
     [HasExt.{e} (SheafOfModules.{w'} (Stacks.SheafOfModules.Tensor.ringSheaf Y.O))]
     [HasExt.{e} (SheafOfModules.{w'} (Stacks.SheafOfModules.Tensor.ringSheaf D.O₂))]
     {F Q Q₁ : SheafOfModules.{w'} (Stacks.SheafOfModules.Tensor.ringSheaf (baseRing i))}
-    {E : Abelian.YonedaExtension ((structureRestrict (reshapeHom i D.O₂ D.fSharp₂)).obj F)
+    {E : CategoryTheory.Abelian.YonedaExtension ((structureRestrict (reshapeHom i D.O₂ D.fSharp₂)).obj F)
       ((structureRestrict (reshapeHom i D.O₂ D.fSharp₂)).obj Q) 0}
-    {E₁ : Abelian.YonedaExtension ((structureRestrict i).obj F) ((structureRestrict i).obj Q₁) 0}
+    {E₁ : CategoryTheory.Abelian.YonedaExtension ((structureRestrict i).obj F) ((structureRestrict i).obj Q₁) 0}
     (P : MonoActionPresentation D.second E) (P₁ : MonoActionPresentation D.first E₁)
     (γ : Q ⟶ Q₁) (u : E.Z.left ⟶ (D.restrictedExtension E₁).Z.left)
     (hu : E.f ≫ u =
@@ -139,16 +140,16 @@ theorem universalClass_first_eq_comp_of_hom
     rw [Category.assoc, hw₂, hg]
   have hξ : (yonedaExtension_shortExact P₁.descent).extClass =
       (yonedaExtension_shortExact P.descent).extClass.comp (Abelian.Ext.mk₀ cbar) (add_zero 1) := by
-    apply (structureRestrict (reshapeHom i D.O₂ D.fSharp₂)).extMap_injective_of_fullyFaithful F
-      P₁.C
-    rw [Functor.mapExtAddHom_comp_mk₀,
+    apply (CategoryTheory.Functor.extMap_injective_of_fullyFaithful (structureRestrict (reshapeHom i D.O₂ D.fSharp₂)) F
+      P₁.C)
+    rw [CategoryTheory.Functor.mapExtAddHom_comp_mk₀,
       mapExtAddHom_descent_extClass (i := reshapeHom i D.O₂ D.fSharp₂) (γ ≫ P₁.proj) P₁.descent
         cmp hcmp₁ hcmp₂,
       mapExtAddHom_descent_extClass (i := reshapeHom i D.O₂ D.fSharp₂) P.proj P.descent
         P.comparison P.comparison_left P.comparison_right,
       Abelian.Ext.comp_assoc_of_second_deg_zero, Abelian.Ext.mk₀_comp_mk₀,
       ← CategoryTheory.Functor.map_comp, hbar]
-  exact Abelian.comp_extClass_naturality P₁.shortExact P.shortExact
+  exact CategoryTheory.Abelian.comp_extClass_naturality P₁.shortExact P.shortExact
     (⟨((Stacks.SheafOfModules.Tensor.sheafTensor (baseRing i)).flip.obj F).map D.idealMap, γ, cbar,
       hd.symm, hbar.symm⟩ :
       ShortComplex.mk (extensionActionMap D.second E).val P.proj P.zero ⟶
@@ -161,3 +162,4 @@ end MorphismOfFirstOrderThickenings
 end Deformation.ToposThickening
 
 end
+end Stacks

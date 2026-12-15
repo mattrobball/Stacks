@@ -61,17 +61,19 @@ file proves the lemma with that condition added, following the source's proof.
 * [Stacks Project, Tag 0GI3](https://stacks.math.columbia.edu/tag/0GI3)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Artin.ContractionSituation
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] Space.pointTopology
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
     {c : ContractionSituation B S hS} {X : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
 
 namespace Solution
@@ -128,7 +130,7 @@ theorem isPullback_isoU : IsPullback s.isoU.hom c.U'.ι s.U.ι s.f := by
       inv_hom_id := by
         rw [← cancel_mono (Subfunctor.ι _), Category.assoc, Subfunctor.homOfLe_ι,
           Subfunctor.homOfLe_ι, Category.id_comp] }
-  refine (Subfunctor.isPullback_fromPreimage s.U s.f).of_iso e (Iso.refl _) (Iso.refl _)
+  refine (CategoryTheory.Subfunctor.isPullback_fromPreimage s.U s.f).of_iso e (Iso.refl _) (Iso.refl _)
     (Iso.refl _) ?_ ?_ (by simp) (by simp)
   · rw [Iso.refl_hom, Category.comp_id, ← cancel_mono s.U.ι, Category.assoc, s.isoU_comp_ι,
       Subfunctor.fromPreimage_ι]
@@ -140,9 +142,9 @@ theorem isPullback_isoU : IsPullback s.isoU.hom c.U'.ι s.U.ι s.f := by
 
 /-- The Yoneda image of a locally Noetherian scheme has the étale-local Noetherian property. -/
 private theorem hasEtaleLocalProperty_yoneda (V : BigFppfOver B S hS)
-    (hV : IsLocallyNoetherian ((BigFppfOver.toScheme B S hS).obj V)) :
+    (hV : AlgebraicGeometry.IsLocallyNoetherian ((BigFppfOver.toScheme B S hS).obj V)) :
     Space.HasEtaleLocalProperty B S hS (yoneda.obj V)
-      (fun V : Scheme.{u} => _root_.AlgebraicGeometry.IsLocallyNoetherian V) :=
+      (fun V : AlgebraicGeometry.Scheme.{u} => _root_.AlgebraicGeometry.IsLocallyNoetherian V) :=
   FormalSpace.hasEtaleLocalProperty_isLocallyNoetherian_of_isLocallyNoetherian
     (isAlgebraicSpace_yoneda B S hS V) (Space.isLocallyNoetherian_yoneda B S hS V hV)
 
@@ -197,11 +199,11 @@ noncomputable def witness :
     CompatibilityWitness c V (s.preT V x) (s.restrictU hU V x) (s.restrictW V x) :=
   have hpb : IsPullback (pullback.fst x s.f) (pullback.snd x s.f) x s.f :=
     IsPullback.of_hasPullback _ _
-  have halg : IsAlgebraicSpace B S hS (pullback x s.f) :=
+  have halg : IsAlgebraicSpace B S hS (Limits.pullback x s.f) :=
     isAlgebraicSpace_pullback B S hS _ _ (isAlgebraicSpace_yoneda B S hS V)
       c.isAlgebraicSpace_X' s.isAlgebraicSpace_X
-  have hsub : Space.pointsMap B S hS (pullback x s.f) (pullback.fst x s.f) ⁻¹' s.preT V x ⊆
-      Space.pointsMap B S hS (pullback x s.f) (pullback.snd x s.f) ⁻¹' c.T' := by
+  have hsub : Space.pointsMap B S hS (Limits.pullback x s.f) (pullback.fst x s.f) ⁻¹' s.preT V x ⊆
+      Space.pointsMap B S hS (Limits.pullback x s.f) (pullback.snd x s.f) ⁻¹' c.T' := by
     intro z hz
     rw [Set.mem_preimage, ← s.preimage_T, Set.mem_preimage, ← Space.pointsMap_comp_apply,
       ← hpb.w, Space.pointsMap_comp_apply]
@@ -209,16 +211,16 @@ noncomputable def witness :
   have hw : (Space.openSubspaceOfPoints B S hS (yoneda.obj V) (s.preT V x)ᶜ).ι ≫ x =
       (s.restrictU hU V x ≫ c.U'.ι) ≫ s.f := by
     rw [Category.assoc, s.restrictU_comp_ι_comp_f]
-  { V' := pullback x s.f
+  { V' := Limits.pullback x s.f
     isAlgebraicSpace_V' := halg
     p := pullback.fst x s.f
     isProper_p := by
       have hsq : IsPullback
           (ObjectProperty.homMk (pullback.fst x s.f) :
-            (⟨pullback x s.f, halg⟩ : AlgebraicSpaces B S hS) ⟶
+            (⟨Limits.pullback x s.f, halg⟩ : AlgebraicSpaces B S hS) ⟶
               schemeSpace V)
           (ObjectProperty.homMk (pullback.snd x s.f) :
-            (⟨pullback x s.f, halg⟩ : AlgebraicSpaces B S hS) ⟶ ⟨c.X', c.isAlgebraicSpace_X'⟩)
+            (⟨Limits.pullback x s.f, halg⟩ : AlgebraicSpaces B S hS) ⟶ ⟨c.X', c.isAlgebraicSpace_X'⟩)
           (ObjectProperty.homMk x :
             (schemeSpace V : AlgebraicSpaces B S hS) ⟶
               ⟨X, s.isAlgebraicSpace_X⟩)
@@ -303,7 +305,7 @@ theorem xhat_comp_eq_of_tripleOfHom_eq {t : Triple c V} (ht : s.tripleOfHom hU V
 /-- **The triple determines the morphism**, for `V` locally Noetherian: two morphisms
 `V ⟶ X` with the same triple agree on `V ∖ Z` (both are `f ∘ u'`) and on `V_{/Z}` (both are
 `a⁻¹ ∘ x̂`), hence are equal by the uniqueness statement of Stacks 0GI1. -/
-theorem tripleOfHom_injective (hV : IsLocallyNoetherian ((BigFppfOver.toScheme B S hS).obj V)) :
+theorem tripleOfHom_injective (hV : AlgebraicGeometry.IsLocallyNoetherian ((BigFppfOver.toScheme B S hS).obj V)) :
     Function.Injective (s.tripleOfHom hU V) := by
   intro x y h
   refine Space.eq_of_eq_on_compl_of_eq_on_completion B S hS (isAlgebraicSpace_yoneda B S hS V)
@@ -498,7 +500,7 @@ theorem tripleOfHom_eq_of_morToModificationCompletion_eq (t : Triple c V)
 `V ∖ Z`, in the form of Stacks 0GI3: the second projection of `p⁻¹(V ∖ Z) ⟶ V ∖ Z` is an
 isomorphism. -/
 theorem
-    _root_.AlgebraicGeometry.Artin.ContractionSituation.CompatibilityWitness.isIso_pullback_snd_p
+    _root_.Stacks.AlgebraicGeometry.Artin.ContractionSituation.CompatibilityWitness.isIso_pullback_snd_p
     {V : BigFppfOver B S hS} {Z : Set (Space.points B S hS (yoneda.obj V))}
     {u : (Space.openSubspaceOfPoints B S hS (yoneda.obj V) Zᶜ).toFunctor ⟶ c.U'.toFunctor}
     {xhat : Space.completionSheaf B S hS (yoneda.obj V) Z ⟶ c.W}
@@ -581,3 +583,4 @@ end Solution
 end AlgebraicGeometry.Artin.ContractionSituation
 
 end
+end Stacks

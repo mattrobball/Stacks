@@ -46,9 +46,10 @@ that transport. The depth clause uses the behaviour of depth under a flat local 
 * [Stacks Project, Tag 0EBF](https://stacks.math.columbia.edu/tag/0EBF)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits TopologicalSpace Opposite
+open _root_.AlgebraicGeometry _root_.CategoryTheory CategoryTheory.Limits _root_.TopologicalSpace Opposite
 
 universe u v w
 
@@ -184,16 +185,16 @@ depth-one quotient of a coherent module along a specialization-closed set `T` is
 quotient along `f ⁻¹' T`. -/
 @[stacks 0DX3 "flat_pullback", ega "IV 5.9.4" "Noetherian, coherent F"]
 public theorem isDepthOneQuotient_pullback
-    {X Y : Scheme.{u}} [IsNoetherian X] [IsNoetherian Y]
+    {X Y : Scheme.{u}} [AlgebraicGeometry.IsNoetherian X] [AlgebraicGeometry.IsNoetherian Y]
     (f : Y ⟶ X) [Flat f]
     (T : Set X) (hT : StableUnderSpecialization T)
-    (F : X.Modules) [F.IsCoherent] :
+    (F : X.Modules) [(Root.SheafOfModules.IsCoherent F)] :
     IsDepthOneQuotient (f.base ⁻¹' T)
       ((Scheme.Modules.pullback f).map
         (toDepthOneQuotient X T hT F)) := by
   let g := toDepthOneQuotient X T hT F
   have hspec := depthOneQuotient_spec X T hT F
-  let : (depthOneQuotient X T hT F).IsCoherent := hspec.1
+  let : (Root.SheafOfModules.IsCoherent (depthOneQuotient X T hT F)) := hspec.1
   have : Epi g := hspec.2.1
   unfold IsDepthOneQuotient
   refine ⟨?_, ?_, ?_, ?_⟩
@@ -259,18 +260,18 @@ depth-one quotient of the coherent module `f^*F` along `f ⁻¹' T` is identifie
 of the canonical depth-one quotient of `F` along `T` by a unique isomorphism over `f^*F`. -/
 @[stacks 0DX3 "flat_pullback"]
 public theorem depthOneQuotient_pullback_unique
-    {X Y : Scheme.{u}} [IsNoetherian X] [IsNoetherian Y]
+    {X Y : Scheme.{u}} [AlgebraicGeometry.IsNoetherian X] [AlgebraicGeometry.IsNoetherian Y]
     (f : Y ⟶ X) [Flat f]
     (T : Set X) (hT : StableUnderSpecialization T)
-    (F : X.Modules) [F.IsCoherent] :
-    letI : ((Scheme.Modules.pullback f).obj F).IsCoherent := isCoherent_pullback f F
+    (F : X.Modules) [(Root.SheafOfModules.IsCoherent F)] :
+    letI : (Root.SheafOfModules.IsCoherent ((Scheme.Modules.pullback f).obj F)) := isCoherent_pullback f F
     ∃! e : depthOneQuotient Y (f.base ⁻¹' T) (hT.preimage f.base.hom.continuous)
         ((Scheme.Modules.pullback f).obj F) ≅
         (Scheme.Modules.pullback f).obj (depthOneQuotient X T hT F),
       toDepthOneQuotient Y (f.base ⁻¹' T) (hT.preimage f.base.hom.continuous)
           ((Scheme.Modules.pullback f).obj F) ≫ e.hom =
         (Scheme.Modules.pullback f).map (toDepthOneQuotient X T hT F) := by
-  let : ((Scheme.Modules.pullback f).obj F).IsCoherent := isCoherent_pullback f F
+  let : (Root.SheafOfModules.IsCoherent ((Scheme.Modules.pullback f).obj F)) := isCoherent_pullback f F
   exact depthOneQuotient_unique Y (f.base ⁻¹' T) (hT.preimage f.base.hom.continuous)
     ((Scheme.Modules.pullback f).obj F) _ _ (isDepthOneQuotient_pullback f T hT F)
 
@@ -278,3 +279,4 @@ end AlgebraicGeometry
 
 end
 
+end Stacks

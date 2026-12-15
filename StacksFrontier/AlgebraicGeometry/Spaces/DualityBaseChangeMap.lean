@@ -28,21 +28,23 @@ The invertibility of 0E5C is the Tor independent base change theorem of Stacks 0
   `quasicoherentDerivedRightAdjointBaseChangeMap_horizontal` (0E5F).
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsLocallyBijective
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] HasDerivedCategory.standard
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
-  (hZ : B.Contains (⊤_ Scheme.{u}))
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
+  (hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u}))
 
 section Square
 
@@ -122,12 +124,12 @@ def quasicoherentDerivedRightAdjointBaseChangeMap :
         quasicoherentDerivedRightAdjoint hZ f'
           (isQuasiCompactSpace_of_isPullback hZ sq hXqc hYqs hY'qc)
           (isAbsolutelyQuasiSeparated_of_isPullback hZ sq hXqs hY'qs) hY'qs :=
-  letI : IsIso (RightAdjointBaseChange.rightAdjointMate
+  letI : IsIso (CategoryTheory.RightAdjointBaseChange.rightAdjointMate
       (squareAdjF hZ hXqc hXqs hYqs) (squareAdjF' hZ sq hXqc hXqs hYqs hY'qc hY'qs)
       (squareAdjG hZ hYqs hY'qc hY'qs) (squareAdjG' hZ sq hXqc hXqs hYqs hY'qc hY'qs)
       (squareBaseChange hZ sq hXqc hXqs hYqs hY'qc hY'qs)) :=
     isIso_quasicoherentDerivedRightAdjointBaseChange hZ sq hXqc hXqs hYqs hY'qc hY'qs hTor
-  RightAdjointBaseChange.map
+  CategoryTheory.RightAdjointBaseChange.map
       (squareAdjF hZ hXqc hXqs hYqs) (squareAdjF' hZ sq hXqc hXqs hYqs hY'qc hY'qs)
       (squareAdjG hZ hYqs hY'qc hY'qs) (squareAdjG' hZ sq hXqc hXqs hYqs hY'qc hY'qs)
       (squareBaseChange hZ sq hXqc hXqs hYqs hY'qc hY'qs)
@@ -136,7 +138,7 @@ def quasicoherentDerivedRightAdjointBaseChangeMap :
 stated for the explicit adjunctions of the square. -/
 private theorem isIso_rightAdjointMate_squareBaseChange
     (hTor : TorIndependent X.property Y'.property Y.property f.hom g.hom) :
-    IsIso (RightAdjointBaseChange.rightAdjointMate
+    IsIso (CategoryTheory.RightAdjointBaseChange.rightAdjointMate
       (squareAdjF hZ hXqc hXqs hYqs) (squareAdjF' hZ sq hXqc hXqs hYqs hY'qc hY'qs)
       (squareAdjG hZ hYqs hY'qc hY'qs) (squareAdjG' hZ sq hXqc hXqs hYqs hY'qc hY'qs)
       (squareBaseChange hZ sq hXqc hXqs hYqs hY'qc hY'qs)) :=
@@ -162,7 +164,7 @@ theorem quasicoherentDerivedRightAdjointBaseChangeMap_trace (K) :
       (quasicoherentDerivedModulePullback g).map
         ((squareAdjF hZ hXqc hXqs hYqs).counit.app K) :=
   let := isIso_rightAdjointMate_squareBaseChange hZ sq hXqc hXqs hYqs hY'qc hY'qs hTor
-  RightAdjointBaseChange.map_counit _ _ _ _ _ K
+  CategoryTheory.RightAdjointBaseChange.map_counit _ _ _ _ _ K
 
 include hTor in
 /-- **Stacks 0E5M.**  The units and the base change maps agree: `L(g')^*` of the unit
@@ -183,7 +185,7 @@ theorem quasicoherentDerivedRightAdjointBaseChangeMap_unit (K) :
       (squareAdjF' hZ sq hXqc hXqs hYqs hY'qc hY'qs).unit.app
         ((quasicoherentDerivedModulePullback g').obj K) :=
   let := isIso_rightAdjointMate_squareBaseChange hZ sq hXqc hXqs hYqs hY'qc hY'qs hTor
-  RightAdjointBaseChange.unit_map _ _ _ _ _ K
+  CategoryTheory.RightAdjointBaseChange.unit_map _ _ _ _ _ K
 
 end Square
 
@@ -217,7 +219,7 @@ theorem quasicoherentDerivedRightAdjointBaseChangeMap_vertical (K) :
     (quasicoherentDerivedRightAdjointBaseChangeMap hZ (sqt.paste_vert sqb) hXqc hXqs hZqs
         hZ'qc hZ'qs (torIndependent_rectangle_vertical sqb hTt hTb)).app K =
       (quasicoherentDerivedModulePullback k).map
-          ((RightAdjointBaseChange.rightAdjointCompIso (squareAdjF hZ hXqc hXqs hYqs)
+          ((CategoryTheory.RightAdjointBaseChange.rightAdjointCompIso (squareAdjF hZ hXqc hXqs hYqs)
             (squareAdjF hZ hYqc hYqs hZqs) (squareAdjF hZ hXqc hXqs hZqs)
             (quasicoherentDerivedPushforwardCompIso f g
               (isQuasiCompact_of_isQuasiCompactSpace B S hS hZ Y.property hYqs hXqc f.hom)
@@ -236,7 +238,7 @@ theorem quasicoherentDerivedRightAdjointBaseChangeMap_vertical (K) :
             (isAbsolutelyQuasiSeparated_of_isPullback hZ sqt hXqs hY'qs) hY'qs).map
           ((quasicoherentDerivedRightAdjointBaseChangeMap hZ sqb hYqc hYqs hZqs hZ'qc hZ'qs
             hTb).app K) ≫
-        (RightAdjointBaseChange.rightAdjointCompIso (squareAdjF' hZ sqt hXqc hXqs hYqs hY'qc hY'qs)
+        (CategoryTheory.RightAdjointBaseChange.rightAdjointCompIso (squareAdjF' hZ sqt hXqc hXqs hYqs hY'qc hY'qs)
           (squareAdjF' hZ sqb hYqc hYqs hZqs hZ'qc hZ'qs)
           (squareAdjF' hZ (sqt.paste_vert sqb) hXqc hXqs hZqs hZ'qc hZ'qs)
           (quasicoherentDerivedPushforwardCompIso f' g'
@@ -256,7 +258,7 @@ theorem quasicoherentDerivedRightAdjointBaseChangeMap_vertical (K) :
   have := isIso_squareBaseChange hZ sqb hYqc hYqs hZqs hZ'qc hZ'qs hTb
   have := isIso_squareBaseChange hZ (sqt.paste_vert sqb) hXqc hXqs hZqs hZ'qc hZ'qs
     (torIndependent_rectangle_vertical sqb hTt hTb)
-  exact RightAdjointBaseChange.map_app_vertical _ _ _ _ _ _
+  exact CategoryTheory.RightAdjointBaseChange.map_app_vertical _ _ _ _ _ _
     (squareAdjG' hZ sqt hXqc hXqs hYqs hY'qc hY'qs) (squareAdjG hZ hYqs hY'qc hY'qs)
     (squareAdjG hZ hZqs hZ'qc hZ'qs) _ _ _ _ _
     (quasicoherentDerivedBaseChange_vertical f g f' g' k l m sqt.w sqb.w _ _ _ _ _ _ _ _ _ _ _ _)
@@ -308,7 +310,7 @@ theorem quasicoherentDerivedRightAdjointBaseChangeMap_horizontal (K) :
   have := isIso_squareBaseChange hZ sql hX'qc hX'qs hY'qs hY''qc hY''qs hTl
   have := isIso_squareBaseChange hZ (sql.paste_horiz sqr) hXqc hXqs hYqs hY''qc hY''qs
     (torIndependent_rectangle_horizontal sqr hTr hTl)
-  exact RightAdjointBaseChange.map_app_horizontal _ _ _ _ _ _ _ _ _ _ _ _
+  exact CategoryTheory.RightAdjointBaseChange.map_app_horizontal _ _ _ _ _ _ _ _ _ _ _ _
     (quasicoherentDerivedModulePullbackCompIso h' h)
     (quasicoherentDerivedModulePullbackCompIso g' g)
     (quasicoherentDerivedBaseChange_horizontal f f' f'' g g' h h' sqr.w sql.w _ _ _ _ _ _) K
@@ -318,3 +320,4 @@ end Horizontal
 end AlgebraicGeometry.Space
 
 end
+end Stacks

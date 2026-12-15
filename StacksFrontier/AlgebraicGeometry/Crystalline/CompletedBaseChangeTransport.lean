@@ -38,6 +38,7 @@ and with the map induced by `m ⊗ ω ↦ β(1 ⊗ m) ⊗ ω`.  In the proof of
 * [Stacks Project, Lemma 60.21.2, Tag 07LD](https://stacks.math.columbia.edu/tag/07LD)
 -/
 
+namespace Stacks
 attribute [local instance high]
   CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
   CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
@@ -49,8 +50,8 @@ attribute [local instance high]
 
 universe u
 
-open DividedPowers
-open scoped TensorProduct
+open _root_.DividedPowers
+open scoped _root_.TensorProduct
 
 namespace Crystalline
 
@@ -428,3 +429,4 @@ end PushedDifferential
 end Crystalline
 
 end
+end Stacks

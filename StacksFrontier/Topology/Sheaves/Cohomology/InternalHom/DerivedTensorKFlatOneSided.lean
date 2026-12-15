@@ -99,7 +99,7 @@ The same statement is a private lemma of
 `StacksFrontier/CategoryTheory/Triangulated/Quotient.lean`, where it is used to show that the
 property of becoming zero in a quotient is stable under retracts; it is stated publicly here
 because it is what turns a retract of an off-diagonal term into the vanishing of that term. -/
-theorem isZero_of_retract {C : Type*} [Category* C] [Limits.HasZeroMorphisms C] {A B : C}
+theorem _root_.Stacks.CategoryTheory.Limits.isZero_of_retract {C : Type*} [Category* C] [Limits.HasZeroMorphisms C] {A B : C}
     (ret : Retract A B) (hB : IsZero B) : IsZero A := by
   rw [IsZero.iff_id_eq_zero, ← ret.retract, hB.eq_zero_of_tgt ret.i, zero_comp]
 
@@ -107,7 +107,7 @@ end CategoryTheory.Limits
 
 namespace CochainComplex.KFlatMonoidal
 
-open CochainComplex.KFlatBifunctor
+open _root_.Stacks.CochainComplex.KFlatBifunctor
 
 variable (A : Type u) [Category.{v} A] [Abelian A] [MonoidalCategory A]
   [(curriedTensor A).Additive] [∀ X : A, ((curriedTensor A).obj X).Additive]
@@ -118,13 +118,13 @@ variable (A : Type u) [Category.{v} A] [Abelian A] [MonoidalCategory A]
   [∀ X₁ X₂ X₃ : GradedObject ℤ A, GradedObject.HasGoodTensor₁₂Tensor X₁ X₂ X₃]
   [∀ X₁ X₂ X₃ : GradedObject ℤ A, GradedObject.HasGoodTensorTensor₂₃ X₁ X₂ X₃]
 
-attribute [local instance] homotopyMonoidal homotopyBraided
+attribute [local instance] Stacks.CochainComplex.KFlatMonoidal.homotopyMonoidal Stacks.CochainComplex.KFlatMonoidal.homotopyBraided
 
 section Braided
 
 variable [HasDerivedCategory.{w} A] [BraidedCategory (CochainComplex A ℤ)]
   (hres : ∀ G : CochainComplex A ℤ, ∃ (P : CochainComplex A ℤ) (f : P ⟶ G),
-      CochainComplex.KFlatBifunctor.KFlat (curriedTensor A) P ∧ QuasiIso f)
+      KFlat (curriedTensor A) P ∧ QuasiIso f)
 
 include hres in
 /-- **The K-flat comparison with only the first argument K-flat**: for `P` K-flat and `K`
@@ -141,30 +141,30 @@ quasi-isomorphism, so no condition on the second argument is needed.
 
 A step of the proof of an implication of Stacks 0FPG, not a clause of it, so it carries no
 `@[stacks]` attribute. -/
-def derivedTensorLeftKFlatIso {P : CochainComplex A ℤ}
-    (hP : CochainComplex.KFlatBifunctor.KFlat (curriedTensor A) P) (K : CochainComplex A ℤ) :
-    letI := derivedMonoidal A hres
+def _root_.Stacks.CochainComplex.KFlatMonoidal.derivedTensorLeftKFlatIso {P : CochainComplex A ℤ}
+    (hP : KFlat (curriedTensor A) P) (K : CochainComplex A ℤ) :
+    letI := Stacks.CochainComplex.KFlatMonoidal.derivedMonoidal A hres
     DerivedCategory.Q.obj P ⊗ DerivedCategory.Q.obj K ≅ DerivedCategory.Q.obj (P ⊗ K) :=
   letI := kFlatQ_isLocalization (curriedTensor A) hres
-  letI := derivedMonoidal A hres
-  ((derivedLocalizedTensor A).mapIso (derivedQIso A P)).symm.app (DerivedCategory.Q.obj K) ≪≫
-    (derivedTensorLeftLiftIso A hP).symm.app (DerivedCategory.Q.obj K) ≪≫
+  letI := Stacks.CochainComplex.KFlatMonoidal.derivedMonoidal A hres
+  ((Stacks.CochainComplex.KFlatMonoidal.derivedLocalizedTensor A).mapIso (Stacks.CochainComplex.KFlatMonoidal.derivedQIso A P)).symm.app (DerivedCategory.Q.obj K) ≪≫
+    (Stacks.CochainComplex.KFlatMonoidal.derivedTensorLeftLiftIso A hP).symm.app (DerivedCategory.Q.obj K) ≪≫
       (Localization.Lifting.iso (DerivedCategory.Q (C := A))
         (HomologicalComplex.quasiIso A (ComplexShape.up ℤ))
-        (tensorLeft P ⋙ DerivedCategory.Q) (derivedTensorLeftLift A hP)).app K
+        (tensorLeft P ⋙ DerivedCategory.Q) (Stacks.CochainComplex.KFlatMonoidal.derivedTensorLeftLift A hP)).app K
 
 include hres in
 /-- **A K-flat complex whose total tensor product with an arbitrary complex is a zero object has
 vanishing derived tensor product with it.**  `Q` carries a zero object to a zero object, and
 `derivedTensorLeftKFlatIso` identifies the derived tensor product with its image. -/
-theorem isZero_derivedTensor_of_isZero_of_kFlat_left {P K : CochainComplex A ℤ}
-    (hP : CochainComplex.KFlatBifunctor.KFlat (curriedTensor A) P)
+theorem _root_.Stacks.CochainComplex.KFlatMonoidal.isZero_derivedTensor_of_isZero_of_kFlat_left {P K : CochainComplex A ℤ}
+    (hP : KFlat (curriedTensor A) P)
     (hz : IsZero (P ⊗ K)) :
-    letI := derivedMonoidal A hres
+    letI := Stacks.CochainComplex.KFlatMonoidal.derivedMonoidal A hres
     IsZero (DerivedCategory.Q.obj P ⊗ DerivedCategory.Q.obj K) :=
-  let := derivedMonoidal A hres
+  let := Stacks.CochainComplex.KFlatMonoidal.derivedMonoidal A hres
   (Functor.map_isZero DerivedCategory.Q hz).of_iso
-    (derivedTensorLeftKFlatIso A hres hP K)
+    (Stacks.CochainComplex.KFlatMonoidal.derivedTensorLeftKFlatIso A hres hP K)
 
 end Braided
 
@@ -172,21 +172,21 @@ section Symmetric
 
 variable [HasDerivedCategory.{w} A] [SymmetricCategory (CochainComplex A ℤ)]
   (hres : ∀ G : CochainComplex A ℤ, ∃ (P : CochainComplex A ℤ) (f : P ⟶ G),
-      CochainComplex.KFlatBifunctor.KFlat (curriedTensor A) P ∧ QuasiIso f)
+      KFlat (curriedTensor A) P ∧ QuasiIso f)
 
 include hres in
 /-- **The same with the K-flat complex on the right.**  The braiding of `Comp(A)` turns the
 hypothesis into the one of `isZero_derivedTensor_of_isZero_of_kFlat_left` and the braiding of
 `D(A)` turns that statement's conclusion into this one; the descent is not repeated. -/
-theorem isZero_derivedTensor_of_isZero_of_kFlat_right {P K : CochainComplex A ℤ}
-    (hP : CochainComplex.KFlatBifunctor.KFlat (curriedTensor A) P)
+theorem _root_.Stacks.CochainComplex.KFlatMonoidal.isZero_derivedTensor_of_isZero_of_kFlat_right {P K : CochainComplex A ℤ}
+    (hP : KFlat (curriedTensor A) P)
     (hz : IsZero (K ⊗ P)) :
-    letI := derivedMonoidal A hres
-    letI := derivedSymmetric A hres
+    letI := Stacks.CochainComplex.KFlatMonoidal.derivedMonoidal A hres
+    letI := Stacks.CochainComplex.KFlatMonoidal.derivedSymmetric A hres
     IsZero (DerivedCategory.Q.obj K ⊗ DerivedCategory.Q.obj P) :=
-  let := derivedMonoidal A hres
-  let := derivedSymmetric A hres
-  (isZero_derivedTensor_of_isZero_of_kFlat_left A hres hP (hz.of_iso (β_ P K))).of_iso
+  let := Stacks.CochainComplex.KFlatMonoidal.derivedMonoidal A hres
+  let := Stacks.CochainComplex.KFlatMonoidal.derivedSymmetric A hres
+  (Stacks.CochainComplex.KFlatMonoidal.isZero_derivedTensor_of_isZero_of_kFlat_left A hres hP (hz.of_iso (β_ P K))).of_iso
     (β_ (DerivedCategory.Q.obj K) (DerivedCategory.Q.obj P))
 
 end Symmetric
@@ -249,7 +249,7 @@ end Stacks.SheafOfModules.DerivedMonoidal
 
 namespace Stacks.Cohomology.MonoidalDerived
 
-open AlgebraicGeometry Stacks.SheafOfModules.DerivedMonoidal
+open _root_.AlgebraicGeometry Stacks.SheafOfModules.DerivedMonoidal
 
 /-- **The derived tensor product of two modules in degree zero with vanishing tensor product
 vanishes as soon as the first is flat**, on a ringed space, for the derived tensor product of
@@ -262,26 +262,26 @@ This is `isZero_derivedTensor_of_isZero_tensor_of_isFlat` with the second flatne
 removed.  A step of the proof of an implication of Stacks 0FPG, not a clause of it, so it carries
 no `@[stacks]` attribute. -/
 theorem isZero_derivedTensor_of_isZero_tensor_of_isFlat_left (X : RingedSpace.{u, u})
-    [HasDerivedCategory.{d} (Mod X.sheaf)] (M N : Mod X.sheaf)
+    [HasDerivedCategory.{d} (SheafOfModules.DerivedMonoidal.Mod X.sheaf)] (M N : SheafOfModules.DerivedMonoidal.Mod X.sheaf)
     (hM : AlgebraicGeometry.SheafOfModules.IsFlat.{u, u, u, u} (O := X.sheaf) M)
     (h : letI := SheafOfModules.monoidalCategorySheafTensor X.sheaf
-      IsZero (MonoidalCategory.tensorObj (C := Mod X.sheaf) M N)) :
+      IsZero (MonoidalCategory.tensorObj (C := SheafOfModules.DerivedMonoidal.Mod X.sheaf) M N)) :
     letI := derivedCategoryMonoidalCategory.{u, d} X
     IsZero (MonoidalCategory.tensorObj
-      ((DerivedCategory.singleFunctor (Mod X.sheaf) 0).obj M)
-      ((DerivedCategory.singleFunctor (Mod X.sheaf) 0).obj N)) :=
+      ((DerivedCategory.singleFunctor (SheafOfModules.DerivedMonoidal.Mod X.sheaf) 0).obj M)
+      ((DerivedCategory.singleFunctor (SheafOfModules.DerivedMonoidal.Mod X.sheaf) 0).obj N)) :=
   isZero_derivedTensorSingle_of_isZero_tensorObj_left X.sheaf M N hM h
 
 /-- **The same with the flat module on the right.** -/
 theorem isZero_derivedTensor_of_isZero_tensor_of_isFlat_right (X : RingedSpace.{u, u})
-    [HasDerivedCategory.{d} (Mod X.sheaf)] (M N : Mod X.sheaf)
+    [HasDerivedCategory.{d} (SheafOfModules.DerivedMonoidal.Mod X.sheaf)] (M N : SheafOfModules.DerivedMonoidal.Mod X.sheaf)
     (hN : AlgebraicGeometry.SheafOfModules.IsFlat.{u, u, u, u} (O := X.sheaf) N)
     (h : letI := SheafOfModules.monoidalCategorySheafTensor X.sheaf
-      IsZero (MonoidalCategory.tensorObj (C := Mod X.sheaf) M N)) :
+      IsZero (MonoidalCategory.tensorObj (C := SheafOfModules.DerivedMonoidal.Mod X.sheaf) M N)) :
     letI := derivedCategoryMonoidalCategory.{u, d} X
     IsZero (MonoidalCategory.tensorObj
-      ((DerivedCategory.singleFunctor (Mod X.sheaf) 0).obj M)
-      ((DerivedCategory.singleFunctor (Mod X.sheaf) 0).obj N)) :=
+      ((DerivedCategory.singleFunctor (SheafOfModules.DerivedMonoidal.Mod X.sheaf) 0).obj M)
+      ((DerivedCategory.singleFunctor (SheafOfModules.DerivedMonoidal.Mod X.sheaf) 0).obj N)) :=
   isZero_derivedTensorSingle_of_isZero_tensorObj_right X.sheaf M N hN h
 
 /-- **A zero object of `D(𝒪_X)` tensored on the right with anything is a zero object.**
@@ -296,7 +296,7 @@ index has to be transported from `PEmpty` in the space's universe to the `PEmpty
 `CategoryTheory.Limits.IsInitial`, which is the equivalence of discrete categories on two empty
 types. -/
 theorem isZero_tensorObj_of_isZero_left (X : RingedSpace.{u, u})
-    [HasDerivedCategory.{d} (Mod X.sheaf)] (B : DerivedModules X.sheaf)
+    [HasDerivedCategory.{d} (SheafOfModules.DerivedMonoidal.Mod X.sheaf)] (B : DerivedModules X.sheaf)
     {Z : DerivedModules X.sheaf} (hZ : IsZero Z) :
     letI := derivedCategoryMonoidalCategory.{u, d} X
     IsZero (MonoidalCategory.tensorObj Z B) := by
@@ -312,7 +312,7 @@ theorem isZero_tensorObj_of_isZero_left (X : RingedSpace.{u, u})
 
 /-- **A zero object of `D(𝒪_X)` tensored on the left with anything is a zero object.** -/
 theorem isZero_tensorObj_of_isZero_right (X : RingedSpace.{u, u})
-    [HasDerivedCategory.{d} (Mod X.sheaf)] (B : DerivedModules X.sheaf)
+    [HasDerivedCategory.{d} (SheafOfModules.DerivedMonoidal.Mod X.sheaf)] (B : DerivedModules X.sheaf)
     {Z : DerivedModules X.sheaf} (hZ : IsZero Z) :
     letI := derivedCategoryMonoidalCategory.{u, d} X
     IsZero (MonoidalCategory.tensorObj B Z) := by

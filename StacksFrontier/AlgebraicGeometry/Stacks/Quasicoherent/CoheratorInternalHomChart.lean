@@ -34,15 +34,17 @@ comparison is bijective everywhere.
 * [Stacks Project, Tag 0GN2](https://stacks.math.columbia.edu/tag/0GN2)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 namespace AlgebraicGeometry.Stack.FlatFppf
+open scoped _root_.AlgebraicGeometry
 
 universe u w
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
   (𝒳 : Stack.AlgebraicStacks.{u, w} B S hS)
   (U : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u) (hU : IsAlgebraicSpace B S hS U)
   (f : algebraicSpaceStack.{u, w} B S hS U hU ⟶ 𝒳)
@@ -54,10 +56,10 @@ theorem chartFunctor_obj_base (W : Space.SmallEtale B S hS U) :
 
 /-- The object of `𝒳` attached to an affine étale chart of `U` lies over an affine scheme. -/
 theorem isAffine_chartFunctor_obj (W : Space.SmallEtale B S hS U)
-    (hW : IsAffine ((BigFppfOver.toScheme B S hS).obj ((Space.SmallEtale.toOver B S hS U).obj W))) :
-    IsAffine ((𝒳.val.val.p ⋙ BigFppfOver.toScheme B S hS).obj
+    (hW : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj ((Space.SmallEtale.toOver B S hS U).obj W))) :
+    AlgebraicGeometry.IsAffine ((𝒳.val.val.p ⋙ BigFppfOver.toScheme B S hS).obj
       ((chartFunctor B S hS 𝒳 U hU f).obj W)) := by
-  change IsAffine ((BigFppfOver.toScheme B S hS).obj (𝒳.val.val.p.obj
+  change AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj (𝒳.val.val.p.obj
     ((chartFunctor B S hS 𝒳 U hU f).obj W)))
   rwa [chartFunctor_obj_base]
 
@@ -90,9 +92,9 @@ affine object of the slice at `V`, for `F` cartesian between affine objects. -/
 theorem hspan_chart (F : _root_.SheafOfModules.{u} (ambientRingStructureSheaf B S hS 𝒳))
     (hF : IsCartesianBetweenAffines 𝒳.val.isFiberedInGroupoids F)
     (V : (Space.smallEtaleRingedSite B S hS U hU).C)
-    (hV : IsAffine ((BigFppfOver.toScheme B S hS).obj ((Space.SmallEtale.toOver B S hS U).obj V)))
+    (hV : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj ((Space.SmallEtale.toOver B S hS U).obj V)))
     (W : Over V)
-    (hW : IsAffine ((BigFppfOver.toScheme B S hS).obj
+    (hW : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj
       ((Space.SmallEtale.toOver B S hS U).obj W.left)))
     (m : ((spaceChartRestriction B S hS 𝒳 U hU f F).over V).val.obj (op W)) :
     ∃ c : F.val.obj (op ((chartFunctor B S hS 𝒳 U hU f).obj V)) →₀
@@ -100,7 +102,7 @@ theorem hspan_chart (F : _root_.SheafOfModules.{u} (ambientRingStructureSheaf B 
           V).obj.obj (op W),
       (c.sum fun i r ↦ r • (show ((spaceChartRestriction B S hS 𝒳 U hU f F).over V).val.obj
         (op W) from ((spaceChartRestriction B S hS 𝒳 U hU f F).over V).val.map
-          ((Over.isTerminalMkId V).from W).op i)) = m := by
+          ((CategoryTheory.Over.isTerminalMkId V).from W).op i)) = m := by
   classical
   let hp := 𝒳.val.isFiberedInGroupoids
   let x := (chartFunctor B S hS 𝒳 U hU f).obj V
@@ -126,7 +128,7 @@ theorem hspan_chart (F : _root_.SheafOfModules.{u} (ambientRingStructureSheaf B 
 theorem hgen_chart (F : _root_.SheafOfModules.{u} (ambientRingStructureSheaf B S hS 𝒳))
     (hF : IsCartesianBetweenAffines 𝒳.val.isFiberedInGroupoids F)
     (V : (Space.smallEtaleRingedSite B S hS U hU).C)
-    (hV : IsAffine ((BigFppfOver.toScheme B S hS).obj ((Space.SmallEtale.toOver B S hS U).obj V)))
+    (hV : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj ((Space.SmallEtale.toOver B S hS U).obj V)))
     (W : Over V) (m : ((spaceChartRestriction B S hS 𝒳 U hU f F).over V).val.obj (op W)) :
     ∃ T : Sieve W, T ∈ ((Space.smallEtaleRingedSite B S hS U hU).J.over V) W ∧
       ∀ ⦃W' : Over V⦄ (g : W' ⟶ W), T.arrows g →
@@ -135,12 +137,12 @@ theorem hgen_chart (F : _root_.SheafOfModules.{u} (ambientRingStructureSheaf B S
               (Space.smallEtaleRingedSite B S hS U hU).O).over V).obj.obj (op W'),
           (c.sum fun i r ↦ r • (show ((spaceChartRestriction B S hS 𝒳 U hU f F).over V).val.obj
             (op W') from ((spaceChartRestriction B S hS 𝒳 U hU f F).over V).val.map
-              ((Over.isTerminalMkId V).from W').op i)) =
+              ((CategoryTheory.Over.isTerminalMkId V).from W').op i)) =
             ((spaceChartRestriction B S hS 𝒳 U hU f F).over V).val.map g.op m :=
   Stacks.SheafOfModules.FreeSheafification.hgen_of_presieve (Over.mk (𝟙 V))
-    (Over.isTerminalMkId V) ((spaceChartRestriction B S hS 𝒳 U hU f F).over V)
+    (CategoryTheory.Over.isTerminalMkId V) ((spaceChartRestriction B S hS 𝒳 U hU f F).over V)
     (I := F.val.obj (op ((chartFunctor B S hS 𝒳 U hU f).obj V))) (fun i ↦ i)
-    (fun W' ↦ IsAffine ((BigFppfOver.toScheme B S hS).obj
+    (fun W' ↦ AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj
       ((Space.SmallEtale.toOver B S hS U).obj W'.left)))
     (fun W ↦ by
       obtain ⟨I, Y, a, haff, hcov⟩ :=
@@ -168,7 +170,7 @@ theorem bijective_chartInternalHomComparison_app_of_isAffine
     (F G : _root_.SheafOfModules.{u} (ambientRingStructureSheaf B S hS 𝒳))
     (hF : IsCartesianBetweenAffines 𝒳.val.isFiberedInGroupoids F)
     (V : (Space.smallEtaleRingedSite B S hS U hU).C)
-    (hV : IsAffine ((BigFppfOver.toScheme B S hS).obj ((Space.SmallEtale.toOver B S hS U).obj V))) :
+    (hV : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj ((Space.SmallEtale.toOver B S hS U).obj V))) :
     Function.Bijective ((chartInternalHomComparison B S hS 𝒳 U hU f F G).val.app (op V)) := by
   classical
   let hp := 𝒳.val.isFiberedInGroupoids
@@ -191,7 +193,7 @@ theorem bijective_chartInternalHomComparison_app_of_isAffine
   · intro α β h
     have hαβ : (⟨α⟩ : F.over x ⟶ G.over x) = ⟨β⟩ :=
       Stacks.SheafOfModules.FreeSheafification.hom_ext_of_terminal (Over.mk (𝟙 x))
-        (Over.isTerminalMkId x) (F.over x) (fun i ↦ i) hgenX fun i ↦ by
+        (CategoryTheory.Over.isTerminalMkId x) (F.over x) (fun i ↦ i) hgenX fun i ↦ by
           have := congrArg (fun γ ↦ (φ γ).app (op (Over.mk (𝟙 V)))
             (show F.val.obj (op x) from i)) h
           exact (chartInternalHomComparison_app_terminal B S hS 𝒳 U hU f F G V α i).symm.trans
@@ -215,7 +217,7 @@ theorem bijective_chartInternalHomComparison_app_of_isAffine
         _ = gP (k.val.sum fun i r ↦ r • i) := (map_finsuppSum ψT.hom _ _).symm
         _ = 0 := by rw [k.property]; exact map_zero ψT.hom
     obtain ⟨α', hα'⟩ := Stacks.SheafOfModules.FreeSheafification.exists_hom_of_terminal
-      (Over.mk (𝟙 x)) (Over.isTerminalMkId x) (F.over x) (F.val.obj (op x))
+      (Over.mk (𝟙 x)) (CategoryTheory.Over.isTerminalMkId x) (F.over x) (F.val.obj (op x))
       (Module.BaseChange.Relations (fibredSectionRing B S hS 𝒳.val.val.p x) (F.val.obj (op x)))
       (fun i ↦ i) (fun k ↦ k.val) (fun k ↦ k.property) hgenX hrelX (G.over x) gP hgP
     refine ⟨α'.val, ?_⟩
@@ -226,7 +228,7 @@ theorem bijective_chartInternalHomComparison_app_of_isAffine
     have hψ : (⟨φ (c α'.val)⟩ : (spaceChartRestriction B S hS 𝒳 U hU f F).over V ⟶
         (spaceChartRestriction B S hS 𝒳 U hU f G).over V) = ⟨φ ψ⟩ :=
       Stacks.SheafOfModules.FreeSheafification.hom_ext_of_terminal
-      (Over.mk (𝟙 V)) (Over.isTerminalMkId V) ((spaceChartRestriction B S hS 𝒳 U hU f F).over V)
+      (Over.mk (𝟙 V)) (CategoryTheory.Over.isTerminalMkId V) ((spaceChartRestriction B S hS 𝒳 U hU f F).over V)
       (I := F.val.obj (op x)) (fun i ↦ i) hgenU key
     exact hφ _ _ (congrArg _root_.SheafOfModules.Hom.val hψ)
 
@@ -248,13 +250,13 @@ theorem isIso_chartInternalHomComparison
   let c := chartInternalHomComparison B S hS 𝒳 U hU f F G
   have hb : ∀ V : (Space.smallEtaleRingedSite B S hS U hU).C,
       Function.Bijective (c.val.app (op V)) := fun V ↦
-    Presieve.bijective_app_of_bijective_cover
+    CategoryTheory.Presieve.bijective_app_of_bijective_cover
       (isSheaf_types_of_sheafOfModules (spaceChartRestriction B S hS 𝒳 U hU f
         (RingedSite.internalHomSheaf (fppfRingedSite B S hS 𝒳) F G)))
       (isSheaf_types_of_sheafOfModules (Space.smallEtaleInternalHom B S hS U hU
         (spaceChartRestriction B S hS 𝒳 U hU f F) (spaceChartRestriction B S hS 𝒳 U hU f G)))
       (Functor.whiskerRight ((PresheafOfModules.toPresheaf _).map c.val) (forget _))
-      (fun W ↦ IsAffine ((BigFppfOver.toScheme B S hS).obj
+      (fun W ↦ AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj
         ((Space.SmallEtale.toOver B S hS U).obj W)))
       (fun W ↦ by
         obtain ⟨I, Y, a, haff, hcov, -⟩ := Space.SmallEtale.exists_affine_etale_ofArrows B S hS U W
@@ -270,3 +272,4 @@ theorem isIso_chartInternalHomComparison
 end AlgebraicGeometry.Stack.FlatFppf
 
 end
+end Stacks

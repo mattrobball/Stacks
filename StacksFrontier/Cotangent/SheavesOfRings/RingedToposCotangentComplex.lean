@@ -36,9 +36,10 @@ being carried to the source site by the inverse image before the cotangent compl
 * [Stacks Project, Tag 08SU](https://stacks.math.columbia.edu/tag/08SU)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe v u w v' u' w' t
 
@@ -56,37 +57,38 @@ topoi `(f, f♯) : (Sh(C), 𝒪_C) ⟶ (Sh(D), 𝒪_D)`: the cotangent complex o
 form `f⁻¹𝒪_D ⟶ 𝒪_C` of its structure map. -/
 @[stacks 08SU]
 noncomputable def cotangentComplex :
-    CochainComplex (Sheaf.targetModules.{u, v, w} X.J X.O) ℤ :=
-  Sheaf.cotangentComplex.{u, v, w} X.J f.fSharpInverseImage
+    CochainComplex (CategoryTheory.Sheaf.targetModules.{u, v, w} X.J X.O) ℤ :=
+  CategoryTheory.Sheaf.cotangentComplex.{u, v, w} X.J f.fSharpInverseImage
 
 /-- **Stacks 08SU.** The cotangent complex of a morphism of ringed topoi, regarded as an object
 of the derived category of sheaves of `𝒪_C`-modules. -/
 @[stacks 08SU "the derived object"]
 noncomputable abbrev cotangentComplexDerived
-    [haveI := Sheaf.hasSheafifyAddCommGrpCat.{u, v, w} X.J
-     haveI := Sheaf.wEqualsLocallyBijectiveAddCommGrpCat.{u, v, w} X.J
-     HasDerivedCategory.{t} (Sheaf.targetModules.{u, v, w} X.J X.O)] :
-    haveI := Sheaf.hasSheafifyAddCommGrpCat.{u, v, w} X.J
-    haveI := Sheaf.wEqualsLocallyBijectiveAddCommGrpCat.{u, v, w} X.J
-    DerivedCategory (Sheaf.targetModules.{u, v, w} X.J X.O) :=
-  haveI := Sheaf.hasSheafifyAddCommGrpCat.{u, v, w} X.J
-  haveI := Sheaf.wEqualsLocallyBijectiveAddCommGrpCat.{u, v, w} X.J
+    [haveI := CategoryTheory.Sheaf.hasSheafifyAddCommGrpCat.{u, v, w} X.J
+     haveI := CategoryTheory.Sheaf.wEqualsLocallyBijectiveAddCommGrpCat.{u, v, w} X.J
+     HasDerivedCategory.{t} (CategoryTheory.Sheaf.targetModules.{u, v, w} X.J X.O)] :
+    haveI := CategoryTheory.Sheaf.hasSheafifyAddCommGrpCat.{u, v, w} X.J
+    haveI := CategoryTheory.Sheaf.wEqualsLocallyBijectiveAddCommGrpCat.{u, v, w} X.J
+    DerivedCategory (CategoryTheory.Sheaf.targetModules.{u, v, w} X.J X.O) :=
+  haveI := CategoryTheory.Sheaf.hasSheafifyAddCommGrpCat.{u, v, w} X.J
+  haveI := CategoryTheory.Sheaf.wEqualsLocallyBijectiveAddCommGrpCat.{u, v, w} X.J
   DerivedCategory.Q.obj f.cotangentComplex
 
 /-- The cotangent complex of a morphism of ringed topoi vanishes in positive cohomological
 degrees. -/
 theorem cotangentComplex_isZero_pos (m : ℤ) (hm : 0 < m) :
     IsZero ((f.cotangentComplex).X m) :=
-  Sheaf.cotangentComplex_isZero_pos.{u, v, w} X.J f.fSharpInverseImage m hm
+  CategoryTheory.Sheaf.cotangentComplex_isZero_pos.{u, v, w} X.J f.fSharpInverseImage m hm
 
 /-- The term of the cotangent complex in degree `-n` is the sheaf of relative differentials of
 the `n`th term of the standard resolution of `f⁻¹𝒪_D ⟶ 𝒪_C`, base changed to `𝒪_C`. -/
 noncomputable def cotangentComplex_degreeIso (n : ℕ) :
     (f.cotangentComplex).X (-(n : ℤ)) ≅
-      (Sheaf.cotangentSimplicialModule.{u, v, w} X.J f.fSharpInverseImage).object.obj
+      (CategoryTheory.Sheaf.cotangentSimplicialModule.{u, v, w} X.J f.fSharpInverseImage).object.obj
         (Opposite.op (SimplexCategory.mk n)) :=
-  Sheaf.cotangentComplex_degreeIso.{u, v, w} X.J f.fSharpInverseImage n
+  CategoryTheory.Sheaf.cotangentComplex_degreeIso.{u, v, w} X.J f.fSharpInverseImage n
 
 end AlgebraicGeometry.RingedToposHom
 
 end
+end Stacks

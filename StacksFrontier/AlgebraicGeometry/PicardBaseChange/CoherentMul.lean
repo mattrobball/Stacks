@@ -87,8 +87,8 @@ theorem exists_mulEquiv_globalSections_coherentMul_of_faithfullyFlat_trivializat
     {A B : Type u} [CommRing A] [CommRing B] (φ : A →+* B) (hφ : φ.FaithfullyFlat)
     {X : Scheme.{u}} (f : X ⟶ Spec (.of A)) [CompactSpace X] [QuasiSeparatedSpace X]
     (L : X.Modules)
-    [_root_.AlgebraicGeometry.SheafOfModules.IsInvertible X.presheaf X.ringCatSheaf.property L]
-    (hL : _root_.AlgebraicGeometry.SheafOfModules.IsTrivial
+    [SheafOfModules.IsInvertible X.presheaf X.ringCatSheaf.property L]
+    (hL : SheafOfModules.IsTrivial
       (Limits.pullback f (Spec.map (CommRingCat.ofHom φ))).presheaf
       (Limits.pullback f (Spec.map (CommRingCat.ofHom φ))).ringCatSheaf.property
       ((Scheme.Modules.pullback

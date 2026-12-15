@@ -29,9 +29,10 @@ All names are in the namespace `CategoryTheory.SimplicialSiteSituation`.
 * [Stacks Project, Tag 0D9I](https://stacks.math.columbia.edu/tag/0D9I)
 * [Stacks Project, Tag 0D9K](https://stacks.math.columbia.edu/tag/0D9K)
 -/
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Functor
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.Functor
 open scoped Simplicial
 
 universe u
@@ -92,3 +93,4 @@ theorem integerProjection_comp_derivedTensorAugmentation
 end CategoryTheory.SimplicialSiteSituation
 
 end
+end Stacks

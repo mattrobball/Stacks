@@ -34,13 +34,15 @@ of a point on which `q` is the projection of the 2-fibre product `A_k ×_{𝒳'}
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Bicategory CategoryTheory.Limits
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Bicategory _root_.CategoryTheory.Limits
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 universe u w v
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-- **Smoothness of a 1-morphism out of an algebraic space is étale local on the source.** If
 `{e_k : A_k ⟶ Y}` is an étale covering and every `y ∘ e_k` is smooth, then `y` is smooth. -/
@@ -52,7 +54,7 @@ theorem isSmooth_of_isEtaleCovering {𝒳' : AlgebraicStacks.{u, w} B S hS}
       ((algebraicSpaceStackFunctor.{u, w} B S hS).map (e k) ≫ y)) :
     AlgebraicStacks.IsSmooth B S hS y := by
   obtain ⟨U₀, b, hb, hbs⟩ := exists_smooth_surjective_spaceChart 𝒳'
-  let Y₀ : AlgebraicSpaces B S hS := ⟨yoneda.obj U₀, isAlgebraicSpace_yoneda B S hS U₀⟩
+  let Y₀ : AlgebraicSpaces B S hS := ⟨CategoryTheory.yoneda.obj U₀, isAlgebraicSpace_yoneda B S hS U₀⟩
   obtain ⟨Z, p, q, γ, ⟨hZ⟩, hp, hps⟩ := exists_smooth_surjective_twoFibreProduct (U := Y₀) y b
     (isRelativelySmooth_of_isSmooth_space_source b hb)
     (hasRelativeProperty_surjective_of_space_source b hbs)
@@ -73,28 +75,29 @@ theorem isSmooth_of_isEtaleCovering {𝒳' : AlgebraicStacks.{u, w} B S hS}
       Space.isEtale_of_isPullback_of_isAlgebraicSpace B S hS
         (AlgebraicSpaces.isPullback_hom B S hS hP) P.property Z.property (A k).property
         Y.property (he.etale k)
-    let T : TwoCommSq ((algebraicSpaceStackFunctor.{u, w} B S hS).map p)
+    let T : CategoryTheory.Bicategory.TwoCommSq ((algebraicSpaceStackFunctor.{u, w} B S hS).map p)
         ((algebraicSpaceStackFunctor.{u, w} B S hS).map (e k)) :=
       algebraicSpaceStackSquare.{u, w} B S hS Z.property (A k).property Y.property P.property
         (p := pf.hom) (q := ps.hom) (a := p.hom) (b := (e k).hom)
         (AlgebraicSpaces.isPullback_hom B S hS hP).w
-    have hT : IsTwoFibreProduct T :=
+    have hT : CategoryTheory.Bicategory.IsTwoFibreProduct T :=
       isTwoFibreProduct_algebraicSpaceStackSquare.{u, w} B S hS Z.property (A k).property
         Y.property P.property (p := pf.hom) (q := ps.hom) (a := p.hom) (b := (e k).hom)
         (AlgebraicSpaces.isPullback_hom B S hS hP)
     have hsm : Space.IsSmooth B S hS (pf ≫ q).hom :=
       isSmooth_fst_of_isTwoFibreProduct_of_isRelativelySmooth (p := pf ≫ q) (q := ps)
-        (γ := ((⟨_, _, _, γ⟩ : TwoCommSq y b).swap.paste T).iso)
-        (isTwoFibreProduct_paste (isTwoFibreProduct_swap hZ) hT)
+        (γ := ((⟨_, _, _, γ⟩ : CategoryTheory.Bicategory.TwoCommSq y b).swap.paste T).iso)
+        (CategoryTheory.Bicategory.isTwoFibreProduct_paste (CategoryTheory.Bicategory.isTwoFibreProduct_swap hZ) hT)
         (isRelativelySmooth_of_isSmooth_space_source _ (hy k))
     exact ⟨P.obj, Y₀.obj, P.property, Y₀.property, pf.hom, 𝟙 _, (pf ≫ q).hom, w,
       Space.isSmooth_of_isEtale B S hS Z.property hpf, Space.isSmooth_id B S hS Y₀.property, hw,
       by simp, hsm⟩
   exact ⟨Z.obj, Y₀.obj, Z.property, Y₀.property,
     ((algebraicSpaceStackFunctor.{u, w} B S hS).map p).hom, b.hom, q.hom,
-    ⟨(InducedBicategory.isoHom γ).symm⟩,
+    ⟨(CategoryTheory.Bicategory.InducedBicategory.isoHom γ).symm⟩,
     isRelativelySmooth_associatedMap B S hS Z.property Y.property p.hom hp,
     isSurjectiveOnObjects_associatedMap B S hS Z.property Y.property p.hom hps,
     isRelativelySmooth_of_isSmooth_space_source b hb, hq⟩
 
 end AlgebraicGeometry.Stack
+end Stacks

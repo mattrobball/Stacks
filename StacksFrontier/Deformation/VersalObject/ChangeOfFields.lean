@@ -60,8 +60,9 @@ smooth morphism have isomorphic images and are therefore isomorphic.
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits IsLocalRing
-open scoped TensorProduct
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.IsLocalRing
+open scoped _root_.TensorProduct
 
 universe u v w x y z uF vF u₁ v₁ u₂ v₂ t
 
@@ -1045,3 +1046,4 @@ public theorem exists_versal_formalObject_changeOfFields
 end
 
 end Deformation
+end Stacks

@@ -58,7 +58,7 @@ variable {C D : Type*} [Category C] [Category D]
 /-- **The map `G H_C(L, M) ⟶ H_D(G L, G M)`** of [Stacks, Tag 0B6D]: the adjunct, for
 `- ⊗ G L ⊣ H_D(G L, -)`, of the relative cup product `G H_C(L, M) ⊗ G L ⟶ G(H_C(L, M) ⊗ L)`
 followed by `G` of the evaluation `H_C(L, M) ⊗ L ⟶ M`. -/
-def pushforwardInternalHomMap (L M : C) :
+def _root_.Stacks.CategoryTheory.InternalHomTrace.pushforwardInternalHomMap (L M : C) :
     G.obj ((HC.obj (op L)).obj M) ⟶ (HD.obj (op (G.obj L))).obj (G.obj M) :=
   (adjD (G.obj L)).homEquiv _ _
     (adjunctionCupProduct adj (Functor.uncurry.obj TD) (Functor.uncurry.obj TC) α
@@ -67,27 +67,27 @@ def pushforwardInternalHomMap (L M : C) :
 
 /-- **The trace map `G H_C(L, A) ⟶ H_D(G L, K)`** of [Stacks, Tag 0E57] for a morphism
 `ε : G A ⟶ K`: the map of [Stacks, Tag 0B6D] followed by `H_D(G L, ε)`. -/
-def pushforwardTrace (L : C) {A : C} {K : D} (ε : G.obj A ⟶ K) :
+def _root_.Stacks.CategoryTheory.InternalHomTrace.pushforwardTrace (L : C) {A : C} {K : D} (ε : G.obj A ⟶ K) :
     G.obj ((HC.obj (op L)).obj A) ⟶ (HD.obj (op (G.obj L))).obj K :=
-  pushforwardInternalHomMap adj TC TD α HC HD adjC adjD L A ≫ (HD.obj (op (G.obj L))).map ε
+  Stacks.CategoryTheory.InternalHomTrace.pushforwardInternalHomMap adj TC TD α HC HD adjC adjD L A ≫ (HD.obj (op (G.obj L))).map ε
 
 /-- The trace map is the map of [Stacks, Tag 0B6D] followed by `H_D(G L, ε)`. -/
-theorem pushforwardTrace_eq (L : C) {A : C} {K : D} (ε : G.obj A ⟶ K) :
-    pushforwardTrace adj TC TD α HC HD adjC adjD L ε =
-      pushforwardInternalHomMap adj TC TD α HC HD adjC adjD L A ≫
+theorem _root_.Stacks.CategoryTheory.InternalHomTrace.pushforwardTrace_eq (L : C) {A : C} {K : D} (ε : G.obj A ⟶ K) :
+    Stacks.CategoryTheory.InternalHomTrace.pushforwardTrace adj TC TD α HC HD adjC adjD L ε =
+      Stacks.CategoryTheory.InternalHomTrace.pushforwardInternalHomMap adj TC TD α HC HD adjC adjD L A ≫
         (HD.obj (op (G.obj L))).map ε :=
   rfl
 
 /-- The adjunct of a morphism `φ : M ⟶ G H_C(L, A)` followed by the trace map: `φ ⊗ G L`, the
 relative cup product, `G` of the evaluation, and `ε`. -/
-theorem homEquiv_symm_comp_pushforwardTrace (L : C) {A : C} {K : D} (ε : G.obj A ⟶ K)
+theorem _root_.Stacks.CategoryTheory.InternalHomTrace.homEquiv_symm_comp_pushforwardTrace (L : C) {A : C} {K : D} (ε : G.obj A ⟶ K)
     {M : D} (φ : M ⟶ G.obj ((HC.obj (op L)).obj A)) :
     ((adjD (G.obj L)).homEquiv M K).symm
-        (φ ≫ pushforwardTrace adj TC TD α HC HD adjC adjD L ε) =
+        (φ ≫ Stacks.CategoryTheory.InternalHomTrace.pushforwardTrace adj TC TD α HC HD adjC adjD L ε) =
       (TD.map φ).app (G.obj L) ≫
         adjunctionCupProduct adj (Functor.uncurry.obj TD) (Functor.uncurry.obj TC) α
           ((HC.obj (op L)).obj A) L ≫ G.map ((adjC L).counit.app A) ≫ ε := by
-  rw [pushforwardTrace, pushforwardInternalHomMap, ← Category.assoc,
+  rw [Stacks.CategoryTheory.InternalHomTrace.pushforwardTrace, Stacks.CategoryTheory.InternalHomTrace.pushforwardInternalHomMap, ← Category.assoc,
     ← Adjunction.homEquiv_naturality_left, Adjunction.homEquiv_naturality_right_symm,
     Equiv.symm_apply_apply]
   simp only [Functor.flip_obj_map, Category.assoc]
@@ -96,7 +96,7 @@ theorem homEquiv_symm_comp_pushforwardTrace (L : C) {A : C} {K : D} (ε : G.obj 
 `φ : M ⟶ G N`, tensoring `φ` with `G L` and following with the relative cup product is the
 projection formula map `M ⊗ G L ⟶ G(F M ⊗ L)` followed by `G` of the adjunct of `φ` tensored
 with `L`. -/
-theorem cupProduct_comp_eq_projection {M : D} {N : C} (L : C) (φ : M ⟶ G.obj N) :
+theorem _root_.Stacks.CategoryTheory.InternalHomTrace.cupProduct_comp_eq_projection {M : D} {N : C} (L : C) (φ : M ⟶ G.obj N) :
     (TD.map φ).app (G.obj L) ≫
         adjunctionCupProduct adj (Functor.uncurry.obj TD) (Functor.uncurry.obj TC) α N L =
       adjunctionTensorMapSnd adj (Functor.uncurry.obj TD) (Functor.uncurry.obj TC) α M L ≫
@@ -131,12 +131,12 @@ theorem cupProduct_comp_eq_projection {M : D} {N : C} (L : C) (φ : M ⟶ G.obj 
 `M ⊗ G L ⟶ G(F M ⊗ L)` is invertible and `v ↦ G v ≫ ε` is a bijection
 `Hom(F M ⊗ L, A) ⟶ Hom(G(F M ⊗ L), K)`, then postcomposition with the trace map is a bijection
 `Hom(M, G H_C(L, A)) ⟶ Hom(M, H_D(G L, K))`. -/
-theorem bijective_comp_pushforwardTrace (L : C) {A : C} {K : D} (ε : G.obj A ⟶ K) (M : D)
+theorem _root_.Stacks.CategoryTheory.InternalHomTrace.bijective_comp_pushforwardTrace (L : C) {A : C} {K : D} (ε : G.obj A ⟶ K) (M : D)
     (hproj : IsIso (adjunctionTensorMapSnd adj (Functor.uncurry.obj TD)
       (Functor.uncurry.obj TC) α M L))
     (hε : Function.Bijective fun v : (TC.obj (F.obj M)).obj L ⟶ A => G.map v ≫ ε) :
     Function.Bijective fun φ : M ⟶ G.obj ((HC.obj (op L)).obj A) =>
-      φ ≫ pushforwardTrace adj TC TD α HC HD adjC adjD L ε := by
+      φ ≫ Stacks.CategoryTheory.InternalHomTrace.pushforwardTrace adj TC TD α HC HD adjC adjD L ε := by
   let p := adjunctionTensorMapSnd adj (Functor.uncurry.obj TD) (Functor.uncurry.obj TC) α M L
   let e₁ := (adj.homEquiv M ((HC.obj (op L)).obj A)).symm
   let e₂ := ((adjC L).homEquiv (F.obj M) A).symm
@@ -148,14 +148,14 @@ theorem bijective_comp_pushforwardTrace (L : C) {A : C} {K : D} (ε : G.obj A �
       right_inv := fun w => by simp }
   let e₅ := (adjD (G.obj L)).homEquiv M K
   have key : (fun φ : M ⟶ G.obj ((HC.obj (op L)).obj A) =>
-      φ ≫ pushforwardTrace adj TC TD α HC HD adjC adjD L ε) =
+      φ ≫ Stacks.CategoryTheory.InternalHomTrace.pushforwardTrace adj TC TD α HC HD adjC adjD L ε) =
         e₁.trans (e₂.trans (e₃.trans (e₄.trans e₅))) := by
     funext φ
     change φ ≫ _ = (adjD (G.obj L)).homEquiv M K (p ≫ G.map
       (((adjC L).homEquiv (F.obj M) A).symm ((adj.homEquiv M _).symm φ)) ≫ ε)
     refine (Equiv.symm_apply_eq _).1 ?_
-    rw [homEquiv_symm_comp_pushforwardTrace, ← Category.assoc,
-      cupProduct_comp_eq_projection adj TC TD α L φ, Adjunction.homEquiv_counit,
+    rw [Stacks.CategoryTheory.InternalHomTrace.homEquiv_symm_comp_pushforwardTrace, ← Category.assoc,
+      Stacks.CategoryTheory.InternalHomTrace.cupProduct_comp_eq_projection adj TC TD α L φ, Adjunction.homEquiv_counit,
       Adjunction.homEquiv_counit,
       Functor.flip_obj_map]
     simp only [p, Category.assoc, Functor.map_comp]
@@ -166,7 +166,7 @@ theorem bijective_comp_pushforwardTrace (L : C) {A : C} {K : D} (ε : G.obj A �
 under a right adjoint of its inclusion.** Let `R` be right adjoint to the inclusion of a full
 subcategory `P` of `D`. If `φ : A ⟶ B` induces a bijection `Hom(ι M, A) ⟶ Hom(ι M, B)` for every
 `M` in `P`, then `R φ` is an isomorphism. -/
-theorem isIso_map_of_bijective_comp {P : ObjectProperty D} {R : D ⥤ P.FullSubcategory}
+theorem _root_.Stacks.CategoryTheory.InternalHomTrace.isIso_map_of_bijective_comp {P : ObjectProperty D} {R : D ⥤ P.FullSubcategory}
     (adjP : P.ι ⊣ R) {A B : D} (φ : A ⟶ B)
     (h : ∀ M : P.FullSubcategory, Function.Bijective fun g : P.ι.obj M ⟶ A => g ≫ φ) :
     IsIso (R.map φ) := by
@@ -180,7 +180,7 @@ theorem isIso_map_of_bijective_comp {P : ObjectProperty D} {R : D ⥤ P.FullSubc
 
 /-- **Bijective postcomposition on morphisms out of a class of objects transports along
 isomorphisms of arrows.** -/
-theorem bijective_comp_of_arrow_iso {P : ObjectProperty D} {A B A' B' : D} {φ : A ⟶ B}
+theorem _root_.Stacks.CategoryTheory.InternalHomTrace.bijective_comp_of_arrow_iso {P : ObjectProperty D} {A B A' B' : D} {φ : A ⟶ B}
     {φ' : A' ⟶ B'} (h : ∀ M : D, P M → Function.Bijective fun g : M ⟶ A => g ≫ φ)
     (e₁ : A ≅ A') (e₂ : B ≅ B') (w : φ ≫ e₂.hom = e₁.hom ≫ φ') (M : D) (hM : P M) :
     Function.Bijective fun g : M ⟶ A' => g ≫ φ' := by
@@ -194,7 +194,7 @@ theorem bijective_comp_of_arrow_iso {P : ObjectProperty D} {A B A' B' : D} {φ :
 
 /-- **Bijective postcomposition on morphisms out of a shift-stable class of objects passes to
 shifts.** -/
-theorem bijective_comp_shift [HasShift D ℤ] {P : ObjectProperty D} {A B : D} (φ : A ⟶ B)
+theorem _root_.Stacks.CategoryTheory.InternalHomTrace.bijective_comp_shift [HasShift D ℤ] {P : ObjectProperty D} {A B : D} (φ : A ⟶ B)
     (hP : ∀ (n : ℤ) (M : D), P M → P (M⟦n⟧))
     (h : ∀ M : D, P M → Function.Bijective fun g : M ⟶ A => g ≫ φ) (n : ℤ) (M : D)
     (hM : P M) : Function.Bijective fun g : M ⟶ A⟦n⟧ => g ≫ φ⟦n⟧' := by

@@ -212,7 +212,7 @@ def compactSupportCoefficientMate :
       (etaleModuleExtensionByZero.{u, 0} R j ⋙
         etaleModuleInverseImage.{u, 0} R (fieldBaseChangeProj Y kbar)) ⋙
           sheafCompose (fieldBaseChange Y kbar).smallEtaleTopology Φ :=
-  Functor.whiskerRight (coefficientMate (Scheme.Etale.smallEtaleCompose j)
+  Functor.whiskerRight (coefficientMate (AlgebraicGeometry.Scheme.Etale.smallEtaleCompose j)
       (etaleModuleExtensionByZeroAdj.{u, 0} R j) (etaleModuleExtensionByZero.{u, 0} Λ j)
       (etaleModuleExtensionByZeroAdj.{u, 0} Λ j) Φ)
       (etaleModuleInverseImage.{u, 0} Λ (fieldBaseChangeProj Y kbar)) ≫
@@ -227,7 +227,7 @@ of the extension-by-zero comparison, followed by the inverse image comparison at
 lemma compactSupportCoefficientMate_app (G : EtaleModules.{u, 0} R X) :
     (compactSupportCoefficientMate Φ Y kbar j).app G =
       (etaleModuleInverseImage.{u, 0} Λ (fieldBaseChangeProj Y kbar)).map
-          ((coefficientMate (Scheme.Etale.smallEtaleCompose j)
+          ((coefficientMate (AlgebraicGeometry.Scheme.Etale.smallEtaleCompose j)
             (etaleModuleExtensionByZeroAdj.{u, 0} R j) (etaleModuleExtensionByZero.{u, 0} Λ j)
             (etaleModuleExtensionByZeroAdj.{u, 0} Λ j) Φ).app G) ≫
         (inverseImageCoefficientMate Φ (fieldBaseChangeProj Y kbar)).app
@@ -249,7 +249,7 @@ theorem frobeniusBaseChangeTwist_app_comp_compactSupportCoefficientMate
           ((etaleModuleExtensionByZero.{u, 0} R j).obj G)) := by
   rw [compactSupportCoefficientMate_app, Functor.map_comp]
   have h₁ := (frobeniusBaseChangeTwist.{u, 0} Λ Y kbar p q hcard).naturality
-    ((coefficientMate (Scheme.Etale.smallEtaleCompose j)
+    ((coefficientMate (AlgebraicGeometry.Scheme.Etale.smallEtaleCompose j)
       (etaleModuleExtensionByZeroAdj.{u, 0} R j) (etaleModuleExtensionByZero.{u, 0} Λ j)
       (etaleModuleExtensionByZeroAdj.{u, 0} Λ j) Φ).app G)
   have h₂ := frobeniusBaseChangeTwist_app_comp_coefficientMate Φ Y kbar p q hcard
@@ -257,7 +257,7 @@ theorem frobeniusBaseChangeTwist_app_comp_compactSupportCoefficientMate
   dsimp only [Functor.comp_map, Functor.comp_obj] at h₁
   rw [← Category.assoc, ← h₁, Category.assoc]
   exact congrArg ((etaleModuleInverseImage.{u, 0} Λ (fieldBaseChangeProj Y kbar)).map
-    ((coefficientMate (Scheme.Etale.smallEtaleCompose j)
+    ((coefficientMate (AlgebraicGeometry.Scheme.Etale.smallEtaleCompose j)
       (etaleModuleExtensionByZeroAdj.{u, 0} R j) (etaleModuleExtensionByZero.{u, 0} Λ j)
       (etaleModuleExtensionByZeroAdj.{u, 0} Λ j) Φ).app G) ≫ ·) h₂ |>.trans
     (Category.assoc _ _ _).symm

@@ -76,9 +76,10 @@ hypothesis `hon` from the graph splitting.
 * [Stacks Project, Tag 09YB](https://stacks.math.columbia.edu/tag/09YB)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits AlgebraicGeometry
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.AlgebraicGeometry
 open Stacks.Morphisms
 
 universe u
@@ -294,3 +295,4 @@ theorem exists_isFiniteLocallyFreeOfRank_lt_of_denseRange
 end AlgebraicGeometry.Space
 
 end
+end Stacks

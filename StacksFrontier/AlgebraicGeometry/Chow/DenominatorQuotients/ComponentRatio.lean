@@ -76,7 +76,7 @@ theorem isStalkBasis_pullbackUnit {W X : Scheme.{u}} (ι : W ⟶ X) (L : X.Modul
 sections to `a · e = b · s` gives the same identity over `ι⁻¹V` between the restriction of `s`
 and the restrictions of `a`, `b` and `e`. -/
 theorem smul_componentMeromorphicSection_eq {W X : Scheme.{u}} [AlgebraicGeometry.IsIntegral W]
-    (ι : W ⟶ X) (hι : PullbacksMeromorphicSections ι.toLRSHom) (L : X.Modules)
+    (ι : W ⟶ X) (hι : AlgebraicGeometry.PullbacksMeromorphicSections ι.toLRSHom) (L : X.Modules)
     (s : AlgebraicGeometry.MeromorphicSection X.sheaf L) {V : X.Opens} {a b : Γ(X, V)}
     {e : Γ(L, V)}
     (hbt : (toK X L).val.app (op V) (a • e) = (sectionMap X L s).val.app (op V) b) :
@@ -104,13 +104,13 @@ theorem germToFunctionField_subschemeι_app_ne_zero {X : Scheme.{u}} (Z : X.Idea
     [AlgebraicGeometry.IsIntegral Z.subscheme] {ξ : X} {V : X.Opens} (hξV : ξ ∈ V)
     (hgen : genericPoint Z.subscheme ∈ (Z.subschemeι ⁻¹ᵁ V : Z.subscheme.Opens))
     [Nonempty (Z.subschemeι ⁻¹ᵁ V : Z.subscheme.Opens)]
-    (hmin : Z.stalkIdeal ξ ∈ minimalPrimes (X.presheaf.stalk ξ)) {t : Γ(X, V)}
+    (hmin : (AlgebraicGeometry.Scheme.IdealSheafData.stalkIdeal Z ξ) ∈ minimalPrimes (X.presheaf.stalk ξ)) {t : Γ(X, V)}
     (ht : (X.presheaf.germ V ξ hξV).hom t ∈ nonZeroDivisors (X.presheaf.stalk ξ))
     (z : Z.subscheme) (hz : Z.subschemeι z = ξ) :
     Z.subscheme.germToFunctionField (Z.subschemeι ⁻¹ᵁ V) ((Z.subschemeι.app V).hom t) ≠ 0 := by
   subst hz
   have hnotMem : (X.presheaf.germ V (Z.subschemeι z) hξV).hom t ∉
-      Z.stalkIdeal (Z.subschemeι z) := fun hmem =>
+      (AlgebraicGeometry.Scheme.IdealSheafData.stalkIdeal Z (Z.subschemeι z)) := fun hmem =>
     notMem_nonZeroDivisors_of_mem_mem_minimalPrimes hmem hmin ht
   have ht0 : (Z.subschemeι.app V).hom t ≠ 0 :=
     subschemeι_app_ne_zero_of_germ_notMem_stalkIdeal Z z hξV hnotMem
@@ -157,7 +157,7 @@ theorem ord_sub_eq_componentDivisorCycle_apply (C : ChowSituation.{u}) (f : X �
     (z : (integralComponentAt η).subscheme) {ξ : X}
     (hz : (integralComponentAt η).subschemeι z = ξ)
     (hδξ : relativeDimension C.dimensionFunction f ξ = k)
-    (hmin : (integralComponentAt η).stalkIdeal ξ ∈ minimalPrimes (X.presheaf.stalk ξ))
+    (hmin : (AlgebraicGeometry.Scheme.IdealSheafData.stalkIdeal (integralComponentAt η) ξ) ∈ minimalPrimes (X.presheaf.stalk ξ))
     {V : X.Opens} (hξV : ξ ∈ V)
     [Nonempty ((integralComponentAt η).subschemeι ⁻¹ᵁ V :
       (integralComponentAt η).subscheme.Opens)]
@@ -215,7 +215,7 @@ theorem componentOrdAt_sub_eq_componentDivisorCycle_apply (C : ChowSituation.{u}
     (hδη : relativeDimension C.dimensionFunction f η = k + 1)
     (hspec : η ⤳ ξ)
     (hδξ : relativeDimension C.dimensionFunction f ξ = k)
-    (hmin : (integralComponentAt η).stalkIdeal ξ ∈ minimalPrimes (X.presheaf.stalk ξ))
+    (hmin : (AlgebraicGeometry.Scheme.IdealSheafData.stalkIdeal (integralComponentAt η) ξ) ∈ minimalPrimes (X.presheaf.stalk ξ))
     {V : X.Opens} (hξV : ξ ∈ V) {a b : Γ(X, V)} {e : Γ(L, V)}
     (hbas : Stacks.Divisors.IsStalkBasis L ξ ((L.presheaf.germ V ξ hξV).hom e))
     (hbt : (toK X L).val.app (op V) (a • e) = (sectionMap X L s).val.app (op V) b)
@@ -226,7 +226,7 @@ theorem componentOrdAt_sub_eq_componentDivisorCycle_apply (C : ChowSituation.{u}
       (componentDivisorCycle C f L s hL hs hη hδη).val ξ := by
   have hNoeth := LocallyOfFiniteType.isLocallyNoetherian f
   have := isIntegral_integralComponentAt η
-  have := (integralComponentAt η).isLocallyNoetherian_subscheme
+  have := (AlgebraicGeometry.Scheme.IdealSheafData.isLocallyNoetherian_subscheme (integralComponentAt η))
   have hex : ∃ w : (integralComponentAt η).subscheme,
       (integralComponentAt η).subschemeι w = ξ := by
     have hmem : ξ ∈ Set.range (integralComponentAt η).subschemeι.base := by

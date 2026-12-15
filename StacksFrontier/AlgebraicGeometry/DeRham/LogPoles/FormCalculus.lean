@@ -37,24 +37,26 @@ differential lands in.
 * [Stacks Project, Tag 0FMW](https://stacks.math.columbia.edu/tag/0FMW)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory Opposite TopologicalSpace
-open AlgebraicGeometry.SheafOfModules
+open _root_.CategoryTheory Opposite _root_.TopologicalSpace
+open _root_.AlgebraicGeometry.SheafOfModules
 
 universe u
 
 namespace AlgebraicGeometry.Scheme.Hom
+open scoped _root_.AlgebraicGeometry _root_.AlgebraicGeometry.Scheme _root_.AlgebraicGeometry.Scheme.Hom
 
-variable {X S : Scheme.{u}} (f : X ⟶ S)
+variable {X S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S)
 
 /-- **The form `dc ∧ β`** of degree `p + 1`, for a local function `c` and a local relative
 `p`-form `β` over an open `V`. -/
 def exactWedge (p : ℕ) (V : X.Opens) (c : Γ(X, V))
     (β : Γ(relativeDifferentialForms f (p : ℤ), V)) :
     Γ(relativeDifferentialForms f ((p + 1 : ℕ) : ℤ), V) :=
-  reindexForm (deRhamAlgebras f) (Nat.add_comm 1 p) (op V)
-    (formProduct (deRhamAlgebras f) 1 p (op V) (exactOne (deRhamAlgebras f) (op V) c) β)
+  SheafOfModules.reindexForm (deRhamAlgebras f) (Nat.add_comm 1 p) (op V)
+    (SheafOfModules.formProduct (deRhamAlgebras f) 1 p (op V) (SheafOfModules.exactOne (deRhamAlgebras f) (op V) c) β)
 
 /-- **The relative de Rham differential on local sections**,
 `d : Ω^p_{X/S}(V) → Ω^{p+1}_{X/S}(V)`. -/
@@ -122,26 +124,26 @@ theorem exactWedge_res (p : ℕ) {V W : X.Opens} (h : W ≤ V) (c : Γ(X, V))
         ((relativeDifferentialForms f (p : ℤ)).presheaf.map (homOfLE h).op β) :=
   AlgebraicGeometry.SheafOfModules.exactWedge_map (deRhamAlgebras f) (homOfLE h).op p c β
 
-attribute [local instance] gradedFormsGOne gradedFormsGMul gradedFormsGRing in
+attribute [local instance] SheafOfModules.gradedFormsGOne SheafOfModules.gradedFormsGMul SheafOfModules.gradedFormsGRing in
 /-- **`dc ∧ dc ∧ β = 0`.** -/
 theorem exactWedge_exactWedge_self (p : ℕ) (V : X.Opens) (c : Γ(X, V))
     (β : Γ(relativeDifferentialForms f (p : ℤ), V)) :
     exactWedge f (p + 1) V c (exactWedge f p V c β) = 0 := by
   let B := deRhamAlgebras f
-  refine DirectSum.of_injective (β := gradedForms B (op V)) ((p + 1 + 1 : ℕ) : ℤ) ?_
+  refine DirectSum.of_injective (β := SheafOfModules.gradedForms B (op V)) ((p + 1 + 1 : ℕ) : ℤ) ?_
   have hof (q : ℕ) (γ : Γ(relativeDifferentialForms f (q : ℤ), V)) :
-      ofGradedForm B (op V) ((q + 1 : ℕ) : ℤ) (exactWedge f q V c γ) =
-        exactForm B (op V) c * ofGradedForm B (op V) (q : ℤ) γ :=
-    (ofGradedForm_reindexForm B (Nat.add_comm 1 q) (op V) _).trans
-      (ofGradedForm_mul B (op V) 1 (q : ℤ) _ γ)
-  have hout : ofGradedForm B (op V) ((p + 1 + 1 : ℕ) : ℤ)
+      SheafOfModules.ofGradedForm B (op V) ((q + 1 : ℕ) : ℤ) (exactWedge f q V c γ) =
+        SheafOfModules.exactForm B (op V) c * SheafOfModules.ofGradedForm B (op V) (q : ℤ) γ :=
+    (SheafOfModules.ofGradedForm_reindexForm B (Nat.add_comm 1 q) (op V) _).trans
+      (SheafOfModules.ofGradedForm_mul B (op V) 1 (q : ℤ) _ γ)
+  have hout : SheafOfModules.ofGradedForm B (op V) ((p + 1 + 1 : ℕ) : ℤ)
       (exactWedge f (p + 1) V c (exactWedge f p V c β)) =
-        exactForm B (op V) c * (exactForm B (op V) c * ofGradedForm B (op V) (p : ℤ) β) :=
-    (hof (p + 1) _).trans (congrArg (fun z => exactForm B (op V) c * z) (hof p β))
+        SheafOfModules.exactForm B (op V) c * (SheafOfModules.exactForm B (op V) c * SheafOfModules.ofGradedForm B (op V) (p : ℤ) β) :=
+    (hof (p + 1) _).trans (congrArg (fun z => SheafOfModules.exactForm B (op V) c * z) (hof p β))
   refine hout.trans ((mul_assoc _ _ _).symm.trans ?_)
-  refine (congrArg (fun z => z * ofGradedForm B (op V) (p : ℤ) β)
-    (exactForm_mul_self B (op V) c)).trans ?_
-  exact (zero_mul _).trans (map_zero (DirectSum.of (gradedForms B (op V)) _)).symm
+  refine (congrArg (fun z => z * SheafOfModules.ofGradedForm B (op V) (p : ℤ) β)
+    (SheafOfModules.exactForm_mul_self B (op V) c)).trans ?_
+  exact (zero_mul _).trans (map_zero (DirectSum.of (SheafOfModules.gradedForms B (op V)) _)).symm
 
 
 /-! ### The Leibniz rules -/
@@ -150,26 +152,26 @@ theorem exactWedge_exactWedge_self (p : ℕ) (V : X.Opens) (c : Γ(X, V))
 theorem deRhamD_smul (p : ℕ) (V : X.Opens) (r : Γ(X, V))
     (β : Γ(relativeDifferentialForms f (p : ℤ), V)) :
     deRhamD f p V (r • β) = exactWedge f p V r β + r • deRhamD f p V β :=
-  dForm_smul (deRhamAlgebras f) (deRhamDifferential (deRhamAlgebras f)) p (op V) r β
+  SheafOfModules.dForm_smul (deRhamAlgebras f) (SheafOfModules.deRhamDifferential (deRhamAlgebras f)) p (op V) r β
 
 /-- **`d(dc ∧ β) = - dc ∧ dβ`.** -/
 theorem deRhamD_exactWedge (p : ℕ) (V : X.Opens) (c : Γ(X, V))
     (β : Γ(relativeDifferentialForms f (p : ℤ), V)) :
     deRhamD f (p + 1) V (exactWedge f p V c β) = -exactWedge f (p + 1) V c (deRhamD f p V β) :=
-  dForm_exactWedge (deRhamAlgebras f) (deRhamDifferential (deRhamAlgebras f)) p (op V) c β
+  SheafOfModules.dForm_exactWedge (deRhamAlgebras f) (SheafOfModules.deRhamDifferential (deRhamAlgebras f)) p (op V) c β
 
 /-- The differential on local sections commutes with restriction to a smaller open. -/
 theorem deRhamD_res (p : ℕ) {V W : X.Opens} (h : W ≤ V)
     (β : Γ(relativeDifferentialForms f (p : ℤ), V)) :
     (relativeDifferentialForms f ((p + 1 : ℕ) : ℤ)).presheaf.map (homOfLE h).op (deRhamD f p V β) =
       deRhamD f p W ((relativeDifferentialForms f (p : ℤ)).presheaf.map (homOfLE h).op β) :=
-  dForm_map (deRhamAlgebras f) (deRhamDifferential (deRhamAlgebras f)) (homOfLE h).op p β
+  SheafOfModules.dForm_map (deRhamAlgebras f) (SheafOfModules.deRhamDifferential (deRhamAlgebras f)) (homOfLE h).op p β
 
 /-- `d ∘ d = 0` on local sections. -/
 theorem deRhamD_deRhamD (p : ℕ) (V : X.Opens)
     (β : Γ(relativeDifferentialForms f (p : ℤ), V)) :
     deRhamD f (p + 1) V (deRhamD f p V β) = 0 :=
-  _root_.SheafOfModules.hom_congr_app_apply ((deRhamComplex f).d_comp_d p (p + 1) (p + 2))
+  SheafOfModules.hom_congr_app_apply ((deRhamComplex f).d_comp_d p (p + 1) (p + 2))
     (op V) β
 
 /-- The differential on local sections is additive: `d(β + β') = dβ + dβ'`. -/
@@ -186,7 +188,7 @@ theorem deRhamD_sub (p : ℕ) (V : X.Opens)
 
 /-! ### Restriction to a closed subscheme -/
 
-variable {Z : Scheme.{u}} (i : Z ⟶ X)
+variable {Z : AlgebraicGeometry.Scheme.{u}} (i : Z ⟶ X)
 
 /-- **Restricting `dc ∧ β` to a subscheme gives `d(c|_Z) ∧ β|_Z`.** -/
 theorem formRestriction_exactWedge (p : ℕ) (V : X.Opens) (c : Γ(X, V))
@@ -197,19 +199,19 @@ theorem formRestriction_exactWedge (p : ℕ) (V : X.Opens) (c : Γ(X, V))
   have hcomm : i ≫ f = (i ≫ f) ≫ 𝟙 S := (Category.comp_id _).symm
   have hL : HEq ((formRestriction i f ((p + 1 : ℕ) : ℤ)).val.app (op V) (exactWedge f p V c β))
       (((relativeDifferentialFormsAlgebra (i ≫ f)).mul 1 (p : ℤ)).app (op (i ⁻¹ᵁ V))
-        (exactOne (deRhamAlgebras (i ≫ f)) (op (i ⁻¹ᵁ V)) ((i.app V).hom c))
+        (SheafOfModules.exactOne (deRhamAlgebras (i ≫ f)) (op (i ⁻¹ᵁ V)) ((i.app V).hom c))
         ((formRestriction i f (p : ℤ)).val.app (op V) β)) :=
     HEq.trans
       (relativeDifferentialFormsPullback_heq i f (i ≫ f) (𝟙 S) hcomm
         (show ((p + 1 : ℕ) : ℤ) = 1 + (p : ℤ) by push_cast; ring) V
-        (reindexForm_heq (deRhamAlgebras f) (Nat.add_comm 1 p) (op V) _))
+        (SheafOfModules.reindexForm_heq (deRhamAlgebras f) (Nat.add_comm 1 p) (op V) _))
       (heq_of_eq (Eq.trans
         (relativeDifferentialFormsPullback_mul i f (i ≫ f) (𝟙 S) hcomm 1 (p : ℤ) V _ β)
         (congrArg (fun z => ((relativeDifferentialFormsAlgebra (i ≫ f)).mul 1 (p : ℤ)).app
             (op (i ⁻¹ᵁ V)) z (relativeDifferentialFormsPullback i f (i ≫ f) (𝟙 S) hcomm
               (p : ℤ) V β))
           (relativeDifferentialFormsPullback_exactOne i f (i ≫ f) (𝟙 S) hcomm V c))))
-  exact eq_of_heq (hL.trans (reindexForm_heq (deRhamAlgebras (i ≫ f)) (Nat.add_comm 1 p)
+  exact eq_of_heq (hL.trans (SheafOfModules.reindexForm_heq (deRhamAlgebras (i ≫ f)) (Nat.add_comm 1 p)
     (op (i ⁻¹ᵁ V)) _).symm)
 
 /-- The restriction `β|_Z ∈ Ω^n_{Z/S}(i⁻¹V)` of a local form to the subscheme. -/
@@ -253,3 +255,4 @@ theorem formRestriction_deRhamD (p : ℕ) (V : X.Opens)
 end AlgebraicGeometry.Scheme.Hom
 
 end
+end Stacks

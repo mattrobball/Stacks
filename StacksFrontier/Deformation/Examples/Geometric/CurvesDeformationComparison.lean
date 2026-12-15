@@ -92,7 +92,8 @@ the site.
 
 @[expose] public noncomputable section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits
+namespace Stacks
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
@@ -124,13 +125,13 @@ variable {Λ k : Type u} [CommRing Λ] [Field k] [Algebra Λ k]
 /-- **The spectrum of an object of `𝒞_Λ` lies in every big fppf site containing the spectrum of
 `k`.** An Artinian local ring with residue field `k` has finite length, so it has at most
 `max ℵ₀ #k` elements. -/
-theorem contains_baseSpec (B : BigFppfSite.{u}) (hk : B.Contains (Spec (.of k)))
+theorem contains_baseSpec (B : AlgebraicGeometry.BigFppfSite.{u}) (hk : B.Contains (Spec (.of k)))
     (A : ArtinianLocalAlgCat.{u, u, u} Λ k) : B.Contains (baseSpec A) := by
   have hlen : IsFiniteLength A A := (isArtinianRing_iff_isFiniteLength A).mp inferInstance
   have h := Cardinal.mk_le_max_residueField_of_isFiniteLength hlen
   rw [Cardinal.mk_congr A.residueEquiv.toEquiv] at h
-  exact BigFppfSite.contains_spec_of_mk_lt_cutoff B (h.trans_lt
-    (max_lt B.aleph0_lt_cutoff (BigFppfSite.mk_lt_cutoff_of_contains_spec B hk)))
+  exact AlgebraicGeometry.BigFppfSite.contains_spec_of_mk_lt_cutoff B (h.trans_lt
+    (max_lt B.aleph0_lt_cutoff (AlgebraicGeometry.BigFppfSite.mk_lt_cutoff_of_contains_spec B hk)))
 
 end Deformation.Examples
 
@@ -295,35 +296,35 @@ theorem topologicalKrullDim_scheme (P : SchemeDeformationCategory (Λ := Λ) (k 
 
 /-- The total space of a deformation of a proper scheme over `k` lies in every big fppf site
 containing the spectrum of `k`. -/
-theorem contains_scheme [IsProper X.hom] (B : BigFppfSite.{u}) (hk : B.Contains (Spec (.of k)))
+theorem contains_scheme [IsProper X.hom] (B : AlgebraicGeometry.BigFppfSite.{u}) (hk : B.Contains (Spec (.of k)))
     (P : SchemeDeformationCategory (Λ := Λ) (k := k) X) : B.Contains P.scheme := by
   have := P.isProper_toBase
-  exact Scheme.size_lt_of_locallyOfFiniteType_of_quasiCompact P.toBase
+  exact AlgebraicGeometry.Scheme.size_lt_of_locallyOfFiniteType_of_quasiCompact P.toBase
     (contains_baseSpec B hk P.base)
 
 end SchemeDeformationCategory
 
-variable (B : BigFppfSite.{u}) (hZ : B.Contains integerBase)
+variable (B : AlgebraicGeometry.BigFppfSite.{u}) (hZ : B.Contains AlgebraicGeometry.integerBase)
 
 /-- A proper scheme over `k` lies in every big fppf site containing the spectrum of `k`. -/
 theorem contains_left_of_isProper [IsProper X.hom] (hk : B.Contains (Spec (.of k))) :
     B.Contains X.left :=
-  Scheme.size_lt_of_locallyOfFiniteType_of_quasiCompact X.hom hk
+  AlgebraicGeometry.Scheme.size_lt_of_locallyOfFiniteType_of_quasiCompact X.hom hk
 
 variable (X) [IsProper X.hom] (hk : B.Contains (Spec (.of k)))
   (hdim : topologicalKrullDim X.left ≤ 1)
 
 /-- The functor from families of curves to schemes over the integers taking a family to its base:
 the structure functor of the stack of curves, read in the slice over `Spec ℤ`. -/
-abbrev curvesToSchemesOver : CurveFamily B hZ ⥤ Over integerBase :=
-  curvesProjectionOver B hZ ⋙ Over.post B.inclusion
+abbrev curvesToSchemesOver : AlgebraicGeometry.CurveFamily B hZ ⥤ Over AlgebraicGeometry.integerBase :=
+  AlgebraicGeometry.curvesProjectionOver B hZ ⋙ Over.post B.inclusion
 
 /-- The family of curves of `X` lies over the spectrum of `k`, whatever morphism `Spec Λ ⟶ Spec ℤ`
 is chosen. -/
-theorem curvesToSchemesOver_obj_curveFamilyOfScheme (iΛ : Spec (.of Λ) ⟶ integerBase) :
-    (curvesToSchemesOver B hZ).obj (curveFamilyOfScheme X B hZ hk hdim) =
+theorem curvesToSchemesOver_obj_curveFamilyOfScheme (iΛ : Spec (.of Λ) ⟶ AlgebraicGeometry.integerBase) :
+    (curvesToSchemesOver B hZ).obj (AlgebraicGeometry.curveFamilyOfScheme X B hZ hk hdim) =
       Over.mk (Spec.map (CommRingCat.ofHom (algebraMap Λ k)) ≫ iΛ) :=
-  post_integerSiteObject hk _
+  AlgebraicGeometry.post_integerSiteObject hk _
 
 end Deformation.Examples
 
@@ -332,7 +333,7 @@ namespace Deformation.Examples
 open Deformation.Artin
 
 variable {Λ k : Type u} [CommRing Λ] [Field k] [Algebra Λ k]
-variable (B : BigFppfSite.{u}) (hZ : B.Contains integerBase)
+variable (B : AlgebraicGeometry.BigFppfSite.{u}) (hZ : B.Contains AlgebraicGeometry.integerBase)
 variable {X : Over (Spec (.of k))} [IsProper X.hom] (hk : B.Contains (Spec (.of k)))
   (hdim : topologicalKrullDim X.left ≤ 1)
 
@@ -341,27 +342,27 @@ namespace SchemeDeformationCategory
 /-- **The family of curves of a deformation of `X`**: the total space of the deformation over the
 spectrum of its base, which is proper, flat and of finite presentation by Stacks 06AG and has the
 dimension of `X`. -/
-def curveFamily (P : SchemeDeformationCategory (Λ := Λ) (k := k) X) : CurveFamily B hZ :=
-  curveFamilyOfProperFlatMorphism B hZ
-    (integerSiteMap B hZ (P.contains_scheme B hk) (contains_baseSpec B hk P.base) P.toBase)
+def curveFamily (P : SchemeDeformationCategory (Λ := Λ) (k := k) X) : AlgebraicGeometry.CurveFamily B hZ :=
+  AlgebraicGeometry.curveFamilyOfProperFlatMorphism B hZ
+    (AlgebraicGeometry.integerSiteMap B hZ (P.contains_scheme B hk) (contains_baseSpec B hk P.base) P.toBase)
     P.flat P.isProper_toBase P.locallyOfFinitePresentation_toBase
     ((P.topologicalKrullDim_scheme).trans_le hdim)
 
-variable (iΛ : Spec (.of Λ) ⟶ integerBase)
+variable (iΛ : Spec (.of Λ) ⟶ AlgebraicGeometry.integerBase)
 
 /-- **A deformation of `X` as a deformation of the point `x₀` of the stack of curves**: its family
 of curves, with the cartesian square identifying the fibre over the closed point with `X`. -/
 def toCurveDeformation (P : SchemeDeformationCategory (Λ := Λ) (k := k) X) :
-    DeformationObject iΛ (curvesToSchemesOver B hZ) (curveFamilyOfScheme X B hZ hk hdim)
+    DeformationObject iΛ (curvesToSchemesOver B hZ) (AlgebraicGeometry.curveFamilyOfScheme X B hZ hk hdim)
       (curvesToSchemesOver_obj_curveFamilyOfScheme X B hZ hk hdim iΛ) where
   algebra := P.base
   point := P.curveFamily B hZ hk hdim
   arrow :=
-    { baseMap := integerSiteMap B hZ hk (contains_baseSpec B hk P.base) (residueSpecMap P.base)
-      totalMap := schemeSpaceMap (integerSiteMap B hZ (contains_left_of_isProper B hk)
+    { baseMap := AlgebraicGeometry.integerSiteMap B hZ hk (contains_baseSpec B hk P.base) (residueSpecMap P.base)
+      totalMap := AlgebraicGeometry.schemeSpaceMap (AlgebraicGeometry.integerSiteMap B hZ (contains_left_of_isProper B hk)
         (P.contains_scheme B hk) P.specialMap)
-      cartesian := isPullback_schemeSpaceMap_integerSiteMap P.specialCartesian }
-  base := post_integerSiteObject _ _
+      cartesian := AlgebraicGeometry.isPullback_schemeSpaceMap_integerSiteMap P.specialCartesian }
+  base := AlgebraicGeometry.post_integerSiteObject _ _
   arrow_base := by
     change 𝟙 _ ≫ residueSpecMap P.base ≫ 𝟙 _ = _
     rw [Category.id_comp, Category.comp_id]
@@ -370,24 +371,24 @@ def toCurveDeformation (P : SchemeDeformationCategory (Λ := Λ) (k := k) X) :
 arrow is the cartesian square of total spaces over the map of spectra of the bases. -/
 def toCurveDeformationMorphism {P Q : SchemeDeformationCategory (Λ := Λ) (k := k) X}
     (f : P ⟶ Q) :
-    DeformationMorphism iΛ (curvesToSchemesOver B hZ) (curveFamilyOfScheme X B hZ hk hdim)
+    DeformationMorphism iΛ (curvesToSchemesOver B hZ) (AlgebraicGeometry.curveFamilyOfScheme X B hZ hk hdim)
       (curvesToSchemesOver_obj_curveFamilyOfScheme X B hZ hk hdim iΛ)
       (P.toCurveDeformation B hZ hk hdim iΛ) (Q.toCurveDeformation B hZ hk hdim iΛ) where
   ringHom := f.base
   arrow :=
-    { baseMap := integerSiteMap B hZ (contains_baseSpec B hk Q.base)
+    { baseMap := AlgebraicGeometry.integerSiteMap B hZ (contains_baseSpec B hk Q.base)
         (contains_baseSpec B hk P.base) (baseSpecMap f.base)
-      totalMap := schemeSpaceMap (integerSiteMap B hZ (Q.contains_scheme B hk)
+      totalMap := AlgebraicGeometry.schemeSpaceMap (AlgebraicGeometry.integerSiteMap B hZ (Q.contains_scheme B hk)
         (P.contains_scheme B hk) f.map)
-      cartesian := isPullback_schemeSpaceMap_integerSiteMap f.cartesian }
+      cartesian := AlgebraicGeometry.isPullback_schemeSpaceMap_integerSiteMap f.cartesian }
   triangle := by
-    apply CurveFamily.Hom.ext
-    · change integerSiteMap B hZ _ _ (residueSpecMap Q.base) ≫
-        integerSiteMap B hZ _ _ (baseSpecMap f.base) = integerSiteMap B hZ _ _ _
-      rw [integerSiteMap_comp, residueSpecMap_naturality]
-    · change schemeSpaceMap (integerSiteMap B hZ _ _ Q.specialMap) ≫
-        schemeSpaceMap (integerSiteMap B hZ _ _ f.map) = schemeSpaceMap (integerSiteMap B hZ _ _ _)
-      rw [← schemeSpaceMap_comp, integerSiteMap_comp, f.special_compat]
+    apply AlgebraicGeometry.CurveFamily.Hom.ext
+    · change AlgebraicGeometry.integerSiteMap B hZ _ _ (residueSpecMap Q.base) ≫
+        AlgebraicGeometry.integerSiteMap B hZ _ _ (baseSpecMap f.base) = AlgebraicGeometry.integerSiteMap B hZ _ _ _
+      rw [AlgebraicGeometry.integerSiteMap_comp, residueSpecMap_naturality]
+    · change AlgebraicGeometry.schemeSpaceMap (AlgebraicGeometry.integerSiteMap B hZ _ _ Q.specialMap) ≫
+        AlgebraicGeometry.schemeSpaceMap (AlgebraicGeometry.integerSiteMap B hZ _ _ f.map) = AlgebraicGeometry.schemeSpaceMap (AlgebraicGeometry.integerSiteMap B hZ _ _ _)
+      rw [← AlgebraicGeometry.schemeSpaceMap_comp, AlgebraicGeometry.integerSiteMap_comp, f.special_compat]
   arrow_base := by
     change 𝟙 _ ≫ baseSpecMap f.base ≫ 𝟙 _ = _
     rw [Category.id_comp, Category.comp_id]
@@ -395,15 +396,15 @@ def toCurveDeformationMorphism {P Q : SchemeDeformationCategory (Λ := Λ) (k :=
 
 end SchemeDeformationCategory
 
-variable (iΛ : Spec (.of Λ) ⟶ integerBase) (X)
+variable (iΛ : Spec (.of Λ) ⟶ AlgebraicGeometry.integerBase) (X)
 
 /-- The predeformation category `𝓕_{Curves, k, x₀}` of the point `x₀` of the stack of curves
 classifying `X`, presented on the category `AlgebraicGeometry.CurveFamily` of families of curves
 over the slice over `Spec ℤ`. -/
 abbrev curvesPredeformation :
-    PredeformationConstruction iΛ (curvesToSchemesOver B hZ) (curveFamilyOfScheme X B hZ hk hdim)
+    PredeformationConstruction iΛ (curvesToSchemesOver B hZ) (AlgebraicGeometry.curveFamilyOfScheme X B hZ hk hdim)
       (curvesToSchemesOver_obj_curveFamilyOfScheme X B hZ hk hdim iΛ) :=
-  predeformationCategory iΛ (curvesToSchemesOver B hZ) (curveFamilyOfScheme X B hZ hk hdim)
+  predeformationCategory iΛ (curvesToSchemesOver B hZ) (AlgebraicGeometry.curveFamilyOfScheme X B hZ hk hdim)
     (curvesToSchemesOver_obj_curveFamilyOfScheme X B hZ hk hdim iΛ)
 
 /-- The category structure of `𝓕_{Curves, k, x₀}`. -/
@@ -416,12 +417,12 @@ theorem toCurveDeformationMorphism_id (P : SchemeDeformationCategory (Λ := Λ) 
     SchemeDeformationCategory.toCurveDeformationMorphism B hZ hk hdim iΛ (𝟙 P) =
       (@CategoryStruct.id (curvesPredeformation B hZ X hk hdim iΛ).carrier _
         (P.toCurveDeformation B hZ hk hdim iΛ)) := by
-  refine DeformationMorphism.ext_of_components _ _ _ _ rfl (CurveFamily.Hom.ext ?_ ?_)
-  · change integerSiteMap B hZ _ _ (baseSpecMap (𝟙 P.base)) = 𝟙 _
-    rw [baseSpecMap_id, integerSiteMap_id]
-  · change schemeSpaceMap (integerSiteMap B hZ _ _ (𝟙 P.scheme)) = 𝟙 _
-    rw [integerSiteMap_id]
-    exact (schemeSpaceFunctor B integerBase hZ).map_id _
+  refine DeformationMorphism.ext_of_components _ _ _ _ rfl (AlgebraicGeometry.CurveFamily.Hom.ext ?_ ?_)
+  · change AlgebraicGeometry.integerSiteMap B hZ _ _ (baseSpecMap (𝟙 P.base)) = 𝟙 _
+    rw [baseSpecMap_id, AlgebraicGeometry.integerSiteMap_id]
+  · change AlgebraicGeometry.schemeSpaceMap (AlgebraicGeometry.integerSiteMap B hZ _ _ (𝟙 P.scheme)) = 𝟙 _
+    rw [AlgebraicGeometry.integerSiteMap_id]
+    exact (AlgebraicGeometry.schemeSpaceFunctor B AlgebraicGeometry.integerBase hZ).map_id _
 
 /-- The comparison of morphisms preserves composition. -/
 theorem toCurveDeformationMorphism_comp {P Q R : SchemeDeformationCategory (Λ := Λ) (k := k) X}
@@ -430,14 +431,14 @@ theorem toCurveDeformationMorphism_comp {P Q R : SchemeDeformationCategory (Λ :
       @CategoryStruct.comp (curvesPredeformation B hZ X hk hdim iΛ).carrier _ _ _ _
         (SchemeDeformationCategory.toCurveDeformationMorphism B hZ hk hdim iΛ f)
         (SchemeDeformationCategory.toCurveDeformationMorphism B hZ hk hdim iΛ g) := by
-  refine DeformationMorphism.ext_of_components _ _ _ _ rfl (CurveFamily.Hom.ext ?_ ?_)
-  · change integerSiteMap B hZ _ _ (baseSpecMap (f.base ≫ g.base)) =
-      integerSiteMap B hZ _ _ (baseSpecMap g.base) ≫ integerSiteMap B hZ _ _ (baseSpecMap f.base)
-    rw [baseSpecMap_comp, integerSiteMap_comp]
-  · change schemeSpaceMap (integerSiteMap B hZ _ _ (g.map ≫ f.map)) =
-      schemeSpaceMap (integerSiteMap B hZ _ _ g.map) ≫
-        schemeSpaceMap (integerSiteMap B hZ _ _ f.map)
-    rw [← schemeSpaceMap_comp, integerSiteMap_comp]
+  refine DeformationMorphism.ext_of_components _ _ _ _ rfl (AlgebraicGeometry.CurveFamily.Hom.ext ?_ ?_)
+  · change AlgebraicGeometry.integerSiteMap B hZ _ _ (baseSpecMap (f.base ≫ g.base)) =
+      AlgebraicGeometry.integerSiteMap B hZ _ _ (baseSpecMap g.base) ≫ AlgebraicGeometry.integerSiteMap B hZ _ _ (baseSpecMap f.base)
+    rw [baseSpecMap_comp, AlgebraicGeometry.integerSiteMap_comp]
+  · change AlgebraicGeometry.schemeSpaceMap (AlgebraicGeometry.integerSiteMap B hZ _ _ (g.map ≫ f.map)) =
+      AlgebraicGeometry.schemeSpaceMap (AlgebraicGeometry.integerSiteMap B hZ _ _ g.map) ≫
+        AlgebraicGeometry.schemeSpaceMap (AlgebraicGeometry.integerSiteMap B hZ _ _ f.map)
+    rw [← AlgebraicGeometry.schemeSpaceMap_comp, AlgebraicGeometry.integerSiteMap_comp]
 
 /-- **The comparison functor `Def_X ⟶ 𝓕_{Curves, k, x₀}`**: a flat deformation of `X` over an
 object of `𝒞_Λ` is a deformation of the point `x₀` of the stack of curves classifying `X`. -/
@@ -456,19 +457,19 @@ namespace Deformation.Examples
 open Deformation.Artin
 
 variable {Λ k : Type u} [CommRing Λ] [Field k] [Algebra Λ k]
-variable (B : BigFppfSite.{u}) (hZ : B.Contains integerBase)
+variable (B : AlgebraicGeometry.BigFppfSite.{u}) (hZ : B.Contains AlgebraicGeometry.integerBase)
 variable (X : Over (Spec (.of k))) [IsProper X.hom] (hk : B.Contains (Spec (.of k)))
-  (hdim : topologicalKrullDim X.left ≤ 1) (iΛ : Spec (.of Λ) ⟶ integerBase)
+  (hdim : topologicalKrullDim X.left ≤ 1) (iΛ : Spec (.of Λ) ⟶ AlgebraicGeometry.integerBase)
 
 /-- The base component of a morphism of `𝓕_{Curves, k, x₀}` between two deformations coming
 from deformations of `X` is the map of spectra of its arrow of `𝒞_Λ`. -/
 theorem baseMap_eq_integerSiteMap_baseSpecMap {P Q : SchemeDeformationCategory (Λ := Λ) (k := k) X}
-    (m : DeformationMorphism iΛ (curvesToSchemesOver B hZ) (curveFamilyOfScheme X B hZ hk hdim)
+    (m : DeformationMorphism iΛ (curvesToSchemesOver B hZ) (AlgebraicGeometry.curveFamilyOfScheme X B hZ hk hdim)
       (curvesToSchemesOver_obj_curveFamilyOfScheme X B hZ hk hdim iΛ)
       (P.toCurveDeformation B hZ hk hdim iΛ) (Q.toCurveDeformation B hZ hk hdim iΛ)) :
-    m.arrow.baseMap = integerSiteMap B hZ (contains_baseSpec B hk Q.base)
+    m.arrow.baseMap = AlgebraicGeometry.integerSiteMap B hZ (contains_baseSpec B hk Q.base)
       (contains_baseSpec B hk P.base) (baseSpecMap m.ringHom) := by
-  exact eq_integerSiteMap_of_map_eq m.arrow_base
+  exact AlgebraicGeometry.eq_integerSiteMap_of_map_eq m.arrow_base
 
 /-- **The comparison functor is faithful**: a morphism of deformations of `X` is determined by
 its arrow of `𝒞_Λ` and its morphism of total spaces, and the latter is determined by the
@@ -480,10 +481,10 @@ instance schemeDeformationToCurves_faithful :
         SchemeDeformationCategory.toCurveDeformationMorphism B hZ hk hdim iΛ g := h
     have hr : f.base = g.base := congrArg DeformationMorphism.ringHom h'
     have ht := congrArg (fun m => m.arrow.totalMap) h'
-    change schemeSpaceMap (integerSiteMap B hZ _ _ f.map) =
-      schemeSpaceMap (integerSiteMap B hZ _ _ g.map) at ht
+    change AlgebraicGeometry.schemeSpaceMap (AlgebraicGeometry.integerSiteMap B hZ _ _ f.map) =
+      AlgebraicGeometry.schemeSpaceMap (AlgebraicGeometry.integerSiteMap B hZ _ _ g.map) at ht
     exact SchemeDeformationCategory.Hom.ext hr
-      (congrArg (BigFppfOver.toScheme B integerBase hZ).map (schemeSpaceMap_injective ht))
+      (congrArg (AlgebraicGeometry.BigFppfOver.toScheme B AlgebraicGeometry.integerBase hZ).map (AlgebraicGeometry.schemeSpaceMap_injective ht))
 
 /-- **The comparison functor is full**: a morphism of families of curves between two
 deformations of `X` is a cartesian square of the algebraic spaces they represent, whose
@@ -494,43 +495,43 @@ instance schemeDeformationToCurves_full :
     (schemeDeformationToCurves B hZ X hk hdim iΛ).Full where
   map_surjective {P Q} m₀ := by
     let m : DeformationMorphism iΛ (curvesToSchemesOver B hZ)
-        (curveFamilyOfScheme X B hZ hk hdim)
+        (AlgebraicGeometry.curveFamilyOfScheme X B hZ hk hdim)
         (curvesToSchemesOver_obj_curveFamilyOfScheme X B hZ hk hdim iΛ)
         (P.toCurveDeformation B hZ hk hdim iΛ) (Q.toCurveDeformation B hZ hk hdim iΛ) := m₀
     have hb := baseMap_eq_integerSiteMap_baseSpecMap B hZ X hk hdim iΛ m
-    obtain ⟨g, hg⟩ : ∃ g : integerSiteObject B hZ (Q.contains_scheme B hk) ⟶
-        integerSiteObject B hZ (P.contains_scheme B hk), schemeSpaceMap g = m.arrow.totalMap :=
-      ⟨(schemeSpaceFunctorFullyFaithful _ _).preimage m.arrow.totalMap,
-        (schemeSpaceFunctorFullyFaithful _ _).map_preimage _⟩
+    obtain ⟨g, hg⟩ : ∃ g : AlgebraicGeometry.integerSiteObject B hZ (Q.contains_scheme B hk) ⟶
+        AlgebraicGeometry.integerSiteObject B hZ (P.contains_scheme B hk), AlgebraicGeometry.schemeSpaceMap g = m.arrow.totalMap :=
+      ⟨(AlgebraicGeometry.schemeSpaceFunctorFullyFaithful _ _).preimage m.arrow.totalMap,
+        (AlgebraicGeometry.schemeSpaceFunctorFullyFaithful _ _).map_preimage _⟩
     refine ⟨{ base := m.ringHom
-              map := (BigFppfOver.toScheme B integerBase hZ).map g
+              map := (AlgebraicGeometry.BigFppfOver.toScheme B AlgebraicGeometry.integerBase hZ).map g
               cartesian := ?_
               special_compat := ?_ }, ?_⟩
     · have hc := m.arrow.cartesian
-      rw [← hg, hb, ← integerSiteMap_toScheme_map g] at hc
-      exact isPullback_of_isPullback_schemeSpaceMap_integerSiteMap hc
-    · have htri := congrArg CurveFamily.Hom.totalMap m.triangle
-      change schemeSpaceMap (integerSiteMap B hZ _ _ Q.specialMap) ≫ m.arrow.totalMap =
-        schemeSpaceMap (integerSiteMap B hZ _ _ P.specialMap) at htri
+      rw [← hg, hb, ← AlgebraicGeometry.integerSiteMap_toScheme_map g] at hc
+      exact AlgebraicGeometry.isPullback_of_isPullback_schemeSpaceMap_integerSiteMap hc
+    · have htri := congrArg AlgebraicGeometry.CurveFamily.Hom.totalMap m.triangle
+      change AlgebraicGeometry.schemeSpaceMap (AlgebraicGeometry.integerSiteMap B hZ _ _ Q.specialMap) ≫ m.arrow.totalMap =
+        AlgebraicGeometry.schemeSpaceMap (AlgebraicGeometry.integerSiteMap B hZ _ _ P.specialMap) at htri
       rw [← hg] at htri
-      have htri' : schemeSpaceMap (integerSiteMap B hZ (contains_left_of_isProper B hk)
+      have htri' : AlgebraicGeometry.schemeSpaceMap (AlgebraicGeometry.integerSiteMap B hZ (contains_left_of_isProper B hk)
           (Q.contains_scheme B hk) Q.specialMap ≫ g) =
-          schemeSpaceMap (integerSiteMap B hZ _ _ P.specialMap) := by
-        rw [schemeSpaceMap_comp]
+          AlgebraicGeometry.schemeSpaceMap (AlgebraicGeometry.integerSiteMap B hZ _ _ P.specialMap) := by
+        rw [AlgebraicGeometry.schemeSpaceMap_comp]
         exact htri
-      have := congrArg (BigFppfOver.toScheme B integerBase hZ).map (schemeSpaceMap_injective htri')
+      have := congrArg (AlgebraicGeometry.BigFppfOver.toScheme B AlgebraicGeometry.integerBase hZ).map (AlgebraicGeometry.schemeSpaceMap_injective htri')
       rwa [Functor.map_comp] at this
-    · refine DeformationMorphism.ext_of_components _ _ _ _ rfl (CurveFamily.Hom.ext hb.symm ?_)
-      exact (congrArg schemeSpaceMap (integerSiteMap_toScheme_map g)).trans hg
+    · refine DeformationMorphism.ext_of_components _ _ _ _ rfl (AlgebraicGeometry.CurveFamily.Hom.ext hb.symm ?_)
+      exact (congrArg AlgebraicGeometry.schemeSpaceMap (AlgebraicGeometry.integerSiteMap_toScheme_map g)).trans hg
 
 /-- **A deformation of `x₀` whose total space is a scheme comes from a deformation of `X`.** If
 the total space of the family of curves of a deformation `y` of `x₀` over an object `A` of `𝒞_Λ`
 is represented by a scheme `T` of the site, then `T` is flat over `Spec A` with special fibre `X`,
 and `y` is isomorphic over `A` to the image of that deformation of `X`. -/
 theorem exists_iso_schemeDeformationToCurves_obj_of_iso_schemeSpace
-    (y : DeformationObject iΛ (curvesToSchemesOver B hZ) (curveFamilyOfScheme X B hZ hk hdim)
+    (y : DeformationObject iΛ (curvesToSchemesOver B hZ) (AlgebraicGeometry.curveFamilyOfScheme X B hZ hk hdim)
       (curvesToSchemesOver_obj_curveFamilyOfScheme X B hZ hk hdim iΛ))
-    (T : BigFppfOver B integerBase hZ) (e : y.point.total ≅ schemeSpace T) :
+    (T : AlgebraicGeometry.BigFppfOver B AlgebraicGeometry.integerBase hZ) (e : y.point.total ≅ AlgebraicGeometry.schemeSpace T) :
     ∃ (P : SchemeDeformationCategory (Λ := Λ) (k := k) X)
       (φ : (schemeDeformationToCurves B hZ X hk hdim iΛ).obj P ≅ y),
       (curvesPredeformation B hZ X hk hdim iΛ).projection.IsHomLift
@@ -546,20 +547,20 @@ theorem exists_iso_schemeDeformationToCurves_obj_of_iso_schemeSpace
   have hA : B.Contains (baseSpec A) := hS
   -- the structure morphism and the special fibre, as morphisms of schemes
   obtain ⟨g, hg⟩ : ∃ g : T ⟶ baseSpec A,
-      schemeSpaceMap (integerSiteMap B hZ hT hA g) = e.inv ≫ toBase :=
-    exists_schemeSpaceMap_integerSiteMap_eq _
+      AlgebraicGeometry.schemeSpaceMap (AlgebraicGeometry.integerSiteMap B hZ hT hA g) = e.inv ≫ toBase :=
+    AlgebraicGeometry.exists_schemeSpaceMap_integerSiteMap_eq _
   obtain ⟨sp, hsp⟩ : ∃ sp : X.left ⟶ T,
-      schemeSpaceMap (integerSiteMap B hZ (contains_left_of_isProper B hk) hT sp) =
+      AlgebraicGeometry.schemeSpaceMap (AlgebraicGeometry.integerSiteMap B hZ (contains_left_of_isProper B hk) hT sp) =
         arrow.totalMap ≫ e.hom :=
-    exists_schemeSpaceMap_integerSiteMap_eq _
-  have hb : arrow.baseMap = integerSiteMap B hZ hk hA (residueSpecMap A) := by
-    exact eq_integerSiteMap_of_map_eq harrow
+    AlgebraicGeometry.exists_schemeSpaceMap_integerSiteMap_eq _
+  have hb : arrow.baseMap = AlgebraicGeometry.integerSiteMap B hZ hk hA (residueSpecMap A) := by
+    exact AlgebraicGeometry.eq_integerSiteMap_of_map_eq harrow
   have flat : Flat g := by
-    refine (Space.holdsOnEveryEtaleChart_yoneda_map_iff B integerBase hZ
-      Flat.isEtaleLocalOnSourceAndTarget (integerSiteMap B hZ hT hA g)).1 ?_
-    have h₁ := (Space.holdsOnEveryEtaleChart_precomp_iso B integerBase hZ
+    refine (AlgebraicGeometry.Space.holdsOnEveryEtaleChart_yoneda_map_iff B AlgebraicGeometry.integerBase hZ
+      AlgebraicGeometry.Flat.isEtaleLocalOnSourceAndTarget (AlgebraicGeometry.integerSiteMap B hZ hT hA g)).1 ?_
+    have h₁ := (AlgebraicGeometry.Space.holdsOnEveryEtaleChart_precomp_iso B AlgebraicGeometry.integerBase hZ
       (@Flat.{u}) ((ObjectProperty.ι _).mapIso e.symm) toBase.hom).1 hflat
-    have h₂ : yoneda.map (integerSiteMap B hZ hT hA g) =
+    have h₂ : yoneda.map (AlgebraicGeometry.integerSiteMap B hZ hT hA g) =
         ((ObjectProperty.ι _).mapIso e.symm).hom ≫ toBase.hom :=
       congrArg (fun φ => φ.hom) hg
     rw [h₂]
@@ -567,11 +568,11 @@ theorem exists_iso_schemeDeformationToCurves_obj_of_iso_schemeSpace
   have cart : IsPullback sp X.hom g (residueSpecMap A) := by
     have hc := IsPullback.of_iso arrow.cartesian (Iso.refl _) e (Iso.refl _) (Iso.refl _)
       (fst' := arrow.totalMap ≫ e.hom) (f' := e.inv ≫ toBase)
-      (snd' := (curveFamilyOfScheme X B hZ hk hdim).toBase) (g' := schemeSpaceMap arrow.baseMap)
+      (snd' := (AlgebraicGeometry.curveFamilyOfScheme X B hZ hk hdim).toBase) (g' := AlgebraicGeometry.schemeSpaceMap arrow.baseMap)
       (by simp) (by simp) (by simp)
       (by simp)
     rw [← hsp, ← hg, hb] at hc
-    exact isPullback_of_isPullback_schemeSpaceMap_integerSiteMap hc
+    exact AlgebraicGeometry.isPullback_of_isPullback_schemeSpaceMap_integerSiteMap hc
   let P : SchemeDeformationCategory (Λ := Λ) (k := k) X :=
     { base := A
       scheme := T
@@ -579,35 +580,35 @@ theorem exists_iso_schemeDeformationToCurves_obj_of_iso_schemeSpace
       flat := flat
       specialMap := sp
       specialCartesian := cart }
-  have hid' : schemeSpaceMap (𝟙 (integerSiteObject B hZ hA)) = 𝟙 _ :=
-    (schemeSpaceFunctor B integerBase hZ).map_id _
+  have hid' : AlgebraicGeometry.schemeSpaceMap (𝟙 (AlgebraicGeometry.integerSiteObject B hZ hA)) = 𝟙 _ :=
+    (AlgebraicGeometry.schemeSpaceFunctor B AlgebraicGeometry.integerBase hZ).map_id _
   -- the comparison isomorphism, with identity base components
-  let hom : DeformationMorphism iΛ (curvesToSchemesOver B hZ) (curveFamilyOfScheme X B hZ hk hdim)
+  let hom : DeformationMorphism iΛ (curvesToSchemesOver B hZ) (AlgebraicGeometry.curveFamilyOfScheme X B hZ hk hdim)
       (curvesToSchemesOver_obj_curveFamilyOfScheme X B hZ hk hdim iΛ)
       (P.toCurveDeformation B hZ hk hdim iΛ)
-      ⟨A, ⟨integerSiteObject B hZ hA, total, toBase, hflat, hproper, hfp, hrd⟩, arrow, hbase,
+      ⟨A, ⟨AlgebraicGeometry.integerSiteObject B hZ hA, total, toBase, hflat, hproper, hfp, hrd⟩, arrow, hbase,
         harrow⟩ :=
     { ringHom := 𝟙 A
       arrow :=
         { baseMap := 𝟙 _
           totalMap := e.hom
           cartesian := by
-            change IsPullback e.hom toBase (schemeSpaceMap (integerSiteMap B hZ hT hA g))
-                (schemeSpaceMap (𝟙 (integerSiteObject B hZ hA)))
+            change IsPullback e.hom toBase (AlgebraicGeometry.schemeSpaceMap (AlgebraicGeometry.integerSiteMap B hZ hT hA g))
+                (AlgebraicGeometry.schemeSpaceMap (𝟙 (AlgebraicGeometry.integerSiteObject B hZ hA)))
             have h : IsPullback e.hom toBase (e.inv ≫ toBase) (𝟙 _) :=
               IsPullback.of_iso (IsPullback.id_horiz toBase) (Iso.refl _) e (Iso.refl _)
                 (Iso.refl _) (by simp) (by simp) (by simp) (by simp)
             exact (congrArg (fun a => IsPullback e.hom toBase a
-              (schemeSpaceMap (𝟙 (integerSiteObject B hZ hA)))) hg).mpr
+              (AlgebraicGeometry.schemeSpaceMap (𝟙 (AlgebraicGeometry.integerSiteObject B hZ hA)))) hg).mpr
                 ((congrArg (fun b => IsPullback e.hom toBase (e.inv ≫ toBase) b) hid').mpr h) }
-      triangle := CurveFamily.Hom.ext ((Category.comp_id _).trans hb) hsp.symm
+      triangle := AlgebraicGeometry.CurveFamily.Hom.ext ((Category.comp_id _).trans hb) hsp.symm
       arrow_base := by
         change 𝟙 _ ≫ 𝟙 _ ≫ 𝟙 _ = baseSpecMap (𝟙 A)
         rw [baseSpecMap_id]
         simp }
-  let inv : DeformationMorphism iΛ (curvesToSchemesOver B hZ) (curveFamilyOfScheme X B hZ hk hdim)
+  let inv : DeformationMorphism iΛ (curvesToSchemesOver B hZ) (AlgebraicGeometry.curveFamilyOfScheme X B hZ hk hdim)
       (curvesToSchemesOver_obj_curveFamilyOfScheme X B hZ hk hdim iΛ)
-      ⟨A, ⟨integerSiteObject B hZ hA, total, toBase, hflat, hproper, hfp, hrd⟩, arrow, hbase,
+      ⟨A, ⟨AlgebraicGeometry.integerSiteObject B hZ hA, total, toBase, hflat, hproper, hfp, hrd⟩, arrow, hbase,
         harrow⟩
       (P.toCurveDeformation B hZ hk hdim iΛ) :=
     { ringHom := 𝟙 A
@@ -615,15 +616,15 @@ theorem exists_iso_schemeDeformationToCurves_obj_of_iso_schemeSpace
         { baseMap := 𝟙 _
           totalMap := e.inv
           cartesian := by
-            change IsPullback e.inv (schemeSpaceMap (integerSiteMap B hZ hT hA g)) toBase
-                (schemeSpaceMap (𝟙 (integerSiteObject B hZ hA)))
+            change IsPullback e.inv (AlgebraicGeometry.schemeSpaceMap (AlgebraicGeometry.integerSiteMap B hZ hT hA g)) toBase
+                (AlgebraicGeometry.schemeSpaceMap (𝟙 (AlgebraicGeometry.integerSiteObject B hZ hA)))
             have h : IsPullback e.inv (e.inv ≫ toBase) toBase (𝟙 _) :=
               IsPullback.of_iso (IsPullback.id_horiz (e.inv ≫ toBase)) (Iso.refl _) e.symm
                 (Iso.refl _) (Iso.refl _) (by simp) (by simp) (by simp) (by simp)
             exact (congrArg (fun a => IsPullback e.inv a toBase
-              (schemeSpaceMap (𝟙 (integerSiteObject B hZ hA)))) hg).mpr
+              (AlgebraicGeometry.schemeSpaceMap (𝟙 (AlgebraicGeometry.integerSiteObject B hZ hA)))) hg).mpr
                 ((congrArg (fun b => IsPullback e.inv (e.inv ≫ toBase) toBase b) hid').mpr h) }
-      triangle := CurveFamily.Hom.ext ((Category.comp_id _).trans hb.symm)
+      triangle := AlgebraicGeometry.CurveFamily.Hom.ext ((Category.comp_id _).trans hb.symm)
         ((congrArg (fun φ => φ ≫ e.inv) hsp).trans ((Category.assoc _ _ _).trans
           ((congrArg (arrow.totalMap ≫ ·) e.hom_inv_id).trans (Category.comp_id _))))
       arrow_base := by
@@ -632,12 +633,12 @@ theorem exists_iso_schemeDeformationToCurves_obj_of_iso_schemeSpace
         simp }
   refine ⟨P, ⟨hom, inv, ?_, ?_⟩, ?_⟩
   · exact DeformationMorphism.ext_of_components _ _ _ _ (Category.comp_id _)
-      (CurveFamily.Hom.ext (Category.comp_id _) e.inv_hom_id)
+      (AlgebraicGeometry.CurveFamily.Hom.ext (Category.comp_id _) e.inv_hom_id)
   · exact DeformationMorphism.ext_of_components _ _ _ _ (Category.comp_id _)
-      (CurveFamily.Hom.ext (Category.comp_id _) e.hom_inv_id)
+      (AlgebraicGeometry.CurveFamily.Hom.ext (Category.comp_id _) e.hom_inv_id)
   · let φ : (schemeDeformationToCurves B hZ X hk hdim iΛ).obj P ⟶
         (show (curvesPredeformation B hZ X hk hdim iΛ).carrier from
-          ⟨A, ⟨integerSiteObject B hZ hA, total, toBase, hflat, hproper, hfp, hrd⟩, arrow, hbase,
+          ⟨A, ⟨AlgebraicGeometry.integerSiteObject B hZ hA, total, toBase, hflat, hproper, hfp, hrd⟩, arrow, hbase,
             harrow⟩) := hom
     exact IsHomLift.map (p := (curvesPredeformation B hZ X hk hdim iΛ).projection) φ
 
@@ -658,3 +659,4 @@ theorem schemeDeformationToCurvesBased_comp_baseProjection :
   rfl
 
 end Deformation.Examples
+end Stacks

@@ -26,9 +26,11 @@ import StacksCore.Tactic.EgaSgaAttribute
 
 @[expose] public section
 
+namespace Stacks
 universe u
 
 namespace Ring.IsUniversallyCatenary
+open scoped _root_.Ring
 
 /-- **A field is universally catenary.** -/
 theorem of_field (k : Type u) [Field k] : Ring.IsUniversallyCatenary k :=
@@ -113,3 +115,4 @@ theorem Algebra.EssFiniteType.exists_field_essFiniteType_localization {R S : Typ
     IsScalarTower.of_algebraMap_eq fun _ => rfl
   exact ⟨K, inferInstance, inferInstance,
     Algebra.EssFiniteType.comp K (Localization.AtPrime p) (Localization.AtPrime q)⟩
+end Stacks

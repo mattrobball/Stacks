@@ -69,7 +69,7 @@ private def opensCohomologyZeroIsoSections {Y : Scheme.{u}}
 
 /-- **Degree-zero étale cohomology of a constant sheaf over an open subscheme is the group of
 locally constant functions on it.** -/
-private def opensCohomologyZeroIsoLocallyConstant {Y : Scheme.{u}} (B : BigEtaleSite.{u})
+private def opensCohomologyZeroIsoLocallyConstant {Y : Scheme.{u}} (B : AlgebraicGeometry.BigEtaleSite.{u})
     (hY : B.Contains Y) (M : AddCommGrpCat.{u + 1}) (U : Y.Opens) :
     (Stacks.EtaleCohomology.StrictlyHenselian.opensCohomology
         ((constantSheaf (MayerVietoris.topology Y) AddCommGrpCat.{u + 1}).obj M) 0).obj (op U) ≅
@@ -84,7 +84,7 @@ of the restrictions of one on `U` and one on `V`, then the degree-zero cohomolog
 constant sheaf `M` satisfy the gluing condition of
 `Stacks.EtaleCohomology.AbsolutelyIntegrallyClosed.SectionsSub`. -/
 theorem sectionsSub_constantSheaf_of_exists_locallyConstant {Y : Scheme.{u}}
-    (B : BigEtaleSite.{u}) (hY : B.Contains Y) (M : AddCommGrpCat.{u + 1}) (U V : Y.Opens)
+    (B : AlgebraicGeometry.BigEtaleSite.{u}) (hY : B.Contains Y) (M : AddCommGrpCat.{u + 1}) (U V : Y.Opens)
     (h : ∀ τ : LocallyConstant ((U ⊓ V : Y.Opens) : Set Y) (ToType M),
       ∃ (x : LocallyConstant ((U : Y.Opens) : Set Y) (ToType M))
         (y : LocallyConstant ((V : Y.Opens) : Set Y) (ToType M)),
@@ -152,8 +152,8 @@ theorem sectionsSub_constantSheaf (hR : IsAbsolutelyIntegrallyClosed R)
     rw [← hinf]
     rfl
   refine sectionsSub_constantSheaf_of_exists_locallyConstant
-    (BigEtaleSite.containing (Spec (CommRingCat.of R)))
-    (BigEtaleSite.contains_containing _) M _ _ (fun τ ↦ ?_)
+    (AlgebraicGeometry.BigEtaleSite.containing (Spec (CommRingCat.of R)))
+    (AlgebraicGeometry.BigEtaleSite.contains_containing _) M _ _ (fun τ ↦ ?_)
   obtain ⟨a, b, hab⟩ :=
     LocallyConstantCoboundary.exists_locallyConstant_coboundary_on_basicOpen_sum hR f g
       (M := ToType M)

@@ -69,8 +69,9 @@ is the localization of the ring of functions on the stage.
 
 noncomputable section
 
+namespace Stacks
 open CategoryTheory CategoryTheory.Limits TopologicalSpace Opposite
-open scoped AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 universe u v
 
@@ -241,12 +242,12 @@ private lemma isLocalization_of_ringEquiv_codomain
     exact IsLocalization.exists_of_eq (M := M) hab'
 
 /-- The quasi-compact open neighbourhoods of a subset of a scheme. -/
-private def compactOpenNeighborhoods {X : Scheme.{u}} (E : Set X) :=
+private def compactOpenNeighborhoods {X : AlgebraicGeometry.Scheme.{u}} (E : Set X) :=
   {U : X.Opens // IsCompact (U : Set X) ∧ E ⊆ U}
 
 /-- A subset presented as an intersection of a nonempty family of quasi-compact opens has a
 quasi-compact open neighbourhood. -/
-private lemma compactOpenNeighborhoods_nonempty {X : Scheme.{u}} {I : Type v}
+private lemma compactOpenNeighborhoods_nonempty {X : AlgebraicGeometry.Scheme.{u}} {I : Type v}
     [Nonempty I] (U : I → X.Opens) (hU : ∀ i, IsCompact (U i : Set X))
     (E : Set X) (hE : E = ⋂ i, (U i : Set X)) :
     Nonempty (compactOpenNeighborhoods E) := by
@@ -257,7 +258,7 @@ private lemma compactOpenNeighborhoods_nonempty {X : Scheme.{u}} {I : Type v}
 
 /-- On an ind-quasi-affine scheme the quasi-compact open neighbourhoods of a subset are directed
 under reverse inclusion. -/
-private lemma compactOpenNeighborhoods_directed {X : Scheme.{u}}
+private lemma compactOpenNeighborhoods_directed {X : AlgebraicGeometry.Scheme.{u}}
     [AlgebraicGeometry.IsIndQuasiAffine X] (E : Set X) :
     ∀ i j : compactOpenNeighborhoods E,
       ∃ k : compactOpenNeighborhoods E, (k.val : Set X) ⊆ i.val ∩ j.val := by
@@ -269,7 +270,7 @@ private lemma compactOpenNeighborhoods_directed {X : Scheme.{u}}
 
 /-- A subset presented as an intersection of a nonempty family of quasi-compact opens is the
 intersection of all of its quasi-compact open neighbourhoods. -/
-private lemma compactOpenNeighborhoods_iInter {X : Scheme.{u}} {I : Type v}
+private lemma compactOpenNeighborhoods_iInter {X : AlgebraicGeometry.Scheme.{u}} {I : Type v}
     [Nonempty I] (U : I → X.Opens) (hU : ∀ i, IsCompact (U i : Set X))
     (E : Set X) (hE : E = ⋂ i, (U i : Set X)) :
     E = ⋂ j : compactOpenNeighborhoods E, (j.val : Set X) := by
@@ -280,8 +281,8 @@ private lemma compactOpenNeighborhoods_iInter {X : Scheme.{u}} {I : Type v}
 
 /-- The locally ringed space obtained by restricting the structure sheaf to an
 arbitrary subset, using inverse image of sheaves along the subtype inclusion. -/
-noncomputable def subsetLocallyRingedSpace (X : LocallyRingedSpace.{u}) (E : Set X) :
-    LocallyRingedSpace.{u} where
+noncomputable def subsetLocallyRingedSpace (X : AlgebraicGeometry.LocallyRingedSpace.{u}) (E : Set X) :
+    AlgebraicGeometry.LocallyRingedSpace.{u} where
   toSheafedSpace :=
     { carrier := TopCat.of E
       presheaf :=
@@ -308,7 +309,7 @@ noncomputable def subsetLocallyRingedSpace (X : LocallyRingedSpace.{u}) (E : Set
 
 /-- The canonical morphism of presheafed spaces from the inverse-image structure
 sheaf on a subset to the ambient locally ringed space. -/
-noncomputable def ofSubset (X : LocallyRingedSpace.{u}) (E : Set X) :
+noncomputable def ofSubset (X : AlgebraicGeometry.LocallyRingedSpace.{u}) (E : Set X) :
     (subsetLocallyRingedSpace X E).toPresheafedSpace ⟶ X.toPresheafedSpace :=
   { base := Stacks.subsetInclusion X.toTopCat E
     c := ((TopCat.Sheaf.pullbackPushforwardAdjunction CommRingCat
@@ -409,7 +410,7 @@ lemma stalkIsoOfPullbackSheaf_inv_germ {Y Z : TopCat.{u}} (g : Z ⟶ Y)
 
 /-- The canonical morphism from the restriction of a locally ringed space to a subset is an
 isomorphism on stalks. -/
-lemma isIso_ofSubset_stalkMap (Y : LocallyRingedSpace.{u}) (E : Set Y)
+lemma isIso_ofSubset_stalkMap (Y : AlgebraicGeometry.LocallyRingedSpace.{u}) (E : Set Y)
     (x : ↑(subsetLocallyRingedSpace Y E).toTopCat) :
     IsIso ((ofSubset Y E).stalkMap x) := by
   let i : (subsetLocallyRingedSpace Y E).toPresheafedSpace.carrier ⟶ Y.toTopCat :=
@@ -419,7 +420,7 @@ lemma isIso_ofSubset_stalkMap (Y : LocallyRingedSpace.{u}) (E : Set Y)
     apply TopCat.Presheaf.stalk_hom_ext Y.presheaf
     intro V hx
     ext s
-    have hq := PresheafedSpace.stalkMap_germ (ofSubset Y E) V x hx
+    have hq := AlgebraicGeometry.PresheafedSpace.stalkMap_germ (ofSubset Y E) V x hx
     have hg := stalkIsoOfPullbackSheaf_inv_germ i Y.sheaf x V hx s
     change (Y.presheaf.germ V (i x) hx ≫ (ofSubset Y E).stalkMap x) s = _
     have hq' : Y.presheaf.germ V (i x) hx ≫ (ofSubset Y E).stalkMap x =
@@ -435,7 +436,7 @@ lemma isIso_ofSubset_stalkMap (Y : LocallyRingedSpace.{u}) (E : Set Y)
 
 /-- The map of underlying spaces carrying a morphism of locally ringed spaces whose image lies in
 a subset of the target into the restriction of the target to that subset. -/
-private def subsetFactorBase {X Y : LocallyRingedSpace.{u}}
+private def subsetFactorBase {X Y : AlgebraicGeometry.LocallyRingedSpace.{u}}
     (E : Set Y) (f : X ⟶ Y) (h : ∀ x, f.base x ∈ E) :
     (X.toPresheafedSpace : TopCat) ⟶
       ((subsetLocallyRingedSpace Y E).toPresheafedSpace : TopCat) :=
@@ -443,7 +444,7 @@ private def subsetFactorBase {X Y : LocallyRingedSpace.{u}}
 
 /-- A morphism of locally ringed spaces whose image lies in a subset factors through the
 restriction of the target to that subset. -/
-private noncomputable def subsetFactorHom {X Y : LocallyRingedSpace.{u}}
+private noncomputable def subsetFactorHom {X Y : AlgebraicGeometry.LocallyRingedSpace.{u}}
     (E : Set Y) (f : X ⟶ Y) (h : ∀ x, f.base x ∈ E) :
     X.toPresheafedSpace ⟶ (subsetLocallyRingedSpace Y E).toPresheafedSpace := by
   let i := (ofSubset Y E).base
@@ -459,22 +460,22 @@ private noncomputable def subsetFactorHom {X Y : LocallyRingedSpace.{u}}
 
 /-- On underlying spaces, `subsetFactorHom` composed with the canonical morphism from the
 restriction is the given morphism. -/
-private lemma subsetFactorHom_base_comp {X Y : LocallyRingedSpace.{u}}
+private lemma subsetFactorHom_base_comp {X Y : AlgebraicGeometry.LocallyRingedSpace.{u}}
     (E : Set Y) (f : X ⟶ Y) (h : ∀ x, f.base x ∈ E) :
     (subsetFactorHom E f h).base ≫ (ofSubset Y E).base = f.base := by
   ext x
   rfl
 
 /-- The factorization of `subsetFactorHom` through the canonical morphism from the restriction. -/
-private lemma subsetFactorHom_comp {X Y : LocallyRingedSpace.{u}}
+private lemma subsetFactorHom_comp {X Y : AlgebraicGeometry.LocallyRingedSpace.{u}}
     (E : Set Y) (f : X ⟶ Y) (h : ∀ x, f.base x ∈ E) :
     subsetFactorHom E f h ≫ ofSubset Y E = f.toHom := by
   let i := (ofSubset Y E).base
   let g := subsetFactorBase E f h
   have hbase : (subsetFactorHom E f h ≫ ofSubset Y E).base = f.base := by
-    rw [PresheafedSpace.comp_base]
+    rw [AlgebraicGeometry.PresheafedSpace.comp_base]
     exact subsetFactorHom_base_comp E f h
-  refine PresheafedSpace.hext (subsetFactorHom E f h ≫ ofSubset Y E) f.toHom hbase
+  refine AlgebraicGeometry.PresheafedSpace.hext (subsetFactorHom E f h ≫ ofSubset Y E) f.toHom hbase
     (heq_of_eq ?_)
   dsimp only [subsetFactorHom]
   let adj := TopCat.Sheaf.pullbackPushforwardAdjunction CommRingCat i
@@ -508,7 +509,7 @@ private lemma subsetFactorHom_comp {X Y : LocallyRingedSpace.{u}}
 /-- A morphism of locally ringed spaces which is a homeomorphism onto a subset of the target and
 an isomorphism on stalks identifies its source with the restriction of the target to that
 subset. -/
-private theorem exists_iso_subsetLocallyRingedSpace {Z Y : LocallyRingedSpace.{u}} (S : Set Y)
+private theorem exists_iso_subsetLocallyRingedSpace {Z Y : AlgebraicGeometry.LocallyRingedSpace.{u}} (S : Set Y)
     (f : Z ⟶ Y) (hfS : ∀ z, f.base z ∈ S) (hinj : Function.Injective f.base)
     (hsurj : ∀ y ∈ S, ∃ z, f.base z = y)
     (hopen : IsOpenMap fun z ↦ (⟨f.base z, hfS z⟩ : S))
@@ -518,25 +519,25 @@ private theorem exists_iso_subsetLocallyRingedSpace {Z Y : LocallyRingedSpace.{u
   have hfac := subsetFactorHom_comp S f hfS
   let iS := ofSubset Y S
   have hPt (x : Z) : iS.base (gP.base x) = f.base x := by
-    have hbase := congrArg (fun q : PresheafedSpace.Hom _ _ => q.base) hfac
-    rw [PresheafedSpace.comp_base] at hbase
+    have hbase := congrArg (fun q : AlgebraicGeometry.PresheafedSpace.Hom _ _ => q.base) hfac
+    rw [AlgebraicGeometry.PresheafedSpace.comp_base] at hbase
     have hp := congrArg (fun q : TopCat.Hom _ _ => q.hom x) hbase
     change iS.base.hom (gP.base.hom x) = f.base.hom x at hp
     exact hp
   let gS : Z.toSheafedSpace ⟶ (subsetLocallyRingedSpace Y S).toSheafedSpace :=
-    SheafedSpace.fullyFaithfulForgetToPresheafedSpace.preimage gP
+    AlgebraicGeometry.SheafedSpace.fullyFaithfulForgetToPresheafedSpace.preimage gP
   have hiso (x : Z) : IsIso (gS.hom.stalkMap x) := by
     let ePt := asIso (eqToHom (show Y.presheaf.stalk (iS.base (gP.base x)) =
       Y.presheaf.stalk (f.base x) by
         exact congrArg (fun y : Y => Y.presheaf.stalk y) (hPt x)))
-    have hfacStalk := PresheafedSpace.stalkMap.congr_hom
+    have hfacStalk := AlgebraicGeometry.PresheafedSpace.stalkMap.congr_hom
       (subsetFactorHom S f hfS ≫ ofSubset Y S) f.toHom hfac x
-    rw [PresheafedSpace.stalkMap.comp] at hfacStalk
+    rw [AlgebraicGeometry.PresheafedSpace.stalkMap.comp] at hfacStalk
     have hmap : iS.stalkMap (gP.base x) ≫ gS.hom.stalkMap x =
         ePt.hom ≫ f.toHom.stalkMap x := by
-      change PresheafedSpace.Hom.stalkMap (ofSubset Y S)
+      change AlgebraicGeometry.PresheafedSpace.Hom.stalkMap (ofSubset Y S)
           ((ConcreteCategory.hom (subsetFactorHom S f hfS).base) x) ≫
-        PresheafedSpace.Hom.stalkMap (subsetFactorHom S f hfS) x =
+        AlgebraicGeometry.PresheafedSpace.Hom.stalkMap (subsetFactorHom S f hfS) x =
           eqToHom (show Y.presheaf.stalk
             ((ConcreteCategory.hom (ofSubset Y S).base)
               ((ConcreteCategory.hom (subsetFactorHom S f hfS).base) x)) =
@@ -550,7 +551,7 @@ private theorem exists_iso_subsetLocallyRingedSpace {Z Y : LocallyRingedSpace.{u
       rw [hmap]
       infer_instance
     exact IsIso.of_isIso_comp_left (iS.stalkMap (gP.base x)) (gS.hom.stalkMap x)
-  let g : Z ⟶ subsetLocallyRingedSpace Y S := LocallyRingedSpace.homMk gS fun x ↦ by
+  let g : Z ⟶ subsetLocallyRingedSpace Y S := AlgebraicGeometry.LocallyRingedSpace.homMk gS fun x ↦ by
     have := hiso x
     exact isLocalHom_of_isIso _
   have hbaseSurj : Function.Surjective g.base := fun y ↦
@@ -563,46 +564,46 @@ private theorem exists_iso_subsetLocallyRingedSpace {Z Y : LocallyRingedSpace.{u
     .of_continuous_injective_isOpenMap g.base.hom.continuous_toFun hbaseInj hopen
   let : ∀ x, IsIso (g.stalkMap x) := hiso
   have : Epi g.base := (TopCat.epi_iff_surjective g.base).2 hbaseSurj
-  let : LocallyRingedSpace.IsOpenImmersion g :=
-    LocallyRingedSpace.IsOpenImmersion.of_stalk_iso g hbaseOpen
-  let : IsIso g := LocallyRingedSpace.IsOpenImmersion.to_iso g
+  let : AlgebraicGeometry.LocallyRingedSpace.IsOpenImmersion g :=
+    AlgebraicGeometry.LocallyRingedSpace.IsOpenImmersion.of_stalk_iso g hbaseOpen
+  let : IsIso g := AlgebraicGeometry.LocallyRingedSpace.IsOpenImmersion.to_iso g
   exact ⟨asIso g, hfac⟩
 
 /-- On a quasi-affine scheme the stalk at a point is the localization of the ring of global
 sections at the corresponding prime. -/
-private lemma isLocalization_toSpecΓ_stalk {U : Scheme.{u}} [U.IsQuasiAffine]
+private lemma isLocalization_toSpecΓ_stalk {U : AlgebraicGeometry.Scheme.{u}} [U.IsQuasiAffine]
     (x : U) :
-    let y : Spec Γ(U, ⊤) := U.toSpecΓ.base x
+    let y : AlgebraicGeometry.Spec Γ(U, ⊤) := U.toSpecΓ.base x
     letI : y.asIdeal.IsPrime := y.isPrime
     letI : Algebra Γ(U, ⊤) (U.presheaf.stalk x) :=
       (U.presheaf.Γgerm x).hom.toAlgebra
     IsLocalization y.asIdeal.primeCompl (U.presheaf.stalk x) := by
-  let y : Spec Γ(U, ⊤) := U.toSpecΓ.base x
+  let y : AlgebraicGeometry.Spec Γ(U, ⊤) := U.toSpecΓ.base x
   let : y.asIdeal.IsPrime := y.isPrime
   have hstalk : IsIso (U.toSpecΓ.toPshHom.stalkMap x) :=
-    (IsOpenImmersion.iff_isIso_stalkMap.mp (show IsOpenImmersion U.toSpecΓ from inferInstance)).2 x
-  let e : (Spec.toLocallyRingedSpace.obj (op Γ(U, ⊤))).presheaf.stalk y ≅
+    (AlgebraicGeometry.IsOpenImmersion.iff_isIso_stalkMap.mp (show AlgebraicGeometry.IsOpenImmersion U.toSpecΓ from inferInstance)).2 x
+  let e : (AlgebraicGeometry.Spec.toLocallyRingedSpace.obj (op Γ(U, ⊤))).presheaf.stalk y ≅
       U.toLocallyRingedSpace.presheaf.stalk x :=
     @asIso _ _ _ _ (U.toSpecΓ.toPshHom.stalkMap x) hstalk
   let : Algebra Γ(U, ⊤)
-      ((Spec.toLocallyRingedSpace.obj (op Γ(U, ⊤))).presheaf.stalk y) :=
-    StructureSheaf.stalkAlgebra (Γ(U, ⊤)) y
+      ((AlgebraicGeometry.Spec.toLocallyRingedSpace.obj (op Γ(U, ⊤))).presheaf.stalk y) :=
+    AlgebraicGeometry.StructureSheaf.stalkAlgebra (Γ(U, ⊤)) y
   let : IsLocalization.AtPrime
-      ((Spec.toLocallyRingedSpace.obj (op Γ(U, ⊤))).presheaf.stalk y) y.asIdeal :=
-    StructureSheaf.IsLocalization.to_stalk (R := Γ(U, ⊤)) y
+      ((AlgebraicGeometry.Spec.toLocallyRingedSpace.obj (op Γ(U, ⊤))).presheaf.stalk y) y.asIdeal :=
+    AlgebraicGeometry.StructureSheaf.IsLocalization.to_stalk (R := Γ(U, ⊤)) y
   let : Algebra Γ(U, ⊤) (U.presheaf.stalk x) := (U.presheaf.Γgerm x).hom.toAlgebra
-  have hmap : StructureSheaf.toStalk Γ(U, ⊤) y ≫ e.hom = U.presheaf.Γgerm x := by
-    change StructureSheaf.toStalk (U.presheaf.obj (op ⊤)) (U.toSpecΓ.base x) ≫
+  have hmap : AlgebraicGeometry.StructureSheaf.toStalk Γ(U, ⊤) y ≫ e.hom = U.presheaf.Γgerm x := by
+    change AlgebraicGeometry.StructureSheaf.toStalk (U.presheaf.obj (op ⊤)) (U.toSpecΓ.base x) ≫
       U.toSpecΓ.toPshHom.stalkMap x = U.presheaf.Γgerm x
-    exact LocallyRingedSpace.toStalk_stalkMap_toΓSpec U.toLocallyRingedSpace x
-  let ee : ((Spec.toLocallyRingedSpace.obj (op Γ(U, ⊤))).presheaf.stalk y) ≃ₐ[Γ(U, ⊤)]
+    exact AlgebraicGeometry.LocallyRingedSpace.toStalk_stalkMap_toΓSpec U.toLocallyRingedSpace x
+  let ee : ((AlgebraicGeometry.Spec.toLocallyRingedSpace.obj (op Γ(U, ⊤))).presheaf.stalk y) ≃ₐ[Γ(U, ⊤)]
       (U.presheaf.stalk x) := AlgEquiv.ofCommutes e.commRingCatIsoToRingEquiv fun r =>
     congrArg (fun q : CommRingCat.of Γ(U, ⊤) ⟶ CommRingCat.of (U.presheaf.stalk x) => q r) hmap
   exact IsLocalization.isLocalization_of_algEquiv y.asIdeal.primeCompl ee
 
 /-- The canonical map from a stage to the sections on a subset induces, on stalks, the germ of
 the given section. -/
-private lemma stageToSubset_germ {X : Scheme.{u}} {J : Type u}
+private lemma stageToSubset_germ {X : AlgebraicGeometry.Scheme.{u}} {J : Type u}
     (W : J → X.Opens) (E : Set X) (hE : ∀ j, E ⊆ W j) (j : J)
     (x : E) (r : Γ(X, W j)) :
     let Z := subsetLocallyRingedSpace X.toLocallyRingedSpace E
@@ -645,10 +646,10 @@ private lemma stageToSubset_germ {X : Scheme.{u}} {J : Type u}
 
 /-- A function on a stage restricts to a unit in the stalk of the restriction to a contained
 subset at a point exactly when it is a unit in the stalk of the stage at that point. -/
-private lemma isUnit_Γgerm_stageToSubset_iff {X : Scheme.{u}} {J : Type u} (W : J → X.Opens)
+private lemma isUnit_Γgerm_stageToSubset_iff {X : AlgebraicGeometry.Scheme.{u}} {J : Type u} (W : J → X.Opens)
     (E : Set X) (hE : ∀ j, E ⊆ W j) (j : J) (x : E) (r : Γ(X, W j)) :
     IsUnit ((subsetLocallyRingedSpace X.toLocallyRingedSpace E).presheaf.Γgerm ⟨x.val, x.property⟩
-        (X.stageToSubset W E hE ⟨j⟩ r)) ↔
+        ((AlgebraicGeometry.Scheme.stageToSubset X W E hE ⟨j⟩ r))) ↔
       IsUnit ((W j).toScheme.toLocallyRingedSpace.presheaf.Γgerm
         (⟨x.val, hE j x.property⟩ : (W j).toScheme) ((W j).topIso.inv r)) := by
   let zUpt : W j := ⟨x.val, hE j x.property⟩
@@ -672,44 +673,44 @@ private lemma isUnit_Γgerm_stageToSubset_iff {X : Scheme.{u}} {J : Type u} (W :
 
 /-- The spectrum of the restriction from a stage to a contained subset carries the canonical
 image of a point of the subset to the canonical image of that point in the stage. -/
-private lemma Scheme.spec_stageToSubset_base_toΓSpec {X : Scheme.{u}} {J : Type u} (W : J → X.Opens)
+private lemma Scheme.spec_stageToSubset_base_toΓSpec {X : AlgebraicGeometry.Scheme.{u}} {J : Type u} (W : J → X.Opens)
     (E : Set X) (hE : ∀ j, E ⊆ W j) (i : intersectionIndex W) (x : E) :
-    (Scheme.Spec.map (X.stageToSubset W E hE i).op).base
+    (AlgebraicGeometry.Scheme.Spec.map ((stageToSubset X W E hE i)).op).base
         ((subsetLocallyRingedSpace X.toLocallyRingedSpace E).toΓSpec.base x) =
       (W i.val).toSpecΓ.base ⟨x.val, hE i.val x.property⟩ := by
   let Z := subsetLocallyRingedSpace X.toLocallyRingedSpace E
-  have hR : LocallyRingedSpace.Γ.obj (op Z) = Scheme.sectionsRingOnSubset X E := rfl
+  have hR : AlgebraicGeometry.LocallyRingedSpace.Γ.obj (op Z) = Scheme.sectionsRingOnSubset X E := rfl
   let j := i.val
   let z : ↑Z.toTopCat := ⟨x.val, x.property⟩
   let zU : ↑(W j).toScheme.toTopCat := ⟨x.val, hE j x.property⟩
-  change (Scheme.Spec.map (X.stageToSubset W E hE i).op).base (hR ▸ Z.toΓSpec.base z) =
+  change (AlgebraicGeometry.Scheme.Spec.map ((stageToSubset X W E hE i)).op).base (hR ▸ Z.toΓSpec.base z) =
     (W j).toSpecΓ.base zU
   apply PrimeSpectrum.ext
   ext r
-  change r ∈ (PrimeSpectrum.comap (X.stageToSubset W E hE i).hom
+  change r ∈ (PrimeSpectrum.comap ((stageToSubset X W E hE i)).hom
       (hR ▸ Z.toΓSpec.base z)).asIdeal ↔ r ∈ ((W j).toSpecΓ.base zU).asIdeal
   rw [PrimeSpectrum.comap_asIdeal, Ideal.mem_comap, ← not_iff_not]
-  change (hR.symm ▸ (X.stageToSubset W E hE i) r) ∉ (Z.toΓSpecFun z).asIdeal ↔
+  change (hR.symm ▸ ((stageToSubset X W E hE i)) r) ∉ (Z.toΓSpecFun z).asIdeal ↔
       r ∉ (Ideal.comap (W j).topIso.inv.hom ((W j).toScheme.toΓSpecFun zU).asIdeal)
   simp only []
-  rw [LocallyRingedSpace.notMem_prime_iff_unit_in_stalk]
-  let rU : LocallyRingedSpace.Γ.obj (op (W j).toScheme.toLocallyRingedSpace) :=
+  rw [AlgebraicGeometry.LocallyRingedSpace.notMem_prime_iff_unit_in_stalk]
+  let rU : AlgebraicGeometry.LocallyRingedSpace.Γ.obj (op (W j).toScheme.toLocallyRingedSpace) :=
     (W j).topIso.inv r
-  change IsUnit ((Z.presheaf.Γgerm z) (hR.symm ▸ X.stageToSubset W E hE i r)) ↔
+  change IsUnit ((Z.presheaf.Γgerm z) (hR.symm ▸ (stageToSubset X W E hE i r))) ↔
       rU ∉ ((W j).toScheme.toLocallyRingedSpace.toΓSpecFun zU).asIdeal
-  rw [LocallyRingedSpace.notMem_prime_iff_unit_in_stalk]
+  rw [AlgebraicGeometry.LocallyRingedSpace.notMem_prime_iff_unit_in_stalk]
   exact isUnit_Γgerm_stageToSubset_iff W E hE i.val x r
 
 /-- For two quasi-affine opens of a scheme, one contained in the other, the canonical morphism of
 the smaller one to the spectrum of its functions is the base change of that of the larger. -/
-private lemma isPullback_opens_toSpecΓ {X : Scheme.{u}} {U V : X.Opens}
+private lemma isPullback_opens_toSpecΓ {X : AlgebraicGeometry.Scheme.{u}} {U V : X.Opens}
     (h : U ≤ V) [U.toScheme.IsQuasiAffine] [V.toScheme.IsQuasiAffine] :
     IsPullback (𝟙 U.toScheme) U.toSpecΓ
       (X.homOfLE h ≫ V.toSpecΓ)
-      (Scheme.Spec.map (X.presheaf.map (homOfLE h).op).op) := by
+      (AlgebraicGeometry.Scheme.Spec.map (X.presheaf.map (homOfLE h).op).op) := by
   let f := X.homOfLE h
-  let eU := Scheme.Spec.mapIso U.topIso.symm.op
-  let eV := Scheme.Spec.mapIso V.topIso.symm.op
+  let eU := AlgebraicGeometry.Scheme.Spec.mapIso U.topIso.symm.op
+  let eV := AlgebraicGeometry.Scheme.Spec.mapIso V.topIso.symm.op
   have H := isPullback_id_toSpecΓ_of_isOpenImmersion
     U.toScheme V.toScheme f
   have hring : V.topIso.inv ≫ f.appTop =
@@ -720,45 +721,45 @@ private lemma isPullback_opens_toSpecΓ {X : Scheme.{u}} {U V : X.Opens}
             simp only [Category.assoc, Iso.hom_inv_id, Category.comp_id]
       _ = X.presheaf.map (homOfLE h).op ≫ U.topIso.inv := by
         rw [AlgebraicGeometry.opens_topIso_naturality h]
-  have hcomm : Scheme.Spec.map f.appTop.op ≫ eV.hom =
-      eU.hom ≫ Scheme.Spec.map (X.presheaf.map (homOfLE h).op).op := by
+  have hcomm : AlgebraicGeometry.Scheme.Spec.map f.appTop.op ≫ eV.hom =
+      eU.hom ≫ AlgebraicGeometry.Scheme.Spec.map (X.presheaf.map (homOfLE h).op).op := by
     dsimp [eU, eV]
-    rw [← Spec.map_comp, ← Spec.map_comp]
+    rw [← AlgebraicGeometry.Spec.map_comp, ← AlgebraicGeometry.Spec.map_comp]
     congr 1
   exact H.of_iso (Iso.refl _) (Iso.refl _) eU eV rfl rfl rfl hcomm
 
 /-- For quasi-affine opens `V ≤ U` of a scheme, restricting functions from `U` to `V` is
 compatible with the canonical maps of `U` and `V` to the spectra of their functions. -/
-private lemma spec_map_res_toSpecΓ_base {X : Scheme.{u}} {U V : X.Opens} (h : V ≤ U)
+private lemma spec_map_res_toSpecΓ_base {X : AlgebraicGeometry.Scheme.{u}} {U V : X.Opens} (h : V ≤ U)
     [U.toScheme.IsQuasiAffine] [V.toScheme.IsQuasiAffine] (x : V) :
-    (Scheme.Spec.map (X.presheaf.map (homOfLE h).op).op).base (V.toSpecΓ.base x) =
+    (AlgebraicGeometry.Scheme.Spec.map (X.presheaf.map (homOfLE h).op).op).base (V.toSpecΓ.base x) =
       U.toSpecΓ.base ⟨x.val, h x.property⟩ := by
   let f := X.homOfLE h
   let xS : V.toScheme := ⟨x.val, x.property⟩
   let xU : U.toScheme := ⟨x.val, h x.property⟩
-  have hsquare := congrArg (fun q : V.toScheme ⟶ Spec Γ(X, U) => q.base xS)
+  have hsquare := congrArg (fun q : V.toScheme ⟶ AlgebraicGeometry.Spec Γ(X, U) => q.base xS)
     (isPullback_opens_toSpecΓ h).w
   have hsquare' : (f ≫ U.toSpecΓ).base xS =
-      (V.toSpecΓ ≫ Scheme.Spec.map (X.presheaf.map (homOfLE h).op).op).base xS := by
+      (V.toSpecΓ ≫ AlgebraicGeometry.Scheme.Spec.map (X.presheaf.map (homOfLE h).op).op).base xS := by
     change (𝟙 V.toScheme ≫ f ≫ U.toSpecΓ).base xS = _
     rwa [Category.id_comp] at hsquare
   have hfx : f xS = xU := by
     change (X.homOfLE h).base xS = _
-    rw [Scheme.homOfLE_base]
+    rw [AlgebraicGeometry.Scheme.homOfLE_base]
     rfl
   calc
     _ = (f ≫ U.toSpecΓ).base xS := by
-          change (V.toSpecΓ ≫ Scheme.Spec.map
+          change (V.toSpecΓ ≫ AlgebraicGeometry.Scheme.Spec.map
             (X.presheaf.map (homOfLE h).op).op).base xS = _
           exact hsquare'.symm
     _ = U.toSpecΓ.base (f xS) := by
-          rw [Scheme.Hom.comp_base]
+          rw [AlgebraicGeometry.Scheme.Hom.comp_base]
           rfl
     _ = U.toSpecΓ.base xU := by rw [hfx]
 
 /-- Two points of a quasi-compact open of an ind-quasi-affine scheme with the same canonical image
 in the spectrum of its functions are the same point of the scheme. -/
-private lemma val_eq_of_toSpecΓ_base_eq {X : Scheme.{u}} [IsIndQuasiAffine X] {U : X.Opens}
+private lemma val_eq_of_toSpecΓ_base_eq {X : AlgebraicGeometry.Scheme.{u}} [IsIndQuasiAffine X] {U : X.Opens}
     (hU : IsCompact (U : Set X)) {x y : U} (h : U.toSpecΓ.base x = U.toSpecΓ.base y) :
     x.val = y.val := by
   have := isOpenImmersion_toSpecΓ_of_isIndQuasiAffine X U hU
@@ -766,27 +767,27 @@ private lemma val_eq_of_toSpecΓ_base_eq {X : Scheme.{u}} [IsIndQuasiAffine X] {
 
 /-- For quasi-compact opens `V ≤ U` of an ind-quasi-affine scheme, a point of the spectrum of the
 functions on `V` whose restriction to `U` comes from a point of `V` comes from that point. -/
-private lemma exists_toSpecΓ_eq_of_spec_map_res {X : Scheme.{u}} [IsIndQuasiAffine X]
+private lemma exists_toSpecΓ_eq_of_spec_map_res {X : AlgebraicGeometry.Scheme.{u}} [IsIndQuasiAffine X]
     {U V : X.Opens}
     (hU : IsCompact (U : Set X)) (hV : IsCompact (V : Set X)) (h : V ≤ U)
-    (a : Spec Γ(X, V)) (x : U)
-    (hax : (Scheme.Spec.map (X.presheaf.map (homOfLE h).op).op).base a = U.toSpecΓ.base x)
+    (a : AlgebraicGeometry.Spec Γ(X, V)) (x : U)
+    (hax : (AlgebraicGeometry.Scheme.Spec.map (X.presheaf.map (homOfLE h).op).op).base a = U.toSpecΓ.base x)
     (hx : (x : X) ∈ V) :
     ∃ x' : V, a = V.toSpecΓ.base x' ∧ x'.val = x.val := by
   let f := X.homOfLE h
   let : V.toScheme.IsQuasiAffine := AlgebraicGeometry.IsIndQuasiAffine.isQuasiAffine V hV
   let : U.toScheme.IsQuasiAffine := AlgebraicGeometry.IsIndQuasiAffine.isQuasiAffine U hU
-  let : IsOpenImmersion f := inferInstance
-  let : IsOpenImmersion V.toSpecΓ := isOpenImmersion_toSpecΓ_of_isIndQuasiAffine X V hV
-  let : IsOpenImmersion U.toSpecΓ := isOpenImmersion_toSpecΓ_of_isIndQuasiAffine X U hU
-  let : IsOpenImmersion (f ≫ U.toSpecΓ) := inferInstance
+  let : AlgebraicGeometry.IsOpenImmersion f := inferInstance
+  let : AlgebraicGeometry.IsOpenImmersion V.toSpecΓ := isOpenImmersion_toSpecΓ_of_isIndQuasiAffine X V hV
+  let : AlgebraicGeometry.IsOpenImmersion U.toSpecΓ := isOpenImmersion_toSpecΓ_of_isIndQuasiAffine X U hU
+  let : AlgebraicGeometry.IsOpenImmersion (f ≫ U.toSpecΓ) := inferInstance
   have hset : Set.range V.toSpecΓ.base =
-      (Scheme.Spec.map (X.presheaf.map (homOfLE h).op).op).base ⁻¹'
+      (AlgebraicGeometry.Scheme.Spec.map (X.presheaf.map (homOfLE h).op).op).base ⁻¹'
         (U.toSpecΓ.base '' (U.ι).base ⁻¹' (V : Set X)) := by
-    have hh := IsOpenImmersion.image_preimage_eq_preimage_image_of_isPullback
+    have hh := AlgebraicGeometry.IsOpenImmersion.image_preimage_eq_preimage_image_of_isPullback
       (isPullback_opens_toSpecΓ (X := X) h) (⊤ : Opens V)
-    have hs := congrArg (fun O : Opens (Spec Γ(X, V)) => (O : Set (Spec Γ(X, V)))) hh
-    simpa [f, Scheme.homOfLE_base] using hs
+    have hs := congrArg (fun O : Opens (AlgebraicGeometry.Spec Γ(X, V)) => (O : Set (AlgebraicGeometry.Spec Γ(X, V)))) hh
+    simpa [f, AlgebraicGeometry.Scheme.homOfLE_base] using hs
   have hmem : a ∈ Set.range V.toSpecΓ.base := by
     rw [hset, Set.mem_preimage, hax]
     exact ⟨x, hx, rfl⟩
@@ -797,66 +798,66 @@ private lemma exists_toSpecΓ_eq_of_spec_map_res {X : Scheme.{u}} [IsIndQuasiAff
 
 /-- The restriction of the functions on an open subset of a scheme to the sections on a subset
 contained in that open. -/
-def Scheme.openToSubset (X : Scheme.{u}) (V : X.Opens) (E : Set X) (hE : E ⊆ (V : Set X)) :
-    Γ(X, V) ⟶ X.sectionsRingOnSubset E :=
-  X.stageToSubset (fun _ : PUnit.{u + 1} ↦ V) E (fun _ ↦ hE) ⟨PUnit.unit⟩
+def Scheme.openToSubset (X : AlgebraicGeometry.Scheme.{u}) (V : X.Opens) (E : Set X) (hE : E ⊆ (V : Set X)) :
+    Γ(X, V) ⟶ (sectionsRingOnSubset X E) :=
+  (stageToSubset X (fun _ : PUnit.{u + 1} ↦ V) E (fun _ ↦ hE) ⟨PUnit.unit⟩)
 
 /-- The restriction from a stage of a family of opens to a contained subset is the restriction
 from that member of the family: the stage map depends on the family only through it. -/
-lemma Scheme.stageToSubset_eq_openToSubset (X : Scheme.{u}) {I : Type u} (U : I → X.Opens)
+lemma Scheme.stageToSubset_eq_openToSubset (X : AlgebraicGeometry.Scheme.{u}) {I : Type u} (U : I → X.Opens)
     (E : Set X) (hE : ∀ i, E ⊆ (U i : Set X)) (i : I) :
-    X.stageToSubset U E hE ⟨i⟩ = X.openToSubset (U i) E (hE i) := rfl
+    (stageToSubset X U E hE ⟨i⟩) = (openToSubset X (U i) E (hE i)) := rfl
 
 /-- The restriction maps from the stages of a directed family of quasi-compact opens to their
 intersection are compatible with the restriction maps between the stages. -/
-private lemma Scheme.sectionsRingDiagram_map_comp_stageToSubset {X : Scheme.{u}}
+private lemma Scheme.sectionsRingDiagram_map_comp_stageToSubset {X : AlgebraicGeometry.Scheme.{u}}
     [QuasiSeparatedSpace X]
     {J : Type u} [Nonempty J] (W : J → X.Opens) (hW : ∀ j, IsCompact (W j : Set X))
     (hdir : ∀ i j, ∃ k, (W k : Set X) ⊆ W i ∩ W j) (E : Set X) (hEq : E = ⋂ j, (W j : Set X))
     (hE : ∀ j, E ⊆ W j) {i j : intersectionIndex W} (f : i ⟶ j) :
-    (Scheme.sectionsRingDiagram X W).map f ≫ X.stageToSubset W E hE j =
-      X.stageToSubset W E hE i := by
+    (Scheme.sectionsRingDiagram X W).map f ≫ (stageToSubset X W E hE j) =
+      (stageToSubset X W E hE i) := by
   obtain ⟨e, he⟩ := colimit_sectionsRing_iso_sectionsRingOnSubset X W hW hdir E hEq
   rw [← he i, ← he j, colimit.w_assoc]
 
 /-- Restricting functions along `W j ≤ W i` carries the image of a point under the spectrum of
 the stage map at `j` to its image under the spectrum of the stage map at `i`. -/
-private lemma Scheme.spec_map_res_spec_stageToSubset_base {X : Scheme.{u}} [QuasiSeparatedSpace X]
+private lemma Scheme.spec_map_res_spec_stageToSubset_base {X : AlgebraicGeometry.Scheme.{u}} [QuasiSeparatedSpace X]
     {J : Type u} [Nonempty J] (W : J → X.Opens) (hW : ∀ j, IsCompact (W j : Set X))
     (hdir : ∀ i j, ∃ k, (W k : Set X) ⊆ W i ∩ W j) (E : Set X) (hEq : E = ⋂ j, (W j : Set X))
-    (hE : ∀ j, E ⊆ W j) {i j : J} (h : W j ≤ W i) (y : Spec (X.sectionsRingOnSubset E)) :
-    (Scheme.Spec.map (X.presheaf.map (homOfLE h).op).op).base
-        ((Scheme.Spec.map (X.stageToSubset W E hE ⟨j⟩).op).base y) =
-      (Scheme.Spec.map (X.stageToSubset W E hE ⟨i⟩).op).base y := by
-  have h' : (Scheme.Spec.map ((Scheme.sectionsRingDiagram X W).map
-      (homOfLE h : (⟨i⟩ : intersectionIndex W) ⟶ ⟨j⟩) ≫ X.stageToSubset W E hE ⟨j⟩).op).base y =
-      (Scheme.Spec.map (X.stageToSubset W E hE ⟨i⟩).op).base y := by
+    (hE : ∀ j, E ⊆ W j) {i j : J} (h : W j ≤ W i) (y : AlgebraicGeometry.Spec ((sectionsRingOnSubset X E))) :
+    (AlgebraicGeometry.Scheme.Spec.map (X.presheaf.map (homOfLE h).op).op).base
+        ((AlgebraicGeometry.Scheme.Spec.map ((stageToSubset X W E hE ⟨j⟩)).op).base y) =
+      (AlgebraicGeometry.Scheme.Spec.map ((stageToSubset X W E hE ⟨i⟩)).op).base y := by
+  have h' : (AlgebraicGeometry.Scheme.Spec.map ((Scheme.sectionsRingDiagram X W).map
+      (homOfLE h : (⟨i⟩ : intersectionIndex W) ⟶ ⟨j⟩) ≫ (stageToSubset X W E hE ⟨j⟩)).op).base y =
+      (AlgebraicGeometry.Scheme.Spec.map ((stageToSubset X W E hE ⟨i⟩)).op).base y := by
     rw [Scheme.sectionsRingDiagram_map_comp_stageToSubset W hW hdir E hEq]
-  rw [op_comp, Functor.map_comp, Scheme.Hom.comp_base] at h'
+  rw [op_comp, Functor.map_comp, AlgebraicGeometry.Scheme.Hom.comp_base] at h'
   exact h'
 
 /-- Two points of the spectrum of the functions on the intersection of a directed family of
 quasi-compact opens coincide as soon as their images under every stage map do. -/
-private lemma Scheme.eq_of_spec_stageToSubset_base_eq {X : Scheme.{u}} [QuasiSeparatedSpace X]
+private lemma Scheme.eq_of_spec_stageToSubset_base_eq {X : AlgebraicGeometry.Scheme.{u}} [QuasiSeparatedSpace X]
     {J : Type u} [Nonempty J] (W : J → X.Opens) (hW : ∀ j, IsCompact (W j : Set X))
     (hdir : ∀ i j, ∃ k, (W k : Set X) ⊆ W i ∩ W j) (E : Set X) (hEq : E = ⋂ j, (W j : Set X))
-    (hE : ∀ j, E ⊆ W j) {y y' : Spec (X.sectionsRingOnSubset E)}
-    (h : ∀ j, (Scheme.Spec.map (X.stageToSubset W E hE ⟨j⟩).op).base y =
-      (Scheme.Spec.map (X.stageToSubset W E hE ⟨j⟩).op).base y') :
+    (hE : ∀ j, E ⊆ W j) {y y' : AlgebraicGeometry.Spec ((sectionsRingOnSubset X E))}
+    (h : ∀ j, (AlgebraicGeometry.Scheme.Spec.map ((stageToSubset X W E hE ⟨j⟩)).op).base y =
+      (AlgebraicGeometry.Scheme.Spec.map ((stageToSubset X W E hE ⟨j⟩)).op).base y') :
     y = y' := by
   have := filtered_intersectionIndex W hdir
   obtain ⟨e, he⟩ := colimit_sectionsRing_iso_sectionsRingOnSubset X W hW hdir E hEq
   apply PrimeSpectrum.ext
   ext r
   obtain ⟨j, s, hs⟩ := Concrete.colimit_exists_rep (Scheme.sectionsRingDiagram X W) (e.inv r)
-  have hr : r = X.stageToSubset W E hE j s :=
+  have hr : r = (stageToSubset X W E hE j s) :=
     calc
       r = e.hom (e.inv r) := (Iso.inv_hom_id_apply e r).symm
       _ = e.hom ((colimit.ι (Scheme.sectionsRingDiagram X W) j) s) := by rw [hs]
       _ = _ := congrArg (fun g ↦ g s) (he j)
-  have hmem (z : Spec (X.sectionsRingOnSubset E)) :
-      s ∈ ((Scheme.Spec.map (X.stageToSubset W E hE j).op).base z).asIdeal ↔
-        X.stageToSubset W E hE j s ∈ z.asIdeal := Iff.rfl
+  have hmem (z : AlgebraicGeometry.Spec ((sectionsRingOnSubset X E))) :
+      s ∈ ((AlgebraicGeometry.Scheme.Spec.map ((stageToSubset X W E hE j)).op).base z).asIdeal ↔
+        (stageToSubset X W E hE j s) ∈ z.asIdeal := Iff.rfl
   rw [hr]
   exact (hmem y).symm.trans ((Iff.of_eq
     (congrArg (fun q ↦ s ∈ q.asIdeal) (h j.val))).trans (hmem y'))
@@ -864,13 +865,13 @@ private lemma Scheme.eq_of_spec_stageToSubset_base_eq {X : Scheme.{u}} [QuasiSep
 /-- If the spectrum of the stage map at `k` sends a point to the canonical image of a point of
 `W k`, then for `W k ≤ W j` the stage map at `j` sends it to the canonical image of that point
 of `W j`. -/
-private lemma Scheme.spec_stageToSubset_base_eq_of_le {X : Scheme.{u}} [IsIndQuasiAffine X]
+private lemma Scheme.spec_stageToSubset_base_eq_of_le {X : AlgebraicGeometry.Scheme.{u}} [IsIndQuasiAffine X]
     {J : Type u} [Nonempty J] (W : J → X.Opens) (hW : ∀ j, IsCompact (W j : Set X))
     (hdir : ∀ i j, ∃ k, (W k : Set X) ⊆ W i ∩ W j) (E : Set X) (hEq : E = ⋂ j, (W j : Set X))
-    (hE : ∀ j, E ⊆ W j) {j k : J} (h : W k ≤ W j) (y : Spec (X.sectionsRingOnSubset E))
-    (x : W k) (hy : (Scheme.Spec.map (X.stageToSubset W E hE ⟨k⟩).op).base y =
+    (hE : ∀ j, E ⊆ W j) {j k : J} (h : W k ≤ W j) (y : AlgebraicGeometry.Spec ((sectionsRingOnSubset X E)))
+    (x : W k) (hy : (AlgebraicGeometry.Scheme.Spec.map ((stageToSubset X W E hE ⟨k⟩)).op).base y =
       (W k).toSpecΓ.base x) :
-    (Scheme.Spec.map (X.stageToSubset W E hE ⟨j⟩).op).base y =
+    (AlgebraicGeometry.Scheme.Spec.map ((stageToSubset X W E hE ⟨j⟩)).op).base y =
       (W j).toSpecΓ.base ⟨x.val, h x.property⟩ := by
   have := quasiSeparatedSpace_of_isIndQuasiAffine X
   have := IsIndQuasiAffine.isQuasiAffine (W k) (hW k)
@@ -880,12 +881,12 @@ private lemma Scheme.spec_stageToSubset_base_eq_of_le {X : Scheme.{u}} [IsIndQua
 
 /-- The stalk of the restriction of an ind-quasi-affine scheme to a subset at a point is the
 localization of the functions on a quasi-compact open stage at the prime of that point. -/
-private lemma isLocalization_stalk_of_stage {X : Scheme.{u}} [IsIndQuasiAffine X] {J : Type u}
+private lemma isLocalization_stalk_of_stage {X : AlgebraicGeometry.Scheme.{u}} [IsIndQuasiAffine X] {J : Type u}
     (W : J → X.Opens) (hW : ∀ j, IsCompact (W j : Set X)) (E : Set X) (hEW : ∀ j, E ⊆ W j)
     (j : intersectionIndex W) (x : E)
     (g : Γ(X, W j.val) →+* (subsetLocallyRingedSpace X.toLocallyRingedSpace E).presheaf.stalk x)
     (hg : g = ((subsetLocallyRingedSpace X.toLocallyRingedSpace E).presheaf.Γgerm x).hom.comp
-      (X.stageToSubset W E hEW j).hom)
+      ((AlgebraicGeometry.Scheme.stageToSubset X W E hEW j)).hom)
     (P : Ideal Γ(X, W j.val)) (hPp : P.IsPrime)
     (hP : P = ((W j.val).toSpecΓ.base ⟨x.val, hEW j.val x.property⟩).asIdeal) :
     letI : Algebra Γ(X, W j.val)
@@ -894,7 +895,7 @@ private lemma isLocalization_stalk_of_stage {X : Scheme.{u}} [IsIndQuasiAffine X
       ((subsetLocallyRingedSpace X.toLocallyRingedSpace E).presheaf.stalk x) := by
   subst hg hP
   let Z := subsetLocallyRingedSpace X.toLocallyRingedSpace E
-  let gamma : LocallyRingedSpace.Γ.obj (op Z) →+* Z.presheaf.stalk x :=
+  let gamma : AlgebraicGeometry.LocallyRingedSpace.Γ.obj (op Z) →+* Z.presheaf.stalk x :=
     (Z.presheaf.Γgerm x).hom
   let Uj := W j.val
   let xj : Uj := ⟨x.val, hEW j.val x.property⟩
@@ -925,7 +926,7 @@ private lemma isLocalization_stalk_of_stage {X : Scheme.{u}} [IsIndQuasiAffine X
     X.toLocallyRingedSpace.sheaf x
   let eU := Uj.stalkIso xj
   let eS := eU ≪≫ eZ.symm
-  let t := X.stageToSubset W E hEW j
+  let t := (AlgebraicGeometry.Scheme.stageToSubset X W E hEW j)
   have ht (r : B) : eZ.hom (gamma (t r)) =
       X.toLocallyRingedSpace.presheaf.germ Uj x.val (hEW j.val x.property) r := by
     convert stageToSubset_germ W E hEW j.val x r using 1
@@ -952,47 +953,47 @@ private lemma isLocalization_stalk_of_stage {X : Scheme.{u}} [IsIndQuasiAffine X
 /-- The unit of the `Γ`-`Spec` adjunction for locally ringed spaces is an isomorphism on the stalk
 at a point as soon as that stalk is the localization of the global sections at the prime of the
 point. -/
-private lemma isIso_stalkMap_identityToΓSpec_of_isLocalization (Z : LocallyRingedSpace.{u})
-    (x : Z) (f : LocallyRingedSpace.Γ.obj (op Z) →+* Z.presheaf.stalk x)
+private lemma isIso_stalkMap_identityToΓSpec_of_isLocalization (Z : AlgebraicGeometry.LocallyRingedSpace.{u})
+    (x : Z) (f : AlgebraicGeometry.LocallyRingedSpace.Γ.obj (op Z) →+* Z.presheaf.stalk x)
     (hf : f = (Z.presheaf.Γgerm x).hom)
-    (hLoc : letI : Algebra (LocallyRingedSpace.Γ.obj (op Z)) (Z.presheaf.stalk x) := f.toAlgebra
+    (hLoc : letI : Algebra (AlgebraicGeometry.LocallyRingedSpace.Γ.obj (op Z)) (Z.presheaf.stalk x) := f.toAlgebra
       letI : (Z.toΓSpec.base x).asIdeal.IsPrime := (Z.toΓSpec.base x).isPrime
       IsLocalization (Z.toΓSpec.base x).asIdeal.primeCompl (Z.presheaf.stalk x)) :
-    IsIso ((identityToΓSpec.app Z).stalkMap x) := by
+    IsIso ((AlgebraicGeometry.identityToΓSpec.app Z).stalkMap x) := by
   subst hf
   let : (Z.toΓSpec.base x).asIdeal.IsPrime := (Z.toΓSpec.base x).isPrime
-  let R := unop (LocallyRingedSpace.Γ.rightOp.obj Z)
-  let eR : LocallyRingedSpace.Γ.obj (op Z) ≃+* R := RingEquiv.refl _
+  let R := unop (AlgebraicGeometry.LocallyRingedSpace.Γ.rightOp.obj Z)
+  let eR : AlgebraicGeometry.LocallyRingedSpace.Γ.obj (op Z) ≃+* R := RingEquiv.refl _
   let specStalk :=
-    ((LocallyRingedSpace.Γ.rightOp ⋙ Spec.toLocallyRingedSpace).obj Z).presheaf.stalk
-      ((identityToΓSpec.app Z).base x)
-  let p' := (identityToΓSpec.app Z).base x
+    ((AlgebraicGeometry.LocallyRingedSpace.Γ.rightOp ⋙ AlgebraicGeometry.Spec.toLocallyRingedSpace).obj Z).presheaf.stalk
+      ((AlgebraicGeometry.identityToΓSpec.app Z).base x)
+  let p' := (AlgebraicGeometry.identityToΓSpec.app Z).base x
   let : p'.asIdeal.IsPrime := p'.isPrime
   let : Algebra R
-      (((LocallyRingedSpace.Γ.rightOp ⋙ Spec.toLocallyRingedSpace).obj Z).presheaf.stalk p') :=
-    (StructureSheaf.toStalk R p').hom.toAlgebra
+      (((AlgebraicGeometry.LocallyRingedSpace.Γ.rightOp ⋙ AlgebraicGeometry.Spec.toLocallyRingedSpace).obj Z).presheaf.stalk p') :=
+    (AlgebraicGeometry.StructureSheaf.toStalk R p').hom.toAlgebra
   let : IsLocalization.AtPrime specStalk p'.asIdeal :=
-    StructureSheaf.IsLocalization.to_stalk (R := R) p'
+    AlgebraicGeometry.StructureSheaf.IsLocalization.to_stalk (R := R) p'
   have hRel : p'.asIdeal = Ideal.comap eR.symm.toRingHom (Z.toΓSpec.base x).asIdeal := by
     ext
     rfl
   let : Algebra R (Z.presheaf.stalk x) :=
     ((Z.presheaf.Γgerm x).hom.comp eR.symm.toRingHom).toAlgebra
-  let : Algebra R (((𝟭 LocallyRingedSpace).obj Z).presheaf.stalk x) :=
-    (show R →+* (((𝟭 LocallyRingedSpace).obj Z).presheaf.stalk x) from
+  let : Algebra R (((𝟭 AlgebraicGeometry.LocallyRingedSpace).obj Z).presheaf.stalk x) :=
+    (show R →+* (((𝟭 AlgebraicGeometry.LocallyRingedSpace).obj Z).presheaf.stalk x) from
       (Z.presheaf.Γgerm x).hom.comp eR.symm.toRingHom).toAlgebra
   let : IsLocalization p'.asIdeal.primeCompl (Z.presheaf.stalk x) :=
     isLocalization_of_ringEquiv_domain eR _ (Z.presheaf.Γgerm x).hom hLoc p'.asIdeal hRel
   let : IsLocalization p'.asIdeal.primeCompl
-      (((𝟭 LocallyRingedSpace).obj Z).presheaf.stalk x) := by
+      (((𝟭 AlgebraicGeometry.LocallyRingedSpace).obj Z).presheaf.stalk x) := by
     change IsLocalization p'.asIdeal.primeCompl (Z.presheaf.stalk x)
     infer_instance
   have hunit :
-      ((identityToΓSpec.app Z).stalkMap x).hom.comp (algebraMap R specStalk) =
+      ((AlgebraicGeometry.identityToΓSpec.app Z).stalkMap x).hom.comp (algebraMap R specStalk) =
         algebraMap R (Z.presheaf.stalk x) := by
-    have hh : StructureSheaf.toStalk R p' ≫
-        (identityToΓSpec.app Z).stalkMap x = CommRingCat.ofHom (Z.presheaf.Γgerm x).hom := by
-      convert LocallyRingedSpace.toStalk_stalkMap_toΓSpec (X := Z) x using 1
+    have hh : AlgebraicGeometry.StructureSheaf.toStalk R p' ≫
+        (AlgebraicGeometry.identityToΓSpec.app Z).stalkMap x = CommRingCat.ofHom (Z.presheaf.Γgerm x).hom := by
+      convert AlgebraicGeometry.LocallyRingedSpace.toStalk_stalkMap_toΓSpec (X := Z) x using 1
       rfl
     exact congrArg (fun q : CommRingCat.of _ ⟶ CommRingCat.of _ => q.hom) hh
   exact (ConcreteCategory.isIso_iff_bijective _).2
@@ -1001,23 +1002,23 @@ private lemma isIso_stalkMap_identityToΓSpec_of_isLocalization (Z : LocallyRing
 /-- The canonical morphism from the restriction of an ind-quasi-affine scheme to an intersection
 of a directed family of quasi-compact opens to the spectrum of its sections is an isomorphism on
 stalks. -/
-private theorem isIso_stalkMap_identityToΓSpec_subset {X : Scheme.{u}} [IsIndQuasiAffine X]
+private theorem isIso_stalkMap_identityToΓSpec_subset {X : AlgebraicGeometry.Scheme.{u}} [IsIndQuasiAffine X]
     {J : Type u} [Nonempty J] (W : J → X.Opens) (hW : ∀ j, IsCompact (W j : Set X))
     (hdir : ∀ i j, ∃ k, (W k : Set X) ⊆ W i ∩ W j) (E : Set X) (hE : E = ⋂ j, (W j : Set X))
     (x : E) :
-    IsIso ((identityToΓSpec.app (subsetLocallyRingedSpace X.toLocallyRingedSpace E)).stalkMap
+    IsIso ((AlgebraicGeometry.identityToΓSpec.app (subsetLocallyRingedSpace X.toLocallyRingedSpace E)).stalkMap
       x) := by
   let Z := subsetLocallyRingedSpace X.toLocallyRingedSpace E
   have hEW (j : J) : E ⊆ W j := hE ▸ Set.iInter_subset _ j
   let : QuasiSeparatedSpace X := quasiSeparatedSpace_of_isIndQuasiAffine X
   let d := Scheme.sectionsRingDiagram X W
   obtain ⟨eR, heR⟩ := colimit_sectionsRing_iso_sectionsRingOnSubset X W hW hdir E hE
-  let eΓ : colimit d ≅ LocallyRingedSpace.Γ.obj (op Z) := eR
+  let eΓ : colimit d ≅ AlgebraicGeometry.LocallyRingedSpace.Γ.obj (op Z) := eR
   let p := Z.toΓSpec.base x
   let : p.asIdeal.IsPrime := p.isPrime
-  let gamma : LocallyRingedSpace.Γ.obj (op Z) →+* Z.presheaf.stalk x :=
+  let gamma : AlgebraicGeometry.LocallyRingedSpace.Γ.obj (op Z) →+* Z.presheaf.stalk x :=
     (Z.presheaf.Γgerm x).hom
-  let rho : (colimit d : CommRingCat) →+* LocallyRingedSpace.Γ.obj (op Z) := eΓ.hom.hom
+  let rho : (colimit d : CommRingCat) →+* AlgebraicGeometry.LocallyRingedSpace.Γ.obj (op Z) := eΓ.hom.hom
   let fC := gamma.comp rho
   let pC : Ideal ((colimit d : CommRingCat) : Type u) := Ideal.comap rho p.asIdeal
   let : pC.IsPrime := Ideal.comap_isPrime rho p.asIdeal
@@ -1026,19 +1027,19 @@ private theorem isIso_stalkMap_identityToΓSpec_subset {X : Scheme.{u}} [IsIndQu
     refine isLocalization_of_filtered_colimit (F := d) (fun i j ↦ ?_) pC fC fun j ↦ ?_
     · obtain ⟨k, hk⟩ := hdir i.val j.val
       exact ⟨⟨k⟩, (Set.subset_inter_iff.mp hk).1, (Set.subset_inter_iff.mp hk).2⟩
-    · have hmapj : rho.comp (colimit.ι d j).hom = (X.stageToSubset W E hEW j).hom :=
+    · have hmapj : rho.comp (colimit.ι d j).hom = ((AlgebraicGeometry.Scheme.stageToSubset X W E hEW j)).hom :=
         congrArg CommRingCat.Hom.hom (heR j)
       refine isLocalization_stalk_of_stage W hW E hEW j x _ (congrArg gamma.comp hmapj)
         (pC.comap (colimit.ι d j).hom) (Ideal.comap_isPrime _ pC) ?_
       ext r
-      have hr : rho ((colimit.ι d j).hom r) = (X.stageToSubset W E hEW j).hom r :=
+      have hr : rho ((colimit.ι d j).hom r) = ((AlgebraicGeometry.Scheme.stageToSubset X W E hEW j)).hom r :=
         RingHom.congr_fun hmapj r
       change rho ((colimit.ι d j).hom r) ∈ p.asIdeal ↔ _
       rw [hr]
       exact Iff.of_eq (congrArg (fun q ↦ r ∈ q.asIdeal)
         (Scheme.spec_stageToSubset_base_toΓSpec W E hEW j x))
   let eΓR := eΓ.commRingCatIsoToRingEquiv
-  have hr (r : LocallyRingedSpace.Γ.obj (op Z)) : rho (eΓR.symm r) = r := eΓR.apply_symm_apply r
+  have hr (r : AlgebraicGeometry.LocallyRingedSpace.Γ.obj (op Z)) : rho (eΓR.symm r) = r := eΓR.apply_symm_apply r
   have hQ : p.asIdeal = Ideal.comap eΓR.symm.toRingHom pC := by
     ext r
     change r ∈ p.asIdeal ↔ rho (eΓR.symm r) ∈ p.asIdeal
@@ -1053,13 +1054,13 @@ private theorem isIso_stalkMap_identityToΓSpec_subset {X : Scheme.{u}} [IsIndQu
 /-- For an upward directed family of quasi-compact opens, two points of stages which are the
 canonical images of the stage coordinates of one point of the spectrum of the functions on the
 intersection are the same point of the scheme. -/
-private lemma Scheme.val_eq_of_spec_stageToSubset_base_eq {X : Scheme.{u}} [IsIndQuasiAffine X]
+private lemma Scheme.val_eq_of_spec_stageToSubset_base_eq {X : AlgebraicGeometry.Scheme.{u}} [IsIndQuasiAffine X]
     {J : Type u} [Nonempty J] (W : J → X.Opens) (hW : ∀ j, IsCompact (W j : Set X))
     (hdir : ∀ i j, ∃ k, (W k : Set X) ⊆ W i ∩ W j) (E : Set X) (hEq : E = ⋂ j, (W j : Set X))
     (hE : ∀ j, E ⊆ W j) (hup : ∀ i j, ∃ k, W i ≤ W k ∧ W j ≤ W k)
-    {y : Spec (X.sectionsRingOnSubset E)} {i j : J} {xi : W i} {xj : W j}
-    (hi : (W i).toSpecΓ.base xi = (Scheme.Spec.map (X.stageToSubset W E hE ⟨i⟩).op).base y)
-    (hj : (W j).toSpecΓ.base xj = (Scheme.Spec.map (X.stageToSubset W E hE ⟨j⟩).op).base y) :
+    {y : AlgebraicGeometry.Spec ((sectionsRingOnSubset X E))} {i j : J} {xi : W i} {xj : W j}
+    (hi : (W i).toSpecΓ.base xi = (AlgebraicGeometry.Scheme.Spec.map ((stageToSubset X W E hE ⟨i⟩)).op).base y)
+    (hj : (W j).toSpecΓ.base xj = (AlgebraicGeometry.Scheme.Spec.map ((stageToSubset X W E hE ⟨j⟩)).op).base y) :
     xi.val = xj.val := by
   obtain ⟨k, hik, hjk⟩ := hup i j
   exact val_eq_of_toSpecΓ_base_eq (hW k) (x := ⟨xi.val, hik xi.property⟩) (y :=
@@ -1070,13 +1071,13 @@ private lemma Scheme.val_eq_of_spec_stageToSubset_base_eq {X : Scheme.{u}} [IsIn
 /-- For an upward directed family of quasi-compact opens, a point of the spectrum of the functions
 on the intersection whose coordinate at one stage is the canonical image of a point of the
 intersection is the canonical image of that point. -/
-private lemma Scheme.exists_toΓSpec_eq_of_spec_stageToSubset_base {X : Scheme.{u}}
+private lemma Scheme.exists_toΓSpec_eq_of_spec_stageToSubset_base {X : AlgebraicGeometry.Scheme.{u}}
     [IsIndQuasiAffine X]
     {J : Type u} [Nonempty J] (W : J → X.Opens) (hW : ∀ j, IsCompact (W j : Set X))
     (hdir : ∀ i j, ∃ k, (W k : Set X) ⊆ W i ∩ W j) (E : Set X) (hEq : E = ⋂ j, (W j : Set X))
     (hE : ∀ j, E ⊆ W j) (hup : ∀ i j, ∃ k, W i ≤ W k ∧ W j ≤ W k)
-    (y : Spec (X.sectionsRingOnSubset E)) (j₀ : J) (x₀ : W j₀)
-    (hx₀ : (W j₀).toSpecΓ.base x₀ = (Scheme.Spec.map (X.stageToSubset W E hE ⟨j₀⟩).op).base y)
+    (y : AlgebraicGeometry.Spec ((sectionsRingOnSubset X E))) (j₀ : J) (x₀ : W j₀)
+    (hx₀ : (W j₀).toSpecΓ.base x₀ = (AlgebraicGeometry.Scheme.Spec.map ((stageToSubset X W E hE ⟨j₀⟩)).op).base y)
     (hx₀E : x₀.val ∈ E) :
     ∃ x : E, (subsetLocallyRingedSpace X.toLocallyRingedSpace E).toΓSpec.base x = y := by
   have := quasiSeparatedSpace_of_isIndQuasiAffine X
@@ -1094,12 +1095,12 @@ private lemma Scheme.exists_toΓSpec_eq_of_spec_stageToSubset_base {X : Scheme.{
 /-- The spectrum of a stage map pulls back the canonical image of a subset of the intersection
 of a directed family of quasi-compact opens to its canonical image in the spectrum of the
 functions on the intersection. -/
-private lemma Scheme.preimage_spec_stageToSubset_base_image_toSpecΓ {X : Scheme.{u}}
+private lemma Scheme.preimage_spec_stageToSubset_base_image_toSpecΓ {X : AlgebraicGeometry.Scheme.{u}}
     [IsIndQuasiAffine X] {J : Type u} [Nonempty J] (W : J → X.Opens)
     (hW : ∀ j, IsCompact (W j : Set X)) (hdir : ∀ i j, ∃ k, (W k : Set X) ⊆ W i ∩ W j)
     (E : Set X) (hEq : E = ⋂ j, (W j : Set X)) (hE : ∀ j, E ⊆ W j) (j : J) {O : Set X}
     (hOE : O ⊆ E) :
-    (Scheme.Spec.map (X.stageToSubset W E hE ⟨j⟩).op).base ⁻¹'
+    (AlgebraicGeometry.Scheme.Spec.map ((stageToSubset X W E hE ⟨j⟩)).op).base ⁻¹'
         ((W j).toSpecΓ.base '' {x : W j | (x : X) ∈ O}) =
       (subsetLocallyRingedSpace X.toLocallyRingedSpace E).toΓSpec.base ''
         {x : E | (x : X) ∈ O} := by
@@ -1125,7 +1126,7 @@ private lemma Scheme.preimage_spec_stageToSubset_base_image_toSpecΓ {X : Scheme
 
 /-- The canonical map from a subset contained in each member of a family of quasi-compact opens of
 an ind-quasi-affine scheme to the spectrum of its functions is injective. -/
-private lemma Scheme.toΓSpec_base_injective_subset {X : Scheme.{u}} [IsIndQuasiAffine X]
+private lemma Scheme.toΓSpec_base_injective_subset {X : AlgebraicGeometry.Scheme.{u}} [IsIndQuasiAffine X]
     {J : Type u}
     (W : J → X.Opens) (hW : ∀ j, IsCompact (W j : Set X)) (E : Set X) (hE : ∀ j, E ⊆ W j)
     (j : J) :
@@ -1134,7 +1135,7 @@ private lemma Scheme.toΓSpec_base_injective_subset {X : Scheme.{u}} [IsIndQuasi
   exact Subtype.ext <| val_eq_of_toSpecΓ_base_eq (hW j) (x := ⟨x.val, hE j x.property⟩)
     (y := ⟨y.val, hE j y.property⟩)
     ((Scheme.spec_stageToSubset_base_toΓSpec W E hE ⟨j⟩ x).symm.trans
-      ((congrArg (fun z ↦ (Scheme.Spec.map (X.stageToSubset W E hE ⟨j⟩).op).base z) hxy).trans
+      ((congrArg (fun z ↦ (AlgebraicGeometry.Scheme.Spec.map ((stageToSubset X W E hE ⟨j⟩)).op).base z) hxy).trans
         (Scheme.spec_stageToSubset_base_toΓSpec W E hE ⟨j⟩ y)))
 
 /-- A map from a subspace `E ⊆ U` onto a subset `S` is open into `S` as soon as, after a
@@ -1166,13 +1167,13 @@ quasi-compact opens in that spectrum.  Each comparison map to the spectrum of a
 stage is the spectrum of the restriction map of functions from that stage. -/
 @[stacks 0API "intersection_embedding"]
 theorem exists_iInter_iso_iInter_in_specΓ
-    {X : Scheme.{u}} [AlgebraicGeometry.IsIndQuasiAffine X]
+    {X : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsIndQuasiAffine X]
     {I : Type v} [Nonempty I] (U : I → X.Opens)
     (hU : ∀ i, IsCompact (U i : Set X)) :
     let E : Set X := ⋂ i, (U i : Set X)
     let Z := subsetLocallyRingedSpace X.toLocallyRingedSpace E
-    let Y := Spec.toLocallyRingedSpace.obj (op (LocallyRingedSpace.Γ.obj (op Z)))
-    ∃ (p : ∀ i, Y ⟶ Spec.toLocallyRingedSpace.obj (op Γ(X, U i)))
+    let Y := AlgebraicGeometry.Spec.toLocallyRingedSpace.obj (op (AlgebraicGeometry.LocallyRingedSpace.Γ.obj (op Z)))
+    ∃ (p : ∀ i, Y ⟶ AlgebraicGeometry.Spec.toLocallyRingedSpace.obj (op Γ(X, U i)))
       (V : I → Opens Y),
       (∀ i, IsCompact (V i : Set Y)) ∧
       (∀ i, (V i : Set Y) = (p i).base ⁻¹' Set.range (U i).toSpecΓ.base) ∧
@@ -1182,15 +1183,15 @@ theorem exists_iInter_iso_iInter_in_specΓ
         (p i).base ⁻¹' ((U i).toSpecΓ.base ''
           {x : U i | (x : X) ∈ W}) =
         Z.toΓSpec.base '' {x : E | (x : X) ∈ W}) ∧
-      (∀ i, p i = (Scheme.Spec.map (X.openToSubset (U i) E
-        (Set.iInter_subset (fun k ↦ (U k : Set X)) i)).op).toLRSHom) ∧
+      (∀ i, p i = (AlgebraicGeometry.Scheme.Spec.map ((AlgebraicGeometry.Scheme.openToSubset X (U i) E
+        (Set.iInter_subset (fun k ↦ (U k : Set X)) i))).op).toLRSHom) ∧
       ∃ e : Z ≅ subsetLocallyRingedSpace Y (⋂ i, (V i : Set Y)),
           e.hom.toHom ≫ ofSubset Y (⋂ i, (V i : Set Y)) =
-            (identityToΓSpec.app Z).toHom := by
+            (AlgebraicGeometry.identityToΓSpec.app Z).toHom := by
   classical
   let E : Set X := ⋂ i, (U i : Set X)
   let Z := subsetLocallyRingedSpace X.toLocallyRingedSpace E
-  let Y := Spec.toLocallyRingedSpace.obj (op (LocallyRingedSpace.Γ.obj (op Z)))
+  let Y := AlgebraicGeometry.Spec.toLocallyRingedSpace.obj (op (AlgebraicGeometry.LocallyRingedSpace.Γ.obj (op Z)))
   let J : Type u := compactOpenNeighborhoods E
   let W : J → X.Opens := fun j => j.val
   have hJne : Nonempty J := compactOpenNeighborhoods_nonempty U hU E rfl
@@ -1202,10 +1203,10 @@ theorem exists_iInter_iso_iInter_in_specΓ
   have hJup (i j : J) : ∃ k : J, W i ≤ W k ∧ W j ≤ W k :=
     ⟨⟨W i ⊔ W j, (hW i).union (hW j), fun _ hx ↦ Or.inl (hEW i hx)⟩, le_sup_left, le_sup_right⟩
   let ji (i : I) : J := ⟨U i, hU i, fun _ hx ↦ Set.mem_iInter.mp hx i⟩
-  let p (i : I) : Y ⟶ Spec.toLocallyRingedSpace.obj (op Γ(X, U i)) :=
-    (Scheme.Spec.map (X.stageToSubset W E hEW ⟨ji i⟩).op).toLRSHom
+  let p (i : I) : Y ⟶ AlgebraicGeometry.Spec.toLocallyRingedSpace.obj (op Γ(X, U i)) :=
+    (AlgebraicGeometry.Scheme.Spec.map ((AlgebraicGeometry.Scheme.stageToSubset X W E hEW ⟨ji i⟩)).op).toLRSHom
   have hrange (i : I) : IsOpen (Set.range (U i).toSpecΓ.base) := by
-    let : IsOpenImmersion (U i).toSpecΓ :=
+    let : AlgebraicGeometry.IsOpenImmersion (U i).toSpecΓ :=
       isOpenImmersion_toSpecΓ_of_isIndQuasiAffine X (U i) (hU i)
     exact (U i).toSpecΓ.isOpenEmbedding.isOpen_range
   let V (i : I) : Opens Y :=
@@ -1230,10 +1231,10 @@ theorem exists_iInter_iso_iInter_in_specΓ
       let : CompactSpace (U i) := isCompact_iff_compactSpace.mp (hU i)
       rw [← Set.image_univ]
       exact isCompact_univ.image ((U i).toSpecΓ.base.hom.continuous_toFun)
-    exact (inferInstance : QuasiCompact (Scheme.Spec.map
-      (X.stageToSubset W E hEW ⟨ji i⟩).op)).isCompact_preimage _ (hrange i) hCompactImage
+    exact (inferInstance : AlgebraicGeometry.QuasiCompact (AlgebraicGeometry.Scheme.Spec.map
+      ((AlgebraicGeometry.Scheme.stageToSubset X W E hEW ⟨ji i⟩)).op)).isCompact_preimage _ (hrange i) hCompactImage
   · let S : Set Y := ⋂ i, (V i : Set Y)
-    have hfS (z : Z) : (identityToΓSpec.app Z).base z ∈ S := by
+    have hfS (z : Z) : (AlgebraicGeometry.identityToΓSpec.app Z).base z ∈ S := by
       refine Set.mem_iInter.mpr fun i ↦ ?_
       change (p i).base (Z.toΓSpec.base z) ∈ Set.range (U i).toSpecΓ.base
       rw [hcompat i z]
@@ -1250,7 +1251,7 @@ nonempty family of quasi-compact opens in an ind-quasi-affine scheme to the spec
 global sections sends subsets which are open in the ambient scheme to open subsets. -/
 @[stacks 0API "open_image"]
 theorem isOpen_image_toΓSpec_of_isOpen
-    (X : Scheme.{u}) [AlgebraicGeometry.IsIndQuasiAffine X]
+    (X : AlgebraicGeometry.Scheme.{u}) [AlgebraicGeometry.IsIndQuasiAffine X]
     {I : Type v} [Nonempty I] (U : I → X.Opens)
     (hU : ∀ i, IsCompact (U i : Set X))
     (E W : Set X) (hE : E = ⋂ i, (U i : Set X))
@@ -1269,3 +1270,4 @@ theorem isOpen_image_toΓSpec_of_isOpen
     (hW.preimage (U i).ι.continuous)).preimage ((p i).toHom.base).hom.continuous
 
 end AlgebraicGeometry
+end Stacks

@@ -55,9 +55,11 @@ therefore lists the differential graded algebra axioms individually rather than 
 * [Stacks Project, Tag 0F4I](https://stacks.math.columbia.edu/tag/0F4I)
 -/
 
+namespace Stacks
 @[expose] public section
 
 namespace DividedPowers.TateResolution
+open scoped _root_.DividedPowers
 
 universe u v w t
 
@@ -211,3 +213,4 @@ end SetVariable
 end DividedPowers.TateResolution
 
 end
+end Stacks

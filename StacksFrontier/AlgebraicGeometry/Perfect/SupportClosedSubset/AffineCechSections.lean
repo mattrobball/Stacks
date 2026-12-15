@@ -138,7 +138,7 @@ public abbrev resCech (T : Finset (Fin c)) :
     letI := modCechOpen f V F T
     Γ(F, V) →ₗ[Γ(X, V)] Γ(F, cechOpen f V T) :=
   letI := modCechOpen f V F T
-  Scheme.Modules.restrictionLinearMap F (homOfLE (cechOpen_le f V T))
+  AlgebraicGeometry.Scheme.Modules.restrictionLinearMap F (homOfLE (cechOpen_le f V T))
 
 include hV in
 /-- **Stacks 01P7 at a Čech open.**  On an affine open, restriction of the sections of a
@@ -146,7 +146,7 @@ quasi-coherent module to the open attached to `T` is localization at `∏_{i ∈
 public theorem isLocalizedModule_resCech (T : Finset (Fin c)) :
     letI := modCechOpen f V F T
     IsLocalizedModule (Cech.cechSub (eqn f V) T) (resCech f V F T) :=
-  isLocalizedModule_restriction_basicOpen_of_qcqs F hV.isCompact hV.isQuasiSeparated _
+  AlgebraicGeometry.isLocalizedModule_restriction_basicOpen_of_qcqs F hV.isCompact hV.isQuasiSeparated _
 
 /-- **The sections of a quasi-coherent module over a Čech open of an affine open are the Čech
 localization of its sections over that affine open.** -/
@@ -315,7 +315,7 @@ the corresponding strictly increasing tuple. -/
 public def ordCochainToCechTerm (p : ℕ)
     (s : CechCochains.OrdCochain (fun i => V ⊓ X.basicOpen (f i))
       (Scheme.Modules.presheaf F) p) :
-    Cech.cechTerm (eqn f V) Γ(F, V) (p + 1) :=
+    Root.Cech.cechTerm (eqn f V) Γ(F, V) (p + 1) :=
   ∑ σ : CechCochains.OrdIndex (I := Fin c) p,
     DirectSum.lof Γ(X, V) {t : Finset (Fin c) // t.card = p + 1}
       (fun t => Cech.cechMod (eqn f V) Γ(F, V) t.val) (ordIdx p σ)
@@ -341,7 +341,7 @@ public theorem cechComponent_ordCochainToCechTerm (p : ℕ)
 /-- **The degreewise comparison** `Č^p_ord(V) ≅ C^{p+1}(f|_V; Γ(ℱ, V))`. -/
 public def ordCochainEquivCechTerm (p : ℕ) :
     CechCochains.OrdCochain (fun i => V ⊓ X.basicOpen (f i)) (Scheme.Modules.presheaf F) p
-      ≃+ Cech.cechTerm (eqn f V) Γ(F, V) (p + 1) :=
+      ≃+ Root.Cech.cechTerm (eqn f V) Γ(F, V) (p + 1) :=
   AddEquiv.mk'
     { toFun := ordCochainToCechTerm f V F hV p
       invFun := fun x σ => (sectionsEquivOfEq f V F hV (ordIdx p σ).val
@@ -459,7 +459,7 @@ variable (D : Stacks.Perfect.ExtendedAlternatingCech.ExtendedAlternatingCechData
 /-- The degree-zero term of the algebraic Čech complex is its single summand. -/
 public def cechTermZeroIdx :
     Cech.cechMod (eqn f V) Γ(F, V) (default : {t : Finset (Fin c) // t.card = 0}).val
-      ≃+ Cech.cechTerm (eqn f V) Γ(F, V) 0 :=
+      ≃+ Root.Cech.cechTerm (eqn f V) Γ(F, V) 0 :=
   ((LinearEquiv.piUnique (R := Γ(X, V))
       (fun t : {t : Finset (Fin c) // t.card = 0} =>
         Cech.cechMod (eqn f V) Γ(F, V) t.val)).symm.trans
@@ -495,7 +495,7 @@ public def zeroAppEquiv : Γ(D.complex.X 0, V) ≃+ Γ(F, V) where
 
 /-- **The degree-zero comparison**: the sections of the degree-zero term over `V` are the
 degree-zero term of the algebraic Čech complex. -/
-public def zeroEquiv : Γ(D.complex.X 0, V) ≃+ Cech.cechTerm (eqn f V) Γ(F, V) 0 :=
+public def zeroEquiv : Γ(D.complex.X 0, V) ≃+ Root.Cech.cechTerm (eqn f V) Γ(F, V) 0 :=
   ((zeroAppEquiv f V F D).trans
     (sectionsEquivOfEq f V F hV (default : {t : Finset (Fin c) // t.card = 0}).val
       (cechOpen_of_card_zero f V
@@ -557,24 +557,24 @@ public theorem ordCochainToCechTerm_differential_zero (x : Γ(D.complex.X 0, V))
 /-- The degreewise comparison of the complex of sections over `V` with the algebraic Čech
 complex: `Γ(ℱ, V)` in degree zero, and the ordered Čech cochains in positive degrees. -/
 public def complexXIso : ∀ n : ℕ,
-    (((ExtendedAlternatingCech.moduleSectionsFunctor V).mapHomologicalComplex
+    (((AlgebraicGeometry.ExtendedAlternatingCech.moduleSectionsFunctor V).mapHomologicalComplex
       (ComplexShape.up ℕ)).obj D.complex).X n ≅
       (((forget₂ (ModuleCat.{u} Γ(X, V)) AddCommGrpCat.{u}).mapHomologicalComplex
-        (ComplexShape.up ℕ)).obj (_root_.Cech.cechComplex (eqn f V) Γ(F, V))).X n
+        (ComplexShape.up ℕ)).obj (Root.Cech.cechComplex (eqn f V) Γ(F, V))).X n
   | 0 => (zeroEquiv f V F hV D).toAddCommGrpIso
   | (p + 1) => ((D.sectionsIso p V).trans (ordCochainEquivCechTerm f V F hV p)).toAddCommGrpIso
 
 /-- **The complex of sections over an affine open is the algebraic extended alternating Čech
 complex of the restricted equations with coefficients in the sections of `ℱ`.** -/
 public def complexIso :
-    ((ExtendedAlternatingCech.moduleSectionsFunctor V).mapHomologicalComplex
+    ((AlgebraicGeometry.ExtendedAlternatingCech.moduleSectionsFunctor V).mapHomologicalComplex
       (ComplexShape.up ℕ)).obj D.complex ≅
       ((forget₂ (ModuleCat.{u} Γ(X, V)) AddCommGrpCat.{u}).mapHomologicalComplex
-        (ComplexShape.up ℕ)).obj (_root_.Cech.cechComplex (eqn f V) Γ(F, V)) :=
+        (ComplexShape.up ℕ)).obj (Root.Cech.cechComplex (eqn f V) Γ(F, V)) :=
   HomologicalComplex.Hom.isoOfComponents (complexXIso f V F hV D) (by
     rintro i j (rfl : i + 1 = j)
     rw [Functor.mapHomologicalComplex_obj_d, Functor.mapHomologicalComplex_obj_d,
-      _root_.Cech.cechComplex_d]
+      Root.Cech.cechComplex_d]
     refine AddCommGrpCat.hom_ext (AddMonoidHom.ext fun x => ?_)
     cases i with
     | zero => exact (ordCochainToCechTerm_differential_zero f V F hV D x).symm

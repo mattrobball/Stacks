@@ -94,9 +94,10 @@ which applies only to a point already known to be cut out by a linear functional
 * [Stacks Project, Tag 054J](https://stacks.math.columbia.edu/tag/054J)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open AlgebraicGeometry CategoryTheory TopologicalSpace
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.TopologicalSpace
 open Stacks.AlgebraicGeometry.ProjShared
 
 namespace AlgebraicGeometry.ProjectiveSpaceOfModule
@@ -236,7 +237,7 @@ public theorem topologicalKrullDim_secantDirections_le [IsAlgClosed k] [FiniteDi
       LocallyOfFiniteType.isLocallyNoetherian (projectiveSpaceOfModuleToSpec k V)
     have : CompactSpace (projectiveSpaceOfModule k V) :=
       QuasiCompact.compactSpace_of_compactSpace (projectiveSpaceOfModuleToSpec k V)
-    have : IsNoetherian (projectiveSpaceOfModule k V) := {}
+    have : AlgebraicGeometry.IsNoetherian (projectiveSpaceOfModule k V) := {}
     have : NoetherianSpace (projectionDomain k V (pointSubmodule k V x)).toScheme :=
       (projectionDomain k V (pointSubmodule k V x)).ι.isOpenEmbedding.isInducing.noetherianSpace
     have hmain := topologicalKrullDim_closure_image_le k
@@ -430,3 +431,4 @@ public theorem exists_isOpen_nonempty_forall_eq_of_isIrreducible [IsAlgClosed k]
 end AlgebraicGeometry.ProjectiveSpaceOfModule
 
 end
+end Stacks

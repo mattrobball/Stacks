@@ -119,17 +119,19 @@ form carries its own.
 * [Stacks Project, Tag 05VQ](https://stacks.math.columbia.edu/tag/05VQ)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u m v w t
 
 attribute [local instance] FinallySmall.preservesColimitsOfShape_of_isFiltered
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
   {X Y : AlgebraicSpaces B S hS}
 
 /-! ### The comparison of geometric stalks -/
@@ -329,7 +331,7 @@ theorem etaleLocalRingGerm_baseChange (f : X ⟶ Y) (hf : IsClosedImmersion B S 
     (rr : (structurePresheaf B S hS Y.obj).obj (op V.chart)) :
     etaleLocalRingGerm B S hS X.obj x
         (op ((SmallEtaleNeighborhood.baseChange B S hS f hf.rep x).obj V))
-        ((Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map
+        ((AlgebraicGeometry.Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map
           (hf.rep.snd V.chart.obj.hom)).op).hom rr) =
       etaleLocalRingMap X.property f.hom x
         (etaleLocalRingGerm B S hS Y.obj (geometricPointMap f.hom x) (op V) rr) := by
@@ -366,7 +368,7 @@ theorem geometricStalkPushforwardMap_germ_smul (f : X ⟶ Y)
     (etaleLocalRingGerm_baseChange B S hS f hf x V rr))
   exact geometricModuleStalkGerm_smul B S hS X x G
     ((SmallEtaleNeighborhood.baseChange B S hS f hf.rep x).obj V)
-    ((Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map
+    ((AlgebraicGeometry.Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map
       (hf.rep.snd V.chart.obj.hom)).op).hom rr) s
 
 /-- **The comparison of geometric stalks is semilinear.** For every `r` in the étale local ring
@@ -392,7 +394,7 @@ theorem geometricStalkPushforwardMap_smul (f : X ⟶ Y)
     (geometricPointMap f.hom x) (chartDirectImage B S hS f hf G) z
   obtain ⟨W, k₁, k₂, -⟩ := IsCofilteredOrEmpty.cone_objs N₁.unop V₂
   have hr : etaleLocalRingGerm B S hS Y.obj (geometricPointMap f.hom x) (op W)
-      ((Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map
+      ((AlgebraicGeometry.Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map
         ((SmallEtale.toOver B S hS Y.obj).map k₁.hom)).op).hom a) = r :=
     (congrArg (fun φ => φ a) (etaleLocalRingGerm_comp_map B S hS k₁)).trans hNa
   have hz : geometricModuleStalkGerm B S hS Y (geometricPointMap f.hom x)
@@ -479,3 +481,4 @@ theorem geometricLength_chartDirectImage_iff (f : X ⟶ Y)
 end AlgebraicGeometry.Space
 
 end
+end Stacks

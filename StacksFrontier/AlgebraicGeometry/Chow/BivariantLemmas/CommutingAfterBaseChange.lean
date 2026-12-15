@@ -329,7 +329,7 @@ bundle (Stacks 0FBK with Stacks 0FBJ), which commutes with every class (Stacks 0
 theorem commutesAfterBaseChange_virtualNormalGysinClass {Z : Scheme.{u}} (sZ : Z ⟶ C.S)
     [LocallyOfFiniteType sZ] (i : Z ⟶ X) [IsClosedImmersion i] (hi : i ≫ sX = sZ)
     (𝒩 : VirtualNormalBundle i) (r : ℕ)
-    [SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} 𝒩.bundle r] :
+    [AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} 𝒩.bundle r] :
     (virtualNormalBundleClass C sZ sX i hi 𝒩 r).CommutesAfterBaseChange := fun _ h _ ↦ by
   rw [bivariantRestriction_virtualNormalGysinClass]
   exact virtualNormalBundleClass_commutesWithEveryClass C _ _ _ _ r _
@@ -368,39 +368,39 @@ open immersion `j : Y_{w'} ⟶ Y` (Stacks 0B78), read as a class for `X_w ⟶ X 
 (Stacks 0EPK) along the inclusion `ι : X_w ⟶ X`, which is a closed immersion. Its restriction to
 `X_w` (Stacks 0FDZ) is `b`, and its restriction to every other connected component vanishes. -/
 def bivariantComponentExtension
-    (b : BivariantClass C (gysinSystemOfInvertible C) ((X.connectedComponentOpens w).ι ≫ sX)
-      ((Y.connectedComponentOpens (f.continuous.connectedComponentsMap w)).ι ≫ sY)
-      (f.resConnectedComponent w) (f.resConnectedComponent_comp_ι_comp hf w) n) :
+    (b : BivariantClass C (gysinSystemOfInvertible C) (((AlgebraicGeometry.Scheme.connectedComponentOpens X w)).ι ≫ sX)
+      (((AlgebraicGeometry.Scheme.connectedComponentOpens Y (f.continuous.connectedComponentsMap w))).ι ≫ sY)
+      ((AlgebraicGeometry.Scheme.Hom.resConnectedComponent f w)) ((_root_.Stacks.AlgebraicGeometry.Scheme.Hom.resConnectedComponent_comp_ι_comp f) hf w) n) :
     BivariantClass C (gysinSystemOfInvertible C) sX sY f hf n :=
-  bivariantProperPushforwardOfInvertible C ((X.connectedComponentOpens w).ι ≫ sX) sX sY
-    (X.connectedComponentOpens w).ι f rfl hf n
-    (bivariantTransport C (gysinSystemOfInvertible C) ((X.connectedComponentOpens w).ι ≫ sX)
-      ((X.connectedComponentOpens w).ι ≫ sX) sY
-      (f.resConnectedComponent w ≫
-        (Y.connectedComponentOpens (f.continuous.connectedComponentsMap w)).ι)
-      (comp_comp_structureMorphism_eq (f.resConnectedComponent_comp_ι_comp hf w) rfl)
-      ((X.connectedComponentOpens w).ι ≫ f) (comp_comp_structureMorphism_eq rfl hf)
+  bivariantProperPushforwardOfInvertible C (((AlgebraicGeometry.Scheme.connectedComponentOpens X w)).ι ≫ sX) sX sY
+    ((AlgebraicGeometry.Scheme.connectedComponentOpens X w)).ι f rfl hf n
+    (bivariantTransport C (gysinSystemOfInvertible C) (((AlgebraicGeometry.Scheme.connectedComponentOpens X w)).ι ≫ sX)
+      (((AlgebraicGeometry.Scheme.connectedComponentOpens X w)).ι ≫ sX) sY
+      ((AlgebraicGeometry.Scheme.Hom.resConnectedComponent f w) ≫
+        ((AlgebraicGeometry.Scheme.connectedComponentOpens Y (f.continuous.connectedComponentsMap w))).ι)
+      (comp_comp_structureMorphism_eq ((_root_.Stacks.AlgebraicGeometry.Scheme.Hom.resConnectedComponent_comp_ι_comp f) hf w) rfl)
+      (((AlgebraicGeometry.Scheme.connectedComponentOpens X w)).ι ≫ f) (comp_comp_structureMorphism_eq rfl hf)
       (Iso.refl _)
-      (by rw [Iso.refl_hom, Category.id_comp, Scheme.Hom.resConnectedComponent_comp_ι]) n
+      (by rw [Iso.refl_hom, Category.id_comp, AlgebraicGeometry.Scheme.Hom.resConnectedComponent_comp_ι]) n
       (gysinSystemOfInvertible_isNaturalUnderBaseChangeIso C)
       (BivariantClass.copy C (gysinSystemOfInvertible C) _ sY rfl _ _ (add_zero n)
-        (openImmersionComposite C ((X.connectedComponentOpens w).ι ≫ sX)
-          ((Y.connectedComponentOpens (f.continuous.connectedComponentsMap w)).ι ≫ sY) sY
-          (f.resConnectedComponent w)
-          (Y.connectedComponentOpens (f.continuous.connectedComponentsMap w)).ι
-          (f.resConnectedComponent_comp_ι_comp hf w) rfl n b)))
+        (openImmersionComposite C (((AlgebraicGeometry.Scheme.connectedComponentOpens X w)).ι ≫ sX)
+          (((AlgebraicGeometry.Scheme.connectedComponentOpens Y (f.continuous.connectedComponentsMap w))).ι ≫ sY) sY
+          ((AlgebraicGeometry.Scheme.Hom.resConnectedComponent f w))
+          ((AlgebraicGeometry.Scheme.connectedComponentOpens Y (f.continuous.connectedComponentsMap w))).ι
+          ((_root_.Stacks.AlgebraicGeometry.Scheme.Hom.resConnectedComponent_comp_ι_comp f) hf w) rfl n b)))
 
 variable {C sX sY f hf w} in
 /-- A class on a connected component commuting with every class after every base change extends
 by zero to a class that does too. -/
 theorem BivariantClass.CommutesAfterBaseChange.bivariantComponentExtension
-    {b : BivariantClass C (gysinSystemOfInvertible C) ((X.connectedComponentOpens w).ι ≫ sX)
-      ((Y.connectedComponentOpens (f.continuous.connectedComponentsMap w)).ι ≫ sY)
-      (f.resConnectedComponent w) (f.resConnectedComponent_comp_ι_comp hf w) n}
+    {b : BivariantClass C (gysinSystemOfInvertible C) (((AlgebraicGeometry.Scheme.connectedComponentOpens X w)).ι ≫ sX)
+      (((AlgebraicGeometry.Scheme.connectedComponentOpens Y (f.continuous.connectedComponentsMap w))).ι ≫ sY)
+      ((AlgebraicGeometry.Scheme.Hom.resConnectedComponent f w)) ((_root_.Stacks.AlgebraicGeometry.Scheme.Hom.resConnectedComponent_comp_ι_comp f) hf w) n}
     (hb : b.CommutesAfterBaseChange) :
     (bivariantComponentExtension C sX sY f hf w b).CommutesAfterBaseChange :=
   BivariantClass.CommutesAfterBaseChange.bivariantProperPushforward C sX sY f hf (by
-    rw [bivariantTransport_refl (f.resConnectedComponent_comp_ι w)]
+    rw [bivariantTransport_refl ((AlgebraicGeometry.Scheme.Hom.resConnectedComponent_comp_ι f w))]
     exact (BivariantClass.commutesAfterBaseChange_copy _ _ _ _).2
       ((BivariantClass.commutesAfterBaseChange_copy _ _ _ _).2
         (hb.bivariantCompositeOfInvertible
@@ -412,26 +412,26 @@ theorem BivariantClass.CommutesAfterBaseChange.bivariantComponentExtension
 along the open and closed immersion `X_w ×_Y T ⟶ X ×_Y T` to its image undoes it, and restricting
 `b ∘ j^*` back to `Y_{w'}` gives `b`. -/
 theorem bivariantConnectedComponentRestriction_bivariantComponentExtension
-    (b : BivariantClass C (gysinSystemOfInvertible C) ((X.connectedComponentOpens w).ι ≫ sX)
-      ((Y.connectedComponentOpens (f.continuous.connectedComponentsMap w)).ι ≫ sY)
-      (f.resConnectedComponent w) (f.resConnectedComponent_comp_ι_comp hf w) n) :
+    (b : BivariantClass C (gysinSystemOfInvertible C) (((AlgebraicGeometry.Scheme.connectedComponentOpens X w)).ι ≫ sX)
+      (((AlgebraicGeometry.Scheme.connectedComponentOpens Y (f.continuous.connectedComponentsMap w))).ι ≫ sY)
+      ((AlgebraicGeometry.Scheme.Hom.resConnectedComponent f w)) ((_root_.Stacks.AlgebraicGeometry.Scheme.Hom.resConnectedComponent_comp_ι_comp f) hf w) n) :
     bivariantConnectedComponentRestriction C (gysinSystemOfInvertible C) sX sY f hf n
         (gysinSystemOfInvertible_isNaturalUnderOpenImmersion C)
         (bivariantComponentExtension C sX sY f hf w b) w = b := by
   refine BivariantClass.ext _ _ _ _ _ _ _ fun {S} s _ k β ↦ ?_
   rw [bivariantConnectedComponentRestriction_cap, bivariantComponentExtension,
     bivariantProperPushforwardOfInvertible_cap, bivariantProperPushforwardCap_apply]
-  set ιX := (X.connectedComponentOpens w).ι
-  set ιY := (Y.connectedComponentOpens (f.continuous.connectedComponentsMap w)).ι
-  set fw := f.resConnectedComponent w
+  set ιX := ((AlgebraicGeometry.Scheme.connectedComponentOpens X w)).ι
+  set ιY := ((AlgebraicGeometry.Scheme.connectedComponentOpens Y (f.continuous.connectedComponentsMap w))).ι
+  set fw := (AlgebraicGeometry.Scheme.Hom.resConnectedComponent f w)
   set t := s ≫ ιY
   have hc : pullback.fst (ιX ≫ f) t ≫ fw = pullback.snd (ιX ≫ f) t ≫ s := by
-    rw [← cancel_mono ιY, Category.assoc, Scheme.Hom.resConnectedComponent_comp_ι, Category.assoc]
+    rw [← cancel_mono ιY, Category.assoc, AlgebraicGeometry.Scheme.Hom.resConnectedComponent_comp_ι, Category.assoc]
     exact pullback.condition
   have hc' : (pullback.fst fw s ≫ ιX) ≫ f = pullback.snd fw s ≫ t := by
-    rw [Category.assoc, ← Scheme.Hom.resConnectedComponent_comp_ι, ← Category.assoc,
+    rw [Category.assoc, ← AlgebraicGeometry.Scheme.Hom.resConnectedComponent_comp_ι, ← Category.assoc,
       pullback.condition, Category.assoc]
-  let θ : pullback (ιX ≫ f) t ≅ pullback fw s :=
+  let θ : Limits.pullback (ιX ≫ f) t ≅ Limits.pullback fw s :=
     { hom := pullback.lift _ _ hc
       inv := pullback.lift (pullback.fst fw s) (pullback.snd fw s)
         (by rw [← Category.assoc]; exact hc')
@@ -443,9 +443,9 @@ theorem bivariantConnectedComponentRestriction_bivariantComponentExtension
         apply pullback.hom_ext
         · rw [Category.assoc, pullback.lift_fst, pullback.lift_fst, Category.id_comp]
         · rw [Category.assoc, pullback.lift_snd, pullback.lift_snd, Category.id_comp] }
-  have hθq : θ.hom ≫ opensPullbackComparison f (X.connectedComponentOpens w)
-      (Y.connectedComponentOpens (f.continuous.connectedComponentsMap w)) fw
-      (Scheme.Hom.resConnectedComponent_comp_ι f w) s =
+  have hθq : θ.hom ≫ opensPullbackComparison f ((AlgebraicGeometry.Scheme.connectedComponentOpens X w))
+      ((AlgebraicGeometry.Scheme.connectedComponentOpens Y (f.continuous.connectedComponentsMap w))) fw
+      (AlgebraicGeometry.Scheme.Hom.resConnectedComponent_comp_ι f w) s =
       bivariantPushforwardBaseChange ιX f t := by
     apply pullback.hom_ext
     · rw [Category.assoc, opensPullbackComparison_fst, bivariantPushforwardBaseChange_fst]
@@ -462,7 +462,7 @@ theorem bivariantConnectedComponentRestriction_bivariantComponentExtension
     (properPushforwardFactorsThroughRationalEquivalence_of_isIso C _ _ θ.hom hθs _),
     chowGroupRestrict_id, properChowPushforward_eq_chowPushforwardOfIso, bivariantTransport_cap,
     bivariantTransportCap_apply, chowPushforwardOfIso_comp_apply]
-  let ψ : S ≅ pullback ιY t :=
+  let ψ : S ≅ Limits.pullback ιY t :=
     { hom := pullback.lift s (𝟙 S) (Category.id_comp _).symm
       inv := pullback.snd ιY t
       hom_inv_id := pullback.lift_snd _ _ _
@@ -528,7 +528,7 @@ commutes with every class** (Stacks 0FA2 on Stacks 0FE0). -/
 theorem completedCommutesAfterBaseChange.completedCommutesWithEveryClass_restriction
     {c : completedBivariantGroup C (gysinSystemOfInvertible C) sX sY f hf}
     (hc : completedCommutesAfterBaseChange C sX sY f hf c) {Y' : Scheme.{u}} (h : Y' ⟶ Y)
-    [LocallyOfFiniteType h] [IsLocallyNoetherian Y'] [IsLocallyNoetherian (pullback f h)] :
+    [LocallyOfFiniteType h] [IsLocallyNoetherian Y'] [IsLocallyNoetherian (Limits.pullback f h)] :
     completedCommutesWithEveryClass C (pullback.fst f h ≫ sX) (h ≫ sY) (pullback.snd f h)
       (pullbackSnd_comp_structureMorphism_eq C sX sY f hf h)
       (completedBivariantRestrictionViaSequence C sX sY f hf h c) := fun n ↦ by
@@ -551,7 +551,7 @@ theorem completedCommutesAfterBaseChange_of_connectedComponent
     completedCommutesAfterBaseChange C sX sY f hf c := by
   intro n Y' h _
   have : IsLocallyNoetherian Y' := LocallyOfFiniteType.isLocallyNoetherian (h ≫ sY)
-  have : IsLocallyNoetherian (pullback f h) :=
+  have : IsLocallyNoetherian (Limits.pullback f h) :=
     LocallyOfFiniteType.isLocallyNoetherian (pullback.fst f h ≫ sX)
   set x := completedBivariantSequenceOfInvertible C sX sY f hf c n
   refine BivariantClass.commutesWithEveryClass_of_connectedComponentRestriction
@@ -624,7 +624,7 @@ theorem completedCommutesAfterBaseChange_completedFlatPullbackOfSmooth [Smooth f
     completedCommutesAfterBaseChange C sX sY f hf (completedFlatPullbackOfSmooth C sX sY f hf) :=
   fun n Y' h _ ↦ by
     have : IsLocallyNoetherian Y' := LocallyOfFiniteType.isLocallyNoetherian (h ≫ sY)
-    have : IsLocallyNoetherian (pullback f h) :=
+    have : IsLocallyNoetherian (Limits.pullback f h) :=
       LocallyOfFiniteType.isLocallyNoetherian (pullback.fst f h ≫ sX)
     rw [← completedBivariantSequenceOfInvertible_completedBivariantRestriction,
       completedBivariantRestriction_completedFlatPullbackOfSmooth]

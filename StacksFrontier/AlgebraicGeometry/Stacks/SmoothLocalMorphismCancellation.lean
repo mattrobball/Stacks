@@ -76,15 +76,17 @@ surjective and `a ≫ b` is smooth, then `b` is smooth.
 * [Stacks Project, Tag 0AHD](https://stacks.math.columbia.edu/tag/0AHD)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u w
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- The property satisfied by every morphism of algebraic spaces over `S` is smooth local on the
 source-and-target. -/
@@ -100,8 +102,9 @@ theorem isSmoothLocalOnSourceAndTarget_top :
 end AlgebraicGeometry.Space
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- Cancellation of the existential smooth-diagram criterion over a representable target. Let `P`
 cancel against `Q` for morphisms of algebraic spaces over `S`, let `f : 𝒳 ⟶ 𝒴` be a 1-morphism of
@@ -113,7 +116,7 @@ theorem hasPropertyOnSomeSmoothDiagram_of_comp_of_representableTarget
     (hcancel : ∀ {U V W : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u},
       IsAlgebraicSpace B S hS U → IsAlgebraicSpace B S hS V → IsAlgebraicSpace B S hS W →
       ∀ (p : U ⟶ V) (q : V ⟶ W), P (p ≫ q) → Q q → P p)
-    {𝒳 𝒴 : CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS)}
+    {𝒳 𝒴 : CategoryTheory.CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS)}
     (h𝒳 : IsAlgebraicStack.{u, w} B S hS 𝒳.val)
     (h𝒴 : IsAlgebraicStack.{u, w} B S hS 𝒴.val)
     (V₀ : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u) (hV₀ : IsAlgebraicSpace B S hS V₀)
@@ -124,7 +127,7 @@ theorem hasPropertyOnSomeSmoothDiagram_of_comp_of_representableTarget
   have hidsm : IsRelativelySmooth.{u, u, u + 1} B S hS (𝟙 (fibredCategory B S hS V₀)) :=
     isRelativelySmooth_id B S hS (isRepresentableByAlgebraicSpace_fibredCategory B S hS V₀ hV₀)
   have hideq : Functor.IsEquivalence
-      (CatFiberedInGroupoids.homFunctor (𝟙 (fibredCategory B S hS V₀))) := by
+      (CategoryTheory.CatFiberedInGroupoids.homFunctor (𝟙 (fibredCategory B S hS V₀))) := by
     change Functor.IsEquivalence (𝟭 _)
     infer_instance
   have hidsu := isSurjectiveOnObjects_of_isEquivalence B S hS
@@ -147,8 +150,8 @@ theorem hasPropertyOnSomeSmoothDiagram_of_comp_of_representableTarget
   have hPtop : P (hTopF ≫ hTopG) :=
     hfg U V₀ hU hV₀ a (𝟙 (fibredCategory B S hS V₀)) (hTopF ≫ hTopG) ηout hasm hidsm
       fun R hR k => isRelativelySmooth_preHom_of_isTwoFibreProduct B S hS
-        (Bicategory.isTwoFibreProduct_idCospan (f ≫ g)) hR
-        (Bicategory.toIdCospan
+        (CategoryTheory.Bicategory.isTwoFibreProduct_idCospan (f ≫ g)) hR
+        (CategoryTheory.Bicategory.toIdCospan
           (diagramCone B S hS (f ≫ g) a (𝟙 (fibredCategory B S hS V₀)) (hTopF ≫ hTopG) ηout))
         k hasm
   exact ⟨U, V₁, hU, hV₁, a, b, hTopF, ⟨ηF⟩, hasm, hasu, hbsm,
@@ -177,15 +180,15 @@ theorem hasPropertyOnSomeSmoothDiagram_of_comp
   set 𝒯 : AlgebraicStacks.{u, w} B S hS := algebraicSpaceStack.{u, w} B S hS V₀ hV₀ with h𝒯
   set t : 𝒯 ⟶ 𝒵 := Bicategory.InducedBicategory.mkHom t₀ with ht
   set A := twoFibreProductSquareAlgebraicStacks B S hS g t with hAdef
-  have hA : Bicategory.IsTwoFibreProduct A :=
+  have hA : CategoryTheory.Bicategory.IsTwoFibreProduct A :=
     isTwoFibreProduct_twoFibreProductSquareAlgebraicStacks B S hS g t
-  have hAu : Bicategory.IsTwoFibreProduct A.underlying :=
-    CatFiberedInGroupoids.isTwoFibreProduct_twoFibreProductSquare.{u, u, u + 1, u + 1} g.hom t₀
+  have hAu : CategoryTheory.Bicategory.IsTwoFibreProduct A.underlying :=
+    CategoryTheory.CatFiberedInGroupoids.isTwoFibreProduct_twoFibreProductSquare.{u, u, u + 1, u + 1} g.hom t₀
   have hpsm : IsRelativelySmooth.{u, u, u + 1} B S hS A.fst.hom :=
     isRelativelySmooth_baseChange.{u, u, u + 1} B S hS (fibredCategory B S hS V₀) 𝒵.val 𝒴.val
       t₀ g.hom A.underlying hAu ht₀sm
   have hpsu : IsSurjectiveOnObjects B S hS A.pt.val.val.p 𝒴.val.val.p
-      (CatFiberedInGroupoids.homFunctor A.fst.hom) :=
+      (CategoryTheory.CatFiberedInGroupoids.homFunctor A.fst.hom) :=
     (isSurjectiveOnObjects_iff_isRelativelySurjective.{u, u, u + 1, u} B S hS A.fst.hom
       hpsm.1).2
       (hasRelativeProperty_baseChange.{u, u, u + 1, u} B S hS
@@ -194,11 +197,11 @@ theorem hasPropertyOnSomeSmoothDiagram_of_comp
         ((isSurjectiveOnObjects_iff_isRelativelySurjective.{u, u, u + 1, u} B S hS t₀
           ht₀sm.1).1 ht₀su))
   set C := twoFibreProductSquareAlgebraicStacks B S hS A.fst f with hCdef
-  have hC : Bicategory.IsTwoFibreProduct C :=
+  have hC : CategoryTheory.Bicategory.IsTwoFibreProduct C :=
     isTwoFibreProduct_twoFibreProductSquareAlgebraicStacks B S hS A.fst f
-  have hAsw : Bicategory.IsTwoFibreProduct A.swap := Bicategory.isTwoFibreProduct_swap hA
-  have hRout : Bicategory.IsTwoFibreProduct (A.swap.paste C) :=
-    Bicategory.isTwoFibreProduct_paste hAsw hC
+  have hAsw : CategoryTheory.Bicategory.IsTwoFibreProduct A.swap := CategoryTheory.Bicategory.isTwoFibreProduct_swap hA
+  have hRout : CategoryTheory.Bicategory.IsTwoFibreProduct (A.swap.paste C) :=
+    CategoryTheory.Bicategory.isTwoFibreProduct_paste hAsw hC
   have h1 : HasPropertyOnSomeSmoothDiagram B S hS P (C.fst ≫ A.swap.fst).hom :=
     hasPropertyOnSomeSmoothDiagram_baseChange.{u, w} B S hS P hP (f ≫ g) t
       (A.swap.paste C) hRout hfg
@@ -212,9 +215,9 @@ theorem hasPropertyOnSomeSmoothDiagram_of_comp
       ((hasPropertyOnEverySmoothDiagram_iff_some.{u, w} B S hS Q hQ A.pt.property
         𝒯.property A.swap.fst.hom).2 h2)
   exact hasPropertyOnSomeSmoothDiagram_of_baseChange_along_atlas B S hS P f.hom A.fst.hom
-    (CatFiberedInGroupoids.twoFibreProductSquare.{u, u, u + 1, u + 1} A.fst.hom f.hom).swap
-    (Bicategory.isTwoFibreProduct_swap
-      (CatFiberedInGroupoids.isTwoFibreProduct_twoFibreProductSquare.{u, u, u + 1, u + 1}
+    (CategoryTheory.CatFiberedInGroupoids.twoFibreProductSquare.{u, u, u + 1, u + 1} A.fst.hom f.hom).swap
+    (CategoryTheory.Bicategory.isTwoFibreProduct_swap
+      (CategoryTheory.CatFiberedInGroupoids.isTwoFibreProduct_twoFibreProductSquare.{u, u, u + 1, u + 1}
         A.fst.hom f.hom))
     hpsm hpsu h3
 
@@ -224,11 +227,11 @@ with `a` smooth and surjective on objects. If `a ≫ b` passes the existential s
 for a property `P` of morphisms of algebraic spaces over `S`, then so does `b`. -/
 theorem hasPropertyOnSomeSmoothDiagram_of_comp_surjective
     (P : MorphismProperty ((BigFppfOver B S hS)ᵒᵖ ⥤ Type u))
-    {𝒲 𝒱 𝒳 : CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS)}
+    {𝒲 𝒱 𝒳 : CategoryTheory.CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS)}
     (a : 𝒲 ⟶ 𝒱) (b : 𝒱 ⟶ 𝒳)
     (ha : IsRelativelySmooth B S hS a)
     (hasurj : IsSurjectiveOnObjects B S hS 𝒲.val.p 𝒱.val.p
-      (CatFiberedInGroupoids.homFunctor a))
+      (CategoryTheory.CatFiberedInGroupoids.homFunctor a))
     (hab : HasPropertyOnSomeSmoothDiagram B S hS P (a ≫ b)) :
     HasPropertyOnSomeSmoothDiagram B S hS P b := by
   obtain ⟨U, V, hU, hV, a₀, b₀, h, ⟨η⟩, ha₀, ha₀surj, hb₀, hPh⟩ := hab
@@ -236,8 +239,8 @@ theorem hasPropertyOnSomeSmoothDiagram_of_comp_surjective
     ⟨η ≪≫ (Bicategory.associator a₀ a b).symm⟩,
     isRelativelySmooth_comp B S hS a₀ a ha₀ ha, ?_, hb₀, hPh⟩
   exact isSurjectiveOnObjects_comp B S hS (fibredCategory B S hS U).val.p 𝒲.val.p 𝒱.val.p
-    (CatFiberedInGroupoids.homFunctor a₀) (CatFiberedInGroupoids.homFunctor a)
-    (CatFiberedInGroupoids.homFunctor_comp_p a) ha₀surj hasurj
+    (CategoryTheory.CatFiberedInGroupoids.homFunctor a₀) (CategoryTheory.CatFiberedInGroupoids.homFunctor a)
+    (CategoryTheory.CatFiberedInGroupoids.homFunctor_comp_p a) ha₀surj hasurj
 
 /-- Cancellation of the universal smooth-diagram criterion for algebraic stacks. -/
 private theorem hasPropertyOnEverySmoothDiagram_of_comp
@@ -343,3 +346,4 @@ end AlgebraicStacks
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

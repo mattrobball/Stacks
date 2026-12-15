@@ -46,11 +46,13 @@ bijective ring map is faithfully flat and weakly étale.
 * [Stacks Project, Tag 0986](https://stacks.math.columbia.edu/tag/0986)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open scoped TensorProduct
+open scoped _root_.TensorProduct
 
 namespace AlgebraicGeometry.ProEtale
+open scoped _root_.AlgebraicGeometry
 
 universe u v
 
@@ -456,3 +458,4 @@ public theorem isWContractible_of_finite_of_finitePresentation
 end AlgebraicGeometry.ProEtale
 
 end
+end Stacks

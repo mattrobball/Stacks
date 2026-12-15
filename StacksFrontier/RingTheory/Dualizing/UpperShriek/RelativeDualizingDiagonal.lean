@@ -112,10 +112,11 @@ and carry nothing either.  They are kept for their callers and are subsumed.
 * [Stacks Project, Tag 0C0G](https://stacks.math.columbia.edu/tag/0C0G)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory
-open scoped TensorProduct
+open _root_.CategoryTheory
+open scoped _root_.TensorProduct
 open CochainComplex.DerivedExtensionScalars
 
 -- the added import of `…UpperShriek.PolynomialEvalDualityProof` brings further
@@ -378,3 +379,4 @@ end PolynomialPresentation
 end Dualizing
 
 end
+end Stacks

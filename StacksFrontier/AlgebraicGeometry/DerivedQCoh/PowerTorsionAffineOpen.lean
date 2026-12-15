@@ -96,7 +96,7 @@ public theorem cohomologySupportedOn_derivedRestrict_of_notMem {A B : Scheme.{u}
     AlgebraicGeometry.CohomologySupportedOn A.ringCatSheaf S ((derivedRestrict g).obj E) :=
   fun n x hx ↦ (hE n (g.base x) (hS x hx)).of_iso <|
     ((Scheme.Modules.toPresheaf A ⋙ TopCat.Presheaf.stalkFunctor AddCommGrpCat.{u} x).mapIso
-      (((Scheme.Modules.restrictFunctor g).mapDerivedCategoryHomologyIso n).app E)) ≪≫
+      (((CategoryTheory.Functor.mapDerivedCategoryHomologyIso (Scheme.Modules.restrictFunctor g) n)).app E)) ≪≫
     (Scheme.Modules.restrictStalkNatIso g x).app
       ((DerivedCategory.homologyFunctor B.Modules n).obj E)
 
@@ -130,7 +130,7 @@ public theorem isPerfect_derivedRestrict_of_isIso {A B : Scheme.{u}} (g : A ⟶ 
     (hK : Stacks.Cohomology.PerfectComplexes.IsPerfect.{u, u, u + 1} (X := B.toRingedSpace) K) :
     Stacks.Cohomology.PerfectComplexes.IsPerfect.{u, u, u + 1} (X := A.toRingedSpace)
       ((derivedRestrict g).obj K) :=
-  Scheme.Modules.isPerfect_restrictFunctor_mapDerivedCategory_of_isIso.{u} g K hK
+  AlgebraicGeometry.Scheme.Modules.isPerfect_restrictFunctor_mapDerivedCategory_of_isIso.{u} g K hK
 
 /-- Restriction to an open subscheme preserves perfectness, in the `X.Modules` spelling. -/
 public theorem isPerfect_derivedRestrict_opens {X : Scheme.{u}} (V : X.Opens)
@@ -138,7 +138,7 @@ public theorem isPerfect_derivedRestrict_opens {X : Scheme.{u}} (V : X.Opens)
     (hK : Stacks.Cohomology.PerfectComplexes.IsPerfect.{u, u, u + 1} (X := X.toRingedSpace) K) :
     Stacks.Cohomology.PerfectComplexes.IsPerfect.{u, u, u + 1}
       (X := V.toScheme.toRingedSpace) ((derivedRestrict V.ι).obj K) :=
-  Scheme.Modules.isPerfect_restrictFunctor_mapDerivedCategory.{u} X V K hK
+  AlgebraicGeometry.Scheme.Modules.isPerfect_restrictFunctor_mapDerivedCategory.{u} X V K hK
 
 /-! ### The tag on an affine scheme -/
 
@@ -242,7 +242,7 @@ example (α : (tilde.functor ringZZ).mapDerivedCategory.obj StacksDraft.Perfect.
     ∃ k : ℕ, globalScalar specZZ.ringCatSheaf sectionTwo ^ k • α = 0 :=
   exists_pow_smul_eq_zero_of_isPerfect_of_cohomologySupportedOn sectionTwo _ _
     (fun i => AlgebraicGeometry.isQuasicoherent_homology_mapDerivedCategory_obj _ _ i)
-    ((isPerfect_tilde_iff _).2 (StacksDraft.Perfect.isPerfect_extend_koszul _))
+    ((AlgebraicGeometry.isPerfect_tilde_iff _).2 (StacksDraft.Perfect.isPerfect_extend_koszul _))
     (by
       rw [zeroLocus_singleton_ΓSpecIso_inv]
       exact Stacks.AffineTilde.cohomologySupportedOn_mapDerivedCategory_tilde _ _

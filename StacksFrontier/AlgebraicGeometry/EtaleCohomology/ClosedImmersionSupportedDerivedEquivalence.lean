@@ -62,16 +62,18 @@ Stacks 04CA; the identification is recorded in the statement.
 * [Stacks Project, Tag 079P](https://stacks.math.columbia.edu/tag/079P)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe w₁ w₂ u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 variable (B : BigEtaleSite.{u}) {Z X : B.Scheme} (i : Z ⟶ X)
-  [IsClosedImmersion (B.inclusion.map i)]
+  [AlgebraicGeometry.IsClosedImmersion (B.inclusion.map i)]
 
 /-! ### The adjunction of direct image with sections with support in the closed subscheme -/
 
@@ -213,7 +215,7 @@ public instance supportedSections_hasPointwiseRightDerivedFunctor :
     Functor.HasPointwiseRightDerivedFunctor
       ((supportedSections B i).mapHomotopyCategory (ComplexShape.up ℤ) ⋙ DerivedCategory.Qh)
       (HomotopyCategory.quasiIso (SmallEtaleAbelianSheaf B X) (ComplexShape.up ℤ)) :=
-  (Functor.hasPointwiseRightDerivedFunctor_and_isIso_app_of_exists_quasiIso_isKInjective.{
+  (CategoryTheory.Functor.hasPointwiseRightDerivedFunctor_and_isIso_app_of_exists_quasiIso_isKInjective.{
       _, _, 0, _, _, 0} _
     (exists_quasiIso_isKInjective_smallEtaleAbelianSheaf B X)).1
 
@@ -358,3 +360,4 @@ public def closedImmersionSupportedDerivedEquivalence :
 end AlgebraicGeometry
 
 end
+end Stacks

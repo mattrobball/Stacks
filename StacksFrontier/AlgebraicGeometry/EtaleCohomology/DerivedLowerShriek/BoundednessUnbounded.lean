@@ -68,14 +68,14 @@ quasi-isomorphism to a bounded below complex of injectives, at which the unit of
 `F.rightDerivedFunctorPlus` is invertible, so computing `RF` at `I[0]` is invertibility of the
 unit there, which holds since `I[0]` is a complex of injectives. -/
 theorem computesRightDerived_singleFunctor_of_injective (I : C) [Injective I] :
-    (F.mapHomotopyCategoryPlus ⋙ DerivedCategory.Plus.Qh).ComputesRightDerived
-      (HomotopyCategory.Plus.quasiIso C) ((HomotopyCategory.Plus.singleFunctor C 0).obj I) := by
+    (CategoryTheory.Functor.ComputesRightDerived (F.mapHomotopyCategoryPlus ⋙ DerivedCategory.Plus.Qh)
+      (HomotopyCategory.Plus.quasiIso C) ((HomotopyCategory.Plus.singleFunctor C 0).obj I)) := by
   have : ∀ m : ℤ, Injective (((HomotopyCategory.Plus.singleFunctor C 0).obj I).obj.as.X m) :=
     fun m ↦ inferInstanceAs
       (Injective (((HomologicalComplex.single C (ComplexShape.up ℤ) 0).obj I).X m))
   have : (HomotopyCategory.Plus.quasiIso C).HasLeftCalculusOfFractions := by
     rw [HomotopyCategory.Plus.quasiIso_eq_subcategoryAcyclic_trW]; infer_instance
-  rw [Functor.computesRightDerived_iff_isIso_app _ DerivedCategory.Plus.Qh
+  rw [CategoryTheory.Functor.computesRightDerived_iff_isIso_app _ DerivedCategory.Plus.Qh
     F.rightDerivedFunctorPlus (HomotopyCategory.Plus.quasiIso C) F.rightDerivedFunctorPlusUnith _
     (fun K => ?_)]
   · infer_instance
@@ -85,7 +85,7 @@ theorem computesRightDerived_singleFunctor_of_injective (I : C) [Injective I] :
 end General
 
 variable (Λ : Type) [Ring Λ] {X Y : Scheme.{u}} (f : X ⟶ Y)
-  (j : CompactificationOf (Over.mk f))
+  (j : AlgebraicGeometry.CompactificationOf (Over.mk f))
 
 /-- **Part (3) of Stacks 0G2A on the unbounded derived category, for a torsion ring.** If
 `m • 1 = 0` in `Λ` with `m > 0` and `Y` is quasi-compact, there is `N` such that the unbounded
@@ -99,10 +99,10 @@ theorem bounds_derivedLowerShriekUnbounded (m : ℕ) (hm : 0 < m) (hΛ : (m : Λ
   let F := etaleModuleDirectImage.{u, 0} Λ j.toBase
   let RF := etaleModuleDerivedDirectImageUnbounded.{u, 0} Λ j.toBase
   let α := homotopyCategoryUnit F RF (etaleModuleDerivedDirectImageUnboundedUnit.{u, 0} Λ j.toBase)
-  have h07K7 := Functor.hasRightDerivedFunctor_of_isZero_rightDerived F
+  have h07K7 := CategoryTheory.Functor.hasRightDerivedFunctor_of_isZero_rightDerived F
     F.rightDerivedFunctorPlus F.rightDerivedFunctorPlusUnith
-    (fun Z => (F.mapHomotopyCategoryPlus ⋙ DerivedCategory.Plus.Qh).ComputesRightDerived
-      (HomotopyCategory.Plus.quasiIso _) ((HomotopyCategory.Plus.singleFunctor _ 0).obj Z))
+    (fun Z => (CategoryTheory.Functor.ComputesRightDerived (F.mapHomotopyCategoryPlus ⋙ DerivedCategory.Plus.Qh)
+      (HomotopyCategory.Plus.quasiIso _) ((HomotopyCategory.Plus.singleFunctor _ 0).obj Z)))
     (fun _ => Iff.rfl)
     (fun Z => ⟨Injective.under Z, Injective.ι Z, inferInstance,
       computesRightDerived_singleFunctor_of_injective F _⟩)
@@ -122,13 +122,13 @@ theorem bounds_derivedLowerShriekUnbounded (m : ℕ) (hm : 0 < m) (hΛ : (m : Λ
       rw [DerivedCategory.isGE_iff]
       intro i hi
       exact (G.map_isZero (DerivedCategory.isZero_of_isGE E a i hi)).of_iso
-        ((G.mapDerivedCategoryHomologyIso i).app E)
+        (((CategoryTheory.Functor.mapDerivedCategoryHomologyIso G i)).app E)
     exact (hE _).2.2.1 a (DerivedCategory.TStructure.t.isGE_of_iso e a)
   · have hLE : (G.mapDerivedCategory.obj E).IsLE b := by
       rw [DerivedCategory.isLE_iff]
       intro i hi
       exact (G.map_isZero (DerivedCategory.isZero_of_isLE E b i hi)).of_iso
-        ((G.mapDerivedCategoryHomologyIso i).app E)
+        (((CategoryTheory.Functor.mapDerivedCategoryHomologyIso G i)).app E)
     have := (hE _).2.2.2 b (DerivedCategory.TStructure.t.isLE_of_iso e b)
     have heq : b + ((2 * d + 1 : ℕ) : ℤ) - 1 = b + ((2 * d : ℕ) : ℤ) := by push_cast; omega
     rwa [heq] at this

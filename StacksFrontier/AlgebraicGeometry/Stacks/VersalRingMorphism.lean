@@ -52,9 +52,10 @@ is read back on the original rings through `Deformation.Artin.FormalBase.ringEqu
 * [Stacks Project, Tag 07X8](https://stacks.math.columbia.edu/tag/07X8)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open AlgebraicGeometry CategoryTheory IsLocalRing
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.IsLocalRing
 
 namespace AlgebraicGeometry.Stack
 
@@ -473,3 +474,4 @@ end Comparison
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

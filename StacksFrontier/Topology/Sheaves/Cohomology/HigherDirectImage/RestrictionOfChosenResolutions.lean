@@ -65,7 +65,7 @@ built and where its injective-resolution clause is proved; this is that clause i
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits TopologicalSpace AlgebraicGeometry
-open RingedSpaceModuleAdjunction (modulePushforward)
+open _root_.Stacks.RingedSpaceModuleAdjunction (modulePushforward)
 
 universe u
 
@@ -88,8 +88,8 @@ def restrictChosenResolutionComparison :
       ((moduleRestriction X (preimageOpen f V)).mapHomologicalComplex (ComplexShape.up ℕ)).obj
         (injectiveResolution M).cocomplex :=
   InjectiveResolution.desc (𝟙 _)
-    ((injectiveResolution M).mapOfPreservesInjectives
-      (moduleRestriction X (preimageOpen f V)))
+    ((CategoryTheory.InjectiveResolution.mapOfPreservesInjectives (I := (injectiveResolution M))
+      (moduleRestriction X (preimageOpen f V))))
     (injectiveResolution ((moduleRestriction X (preimageOpen f V)).obj M))
 
 /-- **[Stacks, Tag 01E5], compatibility with injective resolutions, at the chosen resolutions on
@@ -125,7 +125,7 @@ theorem higherDirectImageRestrictIso_chosenResolution (p : ℕ) :
   higherDirectImageRestrictIso_injectiveResolution f V p M (injectiveResolution M)
     (injectiveResolution ((moduleRestriction X (preimageOpen f V)).obj M))
     (restrictChosenResolutionComparison f V M)
-    (InjectiveResolution.desc_mapOfPreservesInjectives_f_zero
+    (CategoryTheory.InjectiveResolution.desc_mapOfPreservesInjectives_f_zero
       (moduleRestriction X (preimageOpen f V)) (injectiveResolution M)
       (injectiveResolution ((moduleRestriction X (preimageOpen f V)).obj M)))
 

@@ -55,6 +55,7 @@ Everything lives in the namespace `Crystalline.GlobalCrystallineSituation.SmallS
 * [Stacks Project, Tag 015M](https://stacks.math.columbia.edu/tag/015M)
 -/
 
+namespace Stacks
 attribute [local instance high]
   CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
   CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
@@ -67,7 +68,7 @@ attribute [local instance high]
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits AlgebraicGeometry TopologicalSpace Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.AlgebraicGeometry _root_.TopologicalSpace Opposite
 
 universe w w' w'' u
 
@@ -91,7 +92,7 @@ site it needs the forgetful functor of `AddCommGrpCat` to preserve filtered coli
 size, which Mathlib does not provide. Use this theorem explicitly, with its universes written. -/
 theorem instHasSheafifyOpensSpaceAddCommGrpCat (Z : TopCat.{u}) :
     HasSheafify (Opens.grothendieckTopology Z) AddCommGrpCat.{u + 1} :=
-  GrothendieckTopology.hasSheafify_addCommGrpCat.{u + 1, u, u} _
+  CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat.{u + 1, u, u} _
 
 /-- **The abelian direct image `g_* : Ab(Z_Zar) ⥤ Ab(W_Zar)`** along a continuous map `g : Z ⟶ W`,
 at the coefficients `AddCommGrpCat.{u + 1}`.  It is restriction along the continuous functor
@@ -156,7 +157,7 @@ the coefficient universe `u + 1`. -/
 instance instEnoughInjectivesOpensSpace (Z : TopCat.{u}) :
     EnoughInjectives (Sheaf (Opens.grothendieckTopology Z) AddCommGrpCat.{u + 1}) :=
   haveI := instHasSheafifyOpensSpaceAddCommGrpCat Z
-  Sheaf.enoughInjectives_of_small.{u + 1, u + 1, u, u, u + 2} (Opens.grothendieckTopology Z)
+  CategoryTheory.Sheaf.enoughInjectives_of_small.{u + 1, u + 1, u, u, u + 2} (Opens.grothendieckTopology Z)
     AddCommGrpCat.{u + 1}
 
 /-- **A derived category of the abelian sheaves on the small Zariski site of a space exists**,
@@ -193,7 +194,7 @@ def higherSpaceZariskiPushforward (j : ℤ) :
       Sheaf (Opens.grothendieckTopology W) AddCommGrpCat.{u + 1} :=
   haveI := instHasSheafifyOpensSpaceAddCommGrpCat W
   haveI := instHasSheafifyOpensSpaceAddCommGrpCat Z
-  (spaceZariskiPushforward g).rightDerivedPlus j
+  (CategoryTheory.Functor.rightDerivedPlus (spaceZariskiPushforward g) j)
 
 /-- **`R^j g_* I = 0` for `j ≠ 0` and `I` an injective abelian sheaf.** -/
 theorem isZero_higherSpaceZariskiPushforward_of_injective
@@ -201,7 +202,7 @@ theorem isZero_higherSpaceZariskiPushforward_of_injective
     (hj : j ≠ 0) : IsZero ((higherSpaceZariskiPushforward g j).obj G) :=
   haveI := instHasSheafifyOpensSpaceAddCommGrpCat W
   haveI := instHasSheafifyOpensSpaceAddCommGrpCat Z
-  Functor.isZero_rightDerivedPlus_obj_injective (spaceZariskiPushforward g) j hj G
+  CategoryTheory.Functor.isZero_rightDerivedPlus_obj_injective (spaceZariskiPushforward g) j hj G
 
 /-- **`R^0 g_* ≅ g_*`**, the Zariski direct image being left exact. -/
 def higherSpaceZariskiPushforwardZeroIso :
@@ -298,7 +299,7 @@ def higherTauDirectImage (j : ℤ) :
     Sheaf (smallTopology S) AddCommGrpCat.{u + 1} ⥤
       Sheaf (baseOpensTopology S) AddCommGrpCat.{u + 1} :=
   haveI := instHasSheafifyOpensSpaceAddCommGrpCat S.S.scheme.carrier
-  (tauDirectImage S).rightDerivedPlus j
+  (CategoryTheory.Functor.rightDerivedPlus (tauDirectImage S) j)
 
 /-- Taking the degree-`j` cohomology of `Rτ_{X/S, *}` is `R^jτ_{X/S, *}`, by definition of the
 latter. -/
@@ -316,7 +317,7 @@ theorem isZero_higherTauDirectImage_of_injective
     (F : Sheaf (smallTopology S) AddCommGrpCat.{u + 1}) [Injective F] (j : ℤ) (hj : j ≠ 0) :
     IsZero ((higherTauDirectImage S j).obj F) :=
   haveI := instHasSheafifyOpensSpaceAddCommGrpCat S.S.scheme.carrier
-  Functor.isZero_rightDerivedPlus_obj_injective (tauDirectImage S) j hj F
+  CategoryTheory.Functor.isZero_rightDerivedPlus_obj_injective (tauDirectImage S) j hj F
 
 /-- **`R^0τ_{X/S, *} ≅ τ_{X/S, *}`.** -/
 def higherTauDirectImageZeroIso :
@@ -336,7 +337,7 @@ def derivedTauDirectImageIsoComp
         derivedSpaceZariskiPushforwardFunctor (sourceToBase S).base :=
   haveI := instHasSheafifyOpensAddCommGrpCat S
   haveI := instHasSheafifyOpensSpaceAddCommGrpCat S.S.scheme.carrier
-  Functor.rightDerivedFunctorPlusCompIso (zariskiDirectImage S) (zariskiBaseDirectImage S)
+  CategoryTheory.Functor.rightDerivedFunctorPlusCompIso (zariskiDirectImage S) (zariskiBaseDirectImage S)
 
 end DerivedTau
 
@@ -423,3 +424,4 @@ end Crystalline.GlobalCrystallineSituation.SmallSite
 end
 
 end
+end Stacks

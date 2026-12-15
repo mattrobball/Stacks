@@ -75,7 +75,7 @@ Surjectivity of the second arrow is the cartesian case of [Stacks Project, Tag 0
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits Opposite
-open RingedSpaceModuleAdjunction
+open _root_.Stacks.RingedSpaceModuleAdjunction
 open AlgebraicGeometry AlgebraicGeometry.RingedSpace
 open Stacks.ClosedImmersion Stacks.Immersion
 
@@ -396,23 +396,23 @@ private theorem immersionConormalSheafMap_comp_id {Z₀ Z₁ Z₂ X₀ X₂ : Sc
     U hU V hV hUV I₁ J e₁ he₁ eW heW a ⟨_, hmem⟩ rfl
   have hA := isInducedConormalSheafMap_immersionConormalSheafMap i₀ i₁ f₁ (𝟙 X₀) commA
     U hU U hU hUU I I₁ eZ heZ e₁ he₁ ⟨_, hmem⟩ b (hab.trans (hid _).symm)
-  refine Eq.trans (val_map_congr
+  refine Eq.trans (AlgebraicGeometry.RingedSpace.val_map_congr
     (homOfLE (preimage_le_preimage_of_square commT U V hUV))
     (homEquiv_modulePullbackComp_comp_val_app f₁ f₂ _ _ _ _)) ?_
   have hB₂ : i₁ ⁻¹ᵁ U ≤ f₂ ⁻¹ᵁ (i₂ ⁻¹ᵁ V) := preimage_le_preimage_of_square commB U V hUV
   have hA₂ : i₀ ⁻¹ᵁ U ≤ f₁ ⁻¹ᵁ (i₁ ⁻¹ᵁ U) := preimage_le_preimage_of_square commA U U hUU
-  have hnat := val_app_naturality
+  have hnat := AlgebraicGeometry.RingedSpace.val_app_naturality
     ((modulePullbackPushforwardAdjunction f₁.toLRSHom.toShHom).homEquiv _ _
       (immersionConormalSheafMap i₀ i₁ f₁ (𝟙 X₀) (toShHom_square commA)))
     (homOfLE hB₂)
     (((modulePullbackPushforwardAdjunction f₂.toLRSHom.toShHom).homEquiv _ _
       (immersionConormalSheafMap i₁ i₂ f₂ k₂ (toShHom_square commB))).val.app (op (i₂ ⁻¹ᵁ V))
         ((Stacks.Conormal.affineConormalIsoCotangent i₂ V hV J eW heW).inv.hom (J.toCotangent a)))
-  rw [modulePushforward_obj_val_map, hB] at hnat
-  refine Eq.trans (val_map_unique _
+  rw [AlgebraicGeometry.RingedSpace.modulePushforward_obj_val_map, hB] at hnat
+  refine Eq.trans (AlgebraicGeometry.RingedSpace.val_map_unique _
     ((TopologicalSpace.Opens.map f₁.toLRSHom.toShHom.hom.base).map (homOfLE hB₂))
     (homOfLE hA₂) _ _).symm ?_
-  exact (val_map_congr (homOfLE hA₂) hnat.symm).trans hA
+  exact (AlgebraicGeometry.RingedSpace.val_map_congr (homOfLE hA₂) hnat.symm).trans hA
 
 /-- **The canonical map of [Stacks Project, Tag 01R4] transported along an equality of the
 vertical map of its square.** -/
@@ -431,7 +431,7 @@ private theorem immersionConormalSheafMap_congr_left {Z₀ Z₂ X₀ X₂ : Sche
 
 /-- The coborder of the range of a closed immersion is everything, its range being closed. -/
 private theorem coborderRange_eq_top {Z₀ X₀ : Scheme.{u}} (f : Z₀ ⟶ X₀)
-    [IsClosedImmersion f] : f.coborderRange = ⊤ := by
+    [AlgebraicGeometry.IsClosedImmersion f] : f.coborderRange = ⊤ := by
   ext x
   refine ⟨fun _ => trivial, fun _ => ?_⟩
   change x ∈ coborder (Set.range f.base)
@@ -484,7 +484,7 @@ private theorem conormalSequence_exact_of_eq {Z₀ P₀ Z₁ : Scheme.{u}} (a : 
 immersion, being the inclusion of the thickening produced by part (1). -/
 private theorem coborderRange_snd_eq_top :
     (pullback.snd tY.inclusion (transitivityMap i p tZ tY)).coborderRange = ⊤ :=
-  have : IsClosedImmersion (pullback.snd tY.inclusion (transitivityMap i p tZ tY)) :=
+  have : AlgebraicGeometry.IsClosedImmersion (pullback.snd tY.inclusion (transitivityMap i p tZ tY)) :=
     (isFirstOrderThickening_relative_snd i p tZ tY).1
   coborderRange_eq_top _
 

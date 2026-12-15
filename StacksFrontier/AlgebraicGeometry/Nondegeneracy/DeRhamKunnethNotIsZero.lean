@@ -22,13 +22,15 @@ scheme, whose degree-zero term is `Ω^0_{X/S} ≅ 𝒪_X`.
 
 @[expose] public section
 
-open CategoryTheory Limits
+namespace Stacks
+open _root_.CategoryTheory Limits
 
 universe u
 
 namespace AlgebraicGeometry.Scheme.Hom
+open scoped _root_.AlgebraicGeometry _root_.AlgebraicGeometry.Scheme _root_.AlgebraicGeometry.Scheme.Hom
 
-variable {X S : Scheme.{u}} (a : X ⟶ S)
+variable {X S : AlgebraicGeometry.Scheme.{u}} (a : X ⟶ S)
 
 /-- **The `ℤ`-indexed relative de Rham complex is not a zero complex** when `X` is nonempty: in
 degree `0` it is `Ω^0_{X/S}`, which is `𝒪_X`.
@@ -42,3 +44,4 @@ theorem not_isZero_deRhamDiffOpCochainComplex_X_zero [Nonempty X] :
     (((deRhamDiffOpCochainComplexXIso a 0).isZero_iff).mp h)
 
 end AlgebraicGeometry.Scheme.Hom
+end Stacks

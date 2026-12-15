@@ -71,10 +71,11 @@ used.
 * [Stacks Project, Tag 08PR](https://stacks.math.columbia.edu/tag/08PR), the site `C_{B/A}`.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Pretriangulated
-open AlgebraicGeometry.SheafOfModules
+open _root_.CategoryTheory _root_.CategoryTheory.Limits CategoryTheory.Pretriangulated
+open _root_.Stacks.AlgebraicGeometry.SheafOfModules
   (moduleSheaves PrincipalPartsSequence principalPartsSequenceOfSite)
 
 universe u
@@ -82,6 +83,7 @@ universe u
 attribute [local instance 2000] HasDerivedCategory.standard
 
 namespace CommAlgCat
+open scoped _root_.CommAlgCat
 
 variable (A : Type u) [CommRing A] (B : CommAlgCat.{u} A) (κ : Cardinal.{u})
 
@@ -259,3 +261,4 @@ def smallPolynomialAtiyahClass :
 end CommAlgCat
 
 end
+end Stacks

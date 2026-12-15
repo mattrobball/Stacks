@@ -110,22 +110,22 @@ variable {A : Type u} [CommRing A] {c : ℕ}
 
 /-- `AssociatedGraded.polyGradedHom` as a homomorphism of graded rings, from the grading of
 `(A/I)[X_1, …, X_c]` by homogeneous degree to the grading of `Gr_I(A)`. -/
-def polyGradedRingHom (I : Ideal A) (x : Fin c → A) (hx : ∀ i, x i ∈ I) :
-    MvPolynomial.homogeneousSubmodule (Fin c) (A ⧸ I) →+*ᵍ grading I where
-  toRingHom := polyGradedHom I x hx
+def _root_.Stacks.AssociatedGraded.polyGradedRingHom (I : Ideal A) (x : Fin c → A) (hx : ∀ i, x i ∈ I) :
+    MvPolynomial.homogeneousSubmodule (Fin c) (A ⧸ I) →+*ᵍ Stacks.AssociatedGraded.grading I where
+  toRingHom := Stacks.AssociatedGraded.polyGradedHom I x hx
   map_mem {n p} hp :=
-    polyGradedHom_mem_grading I x hx ((MvPolynomial.mem_homogeneousSubmodule n p).1 hp)
+    Stacks.AssociatedGraded.polyGradedHom_mem_grading I x hx ((MvPolynomial.mem_homogeneousSubmodule n p).1 hp)
 
 /-- The inverse of `AssociatedGraded.polyGradedRingHom`, as a homomorphism of graded rings. Its
 degree-preservation is `AssociatedGraded.mem_grading_iff_exists_isHomogeneous`: a homogeneous
 element of degree `n` of `Gr_I(A)` is the value of a homogeneous polynomial of degree `n`. -/
-def gradedRingHomPoly (I : Ideal A) (x : Fin c → A) (hx : ∀ i, x i ∈ I)
+def _root_.Stacks.AssociatedGraded.gradedRingHomPoly (I : Ideal A) (x : Fin c → A) (hx : ∀ i, x i ∈ I)
     (hI : Ideal.span (Set.range x) = I)
-    (hbij : Function.Bijective (polyGradedHom I x hx)) :
-    grading I →+*ᵍ MvPolynomial.homogeneousSubmodule (Fin c) (A ⧸ I) where
+    (hbij : Function.Bijective (Stacks.AssociatedGraded.polyGradedHom I x hx)) :
+    Stacks.AssociatedGraded.grading I →+*ᵍ MvPolynomial.homogeneousSubmodule (Fin c) (A ⧸ I) where
   toRingHom := (RingEquiv.ofBijective _ hbij).symm.toRingHom
   map_mem {n z} hz := by
-    obtain ⟨p, hp, hpz⟩ := (mem_grading_iff_exists_isHomogeneous I x hx hI n z).1 hz
+    obtain ⟨p, hp, hpz⟩ := (Stacks.AssociatedGraded.mem_grading_iff_exists_isHomogeneous I x hx hI n z).1 hz
     have hsymm : (RingEquiv.ofBijective _ hbij).symm z = p := by
       rw [← hpz]
       exact (RingEquiv.ofBijective _ hbij).symm_apply_apply p
@@ -135,53 +135,53 @@ def gradedRingHomPoly (I : Ideal A) (x : Fin c → A) (hx : ∀ i, x i ∈ I)
 
 /-- `AssociatedGraded.gradedRingHomPoly` is a left inverse of
 `AssociatedGraded.polyGradedRingHom`. -/
-theorem gradedRingHomPoly_comp_polyGradedRingHom (I : Ideal A) (x : Fin c → A)
+theorem _root_.Stacks.AssociatedGraded.gradedRingHomPoly_comp_polyGradedRingHom (I : Ideal A) (x : Fin c → A)
     (hx : ∀ i, x i ∈ I) (hI : Ideal.span (Set.range x) = I)
-    (hbij : Function.Bijective (polyGradedHom I x hx)) :
-    (gradedRingHomPoly I x hx hI hbij).comp (polyGradedRingHom I x hx) =
+    (hbij : Function.Bijective (Stacks.AssociatedGraded.polyGradedHom I x hx)) :
+    (Stacks.AssociatedGraded.gradedRingHomPoly I x hx hI hbij).comp (Stacks.AssociatedGraded.polyGradedRingHom I x hx) =
       GradedRingHom.id (MvPolynomial.homogeneousSubmodule (Fin c) (A ⧸ I)) :=
   GradedRingHom.ext fun p => (RingEquiv.ofBijective _ hbij).symm_apply_apply p
 
 /-- `AssociatedGraded.gradedRingHomPoly` is a right inverse of
 `AssociatedGraded.polyGradedRingHom`. -/
-theorem polyGradedRingHom_comp_gradedRingHomPoly (I : Ideal A) (x : Fin c → A)
+theorem _root_.Stacks.AssociatedGraded.polyGradedRingHom_comp_gradedRingHomPoly (I : Ideal A) (x : Fin c → A)
     (hx : ∀ i, x i ∈ I) (hI : Ideal.span (Set.range x) = I)
-    (hbij : Function.Bijective (polyGradedHom I x hx)) :
-    (polyGradedRingHom I x hx).comp (gradedRingHomPoly I x hx hI hbij) =
-      GradedRingHom.id (grading I) :=
+    (hbij : Function.Bijective (Stacks.AssociatedGraded.polyGradedHom I x hx)) :
+    (Stacks.AssociatedGraded.polyGradedRingHom I x hx).comp (Stacks.AssociatedGraded.gradedRingHomPoly I x hx hI hbij) =
+      GradedRingHom.id (Stacks.AssociatedGraded.grading I) :=
   GradedRingHom.ext fun z => (RingEquiv.ofBijective _ hbij).apply_symm_apply z
 
 /-- The irrelevant-ideal hypothesis `AlgebraicGeometry.Proj.map` asks of
 `AssociatedGraded.polyGradedRingHom`. -/
-theorem irrelevant_le_map_polyGradedRingHom (I : Ideal A) (x : Fin c → A) (hx : ∀ i, x i ∈ I)
+theorem _root_.Stacks.AssociatedGraded.irrelevant_le_map_polyGradedRingHom (I : Ideal A) (x : Fin c → A) (hx : ∀ i, x i ∈ I)
     (hI : Ideal.span (Set.range x) = I)
-    (hbij : Function.Bijective (polyGradedHom I x hx)) :
-    irrelevant (grading I) ≤
+    (hbij : Function.Bijective (Stacks.AssociatedGraded.polyGradedHom I x hx)) :
+    irrelevant (Stacks.AssociatedGraded.grading I) ≤
       (irrelevant (MvPolynomial.homogeneousSubmodule (Fin c) (A ⧸ I))).map
-        (polyGradedRingHom I x hx) :=
+        (Stacks.AssociatedGraded.polyGradedRingHom I x hx) :=
   Stacks.GradedRegrading.irrelevant_le_map_of_comp_eq_id
-    (polyGradedRingHom_comp_gradedRingHomPoly I x hx hI hbij)
+    (Stacks.AssociatedGraded.polyGradedRingHom_comp_gradedRingHomPoly I x hx hI hbij)
 
 /-- The irrelevant-ideal hypothesis `AlgebraicGeometry.Proj.map` asks of
 `AssociatedGraded.gradedRingHomPoly`. -/
-theorem irrelevant_le_map_gradedRingHomPoly (I : Ideal A) (x : Fin c → A) (hx : ∀ i, x i ∈ I)
+theorem _root_.Stacks.AssociatedGraded.irrelevant_le_map_gradedRingHomPoly (I : Ideal A) (x : Fin c → A) (hx : ∀ i, x i ∈ I)
     (hI : Ideal.span (Set.range x) = I)
-    (hbij : Function.Bijective (polyGradedHom I x hx)) :
+    (hbij : Function.Bijective (Stacks.AssociatedGraded.polyGradedHom I x hx)) :
     irrelevant (MvPolynomial.homogeneousSubmodule (Fin c) (A ⧸ I)) ≤
-      (irrelevant (grading I)).map (gradedRingHomPoly I x hx hI hbij) :=
+      (irrelevant (Stacks.AssociatedGraded.grading I)).map (Stacks.AssociatedGraded.gradedRingHomPoly I x hx hI hbij) :=
   Stacks.GradedRegrading.irrelevant_le_map_of_comp_eq_id
-    (gradedRingHomPoly_comp_polyGradedRingHom I x hx hI hbij)
+    (Stacks.AssociatedGraded.gradedRingHomPoly_comp_polyGradedRingHom I x hx hI hbij)
 
 /-- **`Proj` of the associated graded ring is projective space over `A/I`**, whenever the
 canonical map of Tag 00NO is bijective. -/
-theorem isIso_projMap_polyGradedRingHom (I : Ideal A) (x : Fin c → A) (hx : ∀ i, x i ∈ I)
+theorem _root_.Stacks.AssociatedGraded.isIso_projMap_polyGradedRingHom (I : Ideal A) (x : Fin c → A) (hx : ∀ i, x i ∈ I)
     (hI : Ideal.span (Set.range x) = I)
-    (hbij : Function.Bijective (polyGradedHom I x hx)) :
-    IsIso (Proj.map (polyGradedRingHom I x hx)
-      (irrelevant_le_map_polyGradedRingHom I x hx hI hbij)) :=
-  Proj.isIso_map _ (irrelevant_le_map_gradedRingHomPoly I x hx hI hbij)
-    (gradedRingHomPoly_comp_polyGradedRingHom I x hx hI hbij)
-    (polyGradedRingHom_comp_gradedRingHomPoly I x hx hI hbij)
+    (hbij : Function.Bijective (Stacks.AssociatedGraded.polyGradedHom I x hx)) :
+    IsIso (Proj.map (Stacks.AssociatedGraded.polyGradedRingHom I x hx)
+      (Stacks.AssociatedGraded.irrelevant_le_map_polyGradedRingHom I x hx hI hbij)) :=
+  Stacks.AlgebraicGeometry.Proj.isIso_map _ (Stacks.AssociatedGraded.irrelevant_le_map_gradedRingHomPoly I x hx hI hbij)
+    (Stacks.AssociatedGraded.gradedRingHomPoly_comp_polyGradedRingHom I x hx hI hbij)
+    (Stacks.AssociatedGraded.polyGradedRingHom_comp_gradedRingHomPoly I x hx hI hbij)
 
 end AssociatedGraded
 
@@ -189,7 +189,7 @@ end AssociatedGraded
 
 namespace Stacks.Blowup
 
-open CommRingCat (ofHom)
+open _root_.CommRingCat (ofHom)
 
 variable {R : Type u} [CommRing R] (I : Ideal R)
 
@@ -260,7 +260,7 @@ def exceptionalIsoProjBaseChange :
     ((Scheme.IdealSheafData.ofIdealTop
         (Ideal.comap (Scheme.ΓSpecIso (CommRingCat.of R)).hom.hom I)).comap
           (toSpec I)).subscheme ≅
-      Proj (Stacks.ProjBaseChange.grading (reesGrading I) (R ⧸ I)) :=
+      AlgebraicGeometry.Proj (Stacks.ProjBaseChange.grading (reesGrading I) (R ⧸ I)) :=
   (Scheme.IdealSheafData.comapIso _ (toSpec I)) ≪≫
     (IsPullback.of_hasPullback (toSpec I)
       (Scheme.IdealSheafData.ofIdealTop
@@ -287,7 +287,7 @@ theorem exceptionalIsoProjBaseChange_hom_comp_map :
 /-- **`Proj` of the base-changed Rees algebra is `Proj` of the associated graded ring.** -/
 theorem isIso_projMap_grGradedHomTensor :
     IsIso (Proj.map (grGradedHomTensor I) (irrelevant_le_map_grGradedHomTensor I)) :=
-  Proj.isIso_map _ (irrelevant_le_map_tensorGradedHomGr I) (tensorGradedHomGr_comp I)
+  AlgebraicGeometry.Proj.isIso_map _ (irrelevant_le_map_tensorGradedHomGr I) (tensorGradedHomGr_comp I)
     (grGradedHomTensor_comp I)
 
 /-- The class in `Iⁿ/Iⁿ⁺¹` of an element `a` of `Iⁿ` is sent to `1 ⊗ a tⁿ` in
@@ -355,7 +355,7 @@ def exceptionalIsoProjectiveSpace (x : Fin c → R) (hx : ∀ i, x i ∈ I)
     ((Scheme.IdealSheafData.ofIdealTop
         (Ideal.comap (Scheme.ΓSpecIso (CommRingCat.of R)).hom.hom I)).comap
           (toSpec I)).subscheme ≅
-      Proj (MvPolynomial.homogeneousSubmodule (Fin c) (R ⧸ I)) :=
+      AlgebraicGeometry.Proj (MvPolynomial.homogeneousSubmodule (Fin c) (R ⧸ I)) :=
   letI := isIso_projMap_exceptionalGradedHom I x hx hI hbij
   exceptionalIsoProjBaseChange I ≪≫
     asIso (Proj.map (exceptionalGradedHom I x hx)
@@ -401,7 +401,7 @@ theorem projBaseChangeMap_comp_blowUpSpecToProjSpace (x : Fin c → R) (hx : ∀
             (Ideal.Quotient.mk I)) :=
   (Proj.map_comp (reesPresentation I x hx)
       (Stacks.ProjBaseChange.includeRight (reesGrading I) (R ⧸ I)) _ _).symm.trans
-    ((Proj.map_congr (includeRight_comp_reesPresentation I x hx) _ _).trans
+    ((AlgebraicGeometry.Proj.map_congr (includeRight_comp_reesPresentation I x hx) _ _).trans
       (Proj.map_comp (Stacks.ProjectiveCohomology.polyGradedMap (Fin c) (Ideal.Quotient.mk I))
         (exceptionalGradedHom I x hx) _ _))
 
@@ -428,7 +428,7 @@ theorem subschemeι_comp_blowUpSpecToProjSpace (x : Fin c → R) (hx : ∀ i, x 
 
 /-! ### The exceptional divisor of a regular local surface -/
 
-open IsLocalRing in
+open _root_.IsLocalRing in
 /-- **The restriction of `r` to the exceptional divisor of a regular local surface identifies it
 with `𝐏¹_κ`.** Let `(A, 𝔪, κ)` be a regular local ring of dimension two, let
 `X = Proj (⨁ₙ 𝔪ⁿ) ⟶ S = Spec A` be the blowup of `Spec A` in `𝔪` and let `E` be its exceptional
@@ -456,7 +456,7 @@ theorem exists_iso_exceptional_projectiveLine (A : Type u) [CommRing A] [IsRegul
     ∃ ρ : ((Scheme.IdealSheafData.ofIdealTop
           (Ideal.comap (Scheme.ΓSpecIso (CommRingCat.of A)).hom.hom
             (maximalIdeal A))).comap (toSpec (maximalIdeal A))).subscheme ≅
-        Proj (MvPolynomial.homogeneousSubmodule (Fin 2) (A ⧸ maximalIdeal A)),
+        AlgebraicGeometry.Proj (MvPolynomial.homogeneousSubmodule (Fin 2) (A ⧸ maximalIdeal A)),
       ((Scheme.IdealSheafData.ofIdealTop
             (Ideal.comap (Scheme.ΓSpecIso (CommRingCat.of A)).hom.hom
               (maximalIdeal A))).comap

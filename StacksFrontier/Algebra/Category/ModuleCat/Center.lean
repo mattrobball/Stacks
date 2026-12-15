@@ -46,11 +46,13 @@ the free module of rank one `ModuleCat.of A A`, so `A` must itself be an object 
   supplies the identification of the centre of an algebra with the centre of a category.
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 namespace ModuleCat
+open scoped _root_.ModuleCat
 
 open scoped ModuleCat.Algebra
 
@@ -132,7 +134,7 @@ def centerAlgEquiv : (Subalgebra.center R A) ≃ₐ[R] CatCenter (ModuleCat.{u} 
     CatCenter.ext _ _ fun M => ModuleCat.hom_ext (LinearMap.ext fun m => by
       rw [Algebra.smul_def r (centerToCatCenter R A a), CatCenter.mul_app', ModuleCat.hom_comp,
         LinearMap.comp_apply, centerToCatCenter_app_apply, centerToCatCenter_app_apply,
-        CatCenter.algebraMap_app, Subalgebra.coe_smul, Algebra.smul_def, mul_smul]
+        CategoryTheory.CatCenter.algebraMap_app, Subalgebra.coe_smul, Algebra.smul_def, mul_smul]
       rfl)
 
 /-- The isomorphism `ModuleCat.centerAlgEquiv` sends a central element `a` of `A` to
@@ -150,3 +152,4 @@ lemma centerAlgEquiv_symm_apply_coe (z : CatCenter (ModuleCat.{u} A)) :
 end ModuleCat
 
 end
+end Stacks

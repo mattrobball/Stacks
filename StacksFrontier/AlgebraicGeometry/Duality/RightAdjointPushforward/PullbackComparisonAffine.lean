@@ -38,9 +38,9 @@ the projection formula.
 -- `D(R)` for `R`-modules.
 -- `D(R)` for sheaves of modules on a small site.
 -- `D(𝒪_X)` for a scheme.
-attribute [local instance] ModuleCat.hasDerivedCategory
-attribute [local instance] SheafOfModules.hasDerivedCategory
-attribute [local instance] AlgebraicGeometry.Scheme.Modules.hasDerivedCategory
+attribute [local instance] Stacks.ModuleCat.hasDerivedCategory
+attribute [local instance] Stacks.SheafOfModules.hasDerivedCategory
+attribute [local instance] Stacks.AlgebraicGeometry.Scheme.Modules.hasDerivedCategory
 
 @[expose] public noncomputable section
 
@@ -54,7 +54,7 @@ namespace Stacks.Duality
 /-- The structure sheaf of `Spec P` is the associated sheaf of `P` in degree zero. -/
 def derivedStructureSheafIsoDerivedTilde (P : CommRingCat.{u}) :
     DerivedPushforward.derivedStructureSheaf (Spec P) ≅
-      (derivedTilde P).obj ((DerivedCategory.singleFunctor (ModuleCat.{u} P) 0).obj
+      (AlgebraicGeometry.derivedTilde P).obj ((DerivedCategory.singleFunctor (ModuleCat.{u} P) 0).obj
         (ModuleCat.of P P)) :=
   ObjectProperty.isoMk _
     ((DerivedCategory.singleFunctor (Spec P).Modules 0).mapIso tildeSelf.symm ≪≫
@@ -89,7 +89,7 @@ def structureSheafShiftTensorIsoUnit (Z : Scheme.{u}) (m n : ℤ) (h : m + n = 0
 
 /-- **`𝒪_Z[n]` is an invertible object of `D_QCoh(𝒪_Z)`**, with inverse `𝒪_Z[-n]`. -/
 def hasInverseStructureSheafShift (Z : Scheme.{u}) (n : ℤ) :
-    HasInverse ((DerivedPushforward.derivedStructureSheaf Z)⟦n⟧) where
+    CategoryTheory.MonoidalCategory.HasInverse ((DerivedPushforward.derivedStructureSheaf Z)⟦n⟧) where
   inv := (DerivedPushforward.derivedStructureSheaf Z)⟦-n⟧
   isoLeft := structureSheafShiftTensorIsoUnit Z n (-n) (add_neg_cancel n)
   isoRight := structureSheafShiftTensorIsoUnit Z (-n) n (neg_add_cancel n)
@@ -111,22 +111,22 @@ alias isCompactObject_derivedTilde_unit := AlgebraicGeometry.isCompactObject_der
 receiving only zero morphisms from its shifts is zero. -/
 theorem isZero_of_rightOrthogonal_derivedTilde_unit (R : CommRingCat.{u})
     (Z : quasiCoherentDerivedCategory (Spec R))
-    (hZ : ((ofObj fun _ : PUnit.{u + 1} => (derivedTilde R).obj
+    (hZ : ((ofObj fun _ : PUnit.{u + 1} => (AlgebraicGeometry.derivedTilde R).obj
       ((DerivedCategory.singleFunctor (ModuleCat.{u} R) 0).obj
         (ModuleCat.of R R))).shiftClosure ℤ).rightOrthogonal Z) :
     IsZero Z := by
-  have : (derivedTilde R).asEquivalence.functor.Additive :=
-    inferInstanceAs (derivedTilde R).Additive
-  have : (derivedTilde R).asEquivalence.functor.CommShift ℤ :=
-    inferInstanceAs ((derivedTilde R).CommShift ℤ)
+  have : (AlgebraicGeometry.derivedTilde R).asEquivalence.functor.Additive :=
+    inferInstanceAs (AlgebraicGeometry.derivedTilde R).Additive
+  have : (AlgebraicGeometry.derivedTilde R).asEquivalence.functor.CommShift ℤ :=
+    inferInstanceAs ((AlgebraicGeometry.derivedTilde R).CommShift ℤ)
   have h := AffineGeneration.isWeakTriangulatedGenerator_singleton_map_of_equivalence
-    (derivedTilde R).asEquivalence StacksDraft.Perfect.isWeakTriangulatedGenerator_regularModule
+    (AlgebraicGeometry.derivedTilde R).asEquivalence StacksDraft.Perfect.isWeakTriangulatedGenerator_regularModule
   rw [← AffineGeneration.ofObj_const_eq_singleton (ι := PUnit.{u + 1})] at h
   exact h Z hZ
 
 /-- Every shift of the associated sheaf of `R` in degree zero has a right dual. -/
 private theorem nonempty_hasRightDual_derivedTilde_unit_shift (R : CommRingCat.{u}) (n : ℤ) :
-    Nonempty (HasRightDual (((derivedTilde R).obj
+    Nonempty (HasRightDual (((AlgebraicGeometry.derivedTilde R).obj
       ((DerivedCategory.singleFunctor (ModuleCat.{u} R) 0).obj (ModuleCat.of R R)))⟦n⟧)) :=
   nonempty_hasRightDual_of_iso
     ((shiftFunctor _ n).mapIso (derivedStructureSheafIsoDerivedTilde R).symm)
@@ -135,7 +135,7 @@ private theorem nonempty_hasRightDual_derivedTilde_unit_shift (R : CommRingCat.{
 section SpecTarget
 
 variable {X : Scheme.{u}} {R : CommRingCat.{u}} (f : X ⟶ Spec R)
-  [IsNoetherian X] [IsNoetherian (Spec R)] [Perfect f] [IsProper f]
+  [AlgebraicGeometry.IsNoetherian X] [AlgebraicGeometry.IsNoetherian (Spec R)] [AlgebraicGeometry.Perfect f] [IsProper f]
   (hpush : ∀ (K : quasiCoherentDerivedCategory X) (i : ℤ),
     ((DerivedCategory.homologyFunctor (Spec R).Modules i).obj
       ((derivedPushforward f).obj K.obj)).IsQuasicoherent)
@@ -161,7 +161,7 @@ theorem isIso_twistedInverseImageCompareWithPullback_of_specTarget
     (K : quasiCoherentDerivedCategory (Spec R)) :
     IsIso (twistedInverseImageCompareWithPullback f hpush α ρ K) :=
   isIso_twistedInverseImageCompareWithPullback_of_isCompactlyGenerated f hpush α ρ hα
-    (fun _ : PUnit.{u + 1} => (derivedTilde R).obj
+    (fun _ : PUnit.{u + 1} => (AlgebraicGeometry.derivedTilde R).obj
       ((DerivedCategory.singleFunctor (ModuleCat.{u} R) 0).obj (ModuleCat.of R R)))
     (fun _ => isCompactObject_derivedTilde_unit R) (isZero_of_rightOrthogonal_derivedTilde_unit R)
     (fun _ => nonempty_hasRightDual_derivedTilde_unit_shift R) K
@@ -175,8 +175,8 @@ section ComparisonMapOfSums
 variable {X : Scheme.{u}} {R : CommRingCat.{u}} (f : X ⟶ Spec R) [CompactSpace X]
   [QuasiSeparatedSpace X]
   [∀ (K : quasiCoherentDerivedCategory (Spec R)) (M : quasiCoherentDerivedCategory X),
-    IsIso ((quasiCoherentDerivedAdjunction f (isQuasicoherent_homology_derivedPullback' f)
-      (isQuasicoherent_homology_derivedPushforward_of_qcqs f)).projectionMap K M)]
+    IsIso ((CategoryTheory.Adjunction.projectionMap (quasiCoherentDerivedAdjunction f (isQuasicoherent_homology_derivedPullback' f)
+      (isQuasicoherent_homology_derivedPushforward_of_qcqs f)) K M))]
 
 /-- **The comparison map `Lf^*K ⊗ a(L) ⟶ a(K ⊗ L)` over an affine base, in both variables, when
 `a` commutes with direct sums.** For `f : X ⟶ Spec R` with `X` quasi-compact and quasi-separated,
@@ -187,10 +187,10 @@ theorem isIso_comparisonMap_of_specTarget_of_preservesColimitsOfShape
     (hsum : ∀ J : Type u, PreservesColimitsOfShape (Discrete J)
       (twistedInverseImage f (isQuasicoherent_homology_derivedPushforward_of_qcqs f)))
     (L : quasiCoherentDerivedCategory (Spec R)) (K : quasiCoherentDerivedCategory (Spec R)) :
-    IsIso ((quasiCoherentDerivedAdjunction f (isQuasicoherent_homology_derivedPullback' f)
-      (isQuasicoherent_homology_derivedPushforward_of_qcqs f)).comparisonMap
+    IsIso ((CategoryTheory.Adjunction.comparisonMap (quasiCoherentDerivedAdjunction f (isQuasicoherent_homology_derivedPullback' f)
+      (isQuasicoherent_homology_derivedPushforward_of_qcqs f))
         (twistedInverseImageAdjunction f (isQuasicoherent_homology_derivedPushforward_of_qcqs f))
-        K L) := by
+        K L)) := by
   let hpull := isQuasicoherent_homology_derivedPullback' f
   let hpush := isQuasicoherent_homology_derivedPushforward_of_qcqs f
   let α := (quasiCoherentDerivedPullbackTensorIso f).hom
@@ -203,9 +203,9 @@ theorem isIso_comparisonMap_of_specTarget_of_preservesColimitsOfShape
           ((quasiCoherentDerivedPullback' f).obj P) := fun _ _ => rfl
   have : ∀ (E : quasiCoherentDerivedCategory X) (K : quasiCoherentDerivedCategory (Spec R)),
       IsIso (projectionFormulaMap f hpush α E K) := fun E K =>
-    ((quasiCoherentDerivedAdjunction f hpull hpush).isIso_projectionMap_iff _
+    ((CategoryTheory.Adjunction.isIso_projectionMap_iff (quasiCoherentDerivedAdjunction f hpull hpush) _
       (quasiCoherentDerivedTensorIsoCurriedTensor (Spec R)) _
-      (quasiCoherentDerivedTensorIsoCurriedTensor X) α hα E K).2 inferInstance
+      (quasiCoherentDerivedTensorIsoCurriedTensor X) α hα E K)).2 inferInstance
   let adj := twistedInverseImageAdjunction f hpush
   let := adj.rightAdjointCommShift ℤ
   let := adj.commShift_of_leftAdjoint ℤ
@@ -215,12 +215,12 @@ theorem isIso_comparisonMap_of_specTarget_of_preservesColimitsOfShape
     have := hsum J
     inferInstance
   have h := isIso_compareWithPullbackTensor_of_isCompactlyGenerated f hpush α adj L hα
-    (fun _ : PUnit.{u + 1} => (derivedTilde R).obj
+    (fun _ : PUnit.{u + 1} => (AlgebraicGeometry.derivedTilde R).obj
       ((DerivedCategory.singleFunctor (ModuleCat.{u} R) 0).obj (ModuleCat.of R R)))
     (fun _ => isCompactObject_derivedTilde_unit R) (isZero_of_rightOrthogonal_derivedTilde_unit R)
     (fun _ => nonempty_hasRightDual_derivedTilde_unit_shift R) K
   rw [compareWithPullbackTensor_eq_comparisonMap f hpush α hα adj K L] at h
-  have h' : IsIso ((quasiCoherentDerivedAdjunction f hpull hpush).comparisonMap adj K L ≫
+  have h' : IsIso ((CategoryTheory.Adjunction.comparisonMap (quasiCoherentDerivedAdjunction f hpull hpush) adj K L) ≫
       (twistedInverseImage f hpush).map
         (((quasiCoherentDerivedTensorIsoCurriedTensor (Spec R)).inv.app K).app L)) :=
     IsIso.of_isIso_comp_left
@@ -237,10 +237,10 @@ end ComparisonMapOfSums
 section ComparisonMap
 
 variable {X : Scheme.{u}} {R : CommRingCat.{u}} (f : X ⟶ Spec R)
-  [IsNoetherian X] [IsNoetherian (Spec R)] [Perfect f] [IsProper f]
+  [AlgebraicGeometry.IsNoetherian X] [AlgebraicGeometry.IsNoetherian (Spec R)] [AlgebraicGeometry.Perfect f] [IsProper f]
   [∀ (K : quasiCoherentDerivedCategory (Spec R)) (M : quasiCoherentDerivedCategory X),
-    IsIso ((quasiCoherentDerivedAdjunction f (isQuasicoherent_homology_derivedPullback' f)
-      (isQuasicoherent_homology_derivedPushforward_of_qcqs f)).projectionMap K M)]
+    IsIso ((CategoryTheory.Adjunction.projectionMap (quasiCoherentDerivedAdjunction f (isQuasicoherent_homology_derivedPullback' f)
+      (isQuasicoherent_homology_derivedPushforward_of_qcqs f)) K M))]
 
 /-- **The comparison map `Lf^*K ⊗ a(L) ⟶ a(K ⊗ L)` over an affine base, in both variables.** For
 `f : X ⟶ Spec R` perfect and proper with `X` and `Spec R` Noetherian and the projection formula
@@ -248,10 +248,10 @@ for `Lf^* ⊣ Rf_*`, and fixed `L`, the comparison map of the monoidal adjunctio
 for every `K`. -/
 theorem isIso_comparisonMap_of_specTarget (L : quasiCoherentDerivedCategory (Spec R))
     (K : quasiCoherentDerivedCategory (Spec R)) :
-    IsIso ((quasiCoherentDerivedAdjunction f (isQuasicoherent_homology_derivedPullback' f)
-      (isQuasicoherent_homology_derivedPushforward_of_qcqs f)).comparisonMap
+    IsIso ((CategoryTheory.Adjunction.comparisonMap (quasiCoherentDerivedAdjunction f (isQuasicoherent_homology_derivedPullback' f)
+      (isQuasicoherent_homology_derivedPushforward_of_qcqs f))
         (twistedInverseImageAdjunction f (isQuasicoherent_homology_derivedPushforward_of_qcqs f))
-        K L) :=
+        K L)) :=
   isIso_comparisonMap_of_specTarget_of_preservesColimitsOfShape f
     (preservesColimitsOfShape_rightAdjoint_quasiCoherentDerivedPushforward_of_hpush f
       (isQuasicoherent_homology_derivedPushforward_of_qcqs f)
@@ -264,10 +264,10 @@ with `X` and `Spec R` Noetherian and the projection formula for `Lf^* ⊣ Rf_*`,
 map is an isomorphism for every `K`. -/
 theorem isIso_comparisonMap_structureSheaf_of_specTarget
     (K : quasiCoherentDerivedCategory (Spec R)) :
-    IsIso ((quasiCoherentDerivedAdjunction f (isQuasicoherent_homology_derivedPullback' f)
-      (isQuasicoherent_homology_derivedPushforward_of_qcqs f)).comparisonMap
+    IsIso ((CategoryTheory.Adjunction.comparisonMap (quasiCoherentDerivedAdjunction f (isQuasicoherent_homology_derivedPullback' f)
+      (isQuasicoherent_homology_derivedPushforward_of_qcqs f))
         (twistedInverseImageAdjunction f (isQuasicoherent_homology_derivedPushforward_of_qcqs f))
-        K (derivedStructureSheaf (Spec R))) :=
+        K (derivedStructureSheaf (Spec R)))) :=
   isIso_comparisonMap_of_specTarget f _ K
 
 end ComparisonMap

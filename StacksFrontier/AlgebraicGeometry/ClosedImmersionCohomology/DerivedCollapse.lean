@@ -70,10 +70,10 @@ This is the criterion of [Stacks, Tag 015M], `Functor.isIso_iff_rightAcyclic_obj
 applied to the comparison pinned by `CategoryTheory.Functor.rightComparisonUnit`. No exactness
 of `F` is needed. -/
 theorem isIso_derivedComposition
-    (hac : ∀ I : A, Injective I → G.rightAcyclic (F.obj I)) :
-    IsIso (Functor.rightDerivedFunctorPlusComp F G) :=
-  (Functor.isIso_iff_rightAcyclic_obj_injective _ _ (Functor.rightDerivedFunctorPlusComp F G)
-    (Functor.rightDerivedFunctorPlusComp_fac F G)).2 hac
+    (hac : ∀ I : A, Injective I → (CategoryTheory.Functor.rightAcyclic G (F.obj I))) :
+    IsIso (CategoryTheory.Functor.rightDerivedFunctorPlusComp F G) :=
+  (CategoryTheory.Functor.isIso_iff_rightAcyclic_obj_injective _ _ (CategoryTheory.Functor.rightDerivedFunctorPlusComp F G)
+    (CategoryTheory.Functor.rightDerivedFunctorPlusComp_fac F G)).2 hac
 
 /-- **The bounded below right derived functor of an exact `F` carries an object placed in degree
 zero to `F` of it placed in degree zero.** -/
@@ -83,10 +83,10 @@ noncomputable def singleFunctorIso [PreservesFiniteLimits F] [PreservesFiniteCol
   have : F.PreservesHomology := Functor.preservesHomologyOfExact F
   have : IsIso F.rightDerivedFunctorPlusUnith :=
     Stacks.Cohomology.HigherDirectImage.isIso_rightDerivedFunctorPlusUnit F
-  Functor.isoWhiskerRight (Functor.singleFunctorPlusIsoCompQh 0) F.rightDerivedFunctorPlus ≪≫
+  Functor.isoWhiskerRight (CategoryTheory.Functor.singleFunctorPlusIsoCompQh 0) F.rightDerivedFunctorPlus ≪≫
     Functor.isoWhiskerLeft (HomotopyCategory.Plus.singleFunctor A 0)
       (asIso F.rightDerivedFunctorPlusUnith).symm ≪≫
-    Functor.mapSingleFunctorCompQhIso F
+    CategoryTheory.Functor.mapSingleFunctorCompQhIso F
 
 /-- **The derived functor of a composite splits along an exact functor with `G`-acyclic values
 on injectives.** For `F` exact and additive carrying every injective object to an object right
@@ -94,12 +94,12 @@ acyclic for the additive `G`, the `n`-th right derived functor of `G ∘ F` is `
 `n`-th right derived functor of `G`. -/
 noncomputable def rightDerivedCompIsoOfAcyclic
     [PreservesFiniteLimits F] [PreservesFiniteColimits F]
-    (hac : ∀ I : A, Injective I → G.rightAcyclic (F.obj I)) (n : ℕ) :
+    (hac : ∀ I : A, Injective I → (CategoryTheory.Functor.rightAcyclic G (F.obj I))) (n : ℕ) :
     (F ⋙ G).rightDerived n ≅ F ⋙ G.rightDerived n :=
-  have _ : IsIso (Functor.rightDerivedFunctorPlusComp F G) := isIso_derivedComposition F G hac
+  have _ : IsIso (CategoryTheory.Functor.rightDerivedFunctorPlusComp F G) := isIso_derivedComposition F G hac
   (Stacks.Cohomology.HigherDirectImagePresheaf.derivedPlusToStandard (F ⋙ G) n).symm ≪≫
     Functor.isoWhiskerLeft (DerivedCategory.Plus.singleFunctor A 0)
-      (Functor.isoWhiskerRight (asIso (Functor.rightDerivedFunctorPlusComp F G))
+      (Functor.isoWhiskerRight (asIso (CategoryTheory.Functor.rightDerivedFunctorPlusComp F G))
         (DerivedCategory.Plus.homologyFunctor D (n : ℤ))) ≪≫
     Functor.isoWhiskerRight (singleFunctorIso F)
       (G.rightDerivedFunctorPlus ⋙ DerivedCategory.Plus.homologyFunctor D (n : ℤ)) ≪≫

@@ -40,16 +40,18 @@ target: fibre squares are only ever needed on the side the monomorphism starts o
 and is already in Mathlib.
 -/
 
+namespace Stacks
 @[expose] public section
 
 open CategoryTheory.Functor CategoryTheory.Limits
 
 namespace CategoryTheory
+open scoped _root_.CategoryTheory
 
 universe v u
 
-variable {C : Type u} [Category.{v} C] (J : GrothendieckTopology C)
-  {A : Type*} [Category A] {B : Type*} [Category B] (F : A ⥤ B)
+variable {C : Type u} [CategoryTheory.Category.{v} C] (J : CategoryTheory.GrothendieckTopology C)
+  {A : Type*} [CategoryTheory.Category A] {B : Type*} [CategoryTheory.Category B] (F : A ⥤ B)
   [J.HasSheafCompose F] [HasLimitsOfShape WalkingCospan A] [F.PreservesMonomorphisms]
 
 /-- Postcomposing sheaves with a functor that preserves monomorphisms preserves
@@ -58,10 +60,11 @@ right by `F`, which preserves monomorphisms objectwise, and
 `CategoryTheory.sheafToPresheaf` both preserves monomorphisms (it creates fibre squares) and
 reflects them (it is fully faithful). -/
 instance sheafCompose_preservesMonomorphisms :
-    (sheafCompose J F).PreservesMonomorphisms where
-  preserves {_ _} φ _ := (sheafToPresheaf J B).mono_of_mono_map
-    (inferInstanceAs (Mono (whiskerRight ((sheafToPresheaf J A).map φ) F)))
+    (CategoryTheory.sheafCompose J F).PreservesMonomorphisms where
+  preserves {_ _} φ _ := (CategoryTheory.sheafToPresheaf J B).mono_of_mono_map
+    (inferInstanceAs (CategoryTheory.Mono (whiskerRight ((CategoryTheory.sheafToPresheaf J A).map φ) F)))
 
 end CategoryTheory
 
 end
+end Stacks

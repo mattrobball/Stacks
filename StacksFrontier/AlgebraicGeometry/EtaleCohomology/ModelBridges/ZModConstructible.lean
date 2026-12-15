@@ -67,7 +67,7 @@ commutes with forgetting on the nose.
 -/
 
 attribute [local instance high]
-  AlgebraicGeometry.hasSheafify_smallEtaleTopology
+  Stacks.AlgebraicGeometry.hasSheafify_smallEtaleTopology
 
 @[expose] public noncomputable section
 
@@ -189,45 +189,45 @@ end Stacks.ConstantSheaf
 
 namespace AlgebraicGeometry
 
-attribute [local instance] SmallEtale.isRightAdjointPushforward_moduleCat
-  SmallEtale.hasWeakSheafifyOver_moduleCat
+attribute [local instance] Stacks.AlgebraicGeometry.SmallEtale.isRightAdjointPushforward_moduleCat
+  Stacks.AlgebraicGeometry.SmallEtale.hasWeakSheafifyOver_moduleCat
 
-variable (B : BigEtaleSite.{u}) (n : ℕ)
+variable (B : Stacks.AlgebraicGeometry.BigEtaleSite.{u}) (n : ℕ)
 
 /-- **Inverse image along small étale base change commutes with forgetting the `ℤ/nℤ`-module
 structure**: `CategoryTheory.Functor.sheafPullbackSheafComposeIso` at the forgetful functor, which
 preserves all colimits and sheafification. -/
-def smallEtaleZModPullbackForgetIso {S T : B.Scheme} (g : T ⟶ S)
-    (F : Sheaf (SmallEtale.topology B S.obj S.property) (ModuleCat.{max (u + 1) r} (ZMod n))) :
-    ((smallEtaleBaseChange B g).sheafPullback AddCommGrpCat.{max (u + 1) r}
-        (SmallEtale.topology B S.obj S.property) (SmallEtale.topology B T.obj T.property)).obj
+def _root_.Stacks.AlgebraicGeometry.smallEtaleZModPullbackForgetIso {S T : B.Scheme} (g : T ⟶ S)
+    (F : Sheaf (Stacks.AlgebraicGeometry.SmallEtale.topology B S.obj S.property) (ModuleCat.{max (u + 1) r} (ZMod n))) :
+    ((Stacks.AlgebraicGeometry.smallEtaleBaseChange B g).sheafPullback AddCommGrpCat.{max (u + 1) r}
+        (Stacks.AlgebraicGeometry.SmallEtale.topology B S.obj S.property) (Stacks.AlgebraicGeometry.SmallEtale.topology B T.obj T.property)).obj
         ((sheafCompose _
           (forget₂ (ModuleCat.{max (u + 1) r} (ZMod n)) AddCommGrpCat.{max (u + 1) r})).obj F) ≅
       (sheafCompose _
           (forget₂ (ModuleCat.{max (u + 1) r} (ZMod n)) AddCommGrpCat.{max (u + 1) r})).obj
-        (((smallEtaleBaseChange B g).sheafPullback (ModuleCat.{max (u + 1) r} (ZMod n))
-          (SmallEtale.topology B S.obj S.property)
-          (SmallEtale.topology B T.obj T.property)).obj F) :=
-  let Φ := smallEtaleBaseChange B g
-  let _ : ∀ P : (SmallEtale B S.obj S.property)ᵒᵖ ⥤ AddCommGrpCat.{max (u + 1) r},
+        (((Stacks.AlgebraicGeometry.smallEtaleBaseChange B g).sheafPullback (ModuleCat.{max (u + 1) r} (ZMod n))
+          (Stacks.AlgebraicGeometry.SmallEtale.topology B S.obj S.property)
+          (Stacks.AlgebraicGeometry.SmallEtale.topology B T.obj T.property)).obj F) :=
+  let Φ := Stacks.AlgebraicGeometry.smallEtaleBaseChange B g
+  let _ : ∀ P : (Stacks.AlgebraicGeometry.SmallEtale B S.obj S.property)ᵒᵖ ⥤ AddCommGrpCat.{max (u + 1) r},
       Φ.op.HasPointwiseLeftKanExtension P := fun _ Y => by
     let _ := hasColimitsOfShape_of_essentiallySmall.{u + 1}
       (CostructuredArrow Φ.op Y) AddCommGrpCat.{max (u + 1) r}
     infer_instance
-  let _ : ∀ P : (SmallEtale B S.obj S.property)ᵒᵖ ⥤ ModuleCat.{max (u + 1) r} (ZMod n),
+  let _ : ∀ P : (Stacks.AlgebraicGeometry.SmallEtale B S.obj S.property)ᵒᵖ ⥤ ModuleCat.{max (u + 1) r} (ZMod n),
       Φ.op.HasPointwiseLeftKanExtension P := fun _ Y => by
     let _ := hasColimitsOfShape_of_essentiallySmall.{u + 1}
       (CostructuredArrow Φ.op Y) (ModuleCat.{max (u + 1) r} (ZMod n))
     infer_instance
-  let _ : ∀ Y : (SmallEtale B T.obj T.property)ᵒᵖ,
+  let _ : ∀ Y : (Stacks.AlgebraicGeometry.SmallEtale B T.obj T.property)ᵒᵖ,
       PreservesColimitsOfShape (CostructuredArrow Φ.op Y)
         (forget₂ (ModuleCat.{max (u + 1) r} (ZMod n)) AddCommGrpCat.{max (u + 1) r}) := fun Y => by
     have := Stacks.ConstantSheaf.forget₂_zmod_isLeftAdjoint.{max (u + 1) r} n
     infer_instance
   have := Stacks.ConstantSheaf.preservesSheafification_forget₂_zmod.{max (u + 1) r}
-    (SmallEtale.topology B T.obj T.property) n
-  Φ.sheafPullbackSheafComposeIso (ModuleCat.{max (u + 1) r} (ZMod n))
-    (SmallEtale.topology B S.obj S.property) (SmallEtale.topology B T.obj T.property)
+    (Stacks.AlgebraicGeometry.SmallEtale.topology B T.obj T.property) n
+  (Stacks.CategoryTheory.Functor.sheafPullbackSheafComposeIso Φ) (ModuleCat.{max (u + 1) r} (ZMod n))
+    (Stacks.AlgebraicGeometry.SmallEtale.topology B S.obj S.property) (Stacks.AlgebraicGeometry.SmallEtale.topology B T.obj T.property)
     (forget₂ (ModuleCat.{max (u + 1) r} (ZMod n)) AddCommGrpCat.{max (u + 1) r}) F
 
 /-- **A sheaf of `ℤ/nℤ`-modules with constructible underlying abelian sheaf is constructible**
@@ -235,27 +235,27 @@ def smallEtaleZModPullbackForgetIso {S T : B.Scheme} (g : T ⟶ S)
 the inverse image of the underlying abelian sheaf is finite locally constant, it is the
 underlying abelian sheaf of the inverse image, and that is then locally constant with finitely
 generated values. -/
-theorem isConstructibleModuleSheaf_zmod_of_isConstructibleAbelianSheaf (X : B.Scheme)
-    (F : Sheaf (SmallEtale.topology B X.obj X.property) (ModuleCat.{max (u + 1) r} (ZMod n)))
-    (hF : haveI := SmallEtale.isRightAdjoint_smallEtalePushforward_addCommGrpCat.{u, r} B
-      haveI := SmallEtale.hasWeakSheafify_over_addCommGrpCat.{u, r} B
-      IsConstructibleAbelianSheaf B X
+theorem _root_.Stacks.AlgebraicGeometry.isConstructibleModuleSheaf_zmod_of_isConstructibleAbelianSheaf (X : B.Scheme)
+    (F : Sheaf (Stacks.AlgebraicGeometry.SmallEtale.topology B X.obj X.property) (ModuleCat.{max (u + 1) r} (ZMod n)))
+    (hF : haveI := Stacks.AlgebraicGeometry.SmallEtale.isRightAdjoint_smallEtalePushforward_addCommGrpCat.{u, r} B
+      haveI := Stacks.AlgebraicGeometry.SmallEtale.hasWeakSheafify_over_addCommGrpCat.{u, r} B
+      Stacks.AlgebraicGeometry.IsConstructibleAbelianSheaf B X
         ((sheafCompose _
           (forget₂ (ModuleCat.{max (u + 1) r} (ZMod n)) AddCommGrpCat.{max (u + 1) r})).obj F)) :
-    IsConstructibleModuleSheaf B X (ZMod n) F := by
-  have := SmallEtale.isRightAdjoint_smallEtalePushforward_addCommGrpCat.{u, r} B
-  have := SmallEtale.hasWeakSheafify_over_addCommGrpCat.{u, r} B
-  have : ∀ (T : B.Scheme) (V : SmallEtale B T.obj T.property),
-      ((SmallEtale.topology B T.obj T.property).over V).PreservesSheafification
+    Stacks.AlgebraicGeometry.IsConstructibleModuleSheaf B X (ZMod n) F := by
+  have := Stacks.AlgebraicGeometry.SmallEtale.isRightAdjoint_smallEtalePushforward_addCommGrpCat.{u, r} B
+  have := Stacks.AlgebraicGeometry.SmallEtale.hasWeakSheafify_over_addCommGrpCat.{u, r} B
+  have : ∀ (T : B.Scheme) (V : Stacks.AlgebraicGeometry.SmallEtale B T.obj T.property),
+      ((Stacks.AlgebraicGeometry.SmallEtale.topology B T.obj T.property).over V).PreservesSheafification
         (forget₂ (ModuleCat.{max (u + 1) r} (ZMod n)) AddCommGrpCat.{max (u + 1) r}) :=
     fun T V => Stacks.ConstantSheaf.preservesSheafification_forget₂_zmod.{max (u + 1) r}
-      ((SmallEtale.topology B T.obj T.property).over V) n
+      ((Stacks.AlgebraicGeometry.SmallEtale.topology B T.obj T.property).over V) n
   intro U
   obtain ⟨s, hs⟩ := hF U
   exact ⟨s, fun i =>
     Stacks.ConstantSheaf.isFiniteTypeLocallyConstant_of_isFiniteLocallyConstant_forget.{
       max (u + 1) r} _ n _ (Stacks.ConstantSheaf.IsFiniteLocallyConstant.of_iso _
-        (smallEtaleZModPullbackForgetIso B n (s.inclusion i) F) (hs i))⟩
+        (Stacks.AlgebraicGeometry.smallEtaleZModPullbackForgetIso B n (s.inclusion i) F) (hs i))⟩
 
 end AlgebraicGeometry
 

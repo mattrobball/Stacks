@@ -15,13 +15,14 @@ algebras commute with the transition maps and the comparison maps. Stacks 0DHX t
 Stacks 0DI7 for the restriction to `V₀`.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite TopologicalSpace
-open AlgebraicGeometry RingedSpaceModuleAdjunction
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite _root_.TopologicalSpace
+open _root_.AlgebraicGeometry RingedSpaceModuleAdjunction
 open CochainComplex.DerivedExtensionScalars
 open Stacks.Cohomology.DerivedAdjunctionOnRingedSpaces (derivedPullback)
-open scoped TensorProduct
+open scoped _root_.TensorProduct
 open StacksDraft.TorAmplitude
 
 attribute [local instance 10000] HasDerivedCategory.standard
@@ -29,6 +30,7 @@ attribute [local instance 10000] HasDerivedCategory.standard
 universe u
 
 namespace CommRingCat
+open scoped _root_.CommRingCat
 
 /-- **The identification of a pushout with a tensor product is natural.** Given two pushout
 squares of commutative rings over the same `R ⟶ A`, a map `τ` of their other legs and a map `σ`
@@ -36,26 +38,26 @@ of their vertices compatible with `τ` and with the two maps out of `A`, the ide
 the vertices with the tensor products carry `τ ⊗ A` to `σ`. -/
 theorem tensorMap_comp_isoIsPushout_hom {R A B B' : Type u} [CommRing R] [CommRing A]
     [CommRing B] [CommRing B'] [Algebra R A] [Algebra R B] [Algebra R B'] (τ : B →ₐ[R] B')
-    {C C' : CommRingCat.{u}} {inl : of B ⟶ C} {inr : of A ⟶ C} {inl' : of B' ⟶ C'}
-    {inr' : of A ⟶ C'}
-    (hP : IsPushout (ofHom (algebraMap R B)) (ofHom (algebraMap R A)) inl inr)
-    (hP' : IsPushout (ofHom (algebraMap R B')) (ofHom (algebraMap R A)) inl' inr')
-    (σ : C ⟶ C') (hl : inl ≫ σ = ofHom τ.toRingHom ≫ inl') (hr : inr ≫ σ = inr') :
-    ofHom (Algebra.TensorProduct.map τ (AlgHom.id R A)).toRingHom ≫
-        ((isPushout_tensorProduct R B' A).isoIsPushout _ _ hP').hom =
-      ((isPushout_tensorProduct R B A).isoIsPushout _ _ hP).hom ≫ σ := by
-  refine (isPushout_tensorProduct R B A).hom_ext ?_ ?_
+    {C C' : CommRingCat.{u}} {inl : _root_.CommRingCat.of B ⟶ C} {inr : _root_.CommRingCat.of A ⟶ C} {inl' : _root_.CommRingCat.of B' ⟶ C'}
+    {inr' : _root_.CommRingCat.of A ⟶ C'}
+    (hP : IsPushout (_root_.CommRingCat.ofHom (algebraMap R B)) (_root_.CommRingCat.ofHom (algebraMap R A)) inl inr)
+    (hP' : IsPushout (_root_.CommRingCat.ofHom (algebraMap R B')) (_root_.CommRingCat.ofHom (algebraMap R A)) inl' inr')
+    (σ : C ⟶ C') (hl : inl ≫ σ = _root_.CommRingCat.ofHom τ.toRingHom ≫ inl') (hr : inr ≫ σ = inr') :
+    _root_.CommRingCat.ofHom (Algebra.TensorProduct.map τ (AlgHom.id R A)).toRingHom ≫
+        ((_root_.CommRingCat.isPushout_tensorProduct R B' A).isoIsPushout _ _ hP').hom =
+      ((_root_.CommRingCat.isPushout_tensorProduct R B A).isoIsPushout _ _ hP).hom ≫ σ := by
+  refine (_root_.CommRingCat.isPushout_tensorProduct R B A).hom_ext ?_ ?_
   · rw [IsPushout.inl_isoIsPushout_hom_assoc, hl, ← Category.assoc]
-    have : ofHom (S := B ⊗[R] A) Algebra.TensorProduct.includeLeftRingHom ≫
-        ofHom (Algebra.TensorProduct.map τ (AlgHom.id R A)).toRingHom =
-        ofHom τ.toRingHom ≫ ofHom (S := B' ⊗[R] A) Algebra.TensorProduct.includeLeftRingHom := by
+    have : _root_.CommRingCat.ofHom (S := B ⊗[R] A) Algebra.TensorProduct.includeLeftRingHom ≫
+        _root_.CommRingCat.ofHom (Algebra.TensorProduct.map τ (AlgHom.id R A)).toRingHom =
+        _root_.CommRingCat.ofHom τ.toRingHom ≫ _root_.CommRingCat.ofHom (S := B' ⊗[R] A) Algebra.TensorProduct.includeLeftRingHom := by
       ext x
       simp
     rw [this, Category.assoc, IsPushout.inl_isoIsPushout_hom]
   · rw [IsPushout.inr_isoIsPushout_hom_assoc, hr, ← Category.assoc]
-    have : ofHom (S := B ⊗[R] A) Algebra.TensorProduct.includeRight.toRingHom ≫
-        ofHom (Algebra.TensorProduct.map τ (AlgHom.id R A)).toRingHom =
-        ofHom (S := B' ⊗[R] A) Algebra.TensorProduct.includeRight.toRingHom := by
+    have : _root_.CommRingCat.ofHom (S := B ⊗[R] A) Algebra.TensorProduct.includeRight.toRingHom ≫
+        _root_.CommRingCat.ofHom (Algebra.TensorProduct.map τ (AlgHom.id R A)).toRingHom =
+        _root_.CommRingCat.ofHom (S := B' ⊗[R] A) Algebra.TensorProduct.includeRight.toRingHom := by
       ext x
       simp
     rw [this, IsPushout.inr_isoIsPushout_hom]
@@ -501,3 +503,4 @@ end Dictionary
 end AlgebraicGeometry.RelativeDescentSituation
 
 end
+end Stacks

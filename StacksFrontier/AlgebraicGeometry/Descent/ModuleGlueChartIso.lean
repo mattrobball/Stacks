@@ -118,7 +118,7 @@ variable {X : Scheme.{u}}
 For `V ≤ W` opens of `X` and morphisms `p` out of `W.toScheme` and `q` out of `V.toScheme` with
 `V.toScheme ⟶ W.toScheme ⟶ p` equal to `q`, the restriction of `N` along `q` is the restriction
 along `V.toScheme ⟶ W.toScheme` of the restriction along `p`. -/
-def restrictChartIsoOfLE {Y : Scheme.{u}} {V W : X.Opens} (hV : V ≤ W) {p : W.toScheme ⟶ Y}
+def _root_.Stacks.AlgebraicGeometry.restrictChartIsoOfLE {Y : Scheme.{u}} {V W : X.Opens} (hV : V ≤ W) {p : W.toScheme ⟶ Y}
     [IsOpenImmersion p] {q : V.toScheme ⟶ Y} [IsOpenImmersion q] (hpq : X.homOfLE hV ≫ p = q)
     (N : Y.Modules) :
     Scheme.Modules.restrict N q ≅
@@ -130,7 +130,7 @@ def restrictChartIsoOfLE {Y : Scheme.{u}} {V W : X.Opens} (hV : V ≤ W) {p : W.
 the operation `AlgebraicGeometry.restrictLocal` performs, with the inclusions `W.ι` and `V.ι`
 replaced by arbitrary compatible liftings of them, and with the source and the target allowed to
 be restrictions of modules on two different schemes. -/
-def restrictChart {Y Z : Scheme.{u}} {V W : X.Opens} (hV : V ≤ W)
+def _root_.Stacks.AlgebraicGeometry.restrictChart {Y Z : Scheme.{u}} {V W : X.Opens} (hV : V ≤ W)
     {p : W.toScheme ⟶ Y} [IsOpenImmersion p] {q : V.toScheme ⟶ Y} [IsOpenImmersion q]
     (hpq : X.homOfLE hV ≫ p = q)
     {p' : W.toScheme ⟶ Z} [IsOpenImmersion p'] {q' : V.toScheme ⟶ Z} [IsOpenImmersion q']
@@ -138,20 +138,20 @@ def restrictChart {Y Z : Scheme.{u}} {V W : X.Opens} (hV : V ≤ W)
     {N : Y.Modules} {M : Z.Modules}
     (β : Scheme.Modules.restrict N p ⟶ Scheme.Modules.restrict M p') :
     Scheme.Modules.restrict N q ⟶ Scheme.Modules.restrict M q' :=
-  (restrictChartIsoOfLE hV hpq N).hom ≫
-    (Scheme.Modules.restrictFunctor (X.homOfLE hV)).map β ≫ (restrictChartIsoOfLE hV hpq' M).inv
+  (Stacks.AlgebraicGeometry.restrictChartIsoOfLE hV hpq N).hom ≫
+    (Scheme.Modules.restrictFunctor (X.homOfLE hV)).map β ≫ (Stacks.AlgebraicGeometry.restrictChartIsoOfLE hV hpq' M).inv
 
 /-- **`AlgebraicGeometry.restrictLocal` is `AlgebraicGeometry.restrictChart` at the two
 inclusions.** -/
-lemma restrictLocal_eq_restrictChart {A B : X.Modules} {V W : X.Opens} (hV : V ≤ W)
+lemma _root_.Stacks.AlgebraicGeometry.restrictLocal_eq_restrictChart {A B : X.Modules} {V W : X.Opens} (hV : V ≤ W)
     (φ : Scheme.Modules.restrict A W.ι ⟶ Scheme.Modules.restrict B W.ι) :
-    restrictLocal φ hV =
-      restrictChart hV (Scheme.homOfLE_ι X hV) (Scheme.homOfLE_ι X hV) φ :=
+    Stacks.AlgebraicGeometry.restrictLocal φ hV =
+      Stacks.AlgebraicGeometry.restrictChart hV (Scheme.homOfLE_ι X hV) (Scheme.homOfLE_ι X hV) φ :=
   rfl
 
 /-- **`AlgebraicGeometry.restrictChart` is multiplicative**, through an intermediate object that
 is a restriction along any lifting. -/
-lemma restrictChart_comp {Y Z Z' : Scheme.{u}} {V W : X.Opens} (hV : V ≤ W)
+lemma _root_.Stacks.AlgebraicGeometry.restrictChart_comp {Y Z Z' : Scheme.{u}} {V W : X.Opens} (hV : V ≤ W)
     {p : W.toScheme ⟶ Y} [IsOpenImmersion p] {q : V.toScheme ⟶ Y} [IsOpenImmersion q]
     (hpq : X.homOfLE hV ≫ p = q)
     {p' : W.toScheme ⟶ Z} [IsOpenImmersion p'] {q' : V.toScheme ⟶ Z} [IsOpenImmersion q']
@@ -161,17 +161,17 @@ lemma restrictChart_comp {Y Z Z' : Scheme.{u}} {V W : X.Opens} (hV : V ≤ W)
     {N : Y.Modules} {M : Z.Modules} {M' : Z'.Modules}
     (β : Scheme.Modules.restrict N p ⟶ Scheme.Modules.restrict M p')
     (γ : Scheme.Modules.restrict M p' ⟶ Scheme.Modules.restrict M' p'') :
-    restrictChart hV hpq hpq'' (β ≫ γ) =
-      restrictChart hV hpq hpq' β ≫ restrictChart hV hpq' hpq'' γ := by
-  simp [restrictChart, Functor.map_comp]
+    Stacks.AlgebraicGeometry.restrictChart hV hpq hpq'' (β ≫ γ) =
+      Stacks.AlgebraicGeometry.restrictChart hV hpq hpq' β ≫ Stacks.AlgebraicGeometry.restrictChart hV hpq' hpq'' γ := by
+  simp [Stacks.AlgebraicGeometry.restrictChart, Functor.map_comp]
 
 /-- **`AlgebraicGeometry.restrictChart` is unital.** -/
 @[simp]
-lemma restrictChart_id {Y : Scheme.{u}} {V W : X.Opens} (hV : V ≤ W) {p : W.toScheme ⟶ Y}
+lemma _root_.Stacks.AlgebraicGeometry.restrictChart_id {Y : Scheme.{u}} {V W : X.Opens} (hV : V ≤ W) {p : W.toScheme ⟶ Y}
     [IsOpenImmersion p] {q : V.toScheme ⟶ Y} [IsOpenImmersion q] (hpq : X.homOfLE hV ≫ p = q)
     (N : Y.Modules) :
-    restrictChart hV hpq hpq (𝟙 (Scheme.Modules.restrict N p)) = 𝟙 _ := by
-  simp [restrictChart]
+    Stacks.AlgebraicGeometry.restrictChart hV hpq hpq (𝟙 (Scheme.Modules.restrict N p)) = 𝟙 _ := by
+  simp [Stacks.AlgebraicGeometry.restrictChart]
 
 /-! ### The conversion of a chart comparison, and its compatibility with restriction -/
 
@@ -180,7 +180,7 @@ of the module.** Mathlib records this for the counit of
 `AlgebraicGeometry.Scheme.Modules.restrictAdjunction`; the isomorphism
 `AlgebraicGeometry.Scheme.Modules.restrictFunctorAdjCounitIso` is that counit, so the formula
 holds for it by `rfl`. -/
-private lemma restrictFunctorAdjCounitIso_hom_app_app {Y : Scheme.{u}} (g : Y ⟶ X)
+private lemma _root_.Stacks.AlgebraicGeometry.restrictFunctorAdjCounitIso_hom_app_app {Y : Scheme.{u}} (g : Y ⟶ X)
     [IsOpenImmersion g] (M : Y.Modules) (U : Y.Opens) :
     ((Scheme.Modules.restrictFunctorAdjCounitIso g).hom.app M).app U =
       M.presheaf.map (eqToHom (g.preimage_image_eq U).symm).op :=
@@ -192,7 +192,7 @@ source and target, the homs of a poset being unique.
 The restriction maps are free arrows, so that the statement contains no spelling of an open: the
 goal it closes is not type-correct at the `implicit` transparency level, and matching it needs
 `exact` rather than a rewrite. -/
-private lemma presheaf_map_collapse {Y : Scheme.{u}} (N : Y.Modules)
+private lemma _root_.Stacks.AlgebraicGeometry.presheaf_map_collapse {Y : Scheme.{u}} (N : Y.Modules)
     {P₀ P₁ P₂ P₃ P₄ P₅ P₆ P₇ : (Y.Opens)ᵒᵖ}
     (a₁ : P₀ ⟶ P₁) (a₂ : P₁ ⟶ P₂) (a₃ : P₂ ⟶ P₃) (a₄ : P₃ ⟶ P₄) (a₅ : P₄ ⟶ P₅)
     (a₆ : P₅ ⟶ P₆) (a₇ : P₆ ⟶ P₇) {Q₁ Q₂ : (Y.Opens)ᵒᵖ}
@@ -202,7 +202,7 @@ private lemma presheaf_map_collapse {Y : Scheme.{u}} (N : Y.Modules)
           N.presheaf.map a₆ ≫ N.presheaf.map a₇ =
       N.presheaf.map b₁ ≫ N.presheaf.map b₂ ≫ N.presheaf.map b₃ := by
   simp only [← Functor.map_comp, ← Category.assoc]
-  exact presheaf_map_eq N _ _
+  exact Stacks.AlgebraicGeometry.presheaf_map_eq N _ _
 
 /-- **Converting a chart comparison into a comparison of pushforwards commutes with restriction
 to a smaller open.** For an open immersion `f : Y ⟶ X` and liftings `a`, `a'` of the inclusions
@@ -214,38 +214,38 @@ This is what lets the cocycle condition of
 overlap, be read off a cocycle for the chart comparisons: the three converted comparisons are
 restrictions to three different pairwise overlaps, and this identifies each of them, restricted
 to the triple overlap, with the conversion of the restricted comparison. -/
-lemma restrictChart_restrictPushforwardIso_hom {Y : Scheme.{u}} (f : Y ⟶ X) [IsOpenImmersion f]
+lemma _root_.Stacks.AlgebraicGeometry.restrictChart_restrictPushforwardIso_hom {Y : Scheme.{u}} (f : Y ⟶ X) [IsOpenImmersion f]
     {V W : X.Opens} (hV : V ≤ W) {a : W.toScheme ⟶ Y} [IsOpenImmersion a]
     {a' : V.toScheme ⟶ Y} [IsOpenImmersion a'] (haa' : X.homOfLE hV ≫ a = a')
     (ha : a ≫ f = W.ι) (ha' : a' ≫ f = V.ι) (N : Y.Modules) :
-    restrictChart hV (Scheme.homOfLE_ι X hV) haa'
+    Stacks.AlgebraicGeometry.restrictChart hV (Scheme.homOfLE_ι X hV) haa'
         (Stacks.SheafOfModules.restrictPushforwardIso f a ha N).hom =
       (Stacks.SheafOfModules.restrictPushforwardIso f a' ha' N).hom := by
   refine Scheme.Modules.hom_ext _ _ fun U ↦ ?_
-  simp only [restrictChart, restrictChartIsoOfLE, Stacks.SheafOfModules.restrictPushforwardIso,
-    restrictFunctor_map_app, restrictFunctorAdjCounitIso_hom_app_app, Iso.trans_hom, Iso.symm_hom,
+  simp only [Stacks.AlgebraicGeometry.restrictChart, Stacks.AlgebraicGeometry.restrictChartIsoOfLE, Stacks.SheafOfModules.restrictPushforwardIso,
+    Stacks.AlgebraicGeometry.restrictFunctor_map_app, Stacks.AlgebraicGeometry.restrictFunctorAdjCounitIso_hom_app_app, Iso.trans_hom, Iso.symm_hom,
     Iso.trans_inv, Iso.symm_inv, Iso.app_hom, Iso.app_inv, Functor.mapIso_hom,
     Scheme.Modules.Hom.comp_app, Scheme.Modules.restrictFunctorCongr_hom_app_app,
     Scheme.Modules.restrictFunctorCongr_inv_app_app,
     Scheme.Modules.restrictFunctorComp_hom_app_app,
     Scheme.Modules.restrictFunctorComp_inv_app_app,
     Scheme.Modules.pushforward_obj_presheaf_map]
-  exact presheaf_map_collapse N _ _ _ _ _ _ _ _ _ _
+  exact Stacks.AlgebraicGeometry.presheaf_map_collapse N _ _ _ _ _ _ _ _ _ _
 
 /-- **The inverse of the conversion also commutes with restriction to a smaller open.** This is
 `AlgebraicGeometry.restrictChart_restrictPushforwardIso_hom` read backwards, through the
 functoriality of `AlgebraicGeometry.restrictChart`. -/
-lemma restrictChart_restrictPushforwardIso_inv {Y : Scheme.{u}} (f : Y ⟶ X) [IsOpenImmersion f]
+lemma _root_.Stacks.AlgebraicGeometry.restrictChart_restrictPushforwardIso_inv {Y : Scheme.{u}} (f : Y ⟶ X) [IsOpenImmersion f]
     {V W : X.Opens} (hV : V ≤ W) {a : W.toScheme ⟶ Y} [IsOpenImmersion a]
     {a' : V.toScheme ⟶ Y} [IsOpenImmersion a'] (haa' : X.homOfLE hV ≫ a = a')
     (ha : a ≫ f = W.ι) (ha' : a' ≫ f = V.ι) (N : Y.Modules) :
-    restrictChart hV haa' (Scheme.homOfLE_ι X hV)
+    Stacks.AlgebraicGeometry.restrictChart hV haa' (Scheme.homOfLE_ι X hV)
         (Stacks.SheafOfModules.restrictPushforwardIso f a ha N).inv =
       (Stacks.SheafOfModules.restrictPushforwardIso f a' ha' N).inv := by
-  rw [← Category.comp_id (restrictChart hV haa' (Scheme.homOfLE_ι X hV) _),
+  rw [← Category.comp_id (Stacks.AlgebraicGeometry.restrictChart hV haa' (Scheme.homOfLE_ι X hV) _),
     ← Iso.hom_inv_id (Stacks.SheafOfModules.restrictPushforwardIso f a' ha' N),
-    ← restrictChart_restrictPushforwardIso_hom f hV haa' ha ha' N, ← Category.assoc,
-    ← restrictChart_comp, Iso.inv_hom_id, restrictChart_id, Category.id_comp]
+    ← Stacks.AlgebraicGeometry.restrictChart_restrictPushforwardIso_hom f hV haa' ha ha' N, ← Category.assoc,
+    ← Stacks.AlgebraicGeometry.restrictChart_comp, Iso.inv_hom_id, Stacks.AlgebraicGeometry.restrictChart_id, Category.id_comp]
 
 /-! ### The lifting of an open of the base through a chart -/
 
@@ -255,7 +255,7 @@ variable {Y : Scheme.{u}} (f : Y ⟶ X) [IsOpenImmersion f]
 
 /-- An open of the base contained in the image of an open immersion is contained in its range as
 a set. -/
-lemma range_ι_subset_range {V : X.Opens} (hV : V ≤ f.opensRange) :
+lemma _root_.Stacks.AlgebraicGeometry.range_ι_subset_range {V : X.Opens} (hV : V ≤ f.opensRange) :
     Set.range (V.ι).base ⊆ Set.range f.base := by
   rw [Scheme.Opens.range_ι, ← Scheme.Hom.coe_opensRange]
   exact hV
@@ -263,23 +263,23 @@ lemma range_ι_subset_range {V : X.Opens} (hV : V ≤ f.opensRange) :
 /-- **The lifting of an open of the base through a chart containing it.** For an open immersion
 `f : Y ⟶ X` and an open `V` of `X` inside its image, the inclusion of `V` factors through `f`,
 uniquely, and this is the factor. -/
-def chartOpenLift {V : X.Opens} (hV : V ≤ f.opensRange) : V.toScheme ⟶ Y :=
-  IsOpenImmersion.lift f V.ι (range_ι_subset_range f hV)
+def _root_.Stacks.AlgebraicGeometry.chartOpenLift {V : X.Opens} (hV : V ≤ f.opensRange) : V.toScheme ⟶ Y :=
+  IsOpenImmersion.lift f V.ι (Stacks.AlgebraicGeometry.range_ι_subset_range f hV)
 
 /-- The lifting of `V` through `f`, followed by `f`, is the inclusion of `V`. -/
 @[simp]
-lemma chartOpenLift_fac {V : X.Opens} (hV : V ≤ f.opensRange) : chartOpenLift f hV ≫ f = V.ι :=
+lemma _root_.Stacks.AlgebraicGeometry.chartOpenLift_fac {V : X.Opens} (hV : V ≤ f.opensRange) : Stacks.AlgebraicGeometry.chartOpenLift f hV ≫ f = V.ι :=
   IsOpenImmersion.lift_fac _ _ _
 
 /-- The lifting of an open of the base through an open immersion is an open immersion. -/
-instance {V : X.Opens} (hV : V ≤ f.opensRange) : IsOpenImmersion (chartOpenLift f hV) :=
-  inferInstanceAs (IsOpenImmersion (IsOpenImmersion.lift f V.ι (range_ι_subset_range f hV)))
+instance _root_.Stacks.AlgebraicGeometry.instIsOpenImmersionChartOpenLift {V : X.Opens} (hV : V ≤ f.opensRange) : IsOpenImmersion (Stacks.AlgebraicGeometry.chartOpenLift f hV) :=
+  inferInstanceAs (IsOpenImmersion (IsOpenImmersion.lift f V.ι (Stacks.AlgebraicGeometry.range_ι_subset_range f hV)))
 
 /-- **The liftings of two nested opens through one chart are compatible with the inclusion of the
 smaller in the larger**, an open immersion being a monomorphism. -/
-lemma homOfLE_comp_chartOpenLift {V V' : X.Opens} (hV : V ≤ f.opensRange) (hV' : V' ≤ V) :
-    X.homOfLE hV' ≫ chartOpenLift f hV = chartOpenLift f (hV'.trans hV) := by
-  rw [← cancel_mono f, Category.assoc, chartOpenLift_fac, chartOpenLift_fac, Scheme.homOfLE_ι]
+lemma _root_.Stacks.AlgebraicGeometry.homOfLE_comp_chartOpenLift {V V' : X.Opens} (hV : V ≤ f.opensRange) (hV' : V' ≤ V) :
+    X.homOfLE hV' ≫ Stacks.AlgebraicGeometry.chartOpenLift f hV = Stacks.AlgebraicGeometry.chartOpenLift f (hV'.trans hV) := by
+  rw [← cancel_mono f, Category.assoc, Stacks.AlgebraicGeometry.chartOpenLift_fac, Stacks.AlgebraicGeometry.chartOpenLift_fac, Scheme.homOfLE_ι]
 
 end ChartLift
 

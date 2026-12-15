@@ -120,9 +120,9 @@ public noncomputable def rightDerivedΓIsoExtFunctorObj
         (AddCommGrpCat.of (ULift.{max u w} ℤ))) n :=
   match n with
   | 0 => (Sheaf.Γ J AddCommGrpCat.{max u w}).rightDerivedZeroIsoSelf ≪≫
-      globalSectionsCorepresentation J ≪≫ (extZeroIsoCoyoneda _).symm
-  | n + 1 => rightDerivedIso (globalSectionsCorepresentation J) (n + 1) ≪≫
-      rightDerivedCoyonedaSuccIso _ n
+      globalSectionsCorepresentation J ≪≫ (ModuleSheafCohomology.extZeroIsoCoyoneda _).symm
+  | n + 1 => ModuleSheafCohomology.rightDerivedIso (globalSectionsCorepresentation J) (n + 1) ≪≫
+      ModuleSheafCohomology.rightDerivedCoyonedaSuccIso _ n
 
 open ModuleSheafCohomology in
 /-- In degree zero the comparison is left exactness of global sections followed by the

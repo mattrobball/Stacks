@@ -52,9 +52,10 @@ is an isomorphism, and such an arrow is an isomorphism since `p` is fibred in gr
 * [Stacks Project, Tag 075D](https://stacks.math.columbia.edu/tag/075D)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u v w m
 
@@ -90,8 +91,8 @@ theorem isLocallyBijective_of_postcompose (B : BigEtaleSite.{u}) (X : Scheme.{u}
       e.functor
     exact ⟨(Presheaf.isLocallyInjective_whisker_iff _ _ e.functor _ hcp).1 (hc i).1,
       (Presheaf.isLocallySurjective_whisker_iff _ _ e.functor _ hcp).1 (hc i).2⟩
-  exact ⟨Presheaf.isLocallyInjective_of_coversTop _ c hV (fun i => (key i).1),
-    Presheaf.isLocallySurjective_of_coversTop _ c hV (fun i => (key i).2)⟩
+  exact ⟨CategoryTheory.Presheaf.isLocallyInjective_of_coversTop _ c hV (fun i => (key i).1),
+    CategoryTheory.Presheaf.isLocallySurjective_of_coversTop _ c hV (fun i => (key i).2)⟩
 
 end AlgebraicGeometry.SmallEtale
 
@@ -99,7 +100,7 @@ namespace AlgebraicGeometry.Stack
 
 variable (B : BigFppfSite.{u}) (E : BigEtaleSite.{u}) (h : E.cutoff = B.cutoff)
   (S : Scheme.{u}) (hS : B.Contains S)
-  {𝒳 : Type v} [Category.{w} 𝒳] (p : 𝒳 ⥤ BigFppfOver B S hS) (hp : p.IsFiberedInGroupoids)
+  {𝒳 : Type v} [Category.{w} 𝒳] (p : 𝒳 ⥤ BigFppfOver B S hS) (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p))
   {z x : 𝒳} (β : z ⟶ x) (hβ : Etale (B.inclusion.map (p.map β).left))
 
 /-- For an arrow `β : z ⟶ x` lying over an étale morphism of schemes, post-composition with its
@@ -317,7 +318,7 @@ theorem isIso_restrictModulePullbackComparisonUnivLE_of_etale [UnivLE.{u, m}]
       (etaleTopology_le_topology B) F) := by
   have := isIso_etaleChartModuleAdjunction_homEquiv_symm B E h S hS p hp β hβ F
   change IsIso (((PresheafOfModules.pullbackPushforwardAdjunction.{m} _).homEquiv _ _).symm _)
-  rw [Adjunction.homEquiv_symm_eq_leftAdjointUniq_hom_app_comp _
+  rw [CategoryTheory.Adjunction.homEquiv_symm_eq_leftAdjointUniq_hom_app_comp _
     (etaleChartModuleAdjunction B E h S hS p hp β hβ)]
   infer_instance
 
@@ -410,3 +411,4 @@ theorem isLocallyBijective_of_pullback_etaleChart [UnivLE.{u, m}]
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

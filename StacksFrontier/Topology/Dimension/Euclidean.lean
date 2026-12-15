@@ -20,6 +20,7 @@ vector space or as a manifold.
 
 @[expose] public section
 
+namespace Stacks
 open TopologicalSpace
 
 /-- In a Hausdorff space two irreducible closed subsets are never strictly ordered: the larger
@@ -49,3 +50,4 @@ theorem topologicalKrullDim_eq_zero_of_t2Space (X : Type*) [TopologicalSpace X] 
 theorem topologicalKrullDim_euclideanSpace_eq_zero (n : ℕ) :
     topologicalKrullDim (EuclideanSpace ℝ (Fin n)) = 0 :=
   topologicalKrullDim_eq_zero_of_t2Space _
+end Stacks

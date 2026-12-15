@@ -113,14 +113,14 @@ universe w
 
 attribute [local instance] HasDerivedCategory.standard
 
-variable {X Y : RingedSite.{w, w, w}}
+variable {X Y : AlgebraicGeometry.RingedSite.{w, w, w}}
   [X.J.HasSheafCompose (forget₂ CommRingCat.{w} RingCat.{w})]
   [Y.J.HasSheafCompose (forget₂ CommRingCat.{w} RingCat.{w})]
   [HasSheafify X.J AddCommGrpCat.{w}]
   [X.J.WEqualsLocallyBijective AddCommGrpCat.{w}]
   [HasSheafify Y.J AddCommGrpCat.{w}]
   [Y.J.WEqualsLocallyBijective AddCommGrpCat.{w}]
-  (f : RingedToposSiteHom X Y)
+  (f : AlgebraicGeometry.RingedToposSiteHom X Y)
 
 omit [X.J.HasSheafCompose (forget₂ CommRingCat RingCat)]
   [Y.J.HasSheafCompose (forget₂ CommRingCat RingCat)] in
@@ -139,7 +139,7 @@ theorem pullbackInvertsQuasiIso_isKFlat_of_acyclic_pullbackComplex
         (SheafOfModules.{w} (Stacks.SheafOfModules.Tensor.ringSheaf Y.O)) ℤ,
       CochainComplex.KFlatBifunctor.KFlat
         (Stacks.SheafOfModules.Tensor.sheafTensor.{w, w, w, w, w} Y.O) K →
-      (∀ i : ℤ, SheafOfModules.IsFlat.{w, w, w, w} (O := Y.O) (K.X i)) →
+      (∀ i : ℤ, AlgebraicGeometry.SheafOfModules.IsFlat.{w, w, w, w} (O := Y.O) (K.X i)) →
       K.Acyclic → ((Stacks.Sheaves.DerivedPullback.KFlatPullback.pullbackComplex f).obj K).Acyclic)
         :
     PullbackInvertsQuasiIso f (IsKFlat (Y := Y)) := by
@@ -202,7 +202,7 @@ noncomputable def derivedPullbackPushforwardAdjunctionOfAcyclic
         (SheafOfModules.{w} (Stacks.SheafOfModules.Tensor.ringSheaf Y.O)) ℤ,
       CochainComplex.KFlatBifunctor.KFlat
         (Stacks.SheafOfModules.Tensor.sheafTensor.{w, w, w, w, w} Y.O) K →
-      (∀ i : ℤ, SheafOfModules.IsFlat.{w, w, w, w} (O := Y.O) (K.X i)) →
+      (∀ i : ℤ, AlgebraicGeometry.SheafOfModules.IsFlat.{w, w, w, w} (O := Y.O) (K.X i)) →
       K.Acyclic → ((Stacks.Sheaves.DerivedPullback.KFlatPullback.pullbackComplex f).obj K).Acyclic)
         :
     derivedPullback f ⊣ derivedPushforward f :=
@@ -217,7 +217,7 @@ theorem derivedPullbackPushforwardAdjunctionOfAcyclic_unit_fac
         (SheafOfModules.{w} (Stacks.SheafOfModules.Tensor.ringSheaf Y.O)) ℤ,
       CochainComplex.KFlatBifunctor.KFlat
         (Stacks.SheafOfModules.Tensor.sheafTensor.{w, w, w, w, w} Y.O) K →
-      (∀ i : ℤ, SheafOfModules.IsFlat.{w, w, w, w} (O := Y.O) (K.X i)) →
+      (∀ i : ℤ, AlgebraicGeometry.SheafOfModules.IsFlat.{w, w, w, w} (O := Y.O) (K.X i)) →
       K.Acyclic → ((Stacks.Sheaves.DerivedPullback.KFlatPullback.pullbackComplex f).obj K).Acyclic)
     (M : HomotopyCategory
       (SheafOfModules.{w} (Stacks.SheafOfModules.Tensor.ringSheaf Y.O)) (ComplexShape.up ℤ)) :
@@ -238,7 +238,7 @@ theorem derivedPullbackPushforwardAdjunctionOfAcyclic_counit_fac
         (SheafOfModules.{w} (Stacks.SheafOfModules.Tensor.ringSheaf Y.O)) ℤ,
       CochainComplex.KFlatBifunctor.KFlat
         (Stacks.SheafOfModules.Tensor.sheafTensor.{w, w, w, w, w} Y.O) K →
-      (∀ i : ℤ, SheafOfModules.IsFlat.{w, w, w, w} (O := Y.O) (K.X i)) →
+      (∀ i : ℤ, AlgebraicGeometry.SheafOfModules.IsFlat.{w, w, w, w} (O := Y.O) (K.X i)) →
       K.Acyclic → ((Stacks.Sheaves.DerivedPullback.KFlatPullback.pullbackComplex f).obj K).Acyclic)
     (K : HomotopyCategory
       (SheafOfModules.{w} (Stacks.SheafOfModules.Tensor.ringSheaf X.O)) (ComplexShape.up ℤ)) :

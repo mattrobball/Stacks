@@ -77,15 +77,17 @@ local finite type is étale local on the source and target (Stacks 04R3).
 * [Stacks Project, Tag 04R3](https://stacks.math.columbia.edu/tag/04R3)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-! ### Finite morphisms are integral -/
 
@@ -106,8 +108,8 @@ theorem isFinite_of_isIntegralHom_of_isLocallyOfFiniteType
     IsFinite B S hS f := by
   obtain ⟨hrep, hint⟩ := (isIntegralHom_iff_representable B S hS f hX hY).mp hf
   have hft' := (holdsOnEveryEtaleChart_iff_relative B S hS
-    (@_root_.AlgebraicGeometry.LocallyOfFiniteType.{u} : MorphismProperty Scheme.{u})
-    _root_.AlgebraicGeometry.LocallyOfFiniteType.isEtaleLocalOnSourceAndTarget hX hY f
+    (@_root_.AlgebraicGeometry.LocallyOfFiniteType.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
+    LocallyOfFiniteType.isEtaleLocalOnSourceAndTarget hX hY f
     hrep).mp hft
   refine (isFinite_iff_representable B S hS f hX hY).mpr ⟨hrep, hrep, ?_⟩
   intro U V g fst snd hpb
@@ -123,10 +125,10 @@ theorem universallyClosed_of_isIntegralHom {X Y : (BigFppfOver B S hS)ᵒᵖ ⥤
     (hf : IsIntegralHom B S hS f) :
     UniversallyClosed B S hS f := by
   have hle : (MorphismProperty.inverseImage
-      (@_root_.AlgebraicGeometry.IsIntegralHom.{u} : MorphismProperty Scheme.{u})
+      (@_root_.AlgebraicGeometry.IsIntegralHom.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)) ≤
       MorphismProperty.inverseImage
-        (topologically @IsClosedMap : MorphismProperty Scheme.{u})
+        (AlgebraicGeometry.topologically @IsClosedMap : MorphismProperty AlgebraicGeometry.Scheme.{u})
         (BigFppfOver.toScheme B S hS) := by
     intro _ _ p hp
     have : _root_.AlgebraicGeometry.IsIntegralHom
@@ -158,7 +160,7 @@ theorem isIntegralHom_iff_isAffineHom_and_universallyClosed
   have hAffine :
       (yoneda.relativelyRepresentable f ∧
         (MorphismProperty.inverseImage
-          (@_root_.AlgebraicGeometry.IsAffineHom.{u} : MorphismProperty Scheme.{u})
+          (@_root_.AlgebraicGeometry.IsAffineHom.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
           (BigFppfOver.toScheme B S hS)).presheaf f) ↔ IsAffineHom B S hS f :=
     (isAffineHom_tfae_of_isAlgebraicSpace B S hS f hX hY).out 1 2
   rw [isIntegralHom_iff_representable B S hS f hX hY]
@@ -181,3 +183,4 @@ theorem isIntegralHom_iff_isAffineHom_and_universallyClosed
 end AlgebraicGeometry.Space
 
 end
+end Stacks

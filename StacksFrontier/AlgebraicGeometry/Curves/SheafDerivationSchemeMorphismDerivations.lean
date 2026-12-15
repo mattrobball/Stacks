@@ -45,7 +45,7 @@ the proof of Stacks 0E7A.
 
 @[expose] public noncomputable section
 
-open CategoryTheory AlgebraicGeometry Deformation.Examples
+open CategoryTheory AlgebraicGeometry _root_.Stacks.Deformation.Examples
 
 universe u
 
@@ -80,14 +80,14 @@ available in this file); that theorem gives it as
 theorem subsingleton_schemeMorphismDerivations_of_isStableOverAlgClosed
     (hvan : ∀ (k : Type u) [Field k] [IsAlgClosed k] (X : Scheme.{u}) [X.Over (Spec (.of k))]
       [IsProper (X ↘ Spec (.of k))] [ConnectedSpace X] (_ : topologicalKrullDim X = 1)
-      (_ : HasAtWorstNodalSingularities k X) (_ : 2 ≤ genus (X ↘ Spec (.of k)))
-      (_ : ∀ C : X.IdealSheafData, ¬ IsRationalTail k X C)
-      (_ : ∀ C : X.IdealSheafData, ¬ IsRationalBridge k X C), Subsingleton (SheafDerivation k X))
+      (_ : HasAtWorstNodalSingularities k X) (_ : 2 ≤ AlgebraicGeometry.genus (X ↘ Spec (.of k)))
+      (_ : ∀ C : X.IdealSheafData, ¬ AlgebraicGeometry.IsRationalTail k X C)
+      (_ : ∀ C : X.IdealSheafData, ¬ AlgebraicGeometry.IsRationalBridge k X C), Subsingleton (SheafDerivation k X))
     (X : Scheme.{u}) [X.Over (Spec (.of k))] [IsAlgClosed k] [IsProper (X ↘ Spec (.of k))]
     [ConnectedSpace X] (hdim : topologicalKrullDim X = 1)
-    (hnodal : HasAtWorstNodalSingularities k X) (hg : 2 ≤ genus (X ↘ Spec (.of k)))
-    (htail : ∀ C : X.IdealSheafData, ¬ IsRationalTail k X C)
-    (hbridge : ∀ C : X.IdealSheafData, ¬ IsRationalBridge k X C) :
+    (hnodal : HasAtWorstNodalSingularities k X) (hg : 2 ≤ AlgebraicGeometry.genus (X ↘ Spec (.of k)))
+    (htail : ∀ C : X.IdealSheafData, ¬ AlgebraicGeometry.IsRationalTail k X C)
+    (hbridge : ∀ C : X.IdealSheafData, ¬ AlgebraicGeometry.IsRationalBridge k X C) :
     Subsingleton (schemeMorphismDerivations (Λ := k) (k := k) (𝟙 X) (X ↘ Spec (.of k))) :=
   (subsingleton_schemeMorphismDerivations_iff (Over.mk (X ↘ Spec (.of k)))).2
     (hvan k X hdim hnodal hg htail hbridge)

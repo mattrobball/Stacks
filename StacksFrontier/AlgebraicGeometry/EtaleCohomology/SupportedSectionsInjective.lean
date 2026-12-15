@@ -33,13 +33,15 @@ with maps on `Z_étale`.
 * [Stacks Project, Tag 09XQ](https://stacks.math.columbia.edu/tag/09XQ)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- The value at an object of the kernel of a natural transformation is the kernel of its
 component at that object: limits in a functor category are computed pointwise. -/
@@ -93,7 +95,7 @@ private theorem injective_obj_of_unit_isIso {C D : Type*} [Category* C] [Categor
     IsIso.inv_hom_id, Category.comp_id]
 
 variable (B : BigEtaleSite.{u}) {Z X : B.Scheme} (i : Z ⟶ X)
-  [IsClosedImmersion (B.inclusion.map i)]
+  [AlgebraicGeometry.IsClosedImmersion (B.inclusion.map i)]
 
 /-- Inverse image of abelian sheaves on the small étale sites along a morphism of `B`-schemes,
 the left adjoint of the direct image `AlgebraicGeometry.SmallEtale.etalePushforward`. -/
@@ -149,7 +151,7 @@ private theorem range_closedComplementInclusion :
     Set.range (B.inclusion.map (closedComplementInclusion B i)).base =
       (Set.range (B.inclusion.map i).base)ᶜ := by
   change Set.range (closedComplementOpen B i).ι.base = _
-  rw [Scheme.Opens.range_ι]
+  rw [AlgebraicGeometry.Scheme.Opens.range_ι]
   rfl
 
 /-- A geometric point of the ambient scheme missing the closed subscheme comes from a geometric
@@ -158,8 +160,8 @@ private theorem exists_geometricPoint_complement (s : GeometricPoint X.obj)
     (hs : s.hom default ∉ Set.range (B.inclusion.map i).base) :
     ∃ t : GeometricPoint (closedComplement B i).obj,
       t.map (B.inclusion.map (closedComplementInclusion B i)) = s := by
-  have : IsOpenImmersion (B.inclusion.map (closedComplementInclusion B i)) := by
-    change IsOpenImmersion (closedComplementOpen B i).ι
+  have : AlgebraicGeometry.IsOpenImmersion (B.inclusion.map (closedComplementInclusion B i)) := by
+    change AlgebraicGeometry.IsOpenImmersion (closedComplementOpen B i).ι
     infer_instance
   have hrange : Set.range s.hom.base ⊆
       Set.range (B.inclusion.map (closedComplementInclusion B i)).base := by
@@ -167,17 +169,17 @@ private theorem exists_geometricPoint_complement (s : GeometricPoint X.obj)
     rintro y ⟨p, rfl⟩
     rw [show s.hom p = s.hom default from congrArg s.hom.base (Subsingleton.elim _ _)]
     exact hs
-  refine ⟨⟨s.residueField, IsOpenImmersion.lift _ s.hom hrange⟩, ?_⟩
-  have heq : (⟨s.residueField, IsOpenImmersion.lift
+  refine ⟨⟨s.residueField, AlgebraicGeometry.IsOpenImmersion.lift _ s.hom hrange⟩, ?_⟩
+  have heq : (⟨s.residueField, AlgebraicGeometry.IsOpenImmersion.lift
       (B.inclusion.map (closedComplementInclusion B i)) s.hom hrange ≫
         B.inclusion.map (closedComplementInclusion B i)⟩ : GeometricPoint X.obj) = s := by
-    rw [IsOpenImmersion.lift_fac]
+    rw [AlgebraicGeometry.IsOpenImmersion.lift_fac]
   exact heq
 
 /-- The étale stalk functor at a geometric point is additive: it is the inclusion of sheaves
 into presheaves followed by restriction along the pointed neighbourhoods and a colimit, and a
 colimit functor is a left adjoint. -/
-private instance etaleStalkFunctorAbelian_additive (S : Scheme.{u}) (hS : B.Contains S)
+private instance etaleStalkFunctorAbelian_additive (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     (s : GeometricPoint S) : (etaleStalkFunctorAbelian B S hS s).Additive := by
   have : (colim (J := (geometricPointFiber B S hS s).Elementsᵒᵖ)
       (C := AddCommGrpCat.{u + 1})).Additive := colimConstAdj.left_adjoint_additive
@@ -322,3 +324,4 @@ public theorem injective_supportedSections_obj (I : SmallEtaleAbelianSheaf B X) 
 end AlgebraicGeometry
 
 end
+end Stacks

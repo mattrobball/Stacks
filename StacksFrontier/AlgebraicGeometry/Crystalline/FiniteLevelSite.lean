@@ -73,10 +73,11 @@ terms.
 * [Stacks Project, Tag 07IC](https://stacks.math.columbia.edu/tag/07IC)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits AlgebraicGeometry Opposite
-open scoped AlgebraicGeometry
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.AlgebraicGeometry Opposite
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
@@ -125,8 +126,8 @@ def specClosedFiberPresentation : ClosedFiberPresentation (specDividedPowerSchem
   ι := specQuotientImmersion A
   isClosedImmersion := IsClosedImmersion.spec_of_surjective _ Ideal.Quotient.mk_surjective
   app_eq_zero_of_mem V s hs :=
-    (specQuotientImmersion A).app_eq_zero_of_mem_of_le_ker _
-      (fun U ↦ (specDividedPowerScheme_ideal_obj_eq_ker A U).le) V s hs
+    (AlgebraicGeometry.Scheme.Hom.app_eq_zero_of_mem_of_le_ker (specQuotientImmersion A) _
+      (fun U ↦ (specDividedPowerScheme_ideal_obj_eq_ker A U).le) V s hs)
   mem_of_app_eq_zero V s hs := mem_specDividedPowerScheme_ideal_of_app_eq_zero A V s hs
 
 /-- **The closed fibre of `Spec (A, I, γ)` is `Spec (A/I)`.**  Any two presentations of the closed
@@ -475,3 +476,4 @@ end Level
 end Crystalline
 
 end
+end Stacks

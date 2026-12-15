@@ -39,17 +39,19 @@ through `AlgebraicGeometry.SmallEtale.opensToSmallEtale`, indexed by the subtype
 * [Stacks Project, Tag 071N](https://stacks.math.columbia.edu/tag/071N)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits TopologicalSpace
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.TopologicalSpace
 
 universe u
 
 namespace AlgebraicGeometry.SmallEtale
+open scoped _root_.AlgebraicGeometry
 
 section Family
 
-variable (B : BigEtaleSite.{u}) (S : Scheme.{u}) (hS : B.Contains S) (s : Finset S.affineOpens)
+variable (B : BigEtaleSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S) (s : Finset S.affineOpens)
 
 /-- The family of objects of `S_étale` over its final object given by the affine opens of `S`
 lying in the `Finset` `s`, indexed by the subtype `{V : S.affineOpens // V ∈ s}`. It is
@@ -97,7 +99,7 @@ end Family
 
 section Compact
 
-variable (B : BigEtaleSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigEtaleSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- For a quasi-compact `S`, the final object of `S_étale` has a covering family with finite
 index type whose members have affine underlying schemes. -/
@@ -122,16 +124,16 @@ has a covering family `E` with finite index type whose members have affine under
 are affine over `Y`, and whose iterated fibre products over `X` are affine over `Y`. -/
 public theorem
     exists_finite_coversTop_isAffineHom_piObj_of_compactSpace_of_isSeparated_of_isSeparatedHom
-    [CompactSpace ↥X.obj] [Y.obj.IsSeparated] [IsSeparated (schemeHom B a)] :
+    [CompactSpace ↥X.obj] [Y.obj.IsSeparated] [AlgebraicGeometry.IsSeparated (schemeHom B a)] :
     ∃ E : PreZeroHypercover.{u} (final B X.obj X.property), Finite E.I₀ ∧
       (topology B X.obj X.property).CoversTop E.X ∧
       (∀ j, AlgebraicGeometry.IsAffine ((toScheme B X.obj X.property).obj (E.X j))) ∧
-      (∀ j, IsAffineHom (toBaseHom B a (E.X j))) ∧
+      (∀ j, AlgebraicGeometry.IsAffineHom (toBaseHom B a (E.X j))) ∧
       ∀ (p : ℕ) (i : Fin (p + 1) → E.I₀),
         letI : ∀ (q : ℕ) (j : Fin (q + 1) → E.I₀),
             HasProduct (fun b ↦ Over.mk (E.f (j b))) := fun q j ↦
           Stacks.Sites.hasProduct_fibreProducts E (fun _ _ _ ↦ inferInstance) q j
-        IsAffineHom (toBaseHom B a (∏ᶜ (fun b ↦ Over.mk (E.f (i b)))).left) := by
+        AlgebraicGeometry.IsAffineHom (toBaseHom B a (∏ᶜ (fun b ↦ Over.mk (E.f (i b)))).left) := by
   obtain ⟨E, hfin, hcov, haff⟩ :=
     exists_finite_coversTop_isAffine_of_compactSpace B X.obj X.property
   exact ⟨E, hfin, hcov, haff,
@@ -144,3 +146,4 @@ end Base
 end AlgebraicGeometry.SmallEtale
 
 end
+end Stacks

@@ -57,6 +57,7 @@ over an affine chart lies in one of them.
 * [Stacks Project, Tag 08GP](https://stacks.math.columbia.edu/tag/08GP)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasWeakSheafify
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasWeakSheafify_over
@@ -65,13 +66,14 @@ attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsL
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite Stacks.SheafOfModules.ImageSubsheaf
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite Stacks.SheafOfModules.ImageSubsheaf
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-! ### Sections over affine charts as combinations of sections over a terminal chart -/
 
@@ -79,9 +81,9 @@ variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
 restrictions of finitely many sections over a terminal affine chart** (Stacks 03DX(2)). -/
 theorem exists_fin_mem_span_chartRestrictLinear_of_isTerminal
     {F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} {hF : IsAlgebraicSpace B S hS F}
-    (M : Modules.{u, u} B S hS F hF) (hM : M.IsQuasicoherentOnSite) {T₀ : SmallEtale B S hS F}
-    (hT₀ : IsTerminal T₀) (hT₀a : IsAffine (chartScheme T₀)) {ι : Type*} [Finite ι]
-    (T : ι → SmallEtale B S hS F) (hT : ∀ i, IsAffine (chartScheme (T i)))
+    (M : Modules.{u, u} B S hS F hF) (hM : (SheafOfModules.IsQuasicoherentOnSite M)) {T₀ : SmallEtale B S hS F}
+    (hT₀ : IsTerminal T₀) (hT₀a : AlgebraicGeometry.IsAffine (chartScheme T₀)) {ι : Type*} [Finite ι]
+    (T : ι → SmallEtale B S hS F) (hT : ∀ i, AlgebraicGeometry.IsAffine (chartScheme (T i)))
     (s : ∀ i, M.val.obj (op (T i))) :
     ∃ (n : ℕ) (c : Fin n → M.val.obj (op T₀)), ∀ i, s i ∈ Submodule.span
       (chartRing B S hS F hF (T i)) (Set.range fun l => chartRestrictLinear M (hT₀.from (T i)) (c
@@ -123,11 +125,11 @@ quasi-coherent submodule of finite type**: the property of an algebraic space `Y
 quasi-compact quasi-separated `Y` by the induction principle of Stacks 08GP. -/
 def HasFiniteTypeSubmoduleCapture (Y : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u)
     (hY : IsAlgebraicSpace B S hS Y) : Prop :=
-  ∀ (M : Modules.{u, u} B S hS Y hY), M.IsQuasicoherentOnSite →
+  ∀ (M : Modules.{u, u} B S hS Y hY), (SheafOfModules.IsQuasicoherentOnSite M) →
     ∀ (ι : Type u) [Finite ι] (T : ι → SmallEtale B S hS Y),
-      (∀ i, IsAffine (chartScheme (T i))) → ∀ s : ∀ i, M.val.obj (op (T i)),
-        ∃ N : M.Submodule, N.toSheafOfModules.IsQuasicoherentOnSite ∧
-          N.toSheafOfModules.IsFiniteTypeOnSite ∧ ∀ i, s i ∈ N.obj (op (T i))
+      (∀ i, AlgebraicGeometry.IsAffine (chartScheme (T i))) → ∀ s : ∀ i, M.val.obj (op (T i)),
+        ∃ N : M.Submodule, (SheafOfModules.IsQuasicoherentOnSite N.toSheafOfModules) ∧
+          (SheafOfModules.IsFiniteTypeOnSite N.toSheafOfModules) ∧ ∀ i, s i ∈ N.obj (op (T i))
 
 /-- An affine algebraic space has the property. -/
 theorem hasFiniteTypeSubmoduleCapture_of_isAffineSpace {Y : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
@@ -146,7 +148,7 @@ variable {W : AlgebraicSpaces B S hS} {Ve : (BigFppfOver B S hS)ᵒᵖ ⥤ Type 
 /-- **An affine chart of the target of an elementary distinguished square is covered by
 finitely many affine charts of its open member and of its étale member.** -/
 theorem exists_finite_affine_eds_charts_covering (T : SmallEtale B S hS W.obj)
-    (hT : IsAffine (chartScheme T)) :
+    (hT : AlgebraicGeometry.IsAffine (chartScheme T)) :
     ∃ (κ₀ κ₁ : Type) (_ : Finite κ₀) (_ : Finite κ₁)
       (E₀ : κ₀ → SmallEtale B S hS (edsOpen B S hS hsq).obj)
       (g₀ : ∀ k, (smallEtalePostcomp B S hS (edsOpenHom B S hS hsq)
@@ -154,7 +156,7 @@ theorem exists_finite_affine_eds_charts_covering (T : SmallEtale B S hS W.obj)
       (E₁ : κ₁ → SmallEtale B S hS (edsEtale B S hS hsq).obj)
       (g₁ : ∀ k, (smallEtalePostcomp B S hS (edsEtaleHom B S hS hsq)
         (isEtale_edsEtaleHom B S hS hsq)).obj (E₁ k) ⟶ T),
-      (∀ k, IsAffine (chartScheme (E₀ k))) ∧ (∀ k, IsAffine (chartScheme (E₁ k))) ∧
+      (∀ k, AlgebraicGeometry.IsAffine (chartScheme (E₀ k))) ∧ (∀ k, AlgebraicGeometry.IsAffine (chartScheme (E₁ k))) ∧
         Sieve.ofArrows _ g₀ ⊔ Sieve.ofArrows _ g₁ ∈ SmallEtale.topology B S hS W.obj T := by
   classical
   let Y := edsMember B S hS hsq Uo hsq.isOpenSubspace
@@ -174,7 +176,7 @@ theorem exists_finite_affine_eds_charts_covering (T : SmallEtale B S hS W.obj)
         (isEtale_edsOpenHom B S hS hsq)).obj E'' ⟶ T)
       (h : (smallEtalePostcomp B S hS (f i) (hf i)).obj E' ⟶ (smallEtalePostcomp B S hS
           (edsOpenHom B S hS hsq) (isEtale_edsOpenHom B S hS hsq)).obj E''),
-      IsAffine (chartScheme E'') ∧ g' = h ≫ g''
+      AlgebraicGeometry.IsAffine (chartScheme E'') ∧ g' = h ≫ g''
   let A' : ∀ (i : ULift.{u} Bool) (E' : SmallEtale B S hS (Y i).obj),
       ((smallEtalePostcomp B S hS (f i) (hf i)).obj E' ⟶ T) → Prop := fun i E' g' =>
     ∃ (E'' : SmallEtale B S hS (edsEtale B S hS hsq).obj)
@@ -182,8 +184,8 @@ theorem exists_finite_affine_eds_charts_covering (T : SmallEtale B S hS W.obj)
         (isEtale_edsEtaleHom B S hS hsq)).obj E'' ⟶ T)
       (h : (smallEtalePostcomp B S hS (f i) (hf i)).obj E' ⟶ (smallEtalePostcomp B S hS
           (edsEtaleHom B S hS hsq) (isEtale_edsEtaleHom B S hS hsq)).obj E''),
-      IsAffine (chartScheme E'') ∧ g' = h ≫ g''
-  have key : ∀ i E' g', IsAffine (chartScheme E') → A i E' g' ∨ A' i E' g'
+      AlgebraicGeometry.IsAffine (chartScheme E'') ∧ g' = h ≫ g''
+  have key : ∀ i E' g', AlgebraicGeometry.IsAffine (chartScheme E') → A i E' g' ∨ A' i E' g'
     | ⟨true⟩, E', g', hE' => Or.inl ⟨E', g', 𝟙 _, hE', (Category.id_comp _).symm⟩
     | ⟨false⟩, E', g', hE' => Or.inr ⟨E', g', 𝟙 _, hE', (Category.id_comp _).symm⟩
   let κ₀ := {k : κ // A (b k) (E k) (g k)}
@@ -209,7 +211,7 @@ distinguished square `(U ⊂ W, V ⟶ W)` with `W` quasi-separated, `U` quasi-co
 affine, the property `AlgebraicGeometry.Space.HasFiniteTypeSubmoduleCapture` passes from `U`
 to `W`. -/
 theorem hasFiniteTypeSubmoduleCapture_of_isElementaryDistinguishedSquare
-    (hZ : B.Contains (⊤_ Scheme.{u})) (hWqs : IsAbsolutelyQuasiSeparated B S hS hZ W.obj)
+    (hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u})) (hWqs : IsAbsolutelyQuasiSeparated B S hS hZ W.obj)
     (hUqc : IsQuasiCompactSpace B S hS Uo.toFunctor) (hVa : IsAffineSpace B S hS Ve)
     (hU : HasFiniteTypeSubmoduleCapture B S hS Uo.toFunctor hsq.isOpenSubspace.1) :
     HasFiniteTypeSubmoduleCapture B S hS W.obj W.property := by
@@ -219,12 +221,12 @@ theorem hasFiniteTypeSubmoduleCapture_of_isElementaryDistinguishedSquare
     isAbsolutelyQuasiSeparated_of_isAffineSpace_aux B S hS hZ Ve hVa
   obtain ⟨T₀, hT₀a, ⟨e⟩⟩ := hVa
   have hTV := isTerminalAffineSpaceChart (B := B) (S := S) (hS := hS) e
-  have hTVa : IsAffine (chartScheme (affineSpaceChart (B := B) (S := S) (hS := hS) e)) := hT₀a
-  have hMV : ((etaleModulePullback B S hS (edsEtaleHom B S hS hsq) (isEtale_edsEtaleHom B S hS
-      hsq)).obj M).IsQuasicoherentOnSite :=
+  have hTVa : AlgebraicGeometry.IsAffine (chartScheme (affineSpaceChart (B := B) (S := S) (hS := hS) e)) := hT₀a
+  have hMV : (SheafOfModules.IsQuasicoherentOnSite ((etaleModulePullback B S hS (edsEtaleHom B S hS hsq) (isEtale_edsEtaleHom B S hS
+      hsq)).obj M)) :=
     isQuasicoherentOnSite_etaleModulePullback B S hS _ _ M hM
-  have hMU : ((etaleModulePullback B S hS (edsOpenHom B S hS hsq) (isEtale_edsOpenHom B S hS
-      hsq)).obj M).IsQuasicoherentOnSite :=
+  have hMU : (SheafOfModules.IsQuasicoherentOnSite ((etaleModulePullback B S hS (edsOpenHom B S hS hsq) (isEtale_edsOpenHom B S hS
+      hsq)).obj M)) :=
     isQuasicoherentOnSite_etaleModulePullback B S hS _ _ M hM
   -- the charts of `W` covered by affine charts of the two members
   choose κ₀ κ₁ hκ₀ hκ₁ E₀ g₀ E₁ g₁ hE₀a hE₁a hcovT using
@@ -313,7 +315,7 @@ quasi-separated algebraic space lie in a quasi-coherent submodule of finite type
 induction principle of Stacks 08GP, with the affine case
 `AlgebraicGeometry.Space.hasFiniteTypeSubmoduleCapture_of_isAffineSpace` and the step
 `AlgebraicGeometry.Space.hasFiniteTypeSubmoduleCapture_of_isElementaryDistinguishedSquare`. -/
-theorem hasFiniteTypeSubmoduleCapture_of_qcqs (hZ : B.Contains (⊤_ Scheme.{u}))
+theorem hasFiniteTypeSubmoduleCapture_of_qcqs (hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u}))
     (X : AlgebraicSpaces B S hS) (hqc : IsQuasiCompactSpace B S hS X.obj)
     (hqs : IsAbsolutelyQuasiSeparated B S hS hZ X.obj) :
     HasFiniteTypeSubmoduleCapture B S hS X.obj X.property :=
@@ -327,13 +329,13 @@ theorem hasFiniteTypeSubmoduleCapture_of_qcqs (hZ : B.Contains (⊤_ Scheme.{u})
 /-- **Finitely many sections of a quasi-coherent module over affine étale charts of a
 quasi-compact quasi-separated algebraic space lie in a quasi-coherent submodule of finite
 type.** -/
-theorem exists_isFiniteType_submodule_mem_of_qcqs (hZ : B.Contains (⊤_ Scheme.{u}))
+theorem exists_isFiniteType_submodule_mem_of_qcqs (hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u}))
     (X : AlgebraicSpaces B S hS) (hqc : IsQuasiCompactSpace B S hS X.obj)
     (hqs : IsAbsolutelyQuasiSeparated B S hS hZ X.obj) (M : Modules.{u, u} B S hS X.obj X.property)
-    (hM : M.IsQuasicoherentOnSite) {ι : Type u} [Finite ι] (T : ι → SmallEtale B S hS X.obj)
-    (hT : ∀ i, IsAffine (chartScheme (T i))) (s : ∀ i, M.val.obj (op (T i))) :
-    ∃ N : M.Submodule, N.toSheafOfModules.IsQuasicoherentOnSite ∧
-      N.toSheafOfModules.IsFiniteTypeOnSite ∧ ∀ i, s i ∈ N.obj (op (T i)) :=
+    (hM : (SheafOfModules.IsQuasicoherentOnSite M)) {ι : Type u} [Finite ι] (T : ι → SmallEtale B S hS X.obj)
+    (hT : ∀ i, AlgebraicGeometry.IsAffine (chartScheme (T i))) (s : ∀ i, M.val.obj (op (T i))) :
+    ∃ N : M.Submodule, (SheafOfModules.IsQuasicoherentOnSite N.toSheafOfModules) ∧
+      (SheafOfModules.IsFiniteTypeOnSite N.toSheafOfModules) ∧ ∀ i, s i ∈ N.obj (op (T i)) :=
   hasFiniteTypeSubmoduleCapture_of_qcqs hZ X hqc hqs M hM ι T hT s
 
 /-- **Stacks 0829.** On a quasi-compact quasi-separated algebraic space `X`, a quasi-coherent
@@ -350,9 +352,9 @@ every section there lying in one of them by
 `AlgebraicGeometry.Space.exists_isFiniteType_submodule_mem_of_qcqs`. -/
 @[stacks 0829, sga "3 VIB 11.10" "more general"]
 theorem isFiltered_and_nonempty_isColimit_finiteTypeQuasicoherentSubobjectCocone_of_qcqs
-    (hZ : B.Contains (⊤_ Scheme.{u})) (X : AlgebraicSpaces B S hS)
+    (hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u})) (X : AlgebraicSpaces B S hS)
     (hqc : IsQuasiCompactSpace B S hS X.obj) (hqs : IsAbsolutelyQuasiSeparated B S hS hZ X.obj)
-    (F : Modules.{u, u} B S hS X.obj X.property) [hF : F.IsQuasicoherentOnSite] :
+    (F : Modules.{u, u} B S hS X.obj X.property) [hF : (SheafOfModules.IsQuasicoherentOnSite F)] :
     IsFiltered (FiniteTypeQuasicoherentSubobject B S hS X.obj X.property F) ∧
       Nonempty (IsColimit (finiteTypeQuasicoherentSubobjectCocone B S hS X.obj X.property F)) := by
   classical
@@ -366,12 +368,12 @@ theorem isFiltered_and_nonempty_isColimit_finiteTypeQuasicoherentSubobjectCocone
   set P := finiteTypeQuasicoherentSubobjectProperty B S hS X.obj X.property F
   set Sup := ⨆ G : P.FullSubcategory, G.obj with hSup
   -- every finite type quasi-coherent submodule lies below the supremum
-  have hle : ∀ N : F.Submodule, N.toSheafOfModules.IsQuasicoherentOnSite →
-      N.toSheafOfModules.IsFiniteTypeOnSite → Subobject.mk N.ι ≤ Sup := fun N hNq hNf => by
+  have hle : ∀ N : F.Submodule, (SheafOfModules.IsQuasicoherentOnSite N.toSheafOfModules) →
+      (SheafOfModules.IsFiniteTypeOnSite N.toSheafOfModules) → Subobject.mk N.ι ≤ Sup := fun N hNq hNf => by
     have e := Subobject.underlyingIso N.ι
-    have hq : (Subobject.underlying.obj (Subobject.mk N.ι)).IsQuasicoherentOnSite :=
+    have hq : (SheafOfModules.IsQuasicoherentOnSite (Subobject.underlying.obj (Subobject.mk N.ι))) :=
       SheafOfModules.IsQuasicoherentOnSite.of_iso e.symm hNq
-    have hf : (Subobject.underlying.obj (Subobject.mk N.ι)).IsFiniteTypeOnSite :=
+    have hf : (SheafOfModules.IsFiniteTypeOnSite (Subobject.underlying.obj (Subobject.mk N.ι))) :=
       isFiniteTypeOnSite_of_epi B S hS X.obj X.property e.inv hNf
     exact le_iSup (fun G : P.FullSubcategory => G.obj) ⟨Subobject.mk N.ι, hq,
       Stacks.SheafOfModules.isFiniteType_of_isFiniteTypeOnSite _ hf⟩
@@ -395,3 +397,4 @@ theorem isFiltered_and_nonempty_isColimit_finiteTypeQuasicoherentSubobjectCocone
 end AlgebraicGeometry.Space
 
 end
+end Stacks

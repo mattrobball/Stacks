@@ -62,13 +62,15 @@ Only quasi-compactness of `h` is assumed, which is what makes the scheme-theoret
 * [Stacks Project, Tag 025G](https://stacks.math.columbia.edu/tag/025G)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits TopologicalSpace
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.TopologicalSpace
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- **A closed subscheme is the whole preimage of its image on a neighbourhood of a point of
 étaleness.** Let `h : Y ⟶ P` be quasi-compact, let `i : Z ⟶ Y` be a closed immersion with `Z`
@@ -80,13 +82,13 @@ neighbourhood `V` of `y` in `Y` with
 
 In the proof of Stacks 0B0E this says that no component of `π^{-1}(π(Z))` other than `Z` passes
 through the chosen closed point of `Z`. -/
-public theorem exists_isOpen_inter_preimage_closure_range_subset {Y P Z : Scheme.{u}}
-    (h : Y ⟶ P) [QuasiCompact h] (i : Z ⟶ Y) [IsClosedImmersion i] [IsReduced Z]
+public theorem exists_isOpen_inter_preimage_closure_range_subset {Y P Z : AlgebraicGeometry.Scheme.{u}}
+    (h : Y ⟶ P) [AlgebraicGeometry.QuasiCompact h] (i : Z ⟶ Y) [AlgebraicGeometry.IsClosedImmersion i] [AlgebraicGeometry.IsReduced Z]
     {y : Y} {z : Z} (hz : i.base z = y) (hh : EtaleAt h y)
-    (R : P.Opens) (hR : h.base y ∈ R) (hci : IsClosedImmersion ((i ≫ h) ∣_ R)) :
+    (R : P.Opens) (hR : h.base y ∈ R) (hci : AlgebraicGeometry.IsClosedImmersion ((i ≫ h) ∣_ R)) :
     ∃ V : Set Y, IsOpen V ∧ y ∈ V ∧
       V ∩ h.base ⁻¹' closure (Set.range (i ≫ h).base) ⊆ Set.range i.base := by
-  have : QuasiCompact (i ≫ h) := inferInstance
+  have : AlgebraicGeometry.QuasiCompact (i ≫ h) := inferInstance
   -- the scheme-theoretic image of `Z` in `P`, and `Z ⟶ Z'` étale at `z`
   set ι : (i ≫ h).image ⟶ P := (i ≫ h).imageι with hιdef
   have hetZ : EtaleAt (i ≫ h).toImage z :=
@@ -96,10 +98,10 @@ public theorem exists_isOpen_inter_preimage_closure_range_subset {Y P Z : Scheme
         exact hR)
   -- the scheme-theoretic preimage `Z'' = h^{-1}(Z')`
   set sq : IsPullback (pullback.fst h ι) (pullback.snd h ι) h ι := IsPullback.of_hasPullback h ι
-  have hfstci : IsClosedImmersion (pullback.fst h ι) :=
+  have hfstci : AlgebraicGeometry.IsClosedImmersion (pullback.fst h ι) :=
     MorphismProperty.IsStableUnderBaseChange.of_isPullback sq.flip inferInstance
-  set w : Z ⟶ (pullback h ι : Scheme.{u}) :=
-    pullback.lift i (i ≫ h).toImage (Scheme.Hom.toImage_imageι (i ≫ h)).symm with hwdef
+  set w : Z ⟶ (pullback h ι : AlgebraicGeometry.Scheme.{u}) :=
+    pullback.lift i (i ≫ h).toImage (AlgebraicGeometry.Scheme.Hom.toImage_imageι (i ≫ h)).symm with hwdef
   have hwfst : w ≫ pullback.fst h ι = i := pullback.lift_fst _ _ _
   have hwsnd : w ≫ pullback.snd h ι = (i ≫ h).toImage := pullback.lift_snd _ _ _
   have : Mono w := mono_of_mono_fac hwfst
@@ -122,8 +124,8 @@ public theorem exists_isOpen_inter_preimage_closure_range_subset {Y P Z : Scheme
     exact huO ((pullback.fst h ι).isClosedEmbedding.injective (hu.trans hbase.symm) ▸ hOmem)
   · rintro y' ⟨hy'V, hy'pre⟩
     have hy'range : y' ∈ Set.range (pullback.fst h ι).base := by
-      rw [Scheme.Pullback.range_fst, hιdef, Scheme.IdealSheafData.range_subschemeι,
-        Scheme.Hom.support_ker]
+      rw [AlgebraicGeometry.Scheme.Pullback.range_fst, hιdef, AlgebraicGeometry.Scheme.IdealSheafData.range_subschemeι,
+        AlgebraicGeometry.Scheme.Hom.support_ker]
       exact hy'pre
     obtain ⟨u, hu⟩ := hy'range
     have huO : u ∈ O := by
@@ -136,3 +138,4 @@ public theorem exists_isOpen_inter_preimage_closure_range_subset {Y P Z : Scheme
 end AlgebraicGeometry
 
 end
+end Stacks

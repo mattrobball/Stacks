@@ -67,13 +67,15 @@ equations `n + j' = 0` and `n + 1 + j = 0` and substitutes them away. Its *type*
 * [Stacks Project, Tag 0FPR](https://stacks.math.columbia.edu/tag/0FPR)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory Limits MonoidalCategory GradedObject
+open _root_.CategoryTheory Limits MonoidalCategory GradedObject
 
 universe v u
 
 namespace CochainComplex
+open scoped _root_.CochainComplex
 
 section Construction
 
@@ -244,7 +246,7 @@ complex, the same `η` and the same `ε` as `exactPairingDualComplex`. -/
 @[instance_reducible]
 noncomputable def exactPairingDualComplexOfComponents
     (coev : 𝟙_ C ⟶ GradedObject.Monoidal.tensorObj K.X D 0)
-    (hc : GradedObject.Monoidal.IsAssembledCoev K.X D (dualPairing K D q) coev)
+    (hc : CategoryTheory.GradedObject.Monoidal.IsAssembledCoev K.X D (dualPairing K D q) coev)
     (hsep : IsSeparatedDegOne K (dualComplex K D q)) :
     ExactPairing K (dualComplex K D q) :=
   exactPairingOfSignedTransposeOfComponents K (dualComplex K D q) (dualPairing K D q) coev hc
@@ -255,3 +257,4 @@ end Pairing
 end CochainComplex
 
 end
+end Stacks

@@ -302,7 +302,7 @@ theorem isCohomologyColimit_pullbackPresentedSystem (p : ℕ) :
     have : Small.{u} ↥(Set.range D.obj) := small_range _
     infer_instance
   obtain ⟨B, hB⟩ :=
-    BigEtaleSite.exists_contains_of_small (Set.range D.obj ∪ {c.pt} : Set Scheme.{u})
+    AlgebraicGeometry.BigEtaleSite.exists_contains_of_small (Set.range D.obj ∪ {c.pt} : Set Scheme.{u})
   exact isCohomologyColimit_of_isLimit.{u, u} D c B (fun i => hB _ (Or.inl ⟨i, rfl⟩))
     (hB _ (Or.inr rfl)) hc p _
 

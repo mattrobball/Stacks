@@ -53,9 +53,10 @@ transport, exactly as in
 * [Stacks Project, Tag 04SS](https://stacks.math.columbia.edu/tag/04SS)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 namespace StacksRepresentableCFG
 
@@ -88,11 +89,11 @@ include h₁ in
 of its image in `𝒞/X`. -/
 theorem isHomLift_map_toTautological (W : Over A) :
     p𝒴.IsHomLift ((Over.map a).map (toTautological W)) (u₁.map (toTautological W)) :=
-  Functor.isHomLift_map_of_comp_eq h₁ ((Over.map a).map (toTautological W)) (toTautological W)
+  CategoryTheory.Functor.isHomLift_map_of_comp_eq h₁ ((Over.map a).map (toTautological W)) (toTautological W)
 
 section
 
-variable (h𝒴 : p𝒴.IsFiberedInGroupoids)
+variable (h𝒴 : (CategoryTheory.Functor.IsFiberedInGroupoids p𝒴))
   (θ : u₁.obj (Over.mk (𝟙 A)) ≅ u₂.obj (Over.mk (𝟙 A)))
   (hθ : p𝒴.IsHomLift (𝟙 ((Over.map a).obj (Over.mk (𝟙 A)))) θ.hom)
 
@@ -167,9 +168,9 @@ private theorem pointIso_naturality {W' W : Over A} (h : W' ⟶ W) :
     rw [← Functor.map_comp, comp_toTautological]
   have _ := isHomLift_map_toTautological_comp a u₁ u₂ h₁ θ hθ W'
   have _ : p𝒴.IsHomLift ((Over.map a).map h) (u₁.map h) :=
-    Functor.isHomLift_map_of_comp_eq h₁ ((Over.map a).map h) h
+    CategoryTheory.Functor.isHomLift_map_of_comp_eq h₁ ((Over.map a).map h) h
   have _ : p𝒴.IsHomLift ((Over.map a).map h) (u₂.map h) :=
-    Functor.isHomLift_map_of_comp_eq h₂ ((Over.map a).map h) h
+    CategoryTheory.Functor.isHomLift_map_of_comp_eq h₂ ((Over.map a).map h) h
   have _ := pointIso_isHomLift a u₁ u₂ h₁ h₂ h𝒴 θ hθ W
   have _ := pointIso_isHomLift a u₁ u₂ h₁ h₂ h𝒴 θ hθ W'
   have _ : p𝒴.IsHomLift ((Over.map a).map h)
@@ -223,3 +224,4 @@ end
 end StacksRepresentableCFG
 
 end
+end Stacks

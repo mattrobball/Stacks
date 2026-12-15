@@ -60,7 +60,7 @@ product sheaf and the braiding is `Stacks.SheafOfModules.tensorSheafBraiding`.
 
 open CategoryTheory Limits MonoidalCategory AlgebraicGeometry CategoryTheory.Sheaf
 open scoped TensorProduct
-open AlgebraicGeometry.SheafOfModules Stacks.Sheaves.RingedToposModules
+open _root_.Stacks.AlgebraicGeometry.SheafOfModules Stacks.Sheaves.RingedToposModules
 open Stacks.Sheaves.ToposPullback Stacks.Sheaves.ToposPushforward
 
 universe w w' v u v' u'
@@ -84,12 +84,12 @@ omit [J.HasSheafCompose (forget RingCat.{w})] in
 sections: it is the given pairing evaluated on the exchanged pair. -/
 private lemma pairingApp_swap {R : Sheaf J RingCat.{w}}
     {P Q M : _root_.SheafOfModules.{w} R}
-    (q : Sheaf.moduleSheaf R Q ⨯ Sheaf.moduleSheaf R P ⟶ Sheaf.moduleSheaf R M) (U : Cᵒᵖ)
-    (a : (Sheaf.sectionsFunctor J U).obj (Sheaf.moduleSheaf R P))
-    (b : (Sheaf.sectionsFunctor J U).obj (Sheaf.moduleSheaf R Q)) :
+    (q : CategoryTheory.Sheaf.moduleSheaf R Q ⨯ CategoryTheory.Sheaf.moduleSheaf R P ⟶ CategoryTheory.Sheaf.moduleSheaf R M) (U : Cᵒᵖ)
+    (a : (CategoryTheory.Sheaf.sectionsFunctor J U).obj (CategoryTheory.Sheaf.moduleSheaf R P))
+    (b : (CategoryTheory.Sheaf.sectionsFunctor J U).obj (CategoryTheory.Sheaf.moduleSheaf R Q)) :
     pairingApp R (prod.lift prod.snd prod.fst ≫ q) U a b = pairingApp R q U b a := by
-  simp only [pairingApp, Functor.map_comp_apply, Functor.map_lift_apply,
-    Functor.map_fst_prodObjMk, Functor.map_snd_prodObjMk]
+  simp only [pairingApp, Functor.map_comp_apply, CategoryTheory.Functor.map_lift_apply,
+    CategoryTheory.Functor.map_fst_prodObjMk, CategoryTheory.Functor.map_snd_prodObjMk]
 
 omit [J.HasSheafCompose (forget RingCat.{w})] [J.HasSheafCompose (forget AddCommGrpCat.{w})] in
 /-- The identity acts as the identity on a local section. -/
@@ -116,7 +116,7 @@ section Coherence
 
 open Stacks.SheafOfModules Stacks.PresheafOfModules.ChangeOfRings
 
-variable {X : RingedSite.{u, v, w}} {Y : RingedSite.{u', v', w'}}
+variable {X : AlgebraicGeometry.RingedSite.{u, v, w}} {Y : AlgebraicGeometry.RingedSite.{u', v', w'}}
   [X.J.HasSheafCompose (forget₂ CommRingCat.{w} RingCat.{w})]
   [Y.J.HasSheafCompose (forget₂ CommRingCat.{w'} RingCat.{w'})]
   [X.J.HasSheafCompose (forget RingCat.{w})] [Y.J.HasSheafCompose (forget RingCat.{w'})]
@@ -131,7 +131,7 @@ Tag 01CA**: following the canonical pairing of `F` and `G` by `β_{F,G}` is the 
 the two arguments and taking the canonical pairing of `G` and `F`. -/
 theorem canonicalPairing_braiding (F G : _root_.SheafOfModules.{w'} (Tensor.ringSheaf Y.O)) :
     canonicalPairing (Tensor.ringSheaf Y.O).property F G ≫
-        (Sheaf.moduleSheafFunctor (Tensor.ringSheaf Y.O)).map (β_ F G).hom =
+        (CategoryTheory.Sheaf.moduleSheafFunctor (Tensor.ringSheaf Y.O)).map (β_ F G).hom =
       prod.lift prod.snd prod.fst ≫ canonicalPairing (Tensor.ringSheaf Y.O).property G F :=
   pairing_ext (Tensor.ringSheaf Y.O) fun U a b ↦
     (pairingApp_comp (canonicalPairing (Tensor.ringSheaf Y.O).property F G)
@@ -149,15 +149,15 @@ Tag 01CA.** This is `canonicalPairing_braiding` after `f⁻¹`. -/
 theorem invImageCanonicalPairing_braiding
     (F G : _root_.SheafOfModules.{w'} (Tensor.ringSheaf Y.O)) :
     invImageCanonicalPairing f F G ≫
-        (Sheaf.moduleSheafFunctor
+        (CategoryTheory.Sheaf.moduleSheafFunctor
             (inverseImageRingSheaf f.toToposHom (Tensor.ringSheaf Y.O))).map
           ((inverseImageModules f.toToposHom (Tensor.ringSheaf Y.O)).map (β_ F G).hom) =
       prod.lift prod.snd prod.fst ≫ invImageCanonicalPairing f G F := by
   have := isIso_prodComparison_inverseImage f.toToposHom
-    (Sheaf.moduleSheaf (Tensor.ringSheaf Y.O) F) (Sheaf.moduleSheaf (Tensor.ringSheaf Y.O) G)
+    (CategoryTheory.Sheaf.moduleSheaf (Tensor.ringSheaf Y.O) F) (CategoryTheory.Sheaf.moduleSheaf (Tensor.ringSheaf Y.O) G)
   refine (cancel_epi (prodComparison f.toToposHom.inverseImage
-    (Sheaf.moduleSheaf (Tensor.ringSheaf Y.O) F)
-    (Sheaf.moduleSheaf (Tensor.ringSheaf Y.O) G))).1 ?_
+    (CategoryTheory.Sheaf.moduleSheaf (Tensor.ringSheaf Y.O) F)
+    (CategoryTheory.Sheaf.moduleSheaf (Tensor.ringSheaf Y.O) G))).1 ?_
   refine Eq.trans (Category.assoc _ _ _).symm ?_
   refine Eq.trans (eq_whisker (prodComparison_comp_invImageCanonicalPairing f F G) _) ?_
   refine Eq.trans (whisker_eq _ (moduleSheafFunctor_map_inverseImageModules_map f.toToposHom
@@ -168,7 +168,7 @@ theorem invImageCanonicalPairing_braiding
   refine Eq.trans (f.toToposHom.inverseImage.map_comp _ _) ?_
   refine Eq.trans ?_ (Category.assoc _ _ _)
   refine Eq.trans ?_ (eq_whisker (prodComparison_swap f.toToposHom.inverseImage
-    (Sheaf.moduleSheaf (Tensor.ringSheaf Y.O) F) (Sheaf.moduleSheaf (Tensor.ringSheaf Y.O) G)) _)
+    (CategoryTheory.Sheaf.moduleSheaf (Tensor.ringSheaf Y.O) F) (CategoryTheory.Sheaf.moduleSheaf (Tensor.ringSheaf Y.O) G)) _)
   refine Eq.trans ?_ (Category.assoc _ _ _).symm
   exact whisker_eq _ (prodComparison_comp_invImageCanonicalPairing f G F).symm
 

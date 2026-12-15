@@ -78,11 +78,13 @@ All declarations below live in the namespace `AlgebraicGeometry.GlobalHomBaseCha
 * [Stacks Project, Tag 0A6H](https://stacks.math.columbia.edu/tag/0A6H)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite TopologicalSpace
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite _root_.TopologicalSpace
 
 namespace AlgebraicGeometry.GlobalHomBaseChange
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
@@ -261,8 +263,8 @@ variable {R R' : CommRingCat.{u}} (φ : R ⟶ R')
 
 /-- The ring map `R ⟶ Γ(Spec R, 𝒪)`. -/
 abbrev specScalars (R : CommRingCat.{u}) :
-    R →+* (structureSheafRing (Spec R).toRingedSpace).obj.obj (op ⊤) :=
-  (Scheme.ΓSpecIso R).inv.hom
+    R →+* (structureSheafRing (AlgebraicGeometry.Spec R).toRingedSpace).obj.obj (op ⊤) :=
+  (AlgebraicGeometry.Scheme.ΓSpecIso R).inv.hom
 
 /-- **Derived extension of scalars** `- ⊗^𝐋_R R' : D(R) ⥤ D(R')`, the total left derived functor of
 extension of scalars along `φ`. -/
@@ -279,9 +281,9 @@ abbrev derivedExtendScalarsAdjunction :
 
 /-- On the spectrum of a ring the scalars `R ⟶ Γ(Spec R, 𝒪)` are compatible with `Spec φ`. -/
 theorem globalRingHom_specMap_comp :
-    (globalRingHom (Spec.map φ).toLRSHom.toShHom).comp (specScalars R) =
+    (globalRingHom (AlgebraicGeometry.Spec.map φ).toLRSHom.toShHom).comp (specScalars R) =
       (specScalars R').comp φ.hom := by
-  have h := Scheme.ΓSpecIso_inv_naturality φ
+  have h := AlgebraicGeometry.Scheme.ΓSpecIso_inv_naturality φ
   exact (congrArg CommRingCat.Hom.hom h).symm
 
 end Setup
@@ -292,14 +294,14 @@ variable (R : CommRingCat.{u})
 
 /-- `RΓ(Spec R, -) : D(𝒪_{Spec R}) ⥤ D(R)`. -/
 abbrev affineSections :
-    DerivedCategory (SheafOfModules.{u} (structureSheafRing (Spec R).toRingedSpace)) ⥤
+    DerivedCategory (SheafOfModules.{u} (structureSheafRing (AlgebraicGeometry.Spec R).toRingedSpace)) ⥤
       DerivedCategory (ModuleCat.{u} R) :=
-  derivedScalarSections (Spec R).toRingedSpace (specScalars R)
+  derivedScalarSections (AlgebraicGeometry.Spec R).toRingedSpace (specScalars R)
 
 /-- **The derived Spec–Γ adjunction** of Stacks 06Z0, `M ↦ M̃ ⊣ RΓ(Spec R, -)`. -/
 def affineAdjunction :
-    (derivedTilde R ⋙ (DerivedCategoryB.derivedCategoryB (A := (Spec R).Modules)
-        (SheafOfModules.isQuasicoherent (Spec R).ringCatSheaf)).ι) ⊣ affineSections R :=
+    (derivedTilde R ⋙ (DerivedCategoryB.derivedCategoryB (A := (AlgebraicGeometry.Spec R).Modules)
+        (SheafOfModules.isQuasicoherent (AlgebraicGeometry.Spec R).ringCatSheaf)).ι) ⊣ affineSections R :=
   (derivedTildeGlobalSectionsAdjunction R).val
 
 /-- The unit of the derived Spec–Γ adjunction is an isomorphism. -/
@@ -309,9 +311,9 @@ instance isIso_affineAdjunction_unit : IsIso (affineAdjunction R).unit :=
 /-- The counit of the derived Spec–Γ adjunction is an isomorphism at every object of
 `D(𝒪_{Spec R})` with quasi-coherent cohomology sheaves. -/
 theorem isIso_affineAdjunction_counit_app
-    (N : DerivedCategory (SheafOfModules.{u} (structureSheafRing (Spec R).toRingedSpace)))
+    (N : DerivedCategory (SheafOfModules.{u} (structureSheafRing (AlgebraicGeometry.Spec R).toRingedSpace)))
     (hN : ∀ n : ℤ, ((DerivedCategory.homologyFunctor
-      (SheafOfModules.{u} (structureSheafRing (Spec R).toRingedSpace)) n).obj N).IsQuasicoherent) :
+      (SheafOfModules.{u} (structureSheafRing (AlgebraicGeometry.Spec R).toRingedSpace)) n).obj N).IsQuasicoherent) :
     IsIso ((affineAdjunction R).counit.app N) :=
   StandardModel.isIso_derivedTildeGlobalSectionsAdjunction_counit_app R ⟨N, hN⟩
 
@@ -319,26 +321,26 @@ variable {R} {R' : CommRingCat.{u}} (φ : R ⟶ R')
 
 /-- `RΓ(Spec R, R(Spec φ)_* -) ≅ res_φ RΓ(Spec R', -)`. -/
 def affinePushforwardIso :
-    derivedPushforward (Spec.map φ).toLRSHom.toShHom ⋙ affineSections R ≅
+    derivedPushforward (AlgebraicGeometry.Spec.map φ).toLRSHom.toShHom ⋙ affineSections R ≅
       affineSections R' ⋙ derivedRestrictScalars φ.hom :=
-  pushforwardScalarSectionsIso (Spec.map φ).toLRSHom.toShHom (specScalars R) ≪≫
-    changeScalarsIso (Spec R').toRingedSpace φ.hom (globalRingHom_specMap_comp φ)
+  pushforwardScalarSectionsIso (AlgebraicGeometry.Spec.map φ).toLRSHom.toShHom (specScalars R) ≪≫
+    changeScalarsIso (AlgebraicGeometry.Spec R').toRingedSpace φ.hom (globalRingHom_specMap_comp φ)
 
 /-- **The affine base change map** `RΓ(Spec R, N) ⊗^𝐋_R R' ⟶ RΓ(Spec R', L(Spec φ)^* N)`, the
 transpose of `RΓ(Spec R, N) ⟶ RΓ(Spec R', L(Spec φ)^* N)`. -/
 def affineBaseChangeMap
-    (N : DerivedCategory (SheafOfModules.{u} (structureSheafRing (Spec R).toRingedSpace))) :=
-  transposeMap (derivedAdjunction (Spec.map φ).toLRSHom.toShHom)
+    (N : DerivedCategory (SheafOfModules.{u} (structureSheafRing (AlgebraicGeometry.Spec R).toRingedSpace))) :=
+  transposeMap (derivedAdjunction (AlgebraicGeometry.Spec.map φ).toLRSHom.toShHom)
     (derivedExtendScalarsAdjunction φ) (affinePushforwardIso φ) N
 
 /-- The adjoint of `affineBaseChangeMap φ N` under `- ⊗^𝐋_R R' ⊣ res` is the map
 `RΓ(Spec R, N) ⟶ RΓ(Spec R', L(Spec φ)^* N)` followed by the change of scalars identification. -/
 theorem homEquiv_affineBaseChangeMap
-    (N : DerivedCategory (SheafOfModules.{u} (structureSheafRing (Spec R).toRingedSpace))) :
+    (N : DerivedCategory (SheafOfModules.{u} (structureSheafRing (AlgebraicGeometry.Spec R).toRingedSpace))) :
     (derivedExtendScalarsAdjunction φ).homEquiv _ _ (affineBaseChangeMap φ N) =
-      sectionsPullback (Spec.map φ).toLRSHom.toShHom (specScalars R) N ≫
-        (changeScalarsIso (Spec R').toRingedSpace φ.hom (globalRingHom_specMap_comp φ)).hom.app
-          ((derivedPullback (Spec.map φ).toLRSHom.toShHom).obj N) := by
+      sectionsPullback (AlgebraicGeometry.Spec.map φ).toLRSHom.toShHom (specScalars R) N ≫
+        (changeScalarsIso (AlgebraicGeometry.Spec R').toRingedSpace φ.hom (globalRingHom_specMap_comp φ)).hom.app
+          ((derivedPullback (AlgebraicGeometry.Spec.map φ).toLRSHom.toShHom).obj N) := by
   rw [affineBaseChangeMap, homEquiv_transposeMap, sectionsPullback, Category.assoc]
   rfl
 
@@ -346,25 +348,25 @@ theorem homEquiv_affineBaseChangeMap
 sheaves on `Spec R`, the map `RΓ(Spec R, N) ⊗^𝐋_R R' ⟶ RΓ(Spec R', L(Spec φ)^* N)` is an
 isomorphism. -/
 theorem isIso_affineBaseChangeMap
-    (N : DerivedCategory (SheafOfModules.{u} (structureSheafRing (Spec R).toRingedSpace)))
+    (N : DerivedCategory (SheafOfModules.{u} (structureSheafRing (AlgebraicGeometry.Spec R).toRingedSpace)))
     (hN : ∀ n : ℤ, ((DerivedCategory.homologyFunctor
-      (SheafOfModules.{u} (structureSheafRing (Spec R).toRingedSpace)) n).obj N).IsQuasicoherent) :
+      (SheafOfModules.{u} (structureSheafRing (AlgebraicGeometry.Spec R).toRingedSpace)) n).obj N).IsQuasicoherent) :
     IsIso (affineBaseChangeMap φ N) :=
   have := isIso_affineAdjunction_counit_app R N hN
   isIso_transposeMap (affineAdjunction R) (affineAdjunction R')
-    (derivedAdjunction (Spec.map φ).toLRSHom.toShHom) (derivedExtendScalarsAdjunction φ)
+    (derivedAdjunction (AlgebraicGeometry.Spec.map φ).toLRSHom.toShHom) (derivedExtendScalarsAdjunction φ)
     (affinePushforwardIso φ) N
 
 end Affine
 
 section Square
 
-variable {R R' : CommRingCat.{u}} (φ : R ⟶ R') {X X' : Scheme.{u}} (f : X ⟶ Spec R)
-  (f' : X' ⟶ Spec R') (g' : X' ⟶ X) (w : g' ≫ f = f' ≫ Spec.map φ)
+variable {R R' : CommRingCat.{u}} (φ : R ⟶ R') {X X' : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ AlgebraicGeometry.Spec R)
+  (f' : X' ⟶ AlgebraicGeometry.Spec R') (g' : X' ⟶ X) (w : g' ≫ f = f' ≫ AlgebraicGeometry.Spec.map φ)
 
 /-- **`R`-linear derived global sections** `RΓ(X, -) : D(𝒪_X) ⥤ D(R)` of a scheme over `R`: derived
 global sections, with `R` acting through `R ⟶ Γ(Spec R, 𝒪) ⟶ Γ(X, 𝒪_X)`. -/
-abbrev linearSections {X : Scheme.{u}} (f : X ⟶ Spec R) :
+abbrev linearSections {X : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ AlgebraicGeometry.Spec R) :
     DerivedCategory (SheafOfModules.{u} (structureSheafRing X.toRingedSpace)) ⥤
       DerivedCategory (ModuleCat.{u} R) :=
   derivedScalarSections X.toRingedSpace ((globalRingHom f.toLRSHom.toShHom).comp (specScalars R))
@@ -373,7 +375,7 @@ abbrev linearSections {X : Scheme.{u}} (f : X ⟶ Spec R) :
 agree. -/
 theorem globalRingHom_square_comp :
     (globalRingHom f'.toLRSHom.toShHom).comp
-        ((globalRingHom (Spec.map φ).toLRSHom.toShHom).comp (specScalars R)) =
+        ((globalRingHom (AlgebraicGeometry.Spec.map φ).toLRSHom.toShHom).comp (specScalars R)) =
       ((globalRingHom f'.toLRSHom.toShHom).comp (specScalars R')).comp φ.hom :=
   congrArg ((globalRingHom f'.toLRSHom.toShHom).comp ·) (globalRingHom_specMap_comp φ)
 
@@ -385,7 +387,7 @@ def sectionsBaseChange
       (derivedRestrictScalars φ.hom).obj
         ((linearSections f').obj ((derivedPullback g'.toLRSHom.toShHom).obj E)) :=
   squareSectionsPullback g'.toLRSHom.toShHom f'.toLRSHom.toShHom f.toLRSHom.toShHom
-      (Spec.map φ).toLRSHom.toShHom (comp_toShHom_of_comm w) (specScalars R) E ≫
+      (AlgebraicGeometry.Spec.map φ).toLRSHom.toShHom (comp_toShHom_of_comm w) (specScalars R) E ≫
     (changeScalarsIso X'.toRingedSpace φ.hom (globalRingHom_square_comp φ f')).hom.app
       ((derivedPullback g'.toLRSHom.toShHom).obj E)
 
@@ -401,14 +403,14 @@ def sectionsBaseChangeMap
 schemes over `Spec R' ⟶ Spec R` with `f` quasi-compact and quasi-separated and `X`, `Spec R'` Tor
 independent over `Spec R`, the base change map `RΓ(X, E) ⊗^𝐋_R R' ⟶ RΓ(X', L(g')^*E)` is an
 isomorphism for every `E` with quasi-coherent cohomology sheaves. -/
-theorem isIso_sectionsBaseChangeMap (hsq : IsPullback g' f' f (Spec.map φ)) [QuasiCompact f]
-    [QuasiSeparated f] (hTor : TorIndependent f (Spec.map φ))
+theorem isIso_sectionsBaseChangeMap (hsq : IsPullback g' f' f (AlgebraicGeometry.Spec.map φ)) [AlgebraicGeometry.QuasiCompact f]
+    [AlgebraicGeometry.QuasiSeparated f] (hTor : TorIndependent f (AlgebraicGeometry.Spec.map φ))
     (E : DerivedCategory (SheafOfModules.{u} (structureSheafRing X.toRingedSpace)))
     (hE : ∀ n : ℤ, ((DerivedCategory.homologyFunctor
       (SheafOfModules.{u} (structureSheafRing X.toRingedSpace)) n).obj E).IsQuasicoherent) :
     IsIso (sectionsBaseChangeMap φ f f' g' hsq.w E) := by
   have hN : ∀ n : ℤ, ((DerivedCategory.homologyFunctor
-      (SheafOfModules.{u} (structureSheafRing (Spec R).toRingedSpace)) n).obj
+      (SheafOfModules.{u} (structureSheafRing (AlgebraicGeometry.Spec R).toRingedSpace)) n).obj
         ((derivedPushforward f.toLRSHom.toShHom).obj E)).IsQuasicoherent :=
     isQuasicoherent_derivedPushforward f ⟨E, hE⟩
   have ht := isIso_affineBaseChangeMap φ _ hN
@@ -416,28 +418,28 @@ theorem isIso_sectionsBaseChangeMap (hsq : IsPullback g' f' f (Spec.map φ)) [Qu
   refine isIso_homEquiv_symm_of_factorization (derivedExtendScalarsAdjunction φ)
     (sectionsBaseChange φ f f' g' hsq.w E)
     ((pushforwardScalarSectionsIso f.toLRSHom.toShHom (specScalars R)).hom.app E) _ _ rfl
-    (sectionsPullback (Spec.map φ).toLRSHom.toShHom (specScalars R)
+    (sectionsPullback (AlgebraicGeometry.Spec.map φ).toLRSHom.toShHom (specScalars R)
       ((derivedPushforward f.toLRSHom.toShHom).obj E))
-    ((derivedScalarSections (Spec R').toRingedSpace
-      ((globalRingHom (Spec.map φ).toLRSHom.toShHom).comp (specScalars R))).map
+    ((derivedScalarSections (AlgebraicGeometry.Spec R').toRingedSpace
+      ((globalRingHom (AlgebraicGeometry.Spec.map φ).toLRSHom.toShHom).comp (specScalars R))).map
         (Stacks.Cohomology.DerivedBaseChange.derivedBaseChangeMap g'.toLRSHom.toShHom
-          f'.toLRSHom.toShHom f.toLRSHom.toShHom (Spec.map φ).toLRSHom.toShHom
+          f'.toLRSHom.toShHom f.toLRSHom.toShHom (AlgebraicGeometry.Spec.map φ).toLRSHom.toShHom
           (comp_toShHom_of_comm hsq.w) E))
-    ((relPushforwardIso (specScalars R) f'.toLRSHom.toShHom (Spec.map φ).toLRSHom.toShHom).hom.app
+    ((relPushforwardIso (specScalars R) f'.toLRSHom.toShHom (AlgebraicGeometry.Spec.map φ).toLRSHom.toShHom).hom.app
       ((derivedPullback g'.toLRSHom.toShHom).obj E))
     (relSectionsPullback_square g'.toLRSHom.toShHom f'.toLRSHom.toShHom f.toLRSHom.toShHom
-      (Spec.map φ).toLRSHom.toShHom (comp_toShHom_of_comm hsq.w) (specScalars R) E)
-    ((changeScalarsIso (Spec R').toRingedSpace φ.hom (globalRingHom_specMap_comp φ)).hom.app _)
-    ((changeScalarsIso (Spec R').toRingedSpace φ.hom (globalRingHom_specMap_comp φ)).hom.app _)
+      (AlgebraicGeometry.Spec.map φ).toLRSHom.toShHom (comp_toShHom_of_comm hsq.w) (specScalars R) E)
+    ((changeScalarsIso (AlgebraicGeometry.Spec R').toRingedSpace φ.hom (globalRingHom_specMap_comp φ)).hom.app _)
+    ((changeScalarsIso (AlgebraicGeometry.Spec R').toRingedSpace φ.hom (globalRingHom_specMap_comp φ)).hom.app _)
     ((pushforwardScalarSectionsIso f'.toLRSHom.toShHom (specScalars R')).hom.app
       ((derivedPullback g'.toLRSHom.toShHom).obj E))
     (pushforwardScalarSectionsIso_changeScalars f'.toLRSHom.toShHom φ.hom
       (globalRingHom_specMap_comp φ) (globalRingHom_square_comp φ f') _)
     ((affineSections R').map
         (Stacks.Cohomology.DerivedBaseChange.derivedBaseChangeMap g'.toLRSHom.toShHom
-          f'.toLRSHom.toShHom f.toLRSHom.toShHom (Spec.map φ).toLRSHom.toShHom
+          f'.toLRSHom.toShHom f.toLRSHom.toShHom (AlgebraicGeometry.Spec.map φ).toLRSHom.toShHom
           (comp_toShHom_of_comm hsq.w) E))
-    ((changeScalarsIso (Spec R').toRingedSpace φ.hom
+    ((changeScalarsIso (AlgebraicGeometry.Spec R').toRingedSpace φ.hom
       (globalRingHom_specMap_comp φ)).hom.naturality _)
     (affineBaseChangeMap φ ((derivedPushforward f.toLRSHom.toShHom).obj E))
     (homEquiv_affineBaseChangeMap φ _)
@@ -449,8 +451,8 @@ section GlobalHom
 open Stacks.Cohomology.DerivedInternalHomPullback
 
 
-variable {R R' : CommRingCat.{u}} (φ : R ⟶ R') {X X' : Scheme.{u}} (f : X ⟶ Spec R)
-  (f' : X' ⟶ Spec R') (g' : X' ⟶ X) (w : g' ≫ f = f' ≫ Spec.map φ)
+variable {R R' : CommRingCat.{u}} (φ : R ⟶ R') {X X' : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ AlgebraicGeometry.Spec R)
+  (f' : X' ⟶ AlgebraicGeometry.Spec R') (g' : X' ⟶ X) (w : g' ≫ f = f' ≫ AlgebraicGeometry.Spec.map φ)
 
 /-- **The global hom complex `R Hom_X(M, K)` of Cohomology, Section 0B6A, as an object of
 `D(R)`**: `RΓ(X, R𝓗om(M, K))`, with `R` acting through `R ⟶ Γ(X, 𝒪_X)`. -/
@@ -483,8 +485,8 @@ theorem globalHomBaseChangeMap_eq (M K : DerivedCategory X.Modules) :
 
 /-- The base change map of global hom complexes is invertible as soon as `R𝓗om(M, K)` has
 quasi-coherent cohomology sheaves and the map of Stacks 08I3 is invertible. -/
-theorem isIso_globalHomBaseChangeMap_of_isIso (hsq : IsPullback g' f' f (Spec.map φ))
-    [QuasiCompact f] [QuasiSeparated f] (hTor : TorIndependent f (Spec.map φ))
+theorem isIso_globalHomBaseChangeMap_of_isIso (hsq : IsPullback g' f' f (AlgebraicGeometry.Spec.map φ))
+    [AlgebraicGeometry.QuasiCompact f] [AlgebraicGeometry.QuasiSeparated f] (hTor : TorIndependent f (AlgebraicGeometry.Spec.map φ))
     (M K : DerivedCategory X.Modules)
     (hE : ∀ n : ℤ, ((DerivedCategory.homologyFunctor
       (SheafOfModules.{u} (structureSheafRing X.toRingedSpace)) n).obj
@@ -500,8 +502,8 @@ cartesian square over `Spec φ : Spec R' ⟶ Spec R`, with `f` quasi-compact and
 `X`, `Spec R'` Tor independent over `Spec R`.  For `M` perfect and `K ∈ D_QCoh(𝒪_X)` the canonical
 map `R Hom_X(M, K) ⊗^𝐋_R R' ⟶ R Hom_{X'}(L(g')^*M, L(g')^*K)` of `D(R')` is an isomorphism. -/
 @[stacks 0AA7 "case (1): M perfect and K in D_QCoh(O_X)"]
-theorem isIso_globalHomBaseChangeMap_of_isPerfect (hsq : IsPullback g' f' f (Spec.map φ))
-    [QuasiCompact f] [QuasiSeparated f] (hTor : TorIndependent f (Spec.map φ))
+theorem isIso_globalHomBaseChangeMap_of_isPerfect (hsq : IsPullback g' f' f (AlgebraicGeometry.Spec.map φ))
+    [AlgebraicGeometry.QuasiCompact f] [AlgebraicGeometry.QuasiSeparated f] (hTor : TorIndependent f (AlgebraicGeometry.Spec.map φ))
     (M K : DerivedCategory X.Modules)
     (hM : Stacks.Cohomology.PerfectComplexes.IsPerfect (X := X.toRingedSpace) M)
     (hK : ∀ n : ℤ, ((DerivedCategory.homologyFunctor X.Modules n).obj K).IsQuasicoherent) :
@@ -516,8 +518,8 @@ cartesian square over `Spec φ : Spec R' ⟶ Spec R`, with `f` quasi-compact and
 `R'` has finite Tor dimension over `R`, the canonical map
 `R Hom_X(M, K) ⊗^𝐋_R R' ⟶ R Hom_{X'}(L(g')^*M, L(g')^*K)` of `D(R')` is an isomorphism. -/
 @[stacks 0AA7 "case (2): M pseudo-coherent, K in D^+_QCoh(O_X), R' of finite tor dimension over R"]
-theorem isIso_globalHomBaseChangeMap_of_isPseudoCoherent (hsq : IsPullback g' f' f (Spec.map φ))
-    [QuasiCompact f] [QuasiSeparated f] (hTor : TorIndependent f (Spec.map φ))
+theorem isIso_globalHomBaseChangeMap_of_isPseudoCoherent (hsq : IsPullback g' f' f (AlgebraicGeometry.Spec.map φ))
+    [AlgebraicGeometry.QuasiCompact f] [AlgebraicGeometry.QuasiSeparated f] (hTor : TorIndependent f (AlgebraicGeometry.Spec.map φ))
     (M K : DerivedCategory X.Modules)
     (hM : RingedSpace.IsPseudoCoherent (X := X.toRingedSpace) M)
     (hK : DerivedCategoryB.derivedCategoryBPlus (SheafOfModules.isQuasicoherent X.ringCatSheaf) K)
@@ -539,7 +541,7 @@ theorem isIso_globalHomBaseChangeMap_of_isPseudoCoherent (hsq : IsPullback g' f'
 morphism of ringed spaces `h : X ⟶ Y`, `M ∈ D(𝒪_Y)` and `L ∈ D(𝒪_X)`, the adjoint under
 `Lh^* ⊣ Rh_*` of the map `Lh^*R𝓗om(M, Rh_*L) ⟶ R𝓗om(Lh^*M, Lh^*Rh_*L) ⟶ R𝓗om(Lh^*M, L)`, the
 map of Stacks 08I3 followed by the counit `Lh^*Rh_*L ⟶ L`, is an isomorphism. -/
-theorem isIso_derivedHomAdjunctionMap {X₀ Y₀ : RingedSpace.{u, u}} (h : X₀ ⟶ Y₀)
+theorem isIso_derivedHomAdjunctionMap {X₀ Y₀ : AlgebraicGeometry.RingedSpace.{u, u}} (h : X₀ ⟶ Y₀)
     (M : DerivedCategory (AlgebraicGeometry.RingedSpace.KFlatDerivedPullback.Modules Y₀))
     (L : DerivedCategory (AlgebraicGeometry.RingedSpace.KFlatDerivedPullback.Modules X₀)) :
     IsIso ((derivedAdjunction h).unit.app
@@ -652,3 +654,4 @@ end GlobalHom
 end AlgebraicGeometry.GlobalHomBaseChange
 
 end
+end Stacks

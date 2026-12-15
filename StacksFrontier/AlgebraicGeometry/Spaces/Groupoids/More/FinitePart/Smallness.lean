@@ -52,13 +52,15 @@ of that immersion.
 * [Stacks Project, Tag 05VM](https://stacks.math.columbia.edu/tag/05VM)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u v w
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 /-- Two subfunctors of a sheaf whose preimages along a locally surjective morphism are nested
 are themselves nested, provided the smaller preimage's subfunctor is a sheaf. -/
@@ -83,14 +85,14 @@ private lemma subfunctor_le_of_preimage_le_of_isLocallySurjective
 
 /-- A surjective étale chart of an algebraic space is locally surjective for the fppf
 topology. -/
-private lemma isLocallySurjective_of_isAlgebraicSpace (B : BigFppfSite.{u}) (S : Scheme.{u})
+private lemma isLocallySurjective_of_isAlgebraicSpace (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u})
     (hS : B.Contains S) {F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
     (hF : IsAlgebraicSpace B S hS F) {U : BigFppfOver B S hS} (a : yoneda.obj U ⟶ F)
     (ha : (MorphismProperty.presheaf
-      (MorphismProperty.inverseImage (@Surjective.{u} : MorphismProperty Scheme.{u})
+      (MorphismProperty.inverseImage (@AlgebraicGeometry.Surjective.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
         (BigFppfOver.toScheme B S hS))) a)
     (he : (MorphismProperty.presheaf
-      (MorphismProperty.inverseImage (@Etale.{u} : MorphismProperty Scheme.{u})
+      (MorphismProperty.inverseImage (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
         (BigFppfOver.toScheme B S hS))) a) :
     Presheaf.IsLocallySurjective (BigFppfOver.topology B S hS) a := by
   let J := BigFppfOver.topology B S hS
@@ -99,18 +101,18 @@ private lemma isLocallySurjective_of_isAlgebraicSpace (B : BigFppfSite.{u}) (S :
   let ash : Ush ⟶ Fsh := ⟨a⟩
   have hflat : (MorphismProperty.presheaf
       (MorphismProperty.inverseImage
-        ((fun _ _ g => Flat g ∧ LocallyOfFinitePresentation g ∧ Surjective g) :
-          MorphismProperty Scheme.{u})
+        ((fun _ _ g => AlgebraicGeometry.Flat g ∧ AlgebraicGeometry.LocallyOfFinitePresentation g ∧ AlgebraicGeometry.Surjective g) :
+          MorphismProperty AlgebraicGeometry.Scheme.{u})
         (BigFppfOver.toScheme B S hS))) a := by
     refine ⟨he.1, fun V W g fst snd sq => ?_⟩
-    have : Etale ((BigFppfOver.toScheme B S hS).map snd) := he.2 g fst snd sq
+    have : AlgebraicGeometry.Etale ((BigFppfOver.toScheme B S hS).map snd) := he.2 g fst snd sq
     exact ⟨inferInstance, inferInstance, ha.2 g fst snd sq⟩
   exact isLocallySurjective_of_representable_flat_locallyOfFinitePresentation_surjective
     B S hS ash hflat
 
 /-- The open subset of a chart cut out by an open subspace: the range of the represented base
 change of the inclusion of the subspace along the chart. -/
-private noncomputable def openRangeCode (B : BigFppfSite.{u}) (S : Scheme.{u})
+private noncomputable def openRangeCode (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u})
     (hS : B.Contains S) {U : BigFppfOver B S hS} {F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
     (A : Subfunctor F) (hA : IsOpenImmersion B S hS A.ι) (g : yoneda.obj U ⟶ F) :
     ((BigFppfOver.toScheme B S hS).obj U).Opens := by
@@ -121,7 +123,7 @@ private noncomputable def openRangeCode (B : BigFppfSite.{u}) (S : Scheme.{u})
 
 /-- Two open subspaces cutting out the same open subset of a chart have the same preimage
 under that chart. -/
-private lemma preimage_eq_of_openRangeCode_eq (B : BigFppfSite.{u}) (S : Scheme.{u})
+private lemma preimage_eq_of_openRangeCode_eq (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u})
     (hS : B.Contains S) {F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} {U : BigFppfOver B S hS}
     {A A' : Subfunctor F} (hA : IsOpenImmersion B S hS A.ι)
     (hA' : IsOpenImmersion B S hS A'.ι) (g : yoneda.obj U ⟶ F)
@@ -133,7 +135,7 @@ private lemma preimage_eq_of_openRangeCode_eq (B : BigFppfSite.{u}) (S : Scheme.
   let p' := hA'.rep.snd g
   have hrange : Set.range (q.map p) = Set.range (q.map p') := by
     have he := congrArg (fun O : (q.obj U).Opens => (O : Set (q.obj U))) hcode
-    simpa [openRangeCode, q, Scheme.Hom.coe_opensRange, p, p'] using he
+    simpa [openRangeCode, q, AlgebraicGeometry.Scheme.Hom.coe_opensRange, p, p'] using he
   apply Subfunctor.ext
   funext V
   ext x
@@ -198,7 +200,7 @@ private lemma preimage_eq_of_openRangeCode_eq (B : BigFppfSite.{u}) (S : Scheme.
   rw [factor_iff V.unop A hA x, factor_iff V.unop A' hA' x, hrange]
 
 /-- The open subspaces of an algebraic space form an essentially small type. -/
-private lemma small_openSubspaceSubfunctors (B : BigFppfSite.{u}) (S : Scheme.{u})
+private lemma small_openSubspaceSubfunctors (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u})
     (hS : B.Contains S) {F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
     (hF : IsAlgebraicSpace B S hS F) :
     Small.{u} {A : Subfunctor F // IsOpenSubspace B S hS A} := by
@@ -228,7 +230,7 @@ private lemma small_openSubspaceSubfunctors (B : BigFppfSite.{u}) (S : Scheme.{u
 /-- The pairs of Stacks 04PC over a scheme of the site form an essentially small type: such a
 pair consists of a morphism out of a representable presheaf, of which there are only `u`-many,
 together with an open subspace of the resulting fibre product. -/
-theorem small_finiteOpenSubspace (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+theorem small_finiteOpenSubspace (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {X Y : AlgebraicSpaces B S hS} (f : X ⟶ Y) (T : BigFppfOver B S hS) :
     Small.{u} (FiniteOpenSubspace B S hS f (schemeSpace T)) := by
   classical
@@ -255,3 +257,4 @@ theorem small_finiteOpenSubspace (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.
 end AlgebraicGeometry.Space
 
 end
+end Stacks

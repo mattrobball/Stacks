@@ -28,7 +28,8 @@ from `K` lift to it; the reflection property then makes the construction a funct
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Pretriangulated Opposite
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.Pretriangulated Opposite
 open NoetherianAdicCompletion
 
 namespace NoetherianAdicCompletion
@@ -56,7 +57,7 @@ private theorem exists_isDerivedLimitWithProjections_exists_comp_eq (T : ℕᵒ�
     (red : (Functor.const ℕᵒᵖ).obj K ⟶ T) :
     ∃ (L : D) (π : ∀ n : ℕ, L ⟶ T.obj ⟨n⟩), IsDerivedLimitWithProjections T L π ∧
       ∃ η : K ⟶ L, ∀ n : ℕ, η ≫ π n = red.app ⟨n⟩ := by
-  obtain ⟨L, h⟩ := exists_isDerivedLimit T
+  obtain ⟨L, h⟩ := CategoryTheory.Pretriangulated.exists_isDerivedLimit T
   obtain ⟨π, hL⟩ := exists_isDerivedLimitWithProjections h
   exact ⟨L, π, hL, hL.exists_comp_eq red⟩
 
@@ -149,3 +150,4 @@ theorem isDerivedComplete_iff_isDerivedLimitWithProjections (I : Ideal A)
   simpa [hη] using hL.ofIso (⟨η, ψ, hψ, hψ'⟩ : K ≅ L).symm
 
 end DerivedComplete
+end Stacks

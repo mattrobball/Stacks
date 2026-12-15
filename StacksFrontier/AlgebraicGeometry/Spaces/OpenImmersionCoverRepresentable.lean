@@ -80,19 +80,21 @@ relatively representable.
 * [Stacks Project, Tag 02YU](https://stacks.math.columbia.edu/tag/02YU)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open Cardinal CategoryTheory CategoryTheory.Limits Opposite
+open _root_.Cardinal _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 noncomputable section
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] pointTopology
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 variable {G : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
 
 /-- **A locally surjective morphism of presheaves is surjective on the point sets of Tag 03BU.**
@@ -115,7 +117,7 @@ theorem isSurjective_of_isLocallySurjective {F : (BigFppfOver B S hS)ᵒᵖ ⥤ 
   have _ := hf
   have hne : Nonempty ((BigFppfOver.toScheme B S hS).obj
       (FieldValuedPoint.siteObject B S hS G q)) :=
-    inferInstanceAs (Nonempty (Spec (CommRingCat.of q.carrier)))
+    inferInstanceAs (Nonempty (AlgebraicGeometry.Spec (CommRingCat.of q.carrier)))
   obtain ⟨c, g, ⟨t, ht⟩, z, -⟩ := BigFppfOver.exists_mem_arrows_mem_range B S hS
     (Presheaf.imageSieve_mem (BigFppfOver.topology B S hS) f
       (U := op (FieldValuedPoint.siteObject B S hS G q)) q.value) (Classical.arbitrary _)
@@ -197,7 +199,7 @@ theorem isRepresentable_of_isOpenImmersion_cover
     (hG : Presheaf.IsSheaf (BigFppfOver.topology B S hS) G)
     {ι : Type u} (hι : #ι < B.cutoff) {μ : Cardinal.{u}} (hμ : μ < B.cutoff)
     {W : ι → BigFppfOver B S hS}
-    (hW : ∀ i, ((BigFppfOver.toScheme B S hS).obj (W i)).size ≤ μ)
+    (hW : ∀ i, (AlgebraicGeometry.Scheme.size ((BigFppfOver.toScheme B S hS).obj (W i))) ≤ μ)
     (k : ∀ i, yoneda.obj (W i) ⟶ G) (hk : ∀ i, IsOpenImmersion B S hS (k i))
     (hcov : ⋃ i, Set.range (pointsMap B S hS (yoneda.obj (W i)) (k i)) = Set.univ) :
     G.IsRepresentable :=
@@ -216,7 +218,7 @@ theorem isRepresentable_of_isOpenImmersion_cover_of_chart
     (hG : Presheaf.IsSheaf (BigFppfOver.topology B S hS) G)
     {ι : Type u} (hι : #ι < B.cutoff) {μ : Cardinal.{u}} (hμ : μ < B.cutoff)
     {W : ι → BigFppfOver B S hS}
-    (hW : ∀ i, ((BigFppfOver.toScheme B S hS).obj (W i)).size ≤ μ)
+    (hW : ∀ i, (AlgebraicGeometry.Scheme.size ((BigFppfOver.toScheme B S hS).obj (W i))) ≤ μ)
     (k : ∀ i, yoneda.obj (W i) ⟶ G) (hk : ∀ i, IsOpenImmersion B S hS (k i))
     {F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (chart : F ⟶ G)
     (hchart : Presheaf.IsLocallySurjective (BigFppfOver.topology B S hS) chart)
@@ -233,3 +235,4 @@ end AlgebraicGeometry.Space
 end
 
 end
+end Stacks

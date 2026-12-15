@@ -32,13 +32,15 @@ Stacks 0D01 carried out for directed inverse systems of affine schemes of arbitr
 * [Stacks Project, Tag 0D01](https://stacks.math.columbia.edu/tag/0D01)
 -/
 
+namespace Stacks
 @[expose] public section
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-- For a morphism `f : X ⟶ Y` of algebraic spaces over `S` which is separated and of finite
 presentation, the morphism `Hilb_{X/Y} ⟶ Y` from the Hilbert functor of Stacks 0CZY to the base
@@ -56,3 +58,4 @@ theorem HilbertPresheafModel.isSeparated_and_isLocallyOfFinitePresentation_toBas
 end AlgebraicGeometry.Space
 
 end
+end Stacks

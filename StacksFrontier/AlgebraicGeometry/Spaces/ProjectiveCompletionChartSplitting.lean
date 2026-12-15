@@ -27,17 +27,19 @@ form a split short exact sequence `0 ⟶ 𝒪_V ⟶ (ℰ ⊕ 𝒪)|_V ⟶ ℰ|_V
   `𝐏((ℰ ⊕ 𝒪)|_V)` is the complement of `𝐏(ℰ|_V)`.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 attribute [local instance] HasBinaryBiproducts.of_hasBinaryProducts
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S} {X : AlgebraicSpaces B S hS}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S} {X : AlgebraicSpaces B S hS}
 
 /-- The identification of the reading of `𝒪_X` on an étale chart `V` with `𝒪_V`. -/
 abbrev chartUnitReadingIso (V : SmallEtale B S hS X.obj) :
@@ -151,7 +153,7 @@ theorem range_affinePartOverChartToChartBundle :
           (isQuasicoherentOnSite_of_isFiniteLocallyFreeOfRank X.property hr) V)
         (chartModuleMap (biprod.fst : addUnit X.property E ⟶ E) V)
         (epi_chartModuleMap biprod.fst biprod.inl biprod.inl_fst V)).ι.base := by
-  rw [Scheme.Opens.range_ι]
+  rw [AlgebraicGeometry.Scheme.Opens.range_ι]
   have h0 := @range_splitEpiComplementChartHom B S hS X (addUnit X.property E) E
     (isQuasicoherentOnSite_addUnit hr) (isQuasicoherentOnSite_of_isFiniteLocallyFreeOfRank
         X.property hr)
@@ -169,7 +171,7 @@ def affinePartOverChartIsoComplement :
           (isQuasicoherentOnSite_of_isFiniteLocallyFreeOfRank X.property hr) V)
         (chartModuleMap (biprod.fst : addUnit X.property E ⟶ E) V)
         (epi_chartModuleMap biprod.fst biprod.inl biprod.inl_fst V)).toScheme :=
-  IsOpenImmersion.isoOfRangeEq _ _ (range_affinePartOverChartToChartBundle E hr m)
+  AlgebraicGeometry.IsOpenImmersion.isoOfRangeEq _ _ (range_affinePartOverChartToChartBundle E hr m)
 
 /-- The isomorphism `affinePartOverChartIsoComplement` followed by the inclusion of the complement
 of `𝐏(ℰ|_V)` is the open immersion `affinePartOverChartToChartBundle`. -/
@@ -183,8 +185,9 @@ theorem affinePartOverChartIsoComplement_hom_ι :
           (chartModuleMap (biprod.fst : addUnit X.property E ⟶ E) V)
           (epi_chartModuleMap biprod.fst biprod.inl biprod.inl_fst V)).ι =
       affinePartOverChartToChartBundle E hr m :=
-  IsOpenImmersion.isoOfRangeEq_hom_fac _ _ _
+  AlgebraicGeometry.IsOpenImmersion.isoOfRangeEq_hom_fac _ _ _
 
 end AlgebraicGeometry.Space
 
 end
+end Stacks

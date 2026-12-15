@@ -42,16 +42,18 @@ The argument has three steps.
 * [Stacks Project, Tag 01CU](https://stacks.math.columbia.edu/tag/01CU)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
-variable (k : Type u) [Field k] {X : Scheme.{u}} (f : X ⟶ Spec (.of k))
-  [IsIso ((Scheme.ΓSpecIso (.of k)).inv ≫ f.appTop)]
+variable (k : Type u) [Field k] {X : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ AlgebraicGeometry.Spec (.of k))
+  [IsIso ((AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).inv ≫ f.appTop)]
 
 include f
 
@@ -64,9 +66,9 @@ theorem exists_eq_smul_id_unit
     ∃ c : k, χ = c • 𝟙 (structureSheafModule X) := by
   let := modulesLinearOverField k f
   obtain ⟨a, rfl⟩ := IntegralTransformQcoh.sectionScalar_unit_surjective X χ
-  set g := (Scheme.ΓSpecIso (.of k)).inv ≫ f.appTop
+  set g := (AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).inv ≫ f.appTop
   refine ⟨(inv g).hom a, ?_⟩
-  have ha : f.appTop ((Scheme.ΓSpecIso (.of k)).inv ((inv g).hom a)) = a :=
+  have ha : f.appTop ((AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).inv ((inv g).hom a)) = a :=
     congrArg (fun φ : Γ(X, ⊤) ⟶ Γ(X, ⊤) => φ.hom a) (IsIso.inv_hom_id g)
   have hb := IntegralTransformQcoh.sectionScalar_base k (Over.mk f) ((inv g).hom a)
     (structureSheafModule X)
@@ -80,11 +82,11 @@ theorem id_structureSheafModule_ne_zero : 𝟙 (structureSheafModule X) ≠ 0 :=
   have h := congrArg (fun χ : structureSheafModule X ⟶ structureSheafModule X =>
     (χ.val.app (op ⊤)).hom (1 : X.ringCatSheaf.obj.obj (op ⊤))) h0
   change (1 : Γ(X, ⊤)) = 0 at h
-  have h1 := congrArg (inv ((Scheme.ΓSpecIso (.of k)).inv ≫ f.appTop)).hom h
+  have h1 := congrArg (inv ((AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).inv ≫ f.appTop)).hom h
   rw [map_one, map_zero] at h1
   exact one_ne_zero h1
 
-omit [IsIso ((Scheme.ΓSpecIso (.of k)).inv ≫ f.appTop)] in
+omit [IsIso ((AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).inv ≫ f.appTop)] in
 /-- Tensoring on the left by an invertible module `ℒ` and conjugating by `ℒ ⊗ 𝒪_X ≅ ℒ` is a
 `k`-linear bijection `End(𝒪_X) → End(ℒ)` sending the identity to the identity: the tensor
 functor is `k`-linear and an autoequivalence ([Stacks, Tag 01CS]). -/
@@ -169,3 +171,4 @@ theorem finrank_end_eq_one_of_isInvertible :
 end AlgebraicGeometry
 
 end
+end Stacks

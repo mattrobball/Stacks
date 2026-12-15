@@ -108,13 +108,14 @@ lattice of ideals of `B`.
 * [Stacks Project, Tag 06S9](https://stacks.math.columbia.edu/tag/06S9)
 -/
 
+namespace Stacks
 @[expose] public section
 
 namespace Deformation
 
 namespace ArtinianLocalAlgCat
 
-open CategoryTheory IsLocalRing
+open _root_.CategoryTheory _root_.IsLocalRing
 
 universe u v w
 
@@ -592,7 +593,7 @@ theorem aug_ne_zero_iff_isUnit {x : kernelSubalgebra q D hD} :
     have hmul : (x : B) * (↑u⁻¹ : B) = 1 := hu ▸ u.mul_inv
     have hDinv : D (↑u⁻¹ : B) = 0 := by
       have h := hD (x : B) (↑u⁻¹ : B)
-      rw [hmul, map_one_eq_zero q D hD, x.property, mul_zero, add_zero] at h
+      rw [hmul, DerivationSplitting.map_one_eq_zero q D hD, x.property, mul_zero, add_zero] at h
       exact (mul_eq_zero.mp h.symm).resolve_left hx
     exact isUnit_iff_exists_inv.mpr ⟨⟨_, hDinv⟩, Subtype.ext hmul⟩
   · intro hx hz
@@ -1035,3 +1036,4 @@ end ArtinianLocalAlgCat
 end Deformation
 
 end
+end Stacks

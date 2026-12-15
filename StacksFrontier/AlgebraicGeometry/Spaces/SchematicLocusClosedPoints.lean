@@ -36,17 +36,19 @@ the hypotheses on `|X|` hold.
 * [Stacks Project, Tag 0D2W](https://stacks.math.columbia.edu/tag/0D2W)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] pointTopology
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **The point set of the schematic locus is everything once it contains the closed points.**
 On a quasi-compact Kolmogorov space of points, the open point set of the schematic locus
@@ -96,7 +98,7 @@ theorem mem_range_pointsMap_schematicLocus_of_mem_range
   rw [← Function.comp_apply (f := pointsMap B S hS _ (schematicLocus B S hS F).ι),
     ← pointsMap_comp, Subfunctor.homOfLe_ι]
 
-variable (hZ : B.Contains (⊤_ Scheme.{u}))
+variable (hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u}))
 
 /-- **A Noetherian algebraic space each of whose closed points lies on a representable open
 subspace is a scheme.**  The space of points of a Noetherian algebraic space is a sober
@@ -118,3 +120,4 @@ theorem isRepresentable_of_isNoetherian_of_isClosed_mem_range
 end AlgebraicGeometry.Space
 
 end
+end Stacks

@@ -51,20 +51,22 @@ functor on derived categories is already the total left derived functor.  No sep
 * [Stacks Project, Tag 071X](https://stacks.math.columbia.edu/tag/071X)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsLocallyBijective
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] HasDerivedCategory.standard
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 variable {X Y : AlgebraicSpaces B S hS}
 
@@ -79,8 +81,8 @@ of `Y` by `AlgebraicGeometry.Space.SmallEtale.smallEtalePostcomp_cover_lift`, an
 presentations transfer by
 `AlgebraicGeometry.Space.hasGlobalPresentation_over_postcomp_iff`. -/
 theorem isQuasicoherentOnSite_etaleModulePullback (f : Y ⟶ X) (hf : IsEtale B S hS f.hom)
-    (M : Modules.{u, u} B S hS X.obj X.property) (hM : M.IsQuasicoherentOnSite) :
-    ((etaleModulePullback B S hS f hf).obj M).IsQuasicoherentOnSite := by
+    (M : Modules.{u, u} B S hS X.obj X.property) (hM : (SheafOfModules.IsQuasicoherentOnSite M)) :
+    (SheafOfModules.IsQuasicoherentOnSite ((etaleModulePullback B S hS f hf).obj M)) := by
   refine ⟨fun V => ?_⟩
   obtain ⟨I, Z, h, hcov, hpres⟩ :=
     hM.locally_hasGlobalPresentation ((ringedSitePostcomp B S hS f hf).obj V)
@@ -118,13 +120,13 @@ global presentation, and
 presentations of `M` itself over the composite charts of `X`. -/
 theorem isQuasicoherentOnSite_of_forall_affine_chart (M : Modules.{u, u} B S hS X.obj X.property)
     (h : ∀ A : SmallEtale B S hS X.obj,
-        IsAffine ((BigFppfOver.toScheme B S hS).obj ((SmallEtale.toOver B S hS X.obj).obj A)) →
-        ((etaleModulePullback B S hS (chartToSpace B S hS X A)
-          (isEtale_chartToSpace B S hS X A)).obj M).IsQuasicoherentOnSite) :
-    M.IsQuasicoherentOnSite := by
+        AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj ((SmallEtale.toOver B S hS X.obj).obj A)) →
+        (SheafOfModules.IsQuasicoherentOnSite ((etaleModulePullback B S hS (chartToSpace B S hS X A)
+          (isEtale_chartToSpace B S hS X A)).obj M))) :
+    (SheafOfModules.IsQuasicoherentOnSite M) := by
   refine (Stacks.SheafOfModules.isQuasicoherentOnSite_iff_exists_cover_hasGlobalPresentation
-    M).2 ⟨{Z : (smallEtaleRingedSite B S hS X.obj X.property).C // (M.over
-        Z).HasGlobalPresentation},
+    M).2 ⟨{Z : (smallEtaleRingedSite B S hS X.obj X.property).C // (SheafOfModules.HasGlobalPresentation (M.over
+        Z))},
       fun z => z.val, fun W => ?_, fun z => z.property⟩
   refine (smallEtaleRingedSite B S hS X.obj X.property).J.transitive
     (SmallEtale.coversTop_affineCharts B S hS X.obj W) _ ?_
@@ -138,7 +140,7 @@ theorem isQuasicoherentOnSite_of_forall_affine_chart (M : Modules.{u, u} B S hS 
   have hle : Sieve.functorPushforward (ringedSitePostcomp B S hS f hf)
       (Sieve.ofArrows V₁ q₁) ≤
       Sieve.ofObjects (fun z : {Z : (smallEtaleRingedSite B S hS X.obj X.property).C //
-        (M.over Z).HasGlobalPresentation} => z.val)
+        (SheafOfModules.HasGlobalPresentation (M.over Z))} => z.val)
         ((ringedSitePostcomp B S hS f hf).obj Va) := by
     rintro T r ⟨Z₀, r₀, q, hr₀, rfl⟩
     obtain ⟨i, b, -⟩ := (Sieve.mem_ofArrows_iff _ _ _).mp hr₀
@@ -177,13 +179,13 @@ An étale pullback is exact, so it commutes with the cohomology of the derived c
 theorem derivedQuasicoherentPullback_iff (f : Y ⟶ X) (hf : IsEtale B S hS f.hom)
     (E : DerivedCategory (Modules.{u, u} B S hS X.obj X.property)) :
     DerivedQuasicoherentPullback B S hS f hf E ↔
-      ∀ n : ℤ, ((etaleModulePullback B S hS f hf).obj
+      ∀ n : ℤ, (SheafOfModules.IsQuasicoherentOnSite ((etaleModulePullback B S hS f hf).obj
         ((DerivedCategory.homologyFunctor (Modules.{u, u} B S hS X.obj X.property) n).obj
-          E)).IsQuasicoherentOnSite :=
+          E))) :=
   ⟨fun h n => SheafOfModules.IsQuasicoherentOnSite.of_iso
-      ((Functor.mapDerivedCategoryHomologyIso (etaleModulePullback B S hS f hf) n).app E) (h n),
+      ((CategoryTheory.Functor.mapDerivedCategoryHomologyIso (etaleModulePullback B S hS f hf) n).app E) (h n),
     fun h n => SheafOfModules.IsQuasicoherentOnSite.of_iso
-      ((Functor.mapDerivedCategoryHomologyIso (etaleModulePullback B S hS f hf) n).app E).symm
+      ((CategoryTheory.Functor.mapDerivedCategoryHomologyIso (etaleModulePullback B S hS f hf) n).app E).symm
       (h n)⟩
 
 /-- The structure morphism of an étale scheme chart, read as a morphism of algebraic spaces, has
@@ -208,7 +210,7 @@ theorem derivedQuasicoherent_tfae (E : DerivedCategory (Modules.{u, u} B S hS X.
             ((Stacks.SheafOfModules.Tensor.ringSheaf
                 (smallEtaleRingedSite B S hS X.obj X.property).O))) E,
         ∀ A : SmallEtale B S hS X.obj,
-          IsAffine ((BigFppfOver.toScheme B S hS).obj ((SmallEtale.toOver B S hS X.obj).obj A)) →
+          AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj ((SmallEtale.toOver B S hS X.obj).obj A)) →
           DerivedQuasicoherentPullback B S hS (chartToSpace B S hS X A)
             (isEtale_chartToSpace B S hS X A) E,
         ∀ A : SmallEtale B S hS X.obj,
@@ -241,3 +243,4 @@ theorem derivedQuasicoherent_tfae (E : DerivedCategory (Modules.{u, u} B S hS X.
 end AlgebraicGeometry.Space
 
 end
+end Stacks

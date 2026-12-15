@@ -46,7 +46,7 @@ universe u
 
 /-- The inverse of `⊤ ≅ Y` followed by the identification with an open equal to `⊤` is a section
 of the inclusion of that open. -/
-private theorem topIso_inv_isoOfEq_hom_ι {Y : Scheme.{u}} {U : Y.Opens} (h : U = ⊤) :
+private theorem _root_.Stacks.topIso_inv_isoOfEq_hom_ι {Y : Scheme.{u}} {U : Y.Opens} (h : U = ⊤) :
     Y.topIso.inv ≫ (Y.isoOfEq h.symm).hom ≫ U.ι = 𝟙 _ := by
   simp only [Scheme.isoOfEq_hom_ι, Scheme.toIso_inv_ι]
 

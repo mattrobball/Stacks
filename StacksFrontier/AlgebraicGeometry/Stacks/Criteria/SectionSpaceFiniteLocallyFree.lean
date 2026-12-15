@@ -52,19 +52,21 @@ No `@[stacks]` attribute is placed here: Stacks 05YF is registered on
 * [Stacks Project, Tag 05YF](https://stacks.math.columbia.edu/tag/05YF)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 /-! ### The two predicate-shaped inputs of Stacks 05YD for a finite locally free morphism -/
 
 section FibreSections
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
     {X X' Z Q : AlgebraicSpaces B S hS}
 
 /-- **The input Stacks 05YD takes from Stacks 05XR holds for a finite locally free `z`.** -/
@@ -83,7 +85,7 @@ end FibreSections
 
 section SectionSpace
 
-variable (B : BigFppfSite.{u}) (U : Scheme.{u}) (hU : B.Contains U)
+variable (B : BigFppfSite.{u}) (U : AlgebraicGeometry.Scheme.{u}) (hU : B.Contains U)
     (Z : BigFppfOver B U hU) (W : (BigFppfOver B U hU)ᵒᵖ ⥤ Type u)
     (w : W ⟶ yoneda.obj Z)
 
@@ -114,3 +116,4 @@ end SectionSpace
 end AlgebraicGeometry.Space
 
 end
+end Stacks

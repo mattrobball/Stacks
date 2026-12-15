@@ -36,16 +36,18 @@ left is that the chart projection of the unit at the terminal sheaf is a section
 sheaf, of which there is only one.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 open Stacks.Sheaves.RingedToposModules (pullbackTerminalSection)
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
   {X Y : AlgebraicSpaces B S hS}
 
 /-- **The image `f♯(s)` of a global section `s` of `𝒪_Y`, over the source chart of a commutative
@@ -55,9 +57,9 @@ theorem pullbackTerminalSection_hom_app_chartDiagram (f : X ⟶ Y)
     (d : ChartDiagram B S hS X.obj Y.obj f.hom)
     (s : ⊤_ (Sheaf (SmallEtale.topology B S hS Y.obj) (Type u)) ⟶ structureSetSheaf B S hS Y) :
     (pullbackTerminalSection (smallEtaleRingedToposModulesHom B S hS f) s).hom.app (op d.U)
-        (Sheaf.terminalSheafSection _ (op d.U)) =
+        (CategoryTheory.Sheaf.terminalSheafSection _ (op d.U)) =
       (chartDiagramPullback B S hS f d).hom
-        (s.hom.app (op d.V) (Sheaf.terminalSheafSection _ (op d.V))) := by
+        (s.hom.app (op d.V) (CategoryTheory.Sheaf.terminalSheafSection _ (op d.V))) := by
   let g := smallEtaleRingedToposModulesHom B S hS f
   let j : StructuredArrow (op (chartBaseChange B S hS f d.V)) (comparisonFunctor B S hS X).op :=
     StructuredArrow.mk (Y := op d.U) (baseChangeArrowOfChartDiagram B S hS f d).op
@@ -72,7 +74,7 @@ theorem pullbackTerminalSection_hom_app_chartDiagram (f : X ⟶ Y)
     refine g.fSharp_adjunct.symm.trans ?_
     exact congrArg (fun φ => (sheafCompose (SmallEtale.topology B S hS Y.obj)
       (forget RingCat.{u})).map φ) (ringFsharp_eq_structureSharp B S hS f)
-  let pt := Sheaf.terminalSheafSection (SmallEtale.topology B S hS Y.obj) (op d.V)
+  let pt := CategoryTheory.Sheaf.terminalSheafSection (SmallEtale.topology B S hS Y.obj) (op d.V)
   have e1 := congrArg (fun φ => π.app (structureSetSheaf B S hS X) (φ.hom.app (op d.V) pt))
     ((adj.homEquiv_unit _ _ _).symm.trans hm)
   have e2 := directImageChartProjection_map B S hS f d.V j m
@@ -83,8 +85,8 @@ theorem pullbackTerminalSection_hom_app_chartDiagram (f : X ⟶ Y)
       (π.app (g.toToposHom.inverseImage.obj (⊤_ (Sheaf (SmallEtale.topology B S hS Y.obj)
         (Type u))))
         ((adj.unit.app (⊤_ (Sheaf (SmallEtale.topology B S hS Y.obj) (Type u)))).hom.app
-          (op d.V) pt))) = Sheaf.terminalSheafSection _ (op d.U) :=
-    Sheaf.eq_terminalSheafSection _
+          (op d.V) pt))) = CategoryTheory.Sheaf.terminalSheafSection _ (op d.U) :=
+    CategoryTheory.Sheaf.eq_terminalSheafSection _
   have hTm : g.toToposHom.inverseImageTerminalIso.hom ≫
       pullbackTerminalSection (X := smallEtaleRingedTopos B S hS X)
         (Y := smallEtaleRingedTopos B S hS Y) g s = m := by
@@ -102,3 +104,4 @@ theorem pullbackTerminalSection_hom_app_chartDiagram (f : X ⟶ Y)
 end AlgebraicGeometry.Space
 
 end
+end Stacks

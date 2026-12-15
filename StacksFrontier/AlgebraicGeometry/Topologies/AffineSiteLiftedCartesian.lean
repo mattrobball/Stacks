@@ -41,13 +41,13 @@ sheaves of `O`-modules with cartesian underlying presheaf have no higher cohomol
 -/
 
 attribute [local instance high]
-  CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
-  CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
+  Stacks.CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
+  Stacks.CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
 
 -- This file uses the locally small derived-category models below, which are not
 -- global instances (see `StacksFrontier.Homology.DerivedCategory.LocallySmall`):
 -- `D(R)` for sheaves of modules on a small site.
-attribute [local instance] SheafOfModules.hasDerivedCategory
+attribute [local instance] Stacks.SheafOfModules.hasDerivedCategory
 
 @[expose] public section
 
@@ -138,7 +138,7 @@ theorem isSheaf_of_isCartesianPresheaf [HasPullbacks C] [PreservesLimitsOfShape 
   · intro U E hfin hE
     obtain ⟨hcover, hflat⟩ := (Scheme.presieve₀_mem_precoverage_iff _).mp hE
     let _ (i : E.I₀) : Flat (L.map (E.f i)) := hflat i
-    exact Scheme.faithfullyFlat_pi_appTop (fun i => L.obj (E.X i)) (fun i => L.map (E.f i))
+    exact AlgebraicGeometry.Scheme.faithfullyFlat_pi_appTop (fun i => L.obj (E.X i)) (fun i => L.map (E.f i))
       (fun y => by
         obtain ⟨i, hi⟩ := hcover y
         exact ⟨i, hi⟩)
@@ -179,7 +179,7 @@ open _root_.AlgebraicGeometry Stacks.TerminalBaseChange Stacks.Sites.OverModules
 
 section RingTransport
 
-variable (Z : RingedSite.{max u w, max u w, max u w}) (L : Z.C ⥤ Scheme.{u})
+variable (Z : AlgebraicGeometry.RingedSite.{max u w, max u w, max u w}) (L : Z.C ⥤ Scheme.{u})
   [HasPullbacks Z.C] [PreservesLimitsOfShape WalkingCospan L] [∀ X, IsAffine (L.obj X)]
   (hJ : IsFlatCofinal L Z.J)
   (T : RingTransport (CategoryTheory.Equivalence.refl : Z.C ≌ Z.C)
@@ -243,9 +243,9 @@ include hJ T in
 transport. -/
 theorem baseChangeIsSheaf_of_ringTransport :
     BaseChangeIsSheaf.{max u w} (Stacks.SheafOfModules.Tensor.ringSheaf Z.O)
-      (RingedSite.mul_comm_ringSheaf Z) :=
+      (AlgebraicGeometry.RingedSite.mul_comm_ringSheaf Z) :=
   T.baseChangeIsSheaf (R := ringsSheaf hJ) (R' := (Stacks.SheafOfModules.Tensor.ringSheaf Z.O))
-    (mul_comm_rings Z L) (RingedSite.mul_comm_ringSheaf Z) (baseChangeIsSheaf_ringsSheaf Z L hJ)
+    (mul_comm_rings Z L) (AlgebraicGeometry.RingedSite.mul_comm_ringSheaf Z) (baseChangeIsSheaf_ringsSheaf Z L hJ)
 
 /-- **The base changes on the slices have no higher cohomology**: for every object `x`, every
 `O(x)`-module `N`, every object of the slice at `x` and every `p > 0`, the `p`-th cohomology of
@@ -256,7 +256,7 @@ theorem baseChangeAcyclic_of_ringTransport :
     letI (y : Z.C) := Stacks.Cohomology.SiteModules.moduleSheavesEnoughInjectives.{max u w,
       max u w, max u w, max u w} (overRingSheaf (Stacks.SheafOfModules.Tensor.ringSheaf Z.O) y)
     BaseChangeAcyclic.{max u w} (Stacks.SheafOfModules.Tensor.ringSheaf Z.O)
-      (RingedSite.mul_comm_ringSheaf Z) (baseChangeIsSheaf_of_ringTransport.{u, w} Z L hJ T) := by
+      (AlgebraicGeometry.RingedSite.mul_comm_ringSheaf Z) (baseChangeIsSheaf_of_ringTransport.{u, w} Z L hJ T) := by
   let (y : Z.C) := Stacks.Cohomology.SiteModules.moduleSheavesEnoughInjectives.{max u w,
     max u w, max u w, max u w} (overRingSheaf (Stacks.SheafOfModules.Tensor.ringSheaf Z.O) y)
   let (y : Z.C) := Stacks.Cohomology.SiteModules.moduleSheavesEnoughInjectives.{max u w,
@@ -264,7 +264,7 @@ theorem baseChangeAcyclic_of_ringTransport :
   have hsh := baseChangeIsSheaf_ringsSheaf Z L hJ
   exact T.baseChangeAcyclic (R := ringsSheaf hJ)
     (R' := (Stacks.SheafOfModules.Tensor.ringSheaf Z.O)) (mul_comm_rings Z L)
-    (RingedSite.mul_comm_ringSheaf Z) hsh
+    (AlgebraicGeometry.RingedSite.mul_comm_ringSheaf Z) hsh
     fun x N V p hp => isZero_rightDerived_evaluation_baseChange.{max u w} hJ x N (hsh x N) V p hp
 
 include hJ T in
@@ -285,7 +285,7 @@ theorem isZero_rightDerived_evaluation_of_ringTransport
   let := Stacks.Cohomology.SiteModules.moduleSheavesEnoughInjectives.{max u w, max u w,
     max u w, max u w} (Stacks.SheafOfModules.Tensor.ringSheaf Z.O)
   exact isZero_rightDerived_evaluation_of_isCartesianPresheaf.{max u w}
-    (Stacks.SheafOfModules.Tensor.ringSheaf Z.O) (RingedSite.mul_comm_ringSheaf Z)
+    (Stacks.SheafOfModules.Tensor.ringSheaf Z.O) (AlgebraicGeometry.RingedSite.mul_comm_ringSheaf Z)
     (baseChangeIsSheaf_of_ringTransport.{u, w} Z L hJ T)
     (baseChangeAcyclic_of_ringTransport.{u, w} Z L hJ T) G hG U p hp
 

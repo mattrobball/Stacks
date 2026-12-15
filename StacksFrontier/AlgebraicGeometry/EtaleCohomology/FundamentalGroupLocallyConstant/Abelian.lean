@@ -35,14 +35,16 @@ full subcategory of all continuous `G`-sets.
 * [Stacks Project, Tag 0DV5](https://stacks.math.columbia.edu/tag/0DV5)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Stacks.ConstantSheaf
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Stacks.ConstantSheaf
 open scoped ZeroObject
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 variable (B : BigEtaleSite.{u}) (X : B.Scheme) [ConnectedSpace X.obj]
   (x : GeometricPoint X.obj)
@@ -69,7 +71,7 @@ Part (1) of the tag is `AlgebraicGeometry.finiteLocallyConstantSetsEquivalence` 
 public noncomputable def finiteLocallyConstantAbelianSheafEquivalence :
     (isFiniteLocallyConstantAbelianSheaf.{u, u + 1, u + 1}
         (SmallEtale.topology B X.obj X.property)).FullSubcategory ≌
-      (ContinuousGAddCommGrp.isFinite.{u + 1, u + 1}
+      (CategoryTheory.ContinuousGAddCommGrp.isFinite.{u + 1, u + 1}
         (EtaleFundamentalGroup X.obj x)).FullSubcategory :=
   finiteLocallyConstantAbelianEquivalenceOfSetEquivalence
     (SmallEtale.topology B X.obj X.property) (EtaleFundamentalGroup X.obj x)
@@ -94,7 +96,7 @@ public instance additive_finiteLocallyConstantAbelianSheafEquivalence :
     (finiteLocallyConstantAbelianSheafEquivalence B X x).functor.Additive := by
   set e := finiteLocallyConstantAbelianSheafEquivalence B X x
   let : Limits.HasZeroObject
-      (ContinuousGAddCommGrp.isFinite.{u + 1, u + 1}
+      (CategoryTheory.ContinuousGAddCommGrp.isFinite.{u + 1, u + 1}
         (EtaleFundamentalGroup X.obj x)).FullSubcategory :=
     ⟨⟨e.functor.obj 0, isZero_equivalence_functor_obj e (Limits.isZero_zero _)⟩⟩
   let : e.functor.PreservesZeroMorphisms :=
@@ -105,3 +107,4 @@ public instance additive_finiteLocallyConstantAbelianSheafEquivalence :
 end AlgebraicGeometry
 
 end
+end Stacks

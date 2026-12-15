@@ -60,8 +60,9 @@ than reusing the `Type (max u v)` versions from the general theory.
 
 @[expose] public section
 
+namespace Stacks
 open CategoryTheory Opposite TopologicalSpace
-open AlgebraicGeometry
+open _root_.AlgebraicGeometry
 
 universe u v w t t'
 
@@ -497,3 +498,4 @@ public noncomputable def regularSequenceMultiplication
     exact ((qmap U).map_mul _ _).symm
 
 end AlgebraicGeometry
+end Stacks

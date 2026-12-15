@@ -35,18 +35,20 @@ these subfunctors is represented by immersions.
 * [Stacks Project, Tag 0E6B](https://stacks.math.columbia.edu/tag/0E6B)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasWeakSheafify_over
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsLocallyBijective_over
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-! ### From schemes to algebraic spaces over the base -/
 
@@ -108,10 +110,10 @@ private theorem isImmersion_range_ι {Z : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
     IsImmersion B S hS (Subfunctor.range j).ι := by
   have _ : Mono j := mono_of_isImmersion (hf := hj)
   have _ : MorphismProperty.RespectsIso
-      (@AlgebraicGeometry.IsImmersion.{u} : MorphismProperty Scheme.{u}) :=
+      (@AlgebraicGeometry.IsImmersion.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}) :=
     MorphismProperty.IsStableUnderBaseChange.respectsIso
   have _ : (MorphismProperty.inverseImage
-      (@AlgebraicGeometry.IsImmersion.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.IsImmersion.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).RespectsIso :=
     MorphismProperty.RespectsIso.inverseImage _ _
   have hiso : Arrow.mk j ≅ Arrow.mk (Subfunctor.range j).ι :=
@@ -160,11 +162,11 @@ private theorem hasDescentAt_iff_mem_range_basePicardPullback
     (L : Modules.{u, u} B S hS (s.baseChange T).obj (s.baseChange T).property)
     (hL : IsInvertibleModule (s.baseChange T) L) {U : BigFppfOver B S hS} (g : U ⟶ T.left) :
     HasDescentAt (baseChangeInclusion s.f T) L ((schemeSpaceFunctor B S hS).map g) ↔
-      s.picardMap (CostructuredArrow.liftHom (schemeSpaceFunctor B S hS) s.base T g)
+      s.picardMap (CategoryTheory.CostructuredArrow.liftHom (schemeSpaceFunctor B S hS) s.base T g)
           (picardClass _ L hL) ∈
         Set.range (s.basePicardPullback
           (CostructuredArrow.mk ((schemeSpaceFunctor B S hS).map g ≫ T.hom))) := by
-  let m := CostructuredArrow.liftHom (schemeSpaceFunctor B S hS) s.base T g
+  let m := CategoryTheory.CostructuredArrow.liftHom (schemeSpaceFunctor B S hS) s.base T g
   let U' : s.SchemesOver := CostructuredArrow.mk ((schemeSpaceFunctor B S hS).map g ≫ T.hom)
   have hpb : IsPullback (baseChangeMap s.f m) (baseChangeInclusion s.f U')
       (baseChangeInclusion s.f T) ((schemeSpaceFunctor B S hS).map g) :=
@@ -215,7 +217,7 @@ private theorem isImmersion_picardEqualizer_picardClassMap_zero
   have heq : s.picardEqualizer T (s.picardClassMap T (picardClass _ L hL))
       (s.picardClassMap T 0) = Subfunctor.range j.hom := by
     ext ⟨U⟩ g
-    let m := CostructuredArrow.liftHom (schemeSpaceFunctor B S hS) s.base T g
+    let m := CategoryTheory.CostructuredArrow.liftHom (schemeSpaceFunctor B S hS) s.base T g
     refine (s.mem_picardEqualizer_iff _ _ m).trans ?_
     have h0 : s.picardMap m (0 : s.picardAt T) = 0 := picardPullback_zero _
     rw [← s.picardClassMap_picardMap, ← s.picardClassMap_picardMap, h0,
@@ -270,3 +272,4 @@ end PicardSituation
 end AlgebraicGeometry.Space
 
 end
+end Stacks

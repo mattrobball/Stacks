@@ -45,17 +45,19 @@ without leaving the universe of the site, which the spectrum of `𝒪^h_{X, ξ}`
 * [Stacks Project, Tag 0EN9](https://stacks.math.columbia.edu/tag/0EN9)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] pointTopology
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {X : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (hX : IsAlgebraicSpace B S hS X)
     (hdec : IsDecentSpace B S hS X) (Z : PrimeDivisor B S hS X)
 
@@ -127,3 +129,4 @@ theorem PrimeDivisor.pullbacksMeromorphicSections_genericStalkMorphism :
 end AlgebraicGeometry.Space
 
 end
+end Stacks

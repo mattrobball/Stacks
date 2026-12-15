@@ -133,7 +133,7 @@ section of `L`.  Together with `epi_globalSections_map_unit_app` this is what Ta
 to produce the section of `L` whose nonvanishing locus it then controls. -/
 public theorem surjective_modulePullbackSection {Z X : Scheme.{u}} (i : Z ⟶ X)
     (P : _root_.SheafOfModules.{u} ((Stacks.SheafOfModules.Tensor.ringSheaf (X).sheaf)))
-    (h : Epi ((moduleGlobalSections X).map
+    (h : Epi ((AlgebraicGeometry.moduleGlobalSections X).map
       ((RingedSpaceModuleAdjunction.modulePullbackPushforwardAdjunction
         i.toLRSHom.toShHom).unit.app P))) :
     Function.Surjective (Stacks.SheafOfModules.modulePullbackSection i.toLRSHom P) := by

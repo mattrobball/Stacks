@@ -65,6 +65,7 @@ Everything below lives in the namespace `Crystalline.GlobalCrystallineSituation.
 * [Stacks Project, Tag 02OC](https://stacks.math.columbia.edu/tag/02OC)
 -/
 
+namespace Stacks
 attribute [local instance high]
   CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
   CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
@@ -76,9 +77,9 @@ attribute [local instance high]
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits TopologicalSpace Opposite AlgebraicGeometry
-open AlgebraicGeometry.Scheme.Hom
-open scoped AlgebraicGeometry
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.TopologicalSpace Opposite _root_.AlgebraicGeometry
+open _root_.AlgebraicGeometry.Scheme.Hom
+open scoped _root_.AlgebraicGeometry
 
 universe w w' u
 
@@ -108,11 +109,11 @@ abbrev TwistedModules : Type (u + 1) := AlgebraicGeometry.Scheme.Hom.TwistedModu
 of `Y`. -/
 local instance wEqualsLocallyBijective :
     (Opens.grothendieckTopology ↥T.Y.carrier).WEqualsLocallyBijective AddCommGrpCat.{u} :=
-  _root_.SheafOfModules.wEqualsLocallyBijective_opens ↥T.Y.carrier
+  Root.SheafOfModules.wEqualsLocallyBijective_opens ↥T.Y.carrier
 
 /-- Sheaves of `g^{-1}𝒪_S`-modules on `Y` have enough injectives. -/
 local instance enoughInjectives : EnoughInjectives T.TwistedModules :=
-  _root_.SheafOfModules.enoughInjectives_opens ↥T.Y.carrier T.basePullbackRingSheaf
+  SheafOfModules.enoughInjectives_opens ↥T.Y.carrier T.basePullbackRingSheaf
 
 /-! ### `A`-linear global sections on `Y` -/
 
@@ -173,9 +174,9 @@ end Derived
 a `AlgebraicGeometry.Scheme.Hom.ModuleWithConnection` at the structure morphism `Y ⟶ S` (a
 module with a connection in the sense of [Stacks, Tag 07I0], a twisted de Rham differential, its
 square-zero property and integrability) whose module is coherent. -/
-structure CoherentModuleWithConnection extends ModuleWithConnection T.toBase where
+structure CoherentModuleWithConnection extends AlgebraicGeometry.Scheme.Hom.ModuleWithConnection T.toBase where
   /-- `ℱ_Y` is coherent, [Stacks, Tag 01BV]. -/
-  isCoherent : _root_.SheafOfModules.IsCoherent module
+  isCoherent : Root.SheafOfModules.IsCoherent module
 
 namespace CoherentModuleWithConnection
 
@@ -191,7 +192,7 @@ def complex : CochainComplex T.TwistedModules ℕ :=
 /-- The degree-`q` term of `ℱ_Y ⊗_{𝒪_Y} Ω^•_{Y/S}` is `ℱ_Y ⊗_{𝒪_Y} Ω^q_{Y/S}`, read as a sheaf
 of `g^{-1}𝒪_S`-modules. -/
 theorem complex_X (q : ℕ) :
-    M.complex.X q = twistedTerm T.toBase M.module q :=
+    M.complex.X q = AlgebraicGeometry.Scheme.Hom.twistedTerm T.toBase M.module q :=
   M.toModuleWithConnection.complex_X q
 
 end CoherentModuleWithConnection
@@ -236,3 +237,4 @@ end Crystalline.GlobalCrystallineSituation.SmallSite
 end
 
 end
+end Stacks

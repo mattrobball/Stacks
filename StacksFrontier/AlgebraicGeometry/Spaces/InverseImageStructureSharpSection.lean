@@ -48,15 +48,17 @@ functor on sheaves of commutative rings is fully faithful, so it reflects isomor
 here unfolds `AlgebraicGeometry.Space.structureSharpCommRing`, which is irreducible.
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 section Identity
 
@@ -268,3 +270,4 @@ end Section
 end AlgebraicGeometry.Space
 
 end
+end Stacks

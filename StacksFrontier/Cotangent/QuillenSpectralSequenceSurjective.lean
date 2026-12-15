@@ -66,13 +66,15 @@ homology of a category, as everywhere in the library's 08RD/08RF material
 * [Stacks Project, Tag 012W](https://stacks.math.columbia.edu/tag/012W)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace CommAlgCat
+open scoped _root_.CommAlgCat
 
 variable (A : Type u) [CommRing A] (B : CommAlgCat.{u} A)
 
@@ -148,3 +150,4 @@ theorem quillenSpectralSequence_of_surjective
 end CommAlgCat
 
 end
+end Stacks

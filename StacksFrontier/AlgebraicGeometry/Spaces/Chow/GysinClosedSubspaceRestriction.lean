@@ -38,20 +38,22 @@ cycle-level form of this.
 * [Stacks Project, Tag 0EPT](https://stacks.math.columbia.edu/tag/0EPT)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory TopologicalSpace
+open _root_.CategoryTheory _root_.TopologicalSpace
 
 universe v u
 
 namespace CategoryTheory.Subfunctor
+open scoped _root_.CategoryTheory.Subfunctor
 
 variable {C : Type*} [Category C] {F A : C ⥤ Type v}
 
 /-- The image of the inverse image of a subfunctor `G ⊆ F` along `f : A ⟶ F`, mapped back to `F`,
 is the intersection of the image of `f` with `G`. -/
 theorem range_preimage_ι_comp (G : Subfunctor F) (f : A ⟶ F) :
-    range ((G.preimage f).ι ≫ f) = range f ⊓ G := by
+    CategoryTheory.Subfunctor.range ((G.preimage f).ι ≫ f) = CategoryTheory.Subfunctor.range f ⊓ G := by
   ext U x
   constructor
   · rintro ⟨a, rfl⟩
@@ -62,6 +64,7 @@ theorem range_preimage_ι_comp (G : Subfunctor F) (f : A ⟶ F) :
 end CategoryTheory.Subfunctor
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] pointTopology
 
@@ -388,7 +391,7 @@ theorem isCanonicallyRationallyEquivalentToZeroWithin_gysinComponentCycle_sub
         gysinComponentCycle_of_not_le D (Y.val.ι ≫ p) Y' hY' k _ hV hVY', hcomp]
       have hrange : Subfunctor.range ((V'.subspace.preimage E.val.ι).ι ≫ E.val.ι) =
           Subfunctor.range ((V.subspace.preimage Y'.val.ι).ι ≫ Y'.val.ι ≫ Y.val.ι) := by
-        rw [Subfunctor.range_preimage_ι_comp, Subfunctor.range_ι]
+        rw [CategoryTheory.Subfunctor.range_preimage_ι_comp, Subfunctor.range_ι]
         ext U x
         constructor
         · rintro ⟨hxE, hxV⟩
@@ -563,3 +566,4 @@ end Restriction
 end AlgebraicGeometry.Space
 
 end
+end Stacks

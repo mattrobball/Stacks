@@ -38,16 +38,18 @@ once.
 * [Stacks Project, Tag 0AG9](https://stacks.math.columbia.edu/tag/0AG9)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory TopologicalSpace
+open _root_.CategoryTheory _root_.TopologicalSpace
 open Stacks.SheafOfModules.SheafHomStalk
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
-variable {X : Scheme.{u}} [IsLocallyNoetherian X] (D : X.IdealSheafData) [IsIntegral D.subscheme]
+variable {X : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsLocallyNoetherian X] (D : X.IdealSheafData) [AlgebraicGeometry.IsIntegral D.subscheme]
 
 /-- **An integral effective Cartier divisor is a prime divisor.** Its subscheme is integral by
 assumption, and the local ring at its generic point has dimension one by Tag 0BCN (2), which by
@@ -75,7 +77,7 @@ theorem PrimeDivisor.genericPoint_ofEffectiveCartier_mem_support
     (hD : Stacks.Divisors.IsEffectiveCartierDivisor D) :
     (PrimeDivisor.ofEffectiveCartier D hD).genericPoint ∈ ((D.support : Closeds X) : Set X) := by
   rw [show ((D.support : Closeds X) : Set X) = Set.range D.subschemeι from
-    (Scheme.IdealSheafData.range_subschemeι D).symm]
+    (AlgebraicGeometry.Scheme.IdealSheafData.range_subschemeι D).symm]
   exact Set.mem_range_self _
 
 /-- **Tag 0AG9 in the `ringStalk` spelling.** The local ring of `X` at the generic point of an
@@ -91,3 +93,4 @@ theorem isDiscreteValuationRing_ringStalk_genericPoint
 end AlgebraicGeometry
 
 end
+end Stacks

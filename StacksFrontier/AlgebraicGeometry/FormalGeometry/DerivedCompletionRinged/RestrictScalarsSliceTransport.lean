@@ -48,8 +48,8 @@ slice because restriction is exact and commutes with extension of scalars
 -/
 
 attribute [local instance high]
-  CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
-  CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
+  Stacks.CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
+  Stacks.CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
 
 @[expose] public noncomputable section
 
@@ -249,8 +249,8 @@ omit [J.HasSheafCompose (forget₂ CommRingCat.{u} RingCat.{u})] [HasSheafify J 
 theorem overModules_map_ringModuleMap :
     (SheafOfModules.overFunctor.{u}
       ((Stacks.SheafOfModules.Tensor.ringSheaf.{u, u, u} (ringedSite J O).O)) V).map
-        (RingedSite.ringModuleMap (ringedSite J O) α) =
-      RingedSite.ringModuleMap ((ringedSite J O).over V) (overRingHom α V) := rfl
+        (AlgebraicGeometry.RingedSite.ringModuleMap (ringedSite J O) α) =
+      AlgebraicGeometry.RingedSite.ringModuleMap ((ringedSite J O).over V) (overRingHom α V) := rfl
 
 /-- The restriction of the rank-one module to a slice is the rank-one module of the slice
 (`Stacks.SheafOfModules.FiniteTypeKernel.unitOverIso`). -/
@@ -273,8 +273,8 @@ def overRestrictedRingModuleIso :
 def overRingModuleMapArrowIso₀ :
     Arrow.mk ((SheafOfModules.overFunctor.{u}
         ((Stacks.SheafOfModules.Tensor.ringSheaf.{u, u, u} (ringedSite J O).O)) V).map
-      (RingedSite.ringModuleMap (ringedSite J O) α)) ≅
-    Arrow.mk (RingedSite.ringModuleMap ((ringedSite J O).over V) (overRingHom α V)) :=
+      (AlgebraicGeometry.RingedSite.ringModuleMap (ringedSite J O) α)) ≅
+    Arrow.mk (AlgebraicGeometry.RingedSite.ringModuleMap ((ringedSite J O).over V) (overRingHom α V)) :=
   Arrow.isoMk (overUnitIso V) (overRestrictedRingModuleIso α V) (by
     simp only [overUnitIso, overRestrictedRingModuleIso, Iso.symm_hom,
       Stacks.SheafOfModules.FiniteTypeKernel.unitOverIso_inv, Iso.refl_hom,
@@ -301,22 +301,22 @@ def overRingModuleMapArrowIso :
         ((Stacks.SheafOfModules.Tensor.ringSheaf.{u, u, u} (ringedSite J O).O))
         V).mapDerivedCategory.map
       (DerivedCategory.Q.map ((HomologicalComplex.single _ (ComplexShape.up ℤ) 0).map
-        (RingedSite.ringModuleMap (ringedSite J O) α)))) ≅
+        (AlgebraicGeometry.RingedSite.ringModuleMap (ringedSite J O) α)))) ≅
     Arrow.mk (DerivedCategory.Q.map ((HomologicalComplex.single _ (ComplexShape.up ℤ) 0).map
         ((SheafOfModules.overFunctor.{u}
           ((Stacks.SheafOfModules.Tensor.ringSheaf.{u, u, u} (ringedSite J O).O)) V).map
-          (RingedSite.ringModuleMap (ringedSite J O) α)))) :=
+          (AlgebraicGeometry.RingedSite.ringModuleMap (ringedSite J O) α)))) :=
   Arrow.isoOfNatIso (SheafOfModules.overFunctor.{u}
         ((Stacks.SheafOfModules.Tensor.ringSheaf.{u, u, u} (ringedSite J O).O))
         V).mapDerivedCategoryFactors
       (Arrow.mk ((HomologicalComplex.single _ (ComplexShape.up ℤ) 0).map
-        (RingedSite.ringModuleMap (ringedSite J O) α))) ≪≫
+        (AlgebraicGeometry.RingedSite.ringModuleMap (ringedSite J O) α))) ≪≫
     DerivedCategory.Q.mapArrow.mapIso (Arrow.isoOfNatIso
       (HomologicalComplex.singleMapHomologicalComplex
         (SheafOfModules.overFunctor.{u}
           ((Stacks.SheafOfModules.Tensor.ringSheaf.{u, u, u} (ringedSite J O).O)) V)
           (ComplexShape.up ℤ) 0)
-      (Arrow.mk (RingedSite.ringModuleMap (ringedSite J O) α)))
+      (Arrow.mk (AlgebraicGeometry.RingedSite.ringModuleMap (ringedSite J O) α)))
 
 end Restriction
 
@@ -339,7 +339,7 @@ theorem isLocallyGeneratedBySections_over
     (s : Fin n → I.toSheafOfModules.val.obj (op U))
     (hs : PresheafOfModules.Generates J I.toSheafOfModules.val s) :
     Stacks.Sheaves.CechFlatNeighbourhood.IsLocallyGeneratedBySections.{u} (J := J.over U)
-      (O.over U) (fun j => RingedSite.globalSectionOfSection (ringedSite J O) U (s j).val)
+      (O.over U) (fun j => AlgebraicGeometry.RingedSite.globalSectionOfSection (ringedSite J O) U (s j).val)
       ((overModules (O := O) U).map I.ι) := by
   intro Y t
   obtain ⟨S, hS, hcomb⟩ := hs Y.unop.left Y.unop.hom t
@@ -353,7 +353,7 @@ theorem isLocallyGeneratedBySections_over
   refine Finset.sum_congr rfl fun k _ => ?_
   rw [map_smul]
   refine (smul_eq_mul (a k) _).trans (congrArg (a k * ·) ?_)
-  refine Eq.trans ?_ (RingedSite.globalSectionVal_globalSectionOfSection (ringedSite J O) U
+  refine Eq.trans ?_ (AlgebraicGeometry.RingedSite.globalSectionVal_globalSectionOfSection (ringedSite J O) U
     (s k).val (op Z)).symm
   rw [← Over.w g]
   rfl
@@ -411,13 +411,13 @@ theorem isIso_overDerivedSheafHom_ringModuleMap (U : C) {n : ℕ}
     (hs : PresheafOfModules.Generates J I.toSheafOfModules.val s)
     (Y : DerivedCategory (_root_.SheafOfModules.{u}
       ((Stacks.SheafOfModules.Tensor.ringSheaf.{u, u, u} (ringedSite J O).O))))
-    (hY : RingedSite.IsDerivedComplete.{u, u, u, u} (ringedSite J O) I Y) :
-    IsIso (((RingedSite.derivedSheafHomBifunctor ((ringedSite J O).over U)).map
+    (hY : AlgebraicGeometry.RingedSite.IsDerivedComplete.{u, u, u, u} (ringedSite J O) I Y) :
+    IsIso (((AlgebraicGeometry.RingedSite.derivedSheafHomBifunctor ((ringedSite J O).over U)).map
       ((SheafOfModules.overFunctor.{u}
         ((Stacks.SheafOfModules.Tensor.ringSheaf.{u, u, u} (ringedSite J O).O))
         U).mapDerivedCategory.map
         (DerivedCategory.Q.map ((HomologicalComplex.single _ (ComplexShape.up ℤ) 0).map
-          (RingedSite.ringModuleMap (ringedSite J O) α)))).op).app
+          (AlgebraicGeometry.RingedSite.ringModuleMap (ringedSite J O) α)))).op).app
       ((SheafOfModules.overFunctor.{u}
         ((Stacks.SheafOfModules.Tensor.ringSheaf.{u, u, u} (ringedSite J O).O))
         U).mapDerivedCategory.obj Y)) := by
@@ -425,19 +425,19 @@ theorem isIso_overDerivedSheafHom_ringModuleMap (U : C) {n : ℕ}
     (isIso_tensorUnitMap_cokernel_of_iso α I.ι e he)
   obtain ⟨eV, heV⟩ := exists_iso_of_isIso_tensorUnitMap_cokernel (overRingHom α U)
     ((overModules (O := O) U).map I.ι) hq
-  obtain ⟨_, _, _, hYV⟩ := RingedSite.restrict_isDerivedComplete_overIdeal (ringedSite J O) I U Y hY
-  have hYV' := RingedSite.isDerivedComplete_of_le _ _
-    (RingedSite.idealOfGlobalSections_le_overIdeal_of_section (ringedSite J O) U I s) hYV
-  have hG := @RingedSite.isIso_derivedSheafHom_ringModuleMap_of_globalSections
+  obtain ⟨_, _, _, hYV⟩ := AlgebraicGeometry.RingedSite.restrict_isDerivedComplete_overIdeal (ringedSite J O) I U Y hY
+  have hYV' := AlgebraicGeometry.RingedSite.isDerivedComplete_of_le _ _
+    (AlgebraicGeometry.RingedSite.idealOfGlobalSections_le_overIdeal_of_section (ringedSite J O) U I s) hYV
+  have hG := @AlgebraicGeometry.RingedSite.isIso_derivedSheafHom_ringModuleMap_of_globalSections
     ((ringedSite J O).over U) inferInstance inferInstance inferInstance _ (overRingHom α U)
     inferInstance inferInstance inferInstance
     (preservesFiniteLimits_sheafTensorRight_overRingHom α U)
     (preservesFiniteColimits_sheafTensorRight_overRingHom α U) _
-    (fun j => RingedSite.globalSectionOfSection (ringedSite J O) U (s j).val)
+    (fun j => AlgebraicGeometry.RingedSite.globalSectionOfSection (ringedSite J O) U (s j).val)
     _ ((overModules (O := O) U).map I.ι) (Functor.map_mono (overModules (O := O) U) I.ι) eV heV
     (isLocallyGeneratedBySections_over I U s hs) _ hYV'
   exact isIso_app_map_op_of_arrow_iso
-    (RingedSite.derivedSheafHomBifunctor ((ringedSite J O).over U))
+    (AlgebraicGeometry.RingedSite.derivedSheafHomBifunctor ((ringedSite J O).over U))
     ((SheafOfModules.overFunctor.{u}
       ((Stacks.SheafOfModules.Tensor.ringSheaf.{u, u, u} (ringedSite J O).O))
       U).mapDerivedCategory.obj Y)

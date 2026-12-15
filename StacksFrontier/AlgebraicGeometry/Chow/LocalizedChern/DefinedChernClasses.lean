@@ -83,7 +83,7 @@ the statements of Stacks 0FB2 are registered on the classes of the situation.
 
 @[expose] public noncomputable section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits StrictlyPerfect
+open AlgebraicGeometry CategoryTheory CategoryTheory.Limits _root_.Stacks.StrictlyPerfect
 open Stacks.Cohomology.DerivedAdjunctionOnRingedSpaces (derivedPullback)
 
 universe u
@@ -138,11 +138,11 @@ section Graph
 
 variable (C : ChowSituation.{u}) {X X' Z Z' T T' : Scheme.{u}} (a : X ⟶ C.S)
   [LocallyOfFiniteType a] (h : X' ⟶ X) [LocallyOfFiniteType h] (E : DerivedCategory X.Modules)
-  (hE : RingedSpace.IsPerfect (X := X.toRingedSpace) E) (E' : DerivedCategory X'.Modules)
-  (hE' : RingedSpace.IsPerfect (X := X'.toRingedSpace) E')
+  (hE : AlgebraicGeometry.RingedSpace.IsPerfect (X := X.toRingedSpace) E) (E' : DerivedCategory X'.Modules)
+  (hE' : AlgebraicGeometry.RingedSpace.IsPerfect (X := X'.toRingedSpace) E')
   (e : (derivedPullback h.toLRSHom.toShHom).obj E ≅ E')
   (z : Z ⟶ X) [IsClosedImmersion z] (z' : Z' ⟶ X') [IsClosedImmersion z']
-  (θ : pullback z h ≅ Z') (hθ : θ.hom ≫ z' = pullback.snd z h)
+  (θ : Limits.pullback z h ≅ Z') (hθ : θ.hom ≫ z' = pullback.snd z h)
   (t : T ⟶ modificationFibreAtInfinity a (graphBlowupToBase a E hE)) [IsClosedImmersion t]
   (t' : T' ⟶ modificationFibreAtInfinity (h ≫ a) (graphBlowupToBase (h ≫ a) E' hE'))
   [IsClosedImmersion t']
@@ -177,10 +177,10 @@ construction of `E'` for `Z'`: by Stacks 0FB3 it is the class for `Z ×_X X'`, a
 Stacks 0FB7 for the isomorphism `θ` the transport along `θ` takes it to the class for `Z'`. -/
 theorem bivariantTransport_bivariantRestriction_graphPowerSumClass
     (hrk : ∀ τ : T, modificationProjectionAtInfinity a (graphBlowupToBase a E hE) (t τ) ∉
-      Set.range z → ∀ n : ℤ, @Scheme.Modules.finiteLocallyFreeRank T _ (hH n) τ = 0)
+      Set.range z → ∀ n : ℤ, @AlgebraicGeometry.Scheme.Modules.finiteLocallyFreeRank T _ (hH n) τ = 0)
     (hrk' : ∀ τ : T', modificationProjectionAtInfinity (h ≫ a)
       (graphBlowupToBase (h ≫ a) E' hE') (t' τ) ∉ Set.range z' →
-        ∀ n : ℤ, @Scheme.Modules.finiteLocallyFreeRank T' _ (hH' n) τ = 0) :
+        ∀ n : ℤ, @AlgebraicGeometry.Scheme.Modules.finiteLocallyFreeRank T' _ (hH' n) τ = 0) :
     bivariantTransport C (gysinSystemOfInvertible C) (pullback.fst z h ≫ (z ≫ a)) (z' ≫ (h ≫ a))
         (h ≫ a) (pullback.snd z h) (pullbackSnd_comp_structureMorphism_eq C (z ≫ a) a z rfl h)
         z' rfl θ hθ p (gysinSystemOfInvertible_isNaturalUnderBaseChangeIso C)
@@ -218,10 +218,10 @@ theorem bivariantTransport_bivariantRestriction_graphPowerSumClass_of_eq
     (hT'' : ∀ w, modificationProjectionAtInfinity a' (graphBlowupToBase a' E' hE') w ∉
       Set.range z' → w ∈ Set.range t'')
     (hrk : ∀ τ : T, modificationProjectionAtInfinity a (graphBlowupToBase a E hE) (t τ) ∉
-      Set.range z → ∀ n : ℤ, @Scheme.Modules.finiteLocallyFreeRank T _ (hH n) τ = 0)
+      Set.range z → ∀ n : ℤ, @AlgebraicGeometry.Scheme.Modules.finiteLocallyFreeRank T _ (hH n) τ = 0)
     (hrk'' : ∀ τ : T'', modificationProjectionAtInfinity a'
       (graphBlowupToBase a' E' hE') (t'' τ) ∉ Set.range z' →
-        ∀ n : ℤ, @Scheme.Modules.finiteLocallyFreeRank T'' _ (hH'' n) τ = 0) :
+        ∀ n : ℤ, @AlgebraicGeometry.Scheme.Modules.finiteLocallyFreeRank T'' _ (hH'' n) τ = 0) :
     bivariantTransport C (gysinSystemOfInvertible C) (pullback.fst z h ≫ sZ) sB
         (h ≫ a) (pullback.snd z h) (pullbackSnd_comp_structureMorphism_eq C sZ a z hz h)
         z' (by rw [← hsB, ha']) θ hθ p (gysinSystemOfInvertible_isNaturalUnderBaseChangeIso C)
@@ -244,12 +244,12 @@ identified with `Z ×_X X'`.** As
 theorem bivariantTransport_bivariantRestriction_graphChernClass
     (hrk : ∀ τ : T, modificationProjectionAtInfinity a (graphBlowupToBase a E hE) (t τ) ∉
       Set.range z →
-        (∀ n : ℤ, n ≠ 0 → @Scheme.Modules.finiteLocallyFreeRank T _ (hH n) τ = 0) ∧
-          @Scheme.Modules.finiteLocallyFreeRank T _ (hH 0) τ < p)
+        (∀ n : ℤ, n ≠ 0 → @AlgebraicGeometry.Scheme.Modules.finiteLocallyFreeRank T _ (hH n) τ = 0) ∧
+          @AlgebraicGeometry.Scheme.Modules.finiteLocallyFreeRank T _ (hH 0) τ < p)
     (hrk' : ∀ τ : T', modificationProjectionAtInfinity (h ≫ a)
       (graphBlowupToBase (h ≫ a) E' hE') (t' τ) ∉ Set.range z' →
-        (∀ n : ℤ, n ≠ 0 → @Scheme.Modules.finiteLocallyFreeRank T' _ (hH' n) τ = 0) ∧
-          @Scheme.Modules.finiteLocallyFreeRank T' _ (hH' 0) τ < p) :
+        (∀ n : ℤ, n ≠ 0 → @AlgebraicGeometry.Scheme.Modules.finiteLocallyFreeRank T' _ (hH' n) τ = 0) ∧
+          @AlgebraicGeometry.Scheme.Modules.finiteLocallyFreeRank T' _ (hH' 0) τ < p) :
     bivariantTransport C (gysinSystemOfInvertible C) (pullback.fst z h ≫ (z ≫ a)) (z' ≫ (h ≫ a))
         (h ≫ a) (pullback.snd z h) (pullbackSnd_comp_structureMorphism_eq C (z ≫ a) a z rfl h)
         z' rfl θ hθ p (gysinSystemOfInvertible_isNaturalUnderBaseChangeIso C)
@@ -287,12 +287,12 @@ theorem bivariantTransport_bivariantRestriction_graphChernClass_of_eq
       Set.range z' → w ∈ Set.range t'')
     (hrk : ∀ τ : T, modificationProjectionAtInfinity a (graphBlowupToBase a E hE) (t τ) ∉
       Set.range z →
-        (∀ n : ℤ, n ≠ 0 → @Scheme.Modules.finiteLocallyFreeRank T _ (hH n) τ = 0) ∧
-          @Scheme.Modules.finiteLocallyFreeRank T _ (hH 0) τ < p)
+        (∀ n : ℤ, n ≠ 0 → @AlgebraicGeometry.Scheme.Modules.finiteLocallyFreeRank T _ (hH n) τ = 0) ∧
+          @AlgebraicGeometry.Scheme.Modules.finiteLocallyFreeRank T _ (hH 0) τ < p)
     (hrk'' : ∀ τ : T'', modificationProjectionAtInfinity a'
       (graphBlowupToBase a' E' hE') (t'' τ) ∉ Set.range z' →
-        (∀ n : ℤ, n ≠ 0 → @Scheme.Modules.finiteLocallyFreeRank T'' _ (hH'' n) τ = 0) ∧
-          @Scheme.Modules.finiteLocallyFreeRank T'' _ (hH'' 0) τ < p) :
+        (∀ n : ℤ, n ≠ 0 → @AlgebraicGeometry.Scheme.Modules.finiteLocallyFreeRank T'' _ (hH'' n) τ = 0) ∧
+          @AlgebraicGeometry.Scheme.Modules.finiteLocallyFreeRank T'' _ (hH'' 0) τ < p) :
     bivariantTransport C (gysinSystemOfInvertible C) (pullback.fst z h ≫ sZ) sB
         (h ≫ a) (pullback.snd z h) (pullbackSnd_comp_structureMorphism_eq C sZ a z hz h)
         z' (by rw [← hsB, ha']) θ hθ p (gysinSystemOfInvertible_isNaturalUnderBaseChangeIso C)
@@ -676,8 +676,8 @@ theorem bivariantRestriction_localizedPowerSum_envelope (hE : HasDefinedChernCla
   set H₀ := hE.some
   have hgys : (gysinSystemOfInvertible D.base).IsNaturalUnderBaseChangeIso :=
     gysinSystemOfInvertible_isNaturalUnderBaseChangeIso D.base
-  have hπ : IsEnvelope (pullback.snd H₀.f H.f) :=
-    isEnvelope_isStableUnderBaseChange.of_isPullback (IsPullback.of_hasPullback H₀.f H.f)
+  have hπ : AlgebraicGeometry.IsEnvelope (pullback.snd H₀.f H.f) :=
+    AlgebraicGeometry.isEnvelope_isStableUnderBaseChange.of_isPullback (IsPullback.of_hasPullback H₀.f H.f)
       H₀.envelope
   set SY₀ := D.envelopeSituation H₀
   set SY := D.envelopeSituation H
@@ -755,8 +755,8 @@ theorem bivariantRestriction_localizedChern_envelope (hE : HasDefinedChernClasse
   set H₀ := hE.some
   have hgys : (gysinSystemOfInvertible D.base).IsNaturalUnderBaseChangeIso :=
     gysinSystemOfInvertible_isNaturalUnderBaseChangeIso D.base
-  have hπ : IsEnvelope (pullback.snd H₀.f H.f) :=
-    isEnvelope_isStableUnderBaseChange.of_isPullback (IsPullback.of_hasPullback H₀.f H.f)
+  have hπ : AlgebraicGeometry.IsEnvelope (pullback.snd H₀.f H.f) :=
+    AlgebraicGeometry.isEnvelope_isStableUnderBaseChange.of_isPullback (IsPullback.of_hasPullback H₀.f H.f)
       H₀.envelope
   set SY₀ := D.envelopeSituation H₀
   set SY := D.envelopeSituation H
@@ -823,7 +823,7 @@ theorem bivariantRestriction_localizedChern_envelope (hE : HasDefinedChernClasse
 
 /-- The presentation of `E` by an envelope `g : Y ⟶ X` on which `Lg^*E` is represented by a locally
 bounded complex of finite locally free modules. -/
-def envelopePresentationOfIsEnvelope {Y : Scheme.{u}} (g : Y ⟶ D.X) (hg : IsEnvelope g)
+def envelopePresentationOfIsEnvelope {Y : Scheme.{u}} (g : Y ⟶ D.X) (hg : AlgebraicGeometry.IsEnvelope g)
     (hc : ∃ P : CochainComplex (OXMod.{u, u, u} Y.toRingedSpace) ℤ,
       IsLocallyBoundedFiniteLocallyFree P ∧
         Nonempty (DerivedCategory.Q.obj P ≅ (derivedPullback g.toLRSHom.toShHom).obj D.E)) :
@@ -843,7 +843,7 @@ base through `Y`, is the class `P_p(Z ×_X Y ⟶ Y, Lg^*E)` of Stacks 0FB2 for t
 condition (3). -/
 theorem bivariantClassCongrBase_bivariantRestriction_localizedPowerSum
     (hE : HasDefinedChernClasses D.E) {Y : Scheme.{u}} (g : Y ⟶ D.X) [LocallyOfFiniteType g]
-    (hg : IsEnvelope g)
+    (hg : AlgebraicGeometry.IsEnvelope g)
     (hc : ∃ P : CochainComplex (OXMod.{u, u, u} (D.pullback g).X.toRingedSpace) ℤ,
       IsLocallyBoundedFiniteLocallyFree P ∧ Nonempty (DerivedCategory.Q.obj P ≅ (D.pullback g).E))
     (h : D.IsZeroOnComplement) (p : ℕ) :
@@ -865,7 +865,7 @@ theorem bivariantClassCongrBase_bivariantRestriction_localizedPowerSum
 `Stacks.Chow.LocalizedChernData.bivariantClassCongrBase_bivariantRestriction_localizedPowerSum`. -/
 theorem bivariantClassCongrBase_bivariantRestriction_localizedChern
     (hE : HasDefinedChernClasses D.E) {Y : Scheme.{u}} (g : Y ⟶ D.X) [LocallyOfFiniteType g]
-    (hg : IsEnvelope g)
+    (hg : AlgebraicGeometry.IsEnvelope g)
     (hc : ∃ P : CochainComplex (OXMod.{u, u, u} (D.pullback g).X.toRingedSpace) ℤ,
       IsLocallyBoundedFiniteLocallyFree P ∧ Nonempty (DerivedCategory.Q.obj P ≅ (D.pullback g).E))
     (h : D.IsFiniteLocallyFreeOfRankLTOnComplement) :

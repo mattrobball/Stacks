@@ -59,8 +59,8 @@ All in the namespace `Stacks.Models.RegularProperModelSituation`:
 -/
 
 attribute [local instance high]
-  CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
-  CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
+  Stacks.CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
+  Stacks.CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
 
 @[expose] public section
 
@@ -77,26 +77,26 @@ section TorsionCount
 variable {A B P : Type*} [AddCommGroup A] [AddCommGroup B] [AddCommGroup P]
 
 /-- A finite-dimensional `ℓ`-torsion subgroup has `ℓ ^ dim` elements. -/
-private theorem natCard_torsionBy_eq_pow (ℓ : ℕ) [Fact ℓ.Prime]
+private theorem _root_.Stacks.natCard_torsionBy_eq_pow (ℓ : ℕ) [Fact ℓ.Prime]
     [FiniteDimensional (ZMod ℓ) (AddSubgroup.torsionBy A (ℓ : ℤ))] :
     Nat.card (AddSubgroup.torsionBy A (ℓ : ℤ)) =
       ℓ ^ Module.finrank (ZMod ℓ) (AddSubgroup.torsionBy A (ℓ : ℤ)) := by
   rw [Module.natCard_eq_pow_finrank (K := ZMod ℓ), Nat.card_zmod]
 
 /-- The `ℤ`-submodule and the additive subgroup of `n`-torsion have the same elements. -/
-private def torsionBySubmoduleEquiv (n : ℤ) :
+private def _root_.Stacks.torsionBySubmoduleEquiv (n : ℤ) :
     Submodule.torsionBy ℤ A n ≃ AddSubgroup.torsionBy A n :=
   Equiv.subtypeEquivRight fun x => by rw [Submodule.mem_torsionBy_iff]; exact Iff.rfl
 
 /-- An additive map injective on `ℓ`-torsion bounds the number of `ℓ`-torsion elements of the
 source by `ℓ ^ dim` of the finite-dimensional `ℓ`-torsion of the target. -/
-private theorem natCard_torsionBy_le_pow_finrank_of_injOn (ℓ : ℕ) [Fact ℓ.Prime] (f : A →+ B)
+private theorem _root_.Stacks.natCard_torsionBy_le_pow_finrank_of_injOn (ℓ : ℕ) [Fact ℓ.Prime] (f : A →+ B)
     (hf : Set.InjOn f (zsmulTorsion A (ℓ : ℤ)))
     [FiniteDimensional (ZMod ℓ) (AddSubgroup.torsionBy B (ℓ : ℤ))] :
     Nat.card (AddSubgroup.torsionBy A (ℓ : ℤ)) ≤
       ℓ ^ Module.finrank (ZMod ℓ) (AddSubgroup.torsionBy B (ℓ : ℤ)) := by
   have : Finite (AddSubgroup.torsionBy B (ℓ : ℤ)) := Module.finite_of_finite (ZMod ℓ)
-  rw [← natCard_torsionBy_eq_pow]
+  rw [← Stacks.natCard_torsionBy_eq_pow]
   refine Nat.card_le_card_of_injective
     (fun x => (⟨f x, ?_⟩ : AddSubgroup.torsionBy B (ℓ : ℤ))) fun x y hxy => ?_
   · change (ℓ : ℤ) • f x = 0
@@ -106,7 +106,7 @@ private theorem natCard_torsionBy_le_pow_finrank_of_injOn (ℓ : ℕ) [Fact ℓ.
 
 /-- In an exact sequence `0 ⟶ M ⟶ N ⟶ Q` of abelian groups with `N` and `Q` finite,
 `|N| ≤ |M| |Q|`. -/
-private theorem natCard_le_mul_of_exact {M N Q : Type*} [AddCommGroup M] [AddCommGroup N]
+private theorem _root_.Stacks.natCard_le_mul_of_exact {M N Q : Type*} [AddCommGroup M] [AddCommGroup N]
     [AddCommGroup Q] [Module ℤ M] [Module ℤ N] [Module ℤ Q] [Finite N] [Finite Q]
     (f : M →ₗ[ℤ] N) (g : N →ₗ[ℤ] Q) (hf : Function.Injective f) (hex : Function.Exact f g) :
     Nat.card N ≤ Nat.card M * Nat.card Q := by
@@ -122,7 +122,7 @@ private theorem natCard_le_mul_of_exact {M N Q : Type*} [AddCommGroup M] [AddCom
   exact Nat.mul_le_mul_left _ h3
 
 /-- The `n`-torsion of a finitely generated abelian group is finite, for `n ≠ 0`. -/
-private theorem finite_torsionBy_of_moduleFinite (H : Type*) [AddCommGroup H] [Module.Finite ℤ H]
+private theorem _root_.Stacks.finite_torsionBy_of_moduleFinite (H : Type*) [AddCommGroup H] [Module.Finite ℤ H]
     {n : ℤ} (hn : n ≠ 0) : Finite (AddSubgroup.torsionBy H n) := by
   let P := AddSubgroup.torsionBy H n
   have hS : (AddSubgroup.toIntSubmodule P).FG := Submodule.FG.of_le_of_isNoetherian le_top
@@ -141,7 +141,7 @@ variable (S : RegularProperModelSituation.{u})
 /-- **On a reduced special fibre the local ring at the generic point of a component is a field**:
 it is reduced, local, and of dimension zero, the generic point of an irreducible component being
 maximal for specialization. -/
-theorem isField_stalk_specialFiberComponentGenericPoint_of_isReduced [IsReduced S.specialFiber]
+theorem isField_stalk_specialFiberComponentGenericPoint_of_isReduced [AlgebraicGeometry.IsReduced S.specialFiber]
     (Z : irreducibleComponents S.specialFiber) :
     IsField (S.specialFiber.presheaf.stalk (S.specialFiberComponentGenericPoint Z)) := by
   set ξ := S.specialFiberComponentGenericPoint Z
@@ -165,19 +165,19 @@ theorem isField_stalk_specialFiberComponentGenericPoint_of_isReduced [IsReduced 
 and connected over `k`, so its ring of global functions is a field, which a `k`-rational point
 identifies with `k`. This is the hypothesis `H⁰((X_k)_red, 𝒪) = k` of [Stacks, Tag 0CE9]. -/
 theorem isIso_globalSections_reduction_specialFiber (x : S.specialFiber)
-    (hx : IsRationalPoint S.specialFiberToSpec x) :
+    (hx : AlgebraicGeometry.IsRationalPoint S.specialFiberToSpec x) :
     IsIso ((Scheme.ΓSpecIso (.of S.k)).inv ≫
-      (S.specialFiber.reductionι ≫ S.specialFiberToSpec).appTop) := by
+      ((AlgebraicGeometry.Scheme.reductionι S.specialFiber) ≫ S.specialFiberToSpec).appTop) := by
   have : ConnectedSpace S.specialFiber := S.connectedSpace_specialFiber
-  have : ConnectedSpace S.specialFiber.reduction :=
-    (Scheme.isHomeomorph_reductionι S.specialFiber).homeomorph.symm.surjective.connectedSpace
-      (Scheme.isHomeomorph_reductionι S.specialFiber).homeomorph.symm.continuous
-  obtain ⟨y, rfl⟩ := S.specialFiber.surjective_reductionι x
-  have : IsIso (S.specialFiber.reductionι.residueFieldMap y) :=
+  have : ConnectedSpace (AlgebraicGeometry.Scheme.reduction S.specialFiber) :=
+    (AlgebraicGeometry.Scheme.isHomeomorph_reductionι S.specialFiber).homeomorph.symm.surjective.connectedSpace
+      (AlgebraicGeometry.Scheme.isHomeomorph_reductionι S.specialFiber).homeomorph.symm.continuous
+  obtain ⟨y, rfl⟩ := (AlgebraicGeometry.Scheme.surjective_reductionι S.specialFiber x)
+  have : IsIso ((AlgebraicGeometry.Scheme.reductionι S.specialFiber).residueFieldMap y) :=
     AlgebraicGeometry.isIso_residueFieldMap_of_isClosedImmersion _ _
   exact isIso_globalSections_of_isField_of_isRationalPoint _
     (isField_globalSections_of_connectedSpace S.k
-      (S.specialFiber.reductionι ≫ S.specialFiberToSpec)) y
+      ((AlgebraicGeometry.Scheme.reductionι S.specialFiber) ≫ S.specialFiberToSpec)) y
     (isRationalPoint_comp _ S.specialFiberToSpec y hx)
 
 /-- **The local case of [Stacks, Section 0CEI].** In the situation of [Stacks, Tag 0C61], let
@@ -191,34 +191,34 @@ theorem isAtWorstNodalOfRelativeDimensionOne_of_picardTorsion_local
       (_ : topologicalKrullDim (X : Type u) ≤ 1) (ℓ : ℕ) [Fact ℓ.Prime] (_ : IsUnit (ℓ : k)),
       FiniteDimensional (ZMod ℓ) (AddSubgroup.torsionBy (ofScheme X) (ℓ : ℤ)) ∧
         Module.finrank (ZMod ℓ) (AddSubgroup.torsionBy (ofScheme X) (ℓ : ℤ)) ≤
-          genus g + geometricGenus k g)
+          AlgebraicGeometry.genus g + AlgebraicGeometry.geometricGenus k g)
     (h0C20 : ∀ (k : Type u) [Field k] [IsAlgClosed k] (X : Scheme.{u}) [X.Over (Spec (.of k))]
-      [IsProper (X ↘ Spec (.of k))] [IsReduced X] (_hdim : topologicalKrullDim (X : Type u) = 1)
+      [IsProper (X ↘ Spec (.of k))] [AlgebraicGeometry.IsReduced X] (_hdim : topologicalKrullDim (X : Type u) = 1)
       (ℓ : ℕ) [Fact ℓ.Prime] (_hℓ : (ℓ : k) ≠ 0),
       FiniteDimensional (ZMod ℓ) (AddSubgroup.torsionBy (Stacks.Picard.ofScheme X) (ℓ : ℤ)) ∧
         Module.finrank (ZMod ℓ) (AddSubgroup.torsionBy (Stacks.Picard.ofScheme X) (ℓ : ℤ)) ≤
-          genus (X ↘ Spec (.of k)) + geometricGenus k (X ↘ Spec (.of k)))
+          AlgebraicGeometry.genus (X ↘ Spec (.of k)) + AlgebraicGeometry.geometricGenus k (X ↘ Spec (.of k)))
     (h0C20eq : ∀ (k : Type u) [Field k] [IsAlgClosed k] (X : Scheme.{u})
-      [X.Over (Spec (.of k))] [IsProper (X ↘ Spec (.of k))] [IsReduced X]
+      [X.Over (Spec (.of k))] [IsProper (X ↘ Spec (.of k))] [AlgebraicGeometry.IsReduced X]
       (_hdim : topologicalKrullDim (X : Type u) = 1) (ℓ : ℕ) [Fact ℓ.Prime] (_hℓ : (ℓ : k) ≠ 0),
       FiniteDimensional (ZMod ℓ) (AddSubgroup.torsionBy (Stacks.Picard.ofScheme X) (ℓ : ℤ)) ∧
         (Module.finrank (ZMod ℓ) (AddSubgroup.torsionBy (Stacks.Picard.ofScheme X) (ℓ : ℤ)) =
-            genus (X ↘ Spec (.of k)) + geometricGenus k (X ↘ Spec (.of k)) ↔
+            AlgebraicGeometry.genus (X ↘ Spec (.of k)) + AlgebraicGeometry.geometricGenus k (X ↘ Spec (.of k)) ↔
           ∀ x : X, ¬ IsRegularLocalRing (X.presheaf.stalk x) →
             Stacks.Curves.IsMulticrossSingularity k X x))
     (n : ℕ) (e : Fin n ≃ irreducibleComponents S.specialFiber)
-    (hmin : NumericalType.IsMinimal (S.associatedNumericalType n e))
-    (hred₁ : genus (S.specialFiber.reductionι ≫ S.specialFiberToSpec) ≤ genus S.specialFiberToSpec)
-    (hred₂ : genus (S.specialFiber.reductionι ≫ S.specialFiberToSpec) = genus S.specialFiberToSpec →
-      IsReduced S.specialFiber)
+    (hmin : AlgebraicGeometry.NumericalType.IsMinimal (S.associatedNumericalType n e))
+    (hred₁ : AlgebraicGeometry.genus ((AlgebraicGeometry.Scheme.reductionι S.specialFiber) ≫ S.specialFiberToSpec) ≤ AlgebraicGeometry.genus S.specialFiberToSpec)
+    (hred₂ : AlgebraicGeometry.genus ((AlgebraicGeometry.Scheme.reductionι S.specialFiber) ≫ S.specialFiberToSpec) = AlgebraicGeometry.genus S.specialFiberToSpec →
+      AlgebraicGeometry.IsReduced S.specialFiber)
     (p : Spec (.of S.K) ⟶ S.C) (hp : p ≫ S.C_to_K = 𝟙 _)
-    (hg : 2 ≤ genus S.C_to_K) (ℓ : ℕ) [Fact ℓ.Prime] (hℓ : 768 * genus S.C_to_K < ℓ)
+    (hg : 2 ≤ AlgebraicGeometry.genus S.C_to_K) (ℓ : ℕ) [Fact ℓ.Prime] (hℓ : 768 * AlgebraicGeometry.genus S.C_to_K < ℓ)
     (hℓk : (ℓ : S.k) ≠ 0)
     (htors : Nonempty (AddSubgroup.torsionBy (ofScheme S.C) (ℓ : ℤ) ≃+
-      (Fin (2 * genus S.C_to_K) → ZMod ℓ))) :
-    IsAtWorstNodalOfRelativeDimensionOne S.X_to_R := by
+      (Fin (2 * AlgebraicGeometry.genus S.C_to_K) → ZMod ℓ))) :
+    AlgebraicGeometry.IsAtWorstNodalOfRelativeDimensionOne S.X_to_R := by
   classical
-  set g := genus S.C_to_K
+  set g := AlgebraicGeometry.genus S.C_to_K
   have hℓprime : ℓ.Prime := Fact.out
   have hℓ1 : 1 ≤ ℓ := hℓprime.one_lt.le
   have : NeZero ℓ := ⟨hℓprime.ne_zero⟩
@@ -231,15 +231,15 @@ theorem isAtWorstNodalOfRelativeDimensionOne_of_picardTorsion_local
   set T := S.associatedNumericalType n e
   have hTg : T.genus = (g : ℤ) := (S.associatedNumericalType_spec_and_genus n e).2
   -- the `ℓ`-torsion of `Pic(T)`
-  have hTfin : Finite (AddSubgroup.torsionBy (NumericalType.picardGroup T) (ℓ : ℤ)) :=
+  have hTfin : Finite (AddSubgroup.torsionBy (AlgebraicGeometry.NumericalType.picardGroup T) (ℓ : ℤ)) :=
     finite_torsionBy_of_moduleFinite _ hℓ0
-  have : FiniteDimensional (ZMod ℓ) (AddSubgroup.torsionBy (NumericalType.picardGroup T) (ℓ : ℤ)) :=
+  have : FiniteDimensional (ZMod ℓ) (AddSubgroup.torsionBy (AlgebraicGeometry.NumericalType.picardGroup T) (ℓ : ℤ)) :=
     Module.Finite.of_finite
   have h9X : (Module.finrank (ZMod ℓ)
-      (AddSubgroup.torsionBy (NumericalType.picardGroup T) (ℓ : ℤ)) : ℤ) ≤ T.topologicalGenus :=
-    NumericalType.finrank_picardGroup_torsionBy_le_topGenus_of_isMinimal T g
+      (AddSubgroup.torsionBy (AlgebraicGeometry.NumericalType.picardGroup T) (ℓ : ℤ)) : ℤ) ≤ T.topologicalGenus :=
+    AlgebraicGeometry.NumericalType.finrank_picardGroup_torsionBy_le_topGenus_of_isMinimal T g
       (by exact_mod_cast hg) hTg hmin ℓ (by exact_mod_cast hℓ)
-  set t := Module.finrank (ZMod ℓ) (AddSubgroup.torsionBy (NumericalType.picardGroup T) (ℓ : ℤ))
+  set t := Module.finrank (ZMod ℓ) (AddSubgroup.torsionBy (AlgebraicGeometry.NumericalType.picardGroup T) (ℓ : ℤ))
   -- the `ℓ`-torsion of `Pic(C)`
   have hCcard : Nat.card (AddSubgroup.torsionBy (ofScheme S.C) (ℓ : ℤ)) = ℓ ^ (2 * g) := by
     rw [Nat.card_congr htors.some.toEquiv, Nat.card_fun, Nat.card_zmod, Nat.card_eq_fintype_card,
@@ -256,12 +256,12 @@ theorem isAtWorstNodalOfRelativeDimensionOne_of_picardTorsion_local
   obtain ⟨hinj, hex⟩ := S.picardTorsionSequence_exact n e hℓ1 hgcd
   have : Finite (Submodule.torsionBy ℤ (ofScheme S.C) (ℓ : ℤ)) :=
     Finite.of_equiv _ (torsionBySubmoduleEquiv _).symm
-  have : Finite (Submodule.torsionBy ℤ (NumericalType.picardGroup T) (ℓ : ℤ)) :=
+  have : Finite (Submodule.torsionBy ℤ (AlgebraicGeometry.NumericalType.picardGroup T) (ℓ : ℤ)) :=
     Finite.of_equiv _ (torsionBySubmoduleEquiv _).symm
   have hseq := natCard_le_mul_of_exact _ _ hinj hex
   rw [Nat.card_congr (torsionBySubmoduleEquiv _), Nat.card_congr (torsionBySubmoduleEquiv _),
     Nat.card_congr (torsionBySubmoduleEquiv _), hCcard,
-    natCard_torsionBy_eq_pow ℓ (A := NumericalType.picardGroup T)] at hseq
+    natCard_torsionBy_eq_pow ℓ (A := AlgebraicGeometry.NumericalType.picardGroup T)] at hseq
   -- `Pic(X)[ℓ] ⟶ Pic(X_k)[ℓ]` is injective ([Stacks, Tag 0CAE])
   have h0CAE := injOn_schemePullbackClass_specialFiberRedι_zsmulTorsion S hℓunitℤ
   have hinjk : Set.InjOn (schemePullbackClassHom S.specialFiberι)
@@ -280,7 +280,7 @@ theorem isAtWorstNodalOfRelativeDimensionOne_of_picardTorsion_local
     (B := ofScheme S.specialFiber) ℓ (schemePullbackClassHom S.specialFiberι) hinjk
   -- [Stacks, Tag 0CEA]
   have h0CEA := S.topologicalGenus_add_geometricGenus_le_finrank_reduction x hx hsm n e
-  rw [← genus_eq_finrank_cohomologyOverField_unit_one'] at h0CEA
+  rw [← AlgebraicGeometry.genus_eq_finrank_cohomologyOverField_unit_one'] at h0CEA
   -- the numerology
   have hpow : ℓ ^ (2 * g) ≤ ℓ ^ (dk + t) := by
     rw [pow_add]
@@ -290,42 +290,42 @@ theorem isAtWorstNodalOfRelativeDimensionOne_of_picardTorsion_local
   have hτ : (S.associatedNumericalType n e).topologicalGenus = T.topologicalGenus := rfl
   rw [hτ] at h0CEA
   clear hseq hXk hpow hCcard
-  have hh1 : genus (S.specialFiber.reductionι ≫ S.specialFiberToSpec) = g := by omega
-  have htop : T.topologicalGenus + (geometricGenus S.k S.specialFiberToSpec : ℤ) =
-      (genus (S.specialFiber.reductionι ≫ S.specialFiberToSpec) : ℤ) := by omega
-  have hdk : dk = g + geometricGenus S.k S.specialFiberToSpec := by omega
+  have hh1 : AlgebraicGeometry.genus ((AlgebraicGeometry.Scheme.reductionι S.specialFiber) ≫ S.specialFiberToSpec) = g := by omega
+  have htop : T.topologicalGenus + (AlgebraicGeometry.geometricGenus S.k S.specialFiberToSpec : ℤ) =
+      (AlgebraicGeometry.genus ((AlgebraicGeometry.Scheme.reductionι S.specialFiber) ≫ S.specialFiberToSpec) : ℤ) := by omega
+  have hdk : dk = g + AlgebraicGeometry.geometricGenus S.k S.specialFiberToSpec := by omega
   -- `X_k` is reduced ([Stacks, Tag 0CE9]) and every multiplicity is one
-  have hred : IsReduced S.specialFiber := hred₂ hh1
+  have hred : AlgebraicGeometry.IsReduced S.specialFiber := hred₂ hh1
   have hmult : ∀ Z, S.specialFiberMultiplicity Z = 1 := fun Z =>
     S.specialFiberMultiplicity_eq_one_of_isField Z
       (S.isField_stalk_specialFiberComponentGenericPoint_of_isReduced Z)
   -- equality in [Stacks, Tag 0CEA], hence every component is smooth over `k`
   have heq : (S.associatedNumericalType n e).topologicalGenus +
-      (geometricGenus S.k S.specialFiberToSpec : ℤ) =
-      Module.finrank S.k (cohomologyOverField S.k
-        (S.specialFiber.reductionι ≫ S.specialFiberToSpec)
-        (SheafOfModules.unit S.specialFiber.reduction.ringCatSheaf) 1) := by
-    rw [← genus_eq_finrank_cohomologyOverField_unit_one', hτ]
+      (AlgebraicGeometry.geometricGenus S.k S.specialFiberToSpec : ℤ) =
+      Module.finrank S.k (AlgebraicGeometry.cohomologyOverField S.k
+        ((AlgebraicGeometry.Scheme.reductionι S.specialFiber) ≫ S.specialFiberToSpec)
+        (SheafOfModules.unit (AlgebraicGeometry.Scheme.reduction S.specialFiber).ringCatSheaf) 1) := by
+    rw [← AlgebraicGeometry.genus_eq_finrank_cohomologyOverField_unit_one', hτ]
     exact htop
   have hsmZ := S.smooth_specialFiberComponentToSpec_of_eq x hx hsm n e heq hmult hmin
   -- the geometric special fibre
   let kbar := AlgebraicClosure S.k
   let a := Spec.map (CommRingCat.ofHom (algebraMap S.k kbar))
-  let Y := pullback S.specialFiberToSpec a
+  let Y := Limits.pullback S.specialFiberToSpec a
   let : Y.Over (Spec (.of kbar)) := ⟨pullback.snd _ _⟩
-  have hYred : IsReduced Y := S.isReduced_pullback_specialFiberToSpec_of_smooth hsmZ kbar
+  have hYred : AlgebraicGeometry.IsReduced Y := S.isReduced_pullback_specialFiberToSpec_of_smooth hsmZ kbar
   have : IsProper (Y ↘ Spec (.of kbar)) := inferInstanceAs (IsProper (pullback.snd _ _))
   have hdimY : topologicalKrullDim (Y : Type u) = 1 := by
-    rw [topologicalKrullDim_baseChange S.k kbar _ _ S.specialFiberToSpec
+    rw [AlgebraicGeometry.topologicalKrullDim_baseChange S.k kbar _ _ S.specialFiberToSpec
       (IsPullback.of_hasPullback _ _)]
     exact hdimk
   have hℓkbar : (ℓ : kbar) ≠ 0 := by simpa using (algebraMap S.k kbar).injective.ne hℓk
   obtain ⟨hYfd, -⟩ := h0C20 kbar Y hdimY ℓ hℓkbar
-  have hgY : genus (Y ↘ Spec (.of kbar)) = g :=
-    (genus_pullback_snd_eq S.k kbar (algebraMap S.k kbar) S.specialFiberToSpec).trans hgk
-  have hggY : geometricGenus kbar (Y ↘ Spec (.of kbar)) =
-      geometricGenus S.k S.specialFiberToSpec :=
-    (geometricGenus_eq_geometricGenus_pullback_snd S.k S.specialFiberToSpec hdimk.le).symm
+  have hgY : AlgebraicGeometry.genus (Y ↘ Spec (.of kbar)) = g :=
+    (AlgebraicGeometry.genus_pullback_snd_eq S.k kbar (algebraMap S.k kbar) S.specialFiberToSpec).trans hgk
+  have hggY : AlgebraicGeometry.geometricGenus kbar (Y ↘ Spec (.of kbar)) =
+      AlgebraicGeometry.geometricGenus S.k S.specialFiberToSpec :=
+    (AlgebraicGeometry.geometricGenus_eq_geometricGenus_pullback_snd S.k S.specialFiberToSpec hdimk.le).symm
   -- `Pic(X_k)[ℓ] ⟶ Pic(X_{k̄})[ℓ]` is injective ([Stacks, Tag 0CC5])
   let := Stacks.AlgebraicGeometry.PicardBaseChange.globalSectionsAlgebra S.specialFiberToSpec
   have hfd : FiniteDimensional S.k Γ(S.specialFiber, ⊤) :=
@@ -341,7 +341,7 @@ theorem isAtWorstNodalOfRelativeDimensionOne_of_picardTorsion_local
   rw [natCard_torsionBy_eq_pow ℓ (A := ofScheme S.specialFiber)] at hYk
   have hdY : dk ≤ Module.finrank (ZMod ℓ) (AddSubgroup.torsionBy (ofScheme Y) (ℓ : ℤ)) :=
     (Nat.pow_le_pow_iff_right hℓprime.one_lt).mp hYk
-  have hge : genus (Y ↘ Spec (.of kbar)) + geometricGenus kbar (Y ↘ Spec (.of kbar)) ≤
+  have hge : AlgebraicGeometry.genus (Y ↘ Spec (.of kbar)) + AlgebraicGeometry.geometricGenus kbar (Y ↘ Spec (.of kbar)) ≤
       Module.finrank (ZMod ℓ) (AddSubgroup.torsionBy (ofScheme Y) (ℓ : ℤ)) := by
     rw [hgY, hggY]
     omega

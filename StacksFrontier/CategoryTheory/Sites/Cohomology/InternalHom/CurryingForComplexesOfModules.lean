@@ -54,17 +54,17 @@ namespace CategoryTheory.MonoidalClosed
 variable {D : Type u} [Category.{v} D] [MonoidalCategory D] [MonoidalClosed D]
 
 /-- The map of internal homs induced by a pair of identities is the identity. -/
-@[simp] lemma ihomMap_id (A B : D) : ihomMap (𝟙 A) (𝟙 B) = 𝟙 ((ihom A).obj B) := by
-  simp [ihomMap, pre_id]
+@[simp] lemma _root_.Stacks.CategoryTheory.MonoidalClosed.ihomMap_id (A B : D) : Stacks.CategoryTheory.MonoidalClosed.ihomMap (𝟙 A) (𝟙 B) = 𝟙 ((ihom A).obj B) := by
+  simp [Stacks.CategoryTheory.MonoidalClosed.ihomMap, pre_id]
 
 end CategoryTheory.MonoidalClosed
 
 namespace AlgebraicGeometry.RingedSite
 
-variable (X : RingedSite.{u, v, max u v})
+variable (X : Stacks.AlgebraicGeometry.RingedSite.{u, v, max u v})
 
 /-- The total complexes of the tensor double complexes of complexes of `O`-modules exist. -/
-local instance hasMapBifunctor :
+local instance _root_.Stacks.AlgebraicGeometry.RingedSite.hasMapBifunctor :
     letI := Stacks.SheafOfModules.Tensor.sheafTensor_obj_additive.{u, v, max u v, max u v, max u v}
       X.O
     ∀ K L :
@@ -76,7 +76,7 @@ local instance hasMapBifunctor :
 
 /-- The map `SheafHom•(K, M) ⟶ SheafHom•(K', M')` induced by a pair of identities is the
 identity. -/
-@[simp] lemma sheafHomComplexMap_id
+@[simp] lemma _root_.Stacks.AlgebraicGeometry.RingedSite.sheafHomComplexMap_id
     (K M :
       CochainComplex (SheafOfModules.{max u v} (Stacks.SheafOfModules.Tensor.ringSheaf X.O)) ℤ) :
     Stacks.Cohomology.SheafHomComplexCurrying.sheafHomComplexMap X.O (𝟙 K) (𝟙 M) =
@@ -86,7 +86,7 @@ identity. -/
 /-- **Stacks 0A90.** The canonical isomorphism
 `SheafHom•(K, SheafHom•(L, M)) ≅ SheafHom•(Tot(K ⊗_O L), M)` for complexes of `O`-modules on a
 ringed site. -/
-def sheafHomTensorIso
+def _root_.Stacks.AlgebraicGeometry.RingedSite.sheafHomTensorIso
     (K L M :
       CochainComplex (SheafOfModules.{max u v} (Stacks.SheafOfModules.Tensor.ringSheaf X.O)) ℤ) :
     Stacks.Cohomology.SheafHomComplexCurrying.sheafHomComplex X.O K
@@ -97,7 +97,7 @@ def sheafHomTensorIso
 
 /-- **Stacks 0A90, functoriality.** The currying isomorphism is natural simultaneously in all
 three complexes. -/
-theorem sheafHomTensorIso_natural
+theorem _root_.Stacks.AlgebraicGeometry.RingedSite.sheafHomTensorIso_natural
     {K K' L L' M M' :
       CochainComplex (SheafOfModules.{max u v} (Stacks.SheafOfModules.Tensor.ringSheaf X.O)) ℤ}
     (k : K' ⟶ K) (l : L' ⟶ L) (m : M ⟶ M') :
@@ -105,8 +105,8 @@ theorem sheafHomTensorIso_natural
       X.O
     Stacks.Cohomology.SheafHomComplexCurrying.sheafHomComplexMap X.O k
       (Stacks.Cohomology.SheafHomComplexCurrying.sheafHomComplexMap X.O l m) ≫
-        (sheafHomTensorIso X K' L' M').hom =
-      (sheafHomTensorIso X K L M).hom ≫
+        (Stacks.AlgebraicGeometry.RingedSite.sheafHomTensorIso X K' L' M').hom =
+      (Stacks.AlgebraicGeometry.RingedSite.sheafHomTensorIso X K L M).hom ≫
         Stacks.Cohomology.SheafHomComplexCurrying.sheafHomComplexMap X.O
           (((Stacks.SheafOfModules.Tensor.tensorComplex.{u, v, max u v} X.O).map k).app L' ≫
             ((Stacks.SheafOfModules.Tensor.tensorComplex.{u, v, max u v} X.O).obj K).map l) m :=
@@ -116,7 +116,7 @@ theorem sheafHomTensorIso_natural
 
 /-- The currying isomorphism of Tag 0A90, together with the induced maps of internal Hom
 complexes, their value on a pair of identities, and their simultaneous functoriality. -/
-structure SheafHomTensorIsoConstruction where
+structure _root_.Stacks.AlgebraicGeometry.RingedSite.SheafHomTensorIsoConstruction where
   /-- The map of internal Hom complexes induced by maps in both variables. -/
   homMap : {K K' M M' :
       CochainComplex (SheafOfModules.{max u v} (Stacks.SheafOfModules.Tensor.ringSheaf X.O)) ℤ} →
@@ -150,11 +150,11 @@ structure SheafHomTensorIsoConstruction where
 `SheafHom•(K, SheafHom•(L, M)) ≅ SheafHom•(Tot(K ⊗_O L), M)` of complexes of `O`-modules,
 functorial in `K`, `L` and `M`. -/
 @[stacks 0A90]
-def sheafHomTensorIsoConstruction : SheafHomTensorIsoConstruction X where
+def _root_.Stacks.AlgebraicGeometry.RingedSite.sheafHomTensorIsoConstruction : Stacks.AlgebraicGeometry.RingedSite.SheafHomTensorIsoConstruction X where
   homMap k m := Stacks.Cohomology.SheafHomComplexCurrying.sheafHomComplexMap X.O k m
-  homMap_id K M := sheafHomComplexMap_id X K M
-  iso K L M := sheafHomTensorIso X K L M
-  natural k l m := sheafHomTensorIso_natural X k l m
+  homMap_id K M := Stacks.AlgebraicGeometry.RingedSite.sheafHomComplexMap_id X K M
+  iso K L M := Stacks.AlgebraicGeometry.RingedSite.sheafHomTensorIso X K L M
+  natural k l m := Stacks.AlgebraicGeometry.RingedSite.sheafHomTensorIso_natural X k l m
 
 end AlgebraicGeometry.RingedSite
 

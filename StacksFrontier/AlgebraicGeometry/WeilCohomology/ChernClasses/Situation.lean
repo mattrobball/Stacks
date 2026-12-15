@@ -107,10 +107,10 @@ which short exact sequences of module sheaves are stated. Both classes carry Tag
 Picard group of Tag 01CX is built from the other one, and this is where the two are exchanged. -/
 def picardClassOf (X : Scheme.{u}) (L : X.Modules)
     (hL : AlgebraicGeometry.SheafOfModules.IsInvertible X.presheaf X.ringCatSheaf.property L) :
-    X.picardGroup :=
-  X.picardClass L
+    (AlgebraicGeometry.Scheme.picardGroup X) :=
+  (AlgebraicGeometry.Scheme.picardClass X L
     ((Stacks.InvertiblePullback.stacksIsInvertible_iff_algebraicGeometryIsInvertible
-      X.presheaf X.ringCatIsSheaf L).mpr hL)
+      X.presheaf (AlgebraicGeometry.Scheme.ringCatIsSheaf X) L).mpr hL))
 
 /-! ### The projective bundle of a finite locally free module -/
 
@@ -152,7 +152,7 @@ variable {C : Type w} [Category.{v₁} C] {S : C ⥤ Scheme.{u}} {X : C}
   {E : (S.obj X).Modules} {r : ℕ}
 
 /-- **The class of `𝒪_{𝐏(ℰ)}(1)` in `Pic(𝐏(ℰ))`.** -/
-def twistClass (D : BundleDatum S X E r) : (S.obj D.bundle).picardGroup :=
+def twistClass (D : BundleDatum S X E r) : (AlgebraicGeometry.Scheme.picardGroup (S.obj D.bundle)) :=
   picardClassOf (S.obj D.bundle) D.twist D.twist_isInvertible
 
 end BundleDatum
@@ -188,11 +188,11 @@ structure ChernSetup (C : Type w) [Category.{v₁} C] (S : C ⥤ Scheme.{u}) whe
   pull_grade : ∀ {X Y : C} (f : X ⟶ Y) (i : ℕ) {a : A Y}, a ∈ grade Y i →
     pull f a ∈ grade X i
   /-- The first Chern class `c₁^A : Pic(X) ⟶ A¹(X)`, an additive map. -/
-  c₁ : ∀ X : C, (S.obj X).picardGroup →+ A X
+  c₁ : ∀ X : C, (AlgebraicGeometry.Scheme.picardGroup (S.obj X)) →+ A X
   /-- Its values lie in degree one. -/
-  c₁_mem : ∀ (X : C) (L : (S.obj X).picardGroup), c₁ X L ∈ grade X 1
+  c₁_mem : ∀ (X : C) (L : (AlgebraicGeometry.Scheme.picardGroup (S.obj X))), c₁ X L ∈ grade X 1
   /-- **Axiom (1).** The first Chern class of an invertible module is central in `A(X)`. -/
-  c₁_central : ∀ (X : C) (L : (S.obj X).picardGroup) (a : A X), c₁ X L * a = a * c₁ X L
+  c₁_central : ∀ (X : C) (L : (AlgebraicGeometry.Scheme.picardGroup (S.obj X))) (a : A X), c₁ X L * a = a * c₁ X L
   /-- **Clause (3)(a).** The projective bundle of a finite locally free module of rank `r + 1`,
   with its projection, its tautological invertible module and its tautological sequence. -/
   bundleDatum : ∀ (X : C) (E : (S.obj X).Modules) (r : ℕ),

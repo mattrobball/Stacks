@@ -96,7 +96,7 @@ re-derives those spellings.
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits CategoryTheory.Sheaf Opposite TopologicalSpace
-open AlgebraicGeometry RingedSpaceModuleAdjunction
+open AlgebraicGeometry _root_.Stacks.RingedSpaceModuleAdjunction
 
 universe u v t m
 
@@ -179,14 +179,14 @@ space, and a section of a presheaf of modules on a space is determined by that v
 (`Stacks.PresheafOfModules.sections_ext_top`), which is why nothing has to be unfolded here. -/
 theorem freeHomEquiv_koszulHomOfSections_eq (k : ULift.{u} (Fin r)) :
     (_root_.SheafOfModules.unit
-        (toRingCat (Opens.grothendieckTopology ↥Y) Osharp)).freeHomEquiv
+        (CategoryTheory.Sheaf.toRingCat (Opens.grothendieckTopology ↥Y) Osharp)).freeHomEquiv
       (koszulHomOfSections Osharp g) k =
       Stacks.PresheafOfModules.sectionOfTop _ (g k.down) :=
   Stacks.PresheafOfModules.sections_ext_top
     ((freeHomEquiv_koszulHomOfSections Osharp g k.down).trans
       (Stacks.PresheafOfModules.sectionOfTop_val_top
         (_root_.SheafOfModules.unit
-          (toRingCat (Opens.grothendieckTopology ↥Y) Osharp)).val (g k.down)).symm)
+          (CategoryTheory.Sheaf.toRingCat (Opens.grothendieckTopology ↥Y) Osharp)).val (g k.down)).symm)
 
 /-- Linear combinations of two families with termwise equal members have the same values. -/
 private theorem exists_sum_smul_eq_congr {ι : Type*} [Fintype ι] {A M : Type*} [AddCommMonoid M]
@@ -201,17 +201,17 @@ that `Stacks.RegularSequence.koszulHomOfSections` is, whose values on the tautol
 generators are the sections themselves. -/
 theorem mem_range_koszulHomOfSections_iff (V : (Opens ↥Y)ᵒᵖ)
     (s : ToType ((_root_.SheafOfModules.unit
-      (toRingCat (Opens.grothendieckTopology ↥Y) Osharp)).val.obj V)) :
+      (CategoryTheory.Sheaf.toRingCat (Opens.grothendieckTopology ↥Y) Osharp)).val.obj V)) :
     (∃ e, (koszulHomOfSections Osharp g).val.app V e = s) ↔
       ∃ a : ULift.{u} (Fin r) →
-          ToType ((toRingCat (Opens.grothendieckTopology ↥Y) Osharp).obj.obj V),
+          ToType ((CategoryTheory.Sheaf.toRingCat (Opens.grothendieckTopology ↥Y) Osharp).obj.obj V),
         ∑ k, a k • (Stacks.PresheafOfModules.sectionOfTop
           (_root_.SheafOfModules.unit
-            (toRingCat (Opens.grothendieckTopology ↥Y) Osharp)).val (g k.down)).eval V = s := by
+            (CategoryTheory.Sheaf.toRingCat (Opens.grothendieckTopology ↥Y) Osharp)).val (g k.down)).eval V = s := by
   classical
   refine Iff.trans (mem_range_app_free_iff (koszulHomOfSections Osharp g) V s) ?_
   exact exists_sum_smul_eq_congr (fun k => congrArg (fun t : (_root_.SheafOfModules.unit
-    (toRingCat (Opens.grothendieckTopology ↥Y) Osharp)).val.sections => t.eval V)
+    (CategoryTheory.Sheaf.toRingCat (Opens.grothendieckTopology ↥Y) Osharp)).val.sections => t.eval V)
     (freeHomEquiv_koszulHomOfSections_eq Osharp g k)) s
 
 end Stacks.RegularSequence
@@ -330,7 +330,7 @@ theorem sectionIdeal_idealOfHom_koszulHomOfSections (V : (Opens ↥U)ᵒᵖ) :
 variable [HasWeakSheafify (Opens.grothendieckTopology ↥U) CommRingCat.{u}]
   [HasWeakSheafify ((Opens.grothendieckTopology X.carrier).over U) CommRingCat.{u}]
 
-open _root_.SheafOfModules.GradedAlgebra in
+open _root_.Stacks.SheafOfModules.GradedAlgebra in
 /-- **The universal property of an exterior algebra crosses the identification of the two
 quotients of the structure sheaf over `U`, at the Koszul ideal.** This is
 `Stacks.SheafOfModules.isExteriorAlgebra_descend_openSubspaceRingQuotient` with its hypothesis
@@ -338,12 +338,12 @@ quotients of the structure sheaf over `U`, at the Koszul ideal.** This is
 is the one the local statements of [Stacks, Tag 0BQY] use, and the quotient upstairs is by the
 sheaf of ideals that `f₁, …, f_r` generate on the slice site. -/
 theorem isExteriorAlgebra_descend_koszulOpenSubspace
-    (A : _root_.SheafOfModules.GradedAlgebra.{u, u} (openSubspaceRing U))
+    (A : SheafOfModules.GradedAlgebra.{u, u} (openSubspaceRing U))
     (hA : ∀ (n : ℤ) (V : (Opens ↥U)ᵒᵖ) (b : (openSubspaceRing U).obj.obj V),
       b ∈ RingHom.ker ((quotientRingHom (koszulOpenSubspaceIdeal U f)).hom.app V).hom →
         ∀ m : (A.piece n).val.obj V, b • m = 0)
     {M : _root_.SheafOfModules.{u}
-      (openSubspaceRingSheaf U (R' := toRingCat ((Opens.grothendieckTopology X.carrier).over U)
+      (openSubspaceRingSheaf U (R' := CategoryTheory.Sheaf.toRingCat ((Opens.grothendieckTopology X.carrier).over U)
         (quotientRingSheaf.{u, u, u} (sliceIdealOfSections U f))))}
     {ι : M ⟶ (descend (openSubspaceQuotientHom U (quotientRingHom (sliceIdealOfSections U f))) A
       (smul_eq_zero_of_mem_ker_openSubspaceRingPushforward U (sliceIdealOfSections U f)

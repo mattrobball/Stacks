@@ -49,9 +49,10 @@ the stability of the opens `X_s` used in the proof of [Stacks, Tag 0D35].
 * [Stacks Project, Tag 01CY](https://stacks.math.columbia.edu/tag/01CY)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite TopologicalSpace TensorProduct
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite _root_.TopologicalSpace _root_.TensorProduct
 open Stacks.ModuleStalk
 open scoped ChangeOfRings
 
@@ -60,6 +61,7 @@ universe u u₁ u₂ v
 /-! ### Membership in `𝔪 M` along a local homomorphism -/
 
 namespace ModuleCat
+open scoped _root_.ModuleCat
 
 /-- Along a local homomorphism `f : R ⟶ R'` of local rings, if `1 ⊗ z` lies in
 `𝔪_{R'} (R' ⊗_R M)` then `z` lies in `𝔪_R M`. -/
@@ -155,8 +157,9 @@ theorem LinearEquiv.mem_smul_top_iff {R : Type u₁} [CommRing R] {M M' : Type*}
   rw [← hmap, Submodule.mem_map_equiv, LinearEquiv.symm_apply_apply]
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-! ### The two Zariski stalks of the chart restriction agree on germs -/
 
@@ -278,7 +281,7 @@ The Zariski stalk `(F|_V)_v` base changes to `F_{x̄}` (Stacks 05VP,
 local base change (`ModuleCat.one_tmul_mem_maximalIdeal_smul_top_iff`). -/
 theorem mem_nonvanishingLocus_chartRestrictionTopSection_iff {x : GeometricPoint B S hS X.obj}
     (N : SmallEtaleNeighborhood x) (F : Modules.{u, u} B S hS X.obj X.property)
-    [F.IsQuasicoherentOnSite] (σ : F.val.obj (op N.chart)) :
+    [(SheafOfModules.IsQuasicoherentOnSite F)] (σ : F.val.obj (op N.chart)) :
     letI : IsLocalRing ↥(etaleLocalRing B S hS X.obj x) :=
       isLocalRing_etaleLocalRing B S hS X.obj X.property x
     chartPoint B S hS X.obj N ∈ Stacks.Ample.nonvanishingLocus
@@ -373,7 +376,7 @@ geometric stalk at one geometric point over `z`
 germs agree. -/
 theorem mem_nonvanishingLocus_chartRestrictionTopSection_map_iff
     (F : Modules.{u, u} B S hS X.obj
-        X.property) [F.IsQuasicoherentOnSite] {Z W : SmallEtale B S hS X.obj}
+        X.property) [(SheafOfModules.IsQuasicoherentOnSite F)] {Z W : SmallEtale B S hS X.obj}
     (h : Z ⟶ W) (σ : F.val.obj (op W)) (z : chartScheme Z) :
     z ∈ Stacks.Ample.nonvanishingLocus (chartRestrictionSchemeModule B S hS X F Z)
         (chartRestrictionTopSection B S hS X F Z (F.val.map h.op σ)) ↔
@@ -400,7 +403,7 @@ theorem mem_nonvanishingLocus_chartRestrictionTopSection_map_iff
 chart is that chart, and a section lies in the nonvanishing locus there exactly when its germ at
 the geometric point of that neighbourhood is not in `𝔪_{x̄} F_{x̄}`. -/
 theorem exists_mem_nonvanishingLocus_chartRestrictionTopSection_iff
-    (F : Modules.{u, u} B S hS X.obj X.property) [F.IsQuasicoherentOnSite] (V : SmallEtale B S
+    (F : Modules.{u, u} B S hS X.obj X.property) [(SheafOfModules.IsQuasicoherentOnSite F)] (V : SmallEtale B S
         hS X.obj)
     (z : chartScheme V) :
     ∃ (x : GeometricPoint B S hS X.obj) (N : SmallEtaleNeighborhood x) (e : N.chart = V),
@@ -421,7 +424,7 @@ theorem exists_mem_nonvanishingLocus_chartRestrictionTopSection_iff
 /-- **A sum of sections can only fail to vanish where one of the summands does**, on an étale
 chart. -/
 theorem nonvanishingLocus_chartRestrictionTopSection_add_subset
-    (F : Modules.{u, u} B S hS X.obj X.property) [F.IsQuasicoherentOnSite] (V : SmallEtale B S
+    (F : Modules.{u, u} B S hS X.obj X.property) [(SheafOfModules.IsQuasicoherentOnSite F)] (V : SmallEtale B S
         hS X.obj)
     (σ τ : F.val.obj (op V)) :
     Stacks.Ample.nonvanishingLocus (chartRestrictionSchemeModule B S hS X F V)
@@ -441,7 +444,7 @@ theorem nonvanishingLocus_chartRestrictionTopSection_add_subset
 /-- **A multiple of a section can only fail to vanish where the section does**, on an étale
 chart. -/
 theorem nonvanishingLocus_chartRestrictionTopSection_smul_subset
-    (F : Modules.{u, u} B S hS X.obj X.property) [F.IsQuasicoherentOnSite] (V : SmallEtale B S
+    (F : Modules.{u, u} B S hS X.obj X.property) [(SheafOfModules.IsQuasicoherentOnSite F)] (V : SmallEtale B S
         hS X.obj)
     (r : ((Stacks.SheafOfModules.Tensor.ringSheaf
         (smallEtaleRingedSite B S hS X.obj X.property).O)).obj.obj
@@ -459,7 +462,7 @@ theorem nonvanishingLocus_chartRestrictionTopSection_smul_subset
 
 /-- The zero section vanishes everywhere, on an étale chart. -/
 theorem nonvanishingLocus_chartRestrictionTopSection_zero
-    (F : Modules.{u, u} B S hS X.obj X.property) [F.IsQuasicoherentOnSite] (V : SmallEtale B S
+    (F : Modules.{u, u} B S hS X.obj X.property) [(SheafOfModules.IsQuasicoherentOnSite F)] (V : SmallEtale B S
         hS X.obj) :
     Stacks.Ample.nonvanishingLocus (chartRestrictionSchemeModule B S hS X F V)
         (chartRestrictionTopSection B S hS X F V 0) = ∅ := by
@@ -472,7 +475,7 @@ theorem nonvanishingLocus_chartRestrictionTopSection_zero
 /-- **A linear combination of sections can only fail to vanish where one of them does**, on an
 étale chart. -/
 theorem nonvanishingLocus_chartRestrictionTopSection_sum_subset
-    (F : Modules.{u, u} B S hS X.obj X.property) [F.IsQuasicoherentOnSite] (V : SmallEtale B S
+    (F : Modules.{u, u} B S hS X.obj X.property) [(SheafOfModules.IsQuasicoherentOnSite F)] (V : SmallEtale B S
         hS X.obj)
     {ι : Type*} (s : Finset ι)
     (r : ι →
@@ -498,3 +501,4 @@ theorem nonvanishingLocus_chartRestrictionTopSection_sum_subset
 end AlgebraicGeometry.Space
 
 end
+end Stacks

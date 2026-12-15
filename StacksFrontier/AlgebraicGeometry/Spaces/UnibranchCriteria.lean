@@ -66,13 +66,15 @@ local ring of a chart.
 * [Stacks Project, Tag 06DK](https://stacks.math.columbia.edu/tag/06DK)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory IsLocalRing
+open _root_.CategoryTheory _root_.IsLocalRing
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 /-! ### Uniqueness statements and bijections -/
 
@@ -164,7 +166,7 @@ there has a unique minimal prime: on an affine chart this is the correspondence 
 between the irreducible components through a prime and the minimal primes of the
 localization. -/
 private theorem existsUnique_irreducibleComponent_iff_existsUnique_minimalPrimes_stalk
-    (X : Scheme.{u}) (x : X) :
+    (X : AlgebraicGeometry.Scheme.{u}) (x : X) :
     (∃! Z : irreducibleComponents X, x ∈ (Z : Set X)) ↔
       ∃! q : Ideal (X.presheaf.stalk x), q ∈ minimalPrimes (X.presheaf.stalk x) := by
   classical
@@ -186,7 +188,7 @@ private theorem existsUnique_irreducibleComponent_iff_existsUnique_minimalPrimes
 
 /-- A unibranch local ring has a unique minimal prime: its reduction is a domain. -/
 private theorem existsUnique_minimalPrimes_of_isUnibranch (R : Type*) [CommRing R]
-    [IsLocalRing R] (hR : _root_.IsUnibranch R) : ∃! p : Ideal R, p ∈ minimalPrimes R := by
+    [IsLocalRing R] (hR : Stacks.IsUnibranch R) : ∃! p : Ideal R, p ∈ minimalPrimes R := by
   have : IsDomain (R ⧸ nilradical R) := hR.1
   exact unique_minimalPrimes_of_isDomain_reduction
 
@@ -204,35 +206,35 @@ public theorem existsUnique_mem_iff_encard_eq_one {α : Type*} (s : Set α) :
 neighbourhood of that point has a unique irreducible component through its distinguished
 point: the number of geometric branches is the supremum of those counts. -/
 @[ega "IV 18.8.15" "Implication b) ⇒ a)"]
-private theorem isGeometricallyUnibranch_stalk_of_forall_etaleNeighborhood (X : Scheme.{u})
-    (y : X) (h : ∀ N : _root_.AlgebraicGeometry.EtaleNeighborhood X y,
+private theorem isGeometricallyUnibranch_stalk_of_forall_etaleNeighborhood (X : AlgebraicGeometry.Scheme.{u})
+    (y : X) (h : ∀ N : AlgebraicGeometry.EtaleNeighborhood X y,
       ∃! Z : irreducibleComponents N.scheme, N.point ∈ (Z : Set N.scheme)) :
-    _root_.IsGeometricallyUnibranch (X.presheaf.stalk y) := by
-  have : Nonempty (_root_.AlgebraicGeometry.EtaleNeighborhood X y) :=
+    Stacks.IsGeometricallyUnibranch (X.presheaf.stalk y) := by
+  have : Nonempty (AlgebraicGeometry.EtaleNeighborhood X y) :=
     ⟨{ scheme := X, point := y, toBase := 𝟙 X, map_point := by simp }⟩
-  have hone : ∀ N : _root_.AlgebraicGeometry.EtaleNeighborhood X y,
+  have hone : ∀ N : AlgebraicGeometry.EtaleNeighborhood X y,
       Set.encard {Z ∈ irreducibleComponents N.scheme | N.point ∈ Z} = 1 := by
     intro N
     rw [← existsUnique_mem_iff_encard_eq_one]
     exact existsUnique_congr_equiv (componentsThroughPack N.point) |>.mp (h N)
-  have hsup : _root_.AlgebraicGeometry.numberOfGeometricBranches X y = 1 := by
-    rw [_root_.AlgebraicGeometry.numberOfGeometricBranches_eq_iSup_encard]
+  have hsup : numberOfGeometricBranches X y = 1 := by
+    rw [numberOfGeometricBranches_eq_iSup_encard]
     simp only [hone, iSup_const]
-  rw [_root_.isGeometricallyUnibranch_iff_strictHenselization_has_unique_minimalPrime
+  rw [isGeometricallyUnibranch_iff_strictHenselization_has_unique_minimalPrime
     (X.presheaf.stalk y) (strictHenselizationData (X.presheaf.stalk y)).carrier
     (SeparableClosure (ResidueField (X.presheaf.stalk y)))]
   exact (existsUnique_mem_iff_encard_eq_one _).mpr hsup
 
 /-- Geometric unibranchness of the local ring of a scheme at a point depends only on the
 point. -/
-private theorem isGeometricallyUnibranch_stalk_congr {X : Scheme.{u}} {x y : X} (h : x = y)
-    (hx : _root_.IsGeometricallyUnibranch (X.presheaf.stalk x)) :
-    _root_.IsGeometricallyUnibranch (X.presheaf.stalk y) :=
+private theorem isGeometricallyUnibranch_stalk_congr {X : AlgebraicGeometry.Scheme.{u}} {x y : X} (h : x = y)
+    (hx : Stacks.IsGeometricallyUnibranch (X.presheaf.stalk x)) :
+    Stacks.IsGeometricallyUnibranch (X.presheaf.stalk y) :=
   h ▸ hx
 
 /-! ### Chart points of a geometric point -/
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
   {F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
 
 /-- Field-valued points of a represented presheaf with the same underlying scheme point
@@ -247,7 +249,7 @@ theorem class_eq_class_of_schemePoint_eq (U : BigFppfOver B S hS)
 fppf site lies in that site again: an algebraic extension does not increase cardinality past
 the cutoff. -/
 theorem contains_specAlgebraicClosure (B : BigFppfSite.{u}) (K : Type u) [Field K]
-    (hK : B.Contains (Spec (.of K))) : B.Contains (Spec (.of (AlgebraicClosure K))) :=
+    (hK : B.Contains (AlgebraicGeometry.Spec (.of K))) : B.Contains (AlgebraicGeometry.Spec (.of (AlgebraicClosure K))) :=
   Scheme.size_Spec_lt_of_mk_le_max B.aleph0_lt_cutoff B.cutoff_isStrongPrelimit hK
     ((Algebra.IsAlgebraic.cardinalMk_le_max K (AlgebraicClosure K)).trans_eq (max_comm _ _))
 
@@ -257,10 +259,10 @@ theorem contains_specAlgebraicClosure (B : BigFppfSite.{u}) (K : Type u) [Field 
 subscheme of a smaller étale chart of `F`: an affine open of the neighbourhood around the
 distinguished point is small enough for the chosen big fppf site and is étale over `F`. -/
 theorem exists_smallEtale_refinement_of_etaleNeighborhood
-    (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+    (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     (F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u) (U : SmallEtale B S hS F)
     (p : FieldValuedPoint B S hS (yoneda.obj U.obj.left))
-    (N : _root_.AlgebraicGeometry.EtaleNeighborhood
+    (N : AlgebraicGeometry.EtaleNeighborhood
       ((BigFppfOver.toScheme B S hS).obj U.obj.left) (schemePoint B S hS U.obj.left p)) :
     ∃ (V : SmallEtale B S hS F) (q : FieldValuedPoint B S hS (yoneda.obj V.obj.left))
       (j : (BigFppfOver.toScheme B S hS).obj V.obj.left ⟶ N.scheme),
@@ -274,12 +276,12 @@ theorem exists_smallEtale_refinement_of_etaleNeighborhood
   obtain ⟨_, ⟨A, hA, rfl⟩, hpoint, -⟩ :=
     N.scheme.isBasis_affineOpens.exists_subset_of_mem_open (Set.mem_univ N.point) isOpen_univ
   let A' : N.scheme.affineOpens := ⟨A, hA⟩
-  have : IsAffine A'.val.toScheme := A'.property
+  have : AlgebraicGeometry.IsAffine A'.val.toScheme := A'.property
   let y : A'.val.toScheme := ⟨N.point, hpoint⟩
-  let w : Scheme.Hom A'.val.toScheme X := A'.val.ι ≫ N.toBase
+  let w : AlgebraicGeometry.Scheme.Hom A'.val.toScheme X := A'.val.ι ≫ N.toBase
   have hwpoint : w.base y = N.toBase.base N.point := by
     change (A'.val.ι ≫ N.toBase).base y = N.toBase.base N.point
-    rw [Scheme.Hom.comp_apply]
+    rw [AlgebraicGeometry.Scheme.Hom.comp_apply]
     rfl
   let hsize : B.Contains A'.val.toScheme :=
     (Scheme.size_le_of_locallyOfFiniteType w).trans_lt U.obj.left.left.property
@@ -289,7 +291,7 @@ theorem exists_smallEtale_refinement_of_etaleNeighborhood
   let Wover : BigFppfOver B S hS := Over.mk (a₀ ≫ U.obj.left.hom)
   let a : Wover ⟶ U.obj.left := Over.homMk a₀
   have haMap : (BigFppfOver.toScheme B S hS).map a = w := B.inclusion.map_preimage wB
-  have haEt : Etale ((BigFppfOver.toScheme B S hS).map a) := by
+  have haEt : AlgebraicGeometry.Etale ((BigFppfOver.toScheme B S hS).map a) := by
     rw [haMap]
     infer_instance
   let V : SmallEtale B S hS F :=
@@ -313,7 +315,7 @@ theorem exists_smallEtale_refinement_of_etaleNeighborhood
 
 /-! ### The five criteria -/
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     (F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u)
 
 /-- **Stacks 06DK, condition (1).** The local ring of every étale chart of `F` at every point
@@ -340,7 +342,7 @@ def IsUnibranchOnEtaleCharts (x : points B S hS F) : Prop :=
   ∀ (U : SmallEtale B S hS F) (p : FieldValuedPoint B S hS (yoneda.obj U.obj.left)),
     pointsMap B S hS (yoneda.obj U.obj.left) U.obj.hom
         (p.class B S hS (yoneda.obj U.obj.left)) = x →
-      _root_.IsUnibranch (((BigFppfOver.toScheme B S hS).obj U.obj.left).presheaf.stalk
+      Stacks.IsUnibranch (((BigFppfOver.toScheme B S hS).obj U.obj.left).presheaf.stalk
         (schemePoint B S hS U.obj.left p))
 
 /-- **Stacks 06DK, condition (5).** The étale local ring of `F` at every geometric point above
@@ -393,10 +395,10 @@ local ring there has a unique minimal prime: the latter is a strict henselizatio
 former. -/
 @[ega "IV 18.8.15" "special case"]
 private theorem isGeometricallyUnibranch_chart_iff_existsUnique_minimalPrimes
-    {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+    {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
     {F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (hF : IsAlgebraicSpace B S hS F)
     (x : GeometricPoint B S hS F) (V : SmallEtaleNeighborhood x) :
-    _root_.IsGeometricallyUnibranch ((chartScheme V.chart).presheaf.stalk
+    Stacks.IsGeometricallyUnibranch ((chartScheme V.chart).presheaf.stalk
         ((chartGeometricPoint V).hom
           (closedPoint (chartGeometricPoint V).residueField))) ↔
       ∃! q : Ideal (etaleLocalRing B S hS F x), q ∈ minimalPrimes _ := by
@@ -407,7 +409,7 @@ private theorem isGeometricallyUnibranch_chart_iff_existsUnique_minimalPrimes
   let e : T.strictHenselization ≃+* etaleLocalRing B S hS F x :=
     strictHenselizationEquivEtaleLocalRing hF V (bigEtaleSiteOfFppfSite B)
       V.chart.obj.left.left.property T
-  exact (_root_.isGeometricallyUnibranch_iff_strictHenselization_has_unique_minimalPrime
+  exact (isGeometricallyUnibranch_iff_strictHenselization_has_unique_minimalPrime
     R T.strictHenselization κ).trans
       (existsUnique_congr_equiv (bijOn_minimalPrimes_ringEquiv e).equiv).symm
 
@@ -436,7 +438,7 @@ private theorem isGeometricallyUnibranchAt_of_hasUniqueMinimalPrimeAtGeometricPo
   let Ω := AlgebraicClosure K
   let hΩ := contains_specAlgebraicClosure B K p.contained
   let kobj : B.Schemes := B.obj hΩ
-  let σ : Spec (.of Ω) ⟶ Spec (.of K) := Spec.map (CommRingCat.ofHom (algebraMap K Ω))
+  let σ : AlgebraicGeometry.Spec (.of Ω) ⟶ AlgebraicGeometry.Spec (.of K) := AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap K Ω))
   let f₀ : B.inclusion.obj kobj ⟶ B.inclusion.obj p.siteObject.left := σ
   let f : kobj ⟶ p.siteObject.left := B.inclusion.preimage f₀
   let W : BigFppfOver B S hS := Over.mk (f ≫ p.siteObject.hom)
@@ -500,3 +502,4 @@ theorem uniqueBranch_tfae (hF : IsAlgebraicSpace B S hS F) (x : points B S hS F)
 end AlgebraicGeometry.Space
 
 end
+end Stacks

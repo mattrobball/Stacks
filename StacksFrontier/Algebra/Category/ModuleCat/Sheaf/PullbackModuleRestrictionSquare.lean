@@ -111,7 +111,7 @@ theorem ringSheafMap_squareRingMapLeft (σ' : R' ⟶ pullbackRingSheaf JY' Φ' O
     (sheafCompose JY (forget RingCat.{w})).map (squareRingMapLeft JY JX' JY' uY Φ' O' σ') =
       (uY.sheafPushforwardContinuous (Type w) JY JY').map
         ((sheafCompose JY' (forget RingCat.{w})).map σ') :=
-  Sheaf.hom_ext_sections fun _ _ ↦ rfl
+  CategoryTheory.Sheaf.hom_ext_sections fun _ _ ↦ rfl
 
 omit [JX.HasSheafCompose (forget AddCommGrpCat.{w})]
   [JY.HasSheafCompose (forget AddCommGrpCat.{w})] [JX'.HasSheafCompose (forget AddCommGrpCat.{w})]
@@ -125,7 +125,7 @@ theorem ringSheafMap_squareRingMapRight
   rw [squareRingMapRight, Functor.map_comp, Functor.map_comp, ringSheafMap_pullbackRingSheafMap,
     restrictionRingIso_inv_ringSheafMap]
   exact (congrArg (· ≫ _) ((congrArg (_ ≫ ·)
-    (Φ.map_id ((uX.sheafPushforwardContinuous (Type w) JX JX').obj (Sheaf.ringSheaf O')))).trans
+    (Φ.map_id ((uX.sheafPushforwardContinuous (Type w) JX JX').obj (CategoryTheory.Sheaf.ringSheaf O')))).trans
       (Category.comp_id _))).trans (Category.comp_id _)
 
 /-- The left composite around the square, transport along `Φ'` followed by restriction along
@@ -248,7 +248,7 @@ noncomputable def pullbackModuleRestrictionSquareIso
       uX.sheafPushforwardContinuous (Type w) JX JX' ⋙ Φ)
     (β : pullbackRingSheaf JY (Φ' ⋙ uY.sheafPushforwardContinuous (Type w) JY JY') O' ⟶
       pullbackRingSheaf JY (uX.sheafPushforwardContinuous (Type w) JX JX' ⋙ Φ) O')
-    (hβ : (sheafCompose JY (forget RingCat.{w})).map β = θ.hom.app (Sheaf.ringSheaf O'))
+    (hβ : (sheafCompose JY (forget RingCat.{w})).map β = θ.hom.app (CategoryTheory.Sheaf.ringSheaf O'))
     (σ' : R' ⟶ pullbackRingSheaf JY' Φ' O')
     (σ : (uY.sheafPushforwardContinuous RingCat.{w} JY JY').obj R' ⟶
       pullbackRingSheaf JY Φ ((uX.sheafPushforwardContinuous RingCat.{w} JX JX').obj O'))

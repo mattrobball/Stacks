@@ -37,7 +37,7 @@ normal locus of the reduction.
 
 /-- If the localization of a domain `R` away from `f` is integrally closed, then so is its
 localization at every prime `q` not containing `f`. -/
-private theorem isIntegrallyClosed_atPrime_of_isIntegrallyClosed_away {R : Type*} [CommRing R]
+private theorem _root_.Stacks.isIntegrallyClosed_atPrime_of_isIntegrallyClosed_away {R : Type*} [CommRing R]
     [IsDomain R] {f : R} (hf : IsIntegrallyClosed (Localization.Away f)) {q : Ideal R}
     [q.IsPrime] (hfq : f ∉ q) : IsIntegrallyClosed (Localization.AtPrime q) :=
   Stacks.NormalLocus.OpenInSpectrum.isIntegrallyClosed_atPrime_of_notMem hf hfq
@@ -148,12 +148,12 @@ point.** If `x` is the generic point of an irreducible component of a Nagata sch
 is an open `V ∋ x` such that `X` is geometrically unibranch at every point of `V`. -/
 theorem exists_mem_forall_isGeometricallyUnibranchAt {X : Scheme.{u}} (hX : IsNagataScheme X)
     (x : X) (hx : closure {x} ∈ irreducibleComponents X) :
-    ∃ V : X.Opens, x ∈ V ∧ ∀ y ∈ V, IsGeometricallyUnibranchAt X y := by
+    ∃ V : X.Opens, x ∈ V ∧ ∀ y ∈ V, AlgebraicGeometry.IsGeometricallyUnibranchAt X y := by
   obtain ⟨_, ⟨U, hU, rfl⟩, hxU, -⟩ :=
     X.isBasis_affineOpens.exists_subset_of_mem_open (Set.mem_univ x) isOpen_univ
   have hA : IsNagataRing Γ(X, U) := hX.isNagataRing_sections ⟨U, hU⟩
   obtain ⟨s, hs, hsu⟩ := exists_notMem_forall_isGeometricallyUnibranchRing_localization hA
-    (primeIdealOf_mem_minimalPrimes_of_mem_genericPoints U hU x hxU hx)
+    (AlgebraicGeometry.primeIdealOf_mem_minimalPrimes_of_mem_genericPoints U hU x hxU hx)
   have hmem : ∀ (y : X) (hy : y ∈ U), y ∈ X.basicOpen s ↔
       s ∉ (hU.primeIdealOf ⟨y, hy⟩).asIdeal := by
     intro y hy

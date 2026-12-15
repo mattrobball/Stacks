@@ -47,11 +47,12 @@ the conjugates of the extension-by-zero comparisons
 * [Stacks Project, Tag 03LU](https://stacks.math.columbia.edu/tag/03LU)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.modulePushforward_additive
 
 @[expose] public noncomputable section
 
-open CategoryTheory Category Limits Pretriangulated
+open _root_.CategoryTheory Category Limits Pretriangulated
 
 universe w w' v v' u u'
 
@@ -252,7 +253,7 @@ theorem exists_delta_mem_distTriang_mapMayerVietoris_of_injective
     (fun E => shortExact_mvShortComplex_of_injective ηU ηV dU dV hzero G hMV (Res E)
       (hResInj E))
     (fun E => kinjIso G RX αX (Res E) (hX _ (hResK E)) ≪≫ RX.mapIso (e E))
-    (fun E => DerivedCategory.Q.biprodIsoOfAdditive _ _ ≪≫
+    (fun E => (Functor.biprodIsoOfAdditive DerivedCategory.Q _ _) ≪≫
       biprod.mapIso (kinjIso (ΦU ⋙ G) RU αU (Res E) (hU _ (hResK E)) ≪≫ RU.mapIso (e E))
         (kinjIso (ΦV ⋙ G) RV αV (Res E) (hV _ (hResK E)) ≪≫ RV.mapIso (e E)))
     (fun E => kinjIso (ΦP ⋙ G) RP αP (Res E) (hP _ (hResK E)) ≪≫ RP.mapIso (e E))
@@ -271,7 +272,7 @@ theorem exists_delta_mem_distTriang_mapMayerVietoris_of_injective
     have cV := kinjIso_trans_hom_rightDerivedNatTrans RV RP αV αP hRV hRP
       (Functor.whiskerRight dV G) (hV _ (hResK E)) (hP _ (hResK E)) (e E)
     dsimp only [mvShortComplex, Iso.trans_hom]
-    rw [Category.assoc, biprod.mapIso_hom, biprod.map_desc, ← Iso.inv_comp_eq,
+    rw [Category.assoc, biprod.mapIso_hom, Limits.biprod.map_desc, ← Iso.inv_comp_eq,
       Functor.biprodIsoOfAdditive_inv_map_desc_assoc, DerivedCategory.Q.map_neg]
     refine biprod.hom_ext' _ _ ?_ ?_
     · simpa using cU
@@ -294,13 +295,14 @@ end Functorial
 end CategoryTheory.PushforwardMayerVietoris
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 open CategoryTheory.PushforwardMayerVietoris
 
 attribute [local instance] etaleModulePullback_additive
   preservesFiniteLimits_etaleModulePullback preservesFiniteColimits_etaleModulePullback
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 section Unconditional
 
@@ -990,3 +992,4 @@ end Unconditional
 end AlgebraicGeometry.Space
 
 end
+end Stacks

@@ -132,7 +132,7 @@ separably so.
 
 namespace Stacks.Smoothing
 
-open IntermediateField
+open _root_.IntermediateField
 
 /-! ### `p`-th roots descend along a separable extension -/
 

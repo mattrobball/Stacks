@@ -122,7 +122,7 @@ public theorem vanishingDescendsAlongThickening : VanishingDescendsAlongThickeni
   obtain ⟨e⟩ := hiso
   refine ThickeningVanishingAscent.isZero_rightDerivedPlus_pushforward_of_isZero_pullback
     ⟨hthick.2⟩ hsq (tensorPowModule Y' M' (d : ℤ)) (fun q hq => ?_) p hp
-  refine (hvan q hq).of_iso (((Scheme.Modules.pushforward g).rightDerivedPlus q).mapIso ?_)
+  refine (hvan q hq).of_iso (((CategoryTheory.Functor.rightDerivedPlus (Scheme.Modules.pushforward g) q)).mapIso ?_)
   exact Stacks.RelativeVeryAmple.pullbackTensorPowModuleIso j' M' d ≪≫
     Stacks.RelativeVeryAmple.tensorPowModuleIsoOfIso Y
       ((Scheme.Modules.pullback j').obj M') N e.symm d
@@ -145,7 +145,7 @@ thickening at one degree and knows nothing of bounds.  Neither quantifies over t
 deformations together; the composition does, and that composition is this lemma. -/
 public theorem exists_uniform_isZero_higherDirectImage (P : PolarizedFamily.{u}) :
     ∃ d₀ : ℕ, 0 < d₀ ∧ ∀ (D : P.AdmissibleDeformation) (d : ℕ), d₀ ≤ d → ∀ p : ℤ, 0 < p →
-      IsZero (((Scheme.Modules.pushforward D.f').rightDerivedPlus p).obj
+      IsZero (((CategoryTheory.Functor.rightDerivedPlus (Scheme.Modules.pushforward D.f') p)).obj
         (tensorPowModule D.X' D.L' (d : ℤ))) := by
   obtain ⟨d₀, hd₀pos, hd₀⟩ :=
     uniformHighTwistVanishing P.X P.S P.f P.L P.isProper P.flat P.finitePresentation
@@ -176,7 +176,7 @@ public theorem relativelyAmpleLiftsAlongThickening : RelativelyAmpleLiftsAlongTh
   exact Stacks.ThickeningInvertible.isRelativelyAmple_of_isRelativelyAmple_pullback M'
     Stacks.AmpleThickeningAscent.ampleReflectedByThickening hj' hj hsq.w hN'
 
-open PolarizedFamily PolarizedFamily.AdmissibleDeformation
+open PolarizedFamily _root_.Stacks.AlgebraicGeometry.PolarizedFamily PolarizedFamily.AdmissibleDeformation
 
 /-! ### Conclusion (2), and the base-change compatibility behind the functoriality assertion -/
 
@@ -194,9 +194,9 @@ it is invertible and `f'` is flat, and its support is proper over `S'` because `
 @[sga "6 III 5.7" "(iii), special case"]
 public theorem isFiniteLocallyFree_sectionPiece_of_isZero (d : ℕ)
     (hvanish : ∀ p : ℤ, 0 < p →
-      IsZero (((Scheme.Modules.pushforward D.f').rightDerivedPlus p).obj
+      IsZero (((CategoryTheory.Functor.rightDerivedPlus (Scheme.Modules.pushforward D.f') p)).obj
         (tensorPowModule D.X' D.L' (d : ℤ)))) :
-    _root_.AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFree.{u, u, u}
+    SheafOfModules.IsFiniteLocallyFree.{u, u, u}
       (R := D.S'.ringCatSheaf) (D.sectionPiece d) :=
   have := D.isFinitePresentation_tensorPowModule d
   isFiniteLocallyFree_pushforward_of_isZero_higherDirectImage
@@ -216,7 +216,7 @@ the base-change compatibility of `𝒜'`, `r'` and `θ'`.  The proof here is the
 applied to `f'` and `(ℒ')^{⊗ d}`. -/
 public theorem isIso_baseChange_sectionPiece_of_isZero (d : ℕ)
     (hvanish : ∀ p : ℤ, 0 < p →
-      IsZero (((Scheme.Modules.pushforward D.f').rightDerivedPlus p).obj
+      IsZero (((CategoryTheory.Functor.rightDerivedPlus (Scheme.Modules.pushforward D.f') p)).obj
         (tensorPowModule D.X' D.L' (d : ℤ))))
     {T Y : Scheme.{u}} (h : T ⟶ D.S') (fT : Y ⟶ T) (h' : Y ⟶ D.X')
     (hsq : IsPullback h' fT D.f' h) :
@@ -589,7 +589,7 @@ public def TruncatedSectionAlgebraFinitePresentationOf : Prop :=
   ∀ (P : PolarizedFamily.{u}) (D : P.AdmissibleDeformation) (d₀ : ℕ) (hd₀ : 0 < d₀),
     IsRelativelyAmple D.f' D.L' →
     (∀ d : ℕ, d₀ ≤ d →
-      _root_.AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFree.{u, u, u}
+      SheafOfModules.IsFiniteLocallyFree.{u, u, u}
         (R := D.S'.ringCatSheaf) (D.sectionPiece d)) →
     ∀ U : D.S'.Opens, IsAffineOpen U →
       RingHom.FinitePresentation ((D.truncatedSectionAlgebra d₀ hd₀).strHom U)

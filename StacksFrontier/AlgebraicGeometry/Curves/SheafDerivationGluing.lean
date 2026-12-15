@@ -165,8 +165,8 @@ and `Stacks.Curves.SheafDerivationOf` for a scheme. -/
 theorem sheafDerivationOf_eq :
     SheafDerivationOf g =
       AlgebraicGeometry.SheafOfModules.SheafDerivation
-        (X := Y.toLocallyRingedSpace.toSheafedSpace) (inverseImageStructureMap g)
-        (SheafOfModules.unit (SheafOfModules.underlyingRingSheaf Y.sheaf)) :=
+        (X := Y.toLocallyRingedSpace.toSheafedSpace) (AlgebraicGeometry.inverseImageStructureMap g)
+        (SheafOfModules.unit (AlgebraicGeometry.SheafOfModules.underlyingRingSheaf Y.sheaf)) :=
   rfl
 
 /-- **Gluing vector fields along an open cover.** A family of `k`-derivations of `𝒪_Y`, each
@@ -184,16 +184,16 @@ theorem existsUnique_sheafDerivationOf_of_cover {ι : Type*} (U : ι → Y.Opens
     (hleib : ∀ (i : ι) (W : Over (U i)) (a b : Y.ringCatSheaf.obj.obj (op W.left)),
       (d i).unitOp W (a * b) = a * (d i).unitOp W b + b * (d i).unitOp W a)
     (hker : ∀ (i : ι) (W : Over (U i))
-      (a : (SheafOfModules.underlyingRingSheaf
+      (a : (AlgebraicGeometry.SheafOfModules.underlyingRingSheaf
         ((TopCat.Sheaf.pullback CommRingCat g.base).obj (Spec (.of k)).sheaf)).obj.obj
           (op W.left)),
       (d i).unitOp W (DiffOp.sectionRingHom
-        (SheafOfModules.underlyingRingHom (φ := inverseImageStructureMap g)) (op W.left) a) = 0)
+        (AlgebraicGeometry.SheafOfModules.underlyingRingHom (φ := AlgebraicGeometry.inverseImageStructureMap g)) (op W.left) a) = 0)
     (hagree : DiffOp.AgreeOnCover U d) :
     ∃! D : SheafDerivationOf g,
-      ∀ i, (SheafOfModules.globalOpOfSheafDerivation (inverseImageStructureMap g) D).restrict
+      ∀ i, (AlgebraicGeometry.SheafOfModules.globalOpOfSheafDerivation (AlgebraicGeometry.inverseImageStructureMap g) D).restrict
         (U i) = d i :=
-  SheafOfModules.existsUnique_sheafDerivation_of_cover (inverseImageStructureMap g) U
+  AlgebraicGeometry.SheafOfModules.existsUnique_sheafDerivation_of_cover (AlgebraicGeometry.inverseImageStructureMap g) U
     (fun p => Opens.mem_iSup.1 (hU ▸ Opens.mem_top p)) d hnat hleib hker hagree
 
 end Stacks.Curves

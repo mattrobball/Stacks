@@ -27,17 +27,19 @@ finiteness is needed, and in particular the empty family is allowed.
 * [Stacks Project, Tag 0F1U](https://stacks.math.columbia.edu/tag/0F1U)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory CategoryTheory.Limits
 
 universe v u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- A finite disjoint union of ind-quasi-affine morphisms, viewed as a morphism between the two
 coproducts, is ind-quasi-affine. -/
-theorem isIndQuasiAffineHom_sigmaMap {ι : Type v} [Finite ι] {X Y : ι → Scheme.{u}}
+theorem isIndQuasiAffineHom_sigmaMap {ι : Type v} [Finite ι] {X Y : ι → AlgebraicGeometry.Scheme.{u}}
     (g : ∀ j, X j ⟶ Y j) (hg : ∀ j, IsIndQuasiAffineHom (g j)) :
     IsIndQuasiAffineHom (Limits.Sigma.map g) :=
   IsZariskiLocalAtTarget.sigmaMap g hg
@@ -45,3 +47,4 @@ theorem isIndQuasiAffineHom_sigmaMap {ι : Type v} [Finite ι] {X Y : ι → Sch
 end AlgebraicGeometry
 
 end
+end Stacks

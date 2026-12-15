@@ -150,9 +150,9 @@ end Stacks.SheafOfModules.Invertible
 
 namespace AlgebraicGeometry.Space
 
-attribute [local instance] pointTopology
+attribute [local instance] Stacks.AlgebraicGeometry.Space.pointTopology
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : Stacks.AlgebraicGeometry.BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
     (hZ : B.Contains (⊤_ Scheme.{u}))
 
 /-! ### Positive multiples of a closed subspace -/
@@ -161,19 +161,19 @@ variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
 iterating the sum of closed subspaces of Stacks 083U.  The offset by one is there because that
 sum has no neutral element in the development: `succMultipleClosedSubspaces B S hS X D n` is
 `(n + 1) D`, so that the multiples it produces are exactly the positive ones. -/
-noncomputable def succMultipleClosedSubspaces (X : AlgebraicSpaces B S hS)
-    (D : ClosedSubspaces B S hS X.obj) : ℕ → ClosedSubspaces B S hS X.obj
+noncomputable def _root_.Stacks.AlgebraicGeometry.Space.succMultipleClosedSubspaces (X : Stacks.AlgebraicGeometry.AlgebraicSpaces B S hS)
+    (D : Stacks.AlgebraicGeometry.Space.ClosedSubspaces B S hS X.obj) : ℕ → Stacks.AlgebraicGeometry.Space.ClosedSubspaces B S hS X.obj
   | 0 => D
-  | n + 1 => sumClosedSubspaces B S hS X (succMultipleClosedSubspaces X D n) D
+  | n + 1 => Stacks.AlgebraicGeometry.Space.sumClosedSubspaces B S hS X (Stacks.AlgebraicGeometry.Space.succMultipleClosedSubspaces X D n) D
 
 /-- **A positive multiple of an effective Cartier divisor is an effective Cartier divisor.**
 Induction on the multiple, the inductive step being Stacks 083V. -/
-theorem isEffectiveCartierDivisor_succMultipleClosedSubspaces (X : AlgebraicSpaces B S hS)
-    (D : ClosedSubspaces B S hS X.obj) (hD : IsEffectiveCartierDivisor B S hS X D) (n : ℕ) :
-    IsEffectiveCartierDivisor B S hS X (succMultipleClosedSubspaces B S hS X D n) := by
+theorem _root_.Stacks.AlgebraicGeometry.Space.isEffectiveCartierDivisor_succMultipleClosedSubspaces (X : Stacks.AlgebraicGeometry.AlgebraicSpaces B S hS)
+    (D : Stacks.AlgebraicGeometry.Space.ClosedSubspaces B S hS X.obj) (hD : Stacks.AlgebraicGeometry.Space.IsEffectiveCartierDivisor B S hS X D) (n : ℕ) :
+    Stacks.AlgebraicGeometry.Space.IsEffectiveCartierDivisor B S hS X (Stacks.AlgebraicGeometry.Space.succMultipleClosedSubspaces B S hS X D n) := by
   induction n with
   | zero => exact hD
-  | succ n ih => exact isEffectiveCartierDivisor_sumClosedSubspaces B S hS X _ D ih hD
+  | succ n ih => exact Stacks.AlgebraicGeometry.Space.isEffectiveCartierDivisor_sumClosedSubspaces B S hS X _ D ih hD
 
 /-! ### Twisting a monomorphism out of an ideal sheaf into a divisor difference -/
 
@@ -184,69 +184,69 @@ pairing `𝒪_X(E) ⊗ 𝓘_E ≅ 𝒪_X` of Stacks 0841 gives a monomorphism `�
 a regular global section of the invertible module `L ⊗ 𝒪_X(E)`.  Stacks 0847, part (2) turns
 that section into an effective Cartier divisor `D` with `𝒪_X(D) ≅ L ⊗ 𝒪_X(E)`, and cancelling
 `𝒪_X(E)` against `𝒪_X(-E)` gives `L ≅ 𝒪_X(D - E)`. -/
-theorem exists_isEffectiveCartierDivisor_iso_differenceDivisorSheaf_of_mono
-    (X : AlgebraicSpaces B S hS)
-    (L : SheafOfModules.{u} (structureRingSheaf B S hS X))
-    (hL : AlgebraicGeometry.SheafOfModules.IsInvertible (structureCommRings B S hS X)
-      (structureRingSheaf B S hS X).property L)
-    (E : ClosedSubspaces B S hS X.obj) (hE : IsEffectiveCartierDivisor B S hS X E)
-    (φ : idealSheafOfModules B S hS X E ⟶ L) (hφ : Mono φ) :
-    ∃ (D : ClosedSubspaces B S hS X.obj) (hD : IsEffectiveCartierDivisor B S hS X D),
-      Nonempty (L ≅ differenceDivisorSheaf B S hS X D E hD hE) := by
-  have hAinv : AlgebraicGeometry.SheafOfModules.IsInvertible (structureCommRings B S hS X)
-      (structureRingSheaf B S hS X).property (associatedInvertibleSheaf B S hS X E hE) :=
-    associatedInvertibleSheaf_isInvertible B S hS X E hE
-  obtain ⟨g, hg⟩ := exists_mono_unit_tensorSheaf (structureCommRings B S hS X)
-    (structureRingSheaf B S hS X).property (associatedInvertibleSheaf B S hS X E hE)
-    (idealSheafOfModules B S hS X E) L (associatedInvertibleSheafEvaluation B S hS X E hE) φ hφ
-  have hMinv : AlgebraicGeometry.SheafOfModules.IsInvertible (structureCommRings B S hS X)
-      (structureRingSheaf B S hS X).property
+theorem _root_.Stacks.AlgebraicGeometry.Space.exists_isEffectiveCartierDivisor_iso_differenceDivisorSheaf_of_mono
+    (X : Stacks.AlgebraicGeometry.AlgebraicSpaces B S hS)
+    (L : SheafOfModules.{u} (Stacks.AlgebraicGeometry.Space.structureRingSheaf B S hS X))
+    (hL : Stacks.AlgebraicGeometry.SheafOfModules.IsInvertible (Stacks.AlgebraicGeometry.Space.structureCommRings B S hS X)
+      (Stacks.AlgebraicGeometry.Space.structureRingSheaf B S hS X).property L)
+    (E : Stacks.AlgebraicGeometry.Space.ClosedSubspaces B S hS X.obj) (hE : Stacks.AlgebraicGeometry.Space.IsEffectiveCartierDivisor B S hS X E)
+    (φ : Stacks.AlgebraicGeometry.Space.idealSheafOfModules B S hS X E ⟶ L) (hφ : Mono φ) :
+    ∃ (D : Stacks.AlgebraicGeometry.Space.ClosedSubspaces B S hS X.obj) (hD : Stacks.AlgebraicGeometry.Space.IsEffectiveCartierDivisor B S hS X D),
+      Nonempty (L ≅ Stacks.AlgebraicGeometry.Space.differenceDivisorSheaf B S hS X D E hD hE) := by
+  have hAinv : Stacks.AlgebraicGeometry.SheafOfModules.IsInvertible (Stacks.AlgebraicGeometry.Space.structureCommRings B S hS X)
+      (Stacks.AlgebraicGeometry.Space.structureRingSheaf B S hS X).property (Stacks.AlgebraicGeometry.Space.associatedInvertibleSheaf B S hS X E hE) :=
+    Stacks.AlgebraicGeometry.Space.associatedInvertibleSheaf_isInvertible B S hS X E hE
+  obtain ⟨g, hg⟩ := exists_mono_unit_tensorSheaf (Stacks.AlgebraicGeometry.Space.structureCommRings B S hS X)
+    (Stacks.AlgebraicGeometry.Space.structureRingSheaf B S hS X).property (Stacks.AlgebraicGeometry.Space.associatedInvertibleSheaf B S hS X E hE)
+    (Stacks.AlgebraicGeometry.Space.idealSheafOfModules B S hS X E) L (Stacks.AlgebraicGeometry.Space.associatedInvertibleSheafEvaluation B S hS X E hE) φ hφ
+  have hMinv : Stacks.AlgebraicGeometry.SheafOfModules.IsInvertible (Stacks.AlgebraicGeometry.Space.structureCommRings B S hS X)
+      (Stacks.AlgebraicGeometry.Space.structureRingSheaf B S hS X).property
       ((((Stacks.SheafOfModules.Tensor.sheafTensor.{u + 1, u, u, u, u}
-        ⟨(structureCommRings B S hS X), Presheaf.isSheaf_of_isSheaf_comp _
-          ((structureCommRings B S hS X)) (forget₂ CommRingCat RingCat)
-          ((structureRingSheaf B S hS X).property)⟩).obj (L)).obj
-            ((associatedInvertibleSheaf B S hS X E hE)))) := by
-    have hLB : Stacks.SheafOfModules.IsInvertible (structureCommRings B S hS X)
-        (structureRingSheaf B S hS X).property L :=
+        ⟨(Stacks.AlgebraicGeometry.Space.structureCommRings B S hS X), Presheaf.isSheaf_of_isSheaf_comp _
+          ((Stacks.AlgebraicGeometry.Space.structureCommRings B S hS X)) (forget₂ CommRingCat RingCat)
+          ((Stacks.AlgebraicGeometry.Space.structureRingSheaf B S hS X).property)⟩).obj (L)).obj
+            ((Stacks.AlgebraicGeometry.Space.associatedInvertibleSheaf B S hS X E hE)))) := by
+    have hLB : Stacks.SheafOfModules.IsInvertible (Stacks.AlgebraicGeometry.Space.structureCommRings B S hS X)
+        (Stacks.AlgebraicGeometry.Space.structureRingSheaf B S hS X).property L :=
       Stacks.SheafOfModules.IsInvertible.ofAlgebraicGeometry.{u, u + 1, u} _ _ _ hL
-    have hAB : Stacks.SheafOfModules.IsInvertible (structureCommRings B S hS X)
-        (structureRingSheaf B S hS X).property (associatedInvertibleSheaf B S hS X E hE) :=
+    have hAB : Stacks.SheafOfModules.IsInvertible (Stacks.AlgebraicGeometry.Space.structureCommRings B S hS X)
+        (Stacks.AlgebraicGeometry.Space.structureRingSheaf B S hS X).property (Stacks.AlgebraicGeometry.Space.associatedInvertibleSheaf B S hS X E hE) :=
       Stacks.SheafOfModules.IsInvertible.ofAlgebraicGeometry.{u, u + 1, u} _ _ _ hAinv
     exact Stacks.SheafOfModules.IsInvertible.toAlgebraicGeometry.{u, u + 1, u} _ _ _
-      (Stacks.SheafOfModules.isInvertible_tensorSheaf.{u, u + 1, u} (structureCommRings B S hS X)
-        (structureRingSheaf B S hS X).property _ _)
-  have hs : AlgebraicGeometry.IsRegularSection (structureCommRings B S hS X)
-      (structureRingSheaf B S hS X).property
+      (Stacks.SheafOfModules.isInvertible_tensorSheaf.{u, u + 1, u} (Stacks.AlgebraicGeometry.Space.structureCommRings B S hS X)
+        (Stacks.AlgebraicGeometry.Space.structureRingSheaf B S hS X).property _ _)
+  have hs : Stacks.AlgebraicGeometry.IsRegularSection (Stacks.AlgebraicGeometry.Space.structureCommRings B S hS X)
+      (Stacks.AlgebraicGeometry.Space.structureRingSheaf B S hS X).property
       (((((Stacks.SheafOfModules.Tensor.sheafTensor.{u + 1, u, u, u, u}
-        ⟨(structureCommRings B S hS X), Presheaf.isSheaf_of_isSheaf_comp _
-          ((structureCommRings B S hS X)) (forget₂ CommRingCat RingCat)
-          ((structureRingSheaf B S hS X).property)⟩).obj (L)).obj
-            ((associatedInvertibleSheaf B S hS X E hE)))).unitHomEquiv g) := by
+        ⟨(Stacks.AlgebraicGeometry.Space.structureCommRings B S hS X), Presheaf.isSheaf_of_isSheaf_comp _
+          ((Stacks.AlgebraicGeometry.Space.structureCommRings B S hS X)) (forget₂ CommRingCat RingCat)
+          ((Stacks.AlgebraicGeometry.Space.structureRingSheaf B S hS X).property)⟩).obj (L)).obj
+            ((Stacks.AlgebraicGeometry.Space.associatedInvertibleSheaf B S hS X E hE)))).unitHomEquiv g) := by
     let twist := ((Stacks.SheafOfModules.Tensor.sheafTensor.{u + 1, u, u, u, u}
-      ⟨structureCommRings B S hS X, Presheaf.isSheaf_of_isSheaf_comp _
-        (structureCommRings B S hS X) (forget₂ CommRingCat RingCat)
-        (structureRingSheaf B S hS X).property⟩).obj L).obj
-          (associatedInvertibleSheaf B S hS X E hE)
+      ⟨Stacks.AlgebraicGeometry.Space.structureCommRings B S hS X, Presheaf.isSheaf_of_isSheaf_comp _
+        (Stacks.AlgebraicGeometry.Space.structureCommRings B S hS X) (forget₂ CommRingCat RingCat)
+        (Stacks.AlgebraicGeometry.Space.structureRingSheaf B S hS X).property⟩).obj L).obj
+          (Stacks.AlgebraicGeometry.Space.associatedInvertibleSheaf B S hS X E hE)
     change Mono (twist.unitHomEquiv.symm (twist.unitHomEquiv g))
     exact (congrArg (fun morphism => Mono morphism)
       (twist.unitHomEquiv.symm_apply_apply g)).mpr hg
   obtain ⟨D, hD, ⟨e⟩⟩ :=
-    exists_isEffectiveCartierDivisor_associatedInvertibleSheaf_iso B S hS X _ hMinv _ hs
+    Stacks.AlgebraicGeometry.Space.exists_isEffectiveCartierDivisor_associatedInvertibleSheaf_iso B S hS X _ hMinv _ hs
   refine ⟨D, hD, ⟨?_⟩⟩
   have hcancel : (((Stacks.SheafOfModules.Tensor.sheafTensor.{u + 1, u, u, u, u}
-      ⟨(structureCommRings B S hS X), Presheaf.isSheaf_of_isSheaf_comp _
-        ((structureCommRings B S hS X)) (forget₂ CommRingCat RingCat)
-        ((structureRingSheaf B S hS X).property)⟩).obj
+      ⟨(Stacks.AlgebraicGeometry.Space.structureCommRings B S hS X), Presheaf.isSheaf_of_isSheaf_comp _
+        ((Stacks.AlgebraicGeometry.Space.structureCommRings B S hS X)) (forget₂ CommRingCat RingCat)
+        ((Stacks.AlgebraicGeometry.Space.structureRingSheaf B S hS X).property)⟩).obj
       (((((Stacks.SheafOfModules.Tensor.sheafTensor.{u + 1, u, u, u, u}
-        ⟨(structureCommRings B S hS X), Presheaf.isSheaf_of_isSheaf_comp _
-          ((structureCommRings B S hS X)) (forget₂ CommRingCat RingCat)
-          ((structureRingSheaf B S hS X).property)⟩).obj (L)).obj
-            ((associatedInvertibleSheaf B S hS X E hE)))))).obj
-      ((negativeDivisorSheaf B S hS X E hE))) ≅ L :=
-    tensorInverseCancel (structureCommRings B S hS X) (structureRingSheaf B S hS X).property
-      (associatedInvertibleSheaf B S hS X E hE) L
-  exact (tensorProductIso (structureCommRings B S hS X) (structureRingSheaf B S hS X).property e
-    (Iso.refl (negativeDivisorSheaf B S hS X E hE)) ≪≫ hcancel).symm
+        ⟨(Stacks.AlgebraicGeometry.Space.structureCommRings B S hS X), Presheaf.isSheaf_of_isSheaf_comp _
+          ((Stacks.AlgebraicGeometry.Space.structureCommRings B S hS X)) (forget₂ CommRingCat RingCat)
+          ((Stacks.AlgebraicGeometry.Space.structureRingSheaf B S hS X).property)⟩).obj (L)).obj
+            ((Stacks.AlgebraicGeometry.Space.associatedInvertibleSheaf B S hS X E hE)))))).obj
+      ((Stacks.AlgebraicGeometry.Space.negativeDivisorSheaf B S hS X E hE))) ≅ L :=
+    tensorInverseCancel (Stacks.AlgebraicGeometry.Space.structureCommRings B S hS X) (Stacks.AlgebraicGeometry.Space.structureRingSheaf B S hS X).property
+      (Stacks.AlgebraicGeometry.Space.associatedInvertibleSheaf B S hS X E hE) L
+  exact (tensorProductIso (Stacks.AlgebraicGeometry.Space.structureCommRings B S hS X) (Stacks.AlgebraicGeometry.Space.structureRingSheaf B S hS X).property e
+    (Iso.refl (Stacks.AlgebraicGeometry.Space.negativeDivisorSheaf B S hS X E hE)) ≪≫ hcancel).symm
 
 /-! ### The ideal sheaf of a positive multiple -/
 
@@ -254,43 +254,43 @@ theorem exists_isEffectiveCartierDivisor_iso_differenceDivisorSheaf_of_mono
 ideal sheaf of `D` acting on `𝒪_X`, for `𝓘_D` quasi-coherent.  On an affine chart lying over the
 chart on which sums are formed the ideal of a sum is the product of the ideals (Stacks 083U), and
 on an affine chart the sections of `𝓘_D^{k + 1} 𝒪_X` are `𝓘_D(V)^{k + 1}`. -/
-theorem definingIdealSheaf_succMultipleClosedSubspaces (X : AlgebraicSpaces B S hS)
-    (D : ClosedSubspaces B S hS X.obj)
-    (hD : (definingIdealSheaf B S hS X D).toSheafOfModules.IsQuasicoherentOnSite) (k : ℕ) :
-    definingIdealSheaf B S hS X (succMultipleClosedSubspaces B S hS X D k) =
-      idealPowSubmodule (definingIdealSheaf B S hS X D) (k + 1)
-        (SheafOfModules.unit (structureRingSheaf B S hS X)) := by
-  have hO : (SheafOfModules.unit (structureRingSheaf B S hS X)).IsQuasicoherentOnSite :=
-    SheafOfModules.isQuasicoherentOnSite_unit _
-  have hpow : ∀ (n : ℕ) (A : SmallEtale B S hS X.obj),
-      IsAffine ((SmallEtale.toOver B S hS X.obj ⋙ BigFppfOver.toScheme B S hS).obj A) →
-      (idealPowSubmodule (definingIdealSheaf B S hS X D) n
-        (SheafOfModules.unit (structureRingSheaf B S hS X))).obj (op A) =
-        definingIdealAt B S hS X D (op A) ^ n := by
+theorem _root_.Stacks.AlgebraicGeometry.Space.definingIdealSheaf_succMultipleClosedSubspaces (X : Stacks.AlgebraicGeometry.AlgebraicSpaces B S hS)
+    (D : Stacks.AlgebraicGeometry.Space.ClosedSubspaces B S hS X.obj)
+    (hD : (Stacks.SheafOfModules.IsQuasicoherentOnSite (Stacks.AlgebraicGeometry.Space.definingIdealSheaf B S hS X D).toSheafOfModules)) (k : ℕ) :
+    Stacks.AlgebraicGeometry.Space.definingIdealSheaf B S hS X (Stacks.AlgebraicGeometry.Space.succMultipleClosedSubspaces B S hS X D k) =
+      Stacks.AlgebraicGeometry.Space.idealPowSubmodule (Stacks.AlgebraicGeometry.Space.definingIdealSheaf B S hS X D) (k + 1)
+        (SheafOfModules.unit (Stacks.AlgebraicGeometry.Space.structureRingSheaf B S hS X)) := by
+  have hO : (Stacks.SheafOfModules.IsQuasicoherentOnSite (SheafOfModules.unit (Stacks.AlgebraicGeometry.Space.structureRingSheaf B S hS X))) :=
+    Stacks.Root.SheafOfModules.isQuasicoherentOnSite_unit _
+  have hpow : ∀ (n : ℕ) (A : Stacks.AlgebraicGeometry.Space.SmallEtale B S hS X.obj),
+      IsAffine ((Stacks.AlgebraicGeometry.Space.SmallEtale.toOver B S hS X.obj ⋙ Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj A) →
+      (Stacks.AlgebraicGeometry.Space.idealPowSubmodule (Stacks.AlgebraicGeometry.Space.definingIdealSheaf B S hS X D) n
+        (SheafOfModules.unit (Stacks.AlgebraicGeometry.Space.structureRingSheaf B S hS X))).obj (op A) =
+        Stacks.AlgebraicGeometry.Space.definingIdealAt B S hS X D (op A) ^ n := by
     intro n A hA
-    refine (chartSubmodule_idealPowSubmodule_eq_of_isQuasicoherentOnSite B S hS X.obj X.property
-      (definingIdealSheaf B S hS X D) n _ hO hD A hA).trans ?_
+    refine (Stacks.AlgebraicGeometry.Space.chartSubmodule_idealPowSubmodule_eq_of_isQuasicoherentOnSite B S hS X.obj X.property
+      (Stacks.AlgebraicGeometry.Space.definingIdealSheaf B S hS X D) n _ hO hD A hA).trans ?_
     exact Ideal.mul_top _
   induction k with
   | zero =>
-    refine structureSubmodule_ext_of_forall_isAffine B S hS X _ _ fun A hA => ?_
+    refine Stacks.AlgebraicGeometry.Space.structureSubmodule_ext_of_forall_isAffine B S hS X _ _ fun A hA => ?_
     exact ((hpow 1 A hA).trans (Submodule.pow_one _)).symm
   | succ k ih =>
-    refine structureSubmodule_ext_of_forall_isAffine_hom B S hS X
-      ⟨CostructuredArrow.mk (atlasHom B S hS X), atlasHom_etale B S hS X⟩
-      ((presheafSurjective_iff_isSurjective_yoneda B S hS X.obj X.property _ _).1
-        (atlasHom_surjective B S hS X)) _ _ fun A hA m => ?_
-    have : IsAffine ((BigFppfOver.toScheme B S hS).obj A.obj.left) := hA
-    change definingIdealAt B S hS X (sumClosedSubspaces B S hS X
-      (succMultipleClosedSubspaces B S hS X D k) D) (op A) = _
-    refine (definingIdealAt_sumClosedSubspaces_of_isAffine B S hS X _ D A m).trans ?_
+    refine Stacks.AlgebraicGeometry.Space.structureSubmodule_ext_of_forall_isAffine_hom B S hS X
+      ⟨CostructuredArrow.mk (Stacks.AlgebraicGeometry.Space.atlasHom B S hS X), Stacks.AlgebraicGeometry.Space.atlasHom_etale B S hS X⟩
+      ((Stacks.AlgebraicGeometry.Space.presheafSurjective_iff_isSurjective_yoneda B S hS X.obj X.property _ _).1
+        (Stacks.AlgebraicGeometry.Space.atlasHom_surjective B S hS X)) _ _ fun A hA m => ?_
+    have : IsAffine ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj A.obj.left) := hA
+    change Stacks.AlgebraicGeometry.Space.definingIdealAt B S hS X (Stacks.AlgebraicGeometry.Space.sumClosedSubspaces B S hS X
+      (Stacks.AlgebraicGeometry.Space.succMultipleClosedSubspaces B S hS X D k) D) (op A) = _
+    refine (Stacks.AlgebraicGeometry.Space.definingIdealAt_sumClosedSubspaces_of_isAffine B S hS X _ D A m).trans ?_
     refine Eq.trans ?_ (hpow (k + 1 + 1) A hA).symm
-    have h1 : definingIdealAt B S hS X (succMultipleClosedSubspaces B S hS X D k) (op A) =
-        definingIdealAt B S hS X D (op A) ^ (k + 1) :=
-      (congrArg (fun N : (SheafOfModules.unit (structureRingSheaf B S hS X)).Submodule =>
+    have h1 : Stacks.AlgebraicGeometry.Space.definingIdealAt B S hS X (Stacks.AlgebraicGeometry.Space.succMultipleClosedSubspaces B S hS X D k) (op A) =
+        Stacks.AlgebraicGeometry.Space.definingIdealAt B S hS X D (op A) ^ (k + 1) :=
+      (congrArg (fun N : (SheafOfModules.unit (Stacks.AlgebraicGeometry.Space.structureRingSheaf B S hS X)).Submodule =>
         N.obj (op A)) ih).trans (hpow (k + 1) A hA)
     rw [h1]
-    exact (Submodule.pow_succ (M := definingIdealAt B S hS X D (op A))).symm
+    exact (Submodule.pow_succ (M := Stacks.AlgebraicGeometry.Space.definingIdealAt B S hS X D (op A))).symm
 
 /-! ### Extending a trivialization off a divisor to a monomorphism -/
 
@@ -301,97 +301,97 @@ theorem definingIdealSheaf_succMultipleClosedSubspaces (X : AlgebraicSpaces B S 
 `θ⁻¹ ∘ θ`, which is also the restriction of the inclusion `ℐ^{n + m} ⊆ 𝒪_X`; by injectivity in
 Stacks 07UM the two agree on a deeper `ℐ^{n + m + k}`.  There the composite is a monomorphism,
 hence so is `φ`. -/
-theorem exists_mono_idealPowModule_of_iso (hZ : B.Contains (⊤_ Scheme.{u}))
-    (X : AlgebraicSpaces B S hS) (hN : IsNoetherian B S hS hZ X.obj)
-    (I : IdealSheaves B S hS X.obj X.property) (hI : I.toSheafOfModules.IsQuasicoherentOnSite)
-    (L : Modules.{u, u} B S hS X.obj X.property) (hL : IsCoherent B S hS X.obj X.property L)
-    (θ : (restrictToIdealComplement B S hS X I).obj
+theorem _root_.Stacks.AlgebraicGeometry.Space.exists_mono_idealPowModule_of_iso (hZ : B.Contains (⊤_ Scheme.{u}))
+    (X : Stacks.AlgebraicGeometry.AlgebraicSpaces B S hS) (hN : Stacks.AlgebraicGeometry.Space.IsNoetherian B S hS hZ X.obj)
+    (I : Stacks.AlgebraicGeometry.Space.IdealSheaves B S hS X.obj X.property) (hI : (Stacks.SheafOfModules.IsQuasicoherentOnSite I.toSheafOfModules))
+    (L : Stacks.AlgebraicGeometry.Space.Modules.{u, u} B S hS X.obj X.property) (hL : Stacks.AlgebraicGeometry.Space.IsCoherent B S hS X.obj X.property L)
+    (θ : (Stacks.AlgebraicGeometry.Space.restrictToIdealComplement B S hS X I).obj
         (SheafOfModules.unit
           ((Stacks.SheafOfModules.Tensor.ringSheaf
-              (smallEtaleRingedSite B S hS X.obj X.property).O))) ≅
-      (restrictToIdealComplement B S hS X I).obj L) :
-    ∃ (N : ℕ) (φ : idealPowModule I (N + 1)
+              (Stacks.AlgebraicGeometry.Space.smallEtaleRingedSite B S hS X.obj X.property).O))) ≅
+      (Stacks.AlgebraicGeometry.Space.restrictToIdealComplement B S hS X I).obj L) :
+    ∃ (N : ℕ) (φ : Stacks.AlgebraicGeometry.Space.idealPowModule I (N + 1)
         (SheafOfModules.unit
           ((Stacks.SheafOfModules.Tensor.ringSheaf
-              (smallEtaleRingedSite B S hS X.obj X.property).O))) ⟶ L),
+              (Stacks.AlgebraicGeometry.Space.smallEtaleRingedSite B S hS X.obj X.property).O))) ⟶ L),
       Mono φ := by
-  have : Fact (HasEtaleLocalProperty B S hS X.obj
+  have : Fact (Stacks.AlgebraicGeometry.Space.HasEtaleLocalProperty B S hS X.obj
       (fun V : Scheme.{u} => IsLocallyNoetherian V)) := ⟨hN.2.2⟩
   set O := SheafOfModules.unit
-    ((Stacks.SheafOfModules.Tensor.ringSheaf (smallEtaleRingedSite B S hS X.obj X.property).O))
-  have hO : IsCoherent B S hS X.obj X.property O :=
-    isCoherent_structureSheaf B S hS X.obj X.property
-  have : L.IsQuasicoherentOnSite := hL.toIsQuasicoherentOnSite
-  have : O.IsQuasicoherentOnSite := hO.toIsQuasicoherentOnSite
+    ((Stacks.SheafOfModules.Tensor.ringSheaf (Stacks.AlgebraicGeometry.Space.smallEtaleRingedSite B S hS X.obj X.property).O))
+  have hO : Stacks.AlgebraicGeometry.Space.IsCoherent B S hS X.obj X.property O :=
+    Stacks.AlgebraicGeometry.Space.isCoherent_structureSheaf B S hS X.obj X.property
+  have : (Stacks.SheafOfModules.IsQuasicoherentOnSite L) := hL.toIsQuasicoherentOnSite
+  have : (Stacks.SheafOfModules.IsQuasicoherentOnSite O) := hO.toIsQuasicoherentOnSite
   have hforget : PreservesFilteredColimitsOfSize.{0, 0} (forget AddCommGrpCat.{u + 1}) :=
     preservesSmallestFilteredColimits_of_preservesFilteredColimits _
-  have hext : ∀ (G F : Modules.{u, u} B S hS X.obj X.property) (_ : IsCoherent B S hS X.obj
+  have hext : ∀ (G F : Stacks.AlgebraicGeometry.Space.Modules.{u, u} B S hS X.obj X.property) (_ : Stacks.AlgebraicGeometry.Space.IsCoherent B S hS X.obj
       X.property G)
-      [F.IsQuasicoherentOnSite]
-      (τ : (restrictToIdealComplement B S hS X I).obj G ⟶
-        (restrictToIdealComplement B S hS X I).obj F),
-      ∃ (n : ℕ) (φ : idealPowModule I n G ⟶ F), homRestrict B S hS X I φ = τ := by
+      [(Stacks.SheafOfModules.IsQuasicoherentOnSite F)]
+      (τ : (Stacks.AlgebraicGeometry.Space.restrictToIdealComplement B S hS X I).obj G ⟶
+        (Stacks.AlgebraicGeometry.Space.restrictToIdealComplement B S hS X I).obj F),
+      ∃ (n : ℕ) (φ : Stacks.AlgebraicGeometry.Space.idealPowModule I n G ⟶ F), Stacks.AlgebraicGeometry.Space.homRestrict B S hS X I φ = τ := by
     intro G F hG _ τ
-    obtain ⟨z, hz⟩ := (canonicalMapToHomRestrict_bijective B S hS X I hZ hN hI G F hG).2 τ
-    obtain ⟨n, φ, rfl⟩ := Limits.Concrete.colimit_exists_rep (homSystem B S hS X I G F) z
-    exact ⟨n, φ, (canonicalMapToHomRestrict_ι B S hS X I G F n φ).symm.trans hz⟩
+    obtain ⟨z, hz⟩ := (Stacks.AlgebraicGeometry.Space.canonicalMapToHomRestrict_bijective B S hS X I hZ hN hI G F hG).2 τ
+    obtain ⟨n, φ, rfl⟩ := Limits.Concrete.colimit_exists_rep (Stacks.AlgebraicGeometry.Space.homSystem B S hS X I G F) z
+    exact ⟨n, φ, (Stacks.AlgebraicGeometry.Space.canonicalMapToHomRestrict_ι B S hS X I G F n φ).symm.trans hz⟩
   obtain ⟨n, φ, hφ⟩ := hext O L hO θ.hom
   obtain ⟨m, χ, hχ⟩ := hext L O hL θ.inv
   -- `φ` carries `ℐ^{n + m}` into `ℐᵐ L`.
-  have hmem : ∀ (W : (SmallEtale B S hS X.obj)ᵒᵖ)
-      (z : (idealPowModule I (n + m) O).val.obj W),
-      ((idealPowModuleHomOfLE I O (Nat.le_add_right n m) ≫ φ).val.app W).hom z ∈
-        (idealPowSubmodule I m L).obj W := fun W z =>
+  have hmem : ∀ (W : (Stacks.AlgebraicGeometry.Space.SmallEtale B S hS X.obj)ᵒᵖ)
+      (z : (Stacks.AlgebraicGeometry.Space.idealPowModule I (n + m) O).val.obj W),
+      ((Stacks.AlgebraicGeometry.Space.idealPowModuleHomOfLE I O (Nat.le_add_right n m) ≫ φ).val.app W).hom z ∈
+        (Stacks.AlgebraicGeometry.Space.idealPowSubmodule I m L).obj W := fun W z =>
     (Stacks.Sites.idealPowSmul_mono_right I m le_top) W
       (Stacks.Sites.idealPowSmul_top_map_le φ I m W _
-        (idealPowModuleHomOfLE_app_mem_idealPowSmul_top B S hS X I O n m W z))
-  set φm := (idealPowSubmodule I m L).factorThru
-    (idealPowModuleHomOfLE I O (Nat.le_add_right n m) ≫ φ) hmem
-  have hφm : φm ≫ idealPowModuleι I m L =
-      idealPowModuleHomOfLE I O (Nat.le_add_right n m) ≫ φ :=
-    (idealPowSubmodule I m L).factorThru_ι _ hmem
+        (Stacks.AlgebraicGeometry.Space.idealPowModuleHomOfLE_app_mem_idealPowSmul_top B S hS X I O n m W z))
+  set φm := (Stacks.SheafOfModules.Submodule.factorThru (Stacks.AlgebraicGeometry.Space.idealPowSubmodule I m L)
+    (Stacks.AlgebraicGeometry.Space.idealPowModuleHomOfLE I O (Nat.le_add_right n m) ≫ φ) hmem)
+  have hφm : φm ≫ Stacks.AlgebraicGeometry.Space.idealPowModuleι I m L =
+      Stacks.AlgebraicGeometry.Space.idealPowModuleHomOfLE I O (Nat.le_add_right n m) ≫ φ :=
+    (Stacks.SheafOfModules.Submodule.factorThru_ι (Stacks.AlgebraicGeometry.Space.idealPowSubmodule I m L) _ hmem)
   -- On `U` the composite `ℐ^{n + m} ⟶ ℐᵐ L ⟶ 𝒪_X` is the inclusion.
-  have hres : homRestrict B S hS X I (φm ≫ χ) =
-      homRestrict B S hS X I (idealPowModuleι I (n + m) O) := by
-    have hRφm : (restrictToIdealComplement B S hS X I).map φm =
-        ((restrictToIdealComplement B S hS X I).map
-            (idealPowModuleHomOfLE I O (Nat.le_add_right n m)) ≫
-          (restrictToIdealComplement B S hS X I).map φ) ≫
-          (idealPowRestrictIso B S hS X I m L).inv := by
-      rw [Iso.eq_comp_inv, idealPowRestrictIso_hom, ← Functor.map_comp, hφm, Functor.map_comp]
-    have h1 : homRestrict B S hS X I (φm ≫ χ) = θ.hom ≫ θ.inv := by
+  have hres : Stacks.AlgebraicGeometry.Space.homRestrict B S hS X I (φm ≫ χ) =
+      Stacks.AlgebraicGeometry.Space.homRestrict B S hS X I (Stacks.AlgebraicGeometry.Space.idealPowModuleι I (n + m) O) := by
+    have hRφm : (Stacks.AlgebraicGeometry.Space.restrictToIdealComplement B S hS X I).map φm =
+        ((Stacks.AlgebraicGeometry.Space.restrictToIdealComplement B S hS X I).map
+            (Stacks.AlgebraicGeometry.Space.idealPowModuleHomOfLE I O (Nat.le_add_right n m)) ≫
+          (Stacks.AlgebraicGeometry.Space.restrictToIdealComplement B S hS X I).map φ) ≫
+          (Stacks.AlgebraicGeometry.Space.idealPowRestrictIso B S hS X I m L).inv := by
+      rw [Iso.eq_comp_inv, Stacks.AlgebraicGeometry.Space.idealPowRestrictIso_hom, ← Functor.map_comp, hφm, Functor.map_comp]
+    have h1 : Stacks.AlgebraicGeometry.Space.homRestrict B S hS X I (φm ≫ χ) = θ.hom ≫ θ.inv := by
       rw [← hφ, ← hχ]
-      simp only [homRestrict, Functor.map_comp, hRφm, Category.assoc]
-      rw [← Category.assoc (idealPowRestrictIso B S hS X I (n + m) O).inv,
-        idealPowRestrictIso_inv_comp_map_idealPowModuleHomOfLE]
+      simp only [Stacks.AlgebraicGeometry.Space.homRestrict, Functor.map_comp, hRφm, Category.assoc]
+      rw [← Category.assoc (Stacks.AlgebraicGeometry.Space.idealPowRestrictIso B S hS X I (n + m) O).inv,
+        Stacks.AlgebraicGeometry.Space.idealPowRestrictIso_inv_comp_map_idealPowModuleHomOfLE]
     rw [h1, Iso.hom_inv_id]
-    simp only [homRestrict, ← idealPowRestrictIso_hom, Iso.inv_hom_id]
+    simp only [Stacks.AlgebraicGeometry.Space.homRestrict, ← Stacks.AlgebraicGeometry.Space.idealPowRestrictIso_hom, Iso.inv_hom_id]
   -- By injectivity they agree on a deeper power.
-  have hcol : Limits.colimit.ι (homSystem B S hS X I O O) (n + m) (φm ≫ χ) =
-      Limits.colimit.ι (homSystem B S hS X I O O) (n + m) (idealPowModuleι I (n + m) O) := by
-    refine canonicalMapToHomRestrict_injective B S hS X I hZ hN hI O O hO ?_
-    rw [canonicalMapToHomRestrict_ι, canonicalMapToHomRestrict_ι, hres]
+  have hcol : Limits.colimit.ι (Stacks.AlgebraicGeometry.Space.homSystem B S hS X I O O) (n + m) (φm ≫ χ) =
+      Limits.colimit.ι (Stacks.AlgebraicGeometry.Space.homSystem B S hS X I O O) (n + m) (Stacks.AlgebraicGeometry.Space.idealPowModuleι I (n + m) O) := by
+    refine Stacks.AlgebraicGeometry.Space.canonicalMapToHomRestrict_injective B S hS X I hZ hN hI O O hO ?_
+    rw [Stacks.AlgebraicGeometry.Space.canonicalMapToHomRestrict_ι, Stacks.AlgebraicGeometry.Space.canonicalMapToHomRestrict_ι, hres]
   obtain ⟨k, f, g, hfg⟩ := Limits.Concrete.colimit_exists_of_rep_eq _ _ _ hcol
-  have hfg' : (homSystem B S hS X I O O).map f (φm ≫ χ) =
-      (homSystem B S hS X I O O).map f (idealPowModuleι I (n + m) O) := by
+  have hfg' : (Stacks.AlgebraicGeometry.Space.homSystem B S hS X I O O).map f (φm ≫ χ) =
+      (Stacks.AlgebraicGeometry.Space.homSystem B S hS X I O O).map f (Stacks.AlgebraicGeometry.Space.idealPowModuleι I (n + m) O) := by
     rw [hfg, Subsingleton.elim f g]
-  rw [homSystem_map, homSystem_map, idealPowModuleHomOfLE_comp_ι] at hfg'
-  have hmono₁ : Mono (idealPowModuleHomOfLE I O (leOfHom f) ≫ φm) := by
-    have : Mono ((idealPowModuleHomOfLE I O (leOfHom f) ≫ φm) ≫ χ) := by
+  rw [Stacks.AlgebraicGeometry.Space.homSystem_map, Stacks.AlgebraicGeometry.Space.homSystem_map, Stacks.AlgebraicGeometry.Space.idealPowModuleHomOfLE_comp_ι] at hfg'
+  have hmono₁ : Mono (Stacks.AlgebraicGeometry.Space.idealPowModuleHomOfLE I O (leOfHom f) ≫ φm) := by
+    have : Mono ((Stacks.AlgebraicGeometry.Space.idealPowModuleHomOfLE I O (leOfHom f) ≫ φm) ≫ χ) := by
       rw [Category.assoc, hfg']
       infer_instance
     exact mono_of_mono _ χ
   have hk : n ≤ k + 1 := (Nat.le_add_right n m).trans ((leOfHom f).trans (Nat.le_succ k))
-  refine ⟨k, idealPowModuleHomOfLE I O hk ≫ φ, ?_⟩
-  have hfac : idealPowModuleHomOfLE I O hk ≫ φ =
-      idealPowModuleHomOfLE I O (Nat.le_succ k) ≫
-        (idealPowModuleHomOfLE I O (leOfHom f) ≫ φm) ≫ idealPowModuleι I m L := by
+  refine ⟨k, Stacks.AlgebraicGeometry.Space.idealPowModuleHomOfLE I O hk ≫ φ, ?_⟩
+  have hfac : Stacks.AlgebraicGeometry.Space.idealPowModuleHomOfLE I O hk ≫ φ =
+      Stacks.AlgebraicGeometry.Space.idealPowModuleHomOfLE I O (Nat.le_succ k) ≫
+        (Stacks.AlgebraicGeometry.Space.idealPowModuleHomOfLE I O (leOfHom f) ≫ φm) ≫ Stacks.AlgebraicGeometry.Space.idealPowModuleι I m L := by
     rw [Category.assoc, hφm, ← Category.assoc, ← Category.assoc,
       Stacks.SheafOfModules.Submodule.homOfLE_comp_homOfLE,
       Stacks.SheafOfModules.Submodule.homOfLE_comp_homOfLE]
   rw [hfac]
-  have : Mono (idealPowModuleHomOfLE I O (Nat.le_succ k)) :=
-    mono_of_mono_fac (idealPowModuleHomOfLE_comp_ι I O (Nat.le_succ k))
+  have : Mono (Stacks.AlgebraicGeometry.Space.idealPowModuleHomOfLE I O (Nat.le_succ k)) :=
+    mono_of_mono_fac (Stacks.AlgebraicGeometry.Space.idealPowModuleHomOfLE_comp_ι I O (Nat.le_succ k))
   infer_instance
 
 /-! ### Stacks 0DMM -/
@@ -409,52 +409,52 @@ sheaf of the effective Cartier divisor `n D₀` (Stacks 083U, 083V).  Twisting b
 gives a regular global section of `L ⊗ 𝒪_X(n D₀)`, which is `𝒪_X(D)` for an effective Cartier
 divisor `D` by Stacks 0847, part (2); so `L ≅ 𝒪_X(D - n D₀)`. -/
 @[stacks 0DMM]
-theorem exists_isEffectiveCartierDivisor_iso_differenceDivisorSheaf
-    (X : AlgebraicSpaces B S hS)
-    (separated : IsAbsolutelySeparated B S hS hZ X.obj)
-    (noetherian : IsNoetherian B S hS hZ X.obj)
-    (regular : HasEtaleLocalProperty B S hS X.obj
-      (fun T : Scheme.{u} => _root_.AlgebraicGeometry.IsRegular T))
-    (L : SheafOfModules.{u} (structureRingSheaf B S hS X))
-    (invertible : AlgebraicGeometry.SheafOfModules.IsInvertible (structureCommRings B S hS X)
-      (structureRingSheaf B S hS X).property L) :
-    ∃ (D D' : ClosedSubspaces B S hS X.obj) (cD : IsEffectiveCartierDivisor B S hS X D)
-      (cD' : IsEffectiveCartierDivisor B S hS X D'),
-      Nonempty (L ≅ differenceDivisorSheaf B S hS X D D' cD cD') := by
-  have : Fact (HasEtaleLocalProperty B S hS X.obj
+theorem _root_.Stacks.AlgebraicGeometry.Space.exists_isEffectiveCartierDivisor_iso_differenceDivisorSheaf
+    (X : Stacks.AlgebraicGeometry.AlgebraicSpaces B S hS)
+    (separated : Stacks.AlgebraicGeometry.Space.IsAbsolutelySeparated B S hS hZ X.obj)
+    (noetherian : Stacks.AlgebraicGeometry.Space.IsNoetherian B S hS hZ X.obj)
+    (regular : Stacks.AlgebraicGeometry.Space.HasEtaleLocalProperty B S hS X.obj
+      (fun T : Scheme.{u} => Stacks.AlgebraicGeometry.IsRegular T))
+    (L : SheafOfModules.{u} (Stacks.AlgebraicGeometry.Space.structureRingSheaf B S hS X))
+    (invertible : Stacks.AlgebraicGeometry.SheafOfModules.IsInvertible (Stacks.AlgebraicGeometry.Space.structureCommRings B S hS X)
+      (Stacks.AlgebraicGeometry.Space.structureRingSheaf B S hS X).property L) :
+    ∃ (D D' : Stacks.AlgebraicGeometry.Space.ClosedSubspaces B S hS X.obj) (cD : Stacks.AlgebraicGeometry.Space.IsEffectiveCartierDivisor B S hS X D)
+      (cD' : Stacks.AlgebraicGeometry.Space.IsEffectiveCartierDivisor B S hS X D'),
+      Nonempty (L ≅ Stacks.AlgebraicGeometry.Space.differenceDivisorSheaf B S hS X D D' cD cD') := by
+  have : Fact (Stacks.AlgebraicGeometry.Space.HasEtaleLocalProperty B S hS X.obj
       (fun V : Scheme.{u} => IsLocallyNoetherian V)) := ⟨noetherian.2.2⟩
   -- A dense affine open subspace on which `L` is trivial, and its complementary divisor.
   obtain ⟨C, hCaff, hC, hCdense, s, hs⟩ :=
-    exists_denseAffineOpenChart_bijective_smul B S hS hZ X noetherian L invertible
-  obtain ⟨D₀, hD₀, hpt⟩ := exists_isEffectiveCartierDivisor_compl_denseAffineOpen' B S hS hZ X
+    Stacks.AlgebraicGeometry.Space.exists_denseAffineOpenChart_bijective_smul B S hS hZ X noetherian L invertible
+  obtain ⟨D₀, hD₀, hpt⟩ := Stacks.AlgebraicGeometry.Space.exists_isEffectiveCartierDivisor_compl_denseAffineOpen' B S hS hZ X
     separated noetherian regular C.obj.left hCaff C.obj.hom hC hCdense
-  set I : IdealSheaves B S hS X.obj X.property := definingIdealSheaf B S hS X D₀ with hIdef
-  have hIq : I.toSheafOfModules.IsQuasicoherentOnSite :=
-    isQuasicoherentOnSite_of_isInvertible B S hS X _ hD₀
-  have hsub : idealUnitLocus B S hS X I ⊆
-      Set.range (pointsMap B S hS (yoneda.obj C.obj.left) C.obj.hom) := by
-    have h1 := range_pointsMap_ι_eq_idealZeroLocus B S hS X D₀
-    rw [hpt, idealZeroLocus] at h1
+  set I : Stacks.AlgebraicGeometry.Space.IdealSheaves B S hS X.obj X.property := Stacks.AlgebraicGeometry.Space.definingIdealSheaf B S hS X D₀ with hIdef
+  have hIq : (Stacks.SheafOfModules.IsQuasicoherentOnSite I.toSheafOfModules) :=
+    Stacks.AlgebraicGeometry.Space.isQuasicoherentOnSite_of_isInvertible B S hS X _ hD₀
+  have hsub : Stacks.AlgebraicGeometry.Space.idealUnitLocus B S hS X I ⊆
+      Set.range (Stacks.AlgebraicGeometry.Space.pointsMap B S hS (yoneda.obj C.obj.left) C.obj.hom) := by
+    have h1 := Stacks.AlgebraicGeometry.Space.range_pointsMap_ι_eq_idealZeroLocus B S hS X D₀
+    rw [hpt, Stacks.AlgebraicGeometry.Space.idealZeroLocus] at h1
     exact (compl_inj_iff.mp h1).symm.le
   -- The trivialization over `U = X ∖ D₀`.
-  have hLq := isQuasicoherentOnSite_of_isInvertible B S hS X L invertible
-  have hLc := isCartesianOnAffineCharts_of_isQuasicoherentOnSite B S hS X.obj X.property L hLq
-  have hθ := isIso_unitHomEquiv_symm_pcSection X I C hC hsub hCaff L hLc s hs
-  have hLcoh : IsCoherent B S hS X.obj X.property L :=
-    isCoherent_of_isInvertible L
+  have hLq := Stacks.AlgebraicGeometry.Space.isQuasicoherentOnSite_of_isInvertible B S hS X L invertible
+  have hLc := Stacks.AlgebraicGeometry.Space.isCartesianOnAffineCharts_of_isQuasicoherentOnSite B S hS X.obj X.property L hLq
+  have hθ := Stacks.AlgebraicGeometry.Space.isIso_unitHomEquiv_symm_pcSection X I C hC hsub hCaff L hLc s hs
+  have hLcoh : Stacks.AlgebraicGeometry.Space.IsCoherent B S hS X.obj X.property L :=
+    Stacks.AlgebraicGeometry.Space.isCoherent_of_isInvertible L
       (Stacks.SheafOfModules.IsInvertible.ofAlgebraicGeometry.{u, u + 1, u} _ _ _ invertible)
   -- It extends to a monomorphism out of a power of the ideal of `D₀`.
-  obtain ⟨N, φ, hφ⟩ := exists_mono_idealPowModule_of_iso B S hS hZ X noetherian I hIq L hLcoh
-    (@asIso _ _ _ _ ((SheafOfModules.unitHomEquiv _).symm (pcSection X I C hC hsub L s)) hθ)
-  have hE : IsEffectiveCartierDivisor B S hS X (succMultipleClosedSubspaces B S hS X D₀ N) :=
-    isEffectiveCartierDivisor_succMultipleClosedSubspaces B S hS X D₀ hD₀ N
-  have hEq := definingIdealSheaf_succMultipleClosedSubspaces B S hS X D₀ hIq N
+  obtain ⟨N, φ, hφ⟩ := Stacks.AlgebraicGeometry.Space.exists_mono_idealPowModule_of_iso B S hS hZ X noetherian I hIq L hLcoh
+    (@asIso _ _ _ _ ((SheafOfModules.unitHomEquiv _).symm (Stacks.AlgebraicGeometry.Space.pcSection X I C hC hsub L s)) hθ)
+  have hE : Stacks.AlgebraicGeometry.Space.IsEffectiveCartierDivisor B S hS X (Stacks.AlgebraicGeometry.Space.succMultipleClosedSubspaces B S hS X D₀ N) :=
+    Stacks.AlgebraicGeometry.Space.isEffectiveCartierDivisor_succMultipleClosedSubspaces B S hS X D₀ hD₀ N
+  have hEq := Stacks.AlgebraicGeometry.Space.definingIdealSheaf_succMultipleClosedSubspaces B S hS X D₀ hIq N
   have hmono : Mono (Stacks.SheafOfModules.Submodule.homOfLE hEq.le) :=
     mono_of_mono_fac (Stacks.SheafOfModules.Submodule.homOfLE_comp_ι hEq.le)
-  obtain ⟨D, hD, hiso⟩ := exists_isEffectiveCartierDivisor_iso_differenceDivisorSheaf_of_mono
+  obtain ⟨D, hD, hiso⟩ := Stacks.AlgebraicGeometry.Space.exists_isEffectiveCartierDivisor_iso_differenceDivisorSheaf_of_mono
     B S hS X L invertible _ hE (Stacks.SheafOfModules.Submodule.homOfLE hEq.le ≫ φ)
     (mono_comp' hmono hφ)
-  exact ⟨D, succMultipleClosedSubspaces B S hS X D₀ N, hD, hE, hiso⟩
+  exact ⟨D, Stacks.AlgebraicGeometry.Space.succMultipleClosedSubspaces B S hS X D₀ N, hD, hE, hiso⟩
 
 end AlgebraicGeometry.Space
 

@@ -40,19 +40,21 @@ recovered.
 * [Stacks Project, Tag 08F4](https://stacks.math.columbia.edu/tag/08F4)
 -/
 
+namespace Stacks
 attribute [local instance 10000] AlgebraicGeometry.Space.modules_abelian
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance 10000] HasDerivedCategory.standard
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- A derived-category object isomorphic to one with quasi-coherent cohomology has quasi-coherent
 cohomology. -/
@@ -163,3 +165,5 @@ theorem qcohDerived_of_qcohDerived_smallEtaleDerivedModulePullback_of_isFiniteOr
     (derivedCategoryB_smallEtaleDerivedModulePullback_of_comp_eq B S hS s _ _ hs K (hall n))
 
 end AlgebraicGeometry.Space
+end
+end Stacks

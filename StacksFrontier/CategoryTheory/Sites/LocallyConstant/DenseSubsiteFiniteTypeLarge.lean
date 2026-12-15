@@ -49,7 +49,7 @@ theorem isConstantFGOver_sheafPushforwardContinuous_of_large
     (F : Sheaf K (ModuleCat.{max u v w} Λ)) (W : C) (h : IsConstantFGOver K Λ (G.obj W) F) :
     IsConstantFGOver J Λ W
       ((G.sheafPushforwardContinuous (ModuleCat.{max u v w} Λ) J K).obj F) := by
-  have := Functor.isDenseSubsite_overPost_of_fullyFaithful J K G W
+  have := CategoryTheory.Functor.isDenseSubsite_overPost_of_fullyFaithful J K G W
   let Φ := (Over.post (X := W) G).sheafPushforwardContinuous (ModuleCat.{max u v w} Λ)
     (J.over W) (K.over (G.obj W))
   have hres : Φ.obj ((K.overPullback (ModuleCat.{max u v w} Λ) (G.obj W)).obj F) ≅

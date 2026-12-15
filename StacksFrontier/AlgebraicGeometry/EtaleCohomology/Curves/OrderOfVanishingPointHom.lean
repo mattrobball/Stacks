@@ -53,10 +53,11 @@ zero where the order of vanishing is not meaningful; this is what lets a consume
 of components by all points, or by the closed points, without carrying a codimension hypothesis.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory Order TopologicalSpace
-open AlgebraicGeometry AlgebraicGeometry.Scheme
+open _root_.CategoryTheory Order _root_.TopologicalSpace
+open _root_.AlgebraicGeometry _root_.AlgebraicGeometry.Scheme
 
 universe u
 
@@ -64,7 +65,7 @@ namespace AlgebraicGeometry
 
 namespace Scheme
 
-variable {X : Scheme.{u}} [IsIntegral X] [IsLocallyNoetherian X]
+variable {X : Scheme.{u}} [AlgebraicGeometry.IsIntegral X] [IsLocallyNoetherian X]
 
 /-- **The order of vanishing at a point of a locally Noetherian integral scheme, as a homomorphism
 from the units of the function field, written additively, to `ℤ`.**
@@ -126,3 +127,4 @@ end IsCurve
 end AlgebraicGeometry
 
 end
+end Stacks

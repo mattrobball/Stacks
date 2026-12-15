@@ -491,7 +491,7 @@ an ample invertible module on the reduction descends to an ample invertible modu
 a Frobenius power supplies a norm of degree a positive power of `p` for the canonical morphism
 from the reduction ([Stacks, Tag 0BDZ]). -/
 @[stacks 0BD4 "reduction_characteristic_p_case"]
-theorem exists_isAmple_of_isAmple_reduction_char_p (Y : Scheme.{u}) [IsNoetherian Y] (p : ℕ)
+theorem exists_isAmple_of_isAmple_reduction_char_p (Y : Scheme.{u}) [AlgebraicGeometry.IsNoetherian Y] (p : ℕ)
     (hp : p.Prime) (hchar : (p : Γ(Y, ⊤)) = 0)
     (L : (Scheme.IdealSheafData.vanishingIdeal (⊤ : Closeds Y)).subscheme.Modules)
     [IsInvertibleModule (Scheme.IdealSheafData.vanishingIdeal (⊤ : Closeds Y)).subscheme L]
@@ -509,7 +509,7 @@ is integral, so [Stacks, Tag 0BD3] supplies a norm of the function-field degree.
   ega "II 6.6.1" "absolute, Y normal",
   ega "II 6.6.2" "Y integral normal"]
 theorem exists_isAmple_of_isIntegral_isNormal {X Y : Scheme.{u}} (f : X ⟶ Y) [IsFinite f]
-    [Surjective f] [IsIntegral Y] [IsNormal Y] (L : X.Modules) [IsInvertibleModule X L]
+    [Surjective f] [AlgebraicGeometry.IsIntegral Y] [AlgebraicGeometry.IsNormal Y] (L : X.Modules) [IsInvertibleModule X L]
     (hL : Stacks.Ample.IsAmple X L) :
     ∃ (M : Y.Modules) (hM : IsInvertibleModule Y M), @Stacks.Ample.IsAmple Y M hM := by
   classical
@@ -524,8 +524,8 @@ theorem exists_isAmple_of_isIntegral_isNormal {X Y : Scheme.{u}} (f : X ⟶ Y) [
   have hIrr : IsIrreducible (Set.range I.subschemeι.base) := by
     rw [I.range_subschemeι, hsupport]; exact isIrreducible_irreducibleComponent
   have : IrreducibleSpace I.subscheme :=
-    Scheme.IdealSheafData.irreducibleSpace_subscheme X I hIrr
-  have : IsIntegral I.subscheme := isIntegral_of_irreducibleSpace_of_isReduced _
+    AlgebraicGeometry.Scheme.IdealSheafData.irreducibleSpace_subscheme X I hIrr
+  have : AlgebraicGeometry.IsIntegral I.subscheme := isIntegral_of_irreducibleSpace_of_isReduced _
   have : IsFinite I.subschemeι := IsFinite.instOfIsClosedImmersion _
   have : IsFinite (I.subschemeι ≫ f) := IsFinite.instCompScheme _ f
   have himage : f.base '' irreducibleComponent x = Set.univ := by

@@ -60,23 +60,23 @@ variable {X Y Z : Scheme.{u}}
 `V` containing the image of `c ≫ π`, the section restricted to `V` pulled back twice. -/
 theorem pullbackGlobalSections_pullbackGlobalSections (π : Y ⟶ X) (c : Z ⟶ Y) (M : X.Modules)
     (V : X.Opens) (h : ⊤ ≤ c ⁻¹ᵁ π ⁻¹ᵁ V) (x : Γ(M, ⊤)) :
-    pullbackGlobalSections c ((Scheme.Modules.pullback π).obj M)
-        (pullbackGlobalSections π M x) =
+    AlgebraicGeometry.pullbackGlobalSections c ((Scheme.Modules.pullback π).obj M)
+        (AlgebraicGeometry.pullbackGlobalSections π M x) =
       ((Scheme.Modules.pullback c).obj ((Scheme.Modules.pullback π).obj M)).val.map
         (homOfLE h).op
-        (unitSection c ((Scheme.Modules.pullback π).obj M) (π ⁻¹ᵁ V)
-          (unitSection π M V (M.val.map (homOfLE le_top).op x))) := by
+        (AlgebraicGeometry.RelativeProjDegreeOne.unitSection c ((Scheme.Modules.pullback π).obj M) (π ⁻¹ᵁ V)
+          (AlgebraicGeometry.RelativeProjDegreeOne.unitSection π M V (M.val.map (homOfLE le_top).op x))) := by
   set N := (Scheme.Modules.pullback π).obj M
   set N' := (Scheme.Modules.pullback c).obj N
   have h1 := Stacks.Chow.GenuineChern.unitSection_restrict π M (le_top : V ≤ ⊤) x
   have key := fun {W : Y.Opens} (hW : W ≤ π ⁻¹ᵁ ⊤) =>
-    Stacks.Chow.GenuineChern.unitSection_restrict c N hW (unitSection π M ⊤ x)
+    Stacks.Chow.GenuineChern.unitSection_restrict c N hW (AlgebraicGeometry.RelativeProjDegreeOne.unitSection π M ⊤ x)
   rw [h1, key (π.preimage_mono le_top)]
-  change N'.val.map _ (unitSection c N ⊤ (N.val.map _ (unitSection π M ⊤ x))) = _
+  change N'.val.map _ (AlgebraicGeometry.RelativeProjDegreeOne.unitSection c N ⊤ (N.val.map _ (AlgebraicGeometry.RelativeProjDegreeOne.unitSection π M ⊤ x))) = _
   rw [show N.val.map (eqToHom (show (⊤ : Y.Opens) = π ⁻¹ᵁ ⊤ by simp)).op
-      (unitSection π M ⊤ x) =
+      (AlgebraicGeometry.RelativeProjDegreeOne.unitSection π M ⊤ x) =
       N.val.map (homOfLE (show (⊤ : Y.Opens) ≤ π ⁻¹ᵁ ⊤ from le_top)).op
-        (unitSection π M ⊤ x) from rfl, key le_top]
+        (AlgebraicGeometry.RelativeProjDegreeOne.unitSection π M ⊤ x) from rfl, key le_top]
   change N'.presheaf.map _ (N'.presheaf.map _ _) = N'.presheaf.map _ (N'.presheaf.map _ _)
   rw [← ConcreteCategory.comp_apply, ← Functor.map_comp, ← ConcreteCategory.comp_apply,
     ← Functor.map_comp]
@@ -88,13 +88,13 @@ pulled back twice. -/
 theorem pullbackGlobalSections_app_pullbackGlobalSections (π : Y ⟶ X) (c : Z ⟶ Y)
     (M : X.Modules) (L : Y.Modules) (φ : (Scheme.Modules.pullback π).obj M ⟶ L) (V : X.Opens)
     (h : ⊤ ≤ c ⁻¹ᵁ π ⁻¹ᵁ V) (x : Γ(M, ⊤)) :
-    pullbackGlobalSections c L (φ.app ⊤ (pullbackGlobalSections π M x)) =
+    AlgebraicGeometry.pullbackGlobalSections c L (φ.app ⊤ (AlgebraicGeometry.pullbackGlobalSections π M x)) =
       ((Scheme.Modules.pullback c).map φ).app ⊤
         (((Scheme.Modules.pullback c).obj ((Scheme.Modules.pullback π).obj M)).val.map
           (homOfLE h).op
-          (unitSection c ((Scheme.Modules.pullback π).obj M) (π ⁻¹ᵁ V)
-            (unitSection π M V (M.val.map (homOfLE le_top).op x)))) :=
-  (pullbackGlobalSections_natural c φ _).trans
+          (AlgebraicGeometry.RelativeProjDegreeOne.unitSection c ((Scheme.Modules.pullback π).obj M) (π ⁻¹ᵁ V)
+            (AlgebraicGeometry.RelativeProjDegreeOne.unitSection π M V (M.val.map (homOfLE le_top).op x)))) :=
+  (AlgebraicGeometry.pullbackGlobalSections_natural c φ _).trans
     (congrArg _ (pullbackGlobalSections_pullbackGlobalSections π c M V h x))
 
 end PullbackSections
@@ -113,7 +113,7 @@ global section `x` of `M` and `f : M ⟶ G`: the pullback of `x` mapped by `π^*
 def tautologicalSectionOf (x : Γ(M, ⊤)) :
     Γ(Stacks.ProjectiveBundleSplitting.tautologicalTwist G hqc, ⊤) :=
   Scheme.Modules.Hom.app (Stacks.Chow.GenuineChern.bundleSectionHom G hqc M f) ⊤
-    (pullbackGlobalSections (relativeProj (schemeSheafGradedAlgebra G hqc)).toBase M x)
+    (AlgebraicGeometry.pullbackGlobalSections (relativeProj (schemeSheafGradedAlgebra G hqc)).toBase M x)
 
 omit [AlgebraicGeometry.SheafOfModules.IsInvertible X.sheaf.obj X.ringCatSheaf.property M] in
 /-- **The zero scheme of `τ(π^*f(x))` on a chart.** For a global section `x` of `M` and
@@ -125,11 +125,11 @@ theorem comap_chart_zeroScheme_bundleSectionHom_app (x : Γ(M, ⊤)) (V : X.Open
     (hV : IsAffineOpen V) (y : (schemeSheafGradedAlgebra G hqc).grading V 1)
     (hy : (y : (schemeSheafGradedAlgebra G hqc).sectionRing V) =
       DirectSum.of ((schemeSheafGradedAlgebra G hqc).sectionPieces V) 1
-        ((Scheme.Modules.symmetricAlgebraGen X G).val.app (op V)
+        ((AlgebraicGeometry.Scheme.Modules.symmetricAlgebraGen X G).val.app (op V)
           (f.val.app (op V) (M.val.map (homOfLE le_top).op x)))) :
     letI := Stacks.AlgebraicGeometry.RelativeProjTwistGlue.isOpenImmersion_chart
       (relativeProj (schemeSheafGradedAlgebra G hqc)) V hV
-    haveI := algebraicGeometry_isInvertible_twistingSheaf
+    haveI := AlgebraicGeometry.ProjectiveSpectrum.Proj.algebraicGeometry_isInvertible_twistingSheaf
       ((schemeSheafGradedAlgebra G hqc).grading V)
       (adjoin_grading_one_eq_top G V hqc hV) ((1 : ℕ) : ℤ)
     (@Stacks.Divisors.zeroScheme _ (Stacks.ProjectiveBundleSplitting.tautologicalTwist G hqc)
@@ -138,15 +138,15 @@ theorem comap_chart_zeroScheme_bundleSectionHom_app (x : Γ(M, ⊤)) (V : X.Open
         ((relativeProj (schemeSheafGradedAlgebra G hqc)).chart V hV) =
       Stacks.Divisors.zeroScheme
         (AlgebraicGeometry.Proj ((schemeSheafGradedAlgebra G hqc).grading V))
-        (twistingSheafModule ((schemeSheafGradedAlgebra G hqc).grading V) ((1 : ℕ) : ℤ))
-        (degreeSection ((schemeSheafGradedAlgebra G hqc).grading V) 1 y) := by
+        (AlgebraicGeometry.ProjectiveSpectrum.Proj.twistingSheafModule ((schemeSheafGradedAlgebra G hqc).grading V) ((1 : ℕ) : ℤ))
+        (AlgebraicGeometry.ProjectiveSpectrum.Proj.degreeSection ((schemeSheafGradedAlgebra G hqc).grading V) 1 y) := by
   obtain ⟨y, hy'⟩ := y
   change y = _ at hy
   subst hy
   unfold tautologicalSectionOf
   let := Stacks.AlgebraicGeometry.RelativeProjTwistGlue.isOpenImmersion_chart
     (relativeProj (schemeSheafGradedAlgebra G hqc)) V hV
-  have := algebraicGeometry_isInvertible_twistingSheaf
+  have := AlgebraicGeometry.ProjectiveSpectrum.Proj.algebraicGeometry_isInvertible_twistingSheaf
     ((schemeSheafGradedAlgebra G hqc).grading V)
     (adjoin_grading_one_eq_top G V hqc hV) ((1 : ℕ) : ℤ)
   let := Stacks.Chow.GenuineChern.isInvertible_tautologicalTwist' G hqc
@@ -204,7 +204,7 @@ abbrev infinityTwistSection :
 of the global section `1`. -/
 theorem infinitySection_eq_restrict (U : X.Opens) :
     infinitySection E U = DirectSum.of ((completionAlgebra E).sectionPieces U) 1
-      ((Scheme.Modules.symmetricAlgebraGen X (completionModule E)).val.app (op U)
+      ((AlgebraicGeometry.Scheme.Modules.symmetricAlgebraGen X (completionModule E)).val.app (op U)
         ((completionInclusion E).val.app (op U)
           ((Stacks.Ample.unitModule X).val.map (homOfLE le_top).op (unitModuleOne X ⊤)))) := by
   rw [unitModuleOne_restrict]

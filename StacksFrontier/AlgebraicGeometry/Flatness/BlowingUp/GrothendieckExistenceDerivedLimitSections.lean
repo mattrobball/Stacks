@@ -54,9 +54,10 @@ hypercohomology identification of ringed spaces they use are stated there.
 * [Stacks Project, Tag 08JA](https://stacks.math.columbia.edu/tag/08JA)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 open Stacks.SheafOfModules (derivedSheafHom derivedDual ringedSite StructureSheafModules)
 open Stacks.Cohomology.ModuleSections (derivedModuleGlobalSections)
 open Stacks.DerivedTensor.RingedSite (derivedTensorProductFunctor)
@@ -64,13 +65,14 @@ open Stacks.DerivedTensor.RingedSite (derivedTensorProductFunctor)
 universe u
 
 namespace AlgebraicGeometry.GrothendieckExistence
+open scoped _root_.AlgebraicGeometry
 
 
 attribute [local instance] Stacks.Topology.SheafTensorAdditiveOnOpens.sheafTensorAdditive
   Stacks.Topology.SheafTensorAdditiveOnOpens.sheafTensorObjAdditive
   Stacks.Topology.SheafTensorAdditiveOnOpens.hasMapBifunctorSheafTensor
 
-variable {A : Type u} [CommRing A] {X : Scheme.{u}} (f : X ⟶ Spec (CommRingCat.of A))
+variable {A : Type u} [CommRing A] {X : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ AlgebraicGeometry.Spec (CommRingCat.of A))
 
 attribute [local instance 10000] HasDerivedCategory.standard in
 /-- **`RΓ_A(X, R𝓗om(B, C))` vanishes when `C` is right orthogonal to every shift of
@@ -398,3 +400,4 @@ end ExistenceSituation
 end AlgebraicGeometry.GrothendieckExistence
 
 end
+end Stacks

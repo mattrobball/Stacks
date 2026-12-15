@@ -57,15 +57,17 @@ Stacks 06FP used here is the one asking nothing of the categories fibred in grou
 * [Stacks Project, Tag 06PX](https://stacks.math.columbia.edu/tag/06PX)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **A composite of flat 1-morphisms of categories fibred in groupoids is flat**, flatness being
 the existential smooth-diagram criterion of **Stacks 06FM** at flatness of morphisms of algebraic
@@ -73,7 +75,7 @@ spaces over `S`. This is
 `AlgebraicGeometry.Stack.hasPropertyOnSomeSmoothDiagram_comp_of_precomp` (**Stacks 06FP**) at
 that property. -/
 theorem hasPropertyOnSomeSmoothDiagram_isFlat_comp
-    {𝒳 𝒴 𝒵 : CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS)}
+    {𝒳 𝒴 𝒵 : CategoryTheory.CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS)}
     (f : 𝒳 ⟶ 𝒴) (g : 𝒴 ⟶ 𝒵)
     (hf : HasPropertyOnSomeSmoothDiagram B S hS (fun _ _ k => Space.IsFlat B S hS k) f)
     (hg : HasPropertyOnSomeSmoothDiagram B S hS (fun _ _ k => Space.IsFlat B S hS k) g) :
@@ -89,3 +91,4 @@ theorem hasPropertyOnSomeSmoothDiagram_isFlat_comp
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

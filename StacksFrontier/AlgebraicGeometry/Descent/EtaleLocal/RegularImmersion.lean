@@ -74,13 +74,15 @@ argument, which keeps them private to its own module.
 * [Stacks Project, Definition 31.21.4 (Tag 063J)](https://stacks.math.columbia.edu/tag/063J)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits MorphismProperty
+open _root_.CategoryTheory _root_.CategoryTheory.Limits MorphismProperty
 open Stacks.AlgebraicGeometry
 open Stacks.AlgebraicGeometry.RegularIdealSheaf
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
@@ -88,9 +90,9 @@ universe u
 
 /-- A property stable under flat base change holds for the projection of a pullback square along
 a flat morphism, if it holds for the other side. -/
-private theorem of_isPullback_of_flat (P : MorphismProperty Scheme.{u})
-    [Stacks.Descent.IsStableUnderFlatBaseChange P] {W X Y Z : Scheme.{u}} {fst : W ⟶ X}
-    {snd : W ⟶ Z} {f : X ⟶ Y} {g : Z ⟶ Y} [Flat g] (h : IsPullback fst snd f g) (hf : P f) :
+private theorem of_isPullback_of_flat (P : MorphismProperty AlgebraicGeometry.Scheme.{u})
+    [Stacks.Descent.IsStableUnderFlatBaseChange P] {W X Y Z : AlgebraicGeometry.Scheme.{u}} {fst : W ⟶ X}
+    {snd : W ⟶ Z} {f : X ⟶ Y} {g : Z ⟶ Y} [AlgebraicGeometry.Flat g] (h : IsPullback fst snd f g) (hf : P f) :
     P snd :=
   (Stacks.Descent.IsStableUnderFlatBaseChange.isStableUnderBaseChangeAlong
     (P := P) g).of_isPullback h hf
@@ -107,41 +109,41 @@ covering family factors as a surjective étale morphism onto the open subscheme 
 image, the opens so obtained cover the target, and over each of them the surjective étale
 morphism is removed by the descent hypothesis, an étale morphism being flat and locally of finite
 presentation. -/
-theorem isLocalAtTarget_etalePrecoverage_of_descendsAlong_fppf (P : MorphismProperty Scheme.{u})
-    [IsZariskiLocalAtTarget P] [Stacks.Descent.IsStableUnderFlatBaseChange P]
-    [P.DescendsAlong (@Surjective ⊓ @Flat ⊓ @LocallyOfFinitePresentation)] :
-    MorphismProperty.IsLocalAtTarget P Scheme.etalePrecoverage := by
+theorem isLocalAtTarget_etalePrecoverage_of_descendsAlong_fppf (P : MorphismProperty AlgebraicGeometry.Scheme.{u})
+    [AlgebraicGeometry.IsZariskiLocalAtTarget P] [Stacks.Descent.IsStableUnderFlatBaseChange P]
+    [P.DescendsAlong (@AlgebraicGeometry.Surjective ⊓ @AlgebraicGeometry.Flat ⊓ @AlgebraicGeometry.LocallyOfFinitePresentation)] :
+    MorphismProperty.IsLocalAtTarget P AlgebraicGeometry.Scheme.etalePrecoverage := by
   refine MorphismProperty.IsLocalAtTarget.mk_of_iff fun X Y f R hR =>
     ⟨fun hf U g hg _ => ?_, fun h => ?_⟩
-  · have _ : Etale g := hR.2 ‹_›
+  · have _ : AlgebraicGeometry.Etale g := hR.2 ‹_›
     exact of_isPullback_of_flat P (IsPullback.of_hasPullback f g) hf
   · obtain ⟨ι, Z, fam, rfl⟩ := R.exists_eq_ofArrows
-    have hR' : Presieve.ofArrows Z fam ∈ Scheme.precoverage (@Etale.{u}) Y := hR
-    obtain ⟨hjs, het⟩ := (Scheme.ofArrows_mem_precoverage_iff (@Etale.{u})).mp hR'
+    have hR' : Presieve.ofArrows Z fam ∈ AlgebraicGeometry.Scheme.precoverage (@AlgebraicGeometry.Etale.{u}) Y := hR
+    obtain ⟨hjs, het⟩ := (AlgebraicGeometry.Scheme.ofArrows_mem_precoverage_iff (@AlgebraicGeometry.Etale.{u})).mp hR'
     choose j hj using hjs
-    refine IsZariskiLocalAtTarget.of_forall_exists_morphismRestrict (P := P) fun y => ?_
-    have hEt : Etale (fam (j y)) := het _
+    refine AlgebraicGeometry.IsZariskiLocalAtTarget.of_forall_exists_morphismRestrict (P := P) fun y => ?_
+    have hEt : AlgebraicGeometry.Etale (fam (j y)) := het _
     obtain ⟨O, gO, hmem, hsurjO, hEtO, hfac⟩ :=
       exists_surjective_etale_onto_openImage (fam (j y))
     refine ⟨O, hmem y (hj y), ?_⟩
-    have _ : Etale gO := hEtO
+    have _ : AlgebraicGeometry.Etale gO := hEtO
     have htot : IsPullback (pullback.snd f (fam (j y))) (pullback.fst f (fam (j y)))
         (gO ≫ O.ι) f := by
       rw [hfac]
       exact (IsPullback.of_hasPullback f (fam (j y))).flip
     have hsnd : P (pullback.snd f O.ι) :=
       MorphismProperty.of_isPullback_of_descendsAlong
-        (Q := (@Surjective ⊓ @Flat ⊓ @LocallyOfFinitePresentation : MorphismProperty Scheme.{u}))
+        (Q := (@AlgebraicGeometry.Surjective ⊓ @AlgebraicGeometry.Flat ⊓ @AlgebraicGeometry.LocallyOfFinitePresentation : MorphismProperty AlgebraicGeometry.Scheme.{u}))
         (IsPullback.of_bot' htot (IsPullback.of_hasPullback f O.ι).flip)
         ⟨⟨hsurjO, inferInstance⟩, inferInstance⟩ (h _ ⟨j y⟩)
     have hres : P (f ∣_ O.ι.opensRange) :=
-      (MorphismProperty.arrow_mk_iso_iff P (morphismRestrictOpensRange f O.ι)).mpr hsnd
-    rwa [Scheme.Opens.opensRange_ι] at hres
+      (MorphismProperty.arrow_mk_iso_iff P (AlgebraicGeometry.morphismRestrictOpensRange f O.ι)).mpr hsnd
+    rwa [AlgebraicGeometry.Scheme.Opens.opensRange_ι] at hres
 
 /-! ### The regularity conditions, with no quasi-compactness -/
 
 variable {Seq : ∀ {A : Type u} [CommRing A] {r : ℕ}, (Fin r → A) → Prop}
-variable {Pred : ∀ {Z X : Scheme.{u}} (i : Z ⟶ X) [IsImmersion i], Prop}
+variable {Pred : ∀ {Z X : AlgebraicGeometry.Scheme.{u}} (i : Z ⟶ X) [AlgebraicGeometry.IsImmersion i], Prop}
 
 /-- **The descent step over an affine base, with an affine covering scheme, for an immersion
 that is already known to be one.**  This is
@@ -153,14 +155,14 @@ theorem immersionProperty_of_pullbackSnd_of_isAffine
     (hSeq : ∀ {A B : Type u} [CommRing A] [CommRing B] (φ : A →+* B), φ.Flat →
       ∀ {r : ℕ} (f : Fin r → A), Seq f → Seq fun i => φ (f i))
     (hdesc : ∀ {A B : Type u} [CommRing A] [CommRing B] (φ : A →+* B), φ.FaithfullyFlat →
-      ∀ I : Ideal A, (I.map φ).IsLocallySpannedBy Seq → I.IsLocallySpannedBy Seq)
-    (hPred : ∀ {Z X : Scheme.{u}} (i : Z ⟶ X) [IsImmersion i] (V : X.Opens)
-      (jV : Z ⟶ V.toScheme) [IsClosedImmersion jV], jV ≫ V.ι = i →
+      ∀ I : Ideal A, (Ideal.IsLocallySpannedBy (I := (I.map φ)) Seq) → (Ideal.IsLocallySpannedBy (I := I) Seq))
+    (hPred : ∀ {Z X : AlgebraicGeometry.Scheme.{u}} (i : Z ⟶ X) [AlgebraicGeometry.IsImmersion i] (V : X.Opens)
+      (jV : Z ⟶ V.toScheme) [AlgebraicGeometry.IsClosedImmersion jV], jV ≫ V.ι = i →
         (Pred i ↔ KerGeneratedBy Seq jV))
     [(immersionProperty Pred).RespectsIso]
     [Stacks.Descent.IsStableUnderFlatBaseChange (immersionProperty Pred)]
-    {S X Y : Scheme.{u}} [IsAffine S] [IsAffine X] (c : X ⟶ S) (f : Y ⟶ S)
-    [Surjective c] [Flat c] (himm : IsImmersion f)
+    {S X Y : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsAffine S] [AlgebraicGeometry.IsAffine X] (c : X ⟶ S) (f : Y ⟶ S)
+    [AlgebraicGeometry.Surjective c] [AlgebraicGeometry.Flat c] (himm : AlgebraicGeometry.IsImmersion f)
     (hf : immersionProperty Pred (pullback.snd f c)) :
     immersionProperty Pred f := by
   have _ := himm
@@ -170,12 +172,12 @@ theorem immersionProperty_of_pullbackSnd_of_isAffine
     f.coborderRange.toScheme.isBasis_affineOpens.exists_subset_of_mem_open
       (Set.mem_univ x) isOpen_univ
   change f.coborderRange.toScheme.Opens at U
-  have _ : IsAffine U.toScheme := hU
+  have _ : AlgebraicGeometry.IsAffine U.toScheme := hU
   refine ⟨⟨U, hU⟩, hxU, ?_⟩
   have hc2 : IsPullback (𝟙 Y) f.liftCoborder f f.coborderRange.ι :=
     IsPullback.of_horiz_isIso_mono ⟨by simp⟩
   have hvsq := (IsPullback.of_hasPullback f.liftCoborder U.ι).paste_horiz hc2
-  have _ : IsAffine (pullback c (U.ι ≫ f.coborderRange.ι)) := inferInstance
+  have _ : AlgebraicGeometry.IsAffine (pullback c (U.ι ≫ f.coborderRange.ι)) := inferInstance
   have hbase : immersionProperty Pred
       (pullback.snd f (pullback.snd c (U.ι ≫ f.coborderRange.ι) ≫
         (U.ι ≫ f.coborderRange.ι))) := by
@@ -196,24 +198,24 @@ theorem immersionProperty_of_pullbackFst_of_quasiCompact
     (hSeq : ∀ {A B : Type u} [CommRing A] [CommRing B] (φ : A →+* B), φ.Flat →
       ∀ {r : ℕ} (f : Fin r → A), Seq f → Seq fun i => φ (f i))
     (hdesc : ∀ {A B : Type u} [CommRing A] [CommRing B] (φ : A →+* B), φ.FaithfullyFlat →
-      ∀ I : Ideal A, (I.map φ).IsLocallySpannedBy Seq → I.IsLocallySpannedBy Seq)
-    (hPred : ∀ {Z X : Scheme.{u}} (i : Z ⟶ X) [IsImmersion i] (V : X.Opens)
-      (jV : Z ⟶ V.toScheme) [IsClosedImmersion jV], jV ≫ V.ι = i →
+      ∀ I : Ideal A, (Ideal.IsLocallySpannedBy (I := (I.map φ)) Seq) → (Ideal.IsLocallySpannedBy (I := I) Seq))
+    (hPred : ∀ {Z X : AlgebraicGeometry.Scheme.{u}} (i : Z ⟶ X) [AlgebraicGeometry.IsImmersion i] (V : X.Opens)
+      (jV : Z ⟶ V.toScheme) [AlgebraicGeometry.IsClosedImmersion jV], jV ≫ V.ι = i →
         (Pred i ↔ KerGeneratedBy Seq jV))
     [(immersionProperty Pred).RespectsIso]
     [Stacks.Descent.IsStableUnderFlatBaseChange (immersionProperty Pred)]
-    {R : CommRingCat.{u}} {X Y : Scheme.{u}} (c : X ⟶ Spec R) (f : Y ⟶ Spec R)
-    [Surjective c] [Flat c] [QuasiCompact c] (himm : IsImmersion f)
+    {R : CommRingCat.{u}} {X Y : AlgebraicGeometry.Scheme.{u}} (c : X ⟶ AlgebraicGeometry.Spec R) (f : Y ⟶ AlgebraicGeometry.Spec R)
+    [AlgebraicGeometry.Surjective c] [AlgebraicGeometry.Flat c] [AlgebraicGeometry.QuasiCompact c] (himm : AlgebraicGeometry.IsImmersion f)
     (hf : immersionProperty Pred (pullback.fst c f)) :
     immersionProperty Pred f := by
-  have _ : IsZariskiLocalAtSource (@Flat : MorphismProperty Scheme.{u}) :=
-    HasRingHomProperty.instIsZariskiLocalAtSource (Q := RingHom.Flat)
-  have _ := Flat.instIsMultiplicativeScheme.{u}.toContainsIdentities
-  have _ := IsLocalIso.instIsMultiplicativeScheme.{u}.toContainsIdentities
-  have _ : CompactSpace X := (quasiCompact_iff_compactSpace c).mp ‹QuasiCompact c›
-  obtain ⟨T, p, hps, hpl, _⟩ := X.exists_hom_isAffine_of_isZariskiLocalAtSource @IsLocalIso
-  have _ : Surjective p := hps
-  have _ : Flat p := IsLocalIso.le_of_isZariskiLocalAtSource @Flat _ _ p hpl
+  have _ : AlgebraicGeometry.IsZariskiLocalAtSource (@AlgebraicGeometry.Flat : MorphismProperty AlgebraicGeometry.Scheme.{u}) :=
+    AlgebraicGeometry.HasRingHomProperty.instIsZariskiLocalAtSource (Q := RingHom.Flat)
+  have _ := AlgebraicGeometry.Flat.instIsMultiplicativeScheme.{u}.toContainsIdentities
+  have _ := AlgebraicGeometry.IsLocalIso.instIsMultiplicativeScheme.{u}.toContainsIdentities
+  have _ : CompactSpace X := (AlgebraicGeometry.quasiCompact_iff_compactSpace c).mp ‹AlgebraicGeometry.QuasiCompact c›
+  obtain ⟨T, p, hps, hpl, _⟩ := X.exists_hom_isAffine_of_isZariskiLocalAtSource @AlgebraicGeometry.IsLocalIso
+  have _ : AlgebraicGeometry.Surjective p := hps
+  have _ : AlgebraicGeometry.Flat p := AlgebraicGeometry.IsLocalIso.le_of_isZariskiLocalAtSource @AlgebraicGeometry.Flat _ _ p hpl
   exact immersionProperty_of_pullbackSnd_of_isAffine hSeq hdesc hPred (p ≫ c) f himm
     (pullbackSnd_of_factor _ f c p
       (pullbackSnd_of_isPullback _ (IsPullback.of_hasPullback c f).flip hf))
@@ -226,22 +228,22 @@ theorem immersionProperty_of_pullbackFst_fppf
     (hSeq : ∀ {A B : Type u} [CommRing A] [CommRing B] (φ : A →+* B), φ.Flat →
       ∀ {r : ℕ} (f : Fin r → A), Seq f → Seq fun i => φ (f i))
     (hdesc : ∀ {A B : Type u} [CommRing A] [CommRing B] (φ : A →+* B), φ.FaithfullyFlat →
-      ∀ I : Ideal A, (I.map φ).IsLocallySpannedBy Seq → I.IsLocallySpannedBy Seq)
-    (hPred : ∀ {Z X : Scheme.{u}} (i : Z ⟶ X) [IsImmersion i] (V : X.Opens)
-      (jV : Z ⟶ V.toScheme) [IsClosedImmersion jV], jV ≫ V.ι = i →
+      ∀ I : Ideal A, (Ideal.IsLocallySpannedBy (I := (I.map φ)) Seq) → (Ideal.IsLocallySpannedBy (I := I) Seq))
+    (hPred : ∀ {Z X : AlgebraicGeometry.Scheme.{u}} (i : Z ⟶ X) [AlgebraicGeometry.IsImmersion i] (V : X.Opens)
+      (jV : Z ⟶ V.toScheme) [AlgebraicGeometry.IsClosedImmersion jV], jV ≫ V.ι = i →
         (Pred i ↔ KerGeneratedBy Seq jV))
     [(immersionProperty Pred).RespectsIso]
     [Stacks.Descent.IsStableUnderFlatBaseChange (immersionProperty Pred)]
-    {R : CommRingCat.{u}} {X Y : Scheme.{u}} (c : X ⟶ Spec R) (f : Y ⟶ Spec R)
-    [Surjective c] [Flat c] [LocallyOfFinitePresentation c] (himm : IsImmersion f)
+    {R : CommRingCat.{u}} {X Y : AlgebraicGeometry.Scheme.{u}} (c : X ⟶ AlgebraicGeometry.Spec R) (f : Y ⟶ AlgebraicGeometry.Spec R)
+    [AlgebraicGeometry.Surjective c] [AlgebraicGeometry.Flat c] [AlgebraicGeometry.LocallyOfFinitePresentation c] (himm : AlgebraicGeometry.IsImmersion f)
     (hf : immersionProperty Pred (pullback.fst c f)) :
     immersionProperty Pred f := by
   obtain ⟨V : X.Opens, hV, e⟩ := c.isOpenMap.exists_opens_image_eq_of_prespectralSpace
     c.continuous (by simp) isOpen_univ isCompact_univ
-  have _ : Surjective (V.ι ≫ c) :=
+  have _ : AlgebraicGeometry.Surjective (V.ι ≫ c) :=
     ⟨fun x ↦ have ⟨y, hyV, e⟩ := e.ge (Set.mem_univ x); ⟨⟨y, hyV⟩, e⟩⟩
-  have _ : QuasiCompact (V.ι ≫ c) :=
-    (quasiCompact_iff_compactSpace _).mpr (isCompact_iff_compactSpace.mp hV)
+  have _ : AlgebraicGeometry.QuasiCompact (V.ι ≫ c) :=
+    (AlgebraicGeometry.quasiCompact_iff_compactSpace _).mpr (isCompact_iff_compactSpace.mp hV)
   refine immersionProperty_of_pullbackFst_of_quasiCompact hSeq hdesc hPred (V.ι ≫ c) f himm ?_
   rw [← pullbackRightPullbackFstIso_inv_fst c f V.ι,
     (immersionProperty Pred).cancel_left_of_respectsIso]
@@ -254,31 +256,31 @@ theorem immersionProperty_descendsAlong_fppf
     (hSeq : ∀ {A B : Type u} [CommRing A] [CommRing B] (φ : A →+* B), φ.Flat →
       ∀ {r : ℕ} (f : Fin r → A), Seq f → Seq fun i => φ (f i))
     (hdesc : ∀ {A B : Type u} [CommRing A] [CommRing B] (φ : A →+* B), φ.FaithfullyFlat →
-      ∀ I : Ideal A, (I.map φ).IsLocallySpannedBy Seq → I.IsLocallySpannedBy Seq)
-    (hPred : ∀ {Z X : Scheme.{u}} (i : Z ⟶ X) [IsImmersion i] (V : X.Opens)
-      (jV : Z ⟶ V.toScheme) [IsClosedImmersion jV], jV ≫ V.ι = i →
+      ∀ I : Ideal A, (Ideal.IsLocallySpannedBy (I := (I.map φ)) Seq) → (Ideal.IsLocallySpannedBy (I := I) Seq))
+    (hPred : ∀ {Z X : AlgebraicGeometry.Scheme.{u}} (i : Z ⟶ X) [AlgebraicGeometry.IsImmersion i] (V : X.Opens)
+      (jV : Z ⟶ V.toScheme) [AlgebraicGeometry.IsClosedImmersion jV], jV ≫ V.ι = i →
         (Pred i ↔ KerGeneratedBy Seq jV))
-    (hglue : ∀ {Z X : Scheme.{u}} (i : Z ⟶ X) [IsImmersion i] {ι : Type u} (V : ι → X.Opens),
+    (hglue : ∀ {Z X : AlgebraicGeometry.Scheme.{u}} (i : Z ⟶ X) [AlgebraicGeometry.IsImmersion i] {ι : Type u} (V : ι → X.Opens),
       iSup V = ⊤ → (∀ k, Pred (i.resLE (V k) (i ⁻¹ᵁ V k) le_rfl)) → Pred i) :
     MorphismProperty.DescendsAlong (immersionProperty Pred)
-      (@Surjective ⊓ @Flat ⊓ @LocallyOfFinitePresentation : MorphismProperty Scheme.{u}) := by
+      (@AlgebraicGeometry.Surjective ⊓ @AlgebraicGeometry.Flat ⊓ @AlgebraicGeometry.LocallyOfFinitePresentation : MorphismProperty AlgebraicGeometry.Scheme.{u}) := by
   have _ := immersionProperty_respectsIso hSeq hPred (Pred := Pred)
   have _ := immersionProperty_isStableUnderFlatBaseChange hSeq hPred (Pred := Pred)
   have _ := immersionProperty_isZariskiLocalAtTarget hSeq hPred hglue (Pred := Pred)
   have _ := Stacks.Descent.isImmersion_descendsAlong_fppf.{u}
   have _ : MorphismProperty.IsStableUnderBaseChange
-      (@Surjective ⊓ @Flat : MorphismProperty Scheme.{u}) := .inf
+      (@AlgebraicGeometry.Surjective ⊓ @AlgebraicGeometry.Flat : MorphismProperty AlgebraicGeometry.Scheme.{u}) := .inf
   have _ : MorphismProperty.IsStableUnderBaseChange
-      (@Surjective ⊓ @Flat ⊓ @LocallyOfFinitePresentation : MorphismProperty Scheme.{u}) := .inf
-  refine IsZariskiLocalAtTarget.descendsAlong (immersionProperty Pred)
-    (@Surjective ⊓ @Flat ⊓ @LocallyOfFinitePresentation) fun c f hc hfst => ?_
-  have _ : Surjective c := hc.1.1
-  have _ : Flat c := hc.1.2
-  have _ : LocallyOfFinitePresentation c := hc.2
+      (@AlgebraicGeometry.Surjective ⊓ @AlgebraicGeometry.Flat ⊓ @AlgebraicGeometry.LocallyOfFinitePresentation : MorphismProperty AlgebraicGeometry.Scheme.{u}) := .inf
+  refine AlgebraicGeometry.IsZariskiLocalAtTarget.descendsAlong (immersionProperty Pred)
+    (@AlgebraicGeometry.Surjective ⊓ @AlgebraicGeometry.Flat ⊓ @AlgebraicGeometry.LocallyOfFinitePresentation) fun c f hc hfst => ?_
+  have _ : AlgebraicGeometry.Surjective c := hc.1.1
+  have _ : AlgebraicGeometry.Flat c := hc.1.2
+  have _ : AlgebraicGeometry.LocallyOfFinitePresentation c := hc.2
   exact immersionProperty_of_pullbackFst_fppf hSeq hdesc hPred c f
     (MorphismProperty.of_pullback_fst_of_descendsAlong
-      (P := (@IsImmersion : MorphismProperty Scheme.{u}))
-      (Q := (@Surjective ⊓ @Flat ⊓ @LocallyOfFinitePresentation : MorphismProperty Scheme.{u}))
+      (P := (@AlgebraicGeometry.IsImmersion : MorphismProperty AlgebraicGeometry.Scheme.{u}))
+      (Q := (@AlgebraicGeometry.Surjective ⊓ @AlgebraicGeometry.Flat ⊓ @AlgebraicGeometry.LocallyOfFinitePresentation : MorphismProperty AlgebraicGeometry.Scheme.{u}))
       hc hfst.1) hfst
 
 /-- **The uniform form of Stacks tag 0694 for the étale topology.**  A condition on immersions
@@ -290,13 +292,13 @@ theorem isLocalAtTarget_immersionProperty_etale
     (hSeq : ∀ {A B : Type u} [CommRing A] [CommRing B] (φ : A →+* B), φ.Flat →
       ∀ {r : ℕ} (f : Fin r → A), Seq f → Seq fun i => φ (f i))
     (hdesc : ∀ {A B : Type u} [CommRing A] [CommRing B] (φ : A →+* B), φ.FaithfullyFlat →
-      ∀ I : Ideal A, (I.map φ).IsLocallySpannedBy Seq → I.IsLocallySpannedBy Seq)
-    (hPred : ∀ {Z X : Scheme.{u}} (i : Z ⟶ X) [IsImmersion i] (V : X.Opens)
-      (jV : Z ⟶ V.toScheme) [IsClosedImmersion jV], jV ≫ V.ι = i →
+      ∀ I : Ideal A, (Ideal.IsLocallySpannedBy (I := (I.map φ)) Seq) → (Ideal.IsLocallySpannedBy (I := I) Seq))
+    (hPred : ∀ {Z X : AlgebraicGeometry.Scheme.{u}} (i : Z ⟶ X) [AlgebraicGeometry.IsImmersion i] (V : X.Opens)
+      (jV : Z ⟶ V.toScheme) [AlgebraicGeometry.IsClosedImmersion jV], jV ≫ V.ι = i →
         (Pred i ↔ KerGeneratedBy Seq jV))
-    (hglue : ∀ {Z X : Scheme.{u}} (i : Z ⟶ X) [IsImmersion i] {ι : Type u} (V : ι → X.Opens),
+    (hglue : ∀ {Z X : AlgebraicGeometry.Scheme.{u}} (i : Z ⟶ X) [AlgebraicGeometry.IsImmersion i] {ι : Type u} (V : ι → X.Opens),
       iSup V = ⊤ → (∀ k, Pred (i.resLE (V k) (i ⁻¹ᵁ V k) le_rfl)) → Pred i) :
-    MorphismProperty.IsLocalAtTarget (immersionProperty Pred) Scheme.etalePrecoverage := by
+    MorphismProperty.IsLocalAtTarget (immersionProperty Pred) AlgebraicGeometry.Scheme.etalePrecoverage := by
   have _ := immersionProperty_respectsIso hSeq hPred (Pred := Pred)
   have _ := immersionProperty_isStableUnderFlatBaseChange hSeq hPred (Pred := Pred)
   have _ := immersionProperty_isZariskiLocalAtTarget hSeq hPred hglue (Pred := Pred)
@@ -310,8 +312,8 @@ Koszul-regular immersion of schemes is local on the target for the étale topolo
 @[stacks 0694 "koszul_regular, étale topology"]
 theorem isLocalAtTarget_koszulRegularImmersion_etale :
     MorphismProperty.IsLocalAtTarget
-      (fun _ _ f => ∃ hf : IsImmersion f, @IsKoszulRegularImmersion _ _ f hf)
-      Scheme.etalePrecoverage.{u} :=
+      (fun _ _ f => ∃ hf : AlgebraicGeometry.IsImmersion f, @IsKoszulRegularImmersion _ _ f hf)
+      AlgebraicGeometry.Scheme.etalePrecoverage.{u} :=
   isLocalAtTarget_immersionProperty_etale
     (Seq := fun f => Koszul.IsKoszulRegular f)
     (Pred := fun i => IsKoszulRegularImmersion i)
@@ -328,8 +330,8 @@ theorem isLocalAtTarget_koszulRegularImmersion_etale :
 @[stacks 0694 "h1_regular, étale topology"]
 theorem isLocalAtTarget_h1RegularImmersion_etale :
     MorphismProperty.IsLocalAtTarget
-      (fun _ _ f => ∃ hf : IsImmersion f, @IsH1RegularImmersion _ _ f hf)
-      Scheme.etalePrecoverage.{u} :=
+      (fun _ _ f => ∃ hf : AlgebraicGeometry.IsImmersion f, @IsH1RegularImmersion _ _ f hf)
+      AlgebraicGeometry.Scheme.etalePrecoverage.{u} :=
   isLocalAtTarget_immersionProperty_etale
     (Seq := fun f => Koszul.IsH1Regular f)
     (Pred := fun i => IsH1RegularImmersion i)
@@ -346,9 +348,9 @@ quasi-regular immersion of schemes is local on the target for the étale topolog
 @[stacks 0694 "quasi_regular, étale topology"]
 theorem isLocalAtTarget_quasiRegularImmersion_etale :
     MorphismProperty.IsLocalAtTarget
-      (fun _ _ f => ∃ hf : IsImmersion f,
+      (fun _ _ f => ∃ hf : AlgebraicGeometry.IsImmersion f,
         @RegularIdealSheaf.IsQuasiRegularImmersion _ _ f hf)
-      Scheme.etalePrecoverage.{u} :=
+      AlgebraicGeometry.Scheme.etalePrecoverage.{u} :=
   isLocalAtTarget_immersionProperty_etale
     (Seq := fun {A} _ _ f => RingTheory.Sequence.IsQuasiRegular A (List.ofFn f))
     (Pred := fun i => RegularIdealSheaf.IsQuasiRegularImmersion i)
@@ -365,3 +367,4 @@ theorem isLocalAtTarget_quasiRegularImmersion_etale :
 end AlgebraicGeometry
 
 end
+end Stacks

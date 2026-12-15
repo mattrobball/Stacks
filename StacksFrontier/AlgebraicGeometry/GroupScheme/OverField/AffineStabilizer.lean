@@ -40,20 +40,22 @@ neighbourhood of the unit, and on the quasi-compact `G` some `Z_F` is affine
 * D. Perrin, *Schémas en groupes quasi-compacts sur un corps*, thèse, I §2 and IV §1.
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits CartesianMonoidalCategory
-open scoped CategoryTheory.MonObj CategoryTheory.MonoidalCategory TensorProduct
+open _root_.CategoryTheory _root_.CategoryTheory.Limits CartesianMonoidalCategory
+open scoped CategoryTheory.MonObj CategoryTheory.MonoidalCategory _root_.TensorProduct
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
 /-- In characteristic zero every affine open of a geometrically irreducible group scheme satisfies
 Perrin's content hypothesis: every zero divisor of every `Γ(U) ⊗[k] κ` is nilpotent. -/
 theorem zeroDivisors_isNilpotent_tensor_of_charZero (k : Type u) [Field k] [CharZero k]
-    (G : Grp (Over (Spec (.of k)))) [GeometricallyIrreducible G.X.hom] (U : G.X.left.Opens)
-    (hU : IsAffineOpen U) :
+    (G : Grp (Over (AlgebraicGeometry.Spec (.of k)))) [AlgebraicGeometry.GeometricallyIrreducible G.X.hom] (U : G.X.left.Opens)
+    (hU : AlgebraicGeometry.IsAffineOpen U) :
     letI := sectionsAlgebra G.X.hom U
     ∀ (κ : Type u) [Field κ] [Algebra k κ] (z : Γ(G.X.left, U) ⊗[k] κ),
       z ∉ nonZeroDivisors (Γ(G.X.left, U) ⊗[k] κ) → IsNilpotent z :=
@@ -71,21 +73,21 @@ these stabilisers are closed subgroup schemes with ideal sheaves of finite type,
 directed family whose intersection is the unit point (Perrin IV 1.3), so one of them lies in an
 affine open neighbourhood of the unit and is affine. -/
 theorem exists_closedSubgroupScheme_isAffine_locallyOfFinitePresentation (k : Type u) [Field k]
-    [CharZero k] (G : Grp (Over (Spec (.of k)))) [ConnectedSpace G.X.left]
+    [CharZero k] (G : Grp (Over (AlgebraicGeometry.Spec (.of k)))) [ConnectedSpace G.X.left]
     [CompactSpace G.X.left] :
-    ∃ H : ClosedSubgroupScheme G, IsAffine H.carrier.X.left ∧
-      LocallyOfFinitePresentation H.ι.hom.hom.left ∧ IsReduced H.carrier.X.left := by
+    ∃ H : ClosedSubgroupScheme G, AlgebraicGeometry.IsAffine H.carrier.X.left ∧
+      AlgebraicGeometry.LocallyOfFinitePresentation H.ι.hom.hom.left ∧ AlgebraicGeometry.IsReduced H.carrier.X.left := by
   classical
-  have : GeometricallyIrreducible G.X.hom := geometricallyIrreducible_of_connectedSpace G.X
+  have : AlgebraicGeometry.GeometricallyIrreducible G.X.hom := geometricallyIrreducible_of_connectedSpace G.X
   have hC := zeroDivisors_isNilpotent_tensor_of_charZero k G
   obtain ⟨x₀⟩ := (inferInstance : Nonempty G.X.left)
   obtain ⟨U, hU, hx₀U, -⟩ :=
-    exists_isAffineOpen_mem_and_subset (TopologicalSpace.Opens.mem_top x₀)
+    AlgebraicGeometry.exists_isAffineOpen_mem_and_subset (TopologicalSpace.Opens.mem_top x₀)
   have hne : (U : Set G.X.left).Nonempty := ⟨x₀, hx₀U⟩
   -- the stabiliser ideal sheaves of the finite subsets of `Γ(U)`
   have hKex : ∀ F : Finset Γ(G.X.left, U), ∃ K : G.X.left.IdealSheafData,
       (∀ W : G.X.left.affineOpens, (K.ideal W).FG) ∧
-      ∀ (T : Over (Spec (.of k))) (h : T ⟶ G.X),
+      ∀ (T : Over (AlgebraicGeometry.Spec (.of k))) (h : T ⟶ G.X),
         (∀ i : F, RightStabilises h U i.val) ↔ K ≤ h.left.ker :=
     fun F ↦ exists_idealSheafData_forall_rightStabilises hU (hC U hU) hne (fun i : F ↦ i.val)
   choose K hKfg hK using hKex
@@ -93,52 +95,52 @@ theorem exists_closedSubgroupScheme_isAffine_locallyOfFinitePresentation (k : Ty
   have hmono : ∀ {F F' : Finset Γ(G.X.left, U)}, F ⊆ F' → K F ≤ K F' := by
     intro F F' hFF'
     let j : Over.mk ((K F').subschemeι ≫ G.X.hom) ⟶ G.X := Over.homMk (K F').subschemeι rfl
-    have hj := (hK F' _ j).mpr (Scheme.IdealSheafData.ker_subschemeι (K F')).ge
+    have hj := (hK F' _ j).mpr (AlgebraicGeometry.Scheme.IdealSheafData.ker_subschemeι (K F')).ge
     exact ((hK F _ j).mp fun i ↦ hj ⟨i.val, hFF' i.property⟩).trans
-      (Scheme.IdealSheafData.ker_subschemeι (K F')).le
+      (AlgebraicGeometry.Scheme.IdealSheafData.ker_subschemeι (K F')).le
   have hsub : ∀ {F F' : Finset Γ(G.X.left, U)}, F ⊆ F' →
       Set.range (K F').subschemeι.base ⊆ Set.range (K F).subschemeι.base := by
     intro F F' hFF'
     rintro _ ⟨y, rfl⟩
-    refine ⟨IsClosedImmersion.lift (K F).subschemeι (K F').subschemeι ?_ y, ?_⟩
-    · rw [Scheme.IdealSheafData.ker_subschemeι, Scheme.IdealSheafData.ker_subschemeι]
+    refine ⟨AlgebraicGeometry.IsClosedImmersion.lift (K F).subschemeι (K F').subschemeι ?_ y, ?_⟩
+    · rw [AlgebraicGeometry.Scheme.IdealSheafData.ker_subschemeι, AlgebraicGeometry.Scheme.IdealSheafData.ker_subschemeι]
       exact hmono hFF'
-    · rw [← Scheme.Hom.comp_apply, IsClosedImmersion.lift_fac]
+    · rw [← AlgebraicGeometry.Scheme.Hom.comp_apply, AlgebraicGeometry.IsClosedImmersion.lift_fac]
   have hdir : Directed (· ⊇ ·) fun F ↦ Set.range (K F).subschemeι.base :=
     fun F F' ↦ ⟨F ∪ F', hsub Finset.subset_union_left, hsub Finset.subset_union_right⟩
   -- the intersection of the stabilisers is the unit point
-  obtain ⟨pt⟩ : Nonempty (𝟙_ (Over (Spec (.of k)))).left :=
+  obtain ⟨pt⟩ : Nonempty (𝟙_ (Over (AlgebraicGeometry.Spec (.of k)))).left :=
     inferInstanceAs (Nonempty (PrimeSpectrum k))
-  have : Subsingleton (𝟙_ (Over (Spec (.of k)))).left :=
+  have : Subsingleton (𝟙_ (Over (AlgebraicGeometry.Spec (.of k)))).left :=
     inferInstanceAs (Subsingleton (PrimeSpectrum k))
-  obtain ⟨U', hU', hU'e, -⟩ := exists_isAffineOpen_mem_and_subset
+  obtain ⟨U', hU', hU'e, -⟩ := AlgebraicGeometry.exists_isAffineOpen_mem_and_subset
     (TopologicalSpace.Opens.mem_top ((η[G.X] : 𝟙_ _ ⟶ G.X).left pt))
   have hint : ⋂ F, Set.range (K F).subschemeι.base ⊆ U' := by
     intro x hx
-    let Y : Over (Spec (.of k)) := Over.mk (G.X.left.fromSpecResidueField x ≫ G.X.hom)
+    let Y : Over (AlgebraicGeometry.Spec (.of k)) := Over.mk (G.X.left.fromSpecResidueField x ≫ G.X.hom)
     let p : Y ⟶ G.X := Over.homMk (G.X.left.fromSpecResidueField x) rfl
-    have : IsReduced Y.left := inferInstanceAs (IsReduced (Spec (G.X.left.residueField x)))
+    have : AlgebraicGeometry.IsReduced Y.left := inferInstanceAs (AlgebraicGeometry.IsReduced (AlgebraicGeometry.Spec (G.X.left.residueField x)))
     have hp : ∀ f, RightStabilises p U f := by
       intro f
       obtain ⟨g, hg⟩ := (Scheme.IdealSheafData.exists_lift_subschemeι_iff_range_subset_support
         (K {f}) p.left).2 (by
           rintro _ ⟨q, rfl⟩
-          rw [← Scheme.IdealSheafData.range_subschemeι]
+          rw [← AlgebraicGeometry.Scheme.IdealSheafData.range_subschemeι]
           change G.X.left.fromSpecResidueField x q ∈ _
-          rw [Scheme.fromSpecResidueField_apply]
+          rw [AlgebraicGeometry.Scheme.fromSpecResidueField_apply]
           exact Set.mem_iInter.mp hx {f})
       have hle : K {f} ≤ p.left.ker := by
         rw [← hg]
-        exact (Scheme.IdealSheafData.ker_subschemeι (K {f})).symm.le.trans
-          (Scheme.Hom.le_ker_comp _ _)
+        exact (AlgebraicGeometry.Scheme.IdealSheafData.ker_subschemeι (K {f})).symm.le.trans
+          (AlgebraicGeometry.Scheme.Hom.le_ker_comp _ _)
       exact (hK {f} Y p).mpr hle ⟨f, Finset.mem_singleton_self f⟩
     have h1 := eq_one_of_forall_rightStabilises p hU hne hp
-    let q : Spec (G.X.left.residueField x) := default
-    have hq : p.left q = x := Scheme.fromSpecResidueField_apply _ _
+    let q : AlgebraicGeometry.Spec (G.X.left.residueField x) := default
+    have hq : p.left q = x := AlgebraicGeometry.Scheme.fromSpecResidueField_apply _ _
     have hpl : p.left = (toUnit Y).left ≫ (η[G.X] : 𝟙_ _ ⟶ G.X).left := by
       rw [h1]
       rfl
-    rw [← hq, hpl, Scheme.Hom.comp_apply, Subsingleton.elim ((toUnit Y).left q) pt]
+    rw [← hq, hpl, AlgebraicGeometry.Scheme.Hom.comp_apply, Subsingleton.elim ((toUnit Y).left q) pt]
     exact hU'e
   obtain ⟨F, hF⟩ := Scheme.exists_isAffine_of_directed G.X.left (fun F ↦ (K F).subschemeι)
     hdir hU' hint
@@ -146,15 +148,15 @@ theorem exists_closedSubgroupScheme_isAffine_locallyOfFinitePresentation (k : Ty
   obtain ⟨H, e, heq⟩ := exists_closedSubgroupScheme_of_rightStabilises G hU (hC U hU) hne
     (fun i : F ↦ i.val) (K F) (hK F)
   have : IsIso e.inv.left := inferInstanceAs (IsIso ((Over.forget _).map e.inv))
-  have : IsAffine (Over.mk ((K F).subschemeι ≫ G.X.hom)).left := hF
-  have : IsAffine H.carrier.X.left := IsAffine.of_isIso e.inv.left
+  have : AlgebraicGeometry.IsAffine (Over.mk ((K F).subschemeι ≫ G.X.hom)).left := hF
+  have : AlgebraicGeometry.IsAffine H.carrier.X.left := AlgebraicGeometry.IsAffine.of_isIso e.inv.left
   have hι : H.ι.hom.hom.left = e.inv.left ≫ (K F).subschemeι := by
     have := congrArg Over.Hom.left heq
     rw [Over.comp_left] at this
     change (K F).subschemeι = _ at this
     refine Eq.trans ?_ (congrArg (e.inv.left ≫ ·) this).symm
     rw [← Category.assoc, ← Over.comp_left, e.inv_hom_id, Over.id_left, Category.id_comp]
-  have : LocallyOfFinitePresentation (K F).subschemeι :=
+  have : AlgebraicGeometry.LocallyOfFinitePresentation (K F).subschemeι :=
     (Stacks.Flatness.locallyOfFinitePresentation_subschemeι_iff _).mpr (hKfg F)
   refine ⟨H, inferInstance, ?_, ?_⟩
   · rw [hι]
@@ -171,23 +173,23 @@ presentation: the affine reduced stabiliser of
 `AlgebraicGeometry.exists_closedSubgroupScheme_isAffine_locallyOfFinitePresentation`, lifted
 through `L`. -/
 theorem exists_affineStabilizer_lift (k : Type u) [Field k] [CharZero k]
-    (G : Grp (Over (Spec (.of k)))) [ConnectedSpace G.X.left] [CompactSpace G.X.left]
-    (L : ClosedSubgroupScheme G) [Surjective L.ι.hom.hom.left] :
-    ∃ (Z : Scheme.{u}) (iZ : Z ⟶ L.carrier.X.left), IsClosedImmersion iZ ∧
-      LocallyOfFinitePresentation iZ ∧ LocallyOfFinitePresentation (iZ ≫ L.ι.hom.hom.left) ∧
-      IsAffine Z ∧ ∃ e : (𝟙_ (Over (Spec (.of k)))).left ⟶ Z,
+    (G : Grp (Over (AlgebraicGeometry.Spec (.of k)))) [ConnectedSpace G.X.left] [CompactSpace G.X.left]
+    (L : ClosedSubgroupScheme G) [AlgebraicGeometry.Surjective L.ι.hom.hom.left] :
+    ∃ (Z : AlgebraicGeometry.Scheme.{u}) (iZ : Z ⟶ L.carrier.X.left), AlgebraicGeometry.IsClosedImmersion iZ ∧
+      AlgebraicGeometry.LocallyOfFinitePresentation iZ ∧ AlgebraicGeometry.LocallyOfFinitePresentation (iZ ≫ L.ι.hom.hom.left) ∧
+      AlgebraicGeometry.IsAffine Z ∧ ∃ e : (𝟙_ (Over (AlgebraicGeometry.Spec (.of k)))).left ⟶ Z,
         e ≫ iZ = (η[L.carrier.X] : 𝟙_ _ ⟶ L.carrier.X).left := by
   obtain ⟨H, hA, hP, hR⟩ := exists_closedSubgroupScheme_isAffine_locallyOfFinitePresentation k G
   have := L.isClosedImmersion
   have := H.isClosedImmersion
   obtain ⟨iZ, hiZ⟩ := exists_lift_of_isClosedImmersion L.ι.hom.hom.left H.ι.hom.hom.left
-    fun x _ ↦ ‹Surjective L.ι.hom.hom.left›.surj x
-  have : IsClosedImmersion (iZ ≫ L.ι.hom.hom.left) := by
+    fun x _ ↦ ‹AlgebraicGeometry.Surjective L.ι.hom.hom.left›.surj x
+  have : AlgebraicGeometry.IsClosedImmersion (iZ ≫ L.ι.hom.hom.left) := by
     rw [hiZ]
     infer_instance
-  have : IsClosedImmersion iZ := IsClosedImmersion.of_comp_isClosedImmersion iZ L.ι.hom.hom.left
-  have : LocallyOfFinitePresentation (iZ ≫ L.ι.hom.hom.left) := hiZ ▸ hP
-  have : LocallyOfFinitePresentation iZ := locallyOfFinitePresentation_of_comp iZ L.ι.hom.hom.left
+  have : AlgebraicGeometry.IsClosedImmersion iZ := AlgebraicGeometry.IsClosedImmersion.of_comp_isClosedImmersion iZ L.ι.hom.hom.left
+  have : AlgebraicGeometry.LocallyOfFinitePresentation (iZ ≫ L.ι.hom.hom.left) := hiZ ▸ hP
+  have : AlgebraicGeometry.LocallyOfFinitePresentation iZ := locallyOfFinitePresentation_of_comp iZ L.ι.hom.hom.left
   refine ⟨_, iZ, inferInstance, inferInstance, inferInstance, hA,
     (η[H.carrier.X] : 𝟙_ _ ⟶ H.carrier.X).left, ?_⟩
   rw [← cancel_mono L.ι.hom.hom.left, Category.assoc, hiZ, ← Over.comp_left, ← Over.comp_left,
@@ -196,3 +198,4 @@ theorem exists_affineStabilizer_lift (k : Type u) [Field k] [CharZero k]
 end AlgebraicGeometry
 
 end
+end Stacks

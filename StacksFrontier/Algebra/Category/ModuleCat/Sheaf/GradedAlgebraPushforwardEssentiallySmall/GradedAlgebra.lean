@@ -24,7 +24,7 @@ public import StacksFrontier.Algebra.Category.ModuleCat.Sheaf.GradedAlgebraPushf
 
 open CategoryTheory CategoryTheory.Limits
 
-open AlgebraicGeometry Stacks.Sheaves.ToposPullback Stacks.Sheaves.ToposPushforward
+open _root_.Stacks.AlgebraicGeometry Stacks.Sheaves.ToposPullback Stacks.Sheaves.ToposPushforward
 open Stacks.Sites.SheafSection
 open scoped Stacks.Sites.SheafSection.OfEssentiallySmall
 
@@ -313,10 +313,10 @@ public theorem pushedSectionEquiv_map
     (x : (f.pushforwardModules.obj M).val.obj U) :
     pushedSectionEquiv f N U ((f.pushforwardModules.map g).val.app U x) =
       pushedSectionEquiv f M U x ≫
-        (Sheaf.moduleSheafFunctor
+        (CategoryTheory.Sheaf.moduleSheafFunctor
           ((Stacks.SheafOfModules.Tensor.ringSheaf (J := X.J)) X.O)).map g :=
   transposedSectionEquiv_comp f U
-    ((Sheaf.moduleSheafFunctor ((Stacks.SheafOfModules.Tensor.ringSheaf (J := X.J)) X.O)).map g) x
+    ((CategoryTheory.Sheaf.moduleSheafFunctor ((Stacks.SheafOfModules.Tensor.ringSheaf (J := X.J)) X.O)).map g) x
 
 end Stacks.Sheaves.GradedAlgebraEssentiallySmall
 

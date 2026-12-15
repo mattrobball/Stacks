@@ -77,16 +77,16 @@ namespace Stacks.TraceFormula
 /-- An integral scheme is connected; pinned, since the general search for `ConnectedSpace X` runs
 out of heartbeats with the imports of this file. -/
 local instance (priority := 3000) connectedSpace_of_isIntegral_scheme {X : Scheme.{u}}
-    [IsIntegral X] : ConnectedSpace X :=
+    [AlgebraicGeometry.IsIntegral X] : ConnectedSpace X :=
   inferInstance
 
 /-- The geometric curve of a geometrically irreducible scheme is connected; pinned, since the
 general search runs out of heartbeats with the imports of this file. -/
 local instance (priority := 3000) connectedSpace_geometricBaseChange_of_isCurve
     (k K : Type u) [Field k] [Field K] [Algebra k K] {X : Scheme.{u}} (f : X ⟶ Spec (.of k))
-    [GeometricallyIrreducible f] : ConnectedSpace (geometricBaseChange k K f) :=
-  have := geometricallyConnected_of_geometricallyIrreducible f
-  connectedSpace_fieldBaseChange f K
+    [AlgebraicGeometry.GeometricallyIrreducible f] : ConnectedSpace (geometricBaseChange k K f) :=
+  have := AlgebraicGeometry.geometricallyConnected_of_geometricallyIrreducible f
+  AlgebraicGeometry.connectedSpace_fieldBaseChange f K
 
 variable {X : Scheme.{u}} {n ℓ : ℕ}
 
@@ -96,15 +96,15 @@ coefficient of the characteristic polynomial of `ρ` is algebraic over `F_ℓ`. 
 attached automorphic form (`Stacks.TraceFormula.HasCuspidalHeckeEigenforms`) these coefficients
 are, up to an unramified twist, Hecke eigenvalues of cuspidal eigenforms, which are algebraic by
 Harder's finiteness theorem (`Stacks.Adeles.GeneralLinear.exists_isAlgebraic_mul_pow`). -/
-def HasAlgebraicFrobeniusCharpoly {k : Type u} [Field k] (f : X ⟶ Spec (.of k)) [IsCurve k f]
-    (base : GeometricPoint X)
-    (ρ : EtaleFundamentalGroup X base →ₜ*
+def HasAlgebraicFrobeniusCharpoly {k : Type u} [Field k] (f : X ⟶ Spec (.of k)) [AlgebraicGeometry.IsCurve k f]
+    (base : AlgebraicGeometry.GeometricPoint X)
+    (ρ : AlgebraicGeometry.EtaleFundamentalGroup X base →ₜ*
       Matrix.GeneralLinearGroup (Fin n) (PowerSeries (ZMod ℓ))) : Prop :=
-  ∀ F ∈ frobeniusElements base Set.univ, ∀ i,
+  ∀ F ∈ AlgebraicGeometry.frobeniusElements base Set.univ, ∀ i,
     IsAlgebraic (ZMod ℓ) ((ρ F : Matrix (Fin n) (Fin n) (PowerSeries (ZMod ℓ))).charpoly.coeff i)
 
 variable (k K : Type u) [Field k] [Field K] [Algebra k K]
-  (f : X ⟶ Spec (.of k)) [IsCurve k f] [GeometricallyIrreducible f]
+  (f : X ⟶ Spec (.of k)) [AlgebraicGeometry.IsCurve k f] [AlgebraicGeometry.GeometricallyIrreducible f]
 
 /-- **Finite geometric monodromy from algebraic Frobenius characteristic polynomials.** Let `k` be
 a finite field of characteristic `p`, `X` a smooth, geometrically irreducible, projective curve
@@ -115,10 +115,10 @@ attached to `ρ`, is
 `Stacks.TraceFormula.geometricMonodromyConjecture_of_gaitsgoryInput`. -/
 theorem finite_geometricMonodromy_of_hasAlgebraicFrobeniusCharpoly [Finite k] [IsAlgClosure k K]
     [Smooth f] (p : ℕ) [CharP k p] [Fact ℓ.Prime]
-    (x : GeometricPoint (geometricBaseChange k K f))
-    (ρ : EtaleFundamentalGroup X (x.map (geometricProjection k K f)) →ₜ*
+    (x : AlgebraicGeometry.GeometricPoint (geometricBaseChange k K f))
+    (ρ : AlgebraicGeometry.EtaleFundamentalGroup X (x.map (geometricProjection k K f)) →ₜ*
       Matrix.GeneralLinearGroup (Fin n) (PowerSeries (ZMod ℓ)))
-    (hproj : IsProjective f) (hℓp : ℓ ≠ p) (hn : 2 * n < ℓ)
+    (hproj : AlgebraicGeometry.IsProjective f) (hℓp : ℓ ≠ p) (hn : 2 * n < ℓ)
     (hρ : 2 * n < ℓ → HasAlgebraicFrobeniusCharpoly f (x.map (geometricProjection k K f)) ρ) :
     Finite (geometricMonodromy k K f x ρ) := by
   have : IsProper f := hproj.isProper
@@ -126,12 +126,12 @@ theorem finite_geometricMonodromy_of_hasAlgebraicFrobeniusCharpoly [Finite k] [I
   have hℓ : (ℓ : k) ≠ 0 := fun h => hℓp <| by
     have hdvd := (CharP.cast_eq_zero_iff k p ℓ).mp h
     exact ((Nat.prime_dvd_prime_iff_eq hp (Fact.out : ℓ.Prime)).mp hdvd).symm
-  have := compactSpace_etaleFundamentalGroup (geometricBaseChange k K f) x
+  have := AlgebraicGeometry.compactSpace_etaleFundamentalGroup (geometricBaseChange k K f) x
   have hchar := charpoly_coeff_mem_range_C_of_frobenius f (x.map (geometricProjection k K f)) ρ
     fun F hF i => (hρ hn F hF i).isIntegral
   have hfin := finite_range_of_charpoly_coeff_mem_range_C (geometricRestriction k K f x ρ)
     (fun g i => hchar _ i)
-    (fun V hV => finite_continuous_monoidHom_multiplicative_zmod_of_isOpen k K f hℓ x V hV)
+    (fun V hV => AlgebraicGeometry.finite_continuous_monoidHom_multiplicative_zmod_of_isOpen k K f hℓ x V hV)
   exact hfin.to_subtype
 
 end Stacks.TraceFormula

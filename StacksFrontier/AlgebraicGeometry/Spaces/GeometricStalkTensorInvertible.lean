@@ -44,18 +44,20 @@ Consequently the support of `M ⊗ ℒ` is the support of `M` (Stacks 04KA), and
 * [Stacks Project, Tag 0B8K](https://stacks.math.columbia.edu/tag/0B8K)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasWeakSheafify
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsLocallyBijective
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits MonoidalCategory
+open _root_.CategoryTheory _root_.CategoryTheory.Limits MonoidalCategory
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S) (X : AlgebraicSpaces B S hS)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S) (X : AlgebraicSpaces B S hS)
 
 /-- **Tensoring by an invertible module does not change stalks.**  For an invertible
 `𝒪_X`-module `ℒ`, an `𝒪_X`-module `M` and a geometric point `x̄`, the stalk of `M ⊗ ℒ` at the
@@ -131,9 +133,9 @@ theorem isFlatOverAtGeometricPoint_iff_of_iso {Y : AlgebraicSpaces B S hS} (f : 
 exactly when `M` is. -/
 theorem isFlatOver_tensor_invertible_iff {Y : AlgebraicSpaces B S hS} (f : X ⟶ Y)
     (M L : Modules.{u, u} B S hS X.obj X.property) (hL : IsInvertibleModule X L)
-    (hM : M.IsQuasicoherentOnSite)
-    (hML : (((Stacks.SheafOfModules.Tensor.sheafTensor.{u + 1, u, u, u, u}
-          (smallEtaleRingedSite B S hS X.obj X.property).O).obj M).obj L).IsQuasicoherentOnSite) :
+    (hM : (SheafOfModules.IsQuasicoherentOnSite M))
+    (hML : (SheafOfModules.IsQuasicoherentOnSite (((Stacks.SheafOfModules.Tensor.sheafTensor.{u + 1, u, u, u, u}
+          (smallEtaleRingedSite B S hS X.obj X.property).O).obj M).obj L))) :
     IsFlatOver B S hS X.property f.hom
         (((Stacks.SheafOfModules.Tensor.sheafTensor.{u + 1, u, u, u, u}
           (smallEtaleRingedSite B S hS X.obj X.property).O).obj M).obj L) ↔
@@ -149,3 +151,4 @@ theorem isFlatOver_tensor_invertible_iff {Y : AlgebraicSpaces B S hS} (f : X ⟶
 end AlgebraicGeometry.Space
 
 end
+end Stacks

@@ -17,21 +17,23 @@ injective transition maps of Stacks 0F6H, their functoriality, and their natural
 sheaf.
 -/
 
+namespace Stacks
 public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u v
 
 namespace AlgebraicGeometry.SmallEtale
+open scoped _root_.AlgebraicGeometry
 
 private theorem supportedSectionsEquiv_selectedBranch_restrict
-    (B : BigEtaleSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+    (B : BigEtaleSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     (F : Sheaf (SmallEtale.topology B S hS) AddCommGrpCat.{v})
-    (U U' : SmallEtale B S hS) (φ : U' ⟶ U) (Z' : Scheme.{u})
+    (U U' : SmallEtale B S hS) (φ : U' ⟶ U) (Z' : AlgebraicGeometry.Scheme.{u})
     (i : Z' ⟶ (SmallEtale.toScheme B S hS).obj U')
-    [IsClosedImmersion i]
-    [IsClosedImmersion (i ≫ (SmallEtale.toScheme B S hS).map φ)]
+    [AlgebraicGeometry.IsClosedImmersion i]
+    [AlgebraicGeometry.IsClosedImmersion (i ≫ (SmallEtale.toScheme B S hS).map φ)]
     (s : {s : F.obj.obj (op U) //
       supportSection B S hS F U s ⊆
         Set.range (i ≫ (SmallEtale.toScheme B S hS).map φ).base}) :
@@ -46,7 +48,7 @@ private theorem supportedSectionsEquiv_selectedBranch_restrict
           (i ≫ (SmallEtale.toScheme B S hS).map φ) i rfl) ≫ φ).op s.val := by
   classical
   let φs := (SmallEtale.toScheme B S hS).map φ
-  have hφ : Etale φs := etale_toScheme_map B S hS φ
+  have hφ : AlgebraicGeometry.Etale φs := etale_toScheme_map B S hS φ
   let Src := {s : F.obj.obj (op U) //
     supportSection B S hS F U s ⊆
       Set.range (i ≫ φs).base}
@@ -68,13 +70,13 @@ private theorem supportedSectionsEquiv_selectedBranch_restrict
 the inverse images of the two closed subsets coincide. -/
 @[stacks 0F6F "restriction characterization"]
 public theorem supportedSectionsEquiv_restrict
-    (B : BigEtaleSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+    (B : BigEtaleSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     (F : Sheaf (SmallEtale.topology B S hS) AddCommGrpCat.{v})
     (U U' : SmallEtale B S hS) (φ : U' ⟶ U)
-    (Z' : Scheme.{u})
+    (Z' : AlgebraicGeometry.Scheme.{u})
     (i : Z' ⟶ (SmallEtale.toScheme B S hS).obj U')
-    [IsClosedImmersion i]
-    [IsClosedImmersion (i ≫ (SmallEtale.toScheme B S hS).map φ)]
+    [AlgebraicGeometry.IsClosedImmersion i]
+    [AlgebraicGeometry.IsClosedImmersion (i ≫ (SmallEtale.toScheme B S hS).map φ)]
     (V : SmallEtale B S hS) (f : V ⟶ U')
     (h : Set.preimage ((SmallEtale.toScheme B S hS).map (f ≫ φ)).base
         (Set.range (i ≫ (SmallEtale.toScheme B S hS).map φ).base) =
@@ -88,13 +90,13 @@ public theorem supportedSectionsEquiv_restrict
   classical
   let T := SmallEtale.toScheme B S hS
   let φs := T.map φ
-  have hφ : Etale φs := etale_toScheme_map B S hS φ
+  have hφ : AlgebraicGeometry.Etale φs := etale_toScheme_map B S hS φ
   let g := i ≫ φs
   let O := selectedBranchOpen φs hφ g i rfl
   let jO := openObjectι B S hS U' O
   let K : Set (T.obj V) := Set.preimage (T.map f).base (Set.range i.base)
   let C : (T.obj V).Opens := ⟨Kᶜ,
-    (IsClosedImmersion.isClosedEmbedding i).isClosed_range.preimage
+    (AlgebraicGeometry.IsClosedImmersion.isClosedEmbedding i).isClosed_range.preimage
       (T.map f).continuous |>.isOpen_compl⟩
   let VC := openObject B S hS V C
   let jC := openObjectι B S hS V C
@@ -164,14 +166,14 @@ public theorem supportedSectionsEquiv_restrict
         rw [openObjectι_range]
         exact hO
       have hpull : x ∈ Set.range (Limits.pullback.fst (T.map f) (T.map jO)).base := by
-        rw [Scheme.Pullback.range_fst]
+        rw [AlgebraicGeometry.Scheme.Pullback.range_fst]
         exact hrange
       obtain ⟨y, hy⟩ := hpull
       refine ⟨ULift.up false, e.inv.base y, ?_⟩
       have heval := congrArg (fun m => m.base y) hinvfst
       have heval' : (T.map pV).base (e.inv.base y) =
           (Limits.pullback.fst (T.map f) (T.map jO)).base y := by
-        simpa only [← Scheme.Hom.comp_apply] using heval
+        simpa only [← AlgebraicGeometry.Scheme.Hom.comp_apply] using heval
       simpa [q, W] using heval'.trans hy
     · have hxC : x ∈ (C : Set (T.obj V)) := hx
       have hrange : x ∈ Set.range (T.map jC).base := by
@@ -179,7 +181,7 @@ public theorem supportedSectionsEquiv_restrict
         exact hxC
       obtain ⟨y, hy⟩ := hrange
       exact ⟨ULift.up true, y, by simpa [q, W] using hy⟩
-  have hetale' : ∀ c, Etale (T.map (q c)) := fun c => etale_toScheme_map B S hS (q c)
+  have hetale' : ∀ c, AlgebraicGeometry.Etale (T.map (q c)) := fun c => etale_toScheme_map B S hS (q c)
   have hcut := supportedSectionsEquiv_selectedBranch_restrict
     B S hS F U U' φ Z' i s
   have hcond : pV ≫ f = pO ≫ jO := Limits.pullback.condition
@@ -215,7 +217,7 @@ public theorem supportedSectionsEquiv_restrict
   · simpa [q, W] using (hzero a htbound).trans (hzero b hbbound).symm
 section LocallyClosedSupport
 
-variable (B : BigEtaleSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigEtaleSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 variable (F : Sheaf (SmallEtale.topology B S hS) AddCommGrpCat.{v})
 
@@ -229,7 +231,7 @@ variable (F : Sheaf (SmallEtale.topology B S hS) AddCommGrpCat.{v})
       apply top_unique
       apply le_sSup
       refine ⟨W, 𝟙 W, ?_, ?_, ?_⟩
-      · change IsOpenImmersion (𝟙 _)
+      · change AlgebraicGeometry.IsOpenImmersion (𝟙 _)
         infer_instance
       · ext x
         simp
@@ -267,31 +269,31 @@ private noncomputable def closedSupportRestrictionData
       ∀ s, (e s).val = F.obj.map (openObjectHomOfLE B S hS W h).op s.val} := by
   let φ := openObjectHomOfLE B S hS W h
   let f := (SmallEtale.toScheme B S hS).map φ
-  have hf : f = Scheme.homOfLE _ h := openObjectHomOfLE_map B S hS W h
+  have hf : f = AlgebraicGeometry.Scheme.homOfLE _ h := openObjectHomOfLE_map B S hS W h
   have hpre : f.base ⁻¹' (U.ι.base ⁻¹' Z) = V.ι.base ⁻¹' Z := by
     rw [hf, ← Set.preimage_comp]
     congr 1
-    exact congrArg (fun g : (↑V : Scheme) ⟶ _ => (g.base : _ → _))
-      (Scheme.homOfLE_ι _ h)
-  let C : TopologicalSpace.Closeds (↑V : Scheme) :=
+    exact congrArg (fun g : (↑V : AlgebraicGeometry.Scheme) ⟶ _ => (g.base : _ → _))
+      (AlgebraicGeometry.Scheme.homOfLE_ι _ h)
+  let C : TopologicalSpace.Closeds (↑V : AlgebraicGeometry.Scheme) :=
     ⟨V.ι.base ⁻¹' Z, hpre ▸ hZU.preimage f.continuous⟩
-  let I := Scheme.IdealSheafData.vanishingIdeal C
+  let I := AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal C
   let i := I.subschemeι
   have hi : Set.range i.base = V.ι.base ⁻¹' Z := by
-    rw [Scheme.IdealSheafData.range_subschemeι,
-      Scheme.IdealSheafData.coe_support_vanishingIdeal]
+    rw [AlgebraicGeometry.Scheme.IdealSheafData.range_subschemeι,
+      AlgebraicGeometry.Scheme.IdealSheafData.coe_support_vanishingIdeal]
     rfl
   have hcomp : Set.range (i ≫ f).base = U.ι.base ⁻¹' Z := by
-    rw [Scheme.Hom.comp_base, TopCat.coe_comp, Set.range_comp, hi, ← hpre]
+    rw [AlgebraicGeometry.Scheme.Hom.comp_base, TopCat.coe_comp, Set.range_comp, hi, ← hpre]
     apply Set.image_preimage_eq_of_subset
     intro x hx
     rw [hf]
     refine ⟨⟨x.val, hZV hx⟩, ?_⟩
     apply Subtype.ext
-    exact Scheme.homOfLE_apply h ⟨x.val, hZV hx⟩
-  have : IsOpenImmersion f := hf ▸ inferInstance
-  have : IsClosedImmersion (i ≫ f) :=
-    IsClosedImmersion.of_isPreimmersion _ (hcomp ▸ hZU)
+    exact AlgebraicGeometry.Scheme.homOfLE_apply h ⟨x.val, hZV hx⟩
+  have : AlgebraicGeometry.IsOpenImmersion f := hf ▸ inferInstance
+  have : AlgebraicGeometry.IsClosedImmersion (i ≫ f) :=
+    AlgebraicGeometry.IsClosedImmersion.of_isPreimmersion _ (hcomp ▸ hZU)
   let e := supportedSectionsEquiv B S hS F _ _ φ I.subscheme i
   let a : supportedSectionsOnOpen B S hS F W Z U ≃
       {s : F.obj.obj (op (openObject B S hS W U)) //
@@ -578,3 +580,4 @@ end LocallyClosedSupport
 end AlgebraicGeometry.SmallEtale
 
 end
+end Stacks

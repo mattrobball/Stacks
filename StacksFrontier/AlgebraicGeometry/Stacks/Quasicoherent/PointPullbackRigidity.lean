@@ -39,13 +39,15 @@ Stacks 0GRQ satisfy the cocycle condition: the gluing isomorphisms over the trip
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u w
 
 namespace AlgebraicGeometry.Stack.AlgebraicStacks
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
   {𝒰 𝒳 : AlgebraicStacks.{u, w} B S hS} (f : 𝒰 ⟶ 𝒳)
 
 /-- **Restriction in a direct image over terminal arrows.**  Let `φ₁ φ₂ : y ⟶ y'` be arrows of
@@ -55,13 +57,13 @@ restriction maps of the direct image `f_* M` along `φ₁` and `φ₂` agree, th
 maps of `M` along the two induced arrows `t.left ⟶ t'.left`. -/
 theorem map_eq_of_fppfModulesPushforward_map_eq (M : Stack.fppfModules B S hS 𝒰)
     {y y' : 𝒳.val.val.obj} (φ₁ φ₂ : y ⟶ y')
-    {t : CostructuredArrow (CatFiberedInGroupoids.homFunctor f.hom) y}
-    {t' : CostructuredArrow (CatFiberedInGroupoids.homFunctor f.hom) y'} (ht' : IsTerminal t')
+    {t : CostructuredArrow (CategoryTheory.CatFiberedInGroupoids.homFunctor f.hom) y}
+    {t' : CostructuredArrow (CategoryTheory.CatFiberedInGroupoids.homFunctor f.hom) y'} (ht' : IsTerminal t')
     (h : ∀ z, ((fppfModulesPushforward B S hS f).obj M).val.map φ₁.op z =
       ((fppfModulesPushforward B S hS f).obj M).val.map φ₂.op z) :
     M.val.presheaf.map (ht'.from (CostructuredArrow.mk (t.hom ≫ φ₁))).left.op =
       M.val.presheaf.map (ht'.from (CostructuredArrow.mk (t.hom ≫ φ₂))).left.op := by
-  let w := CatFiberedInGroupoids.homFunctor f.hom
+  let w := CategoryTheory.CatFiberedInGroupoids.homFunctor f.hom
   let e := (fppfModulesPushforwardIsoModuleDirectImage B S hS f).app M
   let j : StructuredArrow (op y) w.op := StructuredArrow.mk (Y := op t.left) t.hom.op
   let j' : StructuredArrow (op y') w.op := StructuredArrow.mk (Y := op t'.left) t'.hom.op
@@ -104,15 +106,15 @@ determined by the isomorphism of tensor functors it induces: if `a, b : x ≅ y`
 theorem eq_of_pointPullbackTransportIso_eq (hf : IsAffineHom B S hS f)
     (M : quasicoherentModules B S hS 𝒰)
     (hM : ∀ ⦃u u' : 𝒰.val.val.obj⦄ (k₁ k₂ : u ⟶ u'),
-      IsAffine ((BigFppfOver.toScheme B S hS).obj (𝒰.val.val.p.obj u)) →
-      IsAffine ((BigFppfOver.toScheme B S hS).obj (𝒰.val.val.p.obj u')) →
+      AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj (𝒰.val.val.p.obj u)) →
+      AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj (𝒰.val.val.p.obj u')) →
       M.obj.val.presheaf.map k₁.op = M.obj.val.presheaf.map k₂.op → k₁ = k₂)
     (hsep : ∀ ⦃y : 𝒳.val.val.obj⦄
-      (t : CostructuredArrow (CatFiberedInGroupoids.homFunctor f.hom) y), IsTerminal t →
+      (t : CostructuredArrow (CategoryTheory.CatFiberedInGroupoids.homFunctor f.hom) y), IsTerminal t →
       ∀ ⦃y' : 𝒳.val.val.obj⦄ (φ₁ φ₂ : y ⟶ y'), t.hom ≫ φ₁ = t.hom ≫ φ₂ → φ₁ = φ₂)
     {R : Type u} [CommRing R] {x y : 𝒳.val.val.obj}
-    (e : (BigFppfOver.toScheme B S hS).obj (𝒳.val.val.p.obj x) ≅ Spec (CommRingCat.of R))
-    (ey : (BigFppfOver.toScheme B S hS).obj (𝒳.val.val.p.obj y) ≅ Spec (CommRingCat.of R))
+    (e : (BigFppfOver.toScheme B S hS).obj (𝒳.val.val.p.obj x) ≅ AlgebraicGeometry.Spec (CommRingCat.of R))
+    (ey : (BigFppfOver.toScheme B S hS).obj (𝒳.val.val.p.obj y) ≅ AlgebraicGeometry.Spec (CommRingCat.of R))
     (a b : x ≅ y)
     (ha : (BigFppfOver.toScheme B S hS).map (𝒳.val.val.p.map a.hom) ≫ ey.hom = e.hom)
     (hb : (BigFppfOver.toScheme B S hS).map (𝒳.val.val.p.map b.hom) ≫ ey.hom = e.hom)
@@ -133,7 +135,7 @@ theorem eq_of_pointPullbackTransportIso_eq (hf : IsAffineHom B S hS f)
     (map_eq_of_fppfModulesPushforward_map_eq B S hS f M.obj a.inv b.inv (t := t) ht' hN)
   have hc : t.hom ≫ a.inv = t.hom ≫ b.inv :=
     (CostructuredArrow.w (ht'.from (CostructuredArrow.mk (t.hom ≫ a.inv)))).symm.trans
-      ((congrArg (fun k => (CatFiberedInGroupoids.homFunctor f.hom).map k ≫ t'.hom) hk).trans
+      ((congrArg (fun k => (CategoryTheory.CatFiberedInGroupoids.homFunctor f.hom).map k ≫ t'.hom) hk).trans
         (CostructuredArrow.w (ht'.from (CostructuredArrow.mk (t.hom ≫ b.inv)))))
   exact Iso.ext ((Iso.inv_eq_inv a b).1 (hsep t ht a.inv b.inv hc))
 
@@ -144,7 +146,7 @@ section SchemeStack
 restriction maps of the structure sheaf `𝒪_𝒰` along them agree. -/
 theorem schemeStack_hom_ext_of_structureSheaf_map_eq (U : BigFppfOver B S hS)
     {u u' : (schemeStack.{u, w} B S hS U).val.val.obj} (k₁ k₂ : u ⟶ u')
-    (hu' : IsAffine ((BigFppfOver.toScheme B S hS).obj
+    (hu' : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj
       ((schemeStack.{u, w} B S hS U).val.val.p.obj u')))
     (h : (SheafOfModules.unit (FibredSite.ringStructureSheafCore B S hS
         (schemeStack.{u, w} B S hS U).val.val.p
@@ -153,16 +155,17 @@ theorem schemeStack_hom_ext_of_structureSheaf_map_eq (U : BigFppfOver B S hS)
         (schemeStack.{u, w} B S hS U).val.val.p
         (schemeStack.{u, w} B S hS U).val.isFiberedInGroupoids .fppf)).val.presheaf.map k₂.op) :
     k₁ = k₂ := by
-  have h' : ∀ s, (Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map
+  have h' : ∀ s, (AlgebraicGeometry.Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map
       ((schemeStack.{u, w} B S hS U).val.val.p.map k₁)).op) s =
-      (Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map
+      (AlgebraicGeometry.Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map
         ((schemeStack.{u, w} B S hS U).val.val.p.map k₂)).op) s :=
     fun s => ConcreteCategory.congr_hom h s
   have hs : (BigFppfOver.toScheme B S hS).map ((schemeStack.{u, w} B S hS U).val.val.p.map k₁) =
       (BigFppfOver.toScheme B S hS).map ((schemeStack.{u, w} B S hS U).val.val.p.map k₂) :=
-    ext_of_isAffine (CommRingCat.hom_ext (RingHom.ext h'))
+    AlgebraicGeometry.ext_of_isAffine (CommRingCat.hom_ext (RingHom.ext h'))
   exact Over.OverMorphism.ext ((BigFppfOver.toScheme B S hS).map_injective hs)
 
 end SchemeStack
 
 end AlgebraicGeometry.Stack.AlgebraicStacks
+end Stacks

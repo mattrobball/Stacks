@@ -36,17 +36,19 @@ represented algebraic spaces.
 * [Stacks Project, Tag 01UV](https://stacks.math.columbia.edu/tag/01UV)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 section ShortExact
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 variable {X Y Z : AlgebraicSpaces B S hS}
 
 /-- The scheme-to-space step of Stacks 04CS for the first map of the transitivity sequence: for
@@ -103,3 +105,4 @@ end ShortExact
 end AlgebraicGeometry.Space
 
 end
+end Stacks

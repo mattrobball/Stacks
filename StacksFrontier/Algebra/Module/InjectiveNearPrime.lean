@@ -25,6 +25,7 @@ elements are invertible.
 
 @[expose] public section
 
+namespace Stacks
 open TensorProduct
 
 universe u
@@ -147,3 +148,4 @@ theorem exists_ne_zero_injective_baseChange_of_injective_field
     (Module.FaithfullyFlat.lTensor_injective_iff_injective κ K _).1 hinjK
   obtain ⟨g, hg, hB⟩ := exists_notMem_injective_baseChange_of_injective_residueField q b hinjκ
   exact ⟨g, fun h => hg h, hB⟩
+end Stacks

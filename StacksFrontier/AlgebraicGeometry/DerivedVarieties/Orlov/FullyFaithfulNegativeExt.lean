@@ -24,18 +24,20 @@ exactly this statement.
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 open Stacks.Perfect.BoundedLocallyFreeComplexes (PerfectDerivedCategory)
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance 100000] HasDerivedCategory.standard
 
 /-- **A fully faithful functor of perfect complexes commuting with the shift has no negative
 `Ext` between images of objects in `D^{≤ 0}` and in `D^{≥ 0}`.** -/
-theorem map_shift_hom_eq_zero_of_fullyFaithful {X Y : Scheme.{u}}
+theorem map_shift_hom_eq_zero_of_fullyFaithful {X Y : AlgebraicGeometry.Scheme.{u}}
     (F : PerfectDerivedCategory X ⥤ PerfectDerivedCategory Y) (hF : F.FullyFaithful)
     [F.Additive] [F.CommShift ℤ] (A B : PerfectDerivedCategory X) (hA : A.obj.IsLE 0)
     (hB : B.obj.IsGE 0)
@@ -55,3 +57,4 @@ theorem map_shift_hom_eq_zero_of_fullyFaithful {X Y : Scheme.{u}}
   rwa [Preadditive.IsIso.comp_left_eq_zero] at this
 
 end AlgebraicGeometry
+end Stacks

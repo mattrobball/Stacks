@@ -43,7 +43,8 @@ as it holds in the second, which is Stacks 0DA8.
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite Stacks.CategoryTheory.Hypercovering
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite Stacks.CategoryTheory.Hypercovering
   CategoryTheory.SemiRepresentable
 
 universe u
@@ -84,7 +85,7 @@ variable {C : Type u} [SmallCategory C] [HasPullbacks C] {U : SimplicialObject C
 component of the semi-representable object `{U_n ⟶ X}`. -/
 abbrev semiRepresentableComparisonAppOverSimplicialObjectComparison (n : SimplexCategoryᵒᵖ) :
     ComponentOver ((associatedSimplicialObject.{u} U a).obj n) ⥤ Over (U.obj n) :=
-  Sigma.desc fun _ ↦ (Over.mk (X := X) (a.app n)).iteratedSliceForward
+  CategoryTheory.Sigma.desc fun _ ↦ (Over.mk (X := X) (a.app n)).iteratedSliceForward
 
 /-- The iterated slice functors are compatible with the transitions of the two simplicial
 families of sites. -/
@@ -264,3 +265,4 @@ theorem descent_sheaves_augmented_hypercoveringBySimplicialObjectAugmented
     (semiRepresentableAugmentationIsoOverSimplicialObjectComparison a _) hd.1 hd.2.1
 
 end CategoryTheory.SimplicialOver
+end Stacks

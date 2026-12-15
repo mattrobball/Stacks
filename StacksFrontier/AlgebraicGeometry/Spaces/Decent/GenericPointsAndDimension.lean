@@ -42,25 +42,27 @@ quasi-finite morphism of algebraic spaces does not increase the dimension of the
 * [Stacks Project, Tag 0BAM](https://stacks.math.columbia.edu/tag/0BAM)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- On a locally Noetherian scheme a specialization `y ⤳ x` between points whose local rings
 have the same Krull dimension is trivial. -/
-theorem eq_of_specializes_of_ringKrullDim_stalk_eq (X : Scheme.{u}) [IsLocallyNoetherian X]
+theorem eq_of_specializes_of_ringKrullDim_stalk_eq (X : AlgebraicGeometry.Scheme.{u}) [AlgebraicGeometry.IsLocallyNoetherian X]
     {x y : X} (hxy : y ⤳ x)
     (hdim : ringKrullDim (X.presheaf.stalk x) = ringKrullDim (X.presheaf.stalk y)) :
     x = y := by
-  obtain ⟨V, hV, hxV, -⟩ := exists_isAffineOpen_mem_and_subset (U := ⊤) (x := x) (by simp)
+  obtain ⟨V, hV, hxV, -⟩ := AlgebraicGeometry.exists_isAffineOpen_mem_and_subset (U := ⊤) (x := x) (by simp)
   have hyV : y ∈ V := hxy.mem_open V.is_open' hxV
   let xV : V := ⟨x, hxV⟩
   let yV : V := ⟨y, hyV⟩
-  let _ : IsNoetherianRing Γ(X, V) := IsLocallyNoetherian.component_noetherian ⟨V, hV⟩
+  let _ : IsNoetherianRing Γ(X, V) := AlgebraicGeometry.IsLocallyNoetherian.component_noetherian ⟨V, hV⟩
   let p : Ideal Γ(X, V) := (hV.primeIdealOf yV).asIdeal
   let q : Ideal Γ(X, V) := (hV.primeIdealOf xV).asIdeal
   have hp : p.IsPrime := by dsimp [p]; infer_instance
@@ -93,8 +95,8 @@ theorem eq_of_specializes_of_ringKrullDim_stalk_eq (X : Scheme.{u}) [IsLocallyNo
 /-- A locally quasi-finite morphism of schemes does not increase the Krull dimension of the
 local ring: the dimension at a point of the source is at most the dimension at its image. -/
 @[ega "IV 13.2.4" "partial, special case"]
-theorem ringKrullDim_stalk_le_of_locallyQuasiFinite {X Y : Scheme.{u}} (g : X ⟶ Y)
-    [LocallyQuasiFinite g] (x : X) :
+theorem ringKrullDim_stalk_le_of_locallyQuasiFinite {X Y : AlgebraicGeometry.Scheme.{u}} (g : X ⟶ Y)
+    [AlgebraicGeometry.LocallyQuasiFinite g] (x : X) :
     ringKrullDim (X.presheaf.stalk x) ≤ ringKrullDim (Y.presheaf.stalk (g x)) := by
   let A := Y.presheaf.stalk (g x)
   let C := X.presheaf.stalk x
@@ -116,7 +118,7 @@ theorem ringKrullDim_stalk_le_of_locallyQuasiFinite {X Y : Scheme.{u}} (g : X �
 
 namespace Space
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- Let `X` be an algebraic space over `S` and let `a : h_U ⟶ X` be an étale scheme chart of `X`
 whose scheme is locally Noetherian. Two points `u`, `u'` of `U` lying above the same point `x` of
@@ -125,9 +127,9 @@ whose scheme is locally Noetherian. Two points `u`, `u'` of `U` lying above the 
 theorem eq_of_specializes_of_chartPoint_of_isLocallyNoetherian
     {X : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (hX : IsAlgebraicSpace B S hS X)
     (U : BigFppfOver B S hS) (a : yoneda.obj U ⟶ X)
-    (ha : (MorphismProperty.inverseImage (@Etale.{u} : MorphismProperty Scheme.{u})
+    (ha : (MorphismProperty.inverseImage (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf a)
-    [IsLocallyNoetherian ((BigFppfOver.toScheme B S hS).obj U)]
+    [AlgebraicGeometry.IsLocallyNoetherian ((BigFppfOver.toScheme B S hS).obj U)]
     (u u' : (BigFppfOver.toScheme B S hS).obj U) (x : points B S hS X)
     (hu : ChartPoint B S hS U a u x) (hu' : ChartPoint B S hS U a u' x)
     (hs : u' ⤳ u) : u = u' := by
@@ -170,7 +172,7 @@ theorem localRingDimension_le_of_isLocallyQuasiFinite
       _ = pointsMap B S hS (yoneda.obj U) (a ≫ f) (p.class B S hS (yoneda.obj U)) := by
             rw [hcomm]
       _ = y := by rw [pointsMap_comp_apply, hpx]
-  have : LocallyQuasiFinite (T.map h) :=
+  have : AlgebraicGeometry.LocallyQuasiFinite (T.map h) :=
     (hf U V a b h haEtale hbEtale hcomm.symm).2
   have hxDim := localRingDimension_eq_of_chartPoint B S hS hX U a haEtale u x huChart
   have hyDim := localRingDimension_eq_of_chartPoint B S hS hY V b hbEtale (T.map h u) y hvChart
@@ -186,3 +188,4 @@ end Space
 end AlgebraicGeometry
 
 end
+end Stacks

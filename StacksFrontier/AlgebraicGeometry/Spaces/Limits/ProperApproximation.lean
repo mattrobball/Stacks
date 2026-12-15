@@ -67,24 +67,26 @@ Stacks 0A0U, the finite type quasi-coherent subideals of an ideal sheaf, admits 
 * [Stacks Project, Tag 08AJ](https://stacks.math.columbia.edu/tag/08AJ)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite Filter
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite Filter
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-! ### Chow's lemma over an affine object of the site -/
 
 /-- The structural morphism to the representable presheaf of the lower-shriek extension of a
 representable presheaf is the Yoneda image of the structure morphism, read through
 `AlgebraicGeometry.relocalizedYonedaIso`. -/
-theorem relocalizeToYoneda_yoneda_eq {W : Scheme.{u}} (hW : B.Contains W)
+theorem relocalizeToYoneda_yoneda_eq {W : AlgebraicGeometry.Scheme.{u}} (hW : B.Contains W)
     (g : B.obj hW ⟶ B.obj hS) (V : BigFppfOver B W hW) :
-    OverShriek.relocalizeToYoneda g (yoneda.obj V) =
+    CategoryTheory.OverShriek.relocalizeToYoneda g (yoneda.obj V) =
       (relocalizedYonedaIso B (B.obj hW) (B.obj hS) g V).hom ≫
         yoneda.map (Over.homMk V.hom rfl : (Over.map g).obj V ⟶ Over.mk g) := by
   ext T x
@@ -104,7 +106,7 @@ through the equivalence of Stacks 04SG, with the H-quasi-projective embedding of
 `U`. -/
 theorem exists_projectiveSchemeCover_toAffine
     (U : BigFppfOver B S hS)
-    (hU : IsAffine ((BigFppfOver.toScheme B S hS).obj U))
+    (hU : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj U))
     {Q : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (hQ : IsAlgebraicSpace B S hS Q)
     (q : Q ⟶ yoneda.obj U) (hsep : IsSeparated B S hS q) (hft : IsFiniteType B S hS q) :
     ∃ (V : BigFppfOver B S hS) (ρ : yoneda.obj V ⟶ Q) (P : BigFppfOver B S hS)
@@ -113,12 +115,12 @@ theorem exists_projectiveSchemeCover_toAffine
         _root_.AlgebraicGeometry.IsImmersion ((BigFppfOver.toScheme B S hS).map j) ∧
         _root_.AlgebraicGeometry.IsProper ((BigFppfOver.toScheme B S hS).map p) := by
   classical
-  have : IsAffine ((BigFppfOver.toScheme B S hS).obj U) := hU
+  have : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj U) := hU
   -- An isomorphic object of the site whose underlying scheme is literally a `Spec`.
   let A : CommRingCat.{u} := Γ((BigFppfOver.toScheme B S hS).obj U, ⊤)
-  let eT : Spec A ≅ (BigFppfOver.toScheme B S hS).obj U :=
+  let eT : AlgebraicGeometry.Spec A ≅ (BigFppfOver.toScheme B S hS).obj U :=
     ((BigFppfOver.toScheme B S hS).obj U).isoSpec.symm
-  have hA : B.Contains (Spec A) := (Scheme.size_congr eT).trans_lt U.left.property
+  have hA : B.Contains (AlgebraicGeometry.Spec A) := (Scheme.size_congr eT).trans_lt U.left.property
   let εiso : B.obj hA ≅ U.left :=
     { hom := B.inclusion.preimage eT.hom
       inv := B.inclusion.preimage eT.inv
@@ -143,54 +145,54 @@ theorem exists_projectiveSchemeCover_toAffine
   let P₀ : ObjectProperty
       (Over (yoneda.obj U' : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u)) :=
     fun Z => IsAlgebraicSpace B S hS Z.left
-  let Qobj : SpacesOverSmallerBase B (Spec A) S hA hS g₀ := ⟨Over.mk q', hQ⟩
-  let eqv := spacesOverSmallerBaseEquivalence B (Spec A) S hA hS g₀
-  let Qt : AlgebraicSpaces B (Spec A) hA := eqv.inverse.obj Qobj
-  let cIso : (spacesOverSmallerBaseFunctor B (Spec A) S hA hS g₀).obj Qt ≅ Qobj :=
+  let Qobj : SpacesOverSmallerBase B (AlgebraicGeometry.Spec A) S hA hS g₀ := ⟨Over.mk q', hQ⟩
+  let eqv := spacesOverSmallerBaseEquivalence B (AlgebraicGeometry.Spec A) S hA hS g₀
+  let Qt : AlgebraicSpaces B (AlgebraicGeometry.Spec A) hA := eqv.inverse.obj Qobj
+  let cIso : (spacesOverSmallerBaseFunctor B (AlgebraicGeometry.Spec A) S hA hS g₀).obj Qt ≅ Qobj :=
     eqv.counitIso.app Qobj
-  let cOver : ((spacesOverSmallerBaseFunctor B (Spec A) S hA hS g₀).obj Qt).obj ≅ (Over.mk q' :
+  let cOver : ((spacesOverSmallerBaseFunctor B (AlgebraicGeometry.Spec A) S hA hS g₀).obj Qt).obj ≅ (Over.mk q' :
       Over (yoneda.obj U' : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u)) :=
     (ObjectProperty.ι P₀).mapIso cIso
-  let cLeft : ((spacesOverSmallerBaseFunctor B (Spec A) S hA hS g₀).obj Qt).obj.left ≅ Q :=
+  let cLeft : ((spacesOverSmallerBaseFunctor B (AlgebraicGeometry.Spec A) S hA hS g₀).obj Qt).obj.left ≅ Q :=
     (Over.forget (yoneda.obj U' : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u)).mapIso cOver
   have hcw : cLeft.hom ≫ q' =
-      ((spacesOverSmallerBaseFunctor B (Spec A) S hA hS g₀).obj Qt).obj.hom := Over.w cOver.hom
-  let fIso : (OverShriek.relocalizePresheafFunctor g₀).obj Qt.obj ≅
-      ((spacesOverSmallerBaseFunctor B (Spec A) S hA hS g₀).obj Qt).obj.left :=
-    ((spacesOverSmallerBaseFunctorForgetIso B (Spec A) S hA hS g₀).app Qt).symm
-  let lamIso : (OverShriek.relocalizePresheafFunctor g₀).obj Qt.obj ≅ Q := fIso ≪≫ cLeft
-  let lam : (OverShriek.relocalizePresheafFunctor g₀).obj Qt.obj ⟶ Q := lamIso.hom
+      ((spacesOverSmallerBaseFunctor B (AlgebraicGeometry.Spec A) S hA hS g₀).obj Qt).obj.hom := Over.w cOver.hom
+  let fIso : (CategoryTheory.OverShriek.relocalizePresheafFunctor g₀).obj Qt.obj ≅
+      ((spacesOverSmallerBaseFunctor B (AlgebraicGeometry.Spec A) S hA hS g₀).obj Qt).obj.left :=
+    ((spacesOverSmallerBaseFunctorForgetIso B (AlgebraicGeometry.Spec A) S hA hS g₀).app Qt).symm
+  let lamIso : (CategoryTheory.OverShriek.relocalizePresheafFunctor g₀).obj Qt.obj ≅ Q := fIso ≪≫ cLeft
+  let lam : (CategoryTheory.OverShriek.relocalizePresheafFunctor g₀).obj Qt.obj ⟶ Q := lamIso.hom
   have : IsIso lam := ⟨lamIso.inv, lamIso.hom_inv_id, lamIso.inv_hom_id⟩
-  have hlam : lam ≫ q' = OverShriek.relocalizeToYoneda g₀ Qt.obj :=
+  have hlam : lam ≫ q' = CategoryTheory.OverShriek.relocalizeToYoneda g₀ Qt.obj :=
     (Category.assoc fIso.hom cLeft.hom q').trans
       ((congrArg (fun z ↦ fIso.hom ≫ z) hcw).trans
-        (relocalizeToYoneda_eq B (Spec A) S hA hS g₀ Qt))
+        (relocalizeToYoneda_eq B (AlgebraicGeometry.Spec A) S hA hS g₀ Qt))
   -- Separatedness and finite type of the structural morphism of `Q̃` over `Spec A`.
-  have : IsIso (OverShriek.relocalizeToYoneda g₀
-      (yoneda.obj (Over.mk (𝟙 (B.obj hA))) : (BigFppfOver B (Spec A) hA)ᵒᵖ ⥤ Type u)) :=
-    isIso_relocalizeToYoneda_yonedaId B (Spec A) S hA hS g₀
-  have hRel := relocalizeToYoneda_eq_map_toYonedaId B (Spec A) S hA hS g₀ Qt.obj
-  have hw : 𝟙 _ ≫ (OverShriek.relocalizePresheafFunctor g₀).map (toYonedaId B (Spec A) hA Qt.obj) =
-      (lam ≫ q') ≫ inv (OverShriek.relocalizeToYoneda g₀
-        (yoneda.obj (Over.mk (𝟙 (B.obj hA))) : (BigFppfOver B (Spec A) hA)ᵒᵖ ⥤ Type u)) := by
+  have : IsIso (CategoryTheory.OverShriek.relocalizeToYoneda g₀
+      (yoneda.obj (Over.mk (𝟙 (B.obj hA))) : (BigFppfOver B (AlgebraicGeometry.Spec A) hA)ᵒᵖ ⥤ Type u)) :=
+    isIso_relocalizeToYoneda_yonedaId B (AlgebraicGeometry.Spec A) S hA hS g₀
+  have hRel := relocalizeToYoneda_eq_map_toYonedaId B (AlgebraicGeometry.Spec A) S hA hS g₀ Qt.obj
+  have hw : 𝟙 _ ≫ (CategoryTheory.OverShriek.relocalizePresheafFunctor g₀).map (toYonedaId B (AlgebraicGeometry.Spec A) hA Qt.obj) =
+      (lam ≫ q') ≫ inv (CategoryTheory.OverShriek.relocalizeToYoneda g₀
+        (yoneda.obj (Over.mk (𝟙 (B.obj hA))) : (BigFppfOver B (AlgebraicGeometry.Spec A) hA)ᵒᵖ ⥤ Type u)) := by
     rw [hlam, ← hRel]
     simp
-  have hstructSep : IsSeparated B (Spec A) hA (toYonedaId B (Spec A) hA Qt.obj) :=
-    isSeparated_of_relocalizeMap B (Spec A) S hA hS g₀ _ <|
+  have hstructSep : IsSeparated B (AlgebraicGeometry.Spec A) hA (toYonedaId B (AlgebraicGeometry.Spec A) hA Qt.obj) :=
+    isSeparated_of_relocalizeMap B (AlgebraicGeometry.Spec A) S hA hS g₀ _ <|
       isSeparated_of_arrowIso B S hS (lam ≫ q') _ _ _ hw <|
         isSeparated_of_arrowIso B S hS q' (lam ≫ q') (inv lam) (𝟙 _) (by simp) hsep'
-  have hstructFt : IsFiniteType B (Spec A) hA (toYonedaId B (Spec A) hA Qt.obj) :=
-    (isFiniteType_relocalize_iff B (Spec A) hA S hS g₀ _).mp <|
+  have hstructFt : IsFiniteType B (AlgebraicGeometry.Spec A) hA (toYonedaId B (AlgebraicGeometry.Spec A) hA Qt.obj) :=
+    (isFiniteType_relocalize_iff B (AlgebraicGeometry.Spec A) hA S hS g₀ _).mp <|
       isFiniteType_of_arrowIso B S hS (lam ≫ q') _ _ _ hw <|
         isFiniteType_of_arrowIso B S hS q' (lam ≫ q') (inv lam) (𝟙 _) (by simp) hft'
   -- Chow's lemma over `Spec A`.
   obtain ⟨V', p₁, hpProper, hpSurj, hqp⟩ :=
     hasChowSchemeCover_of_isSeparated_isFiniteType B A hA Qt.obj Qt.property
-      (toYonedaId B (Spec A) hA Qt.obj) hstructSep hstructFt
+      (toYonedaId B (AlgebraicGeometry.Spec A) hA Qt.obj) hstructSep hstructFt
   obtain ⟨n, i, hi, -, hicomp⟩ := hqp
   -- The projective space over `Spec A`, as an object of the site over `S`.
-  let P₀s : Scheme.{u} := projectiveSpaceOver n (Spec A)
-  let str : P₀s ⟶ Spec A := projectiveSpaceOver n (Spec A) ↘ Spec A
+  let P₀s : AlgebraicGeometry.Scheme.{u} := projectiveSpaceOver n (AlgebraicGeometry.Spec A)
+  let str : P₀s ⟶ AlgebraicGeometry.Spec A := projectiveSpaceOver n (AlgebraicGeometry.Spec A) ↘ AlgebraicGeometry.Spec A
   have hP : B.Contains P₀s :=
     Scheme.size_lt_of_locallyOfFiniteType_of_quasiCompact str hA
   let strB : B.obj hP ⟶ B.obj hA := B.inclusion.preimage str
@@ -208,17 +210,17 @@ theorem exists_projectiveSchemeCover_toAffine
   -- Carry the cover back to the base `S`.
   let yIso := relocalizedYonedaIso B (B.obj hA) (B.obj hS) g₀ V'
   refine ⟨(Over.map g₀).obj V',
-    yIso.inv ≫ (OverShriek.relocalizePresheafFunctor g₀).map p₁ ≫ lam, P, jOver,
+    yIso.inv ≫ (CategoryTheory.OverShriek.relocalizePresheafFunctor g₀).map p₁ ≫ lam, P, jOver,
     pOver ≫ θ.hom, ?_, ?_, ?_, ?_, ?_⟩
   · exact (isProper_isIso_comp_iff B S hS yIso.inv _).mpr
       ((isProper_comp_isIso_iff B S hS _ lam).mpr
-        ((isProper_relocalize_iff B (Spec A) hA S hS g₀
-          (isAlgebraicSpace_yoneda B (Spec A) hA V') Qt.property p₁).mpr hpProper))
+        ((isProper_relocalize_iff B (AlgebraicGeometry.Spec A) hA S hS g₀
+          (isAlgebraicSpace_yoneda B (AlgebraicGeometry.Spec A) hA V') Qt.property p₁).mpr hpProper))
   · exact isSurjective_comp B S hS (isSurjective_of_isIso B S hS yIso.inv)
-      (isSurjective_comp B S hS (isSurjective_relocalize B (Spec A) hA S hS g₀ p₁ hpSurj)
+      (isSurjective_comp B S hS (isSurjective_relocalize B (AlgebraicGeometry.Spec A) hA S hS g₀ p₁ hpSurj)
         (isSurjective_of_isIso B S hS lam))
   · have hq : q = q' ≫ yθ.inv := by simp [q']
-    have hn := relocalizeToYoneda_naturality B (Spec A) S hA hS g₀ p₁
+    have hn := relocalizeToYoneda_naturality B (AlgebraicGeometry.Spec A) S hA hS g₀ p₁
     rw [hq, Category.assoc, Category.assoc, reassoc_of% hlam, reassoc_of% hn,
       relocalizeToYoneda_yoneda_eq, Category.assoc, Iso.inv_hom_id_assoc,
       ← Category.assoc jOver pOver θ.hom, hjp]
@@ -227,14 +229,14 @@ theorem exists_projectiveSchemeCover_toAffine
       (B.inclusion.map (B.inclusion.preimage (X := V'.left) (Y := B.obj hP) i))
     rw [B.inclusion.map_preimage]
     exact hi
-  · have : _root_.AlgebraicGeometry.IsProper str := isProper_projectiveSpaceOver n (Spec A)
+  · have : _root_.AlgebraicGeometry.IsProper str := isProper_projectiveSpaceOver n (AlgebraicGeometry.Spec A)
     change _root_.AlgebraicGeometry.IsProper (B.inclusion.map (strB ≫ εiso.hom))
     rw [CategoryTheory.Functor.map_comp, B.inclusion.map_preimage, B.inclusion.map_preimage]
     infer_instance
 
 /-! ### The claim over an affine base -/
 
-variable (hZ : B.Contains (⊤_ Scheme.{u}))
+variable (hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u}))
 
 /-- The preimage of a subfunctor containing the intersection of a family contains the
 intersection of the preimages of the family. -/
@@ -295,7 +297,7 @@ on the size of the index as in the source, the inverse image of some `Z_i` is a 
 of `h_P`, hence proper over `U`, and `Z_i ⟶ h_U` is proper by Stacks 08AJ since the inverse
 image of `Z_i` surjects onto it. -/
 theorem exists_isProper_closedSubspace_toAffine
-    (U : BigFppfOver B S hS) (hU : IsAffine ((BigFppfOver.toScheme B S hS).obj U))
+    (U : BigFppfOver B S hS) (hU : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj U))
     {M : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (hM : IsAlgebraicSpace B S hS M)
     (hMqc : IsQuasiCompactSpace B S hS M) (hMqs : IsAbsolutelyQuasiSeparated B S hS hZ M)
     (q : M ⟶ yoneda.obj U) (hsep : IsSeparated B S hS q) (hft : IsFiniteType B S hS q)
@@ -347,7 +349,7 @@ theorem exists_isProper_closedSubspace_toAffine
   have hfrom : ∀ Y : ClosedSubspaces B S hS M,
       IsProper B S hS (Y.val.fromPreimage ρ) ∧ IsSurjective B S hS (Y.val.fromPreimage ρ) := by
     intro Y
-    have sq := Subfunctor.isPullback_preimage ρ Y.val
+    have sq := CategoryTheory.Subfunctor.isPullback_preimage ρ Y.val
     exact ⟨(isProper_isStableUnderBaseChange B S hS).of_isPullback
         (isPullback_homMk B S hS hV Y.property.1 hM
           (isClosedSubspace_preimage B S hS ρ Y.val hM hV Y.property).1 sq.flip) hρp,
@@ -376,11 +378,11 @@ theorem exists_isProper_closedSubspace_toAffine
     exact hcm.isClosed_range
   -- quasi-compactness and quasi-separatedness
   have : _root_.AlgebraicGeometry.IsProper ((BigFppfOver.toScheme B S hS).map p) := hp
-  have : IsAffine ((BigFppfOver.toScheme B S hS).obj U) := hU
+  have : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj U) := hU
   have : CompactSpace ((BigFppfOver.toScheme B S hS).obj P) :=
-    QuasiCompact.compactSpace_of_compactSpace ((BigFppfOver.toScheme B S hS).map p)
+    AlgebraicGeometry.QuasiCompact.compactSpace_of_compactSpace ((BigFppfOver.toScheme B S hS).map p)
   have : QuasiSeparatedSpace ((BigFppfOver.toScheme B S hS).obj P) :=
-    quasiSeparatedSpace_of_quasiSeparated ((BigFppfOver.toScheme B S hS).map p)
+    AlgebraicGeometry.quasiSeparatedSpace_of_quasiSeparated ((BigFppfOver.toScheme B S hS).map p)
   obtain ⟨hPqc, hPqs⟩ := isQuasiCompactSpace_and_isAbsolutelyQuasiSeparated_yoneda B S hS hZ P
   have hVqc : IsQuasiCompactSpace B S hS (yoneda.obj V) :=
     isQuasiCompactSpace_source_of_isQuasiCompact B S hS hM hMqc hρp.2.1.2
@@ -461,10 +463,10 @@ theorem exists_properApproximation_of_steps
     (hX : IsAlgebraicSpace B S hS X) (hY : IsAlgebraicSpace B S hS Y)
     (hf : IsProper B S hS f)
     (hYqc : IsQuasiCompactSpace B S hS Y) (hYqs : IsAbsolutelyQuasiSeparated B S hS hZ Y)
-    (h07SU : ∀ Z : (BigFppfOver B (⊤_ Scheme.{u}) hZ)ᵒᵖ ⥤ Type u,
-      IsAlgebraicSpace B (⊤_ Scheme.{u}) hZ Z → IsQuasiCompactSpace B (⊤_ Scheme.{u}) hZ Z →
-        IsAbsolutelyQuasiSeparated B (⊤_ Scheme.{u}) hZ hZ Z →
-          HasNoetherianApproximation B (⊤_ Scheme.{u}) hZ hZ Z)
+    (h07SU : ∀ Z : (BigFppfOver B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ)ᵒᵖ ⥤ Type u,
+      IsAlgebraicSpace B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ Z → IsQuasiCompactSpace B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ Z →
+        IsAbsolutelyQuasiSeparated B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ hZ Z →
+          HasNoetherianApproximation B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ hZ Z)
     (h0A0T : ∀ {I : Type u} [Preorder I] [IsDirected I (· ≤ ·)] [Nonempty I]
       {Y : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
       (D : Iᵒᵖ ⥤ (BigFppfOver B S hS)ᵒᵖ ⥤ Type u)
@@ -521,10 +523,10 @@ theorem exists_properApproximation_of_steps
   obtain ⟨V, g, hVaff, hgS, hgE⟩ :=
     (isQuasiCompactSpace_iff_exists_affine_etale_surjective_cover B S hS Y hY).mp hYqc
   have hV : IsAlgebraicSpace B S hS (yoneda.obj V) := isAlgebraicSpace_yoneda B S hS V
-  have : IsAffine ((BigFppfOver.toScheme B S hS).obj V) := hVaff
+  have : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj V) := hVaff
   obtain ⟨hVqc, hVqs⟩ := isQuasiCompactSpace_and_isAbsolutelyQuasiSeparated_yoneda B S hS hZ V
   -- the base change `M = V ×_Y X'` and the inverse images of the subspaces of `X'`
-  let M := pullback g f'
+  let M := Limits.pullback g f'
   have hM : IsAlgebraicSpace B S hS M := isAlgebraicSpace_pullback B S hS g f' hV hX'alg hY
   have hMqc : IsQuasiCompactSpace B S hS M :=
     isQuasiCompactSpace_pullback B S hS hZ g f' hV hY hVqc hX'qc hYqs
@@ -541,7 +543,7 @@ theorem exists_properApproximation_of_steps
       isClosedSubspace_preimage B S hS (pullback.snd g f') Y'.val hX'alg hM Y'.property⟩
   have hsq : ∀ Y' : ClosedSubspaces B S hS X', IsPullback (Y'.val.fromPreimage (pullback.snd g f'))
       ((pre Y').val.ι ≫ pullback.fst g f') (Y'.val.ι ≫ f') g := fun Y' =>
-    (Subfunctor.isPullback_preimage (pullback.snd g f') Y'.val).paste_vert
+    (CategoryTheory.Subfunctor.isPullback_preimage (pullback.snd g f') Y'.val).paste_vert
       (IsPullback.of_hasPullback g f').flip
   -- properness over the chart
   have hWM : IsProper B S hS ((pre Xc).val.ι ≫ pullback.fst g f') :=
@@ -616,10 +618,10 @@ theorem exists_isClosedImmersion_isProper_isFinitePresentation_of_isProper
     (hX : IsAlgebraicSpace B S hS X) (hY : IsAlgebraicSpace B S hS Y)
     (hf : IsProper B S hS f)
     (hYqc : IsQuasiCompactSpace B S hS Y) (hYqs : IsAbsolutelyQuasiSeparated B S hS hZ Y)
-    (h07SU : ∀ Z : (BigFppfOver B (⊤_ Scheme.{u}) hZ)ᵒᵖ ⥤ Type u,
-      IsAlgebraicSpace B (⊤_ Scheme.{u}) hZ Z → IsQuasiCompactSpace B (⊤_ Scheme.{u}) hZ Z →
-        IsAbsolutelyQuasiSeparated B (⊤_ Scheme.{u}) hZ hZ Z →
-          HasNoetherianApproximation B (⊤_ Scheme.{u}) hZ hZ Z)
+    (h07SU : ∀ Z : (BigFppfOver B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ)ᵒᵖ ⥤ Type u,
+      IsAlgebraicSpace B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ Z → IsQuasiCompactSpace B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ Z →
+        IsAbsolutelyQuasiSeparated B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ hZ Z →
+          HasNoetherianApproximation B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ hZ Z)
     (h0A0T : ∀ {I : Type u} [Preorder I] [IsDirected I (· ≤ ·)] [Nonempty I]
       {Y : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
       (D : Iᵒᵖ ⥤ (BigFppfOver B S hS)ᵒᵖ ⥤ Type u)
@@ -647,3 +649,4 @@ theorem exists_isClosedImmersion_isProper_isFinitePresentation_of_isProper
 end AlgebraicGeometry.Space
 
 end
+end Stacks

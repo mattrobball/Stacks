@@ -191,12 +191,12 @@ is homotopic to zero.
 open CategoryTheory
 
 /-- Exactness at `i` of a complex gives exactness of the short complex `K^{i-1} → K^i → K^{i+1}`. -/
-private theorem sc'_exact_of_exactAt {C : Type*} [Category C] [Abelian C]
+private theorem _root_.Stacks.sc'_exact_of_exactAt {C : Type*} [Category C] [Abelian C]
     (K : CochainComplex C ℤ) (i : ℤ) (h : K.ExactAt i) : (K.sc' (i-1) i (i+1)).Exact :=
   (K.exactAt_iff' (i-1) i (i+1) (by simp) (by simp)).1 h
 
 /-- The cocycle condition for `f.f p - d ≫ s` reduces to a relation at degree `p + 1`. -/
-private theorem sub_comp_d_eq_comp_sub {C : Type*} [Category C] [Abelian C]
+private theorem _root_.Stacks.sub_comp_d_eq_comp_sub {C : Type*} [Category C] [Abelian C]
     {P K : CochainComplex C ℤ} (f : P ⟶ K) (p : ℤ) (s : P.X (p + 1) ⟶ K.X p) :
     (f.f p - P.d p (p+1) ≫ s) ≫ K.d p (p+1)
       = P.d p (p+1) ≫ (f.f (p+1) - s ≫ K.d p (p+1)) := by
@@ -212,64 +212,64 @@ variable {C : Type*} [Category C] [Abelian C]
 
 include hK in
 /-- The relevant short complex `K^{i-1} → K^i → K^{i+1}` is exact, by acyclicity. -/
-theorem exactAt (i : ℤ) : (K.sc' (i-1) i (i+1)).Exact := by
-  exact sc'_exact_of_exactAt K i (hK i)
+theorem _root_.Stacks.ProjAcyclic.exactAt (i : ℤ) : (K.sc' (i-1) i (i+1)).Exact := by
+  exact Stacks.sc'_exact_of_exactAt K i (hK i)
 
 open Classical in
 /-- The homotopy map at degree `i`, built by descending recursion: it is `0` above
 the bound `n`, and below the bound it lifts `f.f i - d_P ≫ φ(i+1)` through the
 epimorphism onto the kernel using projectivity of `P.X i`. -/
-noncomputable def φ (i : ℤ) : P.X i ⟶ K.X (i-1) :=
+noncomputable def _root_.Stacks.ProjAcyclic.φ (i : ℤ) : P.X i ⟶ K.X (i-1) :=
   if hi : n < i then 0
   else by
     haveI := hProj i
     let prev : P.X (i+1) ⟶ K.X i :=
-      φ (i+1) ≫ eqToHom (by rw [show i + 1 - 1 = i from by omega])
+      Stacks.ProjAcyclic.φ (i+1) ≫ eqToHom (by rw [show i + 1 - 1 = i from by omega])
     let g : P.X i ⟶ K.X i := f.f i - P.d i (i+1) ≫ prev
     exact
       if hg2 : g ≫ K.d i (i+1) = 0 then
-        (exactAt K hK i).liftFromProjective g hg2
+        (Stacks.ProjAcyclic.exactAt K hK i).liftFromProjective g hg2
       else 0
   termination_by (n + 1 - i).toNat
   decreasing_by omega
 
 /-- The "previous" homotopy map appearing in the recursion at degree `i`. -/
-noncomputable def prev (i : ℤ) : P.X (i+1) ⟶ K.X i :=
-  φ P K n hProj hK f (i+1) ≫ eqToHom (by rw [show i + 1 - 1 = i from by omega])
+noncomputable def _root_.Stacks.ProjAcyclic.prev (i : ℤ) : P.X (i+1) ⟶ K.X i :=
+  Stacks.ProjAcyclic.φ P K n hProj hK f (i+1) ≫ eqToHom (by rw [show i + 1 - 1 = i from by omega])
 
 /-- The map `g i := f.f i - d_P ≫ φ(i+1)`, which is the value `φ i` lifts. -/
-noncomputable def gg (i : ℤ) : P.X i ⟶ K.X i :=
-  f.f i - P.d i (i+1) ≫ prev P K n hProj hK f i
+noncomputable def _root_.Stacks.ProjAcyclic.gg (i : ℤ) : P.X i ⟶ K.X i :=
+  f.f i - P.d i (i+1) ≫ Stacks.ProjAcyclic.prev P K n hProj hK f i
 
 /-- `φ` vanishes above the bound. -/
-lemma φ_eq_zero (i : ℤ) (hi : n < i) : φ P K n hProj hK f i = 0 := by
-  rw [φ, dite_eq_left hi]
+lemma _root_.Stacks.ProjAcyclic.φ_eq_zero (i : ℤ) (hi : n < i) : Stacks.ProjAcyclic.φ P K n hProj hK f i = 0 := by
+  rw [Stacks.ProjAcyclic.φ, dite_eq_left hi]
 
 open Classical in
 /-- Unfolding `φ` below the bound. -/
-lemma φ_eq_dite (i : ℤ) (hi : ¬ n < i) :
-    φ P K n hProj hK f i =
+lemma _root_.Stacks.ProjAcyclic.φ_eq_dite (i : ℤ) (hi : ¬ n < i) :
+    Stacks.ProjAcyclic.φ P K n hProj hK f i =
       (haveI := hProj i
-       if hg2 : gg P K n hProj hK f i ≫ K.d i (i+1) = 0 then
-        (exactAt K hK i).liftFromProjective (gg P K n hProj hK f i) hg2
+       if hg2 : Stacks.ProjAcyclic.gg P K n hProj hK f i ≫ K.d i (i+1) = 0 then
+        (Stacks.ProjAcyclic.exactAt K hK i).liftFromProjective (Stacks.ProjAcyclic.gg P K n hProj hK f i) hg2
       else 0) := by
-  conv_lhs => rw [φ]
+  conv_lhs => rw [Stacks.ProjAcyclic.φ]
   rw [dite_eq_right hi]
   rfl
 
 /-- `prev i ≫ d_K = φ(i+1) ≫ d_K`, eliminating the `eqToHom` cast. -/
-lemma prev_comp_d (i : ℤ) :
-    prev P K n hProj hK f i ≫ K.d i (i+1)
-      = φ P K n hProj hK f (i+1) ≫ K.d ((i+1)-1) (i+1) := by
-  rw [prev, Category.assoc, HomologicalComplex.eqToHom_comp_d K (by simp) (by simp)]
+lemma _root_.Stacks.ProjAcyclic.prev_comp_d (i : ℤ) :
+    Stacks.ProjAcyclic.prev P K n hProj hK f i ≫ K.d i (i+1)
+      = Stacks.ProjAcyclic.φ P K n hProj hK f (i+1) ≫ K.d ((i+1)-1) (i+1) := by
+  rw [Stacks.ProjAcyclic.prev, Category.assoc, HomologicalComplex.eqToHom_comp_d K (by simp) (by simp)]
 
 /-- The main homotopy identity: `φ i ≫ d_K = gg i`. Proved by descending strong
 induction on the bound. -/
-lemma phi_spec [hP : P.IsStrictlyLE n] (i : ℤ) :
-    φ P K n hProj hK f i ≫ K.d (i-1) i = gg P K n hProj hK f i := by
+lemma _root_.Stacks.ProjAcyclic.phi_spec [hP : P.IsStrictlyLE n] (i : ℤ) :
+    Stacks.ProjAcyclic.φ P K n hProj hK f i ≫ K.d (i-1) i = Stacks.ProjAcyclic.gg P K n hProj hK f i := by
   -- strong induction on the distance above i to n+1
   suffices H : ∀ m : ℕ, ∀ j : ℤ, (n + 1 - j).toNat = m →
-      φ P K n hProj hK f j ≫ K.d (j-1) j = gg P K n hProj hK f j by
+      Stacks.ProjAcyclic.φ P K n hProj hK f j ≫ K.d (j-1) j = Stacks.ProjAcyclic.gg P K n hProj hK f j by
     exact H _ i rfl
   intro m
   induction m using Nat.strong_induction_on with
@@ -278,21 +278,21 @@ lemma phi_spec [hP : P.IsStrictlyLE n] (i : ℤ) :
     by_cases hj : n < j
     · -- above the bound: both sides vanish since P.X j is zero
       have hPzero : Limits.IsZero (P.X j) := CochainComplex.isZero_of_isStrictlyLE P n j hj
-      have h1 : φ P K n hProj hK f j ≫ K.d (j-1) j = 0 := by
-        rw [hPzero.eq_zero_of_src (φ P K n hProj hK f j), Limits.zero_comp]
-      have h2 : gg P K n hProj hK f j = 0 := hPzero.eq_zero_of_src _
+      have h1 : Stacks.ProjAcyclic.φ P K n hProj hK f j ≫ K.d (j-1) j = 0 := by
+        rw [hPzero.eq_zero_of_src (Stacks.ProjAcyclic.φ P K n hProj hK f j), Limits.zero_comp]
+      have h2 : Stacks.ProjAcyclic.gg P K n hProj hK f j = 0 := hPzero.eq_zero_of_src _
       rw [h1, h2]
     · -- below the bound: use liftFromProjective and the inductive hypothesis at j+1
       have hmeas : (n + 1 - (j+1)).toNat < m := by omega
-      have IH1 : φ P K n hProj hK f (j+1) ≫ K.d ((j+1)-1) (j+1)
-          = gg P K n hProj hK f (j+1) := IH _ hmeas (j+1) rfl
+      have IH1 : Stacks.ProjAcyclic.φ P K n hProj hK f (j+1) ≫ K.d ((j+1)-1) (j+1)
+          = Stacks.ProjAcyclic.gg P K n hProj hK f (j+1) := IH _ hmeas (j+1) rfl
       -- vanishing condition
-      have hvanish : gg P K n hProj hK f j ≫ K.d j (j+1) = 0 := by
-        rw [gg, sub_comp_d_eq_comp_sub, prev_comp_d, IH1, gg]
+      have hvanish : Stacks.ProjAcyclic.gg P K n hProj hK f j ≫ K.d j (j+1) = 0 := by
+        rw [Stacks.ProjAcyclic.gg, Stacks.sub_comp_d_eq_comp_sub, Stacks.ProjAcyclic.prev_comp_d, IH1, Stacks.ProjAcyclic.gg]
         simp
       -- now φ j is the lift
-      rw [φ_eq_dite P K n hProj hK f j hj, dite_eq_left hvanish]
-      exact (exactAt K hK j).liftFromProjective_comp (gg P K n hProj hK f j) hvanish
+      rw [Stacks.ProjAcyclic.φ_eq_dite P K n hProj hK f j hj, dite_eq_left hvanish]
+      exact (Stacks.ProjAcyclic.exactAt K hK j).liftFromProjective_comp (Stacks.ProjAcyclic.gg P K n hProj hK f j) hvanish
 
 end ProjAcyclic
 
@@ -304,7 +304,7 @@ every morphism of complexes `f : P ⟶ K` is homotopic to zero. -/
   sga "6 I 4.1" "special case",
   sga "6 II 1.1" "c)",
   sga "6 II 1.2" "1.2 d), special case"]
-theorem projective_into_acyclic_is_zero
+theorem _root_.Stacks.projective_into_acyclic_is_zero
     {C : Type*} [CategoryTheory.Category C] [CategoryTheory.Abelian C]
     (P K : CochainComplex C ℤ)
     (n : ℤ) (hP : P.IsStrictlyLE n)
@@ -319,7 +319,7 @@ theorem projective_into_acyclic_is_zero
   refine ⟨{
     hom := fun i j =>
       if h : j + 1 = i then
-        ProjAcyclic.φ P K n hProj hK f i ≫ (K.XIsoOfEq (show i - 1 = j by omega)).hom
+        Stacks.ProjAcyclic.φ P K n hProj hK f i ≫ (K.XIsoOfEq (show i - 1 = j by omega)).hom
       else 0
     zero := fun i j h => dite_eq_right h
     comm := fun i => by
@@ -337,11 +337,11 @@ theorem projective_into_acyclic_is_zero
         show (K.XIsoOfEq (show i - 1 = i - 1 from rfl)).hom = 𝟙 (K.X (i-1)) from by
               simp]
       -- First term is `P.d i (i+1) ≫ prev i`; second is `φ i ≫ K.d (i-1) i = gg i`.
-      rw [show ProjAcyclic.φ P K n hProj hK f (i+1) ≫ eqToHom (by rw [show (i+1) - 1 = i by omega])
-            = ProjAcyclic.prev P K n hProj hK f i from rfl,
+      rw [show Stacks.ProjAcyclic.φ P K n hProj hK f (i+1) ≫ eqToHom (by rw [show (i+1) - 1 = i by omega])
+            = Stacks.ProjAcyclic.prev P K n hProj hK f i from rfl,
           Category.comp_id,
-          ProjAcyclic.phi_spec P K n hProj hK f i,
-          ProjAcyclic.gg]
+          Stacks.ProjAcyclic.phi_spec P K n hProj hK f i,
+          Stacks.ProjAcyclic.gg]
       -- Now: f.f i = P.d i (i+1) ≫ prev i + (f.f i - P.d i (i+1) ≫ prev i)
       abel
   }⟩
@@ -418,7 +418,7 @@ i.e. a homotopy `f ≃ 0`. -/
 @[sga "6 I 4.1" "special case",
   sga "6 II 1.1" "c), special case",
   sga "6 II 1.2" "1.2 d), special case"]
-theorem null_homotopic_of_projective_acyclic
+theorem _root_.Stacks.null_homotopic_of_projective_acyclic
     (P C : CochainComplex A ℤ) (f : P ⟶ C) (n : ℤ)
     (hProj : ∀ i, Projective (P.X i))
     (hac : ∀ i : ℤ, n ≤ i → IsZero (C.homology i))
@@ -444,14 +444,14 @@ theorem null_homotopic_of_projective_acyclic
     by_cases hp : n ≤ p
     · have := hProj p
       set g : P.X p ⟶ C.X p := f.f p - P.d p (p+1) ≫ snext with hg
-      have hexact : (C.sc' (p-1) p (p+1)).Exact := sc'_exact_of_exactAt C p
+      have hexact : (C.sc' (p-1) p (p+1)).Exact := Stacks.sc'_exact_of_exactAt C p
         ((HomologicalComplex.exactAt_iff_isZero_homology C p).2 (hac p hp))
       have hSg : (C.sc' (p-1) p (p+1)).g = C.d p (p+1) := by
         simp [HomologicalComplex.sc', HomologicalComplex.shortComplexFunctor']
       have hSf : (C.sc' (p-1) p (p+1)).f = C.d (p-1) p := by
         simp [HomologicalComplex.sc', HomologicalComplex.shortComplexFunctor']
       have hgcocyc : g ≫ (C.sc' (p-1) p (p+1)).g = 0 := by
-        rw [hSg, hg, sub_comp_d_eq_comp_sub, hRnext]
+        rw [hSg, hg, Stacks.sub_comp_d_eq_comp_sub, hRnext]
         simp
       refine ⟨hexact.liftFromProjective g hgcocyc, ?_⟩
       have hlift := hexact.liftFromProjective_comp g hgcocyc
@@ -585,7 +585,7 @@ complex of projectives with `P^i = 0` for `i < n`, and that `H^i(α)` is an
 isomorphism for `i > n` and an epimorphism for `i = n`. Then there is a chain map
 `γ : P^• → E^•` with `α ∘ γ` homotopic to `β`. -/
 @[stacks 064E, sga "6 II 1.1" "c), special case"]
-theorem exists_lift_homotopy_of_projective (P E L : CochainComplex A ℤ)
+theorem _root_.Stacks.exists_lift_homotopy_of_projective (P E L : CochainComplex A ℤ)
     (β : P ⟶ L) (α : E ⟶ L) (n : ℤ)
     (hProj : ∀ i, Projective (P.X i))
     (hBddAbove : ∃ b : ℤ, ∀ i, b < i → IsZero (P.X i))
@@ -705,7 +705,7 @@ theorem exists_lift_homotopy_of_projective (P E L : CochainComplex A ℤ)
   -- SANITY CHECK PASSED: standard projective-comparison null-homotopy; range of
   -- acyclicity (degrees ≥ n) matches range where `P` is nonzero, no off-by-one.
   have hNull : Nonempty (Homotopy (β ≫ CochainComplex.mappingCone.inr α) 0) :=
-    null_homotopic_of_projective_acyclic P (CochainComplex.mappingCone α)
+    Stacks.null_homotopic_of_projective_acyclic P (CochainComplex.mappingCone α)
       (β ≫ CochainComplex.mappingCone.inr α) n hProj hCone_acyclic hBelow hBddAbove
   -- Step 3: extract from the null-homotopy of `β ≫ inr` a lift `γ : P → E`
   -- together with a homotopy `α ∘ γ ≃ β`, using the structure of the cone.

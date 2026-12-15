@@ -48,61 +48,63 @@ finite ([Stacks Project, Tags 01WJ, 01T8]); and `P` is proper over `k` when `X` 
 * [Stacks Project, Tag 0E35](https://stacks.math.columbia.edu/tag/0E35)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Order TopologicalSpace
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.Order _root_.TopologicalSpace
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- In the situation of [Stacks Project, Tag 0ECI], if `j : Z ⟶ Y` is surjective then the
 canonical map `X ⟶ Y ⨿_Z X` is surjective: the two canonical maps jointly cover the pushout, and
 every point in the image of `Y` comes from `Z`, hence from `X`. -/
 theorem pushoutInl_surjective_of_surjective
     (s : PushoutAlongClosedImmersionAndIntegralSituation.{u})
-    [Surjective s.j] : Surjective (pushoutInl s) := by
+    [AlgebraicGeometry.Surjective s.j] : AlgebraicGeometry.Surjective (pushoutInl s) := by
   refine ⟨fun p ↦ ?_⟩
   obtain ⟨w, rfl⟩ := (pushoutCoprodDesc_surjective s).surj p
-  obtain ⟨(y | x), rfl⟩ := (coprodMk s.Y s.X).surjective w
-  · obtain ⟨z, rfl⟩ := ‹Surjective s.j›.surj y
+  obtain ⟨(y | x), rfl⟩ := (AlgebraicGeometry.coprodMk s.Y s.X).surjective w
+  · obtain ⟨z, rfl⟩ := ‹AlgebraicGeometry.Surjective s.j›.surj y
     refine ⟨s.i z, ?_⟩
     have hw := (pushoutAlongClosedImmersionAndIntegral s).isPushout.w
-    rw [coprodMk_inl, ← Scheme.Hom.comp_apply, ← Scheme.Hom.comp_apply, ← Scheme.Hom.comp_apply,
+    rw [AlgebraicGeometry.coprodMk_inl, ← AlgebraicGeometry.Scheme.Hom.comp_apply, ← AlgebraicGeometry.Scheme.Hom.comp_apply, ← AlgebraicGeometry.Scheme.Hom.comp_apply,
       coprod.inl_desc]
     exact congrArg (fun f : s.Z ⟶ pushoutScheme s ↦ f z) hw
   · refine ⟨x, ?_⟩
-    rw [coprodMk_inr, ← Scheme.Hom.comp_apply, coprod.inr_desc]
+    rw [AlgebraicGeometry.coprodMk_inr, ← AlgebraicGeometry.Scheme.Hom.comp_apply, coprod.inr_desc]
 
 /-- In the situation of [Stacks Project, Tag 0ECI] over a field `k`, with `X` separated of finite
 type over `k`, `Y` and `Z` finite over `k`, and `j` surjective, the pushout `Y ⨿_Z X` is
 separated and of finite type over `k`, the map `X ⟶ Y ⨿_Z X` is finite and surjective, and the
 pushout is proper over `k` when `X` is. -/
 theorem pushout_properties_of_field (k : Type u) [Field k]
-    (s : PushoutAlongClosedImmersionAndIntegralSituation.{u}) (hS : s.S = Spec (.of k))
-    [IsSeparated s.pX] [LocallyOfFiniteType s.pX] [QuasiCompact s.pX]
-    [IsFinite s.pY] [IsFinite s.pZ] [Surjective s.j] :
-    Surjective (pushoutInl s) ∧ IsSeparated (pushoutToBase s) ∧
-      (LocallyOfFiniteType (pushoutToBase s) ∧ QuasiCompact (pushoutToBase s)) ∧
-      IsFinite (pushoutInl s) ∧ (IsProper s.pX → IsProper (pushoutToBase s)) := by
+    (s : PushoutAlongClosedImmersionAndIntegralSituation.{u}) (hS : s.S = AlgebraicGeometry.Spec (.of k))
+    [AlgebraicGeometry.IsSeparated s.pX] [AlgebraicGeometry.LocallyOfFiniteType s.pX] [AlgebraicGeometry.QuasiCompact s.pX]
+    [AlgebraicGeometry.IsFinite s.pY] [AlgebraicGeometry.IsFinite s.pZ] [AlgebraicGeometry.Surjective s.j] :
+    AlgebraicGeometry.Surjective (pushoutInl s) ∧ AlgebraicGeometry.IsSeparated (pushoutToBase s) ∧
+      (AlgebraicGeometry.LocallyOfFiniteType (pushoutToBase s) ∧ AlgebraicGeometry.QuasiCompact (pushoutToBase s)) ∧
+      AlgebraicGeometry.IsFinite (pushoutInl s) ∧ (AlgebraicGeometry.IsProper s.pX → AlgebraicGeometry.IsProper (pushoutToBase s)) := by
   have hinl : pushoutInl s ≫ pushoutToBase s = s.pX :=
     (pushoutAlongClosedImmersionAndIntegral s).isPushout.inl_desc _ _ _
-  have : IsLocallyNoetherian s.S := by rw [hS]; infer_instance
+  have : AlgebraicGeometry.IsLocallyNoetherian s.S := by rw [hS]; infer_instance
   have : CompactSpace s.S := by rw [hS]; infer_instance
   have : QuasiSeparatedSpace s.S := by rw [hS]; infer_instance
   have hsurj := pushoutInl_surjective_of_surjective s
-  have hlftInl : LocallyOfFiniteType (pushoutInl s) := by
-    have : LocallyOfFiniteType (pushoutInl s ≫ pushoutToBase s) := by
+  have hlftInl : AlgebraicGeometry.LocallyOfFiniteType (pushoutInl s) := by
+    have : AlgebraicGeometry.LocallyOfFiniteType (pushoutInl s ≫ pushoutToBase s) := by
       rw [hinl]; infer_instance
-    exact locallyOfFiniteType_of_comp _ (pushoutToBase s)
-  have hqc : QuasiCompact (pushoutToBase s) := by
-    have : CompactSpace s.X := (quasiCompact_iff_compactSpace s.pX).mp inferInstance
+    exact AlgebraicGeometry.locallyOfFiniteType_of_comp _ (pushoutToBase s)
+  have hqc : AlgebraicGeometry.QuasiCompact (pushoutToBase s) := by
+    have : CompactSpace s.X := (AlgebraicGeometry.quasiCompact_iff_compactSpace s.pX).mp inferInstance
     have : CompactSpace (pushoutScheme s) := hsurj.surj.compactSpace (pushoutInl s).continuous
-    exact (quasiCompact_iff_compactSpace _).mpr this
+    exact (AlgebraicGeometry.quasiCompact_iff_compactSpace _).mpr this
   refine ⟨hsurj, inferInstance, ⟨inferInstance, hqc⟩,
-    IsFinite.iff_isIntegralHom_and_locallyOfFiniteType _ |>.mpr ⟨inferInstance, hlftInl⟩,
+    AlgebraicGeometry.IsFinite.iff_isIntegralHom_and_locallyOfFiniteType _ |>.mpr ⟨inferInstance, hlftInl⟩,
     fun hP ↦ ?_⟩
-  have : LocallyOfFiniteType (pushoutToBase s) := inferInstance
+  have : AlgebraicGeometry.LocallyOfFiniteType (pushoutToBase s) := inferInstance
   exact isProper_of_isProper_of_surjective (pushoutInl s) (pushoutToBase s) s.pX hinl
 
 /-- **Stacks Project, Tag 0E35.** Let `k` be a field, `X` separated of finite type over `k` of
@@ -124,41 +126,41 @@ The pushout is the one of [Stacks Project, Tag 0E25] for the situation
 [Stacks Project, Tag 0E27]. -/
 @[stacks 0E35]
 theorem exists_pushout_of_curve
-    (k : Type u) [Field k] {X Y Z : Scheme.{u}}
-    (pX : X ⟶ Spec (.of k)) (pY : Y ⟶ Spec (.of k)) (pZ : Z ⟶ Spec (.of k))
+    (k : Type u) [Field k] {X Y Z : AlgebraicGeometry.Scheme.{u}}
+    (pX : X ⟶ AlgebraicGeometry.Spec (.of k)) (pY : Y ⟶ AlgebraicGeometry.Spec (.of k)) (pZ : Z ⟶ AlgebraicGeometry.Spec (.of k))
     (i : Z ⟶ X) (j : Z ⟶ Y) (hi : i ≫ pX = pZ) (hj : j ≫ pY = pZ)
-    [IsSeparated pX] [LocallyOfFiniteType pX] [QuasiCompact pX]
+    [AlgebraicGeometry.IsSeparated pX] [AlgebraicGeometry.LocallyOfFiniteType pX] [AlgebraicGeometry.QuasiCompact pX]
     (hdim : topologicalKrullDim X ≤ 1)
-    [IsClosedImmersion i] [IsFinite pY] [IsFinite pZ] [Surjective j] :
-    (∀ F : Finset X, ∃ U : X.Opens, IsAffineOpen U ∧ ∀ x ∈ F, x ∈ U) ∧
-    ∃ (P : Scheme.{u}) (a : X ⟶ P) (b : Y ⟶ P) (pP : P ⟶ Spec (.of k)),
+    [AlgebraicGeometry.IsClosedImmersion i] [AlgebraicGeometry.IsFinite pY] [AlgebraicGeometry.IsFinite pZ] [AlgebraicGeometry.Surjective j] :
+    (∀ F : Finset X, ∃ U : X.Opens, AlgebraicGeometry.IsAffineOpen U ∧ ∀ x ∈ F, x ∈ U) ∧
+    ∃ (P : AlgebraicGeometry.Scheme.{u}) (a : X ⟶ P) (b : Y ⟶ P) (pP : P ⟶ AlgebraicGeometry.Spec (.of k)),
       IsPushout i j a b ∧ a ≫ pP = pX ∧ b ≫ pP = pY ∧
-      IsClosedImmersion b ∧ (IsIntegralHom a ∧ Surjective a) ∧
-      IsSeparated pP ∧ (LocallyOfFiniteType pP ∧ QuasiCompact pP) ∧ IsFinite a ∧
-      (IsProper pX → IsProper pP) := by
+      AlgebraicGeometry.IsClosedImmersion b ∧ (AlgebraicGeometry.IsIntegralHom a ∧ AlgebraicGeometry.Surjective a) ∧
+      AlgebraicGeometry.IsSeparated pP ∧ (AlgebraicGeometry.LocallyOfFiniteType pP ∧ AlgebraicGeometry.QuasiCompact pP) ∧ AlgebraicGeometry.IsFinite a ∧
+      (AlgebraicGeometry.IsProper pX → AlgebraicGeometry.IsProper pP) := by
   refine ⟨fun F ↦ ?_, ?_⟩
-  · have : Scheme.IsSeparated X := Scheme.IsSeparated.of_isSeparated pX
-    have : IsLocallyNoetherian X := LocallyOfFiniteType.isLocallyNoetherian pX
+  · have : AlgebraicGeometry.Scheme.IsSeparated X := Scheme.IsSeparated.of_isSeparated pX
+    have : AlgebraicGeometry.IsLocallyNoetherian X := AlgebraicGeometry.LocallyOfFiniteType.isLocallyNoetherian pX
     have hcomp : ∀ U : X.Opens, IsCompact (U : Set X) → (irreducibleComponents U).Finite := by
       intro U hU
       have : CompactSpace U := isCompact_iff_compactSpace.mp hU
-      have : IsNoetherian U.toScheme := ⟨⟩
-      exact finite_irreducibleComponents_of_isNoetherian
+      have : AlgebraicGeometry.IsNoetherian U.toScheme := ⟨⟩
+      exact AlgebraicGeometry.finite_irreducibleComponents_of_isNoetherian
     obtain ⟨U, hU, hmem⟩ :=
       exists_isAffineOpen_containing_of_stalk_krullDimLE_one_of_finite_components
         X hcomp (fun x : F ↦ x.val) (fun _ ↦ inferInstance) (fun x ↦
-          krullDimLE_of_coheight_le (n := 1)
+          AlgebraicGeometry.krullDimLE_of_coheight_le (n := 1)
             (by exact_mod_cast (coheight_le_topologicalKrullDim x.val).trans hdim))
     exact ⟨U, hU, fun x hx ↦ hmem ⟨x, hx⟩⟩
   let s := curvePushoutSituation k pX pY pZ i j hi hj hdim
   have hPO : IsPushout i j (pushoutInl s) (pushoutInr s) :=
     (pushoutAlongClosedImmersionAndIntegral s).isPushout
-  have : IsSeparated s.pX := inferInstanceAs (IsSeparated pX)
-  have : LocallyOfFiniteType s.pX := inferInstanceAs (LocallyOfFiniteType pX)
-  have : QuasiCompact s.pX := inferInstanceAs (QuasiCompact pX)
-  have : IsFinite s.pY := inferInstanceAs (IsFinite pY)
-  have : IsFinite s.pZ := inferInstanceAs (IsFinite pZ)
-  have : Surjective s.j := inferInstanceAs (Surjective j)
+  have : AlgebraicGeometry.IsSeparated s.pX := inferInstanceAs (AlgebraicGeometry.IsSeparated pX)
+  have : AlgebraicGeometry.LocallyOfFiniteType s.pX := inferInstanceAs (AlgebraicGeometry.LocallyOfFiniteType pX)
+  have : AlgebraicGeometry.QuasiCompact s.pX := inferInstanceAs (AlgebraicGeometry.QuasiCompact pX)
+  have : AlgebraicGeometry.IsFinite s.pY := inferInstanceAs (AlgebraicGeometry.IsFinite pY)
+  have : AlgebraicGeometry.IsFinite s.pZ := inferInstanceAs (AlgebraicGeometry.IsFinite pZ)
+  have : AlgebraicGeometry.Surjective s.j := inferInstanceAs (AlgebraicGeometry.Surjective j)
   obtain ⟨hsurj, hsep, hft, hfin, hprop⟩ := pushout_properties_of_field k s rfl
   exact ⟨pushoutScheme s, pushoutInl s, pushoutInr s, pushoutToBase s, hPO,
     hPO.inl_desc _ _ _, hPO.inr_desc _ _ _, pushoutInr_isClosedImmersion s,
@@ -167,3 +169,4 @@ theorem exists_pushout_of_curve
 end AlgebraicGeometry
 
 end
+end Stacks

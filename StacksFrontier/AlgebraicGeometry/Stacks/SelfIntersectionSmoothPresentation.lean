@@ -35,24 +35,26 @@ The index universe `w` of the algebraicity hypothesis is free; at a free index u
 clause of `AlgebraicGeometry.Stack.IsAlgebraicStack` is the stronger hypothesis.
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Functor CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Functor _root_.CategoryTheory.Limits
 
 namespace AlgebraicGeometry.Stack.SelfIntersection
+open scoped _root_.AlgebraicGeometry
 
 universe u w
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
-variable {𝒰 𝒳 : CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS)}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
+variable {𝒰 𝒳 : CategoryTheory.CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS)}
 variable {f : 𝒰 ⟶ 𝒳}
 variable {U R : AlgebraicSpaces B S hS}
 variable
   (eU : StacksRepresentableCFG.EquivalenceOver
-    𝒰.val.p (presheafOfCategories (U.obj ⋙ typeToCat)).p)
+    𝒰.val.p (CategoryTheory.presheafOfCategories (U.obj ⋙ typeToCat)).p)
   (eR : StacksRepresentableCFG.EquivalenceOver
     (relation B S hS 𝒰 𝒳 f.hom).val.p
-    (presheafOfCategories (R.obj ⋙ typeToCat)).p)
+    (CategoryTheory.presheafOfCategories (R.obj ⋙ typeToCat)).p)
 
 /-- Let `𝒳` be an algebraic stack over `S`, let `f : 𝒰 ⟶ 𝒳` be a 1-morphism whose source is
 represented by an algebraic space `U` and whose self-intersection is represented by an algebraic
@@ -70,9 +72,9 @@ theorem exists_equivalenceOver_canonicalMap_of_isSmooth
         (F : (BigFppfOver B T.left.obj T.left.property)ᵒᵖ ⥤ Type u)
         (hF : IsAlgebraicSpace B T.left.obj T.left.property F),
         Nonempty (StacksRepresentableCFG.EquivalenceOver
-          (TwoFibreProductOver.fst (Over.map T.hom) 𝒰.val.p 𝒳.val.p y
-            (CatFiberedInGroupoids.homFunctor f))
-          (presheafOfCategories (F ⋙ typeToCat)).p) →
+          (CategoryTheory.TwoFibreProductOver.fst (Over.map T.hom) 𝒰.val.p 𝒳.val.p y
+            (CategoryTheory.CatFiberedInGroupoids.homFunctor f))
+          (CategoryTheory.presheafOfCategories (F ⋙ typeToCat)).p) →
         Space.IsSmooth B S hS (algebraicSpaceMap B S hS T
           ((spacesOverSmallerBaseFunctor B T.left.obj S T.left.property hS T.hom).obj ⟨F, hF⟩)).hom)
     (hsurj : ∀ (T : BigFppfOver B S hS)
@@ -81,9 +83,9 @@ theorem exists_equivalenceOver_canonicalMap_of_isSmooth
         (F : (BigFppfOver B T.left.obj T.left.property)ᵒᵖ ⥤ Type u)
         (hF : IsAlgebraicSpace B T.left.obj T.left.property F),
         Nonempty (StacksRepresentableCFG.EquivalenceOver
-          (TwoFibreProductOver.fst (Over.map T.hom) 𝒰.val.p 𝒳.val.p y
-            (CatFiberedInGroupoids.homFunctor f))
-          (presheafOfCategories (F ⋙ typeToCat)).p) →
+          (CategoryTheory.TwoFibreProductOver.fst (Over.map T.hom) 𝒰.val.p 𝒳.val.p y
+            (CategoryTheory.CatFiberedInGroupoids.homFunctor f))
+          (CategoryTheory.presheafOfCategories (F ⋙ typeToCat)).p) →
         Space.IsSurjective B S hS (algebraicSpaceMap B S hS T
           ((spacesOverSmallerBaseFunctor B T.left.obj S T.left.property hS T.hom).obj
               ⟨F, hF⟩)).hom) :
@@ -101,3 +103,4 @@ theorem exists_equivalenceOver_canonicalMap_of_isSmooth
 end AlgebraicGeometry.Stack.SelfIntersection
 
 end
+end Stacks

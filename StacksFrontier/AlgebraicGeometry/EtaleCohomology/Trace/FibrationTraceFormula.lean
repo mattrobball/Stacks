@@ -55,7 +55,7 @@ there.
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.FilteredDerived Opposite
+open CategoryTheory CategoryTheory.Limits _root_.Stacks.CategoryTheory.FilteredDerived Opposite
 open AlgebraicGeometry AlgebraicGeometry.Scheme Stacks.Frobenius
 
 attribute [local instance] HasDerivedCategory.standard
@@ -70,8 +70,8 @@ attribute [local instance] moduleCat_hasLimitsOfSize
 /-- **`R π_*` preserves `D_ctf` along proper morphisms**, for the coefficient ring `Λ`: the
 statement of `Stacks.EtaleCohomology.isCtf_etaleModuleDerivedDirectImage_of_isProper` for
 `Λ`, without its constructibility input. -/
-def ProperDirectImageCtfInput (B : BigEtaleSite.{u}) (Λ : Type) [Ring Λ] : Prop :=
-  ∀ {X Y : Scheme.{u}} (π : X ⟶ Y) [IsProper π] [IsNoetherian Y] (hX : B.Contains X)
+def ProperDirectImageCtfInput (B : AlgebraicGeometry.BigEtaleSite.{u}) (Λ : Type) [Ring Λ] : Prop :=
+  ∀ {X Y : Scheme.{u}} (π : X ⟶ Y) [IsProper π] [AlgebraicGeometry.IsNoetherian Y] (hX : B.Contains X)
     (hY : B.Contains Y) (K : DerivedCategory.Plus (EtaleModules.{u, 0} Λ X)),
     IsCtf B (B.obj X hX) Λ (DerivedCategory.Plus.ι.obj K) →
       IsCtf B (B.obj Y hY) Λ (DerivedCategory.Plus.ι.obj
@@ -79,7 +79,7 @@ def ProperDirectImageCtfInput (B : BigEtaleSite.{u}) (Λ : Type) [Ring Λ] : Pro
 
 section Ctf
 
-variable (B : BigEtaleSite.{u}) (Λ : Type) [Ring Λ]
+variable (B : AlgebraicGeometry.BigEtaleSite.{u}) (Λ : Type) [Ring Λ]
 
 /-- **`j_!` preserves `D_ctf`** along an open immersion `j : U ⟶ X` of quasi-compact schemes with
 `X` quasi-separated, on schemes of the big étale site. -/
@@ -99,7 +99,7 @@ theorem isCtf_extensionByZero_of_isOpenImmersion {U X : Scheme.{u}} (j : U ⟶ X
   have : LocallyOfFiniteType Zc.subschemeι :=
     ((IsFinite.iff_isIntegralHom_and_locallyOfFiniteType _).mp inferInstance).2
   have hZ : B.Contains Zc.subscheme :=
-    (Scheme.size_le_of_locallyOfFiniteType_of_quasiCompact Zc.subschemeι).trans_lt hX
+    (AlgebraicGeometry.Scheme.size_le_of_locallyOfFiniteType_of_quasiCompact Zc.subschemeι).trans_lt hX
   have : IsOpenImmersion (B.inclusion.map
       (ObjectProperty.homMk j : B.obj U hU ⟶ B.obj X hX)) := inferInstanceAs (IsOpenImmersion j)
   have : IsClosedImmersion (B.inclusion.map
@@ -127,7 +127,7 @@ section Fibration
 variable (Λ : Type) [Ring Λ] [Finite Λ] {k : Type u} [Field k] [Fintype k] (kbar : Type u)
   [Field kbar] [IsAlgClosed kbar] [Algebra k kbar] [Algebra.IsAlgebraic k kbar] (p q : ℕ)
   [Fact p.Prime] [CharP k p] [CharP kbar p] (hcard : Fintype.card k = p ^ q)
-  (B : BigEtaleSite.{u})
+  (B : AlgebraicGeometry.BigEtaleSite.{u})
 
 /-- **The trace formula over a fibration into curves.** Let `g : U ⟶ A` be a morphism of schemes
 separated of finite type over `k`, lying in the big étale site, whose fibres over the rational
@@ -139,7 +139,7 @@ theorem cohomologicalTraceFormula_extensionByZero_of_fibration (hΛ : (Nat.card 
     (hctf : ProperDirectImageCtfInput B Λ)
     {U A : Scheme.{u}} (fU : U ⟶ Spec (.of k)) [LocallyOfFiniteType fU] [IsSeparated fU]
     [QuasiCompact fU] (fA : A ⟶ Spec (.of k)) [LocallyOfFiniteType fA] [IsSeparated fA]
-    [QuasiCompact fA] (J : CompactificationOf (Over.mk fU)) (JA : CompactificationOf (Over.mk fA))
+    [QuasiCompact fA] (J : AlgebraicGeometry.CompactificationOf (Over.mk fU)) (JA : AlgebraicGeometry.CompactificationOf (Over.mk fA))
     (g : U ⟶ A) (hg : g ≫ fA = fU)
     (hdim : ∀ y : Spec (.of k) ⟶ JA.space, y ≫ JA.toBase = 𝟙 _ →
       ∀ {Z : Scheme.{u}} (a : Z ⟶ U) (c : Z ⟶ Spec (.of k)),
@@ -157,12 +157,12 @@ theorem cohomologicalTraceFormula_extensionByZero_of_fibration (hΛ : (Nat.card 
       (hasPerfectStalks_extensionByZero Λ J.immersion K hKs) := by
   have : IsLocallyNoetherian U := LocallyOfFiniteType.isLocallyNoetherian fU
   have : CompactSpace U := QuasiCompact.compactSpace_of_compactSpace fU
-  have : IsNoetherian U := { }
+  have : AlgebraicGeometry.IsNoetherian U := { }
   have : IsLocallyNoetherian A := LocallyOfFiniteType.isLocallyNoetherian fA
   have : CompactSpace A := QuasiCompact.compactSpace_of_compactSpace fA
-  have : IsNoetherian A := { }
+  have : AlgebraicGeometry.IsNoetherian A := { }
   -- the graph immersion `U ⟶ X̄ ×_k P` and its scheme-theoretic image `X̄'`
-  let φ : U ⟶ pullback J.toBase JA.toBase := pullback.lift J.immersion (g ≫ JA.immersion) (by
+  let φ : U ⟶ Limits.pullback J.toBase JA.toBase := pullback.lift J.immersion (g ≫ JA.immersion) (by
     rw [J.immersion_toBase, Category.assoc, JA.immersion_toBase, hg])
   have : IsImmersion φ := by
     have : IsImmersion (φ ≫ pullback.fst J.toBase JA.toBase) := by
@@ -170,7 +170,7 @@ theorem cohomologicalTraceFormula_extensionByZero_of_fibration (hΛ : (Nat.card 
       infer_instance
     exact IsImmersion.of_comp _ (pullback.fst J.toBase JA.toBase)
   let πl : φ.image ⟶ JA.space := φ.imageι ≫ pullback.snd J.toBase JA.toBase
-  let Pa := pullback πl JA.immersion
+  let Pa := Limits.pullback πl JA.immersion
   let jA : U ⟶ Pa := pullback.lift φ.toImage g (by
     rw [Scheme.Hom.toImage_imageι_assoc, pullback.lift_snd])
   have : IsOpenImmersion jA := by
@@ -182,7 +182,7 @@ theorem cohomologicalTraceFormula_extensionByZero_of_fibration (hΛ : (Nat.card 
       (φ.imageι ≫ pullback.fst J.toBase JA.toBase ≫ J.toBase) = fU := by
     rw [Category.assoc, pullback.lift_fst_assoc, Scheme.Hom.toImage_imageι_assoc,
       pullback.lift_fst_assoc, J.immersion_toBase]
-  let J' : CompactificationOf (Over.mk fU) :=
+  let J' : AlgebraicGeometry.CompactificationOf (Over.mk fU) :=
     ⟨StructuredArrow.mk (Y := Over.mk (φ.imageι ≫ pullback.fst J.toBase JA.toBase ≫ J.toBase))
       (Over.homMk (U := Over.mk fU) (jA ≫ pullback.fst πl JA.immersion) hJ'),
       ⟨inferInstanceAs (IsOpenImmersion (jA ≫ pullback.fst πl JA.immersion)),
@@ -218,8 +218,8 @@ theorem cohomologicalTraceFormula_extensionByZero_of_fibration (hΛ : (Nat.card 
   refine cohomologicalTraceFormula_of_iso Λ kbar p q hcard eC hCs _ ?_
   have := etaleModules_enoughInjectives.{u, 0} Λ φ.image
   have := etaleModules_enoughInjectives.{u, 0} Λ Pa
-  obtain ⟨T, ψ, hψ, hT, -, -⟩ := Functor.exists_twist_lift_of_injectiveResolution (𝟭 _) C (𝟙 _)
-  obtain ⟨TA, ψA, hψA, hTA, -, -⟩ := Functor.exists_twist_lift_of_injectiveResolution (𝟭 _) L (𝟙 _)
+  obtain ⟨T, ψ, hψ, hT, -, -⟩ := CategoryTheory.Functor.exists_twist_lift_of_injectiveResolution (𝟭 _) C (𝟙 _)
+  obtain ⟨TA, ψA, hψA, hTA, -, -⟩ := CategoryTheory.Functor.exists_twist_lift_of_injectiveResolution (𝟭 _) L (𝟙 _)
   -- the base: `R f'_* L` lies in `D_ctf(A, Λ)`
   have : CompactSpace φ.image := QuasiCompact.compactSpace_of_compactSpace J'.toBase
   have : CompactSpace Pa :=
@@ -227,20 +227,20 @@ theorem cohomologicalTraceFormula_extensionByZero_of_fibration (hΛ : (Nat.card 
   have : QuasiSeparatedSpace φ.image := quasiSeparatedSpace_of_quasiSeparated J'.toBase
   have : IsLocallyNoetherian Pa :=
     LocallyOfFiniteType.isLocallyNoetherian (pullback.fst πl JA.immersion ≫ J'.toBase)
-  have : IsNoetherian Pa := { }
-  have : IsNoetherian (Over.mk fA).left := inferInstanceAs (IsNoetherian A)
+  have : AlgebraicGeometry.IsNoetherian Pa := { }
+  have : AlgebraicGeometry.IsNoetherian (Over.mk fA).left := inferInstanceAs (AlgebraicGeometry.IsNoetherian A)
   have : QuasiCompact (Over.mk JA.toBase).hom := inferInstanceAs (QuasiCompact JA.toBase)
   have : LocallyOfFiniteType (Over.mk JA.toBase).hom :=
     inferInstanceAs (LocallyOfFiniteType JA.toBase)
   have hPa : B.Contains Pa :=
-    (Scheme.size_le_of_locallyOfFiniteType_of_quasiCompact
+    (AlgebraicGeometry.Scheme.size_le_of_locallyOfFiniteType_of_quasiCompact
       (pullback.fst πl JA.immersion ≫ J'.toBase)).trans_lt hk
   have hL : IsCtf B (B.obj Pa hPa) Λ (DerivedCategory.Q.obj L.obj) :=
     isCtf_extensionByZero_of_isOpenImmersion B Λ jA hU hPa K hK
   have := etaleModules_enoughInjectives.{u, 0} Λ A
   have := isIso_mapCochainComplexPlusDerivedUnit_app_of_rightAcyclic
     (etaleModuleDirectImage.{u, 0} Λ (pullback.snd πl JA.immersion)) TA
-    (fun n => have := hTA n; Functor.rightAcyclic_of_injective _ _)
+    (fun n => have := hTA n; CategoryTheory.Functor.rightAcyclic_of_injective _ _)
   have := isIso_plusQ_map_of_quasiIso Λ ψA hψA
   have hKA : IsCtf B (B.obj A hA) Λ (DerivedCategory.Q.obj
       ((etaleModuleDirectImage.{u, 0} Λ (pullback.snd πl JA.immersion)).mapCochainComplexPlus.obj
@@ -248,8 +248,8 @@ theorem cohomologicalTraceFormula_extensionByZero_of_fibration (hΛ : (Nat.card 
     (hctf (pullback.snd πl JA.immersion) hPa hA (DerivedCategory.Plus.Q.obj L) hL).of_iso B _ Λ
       (DerivedCategory.Plus.ι.mapIso ((etaleModuleDerivedDirectImage.{u, 0} Λ
         (pullback.snd πl JA.immersion)).mapIso (asIso (DerivedCategory.Plus.Q.map ψA)) ≪≫
-        (asIso ((etaleModuleDirectImage.{u, 0} Λ
-          (pullback.snd πl JA.immersion)).mapCochainComplexPlusDerivedUnit.app TA)).symm))
+        (asIso ((CategoryTheory.Functor.mapCochainComplexPlusDerivedUnit (etaleModuleDirectImage.{u, 0} Λ
+          (pullback.snd πl JA.immersion))).app TA)).symm))
   have hKAs := hasPerfectStalks_of_isCtf B hA Λ _ hKA
   obtain ⟨hD, hbase⟩ := cohomologicalTraceFormula_directImage_of_isPullback Λ kbar p q hcard
     (Y := Over.mk JA.toBase) πl JA.immersion (pullback.fst πl JA.immersion)
@@ -266,7 +266,7 @@ theorem cohomologicalTraceFormula_extensionByZero_of_fibration (hΛ : (Nat.card 
   let hUm := pullback.fst J'.immersion fy
   let pY := pullback.snd J'.immersion fy
   let fyk := pY ≫ pullback.snd π.left y.val
-  let Jy : CompactificationOf (Over.mk fyk) :=
+  let Jy : AlgebraicGeometry.CompactificationOf (Over.mk fyk) :=
     ⟨StructuredArrow.mk (Y := Over.mk (pullback.snd π.left y.val))
       (Over.homMk (U := Over.mk fyk) pY rfl),
       ⟨inferInstanceAs (IsOpenImmersion pY),
@@ -284,8 +284,8 @@ theorem cohomologicalTraceFormula_extensionByZero_of_fibration (hΛ : (Nat.card 
   have : LocallyOfFiniteType pY := inferInstance
   have : LocallyOfFiniteType fyk :=
     MorphismProperty.comp_mem @LocallyOfFiniteType _ _ ‹_› ‹_›
-  have hUy : B.Contains (pullback J'.immersion fy) :=
-    (Scheme.size_le_of_locallyOfFiniteType_of_quasiCompact fyk).trans_lt hk
+  have hUy : B.Contains (Limits.pullback J'.immersion fy) :=
+    (AlgebraicGeometry.Scheme.size_le_of_locallyOfFiniteType_of_quasiCompact fyk).trans_lt hk
   let Ky := (etaleModuleInverseImage.{u, 0} Λ hUm).mapCochainComplexPlus.obj K
   have hKys : HasPerfectStalks Λ Ky := isPerfect_stalk_inverseImage Λ hUm K hKs
   have hcurve := cohomologicalTraceFormula_extensionByZero_of_curveTraceCore_of_isCtf Λ kbar p q

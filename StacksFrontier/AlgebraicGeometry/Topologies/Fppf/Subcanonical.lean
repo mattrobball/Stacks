@@ -76,7 +76,8 @@ argument goes through
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+namespace Stacks
+open _root_.CategoryTheory CategoryTheory.Limits
 
 universe w v u₁ u₂ u
 
@@ -105,7 +106,7 @@ noncomputable def Functor.yonedaMapIso {C : Type u₁} [Category.{v} C] {D : Typ
 @[simp]
 lemma Functor.yonedaMapIso_hom {C : Type u₁} [Category.{v} C] {D : Type u₂} [Category.{v} D]
     (F : C ⥤ D) [F.Full] [F.Faithful] (X : C) :
-    (F.yonedaMapIso X).hom = yonedaMap F X :=
+    ((yonedaMapIso F X)).hom = yonedaMap F X :=
   rfl
 
 /-- Subcanonicality transported along a fully faithful functor.
@@ -133,7 +134,7 @@ theorem Precoverage.subcanonical_toGrothendieck_of_fullyFaithful {C : Type u₁}
   refine GrothendieckTopology.Subcanonical.of_isSheaf_yoneda_obj _ fun Z => ?_
   rw [← hL, Presieve.isSheaf_coverage]
   intro X R hR
-  exact Presieve.isSheafFor_iso (F.yonedaMapIso Z).symm
+  exact Presieve.isSheafFor_iso ((Functor.yonedaMapIso F Z)).symm
     ((Presieve.IsSheafFor.comp_iff_of_preservesPairwisePullbacks F (yoneda.obj (F.obj Z)) R).2
       ((GrothendieckTopology.Subcanonical.isSheaf_of_isRepresentable
         (J := J.toGrothendieck) _).isSheafFor_of_mem_precoverage (hle _ hR)))
@@ -156,6 +157,7 @@ theorem Presheaf.isSheaf_pullback {C : Type u₁} [Category.{v} C] (J : Grothend
 end CategoryTheory
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 namespace BigFppfSite
 
@@ -184,11 +186,11 @@ The inclusion `Sch_κ ⥤ Sch` is fully faithful and preserves fibre products, a
 covering family becomes an fppf covering family of schemes, so this is Mathlib's
 subcanonicality of the fppf topology on all schemes transported along the inclusion. -/
 instance subcanonical_topology (B : BigFppfSite.{u}) : B.topology.Subcanonical :=
-  B.precoverage.subcanonical_toGrothendieck_of_fullyFaithful Scheme.fppfPrecoverage
+  (CategoryTheory.Precoverage.subcanonical_toGrothendieck_of_fullyFaithful B.precoverage AlgebraicGeometry.Scheme.fppfPrecoverage
     B.inclusion (fun _ _ hR => by
       obtain ⟨_, rfl, hE⟩ := hR
       exact hE.1)
-    B.exists_mem_precoverage_factorsThruAlong
+    B.exists_mem_precoverage_factorsThruAlong)
 
 /-- A representable presheaf on the underlying category of a big fppf site is a sheaf.
 
@@ -203,7 +205,7 @@ end BigFppfSite
 
 section Over
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 namespace BigFppfOver
 
@@ -235,10 +237,11 @@ theorem isSheaf_pullback_yoneda_obj {X Y : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u
     (hX : Presheaf.IsSheaf (BigFppfOver.topology B S hS) X)
     (hY : Presheaf.IsSheaf (BigFppfOver.topology B S hS) Y) :
     Presheaf.IsSheaf (BigFppfOver.topology B S hS) (pullback f h) :=
-  Presheaf.isSheaf_pullback _ f h hX (isSheaf_yoneda_obj B S hS a) hY
+  CategoryTheory.Presheaf.isSheaf_pullback _ f h hX (isSheaf_yoneda_obj B S hS a) hY
 
 end BigFppfOver
 
 end Over
 
 end AlgebraicGeometry
+end Stacks

@@ -128,13 +128,15 @@ equality before the coercion.
 * [Stacks Project, Tag 07U0](https://stacks.math.columbia.edu/tag/07U0)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] pointTopology
 
@@ -142,7 +144,7 @@ attribute [local instance] pointTopology
 
 section AmbientGenericPoint
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {X Y : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
 
 /-- The generic point of an integral closed subspace `Z ⊂ X`, as a point of `|X|`: the image
@@ -187,7 +189,7 @@ end AmbientGenericPoint
 
 section PushforwardStructureSheaf
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {X : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
 
 /-- The inclusion of a closed subspace, as a morphism of algebraic spaces over `S`. -/
@@ -242,7 +244,7 @@ transport quasi-coherence of the direct image of the structure sheaf through the
 algebra along the isomorphism with base change of étale scheme charts. -/
 theorem isQuasicoherentOnSite_closedSubspacePushforwardStructureSheaf
     (hX : IsAlgebraicSpace B S hS X) (Y : Subfunctor X) (hY : IsClosedSubspace B S hS Y) :
-    (closedSubspacePushforwardStructureSheaf B S hS hX Y hY).IsQuasicoherentOnSite :=
+    (SheafOfModules.IsQuasicoherentOnSite (closedSubspacePushforwardStructureSheaf B S hS hX Y hY)) :=
   SheafOfModules.IsQuasicoherentOnSite.of_iso
     (modulePushforwardIsoChartDirectImage B S hS (closedSubspaceHom B S hS hX Y hY)
       (isClosedImmersion_closedSubspaceHom B S hS hX Y hY) (SheafOfModules.unit _))
@@ -525,3 +527,4 @@ end Main
 end AlgebraicGeometry.Space
 
 end
+end Stacks

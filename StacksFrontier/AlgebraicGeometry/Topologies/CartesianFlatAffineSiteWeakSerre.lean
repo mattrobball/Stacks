@@ -112,7 +112,7 @@ theorem isWeakSerreClass_cartesianModules [∀ X, IsAffine (L.obj X)] [Q.HasPull
     (hQ : ∀ ⦃X Y : C⦄ (f : X ⟶ Y), Q f → Flat (L.map f)) (hL : PreservesPullbacksAlong L Q)
     (hJ : HasCoverRefinements.{w} L Q J) (hcov : CoversAreCovering.{w} L Q J)
     (hfac : HasFlatFactorizations.{w} L Q) :
-    (cartesianModules.{m} hR).IsWeakSerreClass where
+    (CategoryTheory.ObjectProperty.IsWeakSerreClass (cartesianModules.{m} hR)) where
   exists_zero := ⟨0, isZero_zero _, cartesianModules_of_isZero hR (isZero_zero _)⟩
   of_iso {M N} e h := fun X Y f => by
     have : IsIso (restrictionBaseChange ((SheafOfModules.forget _).obj M) f) := h f

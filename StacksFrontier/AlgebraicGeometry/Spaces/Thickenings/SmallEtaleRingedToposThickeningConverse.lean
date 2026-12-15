@@ -35,33 +35,35 @@ immersion.  An algebraic space with an affine thickening is affine
 * [Stacks Project, Tag 07VT](https://stacks.math.columbia.edu/tag/07VT)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-- An algebraic space with a closed immersion into an affine scheme is affine. -/
 theorem isAffineSpace_of_isClosedImmersion_yoneda {R : AlgebraicSpaces B S hS}
-    {T : BigFppfOver B S hS} [IsAffine ((BigFppfOver.toScheme B S hS).obj T)]
+    {T : BigFppfOver B S hS} [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj T)]
     (m : R.obj ⟶ yoneda.obj T) (hm : IsClosedImmersion B S hS m) :
     IsAffineSpace B S hS R.obj := by
   obtain ⟨T', snd, fst, sq⟩ := hm.rep (𝟙 (yoneda.obj T))
   have : _root_.AlgebraicGeometry.IsClosedImmersion
       ((BigFppfOver.toScheme B S hS).map snd) := hm.2 _ _ _ sq
   have : IsIso fst := sq.isIso_fst_of_isIso
-  exact ⟨T', isAffine_of_isAffineHom ((BigFppfOver.toScheme B S hS).map snd), ⟨(asIso fst).symm⟩⟩
+  exact ⟨T', AlgebraicGeometry.isAffine_of_isAffineHom ((BigFppfOver.toScheme B S hS).map snd), ⟨(asIso fst).symm⟩⟩
 
 /-- **The base change of `i` along a morphism from an affine scheme is affine**, when the morphism
 of reductions induced by `i` is an isomorphism. -/
 theorem isAffineSpace_pullback_of_isIso_spaceReductionMap {Z Z' : AlgebraicSpaces B S hS}
     (i : Z ⟶ Z') (hc : IsIso (spaceReductionMap i)) {T : BigFppfOver B S hS}
-    [IsAffine ((BigFppfOver.toScheme B S hS).obj T)] (g : schemeSpace T ⟶ Z') :
-    IsAffineSpace B S hS (pullback i g).obj := by
+    [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj T)] (g : schemeSpace T ⟶ Z') :
+    IsAffineSpace B S hS (Limits.pullback i g).obj := by
   have hr := isThickeningHom_spaceReductionι Z
   have sq0 := IsPullback.of_hasPullback (spaceReductionι Z) (pullback.fst i g)
   have sqo := sq0.paste_vert (IsPullback.of_hasPullback i g)
@@ -70,13 +72,13 @@ theorem isAffineSpace_pullback_of_isIso_spaceReductionMap {Z Z' : AlgebraicSpace
     have : IsIso (spaceReductionMap i).hom := inferInstanceAs (IsIso
       ((ObjectProperty.ι _).map (spaceReductionMap i)))
     let Q := MorphismProperty.presheaf (MorphismProperty.inverseImage
-      (@AlgebraicGeometry.IsClosedImmersion.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.IsClosedImmersion.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS))
     let _ : Q.RespectsIso := inferInstance
     exact MorphismProperty.RespectsIso.precomp Q (spaceReductionMap i).hom
       (spaceReductionι Z').hom (isThickeningHom_spaceReductionι Z').isClosedImmersion
   exact isAffineSpace_of_isClosedImmersion_of_isSurjective B S hS _
-    (pullback (spaceReductionι Z) (pullback.fst i g)).property (pullback i g).property
+    (Limits.pullback (spaceReductionι Z) (pullback.fst i g)).property (Limits.pullback i g).property
     (isClosedImmersion_of_isPullback B S hS sq0 hr.isClosedImmersion)
     ((surjectiveMorphismProperty B S hS).of_isPullback sq0 hr.surjective_pointsMap)
     (isAffineSpace_of_isClosedImmersion_yoneda (T := T)
@@ -89,7 +91,7 @@ theorem isAffineHom_of_isIso_spaceReductionMap {Z Z' : AlgebraicSpaces B S hS} (
     (hc : IsIso (spaceReductionMap i)) :
     IsAffineHom B S hS i.hom := by
   refine isAffineHom_of_affineChart B S hS (X := Z') Z.property i.hom fun V hV => ?_
-  have : IsAffine ((BigFppfOver.toScheme B S hS).obj V.obj.left) := hV
+  have : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj V.obj.left) := hV
   let g : schemeSpace V.obj.left ⟶ Z' := ObjectProperty.homMk V.obj.hom
   obtain ⟨T, hT, ⟨e⟩⟩ := isAffineSpace_pullback_of_isIso_spaceReductionMap i hc g
   refine ⟨⟨T, hT⟩, e.inv ≫ (pullback.fst i g).hom,
@@ -103,3 +105,4 @@ theorem isAffineHom_of_isIso_spaceReductionMap {Z Z' : AlgebraicSpaces B S hS} (
 end AlgebraicGeometry.Space
 
 end
+end Stacks

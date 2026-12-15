@@ -37,15 +37,17 @@ the stalk at `x` is the étale stalk of that restriction at a geometric point of
   as nonemptiness of the datum type.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
   (F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u)
 
 /-- The point of the small étale topos of `F` attached to a geometric point `x` of `F`: the
@@ -53,7 +55,7 @@ point of the site of Stacks 04K0, raised to the universe of the coefficients and
 morphism of topoi. -/
 def geometricPointOfTopos (x : GeometricPoint B S hS F) (hF : IsAlgebraicSpace B S hS F) :
     PointOfTopos.{u + 1} (SmallEtale.topology B S hS F) :=
-  ((etaleSitePoint B S hS F x hF).ulift.{u + 1}).pointOfTopos
+  (CategoryTheory.GrothendieckTopology.Point.pointOfTopos ((CategoryTheory.GrothendieckTopology.Point.ulift.{u + 1} (etaleSitePoint B S hS F x hF))))
 
 /-- The inverse image of the point of the topos attached to a geometric point is the geometric
 stalk functor of Stacks 04JY. -/
@@ -62,7 +64,7 @@ def geometricPointOfToposInverseImageIso (x : GeometricPoint B S hS F)
     (geometricPointOfTopos B S hS F x hF).inverseImage ≅
       sheafToPresheaf (SmallEtale.topology B S hS F) (Type (u + 1)) ⋙ stalkSetFunctor x :=
   Functor.isoWhiskerLeft (sheafToPresheaf (SmallEtale.topology B S hS F) (Type (u + 1)))
-    (GrothendieckTopology.Point.uliftPresheafFiberIso.{u + 1, u, _, _, _, _}
+    (CategoryTheory.GrothendieckTopology.Point.uliftPresheafFiberIso.{u + 1, u, _, _, _, _}
         (etaleSitePoint B S hS F x hF) ≪≫
       etaleSitePointStalkIso B S hS F x hF)
 
@@ -80,7 +82,7 @@ theorem exists_chart_stalkSetFunctor_iso_schemeStalk (hF : IsAlgebraicSpace B S 
       (e.functor ⋙ Over.post (SmallEtale.toOver B S hS F ⋙ yoneda) =
         SmallEtale.inclusion B S hS (yoneda.obj X.obj.left) ⋙
           CostructuredArrow.toOver yoneda (yoneda.obj X.obj.left)) ∧
-      ∃ s : _root_.AlgebraicGeometry.GeometricPoint
+      ∃ s : AlgebraicGeometry.GeometricPoint
         ((BigFppfOver.toScheme B S hS).obj X.obj.left),
       Nonempty (sheafToPresheaf (SmallEtale.topology B S hS F) (Type (u + 1)) ⋙
           stalkSetFunctor x ≅
@@ -109,11 +111,11 @@ theorem exists_chart_stalkSet_equiv_etaleStalk (hF : IsAlgebraicSpace B S hS F)
       (e.functor ⋙ Over.post (SmallEtale.toOver B S hS F ⋙ yoneda) =
         SmallEtale.inclusion B S hS (yoneda.obj X.obj.left) ⋙
           CostructuredArrow.toOver yoneda (yoneda.obj X.obj.left)) ∧
-      ∃ s : _root_.AlgebraicGeometry.GeometricPoint
+      ∃ s : AlgebraicGeometry.GeometricPoint
         ((BigFppfOver.toScheme B S hS).obj X.obj.left),
       ∀ G : Sheaf (SmallEtale.topology B S hS F) (Type (u + 1)),
         Nonempty (stalkSet x G.obj ≅
-          _root_.AlgebraicGeometry.etaleStalk (associatedBigEtaleSite B)
+          etaleStalk (associatedBigEtaleSite B)
             ((BigFppfOver.toScheme B S hS).obj X.obj.left) X.obj.left.left.property s
             (((representedSmallEtaleEquivalence B S hS X.obj.left).inverse ⋙
               e.functor ⋙ Over.forget X).op ⋙ G.obj)) :=
@@ -139,7 +141,7 @@ structure ChartStalkPresentation (x : GeometricPoint B S hS F) where
       SmallEtale.inclusion B S hS (yoneda.obj chart.obj.left) ⋙
         CostructuredArrow.toOver yoneda (yoneda.obj chart.obj.left)
   /-- The geometric point of the scheme underlying the chart at which the stalk is taken. -/
-  point : _root_.AlgebraicGeometry.GeometricPoint
+  point : AlgebraicGeometry.GeometricPoint
     ((BigFppfOver.toScheme B S hS).obj chart.obj.left)
   /-- The geometric stalk functor at `x` is restriction along the chart followed by the étale
   stalk at `point`, as an isomorphism of functors. -/
@@ -197,7 +199,7 @@ small étale site of that scheme. -/
 def chartEtaleStalkIso (hF : IsAlgebraicSpace B S hS F) (x : GeometricPoint B S hS F)
     (G : Sheaf (SmallEtale.topology B S hS F) (Type (u + 1))) :
     stalkSet x G.obj ≅
-      _root_.AlgebraicGeometry.etaleStalk (associatedBigEtaleSite B)
+      etaleStalk (associatedBigEtaleSite B)
         ((BigFppfOver.toScheme B S hS).obj
           (chartStalkPresentation B S hS F hF x).chart.obj.left)
         (chartStalkPresentation B S hS F hF x).chart.obj.left.left.property
@@ -211,3 +213,4 @@ def chartEtaleStalkIso (hF : IsAlgebraicSpace B S hS F) (x : GeometricPoint B S 
 end AlgebraicGeometry.Space
 
 end
+end Stacks

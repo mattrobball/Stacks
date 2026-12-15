@@ -40,11 +40,12 @@ isomorphism induces one of the completions.
 * [Stacks Project, Tag 0BG5](https://stacks.math.columbia.edu/tag/0BG5)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
-open AlgebraicGeometry
-open TensorProduct
+open _root_.CategoryTheory CategoryTheory.Limits
+open _root_.AlgebraicGeometry
+open _root_.TensorProduct
 
 universe u
 
@@ -1043,3 +1044,4 @@ theorem stalkMap_adicCompletion_isomorphism
 end AlgebraicGeometry
 
 end
+end Stacks

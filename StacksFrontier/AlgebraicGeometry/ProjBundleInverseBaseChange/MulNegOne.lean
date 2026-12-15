@@ -104,12 +104,12 @@ pair the other way round.
 presheaves of modules, so this is `CategoryTheory.BraidedCategory.braiding_naturality` for
 presheaves of modules carried through that functor. -/
 theorem tensorProductBraiding_naturality
-    {M M' N N' : SheafOfModules.{w} (structureSheaf 𝒪 h𝒪)} (e : M ≅ M') (f : N ≅ N') :
+    {M M' N N' : SheafOfModules.{w} (TensorSheafification.structureSheaf 𝒪 h𝒪)} (e : M ≅ M') (f : N ≅ N') :
     (tensorProductIso 𝒪 h𝒪 e f).hom ≫ (tensorProductBraiding 𝒪 h𝒪 M' N').hom =
       (tensorProductBraiding 𝒪 h𝒪 M N).hom ≫ (tensorProductIso 𝒪 h𝒪 f e).hom := by
-  let : MonoidalCategory (PresheafOfModules.{w} (structureSheaf 𝒪 h𝒪).obj) :=
+  let : MonoidalCategory (PresheafOfModules.{w} (TensorSheafification.structureSheaf 𝒪 h𝒪).obj) :=
     PresheafOfModulesOfCommRing.monoidalCategory (R := 𝒪)
-  let : SymmetricCategory (PresheafOfModules.{w} (structureSheaf 𝒪 h𝒪).obj) :=
+  let : SymmetricCategory (PresheafOfModules.{w} (TensorSheafification.structureSheaf 𝒪 h𝒪).obj) :=
     PresheafOfModulesOfCommRing.symmetricCategory (R := 𝒪)
   change (structureSheafification 𝒪 h𝒪).map (e.hom.val ⊗ₘ f.hom.val) ≫
       (structureSheafification 𝒪 h𝒪).map (β_ M'.val N'.val).hom =
@@ -118,7 +118,7 @@ theorem tensorProductBraiding_naturality
   rw [← CategoryTheory.Functor.map_comp, ← CategoryTheory.Functor.map_comp]
   exact congrArg _ (BraidedCategory.braiding_naturality _ _)
 
-variable (L : SheafOfModules.{w} (structureSheaf 𝒪 h𝒪))
+variable (L : SheafOfModules.{w} (TensorSheafification.structureSheaf 𝒪 h𝒪))
   [AlgebraicGeometry.SheafOfModules.IsInvertible 𝒪 h𝒪 L]
 
 /-- **The braiding of `L^{⊗ 1} ⊗ L^{⊗ -1}`, conjugated by `L ≅ L^{⊗ 1}` on the way in and on
@@ -198,7 +198,7 @@ variable {C : Type u} [Category.{v} C] {J : GrothendieckTopology C}
   (𝒪 : Cᵒᵖ ⥤ CommRingCat.{w})
   (h𝒪 : Presheaf.IsSheaf J (structureRingPresheaf 𝒪))
   [J.WEqualsLocallyBijective AddCommGrpCat.{w}] [HasWeakSheafify J AddCommGrpCat.{w}]
-  (L : SheafOfModules.{w} (structureSheaf 𝒪 h𝒪))
+  (L : SheafOfModules.{w} (TensorSheafification.structureSheaf 𝒪 h𝒪))
   [Stacks.SheafOfModules.IsInvertible 𝒪 h𝒪 L]
 
 /-- Replacing the head of a composite by an identified composite, dropping an identity and

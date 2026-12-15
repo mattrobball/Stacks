@@ -73,22 +73,22 @@ namespace AlgebraicGeometry.SmallEtale
 
 open Stacks.ConstantSheaf
 
-variable (B : BigEtaleSite.{u}) (Y : Scheme.{u}) (hY : B.Contains Y)
+variable (B : Stacks.AlgebraicGeometry.BigEtaleSite.{u}) (Y : Scheme.{u}) (hY : B.Contains Y)
 
 /-- On the small étale site, two objects over an irreducible object which are not sheaf
 theoretically empty are refined, over that object, by one which is not either. -/
-theorem exists_refinement_over_not_bot_mem_of_irreducibleSpace (U : SmallEtale B Y hY)
-    [IrreducibleSpace ((SmallEtale.toScheme B Y hY).obj U)] (P Q : Over U)
-    (hP : (⊥ : Sieve P) ∉ ((SmallEtale.topology B Y hY).over U) P)
-    (hQ : (⊥ : Sieve Q) ∉ ((SmallEtale.topology B Y hY).over U) Q) :
+theorem _root_.Stacks.AlgebraicGeometry.SmallEtale.exists_refinement_over_not_bot_mem_of_irreducibleSpace (U : Stacks.AlgebraicGeometry.SmallEtale B Y hY)
+    [IrreducibleSpace ((Stacks.AlgebraicGeometry.SmallEtale.toScheme B Y hY).obj U)] (P Q : Over U)
+    (hP : (⊥ : Sieve P) ∉ ((Stacks.AlgebraicGeometry.SmallEtale.topology B Y hY).over U) P)
+    (hQ : (⊥ : Sieve Q) ∉ ((Stacks.AlgebraicGeometry.SmallEtale.topology B Y hY).over U) Q) :
     ∃ (R : Over U) (_ : R ⟶ P) (_ : R ⟶ Q),
-      (⊥ : Sieve R) ∉ ((SmallEtale.topology B Y hY).over U) R := by
+      (⊥ : Sieve R) ∉ ((Stacks.AlgebraicGeometry.SmallEtale.topology B Y hY).over U) R := by
   rw [Stacks.EtaleCohomology.bot_mem_over_iff] at hP hQ
   obtain ⟨p⟩ := Stacks.EtaleCohomology.nonempty_of_not_bot_mem_smallEtaleTopology B Y hY hP
   obtain ⟨q⟩ := Stacks.EtaleCohomology.nonempty_of_not_bot_mem_smallEtaleTopology B Y hY hQ
-  let F := SmallEtale.toScheme B Y hY
-  have _ : Etale (F.map P.hom) := etale_toScheme_map B Y hY P.hom
-  have _ : Etale (F.map Q.hom) := etale_toScheme_map B Y hY Q.hom
+  let F := Stacks.AlgebraicGeometry.SmallEtale.toScheme B Y hY
+  have _ : Etale (F.map P.hom) := Stacks.AlgebraicGeometry.SmallEtale.etale_toScheme_map B Y hY P.hom
+  have _ : Etale (F.map Q.hom) := Stacks.AlgebraicGeometry.SmallEtale.etale_toScheme_map B Y hY Q.hom
   obtain ⟨t, ht⟩ := nonempty_preirreducible_inter (F.map P.hom).isOpenMap.isOpen_range
     (F.map Q.hom).isOpenMap.isOpen_range
     ⟨(F.map P.hom).base p, p, rfl⟩ ⟨(F.map Q.hom).base q, q, rfl⟩
@@ -103,39 +103,39 @@ theorem exists_refinement_over_not_bot_mem_of_irreducibleSpace (U : SmallEtale B
     ((Limits.PreservesPullback.iso F P.hom Q.hom).inv.base hne.some)
 
 variable (Λ : Type (u + 1)) [CommRing Λ]
-  [∀ V : SmallEtale B Y hY,
-    HasWeakSheafify ((SmallEtale.topology B Y hY).over V) (ModuleCat.{u + 1} Λ)]
+  [∀ V : Stacks.AlgebraicGeometry.SmallEtale B Y hY,
+    HasWeakSheafify ((Stacks.AlgebraicGeometry.SmallEtale.topology B Y hY).over V) (ModuleCat.{u + 1} Λ)]
 
 /-- **The constants are exactly the sections of the constant sheaf of modules over an
 irreducible object of the small étale site.** -/
-theorem bijective_toSheafify_const_app_of_irreducibleSpace (M : ModuleCat.{u + 1} Λ)
-    (U : SmallEtale B Y hY) [IrreducibleSpace ((SmallEtale.toScheme B Y hY).obj U)] :
-    Function.Bijective ((toSheafify (SmallEtale.topology B Y hY)
-      ((Functor.const (SmallEtale B Y hY)ᵒᵖ).obj M)).app (op U)) := by
+theorem _root_.Stacks.AlgebraicGeometry.SmallEtale.bijective_toSheafify_const_app_of_irreducibleSpace (M : ModuleCat.{u + 1} Λ)
+    (U : Stacks.AlgebraicGeometry.SmallEtale B Y hY) [IrreducibleSpace ((Stacks.AlgebraicGeometry.SmallEtale.toScheme B Y hY).obj U)] :
+    Function.Bijective ((toSheafify (Stacks.AlgebraicGeometry.SmallEtale.topology B Y hY)
+      ((Functor.const (Stacks.AlgebraicGeometry.SmallEtale B Y hY)ᵒᵖ).obj M)).app (op U)) := by
   have hbot : (⊥ : Sieve (Over.mk (𝟙 U))) ∉
-      ((SmallEtale.topology B Y hY).over U) (Over.mk (𝟙 U)) := by
+      ((Stacks.AlgebraicGeometry.SmallEtale.topology B Y hY).over U) (Over.mk (𝟙 U)) := by
     rw [Stacks.EtaleCohomology.bot_mem_over_iff]
     exact Stacks.EtaleCohomology.not_bot_mem_smallEtaleTopology B Y hY
-      (‹IrreducibleSpace ((SmallEtale.toScheme B Y hY).obj U)›.toNonempty.some)
+      (‹IrreducibleSpace ((Stacks.AlgebraicGeometry.SmallEtale.toScheme B Y hY).obj U)›.toNonempty.some)
   have hbij := bijective_toSheafify_const_app_of_forall_exists_refinement
-    ((SmallEtale.topology B Y hY).over U) M (Over.mkIdTerminal (X := U)) hbot
-    (exists_refinement_over_not_bot_mem_of_irreducibleSpace B Y hY U)
-  have hcomp : (toSheafify ((SmallEtale.topology B Y hY).over U)
+    ((Stacks.AlgebraicGeometry.SmallEtale.topology B Y hY).over U) M (Over.mkIdTerminal (X := U)) hbot
+    (Stacks.AlgebraicGeometry.SmallEtale.exists_refinement_over_not_bot_mem_of_irreducibleSpace B Y hY U)
+  have hcomp : (toSheafify ((Stacks.AlgebraicGeometry.SmallEtale.topology B Y hY).over U)
         ((Functor.const (Over U)ᵒᵖ).obj M)).app (op (Over.mk (𝟙 U))) ≫
-        ((overPullbackConstantSheafIso (SmallEtale.topology B Y hY)
+        ((overPullbackConstantSheafIso (Stacks.AlgebraicGeometry.SmallEtale.topology B Y hY)
           (ModuleCat.{u + 1} Λ) U).hom.app M).hom.app (op (Over.mk (𝟙 U))) =
-      (toSheafify (SmallEtale.topology B Y hY)
-        ((Functor.const (SmallEtale B Y hY)ᵒᵖ).obj M)).app (op U) :=
+      (toSheafify (Stacks.AlgebraicGeometry.SmallEtale.topology B Y hY)
+        ((Functor.const (Stacks.AlgebraicGeometry.SmallEtale B Y hY)ᵒᵖ).obj M)).app (op U) :=
     toSheafify_overPullbackConstantSheafIso_app
-      (SmallEtale.topology B Y hY) (ModuleCat.{u + 1} Λ) U M (op (Over.mk (𝟙 U)))
+      (Stacks.AlgebraicGeometry.SmallEtale.topology B Y hY) (ModuleCat.{u + 1} Λ) U M (op (Over.mk (𝟙 U)))
   have hbij2 := (ConcreteCategory.isIso_iff_bijective
-    (((overPullbackConstantSheafIso (SmallEtale.topology B Y hY)
+    (((overPullbackConstantSheafIso (Stacks.AlgebraicGeometry.SmallEtale.topology B Y hY)
       (ModuleCat.{u + 1} Λ) U).hom.app M).hom.app (op (Over.mk (𝟙 U))))).1 inferInstance
-  have hfun : ⇑(ConcreteCategory.hom ((toSheafify (SmallEtale.topology B Y hY)
-        ((Functor.const (SmallEtale B Y hY)ᵒᵖ).obj M)).app (op U))) =
-      (⇑(ConcreteCategory.hom (((overPullbackConstantSheafIso (SmallEtale.topology B Y hY)
+  have hfun : ⇑(ConcreteCategory.hom ((toSheafify (Stacks.AlgebraicGeometry.SmallEtale.topology B Y hY)
+        ((Functor.const (Stacks.AlgebraicGeometry.SmallEtale B Y hY)ᵒᵖ).obj M)).app (op U))) =
+      (⇑(ConcreteCategory.hom (((overPullbackConstantSheafIso (Stacks.AlgebraicGeometry.SmallEtale.topology B Y hY)
           (ModuleCat.{u + 1} Λ) U).hom.app M).hom.app (op (Over.mk (𝟙 U)))))) ∘
-        (⇑(ConcreteCategory.hom ((toSheafify ((SmallEtale.topology B Y hY).over U)
+        (⇑(ConcreteCategory.hom ((toSheafify ((Stacks.AlgebraicGeometry.SmallEtale.topology B Y hY).over U)
           ((Functor.const (Over U)ᵒᵖ).obj M)).app (op (Over.mk (𝟙 U)))))) := by
     rw [← hcomp]
     rfl

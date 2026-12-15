@@ -63,16 +63,18 @@ Stacks 025Y, not a new assertion of the source.
 * [Stacks Project, Tag 02ZI](https://stacks.math.columbia.edu/tag/02ZI)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 universe u v w w'
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
-  (𝒳 : CatFiberedInGroupoids.{u, v, u + 1, w} (BigFppfOver B S hS))
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
+  (𝒳 : CategoryTheory.CatFiberedInGroupoids.{u, v, u + 1, w} (BigFppfOver B S hS))
 
 /-- **Condition (2) of Stacks 045G makes the isomorphism presheaves sheaves.**  If every
 isomorphism presheaf `Isom(x, y)` of two objects of a fibre of `𝒳` is an algebraic space over the
@@ -86,7 +88,7 @@ theorem isSheaf_isomPresheaf_of_isAlgebraicSpaceIsomPresheaf
     letI : 𝒳.val.p.IsFibered := 𝒳.isFiberedInGroupoids.isFibered
     ∀ (U : BigFppfOver B S hS) (x y : 𝒳.val.p.Fiber U),
       Presheaf.IsSheaf ((BigFppfOver.topology B S hS).over U)
-        (𝒳.val.p.isomPresheaf x y) := by
+        ((CategoryTheory.Functor.isomPresheaf 𝒳.val.p x y)) := by
   have : 𝒳.val.p.IsFibered := 𝒳.isFiberedInGroupoids.isFibered
   intro U x y
   obtain ⟨F, hF, ⟨i⟩⟩ := h U x y
@@ -103,19 +105,19 @@ theorem isSheaf_isomPresheaf_of_isAlgebraicSpaceIsomPresheaf
     exact hF.isSheaf
   have h2 : Presieve.IsSheaf (BigFppfOver.topology B U.left.obj U.left.property)
       ((Over.iteratedSliceBackward U).op ⋙
-        (𝒳.val.p.isomPresheaf x y ⋙ uliftFunctor.{u, v})) :=
+        ((CategoryTheory.Functor.isomPresheaf 𝒳.val.p x y) ⋙ uliftFunctor.{u, v})) :=
     (isSheaf_iff_isSheaf_of_type _ _).mp ((Presheaf.isSheaf_of_iso_iff i).mp h1)
   have h3 : Presieve.IsSheaf ((BigFppfOver.topology B S hS).over U)
       ((Over.iteratedSliceForward U).op ⋙ ((Over.iteratedSliceBackward U).op ⋙
-        (𝒳.val.p.isomPresheaf x y ⋙ uliftFunctor.{u, v}))) :=
+        ((CategoryTheory.Functor.isomPresheaf 𝒳.val.p x y) ⋙ uliftFunctor.{u, v}))) :=
     (Over.iteratedSliceForward U).op_comp_isSheaf_of_isSheaf_type
       (J := (BigFppfOver.topology B S hS).over U)
       (K := BigFppfOver.topology B U.left.obj U.left.property) h2
   have h4 : Presieve.IsSheaf ((BigFppfOver.topology B S hS).over U)
-      (𝒳.val.p.isomPresheaf x y ⋙ uliftFunctor.{u, v}) :=
+      ((CategoryTheory.Functor.isomPresheaf 𝒳.val.p x y) ⋙ uliftFunctor.{u, v}) :=
     Presieve.isSheaf_iso _
       (Functor.isoWhiskerRight (Over.iteratedSliceEquiv U).op.unitIso
-        (𝒳.val.p.isomPresheaf x y ⋙ uliftFunctor.{u, v})).symm h3
+        ((CategoryTheory.Functor.isomPresheaf 𝒳.val.p x y) ⋙ uliftFunctor.{u, v})).symm h3
   rw [isSheaf_iff_isSheaf_of_type]
   exact (Presieve.isSheaf_comp_uliftFunctor_iff
     ((BigFppfOver.topology B S hS).over U)).mp h4
@@ -128,7 +130,7 @@ theorem isSheaf_isomPresheaf_of_hasRepresentableDiagonal
     letI : 𝒳.val.p.IsFibered := 𝒳.isFiberedInGroupoids.isFibered
     ∀ (U : BigFppfOver B S hS) (x y : 𝒳.val.p.Fiber U),
       Presheaf.IsSheaf ((BigFppfOver.topology B S hS).over U)
-        (𝒳.val.p.isomPresheaf x y) :=
+        ((CategoryTheory.Functor.isomPresheaf 𝒳.val.p x y)) :=
   isSheaf_isomPresheaf_of_isAlgebraicSpaceIsomPresheaf B S hS 𝒳
     ((hasRepresentableDiagonal_iff_isAlgebraicSpaceIsomPresheaf B S hS 𝒳).mp h)
 
@@ -139,9 +141,9 @@ of Stacks 02ZJ holds, and the equivalence of that tag turns it into the stack co
 Stacks 026F. -/
 theorem isStack_of_hasRepresentableDiagonal (h : HasRepresentableDiagonal B S hS 𝒳)
     (hdesc : letI : 𝒳.val.p.IsFibered := 𝒳.isFiberedInGroupoids.isFibered
-      𝒳.val.p.HasEffectiveDescent (BigFppfOver.topology B S hS)) :
-    𝒳.val.p.IsStack (BigFppfOver.topology B S hS) := by
-  have key := (Functor.stackInGroupoids_tfae 𝒳.val.p (BigFppfOver.topology B S hS)).out 1 3
+      (CategoryTheory.Functor.HasEffectiveDescent 𝒳.val.p) (BigFppfOver.topology B S hS)) :
+    (CategoryTheory.Functor.IsStack 𝒳.val.p (BigFppfOver.topology B S hS)) := by
+  have key := (CategoryTheory.Functor.stackInGroupoids_tfae 𝒳.val.p (BigFppfOver.topology B S hS)).out 1 3
   exact (key.mp ⟨𝒳.isFiberedInGroupoids,
     isSheaf_isomPresheaf_of_hasRepresentableDiagonal B S hS 𝒳 h, hdesc⟩).2
 
@@ -150,11 +152,12 @@ in groupoids.**  This is `AlgebraicGeometry.Stack.isStack_of_hasRepresentableDia
 the implication (3) ⟹ (1) of Stacks 02ZJ. -/
 theorem isStackInGroupoids_of_hasRepresentableDiagonal (h : HasRepresentableDiagonal B S hS 𝒳)
     (hdesc : letI : 𝒳.val.p.IsFibered := 𝒳.isFiberedInGroupoids.isFibered
-      𝒳.val.p.HasEffectiveDescent (BigFppfOver.topology B S hS)) :
-    𝒳.val.p.IsStackInGroupoids.{w'} (BigFppfOver.topology B S hS) :=
+      (CategoryTheory.Functor.HasEffectiveDescent 𝒳.val.p) (BigFppfOver.topology B S hS)) :
+    (CategoryTheory.Functor.IsStackInGroupoids.{w'} 𝒳.val.p (BigFppfOver.topology B S hS)) :=
   (isStack_of_hasRepresentableDiagonal B S hS 𝒳 h hdesc).isStackInGroupoids
     𝒳.isFiberedInGroupoids
 
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

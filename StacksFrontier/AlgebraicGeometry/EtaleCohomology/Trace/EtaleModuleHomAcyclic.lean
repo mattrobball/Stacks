@@ -37,7 +37,7 @@ namespace CategoryTheory.Abelian
 variable {C : Type*} [Category* C] [Abelian C] [HasExt.{w} C]
 
 /-- Transport of a vanishing statement for `Ext` along an isomorphism of the second argument. -/
-lemma ext_eq_zero_of_iso {P Y Y' : C} (e : Y ≅ Y') {n : ℕ}
+lemma _root_.Stacks.CategoryTheory.Abelian.ext_eq_zero_of_iso {P Y Y' : C} (e : Y ≅ Y') {n : ℕ}
     (h : ∀ z : Ext.{w} P Y' n, z = 0) (z : Ext.{w} P Y n) : z = 0 := by
   have : z = (z.comp (Ext.mk₀ e.hom) (add_zero n)).comp (Ext.mk₀ e.inv) (add_zero n) := by
     rw [Ext.comp_assoc_of_third_deg_zero, Ext.mk₀_comp_mk₀, e.hom_inv_id, Ext.comp_mk₀_id]
@@ -47,7 +47,7 @@ lemma ext_eq_zero_of_iso {P Y Y' : C} (e : Y ≅ Y') {n : ℕ}
 `Y x` is the kernel of an epimorphism `X₂ ⟶ Y y` in a short exact sequence whose middle term has
 no higher `Ext(P, -)`, and such that every morphism `P ⟶ Y y` lifts to `X₂`. Then no `Y x` has
 higher `Ext(P, -)`. -/
-theorem ext_eq_zero_of_dimensionShift {ι : Type*} (P : C) (Y : ι → C)
+theorem _root_.Stacks.CategoryTheory.Abelian.ext_eq_zero_of_dimensionShift {ι : Type*} (P : C) (Y : ι → C)
     (h : ∀ x, ∃ (S : ShortComplex C) (_ : S.ShortExact) (y : ι) (_ : S.X₁ ≅ Y x)
       (_ : S.X₃ ≅ Y y), (∀ (n : ℕ) (z : Ext.{w} P S.X₂ (n + 1)), z = 0) ∧
         ∀ f : P ⟶ S.X₃, ∃ g : P ⟶ S.X₂, g ≫ S.g = f) :
@@ -59,14 +59,14 @@ theorem ext_eq_zero_of_dimensionShift {ι : Type*} (P : C) (Y : ι → C)
   all_goals
     intro x
     obtain ⟨S, hS, y, e₁, e₃, h₂, hlift⟩ := h x
-    refine ext_eq_zero_of_iso e₁.symm fun z => ?_
+    refine Stacks.CategoryTheory.Abelian.ext_eq_zero_of_iso e₁.symm fun z => ?_
   · obtain ⟨x₃, hx₃⟩ := Ext.covariant_sequence_exact₁ P hS z (h₂ 0 _) (zero_add 1)
     obtain ⟨g, hg⟩ := hlift (Ext.homEquiv₀ x₃)
     rw [← Ext.mk₀_homEquiv₀_apply x₃, ← hg] at hx₃
     rw [← hx₃, ← Ext.mk₀_comp_mk₀, Ext.comp_assoc_of_second_deg_zero,
       hS.comp_extClass, Ext.comp_zero]
   · obtain ⟨x₃, hx₃⟩ := Ext.covariant_sequence_exact₁ P hS z (h₂ (n + 1) _) rfl
-    rw [← hx₃, ext_eq_zero_of_iso e₃ (ih y) x₃, Ext.zero_comp]
+    rw [← hx₃, Stacks.CategoryTheory.Abelian.ext_eq_zero_of_iso e₃ (ih y) x₃, Ext.zero_comp]
 
 end CategoryTheory.Abelian
 
@@ -84,11 +84,11 @@ variable {Λ : Type} [CommRing Λ] {X : Scheme.{u}}
 /-- **Acyclicity for the sections over `U` is the vanishing of the higher `Ext` out of the
 sheafified free module `Λ_U`** that corepresents them. -/
 theorem rightAcyclic_sections_iff_ext_eq_zero (G : EtaleModules.{u, 0} Λ X) (U : X.Etale) :
-    ((sheafSections X.smallEtaleTopology (ModuleCat.{u + 1} Λ)).obj (op U)).rightAcyclic G ↔
-      ∀ (n : ℕ) (e : Ext.{u + 1} (freeYonedaSheaf (Λ := Λ) U) G (n + 1)), e = 0 := by
+    (CategoryTheory.Functor.rightAcyclic ((sheafSections X.smallEtaleTopology (ModuleCat.{u + 1} Λ)).obj (op U)) G) ↔
+      ∀ (n : ℕ) (e : CategoryTheory.Abelian.Ext.{u + 1} (freeYonedaSheaf (Λ := Λ) U) G (n + 1)), e = 0 := by
   let Γ := (sheafSections X.smallEtaleTopology (ModuleCat.{u + 1} Λ)).obj (op U)
   have key : ∀ n : ℕ, IsZero ((Γ.rightDerived (n + 1)).obj G) ↔
-      ∀ e : Ext.{u + 1} (freeYonedaSheaf (Λ := Λ) U) G (n + 1), e = 0 := fun n => by
+      ∀ e : CategoryTheory.Abelian.Ext.{u + 1} (freeYonedaSheaf (Λ := Λ) U) G (n + 1), e = 0 := fun n => by
     have e₀ := (Stacks.Cohomology.DerivedForget.rightDerivedCompIso Γ
       (forget₂ (ModuleCat.{u + 1} Λ) AddCommGrpCat.{u + 1}) (n + 1)).app G
     have e₁ := (ModuleSheafCohomology.rightDerivedIso
@@ -226,17 +226,17 @@ lemma homPrecompApp_sum {N₁ N₂ : ModuleCat.{u + 1} R} {J : Type*} (s : Finse
 
 /-- `Ext` composed with a sum of morphisms of degree `0`. -/
 lemma ext_comp_mk₀_finsetSum {C : Type*} [Category* C] [Abelian C] [HasExt.{w} C] {P Y Z : C}
-    {n : ℕ} (e : Ext.{w} P Y n) {J : Type*} (s : Finset J) (a : J → (Y ⟶ Z)) :
+    {n : ℕ} (e : CategoryTheory.Abelian.Ext.{w} P Y n) {J : Type*} (s : Finset J) (a : J → (Y ⟶ Z)) :
     e.comp (Ext.mk₀ (∑ j ∈ s, a j)) (add_zero n) = ∑ j ∈ s, e.comp (Ext.mk₀ (a j)) (add_zero n) :=
   map_sum (AddMonoidHom.mk' (fun a : Y ⟶ Z => e.comp (Ext.mk₀ a) (add_zero n))
     (fun a b => by rw [Ext.mk₀_add, Ext.comp_add])) a s
 
 /-- **`Ext^{n+1}(A_U, Hom_R(R, I)) = 0`** for an injective sheaf `I`. -/
 lemma ext_eq_zero_homRegular (I : EtaleModules.{u, 0} R X) [Injective I] (U : X.Etale) (n : ℕ)
-    (e : Ext.{u + 1} (freeYonedaSheaf (Λ := A) U)
+    (e : CategoryTheory.Abelian.Ext.{u + 1} (freeYonedaSheaf (Λ := A) U)
       ((etaleModuleHom (regularModuleU.{u} R) (centralScalars (A := A) (regularModuleU.{u} R))
         X).obj I) (n + 1)) : e = 0 :=
-  ext_eq_zero_of_iso ((etaleModuleHomRegularIso (A := A) X).app I)
+  CategoryTheory.Abelian.ext_eq_zero_of_iso ((etaleModuleHomRegularIso (A := A) X).app I)
     ((rightAcyclic_sections_iff_ext_eq_zero _ U).1
       (isAcyclicEverywhere_restrictScalars' (algebraMap A R) I U) n) e
 
@@ -264,7 +264,7 @@ lemma sum_freeModuleπ_comp_ι (k : ℕ) :
 
 /-- **`Ext^{n+1}(A_U, Hom_R(R^k, I)) = 0`** for an injective sheaf `I`. -/
 lemma ext_eq_zero_homFree (I : EtaleModules.{u, 0} R X) [Injective I] (U : X.Etale) (n k : ℕ)
-    (e : Ext.{u + 1} (freeYonedaSheaf (Λ := A) U)
+    (e : CategoryTheory.Abelian.Ext.{u + 1} (freeYonedaSheaf (Λ := A) U)
       ((etaleModuleHom (freeModuleU.{u} R k) (centralScalars (A := A) (freeModuleU.{u} R k))
         X).obj I) (n + 1)) : e = 0 := by
   have h1 : e = e.comp (Ext.mk₀ (homPrecompApp (A := A) (𝟙 (freeModuleU.{u} R k)) I))
@@ -282,10 +282,10 @@ variable [IsNoetherianRing R]
 finite `R`-module `N`. -/
 theorem ext_eq_zero_etaleModuleHom_of_injective (I : EtaleModules.{u, 0} R X) [Injective I]
     (U : X.Etale) (n : ℕ) (N : ModuleCat.{u + 1} R) [Module.Finite R N]
-    (e : Ext.{u + 1} (freeYonedaSheaf (Λ := A) U)
+    (e : CategoryTheory.Abelian.Ext.{u + 1} (freeYonedaSheaf (Λ := A) U)
       ((etaleModuleHom N (centralScalars (A := A) N) X).obj I) (n + 1)) : e = 0 := by
   let corep := freeYonedaSheafSectionsCorepresentation (Λ := A) U
-  refine ext_eq_zero_of_dimensionShift (freeYonedaSheaf (Λ := A) U)
+  refine CategoryTheory.Abelian.ext_eq_zero_of_dimensionShift (freeYonedaSheaf (Λ := A) U)
     (fun x : {N : ModuleCat.{u + 1} R // Module.Finite R N} =>
       (etaleModuleHom x.val (centralScalars (A := A) x.val) X).obj I) (fun ⟨N, hN⟩ =>
           ?_) n ⟨N, ‹_›⟩ e
@@ -296,7 +296,7 @@ theorem ext_eq_zero_etaleModuleHom_of_injective (I : EtaleModules.{u, 0} R X) [I
   let SR : ShortComplex (ModuleCat.{u + 1} R) := ShortComplex.mk (kernel.ι g) g (kernel.condition g)
   have hSR : SR.ShortExact :=
     { exact := ShortComplex.exact_of_f_is_kernel _ (kernelIsKernel g) }
-  have : IsNoetherian R (freeModuleU.{u} R k) := inferInstance
+  have : _root_.IsNoetherian R (freeModuleU.{u} R k) := inferInstance
   have hK : Module.Finite R ↑(kernel g : ModuleCat.{u + 1} R) :=
     Module.Finite.of_injective (kernel.ι g).hom
     ((ModuleCat.mono_iff_injective _).1 inferInstance)

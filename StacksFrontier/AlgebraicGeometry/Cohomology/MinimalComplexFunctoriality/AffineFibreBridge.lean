@@ -48,15 +48,17 @@ chain. The identification with the derived global sections of [Stacks, Tag 06Z0]
 `AlgebraicGeometry.derivedSectionsBaseIso`.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 open CochainComplex.DerivedExtensionScalars
 
 universe u
 
 namespace AlgebraicGeometry.MinimalComplexFunctoriality
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance 10000] HasDerivedCategory.standard
 
@@ -70,15 +72,15 @@ followed by `AlgebraicGeometry.derivedSectionsBaseIso` and the commutation of th
 of restriction of scalars with cohomology. -/
 def homologySpecIso (n : ℤ) :
     DerivedCategory.homologyFunctor (ModuleCat.{u} K) n ≅
-      (tilde.functor (CommRingCat.of K)).mapDerivedCategory ⋙
-        Stacks.Cohomology.GlobalKunneth.baseSections (Spec (CommRingCat.of K)).toRingedSpace ⋙
+      (AlgebraicGeometry.tilde.functor (CommRingCat.of K)).mapDerivedCategory ⋙
+        Stacks.Cohomology.GlobalKunneth.baseSections (AlgebraicGeometry.Spec (CommRingCat.of K)).toRingedSpace ⋙
           DerivedCategory.homologyFunctor _ n ⋙
-            ModuleCat.restrictScalars (Scheme.ΓSpecIso (CommRingCat.of K)).inv.hom := by
+            ModuleCat.restrictScalars (AlgebraicGeometry.Scheme.ΓSpecIso (CommRingCat.of K)).inv.hom := by
   have := StandardModel.isIso_derivedTildeGlobalSectionsAdjunction_unit (CommRingCat.of K)
   let u : 𝟭 _ ≅ (derivedTilde (CommRingCat.of K) ⋙
-      (DerivedCategoryB.derivedCategoryB (A := (Spec (CommRingCat.of K)).Modules)
-        (SheafOfModules.isQuasicoherent (Spec (CommRingCat.of K)).ringCatSheaf)).ι) ⋙
-      derivedGlobalSectionsOver (𝟙 (Spec (CommRingCat.of K))) :=
+      (DerivedCategoryB.derivedCategoryB (A := (AlgebraicGeometry.Spec (CommRingCat.of K)).Modules)
+        (SheafOfModules.isQuasicoherent (AlgebraicGeometry.Spec (CommRingCat.of K)).ringCatSheaf)).ι) ⋙
+      derivedGlobalSectionsOver (𝟙 (AlgebraicGeometry.Spec (CommRingCat.of K))) :=
     asIso (derivedTildeGlobalSectionsAdjunction (CommRingCat.of K)).val.unit
   exact (Functor.leftUnitor _).symm ≪≫ Functor.isoWhiskerRight u _ ≪≫
     Functor.isoWhiskerRight (Functor.isoWhiskerRight (derivedTildeCompι (CommRingCat.of K)) _ ≪≫
@@ -86,7 +88,7 @@ def homologySpecIso (n : ℤ) :
     Functor.associator _ _ _ ≪≫ Functor.isoWhiskerLeft _ (Functor.associator _ _ _) ≪≫
     Functor.isoWhiskerLeft _ (Functor.isoWhiskerLeft _
       (Stacks.Homology.derivedHomologyIso
-        (ModuleCat.restrictScalars (Scheme.ΓSpecIso (CommRingCat.of K)).inv.hom) n))
+        (ModuleCat.restrictScalars (AlgebraicGeometry.Scheme.ΓSpecIso (CommRingCat.of K)).inv.hom) n))
 
 variable {K} {R : CommRingCat.{u}} (χ : R ⟶ CommRingCat.of K)
 
@@ -97,10 +99,10 @@ variable {K} {R : CommRingCat.{u}} (χ : R ⟶ CommRingCat.of K)
 def homologyFibreIso (n : ℤ) :
     (totalDerivedExtensionScalars.{u, u, u} χ.hom).functor ⋙
         DerivedCategory.homologyFunctor (ModuleCat.{u} K) n ≅
-      (tilde.functor R).mapDerivedCategory ⋙ StandardModel.specDerivedPullback χ ⋙
-        Stacks.Cohomology.GlobalKunneth.baseSections (Spec (CommRingCat.of K)).toRingedSpace ⋙
+      (AlgebraicGeometry.tilde.functor R).mapDerivedCategory ⋙ StandardModel.specDerivedPullback χ ⋙
+        Stacks.Cohomology.GlobalKunneth.baseSections (AlgebraicGeometry.Spec (CommRingCat.of K)).toRingedSpace ⋙
           DerivedCategory.homologyFunctor _ n ⋙
-            ModuleCat.restrictScalars (Scheme.ΓSpecIso (CommRingCat.of K)).inv.hom :=
+            ModuleCat.restrictScalars (AlgebraicGeometry.Scheme.ΓSpecIso (CommRingCat.of K)).inv.hom :=
   Functor.isoWhiskerLeft _ (homologySpecIso K n) ≪≫ (Functor.associator _ _ _).symm ≪≫
     Functor.isoWhiskerRight
       (StandardModel.affinePullbackComparison R (CommRingCat.of K) χ).symm _ ≪≫
@@ -119,15 +121,15 @@ theorem natIso_trans_mapIso_naturality {C D E : Type*} [Category C] [Category D]
   rw [reassoc_of% hn, ← Functor.map_comp, hab, Functor.map_comp]
 
 /-- The fibre functor `M ↦ Hⁿ(RΓ(Spec K, Lt^*(M̃)))`, read as `K`-modules, on `D(𝒪_{Spec R})`. -/
-abbrev fibreHomology (n : ℤ) : DerivedCategory (Spec R).Modules ⥤ ModuleCat.{u} K :=
+abbrev fibreHomology (n : ℤ) : DerivedCategory (AlgebraicGeometry.Spec R).Modules ⥤ ModuleCat.{u} K :=
   StandardModel.specDerivedPullback χ ⋙
-    Stacks.Cohomology.GlobalKunneth.baseSections (Spec (CommRingCat.of K)).toRingedSpace ⋙
+    Stacks.Cohomology.GlobalKunneth.baseSections (AlgebraicGeometry.Spec (CommRingCat.of K)).toRingedSpace ⋙
       DerivedCategory.homologyFunctor _ n ⋙
-        ModuleCat.restrictScalars (Scheme.ΓSpecIso (CommRingCat.of K)).inv.hom
+        ModuleCat.restrictScalars (AlgebraicGeometry.Scheme.ΓSpecIso (CommRingCat.of K)).inv.hom
 
 /-- The identification `Hⁿ(M ⊗ᴸ_R K) ≅ Hⁿ(RΓ(Spec K, Lt^* Ẽ))` for an isomorphism `M̃ ≅ E`. -/
 private def fibreHomologyIso (n : ℤ) {X : DerivedCategory (ModuleCat.{u} R)}
-    {Y : DerivedCategory (Spec R).Modules} (e : (tilde.functor R).mapDerivedCategory.obj X ≅ Y) :
+    {Y : DerivedCategory (AlgebraicGeometry.Spec R).Modules} (e : (AlgebraicGeometry.tilde.functor R).mapDerivedCategory.obj X ≅ Y) :
     (DerivedCategory.homologyFunctor (ModuleCat.{u} K) n).obj
         ((totalDerivedExtensionScalars.{u, u, u} χ.hom).functor.obj X) ≅
       (fibreHomology χ n).obj Y :=
@@ -135,8 +137,8 @@ private def fibreHomologyIso (n : ℤ) {X : DerivedCategory (ModuleCat.{u} R)}
 
 /-- Taking `tilde` of the transpose `homEquiv` of a map `M̃ ⟶ Ñ` gives back that map. -/
 private theorem mapDerivedCategory_homEquiv {M N : DerivedCategory (ModuleCat.{u} R)}
-    (f : (tilde.functor R).mapDerivedCategory.obj M ⟶ (tilde.functor R).mapDerivedCategory.obj N) :
-    (tilde.functor R).mapDerivedCategory.map (StandardModel.homEquiv R M N f) = f :=
+    (f : (AlgebraicGeometry.tilde.functor R).mapDerivedCategory.obj M ⟶ (AlgebraicGeometry.tilde.functor R).mapDerivedCategory.obj N) :
+    (AlgebraicGeometry.tilde.functor R).mapDerivedCategory.map (StandardModel.homEquiv R M N f) = f :=
   (StandardModel.homEquiv R M N).symm_apply_apply _
 
 /-- A map whose image under `F`, composed with an isomorphism, vanishes has vanishing image. -/
@@ -150,12 +152,12 @@ the affine comparison square of [Stacks, Tag 08DW] (2) and the full faithfulness
 `D(K) ⥤ D(𝒪_{Spec K})`. -/
 private theorem specDerivedPullback_map_eq_zero_iff {X X' : DerivedCategory (ModuleCat.{u} R)}
     (a : X ⟶ X') :
-    (StandardModel.specDerivedPullback χ).map ((tilde.functor R).mapDerivedCategory.map a) = 0 ↔
+    (StandardModel.specDerivedPullback χ).map ((AlgebraicGeometry.tilde.functor R).mapDerivedCategory.map a) = 0 ↔
       (totalDerivedExtensionScalars.{u, u, u} χ.hom).functor.map a = 0 := by
-  have h : (StandardModel.specDerivedPullback χ).map ((tilde.functor R).mapDerivedCategory.map a) ≫
+  have h : (StandardModel.specDerivedPullback χ).map ((AlgebraicGeometry.tilde.functor R).mapDerivedCategory.map a) ≫
         (StandardModel.affinePullbackComparison R (CommRingCat.of K) χ).hom.app X' =
       (StandardModel.affinePullbackComparison R (CommRingCat.of K) χ).hom.app X ≫
-        (tilde.functor (CommRingCat.of K)).mapDerivedCategory.map
+        (AlgebraicGeometry.tilde.functor (CommRingCat.of K)).mapDerivedCategory.map
           ((totalDerivedExtensionScalars.{u, u, u} χ.hom).functor.map a) :=
     (StandardModel.affinePullbackComparison R (CommRingCat.of K) χ).hom.naturality a
   constructor
@@ -176,18 +178,18 @@ private theorem specDerivedPullback_map_eq_zero_iff {X X' : DerivedCategory (Mod
 `Hⁿ(ψ k ⊗ᴸ_R K)`. -/
 private theorem eq_zero_of_forall_homology_map_eq_zero (n : ℤ) {ι : Type*}
     {M : DerivedCategory (ModuleCat.{u} R)} {N : ι → DerivedCategory (ModuleCat.{u} R)}
-    {E : DerivedCategory (Spec R).Modules} {F : ι → DerivedCategory (Spec R).Modules}
-    (eM : (tilde.functor R).mapDerivedCategory.obj M ≅ E)
-    (eN : ∀ k, (tilde.functor R).mapDerivedCategory.obj (N k) ≅ F k)
+    {E : DerivedCategory (AlgebraicGeometry.Spec R).Modules} {F : ι → DerivedCategory (AlgebraicGeometry.Spec R).Modules}
+    (eM : (AlgebraicGeometry.tilde.functor R).mapDerivedCategory.obj M ≅ E)
+    (eN : ∀ k, (AlgebraicGeometry.tilde.functor R).mapDerivedCategory.obj (N k) ≅ F k)
     (ψ : ∀ k, M ⟶ N k) (φ : ∀ k, E ⟶ F k)
-    (hψφ : ∀ k, (tilde.functor R).mapDerivedCategory.map (ψ k) ≫ (eN k).hom = eM.hom ≫ φ k)
+    (hψφ : ∀ k, (AlgebraicGeometry.tilde.functor R).mapDerivedCategory.map (ψ k) ≫ (eN k).hom = eM.hom ≫ φ k)
     (h : ∀ c : (fibreHomology χ n).obj E, (∀ k, (fibreHomology χ n).map (φ k) c = 0) → c = 0)
     (c : (DerivedCategory.homologyFunctor (ModuleCat.{u} K) n).obj
       ((totalDerivedExtensionScalars.{u, u, u} χ.hom).functor.obj M))
     (hc : ∀ k, (DerivedCategory.homologyFunctor (ModuleCat.{u} K) n).map
       ((totalDerivedExtensionScalars.{u, u, u} χ.hom).functor.map (ψ k)) c = 0) : c = 0 := by
-  let Θ : ∀ {X : DerivedCategory (ModuleCat.{u} R)} {Y : DerivedCategory (Spec R).Modules}
-      (_ : (tilde.functor R).mapDerivedCategory.obj X ≅ Y),
+  let Θ : ∀ {X : DerivedCategory (ModuleCat.{u} R)} {Y : DerivedCategory (AlgebraicGeometry.Spec R).Modules}
+      (_ : (AlgebraicGeometry.tilde.functor R).mapDerivedCategory.obj X ≅ Y),
       (DerivedCategory.homologyFunctor (ModuleCat.{u} K) n).obj
           ((totalDerivedExtensionScalars.{u, u, u} χ.hom).functor.obj X) ≅
         (fibreHomology χ n).obj Y := fun {X _} e =>
@@ -213,36 +215,36 @@ most one and is reached by a map `𝒪[0] ⟶ E k` whose derived pullback is non
 
 Here `𝒪[0]` is `R̃` in degree `0`. -/
 theorem exists_map_derivedPullback_ne_zero (hK : IsField K)
-    (E : DerivedCategory (Spec R).Modules)
-    (hE : Stacks.Cohomology.PerfectComplexes.IsPerfect (X := (Spec R).toRingedSpace) E)
-    (hEq : ∀ n : ℤ, ((DerivedCategory.homologyFunctor (Spec R).Modules n).obj E).IsQuasicoherent)
-    {ι : Type u} [Finite ι] (F : ι → DerivedCategory (Spec R).Modules)
-    (hF : ∀ k, Stacks.Cohomology.PerfectComplexes.IsPerfect (X := (Spec R).toRingedSpace) (F k))
+    (E : DerivedCategory (AlgebraicGeometry.Spec R).Modules)
+    (hE : Stacks.Cohomology.PerfectComplexes.IsPerfect (X := (AlgebraicGeometry.Spec R).toRingedSpace) E)
+    (hEq : ∀ n : ℤ, ((DerivedCategory.homologyFunctor (AlgebraicGeometry.Spec R).Modules n).obj E).IsQuasicoherent)
+    {ι : Type u} [Finite ι] (F : ι → DerivedCategory (AlgebraicGeometry.Spec R).Modules)
+    (hF : ∀ k, Stacks.Cohomology.PerfectComplexes.IsPerfect (X := (AlgebraicGeometry.Spec R).toRingedSpace) (F k))
     (hFq : ∀ k (n : ℤ),
-      ((DerivedCategory.homologyFunctor (Spec R).Modules n).obj (F k)).IsQuasicoherent)
+      ((DerivedCategory.homologyFunctor (AlgebraicGeometry.Spec R).Modules n).obj (F k)).IsQuasicoherent)
     (φ : ∀ k, E ⟶ F k)
     (h1 : ∀ c : (fibreHomology χ 1).obj E, (∀ k, (fibreHomology χ 1).map (φ k) c = 0) → c = 0)
     (hdim : ∀ k, Module.finrank K ((fibreHomology χ 0).obj (F k)) ≤ 1)
-    (hz : ∀ k, ∃ z : (tilde.functor R).mapDerivedCategory.obj
+    (hz : ∀ k, ∃ z : (AlgebraicGeometry.tilde.functor R).mapDerivedCategory.obj
         (DerivedCategory.Q.obj (StacksDraft.Perfect.FibreCycleLift.unitComplex R)) ⟶ F k,
       (StandardModel.specDerivedPullback χ).map z ≠ 0)
     (hne : Nontrivial ((fibreHomology χ 0).obj E)) :
-    ∃ y : (tilde.functor R).mapDerivedCategory.obj
+    ∃ y : (AlgebraicGeometry.tilde.functor R).mapDerivedCategory.obj
         (DerivedCategory.Q.obj (StacksDraft.Perfect.FibreCycleLift.unitComplex R)) ⟶ E,
       (StandardModel.specDerivedPullback χ).map y ≠ 0 := by
   let : Field K := hK.toField
   classical
   obtain ⟨M, ⟨eM⟩⟩ := StandardModel.exists_iso_mapDerivedCategory R E hEq
   choose N eN' using fun k => StandardModel.exists_iso_mapDerivedCategory R (F k) (hFq k)
-  let eN : ∀ k, (tilde.functor R).mapDerivedCategory.obj (N k) ≅ F k := fun k => (eN' k).some
+  let eN : ∀ k, (AlgebraicGeometry.tilde.functor R).mapDerivedCategory.obj (N k) ≅ F k := fun k => (eN' k).some
   have hM : StacksDraft.Perfect.IsPerfect M := (isPerfect_tilde_iff M).1
-    (Stacks.Cohomology.PerfectComplexTriangles.isPerfect_of_iso (X := (Spec R).toRingedSpace)
+    (Stacks.Cohomology.PerfectComplexTriangles.isPerfect_of_iso (X := (AlgebraicGeometry.Spec R).toRingedSpace)
       eM.symm hE)
   have hN : ∀ k, StacksDraft.Perfect.IsPerfect (N k) := fun k => (isPerfect_tilde_iff (N k)).1
-    (Stacks.Cohomology.PerfectComplexTriangles.isPerfect_of_iso (X := (Spec R).toRingedSpace)
+    (Stacks.Cohomology.PerfectComplexTriangles.isPerfect_of_iso (X := (AlgebraicGeometry.Spec R).toRingedSpace)
       (eN k).symm (hF k))
   let ψ : ∀ k, M ⟶ N k := fun k => StandardModel.homEquiv R M (N k) (eM.hom ≫ φ k ≫ (eN k).inv)
-  have hψE : ∀ k, (tilde.functor R).mapDerivedCategory.map (ψ k) ≫ (eN k).hom = eM.hom ≫ φ k :=
+  have hψE : ∀ k, (AlgebraicGeometry.tilde.functor R).mapDerivedCategory.map (ψ k) ≫ (eN k).hom = eM.hom ≫ φ k :=
     fun k => by
       rw [mapDerivedCategory_homEquiv]
       simp
@@ -263,10 +265,11 @@ theorem exists_map_derivedPullback_ne_zero (hK : IsField K)
   obtain ⟨y, hy⟩ := StacksDraft.Perfect.FibreCycleLift.exists_unit_map_derived_ne_zero χ.hom
     (totalDerivedExtensionScalars.{u, u, u} χ.hom) M hM N hN ψ
     (eq_zero_of_forall_homology_map_eq_zero χ 1 eM eN ψ φ hψE h1) hdim' hz' hne'
-  refine ⟨(tilde.functor R).mapDerivedCategory.map y ≫ eM.hom,
+  refine ⟨(AlgebraicGeometry.tilde.functor R).mapDerivedCategory.map y ≫ eM.hom,
     fun h0 => hy ((specDerivedPullback_map_eq_zero_iff χ y).1 ?_)⟩
   exact map_eq_zero_of_map_comp_isIso _ _ _ h0
 
 end AlgebraicGeometry.MinimalComplexFunctoriality
 
 end
+end Stacks

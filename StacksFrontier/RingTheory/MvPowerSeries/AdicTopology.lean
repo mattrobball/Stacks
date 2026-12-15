@@ -60,11 +60,13 @@ maximal ideal of the target; this is how the induction on the number of variable
 through `MvPowerSeries.finSuccEquiv`.
 -/
 
+namespace Stacks
 @[expose] public section
 
 open IsLocalRing
 
 namespace PowerSeries
+open scoped _root_.PowerSeries
 
 variable {A : Type*} [CommRing A]
 
@@ -72,8 +74,8 @@ variable {A : Type*} [CommRing A]
 below `n` lie in `I`. -/
 theorem mem_map_C_sup_span_X_pow_iff (I : Ideal A) :
     ∀ (n : ℕ) (φ : PowerSeries A),
-      φ ∈ I.map (PowerSeries.C : A →+* PowerSeries A) ⊔ Ideal.span {(X : PowerSeries A) ^ n} ↔
-        ∀ j < n, coeff j φ ∈ I := by
+      φ ∈ I.map (PowerSeries.C : A →+* PowerSeries A) ⊔ Ideal.span {(_root_.PowerSeries.X : PowerSeries A) ^ n} ↔
+        ∀ j < n, _root_.PowerSeries.coeff j φ ∈ I := by
   intro n
   induction n with
   | zero => simp
@@ -81,14 +83,14 @@ theorem mem_map_C_sup_span_X_pow_iff (I : Ideal A) :
     intro φ
     refine ⟨fun h j hj => ?_, fun h => ?_⟩
     · obtain ⟨α, hα, β, hβ, rfl⟩ := Submodule.mem_sup.1 h
-      have hβj : coeff j β = 0 := (X_pow_dvd_iff.1 (Ideal.mem_span_singleton.1 hβ)) j hj
+      have hβj : _root_.PowerSeries.coeff j β = 0 := (_root_.PowerSeries.X_pow_dvd_iff.1 (Ideal.mem_span_singleton.1 hβ)) j hj
       simpa [hβj] using MvPowerSeries.coeff_mem_of_mem_map_C hα (Finsupp.single () j)
-    · obtain ⟨ρ, hρ⟩ : (X : PowerSeries A) ∣ (φ - PowerSeries.C (coeff 0 φ)) := by
-        rw [X_dvd_iff]
+    · obtain ⟨ρ, hρ⟩ : (_root_.PowerSeries.X : PowerSeries A) ∣ (φ - PowerSeries.C (_root_.PowerSeries.coeff 0 φ)) := by
+        rw [_root_.PowerSeries.X_dvd_iff]
         simp
-      have hφ : φ = PowerSeries.C (coeff 0 φ) + X * ρ := by rw [← hρ]; ring
-      have hρc : ∀ j < n, coeff j ρ ∈ I := fun j hj => by
-        have hc : coeff (j + 1) φ = coeff j ρ := by rw [hφ]; simp [coeff_succ_X_mul]
+      have hφ : φ = PowerSeries.C (_root_.PowerSeries.coeff 0 φ) + _root_.PowerSeries.X * ρ := by rw [← hρ]; ring
+      have hρc : ∀ j < n, _root_.PowerSeries.coeff j ρ ∈ I := fun j hj => by
+        have hc : _root_.PowerSeries.coeff (j + 1) φ = _root_.PowerSeries.coeff j ρ := by rw [hφ]; simp [_root_.PowerSeries.coeff_succ_X_mul]
         exact hc ▸ h (j + 1) (by omega)
       obtain ⟨α, hα, β, hβ, hαβ⟩ := Submodule.mem_sup.1 ((ih ρ).2 hρc)
       obtain ⟨γ, hγ⟩ := Ideal.mem_span_singleton.1 hβ
@@ -107,13 +109,13 @@ theorem maximalIdeal_eq_map_C_sup_span_X :
       (maximalIdeal A).map (PowerSeries.C : A →+* PowerSeries A) ⊔
         Ideal.span {(PowerSeries.X : PowerSeries A)} := by
   refine le_antisymm (fun φ hφ => ?_) (sup_le ?_ ?_)
-  · have hc : constantCoeff φ ∈ maximalIdeal A := by
+  · have hc : _root_.PowerSeries.constantCoeff φ ∈ maximalIdeal A := by
       rw [mem_maximalIdeal, mem_nonunits_iff]
       intro hu
       exact (mem_maximalIdeal _).1 hφ (PowerSeries.isUnit_iff_constantCoeff.2 hu)
-    have h1 : φ - PowerSeries.C (constantCoeff φ) ∈
+    have h1 : φ - PowerSeries.C (_root_.PowerSeries.constantCoeff φ) ∈
         Ideal.span {(PowerSeries.X : PowerSeries A)} :=
-      Ideal.mem_span_singleton.2 (X_dvd_iff.2 (by simp))
+      Ideal.mem_span_singleton.2 (_root_.PowerSeries.X_dvd_iff.2 (by simp))
     simpa using Submodule.add_mem_sup
       (Ideal.mem_map_of_mem (PowerSeries.C : A →+* PowerSeries A) hc) h1
   · rw [Ideal.map_le_iff_le_comap]
@@ -137,7 +139,7 @@ theorem map_C_pow_sup_span_X_pow_le_maximalIdeal_pow (n : ℕ) :
 every `m ≤ n`. -/
 theorem coeff_mem_pow_maximalIdeal {m n j : ℕ} (hj : j < n) (hmn : m ≤ n)
     {φ : PowerSeries A} (hφ : φ ∈ maximalIdeal (PowerSeries A) ^ (n + n)) :
-    coeff j φ ∈ maximalIdeal A ^ m := by
+    _root_.PowerSeries.coeff j φ ∈ maximalIdeal A ^ m := by
   have hle : maximalIdeal (PowerSeries A) ^ (n + n) ≤
       (maximalIdeal A ^ n).map (PowerSeries.C : A →+* PowerSeries A) ⊔
         Ideal.span {(PowerSeries.X : PowerSeries A) ^ n} := by
@@ -150,19 +152,19 @@ ring. -/
 private theorem exists_coeff_sub_mem_pow [IsPrecomplete (maximalIdeal A) A]
     {f : ℕ → PowerSeries A}
     (hf : ∀ m n, m ≤ n → f m - f n ∈ maximalIdeal (PowerSeries A) ^ m) (j : ℕ) :
-    ∃ L : A, ∀ n, j < n → coeff j (f (n + n)) - L ∈ maximalIdeal A ^ n := by
+    ∃ L : A, ∀ n, j < n → _root_.PowerSeries.coeff j (f (n + n)) - L ∈ maximalIdeal A ^ n := by
   have hcau : ∀ {p q : ℕ}, p ≤ q →
-      coeff j (f ((p + j + 1) + (p + j + 1))) ≡ coeff j (f ((q + j + 1) + (q + j + 1)))
+      _root_.PowerSeries.coeff j (f ((p + j + 1) + (p + j + 1))) ≡ _root_.PowerSeries.coeff j (f ((q + j + 1) + (q + j + 1)))
         [SMOD (maximalIdeal A ^ p • ⊤ : Submodule A A)] := fun {p q} hpq => by
     rw [SModEq.sub_mem]
     simpa using coeff_mem_pow_maximalIdeal (A := A) (m := p) (n := p + j + 1) (j := j)
       (by omega) (by omega) (hf _ _ (by omega))
   obtain ⟨L, hL⟩ := IsPrecomplete.prec (I := maximalIdeal A) (M := A) inferInstance
-    (f := fun c => coeff j (f ((c + j + 1) + (c + j + 1)))) hcau
+    (f := fun c => _root_.PowerSeries.coeff j (f ((c + j + 1) + (c + j + 1)))) hcau
   refine ⟨L, fun n hjn => ?_⟩
-  have h1 : coeff j (f ((n + j + 1) + (n + j + 1))) - L ∈ maximalIdeal A ^ n := by
+  have h1 : _root_.PowerSeries.coeff j (f ((n + j + 1) + (n + j + 1))) - L ∈ maximalIdeal A ^ n := by
     simpa [SModEq.sub_mem] using hL n
-  have h2 : coeff j (f (n + n)) - coeff j (f ((n + j + 1) + (n + j + 1))) ∈
+  have h2 : _root_.PowerSeries.coeff j (f (n + n)) - _root_.PowerSeries.coeff j (f ((n + j + 1) + (n + j + 1))) ∈
       maximalIdeal A ^ n := by
     simpa using coeff_mem_pow_maximalIdeal (A := A) (m := n) (n := n) (j := j) hjn le_rfl
       (hf _ _ (by omega))
@@ -189,6 +191,7 @@ theorem isAdicComplete_maximalIdeal [IsNoetherianRing A]
 end PowerSeries
 
 namespace MvPowerSeries
+open scoped _root_.MvPowerSeries
 
 /-- A power series ring in finitely many variables over a Noetherian complete local ring is
 complete for its own maximal-ideal-adic topology. -/
@@ -274,6 +277,7 @@ theorem exists_finset_subset_maximalIdeal_pow (d : ℕ) :
       exact mem_pow_maximalIdeal_of_ringEquiv e (hle hsum)
 
 namespace WithPiTopology
+open scoped _root_.MvPowerSeries.WithPiTopology
 
 /-- Over a discrete local ring, every power of the maximal ideal of `MvPowerSeries (Fin d) A`
 is open for the product topology. -/
@@ -346,10 +350,11 @@ topologies. -/
 theorem RingHom.continuous_adic_of_isLocalHom {R S : Type*} [CommRing R] [CommRing S]
     [IsLocalRing R] [IsLocalRing S] (f : R →+* S) [IsLocalHom f] :
     @Continuous R S (maximalIdeal R).adicTopology (maximalIdeal S).adicTopology f :=
-  (f.continuous_adic_iff _ _).2 ⟨1, le_rfl, fun x hx =>
+  ((continuous_adic_iff f _ _)).2 ⟨1, le_rfl, fun x hx =>
     map_maximalIdeal_le f (Ideal.mem_map_of_mem f (by simpa using hx))⟩
 
 namespace PowerSeries
+open scoped _root_.PowerSeries
 
 /-- Two ring maps out of a one-variable power series ring agreeing on constants and on the
 variable, with nilpotent image of the variable, are equal. -/
@@ -374,6 +379,7 @@ theorem hom_ext_of_isNilpotent
 end PowerSeries
 
 namespace MvPowerSeries
+open scoped _root_.MvPowerSeries
 
 /-- Two ring maps out of a power series ring in finitely many variables agreeing on constants
 and on the variables, with nilpotent images of the variables, are equal. -/
@@ -427,3 +433,4 @@ theorem hom_ext_of_isNilpotent
 end MvPowerSeries
 
 end
+end Stacks

@@ -55,11 +55,13 @@ kernel and the cokernel of the counit are killed by `R` (**Stacks 0779** (2)).
 
 @[expose] public noncomputable section
 
+namespace Stacks
 open CategoryTheory CategoryTheory.Limits
 
 universe v₁ v₂ u₁ u₂
 
 namespace CategoryTheory.ObjectProperty
+open scoped _root_.CategoryTheory.ObjectProperty
 
 variable {C : Type u₁} [Category.{v₁} C] {D : Type u₂} [Category.{v₂} D]
 
@@ -155,9 +157,9 @@ theorem coreflectorOfLeftAdjointLift_counit_comp {M F : C} (hM : IsIso (adj.coun
 `M ⟶ G (R F)` is composed with the counit at `F`, and a map `ψ : M ⟶ F` is sent to
 `ε_M⁻¹ ≫ G (R ψ)`. -/
 def coreflectorOfLeftAdjointHomEquiv (M : P.FullSubcategory) (F : L.FullSubcategory) :
-    ((ιOfLE hPL).obj M ⟶ F) ≃ (M ⟶ (coreflectorOfLeftAdjoint G R P L hA).obj F) where
-  toFun ψ := homMk (coreflectorOfLeftAdjointLift adj (hB M.obj M.property) ψ.hom)
-  invFun φ := homMk ((φ.hom : M.obj ⟶ G.obj (R.obj F.obj)) ≫ adj.counit.app F.obj)
+    ((CategoryTheory.ObjectProperty.ιOfLE hPL).obj M ⟶ F) ≃ (M ⟶ (coreflectorOfLeftAdjoint G R P L hA).obj F) where
+  toFun ψ := CategoryTheory.ObjectProperty.homMk (coreflectorOfLeftAdjointLift adj (hB M.obj M.property) ψ.hom)
+  invFun φ := CategoryTheory.ObjectProperty.homMk ((φ.hom : M.obj ⟶ G.obj (R.obj F.obj)) ≫ adj.counit.app F.obj)
   left_inv ψ := InducedCategory.hom_ext
     (coreflectorOfLeftAdjointLift_comp_counit adj (hB M.obj M.property) ψ.hom)
   right_inv φ := InducedCategory.hom_ext
@@ -166,7 +168,7 @@ def coreflectorOfLeftAdjointHomEquiv (M : P.FullSubcategory) (F : L.FullSubcateg
 /-- **The coreflection of Stacks 0778**, abstractly: `F ↦ G (R F)` is right adjoint to the
 inclusion `P ⊆ L`. -/
 def coreflectorOfLeftAdjointAdjunction :
-    ιOfLE hPL ⊣ coreflectorOfLeftAdjoint G R P L hA :=
+    CategoryTheory.ObjectProperty.ιOfLE hPL ⊣ coreflectorOfLeftAdjoint G R P L hA :=
   Adjunction.mkOfHomEquiv
     { homEquiv := coreflectorOfLeftAdjointHomEquiv adj hPL hA hB
       homEquiv_naturality_left_symm := by
@@ -187,7 +189,7 @@ theorem coreflectorOfLeftAdjointAdjunction_counit_app_hom (F : L.FullSubcategory
 
 /-- **The coreflector fixes `P`**: its composite with the inclusion is the identity. -/
 def coreflectorOfLeftAdjointCompIso :
-    ιOfLE hPL ⋙ coreflectorOfLeftAdjoint G R P L hA ≅ 𝟭 P.FullSubcategory :=
+    CategoryTheory.ObjectProperty.ιOfLE hPL ⋙ coreflectorOfLeftAdjoint G R P L hA ≅ 𝟭 P.FullSubcategory :=
   (asIso (coreflectorOfLeftAdjointAdjunction adj hPL hA hB).unit).symm
 
 include adj in
@@ -204,3 +206,4 @@ theorem isZero_coreflectorOfLeftAdjoint_obj_iff [Preadditive C] [Preadditive D]
   exact (R.map_isZero h).of_iso (asIso (adj.unit.app (R.obj F.obj)))
 
 end CategoryTheory.ObjectProperty
+end Stacks

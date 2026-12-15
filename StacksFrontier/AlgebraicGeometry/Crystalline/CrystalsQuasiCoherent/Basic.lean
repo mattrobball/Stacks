@@ -55,13 +55,14 @@ powers; this lets the polynomial variables lie in an arbitrary universe.
 * [Stacks Project, Equation 60.17.0.2, Tag 07J9](https://stacks.math.columbia.edu/tag/07J9)
 -/
 
+namespace Stacks
 @[expose] public section
 
 universe u v w
 
 namespace Crystalline
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory CategoryTheory.Limits
 
 /-- The composite of the two limit comparisons of
 `Crystalline.dividedPowerDifferentialsCompletionComparison`, from the `p`-adic completion of the
@@ -359,3 +360,4 @@ public noncomputable def pAdicCompletedDividedPowerDifferentialsEquivCompletion
 end Crystalline
 
 end
+end Stacks

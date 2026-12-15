@@ -66,7 +66,7 @@ theorem isFiniteLocallyFreeOfRank_cohomology_one_of_specTarget {A : Type u} [Com
   obtain ⟨hflat, hlfp, -⟩ := (Stacks.Curves.hasAtWorstNodalFibresOfDimensionOne_iff f).mpr hf
   have : Flat f := hflat
   have : LocallyOfFinitePresentation f := hlfp
-  have : GeometricallyReduced f := geometricallyReduced_of_isAtWorstNodal f hf
+  have : AlgebraicGeometry.GeometricallyReduced f := geometricallyReduced_of_isAtWorstNodal f hf
   set O : X.Modules := SheafOfModules.unit X.ringCatSheaf
   obtain ⟨I, hI, hlin, U, hU, hUaff, haff⟩ := exists_finiteAffineCover_of_isProper f
   have hfib : ∀ (p : Ideal A) [p.IsPrime], Function.Bijective (Stacks.Cech.globalRingHom
@@ -76,7 +76,7 @@ theorem isFiniteLocallyFreeOfRank_cohomology_one_of_specTarget {A : Type u} [Com
         p.ResidueField _)
   have hvan : ∀ (p : Ideal A) [p.IsPrime] (j : ℕ), 2 ≤ j → Subsingleton
       (((moduleGlobalSections
-        (pullback f (Spec.map (CommRingCat.ofHom (algebraMap A p.ResidueField))))).rightDerived
+        (Limits.pullback f (Spec.map (CommRingCat.ofHom (algebraMap A p.ResidueField))))).rightDerived
           j).obj ((Scheme.Modules.pullback
             (pullback.fst f (Spec.map (CommRingCat.ofHom (algebraMap A p.ResidueField))))).obj
               O)) := by
@@ -87,8 +87,8 @@ theorem isFiniteLocallyFreeOfRank_cohomology_one_of_specTarget {A : Type u} [Com
     have hdim := topologicalKrullDim_fiber_le_one (pullback.snd f g) hnod
     have : ((Scheme.Modules.pullback (pullback.fst f g)).obj O).IsQuasicoherent :=
       Stacks.AlgebraicGeometry.AffineBaseChange.isQuasicoherent_pullback _ O
-    let := HasDerivedCategory.standard (pullback f g).Modules
-    let := HasDerivedCategory.standard (ModuleCat.{u} Γ(pullback f g, ⊤))
+    let := HasDerivedCategory.standard (Limits.pullback f g).Modules
+    let := HasDerivedCategory.standard (ModuleCat.{u} Γ(Limits.pullback f g, ⊤))
     have hz := Stacks.AlgebraicGeometry.TopDegreeBaseChange.isZero_cohomology_of_affine_base
       (d := 1) (pullback.snd f g) hdim ((Scheme.Modules.pullback (pullback.fst f g)).obj O)
       (j : ℤ) (by omega)
@@ -205,7 +205,7 @@ Then `R¹f_*𝒪_X` is finite locally free of rank `r` on the small Zariski site
 theorem isFiniteLocallyFreeOfRank_rightDerived_one_of_forall_genus (f : X ⟶ S) [IsProper f]
     [GeometricallyConnected f] (hf : IsAtWorstNodalOfRelativeDimensionOne f) (r : ℕ)
     (hr : ∀ s : S, genus (f.fiberToSpecResidueField s) = r) :
-    RingedSite.IsFiniteLocallyFreeOfRank S.zariskiRingedSite
+    RingedSite.IsFiniteLocallyFreeOfRank (Scheme.zariskiRingedSite S)
       (((Scheme.Modules.pushforward f).rightDerived 1).obj
         (SheafOfModules.unit X.ringCatSheaf)) r :=
   (isFiniteLocallyFreeOfRank_rightDerived_one f hf r

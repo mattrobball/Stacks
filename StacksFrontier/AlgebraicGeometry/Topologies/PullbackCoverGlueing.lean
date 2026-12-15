@@ -90,7 +90,7 @@ composite presented as a named morphism `k` together with an equation `l ≫ j =
 This is `Stacks.Sites.restrictFunctorIsoPullback_comp` with the congruence isomorphisms of
 `restrictFunctor` and of `pullback` folded in, and it is the object half of the statement that
 `restrictFunctorIsoPullback` is a morphism of pseudofunctors. -/
-theorem restrictFunctorIsoPullback_comp_of_eq (l : Y' ⟶ Y) (j : Y ⟶ X) (k : Y' ⟶ X)
+theorem _root_.Stacks.AlgebraicGeometry.Scheme.Modules.restrictFunctorIsoPullback_comp_of_eq (l : Y' ⟶ Y) (j : Y ⟶ X) (k : Y' ⟶ X)
     (hk : l ≫ j = k) [IsOpenImmersion l] [IsOpenImmersion j] [IsOpenImmersion k]
     (M : X.Modules) :
     (restrictFunctorCongr hk).inv.app M ≫ (restrictFunctorComp l j).hom.app M ≫
@@ -105,33 +105,33 @@ theorem restrictFunctorIsoPullback_comp_of_eq (l : Y' ⟶ Y) (j : Y ⟶ X) (k : 
 
 /-- The comparison `restrictFunctorIsoPullback` identifies the morphisms of the restrictions of
 `M` and `N` along an open immersion `f` with the morphisms of their pullbacks along `f`. -/
-noncomputable def restrictHomEquivPullbackHom (f : Y ⟶ X) [IsOpenImmersion f] (M N : X.Modules) :
+noncomputable def _root_.Stacks.AlgebraicGeometry.Scheme.Modules.restrictHomEquivPullbackHom (f : Y ⟶ X) [IsOpenImmersion f] (M N : X.Modules) :
     ((restrictFunctor f).obj M ⟶ (restrictFunctor f).obj N) ≃
       ((pullback f).obj M ⟶ (pullback f).obj N) :=
   ((restrictFunctorIsoPullback f).app M).homCongr ((restrictFunctorIsoPullback f).app N)
 
 /-- `restrictHomEquivPullbackHom` is conjugation by the comparison. -/
-theorem restrictHomEquivPullbackHom_apply (f : Y ⟶ X) [IsOpenImmersion f] (M N : X.Modules)
+theorem _root_.Stacks.AlgebraicGeometry.Scheme.Modules.restrictHomEquivPullbackHom_apply (f : Y ⟶ X) [IsOpenImmersion f] (M N : X.Modules)
     (χ : (restrictFunctor f).obj M ⟶ (restrictFunctor f).obj N) :
-    restrictHomEquivPullbackHom f M N χ =
+    Stacks.AlgebraicGeometry.Scheme.Modules.restrictHomEquivPullbackHom f M N χ =
       (restrictFunctorIsoPullback f).inv.app M ≫ χ ≫
         (restrictFunctorIsoPullback f).hom.app N :=
   rfl
 
 /-- `restrictHomEquivPullbackHom` is conjugation by the comparison, in the other direction. -/
-theorem restrictHomEquivPullbackHom_symm_apply (f : Y ⟶ X) [IsOpenImmersion f] (M N : X.Modules)
+theorem _root_.Stacks.AlgebraicGeometry.Scheme.Modules.restrictHomEquivPullbackHom_symm_apply (f : Y ⟶ X) [IsOpenImmersion f] (M N : X.Modules)
     (θ : (pullback f).obj M ⟶ (pullback f).obj N) :
-    (restrictHomEquivPullbackHom f M N).symm θ =
+    (Stacks.AlgebraicGeometry.Scheme.Modules.restrictHomEquivPullbackHom f M N).symm θ =
       (restrictFunctorIsoPullback f).hom.app M ≫ θ ≫
         (restrictFunctorIsoPullback f).inv.app N :=
   rfl
 
 /-- The bijection `restrictHomEquivPullbackHom` carries the restriction of a morphism `M ⟶ N` to
 its pullback: on morphisms coming from `X` it is the naturality of the comparison. -/
-theorem restrictHomEquivPullbackHom_restrictFunctor_map (f : Y ⟶ X) [IsOpenImmersion f]
+theorem _root_.Stacks.AlgebraicGeometry.Scheme.Modules.restrictHomEquivPullbackHom_restrictFunctor_map (f : Y ⟶ X) [IsOpenImmersion f]
     (M N : X.Modules) (φ : M ⟶ N) :
-    restrictHomEquivPullbackHom f M N ((restrictFunctor f).map φ) = (pullback f).map φ := by
-  rw [restrictHomEquivPullbackHom_apply, (restrictFunctorIsoPullback f).hom.naturality φ,
+    Stacks.AlgebraicGeometry.Scheme.Modules.restrictHomEquivPullbackHom f M N ((restrictFunctor f).map φ) = (pullback f).map φ := by
+  rw [Stacks.AlgebraicGeometry.Scheme.Modules.restrictHomEquivPullbackHom_apply, (restrictFunctorIsoPullback f).hom.naturality φ,
     Iso.inv_hom_id_app_assoc]
 
 end Comparison
@@ -169,8 +169,8 @@ theorem restrictFunctorIsoPullback_hom_app_comp_canStep (l : Y' ⟶ Y) (j : Y �
   have hcs := canHom_comp_canStep l j k hk θ
   rw [canHom, canHom] at hcs
   simp only [Category.assoc] at hcs
-  rw [← restrictFunctorIsoPullback_comp_of_eq l j k hk M,
-    ← restrictFunctorIsoPullback_comp_of_eq l j k hk N]
+  rw [← AlgebraicGeometry.Scheme.Modules.restrictFunctorIsoPullback_comp_of_eq l j k hk M,
+    ← AlgebraicGeometry.Scheme.Modules.restrictFunctorIsoPullback_comp_of_eq l j k hk N]
   simp only [Category.assoc, Iso.hom_inv_id_app_assoc, Iso.inv_hom_id_app_assoc,
     ← Functor.map_comp_assoc]
   simp only [Iso.inv_hom_id_app, Category.comp_id]
@@ -185,11 +185,11 @@ it says that the agreement of local morphisms of pullbacks over the overlaps, st
 `exists_restrictFunctor_map_eq_of_restrictHomLEComp` asks for. -/
 theorem restrictHomLEComp_restrictHomEquivPullbackHom_symm {W Z : X.Opens} (h : Z ≤ W)
     (θ : (Scheme.Modules.pullback W.ι).obj M ⟶ (Scheme.Modules.pullback W.ι).obj N) :
-    restrictHomLEComp h ((restrictHomEquivPullbackHom W.ι M N).symm θ) =
-      (restrictHomEquivPullbackHom Z.ι M N).symm
+    restrictHomLEComp h ((AlgebraicGeometry.Scheme.Modules.restrictHomEquivPullbackHom W.ι M N).symm θ) =
+      (AlgebraicGeometry.Scheme.Modules.restrictHomEquivPullbackHom Z.ι M N).symm
         (canStep (X.homOfLE h) W.ι Z.ι (X.homOfLE_ι h) θ) := by
   rw [restrictHomLEComp]
-  simp only [restrictHomEquivPullbackHom_symm_apply]
+  simp only [AlgebraicGeometry.Scheme.Modules.restrictHomEquivPullbackHom_symm_apply]
   rw [reassoc_of% (restrictFunctorIsoPullback_hom_app_comp_canStep M N (X.homOfLE h) W.ι Z.ι
       (X.homOfLE_ι h) θ), Iso.hom_inv_id_app, Category.comp_id]
 
@@ -221,11 +221,11 @@ theorem exists_pullback_map_eq_of_cover {ι : Type u} (U : ι → X.Opens)
         = canStep (X.homOfLE (hZ₂ a b)) (U b).ι (Z a b).ι (X.homOfLE_ι (hZ₂ a b)) (η b)) :
     ∃ φ : M ⟶ N, ∀ a, (Scheme.Modules.pullback (U a).ι).map φ = η a := by
   obtain ⟨φ, hφ⟩ := exists_restrictFunctor_map_eq_of_restrictHomLEComp U hU
-    (fun a => (restrictHomEquivPullbackHom (U a).ι M N).symm (η a)) Z hZ₁ hZ₂ hZ fun a b => by
+    (fun a => (AlgebraicGeometry.Scheme.Modules.restrictHomEquivPullbackHom (U a).ι M N).symm (η a)) Z hZ₁ hZ₂ hZ fun a b => by
       rw [restrictHomLEComp_restrictHomEquivPullbackHom_symm,
         restrictHomLEComp_restrictHomEquivPullbackHom_symm, hagree a b]
   refine ⟨φ, fun a => ?_⟩
-  rw [← restrictHomEquivPullbackHom_restrictFunctor_map (U a).ι M N φ, hφ a,
+  rw [← AlgebraicGeometry.Scheme.Modules.restrictHomEquivPullbackHom_restrictFunctor_map (U a).ι M N φ, hφ a,
     Equiv.apply_symm_apply]
 
 end Glue

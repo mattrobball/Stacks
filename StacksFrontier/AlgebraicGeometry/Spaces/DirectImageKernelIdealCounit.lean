@@ -57,17 +57,19 @@ is left to be inferred from the term.
   its two forms.
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 open Stacks.Sheaves.ToposPullback Stacks.Sheaves.ToposPushforward
 open Stacks.Sheaves.RingedToposModules
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
   {X Y : AlgebraicSpaces B S hS}
 
 /-- **The counit of `f⁻¹ ⊣ f_*` at `𝒪_X`, pushed forward.**  The homomorphism
@@ -110,3 +112,4 @@ theorem ringUnit_comp_directImageRingCounit (f : X ⟶ Y) :
 end AlgebraicGeometry.Space
 
 end
+end Stacks

@@ -35,9 +35,10 @@ invertible module on an integral scheme has a regular meromorphic section.
 * [Stacks Project, Tag 02OX](https://stacks.math.columbia.edu/tag/02OX)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory Opposite TopologicalSpace
+open _root_.CategoryTheory Opposite _root_.TopologicalSpace
 
 universe u
 
@@ -54,6 +55,7 @@ theorem unitHomEquiv_symm_val_app_apply {C : Type u} [SmallCategory C]
 end CategoryTheory.SheafOfModules
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- The sections of an isomorphism of sheaves of rings over a fixed open set are injective. -/
 theorem injective_ringSheafIso_hom_app {Y : TopCat.{u}}
@@ -66,7 +68,7 @@ theorem injective_ringSheafIso_hom_app {Y : TopCat.{u}}
       ((sheafToPresheaf (Opens.grothendieckTopology Y) RingCat.{u}).map e.hom) V
   exact (ConcreteCategory.bijective_of_isIso (e.hom.hom.app V)).1
 
-variable (X : Scheme.{u}) [IsIntegral X] (F : X.Modules)
+variable (X : AlgebraicGeometry.Scheme.{u}) [AlgebraicGeometry.IsIntegral X] (F : X.Modules)
 
 /-- The isomorphism of sheaves of rings, valued in `RingCat`, between the sheaf of meromorphic
 functions of an integral scheme and the constant sheaf on its function field. -/
@@ -104,9 +106,9 @@ theorem subsingleton_unitTotalQuotientRingSheaf_of_notMem {V : (Opens X)ᵒᵖ}
       (C := Opens X) (J := Opens.grothendieckTopology X)
       (totalQuotientSheaf X.sheaf))).val.obj V) := by
   have hbot : V = op (⊥ : Opens X) :=
-    (Opposite.op_unop V).symm.trans (congrArg op (Opens.eq_bot_of_genericPoint_notMem hV))
+    (Opposite.op_unop V).symm.trans (congrArg op (TopologicalSpace.Opens.eq_bot_of_genericPoint_notMem hV))
   rw [hbot]
-  exact SheafOfModules.subsingleton_obj_bot _ (SheafOfModules.unit _)
+  exact CategoryTheory.SheafOfModules.subsingleton_obj_bot _ (SheafOfModules.unit _)
 
 /-- Multiplication by the constant section of `v` is injective on the sections of the constant
 sheaf on the function field over an open set containing the generic point, provided
@@ -137,7 +139,7 @@ theorem mono_unitHomEquiv_symm_constantGenericStalkSections
     (hv : Function.Injective fun r : X.presheaf.stalk (genericPoint X) => r • v) :
     Mono ((SheafOfModules.unitHomEquiv _).symm (constantGenericStalkSections X F v)) := by
   classical
-  refine SheafOfModules.mono_of_forall_app_injective _ fun V a b hab => ?_
+  refine CategoryTheory.SheafOfModules.mono_of_forall_app_injective _ fun V a b hab => ?_
   by_cases hV : genericPoint X ∈ V.unop
   · refine injective_ringSheafIso_hom_app (totalQuotientRingSheafIsoConstant X) V ?_
     exact injective_smul_constantGenericStalkModuleSection X F hv V.unop hV hab
@@ -170,3 +172,4 @@ theorem exists_isRegularMeromorphicSection_of_isIntegral
 end AlgebraicGeometry
 
 end
+end Stacks

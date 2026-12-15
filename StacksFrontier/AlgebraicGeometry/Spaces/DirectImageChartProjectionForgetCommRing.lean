@@ -30,16 +30,18 @@ different instances the comparison does not finish in the default budget.
 * [Stacks Project, Tag 03G8](https://stacks.math.columbia.edu/tag/03G8)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 open Stacks.Sheaves.ToposPushforward
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
   {X : AlgebraicSpaces B S hS}
 
 /-- The chart projection of a section of a direct-image algebra, read on the sheaf of sets
@@ -57,3 +59,4 @@ theorem directImageChartProjectionRingHom_apply_forgetCommRing {A : AlgebraicSpa
 end AlgebraicGeometry.Space
 
 end
+end Stacks

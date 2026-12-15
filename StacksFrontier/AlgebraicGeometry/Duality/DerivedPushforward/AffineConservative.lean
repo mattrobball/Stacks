@@ -26,8 +26,8 @@ of `D(𝒪_W)`, transported from the standard one along
 -- global instances (see `StacksFrontier.Homology.DerivedCategory.LocallySmall`):
 -- `D(R)` for sheaves of modules on a small site.
 -- `D(𝒪_X)` for a scheme.
-attribute [local instance] SheafOfModules.hasDerivedCategory
-attribute [local instance] AlgebraicGeometry.Scheme.Modules.hasDerivedCategory
+attribute [local instance] Stacks.SheafOfModules.hasDerivedCategory
+attribute [local instance] Stacks.AlgebraicGeometry.Scheme.Modules.hasDerivedCategory
 
 @[expose] public noncomputable section
 
@@ -82,8 +82,8 @@ theorem isZero_homology_of_isZero_homology_derivedPushforward_of_isAffineHom
     (h : IsZero ((DerivedCategory.homologyFunctor Y.Modules i).obj
       ((derivedPushforward g).obj E))) :
     IsZero ((DerivedCategory.homologyFunctor W.Modules i).obj E) := by
-  let CW := SheafOfModules.{u} (_root_.structureSheafRing W.toRingedSpace)
-  let CY := SheafOfModules.{u} (_root_.structureSheafRing Y.toRingedSpace)
+  let CW := SheafOfModules.{u} (structureSheafRing W.toRingedSpace)
+  let CY := SheafOfModules.{u} (structureSheafRing Y.toRingedSpace)
   let E' : @DerivedCategory CW _ _ (HasDerivedCategory.standard CW) := E
   have e₁ := (homologyFunctorModelIso CW i).app E'
   have e₂ := (StacksDraft.DerivedModel.derivedPushforwardModelIso g.toLRSHom.toShHom).app E'
@@ -96,7 +96,7 @@ theorem isZero_homology_of_isZero_homology_derivedPushforward_of_isAffineHom
   refine IsZero.of_iso ?_ e₁
   open Stacks.AlgebraicGeometry.AffinePushforwardTExactness in
   refine isZero_homology_of_isZero_homology_derivedPushforward
-    g E' (fun j => (SheafOfModules.isQuasicoherent (_root_.structureSheafRing W.toRingedSpace)
+    g E' (fun j => (SheafOfModules.isQuasicoherent (structureSheafRing W.toRingedSpace)
       ).prop_of_iso ((homologyFunctorModelIso CW j).app E') (hE j)) ?_
   change IsZero (@DerivedCategory.homologyFunctor CY _ _
     (Stacks.Injectives.hasDerivedCategory_of_isGrothendieckAbelian.{u} CY) i |>.obj

@@ -28,6 +28,7 @@ generic point.
 * [Stacks Project, Tag 01X5](https://stacks.math.columbia.edu/tag/01X5)
 -/
 
+namespace Stacks
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits TopologicalSpace Opposite
@@ -36,30 +37,31 @@ open scoped nonZeroDivisors
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-! ### The total quotient presheaf of an integral scheme -/
 
 /-- The denominators of the total quotient presheaf on an open set: the sections whose germ at
 every point of that open set is a nonzerodivisor. -/
-private noncomputable abbrev totalQuotientDenominators (X : Scheme.{u})
+private noncomputable abbrev totalQuotientDenominators (X : AlgebraicGeometry.Scheme.{u})
     (U : X.Opens) : Submonoid Γ(X, U) :=
   (X.presheaf.submonoidPresheafOfStalk
     (fun x ↦ (X.presheaf.stalk x)⁰)).obj (Opposite.op U)
 
 /-- A nonempty open subset of an irreducible scheme contains the generic point. -/
-private lemma genericPoint_mem_of_nonempty (X : Scheme.{u}) [IsIntegral X] (U : X.Opens)
+private lemma genericPoint_mem_of_nonempty (X : AlgebraicGeometry.Scheme.{u}) [AlgebraicGeometry.IsIntegral X] (U : X.Opens)
     [Nonempty U] : genericPoint X ∈ U :=
   ((genericPoint_spec X).mem_open_set_iff U.isOpen).mpr (by simpa using ‹Nonempty U›)
 
 /-- The germs at the generic point of the denominators are units in the function field. -/
-private lemma isUnit_germToFunctionField_denominator (X : Scheme.{u}) [IsIntegral X]
+private lemma isUnit_germToFunctionField_denominator (X : AlgebraicGeometry.Scheme.{u}) [AlgebraicGeometry.IsIntegral X]
     (U : X.Opens) [Nonempty U] (y : totalQuotientDenominators X U) :
     IsUnit ((X.germToFunctionField U).hom y) :=
   isUnit_iff_ne_zero.mpr (mem_nonZeroDivisors_iff_ne_zero.mp
     ((Submonoid.mem_iInf.mp y.property) ⟨genericPoint X, genericPoint_mem_of_nonempty X U⟩))
 
-private lemma totalQuotientDenominators_eq_nonZeroDivisors (X : Scheme.{u})
-    [IsIntegral X] (U : X.Opens) [Nonempty U] :
+private lemma totalQuotientDenominators_eq_nonZeroDivisors (X : AlgebraicGeometry.Scheme.{u})
+    [AlgebraicGeometry.IsIntegral X] (U : X.Opens) [Nonempty U] :
     totalQuotientDenominators X U = nonZeroDivisors Γ(X, U) := by
   classical
   ext s
@@ -75,8 +77,8 @@ private lemma totalQuotientDenominators_eq_nonZeroDivisors (X : Scheme.{u})
     exact fun hx ↦ hs (AlgebraicGeometry.germ_injective_of_isIntegral X x.val x.property
       (by simpa using hx))
 
-private noncomputable def totalQuotientOpenFunctionFieldEquiv (X : Scheme.{u})
-    [IsIntegral X] (U : X.Opens) (hU : IsAffineOpen U) [Nonempty U] :
+private noncomputable def totalQuotientOpenFunctionFieldEquiv (X : AlgebraicGeometry.Scheme.{u})
+    [AlgebraicGeometry.IsIntegral X] (U : X.Opens) (hU : AlgebraicGeometry.IsAffineOpen U) [Nonempty U] :
     Localization (totalQuotientDenominators X U) ≃ₐ[Γ(X, U)] X.functionField := by
   let M := totalQuotientDenominators X U
   have hM : M = nonZeroDivisors Γ(X, U) := totalQuotientDenominators_eq_nonZeroDivisors X U
@@ -89,8 +91,8 @@ private noncomputable def totalQuotientOpenFunctionFieldEquiv (X : Scheme.{u})
   letI : IsLocalization M X.functionField := hK
   exact IsLocalization.algEquiv M (Localization M) X.functionField
 
-private noncomputable def totalQuotientOpenToFunctionFieldRingHom (X : Scheme.{u})
-    [IsIntegral X] (U : X.Opens) [Nonempty U] :
+private noncomputable def totalQuotientOpenToFunctionFieldRingHom (X : AlgebraicGeometry.Scheme.{u})
+    [AlgebraicGeometry.IsIntegral X] (U : X.Opens) [Nonempty U] :
     Localization (totalQuotientDenominators X U) →+* X.functionField := by
   let M := totalQuotientDenominators X U
   letI : Algebra Γ(X, U) (Localization M) := inferInstance
@@ -100,14 +102,14 @@ private noncomputable def totalQuotientOpenToFunctionFieldRingHom (X : Scheme.{u
   have hg : ∀ y : M, IsUnit (g y) := isUnit_germToFunctionField_denominator X U
   exact IsLocalization.lift (M := M) (g := g) hg
 
-private noncomputable def totalQuotientOpenToFunctionField (X : Scheme.{u})
-    [IsIntegral X] (U : X.Opens) [Nonempty U] :
+private noncomputable def totalQuotientOpenToFunctionField (X : AlgebraicGeometry.Scheme.{u})
+    [AlgebraicGeometry.IsIntegral X] (U : X.Opens) [Nonempty U] :
     CommRingCat.Hom ((X.presheaf.totalQuotientPresheaf).obj (Opposite.op U))
       X.functionField :=
   CommRingCat.ofHom (totalQuotientOpenToFunctionFieldRingHom X U)
 
-private lemma totalQuotientOpenToFunctionField_algebraMap_localization (X : Scheme.{u})
-    [IsIntegral X] (U : X.Opens) [Nonempty U] (s : Γ(X, U)) :
+private lemma totalQuotientOpenToFunctionField_algebraMap_localization (X : AlgebraicGeometry.Scheme.{u})
+    [AlgebraicGeometry.IsIntegral X] (U : X.Opens) [Nonempty U] (s : Γ(X, U)) :
     (totalQuotientOpenToFunctionField X U).hom
         (algebraMap Γ(X, U) (Localization (totalQuotientDenominators X U)) s) =
       (X.germToFunctionField U).hom s := by
@@ -121,8 +123,8 @@ private lemma totalQuotientOpenToFunctionField_algebraMap_localization (X : Sche
       (algebraMap Γ(X, U) (Localization M) s) = g s
   exact IsLocalization.lift_eq hg s
 
-private lemma totalQuotientOpenToFunctionFieldRingHom_bijective (X : Scheme.{u})
-    [IsIntegral X] (U : X.Opens) (hU : IsAffineOpen U) [Nonempty U] :
+private lemma totalQuotientOpenToFunctionFieldRingHom_bijective (X : AlgebraicGeometry.Scheme.{u})
+    [AlgebraicGeometry.IsIntegral X] (U : X.Opens) (hU : AlgebraicGeometry.IsAffineOpen U) [Nonempty U] :
     Function.Bijective (totalQuotientOpenToFunctionFieldRingHom X U) := by
   let e := totalQuotientOpenFunctionFieldEquiv X U hU
   have he : totalQuotientOpenToFunctionFieldRingHom X U = e.toRingEquiv.toRingHom := by
@@ -135,8 +137,8 @@ private lemma totalQuotientOpenToFunctionFieldRingHom_bijective (X : Scheme.{u})
   rw [he]
   exact e.toRingEquiv.bijective
 
-private lemma totalQuotientOpenToFunctionField_naturality (X : Scheme.{u})
-    [IsIntegral X] {U V : X.Opens} (hUV : U ≤ V) [Nonempty U] [Nonempty V] :
+private lemma totalQuotientOpenToFunctionField_naturality (X : AlgebraicGeometry.Scheme.{u})
+    [AlgebraicGeometry.IsIntegral X] {U V : X.Opens} (hUV : U ≤ V) [Nonempty U] [Nonempty V] :
     (totalQuotientOpenToFunctionFieldRingHom X U).comp
         (IsLocalization.map (Localization (totalQuotientDenominators X U))
           (X.presheaf.map (homOfLE hUV).op).hom
@@ -160,10 +162,10 @@ private lemma totalQuotientOpenToFunctionField_naturality (X : Scheme.{u})
     (totalQuotientOpenToFunctionField X V).hom _
   rw [totalQuotientOpenToFunctionField_algebraMap_localization,
     totalQuotientOpenToFunctionField_algebraMap_localization]
-  simp [Scheme.germToFunctionField, X.presheaf.germ_res_apply]
+  simp [AlgebraicGeometry.Scheme.germToFunctionField, X.presheaf.germ_res_apply]
 
-private noncomputable def totalQuotientGenericStalkCocone (X : Scheme.{u})
-    [IsIntegral X] :
+private noncomputable def totalQuotientGenericStalkCocone (X : AlgebraicGeometry.Scheme.{u})
+    [AlgebraicGeometry.IsIntegral X] :
     Cocone ((OpenNhds.inclusion (genericPoint X)).op ⋙ X.presheaf.totalQuotientPresheaf) := by
   let P := X.presheaf.totalQuotientPresheaf
   exact {
@@ -186,11 +188,11 @@ private noncomputable def totalQuotientGenericStalkCocone (X : Scheme.{u})
     }
   }
 
-private noncomputable def totalQuotientGenericStalkHom (X : Scheme.{u}) [IsIntegral X] :
+private noncomputable def totalQuotientGenericStalkHom (X : AlgebraicGeometry.Scheme.{u}) [AlgebraicGeometry.IsIntegral X] :
     (X.presheaf.totalQuotientPresheaf).stalk (genericPoint X) ⟶ X.functionField :=
   colimit.desc _ (totalQuotientGenericStalkCocone X)
 
-private lemma totalQuotientGenericStalkHom_germ (X : Scheme.{u}) [IsIntegral X]
+private lemma totalQuotientGenericStalkHom_germ (X : AlgebraicGeometry.Scheme.{u}) [AlgebraicGeometry.IsIntegral X]
     (U : X.Opens) [Nonempty U] (hU : genericPoint X ∈ U) :
     (X.presheaf.totalQuotientPresheaf).germ U (genericPoint X) hU ≫
       totalQuotientGenericStalkHom X = totalQuotientOpenToFunctionField X U := by
@@ -199,15 +201,15 @@ private lemma totalQuotientGenericStalkHom_germ (X : Scheme.{u}) [IsIntegral X]
   rw [colimit.ι_desc]
   rfl
 
-private noncomputable def totalQuotientToGenericSkyscraperPresheaf (X : Scheme.{u})
-    [IsIntegral X] [∀ U : Opens X, Decidable (genericPoint X ∈ U)] :
+private noncomputable def totalQuotientToGenericSkyscraperPresheaf (X : AlgebraicGeometry.Scheme.{u})
+    [AlgebraicGeometry.IsIntegral X] [∀ U : Opens X, Decidable (genericPoint X ∈ U)] :
     X.presheaf.totalQuotientPresheaf ⟶
       skyscraperPresheaf (genericPoint X) X.functionField :=
   StalkSkyscraperPresheafAdjunctionAuxs.toSkyscraperPresheaf
     (genericPoint X) (totalQuotientGenericStalkHom X)
 
-private lemma totalQuotientToGenericSkyscraperPresheaf_app (X : Scheme.{u})
-    [IsIntegral X] [∀ U : Opens X, Decidable (genericPoint X ∈ U)]
+private lemma totalQuotientToGenericSkyscraperPresheaf_app (X : AlgebraicGeometry.Scheme.{u})
+    [AlgebraicGeometry.IsIntegral X] [∀ U : Opens X, Decidable (genericPoint X ∈ U)]
     (U : X.Opens) [Nonempty U] (hU : genericPoint X ∈ U) :
     (totalQuotientToGenericSkyscraperPresheaf X).app (op U) ≫
         eqToHom (ite_eq_left hU) = totalQuotientOpenToFunctionField X U := by
@@ -224,9 +226,9 @@ private lemma totalQuotientToGenericSkyscraperPresheaf_app (X : Scheme.{u})
         StalkSkyscraperPresheafAdjunctionAuxs.fromStalk_to_skyscraper]
     _ = totalQuotientOpenToFunctionField X U := totalQuotientGenericStalkHom_germ X U hU
 
-private lemma totalQuotientToGenericSkyscraperPresheaf_app_isIso (X : Scheme.{u})
-    [IsIntegral X] [∀ U : Opens X, Decidable (genericPoint X ∈ U)]
-    (U : X.Opens) (hU : IsAffineOpen U) [Nonempty U] :
+private lemma totalQuotientToGenericSkyscraperPresheaf_app_isIso (X : AlgebraicGeometry.Scheme.{u})
+    [AlgebraicGeometry.IsIntegral X] [∀ U : Opens X, Decidable (genericPoint X ∈ U)]
+    (U : X.Opens) (hU : AlgebraicGeometry.IsAffineOpen U) [Nonempty U] :
     IsIso ((totalQuotientToGenericSkyscraperPresheaf X).app (op U)) := by
   have hη := genericPoint_mem_of_nonempty X U
   have hcomp := totalQuotientToGenericSkyscraperPresheaf_app X U hη
@@ -245,11 +247,11 @@ private lemma totalQuotientToGenericSkyscraperPresheaf_app_isIso (X : Scheme.{u}
 
 /-- A morphism from a presheaf to the skyscraper presheaf at the generic point of an integral
 scheme is bijective on stalks if it is an isomorphism over every nonempty affine open. -/
-private lemma stalk_map_bijective_of_isIso_app_nonempty_affineOpen (X : Scheme.{u})
-    [IsIntegral X] [∀ U : Opens X, Decidable (genericPoint X ∈ U)]
+private lemma stalk_map_bijective_of_isIso_app_nonempty_affineOpen (X : AlgebraicGeometry.Scheme.{u})
+    [AlgebraicGeometry.IsIntegral X] [∀ U : Opens X, Decidable (genericPoint X ∈ U)]
     (F : TopCat.Presheaf CommRingCat X)
     (α : F ⟶ skyscraperPresheaf (genericPoint X) X.functionField)
-    (hα : ∀ U : X.Opens, IsAffineOpen U → Nonempty U → IsIso (α.app (op U))) (x : X) :
+    (hα : ∀ U : X.Opens, AlgebraicGeometry.IsAffineOpen U → Nonempty U → IsIso (α.app (op U))) (x : X) :
     Function.Bijective ((TopCat.Presheaf.stalkFunctor CommRingCat x).map α) := by
   classical
   let B : Set (Opens X) := {U | U ∈ X.affineOpens ∧ Nonempty U}
@@ -271,15 +273,15 @@ private lemma stalk_map_bijective_of_isIso_app_nonempty_affineOpen (X : Scheme.{
     refine ⟨(TopCat.Presheaf.germ (C := CommRingCat) (X := X) F U x hxU).hom s, ?_⟩
     rw [TopCat.Presheaf.stalkFunctor_map_germ_apply, hs, ht]
 
-private lemma totalQuotientToGenericSkyscraperPresheaf_stalk_bijective (X : Scheme.{u})
-    [IsIntegral X] [∀ U : Opens X, Decidable (genericPoint X ∈ U)] (x : X) :
+private lemma totalQuotientToGenericSkyscraperPresheaf_stalk_bijective (X : AlgebraicGeometry.Scheme.{u})
+    [AlgebraicGeometry.IsIntegral X] [∀ U : Opens X, Decidable (genericPoint X ∈ U)] (x : X) :
     Function.Bijective ((TopCat.Presheaf.stalkFunctor CommRingCat x).map
       (totalQuotientToGenericSkyscraperPresheaf X)) :=
   stalk_map_bijective_of_isIso_app_nonempty_affineOpen X _ _
     (fun U hU _ ↦ totalQuotientToGenericSkyscraperPresheaf_app_isIso X U hU) x
 
-private noncomputable def totalQuotientToGenericSkyscraper (X : Scheme.{u})
-    [IsIntegral X] [∀ U : Opens X, Decidable (genericPoint X ∈ U)] :
+private noncomputable def totalQuotientToGenericSkyscraper (X : AlgebraicGeometry.Scheme.{u})
+    [AlgebraicGeometry.IsIntegral X] [∀ U : Opens X, Decidable (genericPoint X ∈ U)] :
     totalQuotientSheaf X.sheaf ⟶
       skyscraperSheaf (genericPoint X) X.functionField :=
   (presheafToSheaf (Opens.grothendieckTopology X) CommRingCat).map
@@ -313,7 +315,7 @@ private lemma stalk_map_presheafToSheaf_map_isIso {X : TopCat.{u}}
     ((TopCat.Presheaf.stalkFunctor CommRingCat x).map (toSheafify J F))
     ((TopCat.Presheaf.stalkFunctor CommRingCat x).map β.hom)
 
-private lemma totalQuotientToGenericSkyscraper_isIso (X : Scheme.{u}) [IsIntegral X]
+private lemma totalQuotientToGenericSkyscraper_isIso (X : AlgebraicGeometry.Scheme.{u}) [AlgebraicGeometry.IsIntegral X]
     [∀ U : Opens X, Decidable (genericPoint X ∈ U)] :
     IsIso (totalQuotientToGenericSkyscraper X) := by
   classical
@@ -334,7 +336,7 @@ private lemma totalQuotientToGenericSkyscraper_isIso (X : Scheme.{u}) [IsIntegra
 
 /-! ### The constant presheaf on the function field -/
 
-private noncomputable def constantGenericStalkCocone (X : Scheme.{u}) [IsIntegral X] :
+private noncomputable def constantGenericStalkCocone (X : AlgebraicGeometry.Scheme.{u}) [AlgebraicGeometry.IsIntegral X] :
     Cocone ((OpenNhds.inclusion (genericPoint X)).op ⋙
       (Functor.const (Opens X)ᵒᵖ).obj X.functionField) := by
   refine { pt := X.functionField, ι := ?_ }
@@ -342,13 +344,13 @@ private noncomputable def constantGenericStalkCocone (X : Scheme.{u}) [IsIntegra
   intro U V f
   simp
 
-private noncomputable def constantGenericStalkHom (X : Scheme.{u}) [IsIntegral X] :
+private noncomputable def constantGenericStalkHom (X : AlgebraicGeometry.Scheme.{u}) [AlgebraicGeometry.IsIntegral X] :
     TopCat.Presheaf.stalk (C := CommRingCat) (X := X)
       ((Functor.const (Opens X)ᵒᵖ).obj X.functionField) (genericPoint X) ⟶
       X.functionField :=
   colimit.desc _ (constantGenericStalkCocone X)
 
-private lemma constantGenericStalkHom_germ (X : Scheme.{u}) [IsIntegral X]
+private lemma constantGenericStalkHom_germ (X : AlgebraicGeometry.Scheme.{u}) [AlgebraicGeometry.IsIntegral X]
     (U : X.Opens) (hU : genericPoint X ∈ U) :
     TopCat.Presheaf.germ (C := CommRingCat) (X := X)
       ((Functor.const (Opens X)ᵒᵖ).obj X.functionField) U
@@ -357,14 +359,14 @@ private lemma constantGenericStalkHom_germ (X : Scheme.{u}) [IsIntegral X]
   rw [colimit.ι_desc]
   rfl
 
-private noncomputable def constantToGenericSkyscraperPresheaf (X : Scheme.{u})
-    [IsIntegral X] [∀ U : Opens X, Decidable (genericPoint X ∈ U)] :
+private noncomputable def constantToGenericSkyscraperPresheaf (X : AlgebraicGeometry.Scheme.{u})
+    [AlgebraicGeometry.IsIntegral X] [∀ U : Opens X, Decidable (genericPoint X ∈ U)] :
     (Functor.const (Opens X)ᵒᵖ).obj X.functionField ⟶
       skyscraperPresheaf (genericPoint X) X.functionField :=
   StalkSkyscraperPresheafAdjunctionAuxs.toSkyscraperPresheaf
     (genericPoint X) (constantGenericStalkHom X)
 
-private lemma constantToGenericSkyscraperPresheaf_app (X : Scheme.{u}) [IsIntegral X]
+private lemma constantToGenericSkyscraperPresheaf_app (X : AlgebraicGeometry.Scheme.{u}) [AlgebraicGeometry.IsIntegral X]
     [∀ U : Opens X, Decidable (genericPoint X ∈ U)] (U : X.Opens)
     (hU : genericPoint X ∈ U) :
     (constantToGenericSkyscraperPresheaf X).app (op U) ≫ eqToHom (ite_eq_left hU) =
@@ -384,8 +386,8 @@ private lemma constantToGenericSkyscraperPresheaf_app (X : Scheme.{u}) [IsIntegr
       rw [constantToGenericSkyscraperPresheaf,
         StalkSkyscraperPresheafAdjunctionAuxs.fromStalk_to_skyscraper]
 
-private lemma constantToGenericSkyscraperPresheaf_app_isIso (X : Scheme.{u})
-    [IsIntegral X] [∀ U : Opens X, Decidable (genericPoint X ∈ U)]
+private lemma constantToGenericSkyscraperPresheaf_app_isIso (X : AlgebraicGeometry.Scheme.{u})
+    [AlgebraicGeometry.IsIntegral X] [∀ U : Opens X, Decidable (genericPoint X ∈ U)]
     (U : X.Opens) (hU : genericPoint X ∈ U) :
     IsIso ((constantToGenericSkyscraperPresheaf X).app (op U)) := by
   have hcomp : (constantToGenericSkyscraperPresheaf X).app (op U) ≫
@@ -406,23 +408,23 @@ private lemma constantToGenericSkyscraperPresheaf_app_isIso (X : Scheme.{u})
   exact IsIso.of_isIso_comp_right
     ((constantToGenericSkyscraperPresheaf X).app (op U)) (eqToHom (ite_eq_left hU))
 
-private lemma constantToGenericSkyscraperPresheaf_stalk_bijective (X : Scheme.{u})
-    [IsIntegral X] [∀ U : Opens X, Decidable (genericPoint X ∈ U)] (x : X) :
+private lemma constantToGenericSkyscraperPresheaf_stalk_bijective (X : AlgebraicGeometry.Scheme.{u})
+    [AlgebraicGeometry.IsIntegral X] [∀ U : Opens X, Decidable (genericPoint X ∈ U)] (x : X) :
     Function.Bijective ((TopCat.Presheaf.stalkFunctor CommRingCat x).map
       (constantToGenericSkyscraperPresheaf X)) :=
   stalk_map_bijective_of_isIso_app_nonempty_affineOpen X _ _
     (fun U _ _ ↦ constantToGenericSkyscraperPresheaf_app_isIso X U
       (genericPoint_mem_of_nonempty X U)) x
 
-private noncomputable def constantToGenericSkyscraper (X : Scheme.{u})
-    [IsIntegral X] [∀ U : Opens X, Decidable (genericPoint X ∈ U)] :
+private noncomputable def constantToGenericSkyscraper (X : AlgebraicGeometry.Scheme.{u})
+    [AlgebraicGeometry.IsIntegral X] [∀ U : Opens X, Decidable (genericPoint X ∈ U)] :
     constantSheafOnSpace X CommRingCat X.functionField ⟶
       skyscraperSheaf (genericPoint X) X.functionField := by
   let γ := constantToGenericSkyscraperPresheaf X
   exact (presheafToSheaf (Opens.grothendieckTopology X) CommRingCat).map γ ≫
     (sheafificationIso (skyscraperSheaf (genericPoint X) X.functionField)).inv
 
-private lemma constantToGenericSkyscraper_isIso (X : Scheme.{u}) [IsIntegral X]
+private lemma constantToGenericSkyscraper_isIso (X : AlgebraicGeometry.Scheme.{u}) [AlgebraicGeometry.IsIntegral X]
     [∀ U : Opens X, Decidable (genericPoint X ∈ U)] :
     IsIso (constantToGenericSkyscraper X) := by
   classical
@@ -440,7 +442,7 @@ private lemma constantToGenericSkyscraper_isIso (X : Scheme.{u}) [IsIntegral X]
   change IsIso (β ≫ e.inv)
   exact IsIso.comp_isIso' hβ e.isIso_inv
 
-private lemma constantToGenericSkyscraper_toSheafify_app (X : Scheme.{u}) [IsIntegral X]
+private lemma constantToGenericSkyscraper_toSheafify_app (X : AlgebraicGeometry.Scheme.{u}) [AlgebraicGeometry.IsIntegral X]
     [∀ U : Opens X, Decidable (genericPoint X ∈ U)] (U : X.Opens)
     (hU : genericPoint X ∈ U) (a : X.functionField) :
     (((eqToHom (ite_eq_left hU) :
@@ -488,8 +490,8 @@ private lemma constantToGenericSkyscraper_toSheafify_app (X : Scheme.{u}) [IsInt
           (((toSheafify (Opens.grothendieckTopology X) F).app (op U)).hom a))) = a
   rw [hNat, hUnit, hGamma]
 
-private lemma totalQuotientToGenericSkyscraper_toTotalQuotient_app (X : Scheme.{u})
-    [IsIntegral X]
+private lemma totalQuotientToGenericSkyscraper_toTotalQuotient_app (X : AlgebraicGeometry.Scheme.{u})
+    [AlgebraicGeometry.IsIntegral X]
     [∀ U : Opens X, Decidable (genericPoint X ∈ U)] (U : X.Opens)
     [Nonempty U] (hU : genericPoint X ∈ U) (s : Γ(X, U)) :
     ((eqToHom (ite_eq_left hU) :
@@ -551,7 +553,7 @@ private lemma totalQuotientToGenericSkyscraper_toTotalQuotient_app (X : Scheme.{
 of the structure sheaf — is isomorphic to the constant sheaf on the function field, by an
 isomorphism carrying a regular section to the constant section determined by its germ at the
 generic point. -/
-theorem nonempty_totalQuotientSheafIsoConstant (X : Scheme.{u}) [IsIntegral X] :
+theorem nonempty_totalQuotientSheafIsoConstant (X : AlgebraicGeometry.Scheme.{u}) [AlgebraicGeometry.IsIntegral X] :
     Nonempty { e : totalQuotientSheaf X.sheaf ≅
         constantSheafOnSpace X CommRingCat.{u} X.functionField //
       ∀ (U : X.Opens) (s : X.presheaf.obj (Opposite.op U))
@@ -628,7 +630,7 @@ theorem nonempty_totalQuotientSheafIsoConstant (X : Scheme.{u}) [IsIntegral X] :
 constant sheaf on its function field, carrying a regular section to the constant section
 determined by its germ at the generic point. -/
 @[stacks 01X5 "part (1)", ega "I 7.3.6" "F = O_X, integral"]
-noncomputable def totalQuotientSheafIsoConstant (X : Scheme.{u}) [IsIntegral X] :
+noncomputable def totalQuotientSheafIsoConstant (X : AlgebraicGeometry.Scheme.{u}) [AlgebraicGeometry.IsIntegral X] :
     { e : totalQuotientSheaf X.sheaf ≅
         constantSheafOnSpace X CommRingCat.{u} X.functionField //
       ∀ (U : X.Opens) (s : X.presheaf.obj (Opposite.op U))
@@ -643,3 +645,4 @@ noncomputable def totalQuotientSheafIsoConstant (X : Scheme.{u}) [IsIntegral X] 
 end AlgebraicGeometry
 
 end
+end Stacks

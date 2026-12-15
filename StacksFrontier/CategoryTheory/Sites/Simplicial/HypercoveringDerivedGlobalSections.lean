@@ -110,31 +110,31 @@ namespace CategoryTheory.SimplicialSiteSituation.Augmentation
 
 attribute [local instance] HasDerivedCategory.standard
 
-variable (S : SimplicialSiteSituation.{u}) (D : Cat.{u, u}) (K : GrothendieckTopology D)
-  (a : Augmentation S D K)
+variable (S : Stacks.CategoryTheory.SimplicialSiteSituation.{u}) (D : Cat.{u, u}) (K : GrothendieckTopology D)
+  (a : Stacks.CategoryTheory.SimplicialSiteSituation.Augmentation S D K)
 
 /-! ### Derived global sections on the two sites -/
 
 /-- Global sections of abelian sheaves on the total site are additive, being a right adjoint and
 therefore preserving binary products. -/
-instance additive_globalSectionsTotal :
+instance _root_.Stacks.CategoryTheory.SimplicialSiteSituation.Augmentation.additive_globalSectionsTotal :
     (Sheaf.Γ S.totalTopology AddCommGrpCat.{u}).Additive :=
   Functor.additive_of_preserves_binary_products _
 
 /-- Global sections of abelian sheaves on the augmentation site are additive. -/
-instance additive_globalSectionsBase : (Sheaf.Γ K AddCommGrpCat.{u}).Additive :=
+instance _root_.Stacks.CategoryTheory.SimplicialSiteSituation.Augmentation.additive_globalSectionsBase : (Sheaf.Γ K AddCommGrpCat.{u}).Additive :=
   Functor.additive_of_preserves_binary_products _
 
 /-- `RΓ((C/K)_total, -)`: the total right derived functor of global sections of abelian sheaves
 on the total site, on the unbounded derived category. -/
-abbrev derivedGlobalSectionsTotal :
+abbrev _root_.Stacks.CategoryTheory.SimplicialSiteSituation.Augmentation.derivedGlobalSectionsTotal :
     DerivedCategory (Sheaf S.totalTopology AddCommGrpCat.{u}) ⥤
       DerivedCategory AddCommGrpCat.{u} :=
   Stacks.DerivedFunctor.totalRightDerived (Sheaf.Γ S.totalTopology AddCommGrpCat.{u})
 
 /-- `RΓ(C, -)`: the total right derived functor of global sections of abelian sheaves on the
 augmentation site, on the unbounded derived category. -/
-abbrev derivedGlobalSectionsBase :
+abbrev _root_.Stacks.CategoryTheory.SimplicialSiteSituation.Augmentation.derivedGlobalSectionsBase :
     DerivedCategory (Sheaf K AddCommGrpCat.{u}) ⥤ DerivedCategory AddCommGrpCat.{u} :=
   Stacks.DerivedFunctor.totalRightDerived (Sheaf.Γ K AddCommGrpCat.{u})
 
@@ -144,12 +144,12 @@ abbrev derivedGlobalSectionsBase :
 augmentation carries a K-injective complex of abelian sheaves on the total site to a K-injective
 complex of abelian sheaves on the augmentation site, because `a_*` is the right adjoint of the
 exact functor `a⁻¹`. -/
-theorem isKInjective_abelianTotalPushforward
+theorem _root_.Stacks.CategoryTheory.SimplicialSiteSituation.Augmentation.isKInjective_abelianTotalPushforward
     (I : CochainComplex (Sheaf S.totalTopology AddCommGrpCat.{u}) ℤ) (hI : I.IsKInjective) :
     CochainComplex.IsKInjective
-      (((abelianTotalPushforward S D K a).mapHomologicalComplex (ComplexShape.up ℤ)).obj I) :=
+      (((Stacks.CategoryTheory.SimplicialSiteSituation.Augmentation.abelianTotalPushforward S D K a).mapHomologicalComplex (ComplexShape.up ℤ)).obj I) :=
   (Stacks.Cohomology.isKInjectiveHomotopyCategory_iff_isKInjective _).mp
-    (_root_.rightAdjoint_preserves_isKInjective _ _ (abelianTotalAdjunction S D K a) I
+    (Stacks.rightAdjoint_preserves_isKInjective _ _ (Stacks.CategoryTheory.SimplicialSiteSituation.Augmentation.abelianTotalAdjunction S D K a) I
       ((Stacks.Cohomology.isKInjectiveHomotopyCategory_iff_isKInjective I).mpr hI))
 
 /-- **The derived half of Stacks 08J6 for the total augmentation:** granted the underived
@@ -160,13 +160,13 @@ Both sides are total right derived functors of one and the same functor on the u
 category of abelian sheaves on the total site, so they agree by uniqueness of right derived
 functors; the input that makes the left hand side a right derived functor at all is
 `isKInjective_abelianTotalPushforward`. Only the underived identity is assumed. -/
-def derivedGlobalSectionsPushforwardIso
-    (hΓ : abelianTotalPushforward S D K a ⋙ Sheaf.Γ K AddCommGrpCat.{u} ≅
+def _root_.Stacks.CategoryTheory.SimplicialSiteSituation.Augmentation.derivedGlobalSectionsPushforwardIso
+    (hΓ : Stacks.CategoryTheory.SimplicialSiteSituation.Augmentation.abelianTotalPushforward S D K a ⋙ Sheaf.Γ K AddCommGrpCat.{u} ≅
       Sheaf.Γ S.totalTopology AddCommGrpCat.{u}) :
-    derivedTotalPushforward S D K a ⋙ derivedGlobalSectionsBase D K ≅
-      derivedGlobalSectionsTotal S :=
+    Stacks.CategoryTheory.SimplicialSiteSituation.Augmentation.derivedTotalPushforward S D K a ⋙ Stacks.CategoryTheory.SimplicialSiteSituation.Augmentation.derivedGlobalSectionsBase D K ≅
+      Stacks.CategoryTheory.SimplicialSiteSituation.Augmentation.derivedGlobalSectionsTotal S :=
   Stacks.Cohomology.LerayUnbounded.derivedCompIso _ _ _ hΓ
-    (isKInjective_abelianTotalPushforward S D K a)
+    (Stacks.CategoryTheory.SimplicialSiteSituation.Augmentation.isKInjective_abelianTotalPushforward S D K a)
 
 /-! ### Derived global sections are unchanged by the inverse image -/
 
@@ -177,26 +177,26 @@ The isomorphism is the canonical map `E ⟶ R a_* a⁻¹ E`, which `hunit` and `
 invertible, followed by the factorisation `R a_* ⋙ RΓ(C, -) ≅ RΓ((C/K)_total, -)`. It is an
 isomorphism of functors on the unbounded derived category, so no boundedness is assumed of
 `E`. -/
-def derivedGlobalSectionsInverseImageIso
-    (hunit : IsIso (abelianTotalAdjunction S D K a).unit)
-    (hacyclic : InverseImageComputesDerivedPushforward S D K a)
-    (hΓ : abelianTotalPushforward S D K a ⋙ Sheaf.Γ K AddCommGrpCat.{u} ≅
+def _root_.Stacks.CategoryTheory.SimplicialSiteSituation.Augmentation.derivedGlobalSectionsInverseImageIso
+    (hunit : IsIso (Stacks.CategoryTheory.SimplicialSiteSituation.Augmentation.abelianTotalAdjunction S D K a).unit)
+    (hacyclic : Stacks.CategoryTheory.SimplicialSiteSituation.Augmentation.InverseImageComputesDerivedPushforward S D K a)
+    (hΓ : Stacks.CategoryTheory.SimplicialSiteSituation.Augmentation.abelianTotalPushforward S D K a ⋙ Sheaf.Γ K AddCommGrpCat.{u} ≅
       Sheaf.Γ S.totalTopology AddCommGrpCat.{u}) :
-    derivedGlobalSectionsBase D K ≅
-      derivedTotalInverseImage S D K a ⋙ derivedGlobalSectionsTotal S :=
-  have := isIso_derivedAugmentationUnit S D K a hunit hacyclic
-  (Functor.leftUnitor (derivedGlobalSectionsBase D K)).symm ≪≫
-    Functor.isoWhiskerRight (asIso (derivedAugmentationUnit S D K a))
-      (derivedGlobalSectionsBase D K) ≪≫
+    Stacks.CategoryTheory.SimplicialSiteSituation.Augmentation.derivedGlobalSectionsBase D K ≅
+      Stacks.CategoryTheory.SimplicialSiteSituation.Augmentation.derivedTotalInverseImage S D K a ⋙ Stacks.CategoryTheory.SimplicialSiteSituation.Augmentation.derivedGlobalSectionsTotal S :=
+  have := Stacks.CategoryTheory.SimplicialSiteSituation.Augmentation.isIso_derivedAugmentationUnit S D K a hunit hacyclic
+  (Functor.leftUnitor (Stacks.CategoryTheory.SimplicialSiteSituation.Augmentation.derivedGlobalSectionsBase D K)).symm ≪≫
+    Functor.isoWhiskerRight (asIso (Stacks.CategoryTheory.SimplicialSiteSituation.Augmentation.derivedAugmentationUnit S D K a))
+      (Stacks.CategoryTheory.SimplicialSiteSituation.Augmentation.derivedGlobalSectionsBase D K) ≪≫
     Functor.associator _ _ _ ≪≫
-    Functor.isoWhiskerLeft (derivedTotalInverseImage S D K a)
-      (derivedGlobalSectionsPushforwardIso S D K a hΓ)
+    Functor.isoWhiskerLeft (Stacks.CategoryTheory.SimplicialSiteSituation.Augmentation.derivedTotalInverseImage S D K a)
+      (Stacks.CategoryTheory.SimplicialSiteSituation.Augmentation.derivedGlobalSectionsPushforwardIso S D K a hΓ)
 
 end CategoryTheory.SimplicialSiteSituation.Augmentation
 
 namespace Stacks.CategoryTheory.Hypercovering
 
-open CategoryTheory CategoryTheory.SimplicialSiteSituation
+open CategoryTheory _root_.CategoryTheory.SimplicialSiteSituation
 
 attribute [local instance] HasDerivedCategory.standard
 
@@ -223,11 +223,11 @@ and the underived identity `Γ(C, a_*F) = Γ((C/K)_total, F)` is
 `CategoryTheory.SimplicialSemiRepresentable.abelianTotalPushforwardGammaIso`. -/
 @[stacks 0D8H "for the augmentation of Tag 0D8B attached to a hypercovering"]
 def derivedGlobalSectionsInverseImageIsoOfHypercovering :
-    Augmentation.derivedGlobalSectionsBase (Cat.of C) J.toGrothendieck ≅
-      Augmentation.derivedTotalInverseImage (hypercoveringSituation J H) (Cat.of C)
+    CategoryTheory.SimplicialSiteSituation.Augmentation.derivedGlobalSectionsBase (Cat.of C) J.toGrothendieck ≅
+      CategoryTheory.SimplicialSiteSituation.Augmentation.derivedTotalInverseImage (hypercoveringSituation J H) (Cat.of C)
           J.toGrothendieck (hypercoveringAugmentation J H) ⋙
-        Augmentation.derivedGlobalSectionsTotal (hypercoveringSituation J H) :=
-  Augmentation.derivedGlobalSectionsInverseImageIso _ _ _ _
+        CategoryTheory.SimplicialSiteSituation.Augmentation.derivedGlobalSectionsTotal (hypercoveringSituation J H) :=
+  CategoryTheory.SimplicialSiteSituation.Augmentation.derivedGlobalSectionsInverseImageIso _ _ _ _
     (SimplicialSemiRepresentable.isIso_situationAbelianTotalAdjunctionUnit J H)
     (SimplicialSemiRepresentable.inverseImageComputesDerivedPushforward_of_hypercoveringOfTerminal
       J H)

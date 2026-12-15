@@ -35,6 +35,7 @@ the fibre over `u` itself. `fiberι_cast_asFiber` is the transport lemma that ma
 characterisation available after that move.
 -/
 
+namespace Stacks
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits Stacks.Groupoids
@@ -42,31 +43,32 @@ open CategoryTheory CategoryTheory.Limits Stacks.Groupoids
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- Transporting a point of a fibre along an equality of base points does not change its image
 in the ambient scheme. -/
 public alias fiberι_cast_asFiber := Stacks.Flatness.fiberι_cast_asFiber
 
 /-- The source of the identity arrow at `u` is `u`. -/
-public theorem source_identity_apply {S : Scheme.{u}} (G : GroupoidScheme S)
+public theorem source_identity_apply {S : AlgebraicGeometry.Scheme.{u}} (G : GroupoidScheme S)
     (u : G.objects.left) : G.source.left (G.identity.left u) = u := by
   simpa using congrArg (fun f : G.objects.left ⟶ G.objects.left => f u)
     (identity_left_comp_source_left G)
 
 /-- The identity arrow at `u`, viewed as a point of the source fibre `F_u`. -/
-public noncomputable def sourceFiberIdentity {S : Scheme.{u}} (G : GroupoidScheme S)
+public noncomputable def sourceFiberIdentity {S : AlgebraicGeometry.Scheme.{u}} (G : GroupoidScheme S)
     (u : G.objects.left) : G.source.left.fiber u :=
   source_identity_apply G u ▸ G.source.left.asFiber (G.identity.left u)
 
 /-- The identity point of the source fibre sits over the identity arrow. -/
 @[simp]
-public theorem fiberι_sourceFiberIdentity {S : Scheme.{u}} (G : GroupoidScheme S)
+public theorem fiberι_sourceFiberIdentity {S : AlgebraicGeometry.Scheme.{u}} (G : GroupoidScheme S)
     (u : G.objects.left) :
     G.source.left.fiberι u (sourceFiberIdentity G u) = G.identity.left u :=
   fiberι_cast_asFiber _ _ (source_identity_apply G u)
 
 /-- A point of the source fibre lying over the identity arrow is the identity point. -/
-public theorem sourceFiberIdentity_injective_eq {S : Scheme.{u}} (G : GroupoidScheme S)
+public theorem sourceFiberIdentity_injective_eq {S : AlgebraicGeometry.Scheme.{u}} (G : GroupoidScheme S)
     (u : G.objects.left) (x : G.source.left.fiber u)
     (hx : G.source.left.fiberι u x = G.identity.left u) : x = sourceFiberIdentity G u :=
   (G.source.left.fiberι u).isEmbedding.injective
@@ -82,3 +84,4 @@ public theorem SliceSituation.SliceIdentityPoints.sourceIdentity_eq {D : SliceSi
 end AlgebraicGeometry
 
 end
+end Stacks

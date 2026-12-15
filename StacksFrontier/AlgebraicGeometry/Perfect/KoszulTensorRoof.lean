@@ -82,13 +82,14 @@ isomorphism of the bifunctor the bijection of [Stacks, Tag 08J8] is stated at.
 * [Stacks Project, Tag 0FPT](https://stacks.math.columbia.edu/tag/0FPT)
 -/
 
+namespace Stacks
 attribute [local instance high]
   CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
   CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
 
 @[expose] public noncomputable section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits Opposite TopologicalSpace
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite _root_.TopologicalSpace
 open Stacks.SheafOfModules (StructureSheafModules ringedSite)
 open Stacks.Cohomology.SliceDerivedSheafHom
 
@@ -107,7 +108,7 @@ attribute [local instance] SheafOfModules.monoidalCategorySheafTensor
 variable {A : CommRingCat.{u}} {r : ℕ}
 
 /-- The ringed site of `X = Spec A`: the site of opens of `Spec A` with its structure sheaf. -/
-abbrev affineSite (A : CommRingCat.{u}) : RingedSite.{u, u, u} := ringedSite (Spec A).sheaf
+abbrev affineSite (A : CommRingCat.{u}) : AlgebraicGeometry.RingedSite.{u, u, u} := ringedSite (Spec A).sheaf
 
 /-- **`D(𝒪_X)` for `X = Spec A`, in the ringed-site spelling of the module category.** The
 objects are those of `Koszul.DerivedSystem.derivedCat` — the two categories are the same by
@@ -138,7 +139,7 @@ def affineStructureSheafObject (A : CommRingCat.{u}) : affineDerivedCat A :=
 at the objects it is used at is not cosmetic; see the implementation notes of
 `StacksFrontier/CategoryTheory/Sites/Cohomology/InternalHom/SliceDerivedSheafHomTranspose.lean`. -/
 abbrev affineCurryEquiv (K E Z : affineDerivedCat A) :=
-  RingedSite.derivedCurryHomEquiv (affineSite A) K E Z
+  AlgebraicGeometry.RingedSite.derivedCurryHomEquiv (affineSite A) K E Z
 
 /-- **[Stacks, Tag 0FPT] on `Spec A`**: the structure sheaf in degree zero is a unit for the
 derived tensor product, `𝒪_X ⊗^𝐋_{𝒪_X} E ≅ E`. It is the unit constraint of the
@@ -158,7 +159,7 @@ of [Stacks, Tag 08J8]. It plays the role of the identity of `E`, read as a globa
 derived internal hom. -/
 def structureSheafHomUnit (A : CommRingCat.{u}) (E : affineDerivedCat A) :
     affineStructureSheafObject A ⟶
-      ((RingedSite.derivedSheafHomBifunctor (affineSite A)).obj (op E)).obj E :=
+      ((AlgebraicGeometry.RingedSite.derivedSheafHomBifunctor (affineSite A)).obj (op E)).obj E :=
   (affineCurryEquiv (affineStructureSheafObject A) E E).symm (affineTensorUnitIso A E).hom
 
 /-- The transpose of `Koszul.DerivedSystem.structureSheafHomUnit` is invertible, being the unit
@@ -186,7 +187,7 @@ declaration's hypothesis. This statement is kept because it is the content of [S
 here: the transpose of the unit is invertible. -/
 theorem isIso_affineCurryEquiv_structureSheafHomUnit (A : CommRingCat.{u})
     (E : affineDerivedCat A) :
-    IsIso (RingedSite.derivedCurryHomEquiv (affineSite A) (affineStructureSheafObject A) E E
+    IsIso (AlgebraicGeometry.RingedSite.derivedCurryHomEquiv (affineSite A) (affineStructureSheafObject A) E E
       (structureSheafHomUnit A E)) := by
   rw [structureSheafHomUnit, AddEquiv.apply_symm_apply]
   exact (affineTensorUnitIso A E).isIso_hom
@@ -205,7 +206,7 @@ adds the perfectness clause. Performed in one declaration the two together excee
 limit. -/
 private theorem exists_roof_tensorKoszul_aux (f : Fin r → A) (E E' : affineDerivedCat A)
     (hH : HasQuasicoherentCohomology A
-      (((RingedSite.derivedSheafHomBifunctor (affineSite A)).obj (op E)).obj E'))
+      (((AlgebraicGeometry.RingedSite.derivedSheafHomBifunctor (affineSite A)).obj (op E)).obj E'))
     (α : (restrictD (affineSite A) (unionOfBasicOpens f)).obj E ⟶
       (restrictD (affineSite A) (unionOfBasicOpens f)).obj E') :
     ∃ (e : ℕ)
@@ -223,7 +224,7 @@ private theorem exists_roof_tensorKoszul_aux (f : Fin r → A) (E E' : affineDer
     (by rw [structureSheafHomUnit, AddEquiv.apply_symm_apply]
         exact (affineTensorUnitIso A E).isIso_hom)
     (fun φ => exists_koszulStage_factorisation_slice f
-      (((RingedSite.derivedSheafHomBifunctor (affineSite A)).obj (op E)).obj E') hH φ) α
+      (((AlgebraicGeometry.RingedSite.derivedSheafHomBifunctor (affineSite A)).obj (op E)).obj E') hH φ) α
 
 /-- **[Stacks, Tag 08EH] for `X = Spec A` and `U = D(f₁) ∪ ⋯ ∪ D(f_r)`, with the tensor
 presentation of the middle object.** Let `E` be a perfect object of `D(𝒪_X)` and `E'` an object
@@ -238,7 +239,7 @@ with `Iₑ` a stage of the derived Koszul system on the powers of `f` — a perf
 The registration of [Stacks, Tag 08EH] is on another declaration, so no tag
 attribute is placed here. -/
 theorem exists_roof_tensorKoszul (f : Fin r → A) (E E' : affineDerivedCat A)
-    (hE : RingedSpace.IsPerfect (X := (Spec A).toRingedSpace) E)
+    (hE : AlgebraicGeometry.RingedSpace.IsPerfect (X := (Spec A).toRingedSpace) E)
     (hE' : HasQuasicoherentCohomology A E')
     (α : (restrictD (affineSite A) (unionOfBasicOpens f)).obj E ⟶
       (restrictD (affineSite A) (unionOfBasicOpens f)).obj E') :
@@ -253,9 +254,10 @@ theorem exists_roof_tensorKoszul (f : Fin r → A) (E E' : affineDerivedCat A)
           (restrictD (affineSite A) (unionOfBasicOpens f)).map γ =
             (restrictD (affineSite A) (unionOfBasicOpens f)).map β ≫ α := by
   obtain ⟨e, β, γ, hβ, hγ⟩ := exists_roof_tensorKoszul_aux f E E'
-    (derivedCategoryB_derivedSheafHom_of_isPerfect (Spec A) E E' hE hE') α
+    (AlgebraicGeometry.derivedCategoryB_derivedSheafHom_of_isPerfect (Spec A) E E' hE hE') α
   exact ⟨e, β, γ, isPerfect_koszulDerivedSystem_obj f e, hβ, hγ⟩
 
 end Koszul.DerivedSystem
 
 end
+end Stacks

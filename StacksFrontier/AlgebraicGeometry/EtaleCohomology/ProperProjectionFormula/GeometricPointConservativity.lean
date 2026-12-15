@@ -56,7 +56,7 @@ is the stalk of the inverse image to `Spec Ω` at its tautological point, and st
 isomorphisms ([Stacks, Tag 03PU]). -/
 theorem isIso_of_forall_isIso_etaleModuleInverseImage_map {F G : EtaleModules.{u, 0} Λ Y}
     (φ : F ⟶ G)
-    (h : ∀ y : GeometricPoint Y, IsIso ((etaleModuleInverseImage.{u, 0} Λ y.hom).map φ)) :
+    (h : ∀ y : AlgebraicGeometry.GeometricPoint Y, IsIso ((etaleModuleInverseImage.{u, 0} Λ y.hom).map φ)) :
     IsIso φ := by
   rw [← isIso_iff_of_reflects_iso φ (etaleModuleForgetAb.{u, 0} Λ Y),
     isIso_iff_forall_isIso_smallEtaleStalkAb]
@@ -89,14 +89,14 @@ exact, so it commutes with the cohomology sheaves, and those are detected by
 `Stacks.EtaleCohomology.isIso_of_forall_isIso_etaleModuleInverseImage_map`. -/
 theorem isIso_of_forall_isIso_etaleModuleDerivedInverseImage_map
     {M N : DerivedCategory (EtaleModules.{u, 0} Λ Y)} (φ : M ⟶ N)
-    (h : ∀ y : GeometricPoint Y, IsIso ((etaleModuleDerivedInverseImage.{u, 0} Λ y.hom).map φ)) :
+    (h : ∀ y : AlgebraicGeometry.GeometricPoint Y, IsIso ((etaleModuleDerivedInverseImage.{u, 0} Λ y.hom).map φ)) :
     IsIso φ := by
   rw [DerivedCategory.isIso_iff]
   intro n
   refine isIso_of_forall_isIso_etaleModuleInverseImage_map Λ _ fun y => ?_
   have := h y
-  exact ((etaleModuleInverseImage.{u, 0} Λ
-      y.hom).isIso_homologyFunctor_map_mapDerivedCategory_map_iff
+  exact ((CategoryTheory.Functor.isIso_homologyFunctor_map_mapDerivedCategory_map_iff (etaleModuleInverseImage.{u, 0} Λ
+      y.hom))
     φ n).1 inferInstance
 
 /-- **Derived pullbacks to geometric points detect isomorphisms of `D(Y_étale, Λ̲)`**, on the
@@ -106,7 +106,7 @@ through `Stacks.EtaleCohomology.etaleDerivedEquivalence`. -/
 theorem isIso_of_forall_isIso_etaleRingedDerivedPullback_map
     {M N : @DerivedCategory (EtaleRingedModules.{u, 0} Λ Y) _ _
       (HasDerivedCategory.standard _)} (φ : M ⟶ N)
-    (h : ∀ y : GeometricPoint Y, IsIso ((etaleRingedDerivedPullback.{u, 0} Λ y.hom).map φ)) :
+    (h : ∀ y : AlgebraicGeometry.GeometricPoint Y, IsIso ((etaleRingedDerivedPullback.{u, 0} Λ y.hom).map φ)) :
     IsIso φ := by
   let Φ := etaleDerivedEquivalence.{u, 0} Λ Y
   suffices IsIso (Φ.inverse.map φ) from isIso_of_fully_faithful Φ.inverse φ

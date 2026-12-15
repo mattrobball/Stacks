@@ -72,8 +72,8 @@ adjunction between categories of sheaves of modules on sites.
 @[expose] public section
 
 open CategoryTheory MonoidalCategory CategoryTheory.Sheaf PresheafOfModules AlgebraicGeometry
-open RingedSpaceModuleAdjunction Stacks.RingedSpace Stacks.PullbackMonoidalSheaf
-open Stacks.PullbackGradedAlgebra SheafOfModules.GradedAlgebra
+open _root_.Stacks.RingedSpaceModuleAdjunction Stacks.RingedSpace Stacks.PullbackMonoidalSheaf
+open Stacks.PullbackGradedAlgebra _root_.Stacks.SheafOfModules.GradedAlgebra
 
 open scoped TensorProduct
 

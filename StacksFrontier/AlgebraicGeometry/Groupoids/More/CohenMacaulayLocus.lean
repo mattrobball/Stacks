@@ -41,7 +41,8 @@ open subscheme.
 
 @[expose] public section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits Stacks.Groupoids
+namespace Stacks
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.CategoryTheory.Limits Stacks.Groupoids
 
 universe u
 
@@ -226,3 +227,4 @@ public theorem exists_open_with_preimage_maximal_cohenMacaulayLocus
     (show Q D.g from inferInstance)
 
 end AlgebraicGeometry
+end Stacks

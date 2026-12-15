@@ -35,31 +35,34 @@ when it is on the other.
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+namespace Stacks
+open _root_.CategoryTheory CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 /-- **Affineness of an algebraic space is absolute.**  A presheaf `F` on the big fppf site of `S`
 is an affine algebraic space over `S` exactly when its view over the terminal scheme is an affine
 algebraic space over the terminal scheme.  The representing object changes only by its structure
 morphism, never by its underlying scheme. -/
-theorem isAffineSpace_viewOverIntegers_iff (B : BigFppfSite.{u}) (S : Scheme.{u})
-    (hS : B.Contains S) (hZ : B.Contains (⊤_ Scheme.{u}))
+theorem isAffineSpace_viewOverIntegers_iff (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u})
+    (hS : B.Contains S) (hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u}))
     {F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} :
-    IsAffineSpace B (⊤_ Scheme.{u}) hZ (viewOverIntegers B S hS hZ F) ↔
+    IsAffineSpace B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ (viewOverIntegers B S hS hZ F) ↔
       IsAffineSpace B S hS F := by
   constructor
   · rintro ⟨T, hT, ⟨e⟩⟩
-    obtain ⟨T', hT', ⟨e'⟩⟩ := OverShriek.exists_left_eq_nonempty_iso_yoneda _ e
+    obtain ⟨T', hT', ⟨e'⟩⟩ := CategoryTheory.OverShriek.exists_left_eq_nonempty_iso_yoneda _ e
     have hX : (BigFppfOver.toScheme B S hS).obj T' =
-        (BigFppfOver.toScheme B (⊤_ Scheme.{u}) hZ).obj T :=
+        (BigFppfOver.toScheme B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ).obj T :=
       congrArg B.inclusion.obj hT'
     exact ⟨T', hX ▸ hT, ⟨e'⟩⟩
   · rintro ⟨T, hT, ⟨e⟩⟩
     exact ⟨(Over.map _).obj T, hT,
-      ⟨(OverShriek.relocalizePresheafFunctor _).mapIso e ≪≫
-        (OverShriek.relocalizeYonedaIso _).app T⟩⟩
+      ⟨(CategoryTheory.OverShriek.relocalizePresheafFunctor _).mapIso e ≪≫
+        (CategoryTheory.OverShriek.relocalizeYonedaIso _).app T⟩⟩
 
 end AlgebraicGeometry.Space
+end Stacks

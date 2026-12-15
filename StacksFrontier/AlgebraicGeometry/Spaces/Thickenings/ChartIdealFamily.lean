@@ -28,13 +28,15 @@ directed union of finitely generated invariant ideals (Stacks 0829 on charts,
 
 @[expose] public section
 
-open CategoryTheory
+namespace Stacks
+open _root_.CategoryTheory
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **The target of a surjective closed immersion with affine source is quasi-compact and
 quasi-separated.** -/
@@ -44,7 +46,7 @@ theorem isQuasiCompactSpace_and_isAbsolutelyQuasiSeparated_of_isClosedImmersion
     (hsurj : IsSurjective B S hS j) (haff : IsAffineSpace B S hS P) :
     IsQuasiCompactSpace B S hS W ∧
       IsAbsolutelyQuasiSeparated B S hS B.contains_terminal W := by
-  have hZ : B.Contains (⊤_ Scheme.{u}) := B.contains_terminal
+  have hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u}) := B.contains_terminal
   let Ps : AlgebraicSpaces B S hS := ⟨P, hP⟩
   let V : SpacesEtale B S hS Ps := ⟨Over.mk (𝟙 Ps), fun U φ hφ ↦ hφ⟩
   have hPqcsep : IsQuasiCompactSeparated B S hS hZ P :=
@@ -67,7 +69,7 @@ quasi-coherent submodule of `F`. -/
 theorem exists_fg_invariant_submodule_of_qcqs (hqc : IsQuasiCompactSpace B S hS X)
     (hqs : IsAbsolutelyQuasiSeparated B S hS B.contains_terminal X)
     (hF : IsCartesianOnAffineCharts F) {T T₂ : SmallEtale B S hS X}
-    (hT : IsAffine (chartScheme T)) (hT₂ : IsAffine (chartScheme T₂)) (g₁ g₂ : T₂ ⟶ T)
+    (hT : AlgebraicGeometry.IsAffine (chartScheme T)) (hT₂ : AlgebraicGeometry.IsAffine (chartScheme T₂)) (g₁ g₂ : T₂ ⟶ T)
     (s : Finset (F.val.obj (Opposite.op T))) :
     ∃ M : Submodule (chartRing B S hS X hX T) (F.val.obj (Opposite.op T)), M.FG ∧
       (s : Set (F.val.obj (Opposite.op T))) ⊆ M ∧
@@ -89,8 +91,8 @@ set of all such ideals contained in the defining ideal, ordered by inclusion. -/
 theorem exists_directed_fg_invariant_ideals (X' : AlgebraicSpaces B S hS)
     (Z : ClosedSubspaces B S hS X'.obj) (hqc : IsQuasiCompactSpace B S hS X'.obj)
     (hqs : IsAbsolutelyQuasiSeparated B S hS B.contains_terminal X'.obj)
-    {T T₂ : SmallEtale B S hS X'.obj} (hT : IsAffine (chartScheme T))
-    (hT₂ : IsAffine (chartScheme T₂)) (g₁ g₂ : T₂ ⟶ T) :
+    {T T₂ : SmallEtale B S hS X'.obj} (hT : AlgebraicGeometry.IsAffine (chartScheme T))
+    (hT₂ : AlgebraicGeometry.IsAffine (chartScheme T₂)) (g₁ g₂ : T₂ ⟶ T) :
     ∃ (ι : Type u) (_ : Preorder ι) (_ : IsDirected ι (· ≤ ·)) (_ : Nonempty ι)
       (K : ι → Ideal (chartRing B S hS X'.obj X'.property T)), Monotone K ∧
       (∀ i, (K i).map (chartRestrict (hF := X'.property) g₁) =
@@ -139,3 +141,4 @@ theorem exists_directed_fg_invariant_ideals (X' : AlgebraicSpaces B S hS)
     ⟨⟨a, ha⟩, hsM (Finset.mem_coe.2 (Finset.mem_singleton_self _)), rfl⟩
 
 end AlgebraicGeometry.Space
+end Stacks

@@ -53,6 +53,7 @@ ring of functions `Γ(V, 𝒪_V) = R` is Noetherian, as in
 * [Stacks Project, Tag 0D2U](https://stacks.math.columbia.edu/tag/0D2U)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.isInvertible_modulePullback_obj_structurePresheaf
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasWeakSheafify
@@ -60,13 +61,14 @@ attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsL
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite Stacks.Cohomology.SiteModules
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.Opposite Stacks.Cohomology.SiteModules
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-- **The implication (1) ⟹ (2) of Stacks 0GFB.**  Let `f : Y ⟶ X` be a finite morphism of
 algebraic spaces and `𝓛` an invertible `𝒪_X`-module.  If `X` is a scheme `U` and the restriction of
@@ -118,7 +120,7 @@ affine scheme `V` with Noetherian ring of functions, `f : Y ⟶ X` finite and su
 invertible `𝒪_X`-module.  If `Y` is a scheme `U'` and the restriction of `f^*𝓛` to `U'` is ample,
 then `X` is a scheme and the restriction of `𝓛` to it is ample. -/
 theorem exists_isAmple_of_isAmple_modulePullback
-    (V : BigFppfOver B S hS) [IsAffine ((BigFppfOver.toScheme B S hS).obj V)]
+    (V : BigFppfOver B S hS) [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj V)]
     [IsNoetherianRing Γ((BigFppfOver.toScheme B S hS).obj V, ⊤)]
     {X Y : AlgebraicSpaces B S hS} (pX : X ⟶ schemeSpace V) (hpX : IsProper B S hS pX.hom)
     (f : Y ⟶ X) (hf : IsFinite B S hS f.hom) (hfs : IsSurjective B S hS f.hom)
@@ -139,8 +141,8 @@ theorem exists_isAmple_of_isAmple_modulePullback
   have := enoughInjectives_modules B S hS X.obj X.property
   have := hasInjectiveResolutions_modules B S hS X.obj X.property
   have := enoughInjectives_modules B S hS Y.obj Y.property
-  have : IsLocallyNoetherian ((BigFppfOver.toScheme B S hS).obj V) :=
-    isLocallyNoetherian_of_isOpenImmersion ((BigFppfOver.toScheme B S hS).obj V).isoSpec.hom
+  have : AlgebraicGeometry.IsLocallyNoetherian ((BigFppfOver.toScheme B S hS).obj V) :=
+    AlgebraicGeometry.isLocallyNoetherian_of_isOpenImmersion ((BigFppfOver.toScheme B S hS).obj V).isoSpec.hom
   have hXN := isNoetherian_of_isProper_toAffine B S hS V inferInstance pX hpX
   have hpY : IsProper B S hS (f ≫ pX).hom := isProper_comp' B S hS f.hom pX.hom X.property
     (schemeSpace V).property (isProper_and_isLocallyQuasiFinite_of_isFinite B S hS Y.property
@@ -187,9 +189,9 @@ theorem exists_isAmple_of_isAmple_modulePullback
     exact ⟨n₀, fun n hn =>
       isZero_obj_of_isZero_obj_biproduct (T n ⋙ Γ.rightDerived 1) N hr (h n hn)⟩
   have hbase : ∀ (Z : Subfunctor X.obj) (hZ : IsClosedSubspace B S hS Z)
-      (M : Modules.{u, u} B S hS (pullback f (closedSubfunctorι B S hS hZ)).obj
-        (pullback f (closedSubfunctorι B S hS hZ)).property),
-      M.IsQuasicoherentOnSite → IsCoherent B S hS _ _ M →
+      (M : Modules.{u, u} B S hS (Limits.pullback f (closedSubfunctorι B S hS hZ)).obj
+        (Limits.pullback f (closedSubfunctorι B S hS hZ)).property),
+      (SheafOfModules.IsQuasicoherentOnSite M) → IsCoherent B S hS _ _ M →
         P ((modulePushforward B S hS (closedSubfunctorι B S hS hZ)).obj
           ((modulePushforward B S hS (pullback.snd f (closedSubfunctorι B S hS hZ))).obj M)) := by
     intro Z hZ M _ hMc
@@ -210,13 +212,13 @@ theorem exists_isAmple_of_isAmple_modulePullback
       let Q := twistStep B S hS Y.obj Y.property ((modulePullback B S hS f).obj
           L) ((d + 1 : ℕ) : ℤ) N
       have hQ := hn₀ (d + 1) (by omega) 1 one_pos
-      have : N.IsQuasicoherentOnSite := hNc.toIsQuasicoherentOnSite
-      have : ((modulePullback B S hS f).obj L).IsQuasicoherentOnSite :=
+      have : (SheafOfModules.IsQuasicoherentOnSite N) := hNc.toIsQuasicoherentOnSite
+      have : (SheafOfModules.IsQuasicoherentOnSite ((modulePullback B S hS f).obj L)) :=
         isQuasicoherentOnSite_of_isInvertible B S hS Y _ (isInvertible_modulePullback_obj B S hS f
           L (Stacks.SheafOfModules.IsInvertible.toAlgebraicGeometry _ _ L hL))
       have := isQuasicoherentOnSite_tensorPow_of_pos ((modulePullback B S hS f).obj L)
         inferInstance (d + 1) (Nat.succ_pos d)
-      have hQqc : Q.IsQuasicoherentOnSite :=
+      have hQqc : (SheafOfModules.IsQuasicoherentOnSite Q) :=
         SheafOfModules.IsQuasicoherentOnSite.of_iso
           (twistStepSuccIsoTensorPow Y ((modulePullback B S hS f).obj L) d N).symm
           (isQuasicoherentOnSite_tensorObj B S hS Y.obj Y.property N _)
@@ -255,7 +257,7 @@ its restriction to `U` (`AlgebraicGeometry.Space.baseChangeModule`) is invertibl
 source also assumes `Y` proper over `R`; that follows, a finite morphism being proper. -/
 @[stacks 0GFB]
 theorem exists_isAmple_iff_exists_isAmple_modulePullback
-    (V : BigFppfOver B S hS) [IsAffine ((BigFppfOver.toScheme B S hS).obj V)]
+    (V : BigFppfOver B S hS) [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj V)]
     [IsNoetherianRing Γ((BigFppfOver.toScheme B S hS).obj V, ⊤)]
     {X Y : AlgebraicSpaces B S hS} (pX : X ⟶ schemeSpace V) (hpX : IsProper B S hS pX.hom)
     (f : Y ⟶ X) (hf : IsFinite B S hS f.hom) (hfs : IsSurjective B S hS f.hom)
@@ -280,3 +282,4 @@ theorem exists_isAmple_iff_exists_isAmple_modulePullback
 end AlgebraicGeometry.Space
 
 end
+end Stacks

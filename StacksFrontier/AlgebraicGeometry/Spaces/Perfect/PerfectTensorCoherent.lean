@@ -43,6 +43,7 @@ algebraic space (Stacks 07UA).
 * [Stacks Project, Tag 07UA](https://stacks.math.columbia.edu/tag/07UA)
 -/
 
+namespace Stacks
 attribute [local instance]
   AlgebraicGeometry.Space.smallEtaleRingedSite_O_over_hasMapBifunctor_sheafTensor
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_O_over_sheafTensor_additive
@@ -65,11 +66,12 @@ attribute [local instance]
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance 10000] HasDerivedCategory.standard
 attribute [local instance] smallEtaleRingedSite_essentiallySmall
@@ -80,7 +82,7 @@ open Stacks.SheafOfModules.DerivedTensorProduct.OfEssentiallySmall
   (restrictTensorComplex exists_coversTop_restrict_tensor_models)
 open Stacks.DerivedTensor.ExtensionByZero.OfEssentiallySmall (restriction restrictionComplex)
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S) (X : AlgebraicSpaces B S hS)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S) (X : AlgebraicSpaces B S hS)
 
 /-- **The cohomology of `E ⊗^L_{𝒪_X} 𝒢` is coherent** for `E` perfect and `𝒢` a complex of
 coherent `𝒪_X`-modules. -/
@@ -141,3 +143,4 @@ theorem isCoherent_homology_derivedTensor_of_isPerfect
 end AlgebraicGeometry.Space
 
 end
+end Stacks

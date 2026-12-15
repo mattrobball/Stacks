@@ -37,9 +37,10 @@ of `κ(x)` is expressed by a ring equivalence commuting with the maps from `𝒪
 factor through the surjection `𝒪_{X,x} → κ(x)`.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory AlgebraicGeometry TopologicalSpace
+open _root_.CategoryTheory _root_.AlgebraicGeometry _root_.TopologicalSpace
 open Stacks.NormalizationStalkAmbient
 
 universe u
@@ -412,7 +413,7 @@ private noncomputable def IsAffineOpen.residueFieldEquivPrimeIdealOf {Z : Scheme
 
 private lemma IsAffineOpen.residueFieldEquivPrimeIdealOf_comp_residue_germ {Z : Scheme.{u}}
     {V : Z.Opens} (hV : IsAffineOpen V) (z : Z) (hz : z ∈ V) :
-    (hV.residueFieldEquivPrimeIdealOf z hz).toRingHom.comp
+    ((residueFieldEquivPrimeIdealOf hV z hz)).toRingHom.comp
         ((Z.residue z).hom.comp (Z.presheaf.germ V z hz).hom) =
       algebraMap Γ(Z, V) (hV.primeIdealOf ⟨z, hz⟩).asIdeal.ResidueField := by
   let q := hV.primeIdealOf ⟨z, hz⟩
@@ -423,7 +424,7 @@ private lemma IsAffineOpen.residueFieldEquivPrimeIdealOf_comp_residue_germ {Z : 
         ((Z.residueFieldCongr hzq.symm).hom.hom.comp
           ((Z.residue z).hom.comp (Z.presheaf.germ V z hz).hom))) = _
   rw [residueFieldCongr_hom_comp_residue_germ _ hzq.symm V hz hqV,
-    hV.residueFieldMap_fromSpec_comp_residue_germ q hqV,
+    (residueFieldMap_fromSpec_comp_residue_germ hV q hqV),
     Scheme.Spec.residueFieldIso_hom_comp_residue_germ_top]
 
 private lemma exists_residueField_equiv_quotient_of_localization {T S : Type*} [CommRing T]
@@ -511,7 +512,7 @@ private lemma exists_residueFieldEquiv_normalizationFiberEquivOfAffine
     exact qL.map_comap_of_surjective _ eSL.toRingEquiv.surjective
   obtain ⟨e, he⟩ := exists_residueField_equiv_quotient_of_localization N eSL q.asIdeal
     (disjoint_map_primeCompl_of_comap_eq φ hqp) M hqLmax hMmap
-  let eY := hV.residueFieldEquivPrimeIdealOf y.val hyV
+  let eY := (AlgebraicGeometry.IsAffineOpen.residueFieldEquivPrimeIdealOf hV y.val hyV)
   have hEvalY : (eY.toRingHom.comp (normalizationFiberResidueMap X hX x y)).comp
       (algebraMap T S) = algebraMap T q.asIdeal.ResidueField := by
     have hNchart :
@@ -520,7 +521,7 @@ private lemma exists_residueFieldEquiv_normalizationFiberEquivOfAffine
             ((Scheme.normalizationScheme X hX).presheaf.germ V y.val hyV).hom :=
       normalizationFiberResidueMap_comp_germ X hX x y U hxU hyV
     rw [RingHom.comp_assoc, hNchart]
-    exact hV.residueFieldEquivPrimeIdealOf_comp_residue_germ y.val hyV
+    exact (AlgebraicGeometry.IsAffineOpen.residueFieldEquivPrimeIdealOf_comp_residue_germ hV y.val hyV)
   refine ⟨eY.trans e, IsLocalization.ringHom_ext N (RingHom.ext fun t => ?_)⟩
   have hval : eY (normalizationFiberResidueMap X hX x y (algebraMap T S t)) =
       algebraMap T q.asIdeal.ResidueField t := by
@@ -571,3 +572,4 @@ public theorem normalizationFiberEquivMaximalSpectrum
 end AlgebraicGeometry
 
 end
+end Stacks

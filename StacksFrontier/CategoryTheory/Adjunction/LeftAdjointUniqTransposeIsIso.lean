@@ -23,13 +23,15 @@ The transposition identity they rest on is
 `CategoryTheory.Adjunction.homEquiv_leftAdjointUniq_inv_app_comp`.
 -/
 
+namespace Stacks
 @[expose] public section
 
 universe v₀ v₁ u₀ u₁
 
 namespace CategoryTheory.Adjunction
+open scoped _root_.CategoryTheory _root_.CategoryTheory.Adjunction
 
-open CategoryTheory
+open CategoryTheory _root_.CategoryTheory
 
 variable {C : Type u₀} {D : Type u₁} [Category.{v₀} C] [Category.{v₁} D]
 
@@ -41,7 +43,7 @@ the inside rather than the morphism. -/
 public theorem homEquiv_symm_eq_leftAdjointUniq_inv_app_comp {L₁ L₂ : C ⥤ D} {R : D ⥤ C}
     (adj₁ : L₁ ⊣ R) (adj₂ : L₂ ⊣ R) {X : C} {Y : D} (g : X ⟶ R.obj Y) :
     (adj₂.homEquiv X Y).symm g =
-      (leftAdjointUniq adj₁ adj₂).inv.app X ≫ (adj₁.homEquiv X Y).symm g :=
+      (Adjunction.leftAdjointUniq adj₁ adj₂).inv.app X ≫ (adj₁.homEquiv X Y).symm g :=
   (adj₂.homEquiv X Y).injective (by
     rw [Equiv.apply_symm_apply, homEquiv_leftAdjointUniq_inv_app_comp,
       Equiv.apply_symm_apply])
@@ -58,7 +60,7 @@ public theorem isIso_homEquiv_symm_iff_of_rightAdjointEq {L₁ L₂ : C ⥤ D} {
     (adj₁ : L₁ ⊣ R) (adj₂ : L₂ ⊣ R) {X : C} {Y : D} (g : X ⟶ R.obj Y) :
     IsIso ((adj₁.homEquiv X Y).symm g) ↔ IsIso ((adj₂.homEquiv X Y).symm g) := by
   rw [homEquiv_symm_eq_leftAdjointUniq_inv_app_comp adj₁ adj₂ g,
-    isIso_comp_left_iff ((leftAdjointUniq adj₁ adj₂).inv.app X)]
+    isIso_comp_left_iff ((Adjunction.leftAdjointUniq adj₁ adj₂).inv.app X)]
 
 /-- **A transpose is invertible for one of two adjunctions of isomorphic functors exactly when it
 is invertible for the other.** Let `adj₁ : L₁ ⊣ R₁` and `adj₂ : L₂ ⊣ R₂` be adjunctions whose
@@ -72,7 +74,7 @@ public theorem isIso_homEquiv_symm_iff_of_natIsoRight {L₁ L₂ : C ⥤ D} {R�
     IsIso ((adj₁.homEquiv X Y).symm g) ↔
       IsIso ((adj₂.homEquiv X Y).symm (g ≫ e.hom.app Y)) := by
   have hiff := isIso_homEquiv_symm_iff_of_rightAdjointEq adj₁ (adj₂.ofNatIsoRight e.symm) g
-  rwa [homEquiv_ofNatIsoRight_symm_apply] at hiff
+  rwa [Adjunction.homEquiv_ofNatIsoRight_symm_apply] at hiff
 
 /-- **Two transposes related by a square with invertible vertical sides are invertible
 together.** Let `adj₁ : L₁ ⊣ R₁` and `adj₂ : L₂ ⊣ R₂` be adjunctions with `e : R₁ ≅ R₂`, let
@@ -91,8 +93,8 @@ public theorem isIso_homEquiv_symm_iff_of_square {L₁ L₂ : C ⥤ D} {R₁ R�
   rw [isIso_homEquiv_symm_iff_of_natIsoRight adj₁ adj₂ e u]
   have hstep : (adj₂.homEquiv X₁ Y₁).symm (u ≫ e.hom.app Y₁) ≫ β.hom =
       L₂.map α.hom ≫ (adj₂.homEquiv X₂ Y₂).symm v := by
-    rw [← homEquiv_naturality_right_symm, Category.assoc, hsq,
-      homEquiv_naturality_left_symm]
+    rw [← Adjunction.homEquiv_naturality_right_symm, Category.assoc, hsq,
+      Adjunction.homEquiv_naturality_left_symm]
   rw [← isIso_comp_right_iff _ β.hom, hstep,
     isIso_comp_left_iff (L₂.map α.hom) ((adj₂.homEquiv X₂ Y₂).symm v)]
 
@@ -108,3 +110,4 @@ public theorem isIso_homEquiv_symm_iff_of_isoSquare {L : C ⥤ D} {R : D ⥤ C} 
 end CategoryTheory.Adjunction
 
 end
+end Stacks

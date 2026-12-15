@@ -32,6 +32,7 @@ keep the whiskered composites well-typed.
 
 @[expose] public section
 
+namespace Stacks
 open CategoryTheory
 open CategoryTheory.Bicategory
 
@@ -640,3 +641,4 @@ theorem dottedArrows_equiv
   exact ⟨(dottedFunctor φ γ').asEquivalence⟩
 
 end CategoryTheory.DottedArrowBaseChange
+end Stacks

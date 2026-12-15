@@ -157,15 +157,17 @@ small étale site.)
 * [Stacks Project, Tag 021V](https://stacks.math.columbia.edu/tag/021V)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- Restriction of sheaves of modules from the big fppf site of `S` to its big affine fppf
 site, taken over the restricted structure sheaf. This is the functor induced on modules by the
@@ -228,7 +230,7 @@ public abbrev IsRestrictionOfQuasicoherent
     (F : SheafOfModules.{u}
       (Stacks.SheafOfModules.Tensor.ringSheaf (bigAffineFppfRingedSite B S hS).O)) : Prop :=
   ∃ M : SheafOfModules.{u} (BigFppfOver.structureSheaf B S hS),
-    M.IsQuasicoherentOnSite ∧ Nonempty (F ≅ (bigAffineFppfModuleRestriction B S hS).obj M)
+    (SheafOfModules.IsQuasicoherentOnSite M) ∧ Nonempty (F ≅ (bigAffineFppfModuleRestriction B S hS).obj M)
 
 /-- **Condition (8) of Stacks 0GZV at `τ = fppf`**: `𝓕` is the restriction to the affine
 objects of the associated module `𝒢^a` of a quasi-coherent `𝒪_S`-module `𝒢`, and `𝒢` is unique
@@ -289,3 +291,4 @@ public theorem bigAffineFppf_isRestrictionOfQuasicoherent_iff_isRestrictedAssoci
 end AlgebraicGeometry
 
 end
+end Stacks

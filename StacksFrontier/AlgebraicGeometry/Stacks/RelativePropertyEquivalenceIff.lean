@@ -80,22 +80,24 @@ to share a universe pair; that is the widest form in which the equivalence can b
 * [Stacks Project, Tag 0459](https://stacks.math.columbia.edu/tag/0459)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 universe u v₁ v₂ v₃ v₄ w₁ w₂ w₃ w₄
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 section Pointwise
 
-variable {𝒳' : CatFiberedInGroupoids.{u, v₁, u + 1, w₁} (BigFppfOver B S hS)}
-  {𝒳 : CatFiberedInGroupoids.{u, v₂, u + 1, w₂} (BigFppfOver B S hS)}
-  {𝒴' : CatFiberedInGroupoids.{u, v₃, u + 1, w₃} (BigFppfOver B S hS)}
-  {𝒴 : CatFiberedInGroupoids.{u, v₄, u + 1, w₄} (BigFppfOver B S hS)}
+variable {𝒳' : CategoryTheory.CatFiberedInGroupoids.{u, v₁, u + 1, w₁} (BigFppfOver B S hS)}
+  {𝒳 : CategoryTheory.CatFiberedInGroupoids.{u, v₂, u + 1, w₂} (BigFppfOver B S hS)}
+  {𝒴' : CategoryTheory.CatFiberedInGroupoids.{u, v₃, u + 1, w₃} (BigFppfOver B S hS)}
+  {𝒴 : CategoryTheory.CatFiberedInGroupoids.{u, v₄, u + 1, w₄} (BigFppfOver B S hS)}
 
 /-- **The reverse of `AlgebraicGeometry.Stack.relativeProperty_of_equivalences`.** In a
 2-commutative square whose two horizontal 1-morphisms `a` and `b` are equivalences, the relative
@@ -119,8 +121,8 @@ theorem relativeProperty_of_equivalences_symm (P : MorphismProperty (AlgebraicSp
       (F : (BigFppfOver B U.left.obj U.left.property)ᵒᵖ ⥤ Type u)
       (hF : IsAlgebraicSpace B U.left.obj U.left.property F),
       Nonempty (StacksRepresentableCFG.EquivalenceOver
-        (TwoFibreProductOver.fst (Over.map U.hom) 𝒳'.val.p 𝒴'.val.p y' f'.toFunctor)
-        (presheafOfCategories (F ⋙ typeToCat)).p) →
+        (CategoryTheory.TwoFibreProductOver.fst (Over.map U.hom) 𝒳'.val.p 𝒴'.val.p y' f'.toFunctor)
+        (CategoryTheory.presheafOfCategories (F ⋙ typeToCat)).p) →
       P (algebraicSpaceMap B S hS U
         ((spacesOverSmallerBaseFunctor B U.left.obj S U.left.property hS U.hom).obj ⟨F, hF⟩))) :
     ∀ (U : BigFppfOver B S hS)
@@ -129,14 +131,14 @@ theorem relativeProperty_of_equivalences_symm (P : MorphismProperty (AlgebraicSp
       (F : (BigFppfOver B U.left.obj U.left.property)ᵒᵖ ⥤ Type u)
       (hF : IsAlgebraicSpace B U.left.obj U.left.property F),
       Nonempty (StacksRepresentableCFG.EquivalenceOver
-        (TwoFibreProductOver.fst (Over.map U.hom) 𝒳.val.p 𝒴.val.p y f.toFunctor)
-        (presheafOfCategories (F ⋙ typeToCat)).p) →
+        (CategoryTheory.TwoFibreProductOver.fst (Over.map U.hom) 𝒳.val.p 𝒴.val.p y f.toFunctor)
+        (CategoryTheory.presheafOfCategories (F ⋙ typeToCat)).p) →
       P (algebraicSpaceMap B S hS U
         ((spacesOverSmallerBaseFunctor B U.left.obj S U.left.property hS U.hom).obj ⟨F, hF⟩)) := by
   rintro U y hy F hF ⟨E⟩
   -- a quasi-inverse of `b` over the site, with a vertical counit
   obtain ⟨bInv, hbInv, _ηb, εb, _hηb, hεb⟩ :=
-    Functor.IsFiberedInGroupoids.isEquivalence_over 𝒴'.val.p 𝒴.val.p
+    CategoryTheory.Functor.IsFiberedInGroupoids.isEquivalence_over 𝒴'.val.p 𝒴.val.p
       𝒴'.isFiberedInGroupoids 𝒴.isFiberedInGroupoids b.toFunctor b.w
       (inferInstance : b.toFunctor.IsEquivalence)
   -- the point of `𝒴'` that `y` pushes back to
@@ -154,15 +156,15 @@ theorem relativeProperty_of_equivalences_symm (P : MorphismProperty (AlgebraicSp
   obtain ⟨k⟩ :=
     nonempty_equivalenceOver_fst_of_equivalences B S hS f' f a b α U (y ⋙ bInv) hy'
   exact hP' U (y ⋙ bInv) hy' F hF
-    ⟨k.trans ((TwoFibreProductOver.reindexEquivalenceOver
+    ⟨k.trans ((CategoryTheory.TwoFibreProductOver.reindexEquivalenceOver
       (G := f.toFunctor) θ hθ).trans E)⟩
 
 end Pointwise
 
 section Iff
 
-variable {𝒳' 𝒴' : CatFiberedInGroupoids.{u, v₁, u + 1, w₁} (BigFppfOver B S hS)}
-  {𝒳 𝒴 : CatFiberedInGroupoids.{u, v₂, u + 1, w₂} (BigFppfOver B S hS)}
+variable {𝒳' 𝒴' : CategoryTheory.CatFiberedInGroupoids.{u, v₁, u + 1, w₁} (BigFppfOver B S hS)}
+  {𝒳 𝒴 : CategoryTheory.CatFiberedInGroupoids.{u, v₂, u + 1, w₂} (BigFppfOver B S hS)}
 
 /-- **Stacks 0459.** In a 2-commutative square of categories fibred in groupoids over the big fppf
 site of `S` whose two horizontal 1-morphisms are equivalences, a vertical 1-morphism representable
@@ -198,3 +200,4 @@ end Iff
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

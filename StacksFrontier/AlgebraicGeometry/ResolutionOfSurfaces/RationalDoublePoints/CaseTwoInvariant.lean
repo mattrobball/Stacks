@@ -35,11 +35,13 @@ local ring of dimension two in case II satisfies `w₃² = w₁Φ` with `Φ = c�
 * [Stacks Project, Tag 0BGE](https://stacks.math.columbia.edu/tag/0BGE)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open IsLocalRing
+open _root_.IsLocalRing
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 variable {B : Type*} [CommRing B] [IsLocalRing B]
 
@@ -384,3 +386,4 @@ theorem HasDoubleLineRelationUnit.hasDoubleLineRelation {w : Fin 3 → B}
 end AlgebraicGeometry
 
 end
+end Stacks

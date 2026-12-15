@@ -82,8 +82,8 @@ universe u r
 
 namespace Stacks.EtaleCohomology
 
-attribute [local instance] SmallEtale.isRightAdjointPushforward_moduleCat
-  SmallEtale.hasWeakSheafifyOver_moduleCat moduleCat_hasLimitsOfSize
+attribute [local instance] AlgebraicGeometry.SmallEtale.isRightAdjointPushforward_moduleCat
+  AlgebraicGeometry.SmallEtale.hasWeakSheafifyOver_moduleCat moduleCat_hasLimitsOfSize
 
 variable (Λ : Type r) [CommRing Λ] [IsNoetherianRing Λ]
 
@@ -97,16 +97,16 @@ omit [IsNoetherianRing Λ] in
 /-- Constructibility of the inverse image along a morphism `g` of a big étale site `B`, read in
 `B`, is constructibility of the inverse image in the model `EtaleModules`. -/
 private theorem isConstructibleEtaleModule_etaleModuleInverseImage_iff_of_bigSite
-    (B : BigEtaleSite.{u}) {S T : B.Scheme} (g : T ⟶ S) (F : EtaleModules.{u, r} Λ S.obj) :
+    (B : AlgebraicGeometry.BigEtaleSite.{u}) {S T : B.Scheme} (g : T ⟶ S) (F : EtaleModules.{u, r} Λ S.obj) :
     IsConstructibleEtaleModule Λ ((etaleModuleInverseImage.{u, r} Λ (B.inclusion.map g)).obj F) ↔
-      IsConstructibleModuleSheaf B T Λ
+      AlgebraicGeometry.IsConstructibleModuleSheaf B T Λ
         (((AlgebraicGeometry.smallEtaleBaseChange B g).sheafPullback (ModuleCat.{max (u + 1) r} Λ)
-          (SmallEtale.topology B S.obj S.property) (SmallEtale.topology B T.obj T.property)).obj
+          (AlgebraicGeometry.SmallEtale.topology B S.obj S.property) (AlgebraicGeometry.SmallEtale.topology B T.obj T.property)).obj
           ((etaleModuleToBoundedSite Λ B S.property).obj F)) := by
   rw [isConstructibleEtaleModule_iff_isConstructibleModuleSheaf Λ B T.property]
-  exact ⟨isConstructibleModuleSheaf_congr B Λ T
+  exact ⟨AlgebraicGeometry.isConstructibleModuleSheaf_congr B Λ T
       (etaleModuleToBoundedSiteInverseImageIso Λ B g F).symm,
-    isConstructibleModuleSheaf_congr B Λ T (etaleModuleToBoundedSiteInverseImageIso Λ B g F)⟩
+    AlgebraicGeometry.isConstructibleModuleSheaf_congr B Λ T (etaleModuleToBoundedSiteInverseImageIso Λ B g F)⟩
 
 /-- **[Stacks, Tag 095G], in the model `EtaleModules`.** Let `Λ` be a Noetherian ring and
 `g : X' ⟶ X` a morphism of schemes. The inverse image `g⁻¹ ℱ` of a constructible sheaf `ℱ` of
@@ -114,14 +114,14 @@ private theorem isConstructibleEtaleModule_etaleModuleInverseImage_iff_of_bigSit
 theorem isConstructibleEtaleModule_etaleModuleInverseImage {X X' : Scheme.{u}} (g : X' ⟶ X)
     (F : EtaleModules.{u, r} Λ X) (hF : IsConstructibleEtaleModule Λ F) :
     IsConstructibleEtaleModule Λ ((etaleModuleInverseImage.{u, r} Λ g).obj F) := by
-  let B := BigEtaleSite.ofSet ({X, X'} : Set Scheme.{u})
-  have hX : B.Contains X := BigEtaleSite.contains_ofSet _ (by simp)
-  have hX' : B.Contains X' := BigEtaleSite.contains_ofSet _ (by simp)
+  let B := AlgebraicGeometry.BigEtaleSite.ofSet ({X, X'} : Set Scheme.{u})
+  have hX : B.Contains X := AlgebraicGeometry.BigEtaleSite.contains_ofSet _ (by simp)
+  have hX' : B.Contains X' := AlgebraicGeometry.BigEtaleSite.contains_ofSet _ (by simp)
   let gb : B.obj X' hX' ⟶ B.obj X hX := B.inclusion.preimage g
   have hgb : B.inclusion.map gb = g := Functor.map_preimage _ _
   exact (IsConstructibleEtaleModule Λ).prop_of_iso (etaleModuleInverseImageObjCongr Λ hgb F)
     ((isConstructibleEtaleModule_etaleModuleInverseImage_iff_of_bigSite Λ B gb F).2
-      (isConstructibleModuleSheaf_pullback B Λ gb _
+      (AlgebraicGeometry.isConstructibleModuleSheaf_pullback B Λ gb _
         ((isConstructibleEtaleModule_iff_isConstructibleModuleSheaf Λ B hX F).1 hF)))
 
 /-- **[Stacks, Tag 095G], restriction along an étale morphism.** For an étale morphism
@@ -143,13 +143,13 @@ theorem isConstructibleEtaleModule_iff_forall_etaleModuleRestriction {X : Scheme
       ∀ k, IsConstructibleEtaleModule Λ ((etaleModuleRestriction.{u, r} Λ (j k)).obj F) := by
   refine ⟨fun hF k ↦ isConstructibleEtaleModule_etaleModuleRestriction Λ (j k) F hF,
     fun hloc ↦ ?_⟩
-  let B := BigEtaleSite.containing X
-  have hX : B.Contains X := BigEtaleSite.contains_containing X
-  have hU : ∀ k, B.Contains (U k) := fun k ↦ Scheme.size_lt_of_isOpenImmersion (j k) hX
+  let B := AlgebraicGeometry.BigEtaleSite.containing X
+  have hX : B.Contains X := AlgebraicGeometry.BigEtaleSite.contains_containing X
+  have hU : ∀ k, B.Contains (U k) := fun k ↦ AlgebraicGeometry.Scheme.size_lt_of_isOpenImmersion (j k) hX
   let jb : ∀ k, B.obj (U k) (hU k) ⟶ B.obj X hX := fun k ↦ B.inclusion.preimage (j k)
   have hjb : ∀ k, B.inclusion.map (jb k) = j k := fun k ↦ Functor.map_preimage _ _
   refine (isConstructibleEtaleModule_iff_isConstructibleModuleSheaf Λ B hX F).2 ?_
-  refine isConstructibleModuleSheaf_of_openCover B Λ (B.obj X hX) _ (fun k ↦ B.obj (U k) (hU k))
+  refine AlgebraicGeometry.isConstructibleModuleSheaf_of_openCover B Λ (B.obj X hX) _ (fun k ↦ B.obj (U k) (hU k))
     jb (fun k ↦ by rw [hjb]; infer_instance) ?_ fun k ↦ ?_
   · simpa only [hjb] using hcover.symm
   · refine (isConstructibleEtaleModule_etaleModuleInverseImage_iff_of_bigSite Λ B (jb k) F).1 ?_
@@ -180,15 +180,15 @@ theorem isConstructibleEtaleModule_of_constructible_immersion_cover {X : Scheme.
     (hcover : ⋃ i, Set.range (j i).base = Set.univ)
     (hF : ∀ i, IsConstructibleEtaleModule Λ ((etaleModuleInverseImage.{u, r} Λ (j i)).obj F)) :
     IsConstructibleEtaleModule Λ F := by
-  let B := BigEtaleSite.containing X
-  have hX : B.Contains X := BigEtaleSite.contains_containing X
-  have hT : ∀ i, B.Contains (T i) := fun i ↦ Scheme.size_lt_of_isImmersion (j i) hX
+  let B := AlgebraicGeometry.BigEtaleSite.containing X
+  have hX : B.Contains X := AlgebraicGeometry.BigEtaleSite.contains_containing X
+  have hT : ∀ i, B.Contains (T i) := fun i ↦ AlgebraicGeometry.Scheme.size_lt_of_isImmersion (j i) hX
   let jb : ∀ i, B.obj (T i) (hT i) ⟶ B.obj X hX := fun i ↦ B.inclusion.preimage (j i)
   have hjb : ∀ i, B.inclusion.map (jb i) = j i := fun i ↦ Functor.map_preimage _ _
   have : CompactSpace (B.obj X hX).obj := ‹CompactSpace X›
   have : QuasiSeparatedSpace (B.obj X hX).obj := ‹QuasiSeparatedSpace X›
   refine (isConstructibleEtaleModule_iff_isConstructibleModuleSheaf Λ B hX F).2 ?_
-  refine isConstructibleModuleSheaf_of_constructible_immersion_cover B (B.obj X hX) Λ _
+  refine AlgebraicGeometry.isConstructibleModuleSheaf_of_constructible_immersion_cover B (B.obj X hX) Λ _
     (fun i ↦ B.obj (T i) (hT i)) jb (fun i ↦ by rw [hjb]; infer_instance)
     (fun i ↦ by rw [hjb]; exact hc i) (by simpa only [hjb] using hcover.symm) fun i ↦ ?_
   refine (isConstructibleEtaleModule_etaleModuleInverseImage_iff_of_bigSite Λ B (jb i) F).1 ?_
@@ -291,9 +291,9 @@ theorem isConstructibleEtaleModule_constantSheaf (X : Scheme.{u})
     (E : ModuleCat.{max (u + 1) r} Λ) [Module.Finite Λ E] :
     IsConstructibleEtaleModule Λ
       ((constantSheaf X.smallEtaleTopology (ModuleCat.{max (u + 1) r} Λ)).obj E) := by
-  let B := BigEtaleSite.containing X
-  have hX : B.Contains X := BigEtaleSite.contains_containing X
-  refine isConstructibleModuleSheaf_of_isFiniteTypeLocallyConstant B (B.obj X hX) Λ _ ?_
+  let B := AlgebraicGeometry.BigEtaleSite.containing X
+  have hX : B.Contains X := AlgebraicGeometry.BigEtaleSite.contains_containing X
+  refine AlgebraicGeometry.isConstructibleModuleSheaf_of_isFiniteTypeLocallyConstant B (B.obj X hX) Λ _ ?_
   refine (isFiniteTypeLocallyConstantModuleSheaf_etaleModuleToBoundedSite_iff Λ B hX _).2 ?_
   exact Stacks.ConstantSheaf.isFiniteTypeLocallyConstantModuleSheaf_of_constant
     X.smallEtaleTopology Λ (E := E) (inferInstanceAs (Module.Finite Λ E)) (Iso.refl _)

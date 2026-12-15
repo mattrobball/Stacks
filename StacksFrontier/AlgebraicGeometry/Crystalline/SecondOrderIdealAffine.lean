@@ -51,10 +51,11 @@ map of [Stacks, Tag 07IQ] at `q₀`.
 * [Stacks Project, Tag 07MF](https://stacks.math.columbia.edu/tag/07MF)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory AlgebraicGeometry Opposite TopologicalSpace PresheafOfModules
-open scoped AlgebraicGeometry TensorProduct ChangeOfRings
+open _root_.CategoryTheory _root_.AlgebraicGeometry Opposite _root_.TopologicalSpace _root_.PresheafOfModules
+open scoped _root_.AlgebraicGeometry _root_.TensorProduct ChangeOfRings
 
 universe u
 
@@ -314,7 +315,7 @@ variable [IsAffine A.thickening.target.scheme] [(ambientSchemeModules M A).IsQua
 /-- The affine base-change comparison of [Stacks, Tag 01I9] at the whole of the two ambient
 schemes, which are affine. -/
 abbrev affineBaseChangeTopIso :=
-  affinePullbackSectionsBaseChangeIso (secondOrderThickeningSiteQ₀ S A).targetHom.hom
+  AlgebraicGeometry.affinePullbackSectionsBaseChangeIso (secondOrderThickeningSiteQ₀ S A).targetHom.hom
     (ambientSchemeModules M A) (isAffineOpen_top _) (isAffineOpen_top _)
     (top_le_preimage_siteQ₀ A)
 
@@ -414,7 +415,7 @@ theorem bijective_affineExtensionHom (hM : IsSheafCrystal M) :
 /-- The base-change comparison at `⊤, ⊤` carries `1 ⊗ a` to the pullback of `a`. -/
 theorem affineBaseChangeTop_one_tmul
     (a : Γ(ambientSchemeModules M A, (⊤ : A.thickening.target.scheme.Opens))) :
-    (affinePullbackSectionsBaseChangeIso (secondOrderThickeningSiteQ₀ S A).targetHom.hom
+    (AlgebraicGeometry.affinePullbackSectionsBaseChangeIso (secondOrderThickeningSiteQ₀ S A).targetHom.hom
         (ambientSchemeModules M A) (isAffineOpen_top _) (isAffineOpen_top _)
         (top_le_preimage_siteQ₀ A)).hom ((1 : Γ(
         (secondOrderThickeningObject S A).thickening.target.scheme,
@@ -422,7 +423,7 @@ theorem affineBaseChangeTop_one_tmul
         Γ(A.thickening.target.scheme, (⊤ : A.thickening.target.scheme.Opens)),
         ((secondOrderThickeningSiteQ₀ S A).targetHom.hom.appLE ⊤ ⊤
           (top_le_preimage_siteQ₀ A)).hom] a) = ambientPullbackSectionTopModule M A a :=
-  affinePullbackSectionsBaseChangeIso_one_tmul (secondOrderThickeningSiteQ₀ S A).targetHom.hom
+  AlgebraicGeometry.affinePullbackSectionsBaseChangeIso_one_tmul (secondOrderThickeningSiteQ₀ S A).targetHom.hom
     (ambientSchemeModules M A) (isAffineOpen_top _) (isAffineOpen_top _)
     (top_le_preimage_siteQ₀ A) a
 
@@ -431,14 +432,14 @@ theorem affineBaseChangeTop_tmul
     (r : Γ((secondOrderThickeningObject S A).thickening.target.scheme,
       (⊤ : (secondOrderThickeningObject S A).thickening.target.scheme.Opens)))
     (a : Γ(ambientSchemeModules M A, (⊤ : A.thickening.target.scheme.Opens))) :
-    (affinePullbackSectionsBaseChangeIso (secondOrderThickeningSiteQ₀ S A).targetHom.hom
+    (AlgebraicGeometry.affinePullbackSectionsBaseChangeIso (secondOrderThickeningSiteQ₀ S A).targetHom.hom
         (ambientSchemeModules M A) (isAffineOpen_top _) (isAffineOpen_top _)
         (top_le_preimage_siteQ₀ A)).hom (r ⊗ₜ[
         Γ(A.thickening.target.scheme, (⊤ : A.thickening.target.scheme.Opens)),
         ((secondOrderThickeningSiteQ₀ S A).targetHom.hom.appLE ⊤ ⊤
           (top_le_preimage_siteQ₀ A)).hom] a) =
       r • ambientPullbackSectionTopModule M A a :=
-  (affinePullbackSectionsBaseChangeIso_tmul (secondOrderThickeningSiteQ₀ S A).targetHom.hom
+  (AlgebraicGeometry.affinePullbackSectionsBaseChangeIso_tmul (secondOrderThickeningSiteQ₀ S A).targetHom.hom
     (ambientSchemeModules M A) (isAffineOpen_top _) (isAffineOpen_top _)
     (top_le_preimage_siteQ₀ A) r a).trans
       (congrArg (fun z ↦ r • z) (affineBaseChangeTop_one_tmul M A a))
@@ -448,7 +449,7 @@ affine base-change comparison `AlgebraicGeometry.affinePullbackSectionsBaseChang
 `⊤, ⊤`. -/
 theorem affineBaseChangeTopIso_eq :
     affineBaseChangeTopIso M A =
-      affinePullbackSectionsBaseChangeIso (secondOrderThickeningSiteQ₀ S A).targetHom.hom
+      AlgebraicGeometry.affinePullbackSectionsBaseChangeIso (secondOrderThickeningSiteQ₀ S A).targetHom.hom
         (ambientSchemeModules M A) (isAffineOpen_top _) (isAffineOpen_top _)
         (top_le_preimage_siteQ₀ A) := rfl
 
@@ -539,3 +540,4 @@ end Crystalline.GlobalCrystallineSituation
 end
 
 end
+end Stacks

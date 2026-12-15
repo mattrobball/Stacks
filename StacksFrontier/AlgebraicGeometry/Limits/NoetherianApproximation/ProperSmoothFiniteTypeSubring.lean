@@ -27,11 +27,13 @@ proof of [Stacks, Tag 0FW6] in characteristic zero reduces to positive character
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- An isomorphism `X ≅ (Over.pullback p).obj Y` of objects over `S` exhibits `X.hom` as the base
 change of `Y.hom` along `p`. -/
@@ -57,11 +59,11 @@ theorem isPullback_pullbackLift_of_comp {C : Type*} [Category C] {X Y Z W W' : C
 /-- Smoothness and being syntomic of relative dimension `n` respect isomorphisms, and the latter is
 stable under base change. -/
 private theorem respectsIso_smooth_and_syntomicOfRelativeDimension (n : ℕ) :
-    MorphismProperty.RespectsIso (@Smooth.{u}) ∧
+    MorphismProperty.RespectsIso (@AlgebraicGeometry.Smooth.{u}) ∧
       MorphismProperty.IsStableUnderBaseChange
-        (@SyntomicOfRelativeDimension n : MorphismProperty Scheme.{u}) ∧
+        (@SyntomicOfRelativeDimension n : MorphismProperty AlgebraicGeometry.Scheme.{u}) ∧
       MorphismProperty.RespectsIso
-        (@SyntomicOfRelativeDimension n : MorphismProperty Scheme.{u}) :=
+        (@SyntomicOfRelativeDimension n : MorphismProperty AlgebraicGeometry.Scheme.{u}) :=
   have := syntomicOfRelativeDimension_isStableUnderBaseChange.{u} n
   ⟨MorphismProperty.IsStableUnderBaseChange.respectsIso, this,
     MorphismProperty.IsStableUnderBaseChange.respectsIso⟩
@@ -70,13 +72,13 @@ private theorem respectsIso_smooth_and_syntomicOfRelativeDimension (n : ℕ) :
 system of qcqs schemes with affine transition maps is smooth and syntomic of relative dimension
 `n`, then so is its base change to some stage. -/
 theorem exists_smooth_syntomicOfRelativeDimension_pullbackSnd_of_isLimit_of_limitPullbackSnd
-    {I : Type u} [Category.{u} I] [IsCofiltered I] (D : I ⥤ Scheme.{u}) (c : Cone D)
-    (hc : IsLimit c) [∀ {i j : I} (g : i ⟶ j), IsAffineHom (D.map g)] (n : ℕ) {j : I}
-    [CompactSpace (D.obj j)] [QuasiSeparatedSpace (D.obj j)] {Y : Scheme.{u}} [CompactSpace Y]
-    [QuasiSeparatedSpace Y] (f₁ : Y ⟶ D.obj j) [LocallyOfFinitePresentation f₁]
-    (hsm : Smooth (pullback.snd f₁ (c.π.app j)))
+    {I : Type u} [Category.{u} I] [IsCofiltered I] (D : I ⥤ AlgebraicGeometry.Scheme.{u}) (c : Cone D)
+    (hc : IsLimit c) [∀ {i j : I} (g : i ⟶ j), AlgebraicGeometry.IsAffineHom (D.map g)] (n : ℕ) {j : I}
+    [CompactSpace (D.obj j)] [QuasiSeparatedSpace (D.obj j)] {Y : AlgebraicGeometry.Scheme.{u}} [CompactSpace Y]
+    [QuasiSeparatedSpace Y] (f₁ : Y ⟶ D.obj j) [AlgebraicGeometry.LocallyOfFinitePresentation f₁]
+    (hsm : AlgebraicGeometry.Smooth (pullback.snd f₁ (c.π.app j)))
     (hsyn : SyntomicOfRelativeDimension n (pullback.snd f₁ (c.π.app j))) :
-    ∃ (k : I) (g : k ⟶ j), Smooth (pullback.snd f₁ (D.map g)) ∧
+    ∃ (k : I) (g : k ⟶ j), AlgebraicGeometry.Smooth (pullback.snd f₁ (D.map g)) ∧
       SyntomicOfRelativeDimension n (pullback.snd f₁ (D.map g)) := by
   obtain ⟨_, _, _⟩ := respectsIso_smooth_and_syntomicOfRelativeDimension.{u} n
   let X₀ : Over (D.obj j) := Over.mk f₁
@@ -86,17 +88,17 @@ theorem exists_smooth_syntomicOfRelativeDimension_pullbackSnd_of_isLimit_of_limi
   have : QuasiSeparatedSpace X₀.left := inferInstanceAs (QuasiSeparatedSpace Y)
   have : CompactSpace Y₀.left := inferInstanceAs (CompactSpace (D.obj j))
   have : QuasiSeparatedSpace Y₀.left := inferInstanceAs (QuasiSeparatedSpace (D.obj j))
-  have : LocallyOfFinitePresentation a.left := inferInstanceAs (LocallyOfFinitePresentation f₁)
-  have : Smooth ((Over.pullback (c.π.app j)).map a).left :=
-    (overPullback_map_homMk_toUnit_iff (@Smooth) f₁ (c.π.app j)).2 hsm
+  have : AlgebraicGeometry.LocallyOfFinitePresentation a.left := inferInstanceAs (AlgebraicGeometry.LocallyOfFinitePresentation f₁)
+  have : AlgebraicGeometry.Smooth ((Over.pullback (c.π.app j)).map a).left :=
+    (overPullback_map_homMk_toUnit_iff (@AlgebraicGeometry.Smooth) f₁ (c.π.app j)).2 hsm
   obtain ⟨k₁, g₁, hk₁⟩ := exists_smooth_baseChange_of_smooth_limitBaseChange D c j X₀ Y₀ a hc
   obtain ⟨k₂, g₂, hk₂⟩ := exists_syntomicOfRelativeDimension_baseChange_of_limitBaseChange n D c j
     X₀ Y₀ a hc ((overPullback_map_homMk_toUnit_iff (@SyntomicOfRelativeDimension n) f₁ _).2 hsyn)
   obtain ⟨k, b₁, b₂, hb⟩ := IsCofiltered.cospan g₁ g₂
-  refine ⟨k, b₁ ≫ g₁, (overPullback_map_homMk_toUnit_iff (@Smooth) f₁ _).1 ?_,
+  refine ⟨k, b₁ ≫ g₁, (overPullback_map_homMk_toUnit_iff (@AlgebraicGeometry.Smooth) f₁ _).1 ?_,
     (overPullback_map_homMk_toUnit_iff (@SyntomicOfRelativeDimension n) f₁ _).1 ?_⟩
   · rw [D.map_comp]
-    exact overPullback_map_comp (@Smooth) (D.map g₁) (D.map b₁) a hk₁
+    exact overPullback_map_comp (@AlgebraicGeometry.Smooth) (D.map g₁) (D.map b₁) a hk₁
   · rw [hb, D.map_comp]
     exact overPullback_map_comp (@SyntomicOfRelativeDimension n) (D.map g₂) (D.map b₂) a hk₂
 
@@ -107,33 +109,33 @@ descends to a proper one over a stage ([Stacks, Tags 01ZM, 081F]), and smoothnes
 dimension of the fibres descend to a later stage ([Stacks, Tags 0C0C, 0EY2]). -/
 @[ega "IV 17.7.9" "special case"]
 theorem exists_isPullback_specAdjoin_smoothOfRelativeDimension (R : Type u) [CommRing R]
-    {X : Scheme.{u}} (f : X ⟶ Spec (.of R)) [IsProper f] (n : ℕ)
-    [SmoothOfRelativeDimension n f] :
-    ∃ (j : (Finset R)ᵒᵖ) (Y : Scheme.{u}) (h : Y ⟶ (specAdjoinFinsetDiagram R).obj j)
-      (q' : X ⟶ Y), IsProper h ∧ SmoothOfRelativeDimension n h ∧
+    {X : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ AlgebraicGeometry.Spec (.of R)) [AlgebraicGeometry.IsProper f] (n : ℕ)
+    [AlgebraicGeometry.SmoothOfRelativeDimension n f] :
+    ∃ (j : (Finset R)ᵒᵖ) (Y : AlgebraicGeometry.Scheme.{u}) (h : Y ⟶ (specAdjoinFinsetDiagram R).obj j)
+      (q' : X ⟶ Y), AlgebraicGeometry.IsProper h ∧ AlgebraicGeometry.SmoothOfRelativeDimension n h ∧
         IsPullback q' f h ((specAdjoinFinsetCone R).π.app j) := by
-  have : Smooth f := SmoothOfRelativeDimension.smooth n f
+  have : AlgebraicGeometry.Smooth f := AlgebraicGeometry.SmoothOfRelativeDimension.smooth n f
   let D := specAdjoinFinsetDiagram R
-  let c : Cone D := Cone.mk (Spec (.of R)) (specAdjoinFinsetCone R).π
+  let c : Cone D := Cone.mk (AlgebraicGeometry.Spec (.of R)) (specAdjoinFinsetCone R).π
   have hc : IsLimit c := isLimit_specAdjoinFinsetCone R
-  have hnoeth : ∀ i, IsNoetherian (D.obj i) := fun i ↦ isNoetherian_specAdjoinFinsetDiagram_obj R i
+  have hnoeth : ∀ i, AlgebraicGeometry.IsNoetherian (D.obj i) := fun i ↦ isNoetherian_specAdjoinFinsetDiagram_obj R i
   have : ∀ i, CompactSpace (D.obj i) := fun i => by have := hnoeth i; infer_instance
   have : ∀ i, QuasiSeparatedSpace (D.obj i) := fun i => by have := hnoeth i; infer_instance
   have hfp : FinitePresentation f := ⟨inferInstance, inferInstance, inferInstance⟩
-  have : IsProper (Over.mk f).hom := ‹IsProper f›
+  have : AlgebraicGeometry.IsProper (Over.mk f).hom := ‹AlgebraicGeometry.IsProper f›
   obtain ⟨j, Xj, hfpj, hprj, ⟨e⟩⟩ :=
     exists_isProper_finitePresentation_overPullbackObj_of_isLimit D c hc (Over.mk f) hfp
   let f₁ : Xj.left ⟶ D.obj j := Xj.hom
-  have : LocallyOfFinitePresentation f₁ := hfpj.1
-  have : QuasiCompact f₁ := hfpj.2.1
-  have : QuasiSeparated f₁ := hfpj.2.2
-  have : IsProper f₁ := hprj
-  have : CompactSpace Xj.left := QuasiCompact.compactSpace_of_compactSpace f₁
-  have : QuasiSeparatedSpace Xj.left := quasiSeparatedSpace_of_quasiSeparated f₁
+  have : AlgebraicGeometry.LocallyOfFinitePresentation f₁ := hfpj.1
+  have : AlgebraicGeometry.QuasiCompact f₁ := hfpj.2.1
+  have : AlgebraicGeometry.QuasiSeparated f₁ := hfpj.2.2
+  have : AlgebraicGeometry.IsProper f₁ := hprj
+  have : CompactSpace Xj.left := AlgebraicGeometry.QuasiCompact.compactSpace_of_compactSpace f₁
+  have : QuasiSeparatedSpace Xj.left := AlgebraicGeometry.quasiSeparatedSpace_of_quasiSeparated f₁
   have hsq₀ : IsPullback (e.hom.left ≫ pullback.fst f₁ (c.π.app j)) f f₁ (c.π.app j) :=
     isPullback_of_iso_overPullbackObj e
   obtain ⟨_, _, _⟩ := respectsIso_smooth_and_syntomicOfRelativeDimension.{u} n
-  have hlim : ∀ (P : MorphismProperty Scheme.{u}) [P.RespectsIso], P f →
+  have hlim : ∀ (P : MorphismProperty AlgebraicGeometry.Scheme.{u}) [P.RespectsIso], P f →
       P (pullback.snd f₁ (c.π.app j)) := fun P _ hP => by
     rw [← MorphismProperty.cancel_left_of_respectsIso P hsq₀.isoPullback.hom,
       hsq₀.isoPullback_hom_snd]
@@ -142,10 +144,11 @@ theorem exists_isPullback_specAdjoin_smoothOfRelativeDimension (R : Type u) [Com
     exists_smooth_syntomicOfRelativeDimension_pullbackSnd_of_isLimit_of_limitPullbackSnd D c hc n f₁
       (hlim _ inferInstance) (hlim _ ⟨syntomic_of_smooth f,
         fun x ↦ fiberDimensionAt_eq_of_smoothOfRelativeDimension f n x⟩)
-  exact ⟨k, pullback f₁ (D.map g), pullback.snd f₁ (D.map g), _,
-    MorphismProperty.IsStableUnderBaseChange.of_isPullback (P := @IsProper)
+  exact ⟨k, Limits.pullback f₁ (D.map g), pullback.snd f₁ (D.map g), _,
+    MorphismProperty.IsStableUnderBaseChange.of_isPullback (P := @AlgebraicGeometry.IsProper)
       (IsPullback.of_hasPullback f₁ (D.map g)) inferInstance,
     Stacks.Smooth.smoothOfRelativeDimension_of_fiberDimensionAt_eq _ n hsyn.2,
     isPullback_pullbackLift_of_comp hsq₀ (c.w g)⟩
 
 end AlgebraicGeometry
+end Stacks

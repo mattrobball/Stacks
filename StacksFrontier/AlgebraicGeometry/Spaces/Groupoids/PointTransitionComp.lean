@@ -33,19 +33,21 @@ instantiated: an equation proved in place about a named morphism such as
 * [Stacks Project, Tag 0441](https://stacks.math.columbia.edu/tag/0441)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 open Stacks.AlgebraicGeometry.EquivariantQuasicoherentPullback
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 open GroupoidInAlgebraicSpaces
 
-variable {C : BigFppfSite.{u}} {S : Scheme.{u}} {hS : C.Contains S}
+variable {C : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : C.Contains S}
 
 section Shapes
 
@@ -63,11 +65,11 @@ theorem comp_comp_eq_of_five {P₀ P₁ P₂ P₃ P₄ P₅ P₆ Q : D} (i : P�
 
 /-- A row of three morphisms ending in an identity is a composite of two. -/
 theorem comp₃_id_right {X₁ X₂ X₃ : D} (f : X₁ ⟶ X₂) (g : X₂ ⟶ X₃) :
-    comp₃ f g (𝟙 X₃) = f ≫ g := by
-  simp [comp₃]
+    CategoryTheory.comp₃ f g (𝟙 X₃) = f ≫ g := by
+  simp [CategoryTheory.comp₃]
 
 /-- A functor applied to a morphism written as a composite. -/
-theorem _root_.CategoryTheory.Functor.map_eq_comp_of_eq {E : Type*} [Category E] (Φ : D ⥤ E)
+theorem _root_.Stacks.CategoryTheory.Functor.map_eq_comp_of_eq {E : Type*} [Category E] (Φ : D ⥤ E)
     {X₁ X₂ X₃ : D} {φ : X₁ ⟶ X₃} {ψ : X₁ ⟶ X₂} {χ : X₂ ⟶ X₃} (h : φ = ψ ≫ χ) :
     Φ.map φ = Φ.map ψ ≫ Φ.map χ := by
   rw [h, Functor.map_comp]
@@ -124,7 +126,7 @@ theorem pointTransition_comp {X X' X'' : AlgebraicSpaces C S hS} (f₁ : X'' ⟶
           pointTransition M f₁ a' r₁ hs₁ ht₁ =
       pointTransition M (f₁ ≫ f₂) a r hs ht := by
   have ht' : r ≫ G.target = f₁ ≫ f₂ ≫ a := ht.trans (Category.assoc f₁ f₂ a)
-  have e₁ := Functor.map_eq_comp_of_eq (modulePullback C S hS f₁)
+  have e₁ := CategoryTheory.Functor.map_eq_comp_of_eq (modulePullback C S hS f₁)
     (pointTransition_eq_compIso_hom_comp M f₂ a r₂ hs₂ ht₂)
   have e₂ := modulePullback_map_comp_compIso_hom f₁
     (transitionTwist M.F.obj M.alpha r₂ hs₂ ht₂)
@@ -147,3 +149,4 @@ end Groupoid
 end AlgebraicGeometry.Space
 
 end
+end Stacks

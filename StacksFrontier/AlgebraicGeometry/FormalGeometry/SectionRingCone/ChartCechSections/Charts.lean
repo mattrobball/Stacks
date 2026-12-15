@@ -36,10 +36,10 @@ open AlgebraicGeometry CategoryTheory CategoryTheory.Limits MonoidalCategory Opp
 open Stacks.TensorPowers (natTensorPow)
 open Stacks.GradedSections (powSections sectionRing)
 open Stacks.AmpleFiniteAvoidance (nvOpen grading)
-open AlgebraicGeometry.ProjectiveSpectrum.Proj (integerGrading)
+open _root_.Stacks.AlgebraicGeometry.ProjectiveSpectrum.Proj (integerGrading)
 open Stacks.SectionRingProjQuasicoherent (unitSec)
 
-attribute [local instance] instVAddNatIntGradedLocalizedModule
+attribute [local instance] Stacks.instVAddNatIntGradedLocalizedModule
 
 attribute [local instance] Stacks.SheafOfModules.monoidalCategoryPresheafOfModules
   Stacks.SheafOfModules.symmetricCategoryPresheafOfModules
@@ -148,8 +148,8 @@ def pairChart {a b : Fin r} (hab : a ≠ b) (m : ℕ)
 
 /-- The chart of a section of `L^{⊗ m}` has degree `m`. -/
 theorem singletonChart_mem (j : Fin r) (m : ℕ) (σ : Γ(natTensorPow L m, nvOpen L (fam j))) :
-    singletonChart L hL fam j m σ ∈ Stacks.GradedLocalization.gradedPiece (grading L)
-      (integerGrading (S := sectionRing L) (grading L))
+    singletonChart L hL fam j m σ ∈ Stacks.GradedLocalization.gradedPiece (AmpleFiniteAvoidance.grading L)
+      (integerGrading (S := sectionRing L) (AmpleFiniteAvoidance.grading L))
       (∏ i ∈ ({j} : Finset (Fin r)), famRing L fam i) (m : ℤ) :=
   mem_gradedPiece_localizedModuleAwayCongr _ _ _ _ (chartSectionsEquiv L hL one_pos (fam j) m
       σ).property
@@ -169,13 +169,13 @@ theorem pairChart_injective {a b : Fin r} (hab : a ≠ b) (m : ℕ) :
 /-- Every degree-`m` element of `A_{t_j}` comes from a section over `X_{t_j}`. -/
 theorem exists_singletonChart_eq (j : Fin r) (m : ℕ)
     (z : Cech.cechMod (famRing L fam) (sectionRing L) {j})
-    (hz : z ∈ Stacks.GradedLocalization.gradedPiece (grading L)
-      (integerGrading (S := sectionRing L) (grading L))
+    (hz : z ∈ Stacks.GradedLocalization.gradedPiece (AmpleFiniteAvoidance.grading L)
+      (integerGrading (S := sectionRing L) (AmpleFiniteAvoidance.grading L))
       (∏ i ∈ ({j} : Finset (Fin r)), famRing L fam i) (m : ℤ)) :
     ∃ σ, singletonChart L hL fam j m σ = z := by
   set e := localizedModuleAwayCongr (P := sectionRing L) (prod_singleton_famRing L fam j)
-  have hz' : e.symm z ∈ Stacks.GradedLocalization.gradedPiece (grading L)
-      (integerGrading (S := sectionRing L) (grading L))
+  have hz' : e.symm z ∈ Stacks.GradedLocalization.gradedPiece (AmpleFiniteAvoidance.grading L)
+      (integerGrading (S := sectionRing L) (AmpleFiniteAvoidance.grading L))
       (DirectSum.of (powSections L) 1 (fam j)) (m : ℤ) :=
     mem_gradedPiece_of_localizedModuleAwayCongr _ _ (prod_singleton_famRing L fam j) _
       (by rw [LinearEquiv.apply_symm_apply]; exact hz)
@@ -205,8 +205,8 @@ theorem exists_chartMap_eq_mk {d : ℕ} (hd : 0 < d) (a : powSections L d) (m : 
     ∃ (n : ℕ) (y : sectionRing L), chartMap L hL hd a m σ =
       LocalizedModule.mk y (⟨DirectSum.of (powSections L) d a ^ n, n, rfl⟩ :
         Submonoid.powers (DirectSum.of (powSections L) d a)) := by
-  obtain ⟨n, y, -, h⟩ := (Stacks.GradedLocalization.mem_gradedPiece_iff (grading L)
-    (integerGrading (S := sectionRing L) (grading L))
+  obtain ⟨n, y, -, h⟩ := (Stacks.GradedLocalization.mem_gradedPiece_iff (AmpleFiniteAvoidance.grading L)
+    (integerGrading (S := sectionRing L) (AmpleFiniteAvoidance.grading L))
     (Stacks.ExternalGrading.of_mem_summand d a) (m : ℤ) _).1
     (chartSectionsEquiv L hL hd a m σ).property
   exact ⟨n, y, h⟩

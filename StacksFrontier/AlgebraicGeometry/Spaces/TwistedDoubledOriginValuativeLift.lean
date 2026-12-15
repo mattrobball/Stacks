@@ -55,15 +55,17 @@ homomorphism `K →ₐ[k] k`, which a quadratic extension does not admit.
 * [Stacks Project, Tag 03IX](https://stacks.math.columbia.edu/tag/03IX)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory CategoryTheory.Limits
 
 open Stacks.Groupoids
 
 universe u
 
 namespace AlgebraicGeometry.TwistedDoubledOrigin
+open scoped _root_.AlgebraicGeometry
 
 variable (k K : Type u) [Field k] [Field K] [Algebra k K]
 
@@ -79,16 +81,16 @@ theorem finrank_eq_one_of_algHom_to_base (f : K →ₐ[k] k) : Module.finrank k 
 extension `K/k` to be trivial: it is a `k`-algebra homomorphism `K →ₐ[k] k`, which
 `AlgebraicGeometry.TwistedDoubledOrigin.finrank_eq_one_of_algHom_to_base` forbids for a
 nontrivial extension. -/
-theorem finrank_eq_one_of_hom_zeroCover (f : Spec (.of k) ⟶ Spec (.of K))
-    (hcompat : f ≫ Spec.map (CommRingCat.ofHom
+theorem finrank_eq_one_of_hom_zeroCover (f : AlgebraicGeometry.Spec (.of k) ⟶ AlgebraicGeometry.Spec (.of K))
+    (hcompat : f ≫ AlgebraicGeometry.Spec.map (CommRingCat.ofHom
         (Polynomial.eval₂RingHom (algebraMap k K) (0 : K))) =
-      Spec.map (CommRingCat.ofHom (Polynomial.evalRingHom (0 : k)))) :
+      AlgebraicGeometry.Spec.map (CommRingCat.ofHom (Polynomial.evalRingHom (0 : k)))) :
     Module.finrank k K = 1 := by
-  let ρ : K →+* k := (Spec.homEquiv (R := CommRingCat.of K) (S := CommRingCat.of k) f).hom
+  let ρ : K →+* k := (AlgebraicGeometry.Spec.homEquiv (R := CommRingCat.of K) (S := CommRingCat.of k) f).hom
   have hρ : ρ.comp (Polynomial.eval₂RingHom (algebraMap k K) (0 : K)) =
       Polynomial.evalRingHom (0 : k) := by
-    simpa [ρ, Spec.preimage_comp] using
-      congrArg CommRingCat.Hom.hom (congrArg (fun g => Spec.preimage g) hcompat)
+    simpa [ρ, AlgebraicGeometry.Spec.preimage_comp] using
+      congrArg CommRingCat.Hom.hom (congrArg (fun g => AlgebraicGeometry.Spec.preimage g) hcompat)
   exact finrank_eq_one_of_algHom_to_base k K
     { toRingHom := ρ
       commutes' := fun a => by
@@ -96,24 +98,24 @@ theorem finrank_eq_one_of_hom_zeroCover (f : Spec (.of k) ⟶ Spec (.of K))
 
 /-- The formal disc over `k`, mapping to the affine line by sending the coordinate of the
 line to the power-series variable. -/
-def formalDiskBaseMap : Spec (.of (PowerSeries k)) ⟶ base k :=
-  Spec.map (CommRingCat.ofHom
+def formalDiskBaseMap : AlgebraicGeometry.Spec (.of (PowerSeries k)) ⟶ base k :=
+  AlgebraicGeometry.Spec.map (CommRingCat.ofHom
     (Polynomial.eval₂RingHom (algebraMap k (PowerSeries k)) PowerSeries.X))
 
 /-- The origin of the formal disc, the closed immersion cut out by the constant coefficient. -/
-def formalDiskOrigin : Spec (.of k) ⟶ Spec (.of (PowerSeries k)) :=
-  Spec.map (CommRingCat.ofHom (PowerSeries.constantCoeff (R := k)))
+def formalDiskOrigin : AlgebraicGeometry.Spec (.of k) ⟶ AlgebraicGeometry.Spec (.of (PowerSeries k)) :=
+  AlgebraicGeometry.Spec.map (CommRingCat.ofHom (PowerSeries.constantCoeff (R := k)))
 
 /-- The origin of the formal disc is a closed immersion, being the spectrum of a surjective
 ring homomorphism. -/
-instance isClosedImmersion_formalDiskOrigin : IsClosedImmersion (formalDiskOrigin k) :=
-  IsClosedImmersion.spec_of_surjective _ PowerSeries.constantCoeff_surj
+instance isClosedImmersion_formalDiskOrigin : AlgebraicGeometry.IsClosedImmersion (formalDiskOrigin k) :=
+  AlgebraicGeometry.IsClosedImmersion.spec_of_surjective _ PowerSeries.constantCoeff_surj
 
 /-- The origin of the formal disc lies over the origin of the affine line. -/
 theorem formalDiskOrigin_comp_formalDiskBaseMap :
     formalDiskOrigin k ≫ formalDiskBaseMap k = (zeroBaseOverBase k).hom := by
   dsimp [formalDiskOrigin, formalDiskBaseMap, zeroBaseOverBase]
-  rw [← Spec.map_comp, ← CommRingCat.ofHom_comp]
+  rw [← AlgebraicGeometry.Spec.map_comp, ← CommRingCat.ofHom_comp]
   congr 2
   apply Polynomial.ringHom_ext' <;> simp [RingHom.comp_assoc, Polynomial.evalRingHom]
 
@@ -129,13 +131,13 @@ of the fraction field is genuinely needed in the existence part of Stacks 03IX. 
 theorem not_nonempty_hom_formalDisk
     [FiniteDimensional k K] [IsGalois k K] (hdegree : Module.finrank k K = 2)
     (σ : K ≃ₐ[k] K) (hσ : σ ≠ 1) (B : BigFppfSite.{u}) (hS : B.Contains (base k))
-    (hDisk : B.Contains (Spec (.of (PowerSeries k))))
+    (hDisk : B.Contains (AlgebraicGeometry.Spec (.of (PowerSeries k))))
     [HasSheafify (BigFppfOver.topology B (base k) hS) (Type u)] :
     ¬ Nonempty
       (yoneda.obj (siteObject B (base k) hS hDisk (formalDiskBaseMap k)) ⟶
         (quadraticGaloisTwistedDoubledOrigin k K hdegree σ hσ B hS).obj) := by
   intro hs
-  have hO : B.Contains (Spec (.of k)) :=
+  have hO : B.Contains (AlgebraicGeometry.Spec (.of k)) :=
     lt_of_le_of_lt (Scheme.size_le_of_mono_quasiCompact (formalDiskOrigin k)) hDisk
   let d := siteObject B (base k) hS hDisk (formalDiskBaseMap k)
   let z := siteObject B (base k) hS hO (zeroBaseOverBase k).hom
@@ -158,3 +160,4 @@ theorem not_nonempty_hom_formalDisk
 end AlgebraicGeometry.TwistedDoubledOrigin
 
 end
+end Stacks

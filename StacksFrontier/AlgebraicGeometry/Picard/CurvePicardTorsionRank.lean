@@ -40,7 +40,7 @@ universe u
 namespace Stacks.Picard
 
 variable {k : Type u} [Field k] [IsAlgClosed k] {X : Scheme.{u}} (g : X ⟶ Spec (.of k))
-  [IsCurve k g] [Smooth g] [IsProper g]
+  [AlgebraicGeometry.IsCurve k g] [Smooth g] [IsProper g]
 
 /-- Alias of `Stacks.Zeta.exists_jacobian_data_abelianVarietyDimension_eq_genus`. -/
 alias exists_jacobian_data_of_genus :=
@@ -54,11 +54,11 @@ private theorem zsmul_equiv_eq_zero_iff {A B : Type*} [AddCommGroup A] [AddCommG
 /-- **`Pic(X)[n] ≅ (ℤ/n)^{2g}`** for a smooth proper curve of genus `g` over an algebraically
 closed field and `n` invertible in the field ([Stacks, Tag 03RP] (7) for the Jacobian). -/
 theorem nonempty_torsionBy_addEquiv_pi_zmod_genus (n : ℕ) (hn : IsUnit (n : k)) :
-    Nonempty (Submodule.torsionBy ℤ (ofScheme X) (n : ℤ) ≃+ (Fin (2 * genus g) → ZMod n)) := by
+    Nonempty (Submodule.torsionBy ℤ (ofScheme X) (n : ℤ) ≃+ (Fin (2 * AlgebraicGeometry.genus g) → ZMod n)) := by
   have hn0 : n ≠ 0 := by
     rintro rfl
     simp at hn
-  have hdim : topologicalKrullDim X ≤ 1 := (IsCurve.topologicalKrullDim_eq_one (f := g)).le
+  have hdim : topologicalKrullDim X ≤ 1 := (AlgebraicGeometry.IsCurve.topologicalKrullDim_eq_one (f := g)).le
   obtain ⟨J, _, _, E, hdimJ⟩ := exists_jacobian_data_of_genus g hdim
   obtain ⟨eJ⟩ := Stacks.Groupoids.nonempty_torsionBy_addEquiv_of_isUnit k J n hn
   rw [hdimJ] at eJ
@@ -66,8 +66,8 @@ theorem nonempty_torsionBy_addEquiv_pi_zmod_genus (n : ℕ) (hn : IsUnit (n : k)
   have hM : ∀ x : Submodule.torsionBy ℤ (ofScheme X) (n : ℤ), (n : ℤ) • M x.val = 0 := fun x =>
     (zsmul_equiv_eq_zero_iff M).2 x.property
   have hdeg : ∀ x : Submodule.torsionBy ℤ (ofScheme X) (n : ℤ),
-      M x.val ∈ picardDegreeZero k g hdim := fun x =>
-    mem_picardDegreeZero_of_nsmul_eq_zero k g hdim hn0 _ (by simpa using hM x)
+      M x.val ∈ AlgebraicGeometry.picardDegreeZero k g hdim := fun x =>
+    AlgebraicGeometry.mem_picardDegreeZero_of_nsmul_eq_zero k g hdim hn0 _ (by simpa using hM x)
   let F : Submodule.torsionBy ℤ (ofScheme X) (n : ℤ) ≃+
       AddSubgroup.torsionBy (Additive (𝟙_ (Over (Spec (.of k))) ⟶ J)) n :=
     { toFun := fun x => ⟨E.symm ⟨M x.val, hdeg x⟩, by
@@ -96,7 +96,7 @@ theorem nonempty_torsionBy_addEquiv_pi_zmod_genus (n : ℕ) (hn : IsUnit (n : k)
 /-- **`#Pic(X)[n] = n^{2g}`** for a smooth proper curve of genus `g` over an algebraically closed
 field and `n` invertible in the field. -/
 theorem natCard_torsionBy_eq_pow_genus (n : ℕ) (hn : IsUnit (n : k)) :
-    Nat.card (AddSubgroup.torsionBy (ofScheme X) (n : ℤ)) = n ^ (2 * genus g) := by
+    Nat.card (AddSubgroup.torsionBy (ofScheme X) (n : ℤ)) = n ^ (2 * AlgebraicGeometry.genus g) := by
   obtain ⟨e⟩ := nonempty_torsionBy_addEquiv_pi_zmod_genus g n hn
   have : NeZero n := ⟨fun h => by simp [h] at hn⟩
   have h : Nat.card (AddSubgroup.torsionBy (ofScheme X) (n : ℤ)) =

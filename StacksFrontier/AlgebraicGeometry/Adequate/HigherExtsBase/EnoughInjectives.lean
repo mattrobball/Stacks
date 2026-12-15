@@ -39,9 +39,10 @@ arises.
 * [Stacks Project, Tag 0708](https://stacks.math.columbia.edu/tag/0708)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u v w
 
@@ -96,3 +97,4 @@ public instance adequateFunctor_enoughInjectives {A : Type u} [CommRing A] :
 end AdequateFunctor
 
 end
+end Stacks

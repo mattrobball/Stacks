@@ -15,6 +15,7 @@ equation, so it cannot reach the isomorphism on its own.
 * `CategoryTheory.isIso_of_eq_iso_hom`
 -/
 
+namespace Stacks
 @[expose] public section
 
 open CategoryTheory
@@ -30,3 +31,4 @@ public theorem isIso_of_eq_iso_hom {C : Type*} [Category C] {X Y : C} {f : X ⟶
 end CategoryTheory
 
 end
+end Stacks

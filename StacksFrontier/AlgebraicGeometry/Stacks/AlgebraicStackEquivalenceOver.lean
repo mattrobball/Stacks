@@ -23,13 +23,15 @@ object of that 2-category.
 * [Stacks Project, Tag 03YQ](https://stacks.math.columbia.edu/tag/03YQ)
 -/
 
+namespace Stacks
 @[expose] public section
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 universe u w v
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **Every algebraic stack with objects in `Type (u + 1)` is equivalent over the site to an
 object of the 2-category of algebraic stacks of Stacks 03YP**, whatever the universe of its
@@ -45,3 +47,4 @@ theorem exists_algebraicStacks_equivalenceOver
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

@@ -139,7 +139,8 @@ holds for any ring map.
 * [Stacks Project, Tag 0H75](https://stacks.math.columbia.edu/tag/0H75)
 -/
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Pretriangulated
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.Pretriangulated
 
 namespace StacksDraft.TorAmplitude
 
@@ -895,3 +896,4 @@ end Large
 end
 
 end StacksDraft.TorAmplitude
+end Stacks

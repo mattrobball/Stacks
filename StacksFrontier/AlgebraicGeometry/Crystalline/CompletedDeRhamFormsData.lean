@@ -43,6 +43,7 @@ changes, retracts, naturality in horizontal maps — can be stated without resta
 * [Stacks Project, Lemma 60.21.4, Tag 07LH](https://stacks.math.columbia.edu/tag/07LH)
 -/
 
+namespace Stacks
 attribute [local instance high]
   CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
   CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
@@ -52,8 +53,8 @@ attribute [local instance high]
 
 @[expose] public noncomputable section
 
-open CategoryTheory DividedPowers
-open scoped TensorProduct
+open _root_.CategoryTheory _root_.DividedPowers
+open scoped _root_.TensorProduct
 
 universe u
 
@@ -149,11 +150,11 @@ theorem horizontal_of_baseChangeInclusion (p : ℕ) (D D' : Type u) [CommRing D]
     (hmu : ∀ m, nablaN (mu m) = adicCompletionMapₛₗ (TensorProduct.map mu psi)
       (CompletedConnection.pAdicIdeal_map_le p D D') (nablaM m))
     (x : CompletedConnection.baseChangeCarrier p D D' M) :
-    nablaN (β x) = AdicCompletion.map (pAdicIdeal (A := D') p)
+    nablaN (β x) = AdicCompletion.map (DividedPowers.pAdicIdeal (A := D') p)
       (TensorProduct.map β (LinearMap.id (R := D') (M := Om')))
       (CompletedConnection.baseChange p D D' M Om Om' d' psi nablaM hd'add hd'leib hpsi x) := by
   set nb := CompletedConnection.baseChange p D D' M Om Om' d' psi nablaM hd'add hd'leib hpsi
-  set Φ := AdicCompletion.map (pAdicIdeal (A := D') p)
+  set Φ := AdicCompletion.map (DividedPowers.pAdicIdeal (A := D') p)
     (TensorProduct.map β (LinearMap.id (R := D') (M := Om'))) with hΦ
   have hfac : ∀ z : CompletedTensor p D Om M,
       Φ (CompletedConnection.baseChangeValues p D D' M Om Om' psi z) =
@@ -176,7 +177,7 @@ theorem horizontal_of_baseChangeInclusion (p : ℕ) (D D' : Type u) [CommRing D]
   let ψ₂ : CompletedConnection.baseChangeCarrier p D D' M →+ CompletedTensor p D' Om' N :=
     Φ.toAddMonoidHom.comp (AddMonoidHom.mk' nb nb.map_add)
   have h := CompletedConnection.baseChangeCarrier_ext p D D' M (RingHom.id D')
-    (inferInstance : IsHausdorff (pAdicIdeal (A := D') p) (CompletedTensor p D' Om' N))
+    (inferInstance : IsHausdorff (DividedPowers.pAdicIdeal (A := D') p) (CompletedTensor p D' Om' N))
     (ψ := ψ₁ - ψ₂) (ψ' := 0) (fun c x ↦ ?_) (fun c x ↦ by simp) (fun m ↦ ?_)
   · exact sub_eq_zero.mp (DFunLike.congr_fun h x)
   · have hmap : ∀ y : CompletedTensor p D' Om' (CompletedConnection.baseChangeCarrier p D D' M),
@@ -285,7 +286,7 @@ structure Hom (M N : ConnModule R) where
   toLinearMap : M.carrier →ₗ[R.ring] N.carrier
   /-- It commutes with the connections. -/
   horizontal : ∀ m, N.nabla (toLinearMap m) =
-    AdicCompletion.map (pAdicIdeal (A := R.ring) p)
+    AdicCompletion.map (DividedPowers.pAdicIdeal (A := R.ring) p)
       (TensorProduct.map toLinearMap (LinearMap.id (R := R.ring) (M := R.Om 1))) (M.nabla m)
 
 /-- **The morphism of complexes induced by a horizontal map.** -/
@@ -337,7 +338,7 @@ def Hom.ofBaseChange (M : ConnModule R) (g' : FormsData.Hom R R')
     (hf : ∀ x, (letI : Algebra R.ring R'.ring := g'.toRingHom.toAlgebra
         CompletedConnection.baseChange p R.ring R'.ring M.carrier (R.Om 1) (R'.Om 1) R'.diff
           (g'.psi 1) M.nabla R'.diff_add R'.diff_mul g'.psi_diff).toFun (f x) =
-      AdicCompletion.map (pAdicIdeal (A := R'.ring) p)
+      AdicCompletion.map (DividedPowers.pAdicIdeal (A := R'.ring) p)
         (TensorProduct.map f (LinearMap.id (R := R'.ring) (M := R'.Om 1)))
         ((letI : Algebra R.ring R'.ring := g.toRingHom.toAlgebra
         CompletedConnection.baseChange p R.ring R'.ring M.carrier (R.Om 1) (R'.Om 1) R'.diff
@@ -615,3 +616,4 @@ end FormsData
 end Crystalline
 
 end
+end Stacks

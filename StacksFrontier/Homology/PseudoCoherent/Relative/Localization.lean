@@ -50,7 +50,8 @@ in `Relative/Presentation.lean` and `Relative/Defs.lean`.
 * [The Stacks Project, Lemma 15.82.11 (0679)](https://stacks.math.columbia.edu/tag/0679)
 -/
 
-open CategoryTheory CategoryTheory.Limits
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 open scoped TensorProduct
 open CochainComplex.DerivedExtensionScalars
 open StacksDraft.PseudoCoherence
@@ -637,3 +638,4 @@ public theorem isModuleRelativelyPseudoCoherent_of_algEquiv
   fun m ↦ isModuleRelativelyPseudoCoherentFrom_of_algEquiv e m (hA m)
 
 end PseudoCoherence
+end Stacks

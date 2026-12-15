@@ -32,11 +32,13 @@ covered by the empty sieve every sheaf has at most one section, which is how the
 
 @[expose] public section
 
+namespace Stacks
 open CategoryTheory CategoryTheory.Limits Opposite
 
 universe v u w
 
 namespace CategoryTheory.Subfunctor
+open scoped _root_.CategoryTheory.Subfunctor
 
 variable {C : Type u} [Category.{v} C] {J : GrothendieckTopology C} {F : Cᵒᵖ ⥤ Type w}
 
@@ -70,7 +72,7 @@ noncomputable def supDesc {Z : Cᵒᵖ ⥤ Type w} (a : V.toFunctor ⟶ Z) (b : 
 theorem homOfLe_supDesc_left {Z : Cᵒᵖ ⥤ Type w} (a : V.toFunctor ⟶ Z) (b : W.toFunctor ⟶ Z)
     (hab : ∀ (U : Cᵒᵖ) (s : F.obj U) (hV : s ∈ V.obj U) (hW : s ∈ W.obj U),
       a.app U ⟨s, hV⟩ = b.app U ⟨s, hW⟩) :
-    homOfLe le_sup_left ≫ supDesc V W a b hab = a := by
+    CategoryTheory.Subfunctor.homOfLe le_sup_left ≫ supDesc V W a b hab = a := by
   ext U x
   exact dite_eq_left x.property
 
@@ -78,7 +80,7 @@ theorem homOfLe_supDesc_left {Z : Cᵒᵖ ⥤ Type w} (a : V.toFunctor ⟶ Z) (b
 theorem homOfLe_supDesc_right {Z : Cᵒᵖ ⥤ Type w} (a : V.toFunctor ⟶ Z) (b : W.toFunctor ⟶ Z)
     (hab : ∀ (U : Cᵒᵖ) (s : F.obj U) (hV : s ∈ V.obj U) (hW : s ∈ W.obj U),
       a.app U ⟨s, hV⟩ = b.app U ⟨s, hW⟩) :
-    homOfLe le_sup_right ≫ supDesc V W a b hab = b := by
+    CategoryTheory.Subfunctor.homOfLe le_sup_right ≫ supDesc V W a b hab = b := by
   classical
   ext U x
   change dite _ _ _ = _
@@ -90,7 +92,7 @@ theorem homOfLe_supDesc_right {Z : Cᵒᵖ ⥤ Type w} (a : V.toFunctor ⟶ Z) (
 theorem eq_supDesc {Z : Cᵒᵖ ⥤ Type w} (a : V.toFunctor ⟶ Z) (b : W.toFunctor ⟶ Z)
     (hab : ∀ (U : Cᵒᵖ) (s : F.obj U) (hV : s ∈ V.obj U) (hW : s ∈ W.obj U),
       a.app U ⟨s, hV⟩ = b.app U ⟨s, hW⟩) (m : (V ⊔ W).toFunctor ⟶ Z)
-    (ha : homOfLe le_sup_left ≫ m = a) (hb : homOfLe le_sup_right ≫ m = b) :
+    (ha : CategoryTheory.Subfunctor.homOfLe le_sup_left ≫ m = a) (hb : CategoryTheory.Subfunctor.homOfLe le_sup_right ≫ m = b) :
     m = supDesc V W a b hab := by
   classical
   ext U x
@@ -116,7 +118,7 @@ noncomputable def isColimitCofanOfSheafifySup (hF : Presheaf.IsSheaf J F)
   have hle : Subfunctor.range (𝟙 F) ≤ (V ⊔ W).sheafify J := hsup ▸ le_top
   let ℓ : F ⟶ ((V ⊔ W).sheafify J).toFunctor := Subfunctor.lift (𝟙 F) hle
   have hℓ : ∀ b : Bool, (cond b V W).ι ≫ ℓ =
-      homOfLe (show cond b V W ≤ V ⊔ W by cases b <;> simp) ≫ homOfLe (le_sheafify J _) :=
+      CategoryTheory.Subfunctor.homOfLe (show cond b V W ≤ V ⊔ W by cases b <;> simp) ≫ CategoryTheory.Subfunctor.homOfLe (CategoryTheory.Subfunctor.le_sheafify J _) :=
     fun b => rfl
   have hab : ∀ (Z : Sheaf J (Type w)) (U : Cᵒᵖ) (s : F.obj U) (hV : s ∈ V.obj U)
       (hW : s ∈ W.obj U) (x y : Z.obj.obj U), x = y := by
@@ -128,26 +130,27 @@ noncomputable def isColimitCofanOfSheafifySup (hF : Presheaf.IsSheaf J F)
     exact ((isSheaf_iff_isSheaf_of_type _ _).1 Z.property ⊥ h).isSeparatedFor.ext
       fun _ _ hf => hf.elim
   refine Cofan.IsColimit.mk _
-    (fun t => ObjectProperty.homMk (ℓ ≫ sheafifyLift _ (supDesc V W (t.inj true).hom
+    (fun t => ObjectProperty.homMk (ℓ ≫ CategoryTheory.Subfunctor.sheafifyLift _ (supDesc V W (t.inj true).hom
       (t.inj false).hom (fun U s hV hW => hab t.pt U s hV hW _ _))
       ((isSheaf_iff_isSheaf_of_type _ _).1 t.pt.property)))
     (fun t b => ?_) (fun t m hm => ?_)
   · refine Sheaf.hom_ext ?_
     change (cond b V W).ι ≫ ℓ ≫ _ = _
-    rw [← Category.assoc, hℓ, Category.assoc, to_sheafifyLift]
+    rw [← Category.assoc, hℓ, Category.assoc, CategoryTheory.Subfunctor.to_sheafifyLift]
     cases b
     · exact homOfLe_supDesc_right V W _ _ _
     · exact homOfLe_supDesc_left V W _ _ _
   · refine Sheaf.hom_ext ?_
     change m.hom = ℓ ≫ _
-    have hm' : ((V ⊔ W).sheafify J).ι ≫ m.hom = sheafifyLift _ (supDesc V W (t.inj true).hom
+    have hm' : ((V ⊔ W).sheafify J).ι ≫ m.hom = CategoryTheory.Subfunctor.sheafifyLift _ (supDesc V W (t.inj true).hom
         (t.inj false).hom (fun U s hV hW => hab t.pt U s hV hW _ _))
         ((isSheaf_iff_isSheaf_of_type _ _).1 t.pt.property) := by
-      refine to_sheafify_lift_unique (G := V ⊔ W)
+      refine CategoryTheory.Subfunctor.to_sheafify_lift_unique (G := V ⊔ W)
         ((isSheaf_iff_isSheaf_of_type _ _).1 t.pt.property) _ _ ?_
-      rw [to_sheafifyLift]
+      rw [CategoryTheory.Subfunctor.to_sheafifyLift]
       exact eq_supDesc V W _ _ _ _ (Sheaf.hom_ext_iff.1 (hm true)) (Sheaf.hom_ext_iff.1 (hm false))
     rw [← hm', ← Category.assoc]
     rfl
 
 end CategoryTheory.Subfunctor
+end Stacks

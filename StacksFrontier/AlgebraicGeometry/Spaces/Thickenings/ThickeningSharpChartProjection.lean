@@ -105,14 +105,16 @@ stated above as the composite with the inverse rather than as an implication bet
   is an input of.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 open Stacks.Sheaves.ToposPullback Stacks.Sheaves.ToposPushforward
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 /-- Cancelling the right factor of a three-fold composite against a right inverse. -/
 private theorem comp_comp_cancel {Cc : Type*} [Category Cc] {A Bb D E : Cc} (a : A ⟶ Bb)
@@ -127,7 +129,7 @@ private theorem comp_pair_cancel {Cc : Type*} [Category Cc] {A Bb D : Cc} (a : A
     (a ≫ b) ≫ b' ≫ a' = 𝟙 A := by
   rw [Category.assoc, ← Category.assoc b, hb, Category.id_comp, ha]
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
   {X W : AlgebraicSpaces B S hS} (Z : ClosedSubspaces B S hS X.obj)
 
 /-! ### The comparison of the two targets -/
@@ -374,3 +376,4 @@ theorem eq_structureSharpThroughThickening_of_directImageChartProjection (c : X 
 end AlgebraicGeometry.Space
 
 end
+end Stacks

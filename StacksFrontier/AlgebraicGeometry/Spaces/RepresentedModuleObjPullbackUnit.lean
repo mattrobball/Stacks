@@ -78,9 +78,10 @@ are forced, declaration by declaration:
 * [Stacks Project, Tag 070R](https://stacks.math.columbia.edu/tag/070R)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory Opposite
+open _root_.CategoryTheory Opposite
 
 universe u
 
@@ -113,10 +114,11 @@ theorem Equivalence.counitIso_inv_app_comp_map_map {C : Type*} [Category C] {D :
 end CategoryTheory
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] isContinuous_smallBaseChange
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {T' T : BigFppfOver B S hS} (g : T' ⟶ T)
     (hg : yoneda.relativelyRepresentable (yoneda.map g))
 
@@ -166,7 +168,7 @@ theorem representedModuleObjPullbackIso_unit_obj :
           ((representedSmallEtaleModuleEquivalence B S hS T).functor.obj
             (SheafOfModules.unit (representedSchemeStructureSheaf B S hS T))))).symm ≪≫
       (representedSmallEtaleModuleEquivalence B S hS T').functor.mapIso t)
-    (trans_functor_mapIso_refl
+    (CategoryTheory.trans_functor_mapIso_refl
       (SheafOfModules.pullback.{u} (representedSchemeStructureMapRing B S hS g))
       ((representedModulePullbackIso B S hS g hg).app
         ((representedSmallEtaleModuleEquivalence B S hS T).functor.obj
@@ -250,7 +252,7 @@ theorem functor_map_structureModulePullbackMap_representedModulePullbackIso :
       (representedSmallEtaleModuleEquivalence B S hS T').functor.map
         ((representedSmallEtaleModuleEquivalence B S hS T').inverse.map
           (structureModulePullbackMap B S hS (representedSpaceMap B S hS g))) :=
-  Functor.map_comp_of_eq (representedSmallEtaleModuleEquivalence B S hS T').functor
+  CategoryTheory.Functor.map_comp_of_eq (representedSmallEtaleModuleEquivalence B S hS T').functor
     ((representedModulePullbackIso B S hS g hg).hom.app
       (SheafOfModules.unit (structureRingSheaf B S hS
         ⟨yoneda.obj T, isAlgebraicSpace_yoneda B S hS T⟩)))
@@ -297,10 +299,11 @@ theorem structureModulePullbackMap_representedModuleObjPullbackIso :
           B S hS g hg)).trans
       ((whisker_eq _ (functor_map_inverse_map_structureModulePullbackMap_comp_counit
             B S hS g)).symm.trans
-        (Equivalence.counitIso_inv_app_comp_map_map
+        (CategoryTheory.Equivalence.counitIso_inv_app_comp_map_map
           (representedSmallEtaleModuleEquivalence B S hS T')
           (structureModulePullbackMap B S hS (representedSpaceMap B S hS g)))))
 
 end AlgebraicGeometry.Space
 
 end
+end Stacks

@@ -65,9 +65,10 @@ Stacks 05I7, is that instance by definition.
 * [Stacks Project, Tag 07DS](https://stacks.math.columbia.edu/tag/07DS)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits TopologicalSpace
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.TopologicalSpace
 
 universe u
 
@@ -127,7 +128,7 @@ private theorem ringHom_essentiallyFP_of_localization
     {R A B : Type u} [CommRing R] [CommRing A] [CommRing B]
     (f : R →+* A) (hfp : f.FinitePresentation)
     [Algebra A B] (M : Submonoid A) [IsLocalization M B] :
-    ((algebraMap A B).comp f).EssentiallyOfFinitePresentation := by
+    (RingHom.EssentiallyOfFinitePresentation ((algebraMap A B).comp f)) := by
   let : Algebra R A := f.toAlgebra
   let g : R →+* B := (algebraMap A B).comp f
   let : Algebra R B := g.toAlgebra
@@ -141,7 +142,7 @@ private theorem ringHom_essentiallyFP_of_localization
 /-- A ring map of finite presentation is essentially of finite presentation. -/
 private theorem ringHom_essentiallyFP_of_finitePresentation
     {R A : Type u} [CommRing R] [CommRing A] (f : R →+* A)
-    (hfp : f.FinitePresentation) : f.EssentiallyOfFinitePresentation :=
+    (hfp : f.FinitePresentation) : (RingHom.EssentiallyOfFinitePresentation f) :=
   have : IsLocalization (⊥ : Submonoid A) A := IsLocalization.self (by simp)
   ringHom_essentiallyFP_of_localization f hfp ⊥
 
@@ -311,16 +312,16 @@ theorem isEssentiallyOfFinitePresentation_stalkMap_of_flatAt
     exact hkerLin
   have hfpψ : stalkψ.FinitePresentation :=
     RingHom.FinitePresentation.of_surjective stalkψ hsurj hker
-  have hessQA : stalkψ.EssentiallyOfFinitePresentation :=
+  have hessQA : (RingHom.EssentiallyOfFinitePresentation stalkψ) :=
     ringHom_essentiallyFP_of_finitePresentation stalkψ hfpψ
   let : Algebra P Q := StructureSheaf.stalkAlgebra P ⟨q, hq⟩
   have hlocQ : IsLocalization q.primeCompl Q :=
     StructureSheaf.IsLocalization.to_stalk P ⟨q, hq⟩
   let : IsLocalization q.primeCompl Q := hlocQ
-  have hessRQ : (algebraMap P Q).comp (algebraMap R P) |>.EssentiallyOfFinitePresentation :=
+  have hessRQ : (algebraMap P Q).comp (algebraMap R P) |>(RingHom.EssentiallyOfFinitePresentation (f := ·)) :=
     ringHom_essentiallyFP_of_localization (algebraMap R P) hfpRP q.primeCompl
   have hessRA :
-      (stalkψ.comp ((algebraMap P Q).comp (algebraMap R P))).EssentiallyOfFinitePresentation :=
+      (RingHom.EssentiallyOfFinitePresentation (stalkψ.comp ((algebraMap P Q).comp (algebraMap R P)))) :=
     essFinitePresentation_comp hessRQ hessQA
   let : Algebra C A := StructureSheaf.stalkAlgebra C z
   have hlocA : IsLocalization p.primeCompl A := by
@@ -329,11 +330,11 @@ theorem isEssentiallyOfFinitePresentation_stalkMap_of_flatAt
   let e : A ≃ₐ[C] T := IsLocalization.algEquiv p.primeCompl A T
   let eHom : A →+* T := e.toRingEquiv.toRingHom
   have hefpE : eHom.FinitePresentation := RingHom.FinitePresentation.of_bijective e.bijective
-  have hessE : eHom.EssentiallyOfFinitePresentation :=
+  have hessE : (RingHom.EssentiallyOfFinitePresentation eHom) :=
     ringHom_essentiallyFP_of_finitePresentation eHom hefpE
   have hessTarget :
-      (eHom.comp
-        (stalkψ.comp ((algebraMap P Q).comp (algebraMap R P)))).EssentiallyOfFinitePresentation :=
+      (RingHom.EssentiallyOfFinitePresentation (eHom.comp
+        (stalkψ.comp ((algebraMap P Q).comp (algebraMap R P))))) :=
     essFinitePresentation_comp hessRA hessE
   have hg : stalkψ.comp ((algebraMap P Q).comp (algebraMap R P)) =
       (algebraMap C A).comp (algebraMap R C) := by
@@ -372,3 +373,4 @@ theorem isEssentiallyOfFinitePresentation_stalkMap_of_flatAt
 end AlgebraicGeometry
 
 end
+end Stacks

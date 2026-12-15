@@ -52,6 +52,7 @@ Formal smoothness is Mathlib's `Algebra.FormallySmooth`; its square-zero lifting
   nilpotent ideals.
 -/
 
+namespace Stacks
 @[expose] public section
 
 /-- A finitely generated ideal `J` contained in a locally nilpotent ideal `I`
@@ -138,3 +139,4 @@ theorem main_theorem07K4
 end
 
 add_to_sga "3 XI 1.6" "affine case, smooth" Algebra.FormallySmooth
+end Stacks

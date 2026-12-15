@@ -121,7 +121,7 @@ theorem exists_isZero_rightDerived_kernelIdealPowerQuotientDropTwist
           (baseIdealSheaf A (IsLocalRing.maximalIdeal A) f) (Nat.le_succ n)
           (twistModule X L F d)))) := by
   have : IsLocallyNoetherian X := LocallyOfFiniteType.isLocallyNoetherian f
-  have : IsLocallyNoetherian V := isLocallyNoetherian_of_isClosedImmersion v
+  have : IsLocallyNoetherian V := AlgebraicGeometry.isLocallyNoetherian_of_isClosedImmersion v
   have : IsNoetherianRing (AssociatedGraded.gradedRing (IsLocalRing.maximalIdeal A)) :=
     AssociatedGraded.isNoetherianRing_gradedRing _
   have hker : RingHom.ker (((quotImmersion (CommRingCat.of A) (IsLocalRing.maximalIdeal A)).app

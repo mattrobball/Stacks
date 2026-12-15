@@ -51,7 +51,9 @@ as structure projections.
 
 @[expose] public section
 
+namespace Stacks
 namespace ProjectiveSpectrum
+open scoped _root_.ProjectiveSpectrum
 
 universe u v
 
@@ -67,6 +69,7 @@ exactly `D₊(f)`. -/
 end ProjectiveSpectrum
 
 namespace AlgebraicGeometry.Proj
+open scoped _root_.AlgebraicGeometry _root_.AlgebraicGeometry.Proj
 
 universe u w
 
@@ -75,7 +78,7 @@ variable {σ : Type w} {A : Type u} [CommRing A] [SetLike σ A] [AddSubgroupClas
 
 /-- A finite standard-open cover of an open `Y ⊆ Proj 𝒜` defined by homogeneous elements of one
 common positive degree. -/
-public structure CommonDegreeCover (Y : (Proj 𝒜).Opens) where
+public structure CommonDegreeCover (Y : (AlgebraicGeometry.Proj 𝒜).Opens) where
   /-- The common degree of the defining elements. -/
   degree : ℕ
   /-- The common degree is positive. -/
@@ -86,21 +89,21 @@ public structure CommonDegreeCover (Y : (Proj 𝒜).Opens) where
   sections_mem : ∀ f ∈ sections, f ∈ 𝒜 degree
   /-- The intersections with the standard opens cover `Y`. -/
   iSup_basicOpen_inf_eq :
-    (⨆ f ∈ sections, Proj.basicOpen 𝒜 f ⊓ Y) = Y
+    (⨆ f ∈ sections, AlgebraicGeometry.Proj.basicOpen 𝒜 f ⊓ Y) = Y
 
 /-- A quasi-compact open of `Proj 𝒜` has a finite cover by standard opens defined by homogeneous
 elements of one common positive degree. -/
 @[ega "IV 18.12.17" "partial"]
 public theorem exists_common_degree_finite_basicOpen_cover
-    (Y : (Proj 𝒜).Opens) (hY : IsCompact (Y : Set (Proj 𝒜))) :
+    (Y : (AlgebraicGeometry.Proj 𝒜).Opens) (hY : IsCompact (Y : Set (AlgebraicGeometry.Proj 𝒜))) :
     ∃ d : ℕ, 0 < d ∧ ∃ s : Finset A,
       (∀ f ∈ s, f ∈ 𝒜 d) ∧
-        Y = ⨆ f ∈ s, Proj.basicOpen 𝒜 f ⊓ Y := by
+        Y = ⨆ f ∈ s, AlgebraicGeometry.Proj.basicOpen 𝒜 f ⊓ Y := by
   classical
   let I := Σ i : PNat, 𝒜 i
-  let U : I → (Proj 𝒜).Opens := fun i ↦ Proj.basicOpen 𝒜 i.2
+  let U : I → (AlgebraicGeometry.Proj 𝒜).Opens := fun i ↦ AlgebraicGeometry.Proj.basicOpen 𝒜 i.2
   have hU : (⨆ i, U i) = ⊤ := by
-    apply Proj.iSup_basicOpen_eq_top
+    apply AlgebraicGeometry.Proj.iSup_basicOpen_eq_top
     intro z hz
     rw [← DirectSum.sum_support_decompose 𝒜 z]
     refine Ideal.sum_mem _ fun c hc ↦ if hc0 : c = 0 then ?_ else
@@ -108,12 +111,12 @@ public theorem exists_common_degree_finite_basicOpen_cover
     · convert Ideal.zero_mem _
       subst hc0
       exact hz
-  have hYU : (Y : Set (Proj 𝒜)) ⊆ ⋃ i, (U i : Set (Proj 𝒜)) := by
+  have hYU : (Y : Set (AlgebraicGeometry.Proj 𝒜)) ⊆ ⋃ i, (U i : Set (AlgebraicGeometry.Proj 𝒜)) := by
     intro x hx
     have hx' : x ∈ ⨆ i, U i := hU.symm ▸ Set.mem_univ x
     exact Set.mem_iUnion.mpr (TopologicalSpace.Opens.mem_iSup.mp hx')
   obtain ⟨t, ht⟩ := hY.elim_finite_subcover
-    (fun i ↦ (U i : Set (Proj 𝒜))) (fun i ↦ (U i).isOpen) hYU
+    (fun i ↦ (U i : Set (AlgebraicGeometry.Proj 𝒜))) (fun i ↦ (U i).isOpen) hYU
   let d : ℕ := ∏ i ∈ t, (i.1 : ℕ)
   have hd : 0 < d := Nat.pos_of_ne_zero (Finset.prod_ne_zero_iff.mpr fun i _ ↦ i.1.ne_zero)
   have hdvd : ∀ i ∈ t, (i.1 : ℕ) ∣ d := fun i hi ↦
@@ -129,11 +132,11 @@ public theorem exists_common_degree_finite_basicOpen_cover
     have hpow : 0 < d / (i.1 : ℕ) := Nat.div_pos (Nat.le_of_dvd hd (hdvd i hi)) i.1.property
     simp only [TopologicalSpace.Opens.mem_iSup]
     refine ⟨F i, Finset.mem_image.mpr ⟨i, hi, rfl⟩, ?_, hx⟩
-    simpa [U, F, Proj.basicOpen_pow 𝒜 (i.2 : A) _ hpow] using hxi
+    simpa [U, F, AlgebraicGeometry.Proj.basicOpen_pow 𝒜 (i.2 : A) _ hpow] using hxi
 
 /-- A chosen common-degree finite standard-open cover of a quasi-compact open of `Proj 𝒜`. -/
 public noncomputable def commonDegreeCover
-    (Y : (Proj 𝒜).Opens) (hY : IsCompact (Y : Set (Proj 𝒜))) :
+    (Y : (AlgebraicGeometry.Proj 𝒜).Opens) (hY : IsCompact (Y : Set (AlgebraicGeometry.Proj 𝒜))) :
     CommonDegreeCover 𝒜 Y :=
   let h := exists_common_degree_finite_basicOpen_cover 𝒜 Y hY
   { degree := h.choose
@@ -143,3 +146,4 @@ public noncomputable def commonDegreeCover
     iSup_basicOpen_inf_eq := h.choose_spec.2.choose_spec.2.symm }
 
 end AlgebraicGeometry.Proj
+end Stacks

@@ -31,6 +31,7 @@ the induced map `φ̄ₙ : N / Iⁿ N → M / Iⁿ M` is a split injection, then
 
 @[expose] public section
 
+namespace Stacks
 open Submodule LinearMap
 
 universe u
@@ -476,3 +477,4 @@ theorem split_injection_of_arbitrarily_large_split_mod_pow
   -- Step 5c: a trivial obstruction class ⇒ `φ` is a split injection.
   exact split_of_obstruction_trivial φ hφinj pQ hpQker p₀ hp₀ d₁ hp₀d₁ α hα β hβ
     ⟨γ, by rw [← hγ]; rfl⟩
+end Stacks

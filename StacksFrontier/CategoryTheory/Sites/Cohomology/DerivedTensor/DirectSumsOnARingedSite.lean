@@ -75,7 +75,7 @@ variable (X : AlgebraicGeometry.RingedSite.{u, u, u})
   [X.J.WEqualsLocallyBijective AddCommGrpCat.{u}]
   [(Stacks.SheafOfModules.Tensor.sheafTensor.{u, u, u} X.O).Additive]
   [∀ M, ((Stacks.SheafOfModules.Tensor.sheafTensor.{u, u, u} X.O).obj M).Additive]
-  [∀ (K₁ K₂ : CochainComplex (RingedSite.Modules.{u, u, u} X) ℤ),
+  [∀ (K₁ K₂ : CochainComplex (AlgebraicGeometry.RingedSite.Modules.{u, u, u} X) ℤ),
     HomologicalComplex.HasMapBifunctor K₁ K₂ (Stacks.SheafOfModules.Tensor.sheafTensor X.O)
       (ComplexShape.up ℤ)]
 
@@ -84,7 +84,7 @@ The total tensor complex of [Stacks, Tag 06YM] is the tensor double complex foll
 totalisation, and both commute with direct sums — the first by [Stacks, Tag 05NB] in each
 bidegree, the second because `Tot(Z)ⁿ` is a coproduct of the `Z^{p,q}`. -/
 theorem preservesColimitsOfShape_discrete_tensorComplexFlipObj (J : Type u)
-    (L : CochainComplex (RingedSite.Modules.{u, u, u} X) ℤ) :
+    (L : CochainComplex (AlgebraicGeometry.RingedSite.Modules.{u, u, u} X) ℤ) :
     PreservesColimitsOfShape (Discrete J)
       ((Stacks.SheafOfModules.Tensor.tensorComplex X.O).flip.obj L) := by
   have hbi : PreservesColimitsOfShape (Discrete J)
@@ -94,12 +94,12 @@ theorem preservesColimitsOfShape_discrete_tensorComplexFlipObj (J : Type u)
       have := Stacks.SheafOfModules.preservesColimits_sheafTensorFlipObj X.O Y
       infer_instance
   have htf := CochainComplex.KFlatBifunctor.preservesColimitsOfShape_totalFunctor
-    (D := RingedSite.Modules.{u, u, u} X) (J := Discrete J)
+    (D := AlgebraicGeometry.RingedSite.Modules.{u, u, u} X) (J := Discrete J)
   exact preservesColimitsOfShape_of_natIso
     (Stacks.Duality.map₂HomologicalComplexFlipObjIsoTotal
       (Stacks.SheafOfModules.Tensor.sheafTensor X.O) L).symm
 
-variable [HasDerivedCategory.{d} (RingedSite.Modules.{u, u, u} X)]
+variable [HasDerivedCategory.{d} (AlgebraicGeometry.RingedSite.Modules.{u, u, u} X)]
 
 /-- **The derived tensor product with a fixed right factor commutes with direct sums.** For every
 ringed site, every derived tensor product datum `T` on it ([Stacks, Tag 06YU]), every object `L`
@@ -113,19 +113,19 @@ Choose a K-flat complex `Lc` representing `L` ([Stacks, Tag 06YS]). Read in `K`,
 essentially surjective. -/
 theorem preservesColimitsOfShape_discrete_derivedTensorRight
     (T : DerivedTensorProduct.{u, u, u, d} X) (J : Type u)
-    (L : DerivedCategory (RingedSite.Modules.{u, u, u} X)) :
+    (L : DerivedCategory (AlgebraicGeometry.RingedSite.Modules.{u, u, u} X)) :
     PreservesColimitsOfShape (Discrete J) (T.tensor.flip.obj L) := by
   obtain ⟨Lc, hLc, ⟨eL⟩⟩ := exists_kFlat_iso X L
   have hQ : PreservesColimitsOfShape (Discrete J)
-      (DerivedCategory.Q (C := RingedSite.Modules.{u, u, u} X)) :=
+      (DerivedCategory.Q (C := AlgebraicGeometry.RingedSite.Modules.{u, u, u} X)) :=
     Stacks.SmallDerivedCategory.derivedCategoryQ_preservesCoproducts
-      (RingedSite.Modules.{u, u, u} X) J
+      (AlgebraicGeometry.RingedSite.Modules.{u, u, u} X) J
   have key : PreservesColimitsOfShape (Discrete J)
       (T.tensor.flip.obj (DerivedCategory.Q.obj Lc)) := by
     refine Stacks.Duality.preservesColimitsOfShape_discrete_of_essSurj
-      (C₀ := CochainComplex (RingedSite.Modules.{u, u, u} X) ℤ)
-      (D₀ := DerivedCategory (RingedSite.Modules.{u, u, u} X))
-      (DerivedCategory.Q (C := RingedSite.Modules.{u, u, u} X))
+      (C₀ := CochainComplex (AlgebraicGeometry.RingedSite.Modules.{u, u, u} X) ℤ)
+      (D₀ := DerivedCategory (AlgebraicGeometry.RingedSite.Modules.{u, u, u} X))
+      (DerivedCategory.Q (C := AlgebraicGeometry.RingedSite.Modules.{u, u, u} X))
       ((Stacks.SheafOfModules.Tensor.tensorComplex X.O).flip.obj Lc)
       (T.tensor.flip.obj (DerivedCategory.Q.obj Lc))
       (preservesColimitsOfShape_discrete_tensorComplexFlipObj X J Lc) ?_

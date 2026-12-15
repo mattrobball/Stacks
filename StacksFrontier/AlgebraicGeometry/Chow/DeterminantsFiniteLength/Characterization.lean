@@ -41,11 +41,13 @@ on exterior products. Through the comparison of Tag 02P8 a determinant theory be
 
 @[expose] public section
 
+namespace Stacks
 noncomputable section
 
-open CategoryTheory
+open _root_.CategoryTheory
 open scoped TensorProduct
 namespace Module.FiniteLength
+open scoped _root_.Module
 universe u v w w'
 
 /-- The residue-field module structure on an `R`-module annihilated by the maximal ideal. -/
@@ -452,3 +454,4 @@ public theorem DeterminantTheory.existsUnique_comparison {R : Type u} [CommRing 
 end Module.FiniteLength
 
 end
+end Stacks

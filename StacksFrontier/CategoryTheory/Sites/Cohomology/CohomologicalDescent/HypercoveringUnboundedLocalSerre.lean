@@ -73,7 +73,7 @@ sheaves on them sheafifiable, and restriction to a component is exact by Stacks 
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.SimplicialSiteSituation
+open CategoryTheory CategoryTheory.Limits _root_.Stacks.CategoryTheory.SimplicialSiteSituation
 open scoped ZeroObject
 
 namespace Stacks.Cohomology.CohomologicalDescent
@@ -124,8 +124,8 @@ theorem isWeakSerreClass_cartesianDegreewiseModules
     (hflat : ∀ (k : ℕ) (i : Fin (k + 2)),
       PreservesFiniteLimits
         ((S.transitionRingedToposHom O (SimplexCategory.δ i)).toModulesHom.pullbackModules))
-    (hA : ∀ n : SimplexCategory, (A n).IsWeakSerreClass) :
-    (cartesianDegreewiseModules S O A).IsWeakSerreClass := by
+    (hA : ∀ n : SimplexCategory, (CategoryTheory.ObjectProperty.IsWeakSerreClass (A n))) :
+    (CategoryTheory.ObjectProperty.IsWeakSerreClass (cartesianDegreewiseModules S O A)) := by
   have hcart := S.isCartesianModule_isWeakSerreClass O hflat
   have := hA
   have hiso : (cartesianDegreewiseModules S O A).IsClosedUnderIsomorphisms :=
@@ -185,9 +185,9 @@ theorem isWeakSerreClass_cartesianDegreewiseModules_hypercovering {C : Type u} [
       (((hypercoveringSituation J H).transitionRingedToposHom
         (hypercoveringRingedAugmentation J H OC).O
         (SimplexCategory.δ i)).toModulesHom.pullbackModules))
-    (hA : ∀ n : SimplexCategory, (A n).IsWeakSerreClass) :
-    (cartesianDegreewiseModules (hypercoveringSituation J H)
-      (hypercoveringRingedAugmentation J H OC).O A).IsWeakSerreClass :=
+    (hA : ∀ n : SimplexCategory, (CategoryTheory.ObjectProperty.IsWeakSerreClass (A n))) :
+    (CategoryTheory.ObjectProperty.IsWeakSerreClass (cartesianDegreewiseModules (hypercoveringSituation J H)
+      (hypercoveringRingedAugmentation J H OC).O A)) :=
   isWeakSerreClass_cartesianDegreewiseModules _ _ _ hflat hA
 
 end Stacks.Cohomology.CohomologicalDescent

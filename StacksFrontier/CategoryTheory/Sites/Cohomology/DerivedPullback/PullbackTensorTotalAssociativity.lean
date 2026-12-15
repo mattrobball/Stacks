@@ -60,22 +60,22 @@ private theorem tensorObjIso_eq_sheafTensorNatIso_app_app
     (A B : _root_.SheafOfModules.{w} (Stacks.SheafOfModules.Tensor.ringSheaf O)) :
     Stacks.SheafOfModules.tensorObjIso O.obj (TensorEncodings.isSheaf_structureRingPresheaf O)
         A B =
-      ((_root_.SheafOfModules.sheafTensorNatIso O).app A).app B :=
+      ((sheafTensorNatIso O).app A).app B :=
   Iso.ext ((Stacks.SheafOfModules.tensorObjIso_hom_eq O.obj _ A B).trans
-    (_root_.SheafOfModules.sheafTensorNatIso_hom_app_app O A B).symm)
+    (sheafTensorNatIso_hom_app_app O A B).symm)
 
 /-- The associator of the monoidal structure of `Mod(O)` re-seated on `⊗_O` is the associator
 of the strict monoidal structure of Tag 01CA. -/
 theorem associator_sheafTensor_eq_strict
     (A B D : _root_.SheafOfModules.{w} (Stacks.SheafOfModules.Tensor.ringSheaf O)) :
     (@MonoidalCategoryStruct.associator _ _
-        (_root_.SheafOfModules.monoidalCategorySheafTensor O).toMonoidalCategoryStruct A B
+        (monoidalCategorySheafTensor O).toMonoidalCategoryStruct A B
         D).hom =
       (@MonoidalCategoryStruct.associator _ _
         (Strict.monoidalUnderlyingRingSheaf O).toMonoidalCategoryStruct A B D).hom := by
   have reseatedFormula := @CategoryTheory.MonoidalCategory.reseat_associator _ _
-    (_root_.SheafOfModules.monoidalCategory O) _ _
-    (_root_.SheafOfModules.sheafTensorNatIso O) (_root_.SheafOfModules.unitIso O) A B D
+    (Root.SheafOfModules.monoidalCategory O) _ _
+    (sheafTensorNatIso O) (unitIso O) A B D
   have strictFormula := congrArg Iso.hom
     (Stacks.SheafOfModules.Strict.associator_eq O.obj
       (TensorEncodings.isSheaf_structureRingPresheaf O) A B D)
@@ -101,7 +101,7 @@ lemma comp₃_heq {𝒞 : Type*} [Category 𝒞] {A B D E A' B' D' E' : 𝒞} (h
   subst ha hb hc
   rfl
 
-variable {X : RingedSite.{u, v, w}} {Y : RingedSite.{u', v', w'}}
+variable {X : AlgebraicGeometry.RingedSite.{u, v, w}} {Y : AlgebraicGeometry.RingedSite.{u', v', w'}}
   [X.J.HasSheafCompose (forget₂ CommRingCat.{w} RingCat.{w})]
   [Y.J.HasSheafCompose (forget₂ CommRingCat.{w'} RingCat.{w'})]
   [X.J.HasSheafCompose (forget RingCat.{w})] [Y.J.HasSheafCompose (forget RingCat.{w'})]
@@ -135,7 +135,7 @@ attribute [local instance] Strict.monoidalUnderlyingRingSheaf in
 private theorem associativity_left_eq
     (F G H : _root_.SheafOfModules.{w'} ((Stacks.SheafOfModules.Tensor.ringSheaf Y.O))) :
     (RingedToposHom.pullbackModules f).map (@MonoidalCategoryStruct.associator _ _
-          (_root_.SheafOfModules.monoidalCategorySheafTensor Y.O).toMonoidalCategoryStruct
+          (monoidalCategorySheafTensor Y.O).toMonoidalCategoryStruct
           F G H).hom ≫
         (pullbackTensorIso f).hom.app
           (F, ((Stacks.SheafOfModules.Tensor.sheafTensor Y.O).obj G).obj H) ≫
@@ -164,7 +164,7 @@ private theorem associativity_right_eq
         ((Stacks.SheafOfModules.Tensor.sheafTensor X.O).map
             ((pullbackTensorIso f).hom.app (F, G))).app ((RingedToposHom.pullbackModules f).obj H) ≫
           (@MonoidalCategoryStruct.associator _ _
-            (_root_.SheafOfModules.monoidalCategorySheafTensor X.O).toMonoidalCategoryStruct
+            (monoidalCategorySheafTensor X.O).toMonoidalCategoryStruct
             ((RingedToposHom.pullbackModules f).obj F) ((RingedToposHom.pullbackModules f).obj G)
             ((RingedToposHom.pullbackModules f).obj H)).hom :=
   eq_of_heq (comp₃_heq rfl rfl rfl rfl HEq.rfl
@@ -177,7 +177,7 @@ structures of `Mod(O_D)` and `Mod(O_C)` re-seated on `⊗`. -/
 theorem pullbackTensorIso_hom_associativity
     (F G H : _root_.SheafOfModules.{w'} ((Stacks.SheafOfModules.Tensor.ringSheaf Y.O))) :
     (RingedToposHom.pullbackModules f).map (@MonoidalCategoryStruct.associator _ _
-          (_root_.SheafOfModules.monoidalCategorySheafTensor Y.O).toMonoidalCategoryStruct
+          (monoidalCategorySheafTensor Y.O).toMonoidalCategoryStruct
           F G H).hom ≫
         (pullbackTensorIso f).hom.app
           (F, ((Stacks.SheafOfModules.Tensor.sheafTensor Y.O).obj G).obj H) ≫
@@ -189,7 +189,7 @@ theorem pullbackTensorIso_hom_associativity
         ((Stacks.SheafOfModules.Tensor.sheafTensor X.O).map
             ((pullbackTensorIso f).hom.app (F, G))).app ((RingedToposHom.pullbackModules f).obj H) ≫
           (@MonoidalCategoryStruct.associator _ _
-            (_root_.SheafOfModules.monoidalCategorySheafTensor X.O).toMonoidalCategoryStruct
+            (monoidalCategorySheafTensor X.O).toMonoidalCategoryStruct
             ((RingedToposHom.pullbackModules f).obj F) ((RingedToposHom.pullbackModules f).obj G)
             ((RingedToposHom.pullbackModules f).obj H)).hom :=
   (associativity_left_eq f F G H).trans ((RingedToposPullback.associativity f F G H).trans
@@ -213,10 +213,10 @@ theorem pullbackTensorIso_inv_associativity
         (pullbackTensorIso f).inv.app
             (((Stacks.SheafOfModules.Tensor.sheafTensor Y.O).obj F).obj G, H) ≫
           (RingedToposHom.pullbackModules f).map (@MonoidalCategoryStruct.associator _ _
-          (_root_.SheafOfModules.monoidalCategorySheafTensor Y.O).toMonoidalCategoryStruct
+          (monoidalCategorySheafTensor Y.O).toMonoidalCategoryStruct
           F G H).hom =
       (@MonoidalCategoryStruct.associator _ _
-          (_root_.SheafOfModules.monoidalCategorySheafTensor X.O).toMonoidalCategoryStruct
+          (monoidalCategorySheafTensor X.O).toMonoidalCategoryStruct
           ((RingedToposHom.pullbackModules f).obj F) ((RingedToposHom.pullbackModules f).obj G)
           ((RingedToposHom.pullbackModules f).obj H)).hom ≫
         ((Stacks.SheafOfModules.Tensor.sheafTensor X.O).obj
@@ -226,7 +226,7 @@ theorem pullbackTensorIso_inv_associativity
             (F, ((Stacks.SheafOfModules.Tensor.sheafTensor Y.O).obj G).obj H) :=
   inv_assoc_of_hom
     ((RingedToposHom.pullbackModules f).mapIso (@MonoidalCategoryStruct.associator _ _
-          (_root_.SheafOfModules.monoidalCategorySheafTensor Y.O).toMonoidalCategoryStruct F G H))
+          (monoidalCategorySheafTensor Y.O).toMonoidalCategoryStruct F G H))
     ((pullbackTensorIso f).app (F, ((Stacks.SheafOfModules.Tensor.sheafTensor Y.O).obj G).obj H))
     (((Stacks.SheafOfModules.Tensor.sheafTensor X.O).obj
         ((RingedToposHom.pullbackModules f).obj F)).mapIso
@@ -235,7 +235,7 @@ theorem pullbackTensorIso_inv_associativity
     (((Stacks.SheafOfModules.Tensor.sheafTensor X.O).mapIso
       ((pullbackTensorIso f).app (F, G))).app ((RingedToposHom.pullbackModules f).obj H))
     (@MonoidalCategoryStruct.associator _ _
-          (_root_.SheafOfModules.monoidalCategorySheafTensor X.O).toMonoidalCategoryStruct
+          (monoidalCategorySheafTensor X.O).toMonoidalCategoryStruct
           ((RingedToposHom.pullbackModules f).obj F) ((RingedToposHom.pullbackModules f).obj G)
           ((RingedToposHom.pullbackModules f).obj H))
     (pullbackTensorIso_hom_associativity f F G H)
@@ -281,7 +281,7 @@ namespace Stacks.Sheaves.DerivedPullback
 
 open Stacks.SheafOfModules
 
-variable {X : RingedSite.{u, v, w}} {Y : RingedSite.{u', v', w'}}
+variable {X : AlgebraicGeometry.RingedSite.{u, v, w}} {Y : AlgebraicGeometry.RingedSite.{u', v', w'}}
   [X.J.HasSheafCompose (forget₂ CommRingCat.{w} RingCat.{w})]
   [Y.J.HasSheafCompose (forget₂ CommRingCat.{w'} RingCat.{w'})]
   [X.J.HasSheafCompose (forget RingCat.{w})] [Y.J.HasSheafCompose (forget RingCat.{w'})]

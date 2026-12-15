@@ -87,7 +87,7 @@ theorem cycle_eq_finsum_properPushforward_cycleGroupRestrict {X : Scheme.{u}} (s
     [LocallyOfFiniteType s] (k : ℤ) {I : Type u} {Z : I → Scheme.{u}} (m : ∀ i, Z i ⟶ X)
     [∀ i, IsOpenImmersion (m i)] [∀ i, IsClosedImmersion (m i)]
     (hcover : ∀ x : X, ∃ i, x ∈ Set.range (m i))
-    (hdisjoint : Pairwise fun i l ↦ Disjoint (Set.range (m i)) (Set.range (m l)))
+    (hdisjoint : _root_.Pairwise fun i l ↦ Disjoint (Set.range (m i)) (Set.range (m l)))
     (sZ : ∀ i, Z i ⟶ C.S) [∀ i, LocallyOfFiniteType (sZ i)] (hs : ∀ i, m i ≫ s = sZ i)
     (c : CycleGroup C s k) (x : X) :
     c.val x = ∑ᶠ i, (properPushforward C (sZ i) s (m i) (hs i) k
@@ -106,7 +106,7 @@ private theorem properPushforward_apply_eq_finsum_cycleGroupRestrict {X X' : Sch
     [IsProper π] (hπ : π ≫ s' = s) (k : ℤ) {I : Type u} {Z : I → Scheme.{u}} (m : ∀ i, Z i ⟶ X)
     [∀ i, IsOpenImmersion (m i)] [∀ i, IsClosedImmersion (m i)]
     (hcover : ∀ x : X, ∃ i, x ∈ Set.range (m i))
-    (hdisjoint : Pairwise fun i l ↦ Disjoint (Set.range (m i)) (Set.range (m l)))
+    (hdisjoint : _root_.Pairwise fun i l ↦ Disjoint (Set.range (m i)) (Set.range (m l)))
     (sZ : ∀ i, Z i ⟶ C.S) [∀ i, LocallyOfFiniteType (sZ i)] (hs : ∀ i, m i ≫ s = sZ i)
     (c : CycleGroup C s k) (z : X') :
     (properPushforward C s s' π hπ k c).val z = ∑ᶠ i, (properPushforward C (sZ i) s' (m i ≫ π)
@@ -174,8 +174,8 @@ theorem BivariantClass.cap_mk_eq_mk_of_locallyFinite (c : BivariantClass C G sX 
     c.cap g k (QuotientAddGroup.mk' (rationalEquivalences C (g ≫ sY) k) A) =
       QuotientAddGroup.mk' (rationalEquivalences C (pullback.fst f g ≫ sX) (k - p)) B := by
   classical
-  have hproper : IsProper (Sigma.desc j) := isProper_sigmaDesc_of_locallyFinite V j hfin
-  set π := Sigma.desc j with hπ
+  have hproper : IsProper (Limits.Sigma.desc j) := isProper_sigmaDesc_of_locallyFinite V j hfin
+  set π := Limits.Sigma.desc j with hπ
   have hιπ : ∀ i, Sigma.ι V i ≫ π = j i := fun i ↦ Sigma.ι_comp_desc j i
   have hcl : ∀ i, IsClosedImmersion (Sigma.ι V i) := isClosedImmersion_sigmaι V
   have hstrV : ∀ i, Sigma.ι V i ≫ ((π ≫ g) ≫ sY) = (j i ≫ g) ≫ sY := fun i ↦ by
@@ -210,16 +210,16 @@ theorem BivariantClass.cap_mk_eq_mk_of_locallyFinite (c : BivariantClass C G sX 
   obtain ⟨δ, hδ⟩ := QuotientAddGroup.mk'_surjective (rationalEquivalences C _ (k - p))
     (c.cap (π ≫ g) k (QuotientAddGroup.mk' (rationalEquivalences C ((π ≫ g) ≫ sY) k) Ã))
   have hιg : ∀ i, Sigma.ι V i ≫ π ≫ g = j i ≫ g := fun i ↦ by rw [← Category.assoc, hιπ]
-  set v' : ∀ i, pullback f (j i ≫ g) ⟶ pullback f (π ≫ g) := fun i ↦
+  set v' : ∀ i, Limits.pullback f (j i ≫ g) ⟶ Limits.pullback f (π ≫ g) := fun i ↦
     testBaseChangeMapOfEq f (π ≫ g) (Sigma.ι V i) (j i ≫ g) (hιg i) with hv'
   have hv'base : ∀ i, v' i ≫ (pullback.fst f (π ≫ g) ≫ sX) = pullback.fst f (j i ≫ g) ≫ sX :=
     fun i ↦ by rw [← Category.assoc, hv', testBaseChangeMapOfEq_fst]
   have hrange : ∀ i, Set.range (v' i) = pullback.snd f (π ≫ g) ⁻¹' Set.range (Sigma.ι V i) :=
     fun i ↦ range_testBaseChangeMapOfEq _ _ _ _ _
-  have hcover : ∀ x : (pullback f (π ≫ g) : Scheme.{u}), ∃ i, x ∈ Set.range (v' i) :=
+  have hcover : ∀ x : (Limits.pullback f (π ≫ g) : Scheme.{u}), ∃ i, x ∈ Set.range (v' i) :=
     fun x ↦ (exists_mem_range_sigmaι V (pullback.snd f (π ≫ g) x)).imp fun i hi ↦
       (hrange i).symm ▸ hi
-  have hdisj : Pairwise fun i l ↦ Disjoint (Set.range (v' i)) (Set.range (v' l)) := by
+  have hdisj : _root_.Pairwise fun i l ↦ Disjoint (Set.range (v' i)) (Set.range (v' l)) := by
     intro i l hil
     rw [hrange i, hrange l]
     exact (pairwise_disjoint_range_sigmaι V hil).preimage _

@@ -69,7 +69,8 @@ this branch.
 
 public section
 
-open CategoryTheory CategoryTheory.Limits AlgebraicGeometry TopologicalSpace
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.AlgebraicGeometry _root_.TopologicalSpace
 
 universe u v w a b c c'
 
@@ -153,16 +154,16 @@ private theorem exists_unique_representative {C : Type c} [Category.{c'} C]
   let s : Setoid (Subtype Q) :=
     { r := fun A B => Nonempty (A.val ≅ B.val)
       iseqv := ⟨fun _ => ⟨Iso.refl _⟩, fun ⟨e⟩ => ⟨e.symm⟩, fun ⟨e⟩ ⟨e'⟩ => ⟨e ≪≫ e'⟩⟩ }
-  have : Small.{a} (Quotient s) := small_of_surjective Quotient.mk_surjective
-  let K : Quotient s → C := fun q => q.out.val
-  have hKP (q : Quotient s) : P (K q) := hQP _ q.out.property
-  have hKinj (q q' : Quotient s) (h : Nonempty (K q ≅ K q')) : q = q' :=
+  have : Small.{a} (_root_.Quotient s) := small_of_surjective Quotient.mk_surjective
+  let K : _root_.Quotient s → C := fun q => q.out.val
+  have hKP (q : _root_.Quotient s) : P (K q) := hQP _ q.out.property
+  have hKinj (q q' : _root_.Quotient s) (h : Nonempty (K q ≅ K q')) : q = q' :=
     Quotient.out_equiv_out.1 (show s q.out q'.out from h)
   have hKex (M : C) (hM : P M) : ∃ q, Nonempty (M ≅ K q) := by
     obtain ⟨A, hA, ⟨eA⟩⟩ := hPQ M hM
     exact ⟨Quotient.mk s ⟨A, hA⟩, ⟨eA ≪≫ (Quotient.mk_out (s := s) ⟨A, hA⟩).some.symm⟩⟩
-  let k := equivShrink.{a} (Quotient s)
-  refine ⟨Shrink.{a} (Quotient s), fun i => K (k.symm i), fun i => hKP _,
+  let k := equivShrink.{a} (_root_.Quotient s)
+  refine ⟨Shrink.{a} (_root_.Quotient s), fun i => K (k.symm i), fun i => hKP _,
     fun i j h => k.symm.injective (hKinj _ _ h), fun M hM => ?_⟩
   obtain ⟨q, hq⟩ := hKex M hM
   refine ⟨k q, ?_, ?_⟩
@@ -194,3 +195,4 @@ theorem exists_unique_representative_isInvertible (X : RingedSpace.{u, w}) :
   exists_unique_representative _
 
 end AlgebraicGeometry.SheafOfModules
+end Stacks

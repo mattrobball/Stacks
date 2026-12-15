@@ -81,10 +81,11 @@ here is that one, cut down to the small site.
 * [Stacks Project, Tag 07MJ](https://stacks.math.columbia.edu/tag/07MJ)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits AlgebraicGeometry Opposite
-open scoped AlgebraicGeometry
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.AlgebraicGeometry Opposite
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
@@ -284,3 +285,4 @@ end GlobalCrystallineSituation
 end Crystalline
 
 end
+end Stacks

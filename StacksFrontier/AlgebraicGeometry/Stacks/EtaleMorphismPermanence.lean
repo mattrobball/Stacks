@@ -75,15 +75,17 @@ not available in the library. Concretely:
 * [Stacks Project, Tag 0CIN](https://stacks.math.columbia.edu/tag/0CIN)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 namespace AlgebraicGeometry.Stack.AlgebraicStacks
+open scoped _root_.AlgebraicGeometry
 
 universe u w
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **The Deligne–Mumford conjunct of Stacks 0CIM.** A composite of two étale 1-morphisms of
 algebraic stacks over `S` is Deligne–Mumford.
@@ -108,12 +110,13 @@ into the second projection that Stacks 050F speaks about. -/
 @[stacks 0CIN "the Deligne–Mumford conjunct of the conclusion"]
 theorem isDM_baseChange_of_isEtale {𝒳 𝒴 𝒴' : Stack.AlgebraicStacks.{u, w} B S hS}
     (f : 𝒳 ⟶ 𝒴) (g : 𝒴' ⟶ 𝒴)
-    (Q : Bicategory.TwoCommSq g f) (hQ : Bicategory.IsTwoFibreProduct Q)
+    (Q : CategoryTheory.Bicategory.TwoCommSq g f) (hQ : CategoryTheory.Bicategory.IsTwoFibreProduct Q)
     (hf : Stack.IsEtale B S hS f) :
     Stack.IsDM B S hS Q.fst :=
   Stack.isDM_baseChange_of_isTwoFibreProduct B S hS f g Q.swap
-    (Bicategory.isTwoFibreProduct_swap hQ) hf.1
+    (CategoryTheory.Bicategory.isTwoFibreProduct_swap hQ) hf.1
 
 end AlgebraicGeometry.Stack.AlgebraicStacks
 
 end
+end Stacks

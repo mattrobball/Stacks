@@ -134,7 +134,7 @@ theorem isCartierOver_infinityCentreIdeal_strictTransformComplAtInfinity_ι :
 the centre `∞(Y)` pulls back to the effective Cartier divisor `W_{Z,∞} ∩ (W_Z ∖ X'_Z)`. -/
 def blowupAtInfinityChangeOfCentre :
     (strictTransformComplAtInfinity ℐZ).toScheme ⟶ blowupAtInfinity ℐY :=
-  blowUpLift (infinityCentreIdeal ℐY)
+  AlgebraicGeometry.blowUpLift (infinityCentreIdeal ℐY)
     ((strictTransformComplAtInfinity ℐZ).ι ≫ blowupAtInfinityToLine ℐZ)
     (isCartierOver_infinityCentreIdeal_strictTransformComplAtInfinity_ι h)
 
@@ -143,7 +143,7 @@ def blowupAtInfinityChangeOfCentre :
 theorem blowupAtInfinityChangeOfCentre_comp :
     blowupAtInfinityChangeOfCentre h ≫ blowupAtInfinityToLine ℐY =
       (strictTransformComplAtInfinity ℐZ).ι ≫ blowupAtInfinityToLine ℐZ :=
-  blowUpLift_comp _ _ _
+  AlgebraicGeometry.blowUpLift_comp _ _ _
 
 /-- The change of centre lies over `X`. -/
 @[reassoc]
@@ -314,7 +314,7 @@ theorem specMap_infinityChartAlgebraMap_blowupAtInfinityChartS_changeOfCentre :
       (isCartierOver_infinityCentreIdeal_strictTransformComplAtInfinity_ι h) _
   have h1 : (Spec.map (CommRingCat.ofHom (infinityChartAlgebraMap (RingHom.id Γ(X, U.val))
         (map_id_ideal_le_of_le U h))) ≫ blowupAtInfinityChartS ℐY U) ≫
-          blowUpToBase (infinityCentreIdeal ℐY) =
+          AlgebraicGeometry.blowUpToBase (infinityCentreIdeal ℐY) =
       blowupAtInfinityChartS ℐZ U ≫ blowupAtInfinityToLine ℐZ := by
     change _ ≫ blowupAtInfinityToLine ℐY = _
     rw [Category.assoc, blowupAtInfinityChartS, blowupAtInfinityChartS,
@@ -327,11 +327,11 @@ theorem specMap_infinityChartAlgebraMap_blowupAtInfinityChartS_changeOfCentre :
     rw [infinityChartAlgebraMap_algebraMap, Polynomial.map_id]
     rfl
   have h2 : (blowupAtInfinityChartSCompl ℐZ U ≫ blowupAtInfinityChangeOfCentre h) ≫
-      blowUpToBase (infinityCentreIdeal ℐY) =
+      AlgebraicGeometry.blowUpToBase (infinityCentreIdeal ℐY) =
       blowupAtInfinityChartS ℐZ U ≫ blowupAtInfinityToLine ℐZ := by
     change _ ≫ blowupAtInfinityToLine ℐY = _
     rw [Category.assoc, blowupAtInfinityChangeOfCentre_comp, blowupAtInfinityChartSCompl_ι_assoc]
-  exact (blowUpLift_unique _ _ hg _ h1).trans (blowUpLift_unique _ _ hg _ h2).symm
+  exact (AlgebraicGeometry.blowUpLift_unique _ _ hg _ h1).trans (AlgebraicGeometry.blowUpLift_unique _ _ hg _ h2).symm
 
 end Charts
 

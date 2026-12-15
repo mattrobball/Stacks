@@ -35,7 +35,7 @@ attribute [local instance_reducible] AlgebraicGeometry.Scheme.Modules
 /-- A coherent module whose support lies in a closed set and misses its generic point is
 supported strictly inside it. -/
 theorem supp_ssubset_of_genericPoint_notMem {X : Scheme.{u}}
-    (F : X.Modules) [F.IsCoherent] {T : Set X} {ξ : X}
+    (F : X.Modules) [(Root.SheafOfModules.IsCoherent F)] {T : Set X} {ξ : X}
     (hξ : IsGenericPoint ξ T)
     (hFT : SheafOfModules.supp F ⊆ T)
     (hξF : ξ ∉ SheafOfModules.supp F) :
@@ -121,14 +121,14 @@ structure IntegralFiltrationData {X : Scheme.{u}} (F : X.Modules) where
   /-- The filtration ends at `F`. -/
   finish : step (Fin.last length) = ⊤
   /-- Every term of the filtration is coherent. -/
-  coherent : ∀ j, (step j : X.Modules).IsCoherent
+  coherent : ∀ j, (Root.SheafOfModules.IsCoherent (step j : X.Modules))
   /-- Every successive quotient is the direct image of a nonzero coherent sheaf of ideals on an
   integral closed subscheme. -/
   factor : ∀ j : Fin length,
     ∃ (Z : Scheme.{u}) (i : Z ⟶ X) (_ : IsClosedImmersion i)
-      (_ : IsIntegral Z)
+      (_ : AlgebraicGeometry.IsIntegral Z)
       (I : (SheafOfModules.unit Z.ringCatSheaf).Submodule),
-      I.toSheafOfModules.IsCoherent ∧ ¬ IsZero I.toSheafOfModules ∧
+      (Root.SheafOfModules.IsCoherent I.toSheafOfModules) ∧ ¬ IsZero I.toSheafOfModules ∧
       Nonempty (cokernel (Subobject.ofLE (step j.castSucc) (step j.succ)
         (monotone j.castSucc_le_succ)) ≅
         (Scheme.Modules.pushforward i).obj I.toSheafOfModules)
@@ -136,7 +136,7 @@ structure IntegralFiltrationData {X : Scheme.{u}} (F : X.Modules) where
 /-- A module carrying such a filtration is coherent, being the last term of the filtration. -/
 theorem IntegralFiltrationData.isCoherent
     {X : Scheme.{u}} {F : X.Modules} (D : IntegralFiltrationData F) :
-    F.IsCoherent :=
+    (Root.SheafOfModules.IsCoherent F) :=
   let e : F ≅ ((D.step (Fin.last D.length) : Subobject F) : X.Modules) :=
     (Subobject.underlyingIso (𝟙 F)).symm ≪≫
       eqToIso (congrArg (fun T : Subobject F => (T : X.Modules))
@@ -146,10 +146,10 @@ theorem IntegralFiltrationData.isCoherent
 /-- A module isomorphic to the direct image of a nonzero coherent sheaf of ideals on an integral
 closed subscheme has a filtration of length one. -/
 def integralFiltrationData_of_single_factor
-    {X : Scheme.{u}} {F : X.Modules} (hF : F.IsCoherent)
-    {Z : Scheme.{u}} (i : Z ⟶ X) [IsClosedImmersion i] [IsIntegral Z]
+    {X : Scheme.{u}} {F : X.Modules} (hF : (Root.SheafOfModules.IsCoherent F))
+    {Z : Scheme.{u}} (i : Z ⟶ X) [IsClosedImmersion i] [AlgebraicGeometry.IsIntegral Z]
     (I : (SheafOfModules.unit Z.ringCatSheaf).Submodule)
-    (hI : I.toSheafOfModules.IsCoherent) (hInz : ¬ IsZero I.toSheafOfModules)
+    (hI : (Root.SheafOfModules.IsCoherent I.toSheafOfModules)) (hInz : ¬ IsZero I.toSheafOfModules)
     (e : F ≅ (Scheme.Modules.pushforward i).obj I.toSheafOfModules) :
     IntegralFiltrationData F := by
   classical
@@ -170,11 +170,11 @@ def integralFiltrationData_of_single_factor
       (hfinish.trans (Subobject.mk_eq_top_of_isIso (𝟙 F)).symm)
   let eTop : ((step (Fin.last 1) : Subobject F) : X.Modules) ≅ F :=
     (eqToIso htopObj) ≪≫ Subobject.underlyingIso (𝟙 F)
-  have hcoh : ∀ j : Fin 2, (step j : X.Modules).IsCoherent := by
+  have hcoh : ∀ j : Fin 2, (Root.SheafOfModules.IsCoherent (step j : X.Modules)) := by
     intro j
     by_cases hj : j = 0
     · rw [hj]
-      change ((⊥ : Subobject F) : X.Modules).IsCoherent
+      change (Root.SheafOfModules.IsCoherent ((⊥ : Subobject F) : X.Modules))
       exact isCoherent_of_isZero ((isZero_zero _).of_iso Subobject.botCoeIsoZero)
     · have hj' : j = Fin.last 1 := by
         apply Fin.ext
@@ -208,7 +208,7 @@ def integralFiltrationData_of_isZero
 
 /-- A filtration transports along an isomorphism of modules. -/
 def integralFiltrationData_of_iso
-    {X : Scheme.{u}} [IsNoetherian X] {F G : X.Modules} (e : F ≅ G)
+    {X : Scheme.{u}} [AlgebraicGeometry.IsNoetherian X] {F G : X.Modules} (e : F ≅ G)
     (D : IntegralFiltrationData F) : IntegralFiltrationData G := by
   classical
   let step : Fin (D.length + 1) → Subobject G :=
@@ -234,15 +234,15 @@ def integralFiltrationData_of_iso
 /-- Concatenating a filtration of the sub and a filtration of the quotient filters the middle
 term of a short exact sequence, provided the quotient's filtration is not trivial. -/
 def integralFiltrationData_of_shortExact
-    {X : Scheme.{u}} [IsNoetherian X] (S : ShortComplex X.Modules) (hS : S.ShortExact)
-    (hF : S.X₂.IsCoherent) (hQambient : S.X₃.IsCoherent)
+    {X : Scheme.{u}} [AlgebraicGeometry.IsNoetherian X] (S : ShortComplex X.Modules) (hS : S.ShortExact)
+    (hF : (Root.SheafOfModules.IsCoherent S.X₂)) (hQambient : (Root.SheafOfModules.IsCoherent S.X₃))
     (A : IntegralFiltrationData S.X₁) (Q : IntegralFiltrationData S.X₃)
     (hQ : 0 < Q.length) : IntegralFiltrationData S.X₂ := by
   classical
   letI : Mono S.f := hS.mono_f
   letI : Epi S.g := hS.epi_g
   have hbound : (Subobject.map S.f).obj ⊤ = (Subobject.pullback S.g).obj ⊥ := by
-    rw [Subobject.pullback_bot]
+    rw [CategoryTheory.Subobject.pullback_bot]
     exact map_top_eq_kernelSubobject S hS hS.mono_f
   let f : Fin (A.length + 1) → Subobject S.X₂ :=
     fun j => (Subobject.map S.f).obj (A.step j)
@@ -286,33 +286,33 @@ def integralFiltrationData_of_shortExact
   · intro j
     have hcast : A.length + Q.length + 1 = (A.length + 1) + Q.length := by omega
     have hcoh : ∀ i : Fin ((A.length + 1) + Q.length),
-        ((step (Fin.cast hcast.symm i) : Subobject S.X₂) : X.Modules).IsCoherent := by
+        (Root.SheafOfModules.IsCoherent ((step (Fin.cast hcast.symm i) : Subobject S.X₂) : X.Modules)) := by
       intro i
       refine Fin.addCases (m := A.length + 1) (n := Q.length) ?_ ?_ i
       · intro k
-        change ((appendFinSequence f g
+        change (Root.SheafOfModules.IsCoherent ((appendFinSequence f g
           (Fin.cast hcast.symm (Fin.castAdd Q.length k)) : Subobject S.X₂) :
-            X.Modules).IsCoherent
+            X.Modules))
         rw [appendFinSequence_left]
         dsimp [f]
         exact @isCoherent_of_iso _ _ _ _ _ (subobjectMapObjIso S.f (A.step k)).symm
           (A.coherent k)
       · intro k
-        change ((appendFinSequence f g
+        change (Root.SheafOfModules.IsCoherent ((appendFinSequence f g
           (Fin.cast hcast.symm (Fin.natAdd (A.length + 1) k)) : Subobject S.X₂) :
-            X.Modules).IsCoherent
+            X.Modules))
         rw [appendFinSequence_right]
         let P := (Subobject.pullback S.g).obj (Q.step k.succ)
         let d := S.g ≫ cokernel.π (Q.step k.succ).arrow
         have hP : P = kernelSubobject d := by
-          simp [P, d, Abelian.Subobject.pullback_eq_kernelSubobject]
-        have hc : (cokernel (Q.step k.succ).arrow).IsCoherent :=
+          simp [P, d, CategoryTheory.Abelian.Subobject.pullback_eq_kernelSubobject]
+        have hc : (Root.SheafOfModules.IsCoherent (cokernel (Q.step k.succ).arrow)) :=
           ProperMapping.isCoherent_cokernel (Q.coherent k.succ) hQambient
             (Q.step k.succ).arrow
-        have hkcoh : (kernel d).IsCoherent := ProperMapping.isCoherent_kernel hF hc d
-        have hscoh : (kernelSubobject d : X.Modules).IsCoherent :=
+        have hkcoh : (Root.SheafOfModules.IsCoherent (kernel d)) := ProperMapping.isCoherent_kernel hF hc d
+        have hscoh : (Root.SheafOfModules.IsCoherent (kernelSubobject d : X.Modules)) :=
           @isCoherent_of_iso _ _ _ _ _ (Subobject.underlyingIso (kernel.ι d)) hkcoh
-        change (P : X.Modules).IsCoherent
+        change (Root.SheafOfModules.IsCoherent (P : X.Modules))
         rwa [hP]
     exact hcoh (Fin.cast hcast j)
   · intro j
@@ -377,8 +377,8 @@ def integralFiltrationData_of_shortExact
 term of a short exact sequence. If the quotient's filtration is trivial the quotient vanishes
 and the first map is an isomorphism. -/
 def integralFiltrationData_of_shortExact_any
-    {X : Scheme.{u}} [IsNoetherian X] (S : ShortComplex X.Modules) (hS : S.ShortExact)
-    (hF : S.X₂.IsCoherent) (hQambient : S.X₃.IsCoherent)
+    {X : Scheme.{u}} [AlgebraicGeometry.IsNoetherian X] (S : ShortComplex X.Modules) (hS : S.ShortExact)
+    (hF : (Root.SheafOfModules.IsCoherent S.X₂)) (hQambient : (Root.SheafOfModules.IsCoherent S.X₃))
     (A : IntegralFiltrationData S.X₁) (Q : IntegralFiltrationData S.X₃) :
     IntegralFiltrationData S.X₂ := by
   classical
@@ -406,8 +406,8 @@ def integralFiltrationData_of_shortExact_any
 /-- A filtration of a submodule and a filtration of the corresponding quotient filter the
 ambient module. -/
 def integralFiltrationData_of_mono_cokernel
-    {X : Scheme.{u}} [IsNoetherian X] {A F : X.Modules}
-    (f : A ⟶ F) (hf : Mono f) (hA : A.IsCoherent) (hF : F.IsCoherent)
+    {X : Scheme.{u}} [AlgebraicGeometry.IsNoetherian X] {A F : X.Modules}
+    (f : A ⟶ F) (hf : Mono f) (hA : (Root.SheafOfModules.IsCoherent A)) (hF : (Root.SheafOfModules.IsCoherent F))
     (DA : IntegralFiltrationData A)
     (DQ : IntegralFiltrationData (cokernel f)) :
     IntegralFiltrationData F :=
@@ -421,8 +421,8 @@ def integralFiltrationData_of_mono_cokernel
 
 /-- Filtrations of the two summands filter their biproduct. -/
 def integralFiltrationData_of_biprod
-    {X : Scheme.{u}} [IsNoetherian X] {A B : X.Modules}
-    (hAB : (A ⊞ B).IsCoherent) (hB : B.IsCoherent)
+    {X : Scheme.{u}} [AlgebraicGeometry.IsNoetherian X] {A B : X.Modules}
+    (hAB : (Root.SheafOfModules.IsCoherent (A ⊞ B))) (hB : (Root.SheafOfModules.IsCoherent B))
     (DA : IntegralFiltrationData A) (DB : IntegralFiltrationData B) :
     IntegralFiltrationData (A ⊞ B) :=
   integralFiltrationData_of_shortExact_any
@@ -432,10 +432,10 @@ def integralFiltrationData_of_biprod
 /-- The direct image of a finite sum of copies of a nonzero coherent sheaf of ideals on an
 integral closed subscheme has a filtration whose every quotient is that direct image. -/
 def integralFiltrationData_of_repeated_factor
-    {X Z : Scheme.{u}} [IsNoetherian X] (i : Z ⟶ X)
-    [IsClosedImmersion i] [IsIntegral Z]
+    {X Z : Scheme.{u}} [AlgebraicGeometry.IsNoetherian X] (i : Z ⟶ X)
+    [IsClosedImmersion i] [AlgebraicGeometry.IsIntegral Z]
     (I : (SheafOfModules.unit Z.ringCatSheaf).Submodule)
-    (hI : I.toSheafOfModules.IsCoherent)
+    (hI : (Root.SheafOfModules.IsCoherent I.toSheafOfModules))
     (hInz : ¬ IsZero I.toSheafOfModules) (n : ℕ) :
     IntegralFiltrationData ((Scheme.Modules.pushforward i).obj
       (∐ fun _ : Fin n => I.toSheafOfModules)) := by
@@ -443,7 +443,7 @@ def integralFiltrationData_of_repeated_factor
   let P := (Scheme.Modules.pushforward i).obj I.toSheafOfModules
   letI : I.toSheafOfModules.IsQuasicoherent :=
     isQuasicoherent_of_isCoherent I.toSheafOfModules
-  have hP : P.IsCoherent :=
+  have hP : (Root.SheafOfModules.IsCoherent P) :=
     PushforwardCoherent.pushforward_isCoherent_of_isFinite i I.toSheafOfModules
   have hRepeat : ∀ n : ℕ, IntegralFiltrationData (∐ fun _ : Fin n => P) := by
     intro n
@@ -455,8 +455,8 @@ def integralFiltrationData_of_repeated_factor
           (colimit.isColimit (Discrete.functor (fun _ : Fin 0 => P)))))
     | succ n ih =>
       let A := ∐ fun _ : Fin n => P
-      have hA : A.IsCoherent := ih.isCoherent
-      have hB : (A ⊞ P).IsCoherent :=
+      have hA : (Root.SheafOfModules.IsCoherent A) := ih.isCoherent
+      have hB : (Root.SheafOfModules.IsCoherent (A ⊞ P)) :=
         ProperMapping.isCoherent_X₂_of_shortExact
           (ShortComplex.Splitting.ofHasBinaryBiproduct A P).shortExact hA hP
       let D := integralFiltrationData_of_biprod hB hP ih
@@ -474,13 +474,13 @@ filtered: [Stacks, Tag 01YE] gives a monomorphism from the direct image of a fin
 copies of one coherent ideal sheaf which is an isomorphism near the generic point, so its
 cokernel is supported strictly inside `T` and the inductive hypothesis filters it. -/
 def integralFiltrationData_of_generic_annihilation
-    {X Z : Scheme.{u}} [IsNoetherian X] (i : Z ⟶ X)
-    [IsClosedImmersion i] [IsIntegral Z] (ξ : Z)
+    {X Z : Scheme.{u}} [AlgebraicGeometry.IsNoetherian X] (i : Z ⟶ X)
+    [IsClosedImmersion i] [AlgebraicGeometry.IsIntegral Z] (ξ : Z)
     (hξ : IsGenericPoint ξ (Set.univ : Set Z))
     (T : Set X) (hT : Set.range i = T)
-    (ih : ∀ (G : X.Modules), G.IsCoherent → SheafOfModules.supp G ⊂ T →
+    (ih : ∀ (G : X.Modules), (Root.SheafOfModules.IsCoherent G) → SheafOfModules.supp G ⊂ T →
       Nonempty (IntegralFiltrationData G))
-    (F : X.Modules) [F.IsCoherent] (hF : SheafOfModules.supp F ⊆ T)
+    (F : X.Modules) [(Root.SheafOfModules.IsCoherent F)] (hF : SheafOfModules.supp F ⊆ T)
     (ha : Stacks.ClosedImmersion.StalkKilledByMaximalIdeal F (i ξ)) :
     IntegralFiltrationData F := by
   classical
@@ -488,10 +488,10 @@ def integralFiltrationData_of_generic_annihilation
   obtain ⟨r, I, hI, hM, φ, hφ, U, hxU, hU⟩ :=
     Stacks.ClosedImmersion.exists_idealCoproduct_pushforward_mono_isIso_near_genericPoint
       i ξ hξ F ha
-  have hQ : (cokernel φ).IsCoherent :=
+  have hQ : (Root.SheafOfModules.IsCoherent (cokernel φ)) :=
     ProperMapping.isCoherent_cokernel hM inferInstance φ
   have hs : SheafOfModules.supp (cokernel φ) ⊂ T := by
-    refine supp_ssubset_of_genericPoint_notMem (cokernel φ)
+    refine @supp_ssubset_of_genericPoint_notMem X (cokernel φ) hQ T (i ξ)
       (hT ▸ isGenericPoint_range_of_isClosedImmersion i hξ) ?_ ?_
     · exact (supp_subset_of_epi (cokernel.π φ) inferInstance).trans hF
     · exact notMem_supp_cokernel_of_isIso_restrict φ U (i ξ) hxU

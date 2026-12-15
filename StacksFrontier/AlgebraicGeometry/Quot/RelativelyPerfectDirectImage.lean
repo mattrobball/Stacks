@@ -91,6 +91,7 @@ Internal steps:
   `AlgebraicGeometry.Space.RelativelyPerfectPushforwardBaseChange` of the proof of Stacks 0DKY.
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.isRightDerivedFunctor_derivedModulePushforward
 attribute [local instance] AlgebraicGeometry.Space.isRightDerivedFunctor_spaceDerivedPushforward
 attribute [local instance] AlgebraicGeometry.Space.modulePushforward_additive
@@ -106,11 +107,12 @@ attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsL
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] AlgebraicGeometry.Space.inverseImageRingedSite_hasWeakSheafify_over
   AlgebraicGeometry.Space.inverseImageRingedSite_wEqualsLocallyBijective_over
@@ -131,7 +133,7 @@ attribute [local instance] AlgebraicGeometry.Space.inverseImageRingedSite_hasWea
   Stacks.SheafOfModules.DerivedTensorProduct.sliceHasMapBifunctor
   AlgebraicGeometry.Space.instModulesHasDerivedCategory
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-! ### The models of `Rf_*` -/
 
@@ -199,7 +201,7 @@ finite type and quasi-separated with `Y` Noetherian, an `E ∈ D^b_{Coh}(𝒪_X)
 sheaves have support proper over `Y` and which has finite Tor dimension over `f⁻¹𝒪_Y` has perfect
 `Rf_*E`. -/
 def ProperSupportPerfectDirectImage : Prop :=
-  ∀ (hTop : B.Contains (⊤_ Scheme.{u})) {X Y : AlgebraicSpaces B S hS} (f : X ⟶ Y)
+  ∀ (hTop : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u})) {X Y : AlgebraicSpaces B S hS} (f : X ⟶ Y)
     (hf : IsLocallyOfFiniteType B S hS f.hom), IsQuasiSeparated B S hS f.hom →
     IsNoetherian B S hS hTop Y.obj →
     ∀ E : DerivedCategory (Modules.{u, u} B S hS X.obj X.property),
@@ -220,7 +222,7 @@ end Held
 Situation 0DKU satisfies
 `AlgebraicGeometry.Space.RelativeDescentSituation.RelativelyPerfectColimit`. -/
 def RelativelyPerfectColimitHolds : Prop :=
-  ∀ (hZ : B.Contains (⊤_ Scheme.{u})) (I : Type u) [Preorder I] [IsDirected I (· ≤ ·)]
+  ∀ (hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u})) (I : Type u) [Preorder I] [IsDirected I (· ≤ ·)]
     (D : RelativeDescentSituation B S hS hZ I), D.RelativelyPerfectColimit
 
 /-! ### Internal steps, pending -/
@@ -235,7 +237,7 @@ tensor product of Stacks 06YU. In the source this is the sentence "applying Lemm
 sheaves bounded above, the Tor clause of relative perfectness on the quasi-compact `X` bounds `E`
 below and gives finite Tor dimension, and every closed subset of `X` is proper over `Y`. -/
 def NoetherianStageHypotheses : Prop :=
-  ∀ (hTop : B.Contains (⊤_ Scheme.{u})) {X Y : AlgebraicSpaces B S hS} (f : X ⟶ Y),
+  ∀ (hTop : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u})) {X Y : AlgebraicSpaces B S hS} (f : X ⟶ Y),
     IsProper B S hS f.hom → ∀ (hflat : IsFlat B S hS f.hom)
     (hfp : IsFinitePresentation B S hS f.hom), IsNoetherian B S hS hTop Y.obj →
     ∀ E : derivedModules B S hS X, IsPerfectRelativeToCanonical B S hS f hflat hfp.1 E →
@@ -271,7 +273,7 @@ def PerfectnessReducesToNoetherianDescent : Prop :=
     ∀ (hflat : IsFlat B S hS f.hom) (hfp : IsFinitePresentation B S hS f.hom)
       (E : derivedModules B S hS X), IsPerfectRelativeToCanonical B S hS f hflat hfp.1 E →
       (∀ (I : Type u) [Preorder I] [IsDirected I (· ≤ ·)]
-        (D : RelativeDescentSituation B (⊤_ Scheme.{u}) B.contains_terminal B.contains_terminal I),
+        (D : RelativeDescentSituation B (⊤_ AlgebraicGeometry.Scheme.{u}) B.contains_terminal B.contains_terminal I),
         D.IsSchemeLimit →
         (∀ i : D.LaterIndex,
           IsNoetherian B _ B.contains_terminal B.contains_terminal (D.stageTarget i).obj) →
@@ -358,7 +360,7 @@ end BaseChange
 
 namespace RelativeDescentSituation
 
-variable {B S hS} {hZ : B.Contains (⊤_ Scheme.{u})} {I : Type u} [Preorder I]
+variable {B S hS} {hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u})} {I : Type u} [Preorder I]
   [IsDirected I (· ≤ ·)] (D : RelativeDescentSituation B S hS hZ I)
 
 /-- The base changes of a Situation 0DKU are of finite presentation once they are proper. -/
@@ -446,10 +448,10 @@ attribute [local instance 10000] HasDerivedCategory.standard
 * `hstage`, `hred`: internal, pending (`AlgebraicGeometry.Space.NoetherianStageHypotheses`,
   `AlgebraicGeometry.Space.PerfectnessReducesToNoetherianDescent`). -/
 theorem isPerfect_derivedModulePushforward_of_isPerfectRelativeTo
-    (h0A1K : ∀ {T : Scheme.{u}} (hT : B.Contains T), FlatDerivedBaseChange B T hT)
-    (h08IS : ∀ {T : Scheme.{u}} (hT : B.Contains T), ProperSupportPerfectDirectImage B T hT)
-    (h0DKW : ∀ {T : Scheme.{u}} (hT : B.Contains T), RelativelyPerfectColimitHolds B T hT)
-    (hstage : ∀ {T : Scheme.{u}} (hT : B.Contains T), NoetherianStageHypotheses B T hT)
+    (h0A1K : ∀ {T : AlgebraicGeometry.Scheme.{u}} (hT : B.Contains T), FlatDerivedBaseChange B T hT)
+    (h08IS : ∀ {T : AlgebraicGeometry.Scheme.{u}} (hT : B.Contains T), ProperSupportPerfectDirectImage B T hT)
+    (h0DKW : ∀ {T : AlgebraicGeometry.Scheme.{u}} (hT : B.Contains T), RelativelyPerfectColimitHolds B T hT)
+    (hstage : ∀ {T : AlgebraicGeometry.Scheme.{u}} (hT : B.Contains T), NoetherianStageHypotheses B T hT)
     (hred : PerfectnessReducesToNoetherianDescent B S hS)
     {X Y : AlgebraicSpaces B S hS} (f : X ⟶ Y) (hproper : IsProper B S hS f.hom)
     (hflat : IsFlat B S hS f.hom) (hfp : IsFinitePresentation B S hS f.hom)
@@ -465,10 +467,10 @@ statement for the model `AlgebraicGeometry.Space.spaceDerivedPushforward` of `Rf
 pending hypotheses as
 `AlgebraicGeometry.Space.isPerfect_derivedModulePushforward_of_isPerfectRelativeTo`. -/
 theorem isPerfect_spaceDerivedPushforward_of_isPerfectRelativeTo
-    (h0A1K : ∀ {T : Scheme.{u}} (hT : B.Contains T), FlatDerivedBaseChange B T hT)
-    (h08IS : ∀ {T : Scheme.{u}} (hT : B.Contains T), ProperSupportPerfectDirectImage B T hT)
-    (h0DKW : ∀ {T : Scheme.{u}} (hT : B.Contains T), RelativelyPerfectColimitHolds B T hT)
-    (hstage : ∀ {T : Scheme.{u}} (hT : B.Contains T), NoetherianStageHypotheses B T hT)
+    (h0A1K : ∀ {T : AlgebraicGeometry.Scheme.{u}} (hT : B.Contains T), FlatDerivedBaseChange B T hT)
+    (h08IS : ∀ {T : AlgebraicGeometry.Scheme.{u}} (hT : B.Contains T), ProperSupportPerfectDirectImage B T hT)
+    (h0DKW : ∀ {T : AlgebraicGeometry.Scheme.{u}} (hT : B.Contains T), RelativelyPerfectColimitHolds B T hT)
+    (hstage : ∀ {T : AlgebraicGeometry.Scheme.{u}} (hT : B.Contains T), NoetherianStageHypotheses B T hT)
     (hred : PerfectnessReducesToNoetherianDescent B S hS)
     {X Y : AlgebraicSpaces B S hS} (f : X ⟶ Y) (hproper : IsProper B S hS f.hom)
     (hflat : IsFlat B S hS f.hom) (hfp : IsFinitePresentation B S hS f.hom)
@@ -494,10 +496,10 @@ isomorphism.
 * `hstage`, `hred`: internal, pending (`AlgebraicGeometry.Space.NoetherianStageHypotheses`,
   `AlgebraicGeometry.Space.PerfectnessReducesToNoetherianDescent`). -/
 theorem isPerfect_and_isIso_baseChange_of_isPerfectRelativeTo
-    (h0A1K : ∀ {T : Scheme.{u}} (hT : B.Contains T), FlatDerivedBaseChange B T hT)
-    (h08IS : ∀ {T : Scheme.{u}} (hT : B.Contains T), ProperSupportPerfectDirectImage B T hT)
-    (h0DKW : ∀ {T : Scheme.{u}} (hT : B.Contains T), RelativelyPerfectColimitHolds B T hT)
-    (hstage : ∀ {T : Scheme.{u}} (hT : B.Contains T), NoetherianStageHypotheses B T hT)
+    (h0A1K : ∀ {T : AlgebraicGeometry.Scheme.{u}} (hT : B.Contains T), FlatDerivedBaseChange B T hT)
+    (h08IS : ∀ {T : AlgebraicGeometry.Scheme.{u}} (hT : B.Contains T), ProperSupportPerfectDirectImage B T hT)
+    (h0DKW : ∀ {T : AlgebraicGeometry.Scheme.{u}} (hT : B.Contains T), RelativelyPerfectColimitHolds B T hT)
+    (hstage : ∀ {T : AlgebraicGeometry.Scheme.{u}} (hT : B.Contains T), NoetherianStageHypotheses B T hT)
     (hred : PerfectnessReducesToNoetherianDescent B S hS)
     {X Y : AlgebraicSpaces B S hS} (f : X ⟶ Y) (hproper : IsProper B S hS f.hom)
     (hflat : IsFlat B S hS f.hom) (hfp : IsFinitePresentation B S hS f.hom)
@@ -517,10 +519,10 @@ theorem isPerfect_and_isIso_baseChange_of_isPerfectRelativeTo
 (`AlgebraicGeometry.Space.isPerfect_and_isIso_baseChange_of_isPerfectRelativeTo`). Same pending
 hypotheses. -/
 theorem relativelyPerfectPushforwardBaseChange_of
-    (h0A1K : ∀ {T : Scheme.{u}} (hT : B.Contains T), FlatDerivedBaseChange B T hT)
-    (h08IS : ∀ {T : Scheme.{u}} (hT : B.Contains T), ProperSupportPerfectDirectImage B T hT)
-    (h0DKW : ∀ {T : Scheme.{u}} (hT : B.Contains T), RelativelyPerfectColimitHolds B T hT)
-    (hstage : ∀ {T : Scheme.{u}} (hT : B.Contains T), NoetherianStageHypotheses B T hT)
+    (h0A1K : ∀ {T : AlgebraicGeometry.Scheme.{u}} (hT : B.Contains T), FlatDerivedBaseChange B T hT)
+    (h08IS : ∀ {T : AlgebraicGeometry.Scheme.{u}} (hT : B.Contains T), ProperSupportPerfectDirectImage B T hT)
+    (h0DKW : ∀ {T : AlgebraicGeometry.Scheme.{u}} (hT : B.Contains T), RelativelyPerfectColimitHolds B T hT)
+    (hstage : ∀ {T : AlgebraicGeometry.Scheme.{u}} (hT : B.Contains T), NoetherianStageHypotheses B T hT)
     (hred : PerfectnessReducesToNoetherianDescent B S hS) :
     RelativelyPerfectPushforwardBaseChange B S hS :=
   fun f hproper hflat hfp E hE =>
@@ -536,9 +538,9 @@ proved (`AlgebraicGeometry.Space.noetherianStageHypotheses`): the form of
 * `h0DKW`: Stacks 0DKW at every base scheme, not yet proved here.
 * `hred`: internal, pending (`AlgebraicGeometry.Space.PerfectnessReducesToNoetherianDescent`). -/
 theorem isPerfect_and_isIso_baseChange_of_isPerfectRelativeTo_of_reduction
-    (h0A1K : ∀ {T : Scheme.{u}} (hT : B.Contains T), FlatDerivedBaseChange B T hT)
-    (h08IS : ∀ {T : Scheme.{u}} (hT : B.Contains T), ProperSupportPerfectDirectImage B T hT)
-    (h0DKW : ∀ {T : Scheme.{u}} (hT : B.Contains T), RelativelyPerfectColimitHolds B T hT)
+    (h0A1K : ∀ {T : AlgebraicGeometry.Scheme.{u}} (hT : B.Contains T), FlatDerivedBaseChange B T hT)
+    (h08IS : ∀ {T : AlgebraicGeometry.Scheme.{u}} (hT : B.Contains T), ProperSupportPerfectDirectImage B T hT)
+    (h0DKW : ∀ {T : AlgebraicGeometry.Scheme.{u}} (hT : B.Contains T), RelativelyPerfectColimitHolds B T hT)
     (hred : PerfectnessReducesToNoetherianDescent B S hS)
     {X Y : AlgebraicSpaces B S hS} (f : X ⟶ Y) (hproper : IsProper B S hS f.hom)
     (hflat : IsFlat B S hS f.hom) (hfp : IsFinitePresentation B S hS f.hom)
@@ -556,9 +558,9 @@ theorem isPerfect_and_isIso_baseChange_of_isPerfectRelativeTo_of_reduction
 (`AlgebraicGeometry.Space.noetherianStageHypotheses`). Pending: `h0A1K`, `h08IS`, `h0DKW` (held
 elsewhere) and `hred` (internal). -/
 theorem relativelyPerfectPushforwardBaseChange_of_reduction
-    (h0A1K : ∀ {T : Scheme.{u}} (hT : B.Contains T), FlatDerivedBaseChange B T hT)
-    (h08IS : ∀ {T : Scheme.{u}} (hT : B.Contains T), ProperSupportPerfectDirectImage B T hT)
-    (h0DKW : ∀ {T : Scheme.{u}} (hT : B.Contains T), RelativelyPerfectColimitHolds B T hT)
+    (h0A1K : ∀ {T : AlgebraicGeometry.Scheme.{u}} (hT : B.Contains T), FlatDerivedBaseChange B T hT)
+    (h08IS : ∀ {T : AlgebraicGeometry.Scheme.{u}} (hT : B.Contains T), ProperSupportPerfectDirectImage B T hT)
+    (h0DKW : ∀ {T : AlgebraicGeometry.Scheme.{u}} (hT : B.Contains T), RelativelyPerfectColimitHolds B T hT)
     (hred : PerfectnessReducesToNoetherianDescent B S hS) :
     RelativelyPerfectPushforwardBaseChange B S hS :=
   relativelyPerfectPushforwardBaseChange_of B S hS h0A1K h08IS h0DKW
@@ -569,3 +571,4 @@ end Perfectness
 end AlgebraicGeometry.Space
 
 end
+end Stacks

@@ -66,27 +66,27 @@ variable {R : Type u} [CommRing R] {r : ℕ} (f : Fin r → R) (M N : ModuleCat.
 the inclusion of the cycles.** The two intermediate identifications are both characterized by
 that property, and the final transport along the equality of the two descriptions of the kernel
 does not move an element. -/
-theorem cechCyclesOneIsoKer_hom_coe (z : (Cech.cechComplex f (M : Type _)).cycles 1) :
+theorem cechCyclesOneIsoKer_hom_coe (z : (Root.Cech.cechComplex f (M : Type _)).cycles 1) :
     (((cechCyclesOneIsoKer f M).hom z : LinearMap.ker (Cech.cechD f (M : Type _) 1)) :
-        Cech.cechTerm f (M : Type _) 1) =
-      (Cech.cechComplex f (M : Type _)).iCycles 1 z := by
+        Root.Cech.cechTerm f (M : Type _) 1) =
+      (Root.Cech.cechComplex f (M : Type _)).iCycles 1 z := by
   have hker : (LinearMap.ker
-        ((HomologicalComplex.sc' (Cech.cechComplex f (M : Type _)) 0 1 2).g).hom :
-      Submodule R (Cech.cechTerm f (M : Type _) 1)) =
+        ((HomologicalComplex.sc' (Root.Cech.cechComplex f (M : Type _)) 0 1 2).g).hom :
+      Submodule R (Root.Cech.cechTerm f (M : Type _) 1)) =
       LinearMap.ker (Cech.cechD f (M : Type _) 1) :=
     congrArg (fun φ => LinearMap.ker (ModuleCat.Hom.hom φ)) (cechComplex_d_one_two f M)
-  change ((eqToHom (congrArg (fun S : Submodule R (Cech.cechTerm f (M : Type _) 1) =>
+  change ((eqToHom (congrArg (fun S : Submodule R (Root.Cech.cechTerm f (M : Type _) 1) =>
         ModuleCat.of R ↥S) hker)
-      ((HomologicalComplex.sc' (Cech.cechComplex f (M : Type _)) 0 1 2).moduleCatCyclesIso.hom
-        (((Cech.cechComplex f (M : Type _)).cyclesIsoSc' 0 1 2 (by simp) (by simp)).hom z)) :
+      ((HomologicalComplex.sc' (Root.Cech.cechComplex f (M : Type _)) 0 1 2).moduleCatCyclesIso.hom
+        (((Root.Cech.cechComplex f (M : Type _)).cyclesIsoSc' 0 1 2 (by simp) (by simp)).hom z)) :
         ↥(LinearMap.ker (Cech.cechD f (M : Type _) 1))) :
-      Cech.cechTerm f (M : Type _) 1) = _
+      Root.Cech.cechTerm f (M : Type _) 1) = _
   have h2 := ConcreteCategory.congr_hom
     (ShortComplex.moduleCatCyclesIso_hom_i
-      (HomologicalComplex.sc' (Cech.cechComplex f (M : Type _)) 0 1 2))
-    (((Cech.cechComplex f (M : Type _)).cyclesIsoSc' 0 1 2 (by simp) (by simp)).hom z)
+      (HomologicalComplex.sc' (Root.Cech.cechComplex f (M : Type _)) 0 1 2))
+    (((Root.Cech.cechComplex f (M : Type _)).cyclesIsoSc' 0 1 2 (by simp) (by simp)).hom z)
   have h1 := ConcreteCategory.congr_hom
-    ((Cech.cechComplex f (M : Type _)).cyclesIsoSc'_hom_iCycles 0 1 2 (by simp) (by simp)) z
+    ((Root.Cech.cechComplex f (M : Type _)).cyclesIsoSc'_hom_iCycles 0 1 2 (by simp) (by simp)) z
   exact (eqToHom_submodule_coe hker _).trans (h2.trans h1)
 
 variable {M N}
@@ -95,7 +95,7 @@ variable {M N}
 natural in the module: both sides are the inclusion of the cycles followed by the induced map of
 degree-one Čech terms. -/
 theorem cechCyclesOneIsoKer_hom_naturality (g : M ⟶ N)
-    (z : (Cech.cechComplex f (M : Type _)).cycles 1) :
+    (z : (Root.Cech.cechComplex f (M : Type _)).cycles 1) :
     (cechCyclesOneIsoKer f N).hom
         (HomologicalComplex.cyclesMap (cechComplexMap f g) 1 z) =
       kerCechDOneMap f g ((cechCyclesOneIsoKer f M).hom z) := by

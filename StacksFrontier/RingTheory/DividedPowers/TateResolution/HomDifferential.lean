@@ -44,9 +44,11 @@ on both sides, which turns `d (γₙ x)` into `d x · γₙ₋₁ x`.
 * [Stacks Project, Tag 0GZ4](https://stacks.math.columbia.edu/tag/0GZ4)
 -/
 
+namespace Stacks
 @[expose] public section
 
 namespace DividedPowers.TateResolution
+open scoped _root_.DividedPowers
 
 universe u v w y z
 
@@ -137,3 +139,4 @@ end CommDifferential
 end DividedPowers.TateResolution
 
 end
+end Stacks

@@ -43,6 +43,7 @@ along it.
 * [Stacks Project, Tag 05MP](https://stacks.math.columbia.edu/tag/05MP)
 -/
 
+namespace Stacks
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits TopologicalSpace
@@ -50,6 +51,7 @@ open CategoryTheory CategoryTheory.Limits TopologicalSpace
 universe u
 
 namespace AlgebraicGeometry.FreeAtGenericPointsSituation
+open scoped _root_.AlgebraicGeometry
 
 variable (D : FreeAtGenericPointsSituation.{u})
 
@@ -83,30 +85,30 @@ theorem isPullback_transitionHom {T T' : Over D.S} (g : T' ⟶ T) :
 
 /-- The transition morphism is flat as soon as the morphism of schemes over `S` inducing it
 is: it is a base change of that morphism. -/
-theorem flat_transitionHom {T T' : Over D.S} (g : T' ⟶ T) [Flat g.left] :
-    Flat (D.transitionHom g) :=
+theorem flat_transitionHom {T T' : Over D.S} (g : T' ⟶ T) [AlgebraicGeometry.Flat g.left] :
+    AlgebraicGeometry.Flat (D.transitionHom g) :=
   MorphismProperty.of_isPullback (D.isPullback_transitionHom g).flip ‹_›
 
 /-- The pullback along the transition morphism of the module on `X ×_S T` is the module on
 `X ×_S T'`: both are pullbacks of the module on `X` along projections that agree. -/
 noncomputable def transitionModuleIso {T T' : Over D.S} (g : T' ⟶ T) :
-    (Scheme.Modules.pullback (D.transitionHom g)).obj (D.baseChangeModule T) ≅
+    (AlgebraicGeometry.Scheme.Modules.pullback (D.transitionHom g)).obj (D.baseChangeModule T) ≅
       D.baseChangeModule T' :=
-  (Scheme.Modules.pullbackComp (D.transitionHom g) (pullback.fst D.f T.hom)).app D.F ≪≫
+  (AlgebraicGeometry.Scheme.Modules.pullbackComp (D.transitionHom g) (pullback.fst D.f T.hom)).app D.F ≪≫
     eqToIso (congrArg (fun k : pullback D.f T'.hom ⟶ D.X =>
-      (Scheme.Modules.pullback k).obj D.F) (D.transitionHom_comp_fst g))
+      (AlgebraicGeometry.Scheme.Modules.pullback k).obj D.F) (D.transitionHom_comp_fst g))
 
 /-! ### Irreducibility of the fibres of a base change -/
 
 /-- The family of the situation is geometrically irreducible: being so is exactly geometric
 irreducibility of all its fibres. -/
-theorem geometricallyIrreducible_f : GeometricallyIrreducible D.f :=
-  (GeometricallyIrreducible.iff_geometricallyIrreducible_fiber D.f).mpr
+theorem geometricallyIrreducible_f : AlgebraicGeometry.GeometricallyIrreducible D.f :=
+  (AlgebraicGeometry.GeometricallyIrreducible.iff_geometricallyIrreducible_fiber D.f).mpr
     D.geometricallyIrreducibleFibers
 
 /-- Every base change of the family is geometrically irreducible. -/
 theorem geometricallyIrreducible_baseChangeMap (T : Over D.S) :
-    GeometricallyIrreducible (D.baseChangeMap T) :=
+    AlgebraicGeometry.GeometricallyIrreducible (D.baseChangeMap T) :=
   have := D.geometricallyIrreducible_f
   inferInstance
 
@@ -150,22 +152,22 @@ theorem isGenericPoint_univ_of_surjective {A B : Type*} [TopologicalSpace A]
 noncomputable def fiberTransitionHom {T T' : Over D.S} (g : T' ⟶ T) (t' : T'.left) :
     (D.baseChangeMap T').fiber t' ⟶ (D.baseChangeMap T).fiber (g.left t') :=
   pullback.map _ _ _ _ (D.transitionHom g)
-    (Spec.map (Scheme.Hom.residueFieldMap g.left t')) g.left
+    (AlgebraicGeometry.Spec.map (AlgebraicGeometry.Scheme.Hom.residueFieldMap g.left t')) g.left
     (D.isPullback_transitionHom g).w.symm
-    (Scheme.Hom.SpecMap_residueFieldMap_fromSpecResidueField g.left t').symm
+    (AlgebraicGeometry.Scheme.Hom.SpecMap_residueFieldMap_fromSpecResidueField g.left t').symm
 
 /-- The comparison morphism of fibres is surjective: it is a base change of the surjection of
 spectra of residue fields. -/
 theorem surjective_fiberTransitionHom {T T' : Over D.S} (g : T' ⟶ T) (t' : T'.left) :
-    Surjective (D.fiberTransitionHom g t') := by
-  have hρ : Surjective (Spec.map (Scheme.Hom.residueFieldMap g.left t')) := by
-    rw [surjective_iff]
+    AlgebraicGeometry.Surjective (D.fiberTransitionHom g t') := by
+  have hρ : AlgebraicGeometry.Surjective (AlgebraicGeometry.Spec.map (AlgebraicGeometry.Scheme.Hom.residueFieldMap g.left t')) := by
+    rw [AlgebraicGeometry.surjective_iff]
     intro z
     have : Unique (PrimeSpectrum (T'.left.residueField t')) := PrimeSpectrum.instUnique
     have : Unique (PrimeSpectrum (T.left.residueField (g.left t'))) := PrimeSpectrum.instUnique
     exact ⟨default, Subsingleton.elim _ _⟩
   exact MorphismProperty.of_isPullback
-    (isPullback_fiberToSpecResidueField_of_isPullback
+    (AlgebraicGeometry.isPullback_fiberToSpecResidueField_of_isPullback
       (D.isPullback_transitionHom g) t').flip hρ
 
 /-- The comparison morphism of fibres is compatible with the inclusions of the fibres into the
@@ -176,7 +178,7 @@ theorem transitionHom_fiberι {T T' : Over D.S} (g : T' ⟶ T) (t' : T'.left)
       (D.baseChangeMap T).fiberι (g.left t') (D.fiberTransitionHom g t' ξ') := by
   have hc : D.fiberTransitionHom g t' ≫ (D.baseChangeMap T).fiberι (g.left t') =
       (D.baseChangeMap T').fiberι t' ≫ D.transitionHom g := by
-    dsimp [fiberTransitionHom, Scheme.Hom.fiberι, Scheme.Hom.fiber, pullback.map]
+    dsimp [fiberTransitionHom, AlgebraicGeometry.Scheme.Hom.fiberι, AlgebraicGeometry.Scheme.Hom.fiber, pullback.map]
     simp only [pullback.lift_fst]
   simpa using
     (congrArg (fun k : (D.baseChangeMap T').fiber t' ⟶ pullback D.f T.hom => k ξ') hc).symm
@@ -197,3 +199,4 @@ theorem transitionHom_fiberι_of_isGenericPoint {T T' : Over D.S} (g : T' ⟶ T)
 end AlgebraicGeometry.FreeAtGenericPointsSituation
 
 end
+end Stacks

@@ -80,15 +80,17 @@ their images in `𝒳`.
 * [Stacks Project, Tag 06FJ](https://stacks.math.columbia.edu/tag/06FJ)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 universe u w
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 namespace OpenSubstack
 
@@ -107,7 +109,7 @@ def IsUnion (𝒳 : AlgebraicStacks.{u, w} B S hS) {I : Type*} (𝒰 : I → Ope
     ∀ (T : BigFppfOver B S hS) (x : 𝒳.val.val.p.Fiber T), P x.val →
       ∃ R ∈ BigFppfOver.topology B S hS T,
         ∀ ⦃V : BigFppfOver B S hS⦄ (f : V ⟶ T), R.arrows f →
-          ∃ i, (𝒰 i).property (Functor.pullbackFiber 𝒳.val.val.p x f).val
+          ∃ i, (𝒰 i).property (CategoryTheory.Functor.pullbackFiber 𝒳.val.val.p x f).val
 
 /-- An open substack whose objects are the union of a family of open substacks contains every
 open substack with the same two properties: the objects of the latter lie locally in members of
@@ -121,7 +123,7 @@ theorem le_of_isUnion {𝒳 : AlgebraicStacks.{u, w} B S hS} {I : Type*} {𝒰 :
   obtain ⟨R, hR, hmem⟩ := h.2 (𝒳.val.val.p.obj x) ⟨x, rfl⟩ hx
   refine prop_of_locally_isoOverId W'.isAlgebraic ⟨x, rfl⟩ hR fun _ k hk => ?_
   obtain ⟨i, hi⟩ := hmem k hk
-  exact Functor.isoOverId_of_prop (h'.1 i _ hi)
+  exact CategoryTheory.Functor.isoOverId_of_prop (h'.1 i _ hi)
 
 /-- The union of a family of open substacks is unique: an open substack of `𝒳` which contains
 every member of the family and is covered by the family is determined by the family. This is what
@@ -144,9 +146,9 @@ theorem exists_openSubstack_restrict {𝒳 : AlgebraicStacks.{u, w} B S hS}
   have := 𝒰.strictlyFull
   let i := fullSubcategoryInclusion 𝒳 𝒱.property 𝒱.isAlgebraic
   let j := fullSubcategoryInclusion 𝒳 𝒰.property 𝒰.isAlgebraic
-  let Q := CatFiberedInGroupoids.twoFibreProductSquare.{u, u, u + 1, u + 1} i.hom j.hom
-  have hQ : Bicategory.IsTwoFibreProduct Q :=
-    CatFiberedInGroupoids.isTwoFibreProduct_twoFibreProductSquare.{u, u, u + 1, u + 1}
+  let Q := CategoryTheory.CatFiberedInGroupoids.twoFibreProductSquare.{u, u, u + 1, u + 1} i.hom j.hom
+  have hQ : CategoryTheory.Bicategory.IsTwoFibreProduct Q :=
+    CategoryTheory.CatFiberedInGroupoids.isTwoFibreProduct_twoFibreProductSquare.{u, u, u + 1, u + 1}
       i.hom j.hom
   have hrepr : IsRepresentableByAlgebraicSpaces B S hS Q.fst.hom :=
     isRepresentableByAlgebraicSpaces_baseChange.{u, u, u + 1} B S hS _ _ _ j.hom i.hom Q hQ
@@ -242,7 +244,7 @@ theorem isUnion_iUnion {𝒳 : AlgebraicStacks.{u, w} B S hS} {I : Type*}
         obj := y.obj T'
         «over» := Functor.congr_obj hy T' }
     have hφ : Nonempty (p₀.obj ⟶ x.val) :=
-      ⟨(Functor.TwoYoneda.chosenLift 𝒳.val.val.p 𝒳.val.isFiberedInGroupoids T x
+      ⟨(CategoryTheory.Functor.TwoYoneda.chosenLift 𝒳.val.val.p 𝒳.val.isFiberedInGroupoids T x
         ((Over.iteratedSliceBackward T).obj T')).φ⟩
     obtain ⟨i, hi⟩ := Set.mem_iUnion.1 (hx p₀ hφ)
     have hT' : pointsInProperty ((𝒰 i).pointSet B S hS) (y.obj T') := by
@@ -265,7 +267,7 @@ theorem isUnion_iUnion {𝒳 : AlgebraicStacks.{u, w} B S hS} {I : Type*}
     let f' := g ≫ (Over.homMk (V i).hom : (Over.map T.hom).obj (V i) ⟶ T)
     let T'' : BigFppfOver B T.left.obj T.left.property := Over.mk f'.left
     have hT'' := (hVy i T'').1 ⟨Over.homMk g.left⟩
-    let c := Functor.TwoYoneda.chosenLift 𝒳.val.val.p 𝒳.val.isFiberedInGroupoids T x
+    let c := CategoryTheory.Functor.TwoYoneda.chosenLift 𝒳.val.val.p 𝒳.val.isFiberedInGroupoids T x
       ((Over.iteratedSliceBackward T).obj T'')
     let m : W ⟶ (Over.map T.hom).obj T'' := Over.homMk (𝟙 W.left) (by
       simp [T'', Over.w f'])
@@ -273,7 +275,7 @@ theorem isUnion_iUnion {𝒳 : AlgebraicStacks.{u, w} B S hS} {I : Type*}
       Over.OverMorphism.ext (Category.id_comp f'.left).symm
     have hc : 𝒳.val.val.p.IsStronglyCartesian ((Over.iteratedSliceBackward T).obj T'').hom c.φ :=
       c.isStronglyCartesian
-    let a : (Functor.pullbackFiber 𝒳.val.val.p x f').val ⟶ c.y :=
+    let a : (CategoryTheory.Functor.pullbackFiber 𝒳.val.val.p x f').val ⟶ c.y :=
       @Functor.IsStronglyCartesian.map _ _ _ _ 𝒳.val.val.p _ _ _ _
         ((Over.iteratedSliceBackward T).obj T'').hom c.φ hc _ _ _ _ hm
         (Functor.IsPreFibered.pullbackMap x.property f') _
@@ -307,3 +309,4 @@ end OpenSubstack
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

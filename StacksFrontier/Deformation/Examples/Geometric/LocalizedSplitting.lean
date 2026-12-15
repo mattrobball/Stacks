@@ -31,6 +31,7 @@ multiplication by `s`.
   the localized conormal differential admits a retraction.
 -/
 
+namespace Stacks
 @[expose] public section
 
 namespace Deformation.Examples
@@ -155,3 +156,4 @@ end
 end Deformation.Examples
 
 end
+end Stacks

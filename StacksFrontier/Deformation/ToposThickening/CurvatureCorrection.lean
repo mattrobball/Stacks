@@ -55,10 +55,11 @@ quasi-isomorphism, has `δ` a quasi-isomorphism
 * [Stacks Project, Tag 05QA](https://stacks.math.columbia.edu/tag/05QA)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
-open scoped TensorProduct
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
+open scoped _root_.TensorProduct
 open Stacks.Sheaves.ChangeOfRings (ringSheafMap)
 open Stacks.SheafOfModules.ComplexLifting (GradedDifferential BaseChangeTo
   IsExtensionOfScalars)
@@ -541,3 +542,4 @@ end Induction
 end Deformation.ComplexLift
 
 end
+end Stacks

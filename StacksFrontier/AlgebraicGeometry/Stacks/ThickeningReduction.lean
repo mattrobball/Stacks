@@ -90,12 +90,14 @@ only the second carries work.
 * [Stacks Project, Tag 0BPT](https://stacks.math.columbia.edu/tag/0BPT)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory Bicategory
+open _root_.CategoryTheory Bicategory
 open Stacks.Thickenings
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 universe u w
 
@@ -106,7 +108,7 @@ by its inclusion 1-morphism rather than by an object property of `𝒳`.
 This is the notion Definition 050C constructs from the reduced induced structure of Properties of
 Stacks, Lemma 0509. Neither that construction nor its uniqueness is in this library, so the data
 is carried as a hypothesis; see the implementation notes of this module. -/
-structure StackReduction (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+structure StackReduction (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     (𝒳 : AlgebraicStacks.{u, w} B S hS) where
   /-- The reduction, as an algebraic stack over `S`. -/
   reduction : AlgebraicStacks.{u, w} B S hS
@@ -119,7 +121,7 @@ structure StackReduction (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains
   /-- The reduction is reduced. -/
   isReducedStack : IsReducedStack B S hS reduction
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
   {𝒳 𝒳' : AlgebraicStacks.{u, w} B S hS}
 
 namespace StackReduction
@@ -158,10 +160,10 @@ subcategory inherits surjectivity on points from the inclusion of the reduction.
 theorem StackReduction.isSurjective_essImageInclusion (R : StackReduction B S hS 𝒳)
     (hP : IsAlgebraicStack.{u, w} B S hS
       (fullSubcategoryBased 𝒳
-        (CatFiberedInGroupoids.homFunctor R.inclusion.hom).essImage)) :
+        (CategoryTheory.CatFiberedInGroupoids.homFunctor R.inclusion.hom).essImage)) :
     IsSurjective B S hS
       (fullSubcategoryInclusion 𝒳
-        (CatFiberedInGroupoids.homFunctor R.inclusion.hom).essImage hP) := by
+        (CategoryTheory.CatFiberedInGroupoids.homFunctor R.inclusion.hom).essImage hP) := by
   obtain ⟨f, -, ⟨α⟩⟩ := AlgebraicStacks.exists_isEquivalence_to_essImage R.inclusion
     R.isImmersion_inclusion hP
   have hsurj : Function.Surjective (AlgebraicStacks.pointsMap B S hS R.inclusion) :=
@@ -180,13 +182,13 @@ The substack is the essential image of the inclusion of the reduction, a closed 
 theorem isClosedSubstack_stackReductionEssImage (R : StackReduction B S hS 𝒳) :
     ∃ hP : IsAlgebraicStack.{u, w} B S hS
         (fullSubcategoryBased 𝒳
-          (CatFiberedInGroupoids.homFunctor R.inclusion.hom).essImage),
+          (CategoryTheory.CatFiberedInGroupoids.homFunctor R.inclusion.hom).essImage),
       AlgebraicStacks.IsClosedImmersion B S hS
           (fullSubcategoryInclusion 𝒳
-            (CatFiberedInGroupoids.homFunctor R.inclusion.hom).essImage hP) ∧
+            (CategoryTheory.CatFiberedInGroupoids.homFunctor R.inclusion.hom).essImage hP) ∧
         IsSurjective B S hS
           (fullSubcategoryInclusion 𝒳
-            (CatFiberedInGroupoids.homFunctor R.inclusion.hom).essImage hP) :=
+            (CategoryTheory.CatFiberedInGroupoids.homFunctor R.inclusion.hom).essImage hP) :=
   ⟨AlgebraicStacks.isAlgebraicStack_essImage R.inclusion R.isImmersion_inclusion,
     AlgebraicStacks.isClosedImmersion_essImageInclusion R.inclusion R.isClosedImmersion
       R.isImmersion_inclusion _,
@@ -238,7 +240,7 @@ the diagram 2-commutative, and relative smoothness survives by
 `AlgebraicGeometry.Stack.isRelativelySmooth_comp_of_isEquivalence`. -/
 private theorem isSmooth_comp_of_isEquivalence {𝒰 𝒴 𝒵 : AlgebraicStacks.{u, w} B S hS}
     (a : 𝒰 ⟶ 𝒴) (e : 𝒴 ⟶ 𝒵)
-    (he : Functor.IsEquivalence (CatFiberedInGroupoids.homFunctor e.hom))
+    (he : Functor.IsEquivalence (CategoryTheory.CatFiberedInGroupoids.homFunctor e.hom))
     (ha : AlgebraicStacks.IsSmooth B S hS a) :
     AlgebraicStacks.IsSmooth B S hS (a ≫ e) := by
   obtain ⟨U, V, hU, hV, p, q, h, ⟨η⟩, hp, hpsurj, hq, hPh⟩ := ha
@@ -254,7 +256,7 @@ scheme criterion of **Stacks 04YF**; the atlas is carried by the same scheme, wi
 the point map of Stacks 04XG and stays smooth by
 `AlgebraicGeometry.Stack.isSmooth_comp_of_isEquivalence`. -/
 theorem isReducedStack_of_isEquivalence_stackMorphism {𝒴 𝒵 : AlgebraicStacks.{u, w} B S hS}
-    (e : 𝒴 ⟶ 𝒵) (he : Functor.IsEquivalence (CatFiberedInGroupoids.homFunctor e.hom))
+    (e : 𝒴 ⟶ 𝒵) (he : Functor.IsEquivalence (CategoryTheory.CatFiberedInGroupoids.homFunctor e.hom))
     (hesurj : IsSurjective B S hS e) (h𝒴 : IsReducedStack B S hS 𝒴) :
     IsReducedStack B S hS 𝒵 := by
   obtain ⟨U, a, hasurj, hasmooth, hU⟩ := h𝒴
@@ -277,14 +279,14 @@ substack is all of `𝒳` has fully faithful and essentially surjective inclusio
 transports from the reduction to `𝒳`. -/
 @[stacks 0BPT "assertion (3): the reduction is the whole stack exactly when the stack is reduced"]
 theorem isReducedStack_iff_essImage_stackReduction_eq_top (R : StackReduction B S hS 𝒳) :
-    (CatFiberedInGroupoids.homFunctor R.inclusion.hom).essImage = ⊤ ↔
+    (CategoryTheory.CatFiberedInGroupoids.homFunctor R.inclusion.hom).essImage = ⊤ ↔
       IsReducedStack B S hS 𝒳 := by
   refine ⟨fun htop => ?_, eq_top_of_isClosedSubstack_of_isReducedStack B S hS _
     (AlgebraicStacks.isClosedSubstack_essImage R.inclusion R.isClosedImmersion)
     (R.isSurjective_essImageInclusion _)⟩
   obtain ⟨_, _⟩ := AlgebraicStacks.full_and_faithful_homFunctor_of_isImmersion R.inclusion
     R.isImmersion_inclusion
-  have : (CatFiberedInGroupoids.homFunctor R.inclusion.hom).EssSurj :=
+  have : (CategoryTheory.CatFiberedInGroupoids.homFunctor R.inclusion.hom).EssSurj :=
     ⟨fun Y => by rw [htop]; trivial⟩
   exact isReducedStack_of_isEquivalence_stackMorphism R.inclusion Functor.IsEquivalence.mk
     R.isSurjective_inclusion R.isReducedStack
@@ -292,3 +294,4 @@ theorem isReducedStack_iff_essImage_stackReduction_eq_top (R : StackReduction B 
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

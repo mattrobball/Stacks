@@ -33,17 +33,19 @@ Terminality is wrapped in `Nonempty` in the existence statement because `IsTermi
 * [Stacks Project, Tag 0732](https://stacks.math.columbia.edu/tag/0732)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 noncomputable section
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **Evaluation of global regular functions at a terminal étale chart is a ring equivalence.**
 
@@ -69,7 +71,7 @@ theorem globalSectionsChartRingEquiv_apply (X : AlgebraicSpaces B S hS)
 theorem exists_isTerminal_isAffine_chart (X : AlgebraicSpaces B S hS)
     (hX : IsAffineSpace B S hS X.obj) :
     ∃ V : SmallEtale B S hS X.obj, Nonempty (IsTerminal V) ∧
-      IsAffine ((BigFppfOver.toScheme B S hS).obj ((SmallEtale.toOver B S hS X.obj).obj V)) := by
+      AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj ((SmallEtale.toOver B S hS X.obj).obj V)) := by
   obtain ⟨T, hT, ⟨e⟩⟩ := hX
   exact ⟨etaleChartOfIso B S hS e, ⟨isTerminalEtaleChartOfIso B S hS e⟩, hT⟩
 
@@ -78,3 +80,4 @@ end AlgebraicGeometry.Space
 end
 
 end
+end Stacks

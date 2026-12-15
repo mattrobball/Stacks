@@ -81,19 +81,21 @@ hypothesis of the first being `AlgebraicGeometry.Space.relativelyRepresentable_y
 * [Stacks Project, Tag 0DU5](https://stacks.math.columbia.edu/tag/0DU5)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u w
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- **Replacing the second leg of a fibre product by an isomorphic one.** If `i` is an
 isomorphism then `X ×_Z W` along `i ≫ g` is `X ×_Z Y` along `g`, by transporting the second
 projection along `i`. -/
-noncomputable def pullbackCompIsoOfIsIso {X Z W Y : Scheme.{u}} (y : X ⟶ Z) (i : W ⟶ Y)
-    [IsIso i] (g : Y ⟶ Z) : pullback y (i ≫ g) ≅ pullback y g where
+noncomputable def pullbackCompIsoOfIsIso {X Z W Y : AlgebraicGeometry.Scheme.{u}} (y : X ⟶ Z) (i : W ⟶ Y)
+    [IsIso i] (g : Y ⟶ Z) : Limits.pullback y (i ≫ g) ≅ Limits.pullback y g where
   hom := pullback.lift (pullback.fst y (i ≫ g)) (pullback.snd y (i ≫ g) ≫ i)
     (by rw [Category.assoc]; exact pullback.condition)
   inv := pullback.lift (pullback.fst y g) (pullback.snd y g ≫ inv i)
@@ -122,22 +124,23 @@ Stacks 0DU5 interchangeable: whichever of the two legs a presentation of the fib
 product happens to produce, the statement Situation 04RL
 (`AlgebraicGeometry.Space.exists_isAffine_strongSplitting_of_compactSpace_targetFibre`) asks for
 is available. -/
-theorem compactSpace_pullback_target_of_source {S : Scheme.{u}}
+theorem compactSpace_pullback_target_of_source {S : AlgebraicGeometry.Scheme.{u}}
     (G : Stacks.Groupoids.GroupoidScheme S) (u : G.objects.left)
-    (h : CompactSpace ↑(pullback (G.objects.left.fromSpecResidueField u) G.source.left)) :
-    CompactSpace ↑(pullback (G.objects.left.fromSpecResidueField u) G.target.left) := by
+    (h : CompactSpace ↑(Limits.pullback (G.objects.left.fromSpecResidueField u) G.source.left)) :
+    CompactSpace ↑(Limits.pullback (G.objects.left.fromSpecResidueField u) G.target.left) := by
   have := groupoidInverse_left_isIso G
   rw [show G.target.left = G.inverse.left ≫ G.source.left by
     rw [← Over.comp_left, G.source_inverse]]
-  exact @QuasiCompact.compactSpace_of_compactSpace _ _
+  exact @AlgebraicGeometry.QuasiCompact.compactSpace_of_compactSpace _ _
     (pullbackCompIsoOfIsIso (G.objects.left.fromSpecResidueField u) G.inverse.left
       G.source.left).hom inferInstance h
 
 end AlgebraicGeometry
 
 namespace AlgebraicGeometry.Stack.EtaleLocalStructure.ChartGroupoid
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
   {𝒳 : AlgebraicStacks.{u, w} B S hS} (K : ChartGroupoid B S hS 𝒳)
   (z : Space.points B S hS (yoneda.obj K.U))
 
@@ -175,7 +178,7 @@ noncomputable def targetFibreObj : BigFppfOver B S hS :=
 of the underlying schemes, which is the shape in which Situation 04RL asks for it. -/
 theorem toScheme_obj_targetFibreObj :
     (BigFppfOver.toScheme B S hS).obj (targetFibreObj K z) =
-      pullback (K.groupoid.objects.left.fromSpecResidueField
+      Limits.pullback (K.groupoid.objects.left.fromSpecResidueField
         (Space.pointsToScheme B S hS K.U z)) K.groupoid.target.left := rfl
 
 /-- **The fibre of the target map over the residue field point is the 2-fibre product of the
@@ -186,7 +189,7 @@ is the inner square of the pasting that presents `F` as `U ×_𝒳 Spec κ(u)`, 
 the fibre product of objects of the site represents the 2-fibre product of the stacks they
 represent. -/
 noncomputable def isTwoFibreProduct_targetFibreStackSquare :
-    Bicategory.IsTwoFibreProduct
+    CategoryTheory.Bicategory.IsTwoFibreProduct
       (schemeStackSquare.{u, w} B S hS
         (isPullback_sitePullback B S hS (residuePointMap K z) K.t).w) :=
   isTwoFibreProduct_schemeStackSquare.{u, w} B S hS
@@ -216,23 +219,24 @@ The morphism of representable algebraic spaces is read on the underlying schemes
 **Stacks 03HD**. -/
 theorem compactSpace_targetFibre_of_isQuasiCompact
     (h : Space.IsQuasiCompact B S hS (yoneda.map (targetFibreToObjects K z))) :
-    CompactSpace ↑(pullback (K.groupoid.objects.left.fromSpecResidueField
+    CompactSpace ↑(Limits.pullback (K.groupoid.objects.left.fromSpecResidueField
       (Space.pointsToScheme B S hS K.U z)) K.groupoid.target.left) := by
   have := K.isAffine_U
-  have hqc : QuasiCompact ((BigFppfOver.toScheme B S hS).map (targetFibreToObjects K z)) :=
+  have hqc : AlgebraicGeometry.QuasiCompact ((BigFppfOver.toScheme B S hS).map (targetFibreToObjects K z)) :=
     (BigFppfOver.presheaf_inverseImage_yoneda_map_iff B S hS
       (@AlgebraicGeometry.QuasiCompact.{u}) (targetFibreToObjects K z)).1
       (Space.presheaf_quasiCompact_of_isQuasiCompact B S hS
         (Space.relativelyRepresentable_yoneda_map B S hS _) h)
-  exact @QuasiCompact.compactSpace_of_compactSpace _ _
+  exact @AlgebraicGeometry.QuasiCompact.compactSpace_of_compactSpace _ _
     ((BigFppfOver.toScheme B S hS).map (targetFibreToObjects K z)) hqc
-    (Scheme.compactSpace_of_isAffine _)
+    (AlgebraicGeometry.Scheme.compactSpace_of_isAffine _)
 
 end AlgebraicGeometry.Stack.EtaleLocalStructure.ChartGroupoid
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **A quotient chart with quasi-compact fibre over its chart point, from quasi-compactness of
 the fibre's morphism to the object scheme.** This is
@@ -262,7 +266,7 @@ theorem exists_chartGroupoid_compactSpace_targetFibre_of_isQuasiCompact
     ∃ (K : EtaleLocalStructure.ChartGroupoid B S hS 𝒳)
       (z : Space.points B S hS (yoneda.obj K.U)),
       AlgebraicStacks.pointsMap B S hS K.map (K.point z) = x ∧
-      CompactSpace ↑(pullback (K.groupoid.objects.left.fromSpecResidueField
+      CompactSpace ↑(Limits.pullback (K.groupoid.objects.left.fromSpecResidueField
         (Space.pointsToScheme B S hS K.U z)) K.groupoid.target.left) := by
   obtain ⟨K, z, hz⟩ := EtaleLocalStructure.exists_chartGroupoid 𝒳 hQ hΔ x
   exact ⟨K, z, hz,
@@ -277,16 +281,16 @@ private theorem compactSpace_targetFibre_of_representingMap
     {z : Space.points B S hS (yoneda.obj K.U)} {p : FieldValuedPoint B S hS 𝒴.val.val}
     (hqcp : IsQuasiCompactFieldValuedPoint B S hS 𝒴.val p)
     {g : schemeFibredCategory B S hS K.U ⟶ 𝒴.val}
-    {Q : Bicategory.TwoCommSq g (fieldValuedPointMorphism B S hS 𝒴.val p)}
-    (hQ : Bicategory.IsTwoFibreProduct Q)
+    {Q : CategoryTheory.Bicategory.TwoCommSq g (fieldValuedPointMorphism B S hS 𝒴.val p)}
+    (hQ : CategoryTheory.Bicategory.IsTwoFibreProduct Q)
     {eF : StacksRepresentableCFG.EquivalenceOver Q.pt.val.p
-      (presheafOfCategories
+      (CategoryTheory.presheafOfCategories
         (yoneda.obj (EtaleLocalStructure.ChartGroupoid.targetFibreObj K z) ⋙ typeToCat)).p}
     (hrep : representingMap B S hS Q.pt (schemeFibredCategory B S hS K.U)
           (yoneda.obj (EtaleLocalStructure.ChartGroupoid.targetFibreObj K z))
           (yoneda.obj K.U) eF (representedChart B S hS K.U) Q.fst
         = yoneda.map (EtaleLocalStructure.ChartGroupoid.targetFibreToObjects K z)) :
-    CompactSpace ↑(pullback (K.groupoid.objects.left.fromSpecResidueField
+    CompactSpace ↑(Limits.pullback (K.groupoid.objects.left.fromSpecResidueField
       (Space.pointsToScheme B S hS K.U z)) K.groupoid.target.left) := by
   refine EtaleLocalStructure.ChartGroupoid.compactSpace_targetFibre_of_isQuasiCompact K z ?_
   rw [← hrep]
@@ -321,10 +325,10 @@ theorem exists_chartGroupoid_compactSpace_targetFibre_of_isTwoFibreProduct
       (z : Space.points B S hS (yoneda.obj K.U))
       (p : FieldValuedPoint B S hS 𝒳.val.val)
       (g : schemeFibredCategory B S hS K.U ⟶ 𝒳.val)
-      (Q : Bicategory.TwoCommSq g (fieldValuedPointMorphism B S hS 𝒳.val p))
-      (_hQ : Bicategory.IsTwoFibreProduct Q)
+      (Q : CategoryTheory.Bicategory.TwoCommSq g (fieldValuedPointMorphism B S hS 𝒳.val p))
+      (_hQ : CategoryTheory.Bicategory.IsTwoFibreProduct Q)
       (eF : StacksRepresentableCFG.EquivalenceOver Q.pt.val.p
-        (presheafOfCategories
+        (CategoryTheory.presheafOfCategories
           (yoneda.obj (EtaleLocalStructure.ChartGroupoid.targetFibreObj K z) ⋙ typeToCat)).p),
       AlgebraicStacks.pointsMap B S hS K.map (K.point z) = x ∧
       pointClass B S hS 𝒳.val.val 𝒳.val.isFiberedInGroupoids p = x ∧
@@ -335,7 +339,7 @@ theorem exists_chartGroupoid_compactSpace_targetFibre_of_isTwoFibreProduct
     ∃ (K : EtaleLocalStructure.ChartGroupoid B S hS 𝒳)
       (z : Space.points B S hS (yoneda.obj K.U)),
       AlgebraicStacks.pointsMap B S hS K.map (K.point z) = x ∧
-      CompactSpace ↑(pullback (K.groupoid.objects.left.fromSpecResidueField
+      CompactSpace ↑(Limits.pullback (K.groupoid.objects.left.fromSpecResidueField
         (Space.pointsToScheme B S hS K.U z)) K.groupoid.target.left) := by
   obtain ⟨K, z, p, g, Q, hQ, eF, hz, hp, hrep⟩ := hSq
   have hqcp : IsQuasiCompactFieldValuedPoint B S hS 𝒳.val p :=
@@ -352,7 +356,7 @@ theorem isQuasiCompactMorphism_congr {𝒳 𝒴 : AlgebraicStacks.{u, w} B S hS}
     IsQuasiCompactMorphism.{u, w} B S hS f' := by
   intro 𝒵 k h𝒵
   exact isQuasiCompactStack_of_isTwoFibreProduct B S hS
-    (Bicategory.isTwoFibreProduct_reindexSnd e
+    (CategoryTheory.Bicategory.isTwoFibreProduct_reindexSnd e
       (isTwoFibreProduct_twoFibreProductSquareAlgebraicStacks B S hS k f))
     (isTwoFibreProduct_twoFibreProductSquareAlgebraicStacks B S hS k f')
     (h 𝒵 k h𝒵)
@@ -409,10 +413,10 @@ theorem exists_chartGroupoid_compactSpace_targetFibre_of_isTwoFibreProduct_of_is
       (z : Space.points B S hS (yoneda.obj K.U))
       (p : FieldValuedPoint B S hS 𝒴.val.val)
       (g : schemeFibredCategory B S hS K.U ⟶ 𝒴.val)
-      (Q : Bicategory.TwoCommSq g (fieldValuedPointMorphism B S hS 𝒴.val p))
-      (_hQ : Bicategory.IsTwoFibreProduct Q)
+      (Q : CategoryTheory.Bicategory.TwoCommSq g (fieldValuedPointMorphism B S hS 𝒴.val p))
+      (_hQ : CategoryTheory.Bicategory.IsTwoFibreProduct Q)
       (eF : StacksRepresentableCFG.EquivalenceOver Q.pt.val.p
-        (presheafOfCategories
+        (CategoryTheory.presheafOfCategories
           (yoneda.obj (EtaleLocalStructure.ChartGroupoid.targetFibreObj K z) ⋙ typeToCat)).p),
       AlgebraicStacks.pointsMap B S hS K.map (K.point z) = x ∧
       pointClass B S hS 𝒳.val.val 𝒳.val.isFiberedInGroupoids
@@ -424,7 +428,7 @@ theorem exists_chartGroupoid_compactSpace_targetFibre_of_isTwoFibreProduct_of_is
     ∃ (K : EtaleLocalStructure.ChartGroupoid B S hS 𝒳)
       (z : Space.points B S hS (yoneda.obj K.U)),
       AlgebraicStacks.pointsMap B S hS K.map (K.point z) = x ∧
-      CompactSpace ↑(pullback (K.groupoid.objects.left.fromSpecResidueField
+      CompactSpace ↑(Limits.pullback (K.groupoid.objects.left.fromSpecResidueField
         (Space.pointsToScheme B S hS K.U z)) K.groupoid.target.left) := by
   obtain ⟨𝒴, m, hm, K, z, p, g, Q, hQ, eF, hz, hp, hrep⟩ := hSq
   have hqcp : IsQuasiCompactFieldValuedPoint B S hS 𝒴.val p :=
@@ -435,3 +439,4 @@ theorem exists_chartGroupoid_compactSpace_targetFibre_of_isTwoFibreProduct_of_is
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

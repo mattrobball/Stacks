@@ -81,7 +81,7 @@ theorem isSMulRegular_and_flat_quotient_atPrime
     Localization.isLocalHom_localRingHom p q (algebraMap A B) rfl
   have : Module.Flat P T :=
     (Module.flat_iff_of_isLocalization P p.primeCompl T).mpr inferInstance
-  have hess : (algebraMap P T).EssentiallyOfFinitePresentation :=
+  have hess : (RingHom.EssentiallyOfFinitePresentation (algebraMap P T)) :=
     Koszul.essentiallyOfFinitePresentation_localization (S := B) p.primeCompl q.primeCompl
       (by rintro _ ⟨x, hx, rfl⟩; exact hx)
   have he (J : Ideal T) : J • (⊤ : Submodule T T) = J :=

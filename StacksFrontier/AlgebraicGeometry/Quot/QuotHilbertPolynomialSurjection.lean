@@ -40,17 +40,19 @@ which the universal quotient comes from `G`, again proper over `B`.
 * [Stacks Project, Tag 0DPB](https://stacks.math.columbia.edu/tag/0DPB)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space.QuotSituation
+open scoped _root_.AlgebraicGeometry
 
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S} (D : QuotSituation B S hS)
-  {G : Modules.{u, u} B S hS D.X.obj D.X.property} {hG : G.IsQuasicoherentOnSite} (φ : D.F ⟶
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S} (D : QuotSituation B S hS)
+  {G : Modules.{u, u} B S hS D.X.obj D.X.property} {hG : (SheafOfModules.IsQuasicoherentOnSite G)} (φ : D.F ⟶
       G) [Epi φ]
 
 /-- The quotient `F_T ⟶ G_T ⟶ 𝒬` over `T ⟶ B` induced by a quotient `G_T ⟶ 𝒬` over `T ⟶ B`. -/
@@ -312,7 +314,7 @@ theorem isRepresentedProper_hilbertPolynomialQuot_withModule_of_epi
 surjection `φ : F ⟶ G` of quasi-coherent `𝒪_X`-modules, if `Quot^{P, L}_{F/X/B}` is represented
 by a scheme proper over `B`, so is `Quot^{P, L}_{G/X/B}`. -/
 theorem isRepresentedProper_hilbertPolynomialQuot_withModule (D : QuotSituation B S hS)
-    {G : Modules.{u, u} B S hS D.X.obj D.X.property} (hG : G.IsQuasicoherentOnSite) (φ : D.F ⟶ G)
+    {G : Modules.{u, u} B S hS D.X.obj D.X.property} (hG : (SheafOfModules.IsQuasicoherentOnSite G)) (φ : D.F ⟶ G)
     [Epi φ] (L : Modules.{u, u} B S hS D.X.obj D.X.property)
     [hL : Stacks.SheafOfModules.IsInvertible (structurePresheaf B S hS D.X.obj)
       ((Stacks.SheafOfModules.Tensor.ringSheaf
@@ -324,3 +326,4 @@ theorem isRepresentedProper_hilbertPolynomialQuot_withModule (D : QuotSituation 
 end AlgebraicGeometry.Space.QuotSituation
 
 end
+end Stacks

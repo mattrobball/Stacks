@@ -77,26 +77,26 @@ namespace Stacks.EtaleCentre
 /-- A finitely generated ideal of the global sections of an affine scheme cuts out a closed
 subscheme of finite presentation. -/
 theorem finitePresentation_ofIdealTop_of_fg {X : Scheme.{u}} [IsAffine X] (I : Ideal Γ(X, ⊤))
-    (hI : I.FG) : FinitePresentation (Scheme.IdealSheafData.ofIdealTop I).subschemeι := by
+    (hI : I.FG) : AlgebraicGeometry.FinitePresentation (Scheme.IdealSheafData.ofIdealTop I).subschemeι := by
   refine (Stacks.Flatness.finitePresentation_subschemeι_iff _).mpr fun U ↦ ?_
   rw [Scheme.IdealSheafData.ofIdealTop_ideal]
   exact hI.map _
 
 /-- A supremum of two centres of finite presentation is of finite presentation. -/
 theorem finitePresentation_sup_subschemeι {X : Scheme.{u}} (I J : X.IdealSheafData)
-    (hI : FinitePresentation I.subschemeι) (hJ : FinitePresentation J.subschemeι) :
-    FinitePresentation (I ⊔ J).subschemeι := by
+    (hI : AlgebraicGeometry.FinitePresentation I.subschemeι) (hJ : AlgebraicGeometry.FinitePresentation J.subschemeι) :
+    AlgebraicGeometry.FinitePresentation (I ⊔ J).subschemeι := by
   refine (Stacks.Flatness.finitePresentation_subschemeι_iff _).mpr fun V ↦ ?_
   exact Submodule.FG.sup ((Stacks.Flatness.finitePresentation_subschemeι_iff I).mp hI V)
     ((Stacks.Flatness.finitePresentation_subschemeι_iff J).mp hJ V)
 
 /-- A finite product of centres of finite presentation is of finite presentation. -/
 theorem finitePresentation_prod_subschemeι {X : Scheme.{u}} {ι : Type*} (s : Finset ι)
-    (I : ι → X.IdealSheafData) (hI : ∀ i, FinitePresentation (I i).subschemeι) :
-    FinitePresentation (s.prod I).subschemeι :=
-  (finitePresentation_subschemeι_iff_isFiniteType _).mpr
+    (I : ι → X.IdealSheafData) (hI : ∀ i, AlgebraicGeometry.FinitePresentation (I i).subschemeι) :
+    AlgebraicGeometry.FinitePresentation (s.prod I).subschemeι :=
+  (AlgebraicGeometry.finitePresentation_subschemeι_iff_isFiniteType _).mpr
     (Stacks.Blowup.isFiniteType_prod s I fun i ↦
-      (finitePresentation_subschemeι_iff_isFiniteType (I i)).mp (hI i))
+      (AlgebraicGeometry.finitePresentation_subschemeι_iff_isFiniteType (I i)).mp (hI i))
 
 /-! ### Radical membership and basic opens -/
 
@@ -338,9 +338,9 @@ a centre `I` on the target, of finite presentation and supported away from that 
 inverse image is locally divisible by `J`. -/
 theorem exists_affine_etale_locallyDvd_center_basicOpen {S T : Scheme.{u}} [IsAffine S]
     [IsAffine T] (e : T ⟶ S) [Etale e] (a : Γ(S, ⊤)) (J : T.IdealSheafData)
-    (hJ : FinitePresentation J.subschemeι)
+    (hJ : AlgebraicGeometry.FinitePresentation J.subschemeι)
     (hdisj : Disjoint (e ⁻¹ᵁ S.basicOpen a : Set T) (J.support : Set T)) :
-    ∃ I : S.IdealSheafData, FinitePresentation I.subschemeι ∧
+    ∃ I : S.IdealSheafData, AlgebraicGeometry.FinitePresentation I.subschemeι ∧
       Disjoint (S.basicOpen a : Set S) (I.support : Set S) ∧
       IdealSheafLocallyDvd J (I.comap e) := by
   set J₀ := J.ideal ⟨⊤, isAffineOpen_top T⟩ with hJ₀
@@ -363,9 +363,9 @@ theorem exists_affine_etale_locallyDvd_center_basicOpen {S T : Scheme.{u}} [IsAf
 /-- The affine case over a finite family of basic opens. -/
 theorem exists_affine_etale_locallyDvd_center_finite_basicOpens {S T : Scheme.{u}} [IsAffine S]
     [IsAffine T] (e : T ⟶ S) [Etale e] (s : Finset Γ(S, ⊤)) (J : T.IdealSheafData)
-    (hJ : FinitePresentation J.subschemeι)
+    (hJ : AlgebraicGeometry.FinitePresentation J.subschemeι)
     (hdisj : ∀ a ∈ s, Disjoint (e ⁻¹ᵁ S.basicOpen a : Set T) (J.support : Set T)) :
-    ∃ I : S.IdealSheafData, FinitePresentation I.subschemeι ∧
+    ∃ I : S.IdealSheafData, AlgebraicGeometry.FinitePresentation I.subschemeι ∧
       (∀ a ∈ s, Disjoint (S.basicOpen a : Set S) (I.support : Set S)) ∧
       IdealSheafLocallyDvd J (I.comap e) := by
   classical
@@ -390,9 +390,9 @@ theorem exists_affine_etale_locallyDvd_center_finite_basicOpens {S T : Scheme.{u
 /-- The affine case over a quasi-compact open: cover the open by finitely many basic opens. -/
 theorem exists_affine_etale_locallyDvd_center {S T : Scheme.{u}} [IsAffine S] [IsAffine T]
     (e : T ⟶ S) [Etale e] (U : S.Opens) (hU : IsCompact (U : Set S)) (J : T.IdealSheafData)
-    (hJ : FinitePresentation J.subschemeι)
+    (hJ : AlgebraicGeometry.FinitePresentation J.subschemeι)
     (hdisj : Disjoint (e ⁻¹ᵁ U : Set T) (J.support : Set T)) :
-    ∃ I : S.IdealSheafData, FinitePresentation I.subschemeι ∧
+    ∃ I : S.IdealSheafData, AlgebraicGeometry.FinitePresentation I.subschemeι ∧
       Disjoint (U : Set S) (I.support : Set S) ∧ IdealSheafLocallyDvd J (I.comap e) := by
   classical
   obtain ⟨s, hs, hUs⟩ :=
@@ -414,9 +414,9 @@ into a single centre by taking their product. -/
 private theorem exists_prod_center_locallyDvd {S : Scheme.{u}} [IsAffine S] {ι : Type*}
     [Finite ι] {T : ι → Scheme.{u}} (e : ∀ i, T i ⟶ S) (U : S.Opens)
     (J : ∀ i, (T i).IdealSheafData)
-    (hlocal : ∀ i, ∃ I : S.IdealSheafData, FinitePresentation I.subschemeι ∧
+    (hlocal : ∀ i, ∃ I : S.IdealSheafData, AlgebraicGeometry.FinitePresentation I.subschemeι ∧
       Disjoint (U : Set S) (I.support : Set S) ∧ IdealSheafLocallyDvd (J i) (I.comap (e i))) :
-    ∃ I : S.IdealSheafData, FinitePresentation I.subschemeι ∧
+    ∃ I : S.IdealSheafData, AlgebraicGeometry.FinitePresentation I.subschemeι ∧
       Disjoint (U : Set S) (I.support : Set S) ∧
       ∀ i, IdealSheafLocallyDvd (J i) (I.comap (e i)) := by
   classical
@@ -432,9 +432,9 @@ centres obtained one family member at a time. -/
 theorem exists_affine_etale_family_locallyDvd_center {S : Scheme.{u}} [IsAffine S] {ι : Type*}
     [Finite ι] (T : ι → Scheme.{u}) [∀ i, IsAffine (T i)] (e : ∀ i, T i ⟶ S)
     (he : ∀ i, Etale (e i)) (U : S.Opens) (hU : IsCompact (U : Set S))
-    (J : ∀ i, (T i).IdealSheafData) (hJ : ∀ i, FinitePresentation (J i).subschemeι)
+    (J : ∀ i, (T i).IdealSheafData) (hJ : ∀ i, AlgebraicGeometry.FinitePresentation (J i).subschemeι)
     (hdisj : ∀ i, Disjoint (e i ⁻¹ᵁ U : Set (T i)) ((J i).support : Set (T i))) :
-    ∃ I : S.IdealSheafData, FinitePresentation I.subschemeι ∧
+    ∃ I : S.IdealSheafData, AlgebraicGeometry.FinitePresentation I.subschemeι ∧
       Disjoint (U : Set S) (I.support : Set S) ∧
       ∀ i, IdealSheafLocallyDvd (J i) (I.comap (e i)) := by
   exact exists_prod_center_locallyDvd e U J fun i ↦ by
@@ -457,9 +457,9 @@ private theorem exists_mem_of_top_eq_biSup {X : Scheme.{u}} {s : Set X.affineOpe
 many affine opens and apply the affine case to each. -/
 theorem exists_etale_locallyDvd_center_of_isAffine_base {S T : Scheme.{u}} [IsAffine S]
     [CompactSpace T] (e : T ⟶ S) [Etale e] (U : S.Opens) (hU : IsCompact (U : Set S))
-    (J : T.IdealSheafData) (hJ : FinitePresentation J.subschemeι)
+    (J : T.IdealSheafData) (hJ : AlgebraicGeometry.FinitePresentation J.subschemeι)
     (hdisj : Disjoint (e ⁻¹ᵁ U : Set T) (J.support : Set T)) :
-    ∃ I : S.IdealSheafData, FinitePresentation I.subschemeι ∧
+    ∃ I : S.IdealSheafData, AlgebraicGeometry.FinitePresentation I.subschemeι ∧
       Disjoint (U : Set S) (I.support : Set S) ∧ IdealSheafLocallyDvd J (I.comap e) := by
   classical
   obtain ⟨s, hs, hcover⟩ :=
@@ -471,7 +471,7 @@ theorem exists_etale_locallyDvd_center_of_isAffine_base {S T : Scheme.{u}} [IsAf
     (fun i : s ↦ (V i).toScheme)
     (fun i ↦ (V i).ι ≫ e) (fun i ↦ inferInstance) U hU
     (fun i ↦ J.comap (V i).ι)
-    (fun i ↦ finitePresentation_comap_subschemeι J _ hJ)
+    (fun i ↦ AlgebraicGeometry.finitePresentation_comap_subschemeι J _ hJ)
     (fun i ↦ by
       rw [Scheme.IdealSheafData.support_comap]
       exact hdisj.preimage _)
@@ -483,9 +483,9 @@ theorem exists_etale_locallyDvd_center_of_isAffine_base {S T : Scheme.{u}} [IsAf
 theorem exists_etale_family_locallyDvd_center_of_isAffine_base {S : Scheme.{u}} [IsAffine S]
     {ι : Type*} [Finite ι] (T : ι → Scheme.{u}) [∀ i, CompactSpace (T i)] (e : ∀ i, T i ⟶ S)
     (he : ∀ i, Etale (e i)) (U : S.Opens) (hU : IsCompact (U : Set S))
-    (J : ∀ i, (T i).IdealSheafData) (hJ : ∀ i, FinitePresentation (J i).subschemeι)
+    (J : ∀ i, (T i).IdealSheafData) (hJ : ∀ i, AlgebraicGeometry.FinitePresentation (J i).subschemeι)
     (hdisj : ∀ i, Disjoint (e i ⁻¹ᵁ U : Set (T i)) ((J i).support : Set (T i))) :
-    ∃ I : S.IdealSheafData, FinitePresentation I.subschemeι ∧
+    ∃ I : S.IdealSheafData, AlgebraicGeometry.FinitePresentation I.subschemeι ∧
       Disjoint (U : Set S) (I.support : Set S) ∧
       ∀ i, IdealSheafLocallyDvd (J i) (I.comap (e i)) := by
   exact exists_prod_center_locallyDvd e U J fun i ↦ by
@@ -500,9 +500,9 @@ theorem exists_center_on_affine_open {S : Scheme.{u}} [QuasiSeparatedSpace S] (V
     [IsAffine V.toScheme] (U : S.Opens) (hU : IsCompact (U : Set S)) {ι : Type*} [Finite ι]
     (Sᵢ : ι → Scheme.{u}) (e : ∀ i, Sᵢ i ⟶ S) (Iᵢ : ∀ i, (Sᵢ i).IdealSheafData)
     (he : ∀ i, Etale (e i) ∧ QuasiCompact (e i))
-    (hadm : ∀ i, FinitePresentation (Iᵢ i).subschemeι ∧
+    (hadm : ∀ i, AlgebraicGeometry.FinitePresentation (Iᵢ i).subschemeι ∧
       Disjoint (e i ⁻¹ᵁ U : Set (Sᵢ i)) ((Iᵢ i).support : Set (Sᵢ i))) :
-    ∃ I : V.toScheme.IdealSheafData, FinitePresentation I.subschemeι ∧
+    ∃ I : V.toScheme.IdealSheafData, AlgebraicGeometry.FinitePresentation I.subschemeι ∧
       Disjoint (V.ι ⁻¹ᵁ U : Set V.toScheme) (I.support : Set V.toScheme) ∧
       ∀ i, IdealSheafLocallyDvd ((Iᵢ i).comap (e i ⁻¹ᵁ V).ι) (I.comap (e i ∣_ V)) := by
   have hT (i : ι) : CompactSpace (e i ⁻¹ᵁ V).toScheme := by
@@ -516,7 +516,7 @@ theorem exists_center_on_affine_open {S : Scheme.{u}} [QuasiSeparatedSpace S] (V
   refine exists_etale_family_locallyDvd_center_of_isAffine_base
     (fun i ↦ (e i ⁻¹ᵁ V).toScheme) (fun i ↦ e i ∣_ V) heV (V.ι ⁻¹ᵁ U) hUV
     (fun i ↦ (Iᵢ i).comap (e i ⁻¹ᵁ V).ι)
-    (fun i ↦ finitePresentation_comap_subschemeι (Iᵢ i) _ (hadm i).1) fun i ↦ ?_
+    (fun i ↦ AlgebraicGeometry.finitePresentation_comap_subschemeι (Iᵢ i) _ (hadm i).1) fun i ↦ ?_
   rw [Scheme.IdealSheafData.support_comap]
   refine Set.disjoint_left.mpr fun t htU htI ↦ ?_
   refine Set.disjoint_left.mp (hadm i).2 ?_ htI
@@ -537,9 +537,9 @@ theorem exists_global_center_locallyDvd {S : Scheme.{u}} [CompactSpace S]
     [QuasiSeparatedSpace S] (U : S.Opens) (hU : IsCompact (U : Set S)) {ι : Type*} [Finite ι]
     (Sᵢ : ι → Scheme.{u}) (e : ∀ i, Sᵢ i ⟶ S) (Iᵢ : ∀ i, (Sᵢ i).IdealSheafData)
     (he : ∀ i, Etale (e i) ∧ QuasiCompact (e i))
-    (hadm : ∀ i, FinitePresentation (Iᵢ i).subschemeι ∧
+    (hadm : ∀ i, AlgebraicGeometry.FinitePresentation (Iᵢ i).subschemeι ∧
       Disjoint (e i ⁻¹ᵁ U : Set (Sᵢ i)) ((Iᵢ i).support : Set (Sᵢ i))) :
-    ∃ I : S.IdealSheafData, FinitePresentation I.subschemeι ∧
+    ∃ I : S.IdealSheafData, AlgebraicGeometry.FinitePresentation I.subschemeι ∧
       Disjoint (U : Set S) (I.support : Set S) ∧
       ∀ i, IdealSheafLocallyDvd (Iᵢ i) (I.comap (e i)) := by
   classical

@@ -79,7 +79,7 @@ the composite being zero on the left, so the lemma applies to any class of that 
 
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits CategoryTheory.Pretriangulated
 open Opposite TopologicalSpace
-open AlgebraicGeometry.RingedSpaceThickening (NaiveCotangentTwoTerm)
+open _root_.Stacks.AlgebraicGeometry.RingedSpaceThickening (NaiveCotangentTwoTerm)
 open Stacks.Sites.FreeAlgebra (underlyingPresheaf)
 open Stacks.SheafOfModules.Tensor (ringSheaf)
 
@@ -92,7 +92,7 @@ variable {C : Type u} [Category.{v} C] [Abelian C]
 /-- **A chain map between single complexes concentrated in two different degrees is zero.** In
 every degree one of the two complexes is a zero object: the source away from `i`, the target
 away from `j`. -/
-theorem eq_zero_of_single_hom_single {A B : C} {i j : ℤ} (hij : i ≠ j)
+theorem _root_.Stacks.CochainComplex.eq_zero_of_single_hom_single {A B : C} {i j : ℤ} (hij : i ≠ j)
     (m : (HomologicalComplex.single C (ComplexShape.up ℤ) i).obj A ⟶
       (HomologicalComplex.single C (ComplexShape.up ℤ) j).obj B) : m = 0 := by
   refine HomologicalComplex.hom_ext _ _ fun k ↦ ?_
@@ -107,18 +107,18 @@ variable [HasDerivedCategory.{w} C]
 degree `i₀` term.** The inclusion is, in the derived category, the image of the inclusion of the
 target in the mapping cone, so the composite is the image of a chain map from a complex
 concentrated in degree `i₁` to one concentrated in degree `i₀`, and `i₀ ≠ i₁`. -/
-theorem doubleInclQ_comp_Q_map {X₀ X₁ : C} (d : X₀ ⟶ X₁) {i₀ i₁ : ℤ}
+theorem _root_.Stacks.CochainComplex.doubleInclQ_comp_Q_map {X₀ X₁ : C} (d : X₀ ⟶ X₁) {i₀ i₁ : ℤ}
     (hi₀₁ : (ComplexShape.up ℤ).Rel i₀ i₁) (G : C)
     (m : HomologicalComplex.double d hi₀₁ ⟶
       (HomologicalComplex.single C (ComplexShape.up ℤ) i₀).obj G) :
-    doubleInclQ d hi₀₁ ≫ DerivedCategory.Q.map m = 0 := by
+    Stacks.CochainComplex.doubleInclQ d hi₀₁ ≫ DerivedCategory.Q.map m = 0 := by
   have hne : i₁ ≠ i₀ := by
     rintro rfl
     exact (ComplexShape.up ℤ).not_rel_self _ hi₀₁
   have hz : mappingCone.inr ((HomologicalComplex.single C (ComplexShape.up ℤ) i₁).map d) ≫
-      ((doubleIsoMappingCone d hi₀₁).inv ≫ m) = 0 :=
-    eq_zero_of_single_hom_single hne _
-  rw [doubleInclQ, Functor.mapIso_inv, Category.assoc, ← Functor.map_comp, ← Functor.map_comp,
+      ((Stacks.CochainComplex.doubleIsoMappingCone d hi₀₁).inv ≫ m) = 0 :=
+    Stacks.CochainComplex.eq_zero_of_single_hom_single hne _
+  rw [Stacks.CochainComplex.doubleInclQ, Functor.mapIso_inv, Category.assoc, ← Functor.map_comp, ← Functor.map_comp,
     hz, Functor.map_zero]
 
 end CochainComplex
@@ -132,15 +132,15 @@ term has vanishing obstruction.** The obstruction is the restriction along the i
 degree `i₁` term, and that inclusion kills every such chain map by
 `CochainComplex.doubleInclQ_comp_Q_map`; the identification of shifts `s` the class is composed
 with plays no role. -/
-theorem obstruction_ofDouble_Q_map_comp {X₀ X₁ G' : C} (d : X₀ ⟶ X₁) {i₀ i₁ : ℤ}
+theorem _root_.Stacks.AlgebraicGeometry.RingedSpaceThickening.NaiveCotangentTwoTerm.obstruction_ofDouble_Q_map_comp {X₀ X₁ G' : C} (d : X₀ ⟶ X₁) {i₀ i₁ : ℤ}
     (hi₀₁ : (ComplexShape.up ℤ).Rel i₀ i₁) (G : C)
     (m : HomologicalComplex.double d hi₀₁ ⟶
       (HomologicalComplex.single C (ComplexShape.up ℤ) i₀).obj G')
     (s : DerivedCategory.Q.obj ((HomologicalComplex.single C (ComplexShape.up ℤ) i₀).obj G') ⟶
       ((DerivedCategory.singleFunctor C i₁).obj G)⟦(1 : ℤ)⟧) :
-    (ofDouble d hi₀₁).obstruction G (DerivedCategory.Q.map m ≫ s) = 0 := by
-  change CochainComplex.doubleInclQ d hi₀₁ ≫ DerivedCategory.Q.map m ≫ s = 0
-  rw [← Category.assoc, CochainComplex.doubleInclQ_comp_Q_map, Limits.zero_comp]
+    (NaiveCotangentTwoTerm.ofDouble d hi₀₁).obstruction G (DerivedCategory.Q.map m ≫ s) = 0 := by
+  change Stacks.CochainComplex.doubleInclQ d hi₀₁ ≫ DerivedCategory.Q.map m ≫ s = 0
+  rw [← Category.assoc, Stacks.CochainComplex.doubleInclQ_comp_Q_map, Limits.zero_comp]
 
 end AlgebraicGeometry.RingedSpaceThickening.NaiveCotangentTwoTerm
 
@@ -150,7 +150,7 @@ variable {C : Type u} [Category.{v} C] (J : GrothendieckTopology C)
   [HasWeakSheafify J CommRingCat.{max w u v}]
   [J.HasSheafCompose (forget₂ CommRingCat.{max w u v} RingCat.{max w u v})]
   (A B : Sheaf J CommRingCat.{max w u v}) (a : A ⟶ B)
-  (E : Functor Cᵒᵖ (Type (max w u v))) (α : E ⟶ underlyingPresheaf J B)
+  (E : CategoryTheory.Functor Cᵒᵖ (Type (max w u v))) (α : E ⟶ underlyingPresheaf J B)
   [Presheaf.IsLocallySurjective J (presentation J A B a E α).hom]
   [HasSheafify J AddCommGrpCat.{max w u v}]
   [J.WEqualsLocallyBijective AddCommGrpCat.{max w u v}]
@@ -174,7 +174,7 @@ end Stacks.SheafOfModules
 
 namespace AlgebraicGeometry.RingedSpaceThickening
 
-open PresentedSquareZeroExtension
+open _root_.Stacks.AlgebraicGeometry.RingedSpaceThickening.PresentedSquareZeroExtension
 
 variable {X S : RingedSpace.{u, u}} {f : X ⟶ S}
   {G : SheafOfModules.{u} (ringSheaf
@@ -194,29 +194,29 @@ is all the source gives, and it is all that is needed where the acting group of 
 **Stacks 08UC** is the presentation-free `Ext¹_{𝒪_X}(𝖭𝖫_{X/S}, 𝒢)`. -/
 @[stacks 08UB "over a ringed space, in the two-term idiom of NaiveCotangentTwoTerm: the class \
 of a conormal homomorphism of a family of generators produced with it, transported to 𝖭𝖫_{X/S}"]
-theorem exists_conormalRepresentative (ξ : relativeObj f ⟶ shiftedSingleObj G) :
-    ∃ (E : Functor (Opens X.carrier)ᵒᵖ (Type u))
+theorem _root_.Stacks.AlgebraicGeometry.RingedSpaceThickening.exists_conormalRepresentative (ξ : relativeObj f ⟶ shiftedSingleObj G) :
+    ∃ (E : CategoryTheory.Functor (Opens X.carrier)ᵒᵖ (Type u))
       (α : E ⟶ underlyingPresheaf (Opens.grothendieckTopology X.carrier) X.sheaf)
       (hsurj : Presheaf.IsLocallySurjective (Opens.grothendieckTopology X.carrier)
-        (generatorsPresentation f E α).hom),
+        (Stacks.AlgebraicGeometry.RingedSpaceThickening.generatorsPresentation f E α).hom),
       letI : Presheaf.IsLocallySurjective (Opens.grothendieckTopology X.carrier)
-        (generatorsPresentation f E α).hom := hsurj
+        (Stacks.AlgebraicGeometry.RingedSpaceThickening.generatorsPresentation f E α).hom := hsurj
       ∃ δ : (twoTerm f E α).conormal ⟶ G,
         (naiveCotangentIso f E α).inv ≫ (twoTerm f E α).conormalExtClass G δ = ξ := by
   obtain ⟨E, α, hsurj, δ₀, heq⟩ := Stacks.SheafOfModules.exists_presentation_conormalExtClass
-    (Opens.grothendieckTopology X.carrier) (inverseImageBaseRing f) X.sheaf
-    (structureRingMap f) G ξ
+    (Opens.grothendieckTopology X.carrier) (Stacks.AlgebraicGeometry.RingedSpaceThickening.inverseImageBaseRing f) X.sheaf
+    (Stacks.AlgebraicGeometry.RingedSpaceThickening.structureRingMap f) G ξ
   refine ⟨E.obj, α, hsurj, ?_⟩
   let : Presheaf.IsLocallySurjective (Opens.grothendieckTopology X.carrier)
-      (generatorsPresentation f E.obj α).hom := hsurj
+      (Stacks.AlgebraicGeometry.RingedSpaceThickening.generatorsPresentation f E.obj α).hom := hsurj
   have hobst : (twoTerm f E.obj α).obstruction G
       (DerivedCategory.Q.map (Stacks.SheafOfModules.naiveCotangentComplexComparison.{u, u, u, u}
-          (Opens.grothendieckTopology X.carrier) (inverseImageBaseRing f) X.sheaf
-          (structureRingMap f) E.obj α) ≫ ξ) = 0 :=
+          (Opens.grothendieckTopology X.carrier) (Stacks.AlgebraicGeometry.RingedSpaceThickening.inverseImageBaseRing f) X.sheaf
+          (Stacks.AlgebraicGeometry.RingedSpaceThickening.structureRingMap f) E.obj α) ≫ ξ) = 0 :=
     (congrArg ((twoTerm f E.obj α).obstruction G) heq).trans
       (Stacks.SheafOfModules.obstruction_presentationConormalExtClass
-        (Opens.grothendieckTopology X.carrier) (inverseImageBaseRing f) X.sheaf
-        (structureRingMap f) E.obj α G δ₀)
+        (Opens.grothendieckTopology X.carrier) (Stacks.AlgebraicGeometry.RingedSpaceThickening.inverseImageBaseRing f) X.sheaf
+        (Stacks.AlgebraicGeometry.RingedSpaceThickening.structureRingMap f) E.obj α G δ₀)
   obtain ⟨δ, hδ⟩ := ((twoTerm f E.obj α).obstruction_eq_zero_iff G _).1 hobst
   refine ⟨δ, ?_⟩
   have h1 : (naiveCotangentIso f E.obj α).inv ≫ (twoTerm f E.obj α).conormalExtClass G δ =

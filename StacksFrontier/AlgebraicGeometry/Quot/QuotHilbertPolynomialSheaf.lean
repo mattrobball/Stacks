@@ -29,15 +29,17 @@ whenever the Quot presheaf is (Stacks 09TT).
 * [Stacks Project, Tag 0DP6](https://stacks.math.columbia.edu/tag/0DP6)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space.QuotSituation
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S} (D : QuotSituation B S hS)
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S} (D : QuotSituation B S hS)
 
 /-- **`Quot^P_{F/X/B}` is an fppf sheaf when the Quot presheaf is** (Stacks 09TT for the
 subfunctor of Remark 0DP6 at `E_n = L^{⊗ n}`): the Hilbert polynomial condition is checked on
@@ -69,3 +71,4 @@ theorem isSheaf_hilbertPolynomialQuot (L : Modules.{u, u} B S hS D.X.obj D.X.pro
 end AlgebraicGeometry.Space.QuotSituation
 
 end
+end Stacks

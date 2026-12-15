@@ -42,12 +42,13 @@ space structure, and it is the tangent space of the localized category tensored 
 
 @[expose] public section
 
+namespace Stacks
 namespace Deformation
 
 /-! ### Lifts as isomorphism classes in the localized fibre -/
 
 section
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u w u₁ v₁
 
@@ -366,3 +367,4 @@ public theorem liftClassesTangentSpace_naturality
 end
 
 end Deformation
+end Stacks

@@ -40,7 +40,7 @@ universe u
 
 namespace Stacks.DeRham.GysinCohomologyDeRham
 
-open DerivedCategory
+open DerivedCategory _root_.Stacks.AlgebraicGeometry.DerivedCategory
 
 attribute [local instance] HasDerivedCategory.standard
 attribute [local instance] Stacks.Topology.RingedSpaceSheafifyOpens.opensHasSheafifyAddCommGrpCat
@@ -87,12 +87,12 @@ open Stacks.DeRham.GysinCohomologyDeRham
 cohomology groups does**: `d : H^{e+1}(Y, Ω^e_{Y/S}) ⟶ H^{e+1}(Y, Ω^{e+1}_{Y/S})` taken as the
 classical right derived functor of sections of abelian sheaves is zero if and only if the arrow
 `abelianHgroupMap` of [Stacks, Tag 0G8B] induced by the de Rham differential is. -/
-theorem topDifferentialVanishes_succ_iff_abelianHgroupMap {Y S : Scheme.{u}} (g : Y ⟶ S)
+theorem _root_.Stacks.AlgebraicGeometry.TopDegreeDifferential.topDifferentialVanishes_succ_iff_abelianHgroupMap {Y S : Scheme.{u}} (g : Y ⟶ S)
     (e : ℕ) :
-    TopDifferentialVanishes g (e + 1) ↔
+    Stacks.AlgebraicGeometry.TopDegreeDifferential.TopDifferentialVanishes g (e + 1) ↔
       abelianHgroupMap Y.toRingedSpace 0 ((e + 1 : ℕ) : ℤ) (e + 1) (by simp)
-        (Scheme.Hom.deRhamDifferentialAbHom g e) = 0 :=
+        (Stacks.AlgebraicGeometry.Scheme.Hom.deRhamDifferentialAbHom g e) = 0 :=
   (abelianHgroupMap_eq_zero_iff Y.toRingedSpace (e + 1)
-    (Scheme.Hom.deRhamDifferentialAbHom g e)).symm
+    (Stacks.AlgebraicGeometry.Scheme.Hom.deRhamDifferentialAbHom g e)).symm
 
 end AlgebraicGeometry.TopDegreeDifferential

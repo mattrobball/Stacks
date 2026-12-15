@@ -41,7 +41,7 @@ universe u v
 
 namespace Stacks.Examples
 
-open CategoryTheory
+open _root_.CategoryTheory
 open scoped TensorProduct ChangeOfRings
 
 private theorem extendScalarsTensorIso_hom_tmul

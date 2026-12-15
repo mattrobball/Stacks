@@ -103,13 +103,15 @@ Hence `RF ⋙ RG`, with `rightComparisonUnit F G`, is a right derived functor of
 * [Stacks, Tag 015E](https://stacks.math.columbia.edu/tag/015E), Leray's acyclicity lemma
 -/
 
+namespace Stacks
 @[expose] public section
 
 universe w w' w'' v v' v'' u u' u''
 
-open CategoryTheory Limits
+open _root_.CategoryTheory Limits
 
 namespace CategoryTheory.Functor
+open scoped _root_.CategoryTheory.Functor
 
 -- As in `StacksFrontier.Algebra.Homology.DerivedCategory.CompositionOfRightDerivedFunctors`:
 -- `HomotopyCategory.Plus.hasPointwiseRightDerivedFunctorAt_of_injective` applies to an
@@ -158,7 +160,7 @@ lemma rightDerivedFunctorPlusComp_fac_app (K : HomotopyCategory.Plus C) :
     (F ⋙ G).rightDerivedFunctorPlusUnith.app K ≫
         (rightDerivedFunctorPlusComp F G).app (DerivedCategory.Plus.Qh.obj K) =
       DerivedCategory.Plus.Qh.map
-          ((mapHomotopyCategoryPlusCompIso (Iso.refl (F ⋙ G))).inv.app K) ≫
+          ((Functor.mapHomotopyCategoryPlusCompIso (Iso.refl (F ⋙ G))).inv.app K) ≫
         G.rightDerivedFunctorPlusUnith.app (F.mapHomotopyCategoryPlus.obj K) ≫
         G.rightDerivedFunctorPlus.map (F.rightDerivedFunctorPlusUnith.app K) := by
   rw [← rightComparisonUnit_app F G K, ← rightDerivedFunctorPlusComp_fac F G]
@@ -243,7 +245,7 @@ acyclic for `G` ([Stacks, Tag 0157]).  This is the forward direction of
 `CategoryTheory.Functor.isIso_iff_rightAcyclic_obj_injective` ([Stacks, Tag 015M]) applied to
 the canonical comparison, which this file has just shown to be invertible. -/
 lemma rightAcyclic_obj_of_preservesInjectiveObjects (I : C) (hI : Injective I) :
-    G.rightAcyclic (F.obj I) :=
+    (rightAcyclic G (F.obj I)) :=
   (isIso_iff_rightAcyclic_obj_injective F G (rightDerivedFunctorPlusComp F G)
     (rightDerivedFunctorPlusComp_fac F G)).1 inferInstance I hI
 
@@ -252,3 +254,4 @@ end PreservesInjectiveObjects
 end CategoryTheory.Functor
 
 end
+end Stacks

@@ -64,7 +64,7 @@ namespace AlgebraicGeometry
 `d`. Then `dim X = dim Y + d`: both sides are suprema of Krull dimensions of local rings, and for
 each point `x` of `X` the flat local homomorphism `𝒪_{Y,f x} → 𝒪_{X,x}` satisfies
 `dim 𝒪_{X,x} = dim 𝒪_{Y,f x} + dim 𝒪_{X_{f x},x}`. -/
-theorem topologicalKrullDim_eq_add_of_flat_of_forall_fiber {X Y : Scheme.{u}}
+theorem _root_.Stacks.AlgebraicGeometry.topologicalKrullDim_eq_add_of_flat_of_forall_fiber {X Y : Scheme.{u}}
     [IsLocallyNoetherian X] [IsLocallyNoetherian Y] (f : X ⟶ Y) [Flat f] {d : ℕ}
     (hf : ∀ y : Y, topologicalKrullDim (f.fiber y) = (d : WithBot ℕ∞)) :
     topologicalKrullDim X = topologicalKrullDim Y + (d : WithBot ℕ∞) := by
@@ -97,17 +97,17 @@ theorem topologicalKrullDim_eq_add_of_flat_of_forall_fiber {X Y : Scheme.{u}}
     let S := X.presheaf.stalk x
     let : Algebra R S := (f.stalkMap x).hom.toAlgebra
     have : IsLocalHom (algebraMap R S) := inferInstanceAs (IsLocalHom (f.stalkMap x).hom)
-    have h := ringKrullDim_eq_add_ringKrullDim_closedFibre R S (Flat.stalkMap f x)
-    have he := ringKrullDim_eq_of_ringEquiv (quotientStalkEquivFiberStalk f x)
+    have h := Stacks.ringKrullDim_eq_add_ringKrullDim_closedFibre R S (Flat.stalkMap f x)
+    have he := ringKrullDim_eq_of_ringEquiv (Stacks.AlgebraicGeometry.quotientStalkEquivFiberStalk f x)
     simpa only [R, S] using
       h.trans (congrArg (fun n : WithBot ℕ∞ ↦ ringKrullDim R + n) he)
   have hFdim : ∀ y : Y,
       (⨆ z : f.fiber y, ringKrullDim ((f.fiber y).presheaf.stalk z)) = (d : WithBot ℕ∞) := by
     intro y
-    rw [← topologicalKrullDim_eq_iSup_krullDimOfRing_stalk (f.fiber y)]
+    rw [← Stacks.AlgebraicGeometry.topologicalKrullDim_eq_iSup_krullDimOfRing_stalk (f.fiber y)]
     exact hf y
-  rw [topologicalKrullDim_eq_iSup_krullDimOfRing_stalk X,
-    topologicalKrullDim_eq_iSup_krullDimOfRing_stalk Y]
+  rw [Stacks.AlgebraicGeometry.topologicalKrullDim_eq_iSup_krullDimOfRing_stalk X,
+    Stacks.AlgebraicGeometry.topologicalKrullDim_eq_iSup_krullDimOfRing_stalk Y]
   refine le_antisymm (iSup_le fun x ↦ ?_) ?_
   · rw [hstalk x]
     calc ringKrullDim (Y.presheaf.stalk (f x)) +
@@ -139,7 +139,7 @@ theorem topologicalKrullDim_eq_add_of_flat_of_forall_fiber {X Y : Scheme.{u}}
         cases h
         rfl
       have hdim := hcast hbase (f.asFiber (f.fiberι y z))
-      rw [Scheme.Hom.cast_asFiber_fiberι f y z hbase] at hdim
+      rw [Stacks.AlgebraicGeometry.Scheme.Hom.cast_asFiber_fiberι f y z hbase] at hdim
       exact hdim.symm
     rw [show ringKrullDim (Y.presheaf.stalk y) =
       ringKrullDim (Y.presheaf.stalk (f (f.fiberι y z))) by rw [hbase], hfiberDim,
@@ -148,8 +148,8 @@ theorem topologicalKrullDim_eq_add_of_flat_of_forall_fiber {X Y : Scheme.{u}}
 
 /-- An abelian variety over a field `k` is an abelian scheme over `Spec k`: its only fibre is
 its base change along the isomorphism `Spec κ(x) ⟶ Spec k`, an abelian variety by Stacks 0BFB. -/
-instance isAbelianScheme_of_isAbelianVariety {k : Type u} [Field k] (A : Over (Spec (.of k)))
-    [GrpObj A] [IsAbelianVariety k A] : IsAbelianScheme A where
+instance _root_.Stacks.AlgebraicGeometry.isAbelianScheme_of_isAbelianVariety {k : Type u} [Field k] (A : Over (Spec (.of k)))
+    [GrpObj A] [Stacks.AlgebraicGeometry.IsAbelianVariety k A] : Stacks.AlgebraicGeometry.IsAbelianScheme A where
   toFlat := inferInstance
   toIsProper := inferInstance
   toLocallyOfFinitePresentation :=
@@ -161,8 +161,8 @@ instance isAbelianScheme_of_isAbelianVariety {k : Type u} [Field k] (A : Over (S
     let _ : Algebra k ((Spec (.of k)).residueField x) := φ.hom.toAlgebra
     have hg : Spec.map (CommRingCat.ofHom (algebraMap k ((Spec (.of k)).residueField x))) = g :=
       Spec.map_preimage g
-    have hA := isAbelianVariety_pullbackObj (k := k) (K := (Spec (.of k)).residueField x) A
-    exact IsAbelianVariety.of_iso (eqToIso (congrArg (fun h ↦ (Over.pullback h).obj A) hg))
+    have hA := Stacks.AlgebraicGeometry.isAbelianVariety_pullbackObj (k := k) (K := (Spec (.of k)).residueField x) A
+    exact Stacks.AlgebraicGeometry.IsAbelianVariety.of_iso (eqToIso (congrArg (fun h ↦ (Over.pullback h).obj A) hg))
 
 end AlgebraicGeometry
 
@@ -185,16 +185,16 @@ theorem locallyOfFinitePresentation : LocallyOfFinitePresentation sit.f :=
   LocallyOfFinitePresentation.iff_locallyOfFiniteType.mpr inferInstance
 
 /-- **`X` is Noetherian**: it is of finite type over the Noetherian scheme `Spec k⟦t⟧`. -/
-theorem isNoetherian : IsNoetherian sit.X :=
+theorem isNoetherian : AlgebraicGeometry.IsNoetherian sit.X :=
   have := sit.isProper
   have : IsLocallyNoetherian sit.X := LocallyOfFiniteType.isLocallyNoetherian sit.f
   have : CompactSpace sit.X := QuasiCompact.compactSpace_of_compactSpace sit.f
   {}
 
 /-- **`X` is regular**, as a locally Noetherian scheme all of whose local rings are regular. -/
-theorem isRegular : IsRegular sit.X :=
+theorem isRegular : AlgebraicGeometry.IsRegular sit.X :=
   have := sit.isNoetherian
-  (isRegular_iff_regular_stalks sit.X).mpr ⟨inferInstance, sit.regular⟩
+  (AlgebraicGeometry.isRegular_iff_regular_stalks sit.X).mpr ⟨inferInstance, sit.regular⟩
 
 /-- **`X` is connected**: `f` is flat and locally of finite presentation, hence open, with
 connected fibres, over the connected scheme `S`. -/
@@ -206,11 +206,11 @@ theorem connectedSpace : ConnectedSpace sit.X :=
 
 /-- **`X` is integral**: a connected regular locally Noetherian scheme is normal and connected,
 hence integral. -/
-theorem isIntegral : IsIntegral sit.X :=
+theorem isIntegral : AlgebraicGeometry.IsIntegral sit.X :=
   have := sit.isNoetherian
   have := sit.connectedSpace
-  have : IsNormal sit.X := isNormal_of_isRegular sit.X sit.isRegular
-  isIntegral_of_isNormal_of_connectedSpace sit.X
+  have : AlgebraicGeometry.IsNormal sit.X := AlgebraicGeometry.isNormal_of_isRegular sit.X sit.isRegular
+  AlgebraicGeometry.isIntegral_of_isNormal_of_connectedSpace sit.X
 
 /-- **`X` is a surface**: it has dimension `dim S + 1 = 2`, `f` being flat with fibres of
 dimension one over the spectrum `S` of the discrete valuation ring `k⟦t⟧`. -/
@@ -221,44 +221,44 @@ theorem topologicalKrullDim_eq_two : topologicalKrullDim sit.X = (2 : WithBot �
     change topologicalKrullDim (PrimeSpectrum (PowerSeries k)) = 1
     rw [PrimeSpectrum.topologicalKrullDim_eq_ringKrullDim]
     exact IsDiscreteValuationRing.ringKrullDim_eq_one (PowerSeries k)
-  rw [topologicalKrullDim_eq_add_of_flat_of_forall_fiber sit.f (d := 1)
+  rw [AlgebraicGeometry.topologicalKrullDim_eq_add_of_flat_of_forall_fiber sit.f (d := 1)
     (fun s ↦ by exact_mod_cast sit.dim_fiber s), hS]
   rfl
 
 /-- **The constant abelian scheme `A = A₀ ×_k S` is an abelian scheme over `S`**, as a base
 change of the abelian variety `A₀`. -/
-instance isAbelianScheme : IsAbelianScheme sit.abelianScheme :=
+instance isAbelianScheme : AlgebraicGeometry.IsAbelianScheme sit.abelianScheme :=
   have := sit.isAbelianVariety
-  isAbelianScheme_overPullbackObj baseToField sit.A₀
+  AlgebraicGeometry.isAbelianScheme_overPullbackObj baseToField sit.A₀
 
-variable {B : BigFppfSite.{u}} (hS : B.Contains (base k))
+variable {B : AlgebraicGeometry.BigFppfSite.{u}} (hS : B.Contains (base k))
 include hS
 
 /-- `X` lies in every big fppf site containing `S`, being of finite type over `S`. -/
 theorem contains_X : B.Contains sit.X :=
   have := sit.isProper
-  (Scheme.size_le_of_locallyOfFiniteType_of_quasiCompact sit.f).trans_lt hS
+  (AlgebraicGeometry.Scheme.size_le_of_locallyOfFiniteType_of_quasiCompact sit.f).trans_lt hS
 
 /-- The thickenings `Xₙ = X ×_S Spec (k⟦t⟧ / (tⁿ⁺¹))` lie in every big fppf site containing `S`,
 being closed subschemes of `X`. -/
 theorem contains_thickening (n : ℕ) : B.Contains (thickening sit.f n) := by
-  have : IsClosedImmersion (adicThickeningι (PowerSeries k) (uniformizer k) n) := by
-    unfold adicThickeningι
+  have : IsClosedImmersion (AlgebraicGeometry.adicThickeningι (PowerSeries k) (uniformizer k) n) := by
+    unfold AlgebraicGeometry.adicThickeningι
     exact IsClosedImmersion.spec_of_surjective _ Ideal.Quotient.mk_surjective
-  exact (Scheme.size_le_of_locallyOfFiniteType_of_quasiCompact
+  exact (AlgebraicGeometry.Scheme.size_le_of_locallyOfFiniteType_of_quasiCompact
     (thickeningToTotal sit.f n)).trans_lt (sit.contains_X hS)
 
 /-- The abelian scheme `A = A₀ ×_k S` lies in every big fppf site containing `S`, being of finite
 type over `S`. -/
 theorem contains_abelianScheme : B.Contains sit.abelianScheme.left :=
   have := sit.isAbelianVariety
-  (Scheme.size_le_of_locallyOfFiniteType_of_quasiCompact sit.abelianScheme.hom).trans_lt hS
+  (AlgebraicGeometry.Scheme.size_le_of_locallyOfFiniteType_of_quasiCompact sit.abelianScheme.hom).trans_lt hS
 
 /-- The spectrum of the function field of `X` lies in every big fppf site containing `S`. -/
 theorem contains_spec_functionField :
     have := sit.isIntegral
     B.Contains (Spec sit.X.functionField) :=
-  BigFppfSite.contains_spec_stalk_of_contains B (sit.contains_X hS) _
+  AlgebraicGeometry.BigFppfSite.contains_spec_stalk_of_contains B (sit.contains_X hS) _
 
 end Situation
 

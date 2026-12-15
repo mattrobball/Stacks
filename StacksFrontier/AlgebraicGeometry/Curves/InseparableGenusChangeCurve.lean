@@ -81,7 +81,7 @@ points from the Cohen–Macaulayness of a regular scheme.
 @[expose] public noncomputable section
 
 open AlgebraicGeometry CategoryTheory HomogeneousLocalization
-open AlgebraicGeometry.ProjectiveSpectrum.Proj (idealOfClosedSubscheme chartFraction
+open _root_.Stacks.AlgebraicGeometry.ProjectiveSpectrum.Proj (idealOfClosedSubscheme chartFraction
   mem_idealOfClosedSubscheme chartFraction_mem_ker_app_of_mem_idealOfClosedSubscheme
   mem_idealOfClosedSubscheme_of_forall_chartFraction_mem_ker)
 open Stacks.RingTheory.HomogeneousQuotient (quotientGrading quotientMk)
@@ -298,7 +298,7 @@ curve, whose ideal of equations is `(F)` by
 `Stacks.Curves.InseparableGenus.idealOfClosedSubscheme_planeCubicEmbedding`. -/
 theorem isRegular_planeCubicCurve (k : Type u) [Field k] [ExpChar k 3] (a : k)
     (ha : ∀ b : k, b ^ 3 ≠ a) :
-    IsRegular (planeCubicCurve k a) :=
+    AlgebraicGeometry.IsRegular (planeCubicCurve k a) :=
   isRegular_of_idealOfClosedSubscheme_eq_span a ha (planeCubicEmbedding k a)
     (idealOfClosedSubscheme_planeCubicEmbedding k a)
 

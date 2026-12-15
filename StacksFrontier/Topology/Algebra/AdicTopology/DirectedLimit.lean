@@ -30,6 +30,7 @@ the maps of the sequence between them.  The arguments here replace "take the lar
 many indices" by directedness and "step up one index at a time" by a single comparison.
 -/
 
+namespace Stacks
 @[expose] public section
 
 namespace TopologicalRing
@@ -145,7 +146,7 @@ a projection is topologically nilpotent: to kill the component at an index `j`, 
 index where the element already vanishes inside a common upper bound `k`, where local nilpotency of
 the kernel of the transition map provides a power of the element vanishing at `k`, hence at `j`. -/
 theorem isTopologicallyNilpotent_of_mem_ker [Nonempty I] [IsDirected I (· ≤ ·)]
-    (hnil : ∀ ⦃i j : I⦄ (h : i ≤ j), (RingHom.ker (t h)).LocallyNilpotent) {i : I}
+    (hnil : ∀ ⦃i j : I⦄ (h : i ≤ j), (Stacks.Ideal.LocallyNilpotent (RingHom.ker (t h)))) {i : I}
     {a : DirectedLimit t} (ha : a ∈ RingHom.ker (proj t i)) : IsTopologicallyNilpotent a := by
   rw [IsTopologicallyNilpotent, Filter.tendsto_def]
   intro U hU
@@ -208,14 +209,14 @@ theorem completeSpace_and_t2Space [Nonempty I] [IsDirected I (· ≤ ·)] :
 /-- If the kernel of each transition map is locally nilpotent, the kernel of each projection is a
 weak ideal of definition. -/
 theorem isWeakIdealOfDefinition_ker [Nonempty I] [IsDirected I (· ≤ ·)]
-    (hnil : ∀ ⦃i j : I⦄ (h : i ≤ j), (RingHom.ker (t h)).LocallyNilpotent) (i : I) :
+    (hnil : ∀ ⦃i j : I⦄ (h : i ≤ j), (Stacks.Ideal.LocallyNilpotent (RingHom.ker (t h)))) (i : I) :
     TopologicalRing.IsWeakIdealOfDefinition (RingHom.ker (proj t i)) :=
   ⟨isOpen_ker t i, fun _ ha ↦ isTopologicallyNilpotent_of_mem_ker t hnil ha⟩
 
 /-- The inverse limit of a directed system of rings whose transition maps have locally nilpotent
 kernels is weakly admissible. -/
 theorem isWeaklyAdmissible [Nonempty I] [IsDirected I (· ≤ ·)]
-    (hnil : ∀ ⦃i j : I⦄ (h : i ≤ j), (RingHom.ker (t h)).LocallyNilpotent) :
+    (hnil : ∀ ⦃i j : I⦄ (h : i ≤ j), (Stacks.Ideal.LocallyNilpotent (RingHom.ker (t h)))) :
     TopologicalRing.IsWeaklyAdmissible (DirectedLimit t) :=
   ⟨⟨RingHom.ker (proj t (Classical.arbitrary I)),
       isWeakIdealOfDefinition_ker t hnil (Classical.arbitrary I)⟩,
@@ -226,3 +227,4 @@ end DirectedLimit
 end TopologicalRing
 
 end
+end Stacks

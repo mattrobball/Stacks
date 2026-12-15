@@ -178,6 +178,7 @@ cover `|X|`.
 * [Stacks Project, Tag 09RP](https://stacks.math.columbia.edu/tag/09RP)
 -/
 
+namespace Stacks
 attribute [local instance high]
   CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
   CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
@@ -187,7 +188,7 @@ attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsL
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite TopologicalSpace
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite _root_.TopologicalSpace
 open Stacks.Cohomology.SiteModules
 
 attribute [local instance] HasDerivedCategory.standard
@@ -203,6 +204,7 @@ sections from `Type u` to `Type (u + 1)` preserves quasi-coherence, kernels and 
 and that surjectivity on global sections descends along it. -/
 
 namespace SheafOfModules
+open scoped _root_.SheafOfModules
 
 variable {C : Type (u + 1)} [Category.{u} C] {J : GrothendieckTopology C}
     {R : Sheaf J RingCat.{u}}
@@ -228,8 +230,8 @@ theorem HasGlobalPresentation.ulift {M : SheafOfModules.{u} R}
 quasi-coherence are the same ones, because the lift is objectwise and therefore commutes with
 restriction to a slice of the site. -/
 theorem IsQuasicoherentOnSite.ulift {M : SheafOfModules.{u} R}
-    (h : M.IsQuasicoherentOnSite) :
-    (uliftForPresentation.{u + 1, u, u, u, u + 1} M).IsQuasicoherentOnSite where
+    (h : (IsQuasicoherentOnSite M)) :
+    (IsQuasicoherentOnSite (uliftForPresentation.{u + 1, u, u, u, u + 1} M)) where
   locally_hasGlobalPresentation V := by
     obtain ⟨I, Vs, f, hcov, hpres⟩ := h.locally_hasGlobalPresentation V
     exact ⟨I, Vs, f, hcov, fun i => (hpres i).ulift⟩
@@ -240,7 +242,7 @@ is. -/
 noncomputable def kerUliftForPresentationIso {M N : SheafOfModules.{u} R} (g : M ⟶ N) :
     (Submodule.ker (uliftForPresentationMap.{u + 1, u, u, u, u + 1} g)).toSheafOfModules ≅
       uliftForPresentation.{u + 1, u, u, u, u + 1} (Submodule.ker g).toSheafOfModules :=
-  (fullyFaithfulForget R).preimageIso
+  (_root_.SheafOfModules.fullyFaithfulForget R).preimageIso
     (PresheafOfModules.isoMk
       (fun _ => LinearEquiv.toModuleIso
         { toFun := fun x => ULift.up ⟨x.val.down, ULift.down_inj.2 x.property⟩
@@ -294,16 +296,16 @@ theorem uliftForPresentationSections_surjective {M : SheafOfModules.{u} R} :
 section `s` to the lift of its image under `g`. -/
 theorem sectionsMap_uliftForPresentationSections {M N : SheafOfModules.{u} R} (g : M ⟶ N)
     (s : M.sections) :
-    sectionsMap (uliftForPresentationMap.{u + 1, u, u, u, u + 1} g)
+    _root_.SheafOfModules.sectionsMap (uliftForPresentationMap.{u + 1, u, u, u, u + 1} g)
         (uliftForPresentationSections s) =
-      uliftForPresentationSections (sectionsMap g s) :=
+      uliftForPresentationSections (_root_.SheafOfModules.sectionsMap g s) :=
   PresheafOfModules.sections_ext _ _ fun _ => rfl
 
 /-- **Surjectivity on global sections descends from the universe lift.** -/
 theorem surjective_sectionsMap_of_ulift {M N : SheafOfModules.{u} R} (g : M ⟶ N)
     (h : Function.Surjective
-      (sectionsMap (uliftForPresentationMap.{u + 1, u, u, u, u + 1} g))) :
-    Function.Surjective (sectionsMap g) := by
+      (_root_.SheafOfModules.sectionsMap (uliftForPresentationMap.{u + 1, u, u, u, u + 1} g))) :
+    Function.Surjective (_root_.SheafOfModules.sectionsMap g) := by
   intro t
   obtain ⟨s', hs'⟩ := h (uliftForPresentationSections t)
   obtain ⟨s, rfl⟩ := uliftForPresentationSections_surjective s'
@@ -317,7 +319,7 @@ sections and the comparison is the identity on underlying sections. -/
 noncomputable def kerIotaCompIso {M P : SheafOfModules.{u} R} (N : M.Submodule) (h : M ⟶ P) :
     (Submodule.ker (N.ι ≫ h)).toSheafOfModules ≅
       (N ⊓ Submodule.ker h).toSheafOfModules :=
-  (fullyFaithfulForget R).preimageIso
+  (_root_.SheafOfModules.fullyFaithfulForget R).preimageIso
     (PresheafOfModules.isoMk
       (fun X => LinearEquiv.toModuleIso
         { toFun := fun x => ⟨x.val.val, x.val.property, x.property⟩
@@ -331,6 +333,7 @@ noncomputable def kerIotaCompIso {M P : SheafOfModules.{u} R} (N : M.Submodule) 
 end SheafOfModules
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-! ### Comaximality on an affine scheme -/
 
@@ -340,23 +343,23 @@ intersection of the two sets, so `1` is a sum `a + b` with `a` vanishing on the 
 `b` on the second; then `a - 1 = -b` vanishes on the second. -/
 @[stacks 07V1 "the conclusion for an affine scheme, with the two closed subsets taken in the \
 scheme rather than in the points of an algebraic space"]
-theorem exists_sub_one_mem_vanishingIdeal_of_disjoint (X : Scheme.{u}) [IsAffine X]
+theorem exists_sub_one_mem_vanishingIdeal_of_disjoint (X : AlgebraicGeometry.Scheme.{u}) [AlgebraicGeometry.IsAffine X]
     {T₀ T₁ : Set X} (hT₀ : IsClosed T₀) (hT₁ : IsClosed T₁) (hdisj : Disjoint T₀ T₁) :
     ∃ a : Γ(X, ⊤), T₀ ⊆ X.zeroLocus {a} ∧ T₁ ⊆ X.zeroLocus {a - 1} := by
   classical
-  set I₀ := Scheme.IdealSheafData.vanishingIdeal (⟨T₀, hT₀⟩ : Closeds X) with hI₀
-  set I₁ := Scheme.IdealSheafData.vanishingIdeal (⟨T₁, hT₁⟩ : Closeds X) with hI₁
+  set I₀ := AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal (⟨T₀, hT₀⟩ : Closeds X) with hI₀
+  set I₁ := AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal (⟨T₁, hT₁⟩ : Closeds X) with hI₁
   have hs₀ : ((I₀.support : Closeds X) : Set X) = T₀ := by rw [hI₀]; rfl
   have hs₁ : ((I₁.support : Closeds X) : Set X) = T₁ := by rw [hI₁]; rfl
   have hsup : I₀ ⊔ I₁ = ⊤ := by
-    rw [← Scheme.IdealSheafData.support_eq_bot_iff, Scheme.IdealSheafData.support_sup]
+    rw [← AlgebraicGeometry.Scheme.IdealSheafData.support_eq_bot_iff, AlgebraicGeometry.Scheme.IdealSheafData.support_sup]
     refine SetLike.coe_injective ?_
     rw [Closeds.coe_inf, hs₀, hs₁]
     exact hdisj.inter_eq
-  let U : X.affineOpens := ⟨⊤, isAffineOpen_top X⟩
+  let U : X.affineOpens := ⟨⊤, AlgebraicGeometry.isAffineOpen_top X⟩
   have htop : I₀.ideal U ⊔ I₁.ideal U = ⊤ := by
     have h := congrArg (fun I : X.IdealSheafData => I.ideal U) hsup
-    rw [Scheme.IdealSheafData.ideal_sup] at h
+    rw [AlgebraicGeometry.Scheme.IdealSheafData.ideal_sup] at h
     simpa using h
   obtain ⟨a, ha, b, hb, hab⟩ :=
     Submodule.mem_sup.1 (htop ▸ Submodule.mem_top : (1 : Γ(X, U.val)) ∈ _)
@@ -364,9 +367,9 @@ theorem exists_sub_one_mem_vanishingIdeal_of_disjoint (X : Scheme.{u}) [IsAffine
       ∀ f ∈ I.ideal U, T ⊆ X.zeroLocus {f} := by
     intro I T hT f hf x hx
     have hxs : x ∈ I.support := by rwa [← SetLike.mem_coe, hT]
-    have hz := (Scheme.IdealSheafData.mem_support_iff_of_mem (U := U) (Set.mem_univ x)).1 hxs
-    simp only [Scheme.mem_zeroLocus_iff, Set.mem_singleton_iff, forall_eq]
-    exact (Scheme.mem_zeroLocus_iff X _ x).1 hz f hf
+    have hz := (AlgebraicGeometry.Scheme.IdealSheafData.mem_support_iff_of_mem (U := U) (Set.mem_univ x)).1 hxs
+    simp only [AlgebraicGeometry.Scheme.mem_zeroLocus_iff, Set.mem_singleton_iff, forall_eq]
+    exact (AlgebraicGeometry.Scheme.mem_zeroLocus_iff X _ x).1 hz f hf
   refine ⟨a, key I₀ T₀ hs₀ a ha, key I₁ T₁ hs₁ (a - 1) ?_⟩
   rw [show a - 1 = -b by rw [← hab]; ring]
   exact neg_mem hb
@@ -378,7 +381,7 @@ idempotent global function.** The subset and its complement are disjoint opens c
 scheme, so the sections `1` and `0` on them are compatible and glue; the glued function is
 idempotent and has the subset as its basic open because both can be checked on each of the two
 pieces. -/
-theorem exists_isIdempotentElem_basicOpen_eq (X : Scheme.{u}) (U : X.Opens)
+theorem exists_isIdempotentElem_basicOpen_eq (X : AlgebraicGeometry.Scheme.{u}) (U : X.Opens)
     (hU : IsClosed (U : Set X)) :
     ∃ e : Γ(X, ⊤), IsIdempotentElem e ∧ X.basicOpen e = U := by
   classical
@@ -421,7 +424,7 @@ theorem exists_isIdempotentElem_basicOpen_eq (X : Scheme.{u}) (U : X.Opens)
     · rw [map_mul, he false, hsf]; exact mul_zero _
     · rw [map_mul, he true, hst]; exact mul_one _
   · have hres : ∀ b, X.basicOpen (X.sheaf.obj.map (iUV b).op e) = W b ⊓ X.basicOpen e :=
-      fun b => Scheme.basicOpen_res (X := X) e (iUV b).op
+      fun b => AlgebraicGeometry.Scheme.basicOpen_res (X := X) e (iUV b).op
     have h₁ : U = W true ⊓ X.basicOpen e := by
       rw [← hres true, he true, hst, X.basicOpen_one (U := U)]
     have h₂ : (⊥ : X.Opens) = W false ⊓ X.basicOpen e := by
@@ -435,7 +438,7 @@ namespace Space
 
 /-! ### The vanishing locus of a global function, read on the charts -/
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     (F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u)
 
 /-- **A set of points lies in the vanishing locus of a global function exactly when the
@@ -474,7 +477,7 @@ theorem epi_ι_comp_structureProjection
     (W₀ W₁ : ClosedSubspaces B S hS X.obj) (Uc : SmallEtale B S hS X.obj)
     (hsurj : IsSurjective B S hS Uc.obj.hom)
     (hcom : ∀ A : SmallEtale B S hS X.obj,
-      IsAffine ((BigFppfOver.toScheme B S hS).obj ((SmallEtale.toOver B S hS X.obj).obj A)) →
+      AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj ((SmallEtale.toOver B S hS X.obj).obj A)) →
       (A ⟶ Uc) →
       definingIdealAt B S hS X W₀ (op A) ⊔ definingIdealAt B S hS X W₁ (op A) = ⊤) :
     Epi ((definingIdealSheaf B S hS X W₀).ι ≫ structureProjection B S hS X W₁) := by
@@ -534,8 +537,8 @@ theorem isQuasicoherentOnSite_ker_ι_comp_structureProjection
     (W₀ W₁ W : ClosedSubspaces B S hS X.obj)
     (hinf : definingIdealSheaf B S hS X W₀ ⊓ definingIdealSheaf B S hS X W₁ =
       definingIdealSheaf B S hS X W) :
-    (SheafOfModules.Submodule.ker ((definingIdealSheaf B S hS X W₀).ι ≫
-      structureProjection B S hS X W₁)).toSheafOfModules.IsQuasicoherentOnSite := by
+    (Stacks.SheafOfModules.IsQuasicoherentOnSite (SheafOfModules.Submodule.ker ((definingIdealSheaf B S hS X W₀).ι ≫
+      structureProjection B S hS X W₁)).toSheafOfModules) := by
   refine SheafOfModules.IsQuasicoherentOnSite.of_iso
     (SheafOfModules.kerIotaCompIso (definingIdealSheaf B S hS X W₀)
       (structureProjection B S hS X W₁)).symm ?_
@@ -572,7 +575,7 @@ theorem subset_compl_sectionSupport_of_forall_mem_definingIdealAt
   rw [← hr] at hb
   have hz : ((BigFppfOver.toScheme B S hS).map (W.property.2.rep.snd U.obj.hom)).appTop r = 0 := by
     have h := hmem (op U)
-    rw [definingIdealAt_eq_ker, Scheme.Γ_map_op] at h
+    rw [definingIdealAt_eq_ker, AlgebraicGeometry.Scheme.Γ_map_op] at h
     rwa [hr]
   have hprange : p ∈ (pointsEquivScheme B S hS U.obj.left).symm ''
       Set.range ((BigFppfOver.toScheme B S hS).map (W.property.2.rep.snd U.obj.hom)).base := by
@@ -582,8 +585,8 @@ theorem subset_compl_sectionSupport_of_forall_mem_definingIdealAt
   rw [pointsToScheme_pointsEquivScheme_symm] at hb
   have hb' : z ∈ ((BigFppfOver.toScheme B S hS).map (W.property.2.rep.snd U.obj.hom)) ⁻¹ᵁ
       (((BigFppfOver.toScheme B S hS).obj U.obj.left).basicOpen r) := hb
-  rw [Scheme.preimage_basicOpen_top, hz,
-    Scheme.basicOpen_zero _ (⊤ : ((BigFppfOver.toScheme B S hS).obj
+  rw [AlgebraicGeometry.Scheme.preimage_basicOpen_top, hz,
+    AlgebraicGeometry.Scheme.basicOpen_zero _ (⊤ : ((BigFppfOver.toScheme B S hS).obj
       (W.property.2.rep.pullback U.obj.hom)).Opens)] at hb'
   exact hb'
 
@@ -602,7 +605,7 @@ sections. -/
 theorem epi_globalSections_map_of_shortExact
     {Q : ShortComplex (Modules.{u, max (u + 1) m} T.site T.base T.containsBase
       T.space.obj T.space.property)}
-    (hQ : Q.ShortExact) (h₁ : Q.X₁.IsQuasicoherentOnSite) :
+    (hQ : Q.ShortExact) (h₁ : (Stacks.SheafOfModules.IsQuasicoherentOnSite Q.X₁)) :
     Epi ((globalSectionsFunctor.{u + 1, u, u, max (u + 1) m}
       (structureRingSheaf T.site T.base T.containsBase T.space)).map Q.g) := by
   have hs : HasSheafify (SmallEtale.topology T.site T.base T.containsBase T.space.obj)
@@ -621,7 +624,7 @@ the second. -/
 theorem surjective_sectionsMap_of_shortExact
     {Q : ShortComplex (Modules.{u, max (u + 1) m} T.site T.base T.containsBase
       T.space.obj T.space.property)}
-    (hQ : Q.ShortExact) (h₁ : Q.X₁.IsQuasicoherentOnSite) :
+    (hQ : Q.ShortExact) (h₁ : (Stacks.SheafOfModules.IsQuasicoherentOnSite Q.X₁)) :
     Function.Surjective (SheafOfModules.sectionsMap Q.g) :=
   (ModuleCat.epi_iff_surjective _).1 (T.epi_globalSections_map_of_shortExact hQ h₁)
 
@@ -647,7 +650,7 @@ theorem surjective_sectionsMap_of_epi
     {M N : Modules.{u, u} T'.site T'.base T'.containsBase T'.space.obj T'.space.property}
     (g : M ⟶ N)
     (hg : Epi g)
-    (hker : (SheafOfModules.Submodule.ker g).toSheafOfModules.IsQuasicoherentOnSite) :
+    (hker : (Stacks.SheafOfModules.IsQuasicoherentOnSite (SheafOfModules.Submodule.ker g).toSheafOfModules)) :
     Function.Surjective (SheafOfModules.sectionsMap g) := by
   refine SheafOfModules.surjective_sectionsMap_of_ulift g ?_
   have hs : HasSheafify
@@ -708,7 +711,7 @@ theorem exists_mem_definingIdealAt_and_sub_one_mem
     (Uc : SmallEtale T'.site T'.base T'.containsBase T'.space.obj)
     (hsurj : IsSurjective T'.site T'.base T'.containsBase Uc.obj.hom)
     (hcom : ∀ A : SmallEtale T'.site T'.base T'.containsBase T'.space.obj,
-      IsAffine ((BigFppfOver.toScheme T'.site T'.base T'.containsBase).obj
+      AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme T'.site T'.base T'.containsBase).obj
         ((SmallEtale.toOver T'.site T'.base T'.containsBase T'.space.obj).obj A)) →
       (A ⟶ Uc) →
       definingIdealAt T'.site T'.base T'.containsBase T'.space W₀ (op A) ⊔
@@ -716,7 +719,7 @@ theorem exists_mem_definingIdealAt_and_sub_one_mem
     (hinf : definingIdealSheaf T'.site T'.base T'.containsBase T'.space W₀ ⊓
         definingIdealSheaf T'.site T'.base T'.containsBase T'.space W₁ =
       definingIdealSheaf T'.site T'.base T'.containsBase T'.space W) :
-    ∃ a : _root_.AlgebraicGeometry.Space.globalFunctions
+    ∃ a : Space.globalFunctions
         T'.site T'.base T'.containsBase T'.space.obj,
       (∀ V : (SmallEtale T'.site T'.base T'.containsBase T'.space.obj)ᵒᵖ,
         a.val V ∈ definingIdealAt T'.site T'.base T'.containsBase T'.space W₀ V) ∧
@@ -780,11 +783,11 @@ module universe"]
 theorem exists_subset_compl_sectionSupport_of_disjoint
     {Z₀ Z₁ : Set (points T'.site T'.base T'.containsBase T'.space.obj)}
     (hZ₀ : IsClosed Z₀) (hZ₁ : IsClosed Z₁) (hdisj : Disjoint Z₀ Z₁) :
-    ∃ a : _root_.AlgebraicGeometry.Space.globalFunctions
+    ∃ a : Space.globalFunctions
         T'.site T'.base T'.containsBase T'.space.obj,
-      Z₀ ⊆ (_root_.AlgebraicGeometry.Space.sectionSupport
+      Z₀ ⊆ (sectionSupport
           T'.site T'.base T'.containsBase T'.space.obj a)ᶜ ∧
-        Z₁ ⊆ (_root_.AlgebraicGeometry.Space.sectionSupport
+        Z₁ ⊆ (sectionSupport
           T'.site T'.base T'.containsBase T'.space.obj (a - 1))ᶜ := by
   let R : ∀ Z : Set (points T'.site T'.base T'.containsBase T'.space.obj), IsClosed Z →
       ClosedSubspaces T'.site T'.base T'.containsBase T'.space.obj := fun Z hZ =>
@@ -822,3 +825,4 @@ end Space
 end AlgebraicGeometry
 
 end
+end Stacks

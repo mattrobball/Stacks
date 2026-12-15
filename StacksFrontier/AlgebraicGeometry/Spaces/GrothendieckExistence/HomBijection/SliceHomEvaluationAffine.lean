@@ -23,13 +23,15 @@ the small étale site at `X` identifies the morphisms `G|_X ⟶ G'|_X` of the re
 * `AlgebraicGeometry.Space.C1573.bijective_sliceHomEvaluation`: the identification.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory Opposite
+open _root_.CategoryTheory Opposite
 
 universe u v w
 
 namespace SheafOfModules.C1573
+open scoped _root_.SheafOfModules
 
 variable {C : Type v} [Category.{w} C] {J : GrothendieckTopology C} {R : Sheaf J RingCat.{u}}
 
@@ -62,25 +64,27 @@ theorem bijective_val_app_of_iso {P P' Q Q' : SheafOfModules.{u} R} (e₁ : P �
 end SheafOfModules.C1573
 
 namespace AlgebraicGeometry.Scheme.Modules.C1573
+open scoped _root_.AlgebraicGeometry _root_.AlgebraicGeometry.Scheme _root_.AlgebraicGeometry.Scheme.Modules
 
 /-- On an affine scheme, a morphism of quasi-coherent modules is determined by, and can be built
 from, the map of global sections of its pullback along an endomorphism equal to the identity. -/
-theorem bijective_pullback_map_val_app_top_of_eq_id {Y : Scheme.{u}} [IsAffine Y] (h : Y ⟶ Y)
+theorem bijective_pullback_map_val_app_top_of_eq_id {Y : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsAffine Y] (h : Y ⟶ Y)
     (hh : h = 𝟙 Y) (M N : Y.Modules) [M.IsQuasicoherent] :
-    Function.Bijective fun φ : M ⟶ N => ((Scheme.Modules.pullback h).map φ).val.app (op ⊤) := by
+    Function.Bijective fun φ : M ⟶ N => ((AlgebraicGeometry.Scheme.Modules.pullback h).map φ).val.app (op ⊤) := by
   subst hh
   have hb : Function.Bijective fun φ : M ⟶ N => φ.val.app (op ⊤) :=
     ModuleCat.homEquiv.symm.bijective.comp (Stacks.Algebraization.sectionsTop_bijective M N)
-  let e := Scheme.Modules.pullbackId Y
-  have : (Scheme.Modules.pullback (𝟙 Y)).IsEquivalence := Functor.isEquivalence_of_iso e.symm
+  let e := AlgebraicGeometry.Scheme.Modules.pullbackId Y
+  have : (AlgebraicGeometry.Scheme.Modules.pullback (𝟙 Y)).IsEquivalence := Functor.isEquivalence_of_iso e.symm
   exact (SheafOfModules.C1573.bijective_val_app_of_iso (e.app M) (e.app N) _ hb).comp
     ((Functor.FullyFaithful.ofFullyFaithful _).map_bijective M N)
 
 end AlgebraicGeometry.Scheme.Modules.C1573
 
 namespace AlgebraicGeometry.Space.C1573
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     (F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u) (hF : IsAlgebraicSpace B S hS F)
 
 /-- Evaluation of a morphism of restrictions to the slice at `X` on the terminal object of the
@@ -93,7 +97,7 @@ def sliceHomEvaluation (X : (smallEtaleRingedSite B S hS F hF).C)
 /-- Evaluation on the terminal object of the slice at an affine chart is bijective on morphisms
 of associated modules. -/
 theorem bijective_val_app_sliceAssociatedModule (X : SmallEtale B S hS F)
-    [IsAffine (chartScheme X)] {M N : (chartScheme X).Modules} [M.IsQuasicoherent]
+    [AlgebraicGeometry.IsAffine (chartScheme X)] {M N : (chartScheme X).Modules} [M.IsQuasicoherent]
     [N.IsQuasicoherent]
     (hM : Presheaf.IsSheaf ((SmallEtale.topology B S hS F).over X)
       (Stacks.Sites.associatedPresheaf (chartScheme X) M (SmallEtale.sliceToOver B S hS F X)))
@@ -103,8 +107,8 @@ theorem bijective_val_app_sliceAssociatedModule (X : SmallEtale B S hS F)
         SmallEtale.sliceAssociatedModule B S hS F hF X N hN =>
       α.val.app (op (CategoryTheory.Over.mk (𝟙 X))) := by
   have hff := SmallEtale.bijective_associatedModuleMap_slice B S hS F hF X (M := M) (N := N) hN
-  have : IsAffine ((SmallEtale.sliceToOver B S hS F X).obj (Over.mk (𝟙 X))).left :=
-    show IsAffine (chartScheme X) from inferInstance
+  have : AlgebraicGeometry.IsAffine ((SmallEtale.sliceToOver B S hS F X).obj (Over.mk (𝟙 X))).left :=
+    show AlgebraicGeometry.IsAffine (chartScheme X) from inferInstance
   have hpb := @Scheme.Modules.C1573.bijective_pullback_map_val_app_top_of_eq_id _ this
     ((SmallEtale.sliceToOver B S hS F X).obj (Over.mk (𝟙 X))).hom
     (SmallEtale.sliceToOver_obj_mk_id_hom B S hS F X) M N ‹_›
@@ -122,8 +126,8 @@ theorem bijective_val_app_sliceAssociatedModule (X : SmallEtale B S hS F)
 the slice is a bijection from the morphisms `G|_X ⟶ G'|_X` of quasi-coherent modules to the
 `𝒪_F(X)`-linear maps `G(X) ⟶ G'(X)`. -/
 theorem bijective_sliceHomEvaluation (X : SmallEtale B S hS F)
-    (hX : IsAffine (chartScheme X)) {G G' : Modules.{u, u} B S hS F hF}
-    (hG : G.IsQuasicoherentOnSite) (hG' : G'.IsQuasicoherentOnSite) :
+    (hX : AlgebraicGeometry.IsAffine (chartScheme X)) {G G' : Modules.{u, u} B S hS F hF}
+    (hG : (Stacks.SheafOfModules.IsQuasicoherentOnSite G)) (hG' : (Stacks.SheafOfModules.IsQuasicoherentOnSite G')) :
     Function.Bijective (sliceHomEvaluation B S hS F hF X (G := G) (G' := G')) := by
   obtain ⟨M, hM, hMs, ⟨eM⟩⟩ :=
     exists_sliceAssociatedModule_iso_of_isQuasicoherentOnSite B S hS ⟨F, hF⟩ X G hG hX
@@ -131,7 +135,7 @@ theorem bijective_sliceHomEvaluation (X : SmallEtale B S hS F)
     exists_sliceAssociatedModule_iso_of_isQuasicoherentOnSite B S hS ⟨F, hF⟩ X G' hG' hX
   have := hM
   have := hN
-  have : IsAffine (chartScheme X) := hX
+  have : AlgebraicGeometry.IsAffine (chartScheme X) := hX
   have h := SheafOfModules.C1573.bijective_val_app_of_iso eM eN _
     (bijective_val_app_sliceAssociatedModule B S hS F hF X hMs hNs)
   exact ModuleCat.homEquiv.bijective.comp h
@@ -139,3 +143,4 @@ theorem bijective_sliceHomEvaluation (X : SmallEtale B S hS F)
 end AlgebraicGeometry.Space.C1573
 
 end
+end Stacks

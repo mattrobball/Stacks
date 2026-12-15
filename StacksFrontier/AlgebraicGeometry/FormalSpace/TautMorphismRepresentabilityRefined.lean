@@ -21,15 +21,17 @@ taut continuous homomorphisms of countably indexed weakly admissible topological
   three forms, with representability of `f` by algebraic spaces.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 namespace AlgebraicGeometry.FormalSpace
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-! ### Composing the coverings of condition (2) into a covering of the source -/
 
@@ -63,7 +65,7 @@ Stacks 0AN5 and between charts and `f` through Stacks 0AN4. -/
 theorem isTaut_tfae_isRepresentableByAlgebraicSpaces' {X Y : FppfSheaf B S hS} (f : X ⟶ Y)
     (hX : IsLocallyCountablyIndexed B S hS X) (hY : IsLocallyCountablyIndexed B S hS Y)
     (h0AJ3 : ∀ (V : FppfSheaf B S hS) (v : V ⟶ Y), IsAffineFormalAlgebraicSpace B S hS V →
-      IsRepresentableEtale B S hS v → IsFormalAlgebraicSpace B S hS (pullback v f))
+      IsRepresentableEtale B S hS v → IsFormalAlgebraicSpace B S hS (Limits.pullback v f))
     (h0AN5 : ∀ {U V : FppfSheaf B S hS} (t : U ⟶ V),
       IsAffineFormalAlgebraicSpace B S hS U → IsAffineFormalAlgebraicSpace B S hS V →
       IsCountablyIndexed B S hS U → IsCountablyIndexed B S hS V →
@@ -107,3 +109,4 @@ theorem isTaut_tfae_isRepresentableByAlgebraicSpaces' {X Y : FppfSheaf B S hS} (
 end AlgebraicGeometry.FormalSpace
 
 end
+end Stacks

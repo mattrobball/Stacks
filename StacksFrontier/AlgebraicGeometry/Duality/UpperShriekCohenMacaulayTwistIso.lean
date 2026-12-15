@@ -19,7 +19,7 @@ on the base ([Stacks, Tag 0C10]).
 -- This file uses the locally small derived-category models below, which are not
 -- global instances (see `StacksFrontier.Homology.DerivedCategory.LocallySmall`):
 -- `D(𝒪_X)` for a scheme.
-attribute [local instance] AlgebraicGeometry.Scheme.Modules.hasDerivedCategory
+attribute [local instance] Stacks.AlgebraicGeometry.Scheme.Modules.hasDerivedCategory
 
 @[expose] public noncomputable section
 
@@ -31,13 +31,13 @@ namespace Stacks.Duality
 
 open DerivedPushforward
 
-variable {S : Scheme.{u}} [IsNoetherian S] {X Y : FTS S} (f : X ⟶ Y)
-  (j : CompactificationOf (Over.mk f.left))
+variable {S : Scheme.{u}} [AlgebraicGeometry.IsNoetherian S] {X Y : AlgebraicGeometry.FTS S} (f : X ⟶ Y)
+  (j : AlgebraicGeometry.CompactificationOf (Over.mk f.left))
 
 /-- A Cohen–Macaulay morphism of `FTS S` is perfect. -/
 theorem perfect_of_isCohenMacaulay
-    (hCM : f.left.IsCohenMacaulay (isLocallyNoetherian_fiber_left f)) : Perfect f.left := by
-  have h := (isCohenMacaulay_iff_flat_and_fibers f.left (isLocallyNoetherian_fiber_left f)).mp hCM
+    (hCM : (AlgebraicGeometry.Scheme.Hom.IsCohenMacaulay f.left (isLocallyNoetherian_fiber_left f))) : AlgebraicGeometry.Perfect f.left := by
+  have h := (AlgebraicGeometry.isCohenMacaulay_iff_flat_and_fibers f.left (isLocallyNoetherian_fiber_left f)).mp hCM
   have : Flat f.left := h.1
   have := locallyOfFinitePresentation_left f
   infer_instance
@@ -45,7 +45,7 @@ theorem perfect_of_isCohenMacaulay
 /-- For a Cohen–Macaulay morphism, the canonical comparison `μ_{f,K}` of Tag 0B6U is an
 isomorphism for bounded below `K`. -/
 private def upperShriekCompareWithPullbackIsoOfCohenMacaulay
-    (hCM : f.left.IsCohenMacaulay (isLocallyNoetherian_fiber_left f))
+    (hCM : (AlgebraicGeometry.Scheme.Hom.IsCohenMacaulay f.left (isLocallyNoetherian_fiber_left f)))
     (K : quasiCoherentDerivedCategory Y.left) (hK : DerivedCategoryB.IsBoundedBelow K.obj) :=
   have := perfect_of_isCohenMacaulay f hCM
   have := isIso_upperShriekCompareWithPullback f j K hK
@@ -56,7 +56,7 @@ private def upperShriekCompareWithPullbackIsoOfCohenMacaulay
 `f^!K ≅ Lf^*K ⊗ᴸ ω_{X/Y}[d]`, through `μ_{f,K}` of Tag 0B6U. -/
 @[stacks 0C10 "f^!K = Lf^*K (x) omega_{X/Y}[d] for K in D^+_QCoh"]
 theorem nonempty_upperShriek_iso_pullback_tensor_shift
-    (hCM : f.left.IsCohenMacaulay (isLocallyNoetherian_fiber_left f)) (d : ℕ)
+    (hCM : (AlgebraicGeometry.Scheme.Hom.IsCohenMacaulay f.left (isLocallyNoetherian_fiber_left f))) (d : ℕ)
     (hd : ∀ x : X.left,
       topologicalKrullDimAt (f.left.fiber (f.left x)) (f.left.asFiber x) = (d : WithBot ℕ∞))
     (K : quasiCoherentDerivedCategory Y.left) (hK : DerivedCategoryB.IsBoundedBelow K.obj) :
@@ -72,11 +72,11 @@ theorem nonempty_upperShriek_iso_pullback_tensor_shift
 `ω_X = πX^!ω_T`: `ω_X ≅ Lf^*ω_Y ⊗ᴸ ω_{X/Y}[d]`. -/
 @[stacks 0C10 "omega_X = Lf^* omega_Y (x) omega_{X/Y}[d]"]
 theorem nonempty_upperShriek_comp_iso_pullback_tensor_shift
-    (hCM : f.left.IsCohenMacaulay (isLocallyNoetherian_fiber_left f)) (d : ℕ)
+    (hCM : (AlgebraicGeometry.Scheme.Hom.IsCohenMacaulay f.left (isLocallyNoetherian_fiber_left f))) (d : ℕ)
     (hd : ∀ x : X.left,
       topologicalKrullDimAt (f.left.fiber (f.left x)) (f.left.asFiber x) = (d : WithBot ℕ∞))
-    {T : FTS S} (πY : Y ⟶ T) (πX : X ⟶ T) (hπ : f ≫ πY = πX)
-    (jY : CompactificationOf (Over.mk πY.left)) (jX : CompactificationOf (Over.mk πX.left))
+    {T : AlgebraicGeometry.FTS S} (πY : Y ⟶ T) (πX : X ⟶ T) (hπ : f ≫ πY = πX)
+    (jY : AlgebraicGeometry.CompactificationOf (Over.mk πY.left)) (jX : AlgebraicGeometry.CompactificationOf (Over.mk πX.left))
     (ωT : quasiCoherentDerivedCategory T.left) (hωT : DerivedCategoryB.IsBoundedBelow ωT.obj) :
     Nonempty ((upperShriek πX jX).obj ωT ≅
       ((quasiCoherentDerivedTensor X.left).obj
@@ -92,11 +92,11 @@ single degrees `m` and `m - d`, and their cohomology sheaves `ω_Y`, `ω_X` ther
 `ω_X ≅ f^*ω_Y ⊗ ω_{X/Y}`. (Connectedness and Cohen–Macaulayness of `X` are not needed.) -/
 @[stacks 0C10 "omega_X = f^* omega_Y (x) omega_{X/Y} for connected Cohen-Macaulay schemes"]
 theorem exists_homology_upperShriek_comp_iso_pullback_tensor
-    (hCM : f.left.IsCohenMacaulay (isLocallyNoetherian_fiber_left f)) (d : ℕ)
+    (hCM : (AlgebraicGeometry.Scheme.Hom.IsCohenMacaulay f.left (isLocallyNoetherian_fiber_left f))) (d : ℕ)
     (hd : ∀ x : X.left,
       topologicalKrullDimAt (f.left.fiber (f.left x)) (f.left.asFiber x) = (d : WithBot ℕ∞))
-    {T : FTS S} (πY : Y ⟶ T) (πX : X ⟶ T) (hπ : f ≫ πY = πX)
-    (jY : CompactificationOf (Over.mk πY.left)) (jX : CompactificationOf (Over.mk πX.left))
+    {T : AlgebraicGeometry.FTS S} (πY : Y ⟶ T) (πX : X ⟶ T) (hπ : f ≫ πY = πX)
+    (jY : AlgebraicGeometry.CompactificationOf (Over.mk πY.left)) (jX : AlgebraicGeometry.CompactificationOf (Over.mk πX.left))
     (ωT : quasiCoherentDerivedCategory T.left) (hωT : IsDualizingComplex ωT.obj)
     [ConnectedSpace Y.left] (hY : AlgebraicGeometry.IsCohenMacaulay Y.left) :
     ∃ m : ℤ,

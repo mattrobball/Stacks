@@ -74,9 +74,10 @@ common linear lift of an isomorphism of rank-one modules.
 * [Stacks Project, Tag 06IZ](https://stacks.math.columbia.edu/tag/06IZ)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 namespace Deformation
 
@@ -145,3 +146,4 @@ theorem finiteDimensional_tangentSpaceArtinian_of_artinianTangentSpace
 end Deformation
 
 end
+end Stacks

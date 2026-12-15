@@ -38,11 +38,12 @@ strictness of `I ⟶ I ⨿_A B` alone, monomorphy being derivable there from the
 filtration of `I`.
 -/
 
+namespace Stacks
 @[expose] public section
 
 universe w v u
 
-open CategoryTheory Limits Opposite HomologicalComplex
+open _root_.CategoryTheory Limits Opposite _root_.HomologicalComplex
 
 variable {𝒜 : Type u} [Category.{v} 𝒜] [Abelian 𝒜]
 
@@ -50,8 +51,9 @@ variable {𝒜 : Type u} [Category.{v} 𝒜] [Abelian 𝒜]
 section FilteredInjectiveExtension
 
 namespace CategoryTheory.FilteredObject.Extension
+open scoped _root_.CategoryTheory.FilteredObject
 
-open CategoryTheory Limits Opposite CategoryTheory.FilteredObject
+open CategoryTheory _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite CategoryTheory.FilteredObject _root_.CategoryTheory.FilteredObject
 
 section
 
@@ -86,7 +88,7 @@ variable {𝒜 : Type u} [Category.{v} 𝒜] [Abelian 𝒜] {A B I : FilteredObj
 /-- The map `A/F^iA ⟶ B/F^iB` induced by a morphism `u : A ⟶ B` of filtered objects. -/
 private noncomputable def coquotMap (u : A ⟶ B) (i : ℤᵒᵖ) :
     cokernel (A.filtration.ι.app i) ⟶ cokernel (B.filtration.ι.app i) :=
-  cokernel.desc _ (u.hom ≫ cokernel.π _) (by rw [← Hom.comm_assoc]; simp)
+  cokernel.desc _ (u.hom ≫ cokernel.π _) (by rw [← CategoryTheory.FilteredObject.Hom.comm_assoc]; simp)
 
 @[reassoc]
 private lemma π_coquotMap (u : A ⟶ B) (i : ℤᵒᵖ) :
@@ -96,7 +98,7 @@ private lemma π_coquotMap (u : A ⟶ B) (i : ℤᵒᵖ) :
 
 private lemma filtration_ι_comp_π (X : FilteredObject 𝒜 ℤᵒᵖ) {i j : ℤᵒᵖ} (φ : i ⟶ j) :
     X.filtration.ι.app i ≫ cokernel.π (X.filtration.ι.app j) = 0 := by
-  rw [← X.filtration.diagram_map_comp_ι_app φ, Category.assoc, cokernel.condition, comp_zero]
+  rw [← (Filtration.diagram_map_comp_ι_app X.filtration φ), Category.assoc, cokernel.condition, comp_zero]
 
 /-- The map `X/F^iX ⟶ X/F^jX` for `j ≤ i`. -/
 private noncomputable def coquotRes (X : FilteredObject 𝒜 ℤᵒᵖ) {i j : ℤᵒᵖ} (φ : i ⟶ j) :
@@ -254,6 +256,7 @@ end
 end CategoryTheory.FilteredObject.Extension
 
 namespace CategoryTheory.FilteredObject
+open scoped _root_.CategoryTheory.FilteredObject
 
 open Extension in
 /-- **Stacks 05TR.** Let `𝒜` be an abelian category, let `u : A ⟶ B` be a strict morphism of
@@ -264,8 +267,8 @@ objects with `f = u ≫ g`. The source assumes `u` to be a strict monomorphism; 
 used, and is automatic on `Fil^f(𝒜)`. -/
 @[stacks 05TR]
 public theorem factors_of_isFilteredInjective {𝒜 : Type u} [Category.{v} 𝒜] [Abelian 𝒜]
-    {A B I : FilteredObject 𝒜 ℤᵒᵖ} (f : A ⟶ I) (u : A ⟶ B) [IsStrictHom u]
-    (hI : I.IsFilteredInjective) :
+    {A B I : FilteredObject 𝒜 ℤᵒᵖ} (f : A ⟶ I) (u : A ⟶ B) [CategoryTheory.FilteredObject.IsStrictHom u]
+    (hI : (IsFilteredInjective I)) :
     ∃ g : B ⟶ I, u ≫ g = f := by
   have := isStrictHom_pushoutInl f u
   have hsplit := isSplitMono_of_isFilteredInjective (pushoutInl f u) hI
@@ -277,3 +280,4 @@ end CategoryTheory.FilteredObject
 end FilteredInjectiveExtension
 
 end
+end Stacks

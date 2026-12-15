@@ -26,11 +26,13 @@ shape in which `Stacks.Sheaves.RingedToposModules.pullbackModulesCompIso` is def
 compares the conjugates of the two sides.
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 namespace CategoryTheory.Adjunction
+open scoped _root_.CategoryTheory.Adjunction
 
 /-- **Two presentations of the right adjoints give the same comparison of left adjoints.**  Let
 `ef`, `eg`, `efg` identify two presentations of the right adjoints of three adjunctions, and let
@@ -76,3 +78,4 @@ theorem leftAdjointUniq_ofNatIsoRight_comp_eq_symm
 end CategoryTheory.Adjunction
 
 end
+end Stacks

@@ -17,7 +17,7 @@ correspond under `f` and `e`.
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry TopologicalSpace Opposite
 open Stacks.AlgebraicGeometry.RelativeProjBridge Stacks.AlgebraicGeometry.RelativeProj
 open Stacks.AlgebraicGeometry.RelativeProjTwists
-open Stacks.RingedSpace RingedSpaceModuleAdjunction
+open Stacks.RingedSpace _root_.Stacks.RingedSpaceModuleAdjunction
 open scoped TensorProduct
 
 universe u
@@ -31,9 +31,9 @@ section ExteriorZero
 variable {X Y : RingedSpace.{u, u}} (f : X ⟶ Y)
   {K : _root_.SheafOfModules.{u} (structureRingSheaf Y)}
   {K' : _root_.SheafOfModules.{u} (structureRingSheaf X)}
-  (A : _root_.SheafOfModules.TensorExteriorSymmetricAlgebras (Opens.grothendieckTopology Y.carrier)
+  (A : SheafOfModules.TensorExteriorSymmetricAlgebras (Opens.grothendieckTopology Y.carrier)
     (Osharp := Y.sheaf) K)
-  (A' : _root_.SheafOfModules.TensorExteriorSymmetricAlgebras
+  (A' : SheafOfModules.TensorExteriorSymmetricAlgebras
     (Opens.grothendieckTopology X.carrier) (Osharp := X.sheaf) K')
   (l : (pullbackFunctor f).obj K ≅ K')
 
@@ -45,8 +45,8 @@ public theorem exteriorPieceZeroIsoUnit_pullback :
       (extPullbackIso f A A' l 0).hom ≫ A'.exteriorPieceZeroIsoUnit.hom := by
   refine Stacks.PullbackTensorCoherence.pullback_hom_ext f fun U x => ?_
   obtain ⟨r, hr⟩ := A.exists_exterior_eq_smul_one U x
-  refine (_root_.SheafOfModules.comp_val_app_apply _ _ _ _).trans ?_
-  refine Eq.trans ?_ (_root_.SheafOfModules.comp_val_app_apply _ _ _ _).symm
+  refine (Root.SheafOfModules.comp_val_app_apply _ _ _ _).trans ?_
+  refine Eq.trans ?_ (Root.SheafOfModules.comp_val_app_apply _ _ _ _).symm
   refine (congrArg ((Stacks.PullbackAlgebra.pullbackUnitIso f).hom.val.app _)
     (pullbackUnit_naturality f _ U x)).trans ?_
   refine (Stacks.PullbackAlgebra.pullbackUnitIso_hom_pullbackUnit f U _).trans ?_
@@ -80,7 +80,7 @@ public theorem tensorSheafLeftUnitor_pullback :
     (CategoryTheory.Sheaf.toRingCat (Opens.grothendieckTopology X) X.sheaf).property M U r m
   have h2 := Stacks.SheafOfModules.tensorSheafLeftUnitor_hom_val_app_tmul X'.sheaf.obj
     (CategoryTheory.Sheaf.toRingCat (Opens.grothendieckTopology X') X'.sheaf).property M'
-    ((opensMap f.toLRSHom.toShHom).op.obj U)
+    ((RingedSpaceModuleAdjunction.opensMap f.toLRSHom.toShHom).op.obj U)
     ((Stacks.PullbackAlgebra.pullbackUnitIso f.toLRSHom.toShHom).hom.val.app _
       (pullbackUnit f.toLRSHom.toShHom _ U r))
     (θ.hom.val.app _ (pullbackUnit f.toLRSHom.toShHom _ U m))
@@ -90,8 +90,8 @@ public theorem tensorSheafLeftUnitor_pullback :
     X.sheaf.obj (CategoryTheory.Sheaf.toRingCat (Opens.grothendieckTopology X) X.sheaf).property
       M).hom U ((PresheafOfModules.tensorSheafUnit (Osharp := X.toRingedSpace.sheaf)
         (_root_.SheafOfModules.unit (structureRingSheaf X.toRingedSpace)) M).app U (r ⊗ₜ m))
-  refine (_root_.SheafOfModules.comp_val_app_apply _ _ _ _).trans ?_
-  refine Eq.trans ?_ (_root_.SheafOfModules.comp_val_app_apply _ _ _ _).symm
+  refine (Root.SheafOfModules.comp_val_app_apply _ _ _ _).trans ?_
+  refine Eq.trans ?_ (Root.SheafOfModules.comp_val_app_apply _ _ _ _).symm
   refine (congrArg (θ.hom.val.app _) (h4.trans (congrArg (pullbackUnit f.toLRSHom.toShHom M U)
     h1))).trans ?_
   refine Eq.trans ?_ (congrArg (fun z => (Stacks.SheafOfModules.tensorSheafLeftUnitor X'.sheaf.obj
@@ -188,7 +188,7 @@ public theorem symHom_app_zero_pieceZeroIso (φ : E ⟶ E') :
     (Scheme.Modules.symmetricAlgebra S E) (Stacks.SymGraded.pieceZeroIso E)
     (Stacks.SymGraded.pieceZeroIso_hom_one E) U x
   subst hc
-  refine (_root_.SheafOfModules.comp_val_app_apply _ _ _ _).trans ?_
+  refine (Root.SheafOfModules.comp_val_app_apply _ _ _ _).trans ?_
   refine (congrArg ((Stacks.SymGraded.pieceZeroIso E').hom.val.app U).hom
     ((((symHom hfree hfree' φ).app 0).val.app U).hom.map_smul _ _)).trans ?_
   refine (((Stacks.SymGraded.pieceZeroIso E').hom.val.app U).hom.map_smul _ _).trans ?_
@@ -271,8 +271,8 @@ public theorem dualEvaluation_dualMap {N N' : X.Modules} (u : N' ⟶ N) :
       (J := Opens.grothendieckTopology X) (Osharp := X.sheaf)
       (f := 𝟙 (Stacks.AlgebraicGeometry.ReflexiveModules.dualSheaf N)) (g := u) (V := U) (x := φ)
       (y := x)
-  refine (_root_.SheafOfModules.comp_val_app_apply _ _ _ _).trans ?_
-  refine Eq.trans ?_ (_root_.SheafOfModules.comp_val_app_apply _ _ _ _).symm
+  refine (Root.SheafOfModules.comp_val_app_apply _ _ _ _).trans ?_
+  refine Eq.trans ?_ (Root.SheafOfModules.comp_val_app_apply _ _ _ _).symm
   refine ((congrArg (fun z => (dualEvaluation N').val.app U z) h1).trans
     (dualEvaluation_tensorSheafUnit N' U _ x)).trans ?_
   exact ((congrArg (fun z => (dualEvaluation N).val.app U z) h2).trans
@@ -371,8 +371,8 @@ public theorem tensorDualMap_naturality {A A' L L' : X.Modules} (u : A' ⟶ A) (
       (J := Opens.grothendieckTopology X) (Osharp := X.sheaf)
       (f := v) (g := Stacks.AlgebraicGeometry.ReflexiveModules.dualMap u) (V := U) (x := f)
       (y := lam)
-  refine (_root_.SheafOfModules.comp_val_app_apply _ _ _ _).trans ?_
-  refine Eq.trans ?_ (_root_.SheafOfModules.comp_val_app_apply _ _ _ _).symm
+  refine (Root.SheafOfModules.comp_val_app_apply _ _ _ _).trans ?_
+  refine Eq.trans ?_ (Root.SheafOfModules.comp_val_app_apply _ _ _ _).symm
   refine ((congrArg (fun z => (tensorDualMap A' L').val.app U z) h1).trans
     (tensorDualMap_tensorSheafUnit A' L' U _ _)).trans ?_
   refine Eq.trans ?_ (congrArg (fun z => (Stacks.SheafOfModules.sheafHomMapLeft X.toRingedSpace u ≫
@@ -418,7 +418,7 @@ public theorem sheafHomIsoTensorDual_naturality {A A' L L' : X.Modules}
 public theorem dualMap_eq_sheafHomMapLeft {F G : X.Modules} (u : F ⟶ G) :
     Stacks.AlgebraicGeometry.ReflexiveModules.dualMap u =
       Stacks.SheafOfModules.sheafHomMapLeft X.toRingedSpace
-        (B := SheafOfModules.unit (_root_.structureSheaf X.sheaf)) u := rfl
+        (B := SheafOfModules.unit (structureSheaf X.sheaf)) u := rfl
 
 /-- Precomposition in the sheaf-hom is contravariantly functorial. -/
 public theorem sheafHomMapLeft_comp {A A' A'' B : X.Modules} (f : A ⟶ A') (g : A' ⟶ A'') :
@@ -443,38 +443,38 @@ public theorem dualTensorIso_naturality_aux {G G' N N' : X.Modules}
     [AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFree.{u, u, u} G'] (a : G ≅ G')
     (b : N ≅ N') :
     ((Stacks.SheafOfModules.internalHomTensorIso X.toRingedSpace G N
-        (SheafOfModules.unit (_root_.structureSheaf X.sheaf))).hom ≫
+        (SheafOfModules.unit (structureSheaf X.sheaf))).hom ≫
       (sheafHomIsoTensorDual G (Stacks.SheafOfModules.sheafHomSpace X.toRingedSpace N
-        (SheafOfModules.unit (_root_.structureSheaf X.sheaf)))).hom) ≫
+        (SheafOfModules.unit (structureSheaf X.sheaf)))).hom) ≫
         tensorMap (Z := X.toRingedSpace)
           (A := Stacks.SheafOfModules.sheafHomSpace X.toRingedSpace N
-            (SheafOfModules.unit (_root_.structureSheaf X.sheaf)))
+            (SheafOfModules.unit (structureSheaf X.sheaf)))
           (A' := Stacks.SheafOfModules.sheafHomSpace X.toRingedSpace N'
-            (SheafOfModules.unit (_root_.structureSheaf X.sheaf)))
+            (SheafOfModules.unit (structureSheaf X.sheaf)))
           (B := Stacks.AlgebraicGeometry.ReflexiveModules.dualSheaf G)
           (B' := Stacks.AlgebraicGeometry.ReflexiveModules.dualSheaf G')
           (Stacks.SheafOfModules.sheafHomMapLeft X.toRingedSpace
-            (B := SheafOfModules.unit (_root_.structureSheaf X.sheaf)) b.inv)
+            (B := SheafOfModules.unit (structureSheaf X.sheaf)) b.inv)
           (Stacks.AlgebraicGeometry.ReflexiveModules.dualMap a.inv) =
       Stacks.SheafOfModules.sheafHomMapLeft X.toRingedSpace
-          (B := SheafOfModules.unit (_root_.structureSheaf X.sheaf))
+          (B := SheafOfModules.unit (structureSheaf X.sheaf))
           (tensorMap (Z := X.toRingedSpace) a.inv b.inv) ≫
         (Stacks.SheafOfModules.internalHomTensorIso X.toRingedSpace G' N'
-          (SheafOfModules.unit (_root_.structureSheaf X.sheaf))).hom ≫
+          (SheafOfModules.unit (structureSheaf X.sheaf))).hom ≫
         (sheafHomIsoTensorDual G' (Stacks.SheafOfModules.sheafHomSpace X.toRingedSpace N'
-          (SheafOfModules.unit (_root_.structureSheaf X.sheaf)))).hom := by
+          (SheafOfModules.unit (structureSheaf X.sheaf)))).hom := by
   have h1 := sheafHomIsoTensorDual_naturality
     (L := Stacks.SheafOfModules.sheafHomSpace X.toRingedSpace N
-      (SheafOfModules.unit (_root_.structureSheaf X.sheaf)))
+      (SheafOfModules.unit (structureSheaf X.sheaf)))
     (L' := Stacks.SheafOfModules.sheafHomSpace X.toRingedSpace N'
-      (SheafOfModules.unit (_root_.structureSheaf X.sheaf))) a.inv
+      (SheafOfModules.unit (structureSheaf X.sheaf))) a.inv
     (Stacks.SheafOfModules.sheafHomMapLeft X.toRingedSpace
-      (B := SheafOfModules.unit (_root_.structureSheaf X.sheaf)) b.inv)
+      (B := SheafOfModules.unit (structureSheaf X.sheaf)) b.inv)
   have h2 := Stacks.SheafOfModules.internalHomTensorIso_natural_left X.toRingedSpace
-    (G := N) (H := SheafOfModules.unit (_root_.structureSheaf X.sheaf)) a.inv
+    (G := N) (H := SheafOfModules.unit (structureSheaf X.sheaf)) a.inv
   have h3 := Stacks.SheafOfModules.internalHomTensorIso_natural_middle X.toRingedSpace
-    (F := G') (H := SheafOfModules.unit (_root_.structureSheaf X.sheaf)) b.inv
-  have h5 := (sheafHomMapLeft_comp (B := SheafOfModules.unit (_root_.structureSheaf X.sheaf))
+    (F := G') (H := SheafOfModules.unit (structureSheaf X.sheaf)) b.inv
+  have h5 := (sheafHomMapLeft_comp (B := SheafOfModules.unit (structureSheaf X.sheaf))
     (tensorMap (Z := X.toRingedSpace) (𝟙 G') b.inv)
     (tensorMap (Z := X.toRingedSpace) a.inv (𝟙 N))).trans
     (congrArg _ ((tensorMap_comp (Z := X.toRingedSpace)
@@ -638,12 +638,12 @@ public def topRowTargetMap (d : ℤ) : topRowTarget E hqE n d ⟶ topRowTarget E
 in `M`. -/
 public theorem higherDirectImagePullback_naturality (q : ℕ) {M M' : (bundle E hqE).Modules}
     (φ : M ⟶ M') :
-    ((bundlePushforward E hqE).rightDerivedPlus (q : ℤ)).map φ ≫
+    ((CategoryTheory.Functor.rightDerivedPlus (bundlePushforward E hqE) (q : ℤ))).map φ ≫
         higherDirectImagePullback (bundleMap hfree hfree' e) _ _
           (bundleMap_comp_toBase hfree hfree' e) (q : ℤ) M' =
       higherDirectImagePullback (bundleMap hfree hfree' e) _ _
           (bundleMap_comp_toBase hfree hfree' e) (q : ℤ) M ≫
-        ((bundlePushforward E' hqE').rightDerivedPlus (q : ℤ)).map
+        ((CategoryTheory.Functor.rightDerivedPlus (bundlePushforward E' hqE') (q : ℤ))).map
           ((Scheme.Modules.pullback (bundleMap hfree hfree' e)).map φ) := by
   have h1 := ((Stacks.DerivedIndexing.rightDerivedIso (bundlePushforward E hqE) q).inv.naturality φ)
   have h2 := directImageComparisonApp_naturality _ _
@@ -670,7 +670,7 @@ public theorem higherDirectImagePullback_rightDerivedIso (q : ℕ) {M : (bundle 
     (x : (Scheme.Modules.pullback (bundleMap hfree hfree' e)).obj M ⟶ M') :
     higherDirectImagePullback (bundleMap hfree hfree' e) _ _
         (bundleMap_comp_toBase hfree hfree' e) (q : ℤ) M ≫
-      ((bundlePushforward E' hqE').rightDerivedPlus (q : ℤ)).map x ≫
+      ((CategoryTheory.Functor.rightDerivedPlus (bundlePushforward E' hqE') (q : ℤ))).map x ≫
       ((Stacks.DerivedIndexing.rightDerivedIso (bundlePushforward E' hqE') q).app M').inv =
     ((Stacks.DerivedIndexing.rightDerivedIso (bundlePushforward E hqE) q).app M).inv ≫
       (bundleComparison (bundleMap hfree hfree' e) (bundleMap_comp_toBase hfree hfree' e) q M).hom ≫

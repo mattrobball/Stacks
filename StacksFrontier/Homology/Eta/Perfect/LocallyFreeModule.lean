@@ -36,6 +36,7 @@ décalage is not shown here to be free of any particular rank.
 * [Stacks Project, Tag 00NW](https://stacks.math.columbia.edu/tag/00NW)
 -/
 
+namespace Stacks
 @[expose] public section
 
 universe u
@@ -55,3 +56,4 @@ public theorem isFiniteLocallyFree_fetaTerm {A : Type u} [CommRing A] (C : Bound
 end EtaPow.LocallyFree
 
 end
+end Stacks

@@ -313,11 +313,11 @@ public instance essSurj_affineQuasicoherentPushforwardFunctor (S : Scheme.{u}) :
 `𝒪_S`-algebras. -/
 @[sga "3 I 4.2"]
 public noncomputable def affineQuasicoherentEquivalence (S : Scheme.{u}) :
-    (AffineOver S)ᵒᵖ ≌ QuasicoherentAlgebra S :=
+    (AlgebraicGeometry.AffineOver S)ᵒᵖ ≌ QuasicoherentAlgebra S :=
   equivalenceOfEssSurj S
 
 /-- Under the anti-equivalence, an object `X` affine over `S` corresponds to `f_* 𝒪_X`. -/
-public noncomputable def pushforwardIsoOfEquivalence (S : Scheme.{u}) (X : AffineOver S) :
+public noncomputable def pushforwardIsoOfEquivalence (S : Scheme.{u}) (X : AlgebraicGeometry.AffineOver S) :
     (IsQuasicoherentAlgebra S).ι.obj ((affineQuasicoherentEquivalence S).functor.obj (.op X)) ≅
       pushforwardAlgebra X.obj.hom :=
   Iso.refl _
@@ -325,12 +325,12 @@ public noncomputable def pushforwardIsoOfEquivalence (S : Scheme.{u}) (X : Affin
 /-- The identification of the anti-equivalence with pushforward of structure sheaves is natural:
 the anti-equivalence acts on a morphism over `S` by the canonical contravariant map on
 pushed-forward structure sheaves. -/
-public theorem pushforwardIsoOfEquivalence_naturality (S : Scheme.{u}) {X Y : AffineOver S}
+public theorem pushforwardIsoOfEquivalence_naturality (S : Scheme.{u}) {X Y : AlgebraicGeometry.AffineOver S}
     (f : X ⟶ Y) :
     (IsQuasicoherentAlgebra S).ι.map ((affineQuasicoherentEquivalence S).functor.map f.op) ≫
         (pushforwardIsoOfEquivalence S X).hom
       = (pushforwardIsoOfEquivalence S Y).hom ≫
-        pushforwardAlgebraMap ((IsAffineHomOver S).ι.map f) :=
+        pushforwardAlgebraMap ((AlgebraicGeometry.IsAffineHomOver S).ι.map f) :=
   Eq.trans (Category.comp_id _)
     (Eq.trans (pushforwardIso_rfl_naturality S f) (Category.id_comp _).symm)
 

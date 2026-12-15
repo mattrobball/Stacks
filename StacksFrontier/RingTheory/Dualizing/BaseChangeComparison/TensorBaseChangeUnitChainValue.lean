@@ -65,9 +65,10 @@ tensor complex of `K` and `L` to be K-flat; `hL` enters there and in
 * [Stacks Project, Tag 0GMT](https://stacks.math.columbia.edu/tag/0GMT)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Functor StacksDraft.DerivedHom
+open _root_.CategoryTheory _root_.CategoryTheory.Functor StacksDraft.DerivedHom
 open CochainComplex.DerivedTensor
 open CochainComplex.DerivedExtensionScalars
 
@@ -238,3 +239,4 @@ theorem tensorBaseChangeMor_eq_iff_unit_chain_value
 end Dualizing
 
 end
+end Stacks

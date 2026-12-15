@@ -72,13 +72,15 @@ separate statement above.
 * [Dmitri Orlov, *Derived categories of coherent sheaves and equivalences between them*]
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory Limits Pretriangulated
+open _root_.CategoryTheory Limits Pretriangulated
 
 universe v u
 
 namespace CategoryTheory.Triangulated
+open scoped _root_.CategoryTheory.Triangulated
 
 variable {D : Type u} [Category.{v} D] [HasZeroObject D] [HasShift D ℤ] [Preadditive D]
   [∀ n : ℤ, (shiftFunctor D n).Additive] [Pretriangulated D]
@@ -928,7 +930,7 @@ private lemma hom_eq_of_hom_shift_eq_zero
         Triangle.mk (S'.π i.succ) (S'.p i) (S'.δ i) :=
       Triangle.homMk _ _ (g' i.succ) (f i.succ) (g' i.castSucc) (hg' i.succ).symm (hg'p i) (hg'δ i)
     have key : (rotate D).map ((rotate D).map φ) = (rotate D).map ((rotate D).map ψ) := by
-      refine Triangle.hom_ext_of_hom₁_eq_of_hom₃_eq
+      refine Pretriangulated.Triangle.hom_ext_of_hom₁_eq_of_hom₃_eq
         (rot_of_distTriang _ (rot_of_distTriang _ (S.distinguished i)))
         (rot_of_distTriang _ (rot_of_distTriang _ (S'.distinguished i))) _ _ ih rfl
         (Or.inr (Or.inr (Or.inr (Or.inr ⟨?_, ?_⟩))))
@@ -1070,3 +1072,4 @@ end Map
 end CategoryTheory.Triangulated
 
 end
+end Stacks

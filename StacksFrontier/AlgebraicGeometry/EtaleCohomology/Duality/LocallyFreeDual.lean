@@ -79,7 +79,7 @@ theorem etaleModuleDualPairing_map (N : EtaleModules.{u, 0} Λ Y) {U V : Y.Etale
 /-- **The evaluation `N^∨ ⊗ N ⟶ Λ`**, `(α, n) ↦ α(n)`. -/
 def etaleModuleDualEvaluation (N : EtaleModules.{u, 0} Λ Y) :
     etaleModuleDual N ⊗ N ⟶ 𝟙_ (EtaleModules.{u, 0} Λ Y) :=
-  Sheaf.tensorDesc.{u + 1, u, u + 1, 0} (etaleModuleDualPairing N)
+  CategoryTheory.Sheaf.tensorDesc.{u + 1, u, u + 1, 0} (etaleModuleDualPairing N)
     (fun f a b => etaleModuleDualPairing_map N f a b)
 
 /-! ### The evaluation on fibres -/
@@ -100,7 +100,7 @@ theorem fiberPairing_etaleModuleDualEvaluation_germ (N : EtaleModules.{u, 0} Λ 
       unitEquiv (moduleFiber Λ Φ)
         (germ Φ x (𝟙_ (EtaleModules.{u, 0} Λ Y)) (etaleModuleDualPairing N (op U) α n)) :=
   congrArg (unitEquiv (moduleFiber Λ Φ))
-    (Sheaf.sheafFiber_tensorDesc_tmul Φ (etaleModuleDualPairing N)
+    (CategoryTheory.Sheaf.sheafFiber_tensorDesc_tmul Φ (etaleModuleDualPairing N)
       (fun f a b => etaleModuleDualPairing_map N f a b) U x α n)
 
 /-- The germ of the unit section attached to `r`. -/

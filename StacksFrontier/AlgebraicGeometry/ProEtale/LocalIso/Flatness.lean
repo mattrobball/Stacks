@@ -34,9 +34,11 @@ modules over the base, which imposes no size relation between the two.
 * [Stacks Project, Tag 096E](https://stacks.math.columbia.edu/tag/096E)
 -/
 
+namespace Stacks
 @[expose] public section
 
 namespace AlgebraicGeometry.ProEtale
+open scoped _root_.AlgebraicGeometry
 
 universe u v
 
@@ -73,3 +75,4 @@ theorem faithfullyFlat_of_comap_surjective_of_identifiesLocalRings
 end AlgebraicGeometry.ProEtale
 
 end
+end Stacks

@@ -46,16 +46,18 @@ canonical open of a finite support and that open as an object of the small étal
 * [Stacks Project, Tag 0F6S](https://stacks.math.columbia.edu/tag/0F6S)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u v
 
 namespace AlgebraicGeometry.SmallEtale
+open scoped _root_.AlgebraicGeometry
 
 variable (B : BigEtaleSite.{u}) {X' X Y : B.Scheme} (j : X' ⟶ X)
-  [IsOpenImmersion (B.inclusion.map j)]
+  [AlgebraicGeometry.IsOpenImmersion (B.inclusion.map j)]
 
 section Postcompose
 
@@ -65,7 +67,7 @@ of the small étale site of `X`. -/
 public def openPostcompose :
     SmallEtale B X'.obj X'.property ⥤ SmallEtale B X.obj X.property :=
   smallEtalePostcompose B X.obj X.property
-    ⟨Over.mk j, inferInstanceAs (Etale (B.inclusion.map j))⟩
+    ⟨Over.mk j, inferInstanceAs (AlgebraicGeometry.Etale (B.inclusion.map j))⟩
 
 /-- Post-composition with `j` is pointwise post-composition in the ambient slice categories. -/
 public theorem openPostcompose_comp_inclusion :
@@ -127,7 +129,7 @@ public theorem openPostcompose_coverPreserving :
     CoverPreserving (SmallEtale.topology B X'.obj X'.property)
       (SmallEtale.topology B X.obj X.property) (openPostcompose B j) :=
   smallEtalePostcompose_coverPreserving B X.obj X.property
-    ⟨Over.mk j, inferInstanceAs (Etale (B.inclusion.map j))⟩
+    ⟨Over.mk j, inferInstanceAs (AlgebraicGeometry.Etale (B.inclusion.map j))⟩
 
 /-- **Post-composition with an open immersion is continuous.** It therefore induces a direct
 image on abelian sheaves. -/
@@ -224,22 +226,22 @@ public def openBaseChangeHom (V : SmallEtale B Y.obj Y.property) :
 
 /-- The induced map on the étale base changes is an open immersion. -/
 public instance openBaseChangeHom_isOpenImmersion (V : SmallEtale B Y.obj Y.property) :
-    IsOpenImmersion (openBaseChangeHom B j f V) := by
+    AlgebraicGeometry.IsOpenImmersion (openBaseChangeHom B j f V) := by
   let e := (smallEtaleBaseChange_compIso B X' X Y j f).val
   have : IsIso ((SmallEtale.toScheme B X'.obj X'.property).map (e.inv.app V)) :=
     Functor.map_isIso _ _
-  have hfst : IsOpenImmersion
+  have hfst : AlgebraicGeometry.IsOpenImmersion
       (B.inclusion.map (pullback.fst ((baseChange B f V).obj.hom) j)) :=
     MorphismProperty.of_isPullback
       (IsPullback.map B.inclusion
         (IsPullback.of_hasPullback ((baseChange B f V).obj.hom) j).flip)
-      (show IsOpenImmersion (B.inclusion.map j) from inferInstance)
-  change IsOpenImmersion
+      (show AlgebraicGeometry.IsOpenImmersion (B.inclusion.map j) from inferInstance)
+  change AlgebraicGeometry.IsOpenImmersion
     ((SmallEtale.toScheme B X'.obj X'.property).map (e.inv.app V) ≫
       B.inclusion.map (pullback.fst ((baseChange B f V).obj.hom) j))
-  exact MorphismProperty.comp_mem @IsOpenImmersion _ _ inferInstance hfst
+  exact MorphismProperty.comp_mem @AlgebraicGeometry.IsOpenImmersion _ _ inferInstance hfst
 
-omit [IsOpenImmersion (B.inclusion.map j)] in
+omit [AlgebraicGeometry.IsOpenImmersion (B.inclusion.map j)] in
 /-- The induced map on the étale base changes is compatible with the projections to `X`. -/
 public theorem openBaseChangeHom_comp (V : SmallEtale B Y.obj Y.property) :
     openBaseChangeHom B j f V ≫ B.inclusion.map (pullback.fst V.obj.hom f) =
@@ -263,7 +265,7 @@ public theorem openBaseChangeHom_comp (V : SmallEtale B Y.obj Y.property) :
       pullback.fst ((Over.pullback f).obj V.obj).hom j ≫ pullback.fst V.obj.hom f =
         pullback.fst V.obj.hom (j ≫ f) := by
     rw [congrArg (fun g => g.left) hInv]
-    exact Over.pullbackComp_hom_app_left_fst_fst j f V.obj
+    exact CategoryTheory.Over.pullbackComp_hom_app_left_fst_fst j f V.obj
   have hW : (baseChange B f V).obj = (Over.pullback f).obj V.obj :=
     smallEtaleBaseChange_obj_obj B f V
   cases hW
@@ -311,15 +313,15 @@ public theorem openBaseChangeHom_naturality {V V' : SmallEtale B Y.obj Y.propert
     openPostcompose_toScheme_map] at h
   exact h.symm
 
-omit [IsOpenImmersion (B.inclusion.map j)] in
+omit [AlgebraicGeometry.IsOpenImmersion (B.inclusion.map j)] in
 /-- Precomposing with an isomorphism of schemes does not change the image of a morphism. -/
-public theorem scheme_range_comp_iso {P Q R : Scheme.{u}} (e : P ⟶ Q) [IsIso e] (k : Q ⟶ R) :
+public theorem scheme_range_comp_iso {P Q R : AlgebraicGeometry.Scheme.{u}} (e : P ⟶ Q) [IsIso e] (k : Q ⟶ R) :
     Set.range (e ≫ k).base = Set.range k.base := by
   have hsurj : Function.Surjective e.base := fun x =>
     ⟨(inv e).base x, congrArg (fun m : Q ⟶ Q => m.base x) (IsIso.inv_hom_id e)⟩
-  rw [Scheme.Hom.comp_base, TopCat.coe_comp, Set.range_comp, hsurj.range_eq, Set.image_univ]
+  rw [AlgebraicGeometry.Scheme.Hom.comp_base, TopCat.coe_comp, Set.range_comp, hsurj.range_eq, Set.image_univ]
 
-omit [IsOpenImmersion (B.inclusion.map j)] in
+omit [AlgebraicGeometry.IsOpenImmersion (B.inclusion.map j)] in
 /-- The image of the induced open immersion on étale base changes is the inverse image of the
 open subscheme. -/
 public theorem openBaseChangeHom_range (V : SmallEtale B Y.obj Y.property) :
@@ -335,9 +337,9 @@ public theorem openBaseChangeHom_range (V : SmallEtale B Y.obj Y.property) :
       congrArg (fun k => Set.range k.base) h.isoPullback_hom_fst.symm
     _ = Set.range (pullback.fst (B.inclusion.map (baseChange B f V).obj.hom)
         (B.inclusion.map j)).base := scheme_range_comp_iso h.isoPullback.hom _
-    _ = _ := Scheme.Pullback.range_fst _ _
+    _ = _ := AlgebraicGeometry.Scheme.Pullback.range_fst _ _
 
-omit [IsOpenImmersion (B.inclusion.map j)] in
+omit [AlgebraicGeometry.IsOpenImmersion (B.inclusion.map j)] in
 /-- The images of the induced open immersions are compatible with base change. -/
 public theorem openBaseChangeHom_range_preimage {V V' : SmallEtale B Y.obj Y.property}
     (g : V' ⟶ V) :
@@ -400,16 +402,16 @@ public theorem finiteSupport_image (V : SmallEtale B Y.obj Y.property)
     ∃ D : FiniteSupport B f V, D.val = (openBaseChangeHom B j f V).base '' E.val := by
   obtain ⟨Z, i, hi, hfin, hrange⟩ := E.property
   let φ := openBaseChangeHom B j f V
-  have : IsImmersion i := hi
-  have : IsImmersion (i ≫ φ) := inferInstance
+  have : AlgebraicGeometry.IsImmersion i := hi
+  have : AlgebraicGeometry.IsImmersion (i ≫ φ) := inferInstance
   have hcomp : (i ≫ φ) ≫ B.inclusion.map (pullback.fst V.obj.hom f) =
       i ≫ B.inclusion.map (pullback.fst V.obj.hom (j ≫ f)) :=
     (Category.assoc i φ _).trans
       (congrArg (fun k => i ≫ k) (openBaseChangeHom_comp B j f V))
-  have hfinite : IsFinite ((i ≫ φ) ≫ B.inclusion.map (pullback.fst V.obj.hom f)) := by
+  have hfinite : AlgebraicGeometry.IsFinite ((i ≫ φ) ≫ B.inclusion.map (pullback.fst V.obj.hom f)) := by
     rwa [hcomp]
   have himage : Set.range (i ≫ φ).base = φ.base '' E.val := by
-    rw [Scheme.Hom.comp_base, TopCat.coe_comp, Set.range_comp, hrange]
+    rw [AlgebraicGeometry.Scheme.Hom.comp_base, TopCat.coe_comp, Set.range_comp, hrange]
   exact ⟨⟨φ.base '' E.val, Z, i ≫ φ, inferInstance, hfinite, himage⟩, rfl⟩
 
 /-- The image of a support finite over `V` under the induced open immersion, as a support
@@ -490,3 +492,4 @@ end SupportObject
 end AlgebraicGeometry.SmallEtale
 
 end
+end Stacks

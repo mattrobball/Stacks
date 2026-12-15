@@ -39,7 +39,7 @@ attribute [local instance] Stacks.Sites.FibredCategory.FibredCategorySituation.i
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits Opposite AlgebraicTopology Simplicial
-open StacksDraft.TotalComplexQuasiIso
+open _root_.Stacks.StacksDraft.TotalComplexQuasiIso
 
 universe uD vD uC vC w
 
@@ -89,7 +89,7 @@ variable {A}
   (hres : ∀ (V : s.base.C) (W : s.p.Fiber V),
     ∃ f : (Functor.Fiber.inducedFunctor (Functor.congr_obj hA V)).op ⋙ yoneda.obj W ⟶
         (Functor.const SimplexCategoryᵒᵖ).obj PUnit.{vC + 1},
-      SimplicialObject.homotopyEquivalences (Type vC) f)
+      CategoryTheory.SimplicialObject.homotopyEquivalences (Type vC) f)
 
 attribute [local instance] HasDerivedCategory.standard
 

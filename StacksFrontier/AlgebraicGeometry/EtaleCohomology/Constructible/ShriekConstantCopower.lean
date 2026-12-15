@@ -89,7 +89,7 @@ open CategoryTheory CategoryTheory.Limits Opposite
 
 universe s v' u' v u w c r
 
-attribute [local instance] ModuleCat.coyonedaObj_isRightAdjoint
+attribute [local instance] Stacks.ModuleCat.coyonedaObj_isRightAdjoint
 
 namespace CategoryTheory.Sheaf
 
@@ -102,29 +102,29 @@ Yoneda's lemma for sheaves of sets at the larger universe.
 
 The universe of the ring is free; only the module universe is tied to that of the site, the hom
 sets of `Sheaf J A` living in `Type (max u v_A)` while those of `A` live in `Type v_A`. -/
-public def copowerUliftSectionEquiv (J : GrothendieckTopology C) (R : Type r) [Ring R]
+public def _root_.Stacks.CategoryTheory.Sheaf.copowerUliftSectionEquiv (J : GrothendieckTopology C) (R : Type r) [Ring R]
     (M : ModuleCat.{max u v s} R) [HasWeakSheafify J (ModuleCat.{max u v s} R)]
     [HasWeakSheafify J (Type max u v s)] (U : C) (F : Sheaf J (ModuleCat.{max u v s} R)) :
-    ((composeAndSheafify J (ModuleCat.copower M)).obj
-        ((sheafifiedUliftYoneda.{s} J).obj U) ⟶ F) ≃
+    ((composeAndSheafify J (Stacks.ModuleCat.copower M)).obj
+        ((Stacks.CategoryTheory.Sheaf.sheafifiedUliftYoneda.{s} J).obj U) ⟶ F) ≃
       (coyoneda.obj (op M)).obj (F.obj.obj (op U)) :=
-  ((adjunction J (ModuleCat.copowerAdj M)).homEquiv _ F).trans (uliftSectionEquiv J)
+  ((adjunction J (Stacks.ModuleCat.copowerAdj M)).homEquiv _ F).trans (Stacks.CategoryTheory.Sheaf.uliftSectionEquiv J)
 
 /-- **The copower module sheaf on `h_U^#` corepresents the morphisms out of `M` into the sections
 over `U`.** The isomorphism of corepresented functors underlying
 `CategoryTheory.Sheaf.copowerUliftSectionEquiv`. -/
-public def coyonedaComposeAndSheafifyCopowerUliftIso (J : GrothendieckTopology C) (R : Type r)
+public def _root_.Stacks.CategoryTheory.Sheaf.coyonedaComposeAndSheafifyCopowerUliftIso (J : GrothendieckTopology C) (R : Type r)
     [Ring R] (M : ModuleCat.{max u v s} R) [HasWeakSheafify J (ModuleCat.{max u v s} R)]
     [HasWeakSheafify J (Type max u v s)] (U : C) :
-    coyoneda.obj (op ((composeAndSheafify J (ModuleCat.copower M)).obj
-        ((sheafifiedUliftYoneda.{s} J).obj U))) ≅
+    coyoneda.obj (op ((composeAndSheafify J (Stacks.ModuleCat.copower M)).obj
+        ((Stacks.CategoryTheory.Sheaf.sheafifiedUliftYoneda.{s} J).obj U))) ≅
       (sheafSections J (ModuleCat.{max u v s} R)).obj (op U) ⋙ coyoneda.obj (op M) :=
-  NatIso.ofComponents (fun F => Equiv.toIso (copowerUliftSectionEquiv J R M U F)) (by
+  NatIso.ofComponents (fun F => Equiv.toIso (Stacks.CategoryTheory.Sheaf.copowerUliftSectionEquiv J R M U F)) (by
     intro F G φ
     ext α
-    change uliftSectionEquiv J ((adjunction J (ModuleCat.copowerAdj M)).homEquiv _ _ (α ≫ φ)) = _
-    rw [(adjunction J (ModuleCat.copowerAdj M)).homEquiv_naturality_right,
-      uliftSectionEquiv_comp]
+    change Stacks.CategoryTheory.Sheaf.uliftSectionEquiv J ((adjunction J (Stacks.ModuleCat.copowerAdj M)).homEquiv _ _ (α ≫ φ)) = _
+    rw [(adjunction J (Stacks.ModuleCat.copowerAdj M)).homEquiv_naturality_right,
+      Stacks.CategoryTheory.Sheaf.uliftSectionEquiv_comp]
     rfl)
 
 /-- **The two spellings of `j_{U!}\underline{M}` agree, for a module in any universe containing
@@ -137,7 +137,7 @@ Both corepresent the morphisms from `M` into the sections over `π.obj T` — th
 `CategoryTheory.Sheaf.coyonedaSheafPullbackConstantSheafIso` — and `CategoryTheory.coyoneda` is
 fully faithful. Neither mentions `ModuleCat.free`, which is what ties the ring universe to the
 module universe in `CategoryTheory.Sheaf.sheafPullbackConstantSheafIsoComposeAndSheafifyFree`. -/
-public def sheafPullbackConstantSheafIsoComposeAndSheafifyCopowerUlift (π : C' ⥤ C)
+public def _root_.Stacks.CategoryTheory.Sheaf.sheafPullbackConstantSheafIsoComposeAndSheafifyCopowerUlift (π : C' ⥤ C)
     (JC' : GrothendieckTopology C') (JC : GrothendieckTopology C) [π.IsContinuous JC' JC]
     (R : Type r) [Ring R] (M : ModuleCat.{max u v s} R)
     [HasWeakSheafify JC' (ModuleCat.{max u v s} R)]
@@ -146,18 +146,18 @@ public def sheafPullbackConstantSheafIsoComposeAndSheafifyCopowerUlift (π : C' 
     {T : C'} (hT : IsTerminal T) :
     (Functor.sheafPullbackConstruction.sheafPullback π (ModuleCat.{max u v s} R) JC' JC).obj
         ((constantSheaf JC' (ModuleCat.{max u v s} R)).obj M) ≅
-      (composeAndSheafify JC (ModuleCat.copower M)).obj
-        ((sheafifiedUliftYoneda.{s} JC).obj (π.obj T)) :=
+      (composeAndSheafify JC (Stacks.ModuleCat.copower M)).obj
+        ((Stacks.CategoryTheory.Sheaf.sheafifiedUliftYoneda.{s} JC).obj (π.obj T)) :=
   by
-  have e₁ : coyoneda.obj (op ((composeAndSheafify JC (ModuleCat.copower M)).obj
-        ((sheafifiedUliftYoneda.{s} JC).obj (π.obj T)))) ≅
+  have e₁ : coyoneda.obj (op ((composeAndSheafify JC (Stacks.ModuleCat.copower M)).obj
+        ((Stacks.CategoryTheory.Sheaf.sheafifiedUliftYoneda.{s} JC).obj (π.obj T)))) ≅
       (sheafSections JC (ModuleCat.{max u v s} R)).obj (op (π.obj T)) ⋙ coyoneda.obj (op M) :=
-    coyonedaComposeAndSheafifyCopowerUliftIso JC R M (π.obj T)
+    Stacks.CategoryTheory.Sheaf.coyonedaComposeAndSheafifyCopowerUliftIso JC R M (π.obj T)
   have e₂ : coyoneda.obj (op ((Functor.sheafPullbackConstruction.sheafPullback π
           (ModuleCat.{max u v s} R) JC' JC).obj
         ((constantSheaf JC' (ModuleCat.{max u v s} R)).obj M))) ≅
       (sheafSections JC (ModuleCat.{max u v s} R)).obj (op (π.obj T)) ⋙ coyoneda.obj (op M) :=
-    coyonedaSheafPullbackConstantSheafIso.{v', u', v, u, r, s} π JC' JC R hT M
+    Stacks.CategoryTheory.Sheaf.coyonedaSheafPullbackConstantSheafIso.{v', u', v, u, r, s} π JC' JC R hT M
   exact (Coyoneda.fullyFaithful.preimageIso (e₁.trans e₂.symm)).unop
 
 end CategoryTheory.Sheaf
@@ -231,9 +231,9 @@ end Stacks.ConstantSheaf
 namespace AlgebraicGeometry
 
 attribute [local instance 2000] Sheaf.instHasColimitsOfShape Sheaf.instHasFiniteCoproducts
-attribute [local instance] isRightAdjoint_sheafPushforwardContinuous_type_uliftSmallEtale
+attribute [local instance] Stacks.AlgebraicGeometry.isRightAdjoint_sheafPushforwardContinuous_type_uliftSmallEtale
 
-variable (B : BigEtaleSite.{u}) (X : B.Scheme) (Λ : Type r) [CommRing Λ]
+variable (B : Stacks.AlgebraicGeometry.BigEtaleSite.{u}) (X : B.Scheme) (Λ : Type r) [CommRing Λ]
 
 /-- **The extension by zero of the constant free rank-one module sheaf is the copower module
 sheaf on `h_U^#`**, for a ring in any universe.
@@ -243,21 +243,21 @@ module universe removed: the copower by the free rank-one module replaces `Modul
 the sheaf of sets it is applied to is the sheafified representable of the module universe. The
 image of the terminal object of the small étale site of `U` under composition with `U ⟶ X` is
 `AlgebraicGeometry.smallEtalePostcomposeFinalIso`-isomorphic to `U`, not equal to it. -/
-public def moduleShriekConstantIsoCopower (U : SmallEtale B X.obj X.property) :
-    moduleShriekConstant.{u, r, r} B X Λ U ≅
-      (Sheaf.composeAndSheafify (SmallEtale.topology B X.obj X.property)
-          (ModuleCat.copower (ModuleCat.of Λ (ULift.{max (u + 1) r} Λ)))).obj
-        ((Sheaf.sheafifiedUliftYoneda.{r} (SmallEtale.topology B X.obj X.property)).obj U) := by
-  letI := SmallEtale.hasSheafify_moduleCat.{u, r, r} B X Λ
-  letI := SmallEtale.hasSheafify_moduleCat.{u, r, r} B U.obj.left Λ
-  exact (Sheaf.sheafPullbackConstantSheafIsoComposeAndSheafifyCopowerUlift.{r, u, u + 1, u, u + 1}
-      (smallEtalePostcompose B X.obj X.property U) _ _ Λ
+public def _root_.Stacks.AlgebraicGeometry.moduleShriekConstantIsoCopower (U : Stacks.AlgebraicGeometry.SmallEtale B X.obj X.property) :
+    Stacks.AlgebraicGeometry.moduleShriekConstant.{u, r, r} B X Λ U ≅
+      (Sheaf.composeAndSheafify (Stacks.AlgebraicGeometry.SmallEtale.topology B X.obj X.property)
+          (Stacks.ModuleCat.copower (ModuleCat.of Λ (ULift.{max (u + 1) r} Λ)))).obj
+        ((Stacks.CategoryTheory.Sheaf.sheafifiedUliftYoneda.{r} (Stacks.AlgebraicGeometry.SmallEtale.topology B X.obj X.property)).obj U) := by
+  letI := Stacks.AlgebraicGeometry.SmallEtale.hasSheafify_moduleCat.{u, r, r} B X Λ
+  letI := Stacks.AlgebraicGeometry.SmallEtale.hasSheafify_moduleCat.{u, r, r} B U.obj.left Λ
+  exact (Stacks.CategoryTheory.Sheaf.sheafPullbackConstantSheafIsoComposeAndSheafifyCopowerUlift.{r, u, u + 1, u, u + 1}
+      (Stacks.AlgebraicGeometry.smallEtalePostcompose B X.obj X.property U) _ _ Λ
       (ModuleCat.of Λ (ULift.{max (u + 1) r} Λ))
-      (SmallEtale.finalIsTerminal B U.obj.left.obj U.obj.left.property)).trans
-    ((Sheaf.composeAndSheafify (SmallEtale.topology B X.obj X.property)
-      (ModuleCat.copower (ModuleCat.of Λ (ULift.{max (u + 1) r} Λ)))).mapIso
-        ((Sheaf.sheafifiedUliftYoneda.{r} (SmallEtale.topology B X.obj X.property)).mapIso
-          (smallEtalePostcomposeFinalIso B X U)))
+      (Stacks.AlgebraicGeometry.SmallEtale.finalIsTerminal B U.obj.left.obj U.obj.left.property)).trans
+    ((Sheaf.composeAndSheafify (Stacks.AlgebraicGeometry.SmallEtale.topology B X.obj X.property)
+      (Stacks.ModuleCat.copower (ModuleCat.of Λ (ULift.{max (u + 1) r} Λ)))).mapIso
+        ((Stacks.CategoryTheory.Sheaf.sheafifiedUliftYoneda.{r} (Stacks.AlgebraicGeometry.SmallEtale.topology B X.obj X.property)).mapIso
+          (Stacks.AlgebraicGeometry.smallEtalePostcomposeFinalIso B X U)))
 
 end AlgebraicGeometry
 

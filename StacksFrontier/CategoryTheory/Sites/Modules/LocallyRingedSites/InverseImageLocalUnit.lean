@@ -76,10 +76,10 @@ variable {C : Type u} [Category.{v} C] {J : GrothendieckTopology C}
 /-- The morphism `(f, c) ↦ 1 - f`, computed by a functor to types preserving finite products. -/
 lemma map_oneSubFst (z : P.obj (ringSq R)) :
     P.map (oneSubFst R) z =
-      Sheaf.ringAddObj R P (Sheaf.ringOneObj R P)
-        (Sheaf.ringNegObj R P (P.map prod.fst z)) := by
-  rw [oneSubFst, Functor.map_comp_apply, Functor.map_lift_apply, Functor.map_comp_apply,
-    Functor.map_terminalFrom_apply, Functor.map_comp_apply]
+      CategoryTheory.Sheaf.ringAddObj R P (CategoryTheory.Sheaf.ringOneObj R P)
+        (CategoryTheory.Sheaf.ringNegObj R P (P.map prod.fst z)) := by
+  rw [oneSubFst, Functor.map_comp_apply, CategoryTheory.Functor.map_lift_apply, Functor.map_comp_apply,
+    CategoryTheory.Functor.map_terminalFrom_apply, Functor.map_comp_apply]
   rfl
 
 /-- The multiplier of a component of the local-unit map, computed by a functor to types
@@ -87,8 +87,8 @@ preserving finite products. -/
 lemma map_localUnitFactor (b : Bool) (z : P.obj (ringSq R)) :
     P.map (localUnitFactor R b) z =
       (if b then
-          Sheaf.ringAddObj R P (Sheaf.ringOneObj R P)
-            (Sheaf.ringNegObj R P (P.map prod.fst z))
+          CategoryTheory.Sheaf.ringAddObj R P (CategoryTheory.Sheaf.ringOneObj R P)
+            (CategoryTheory.Sheaf.ringNegObj R P (P.map prod.fst z))
         else P.map prod.fst z) := by
   cases b with
   | false => rw [localUnitFactor]; simp only [Bool.false_eq_true, ite_false]
@@ -98,9 +98,9 @@ lemma map_localUnitFactor (b : Bool) (z : P.obj (ringSq R)) :
 products. -/
 lemma map_localUnitBranch (b : Bool) (z : P.obj (ringSq R)) :
     P.map (localUnitBranch R b) z =
-      Functor.prodObjMk (P := P) (P.map prod.fst z)
-        (Sheaf.ringMulObj R P (P.map prod.snd z) (P.map (localUnitFactor R b) z)) := by
-  rw [localUnitBranch, Functor.map_lift_apply, Functor.map_comp_apply, Functor.map_lift_apply]
+      CategoryTheory.Functor.prodObjMk (P := P) (P.map prod.fst z)
+        (CategoryTheory.Sheaf.ringMulObj R P (P.map prod.snd z) (P.map (localUnitFactor R b) z)) := by
+  rw [localUnitBranch, CategoryTheory.Functor.map_lift_apply, Functor.map_comp_apply, CategoryTheory.Functor.map_lift_apply]
   rfl
 
 end Transport
@@ -121,104 +121,104 @@ square of the underlying sheaf of sets of its inverse image. It is the product c
 underlying sheaf of sets on the nose. -/
 noncomputable def pullbackRingSqIso :
     Φ.obj (ringSq R) ≅ ringSq (pullbackRingSheaf J Φ R) :=
-  PreservesLimitPair.iso Φ (Sheaf.ringSheaf R) (Sheaf.ringSheaf R)
+  PreservesLimitPair.iso Φ (CategoryTheory.Sheaf.ringSheaf R) (CategoryTheory.Sheaf.ringSheaf R)
 
 omit [J.HasSheafCompose (forget RingCat.{w})] [K.HasSheafCompose (forget RingCat.{w'})]
   [PreservesFiniteProducts Φ] in
 /-- Sections of the image of a morphism under `Φ` are sections of the image under the
 composition of `Φ` with the sections functor. -/
 private lemma sectionsFunctor_map_map {A B : Sheaf K (Type w')} (m : A ⟶ B) (X : Cᵒᵖ)
-    (z : (Sheaf.sectionsFunctor J X).obj (Φ.obj A)) :
-    (Sheaf.sectionsFunctor J X).map (Φ.map m) z =
-      (Φ ⋙ Sheaf.sectionsFunctor J X).map m z := rfl
+    (z : (CategoryTheory.Sheaf.sectionsFunctor J X).obj (Φ.obj A)) :
+    (CategoryTheory.Sheaf.sectionsFunctor J X).map (Φ.map m) z =
+      (Φ ⋙ CategoryTheory.Sheaf.sectionsFunctor J X).map m z := rfl
 
 /-- On sections over `X`, the isomorphism `pullbackRingSqIso` sends a section to the pair of its
 images under the two projections. -/
 @[simp]
 lemma sectionsFunctor_map_pullbackRingSqIso_hom (X : Cᵒᵖ)
-    (z : (Sheaf.sectionsFunctor J X).obj (Φ.obj (ringSq R))) :
-    (Sheaf.sectionsFunctor J X).map (pullbackRingSqIso J Φ R).hom z =
-      Functor.prodObjMk (P := Sheaf.sectionsFunctor J X)
-        (A := Sheaf.ringSheaf (pullbackRingSheaf J Φ R))
-        (B := Sheaf.ringSheaf (pullbackRingSheaf J Φ R))
-        ((Φ ⋙ Sheaf.sectionsFunctor J X).map prod.fst z)
-        ((Φ ⋙ Sheaf.sectionsFunctor J X).map prod.snd z) :=
-  Functor.map_prodComparison_apply (P := Sheaf.sectionsFunctor J X) Φ
-    (Sheaf.ringSheaf R) (Sheaf.ringSheaf R) z
+    (z : (CategoryTheory.Sheaf.sectionsFunctor J X).obj (Φ.obj (ringSq R))) :
+    (CategoryTheory.Sheaf.sectionsFunctor J X).map (pullbackRingSqIso J Φ R).hom z =
+      CategoryTheory.Functor.prodObjMk (P := CategoryTheory.Sheaf.sectionsFunctor J X)
+        (A := CategoryTheory.Sheaf.ringSheaf (pullbackRingSheaf J Φ R))
+        (B := CategoryTheory.Sheaf.ringSheaf (pullbackRingSheaf J Φ R))
+        ((Φ ⋙ CategoryTheory.Sheaf.sectionsFunctor J X).map prod.fst z)
+        ((Φ ⋙ CategoryTheory.Sheaf.sectionsFunctor J X).map prod.snd z) :=
+  CategoryTheory.Functor.map_prodComparison_apply (P := CategoryTheory.Sheaf.sectionsFunctor J X) Φ
+    (CategoryTheory.Sheaf.ringSheaf R) (CategoryTheory.Sheaf.ringSheaf R) z
 
 /-- The first component of the image of a section under `pullbackRingSqIso` is the image of the
 section under the first projection. -/
 @[simp]
 lemma sectionsFunctor_map_fst_pullbackRingSqIso_hom (X : Cᵒᵖ)
-    (z : (Sheaf.sectionsFunctor J X).obj (Φ.obj (ringSq R))) :
-    (Sheaf.sectionsFunctor.{w} J X).map prod.fst
-        ((Sheaf.sectionsFunctor J X).map (pullbackRingSqIso J Φ R).hom z) =
-      (Φ ⋙ Sheaf.sectionsFunctor J X).map prod.fst z := by
+    (z : (CategoryTheory.Sheaf.sectionsFunctor J X).obj (Φ.obj (ringSq R))) :
+    (CategoryTheory.Sheaf.sectionsFunctor.{w} J X).map prod.fst
+        ((CategoryTheory.Sheaf.sectionsFunctor J X).map (pullbackRingSqIso J Φ R).hom z) =
+      (Φ ⋙ CategoryTheory.Sheaf.sectionsFunctor J X).map prod.fst z := by
   rw [sectionsFunctor_map_pullbackRingSqIso_hom]
-  exact Functor.map_fst_prodObjMk _ _
+  exact CategoryTheory.Functor.map_fst_prodObjMk _ _
 
 /-- The second component of the image of a section under `pullbackRingSqIso` is the image of the
 section under the second projection. -/
 @[simp]
 lemma sectionsFunctor_map_snd_pullbackRingSqIso_hom (X : Cᵒᵖ)
-    (z : (Sheaf.sectionsFunctor J X).obj (Φ.obj (ringSq R))) :
-    (Sheaf.sectionsFunctor.{w} J X).map prod.snd
-        ((Sheaf.sectionsFunctor J X).map (pullbackRingSqIso J Φ R).hom z) =
-      (Φ ⋙ Sheaf.sectionsFunctor J X).map prod.snd z := by
+    (z : (CategoryTheory.Sheaf.sectionsFunctor J X).obj (Φ.obj (ringSq R))) :
+    (CategoryTheory.Sheaf.sectionsFunctor.{w} J X).map prod.snd
+        ((CategoryTheory.Sheaf.sectionsFunctor J X).map (pullbackRingSqIso J Φ R).hom z) =
+      (Φ ⋙ CategoryTheory.Sheaf.sectionsFunctor J X).map prod.snd z := by
   rw [sectionsFunctor_map_pullbackRingSqIso_hom]
-  exact Functor.map_snd_prodObjMk _ _
+  exact CategoryTheory.Functor.map_snd_prodObjMk _ _
 
 /-- The sum of two sections of the inverse-image sheaf of rings is their sum computed by the
 addition of the original sheaf of rings transported along `Φ`. -/
 lemma ringAddObj_pullback (X : Cᵒᵖ)
-    (y z : (Sheaf.sectionsFunctor J X).obj (Sheaf.ringSheaf (pullbackRingSheaf J Φ R))) :
-    Sheaf.ringAddObj (pullbackRingSheaf J Φ R) (Sheaf.sectionsFunctor J X) y z =
-      Sheaf.ringAddObj R (Φ ⋙ Sheaf.sectionsFunctor J X) y z :=
-  Sheaf.sectionsFunctor_map_ringAddHom (pullbackRingSheaf J Φ R) X y z
+    (y z : (CategoryTheory.Sheaf.sectionsFunctor J X).obj (CategoryTheory.Sheaf.ringSheaf (pullbackRingSheaf J Φ R))) :
+    CategoryTheory.Sheaf.ringAddObj (pullbackRingSheaf J Φ R) (CategoryTheory.Sheaf.sectionsFunctor J X) y z =
+      CategoryTheory.Sheaf.ringAddObj R (Φ ⋙ CategoryTheory.Sheaf.sectionsFunctor J X) y z :=
+  CategoryTheory.Sheaf.sectionsFunctor_map_ringAddHom (pullbackRingSheaf J Φ R) X y z
 
 /-- The product of two sections of the inverse-image sheaf of rings is their product computed by
 the multiplication of the original sheaf of rings transported along `Φ`. -/
 lemma ringMulObj_pullback (X : Cᵒᵖ)
-    (y z : (Sheaf.sectionsFunctor J X).obj (Sheaf.ringSheaf (pullbackRingSheaf J Φ R))) :
-    Sheaf.ringMulObj (pullbackRingSheaf J Φ R) (Sheaf.sectionsFunctor J X) y z =
-      Sheaf.ringMulObj R (Φ ⋙ Sheaf.sectionsFunctor J X) y z :=
-  Sheaf.sectionsFunctor_map_ringMulHom (pullbackRingSheaf J Φ R) X y z
+    (y z : (CategoryTheory.Sheaf.sectionsFunctor J X).obj (CategoryTheory.Sheaf.ringSheaf (pullbackRingSheaf J Φ R))) :
+    CategoryTheory.Sheaf.ringMulObj (pullbackRingSheaf J Φ R) (CategoryTheory.Sheaf.sectionsFunctor J X) y z =
+      CategoryTheory.Sheaf.ringMulObj R (Φ ⋙ CategoryTheory.Sheaf.sectionsFunctor J X) y z :=
+  CategoryTheory.Sheaf.sectionsFunctor_map_ringMulHom (pullbackRingSheaf J Φ R) X y z
 
 /-- The negative of a section of the inverse-image sheaf of rings is its negative computed by the
 negation of the original sheaf of rings transported along `Φ`. -/
 lemma ringNegObj_pullback (X : Cᵒᵖ)
-    (z : (Sheaf.sectionsFunctor J X).obj (Sheaf.ringSheaf (pullbackRingSheaf J Φ R))) :
-    Sheaf.ringNegObj (pullbackRingSheaf J Φ R) (Sheaf.sectionsFunctor J X) z =
-      Sheaf.ringNegObj R (Φ ⋙ Sheaf.sectionsFunctor J X) z :=
-  Sheaf.sectionsFunctor_map_ringNegHom (pullbackRingSheaf J Φ R) X z
+    (z : (CategoryTheory.Sheaf.sectionsFunctor J X).obj (CategoryTheory.Sheaf.ringSheaf (pullbackRingSheaf J Φ R))) :
+    CategoryTheory.Sheaf.ringNegObj (pullbackRingSheaf J Φ R) (CategoryTheory.Sheaf.sectionsFunctor J X) z =
+      CategoryTheory.Sheaf.ringNegObj R (Φ ⋙ CategoryTheory.Sheaf.sectionsFunctor J X) z :=
+  CategoryTheory.Sheaf.sectionsFunctor_map_ringNegHom (pullbackRingSheaf J Φ R) X z
 
 /-- The unit section of the inverse-image sheaf of rings is the unit of the original sheaf of
 rings transported along `Φ`. -/
 lemma ringOneObj_pullback (X : Cᵒᵖ) :
-    Sheaf.ringOneObj (pullbackRingSheaf J Φ R) (Sheaf.sectionsFunctor J X) =
-      Sheaf.ringOneObj R (Φ ⋙ Sheaf.sectionsFunctor J X) :=
-  Sheaf.sectionsFunctor_map_ringOneHom (pullbackRingSheaf J Φ R) X default
+    CategoryTheory.Sheaf.ringOneObj (pullbackRingSheaf J Φ R) (CategoryTheory.Sheaf.sectionsFunctor J X) =
+      CategoryTheory.Sheaf.ringOneObj R (Φ ⋙ CategoryTheory.Sheaf.sectionsFunctor J X) :=
+  CategoryTheory.Sheaf.sectionsFunctor_map_ringOneHom (pullbackRingSheaf J Φ R) X default
 
 /-- The product comparison applied to a pair of sections. -/
 lemma sectionsFunctor_map_pullbackRingSqIso_hom_prodObjMk (X : Cᵒᵖ)
-    (y z : (Φ ⋙ Sheaf.sectionsFunctor J X).obj (Sheaf.ringSheaf R)) :
-    (Sheaf.sectionsFunctor J X).map (pullbackRingSqIso J Φ R).hom
-        (Functor.prodObjMk (P := Φ ⋙ Sheaf.sectionsFunctor J X) y z) =
-      Functor.prodObjMk (P := Sheaf.sectionsFunctor J X)
-        (A := Sheaf.ringSheaf (pullbackRingSheaf J Φ R))
-        (B := Sheaf.ringSheaf (pullbackRingSheaf J Φ R)) y z := by
-  rw [sectionsFunctor_map_pullbackRingSqIso_hom, Functor.map_fst_prodObjMk,
-    Functor.map_snd_prodObjMk]
+    (y z : (Φ ⋙ CategoryTheory.Sheaf.sectionsFunctor J X).obj (CategoryTheory.Sheaf.ringSheaf R)) :
+    (CategoryTheory.Sheaf.sectionsFunctor J X).map (pullbackRingSqIso J Φ R).hom
+        (CategoryTheory.Functor.prodObjMk (P := Φ ⋙ CategoryTheory.Sheaf.sectionsFunctor J X) y z) =
+      CategoryTheory.Functor.prodObjMk (P := CategoryTheory.Sheaf.sectionsFunctor J X)
+        (A := CategoryTheory.Sheaf.ringSheaf (pullbackRingSheaf J Φ R))
+        (B := CategoryTheory.Sheaf.ringSheaf (pullbackRingSheaf J Φ R)) y z := by
+  rw [sectionsFunctor_map_pullbackRingSqIso_hom, CategoryTheory.Functor.map_fst_prodObjMk,
+    CategoryTheory.Functor.map_snd_prodObjMk]
 
 /-- The multiplier of a component of the local-unit map of the inverse image is the inverse
 image of the multiplier. -/
 lemma map_localUnitFactor_pullback (b : Bool) (X : Cᵒᵖ)
-    (z : (Sheaf.sectionsFunctor J X).obj (Φ.obj (ringSq R))) :
-    (Sheaf.sectionsFunctor J X).map (localUnitFactor (pullbackRingSheaf J Φ R) b)
-        ((Sheaf.sectionsFunctor J X).map (pullbackRingSqIso J Φ R).hom z) =
-      (Φ ⋙ Sheaf.sectionsFunctor J X).map (localUnitFactor R b) z := by
-  refine (map_localUnitFactor (pullbackRingSheaf J Φ R) (Sheaf.sectionsFunctor J X) b _).trans
-    (Eq.trans ?_ (map_localUnitFactor R (Φ ⋙ Sheaf.sectionsFunctor J X) b z).symm)
+    (z : (CategoryTheory.Sheaf.sectionsFunctor J X).obj (Φ.obj (ringSq R))) :
+    (CategoryTheory.Sheaf.sectionsFunctor J X).map (localUnitFactor (pullbackRingSheaf J Φ R) b)
+        ((CategoryTheory.Sheaf.sectionsFunctor J X).map (pullbackRingSqIso J Φ R).hom z) =
+      (Φ ⋙ CategoryTheory.Sheaf.sectionsFunctor J X).map (localUnitFactor R b) z := by
+  refine (map_localUnitFactor (pullbackRingSheaf J Φ R) (CategoryTheory.Sheaf.sectionsFunctor J X) b _).trans
+    (Eq.trans ?_ (map_localUnitFactor R (Φ ⋙ CategoryTheory.Sheaf.sectionsFunctor J X) b z).symm)
   have hfst := sectionsFunctor_map_fst_pullbackRingSqIso_hom J Φ R X z
   cases b with
   | false => simpa only [Bool.false_eq_true, ite_false] using hfst
@@ -233,17 +233,17 @@ corresponding component of the local-unit map of the original. -/
 lemma map_localUnitBranch_pullback (b : Bool) :
     Φ.map (localUnitBranch R b) ≫ (pullbackRingSqIso J Φ R).hom =
       (pullbackRingSqIso J Φ R).hom ≫ localUnitBranch (pullbackRingSheaf J Φ R) b := by
-  refine Sheaf.hom_ext_sections fun X z ↦ ?_
+  refine CategoryTheory.Sheaf.hom_ext_sections fun X z ↦ ?_
   rw [Functor.map_comp_apply, Functor.map_comp_apply, sectionsFunctor_map_map,
-    map_localUnitBranch R (Φ ⋙ Sheaf.sectionsFunctor J X) b z,
+    map_localUnitBranch R (Φ ⋙ CategoryTheory.Sheaf.sectionsFunctor J X) b z,
     sectionsFunctor_map_pullbackRingSqIso_hom_prodObjMk,
-    map_localUnitBranch (pullbackRingSheaf J Φ R) (Sheaf.sectionsFunctor J X) b]
-  refine congrArg₂ (Functor.prodObjMk (P := Sheaf.sectionsFunctor J X)
-      (A := Sheaf.ringSheaf (pullbackRingSheaf J Φ R))
-      (B := Sheaf.ringSheaf (pullbackRingSheaf J Φ R)))
+    map_localUnitBranch (pullbackRingSheaf J Φ R) (CategoryTheory.Sheaf.sectionsFunctor J X) b]
+  refine congrArg₂ (CategoryTheory.Functor.prodObjMk (P := CategoryTheory.Sheaf.sectionsFunctor J X)
+      (A := CategoryTheory.Sheaf.ringSheaf (pullbackRingSheaf J Φ R))
+      (B := CategoryTheory.Sheaf.ringSheaf (pullbackRingSheaf J Φ R)))
     (sectionsFunctor_map_fst_pullbackRingSqIso_hom J Φ R X z).symm ?_
   exact ((ringMulObj_pullback J Φ R X _ _).trans
-    (congrArg₂ (Sheaf.ringMulObj R (Φ ⋙ Sheaf.sectionsFunctor J X))
+    (congrArg₂ (CategoryTheory.Sheaf.ringMulObj R (Φ ⋙ CategoryTheory.Sheaf.sectionsFunctor J X))
       (sectionsFunctor_map_snd_pullbackRingSqIso_hom J Φ R X z)
       (map_localUnitFactor_pullback J Φ R b X z))).symm
 

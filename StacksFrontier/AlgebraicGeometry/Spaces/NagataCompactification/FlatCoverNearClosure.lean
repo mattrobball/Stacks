@@ -34,15 +34,17 @@ through the strict transform of `X₁₂` whose image contains the closure of `A
 * [Stacks Project, Tag 0F4B](https://stacks.math.columbia.edu/tag/0F4B)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Topology
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.Topology
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 attribute [local instance] pointTopology
 
@@ -56,14 +58,14 @@ theorem isEtaleAt_pointsMap_of_mem_range (hU : IsAlgebraicSpace B S hS U)
     (hV₂ : IsAlgebraicSpace B S hS V₂) (hU₁ : IsAlgebraicSpace B S hS U₁)
     {ψ₁ : V₁ ⟶ U} {ψ₂ : V₂ ⟶ U} {ι₂ : V₂ ⟶ X₂} {j : U₁ ⟶ V₁}
     (hj : IsOpenImmersion B S hS j) (hf : IsEtale B S hS (j ≫ ψ₁))
-    (hι₂ : IsOpenImmersion B S hS ι₂) {k : pullback ψ₁ ψ₂ ⟶ P} (hk : IsOpenImmersion B S hS k)
-    {p₂ : P ⟶ X₂} (hkp₂ : k ≫ p₂ = pullback.snd ψ₁ ψ₂ ≫ ι₂) (w : points B S hS (pullback ψ₁ ψ₂))
+    (hι₂ : IsOpenImmersion B S hS ι₂) {k : Limits.pullback ψ₁ ψ₂ ⟶ P} (hk : IsOpenImmersion B S hS k)
+    {p₂ : P ⟶ X₂} (hkp₂ : k ≫ p₂ = pullback.snd ψ₁ ψ₂ ≫ ι₂) (w : points B S hS (Limits.pullback ψ₁ ψ₂))
     (hw : pointsMap B S hS _ (pullback.fst ψ₁ ψ₂) w ∈ Set.range (pointsMap B S hS U₁ j)) :
     IsEtaleAt B S hS p₂ (pointsMap B S hS _ k w) := by
   have sq := isPullback_pullbackMap_fst_of_comp j ψ₁ ψ₂
   set c := pullback.map (j ≫ ψ₁) ψ₂ ψ₁ ψ₂ j (𝟙 V₂) (𝟙 U) (by simp) (by simp) with hc
   have hco : IsOpenImmersion B S hS c := isOpenImmersion_snd_of_isPullback sq.flip hj
-  have hW : IsAlgebraicSpace B S hS (pullback (j ≫ ψ₁) ψ₂) :=
+  have hW : IsAlgebraicSpace B S hS (Limits.pullback (j ≫ ψ₁) ψ₂) :=
     isAlgebraicSpace_pullback B S hS _ _ hU₁ hV₂ hU
   have hm : IsOpenImmersion B S hS (c ≫ k) := isOpenImmersion_comp B S hS _ _ hco hk
   have : Mono (c ≫ k) := mono_of_presheaf_isOpenImmersion hm
@@ -95,7 +97,7 @@ theorem exists_closedSubspace_isEtaleAt_of_closure_pullback (hU : IsAlgebraicSpa
     (hX₂ : IsAlgebraicSpace B S hS X₂) (hU₁ : IsAlgebraicSpace B S hS U₁)
     (hP : IsAlgebraicSpace B S hS P) {ψ₁ : V₁ ⟶ U} {ψ₂ : V₂ ⟶ U} {ι₂ : V₂ ⟶ X₂} {j : U₁ ⟶ V₁}
     (hj : IsOpenImmersion B S hS j) (hf : IsEtale B S hS (j ≫ ψ₁))
-    (hι₂ : IsOpenImmersion B S hS ι₂) {k : pullback ψ₁ ψ₂ ⟶ P} (hk : IsOpenImmersion B S hS k)
+    (hι₂ : IsOpenImmersion B S hS ι₂) {k : Limits.pullback ψ₁ ψ₂ ⟶ P} (hk : IsOpenImmersion B S hS k)
     {p₂ : P ⟶ X₂} (hkp₂ : k ≫ p₂ = pullback.snd ψ₁ ψ₂ ≫ ι₂)
     (hfoot : pointsMap B S hS P p₂ ⁻¹' Set.range (pointsMap B S hS V₂ ι₂) ⊆
       Set.range (pointsMap B S hS _ k))
@@ -108,7 +110,7 @@ theorem exists_closedSubspace_isEtaleAt_of_closure_pullback (hU : IsAlgebraicSpa
           (pointsMap B S hS _ (A.val.ι ≫ ((Subfunctor.range ι₂).preimage p₂).ι) a) := by
   have : Mono ι₂ := mono_of_presheaf_isOpenImmersion hι₂
   have : Mono k := mono_of_presheaf_isOpenImmersion hk
-  have hV₁₂ : IsAlgebraicSpace B S hS (pullback ψ₁ ψ₂) :=
+  have hV₁₂ : IsAlgebraicSpace B S hS (Limits.pullback ψ₁ ψ₂) :=
     isAlgebraicSpace_pullback B S hS ψ₁ ψ₂ hV₁ hV₂ hU
   set Q := (Subfunctor.range ι₂).preimage p₂ with hQ
   have hQo : IsOpenSubspace B S hS Q :=
@@ -214,7 +216,7 @@ transform), and `p₀ : E ⟶ X'` with `p₀ ≫ f'` flat, such that
 
 * every pair of points of `X` and of `Y'` over a common point of `V` comes from a point of `X'`,
 * every point of the closure of `c⁻¹ |A|` is in the image of `p₀`. -/
-theorem exists_isFlat_cover_closure_of_isEtaleAt (hZ : B.Contains (⊤_ Scheme.{u}))
+theorem exists_isFlat_cover_closure_of_isEtaleAt (hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u}))
     {X Y : AlgebraicSpaces B S hS}
     (hXqc : IsQuasiCompactSpace B S hS X.obj) (hXqs : IsAbsolutelyQuasiSeparated B S hS hZ X.obj)
     (hYqc : IsQuasiCompactSpace B S hS Y.obj) (hYqs : IsAbsolutelyQuasiSeparated B S hS hZ Y.obj)
@@ -270,7 +272,7 @@ of `V₂` over `Z` is the second coordinate of a point of `pr₁⁻¹ T`, then t
 `ι₂'(ψ₂⁻¹ Z)` lies in the image under `f'` of the closure of `c⁻¹ k(pr₁⁻¹ T)`. -/
 theorem closure_image_preimage_subset_image_closure_of_lift
     {X₂' X' : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (hX₂' : IsAlgebraicSpace B S hS X₂')
-    {ψ₁ : V₁ ⟶ U} {ψ₂ : V₂ ⟶ U} {ι₂ : V₂ ⟶ X₂} {k : pullback ψ₁ ψ₂ ⟶ P} {p₂ : P ⟶ X₂}
+    {ψ₁ : V₁ ⟶ U} {ψ₂ : V₂ ⟶ U} {ι₂ : V₂ ⟶ X₂} {k : Limits.pullback ψ₁ ψ₂ ⟶ P} {p₂ : P ⟶ X₂}
     (hkp₂ : k ≫ p₂ = pullback.snd ψ₁ ψ₂ ≫ ι₂) {b : X₂' ⟶ X₂} {ι₂' : V₂ ⟶ X₂'}
     (hι₂'b : ι₂' ≫ b = ι₂) {c : X' ⟶ P} {f' : X' ⟶ X₂'} (hf' : IsProper B S hS f')
     (hlift : ∀ (x : points B S hS P) (y : points B S hS X₂'),
@@ -279,7 +281,7 @@ theorem closure_image_preimage_subset_image_closure_of_lift
       ∃ x' : points B S hS X', pointsMap B S hS _ c x' = x ∧ pointsMap B S hS _ f' x' = y)
     (T : Set (points B S hS V₁)) (Zs : Set (points B S hS U))
     (hsurj : ∀ z : points B S hS V₂, pointsMap B S hS _ ψ₂ z ∈ Zs →
-      ∃ w : points B S hS (pullback ψ₁ ψ₂), pointsMap B S hS _ (pullback.fst ψ₁ ψ₂) w ∈ T ∧
+      ∃ w : points B S hS (Limits.pullback ψ₁ ψ₂), pointsMap B S hS _ (pullback.fst ψ₁ ψ₂) w ∈ T ∧
         pointsMap B S hS _ (pullback.snd ψ₁ ψ₂) w = z) :
     closure (pointsMap B S hS V₂ ι₂' '' (pointsMap B S hS V₂ ψ₂ ⁻¹' Zs)) ⊆
       pointsMap B S hS _ f' '' closure (pointsMap B S hS _ c ⁻¹'
@@ -306,7 +308,7 @@ theorem exists_lift_fst_of_comp_eq {X₁ : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u
     (hU : IsAlgebraicSpace B S hS U) (hV₁ : IsAlgebraicSpace B S hS V₁)
     (hV₂ : IsAlgebraicSpace B S hS V₂) (hP : IsAlgebraicSpace B S hS P) {ψ₁ : V₁ ⟶ U}
     {ψ₂ : V₂ ⟶ U} {ι₁ : V₁ ⟶ X₁} {ι₂ : V₂ ⟶ X₂} (hι₂ : IsOpenImmersion B S hS ι₂)
-    {k : pullback ψ₁ ψ₂ ⟶ P} (hk : IsOpenImmersion B S hS k) {p₁ : P ⟶ X₁} {p₂ : P ⟶ X₂}
+    {k : Limits.pullback ψ₁ ψ₂ ⟶ P} (hk : IsOpenImmersion B S hS k) {p₁ : P ⟶ X₁} {p₂ : P ⟶ X₂}
     (hkp₁ : k ≫ p₁ = pullback.fst ψ₁ ψ₂ ≫ ι₁) (hkp₂ : k ≫ p₂ = pullback.snd ψ₁ ψ₂ ≫ ι₂)
     (hfoot : pointsMap B S hS P p₂ ⁻¹' Set.range (pointsMap B S hS V₂ ι₂) ⊆
       Set.range (pointsMap B S hS _ k))
@@ -342,7 +344,7 @@ theorem exists_isFlat_of_isFlat_cover {Y X₁ X₂ X₂' X' E : (BigFppfOver B S
     (hX₂' : IsAlgebraicSpace B S hS X₂')
     (hE : IsAlgebraicSpace B S hS E) {ψ₁ : V₁ ⟶ U} {ψ₂ : V₂ ⟶ U} {π₁ : X₁ ⟶ Y} {π₂ : X₂ ⟶ Y}
     {ι₁ : V₁ ⟶ X₁} {ι₂ : V₂ ⟶ X₂} (hι₂ : IsOpenImmersion B S hS ι₂)
-    {k : pullback ψ₁ ψ₂ ⟶ P} (hk : IsOpenImmersion B S hS k) {p₁ : P ⟶ X₁} {p₂ : P ⟶ X₂}
+    {k : Limits.pullback ψ₁ ψ₂ ⟶ P} (hk : IsOpenImmersion B S hS k) {p₁ : P ⟶ X₁} {p₂ : P ⟶ X₂}
     (hkp₁ : k ≫ p₁ = pullback.fst ψ₁ ψ₂ ≫ ι₁) (hkp₂ : k ≫ p₂ = pullback.snd ψ₁ ψ₂ ≫ ι₂)
     (hpp : p₁ ≫ π₁ = p₂ ≫ π₂)
     (hfoot : pointsMap B S hS P p₂ ⁻¹' Set.range (pointsMap B S hS V₂ ι₂) ⊆
@@ -360,7 +362,7 @@ theorem exists_isFlat_of_isFlat_cover {Y X₁ X₂ X₂' X' E : (BigFppfOver B S
       ∃ a₀ : points B S hS E, pointsMap B S hS _ p₀ a₀ = a)
     (Zs : Set (points B S hS U))
     (hsurj : ∀ z : points B S hS V₂, pointsMap B S hS _ ψ₂ z ∈ Zs →
-      ∃ w : points B S hS (pullback ψ₁ ψ₂), pointsMap B S hS _ (pullback.fst ψ₁ ψ₂) w ∈ T ∧
+      ∃ w : points B S hS (Limits.pullback ψ₁ ψ₂), pointsMap B S hS _ (pullback.fst ψ₁ ψ₂) w ∈ T ∧
         pointsMap B S hS _ (pullback.snd ψ₁ ψ₂) w = z)
     (Nset : Set (points B S hS X₁)) (hNo : IsOpen Nset)
     (hN : closure (pointsMap B S hS V₁ ι₁ '' T) ⊆ Nset) :
@@ -420,7 +422,7 @@ theorem exists_pullback_point_of_isIso_fromPreimage (hU : IsAlgebraicSpace B S h
     {j : U₁ ⟶ V₁}
     (hiso : IsIso ((reducedClosedSubspace B S hS U hU Zs hZs).fromPreimage (j ≫ ψ₁)))
     (z : points B S hS V₂) (hz : pointsMap B S hS _ ψ₂ z ∈ Zs) :
-    ∃ w : points B S hS (pullback ψ₁ ψ₂),
+    ∃ w : points B S hS (Limits.pullback ψ₁ ψ₂),
       pointsMap B S hS _ (pullback.fst ψ₁ ψ₂) w ∈
         pointsMap B S hS U₁ j '' (pointsMap B S hS U₁ (j ≫ ψ₁) ⁻¹' Zs) ∧
       pointsMap B S hS _ (pullback.snd ψ₁ ψ₂) w = z := by
@@ -449,7 +451,7 @@ Then there are a proper modification `b : X₂' ⟶ X₂` (a `V₂`-admissible b
 `ι₂`, and a flat morphism `t : E ⟶ X₂'` with `r : E ⟶ X₁` over `Y` landing in `N`, such that
 the image of `t` contains the closure of `ψ₂⁻¹ Z` and every scheme point of `E` lying over `V₂`
 comes, through `r`, from a point of `V₁` with the same image in `U`. -/
-theorem exists_isFlat_cover_closure_of_isEtale (hZ : B.Contains (⊤_ Scheme.{u}))
+theorem exists_isFlat_cover_closure_of_isEtale (hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u}))
     {Y X₁ X₂ : AlgebraicSpaces B S hS} (hYqc : IsQuasiCompactSpace B S hS Y.obj)
     (hYqs : IsAbsolutelyQuasiSeparated B S hS hZ Y.obj) (hU : IsAlgebraicSpace B S hS U)
     (hV₁ : IsAlgebraicSpace B S hS V₁) (hV₂ : IsAlgebraicSpace B S hS V₂)
@@ -513,3 +515,4 @@ theorem exists_isFlat_cover_closure_of_isEtale (hZ : B.Contains (⊤_ Scheme.{u}
 end AlgebraicGeometry.Space
 
 end
+end Stacks

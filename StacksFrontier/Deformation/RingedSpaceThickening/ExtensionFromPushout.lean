@@ -102,9 +102,10 @@ annihilation field of `conormalPushoutData` is proved through a family of statem
 * [Stacks Project, Tag 0GQ0](https://stacks.math.columbia.edu/tag/0GQ0)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits CategoryTheory.Pretriangulated
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.Pretriangulated
 open Opposite TopologicalSpace
 open Stacks.Sites.SqZeroPushout
 open Stacks.Sites.Conormal (IdealRestriction conormalSheaf conormalDesc
@@ -122,7 +123,7 @@ namespace AlgebraicGeometry.RingedSpaceThickening
 variable {X S : RingedSpace.{u, u}} {f : X ⟶ S}
   {G : SheafOfModules.{u} (ringSheaf
     (J := Opens.grothendieckTopology X.carrier) X.sheaf)}
-  {E : Functor (Opens X.carrier)ᵒᵖ (Type u)}
+  {E : CategoryTheory.Functor (Opens X.carrier)ᵒᵖ (Type u)}
   {α : E ⟶ underlyingPresheaf (Opens.grothendieckTopology X.carrier) X.sheaf}
   [Presheaf.IsLocallySurjective (Opens.grothendieckTopology X.carrier)
     (generatorsPresentation f E α).hom]
@@ -314,3 +315,4 @@ end Derived
 end AlgebraicGeometry.RingedSpaceThickening
 
 end
+end Stacks

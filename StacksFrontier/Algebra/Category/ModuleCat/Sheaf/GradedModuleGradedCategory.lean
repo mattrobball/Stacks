@@ -64,13 +64,15 @@ pieces of `L` and of `M`.
 * [Stacks Project, Tag 09MN](https://stacks.math.columbia.edu/tag/09MN)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory Opposite
+open _root_.CategoryTheory Opposite
 
 universe t a w v u
 
 namespace SheafOfModules
+open scoped _root_.SheafOfModules
 
 variable {C : Type u} [Category.{v} C] {J : GrothendieckTopology C} {R : Sheaf J RingCat.{t}}
   {A : GradedAlgebra.{t, a} R}
@@ -527,7 +529,7 @@ composition adds degrees. -/
 @[stacks 0FR1 "`Mod^gr(A)` is a graded category over `R = Γ(C, O)` with degree-`n` morphisms
 `Hom^n(L, M)`"]
 noncomputable instance instGradedCategory :
-    GradedCategory (Stacks.Cohomology.SiteModules.GlobalSectionRing R)
+    CategoryTheory.GradedCategory (Stacks.Cohomology.SiteModules.GlobalSectionRing R)
       (GradedModuleCat.{t, a, w} A) where
   grade L M := DirectSum.lofRange (R := Stacks.Cohomology.SiteModules.GlobalSectionRing R)
     (fun n => GradedHomOfDegree L.toGradedModule M.toGradedModule n)
@@ -544,7 +546,7 @@ noncomputable instance instGradedCategory :
 /-- A morphism of `Mod^gr(A)` has degree `n` if and only if it is a single homogeneous map of
 degree `n`. -/
 theorem mem_grade_iff {L M : GradedModuleCat.{t, a, w} A} {n : ℤ} {f : L ⟶ M} :
-    f ∈ GradedCategory.grade (R := Stacks.Cohomology.SiteModules.GlobalSectionRing R) L M n ↔
+    f ∈ CategoryTheory.GradedCategory.grade (R := Stacks.Cohomology.SiteModules.GlobalSectionRing R) L M n ↔
       ∃ g : GradedHomOfDegree L.toGradedModule M.toGradedModule n, DirectSum.of _ n g = f := Iff.rfl
 
 /-- The degree-`n` part `Hom^n(L, M)` of a morphism of `Mod^gr(A)`. -/
@@ -568,7 +570,7 @@ theorem degreePart_of_app {L M : GradedModuleCat.{t, a, w} A} {n d : ℤ} (h : n
   subst h
   rw [degreePart_of]
 
-open GradedCategory in
+open _root_.Stacks.CategoryTheory.GradedCategory in
 /-- A morphism of the degree-zero category `(Mod^gr(A))^0` is a single homogeneous map of
 degree zero, its degree-zero part. -/
 theorem degreeZero_eq_of {L M : GradedModuleCat.{t, a, w} A}
@@ -580,7 +582,7 @@ theorem degreeZero_eq_of {L M : GradedModuleCat.{t, a, w} A}
   rw [← hg, DirectSum.lof_eq_of]
   exact congrArg _ (degreePart_of g).symm
 
-open GradedCategory in
+open _root_.Stacks.CategoryTheory.GradedCategory in
 /-- The functor from `(Mod^gr(A))^0` to the category of graded `A`-modules: a degree-zero
 morphism is sent to its degree-zero part. -/
 noncomputable def fromDegreeZero :
@@ -601,7 +603,7 @@ noncomputable def fromDegreeZero :
       degreePart_of_app (zero_add 0), degreePart_of, degreePart_of,
       GradedHomOfDegree.comp_app_eq _ _ n n _ n (add_zero n)]
 
-open GradedCategory in
+open _root_.Stacks.CategoryTheory.GradedCategory in
 /-- The functor from the category of graded `A`-modules to `(Mod^gr(A))^0`: a homomorphism is
 sent to the homogeneous map of degree zero it defines. -/
 noncomputable def toDegreeZero : GradedModule.{t, a, w} A ⥤
@@ -617,7 +619,7 @@ noncomputable def toDegreeZero : GradedModule.{t, a, w} A ⥤
       (GradedHomOfDegree.ofGradedModuleHom_comp_app φ ψ i j _).symm).trans
       (comp_of_of (K := K) (L := L) (M := M) _ _).symm)
 
-open GradedCategory in
+open _root_.Stacks.CategoryTheory.GradedCategory in
 /-- **The associated category of `Mod^gr(A)` (Stacks 0FR1)**: the degree-zero category
 `(Mod^gr(A))^0` is equivalent to the category of graded `A`-modules, by the identity on objects;
 a degree-zero morphism is its degree-zero part, a homomorphism of graded `A`-modules. -/
@@ -641,3 +643,4 @@ end GradedModuleCat
 end SheafOfModules
 
 end
+end Stacks

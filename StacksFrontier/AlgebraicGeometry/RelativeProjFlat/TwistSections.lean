@@ -59,7 +59,7 @@ open AlgebraicGeometry.ProjectiveSpectrum.Proj
 universe u
 
 /-- The grading action of natural-number ring degrees on integer module degrees, by addition. -/
-local instance twistSectionDegreeVAdd : VAdd ℕ ℤ where
+local instance _root_.Stacks.twistSectionDegreeVAdd : VAdd ℕ ℤ where
   vadd n z := (n : ℤ) + z
 
 namespace Stacks.AlgebraicGeometry.RelativeProjBridge.SheafGradedAlgebra
@@ -81,13 +81,13 @@ public theorem flat_twistLocalization (N : ℕ)
     letI := A.sectionRingAlgebra U
     letI : Module Γ(S, U)
         (GradedModuleDegreeZeroLocalization (A.grading U)
-          (twistGrading (A.grading U) t) f) :=
+          (ProjectiveSpectrum.Proj.twistGrading (A.grading U) t) f) :=
       Module.compHom _
         ((HomogeneousLocalization.fromZeroRingHom (A.grading U) (Submonoid.powers f)).comp
           (GradedRing.toGradeZero (A.grading U) (A.strHom_mem U)))
     Module.Flat Γ(S, U)
       (GradedModuleDegreeZeroLocalization (A.grading U)
-        (twistGrading (A.grading U) t) f) := by
+        (ProjectiveSpectrum.Proj.twistGrading (A.grading U) t) f) := by
   let _ := A.sectionRingAlgebra U
   obtain ⟨K, hK⟩ : ∃ K : ℕ, K = N + t.natAbs := ⟨_, rfl⟩
   have hbound (i : ℕ) : (N : ℤ) ≤ (((K + i) * d : ℕ) : ℤ) + t := by
@@ -95,7 +95,7 @@ public theorem flat_twistLocalization (N : ℕ)
     have hmul' : ((K + i : ℕ) : ℤ) ≤ (((K + i) * d : ℕ) : ℤ) := Int.ofNat_le.mpr hmul
     push_cast at hmul'
     omega
-  refine flat_degreeZeroLocalization (A.grading U) (twistGrading (A.grading U) t)
+  refine ProjectiveSpectrum.Proj.flat_degreeZeroLocalization (A.grading U) (ProjectiveSpectrum.Proj.twistGrading (A.grading U) t)
     (GradedRing.toGradeZero (A.grading U) (A.strHom_mem U)) hf K
     (fun i => GradedRing.toSubmodules (A.grading U) (A.strHom_mem U)
       ((((K + i) * d : ℕ) : ℤ) + t).toNat) ?_ ?_
@@ -105,7 +105,7 @@ public theorem flat_twistLocalization (N : ℕ)
       rw [Int.toNat_of_nonneg hi]
       push_cast
       ring
-    rw [twistGrading_apply, hdeg, integerGrading_natCast]
+    rw [ProjectiveSpectrum.Proj.twistGrading_apply, hdeg, ProjectiveSpectrum.Proj.integerGrading_natCast]
     exact Iff.rfl
   · intro i
     refine A.flat_grading U (hNflat _ ?_) hU
@@ -127,14 +127,14 @@ public theorem flat_twistSections (N : ℕ)
     (hf : f ∈ A.grading U d) (t : ℤ) :
     letI := A.sectionRingAlgebra U
     let T : (AlgebraicGeometry.Proj (A.grading U)).Modules :=
-      twistingSheaf (A.grading U) t
+      ProjectiveSpectrum.Proj.twistingSheaf (A.grading U) t
     letI : Module Γ(S, U) Γ(T, Proj.basicOpen (A.grading U) f) :=
       Module.compHom _ ((Proj.awayToSection (A.grading U) f).hom.comp
         ((HomogeneousLocalization.fromZeroRingHom (A.grading U) (Submonoid.powers f)).comp
           (GradedRing.toGradeZero (A.grading U) (A.strHom_mem U))))
     Module.Flat Γ(S, U) Γ(T, Proj.basicOpen (A.grading U) f) := by
   let _ := A.sectionRingAlgebra U
-  let T : (AlgebraicGeometry.Proj (A.grading U)).Modules := twistingSheaf (A.grading U) t
+  let T : (AlgebraicGeometry.Proj (A.grading U)).Modules := ProjectiveSpectrum.Proj.twistingSheaf (A.grading U) t
   let φ : Γ(S, U) →+* HomogeneousLocalization.Away (A.grading U) f :=
     (HomogeneousLocalization.fromZeroRingHom (A.grading U) (Submonoid.powers f)).comp
       (GradedRing.toGradeZero (A.grading U) (A.strHom_mem U))
@@ -142,12 +142,12 @@ public theorem flat_twistSections (N : ℕ)
     Module.compHom _ ((Proj.awayToSection (A.grading U) f).hom.comp φ)
   let _ : Module Γ(S, U)
       (GradedModuleDegreeZeroLocalization (A.grading U)
-        (twistGrading (A.grading U) t) f) :=
+        (ProjectiveSpectrum.Proj.twistGrading (A.grading U) t) f) :=
     Module.compHom _ φ
-  let e := associatedModuleSheafStandardOpenEquiv (A.grading U)
-    (twistGrading (A.grading U) t) hf hd
+  let e := ProjectiveSpectrum.Proj.associatedModuleSheafStandardOpenEquiv (A.grading U)
+    (ProjectiveSpectrum.Proj.twistGrading (A.grading U) t) hf hd
   let eR : Γ(T, Proj.basicOpen (A.grading U) f) ≃ₗ[Γ(S, U)]
-      GradedModuleDegreeZeroLocalization (A.grading U) (twistGrading (A.grading U) t) f :=
+      GradedModuleDegreeZeroLocalization (A.grading U) (ProjectiveSpectrum.Proj.twistGrading (A.grading U) t) f :=
     { e.toAddEquiv with map_smul' := fun r x => e.map_smul (φ r) x }
   exact (Module.Flat.equiv_iff eR).mpr (A.flat_twistLocalization U N hNflat hU hd hf t)
 

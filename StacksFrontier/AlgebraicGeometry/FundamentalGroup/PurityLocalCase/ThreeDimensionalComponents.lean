@@ -62,9 +62,10 @@ through the identification of the associated primes of `A` with its minimal prim
 * [Stacks Project, Tag 0EKU](https://stacks.math.columbia.edu/tag/0EKU)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory IsLocalRing
+open _root_.CategoryTheory _root_.IsLocalRing
 open Stacks.Algebraization (closureLocalDimension krullDimToEInt nbhdHomComparisonOn
   OpensNearVanishing)
 open Stacks.LocalCohomology (cohomologicalDimension)
@@ -72,6 +73,7 @@ open Stacks.LocalCohomology (cohomologicalDimension)
 universe u
 
 namespace AlgebraicGeometry.LocalLefschetzSituation
+open scoped _root_.AlgebraicGeometry
 
 /-- **Every irreducible component of `X` not contained in `X₀` has dimension at least `3`.**
 The irreducible components of `X = Spec A` are the closed sets `V(𝔭)` for `𝔭` a minimal prime of
@@ -167,3 +169,4 @@ theorem completionFullyFaithful_finiteLocallyFree_on_of_threeDimensional
 end AlgebraicGeometry.LocalLefschetzSituation
 
 end
+end Stacks

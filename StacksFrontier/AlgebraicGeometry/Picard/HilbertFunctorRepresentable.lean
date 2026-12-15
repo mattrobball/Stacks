@@ -669,7 +669,7 @@ theorem exists_isAffineOpen_le_mem_supportOpens {X : Over S} (d : ℕ)
     change X.hom (Z.toAmbient z) ∈ V
     rw [Z.hom_toAmbient z, show Z.structural z = t from hz]
     exact hV
-  obtain ⟨r, hrE, hrV⟩ := hU₀.exists_basicOpen_subset_of_finite hEfin hEU₀ (X.hom ⁻¹ᵁ V) hEV
+  obtain ⟨r, hrE, hrV⟩ := (AlgebraicGeometry.IsAffineOpen.exists_basicOpen_subset_of_finite hU₀ hEfin hEU₀ (X.hom ⁻¹ᵁ V) hEV)
   refine ⟨X.left.basicOpen r, hU₀.basicOpen r, hrV, ?_⟩
   rw [Z.mem_supportOpens_iff]
   intro z hz
@@ -709,7 +709,7 @@ theorem locallySurjective_baseChart (hX : FamiliesClosedInAmbient X) (d : ℕ)
     (hXd : ∀ (s : S) (x : Fin d → X.left), (∀ i, X.hom.base (x i) = s) →
       ∃ U : X.left.Opens, IsAffineOpen U ∧ ∀ i, x i ∈ U) :
     Presheaf.IsLocallySurjective Scheme.zariskiTopology.{u}
-      (Sigma.desc (baseChart hX d)) := by
+      (Limits.Sigma.desc (baseChart hX d)) := by
   classical
   constructor
   intro T x
@@ -769,7 +769,7 @@ theorem nonempty_representsHilbertFunctorOfRank_of_familiesClosedInAmbient {X : 
       ∃ U : X.left.Opens, IsAffineOpen U ∧ ∀ i, x i ∈ U) :
     Nonempty (Σ H : Over S, RepresentsHilbertFunctorOfRank X H d) := by
   let : Presheaf.IsLocallySurjective Scheme.zariskiTopology.{u}
-      (Sigma.desc (baseChart hX d)) := locallySurjective_baseChart hX d hXd
+      (Limits.Sigma.desc (baseChart hX d)) := locallySurjective_baseChart hX d hXd
   have hrep : (totalPresheaf (hilbertFunctorOfRank X d)).IsRepresentable :=
     Scheme.LocalRepresentability.isRepresentable
       (F := ⟨totalPresheaf (hilbertFunctorOfRank X d),
@@ -792,7 +792,7 @@ the `d`-tuple form the tag states — it is what the footnote to the source's pr
 `nonempty_representsHilbertFunctorOfRank_of_exists_isAffineOpen_forall_mem_of_isSeparated`
 in `StacksFrontier/AlgebraicGeometry/Picard/HilbertFunctorRepresentableAmbient.lean`. -/
 theorem nonempty_representsHilbertFunctorOfRank_of_hasAffineFinitePointsInFibres {X : Over S}
-    (hX : HasAffineFinitePointsInFibres X.hom) (d : ℕ) :
+    (hX : AlgebraicGeometry.HasAffineFinitePointsInFibres X.hom) (d : ℕ) :
     Nonempty (Σ H : Over S, RepresentsHilbertFunctorOfRank X H d) :=
   nonempty_representsHilbertFunctorOfRank_of_familiesClosedInAmbient
     (familiesClosedInAmbient_of_hasAffineFinitePointsInFibres hX) d

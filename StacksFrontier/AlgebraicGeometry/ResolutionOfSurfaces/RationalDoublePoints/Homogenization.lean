@@ -46,11 +46,13 @@ summand dehomogenizes to its own homogeneous component because `t₁ ↦ 1` and 
 * [Stacks Project, Tag 0BGE](https://stacks.math.columbia.edu/tag/0BGE)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open MvPolynomial
+open _root_.MvPolynomial
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-! ### Evaluating a homogeneous polynomial at a scaled point -/
 
@@ -102,7 +104,7 @@ public theorem dehomogenizeFirst_rename_succ (k : Type*) [CommRing k] {m : ℕ}
     dehomogenizeFirst k m (MvPolynomial.rename Fin.succ f) = f := by
   rw [dehomogenizeFirst, MvPolynomial.aeval_rename,
     show (Fin.cons 1 MvPolynomial.X : Fin (m + 1) → MvPolynomial (Fin m) k) ∘ Fin.succ
-      = MvPolynomial.X from funext fun p => Fin.cons_succ _ _ _,
+      = MvPolynomial.X from _root_.funext fun p => Fin.cons_succ _ _ _,
     MvPolynomial.aeval_X_left_apply]
 
 /-- **Homogenizing in a degree at least the total degree and dehomogenizing again returns the
@@ -137,3 +139,4 @@ public theorem exists_isHomogeneous_dehomogenizeFirst_eq (k : Type*) [CommRing k
 end AlgebraicGeometry
 
 end
+end Stacks

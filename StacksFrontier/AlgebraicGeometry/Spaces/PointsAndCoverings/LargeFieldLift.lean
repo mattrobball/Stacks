@@ -45,18 +45,20 @@ into `k`.
 * [Stacks Project, Tag 0488](https://stacks.math.columbia.edu/tag/0488)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
-open scoped TensorProduct
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
+open scoped _root_.TensorProduct
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 /-- Along an étale morphism, residue fields of the source stay below a cardinal exceeding `ℵ₀`
 and every residue field of the target. -/
-private theorem cardinalMk_residueField_lt_of_etale {X Y : Scheme.{u}} (f : X ⟶ Y) [Etale f]
+private theorem cardinalMk_residueField_lt_of_etale {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y) [AlgebraicGeometry.Etale f]
     (x : X) {K : Type u}
     (hK : Cardinal.aleph0 ⊔ ⨆ y : Y, Cardinal.mk (Y.residueField y) < Cardinal.mk K) :
     Cardinal.mk (X.residueField x) < Cardinal.mk K := by
@@ -67,14 +69,14 @@ private theorem cardinalMk_residueField_lt_of_etale {X Y : Scheme.{u}} (f : X �
     (((le_ciSup Cardinal.bddAbove_of_small (f x)).trans (le_max_right _ _)).trans_lt hK)
     ((le_max_left _ _).trans_lt hK)
 
-private theorem toScheme_map_comp_inclusion_map_hom (B : BigFppfSite.{u}) (S : Scheme.{u})
+private theorem toScheme_map_comp_inclusion_map_hom (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u})
     (hS : B.Contains S) {X Y : BigFppfOver B S hS} (f : X ⟶ Y) :
     (BigFppfOver.toScheme B S hS).map f ≫ B.inclusion.map Y.hom = B.inclusion.map X.hom :=
   (B.inclusion.map_comp f.left Y.hom).symm.trans (congrArg B.inclusion.map (Over.w f))
 
 /-- A morphism of the underlying schemes of two objects of the big fppf site of `S` compatible
 with their structure morphisms comes from a morphism of the site. -/
-private theorem exists_hom_of_toScheme_map (B : BigFppfSite.{u}) (S : Scheme.{u})
+private theorem exists_hom_of_toScheme_map (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u})
     (hS : B.Contains S) {X Y : BigFppfOver B S hS}
     (g : (BigFppfOver.toScheme B S hS).obj X ⟶ (BigFppfOver.toScheme B S hS).obj Y)
     (hg : g ≫ B.inclusion.map Y.hom = B.inclusion.map X.hom) :
@@ -86,23 +88,23 @@ private theorem exists_hom_of_toScheme_map (B : BigFppfSite.{u}) (S : Scheme.{u}
 /-- Along a morphism of representable presheaves on the big fppf site of `S` that is étale,
 residue fields of the source stay below a cardinal exceeding `ℵ₀` and every residue field of
 the target. -/
-private theorem cardinalMk_residueField_lt_of_presheaf_etale (B : BigFppfSite.{u}) (S : Scheme.{u})
+private theorem cardinalMk_residueField_lt_of_presheaf_etale (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u})
     (hS : B.Contains S) {U U' : BigFppfOver B S hS} (p : yoneda.obj U' ⟶ yoneda.obj U)
     (hp : (MorphismProperty.presheaf (MorphismProperty.inverseImage
-      (@Etale.{u} : MorphismProperty Scheme.{u}) (BigFppfOver.toScheme B S hS))) p)
+      (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}) (BigFppfOver.toScheme B S hS))) p)
     (u : (BigFppfOver.toScheme B S hS).obj U') {K : Type u}
     (hK : Cardinal.aleph0 ⊔ ⨆ t : (BigFppfOver.toScheme B S hS).obj U,
       Cardinal.mk (((BigFppfOver.toScheme B S hS).obj U).residueField t) < Cardinal.mk K) :
     Cardinal.mk (((BigFppfOver.toScheme B S hS).obj U').residueField u) < Cardinal.mk K := by
   let : PreservesLimitsOfShape WalkingCospan (BigFppfOver.toScheme B S hS) :=
     preservesLimitsOfShape_walkingCospan_toScheme B S hS
-  let QEtale := MorphismProperty.inverseImage (@Etale.{u} : MorphismProperty Scheme.{u})
+  let QEtale := MorphismProperty.inverseImage (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
     (BigFppfOver.toScheme B S hS)
   let : QEtale.IsStableUnderBaseChange :=
-    MorphismProperty.inverseImage_isStableUnderBaseChange (BigFppfOver.toScheme B S hS)
-      (@Etale.{u} : MorphismProperty Scheme.{u})
+    CategoryTheory.MorphismProperty.inverseImage_isStableUnderBaseChange (BigFppfOver.toScheme B S hS)
+      (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
   rw [← yoneda.map_preimage p] at hp
-  have : Etale ((BigFppfOver.toScheme B S hS).map (yoneda.preimage p)) :=
+  have : AlgebraicGeometry.Etale ((BigFppfOver.toScheme B S hS).map (yoneda.preimage p)) :=
     (MorphismProperty.relative_map_iff (F := yoneda) (P := QEtale)).mp hp
   exact cardinalMk_residueField_lt_of_etale
     ((BigFppfOver.toScheme B S hS).map (yoneda.preimage p)) u hK
@@ -110,11 +112,11 @@ private theorem cardinalMk_residueField_lt_of_presheaf_etale (B : BigFppfSite.{u
 /-- If the image under `yoneda.map α ≫ q` of the canonical point of `U` at `u` and a `k`-valued
 point `y` of `G` define the same point of `G`, then `α u` lies in the image of the pullback of
 `q` along `y`. -/
-private theorem exists_pullback_point_of_class_eq (B : BigFppfSite.{u}) (S : Scheme.{u})
+private theorem exists_pullback_point_of_class_eq (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u})
     (hS : B.Contains S) {G : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} {U V : BigFppfOver B S hS}
     {q : yoneda.obj V ⟶ G} (hq : yoneda.relativelyRepresentable q) (α : U ⟶ V)
     (u : (BigFppfOver.toScheme B S hS).obj U) {k : Type u} [Field k]
-    {hk : B.Contains (Spec (.of k))} {b : Spec (.of k) ⟶ S}
+    {hk : B.Contains (AlgebraicGeometry.Spec (.of k))} {b : AlgebraicGeometry.Spec (.of k) ⟶ S}
     {y : G.obj (Opposite.op (Over.mk (⟨b⟩ : B.obj hk ⟶ B.obj hS)))}
     (hclass : (FieldValuedPoint.map B S hS (yoneda.obj U) (yoneda.map α ≫ q)
         (canonicalSiteFieldPoint B S hS U u)).class B S hS G =
@@ -146,20 +148,20 @@ private theorem exists_pullback_point_of_class_eq (B : BigFppfSite.{u}) (S : Sch
   let cpPu : ↥(Tsch.obj pu.siteObject) := IsLocalRing.closedPoint pu.carrier
   refine ⟨Tsch.map (hq.lift' rhoV rhoT hNat) cpR, ?_⟩
   have h := congrArg (fun g : r.siteObject ⟶ V => Tsch.map g cpR) (hq.lift'_fst rhoV rhoT hNat)
-  simp only [rhoV, Functor.map_comp, Scheme.Hom.comp_apply] at h
+  simp only [rhoV, Functor.map_comp, AlgebraicGeometry.Scheme.Hom.comp_apply] at h
   refine h.trans ?_
   rw [Subsingleton.elim (Tsch.map mU' cpR) cpPu]
   exact congrArg (Tsch.map α) (canonicalSiteFieldPoint_point B S hS U u)
 
 /-- A point of the pullback of an étale chart `q` of `G` along a `k`-valued point `y`, with `k`
 separably closed, is the image of a `k`-valued section of the chart lying over `y`. -/
-private theorem exists_section_of_pullback_point (B : BigFppfSite.{u}) (S : Scheme.{u})
+private theorem exists_section_of_pullback_point (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u})
     (hS : B.Contains S) {G : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} {V : BigFppfOver B S hS}
     {q : yoneda.obj V ⟶ G} (hq : yoneda.relativelyRepresentable q)
-    (hq_etale : (MorphismProperty.inverseImage (@Etale.{u} : MorphismProperty Scheme.{u})
+    (hq_etale : (MorphismProperty.inverseImage (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf q)
-    {k : Type u} [Field k] [IsSepClosed k] {hk : B.Contains (Spec (.of k))}
-    {b : Spec (.of k) ⟶ S} (y : G.obj (Opposite.op (Over.mk (⟨b⟩ : B.obj hk ⟶ B.obj hS))))
+    {k : Type u} [Field k] [IsSepClosed k] {hk : B.Contains (AlgebraicGeometry.Spec (.of k))}
+    {b : AlgebraicGeometry.Spec (.of k) ⟶ S} (y : G.obj (Opposite.op (Over.mk (⟨b⟩ : B.obj hk ⟶ B.obj hS))))
     (z : (BigFppfOver.toScheme B S hS).obj (hq.pullback (yonedaEquiv.symm y))) :
     ∃ g : Over.mk (⟨b⟩ : B.obj hk ⟶ B.obj hS) ⟶ V,
       q.app (Opposite.op (Over.mk (⟨b⟩ : B.obj hk ⟶ B.obj hS))) g = y ∧
@@ -167,22 +169,22 @@ private theorem exists_section_of_pullback_point (B : BigFppfSite.{u}) (S : Sche
         (BigFppfOver.toScheme B S hS).map (hq.fst' (yonedaEquiv.symm y)) z := by
   let T : BigFppfOver B S hS := Over.mk (⟨b⟩ : B.obj hk ⟶ B.obj hS)
   let : Unique ↥((BigFppfOver.toScheme B S hS).obj T) := PrimeSpectrum.instUnique
-  let : Unique ↥(Spec (.of k)) := PrimeSpectrum.instUnique
+  let : Unique ↥(AlgebraicGeometry.Spec (.of k)) := PrimeSpectrum.instUnique
   let η : yoneda.obj T ⟶ G := yonedaEquiv.symm y
   let sT : hq.pullback η ⟶ T := hq.snd η
   let : PreservesLimitsOfShape WalkingCospan (BigFppfOver.toScheme B S hS) :=
     preservesLimitsOfShape_walkingCospan_toScheme B S hS
-  let QEtale := MorphismProperty.inverseImage (@Etale.{u} : MorphismProperty Scheme.{u})
+  let QEtale := MorphismProperty.inverseImage (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
     (BigFppfOver.toScheme B S hS)
   let : QEtale.IsStableUnderBaseChange :=
-    MorphismProperty.inverseImage_isStableUnderBaseChange (BigFppfOver.toScheme B S hS)
-      (@Etale.{u} : MorphismProperty Scheme.{u})
-  have : Etale ((BigFppfOver.toScheme B S hS).map sT) :=
+    CategoryTheory.MorphismProperty.inverseImage_isStableUnderBaseChange (BigFppfOver.toScheme B S hS)
+      (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
+  have : AlgebraicGeometry.Etale ((BigFppfOver.toScheme B S hS).map sT) :=
     (MorphismProperty.relative_map_iff (F := yoneda) (P := QEtale)).mp
       ((MorphismProperty.relative_isStableUnderBaseChange QEtale).of_isPullback
         (hq.isPullback η) hq_etale)
-  obtain ⟨barR, hbarR, hbarRpt⟩ := Scheme.exists_fac_of_etale_of_isSepClosed
-    ((BigFppfOver.toScheme B S hS).map sT) (𝟙 (Spec (.of k))) z (Subsingleton.elim _ _)
+  obtain ⟨barR, hbarR, hbarRpt⟩ := AlgebraicGeometry.Scheme.exists_fac_of_etale_of_isSepClosed
+    ((BigFppfOver.toScheme B S hS).map sT) (𝟙 (AlgebraicGeometry.Spec (.of k))) z (Subsingleton.elim _ _)
   obtain ⟨barRSite, hbarRSite⟩ :=
     exists_hom_of_toScheme_map B S hS (X := T) (Y := hq.pullback η) barR (by
       rw [← toScheme_map_comp_inclusion_map_hom B S hS sT, ← Category.assoc, hbarR]
@@ -205,20 +207,20 @@ private theorem exists_section_of_pullback_point (B : BigFppfSite.{u}) (S : Sche
 point lifts over the same sufficiently large algebraically closed field: the map
 `X(k) → |X| ×_{|Y|} Y(k)` is surjective. -/
 theorem exists_lift_of_large_field
-    (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+    (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {F G : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
     (_hF : IsAlgebraicSpace B S hS F)
     (hG : IsAlgebraicSpace B S hS G)
     (a : F ⟶ G)
     (U : BigFppfOver B S hS) (p : yoneda.obj U ⟶ F)
     (hp_surjective : (MorphismProperty.presheaf (MorphismProperty.inverseImage
-      (@Surjective.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.Surjective.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS))) p)
     (_hp_etale : (MorphismProperty.presheaf (MorphismProperty.inverseImage
-      (@Etale.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS))) p)
     (k : Type u) [Field k] [IsAlgClosed k]
-    (hk : B.Contains (Spec (.of k))) (b : Spec (.of k) ⟶ S)
+    (hk : B.Contains (AlgebraicGeometry.Spec (.of k))) (b : AlgebraicGeometry.Spec (.of k) ⟶ S)
     (hlarge : Cardinal.aleph0 ⊔
       ⨆ u : (BigFppfOver.toScheme B S hS).obj U,
         Cardinal.mk (((BigFppfOver.toScheme B S hS).obj U).residueField u) <
@@ -282,3 +284,4 @@ theorem exists_lift_of_large_field
 end AlgebraicGeometry.Space
 
 end
+end Stacks

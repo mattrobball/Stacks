@@ -74,11 +74,13 @@ to be an isomorphism, and the three conclusions transport back along it.
 * [Stacks Project, Tag 0AT2](https://stacks.math.columbia.edu/tag/0AT2)
 -/
 
+namespace Stacks
 @[expose] public section
 
 universe u₁ u₂ u₃ u₄ u₅
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 private theorem exists_finiteType_localizedAtPrime (A B : Type*) [CommRing A] [CommRing B]
     [Algebra A B] [IsLocalRing B] [Algebra.EssFiniteType A B] :
@@ -593,7 +595,7 @@ is injective.
 
 Only test modules in the universe of the base ring are needed: flatness is detected on
 submodules of modules in that universe. -/
-theorem _root_.Module.Flat.of_rTensor_injective_of_flat {R : Type u₁} {X : Type u₂} {Y : Type u₃}
+theorem _root_.Stacks.Module.Flat.of_rTensor_injective_of_flat {R : Type u₁} {X : Type u₂} {Y : Type u₃}
     [CommRing R] [AddCommGroup X] [Module R X] [AddCommGroup Y] [Module R Y] [Module.Flat R Y]
     (u : X →ₗ[R] Y)
     (hu : ∀ (Q : Type u₁) [AddCommGroup Q] [Module R Q], Function.Injective (u.rTensor Q)) :
@@ -653,3 +655,4 @@ theorem injectiveModuloMaximalIdealConclusion_of_rTensor_injective_cases
 end AlgebraicGeometry
 
 end
+end Stacks

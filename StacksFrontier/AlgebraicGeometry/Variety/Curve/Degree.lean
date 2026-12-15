@@ -70,17 +70,19 @@ left-tensor functor of the sheaf is an equivalence, which is also what
 
 @[expose] public noncomputable section
 
-open CategoryTheory
+namespace Stacks
+open _root_.CategoryTheory
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- The degree of a finite locally free sheaf of constant rank on a proper scheme of
 dimension at most one over a field. -/
 @[stacks 0AYR "finite locally free case", stacks 0BRX "the degree formula"]
 public noncomputable def curveDegree (k : Type u) [Field k]
-    {X : Scheme.{u}} (f : X ⟶ Spec (.of k)) [IsProper f]
+    {X : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ AlgebraicGeometry.Spec (.of k)) [AlgebraicGeometry.IsProper f]
     (_hdim : topologicalKrullDim X ≤ 1) (E : X.Modules) (rank : ℕ)
     [SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} E rank] : ℤ :=
   (∑ᶠ n : ℕ, (-1 : ℤ) ^ n *
@@ -92,10 +94,10 @@ public noncomputable def curveDegree (k : Type u) [Field k]
 /-- The defining Euler-characteristic formula for degree when the coherence needed for
 `eulerCharacteristic` is available. -/
 public theorem curveDegree_eq_eulerCharacteristic_sub (k : Type u) [Field k]
-    {X : Scheme.{u}} (f : X ⟶ Spec (.of k)) [IsProper f]
+    {X : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ AlgebraicGeometry.Spec (.of k)) [AlgebraicGeometry.IsProper f]
     (hdim : topologicalKrullDim X ≤ 1) (E : X.Modules) (rank : ℕ)
     [SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} E rank]
-    [E.IsCoherent] [(SheafOfModules.unit X.ringCatSheaf).IsCoherent] :
+    [(Root.SheafOfModules.IsCoherent E)] [(Root.SheafOfModules.IsCoherent (SheafOfModules.unit X.ringCatSheaf))] :
     curveDegree k f hdim E rank =
       eulerCharacteristic k f E -
         (rank : ℤ) * eulerCharacteristic k f (SheafOfModules.unit X.ringCatSheaf) := rfl
@@ -104,7 +106,7 @@ public theorem curveDegree_eq_eulerCharacteristic_sub (k : Type u) [Field k]
 field: its Euler characteristic minus the Euler characteristic of the structure sheaf. -/
 @[stacks 0AYR "invertible case"]
 public noncomputable def invertibleCurveDegree (k : Type u) [Field k]
-    {X : Scheme.{u}} (f : X ⟶ Spec (.of k)) [IsProper f]
+    {X : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ AlgebraicGeometry.Spec (.of k)) [AlgebraicGeometry.IsProper f]
     (_hdim : topologicalKrullDim X ≤ 1) (L : X.Modules)
     [SheafOfModules.IsInvertible X.presheaf X.ringCatSheaf.property L] : ℤ :=
   (∑ᶠ n : ℕ, (-1 : ℤ) ^ n *
@@ -116,7 +118,7 @@ public noncomputable def invertibleCurveDegree (k : Type u) [Field k]
 /-- The degree of an invertible sheaf agrees with the rank-one specialization of the degree
 of a finite locally free sheaf. -/
 @[simp] public theorem invertibleCurveDegree_eq_curveDegree (k : Type u) [Field k]
-    {X : Scheme.{u}} (f : X ⟶ Spec (.of k)) [IsProper f]
+    {X : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ AlgebraicGeometry.Spec (.of k)) [AlgebraicGeometry.IsProper f]
     (hdim : topologicalKrullDim X ≤ 1) (L : X.Modules)
     [SheafOfModules.IsInvertible X.presheaf X.ringCatSheaf.property L]
     [SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} L 1] :
@@ -126,12 +128,13 @@ of a finite locally free sheaf. -/
 /-- The defining Euler-characteristic formula for the degree of an invertible sheaf when the
 coherence needed for `eulerCharacteristic` is available. -/
 public theorem invertibleCurveDegree_eq_eulerCharacteristic_sub (k : Type u) [Field k]
-    {X : Scheme.{u}} (f : X ⟶ Spec (.of k)) [IsProper f]
+    {X : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ AlgebraicGeometry.Spec (.of k)) [AlgebraicGeometry.IsProper f]
     (hdim : topologicalKrullDim X ≤ 1) (L : X.Modules)
     [SheafOfModules.IsInvertible X.presheaf X.ringCatSheaf.property L]
-    [L.IsCoherent] [(SheafOfModules.unit X.ringCatSheaf).IsCoherent] :
+    [(Root.SheafOfModules.IsCoherent L)] [(Root.SheafOfModules.IsCoherent (SheafOfModules.unit X.ringCatSheaf))] :
     invertibleCurveDegree k f hdim L =
       eulerCharacteristic k f L -
         eulerCharacteristic k f (SheafOfModules.unit X.ringCatSheaf) := rfl
 
 end AlgebraicGeometry
+end Stacks

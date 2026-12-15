@@ -24,6 +24,7 @@ facts the colimit assertion of Stacks 0829 is assembled from.
 * [Stacks Project, Tag 0829](https://stacks.math.columbia.edu/tag/0829)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasBinaryProducts
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify_over
@@ -33,11 +34,12 @@ attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsL
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u v w
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 section Subobjects
 
@@ -75,7 +77,7 @@ end Subobjects
 
 section Space
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     (F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u) (hF : IsAlgebraicSpace B S hS F)
 
 /-- **The image of a morphism out of a finite type quasi-coherent module is a finite type
@@ -83,8 +85,8 @@ quasi-coherent submodule of the target**, when the target is quasi-coherent: it 
 because quasi-coherence is closed under kernels and cokernels, and of finite type because it is a
 quotient of the source. -/
 theorem finiteTypeQuasicoherentSubobjectProperty_imageSubobject
-    {M G : Modules.{u, u} B S hS F hF} (f : M ⟶ G) (hM : M.IsQuasicoherentOnSite)
-    (hG : G.IsQuasicoherentOnSite) (hfin : M.IsFiniteType) :
+    {M G : Modules.{u, u} B S hS F hF} (f : M ⟶ G) (hM : (SheafOfModules.IsQuasicoherentOnSite M))
+    (hG : (SheafOfModules.IsQuasicoherentOnSite G)) (hfin : M.IsFiniteType) :
     finiteTypeQuasicoherentSubobjectProperty B S hS F hF G (imageSubobject f) := by
   refine ⟨isQuasicoherentOnSite_image B S hS F hF
     (isClosedUnderKernels_quasicoherentSheaves B S hS F hF
@@ -102,3 +104,4 @@ end Space
 end AlgebraicGeometry.Space
 
 end
+end Stacks

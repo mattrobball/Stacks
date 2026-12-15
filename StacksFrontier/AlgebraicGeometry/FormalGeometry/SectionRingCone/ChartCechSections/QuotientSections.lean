@@ -37,13 +37,13 @@ open AlgebraicGeometry CategoryTheory CategoryTheory.Limits MonoidalCategory Opp
 open Stacks.TensorPowers (natTensorPow)
 open Stacks.GradedSections (powSections sectionRing)
 open Stacks.AmpleFiniteAvoidance (nvOpen grading)
-open AlgebraicGeometry.ProjectiveSpectrum.Proj (integerGrading)
+open _root_.Stacks.AlgebraicGeometry.ProjectiveSpectrum.Proj (integerGrading)
 open Stacks.LocalCohomology (powerQuotientShortComplex powerQuotientSESMap cechModMap cechModMap_mk)
 
 open Stacks.AlgebraicGeometry.TopDegreeBaseChange (presheaf_map_homOfLE_comp)
-open Deformation.Artin.SectionsSheaf (modulesHom_app_presheaf_map)
+open _root_.Stacks.Deformation.Artin.SectionsSheaf (modulesHom_app_presheaf_map)
 
-attribute [local instance] instVAddNatIntGradedLocalizedModule
+attribute [local instance] Stacks.instVAddNatIntGradedLocalizedModule
 
 attribute [local instance] Stacks.SheafOfModules.monoidalCategoryPresheafOfModules
   Stacks.SheafOfModules.symmetricCategoryPresheafOfModules
@@ -104,7 +104,7 @@ theorem chartQuotientReduction_sub {d : ℕ} (hd : 0 < d) (a : powSections L d) 
 /-- **Two lifts of the same section of the quotient have the same reduced chart image**, on any
 affine chart with a degree-one factor. -/
 theorem chartQuotientReduction_eq_of_quotPi_eq {d : ℕ} (hd : 0 < d) (a : powSections L d)
-    (t : powSections L 1) {k : ℕ} {c : sectionRing L} (hc : c ∈ grading L k) (hk : 1 + k = d)
+    (t : powSections L 1) {k : ℕ} {c : sectionRing L} (hc : c ∈ AmpleFiniteAvoidance.grading L k) (hk : 1 + k = d)
     (hac : DirectSum.of (powSections L) 1 t * c = DirectSum.of (powSections L) d a)
     (haff : IsAffineOpen (nvOpen L a)) (m n : ℕ) [(natTensorPow L m).IsQuasicoherent]
     {σ σ' : Γ(natTensorPow L m, nvOpen L a)}
@@ -115,7 +115,7 @@ theorem chartQuotientReduction_eq_of_quotPi_eq {d : ℕ} (hd : 0 < d) (a : powSe
 
 /-- The reduced chart image determines the section of the quotient on the chart. -/
 theorem quotPi_eq_of_chartQuotientReduction_eq {d : ℕ} (hd : 0 < d) (a : powSections L d)
-    (t : powSections L 1) {k : ℕ} {c : sectionRing L} (hc : c ∈ grading L k) (hk : 1 + k = d)
+    (t : powSections L 1) {k : ℕ} {c : sectionRing L} (hc : c ∈ AmpleFiniteAvoidance.grading L k) (hk : 1 + k = d)
     (hac : DirectSum.of (powSections L) 1 t * c = DirectSum.of (powSections L) d a)
     (haff : IsAffineOpen (nvOpen L a)) (m n : ℕ) [(natTensorPow L m).IsQuasicoherent]
     {σ σ' : Γ(natTensorPow L m, nvOpen L a)}
@@ -258,21 +258,21 @@ theorem cechTermOneEquiv_quotCechSection (n : ℕ)
 theorem quotCechSection_mem_kerDegree (n : ℕ)
     (y : Γ(Stacks.Algebraization.idealPowerQuotient (AlgebraicGeometry.zeroScheme X L s) (n + 1)
       (natTensorPow L m), ⊤)) :
-    quotCechSection L hL fam s haff m n y ∈ kerDegree (grading L) (famRing L fam)
+    quotCechSection L hL fam s haff m n y ∈ kerDegree (AmpleFiniteAvoidance.grading L) (famRing L fam)
       (powerQuotientShortComplex (sectionDegreeOne L s) (sectionRingModule (L := L)) (n + 1)).X₃
       (quotientTowerPiece (sectionRingModule (L := L))
-        (integerGrading (S := sectionRing L) (grading L)) (sectionDegreeOne L s) (n + 1))
+        (integerGrading (S := sectionRing L) (AmpleFiniteAvoidance.grading L)) (sectionDegreeOne L s) (n + 1))
       (m : ℤ) := by
   refine (mem_gradedCechTerm_one_iff _ _ _ _ _ _).2 fun j => ?_
   change Stacks.LocalCohomology.cechTermOneEquiv _ _ (quotCechSection L hL fam s haff m n
       y).val j ∈ _
   rw [cechTermOneEquiv_quotCechSection]
-  exact cechModMap_mem_gradedPiece (𝒜 := grading L) (fam := famRing L fam)
+  exact cechModMap_mem_gradedPiece (𝒜 := AmpleFiniteAvoidance.grading L) (fam := famRing L fam)
     (hc := fun i => Stacks.ExternalGrading.of_mem_summand 1 (fam i))
     (P := sectionRingModule (L := L))
-    (𝒢 := integerGrading (S := sectionRing L) (grading L))
+    (𝒢 := integerGrading (S := sectionRing L) (AmpleFiniteAvoidance.grading L))
     (𝒢' := quotientTowerPiece (sectionRingModule (L := L))
-      (integerGrading (S := sectionRing L) (grading L)) (sectionDegreeOne L s) (n + 1))
+      (integerGrading (S := sectionRing L) (AmpleFiniteAvoidance.grading L)) (sectionDegreeOne L s) (n + 1))
     (g := quotProj L s n)
     (mem_quotientTowerPiece_g _ _ _ (n + 1)) {j} (singletonChart_mem L hL fam j m _)
 

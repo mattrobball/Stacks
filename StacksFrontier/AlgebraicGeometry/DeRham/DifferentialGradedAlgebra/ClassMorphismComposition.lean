@@ -97,7 +97,7 @@ namespace SheafOfModules.DifferentialGradedModule
 
 /-- If `c = F(t) ≫ r₁ ≫ r₂ ≫ r₃ ≫ S(a)` and `a ≫ b = 𝟙`, then `a ≫ F(g ≫ t) ≫ r₁ ≫ r₂ ≫ r₃` is
 `a ≫ (F(g) ≫ c) ≫ S(b)`. -/
-private theorem comp_map_comp_eq {D E : Type*} [Category* D] [Category* E] (F : D ⥤ E)
+private theorem _root_.Stacks.SheafOfModules.DifferentialGradedModule.comp_map_comp_eq {D E : Type*} [Category* D] [Category* E] (F : D ⥤ E)
     (S : E ⥤ E) {P Q R : D} {U V W : E} (a : U ⟶ F.obj P) (b : F.obj P ⟶ U) (g : P ⟶ Q)
     (t : Q ⟶ R) (r₁ : F.obj R ⟶ V) (r₂ : V ⟶ W) (r₃ : W ⟶ S.obj U)
     (c : F.obj Q ⟶ S.obj (F.obj P)) (hc : c = F.map t ≫ r₁ ≫ r₂ ≫ r₃ ≫ S.map a)
@@ -107,64 +107,64 @@ private theorem comp_map_comp_eq {D E : Type*} [Category* D] [Category* E] (F : 
   simp only [Category.assoc, ← S.map_comp, hab, S.map_id, Category.comp_id]
 
 /-- If `f' = e⁻¹ ≫ f ≫ S(e)`, then `f = e ≫ f' ≫ S(e⁻¹)`. -/
-private theorem eq_hom_comp_comp_map_inv {C : Type*} [Category* C] (S : C ⥤ C) {P Q : C}
+private theorem _root_.Stacks.SheafOfModules.DifferentialGradedModule.eq_hom_comp_comp_map_inv {C : Type*} [Category* C] (S : C ⥤ C) {P Q : C}
     (e : P ≅ Q) (f : P ⟶ S.obj P) (f' : Q ⟶ S.obj Q) (hf : f' = e.inv ≫ f ≫ S.map e.hom) :
     f = e.hom ≫ f' ≫ S.map e.inv := by
   simp [hf]
 
 /-- Conjugating the identity in degree zero by an isomorphism gives the identity. -/
-private theorem inv_comp_mk₀_comp_map_hom {C : Type*} [Category* C] [HasShift C ℤ] {P Q : C}
+private theorem _root_.Stacks.SheafOfModules.DifferentialGradedModule.inv_comp_mk₀_comp_map_hom {C : Type*} [Category* C] [HasShift C ℤ] {P Q : C}
     (e : P ≅ Q) (m₀ : ℤ) (hm₀ : m₀ = 0) {f : P ⟶ P} (hf : f = 𝟙 P) :
     e.inv ≫ ShiftedHom.mk₀ m₀ hm₀ f ≫ e.hom⟦m₀⟧' = ShiftedHom.mk₀ m₀ hm₀ (𝟙 Q) := by
   simp [hf, ShiftedHom.mk₀, ← NatTrans.naturality]
 
-variable {X : AlgebraicGeometry.RingedSite.{u, u, u}}
-  (A : DifferentialGradedAlgebra.{u, u} (Stacks.SheafOfModules.Tensor.ringSheaf X.O))
-  (M : DifferentialGradedModule.{u, u, u} A)
+variable {X : Stacks.AlgebraicGeometry.RingedSite.{u, u, u}}
+  (A : Stacks.SheafOfModules.DifferentialGradedAlgebra.{u, u} (Stacks.SheafOfModules.Tensor.ringSheaf X.O))
+  (M : Stacks.SheafOfModules.DifferentialGradedModule.{u, u, u} A)
 
 /-- **Forgetting the action on a morphism `M ⟶ M[n]` of `D(A, d)` is applying the forgetful
 functor and its commutation with the translation** (`CategoryTheory.ShiftedHom.map`), read through
 the identification `Localization.Lifting.iso` of `toDerivedCategory A ⋙ derivedForget A` with
 `homotopyForget A` at both ends. -/
-theorem derivedForgetShiftedHom_eq (n : ℤ)
-    (g : (toDerivedCategory.{u, u, u} A).obj ((HomotopyCategory.quotient A).obj M) ⟶
-        ((toDerivedCategory.{u, u, u} A).obj ((HomotopyCategory.quotient A).obj M))⟦n⟧) :
-    derivedForgetShiftedHom A M n g =
-      (Localization.Lifting.iso (toDerivedCategory.{u, u, u} A) (quasiIsomorphisms.{u, u, u} A)
-          (homotopyForget.{u + 1, u, u, u} A) (derivedForget.{u + 1, u, u, u} A)).inv.app
-          ((HomotopyCategory.quotient A).obj M) ≫
-        ShiftedHom.map g (derivedForget.{u + 1, u, u, u} A) ≫
-        ((Localization.Lifting.iso (toDerivedCategory.{u, u, u} A)
-          (quasiIsomorphisms.{u, u, u} A) (homotopyForget.{u + 1, u, u, u} A)
-          (derivedForget.{u + 1, u, u, u} A)).hom.app ((HomotopyCategory.quotient A).obj M))⟦n⟧' :=
-  comp_map_comp_eq (derivedForget.{u + 1, u, u, u} A) (shiftFunctor _ n) _ _ g _ _ _ _ _
-    (derivedForget_commShiftIso_hom_app_quotient A n M) (Iso.inv_hom_id_app _ _)
+theorem _root_.Stacks.SheafOfModules.DifferentialGradedModule.derivedForgetShiftedHom_eq (n : ℤ)
+    (g : (Stacks.SheafOfModules.DifferentialGradedModule.toDerivedCategory.{u, u, u} A).obj ((Stacks.SheafOfModules.DifferentialGradedModule.HomotopyCategory.quotient A).obj M) ⟶
+        ((Stacks.SheafOfModules.DifferentialGradedModule.toDerivedCategory.{u, u, u} A).obj ((Stacks.SheafOfModules.DifferentialGradedModule.HomotopyCategory.quotient A).obj M))⟦n⟧) :
+    Stacks.SheafOfModules.DifferentialGradedModule.derivedForgetShiftedHom A M n g =
+      (Localization.Lifting.iso (Stacks.SheafOfModules.DifferentialGradedModule.toDerivedCategory.{u, u, u} A) (Stacks.SheafOfModules.DifferentialGradedModule.quasiIsomorphisms.{u, u, u} A)
+          (Stacks.SheafOfModules.DifferentialGradedModule.homotopyForget.{u + 1, u, u, u} A) (Stacks.SheafOfModules.DifferentialGradedModule.derivedForget.{u + 1, u, u, u} A)).inv.app
+          ((Stacks.SheafOfModules.DifferentialGradedModule.HomotopyCategory.quotient A).obj M) ≫
+        ShiftedHom.map g (Stacks.SheafOfModules.DifferentialGradedModule.derivedForget.{u + 1, u, u, u} A) ≫
+        ((Localization.Lifting.iso (Stacks.SheafOfModules.DifferentialGradedModule.toDerivedCategory.{u, u, u} A)
+          (Stacks.SheafOfModules.DifferentialGradedModule.quasiIsomorphisms.{u, u, u} A) (Stacks.SheafOfModules.DifferentialGradedModule.homotopyForget.{u + 1, u, u, u} A)
+          (Stacks.SheafOfModules.DifferentialGradedModule.derivedForget.{u + 1, u, u, u} A)).hom.app ((Stacks.SheafOfModules.DifferentialGradedModule.HomotopyCategory.quotient A).obj M))⟦n⟧' :=
+  Stacks.SheafOfModules.DifferentialGradedModule.comp_map_comp_eq (Stacks.SheafOfModules.DifferentialGradedModule.derivedForget.{u + 1, u, u, u} A) (shiftFunctor _ n) _ _ g _ _ _ _ _
+    (Stacks.SheafOfModules.DifferentialGradedModule.derivedForget_commShiftIso_hom_app_quotient A n M) (Iso.inv_hom_id_app _ _)
 
 /-- **Forgetting the action is compatible with the composition of shifted morphisms.** -/
-theorem derivedForgetShiftedHom_comp {n m k : ℤ}
-    (g₁ : (toDerivedCategory.{u, u, u} A).obj ((HomotopyCategory.quotient A).obj M) ⟶
-        ((toDerivedCategory.{u, u, u} A).obj ((HomotopyCategory.quotient A).obj M))⟦n⟧)
-    (g₂ : (toDerivedCategory.{u, u, u} A).obj ((HomotopyCategory.quotient A).obj M) ⟶
-        ((toDerivedCategory.{u, u, u} A).obj ((HomotopyCategory.quotient A).obj M))⟦m⟧)
+theorem _root_.Stacks.SheafOfModules.DifferentialGradedModule.derivedForgetShiftedHom_comp {n m k : ℤ}
+    (g₁ : (Stacks.SheafOfModules.DifferentialGradedModule.toDerivedCategory.{u, u, u} A).obj ((Stacks.SheafOfModules.DifferentialGradedModule.HomotopyCategory.quotient A).obj M) ⟶
+        ((Stacks.SheafOfModules.DifferentialGradedModule.toDerivedCategory.{u, u, u} A).obj ((Stacks.SheafOfModules.DifferentialGradedModule.HomotopyCategory.quotient A).obj M))⟦n⟧)
+    (g₂ : (Stacks.SheafOfModules.DifferentialGradedModule.toDerivedCategory.{u, u, u} A).obj ((Stacks.SheafOfModules.DifferentialGradedModule.HomotopyCategory.quotient A).obj M) ⟶
+        ((Stacks.SheafOfModules.DifferentialGradedModule.toDerivedCategory.{u, u, u} A).obj ((Stacks.SheafOfModules.DifferentialGradedModule.HomotopyCategory.quotient A).obj M))⟦m⟧)
     (h : m + n = k) :
-    derivedForgetShiftedHom A M k (ShiftedHom.comp g₁ g₂ h) =
-      ShiftedHom.comp (derivedForgetShiftedHom A M n g₁) (derivedForgetShiftedHom A M m g₂) h := by
-  rw [derivedForgetShiftedHom_eq, derivedForgetShiftedHom_eq A M n g₁]
-  refine ShiftedHom.conj_map_comp (derivedForget.{u + 1, u, u, u} A)
-    ((Localization.Lifting.iso _ (quasiIsomorphisms.{u, u, u} A) _ _).app _)
-    ((Localization.Lifting.iso _ (quasiIsomorphisms.{u, u, u} A) _ _).app _)
-    ((Localization.Lifting.iso _ (quasiIsomorphisms.{u, u, u} A) _ _).app _) g₁ g₂ _
-    (eq_hom_comp_comp_map_inv _ _ _ _ ?_) h
-  exact derivedForgetShiftedHom_eq A M m g₂
+    Stacks.SheafOfModules.DifferentialGradedModule.derivedForgetShiftedHom A M k (ShiftedHom.comp g₁ g₂ h) =
+      ShiftedHom.comp (Stacks.SheafOfModules.DifferentialGradedModule.derivedForgetShiftedHom A M n g₁) (Stacks.SheafOfModules.DifferentialGradedModule.derivedForgetShiftedHom A M m g₂) h := by
+  rw [Stacks.SheafOfModules.DifferentialGradedModule.derivedForgetShiftedHom_eq, Stacks.SheafOfModules.DifferentialGradedModule.derivedForgetShiftedHom_eq A M n g₁]
+  refine Stacks.CategoryTheory.ShiftedHom.conj_map_comp (Stacks.SheafOfModules.DifferentialGradedModule.derivedForget.{u + 1, u, u, u} A)
+    ((Localization.Lifting.iso _ (Stacks.SheafOfModules.DifferentialGradedModule.quasiIsomorphisms.{u, u, u} A) _ _).app _)
+    ((Localization.Lifting.iso _ (Stacks.SheafOfModules.DifferentialGradedModule.quasiIsomorphisms.{u, u, u} A) _ _).app _)
+    ((Localization.Lifting.iso _ (Stacks.SheafOfModules.DifferentialGradedModule.quasiIsomorphisms.{u, u, u} A) _ _).app _) g₁ g₂ _
+    (Stacks.SheafOfModules.DifferentialGradedModule.eq_hom_comp_comp_map_inv _ _ _ _ ?_) h
+  exact Stacks.SheafOfModules.DifferentialGradedModule.derivedForgetShiftedHom_eq A M m g₂
 
 /-- **Forgetting the action of the identity in degree zero gives the identity.** -/
-theorem derivedForgetShiftedHom_mk₀_id (m₀ : ℤ) (hm₀ : m₀ = 0) :
-    derivedForgetShiftedHom A M m₀ (ShiftedHom.mk₀ m₀ hm₀ (𝟙 _)) =
+theorem _root_.Stacks.SheafOfModules.DifferentialGradedModule.derivedForgetShiftedHom_mk₀_id (m₀ : ℤ) (hm₀ : m₀ = 0) :
+    Stacks.SheafOfModules.DifferentialGradedModule.derivedForgetShiftedHom A M m₀ (ShiftedHom.mk₀ m₀ hm₀ (𝟙 _)) =
       ShiftedHom.mk₀ m₀ hm₀ (𝟙 _) := by
-  rw [derivedForgetShiftedHom_eq, ShiftedHom.map_mk₀]
-  exact inv_comp_mk₀_comp_map_hom
-    ((Localization.Lifting.iso _ (quasiIsomorphisms.{u, u, u} A) _ _).app _) m₀ hm₀
-    ((derivedForget.{u + 1, u, u, u} A).map_id _)
+  rw [Stacks.SheafOfModules.DifferentialGradedModule.derivedForgetShiftedHom_eq, ShiftedHom.map_mk₀]
+  exact Stacks.SheafOfModules.DifferentialGradedModule.inv_comp_mk₀_comp_map_hom
+    ((Localization.Lifting.iso _ (Stacks.SheafOfModules.DifferentialGradedModule.quasiIsomorphisms.{u, u, u} A) _ _).app _) m₀ hm₀
+    ((Stacks.SheafOfModules.DifferentialGradedModule.derivedForget.{u + 1, u, u, u} A).map_id _)
 
 end SheafOfModules.DifferentialGradedModule
 
@@ -176,98 +176,98 @@ variable {X : RingedSpace.{u, u}} {A : TopCat.Sheaf CommRingCat.{u} X.carrier}
 
 section Algebra
 
-variable (𝒜 : _root_.SheafOfModules.DifferentialGradedAlgebra.{u, u} (underlyingRingSheaf A))
+variable (𝒜 : Stacks.SheafOfModules.DifferentialGradedAlgebra.{u, u} (Stacks.AlgebraicGeometry.SheafOfModules.underlyingRingSheaf A))
 
 /-- **Forgetting the action is compatible with composition**, for the regular module. -/
-theorem dgaForgetHom_comp {n m k : ℤ} (g₁ : dgaDerivedRegular 𝒜 ⟶ (dgaDerivedRegular 𝒜)⟦n⟧)
-    (g₂ : dgaDerivedRegular 𝒜 ⟶ (dgaDerivedRegular 𝒜)⟦m⟧) (h : m + n = k) :
-    dgaForgetHom 𝒜 k (ShiftedHom.comp g₁ g₂ h) =
-      ShiftedHom.comp (dgaForgetHom 𝒜 n g₁) (dgaForgetHom 𝒜 m g₂) h :=
-  _root_.SheafOfModules.DifferentialGradedModule.derivedForgetShiftedHom_comp (X := baseSite A)
-    𝒜 (_root_.SheafOfModules.DifferentialGradedModule.regularModule 𝒜) g₁ g₂ h
+theorem _root_.Stacks.AlgebraicGeometry.SheafOfModules.dgaForgetHom_comp {n m k : ℤ} (g₁ : Stacks.AlgebraicGeometry.SheafOfModules.dgaDerivedRegular 𝒜 ⟶ (Stacks.AlgebraicGeometry.SheafOfModules.dgaDerivedRegular 𝒜)⟦n⟧)
+    (g₂ : Stacks.AlgebraicGeometry.SheafOfModules.dgaDerivedRegular 𝒜 ⟶ (Stacks.AlgebraicGeometry.SheafOfModules.dgaDerivedRegular 𝒜)⟦m⟧) (h : m + n = k) :
+    Stacks.AlgebraicGeometry.SheafOfModules.dgaForgetHom 𝒜 k (ShiftedHom.comp g₁ g₂ h) =
+      ShiftedHom.comp (Stacks.AlgebraicGeometry.SheafOfModules.dgaForgetHom 𝒜 n g₁) (Stacks.AlgebraicGeometry.SheafOfModules.dgaForgetHom 𝒜 m g₂) h :=
+  Stacks.SheafOfModules.DifferentialGradedModule.derivedForgetShiftedHom_comp (X := Stacks.AlgebraicGeometry.SheafOfModules.baseSite A)
+    𝒜 (Stacks.SheafOfModules.DifferentialGradedModule.regularModule 𝒜) g₁ g₂ h
 
 /-- Forgetting the action of the identity of the regular module gives the identity. -/
-theorem dgaForgetHom_mk₀_id (m₀ : ℤ) (hm₀ : m₀ = 0) :
-    dgaForgetHom 𝒜 m₀ (ShiftedHom.mk₀ m₀ hm₀ (𝟙 _)) = ShiftedHom.mk₀ m₀ hm₀ (𝟙 _) :=
-  _root_.SheafOfModules.DifferentialGradedModule.derivedForgetShiftedHom_mk₀_id (X := baseSite A)
-    𝒜 (_root_.SheafOfModules.DifferentialGradedModule.regularModule 𝒜) m₀ hm₀
+theorem _root_.Stacks.AlgebraicGeometry.SheafOfModules.dgaForgetHom_mk₀_id (m₀ : ℤ) (hm₀ : m₀ = 0) :
+    Stacks.AlgebraicGeometry.SheafOfModules.dgaForgetHom 𝒜 m₀ (ShiftedHom.mk₀ m₀ hm₀ (𝟙 _)) = ShiftedHom.mk₀ m₀ hm₀ (𝟙 _) :=
+  Stacks.SheafOfModules.DifferentialGradedModule.derivedForgetShiftedHom_mk₀_id (X := Stacks.AlgebraicGeometry.SheafOfModules.baseSite A)
+    𝒜 (Stacks.SheafOfModules.DifferentialGradedModule.regularModule 𝒜) m₀ hm₀
 
 /-- **The value at the unit of a composite** `f₂[n] ∘ f₁ : 𝒜 ⟶ 𝒜[m][n] = 𝒜[k]`, for
 `f₁ : 𝒜 ⟶ 𝒜[n]` and `f₂ : 𝒜 ⟶ 𝒜[m]` with `m + n = k`: the map `f₂` induces on `H^n(X, -)`,
 applied to `f₁(1) ∈ H^n(X, 𝒜)` and read in `H^n(X, 𝒜[m]) = H^k(X, 𝒜)`. -/
-theorem dgaEvalOne_comp {n m k : ℤ} (f₁ : dgaDerivedObject 𝒜 ⟶ (dgaDerivedObject 𝒜)⟦n⟧)
-    (f₂ : dgaDerivedObject 𝒜 ⟶ (dgaDerivedObject 𝒜)⟦m⟧) (h : m + n = k) :
-    dgaEvalOne 𝒜 k (ShiftedHom.comp f₁ f₂ h) =
-      (dgaShiftHomologyIso 𝒜 m n k h).hom
-        ((DerivedCategory.homologyFunctor _ n).map ((derivedSectionsBase A).map f₂)
-          (dgaEvalOne 𝒜 n f₁)) := by
+theorem _root_.Stacks.AlgebraicGeometry.SheafOfModules.dgaEvalOne_comp {n m k : ℤ} (f₁ : Stacks.AlgebraicGeometry.SheafOfModules.dgaDerivedObject 𝒜 ⟶ (Stacks.AlgebraicGeometry.SheafOfModules.dgaDerivedObject 𝒜)⟦n⟧)
+    (f₂ : Stacks.AlgebraicGeometry.SheafOfModules.dgaDerivedObject 𝒜 ⟶ (Stacks.AlgebraicGeometry.SheafOfModules.dgaDerivedObject 𝒜)⟦m⟧) (h : m + n = k) :
+    Stacks.AlgebraicGeometry.SheafOfModules.dgaEvalOne 𝒜 k (ShiftedHom.comp f₁ f₂ h) =
+      (Stacks.AlgebraicGeometry.SheafOfModules.dgaShiftHomologyIso 𝒜 m n k h).hom
+        ((DerivedCategory.homologyFunctor _ n).map ((Stacks.AlgebraicGeometry.SheafOfModules.derivedSectionsBase A).map f₂)
+          (Stacks.AlgebraicGeometry.SheafOfModules.dgaEvalOne 𝒜 n f₁)) := by
   have key := Stacks.Cohomology.RealizationShift.homologyMap_comp_shiftHomologyIsoU
     (hF := (inferInstance : (Stacks.Cohomology.DerivedSectionsLeray.derivedSectionsOverOpen
-      (baseRingedSpace A) ⊤).CommShift ℤ))
-    (Stacks.Cohomology.DerivedSectionsLeray.derivedSectionsOverOpen (baseRingedSpace A) ⊤) f₁ f₂ h
-  exact ConcreteCategory.congr_hom key (dgaOneClass 𝒜)
+      (Stacks.AlgebraicGeometry.SheafOfModules.baseRingedSpace A) ⊤).CommShift ℤ))
+    (Stacks.Cohomology.DerivedSectionsLeray.derivedSectionsOverOpen (Stacks.AlgebraicGeometry.SheafOfModules.baseRingedSpace A) ⊤) f₁ f₂ h
+  exact ConcreteCategory.congr_hom key (Stacks.AlgebraicGeometry.SheafOfModules.dgaOneClass 𝒜)
 
 /-- **The value at the unit of the identity is the unit** `1 ∈ H^0(X, 𝒜)`. -/
-theorem dgaEvalOne_mk₀_id : dgaEvalOne 𝒜 0 (ShiftedHom.mk₀ 0 rfl (𝟙 _)) = dgaOneClass 𝒜 := by
+theorem _root_.Stacks.AlgebraicGeometry.SheafOfModules.dgaEvalOne_mk₀_id : Stacks.AlgebraicGeometry.SheafOfModules.dgaEvalOne 𝒜 0 (ShiftedHom.mk₀ 0 rfl (𝟙 _)) = Stacks.AlgebraicGeometry.SheafOfModules.dgaOneClass 𝒜 := by
   have key := Stacks.Cohomology.RealizationShift.homologyMap_mk₀_id_shiftHomologyIsoU
-    (Stacks.Cohomology.DerivedSectionsLeray.derivedSectionsOverOpen (baseRingedSpace A) ⊤)
-    (dgaDerivedObject 𝒜)
-  exact ConcreteCategory.congr_hom key (dgaOneClass 𝒜)
+    (Stacks.Cohomology.DerivedSectionsLeray.derivedSectionsOverOpen (Stacks.AlgebraicGeometry.SheafOfModules.baseRingedSpace A) ⊤)
+    (Stacks.AlgebraicGeometry.SheafOfModules.dgaDerivedObject 𝒜)
+  exact ConcreteCategory.congr_hom key (Stacks.AlgebraicGeometry.SheafOfModules.dgaOneClass 𝒜)
 
 end Algebra
 
 section DeRham
 
 variable {φ : A ⟶ X.sheaf}
-  (B : _root_.SheafOfModules.TensorExteriorSymmetricAlgebras
-    (Opens.grothendieckTopology X.carrier) (moduleOfDifferentials.{u, u, u} φ))
-  (D : DeRhamDifferential B)
+  (B : Stacks.SheafOfModules.TensorExteriorSymmetricAlgebras
+    (Opens.grothendieckTopology X.carrier) (Stacks.AlgebraicGeometry.SheafOfModules.moduleOfDifferentials.{u, u, u} φ))
+  (D : Stacks.AlgebraicGeometry.SheafOfModules.DeRhamDifferential B)
 
 /-- **Stacks Project, Tag 0FU7: the morphism attached to the unit `1 ∈ H^0_{dR}` is the
 identity** of `Ω^•`, read as a morphism `Ω^• ⟶ Ω^•[0]`. -/
-theorem deRhamClassMorphism_one :
-    deRhamClassMorphism B D 0 (deRhamOneClass B D) = ShiftedHom.mk₀ 0 rfl (𝟙 _) := by
-  refine (eq_deRhamClassMorphism B D 0 (deRhamOneClass B D)
-    ⟨ShiftedHom.mk₀ 0 rfl (𝟙 _), dgaForgetHom_mk₀_id _ 0 rfl⟩ ?_).symm
-  exact dgaEvalOne_mk₀_id _
+theorem _root_.Stacks.AlgebraicGeometry.SheafOfModules.deRhamClassMorphism_one :
+    Stacks.AlgebraicGeometry.SheafOfModules.deRhamClassMorphism B D 0 (Stacks.AlgebraicGeometry.SheafOfModules.deRhamOneClass B D) = ShiftedHom.mk₀ 0 rfl (𝟙 _) := by
+  refine (Stacks.AlgebraicGeometry.SheafOfModules.eq_deRhamClassMorphism B D 0 (Stacks.AlgebraicGeometry.SheafOfModules.deRhamOneClass B D)
+    ⟨ShiftedHom.mk₀ 0 rfl (𝟙 _), Stacks.AlgebraicGeometry.SheafOfModules.dgaForgetHom_mk₀_id _ 0 rfl⟩ ?_).symm
+  exact Stacks.AlgebraicGeometry.SheafOfModules.dgaEvalOne_mk₀_id _
 
 /-- **Stacks Project, Tag 0FU7: the construction is multiplicative.** For `ξ ∈ H^n_{dR}` and
 `η ∈ H^m_{dR}`, the composite `η'[n] ∘ ξ' : Ω^• ⟶ Ω^•[m][n] = Ω^•[k]`, `m + n = k`, is the morphism
 attached to `η ∪ ξ ∈ H^k_{dR}`. -/
-theorem deRhamClassMorphism_comp {n m k : ℤ} (ξ : deRhamCohomology B D n)
-    (η : deRhamCohomology B D m) (h : m + n = k) :
-    ShiftedHom.comp (deRhamClassMorphism B D n ξ) (deRhamClassMorphism B D m η) h =
-      deRhamClassMorphism B D k
-        (reindexDeRhamCohomology B D h (deRhamCohomologyCup B D m n η ξ)) := by
-  obtain ⟨g₁, hg₁⟩ := exists_lift_deRhamClassMorphism B D n ξ
-  obtain ⟨g₂, hg₂⟩ := exists_lift_deRhamClassMorphism B D m η
-  refine eq_deRhamClassMorphism B D k _ ⟨ShiftedHom.comp g₁ g₂ h, ?_⟩ ?_
-  · rw [deRhamForgetHom, dgaForgetHom_comp, ← deRhamForgetHom, ← deRhamForgetHom, hg₁, hg₂]
+theorem _root_.Stacks.AlgebraicGeometry.SheafOfModules.deRhamClassMorphism_comp {n m k : ℤ} (ξ : Stacks.AlgebraicGeometry.SheafOfModules.deRhamCohomology B D n)
+    (η : Stacks.AlgebraicGeometry.SheafOfModules.deRhamCohomology B D m) (h : m + n = k) :
+    ShiftedHom.comp (Stacks.AlgebraicGeometry.SheafOfModules.deRhamClassMorphism B D n ξ) (Stacks.AlgebraicGeometry.SheafOfModules.deRhamClassMorphism B D m η) h =
+      Stacks.AlgebraicGeometry.SheafOfModules.deRhamClassMorphism B D k
+        (Stacks.AlgebraicGeometry.SheafOfModules.reindexDeRhamCohomology B D h (Stacks.AlgebraicGeometry.SheafOfModules.deRhamCohomologyCup B D m n η ξ)) := by
+  obtain ⟨g₁, hg₁⟩ := Stacks.AlgebraicGeometry.SheafOfModules.exists_lift_deRhamClassMorphism B D n ξ
+  obtain ⟨g₂, hg₂⟩ := Stacks.AlgebraicGeometry.SheafOfModules.exists_lift_deRhamClassMorphism B D m η
+  refine Stacks.AlgebraicGeometry.SheafOfModules.eq_deRhamClassMorphism B D k _ ⟨ShiftedHom.comp g₁ g₂ h, ?_⟩ ?_
+  · rw [Stacks.AlgebraicGeometry.SheafOfModules.deRhamForgetHom, Stacks.AlgebraicGeometry.SheafOfModules.dgaForgetHom_comp, ← Stacks.AlgebraicGeometry.SheafOfModules.deRhamForgetHom, ← Stacks.AlgebraicGeometry.SheafOfModules.deRhamForgetHom, hg₁, hg₂]
     rfl
   · subst h
-    refine (dgaEvalOne_comp _ _ _ rfl).trans ?_
-    have hξ : dgaEvalOne (deRhamDifferentialGradedAlgebra B D) n (deRhamClassMorphism B D n ξ) =
-        ξ := deRhamEvalOne_deRhamClassMorphism B D n ξ
+    refine (Stacks.AlgebraicGeometry.SheafOfModules.dgaEvalOne_comp _ _ _ rfl).trans ?_
+    have hξ : Stacks.AlgebraicGeometry.SheafOfModules.dgaEvalOne (Stacks.AlgebraicGeometry.SheafOfModules.deRhamDifferentialGradedAlgebra B D) n (Stacks.AlgebraicGeometry.SheafOfModules.deRhamClassMorphism B D n ξ) =
+        ξ := Stacks.AlgebraicGeometry.SheafOfModules.deRhamEvalOne_deRhamClassMorphism B D n ξ
     rw [hξ]
-    exact (deRhamCohomologyCup_eq_deRhamClassMorphism B D m n η ξ).symm
+    exact (Stacks.AlgebraicGeometry.SheafOfModules.deRhamCohomologyCup_eq_deRhamClassMorphism B D m n η ξ).symm
 
 /-- **The cup power** `ξ^t ∈ H^{dt}_{dR}` of `ξ ∈ H^d_{dR}`: `ξ^0 = 1`, `ξ^{t + 1} = ξ ∪ ξ^t`. -/
-def deRhamCohomologyPow (d : ℕ) (ξ : deRhamCohomology B D (d : ℤ)) :
-    (t : ℕ) → deRhamCohomology B D ((d * t : ℕ) : ℤ)
-  | 0 => deRhamOneClass B D
-  | t + 1 => reindexDeRhamCohomology B D (by push_cast; ring)
-      (deRhamCohomologyCup B D d (d * t : ℕ) ξ (deRhamCohomologyPow d ξ t))
+def _root_.Stacks.AlgebraicGeometry.SheafOfModules.deRhamCohomologyPow (d : ℕ) (ξ : Stacks.AlgebraicGeometry.SheafOfModules.deRhamCohomology B D (d : ℤ)) :
+    (t : ℕ) → Stacks.AlgebraicGeometry.SheafOfModules.deRhamCohomology B D ((d * t : ℕ) : ℤ)
+  | 0 => Stacks.AlgebraicGeometry.SheafOfModules.deRhamOneClass B D
+  | t + 1 => Stacks.AlgebraicGeometry.SheafOfModules.reindexDeRhamCohomology B D (by push_cast; ring)
+      (Stacks.AlgebraicGeometry.SheafOfModules.deRhamCohomologyCup B D d (d * t : ℕ) ξ (Stacks.AlgebraicGeometry.SheafOfModules.deRhamCohomologyPow d ξ t))
 
 /-- The zeroth cup power of a de Rham class is the unit class: `ξ^0 = 1`. -/
-theorem deRhamCohomologyPow_zero (d : ℕ) (ξ : deRhamCohomology B D (d : ℤ)) :
-    deRhamCohomologyPow B D d ξ 0 = deRhamOneClass B D :=
+theorem _root_.Stacks.AlgebraicGeometry.SheafOfModules.deRhamCohomologyPow_zero (d : ℕ) (ξ : Stacks.AlgebraicGeometry.SheafOfModules.deRhamCohomology B D (d : ℤ)) :
+    Stacks.AlgebraicGeometry.SheafOfModules.deRhamCohomologyPow B D d ξ 0 = Stacks.AlgebraicGeometry.SheafOfModules.deRhamOneClass B D :=
   rfl
 
 /-- The `(t + 1)`-st cup power of a de Rham class is `ξ^{t + 1} = ξ ∪ ξ^t`, reindexed to degree
 `d(t + 1)`. -/
-theorem deRhamCohomologyPow_succ (d : ℕ) (ξ : deRhamCohomology B D (d : ℤ)) (t : ℕ) :
-    deRhamCohomologyPow B D d ξ (t + 1) = reindexDeRhamCohomology B D (by push_cast; ring)
-      (deRhamCohomologyCup B D d (d * t : ℕ) ξ (deRhamCohomologyPow B D d ξ t)) :=
+theorem _root_.Stacks.AlgebraicGeometry.SheafOfModules.deRhamCohomologyPow_succ (d : ℕ) (ξ : Stacks.AlgebraicGeometry.SheafOfModules.deRhamCohomology B D (d : ℤ)) (t : ℕ) :
+    Stacks.AlgebraicGeometry.SheafOfModules.deRhamCohomologyPow B D d ξ (t + 1) = Stacks.AlgebraicGeometry.SheafOfModules.reindexDeRhamCohomology B D (by push_cast; ring)
+      (Stacks.AlgebraicGeometry.SheafOfModules.deRhamCohomologyCup B D d (d * t : ℕ) ξ (Stacks.AlgebraicGeometry.SheafOfModules.deRhamCohomologyPow B D d ξ t)) :=
   rfl
 
 /-- **Stacks Project, Tag 0FUN: the composite `ξ'[d(t - 1)] ∘ ⋯ ∘ ξ'[d] ∘ ξ' : Ω^• ⟶ Ω^•[dt]` is
@@ -275,13 +275,13 @@ the morphism of Remark 0FU7 attached to `ξ^t`**, for `ξ ∈ H^d_{dR}`; Remark 
 `ξ = c₁^{dR}(𝒪_P(1))` and `d = 2`. -/
 @[stacks 0FUN "xi'[2(t-1)] o ... o xi'[2] o xi' is the morphism of Remark 0FU7 attached to xi^t; \
 stated for every class xi of every degree d, the remark's case being xi = c_1^dR(O_P(1)), d = 2"]
-theorem iterate_deRhamClassMorphism (d : ℕ) (ξ : deRhamCohomology B D (d : ℤ)) (t : ℕ) :
-    ShiftedHom.iterate d (deRhamClassMorphism B D d ξ) t =
-      deRhamClassMorphism B D ((d * t : ℕ) : ℤ) (deRhamCohomologyPow B D d ξ t) := by
+theorem _root_.Stacks.AlgebraicGeometry.SheafOfModules.iterate_deRhamClassMorphism (d : ℕ) (ξ : Stacks.AlgebraicGeometry.SheafOfModules.deRhamCohomology B D (d : ℤ)) (t : ℕ) :
+    Stacks.CategoryTheory.ShiftedHom.iterate d (Stacks.AlgebraicGeometry.SheafOfModules.deRhamClassMorphism B D d ξ) t =
+      Stacks.AlgebraicGeometry.SheafOfModules.deRhamClassMorphism B D ((d * t : ℕ) : ℤ) (Stacks.AlgebraicGeometry.SheafOfModules.deRhamCohomologyPow B D d ξ t) := by
   induction t with
-  | zero => exact (deRhamClassMorphism_one B D).symm
+  | zero => exact (Stacks.AlgebraicGeometry.SheafOfModules.deRhamClassMorphism_one B D).symm
   | succ t ih =>
-    rw [ShiftedHom.iterate_succ, ih, deRhamClassMorphism_comp]
+    rw [Stacks.CategoryTheory.ShiftedHom.iterate_succ, ih, Stacks.AlgebraicGeometry.SheafOfModules.deRhamClassMorphism_comp]
     rfl
 
 end DeRham

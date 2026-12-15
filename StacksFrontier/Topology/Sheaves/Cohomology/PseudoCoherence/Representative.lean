@@ -51,11 +51,13 @@ because the universe at which 08C9 is applied is free.
 * [Stacks Project, Lemma 20.46.8 (08C9)](https://stacks.math.columbia.edu/tag/08C9)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits TopologicalSpace StrictlyPerfect
+open _root_.CategoryTheory _root_.CategoryTheory.Limits TopologicalSpace StrictlyPerfect
 
 namespace CategoryTheory.Functor
+open scoped _root_.CategoryTheory.Functor
 
 universe u v
 
@@ -86,7 +88,7 @@ theorem homologyMap_bounds_of_mapDerivedCategory {C : Type u} [Category* C] [Abe
   · have hFα : IsIso ((DerivedCategory.homologyFunctor D j).map
         (F.mapDerivedCategory.map α)) := by
       refine (NatIso.isIso_map_iff
-        (F.mapDerivedCategoryCompHomologyFunctorIso j) α).mpr ?_
+        ((mapDerivedCategoryCompHomologyFunctorIso F j)) α).mpr ?_
       have := hαgt j hj
       exact Functor.map_isIso F _
     have hcomp : IsIso ((DerivedCategory.homologyFunctor D j).map
@@ -101,7 +103,7 @@ theorem homologyMap_bounds_of_mapDerivedCategory {C : Type u} [Category* C] [Abe
   · have hFα : Epi ((DerivedCategory.homologyFunctor D m).map
         (F.mapDerivedCategory.map α)) := by
       refine (StacksDraft.PseudoCoherence.epi_map_iff_of_natIso
-        (F.mapDerivedCategoryCompHomologyFunctorIso m) α).mpr ?_
+        ((mapDerivedCategoryCompHomologyFunctorIso F m)) α).mpr ?_
       have := hαepi
       exact preserves_epi_of_preservesColimit F _
     have hcomp : Epi ((DerivedCategory.homologyFunctor D m).map
@@ -116,13 +118,14 @@ theorem homologyMap_bounds_of_mapDerivedCategory {C : Type u} [Category* C] [Abe
 end CategoryTheory.Functor
 
 namespace AlgebraicGeometry.RingedSpace
+open scoped _root_.AlgebraicGeometry _root_.AlgebraicGeometry.RingedSpace
 
 universe u d d'
 
-variable {X : RingedSpace.{u, u}}
+variable {X : AlgebraicGeometry.RingedSpace.{u, u}}
 
 /-- A strictly perfect complex has no terms above some degree. -/
-theorem exists_isZero_X_of_lt {Y : RingedSpace.{u, u}}
+theorem exists_isZero_X_of_lt {Y : AlgebraicGeometry.RingedSpace.{u, u}}
     {P : CochainComplex (OXMod.{u, u} Y) ℤ} (hP : IsStrictlyPerfect P) :
     ∃ r : ℤ, ∀ i : ℤ, r < i → IsZero (P.X i) := by
   obtain ⟨r, hr⟩ := hP.bounded.bddAbove
@@ -159,7 +162,7 @@ theorem exists_strictlyPerfect_approximation_of_derived_map
     fun _ => HasDerivedCategory.standard _
   obtain ⟨V, hxV, hadd, hlim, hcolim, β, hβ⟩ :=
     Stacks.Cohomology.exists_local_complex_map hP α ⟨x, hxU⟩
-  have hbounds := Functor.homologyMap_bounds_of_mapDerivedCategory
+  have hbounds := CategoryTheory.Functor.homologyMap_bounds_of_mapDerivedCategory
     (restrictModules (X.restrict U.isOpenEmbedding) V) α β hβ m hαgt hαepi
   obtain ⟨r, hr⟩ := exists_isZero_X_of_lt (isStrictlyPerfect_restrictComplex hP V)
   obtain ⟨P', hP', -, γ, hγiso, hγepi⟩ :=
@@ -171,3 +174,4 @@ theorem exists_strictlyPerfect_approximation_of_derived_map
 end AlgebraicGeometry.RingedSpace
 
 end
+end Stacks

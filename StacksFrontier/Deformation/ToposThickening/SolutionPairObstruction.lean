@@ -100,7 +100,7 @@ universe t v u w v' u' w' z
 namespace Stacks.Sites.FreeAlgebra
 
 variable {C : Type u} [Category.{v} C] (J : GrothendieckTopology C)
-  {A₁ A₂ : Sheaf J CommRingCat.{w}} (r : A₁ ⟶ A₂) (E : Functor Cᵒᵖ (Type w))
+  {A₁ A₂ : Sheaf J CommRingCat.{w}} (r : A₁ ⟶ A₂) (E : CategoryTheory.Functor Cᵒᵖ (Type w))
 
 /-- Changing the coefficients of polynomials commutes with the restriction maps of the presheaf
 of polynomial rings. -/
@@ -150,7 +150,7 @@ theorem baseChange_app_polynomialUnit (U : Cᵒᵖ) (p : (polynomialPresheaf J A
 
 /-- Renaming the variables along `h : E₁ ⟶ E₂` and then classifying `(a, e)` classifies
 `(a, h ≫ e)`. -/
-theorem freeAlgebraMap_comp_desc (A T : Sheaf J CommRingCat.{w}) {E₁ E₂ : Functor Cᵒᵖ (Type w)}
+theorem freeAlgebraMap_comp_desc (A T : Sheaf J CommRingCat.{w}) {E₁ E₂ : CategoryTheory.Functor Cᵒᵖ (Type w)}
     (h : E₁ ⟶ E₂) (a : A ⟶ T) (e : E₂ ⟶ underlyingPresheaf J T) :
     Stacks.SheafOfModules.freeAlgebraMap J A E₁ E₂ h ≫ freeAlgebraSheafDesc J A T E₂ a e =
       freeAlgebraSheafDesc J A T E₁ a (h ≫ e) := by
@@ -162,7 +162,7 @@ theorem freeAlgebraMap_comp_desc (A T : Sheaf J CommRingCat.{w}) {E₁ E₂ : Fu
       freeAlgebraSheafVariable_comp_desc]
 
 /-- Renaming the variables commutes with changing the coefficients. -/
-theorem freeAlgebraMap_comp_baseChange {E₁ E₂ : Functor Cᵒᵖ (Type w)} (h : E₁ ⟶ E₂) :
+theorem freeAlgebraMap_comp_baseChange {E₁ E₂ : CategoryTheory.Functor Cᵒᵖ (Type w)} (h : E₁ ⟶ E₂) :
     Stacks.SheafOfModules.freeAlgebraMap J A₁ E₁ E₂ h ≫ baseChange J r E₂ =
       baseChange J r E₁ ≫ Stacks.SheafOfModules.freeAlgebraMap J A₂ E₁ E₂ h := by
   rw [baseChange, freeAlgebraMap_comp_desc, baseChange]
@@ -485,7 +485,7 @@ end Stacks.SheafOfModules
 
 namespace Deformation.ToposThickening.RingedToposExtensionProblem
 
-open AlgebraicGeometry (RingedSite RingedToposHom)
+open _root_.Stacks.AlgebraicGeometry (RingedSite RingedToposHom)
 open Stacks.Sheaves.ToposPushforward (inverseImageCommRingFunctor)
 open Stacks.Sites.FreeAlgebra (underlyingPresheaf freeAlgebraSheaf freeAlgebraSheafDesc
   freeAlgebraSheafCoefficientMap freeAlgebraSheafVariable baseChange polynomialUnit
@@ -497,18 +497,18 @@ variable {X : RingedSite.{u, v, max u v w}} {B : RingedSite.{u', v', w'}}
   [B.J.HasSheafCompose (forget RingCat.{w'})]
   [X.J.HasSheafCompose (forget₂ CommRingCat.{max u v w} RingCat.{max u v w})]
   [B.J.HasSheafCompose (forget₂ CommRingCat.{w'} RingCat.{w'})]
-  {S : RingedToposExtensionProblem X B}
+  {S : Stacks.Deformation.ToposThickening.RingedToposExtensionProblem X B}
 
-attribute [local instance] CategoryTheory.Sheaf.wEqualsLocallyBijective_commRingCat
+attribute [local instance] Stacks.CategoryTheory.Sheaf.wEqualsLocallyBijective_commRingCat
 
 variable (S) in
 /-- The map `f⁻¹𝒪_{B'}[ℰ] ⟶ f⁻¹𝒪_B[ℰ]` changing the coefficients along the inverse image of the
 base reduction is locally surjective. -/
-instance isLocallySurjective_baseChange_inverseImage (E : X.Cᵒᵖ ⥤ Type (max u v w)) :
+instance _root_.Stacks.Deformation.ToposThickening.RingedToposExtensionProblem.isLocallySurjective_baseChange_inverseImage (E : X.Cᵒᵖ ⥤ Type (max u v w)) :
     Presheaf.IsLocallySurjective X.J
       (baseChange X.J ((inverseImageCommRingFunctor S.f.toToposHom).map S.baseReduction) E).hom :=
-  haveI := Sheaf.hasSheafifyAddCommGrpCat.{u, v, w} X.J
-  haveI := Sheaf.wEqualsLocallyBijectiveAddCommGrpCat.{u, v, w} X.J
+  haveI := Stacks.CategoryTheory.Sheaf.hasSheafifyAddCommGrpCat.{u, v, w} X.J
+  haveI := Stacks.CategoryTheory.Sheaf.wEqualsLocallyBijectiveAddCommGrpCat.{u, v, w} X.J
   haveI : Presheaf.IsLocallySurjective X.J
       ((inverseImageCommRingFunctor S.f.toToposHom).map S.baseReduction).hom :=
     Stacks.Sheaves.ToposPushforward.isLocallySurjective_inverseImageCommRingFunctor_map
@@ -519,7 +519,7 @@ instance isLocallySurjective_baseChange_inverseImage (E : X.Cᵒᵖ ⥤ Type (ma
 variable (S) in
 /-- A local section of `f⁻¹𝒪_{B'}` killed by the inverse image of the base reduction is the image
 of a unique local section of `f⁻¹J`; this is the chosen one. -/
-noncomputable def idealPreimage {U : X.Cᵒᵖ}
+noncomputable def _root_.Stacks.Deformation.ToposThickening.RingedToposExtensionProblem.idealPreimage {U : X.Cᵒᵖ}
     (a : ((inverseImageCommRingFunctor S.f.toToposHom).obj S.baseExtension).obj.obj U)
     (ha : ((inverseImageCommRingFunctor S.f.toToposHom).map S.baseReduction).hom.app U a = 0) :
     S.I.val.obj U :=
@@ -527,17 +527,17 @@ noncomputable def idealPreimage {U : X.Cᵒᵖ}
 
 variable (S) in
 /-- The chosen local section of `f⁻¹J` maps to the given local section of `f⁻¹𝒪_{B'}`. -/
-theorem idealInclusion_idealPreimage {U : X.Cᵒᵖ}
+theorem _root_.Stacks.Deformation.ToposThickening.RingedToposExtensionProblem.idealInclusion_idealPreimage {U : X.Cᵒᵖ}
     (a : ((inverseImageCommRingFunctor S.f.toToposHom).obj S.baseExtension).obj.obj U)
     (ha : ((inverseImageCommRingFunctor S.f.toToposHom).map S.baseReduction).hom.app U a = 0) :
     (show ((inverseImageCommRingFunctor S.f.toToposHom).obj S.baseExtension).obj.obj U from
-      S.idealInclusion.val.app U (idealPreimage S a ha)) = a :=
+      S.idealInclusion.val.app U (Stacks.Deformation.ToposThickening.RingedToposExtensionProblem.idealPreimage S a ha)) = a :=
   (S.idealUniversal U a ha).exists.choose_spec
 
 variable (S) in
 /-- A polynomial killed by the inverse image of the base reduction has its coefficients in
 `f⁻¹J`. -/
-theorem coeff_eq_zero_of_map_eq_zero {E : X.Cᵒᵖ ⥤ Type (max u v w)} {Z : X.Cᵒᵖ}
+theorem _root_.Stacks.Deformation.ToposThickening.RingedToposExtensionProblem.coeff_eq_zero_of_map_eq_zero {E : X.Cᵒᵖ ⥤ Type (max u v w)} {Z : X.Cᵒᵖ}
     {q : MvPolynomial (E.obj Z)
       (((inverseImageCommRingFunctor S.f.toToposHom).obj S.baseExtension).obj.obj Z)}
     (hq : MvPolynomial.map
@@ -550,7 +550,7 @@ theorem coeff_eq_zero_of_map_eq_zero {E : X.Cᵒᵖ ⥤ Type (max u v w)} {Z : X
 namespace CompatibleFirstOrderThickening
 
 /-- The inclusion of `G` into a solution commutes with finite sums. -/
-theorem incl_sum (Q : S.CompatibleFirstOrderThickening) {U : X.Cᵒᵖ} {ι : Type*}
+theorem _root_.Stacks.Deformation.ToposThickening.RingedToposExtensionProblem.CompatibleFirstOrderThickening.incl_sum (Q : S.CompatibleFirstOrderThickening) {U : X.Cᵒᵖ} {ι : Type*}
     (s : Finset ι) (g : ι → S.G.val.obj U) :
     Q.incl (∑ i ∈ s, g i) = ∑ i ∈ s, Q.incl (g i) := by
   classical
@@ -562,7 +562,7 @@ variable (S) in
 /-- The section of `G` attached to a polynomial with coefficients in `f⁻¹J`, for a family of
 generators `α : ℰ ⟶ 𝒪`: the sum over the monomials of the value of the monomial at `α` acting
 on the image under `c` of the coefficient. -/
-noncomputable def idealPolynomialSection {E : X.Cᵒᵖ ⥤ Type (max u v w)}
+noncomputable def _root_.Stacks.Deformation.ToposThickening.RingedToposExtensionProblem.CompatibleFirstOrderThickening.idealPolynomialSection {E : X.Cᵒᵖ ⥤ Type (max u v w)}
     (α : E ⟶ underlyingPresheaf X.J X.O) {Z : X.Cᵒᵖ}
     (q : MvPolynomial (E.obj Z)
       (((inverseImageCommRingFunctor S.f.toToposHom).obj S.baseExtension).obj.obj Z))
@@ -574,15 +574,15 @@ noncomputable def idealPolynomialSection {E : X.Cᵒᵖ ⥤ Type (max u v w)}
       X.O).obj.obj Z) from (∏ i ∈ m.support, (α.app Z i : X.O.obj.obj Z) ^ m i :
         X.O.obj.obj Z)) •
       (show S.G.val.obj Z from S.c.val.app Z
-        (idealPreimage S (q.coeff m) (coeff_eq_zero_of_map_eq_zero S hq m)))
+        (Stacks.Deformation.ToposThickening.RingedToposExtensionProblem.idealPreimage S (q.coeff m) (Stacks.Deformation.ToposThickening.RingedToposExtensionProblem.coeff_eq_zero_of_map_eq_zero S hq m)))
 
 /-- The map from `f⁻¹𝒪_{B'}` of a solution sends a local section of `f⁻¹J` to the image under
 `c` of its preimage, read in the thickened structure sheaf. -/
-theorem baseMap_app_eq_incl (Q : S.CompatibleFirstOrderThickening) {U : X.Cᵒᵖ}
+theorem _root_.Stacks.Deformation.ToposThickening.RingedToposExtensionProblem.CompatibleFirstOrderThickening.baseMap_app_eq_incl (Q : S.CompatibleFirstOrderThickening) {U : X.Cᵒᵖ}
     (a : ((inverseImageCommRingFunctor S.f.toToposHom).obj S.baseExtension).obj.obj U)
     (ha : ((inverseImageCommRingFunctor S.f.toToposHom).map S.baseReduction).hom.app U a = 0) :
-    Q.baseMap.hom.app U a = Q.incl (S.c.val.app U (idealPreimage S a ha)) :=
-  (congrArg (Q.baseMap.hom.app U) (idealInclusion_idealPreimage S a ha).symm).trans
+    Q.baseMap.hom.app U a = Q.incl (S.c.val.app U (Stacks.Deformation.ToposThickening.RingedToposExtensionProblem.idealPreimage S a ha)) :=
+  (congrArg (Q.baseMap.hom.app U) (Stacks.Deformation.ToposThickening.RingedToposExtensionProblem.idealInclusion_idealPreimage S a ha).symm).trans
     (Q.baseMap_ideal U _)
 
 /-- **On a polynomial with coefficients in `f⁻¹J`, the map `f⁻¹𝒪_{B'}[ℰ] ⟶ 𝒪'` of a solution
@@ -590,7 +590,7 @@ does not depend on the solution.** If `β : ℰ ⟶ 𝒪'` lies over `α : ℰ �
 polynomial is the section `idealPolynomialSection S α q` of `G`: each coefficient goes to its
 image under `c`, and a section of `G` is multiplied through the reduction, which sends the
 monomial in `β` to the monomial in `α`. -/
-theorem desc_polynomialUnit_eq_incl (Q : S.CompatibleFirstOrderThickening)
+theorem _root_.Stacks.Deformation.ToposThickening.RingedToposExtensionProblem.CompatibleFirstOrderThickening.desc_polynomialUnit_eq_incl (Q : S.CompatibleFirstOrderThickening)
     {E : X.Cᵒᵖ ⥤ Type (max u v w)} (α : E ⟶ underlyingPresheaf X.J X.O)
     (β : E ⟶ underlyingPresheaf X.J Q.extension)
     (hβ : β ≫ Functor.whiskerRight Q.reduction.hom (forget CommRingCat.{max u v w}) = α)
@@ -602,7 +602,7 @@ theorem desc_polynomialUnit_eq_incl (Q : S.CompatibleFirstOrderThickening)
         Q.extension E Q.baseMap β).hom.app Z
         ((polynomialUnit X.J ((inverseImageCommRingFunctor S.f.toToposHom).obj S.baseExtension)
           E).app Z q) =
-      Q.incl (idealPolynomialSection S α q hq) := by
+      Q.incl (Stacks.Deformation.ToposThickening.RingedToposExtensionProblem.CompatibleFirstOrderThickening.idealPolynomialSection S α q hq) := by
   have hred : ∀ i, Q.reduction.hom.app Z (β.app Z i) = α.app Z i := fun i ↦
     ConcreteCategory.congr_hom (NatTrans.congr_app hβ Z) i
   refine (congrArg (fun k ↦ k.app Z q) (Stacks.Sites.FreeAlgebra.polynomialUnit_comp_desc X.J
@@ -610,23 +610,23 @@ theorem desc_polynomialUnit_eq_incl (Q : S.CompatibleFirstOrderThickening)
       β)).trans ?_
   change MvPolynomial.eval₂ (Q.baseMap.hom.app Z).hom (β.app Z) q = _
   refine (MvPolynomial.eval₂_eq _ _ q).trans ?_
-  rw [idealPolynomialSection, incl_sum]
+  rw [Stacks.Deformation.ToposThickening.RingedToposExtensionProblem.CompatibleFirstOrderThickening.idealPolynomialSection, Stacks.Deformation.ToposThickening.RingedToposExtensionProblem.CompatibleFirstOrderThickening.incl_sum]
   refine Finset.sum_congr rfl fun m _ ↦ ?_
   have hprod : Q.reduction.hom.app Z (∏ i ∈ m.support, β.app Z i ^ m i) =
       ∏ i ∈ m.support, (α.app Z i : X.O.obj.obj Z) ^ m i := by
     rw [map_prod]
     exact Finset.prod_congr rfl fun i _ ↦ by rw [map_pow, hred]
-  rw [baseMap_app_eq_incl Q _ (coeff_eq_zero_of_map_eq_zero S hq m), mul_comm]
+  rw [Stacks.Deformation.ToposThickening.RingedToposExtensionProblem.CompatibleFirstOrderThickening.baseMap_app_eq_incl Q _ (Stacks.Deformation.ToposThickening.RingedToposExtensionProblem.coeff_eq_zero_of_map_eq_zero S hq m), mul_comm]
   refine (Q.mul_incl _ _).trans ?_
   exact congrArg (fun s : ↥(((sheafCompose X.J
     (forget₂ CommRingCat.{max u v w} RingCat.{max u v w})).obj X.O).obj.obj Z) ↦
       Q.incl (s • (show S.G.val.obj Z from S.c.val.app Z
-        (idealPreimage S (q.coeff m) (coeff_eq_zero_of_map_eq_zero S hq m))))) hprod
+        (Stacks.Deformation.ToposThickening.RingedToposExtensionProblem.idealPreimage S (q.coeff m) (Stacks.Deformation.ToposThickening.RingedToposExtensionProblem.coeff_eq_zero_of_map_eq_zero S hq m))))) hprod
 
 /-- The map `f⁻¹𝒪_{B'}[ℰ] ⟶ 𝒪'` of a solution determined by `β : ℰ ⟶ 𝒪'`, followed by the
 reduction, is the presentation `f⁻¹𝒪_{B'}[ℰ] ⟶ f⁻¹𝒪_B[ℰ] ⟶ 𝒪` of the family `α` that `β` lies
 over. -/
-theorem desc_comp_reduction (Q : S.CompatibleFirstOrderThickening)
+theorem _root_.Stacks.Deformation.ToposThickening.RingedToposExtensionProblem.CompatibleFirstOrderThickening.desc_comp_reduction (Q : S.CompatibleFirstOrderThickening)
     {E : X.Cᵒᵖ ⥤ Type (max u v w)} (α : E ⟶ underlyingPresheaf X.J X.O)
     (β : E ⟶ underlyingPresheaf X.J Q.extension)
     (hβ : β ≫ Functor.whiskerRight Q.reduction.hom (forget CommRingCat.{max u v w}) = α) :
@@ -654,7 +654,7 @@ variable (Q : S.CompatibleFirstOrderThickening) {E : X.Cᵒᵖ ⥤ Type (max u v
 include hβ in
 /-- The map `f⁻¹𝒪_{B'}[ℰ] ⟶ 𝒪'` of a solution carries the kernel `ℐ'` of the presentation
 `f⁻¹𝒪_{B'}[ℰ] ⟶ 𝒪` into the square-zero ideal. -/
-theorem reduction_desc_eq_zero {U : X.Cᵒᵖ}
+theorem _root_.Stacks.Deformation.ToposThickening.RingedToposExtensionProblem.CompatibleFirstOrderThickening.reduction_desc_eq_zero {U : X.Cᵒᵖ}
     (p : kernelIdeal (baseChange X.J ((inverseImageCommRingFunctor S.f.toToposHom).map
       S.baseReduction) E ≫ Stacks.SheafOfModules.presentation X.J
         ((inverseImageCommRingFunctor S.f.toToposHom).obj B.O) X.O S.f.fSharpInverseImage E
@@ -664,75 +664,75 @@ theorem reduction_desc_eq_zero {U : X.Cᵒᵖ}
         β).hom.app U p) = 0 :=
   (congrArg (fun t : freeAlgebraSheaf X.J
     ((inverseImageCommRingFunctor S.f.toToposHom).obj S.baseExtension) E ⟶ X.O ↦ t.hom.app U p.val)
-      (desc_comp_reduction Q α β hβ)).trans p.property
+      (Stacks.Deformation.ToposThickening.RingedToposExtensionProblem.CompatibleFirstOrderThickening.desc_comp_reduction Q α β hβ)).trans p.property
 
 /-- The local section of `G` that a local section `p` of `ℐ'` is carried to by the map
 `f⁻¹𝒪_{B'}[ℰ] ⟶ 𝒪'` of a solution. -/
-noncomputable def liftSection {U : X.Cᵒᵖ}
+noncomputable def _root_.Stacks.Deformation.ToposThickening.RingedToposExtensionProblem.CompatibleFirstOrderThickening.liftSection {U : X.Cᵒᵖ}
     (p : kernelIdeal (baseChange X.J ((inverseImageCommRingFunctor S.f.toToposHom).map
       S.baseReduction) E ≫ Stacks.SheafOfModules.presentation X.J
         ((inverseImageCommRingFunctor S.f.toToposHom).obj B.O) X.O S.f.fSharpInverseImage E
           α).hom U) :
     S.G.val.obj U :=
-  (Q.exists_incl _ (reduction_desc_eq_zero Q α β hβ p)).choose
+  (Q.exists_incl _ (Stacks.Deformation.ToposThickening.RingedToposExtensionProblem.CompatibleFirstOrderThickening.reduction_desc_eq_zero Q α β hβ p)).choose
 
 /-- The section `liftSection` is the image of `p`, read in the thickened structure sheaf. -/
-theorem incl_liftSection {U : X.Cᵒᵖ}
+theorem _root_.Stacks.Deformation.ToposThickening.RingedToposExtensionProblem.CompatibleFirstOrderThickening.incl_liftSection {U : X.Cᵒᵖ}
     (p : kernelIdeal (baseChange X.J ((inverseImageCommRingFunctor S.f.toToposHom).map
       S.baseReduction) E ≫ Stacks.SheafOfModules.presentation X.J
         ((inverseImageCommRingFunctor S.f.toToposHom).obj B.O) X.O S.f.fSharpInverseImage E
           α).hom U) :
-    Q.incl (liftSection Q α β hβ p) = (freeAlgebraSheafDesc X.J
+    Q.incl (Stacks.Deformation.ToposThickening.RingedToposExtensionProblem.CompatibleFirstOrderThickening.liftSection Q α β hβ p) = (freeAlgebraSheafDesc X.J
       ((inverseImageCommRingFunctor S.f.toToposHom).obj S.baseExtension) Q.extension E Q.baseMap
         β).hom.app U p :=
-  (Q.exists_incl _ (reduction_desc_eq_zero Q α β hβ p)).choose_spec
+  (Q.exists_incl _ (Stacks.Deformation.ToposThickening.RingedToposExtensionProblem.CompatibleFirstOrderThickening.reduction_desc_eq_zero Q α β hβ p)).choose_spec
 
 /-- `liftSection` is additive. -/
-theorem liftSection_add {U : X.Cᵒᵖ}
+theorem _root_.Stacks.Deformation.ToposThickening.RingedToposExtensionProblem.CompatibleFirstOrderThickening.liftSection_add {U : X.Cᵒᵖ}
     (p p' : kernelIdeal (baseChange X.J ((inverseImageCommRingFunctor S.f.toToposHom).map
       S.baseReduction) E ≫ Stacks.SheafOfModules.presentation X.J
         ((inverseImageCommRingFunctor S.f.toToposHom).obj B.O) X.O S.f.fSharpInverseImage E
           α).hom U) :
-    liftSection Q α β hβ (p + p') = liftSection Q α β hβ p + liftSection Q α β hβ p' :=
+    Stacks.Deformation.ToposThickening.RingedToposExtensionProblem.CompatibleFirstOrderThickening.liftSection Q α β hβ (p + p') = Stacks.Deformation.ToposThickening.RingedToposExtensionProblem.CompatibleFirstOrderThickening.liftSection Q α β hβ p + Stacks.Deformation.ToposThickening.RingedToposExtensionProblem.CompatibleFirstOrderThickening.liftSection Q α β hβ p' :=
   Q.incl_injective (by
-    rw [Q.incl_add, incl_liftSection, incl_liftSection, incl_liftSection]
+    rw [Q.incl_add, Stacks.Deformation.ToposThickening.RingedToposExtensionProblem.CompatibleFirstOrderThickening.incl_liftSection, Stacks.Deformation.ToposThickening.RingedToposExtensionProblem.CompatibleFirstOrderThickening.incl_liftSection, Stacks.Deformation.ToposThickening.RingedToposExtensionProblem.CompatibleFirstOrderThickening.incl_liftSection]
     exact map_add (ConcreteCategory.hom ((freeAlgebraSheafDesc X.J _ Q.extension E Q.baseMap
       β).hom.app U)) p.val p'.val)
 
 /-- `liftSection` is linear over `f⁻¹𝒪_{B'}[ℰ]` acting on `G` through the presentation. -/
-theorem liftSection_smul {U : X.Cᵒᵖ}
+theorem _root_.Stacks.Deformation.ToposThickening.RingedToposExtensionProblem.CompatibleFirstOrderThickening.liftSection_smul {U : X.Cᵒᵖ}
     (r : (freeAlgebraSheaf X.J ((inverseImageCommRingFunctor S.f.toToposHom).obj
       S.baseExtension) E).obj.obj U)
     (p : kernelIdeal (baseChange X.J ((inverseImageCommRingFunctor S.f.toToposHom).map
       S.baseReduction) E ≫ Stacks.SheafOfModules.presentation X.J
         ((inverseImageCommRingFunctor S.f.toToposHom).obj B.O) X.O S.f.fSharpInverseImage E
           α).hom U) :
-    liftSection Q α β hβ (r • p) =
+    Stacks.Deformation.ToposThickening.RingedToposExtensionProblem.CompatibleFirstOrderThickening.liftSection Q α β hβ (r • p) =
       (S.G.val.obj U).isModule.toSMul.smul (presentationScalar (baseChange X.J
         ((inverseImageCommRingFunctor S.f.toToposHom).map S.baseReduction) E ≫
           Stacks.SheafOfModules.presentation X.J
             ((inverseImageCommRingFunctor S.f.toToposHom).obj B.O) X.O S.f.fSharpInverseImage E
-              α) U r) (liftSection Q α β hβ p) :=
+              α) U r) (Stacks.Deformation.ToposThickening.RingedToposExtensionProblem.CompatibleFirstOrderThickening.liftSection Q α β hβ p) :=
   Q.incl_injective (by
-    rw [incl_liftSection]
+    rw [Stacks.Deformation.ToposThickening.RingedToposExtensionProblem.CompatibleFirstOrderThickening.incl_liftSection]
     refine (map_mul (ConcreteCategory.hom ((freeAlgebraSheafDesc X.J _ Q.extension E Q.baseMap
       β).hom.app U)) r p.val).trans ?_
-    rw [← incl_liftSection Q α β hβ p, Q.mul_incl]
+    rw [← Stacks.Deformation.ToposThickening.RingedToposExtensionProblem.CompatibleFirstOrderThickening.incl_liftSection Q α β hβ p, Q.mul_incl]
     exact congrArg (fun s : ↥(((sheafCompose X.J
       (forget₂ CommRingCat.{max u v w} RingCat.{max u v w})).obj X.O).obj.obj U) ↦
-        Q.incl (s • liftSection Q α β hβ p))
-      (congrArg (fun t ↦ t.hom.app U r) (desc_comp_reduction Q α β hβ)))
+        Q.incl (s • Stacks.Deformation.ToposThickening.RingedToposExtensionProblem.CompatibleFirstOrderThickening.liftSection Q α β hβ p))
+      (congrArg (fun t ↦ t.hom.app U r) (Stacks.Deformation.ToposThickening.RingedToposExtensionProblem.CompatibleFirstOrderThickening.desc_comp_reduction Q α β hβ)))
 
 /-- `liftSection` commutes with the restriction maps of the site. -/
-theorem liftSection_map {U V : X.Cᵒᵖ} (g : U ⟶ V)
+theorem _root_.Stacks.Deformation.ToposThickening.RingedToposExtensionProblem.CompatibleFirstOrderThickening.liftSection_map {U V : X.Cᵒᵖ} (g : U ⟶ V)
     (p : kernelIdeal (baseChange X.J ((inverseImageCommRingFunctor S.f.toToposHom).map
       S.baseReduction) E ≫ Stacks.SheafOfModules.presentation X.J
         ((inverseImageCommRingFunctor S.f.toToposHom).obj B.O) X.O S.f.fSharpInverseImage E
           α).hom U) :
-    liftSection Q α β hβ ⟨_, Stacks.Sites.Conormal.map_kernel _ g p.property⟩ =
-      S.G.val.map g (liftSection Q α β hβ p) :=
+    Stacks.Deformation.ToposThickening.RingedToposExtensionProblem.CompatibleFirstOrderThickening.liftSection Q α β hβ ⟨_, Stacks.Sites.Conormal.map_kernel _ g p.property⟩ =
+      S.G.val.map g (Stacks.Deformation.ToposThickening.RingedToposExtensionProblem.CompatibleFirstOrderThickening.liftSection Q α β hβ p) :=
   Q.incl_injective (by
-    rw [incl_liftSection, Q.incl_naturality, incl_liftSection]
+    rw [Stacks.Deformation.ToposThickening.RingedToposExtensionProblem.CompatibleFirstOrderThickening.incl_liftSection, Q.incl_naturality, Stacks.Deformation.ToposThickening.RingedToposExtensionProblem.CompatibleFirstOrderThickening.incl_liftSection]
     exact NatTrans.naturality_apply (freeAlgebraSheafDesc X.J _ Q.extension E Q.baseMap β).hom g
       p.val)
 
@@ -744,7 +744,7 @@ end LiftSection
 `α : ℰ ⟶ 𝒪` and lifts `β₁ : ℰ ⟶ 𝒪'₁` and `β₂ : ℰ ⟶ 𝒪'₂` of it, such that the
 presentation `f⁻¹𝒪_B[ℰ] ⟶ 𝒪` of `α` is surjective. This is the datum of Step 1 of the proof of
 [Stacks Project, Tag 08UG], for two solutions of the same problem. -/
-structure PairDatum (Q₁ Q₂ : S.CompatibleFirstOrderThickening) where
+structure _root_.Stacks.Deformation.ToposThickening.RingedToposExtensionProblem.CompatibleFirstOrderThickening.PairDatum (Q₁ Q₂ : S.CompatibleFirstOrderThickening) where
   /-- The presheaf of generators. -/
   E : X.Cᵒᵖ ⥤ Type (max u v w)
   /-- The generators, as local sections of `𝒪`. -/
@@ -764,51 +764,51 @@ structure PairDatum (Q₁ Q₂ : S.CompatibleFirstOrderThickening) where
 
 namespace PairDatum
 
-variable {Q₁ Q₂ : S.CompatibleFirstOrderThickening} (d : PairDatum Q₁ Q₂)
+variable {Q₁ Q₂ : S.CompatibleFirstOrderThickening} (d : Stacks.Deformation.ToposThickening.RingedToposExtensionProblem.CompatibleFirstOrderThickening.PairDatum Q₁ Q₂)
 
 /-- The family of generators `α : ℰ ⟶ 𝒪` of the datum. -/
-abbrev generatorsMap : d.E ⟶ underlyingPresheaf X.J X.O :=
+abbrev _root_.Stacks.Deformation.ToposThickening.RingedToposExtensionProblem.CompatibleFirstOrderThickening.PairDatum.generatorsMap : d.E ⟶ underlyingPresheaf X.J X.O :=
   d.α
 
 /-- The first family lies over `α`. -/
-theorem β₁_comp_reduction :
+theorem _root_.Stacks.Deformation.ToposThickening.RingedToposExtensionProblem.CompatibleFirstOrderThickening.PairDatum.β₁_comp_reduction :
     d.β₁ ≫ Functor.whiskerRight Q₁.reduction.hom (forget CommRingCat.{max u v w}) =
       d.generatorsMap :=
   d.comm₁
 
 /-- The second family lies over `α`. -/
-theorem β₂_comp_reduction :
+theorem _root_.Stacks.Deformation.ToposThickening.RingedToposExtensionProblem.CompatibleFirstOrderThickening.PairDatum.β₂_comp_reduction :
     d.β₂ ≫ Functor.whiskerRight Q₂.reduction.hom (forget CommRingCat.{max u v w}) =
       d.generatorsMap :=
   d.comm₂
 
 /-- The presentation `f⁻¹𝒪_B[ℰ] ⟶ 𝒪` of the datum. -/
-noncomputable abbrev presentation :
+noncomputable abbrev _root_.Stacks.Deformation.ToposThickening.RingedToposExtensionProblem.CompatibleFirstOrderThickening.PairDatum.presentation :
     freeAlgebraSheaf X.J ((inverseImageCommRingFunctor S.f.toToposHom).obj B.O) d.E ⟶ X.O :=
   Stacks.SheafOfModules.presentation X.J ((inverseImageCommRingFunctor S.f.toToposHom).obj B.O)
     X.O S.f.fSharpInverseImage d.E d.generatorsMap
 
 /-- The presentation of a pair datum is surjective. -/
-instance isLocallySurjective_presentation :
+instance _root_.Stacks.Deformation.ToposThickening.RingedToposExtensionProblem.CompatibleFirstOrderThickening.PairDatum.isLocallySurjective_presentation :
     Presheaf.IsLocallySurjective X.J d.presentation.hom :=
   d.isLocallySurjective
 
 /-- The presentation `f⁻¹𝒪_{B'}[ℰ] ⟶ f⁻¹𝒪_B[ℰ] ⟶ 𝒪` of the datum with the coefficients of the
 thickened base. -/
-noncomputable abbrev restrictedPresentation :
+noncomputable abbrev _root_.Stacks.Deformation.ToposThickening.RingedToposExtensionProblem.CompatibleFirstOrderThickening.PairDatum.restrictedPresentation :
     freeAlgebraSheaf X.J ((inverseImageCommRingFunctor S.f.toToposHom).obj S.baseExtension) d.E ⟶
       X.O :=
   baseChange X.J ((inverseImageCommRingFunctor S.f.toToposHom).map S.baseReduction) d.E ≫
     d.presentation
 
 /-- The map `f⁻¹𝒪_{B'}[ℰ] ⟶ 𝒪'₁` sending the variables to `β₁`. -/
-noncomputable abbrev lift₁ :
+noncomputable abbrev _root_.Stacks.Deformation.ToposThickening.RingedToposExtensionProblem.CompatibleFirstOrderThickening.PairDatum.lift₁ :
     freeAlgebraSheaf X.J ((inverseImageCommRingFunctor S.f.toToposHom).obj S.baseExtension) d.E ⟶
       Q₁.extension :=
   freeAlgebraSheafDesc X.J _ Q₁.extension d.E Q₁.baseMap d.β₁
 
 /-- The map `f⁻¹𝒪_{B'}[ℰ] ⟶ 𝒪'₂` sending the variables to `β₂`. -/
-noncomputable abbrev lift₂ :
+noncomputable abbrev _root_.Stacks.Deformation.ToposThickening.RingedToposExtensionProblem.CompatibleFirstOrderThickening.PairDatum.lift₂ :
     freeAlgebraSheaf X.J ((inverseImageCommRingFunctor S.f.toToposHom).obj S.baseExtension) d.E ⟶
       Q₂.extension :=
   freeAlgebraSheafDesc X.J _ Q₂.extension d.E Q₂.baseMap d.β₂
@@ -816,45 +816,45 @@ noncomputable abbrev lift₂ :
 /-- The difference of the two lifts on the kernel `ℐ'` of `f⁻¹𝒪_{B'}[ℰ] ⟶ 𝒪`, read in `G`:
 `p ↦ φ₂(p) − φ₁(p)`. It is a restriction datum for the presentation with the coefficients of
 the thickened base. -/
-noncomputable def difference :
-    IdealRestriction.{v, u, max u v w, w} d.restrictedPresentation (targetG S) where
+noncomputable def _root_.Stacks.Deformation.ToposThickening.RingedToposExtensionProblem.CompatibleFirstOrderThickening.PairDatum.difference :
+    IdealRestriction.{v, u, max u v w, w} d.restrictedPresentation (Stacks.Deformation.ToposThickening.RingedToposExtensionProblem.targetG S) where
   app U := AddMonoidHom.mk'
-    (fun p ↦ liftSection Q₂ d.generatorsMap d.β₂ d.β₂_comp_reduction p -
-      liftSection Q₁ d.generatorsMap d.β₁ d.β₁_comp_reduction p)
+    (fun p ↦ Stacks.Deformation.ToposThickening.RingedToposExtensionProblem.CompatibleFirstOrderThickening.liftSection Q₂ d.generatorsMap d.β₂ d.β₂_comp_reduction p -
+      Stacks.Deformation.ToposThickening.RingedToposExtensionProblem.CompatibleFirstOrderThickening.liftSection Q₁ d.generatorsMap d.β₁ d.β₁_comp_reduction p)
     (fun p p' ↦ by
-      rw [liftSection_add, liftSection_add]
+      rw [Stacks.Deformation.ToposThickening.RingedToposExtensionProblem.CompatibleFirstOrderThickening.liftSection_add, Stacks.Deformation.ToposThickening.RingedToposExtensionProblem.CompatibleFirstOrderThickening.liftSection_add]
       abel)
   app_smul U r p := by
     refine (congrArg₂ (fun a b ↦ a - b)
-      (liftSection_smul Q₂ d.generatorsMap d.β₂ d.β₂_comp_reduction r p)
-      (liftSection_smul Q₁ d.generatorsMap d.β₁ d.β₁_comp_reduction r p)).trans ?_
+      (Stacks.Deformation.ToposThickening.RingedToposExtensionProblem.CompatibleFirstOrderThickening.liftSection_smul Q₂ d.generatorsMap d.β₂ d.β₂_comp_reduction r p)
+      (Stacks.Deformation.ToposThickening.RingedToposExtensionProblem.CompatibleFirstOrderThickening.liftSection_smul Q₁ d.generatorsMap d.β₁ d.β₁_comp_reduction r p)).trans ?_
     exact (smul_sub (presentationScalar d.restrictedPresentation U r)
-      (show (targetG S).val.obj U from liftSection Q₂ d.generatorsMap d.β₂ d.β₂_comp_reduction p)
-      (show (targetG S).val.obj U from
-        liftSection Q₁ d.generatorsMap d.β₁ d.β₁_comp_reduction p)).symm
+      (show (Stacks.Deformation.ToposThickening.RingedToposExtensionProblem.targetG S).val.obj U from Stacks.Deformation.ToposThickening.RingedToposExtensionProblem.CompatibleFirstOrderThickening.liftSection Q₂ d.generatorsMap d.β₂ d.β₂_comp_reduction p)
+      (show (Stacks.Deformation.ToposThickening.RingedToposExtensionProblem.targetG S).val.obj U from
+        Stacks.Deformation.ToposThickening.RingedToposExtensionProblem.CompatibleFirstOrderThickening.liftSection Q₁ d.generatorsMap d.β₁ d.β₁_comp_reduction p)).symm
   app_map g p :=
     (congrArg₂ (fun a b ↦ a - b)
-      (liftSection_map Q₂ d.generatorsMap d.β₂ d.β₂_comp_reduction g p)
-      (liftSection_map Q₁ d.generatorsMap d.β₁ d.β₁_comp_reduction g p)).trans
+      (Stacks.Deformation.ToposThickening.RingedToposExtensionProblem.CompatibleFirstOrderThickening.liftSection_map Q₂ d.generatorsMap d.β₂ d.β₂_comp_reduction g p)
+      (Stacks.Deformation.ToposThickening.RingedToposExtensionProblem.CompatibleFirstOrderThickening.liftSection_map Q₁ d.generatorsMap d.β₁ d.β₁_comp_reduction g p)).trans
       (map_sub (S.G.val.map g).hom _ _).symm
 
 /-- **The difference datum on a local section of `ℐ'`**: if the two lifts send `p` to the
 inclusions of `g₁` and `g₂`, the difference datum takes the value `g₂ - g₁`. -/
-theorem difference_app_eq {U : X.Cᵒᵖ} (p : kernelIdeal d.restrictedPresentation.hom U)
+theorem _root_.Stacks.Deformation.ToposThickening.RingedToposExtensionProblem.CompatibleFirstOrderThickening.PairDatum.difference_app_eq {U : X.Cᵒᵖ} (p : kernelIdeal d.restrictedPresentation.hom U)
     (g₁ g₂ : S.G.val.obj U) (h₁ : Q₁.incl g₁ = d.lift₁.hom.app U p)
     (h₂ : Q₂.incl g₂ = d.lift₂.hom.app U p) :
     d.difference.app U p = g₂ - g₁ := by
-  change liftSection Q₂ d.generatorsMap d.β₂ d.β₂_comp_reduction p -
-    liftSection Q₁ d.generatorsMap d.β₁ d.β₁_comp_reduction p = g₂ - g₁
-  rw [Q₂.incl_injective ((incl_liftSection Q₂ d.generatorsMap d.β₂ d.β₂_comp_reduction
+  change Stacks.Deformation.ToposThickening.RingedToposExtensionProblem.CompatibleFirstOrderThickening.liftSection Q₂ d.generatorsMap d.β₂ d.β₂_comp_reduction p -
+    Stacks.Deformation.ToposThickening.RingedToposExtensionProblem.CompatibleFirstOrderThickening.liftSection Q₁ d.generatorsMap d.β₁ d.β₁_comp_reduction p = g₂ - g₁
+  rw [Q₂.incl_injective ((Stacks.Deformation.ToposThickening.RingedToposExtensionProblem.CompatibleFirstOrderThickening.incl_liftSection Q₂ d.generatorsMap d.β₂ d.β₂_comp_reduction
       p).trans h₂.symm),
-    Q₁.incl_injective ((incl_liftSection Q₁ d.generatorsMap d.β₁ d.β₁_comp_reduction
+    Q₁.incl_injective ((Stacks.Deformation.ToposThickening.RingedToposExtensionProblem.CompatibleFirstOrderThickening.incl_liftSection Q₁ d.generatorsMap d.β₁ d.β₁_comp_reduction
       p).trans h₁.symm)]
 
 /-- **The difference datum kills the kernel of `f⁻¹𝒪_{B'}[ℰ] ⟶ f⁻¹𝒪_B[ℰ]`.** Such a local
 section is locally a polynomial with coefficients in `f⁻¹J`, which both solutions send to the
 same section of `G`. -/
-theorem difference_eq_zero_of_baseChange {U : X.Cᵒᵖ}
+theorem _root_.Stacks.Deformation.ToposThickening.RingedToposExtensionProblem.CompatibleFirstOrderThickening.PairDatum.difference_eq_zero_of_baseChange {U : X.Cᵒᵖ}
     (k : kernelIdeal d.restrictedPresentation.hom U)
     (hk : (baseChange X.J ((inverseImageCommRingFunctor S.f.toToposHom).map S.baseReduction)
       d.E).hom.app U k = 0) :
@@ -862,38 +862,38 @@ theorem difference_eq_zero_of_baseChange {U : X.Cᵒᵖ}
   obtain ⟨T, hT, hq⟩ := Stacks.Sites.FreeAlgebra.exists_covering_polynomial_of_baseChange_eq_zero
     X.J ((inverseImageCommRingFunctor S.f.toToposHom).map S.baseReduction) d.E (X := U.unop)
       k.val hk
-  refine (Stacks.Sites.Conormal.IdealRestriction.isSheaf_typeSheaf (G := targetG S) T
+  refine (Stacks.Sites.Conormal.IdealRestriction.isSheaf_typeSheaf (G := Stacks.Deformation.ToposThickening.RingedToposExtensionProblem.targetG S) T
     hT).isSeparatedFor.ext fun Y f hf ↦ ?_
   obtain ⟨q, hq0, hqk⟩ := hq Y f hf
-  change (targetG S).val.map f.op (d.difference.app U k) = (targetG S).val.map f.op 0
+  change (Stacks.Deformation.ToposThickening.RingedToposExtensionProblem.targetG S).val.map f.op (d.difference.app U k) = (Stacks.Deformation.ToposThickening.RingedToposExtensionProblem.targetG S).val.map f.op 0
   rw [← d.difference.app_map, map_zero]
-  refine (d.difference_app_eq _ (idealPolynomialSection S d.generatorsMap q hq0)
-    (idealPolynomialSection S d.generatorsMap q hq0) ?_ ?_).trans (sub_self _)
-  · refine (desc_polynomialUnit_eq_incl Q₁ d.generatorsMap d.β₁ d.β₁_comp_reduction q
+  refine (d.difference_app_eq _ (Stacks.Deformation.ToposThickening.RingedToposExtensionProblem.CompatibleFirstOrderThickening.idealPolynomialSection S d.generatorsMap q hq0)
+    (Stacks.Deformation.ToposThickening.RingedToposExtensionProblem.CompatibleFirstOrderThickening.idealPolynomialSection S d.generatorsMap q hq0) ?_ ?_).trans (sub_self _)
+  · refine (Stacks.Deformation.ToposThickening.RingedToposExtensionProblem.CompatibleFirstOrderThickening.desc_polynomialUnit_eq_incl Q₁ d.generatorsMap d.β₁ d.β₁_comp_reduction q
       hq0).symm.trans ?_
     exact congrArg (d.lift₁.hom.app (op Y)) hqk
-  · refine (desc_polynomialUnit_eq_incl Q₂ d.generatorsMap d.β₂ d.β₂_comp_reduction q
+  · refine (Stacks.Deformation.ToposThickening.RingedToposExtensionProblem.CompatibleFirstOrderThickening.desc_polynomialUnit_eq_incl Q₂ d.generatorsMap d.β₂ d.β₂_comp_reduction q
       hq0).symm.trans ?_
     exact congrArg (d.lift₂.hom.app (op Y)) hqk
 
 /-- The difference datum, descended to the kernel `ℐ` of `f⁻¹𝒪_B[ℰ] ⟶ 𝒪`. -/
-noncomputable def descendedDifference :
-    IdealRestriction.{v, u, max u v w, w} d.presentation (targetG S) :=
+noncomputable def _root_.Stacks.Deformation.ToposThickening.RingedToposExtensionProblem.CompatibleFirstOrderThickening.PairDatum.descendedDifference :
+    IdealRestriction.{v, u, max u v w, w} d.presentation (Stacks.Deformation.ToposThickening.RingedToposExtensionProblem.targetG S) :=
   Stacks.Sites.Conormal.IdealRestriction.descend d.difference
     fun _ k hk ↦ d.difference_eq_zero_of_baseChange k hk
 
 /-- **The difference map `D̄₁₂ : ℐ/ℐ² ⟶ G`** of the two solutions on the family of generators:
 the morphism out of the conormal sheaf of `f⁻¹𝒪_B[ℰ] ⟶ 𝒪` determined by
 `p ↦ φ₂(p) − φ₁(p)` on local sections of `ℐ'`. -/
-noncomputable def conormalMap :
+noncomputable def _root_.Stacks.Deformation.ToposThickening.RingedToposExtensionProblem.CompatibleFirstOrderThickening.PairDatum.conormalMap :
     (Stacks.SheafOfModules.presentationConormalSequence.{v, u, max u v w, w} X.J
       ((inverseImageCommRingFunctor S.f.toToposHom).obj B.O) X.O S.f.fSharpInverseImage d.E
-        d.generatorsMap).X₁ ⟶ targetG S :=
-  conormalDesc.{v, u, max u v w, w} d.presentation (targetG S) d.descendedDifference
+        d.generatorsMap).X₁ ⟶ Stacks.Deformation.ToposThickening.RingedToposExtensionProblem.targetG S :=
+  conormalDesc.{v, u, max u v w, w} d.presentation (Stacks.Deformation.ToposThickening.RingedToposExtensionProblem.targetG S) d.descendedDifference
 
 /-- **The value of `D̄₁₂` on the conormal class of the image of a local section `p` of `ℐ'`** is
 `φ₂(p) − φ₁(p)`, read in `G`. -/
-theorem conormalMap_conormalClass {U : X.Cᵒᵖ} (p : kernelIdeal d.restrictedPresentation.hom U)
+theorem _root_.Stacks.Deformation.ToposThickening.RingedToposExtensionProblem.CompatibleFirstOrderThickening.PairDatum.conormalMap_conormalClass {U : X.Cᵒᵖ} (p : kernelIdeal d.restrictedPresentation.hom U)
     (g₁ g₂ : S.G.val.obj U) (h₁ : Q₁.incl g₁ = d.lift₁.hom.app U p)
     (h₂ : Q₂.incl g₂ = d.lift₂.hom.app U p) :
     d.conormalMap.val.app U (Stacks.Sites.Conormal.conormalClass.{v, u, max u v w, w} X.J
@@ -902,7 +902,7 @@ theorem conormalMap_conormalClass {U : X.Cᵒᵖ} (p : kernelIdeal d.restrictedP
       (freeAlgebraSheafCoefficientMap X.J _ d.E) d.presentation U
         ⟨(baseChange X.J ((inverseImageCommRingFunctor S.f.toToposHom).map S.baseReduction)
           d.E).hom.app U p, p.property⟩) = g₂ - g₁ :=
-  (Stacks.Sites.Conormal.conormalDesc_conormalClass d.presentation (targetG S) _ _
+  (Stacks.Sites.Conormal.conormalDesc_conormalClass d.presentation (Stacks.Deformation.ToposThickening.RingedToposExtensionProblem.targetG S) _ _
     d.descendedDifference U _).trans
     ((Stacks.Sites.Conormal.IdealRestriction.descend_app_mk d.difference _ p p.property).trans
       (d.difference_app_eq p g₁ g₂ h₁ h₂))
@@ -911,37 +911,37 @@ theorem conormalMap_conormalClass {U : X.Cᵒᵖ} (p : kernelIdeal d.restrictedP
 
 section Class
 
-variable [haveI := Sheaf.hasSheafifyAddCommGrpCat.{u, v, w} X.J;
-    haveI := Sheaf.wEqualsLocallyBijectiveAddCommGrpCat.{u, v, w} X.J;
-    HasDerivedCategory.{t} (Sheaf.targetModules.{u, v, w} X.J X.O)]
+variable [haveI := Stacks.CategoryTheory.Sheaf.hasSheafifyAddCommGrpCat.{u, v, w} X.J;
+    haveI := Stacks.CategoryTheory.Sheaf.wEqualsLocallyBijectiveAddCommGrpCat.{u, v, w} X.J;
+    HasDerivedCategory.{t} (Stacks.CategoryTheory.Sheaf.targetModules.{u, v, w} X.J X.O)]
 
 /-- The first Ext class of `D̄₁₂` in `Ext¹_𝒪(NL(α), G)`, for the presentation `α` of the
 datum. -/
-noncomputable def extClass :
-    haveI := Sheaf.hasSheafifyAddCommGrpCat.{u, v, w} X.J
-    haveI := Sheaf.wEqualsLocallyBijectiveAddCommGrpCat.{u, v, w} X.J
-    DerivedCategory.Ext (DerivedCategory.Q.obj
+noncomputable def _root_.Stacks.Deformation.ToposThickening.RingedToposExtensionProblem.CompatibleFirstOrderThickening.PairDatum.extClass :
+    haveI := Stacks.CategoryTheory.Sheaf.hasSheafifyAddCommGrpCat.{u, v, w} X.J
+    haveI := Stacks.CategoryTheory.Sheaf.wEqualsLocallyBijectiveAddCommGrpCat.{u, v, w} X.J
+    Stacks.CategoryTheory.DerivedCategory.Ext (DerivedCategory.Q.obj
         (Stacks.SheafOfModules.presentationNaiveCotangentComplex.{v, u, max u v w, w} X.J
           ((inverseImageCommRingFunctor S.f.toToposHom).obj B.O) X.O S.f.fSharpInverseImage d.E
           d.generatorsMap))
-      ((DerivedCategory.singleFunctor _ 0).obj (targetG S)) 1 :=
-  haveI := Sheaf.hasSheafifyAddCommGrpCat.{u, v, w} X.J
-  haveI := Sheaf.wEqualsLocallyBijectiveAddCommGrpCat.{u, v, w} X.J
+      ((DerivedCategory.singleFunctor _ 0).obj (Stacks.Deformation.ToposThickening.RingedToposExtensionProblem.targetG S)) 1 :=
+  haveI := Stacks.CategoryTheory.Sheaf.hasSheafifyAddCommGrpCat.{u, v, w} X.J
+  haveI := Stacks.CategoryTheory.Sheaf.wEqualsLocallyBijectiveAddCommGrpCat.{u, v, w} X.J
   Stacks.SheafOfModules.presentationConormalExtClass.{v, u, w, t} X.J
     ((inverseImageCommRingFunctor S.f.toToposHom).obj B.O) X.O S.f.fSharpInverseImage d.E
-    d.generatorsMap (targetG S) d.conormalMap
+    d.generatorsMap (Stacks.Deformation.ToposThickening.RingedToposExtensionProblem.targetG S) d.conormalMap
 
 /-- The canonical comparison `NL(α) ⟶ NL_{𝒪/f⁻¹𝒪_B}` of the presentation of the datum becomes an
 isomorphism in `D(𝒪)`, by [Stacks Project, Tag 08TY]. -/
-instance isIso_Q_map_naiveCotangentComplexComparison :
-    haveI := Sheaf.hasSheafifyAddCommGrpCat.{u, v, w} X.J
-    haveI := Sheaf.wEqualsLocallyBijectiveAddCommGrpCat.{u, v, w} X.J
+instance _root_.Stacks.Deformation.ToposThickening.RingedToposExtensionProblem.CompatibleFirstOrderThickening.PairDatum.isIso_Q_map_naiveCotangentComplexComparison :
+    haveI := Stacks.CategoryTheory.Sheaf.hasSheafifyAddCommGrpCat.{u, v, w} X.J
+    haveI := Stacks.CategoryTheory.Sheaf.wEqualsLocallyBijectiveAddCommGrpCat.{u, v, w} X.J
     IsIso (DerivedCategory.Q.map
       (Stacks.SheafOfModules.naiveCotangentComplexComparison.{v, u, max u v w, w} X.J
         ((inverseImageCommRingFunctor S.f.toToposHom).obj B.O) X.O S.f.fSharpInverseImage d.E
         d.generatorsMap)) :=
-  haveI := Sheaf.hasSheafifyAddCommGrpCat.{u, v, w} X.J
-  haveI := Sheaf.wEqualsLocallyBijectiveAddCommGrpCat.{u, v, w} X.J
+  haveI := Stacks.CategoryTheory.Sheaf.hasSheafifyAddCommGrpCat.{u, v, w} X.J
+  haveI := Stacks.CategoryTheory.Sheaf.wEqualsLocallyBijectiveAddCommGrpCat.{u, v, w} X.J
   (DerivedCategory.isIso_Q_map_iff_quasiIso _ _).2
     (Stacks.SheafOfModules.quasiIso_naiveCotangentComplexComparison_site.{v, u, max u v w, w}
       X.J _ X.O S.f.fSharpInverseImage d.E d.generatorsMap)
@@ -949,15 +949,15 @@ instance isIso_Q_map_naiveCotangentComplexComparison :
 /-- **The obstruction class of a pair datum** in `Ext¹_𝒪(NL_{𝒪/f⁻¹𝒪_B}, G)`: the class of
 `D̄₁₂` in `Ext¹_𝒪(NL(α), G)`, transported along the inverse of the isomorphism
 `NL(α) ≅ NL_{𝒪/f⁻¹𝒪_B}` of [Stacks Project, Tag 08TY]. -/
-noncomputable def obstruction :
-    haveI := Sheaf.hasSheafifyAddCommGrpCat.{u, v, w} X.J
-    haveI := Sheaf.wEqualsLocallyBijectiveAddCommGrpCat.{u, v, w} X.J
-    DerivedCategory.Ext (DerivedCategory.Q.obj
+noncomputable def _root_.Stacks.Deformation.ToposThickening.RingedToposExtensionProblem.CompatibleFirstOrderThickening.PairDatum.obstruction :
+    haveI := Stacks.CategoryTheory.Sheaf.hasSheafifyAddCommGrpCat.{u, v, w} X.J
+    haveI := Stacks.CategoryTheory.Sheaf.wEqualsLocallyBijectiveAddCommGrpCat.{u, v, w} X.J
+    Stacks.CategoryTheory.DerivedCategory.Ext (DerivedCategory.Q.obj
         (Stacks.SheafOfModules.naiveCotangentComplex.{v, u, max u v w, w} X.J
           ((inverseImageCommRingFunctor S.f.toToposHom).obj B.O) X.O S.f.fSharpInverseImage))
-      ((DerivedCategory.singleFunctor _ 0).obj (targetG S)) 1 :=
-  haveI := Sheaf.hasSheafifyAddCommGrpCat.{u, v, w} X.J
-  haveI := Sheaf.wEqualsLocallyBijectiveAddCommGrpCat.{u, v, w} X.J
+      ((DerivedCategory.singleFunctor _ 0).obj (Stacks.Deformation.ToposThickening.RingedToposExtensionProblem.targetG S)) 1 :=
+  haveI := Stacks.CategoryTheory.Sheaf.hasSheafifyAddCommGrpCat.{u, v, w} X.J
+  haveI := Stacks.CategoryTheory.Sheaf.wEqualsLocallyBijectiveAddCommGrpCat.{u, v, w} X.J
   inv (DerivedCategory.Q.map
       (Stacks.SheafOfModules.naiveCotangentComplexComparison.{v, u, max u v w, w} X.J
         ((inverseImageCommRingFunctor S.f.toToposHom).obj B.O) X.O S.f.fSharpInverseImage d.E
@@ -965,15 +965,15 @@ noncomputable def obstruction :
 
 /-- The obstruction class of a pair datum, pulled back along the comparison
 `NL(α) ⟶ NL_{𝒪/f⁻¹𝒪_B}`, is the class of `D̄₁₂`. -/
-theorem Q_map_comparison_comp_obstruction :
-    haveI := Sheaf.hasSheafifyAddCommGrpCat.{u, v, w} X.J
-    haveI := Sheaf.wEqualsLocallyBijectiveAddCommGrpCat.{u, v, w} X.J
+theorem _root_.Stacks.Deformation.ToposThickening.RingedToposExtensionProblem.CompatibleFirstOrderThickening.PairDatum.Q_map_comparison_comp_obstruction :
+    haveI := Stacks.CategoryTheory.Sheaf.hasSheafifyAddCommGrpCat.{u, v, w} X.J
+    haveI := Stacks.CategoryTheory.Sheaf.wEqualsLocallyBijectiveAddCommGrpCat.{u, v, w} X.J
     DerivedCategory.Q.map
         (Stacks.SheafOfModules.naiveCotangentComplexComparison.{v, u, max u v w, w} X.J
           ((inverseImageCommRingFunctor S.f.toToposHom).obj B.O) X.O S.f.fSharpInverseImage d.E
           d.generatorsMap) ≫ d.obstruction = d.extClass :=
-  haveI := Sheaf.hasSheafifyAddCommGrpCat.{u, v, w} X.J
-  haveI := Sheaf.wEqualsLocallyBijectiveAddCommGrpCat.{u, v, w} X.J
+  haveI := Stacks.CategoryTheory.Sheaf.hasSheafifyAddCommGrpCat.{u, v, w} X.J
+  haveI := Stacks.CategoryTheory.Sheaf.wEqualsLocallyBijectiveAddCommGrpCat.{u, v, w} X.J
   IsIso.hom_inv_id_assoc _ _
 
 end Class
@@ -982,7 +982,7 @@ end Class
 
 /-- A morphism of pair data: a morphism of the presheaves of generators compatible with the two
 families of local sections of the thickened structure sheaves. -/
-structure Hom (d d' : PairDatum Q₁ Q₂) where
+structure _root_.Stacks.Deformation.ToposThickening.RingedToposExtensionProblem.CompatibleFirstOrderThickening.PairDatum.Hom (d d' : Stacks.Deformation.ToposThickening.RingedToposExtensionProblem.CompatibleFirstOrderThickening.PairDatum Q₁ Q₂) where
   /-- The morphism of presheaves of generators. -/
   hom : d.E ⟶ d'.E
   /-- It is compatible with the first family. -/
@@ -992,15 +992,15 @@ structure Hom (d d' : PairDatum Q₁ Q₂) where
 
 namespace Hom
 
-variable {d} {d' : PairDatum Q₁ Q₂} (e : Hom d d')
+variable {d} {d' : Stacks.Deformation.ToposThickening.RingedToposExtensionProblem.CompatibleFirstOrderThickening.PairDatum Q₁ Q₂} (e : Stacks.Deformation.ToposThickening.RingedToposExtensionProblem.CompatibleFirstOrderThickening.PairDatum.Hom d d')
 
 /-- A morphism of pair data is a morphism of the families of generators of `𝒪`. -/
-theorem comp_generatorsMap : e.hom ≫ d'.generatorsMap = d.generatorsMap := by
-  rw [generatorsMap, generatorsMap, ← d'.comm₁, ← Category.assoc, e.comm₁, d.comm₁]
+theorem _root_.Stacks.Deformation.ToposThickening.RingedToposExtensionProblem.CompatibleFirstOrderThickening.PairDatum.Hom.comp_generatorsMap : e.hom ≫ d'.generatorsMap = d.generatorsMap := by
+  rw [Stacks.Deformation.ToposThickening.RingedToposExtensionProblem.CompatibleFirstOrderThickening.PairDatum.generatorsMap, Stacks.Deformation.ToposThickening.RingedToposExtensionProblem.CompatibleFirstOrderThickening.PairDatum.generatorsMap, ← d'.comm₁, ← Category.assoc, e.comm₁, d.comm₁]
 
 /-- The first lift of the target, precomposed with the renaming of the variables, is the first
 lift of the source. -/
-theorem freeAlgebraMap_comp_lift₁ :
+theorem _root_.Stacks.Deformation.ToposThickening.RingedToposExtensionProblem.CompatibleFirstOrderThickening.PairDatum.Hom.freeAlgebraMap_comp_lift₁ :
     Stacks.SheafOfModules.freeAlgebraMap X.J
         ((inverseImageCommRingFunctor S.f.toToposHom).obj S.baseExtension) d.E d'.E e.hom ≫
       d'.lift₁ = d.lift₁ := by
@@ -1008,7 +1008,7 @@ theorem freeAlgebraMap_comp_lift₁ :
 
 /-- The second lift of the target, precomposed with the renaming of the variables, is the second
 lift of the source. -/
-theorem freeAlgebraMap_comp_lift₂ :
+theorem _root_.Stacks.Deformation.ToposThickening.RingedToposExtensionProblem.CompatibleFirstOrderThickening.PairDatum.Hom.freeAlgebraMap_comp_lift₂ :
     Stacks.SheafOfModules.freeAlgebraMap X.J
         ((inverseImageCommRingFunctor S.f.toToposHom).obj S.baseExtension) d.E d'.E e.hom ≫
       d'.lift₂ = d.lift₂ := by
@@ -1016,28 +1016,28 @@ theorem freeAlgebraMap_comp_lift₂ :
 
 /-- The renaming of the variables carries the difference datum of the source to that of the
 target. -/
-theorem difference_app_freeAlgebraMap {U : X.Cᵒᵖ}
+theorem _root_.Stacks.Deformation.ToposThickening.RingedToposExtensionProblem.CompatibleFirstOrderThickening.PairDatum.Hom.difference_app_freeAlgebraMap {U : X.Cᵒᵖ}
     (k : kernelIdeal d.restrictedPresentation.hom U)
     (hk : (Stacks.SheafOfModules.freeAlgebraMap X.J
         ((inverseImageCommRingFunctor S.f.toToposHom).obj S.baseExtension) d.E d'.E
           e.hom).hom.app U k ∈ kernelIdeal d'.restrictedPresentation.hom U) :
     d'.difference.app U ⟨_, hk⟩ = d.difference.app U k := by
   refine (d'.difference_app_eq _
-    (liftSection Q₁ d.generatorsMap d.β₁ d.β₁_comp_reduction k)
-    (liftSection Q₂ d.generatorsMap d.β₂ d.β₂_comp_reduction k) ?_ ?_).trans rfl
-  · refine (incl_liftSection Q₁ d.generatorsMap d.β₁ d.β₁_comp_reduction k).trans ?_
+    (Stacks.Deformation.ToposThickening.RingedToposExtensionProblem.CompatibleFirstOrderThickening.liftSection Q₁ d.generatorsMap d.β₁ d.β₁_comp_reduction k)
+    (Stacks.Deformation.ToposThickening.RingedToposExtensionProblem.CompatibleFirstOrderThickening.liftSection Q₂ d.generatorsMap d.β₂ d.β₂_comp_reduction k) ?_ ?_).trans rfl
+  · refine (Stacks.Deformation.ToposThickening.RingedToposExtensionProblem.CompatibleFirstOrderThickening.incl_liftSection Q₁ d.generatorsMap d.β₁ d.β₁_comp_reduction k).trans ?_
     exact (congrArg (fun t ↦ t.hom.app U k.val) e.freeAlgebraMap_comp_lift₁).symm
-  · refine (incl_liftSection Q₂ d.generatorsMap d.β₂ d.β₂_comp_reduction k).trans ?_
+  · refine (Stacks.Deformation.ToposThickening.RingedToposExtensionProblem.CompatibleFirstOrderThickening.incl_liftSection Q₂ d.generatorsMap d.β₂ d.β₂_comp_reduction k).trans ?_
     exact (congrArg (fun t ↦ t.hom.app U k.val) e.freeAlgebraMap_comp_lift₂).symm
 
 /-- **`D̄₁₂` is natural in the pair datum**: precomposed with the map of conormal sheaves of a
 morphism of pair data, the difference map of the target is that of the source. -/
-theorem presentationConormalMap_comp_conormalMap :
+theorem _root_.Stacks.Deformation.ToposThickening.RingedToposExtensionProblem.CompatibleFirstOrderThickening.PairDatum.Hom.presentationConormalMap_comp_conormalMap :
     Stacks.SheafOfModules.presentationConormalMap.{v, u, max u v w, w} X.J
         ((inverseImageCommRingFunctor S.f.toToposHom).obj B.O) d.E d'.E e.hom X.O
         S.f.fSharpInverseImage d.generatorsMap d'.generatorsMap e.comp_generatorsMap ≫
       d'.conormalMap = d.conormalMap := by
-  refine Stacks.Sites.Conormal.conormal_hom_ext d.presentation (targetG S) fun U x ↦ ?_
+  refine Stacks.Sites.Conormal.conormal_hom_ext d.presentation (Stacks.Deformation.ToposThickening.RingedToposExtensionProblem.targetG S) fun U x ↦ ?_
   have h1 := Stacks.Sites.Conormal.conormalSheafMapOfFac_conormalClass.{v, u, max u v w, w} X.J
     ((inverseImageCommRingFunctor S.f.toToposHom).obj B.O) X.O
     (freeAlgebraSheaf X.J ((inverseImageCommRingFunctor S.f.toToposHom).obj B.O) d.E)
@@ -1047,7 +1047,7 @@ theorem presentationConormalMap_comp_conormalMap :
     (Stacks.SheafOfModules.freeAlgebraMap X.J _ d.E d'.E e.hom)
     (Stacks.SheafOfModules.freeAlgebraMap_comp_presentation X.J _ d.E d'.E e.hom X.O
       S.f.fSharpInverseImage d.generatorsMap d'.generatorsMap e.comp_generatorsMap) U x
-  have h2 := Stacks.Sites.Conormal.conormalDesc_conormalClass d'.presentation (targetG S)
+  have h2 := Stacks.Sites.Conormal.conormalDesc_conormalClass d'.presentation (Stacks.Deformation.ToposThickening.RingedToposExtensionProblem.targetG S)
     ((inverseImageCommRingFunctor S.f.toToposHom).obj B.O)
     (freeAlgebraSheafCoefficientMap X.J _ d'.E) d'.descendedDifference U
     ⟨(Stacks.SheafOfModules.freeAlgebraMap X.J _ d.E d'.E e.hom).hom.app U x.val,
@@ -1064,27 +1064,27 @@ theorem presentationConormalMap_comp_conormalMap :
     (Stacks.SheafOfModules.freeAlgebraMap_comp_presentation X.J _ d.E d'.E e.hom X.O
       S.f.fSharpInverseImage d.generatorsMap d'.generatorsMap e.comp_generatorsMap)
     (fun U k ↦ e.difference_app_freeAlgebraMap k _) x
-  have h4 := Stacks.Sites.Conormal.conormalDesc_conormalClass d.presentation (targetG S)
+  have h4 := Stacks.Sites.Conormal.conormalDesc_conormalClass d.presentation (Stacks.Deformation.ToposThickening.RingedToposExtensionProblem.targetG S)
     ((inverseImageCommRingFunctor S.f.toToposHom).obj B.O)
     (freeAlgebraSheafCoefficientMap X.J _ d.E) d.descendedDifference U x
   exact ((congrArg (d'.conormalMap.val.app U) h1).trans (h2.trans h3)).trans h4.symm
 
-variable [haveI := Sheaf.hasSheafifyAddCommGrpCat.{u, v, w} X.J;
-    haveI := Sheaf.wEqualsLocallyBijectiveAddCommGrpCat.{u, v, w} X.J;
-    HasDerivedCategory.{t} (Sheaf.targetModules.{u, v, w} X.J X.O)]
+variable [haveI := Stacks.CategoryTheory.Sheaf.hasSheafifyAddCommGrpCat.{u, v, w} X.J;
+    haveI := Stacks.CategoryTheory.Sheaf.wEqualsLocallyBijectiveAddCommGrpCat.{u, v, w} X.J;
+    HasDerivedCategory.{t} (Stacks.CategoryTheory.Sheaf.targetModules.{u, v, w} X.J X.O)]
 
 /-- The class of `D̄₁₂` is natural in the pair datum. -/
-theorem Q_map_comp_extClass :
-    haveI := Sheaf.hasSheafifyAddCommGrpCat.{u, v, w} X.J
-    haveI := Sheaf.wEqualsLocallyBijectiveAddCommGrpCat.{u, v, w} X.J
+theorem _root_.Stacks.Deformation.ToposThickening.RingedToposExtensionProblem.CompatibleFirstOrderThickening.PairDatum.Hom.Q_map_comp_extClass :
+    haveI := Stacks.CategoryTheory.Sheaf.hasSheafifyAddCommGrpCat.{u, v, w} X.J
+    haveI := Stacks.CategoryTheory.Sheaf.wEqualsLocallyBijectiveAddCommGrpCat.{u, v, w} X.J
     DerivedCategory.Q.map
         (Stacks.SheafOfModules.presentationNaiveCotangentComplexMap.{v, u, max u v w, w} X.J
           ((inverseImageCommRingFunctor S.f.toToposHom).obj B.O) d.E d'.E e.hom X.O
           S.f.fSharpInverseImage d.generatorsMap d'.generatorsMap e.comp_generatorsMap) ≫
       d'.extClass = d.extClass := by
-  have := Sheaf.hasSheafifyAddCommGrpCat.{u, v, w} X.J
-  have := Sheaf.wEqualsLocallyBijectiveAddCommGrpCat.{u, v, w} X.J
-  rw [extClass, extClass,
+  have := Stacks.CategoryTheory.Sheaf.hasSheafifyAddCommGrpCat.{u, v, w} X.J
+  have := Stacks.CategoryTheory.Sheaf.wEqualsLocallyBijectiveAddCommGrpCat.{u, v, w} X.J
+  rw [Stacks.Deformation.ToposThickening.RingedToposExtensionProblem.CompatibleFirstOrderThickening.PairDatum.extClass, Stacks.Deformation.ToposThickening.RingedToposExtensionProblem.CompatibleFirstOrderThickening.PairDatum.extClass,
     Stacks.SheafOfModules.presentationNaiveCotangentComplexMap_comp_conormalExtClass,
     e.presentationConormalMap_comp_conormalMap]
 
@@ -1092,17 +1092,17 @@ include e in
 /-- **The obstruction class does not depend on the pair datum**: a morphism of pair data
 preserves it. This is where [Stacks Project, Tag 08TY] enters, through the compatibility of the
 comparison maps with morphisms of presentations. -/
-theorem obstruction_eq : d.obstruction = d'.obstruction := by
-  have := Sheaf.hasSheafifyAddCommGrpCat.{u, v, w} X.J
-  have := Sheaf.wEqualsLocallyBijectiveAddCommGrpCat.{u, v, w} X.J
+theorem _root_.Stacks.Deformation.ToposThickening.RingedToposExtensionProblem.CompatibleFirstOrderThickening.PairDatum.Hom.obstruction_eq : d.obstruction = d'.obstruction := by
+  have := Stacks.CategoryTheory.Sheaf.hasSheafifyAddCommGrpCat.{u, v, w} X.J
+  have := Stacks.CategoryTheory.Sheaf.wEqualsLocallyBijectiveAddCommGrpCat.{u, v, w} X.J
   rw [← cancel_epi (DerivedCategory.Q.map
       (Stacks.SheafOfModules.naiveCotangentComplexComparison.{v, u, max u v w, w} X.J
         ((inverseImageCommRingFunctor S.f.toToposHom).obj B.O) X.O S.f.fSharpInverseImage d.E
-        d.generatorsMap)), Q_map_comparison_comp_obstruction,
+        d.generatorsMap)), Stacks.Deformation.ToposThickening.RingedToposExtensionProblem.CompatibleFirstOrderThickening.PairDatum.Q_map_comparison_comp_obstruction,
     ← Stacks.SheafOfModules.naiveCotangentComplexComparison_naturality.{v, u, max u v w, w} X.J
       _ X.O S.f.fSharpInverseImage d.E d'.E e.hom d.generatorsMap d'.generatorsMap
       e.comp_generatorsMap,
-    Functor.map_comp, Category.assoc, Q_map_comparison_comp_obstruction, e.Q_map_comp_extClass]
+    Functor.map_comp, Category.assoc, Stacks.Deformation.ToposThickening.RingedToposExtensionProblem.CompatibleFirstOrderThickening.PairDatum.Q_map_comparison_comp_obstruction, e.Q_map_comp_extClass]
 
 end Hom
 
@@ -1114,7 +1114,7 @@ variable (Q₁ Q₂ : S.CompatibleFirstOrderThickening)
 
 /-- The sheaf of sets `ℰ = 𝒪'₁ ×_𝒪 𝒪'₂` underlying the fibre product of the two thickened
 structure sheaves over `𝒪`. -/
-def pairGenerators : X.Cᵒᵖ ⥤ Type (max u v w) where
+def _root_.Stacks.Deformation.ToposThickening.RingedToposExtensionProblem.CompatibleFirstOrderThickening.pairGenerators : X.Cᵒᵖ ⥤ Type (max u v w) where
   obj U := {x : Q₁.extension.obj.obj U × Q₂.extension.obj.obj U //
     Q₁.reduction.hom.app U x.1 = Q₂.reduction.hom.app U x.2}
   map {U V} g := TypeCat.ofHom fun x ↦ ⟨(Q₁.extension.obj.map g x.val.1,
@@ -1130,26 +1130,26 @@ def pairGenerators : X.Cᵒᵖ ⥤ Type (max u v w) where
     · exact CategoryTheory.congr_fun (Q₂.extension.obj.map_comp f g) x.val.2
 
 /-- The first projection `𝒪'₁ ×_𝒪 𝒪'₂ ⟶ 𝒪'₁`. -/
-def pairFst : pairGenerators Q₁ Q₂ ⟶ underlyingPresheaf X.J Q₁.extension where
+def _root_.Stacks.Deformation.ToposThickening.RingedToposExtensionProblem.CompatibleFirstOrderThickening.pairFst : Stacks.Deformation.ToposThickening.RingedToposExtensionProblem.CompatibleFirstOrderThickening.pairGenerators Q₁ Q₂ ⟶ underlyingPresheaf X.J Q₁.extension where
   app _ := TypeCat.ofHom fun x ↦ x.val.1
   naturality _ _ _ := rfl
 
 /-- The second projection `𝒪'₁ ×_𝒪 𝒪'₂ ⟶ 𝒪'₂`. -/
-def pairSnd : pairGenerators Q₁ Q₂ ⟶ underlyingPresheaf X.J Q₂.extension where
+def _root_.Stacks.Deformation.ToposThickening.RingedToposExtensionProblem.CompatibleFirstOrderThickening.pairSnd : Stacks.Deformation.ToposThickening.RingedToposExtensionProblem.CompatibleFirstOrderThickening.pairGenerators Q₁ Q₂ ⟶ underlyingPresheaf X.J Q₂.extension where
   app _ := TypeCat.ofHom fun x ↦ x.val.2
   naturality _ _ _ := rfl
 
 /-- The two projections lie over the same map to `𝒪`. -/
-theorem pairFst_comp_reduction :
-    pairFst Q₁ Q₂ ≫ Functor.whiskerRight Q₁.reduction.hom (forget CommRingCat.{max u v w}) =
-      pairSnd Q₁ Q₂ ≫ Functor.whiskerRight Q₂.reduction.hom (forget CommRingCat.{max u v w}) := by
+theorem _root_.Stacks.Deformation.ToposThickening.RingedToposExtensionProblem.CompatibleFirstOrderThickening.pairFst_comp_reduction :
+    Stacks.Deformation.ToposThickening.RingedToposExtensionProblem.CompatibleFirstOrderThickening.pairFst Q₁ Q₂ ≫ Functor.whiskerRight Q₁.reduction.hom (forget CommRingCat.{max u v w}) =
+      Stacks.Deformation.ToposThickening.RingedToposExtensionProblem.CompatibleFirstOrderThickening.pairSnd Q₁ Q₂ ≫ Functor.whiskerRight Q₂.reduction.hom (forget CommRingCat.{max u v w}) := by
   ext U x
   exact x.property
 
 /-- The map `𝒪'₁ ×_𝒪 𝒪'₂ ⟶ 𝒪` is locally surjective, both reductions being so. -/
-theorem isLocallySurjective_pairFst_comp_reduction :
+theorem _root_.Stacks.Deformation.ToposThickening.RingedToposExtensionProblem.CompatibleFirstOrderThickening.isLocallySurjective_pairFst_comp_reduction :
     Presheaf.IsLocallySurjective X.J
-      (pairFst Q₁ Q₂ ≫ Functor.whiskerRight Q₁.reduction.hom (forget CommRingCat.{max u v w})) where
+      (Stacks.Deformation.ToposThickening.RingedToposExtensionProblem.CompatibleFirstOrderThickening.pairFst Q₁ Q₂ ≫ Functor.whiskerRight Q₁.reduction.hom (forget CommRingCat.{max u v w})) where
   imageSieve_mem {U} s := by
     have h₁ := (Presheaf.isLocallySurjective_iff_whisker_forget X.J Q₁.reduction.hom).mp
       Q₁.locallySurjective
@@ -1164,36 +1164,36 @@ theorem isLocallySurjective_pairFst_comp_reduction :
     exact ⟨⟨(q₁, q₂), hq₁.trans hq₂.symm⟩, hq₁⟩
 
 /-- The presentation `f⁻¹𝒪_B[𝒪'₁ ×_𝒪 𝒪'₂] ⟶ 𝒪` is surjective. -/
-theorem isLocallySurjective_pairPresentation :
+theorem _root_.Stacks.Deformation.ToposThickening.RingedToposExtensionProblem.CompatibleFirstOrderThickening.isLocallySurjective_pairPresentation :
     Presheaf.IsLocallySurjective X.J
       (Stacks.SheafOfModules.presentation X.J
         ((inverseImageCommRingFunctor S.f.toToposHom).obj B.O) X.O S.f.fSharpInverseImage
-        (pairGenerators Q₁ Q₂)
-        (pairFst Q₁ Q₂ ≫
+        (Stacks.Deformation.ToposThickening.RingedToposExtensionProblem.CompatibleFirstOrderThickening.pairGenerators Q₁ Q₂)
+        (Stacks.Deformation.ToposThickening.RingedToposExtensionProblem.CompatibleFirstOrderThickening.pairFst Q₁ Q₂ ≫
           Functor.whiskerRight Q₁.reduction.hom (forget CommRingCat.{max u v w}))).hom := by
-  have := isLocallySurjective_pairFst_comp_reduction Q₁ Q₂
+  have := Stacks.Deformation.ToposThickening.RingedToposExtensionProblem.CompatibleFirstOrderThickening.isLocallySurjective_pairFst_comp_reduction Q₁ Q₂
   exact (Presheaf.isLocallySurjective_iff_whisker_forget X.J _).mpr
     (Presheaf.isLocallySurjective_of_isLocallySurjective_fac X.J
       (Stacks.Sites.FreeAlgebra.freeAlgebraSheafVariable_comp_desc X.J
-        ((inverseImageCommRingFunctor S.f.toToposHom).obj B.O) X.O (pairGenerators Q₁ Q₂)
+        ((inverseImageCommRingFunctor S.f.toToposHom).obj B.O) X.O (Stacks.Deformation.ToposThickening.RingedToposExtensionProblem.CompatibleFirstOrderThickening.pairGenerators Q₁ Q₂)
         S.f.fSharpInverseImage
-        (pairFst Q₁ Q₂ ≫ Functor.whiskerRight Q₁.reduction.hom (forget CommRingCat.{max u v w}))))
+        (Stacks.Deformation.ToposThickening.RingedToposExtensionProblem.CompatibleFirstOrderThickening.pairFst Q₁ Q₂ ≫ Functor.whiskerRight Q₁.reduction.hom (forget CommRingCat.{max u v w}))))
 
 /-- **The canonical pair datum** of two solutions: the generators are the local sections of the
 fibre product `𝒪'₁ ×_𝒪 𝒪'₂`, sent to their two projections. -/
-def pairDatum : PairDatum Q₁ Q₂ where
-  E := pairGenerators Q₁ Q₂
-  α := pairFst Q₁ Q₂ ≫ Functor.whiskerRight Q₁.reduction.hom (forget CommRingCat.{max u v w})
-  β₁ := pairFst Q₁ Q₂
-  β₂ := pairSnd Q₁ Q₂
+def _root_.Stacks.Deformation.ToposThickening.RingedToposExtensionProblem.CompatibleFirstOrderThickening.pairDatum : Stacks.Deformation.ToposThickening.RingedToposExtensionProblem.CompatibleFirstOrderThickening.PairDatum Q₁ Q₂ where
+  E := Stacks.Deformation.ToposThickening.RingedToposExtensionProblem.CompatibleFirstOrderThickening.pairGenerators Q₁ Q₂
+  α := Stacks.Deformation.ToposThickening.RingedToposExtensionProblem.CompatibleFirstOrderThickening.pairFst Q₁ Q₂ ≫ Functor.whiskerRight Q₁.reduction.hom (forget CommRingCat.{max u v w})
+  β₁ := Stacks.Deformation.ToposThickening.RingedToposExtensionProblem.CompatibleFirstOrderThickening.pairFst Q₁ Q₂
+  β₂ := Stacks.Deformation.ToposThickening.RingedToposExtensionProblem.CompatibleFirstOrderThickening.pairSnd Q₁ Q₂
   comm₁ := rfl
-  comm₂ := (pairFst_comp_reduction Q₁ Q₂).symm
-  isLocallySurjective := isLocallySurjective_pairPresentation Q₁ Q₂
+  comm₂ := (Stacks.Deformation.ToposThickening.RingedToposExtensionProblem.CompatibleFirstOrderThickening.pairFst_comp_reduction Q₁ Q₂).symm
+  isLocallySurjective := Stacks.Deformation.ToposThickening.RingedToposExtensionProblem.CompatibleFirstOrderThickening.isLocallySurjective_pairPresentation Q₁ Q₂
 
 variable {Q₁ Q₂}
 
 /-- Every pair datum maps to the canonical one, by the pair of its two families. -/
-def PairDatum.toPairDatum (d : PairDatum Q₁ Q₂) : PairDatum.Hom d (pairDatum Q₁ Q₂) where
+def _root_.Stacks.Deformation.ToposThickening.RingedToposExtensionProblem.CompatibleFirstOrderThickening.PairDatum.toPairDatum (d : Stacks.Deformation.ToposThickening.RingedToposExtensionProblem.CompatibleFirstOrderThickening.PairDatum Q₁ Q₂) : Stacks.Deformation.ToposThickening.RingedToposExtensionProblem.CompatibleFirstOrderThickening.PairDatum.Hom d (Stacks.Deformation.ToposThickening.RingedToposExtensionProblem.CompatibleFirstOrderThickening.pairDatum Q₁ Q₂) where
   hom :=
     { app U := TypeCat.ofHom fun x ↦ ⟨(d.β₁.app U x, d.β₂.app U x),
         ConcreteCategory.congr_hom (NatTrans.congr_app (d.comm₁.trans d.comm₂.symm) U) x⟩
@@ -1205,29 +1205,29 @@ def PairDatum.toPairDatum (d : PairDatum Q₁ Q₂) : PairDatum.Hom d (pairDatum
   comm₁ := rfl
   comm₂ := rfl
 
-variable [haveI := Sheaf.hasSheafifyAddCommGrpCat.{u, v, w} X.J;
-    haveI := Sheaf.wEqualsLocallyBijectiveAddCommGrpCat.{u, v, w} X.J;
-    HasDerivedCategory.{t} (Sheaf.targetModules.{u, v, w} X.J X.O)]
+variable [haveI := Stacks.CategoryTheory.Sheaf.hasSheafifyAddCommGrpCat.{u, v, w} X.J;
+    haveI := Stacks.CategoryTheory.Sheaf.wEqualsLocallyBijectiveAddCommGrpCat.{u, v, w} X.J;
+    HasDerivedCategory.{t} (Stacks.CategoryTheory.Sheaf.targetModules.{u, v, w} X.J X.O)]
 
 /-- **The obstruction class `o(𝒪'₁, 𝒪'₂)` of two solutions** of the square-zero extension problem,
 in `Ext¹_𝒪(NL_{𝒪/f⁻¹𝒪_B}, G)`: the class of the difference map `D̄₁₂ : ℐ/ℐ² ⟶ G` of the
 canonical pair datum, transported to the naive cotangent complex. By
 `PairDatum.obstruction_eq_pairDatumObstruction` every pair datum gives the same class. -/
-noncomputable def pairDatumObstruction (Q₁ Q₂ : S.CompatibleFirstOrderThickening) :
-    haveI := Sheaf.hasSheafifyAddCommGrpCat.{u, v, w} X.J
-    haveI := Sheaf.wEqualsLocallyBijectiveAddCommGrpCat.{u, v, w} X.J
-    DerivedCategory.Ext (DerivedCategory.Q.obj
+noncomputable def _root_.Stacks.Deformation.ToposThickening.RingedToposExtensionProblem.CompatibleFirstOrderThickening.pairDatumObstruction (Q₁ Q₂ : S.CompatibleFirstOrderThickening) :
+    haveI := Stacks.CategoryTheory.Sheaf.hasSheafifyAddCommGrpCat.{u, v, w} X.J
+    haveI := Stacks.CategoryTheory.Sheaf.wEqualsLocallyBijectiveAddCommGrpCat.{u, v, w} X.J
+    Stacks.CategoryTheory.DerivedCategory.Ext (DerivedCategory.Q.obj
         (Stacks.SheafOfModules.naiveCotangentComplex.{v, u, max u v w, w} X.J
           ((inverseImageCommRingFunctor S.f.toToposHom).obj B.O) X.O S.f.fSharpInverseImage))
-      ((DerivedCategory.singleFunctor _ 0).obj (targetG S)) 1 :=
-  haveI := Sheaf.hasSheafifyAddCommGrpCat.{u, v, w} X.J
-  haveI := Sheaf.wEqualsLocallyBijectiveAddCommGrpCat.{u, v, w} X.J
-  (pairDatum Q₁ Q₂).obstruction
+      ((DerivedCategory.singleFunctor _ 0).obj (Stacks.Deformation.ToposThickening.RingedToposExtensionProblem.targetG S)) 1 :=
+  haveI := Stacks.CategoryTheory.Sheaf.hasSheafifyAddCommGrpCat.{u, v, w} X.J
+  haveI := Stacks.CategoryTheory.Sheaf.wEqualsLocallyBijectiveAddCommGrpCat.{u, v, w} X.J
+  (Stacks.Deformation.ToposThickening.RingedToposExtensionProblem.CompatibleFirstOrderThickening.pairDatum Q₁ Q₂).obstruction
 
 /-- **The obstruction class does not depend on the family of generators**: the class of the
 difference map of any pair datum is `o(𝒪'₁, 𝒪'₂)`. -/
-theorem PairDatum.obstruction_eq_pairDatumObstruction (d : PairDatum Q₁ Q₂) :
-    Eq d.obstruction (pairDatumObstruction Q₁ Q₂) :=
+theorem _root_.Stacks.Deformation.ToposThickening.RingedToposExtensionProblem.CompatibleFirstOrderThickening.PairDatum.obstruction_eq_pairDatumObstruction (d : Stacks.Deformation.ToposThickening.RingedToposExtensionProblem.CompatibleFirstOrderThickening.PairDatum Q₁ Q₂) :
+    Eq d.obstruction (Stacks.Deformation.ToposThickening.RingedToposExtensionProblem.CompatibleFirstOrderThickening.pairDatumObstruction Q₁ Q₂) :=
   d.toPairDatum.obstruction_eq
 
 end CompatibleFirstOrderThickening
@@ -1238,7 +1238,7 @@ end Deformation.ToposThickening.RingedToposExtensionProblem
 
 namespace Deformation.ToposThickening.RingedToposExtensionProblem.CompatibleFirstOrderThickening
 
-open AlgebraicGeometry (RingedSite RingedToposHom)
+open _root_.Stacks.AlgebraicGeometry (RingedSite RingedToposHom)
 open Stacks.Sheaves.ToposPushforward (inverseImageCommRingFunctor)
 
 variable {X : RingedSite.{u, v, max u v}} {B : RingedSite.{u', v', w'}}
@@ -1246,20 +1246,20 @@ variable {X : RingedSite.{u, v, max u v}} {B : RingedSite.{u', v', w'}}
   [B.J.HasSheafCompose (forget RingCat.{w'})]
   [X.J.HasSheafCompose (forget₂ CommRingCat.{max u v} RingCat.{max u v})]
   [B.J.HasSheafCompose (forget₂ CommRingCat.{w'} RingCat.{w'})]
-  {S : RingedToposExtensionProblem X B}
-  [HasDerivedCategory.{t} (Sheaf.targetModules.{u, v, u} X.J X.O)]
+  {S : Stacks.Deformation.ToposThickening.RingedToposExtensionProblem X B}
+  [HasDerivedCategory.{t} (Stacks.CategoryTheory.Sheaf.targetModules.{u, v, u} X.J X.O)]
 
 /-- **The obstruction class `o(𝒪'₁, 𝒪'₂)` of two solutions** of the square-zero extension problem
 of [Stacks Project, Tag 08UF], in `Ext¹_𝒪(NL_f, G)` for the naive cotangent complex `NL_f` of
 `f`. -/
-noncomputable def pairObstruction (Q₁ Q₂ : S.CompatibleFirstOrderThickening) :
-    S.f.naiveCotangentExt (targetG S) 1 :=
-  pairDatumObstruction Q₁ Q₂
+noncomputable def _root_.Stacks.Deformation.ToposThickening.RingedToposExtensionProblem.CompatibleFirstOrderThickening.pairObstruction (Q₁ Q₂ : S.CompatibleFirstOrderThickening) :
+    S.f.naiveCotangentExt (Stacks.Deformation.ToposThickening.RingedToposExtensionProblem.targetG S) 1 :=
+  Stacks.Deformation.ToposThickening.RingedToposExtensionProblem.CompatibleFirstOrderThickening.pairDatumObstruction Q₁ Q₂
 
 /-- **`o(𝒪'₁, 𝒪'₂)` does not depend on the family of generators**: the class of the difference
 map `D̄₁₂` of any pair datum, transported to `Ext¹_𝒪(NL_f, G)`, is `o(𝒪'₁, 𝒪'₂)`. -/
-theorem PairDatum.obstruction_eq_pairObstruction {Q₁ Q₂ : S.CompatibleFirstOrderThickening}
-    (d : PairDatum Q₁ Q₂) : Eq d.obstruction (pairObstruction Q₁ Q₂) :=
+theorem _root_.Stacks.Deformation.ToposThickening.RingedToposExtensionProblem.CompatibleFirstOrderThickening.PairDatum.obstruction_eq_pairObstruction {Q₁ Q₂ : S.CompatibleFirstOrderThickening}
+    (d : Stacks.Deformation.ToposThickening.RingedToposExtensionProblem.CompatibleFirstOrderThickening.PairDatum Q₁ Q₂) : Eq d.obstruction (Stacks.Deformation.ToposThickening.RingedToposExtensionProblem.CompatibleFirstOrderThickening.pairObstruction Q₁ Q₂) :=
   d.obstruction_eq_pairDatumObstruction
 
 end Deformation.ToposThickening.RingedToposExtensionProblem.CompatibleFirstOrderThickening

@@ -166,7 +166,7 @@ theorem preservesColimitsOfShape_rightDerived_Γm (p : ℕ) (I : Type (u + 1)) [
   have : PreservesColimits (forget₂ (ModuleCat.{u + 1} (ULift.{u + 1} ℤ)) AddCommGrpCat.{u + 1}) :=
     ModuleCat.forget₂PreservesColimitsOfSize.{u + 1, u + 1, u + 1, u + 1} _
   have : PreservesColimitsOfShape I (etaleModuleForgetAb.{u, u + 1} (ULift.{u + 1} ℤ) X) :=
-    preservesColimitsOfShape_sheafCompose _ _ I
+    CategoryTheory.preservesColimitsOfShape_sheafCompose _ _ I
   have := preservesColimitsOfShape_rightDerived_Γ_smallEtale.{0} X p I
   have : PreservesColimitsOfShape I ((Γm X).rightDerived p ⋙
       forget₂ (ModuleCat.{u + 1} (ULift.{u + 1} ℤ)) AddCommGrpCat.{u + 1}) :=
@@ -325,7 +325,7 @@ variable [HasDerivedCategory.{t} (Sh X)]
 
 omit [CompactSpace X] [QuasiSeparatedSpace X] in
 /-- Injective sheaves are acyclic for global sections. -/
-theorem rightAcyclic_of_injective (I : Sh X) [Injective I] : (Γm X).rightAcyclic I := by
+theorem rightAcyclic_of_injective (I : Sh X) [Injective I] : (CategoryTheory.Functor.rightAcyclic (Γm X) I) := by
   rw [CategoryTheory.rightAcyclic_iff_isZero_rightDerived]
   intro p hp
   obtain ⟨q, rfl⟩ : ∃ q, p = q + 1 := ⟨p - 1, by omega⟩
@@ -334,9 +334,9 @@ theorem rightAcyclic_of_injective (I : Sh X) [Injective I] : (Γm X).rightAcycli
 /-- **Stacks 0F0E, steps 7 and 8, in positive degrees, for an acyclic sheaf.** On a
 quasi-compact quasi-separated scheme, if `F` is acyclic for global sections and `M` is a flat
 module, then `F ⊗ M̲` is acyclic for global sections: `Hᵖ(X, F ⊗ M̲) ≅ Hᵖ(X, F) ⊗ M`. -/
-theorem rightAcyclic_tensor_const (F : Sh X) (hF : (Γm X).rightAcyclic F)
+theorem rightAcyclic_tensor_const (F : Sh X) (hF : (CategoryTheory.Functor.rightAcyclic (Γm X) F))
     (M : ModuleCat.{u + 1} (ULift.{u + 1} ℤ)) [Module.Flat (ULift.{u + 1} ℤ) M] :
-    (Γm X).rightAcyclic (F ⊗ (const X).obj M) := by
+    (CategoryTheory.Functor.rightAcyclic (Γm X) (F ⊗ (const X).obj M)) := by
   rw [CategoryTheory.rightAcyclic_iff_isZero_rightDerived] at hF ⊢
   intro p hp
   have := isIso_wattsMap_of_flat (tensorConstH X F p) M
@@ -412,9 +412,9 @@ variable [HasDerivedCategory.{t} (Sh X)]
 /-- **The terms of `I ⊗ P̲` are acyclic** when those of `I` are and those of `P` are flat: each is
 a direct sum of sheaves `Iᵃ ⊗ P̲ᵇ`, acyclic by steps 7 and 8, and cohomology commutes with direct
 sums on a quasi-compact quasi-separated scheme. -/
-theorem rightAcyclic_tensorObj_X (hI : ∀ n, (Γm X).rightAcyclic (I.X n))
+theorem rightAcyclic_tensorObj_X (hI : ∀ n, (CategoryTheory.Functor.rightAcyclic (Γm X) (I.X n)))
     (hP : ∀ q, Module.Flat (ULift.{u + 1} ℤ) (P.X q)) (n : ℤ) :
-    (Γm X).rightAcyclic ((I ⊗ (constC X).obj P).X n) := by
+    (CategoryTheory.Functor.rightAcyclic (Γm X) ((I ⊗ (constC X).obj P).X n)) := by
   have hc := (bicomplexTensor X I P).toGradedObject.isColimitCofanMapObj
     (ComplexShape.π (ComplexShape.up ℤ) (ComplexShape.up ℤ) (ComplexShape.up ℤ)) n
   refine Stacks.DerivedFunctor.rightAcyclic_of_isColimit (Γm X) hc (fun p _ => ?_) (fun j => ?_)
@@ -492,7 +492,7 @@ theorem nonempty_derivedSections_tensor_derivedConstantSheaf_iso
     X.smallEtaleTopology P (b - 1) hflat hcyc
   have : IsIso (DerivedCategory.Q.map i) := (DerivedCategory.isIso_Q_map_iff_quasiIso _ i).2 hi
   let eE : E ≅ DerivedCategory.Q.obj L := eN ≪≫ asIso (DerivedCategory.Q.map i)
-  have hacL : ∀ n, (Γm X).rightAcyclic (L.X n) := fun n =>
+  have hacL : ∀ n, (CategoryTheory.Functor.rightAcyclic (Γm X) (L.X n)) := fun n =>
     have := hinj n
     rightAcyclic_of_injective X (L.X n)
   have := CochainComplex.KFlatMonoidal.isStrictlyGE_tensorObj (Sh X) L ((constC X).obj P) a (b - 1)

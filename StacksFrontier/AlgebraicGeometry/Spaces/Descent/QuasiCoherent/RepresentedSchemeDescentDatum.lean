@@ -43,16 +43,18 @@ not agree.
 * [Stacks Project, Tag 04W8](https://stacks.math.columbia.edu/tag/04W8)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
   CategoryTheory.Pseudofunctor.LocallyDiscreteOpToCat
 
 universe v u
 
 namespace AlgebraicGeometry.Space.QuasiCoherentDescent
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 section Represented
 
@@ -80,14 +82,14 @@ public theorem pullHom_zariskiTransitionOn {Y Z : BigFppfOver B S hS} {q : Y ⟶
       (zariskiTransitionOn B S hS T f D a₁ b₁ ha₁' hb₁').hom := by
   subst ha₁ hb₁
   have step :
-      (Scheme.Modules.pullbackComp
+      (AlgebraicGeometry.Scheme.Modules.pullbackComp
             (SmallEtale.schemeHom (associatedBigEtaleSite B) m.left)
             (SmallEtale.schemeHom (associatedBigEtaleSite B) a.left)).inv.app
           (representedZariskiModule B S hS (T i) (D.F i)) ≫
-        (Scheme.Modules.pullback
+        (AlgebraicGeometry.Scheme.Modules.pullback
             (SmallEtale.schemeHom (associatedBigEtaleSite B) m.left)).map
           (zariskiTransitionOn B S hS T f D a b ha hb).hom ≫
-          (Scheme.Modules.pullbackComp
+          (AlgebraicGeometry.Scheme.Modules.pullbackComp
               (SmallEtale.schemeHom (associatedBigEtaleSite B) m.left)
               (SmallEtale.schemeHom (associatedBigEtaleSite B) b.left)).hom.app
             (representedZariskiModule B S hS (T j) (D.F j)) =
@@ -105,11 +107,11 @@ underlying the members, and its gluing morphisms over an object `Y` mapping to t
 the readings `AlgebraicGeometry.Space.QuasiCoherentDescent.zariskiTransitionOn` of the pairwise
 isomorphisms. -/
 public def reprSchemeDatum :
-    (modulePullbackPseudofunctor.restrict (BigFppfOver.toScheme B S hS)).DescentData f where
+    ((CategoryTheory.Pseudofunctor.restrict modulePullbackPseudofunctor (BigFppfOver.toScheme B S hS))).DescentData f where
   obj i := representedZariskiModule B S hS (T i) (D.F i)
   hom _ _ _ _ a b ha hb := (zariskiTransitionOn B S hS T f D a b ha hb).hom
   pullHom_hom _ _ m _ _ _ _ _ a b ha hb a₁ b₁ ha₁ hb₁ :=
-    (Pseudofunctor.restrict_pullHom modulePullbackPseudofunctor
+    (CategoryTheory.Pseudofunctor.restrict_pullHom modulePullbackPseudofunctor
         (BigFppfOver.toScheme B S hS) _ m a₁ b₁ ha₁ hb₁).trans
       (pullHom_zariskiTransitionOn B S hS T f D a b ha hb m ha₁ hb₁ _ _)
   hom_self _ _ _ a ha := congrArg Iso.hom (zariskiTransitionOn_self B S hS T f D a ha)
@@ -137,3 +139,4 @@ end Represented
 end AlgebraicGeometry.Space.QuasiCoherentDescent
 
 end
+end Stacks

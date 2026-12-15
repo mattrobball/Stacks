@@ -74,9 +74,10 @@ the sibling file `DerivedCocycleSystem/DerivedCompositorAssoc.lean`.
 * [Stacks Project, Tag 03D7](https://stacks.math.columbia.edu/tag/03D7)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits AlgebraicGeometry
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.AlgebraicGeometry
 open Stacks.Cohomology.DerivedPushforward
 open Stacks.Sheaves.RingedToposModules (pushforwardModules
   pullbackAdjPushforwardModules hom_ext_moduleSheafFunctor
@@ -159,6 +160,7 @@ theorem mapHomotopyCategoryCompIso_trans_hom_app {F₀₂' : C₀ ⥤ C₂} [F�
 end HomotopyCompositor
 
 namespace Adjunction
+open scoped _root_.CategoryTheory.Adjunction
 
 /-- The comparison of two left adjoints of one functor, one of them presented through a
 transport of its right adjoint, as a conjugate: this is what identifies the comparison of
@@ -564,3 +566,4 @@ theorem transitionPullbackHomotopyComp_assoc {k l m n : SimplexCategory} (χ : k
 end CategoryTheory.SimplicialSiteSituation
 
 end
+end Stacks

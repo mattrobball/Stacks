@@ -65,11 +65,13 @@ reconstruction, none of which carries the tag any longer:
 * [Stacks Project, Proposition 56.6.6 (Tag 0GPJ)](https://stacks.math.columbia.edu/tag/0GPJ)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits TopologicalSpace
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.TopologicalSpace
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
@@ -109,7 +111,7 @@ normalised at `𝒪_X`; the normalisation is \
 `restrictMapUnitIsoOfChartIso`, built from the same `α` and `β`.  As in the affine case the \
 comparison is stated after forgetting quasi-coherence, between functors into all \
 `𝒪_Y`-modules"]
-theorem exists_natIso_pullbackTensorFunctor_of_quasicoherentEquivalence {X Y : Scheme.{u}}
+theorem exists_natIso_pullbackTensorFunctor_of_quasicoherentEquivalence {X Y : AlgebraicGeometry.Scheme.{u}}
     [CompactSpace X] [QuasiSeparatedSpace X] [CompactSpace Y] [QuasiSeparatedSpace Y]
     (e : (SheafOfModules.isQuasicoherent X.ringCatSheaf).FullSubcategory ≌
       (SheafOfModules.isQuasicoherent Y.ringCatSheaf).FullSubcategory) :
@@ -120,7 +122,7 @@ theorem exists_natIso_pullbackTensorFunctor_of_quasicoherentEquivalence {X Y : S
           pullbackTensorFunctor g.hom M) := by
   obtain ⟨g, V, G, f, L, α, β, hVcover, hVaff, hLinv, hgf⟩ :=
     exists_schemeIso_of_quasicoherentEquivalence_of_isAffineOpenCover e
-      (fun i : X.affineOpens => (i : X.Opens)) (fun i => i.property) (iSup_affineOpens_eq_top X)
+      (fun i : X.affineOpens => (i : X.Opens)) (fun i => i.property) (AlgebraicGeometry.iSup_affineOpens_eq_top X)
   exact ⟨g, (e.functor.obj (quasicoherentUnit X)).obj,
     isInvertible_map_quasicoherentUnit_of_quasicoherentEquivalence e,
     exists_natIso_of_chartComparison g
@@ -133,3 +135,4 @@ theorem exists_natIso_pullbackTensorFunctor_of_quasicoherentEquivalence {X Y : S
 end AlgebraicGeometry
 
 end
+end Stacks

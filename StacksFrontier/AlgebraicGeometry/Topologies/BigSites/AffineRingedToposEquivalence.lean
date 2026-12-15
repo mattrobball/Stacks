@@ -92,22 +92,24 @@ Each of the five dense-subsite inputs is an instance (the fppf one,
 * [Stacks Project, Tag 0H0C](https://stacks.math.columbia.edu/tag/0H0C)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 open Stacks.Sheaves.ToposPullback Stacks.Sheaves.ToposPushforward
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- The sheaf of commutative rings of global functions on a site of schemes over `S`: its value
 at an object is the ring `Γ(T, 𝒪_T)` of global functions on the underlying scheme `T`. -/
-public noncomputable def commStructureSheaf (S : Scheme.{u}) {C : Type (u + 1)} [Category.{u} C]
+public noncomputable def commStructureSheaf (S : AlgebraicGeometry.Scheme.{u}) {C : Type (u + 1)} [Category.{u} C]
     (J : GrothendieckTopology C) (toOver : C ⥤ Over S)
     (h : Presheaf.IsSheaf J (Stacks.Sites.structurePresheaf S toOver)) :
     Sheaf J CommRingCat.{u} :=
-  ⟨(toOver ⋙ Over.forget S).op ⋙ Scheme.Γ,
+  ⟨(toOver ⋙ Over.forget S).op ⋙ AlgebraicGeometry.Scheme.Γ,
     Presheaf.isSheaf_of_isSheaf_comp J _ (forget₂ CommRingCat.{u} RingCat.{u}) h⟩
 
 /-- A sheaf of commutative rings with its sections raised into a larger universe. The sections
@@ -223,7 +225,7 @@ end DenseSubsite
 /-- **Stacks 020W, dense-subsite form.** The inclusion of the big affine Zariski site over `S`
 into the big Zariski site over `S` exhibits the former as a dense subsite of the latter. -/
 public instance bigAffineZariskiInclusion_isDenseSubsite (B : BigZariskiSite.{u})
-    (S : Scheme.{u}) (hS : B.Contains S) :
+    (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S) :
     (BigAffineZariski.inclusion B S hS).IsDenseSubsite
       (BigAffineZariski.topology B S hS) (BigZariskiOver.topology B S hS) :=
   (BigAffineZariski.inclusion_isSpecialCocontinuous B S hS).2
@@ -231,7 +233,7 @@ public instance bigAffineZariskiInclusion_isDenseSubsite (B : BigZariskiSite.{u}
 /-- **Stacks 021E, dense-subsite form.** The inclusion of the big affine étale site over `S`
 into the big étale site over `S` exhibits the former as a dense subsite of the latter. -/
 public instance bigAffineEtaleInclusion_isDenseSubsite (B : BigEtaleSite.{u})
-    (S : Scheme.{u}) (hS : B.Contains S) :
+    (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S) :
     (BigAffineEtale.inclusion B S hS).IsDenseSubsite
       (BigAffineEtale.topology B S hS) (BigEtaleOver.topology B S hS) :=
   (BigAffineEtale.inclusion_isSpecialCocontinuous B S hS).2
@@ -239,7 +241,7 @@ public instance bigAffineEtaleInclusion_isDenseSubsite (B : BigEtaleSite.{u})
 /-- **Stacks 06VC, dense-subsite form.** The inclusion of the big affine smooth site over `S`
 into the big smooth site over `S` exhibits the former as a dense subsite of the latter. -/
 public instance bigAffineSmoothInclusion_isDenseSubsite (B : BigSmoothSite.{u})
-    (S : Scheme.{u}) (hS : S.size < B.cutoff) :
+    (S : AlgebraicGeometry.Scheme.{u}) (hS : (AlgebraicGeometry.Scheme.size S) < B.cutoff) :
     (BigAffineSmooth.inclusion B S hS).IsDenseSubsite
       (BigAffineSmooth.topology B S hS) (BigSmoothOver.topology B S hS) :=
   (BigAffineSmooth.inclusion_isSpecialCocontinuous B S hS).2
@@ -247,7 +249,7 @@ public instance bigAffineSmoothInclusion_isDenseSubsite (B : BigSmoothSite.{u})
 /-- **Stacks 06VD, dense-subsite form.** The inclusion of the big affine syntomic site over `S`
 into the big syntomic site over `S` exhibits the former as a dense subsite of the latter. -/
 public instance bigAffineSyntomicInclusion_isDenseSubsite (B : BigSyntomicSite.{u})
-    (S : Scheme.{u}) (hS : B.Contains S) :
+    (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S) :
     (BigAffineSyntomic.inclusion B S hS).IsDenseSubsite
       (BigAffineSyntomic.topology B S hS) (BigSyntomicOver.topology B S hS) :=
   (BigAffineSyntomic.inclusion_isSpecialCocontinuous B S hS).2
@@ -271,7 +273,7 @@ Zariski site of `S` is an equivalence of ringed topoi: its inverse image is an e
 its structure morphism is an isomorphism. -/
 @[stacks 0GZU "Zariski site"]
 public theorem zariski_affineToBigRingedToposEquivalence
-    (B : BigZariskiSite.{u}) (S : Scheme.{u}) (hS : B.Contains S) :
+    (B : BigZariskiSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S) :
     let f := affineToBigRingedToposHom.{u + 1, u, u + 1, u, w}
       (BigAffineZariski.topology B S hS) (BigZariskiOver.topology B S hS)
       (BigAffineZariski.inclusion B S hS)
@@ -285,7 +287,7 @@ site of `S` is an equivalence of ringed topoi: its inverse image is an equivalen
 structure morphism is an isomorphism. -/
 @[stacks 0GZU "étale site"]
 public theorem etale_affineToBigRingedToposEquivalence
-    (B : BigEtaleSite.{u}) (S : Scheme.{u}) (hS : B.Contains S) :
+    (B : BigEtaleSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S) :
     let f := affineToBigRingedToposHom.{u + 1, u, u + 1, u, w}
       (BigAffineEtale.topology B S hS) (BigEtaleOver.topology B S hS)
       (BigAffineEtale.inclusion B S hS)
@@ -299,7 +301,7 @@ site of `S` is an equivalence of ringed topoi: its inverse image is an equivalen
 structure morphism is an isomorphism. -/
 @[stacks 0GZU "smooth site"]
 public theorem smooth_affineToBigRingedToposEquivalence
-    (B : BigSmoothSite.{u}) (S : Scheme.{u}) (hS : S.size < B.cutoff) :
+    (B : BigSmoothSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : (AlgebraicGeometry.Scheme.size S) < B.cutoff) :
     let f := affineToBigRingedToposHom.{u + 1, u, u + 1, u, w}
       (BigAffineSmooth.topology B S hS) (BigSmoothOver.topology B S hS)
       (BigAffineSmooth.inclusion B S hS)
@@ -313,7 +315,7 @@ syntomic site of `S` is an equivalence of ringed topoi: its inverse image is an 
 its structure morphism is an isomorphism. -/
 @[stacks 0GZU "syntomic site"]
 public theorem syntomic_affineToBigRingedToposEquivalence
-    (B : BigSyntomicSite.{u}) (S : Scheme.{u}) (hS : B.Contains S) :
+    (B : BigSyntomicSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S) :
     let f := affineToBigRingedToposHom.{u + 1, u, u + 1, u, w}
       (BigAffineSyntomic.topology B S hS) (BigSyntomicOver.topology B S hS)
       (BigAffineSyntomic.inclusion B S hS)
@@ -327,7 +329,7 @@ site of `S` is an equivalence of ringed topoi: its inverse image is an equivalen
 structure morphism is an isomorphism. -/
 @[stacks 0GZU "fppf site"]
 public theorem fppf_affineToBigRingedToposEquivalence
-    (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S) :
+    (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S) :
     let f := affineToBigRingedToposHom.{u + 1, u, u + 1, u, w}
       (BigAffineFppf.topology B S hS) (BigFppfOver.topology B S hS)
       (BigAffineFppf.inclusion B S hS)
@@ -339,3 +341,4 @@ public theorem fppf_affineToBigRingedToposEquivalence
 end AlgebraicGeometry
 
 end
+end Stacks

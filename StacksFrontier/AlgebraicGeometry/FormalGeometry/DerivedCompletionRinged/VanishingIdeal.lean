@@ -130,17 +130,19 @@ missing for the right-orthogonality route of this file; for the tag itself, see 
 * [Stacks Project, Tag 00EJ](https://stacks.math.columbia.edu/tag/00EJ)
 -/
 
+namespace Stacks
 attribute [local instance high]
   CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
   CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Pretriangulated Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.Pretriangulated Opposite
 
 universe u
 
 namespace AlgebraicGeometry.RingedSite
+open scoped _root_.AlgebraicGeometry
 
 section Exactness
 
@@ -177,28 +179,28 @@ variable (X : RingedSite.{u, u, u})
 
 /-- A global section of the structure sheaf is determined by its values. -/
 theorem globalSections_ext
-    {h h' : Presheaf.globalSections (X.O.obj ⋙ forget CommRingCat.{u})}
+    {h h' : CategoryTheory.Presheaf.globalSections (X.O.obj ⋙ forget CommRingCat.{u})}
     (H : ∀ U, globalSectionVal h U = globalSectionVal h' U) : h = h' :=
-  (Presheaf.globalSectionsEquivSections _).injective (Subtype.ext (funext H))
+  (CategoryTheory.Presheaf.globalSectionsEquivSections _).injective (Subtype.ext (funext H))
 
 /-- The product of a one-element subfamily of global sections is its unique member. -/
 theorem prodGlobalSection_singleton {r : ℕ}
-    (f : Fin r → Presheaf.globalSections (X.O.obj ⋙ forget CommRingCat.{u})) (i : Fin r) :
+    (f : Fin r → CategoryTheory.Presheaf.globalSections (X.O.obj ⋙ forget CommRingCat.{u})) (i : Fin r) :
     prodGlobalSection f {i} = f i :=
   globalSections_ext X fun U ↦ by
     rw [globalSectionVal_prodGlobalSection, Finset.prod_singleton]
 
 /-- The product of two global sections of the structure sheaf; this is the two-element case of
 `AlgebraicGeometry.RingedSite.prodGlobalSection`. -/
-abbrev mulGlobalSection (g h : Presheaf.globalSections (X.O.obj ⋙ forget CommRingCat.{u})) :
-    Presheaf.globalSections (X.O.obj ⋙ forget CommRingCat.{u}) :=
+abbrev mulGlobalSection (g h : CategoryTheory.Presheaf.globalSections (X.O.obj ⋙ forget CommRingCat.{u})) :
+    CategoryTheory.Presheaf.globalSections (X.O.obj ⋙ forget CommRingCat.{u}) :=
   prodGlobalSection ![g, h] {0, 1}
 
 /-- The value of the product of two global sections on an object `U` is the product of their
 values on `U`. -/
 @[simp]
 theorem globalSectionVal_mulGlobalSection
-    (g h : Presheaf.globalSections (X.O.obj ⋙ forget CommRingCat.{u})) (U : X.Cᵒᵖ) :
+    (g h : CategoryTheory.Presheaf.globalSections (X.O.obj ⋙ forget CommRingCat.{u})) (U : X.Cᵒᵖ) :
     globalSectionVal (mulGlobalSection X g h) U =
       globalSectionVal g U * globalSectionVal h U := by
   change globalSectionVal (prodGlobalSection ![g, h] {0, 1}) U = _
@@ -379,14 +381,14 @@ end Triangles
 variable (X : RingedSite.{u, u, u}) [HasWeakSheafify X.J CommRingCat.{u}]
 
 /-- The canonical map `𝒪 ⟶ 𝒪_f`, read as a morphism of sheaves of rings. -/
-abbrev toAwayRingSheaf (h : Presheaf.globalSections (X.O.obj ⋙ forget CommRingCat.{u})) :
+abbrev toAwayRingSheaf (h : CategoryTheory.Presheaf.globalSections (X.O.obj ⋙ forget CommRingCat.{u})) :
     (Stacks.SheafOfModules.Tensor.ringSheaf X.O) ⟶
       (Stacks.SheafOfModules.Tensor.ringSheaf (awayRingedSite X h).O) :=
   (sheafCompose X.J (forget₂ CommRingCat.{u} RingCat.{u})).map (toAwaySheaf h)
 
 /-- A map `𝒪_f ⟶ 𝒪_g` of structure sheaves, read as a morphism of sheaves of rings. -/
 abbrev awayRingSheafMap
-    {h h' : Presheaf.globalSections (X.O.obj ⋙ forget CommRingCat.{u})}
+    {h h' : CategoryTheory.Presheaf.globalSections (X.O.obj ⋙ forget CommRingCat.{u})}
     (φ : awaySheaf h ⟶ awaySheaf h') :
     (Stacks.SheafOfModules.Tensor.ringSheaf (awayRingedSite X h).O) ⟶
       (Stacks.SheafOfModules.Tensor.ringSheaf (awayRingedSite X h').O) :=
@@ -395,7 +397,7 @@ abbrev awayRingSheafMap
 /-- A factorization of `𝒪 ⟶ 𝒪_g` through `𝒪_f` is one of the corresponding morphisms of
 sheaves of rings. -/
 theorem toAwayRingSheaf_comp_awayRingSheafMap
-    {h h' : Presheaf.globalSections (X.O.obj ⋙ forget CommRingCat.{u})}
+    {h h' : CategoryTheory.Presheaf.globalSections (X.O.obj ⋙ forget CommRingCat.{u})}
     (φ : awaySheaf h ⟶ awaySheaf h') (hφ : toAwaySheaf h ≫ φ = toAwaySheaf h') :
     toAwayRingSheaf X h ≫ awayRingSheafMap X φ = toAwayRingSheaf X h' :=
   (Functor.map_comp _ _ _).symm.trans (by rw [hφ])
@@ -406,14 +408,14 @@ Hom `R𝑆heafHom_𝒪(𝒪_f, K)` is zero. This is the membership condition of 
 [Stacks, Tag 0997]. -/
 def MemVanishingIdeal
     (K : DerivedCategory (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf X.O)))
-    (h : Presheaf.globalSections (X.O.obj ⋙ forget CommRingCat.{u})) : Prop :=
+    (h : CategoryTheory.Presheaf.globalSections (X.O.obj ⋙ forget CommRingCat.{u})) : Prop :=
   IsZero (((derivedSheafHomBifunctor X).obj (op (derivedAwayModule X h))).obj K)
 
 /-- `K` is right orthogonal to `D(𝒪_f)`: the derived internal Hom over `𝒪` out of every complex
 of `𝒪_f`-modules into `K` vanishes. This is condition (2) of [Stacks, Tag 0997]. -/
 def IsRightOrthogonalAway
     (K : DerivedCategory (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf X.O)))
-    (h : Presheaf.globalSections (X.O.obj ⋙ forget CommRingCat.{u})) : Prop :=
+    (h : CategoryTheory.Presheaf.globalSections (X.O.obj ⋙ forget CommRingCat.{u})) : Prop :=
   ∀ L : DerivedCategory
       (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf (awayRingedSite X h).O)),
     IsZero (((derivedSheafHomBifunctor X).obj
@@ -423,7 +425,7 @@ def IsRightOrthogonalAway
 (2) ⇒ (1) of [Stacks, Tag 0997]. -/
 theorem MemVanishingIdeal.of_isRightOrthogonalAway
     (K : DerivedCategory (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf X.O)))
-    {h : Presheaf.globalSections (X.O.obj ⋙ forget CommRingCat.{u})}
+    {h : CategoryTheory.Presheaf.globalSections (X.O.obj ⋙ forget CommRingCat.{u})}
     (H : IsRightOrthogonalAway X K h) : MemVanishingIdeal X K h :=
   isZero_derivedSheafHom_derivedAwayModule_of_forall X h K H
 
@@ -431,7 +433,7 @@ theorem MemVanishingIdeal.of_isRightOrthogonalAway
 factors through `𝒪_f`. -/
 theorem isRightOrthogonalAway_of_lift
     (K : DerivedCategory (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf X.O)))
-    {h h' : Presheaf.globalSections (X.O.obj ⋙ forget CommRingCat.{u})}
+    {h h' : CategoryTheory.Presheaf.globalSections (X.O.obj ⋙ forget CommRingCat.{u})}
     (φ : awaySheaf h ⟶ awaySheaf h') (hφ : toAwaySheaf h ≫ φ = toAwaySheaf h')
     (H : IsRightOrthogonalAway X K h) : IsRightOrthogonalAway X K h' := fun L ↦
   isZero_derivedSheafHom_restrictScalars_of_factorization X K (toAwayRingSheaf X h)
@@ -443,7 +445,7 @@ theorem isRightOrthogonalAway_of_lift
 factors through `𝒪_{f_S}` because `f_S` divides `f_T`. -/
 theorem isRightOrthogonalAway_prodGlobalSection_of_subset
     (K : DerivedCategory (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf X.O))) {r : ℕ}
-    (f : Fin r → Presheaf.globalSections (X.O.obj ⋙ forget CommRingCat.{u}))
+    (f : Fin r → CategoryTheory.Presheaf.globalSections (X.O.obj ⋙ forget CommRingCat.{u}))
     {S T : Finset (Fin r)} (hST : S ⊆ T)
     (hS : IsRightOrthogonalAway X K (prodGlobalSection f S)) :
     IsRightOrthogonalAway X K (prodGlobalSection f T) := by
@@ -457,7 +459,7 @@ an `𝒪_f`-module, which here is the factorization of `𝒪 ⟶ 𝒪_{gf}` thro
 @[stacks 0998 "closure under multiplication, for the right-orthogonality condition of 0997"]
 theorem isRightOrthogonalAway_mulGlobalSection
     (K : DerivedCategory (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf X.O)))
-    (g h : Presheaf.globalSections (X.O.obj ⋙ forget CommRingCat.{u}))
+    (g h : CategoryTheory.Presheaf.globalSections (X.O.obj ⋙ forget CommRingCat.{u}))
     (H : IsRightOrthogonalAway X K h) :
     IsRightOrthogonalAway X K (mulGlobalSection X g h) := by
   refine isRightOrthogonalAway_prodGlobalSection_of_subset X K ![g, h]
@@ -471,7 +473,7 @@ theorem isRightOrthogonalAway_mulGlobalSection
 every global section `g` of `𝒪`. -/
 theorem memVanishingIdeal_mulGlobalSection
     (K : DerivedCategory (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf X.O)))
-    (g h : Presheaf.globalSections (X.O.obj ⋙ forget CommRingCat.{u}))
+    (g h : CategoryTheory.Presheaf.globalSections (X.O.obj ⋙ forget CommRingCat.{u}))
     (H : IsRightOrthogonalAway X K h) :
     MemVanishingIdeal X K (mulGlobalSection X g h) :=
   .of_isRightOrthogonalAway X K (isRightOrthogonalAway_mulGlobalSection X K g h H)
@@ -480,7 +482,7 @@ theorem memVanishingIdeal_mulGlobalSection
 locus of `K`. -/
 theorem memVanishingIdeal_prodGlobalSection_of_subset
     (K : DerivedCategory (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf X.O))) {r : ℕ}
-    (f : Fin r → Presheaf.globalSections (X.O.obj ⋙ forget CommRingCat.{u}))
+    (f : Fin r → CategoryTheory.Presheaf.globalSections (X.O.obj ⋙ forget CommRingCat.{u}))
     {S T : Finset (Fin r)} (hST : S ⊆ T)
     (hS : IsRightOrthogonalAway X K (prodGlobalSection f S)) :
     MemVanishingIdeal X K (prodGlobalSection f T) :=
@@ -491,7 +493,7 @@ theorem memVanishingIdeal_prodGlobalSection_of_subset
 theorem memVanishingIdeal_iff_of_iso
     {K K' : DerivedCategory (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf X.O))}
     (e : K ≅ K')
-    (h : Presheaf.globalSections (X.O.obj ⋙ forget CommRingCat.{u})) :
+    (h : CategoryTheory.Presheaf.globalSections (X.O.obj ⋙ forget CommRingCat.{u})) :
     MemVanishingIdeal X K h ↔ MemVanishingIdeal X K' h :=
   isZero_derivedSheafHom_iff_of_iso_right X K e _
 
@@ -499,7 +501,7 @@ theorem memVanishingIdeal_iff_of_iso
 theorem isRightOrthogonalAway_iff_of_iso
     {K K' : DerivedCategory (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf X.O))}
     (e : K ≅ K')
-    (h : Presheaf.globalSections (X.O.obj ⋙ forget CommRingCat.{u})) :
+    (h : CategoryTheory.Presheaf.globalSections (X.O.obj ⋙ forget CommRingCat.{u})) :
     IsRightOrthogonalAway X K h ↔ IsRightOrthogonalAway X K' h :=
   forall_congr' fun _ ↦ isZero_derivedSheafHom_iff_of_iso_right X K e _
 
@@ -508,3 +510,4 @@ end Derived
 end AlgebraicGeometry.RingedSite
 
 end
+end Stacks

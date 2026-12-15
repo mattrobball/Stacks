@@ -44,11 +44,13 @@ square instead of a chosen one, so that it can be used with base changes that ar
 * [Stacks Project, Tag 0D5B](https://stacks.math.columbia.edu/tag/0D5B)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 namespace AlgebraicGeometry.C1590Private
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
@@ -120,3 +122,4 @@ def curveFamilyOfIsPullbackHom (X : CurveFamily B hZ) {U : BigFppfOver B integer
 end AlgebraicGeometry.C1590Private
 
 end
+end Stacks

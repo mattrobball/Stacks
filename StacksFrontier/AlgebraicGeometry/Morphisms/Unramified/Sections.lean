@@ -50,6 +50,7 @@ of Mathlib and can be used without unfolding `Unramified`.
 * [Stacks Project, Tag 02GE](https://stacks.math.columbia.edu/tag/02GE)
 -/
 
+namespace Stacks
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits
@@ -57,6 +58,7 @@ open CategoryTheory CategoryTheory.Limits
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- **An open immersion can be cancelled past an unramified morphism.** If `f ≫ g` is an open
 immersion and `g` is unramified — locally of finite type and formally unramified — then `f` is an
@@ -68,47 +70,48 @@ of Mathlib's `AlgebraicGeometry.isOpenImmersion_diagonal`, and for a property st
 change and multiplicative that is exactly the of-postcomposition property. -/
 instance isOpenImmersion_hasOfPostcompProperty :
     MorphismProperty.HasOfPostcompProperty
-      (@IsOpenImmersion : MorphismProperty Scheme.{u})
-      (@LocallyOfFiniteType ⊓ @FormallyUnramified) := by
+      (@AlgebraicGeometry.IsOpenImmersion : MorphismProperty AlgebraicGeometry.Scheme.{u})
+      (@AlgebraicGeometry.LocallyOfFiniteType ⊓ @AlgebraicGeometry.FormallyUnramified) := by
   have : MorphismProperty.IsStableUnderBaseChange
-      ((@LocallyOfFiniteType ⊓ @FormallyUnramified) : MorphismProperty Scheme.{u}) :=
+      ((@AlgebraicGeometry.LocallyOfFiniteType ⊓ @AlgebraicGeometry.FormallyUnramified) : MorphismProperty AlgebraicGeometry.Scheme.{u}) :=
     MorphismProperty.IsStableUnderBaseChange.inf
   rw [MorphismProperty.hasOfPostcompProperty_iff_le_diagonal]
   intro X Y f ⟨hft, hfu⟩
-  exact inferInstanceAs <| IsOpenImmersion (pullback.diagonal f)
+  exact inferInstanceAs <| AlgebraicGeometry.IsOpenImmersion (pullback.diagonal f)
 
-variable {X S : Scheme.{u}} (g : X ⟶ S) (s : S ⟶ X)
+variable {X S : AlgebraicGeometry.Scheme.{u}} (g : X ⟶ S) (s : S ⟶ X)
 
 /-- **Stacks Project, Tag 024T, part (1).** A section of an unramified morphism is an open
 immersion. -/
 @[stacks 024T "part (1): a section of an unramified morphism is an open immersion"]
 theorem isOpenImmersion_of_isSection (hs : s ≫ g = 𝟙 S) [Unramified g] :
-    IsOpenImmersion s := by
+    AlgebraicGeometry.IsOpenImmersion s := by
   obtain ⟨hft, hfu⟩ :=
     (unramified_iff_locallyOfFiniteType_and_formallyUnramified g).mp inferInstance
-  have hid : IsOpenImmersion (s ≫ g) := by rw [hs]; infer_instance
-  exact MorphismProperty.of_postcomp (W := @IsOpenImmersion)
-    (W' := (@LocallyOfFiniteType ⊓ @FormallyUnramified)) s g ⟨hft, hfu⟩ hid
+  have hid : AlgebraicGeometry.IsOpenImmersion (s ≫ g) := by rw [hs]; infer_instance
+  exact MorphismProperty.of_postcomp (W := @AlgebraicGeometry.IsOpenImmersion)
+    (W' := (@AlgebraicGeometry.LocallyOfFiniteType ⊓ @AlgebraicGeometry.FormallyUnramified)) s g ⟨hft, hfu⟩ hid
 
 /-- **Stacks Project, Tag 024T, part (2).** A section of a separated morphism is a closed
 immersion. -/
 @[stacks 024T "part (2): a section of a separated morphism is a closed immersion",
   ega "I 5.4.6",
   sga "3 VIB 5.6.3" "(i) ⇒ (ii)"]
-theorem isClosedImmersion_of_isSection_of_isSeparated (hs : s ≫ g = 𝟙 S) [IsSeparated g] :
-    IsClosedImmersion s := by
-  have hid : IsClosedImmersion (s ≫ g) := by rw [hs]; infer_instance
-  exact IsClosedImmersion.of_comp s g
+theorem isClosedImmersion_of_isSection_of_isSeparated (hs : s ≫ g = 𝟙 S) [AlgebraicGeometry.IsSeparated g] :
+    AlgebraicGeometry.IsClosedImmersion s := by
+  have hid : AlgebraicGeometry.IsClosedImmersion (s ≫ g) := by rw [hs]; infer_instance
+  exact AlgebraicGeometry.IsClosedImmersion.of_comp s g
 
 /-- **Stacks Project, Tag 024T, part (3).** A section of an unramified separated morphism is open
 and closed: its image is an open and closed subset of the source. -/
 @[stacks 024T "part (3): a section of an unramified separated morphism is open and closed"]
-theorem isClopen_range_of_isSection (hs : s ≫ g = 𝟙 S) [Unramified g] [IsSeparated g] :
+theorem isClopen_range_of_isSection (hs : s ≫ g = 𝟙 S) [Unramified g] [AlgebraicGeometry.IsSeparated g] :
     IsClopen (Set.range s.base) := by
-  have hopen : IsOpenImmersion s := isOpenImmersion_of_isSection g s hs
-  have hclosed : IsClosedImmersion s := isClosedImmersion_of_isSection_of_isSeparated g s hs
+  have hopen : AlgebraicGeometry.IsOpenImmersion s := isOpenImmersion_of_isSection g s hs
+  have hclosed : AlgebraicGeometry.IsClosedImmersion s := isClosedImmersion_of_isSection_of_isSeparated g s hs
   exact ⟨hclosed.isClosedEmbedding.isClosed_range, hopen.base_open.isOpen_range⟩
 
 end AlgebraicGeometry
 
 end
+end Stacks

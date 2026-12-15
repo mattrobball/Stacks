@@ -46,11 +46,13 @@ and it is restated separately as `smallEtaleBaseChange_compIso_app`.
 
 @[expose] public section
 
-open CategoryTheory
+namespace Stacks
+open _root_.CategoryTheory
 
 universe u
 
 namespace CategoryTheory.Over
+open scoped _root_.CategoryTheory.Over
 
 variable {C : Type*} [Category C] {P Q R : C} (g : P ⟶ Q) (h : Q ⟶ R)
   [Limits.HasPullbacksAlong g] [Limits.HasPullbacksAlong h] (V : Over R)
@@ -87,6 +89,7 @@ theorem pullbackComp_inv_app_left_fst :
 end CategoryTheory.Over
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 variable (B : AlgebraicGeometry.BigEtaleSite.{u}) (X Y Z : B.Scheme)
   (f : X ⟶ Y) (g : Y ⟶ Z)
@@ -152,7 +155,7 @@ public theorem smallEtaleBaseChange_factoredCompIso_hom_app_fst (fg : X ⟶ Z)
       ((Over.pullbackComp f g).inv.app W.obj).left :=
     congrArg Over.Hom.left (smallEtaleBaseChange_compIso_app B X Y Z f g W)
   rw [hiso, hl]
-  exact Over.pullbackComp_inv_app_left_fst f g W.obj
+  exact CategoryTheory.Over.pullbackComp_inv_app_left_fst f g W.obj
 
 /-- **Stacks 021J.** The canonical big-site direct-image comparison, obtained from the
 base-change formula and the composition comparison of pullbacks. -/
@@ -233,3 +236,4 @@ public noncomputable def smallEtaleMorphism_comp_inverseImageIso :
     (smallEtaleMorphism_comp_pushforwardIso B X Y Z f g)
 
 end AlgebraicGeometry
+end Stacks

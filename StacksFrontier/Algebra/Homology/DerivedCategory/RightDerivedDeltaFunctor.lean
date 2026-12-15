@@ -36,13 +36,15 @@ The vanishing `H ⁻¹(RF(A[0])) = 0`, which makes `R ⁰ F` left exact, is the 
 * [Stacks, Tag 05TE](https://stacks.math.columbia.edu/tag/05TE)
 -/
 
+namespace Stacks
 @[expose] public section
 
 universe w w' v v' u u'
 
-open CategoryTheory Limits
+open _root_.CategoryTheory Limits
 
 namespace CategoryTheory.Functor
+open scoped _root_.CategoryTheory.Functor
 
 variable {C : Type u} {D : Type u'} [Category.{v} C] [Category.{v'} D]
   [Abelian C] [Abelian D]
@@ -53,8 +55,8 @@ everywhere defined ([Stacks, Tag 05SV]), its value `RF(A[0])` has no cohomology 
 degrees: the value is a retract of `F` applied to a resolution of `A[0]`, which good truncation
 makes termwise `≥ 0` ([Stacks, Tag 05TC]). -/
 private lemma isGE_zero_of_isRightDerivable (F : C ⥤ D) [F.Additive]
-    (hF : (F.mapHomotopyCategoryPlus ⋙ DerivedCategory.Plus.Qh).IsRightDerivable
-      (HomotopyCategory.Plus.quasiIso C))
+    (hF : (IsRightDerivable (F.mapHomotopyCategoryPlus ⋙ DerivedCategory.Plus.Qh)
+      (HomotopyCategory.Plus.quasiIso C)))
     (RF : DerivedCategory.Plus C ⥤ DerivedCategory.Plus D)
     (α : F.mapHomotopyCategoryPlus ⋙ DerivedCategory.Plus.Qh ⟶ DerivedCategory.Plus.Qh ⋙ RF)
     [RF.IsRightDerivedFunctor α (HomotopyCategory.Plus.quasiIso C)] (A : C) :
@@ -75,13 +77,13 @@ everywhere defined and `A[0]` computes `RF` ([Stacks, Tag 05SX]), then `H ⁱ(RF
 `i > 0`: the value of `RF` at `A[0]` is unique up to isomorphism, a value being a colimit of the
 ind-object, and computing `RF` identifies it with `F(A)[0]`. -/
 private lemma isZero_homology_of_computesRightDerived (F : C ⥤ D) [F.Additive]
-    (hF : (F.mapHomotopyCategoryPlus ⋙ DerivedCategory.Plus.Qh).IsRightDerivable
-      (HomotopyCategory.Plus.quasiIso C))
+    (hF : (IsRightDerivable (F.mapHomotopyCategoryPlus ⋙ DerivedCategory.Plus.Qh)
+      (HomotopyCategory.Plus.quasiIso C)))
     (RF : DerivedCategory.Plus C ⥤ DerivedCategory.Plus D)
     (α : F.mapHomotopyCategoryPlus ⋙ DerivedCategory.Plus.Qh ⟶ DerivedCategory.Plus.Qh ⋙ RF)
     [RF.IsRightDerivedFunctor α (HomotopyCategory.Plus.quasiIso C)] (I : C)
-    (hI : (F.mapHomotopyCategoryPlus ⋙ DerivedCategory.Plus.Qh).ComputesRightDerived
-      (HomotopyCategory.Plus.quasiIso C) ((HomotopyCategory.Plus.singleFunctor C 0).obj I))
+    (hI : (ComputesRightDerived (F.mapHomotopyCategoryPlus ⋙ DerivedCategory.Plus.Qh)
+      (HomotopyCategory.Plus.quasiIso C) ((HomotopyCategory.Plus.singleFunctor C 0).obj I)))
     (i : ℤ) (hi : 0 < i) :
     IsZero ((DerivedCategory.Plus.homologyFunctor D i).obj
       (RF.obj (DerivedCategory.Plus.Qh.obj
@@ -126,8 +128,8 @@ attaches to a short exact sequence `0 ⟶ A ⟶ B ⟶ C ⟶ 0` of `𝒜`. Then
    `δ_G` and with `t ⁰ = t₀`. -/
 @[stacks 05TE]
 public theorem isDeltaFunctor_and_isUniversal_of_isRightDerivable (F : C ⥤ D) [F.Additive]
-    (hF : (F.mapHomotopyCategoryPlus ⋙ DerivedCategory.Plus.Qh).IsRightDerivable
-      (HomotopyCategory.Plus.quasiIso C))
+    (hF : (IsRightDerivable (F.mapHomotopyCategoryPlus ⋙ DerivedCategory.Plus.Qh)
+      (HomotopyCategory.Plus.quasiIso C)))
     (RF : DerivedCategory.Plus C ⥤ DerivedCategory.Plus D)
     (α : F.mapHomotopyCategoryPlus ⋙ DerivedCategory.Plus.Qh ⟶ DerivedCategory.Plus.Qh ⋙ RF)
     [RF.IsRightDerivedFunctor α (HomotopyCategory.Plus.quasiIso C)]
@@ -167,8 +169,8 @@ public theorem isDeltaFunctor_and_isUniversal_of_isRightDerivable (F : C ⥤ D) 
           δ hS i ≫ (DerivedCategory.Plus.singleFunctor C 0 ⋙ RF ⋙
             DerivedCategory.Plus.homologyFunctor D (i + 1)).map φ.τ₁)) ∧
     ((∀ A : C, ∃ (I : C) (u : A ⟶ I), Mono u ∧
-        (F.mapHomotopyCategoryPlus ⋙ DerivedCategory.Plus.Qh).ComputesRightDerived
-          (HomotopyCategory.Plus.quasiIso C) ((HomotopyCategory.Plus.singleFunctor C 0).obj I)) →
+        (ComputesRightDerived (F.mapHomotopyCategoryPlus ⋙ DerivedCategory.Plus.Qh)
+          (HomotopyCategory.Plus.quasiIso C) ((HomotopyCategory.Plus.singleFunctor C 0).obj I))) →
       ∀ (G : ℕ → C ⥤ D) (_ : ∀ i, (G i).Additive)
         (δG : ∀ {S : ShortComplex C}, S.ShortExact → ∀ i : ℕ,
           (G i).obj S.X₃ ⟶ (G (i + 1)).obj S.X₁),
@@ -210,8 +212,8 @@ functor ([Stacks, Tag 05SE]). In particular `Stacks.DerivedIndexing.singleDeltaF
 composed with `RF` is the canonical `δ`-functor structure on `A ↦ RF(A[0])` of
 [Stacks, Tag 05TE]. -/
 public theorem isTriangulated_of_isRightDerivable_plus (F : C ⥤ D) [F.Additive]
-    (hF : (F.mapHomotopyCategoryPlus ⋙ DerivedCategory.Plus.Qh).IsRightDerivable
-      (HomotopyCategory.Plus.quasiIso C))
+    (hF : (IsRightDerivable (F.mapHomotopyCategoryPlus ⋙ DerivedCategory.Plus.Qh)
+      (HomotopyCategory.Plus.quasiIso C)))
     (RF : DerivedCategory.Plus C ⥤ DerivedCategory.Plus D)
     (α : F.mapHomotopyCategoryPlus ⋙ DerivedCategory.Plus.Qh ⟶ DerivedCategory.Plus.Qh ⋙ RF)
     [RF.IsRightDerivedFunctor α (HomotopyCategory.Plus.quasiIso C)] [RF.CommShift ℤ]
@@ -230,17 +232,18 @@ composes it with `Stacks.DerivedIndexing.singleDeltaFunctorStructure`. This is a
 `CategoryTheory.Functor.isDeltaFunctor_and_isUniversal_of_isRightDerivable` quantifies over, so
 that statement is not vacuous. -/
 public noncomputable def derivedDeltaFunctorStructureOfIsRightDerivable (F : C ⥤ D) [F.Additive]
-    (hF : (F.mapHomotopyCategoryPlus ⋙ DerivedCategory.Plus.Qh).IsRightDerivable
-      (HomotopyCategory.Plus.quasiIso C))
+    (hF : (IsRightDerivable (F.mapHomotopyCategoryPlus ⋙ DerivedCategory.Plus.Qh)
+      (HomotopyCategory.Plus.quasiIso C)))
     (RF : DerivedCategory.Plus C ⥤ DerivedCategory.Plus D)
     (α : F.mapHomotopyCategoryPlus ⋙ DerivedCategory.Plus.Qh ⟶ DerivedCategory.Plus.Qh ⋙ RF)
     [RF.IsRightDerivedFunctor α (HomotopyCategory.Plus.quasiIso C)] :
     DeltaFunctorStructure C (DerivedCategory.Plus D)
       (DerivedCategory.Plus.singleFunctor C 0 ⋙ RF) :=
-  letI := IsRightDerivedFunctor.commShift RF α (HomotopyCategory.Plus.quasiIso C) ℤ
-  have := F.isTriangulated_of_isRightDerivable_plus hF RF α
+  letI := Functor.IsRightDerivedFunctor.commShift RF α (HomotopyCategory.Plus.quasiIso C) ℤ
+  have := (Functor.isTriangulated_of_isRightDerivable_plus F hF RF α)
   (Stacks.DerivedIndexing.singleDeltaFunctorStructure (C := C)).comp RF
 
 end CategoryTheory.Functor
 
 end
+end Stacks

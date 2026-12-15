@@ -28,9 +28,10 @@ import all Mathlib.CategoryTheory.Limits.Shapes.Products
 * [Bhatt--Scholze, *Projectivity of the Witt vector affine Grassmannian*][BS]
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.MonoidalCategory
+open _root_.CategoryTheory _root_.CategoryTheory.Limits CategoryTheory.MonoidalCategory
 
 universe u v
 
@@ -68,7 +69,7 @@ private theorem completionProjection_representative
   simp only [← Functor.map_comp_assoc, Iso.app_inv]
   rw [Iso.inv_hom_id_app_assoc]
 
-open CategoryTheory.Pretriangulated
+open _root_.CategoryTheory.Pretriangulated
 
 private theorem milnor_triangle_transport
     {category : Type*} [Category* category] [Preadditive category] [HasZeroObject category]
@@ -322,7 +323,7 @@ end
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Pretriangulated
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.Pretriangulated
   CategoryTheory.MonoidalCategory
 
 universe u v
@@ -353,10 +354,10 @@ public theorem completionComparison_laws (A : Type u) [CommRing A] :
 for a coefficient object in the original universe. -/
 public theorem derivedUniverseLift_scalarTower_zero_iff (a : A)
     (K : DerivedCategory (ModuleCat.{v} A)) :
-    (∃ L, IsDerivedLimit
+    (∃ L, CategoryTheory.Pretriangulated.IsDerivedLimit
         (Functor.ofOpSequence (X := fun _ : ℕ ↦ (AdicKoszul.derivedUniverseLift A).obj K)
           (fun _ ↦ (ULift.up a : ULift.{v} A) • 𝟙 _)) L ∧ IsZero L) ↔
-      (∃ L, IsDerivedLimit
+      (∃ L, CategoryTheory.Pretriangulated.IsDerivedLimit
         (Functor.ofOpSequence (X := fun _ : ℕ ↦ K) (fun _ ↦ a • 𝟙 K)) L ∧ IsZero L) :=
   (completionComparison_laws A).1.scalar_zero a K
 
@@ -393,3 +394,4 @@ public def completionData {r : ℕ} (f : Fin r → A)
 end KoszulCompletion
 
 end
+end Stacks

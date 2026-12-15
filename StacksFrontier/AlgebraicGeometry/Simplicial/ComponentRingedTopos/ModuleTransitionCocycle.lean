@@ -73,9 +73,10 @@ development has ringed topoi and the pullback of modules, where the source says 
 * [Stacks Project, Tag 03D7](https://stacks.math.columbia.edu/tag/03D7)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits AlgebraicGeometry
+open _root_.CategoryTheory CategoryTheory.Limits AlgebraicGeometry
 open Stacks.Sheaves.RingedToposModules
 
 universe u
@@ -268,3 +269,4 @@ theorem fiberTransitionModules_comp {l m n : SimplexCategory} (ψ : l ⟶ m) (φ
 end CategoryTheory.SimplicialSiteSituation
 
 end
+end Stacks

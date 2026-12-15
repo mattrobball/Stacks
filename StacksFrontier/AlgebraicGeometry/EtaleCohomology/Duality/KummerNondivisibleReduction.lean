@@ -122,7 +122,7 @@ attribute [local instance] moduleCat_hasLimitsOfSize
 theorem extMap_mk₀_comp {C D : Type*} [Category C] [Abelian C] [Category D] [Abelian D]
     [HasExt C] [HasExt D] {L : C ⥤ D} {R : D ⥤ C} (adj : L ⊣ R) [L.Additive]
     [PreservesFiniteLimits L] [PreservesFiniteColimits L] {A A' : C} (a : A' ⟶ A) (M : D)
-    (q : ℕ) (x : Ext A (R.obj M) q) :
+    (q : ℕ) (x : Abelian.Ext A (R.obj M) q) :
     Stacks.ExtAdjunction.extMap adj A' M q ((Ext.mk₀ a).comp x (zero_add q)) =
       (Ext.mk₀ (L.map a)).comp (Stacks.ExtAdjunction.extMap adj A M q x) (zero_add q) := by
   rw [Stacks.ExtAdjunction.extMap_apply, Stacks.ExtAdjunction.extMap_apply,
@@ -143,7 +143,7 @@ If the canonical map `Λ_U ⟶ E_0 ⋯ E_{d-1} Λ_U` is nonzero, the Kummer poin
 adapted `z'` is nonzero: it is the image of the nonzero `z' ∘ n_!(e)`, up to `A ≅ Λ_W`. -/
 theorem kummerPointClass_ne_zero_of_injective (m : U ⟶ W) [IsOpenImmersion m] (hm : m = n)
     (A : EtaleModules.{u, 0} (ZMod ℓ) W) (ε : unitSheaf (X := W) ℓ ≅ A)
-    (hinj : Function.Injective (fun z : Ext.{u + 1} (unitSheaf (X := W) ℓ)
+    (hinj : Function.Injective (fun z : Abelian.Ext.{u + 1} (unitSheaf (X := W) ℓ)
         ((etaleModuleExtensionByZero.{u, 0} (ZMod ℓ) m).obj
           ((etaleModuleDirectImage.{u, 0} (ZMod ℓ) i).obj (unitSheaf (X := T) ℓ))) 0 =>
       z.comp (Stacks.ExtAdjunction.extMap (etaleModuleExtensionByZeroAdj.{u, 0} (ZMod ℓ) m) _ A
@@ -177,9 +177,9 @@ theorem kummerPointClass_ne_zero_of_injective (m : U ⟶ W) [IsOpenImmersion m] 
     rw [h1, Stacks.ExtAdjunction.extMap_naturality_mk₀, extMap_mk₀_comp, kummerPointClass,
       ← Ext.comp_assoc_of_third_deg_zero, Ext.mk₀_comp_mk₀_assoc, Category.assoc,
       ← L.map_comp, e.hom_inv_id, L.map_id, Category.comp_id]
-  have hz0 : (Ext.mk₀ (z' ≫ L.map e.hom) : Ext _ _ 0) = 0 := by
+  have hz0 : (Ext.mk₀ (z' ≫ L.map e.hom) : Abelian.Ext _ _ 0) = 0 := by
     apply hinj
-    change _ = (0 : Ext _ _ 0).comp _ (zero_add _)
+    change _ = (0 : Abelian.Ext _ _ 0).comp _ (zero_add _)
     rw [Ext.zero_comp]
     exact key.trans (by rw [h0, Ext.zero_comp])
   have hz'0 : z' = 0 := by
@@ -362,7 +362,7 @@ theorem rationalPointKummerClassNondivisible_of_kummerFlagPurity [IsAlgClosed kb
   have : CompactSpace (fieldBaseChange (Over.mk f) kbar) := ⟨by
     simpa using QuasiCompact.isCompact_preimage (f := fY) Set.univ isOpen_univ isCompact_univ⟩
   have : IrreducibleSpace (fieldBaseChange (Over.mk f) kbar) :=
-    irreducibleSpace_of_smooth_of_connectedSpace_of_compactSpace fY
+    AlgebraicGeometry.irreducibleSpace_of_smooth_of_connectedSpace_of_compactSpace fY
   obtain ⟨v₀, t₀, ht₀⟩ := hv₀
   obtain ⟨y₀, hy₀, -⟩ := Scheme.Pullback.exists_preimage_pullback (V.ι.base v₀)
     (default : Spec (.of kbar)) (f := f) (g := specAlgebraMap k kbar) (Subsingleton.elim _ _)
@@ -417,8 +417,8 @@ theorem rationalPointKummerClassNondivisible_of_kummerFlagPurity [IsAlgClosed kb
     hD ▸ hA U.toScheme (U.ι ≫ fY) d ψ hψ hψover y₀' hzs hζ' hℓ
   have : IsLocallyNoetherian (fieldBaseChange (Over.mk f) kbar) :=
     LocallyOfFiniteType.isLocallyNoetherian fY
-  have : IsNoetherian (fieldBaseChange (Over.mk f) kbar) := ⟨⟩
-  let jc := CompactificationOf.ofProper fY
+  have : AlgebraicGeometry.IsNoetherian (fieldBaseChange (Over.mk f) kbar) := ⟨⟩
+  let jc := AlgebraicGeometry.CompactificationOf.ofProper fY
   have : IsOpenImmersion (U.ι ≫ jc.immersion) :=
     inferInstanceAs (IsOpenImmersion (U.ι ≫ 𝟙 _))
   have : @IsOpenImmersion U.toScheme (fieldBaseChange (Over.mk f) kbar)

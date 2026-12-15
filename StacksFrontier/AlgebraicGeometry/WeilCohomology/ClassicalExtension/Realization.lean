@@ -66,7 +66,7 @@ G : M_k -> graded F-vector spaces with H^*(X) = G(h(X))"]
 theorem exists_motiveFunctor :
     ∃ (G : ChowMotiveCat k ⥤ GradedObject ℤ (ModuleCat.{v} F))
       (_ : @Functor.Braided (ChowMotiveCat k) _ _ _ (GradedObject ℤ (ModuleCat.{v} F)) _ _
-        GradedObject.koszulBraidedCategory G) (_ : G.Additive) (_ : Functor.Linear ℚ G),
+        CategoryTheory.GradedObject.koszulBraidedCategory G) (_ : G.Additive) (_ : Functor.Linear ℚ G),
       Nonempty ((SmoothProjective.toSchemeCat k).op ⋙ ChowMotiveCat.h k ⋙ G ≅
         T.toPre.toPoincarePairingSetup.cohomologyFunctor) :=
   ⟨T.motiveFunctor, WeilData.motiveFunctorBraided _ _ _, inferInstance, inferInstance,

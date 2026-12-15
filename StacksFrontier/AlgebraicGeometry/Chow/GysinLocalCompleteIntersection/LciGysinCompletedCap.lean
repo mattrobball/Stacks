@@ -118,7 +118,7 @@ private theorem schemeDeltaDimension_opens_le (C : ChowSituation.{u}) {T : Schem
     schemeDeltaDimension C (V.ι ≫ s) ≤ (m : EInt) :=
   schemeDeltaDimension_le_of_forall_point_le C _ fun z => by
     rw [relativeDimension_comp_isOpenImmersion]
-    obtain ⟨η, hη, hsp⟩ := exists_coheight_eq_zero_specializes (V.ι z)
+    obtain ⟨η, hη, hsp⟩ := AlgebraicGeometry.exists_coheight_eq_zero_specializes (V.ι z)
     exact (relativeDimension_le_of_specializes C s hsp).trans
       (hm η hη ((specializes_iff_forall_open.1 hsp) _ V.isOpen z.property))
 
@@ -140,9 +140,9 @@ private theorem fundamentalChowClass_eq_zero_of_mem_connectedComponentOpens
     (C : ChowSituation.{u})
     {T W : Scheme.{u}} [LocallyConnectedSpace W] (sW : W ⟶ C.S) [LocallyOfFiniteType sW]
     (j : _root_.ConnectedComponents W) (m : ℤ)
-    (hm : ∀ y : W, coheight y = 0 → y ∈ W.connectedComponentOpens j →
+    (hm : ∀ y : W, coheight y = 0 → y ∈ (AlgebraicGeometry.Scheme.connectedComponentOpens W j) →
       relativeDimension C.dimensionFunction sW y = m)
-    (e : T ⟶ W) [IsOpenImmersion e] (he : ∀ t, e t ∈ W.connectedComponentOpens j)
+    (e : T ⟶ W) [IsOpenImmersion e] (he : ∀ t, e t ∈ (AlgebraicGeometry.Scheme.connectedComponentOpens W j))
     (s : T ⟶ C.S) [LocallyOfFiniteType s] (hs : e ≫ sW = s) {N : ℤ} (hN : N ≠ m) :
     fundamentalChowClass C s N = 0 :=
   fundamentalChowClass_eq_zero_of_isOpenImmersion C sW e s hs N fun t ht =>
@@ -162,8 +162,8 @@ variable (C : ChowSituation.{u}) {X Y : Scheme.{u}} (sX : X ⟶ C.S) [LocallyOfF
 its fundamental class vanishes in every degree other than `n`. -/
 def componentFundamentalClass :
     ∀ (k : _root_.ConnectedComponents X) (n : ℤ),
-      chowGroup C ((X.connectedComponentOpens k).ι ≫ sX) n :=
-  fun k n => fundamentalChowClass C ((X.connectedComponentOpens k).ι ≫ sX) n
+      chowGroup C (((AlgebraicGeometry.Scheme.connectedComponentOpens X k)).ι ≫ sX) n :=
+  fun k n => fundamentalChowClass C (((AlgebraicGeometry.Scheme.connectedComponentOpens X k)).ι ≫ sX) n
 
 /-- **The cap product of a completed bivariant class with a componentwise family of classes**:
 `(c ∩ α)_{k,n} = ∑_p c_{k,p} ∩ α_{a(k), n+p} ∈ CH_n(X_k)`, the sum over the finitely many degrees
@@ -173,11 +173,11 @@ Y_{a(k)}`, a class on `X_k ×_{Y_{a(k)}} Y_{a(k)}`, read on `X_k` along the proj
 isomorphism. -/
 def completedCap (c : completedBivariantGroup C (gysinSystemOfInvertible C) sX sY f hf)
     (α : ∀ (j : _root_.ConnectedComponents Y) (m : ℤ),
-      chowGroup C ((Y.connectedComponentOpens j).ι ≫ sY) m)
+      chowGroup C (((AlgebraicGeometry.Scheme.connectedComponentOpens Y j)).ι ≫ sY) m)
     (k : _root_.ConnectedComponents X) (n : ℤ) :
-    chowGroup C ((X.connectedComponentOpens k).ι ≫ sX) n := by
+    chowGroup C (((AlgebraicGeometry.Scheme.connectedComponentOpens X k)).ι ≫ sX) n := by
   classical
-  exact chowPushforwardOfIso C _ _ (pullback.fst (f.resConnectedComponent k) (𝟙 _)) rfl n
+  exact chowPushforwardOfIso C _ _ (pullback.fst ((AlgebraicGeometry.Scheme.Hom.resConnectedComponent f k)) (𝟙 _)) rfl n
     (∑ p ∈ (c k).support, chowGroupDegreeEquiv C _ (by ring : (n + p) - p = n)
       ((c k p).cap (𝟙 _) (n + p)
         (chowGroupCongr C (Category.id_comp _).symm (n + p) (α _ (n + p)))))
@@ -186,10 +186,10 @@ def completedCap (c : completedBivariantGroup C (gysinSystemOfInvertible C) sX s
 degree. -/
 theorem completedCap_of_eq_of (c : completedBivariantGroup C (gysinSystemOfInvertible C) sX sY f hf)
     (α : ∀ (j : _root_.ConnectedComponents Y) (m : ℤ),
-      chowGroup C ((Y.connectedComponentOpens j).ι ≫ sY) m)
+      chowGroup C (((AlgebraicGeometry.Scheme.connectedComponentOpens Y j)).ι ≫ sY) m)
     (k : _root_.ConnectedComponents X) (q : ℤ) (hc : c k = DirectSum.of _ q (c k q)) (n : ℤ) :
     completedCap C sX sY f hf c α k n =
-      chowPushforwardOfIso C _ _ (pullback.fst (f.resConnectedComponent k) (𝟙 _)) rfl n
+      chowPushforwardOfIso C _ _ (pullback.fst ((AlgebraicGeometry.Scheme.Hom.resConnectedComponent f k)) (𝟙 _)) rfl n
         (chowGroupDegreeEquiv C _ (by ring : (n + q) - q = n)
           ((c k q).cap (𝟙 _) (n + q)
             (chowGroupCongr C (Category.id_comp _).symm (n + q) (α _ (n + q))))) := by
@@ -209,11 +209,11 @@ fundamental class in degree `N - q`, the cap product is the fundamental class. -
 theorem completedCap_eq_fundamentalChowClass_of
     (c : completedBivariantGroup C (gysinSystemOfInvertible C) sX sY f hf)
     (α : ∀ (j : _root_.ConnectedComponents Y) (m : ℤ),
-      chowGroup C ((Y.connectedComponentOpens j).ι ≫ sY) m)
+      chowGroup C (((AlgebraicGeometry.Scheme.connectedComponentOpens Y j)).ι ≫ sY) m)
     (k : _root_.ConnectedComponents X) (q : ℤ) (hc : c k = DirectSum.of _ q (c k q))
     (h : ∀ N : ℤ, (c k q).cap (𝟙 _) N (chowGroupCongr C (Category.id_comp _).symm N (α _ N)) =
-      fundamentalChowClass C (pullback.fst (f.resConnectedComponent k) (𝟙 _) ≫
-        ((X.connectedComponentOpens k).ι ≫ sX)) (N - q)) (n : ℤ) :
+      fundamentalChowClass C (pullback.fst ((AlgebraicGeometry.Scheme.Hom.resConnectedComponent f k)) (𝟙 _) ≫
+        (((AlgebraicGeometry.Scheme.connectedComponentOpens X k)).ι ≫ sX)) (N - q)) (n : ℤ) :
     completedCap C sX sY f hf c α k n = componentFundamentalClass C sX k n := by
   rw [completedCap_of_eq_of C sX sY f hf c α k q hc n, h,
     chowGroupDegreeEquiv_fundamentalChowClass, componentFundamentalClass,
@@ -260,8 +260,8 @@ theorem relativeDimension_eq_of_mem_dimensionPiece {y : Y} (hy : coheight y = 0)
 omit [LocallyOfFiniteType sY] in
 /-- A connected component of `Y` meeting the piece `Y_m` lies in it. -/
 theorem connectedComponentOpens_le_dimensionPiece {j : _root_.ConnectedComponents Y} {y : Y}
-    (hyj : y ∈ Y.connectedComponentOpens j) {m : ℤ} (hym : y ∈ dimensionPiece C sY hY m) :
-    Y.connectedComponentOpens j ≤ dimensionPiece C sY hY m := by
+    (hyj : y ∈ (AlgebraicGeometry.Scheme.connectedComponentOpens Y j)) {m : ℤ} (hym : y ∈ dimensionPiece C sY hY m) :
+    (AlgebraicGeometry.Scheme.connectedComponentOpens Y j) ≤ dimensionPiece C sY hY m := by
   obtain rfl : ConnectedComponents.mk y = j := hyj
   exact fun z hz =>
     ((isClopenDecomposition_dimensionPiece C sY hY).isClopen m).connectedComponent_subset hym
@@ -280,7 +280,7 @@ include hY in
 points have one δ-dimension.** -/
 theorem exists_relativeDimension_eq_of_hasDimensionDecomposition
     (j : _root_.ConnectedComponents Y) :
-    ∃ m : ℤ, ∀ y : Y, coheight y = 0 → y ∈ Y.connectedComponentOpens j →
+    ∃ m : ℤ, ∀ y : Y, coheight y = 0 → y ∈ (AlgebraicGeometry.Scheme.connectedComponentOpens Y j) →
       relativeDimension C.dimensionFunction sY y = m := by
   obtain ⟨y₀, rfl⟩ := ConnectedComponents.surjective_coe j
   obtain ⟨m, hm⟩ := (isClopenDecomposition_dimensionPiece C sY hY).exists_mem y₀
@@ -291,7 +291,7 @@ theorem exists_relativeDimension_eq_of_hasDimensionDecomposition
 /-- A generalization of a point of a connected component lies in that connected component. -/
 theorem mem_connectedComponentOpens_of_specializes {T : Scheme.{u}} [LocallyConnectedSpace T]
     {y x : T} (h : y ⤳ x) {j : _root_.ConnectedComponents T}
-    (hx : x ∈ T.connectedComponentOpens j) : y ∈ T.connectedComponentOpens j := by
+    (hx : x ∈ (AlgebraicGeometry.Scheme.connectedComponentOpens T j)) : y ∈ (AlgebraicGeometry.Scheme.connectedComponentOpens T j) := by
   have hx' : ConnectedComponents.mk x = j := hx
   change ConnectedComponents.mk y = j
   rw [← hx', ConnectedComponents.coe_eq_coe']
@@ -315,8 +315,8 @@ omit [LocallyOfFiniteType sX] in
 /-- If the connected component `X_k` lies in the piece `X_n`, the inclusion `X_k ⊆ X_n` followed
 by the structure morphism of `X_n` is the structure morphism of `X_k`. -/
 theorem homOfLE_comp_dimensionPiece {k : _root_.ConnectedComponents X} {n : ℤ}
-    (h : X.connectedComponentOpens k ≤ dimensionPiece C sX hX n) :
-    X.homOfLE h ≫ (dimensionPiece C sX hX n).ι ≫ sX = (X.connectedComponentOpens k).ι ≫ sX := by
+    (h : (AlgebraicGeometry.Scheme.connectedComponentOpens X k) ≤ dimensionPiece C sX hX n) :
+    X.homOfLE h ≫ (dimensionPiece C sX hX n).ι ≫ sX = ((AlgebraicGeometry.Scheme.connectedComponentOpens X k)).ι ≫ sX := by
   rw [← Category.assoc, Scheme.homOfLE_ι]
 
 /-- **The restriction of a class `β = (β_n)_n ∈ CH^0(X) = ∏_n CH_n(X_n)` to the connected
@@ -324,10 +324,10 @@ components of `X`**: on the connected component `X_k`, in degree `n`, the restri
 from `X_n` to `X_k` when `X_k ⊆ X_n`, and zero otherwise (then `X_k` is disjoint from `X_n`). -/
 def degreeZeroComponentRestrict (β : degreeZeroChowGroup C sX hX) :
     ∀ (k : _root_.ConnectedComponents X) (n : ℤ),
-      chowGroup C ((X.connectedComponentOpens k).ι ≫ sX) n := by
+      chowGroup C (((AlgebraicGeometry.Scheme.connectedComponentOpens X k)).ι ≫ sX) n := by
   classical
-  exact fun k n => if h : X.connectedComponentOpens k ≤ dimensionPiece C sX hX n then
-    chowGroupRestrict C ((dimensionPiece C sX hX n).ι ≫ sX) ((X.connectedComponentOpens k).ι ≫ sX)
+  exact fun k n => if h : (AlgebraicGeometry.Scheme.connectedComponentOpens X k) ≤ dimensionPiece C sX hX n then
+    chowGroupRestrict C ((dimensionPiece C sX hX n).ι ≫ sX) (((AlgebraicGeometry.Scheme.connectedComponentOpens X k)).ι ≫ sX)
       (X.homOfLE h) (homOfLE_comp_dimensionPiece C sX hX h) n (β n)
   else 0
 
@@ -336,7 +336,7 @@ omit [LocallyOfFiniteType sX] in
 closed subschemes. -/
 theorem isClopenDecomposition_dimensionPiece_connectedComponents (n : ℤ) :
     IsClopenDecomposition fun i : {k : _root_.ConnectedComponents X //
-        X.connectedComponentOpens k ≤ dimensionPiece C sX hX n} => (X.homOfLE
+        (AlgebraicGeometry.Scheme.connectedComponentOpens X) k ≤ dimensionPiece C sX hX n} => (X.homOfLE
             i.property).opensRange := by
   refine isClopenDecomposition_of_isOpenImmersion_cover _ (fun x => ?_) fun i l hil => ?_
   · have hle := connectedComponentOpens_le_dimensionPiece C sX hX
@@ -347,18 +347,18 @@ theorem isClopenDecomposition_dimensionPiece_connectedComponents (n : ℤ) :
     rw [Scheme.homOfLE_apply', Scheme.homOfLE_apply'] at h
     obtain rfl : b = a := congrArg Subtype.val h
     exact Set.disjoint_left.1 (TopologicalSpace.Opens.coe_disjoint.2
-      (X.disjoint_connectedComponentOpens (fun he => hil (Subtype.ext he)))) ha hb
+      ((AlgebraicGeometry.Scheme.disjoint_connectedComponentOpens X (fun he => hil (Subtype.ext he))))) ha hb
 
 /-- **A family of classes on the connected components of `X` assembled into `CH^0(X)`**: in
 degree `n`, the class on `X_n` whose restriction to each connected component `X_k ⊆ X_n` is the
 given class `γ_{k,n}`, by `CH_n(X_n) = ∏_{X_k ⊆ X_n} CH_n(X_k)`
 (`Stacks.Chow.chowGroupClopenRestrictEquiv`). -/
 def degreeZeroAssemble (γ : ∀ (k : _root_.ConnectedComponents X) (n : ℤ),
-    chowGroup C ((X.connectedComponentOpens k).ι ≫ sX) n) : degreeZeroChowGroup C sX hX :=
+    chowGroup C (((AlgebraicGeometry.Scheme.connectedComponentOpens X k)).ι ≫ sX) n) : degreeZeroChowGroup C sX hX :=
   fun n => (chowGroupClopenRestrictEquiv C ((dimensionPiece C sX hX n).ι ≫ sX)
     (fun i : {k : _root_.ConnectedComponents X //
-      X.connectedComponentOpens k ≤ dimensionPiece C sX hX n} =>
-        (X.connectedComponentOpens i.val).ι ≫ sX)
+      (AlgebraicGeometry.Scheme.connectedComponentOpens X) k ≤ dimensionPiece C sX hX n} =>
+        ((AlgebraicGeometry.Scheme.connectedComponentOpens X i.val)).ι ≫ sX)
     (fun i => X.homOfLE i.property) (fun i => homOfLE_comp_dimensionPiece C sX hX i.property)
     (isClopenDecomposition_dimensionPiece_connectedComponents C sX hX n) n).symm
     (fun i => γ i.val n)
@@ -374,7 +374,7 @@ theorem degreeZeroComponentRestrict_fundamentalClass :
       (schemeDeltaDimension_dimensionPiece_le C sX hX n)
   · refine (fundamentalChowClass_eq_zero_of_isOpenImmersion C sX _ _ rfl n fun t ht => ?_).symm
     obtain ⟨n', hn'⟩ := (isClopenDecomposition_dimensionPiece C sX hX).exists_mem
-      ((X.connectedComponentOpens k).ι t)
+      (((AlgebraicGeometry.Scheme.connectedComponentOpens X k)).ι t)
     rw [relativeDimension_eq_of_mem_dimensionPiece C sX hX ht hn']
     rintro rfl
     exact h (connectedComponentOpens_le_dimensionPiece C sX hX t.property hn')
@@ -434,34 +434,34 @@ Stacks 0FE3: `m + d - r`, with `m` the δ-dimension of the component of `Y` belo
 dimension of `g` and `r` the rank of the normal sheaf. -/
 theorem relativeDimension_genericPoint_eq (k : _root_.ConnectedComponents X) (m : ℤ)
     (hm : ∀ y : Y, coheight y = 0 →
-      y ∈ Y.connectedComponentOpens (g.continuous.connectedComponentsMap
-        (i.continuous.connectedComponentsMap k)) →
+      y ∈ (AlgebraicGeometry.Scheme.connectedComponentOpens Y (g.continuous.connectedComponentsMap
+        (i.continuous.connectedComponentsMap k))) →
       relativeDimension C.dimensionFunction sY y = m)
-    (ξ : X) (hξ : coheight ξ = 0) (hξk : ξ ∈ X.connectedComponentOpens k) :
+    (ξ : X) (hξ : coheight ξ = 0) (hξk : ξ ∈ (AlgebraicGeometry.Scheme.connectedComponentOpens X k)) :
     relativeDimension C.dimensionFunction sX ξ =
-      m + g.smoothComponentDimension (i.continuous.connectedComponentsMap k) -
+      m + (AlgebraicGeometry.Scheme.Hom.smoothComponentDimension g (i.continuous.connectedComponentsMap k)) -
         (VirtualNormalBundle.ofIsRegularImmersion i hi).componentRank k := by
   have hk : ConnectedComponents.mk ξ = k := hξk
   have hr := coheight_eq_componentRank_ofIsRegularImmersion i hi hξ
   rw [hk] at hr
-  have hiξ : i ξ ∈ U.connectedComponentOpens (i.continuous.connectedComponentsMap k) :=
-    i.connectedComponentOpens_le_preimage k hξk
-  have hd := g.fiberDimensionAt_eq_smoothComponentDimension
-    (i.continuous.connectedComponentsMap k) (i ξ) hiξ
+  have hiξ : i ξ ∈ (AlgebraicGeometry.Scheme.connectedComponentOpens U (i.continuous.connectedComponentsMap k)) :=
+    (AlgebraicGeometry.Scheme.Hom.connectedComponentOpens_le_preimage i k hξk)
+  have hd := (AlgebraicGeometry.Scheme.Hom.fiberDimensionAt_eq_smoothComponentDimension g
+    (i.continuous.connectedComponentsMap k) (i ξ) hiξ)
   have h := relativeDimension_eq_of_closedImmersion_of_smooth C sY i g hr m (fun y hy hsp => hm y hy
     (mem_connectedComponentOpens_of_specializes hsp
-      (g.connectedComponentOpens_le_preimage _ hiξ))) _ hd
+      ((AlgebraicGeometry.Scheme.Hom.connectedComponentOpens_le_preimage g _ hiξ)))) _ hd
   rwa [hX] at h
 
 /-- The completed class of the smooth pullback along `g`, on a connected component `U_a`: the flat
 pullback of relative dimension `d_a`, in degree `-d_a`. -/
 private theorem smoothPullbackCompletedClass_apply (a : _root_.ConnectedComponents U) :
     smoothPullbackCompletedClass C (g ≫ sY) sY g rfl a =
-      DirectSum.of _ (-(g.smoothComponentDimension a : ℤ))
-        (flatPullbackBivariantClassOfInvertible C ((U.connectedComponentOpens a).ι ≫ g ≫ sY)
-          ((Y.connectedComponentOpens (g.continuous.connectedComponentsMap a)).ι ≫ sY)
-          (g.resConnectedComponent a) (g.resConnectedComponent_comp_ι_comp rfl a)
-          (g.smoothComponentDimension a) (g.relativeDimension_resConnectedComponent_of_smooth a)) :=
+      DirectSum.of _ (-((AlgebraicGeometry.Scheme.Hom.smoothComponentDimension g a) : ℤ))
+        (flatPullbackBivariantClassOfInvertible C (((AlgebraicGeometry.Scheme.connectedComponentOpens U a)).ι ≫ g ≫ sY)
+          (((AlgebraicGeometry.Scheme.connectedComponentOpens Y (g.continuous.connectedComponentsMap a))).ι ≫ sY)
+          ((AlgebraicGeometry.Scheme.Hom.resConnectedComponent g a)) ((_root_.Stacks.AlgebraicGeometry.Scheme.Hom.resConnectedComponent_comp_ι_comp g) rfl a)
+          ((AlgebraicGeometry.Scheme.Hom.smoothComponentDimension g a)) ((AlgebraicGeometry.Scheme.Hom.relativeDimension_resConnectedComponent_of_smooth g a))) :=
   rfl
 
 /-- For `g` smooth, if the generic points of the connected component of `Y` below `U_a` have
@@ -469,14 +469,14 @@ private theorem smoothPullbackCompletedClass_apply (a : _root_.ConnectedComponen
 private theorem schemeDeltaDimension_connectedComponentOpens_le_of_smooth
     (a : _root_.ConnectedComponents U)
     (m : ℤ) (hm : ∀ y : Y, coheight y = 0 →
-      y ∈ Y.connectedComponentOpens (g.continuous.connectedComponentsMap a) →
+      y ∈ (AlgebraicGeometry.Scheme.connectedComponentOpens Y (g.continuous.connectedComponentsMap a)) →
       relativeDimension C.dimensionFunction sY y = m) :
-    schemeDeltaDimension C ((U.connectedComponentOpens a).ι ≫ g ≫ sY) ≤
-      ((m - -(g.smoothComponentDimension a : ℤ) : ℤ) : EInt) :=
+    schemeDeltaDimension C (((AlgebraicGeometry.Scheme.connectedComponentOpens U a)).ι ≫ g ≫ sY) ≤
+      ((m - -((AlgebraicGeometry.Scheme.Hom.smoothComponentDimension g a) : ℤ) : ℤ) : EInt) :=
   schemeDeltaDimension_opens_le C (g ≫ sY) _ fun v hv hva => by
     rw [relativeDimension_eq_add_of_coheight_eq_zero C sY g hv _
-      (g.fiberDimensionAt_eq_smoothComponentDimension a v hva),
-      hm _ (coheight_eq_zero_map_of_flat g hv) (g.connectedComponentOpens_le_preimage a hva)]
+      ((AlgebraicGeometry.Scheme.Hom.fiberDimensionAt_eq_smoothComponentDimension g a v hva)),
+      hm _ (AlgebraicGeometry.coheight_eq_zero_map_of_flat g hv) ((AlgebraicGeometry.Scheme.Hom.connectedComponentOpens_le_preimage g a hva))]
     omega
 
 include hi in
@@ -498,12 +498,12 @@ theorem completedCap_regularSmooth_componentFundamentalClass
   set 𝒩 := VirtualNormalBundle.ofIsRegularImmersion i hi
   set a := i.continuous.connectedComponentsMap k
   set r := 𝒩.componentRank k
-  set d := g.smoothComponentDimension a
+  set d := (AlgebraicGeometry.Scheme.Hom.smoothComponentDimension g a)
   have hck := completedBivariantCompositeOfInvertible_of_of C sX (g ≫ sY) sY i g hX rfl
     (𝒩.completedClass C (g ≫ sY) sX hX) (smoothPullbackCompletedClass C (g ≫ sY) sY g rfl) k
     r (-(d : ℤ)) (𝒩.completedClass_apply_eq_of C (g ≫ sY) sX hX k)
     (by rw [smoothPullbackCompletedClass_apply, DirectSum.of_eq_same])
-  have hZk : schemeDeltaDimension C ((X.connectedComponentOpens k).ι ≫ sX) ≤
+  have hZk : schemeDeltaDimension C (((AlgebraicGeometry.Scheme.connectedComponentOpens X k)).ι ≫ sX) ≤
       ((m - -(d : ℤ) - r : ℤ) : EInt) :=
     schemeDeltaDimension_opens_le C sX _ fun x hx hxk => by
       have := hgen x hx hxk
@@ -511,11 +511,11 @@ theorem completedCap_regularSmooth_componentFundamentalClass
   have ha := 𝒩.completedClass_rank_cap_fundamentalChowClass hi C (g ≫ sY) sX hX k
     (m - -(d : ℤ)) (schemeDeltaDimension_connectedComponentOpens_le_of_smooth C sY g a m hm) hZk
   have hcomp := bivariantCompositeOfInvertible_flatPullback_cap_fundamentalChowClass C
-    ((X.connectedComponentOpens k).ι ≫ sX) ((U.connectedComponentOpens a).ι ≫ g ≫ sY)
-    ((Y.connectedComponentOpens (g.continuous.connectedComponentsMap a)).ι ≫ sY)
-    (i.resConnectedComponent k) (i.resConnectedComponent_comp_ι_comp hX k)
-    (g.resConnectedComponent a) (g.resConnectedComponent_comp_ι_comp rfl a) d
-    (g.relativeDimension_resConnectedComponent_of_smooth a)
+    (((AlgebraicGeometry.Scheme.connectedComponentOpens X k)).ι ≫ sX) (((AlgebraicGeometry.Scheme.connectedComponentOpens U a)).ι ≫ g ≫ sY)
+    (((AlgebraicGeometry.Scheme.connectedComponentOpens Y (g.continuous.connectedComponentsMap a))).ι ≫ sY)
+    ((AlgebraicGeometry.Scheme.Hom.resConnectedComponent i k)) ((_root_.Stacks.AlgebraicGeometry.Scheme.Hom.resConnectedComponent_comp_ι_comp i) hX k)
+    ((AlgebraicGeometry.Scheme.Hom.resConnectedComponent g a)) ((_root_.Stacks.AlgebraicGeometry.Scheme.Hom.resConnectedComponent_comp_ι_comp g) rfl a) d
+    ((AlgebraicGeometry.Scheme.Hom.relativeDimension_resConnectedComponent_of_smooth g a))
     (𝒩.completedClass C (g ≫ sY) sX hX k r) m
     (schemeDeltaDimension_opens_le C sY _ fun y hy hya => (hm y hy hya).le) ha
   refine completedCap_eq_fundamentalChowClass_of C sX sY (i ≫ g) _ _ _ k ((r : ℤ) + -(d : ℤ))
@@ -528,18 +528,18 @@ theorem completedCap_regularSmooth_componentFundamentalClass
     unfold completedBivariantCompositeTransport
     exact bivariantClassComponentCongr_cap_fundamentalChowClass C _ sY _ _ _ _ _ _ _ _ _ hcomp
   · have h0L : fundamentalChowClass C (𝟙 _ ≫
-        ((Y.connectedComponentOpens ((i ≫ g).continuous.connectedComponentsMap k)).ι ≫ sY)) N =
+        (((AlgebraicGeometry.Scheme.connectedComponentOpens Y ((i ≫ g).continuous.connectedComponentsMap k))).ι ≫ sY)) N =
           0 :=
       fundamentalChowClass_eq_zero_of_mem_connectedComponentOpens C sY _ m hm _
-        (fun t => by rw [← Scheme.Hom.connectedComponentsMap_comp]; exact t.property) _
+        (fun t => by rw [← AlgebraicGeometry.Scheme.Hom.connectedComponentsMap_comp]; exact t.property) _
         (Category.id_comp _).symm hN
-    have h0R : fundamentalChowClass C (pullback.fst ((i ≫ g).resConnectedComponent k) (𝟙 _) ≫
-        ((X.connectedComponentOpens k).ι ≫ sX)) (N - ((r : ℤ) + -(d : ℤ))) = 0 :=
+    have h0R : fundamentalChowClass C (pullback.fst ((AlgebraicGeometry.Scheme.Hom.resConnectedComponent (i ≫ g) k)) (𝟙 _) ≫
+        (((AlgebraicGeometry.Scheme.connectedComponentOpens X k)).ι ≫ sX)) (N - ((r : ℤ) + -(d : ℤ))) = 0 :=
       fundamentalChowClass_eq_zero_of_mem_connectedComponentOpens C sX k _ hgen
-        (pullback.fst ((i ≫ g).resConnectedComponent k) (𝟙 _) ≫ (X.connectedComponentOpens k).ι)
+        (pullback.fst ((AlgebraicGeometry.Scheme.Hom.resConnectedComponent (i ≫ g) k)) (𝟙 _) ≫ ((AlgebraicGeometry.Scheme.connectedComponentOpens X k)).ι)
         (fun t => by
           rw [Scheme.Hom.comp_apply]
-          exact (pullback.fst ((i ≫ g).resConnectedComponent k) (𝟙 _) t).property) _
+          exact (pullback.fst ((AlgebraicGeometry.Scheme.Hom.resConnectedComponent (i ≫ g) k)) (𝟙 _) t).property) _
         (Category.assoc _ _ _) (by omega)
     rw [h0L, map_zero, h0R]
 

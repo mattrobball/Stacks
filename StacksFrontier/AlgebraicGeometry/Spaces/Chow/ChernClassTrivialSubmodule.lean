@@ -32,13 +32,15 @@ the splitting principle).
 * [Stacks Project, Tag 0ES7](https://stacks.math.columbia.edu/tag/0ES7)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits MonoidalCategory AlgebraicGeometry.Space.PrivateChern
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.MonoidalCategory AlgebraicGeometry.Space.PrivateChern
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] modulesMonoidalCategory
 
@@ -99,3 +101,4 @@ theorem chernCap_eq_of_shortExact_tensorUnit (hX : D.IsGood sX)
 end AlgebraicGeometry.Space
 
 end
+end Stacks

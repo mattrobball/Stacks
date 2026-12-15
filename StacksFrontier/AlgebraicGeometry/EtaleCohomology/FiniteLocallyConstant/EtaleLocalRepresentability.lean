@@ -60,46 +60,46 @@ namespace Stacks.EtaleCohomology
 by an object of the small étale site of `Y i` with finite structure morphism. -/
 public theorem exists_cover_finiteEtaleRepresentable_of_isFiniteLocallyConstant
     (B : AlgebraicGeometry.BigEtaleSite.{u}) (X : B.Scheme)
-    (F : Sheaf (SmallEtale.topology B X.obj X.property) (Type (u + 1)))
-    [Stacks.ConstantSheaf.IsFiniteLocallyConstant (SmallEtale.topology B X.obj X.property) F]
-    (V : SmallEtale B X.obj X.property) :
-    ∃ (I : Type (u + 1)) (Y : I → SmallEtale B X.obj X.property) (f : ∀ i, Y i ⟶ V),
-      Sieve.ofArrows Y f ∈ SmallEtale.topology B X.obj X.property V ∧
-        ∀ i, ∃ U : SmallEtale B (Y i).obj.left.obj (Y i).obj.left.property,
+    (F : Sheaf (AlgebraicGeometry.SmallEtale.topology B X.obj X.property) (Type (u + 1)))
+    [Stacks.ConstantSheaf.IsFiniteLocallyConstant (AlgebraicGeometry.SmallEtale.topology B X.obj X.property) F]
+    (V : AlgebraicGeometry.SmallEtale B X.obj X.property) :
+    ∃ (I : Type (u + 1)) (Y : I → AlgebraicGeometry.SmallEtale B X.obj X.property) (f : ∀ i, Y i ⟶ V),
+      Sieve.ofArrows Y f ∈ AlgebraicGeometry.SmallEtale.topology B X.obj X.property V ∧
+        ∀ i, ∃ U : AlgebraicGeometry.SmallEtale B (Y i).obj.left.obj (Y i).obj.left.property,
           IsFinite (B.inclusion.map U.obj.hom) ∧
-            Nonempty (((smallEtaleBaseChange B (Y i).obj.hom).sheafPullback (Type (u + 1))
-                (SmallEtale.topology B X.obj X.property)
-                (SmallEtale.topology B (Y i).obj.left.obj (Y i).obj.left.property)).obj F ≅
-              (Sheaf.sheafifiedYoneda
-                (SmallEtale.topology B (Y i).obj.left.obj (Y i).obj.left.property)).obj U) := by
+            Nonempty (((AlgebraicGeometry.smallEtaleBaseChange B (Y i).obj.hom).sheafPullback (Type (u + 1))
+                (AlgebraicGeometry.SmallEtale.topology B X.obj X.property)
+                (AlgebraicGeometry.SmallEtale.topology B (Y i).obj.left.obj (Y i).obj.left.property)).obj F ≅
+              (CategoryTheory.Sheaf.sheafifiedYoneda
+                (AlgebraicGeometry.SmallEtale.topology B (Y i).obj.left.obj (Y i).obj.left.property)).obj U) := by
   obtain ⟨I, Y, f, hcov, hconst⟩ :=
-    ‹Stacks.ConstantSheaf.IsFiniteLocallyConstant (SmallEtale.topology B X.obj X.property)
+    ‹Stacks.ConstantSheaf.IsFiniteLocallyConstant (AlgebraicGeometry.SmallEtale.topology B X.obj X.property)
       F›.exists_finite_cover V
   refine ⟨I, Y, f, hcov, fun i ↦ ?_⟩
   obtain ⟨E, hE, hiso⟩ := hconst i
   exact exists_finiteEtaleRepresentable_of_isConstant B _ _
-    ⟨E, hE, (nonempty_constantSheafIso_over_iff B X.obj X.property (Y i) _ F E).mp hiso⟩
+    ⟨E, hE, (AlgebraicGeometry.nonempty_constantSheafIso_over_iff B X.obj X.property (Y i) _ F E).mp hiso⟩
 
 /-- A finite locally constant sheaf of sets `F` on the small étale site of `X` has a covering
 `{Y i ⟶ X}` of the final object on each member of which the inverse image of `F` is
 representable by an object of the small étale site of `Y i` with finite structure morphism. -/
 public theorem exists_cover_finiteEtaleRepresentable_final
     (B : AlgebraicGeometry.BigEtaleSite.{u}) (X : B.Scheme)
-    (F : Sheaf (SmallEtale.topology B X.obj X.property) (Type (u + 1)))
-    [Stacks.ConstantSheaf.IsFiniteLocallyConstant (SmallEtale.topology B X.obj X.property) F] :
-    ∃ (I : Type (u + 1)) (Y : I → SmallEtale B X.obj X.property)
-      (f : ∀ i, Y i ⟶ SmallEtale.final B X.obj X.property),
+    (F : Sheaf (AlgebraicGeometry.SmallEtale.topology B X.obj X.property) (Type (u + 1)))
+    [Stacks.ConstantSheaf.IsFiniteLocallyConstant (AlgebraicGeometry.SmallEtale.topology B X.obj X.property) F] :
+    ∃ (I : Type (u + 1)) (Y : I → AlgebraicGeometry.SmallEtale B X.obj X.property)
+      (f : ∀ i, Y i ⟶ AlgebraicGeometry.SmallEtale.final B X.obj X.property),
       Sieve.ofArrows Y f ∈
-          SmallEtale.topology B X.obj X.property (SmallEtale.final B X.obj X.property) ∧
-        ∀ i, ∃ U : SmallEtale B (Y i).obj.left.obj (Y i).obj.left.property,
+          AlgebraicGeometry.SmallEtale.topology B X.obj X.property (AlgebraicGeometry.SmallEtale.final B X.obj X.property) ∧
+        ∀ i, ∃ U : AlgebraicGeometry.SmallEtale B (Y i).obj.left.obj (Y i).obj.left.property,
           IsFinite (B.inclusion.map U.obj.hom) ∧
-            Nonempty (((smallEtaleBaseChange B (Y i).obj.hom).sheafPullback (Type (u + 1))
-                (SmallEtale.topology B X.obj X.property)
-                (SmallEtale.topology B (Y i).obj.left.obj (Y i).obj.left.property)).obj F ≅
-              (Sheaf.sheafifiedYoneda
-                (SmallEtale.topology B (Y i).obj.left.obj (Y i).obj.left.property)).obj U) :=
+            Nonempty (((AlgebraicGeometry.smallEtaleBaseChange B (Y i).obj.hom).sheafPullback (Type (u + 1))
+                (AlgebraicGeometry.SmallEtale.topology B X.obj X.property)
+                (AlgebraicGeometry.SmallEtale.topology B (Y i).obj.left.obj (Y i).obj.left.property)).obj F ≅
+              (CategoryTheory.Sheaf.sheafifiedYoneda
+                (AlgebraicGeometry.SmallEtale.topology B (Y i).obj.left.obj (Y i).obj.left.property)).obj U) :=
   exists_cover_finiteEtaleRepresentable_of_isFiniteLocallyConstant B X F
-    (SmallEtale.final B X.obj X.property)
+    (AlgebraicGeometry.SmallEtale.final B X.obj X.property)
 
 /-! ### Effective descent of representability -/
 
@@ -109,20 +109,20 @@ along the members of a covering of `X` are representable by objects of their sma
 with finite structure morphisms, then the sheaf is so representable over `X`. -/
 public def EtaleDescentForFiniteEtaleRepresentability (B : AlgebraicGeometry.BigEtaleSite.{u}) :
     Prop :=
-  ∀ (X : B.Scheme) (F : Sheaf (SmallEtale.topology B X.obj X.property) (Type (u + 1)))
-    (I : Type (u + 1)) (Y : I → SmallEtale B X.obj X.property)
-    (f : ∀ i, Y i ⟶ SmallEtale.final B X.obj X.property),
+  ∀ (X : B.Scheme) (F : Sheaf (AlgebraicGeometry.SmallEtale.topology B X.obj X.property) (Type (u + 1)))
+    (I : Type (u + 1)) (Y : I → AlgebraicGeometry.SmallEtale B X.obj X.property)
+    (f : ∀ i, Y i ⟶ AlgebraicGeometry.SmallEtale.final B X.obj X.property),
     Sieve.ofArrows Y f ∈
-        SmallEtale.topology B X.obj X.property (SmallEtale.final B X.obj X.property) →
-      (∀ i, ∃ U : SmallEtale B (Y i).obj.left.obj (Y i).obj.left.property,
+        AlgebraicGeometry.SmallEtale.topology B X.obj X.property (AlgebraicGeometry.SmallEtale.final B X.obj X.property) →
+      (∀ i, ∃ U : AlgebraicGeometry.SmallEtale B (Y i).obj.left.obj (Y i).obj.left.property,
         IsFinite (B.inclusion.map U.obj.hom) ∧
-          Nonempty (((smallEtaleBaseChange B (Y i).obj.hom).sheafPullback (Type (u + 1))
-              (SmallEtale.topology B X.obj X.property)
-              (SmallEtale.topology B (Y i).obj.left.obj (Y i).obj.left.property)).obj F ≅
-            (Sheaf.sheafifiedYoneda
-              (SmallEtale.topology B (Y i).obj.left.obj (Y i).obj.left.property)).obj U)) →
-      ∃ U : SmallEtale B X.obj X.property, IsFinite (B.inclusion.map U.obj.hom) ∧
-        Nonempty (F ≅ (Sheaf.sheafifiedYoneda (SmallEtale.topology B X.obj X.property)).obj U)
+          Nonempty (((AlgebraicGeometry.smallEtaleBaseChange B (Y i).obj.hom).sheafPullback (Type (u + 1))
+              (AlgebraicGeometry.SmallEtale.topology B X.obj X.property)
+              (AlgebraicGeometry.SmallEtale.topology B (Y i).obj.left.obj (Y i).obj.left.property)).obj F ≅
+            (CategoryTheory.Sheaf.sheafifiedYoneda
+              (AlgebraicGeometry.SmallEtale.topology B (Y i).obj.left.obj (Y i).obj.left.property)).obj U)) →
+      ∃ U : AlgebraicGeometry.SmallEtale B X.obj X.property, IsFinite (B.inclusion.map U.obj.hom) ∧
+        Nonempty (F ≅ (CategoryTheory.Sheaf.sheafifiedYoneda (AlgebraicGeometry.SmallEtale.topology B X.obj X.property)).obj U)
 
 /-- If the inverse image of `F` along the structure morphism of an object `V` of the small étale
 site of `X` is represented by an object `U` of the small étale site of `V` with finite structure
@@ -130,29 +130,29 @@ morphism, then the restriction of `F` to the localized site at `V` is represente
 the slice `Over V` whose structure morphism is finite étale. -/
 public theorem exists_sliceRepresentative_of_sheafPullback
     (B : AlgebraicGeometry.BigEtaleSite.{u}) (X : B.Scheme)
-    (F : Sheaf (SmallEtale.topology B X.obj X.property) (Type (u + 1)))
-    (V : SmallEtale B X.obj X.property)
-    (h : ∃ U : SmallEtale B V.obj.left.obj V.obj.left.property,
+    (F : Sheaf (AlgebraicGeometry.SmallEtale.topology B X.obj X.property) (Type (u + 1)))
+    (V : AlgebraicGeometry.SmallEtale B X.obj X.property)
+    (h : ∃ U : AlgebraicGeometry.SmallEtale B V.obj.left.obj V.obj.left.property,
       IsFinite (B.inclusion.map U.obj.hom) ∧
-        Nonempty (((smallEtaleBaseChange B V.obj.hom).sheafPullback (Type (u + 1))
-            (SmallEtale.topology B X.obj X.property)
-            (SmallEtale.topology B V.obj.left.obj V.obj.left.property)).obj F ≅
-          (Sheaf.sheafifiedYoneda
-            (SmallEtale.topology B V.obj.left.obj V.obj.left.property)).obj U)) :
+        Nonempty (((AlgebraicGeometry.smallEtaleBaseChange B V.obj.hom).sheafPullback (Type (u + 1))
+            (AlgebraicGeometry.SmallEtale.topology B X.obj X.property)
+            (AlgebraicGeometry.SmallEtale.topology B V.obj.left.obj V.obj.left.property)).obj F ≅
+          (CategoryTheory.Sheaf.sheafifiedYoneda
+            (AlgebraicGeometry.SmallEtale.topology B V.obj.left.obj V.obj.left.property)).obj U)) :
     ∃ A : Over V,
-      IsFinite ((smallEtaleToOver B X).map A.hom).left ∧
-        Etale ((smallEtaleToOver B X).map A.hom).left ∧
+      IsFinite ((AlgebraicGeometry.smallEtaleToOver B X).map A.hom).left ∧
+        Etale ((AlgebraicGeometry.smallEtaleToOver B X).map A.hom).left ∧
         Nonempty (F.over V ≅
-          ((SmallEtale.topology B X.obj X.property).over V).uliftYoneda.{u + 1}.obj A) := by
+          ((AlgebraicGeometry.SmallEtale.topology B X.obj X.property).over V).uliftYoneda.{u + 1}.obj A) := by
   obtain ⟨U, hU, ⟨eU⟩⟩ := h
-  let e := smallEtaleEquivalenceOver B X.obj X.property V
-  let JV := SmallEtale.topology B V.obj.left.obj V.obj.left.property
-  let K := (SmallEtale.topology B X.obj X.property).over V
+  let e := AlgebraicGeometry.smallEtaleEquivalenceOver B X.obj X.property V
+  let JV := AlgebraicGeometry.SmallEtale.topology B V.obj.left.obj V.obj.left.property
+  let K := (AlgebraicGeometry.SmallEtale.topology B X.obj X.property).over V
   let cg := e.sheafCongr JV K (Type (u + 1))
   have hrestr : cg.inverse.obj (F.over V) ≅
-      ((smallEtaleBaseChange B V.obj.hom).sheafPullback (Type (u + 1))
-        (SmallEtale.topology B X.obj X.property) JV).obj F :=
-    ((smallEtaleSheafPullbackIsoPostcompose B X.obj X.property V (Type (u + 1))).app F).symm
+      ((AlgebraicGeometry.smallEtaleBaseChange B V.obj.hom).sheafPullback (Type (u + 1))
+        (AlgebraicGeometry.SmallEtale.topology B X.obj X.property) JV).obj F :=
+    ((AlgebraicGeometry.smallEtaleSheafPullbackIsoPostcompose B X.obj X.property V (Type (u + 1))).app F).symm
   have hy : cg.inverse.obj (K.uliftYoneda.{u + 1}.obj (e.functor.obj U)) ≅
       JV.uliftYoneda.{u + 1}.obj U :=
     (fullyFaithfulSheafToPresheaf _ _).preimageIso (restrictedUliftYonedaIso e.functor U)
@@ -178,14 +178,14 @@ so the statement applies to `B X F` alone. -/
 @[stacks 03RV]
 public theorem isFiniteLocallyConstant_iff_finiteEtaleRepresentable_of_descent
     (B : AlgebraicGeometry.BigEtaleSite.{u}) (X : B.Scheme)
-    (F : Sheaf (SmallEtale.topology B X.obj X.property) (Type (u + 1)))
+    (F : Sheaf (AlgebraicGeometry.SmallEtale.topology B X.obj X.property) (Type (u + 1)))
     (hdesc : EtaleDescentForFiniteEtaleRepresentability B :=
       etaleDescentForFiniteEtaleRepresentability B) :
-    Stacks.ConstantSheaf.IsFiniteLocallyConstant (SmallEtale.topology B X.obj X.property) F ↔
-      ∃ U : SmallEtale B X.obj X.property,
+    Stacks.ConstantSheaf.IsFiniteLocallyConstant (AlgebraicGeometry.SmallEtale.topology B X.obj X.property) F ↔
+      ∃ U : AlgebraicGeometry.SmallEtale B X.obj X.property,
         IsFinite (B.inclusion.map U.obj.hom) ∧
           Nonempty (F ≅
-            (Sheaf.sheafifiedYoneda (SmallEtale.topology B X.obj X.property)).obj U) := by
+            (CategoryTheory.Sheaf.sheafifiedYoneda (AlgebraicGeometry.SmallEtale.topology B X.obj X.property)).obj U) := by
   refine ⟨fun hF ↦ ?_, isFiniteLocallyConstant_of_finiteEtaleRepresentable B X F⟩
   obtain ⟨I, Y, f, hcov, hrep⟩ := exists_cover_finiteEtaleRepresentable_final B X F
   exact hdesc X F I Y f hcov hrep

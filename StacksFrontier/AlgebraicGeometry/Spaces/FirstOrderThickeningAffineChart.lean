@@ -38,15 +38,17 @@ fibre-product squares the computation reads off it.
 * [Stacks Project, Tag 03H6](https://stacks.math.columbia.edu/tag/03H6)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe v u
 
 /-! ### The pasting argument -/
 
 namespace CategoryTheory.IsPullback
+open scoped _root_.CategoryTheory.IsPullback
 
 variable {C : Type u} [Category.{v} C]
 
@@ -130,8 +132,9 @@ theorem exists_restrict_of_comp_eq [Limits.HasPullbacks C] {U U₀ R R₀ : C} {
 end CategoryTheory.IsPullback
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-! ### Quasi-compactness, and the chart -/
 
@@ -157,14 +160,14 @@ such that `h_{U₀}` is the fibre product of `c` and of the inclusion `h_{T₀} 
 theorem exists_affineChart_of_isFirstOrderThickening_of_isAffineSpace
     {X : AlgebraicSpaces B S hS} {G : Subfunctor X.obj} (hG : IsFirstOrderThickening B S hS X G)
     {T₀ : BigFppfOver B S hS} (e : G.toFunctor ≅ yoneda.obj T₀)
-    (hT₀ : IsAffine ((BigFppfOver.toScheme B S hS).obj T₀)) :
+    (hT₀ : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj T₀)) :
     ∃ (U : BigFppfOver B S hS) (c : yoneda.obj U ⟶ X.obj) (U₀ : BigFppfOver B S hS)
       (k : U₀ ⟶ U) (u₀ : U₀ ⟶ T₀),
-      IsAffine ((BigFppfOver.toScheme B S hS).obj U) ∧
-      (MorphismProperty.inverseImage (@Surjective.{u} : MorphismProperty Scheme.{u})
+      AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj U) ∧
+      (MorphismProperty.inverseImage (@AlgebraicGeometry.Surjective.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
         (BigFppfOver.toScheme B S hS)).presheaf c ∧
       IsEtale B S hS c ∧
-      IsAffine ((BigFppfOver.toScheme B S hS).obj U₀) ∧
+      AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj U₀) ∧
       IsSquareZeroClosedImmersion B S hS k ∧
       IsEtale B S hS (yoneda.map u₀) ∧
       IsPullback (yoneda.map k) (yoneda.map u₀) c (e.inv ≫ G.ι) := by
@@ -196,12 +199,12 @@ theorem exists_restrictedKernelPair (h₀ : IsPullback (yoneda.map k) (yoneda.ma
     (hR : IsPullback (yoneda.map t) (yoneda.map s) c c) :
     ∃ (R₀ : BigFppfOver B S hS) (j : R₀ ⟶ R) (b a : R₀ ⟶ U₀),
       IsPullback j b t k ∧ IsPullback j a s k ∧ IsPullback b a u₀ u₀ := by
-  obtain ⟨a', h1, h2, h3, h4⟩ := IsPullback.exists_kernelPair_restrict h₀ hR
+  obtain ⟨a', h1, h2, h3, h4⟩ := CategoryTheory.IsPullback.exists_kernelPair_restrict h₀ hR
     ((IsPullback.of_hasPullback t k).map yoneda)
-  set a : pullback t k ⟶ U₀ := yoneda.preimage a' with ha
+  set a : Limits.pullback t k ⟶ U₀ := yoneda.preimage a' with ha
   have hya : yoneda.map a = a' := Functor.map_preimage _ _
   rw [← hya] at h3 h4
-  exact ⟨pullback t k, pullback.fst t k, pullback.snd t k, a, IsPullback.of_hasPullback t k,
+  exact ⟨Limits.pullback t k, pullback.fst t k, pullback.snd t k, a, IsPullback.of_hasPullback t k,
     h4.of_map_of_faithful yoneda, h3.of_map_of_faithful yoneda⟩
 
 /-- **The composition of the kernel pair.** For a kernel pair `t, s : R ⟶ U` of `c` and the
@@ -209,7 +212,7 @@ fibre product `R ×_{s, U, t} R` with its two projections `e₀, e₂`, there is
 `m : R ×_{s, U, t} R ⟶ R`, the composition of the groupoid, with `m ≫ t = e₀ ≫ t` and
 `m ≫ s = e₂ ≫ s`. -/
 theorem exists_kernelPair_comp (hR : IsPullback (yoneda.map t) (yoneda.map s) c c) :
-    ∃ m : pullback s t ⟶ R, m ≫ t = pullback.fst s t ≫ t ∧ m ≫ s = pullback.snd s t ≫ s := by
+    ∃ m : Limits.pullback s t ⟶ R, m ≫ t = pullback.fst s t ≫ t ∧ m ≫ s = pullback.snd s t ≫ s := by
   have hw : yoneda.map (pullback.fst s t ≫ t) ≫ c = yoneda.map (pullback.snd s t ≫ s) ≫ c := by
     simp only [Functor.map_comp, Category.assoc, hR.w]
     rw [← Category.assoc, ← Functor.map_comp, pullback.condition, Functor.map_comp,
@@ -222,3 +225,4 @@ end KernelPair
 end AlgebraicGeometry.Space
 
 end
+end Stacks

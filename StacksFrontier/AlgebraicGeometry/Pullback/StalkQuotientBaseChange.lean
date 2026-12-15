@@ -74,6 +74,7 @@ of `Spec D`.
   needs the resulting comparison of truncated local rings of two base changes
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits IsLocalRing
@@ -83,6 +84,7 @@ open scoped TensorProduct
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- The quotient of a local ring by an ideal inside the maximal ideal is local. -/
 private theorem isLocalRing_quotient_of_le_maximalIdeal {R : Type u} [CommRing R] [IsLocalRing R]
@@ -182,21 +184,21 @@ a point over the closed point.** The structure map has `Spec` the composite
 contraction of the maximal ideal of `𝒪_{Y, p}` along it is the image of the closed point of
 `Spec 𝒪_{Y, p}`, which is `p`, hence the closed point of `Spec D`. -/
 theorem isLocalHom_algebraMap_stalk_of_eq_closedPoint (D : Type u) [CommRing D] [IsLocalRing D]
-    (Y : Scheme.{u}) (f : Y ⟶ Spec (.of D)) (p : Y) (hp : f p = IsLocalRing.closedPoint D) :
+    (Y : AlgebraicGeometry.Scheme.{u}) (f : Y ⟶ AlgebraicGeometry.Spec (.of D)) (p : Y) (hp : f p = IsLocalRing.closedPoint D) :
     letI : Algebra D (Y.presheaf.stalk p) :=
-      ((Scheme.ΓSpecIso (.of D)).inv ≫ f.appTop ≫
+      ((AlgebraicGeometry.Scheme.ΓSpecIso (.of D)).inv ≫ f.appTop ≫
         Y.presheaf.germ ⊤ p trivial).hom.toAlgebra
     IsLocalHom (algebraMap D (Y.presheaf.stalk p)) := by
   let : Algebra D (Y.presheaf.stalk p) :=
-    ((Scheme.ΓSpecIso (.of D)).inv ≫ f.appTop ≫ Y.presheaf.germ ⊤ p trivial).hom.toAlgebra
+    ((AlgebraicGeometry.Scheme.ΓSpecIso (.of D)).inv ≫ f.appTop ≫ Y.presheaf.germ ⊤ p trivial).hom.toAlgebra
   rw [IsLocalRing.isLocalHom_iff_comap_closedPoint]
-  have hspec : Spec.map (CommRingCat.ofHom (algebraMap D (Y.presheaf.stalk p))) =
+  have hspec : AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap D (Y.presheaf.stalk p))) =
       Y.fromSpecStalk p ≫ f := specMap_stalkStructureMap f p
-  have hpt : (Spec.map (CommRingCat.ofHom (algebraMap D (Y.presheaf.stalk p))))
+  have hpt : (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap D (Y.presheaf.stalk p))))
       (IsLocalRing.closedPoint (Y.presheaf.stalk p)) = IsLocalRing.closedPoint D := by
     rw [hspec]
     change f (Y.fromSpecStalk p (IsLocalRing.closedPoint (Y.presheaf.stalk p))) = _
-    rw [Scheme.fromSpecStalk_closedPoint]
+    rw [AlgebraicGeometry.Scheme.fromSpecStalk_closedPoint]
     exact hp
   exact hpt
 
@@ -217,44 +219,44 @@ changes nothing. -/
 theorem exists_ringEquiv_stalk_pullback_of_surjective
     (D Λ : Type u) [CommRing D] [CommRing Λ] [Algebra D Λ]
     (hsurj : Function.Surjective (algebraMap D Λ))
-    (Y : Scheme.{u}) (f : Y ⟶ Spec (.of D))
-    (q : Spec (CommRingCat.of Λ) ⟶ Spec (CommRingCat.of D))
-    (hq : q = Spec.map (CommRingCat.ofHom (algebraMap D Λ)))
-    (w : (pullback f q : Scheme.{u})) :
+    (Y : AlgebraicGeometry.Scheme.{u}) (f : Y ⟶ AlgebraicGeometry.Spec (.of D))
+    (q : AlgebraicGeometry.Spec (CommRingCat.of Λ) ⟶ AlgebraicGeometry.Spec (CommRingCat.of D))
+    (hq : q = AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap D Λ)))
+    (w : (pullback f q : AlgebraicGeometry.Scheme.{u})) :
     letI : Algebra D (Y.presheaf.stalk (pullback.fst f q w)) :=
-      ((Scheme.ΓSpecIso (.of D)).inv ≫ f.appTop ≫
+      ((AlgebraicGeometry.Scheme.ΓSpecIso (.of D)).inv ≫ f.appTop ≫
         Y.presheaf.germ ⊤ (pullback.fst f q w) trivial).hom.toAlgebra
     (RingHom.ker (algebraMap D Λ)).map
         (algebraMap D (Y.presheaf.stalk (pullback.fst f q w))) ≤
         maximalIdeal (Y.presheaf.stalk (pullback.fst f q w)) →
     ∃ e : (Y.presheaf.stalk (pullback.fst f q w) ⧸ (RingHom.ker (algebraMap D Λ)).map
         (algebraMap D (Y.presheaf.stalk (pullback.fst f q w)))) ≃+*
-        (pullback f q : Scheme.{u}).presheaf.stalk w,
+        (pullback f q : AlgebraicGeometry.Scheme.{u}).presheaf.stalk w,
       ∀ b : Y.presheaf.stalk (pullback.fst f q w),
         e (Ideal.Quotient.mk _ b) = ((pullback.fst f q).stalkMap w).hom b := by
   subst hq
   intro hI
   let : Algebra D (Y.presheaf.stalk
-      (pullback.fst f (Spec.map (CommRingCat.ofHom (algebraMap D Λ))) w)) :=
-    ((Scheme.ΓSpecIso (.of D)).inv ≫ f.appTop ≫ Y.presheaf.germ ⊤
-      (pullback.fst f (Spec.map (CommRingCat.ofHom (algebraMap D Λ))) w)
+      (pullback.fst f (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap D Λ))) w)) :=
+    ((AlgebraicGeometry.Scheme.ΓSpecIso (.of D)).inv ≫ f.appTop ≫ Y.presheaf.germ ⊤
+      (pullback.fst f (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap D Λ))) w)
       trivial).hom.toAlgebra
   obtain ⟨ψ, hleft, -, hloc⟩ :=
     exists_isLocalization_atPrime_stalk_tensorProduct D Λ Y f w
   let : Algebra (Y.presheaf.stalk
-      (pullback.fst f (Spec.map (CommRingCat.ofHom (algebraMap D Λ))) w) ⊗[D] Λ)
-      ((pullback f (Spec.map (CommRingCat.ofHom (algebraMap D Λ)))
-        : Scheme.{u}).presheaf.stalk w) := ψ.toAlgebra
+      (pullback.fst f (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap D Λ))) w) ⊗[D] Λ)
+      ((pullback f (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap D Λ)))
+        : AlgebraicGeometry.Scheme.{u}).presheaf.stalk w) := ψ.toAlgebra
   have : IsLocalization (Ideal.comap ψ (maximalIdeal
-      ((pullback f (Spec.map (CommRingCat.ofHom (algebraMap D Λ)))
-        : Scheme.{u}).presheaf.stalk w))).primeCompl
-      ((pullback f (Spec.map (CommRingCat.ofHom (algebraMap D Λ)))
-        : Scheme.{u}).presheaf.stalk w) := hloc
+      ((pullback f (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap D Λ)))
+        : AlgebraicGeometry.Scheme.{u}).presheaf.stalk w))).primeCompl
+      ((pullback f (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap D Λ)))
+        : AlgebraicGeometry.Scheme.{u}).presheaf.stalk w) := hloc
   have : IsLocalHom ((pullback.fst f
-      (Spec.map (CommRingCat.ofHom (algebraMap D Λ)))).stalkMap w).hom :=
-    (pullback.fst f (Spec.map (CommRingCat.ofHom (algebraMap D Λ)))).toLRSHom.prop w
+      (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap D Λ)))).stalkMap w).hom :=
+    (pullback.fst f (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap D Λ)))).toLRSHom.prop w
   exact exists_ringEquiv_quotient_of_isLocalization_tensorProduct hsurj
-    ((pullback.fst f (Spec.map (CommRingCat.ofHom (algebraMap D Λ)))).stalkMap w).hom
+    ((pullback.fst f (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap D Λ)))).stalkMap w).hom
     hleft hI
 
 /-- **The truncated local rings of a base change along `Spec Λ ⟶ Spec D` agree with those of the
@@ -271,20 +273,20 @@ truncations; the source is then `𝒪_{Y, p} / 𝔪_p ^ N` by the third isomorph
 theorem exists_ringEquiv_quotient_maximalIdeal_pow_stalk_pullback_of_surjective
     (D Λ : Type u) [CommRing D] [CommRing Λ] [Algebra D Λ]
     (hsurj : Function.Surjective (algebraMap D Λ))
-    (Y : Scheme.{u}) (f : Y ⟶ Spec (.of D))
-    (q : Spec (CommRingCat.of Λ) ⟶ Spec (CommRingCat.of D))
-    (hq : q = Spec.map (CommRingCat.ofHom (algebraMap D Λ)))
-    (w : (pullback f q : Scheme.{u})) (N : ℕ) (hN : 1 ≤ N) :
+    (Y : AlgebraicGeometry.Scheme.{u}) (f : Y ⟶ AlgebraicGeometry.Spec (.of D))
+    (q : AlgebraicGeometry.Spec (CommRingCat.of Λ) ⟶ AlgebraicGeometry.Spec (CommRingCat.of D))
+    (hq : q = AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap D Λ)))
+    (w : (pullback f q : AlgebraicGeometry.Scheme.{u})) (N : ℕ) (hN : 1 ≤ N) :
     letI : Algebra D (Y.presheaf.stalk (pullback.fst f q w)) :=
-      ((Scheme.ΓSpecIso (.of D)).inv ≫ f.appTop ≫
+      ((AlgebraicGeometry.Scheme.ΓSpecIso (.of D)).inv ≫ f.appTop ≫
         Y.presheaf.germ ⊤ (pullback.fst f q w) trivial).hom.toAlgebra
     (RingHom.ker (algebraMap D Λ)).map
         (algebraMap D (Y.presheaf.stalk (pullback.fst f q w))) ≤
         maximalIdeal (Y.presheaf.stalk (pullback.fst f q w)) ^ N →
     ∃ e : (Y.presheaf.stalk (pullback.fst f q w) ⧸
           maximalIdeal (Y.presheaf.stalk (pullback.fst f q w)) ^ N) ≃+*
-        ((pullback f q : Scheme.{u}).presheaf.stalk w ⧸
-          maximalIdeal ((pullback f q : Scheme.{u}).presheaf.stalk w) ^ N),
+        ((pullback f q : AlgebraicGeometry.Scheme.{u}).presheaf.stalk w ⧸
+          maximalIdeal ((pullback f q : AlgebraicGeometry.Scheme.{u}).presheaf.stalk w) ^ N),
       ∀ b : Y.presheaf.stalk (pullback.fst f q w),
         e (Ideal.Quotient.mk _ b) =
           Ideal.Quotient.mk _ (((pullback.fst f q).stalkMap w).hom b) := by
@@ -299,3 +301,4 @@ theorem exists_ringEquiv_quotient_maximalIdeal_pow_stalk_pullback_of_surjective
 end AlgebraicGeometry
 
 end
+end Stacks

@@ -68,15 +68,17 @@ them.
 * [Stacks Project, Tag 0728](https://stacks.math.columbia.edu/tag/0728)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u v
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (G : Type v) [Group G] [Small.{u} G] (B : BigFppfSite.{u}) (S : Scheme.{u})
+variable (G : Type v) [Group G] [Small.{u} G] (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u})
   (hS : B.Contains S) (V : BigFppfOver B S hS)
   (hR : B.Contains (actionRelationScheme (underlyingOver B hS V) G).left)
 
@@ -309,3 +311,4 @@ theorem actionQuotientDesc_unique
 end AlgebraicGeometry.Space
 
 end
+end Stacks

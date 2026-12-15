@@ -124,26 +124,26 @@ restrictions of the differentials of the functions on that affine open.** The fu
 fraction `b / t` with `b` and `t` functions on the affine open and `t` a power of the one cutting
 out the basic open, where it is invertible; the Leibniz rule turns `t • d(b/t)` into
 `d b - (b/t) • d t`, and dividing by the unit `t` is what the statement says. -/
-theorem range_universalDSections_basicOpen_le_span {U : X.Opens} (hU : IsAffineOpen U)
+theorem _root_.Stacks.AlgebraicGeometry.Scheme.Hom.range_universalDSections_basicOpen_le_span {U : X.Opens} (hU : IsAffineOpen U)
     (a : Γ(X, U)) :
-    Set.range (universalDSections f (X.basicOpen a)) ⊆
+    Set.range (Stacks.AlgebraicGeometry.Scheme.Hom.universalDSections f (X.basicOpen a)) ⊆
       Submodule.span Γ(X, X.basicOpen a)
-        ((relativeDifferentials f).presheaf.map (homOfLE (X.basicOpen_le a)).op ''
-          Set.range (universalDSections f U)) := by
+        ((Stacks.AlgebraicGeometry.Scheme.Hom.relativeDifferentials f).presheaf.map (homOfLE (X.basicOpen_le a)).op ''
+          Set.range (Stacks.AlgebraicGeometry.Scheme.Hom.universalDSections f U)) := by
   have := hU.isLocalization_basicOpen a
   set Q := Submodule.span Γ(X, X.basicOpen a)
-    ((relativeDifferentials f).presheaf.map (homOfLE (X.basicOpen_le a)).op ''
-      Set.range (universalDSections f U)) with hQ
-  have hres : ∀ b : Γ(X, U), universalDSections f (X.basicOpen a)
+    ((Stacks.AlgebraicGeometry.Scheme.Hom.relativeDifferentials f).presheaf.map (homOfLE (X.basicOpen_le a)).op ''
+      Set.range (Stacks.AlgebraicGeometry.Scheme.Hom.universalDSections f U)) with hQ
+  have hres : ∀ b : Γ(X, U), Stacks.AlgebraicGeometry.Scheme.Hom.universalDSections f (X.basicOpen a)
       (algebraMap Γ(X, U) Γ(X, X.basicOpen a) b) ∈ Q := fun b =>
-    Submodule.subset_span ⟨universalDSections f U b, ⟨b, rfl⟩,
-      ((universalRelativeDerivation f).d_map (homOfLE (X.basicOpen_le a)).op b).symm⟩
+    Submodule.subset_span ⟨Stacks.AlgebraicGeometry.Scheme.Hom.universalDSections f U b, ⟨b, rfl⟩,
+      ((Stacks.AlgebraicGeometry.Scheme.Hom.universalRelativeDerivation f).d_map (homOfLE (X.basicOpen_le a)).op b).symm⟩
   rintro - ⟨c, rfl⟩
   obtain ⟨b, t, rfl⟩ : ∃ (b : Γ(X, U)) (t : Submonoid.powers a),
       IsLocalization.mk' Γ(X, X.basicOpen a) b t = c := by
     obtain ⟨⟨b, t⟩, h⟩ := IsLocalization.mk'_surjective (Submonoid.powers a) c
     exact ⟨b, t, h⟩
-  have hleib := (universalRelativeDerivation f).d_mul
+  have hleib := (Stacks.AlgebraicGeometry.Scheme.Hom.universalRelativeDerivation f).d_mul
     (IsLocalization.mk' Γ(X, X.basicOpen a) b t)
     (algebraMap Γ(X, U) Γ(X, X.basicOpen a) (t : Γ(X, U)))
   have hspec : IsLocalization.mk' Γ(X, X.basicOpen a) b t *
@@ -151,26 +151,26 @@ theorem range_universalDSections_basicOpen_le_span {U : X.Opens} (hU : IsAffineO
       algebraMap Γ(X, U) Γ(X, X.basicOpen a) b :=
     IsLocalization.mk'_spec Γ(X, X.basicOpen a) b t
   have hsum : IsLocalization.mk' Γ(X, X.basicOpen a) b t •
-        universalDSections f (X.basicOpen a)
+        Stacks.AlgebraicGeometry.Scheme.Hom.universalDSections f (X.basicOpen a)
           (algebraMap Γ(X, U) Γ(X, X.basicOpen a) (t : Γ(X, U))) +
       algebraMap Γ(X, U) Γ(X, X.basicOpen a) (t : Γ(X, U)) •
-        universalDSections f (X.basicOpen a)
+        Stacks.AlgebraicGeometry.Scheme.Hom.universalDSections f (X.basicOpen a)
           (IsLocalization.mk' Γ(X, X.basicOpen a) b t) =
-      universalDSections f (X.basicOpen a)
+      Stacks.AlgebraicGeometry.Scheme.Hom.universalDSections f (X.basicOpen a)
         (algebraMap Γ(X, U) Γ(X, X.basicOpen a) b) :=
-    hleib.symm.trans (congrArg (fun z => universalDSections f (X.basicOpen a) z) hspec)
+    hleib.symm.trans (congrArg (fun z => Stacks.AlgebraicGeometry.Scheme.Hom.universalDSections f (X.basicOpen a) z) hspec)
   have hmem : (algebraMap Γ(X, U) Γ(X, X.basicOpen a) (t : Γ(X, U))) •
-      universalDSections f (X.basicOpen a)
+      Stacks.AlgebraicGeometry.Scheme.Hom.universalDSections f (X.basicOpen a)
         (IsLocalization.mk' Γ(X, X.basicOpen a) b t) ∈ Q := by
     rw [eq_sub_of_add_eq' hsum]
     exact Submodule.sub_mem Q (hres b)
       (Submodule.smul_mem Q _ (hres (t : Γ(X, U))))
   obtain ⟨u, hu⟩ := IsLocalization.map_units (M := Submonoid.powers a)
     Γ(X, X.basicOpen a) t
-  have hunit : universalDSections f (X.basicOpen a)
+  have hunit : Stacks.AlgebraicGeometry.Scheme.Hom.universalDSections f (X.basicOpen a)
         (IsLocalization.mk' Γ(X, X.basicOpen a) b t) =
       ((u⁻¹ : Γ(X, X.basicOpen a)ˣ) : Γ(X, X.basicOpen a)) •
-        ((u : Γ(X, X.basicOpen a)) • universalDSections f (X.basicOpen a)
+        ((u : Γ(X, X.basicOpen a)) • Stacks.AlgebraicGeometry.Scheme.Hom.universalDSections f (X.basicOpen a)
           (IsLocalization.mk' Γ(X, X.basicOpen a) b t)) := by
     rw [smul_smul, u.inv_mul, one_smul]
   rw [hunit, hu]
@@ -185,11 +185,11 @@ fractions of functions on `U` by
 `AlgebraicGeometry.Scheme.Hom.range_universalDSections_basicOpen_le_span`. Membership in the
 span is then recovered from the basic opens because `Ω_{X/S}` is quasi-coherent, so the span
 localizes. -/
-theorem span_range_universalDSections_eq_top_of_isAffineOpen {U : X.Opens}
+theorem _root_.Stacks.AlgebraicGeometry.Scheme.Hom.span_range_universalDSections_eq_top_of_isAffineOpen {U : X.Opens}
     (hU : IsAffineOpen U) :
-    Submodule.span Γ(X, U) (Set.range (universalDSections f U)) = ⊤ := by
-  have : (relativeDifferentials f).IsQuasicoherent := isQuasicoherent_relativeDifferentials f
-  set P := Submodule.span Γ(X, U) (Set.range (universalDSections f U)) with hP
+    Submodule.span Γ(X, U) (Set.range (Stacks.AlgebraicGeometry.Scheme.Hom.universalDSections f U)) = ⊤ := by
+  have : (Stacks.AlgebraicGeometry.Scheme.Hom.relativeDifferentials f).IsQuasicoherent := Stacks.AlgebraicGeometry.Scheme.Hom.isQuasicoherent_relativeDifferentials f
+  set P := Submodule.span Γ(X, U) (Set.range (Stacks.AlgebraicGeometry.Scheme.Hom.universalDSections f U)) with hP
   set s : Set Γ(X, U) := {a | ∃ V : S.Opens, IsAffineOpen V ∧ X.basicOpen a ≤ f ⁻¹ᵁ V} with hs
   have hspan : Ideal.span s = ⊤ := by
     rw [← hU.self_le_iSup_basicOpen_iff]
@@ -200,40 +200,40 @@ theorem span_range_universalDSections_eq_top_of_isAffineOpen {U : X.Opens}
       (⟨z, show z ∈ f ⁻¹ᵁ V from hzV⟩ : (f ⁻¹ᵁ V)) hz
     exact Opens.mem_iSup.mpr ⟨⟨a, V, hV, ha1⟩, ha2⟩
   refine Submodule.eq_top_iff'.mpr fun x => ?_
-  let _i₁ : ∀ r : s, Module Γ(X, U) Γ(relativeDifferentials f, X.basicOpen (r : Γ(X, U))) :=
-    fun r => moduleOfLE (relativeDifferentials f) (X.basicOpen_le _)
+  let _i₁ : ∀ r : s, Module Γ(X, U) Γ(Stacks.AlgebraicGeometry.Scheme.Hom.relativeDifferentials f, X.basicOpen (r : Γ(X, U))) :=
+    fun r => moduleOfLE (Stacks.AlgebraicGeometry.Scheme.Hom.relativeDifferentials f) (X.basicOpen_le _)
   let _i₃ : ∀ r : s, IsScalarTower Γ(X, U) Γ(X, X.basicOpen (r : Γ(X, U)))
-      Γ(relativeDifferentials f, X.basicOpen (r : Γ(X, U))) :=
-    fun r => isScalarTowerOfLE (relativeDifferentials f) (X.basicOpen_le _)
+      Γ(Stacks.AlgebraicGeometry.Scheme.Hom.relativeDifferentials f, X.basicOpen (r : Γ(X, U))) :=
+    fun r => isScalarTowerOfLE (Stacks.AlgebraicGeometry.Scheme.Hom.relativeDifferentials f) (X.basicOpen_le _)
   let _i₄ : ∀ r : s, IsLocalization.Away (r : Γ(X, U)) Γ(X, X.basicOpen (r : Γ(X, U))) :=
     fun r => hU.isLocalization_basicOpen _
   let _i₂ : ∀ r : s, IsLocalizedModule.Away (r : Γ(X, U))
-      (restrictₗ (relativeDifferentials f) (X.basicOpen_le (r : Γ(X, U)))) :=
-    fun r => isLocalizedModule_restrictₗ (relativeDifferentials f) hU _ rfl _
+      (restrictₗ (Stacks.AlgebraicGeometry.Scheme.Hom.relativeDifferentials f) (X.basicOpen_le (r : Γ(X, U)))) :=
+    fun r => isLocalizedModule_restrictₗ (Stacks.AlgebraicGeometry.Scheme.Hom.relativeDifferentials f) hU _ rfl _
   refine Submodule.mem_of_isLocalized_span s hspan
-    (fun r => Γ(relativeDifferentials f, X.basicOpen (r : Γ(X, U))))
-    (fun r => restrictₗ (relativeDifferentials f) (X.basicOpen_le (r : Γ(X, U)))) fun r => ?_
+    (fun r => Γ(Stacks.AlgebraicGeometry.Scheme.Hom.relativeDifferentials f, X.basicOpen (r : Γ(X, U))))
+    (fun r => restrictₗ (Stacks.AlgebraicGeometry.Scheme.Hom.relativeDifferentials f) (X.basicOpen_le (r : Γ(X, U)))) fun r => ?_
   have key : Submodule.localized₀ (Submonoid.powers (r : Γ(X, U)))
-        (restrictₗ (relativeDifferentials f) (X.basicOpen_le (r : Γ(X, U)))) P =
+        (restrictₗ (Stacks.AlgebraicGeometry.Scheme.Hom.relativeDifferentials f) (X.basicOpen_le (r : Γ(X, U)))) P =
       (Submodule.span Γ(X, X.basicOpen (r : Γ(X, U)))
-        (restrictₗ (relativeDifferentials f) (X.basicOpen_le (r : Γ(X, U))) ''
-          (P : Set Γ(relativeDifferentials f, U)))).restrictScalars Γ(X, U) := by
+        (restrictₗ (Stacks.AlgebraicGeometry.Scheme.Hom.relativeDifferentials f) (X.basicOpen_le (r : Γ(X, U))) ''
+          (P : Set Γ(Stacks.AlgebraicGeometry.Scheme.Hom.relativeDifferentials f, U)))).restrictScalars Γ(X, U) := by
     rw [← Submodule.restrictScalars_localized' Γ(X, X.basicOpen (r : Γ(X, U))),
       Submodule.localized'_eq_span]
   rw [key, Submodule.restrictScalars_mem]
   obtain ⟨V, hV, hVle⟩ := r.property
-  have himg : (restrictₗ (relativeDifferentials f) (X.basicOpen_le (r : Γ(X, U))) ''
-        (P : Set Γ(relativeDifferentials f, U))) =
-      (relativeDifferentials f).presheaf.map (homOfLE (X.basicOpen_le (r : Γ(X, U)))).op ''
-        (P : Set Γ(relativeDifferentials f, U)) := rfl
+  have himg : (restrictₗ (Stacks.AlgebraicGeometry.Scheme.Hom.relativeDifferentials f) (X.basicOpen_le (r : Γ(X, U))) ''
+        (P : Set Γ(Stacks.AlgebraicGeometry.Scheme.Hom.relativeDifferentials f, U))) =
+      (Stacks.AlgebraicGeometry.Scheme.Hom.relativeDifferentials f).presheaf.map (homOfLE (X.basicOpen_le (r : Γ(X, U)))).op ''
+        (P : Set Γ(Stacks.AlgebraicGeometry.Scheme.Hom.relativeDifferentials f, U)) := rfl
   have htop : Submodule.span Γ(X, X.basicOpen (r : Γ(X, U)))
-      ((relativeDifferentials f).presheaf.map (homOfLE (X.basicOpen_le (r : Γ(X, U)))).op ''
-        Set.range (universalDSections f U)) = ⊤ := by
+      ((Stacks.AlgebraicGeometry.Scheme.Hom.relativeDifferentials f).presheaf.map (homOfLE (X.basicOpen_le (r : Γ(X, U)))).op ''
+        Set.range (Stacks.AlgebraicGeometry.Scheme.Hom.universalDSections f U)) = ⊤ := by
     refine top_le_iff.mp ?_
-    rw [← span_range_universalDSections_eq_top f (hU.basicOpen _) hV hVle]
-    exact Submodule.span_le.mpr (range_universalDSections_basicOpen_le_span f hU _)
-  rw [himg, span_image_span (relativeDifferentials f) (X.basicOpen_le (r : Γ(X, U)))
-    (Set.range (universalDSections f U)), htop]
+    rw [← Stacks.AlgebraicGeometry.Scheme.Hom.span_range_universalDSections_eq_top f (hU.basicOpen _) hV hVle]
+    exact Submodule.span_le.mpr (Stacks.AlgebraicGeometry.Scheme.Hom.range_universalDSections_basicOpen_le_span f hU _)
+  rw [himg, span_image_span (Stacks.AlgebraicGeometry.Scheme.Hom.relativeDifferentials f) (X.basicOpen_le (r : Γ(X, U)))
+    (Set.range (Stacks.AlgebraicGeometry.Scheme.Hom.universalDSections f U)), htop]
   trivial
 
 /-- **Over a nested pair of affine charts the sections of `Ω_{X/S}` over the smaller one are
@@ -242,18 +242,18 @@ differentials of the functions on the bigger chart span there, by
 `AlgebraicGeometry.Scheme.Hom.span_range_universalDSections_eq_top`, and the restrictions of the
 sections over the bigger chart span over the smaller one, `Ω_{X/S}` being quasi-coherent; the two
 compose because restricting a span and spanning again is spanning the restricted generators. -/
-theorem span_image_range_universalDSections_eq_top {U W : X.Opens}
+theorem _root_.Stacks.AlgebraicGeometry.Scheme.Hom.span_image_range_universalDSections_eq_top {U W : X.Opens}
     (hU : IsAffineOpen U) (hW : IsAffineOpen W) (hWU : W ≤ U) :
     Submodule.span Γ(X, W)
-        ((relativeDifferentials f).presheaf.map (homOfLE hWU).op ''
-          Set.range (universalDSections f U)) = ⊤ := by
-  have : (relativeDifferentials f).IsQuasicoherent := isQuasicoherent_relativeDifferentials f
-  rw [← Stacks.AlgebraicGeometry.GabberColimit.span_image_span (relativeDifferentials f) hWU
-      (Set.range (universalDSections f U)),
-    span_range_universalDSections_eq_top_of_isAffineOpen f hU, Submodule.top_coe,
+        ((Stacks.AlgebraicGeometry.Scheme.Hom.relativeDifferentials f).presheaf.map (homOfLE hWU).op ''
+          Set.range (Stacks.AlgebraicGeometry.Scheme.Hom.universalDSections f U)) = ⊤ := by
+  have : (Stacks.AlgebraicGeometry.Scheme.Hom.relativeDifferentials f).IsQuasicoherent := Stacks.AlgebraicGeometry.Scheme.Hom.isQuasicoherent_relativeDifferentials f
+  rw [← Stacks.AlgebraicGeometry.GabberColimit.span_image_span (Stacks.AlgebraicGeometry.Scheme.Hom.relativeDifferentials f) hWU
+      (Set.range (Stacks.AlgebraicGeometry.Scheme.Hom.universalDSections f U)),
+    Stacks.AlgebraicGeometry.Scheme.Hom.span_range_universalDSections_eq_top_of_isAffineOpen f hU, Submodule.top_coe,
     Set.image_univ]
   exact Stacks.AlgebraicGeometry.GabberColimit.span_range_restrict_eq_top
-    (relativeDifferentials f) hU hW hWU
+    (Stacks.AlgebraicGeometry.Scheme.Hom.relativeDifferentials f) hU hW hWU
 
 end AlgebraicGeometry.Scheme.Hom
 
@@ -275,21 +275,21 @@ theorem Situation.laurentSpectrumToBase_comp_f :
 pullback-pushforward adjunction is the map
 `AlgebraicGeometry.Scheme.Hom.relativeDifferentialsMap` of the square above. -/
 def Situation.laurentDifferentialsPushHom :
-    Scheme.Hom.relativeDifferentials D.f ⟶
+    AlgebraicGeometry.Scheme.Hom.relativeDifferentials D.f ⟶
       (Scheme.Modules.pushforward D.laurentSpectrumToBase).obj
-        (Scheme.Hom.relativeDifferentials D.laurentToBase) :=
+        (AlgebraicGeometry.Scheme.Hom.relativeDifferentials D.laurentToBase) :=
   (Scheme.Modules.pullbackPushforwardAdjunction D.laurentSpectrumToBase).homEquiv _ _
-    (Scheme.Hom.relativeDifferentialsMap D.laurentSpectrumToBase D.f D.laurentToBase (𝟙 D.S)
+    (AlgebraicGeometry.Scheme.Hom.relativeDifferentialsMap D.laurentSpectrumToBase D.f D.laurentToBase (𝟙 D.S)
       D.laurentSpectrumToBase_comp_f)
 
 /-- **The adjoint carries the differential of a function on `X` to the differential of its
 pullback to `L^⋆`.** -/
 theorem Situation.laurentDifferentialsPushHom_d (U : D.X.Opens) (a : Γ(D.X, U)) :
     (D.laurentDifferentialsPushHom.val.app (op U)).hom
-        (Scheme.Hom.universalDSections D.f U a) =
-      Scheme.Hom.universalDSections D.laurentToBase (D.laurentSpectrumToBase ⁻¹ᵁ U)
+        (AlgebraicGeometry.Scheme.Hom.universalDSections D.f U a) =
+      AlgebraicGeometry.Scheme.Hom.universalDSections D.laurentToBase (D.laurentSpectrumToBase ⁻¹ᵁ U)
         ((D.laurentSpectrumToBase.app U).hom a) :=
-  Scheme.Hom.relativeDifferentialsMap_app_d (𝟙 D.S) D.laurentSpectrumToBase_comp_f U a
+  AlgebraicGeometry.Scheme.Hom.relativeDifferentialsMap_app_d (𝟙 D.S) D.laurentSpectrumToBase_comp_f U a
 
 /-- **The differential of a function pulled back from the smaller chart is a
 `Γ(X, W)`-combination of restrictions of differentials of functions pulled back from the bigger
@@ -298,21 +298,21 @@ one.** The combination is found on `X`, where
 along the adjoint, which is a morphism of sheaves and so commutes with the restrictions. -/
 theorem Situation.laurentPushDifferential_mem_span (U W : D.X.affineOpens)
     (hWU : W.val ≤ U.val) (r : Γ(D.X, W.val)) :
-    Scheme.Modules.sectionsLinearMap D.laurentDifferentialsPushHom W.val
-        (Scheme.Hom.universalDSections D.f W.val r) ∈
+    AlgebraicGeometry.Scheme.Modules.sectionsLinearMap D.laurentDifferentialsPushHom W.val
+        (AlgebraicGeometry.Scheme.Hom.universalDSections D.f W.val r) ∈
       Submodule.span Γ(D.X, W.val)
         (((Scheme.Modules.pushforward D.laurentSpectrumToBase).obj
-            (Scheme.Hom.relativeDifferentials D.laurentToBase)).presheaf.map (homOfLE hWU).op ''
+            (AlgebraicGeometry.Scheme.Hom.relativeDifferentials D.laurentToBase)).presheaf.map (homOfLE hWU).op ''
           Set.range (fun a : Γ(D.X, U.val) =>
-            Scheme.Modules.sectionsLinearMap D.laurentDifferentialsPushHom U.val
-              (Scheme.Hom.universalDSections D.f U.val a))) := by
-  have hmem : Scheme.Hom.universalDSections D.f W.val r ∈ Submodule.span Γ(D.X, W.val)
-      ((Scheme.Hom.relativeDifferentials D.f).presheaf.map (homOfLE hWU).op ''
-        Set.range (Scheme.Hom.universalDSections D.f U.val)) := by
-    rw [Scheme.Hom.span_image_range_universalDSections_eq_top D.f U.property W.property hWU]
+            AlgebraicGeometry.Scheme.Modules.sectionsLinearMap D.laurentDifferentialsPushHom U.val
+              (AlgebraicGeometry.Scheme.Hom.universalDSections D.f U.val a))) := by
+  have hmem : AlgebraicGeometry.Scheme.Hom.universalDSections D.f W.val r ∈ Submodule.span Γ(D.X, W.val)
+      ((AlgebraicGeometry.Scheme.Hom.relativeDifferentials D.f).presheaf.map (homOfLE hWU).op ''
+        Set.range (AlgebraicGeometry.Scheme.Hom.universalDSections D.f U.val)) := by
+    rw [AlgebraicGeometry.Scheme.Hom.span_image_range_universalDSections_eq_top D.f U.property W.property hWU]
     trivial
   refine (Submodule.map_span_le
-      (Scheme.Modules.sectionsLinearMap D.laurentDifferentialsPushHom W.val)
+      (AlgebraicGeometry.Scheme.Modules.sectionsLinearMap D.laurentDifferentialsPushHom W.val)
     _ _).mpr ?_ (Submodule.mem_map_of_mem hmem)
   rintro - ⟨y, ⟨a, rfl⟩, rfl⟩
   refine Submodule.subset_span ⟨_, ⟨a, rfl⟩, ?_⟩
@@ -367,18 +367,18 @@ is what makes it `Γ(X, W)`-linear on sections and natural in the open of `X`, w
 carrying a `Γ(X, W)`-span along it asks for. -/
 def Situation.laurentGeneratorPush :
     (Scheme.Modules.pushforward D.laurentSpectrumToBase).obj
-        (Scheme.Hom.relativeDifferentials D.laurentToBase) ⟶ D.gradedAmbient 1 :=
+        (AlgebraicGeometry.Scheme.Hom.relativeDifferentials D.laurentToBase) ⟶ D.gradedAmbient 1 :=
   (Scheme.Modules.pushforward D.laurentSpectrumToBase).map
-    (Scheme.Modules.exteriorGenerator (Scheme.Hom.relativeDifferentials D.laurentToBase))
+    (AlgebraicGeometry.Scheme.Modules.exteriorGenerator (AlgebraicGeometry.Scheme.Hom.relativeDifferentials D.laurentToBase))
 
 /-- **The adjoint of Tag 01UV followed by the pushed-forward generator is the relative de Rham
 differential of the pulled-back function.** The left-hand side is where
 `Situation.laurentPushDifferential_mem_span` puts its elements, and the right-hand side is the
 spelling `Situation.IsHomogeneousLaurentForm` is written in. -/
 theorem Situation.laurentGeneratorPush_pushHom (U : D.X.Opens) (r : Γ(D.X, U)) :
-    Scheme.Modules.sectionsLinearMap D.laurentGeneratorPush U
-        (Scheme.Modules.sectionsLinearMap D.laurentDifferentialsPushHom U
-          (Scheme.Hom.universalDSections D.f U r)) =
+    AlgebraicGeometry.Scheme.Modules.sectionsLinearMap D.laurentGeneratorPush U
+        (AlgebraicGeometry.Scheme.Modules.sectionsLinearMap D.laurentDifferentialsPushHom U
+          (AlgebraicGeometry.Scheme.Hom.universalDSections D.f U r)) =
       (D.laurentDifferential (D.laurentSpectrumToBase ⁻¹ᵁ U)
         (D.laurentPullbackFunction U r) : Γ(D.gradedAmbient 1, U)) :=
   (congrArg (D.laurentGeneratorSections (D.laurentSpectrumToBase ⁻¹ᵁ U))
@@ -401,7 +401,7 @@ theorem Situation.laurentDifferential_pullback_mem_span (U W : D.X.affineOpens)
             (D.laurentDifferential (D.laurentSpectrumToBase ⁻¹ᵁ U.val)
               (D.laurentPullbackFunction U.val a) : Γ(D.gradedAmbient 1, U.val))) := by
   rw [← D.laurentGeneratorPush_pushHom W.val r]
-  refine (Submodule.map_span_le (Scheme.Modules.sectionsLinearMap D.laurentGeneratorPush W.val)
+  refine (Submodule.map_span_le (AlgebraicGeometry.Scheme.Modules.sectionsLinearMap D.laurentGeneratorPush W.val)
     _ _).mpr ?_ (Submodule.mem_map_of_mem (D.laurentPushDifferential_mem_span U W hWU r))
   rintro - ⟨y, ⟨a, rfl⟩, rfl⟩
   refine Submodule.subset_span ⟨_, ⟨a, rfl⟩, ?_⟩

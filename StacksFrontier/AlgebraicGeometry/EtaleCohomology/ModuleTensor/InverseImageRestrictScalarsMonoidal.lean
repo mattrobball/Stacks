@@ -58,49 +58,49 @@ theorem sheafTensorBilinear_tensorDesc {F G H : Sheaf J (ModuleCat.{u + 1} R)}
     (hβ : ∀ {U V : Cᵒᵖ} (f : U ⟶ V) (a : F.obj.obj U) (b : G.obj.obj U),
       H.obj.map f (β U a b) = β V (F.obj.map f a) (G.obj.map f b)) (U : Cᵒᵖ)
     (a : F.obj.obj U) (c : G.obj.obj U) :
-    Sheaf.tensorBilinear (Sheaf.tensorDesc.{u + 1, u, u + 1, 0} β hβ) U a c = β U a c := by
-  rw [Sheaf.tensorBilinear_apply, Sheaf.tensorPresheafComponent_tensorDesc]
+    CategoryTheory.Sheaf.tensorBilinear (CategoryTheory.Sheaf.tensorDesc.{u + 1, u, u + 1, 0} β hβ) U a c = β U a c := by
+  rw [CategoryTheory.Sheaf.tensorBilinear_apply, CategoryTheory.Sheaf.tensorPresheafComponent_tensorDesc]
   rfl
 
 /-- The bilinear components of a composite `b ≫ w` are those of `b` followed by `w`. -/
 theorem sheafTensorBilinear_comp {F G H H' : Sheaf J (ModuleCat.{u + 1} R)} (b : F ⊗ G ⟶ H)
     (w : H ⟶ H') (U : Cᵒᵖ) (a : F.obj.obj U) (c : G.obj.obj U) :
-    Sheaf.tensorBilinear (b ≫ w) U a c = (w.hom.app U).hom (Sheaf.tensorBilinear b U a c) := by
-  rw [Sheaf.tensorBilinear_apply, Sheaf.tensorBilinear_apply, Sheaf.tensorPresheafComponent_comp]
+    CategoryTheory.Sheaf.tensorBilinear (b ≫ w) U a c = (w.hom.app U).hom (CategoryTheory.Sheaf.tensorBilinear b U a c) := by
+  rw [CategoryTheory.Sheaf.tensorBilinear_apply, CategoryTheory.Sheaf.tensorBilinear_apply, CategoryTheory.Sheaf.tensorPresheafComponent_comp]
   rfl
 
 /-- **Two morphisms out of a tensor product of sheaves of modules agree as soon as they agree on
 pure tensors of sections.** -/
 theorem sheafTensor_hom_ext {F G H : Sheaf J (ModuleCat.{u + 1} R)} {b b' : F ⊗ G ⟶ H}
-    (h : ∀ U a c, Sheaf.tensorBilinear b U a c = Sheaf.tensorBilinear b' U a c) : b = b' := by
-  rw [Sheaf.eq_tensorDesc b, Sheaf.eq_tensorDesc b']
-  exact Sheaf.tensorDesc_congr _ _ h
+    (h : ∀ U a c, CategoryTheory.Sheaf.tensorBilinear b U a c = CategoryTheory.Sheaf.tensorBilinear b' U a c) : b = b' := by
+  rw [CategoryTheory.Sheaf.eq_tensorDesc b, CategoryTheory.Sheaf.eq_tensorDesc b']
+  exact CategoryTheory.Sheaf.tensorDesc_congr _ _ h
 
 /-- The bilinear components of `F ◁ g ≫ b` are those of `b` precomposed with `g`. -/
 theorem sheafTensorBilinear_whiskerLeft_comp {F G G' H : Sheaf J (ModuleCat.{u + 1} R)}
     (g : G' ⟶ G) (b : F ⊗ G ⟶ H) (U : Cᵒᵖ) (a : F.obj.obj U) (c : G'.obj.obj U) :
-    Sheaf.tensorBilinear (F ◁ g ≫ b) U a c =
-      Sheaf.tensorBilinear b U a ((g.hom.app U).hom c) :=
-  (congrArg (fun t ↦ Sheaf.tensorBilinear (F ◁ g ≫ t) U a c) (Sheaf.eq_tensorDesc b)).trans
-    ((congrArg (fun t ↦ Sheaf.tensorBilinear t U a c) (Sheaf.whiskerLeft_tensorDesc g _ _)).trans
+    CategoryTheory.Sheaf.tensorBilinear (F ◁ g ≫ b) U a c =
+      CategoryTheory.Sheaf.tensorBilinear b U a ((g.hom.app U).hom c) :=
+  (congrArg (fun t ↦ CategoryTheory.Sheaf.tensorBilinear (F ◁ g ≫ t) U a c) (CategoryTheory.Sheaf.eq_tensorDesc b)).trans
+    ((congrArg (fun t ↦ CategoryTheory.Sheaf.tensorBilinear t U a c) (CategoryTheory.Sheaf.whiskerLeft_tensorDesc g _ _)).trans
       (sheafTensorBilinear_tensorDesc _ _ U a c))
 
 /-- The bilinear components of `f ▷ G ≫ b` are those of `b` precomposed with `f`. -/
 theorem sheafTensorBilinear_whiskerRight_comp {F F' G H : Sheaf J (ModuleCat.{u + 1} R)}
     (f : F' ⟶ F) (b : F ⊗ G ⟶ H) (U : Cᵒᵖ) (a : F'.obj.obj U) (c : G.obj.obj U) :
-    Sheaf.tensorBilinear (f ▷ G ≫ b) U a c =
-      Sheaf.tensorBilinear b U ((f.hom.app U).hom a) c :=
-  (congrArg (fun t ↦ Sheaf.tensorBilinear (f ▷ G ≫ t) U a c) (Sheaf.eq_tensorDesc b)).trans
-    ((congrArg (fun t ↦ Sheaf.tensorBilinear t U a c) (Sheaf.whiskerRight_tensorDesc f _ _)).trans
+    CategoryTheory.Sheaf.tensorBilinear (f ▷ G ≫ b) U a c =
+      CategoryTheory.Sheaf.tensorBilinear b U ((f.hom.app U).hom a) c :=
+  (congrArg (fun t ↦ CategoryTheory.Sheaf.tensorBilinear (f ▷ G ≫ t) U a c) (CategoryTheory.Sheaf.eq_tensorDesc b)).trans
+    ((congrArg (fun t ↦ CategoryTheory.Sheaf.tensorBilinear t U a c) (CategoryTheory.Sheaf.whiskerRight_tensorDesc f _ _)).trans
       (sheafTensorBilinear_tensorDesc _ _ U a c))
 
 /-- The bilinear components of `(f ⊗ g) ≫ b` are those of `b` precomposed with `f` and `g`. -/
 theorem sheafTensorBilinear_tensorHom_comp {F F' G G' H : Sheaf J (ModuleCat.{u + 1} R)}
     (f : F' ⟶ F) (g : G' ⟶ G) (b : F ⊗ G ⟶ H) (U : Cᵒᵖ) (a : F'.obj.obj U)
     (c : G'.obj.obj U) :
-    Sheaf.tensorBilinear ((f ⊗ₘ g) ≫ b) U a c =
-      Sheaf.tensorBilinear b U ((f.hom.app U).hom a) ((g.hom.app U).hom c) :=
-  (congrArg (fun t ↦ Sheaf.tensorBilinear t U a c)
+    CategoryTheory.Sheaf.tensorBilinear ((f ⊗ₘ g) ≫ b) U a c =
+      CategoryTheory.Sheaf.tensorBilinear b U ((f.hom.app U).hom a) ((g.hom.app U).hom c) :=
+  (congrArg (fun t ↦ CategoryTheory.Sheaf.tensorBilinear t U a c)
     ((congrArg (· ≫ b) (MonoidalCategory.tensorHom_def f g)).trans (Category.assoc _ _ _))).trans
     ((sheafTensorBilinear_whiskerRight_comp f _ U a c).trans
       (sheafTensorBilinear_whiskerLeft_comp g b U _ c))
@@ -109,15 +109,15 @@ theorem sheafTensorBilinear_tensorHom_comp {F F' G G' H : Sheaf J (ModuleCat.{u 
 tensors `Sheaf.tensorBilinear (𝟙 _)`. -/
 theorem sheafTensorBilinear_eq_app {F G H : Sheaf J (ModuleCat.{u + 1} R)} (b : F ⊗ G ⟶ H)
     (U : Cᵒᵖ) (a : F.obj.obj U) (c : G.obj.obj U) :
-    Sheaf.tensorBilinear b U a c =
-      (b.hom.app U).hom (Sheaf.tensorBilinear (𝟙 (F ⊗ G)) U a c) := by
+    CategoryTheory.Sheaf.tensorBilinear b U a c =
+      (b.hom.app U).hom (CategoryTheory.Sheaf.tensorBilinear (𝟙 (F ⊗ G)) U a c) := by
   rw [← sheafTensorBilinear_comp, Category.id_comp]
 
 /-- A morphism of tensor products on a pure tensor of sections. -/
 theorem sheafTensorHom_app_tensorBilinear_id {F F' G G' : Sheaf J (ModuleCat.{u + 1} R)}
     (f : F ⟶ F') (g : G ⟶ G') (U : Cᵒᵖ) (a : F.obj.obj U) (c : G.obj.obj U) :
-    ((f ⊗ₘ g).hom.app U).hom (Sheaf.tensorBilinear (𝟙 (F ⊗ G)) U a c) =
-      Sheaf.tensorBilinear (𝟙 (F' ⊗ G')) U ((f.hom.app U).hom a) ((g.hom.app U).hom c) := by
+    ((f ⊗ₘ g).hom.app U).hom (CategoryTheory.Sheaf.tensorBilinear (𝟙 (F ⊗ G)) U a c) =
+      CategoryTheory.Sheaf.tensorBilinear (𝟙 (F' ⊗ G')) U ((f.hom.app U).hom a) ((g.hom.app U).hom c) := by
   rw [← sheafTensorBilinear_comp, Category.id_comp, ← Category.comp_id (f ⊗ₘ g),
     sheafTensorBilinear_tensorHom_comp]
 
@@ -126,21 +126,21 @@ of the identity of the tensor product. -/
 theorem μ_sheafToPresheaf_eq_tensorPresheafComponent (F G : Sheaf J (ModuleCat.{u + 1} R)) :
     letI := Stacks.SheafPushforwardMonoidal.sheafToPresheafLaxMonoidal J (ModuleCat.{u + 1} R)
     μ (sheafToPresheaf J (ModuleCat.{u + 1} R)) F G =
-      Sheaf.tensorPresheafComponent (𝟙 (F ⊗ G)) := by
+      CategoryTheory.Sheaf.tensorPresheafComponent (𝟙 (F ⊗ G)) := by
   let := Stacks.SheafPushforwardMonoidal.sheafToPresheafLaxMonoidal J (ModuleCat.{u + 1} R)
   have hP : ∀ P : Sheaf J (ModuleCat.{u + 1} R), (sheafificationIso P).hom ≫
       (sheafificationAdjunction J (ModuleCat.{u + 1} R)).counit.app P = 𝟙 P := fun P ↦
     Sheaf.hom_ext ((sheafificationAdjunction J (ModuleCat.{u + 1} R)).right_triangle_components P)
-  have hiso : (Sheaf.tensorIsoSheafifyTensor F G).inv =
+  have hiso : (CategoryTheory.Sheaf.tensorIsoSheafifyTensor F G).inv =
       (Stacks.SheafPushforwardMonoidal.sheafifyTensorIso J (ModuleCat.{u + 1} R) F G).hom := by
-    rw [← cancel_epi (Sheaf.tensorIsoSheafifyTensor F G).hom, Iso.hom_inv_id]
+    rw [← cancel_epi (CategoryTheory.Sheaf.tensorIsoSheafifyTensor F G).hom, Iso.hom_inv_id]
     change 𝟙 _ = ((sheafificationIso F).hom ⊗ₘ (sheafificationIso G).hom) ≫
       (Functor.Monoidal.μIso (presheafToSheaf J (ModuleCat.{u + 1} R)) F.obj G.obj).hom ≫
         (Functor.Monoidal.μIso (presheafToSheaf J (ModuleCat.{u + 1} R)) F.obj G.obj).inv ≫
           ((sheafificationAdjunction J (ModuleCat.{u + 1} R)).counit.app F ⊗ₘ
             (sheafificationAdjunction J (ModuleCat.{u + 1} R)).counit.app G)
     rw [Iso.hom_inv_id_assoc, tensorHom_comp_tensorHom, hP, hP, id_tensorHom_id]
-  rw [Stacks.SheafPushforwardMonoidal.μ_sheafToPresheaf, Sheaf.tensorPresheafComponent,
+  rw [Stacks.SheafPushforwardMonoidal.μ_sheafToPresheaf, CategoryTheory.Sheaf.tensorPresheafComponent,
     Category.comp_id, hiso]
   rfl
 
@@ -149,7 +149,7 @@ theorem μ_sheafToPresheaf_app_tmul (F G : Sheaf J (ModuleCat.{u + 1} R)) (U : C
     (a : F.obj.obj U) (c : G.obj.obj U) :
     letI := Stacks.SheafPushforwardMonoidal.sheafToPresheafLaxMonoidal J (ModuleCat.{u + 1} R)
     ((μ (sheafToPresheaf J (ModuleCat.{u + 1} R)) F G).app U).hom (a ⊗ₜ c) =
-      Sheaf.tensorBilinear (𝟙 (F ⊗ G)) U a c := by
+      CategoryTheory.Sheaf.tensorBilinear (𝟙 (F ⊗ G)) U a c := by
   rw [μ_sheafToPresheaf_eq_tensorPresheafComponent]
   rfl
 
@@ -169,37 +169,37 @@ def etaleModuleRestrictScalarsTensorBilinear (A B : EtaleModules.{u, 0} Λ' X) (
     ((etaleModuleRestrictScalars ρ X).obj A).obj.obj U →ₗ[Λ]
       ((etaleModuleRestrictScalars ρ X).obj B).obj.obj U →ₗ[Λ]
         ((etaleModuleRestrictScalars ρ X).obj (A ⊗ B)).obj.obj U :=
-  LinearMap.mk₂ Λ (fun a c ↦ Sheaf.tensorBilinear (𝟙 (A ⊗ B)) U a c)
-    (fun a a' c ↦ (Sheaf.tensorBilinear (𝟙 (A ⊗ B)) U).map_add₂ a a' c)
-    (fun r a c ↦ (Sheaf.tensorBilinear (𝟙 (A ⊗ B)) U).map_smul₂ (ρ r) a c)
-    (fun a c c' ↦ (Sheaf.tensorBilinear (𝟙 (A ⊗ B)) U a).map_add c c')
-    (fun r a c ↦ (Sheaf.tensorBilinear (𝟙 (A ⊗ B)) U a).map_smul (ρ r) c)
+  LinearMap.mk₂ Λ (fun a c ↦ CategoryTheory.Sheaf.tensorBilinear (𝟙 (A ⊗ B)) U a c)
+    (fun a a' c ↦ (CategoryTheory.Sheaf.tensorBilinear (𝟙 (A ⊗ B)) U).map_add₂ a a' c)
+    (fun r a c ↦ (CategoryTheory.Sheaf.tensorBilinear (𝟙 (A ⊗ B)) U).map_smul₂ (ρ r) a c)
+    (fun a c c' ↦ (CategoryTheory.Sheaf.tensorBilinear (𝟙 (A ⊗ B)) U a).map_add c c')
+    (fun r a c ↦ (CategoryTheory.Sheaf.tensorBilinear (𝟙 (A ⊗ B)) U a).map_smul (ρ r) c)
 
 /-- **The lax structure of restriction of scalars**:
 `res_ρ A ⊗_Λ res_ρ B ⟶ res_ρ (A ⊗_{Λ'} B)`, `a ⊗ b ↦ a ⊗ b`. -/
 def etaleModuleRestrictScalarsTensorHom (A B : EtaleModules.{u, 0} Λ' X) :
     (etaleModuleRestrictScalars ρ X).obj A ⊗ (etaleModuleRestrictScalars ρ X).obj B ⟶
       (etaleModuleRestrictScalars ρ X).obj (A ⊗ B) :=
-  Sheaf.tensorDesc.{u + 1, u, u + 1, 0} (etaleModuleRestrictScalarsTensorBilinear ρ A B)
-    (fun f a c ↦ Sheaf.tensorBilinear_naturality (𝟙 (A ⊗ B)) f a c)
+  CategoryTheory.Sheaf.tensorDesc.{u + 1, u, u + 1, 0} (etaleModuleRestrictScalarsTensorBilinear ρ A B)
+    (fun f a c ↦ CategoryTheory.Sheaf.tensorBilinear_naturality (𝟙 (A ⊗ B)) f a c)
 
 /-- The lax structure of restriction of scalars sends the pure tensor `a ⊗ b` to `a ⊗ b`. -/
 theorem tensorBilinear_etaleModuleRestrictScalarsTensorHom (A B : EtaleModules.{u, 0} Λ' X)
     (U : X.Etaleᵒᵖ) (a : ((etaleModuleRestrictScalars ρ X).obj A).obj.obj U)
     (c : ((etaleModuleRestrictScalars ρ X).obj B).obj.obj U) :
-    Sheaf.tensorBilinear (etaleModuleRestrictScalarsTensorHom ρ A B) U a c =
-      Sheaf.tensorBilinear (𝟙 (A ⊗ B)) U a c :=
+    CategoryTheory.Sheaf.tensorBilinear (etaleModuleRestrictScalarsTensorHom ρ A B) U a c =
+      CategoryTheory.Sheaf.tensorBilinear (𝟙 (A ⊗ B)) U a c :=
   sheafTensorBilinear_tensorDesc (etaleModuleRestrictScalarsTensorBilinear ρ A B)
-    (fun f a c ↦ Sheaf.tensorBilinear_naturality (𝟙 (A ⊗ B)) f a c) U a c
+    (fun f a c ↦ CategoryTheory.Sheaf.tensorBilinear_naturality (𝟙 (A ⊗ B)) f a c) U a c
 
 /-- Postcomposing the lax structure of restriction of scalars with `res_ρ g` applies `g` to the
 pure tensor `a ⊗ b`. -/
 private theorem tensorBilinear_restrictScalarsTensorHom_comp_map {A B C : EtaleModules.{u, 0} Λ' X}
     (g : A ⊗ B ⟶ C) (U : X.Etaleᵒᵖ) (a : ((etaleModuleRestrictScalars ρ X).obj A).obj.obj U)
     (c : ((etaleModuleRestrictScalars ρ X).obj B).obj.obj U) :
-    Sheaf.tensorBilinear (etaleModuleRestrictScalarsTensorHom ρ A B ≫
+    CategoryTheory.Sheaf.tensorBilinear (etaleModuleRestrictScalarsTensorHom ρ A B ≫
       (etaleModuleRestrictScalars ρ X).map g) U a c =
-      (g.hom.app U).hom (Sheaf.tensorBilinear (𝟙 (A ⊗ B)) U a c) :=
+      (g.hom.app U).hom (CategoryTheory.Sheaf.tensorBilinear (𝟙 (A ⊗ B)) U a c) :=
   (sheafTensorBilinear_comp _ _ U a c).trans
     (congrArg (g.hom.app U).hom (tensorBilinear_etaleModuleRestrictScalarsTensorHom ρ A B U a c))
 
@@ -211,9 +211,9 @@ theorem tensorHom_comp_etaleModuleRestrictScalarsTensorHom {A A' B B' : EtaleMod
       etaleModuleRestrictScalarsTensorHom ρ A B ≫
         (etaleModuleRestrictScalars ρ X).map (φ ⊗ₘ ψ) := by
   refine sheafTensor_hom_ext fun U a c ↦ ?_
-  have h₁ : Sheaf.tensorBilinear (((etaleModuleRestrictScalars ρ X).map φ ⊗ₘ
+  have h₁ : CategoryTheory.Sheaf.tensorBilinear (((etaleModuleRestrictScalars ρ X).map φ ⊗ₘ
       (etaleModuleRestrictScalars ρ X).map ψ) ≫ etaleModuleRestrictScalarsTensorHom ρ A' B') U a c =
-      Sheaf.tensorBilinear (𝟙 (A' ⊗ B')) U ((φ.hom.app U).hom a) ((ψ.hom.app U).hom c) :=
+      CategoryTheory.Sheaf.tensorBilinear (𝟙 (A' ⊗ B')) U ((φ.hom.app U).hom a) ((ψ.hom.app U).hom c) :=
     (sheafTensorBilinear_tensorHom_comp _ _ _ U a c).trans
       (tensorBilinear_etaleModuleRestrictScalarsTensorHom ρ A' B' U _ _)
   exact h₁.trans ((sheafTensorHom_app_tensorBilinear_id φ ψ U a c).symm.trans
@@ -234,8 +234,8 @@ theorem tensorBilinear_μ_etaleModuleDirectImage {Λ : Type} [CommRing Λ]
     (A B : EtaleModules.{u, 0} Λ X) (U : Y.Etaleᵒᵖ)
     (a : ((etaleModuleDirectImage.{u, 0} Λ f).obj A).obj.obj U)
     (c : ((etaleModuleDirectImage.{u, 0} Λ f).obj B).obj.obj U) :
-    Sheaf.tensorBilinear (μ (etaleModuleDirectImage.{u, 0} Λ f) A B) U a c =
-      Sheaf.tensorBilinear (𝟙 (A ⊗ B)) ((smallEtaleBaseChange f).op.obj U) a c := by
+    CategoryTheory.Sheaf.tensorBilinear (μ (etaleModuleDirectImage.{u, 0} Λ f) A B) U a c =
+      CategoryTheory.Sheaf.tensorBilinear (𝟙 (A ⊗ B)) ((smallEtaleBaseChange f).op.obj U) a c := by
   let := Stacks.SheafPushforwardMonoidal.sheafToPresheafLaxMonoidal Y.smallEtaleTopology
     (ModuleCat.{u + 1} Λ)
   let := Stacks.SheafPushforwardMonoidal.sheafToPresheafLaxMonoidal X.smallEtaleTopology

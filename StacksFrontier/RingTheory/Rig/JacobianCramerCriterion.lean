@@ -53,6 +53,7 @@ two, since the conditions only weaken as the exponent grows.
 * [Stacks Project, Tag 0AJY](https://stacks.math.columbia.edu/tag/0AJY)
 -/
 
+namespace Stacks
 universe u v
 
 @[expose] public noncomputable section
@@ -194,3 +195,4 @@ public theorem isRigEtale_iff_exists_pow_le_completedJacobianIdeal_and_completed
 end Rig
 
 end
+end Stacks

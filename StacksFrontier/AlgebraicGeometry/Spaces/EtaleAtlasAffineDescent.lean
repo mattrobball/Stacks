@@ -66,45 +66,47 @@ carry the hull hypothesis instead, so they are not a second home for those tags.
 * [Stacks Project, Tag 0247](https://stacks.math.columbia.edu/tag/0247)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 namespace Space
 
 /-- Quasi-compact monomorphisms locally of finite type are stable under base change. -/
 theorem monomorphisms_inf_locallyOfFiniteType_inf_quasiCompact_isStableUnderBaseChange :
     MorphismProperty.IsStableUnderBaseChange
-      (MorphismProperty.monomorphisms Scheme.{u} ⊓ @LocallyOfFiniteType ⊓ @QuasiCompact) :=
+      (MorphismProperty.monomorphisms AlgebraicGeometry.Scheme.{u} ⊓ @AlgebraicGeometry.LocallyOfFiniteType ⊓ @AlgebraicGeometry.QuasiCompact) :=
   have _hbc : MorphismProperty.IsStableUnderBaseChange
-      (MorphismProperty.monomorphisms Scheme.{u} ⊓ @LocallyOfFiniteType) := .inf
+      (MorphismProperty.monomorphisms AlgebraicGeometry.Scheme.{u} ⊓ @AlgebraicGeometry.LocallyOfFiniteType) := .inf
   .inf
 
 /-- Quasi-compact monomorphisms locally of finite type satisfy fppf descent. -/
 theorem monomorphisms_inf_locallyOfFiniteType_inf_quasiCompact_descendsAlong_fppf :
     MorphismProperty.DescendsAlong
-      (MorphismProperty.monomorphisms Scheme.{u} ⊓ @LocallyOfFiniteType ⊓ @QuasiCompact)
-      (@Surjective ⊓ @Flat ⊓ @LocallyOfFinitePresentation) :=
+      (MorphismProperty.monomorphisms AlgebraicGeometry.Scheme.{u} ⊓ @AlgebraicGeometry.LocallyOfFiniteType ⊓ @AlgebraicGeometry.QuasiCompact)
+      (@AlgebraicGeometry.Surjective ⊓ @AlgebraicGeometry.Flat ⊓ @AlgebraicGeometry.LocallyOfFinitePresentation) :=
   have _hm := monomorphisms_inf_locallyOfFiniteType_descendsAlong_fppf.{u}
-  have _hzq : IsZariskiLocalAtTarget (@QuasiCompact : MorphismProperty Scheme.{u}) :=
-    @HasAffineProperty.instIsZariskiLocalAtTarget _ _
-      instHasAffinePropertyQuasiCompactCompactSpaceCarrierCarrierCommRingCat
-  have _hq : MorphismProperty.DescendsAlong (@QuasiCompact : MorphismProperty Scheme.{u})
-      (@Surjective ⊓ @Flat ⊓ @LocallyOfFinitePresentation) :=
+  have _hzq : AlgebraicGeometry.IsZariskiLocalAtTarget (@AlgebraicGeometry.QuasiCompact : MorphismProperty AlgebraicGeometry.Scheme.{u}) :=
+    @AlgebraicGeometry.HasAffineProperty.instIsZariskiLocalAtTarget _ _
+      AlgebraicGeometry.instHasAffinePropertyQuasiCompactCompactSpaceCarrierCarrierCommRingCat
+  have _hq : MorphismProperty.DescendsAlong (@AlgebraicGeometry.QuasiCompact : MorphismProperty AlgebraicGeometry.Scheme.{u})
+      (@AlgebraicGeometry.Surjective ⊓ @AlgebraicGeometry.Flat ⊓ @AlgebraicGeometry.LocallyOfFinitePresentation) :=
     descendsAlong_fppf_of_descendsAlong_fpqc _
   MorphismProperty.DescendsAlong.inf
 
 /-- Quasi-compact monomorphisms locally of finite type are monomorphisms. -/
 theorem monomorphisms_inf_locallyOfFiniteType_inf_quasiCompact_le_monomorphisms :
-    (MorphismProperty.monomorphisms Scheme.{u} ⊓ @LocallyOfFiniteType ⊓ @QuasiCompact) ≤
-      MorphismProperty.monomorphisms Scheme.{u} :=
+    (MorphismProperty.monomorphisms AlgebraicGeometry.Scheme.{u} ⊓ @AlgebraicGeometry.LocallyOfFiniteType ⊓ @AlgebraicGeometry.QuasiCompact) ≤
+      MorphismProperty.monomorphisms AlgebraicGeometry.Scheme.{u} :=
   fun _ _ _ hg ↦ hg.1.1
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-- **Effective descent at the monomorphisms locally of finite type, from a descended hull.** If
 every descent datum over an affine base with an affine chart whose leg is a quasi-compact
@@ -118,9 +120,9 @@ cuts the datum out of the hull, and
 removes the quasi-compactness conjunct by the second step of Stacks 02W8. -/
 theorem isEffectiveDescentAlongSurjectiveEtale_monomorphisms_inf_locallyOfFiniteType_of_hull
     (H : HasDescendedHull B S hS
-      (MorphismProperty.monomorphisms Scheme.{u} ⊓ @LocallyOfFiniteType ⊓ @QuasiCompact)) :
+      (MorphismProperty.monomorphisms AlgebraicGeometry.Scheme.{u} ⊓ @AlgebraicGeometry.LocallyOfFiniteType ⊓ @AlgebraicGeometry.QuasiCompact)) :
     IsEffectiveDescentAlongSurjectiveEtale B S hS
-      (MorphismProperty.monomorphisms Scheme.{u} ⊓ @LocallyOfFiniteType) :=
+      (MorphismProperty.monomorphisms AlgebraicGeometry.Scheme.{u} ⊓ @AlgebraicGeometry.LocallyOfFiniteType) :=
   have _hbc := monomorphisms_inf_locallyOfFiniteType_inf_quasiCompact_isStableUnderBaseChange.{u}
   have _hd := monomorphisms_inf_locallyOfFiniteType_inf_quasiCompact_descendsAlong_fppf.{u}
   isEffectiveDescentAlongSurjectiveEtale_monomorphisms_inf_locallyOfFiniteType_of_quasiCompact
@@ -129,7 +131,7 @@ theorem isEffectiveDescentAlongSurjectiveEtale_monomorphisms_inf_locallyOfFinite
 
 end Space
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
   {F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
 
 /-- **The absolute diagonal of a sheaf with a representable surjective étale atlas is
@@ -139,13 +141,13 @@ theorem relativelyRepresentable_diag_of_surjective_etale_atlas_of_hasDescendedHu
     (hF : Presheaf.IsSheaf (BigFppfOver.topology B S hS) F)
     {U : BigFppfOver B S hS} (f : yoneda.obj U ⟶ F)
     (hsurj : MorphismProperty.presheaf (MorphismProperty.inverseImage
-      (@Surjective.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.Surjective.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)) f)
     (hetale : MorphismProperty.presheaf (MorphismProperty.inverseImage
-      (@Etale.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)) f)
     (H : Space.HasDescendedHull B S hS
-      (MorphismProperty.monomorphisms Scheme.{u} ⊓ @LocallyOfFiniteType ⊓ @QuasiCompact)) :
+      (MorphismProperty.monomorphisms AlgebraicGeometry.Scheme.{u} ⊓ @AlgebraicGeometry.LocallyOfFiniteType ⊓ @AlgebraicGeometry.QuasiCompact)) :
     yoneda.relativelyRepresentable (diag F) :=
   relativelyRepresentable_diag_of_surjective_etale_atlas B S hS hF f hsurj hetale
     (Space.isEffectiveDescentAlongSurjectiveEtale_monomorphisms_inf_locallyOfFiniteType_of_hull
@@ -163,13 +165,13 @@ theorem isAlgebraicSpace_of_surjective_etale_atlas_of_hasDescendedHull
     (hF : Presheaf.IsSheaf (BigFppfOver.topology B S hS) F)
     (U : BigFppfOver B S hS) (f : yoneda.obj U ⟶ F)
     (hsurj : MorphismProperty.presheaf (MorphismProperty.inverseImage
-      (@Surjective.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.Surjective.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)) f)
     (hetale : MorphismProperty.presheaf (MorphismProperty.inverseImage
-      (@Etale.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)) f)
     (H : Space.HasDescendedHull B S hS
-      (MorphismProperty.monomorphisms Scheme.{u} ⊓ @LocallyOfFiniteType ⊓ @QuasiCompact)) :
+      (MorphismProperty.monomorphisms AlgebraicGeometry.Scheme.{u} ⊓ @AlgebraicGeometry.LocallyOfFiniteType ⊓ @AlgebraicGeometry.QuasiCompact)) :
     IsAlgebraicSpace B S hS F :=
   isAlgebraicSpace_of_surjective_etale_atlas_of_etaleDescent B S hS hF U f hsurj hetale
     (Space.isEffectiveDescentAlongSurjectiveEtale_monomorphisms_inf_locallyOfFiniteType_of_hull
@@ -191,13 +193,13 @@ theorem isAlgebraicSpace_of_relativelyRepresentable_surjective_etale_of_hasDesce
     (hF : Presheaf.IsSheaf (BigFppfOver.topology B S hS) F)
     (a : G ⟶ F)
     (hs : MorphismProperty.presheaf (MorphismProperty.inverseImage
-      (@Surjective.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.Surjective.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)) a)
     (he : MorphismProperty.presheaf (MorphismProperty.inverseImage
-      (@Etale.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)) a)
     (H : Space.HasDescendedHull B S hS
-      (MorphismProperty.monomorphisms Scheme.{u} ⊓ @LocallyOfFiniteType ⊓ @QuasiCompact)) :
+      (MorphismProperty.monomorphisms AlgebraicGeometry.Scheme.{u} ⊓ @AlgebraicGeometry.LocallyOfFiniteType ⊓ @AlgebraicGeometry.QuasiCompact)) :
     IsAlgebraicSpace B S hS F :=
   isAlgebraicSpace_of_relativelyRepresentable_surjective_etale_of_etaleDescent B S hS hG hF a hs
     he
@@ -207,3 +209,4 @@ theorem isAlgebraicSpace_of_relativelyRepresentable_surjective_etale_of_hasDesce
 end AlgebraicGeometry
 
 end
+end Stacks

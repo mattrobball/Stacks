@@ -67,7 +67,7 @@ public theorem exists_finset_support_residual_and_length_ge
           (T : Set (AlgebraicGeometry.blowUp M)) ∧
       (∀ x ∈ T, IsClosed ({x} : Set (AlgebraicGeometry.blowUp M))) ∧
       ∑ x ∈ T, Module.length ((AlgebraicGeometry.blowUp M).presheaf.stalk x)
-          (((AlgebraicGeometry.blowUp M).presheaf.stalk x) ⧸ IdealSheafData.stalk Z x) ≤
+          (((AlgebraicGeometry.blowUp M).presheaf.stalk x) ⧸ AlgebraicGeometry.IdealSheafData.stalk Z x) ≤
         Module.length A Γ(Z.subscheme, ⊤) := by
   classical
   let : Algebra A Γ(Z.subscheme, ⊤) :=

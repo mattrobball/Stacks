@@ -27,8 +27,8 @@ every even degree `2n`, in the form `(a_i)_i ↦ ∑_i c₁^{dR}(𝒪_P(1))^i �
 -/
 
 attribute [local instance high]
-  CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
-  CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
+  Stacks.CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
+  Stacks.CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
 
 @[expose] public noncomputable section
 
@@ -42,14 +42,14 @@ attribute [local instance] Stacks.Cohomology.Generators.picardGroupAddCommGroup
 namespace AlgebraicGeometry.SheafOfModules
 
 variable {X : RingedSpace.{u, u}} {A : TopCat.Sheaf CommRingCat.{u} X.carrier} {φ : A ⟶ X.sheaf}
-  (B : _root_.SheafOfModules.TensorExteriorSymmetricAlgebras
-    (Opens.grothendieckTopology X.carrier) (moduleOfDifferentials.{u, u, u} φ))
-  (D : DeRhamDifferential B)
+  (B : Stacks.SheafOfModules.TensorExteriorSymmetricAlgebras
+    (Opens.grothendieckTopology X.carrier) (Stacks.AlgebraicGeometry.SheafOfModules.moduleOfDifferentials.{u, u, u} φ))
+  (D : Stacks.AlgebraicGeometry.SheafOfModules.DeRhamDifferential B)
 
 /-- Transport of de Rham cohomology along an equality of degrees is the identification `eqToHom`
 of the two modules. -/
-theorem reindexDeRhamCohomology_eq_eqToHom {m n : ℤ} (h : m = n) (x : deRhamCohomology B D m) :
-    reindexDeRhamCohomology B D h x = (eqToHom (congrArg (deRhamCohomology B D) h)).hom x := by
+theorem _root_.Stacks.AlgebraicGeometry.SheafOfModules.reindexDeRhamCohomology_eq_eqToHom {m n : ℤ} (h : m = n) (x : Stacks.AlgebraicGeometry.SheafOfModules.deRhamCohomology B D m) :
+    Stacks.AlgebraicGeometry.SheafOfModules.reindexDeRhamCohomology B D h x = (eqToHom (congrArg (Stacks.AlgebraicGeometry.SheafOfModules.deRhamCohomology B D) h)).hom x := by
   subst h
   rfl
 
@@ -86,22 +86,22 @@ namespace Stacks.DeRhamChern
 `q : Y ⟶ X` over `B`: in degree `2n` it is `(a_i)_i ↦ ∑_i ξ^i ∪ q^*(a_i)` with the products read in
 degree `2n` through `eqToHom`. -/
 theorem degreewiseBundleFormula_eq_sum_cup {Y X B : Scheme.{u}} (q : Y ⟶ X) (p : X ⟶ B)
-    (ξ : SheafOfModules.deRhamCohomology (Scheme.Hom.deRhamAlgebras (q ≫ p))
-      (SheafOfModules.deRhamDifferential (Scheme.Hom.deRhamAlgebras (q ≫ p))) ((2 : ℕ) : ℤ))
+    (ξ : AlgebraicGeometry.SheafOfModules.deRhamCohomology (AlgebraicGeometry.Scheme.Hom.deRhamAlgebras (q ≫ p))
+      (AlgebraicGeometry.SheafOfModules.deRhamDifferential (AlgebraicGeometry.Scheme.Hom.deRhamAlgebras (q ≫ p))) ((2 : ℕ) : ℤ))
     (N n : ℕ)
-    (a : ∀ i : Fin N, SheafOfModules.deRhamCohomology (Scheme.Hom.deRhamAlgebras p)
-      (SheafOfModules.deRhamDifferential (Scheme.Hom.deRhamAlgebras p))
+    (a : ∀ i : Fin N, AlgebraicGeometry.SheafOfModules.deRhamCohomology (AlgebraicGeometry.Scheme.Hom.deRhamAlgebras p)
+      (AlgebraicGeometry.SheafOfModules.deRhamDifferential (AlgebraicGeometry.Scheme.Hom.deRhamAlgebras p))
       (((2 * n : ℕ) : ℤ) - ((2 * (i : ℕ) : ℕ) : ℤ))) :
     AlgebraicGeometry.SheafOfModules.degreewiseBundleFormula _ _ _ _
         (deRhamPullbackSquare q (q ≫ p) p (𝟙 B) (Category.comp_id _).symm) ξ N n a =
-      ∑ i : Fin N, (eqToHom (congrArg (SheafOfModules.deRhamCohomology
-          (Scheme.Hom.deRhamAlgebras (q ≫ p))
-          (SheafOfModules.deRhamDifferential (Scheme.Hom.deRhamAlgebras (q ≫ p))))
+      ∑ i : Fin N, (eqToHom (congrArg (AlgebraicGeometry.SheafOfModules.deRhamCohomology
+          (AlgebraicGeometry.Scheme.Hom.deRhamAlgebras (q ≫ p))
+          (AlgebraicGeometry.SheafOfModules.deRhamDifferential (AlgebraicGeometry.Scheme.Hom.deRhamAlgebras (q ≫ p))))
           (add_sub_cancel ((2 * (i : ℕ) : ℕ) : ℤ) ((2 * n : ℕ) : ℤ)))).hom
-        (SheafOfModules.deRhamCohomologyCup _ _ ((2 * (i : ℕ) : ℕ) : ℤ)
+        (AlgebraicGeometry.SheafOfModules.deRhamCohomologyCup _ _ ((2 * (i : ℕ) : ℕ) : ℤ)
           (((2 * n : ℕ) : ℤ) - ((2 * (i : ℕ) : ℕ) : ℤ))
-          (SheafOfModules.deRhamCohomologyPow _ _ 2 ξ i)
-          (DeRhamKatzOdaCech.deRhamPullbackModule q p
+          (AlgebraicGeometry.SheafOfModules.deRhamCohomologyPow _ _ 2 ξ i)
+          (AlgebraicGeometry.DeRhamKatzOdaCech.deRhamPullbackModule q p
             (((2 * n : ℕ) : ℤ) - ((2 * (i : ℕ) : ℕ) : ℤ)) (a i))) := by
   rw [AlgebraicGeometry.SheafOfModules.degreewiseBundleFormula]
   refine Finset.sum_congr rfl fun i _ => ?_
@@ -120,23 +120,23 @@ theorem bundleFormula_of_degreewise (X : (QCQSScheme B).FullSubcategory)
     (h : ∀ n : ℕ,
       letI := AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.isFiniteLocallyFree E
         (r + 1) (hM := hE)
-      Function.Bijective (fun a : ∀ i : Fin (r + 1), SheafOfModules.deRhamCohomology
-          (Scheme.Hom.deRhamAlgebras X.obj.hom)
-          (SheafOfModules.deRhamDifferential (Scheme.Hom.deRhamAlgebras X.obj.hom))
+      Function.Bijective (fun a : ∀ i : Fin (r + 1), AlgebraicGeometry.SheafOfModules.deRhamCohomology
+          (AlgebraicGeometry.Scheme.Hom.deRhamAlgebras X.obj.hom)
+          (AlgebraicGeometry.SheafOfModules.deRhamDifferential (AlgebraicGeometry.Scheme.Hom.deRhamAlgebras X.obj.hom))
           (((2 * n : ℕ) : ℤ) - ((2 * (i : ℕ) : ℕ) : ℤ)) =>
-        ∑ i : Fin (r + 1), (eqToHom (congrArg (SheafOfModules.deRhamCohomology
-            (Scheme.Hom.deRhamAlgebras (Stacks.Chow.bundleProj E ≫ X.obj.hom))
-            (SheafOfModules.deRhamDifferential
-              (Scheme.Hom.deRhamAlgebras (Stacks.Chow.bundleProj E ≫ X.obj.hom))))
+        ∑ i : Fin (r + 1), (eqToHom (congrArg (AlgebraicGeometry.SheafOfModules.deRhamCohomology
+            (AlgebraicGeometry.Scheme.Hom.deRhamAlgebras (Stacks.Chow.bundleProj E ≫ X.obj.hom))
+            (AlgebraicGeometry.SheafOfModules.deRhamDifferential
+              (AlgebraicGeometry.Scheme.Hom.deRhamAlgebras (Stacks.Chow.bundleProj E ≫ X.obj.hom))))
             (add_sub_cancel ((2 * (i : ℕ) : ℕ) : ℤ) ((2 * n : ℕ) : ℤ)))).hom
-          (SheafOfModules.deRhamCohomologyCup _ _ ((2 * (i : ℕ) : ℕ) : ℤ)
+          (AlgebraicGeometry.SheafOfModules.deRhamCohomologyCup _ _ ((2 * (i : ℕ) : ℕ) : ℤ)
             (((2 * n : ℕ) : ℤ) - ((2 * (i : ℕ) : ℕ) : ℤ))
-            (SheafOfModules.deRhamCohomologyPow _ _ 2
+            (AlgebraicGeometry.SheafOfModules.deRhamCohomologyPow _ _ 2
               (deRhamFirstChernClassPicard (Stacks.Chow.bundleProj E ≫ X.obj.hom)
                 (picardClassOf _ (Stacks.Chow.bundleTwist E)
                   ((Stacks.InvertiblePullback.stacksIsInvertible_iff_algebraicGeometryIsInvertible
                     _ _ _).mp (Stacks.Chow.isInvertible_bundleTwist E)))) i)
-            (DeRhamKatzOdaCech.deRhamPullbackModule (Stacks.Chow.bundleProj E) X.obj.hom
+            (AlgebraicGeometry.DeRhamKatzOdaCech.deRhamPullbackModule (Stacks.Chow.bundleProj E) X.obj.hom
               (((2 * n : ℕ) : ℤ) - ((2 * (i : ℕ) : ℕ) : ℤ)) (a i))))) :
     Function.Bijective fun a : Fin (r + 1) → evenDeRhamRing ((QCQSScheme B).ι.obj X).hom =>
       ∑ i : Fin (r + 1),
